@@ -1,0 +1,170 @@
+{
+ "aciklama": "K-D 3 karşılaştırma §3 madde 5: kalemsiz iade faturasına isteğe bağlı miktar — verilirse stok miktarı ve değeri hesaplanır.",
+ "ad": "s153-kd3-kalemsiz-iade-miktari",
+ "bankalar": {
+  "B1": {
+   "ad": "Ziraat Vadesiz"
+  },
+  "B2": {
+   "ad": "İş Bankası Ticari"
+  }
+ },
+ "cariler": {
+  "C1": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C2": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C3": {
+   "ad": "Kaya Market",
+   "tur": "musteri"
+  },
+  "D1": {
+   "ad": "Ali Veli",
+   "tur": "diger"
+  },
+  "T1": {
+   "ad": "Demir Ltd",
+   "tur": "tedarikci"
+  },
+  "T2": {
+   "ad": "Ofis Kira",
+   "tur": "tedarikci"
+  }
+ },
+ "dallar": [],
+ "defter_turu": "bilanco",
+ "dil": "muhasebe-kahin/1",
+ "elle": {
+  "A": {
+   "dg/toplam": 19765,
+   "dg/urunler/U1/deger": 19765,
+   "dg/urunler/U1/miktar": "14",
+   "redler": []
+  }
+ },
+ "kapsam": [
+  "§3 madde 5",
+  "F-07",
+  "F-08",
+  "S-04",
+  "§5.1",
+  "M-07"
+ ],
+ "kartlar": {
+  "KK1": {
+   "ad": "Şirket Kartı"
+  }
+ },
+ "krediler": {
+  "KR1": {
+   "ad": "Ticari Kredi",
+   "banka": "B1"
+  }
+ },
+ "olaylar": [
+  {
+   "kalemler": [
+    {
+     "birim_maliyet": 1000,
+     "miktar": 10,
+     "urun": "U1"
+    }
+   ],
+   "tarih": "2026-01-01",
+   "tur": "stok_acilis"
+  },
+  {
+   "K": 0,
+   "M": 30000,
+   "cari": "C1",
+   "id": "F1",
+   "kalemler": [
+    {
+     "miktar": 5,
+     "urun": "U1"
+    }
+   ],
+   "tarih": "2026-02-01",
+   "tur": "satis_faturasi"
+  },
+  {
+   "K": 0,
+   "M": 6000,
+   "asil_fatura": "F1",
+   "cari": "C1",
+   "id": "I1",
+   "miktar": 2,
+   "tarih": "2026-02-10",
+   "tur": "satis_iade_faturasi"
+  },
+  {
+   "K": 0,
+   "M": 20000,
+   "cari": "T1",
+   "fatura_turu": "stok",
+   "id": "A1",
+   "kalemler": [
+    {
+     "miktar": 10,
+     "urun": "U1"
+    }
+   ],
+   "tarih": "2026-03-01",
+   "tur": "alis_faturasi"
+  },
+  {
+   "K": 0,
+   "M": 6000,
+   "asil_fatura": "A1",
+   "cari": "T1",
+   "fatura_turu": "stok",
+   "id": "I2",
+   "miktar": 3,
+   "tarih": "2026-03-05",
+   "tur": "alis_iade_faturasi"
+  },
+  {
+   "K": 0,
+   "M": 6000,
+   "asil_fatura": "F1",
+   "cari": "C1",
+   "id": "I3",
+   "tarih": "2026-03-10",
+   "tur": "satis_iade_faturasi"
+  },
+  {
+   "ad": "dg",
+   "rapor": "degerleme",
+   "tarih": "2026-12-31",
+   "tur": "rapor"
+  }
+ ],
+ "poslar": {
+  "POS1": {
+   "ad": "Ziraat POS",
+   "banka": "B1"
+  }
+ },
+ "urunler": {
+  "U1": {
+   "ad": "Kalem",
+   "alis_fiyati": 1000,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U2": {
+   "ad": "Defter",
+   "alis_fiyati": 2500,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U3": {
+   "ad": "Silgi",
+   "birim": "Adet"
+  }
+ }
+}

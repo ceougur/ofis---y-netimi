@@ -3193,15 +3193,6 @@
    "tutar": 814081
   },
   {
-   "banka": "B1",
-   "cari": "C5",
-   "supheliden": true,
-   "tarih": "2026-08-15",
-   "tur": "tahsilat",
-   "tutar": 542721,
-   "yol": "havale"
-  },
-  {
    "K": 74980,
    "M": 374900,
    "cari": "C4",
@@ -4040,6 +4031,15 @@
    "id": "F251",
    "tarih": "2026-08-14",
    "tur": "satis_faturasi"
+  },
+  {
+   "banka": "B1",
+   "cari": "C5",
+   "supheliden": true,
+   "tarih": "2026-08-15",
+   "tur": "tahsilat",
+   "tutar": 542721,
+   "yol": "havale"
   },
   {
    "aciklama": "İndirim",
@@ -5748,6 +5748,29 @@
    "tutar": 25500
   },
   {
+   "cari": "C4",
+   "id": "EXD1",
+   "odenen": 10000,
+   "taksitler": [
+    {
+     "tutar": 30000,
+     "vade": "2026-12-15"
+    },
+    {
+     "tutar": 30000,
+     "vade": "2027-01-15"
+    },
+    {
+     "tutar": 30000,
+     "vade": "2027-02-15"
+    }
+   ],
+   "tarih": "2026-11-15",
+   "toplam": 90000,
+   "tur": "taksit_excel",
+   "yukleme_ani": "2027-01-05T10:00:00+03:00"
+  },
+  {
    "evrak": "E304",
    "tarih": "2026-11-20",
    "tur": "evrak_tahsil",
@@ -6279,6 +6302,12 @@
    "urun": "U2"
   },
   {
+   "cari": "C1",
+   "soz_tarihi": "2027-01-25",
+   "tarih": "2026-12-20",
+   "tur": "odeme_sozu"
+  },
+  {
    "K": 0,
    "M": 34500,
    "cari": "C5",
@@ -6294,6 +6323,11 @@
    "id": "F387",
    "tarih": "2026-12-21",
    "tur": "satis_faturasi"
+  },
+  {
+   "kart": "TK229",
+   "tarih": "2026-12-22",
+   "tur": "taksit_kapat"
   },
   {
    "evrak": "E381",
@@ -6499,40 +6533,6 @@
   {
    "ay": "2026-12",
    "tur": "kdv_mahsup"
-  },
-  {
-   "cari": "C1",
-   "soz_tarihi": "2027-01-25",
-   "tarih": "2026-12-20",
-   "tur": "odeme_sozu"
-  },
-  {
-   "cari": "C4",
-   "id": "EXD1",
-   "odenen": 10000,
-   "taksitler": [
-    {
-     "tutar": 30000,
-     "vade": "2026-12-15"
-    },
-    {
-     "tutar": 30000,
-     "vade": "2027-01-15"
-    },
-    {
-     "tutar": 30000,
-     "vade": "2027-02-15"
-    }
-   ],
-   "tarih": "2026-11-15",
-   "toplam": 90000,
-   "tur": "taksit_excel",
-   "yukleme_ani": "2027-01-05T10:00:00+03:00"
-  },
-  {
-   "kart": "TK229",
-   "tarih": "2026-12-22",
-   "tur": "taksit_kapat"
   },
   {
    "karsi": "nakit",
@@ -7391,10 +7391,12 @@
   },
   {
    "ay": "2027-01",
+   "geriye_tarihli": true,
    "tur": "kdv_mahsup_geri_al"
   },
   {
    "ay": "2027-01",
+   "geriye_tarihli": true,
    "tur": "kdv_mahsup"
   },
   {

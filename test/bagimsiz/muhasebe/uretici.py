@@ -33,10 +33,10 @@ EKLI_TOHUMLAR = (4, 7)
 # ilk kaydın önüne koyar (S24 eşi) — mahsubu kilitsiz yazılmış saymanın dil karşılığı yok (README K-D 2 SONRAYA); devir değişmezi m2 (`kilitli_kopya`) mahsubu zaten muaf tutar.
 KD2_TOHUMLAR = (9,)
 # Kâhin bakımı K-D 3 (README KD3-11, KD3-15): (a) üretici giriş olaylarını TARİH SIRASIYLA yazar (`M.tarih_sirasi`; karşılaştırma §3 madde 6) — geriye tarihli giriş yalnız
-# açık sınıf (`geriye_tarihli`: Devri Yenile'den sonraki Ocak KDV mahsubu yenilemesi; Devri Yenile düzeltmeleri tanımı gereği); (b) tohum 10 (yalnız BakimKD3'te, düşük yoğunluk)
+# açık sınıf (`geriye_tarihli`: Devri Yenile'den sonraki Ocak KDV mahsubu yenilemesi; Devri Yenile düzeltmeleri tanımı gereği); (b) tohum 13 (yalnız BakimKD3'te, düşük yoğunluk)
 # rastgele sayı TÜKETMEYEN S-T2-1 ekleriyle (C6 bakiyesi 0 — S-T5-1; C7 bakiyeli): Aralık satışı + bağsız tahsilat, K sonrası (devirden önce) alış + Mahsup Et. `devirsiz()` kilidi
 # bu eklerin (kimliği "ST21") ARKASINA koyar — eşte de mahsup kilitsiz yazılır (kâhinin devirsiz eşi `kilitli_kopya`nın Mahsup Et muafiyetinin dil karşılığı).
-KD3_TOHUMLAR = (10,)
+KD3_TOHUMLAR = (13,)   # tohum 10 tarih sırasında geçersiz Değersiz Yaz (SUPHELI_YOK), 11 / 12 yakınsama (README KD3-16) — 13
 
 # Kâhin bakımı 4 (S21 A, README Y19–Y23): resmî tatil takvimi model.py'de (2429; tatil_turu). Sabit tam gün tatile düşen valör artık SERBEST (model sonraki
 # iş gününe kaydırır; bakım 3'ün kaçınması kalktı). BELİRSİZ günlerden (doğrulanmamış dinî bayram penceresi, arife dahil) kaçınma sürer: kâhin orada kural

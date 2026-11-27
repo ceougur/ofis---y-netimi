@@ -73,7 +73,7 @@
         "vade": "2026-07-01"
        },
        {
-        "belge_tarihi": "2026-11-01",
+        "belge_tarihi": "2026-05-01",
         "cari": "C3",
         "k": "kart_kalani:TK2",
         "kalan": 30000,
@@ -138,7 +138,7 @@
           "vade": "2026-07-01"
          },
          {
-          "aciklama": "Devir: TK2 (2026-11-01)",
+          "aciklama": "Devir: TK2 (2026-05-01)",
           "alacak": 0,
           "bakiye": 60000,
           "borc": 30000,
