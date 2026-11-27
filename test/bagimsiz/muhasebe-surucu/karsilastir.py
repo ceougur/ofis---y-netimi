@@ -33,6 +33,7 @@ ap.add_argument("--beklenen", required=True)
 ap.add_argument("--cikti", required=True)
 ap.add_argument("--dal", default="A")
 ap.add_argument("--siniflama", default="")
+ap.add_argument("--boz", default="")   # SÜRÜCÜ BAKIMI 6: öz denetim bozması (devir_karsilastir.boz)
 A = ap.parse_args()
 sys.path.insert(0, os.path.join(A.kok, "test", "bagimsiz", "muhasebe"))
 import model as M  # noqa: E402
@@ -45,6 +46,13 @@ else:
     P = json.load(open(A.program, encoding="utf-8"))
 B = json.load(open(A.beklenen, encoding="utf-8"))
 SIN = json.load(open(A.siniflama, encoding="utf-8")) if A.siniflama and os.path.exists(A.siniflama) else {"kurallar": []}
+# SÜRÜCÜ BAKIMI 6 (2.5.1 devir sürücüsü): devir ön izlemesi ↔ kâhinin devir raporu ayrı modülde (aynı klasör; kâhinin klasörüne yazmaz).
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import devir_karsilastir as DK  # noqa: E402
+BOZMA = DK.boz(P, A.boz) if A.boz else None
+if A.boz and not BOZMA:
+    print(f"BOZMA YAPILAMADI: {A.boz} (bu senaryoda bozulacak yer yok)")
+    sys.exit(3)
 
 ALT_ANALAR = {"101", "102", "108", "121", "300", "309"}       # programın alt hesap mizanında olan ana hesaplar
 CARI_HESAP = {"120", "320", "336", "128"}                     # cari kartı = CH + 128 (kâhin modul_defter, program Cari Mizanı)
@@ -590,12 +598,32 @@ for i, o in enumerate(olaylar, start=1):
     r = tamb.adim(bugun_olay(o), i)
     if r:
         bred[i] = r
+# SÜRÜCÜ BAKIMI 6 (2.5.1 devir sürücüsü): kâhinin DEVİR reddi (Izli devir olayını uygulamaz) kâhinin tam koşusundan (öz denetimin redleri; olay no) — program tarafı
+# ön izlemenin POST reddi ya da ön denetimin DURDURUR maddeleri (program.mjs devirOnizle). Kodlar eşleme tablosuyla (sur-rapor.md §0.2) çevrilir; AYNI = ikisi de reddetti VE
+# programın DURDURUR kodları (eşlenmiş) kâhinin koduyla aynı küme.
+DEVIR_KOD = {"acilis-olabilir": "DEVIR_ACILIS_OLABILIR", "kural-farki": "DEVIR_KURAL_FARKI"}
+for r_ in OZ.get("kahin_redler") or []:
+    if r_.get("tur") == "devir" and r_.get("olay"):
+        kred[int(r_["olay"])] = {"kod": r_["kod"], "neden": r_.get("neden", "")}
+
+
+def devir_kodlari(x):
+    return sorted({DEVIR_KOD.get(k, k) for k in str(x.get("kod") or "").split(",") if k})
+
+
 redler = []
 for i, o in enumerate(olaylar, start=1):
     x = padim.get(str(i), {})
     pr = x.get("durum") == "red"
     kr = i in kred
-    if x.get("durum") in ("uygulanmadi", "api_yok"):
+    if x.get("durum") in ("uygulanmadi", "api_yok", "bekleyen"):
+        continue
+    if o["tur"] == "devir":
+        if pr or kr:
+            pk = devir_kodlari(x) if pr else []
+            ayni = pr and kr and pk == [kred[i]["kod"]]
+            redler.append({"no": i, "tur": "devir", "id": o.get("ad", ""), "kahin": kred.get(i), "program": {"status": x.get("status"), "kod": ",".join(pk), "ileti": (x.get("ileti") or "")[:240]} if pr else None,
+                           "sonuc": "AYNI" if ayni else ("KOD_FARKLI" if pr and kr else "PROGRAM_REDDETTI" if pr else "KAHIN_REDDETTI")})
         continue
     if pr or kr:
         redler.append({"no": i, "tur": o["tur"], "id": o.get("id", ""), "kahin": kred.get(i), "program": {"status": x.get("status"), "kod": x.get("kod"), "ileti": (x.get("ileti") or "")[:240]} if pr else None,
@@ -657,10 +685,47 @@ def sinifla(senaryo, rapor, alan, anahtar):
     return None
 
 
+def bekleyen_kimlik(x):
+    """SÜRÜCÜ BAKIMI 6: devirden SONRAKİ olayın (B) kural kimliği + paketi (program devri uygulamıyor). Kimlikler kâhin README K-D tablosundan (KD1 …)."""
+    o = olaylar[int(x["no"]) - 1]
+    tur = o["tur"]
+    dv = (P.get("devirler") or {}).get(x.get("devir") or "") or {}
+    K = dv.get("K") or "9999-12-31"
+    if tur == "rapor":
+        if o.get("dosya", "canli") != "canli":
+            return "D4-ARSIV (arşiv dosyası raporu)"
+        if o["rapor"] == "bilanco":
+            return "D4-YENI-YIL-BILANCO (KD1 / S-1 gösterimi)"
+        if o["rapor"] == "hatirlatma":
+            return "D4-YENI-YIL-HATIRLATMA (KD7 Ödeme Sözü; Ç5-C)"
+        return "D4-YENI-YIL-RAPOR (yeni yıl dosyası)"
+    if tur == "devir":
+        return "D4-IKINCI-DEVIR (KD2 / KD24; S-1 aktarım)"
+    if tur == "devri_yenile":
+        return "D4-DEVRI-YENILE (N-14 / M9)"
+    if tur == "devri_geri_al":
+        return "D4-DEVRI-GERI-AL (N-15 / KD23)"
+    if tur == "cari_tur_degistir":
+        return "D4-CARI-TURU (KD21)"
+    if tur == "defter_turu_degistir":
+        return "D4-DEFTER-TURU (KD20)"
+    if tur == "odeme_sozu":
+        return "D4-ODEME-SOZU (KD7; Ç5-C)"
+    if tur in ("duzenle", "iptal", "sil", "geri_yukle"):
+        kaynak = next((y for y in olaylar if y.get("id") == o.get("kaynak")), {})
+        if (kaynak.get("tarih") or "9999") <= K:
+            return "D4-DEVIR-TABANI (KD10 / KD19: arşivdeki kayda dokunma)"
+    if (o.get("tarih") or "9999") <= K:
+        return "D4-KILITLI-DONEM (KD10: K öncesi yeni kayıt)"
+    return "D4-YENI-YIL-KAYIT (yeni yıl dosyasına kayıt)"
+
+
 def olay_sinifi(x):
     """Uygulanamayan olayın sınıfı: 'uygulanmadi' (2.5.0'da yazılacak) U; api_yok siniflama.json'dan (yoksa SINIFLANMADI)."""
     if x.get("durum") == "uygulanmadi":
         return {"sinif": "U"}
+    if x.get("durum") == "bekleyen":
+        return {"sinif": "U", "kimlik": bekleyen_kimlik(x)}
     k = sinifla(S["ad"], "olay", x["tur"], str(x["no"]))
     return {"sinif": k["sinif"], "aciklama": k.get("aciklama", "")} if k else {"sinif": "SINIFLANMADI"}
 
@@ -959,6 +1024,9 @@ for x_r, a, b, acik_r, ara_hata in rapor_sirasi:
     out["ozet"] = {s: sum(1 for x in out["satirlar"] if (x["sinif"] == s if s in ("AYNI", "U", "SINIFLANMADI", "OLCULEMEDI", "SUSMA") else s in x["sinif"].split("/"))) for s in ("AYNI", "U", "P", "K", "R", "SINIFLANMADI", "OLCULEMEDI", "SUSMA")}
     raporlar[ad] = out
 
+# SÜRÜCÜ BAKIMI 6: devir ön izlemesi ↔ kâhinin devir raporu (her devir × iki seçenek)
+raporlar.update(DK.calistir({"S": S, "P": P, "B": B, "M": M, "A": A, "tyk_satir": tyk_satir, "YOK_BUGUN": YOK_BUGUN}))
+
 for r in redler:
     if r["sonuc"] != "AYNI":
         k = sinifla(S["ad"], "red", r["tur"], str(r["no"]))
@@ -999,12 +1067,14 @@ sonuc = {
     "senaryo": S["ad"], "tz": P.get("tz"), "dal": A.dal, "bugun_dal": BUGUN.etiket(), "oz_denetim": {k: v for k, v in OZ.items() if k != "kahin_redler"},
     "olay_durumlari": dict(durumlar),
     "uygulanamayan": [dict({"no": x["no"], "tur": x["tur"], "id": x.get("id", ""), "durum": x["durum"], "neden": x.get("neden") or x.get("ileti"), "is": x.get("is")},
-                           **olay_sinifi(x)) for x in P["olaylar"] if x.get("durum") in ("api_yok", "uygulanmadi", "surucu_hatasi", "atlandi")],
+                           **olay_sinifi(x)) for x in P["olaylar"] if x.get("durum") in ("api_yok", "uygulanmadi", "surucu_hatasi", "atlandi", "bekleyen")],
     # SÜRÜCÜ BAKIMI 5: "atlandi" = programın Excel'den atladığı satır (kâhine uygulanmadı — kâhin bakımı 14 A6); sessizce geçmez: elle sınıf yoksa SINIFLANMADI (kâhinin her
     # cari anahtarı ayrı kişidir — sürücü her cariye ayrı telefon yazar — S219 = A ile atlanmamalı).
     "uyarilar": [{"no": x["no"], "tur": x["tur"], "uyari": x.get("uyari") or x.get("eksik")} for x in P["olaylar"] if x.get("uyari") or x.get("eksik")],
     "redler": redler, "adim_farklari": adim_farklari, "raporlar": raporlar, "son": son, "degismezler": degismez, "ozet": ozet,
     "etiketler": {k: {"dayanak": v[0], "is": v[1]} for k, v in ETIKET.items()},
+    "bekleyen_olay": sum(1 for x in P["olaylar"] if x.get("durum") == "bekleyen"),
+    **({"bozma": BOZMA} if BOZMA else {}),
 }
 os.makedirs(os.path.dirname(os.path.abspath(A.cikti)), exist_ok=True)
 with open(A.cikti, "w", encoding="utf-8") as f:

@@ -1217,7 +1217,7 @@ async function uygula(o, no) {
       // 06.11 19:26 B1-W). Programda sözün yolu cari hareketinin Beklenen Ödeme Tarihi'dir; kâhinin carisi düzeyindeki söz hangi harekete yazılacağını söylemez → uygulanmadı (U).
       return uygulanmadi("Ç5-C", "Ödeme Sözü yalnız Ödeme Hatırlatma elemesini değiştirir (S52 / S72 / S73) — hatırlatma Ç5-C'de; programda söz hareketin Beklenen Ödeme Tarihi (cari düzeyi yok)");
     case "devir":
-      return uygulanmadi("D2–D4", "yıl sonu devri (arşiv + yeni yıl açılışı)");
+      return devirOnizle(o);
     case "devri_yenile": {
       // Devri Yenile (D4) yok. DEVİRSİZ EŞDEĞER: düzeltmeler (ör. geç gelen Aralık faturası) tek dosyaya geçmiş tarihli kayıt olarak girilir (kâhin README:
       // "devir şirketin durumunu değiştirmez"; karşılaştırıcı kâhini de devirsiz koşar).
@@ -1235,6 +1235,55 @@ async function uygula(o, no) {
       return apiYok(`olay türü sürücüde yok: ${o.tur}`);
   }
 }
+
+// ---------------------------------------------------------------- devir ön izlemesi (SÜRÜCÜ BAKIMI 6 — 2.5.1 devir sürücüsü)
+// Programda devir henüz UYGULANMIYOR; yalnız ÖN İZLEME (hiçbir şey yazmayan DEVİR PLANI + ön denetim + Devir Raporu — server/routes/devir.mjs, yönetim ucu, şirket 001).
+// Kâhinin `devir {K, secenek, bugun?}` olayında sürücü o andaki veride ön izlemeyi İKİ cari seçeneğiyle koşar (ön izleme salt okuma: ikinci koşu ilkini değiştirmez) ve
+// planı + ön denetimi + rapor satırlarını program.json'a (`devirler[ad]`) yazar; beklenen HESAPLAMAZ (karşılaştırma karsilastir.py). Ön denetim DURDURUR varsa olay "red"
+// (kod = DURDURUR maddelerinin kodları), POST 4xx ise "red" (programın kodu). Gün: `bugun` verilmişse o gün, yoksa en az K+1 (kullanıcı devri K'den SONRA yapar; saat geri
+// alınmaz) — main döngüde `ilerle`. Program ön izlemeyi KABUL edince (DURDURUR yok) senaryo o noktada KAPANIR: devirden sonraki olaylar (yeni yıl / arşiv dosyası, Devri
+// Yenile / Geri Al, ikinci devir …) uygulanmaz, "bekleyen" diye yazılır (program devri uygulamıyor — D4).
+const SECENEK = { borc_alacak: "borc-alacak", sadece_bakiye: "sadece-bakiye" };
+const ONIZLEME_SIRKET = "sirket-001";
+async function onizleme(K, secenek) {
+  const r = await api("POST", "/api/admin/devir/preview", { company: ONIZLEME_SIRKET, cutoff: K, option: SECENEK[secenek] || secenek }, "devir:onizleme");
+  if (!r.ok) return { ok: false, status: r.status, kod: r.kod, ileti: r.ileti };
+  const id = r.data?.id;
+  for (let i = 0; i < 2400; i += 1) {
+    const j = await api("GET", `/api/admin/devir/preview/${encodeURIComponent(id)}`, undefined, "devir:onizleme-durum");
+    if (!j.ok) return { ok: false, status: j.status, kod: j.kod, ileti: j.ileti };
+    if (j.data?.state === "done") return { ok: true, status: 200, stale: Boolean(j.data.stale), sonuc: j.data.result };
+    if (j.data?.state === "failed") return { ok: false, status: j.data.error?.status || 500, kod: j.data.error?.code || "devir-preview-failed", ileti: j.data.error?.message || "" };
+    await new Promise(res => setTimeout(res, 50));
+  }
+  return { ok: false, status: 0, kod: "surucu-zaman-asimi", ileti: "ön izleme 120 sn'de bitmedi" };
+}
+async function devirOnizle(o) {
+  const v = o;
+  const ana = v.secenek || "borc_alacak";
+  const diger = ana === "borc_alacak" ? "sadece_bakiye" : "borc_alacak";
+  await altHesaplariOku();
+  const kayit = { K: v.K, secenek: ana, saat: program.saat, sonuclar: {} };
+  for (const sec of [ana, diger]) kayit.sonuclar[sec] = await onizleme(v.K, sec);
+  // Karşılaştırıcının kimlik eşlemesi (program kimliği → kâhin anahtarı): bu andaki hâl.
+  kayit.kimlik = {
+    cari: Object.fromEntries(Object.entries(ids.cari).map(([k, x]) => [x, k])),
+    urun: Object.fromEntries(Object.entries(ids.urun).map(([k, x]) => [x, k])),
+    olay: Object.fromEntries(Object.entries(ids.olay).filter(([, x]) => x).map(([k, x]) => [x, k])),
+    taksit: Object.fromEntries(Object.entries(ids.taksit).map(([k, x]) => [x, k])),
+    evrak: Object.fromEntries(Object.entries(ids.evrak).filter(([, x]) => x).map(([k, x]) => [typeof x === "object" ? x.id || JSON.stringify(x) : x, k])),
+    banka: { ...ids.banka }, kart: { ...ids.kart }, kredi: { ...ids.kredi }, pos: { ...ids.pos },
+    alt: { ...altHesap }, faturaNo: { ...faturaNo },
+  };
+  (program.devirler ||= {})[v.ad || `devir-${program.olayNo}`] = kayit;
+  const s0 = kayit.sonuclar[ana];
+  if (!s0.ok) return { durum: "red", status: s0.status, kod: s0.kod, ileti: s0.ileti, devir: v.ad };
+  const dur = s0.sonuc?.onDenetim?.durdurur || [];
+  if (dur.length) return { durum: "red", status: 409, kod: dur.map(x => x.kod).join(","), ileti: dur.map(x => `${x.baslik}: ${x.metin}`).join(" | ").slice(0, 400), devir: v.ad };
+  program.devirKapanis = { no: program.olayNo, ad: v.ad || "" };
+  return { durum: "devir", status: 200, devir: v.ad, not: "ön izleme kabul (DURDURUR yok); program devri UYGULAMIYOR — senaryo burada kapanır (sonraki olaylar bekleyen)" };
+}
+const devirGunu = o => (o.bugun ? o.bugun : program.saat > o.K ? program.saat : ertesiGun(o.K));
 
 // ---------------------------------------------------------------- okuma
 const paraMetni = metin => {
@@ -1460,6 +1509,11 @@ try {
     const o = s.olaylar[i];
     const no = i + 1;
     const kayit = { no, tur: o.tur, ...(o.id ? { id: o.id } : {}), ...(o.tarih ? { tarih: o.tarih } : {}) };
+    if (program.devirKapanis) {
+      // SÜRÜCÜ BAKIMI 6: program ön izlemeyi kabul etti — devirden SONRAKİ olay (B) uygulanmaz (program devri uygulamıyor); sessiz geçmez, karşılaştırıcı U (kural kimliği + paket).
+      olaylar.push({ ...kayit, ...(o.ad ? { ad: o.ad } : {}), ...(o.rapor ? { rapor: o.rapor, dosya: o.dosya || "canli" } : {}), durum: "bekleyen", devir: program.devirKapanis.ad, neden: `devirden sonra (olay ${program.devirKapanis.no} '${program.devirKapanis.ad}'): program devri uygulamıyor — D4` });
+      continue;
+    }
     if (o.tur === "rapor") {
       const gun = o.tarih || o.son || program.saat;
       const enBuyukGun = program.saat;
@@ -1481,7 +1535,7 @@ try {
     // SÜRÜCÜ BAKIMI 3 (B5 — s91): Excel taksit kartının `yukleme_ani` (içe aktarma anı, UTC damgası) — kullanıcı dosyayı o anda yükler; program KG-5 maddesini o anın
     // İstanbul yerel gününe yazar. Saat önce o günün olağan saatine ilerler, içe aktarma tam o anda yapılır. Önceki sürücü olayın Kayıt Tarihi'nde yüklüyordu.
     const yuklemeGunu = o.tur === "taksit_excel" && o.yukleme_ani ? new Date(Date.parse(o.yukleme_ani) + 3 * 3600000).toISOString().slice(0, 10) : "";
-    await ilerle(o.tur === "kdv_mahsup" ? ertesiAy(o.ay) : o.tur === "kural_farki_duzelt" && program.kilit ? ertesiGun(program.kilit) : yuklemeGunu || o.tarih, no);
+    await ilerle(o.tur === "kdv_mahsup" ? ertesiAy(o.ay) : o.tur === "kural_farki_duzelt" && program.kilit ? ertesiGun(program.kilit) : o.tur === "devir" ? devirGunu(o) : yuklemeGunu || o.tarih, no);
     if (yuklemeGunu) saat(o.yukleme_ani);
     const t0 = performance.now();
     let r;
