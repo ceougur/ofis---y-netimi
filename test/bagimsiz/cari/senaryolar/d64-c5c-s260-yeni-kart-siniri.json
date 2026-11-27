@@ -1,0 +1,178 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "d64-c5c-s260-yeni-kart-siniri",
+ "bugun": "2026-12-05",
+ "aciklama": "2.5.1 Ç5-C S-C5C-4 = A (KARARLAR.md §43 Y31-14): taslak 3.6 örneği (F 900, kart 600, karta bağlanmadan tahsilat 600, F2 600 → 600'lük kart AÇILIR) + 900'ü aşan kart RET; N29 taksit kartı ↔ cari kartı ↔ hatırlatma aynı borç (bugün 05.12.2026).",
+ "dayanak": "KARARLAR.md §43 Y31-14, §19 Y7-3 (G2 (b))",
+ "adimlar": [
+  {
+   "id": "c-SA",
+   "islem": "cari_ac",
+   "ad": "SA",
+   "isim": "Sabri Örnek",
+   "tarih": "2026-08-01"
+  },
+  {
+   "id": "c-SB",
+   "islem": "cari_ac",
+   "ad": "SB",
+   "isim": "Seda Aşan",
+   "tarih": "2026-08-01"
+  },
+  {
+   "id": "saf",
+   "islem": "fatura",
+   "ad": "SAF",
+   "cari": "SA",
+   "tutar": "900",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "sbf",
+   "islem": "fatura",
+   "ad": "SBF",
+   "cari": "SB",
+   "tutar": "900",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "sak",
+   "islem": "kart_ac",
+   "ad": "KSA",
+   "cari": "SA",
+   "tutar": "600",
+   "taksit": 3,
+   "ilkVade": "2026-11-01",
+   "tarih": "2026-09-02",
+   "mevcut": true
+  },
+  {
+   "id": "sbk",
+   "islem": "kart_ac",
+   "ad": "KSB",
+   "cari": "SB",
+   "tutar": "600",
+   "taksit": 3,
+   "ilkVade": "2026-11-01",
+   "tarih": "2026-09-02",
+   "mevcut": true
+  },
+  {
+   "id": "sat",
+   "islem": "tahsilat",
+   "cari": "SA",
+   "tutar": "600",
+   "tarih": "2026-09-05"
+  },
+  {
+   "id": "sbt",
+   "islem": "tahsilat",
+   "cari": "SB",
+   "tutar": "600",
+   "tarih": "2026-09-05"
+  },
+  {
+   "id": "saf2",
+   "islem": "fatura",
+   "ad": "SAF2",
+   "cari": "SA",
+   "tutar": "600",
+   "tarih": "2026-09-10"
+  },
+  {
+   "id": "sak2",
+   "islem": "kart_ac",
+   "ad": "KSA2",
+   "cari": "SA",
+   "tutar": "600",
+   "taksit": 2,
+   "ilkVade": "2026-12-01",
+   "tarih": "2026-09-10",
+   "mevcut": true
+  },
+  {
+   "id": "sbf2",
+   "islem": "fatura",
+   "ad": "SBF2",
+   "cari": "SB",
+   "tutar": "600",
+   "tarih": "2026-09-10"
+  },
+  {
+   "id": "sbk2",
+   "islem": "kart_ac",
+   "ad": "KSB2",
+   "cari": "SB",
+   "tutar": "900.01",
+   "taksit": 2,
+   "ilkVade": "2026-12-01",
+   "tarih": "2026-09-10",
+   "mevcut": true
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true,
+   "hatirlatma": {
+    "secim": [
+     "SA",
+     "SB"
+    ],
+    "elle": [],
+    "dis": {}
+   }
+  }
+ ],
+ "elleBeklenen": {
+  "adim:sak:durum": "ok",
+  "adim:sak2:durum": "ok",
+  "adim:sbk:durum": "ok",
+  "adim:sbk2:durum": "ret",
+  "k1:cari:SA:bakiye": 90000,
+  "k1:cari:SB:bakiye": 90000,
+  "k1:kart:KSA:toplam": 60000,
+  "k1:kart:KSA:odenen": 30000,
+  "k1:kart:KSA:kalan": 30000,
+  "k1:kart:KSA:taksit1:odenen": 20000,
+  "k1:kart:KSA:taksit2:odenen": 10000,
+  "k1:kart:KSA:taksit3:odenen": 0,
+  "k1:kart:KSA2:toplam": 60000,
+  "k1:kart:KSA2:odenen": 0,
+  "k1:kart:KSA2:kalan": 60000,
+  "k1:kart:KSB:odenen": 30000,
+  "k1:kart:KSB:kalan": 30000,
+  "k1:cari:SA:gecikmis": 40000,
+  "k1:cari:SB:gecikmis": 70000,
+  "k1:hatirlatma:SA:gider": true,
+  "k1:hatirlatma:SA:neden": "",
+  "k1:hatirlatma:SA:etiket": "",
+  "k1:hatirlatma:SA:vade": "2026-12-01",
+  "k1:hatirlatma:SA:tutar": 40000,
+  "k1:hatirlatma:SA:bakiye": 90000,
+  "k1:hatirlatma:SA:kalemSayisi": 2,
+  "k1:hatirlatma:SB:gider": true,
+  "k1:hatirlatma:SB:neden": "",
+  "k1:hatirlatma:SB:etiket": "",
+  "k1:hatirlatma:SB:vade": "2026-09-10",
+  "k1:hatirlatma:SB:tutar": 70000,
+  "k1:hatirlatma:SB:bakiye": 90000,
+  "k1:hatirlatma:SB:kalemSayisi": 2,
+  "k1:hatirlatma:giden": 2,
+  "k1:hatirlatma:elenen:Cari Silinmiş": 0,
+  "k1:hatirlatma:elenen:WhatsApp Mesajı İstemiyor": 0,
+  "k1:hatirlatma:elenen:Pasif Cari": 0,
+  "k1:hatirlatma:elenen:Numara": 0,
+  "k1:hatirlatma:elenen:Tedarikçi": 0,
+  "k1:hatirlatma:elenen:Şüpheli Alacağı Var": 0,
+  "k1:hatirlatma:elenen:Ödeme Sözü Var": 0,
+  "k1:hatirlatma:elenen:Gecikmiş Borç Yok": 0,
+  "k1:hatirlatma:elenen:Zaten Kuyrukta": 0,
+  "k1:hatirlatma:elenen:Sonucu Belirsiz": 0,
+  "k1:hatirlatma:elenen:Daha Önce Gönderildi": 0,
+  "k1:hatirlatma:bilgi:vadesiz": 0,
+  "k1:hatirlatma:bilgi:yeni": 0
+ },
+ "elleYok": [
+  "k1:kart:KSB2:var"
+ ]
+}
