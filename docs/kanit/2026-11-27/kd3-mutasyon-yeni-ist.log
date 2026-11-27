@@ -1,0 +1,23 @@
+temel (bozulmamış model): 292 test, 0 kırmızı
+aralık 365:383: 18 / 383 mutant
+KD3-01 S-SUR-1: POS iadesi yine AYRI borç kalemi (A şıkkı; tahsilat azalmaz)   ÖLDÜ       (4/292 test kırmızı: test_SSUR1_bagsiz_tahsilattan_sonra_bagsiz_odeme_susar, test_SSUR1_iade_tahsilati_asarsa_susar_ve_coklu_iade_toplanir, test_SSUR1_kilit_ya_da_devir_capraz_iade_susar …)
+KD3-01b S-SUR-1: kilitli / devredilmiş dönemdeki tahsilatın iadesinde susma yok ÖLDÜ       (1/292 test kırmızı: test_SSUR1_kilit_ya_da_devir_capraz_iade_susar)
+KD3-01c S-SUR-1: iade toplamı tahsilatı aşınca susma yok                       ÖLDÜ       (1/292 test kırmızı: test_SSUR1_iade_tahsilati_asarsa_susar_ve_coklu_iade_toplanir)
+KD3-01d S-SUR-1: bağsız tahsilattan sonra bağsız ödeme varken susma yok        ÖLDÜ       (1/292 test kırmızı: test_SSUR1_bagsiz_tahsilattan_sonra_bagsiz_odeme_susar)
+KD3-02 S-SUR-2: Kartı Kapat kalanının belge tarihi kapanış günü (B şıkkı)      ÖLDÜ       (4/292 test kırmızı: test_s121_a5_s220_kart_kapat_onceden_gecikmis, test_s145_kd3_kart_kapat_belge_tarihi, test_s146a_kd3_bm5_k_sonrasi_kart_kapat_devirli …)
+KD3-03 S-UZ-1: devir kartının K'ye kadar ödeneni yeni yılın tahsilat toplamına girer (B şıkkı) ÖLDÜ       (1/292 test kırmızı: test_s147_kd3_uzman_ilk_kabul_raporlar)
+KD3-04 S-KD2-3: etkin Kural Farkı Düzeltme Fişi varken Kilidi Aç geçer         ÖLDÜ       (4/292 test kırmızı: test_KD2_8_kilit_ac_etkin_fisle_reddedilir_ve_devir_tabani, test_SKD23_kilidi_ac_red_hicbir_sey_degistirmez, test_s148a_kd3_kilidi_ac_etkin_fis_kilit_K_oncesi …)
+KD3-05 S-T5-1: bakiyesi 0 carinin ayrılmış devir kalemleri yeni yıl kuyruğuna yüklenmez ÖLDÜ       (2/292 test kırmızı: test_s149a_kd3_st51_bakiye_sifir_sadece_bakiye, test_s149b_kd3_st51_bakiye_sifir_borc_alacak)
+KD3-05b S-T5-1: Devir Raporu bakiyesi 0 carinin ayrılmış kalemini / net satırını yazmaz ÖLDÜ       (4/292 test kırmızı: test_ST21_bakiyesi_sifir_carinin_ayrilmis_kalemleri_devir_satirinda, test_KD3_rastgele_tohum_ekleri, test_s149a_kd3_st51_bakiye_sifir_sadece_bakiye …)
+KD3-07 uzman (4): devir stok değeri ürün ürün değil — toplam ilk ürüne         ÖLDÜ       (8/292 test kırmızı: test_KD2_rastgele_tohum_ekleri, test_KD3_rastgele_tohum_ekleri, test_s150_kd3_stok_urun_urun_devir …)
+KD3-08 uzman (5): devir evrak açılışında alınan / verilen yönü karışır         ÖLDÜ       (1/292 test kırmızı: test_s27_devir_yoldaki_supheli_evrak_taksit)
+KD3-09 BM-5: devir kartı yeni yılda yapılan Kartı Kapat'la yükleme anında kapalı sayılır (kapanış olayı etkisiz) ÖLDÜ       (1/292 test kırmızı: test_s146a_kd3_bm5_k_sonrasi_kart_kapat_devirli)
+KD3-10 §3 madde 5: kalemsiz iadenin miktarı stoğa dönmez                       ÖLDÜ       (2/292 test kırmızı: test_kalemsiz_iade_miktari_cok_kalemli_asilda_urun_gerekir, test_s153_kd3_kalemsiz_iade_miktari)
+KD3-11 §3 madde 6: üretici olayları tarih sırasıyla yazmaz (K öncesi olay K sonrasından sonra) ÖLDÜ       (1/292 test kırmızı: test_uretici_olaylari_tarih_sirasiyla)
+KD3-12 BM-6: ödeme rolündeki açık kalemin devir vadesi K+1 (asıl gün değil)    ÖLDÜ       (1/292 test kırmızı: test_s152_kd3_bm6_odeme_kalemi_devir)
+KD3-14 KD3-17 (iv): devirli Açık Faturalar ayrışmasında susma yok              ÖLDÜ       (1/292 test kırmızı: test_KD3_AF_kismi_mahsup_acik_faturalar_susar)
+KD3-15 KD3-17 (iii): POS hesabı düzeyindeki Devir Kapanışı sınıra girmez       ÖLDÜ       (1/292 test kırmızı: test_devir_kapanisi_pos_hesabi_duzeyi)
+KD3-17 S-UZ-1 / 03.10.2026: Excel'den gelen önceden ödenen tahsilat toplamına girmez ÖLDÜ       (1/292 test kırmızı: test_s147_kd3_uzman_ilk_kabul_raporlar)
+# tests 18
+# pass 18
+# fail 0

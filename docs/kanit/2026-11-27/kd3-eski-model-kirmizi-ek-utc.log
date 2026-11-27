@@ -1,0 +1,25 @@
+F
+======================================================================
+FAIL: test_SSUR1_bagsiz_tahsilattan_sonra_bagsiz_odeme_susar (__main__.BakimKD3.test_SSUR1_bagsiz_tahsilattan_sonra_bagsiz_odeme_susar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd3-n/eski-kirmizi2/test_model.py", line 1728, in test_SSUR1_bagsiz_tahsilattan_sonra_bagsiz_odeme_susar
+    self.assertEqual((g["gecikmis"], [x["neden"] for x in g.get("kahin_susuyor", [])]), (0, ["SSUR1_SONRAKI_BAGSIZ"]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (5000, []) != (0, ['SSUR1_SONRAKI_BAGSIZ'])
+
+First differing element 0:
+5000
+0
+
+- (5000, [])
++ (0, ['SSUR1_SONRAKI_BAGSIZ'])
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+FAILED (failures=1)
+# tests 1
+# pass 0
+# fail 1
+# skipped 0
