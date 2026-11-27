@@ -269,6 +269,11 @@ const PREPAID_MAX_PASSES = 400;
 const PREPAID_WORK_BUDGET = 20_000; // geçiş × cari satırı
 export const prepaidPassLimit = lineCount => Math.max(PREPAID_MIN_PASSES, Math.min(PREPAID_MAX_PASSES, Math.floor(PREPAID_WORK_BUDGET / Math.max(1, lineCount))));
 
+// Karar (3) ölçümü: hedefin kilit gününe kadar BAĞSIZ kapanmış kısmı (Otomatik / kilitli dönem kapanışları). 2.5.1 KİLİT PAKETİ (S-T4-1 = A, ödenecek yönü): NET görünümde kapanan
+// her zaman borç (+) kalemidir — alacak yönlü hedef (alış faturası, alış kartı) bağsız Ödeme'yle kapanınca kapanış hedefte TERS kayıt olarak durur (freeClosures'a girmez). Önceden
+// yalnız freeClosures okunuyordu: alış faturasının kilitli dönemdeki bağsız kapanışı 0 ölçülüyor, kilitten sonraki bağlı Ödeme kilitli kapanışı kaydırıyordu (fatura durumu doğruydu).
+const freeClosedBy = (target, lock) => (target ? target.closures.filter(c => (c.mode === "auto" || c.mode === "locked") && c.date <= lock).reduce((sum, c) => sum + c.amount, 0) : 0);
+
 function runQueue(input, mode, pieces) {
   let forced = coverForcing(input, mode, pieces);
   let state = queueOnce(input, mode, null, { pieces, forced });
@@ -297,14 +302,21 @@ function runQueue(input, mode, pieces) {
   if (state.lockLinks.length) {
     const probe = queueOnce(input, mode, new Map(state.lockLinks.map(link => [link.id, null])), { pieces, forced, prepaid });
     const caps = new Map();
+    const fixedBy = new Map();
     for (const link of state.lockLinks) {
       const target = probe.itemByKey.get(link.targetKey);
       // Ç5-B tur 2b-2 (S99 = A): FATURA DURUMU (G2) da tek kuyruktan — taksitli faturanın kendi kartının taksitleri bağsız parayla da kapanır (assemble), karar (3)'ün koruduğu
       // "kilitli dönemde bağsız kapanmış" kısım G2'de de vardır: tur 2a'nın "side + ownCard" istisnası (G2'de bağsız kapanış sayılmıyordu; mutabakat yıl dönümü tohum 39 —
       // kart tahsilatı kilitle serbest kalınca fatura açık kalıyordu) KALKTI; o durumda fatura avansla kapanmış görünür. İki görünüm aynı ölçümü kullanır.
-      const closedByL = target ? target.freeClosures.filter(c => c.date <= link.lock).reduce((sum, c) => sum + c.amount, 0) : 0;
+      const closedByL = freeClosedBy(target, link.lock);
       caps.set(link.id, closedByL);
+      // 2.5.1 KİLİT PAKETİ — S-T4-1 = A (kullanıcı 27.11 18:16 UTC; karar 28 = A'nın ÖLÇÜM ANI): sınır hedefin kilit anındaki GERÇEK durumundan — bağsız kapanış (yukarıda) + kilit
+      // duyarlı OLMAYAN kapatıcıların (iade → asıl fatura, kilitten önce kurulmuş bağ, peşin, Mahsup Et) payı. Önceden ikincisi bağın kendi sırasındaki ANLIK kapanışlardan okunuyordu:
+      // iade (sıra 4) bağdan (sıra 3) SONRA uygulandığı için sayılmıyor, bağ kilitli dönemde bağsız kapanmış kısmı kaydırıyordu (D3 tur 4 tohum 11: 128,00 → 408,00 / 1.117,40 yerine
+      // 280,00 / 1.245,40). Ölçüm geçişinde kilit duyarlı bağlar 0 alır; geri kalan kapatıcılar sınırlı geçişte de aynıdır (bağ yalnız kilit anındaki AÇIK kısmı alır, onlara yer kalır).
+      fixedBy.set(link.id, target ? target.closures.filter(c => !c.reverse && c.mode !== "auto" && c.mode !== "locked").reduce((sum, c) => sum + c.amount, 0) : 0);
     }
+    caps.fixed = fixedBy;
     // 2.5.0 Uzun Doğrulama düzeltmesi (kullanıcının koşulu "kalemler toplamı = cari bakiyesi HER durumda tutar"; mutabakat tohum 2 / 3): sınırlı geçiş bağın serbest kalan
     // kısmını BAĞSIZ para yapar — bu para bir Mevcut Borç kartının taşıdığı borcu kart açılmadan kapatabilir (kilitli dönemde kapanmış kart taksitine sonradan alınan kart
     // tahsilatı → aynı gün açılan başka kartın borcu). Yukarıdaki S101 ölçümü sınırsız geçişlerde yapıldığı için bu kapanışı görmüyordu: kart hiçbir şey tüketmiyor, taksiti
@@ -323,7 +335,7 @@ function runQueue(input, mode, pieces) {
       let changed = false;
       for (const link of state.lockLinks) {
         const target = cappedState.itemByKey.get(link.targetKey);
-        const actual = target ? target.freeClosures.filter(c => c.date <= link.lock).reduce((sum, c) => sum + c.amount, 0) : 0;
+        const actual = freeClosedBy(target, link.lock);
         if (actual < caps.get(link.id)) {
           caps.set(link.id, actual);
           changed = true;
@@ -553,7 +565,13 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     if (!lockCaps || !lockCaps.has(link.id)) return Infinity;
     const closedByL = lockCaps.get(link.id);
     if (closedByL === null) return 0; // ölçüm geçişi: bağ serbest
-    return Math.max(0, target.amount - closedByL - target.closures.filter(c => c.mode !== "auto" && c.mode !== "locked").reduce((sum, c) => sum + c.amount, 0));
+    // S-T4-1 = A (runQueue): kilit anındaki açık kısım = tutar − kilit gününe kadar bağsız kapanan − kilit duyarlı olmayan kapatıcıların payı (ölçüm geçişinden) − bu geçişte kilit
+    // duyarlı bağların zaten aldığı (sınırlar runQueue'nun ölçümünden: caps değeri bağsız kapanış, caps.fixed öbür kapatıcılar).
+    return Math.max(0, target.amount - closedByL - (lockCaps.fixed?.get(link.id) || 0) - (target.lockTaken || 0));
+  };
+  // Kilit duyarlı bağın bu geçişte hedefe yazdığı (linkCap'in "zaten aldığı"; aynı hedefe birden çok bağ — aynı gün iki bağlı tahsilat, bağ + kart tahsilatı).
+  const lockTook = (id, target, take) => {
+    if (take > 0 && lockCaps?.has(id)) target.lockTaken = (target.lockTaken || 0) + take;
   };
   const noteLink = link => {
     const note = noteItems.get(link.noteKey);
@@ -588,6 +606,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     if (take > 0) {
       close(a, payer, take, "offset");
       close(b, payer, take, "offset");
+      lockTook(`off:${offset.id}`, a, take);
     }
   }
   // 1: faturaya bağlı ödemeler; 1c kart tahsilatı (taksitli faturanın kart tahsilatı da faturaya bağlı ödemedir); en son iadelerin asıl faturaya mahsubu (K1: "iadeler bağlı
@@ -653,6 +672,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
         else if (!lockCaps) lockLinks.push({ id: link.id, targetKey: target.key, lock });
       }
       close(target, link.from, take, "linked");
+      lockTook(link.id, target, take);
       if (take < avail) link.from.lockFreed = true; // karar (3): kilitli dönemde bağsız kapanmış hedef açılmaz, bağın o kısmı bağsız dağılır
       // Faturaya bağlı ödemenin faturayı aşan kısmı (v2.1.0 "excess"; bağsız dağılır).
       if (link.from.left - Math.max(0, blocked) > 0) target.linkOverflow = (target.linkOverflow || 0) + link.from.left - Math.max(0, blocked);
@@ -689,6 +709,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
         else if (!lockCaps) lockLinks.push({ id: linkId, targetKey: inst.key, lock });
       }
       close(inst, own, take, "linked");
+      lockTook(linkId, inst, take);
       p.targeted = take;
       targets.push({ p, inst, own });
     }
@@ -734,6 +755,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
           else if (!lockCaps && !lockLinks.some(link => link.id === linkId)) lockLinks.push({ id: linkId, targetKey: inst.key, lock });
         }
         close(inst, payer, take, "linked");
+        lockTook(linkId, inst, take);
       }
       if (payer.left > 0 && card.kind === "own" && card.invoiceId) {
         const doc = itemByKey.get(`inv:${card.invoiceId}`);
