@@ -2653,8 +2653,18 @@ class Model:
                 for q in sorted((r for r in R if r.get("hedef") == had), key=lambda r: (r["d"], r["s"])):
                     x = min(hk["kalan"], q["kalan"])
                     if cap28 is not None and had in cap28 and gec_(q["d"]) and not (self.mut == 401 and hedefler is alis):
+                        x0_ = x
                         x = min(x, cap28[had])
                         cap28[had] -= x
+                        if self.mut == 399 and x < x0_:
+                            # mutant 399: fazlası bağsız değil — zamandan bağımsız, hedeften sonraki aynı yönlü açık kalemlere (S2) bağ gibi
+                            fz_ = q["kalan"] - x
+                            for r_ in sorted((r_ for r_ in R if r_["sinif"] == "y" and r_["yon"] == hk["yon"] and r_["ad"] != had and r_["kalan"] > 0),
+                                             key=lambda r_: self._anahtar250(r_["v"], r_["d"], r_["s"])):
+                                y_ = min(fz_, r_["kalan"])
+                                r_["kalan"] -= y_
+                                q["kalan"] -= y_
+                                fz_ -= y_
                     hk["kalan"] -= x
                     q["kalan"] -= x
                     if q["kalan"] > 0 and q["yon"] == "A":

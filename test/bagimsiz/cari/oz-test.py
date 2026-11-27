@@ -173,7 +173,7 @@ def _ay_sonra(iso, n):
     return "%04d-%02d-%02d" % (y, a, min(g, son))
 
 
-def saf_net(m, cari, netles=True):
+def saf_net(m, cari, netles=True, kesim=None):
     """C16.2 / C16.3 + bakım 5 (§17 Y5-1) + bakım 6 (§18 Y6-1 / Y6-2 / Y6-3)'ün saf okuması (model.py'den bağımsız yazıldı). Bakım 6: S102 A — ödeme önceki GÜNLERİN netleşmesini
     en yeniden başlayarak geri alır, aynı günün netleşmesi kalır; açılan karşı kalem ödeme bitince o gün açık karşı satırlara uygulanır (bakım 5'in K1 "en sonda yeniden kur" okuması
     S102 B'dir — kaldırıldı); S103 A — verilen avansın kalemle kapanışı kesin (geri alınan yalnız iki kalemin netleşmesi); S104 A — tek vade sırası; S99 A — taksitli faturanın
@@ -206,12 +206,19 @@ def saf_net(m, cari, netles=True):
     for on, o in m.odemeler.items():
         if o["cari"] == cari and o["aktif"]:
             S.append([1, False, o["tarih"], o["tarih"], (o["seq"], 0), o["tutar"], on, o["fatura"], None])
+    if kesim:
+        S = [x for x in S if x[2] <= kesim]  # bakım 32 (§44 Y32-4): L itibarıyla açık kısmın saf hesabı — yalnız ≤ L satırlar
+    L = "" if kesim else (getattr(m, "kilit", "") or "")
+    sinir = saf_net(m, cari, netles=False, kesim=L)[3] if L else {}  # L itibarıyla açık kısım: kalemler netleşmeden (belge görünümü)
     kalem = {s[6]: s for s in S if s[1]}
     for s in sorted((x for x in S if not x[1] and x[7] in kalem), key=lambda x: (x[2], x[4])):
         hedef = kalem[s[7]]
         if hedef[0] == s[0] or s[7] not in m.faturalar:
             continue  # bağ yalnız karşı yönlü (taksitsiz) faturaya (tahsilat → satış, ödeme → alış)
         x = min(hedef[5], s[5])
+        if L and s[2] > L and hedef[2] <= L:
+            x = min(x, sinir.get(s[7], 0))  # bakım 32 (§44 Y32-4): > L bağ ≤ L faturanın L itibarıyla açık kısmını aşmaz; fazlası kendi gününde bağsız
+            sinir[s[7]] = sinir.get(s[7], 0) - x
         hedef[5] -= x
         s[5] -= x
     sira = sorted(range(len(S)), key=lambda i: (S[i][2], 0 if S[i][1] else 1, S[i][4]))
