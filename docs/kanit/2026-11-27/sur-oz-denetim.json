@@ -1,0 +1,32 @@
+{
+  "ad": "sur-oz-denetim",
+  "komut": "python3 -I test/bagimsiz/muhasebe-surucu/devir_oz_denetim.py --kok . --cikti /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/sur-ajan/sur-devir-son-cikti",
+  "commit": "244616a837bb4d0658f6b9b996872a9724c66040",
+  "dal": "worktree-agent-ae02d026ae52fa58b",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v880 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-11-27T15:35:39.038Z",
+  "sure_sn": 4.9,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 12,
+    "gecen": 12,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/sur-ajan/kanit/2026-11-27/sur-oz-denetim.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ae02d026ae52fa58b",
+  "ham_cikti_sha256": "9a6205d1e787f1582739a679ee9519cd99e8cf5067da77903aab158a79153a7e",
+  "ham_cikti_bayt": 4106
+}

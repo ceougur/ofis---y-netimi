@@ -1,0 +1,63 @@
+| Senaryo | AYNI | U | P | K | R | SUSMA | OLCULEMEDI | SINIFLANMADI | Devir reddi (kâhin ↔ program) | Bekleyen olay | İstanbul |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| rastgele-1 | 294 | 0 | 0 | 0 | 0 | 0 | 34 | 0 | — | 54 | aynı |
+| rastgele-2 | 260 | 0 | 0 | 0 | 10 | 0 | 34 | 0 | — | 59 | aynı |
+| rastgele-3 | 302 | 0 | 0 | 0 | 0 | 0 | 34 | 0 | — | 51 | aynı |
+| rastgele-7 | 232 | 0 | 0 | 0 | 0 | 18 | 52 | 0 | — | 56 | aynı | öncesi: {'OLCULEMEDI': 3}
+| s04-gider-yansitma-stopaj-devir | 120 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 4 | aynı |
+| s122-kd-kredi-devri | 54 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 5 | aynı |
+| s123-kd-hesapsiz-acilis-oncesi-devir | 70 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 2 | aynı |
+| s124a-kd-acilis-olabilir-onay-devir | 82 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | #3:DEVIR_ACILIS_OLABILIR↔DEVIR_ACILIS_OLABILIR=AYNI | 2 | aynı |
+| s124b-kd-acilis-olabilir-ret-devir | 74 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | #3:DEVIR_ACILIS_OLABILIR↔DEVIR_ACILIS_OLABILIR=AYNI | 2 | aynı |
+| s125-kd-kural-farki-devir | 70 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | #4:DEVIR_KURAL_FARKI↔DEVIR_KURAL_FARKI=AYNI | 3 | aynı |
+| s126-kd-excel-karti-devir | 58 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | — | 6 | aynı |
+| s127-kd-kapali-odenmis-kart-devir | 92 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | — | 5 | aynı |
+| s128-kd-degersiz-alacak-devir | 54 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 4 | aynı |
+| s129-kd-k-oncesi-kayit-devir-tabani | 90 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 8 | aynı |
+| s130-kd-esmm-defter-turu-devir | 118 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 5 | aynı |
+| s131-kd-cari-turu-devir | 54 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 5 | aynı |
+| s132-kd-odeme-sozu-devir | 54 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 4 | aynı |
+| s133-kd-geri-al-yeniden-devir | 70 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 3 | aynı |
+| s134-kd-ikinci-yil-devri-kar | 54 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 8 | aynı |
+| s135-kd-ikinci-yil-devri-zarar | 54 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 4 | aynı |
+| s21-devir-ayni-adli-iki-cari | 78 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 2 | aynı |
+| s22-devir-temel | 144 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 6 | aynı |
+| s23-devir-pos-valor-kg6 | 38 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 3 | aynı |
+| s24-devir-eksi-stok-kg9 | 94 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 4 | aynı |
+| s25-devir-onceki-yil-kg12 | 122 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 3 | aynı |
+| s26a-devir-borc-ve-alacaklari-aktar | 70 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 2 | aynı |
+| s26b-devir-sadece-bakiyeyi-aktar | 70 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 2 | aynı |
+| s27-devir-yoldaki-supheli-evrak-taksit | 134 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | — | 7 | aynı |
+| s28-devri-yenile-kg7 | 80 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 9 | aynı |
+| s29-devri-geri-al | 70 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 3 | aynı |
+| s31-eslestirme-sonra-devir | 102 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 1 | aynı |
+| s32-yil-donumu-29-subat | 80 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | #12:DEVIR_K_31_ARALIK↔DEVIR_K_31_ARALIK=AYNI #13:DEVIR_K_GELECEK↔DEVIR_K_GELECEK=AYNI | 4 | aynı |
+| s34-ocakta-aralik-iadesi | 100 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 5 | aynı |
+| s39-mahsup-acik-kalem | 54 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 0 | aynı |
+| s45-m2-devirde-gecikmis-ayni | 70 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 7 | aynı |
+| s46-m3-m12-tek-net-satir-ekstre | 94 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 2 | aynı |
+| s47-m4-onceki-yil-kilitli | 138 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 6 | aynı |
+| s48-m5-eksi-stok-devri | 82 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 5 | aynı |
+| s50-m13-supheli-devir | 64 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | — | 6 | aynı |
+| s56-r3-kilitli-bag | 62 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 3 | aynı |
+| s63-s11-kilitli-karsiliksiz | 62 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 11 | aynı |
+| s66-s18-avans-evrak-karsiliksiz | 90 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 4 | aynı |
+| s72-s21-pos-valor-resmi-tatil | 46 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 2 | aynı |
+| s73-s24-devir-k-kilidi | 70 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 12 | aynı |
+
+TOPLAM: {'UTC:AYNI': 4270, 'UTC:OLCULEMEDI': 160, 'Europe-Istanbul:AYNI': 4270, 'Europe-Istanbul:OLCULEMEDI': 160, 'UTC:R': 10, 'Europe-Istanbul:R': 10, 'UTC:SUSMA': 18, 'Europe-Istanbul:SUSMA': 18, 'UTC:P': 4, 'Europe-Istanbul:P': 4}
+RED: {('UTC', 'AYNI'): 5, ('Europe-Istanbul', 'AYNI'): 5}
+
+BEKLEYEN kimlik → senaryo / olay (UTC):
+- D4-ARSIV (arşiv dosyası raporu): 20 senaryo, 40 olay
+- D4-CARI-TURU (KD21): 1 senaryo, 2 olay
+- D4-DEFTER-TURU (KD20): 1 senaryo, 1 olay
+- D4-DEVIR-TABANI (KD10 / KD19: arşivdeki kayda dokunma): 1 senaryo, 4 olay
+- D4-DEVRI-GERI-AL (N-15 / KD23): 2 senaryo, 2 olay
+- D4-DEVRI-YENILE (N-14 / M9): 6 senaryo, 7 olay
+- D4-IKINCI-DEVIR (KD2 / KD24; S-1 aktarım): 3 senaryo, 3 olay
+- D4-KILITLI-DONEM (KD10: K öncesi yeni kayıt): 1 senaryo, 1 olay
+- D4-YENI-YIL-BILANCO (KD1 / S-1 gösterimi): 27 senaryo, 30 olay
+- D4-YENI-YIL-HATIRLATMA (KD7 Ödeme Sözü; Ç5-C): 3 senaryo, 5 olay
+- D4-YENI-YIL-KAYIT (yeni yıl dosyasına kayıt): 18 senaryo, 204 olay
+- D4-YENI-YIL-RAPOR (yeni yıl dosyası): 35 senaryo, 100 olay
