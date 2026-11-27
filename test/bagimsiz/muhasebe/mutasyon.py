@@ -792,7 +792,9 @@ def kos(src):
     for sinif in (tm.Yardimci, tm.OlayMaddeleri, tm.Bakim12, tm.Bakim13, tm.Bakim14, tm.BakimKD, tm.BakimKD2, tm.ElleSenaryolar, tm.Rastgele, tm.DegismezDenetcileri):  # SenaryoHijyeni, Dosyalar hariç (Bakim12 / Bakim13 / Bakim14 / BakimKD / BakimKD2: bakım 12 / 13 / 14 / K-D / K-D 2)
         suite.addTests(yukleyici.loadTestsFromTestCase(sinif))
     with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
-        r = unittest.TextTestRunner(stream=io.StringIO(), verbosity=0).run(suite)
+        # K-D 2: MUTASYON_HIZLI=1 ilk kırmızıda durur (failfast; ölü mutantın kırmızı test sayısı 1 görünür, sağ kalan yine bütün testleri koşar) — yüklü makinede
+        # 40 dk parçaya sığmak için; varsayılan (değişkensiz) eski davranış
+        r = unittest.TextTestRunner(stream=io.StringIO(), verbosity=0, failfast=os.environ.get("MUTASYON_HIZLI") == "1").run(suite)
     adlar = [t.id().split(".")[-1] for t, _ in r.failures + r.errors]
     return r.testsRun, adlar
 

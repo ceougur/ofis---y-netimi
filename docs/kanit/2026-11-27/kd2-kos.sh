@@ -40,6 +40,6 @@ case "$1" in
     while [ $# -ge 2 ]; do bash "$0" mut "$tz" "$1" "$2"; shift 2; done ;;
   eski)  # yeni senaryolar + testler, ESKİ (K-D sonu) model — kırmızılar beklenen nedenle mi
     k UTC kd2-eski-model-kirmizi-utc 1800 python3 -I "$ND/eski-kirmizi/test_model.py" ;;
-  mut)
+  mut)   # MUTASYON_HIZLI ortamdan geçer
     MUTASYON_ARALIK=$3 k "$2" "kd2-mutasyon$4-$(e_of "$2")" 2400 python3 -I test/bagimsiz/muhasebe/mutasyon.py ;;
 esac
