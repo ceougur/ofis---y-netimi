@@ -248,6 +248,11 @@ def d66():
     b("k2:hareket:ab:kalan", tl(400))
     b("k2:fatura:AF2:acik", tl(200))
     b("k2:fatura:AF4:acik", tl(300))
+    # G1 (bakım 7 senaryo düzeni): seriden numara alan belgeler adım listesinde TARİH sırasıyla — kilitli dönem bloğu (cari açılışlarından kilit adımına) tarihe göre (kararlı) sıralanır;
+    # her carinin kendi kayıtları ayrı günlerde olduğu için değerler DEĞİŞMEZ (öz test G1 bulgusu, ilk koşudan sonra — açıkça)
+    i0 = sum(1 for x in A if x["islem"] == "cari_ac")
+    ik = next(i for i, x in enumerate(A) if x["id"] == "kilit1")
+    A[i0:ik] = sorted(A[i0:ik], key=lambda x: x["tarih"])
     return {
         "dil": "destekofis-cari/3",
         "ad": "d66-c5c-m28-kilit-siniri-bag",

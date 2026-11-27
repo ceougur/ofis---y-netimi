@@ -77,47 +77,6 @@
    "tur": "tedarikci"
   },
   {
-   "id": "tf",
-   "islem": "fatura",
-   "ad": "TF",
-   "cari": "T",
-   "tutar": "350,40",
-   "adet": 2,
-   "tarih": "2026-12-01"
-  },
-  {
-   "id": "tb",
-   "islem": "borc",
-   "cari": "T",
-   "tutar": "1245,40",
-   "tarih": "2026-12-05",
-   "vade": "2027-01-19"
-  },
-  {
-   "id": "ti",
-   "islem": "iade",
-   "ad": "TI",
-   "fatura": "TF",
-   "adet": 1,
-   "tarih": "2026-12-10"
-  },
-  {
-   "id": "th",
-   "islem": "tahsilat",
-   "cari": "T",
-   "tutar": "175,20",
-   "tarih": "2026-12-15",
-   "yol": "havale"
-  },
-  {
-   "id": "tf2",
-   "islem": "fatura",
-   "ad": "TF2",
-   "cari": "T",
-   "tutar": "408",
-   "tarih": "2026-12-22"
-  },
-  {
    "id": "ff1",
    "islem": "fatura",
    "ad": "FF1",
@@ -133,12 +92,13 @@
    "tarih": "2026-11-20"
   },
   {
-   "id": "ff2",
-   "islem": "borc",
-   "cari": "F",
-   "tutar": "10000",
-   "tarih": "2026-12-05",
-   "vade": "2027-03-31"
+   "id": "tf",
+   "islem": "fatura",
+   "ad": "TF",
+   "cari": "T",
+   "tutar": "350,40",
+   "adet": 2,
+   "tarih": "2026-12-01"
   },
   {
    "id": "kf1",
@@ -149,35 +109,70 @@
    "tarih": "2026-12-01"
   },
   {
-   "id": "kb",
-   "islem": "borc",
-   "cari": "K",
-   "tutar": "1000",
-   "tarih": "2026-12-02",
-   "vade": "2027-02-28"
-  },
-  {
-   "id": "kp",
-   "islem": "tahsilat",
-   "cari": "K",
-   "tutar": "600",
-   "tarih": "2026-12-10"
-  },
-  {
-   "id": "kf2",
-   "islem": "fatura",
-   "ad": "KF2",
-   "cari": "K",
-   "tutar": "500",
-   "tarih": "2026-12-20"
-  },
-  {
    "id": "cf",
    "islem": "fatura",
    "ad": "CF",
    "cari": "C",
    "tutar": "900",
    "tarih": "2026-12-01"
+  },
+  {
+   "id": "gf1",
+   "islem": "fatura",
+   "ad": "GF1",
+   "cari": "G",
+   "tutar": "1000",
+   "tarih": "2026-12-01"
+  },
+  {
+   "id": "hf1",
+   "islem": "fatura",
+   "ad": "HF1",
+   "cari": "H",
+   "tutar": "1000",
+   "tarih": "2026-12-01"
+  },
+  {
+   "id": "df1",
+   "islem": "fatura",
+   "ad": "DF1",
+   "cari": "D",
+   "tutar": "1000",
+   "tarih": "2026-12-01"
+  },
+  {
+   "id": "ef1",
+   "islem": "fatura",
+   "ad": "EF1",
+   "cari": "E",
+   "tutar": "1000",
+   "tarih": "2026-12-01"
+  },
+  {
+   "id": "if1",
+   "islem": "fatura",
+   "ad": "IF1",
+   "cari": "I",
+   "tutar": "1000",
+   "tarih": "2026-12-01",
+   "adet": 2
+  },
+  {
+   "id": "af1",
+   "islem": "fatura",
+   "ad": "AF1",
+   "cari": "A",
+   "tur": "alis",
+   "tutar": "1000",
+   "tarih": "2026-12-01"
+  },
+  {
+   "id": "kb",
+   "islem": "borc",
+   "cari": "K",
+   "tutar": "1000",
+   "tarih": "2026-12-02",
+   "vade": "2027-02-28"
   },
   {
    "id": "ck",
@@ -191,66 +186,12 @@
    "mevcut": true
   },
   {
-   "id": "cx",
-   "islem": "borc",
-   "cari": "C",
-   "tutar": "300",
-   "tarih": "2026-12-03",
-   "vade": "2027-01-05"
-  },
-  {
-   "id": "cp",
-   "islem": "tahsilat",
-   "cari": "C",
-   "tutar": "300",
-   "tarih": "2026-12-15"
-  },
-  {
-   "id": "gf1",
-   "islem": "fatura",
-   "ad": "GF1",
-   "cari": "G",
-   "tutar": "1000",
-   "tarih": "2026-12-01"
-  },
-  {
    "id": "gb",
    "islem": "borc",
    "cari": "G",
    "tutar": "1000",
    "tarih": "2026-12-02",
    "vade": "2027-02-28"
-  },
-  {
-   "id": "gp",
-   "islem": "tahsilat",
-   "cari": "G",
-   "tutar": "1000",
-   "tarih": "2026-12-10"
-  },
-  {
-   "id": "gf2",
-   "islem": "fatura",
-   "ad": "GF2",
-   "cari": "G",
-   "tutar": "500",
-   "tarih": "2026-12-20"
-  },
-  {
-   "id": "gt",
-   "islem": "tahsilat",
-   "cari": "G",
-   "tutar": "1000",
-   "tarih": "2026-12-31",
-   "fatura": "GF1"
-  },
-  {
-   "id": "hf1",
-   "islem": "fatura",
-   "ad": "HF1",
-   "cari": "H",
-   "tutar": "1000",
-   "tarih": "2026-12-01"
   },
   {
    "id": "hb",
@@ -261,66 +202,12 @@
    "vade": "2027-02-28"
   },
   {
-   "id": "hp",
-   "islem": "tahsilat",
-   "cari": "H",
-   "tutar": "1000",
-   "tarih": "2026-12-10"
-  },
-  {
-   "id": "hf2",
-   "islem": "fatura",
-   "ad": "HF2",
-   "cari": "H",
-   "tutar": "500",
-   "tarih": "2026-12-20"
-  },
-  {
-   "id": "ht",
-   "islem": "tahsilat",
-   "cari": "H",
-   "tutar": "1000",
-   "tarih": "2027-01-05",
-   "fatura": "HF1"
-  },
-  {
-   "id": "df1",
-   "islem": "fatura",
-   "ad": "DF1",
-   "cari": "D",
-   "tutar": "1000",
-   "tarih": "2026-12-01"
-  },
-  {
    "id": "db",
    "islem": "borc",
    "cari": "D",
    "tutar": "1000",
    "tarih": "2026-12-02",
    "vade": "2027-02-28"
-  },
-  {
-   "id": "dp",
-   "islem": "tahsilat",
-   "cari": "D",
-   "tutar": "1000",
-   "tarih": "2026-12-10"
-  },
-  {
-   "id": "df2",
-   "islem": "fatura",
-   "ad": "DF2",
-   "cari": "D",
-   "tutar": "500",
-   "tarih": "2026-12-20"
-  },
-  {
-   "id": "ef1",
-   "islem": "fatura",
-   "ad": "EF1",
-   "cari": "E",
-   "tutar": "1000",
-   "tarih": "2026-12-01"
   },
   {
    "id": "eb",
@@ -331,60 +218,12 @@
    "vade": "2027-02-28"
   },
   {
-   "id": "ep",
-   "islem": "tahsilat",
-   "cari": "E",
-   "tutar": "1000",
-   "tarih": "2026-12-10"
-  },
-  {
-   "id": "ef2",
-   "islem": "fatura",
-   "ad": "EF2",
-   "cari": "E",
-   "tutar": "500",
-   "tarih": "2026-12-20"
-  },
-  {
-   "id": "if1",
-   "islem": "fatura",
-   "ad": "IF1",
-   "cari": "I",
-   "tutar": "1000",
-   "tarih": "2026-12-01",
-   "adet": 2
-  },
-  {
    "id": "ib",
    "islem": "borc",
    "cari": "I",
    "tutar": "1000",
    "tarih": "2026-12-02",
    "vade": "2027-02-28"
-  },
-  {
-   "id": "ip",
-   "islem": "tahsilat",
-   "cari": "I",
-   "tutar": "1000",
-   "tarih": "2026-12-10"
-  },
-  {
-   "id": "if2",
-   "islem": "fatura",
-   "ad": "IF2",
-   "cari": "I",
-   "tutar": "500",
-   "tarih": "2026-12-20"
-  },
-  {
-   "id": "af1",
-   "islem": "fatura",
-   "ad": "AF1",
-   "cari": "A",
-   "tur": "alis",
-   "tutar": "1000",
-   "tarih": "2026-12-01"
   },
   {
    "id": "ab",
@@ -395,11 +234,148 @@
    "vade": "2027-02-28"
   },
   {
+   "id": "cx",
+   "islem": "borc",
+   "cari": "C",
+   "tutar": "300",
+   "tarih": "2026-12-03",
+   "vade": "2027-01-05"
+  },
+  {
+   "id": "tb",
+   "islem": "borc",
+   "cari": "T",
+   "tutar": "1245,40",
+   "tarih": "2026-12-05",
+   "vade": "2027-01-19"
+  },
+  {
+   "id": "ff2",
+   "islem": "borc",
+   "cari": "F",
+   "tutar": "10000",
+   "tarih": "2026-12-05",
+   "vade": "2027-03-31"
+  },
+  {
+   "id": "ti",
+   "islem": "iade",
+   "ad": "TI",
+   "fatura": "TF",
+   "adet": 1,
+   "tarih": "2026-12-10"
+  },
+  {
+   "id": "kp",
+   "islem": "tahsilat",
+   "cari": "K",
+   "tutar": "600",
+   "tarih": "2026-12-10"
+  },
+  {
+   "id": "gp",
+   "islem": "tahsilat",
+   "cari": "G",
+   "tutar": "1000",
+   "tarih": "2026-12-10"
+  },
+  {
+   "id": "hp",
+   "islem": "tahsilat",
+   "cari": "H",
+   "tutar": "1000",
+   "tarih": "2026-12-10"
+  },
+  {
+   "id": "dp",
+   "islem": "tahsilat",
+   "cari": "D",
+   "tutar": "1000",
+   "tarih": "2026-12-10"
+  },
+  {
+   "id": "ep",
+   "islem": "tahsilat",
+   "cari": "E",
+   "tutar": "1000",
+   "tarih": "2026-12-10"
+  },
+  {
+   "id": "ip",
+   "islem": "tahsilat",
+   "cari": "I",
+   "tutar": "1000",
+   "tarih": "2026-12-10"
+  },
+  {
    "id": "ap",
    "islem": "odeme",
    "cari": "A",
    "tutar": "600",
    "tarih": "2026-12-10"
+  },
+  {
+   "id": "th",
+   "islem": "tahsilat",
+   "cari": "T",
+   "tutar": "175,20",
+   "tarih": "2026-12-15",
+   "yol": "havale"
+  },
+  {
+   "id": "cp",
+   "islem": "tahsilat",
+   "cari": "C",
+   "tutar": "300",
+   "tarih": "2026-12-15"
+  },
+  {
+   "id": "kf2",
+   "islem": "fatura",
+   "ad": "KF2",
+   "cari": "K",
+   "tutar": "500",
+   "tarih": "2026-12-20"
+  },
+  {
+   "id": "gf2",
+   "islem": "fatura",
+   "ad": "GF2",
+   "cari": "G",
+   "tutar": "500",
+   "tarih": "2026-12-20"
+  },
+  {
+   "id": "hf2",
+   "islem": "fatura",
+   "ad": "HF2",
+   "cari": "H",
+   "tutar": "500",
+   "tarih": "2026-12-20"
+  },
+  {
+   "id": "df2",
+   "islem": "fatura",
+   "ad": "DF2",
+   "cari": "D",
+   "tutar": "500",
+   "tarih": "2026-12-20"
+  },
+  {
+   "id": "ef2",
+   "islem": "fatura",
+   "ad": "EF2",
+   "cari": "E",
+   "tutar": "500",
+   "tarih": "2026-12-20"
+  },
+  {
+   "id": "if2",
+   "islem": "fatura",
+   "ad": "IF2",
+   "cari": "I",
+   "tutar": "500",
+   "tarih": "2026-12-20"
   },
   {
    "id": "af2",
@@ -409,6 +385,30 @@
    "tur": "alis",
    "tutar": "500",
    "tarih": "2026-12-20"
+  },
+  {
+   "id": "tf2",
+   "islem": "fatura",
+   "ad": "TF2",
+   "cari": "T",
+   "tutar": "408",
+   "tarih": "2026-12-22"
+  },
+  {
+   "id": "gt",
+   "islem": "tahsilat",
+   "cari": "G",
+   "tutar": "1000",
+   "tarih": "2026-12-31",
+   "fatura": "GF1"
+  },
+  {
+   "id": "ht",
+   "islem": "tahsilat",
+   "cari": "H",
+   "tutar": "1000",
+   "tarih": "2027-01-05",
+   "fatura": "HF1"
   },
   {
    "id": "kilit1",

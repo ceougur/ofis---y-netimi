@@ -664,7 +664,8 @@ def main():
         A = sen["adimlar"]
         i_k = next(i for i, a in enumerate(A) if a["islem"] == "donem_kilitle" and a.get("tarih"))
         i_1 = next(i for i, a in enumerate(A) if a.get("id") == "k1")
-        mo, _ = calistir(dict(sen, adimlar=A[:i_k + 1]))
+        # kilit anı: kilit adımına kadarki adımlar, tarihi > L olanlar HARİÇ (kilitten önce yazılmış > L bağ — d66 H — kilit anında "sonraki bağ"dır)
+        mo, _ = calistir(dict(sen, adimlar=[a for a in A[:i_k + 1] if not (a.get("tarih") or "") > A[i_k]["tarih"]]))
         mt, out1 = calistir(dict(sen, adimlar=A[:i_1 + 1]))
         for c in mt.cariler:
             if mt.cariler[c].get("silindi"):
