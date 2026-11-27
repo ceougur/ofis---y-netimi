@@ -6406,3 +6406,97 @@ senaryo / elle beklenen, kural kodu, mutant ve kanıt sayıları sonraki commit'
   Etkisi: ertesi gün Değersiz en çok 100 / 73,55; aynı gün Değersiz (2.950) ve bakiye her seçenekte aynı. Ertesi gün tarihli bağsız 50 önce yazılınca (A18) A: 2.850, B: 2.876,45. Yaygın programlarda: doğrulanmış kaynak okunmadı.
 - **Değerlendirmeye (soru değil; BAŞ MİMAR):** Y30-2 (1) — D'den SONRAKİ günün bağlı payı düşülmez (A27: @18.09 3.000, @21.09 123,55); Y30-6 — S155 Değersiz'i sınırın altında reddedebilir (A26: sınır 3.000, kabul edilen en çok 2.923,55):
   girdinin "ekranın önerdiği tutar HER ZAMAN kabul edilir" sözü için ekran S155'i de bilmeli (program tarafı).
+
+## 43. 2.5.1 Ç5-C — Cari kâhini bakımı 31: Ödeme Hatırlatma KİME / HANGİ TUTAR / HANGİ VADE + yeni taksit kartının açma sınırı (S-C5C-1 … S-C5C-4, S-C5C-10 = A; taslak §1–§3, §6.1–§6.2 tutar yanı, §8.1 son paragraf) (27.11.2026; girdi `docs/devir/2.5.1-DEVAM/c5c-kararlar.md` + onaylı ilke taslağı `docs/devir/C5C-ILKE-TASLAK.md`; kodu görmeyen AYRI el) — kural seti `2.5.0` = §13 + … + §42 + bu bölüm
+
+Bu bakım girdinin §2'sinde CARİ KÂHİNİNE verilen taslak maddelerini işler. §13–§42'nin öbür kuralları DEĞİŞMEZ. `--kural 2.4.9` (ve 2.4.6 / 2.4.5 / `--legacy`) AYNEN (bu bölümün bütün yolları yalnız `k250` ve yalnız yeni
+`kontrol {hatirlatma}` alanında). **Bu bölümün ilk commit'i yalnız YORUMDUR (ders 40 — önce kural, sonra kod); senaryo / elle beklenen, kural kodu, mutant ve kanıt sayıları sonraki commit'lerde eklenir.**
+
+### C00aj Temiz oda (bakım 31)
+- **Girdi (tek yeni karar kaynağı):** `docs/devir/2.5.1-DEVAM/c5c-kararlar.md` (§1 kullanıcı kararı AYNEN: taslak ONAYLI, S-C5C-1 … S-C5C-10 = A, "ÖNERİ UYGULANIR" maddeleri aynen, 2.2 okuması onaylı; baş mimar
+  ekleri; §2 iş bölümü B-1 — DEĞERLENDİRİLDİ, aşağıda; §3 senaryo sınıfları; §4 kapsam dışı; §5 kullanıcı kuralları) ve onun gösterdiği ONAYLI taslak `docs/devir/C5C-ILKE-TASLAK.md` (TAMAMI okundu). Taslaktaki
+  "bugün GİDİYOR / GİTMİYOR", "örnek 14 carilik deneme", "1.484 cari", "68,1 → 157,0 milyon" sayıları programın 2.5.0 davranışının ÖLÇÜMÜDÜR — kural kaynağı SAYILMADI; beklenenler aşağıdaki kurallardan elle.
+- **Birlikte okunan (kâhinin kendi belgesi):** bu dosyanın başı ve §0–§3 (etiketler), §13 (C13.4 TYK, C13.5 — "Otomatik hatırlatmanın elemesi … Ç5-C'de — burada YOK"), §15 (S69 söz günü), §16 (S91 / S92 / S93, C16.3 / C16.4),
+  §19 SK-18 (G2 (b) iki okuma), §25 (S130), §26 başı (S139 `_gecikmis_s139`), §25 Y14-11 (S131 = C), §34 (S220), §36 (`kart_kapat` — KG-23 / S220), §41 başı, §42 (düzen); `model.py` (`gecikmis250`, `_gecikmis_s139`,
+  `_gecikmis_brut`, `s130`, `kalanlar`, `supheli_durum`, `cari_ac`, `kart_ac` / `_g2b_okumalar`, `kart_kapat`, `kontrol`, `_sus17`, `kos` SUS dünyaları, `MUTASYONLAR`), `oz-test.py`, `uretici.py`, `senaryolar/` (d7 / d62 biçimi);
+  `kos.mjs` YALNIZ dil / eşleme (cari türünün gönderimi) ve yapım aşaması listesinin üretimi için.
+- **Okunmayan:** `server/**`, `client/**`, `bulut/**`, `tools/**` (yalnız `kanit.mjs` çalıştırılır), programın `test/*.test.mjs`, `test/e2e/`, `test/mutabakat/`, öbür kâhinler ve sürücüleri (WhatsApp kâhini `test/bagimsiz/whatsapp-248/`
+  dahil), `docs/whatsapp/**`, `docs/kanit/**` (kendi `kc31-*` dışında), `docs/2.5.0-IS-LISTESI*`, `docs/2.5.1-IS-LISTESI*`, `docs/devir/2.5.0-DEVAM/`, `docs/devir/2.5.1-DEVAM/` (girdi dışında; `pc5c-*` HİÇ), `docs/erp/*-TASARIM.md`,
+  `YAPIM-ASAMASI.json` / `BILINEN.json` içeriği, git geçmişi. Program koşulmadı (yalnız yapım aşaması listesinin üretici komutu — içeriği programla karşılaştırılmaz).
+
+### Kâhinin BUGÜNKÜ (taban `t251-m2-taban` = 0e96418a) okuması — bu alanda (açıkça)
+- **Gecikmiş Borç** (`kontrol {gecikmis}` → `<k>:cari:<ad>:gecikmis`) tek borç sırasından ZATEN modelli: C16.4 `gecikmis250` (vadesi bugünden önce olan net kuyruk kalanı; vade günü değil — M1f; vadesiz kalem ertesi gün — S1;
+  Ödeme Sözü değiştirmez — S52; kart alttaki borcu tüketir — M1e; verilen avans ödeme gününün ertesinden — S93; tedarikçide de) ve şüpheli kayıtlı caride S139 `_gecikmis_s139` (Şüpheli Alacağa alınan tutar Tahsil
+  Edilecek kalemlerinden tek sıra ile en eskiden düşmüş GÖRÜNEN kalanlardan — S130 / S136). Kapatılmış kartın (Borçta Kalsın) taksiti min(kendi vadesi, kapanış günü) ile kuyrukta (S220 — §36). Tanımsız alanlarda
+  (C13.4 (11), C16.2, S149 = C, S130 SUS, S162 / S163 / S166 BİLİNEN SINIR'ları) `gecikmis` YAZILMAZ.
+- **Ödeme Hatırlatma'nın KİME / ELEME / {{3}} / {{5}} kuralları kâhinde YOK** (C13.5 / C12f / C12h "WhatsApp kâhininde / Ç5-C"). Cari türü dilde yalnız `musteri` (varsayılan) ve `tedarikci`.
+- **Yeni taksit kartının açma sınırı** (G2 (b), §19 Y7-3): iki okuma — kalem okuması (kartın gününde M1e'nin tüketebileceği açık borç yönlü kalemler, kartın kendi taksitleri hariç; başka kartın açık taksiti DAHİL) ve
+  bakiye okuması `T ≤ bakiye − Σ öbür kartların ve taksitli faturaların açık taksitlerinin TEK SIRA (kuyruk) kalanı`; ayrışırsa SUS (SK-18; başka kartın taksitini tüketen dalı S131 = C ile BİLİNEN SINIR — §25 Y14-11).
+  Bakiye okumasındaki "taksitlendirilmiş" kartın KENDİ hesabı (tutar − kendi tahsilatları) DEĞİL, tek sıranın kalanıdır.
+
+### Kural başına yorum (ders 40 — taslağın maddeleri; kod yazılmadan ÖNCE; baş mimar kullanıcıya gösterir)
+| Madde | Modelde bugün | Ne değişecek | Eski beklenti (eski → yeni) |
+|---|---|---|---|
+| 1.1 (KARARLI — gecikmiş borcu olan cari, kaynağı ne olursa olsun) | gecikmiş tek sıradan (fatura, elle Borç, Açılış, stok veresiye, karşılıksız, kart / taksitli fatura taksiti, kapalı kartın kalanı, verilen avans) | YENİ alıcı işlevi: gider = (eleme yok) ∧ Gecikmiş Borç > 0 (Y31-1, Y31-2) | yok (yeni anahtarlar) |
+| 1.2 (KARARLI — vade < bugün; vade günü değil; tatil kaydırması yok) | C13.5 / M1f aynen | alıcı işlevi aynı sınırı kullanır (Y31-2); {{3}} yalnız vade < bugün kalemlerden (Y31-3) | yok |
+| 1.3 (S-C5C-1 = A — vadesiz kalem ertesi gün girer) | S1 aynen (vadesiz v = belge günü) | gider bu kalemlerle de; BAŞ MİMAR EKİ "vadesi yazılmamış kalem yüzünden listeye giren N kişi" (Y31-10 (a)) | yok |
+| 2.1 (KARARLI — tedarikçiye gitmez) + S-C5C-2 = A (Diğer gider) + S-C5C-3 = A (tedarikçi hiçbir yoldan) | tür yalnız müşteri / tedarikçi | neden "Tedarikçi" (elle seçimle de aşılmaz); dil eki `cari_ac {tur: "diger"}` — müşteri gibi (Y31-6) | yok (dilde `diger` yoktu) |
+| 2.2 (KARARLI — şüpheli kaydı açık müşteri otomatik girmez; "kaydı açık" = kalanı olan kayıt; kapanınca etiket kalkar) | şüpheli kaydın kalanı (§8 ŞÜPHELİ KALAN) modelli | neden "Şüpheli Alacağı Var" yalnız kayıtlardan biri kalan > 0 iken; elle → gider (Y31-7) | yok |
+| 2.3 (KARARLI — söz süren girmez; söz günü de; söz ertesi takvim günü girer; söz bütün borcu kapsar) | Beklenen Ödeme Tarihi elle kayıt / Açılış'ta | neden "Ödeme Sözü Var": açık borç yönlü kayıtta Beklenen ≥ bugün (Y31-8); söz verilen kalem kapandıysa iki okuma → SK-56 (SUS) | yok |
+| 2.4 (KARARLI — bize alacaklıya gitmez; ÖNERİ: tek ad "Gecikmiş Borç Yok") | gecikmiş ≤ net borç zaten (C16.4 (i)) | ayrı ad yok: Gecikmiş Borç 0 → "Gecikmiş Borç Yok" (Y31-9) | yok |
+| 2.5 (ÖNERİ UYGULANIR — tek neden, sıra; önizlemede sayılar; etiketli kişi görünür) | yok | sıra AYNEN (Y31-5); "Elenenler ve Nedenleri" sayıları bütün adlarla; WhatsApp tarafı nedenleri GİRDİ (Y31-5) | yok |
+| 3.1 (KARARLI — {{4}} = Gecikmiş Borç, şüpheliye alınan hariç) | C16.4 / S139 | {{4}} = AYNI işlevin değeri (yeniden yazılmaz); değer yazılmayan caride hatırlatma da yazılmaz (Y31-2) | yok |
+| 3.2 (KARARLI — {{3}} en eski gecikmiş AÇIK kalemin vadesi; ÖNERİ: kısmen ödenmiş açık, şüpheliye alınmış sayılmaz) | yok | Y31-3 | yok |
+| 3.3 (KARARLI — Borçta Kalsın kalanı kendi vadesinde, iki kez değil; 2.5.0'dan önce kapatılmış kart borç değil) | S220 (§36) aynen | alıcı işlevi kuyruğu okur — ayrıca toplamaz (Y31-3); 2.5.0'dan önce kapatılmış kart dilde yok (kural geçişi yok — §32 C2) → DENENMEYEN | yok |
+| 3.4 (KARARLI — elle şüpheli: şüphesiz gecikmiş, net borçla sınırlı; yoksa Gecikmiş Borç Yok) + S-C5C-10 = A ({{5}} bütün bakiye) | S139 = şüphesiz gecikmiş | elle şüpheli caride {{4}} = S139 değeri; 0 ise elle seçimde de "Gecikmiş Borç Yok"; {{5}} = carinin bakiyesi (şüpheli dahil) (Y31-4, Y31-7) | yok |
+| 3.5 (ÖNERİ UYGULANIR — elle metinde "N kalem (tutar)") | yok | `kalemSayisi` = {{3}}'ün kalemlerinin sayısı, tutar = {{4}} (Y31-11) | yok |
+| 3.6 (S-C5C-4 = A — yeni kart sınırı tek borç sırasından; taslak örneği 600'lük kart AÇILIR) | G2 (b) bakiye okuması zaten tek sıranın kalanıyla; örnekte iki okuma da KABUL | kural DEĞİŞMEZ — yalnız senaryo (örnek + sınır) ve mutant (kartın kendi hesabı) (Y31-14); (600, 900] aralığı → SK-57 | yok (G3: bu alanda değişen beklenti BEKLENMİYOR) |
+| 6.1–6.2 tutar yanı (elle seçilen şüpheli / söz carisinde tutar ve bakiye) | — | elle söz: {{4}} = bütün Gecikmiş Borç (taslak 2.3 örneği 1.000); elle şüpheli: Y31-7; {{5}} = bakiye (Y31-12) | yok |
+| 8.1 son paragraf (devirden sonra gecikmiş ve kişi kümesi devirden önceki günle aynı) | dilde devir yok | kural: alıcı işlevi yalnız kalemlerden ve kendi vadelerinden — devirli = devirsiz değişmezi SÜRÜCÜ İÇİN (Y31-13); DENENMEYEN | yok |
+
+- **Y31-1 — alıcı işlevi (KULLANICI — taslak onaylı):** `kontrol {hatirlatma: {secim: [cari], elle: [cari], dis: {cari: [ad]}}}` → kişi kümesi = `secim` ∪ `elle` (elle = önizlemede "Yine de Ekle" işaretli kişi — S-C5C-7 A; yalnız
+  "Şüpheli Alacağı Var" / "Ödeme Sözü Var"ı aşar — taslak 6.1). Her kişi için 2.5 sırasıyla İLK tutan neden (TEK ad); hiçbiri tutmazsa GİDER.
+- **Y31-2 — {{4}} tutar (KULLANICI 1.1 / 3.1 / 3.4):** {{4}} = carinin cari kartındaki Gecikmiş Borç'u — bu kâhinde `kontrol {gecikmis}`'in yazdığı `<k>:cari:<ad>:gecikmis` değeri (C16.4 ya da S139; aynı kontrolün SON çıktısı —
+  `_sus17`'den sonra). Değer yazılmayan (tanımsız / BİLİNEN SINIR) caride, karar önceki bir nedenle verilmiyorsa kişinin hatırlatma anahtarları yazılmaz, `belirsiz` "hatırlatma tanımsız (§43 Y31-2)"; o kontrolün
+  sayıları da yazılmaz. Gider ⇔ Gecikmiş Borç > 0 (gecikmiş ≤ net borç — 2.4 kendiliğinden).
+- **Y31-3 — {{3}} vade (KULLANICI 3.2 + ÖNERİ):** Gecikmiş Borç toplamına giren kalemler — C16.4'ün iki kolundan aynı kalemler (yalın caride net kuyruğun açık borç yönlü satırları; öbür caride kendi tarafının kuyruğu + verilen avans
+  satırları; şüpheli kayıtlı caride S130 GÖRÜNEN kalanı > 0 olanlar) — içinde vadesi en eski olanın vadesi (kalemin TYK vadesi: elle kayıtta Vade Tarihi, vadesizde belge günü — S1; taksitte taksit günü, kapalı kartta
+  min(taksit günü, kapanış) — S220; verilen avansta ödeme günü — S93). Kısmen ödenmiş açık kalem sayılır; Şüpheli Alacağa alınarak görünen kalanı 0'a inen kalem sayılmaz. Kalemlerin toplamı {{4}}'e eşit değilse
+  (kâhinin iç tutarsızlığı) yazılmaz.
+- **Y31-4 — {{5}} bakiye (KULLANICI S-C5C-10 = A):** carinin bakiyesi (`cari:<ad>:bakiye` ile aynı sayı; şüpheli dahil — "kartta görünen").
+- **Y31-5 — neden sırası ve adlar (KULLANICI 2.5):** Cari Silinmiş → WhatsApp Mesajı İstemiyor → Pasif Cari → Numara → Tedarikçi → Şüpheli Alacağı Var → Ödeme Sözü Var → Gecikmiş Borç Yok → Zaten Kuyrukta → Sonucu Belirsiz →
+  Daha Önce Gönderildi. Cari kâhininin kendi verisinden: Cari Silinmiş (`cari_sil` ile silinmiş), Pasif Cari (`pasife_al`), Tedarikçi, Şüpheli Alacağı Var, Ödeme Sözü Var, Gecikmiş Borç Yok. WhatsApp tarafının nedenleri
+  (WhatsApp Mesajı İstemiyor, Numara, Zaten Kuyrukta, Sonucu Belirsiz, Daha Önce Gönderildi) bu kâhinde HESAPLANMAZ — `dis` GİRDİSİYLE verilir (iş bölümü B-1'in aynası: kime / tutar burada, kaç kez WhatsApp
+  kâhininde); kâhin yalnız sıradaki yerlerini uygular. "Numara" taslağın "numara" sınıfının (2.4.8'in numara nedenleri) bu kâhindeki ADIDIR — programın ad(lar)ı sürücüde eşlenir (SÜRÜCÜ İÇİN). Önizleme sayıları:
+  `<k>:hatirlatma:giden` + her ad için `<k>:hatirlatma:elenen:<ad>` (0 dahil); "Daha Önce Gönderildi" sayısına önceki nedenlerle elenen girmez (tek ad — taslak 2.5 / Y20-17).
+- **Y31-6 — Tedarikçi / Diğer (KULLANICI S93, S-C5C-2 = A, S-C5C-3 = A):** tür `tedarikci` → "Tedarikçi", elle seçimle de (hiçbir yoldan). Dil eki `cari_ac {tur: "diger"}` (taslak 2.1 "ortak, personel, kurum …"):
+  para kurallarında müşteri gibi (S93 "cari türüne bakılmaz"), hatırlatmada müşteri gibi GİDER. Diğer türünün TDHP karşılığı bu kâhinde yok → o senaryoda mizan denetlenmez.
+- **Y31-7 — Şüpheli (KULLANICI S7, 2.2 okuması, S17, S7-a):** "kaydı açık" = carinin Şüpheli Alacak kayıtlarından en az birinin KALANI > 0 (§8 ŞÜPHELİ KALAN — tahsil, Değersiz düşer; Şüpheliden Çıkar dilde yok — DENENMEYEN).
+  Açıksa ve elle değilse "Şüpheli Alacağı Var". Elle ise {{4}} = S139 (şüphesiz gecikmiş); 0 ise "Gecikmiş Borç Yok". Kayıt kapanınca etiket kalkar, kişi normal kurala döner (gecikmiş yine S139 kolundan — R = 0'da kuyrukla aynı).
+- **Y31-8 — Ödeme Sözü (KULLANICI S52, S72, S73; BAŞ MİMAR K9-1):** "söz süren" = carinin AÇIK (Kalan > 0 — `kalanlar`, K6.5 (a) dahil) borç yönlü elle kaydında (elle Borç ya da borçlu Açılış) Beklenen Ödeme Tarihi ≥ bugün
+  (söz günü de; ertesi takvim günü geçmiştir). Sözün kalemin vadesine göre yeri (vadeden önce / sonra) ve kalemin gecikmiş olup olmadığı bakılmaz (S73 "söz carinin bütün borcunu kapsar; başka kalemi gecikse de").
+  Alacak yönlü (Ödenecek Borç) kayıttaki Beklenen müşterinin sözü değildir — sayılmaz (yorum; bu durumda açık alacak yönlü kalem = net borç yok → kişi zaten "Gecikmiş Borç Yok" ile elenir; yalnız gösterilen ad — kime
+  DEĞİŞMEZ; BAŞ MİMAR değerlendirir). **Söz verilen kalem KAPANMIŞ (Kalan 0), söz günü gelmemiş, carinin başka gecikmiş borcu var → iki okuma (SK-56) → kâhin SUSAR.**
+- **Y31-9 — bize alacaklı / bakiye 0 (KULLANICI (5), 2.4):** Gecikmiş Borç 0 → "Gecikmiş Borç Yok" (ayrı "Net Borcu Yok" adı yok).
+- **Y31-10 — iki bilgi satırı:** (a) BAŞ MİMAR EKİ (S-C5C-1): `<k>:hatirlatma:bilgi:vadesiz` = GİDEN kişilerden, {{3}} kalemlerinin HEPSİ vadesi yazılmamış (vadesiz elle kayıt / Açılış, taksitsiz satış faturası, stok veresiye,
+  karşılıksız evrak, verilen avans — S1 / S91 listesi) olanların sayısı ("o kalem yüzünden listeye giren": vadesi yazılmış gecikmiş kalemi olan kişi zaten girerdi). (b) ÖNERİ UYGULANIR 7.2: `<k>:hatirlatma:bilgi:yeni` = GİDEN
+  kişilerden 2.5.0 kuralıyla gitmeyecek olanların sayısı; 2.5.0 kuralı (taslak "Değişikliğin özü" ve 7.2: "yalnız taksit kartlarının gecikmişi") kâhinde AYRI basit işlev `_c5c_eski250`: carinin AÇIK (kapatılmamış) taksit
+  kartlarının (Taksitler'den açılan / Tablodan Aktar kartı) taksitleri, kartın KENDİ tahsilatları (Taksit Tahsilatı + taşınan) en eski taksitten düşülmüş, vadesi bugünden önce olanların kalanı; > 0 ise 2.5.0'da da giderdi.
+  (Etiket YAYGIN — 2.5.0'ın kuralı bu kâhinin kararlarında yok; bilgi satırı, kime DEĞİŞMEZ.)
+- **Y31-11 — 3.5 "N kalem (tutar)" (KULLANICI — öneri uygulandı):** `<k>:hatirlatma:<ad>:kalemSayisi` = Y31-3 kalemlerinin sayısı (yalnız GİDEN kişide); tutar = {{4}}.
+- **Y31-12 — 6.1–6.2 tutar yanı:** elle eklenen söz carisinde {{4}} = bütün Gecikmiş Borç (söz kalemi dahil — taslak 2.3 örneği 600 + 400 = 1.000); elle eklenen şüpheli caride Y31-7; ikisinde de {{5}} = bakiye; etiket
+  (`<k>:hatirlatma:<ad>:etiket`) aşılan etiket ("Şüpheli Alacağı Var" / "Ödeme Sözü Var" — 6.2 "onay penceresinde 'Şüpheli Alacağı Var'"); elenen kişide etiket = neden; öbür gidenlerde boş.
+- **Y31-13 — 8.1 son paragraf:** kâhinin dilinde devir yok. Alıcı işlevi yalnız kalemlerden ve kendi vadelerinden hesaplandığı için devirli dosyada aynı kalemler aynı sonucu verir (değişmez "devirli = devirsiz" — sürücü / ana
+  oturum aynı senaryonun devirli koşusuyla karşılaştırır). DENENMEYEN.
+- **Y31-14 — S-C5C-4 = A:** kâhinin G2 (b)'si değişmez (bakiye okuması tek sıranın kalanıyla). Taslak örneği (F 900 · K 600 · karta bağlanmadan tahsilat 600 · F2 600 → 600'lük kart): bakiye 900 − K'nin tek sıra kalanı 300 = 600 ≥ 600
+  ve kalem okuması F2 600'ü tüketir → iki okuma KABUL. 900'ü aşan kart iki okumada RET. **(600, 900] aralığı:** kalem okuması K'nin açık taksitlerini de tüketir (kabul), bakiye okuması reddeder → SUS sürer (SK-18 + S131 = C) —
+  S-C5C-4'ün "sınır tek borç sırasından" sözü bu aralığı iki okumaya açık bırakıyor → **SK-57**.
+- **Y31-15 — 9.2 iki şirket:** dilde şirket yok; kural şirkete göre değişmez → DENENMEYEN (her şirketin verisi ayrı senaryo gibi).
+
+### KULLANICIYA SORULMALI (bakım 31 — yorum aşaması; son hâl kanıt bölümünde)
+- **SK-56 (KİME — ders 43, 45; UÇ):** Ödeme Sözü verilen kalem tamamen ödendi, söz günü henüz gelmedi; carinin BAŞKA gecikmiş kalemi var. Örnek (bugün 08.10): 01.09 Borç 300 (vade 01.09, söz 20.10) · 01.09 Borç 200 (vade 10.09) ·
+  15.09 tahsilat 300 (vadesi en önce gelen ilk kalemi kapatır). **A (öneri):** söz kalemiyle biter — 200 TL'lik hatırlatma gider (vade 10.09) / **B:** söz, söz gününe kadar sürer (S73 "bütün borcu kapsar") — 20.10'a kadar
+  "Ödeme Sözü Var" ile elenir / **C:** uç durum böyle kalsın (BİLİNEN SINIR). Kâhin: SUS (o kişinin hatırlatma anahtarları ve kontrolün sayıları yazılmaz).
+- **SK-57 (PARA / taksitlendirme sınırı — ders 43; S-C5C-4'ün sınırı):** taslak örneğinde F2'den sonra açılacak kart 600'ü aşarsa (ör. 600,01 … 900): **A (öneri):** sınır 600 — öbür kartın açık taksitleri zaten taksitlendirilmiştir,
+  yeni kart onları içine almaz (600,01 reddedilir) / **B:** sınır carinin bütün açık borcu 900 — yeni kart öbür kartın açık taksitlerini de içine alır (iki kart aynı borcu taşır; S131 = C alanı) / **C:** uç durum böyle kalsın (BİLİNEN SINIR —
+  bugünkü S131 = C; kâhin SUS).
