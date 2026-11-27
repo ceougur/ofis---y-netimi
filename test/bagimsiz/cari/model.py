@@ -7100,6 +7100,9 @@ class Model:
                 yaz["%s:hatirlatma:bilgi:yeni" % k] = sum(1 for r in sonuc.values() if r["gider"] and r["_yeni"])
             dunya[ok_] = (sonuc, yaz)
         (sa, ya), (sb, yb) = dunya["A"], dunya["B"]
+        if self.mut != 395 and any(sa[ad] != sb[ad] for ad in kisiler):
+            # §43 Y31-8 / SK-56: bir kişinin sonucu iki okumada farklıysa kontrolün sayıları (giden, elenen, bilgi satırları) BÜTÜNÜYLE yazılmaz (yalnız eşit çıkan sayıları yazmak önizlemeyi yarım bırakır)
+            ya = {x: v for x, v in ya.items() if not x.startswith(("%s:hatirlatma:giden" % k, "%s:hatirlatma:elenen:" % k, "%s:hatirlatma:bilgi:" % k))}
         for ad in kisiler:
             if sa[ad] is None or sb[ad] is None:
                 self.belirsiz.append("%s: cari %s hatırlatma tanımsız (§43 Y31-2): Gecikmiş Borç ya da Ödeme Sözü durumu bu kâhinde kurulamıyor — kişinin hatırlatma denetimleri ve kontrolün sayıları"
