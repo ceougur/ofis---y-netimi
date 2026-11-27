@@ -1,0 +1,96 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "d67-c5c-m28-sk60-netlesmis-hedef",
+ "bugun": "2027-01-15",
+ "aciklama": "2.5.1 kilit sınırında bağ (KARARLAR.md §44 SK-60): kilitli dönemde karşı yönlü kalemle netleşmiş faturaya kilitten sonra bağlı tahsilat — L itibarıyla açık kısım okumaya bağlı, kâhin SUSAR (N); eşi karşı yönlü kalemsiz (P: değer).",
+ "dayanak": "KARARLAR.md §44 Y32-4, SK-60",
+ "adimlar": [
+  {
+   "id": "c-N",
+   "islem": "cari_ac",
+   "ad": "N",
+   "isim": "Nur Netleşmiş",
+   "tarih": "2026-10-01"
+  },
+  {
+   "id": "c-P",
+   "islem": "cari_ac",
+   "ad": "P",
+   "isim": "Pelin Eşi",
+   "tarih": "2026-10-01"
+  },
+  {
+   "id": "nf",
+   "islem": "fatura",
+   "ad": "NF",
+   "cari": "N",
+   "tutar": "1000",
+   "tarih": "2026-12-01"
+  },
+  {
+   "id": "na",
+   "islem": "alacak",
+   "cari": "N",
+   "tutar": "400",
+   "tarih": "2026-12-05"
+  },
+  {
+   "id": "pf",
+   "islem": "fatura",
+   "ad": "PF",
+   "cari": "P",
+   "tutar": "1000",
+   "tarih": "2026-12-01"
+  },
+  {
+   "id": "pp",
+   "islem": "tahsilat",
+   "cari": "P",
+   "tutar": "400",
+   "tarih": "2026-12-05"
+  },
+  {
+   "id": "kilit1",
+   "islem": "donem_kilitle",
+   "tarih": "2026-12-31"
+  },
+  {
+   "id": "nt",
+   "islem": "tahsilat",
+   "cari": "N",
+   "tutar": "1000",
+   "tarih": "2027-01-10",
+   "fatura": "NF"
+  },
+  {
+   "id": "pt",
+   "islem": "tahsilat",
+   "cari": "P",
+   "tutar": "1000",
+   "tarih": "2027-01-10",
+   "fatura": "PF"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "k1:cari:N:bakiye": -40000,
+  "k1:cari:P:bakiye": -40000,
+  "k1:fatura:PF:acik": 0,
+  "k1:cari:P:gecikmis": 0
+ },
+ "elleYok": [
+  "k1:cari:N:gecikmis",
+  "k1:fatura:NF:acik",
+  "k1:hareket:na:kalan"
+ ],
+ "elleBelirsiz": [
+  [
+   "N",
+   "SK-60"
+  ]
+ ]
+}
