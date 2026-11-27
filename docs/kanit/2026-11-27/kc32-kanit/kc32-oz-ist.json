@@ -1,0 +1,32 @@
+{
+  "ad": "kc32-oz-ist",
+  "komut": "python3 -I test/bagimsiz/cari/oz-test.py",
+  "commit": "b88fba81520d5ca81937ecd7692598ccd1b31c38",
+  "dal": "worktree-agent-a7608d0ed7f5e1209",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v880 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-11-27T20:38:25.883Z",
+  "sure_sn": 256,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 16365,
+    "gecen": 16365,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc32-b32/kanit/2026-11-27/kc32-oz-ist.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a7608d0ed7f5e1209",
+  "ham_cikti_sha256": "6de1da1697cc5c820c6d1e4672cdd6a6f8e16b2bb7866a7d272f5b3fb5fa1072",
+  "ham_cikti_bayt": 49965
+}

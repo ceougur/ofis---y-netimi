@@ -6654,3 +6654,123 @@ listesi, kanıt) bakım 31 + 32 BİRLİKTE yapar. §13–§43'ün öbür kuralla
   elle borç X 300 + taksitli fatura B 300; Taksitler'den elle kart 900; karta 300 tahsilat). **A (öneri):** SK-57 / SK-58 ile aynı ilke — B'nin taksitleri de "karta girmiş" sayılır, yeni kart onları içine almaz: kart F + X'i
   taşır (900 = karta girmemiş açık borç), 300 tahsilat S126 sırasıyla (içine alma sırası) F'den düşer → F'in açığı 300, X 300 açık, B 300 kendi taksitlerinde; sınır 900 (bakiye 1.200 − B 300). **B:** S135 = C kalsın
   (BİLİNEN SINIR — kâhin susar; bugünkü). **C:** uç durum böyle kalsın (BİLİNEN SINIR; B gibi). Kâhin: SUS (bugünkü SK-18 / SK-20 + S135 metni aynen). Yaygın programlar: belgesi okunmadı.
+- **SK-60 (KAPAMA — ders 43; UÇ; S134 = C'nin bağlı karşılığı) — kod aşamasında görüldü:** yalın (net görünüm) caride fatura kilitli dönemde karşı yönlü bir yükümlülük kalemiyle NETLEŞMİŞ (S92), kilitten sonra ona
+  bağlı tahsilat geliyor: "L itibarıyla açık kısım" netleşmeli mi, netleşmesiz mi okunur? Örnek (d67 N; bugün 15.01.2027): 01.12 fatura NF 1.000 · 05.12 elle Alacak NA 400 (müşteriye borcumuz; net görünümde NF ile netleşir) ·
+  dönem kilidi 31.12 · 10.01 tahsilat 1.000 "Kapatılacak Fatura: NF". **A:** netleşmesiz (belge) okuma — L itibarıyla NF'nin açığı 1.000: bağ NF'yi kapatır, NA 400 "Ödenecek Borç" olarak açık kalır (kilitli dönemdeki
+  netleşme bağla çözülür — madde 24 gibi). **B:** netleşmeli okuma — L itibarıyla açık 600: bağ 600, fazlası 400 bağsız 10.01'de → açık borç yok → alınan avans 400; NF–NA netleşmesi kalır. Bakiye iki okumada −400; fark yalnız
+  açık kalemin türü (Ödenecek Borç ↔ avans). **C (öneri):** uç durum böyle kalsın (BİLİNEN SINIR — kâhin susar; S134 = C ile aynı aile: kilitli dönemde netleşmiş kalemin kilitten sonraki ödemeyle durumu). Kâhin: SUS
+  (C16.2 'tanımsız' düzeni — bakiye ve belge durumu yazılır; Kalan / takvim / gecikmiş yazılmaz; neden "… KULLANICIYA SORULMALI SK-60 (§44)"). Yaygın programlar: belgesi okunmadı.
+
+### Kurallar (bakım 32 kod commit'leri `67bfee89` (model), `78c6ebfb` / `05d78ae2` / `9b0db39c` / `4efd2ed2` / `d32761d5` (üretici, öz test), `70864b66` (mutant 406), `b88fba81` (SK-58 görünüm); yorumların `model.py`'deki karşılığı)
+- `_alacak_govde250` (Y32-4 (a) / (b)): L = kontrol anındaki `self.kilit` (yalnız `k250`); tarihi > L olan bağların (faturaya bağlı tahsilat / evrak — hedef ≤ L satış faturası; kart tahsilatı — kart ≤ L açılmış; satış iadesinin
+  asıl fatura bağı — S234 kart küçülmesi OLMAYAN iade) adları toplanır; varsa aynı işlev `m28 {"haric": …}` ile (o bağlar YOK, > L iadenin bağ payı 0) yeniden koşar, `_tyk`'nin `kesim` görüntüsünden (ilk > L olaydan önceki
+  açık kalemlerin kuyruk kalanı) hedef başına L itibarıyla açık kısım (`sinir28`) alınır. Bağlar önce (C13.4 (3)) aynen; yalnız > L bağın hedefe düşen kısmı `_m28_sinir` ile o kısımdan (paylaşılarak) kırpılır, kalanı bağ
+  fazlası (kendi gününde 'd' havuzu; iadede 'i'). Kart tahsilatında taksit başına; S255 bağında (`kart_bag`) `m28` sınırı.
+- `_borc_tarafi_250` (Y32-4 (a), S68 = A): aynı düzen — faturaya bağlı Ödeme, alış faturası ≤ L; `m28` kipinde yalnız L görüntüsünü döndürür.
+- `_net_satirlar` (Y32-4 (a), yalın cari — C16.2 net görünüm): L itibarıyla açık kısım ≤ L satırlarla (`kesim`) ilk okumanın NETLEŞMESİZ (belge — `yy False`) kuyruğundan; netleşmeli okuma başka sayı verirse SK-60 → net
+  görünüm tanımsız (`m28sus`; `net_durum`, `_gecikmis_s139`, `_c5c_kalemler` S134 gibi susar).
+- `donem_kilitle`: önbellek boşalır (kilit kuyruğu değiştirir); `_kilit_son` (yalnız mutant 398).
+- `_tyk` (Y32-2 / Y32-3): Taksitler'den açılan elle Mevcut Borç kartı (`api`, satış kartı değil) öbür Taksitler / Tablodan Aktar kartlarının açık taksitlerini (`_kart_taksiti`) S110'un açık borcuna (O) ve tüketime
+  KATMAZ; öbür kartın açık taksiti dışarıda kaldıysa kartın görünümü S110 alanının kurallarıyla (`s110` = `("sk58",)` — kuyruk kalanı). Taksitli faturanın kendi taksitleri AYNEN (SK-59). Kalem okuması (`_g2b_okumalar`
+  ok_k) bu tüketimden — taslak 3.6'da bakiye okumasıyla birleşir.
+- `_c5c_soz` / `kontrol_hatirlatma` (Y32-1): tek okuma "A"; iki dünya ve SK-56 belirsiz kaydı kalktı.
+- `--kural 2.4.9` / 2.4.6 / 2.4.5 / `--legacy`: hiçbir yol değişmedi (G3: eski kurallar bayt bayt aynı — aşağıda).
+
+### C8ak Nasıl bozulur? (bakım 32 — önce yazıldı; senaryo karşılıkları)
+| # | Bozulma | Senaryo / mutant |
+|---|---|---|
+| Z320 | kilitten sonraki bağ kilitli dönemin bağsız kapanışını geri alır (madde 24 her durumda — S-T4-1 B) | d66 T / F / K / C / E / I / A / H (397) |
+| Z321 | kilit kaldırılınca da kural sürer | d66 k2 (398) |
+| Z322 | bağın fazlası bağsız değil hedeften sonraki kalemlere zamandan bağımsız düşer | d66 K / A (399) |
+| Z323 | tarihi = L bağ kilitten sonra sayılır (aynı gün) | d66 G (400) |
+| Z324 | borç tarafında (faturaya bağlı Ödeme) kural yok | d66 A (401) |
+| Z325 | kart tahsilatı / iade bağında kural yok | d66 C (404), I (405) |
+| Z326 | kilit anında kısmen açık hedefte bağ hepsini kapatır ya da hiçbirini | d66 K (kısmi 400 + fazlası 900) |
+| Z327 | kilit bağdan sonra konunca (bağın tarihi > L) kural işlemez | d66 H |
+| Z328 | bağ silinince durum eski bağla kalır | d66 D |
+| Z329 | kilit yeniden konunca k1'den farklı | d66 k3; öz test §12 (d) |
+| Z330 | netleşmiş hedefte değer uydurulur | d67 N (SK-60 SUS — 406) |
+| Z331 | SK-56: söz kalemi kapanınca da "Ödeme Sözü Var" | d65 AB (395) |
+| Z332 | SK-57: öbür kartın taksitleri sınıra sayılır (900'e kadar) | d65 SC, d38 M14 (402) |
+| Z333 | SK-58: yeni kart karta girmemiş borcu taşımaz (çift sayım) | d64 SA, d38 M14 (403) |
+| Z334 | rastgele sırada kilitli dönemin L kalanı kayar / Σ ≠ bakiye | `uretici.py --tur m28` tohum 1–5 × 120 — öz test §12 (a)–(d) |
+| Z335 | saf hesapla model ayrışır (kilit sınırında) | öz test §3 `saf_tyk`, §5 `saf_net` — kilit sınırı model.py'den AYRI yazıldı |
+
+### C10ak Mutantlar (bakım 32; `oz-test.py` DEĞERLE)
+- 395 YENİDEN TANIMLANDI (bakım 31'de SK-56 SUS kuralının mutantıydı → SK-56 B: söz gününe kadar sürer), DEĞERLE; 397–405 DEĞERLE; 406 SK-60 SUS kuralı (öz testin SUS kümesinde). Ayrı koşu (`kc32-arac/yeni-mutant.py`): kanıt bölümünde.
+
+### Senaryolar (bakım 32)
+- **yeni `d66-c5c-m28-kilit-siniri-bag`** (bugün 15.01.2027; L 31.12.2026; 10 cari; k1 kilitli + hatırlatma, k2 kilit kaldırıldı, k3 kilit yeniden): T S-T4-1 sorusunun örneği AYNEN (280,00 / 1.245,40, gecikmiş 280,00, bakiye 1.525,40;
+  k2'de 408,00 / 1.117,40 — madde 24), F EK-2B madde 28 F1 / F2 / F3 örneği (11.01'den sonra gecikmiş 0; k2'de 10.000), K kilit anında kısmen açık hedef + fazlası ANINDA + sonra doğan kalem, C kart tahsilatı, G tarihi = L bağ,
+  H kilit adımından önce yazılmış > L bağ, D silinen bağ, E çek bağı, I iade bağı, A borç tarafı. Elle tablolar kâhin koşulmadan (`kc32-arac/uret-elle.py`, commit `36eb7cd7`).
+- **yeni `d67-c5c-m28-sk60-netlesmis-hedef`** (N SK-60 SUS; P eşi değer; commit `0bb9adf6`, kâhin koşulmadan).
+- **değişen elle tablolar (bakım 31'in kendi senaryoları — birleşmemişti):** d64 SA (SK-58 = A: SUS → değer — KSA ödenen 300 (200 / 100 / 0), kalan 300; KSA2 0 / 600; gecikmiş 400; hatırlatma 400, vade 01.12, bakiye 900, kalem 2;
+  sayılar giden 3), d65 AB / AD / SC (SK-56 = A: AB gider 200 vade 10.09; AD etiket ""; SK-57 = A: 600,01 RET, SC gecikmiş / hatırlatma 600 vade 10.09; giden 3, vadesiz 1, yeni 3). Bakım 31'in SUS satırları (`elleYok` /
+  `elleBelirsiz`) kalktı.
+- **değişen ESKİ elle tablo:** d38 M14 (SK-57 = A — KM14 700 > sınır 300 → RET; KM14A ödenen 200 (200 / 0), kalan 200; gecikmiş 400; `kc32-arac/d38-duzelt.py`; dosyanın kendi biçimiyle).
+- **ELLE HESAP DÜZELTMELERİ (açıkça — üçü de kâhin ilk koşusundan SONRA; hiçbiri bir kural değerini değiştirmedi):** (1) d66 C'nin `hareket:cx:kalan`'ı — kartlı ve faturalı caride elle kaydın Kalan'ı kâhinin tanım alanı DIŞINDA
+  (C6 S1 / K6.5 (a); yazılmaz) → `elleYok`'a; açık 300 hatırlatmanın {{3}}'ünden okunuyor. (2) d67 NF'nin belge açığı — C16.2 'tanımsız' düzeninde belge durumu YAZILIR (§25 Y14-13) ve iki okumada da 0 → `elleBeklenen`'e.
+  (3) d38 M14 — öz test ilk koşusu M14'ün susmadığını gösterdi (SK-57 = A'nın eski senaryoya etkisi); değerler sonra elle hesaplandı (hesap `d38-duzelt.py`'nin başında); hata çıktısında M14'ün iki değeri (gecikmiş 400, KM14A
+  ödenen 200) elle hesaptan ÖNCE görüldü — açıkça. Ayrıca d66'nın kilitli dönem adımları öz testin G1 (belge sırası) denetimi için tarih sırasına dizildi (değerler aynı).
+- Eski elle senaryoların ADIMLARI değişmedi (d38 yalnız elle tablosu).
+
+### Dil ekleri (/3, bakım 32)
+- `donem_kilitle {tarih}` artık tek borç sırasını da etkiler (Y32-4); başka ek yok.
+
+### SÜRÜCÜ İÇİN — kilit sınırında bağ ve alıcı işlevinin değişen çıktıları (kâhin tarafı; sürücüye DOKUNULMADI)
+- **Kilit:** `donem_kilitle {tarih: L}` = programın Dönem Kilidi (`PUT /api/admin/period-lock {lockedUntil}`); `tarih: ""` = Kilidi Aç. Kâhin kontrol ANINDAKİ kilide bakar — sürücü kilidi adımla aynı sırada kurar. Kilitliyken
+  ≤ L tarihli kayıt adımı senaryolarda yok (program reddeder — kâhin bu reddi modellemez; d66 / m28 senaryoları ≤ L kayıtlarını kilitten ÖNCE yazar). d66 H ve m28'in `ayni_gun` adımı: > L (ya da = L) tarihli bağ kilit adımından
+  ÖNCE yazılır — program kabul etmeli (kilit sonra konuyor).
+- **Değişen anahtarlar (yeni anahtar YOK):** kilitli ve > L bağlı carilerde `<k>:fatura:<ad>:acik` / `gosterilen`, `<k>:hareket:<ad>:kalan`, `<k>:kart:<no>:odenen` / `kalan` / `taksitN:odenen`, `<k>:cari:<ad>:gecikmis`, takvim / Vade Takip
+  kalemleri ve hatırlatmanın `vade` / `tutar` / `kalemSayisi` / `gider` / `neden` değerleri Y32-4 kuyruğundan. Program "Bu fatura kilitli dönemde kapanmış; tahsilat carinin vadesi en önce gelen borcuna sayılacak" uyarısını
+  yazarsa (EK-2B madde 28) kâhin bunu denetlemez — DENENMEYEN.
+- **SK-60:** net görünüm tanımsız caride (d67 N) bakiye ve belge durumu yazılır, öbürleri yazılmaz (`belirsiz` "SK-60").
+- **Alıcı işlevi (§43 sözleşmesi AYNEN; değişen):** SK-56 = A — kapanmış sözlü kalemli kişi artık değerle (`gider` / `neden` / sayılar); kontrolün sayıları (`giden`, `elenen:*`, `bilgi:*`) SK-56 yüzünden hiç düşmez.
+  SK-57 / SK-58 = A — taslak 3.6 ailesinde ikinci kart adımı `adim:<id>:durum` kabul / RET tek değer (SUS yok), sonraki kart göstergeleri / gecikmiş / hatırlatma değerle.
+
+### C12ak DENENMEYEN (bakım 32; neden)
+- Mahsup Et ile gelen bağ (dilde yok — Y32-4 kuralı aynı; senaryo yok).
+- S255 bağı (kartın içine aldığı faturaya > L bağ — `kart_bag` sınırı kodlandı) ve S234 (kartı küçülten > L iade — ayrı kural yok, yorum (e)) için ELLE senaryo yok; yalnız rastgele m28'in Mevcut Borç kartlı carilerinde
+  dolaylı (öz test §12 değişmezleri).
+- Karşılıksız dönen ≤ L evrak + > L bağ (yorum (e) — S8 okumasının devamı; senaryo yok).
+- Kilitliyken ≤ L tarihli kayıt adımı ve ≤ L kaydın kilitten sonra silinmesi / iptali (programın reddi; kâhin bugünkü durumdan hesaplar).
+- Devir (L = K): dilde yok — "devirli = aynı kilitle devirsiz" karşılaştırması (EK-2B madde 28 kâhin notu) sürücü / ana oturumda.
+- Programın "Bu fatura kilitli dönemde kapanmış; tahsilat carinin vadesi en önce gelen borcuna sayılacak" uyarısı (EK-2B madde 28) — kâhin denetlemez.
+- Öz test §12 (a) yalnız alacak tarafı (borç tarafı: elle d66 A + mutant 401).
+- Tablodan Aktar'ın mevcut borç kartı ve satış kartı açılırken öbür kartın taksiti (Y32-3 yalnız Taksitler'den açılan elle kart).
+- İki şirket (dilde yok). Program koşulmadı (görev — yapım aşaması listesinin üretici komutu dışında).
+
+### SONRAKİ SÜRÜME (20.11 kuralı — programı / kullanıcıyı etkilemeyen iç hususlar)
+- d64 / d65 dosya adları ("sus") artık değer taşıyor — kâhin iç düzeni, ad değişmedi (yapım aşaması listesi / G3 kimliği korunsun diye).
+- `g3.py`'nin "BEKLENMEYEN" sayısı mekanik; sınıflama ayrı araçla (`g3-sinif.py`) — ikisi birleştirilebilir.
+- Öz test §12 (a)'nın borç tarafı karşılığı.
+
+### C0ak Değişen eski beklentiler (G3; taban `t251-m2-taban` = 0e96418a ↔ bakım 31 + 32 kâhin çıktısı, `2.5.0`; eski kopyanın BÜTÜN elle senaryoları + rastgele s1 / ux18 tohum 1–10 × 120; `kc32-arac/g3.py` + `g3-sinif.py`, iki TZ)
+- Üretici 20/20 aynı dizi; eski elle senaryoların adımları DEĞİŞMEDİ; `--kural 2.4.9` / 2.4.6 / 2.4.5 (/1 /2 için 2.4.4): **451/451 bayt bayt aynı**.
+- 2.5.0: 136 senaryo · eski 81.227 denetim · yeni 81.235 · değişen 0 · kalkan 0 · yeni 8 · yalnız etiketi değişen 0 · belirsiz farkı 1 → **9 satırın 9'u sınıflandı, BEKLENMEYEN 0**: d38 M14 — SK-57 = A (Y32-2): KM14 RET
+  (`adim:km14:durum`, `k1:cari:M14:gecikmis` / `acikToplam` / `acikEsitBakiye`, `k1:kart:KM14A:odenen` / `kalan` / `taksit1:odenen` / `taksit2:odenen` YENİ; M14'ün SK-18 / SK-26 belirsiz kaydı kalktı). Döküm UTC ↔ Europe/Istanbul
+  başlık satırı dışında aynı.
+- Bakım 31'in değişikliklerinin eski senaryolara etkisi 0 (yeni yollar yalnız `hatirlatma` kontrolünde ve `diger` türünde). Kilitli eski senaryolarda (c6b, d40, d48 …) > L bağ yok → Y32-4 etkisi 0. İlk G3 koşusunda (kod `d32761d5`)
+  d53 / d54 A6'nın takvim / Vade Takip anahtarlarının 49'u KALKIYORDU (Y32-3'ün yan etkisi — değer değil, görünümün tanım alanı kaybı); `b88fba81` ile düzeltildi (görünüm S110 kurallarıyla), ikinci koşuda 0.
+
+### Eski kâhin kırmızısı (yeni / değişen elle tablolar d63–d67; eski kâhin bakım 31 ucu `t251-kc31-yarim`, `kc32-arac/elle.py --kirmizi-bekle`, iki TZ aynı)
+- **131/665 kırmızı:** d63 0 (bakım 31'in tablosu — değişmedi), d64 31 (SK-58: SA SUS → değer), d65 31 (SK-56 AB / AD, SK-57 SC), d66 66 (Y32-4: T / F / K / C / H / E / I / A'nın k1 / k3 değerleri ve hatırlatmaları; madde 24 ile aynı
+  çıkan G / D / k2 satırları ve bakiyeler kırmızı DEĞİL), d67 3 (SK-60 susması). d38 M14'ün kırmızısı G3'te (8 + 1).
+
+### Yapım aşaması listesi
+- Kendi kopyada (not defteri `kc32-b32/yapim/`; `node_modules` KOPYALANDI — bağlanmadı, ders 29) `kos.mjs --yapim-asamasi-yaz --mutasyonsuz` (UTC, `HUKUK_LICENSE_URL=http://127.0.0.1:9`): **474 kayıt**; ESKİ (bakım 31 ucu =
+  t251-m2-taban) LİSTEYLE FARK: 52 → 474 — **yeni 422, kapanan 0, değeri değişen 0** (senaryo başına d38 5, d63 178, d64 65, d65 35, d66 138, d67 1; paket etiketi AYRIŞTIRILMADI 412, "Ç5-B tur 2" 10; anahtar türü hatirlatma 312, öbür 110;
+  `kc32-kanit/kc32-yapim-fark.txt`). İçerik programla KARŞILAŞTIRILMADI (ana oturumun işi). Not (açıkça): üretici koşusunun günlüğü program değerlerini de yazar; kâhinin kuralı ve elle tabloları bu koşudan ÖNCE commit edildi
+  (`b88fba81`, `707fa604`); koşudan sonra kurala / elle tabloya dokunulmadı. Ara bir üretici koşusu (eski kod `d32761d5`) kullanılmadı — bir günlük satırı (program değeri) okundu, hiçbir yere taşınmadı.
+
+### Kanıt (bakım 31 + 32; iki saat dilimi; kâhin kodu `b88fba81` (model / öz test / üretici son değişiklik), araçlar `f020c105`; `docs/kanit/2026-11-27/kc32-kanit/`, araçlar `kc32-arac/`)
+- oz-test **16.365/16.365** (UTC ve Europe/Istanbul; çıktılar başlık dışında bayt bayt aynı; bütün mutantlar 200–406 elle tabloyla ya da çıktı farkıyla yakalandı; C5C değişmezi 647, M28 değişmezi 752 denetim, ihlal 0) ·
+  yeni / yeniden tanımlanan mutantlar ayrı koşu **11/11** (395, 397–406; iki TZ) · elle d63–d67 **665/665** (iki TZ) · ESKİ kâhinde **131/665 kırmızı** · G3 **BEKLENMEYEN 0** (eski kurallar 451/451 aynı) · yapım aşaması listesi
+  52 → 474 · tam mutasyon taraması (`kc32-arac/mutasyon-tara.py` — bütün elle senaryolar × kuralları + rastgele c5c / m28 tohum 1 × 120; 123 dosya) **371/371 mutant yakalandı** (iki TZ; döküm başlık dışında aynı; ~430 sn).
+- Bakım 31'in ara kanıtı (`docs/kanit/2026-11-27/kc31-kanit/`, öz test f46e819e ÖNCESİ 15.036 / 15.037) bu koşularla YERİNE GEÇTİ.
+- Not (açıkça): bazı koşular yük 4'ün üstündeyken başlatıldı (başka oturumların yükü 4,8–6,2; bir kez beklendi). Hazırlıkta okuma komutları kilitsiz koşuldu. Bir arada (yeni mutantların ilk denemesi) kanıtsız koşu yapıldı —
+  kanıt koşuları ayrıca. Bir commit iletisi (`70864b66`) d67 düzeltmesini içerdiğini söylüyor ama düzeltme bir sonraki commit'te (`707fa604`).
+
+### KULLANICIYA SORULMALI (bakım 32 — son hâl; ikisi de UÇ, toplu)
+- **SK-59** (yukarıda; taksitli faturanın kendi taksitleri "karta girmiş" mi — S135'in kendi örneği; A öneri / B S135 = C kalsın / C uç durum). Kâhin SUS.
+- **SK-60** (yukarıda; kilitli dönemde netleşmiş hedefe > L bağ — A netleşmesiz / B netleşmeli / C öneri uç durum, S134 = C ailesi). Kâhin SUS (d67 N).

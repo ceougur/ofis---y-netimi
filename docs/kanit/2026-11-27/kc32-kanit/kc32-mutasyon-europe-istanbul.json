@@ -1,0 +1,32 @@
+{
+  "ad": "kc32-mutasyon-europe-istanbul",
+  "komut": "python3 -I docs/kanit/2026-11-27/kc32-arac/mutasyon-tara.py test/bagimsiz/cari /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc32-b32/mut-ist",
+  "commit": "619d6d7f710d611c25453906d93aa4927ba92257",
+  "dal": "worktree-agent-a7608d0ed7f5e1209",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v880 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-11-27T20:47:05.613Z",
+  "sure_sn": 431.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 371,
+    "gecen": 371,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc32-b32/kanit/2026-11-27/kc32-mutasyon-europe-istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a7608d0ed7f5e1209",
+  "ham_cikti_sha256": "293517865c0bf193590c13e5e15fb234eedf0b43bc56f7404145cdad7c560b74",
+  "ham_cikti_bayt": 2576
+}
