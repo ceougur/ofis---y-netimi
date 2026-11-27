@@ -1,0 +1,335 @@
+{
+ "beklenmeyen": [],
+ "eski_senaryolarda_degisen": [
+  {
+   "dosya": "senaryo/rastgele-7",
+   "eski": null,
+   "neden": "KD2-4 S-KD-3 = B: tohum 7 EXD1'e K sonrası yükleme anı (yok sayılır; beklenen değişmez)",
+   "yeni": "2027-01-05T10:00:00+03:00",
+   "yol": "olaylar/689/yukleme_ani"
+  },
+  {
+   "dosya": "senaryo/s91-b5-kg5-yukleme-yerel-gunu",
+   "eski": 0,
+   "neden": "KD2-4 S-KD-3 = B: Excel kartının maddesi Kayıt Tarihi'nde (B5 kalktı)",
+   "yeni": 2000,
+   "yol": "elle/A/mz0/satirlar/120|C1/bakiye"
+  },
+  {
+   "dosya": "senaryo/s91-b5-kg5-yukleme-yerel-gunu",
+   "eski": -1200,
+   "neden": "KD2-4 S-KD-3 = B: Excel kartının maddesi Kayıt Tarihi'nde (B5 kalktı)",
+   "yeni": -3200,
+   "yol": "elle/A/mz0/satirlar/519/bakiye"
+  },
+  {
+   "dosya": "senaryo/s91-b5-kg5-yukleme-yerel-gunu",
+   "eski": 0,
+   "neden": "KD2-4 S-KD-3 = B: Excel kartının maddesi Kayıt Tarihi'nde (B5 kalktı)",
+   "yeni": 700,
+   "yol": "elle/A/mz1/satirlar/120|C2/borc"
+  },
+  {
+   "dosya": "senaryo/s91-b5-kg5-yukleme-yerel-gunu",
+   "eski": 500,
+   "neden": "KD2-4 S-KD-3 = B: Excel kartının maddesi Kayıt Tarihi'nde (B5 kalktı)",
+   "yeni": 1200,
+   "yol": "elle/A/mz1/satirlar/519/alacak"
+  },
+  {
+   "dosya": "beklenen/s124a-kd-acilis-olabilir-onay-devir",
+   "eski": "Açılış Olabilir Kayıtları Onaylayın: BY1",
+   "neden": "KD2-5 ret nedenleri kümesi: devir red metni 'KOD: neden' (nedenler birleşik metinde)",
+   "yeni": "DEVIR_ACILIS_OLABILIR: Açılış Olabilir Kayıtları Onaylayın: BY1",
+   "yol": "dallar/A/redler/0/neden"
+  },
+  {
+   "dosya": "beklenen/s124a-kd-acilis-olabilir-onay-devir",
+   "eski": null,
+   "neden": "KD2-5 ret nedenleri kümesi: devir red kaydına `nedenler` (tek neden = kod)",
+   "yeni": "DEVIR_ACILIS_OLABILIR",
+   "yol": "dallar/A/redler/0/nedenler/0"
+  },
+  {
+   "dosya": "beklenen/s124b-kd-acilis-olabilir-ret-devir",
+   "eski": "Açılış Olabilir Kayıtları Onaylayın: BY1",
+   "neden": "KD2-5 ret nedenleri kümesi: devir red metni 'KOD: neden' (nedenler birleşik metinde)",
+   "yeni": "DEVIR_ACILIS_OLABILIR: Açılış Olabilir Kayıtları Onaylayın: BY1",
+   "yol": "dallar/A/redler/0/neden"
+  },
+  {
+   "dosya": "beklenen/s124b-kd-acilis-olabilir-ret-devir",
+   "eski": null,
+   "neden": "KD2-5 ret nedenleri kümesi: devir red kaydına `nedenler` (tek neden = kod)",
+   "yeni": "DEVIR_ACILIS_OLABILIR",
+   "yol": "dallar/A/redler/0/nedenler/0"
+  },
+  {
+   "dosya": "beklenen/s125-kd-kural-farki-devir",
+   "eski": "Önce Kural Farkı Düzeltme Fişi'ni yazın",
+   "neden": "KD2-5 ret nedenleri kümesi: devir red metni 'KOD: neden' (nedenler birleşik metinde)",
+   "yeni": "DEVIR_KURAL_FARKI: Önce Kural Farkı Düzeltme Fişi'ni yazın",
+   "yol": "dallar/A/redler/0/neden"
+  },
+  {
+   "dosya": "beklenen/s125-kd-kural-farki-devir",
+   "eski": null,
+   "neden": "KD2-5 ret nedenleri kümesi: devir red kaydına `nedenler` (tek neden = kod)",
+   "yeni": "DEVIR_KURAL_FARKI",
+   "yol": "dallar/A/redler/0/nedenler/0"
+  },
+  {
+   "dosya": "beklenen/s32-yil-donumu-29-subat",
+   "eski": "2028-02-29",
+   "neden": "KD2-5 ret nedenleri kümesi: devir red metni 'KOD: neden' (nedenler birleşik metinde)",
+   "yeni": "DEVIR_K_31_ARALIK: 2028-02-29",
+   "yol": "dallar/A/redler/0/neden"
+  },
+  {
+   "dosya": "beklenen/s32-yil-donumu-29-subat",
+   "eski": null,
+   "neden": "KD2-5 ret nedenleri kümesi: devir red kaydına `nedenler` (tek neden = kod)",
+   "yeni": "DEVIR_K_31_ARALIK",
+   "yol": "dallar/A/redler/0/nedenler/0"
+  },
+  {
+   "dosya": "beklenen/s32-yil-donumu-29-subat",
+   "eski": "2028-12-31 ≥ bugün 2028-03-02",
+   "neden": "KD2-5 ret nedenleri kümesi: devir red metni 'KOD: neden' (nedenler birleşik metinde)",
+   "yeni": "DEVIR_K_GELECEK: 2028-12-31 ≥ bugün 2028-03-02",
+   "yol": "dallar/A/redler/1/neden"
+  },
+  {
+   "dosya": "beklenen/s32-yil-donumu-29-subat",
+   "eski": null,
+   "neden": "KD2-5 ret nedenleri kümesi: devir red kaydına `nedenler` (tek neden = kod)",
+   "yeni": "DEVIR_K_GELECEK",
+   "yol": "dallar/A/redler/1/nedenler/0"
+  },
+  {
+   "dosya": "beklenen/s91-b5-kg5-yukleme-yerel-gunu",
+   "eski": 1200,
+   "neden": "KD2-4 S-KD-3 = B: Excel kartının maddesi Kayıt Tarihi'nde (B5 kalktı)",
+   "yeni": 3200,
+   "yol": "dallar/A/raporlar/mz0/ana/120/bakiye"
+  },
+  {
+   "dosya": "beklenen/s91-b5-kg5-yukleme-yerel-gunu",
+   "eski": 1200,
+   "neden": "KD2-4 S-KD-3 = B: Excel kartının maddesi Kayıt Tarihi'nde (B5 kalktı)",
+   "yeni": 3200,
+   "yol": "dallar/A/raporlar/mz0/ana/120/borc"
+  },
+  {
+   "dosya": "beklenen/s91-b5-kg5-yukleme-yerel-gunu",
+   "eski": 1200,
+   "neden": "KD2-4 S-KD-3 = B: Excel kartının maddesi Kayıt Tarihi'nde (B5 kalktı)",
+   "yeni": 3200,
+   "yol": "dallar/A/raporlar/mz0/ana/519/alacak"
+  },
+  {
+   "dosya": "beklenen/s91-b5-kg5-yukleme-yerel-gunu",
+   "eski": -1200,
+   "neden": "KD2-4 S-KD-3 = B: Excel kartının maddesi Kayıt Tarihi'nde (B5 kalktı)",
+   "yeni": -3200,
+   "yol": "dallar/A/raporlar/mz0/ana/519/bakiye"
+  },
+  {
+   "dosya": "beklenen/s91-b5-kg5-yukleme-yerel-gunu",
+   "eski": null,
+   "neden": "KD2-4 S-KD-3 = B: Excel kartının maddesi Kayıt Tarihi'nde (B5 kalktı)",
+   "yeni": 0,
+   "yol": "dallar/A/raporlar/mz0/satirlar/120|C1/alacak"
+  },
+  {
+   "dosya": "beklenen/s91-b5-kg5-yukleme-yerel-gunu",
+   "eski": null,
+   "neden": "KD2-4 S-KD-3 = B: Excel kartının maddesi Kayıt Tarihi'nde (B5 kalktı)",
+   "yeni": 2000,
+   "yol": "dallar/A/raporlar/mz0/satirlar/120|C1/bakiye"
+  },
+  {
+   "dosya": "beklenen/s91-b5-kg5-yukleme-yerel-gunu",
+   "eski": null,
+   "neden": "KD2-4 S-KD-3 = B: Excel kartının maddesi Kayıt Tarihi'nde (B5 kalktı)",
+   "yeni": 2000,
+   "yol": "dallar/A/raporlar/mz0/satirlar/120|C1/borc"
+  },
+  {
+   "dosya": "beklenen/s91-b5-kg5-yukleme-yerel-gunu",
+   "eski": null,
+   "neden": "KD2-4 S-KD-3 = B: Excel kartının maddesi Kayıt Tarihi'nde (B5 kalktı)",
+   "yeni": 0,
+   "yol": "dallar/A/raporlar/mz0/satirlar/120|C1/devir"
+  },
+  {
+   "dosya": "beklenen/s91-b5-kg5-yukleme-yerel-gunu",
+   "eski": 1200,
+   "neden": "KD2-4 S-KD-3 = B: Excel kartının maddesi Kayıt Tarihi'nde (B5 kalktı)",
+   "yeni": 3200,
+   "yol": "dallar/A/raporlar/mz0/satirlar/519/alacak"
+  },
+  {
+   "dosya": "beklenen/s91-b5-kg5-yukleme-yerel-gunu",
+   "eski": -1200,
+   "neden": "KD2-4 S-KD-3 = B: Excel kartının maddesi Kayıt Tarihi'nde (B5 kalktı)",
+   "yeni": -3200,
+   "yol": "dallar/A/raporlar/mz0/satirlar/519/bakiye"
+  },
+  {
+   "dosya": "beklenen/s91-b5-kg5-yukleme-yerel-gunu",
+   "eski": 1200,
+   "neden": "KD2-4 S-KD-3 = B: Excel kartının maddesi Kayıt Tarihi'nde (B5 kalktı)",
+   "yeni": 3200,
+   "yol": "dallar/A/raporlar/mz0/toplam/alacak"
+  },
+  {
+   "dosya": "beklenen/s91-b5-kg5-yukleme-yerel-gunu",
+   "eski": 1200,
+   "neden": "KD2-4 S-KD-3 = B: Excel kartının maddesi Kayıt Tarihi'nde (B5 kalktı)",
+   "yeni": 3200,
+   "yol": "dallar/A/raporlar/mz0/toplam/borc"
+  },
+  {
+   "dosya": "beklenen/s91-b5-kg5-yukleme-yerel-gunu",
+   "eski": 500,
+   "neden": "KD2-4 S-KD-3 = B: Excel kartının maddesi Kayıt Tarihi'nde (B5 kalktı)",
+   "yeni": 3200,
+   "yol": "dallar/A/raporlar/mz1/ana/120/bakiye"
+  },
+  {
+   "dosya": "beklenen/s91-b5-kg5-yukleme-yerel-gunu",
+   "eski": 500,
+   "neden": "KD2-4 S-KD-3 = B: Excel kartının maddesi Kayıt Tarihi'nde (B5 kalktı)",
+   "yeni": 1200,
+   "yol": "dallar/A/raporlar/mz1/ana/120/borc"
+  },
+  {
+   "dosya": "beklenen/s91-b5-kg5-yukleme-yerel-gunu",
+   "eski": 0,
+   "neden": "KD2-4 S-KD-3 = B: Excel kartının maddesi Kayıt Tarihi'nde (B5 kalktı)",
+   "yeni": 2000,
+   "yol": "dallar/A/raporlar/mz1/ana/120/devir"
+  },
+  {
+   "dosya": "beklenen/s91-b5-kg5-yukleme-yerel-gunu",
+   "eski": 500,
+   "neden": "KD2-4 S-KD-3 = B: Excel kartının maddesi Kayıt Tarihi'nde (B5 kalktı)",
+   "yeni": 1200,
+   "yol": "dallar/A/raporlar/mz1/ana/519/alacak"
+  },
+  {
+   "dosya": "beklenen/s91-b5-kg5-yukleme-yerel-gunu",
+   "eski": -500,
+   "neden": "KD2-4 S-KD-3 = B: Excel kartının maddesi Kayıt Tarihi'nde (B5 kalktı)",
+   "yeni": -3200,
+   "yol": "dallar/A/raporlar/mz1/ana/519/bakiye"
+  },
+  {
+   "dosya": "beklenen/s91-b5-kg5-yukleme-yerel-gunu",
+   "eski": 0,
+   "neden": "KD2-4 S-KD-3 = B: Excel kartının maddesi Kayıt Tarihi'nde (B5 kalktı)",
+   "yeni": -2000,
+   "yol": "dallar/A/raporlar/mz1/ana/519/devir"
+  },
+  {
+   "dosya": "beklenen/s91-b5-kg5-yukleme-yerel-gunu",
+   "eski": null,
+   "neden": "KD2-4 S-KD-3 = B: Excel kartının maddesi Kayıt Tarihi'nde (B5 kalktı)",
+   "yeni": 0,
+   "yol": "dallar/A/raporlar/mz1/satirlar/120|C1/alacak"
+  },
+  {
+   "dosya": "beklenen/s91-b5-kg5-yukleme-yerel-gunu",
+   "eski": null,
+   "neden": "KD2-4 S-KD-3 = B: Excel kartının maddesi Kayıt Tarihi'nde (B5 kalktı)",
+   "yeni": 2000,
+   "yol": "dallar/A/raporlar/mz1/satirlar/120|C1/bakiye"
+  },
+  {
+   "dosya": "beklenen/s91-b5-kg5-yukleme-yerel-gunu",
+   "eski": null,
+   "neden": "KD2-4 S-KD-3 = B: Excel kartının maddesi Kayıt Tarihi'nde (B5 kalktı)",
+   "yeni": 0,
+   "yol": "dallar/A/raporlar/mz1/satirlar/120|C1/borc"
+  },
+  {
+   "dosya": "beklenen/s91-b5-kg5-yukleme-yerel-gunu",
+   "eski": null,
+   "neden": "KD2-4 S-KD-3 = B: Excel kartının maddesi Kayıt Tarihi'nde (B5 kalktı)",
+   "yeni": 2000,
+   "yol": "dallar/A/raporlar/mz1/satirlar/120|C1/devir"
+  },
+  {
+   "dosya": "beklenen/s91-b5-kg5-yukleme-yerel-gunu",
+   "eski": null,
+   "neden": "KD2-4 S-KD-3 = B: Excel kartının maddesi Kayıt Tarihi'nde (B5 kalktı)",
+   "yeni": 0,
+   "yol": "dallar/A/raporlar/mz1/satirlar/120|C2/alacak"
+  },
+  {
+   "dosya": "beklenen/s91-b5-kg5-yukleme-yerel-gunu",
+   "eski": null,
+   "neden": "KD2-4 S-KD-3 = B: Excel kartının maddesi Kayıt Tarihi'nde (B5 kalktı)",
+   "yeni": 700,
+   "yol": "dallar/A/raporlar/mz1/satirlar/120|C2/bakiye"
+  },
+  {
+   "dosya": "beklenen/s91-b5-kg5-yukleme-yerel-gunu",
+   "eski": null,
+   "neden": "KD2-4 S-KD-3 = B: Excel kartının maddesi Kayıt Tarihi'nde (B5 kalktı)",
+   "yeni": 700,
+   "yol": "dallar/A/raporlar/mz1/satirlar/120|C2/borc"
+  },
+  {
+   "dosya": "beklenen/s91-b5-kg5-yukleme-yerel-gunu",
+   "eski": null,
+   "neden": "KD2-4 S-KD-3 = B: Excel kartının maddesi Kayıt Tarihi'nde (B5 kalktı)",
+   "yeni": 0,
+   "yol": "dallar/A/raporlar/mz1/satirlar/120|C2/devir"
+  },
+  {
+   "dosya": "beklenen/s91-b5-kg5-yukleme-yerel-gunu",
+   "eski": 500,
+   "neden": "KD2-4 S-KD-3 = B: Excel kartının maddesi Kayıt Tarihi'nde (B5 kalktı)",
+   "yeni": 1200,
+   "yol": "dallar/A/raporlar/mz1/satirlar/519/alacak"
+  },
+  {
+   "dosya": "beklenen/s91-b5-kg5-yukleme-yerel-gunu",
+   "eski": -500,
+   "neden": "KD2-4 S-KD-3 = B: Excel kartının maddesi Kayıt Tarihi'nde (B5 kalktı)",
+   "yeni": -3200,
+   "yol": "dallar/A/raporlar/mz1/satirlar/519/bakiye"
+  },
+  {
+   "dosya": "beklenen/s91-b5-kg5-yukleme-yerel-gunu",
+   "eski": 0,
+   "neden": "KD2-4 S-KD-3 = B: Excel kartının maddesi Kayıt Tarihi'nde (B5 kalktı)",
+   "yeni": -2000,
+   "yol": "dallar/A/raporlar/mz1/satirlar/519/devir"
+  },
+  {
+   "dosya": "beklenen/s91-b5-kg5-yukleme-yerel-gunu",
+   "eski": 500,
+   "neden": "KD2-4 S-KD-3 = B: Excel kartının maddesi Kayıt Tarihi'nde (B5 kalktı)",
+   "yeni": 1200,
+   "yol": "dallar/A/raporlar/mz1/toplam/alacak"
+  },
+  {
+   "dosya": "beklenen/s91-b5-kg5-yukleme-yerel-gunu",
+   "eski": 500,
+   "neden": "KD2-4 S-KD-3 = B: Excel kartının maddesi Kayıt Tarihi'nde (B5 kalktı)",
+   "yeni": 1200,
+   "yol": "dallar/A/raporlar/mz1/toplam/borc"
+  }
+ ],
+ "sayac": {
+  "KD2-4 S-KD-3 = B: Excel kartının maddesi Kayıt Tarihi'nde (B5 kalktı)": 35,
+  "KD2-4 S-KD-3 = B: tohum 7 EXD1'e K sonrası yükleme anı (yok sayılır; beklenen değişmez)": 1,
+  "KD2-5 ret nedenleri kümesi: devir red kaydına `nedenler` (tek neden = kod)": 5,
+  "KD2-5 ret nedenleri kümesi: devir red metni 'KOD: neden' (nedenler birleşik metinde)": 5,
+  "YENI (K-D 2 senaryosu)": 3661
+ },
+ "toplam_yaprak": 80622
+}

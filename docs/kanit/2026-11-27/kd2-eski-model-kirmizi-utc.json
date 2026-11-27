@@ -1,0 +1,32 @@
+{
+  "ad": "kd2-eski-model-kirmizi-utc",
+  "komut": "python3 -I /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/test_model.py",
+  "commit": "4368a171b5c4d89a71bab08c5311e6f5f3a635c0",
+  "dal": "worktree-agent-a298e206044635630",
+  "kirli": 3,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v880 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-11-27T15:54:56.260Z",
+  "sure_sn": 48.7,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 272,
+    "gecen": 248,
+    "basarisiz": 24,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 24 başarısız, 0 iptal",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/2026-11-27/kd2-eski-model-kirmizi-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a298e206044635630",
+  "ham_cikti_sha256": "f88039d301ed1780b70c863bad78db951b9e1854bb412af9b30df7e757d5c25a",
+  "ham_cikti_bayt": 29974
+}

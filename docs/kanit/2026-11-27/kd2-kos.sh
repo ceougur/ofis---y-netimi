@@ -30,6 +30,14 @@ case "$1" in
       e=$(e_of $tz)
       k $tz "kd2-g3-$e" 900 python3 -I docs/kanit/2026-11-27/kd2-g3-betik.py "$ND/g3-eski/senaryolar" test/bagimsiz/muhasebe/senaryolar "$ND/kd2-g3-dokum-$e.json"
     done ;;
+  temel)  # öz test + dosya denetimi + G3 (iki saat dilimi) + yeni mutantlar (iki saat dilimi)
+    bash "$0" test test; bash "$0" denetle; bash "$0" g3
+    bash "$0" mut UTC 345:366 -yeni; bash "$0" mut Europe/Istanbul 345:366 -yeni ;;
+  yeni)  # yalnız yeni mutantlar, iki saat dilimi
+    bash "$0" mut UTC 345:366 -yeni; bash "$0" mut Europe/Istanbul 345:366 -yeni ;;
+  tam)   # tam <tz> <a:b> <etiket> [<a:b> <etiket> …] — tam mutasyonun bir arka plan işi (parçalar sırayla, her biri kendi 40 dk sınırıyla)
+    tz=$2; shift 2
+    while [ $# -ge 2 ]; do bash "$0" mut "$tz" "$1" "$2"; shift 2; done ;;
   eski)  # yeni senaryolar + testler, ESKİ (K-D sonu) model — kırmızılar beklenen nedenle mi
     k UTC kd2-eski-model-kirmizi-utc 1800 python3 -I "$ND/eski-kirmizi/test_model.py" ;;
   mut)

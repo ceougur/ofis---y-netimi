@@ -1,0 +1,32 @@
+{
+  "ad": "kd2-taban-test-utc",
+  "komut": "python3 -I test/bagimsiz/muhasebe/test_model.py",
+  "commit": "41645d2e3c2daee16b627d2e7ca48c163069fe00",
+  "dal": "worktree-agent-a298e206044635630",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v880 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-11-27T15:36:01.720Z",
+  "sure_sn": 91.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 249,
+    "gecen": 249,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/2026-11-27/kd2-taban-test-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a298e206044635630",
+  "ham_cikti_sha256": "b2304f95cede243e0ca8270d3081dd8c65b5134fadf7e61e39a5d299de641d3a",
+  "ham_cikti_bayt": 402
+}
