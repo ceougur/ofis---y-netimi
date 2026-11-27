@@ -1443,8 +1443,9 @@ class BakimKD(unittest.TestCase):
         self.assertEqual([x["kod"] for x in r["redler"]], ["DEVIR_ACILIS_OLABILIR"])
         self.assertEqual((m.devirler, m.arsivler), ([], []))
 
-    def test_KD4_S3_alt_defter_farki_ve_yeni_yila_dusen_fis_susar(self):
-        # (a) yalnız alt defter farkı (120 ↔ 128; B14: fişle düzeltilmez) → devirde kâhin SUSAR (KULLANICIYA SORULMALI 1) — test_B14 düzeni (donmuş deftere elle)
+    def test_KD4_S3_alt_defter_farki_ve_yeni_yila_dusen_fis_durdurur(self):
+        # K-D 2 (README KD2-2, KD2-3): K-D'nin iki susması kalktı — S-KD-1 = A ve S-KD-2 = A ile ikisi de devir REDDİ
+        # (a) yalnız alt defter farkı (120 ↔ 128; B14: fişle düzeltilmez) → RED DEVIR_KURAL_FARKI_ALT_DEFTER — test_B14 düzeni (donmuş deftere elle)
         temel = [o("satis_faturasi", "2026-02-01", id="F1", cari="C1", M=10000, K=0), o("supheliye_al", "2026-03-01", id="SA1", cari="C1", tutar=10000),
                  o("tahsilat", "2026-03-10", id="P1", cari="C1", yol="cek", evrak="CK1", tutar=4000, fatura="F1")]
         m, _ = self.model(temel)
@@ -1454,25 +1455,29 @@ class BakimKD(unittest.TestCase):
                     for x in d.gecis().maddeler if x.tarih <= "2026-03-31"]
         d.donmus_sinir, d.donmus_kural, d.kilit = "2026-03-31", "2.4.9", "2026-03-31"
         d.degisti()
-        with self.assertRaises(AssertionError) as c:
+        with self.assertRaises(M.Red) as c:
             m.devir({"K": "2026-12-31"})
-        self.assertIn("S-3", str(c.exception))
-        # (b) kilit K'ye dayanmış: fiş ilk açık güne (K+1) düşer → kararın "kapanan yılın İÇİNDE"si sağlanamıyor → SUSAR (KULLANICIYA SORULMALI 2)
+        self.assertEqual((c.exception.kod, c.exception.nedenler), ("DEVIR_KURAL_FARKI_ALT_DEFTER", ["DEVIR_KURAL_FARKI_ALT_DEFTER"]))
+        self.assertEqual((m.devirler, m.arsivler), ([], []))
+        # (b) kilit K'ye dayanmış: fiş ilk açık güne (K+1) düşer → RED (S-KD-2 = A): fişsiz iki neden, fişten sonra yalnız "fiş yeni yılda"
         ols = [o("evrak_acilis", "2026-01-01", evrak="CK1", evrak_turu="cek", yon="alinan", durum="portfoy", tutar=3000, cari="C1"),
                o("donem_kilitle", tarih="2026-12-31", kural="2.4.9"), o("devir", K="2026-12-31", ad="d0")]
         m, r = self.model(ols)
-        self.assertEqual([x["kod"] for x in r["redler"]], ["DEVIR_KURAL_FARKI"])
-        with self.assertRaises(AssertionError) as c:
-            self.model(ols + [o("kural_farki_duzelt"), o("devir", K="2026-12-31", ad="d")])
-        self.assertIn("S-3", str(c.exception))
+        self.assertEqual([(x["kod"], x["nedenler"]) for x in r["redler"]], [("DEVIR_KURAL_FARKI", ["DEVIR_KURAL_FARKI", "DEVIR_KURAL_FARKI_YENI_YIL"])])
+        m, r = self.model(ols + [o("kural_farki_duzelt"), o("devir", K="2026-12-31", ad="d")])
+        self.assertEqual([x["nedenler"] for x in r["redler"]], [["DEVIR_KURAL_FARKI", "DEVIR_KURAL_FARKI_YENI_YIL"], ["DEVIR_KURAL_FARKI_YENI_YIL"]])
+        self.assertEqual(m.devirler, [])
 
-    def test_KD9_excel_yukleme_K_sonrasi_susar(self):
-        # B5: Kayıt Tarihi 20.12.2026, yükleme 03.01.2027 (madde yükleme günü) — devirde kart arşive, madde yeni yıla düşerdi → SUSAR (KULLANICIYA SORULMALI 3)
-        ols = [o("taksit_excel", "2026-12-20", id="EX1", cari="C1", toplam=9000, odenen=0, yukleme_ani="2027-01-03T10:00:00+03:00",
-                 taksitler=[{"vade": "2027-02-01", "tutar": 9000}]), o("devir", K="2026-12-31")]
-        with self.assertRaises(AssertionError) as c:
-            self.model(ols)
-        self.assertIn("B5", str(c.exception))
+    def test_KD9_excel_yukleme_K_sonrasi_kayit_tarihiyle(self):
+        # K-D 2 (S-KD-3 = B, README KD2-4): kararın örneği — Kayıt Tarihi 20.12.2026, yükleme 03.01.2027, kart 9.000 → kart ve madde ESKİ yılda, yeni yıla devir
+        # açılışıyla (K-D'de kâhin susuyordu)
+        ols = [o("taksit_excel", "2026-12-20", id="EX1", cari="C1", toplam=900000, odenen=0, yukleme_ani="2027-01-03T10:00:00+03:00",
+                 taksitler=[{"vade": "2027-02-01", "tutar": 900000}]), o("devir", K="2026-12-31", ad="d")]
+        m, r = self.model(ols)
+        self.assertEqual(r["redler"], [])
+        d = r["raporlar"]["d"]
+        self.assertEqual((d["arsiv_kapanis"].get("120|C1"), d["yeni_acilis"].get("120|C1"), d["yeni_acilis"].get("519")), (900000, 900000, -900000))
+        self.assertTrue(M.tumu_tuttu(r["devirler"][0]["degismezler"]), r["devirler"][0]["degismezler"])
 
     def test_KD13_yeni_yilda_hesapsiz_hareket_susar(self):
         # yeni yılda banka hesabının açılışı devir açılışı (K+1) → yeni yılın hesapsız hareketi sınırdan önce olamaz → Hesabı Atanmamış → kâhin SUSAR
@@ -1535,6 +1540,138 @@ class BakimKD(unittest.TestCase):
         self.assertEqual(r["degismezler"]["canli"]["devir_tabani"], [])
         m.canli.fis_ekle("2026-12-31", 1, "elle", [M.Bo("100", 10), M.Al("649", 10)])
         self.assertTrue(M.degismezler(m.canli, "2027-01-01")["devir_tabani"])
+
+
+class BakimKD2(unittest.TestCase):
+    """Kâhin bakımı K-D 2 (README KD2-1 … KD2-8): S-T2-1 = B, S-KD-1 = A, S-KD-2 = A, S-KD-3 = B, ret nedenleri kümesi, S184 / S215, §3 madde 6 — beklenenler ELLE."""
+
+    @staticmethod
+    def model(olaylar, **ek):
+        m = M.Model(senaryo(olaylar, **ek))
+        r = m.kos()
+        return m, r
+
+    TEMEL = [o("satis_faturasi", "2026-02-01", id="F1", cari="C1", M=10000, K=0), o("supheliye_al", "2026-03-01", id="SA1", cari="C1", tutar=10000),
+             o("tahsilat", "2026-03-10", id="P1", cari="C1", yol="cek", evrak="CK1", tutar=4000, fatura="F1")]
+
+    @staticmethod
+    def alt_defter_farkli(m):
+        # S-KD-1 kararının örneği: aynı caride müşteri hesabı +4.000 / şüpheli hesabı −4.000 (toplam 0). Alt defter farkı JSON dilinde yalnız S14 ailesinden doğar ve
+        # 2.4.9 donmuş dönemde S14 adayı kâhinde SUSAR (bakım 13 Ü17) → test_B14 / K-D düzeni: P1'in donmuş maddesinde 128 yerine 120
+        d = m.canli
+        d.donmus = [M.Madde(x.id, x.tarih, x.sinif, x.seq, x.kaynak, x.tur,
+                            [dict(sat, h="120") if sat["h"] == "128" else sat for sat in x.satirlar] if x.kaynak == "P1" else x.satirlar, x.ek)
+                    for x in d.gecis().maddeler if x.tarih <= "2026-03-31"]
+        d.donmus_sinir, d.donmus_kural, d.kilit = "2026-03-31", "2.4.9", "2026-03-31"
+        d.degisti()
+        return d
+
+    def test_SKD1_alt_defter_farki_durdurur_kilidi_ac_yeniden_kilitle_gecer(self):
+        m, _ = self.model(self.TEMEL)
+        d = self.alt_defter_farkli(m)
+        self.assertEqual(d.kural_farki(), {"120|C1": 4000, "128|C1": -4000})
+        with self.assertRaises(M.Red) as c:
+            m.devir({"K": "2026-12-31"})
+        self.assertEqual(c.exception.nedenler, ["DEVIR_KURAL_FARKI_ALT_DEFTER"])
+        # kilit yalnız 15.03'e geri alınır: P1 (10.03) donmuş kalır → fark sürer → yine RED
+        m._o_donem_kilidi_ac({"tarih": "2026-03-15"}, d)
+        self.assertEqual((d.kilit, d.kural_farki()), ("2026-03-15", {"120|C1": 4000, "128|C1": -4000}))
+        with self.assertRaises(M.Red):
+            m.devir({"K": "2026-12-31"})
+        # Kilidi Aç (05.03'e: P1'in günü açılır, donmuş satırı kalkar) → Yeniden Kilitle → fark yok → devir GEÇER; arşivde 120 / 128 ayrımı güncel kuralla
+        m._o_donem_kilidi_ac({"tarih": "2026-03-05"}, d)
+        self.assertEqual(d.kural_farki(), {})
+        m._o_donem_kilitle({"tarih": "2026-03-31"}, d)
+        m.devir({"K": "2026-12-31", "ad": "dv"})
+        kap = m.raporlar["dv"]["arsiv_kapanis"]
+        # F1 10000 → Şüpheliye Al 10000 (120 → 128) → faturaya bağlı çek 4000 şüpheli kısımdan (S14): 128 6000, 120 0
+        self.assertEqual((kap.get("128|C1"), kap.get("120|C1", 0)), (6000, 0))
+        self.assertTrue(M.tumu_tuttu(m.devirler[0]["degismezler"]), m.devirler[0]["degismezler"])
+
+    def test_SKD1_fark_yokken_ret_yok(self):
+        # 2.4.9 kilidi var ama iki kural aynı defteri veriyor (satış faturası) → kural farkı yok → devir GEÇER
+        m, r = self.model([o("satis_faturasi", "2026-02-01", cari="C1", M=1000, K=0), o("donem_kilitle", tarih="2026-03-31", kural="2.4.9"),
+                           o("devir", K="2026-12-31")])
+        self.assertEqual((r["redler"], len(m.devirler)), ([], 1))
+
+    def test_KD2_8_kilit_ac_etkin_fisle_susar_ve_devir_tabani(self):
+        # (a) etkin Kural Farkı Düzeltme Fişi varken donmuş satır düşüren Kilidi Aç: S185 fişin akıbetini söylemiyor (çift düzeltme) → kâhin SUSAR
+        ols = [o("evrak_acilis", "2026-01-01", evrak="CK1", evrak_turu="cek", yon="alinan", durum="portfoy", tutar=3000, cari="C1"),
+               o("donem_kilitle", tarih="2026-06-30", kural="2.4.9")]
+        with self.assertRaises(AssertionError) as c:
+            self.model(ols + [o("kural_farki_duzelt"), o("donem_kilidi_ac")])
+        self.assertIn("S185", str(c.exception))
+        # fiş ters kaydedilince (S197 = B) açılabilir; kilit tamamen kalkınca donmuş defter de kalkar, fark kalmaz
+        m, r = self.model(ols + [o("kural_farki_duzelt", id="KF"), o("fis_ters", fis="KF", tarih="2026-07-01"), o("donem_kilidi_ac")])
+        self.assertEqual((r["redler"], m.canli.kilit, m.canli.donmus, m.canli.kural_farki()), ([], None, None, {}))
+        # (b) yeni yıl dosyasında kilit devir tabanının (K) altına inmez — BM§2 (6) "kilit kaldırılsa da"
+        m, r = self.model([o("satis_faturasi", "2026-02-01", cari="C1", M=1000, K=0), o("devir", K="2026-12-31"), o("donem_kilidi_ac"),
+                           o("borc_yaz", "2026-12-30", cari="C1", tutar=10, aciklama="Fark")])
+        self.assertEqual((m.canli.kilit, [x["kod"] for x in r["redler"]]), ("2026-12-31", ["KILITLI_DONEM"]))
+        # (c) kilitsiz dosyada ya da ileri tarihe açma senaryo hatası
+        for x in ([o("donem_kilidi_ac")], [o("donem_kilitle", tarih="2026-03-31"), o("donem_kilidi_ac", tarih="2026-04-30")]):
+            with self.assertRaises(AssertionError):
+                self.model(x)
+
+    def test_SKD3_yukleme_ani_yok_sayilir(self):
+        # S-KD-3 = B: yükleme anı (yalnız hijyen) sayıları değiştirmez — aynı olaylar yükleme anıyla ve anısız koşulunca modelin BÜTÜN çıktısı aynı
+        def ol(ani):
+            x = o("taksit_excel", "2026-12-20", id="EX1", cari="C1", toplam=900000, odenen=100000, taksitler=[{"vade": "2027-02-01", "tutar": 900000}])
+            if ani:
+                x["yukleme_ani"] = ani
+            return [x, E.MZ("mz", "2026-12-01", "2026-12-31"), o("devir", K="2026-12-31", ad="d"), E.R("g", "gecikmis", cari="C1", tarih="2027-02-02")]
+        r0 = M.kos(senaryo(ol(None)))
+        for ani in ("2027-01-03T10:00:00+03:00", "2026-12-20T20:59:00Z", "2026-12-31T21:30:00Z"):
+            self.assertEqual(M.kos(senaryo(ol(ani))), r0, ani)
+        self.assertEqual(r0["raporlar"]["mz"]["satirlar"]["120|C1"]["bakiye"], 800000)
+
+    def test_ST21_devirsiz_es_mahsubu_K_kilidine_cekerse_m2_yakalar(self):
+        # S-T2-1 = B (README KD2-1 (ii)): devirsiz eş mahsubu K kilidine ÇEKMEZ. Dişi: eşte mahsup da K kilidiyle yazılmış sayılınca (S24 = A'nın eski geniş okuması)
+        # devirli (ayrılmış) ↔ devirsiz ayrışır → m2 değişmezi yakalar
+        s = next(x for x in E.SENARYOLAR if x["ad"] == "s136a-kd2-mahsup-k-oncesi-alis-devirli")
+        m = M.Model(dict(copy.deepcopy(s), **copy.deepcopy(E.TANIM)))
+        m.kos()
+        kayit, yeni, arsiv = m.devirler[0], m.canli, m.arsivler[0]
+        self.assertEqual(kayit["degismezler"]["m2_gecikmis_ayni"], [])
+        es = M.kilitli_kopya(kayit["yedek"], yeni.kilit)
+        for k in es.kaynaklar.values():
+            if k.tarih > kayit["K"]:
+                k.kilit = kayit["K"]
+        es.degisti()
+        d = M.devir_degismezleri(arsiv, yeni, kayit["K"], None, kayit["id"], devirsiz=es)
+        self.assertTrue(d["m2_gecikmis_ayni"])
+
+    def test_ST21_bakiyesi_sifir_carinin_ayrilmis_kalemleri_susar(self):
+        # S-T2-1 × M12: Kasım satışı 400 Aralık'ta bağsız tahsilatla kapandı (K'de bakiye 0); Ocak alışıyla K öncesi satış 150 mahsup → ayrılmış K durumu S1 150 borç +
+        # 150 avans, bakiye 0 → devir satırı yok (M12) — iki yönlü açık kalemin yeri kararda yok → kâhin SUSAR (README KULLANICIYA SORULMALI 2)
+        with self.assertRaises(AssertionError) as c:
+            self.model([o("satis_faturasi", "2026-11-05", id="S1", cari="C3", M=40000, K=0, vade="2026-11-30"),
+                        o("tahsilat", "2026-12-10", cari="C3", yol="nakit", tutar=40000),
+                        o("alis_faturasi", "2027-01-08", id="A2", cari="C3", fatura_turu="gider", gider_turu="genel", M=15000, K=0),
+                        o("mahsup", "2027-01-12", fatura1="S1", fatura2="A2", tutar=15000), o("devir", K="2026-12-31")])
+        self.assertIn("S-T2-1", str(c.exception))
+
+    def test_ret_nedenleri_kumesi_durdurmayan_girmez(self):
+        # yalnız durdurmayan durumlar (eksi stok, Aralık KDV mahsubu yapılmamış, eksi kasa) → devir GEÇER; K yıl ortası + bugünden ileri → İKİ neden birlikte
+        ols = [o("satis_faturasi", "2026-12-10", cari="C1", M=1000, K=200, kalemler=[{"urun": "U1", "miktar": 3}]), o("kasa_cikis", "2026-12-11", tutar=50)]
+        m, r = self.model(ols + [o("devir", K="2027-06-30", bugun="2027-02-01"), o("devir", K="2026-12-31", ad="d")])
+        self.assertEqual([(x["kod"], x["nedenler"]) for x in r["redler"]], [("DEVIR_K_31_ARALIK", ["DEVIR_K_31_ARALIK", "DEVIR_K_GELECEK"])])
+        self.assertEqual(len(m.devirler), 1)
+
+    def test_KD2_rastgele_tohum_ekleri(self):
+        # K-D 2 rastgele ekleri (uretici KD2_TOHUMLAR: hesapsız POS × Devir Kapanışı; tohum 4 / 7'deki Excel kartına K sonrası yükleme anı), düşük yoğunluk: red yok,
+        # değişmezler, devir şirketin durumunu değiştirmez (devirsiz eşle son bilanço aktifi ve gecikmiş aynı)
+        s = U.uret(U.KD2_TOHUMLAR[0], yogunluk=1)
+        self.assertTrue(any(x["tur"] == "hesapsiz_pos" for x in s["olaylar"]) and any(x["tur"] == "devir_kapanisi" for x in s["olaylar"]))
+        r = M.kos(s)
+        self.assertEqual([x["kod"] for x in r["redler"]], [])
+        self.assertTrue(M.tumu_tuttu(r["degismezler"]), r["degismezler"])
+        self.assertTrue(M.tumu_tuttu(r["devirler"][0]["degismezler"]), r["devirler"][0]["degismezler"])
+        r2 = M.kos(U.devirsiz(s))
+        self.assertEqual(r["raporlar"]["bil_yeni"]["aktif"], r2["raporlar"]["bil_yeni"]["aktif"])
+        self.assertEqual(r["raporlar"]["gec_ocak"], r2["raporlar"]["gec_ocak"])
+        self.assertEqual(r["raporlar"]["gec_son"], r2["raporlar"]["gec_son"])
+        self.assertTrue(r["raporlar"]["mz_yeni"]["satirlar"].get("108.00"))
 
 
 class ElleSenaryolar(unittest.TestCase):
@@ -1698,13 +1835,13 @@ class DegismezDenetcileri(unittest.TestCase):
         self.assertEqual(m.redler, [])
         self.assertEqual(M.degismezler(m.canli, "2026-01-31")["kasa_acilis_ilk"], [])
 
-    def test_B5_pencere_modul_defter(self):
-        # W16 (B5 BİLİNEN SINIR): Kayıt Tarihi ile yükleme günü arasında cari modülü ≠ defter — değişmez hata saymaz; sonra eşit
+    def test_B5_pencere_kalkti_modul_defter(self):
+        # K-D 2 (S-KD-3 = B, README KD2-4): madde de Kayıt Tarihi'nde → B5 penceresi YOK: cari modülü = defter her gün (eski: 01.03'te defter 0)
         m = self._model([o("taksit_excel", "2026-02-10", cari="C1", toplam=3000, odenen=1000, yukleme_ani="2026-03-09T22:30:00Z",
                            taksitler=[{"vade": "2026-04-01", "tutar": 3000}])])
         d = m.canli
         self.assertEqual(d.moduller("2026-03-01").get(("cari", "C1")), 2000)
-        self.assertEqual(d.bakiyeler("2026-03-01").get(("120", "C1"), 0), 0)
+        self.assertEqual(d.bakiyeler("2026-03-01").get(("120", "C1"), 0), 2000)
         self.assertEqual(M.modul_defter_farki(d, "2026-03-01"), [])
         self.assertEqual(M.modul_defter_farki(d, "2026-03-10"), [])
         d.fis_ekle("2026-02-20", 1, "x", [M.Bo("120", 50, "C1"), M.Al("500", 50)])   # dişi: pencerede başka fark yine yakalanır

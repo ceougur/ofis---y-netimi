@@ -28,6 +28,10 @@ TOHUMLAR = (1, 2, 3, 7)
 # aynen. İki seçenek karşılaştırması BakimKD'de (tohum 1, yoğunluk 1). Tohum 4 (ekli koşusu yeşildi) mutasyon süresi için listeden çıkarıldı; tohum 5 eklerden
 # BAĞIMSIZ olarak 'S14 planı yakınsamadı' (taban kâhinde de — README K-D SONRAYA 1).
 EKLI_TOHUMLAR = (4, 7)
+# Kâhin bakımı K-D 2 (README KD2-4, KD2-6): EXD1'in yükleme anı K'den SONRA (S-KD-3 = B: yok sayılır — tohum 7'nin sayıları değişmez); tohum 8 (yalnız BakimKD2'de, düşük
+# yoğunluk) rastgele sayı TÜKETMEYEN hesapsız POS × Devir Kapanışı ekleriyle (S184 / S215). S-T2-1 (K sonrası Mahsup Et) rastgeleye EKLENMEDİ: `devirsiz()` kilidi K sonrası
+# ilk kaydın önüne koyar (S24 eşi) — mahsubu kilitsiz yazılmış saymanın dil karşılığı yok (README K-D 2 SONRAYA); devir değişmezi m2 (`kilitli_kopya`) mahsubu zaten muaf tutar.
+KD2_TOHUMLAR = (8,)
 
 # Kâhin bakımı 4 (S21 A, README Y19–Y23): resmî tatil takvimi model.py'de (2429; tatil_turu). Sabit tam gün tatile düşen valör artık SERBEST (model sonraki
 # iş gününe kaydırır; bakım 3'ün kaçınması kalktı). BELİRSİZ günlerden (doğrulanmamış dinî bayram penceresi, arife dahil) kaçınma sürer: kâhin orada kural
@@ -441,7 +445,7 @@ class Uretici:
         c = ad[0]
         self.ekle("odeme_sozu", f"{yil}-12-20", cari=c, soz_tarihi=f"{yil + 1}-01-25")
         c2 = ad[-1]
-        self.ekle("taksit_excel", f"{yil}-11-15", id="EXD1", cari=c2, toplam=90000, odenen=10000,
+        self.ekle("taksit_excel", f"{yil}-11-15", id="EXD1", cari=c2, toplam=90000, odenen=10000, yukleme_ani=f"{yil + 1}-01-05T10:00:00+03:00",
                   taksitler=[{"vade": f"{yil}-12-15", "tutar": 30000}, {"vade": f"{yil + 1}-01-15", "tutar": 30000},
                              {"vade": f"{yil + 1}-02-15", "tutar": 30000}])
         self.cari[c2] += 80000
@@ -450,6 +454,18 @@ class Uretici:
         if kap:
             self.ekle("taksit_kapat", f"{yil}-12-22", kart=kap[0])
             del self.kartlar[kap[0]]
+
+    def kd2_ekleri(self, yil):
+        """Kâhin bakımı K-D 2 (S184 = A, S215; README KD2-6): hesapsız POS tahsilatı Devir Kapanışı gününden önce (→ 519) ve sonra (→ 108.00 Hesabı Atanmamış);
+        devirde 108.00 aynen açılır. Rastgele sayı tüketmez; şüpheli kaydı açılmış cariye dokunmaz."""
+        ad = [c for c in MUSTERI if c not in self.supheli]
+        if not ad:
+            return
+        c = ad[len(ad) // 2]
+        self.ekle("hesapsiz_pos", f"{yil}-03-10", cari=c, tutar=20000)
+        self.ekle("devir_kapanisi", f"{yil}-04-01", yol="pos")
+        self.ekle("hesapsiz_pos", f"{yil}-09-10", cari=c, tutar=15000)
+        self.cari[c] -= 35000
 
     def gunler(self, bas, son):
         g = datetime.date.fromisoformat(bas)
@@ -475,6 +491,8 @@ def uret(tohum, yil=2026, yogunluk=3):
     u.gunler(f"{yil}-07-01", K)
     if tohum in EKLI_TOHUMLAR:
         u.devir_ekleri(yil)                                     # kâhin bakımı K-D
+    if tohum in KD2_TOHUMLAR:
+        u.kd2_ekleri(yil)                                       # kâhin bakımı K-D 2
     u.gunler(f"{yil + 1}-01-01", f"{yil + 1}-01-20")           # K sonrası, devirden önce girilen Ocak kayıtları
     u.s11_karsiliksiz(K, f"{yil + 1}-01-20")                    # kâhin bakımı 3: kilitli dönemin evrakı kilitten sonra karşılıksız (S11)
     rap = [
