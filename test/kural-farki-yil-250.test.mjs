@@ -12,6 +12,7 @@ import { describe, it } from "node:test";
 // Ad alanıyla (eski kodda yeni işlev yoksa dosya yüklenir, vakalar kendi nedeniyle düşer — ders 38).
 import * as opening from "../server/lib/ledger-opening.mjs";
 import { CURRENT, bootVersion, tagsAvailable } from "./guvenilirlik/surumler.mjs";
+import { acmaReddedilir, eskiSurumKilidi } from "./fixtures/eski-kilit-yolu.mjs";
 
 process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
 const URL = "/api/admin/ledger/rule-diff-correction";
@@ -179,8 +180,15 @@ describe("Ç5-A tur 2e — Kural Farkı Düzeltme Fişi: yıl kuralı (program, 
       for (const key of ["r1", "r2", "r3"]) assert.equal(review(ids[key]), "candidate", `ön koşul: göç 48 ${key} satırını aday yaptı`);
       const view = async () => must("ön izleme", api.get(URL));
       const item = async () => ((await must("Mutabakat Testi", api.get("/api/workspace/ledger/integrity"))).checks || []).find(check => check.code === RULE_DIFF) || null;
+      // 2.5.1 S-KD2-3 = A (kullanıcı 27.11 18:16 UTC; BAŞ MİMAR KD3-4): etkin fiş varken açma (kaldırma / geriye alma) 409 — BEKLENTİ BİLEREK DEĞİŞTİ (önceden 200); o adımda eski
+      // sürümün kilit yoluyla (test/fixtures/eski-kilit-yolu.mjs): fişin fazla / kendi yılında kaldığı durum (S185 = A) eski sürüm verisinde sürer.
       const lock = async until => {
-        await must(`kilit ${until || "yok"}`, api.put("/api/admin/period-lock", { lockedUntil: until }));
+        if (acmaReddedilir(app, until)) {
+          const refused = await api.put("/api/admin/period-lock", { lockedUntil: until });
+          assert.equal(refused.status, 409, `kilit ${until || "yok"} (etkin fiş): ${refused.status} ${JSON.stringify(refused.data).slice(0, 300)}`);
+          assert.equal(refused.data?.code ?? refused.data?.error?.code, "rule-diff-correction-active");
+          await eskiSurumKilidi(app, until);
+        } else await must(`kilit ${until || "yok"}`, api.put("/api/admin/period-lock", { lockedUntil: until }));
         await app.ledger.snapshots.runPending();
       };
       const decide = (id, decision) => must(`karar ${decision}`, api.post(`${REVIEW}/${id}`, { decision }));
@@ -352,8 +360,15 @@ describe("Ç5-A tur 2e — Kural Farkı Düzeltme Fişi: yıl kuralı (program, 
         const { app } = server;
         await app.ledger.snapshots.runPending();
         const api = await server.login();
+        // 2.5.1 S-KD2-3 = A (kullanıcı 27.11 18:16 UTC; BAŞ MİMAR KD3-4): etkin fiş varken açma (kaldırma / geriye alma) 409 — BEKLENTİ BİLEREK DEĞİŞTİ (önceden 200); o adımda eski
+        // sürümün kilit yoluyla (test/fixtures/eski-kilit-yolu.mjs): fişin fazla / kendi yılında kaldığı durum (S185 = A) eski sürüm verisinde sürer.
         const lock = async until => {
-          await must(`kilit ${until || "yok"}`, api.put("/api/admin/period-lock", { lockedUntil: until }));
+          if (acmaReddedilir(app, until)) {
+            const refused = await api.put("/api/admin/period-lock", { lockedUntil: until });
+            assert.equal(refused.status, 409, `kilit ${until || "yok"} (etkin fiş): ${refused.status} ${JSON.stringify(refused.data).slice(0, 300)}`);
+            assert.equal(refused.data?.code ?? refused.data?.error?.code, "rule-diff-correction-active");
+            await eskiSurumKilidi(app, until);
+          } else await must(`kilit ${until || "yok"}`, api.put("/api/admin/period-lock", { lockedUntil: until }));
           await app.ledger.snapshots.runPending();
         };
         const view = async () => must("ön izleme", api.get(URL));

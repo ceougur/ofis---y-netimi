@@ -13,6 +13,7 @@ import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";
 import { loginAdmin, removeTestDir, startTestServer } from "./helpers.mjs";
 import { waitForFreeze } from "./fixtures/donma-bekle.mjs";
+import { acmaReddedilir, eskiSurumKilidi } from "./fixtures/eski-kilit-yolu.mjs";
 import { bookTypeOf } from "../server/lib/book-type.mjs";
 import * as financial from "../server/lib/financial-statements.mjs";
 import { frozenSums } from "../server/lib/ledger-snapshots.mjs";
@@ -159,8 +160,15 @@ async function postCorrection(client, sinif) {
 }
 
 async function lockTo(client, server, day) {
+  // 2.5.1 S-KD2-3 = A (kullanıcı 27.11 18:16 UTC; BAŞ MİMAR KD3-4): etkin fiş varken açma (geriye alma) 409 — BEKLENTİ BİLEREK DEĞİŞTİ; o durumda eski sürümün kilit yoluyla
+  // (test/fixtures/eski-kilit-yolu.mjs — eski sürüm verisinde fişin fazla kaldığı durum sürer).
+  const refused = acmaReddedilir(server.app, day);
   const put = await client.put("/api/admin/period-lock", { lockedUntil: day, force: true });
-  assert.equal(put.status, 200, `kilit ${day}: ${put.status} ${JSON.stringify(put.data).slice(0, 300)}`);
+  if (refused) {
+    assert.equal(put.status, 409, `kilit ${day} (etkin fiş): ${put.status} ${JSON.stringify(put.data).slice(0, 300)}`);
+    assert.equal(put.data?.code ?? put.data?.error?.code, "rule-diff-correction-active");
+    await eskiSurumKilidi(server.app, day);
+  } else assert.equal(put.status, 200, `kilit ${day}: ${put.status} ${JSON.stringify(put.data).slice(0, 300)}`);
   await waitForFreeze(client);
   assert.equal(server.app.ledger.snapshots.state().coverage, day, `kapsam ${day}`);
 }
