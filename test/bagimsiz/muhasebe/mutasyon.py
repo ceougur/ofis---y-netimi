@@ -765,6 +765,8 @@ MUTANTLAR = [
     ("KD3-01 S-SUR-1: POS iadesi yine AYRI borç kalemi (A şıkkı; tahsilat azalmaz)", [('            pk = (s["e"] or {}).get("pos_iade_of")', "            pk = None")]),
     ("KD3-01b S-SUR-1: kilitli / devredilmiş dönemdeki tahsilatın iadesinde susma yok", [("            if tk is None or (L is not None and tk.tarih <= L < m.tarih):", "            if tk is None:")]),
     ("KD3-01c S-SUR-1: iade toplamı tahsilatı aşınca susma yok", [('            if azalt[(mm.id, ii)] > ss["a"]:', "            if False:")]),
+    ("KD3-01d S-SUR-1: bağsız tahsilattan sonra bağsız ödeme varken susma yok",
+     [('                susulan.append({"kaynak": m.kaynak, "neden": "SSUR1_SONRAKI_BAGSIZ", "tutar": s["b"]})', "                pass")]),
     ("KD3-02 S-SUR-2: Kartı Kapat kalanının belge tarihi kapanış günü (B şıkkı)",
      [('kk["kalani"].append(self.ekle("kart_kalani:" + kid, "kart_kalani", "b", top, ilk[0], tarih, ilk[1]))',
        'kk["kalani"].append(self.ekle("kart_kalani:" + kid, "kart_kalani", "b", top, tarih, tarih, sira))')]),

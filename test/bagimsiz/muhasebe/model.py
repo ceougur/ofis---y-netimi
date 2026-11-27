@@ -2536,6 +2536,12 @@ class Dosya:
                 raise AssertionError(f"senaryo hatası: S-SUR-1 — POS iadesinin ({m.kaynak}) tahsilatı {pk} CH kalemi taşımıyor (şüpheliden düşmüş — K3); kâhin susar "
                                      "(README KD3-1 (b))")
             mm, ii, ss = es[0]
+            if not (ss["e"] or {}).get("link") and any(
+                    x is not m and x is not mm and y["a"] and not (y["e"] or {}).get("link") and mm.tarih <= x.tarih <= m.tarih and x.kaynak not in (pk, m.kaynak)
+                    for x, _, y in satirlar):
+                # KD3-1 (KULLANICIYA SORULMALI 2, UÇ): bağsız tahsilattan sonra iadeye kadar başka bağsız alacak var — yeniden oynatma (kâhinin kodu) ile "tahsilatın
+                # kapattığı fatura açılır" sözü farklı faturayı açabilir → kâhin bu carinin kalem dağılımında SUSAR (yumuşak: gecikmiş raporunda `kahin_susuyor`)
+                susulan.append({"kaynak": m.kaynak, "neden": "SSUR1_SONRAKI_BAGSIZ", "tutar": s["b"]})
             azalt[(mm.id, ii)] = azalt.get((mm.id, ii), 0) + s["b"]
             if azalt[(mm.id, ii)] > ss["a"]:
                 raise AssertionError(f"senaryo hatası: S-SUR-1 — POS iadeleri ({azalt[(mm.id, ii)]}) tahsilatın {pk} CH kalemini ({ss['a']}) aşıyor; kâhin susar "

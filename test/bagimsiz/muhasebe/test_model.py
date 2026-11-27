@@ -1715,6 +1715,20 @@ class BakimKD3(unittest.TestCase):
         self.assertEqual(tek, g([o("pos_iade", "2026-12-29", tahsilat="P1", cari="C1", tutar=600), o("pos_iade", "2026-12-30", tahsilat="P1", cari="C1", tutar=400)]))
         self.assertEqual(tek[1], [{"k": "fatura:F1", "tur": "fatura", "kalan": 1000, "vade": "2026-12-15", "tarih": "2026-12-01"}])
 
+    def test_SSUR1_bagsiz_tahsilattan_sonra_bagsiz_odeme_susar(self):
+        # KD3-1 (KULLANICIYA SORULMALI 2, UÇ): F1 100 (vade 10.01), F2 100 (20.01), F3 100 (30.01); 15.01 bağsız POS 200 (F1 + F2); 18.01 bağsız havale 100 (F3); 22.01 POS
+        # iadesi 50. Yeniden oynatma (kâhinin kodu): POS 150 → F1 + F2'nin 50'si; havale F2 50 + F3 50 → açık F3 50 (25.01 gecikmiş 0); "tahsilatın kapattığı fatura açılır"
+        # okumasında F2 50 açık (25.01 gecikmiş 5000) → kâhin bu carinin dağılımında SUSAR (gecikmiş raporunda `kahin_susuyor`); sonraki bağsız ödeme yoksa susma yok
+        ols = [o("satis_faturasi", "2026-01-02", cari="C1", M=10000, K=0, vade="2026-01-10"), o("satis_faturasi", "2026-01-03", cari="C1", M=10000, K=0, vade="2026-01-20"),
+               o("satis_faturasi", "2026-01-04", cari="C1", M=10000, K=0, vade="2026-01-30"),
+               o("tahsilat", "2026-01-15", id="P1", cari="C1", yol="pos", pos="POS1", tutar=20000, valor="2026-01-19")]
+        son = [o("pos_iade", "2026-01-22", tahsilat="P1", cari="C1", tutar=5000), E.R("g", "gecikmis", cari="C1", tarih="2026-01-25")]
+        _, r = self.model(ols + [o("tahsilat", "2026-01-18", cari="C1", yol="havale", banka="B1", tutar=10000)] + son)
+        g = r["raporlar"]["g"]
+        self.assertEqual((g["gecikmis"], [x["neden"] for x in g.get("kahin_susuyor", [])]), (0, ["SSUR1_SONRAKI_BAGSIZ"]))
+        _, r = self.model(ols + son)
+        self.assertEqual((r["raporlar"]["g"]["gecikmis"], r["raporlar"]["g"].get("kahin_susuyor")), (5000, None))
+
     def test_SKD23_kilidi_ac_red_hicbir_sey_degistirmez(self):
         # KD3-4: red kaydı, kilit / donmuş defter / fiş aynen; fiş ters kaydedilince aynı Kilidi Aç geçer
         ols = [o("evrak_acilis", "2026-01-01", evrak="CK1", evrak_turu="cek", yon="alinan", durum="portfoy", tutar=3000, cari="C1"),
