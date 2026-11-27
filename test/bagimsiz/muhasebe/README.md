@@ -2240,3 +2240,17 @@ Sürücü ajanı programın devir planını (devir sihirbazı / Devir Raporu / y
 - Programla karşılaştırma (devir programda yok; sürücü ayrı ajan). Devri Yenile × S-T2-1 (kod yolu `devirsiz_dosya` ile kuruldu, senaryo yok); zincirleme (ikinci) devirde S-T2-1 ayırması;
   Devir Kapanışı'nın POS hesabı düzeyi ve banka / kart yolu; fatura görünümünde (Açık Faturalar) kısmi mahsuplu devir açık kalemi (devir açık kalemi TYK kalanıyla taşınır — s137a'da `af` denetlenmedi);
   Kilidi Aç'ın arşiv dosyasında kullanımı (arşiv salt okunur; olay yalnız canlı dosyaya). KAPSAM DIŞI: Ödeme Hatırlatma, WhatsApp, devrin uygulama hataları, Geri Al / Yenile redleri.
+
+### Kanıt (`docs/kanit/2026-11-27/kd2-*`; koşu betiği `kd2-kos.sh` — `test` / `denetle` / `g3` / `yeni` / `tam` / `eski`; her koşu `node tools/kanit.mjs kos`, `flock -s` ölçüm kilidi, süre sınırı kilidin içinde, ≤ 40 dk parçalar)
+- Ölçülen kâhin modeli fec50b83 (sonraki commit'ler model.py'ye dokunmadı: G3 betiği, README, mutasyon koşucusu, kanıt). `kd2-taban-test-utc`: bakımdan önce (t251-kd-tur1) 249/249.
+  `kd2-eski-model-kirmizi-utc` (4368a171 senaryo / test + eski model kopyası): 272 testten 24 kırmızı, hepsi beklenen nedenle ("Elle beklenenlerin yazılış sırası (bakım K-D 2)").
+- `kd2-test-utc / -ist`: 272/272 (çıkış 0). `kd2-denetle-*`: içerik "güncel", çıkış 0 (araç özet satırı tanımadığı için BELİRSİZ yazıyor — SONRAYA 3; aynı denetim `Dosyalar` testinde 272'nin
+  içinde YEŞİL). `kd2-g3-*`: BEKLENMEYEN 0, döküm iki saat diliminde bayt bayt aynı (`kd2-g3-dokum-utc/ist.json`). `kd2-tohum8-*`: tohum 8 yakınsama hatası bakımdan önceki kâhinde de; tohum 9 yeşil.
+- Yeni mutantlar (MUTASYON_ARALIK 345:366): `kd2-mutasyon-yeni-utc / -ist` 21/21 ÖLDÜ (temel 266 test 0 kırmızı). Önceki denemeler korundu: `kd2-mutasyon-yeni-ilk-deneme-utc` (18/21 — KD2-16 / 17 / 18
+  sağ kaldı çünkü koşucu `BakimKD2` sınıfını koşmuyordu, KD2-19 parçası sözdizimi bozuktu; ikisi de düzeltildi, 10d9b55a), `kd2-mutasyon-yeni-ist-durdurulan` (eski koşucuyla başlamıştı, kendi
+  sürecim durduruldu).
+- Tam mutasyon (EN SONDA, iki saat dilimi AYRI arka plan işleri, her parça kendi 40 dk sınırıyla): UTC `kd2-mutasyon1-utc` (0:61, tam koşu) + `2b`, `3`, `4`, `5`, `6` (61:366, `MUTASYON_HIZLI=1` —
+  ilk kırmızıda duran kip, 22b33026) = 61 × 6 = **366/366 ÖLDÜ**; İstanbul `kd2-mutasyon1-ist` … `6-ist` (0:366, hızlı kip) = **366/366 ÖLDÜ**; her parçada temel 266 test 0 kırmızı, çıkış 0.
+  UTC'nin ilk 61:122 koşusu (`kd2-mutasyon2-utc-sinira-takilan.log`) yük ~8 iken 40 dk sınırına takıldı (41 ÖLDÜ, sağ kalan yok; BELİRSİZ — ders 55) → yalnız o parça hızlı kipte yeniden koşuldu (2b).
+  Hızlı kipte ölü mutantın kırmızı test sayısı 1 görünür (kip ilk kırmızıda durur); sağ kalan mutant yine bütün testleri koşar.
+- Ortam: 4 çekirdek; koşular boyunca yük 2,4–8,5 (başka ajanların işleri), boş disk 11–14 GB, kullanılabilir bellek 11–14 GB.
