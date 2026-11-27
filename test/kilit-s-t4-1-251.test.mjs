@@ -33,7 +33,7 @@ describe("S-T4-1 = A — kilitten sonra kurulan bağ kilit anındaki bağsız ka
     const { ctx, ids } = w;
     assert.equal(ctx.store.get("SELECT value FROM settings WHERE key = 'ledger.lockedUntil'").value, K);
     const lockAt = ctx.store.get("SELECT created_at AS at FROM audit_events WHERE type = 'ledger.period.locked' ORDER BY rowid DESC LIMIT 1").at;
-    for (const [entry, target] of [["a_b", "a_f1"], ["b_b", "b_g1"], ["cb_b", "cb_f"], ["ck_b", "ck_f"], ["e_b", "e_p1"], ["e2_b", "e2_p1"], ["g_b1", "g_f1"], ["g_b2", "g_f1"]]) {
+    for (const [entry, target] of [["a_b", "a_f1"], ["b_b", "b_g1"], ["cb_b", "cb_f"], ["ck_b", "ck_f"], ["c2_b1", "c2_f"], ["c2_b2", "c2_f"], ["e_b", "e_p1"], ["e2_b", "e2_p1"], ["g_b1", "g_f1"], ["g_b2", "g_f1"]]) {
       const row = ctx.store.get("SELECT date, invoice_id AS inv, created_at AS at FROM account_entries WHERE id = ?", ids[entry]);
       assert.deepEqual([row.inv, row.date > K, row.at > lockAt], [ids[target], true, true], entry);
     }

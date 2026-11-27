@@ -8,6 +8,8 @@
 //   cb (kısmi, bağ açık kısımdan BÜYÜK): F 01.05 400 (100 + 300); F2 01.06 1.000 (vade 01.02.2027); 05.06 iade 100 (F'ye); 15.06 bağsız 250; F3 01.11 300 (vade 01.12). Kilit anında F'nin
 //      açığı 50. 06.01 150 F'ye bağlı. A: bağ F'de 50, 100 bağsız → F3 → açık F3 200 + F2 1.000; 10.01'de gecikmiş 200; bakiye 1.200.
 //   ck (kısmi, bağ açık kısımdan KÜÇÜK): aynı, bağ 30. A: F 20 + F3 300 + F2 1.000; gecikmiş 320; bakiye 1.320.
+//   c2 (kısmi, aynı faturaya iki bağ — toplamları kilit anındaki açığı aşar): ck ile aynı belgeler; 06.01 iki bağlı tahsilat 30 + 30. A: bağlar F'de birlikte 50 (ilk 30, ikinci 20),
+//      ikincinin 10'u bağsız → F3 → açık F3 290 + F2 1.000; gecikmiş 290; bakiye 1.290.
 //   d  (Mahsup Et — ana belge kilitli dönemde): S 01.05 400 (100 + 300); 05.06 iade 100; 15.06 bağsız 250 (kilit anında açık 50); S3 01.11 300 (vade 01.12). Kilit. 08.01.2027 alış P 150;
 //      mahsup S ↔ P 50 (S'nin kartından; programın üst sınırı açık tutar). A: S kapanır; NET görünümde P'nin kalan 100'ü S3'e (karar (5)) → S3 200 açık; bakiye 200.
 //   e  (ödenecek yönü — a'nın aynası): AL-1 13.05 350,40; AL-2 01.07 2.673,20 (vade 19.01.2027); 25.07 alış iadesi 175,20; 11.08 bağsız Ödeme 1.603,00; AL-3 22.11 408,00 (vade 22.12).
@@ -18,7 +20,7 @@
 const pay = { cash: [], cheques: [], endorse: [], rest: "open" };
 const L = (name, price) => ({ name, qty: 1, unitPrice: price, discountRate: 0, vatRate: 0 });
 export const K = "2026-12-31";
-export const CLASSES = ["a", "b", "cb", "ck", "d", "e", "e2", "g"];
+export const CLASSES = ["a", "b", "cb", "ck", "c2", "d", "e", "e2", "g"];
 
 /** api: { get, post, put } (unwrap edilmiş yanıt); must(label, promise) → data; clock(iso) sahte saati kurar. lock: false → kilit konmaz (kilitsiz eşdeğer). */
 export async function buildClasses({ api, must, clock, lock = true }) {
@@ -32,12 +34,13 @@ export async function buildClasses({ api, must, clock, lock = true }) {
   const entry = async (key, party, body) => (ids[key] = (await must(key, api.post(`/api/workspace/accounts/${ids[party]}/entries`, body))).entryId);
   const ret = (key, kind, original, issueDate, line) => must(key, api.post("/api/workspace/invoices", { kind, originalId: ids[original], issueDate, lines: [{ originLineId: line, qty: 1 }], payment: {} })).then(out => (ids[key] = out.id));
   clock("2027-01-05T10:00:00+03:00");
-  for (const key of ["a", "b", "cb", "ck", "d", "g"]) await account(key);
+  for (const key of ["a", "b", "cb", "ck", "c2", "d", "g"]) await account(key);
   await account("e", "supplier");
   await account("e2", "supplier");
   // ---- ≤K (tarih sırasıyla) ----
   const cb = await invoice("cb_f", { kind: "sale", accountId: ids.cb, issueDate: "2026-05-01", lines: [L("Hizmet A", 100), L("Hizmet B", 300)] });
   const ck = await invoice("ck_f", { kind: "sale", accountId: ids.ck, issueDate: "2026-05-01", lines: [L("Hizmet A", 100), L("Hizmet B", 300)] });
+  const c2 = await invoice("c2_f", { kind: "sale", accountId: ids.c2, issueDate: "2026-05-01", lines: [L("Hizmet A", 100), L("Hizmet B", 300)] });
   const ds = await invoice("d_s", { kind: "sale", accountId: ids.d, issueDate: "2026-05-01", lines: [L("Hizmet A", 100), L("Hizmet B", 300)] });
   const a1 = await invoice("a_f1", { kind: "sale", accountId: ids.a, issueDate: "2026-05-13", lines: [L("Hizmet A", 175.2), L("Hizmet B", 175.2)] });
   const g1 = await invoice("g_f1", { kind: "sale", accountId: ids.g, issueDate: "2026-05-13", lines: [L("Hizmet A", 175.2), L("Hizmet B", 175.2)] });
@@ -46,11 +49,14 @@ export async function buildClasses({ api, must, clock, lock = true }) {
   await invoice("e2_p1", { kind: "purchase", accountId: ids.e2, number: "AL-F1", issueDate: "2026-05-13", lines: [L("Malzeme", 500)] });
   await invoice("cb_f2", { kind: "sale", accountId: ids.cb, issueDate: "2026-06-01", lines: [L("Hizmet", 1000)], dueDate: "2027-02-01" });
   await invoice("ck_f2", { kind: "sale", accountId: ids.ck, issueDate: "2026-06-01", lines: [L("Hizmet", 1000)], dueDate: "2027-02-01" });
+  await invoice("c2_f2", { kind: "sale", accountId: ids.c2, issueDate: "2026-06-01", lines: [L("Hizmet", 1000)], dueDate: "2027-02-01" });
   await ret("cb_r", "sale_return", "cb_f", "2026-06-05", cb.lines[0].id);
   await ret("ck_r", "sale_return", "ck_f", "2026-06-05", ck.lines[0].id);
+  await ret("c2_r", "sale_return", "c2_f", "2026-06-05", c2.lines[0].id);
   await ret("d_r", "sale_return", "d_s", "2026-06-05", ds.lines[0].id);
   await entry("cb_h", "cb", { kind: "in", amount: "250", date: "2026-06-15", note: "Havale" });
   await entry("ck_h", "ck", { kind: "in", amount: "250", date: "2026-06-15", note: "Havale" });
+  await entry("c2_h", "c2", { kind: "in", amount: "250", date: "2026-06-15", note: "Havale" });
   await entry("d_h", "d", { kind: "in", amount: "250", date: "2026-06-15", note: "Havale" });
   await invoice("a_f2", { kind: "sale", accountId: ids.a, issueDate: "2026-07-01", lines: [L("Hizmet", 2673.2)], dueDate: "2027-01-19" });
   await invoice("g_f2", { kind: "sale", accountId: ids.g, issueDate: "2026-07-01", lines: [L("Hizmet", 2673.2)], dueDate: "2027-01-19" });
@@ -67,6 +73,7 @@ export async function buildClasses({ api, must, clock, lock = true }) {
   await entry("e2_h", "e2", { kind: "out", amount: "700", date: "2026-08-11", note: "Havale" });
   await invoice("cb_f3", { kind: "sale", accountId: ids.cb, issueDate: "2026-11-01", lines: [L("Hizmet", 300)], dueDate: "2026-12-01" });
   await invoice("ck_f3", { kind: "sale", accountId: ids.ck, issueDate: "2026-11-01", lines: [L("Hizmet", 300)], dueDate: "2026-12-01" });
+  await invoice("c2_f3", { kind: "sale", accountId: ids.c2, issueDate: "2026-11-01", lines: [L("Hizmet", 300)], dueDate: "2026-12-01" });
   await invoice("d_s3", { kind: "sale", accountId: ids.d, issueDate: "2026-11-01", lines: [L("Hizmet", 300)], dueDate: "2026-12-01" });
   await invoice("a_f3", { kind: "sale", accountId: ids.a, issueDate: "2026-11-22", lines: [L("Hizmet", 408)], dueDate: "2026-12-22" });
   await invoice("g_f3", { kind: "sale", accountId: ids.g, issueDate: "2026-11-22", lines: [L("Hizmet", 408)], dueDate: "2026-12-22" });
@@ -84,6 +91,8 @@ export async function buildClasses({ api, must, clock, lock = true }) {
   await entry("b_b", "b", { kind: "in", amount: "128", date: "2027-01-06", note: "Bağlı", invoiceId: ids.b_g1 });
   await entry("cb_b", "cb", { kind: "in", amount: "150", date: "2027-01-06", note: "Bağlı", invoiceId: ids.cb_f });
   await entry("ck_b", "ck", { kind: "in", amount: "30", date: "2027-01-06", note: "Bağlı", invoiceId: ids.ck_f });
+  await entry("c2_b1", "c2", { kind: "in", amount: "30", date: "2027-01-06", note: "Bağlı 1", invoiceId: ids.c2_f });
+  await entry("c2_b2", "c2", { kind: "in", amount: "30", date: "2027-01-06", note: "Bağlı 2", invoiceId: ids.c2_f, similarOk: true });
   await entry("e_b", "e", { kind: "out", amount: "128", date: "2027-01-06", note: "Bağlı", invoiceId: ids.e_p1 });
   await entry("e2_b", "e2", { kind: "out", amount: "128", date: "2027-01-06", note: "Bağlı", invoiceId: ids.e2_p1 });
   await entry("g_b1", "g", { kind: "in", amount: "64", date: "2027-01-06", note: "Bağlı 1", invoiceId: ids.g_f1 });
@@ -113,6 +122,7 @@ export const EXPECTED = {
   b: { items: [["b_g3", "receivable", "2026-12-22", 17200], ["b_g2", "receivable", "2027-01-19", 80000]], overdue: 17200, balance: 97200 },
   cb: { items: [["cb_f3", "receivable", "2026-12-01", 20000], ["cb_f2", "receivable", "2027-02-01", 100000]], overdue: 20000, balance: 120000 },
   ck: { items: [["ck_f", "receivable", "2026-05-01", 2000], ["ck_f3", "receivable", "2026-12-01", 30000], ["ck_f2", "receivable", "2027-02-01", 100000]], overdue: 32000, balance: 132000 },
+  c2: { items: [["c2_f3", "receivable", "2026-12-01", 29000], ["c2_f2", "receivable", "2027-02-01", 100000]], overdue: 29000, balance: 129000 },
   d: { items: [["d_s3", "receivable", "2026-12-01", 20000]], overdue: 20000, balance: 20000 },
   e: { items: [["e_p3", "payable", "2026-12-22", 28000], ["e_p2", "payable", "2027-01-19", 124540]], overdue: 0, balance: -152540 },
   e2: { items: [["e2_p3", "payable", "2026-12-22", 17200], ["e2_p2", "payable", "2027-01-19", 80000]], overdue: 0, balance: -97200 },
