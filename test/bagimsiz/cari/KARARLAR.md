@@ -6500,3 +6500,77 @@ Bu bakım girdinin §2'sinde CARİ KÂHİNİNE verilen taslak maddelerini işler
 - **SK-57 (PARA / taksitlendirme sınırı — ders 43; S-C5C-4'ün sınırı):** taslak örneğinde F2'den sonra açılacak kart 600'ü aşarsa (ör. 600,01 … 900): **A (öneri):** sınır 600 — öbür kartın açık taksitleri zaten taksitlendirilmiştir,
   yeni kart onları içine almaz (600,01 reddedilir) / **B:** sınır carinin bütün açık borcu 900 — yeni kart öbür kartın açık taksitlerini de içine alır (iki kart aynı borcu taşır; S131 = C alanı) / **C:** uç durum böyle kalsın (BİLİNEN SINIR —
   bugünkü S131 = C; kâhin SUS).
+
+### Kurallar (bakım 31 kod commit'i `79d697a1` (model) + `c406e7bd` (üretici, öz test); yorumların `model.py`'deki karşılığı)
+- `kontrol_hatirlatma` (Y31-1, Y31-5; `kontrol`'ün SONUNDA — `_sus17`'den sonra, yalnız `k250`): `gecikmis: true` zorunlu (yoksa senaryo hatası); kişi kümesi `secim` ∪ `elle`; kişi başına `_c5c_kisi` İKİ OKUMADA (SK-56 "A" / "B")
+  çalışır, iki okumada farklı çıkan anahtar yazılmaz (`belirsiz` "… KULLANICIYA SORULMALI SK-56 (§43 Y31-8)"); bir kişi tanımsızsa (`None`) o kişinin anahtarları ve kontrolün sayıları yazılmaz (`belirsiz` "hatırlatma tanımsız (§43 Y31-2)").
+  Etiketler: kişi anahtarları ve sayılar KULLANICI; `bilgi:vadesiz` BAŞ MİMAR; `bilgi:yeni` YAYGIN.
+- `_c5c_kisi` (Y31-5 … Y31-12): `C5C_NEDENLER` sırasıyla ilk tutan neden; dış nedenler yalnız `dis` girdisinden (`C5C_DIS` dışı ad → senaryo hatası); Tedarikçi elle seçimle aşılmaz; Şüpheli / Ödeme Sözü elle seçimle aşılır;
+  Gecikmiş Borç = AYNI kontrolün `<k>:cari:<ad>:gecikmis` değeri (yazılmadıysa tanımsız); giden kişide {{3}} / kalem sayısı `_c5c_kalemler`'den, Σ kalem ≠ Gecikmiş Borç ise tanımsız (iç denetim); {{5}} = `bakiye`; etiket Y31-12.
+- `_c5c_kalemler` (Y31-3): `_gecikmis_s139` / `gecikmis250` ile aynı üç kol (şüpheli kayıtlı → S130 görünen; yalın → `net250`; öbür → `tyk250` kuyruğu + `b250` verilen avans), kalem (ad, vade, kalan, vadeli mi).
+- `_c5c_soz` (Y31-8): açık borç yönlü elle kayıt / borçlu Açılış'ta Beklenen ≥ bugün → True; söz yalnız kapanmış kalemde → okuma A False / B True; net görünümü tanımsız caride sözlü kayıt varsa None.
+- `_c5c_eski250` (Y31-10 (b)): açık (kapatılmamış) kartların kendi tahsilatlı taksit gecikmişi.
+- Dil eki `cari_ac {tur: "diger"}` (Y31-6): para kuralları müşteri gibi; `mizanBilinir = False`.
+- `kart_ac` (Y31-14): kural DEĞİŞMEDİ; yalnız mutant 387.
+- `--kural 2.4.9` / 2.4.6 / 2.4.5 / `--legacy`: hiçbir yol değişmedi (yeni yollar yalnız `hatirlatma` kontrolünde ve `k250`; `diger` türü eski senaryolarda yok); s1 / ux18 / m2 üreticileri aynı dizi.
+
+### C8aj Nasıl bozulur? (bakım 31 — taslak §0'ın CARİ KÂHİNİ satırları; senaryolar ve mutantlar)
+| # | Bozulma (taslak) | Senaryo / mutant |
+|---|---|---|
+| N1 | faturası / borç kaydı gecikmiş, kartsız müşteri hatırlatma almaz | d63 A, B, D3, M, P, R, X1 (376) |
+| N2 | tutar Gecikmiş Borç'tan farklı | d63 Y 1.100 (376: 600), bütün gidenlerde `tutar` = `cari:gecikmis`; öz test §11 değişmezi |
+| N3 | bakiye 0 / bize alacaklıya gider | d63 C, D, D2, AC (389: D2 / D3) |
+| N4 | tedarikçiye (avans) gider | d63 E (elle de), W6 (380); öz test §11 |
+| N5 | şüpheli kaydı açık müşteriye otomatik gider | d63 F, T; S7 kapanış H / H2 (382) |
+| N6 / N7 | söz günü gelmeden / başka kalem gecikince gider | d63 I, AA, K (söz günü — 381), L (söz dün gider) (390) |
+| N8 | dün kesilen vadesiz fatura (S-C5C-1 A: GİDER; bugün kesilen gitmez); vade günü gecikmiş değil | d63 M ↔ N, O (377, 378) |
+| N9 | {{3}} kısmen ödenmiş / şüpheliye alınmış kalem | d63 P 01.09 (388), G 05.10 (384) |
+| N10 | Borçta Kalsın kalanı görünmez ya da iki kez | d63 Q 600 / 05.09 (385) |
+| N11 | elle şüpheliye şüpheli tutar | d63 G 300 (383), Z elle "Gecikmiş Borç Yok" (391), {{5}} G 600 (392) |
+| N26 | elle metindeki "N kalem (tutar)" | `kalemSayisi` d63 J 2, P 2, Q 2, Y 3, d64 SB 2 |
+| N27 | birden çok nedende ad farklı | d63 S (Pasif Cari), T (Şüpheli), W2 (söz ↔ Sonucu Belirsiz), W3 (İstemiyor ↔ Tedarikçi), W5 (Pasif ↔ Numara), W6 (Numara ↔ Tedarikçi) (386) |
+| N28 | önizleme sayıları / bilgi satırı; etiketli kişi kaybolur | d63 `giden` 14, `elenen:*` 11 ad, `bilgi:vadesiz` 3 (393), `bilgi:yeni` 13 (394); elenen her kişide neden + etiket yazılı |
+| N29 | taksit kartı ↔ cari kartı ↔ yeni kart sınırı farklı borç | d64 SD (kartın tek sıra kalanı 0 ↔ kendi hesabı 600; ikinci kart 600 KABUL — 387 RET), SA (taslak örneği kabul — 387 RET) |
+| ek | Diğer türü (S-C5C-2 A) | d63 R (379) |
+| ek | söz alacak yönlü kayıtta (Y31-8) | d63 AC (396) |
+| ek | aynı adlı iki kişi | d63 X1 (gider) / X2 (Gecikmiş Borç Yok) |
+| ek | silinmiş cari | d63 V |
+| ek | SK-56 / SK-57 SUS | d65 AB, AD (elle — iki okumada gider), SC (395) |
+| ek | iki şirket (9.2) | dilde yok — DENENMEYEN |
+| ek | rastgele dizi (tohumlu) | `uretici.py --tur c5c` tohum 1–5 × 120 — öz test §11 değişmezleri |
+
+### C10aj Mutantlar (bakım 31; `oz-test.py` DEĞERLE)
+- 376–394, 396 DEĞERLE; 395 SUS kuralı (öz testin SUS kuralı kümesine eklendi). Ayrı koşu (`kc31-arac/yeni-mutant.py`): sayılar kanıt bölümünde.
+
+### Senaryolar (bakım 31)
+- **yeni `d63-c5c-hatirlatma-kime`** (bugün 08.10.2026; 36 kişi, elle 5 — G, J, E, Z, B; dış neden 6 — W1 … W6; 101 adım; 262 elleBeklenen + 88 elleYok).
+- **yeni `d64-c5c-s260-yeni-kart-siniri`** (bugün 05.12.2026; SA taslak örneği — kart KABUL, sonraki göstergeler S135 = C SUS; SB 900,01 RET; SD N29; 37 elleBeklenen + 30 elleYok + 2 elleBelirsiz).
+- **yeni `d65-c5c-sus-sk56-sk57`** (bugün 08.10.2026; AB SK-56 SUS, AD elle (iki okumada gider, etiket SUS), SC SK-57 / SK-18 SUS; 11 + 26 + 2).
+- Elle tablolar karar metinlerinden ve §43'ten, kâhin koşulmadan (üreteç `docs/kanit/2026-11-27/kc31-arac/uret-elle.py`, commit `c3e4f52b` — kâhin bu senaryolarda koşulmadan ÖNCE). **ELLE HESAP DÜZELTMESİ (açıkça, bir sınıf):** ilk kâhin
+  koşusunda d64 SA'nın ikinci karttan SONRAKİ göstergeleri / gecikmişi / hatırlatması kâhinde tanımsız çıktı (S110 alanı — kart açılırken açık borç 900 > kart 600; "öbür kartların açık taksitleri sayılmasa eşit" dalı S135 = C,
+  BİLİNEN SINIR — §25 Y14-14). Elle hesabım M1e'nin S2 sırasıyla (ikinci kart = F2) yazılmıştı; bu, kâhinin önceki kullanıcı kararını (S110 A / S135 = C) atlıyordu → elle tablo düzeltildi (SA: kart KABUL değer, sonrası
+  `elleYok` + `elleBelirsiz` "S135"), N29 yeni SD carisine taşındı (SD'nin elle değerleri kâhin SD'de koşulmadan yazıldı). Düzeltme commit'i `60f0e175` — kural kodu commit'i `79d697a1`'den önce, AMA kâhin kodu çalışma ağacında yazılmış ve d63 / d64 / d65'te BİR KEZ koşulmuştu: düzeltme o koşudan SONRA (açıkça); program koşulmadı. → **SK-58**. d63 (350 denetim) ve d65 ilk koşuda düzeltmesiz tuttu.
+- Eski elle senaryoların adımları ve elle tabloları DEĞİŞMEDİ.
+
+### Dil ekleri (/3, bakım 31)
+- `cari_ac {tur: "diger"}` — Diğer türü (müşteri gibi; mizan denetlenmez).
+- `kontrol {gecikmis: true, hatirlatma: {secim: [cari], elle: [cari], dis: {cari: [ad]}}}` — `dis` adları yalnız: WhatsApp Mesajı İstemiyor, Numara, Zaten Kuyrukta, Sonucu Belirsiz, Daha Önce Gönderildi.
+
+### SÜRÜCÜ İÇİN — alıcı işlevinin çıktı sözleşmesi (kâhin tarafı; programın önizleme sonucu bununla karşılaştırılır; sürücüye DOKUNULMADI)
+| Anahtar | Değer | Ne zaman | Programdaki karşılığı (sürücü eşler) |
+|---|---|---|---|
+| `<k>:hatirlatma:<ad>:gider` | true / false | kişi tanımlıysa | önizlemede kişi "gönderilecek" mi |
+| `<k>:hatirlatma:<ad>:neden` | 11 addan biri (Y31-5) ya da "" | kişi tanımlıysa | elenme nedeni (TEK ad); "Numara" = 2.4.8'in numara nedenleri (sürücü adları tek sınıfa eşler) |
+| `<k>:hatirlatma:<ad>:etiket` | elenen: = neden · elle eklenen: aşılan etiket ("Şüpheli Alacağı Var" / "Ödeme Sözü Var") · öbür: "" | kişi tanımlıysa ve iki okumada aynıysa | satırdaki etiket |
+| `<k>:hatirlatma:<ad>:vade` | "YYYY-AA-GG" ({{3}}) | yalnız giden | iletideki en eski vade |
+| `<k>:hatirlatma:<ad>:tutar` | kuruş ({{4}}) | yalnız giden | iletideki tutar (= cari kartındaki Gecikmiş Borç — `GECIKMIS_ALAN` ile aynı sayı olmalı) |
+| `<k>:hatirlatma:<ad>:bakiye` | kuruş ({{5}}; işaretli — alacaklıda eksi) | yalnız giden | iletideki güncel bakiye |
+| `<k>:hatirlatma:<ad>:kalemSayisi` | tamsayı | yalnız giden | elle (wa.me) metnindeki "N kalem (tutar)" N'i |
+| `<k>:hatirlatma:giden` | tamsayı | bütün kişiler tanımlıysa | önizlemenin gönderilecek sayısı |
+| `<k>:hatirlatma:elenen:<ad>` | tamsayı (11 adın hepsi, 0 dahil) | aynı | "Elenenler ve Nedenleri" (0 olan ad programda görünmeyebilir → 0 okunur) |
+| `<k>:hatirlatma:bilgi:vadesiz` | tamsayı | aynı | "vadesi yazılmamış kalem yüzünden listeye giren N kişi" |
+| `<k>:hatirlatma:bilgi:yeni` | tamsayı | aynı | 7.2 "bu seçimde N cari yeni" (kâhinde 2.5.0 kuralı `_c5c_eski250` — YAYGIN) |
+- Girdi eşlemesi (sürücü kurar): `secim` = Cari Listesi seçimi; `elle` = önizlemede "Yine de Ekle" işaretli kişiler; `dis` = WhatsApp tarafı durumları (WhatsApp Mesajı İstemiyor işareti, numarasız / geçersiz numara,
+  kuyrukta iş, Sonucu Belirsiz iş, o gün gönderilmiş hatırlatma) — sürücü bunları programda KURAR. Önizleme ANINDA okunur (gönderim yapılmaz; kaç kez / gönderim anı WhatsApp kâhininde).
+- Cari türü: `tur: "diger"` → programın Diğer türü (bugün sürücü `tedarikci` dışını müşteri gönderiyor — eşleme gerekir).
+- Değişmez (§8.1 son paragraf — Y31-13): aynı senaryonun devirli koşusunda bu anahtarlar devirsiz koşuyla AYNI olmalı (sürücü / ana oturum).
