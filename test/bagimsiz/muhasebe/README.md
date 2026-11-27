@@ -2308,3 +2308,117 @@ Sürücü ajanı programın devir planını (devir sihirbazı / Devir Raporu / y
 1. S-SUR-1: POS tahsilatı kilitli dönemde (ya da devirde arşivde), kısmi iadesi kilitten / devirden sonra (UÇ).
 2. S-SUR-1: bağsız POS tahsilatı birden çok kalemi kapatmış ve sonrasında başka bağsız ödeme gelmişse "tahsilatın kapattığı fatura" ile yeniden oynatma farklı faturayı açabilir (UÇ).
 3. Kısmi mahsuplu / karşı yönlü faturalı caride devirden sonra Açık Faturalar görünümü (KD3-17 (iv)).
+
+### Yorumun kod sırasında netleşen yerleri (yorum commit'inden SONRA — açıkça)
+- KD3-9 (BM-5) — KÂHİN HATASI BULUNDU ve düzeltildi: devirle gelen kart yeni yılda Kartı Kapat ile kapatılınca kâhin kartı yükleme anında "kapalı" sayıyordu (gecişteki `kapali`
+  bayrağı yeni yılın kapanışından), kapanış olayı hiçbir şey yapmıyordu → yeni yılda vadesi gelmemiş taksit kendi vadesinde kalıyor, Borçta Kalsın kalemi doğmuyordu (s146a eski modelde
+  16.01 gecikmiş 30000, devirsizde 60000 — devirli ≠ devirsiz; devir değişmezi m2 devir ANINDA koştuğu için devirden sonraki Kartı Kapat'ı görmüyordu). Düzeltme: kapalılık arşivden (kart
+  kaydında `kapama` yok), yeni yılın kapanışı kendi gününde. Bu, karşılaştırmanın "BM-5 DOĞRULANMADI" satırının kâhin tarafıdır (programla karşılaştırma sürücüde).
+- KD3-5: bakiyesi 0 carinin ayrılmış kalemleri için yeni yıl kuyruğuna `devir_sifir` olayı YALNIZ ayrılmış kalem gerçekten varsa eklenir (ilk denemede her bakiyesi 0 cariye eklenmişti;
+  zincirleme devirde (s156) arşivin K öncesi olay listesi tam geçmişinkiyle ayrıştı — "kâhin hatası: S-T2-1 … aynı değil"; düzeltildi, değer değişmedi).
+- KD3-1 ek: KULLANICIYA SORULMALI 2'nin alt durumu (bağsız POS tahsilatından sonra iadeye kadar başka bağsız alacak) kod sırasında YUMUŞAK susma oldu: kâhin yeniden oynatmayla hesaplar
+  ama o carinin `gecikmis` raporuna `kahin_susuyor` {neden: SSUR1_SONRAKI_BAGSIZ} yazar (sürücü o carinin kalem dağılımını karşılaştırmaz). Birim testi bu commit'ten sonra eklendi; eski
+  modelde (0737545 kopyası) beklenen nedenle kırmızı (`kd3-eski-model-kirmizi-ek-utc`: (5000, []) ≠ (0, [SSUR1_SONRAKI_BAGSIZ])).
+- KD3-15: yeni tohum 10 yerine 13 — tohum 10'da tarih sırasıyla yazılan şüpheli akışının Değersiz Yaz'ı geçersiz (`SUPHELI_YOK`: kayıt tarihten önceki tahsilatlarla kapanmış; sırasız
+  yazılışta Değersiz Temmuz'da "yazılmış" sayılıyordu), 11 / 12 yakınsama hatası (KD3-16 ailesi). SONRAKİ SÜRÜME 2.
+- KD3-3: ciro ödemesinin tutarı olayda yok → `donem_toplamlari` evrak tutarını alır.
+
+### Elle beklenenlerin yazılış sırası (bakım K-D 3)
+- 8e01d587: kural başına yorum (KODDAN ÖNCE). 0737545d: 16 yeni elle senaryo (s144 … s156; s146 / s148 / s149 çiftleri), değişen eski beklenti (s121 `ak1b` / `ak1c` belge tarihi),
+  değişen K-D 2 birim testleri (`test_KD2_8_…` susma → red; `test_ST21_bakiyesi_sifir_…` susma → sayılar), `BakimKD3` (9 test), üretici tarih sırası + S-T2-1 ekleri model
+  DEĞİŞTİRİLMEDEN ÖNCE commit'lendi.
+- Eski modelle (`kd3-eski-model-kirmizi-utc`, 0737545d): 297 testten 33 kırmızı, HEPSİ beklenen nedenle — `tarih_sirasi` yok (13 üretici testi: Rastgele 1/2/3/7, KD5_KD6, KD2/KD3 tohum,
+  hijyen 4, üretici sırası), `donem_toplamlari` yok (s147, UZ1), S-SUR-1 (s144 61763 ≠ 62763; iki susma testi "not raised"), S-SUR-2 (s121, s145, s146b belge tarihi), BM-5 kâhin
+  hatası (s146a 30000 ≠ 60000), S185 susması (s148a / s148b, KD2-8, SKD23), S-T2-1 bakiye 0 susması (s149a / s149b, ST21 testi), kalemsiz iade (s153 '15' ≠ '14', çok kalemli test),
+  POS hesabı testinde YALNIZ tanımsız hesabın reddi (sınır kolu eski modelde de geçti — `pos` alanı zaten bütün kapanışların en geç günüyle sayılıyordu), Açık Faturalar susması yok, Dosyalar. Eski modelde YEŞİL kalan yeni senaryolar (var olan kural zaten karşılıyor — KD3-7, KD3-8,
+  KD3-12, KD3-17 (i) / (ii)): s149c (devirsiz eş), s150 (stok ürün ürün), s151 (evrak yön × durum), s152 (ödeme kalemi), s155 (Devri Yenile × S-T2-1), s156 (zincirleme devirde ayırma).
+- Model değiştikten sonra ilk koşuda elle değerlerin HİÇBİRİ değişmedi; tek elle kırmızı s156 (yukarıdaki `devir_sifir` kâhin hatası — değer değil) ve Dosyalar.
+
+### Önceki beklentilerle çelişen yerler (eski → yeni, nedeni; G3 — `docs/kanit/2026-11-27/kd3-g3-*`, betik `kd3-g3-betik.py`)
+- Karşılaştırma: bakımdan önceki `senaryolar/` (t251-kd2; kendi model commit'im yokken çalışma ağacından kopya — git geçmişi okunmadı) ↔ yeni. Rastgele tohum senaryolarında olaylar
+  ÇOKLU KÜME olarak da karşılaştırıldı (sıra dışında aynı). BEKLENMEYEN 0:
+  | Sınıf | Yaprak | Neden |
+  |---|---|---|
+  | rastgele-1/2/3/7 senaryo olay SIRASI | 3.922 | KD3-11 tarih sırası — dört tohumda olay kümesi AYNI (yalnız sıra) |
+  | rastgele senaryo `geriye_tarihli` | 8 | KD3-11 açık sınıf (Devri Yenile sonrası Ocak KDV mahsubu yenilemesi) |
+  | rastgele-1 / -3 beklenen | 0 | sıra değişti, sayılar BAYT BAYT aynı |
+  | rastgele-2 beklenen (devir + yenile açılışı, ekstre C1) | 441 | KD3-1 S-SUR-1 = B: POS iadesi `odeme:k629` (10,00) ayrı kalem değil → `fatura:F366` 617,63 → 627,63 (kararın örneği bu tohumdan); anlam denetimi GEÇTİ |
+  | rastgele-7 beklenen (devir + yenile açılışı, ekstre C3 / C4) | 415 | KD3-1: `odeme:k632` kalktı → `fatura:F201` +10,00; KD3-11: otomatik kimlikler yeniden numaralandı (`borc:k335` → `k334`, `k344` → `k343`; tutar / vade / belge tarihi aynı); anlam denetimi GEÇTİ |
+  | s121 elle + beklenen | 4 | KD3-2 S-SUR-2 = A: `ak1b/1/tarih`, `ak1c/1/tarih` 2026-04-10 → 2026-01-15 |
+  | s127 beklenen | 2 | KD3-2: `kart_kalani:TK2` belge tarihi 2026-11-01 → 2026-05-01, ekstre açıklaması |
+  | YENİ | 4.303 | s144 … s156 |
+- s08 / s72 (POS iadeli eski senaryolar) beklenen dosyaları DEĞİŞMEDİ (kuyruk raporu yok; defter aynı).
+
+### KULLANICIYA SORULMALI (kodlanmadı ya da kâhin susuyor; SORU DÜZENİ 06.11 09:01; "yaygın programlarda": belge OKUNMADI)
+1. **S-SUR-1 — tahsilat kilitli / devredilmiş dönemde, kısmi POS iadesi kilitten / devirden sonra (UÇ; kâhin SUSAR, `test_SSUR1_kilit_ya_da_devir_capraz_iade_susar`).** Örnek: F1 500,00
+   (vade 15.12.2026), 28.12 POS tahsilatı 500,00 (bağlı, valör 04.01.2027), 31.12 Dönem Kilidi ya da devir, 02.01.2027 POS iadesi 10,00. (a) Kilitli kapanış değişmez (S11 / karar (3)
+   düzeni): iade AYRI borç kalemi, vade iade günü → 02.01'de gecikmiş 0, 03.01'de 10,00; Açık Faturalar'da F1 yok; devirde arşiv salt okunur kalır. (b) Kararın genel sözü kilit / devir
+   ayırmaz: F1 10,00 KENDİ vadesiyle (15.12) yeniden açılır → 02.01'de gecikmiş 10,00; Açık Faturalar'da F1 10,00 — devirde yeni yıla arşivdeki faturanın açık kalemi olarak gelmesi
+   gerekir. (c) Uç durum böyle kalsın (BİLİNEN SINIR; kâhin susar). Öneri (a) (kilitli dönem ve arşiv değişmez; devirli = devirsiz iki okumada da sağlanır; bakiye / toplam aynı).
+2. **S-SUR-1 — bağsız POS tahsilatından sonra iadeye kadar başka bağsız ödeme (UÇ; kâhin yeniden oynatmayla hesaplar, YUMUŞAK susma — `test_SSUR1_bagsiz_…`).** Örnek: F1 100,00
+   (vade 10.01), F2 100,00 (20.01), F3 100,00 (30.01); 15.01 bağsız POS 200,00 (F1 + F2); 18.01 bağsız havale 100,00 (F3); 22.01 POS iadesi 50,00. (a) Kâhinin kodu (yeniden oynatma —
+   EK-2 K-1 / karar (2) düzeni): POS 150,00 sayılır, havale önce F2'nin açık 50,00'sine → açık F3 50,00 (25.01 gecikmiş 0). (b) Kararın sözü "tahsilatın kapattığı fatura o kadar yeniden
+   açılır": F2 50,00 açık (25.01 gecikmiş 50,00), F3 kapalı. (c) Uç durum böyle kalsın (BİLİNEN SINIR). Öneri (b) (kararın sözü; iade asıl tahsilatın eşleşmesini geri alır). Bakiye her
+   seçenekte aynı; değişen hangi faturanın açık kaldığı ve gecikme yaşı.
+3. **Açık Faturalar — devirden sonra karşı yönlü / kısmi mahsuplu cari (kâhin SUSAR: `susmalar` {kural: KD3-AF}; `test_KD3_AF_…`).** Devir açık fatura kalemini Tek Yükümlülük Kuyruğu
+   kalanıyla taşır; karşı yönlü fatura bağsız kapanmışsa yeni yılın Açık Faturalar görünümü devirsizden ayrışır. Örnek (s137a gibi): Aralık satış S1 400,00, Aralık alış A1 150,00, Ocak satış
+   S2 300,00, 17.01 Mahsup Et S2 ↔ A1 100,00. Devirsiz 20.01 Açık Faturalar: S1 400,00, S2 200,00, A1 −50,00. Devirli: S1 350,00, S2 200,00 (A1'in bağsız 50,00'si S1'e gömülü). (a) Devir açık
+   faturayı FATURA görünümündeki kalanıyla taşır (S1 400,00 ve A1 −150,00 ayrı kalem; kuyruk yeni yılda yine netler — gecikmiş / bakiye aynı) → Açık Faturalar devirli = devirsiz. (b) Böyle
+   kalsın: TYK kalanı (Açık Faturalar devirden sonra farklı görünür). (c) Uç durum (BİLİNEN SINIR). Öneri (a) (genel ölçüt DEVİRLİ = DEVİRSİZ; G2 "açık fatura başına kalem, K'deki kalan").
+- BAŞ MİMAR değerlendirir (kâhin yorumu, kodlandı): KD3-4 (etkin fiş varken HER Kilidi Aç reddedilir — donmuş satır düşürmeyen kısmi açma da; kararın sözü koşulsuz); KD3-1 (iade tahsilatın
+  CH kalemini yeniden oynatmayla azaltır — tek kalemli tahsilatta iki okuma aynı); KD3-17 (iii) (POS hesabı düzeyindeki Devir Kapanışı'nda sınır bütün hesapların en geç günü — S179 düzeni;
+  hesapsız satırın hesabı yok); KD3-3 (`donem_toplamlari`: satış = M + K − T, tahsilat = cari tahsilatları + Excel önceden ödeneni; POS iadesi tahsilat toplamından DÜŞÜLMEZ — DENENMEYEN);
+  KD3-15 (rastgele S-T2-1 eşinde kilit eklerin arkasına).
+- Girdi notu (bilgi): S-T5-1 sorusunun metnindeki "Aralık alışı 150" ile "bakiye 0" birlikte tutmuyor (Aralık alışıyla K bakiyesi −150 olur); kâhin bakım 2'nin örneğiyle (OCAK alışı 150 —
+  `test_ST21_bakiyesi_sifir_…`, s149) kurdu. Kural (avans net devir satırında) iki okumada aynı.
+- Sürer: önceki bakımların KULLANICIYA SORULMALI maddeleri aynen; K-D 2'nin 2 ve 3. soruları bu bakımda KAPANDI (S-T5-1 = A, S-KD2-3 = A).
+
+### Yeni senaryolar, testler ve mutasyonlar
+- Elle senaryolar (girdi sınıfı → senaryo): S-SUR-1 → s144 (kararın örneği 3.577,42 / 189,00 / 10,00; valörden önce / sonra; bağsız tahsilat avansla) · S-SUR-2 → s145 (kart 01.05, Kartı Kapat
+  01.11; aynı vadeli Borç Yaz ile S2 sırası; devir açık kalemi) · BM-5 → s146a / s146b (K sonrası Borçta Kalsın, devirli / devirsiz) · S-UZ-1 + uzman (1) → s147 (ilk kabul testi AYNEN;
+  Excel önceden ödeneni 03.10) · S-KD2-3 → s148a (kilit K'den önce), s148b (kilit K'de) — "kilit yok" sınıfı kurulamaz (kural farkı donmuş defterden doğar; kilitsiz Kilidi Aç senaryo hatası) ·
+  S-T5-1 → s149a (Sadece Bakiyeyi Aktar), s149b (Borç ve Alacakları Aktar), s149c (devirsiz) · uzman (4) → s150 · uzman (5) → s151 · BM-6 / §3 madde 7 → s152 · §3 madde 5 → s153 ·
+  bakım 2 DENENMEYEN (i) → s155, (ii) → s156; (iii) → `test_devir_kapanisi_pos_hesabi_duzeyi`; (iv) → `test_KD3_AF_…` · S-T4-1 / S-KD-1/2/3 → var olan s137d, s139a / b, s140 (aynen yeşil).
+- Birim testleri `BakimKD3` (10): S-SUR-1 kilit / devir çapraz susması (+ kilit tahsilattan önce kolu), aşım susması + çoklu iade toplanır, bağsız sonrası bağsız ödeme susması, Kilidi Aç reddi
+  hiçbir şeyi değiştirmez, rastgele tohum 13 S-T2-1 ekleri, üretici tarih sırası (bütün tohumlar), Devir Kapanışı POS hesabı, Açık Faturalar susması, kalemsiz iade çok kalemli asılda ürün,
+  dönem toplamlarında iptal / silinen. Değişen: `test_KD2_8_…` (adı `…reddedilir…`), `test_ST21_bakiyesi_sifir_…` (adı `…devir_satirinda`). Toplam test 272 → 298.
+- Mutantlar KD3-01, 01b, 01c, 01d, 02, 03, 04, 05, 05b, 07, 08, 09, 10, 11, 12, 14, 15, 17 (18); kaldırılan KD2-18 (susma kalktı); metni yeni koda taşınan N22 (M12 satırı), N23 (Kartı Kapat
+  kalanı), KD2-03 (`did`). Toplam 366 → 383.
+
+### Sürücü için — K-D 3 çıktı sözleşmesi (kâhin tarafı; sürücüye DOKUNULMADI)
+- **POS iadesi (S-SUR-1 = B):** defter maddesi aynı (B CH / A 108.<pos> valörden önce, 102.<banka> sonra). Kuyrukta `odeme:<iade>` kalemi YOK; tahsilatın kapattığı fatura iade tutarı
+  kadar KENDİ vadesiyle açık (`acik_kalemler`, `acik_faturalar`, `gecikmis` detay, Devir Raporu `acik_kalemler` / ekstre). Kâhinin sustuğu (senaryo kurulmaz / karşılaştırılmaz): tahsilat
+  kilitli ya da arşivde (AssertionError "S-SUR-1"); iade tahsilatın CH kalemini aşıyor; `kahin_susuyor` {neden: SSUR1_SONRAKI_BAGSIZ} yazılan carinin kalem dağılımı.
+- **Kartı Kapat (S-SUR-2 = A):** vadesi gelmemiş kalan tek `kart_kalani:<kart>` kalemi — `tarih` / Devir Raporu `belge_tarihi` = kartın kendi günü; `vade` = kapanış günü; ekstre
+  açıklaması "Devir: <kart> (<kartın günü>)". Devirle gelen kartın yeni yılda kapatılması kendi gününde etkili (BM-5; s146a = s146b).
+- **Dönem toplamları (S-UZ-1 = A):** YENİ rapor `donem_toplamlari {bas, son, dosya?}` → `satis`, `tahsilat` (Excel önceden ödeneni DAHİL — `excel_onceden_odenen`), `odeme`, `devir_acilis`
+  {cari: K bakiyesi} + `devir_acilis_toplam` (AYRI satır; toplamlara girmez), `cariler`. Programın satış / tahsilat / ödeme raporlarının dönem toplamı ↔ `satis` / `tahsilat` / `odeme`;
+  programın "açılış" satırı ↔ `devir_acilis`. POS iadesi / satış iadesi bu raporda ayrı değil (DENENMEYEN).
+- **Kilidi Aç reddi (S-KD2-3 = A):** `redler[]` {tur: `donem_kilidi_ac`, kod: `KILIDI_AC_DUZELTME_FISI`, neden (kâhinin dört alanlı metni — KARŞILAŞTIRILMAZ; cümle programın)}; kilit,
+  donmuş defter, fiş aynen (s148a / s148b: sonraki raporlar reddin hiçbir şey değiştirmediğini gösterir).
+- **Bakiyesi 0 caride S-T2-1 ayırması (S-T5-1 = A):** Devir Raporu `acilis.acik_kalemler` (açık satış kalemi), `acilis.cariler[c]` {bakiye 0, acilis −avans}, `acilis.ekstre[c]` (Devir
+  Bakiyesi alacak satırı ya da Borç / Alacak Toplamı satırları + açık kalem), `ekstre_cariler` içinde; `yeni_acilis` 120|c = 0 (defterde madde yok); yeni yılda (mahsubun gününden itibaren)
+  `acik_kalemler` avansı `devir_net:<cari>` kalemiyle (vade / belge tarihi = avansın tahsilat günü) gösterir.
+- **Kalemsiz iade miktarı:** `satis_iade_faturasi` / `alis_iade_faturasi` + `miktar` (+ `urun`) → `degerleme` / devir `acilis.stok` miktar ve değeri (s153: 14 adet, 19765).
+- **Devir Kapanışı POS hesabı:** `devir_kapanisi {tarih, yol: "pos", pos}` — sınır bütün hesapların en geç günü.
+- **Açık Faturalar susması:** kök `susmalar` [{kural: "KD3-AF", rapor, cari, tarih, dosya}] — o rapor karşılaştırılmaz (KULLANICIYA SORULMALI 3).
+- **Rastgele senaryolar:** olaylar tarih sırasıyla; `geriye_tarihli: true` olaylar (Devri Yenile sonrası Ocak KDV mahsubu) bilinçli geriye tarihli giriştir — araç bunları saati geri
+  almadan "geçmiş tarihli kayıt" olarak girer. Tohum 13 (yalnız kâhin testinde) S-T2-1 eklerinin carileri C6 / C7.
+
+### SONRAYA (2.5.1 iç düzen — kullanıcı 20.11 kuralı; programı etkilemez)
+1. **Tohum 8 "kuyruk yakınsamadı" KÖK NEDENİ (yeniden üretildi, `kd3-x/dbg8*.py` not defterinde):** karar (2) yeniden oynatma döngüsü (`Dosya.kuyruk`, 60 tur sınırı) ayırmayı her turda
+   yalnız o turun açığı kadar artırıyor. C2'de 12.01 Alacak Yaz 86,00 hiçbir borç yokken doğuyor (karar (1): sonra doğan kaleme doğduğu gün geçer) → 19.01'de F13'e düşüyor; F13'ün TAMAMINA
+   bağlı tahsilat (21.05, Kapatılacak Fatura) her turda 86,00'lık çakışma buluyor, ayırma 86,00 artıyor ama serbest 86,00 F13'ün ayrılmamış kısmına yeniden düşüyor — F13 tamamen ayrılana
+   kadar ~2.554 / 86 ≈ 30 tur; aynı zincir F38, F46, F114, F134, F104'te sürüyor → toplam tur 60'ı aşıyor. Sınır 1000 tura çıkarılınca tohum 8 (ve aynı hatalı tohum 12) YAKINSIYOR ve bütün
+   değişmezler tutuyor (1 / 3 sn). Programı etkilemez (kâhinin iç hesap yöntemi); çözüm önerisi: çakışmada ayırmayı hedefin bağ ihtiyacının tamamına bir adımda çıkarmak ya da sınırı yükseltmek
+   (mutasyon süresi ölçülerek).
+2. Üretici tarih sırasında şüpheli akışının Değersiz Yaz'ı (yazılış anında karar verilmiş) geçersiz olabiliyor (tohum 10 / 8 / 12 `SUPHELI_YOK`); tohum 1 / 2 / 3 / 7 / 13 etkilenmiyor.
+   Değersiz kararı tarihine gelince verilmeli.
+3. K-D 2 SONRAYA 2 kapandı (S-T2-1 rastgelede: tohum 13); K-D SONRAYA 2–4 sürer (`ilk_kaynak` senaryosu, M-11 yılsız 590, `--denetle` özet satırı → `kd3-denetle-*` yine BELİRSİZ, içerik
+   "güncel"); README "Dosyalar" tablosundaki sayaçlar eski.
+
+### DENENMEYEN (bu bakım)
+- Programla karşılaştırma (sürücü ayrı ajan). Devri Yenile × S-T2-1 ve zincirleme devirde ayırma yalnız birer elle senaryoyla (s155, s156); zincirleme devirde bakiyesi 0 caride ayırma
+  (S-T5-1 × ikinci devir) senaryosu yok. POS iadesinin `donem_toplamlari` tahsilat toplamına etkisi; satış iadesinin satış toplamına etkisi (rapor dilinde ayrı alan yok). Banka / kart yolunun
+  Devir Kapanışı (dil yalnız POS). Devirden SONRA yazılan K sonrası mahsupla bakiyesi 0 caride ayırma (kilit = K iken yazılmış mahsup ayırmaz — KD2-1 (iv); kilit K'den önce iken yeni yıl dosyası
+  yoktur). Takvim / Vade Takip, Ödeme Hatırlatma devirli = devirsiz (KAPSAM DIŞI). Uzman (2) / (3) / (6) / (7) / (8) programın (girdi §2).
