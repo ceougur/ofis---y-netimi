@@ -272,7 +272,9 @@ export const prepaidPassLimit = lineCount => Math.max(PREPAID_MIN_PASSES, Math.m
 // Karar (3) ölçümü: hedefin kilit gününe kadar BAĞSIZ kapanmış kısmı (Otomatik / kilitli dönem kapanışları). 2.5.1 KİLİT PAKETİ (S-T4-1 = A, ödenecek yönü): NET görünümde kapanan
 // her zaman borç (+) kalemidir — alacak yönlü hedef (alış faturası, alış kartı) bağsız Ödeme'yle kapanınca kapanış hedefte TERS kayıt olarak durur (freeClosures'a girmez). Önceden
 // yalnız freeClosures okunuyordu: alış faturasının kilitli dönemdeki bağsız kapanışı 0 ölçülüyor, kilitten sonraki bağlı Ödeme kilitli kapanışı kaydırıyordu (fatura durumu doğruydu).
-const freeClosedBy = (target, lock) => (target ? target.closures.filter(c => (c.mode === "auto" || c.mode === "locked") && c.date <= lock).reduce((sum, c) => sum + c.amount, 0) : 0);
+// Ters kayıtta yalnız ÖDEME kapanışı sayılır: iki yükümlülük kaleminin NET görünümdeki netleşmesi (karar (5) — alış faturası satış borcuna) ödeme değildir; Mahsup Et onu geçersiz kılar
+// (karar (5) "karşı yönlü iki fatura birbirini yalnız Mahsup Et ile kapatır"; S-T2-1 = B — devir-d3-mahsup-borc B4: kilitli dönemde satışla netleşmiş alışa K sonrası Mahsup Et).
+const freeClosedBy = (target, lock) => (target ? target.closures.filter(c => (c.mode === "auto" || c.mode === "locked") && c.date <= lock && (!c.reverse || !c.payer?.due)).reduce((sum, c) => sum + c.amount, 0) : 0);
 
 function runQueue(input, mode, pieces) {
   let forced = coverForcing(input, mode, pieces);
