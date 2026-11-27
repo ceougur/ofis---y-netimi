@@ -28,10 +28,10 @@ TOHUMLAR = (1, 2, 3, 7)
 # aynen. İki seçenek karşılaştırması BakimKD'de (tohum 1, yoğunluk 1). Tohum 4 (ekli koşusu yeşildi) mutasyon süresi için listeden çıkarıldı; tohum 5 eklerden
 # BAĞIMSIZ olarak 'S14 planı yakınsamadı' (taban kâhinde de — README K-D SONRAYA 1).
 EKLI_TOHUMLAR = (4, 7)
-# Kâhin bakımı K-D 2 (README KD2-4, KD2-6): EXD1'in yükleme anı K'den SONRA (S-KD-3 = B: yok sayılır — tohum 7'nin sayıları değişmez); tohum 8 (yalnız BakimKD2'de, düşük
+# Kâhin bakımı K-D 2 (README KD2-4, KD2-6): EXD1'in yükleme anı K'den SONRA (S-KD-3 = B: yok sayılır — tohum 7'nin sayıları değişmez); tohum 9 (yalnız BakimKD2'de, düşük
 # yoğunluk) rastgele sayı TÜKETMEYEN hesapsız POS × Devir Kapanışı ekleriyle (S184 / S215). S-T2-1 (K sonrası Mahsup Et) rastgeleye EKLENMEDİ: `devirsiz()` kilidi K sonrası
 # ilk kaydın önüne koyar (S24 eşi) — mahsubu kilitsiz yazılmış saymanın dil karşılığı yok (README K-D 2 SONRAYA); devir değişmezi m2 (`kilitli_kopya`) mahsubu zaten muaf tutar.
-KD2_TOHUMLAR = (8,)
+KD2_TOHUMLAR = (9,)
 
 # Kâhin bakımı 4 (S21 A, README Y19–Y23): resmî tatil takvimi model.py'de (2429; tatil_turu). Sabit tam gün tatile düşen valör artık SERBEST (model sonraki
 # iş gününe kaydırır; bakım 3'ün kaçınması kalktı). BELİRSİZ günlerden (doğrulanmamış dinî bayram penceresi, arife dahil) kaçınma sürer: kâhin orada kural

@@ -30,6 +30,8 @@ case "$1" in
       e=$(e_of $tz)
       k $tz "kd2-g3-$e" 900 python3 -I docs/kanit/2026-11-27/kd2-g3-betik.py "$ND/g3-eski/senaryolar" test/bagimsiz/muhasebe/senaryolar "$ND/kd2-g3-dokum-$e.json"
     done ;;
+  eski)  # yeni senaryolar + testler, ESKİ (K-D sonu) model — kırmızılar beklenen nedenle mi
+    k UTC kd2-eski-model-kirmizi-utc 1800 python3 -I "$ND/eski-kirmizi/test_model.py" ;;
   mut)
     MUTASYON_ARALIK=$3 k "$2" "kd2-mutasyon$4-$(e_of "$2")" 2400 python3 -I test/bagimsiz/muhasebe/mutasyon.py ;;
 esac

@@ -1,0 +1,198 @@
+{
+ "aciklama": "K-D 2 S-KD-2 = A: kilit K'de fiş K+1'e düşüyor → devir durur; fiş ters, kilit geri, fiş eski yılda, yeniden kilit → devir geçer; 2026 kârı 300000 azalır.",
+ "ad": "s139a-kd2-kilit-K-fis-yeni-yila",
+ "bankalar": {
+  "B1": {
+   "ad": "Ziraat Vadesiz"
+  },
+  "B2": {
+   "ad": "İş Bankası Ticari"
+  }
+ },
+ "cariler": {
+  "C1": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C2": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C3": {
+   "ad": "Kaya Market",
+   "tur": "musteri"
+  },
+  "D1": {
+   "ad": "Ali Veli",
+   "tur": "diger"
+  },
+  "T1": {
+   "ad": "Demir Ltd",
+   "tur": "tedarikci"
+  },
+  "T2": {
+   "ad": "Ofis Kira",
+   "tur": "tedarikci"
+  }
+ },
+ "dallar": [],
+ "defter_turu": "bilanco",
+ "dil": "muhasebe-kahin/1",
+ "elle": {
+  "A": {
+   "bil/aktif/I.C": 1000000,
+   "bil/pasif/V.D": 1000000,
+   "bil/pasif/V.F": 0,
+   "bil/pasif/V.G": 300000,
+   "devir/kapanis/sonuc": 1000000,
+   "devir/yeni_acilis/101.01": 300000,
+   "devir/yeni_acilis/120|C3": 1000000,
+   "devir/yeni_acilis/519": -300000,
+   "devir/yeni_acilis/590": -1000000,
+   "gt/kalemler/DNK": 0,
+   "gt/kalemler/J": 0,
+   "gt_arsiv/kalemler/A": 1000000,
+   "gt_arsiv/kalemler/DNK": 1000000,
+   "redler": [
+    "DEVIR_KURAL_FARKI",
+    "DEVIR_KURAL_FARKI_YENI_YIL"
+   ],
+   "redler/0/nedenler": [
+    "DEVIR_KURAL_FARKI",
+    "DEVIR_KURAL_FARKI_YENI_YIL"
+   ],
+   "redler/1/nedenler": [
+    "DEVIR_KURAL_FARKI_YENI_YIL"
+   ]
+  }
+ },
+ "kapsam": [
+  "S-KD-2",
+  "S-3",
+  "§3 madde 2",
+  "KG-15",
+  "M7",
+  "N-16",
+  "Ç3",
+  "EK-2B 28",
+  "R-03",
+  "S197"
+ ],
+ "kartlar": {
+  "KK1": {
+   "ad": "Şirket Kartı"
+  }
+ },
+ "krediler": {
+  "KR1": {
+   "ad": "Ticari Kredi",
+   "banka": "B1"
+  }
+ },
+ "olaylar": [
+  {
+   "cari": "C1",
+   "durum": "portfoy",
+   "evrak": "CK1",
+   "evrak_turu": "cek",
+   "tarih": "2026-01-01",
+   "tur": "evrak_acilis",
+   "tutar": 300000,
+   "yon": "alinan"
+  },
+  {
+   "K": 0,
+   "M": 1000000,
+   "cari": "C3",
+   "id": "F1",
+   "tarih": "2026-04-10",
+   "tur": "satis_faturasi"
+  },
+  {
+   "kural": "2.4.9",
+   "tarih": "2026-12-31",
+   "tur": "donem_kilitle"
+  },
+  {
+   "K": "2026-12-31",
+   "ad": "devir_r1",
+   "tur": "devir"
+  },
+  {
+   "id": "KF1",
+   "tur": "kural_farki_duzelt"
+  },
+  {
+   "K": "2026-12-31",
+   "ad": "devir_r2",
+   "tur": "devir"
+  },
+  {
+   "fis": "KF1",
+   "tarih": "2027-01-01",
+   "tur": "fis_ters"
+  },
+  {
+   "tarih": "2026-11-30",
+   "tur": "donem_kilidi_ac"
+  },
+  {
+   "id": "KF2",
+   "tur": "kural_farki_duzelt"
+  },
+  {
+   "tarih": "2026-12-31",
+   "tur": "donem_kilitle"
+  },
+  {
+   "K": "2026-12-31",
+   "ad": "devir",
+   "tur": "devir"
+  },
+  {
+   "ad": "gt_arsiv",
+   "bas": "2026-01-01",
+   "dosya": "arsiv",
+   "rapor": "gelir_tablosu",
+   "son": "2026-12-31",
+   "tur": "rapor"
+  },
+  {
+   "ad": "bil",
+   "rapor": "bilanco",
+   "tarih": "2027-01-31",
+   "tur": "rapor"
+  },
+  {
+   "ad": "gt",
+   "bas": "2027-01-01",
+   "rapor": "gelir_tablosu",
+   "son": "2027-01-31",
+   "tur": "rapor"
+  }
+ ],
+ "poslar": {
+  "POS1": {
+   "ad": "Ziraat POS",
+   "banka": "B1"
+  }
+ },
+ "urunler": {
+  "U1": {
+   "ad": "Kalem",
+   "alis_fiyati": 1000,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U2": {
+   "ad": "Defter",
+   "alis_fiyati": 2500,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U3": {
+   "ad": "Silgi",
+   "birim": "Adet"
+  }
+ }
+}

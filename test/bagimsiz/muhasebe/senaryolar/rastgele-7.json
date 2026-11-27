@@ -6526,7 +6526,8 @@
    ],
    "tarih": "2026-11-15",
    "toplam": 90000,
-   "tur": "taksit_excel"
+   "tur": "taksit_excel",
+   "yukleme_ani": "2027-01-05T10:00:00+03:00"
   },
   {
    "kart": "TK229",

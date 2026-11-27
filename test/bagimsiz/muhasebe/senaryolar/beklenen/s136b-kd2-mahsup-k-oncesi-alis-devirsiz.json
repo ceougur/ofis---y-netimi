@@ -1,0 +1,119 @@
+{
+ "ad": "s136b-kd2-mahsup-k-oncesi-alis-devirsiz",
+ "dallar": {
+  "A": {
+   "acilis_olabilir": [],
+   "degismezler": {
+    "canli": {
+     "aktif_pasif": [],
+     "buyuk_defter_mizan": [],
+     "gt_bilanco_kar": [],
+     "kasa_acilis_ilk": [],
+     "kdv_mahsup": [],
+     "madde_dengesi": [],
+     "mizan_dengesi": [],
+     "modul_defter": [],
+     "s127_tek_yazim": [],
+     "tahmini_aylik_toplam": [],
+     "tyk": []
+    }
+   },
+   "devirler": [],
+   "raporlar": {
+    "af": [
+     {
+      "fatura": "S1",
+      "kalan": 40000,
+      "tarih": "2026-12-05",
+      "vade": "2026-12-20"
+     },
+     {
+      "fatura": "S2",
+      "kalan": 15000,
+      "tarih": "2027-01-10",
+      "vade": "2027-01-30"
+     }
+    ],
+    "bil": {
+     "aktif": {
+      "I.C": 55000
+     },
+     "aktif_toplam": 55000,
+     "bilgi": [],
+     "bilgi_amacli": false,
+     "detay": {
+      "I.C": {
+       "120|C1": 55000
+      },
+      "V.F": {
+       "Dönem Net Kârı (Hesaplanmış)": 30000
+      },
+      "V.K": {
+       "Geçmiş Yıllar — Kapanmamış (Hesaplanmış)": 25000
+      }
+     },
+     "donem_net_kari": 30000,
+     "fark": 0,
+     "gecmis_yillar_kapanmamis": 25000,
+     "gecmis_yillar_kar": 25000,
+     "gecmis_yillar_zarar": 0,
+     "kesin_degil": [
+      "KAPANMAMIS_ONCEKI_YIL"
+     ],
+     "pasif": {
+      "V.F": 30000,
+      "V.K": 25000
+     },
+     "pasif_toplam": 55000,
+     "tarih": "2027-01-31"
+    },
+    "g1": {
+     "cari": "C1",
+     "detay": [
+      {
+       "kalan": 25000,
+       "kalem": "fatura:S1",
+       "vade": "2026-12-20"
+      }
+     ],
+     "gecikmis": 25000,
+     "supheli": 0,
+     "tarih": "2027-01-05"
+    },
+    "g2": {
+     "cari": "C1",
+     "detay": [
+      {
+       "kalan": 40000,
+       "kalem": "fatura:S1",
+       "vade": "2026-12-20"
+      }
+     ],
+     "gecikmis": 40000,
+     "supheli": 0,
+     "tarih": "2027-01-20"
+    },
+    "g3": {
+     "cari": "C1",
+     "detay": [
+      {
+       "kalan": 40000,
+       "kalem": "fatura:S1",
+       "vade": "2026-12-20"
+      },
+      {
+       "kalan": 15000,
+       "kalem": "fatura:S2",
+       "vade": "2027-01-30"
+      }
+     ],
+     "gecikmis": 55000,
+     "supheli": 0,
+     "tarih": "2027-02-01"
+    }
+   },
+   "redler": []
+  }
+ },
+ "dil": "muhasebe-kahin/1"
+}
