@@ -8,7 +8,7 @@ import json
 import os
 import sys
 
-SUS = set()  # bakım 32: 395 DEĞERLE (SK-56 B)
+SUS = {406}  # bakım 32: 395 DEĞERLE (SK-56 B); 406 SK-60 SUS kuralı
 
 
 def main(argv):
@@ -17,11 +17,11 @@ def main(argv):
     M = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(M)
     sens = []
-    for ad in ("d38-c5-s128-ozge-kalemli-kart", "d63-c5c-hatirlatma-kime", "d64-c5c-s260-yeni-kart-siniri", "d65-c5c-sus-sk56-sk57", "d66-c5c-m28-kilit-siniri-bag"):
+    for ad in ("d38-c5-s128-ozge-kalemli-kart", "d63-c5c-hatirlatma-kime", "d64-c5c-s260-yeni-kart-siniri", "d65-c5c-sus-sk56-sk57", "d66-c5c-m28-kilit-siniri-bag", "d67-c5c-m28-sk60-netlesmis-hedef"):
         with open(os.path.join(kok, "senaryolar", ad + ".json"), encoding="utf-8") as f:
             sens.append((ad, json.load(f)))
     gecen = kalan = 0
-    for n in [395] + list(range(397, 406)):
+    for n in [395] + list(range(397, 407)):
         ilk = []
         for ad, sen in sens:
             try:

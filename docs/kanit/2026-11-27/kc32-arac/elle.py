@@ -8,7 +8,7 @@ import json
 import os
 import sys
 
-ADLAR = ("d63-c5c-hatirlatma-kime", "d64-c5c-s260-yeni-kart-siniri", "d65-c5c-sus-sk56-sk57", "d66-c5c-m28-kilit-siniri-bag")
+ADLAR = ("d63-c5c-hatirlatma-kime", "d64-c5c-s260-yeni-kart-siniri", "d65-c5c-sus-sk56-sk57", "d66-c5c-m28-kilit-siniri-bag", "d67-c5c-m28-sk60-netlesmis-hedef")
 
 
 def main(argv):

@@ -504,6 +504,7 @@ MUTASYONLAR = {
     403: "2.5.1 C44 (SK-58 B): öbür kartın açık taksiti varken yeni kart karta girmemiş açık borcu taşımaz (alttaki borç kuyrukta kalır)",
     404: "2.5.1 C44 (Y32-4 (a) — kart tahsilatı): kart tahsilatında kural yok (kilitli dönemde bağsız kapanmış taksiti geri alır)",
     405: "2.5.1 C44 (Y32-4 (a) — iade bağı): satış iadesinin asıl fatura bağında kural yok",
+    406: "2.5.1 C44 (SK-60 SUS yok): kilitli dönemde netleşmiş hedefe > L bağ netleşmesiz (belge) okumayla değerle yazılır — SUS kuralı",
 }
 C5C_NEDENLER = ("Cari Silinmiş", "WhatsApp Mesajı İstemiyor", "Pasif Cari", "Numara", "Tedarikçi", "Şüpheli Alacağı Var", "Ödeme Sözü Var", "Gecikmiş Borç Yok",
                 "Zaten Kuyrukta", "Sonucu Belirsiz", "Daha Önce Gönderildi")  # bakım 31 (§43 Y31-5) [KULLANICI 2.5 — öneri uygulandı]: tek neden, bu sırayla
@@ -2644,7 +2645,7 @@ class Model:
                 capN = {r["ad"]: r["kalan"] for r in f_([dict(r) for r in RL], oku_, d3_) if r["sinif"] == "y"}
                 cap28 = dict(capB)
                 for had in [h_ for h_ in list(satis) + list(alis) if h_ in capB]:
-                    if capB[had] != capN.get(had) and any(r.get("hedef") == had and gec_(r["d"]) for r in R):
+                    if capB[had] != capN.get(had) and any(r.get("hedef") == had and gec_(r["d"]) for r in R) and self.mut != 406:
                         self._onbellek[("m28sus", cari)] = "fatura %s dönem kilidinde (%s) karşı yönlü kalemle netleşmiş; kilitten sonra ona bağlı ödeme var — L itibarıyla açık kısım netleşmeli mi netleşmesiz mi " \
                             "kararda yok — KULLANICIYA SORULMALI SK-60 (§44)" % (had, L_)
                 self._iz15[cari].add("m28")
