@@ -2889,7 +2889,8 @@ class Dosya:
         for k in sorted(self.kaynaklar.values(), key=lambda x: x.seq):
             if k.durum != "aktif" or not (a <= k.tarih <= b):
                 continue
-            v, c = k.v, k.v.get("cari")
+            v = k.v
+            c = v.get("cari") or (v.get("kart_kaydi") or {}).get("cari")
             if k.devir is not None:                  # S-UZ-1 = A: devir açılışları yalnız bakiyede
                 if k.tur == "devir_cari":
                     acilis[c] = acilis.get(c, 0) + v["tutar"]
