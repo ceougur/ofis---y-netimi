@@ -2406,7 +2406,7 @@ Sürücü ajanı programın devir planını (devir sihirbazı / Devir Raporu / y
   almadan "geçmiş tarihli kayıt" olarak girer. Tohum 13 (yalnız kâhin testinde) S-T2-1 eklerinin carileri C6 / C7.
 
 ### SONRAYA (2.5.1 iç düzen — kullanıcı 20.11 kuralı; programı etkilemez)
-1. **Tohum 8 "kuyruk yakınsamadı" KÖK NEDENİ (yeniden üretildi, `kd3-x/dbg8*.py` not defterinde):** karar (2) yeniden oynatma döngüsü (`Dosya.kuyruk`, 60 tur sınırı) ayırmayı her turda
+1. **Tohum 8 "kuyruk yakınsamadı" KÖK NEDENİ (yeniden üretildi — `docs/kanit/2026-11-27/kd3-tohum8-*`):** karar (2) yeniden oynatma döngüsü (`Dosya.kuyruk`, 60 tur sınırı) ayırmayı her turda
    yalnız o turun açığı kadar artırıyor. C2'de 12.01 Alacak Yaz 86,00 hiçbir borç yokken doğuyor (karar (1): sonra doğan kaleme doğduğu gün geçer) → 19.01'de F13'e düşüyor; F13'ün TAMAMINA
    bağlı tahsilat (21.05, Kapatılacak Fatura) her turda 86,00'lık çakışma buluyor, ayırma 86,00 artıyor ama serbest 86,00 F13'ün ayrılmamış kısmına yeniden düşüyor — F13 tamamen ayrılana
    kadar ~2.554 / 86 ≈ 30 tur; aynı zincir F38, F46, F114, F134, F104'te sürüyor → toplam tur 60'ı aşıyor. Sınır 1000 tura çıkarılınca tohum 8 (ve aynı hatalı tohum 12) YAKINSIYOR ve bütün
@@ -2422,3 +2422,17 @@ Sürücü ajanı programın devir planını (devir sihirbazı / Devir Raporu / y
   (S-T5-1 × ikinci devir) senaryosu yok. POS iadesinin `donem_toplamlari` tahsilat toplamına etkisi; satış iadesinin satış toplamına etkisi (rapor dilinde ayrı alan yok). Banka / kart yolunun
   Devir Kapanışı (dil yalnız POS). Devirden SONRA yazılan K sonrası mahsupla bakiyesi 0 caride ayırma (kilit = K iken yazılmış mahsup ayırmaz — KD2-1 (iv); kilit K'den önce iken yeni yıl dosyası
   yoktur). Takvim / Vade Takip, Ödeme Hatırlatma devirli = devirsiz (KAPSAM DIŞI). Uzman (2) / (3) / (6) / (7) / (8) programın (girdi §2).
+
+### Kanıt (`docs/kanit/2026-11-27/kd3-*`; koşu betiği `kd3-kos.sh` — `test` / `tek` / `denetle` / `g3` / `mut` / `tam`; her koşu `node tools/kanit.mjs kos`, `flock -s` ölçüm kilidi, süre sınırı kilidin içinde, ≤ 40 dk parçalar)
+- Ölçülen kâhin modeli 83599d1e (sonraki commit'ler model.py'ye dokunmadı: README, kanıt). `kd3-taban-test-utc`: bakımdan önce (t251-kd2) 272/272. `kd3-eski-model-kirmizi-utc` (0737545d —
+  yeni senaryolar / testler, eski model): 297 testten 33 kırmızı, hepsi beklenen nedenle ("Elle beklenenlerin yazılış sırası (bakım K-D 3)"); `kd3-eski-model-kirmizi-ek-utc`: sonradan
+  eklenen S-SUR-1 alt durum testi eski modelde beklenen nedenle kırmızı.
+- `kd3-test-utc / -ist`: 298/298 (çıkış 0). `kd3-denetle-*`: içerik "güncel", çıkış 0 (araç özet satırı tanımadığı için BELİRSİZ yazıyor — SONRAYA 3; aynı denetim `Dosyalar` testinde
+  298'in içinde YEŞİL). `kd3-g3-*`: BEKLENMEYEN 0, döküm iki saat diliminde bayt bayt aynı (`kd3-g3-dokum-utc/ist.json`; rastgele anlam denetimi iki dosyada GEÇTİ).
+- Yeni mutantlar (MUTASYON_ARALIK 365:383, tam kip): `kd3-mutasyon-yeni-utc / -ist` 18/18 ÖLDÜ (temel 292 test 0 kırmızı; UTC ~9 dk, yük ~6).
+- Tam mutasyon (EN SONDA bir kez; iki saat dilimi AYRI arka plan işleri, `MUTASYON_HIZLI=1`, her parça kendi 40 dk sınırıyla; ilk iki parça ölçülüp — 48 mutant ~4,5 dk, yük ~10 — kalan
+  parçalar 96'lık yapıldı): UTC `kd3-mutasyon1-utc` … `5-utc` (0:48, 48:96, 96:192, 192:288, 288:383) 48 + 48 + 96 + 96 + 95 = **383/383 ÖLDÜ**; İstanbul `kd3-mutasyon1-ist` … `5-ist` =
+  **383/383 ÖLDÜ**; her parçada temel 292 test 0 kırmızı, sağ kalan 0, sınıra takılan parça yok. Hızlı kipte ölü mutantın kırmızı test sayısı 1 görünür.
+- Tohum 8 kök nedeni: `kd3-tohum8-teshis-utc` (betik `kd3-tohum8-teshis-betik.py`: ayırma her turda 86,00 artıyor — bağ olayları ve öğeler dökümde) ve `kd3-tohum8-sinir-utc` (betik
+  `kd3-tohum8-sinir-betik.py`: döngü sınırı 1000 → tohum 8 ve 12 yakınsıyor, bütün değişmezler tutuyor; ikisinde de tarih sırasının `SUPHELI_YOK` reddi — SONRAYA 2).
+- Ortam: 4 çekirdek; koşular boyunca yük 2,4–10,8 (başka ajanların işleri; yük 4'ün üstündeyken bir kez beklendi), boş disk 11–12 GB, kullanılabilir bellek 13 GB.
