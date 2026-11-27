@@ -673,9 +673,32 @@ def main():
             to, tt = mo.tyk250(c), mt.tyk250(c)
             if to["neden"] or tt["neden"] or tt.get("kesim") is None:
                 continue
+            # > L bağların hedefleri ve tutarları (modelin durumundan, kuralından değil): faturaya bağlı tahsilat / evrak, iade (asıl fatura), kart tahsilatı (kartın bütün taksitleri)
+            Lk = A[i_k]["tarih"]
+            hedef_bag = defaultdict(int)
+            for t_ in mt.tahsilatlar.values():
+                if t_["cari"] == c and t_["aktif"] and t_["tarih"] > Lk:
+                    if t_.get("kart"):
+                        hedef_bag["kart:%s#" % t_["kart"]] += t_["tutar"]
+                    elif t_.get("fatura"):
+                        hedef_bag[t_["fatura"]] += t_["tutar"]
+            for e_ in mt.evraklar.values():
+                if e_["cari"] == c and e_.get("fatura") and e_["tarih"] > Lk and e_["durum"] not in ("silindi", "karsiliksiz"):
+                    hedef_bag[e_["fatura"]] += e_["tutar"]
+            for f_ in mt.faturalar.values():
+                if f_["cari"] == c and f_["tur"] == "iade" and f_["durum"] == "kesildi" and f_["tarih"] > Lk and f_.get("asil"):
+                    hedef_bag[f_["asil"]] += f_["tutar"]
             for kad, v in tt["kesim"].items():
+                o_ = to["kuyruk"].get(kad)
+                bag_ = hedef_bag.get(kad, 0) + sum(x for h_, x in hedef_bag.items() if h_.endswith("#") and kad.startswith(h_))
                 m28_say += 1
-                denetle("%s %s %s L itibarıyla kalan kilitten sonraki adımlardan bağımsız" % (ad, c, kad), to["kuyruk"].get(kad) == v, "kilit anı %s · tam senaryonun L günü %s" % (to["kuyruk"].get(kad), v))
+                if bag_ == 0:
+                    # > L bağın hedefi olmayan kilitli dönem kalemi: L günü sonundaki kalanı kilitten sonraki adımlarla AYNI (bağ, bağsız kapanışı kaydırmaz)
+                    denetle("%s %s %s L itibarıyla kalan kilitten sonraki adımlardan bağımsız" % (ad, c, kad), o_ == v, "kilit anı %s · tam senaryonun L günü %s" % (o_, v))
+                else:
+                    # > L bağın hedefi: tam senaryodaki L günü kalanı = kilit anı kalanı − bağın (zamandan bağımsız, öne alınmış) payı; pay ≤ bağların tutarı, kalan ≥ 0
+                    denetle("%s %s %s hedefin L itibarıyla açığı yalnız > L bağ kadar azalır" % (ad, c, kad), o_ is not None and 0 <= v <= o_ and o_ - v <= bag_,
+                            "kilit anı %s · tam senaryonun L günü %s · > L bağ %d" % (o_, v, bag_))
         for kk in [x for x in ("k1", "k2", "k3") if any(a.get("id") == x for a in A)]:
             i_k_ = next(i for i, a in enumerate(A) if a.get("id") == kk)
             m_, o_ = calistir(dict(sen, adimlar=A[:i_k_ + 1]))
