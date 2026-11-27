@@ -2,8 +2,8 @@
  "dil": "destekofis-cari/3",
  "ad": "d64-c5c-s260-yeni-kart-siniri",
  "bugun": "2026-12-05",
- "aciklama": "2.5.1 Ç5-C S-C5C-4 = A (KARARLAR.md §43 Y31-14): taslak 3.6 örneği (F 900, kart 600, karta bağlanmadan tahsilat 600, F2 600 → 600'lük kart AÇILIR; sonraki göstergeler S135 = C) + 900'ü aşan kart RET; SD: N29 taksit kartı ↔ cari kartı ↔ yeni kart sınırı ↔ hatırlatma aynı borç (kartın kendi hesabı değil) (bugün 05.12.2026).",
- "dayanak": "KARARLAR.md §43 Y31-14, SK-58; §19 Y7-3 (G2 (b)); §25 Y14-14 (S135 = C)",
+ "aciklama": "2.5.1 Ç5-C S-C5C-4 = A (KARARLAR.md §43 Y31-14): taslak 3.6 örneği (F 900, kart 600, karta bağlanmadan tahsilat 600, F2 600 → 600'lük kart AÇILIR; sonraki göstergeler SK-58 = A — ikinci kart karta girmemiş F2'yi taşır (KARARLAR.md §44 Y32-3)) + 900'ü aşan kart RET; SD: N29 taksit kartı ↔ cari kartı ↔ yeni kart sınırı ↔ hatırlatma aynı borç (kartın kendi hesabı değil) (bugün 05.12.2026).",
+ "dayanak": "KARARLAR.md §43 Y31-14, SK-58; §19 Y7-3 (G2 (b)); §25 Y14-14 (S135 = C); §44 Y32-2 / Y32-3 (SK-57 / SK-58 = A)",
  "adimlar": [
   {
    "id": "c-SA",
@@ -213,48 +213,41 @@
   "k1:hatirlatma:SD:vade": "2026-12-01",
   "k1:hatirlatma:SD:tutar": 30000,
   "k1:hatirlatma:SD:bakiye": 60000,
-  "k1:hatirlatma:SD:kalemSayisi": 1
+  "k1:hatirlatma:SD:kalemSayisi": 1,
+  "k1:kart:KSA:odenen": 30000,
+  "k1:kart:KSA:kalan": 30000,
+  "k1:kart:KSA:taksit1:odenen": 20000,
+  "k1:kart:KSA:taksit2:odenen": 10000,
+  "k1:kart:KSA:taksit3:odenen": 0,
+  "k1:kart:KSA2:odenen": 0,
+  "k1:kart:KSA2:kalan": 60000,
+  "k1:kart:KSA2:taksit1:odenen": 0,
+  "k1:kart:KSA2:taksit2:odenen": 0,
+  "k1:cari:SA:gecikmis": 40000,
+  "k1:hatirlatma:SA:gider": true,
+  "k1:hatirlatma:SA:neden": "",
+  "k1:hatirlatma:SA:etiket": "",
+  "k1:hatirlatma:SA:vade": "2026-12-01",
+  "k1:hatirlatma:SA:tutar": 40000,
+  "k1:hatirlatma:SA:bakiye": 90000,
+  "k1:hatirlatma:SA:kalemSayisi": 2,
+  "k1:hatirlatma:giden": 3,
+  "k1:hatirlatma:bilgi:vadesiz": 0,
+  "k1:hatirlatma:bilgi:yeni": 0,
+  "k1:hatirlatma:elenen:Cari Silinmiş": 0,
+  "k1:hatirlatma:elenen:WhatsApp Mesajı İstemiyor": 0,
+  "k1:hatirlatma:elenen:Pasif Cari": 0,
+  "k1:hatirlatma:elenen:Numara": 0,
+  "k1:hatirlatma:elenen:Tedarikçi": 0,
+  "k1:hatirlatma:elenen:Şüpheli Alacağı Var": 0,
+  "k1:hatirlatma:elenen:Ödeme Sözü Var": 0,
+  "k1:hatirlatma:elenen:Gecikmiş Borç Yok": 0,
+  "k1:hatirlatma:elenen:Zaten Kuyrukta": 0,
+  "k1:hatirlatma:elenen:Sonucu Belirsiz": 0,
+  "k1:hatirlatma:elenen:Daha Önce Gönderildi": 0
  },
  "elleYok": [
-  "k1:kart:KSB2:var",
-  "k1:kart:KSA:odenen",
-  "k1:kart:KSA:kalan",
-  "k1:kart:KSA:taksit1:odenen",
-  "k1:kart:KSA:taksit2:odenen",
-  "k1:kart:KSA:taksit3:odenen",
-  "k1:kart:KSA2:odenen",
-  "k1:kart:KSA2:kalan",
-  "k1:cari:SA:gecikmis",
-  "k1:hatirlatma:SA:gider",
-  "k1:hatirlatma:SA:neden",
-  "k1:hatirlatma:SA:etiket",
-  "k1:hatirlatma:SA:vade",
-  "k1:hatirlatma:SA:tutar",
-  "k1:hatirlatma:SA:bakiye",
-  "k1:hatirlatma:SA:kalemSayisi",
-  "k1:hatirlatma:giden",
-  "k1:hatirlatma:bilgi:vadesiz",
-  "k1:hatirlatma:bilgi:yeni",
-  "k1:hatirlatma:elenen:Cari Silinmiş",
-  "k1:hatirlatma:elenen:WhatsApp Mesajı İstemiyor",
-  "k1:hatirlatma:elenen:Pasif Cari",
-  "k1:hatirlatma:elenen:Numara",
-  "k1:hatirlatma:elenen:Tedarikçi",
-  "k1:hatirlatma:elenen:Şüpheli Alacağı Var",
-  "k1:hatirlatma:elenen:Ödeme Sözü Var",
-  "k1:hatirlatma:elenen:Gecikmiş Borç Yok",
-  "k1:hatirlatma:elenen:Zaten Kuyrukta",
-  "k1:hatirlatma:elenen:Sonucu Belirsiz",
-  "k1:hatirlatma:elenen:Daha Önce Gönderildi"
+  "k1:kart:KSB2:var"
  ],
- "elleBelirsiz": [
-  [
-   "SA",
-   "S135"
-  ],
-  [
-   "SA",
-   "hatırlatma tanımsız"
-  ]
- ]
+ "elleBelirsiz": []
 }
