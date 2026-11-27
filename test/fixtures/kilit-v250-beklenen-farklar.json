@@ -1,0 +1,13 @@
+{
+  "aciklama": "2.5.1 KİLİT PAKETİ — v2.5.0'ın GERÇEK kodu ↔ yeni kod, aynı veri (v2.5.0'ın API'siyle üretilmiş; test/kilit-v250-sinif.mjs). Burada yazılı olmayan her fark BAŞARISIZ; yazılı olan fark gerçekten çıkmalı ve yeni kod kararın sayısını (fikstürün EXPECTED'ı) vermeli (ders 53 (b)).",
+  "kilitli": {
+    "a": "S-T4-1 = A — iade (bağlı) + bağsız tahsilatla kilitli dönemde tam kapanmış fatura; v2.5.0 bağ 128,00'i faturaya yazıp havalenin payını kaydırıyordu (408,00 / 1.117,40 → 280,00 / 1.245,40)",
+    "cb": "S-T4-1 = A — kısmi (kilit anında açık 50), bağ 150 açıktan büyük; v2.5.0 bağın tamamını faturaya yazıyordu",
+    "c2": "S-T4-1 = A — kısmi, aynı faturaya iki bağ (30 + 30 > açık 50)",
+    "e": "S-T4-1 = A — ödenecek yönü (alış faturası iade + bağsız Ödeme); NET görünümde ters kapanış ölçülmüyordu",
+    "e2": "S-T4-1 = A — ödenecek yönü iadesiz; NET görünümde ters kapanış ölçülmüyordu (fatura durumu v2.5.0'da da doğruydu)",
+    "g": "S-T4-1 = A — a ile aynı, aynı gün iki bağ"
+  },
+  "kilitsiz": {},
+  "pos": {}
+}
