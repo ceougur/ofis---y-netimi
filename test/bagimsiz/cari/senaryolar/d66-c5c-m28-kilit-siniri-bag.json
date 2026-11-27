@@ -578,7 +578,6 @@
   "k1:kart:CK:taksit1:odenen": 30000,
   "k1:kart:CK:taksit2:odenen": 30000,
   "k1:kart:CK:taksit3:odenen": 0,
-  "k1:hareket:cx:kalan": 30000,
   "k1:cari:C:bakiye": 60000,
   "k1:cari:C:gecikmis": 30000,
   "k3:kart:CK:odenen": 60000,
@@ -586,7 +585,6 @@
   "k3:kart:CK:taksit1:odenen": 30000,
   "k3:kart:CK:taksit2:odenen": 30000,
   "k3:kart:CK:taksit3:odenen": 0,
-  "k3:hareket:cx:kalan": 30000,
   "k3:cari:C:bakiye": 60000,
   "k3:cari:C:gecikmis": 30000,
   "k1:fatura:GF1:acik": 0,
@@ -713,7 +711,6 @@
   "k2:kart:CK:taksit1:odenen": 30000,
   "k2:kart:CK:taksit2:odenen": 0,
   "k2:kart:CK:taksit3:odenen": 0,
-  "k2:hareket:cx:kalan": 0,
   "k2:cari:C:gecikmis": 30000,
   "k2:hareket:hb:kalan": 0,
   "k2:fatura:HF2:acik": 50000,
@@ -729,6 +726,8 @@
   "k2:fatura:AF4:acik": 30000
  },
  "elleYok": [
+  "k1:hareket:cx:kalan",
+  "k3:hareket:cx:kalan",
   "k1:hatirlatma:F:vade",
   "k1:hatirlatma:F:tutar",
   "k1:hatirlatma:F:bakiye",
@@ -748,6 +747,7 @@
   "k1:hatirlatma:A:vade",
   "k1:hatirlatma:A:tutar",
   "k1:hatirlatma:A:bakiye",
-  "k1:hatirlatma:A:kalemSayisi"
+  "k1:hatirlatma:A:kalemSayisi",
+  "k2:hareket:cx:kalan"
  ]
 }

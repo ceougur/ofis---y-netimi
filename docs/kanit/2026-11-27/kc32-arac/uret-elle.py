@@ -135,7 +135,9 @@ def d66():
         b(k + ":kart:CK:taksit1:odenen", tl(300))
         b(k + ":kart:CK:taksit2:odenen", tl(300))
         b(k + ":kart:CK:taksit3:odenen", 0)
-        b(k + ":hareket:cx:kalan", tl(300))
+        # ELLE HESAP DÜZELTMESİ (kâhin ilk koşudan SONRA, açıkça): kartlı + faturalı caride elle kaydın Kalan'ı kâhinin tanım alanı DIŞINDA (C6 S1 / K6.5 (a) — yazılmaz) →
+        # cx'in açık 300'ü hatırlatmanın {{3}} 2027-01-05'inden okunur; değer DEĞİŞMEDİ, yalnız anahtar elleYok'a
+        Y.append(k + ":hareket:cx:kalan")
         b(k + ":cari:C:bakiye", tl(600))
         b(k + ":cari:C:gecikmis", tl(300))
     # G: gt tarihi = L → kilitli dönemin İÇİNDE (madde 24): GF1 bağla, gp 1.000 GB'ye (10.12'de tek açık) → GB 0, GF2 500 açık; gecikmiş 500.
@@ -228,7 +230,7 @@ def d66():
     b("k2:kart:CK:taksit1:odenen", tl(300))
     b("k2:kart:CK:taksit2:odenen", 0)
     b("k2:kart:CK:taksit3:odenen", 0)
-    b("k2:hareket:cx:kalan", 0)
+    Y.append("k2:hareket:cx:kalan")  # ELLE HESAP DÜZELTMESİ (yukarıdaki gibi — tanım alanı)
     b("k2:cari:C:gecikmis", tl(300))
     # H: ht HF1'e; hp HB'ye → HB 0; HF2 500 açık; gecikmiş 500.
     b("k2:hareket:hb:kalan", 0)
@@ -278,7 +280,8 @@ def guncelle_d64(sen):
     sen["elleYok"] = [x for x in Y if x not in yeni]
     sen["elleBelirsiz"] = []
     sen["aciklama"] = sen["aciklama"].replace("sonraki göstergeler S135 = C", "sonraki göstergeler SK-58 = A — ikinci kart karta girmemiş F2'yi taşır (KARARLAR.md §44 Y32-3)")
-    sen["dayanak"] = sen["dayanak"] + "; §44 Y32-2 / Y32-3 (SK-57 / SK-58 = A)"
+    if "§44" not in sen["dayanak"]:
+        sen["dayanak"] = sen["dayanak"] + "; §44 Y32-2 / Y32-3 (SK-57 / SK-58 = A)"
     return sen
 
 
@@ -299,11 +302,12 @@ def guncelle_d65(sen):
                "Sonucu Belirsiz", "Daha Önce Gönderildi"):
         yeni["k1:hatirlatma:elenen:" + ne] = 0
     B.update(yeni)
-    sen["elleYok"] = [x for x in sen["elleYok"] if x not in yeni] + ["k1:kart:KSC2:var"]
+    sen["elleYok"] = [x for x in sen["elleYok"] if x not in yeni and x != "k1:kart:KSC2:var"] + ["k1:kart:KSC2:var"]  # yeniden koşuda da aynı (eşgüçlü)
     sen["elleBelirsiz"] = []
     sen["aciklama"] = ("2.5.1 Ç5-C (KARARLAR.md §43, §44): bakım 31'de kâhinin SUSTUĞU iki durum, bakım 32'de kullanıcı kararıyla tek davranış — SK-56 = A (söz verilen kalem kapandı, söz günü gelmedi, "
                        "başka gecikmiş borç var → söz biter, 200 için hatırlatma gider; elle eklenen kişide etiket yok), SK-57 = A (taslak 3.6 örneğinde 600'ü aşan yeni kart RET).")
-    sen["dayanak"] = sen["dayanak"] + "; §44 Y32-1 / Y32-2 (SK-56 / SK-57 = A)" if sen.get("dayanak") else "KARARLAR.md §44 Y32-1 / Y32-2"
+    if "§44" not in (sen.get("dayanak") or ""):
+        sen["dayanak"] = sen["dayanak"] + "; §44 Y32-1 / Y32-2 (SK-56 / SK-57 = A)" if sen.get("dayanak") else "KARARLAR.md §44 Y32-1 / Y32-2"
     return sen
 
 
