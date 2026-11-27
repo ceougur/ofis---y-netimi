@@ -205,35 +205,44 @@ def d63():
 
 
 # ───────────────────────── d64 (bugün 05.12.2026) — S-C5C-4 (taslak 3.6 örneği) + N29
+# ELLE HESAP DÜZELTMESİ (açıkça; ilk kâhin koşusundan SONRA): ilk yazımda SA'nın K2'den sonraki göstergeleri / gecikmişi / hatırlatması M1e'nin S2 sırasıyla (K2 = F2) yazılmıştı. Kâhinin
+# KENDİ önceki kullanıcı kararları bu durumu çözmüyor: kart açılırken açık borç (F2 600 + K'nin açık taksitleri 300 = 900) kart tutarından (600) FAZLA → S110 A ("kart KENDİ borcunu taşır")
+# alanı; "öbür kartların açık taksitleri sayılmasa açık borç kart tutarına eşit" dalı S135 = C (BİLİNEN SINIR — §25 Y14-14). Doğru elle beklenen: kartın KABULÜ değer (S-C5C-4 A), sonraki
+# kuyruk göstergeleri SUS (elleYok + elleBelirsiz "S135"). Programın davranışı bu düzeltmede kullanılmadı (program koşulmadı). → §43 SK-58.
+# N29'un değerli sınaması SD'de: K'nin taksitleri cari tahsilatıyla TAMAMEN kapandı (tek sıra kalanı 0, kendi hesabı 600), F2 600 → K2 600 (açık borç = kart tutarı).
 def d64():
     bugun = "2026-12-05"
     C = [{"id": "c-SA", "islem": "cari_ac", "ad": "SA", "isim": "Sabri Örnek", "tarih": "2026-08-01"},
-         {"id": "c-SB", "islem": "cari_ac", "ad": "SB", "isim": "Seda Aşan", "tarih": "2026-08-01"}]
+         {"id": "c-SB", "islem": "cari_ac", "ad": "SB", "isim": "Seda Aşan", "tarih": "2026-08-01"},
+         {"id": "c-SD", "islem": "cari_ac", "ad": "SD", "isim": "Sedat Tam Ödedi", "tarih": "2026-08-01"}]
     O = []
-    for c, f, k, t, f2, k2, tut2 in (("SA", "SAF", "KSA", "sa", "SAF2", "KSA2", "600"), ("SB", "SBF", "KSB", "sb", "SBF2", "KSB2", "900.01")):
+    for c, f, k, t, tah, f2, k2, tut2 in (("SA", "SAF", "KSA", "sa", "600", "SAF2", "KSA2", "600"), ("SB", "SBF", "KSB", "sb", "600", "SBF2", "KSB2", "900,01"),
+                                         ("SD", "SDF", "KSD", "sd", "900", "SDF2", "KSD2", "600")):
         O += [{"id": t + "f", "islem": "fatura", "ad": f, "cari": c, "tutar": "900", "tarih": "2026-09-01"},
               {"id": t + "k", "islem": "kart_ac", "ad": k, "cari": c, "tutar": "600", "taksit": 3, "ilkVade": "2026-11-01", "tarih": "2026-09-02", "mevcut": True},
-              {"id": t + "t", "islem": "tahsilat", "cari": c, "tutar": "600", "tarih": "2026-09-05"},
+              {"id": t + "t", "islem": "tahsilat", "cari": c, "tutar": tah, "tarih": "2026-09-05"},
               {"id": t + "f2", "islem": "fatura", "ad": f2, "cari": c, "tutar": "600", "tarih": "2026-09-10"},
               {"id": t + "k2", "islem": "kart_ac", "ad": k2, "cari": c, "tutar": tut2, "taksit": 2, "ilkVade": "2026-12-01", "tarih": "2026-09-10", "mevcut": True}]
-    S = [{"id": "k1", "islem": "kontrol", "gecikmis": True, "hatirlatma": {"secim": ["SA", "SB"], "elle": [], "dis": {}}}]
+    S = [{"id": "k1", "islem": "kontrol", "gecikmis": True, "hatirlatma": {"secim": ["SA", "SB", "SD"], "elle": [], "dis": {}}}]
     adimlar = sirala(C, O, S)
     E = {}
-    # SA (taslak örneği): K 600 F'nin 600'ünü tüketir (F 300 açık) · 05.09 tahsilat 600: F 300 + K#1 200 + K#2 100 → K kalanı 300, bakiye 300 · F2 600 → bakiye 900 ·
-    # K2 600: bakiye 900 − K'nin tek sıra kalanı 300 = 600 ≥ 600 (bakiye okuması) ve F2 600'ü tüketir (kalem okuması) → KABUL (S-C5C-4 A)
-    E["adim:sak:durum"] = "ok"; E["adim:sak2:durum"] = "ok"; E["adim:sbk:durum"] = "ok"
+    # SA (taslak örneği): K 600 F'nin 600'ünü tüketir (F 300 açık) · 05.09 tahsilat 600: F 300 + K#1 200 + K#2 100 → K'nin tek sıra kalanı 300, bakiye 300 · F2 600 → bakiye 900 ·
+    # K2 600: bakiye 900 − K'nin tek sıra kalanı 300 = 600 ≥ 600 (bakiye okuması) ve açık kalemler 900 ≥ 600 (kalem okuması) → KABUL (S-C5C-4 A)
+    E["adim:sak:durum"] = "ok"; E["adim:sak2:durum"] = "ok"; E["adim:sbk:durum"] = "ok"; E["adim:sdk:durum"] = "ok"; E["adim:sdk2:durum"] = "ok"
     # SB: K2 900,01 > açık borç 900 (iki okumada) → RET
     E["adim:sbk2:durum"] = "ret"
-    E["k1:cari:SA:bakiye"] = kr(900); E["k1:cari:SB:bakiye"] = kr(900)
-    # N29: taksit kartı ↔ cari kartı aynı borç — K: Ödenen 300 (200 + 100), Kalan 300; K2 Kalan 600; Gecikmiş (05.12): K#2 100 (01.12) + K2#1 300 (01.12) = 400
-    E["k1:kart:KSA:toplam"] = kr(600); E["k1:kart:KSA:odenen"] = kr(300); E["k1:kart:KSA:kalan"] = kr(300)
-    E["k1:kart:KSA:taksit1:odenen"] = kr(200); E["k1:kart:KSA:taksit2:odenen"] = kr(100); E["k1:kart:KSA:taksit3:odenen"] = 0
-    E["k1:kart:KSA2:toplam"] = kr(600); E["k1:kart:KSA2:odenen"] = 0; E["k1:kart:KSA2:kalan"] = kr(600)
+    E["k1:cari:SA:bakiye"] = kr(900); E["k1:cari:SB:bakiye"] = kr(900); E["k1:cari:SD:bakiye"] = kr(600)
+    E["k1:kart:KSA:toplam"] = kr(600); E["k1:kart:KSA2:toplam"] = kr(600)
+    # SB (K2 yok): K Ödenen 300 / Kalan 300; gecikmiş F2 600 (vadesiz 10.09) + K#2 100 (01.12) = 700 → hatırlatma 700, vade 10.09
     E["k1:kart:KSB:odenen"] = kr(300); E["k1:kart:KSB:kalan"] = kr(300)
-    E["k1:cari:SA:gecikmis"] = kr(400)
-    # SB: F2 600 açık (vadesiz 10.09) + K#2 100 (01.12) = 700
     E["k1:cari:SB:gecikmis"] = kr(700)
-    for c, v, t, b, n in (("SA", "2026-12-01", 400, 900, 2), ("SB", "2026-09-10", 700, 900, 2)):
+    # SD (N29): 05.09 tahsilat 900: F 300 + K#1..#3 600 → K Ödenen 600 / Kalan 0 (kendi hesabı 600 — 2.5.0 bu kartı 400 gecikmiş gösterirdi); bakiye 0 · F2 600 · K2 600 (açık borç 600 = kart tutarı;
+    # bakiye 600 − K'nin tek sıra kalanı 0 = 600 ≥ 600) KABUL, F2'yi tüketir · 05.12: K2#1 300 (01.12) gecikmiş → hatırlatma 300, vade 01.12, bakiye 600
+    E["k1:kart:KSD:odenen"] = kr(600); E["k1:kart:KSD:kalan"] = 0
+    E["k1:kart:KSD:taksit1:odenen"] = kr(200); E["k1:kart:KSD:taksit2:odenen"] = kr(200); E["k1:kart:KSD:taksit3:odenen"] = kr(200)
+    E["k1:kart:KSD2:toplam"] = kr(600); E["k1:kart:KSD2:odenen"] = 0; E["k1:kart:KSD2:kalan"] = kr(600)
+    E["k1:cari:SD:gecikmis"] = kr(300)
+    for c, v, t, b, n in (("SB", "2026-09-10", 700, 900, 2), ("SD", "2026-12-01", 300, 600, 1)):
         E["k1:hatirlatma:%s:gider" % c] = True
         E["k1:hatirlatma:%s:neden" % c] = ""
         E["k1:hatirlatma:%s:etiket" % c] = ""
@@ -241,16 +250,16 @@ def d64():
         E["k1:hatirlatma:%s:tutar" % c] = kr(t)
         E["k1:hatirlatma:%s:bakiye" % c] = kr(b)
         E["k1:hatirlatma:%s:kalemSayisi" % c] = n
-    E["k1:hatirlatma:giden"] = 2
-    for n in NEDENLER:
-        E["k1:hatirlatma:elenen:%s" % n] = 0
-    # bilgi: SA kalemleri kart taksitleri (vadeli), SB F2 vadesiz + K#2 vadeli → vadesiz 0; 2.5.0 basit: SA K 400 + K2 300, SB K 400 → yeni 0
-    E["k1:hatirlatma:bilgi:vadesiz"] = 0
-    E["k1:hatirlatma:bilgi:yeni"] = 0
+    # SA'nın K2'den sonraki kuyruk göstergeleri S135 = C (BİLİNEN SINIR) → SUS; o yüzden kontrolün sayıları da yazılmaz
+    yok = ["k1:kart:KSB2:var"]
+    yok += ["k1:kart:KSA:%s" % x for x in ("odenen", "kalan", "taksit1:odenen", "taksit2:odenen", "taksit3:odenen")] + ["k1:kart:KSA2:odenen", "k1:kart:KSA2:kalan", "k1:cari:SA:gecikmis"]
+    yok += ["k1:hatirlatma:SA:%s" % x for x in ("gider", "neden", "etiket", "vade", "tutar", "bakiye", "kalemSayisi")]
+    yok += ["k1:hatirlatma:giden", "k1:hatirlatma:bilgi:vadesiz", "k1:hatirlatma:bilgi:yeni"] + ["k1:hatirlatma:elenen:%s" % n for n in NEDENLER]
     return {"dil": DIL, "ad": "d64-c5c-s260-yeni-kart-siniri", "bugun": bugun,
-            "aciklama": "2.5.1 Ç5-C S-C5C-4 = A (KARARLAR.md §43 Y31-14): taslak 3.6 örneği (F 900, kart 600, karta bağlanmadan tahsilat 600, F2 600 → 600'lük kart AÇILIR) + 900'ü aşan kart RET; "
-                        "N29 taksit kartı ↔ cari kartı ↔ hatırlatma aynı borç (bugün 05.12.2026).",
-            "dayanak": "KARARLAR.md §43 Y31-14, §19 Y7-3 (G2 (b))", "adimlar": adimlar, "elleBeklenen": E, "elleYok": ["k1:kart:KSB2:var"]}
+            "aciklama": "2.5.1 Ç5-C S-C5C-4 = A (KARARLAR.md §43 Y31-14): taslak 3.6 örneği (F 900, kart 600, karta bağlanmadan tahsilat 600, F2 600 → 600'lük kart AÇILIR; sonraki göstergeler S135 = C) + "
+                        "900'ü aşan kart RET; SD: N29 taksit kartı ↔ cari kartı ↔ yeni kart sınırı ↔ hatırlatma aynı borç (kartın kendi hesabı değil) (bugün 05.12.2026).",
+            "dayanak": "KARARLAR.md §43 Y31-14, SK-58; §19 Y7-3 (G2 (b)); §25 Y14-14 (S135 = C)", "adimlar": adimlar, "elleBeklenen": E, "elleYok": yok,
+            "elleBelirsiz": [["SA", "S135"], ["SA", "hatırlatma tanımsız"]]}
 
 
 # ───────────────────────── d65 (bugün 08.10.2026) — kâhinin SUSTUĞU durumlar (SK-56, SK-57)
@@ -269,7 +278,7 @@ def d65():
          {"id": "sck", "islem": "kart_ac", "ad": "KSC", "cari": "SC", "tutar": "600", "taksit": 3, "ilkVade": "2026-11-01", "tarih": "2026-09-02", "mevcut": True},
          {"id": "sct", "islem": "tahsilat", "cari": "SC", "tutar": "600", "tarih": "2026-09-05"},
          {"id": "scf2", "islem": "fatura", "ad": "SCF2", "cari": "SC", "tutar": "600", "tarih": "2026-09-10"},
-         {"id": "sck2", "islem": "kart_ac", "ad": "KSC2", "cari": "SC", "tutar": "600.01", "taksit": 2, "ilkVade": "2026-12-01", "tarih": "2026-09-10", "mevcut": True}]
+         {"id": "sck2", "islem": "kart_ac", "ad": "KSC2", "cari": "SC", "tutar": "600,01", "taksit": 2, "ilkVade": "2026-12-01", "tarih": "2026-09-10", "mevcut": True}]
     S = [{"id": "k1", "islem": "kontrol", "gecikmis": True, "hatirlatma": {"secim": ["AB", "SC", "AD"], "elle": ["AD"], "dis": {}}}]
     adimlar = sirala(C, O, S)
     E = {}
