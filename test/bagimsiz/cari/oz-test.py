@@ -392,7 +392,7 @@ def main():
         eski_sk = [b for b in _m.son_belirsiz if "SK-9 … SK-12" in b or "(SK-13;" in b]
         denetle("%s SK-9 … SK-13 susması yok (S102–S105 A, S99 A)" % ad, not eski_sk, json.dumps(eski_sk[:2], ensure_ascii=False))
     # 2. mutantlar 200–223 (… bakım 20: 313–316)
-    SUSMA_MUTANTLARI = {316, 324, 353, 357, 361, 364, 366, 375}  # bakım 30 (§42 — SK-55): 375 da SUS kuralı · bakım 29 (§41 — SK-54 / S265): 364 / 366 da SUS kuralı · bakım 20 (§31 C10x) / bakım 21b (§33 C10z) / bakım 26 (§38 — SK-47; 347 KALDIRILDI — S243 = A ile kural oldu) / bakım 27 (§39 — SK-51; 351 / 354 S249 / S251 ile DEĞERLE) / bakım 28 (§40 — S254): SUS kuralını değere çeviren mutant — `elleYok` / `elleBelirsiz` ile yakalanır
+    SUSMA_MUTANTLARI = {316, 324, 353, 357, 361, 364, 366, 375, 395}  # bakım 31 (§43 — SK-56): 395 da SUS kuralı · bakım 30 (§42 — SK-55): 375 da SUS kuralı · bakım 29 (§41 — SK-54 / S265): 364 / 366 da SUS kuralı · bakım 20 (§31 C10x) / bakım 21b (§33 C10z) / bakım 26 (§38 — SK-47; 347 KALDIRILDI — S243 = A ile kural oldu) / bakım 27 (§39 — SK-51; 351 / 354 S249 / S251 ile DEĞERLE) / bakım 28 (§40 — S254): SUS kuralını değere çeviren mutant — `elleYok` / `elleBelirsiz` ile yakalanır
     for n, ad in M.MUTASYONLAR.items():
         if n < 200:
             continue
@@ -580,6 +580,61 @@ def main():
                 m2_say += 1
                 denetle("rastgele-m2-%d adım %s Değersiz bakiyeyi eksiye düşürmez" % (t, adim[i]["id"]), m.bakiye(c) >= 0, "bakiye %d" % m.bakiye(c))
     print("  M2 (bakım 30): rastgele m2 tohum 1–3 × 120 — %d değişmez denetimi" % m2_say)
+    # 11. bakım 31 (§43 Y31-1 … Y31-12; girdi §3 değişmezleri): hatırlatma kontrolü olan her senaryoda (elle d63–d65 + rastgele c5c tohum 1–5 × 120) — elenmeyen her alıcıda {{4}} = Gecikmiş Borç > 0,
+    #     {{4}} ≤ net borç, {{3}} < bugün, tedarikçi hiçbir yoldan alıcı değil, şüpheli kaydı açık / söz süren cari yalnız elle eklenince alıcı (SAF denetim: kayıt kalanları ve açık sözlü kalemler model.py'nin
+    #     hatırlatma işlevinden ayrı okunur), silinmiş cari "Cari Silinmiş", önizleme sayıları kişi sayısıyla tutarlı.
+    c5c_say = 0
+    c5c_sen = [(os.path.basename(p), yukle(p)) for p in v3 if any(a.get("hatirlatma") is not None for a in yukle(p)["adimlar"])]
+    for t in (1, 2, 3, 4, 5):
+        r = subprocess.run([sys.executable, "-I", os.path.join(BURASI, "uretici.py"), "--tur", "c5c", "--tohum", str(t), "--islem", "120"], capture_output=True, check=True)
+        c5c_sen.append(("rastgele-c5c-%d" % t, json.loads(r.stdout)))
+    for ad, sen in c5c_sen:
+        adimlar = sen["adimlar"]
+        for i, a in enumerate(adimlar):
+            if a["islem"] != "kontrol" or a.get("hatirlatma") is None:
+                continue
+            m, out = calistir(dict(sen, adimlar=adimlar[:i + 1]))
+            k, h = a["id"], a["hatirlatma"]
+            kisiler = list(dict.fromkeys(list(h.get("secim") or []) + list(h.get("elle") or [])))
+            elle = set(h.get("elle") or ())
+            g_say, yazilan = 0, 0
+            for c in kisiler:
+                gk = "%s:hatirlatma:%s:gider" % (k, c)
+                if gk not in out:
+                    continue
+                yazilan += 1
+                gider = out[gk]["b"]
+                cc = m.cariler[c]
+                c5c_say += 1
+                denetle("%s %s %s tedarikçi alıcı değil" % (ad, k, c), not (gider and cc.get("tur") == "tedarikci"), "")
+                if cc.get("silindi"):
+                    c5c_say += 1
+                    denetle("%s %s %s silinmiş → Cari Silinmiş" % (ad, k, c), out.get("%s:hatirlatma:%s:neden" % (k, c), {}).get("b") == "Cari Silinmiş", "")
+                if not gider:
+                    continue
+                g_say += 1
+                tut = out.get("%s:hatirlatma:%s:tutar" % (k, c), {}).get("b")
+                gec = out.get("%s:cari:%s:gecikmis" % (k, c), {}).get("b")
+                vade = out.get("%s:hatirlatma:%s:vade" % (k, c), {}).get("b")
+                c5c_say += 4
+                denetle("%s %s %s {{4}} = Gecikmiş Borç > 0" % (ad, k, c), tut is not None and tut == gec and tut > 0, "tutar %s · gecikmiş %s" % (tut, gec))
+                denetle("%s %s %s {{4}} ≤ net borç" % (ad, k, c), tut is not None and tut <= max(0, m.bakiye(c)), "tutar %s · bakiye %s" % (tut, m.bakiye(c)))
+                denetle("%s %s %s {{3}} < bugün" % (ad, k, c), isinstance(vade, str) and vade < m.bugun, str(vade))
+                # SAF: şüpheli kaydı açık (kayıt kalanı > 0) ya da açık borç yönlü kalemde süren söz (Beklenen ≥ bugün) → yalnız elle eklenince alıcı
+                supheli = any(v > 0 for v in m.supheli_durum(c).values())
+                kal = m.kalanlar(c)
+                soz = any(hh["cari"] == c and hh["aktif"] and hh["tur"] in ("borc", "acilis") and hh.get("yon", "borc") == "borc" and (hh.get("beklenen") or "") >= m.bugun
+                          and kal.get(hn, hh["tutar"]) > 0 for hn, hh in m.hareketler.items())
+                denetle("%s %s %s şüpheli / söz süren yalnız elle" % (ad, k, c), c in elle or not (supheli or soz), "şüpheli %s · söz %s" % (supheli, soz))
+            gk = "%s:hatirlatma:giden" % k
+            if gk in out:
+                c5c_say += 2
+                toplam_el = sum(v["b"] for x, v in out.items() if x.startswith("%s:hatirlatma:elenen:" % k))
+                denetle("%s %s sayılar: giden + elenen = kişi" % (ad, k), out[gk]["b"] + toplam_el == len(kisiler) and yazilan == len(kisiler) and out[gk]["b"] == g_say,
+                        "giden %s · elenen %s · kişi %d · yazılan %d" % (out[gk]["b"], toplam_el, len(kisiler), yazilan))
+                denetle("%s %s bilgi satırları ≤ giden" % (ad, k), out["%s:hatirlatma:bilgi:vadesiz" % k]["b"] <= out[gk]["b"] and out["%s:hatirlatma:bilgi:yeni" % k]["b"] <= out[gk]["b"], "")
+    print("  C5C (bakım 31): %d senaryo (elle + rastgele c5c tohum 1–5 × 120) — %d değişmez denetimi" % (len(c5c_sen), c5c_say))
+    denetle("bakım 31 değişmez denetimi boş değil", c5c_say > 100, str(c5c_say))
     toplam = gecen + kalan
     if satirlar:
         print("BAŞARISIZ:")
