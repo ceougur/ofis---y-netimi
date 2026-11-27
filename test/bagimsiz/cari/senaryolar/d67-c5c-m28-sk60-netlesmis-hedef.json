@@ -80,11 +80,11 @@
   "k1:cari:N:bakiye": -40000,
   "k1:cari:P:bakiye": -40000,
   "k1:fatura:PF:acik": 0,
-  "k1:cari:P:gecikmis": 0
+  "k1:cari:P:gecikmis": 0,
+  "k1:fatura:NF:acik": 0
  },
  "elleYok": [
   "k1:cari:N:gecikmis",
-  "k1:fatura:NF:acik",
   "k1:hareket:na:kalan"
  ],
  "elleBelirsiz": [

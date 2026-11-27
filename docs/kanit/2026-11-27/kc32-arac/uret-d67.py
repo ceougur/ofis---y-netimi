@@ -33,8 +33,10 @@ def main(argv):
                     "eşi karşı yönlü kalemsiz (P: değer).",
         "dayanak": "KARARLAR.md §44 Y32-4, SK-60",
         "adimlar": A,
-        "elleBeklenen": {"k1:cari:N:bakiye": -40000, "k1:cari:P:bakiye": -40000, "k1:fatura:PF:acik": 0, "k1:cari:P:gecikmis": 0},
-        "elleYok": ["k1:cari:N:gecikmis", "k1:fatura:NF:acik", "k1:hareket:na:kalan"],
+        # ELLE HESAP DÜZELTMESİ (kâhin ilk koşusundan SONRA, açıkça): C16.2 'tanımsız' düzeninde belge durumu YAZILIR (§25 Y14-13) ve NF'nin belge açığı iki okumada da 0
+        # (netleşmesiz: bağ 1.000; netleşmeli: bağ 600 + fazlası 400 bağsız 10.01'de NF'ye) → elleYok'tan elleBeklenen'e
+        "elleBeklenen": {"k1:cari:N:bakiye": -40000, "k1:cari:P:bakiye": -40000, "k1:fatura:PF:acik": 0, "k1:cari:P:gecikmis": 0, "k1:fatura:NF:acik": 0},
+        "elleYok": ["k1:cari:N:gecikmis", "k1:hareket:na:kalan"],
         "elleBelirsiz": [["N", "SK-60"]],
     }
     with open(os.path.join(argv[1], sen["ad"] + ".json"), "w", encoding="utf-8") as f:
