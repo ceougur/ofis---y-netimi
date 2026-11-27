@@ -759,7 +759,7 @@ MUTANTLAR = [
      [("        if d.taban is not None and (yeni is None or yeni < d.taban):\n            yeni = d.taban\n", "")]),
     ("KD2-17 S-T2-1: m2 değişmezi mahsup gününü denetlemez", [("            for tt in sorted(set(sorted(tarihler)[:10]) | mg):", "            for tt in sorted(tarihler)[:10]:")]),
     ("KD2-18 S-T2-1: bakiyesi 0 caride ayrılmış açık kalem susması yok", [('    if not ch_bal and hr["kalemler"]:', "    if False:")]),
-    ("KD2-19 S184: hesapsız POS Hesabı Atanmamış kovası (modül) yazılmaz", [('            self.m(k, k.tarih, ("pos_atanmamis",), t)\n', "")]),
+    ("KD2-19 S184: hesapsız POS Hesabı Atanmamış kovası (modül) yazılmaz", [('            self.m(k, k.tarih, ("pos_atanmamis",), t)\n', "            pass\n")]),
     ("KD2-20 §3 madde 6: Devri Geri Al devri kayıttan düşmez (yeniden devir 'yıl devredildi' reddi)", [("        kayit = self.devirler.pop()", "        kayit = self.devirler[-1]")]),
 
 ]
@@ -789,7 +789,7 @@ def kos(src):
     tm = yukle(src)
     yukleyici = unittest.defaultTestLoader
     suite = unittest.TestSuite()
-    for sinif in (tm.Yardimci, tm.OlayMaddeleri, tm.Bakim12, tm.Bakim13, tm.Bakim14, tm.BakimKD, tm.ElleSenaryolar, tm.Rastgele, tm.DegismezDenetcileri):  # SenaryoHijyeni, Dosyalar hariç (Bakim12 / Bakim13 / Bakim14 / BakimKD: bakım 12 / 13 / 14 / K-D)
+    for sinif in (tm.Yardimci, tm.OlayMaddeleri, tm.Bakim12, tm.Bakim13, tm.Bakim14, tm.BakimKD, tm.BakimKD2, tm.ElleSenaryolar, tm.Rastgele, tm.DegismezDenetcileri):  # SenaryoHijyeni, Dosyalar hariç (Bakim12 / Bakim13 / Bakim14 / BakimKD / BakimKD2: bakım 12 / 13 / 14 / K-D / K-D 2)
         suite.addTests(yukleyici.loadTestsFromTestCase(sinif))
     with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
         r = unittest.TextTestRunner(stream=io.StringIO(), verbosity=0).run(suite)
