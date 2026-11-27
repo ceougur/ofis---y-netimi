@@ -663,6 +663,15 @@ async function uygula(o, no) {
         cash = [{ amount: tl(tutar), method: v.para_iadesi === "havale" ? "bank" : "cash", lineKey: "r1", ...(v.para_iadesi === "havale" ? { bankAccountId: await bankaId(v.banka || "B1") } : {}) }];
       }
       const r = await api("POST", "/api/workspace/invoices", { kind, originalId: asil, issueDate: v.tarih, lines, payment: { cash }, ...(kind === "purchase_return" ? { number: `${o.id}-${v.tarih}` } : {}), force: true });
+      if (r.ok && !v.kalemler?.length) {
+        // SÜRÜCÜ BAKIMI 6: kalemsiz iadenin programda seçilen asıl satır miktarı stoğa döner (satış iadesi +, alış iadesi −); kâhinin kalemsiz iadesi miktar taşımaz. Devir
+        // karşılaştırması (DSS / stok miktarı) bu farkı ayrıştırmak için yalnız devir kaydına yazılır (devirsiz senaryoların program.json'u değişmez — gerileme).
+        const urunOf = Object.fromEntries(Object.entries(ids.urun).map(([k, x]) => [x, k]));
+        for (const l of lines) {
+          const sat = satirlar.find(x => x.id === l.originLineId);
+          if (sat?.itemId) kalemsizIade.push({ olay: o.id, tarih: v.tarih, urun: urunOf[sat.itemId] || sat.itemId, miktar: (kind === "sale_return" ? 1 : -1) * Number(l.qty) });
+        }
+      }
       if (r.ok) {
         ids.olay[o.id] = r.data?.id;
         if (r.data?.number) faturaNo[r.data.number] = o.id;
@@ -683,6 +692,15 @@ async function uygula(o, no) {
       const fid = ids.olay[v.kaynak];
       if (!kaynak || !fid) return apiYok("düzenlenecek kayıt programda yok");
       if (["kasa_giris", "kasa_cikis", "tahsilat", "odeme"].includes(kaynak.tur)) return duzenleHareket(kaynak, v.degisiklik || {}, fid);
+      if (kaynak.tur === "borc_yaz" || kaynak.tur === "alacak_yaz") {
+        // SÜRÜCÜ BAKIMI 6 (s129, kâhin bakımı K-D): Borç / Alacak Yaz satırı cari kartında Düzenle (PUT accounts/:id/entries/:satır; tutar / tarih / açıklama / vade) — önceki
+        // sürücü "eşlenmedi" (api_yok) diyordu; senaryolarda yalnız s129'da var (devirden önce K öncesi kaydın düzenlemesi).
+        const once = guncel[kaynak.id] || kaynak;
+        const yeni = { ...once, ...(v.degisiklik || {}) };
+        const r = await api("PUT", `/api/workspace/accounts/${ids.cari[once.cari]}/entries/${fid}`, { kind: kaynak.tur === "borc_yaz" ? "debt" : "credit", amount: tl(yeni.tutar), date: yeni.tarih, note: yeni.aciklama || (kaynak.tur === "borc_yaz" ? "Borç" : "Alacak"), ...(yeni.vade ? { dueDate: yeni.vade } : {}), ...benzer });
+        if (r.ok) guncel[kaynak.id] = yeni;
+        return sonuc(o, r, { yol: `${kaynak.tur} Düzenle (${Object.keys(v.degisiklik || {}).join(", ")})` });
+      }
       const yeni = { ...kaynak, ...v.degisiklik };
       const kind = { satis_faturasi: "sale", alis_faturasi: "purchase", esmm: "smm", gelen_smm: "purchase" }[kaynak.tur];
       if (!kind) return apiYok(`düzenle: ${kaynak.tur} eşlenmedi`);
@@ -1244,6 +1262,7 @@ async function uygula(o, no) {
 // alınmaz) — main döngüde `ilerle`. Program ön izlemeyi KABUL edince (DURDURUR yok) senaryo o noktada KAPANIR: devirden sonraki olaylar (yeni yıl / arşiv dosyası, Devri
 // Yenile / Geri Al, ikinci devir …) uygulanmaz, "bekleyen" diye yazılır (program devri uygulamıyor — D4).
 const SECENEK = { borc_alacak: "borc-alacak", sadece_bakiye: "sadece-bakiye" };
+const kalemsizIade = []; // kalemsiz iadenin programda stoğa dönen miktarı (yalnız devir kaydına yazılır)
 const ONIZLEME_SIRKET = "sirket-001";
 async function onizleme(K, secenek) {
   const r = await api("POST", "/api/admin/devir/preview", { company: ONIZLEME_SIRKET, cutoff: K, option: SECENEK[secenek] || secenek }, "devir:onizleme");
@@ -1275,6 +1294,7 @@ async function devirOnizle(o) {
     banka: { ...ids.banka }, kart: { ...ids.kart }, kredi: { ...ids.kredi }, pos: { ...ids.pos },
     alt: { ...altHesap }, faturaNo: { ...faturaNo },
   };
+  kayit.kalemsiz_iade = kalemsizIade.slice();
   (program.devirler ||= {})[v.ad || `devir-${program.olayNo}`] = kayit;
   const s0 = kayit.sonuclar[ana];
   if (!s0.ok) return { durum: "red", status: s0.status, kod: s0.kod, ileti: s0.ileti, devir: v.ad };

@@ -37,6 +37,16 @@ def sayi(x):
         return t
 
 
+def yilsiz(m):
+    """Kâhinin yılsız geçmiş yıl alt hesabı (`570.0000` / `580.0000` — M-11 açılış eşleştirmesinin yılı belirtilmemiş satırı; kâhin README K-D SONRAYA 3) ↔ programın alt
+    hesapsız 570 / 580'i (s31): sürücü eşlemesi, ana hesaba çevrilir."""
+    out = {}
+    for k, v in m.items():
+        k2 = k[:-5] if k.endswith(".0000") else k
+        out[k2] = out.get(k2, 0) + v
+    return out
+
+
 def boz(P, ad):
     """Öz denetim: programın PLAN girdisini bellekte boz (dosyaya yazılmaz). Dönüş: bozmanın yapıldığı yer (yapılamadıysa None)."""
     for dad, d in (P.get("devirler") or {}).items():
@@ -164,7 +174,7 @@ def calistir(ctx):
             def hucre_karsilastir(alan, prg, kah_m):
                 # 129: program CARİSİZ (d3t2 H5) — ana düzeyde; öbürleri ayrıntı düzeyinde + ana düzeyde toplam
                 prg = {k: v for k, v in prg.items() if v}
-                kah_m = {k: v for k, v in kah_m.items() if v}
+                kah_m = yilsiz({k: v for k, v in kah_m.items() if v})
                 ayr = lambda m: {k: v for k, v in m.items() if not k.startswith("129")}
                 for k in sorted(set(ayr(prg)) | set(ayr(kah_m))):
                     ekle(alan, k, ayr(prg).get(k, 0), ayr(kah_m).get(k, 0))
@@ -326,7 +336,9 @@ def calistir(ctx):
                     # Kapalı kartın (Kartı Kapat) planda taksit dağılımı ham kalanlarıyla durur ("dağılım korunur"); kartın kalanı 0 (`kalanMinor`), kalan carinin açık kalemindedir
                     # (Borçta Kalsın) → açık taksit listesi kapalı kartta BOŞ sayılır; kart düzeyi kalan ayrıca karşılaştırılır.
                     kapali = p_.get("durum") == "kapali"
-                    ekle("kart_kalan", k, int(p_.get("kalanMinor") or 0), sum(int(t_.get("kalan") or 0) for t_ in kk[k].get("acik_taksitler") or []))
+                    # NOT: planın kart düzeyi `kalanMinor`'ı (kart toplamı − kartın kendi tahsilatı) kâhinde karşılığı olmayan bir sayıdır — carinin kart dışı tahsilatı (avans) taksitleri
+                    # kuyrukta kapatınca taksitlerin kalanı 0, kart düzeyi kalan > 0 kalır (rastgele-1 TK5: 61.000 − 34.400 = 26.600, taksit kalanları 0; kâhin açık taksit yok).
+                    # Karşılaştırılan: taksit düzeyi açık kalanlar (kuyruğun görünümü).
                     ekle("kart_acik_taksitler", k, [] if kapali else [[t.get("vade"), int(t.get("kalanMinor") or 0)] for t in p_.get("taksitler") or [] if int(t.get("kalanMinor") or 0) > 0],
                          [[t.get("vade"), t.get("kalan")] for t in kk[k].get("acik_taksitler") or []])
 
@@ -341,10 +353,17 @@ def calistir(ctx):
                     olc("supheli_kalemler", c, None, (kah["acilis"]["supheli"][c] or {}).get("kalemler"), "planda şüpheli kaydın fatura kalemi dökümü yok (kayıt başına kalan) — eşleme §0.4")
 
             # ---- stok
+            iade = defaultdict(float)
+            for x in d.get("kalemsiz_iade") or []:
+                if x.get("tarih", "9999") <= kah.get("K", ""):
+                    iade[x["urun"]] += float(x["miktar"])
             pst = {urun_k.get(x["urun"], "?" + x["urun"]): x for x in ny.get("stok") or []}
             kst = kah.get("acilis", {}).get("stok") or {}
             for u in sorted(set(pst) | set(kst)):
-                ekle("stok_miktar", u, sayi((pst.get(u) or {}).get("miktar", 0)), sayi((kst.get(u) or {}).get("miktar", 0)))
+                # Kalemsiz iade (kâhin: miktarsız) programda asıl satırdan miktarla seçilir ve stoğa döner (sürücü eşleme sınırı — §0.4): kâhinin miktarına sürücünün
+                # GÖNDERDİĞİ iade miktarı eklenerek karşılaştırılır (beklenen hesaplanmaz; yalnız sürücünün kendi girdisi). Kalan her fark kırmızı.
+                iade_q = round(iade.get(u, 0), 6)
+                ekle("stok_miktar" + (" (kalemsiz iade miktarı eklenmiş)" if iade_q else ""), u, sayi((pst.get(u) or {}).get("miktar", 0)), round(sayi((kst.get(u) or {}).get("miktar", 0)) + iade_q, 6))
                 ekle("stok_deger", u, int((pst.get(u) or {}).get("degerMinor") or 0), int((kst.get(u) or {}).get("deger") or 0))
             ekle("eksi_stok", "küme", sorted(u for u, x in pst.items() if x.get("eksi")), sorted(kah.get("acilis", {}).get("eksi_stok") or []))
 
@@ -355,7 +374,7 @@ def calistir(ctx):
                     pn[anahtar(ln["account"], ln.get("sub"), ln.get("party"))] += int(ln.get("debit") or 0) - int(ln.get("credit") or 0)
             for x in ny.get("vergi") or []:
                 pn[f"{x['hesap']}@{x['donem']}" if x.get("donem") else x["hesap"]] += int(x.get("minor") or 0)
-            kn = {k: v for k, v in (kah.get("acilis", {}).get("N13") or {}).items() if k != "519"}
+            kn = yilsiz({k: v for k, v in (kah.get("acilis", {}).get("N13") or {}).items() if k != "519"})
             pn = {k: v for k, v in pn.items() if v}
             for k in sorted(set(pn) | set(kn)):
                 ekle("N13", k, pn.get(k, 0), kn.get(k, 0))
@@ -363,6 +382,16 @@ def calistir(ctx):
                 # kâhinin N13'ü vergi satırlarını da taşır; programın fişi taşımaz (vergi listesi) → programın karşılığı: fişin 519'u − Σ vergi açılışı (her vergi açılışının karşısı 519)
                 f519 = sum(int(ln.get("debit") or 0) - int(ln.get("credit") or 0) for ln in fis.get("lines") or [] if ln["account"] == "519")
                 ekle("N13", "519 (fiş − Σ vergi)", f519 - sum(int(x.get("minor") or 0) for x in ny.get("vergi") or []), (kah.get("acilis", {}).get("N13") or {}).get("519", 0))
+            if any(abs(v) > 1e-9 for v in iade.values()) and not any(x["sinif"] == "SINIFLANMADI" and x["alan"].startswith("stok_miktar") for x in sat):
+                # stok miktarının bütün farkı kalemsiz iadeden: değere bağlı satırlar (153 / DSS / N-01 / dönem sonucu / 590–591 / 519 / stok değeri) ÖLÇÜLEMEDİ
+                deger = {("arsiv", "153"), ("arsiv_ana", "153"), ("yeni", "153"), ("yeni_ana", "153"), ("arsiv", "590"), ("arsiv_ana", "590"), ("yeni", "590"), ("yeni_ana", "590"),
+                         ("arsiv", "591"), ("arsiv_ana", "591"), ("yeni", "591"), ("yeni_ana", "591"), ("N13", "590"), ("N13", "591"), ("N13", "519 (fiş − Σ vergi)"),
+                         ("kapanis", "N01"), ("kapanis", "R (Ç6 dönem sonucu)"), ("kapanis", "sonuc (N-07 590 − 591)"), ("kapanis", "DSS")}
+                for x in sat:
+                    if x["sinif"] == "SINIFLANMADI" and ((x["alan"], x["anahtar"]) in deger or x["alan"] == "stok_deger"):
+                        x["sinif"] = "OLCULEMEDI"
+                        x["aciklama"] = ("kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı "
+                                         "bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4)")
             out["program_degismezleri_tutmayan"] = [x for x in plan.get("degismezler") or [] if not x.get("ok")]
             out["program_sorunlari"] = plan.get("sorunlar") or []
             out["ozet"] = {s_: sum(1 for x in sat if (x["sinif"] == s_ if s_ in ("AYNI", "U", "SINIFLANMADI", "OLCULEMEDI", "SUSMA") else s_ in x["sinif"].split("/")))
