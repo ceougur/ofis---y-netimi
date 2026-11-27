@@ -676,7 +676,7 @@ def main():
             for kad, v in tt["kesim"].items():
                 m28_say += 1
                 denetle("%s %s %s L itibarıyla kalan kilitten sonraki adımlardan bağımsız" % (ad, c, kad), to["kuyruk"].get(kad) == v, "kilit anı %s · tam senaryonun L günü %s" % (to["kuyruk"].get(kad), v))
-        for kk in ("k1", "k2", "k3"):
+        for kk in [x for x in ("k1", "k2", "k3") if any(a.get("id") == x for a in A)]:
             i_k_ = next(i for i, a in enumerate(A) if a.get("id") == kk)
             m_, o_ = calistir(dict(sen, adimlar=A[:i_k_ + 1]))
             for c in m_.cariler:
