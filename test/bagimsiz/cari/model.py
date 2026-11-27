@@ -1531,6 +1531,9 @@ class Model:
                                 t["s110"] = ("elle", [a for a in s2_ if a in r_s2])
                     elif tetik and t.get("satis") is not None and self.mut in (256, 260):
                         hedef_ = None  # mutant 256 / 260: satış kartı açık borç fazlayken vade sırasıyla
+                if self.k250 and sk58_ and not t.get("s110") and any(self._kart_taksiti(kalemler[a]) and kalemler[a]["kalan"] > 0 for a in acik if kalemler[a].get("kart") != t["kart"]):
+                    # bakım 32 (§44 Y32-3): öbür kartın açık taksiti dışarıda kaldı — kartın kapsamı kalem kalem belli (S2 tüketimi); görünüm S110 alanının kurallarıyla (kuyruk kalanı — §20 Y8-4)
+                    t["s110"] = ("sk58",)
                 for a in (liste_ if liste_ is not None else sorted(acik, key=sira)):
                     k = kalemler[a]
                     if gerek <= 0:
