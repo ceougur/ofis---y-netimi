@@ -401,6 +401,8 @@ function preflightFacts({ store, ledger, live, K, today, accountList, names = ne
       altDefterSatirlari: plan.excluded.map(row => ({ hesap: row.account, alt: row.sub || "", cari: row.party || "", cariAd: row.party ? names.get(row.party) || "" : "", minor: row.minor })),
       eskiYil,
       yeniYilFisleri: newYearVouchers.map(voucher => ({ kimlik: voucher.id, no: voucherNoText(voucher.year, voucher.no), tarih: voucher.date, tutarMinor: voucherTotal(voucher.id) })),
+      // 2.5.1 KİLİT PAKETİ (BM-T5-3; S-KD2-3 = A): etkin (ters kaydedilmemiş) düzeltme fişleri — fiş etkinken Dönem Kilidi açılamaz; alt defter iletisinin adımları buna göre (yalnız ileti metni).
+      etkinFisler: plan.excluded.length ? posted.active.map(voucher => ({ kimlik: voucher.id, no: voucherNoText(voucher.year, voucher.no), tarih: voucher.date })) : [],
     };
   } else facts.kuralFarki = { satir: 0, altDefter: 0, tutarMinor: 0, dondurmaSuruyor: Boolean(pending) };
   // Aralık KDV mahsubu (G4 UYARIR; tasarım §3.8 / B-11).

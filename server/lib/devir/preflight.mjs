@@ -283,11 +283,16 @@ export function devirPreflight(facts = {}, plan = null, { isRoot = false, today 
     const byParty = new Map();
     for (const row of rows) if (row.cari) byParty.set(row.cari, (byParty.get(row.cari) || 0) + row.minor);
     const zero = [...byParty.values()].some(sum => sum === 0) ? " Carinin toplamı 0,00 TL görünse de hesaplar ayrı ayrı tutmuyor." : "";
+    // 2.5.1 KİLİT PAKETİ — BM-T5-3 (S-KD2-3 = A): etkin Kural Farkı Düzeltme Fişi varken Dönem Kilidi açılamaz (sunucu reddeder) → önce fiş Ters Kaydet ile geri alınır; fiş yokken ileti AYNEN.
+    const active = rule.etkinFisler || [];
+    const reverseFirst = active.length
+      ? [`Önce ${DEVIR_TARGETS.kuralFarki.ekran}'nde Yazılmış Düzeltme Fişleri'nden ${listText(active.map(row => `${row.no} (${dayText(row.tarih)})`))} ${active.length > 1 ? "fişlerini" : "fişini"} Ters Kaydet ile geri alın; fiş etkinken kilit açılamaz`]
+      : [];
     byDecision(decisions.S3, {
       kod: "kural-farki-alt-defter", baslik: "Kilidi Açıp Yeniden Kilitleyin",
       neOldu: `Kilitli dönemde (${cover}) alt defter hesaplarında Kural Değişikliği Farkı var: ${shown.length ? listText(shown) : `${countText(rule.altDefter)} hesap`}${rows.length > 6 ? ` ve ${countText(rows.length - 6)} satır daha` : ""}.${zero}`,
       neden: "Alt defter hesabının (cari, banka, kasa, evrak) farkı Kural Farkı Düzeltme Fişi'yle düzeltilemez; düzeltilmeden devredilirse yeni yılın açılışı alt defterle tutmaz",
-      neYapmali: ["Yönetim › Sistem › Dönem Kilidi'nde Kilidi Aç'ı seçin", `Kilidi yeniden ${dayText(rule.kilit || rule.kapsam || K)} gününe koyun (Yeniden Kilitle); kilitli dönem güncel kuralla yeniden donar`, "Dondurma bitince Ön İzleme'yi yeniden başlatın"],
+      neYapmali: [...reverseFirst, "Yönetim › Sistem › Dönem Kilidi'nde Kilidi Aç'ı seçin", `Kilidi yeniden ${dayText(rule.kilit || rule.kapsam || K)} gününe koyun (Yeniden Kilitle); kilitli dönem güncel kuralla yeniden donar`, "Dondurma bitince Ön İzleme'yi yeniden başlatın"],
       nereye: DEVIR_TARGETS.donemKilidi, ayrinti: rows,
     });
   }
