@@ -63,6 +63,36 @@
    "not": "kural metni paketi göstermiyor"
   },
   {
+   "senaryo": "d40-c5-s130-sus-bilinen-sinir",
+   "anahtar": "k1:fatura:Q8F:acik",
+   "beklenen": 30000,
+   "program": 60000,
+   "sinif": "BULGU BAŞ MİMAR · 2.5.0 kararıyla değişen",
+   "kural": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) · S1 elle kayıtla tek kuyruk",
+   "paket": "AYRIŞTIRILMADI",
+   "not": "kural metni paketi göstermiyor"
+  },
+  {
+   "senaryo": "d40-c5-s130-sus-bilinen-sinir",
+   "anahtar": "k1:fatura:Q8F:kartta",
+   "beklenen": 30000,
+   "program": 60000,
+   "sinif": "BULGU BAŞ MİMAR · 2.5.0 kararıyla değişen",
+   "kural": "§35 Y23-2 KAPSAM (b): gösterilen + kartların aldığı = kendi açık",
+   "paket": "AYRIŞTIRILMADI",
+   "not": "kural metni paketi göstermiyor"
+  },
+  {
+   "senaryo": "d40-c5-s130-sus-bilinen-sinir",
+   "anahtar": "k1:hareket:q8x:kalan",
+   "beklenen": 30000,
+   "program": 0,
+   "sinif": "BULGU BAŞ MİMAR · 2.5.0 kararıyla değişen",
+   "kural": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)",
+   "paket": "AYRIŞTIRILMADI",
+   "not": "kural metni paketi göstermiyor"
+  },
+  {
    "senaryo": "d62-c5-m2-degersiz-siniri",
    "anahtar": "adim:a20d1:durum",
    "beklenen": "ok",
@@ -5071,6 +5101,66 @@
    "program": 240000,
    "sinif": "BULGU KULLANICI · SINIF DIŞI",
    "kural": "B4 MM6 Nakit Akışı Kasa = Kasa raporu (yalnız nakit, bütün kaynaklar)",
+   "paket": "AYRIŞTIRILMADI",
+   "not": "kural metni paketi göstermiyor"
+  },
+  {
+   "senaryo": "d68-c5c-sk59-taksitli-fatura-kart",
+   "anahtar": "k1:fatura:Y1F:acik",
+   "beklenen": 30000,
+   "program": 60000,
+   "sinif": "BULGU BAŞ MİMAR · 2.5.0 kararıyla değişen",
+   "kural": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) · S1 elle kayıtla tek kuyruk",
+   "paket": "AYRIŞTIRILMADI",
+   "not": "kural metni paketi göstermiyor"
+  },
+  {
+   "senaryo": "d68-c5c-sk59-taksitli-fatura-kart",
+   "anahtar": "k1:fatura:Y1F:kartta",
+   "beklenen": 30000,
+   "program": 60000,
+   "sinif": "BULGU BAŞ MİMAR · 2.5.0 kararıyla değişen",
+   "kural": "§35 Y23-2 KAPSAM (b): gösterilen + kartların aldığı = kendi açık",
+   "paket": "AYRIŞTIRILMADI",
+   "not": "kural metni paketi göstermiyor"
+  },
+  {
+   "senaryo": "d68-c5c-sk59-taksitli-fatura-kart",
+   "anahtar": "k1:hareket:y1x:kalan",
+   "beklenen": 30000,
+   "program": 0,
+   "sinif": "BULGU BAŞ MİMAR · 2.5.0 kararıyla değişen",
+   "kural": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)",
+   "paket": "AYRIŞTIRILMADI",
+   "not": "kural metni paketi göstermiyor"
+  },
+  {
+   "senaryo": "d72-c5c-sk63-tablodan-aktar-karti",
+   "anahtar": "adim:xta:atlanan",
+   "beklenen": 0,
+   "program": 1,
+   "sinif": "BULGU KULLANICI · SINIF DIŞI",
+   "kural": "B1 aktarım özeti",
+   "paket": "AYRIŞTIRILMADI",
+   "not": "kural metni paketi göstermiyor"
+  },
+  {
+   "senaryo": "d72-c5c-sk63-tablodan-aktar-karti",
+   "anahtar": "adim:xta:kapsanan",
+   "beklenen": 2,
+   "program": 1,
+   "sinif": "BULGU KULLANICI · SINIF DIŞI",
+   "kural": "B1 aktarım özeti",
+   "paket": "AYRIŞTIRILMADI",
+   "not": "kural metni paketi göstermiyor"
+  },
+  {
+   "senaryo": "d72-c5c-sk63-tablodan-aktar-karti",
+   "anahtar": "adim:xta:olusan",
+   "beklenen": 2,
+   "program": 1,
+   "sinif": "BULGU KULLANICI · SINIF DIŞI",
+   "kural": "B1 aktarım özeti",
    "paket": "AYRIŞTIRILMADI",
    "not": "kural metni paketi göstermiyor"
   }
