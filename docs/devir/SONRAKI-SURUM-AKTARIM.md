@@ -65,7 +65,7 @@ Ana oturumun ölçüm / ekran yürüyüşü / yeniden üretim betikleri (kapsay�
 
 - **ADAY DAR KONTROLÜ ORTA-1 / ORTA-2** (kullanıcı 28.11 17:30 UTC, AYNEN: "bir sonraki sürümde düzeltilsin 2 bulguda" (S-DKA-1 yanıtı) ve "Sonraki sürüme bırak" (S-DKA-2 yanıtı)): KDV Özeti kayıtsız ay atlanınca azalışın ay kayması (S-DKA-1; öneri A) ve aynı ret ikinci kez denenince uzun bildirimin gizli kalması (S-DKA-2) + altı DÜŞÜK — ayrıntı iş listesi B (28.11 17:30).
 - **KULLANICI GÖZLEMİ — karşılıksız cari ödemesi 'gecikmiş tahsilat' görünüyor** (28.11 18:27): kira gibi yükümlülüğü girilmemiş ödemenin verilen avans → 'Tahsil Edilecek Borç' kalemi olması (S96 = A); öneriler (a) ödeme anında soru, (b) bildirim metni, (c) kılavuz hap bilgisi — iş listesi B (28.11 18:27); karar kullanıcıda.
-- **KULLANICI İSTEĞİ — Gider Ödemesi (Karşılığını da Yaz)** (28.11 18:50): borcu olmayan cariye ödemede işaretlenince program karşılığı (Alacak Yaz) kendisi yazar, bakiye sıfırlanır; tasarım önerisi 7 madde iş listesi B (28.11 18:50); para / defter kuralı → plan aşamasında kullanıcıya sorulur.
+- **KULLANICI İSTEĞİ — Gider Ödemesi (Karşılığını da Yaz)** (28.11 18:50): borcu olmayan cariye ödemede işaretlenince program karşılığı (Alacak Yaz) kendisi yazar, bakiye sıfırlanır; tasarım önerisi 7 madde iş listesi B (28.11 18:50); para / defter kuralı → plan aşamasında kullanıcıya sorulur. KULLANICI ONAYI 28.11 18:53 UTC (AYNEN: "önerin uygun") — 7 madde kabul.
 ### 2.5 SONRAKİ SÜRÜME (20.11 kuralı) listesi
 `docs/2.5.1-IS-LISTESI.md` B bölümünün TAMAMI aynen taşınır (test düzeni, kâhin iç bakımı, yaşayan mutantlar, görünüm ayrıntıları, ölçüm nüansları).
 
