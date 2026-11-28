@@ -316,7 +316,9 @@ def d72():
         {"id": "c-tb", "islem": "cari_ac", "ad": "TB", "isim": "Tülay Aktar", "kayit": "T-2", "tarih": "2026-11-01"},
         {"id": "tab", "islem": "borc", "cari": "TA", "tutar": "600", "tarih": "2026-12-01"},
         {"id": "tbb", "islem": "borc", "cari": "TB", "tutar": "600", "tarih": "2026-12-01"},
-        {"id": "kta", "islem": "kart_ac", "ad": "KTA", "cari": "TA", "tutar": "600", "taksit": 2, "ilkVade": "2027-02-01", "tarih": "2026-12-02", "mevcut": True},
+        # TEK taksit (mutasyon taramasından SONRA değişti — açıkça): iki taksitte Tablodan Aktar kartı iki kalem tüketiyor ve kâhinin eski "birden çok kalemi tüketti" susması (C13.4 (11)) SK-63'ü örtüyordu;
+        # tek kalemde SK-63 susmasının dişi görünür (mutant 415). Elle değerler aynı.
+        {"id": "kta", "islem": "kart_ac", "ad": "KTA", "cari": "TA", "tutar": "600", "taksit": 1, "ilkVade": "2027-02-01", "tarih": "2026-12-02", "mevcut": True},
         {"id": "xta", "islem": "aktar", "ad": "XTA", "kayitlar": ["T-1", "T-2"], "hesapIci": False, "mevcutBorc": True, "tarih": "2026-12-05"},
         {"id": "k1", "islem": "kontrol", "gecikmis": True},
     ]
