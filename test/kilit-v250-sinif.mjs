@@ -41,8 +41,10 @@ const viewsOf = (code, store, ids) => {
 };
 const short = v => JSON.stringify({ items: v.items.map(row => [row[0], row[2], row[3]]), overdue: v.overdue, balance: v.balance });
 
-for (const lock of [true, false]) {
-  const mode = lock ? "kilitli" : "kilitsiz";
+// 2.5.1 KİLİT PAKETİ TUR 2 (S-T4-1-K = A): üçüncü kip "sonradan" — v2.5.0 veriyi KİLİTSİZ üretir, bağlardan SONRA (10.01) Dönem Kilidi K'yi kendi API'siyle koyar (bağ kilitten ÖNCE yazılmış,
+// tarihi kilitten sonra — kararın sorusundaki 1. satır). v2.5.0 yazım anı kuralıyla bağ önceliği verir; yeni kod tarih + güncel kilitle kararın sayısını (fikstürün EXPECTED'ı) vermeli.
+for (const lock of [true, false, "sonradan"]) {
+  const mode = lock === "sonradan" ? "sonradan" : lock ? "kilitli" : "kilitsiz";
   const root = mkdtempSync(path.join(tmpdir(), "kilit-v250-"));
   const dirs = { dataDir: path.join(root, "data"), backupDir: path.join(root, "backups") };
   try {
@@ -50,7 +52,11 @@ for (const lock of [true, false]) {
     let ids;
     let before;
     try {
-      ids = await fx.buildClasses({ api: old.api, must: oldCode.base.must, clock: iso => old.server.clock.set(iso), lock });
+      ids = await fx.buildClasses({ api: old.api, must: oldCode.base.must, clock: iso => old.server.clock.set(iso), lock: lock === true });
+      if (lock === "sonradan") {
+        old.server.clock.set("2027-01-10T11:00:00+03:00");
+        await oldCode.base.must("sonradan kilit", old.api.put("/api/admin/period-lock", { lockedUntil: fx.K }));
+      }
       before = viewsOf(oldCode, old.store, ids);
     } finally {
       await old.server.close();
@@ -105,6 +111,8 @@ for (const lock of [true, false]) {
         const allowed = expectedDiffs.pos[`${mode}-${name}`];
         const differs = JSON.stringify(before) !== JSON.stringify(after);
         check(allowed ? differs : !differs, `pos · ${mode} · ${name}: v2.5.0 ${JSON.stringify(before)} ${differs ? "≠" : "="} yeni ${JSON.stringify(after)}`);
+        // S-SUR-1 = B (kilitsiz; kararın metni — iade edilen tahsilat azalır, F1 o kadar kendi vadesiyle (15.12) açılır): tam / bağlı F1 10,00, kısmi F1 210,00; 02.01 ve 03.01'de gecikmiş aynı.
+        if (!lock) check(after.every(([, overdue, items]) => overdue === (tahsilat === "500" ? 1000 : 21000) && JSON.stringify(items) === JSON.stringify([["F1", "2026-12-15", tahsilat === "500" ? 1000 : 21000]])), `pos · ${mode} · ${name}: S-SUR-1 = B (F1 kendi vadesiyle açık, ayrı kalem yok)`);
         if (lock) check(after[0][1] === (tahsilat === "500" ? 0 : 20000) && after[1][1] === (tahsilat === "500" ? 1000 : 21000) && after[0][2].some(row => row[0] === "payment" && row[1] === "2027-01-02" && row[2] === 1000), `pos · ${mode} · ${name}: S-KD3-1 = a (iade ayrı kalem 02.01; gecikmiş 02.01 / 03.01)`);
       } finally {
         await now.server.close();
