@@ -12,6 +12,9 @@ import sys
 SINIF = [
     ("SK-59 = A (§45 Y33-1) — d40 Q8 SUS → değer", re.compile(r"^  (YENİ|DEĞİŞEN|KALKAN|ETİKET) d40-c5-s130-sus-bilinen-sinir k1:\S*(Q8|q8)\S*(:|$)")),
     ("SK-59 = A (§45 Y33-1) — d40 belirsiz kaydı (Q8 susması kalktı)", re.compile(r"^  BELİRSİZ farkı d40-c5-s130-sus-bilinen-sinir$")),
+    # öz testin ilk koşusunda görüldü (G3'ten ÖNCE): d38 M15 da S135 ailesi (taksitli faturanın taksiti kartın içinde — SK-26 / SK-18 susması) — SK-59 = A ile kart RET, M15 değerle
+    ("SK-59 = A (§45 Y33-1) — d38 M15 SUS → değer (KM15 RET)", re.compile(r"^  (YENİ|DEĞİŞEN|KALKAN|ETİKET) d38-c5-s128-ozge-kalemli-kart (adim:km15:\w+|k1:\S*(M15|m15)\S*)(:|$)")),
+    ("SK-59 = A (§45 Y33-1) — d38 belirsiz kaydı (M15 susması kalktı)", re.compile(r"^  BELİRSİZ farkı d38-c5-s128-ozge-kalemli-kart$")),
     ("SK-60 = C (§45 Y33-4) — d67 belirsiz metni", re.compile(r"^  BELİRSİZ farkı d67-c5c-m28-sk60-netlesmis-hedef$")),
 ]
 

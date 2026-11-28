@@ -689,6 +689,10 @@ def main():
             for f_ in mt.faturalar.values():
                 if f_["cari"] == c and f_["tur"] == "iade" and f_["durum"] == "kesildi" and f_["tarih"] > Lk and f_.get("asil"):
                     hedef_bag[f_["asil"]] += f_["tutar"]
+                    p_ = f_.get("s234")
+                    if isinstance(p_, dict) and p_.get("tur") == "kart":
+                        # bakım 33 (§45 Y33-6 (b)): > L iadenin S234 küçülmesi kartın taksit tutarını düşürür (2B-S3 = A — bağ değil, kartın kendisi küçülür) — o kadar azalma beklenir
+                        hedef_bag["kart:%s#" % p_["no"]] += p_["kucul"]
             for kad, v in tt["kesim"].items():
                 o_ = to["kuyruk"].get(kad)
                 bag_ = hedef_bag.get(kad, 0) + sum(x for h_, x in hedef_bag.items() if h_.endswith("#") and kad.startswith(h_))
