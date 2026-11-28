@@ -277,9 +277,13 @@ def d71():
               "k2:fatura:SKF2:acik": 30000, "k2:cari:SK:gecikmis": 30000, "k2:cari:SK:bakiye": 60000, "adim:skk:durum": "ok", "adim:skb:durum": "ok"})
     # IK (S234 + kilit — Y33-6 (b)): IKF 900 (3 adet) · 02.12 kart 900 (3 × 300, 01.02 / 01.03 / 01.04) IKF'yi taşır · 10.12 bağsız 300 → kart t1 · L · 10.01 iade 1 adet (300) → S234: kart küçülür, vadesi en
     # önce gelen AÇIK taksitten (t1 ödenmiş → t2 300 → 0); kural kilitten bağımsız (iade küçülmesi — ayrı kural yok). Kart toplam 600, ödenen 300 (t1), Kalan 300; bakiye 900 − 300 − 300 = 300; gecikmiş 0.
+    # ELLE HESAP DÜZELTMESİ (açıkça — ilk kâhin koşusundan SONRA; değer değişmedi, tanım alanı): küçülmeyle tutarı 0'a inen taksitin satırı kâhinin tanım alanı dışında (§36 Y24-9 (iv) — taksit satırları
+    # yazılmaz) → KIK'in taksit1..3 Ödenen'i `elleYok`'a; kart toplamı / ödenen / Kalan değerle kalır.
+    YK, BK = [], []
     for k in ("k1", "k2", "k3"):
-        E.update({k + ":kart:KIK:toplam": 60000, k + ":kart:KIK:odenen": 30000, k + ":kart:KIK:kalan": 30000, k + ":kart:KIK:taksit1:odenen": 30000, k + ":kart:KIK:taksit2:odenen": 0,
-                  k + ":kart:KIK:taksit3:odenen": 0, k + ":cari:IK:bakiye": 30000, k + ":cari:IK:gecikmis": 0})
+        E.update({k + ":kart:KIK:toplam": 60000, k + ":kart:KIK:odenen": 30000, k + ":kart:KIK:kalan": 30000, k + ":cari:IK:bakiye": 30000, k + ":cari:IK:gecikmis": 0})
+        YK += [k + ":kart:KIK:taksit1:odenen", k + ":kart:KIK:taksit2:odenen", k + ":kart:KIK:taksit3:odenen"]
+    BK.append(["kart KIK taksit satırları yazılmadı", "Y24-9 (iv)"])
     E.update({"adim:iki:durum": "ok"})
     # EK (karşılıksız ≤ L evrak + > L bağ — Y33-6 (c)): EKF 1.000 · 05.12 çek 1.000 (bağsız) · 20.12 karşılıksız (kapatıcı değil — S8) · L · 10.01 EKF'ye bağlı 1.000 → L itibarıyla EKF açığı 1.000 (karşılıksız sayılmaz)
     # → bağ EKF'yi kapatır. EKF açık 0; bakiye 1.000 − 1.000 + 1.000 − 1.000 = 0; gecikmiş 0 (kilitli ve kilitsiz aynı).
@@ -288,14 +292,17 @@ def d71():
     # SS (satış kartı + öbür kart — Y33-6 (d)): SSF 600 · 02.12 Taksitler kartı KSS 600 (2 × 300, 01.02 / 01.03) SSF'yi taşır · 05.12 stoktan veresiye satış 400 + kendi kartı KSS2 (2 × 200, 01.03 / 01.04) — yalnız KENDİ
     # satışını tüketir · 10.01 bağsız 500 → S2: KSS t1 (01.02) 300; 01.03'te KSS t2 ile KSS2 t1 aynı vade → belge (kart) tarihi KSS (02.12) önce → KSS t2 200. KSS ödenen 500 (300 / 200), Kalan 100; KSS2 ödenen 0, Kalan 400;
     # bakiye 600 + 400 − 500 = 500; gecikmiş 0.
+    # ELLE HESAP DÜZELTMESİ (açıkça — ilk kâhin koşusundan SONRA): satışla açılan kart + carinin başka Mevcut Borç kartı kâhinin tanım alanı DIŞINDA (bakım 7 Y7-2 (5) — carinin kuyruğu
+    # tanımsız); satış kartının yalnız kendi satışını tüketmesi (Y33-6 (d)) bu kâhinde bu bileşimde denetlenemiyor → kart göstergeleri ve gecikmiş `elleYok`'a; bakiye değerle (500).
     for k in ("k1", "k2", "k3"):
-        E.update({k + ":kart:KSS:odenen": 50000, k + ":kart:KSS:kalan": 10000, k + ":kart:KSS:taksit1:odenen": 30000, k + ":kart:KSS:taksit2:odenen": 20000,
-                  k + ":kart:KSS2:odenen": 0, k + ":kart:KSS2:kalan": 40000, k + ":cari:SS:bakiye": 50000, k + ":cari:SS:gecikmis": 0})
+        E.update({k + ":cari:SS:bakiye": 50000})
+        YK += [k + ":kart:KSS:odenen", k + ":kart:KSS:kalan", k + ":kart:KSS2:odenen", k + ":kart:KSS2:kalan", k + ":cari:SS:gecikmis"]
+    BK.append(["cari SS tanımsız", "Y7-2 (5)"])
     return {"dil": DIL, "ad": "d71-c5c-mahsup-kilit-komsular", "bugun": "2027-01-15",
             "aciklama": "2.5.1 bakım 33 (KARARLAR.md §45 Y33-5 / Y33-6): Mahsup Et (dil eki `mahsup` — iki bağ: satışa bağlı para dışı alacak + alışa bağlı para dışı ödeme; bakiye değişmez) ve kilit sınırı (M: EK-2B "
                         "madde 28 F1 / F2 / F3 örneğinin bağı Mahsup Et — kilitli gecikmiş 0, kilitsiz 10.000; M0 kilitsiz mahsup), S255 yolunda kilit (SK), S234 yolunda kilit (IK), karşılıksız ≤ L evrak + > L bağ (EK), "
                         "satış kartı öbür kartın taksitini almaz (SS). k1 kilitli, k2 kilit kaldırıldı, k3 kilit yeniden. Bugün 15.01.2027.",
-            "dayanak": "KARARLAR.md §45 Y33-5, Y33-6; kc33-kararlar.md §2", "adimlar": A, "elleBeklenen": E, "elleYok": [], "elleBelirsiz": []}
+            "dayanak": "KARARLAR.md §45 Y33-5, Y33-6; kc33-kararlar.md §2", "adimlar": A, "elleBeklenen": E, "elleYok": YK, "elleBelirsiz": BK}
 
 
 def d72():
@@ -331,6 +338,8 @@ def d40_duzelt(d):
     p = os.path.join(d, "d40-c5-s130-sus-bilinen-sinir.json")
     with open(p, encoding="utf-8") as f:
         t = f.read()
+    if "bakım 33 (§45 Y33-1" in t:
+        return  # zaten güncellendi
 
     def bir(eski, yeni):
         nonlocal t
