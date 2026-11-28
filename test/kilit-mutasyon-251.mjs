@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // 2.5.1 KİLİT PAKETİ — MUTASYON (KANIT KURALI 3; ders 7): para çekirdeğine bilerek hata enjekte edilir, kilit paketinin testleri yakalamalı (yakalanmayan = eksik test).
-// Kopya üzerinde çalışır (ders 23): node test/kilit-mutasyon-251.mjs --kopya <git archive HEAD kopyası; node_modules bağlı>  (HUKUK_LICENSE_URL=http://127.0.0.1:9 — ders 30)
+// Kopya üzerinde çalışır (ders 23): node test/kilit-mutasyon-251.mjs --kopya <git archive HEAD server client test package.json kopyası; node_modules bağlı> (tur 2: client — ileti testi ekranın kaynağını okur)  (HUKUK_LICENSE_URL=http://127.0.0.1:9 — ders 30)
 // Her mutant: tek bir metin değişikliği (kaynakta TAM bir kez bulunmalı — bulunmazsa mutant GEÇERSİZ, başarısız sayılır), testler koşulur, çıkış kodu 0 değilse "yakalandı"; dosya geri yazılır.
 // Çıktı TAP benzeri ("ok N - …" / "not ok N - …") + "# tests / pass / fail"; çıkış kodu yaşayan mutant varsa 1.
 import { spawnSync } from "node:child_process";
@@ -19,18 +19,35 @@ const P = "server/lib/devir/preflight.mjs";
 const T41 = ["test/kilit-s-t4-1-251.test.mjs"];
 const KD = ["test/kilit-s-kd2-3-251.test.mjs"];
 const BM = ["test/kilit-bm-t5-3-251.test.mjs"];
+// 2.5.1 KİLİT PAKETİ TUR 2: yeni testler (S-T4-1-K = A, S-SUR-1 = B, BM (b) (c) (d)).
+const T41K = ["test/kilit2-s-t4-1-k-251.test.mjs"];
+const SUR = ["test/kilit2-s-sur-1-251.test.mjs"];
+const KD31 = ["test/kilit-s-kd3-1-251.test.mjs"];
+const ILETI = ["test/kilit2-ileti-adimlari-251.test.mjs"];
+const IZ = ["test/kilit2-bag-izi-251.test.mjs"];
 const MUTANTS = [
   { ad: "M1 kilit anı ölçümü kalksın (kilit duyarlı olmayan kapatıcılar sınırdan düşer)", file: Q, from: "    caps.fixed = fixedBy;\n", to: "\n", tests: T41 },
   { ad: "M2 fazla bağ faturada kalsın (sınır yok)", file: Q, from: "    return Math.max(0, target.amount - closedByL - (lockCaps.fixed?.get(link.id) || 0) - (target.lockTaken || 0));", to: "    return Infinity;", tests: T41 },
   { ad: "M3 iade bağı ölçümden düşsün (Bağlı kapatıcılar sınırda sayılmaz)", file: Q, from: '!c.reverse && c.mode !== "auto" && c.mode !== "locked").reduce', to: '!c.reverse && c.mode !== "auto" && c.mode !== "locked" && c.mode !== "linked").reduce', tests: T41 },
-  { ad: "M4 kilit yokken de kural uygulansın (kilitsiz eşdeğerlik)", file: Q, from: '  if (!history.length) return Object.assign(() => "", { active: false });', to: '  if (!history.length) return Object.assign(() => "2026-12-31", { active: true });', tests: T41 },
+  // M4 (tur 2): kilitsiz eşdeğerliğin kaynağı artık bondLockOf (güncel kilit ayardan; S-T4-1-K = A) — mutantın anlamı AYNEN, yeri değişti.
+  { ad: "M4 kilit yokken de kural uygulansın (kilitsiz eşdeğerlik)", file: Q, from: '  if (!now) return () => "";', to: '  if (!now) return () => "2026-12-31";', tests: T41 },
   { ad: "M5 ödenecek yönü unutulsun (NET görünümde ters kapanış sayılmaz)", file: Q, from: '(target ? target.closures.filter(c => (c.mode === "auto" || c.mode === "locked") && c.date <= lock && (!c.reverse || !c.payer?.due))', to: '(target ? target.freeClosures.filter(c => c.date <= lock)', tests: T41 },
   { ad: "M12 NET görünümdeki netleşme (karar (5)) bağsız kapanış sayılsın", file: Q, from: " && c.date <= lock && (!c.reverse || !c.payer?.due))", to: " && c.date <= lock)", tests: ["test/devir-d3-mahsup-borc.test.mjs"] },
   { ad: "M6 aynı hedefe ikinci bağ ilk bağın aldığını görmesin", file: Q, from: "    if (take > 0 && lockCaps?.has(id)) target.lockTaken = (target.lockTaken || 0) + take;", to: "    if (false) target.lockTaken = take;", tests: T41 },
   { ad: "M7 Kilidi Aç reddi kalksın", file: R, from: "    if (block) throw new HttpError(409, block.metin,", to: "    if (false) throw new HttpError(409, block.metin,", tests: [...KD, ...BM] },
   { ad: "M8 geriye alma (kısmi açma) reddedilmesin", file: R, from: "    if (!previous || (target && target >= previous)) return null;", to: "    if (!previous || target) return null;", tests: KD },
   { ad: "M9 ret iletisinde 'Ters Kaydet' adımı düşsün", file: R, from: "      neYapmali: [`${DEVIR_TARGETS.kuralFarki.ekran}'nde Yazılmış Düzeltme Fişleri'nden ${fisler.length > 1 ? \"fişleri\" : \"fişi\"} Ters Kaydet ile geri alın`, ", to: "      neYapmali: [", tests: KD },
-  { ad: "M10 devirin alt defter iletisinde 'önce Ters Kaydet' adımı düşsün", file: P, from: "    const reverseFirst = active.length\n", to: "    const reverseFirst = false\n", tests: BM },
+  // M10 (tur 2): 'önce Ters Kaydet' adımı iki iletinin ortak işlevinde (reverseFirst) — anlam AYNEN.
+  { ad: "M10 devirin alt defter iletisinde 'önce Ters Kaydet' adımı düşsün", file: P, from: "  const reverseFirst = what => (activeVouchers.length\n", to: "  const reverseFirst = what => (false\n", tests: BM },
+  // ---- TUR 2 mutantları ----
+  { ad: "N1 bağın kilidi yazım anına dönsün (S-T4-1-K = A)", file: Q, from: '      const lock = link.lockable ? bondLock(link.from.date) : "";', to: '      const lock = link.lockable ? lockAt(link.from.at) : "";', tests: T41K },
+  { ad: "N2 POS iadesi yine ayrı kalem olsun (S-SUR-1 = B)", file: Q, from: "  const input = withPosRefunds(withEditCuts(given));", to: "  const input = withEditCuts(given);", tests: SUR },
+  { ad: "N3 ileti eski düğme adını söylesin ('Kilidi Aç')", file: P, from: "\"Yönetim › Sistem › Dönem Kilidi'nde Kilidi Kaldır'ı seçin\"", to: "\"Yönetim › Sistem › Dönem Kilidi'nde Kilidi Aç'ı seçin\"", tests: ILETI },
+  { ad: "N4 kilitli dönemdeki tahsilatın kilitten sonraki POS iadesi de tahsilattan düşsün (S-KD3-1 = a bozulur)", file: Q, from: "    if (lock && origin.date <= lock) continue;", to: "", tests: KD31 },
+  { ad: "N5 kilit ileri alınınca güncel kilit esas alınsın (literal okuma)", file: Q, from: "    return best && best > now ? now : best;", to: "    return day > now ? now : \"\";", tests: T41K },
+  { ad: "N6 kesilen bağın izi faturada / harekette yazılmasın (BM (d))", file: Q, from: "        (target.lockCuts ||= []).push({ payer: link.from, amount: cutAmount });", to: "", tests: IZ },
+  { ad: "N7 kilit ucunun geriye alma iletisi eski adımı söylesin ('kilidi yeni güne alın')", file: R, from: "`Son Kapalı Gün (Dahil) alanına ${devirDay(target)} yazıp Kilitle'yi seçin`", to: "\"kilidi yeni güne alın\"", tests: ILETI },
+  { ad: "N8 S-KD-2 iletisinde etkin fişte 'önce Ters Kaydet' adımı düşsün (BM (c))", file: P, from: "        neYapmali: [...reverseFirst(\"geriye alınamaz\"), ...lockSteps(dayBefore(K))],", to: "        neYapmali: lockSteps(dayBefore(K)),", tests: ILETI },
   { ad: "M11 etkin fiş ekran yanıtında görünmesin (Kilidi Kaldır etkin görünür)", file: R, from: "    const block = lockedUntil ? unlockBlock(\"\", lockedUntil) : null;", to: "    const block = null;", tests: KD },
 ];
 
