@@ -510,7 +510,7 @@ MUTASYONLAR = {
     409: "2.5.1 C45 (S-DKM2-2 — iptal): Değersiz yüzünden cariyi eksiye düşüren fatura iptali KABUL edilir",
     410: "2.5.1 C45 (S-DKM2-3 SUS yok): şüpheli kaydın silinmesi değerle (kabul) yazılır — SUS kuralı",
     411: "2.5.1 C45 (Mahsup Et — kilit): mahsup bağı kilit sınırını görmez (madde 24 — kilitli dönemin bağsız kapanışını geri alır)",
-    412: "2.5.1 C45 (S-DKM2-2 — Değersiz silme): silinen Değersiz satırı ΣD'de sayılmaya devam eder (silindikten sonra da ret)",
+    412: "2.5.1 C45 (S-DKM2-2 — Değersiz silme): Değersiz satırının silinmesi satırı kaldırmaz (silindikten sonra da ret)",
     413: "2.5.1 C45 (SK-62 SUS yok): B' + ΣD < 0 iken iptal / iade değerle (kabul) yazılır — SUS kuralı",
     414: "2.5.1 C45 (SK-61 SUS yok): Değersiz'li caride eksiye düşüren Düzenle (tutar azaltma) değerle (kabul) yazılır — SUS kuralı",
     415: "2.5.1 C45 (SK-63 SUS yok): Tablodan Aktar kartının öbür kartın / taksitli faturanın açık taksitini içine alması değerle (kuyruk sırasıyla) yazılır — SUS kuralı",
@@ -4445,8 +4445,8 @@ class Model:
         return sonuc
 
     def _dkm_degersiz(self, cari):
-        """Bakım 33 (§45 Y33-2): carinin etkin Değersiz Alacak satırlarının toplamı (mutant 412: silinmiş satır da sayılır)."""
-        return sum(x["tutar"] for x in self.kapaticilar.values() if x["cari"] == cari and x["tur"] == "degersiz" and (x["aktif"] or (self.mut == 412 and x.get("silindi"))))
+        """Bakım 33 (§45 Y33-2): carinin etkin Değersiz Alacak satırlarının toplamı."""
+        return sum(x["tutar"] for x in self.kapaticilar.values() if x["cari"] == cari and x["tur"] == "degersiz" and x["aktif"])
 
     def _dkm2_2(self, a, once):
         """Bakım 33 (§45 Y33-2) [KULLANICI S-DKM2-2 = A — 20:26 yetkisiyle öneri]: kabul edilmiş (sonucu kurulmuş) iptal / iade / Düzenle adımının S-DKM2-2 sınıfı. Dönüş None (kural bağlamaz),
@@ -4482,6 +4482,8 @@ class Model:
         x = self.kapaticilar.get(a.get("degersiz"))
         if not x or not x["aktif"] or x["tur"] != "degersiz":
             return ("ret", "YAYGIN", "silinecek etkin Değersiz Alacak satırı yok")
+        if self.mut == 412:
+            return "ok"  # mutant 412: silme Değersiz satırını kaldırmaz (silindikten sonra da ret)
         x["aktif"] = False
         x["silindi"] = True
         self._onbellek = {}

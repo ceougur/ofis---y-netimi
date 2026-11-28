@@ -408,7 +408,7 @@ def main():
         eski_sk = [b for b in _m.son_belirsiz if "SK-9 … SK-12" in b or "(SK-13;" in b]
         denetle("%s SK-9 … SK-13 susması yok (S102–S105 A, S99 A)" % ad, not eski_sk, json.dumps(eski_sk[:2], ensure_ascii=False))
     # 2. mutantlar 200–223 (… bakım 20: 313–316)
-    SUSMA_MUTANTLARI = {316, 324, 353, 357, 361, 364, 366, 375, 406}  # bakım 32 (§44 Y32-1): 395 artık DEĞERLE (SK-56 B) · bakım 31 (§43 — SK-56): 395 SUS kuralıydı · bakım 30 (§42 — SK-55): 375 da SUS kuralı · bakım 29 (§41 — SK-54 / S265): 364 / 366 da SUS kuralı · bakım 20 (§31 C10x) / bakım 21b (§33 C10z) / bakım 26 (§38 — SK-47; 347 KALDIRILDI — S243 = A ile kural oldu) / bakım 27 (§39 — SK-51; 351 / 354 S249 / S251 ile DEĞERLE) / bakım 28 (§40 — S254): SUS kuralını değere çeviren mutant — `elleYok` / `elleBelirsiz` ile yakalanır
+    SUSMA_MUTANTLARI = {316, 324, 353, 357, 361, 364, 366, 375, 406, 410, 413, 414, 415}  # bakım 33 (§45): 410 (S-DKM2-3), 413 (SK-62), 414 (SK-61), 415 (SK-63) SUS kuralı · bakım 32 (§44 Y32-1): 395 artık DEĞERLE (SK-56 B) · bakım 31 (§43 — SK-56): 395 SUS kuralıydı · bakım 30 (§42 — SK-55): 375 da SUS kuralı · bakım 29 (§41 — SK-54 / S265): 364 / 366 da SUS kuralı · bakım 20 (§31 C10x) / bakım 21b (§33 C10z) / bakım 26 (§38 — SK-47; 347 KALDIRILDI — S243 = A ile kural oldu) / bakım 27 (§39 — SK-51; 351 / 354 S249 / S251 ile DEĞERLE) / bakım 28 (§40 — S254): SUS kuralını değere çeviren mutant — `elleYok` / `elleBelirsiz` ile yakalanır
     for n, ad in M.MUTASYONLAR.items():
         if n < 200:
             continue
@@ -656,7 +656,7 @@ def main():
     #     (saf_tyk — model.py'den ayrı, kilit sınırlı) basit carilerde k1 / k2 / k3 anında; (c) kalemler toplamı = bakiye (yazıldıysa `acikEsitBakiye` doğru); (d) kilit yeniden konunca (k3) k1 ile aynı.
     m28_say = 0
     m28_sen = [(os.path.basename(p), yukle(p)) for p in v3 if any(a["islem"] == "donem_kilitle" and a.get("tarih") for a in yukle(p)["adimlar"])
-               and any(a.get("id") == "k1" for a in yukle(p)["adimlar"]) and "m28" in os.path.basename(p)]
+               and any(a.get("id") == "k1" for a in yukle(p)["adimlar"]) and ("m28" in os.path.basename(p) or "mahsup" in os.path.basename(p))]  # bakım 33: d71 (Mahsup Et + kilit)
     for t in (1, 2, 3, 4, 5):
         r = subprocess.run([sys.executable, "-I", os.path.join(BURASI, "uretici.py"), "--tur", "m28", "--tohum", str(t), "--islem", "120"], capture_output=True, check=True)
         m28_sen.append(("rastgele-m28-%d" % t, json.loads(r.stdout)))
@@ -723,6 +723,44 @@ def main():
                 denetle("%s k3 (kilit yeniden) = k1" % ad, all(o1[x] == o3[x] for x in ortak) and len(ortak) > 0, ",".join(sorted(x for x in ortak if o1[x] != o3[x])[:5]))
     print("  M28 (bakım 32): %d senaryo (elle d66 + rastgele m28 tohum 1–5 × 120) — %d değişmez denetimi" % (len(m28_sen), m28_say))
     denetle("bakım 32 değişmez denetimi boş değil", m28_say > 100, str(m28_say))
+    # 13. bakım 33 (§45 Y33-2; girdi §1.2 S-DKM2-2 = A): Değersiz Alacak satırı olan carideki fatura iptali / iadesi — SAF denetim (model.py'nin `_dkm2_2`'sinden ayrı; yalnız adım öncesi / sonrası
+    #     bakiye ve etkin Değersiz satırlarından): her v3 elle senaryoda, ilgili her adımdan sonra (önek koşusu) (a) adım kabul edildiyse cari Değersiz yüzünden eksiye düşmemiştir (B' ≥ 0 ya da B' + ΣD < 0 —
+    #     SK-62 alanı, o zaman adımın durumu yazılmamış olmalı); (b) adım reddedildiyse (neden S-DKM2-2) bakiye önceki bakiyeye eşit ve koşul gerçekten tutuyor (Değersiz yokken aynı adım bakiyeyi B' ≥ 0'a indirir).
+    dkm_say = 0
+    for p in v3:
+        sen = yukle(p)
+        A = sen["adimlar"]
+        if not any(a["islem"] == "degersiz" for a in A):
+            continue
+        for i, a in enumerate(A):
+            if a["islem"] not in ("fatura_iptal", "iade"):
+                continue
+            m0, _ = calistir(dict(sen, adimlar=A[:i]))
+            f0 = m0.faturalar.get(a.get("fatura"))
+            if not f0 or f0.get("tur", "satis") != "satis":
+                continue
+            c = f0["cari"]
+            SD = sum(x["tutar"] for x in m0.kapaticilar.values() if x["aktif"] and x["cari"] == c and x["tur"] == "degersiz")
+            if SD <= 0:
+                continue
+            B0 = m0.bakiye(c)
+            m1, o1 = calistir(dict(sen, adimlar=A[:i + 1]))
+            dur = (o1.get("adim:%s:durum" % a["id"]) or {}).get("b")
+            B1 = m1.bakiye(c)
+            dkm_say += 1
+            if dur == "ok":
+                denetle("%s adım %s kabul — cari Değersiz yüzünden eksiye düşmedi" % (os.path.basename(p), a["id"]), B1 >= 0 or B1 >= B0, "önce %d · sonra %d · ΣD %d" % (B0, B1, SD))
+            elif dur == "ret" and (o1.get("adim:%s:neden" % a["id"]) or {}).get("b") == "S-DKM2-2":
+                # karşı olgu: Değersiz satırları SAF olarak çıkarılmış durumda aynı adımın bakiyesi (adımın bakiye etkisi = öncekinden fark; Değersiz'siz bakiye = B0 + ΣD)
+                mz, _ = calistir(dict(sen, adimlar=[x for x in A[:i + 1] if x["islem"] != "degersiz"]))
+                Bz = mz.bakiye(c)
+                denetle("%s adım %s S-DKM2-2 reddi — bakiye aynı, Değersiz'siz dünyada eksiye düşmez" % (os.path.basename(p), a["id"]), B1 == B0 and Bz >= 0,
+                        "önce %d · sonra %d · Değersiz'siz sonra %d" % (B0, B1, Bz))
+            else:
+                denetle("%s adım %s durumu yazılmadıysa SUS kaydı var" % (os.path.basename(p), a["id"]), dur is None and any(("adım %s:" % a["id"]) in b for b in m1.son_belirsiz),
+                        "durum %r" % (dur,))
+    print("  S-DKM2-2 (bakım 33): %d iptal / iade adımı saf denetlendi" % dkm_say)
+    denetle("bakım 33 S-DKM2-2 denetimi boş değil", dkm_say >= 10, str(dkm_say))
     toplam = gecen + kalan
     if satirlar:
         print("BAŞARISIZ:")
