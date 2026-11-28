@@ -2688,7 +2688,8 @@ class Model:
             for had, hk in hedefler.items():
                 for q in sorted((r for r in R if r.get("hedef") == had), key=lambda r: (r["d"], r["s"])):
                     x = min(hk["kalan"], q["kalan"])
-                    if cap28 is not None and had in cap28 and gec_(q["d"]) and not (self.mut == 401 and hedefler is alis):
+                    if (cap28 is not None and had in cap28 and gec_(q["d"]) and not (self.mut == 401 and hedefler is alis)
+                            and not (self.mut == 411 and (self.tahsilatlar.get(q["ad"]) or self.odemeler.get(q["ad"]) or {}).get("mahsup"))):  # bakım 33 (§45 Y33-5): mutant 411 — net görünümde de
                         x0_ = x
                         x = min(x, cap28[had])
                         cap28[had] -= x
