@@ -68,9 +68,10 @@ describe("BM-T5-3 — etkin Kural Farkı Düzeltme Fişi varken devirin alt deft
       const row = items[0];
       assert.deepEqual(iletiDenetimi(row), [], "dört alan, yasak kalıp yok");
       assert.deepEqual(row.neYapmali, [
-        `Önce Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden ${voucher.noText} (01.12.2026) fişini Ters Kaydet ile geri alın; fiş etkinken kilit açılamaz.`,
-        "Yönetim › Sistem › Dönem Kilidi'nde Kilidi Aç'ı seçin.",
-        "Kilidi yeniden 30.11.2026 gününe koyun (Yeniden Kilitle); kilitli dönem güncel kuralla yeniden donar.",
+        `Önce Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden ${voucher.noText} (01.12.2026) fişini Ters Kaydet ile geri alın; fiş etkinken kilit kaldırılamaz.`,
+        // BEKLENTİ BİLEREK DEĞİŞTİ (tur 2 — BM (b)): ekrandaki adlar; 1. adımın sonu "kilit açılamaz" → "kilit kaldırılamaz" (ekranın düğmesi Kilidi Kaldır).
+        "Yönetim › Sistem › Dönem Kilidi'nde Kilidi Kaldır'ı seçin.",
+        "Sonra Son Kapalı Gün (Dahil) alanına 30.11.2026 yazıp Kilitle'yi seçin; kilitli dönem güncel kuralla yeniden donar.",
         "Dondurma bitince Ön İzleme'yi yeniden başlatın.",
       ]);
       assert.equal(row.nereye.ekran, "Yönetim › Sistem › Dönem Kilidi");

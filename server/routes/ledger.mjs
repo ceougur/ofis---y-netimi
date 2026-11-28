@@ -563,7 +563,7 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
       baslik: "Önce Düzeltme Fişini Ters Kaydedin",
       neOldu: `${fisText} numaralı Kural Farkı Düzeltme ${fisler.length > 1 ? "Fişleri" : "Fişi"} kilitli dönemin (${devirDay(previous)} ve öncesi) Kural Değişikliği Farkını düzeltiyor`,
       neden: `Kilit ${target ? `${devirDay(target)} gününe alınırsa` : "kaldırılırsa"} kilitli dönem yeniden donar ve aynı fark ikinci bir fişle yeniden düzeltilebilir; fark iki kez sayılır, defter tutmaz`,
-      neYapmali: [`${DEVIR_TARGETS.kuralFarki.ekran}'nde Yazılmış Düzeltme Fişleri'nden ${fisler.length > 1 ? "fişleri" : "fişi"} Ters Kaydet ile geri alın`, `Sonra Dönem Kilidi'nde ${target ? "kilidi yeni güne alın" : "Kilidi Kaldır'ı seçin"}`],
+      neYapmali: [`${DEVIR_TARGETS.kuralFarki.ekran}'nde Yazılmış Düzeltme Fişleri'nden ${fisler.length > 1 ? "fişleri" : "fişi"} Ters Kaydet ile geri alın`, `Sonra Dönem Kilidi'nde ${target ? `Son Kapalı Gün (Dahil) alanına ${devirDay(target)} yazıp Kilitle'yi seçin` : "Kilidi Kaldır'ı seçin"}`],
       nereye: DEVIR_TARGETS.kuralFarki,
     };
     return { ...ileti, metin: iletiMetni(ileti), fisler };
