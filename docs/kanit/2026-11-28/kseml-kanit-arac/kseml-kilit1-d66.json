@@ -1,0 +1,158 @@
+{
+  "ad": "kseml-kilit1-d66",
+  "komut": "node --disable-warning=ExperimentalWarning test/bagimsiz/cari/kos.mjs test/bagimsiz/cari/senaryolar/d66-c5c-m28-kilit-siniri-bag.json test/bagimsiz/cari/senaryolar/d67-c5c-m28-sk60-netlesmis-hedef.json --mutasyonsuz --cikti /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kseml/cikti-kilit1-d66",
+  "commit": "294320174f4a4b860c47dbafc38a8dd0120ba236",
+  "dal": "worktree-agent-a809cf98f780fe51f",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v880 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-11-28T03:01:46.558Z",
+  "sure_sn": 4.9,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 815,
+    "gecen": 782,
+    "basarisiz": 33,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 33 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "[BULGU KULLANICI] k2:cari:T:gecikmis: program 28000 · kâhin 40800 (C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), va",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[İNCELE AJAN · SINIF DIŞI] k2:fatura:TF2:acik: program 28000 · kâhin 40800 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) · S1 elle kayıtla tek kuyruk (ajan ayrıntısı: iade))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[İNCELE AJAN] k2:fatura:TF2:gosterilen: program 28000 · kâhin 40800 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[İNCELE AJAN] k2:fatura:TF2:liste:gosterilen: program 28000 · kâhin 40800 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU BAŞ MİMAR] k2:hareket:ab:kalan: program 60000 · kâhin 40000 (C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[İNCELE AJAN · SINIF DIŞI] k2:hareket:tb:kalan: program 124540 · kâhin 111740 (C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[İNCELE AJAN · SINIF DIŞI] k2:projeksiyon:hareket:tb: program {\"amount\":124540,\"date\":\"2027-01-19\",\"direction\":\"in\"} · kâhin {\"amount\":111740,\"date\":\"2027-01-19\",\"direction\":\"in\"} (KS10 madde 11: cari vadeli kalem projeksiyonda (tarih = Beklenen varsa o, yoksa Vade; tutar = FIFO Kalan; pencere bugün",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[İNCELE YAYGIN] k2:takvim:fatura:AF2: program \"yok\" · kâhin {\"amount\":20000,\"direction\":\"out\"} (madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[İNCELE YAYGIN · SINIF DIŞI] k2:takvim:fatura:TF2: program {\"amount\":28000,\"direction\":\"in\"} · kâhin {\"amount\":40800,\"direction\":\"in\"} (madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[İNCELE AJAN · SINIF DIŞI] k2:takvim:hareket:tb: program {\"amount\":124540,\"cari\":\"T\",\"days\":4,\"direction\":\"in\",\"dueDate\":\"2027-01-19\",\"label\":\"Tahsil Edilecek Borç\",\"person\":\"Tülin S-T4-1\",\"state\":\"upcoming\"} · kâhin {\"amount\":111740,\"cari\":\"T\",\"days\":4,\"direction\":\"in\",\"dueDate\":\"2027-01-19\",\"label",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[İNCELE AJAN · SINIF DIŞI] k2:vadeTakip:hareket:tb: program {\"amount\":124540,\"date\":\"2027-01-19\",\"direction\":\"in\"} · kâhin {\"amount\":111740,\"date\":\"2027-01-19\",\"direction\":\"in\"} (K6.3 Vade Takip (Anlık Durum) aynı kalemleri gösterir)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:cari:T:gecikmis: program \"tuttu\" · kâhin 28000 (YAPIM AŞAMASI KAPANDI — listeden silin (Ç5-B tur 2; liste program 40800))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:fatura:TF2:acik: program \"tuttu\" · kâhin 28000 (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program 40800))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:fatura:TF2:gosterilen: program \"tuttu\" · kâhin 28000 (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program 40800))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:fatura:TF2:liste:gosterilen: program \"tuttu\" · kâhin 28000 (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program 40800))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:hareket:ab:kalan: program \"tuttu\" · kâhin 60000 (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program 40000))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:hareket:tb:kalan: program \"tuttu\" · kâhin 124540 (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program 111740))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:projeksiyon:hareket:tb: program \"tuttu\" · kâhin {\"amount\":124540,\"date\":\"2027-01-19\",\"direction\":\"in\"} (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program {\"amount\":111740,\"date\":\"2027-01-19\",\"direction\":\"in\"}))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:takvim:fatura:AF2: program \"tuttu\" · kâhin \"yok\" (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program {\"amount\":20000,\"direction\":\"out\"}))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:takvim:fatura:TF2: program \"tuttu\" · kâhin {\"amount\":28000,\"direction\":\"in\"} (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program {\"amount\":40800,\"direction\":\"in\"}))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:takvim:hareket:tb: program \"tuttu\" · kâhin {\"amount\":124540,\"cari\":\"T\",\"days\":4,\"direction\":\"in\",\"dueDate\":\"2027-01-19\",\"label\":\"Tahsil Edilecek Borç\",\"person\":\"Tülin S-T4-1\",\"state\":\"upcoming\"} (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste p",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:vadeTakip:hareket:tb: program \"tuttu\" · kâhin {\"amount\":124540,\"date\":\"2027-01-19\",\"direction\":\"in\"} (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program {\"amount\":111740,\"date\":\"2027-01-19\",\"direction\":\"in\"}))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k3:cari:T:gecikmis: program \"tuttu\" · kâhin 28000 (YAPIM AŞAMASI KAPANDI — listeden silin (Ç5-B tur 2; liste program 40800))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k3:fatura:TF2:acik: program \"tuttu\" · kâhin 28000 (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program 40800))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k3:fatura:TF2:gosterilen: program \"tuttu\" · kâhin 28000 (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program 40800))",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kseml/kanit/2026-11-28/kseml-kilit1-d66.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a809cf98f780fe51f",
+  "ham_cikti_sha256": "c8466d2770ccc33c12a3241e81d64815aa5b769eab775da269154fe202c0e01d",
+  "ham_cikti_bayt": 10160
+}

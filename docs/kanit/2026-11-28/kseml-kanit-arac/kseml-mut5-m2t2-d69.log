@@ -1,0 +1,26 @@
+d69-c5c-dkm2-2-degersiz-iptal-iade: 287/292 tuttu
+  2.5.0 kararıyla değişen beklenti: 106 denetim · farkların 0/5'i bu sınıfta — SINIF DIŞI 5
+  ✗ [BULGU PLAN · SINIF DIŞI] adim:b14i3:durum: program "ret" · kâhin "ok" (adım kabul edilir) · yanıt: doubtful-writeoff-balance Fatura iptal edilemez: bu caride 17.09.2026 tarihli 1.000,00 TL Değersiz Alacak satırı var; iptalden sonra cari 476,45 TL alacaklı (eksi bakiye) olurdu. Değersiz Alacak yazımı cariyi alacaklıya düşüre
+  ✗ [BULGU PLAN · SINIF DIŞI] adim:b14s1:durum: program "ret" · kâhin "ok" (adım kabul edilir) · yanıt: doubtful-writeoff-missing Değersiz Alacak satırı bulunamadı.
+  ✗ [BULGU PLAN · SINIF DIŞI] k1:cari:B14:bakiye: program 242355 · kâhin 52355 (B1.1/B2.7 bakiye = borçlar − alacaklar)
+  ✗ [BULGU PLAN · SINIF DIŞI] k1:fatura:FB14:durum: program "okunamadı" · kâhin "iptal" (B2.5 iptal)
+  ✗ [BULGU BAŞ MİMAR · SINIF DIŞI] k1:hareket:b-b14:kalan: program 242355 · kâhin 52355 (C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta))
+  liste mutasyonu 1 (senaryo adı yok sayılır): YAKALANDI
+  liste mutasyonu 2 (alt dizgi (joker) eşleşmesi): YAKALANDI
+  liste mutasyonu 3 (program değeri karşılaştırılmaz): YAKALANDI
+  liste mutasyonu 4 (kapanan kayıt denetlenmez): YAKALANDI
+  liste mutasyonu 5 (kâhin beklentisi karşılaştırılmaz): YAKALANDI
+  yapım aşaması listesi mutasyonu 1 (senaryo adı yok sayılır): YAKALANDI
+  yapım aşaması listesi mutasyonu 2 (alt dizgi (joker) eşleşmesi): YAKALANDI
+  yapım aşaması listesi mutasyonu 3 (program değeri karşılaştırılmaz): YAKALANDI
+  yapım aşaması listesi mutasyonu 4 (kapanan kayıt denetlenmez): YAKALANDI
+  yapım aşaması listesi mutasyonu 5 (kâhin beklentisi karşılaştırılmaz): YAKALANDI
+
+GEÇERSİZ DENETİM (2.4.5 kararıyla; --legacy'de koşar — KARARLAR.md §8 C0): 0 denetim, 0 senaryo
+
+ATLANAN (2.4.5 kararıyla geçersiz — --legacy ile koşar): 0
+
+2.5.0 KARARIYLA DEĞİŞEN BEKLENTİ (KARARLAR.md §13; 2.4.9 kâhinine göre): 106 denetim, 1 senaryo · programla farkların 0'i bu sınıfta, 5'i SINIF DIŞI
+
+ÖZET [2.5.0]: 1 senaryo, 292 denetim, 5 fark (BULGU 5), 0 bilinen sınır (BILINEN.json; başarısız sayılmaz), 0 yapım aşaması (YAPIM-ASAMASI.json; paketlere göre: yok; 0 denetim + 0 okuma hatası; geçti de başarısız da sayılmaz — yayın adayında liste BOŞ olmalı), 0 okuma hatası, 0 yakalanmayan mutasyon, 0 atlanan senaryo. Ham çıktı: /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kseml/cikti-mut5-m2t2
+287/292 denetim geçti
