@@ -1,0 +1,32 @@
+{
+  "ad": "kilit2-pos-olcum-utc",
+  "komut": "node test/kilit2-pos-olcum.mjs . --devir",
+  "commit": "a625e29d292b2a1eee58be2cbf6f11bf01db0edc",
+  "dal": "worktree-agent-afef9a8ddbf1cf3c0",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v880 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-11-28T00:50:12.740Z",
+  "sure_sn": 22.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 0,
+    "gecen": 0,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BELİRSİZ",
+  "neden": "hiç test koşmadı",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kilit2/kanit/2026-11-28/kilit2-pos-olcum-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-afef9a8ddbf1cf3c0",
+  "ham_cikti_sha256": "5c339c7ea0565551638271660b82302a771a930d57b9bc2010dd197af7b42e88",
+  "ham_cikti_bayt": 7459
+}

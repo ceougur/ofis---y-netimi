@@ -1,0 +1,32 @@
+{
+  "ad": "kilit2-kahin-defter-utc",
+  "komut": "npm run test:kahin-defter",
+  "commit": "6063ce51af160fffbfc143b3fac33f2f2d917769",
+  "dal": "worktree-agent-afef9a8ddbf1cf3c0",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v880 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-11-28T01:18:52.260Z",
+  "sure_sn": 5.4,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "kahin-defter",
+    "toplam": 187,
+    "gecen": 187,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kilit2/kanit/2026-11-28/kilit2-kahin-defter-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-afef9a8ddbf1cf3c0",
+  "ham_cikti_sha256": "57f382bbaa5e3d25718cbdcebbffb0e5c35bdc7f5d2f6866362d5022789d3422",
+  "ham_cikti_bayt": 2825
+}

@@ -1,0 +1,8 @@
+(node:8244) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:8244) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"senaryo":"satis-tam","net":[["d2","receivable","2026-11-10",10000]],"gecikmis":10000,"faturaDurumu":{"d1":20000,"x1":30000,"d2":20000},"d1Kapatanlar":[["linked",10000]],"planKalemleri":[["fatura",20000,"2026-11-10"]],"devir":{"devirli":10000,"devirsiz":10000,"kalemDevirli":["2026-11-10|10000"],"kalemDevirsiz":["2026-11-10|10000"],"esit":true}}
+{"senaryo":"satis-kismi","net":[["d2","receivable","2026-11-10",20000]],"gecikmis":20000,"faturaDurumu":{"d1":20000,"x1":20000,"d2":20000},"d1Kapatanlar":[["linked",10000]],"planKalemleri":[["fatura",10000,"2026-11-01"],["fatura",20000,"2026-11-10"]],"devir":{"devirli":20000,"devirsiz":20000,"kalemDevirli":["2026-11-10|20000"],"kalemDevirsiz":["2026-11-10|20000"],"esit":true}}
+{"senaryo":"odenecek-tam","net":[["d2","payable","2026-11-10",10000]],"gecikmis":0,"faturaDurumu":{"d1":20000,"x1":30000,"d2":20000},"d1Kapatanlar":[["linked",10000]],"planKalemleri":[["fatura",20000,"2026-11-10"]],"devir":{"devirli":0,"devirsiz":0,"kalemDevirli":[],"kalemDevirsiz":[],"esit":true}}
+{"senaryo":"odenecek-kismi","net":[["d2","payable","2026-11-10",20000]],"gecikmis":0,"faturaDurumu":{"d1":20000,"x1":20000,"d2":20000},"d1Kapatanlar":[["linked",10000]],"planKalemleri":[["fatura",10000,"2026-11-01"],["fatura",20000,"2026-11-10"]],"devir":{"devirli":0,"devirsiz":0,"kalemDevirli":[],"kalemDevirsiz":[],"esit":true}}
