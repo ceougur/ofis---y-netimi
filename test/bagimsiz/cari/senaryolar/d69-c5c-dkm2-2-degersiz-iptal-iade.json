@@ -824,22 +824,14 @@
   "adim:b15d2:durum": "ok",
   "adim:b15i:durum": "ret",
   "adim:b15i:neden": "S-DKM2-2",
-  "k1:cari:B15:bakiye": 42355
+  "k1:cari:B15:bakiye": 42355,
+  "adim:b8i:durum": "ret",
+  "adim:b8i:neden": "S-DKM2-2",
+  "k1:cari:B8:bakiye": -57645,
+  "adim:b12e:durum": "ret",
+  "adim:b12e:neden": "S-DKM2-2",
+  "k1:cari:B12:bakiye": 42355
  },
- "elleYok": [
-  "adim:b8i:durum",
-  "k1:cari:B8:bakiye",
-  "adim:b12e:durum",
-  "k1:cari:B12:bakiye"
- ],
- "elleBelirsiz": [
-  [
-   "cari B8",
-   "SK-62"
-  ],
-  [
-   "cari B12",
-   "SK-61"
-  ]
- ]
+ "elleYok": [],
+ "elleBelirsiz": []
 }
