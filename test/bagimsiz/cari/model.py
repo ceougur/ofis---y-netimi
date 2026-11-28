@@ -514,6 +514,7 @@ MUTASYONLAR = {
     413: "2.5.1 C45 (SK-62 SUS yok): B' + ΣD < 0 iken iptal / iade değerle (kabul) yazılır — SUS kuralı",
     414: "2.5.1 C45 (SK-61 SUS yok): Değersiz'li caride eksiye düşüren Düzenle (tutar azaltma) değerle (kabul) yazılır — SUS kuralı",
     415: "2.5.1 C45 (SK-63 SUS yok): Tablodan Aktar kartının öbür kartın / taksitli faturanın açık taksitini içine alması değerle (kuyruk sırasıyla) yazılır — SUS kuralı",
+    416: "2.5.1 C45 (Y33-1 (b)): 'karta girmiş' kalem dışarıda kaldığı için işaretlenen (O = T) kart S110 elle kolu sayılır — çok kalemli kartın dağılımı tanımsız (bakım 32)",
 }
 C5C_NEDENLER = ("Cari Silinmiş", "WhatsApp Mesajı İstemiyor", "Pasif Cari", "Numara", "Tedarikçi", "Şüpheli Alacağı Var", "Ödeme Sözü Var", "Gecikmiş Borç Yok",
                 "Zaten Kuyrukta", "Sonucu Belirsiz", "Daha Önce Gönderildi")  # bakım 31 (§43 Y31-5) [KULLANICI 2.5 — öneri uygulandı]: tek neden, bu sırayla
@@ -2136,7 +2137,9 @@ class Model:
             kart_pay[no] = [self._kart_kalemleri(no, self.kartlar[no])[i][1] - kalemler[k]["kalan"] for i, k in enumerate(kads)]
         # C13.4 (7) defter kalanı (K6.5 (a) aynen): Mevcut Borç kartının tükettiği TEK kalemde kalan = kuyruk kalanı + (tüketilen − kartın ödenen kısmı)
         kuyruk_kalan = {ad: k["kalan"] for ad, k in kalemler.items()}
-        api_kart = {t["kart"]: bool(t.get("s110")) for t in tuketimler if t.get("api") and t.get("satis") is None}  # Taksitler'den açılan kartlar (S110 / S120 alanında mı)
+        # Taksitler'den açılan kartlar (S110 / S120 alanında mı). Bakım 33 (§45 Y33-1 (b)) [KULLANICI SK-59 = A, SK-58 = A]: yalnız 'karta girmiş' kalemler dışarıda kaldığı için işaretlenen kart
+        # (`s110` = ("sk58",) — O = T, karta girmemiş açık borç kadar) S110 elle kolu DEĞİLDİR → S122 / S126 alanı (O = T kartı; ödeme içine alma sırasıyla). Mutant 416: bakım 32 (sk58 kartı S110 sayılır).
+        api_kart = {t["kart"]: bool(t.get("s110")) and (self.mut == 416 or t["s110"][0] != "sk58") for t in tuketimler if t.get("api") and t.get("satis") is None}
         s122_iz = {}  # bakım 10 (§22): kart → "alan" | "ot" | "s126" | "s126f" (+ "-odemeli") | "sus" | "sk25" (iz — sonucu değiştirmez)
         s126_fpay = {}  # bakım 11 (§23): S126 kartında faturalara düşen pay (yalnız mutant 273 — bakiye okuması)
         s128_opay = {}  # bakım 12 (§24): S128 kartında öbür türlere (stok / karşılıksız) düşen pay (yalnız mutant 278 — bakiye okuması)
