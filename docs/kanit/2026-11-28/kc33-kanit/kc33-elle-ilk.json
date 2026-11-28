@@ -1,0 +1,158 @@
+{
+  "ad": "kc33-elle-ilk",
+  "komut": "python3 -I docs/kanit/2026-11-28/kc33-arac/elle.py --model test/bagimsiz/cari/model.py --senaryolar test/bagimsiz/cari/senaryolar",
+  "commit": "92d8454118651a4bc1cb77960a322ec20996f2d9",
+  "dal": "worktree-agent-ad0a1ecaa0c12c221",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v880 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-11-28T01:06:31.219Z",
+  "sure_sn": 0.3,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 351,
+    "gecen": 283,
+    "basarisiz": 68,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 68 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "d40-c5-s130-sus-bilinen-sinir k1:cari:Q8:gecikmis elle 90000 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d40-c5-s130-sus-bilinen-sinir k1:kart:KQ8:kalan elle 60000 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d40-c5-s130-sus-bilinen-sinir k1:kart:KQ8:odenen elle 30000 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d40-c5-s130-sus-bilinen-sinir k1:kart:KQ8:taksit1:odenen elle 30000 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d40-c5-s130-sus-bilinen-sinir k1:kart:KQ8:taksit2:odenen elle 0 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d40-c5-s130-sus-bilinen-sinir k1:kart:KQ8:taksit3:odenen elle 0 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d40-c5-s130-sus-bilinen-sinir k1:hareket:q8x:kalan elle 30000 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d40-c5-s130-sus-bilinen-sinir k1:takvim:hareket:q8x elle \"yok\" · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d40-c5-s130-sus-bilinen-sinir k1:fatura:Q8F:acik elle 30000 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d68-c5c-sk59-taksitli-fatura-kart k1:cari:Y1:gecikmis elle 90000 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d68-c5c-sk59-taksitli-fatura-kart k1:cari:Y1:acikToplam elle 90000 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d68-c5c-sk59-taksitli-fatura-kart k1:cari:Y1:acikEsitBakiye elle true · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d68-c5c-sk59-taksitli-fatura-kart k1:fatura:Y1F:acik elle 30000 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d68-c5c-sk59-taksitli-fatura-kart k1:takvim:fatura:Y1F elle \"yok\" · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d68-c5c-sk59-taksitli-fatura-kart k1:hareket:y1x:kalan elle 30000 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d68-c5c-sk59-taksitli-fatura-kart k1:takvim:hareket:y1x elle \"yok\" · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d68-c5c-sk59-taksitli-fatura-kart k1:vadeTakip:hareket:y1x elle \"yok\" · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d68-c5c-sk59-taksitli-fatura-kart k1:projeksiyon:hareket:y1x elle \"yok\" · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d68-c5c-sk59-taksitli-fatura-kart k1:kart:KY1:odenen elle 30000 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d68-c5c-sk59-taksitli-fatura-kart k1:kart:KY1:kalan elle 60000 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d68-c5c-sk59-taksitli-fatura-kart k1:kart:KY1:taksit1:odenen elle 30000 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d68-c5c-sk59-taksitli-fatura-kart k1:kart:KY1:taksit2:odenen elle 0 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d68-c5c-sk59-taksitli-fatura-kart k1:kart:KY1:taksit3:odenen elle 0 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d68-c5c-sk59-taksitli-fatura-kart k1:cari:Y3:gecikmis elle 105000 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d68-c5c-sk59-taksitli-fatura-kart k1:cari:Y3:acikToplam elle 105000 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc33-b33/kanit/2026-11-28/kc33-elle-ilk.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ad0a1ecaa0c12c221",
+  "ham_cikti_sha256": "77266dced6676dc593833f056d22deaddbc9ec885d3f6856001e88e0632fa3ef",
+  "ham_cikti_bayt": 6446
+}
