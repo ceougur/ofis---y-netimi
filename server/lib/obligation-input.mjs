@@ -169,7 +169,47 @@ export function createObligationInput({ store }) {
       if (row.expectedDate) promises.set(row.id, row.expectedDate);
     }
     const lockAt = lockResolver();
-    return { schedules, dueDates, promises, doubtful: doubtful || doubtfulRecordsOf(accountId ? [accountId] : null), lockAt, linkTimes: lockAt.active ? linkTimesOf(accountId) : new Map(), linkMoments: lockAt.active ? chequeLinkMoments(accountId) : new Map() };
+    return { schedules, dueDates, promises, doubtful: doubtful || doubtfulRecordsOf(accountId ? [accountId] : null), lockAt, linkTimes: lockAt.active ? linkTimesOf(accountId) : new Map(), linkMoments: lockAt.active ? chequeLinkMoments(accountId) : new Map(), lockNow: lockNowOf(), posRefunds: posRefundsOf(accountId) };
+  }
+  // 2.5.1 KİLİT PAKETİ TUR 2 — S-T4-1-K = A (lib/obligation-queue.mjs bondLockOf): GÜNCEL Dönem Kilidi günü ayarın kendisinden (lib/period.mjs LOCK_KEY — denetim izi kaybolmuş eski veride de);
+  // geçersiz / boş → "". Tek satırlık okuma (önbellek yok: kilit yazımı bu satırı değiştirir).
+  function lockNowOf() {
+    try {
+      const value = String(store.get("SELECT value FROM settings WHERE key = 'ledger.lockedUntil'")?.value || "");
+      return /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : "";
+    } catch {
+      return "";
+    }
+  }
+  // 2.5.1 KİLİT PAKETİ TUR 2 — S-SUR-1 = B (lib/obligation-queue.mjs withPosRefunds): Banka › POS İşlemleri › İade'nin (ve aynı satırı yazan cari POS İadesi yollarının) cari satırı → iade
+  // edilen ASIL tahsilatın defter satırı. Zincir: iade satırı (account_entries; Ödeme, Kredi Kartı yolu, elle, Kapatılacak Fatura / Geri Ödenen İade bağı YOK) → işlem başlığı (fin_events,
+  // src_table / src_id) → POS İadesi kaydı (pos_sales kind 'refund', etkin, origin_id dolu) → asıl POS satışı (pos_sales kind 'sale') → onun işlem başlığı → asıl tahsilat satırı
+  // (account_entries: cari tahsilatı ya da fatura peşini; plan_entries: taksit kartı tahsilatı — `plan-entry:` önekli). Kaynaksız (Eski Satış) iade ve belgeli iade (iade faturası, stok iadesi —
+  // mal iadesi) eşleşmez: ayrı kalem / belgenin kendi kuralı (bugünkü gibi). Sorgu POS İadesi kayıtlarından sürülür (birincil anahtarlarla; ders 47 — öğe başına okuma yok); POS tabloları
+  // yoksa (göç öncesi veri) boş. Dönüş: Map(iade satırı → asıl satır).
+  function posRefundsOf(accountId = null) {
+    const out = new Map();
+    try {
+      if (!store.get("SELECT 1 AS found FROM pos_sales WHERE kind = 'refund' AND status = 'active' AND origin_id <> '' LIMIT 1")) return out;
+      const rows = store.all(
+        `SELECT r.id AS refundId, oe.src_table AS tbl, oe.src_id AS src
+           FROM pos_sales rs
+           JOIN fin_events re ON re.id = rs.event_id AND re.src_table = 'account_entries'
+           JOIN account_entries r ON r.id = re.src_id
+           JOIN pos_sales os ON os.id = rs.origin_id AND os.kind = 'sale' AND os.status = 'active'
+           JOIN fin_events oe ON oe.id = os.event_id
+          WHERE rs.kind = 'refund' AND rs.status = 'active' AND rs.origin_id <> '' AND r.kind = 'out' AND r.method = 'card' AND r.source = ''
+            AND COALESCE(r.invoice_id, '') = '' AND COALESCE(r.refund_of, '') = ''${accountId ? " AND r.account_id = ?" : ""}`,
+        ...(accountId ? [accountId] : []),
+      );
+      for (const row of rows) {
+        if (row.tbl === "account_entries" && row.src) out.set(row.refundId, row.src);
+        else if (row.tbl === "plan_entries" && row.src) out.set(row.refundId, `plan-entry:${row.src}`);
+      }
+    } catch {
+      return new Map(); // POS / işlem tabloları yok (göç öncesi veri)
+    }
+    return out;
   }
   // Ç5-B tur 2a (O-1, karar (3) — "kilitten sonraki bağ"): bağın KURULDUĞU an. Bağ (Kapatılacak Fatura, "Hangi Taksite") kaydın düzeltilmesiyle kurulduysa / değiştiyse an,
   // bağı değiştiren son düzeltmenin denetim izindeki anıdır (account.entry.updated: önceki ↔ yeni invoiceId; plan.entry.updated: önceki ↔ yeni itemId); değişmediyse kaydın
@@ -227,7 +267,7 @@ export function createObligationInput({ store }) {
     }
     return out;
   }
-  const withExtras = (input, extras, accountId) => ({ ...input, schedules: extras.schedules, dueDates: extras.dueDates, promises: extras.promises, doubtfulRecords: extras.doubtful.get(accountId) || [], lockAt: extras.lockAt, linkTimes: extras.linkTimes, linkMoments: extras.linkMoments });
+  const withExtras = (input, extras, accountId) => ({ ...input, schedules: extras.schedules, dueDates: extras.dueDates, promises: extras.promises, doubtfulRecords: extras.doubtful.get(accountId) || [], lockAt: extras.lockAt, linkTimes: extras.linkTimes, linkMoments: extras.linkMoments, lockNow: extras.lockNow, posRefunds: extras.posRefunds });
   // Bir carinin kapama girdisi (tek carili yol): carinin defteri + faturaları + bağlar (paymentStates ve entryStates aynı kuralla).
   // withDue (2.5.0 İzleyen tur 2, §20.2): kapama defterinin kapsam seçimi (lib/cover-scope.mjs) elle borcun Vade Tarihi'ni de okur — kuyruk girdisi dueDates'i ekten (withExtras) alır;
   // kapama defteri tek başına kurulurken (routes/invoices.mjs settledFor) carinin vadeli elle satırları burada okunur (obligationExtras'ın tek cari sorgusunun vade kısmı).

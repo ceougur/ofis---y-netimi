@@ -55,9 +55,10 @@ export function lockHistory(rows = []) {
   }
   return out;
 }
-/** Verilen kayıt anındaki kilit günü (o andan önceki son kilit kaydı; yoksa ""). B12 (yazım anındaki kilit) — göç yerine iz okuması. */
+/** Verilen kayıt anındaki kilit günü (o andan önceki son kilit kaydı; yoksa ""). B12 (yazım anındaki kilit) — göç yerine iz okuması. Yalnız karşılıksız evrakta (S11 / S18 / S19)
+ *  yazım anı esastır; bağlar (karar (3)) 2.5.1'den beri bondLockOf ile (bağın TARİHİ + GÜNCEL kilit). values: izde konmuş kilit günleri (artan, tekil — bondLockOf okur). */
 export function lockAtOf(history = []) {
-  if (!history.length) return Object.assign(() => "", { active: false });
+  if (!history.length) return Object.assign(() => "", { active: false, values: [] });
   return Object.assign(at => {
     const when = String(at || "");
     let value = "";
@@ -66,7 +67,69 @@ export function lockAtOf(history = []) {
       value = row.value;
     }
     return value;
-  }, { active: true });
+  }, { active: true, values: [...new Set(history.map(row => row.value).filter(Boolean))].sort() });
+}
+/**
+ * 2.5.1 KİLİT PAKETİ TUR 2 — S-T4-1-K = A (KULLANICI KARARIYLA ÖNERİ UYGULANDI 28.11 00:40 UTC — 27.11 20:26 yetkisi, AYNEN: "bir süre ekran başında olmayacağım. sorularına baş mimar
+ * önerilerini uygula"; öneri: "bağ için tarih + güncel kilit — devir planı ≤K ayrımını tarihle yapıyor; 'Ocak tahsilatı girildikten sonra Aralık kilidi' sık durumunda bugün devirli ≠ devirsiz;
+ * karşılıksız çek (S19) yazım anında kalır"). Karar (3)'ün (karar 28 = A, S-T4-1 = A) bağ için kilit sınırı: bağın YAZILDIĞI andaki kilit DEĞİL — bağın TARİHİNDEN önceki son kilit günü,
+ * GÜNCEL kilitle sınırlı. Kural bağın tarihi > dönen gün ve hedef ≤ dönen gün iken uygulanır; ölçüm o günde yapılır.
+ *   - kilit sonradan konmuş (bağ kilitten ÖNCE yazılmış, tarihi kilitten sonra) → kural (tarih + güncel kilit);
+ *   - kilit kaldırılmış → "" (bağ önceliği, karar (2));
+ *   - kilit geriye alınmış → güncel kilit (ör. 30.06): ölçüm o günde;
+ *   - kilit İLERİ alınmış (bağın tarihi de artık kilitli): bağın tarihinden önceki son kilit günü (ör. 31.12) — kilitli dönemin kilit anındaki kapanışı ileri almayla değişmez (bugünkü
+ *     davranış AYNEN; kararın sorusunda yoktu → rapor 'KULLANICIYA SORULMALI', öneri bu okuma; devirde K sonrası kilit devirli = devirsiz'i bozmasın diye).
+ * Güncel kilit girdinin `lockNow`'undan (lib/obligation-input.mjs — ayarın kendisi; iz kaybında da), yoksa izin son değerinden; kilit günleri izden (lockAt.values) + güncel kilit.
+ */
+export function bondLockOf(input = {}) {
+  const lockAt = typeof input.lockAt === "function" ? input.lockAt : null;
+  const now = input.lockNow !== undefined && input.lockNow !== null ? String(input.lockNow || "") : lockAt ? String(lockAt("\uffff") || "") : "";
+  if (!now) return () => "";
+  const values = [...new Set([...(lockAt?.values || []), now].filter(Boolean))].sort();
+  return date => {
+    const day = String(date || "");
+    let best = "";
+    for (const value of values) {
+      if (value >= day) break;
+      best = value;
+    }
+    return best && best > now ? now : best;
+  };
+}
+/**
+ * 2.5.1 KİLİT PAKETİ TUR 2 — S-SUR-1 = B (KULLANICI KARARI 27.11 16:16 UTC, AYNEN: "önerilerini uygula açık sorulara" — "POS ile alınmış tahsilatın kısmi iadesi iade edilen tahsilatı azaltır,
+ * tahsilatın kapattığı fatura o kadar yeniden açılır, kendi vadesiyle"). Banka › POS İşlemleri › İade'nin cari satırı (Ödeme, Kredi Kartı yolu, asıl POS satışına bağlı — lib/obligation-input.mjs
+ * posRefundsOf: iade satırı → asıl tahsilat satırı) kuyrukta AYRI borç kalemi değildir: asıl tahsilatın tutarından düşülür (tahsilatın kapattığı fatura / taksit kendi vadesiyle yeniden açılır), iade
+ * satırı o kadar küçülür (asıl tahsilatı aşan kısmı — olmamalı — ayrı kalem kalır). Önce ölçüldü (kilit2 rapor §3): POS İşlemleri yolu AYRI kalemdi (S-SUR-1'in A'sı), kartın kendi geri ödemesi B.
+ * S-KD3-1 = a (27.11 22:43 UTC): asıl tahsilat kilitli dönemde (bondLockOf'un iade günündeki kilidi ve öncesinde), iade kilitten SONRA → AYRI kalem kalır (kilitli dönem değişmez).
+ * Bakiye değişmez (iki satırın farkı aynı); hareketler (cari ekstresi, kasa / banka, defter) değişmez — yalnız tek borç sırasının girdisi. Dönüş: girdi (değişiklik yoksa AYNI nesne).
+ */
+export function withPosRefunds(input) {
+  const pairs = input?.posRefunds;
+  if (!pairs?.size) return input;
+  const lines = input.lines || [];
+  const byId = new Map(lines.map(line => [line.id, line]));
+  const bondLock = bondLockOf(input);
+  const used = new Map();
+  const cut = new Map();
+  for (const line of lines) {
+    const originId = pairs.get(line.id);
+    const origin = originId ? byId.get(originId) : null;
+    if (!origin || !(cents(line.debit) > 0) || !(cents(origin.credit) > 0)) continue;
+    const lock = bondLock(line.date);
+    if (lock && origin.date <= lock) continue; // S-KD3-1 = a: kilitli dönemdeki tahsilatın kilitten sonraki iadesi ayrı kalem
+    const take = Math.min(cents(line.debit), cents(origin.credit) - (used.get(originId) || 0));
+    if (!(take > 0)) continue;
+    used.set(originId, (used.get(originId) || 0) + take);
+    cut.set(line.id, take);
+  }
+  if (!cut.size) return input;
+  const next = lines.map(line => {
+    if (cut.has(line.id)) return { ...line, debit: roundMoney((cents(line.debit) - cut.get(line.id)) / 100), posRefundNetted: roundMoney(cut.get(line.id) / 100) };
+    if (used.has(line.id)) return { ...line, credit: roundMoney((cents(line.credit) - used.get(line.id)) / 100), posRefunded: roundMoney(used.get(line.id) / 100) };
+    return line;
+  });
+  return { ...input, lines: next };
 }
 
 // S2 anahtarı: vade ↑ → belge tarihi ↑ → kayıt anı ↑ → yazım sırası ↑ → alt sıra (taksit no).
@@ -106,7 +169,8 @@ export function calendarState({ vade, promise = "", day }) {
  */
 export function buildObligations(given) {
   // 2.5.0 İzleyen tur 2 (S241 = A; §20.1): Düzenle azalışları faturaya gelen iade gibi (lib/cover-scope.mjs withEditCuts); yapay belgeler sonuçtan silinir.
-  const input = withEditCuts(given);
+  // 2.5.1 S-SUR-1 = B: POS İşlemleri iadesi asıl tahsilattan düşer (withPosRefunds).
+  const input = withPosRefunds(withEditCuts(given));
   const pieces = implicitRefunds(input);
   const side = runQueue(input, "side", pieces);
   const net = runQueue(input, "net", pieces);
@@ -367,14 +431,10 @@ function runQueue(input, mode, pieces) {
 function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced = null, endCover = "", prepaid = null, settle = false, extraCap = null, cutList: cutRows = null, pairMoney = true } = {}) {
   // §19.2: bu geçişin iade kesintileri (ön geçişte yalnız o anda bilinen iadeler; asıl geçişte hepsi).
   const cutList = cutRows || returnCutsOf(input);
-  const { lines = [], invoices = [], links = new Map(), chequeEvents = new Map(), reversals = new Map(), offsets = [], schedules = new Map(), dueDates = new Map(), promises = new Map(), lockAt = () => "", linkTimes = new Map(), linkMoments = new Map() } = input;
-  // Bağın kurulduğu an (O-1): düzeltmeyle kurulan / değişen bağda düzeltmenin anı, öbür durumda kaydın anı (routes/invoices.mjs linkTimesOf). Çek / senet satırında KESİN an
-  // (tur 2b-1 ORTA-1; routes/invoices.mjs chequeLinkMoments): evrak düzeltmesi satırı yeniden yazsa da bağ değişmediyse an değişmez.
-  const linkedAt = (lineId, at) => {
-    if (linkMoments.has(lineId)) return linkMoments.get(lineId);
-    const edited = linkTimes.get(lineId) || "";
-    return edited > String(at || "") ? edited : String(at || "");
-  };
+  const { lines = [], invoices = [], links = new Map(), chequeEvents = new Map(), reversals = new Map(), offsets = [], schedules = new Map(), dueDates = new Map(), promises = new Map(), lockAt = () => "" } = input;
+  // 2.5.1 S-T4-1-K = A (bondLockOf): bağın kilit sınırı bağın TARİHİNDEN ve GÜNCEL kilitten — önceden bağın kurulduğu ANDAKİ kilitten (O-1: düzeltmeyle kurulan bağda düzeltmenin anı;
+  // linkTimes / linkMoments). Karşılıksız evrak (S11 / S18 / S19) yazım anında kalır (aşağıda lockAt(bounce.at)).
+  const bondLock = bondLockOf(input);
   const byId = new Map(invoices.map(invoice => [invoice.id, invoice]));
   const planOwner = new Map(invoices.filter(invoice => invoice.planId).map(invoice => [invoice.planId, invoice.id]));
   const sorted = [...lines].sort((a, b) => (a.date === b.date ? String(a.at || "").localeCompare(String(b.at || "")) : a.date < b.date ? -1 : 1));
@@ -600,7 +660,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     const a = itemByKey.get(`inv:${offset.invoiceId}`);
     const b = offset.counterType === "invoice" ? itemByKey.get(`inv:${offset.counterId}`) : itemByKey.get(`line:${offset.counterId}`);
     if (!a || !b) continue;
-    const lock = lockAt(offset.createdAt || offset.date);
+    const lock = bondLock(offset.date);
     let take = Math.min(amount, a.left, b.left);
     if (lock && a.date <= lock && lockCaps?.has(`off:${offset.id}`)) take = Math.min(take, linkCap({ id: `off:${offset.id}` }, a));
     else if (lock && a.date <= lock && !lockCaps) lockLinks.push({ id: `off:${offset.id}`, targetKey: a.key, lock });
@@ -661,7 +721,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
       if (order === 3 && deferred(link) !== late) continue;
       const target = itemByKey.get(link.targetKey);
       if (!target || target === link.from) continue;
-      const lock = link.lockable ? lockAt(linkedAt(link.from.lineId, link.from.at)) : "";
+      const lock = link.lockable ? bondLock(link.from.date) : "";
       // §19.2 (sıra 4) / §22 (sıra 3): kartça tutulan kısım. Sıra 3 bağı tutulan yüzünden kesildiyse aynı faturada sıra 4 de onu korur (iade kartın kısmını kapatmasın — kart para dışı kırpılırdı).
       const held = order === 4 ? Math.max(holds.get(target.key) || 0, capped.has(target.key) ? linkHolds.get(target.key) || 0 : 0) : order === 3 ? linkHolds.get(target.key) || 0 : 0;
       const avail = Math.max(0, Math.min(target.left - held, link.from.left));
@@ -704,7 +764,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
       if (!inst) continue;
       const own = { key: `card:${card.planId}:${p.line.id}`, lineId: `card:${card.planId}`, line: { id: p.line.id, date: p.line.date, label: p.line.label || "Taksit Tahsilatı", note: p.line.note || "", method: p.line.method || "" }, left: p.amount, closures: [], date: p.line.date };
       let take = Math.min(inst.left, p.amount);
-      const lock = lockAt(linkedAt(p.line.id, p.line.at));
+      const lock = bondLock(p.line.date);
       const linkId = `card:${card.planId}:${inst.key}:${p.line.id}`;
       if (lock && inst.date <= lock) {
         if (lockCaps?.has(linkId)) take = Math.min(take, linkCap({ id: linkId }, inst));
@@ -738,11 +798,12 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
       }
     }
     const last = card.payments.filter(p => p.amount > 0).at(-1)?.line || card.payments.at(-1).line;
-    // Bağlı tahsilatın kilitle kesilen ya da taksitini aşan payı kartın öbür tahsilatlarına katılır: o payın bağı bağlı tahsilatın bağ anındadır (düzeltmeyle değiştiyse sonra).
-    const lock = lockAt(card.payments.reduce((max, p) => {
-      const when = p.targeted !== undefined ? linkedAt(p.line.id, p.line.at) : "";
+    // Bağlı tahsilatın kilitle kesilen ya da taksitini aşan payı kartın öbür tahsilatlarına katılır. 2.5.1 S-T4-1-K = A: havuzun bağ günü havuzdaki en geç tahsilatın TARİHİ (önceden
+    // en geç yazım / bağ anı).
+    const lock = bondLock(card.payments.reduce((max, p) => {
+      const when = p.targeted !== undefined ? String(p.line.date || "") : "";
       return when > max ? when : max;
-    }, String(last.at || "")));
+    }, String(last.date || "")));
     // Bağlı tahsilat varken (karar (3) ölçümü): ölçüm geçişinde bağlı tahsilatın kilitle kesilen payı kartın öbür tahsilatlarına katılır — o pay da kilitli dönemde bağsız
     // kapanmış taksiti yeniden açmasın diye kartın kilitli dönemdeki BÜTÜN taksitleri ilk geçişte ölçüme yazılır (yalnız ulaşılanlar değil).
     if (lock && !lockCaps && card.payments.some(p => p.targeted !== undefined)) for (const inst of ordered) if (inst.date <= lock) lockLinks.push({ id: `card:${card.planId}:${inst.key}`, targetKey: inst.key, lock });
@@ -1124,7 +1185,8 @@ export function doubtfulBefore(given, { lineId, include = null } = {}) {
     if (forced === true || forced === false) return forced;
     return eventOrder(keyOf(line), edge) < 0;
   });
-  const part = { ...input, lines: kept };
+  // 2.5.1 S-SUR-1 = B: kesitin kendi satırlarıyla (kesitten sonraki iade asıl tahsilatı azaltmaz).
+  const part = withPosRefunds({ ...input, lines: kept });
   const net = runQueue(part, "net", implicitRefunds(part));
   // Satırın kapattığı tutarlar kalemlerin kalanına geri eklenir (yalnız şüpheli dağılımı için; kuyruğun çıktısı değişmez).
   const own = new Map();
