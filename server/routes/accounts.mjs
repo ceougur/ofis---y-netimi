@@ -210,6 +210,9 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     // Kalan haritası kartın "ekran eki"dir (entryStates; kuyruk bir kez kurulur, sonuç verilir): eki hata verirse cari kartı da hata verir (2.4.9 whatsapp-elle-alici §13 b).
     const remaining = tyk ? (invoiceModule().entryStates ? invoiceModule().entryStates(account.id, ledger.lines, tyk) : tyk.entries) : null;
     if (remaining) for (const entry of entries) if (isManualDue(entry)) entry.remaining = remaining.get(entry.id)?.remaining ?? roundMoney(Number(entry.amount) || 0);
+    // 2.5.1 KİLİT PAKETİ TUR 2 — BM (d) (karar 28 = A "program bunu kayıtta yazar"): faturaya bağlı ödemenin kilit sınırıyla faturaya YAZILAMAYAN kısmı (tek borç sırası — lockCuts);
+    // hareket satırında kısa not. Yalnız varsa.
+    if (tyk?.lockCuts?.size) for (const entry of entries) if (tyk.lockCuts.has(entry.id)) entry.lockCut = tyk.lockCuts.get(entry.id).amount;
     // Birleşik tur 8 (S142 = A): özetin durum etiketi, geciken taksit sayısı ve sıradaki taksiti de kart penceresinin görünümünden (routes/plans.mjs queueSummaryOf); kartın kendi
     // hesabı totals.ownPaid / ownRemaining'de durur.
     const shownOf = shown && tyk && plans()?.queueSummaryOf ? plan => plans().queueSummaryOf(plan, tyk) : () => null;
