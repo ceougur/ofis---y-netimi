@@ -1313,13 +1313,6 @@ function assemble(input, side, net) {
     viewItems.push({ key: item.key, kind: item.kind, side: item.sign > 0 ? "receivable" : "payable", lineId: item.lineId || "", invoiceId: item.invoiceId || "", planId: item.planId || "", itemId: item.itemId || "", seq: item.seq || 0, origin: item.line?.origin || (item.planId ? "plan" : ""), lineKind: item.line?.kind || "", date: item.date, vade: item.vade, at: item.at, rank: item.rank, sub: item.sub, amount: tl(item.amount), remaining: tl(remaining), promise: item.promise || "", due: Boolean(item.due), doubtful: tl(held.get(item.key) || 0) });
   }
   viewItems.sort(s2);
-  // 2.5.1 KİLİT PAKETİ TUR 2 — BM (d): kilit sınırıyla kesilen bağlar (fatura durumu görünümü — fatura kartının kapatanlarıyla aynı kuyruk): ödeme satırı → { amount, invoiceId };
-  // fatura → [{ id, date, label, amount }] (aşağıda out satırında lockCuts).
-  const lockCuts = new Map();
-  for (const item of side.items) for (const row of item.lockCuts || []) if (row.payer?.lineId) {
-    const was = lockCuts.get(row.payer.lineId);
-    lockCuts.set(row.payer.lineId, { amount: tl((was ? cents(was.amount) : 0) + row.amount), invoiceId: item.invoiceId || "" });
-  }
   const entries = new Map();
   for (const item of net.items) {
     if (!item.lineId || !item.due || item.kind === "invoice" || item.kind === "installment" || item.kind === "plan-rest" || item.kind === "pseudo") continue;
@@ -1365,7 +1358,9 @@ function assemble(input, side, net) {
   // prepaidPasses (tanı; Ç5-B kapanış düzeltmesi): S101 ön ödeme ölçümünün geçiş sayısı (iki görünümün büyüğü) ve yakınsayıp yakınsamadığı (false → güvenli kapanış uygulandı).
   for (const [id, row] of out) {
     const doc = side.itemByKey.get(`inv:${id}`);
-    if (doc?.lockCuts?.length) row.lockCuts = doc.lockCuts.map(cut => ({ id: cut.payer?.line?.id || cut.payer?.lineId || "", date: cut.payer?.line?.date || cut.payer?.date || "", label: cut.payer?.line?.label || "", amount: tl(cut.amount) }));
+    // 2.5.1 KİLİT PAKETİ TUR 2 — BM (d): kilit sınırıyla kesilen bağlar fatura satırında (fatura durumu görünümü — kapatanlarla aynı kuyruk); ödeme satırının notu buradan türetilir
+    // (routes/accounts.mjs). Kuyruğun üst düzey alanları DEĞİŞMEZ (supheli-kuyruk-defter-250 alan bekçisi).
+    if (doc?.lockCuts?.length) row.lockCuts = doc.lockCuts.map(cut => ({ id: cut.payer?.lineId || cut.payer?.line?.id || "", date: cut.payer?.line?.date || cut.payer?.date || "", label: cut.payer?.line?.label || "", amount: tl(cut.amount) }));
   }
-  return { invoices: out, entries, lockCuts, items: viewItems, invoiceNet, installments, doubtful: { amount: tl(doubtful.amount), items: doubtful.items }, overdue, coverage, prepaidPasses: { count: Math.max(side.prepaidPasses || 0, net.prepaidPasses || 0), stable: side.prepaidStable !== false && net.prepaidStable !== false } };
+  return { invoices: out, entries, items: viewItems, invoiceNet, installments, doubtful: { amount: tl(doubtful.amount), items: doubtful.items }, overdue, coverage, prepaidPasses: { count: Math.max(side.prepaidPasses || 0, net.prepaidPasses || 0), stable: side.prepaidStable !== false && net.prepaidStable !== false } };
 }
