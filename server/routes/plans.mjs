@@ -8,9 +8,11 @@ import { matrixText, parseAmount, roundMoney } from "../lib/money.mjs";
 import { toMinor } from "../lib/minor.mjs";
 import { bankForm } from "../lib/bank/module-ref.mjs";
 import { posMetaOf } from "../lib/bank/pos.mjs";
+import { writeOffBalanceGuard } from "../lib/bank/doubtful.mjs";
 import { canUser } from "../lib/permissions.mjs";
 import { allocate, dayText, daysUntil, distribute, isoDay, mapHeaders, parseDay } from "../lib/plans.mjs";
 import { createAccountLines } from "../lib/account-lines.mjs";
+import { itemNumbers, itemText, numberedView, planItemNumbers, withNo } from "../lib/plan-item-no.mjs";
 import { waivesRemaining, waivesSql } from "../lib/accounts.mjs";
 import { extractSchedules, spreadPaid } from "../lib/insight/schedules.mjs";
 import { tabContext } from "../lib/insight/dues.mjs";
@@ -428,11 +430,12 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     return result ? new Map([[accountId, result]]) : null;
   }
   // Kart ekranı (GET): kartın kendi hesabı + kuyruk görünümü.
+  // 2.5.1 Mİ (S-Mİ1-1 = A): pencerenin, makbuzun ve kart ekstresinin taksit numarası görünen numara (lib/plan-item-no.mjs; kartın kendi vadesinden — shaped.items).
   const detailView = (id, user) => {
     const plan = planRow(id);
     const shaped = shape(plan, user);
     const view = withQueue(plan, shaped, queueFor(plan.accountId));
-    return view === shaped ? shaped : { ...shaped, ...view };
+    return numberedView(view === shaped ? shaped : { ...shaped, ...view }, itemNumbers(shaped.items));
   };
   // 2.5.0 Ç7b aday düzeltme turu (YB-1): kart penceresinin GÖSTERDİĞİ kalan (detailView ile aynı kural — S129 = A tek kuyruk: totals.remaining) işlemin İÇİNDE, güncel kartla.
   // Önceden denetim detail() → shape() okuyordu: işlem içinde kuyruk kurulmadığı için kartın KENDİ hesabı (allocate) çıkıyordu — cari kartından tahsilat girilmiş kartta pencere
@@ -552,7 +555,8 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
         status: plan.status,
         state: ledger.state,
         totals: ledger.totals,
-        next: ledger.next,
+        // 2.5.1 Mİ (S-Mİ1-1 = A): Taksitler listesinin (ekran + PDF) "N. taksit"i görünen numara.
+        next: withNo(ledger.next, itemNumbers(items.get(plan.id) || [])),
         itemCount: ledger.items.length,
       });
     }
@@ -611,7 +615,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
         tl(plan.totals.total),
         tl(plan.totals.paid),
         tl(plan.totals.remaining),
-        plan.next ? `${dayText(plan.next.dueDate)} · ${plan.next.seq}. taksit` : "",
+        plan.next ? `${dayText(plan.next.dueDate)} · ${itemText(plan.next.no)}` : "",
         `${STATE_TEXT[plan.state] || ""}${plan.totals.overdueCount ? ` · ${plan.totals.overdueCount} taksit geciken` : ""}${plan.totals.overdueRest ? ` · taksitlendirilmemiş kalan ${tl(plan.totals.overdueRest)} geciken` : ""}`,
         plan.note || "",
       ]),
@@ -976,6 +980,8 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
         const paid = roundMoney(entriesOf(previous.id).reduce((sum, e) => sum + (e.kind === "in" ? Number(e.amount) || 0 : -(Number(e.amount) || 0)), 0));
         assertCoverable(accountId, roundMoney(input.total - paid), user, previous.id);
       }
+      // 2.5.1 M2 tur 4 — S-DKM2T3-1 = A (aynı sınıf: kartın tutarının düşürülmesi / başka cariye taşınması Borç Yaz'ın tutar düşürmesiyle aynı sayıları verir): eski cari eksiye düşerse ret.
+      const writeOffGuard = moneyChange && previous.accountId ? writeOffBalanceGuard(store, previous.accountId, { action: "plan-edit" }) : null;
       store.run(
         `UPDATE plans SET ${FREEZE_CLOSE}, account_id = ?, ref_no = ?, registered_on = ?, case_key = ?, case_source = ?, case_title = ?, group_id = ?, subgroup_id = ?, name = ?, note = ?, phone = ?, total = ?, status = ?, updated_by = ?, updated_at = ? WHERE id = ?`,
         accountId, input.refNo, input.registeredOn, input.caseKey, input.caseSource, input.caseTitle, input.groupId, input.subgroupId, input.name, input.note, input.phone, input.total, status, user.id, now(), previous.id,
@@ -990,6 +996,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
         const eventIds = store.all("SELECT DISTINCT event_id AS id FROM plan_entries WHERE plan_id = ? AND event_id <> ''", previous.id).map(row => row.id);
         if (eventIds.length) bank.post({ user, module: "plans", op: "assign", prev: { accountId: previous.accountId }, write: ctx => ctx.affected(eventIds) });
       }
+      writeOffGuard?.check();
       audit(user, "plan.updated", previous.id, { previous: { name: previous.name, total: previous.total, status: previous.status, accountId: previous.accountId }, ...input, accountId, status });
       return detail(previous.id, user);
     });
@@ -1020,8 +1027,12 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     cash?.guardRemove?.(store.all("SELECT kind, amount, method, date FROM plan_entries WHERE plan_id = ? AND opening = 0 AND cheque_id = ''", plan.id), url.searchParams.get("cashForce") === "1", "Bu kart silinince tahsilat ve iadeleriyle birlikte");
     // Kart silme de merkezi para yazımından geçer (K6; bank.post op 'delete'): kartın nakit hareketleri Kasa'dan düşer.
     const remove = () => {
+      // 2.5.1 M2 tur 4 — S-DKM2T3-1 = A ("taksit kartı silme de aynı sınıf — ölçülür, aynı kuralla ele alınır"; ölçüm: kart silinince Borç Yaz silmesiyle aynı sayılar): Değersiz Alacak satırı olan
+      // caride kartın silinmesi cariyi eksiye götürüyorsa fatura iptaliyle aynı ret (lib/bank/doubtful.mjs writeOffBalanceGuard).
+      const writeOffGuard = plan.accountId ? writeOffBalanceGuard(store, plan.accountId, { action: "plan-delete" }) : null;
       // Yumuşak silme: taksitler ve hareketler yerinde durur; yönetim panelinden geri yüklenir. Kasa'dan düşer.
       store.run("UPDATE plans SET deleted_by = ?, deleted_at = ? WHERE id = ?", user.id, now(), plan.id);
+      writeOffGuard?.check();
       audit(user, "plan.deleted", plan.id, { name: plan.name, total: plan.total });
     };
     // Birleşik tur 8 (DK-B7 ORTA-1; BAŞ MİMAR KARARI 13.11 09:54): silinirken görünürlüğü kalkan nakit satırlarının özeti Silinenler için yazılır (lib/cash-opening.mjs recordingHidden).
@@ -1036,6 +1047,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     const plan = planRow(params.id);
     const body = await readJson(req);
     const result = store.tx(() => {
+      let writeOffGuard = null;
       const total = body.total === undefined || body.total === "" ? plan.total : amountOf(body.total, "Toplam tutar");
       if (roundMoney(total) !== roundMoney(Number(plan.total) || 0)) {
         // v2.0.23 (2. gözden geçirme): Otomatik Dağıt da kartın toplamını değiştirir; Düzenle'deki denetimler burada da geçerli
@@ -1044,10 +1056,15 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
         if (!plan.coversBalance) period?.assertOpen(plan.registeredOn, "Bu kartın Kayıt Tarihi");
         else if (total > roundMoney(Number(plan.total) || 0) + 0.005) throw new HttpError(409, GROW_COVER, { code: "cover-grow" });
         assertCloseOpen(plan.id, "Kartın tutarı değiştirilemez.");
+        // 2.5.1 M2 tur 5 — ORTA-A (dar kontrol DK-M2T4; BAŞ MİMAR KARARI 28.11 08:22: "Kararın metni kart toplamını düşüren her yolu kapsıyor"): S-DKM2T3-1 = A (28.11 04:49 UTC — KULLANICI
+        // KARARIYLA ÖNERİ UYGULANDI, 20:26 yetkisi; AYNEN: "taksit kartı silme de aynı sınıf — ölçülür, aynı kuralla ele alınır") — Otomatik Dağıt kartın toplamını değiştiriyorsa kart
+        // düzenlemesiyle AYNI denetim: yazımdan ÖNCE kurulur, kart ve taksitler yazıldıktan SONRA denetlenir; ret işlemin içinde (store.tx) — hiçbir şey yazılmaz. Dönem kilidi önce (yukarıda).
+        writeOffGuard = plan.accountId ? writeOffBalanceGuard(store, plan.accountId, { action: "plan-distribute" }) : null;
         store.run(`UPDATE plans SET ${FREEZE_CLOSE}, total = ?, updated_by = ?, updated_at = ? WHERE id = ?`, total, user.id, now(), plan.id);
       }
       const items = distributionInput(body, total, plan.registeredOn);
       replaceItems(plan.id, items);
+      writeOffGuard?.check();
       audit(user, "plan.distributed", plan.id, { total, count: items.length, firstDue: items[0].dueDate });
       return detail(plan.id, user);
     });
@@ -1203,8 +1220,10 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     }
     if (itemId) {
       const entries = entriesOf(planId).filter(entry => entry.id !== exceptId);
-      const item = allocate({ total: row.total, status: row.status }, itemsOf(planId), entries, { today: today() }).items.find(candidate => candidate.id === itemId);
-      if (item && toMinor(item.remaining) <= 0) throw new HttpError(409, `Seçilen ${item.seq}. taksit ödendi (kalan ${tl(0)}); tahsilatı açık bir taksite ya da "En Eski Açık Taksite (önerilen)" seçeneğiyle yazın.`, { code: "installment-paid", planId, itemId, seq: item.seq });
+      const rows = itemsOf(planId);
+      const item = allocate({ total: row.total, status: row.status }, rows, entries, { today: today() }).items.find(candidate => candidate.id === itemId);
+      const no = item ? itemNumbers(rows).get(item.id) : null;
+      if (item && toMinor(item.remaining) <= 0) throw new HttpError(409, `Seçilen ${no}. taksit ödendi (kalan ${tl(0)}); tahsilatı açık bir taksite ya da "En Eski Açık Taksite (önerilen)" seçeneğiyle yazın.`, { code: "installment-paid", planId, itemId, seq: item.seq, no });
     }
   }
   // v2.0.24 (mutabakat bulgusu): faturanın kendi kartında tahsilat eklenince/düzeltilince/silinince kartın kalanı faturanın
@@ -1312,11 +1331,16 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       write: () => {
         const { previous, input, finRef, k7 } = step;
         k7.capture();
+        // 2.5.1 M2 tur 5 — SK-64 = A (28.11 06:13 UTC — KULLANICI KARARIYLA ÖNERİ UYGULANDI, 20:26 yetkisi; AYNEN: "Değersiz Alacak satırı olan caride Ödeme satırının silinmesi … cariyi eksiye
+        // götürüyorsa … reddedilsin … Öneri A: Değersiz'li caride eksiye götüren her kayıt değişikliği tek kural."): kartın ödeme / iade hareketinin (out) tutarı düşürülünce cari kartındaki Ödeme
+        // satırıyla aynı denetim. Tahsilat (in) düzeltmesi DENETLENMEZ (BM-M2T4-3: tahsilat artışı avans — kabul).
+        const writeOffGuard = previous.kind === "out" && plan.accountId ? writeOffBalanceGuard(store, plan.accountId, { action: "plan-entry-edit" }) : null;
         // Açılış (opening) satırı para satırı değildir: olay almaz; eski (olaysız) tahsilat düzeltilince olay alır.
         const eventId = bank.eventFor("plan_entries", { kind: previous.kind, date: input.date, method: input.method, opening: previous.opening ? 1 : 0, cheque_id: previous.chequeId || "", fin_ref: finRef, event_id: previous.eventId, pos: finRef ? posMetaOf(body) : null });
         store.run("UPDATE plan_entries SET item_id = ?, amount = ?, date = ?, note = ?, method = ?, fin_ref = ?, event_id = ?, updated_by = ?, updated_at = ? WHERE id = ?", input.itemId, input.amount, input.date, input.note, input.method, finRef, eventId, user.id, now(), previous.id);
         audit(user, "plan.entry.updated", previous.id, { planId: plan.id, previous, ...input, finRef });
         syncInvoiceCard(user, plan.id);
+        writeOffGuard?.check();
         return { id: previous.id };
       },
       guard: (outcome, ctx) => step?.k7.guard?.(outcome, ctx),
@@ -1345,10 +1369,13 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       guard: k7.guard,
       write: () => {
         k7.capture();
+        // 2.5.1 M2 tur 5 — SK-64 = A (AYNEN yukarıda, PUT): kartın ödeme / iade hareketinin SİLİNMESİ cariyi eksiye götürüyorsa ret.
+        const writeOffGuard = previous.kind === "out" && plan.accountId ? writeOffBalanceGuard(store, plan.accountId, { action: "plan-entry-delete" }) : null;
         store.run("DELETE FROM plan_entries WHERE id = ?", previous.id);
         trash?.add({ kind: "plan-entry", ref: previous.id, title: plan.name, detail: previous.note || (previous.opening ? "Açılış (devir)" : previous.kind === "in" ? "Taksit Tahsilatı" : "Taksit Ödemesi / İadesi"), payload: { ...previous, opening: previous.opening ? 1 : 0, planId: plan.id, planName: plan.name }, user });
         audit(user, "plan.entry.deleted", previous.id, { planId: plan.id, ...previous });
         syncInvoiceCard(user, plan.id);
+        writeOffGuard?.check();
         return { id: previous.id };
       },
     });
@@ -1688,6 +1715,8 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     }
     for (const plan of plans) {
       const ledger = withQueue(plan, allocate(plan, items.get(plan.id) || [], entries.get(plan.id) || [], { today: day }), queue, day);
+      // 2.5.1 Mİ (S-Mİ1-1 = A): zil / takvim etiketi "N. taksit" görünen numarayla.
+      const numbers = itemNumbers(items.get(plan.id) || []);
       for (const item of [...capToRemaining(ledger), ...queueExtras(plan, queue, day)]) {
         const amount = roundMoney(item.remaining - (item.held || 0));
         if (amount <= 0.005 || item.state === "open" || item.state === "closed") continue;
@@ -1703,7 +1732,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
           caseSource: plan.caseSource || "",
           caseTitle: plan.caseTitle || "",
           tab: "",
-          label: item.key ? item.label : `${item.seq}. taksit`,
+          label: item.key ? item.label : itemText(numbers.get(item.id)),
           kind: "date",
           dueDate: item.dueDate,
           dueText: dayText(item.dueDate),
@@ -1742,12 +1771,14 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     }
     for (const plan of plans) {
       const ledger = withQueue(plan, allocate(plan, items.get(plan.id) || [], entries.get(plan.id) || [], { today: day }), queue, day);
+      // 2.5.1 Mİ (S-Mİ1-1 = A): Vade Takip / nakit akışı etiketi "N. taksit" görünen numarayla.
+      const numbers = itemNumbers(items.get(plan.id) || []);
       for (const item of [...capToRemaining(ledger), ...queueExtras(plan, queue, day)]) {
         // withoutDoubtful (Vade Takip; 2.5.0 Ç5-B M13): kalanın şüpheli kuyruğundaki kısmı kalem değildir. Nakit akışı ve yaşlandırma (dilimlere dahil) bugünkü gibi.
         const amount = roundMoney(item.remaining - (withoutDoubtful ? item.held || 0 : 0));
         if (amount <= 0.005 || item.state === "closed") continue;
         // Vade takip (v2.0.9) kartı, cariyi ve taksiti de gösterir; nakit akışı yalnız tarih/tutar/kaynağı okur.
-        out.push({ date: item.dueDate, direction: "in", amount, source: "plan", label: `${item.key ? item.label : `${item.seq}. taksit`}${item.partial || amount < item.remaining - 0.005 ? " (kalan)" : ""}`, party: plan.name, ref: { type: "plan", id: plan.id }, seq: item.seq, fullAmount: item.amount, partial: Boolean(item.partial) || amount < item.remaining - 0.005, phone: plan.phone || "", refNo: plan.refNo || "", accountId: plan.accountId || "", accountName: plan.accountName || "" });
+        out.push({ date: item.dueDate, direction: "in", amount, source: "plan", label: `${item.key ? item.label : itemText(numbers.get(item.id))}${item.partial || amount < item.remaining - 0.005 ? " (kalan)" : ""}`, party: plan.name, ref: { type: "plan", id: plan.id }, seq: item.seq, fullAmount: item.amount, partial: Boolean(item.partial) || amount < item.remaining - 0.005, phone: plan.phone || "", refNo: plan.refNo || "", accountId: plan.accountId || "", accountName: plan.accountName || "" });
       }
     }
     return out;
@@ -1767,22 +1798,27 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       .all(`${PLAN_SQL} WHERE p.deleted_at IS NULL AND p.case_key = ? AND (? = '' OR p.case_source = ?) ORDER BY (p.status = 'active') DESC, p.created_at`, caseKey, caseSource || "", caseSource || "")
       .map(plan => {
         const shaped = shape(plan, user);
-        if (!plan.accountId) return shaped;
+        // 2.5.1 Mİ (S-Mİ1-1 = A): Tablo'nun taksit bloğu kart penceresiyle aynı görünen numara.
+        const numbers = itemNumbers(shaped.items);
+        if (!plan.accountId) return numberedView(shaped, numbers);
         if (!queues.has(plan.accountId)) queues.set(plan.accountId, queueFor(plan.accountId));
         const view = withQueue(plan, shaped, queues.get(plan.accountId));
-        return view === shaped ? shaped : { ...shaped, ...view };
+        return numberedView(view === shaped ? shaped : { ...shaped, ...view }, numbers);
       });
   }
   // Kayda bağlı kartların hareketleri: kişinin işlem geçmişinde tahsilat / ödeme olarak listelenir.
   function entriesForCase(caseKey, caseSource) {
     if (!caseKey) return [];
-    return store.all(
+    const rows = store.all(
       `SELECT e.id, e.plan_id AS planId, p.name AS planName, e.item_id AS itemId, i.seq AS itemSeq, e.kind, e.amount, e.date, e.note, e.receipt_no AS receiptNo, e.opening,
               e.created_by AS actorId, e.created_at AS createdAt, e.updated_at AS updatedAt, COALESCE(u.display_name, '') AS actorName
        FROM plan_entries e JOIN plans p ON p.id = e.plan_id AND p.deleted_at IS NULL LEFT JOIN plan_items i ON i.id = e.item_id LEFT JOIN users u ON u.id = e.created_by
        WHERE p.case_key = ? AND (? = '' OR p.case_source = ?)`,
       caseKey, caseSource || "", caseSource || "",
     );
+    // 2.5.1 Mİ (S-Mİ1-1 = A): Tablo'daki işlem geçmişinin "· N. taksit"i görünen numara (itemNo); itemSeq saklanan sıra (aynen).
+    const numbers = rows.length ? planItemNumbers(store, rows.map(row => row.planId)) : new Map();
+    return rows.map(row => ({ ...row, itemNo: row.itemId ? numbers.get(row.itemId) ?? null : null }));
   }
 
   // Cari (v2.0.6): carilerin taksit özetleri tek geçişte (liste ve bakiye için) ve bir carinin kartları ayrıntılı.
@@ -1827,9 +1863,12 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     const day = today();
     for (const plan of plans) {
       const ledger = allocate(plan, items.get(plan.id) || [], entries.get(plan.id) || [], { today: day });
-      const view = queue ? queueBrief(plan, ledger, queue) : null;
+      // 2.5.1 Mİ-1: Cari Listesi'nin "… gün gecikti (N. taksit)" eki — görünen numara (lib/plan-item-no.mjs; kart penceresiyle aynı kaynak).
+      const numbers = itemNumbers(items.get(plan.id) || []);
+      const brief = queue ? queueBrief(plan, ledger, queue) : null;
+      const view = brief ? { ...brief, next: withNo(brief.next, numbers) } : null;
       if (!out.has(plan.accountId)) out.set(plan.accountId, []);
-      out.get(plan.accountId).push({ id: plan.id, name: plan.name, total: plan.total, coversBalance: Boolean(plan.coversBalance), status: plan.status, closeRule: plan.closeRule, state: ledger.state, totals: ledger.totals, next: ledger.next, itemCount: ledger.items.length, ...(view ? { view } : {}) });
+      out.get(plan.accountId).push({ id: plan.id, name: plan.name, total: plan.total, coversBalance: Boolean(plan.coversBalance), status: plan.status, closeRule: plan.closeRule, state: ledger.state, totals: ledger.totals, next: withNo(ledger.next, numbers), itemCount: ledger.items.length, ...(view ? { view } : {}) });
     }
     return out;
   }

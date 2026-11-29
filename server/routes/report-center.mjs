@@ -15,6 +15,7 @@ import { HttpError, limited, ok, readJson, sendBuffer, text } from "../lib/http.
 import { roundMoney } from "../lib/money.mjs";
 import { canUser } from "../lib/permissions.mjs";
 import { allocate, dayText, isoDay } from "../lib/plans.mjs";
+import { itemNumbers, itemText, planItemNumbers } from "../lib/plan-item-no.mjs";
 import { tl } from "../lib/report-pdf.mjs";
 import { createReportHeader } from "../lib/report-header.mjs";
 import { reportFileBase, reportPdf, reportXlsx } from "../lib/report-files.mjs";
@@ -64,6 +65,11 @@ const SEQUENCE = /^(sıra|sira|sıra no|no|#|sn|s\.?\s?no|nr)$/i;
 // Ay anahtarı (YYYY-AA) → "Eylül 2026"; aralıktaki aylar (v2.0.9 aylık raporlar).
 const MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
 const monthLabel = key => `${MONTHS[Number(key.slice(5, 7)) - 1]} ${key.slice(0, 4)}`;
+// 2.5.1 M1 (KDV Özeti): ayın son günü (YYYY-AA-GG). KDV Özeti'nin ay hesapları (önceki ay, mahsupsuz aylar, zincir) routes/tax.mjs'te (previousMonth, vatView).
+const monthEndOf = day => {
+  const [year, month] = day.split("-").map(Number);
+  return new Date(Date.UTC(year, month, 0)).toISOString().slice(0, 10);
+};
 function monthsBetween(first, last, max = 600) {
   const out = [];
   let [year, month] = first.split("-").map(Number);
@@ -1839,7 +1845,8 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
       preset: "thisYear",
       build(query) {
         const range = rangeOf(query, "thisYear");
-        const ledgers = accounts().allLedgers();
+        // 2.5.1 Mİ (S-Mİ1-1 = A): "Taksit Tahsilatı · N. taksit"in N'i görünen numara (numbered — gösterim yolu).
+        const ledgers = accounts().allLedgers({ numbered: true });
         const rows = [];
         let debit = 0;
         let credit = 0;
@@ -2065,14 +2072,73 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
            FROM invoices i WHERE i.status = 'issued' AND (? = '' OR ${vatDay} >= ?) AND (? = '' OR ${vatDay} <= ?)`,
           range.from, range.from, range.to, range.to,
         );
-        const result = roundMoney(heads.output - heads.input);
-        return {
-          subtitle: rangeText(range),
-          headers: ["Ay", "Belge Türü", "KDV %", "Belge", "Matrah", "KDV", "Tevkifat"],
-          types: ["", "", "number", "number", "money", "money", "money"],
-          rows: list.map(row => [monthLabel(row.month), KIND[row.kind] || row.kind, `%${row.rate}`, String(row.count), money(roundMoney(row.net)), money(roundMoney(row.vat)), money(roundMoney(row.withheld))]),
-          // 2.4.3 UX24: hesaplanan (satış) ve indirilecek (alış) KDV tek TOPLAM'da toplanmaz; her belge yönü kendi TOPLAM satırında, altta Net KDV
-          // (satış KDV'si − alıcının kestiği tevkifat − satıştan iade; eksi alış KDV'si, artı alıştan iade) = özetteki Ödenecek / Devreden KDV.
+        // 2.5.1 M1 (S261 — mali müşavir ara kabulü ORTA-1; kullanıcı 22.11 19:47 "orta bulguyu 2.5.1 de düzeltelim"): ödenecek / devreden KDV, KDV Mahsup Fişi ön izlemesinin
+        // AYNI hesabıyla (routes/tax.mjs vatView → monthPosition; rapora ikinci formül yazılmaz). Ay ay: kullanılan devreden = ay başına kadar defterdeki 190 (mahsup fişlerinden),
+        // fark = 391 − 191 − devreden; artıysa Ödenecek KDV, eksiyse Sonraki Döneme Devreden KDV. Aralıkta (BAŞ MİMAR KARARI 3): Önceki Dönemden Devreden = aralığın İLK ayından önce
+        // devreden; Ödenecek = hareketli ayların ödeneceklerinin toplamı; Sonraki Döneme Devreden = aralığın son hareketli ayının devredeni (hareketli ay yoksa önceki devreden aynen
+        // taşınır). Hareketli ay = 391 / 191 satırı ya da etkin mahsup fişi olan ay (boş ayların ön izlemesi rapora girmez). Çok aylı aralıkta her ayın kendi satırları tabloda.
+        // 2.5.1 M1 tur 2 (S-M1-1 = B; kip tax.mjs VAT_CARRY_MODE'da): ayların devredeni ZİNCİRLİ — her ay bir önceki ayın sonraki döneme devredenini alır; mahsup fişi kesilmemiş
+        // ay sırayla mahsup edilmiş gibi (vatView). Mahsupsuz ayda rapor ön izlemeden (defterdeki 190) ayrılabilir; "Mahsup Edilmemiş Ay" notu bunu söyler.
+        const view = tax()?.vatView ? tax().vatView() : null;
+        const firstMonth = range.from ? range.from.slice(0, 7) : "";
+        const lastMonth = range.to ? range.to.slice(0, 7) : "";
+        const inMonths = month => (!firstMonth || month >= firstMonth) && (!lastMonth || month <= lastMonth);
+        const vat = view
+          ? (() => {
+              // 2.5.1 M1 küçük tur 8: sonucu olan aylar zincirden (KDV'li aylar + önceki fişlerden sonra girilen İndirilecek KDV azalışının düşüldüğü kayıtsız aylar).
+              const busy = (view.resultMonths || [...new Set([...view.months, ...view.mahsup])]).filter(inMonths).sort();
+              const positions = busy.map(month => view.position(month));
+              const startMinor = firstMonth ? view.position(firstMonth).carryInMinor : view.openingMinor;
+              const payableMinor = positions.reduce((sum, item) => sum + item.payableMinor, 0);
+              const carryOutMinor = positions.length ? positions[positions.length - 1].carryOutMinor : startMinor;
+              // Mahsubu kesilmemiş ay (vatView.pending): A'da sonraki ayın devredeni defterdeki 190'dan gelir; B'de bu aylar sırayla mahsup edilmiş gibi hesaplanır.
+              const pending = view.pending(firstMonth, lastMonth);
+              // B (karar (3)): zincirle uyuşmayan mahsup fişi — fiş önceki bir ay atlanarak kesilmiş; rapor zinciri gösterir, iki sayı notta.
+              const mismatches = view.mismatchesUntil ? view.mismatchesUntil(lastMonth) : [];
+              // 2.5.1 M1 küçük tur 6 (karar (1)(b)): aralık dışındaki (önceki) "güncel değil" fiş aralığın sayısını etkiliyorsa o aylar (etkilemiyorsa boş).
+              const staleBefore = view.staleBefore ? view.staleBefore(firstMonth, lastMonth) : [];
+              return { positions, startMinor, payableMinor, carryOutMinor, pending, mismatches, staleBefore, chain: view.mode === "chain" };
+            })()
+          : null;
+        const docRows = list.map(row => [monthLabel(row.month), KIND[row.kind] || row.kind, `%${row.rate}`, String(row.count), money(roundMoney(row.net)), money(roundMoney(row.vat)), money(roundMoney(row.withheld))]);
+        const lira = minor => money(roundMoney(minor / 100));
+        const vatLine = (month, label, minor) => [month, label, "", "", "", lira(minor), ""];
+        // Çok aylı aralıkta ayın sonuç satırları (ayın belgelerinin hemen altında): kullanılan devreden (varsa) ve Ödenecek KDV ya da Sonraki Döneme Devreden KDV. Yalnız aralığın
+        // TAMAMEN içindeki aylar (ay ortasında başlayan / biten aralıkta o ayın sonucu yalnız özette ve tablo altında — belgelerin bir kısmı dışarıda kalır).
+        const several = !firstMonth || !lastMonth || firstMonth !== lastMonth;
+        // 2.5.1 M1 küçük tur 8: azalış satırının adı — azalışın geldiği ay(lar) parantez içinde (yazım düzeni: her sözcüğün ilk harfi büyük; ay adı olduğu gibi).
+        const reductionLabel = from => `Önceki Dönem İndirilecek KDV Azalışı${from?.length ? ` (${from.map(monthLabel).join(", ")})` : ""}`;
+        // Aralıkta azalış düşülen aylar; özetteki tutar satırı yalnız azalışı aralığın BAŞINDAN önceki aylardan gelenler (aralık içindeki azalış 191 toplamında zaten var — aynı
+        // tutar iki kez görünmez): böylece Ödenecek − Sonraki + Önceki = 391 − 191 + bu satır.
+        const reducedItems = (vat?.positions || []).filter(item => item.reducedMinor > 0);
+        const earlierParts = firstMonth ? reducedItems.flatMap(item => (item.reducedParts || []).filter(part => part.month < firstMonth)) : [];
+        const earlierFrom = [...new Set(earlierParts.map(part => part.month))].sort();
+        const earlierMinor = earlierParts.reduce((sum, part) => sum + part.minor, 0);
+        const whole = month => (!range.from || range.from <= `${month}-01`) && (!range.to || range.to >= monthEndOf(`${month}-01`));
+        const rows = [];
+        if (vat && several) {
+          const byMonth = new Map(vat.positions.filter(item => whole(item.month)).map(item => [item.month, item]));
+          const order = [...new Set([...list.map(row => row.month), ...byMonth.keys()])].sort();
+          for (const month of order) {
+            list.forEach((row, index) => {
+              if (row.month === month) rows.push(docRows[index]);
+            });
+            const item = byMonth.get(month);
+            if (!item) continue;
+            if (item.carryInMinor > 0) rows.push(vatLine(monthLabel(month), "Önceki Dönemden Devreden KDV", item.carryInMinor));
+            // 2.5.1 M1 küçük tur 8 (mali müşavir S ORTA-1): önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtların bu ayda düşülen tutarı (S4; ayın sonucu bununla).
+            if (item.reducedMinor > 0) rows.push(vatLine(monthLabel(month), reductionLabel(item.reducedFrom), item.reducedMinor));
+            rows.push(item.payableMinor > 0 || item.carryOutMinor <= 0 ? vatLine(monthLabel(month), "Ödenecek KDV", item.payableMinor) : vatLine(monthLabel(month), "Sonraki Döneme Devreden KDV", item.carryOutMinor));
+          }
+        } else rows.push(...docRows);
+        const headers = ["Ay", "Belge Türü", "KDV %", "Belge", "Matrah", "KDV", "Tevkifat"];
+        const types = ["", "", "number", "number", "money", "money", "money"];
+        // 2.4.3 UX24: hesaplanan (satış) ve indirilecek (alış) KDV tek TOPLAM'da toplanmaz; her belge yönü kendi TOPLAM satırında (belge satırlarından). 2.5.1 M1: altta eski
+        // "Net KDV (Ödenecek / Devreden)" yerine mahsup hesabıyla Önceki Dönemden Devreden KDV, Ödenecek KDV ve Sonraki Döneme Devreden KDV (özetle aynı sayılar).
+        const groups = footerRows({
+          headers,
+          types,
+          rows: docRows,
           footerGroups: {
             column: "Belge Türü",
             groups: [
@@ -2081,31 +2147,117 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
               { label: "TOPLAM Alış", values: [KIND.purchase] },
               { label: "TOPLAM Alıştan İade", values: [KIND.purchase_return] },
             ],
-            net: (() => {
-              const net = roundMoney(list.reduce((sum, row) => {
-                const vat = roundMoney(row.vat);
-                const withheld = roundMoney(row.withheld);
-                if (row.kind === "sale" || row.kind === "smm") return sum + vat - withheld;
-                if (row.kind === "sale_return") return sum - (vat - withheld);
-                if (row.kind === "purchase") return sum - vat;
-                if (row.kind === "purchase_return") return sum + vat;
-                return sum;
-              }, 0));
-              return { label: net >= 0 ? "Net KDV (Ödenecek)" : "Net KDV (Devreden)", cells: { KDV: money(Math.abs(net)) } };
-            })(),
           },
+        });
+        const results = vat ? [["Önceki Dönemden Devreden KDV", vat.startMinor], ["Ödenecek KDV", vat.payableMinor], ["Sonraki Döneme Devreden KDV", vat.carryOutMinor]] : [];
+        // Zincirle uyuşmayan fişin cümlesi. Devredeni farklıysa iki devreden; yön de farklıysa (S-M1-2 = B, baş mimar: fiş devreden, zincir ödenecek ya da tersi) iki sonuç ayrıca.
+        // Devredeni aynı ama S4 emilimi farklıysa (araya giren mahsupsuz ay İndirilecek KDV'deki azalmayı zincirde zaten düştü — dar kontrol L) iki sonuç.
+        const resultText = (payable, carryOut) => (payable > 0 || carryOut <= 0 ? `ödenecek KDV ${lira(payable)}` : `sonraki döneme devreden KDV ${lira(carryOut)}`);
+        const mismatchText = item => {
+          const offsetResult = resultText(item.offsetPayableMinor, item.offsetCarryOutMinor);
+          const chainResult = resultText(item.payableMinor, item.carryOutMinor);
+          const turned = (item.offsetPayableMinor > 0 || item.offsetCarryOutMinor <= 0) !== (item.payableMinor > 0 || item.carryOutMinor <= 0);
+          if (item.usedMinor !== item.chainMinor) {
+            return `${item.label} fişi ${lira(item.usedMinor)} devredenle kesilmiş, sırayla mahsupta ${lira(item.chainMinor)} olmalıydı${turned ? `; fiş ${offsetResult} yazmış, sırayla mahsupta ${chainResult} çıkar` : ""}`;
+          }
+          // 2.5.1 M1 küçük tur 6 (KDV tur 5 dar kontrolü ORTA-1; baş mimar kararı 28.11 07:40 (1)(a)): zincirin S4 emilimi fişinkinden EKSİ (önceki "güncel değil" ay) → fiş azalmayı
+          // düşmemiş; öbür yönün cümlesi AYNEN.
+          if (item.absorbShort) return `${item.label} fişi ${offsetResult} yazmış, sırayla mahsupta ${chainResult} olmalıydı — fiş İndirilecek KDV'deki azalmayı düşmemiş`;
+          return `${item.label} fişi ${offsetResult} yazmış, sırayla mahsupta ${chainResult} olmalıydı — İndirilecek KDV'deki azalma sırayla mahsupta daha önceki bir ayda düşülür`;
+        };
+        // Uyuşmazlık notunun onarımı: eksi yönlü fiş ya da (küçük tur 7) önceki aylarda güncel olmayan fişi olan devreden farkı varsa mahsup fişi güncel olmayan İLK aydan (ay
+        // adıyla) başlanır — o ay, notun öbür aylarından da önce ya da onlarla aynıdır (önceki zincirle uyuşmayan fiş de güncel olmayan fiş sayılır), onarım hepsini kapsar; onarım
+        // ayı olan kalem yoksa metin AYNEN.
+        const mismatchRepair = list => {
+          const restart = list.map(item => item.restartMonth).filter(Boolean).sort()[0];
+          return restart
+            ? `mahsup fişi güncel olmayan ilk aydan (${monthLabel(restart)}) başlayarak mahsupları geri alın, ayları sırayla yeniden mahsup edin`
+            : "bu ayın ve sonraki mahsupları geri alıp ayları sırayla mahsup edin";
+        };
+        // Ay ortasında başlayan / biten aralık: belge satırları aralıktaki günlerden, devreden / ödenecek ayın tamamından (KDV aylık) — dışarıda kalan belge varsa söylenir.
+        const partial =
+          view && ((range.from && range.from.slice(8) !== "01") || (range.to && range.to !== monthEndOf(range.to)))
+            ? store.get(
+                `SELECT COUNT(*) AS n FROM invoices i WHERE i.status = 'issued' AND substr(${vatDay}, 1, 7) IN (?, ?) AND ((? <> '' AND ${vatDay} < ?) OR (? <> '' AND ${vatDay} > ?))`,
+                firstMonth,
+                lastMonth,
+                range.from,
+                range.from,
+                range.to,
+                range.to,
+              ).n > 0
+            : false;
+        return {
+          subtitle: rangeText(range),
+          headers,
+          types,
+          rows,
+          footers: [...groups, ...results.map(([label, minor]) => headers.map(name => (name === "Belge Türü" ? label : name === "KDV" ? lira(minor) : "")))],
           summary: [
-            ["Hesaplanan KDV (391)", money(roundMoney(heads.output))],
-            ["İndirilecek KDV (191)", money(roundMoney(heads.input))],
+            ["Hesaplanan KDV (391) (İadeler Düşülmüş)", money(roundMoney(heads.output))],
+            ["İndirilecek KDV (191) (İadeler Düşülmüş)", money(roundMoney(heads.input))],
             ["Alıcı Olarak Kesilen Tevkifat (2 No.lu)", money(roundMoney(heads.withheld2))],
-            [result >= 0 ? "Ödenecek KDV" : "Devreden KDV", money(Math.abs(result))],
-            // 2.4.3 MM3: aralıktaki aylardan mahsup edilenler ve mahsuptan sonra KDV'li kaydı değişen aylar (geri alıp yeniden yapılır).
+            ...(earlierMinor > 0 ? [[reductionLabel(earlierFrom), lira(earlierMinor)]] : []),
+            ...results.map(([label, minor]) => [label, lira(minor)]),
+            // 2.4.3 MM3: aralıktaki aylardan mahsup edilenler ve mahsuptan sonra KDV'li kaydı değişen aylar. 2.5.1 M1 küçük tur: S-M1-3 = C — artıran değişiklik ("Güncel Değil"):
+            // sayılar bugünkü kayıtlardan, not geri alıp yeniden mahsubu söyler; S-DKM1-1 = A — ayın kendi İndirilecek KDV'si fişten sonra azaldı: ayın sonucu fişten, not söyler.
             ...(() => {
-              const list = (tax()?.offsetList ? tax().offsetList() : []).filter(item => item.status === "active" && (!range.from || item.date >= range.from) && (!range.to || item.month <= range.to.slice(0, 7)));
+              const list = (view?.offsets || []).filter(item => item.status === "active" && (!range.from || item.date >= range.from) && (!range.to || item.month <= range.to.slice(0, 7)));
               if (!list.length) return [];
-              const stale = list.filter(item => item.stale);
-              return [["KDV Mahsup Fişi", list.map(item => item.label).join(", ")], ...(stale.length ? [["Mahsuptan Sonra Değişen Ay", `${stale.map(item => item.label).join(", ")} (mahsubu geri alıp yeniden yapın)`]] : [])];
+              // S-M1K-1 = A (karma ay — İ azaldı ve 391 değişti): güncel değil notu sayıların nereden geldiğini de söyler; ay öbür iki notta yinelenmez.
+              const mixed = (vat?.positions || []).filter(item => item.offsetState === "mixed");
+              const stale = list.filter(item => item.stale && !mixed.some(other => other.month === item.month));
+              const reduced = (vat?.positions || []).filter(item => item.offsetState === "reduced");
+              const parts = [
+                ...(stale.length ? [`${stale.map(item => item.label).join(", ")} (mahsup fişi güncel değil — mahsubu geri alıp yeniden mahsup edin)`] : []),
+                ...(mixed.length
+                  ? [`${mixed.map(item => monthLabel(item.month)).join(", ")} (mahsup fişi güncel değil — Hesaplanan KDV bugünkü kayıtlardan, İndirilecek KDV kesilmiş mahsup fişinden alındı, azalma sonraki mahsupta düşülür; mahsubu geri alıp yeniden mahsup edin)`]
+                  : []),
+                ...(reduced.length ? [`${reduced.map(item => monthLabel(item.month)).join(", ")} (bu ayın kayıtları fişten sonra değişti; ayın sonucu kesilmiş mahsup fişinden, İndirilecek KDV'deki azalma sonraki mahsupta düşülür)`] : []),
+              ];
+              return [["KDV Mahsup Fişi", list.map(item => item.label).join(", ")], ...(parts.length ? [["Mahsuptan Sonra Değişen Ay", parts.join("; ")]] : [])];
             })(),
+            // 2.5.1 M1 küçük tur 6 (baş mimar kararı 28.11 07:40 (1)(b)): tek ay / kısmi aralıkta aralığın sayısını aralık DIŞINDAKİ (önceki) "güncel değil" fiş etkiliyorsa kısa not;
+            // etkilemiyorsa yok (vatView.staleBefore karşı hesapla bakar).
+            ...(vat?.staleBefore?.length
+              ? [["Güncel Olmayan Önceki Fiş", `Önceki aylarda güncel olmayan mahsup fişi var (${vat.staleBefore.slice(0, 6).map(monthLabel).join(", ")}${vat.staleBefore.length > 6 ? ` ve ${vat.staleBefore.length - 6} ay daha` : ""}); bu ${firstMonth === lastMonth ? "ayın" : "aralığın"} sayıları mahsup ön izlemesinden ayrılır`]]
+              : []),
+            // 2.5.1 M1 küçük tur 8: azalışın düşüldüğü ay(lar) — tutar ve azalışın geldiği ay; mahsup ön izlemesi de aynı ayda düşer.
+            ...(reducedItems.length
+              ? [
+                  [
+                    "İndirilecek KDV Azalışı Düşülen Ay",
+                    `${reducedItems
+                      .slice(0, 6)
+                      .map(item => `${monthLabel(item.month)}: ${lira(item.reducedMinor)}${item.reducedFrom?.length ? ` (${item.reducedFrom.map(monthLabel).join(", ")})` : ""}`)
+                      .join("; ")}${reducedItems.length > 6 ? ` ve ${reducedItems.length - 6} ay daha` : ""} (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar ${reducedItems.length > 1 ? "bu ayların" : "bu ayın"} İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)`,
+                  ],
+                ]
+              : []),
+            ...(vat?.pending.length
+              ? [
+                  [
+                    "Mahsup Edilmemiş Ay",
+                    `${vat.pending.slice(0, 6).map(monthLabel).join(", ")}${vat.pending.length > 6 ? ` ve ${vat.pending.length - 6} ay daha` : ""} (${
+                      vat.chain
+                        ? "devreden ve ödenecek KDV bu aylar sırayla mahsup edilmiş gibi hesaplandı; KDV Mahsup Fişi ön izlemesi defterdeki devredeni gösterir, ayları sırayla mahsup edin"
+                        : "devreden KDV mahsup fişinden gelir; sonraki ayların devredeni ve ödeneceği aylar sırayla mahsup edilince kesinleşir"
+                    })`,
+                  ],
+                ]
+              : []),
+            ...(vat?.mismatches.length
+              ? [
+                  [
+                    "Zincirle Uyuşmayan Mahsup Fişi",
+                    `${vat.mismatches
+                      .slice(0, 6)
+                      .map(mismatchText)
+                      .join("; ")}${vat.mismatches.length > 6 ? ` ve ${vat.mismatches.length - 6} ay daha` : ""} (raporda sırayla mahsup sayıları; ${mismatchRepair(vat.mismatches)})`,
+                  ],
+                ]
+              : []),
+            ...(partial ? [["Not", "Devreden ve ödenecek KDV ayın tamamından hesaplanır; aralık ay ortasında başladığı ya da bittiği için tablodaki belgeler ayın bir kısmıdır."]] : []),
           ],
         };
       },
@@ -2434,7 +2586,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
       build(query) {
         const range = rangeOf(query, "thisYear");
         const list = store.all(
-          `SELECT e.date, e.kind, e.amount, e.note, e.receipt_no AS receiptNo, e.cheque_id AS chequeId, e.opening, p.name AS planName, COALESCE(a.name, '') AS accountName, i.seq, COALESCE(u.display_name, '') AS actorName
+          `SELECT e.date, e.kind, e.amount, e.note, e.receipt_no AS receiptNo, e.cheque_id AS chequeId, e.opening, p.name AS planName, COALESCE(a.name, '') AS accountName, i.seq, e.item_id AS itemId, COALESCE(u.display_name, '') AS actorName
            FROM plan_entries e JOIN plans p ON p.id = e.plan_id AND p.deleted_at IS NULL LEFT JOIN accounts a ON a.id = p.account_id LEFT JOIN plan_items i ON i.id = e.item_id LEFT JOIN users u ON u.id = e.created_by
            WHERE (? = '' OR e.date >= ?) AND (? = '' OR e.date <= ?) ORDER BY e.date, e.created_at`,
           range.from, range.from, range.to, range.to,
@@ -2442,6 +2594,8 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
         // Açılış (devir, v2.0.8): programa girmeden önce ödenmiş kısım (Excel'den yüklenen "Ödenen"). Kasa'ya hiç girmedi.
         // v2.0.20 (kullanıcı: "hepsini toplasın raporlar da"): ayrı kalemde görünür VE toplam tahsil edilene dahildir.
         const total = { in: 0, out: 0, opening: 0 };
+        // 2.5.1 Mİ (S-Mİ1-1 = A): Taksit sütunu görünen numara (lib/plan-item-no.mjs; kart penceresiyle aynı).
+        const numbers = list.length ? planItemNumbers(store) : new Map();
         for (const row of list) {
           const key = row.opening ? "opening" : row.kind;
           total[key] = roundMoney(total[key] + row.amount);
@@ -2451,7 +2605,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
           headers: ["Tarih", "Makbuz", "Kart", "Cari", "Taksit", "Tür", "Yöntem", "Tutar", "Açıklama", "Giren"],
           types: ["", "", "", "", "", "", "", "money", "", ""],
           // İade / ödeme satırı eksi yazılır: TOPLAM satırı doğrudan net tahsil edilendir.
-          rows: list.map(row => [dayText(row.date), row.receiptNo ? String(row.receiptNo) : "", row.planName, row.accountName, row.seq ? `${row.seq}. taksit` : "", row.opening ? "Önceden Ödenen (Açılış)" : row.kind === "in" ? "Tahsilat" : "İade / Ödeme", row.opening ? "Excel'den" : row.chequeId ? "Çek / senet" : "Nakit / havale", money(!row.opening && row.kind !== "in" ? -row.amount : row.amount), row.note, row.actorName]),
+          rows: list.map(row => [dayText(row.date), row.receiptNo ? String(row.receiptNo) : "", row.planName, row.accountName, row.seq && row.itemId ? itemText(numbers.get(row.itemId)) : "", row.opening ? "Önceden Ödenen (Açılış)" : row.kind === "in" ? "Tahsilat" : "İade / Ödeme", row.opening ? "Excel'den" : row.chequeId ? "Çek / senet" : "Nakit / havale", money(!row.opening && row.kind !== "in" ? -row.amount : row.amount), row.note, row.actorName]),
           summary: [["Tahsilat", money(total.in)], ...(total.opening ? [["Önceden Ödenen (Açılış)", money(total.opening)]] : []), ["İade / Ödeme", money(total.out)], ["Toplam Tahsil Edilen", money(roundMoney(total.in + total.opening - total.out))]],
         };
       },
@@ -2958,7 +3112,9 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
     for (const plan of list) {
       const own = allocate(plan, items.get(plan.id) || [], entries.get(plan.id) || [], { today: day });
       const ledger = plans()?.queueLedger ? plans().queueLedger(plan, own, queue, day) : own;
-      for (const item of ledger.items) if (filter(item)) out.push({ plan, item });
+      // 2.5.1 Mİ (S-Mİ1-1 = A): Taksit sütunu görünen numara (kartın bütün taksitlerinden; süzgeçten önce).
+      const numbers = itemNumbers(items.get(plan.id) || []);
+      for (const item of ledger.items) if (filter(item)) out.push({ plan, item, no: numbers.get(item.id) });
     }
     out.sort((a, b) => (lateFirst ? a.item.days - b.item.days : 0) || (a.item.dueDate < b.item.dueDate ? -1 : a.item.dueDate > b.item.dueDate ? 1 : 0) || collator.compare(a.plan.name, b.plan.name));
     const stateText = item => (item.state === "paid" ? "Ödendi" : item.state === "overdue" ? `${Math.abs(item.days)} gün gecikti` : item.state === "today" ? "Bugün" : item.partial ? "Kısmen ödendi" : "Açık");
@@ -2967,7 +3123,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
       subtitle,
       headers: ["Vade", "Ad", "Cari", "Telefon", "Taksit", "Tutar", "Ödenen", "Kalan", "Durum"],
       types: ["", "", "", "", "", "money", "money", "money", ""],
-      rows: out.map(({ plan, item }) => [dayText(item.dueDate), plan.name, plan.accountName, plan.phone, `${item.seq}. taksit`, money(item.amount), money(item.paid), money(item.remaining), stateText(item)]),
+      rows: out.map(({ plan, item, no }) => [dayText(item.dueDate), plan.name, plan.accountName, plan.phone, itemText(no), money(item.amount), money(item.paid), money(item.remaining), stateText(item)]),
       summary: [["Taksit", String(out.length)], ["Tutar", money(sum("amount"))], ["Ödenen", money(sum("paid"))], ["Kalan", money(sum("remaining"))]],
     };
   }

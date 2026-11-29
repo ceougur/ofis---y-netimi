@@ -30,13 +30,14 @@ import { jpegInfo } from "../lib/pdf-write.mjs";
 import { CURRENCIES, EXEMPTIONS, EXPENSES, INVOICE_KINDS, InvoiceInputError, SCENARIOS, STOPPAGE_DEFAULT, VAT_RATES, WITHHOLDING, amountInWords, cents, computeInvoice, exclusiveParts, lineAccount, priceForNetFee, toTry, typeCode } from "../lib/invoice-math.mjs";
 import { PAY_STATES, settleInvoices } from "../lib/invoice-settle.mjs";
 import { CLOSER_MODES, buildObligations } from "../lib/obligation-queue.mjs";
+import { planInLabel, planItemNumbers } from "../lib/plan-item-no.mjs";
 import { createObligationInput } from "../lib/obligation-input.mjs";
 import { editCutsOf } from "../lib/cover-scope.mjs";
 import { parseAmount, roundMoney } from "../lib/money.mjs";
 import { METHODS, METHODS_IN, METHODS_OUT, methodLabel, methodInput } from "../lib/pay-method.mjs";
 import { bankForm, negativeConfirmed } from "../lib/bank/module-ref.mjs";
 import { posMetaOf } from "../lib/bank/pos.mjs";
-import { doubtfulState } from "../lib/bank/doubtful.mjs";
+import { doubtfulState, writeOffBalanceGuard } from "../lib/bank/doubtful.mjs";
 import { canUser } from "../lib/permissions.mjs";
 import { createSecretBox } from "../lib/secret-box.mjs";
 import { addMonths, dayText, isoDay } from "../lib/plans.mjs";
@@ -916,6 +917,20 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   const testSeriesInLive = row => unsentNumbered(row) && TEST_SERIES_SET.has(row.series) && edocLive && settings().integrator.env === "live";
   const TEST_LIVE_TEXT = number => `${number} test ortamında numara almış bir belgedir (seri ${String(number || "").slice(0, 3)}); test serisi canlı ortamda gönderilmez. İptal Et ile iptal edip yeniden kesin: firmanızın serisinden numara alır.`;
   // S229 / S230: ödeme durumu ve açık GÖSTERİLEN açıktır (shownState); ownOpen faturanın kendi açığı, inPlan Mevcut Borç kart(lar)ının aldığı kısım.
+  // 2.5.1 Mİ (S-Mİ1-1 = A — tek taksit numarası her yerde): fatura penceresinin "Bu Faturayı Kapatanlar" satırı taksit tahsilatıysa metni kuyruğun girdisindeki satırdan
+  // gelir ("Taksit Tahsilatı · N. taksit", N saklanan sıra — kuyruğun girdisi bayt bayt aynı kalır); GÖSTERİLEN metin görünen numarayla (lib/plan-item-no.mjs). Yalnız fatura
+  // penceresi (detay) — liste satırlarının kapatanları ekranda yazılmaz.
+  const PLAN_IN_LABEL = /^(Taksit Tahsilatı|Açılış \(devir\))( · \d+\. taksit)?$/;
+  function numberedClosers(closers) {
+    const ids = (closers || []).filter(item => String(item.id || "").startsWith("plan-entry:") && PLAN_IN_LABEL.test(item.label || "")).map(item => item.id.slice(11));
+    if (!ids.length) return closers;
+    const entries = new Map(store.all("SELECT id, plan_id AS planId, item_id AS itemId, opening FROM plan_entries WHERE id IN (SELECT value FROM json_each(?))", JSON.stringify([...new Set(ids)])).map(entry => [entry.id, entry]));
+    const numbers = planItemNumbers(store, [...entries.values()].map(entry => entry.planId));
+    return closers.map(item => {
+      const entry = String(item.id || "").startsWith("plan-entry:") && PLAN_IN_LABEL.test(item.label || "") ? entries.get(item.id.slice(11)) : null;
+      return entry ? { ...item, label: planInLabel(entry.opening, entry.itemId ? numbers.get(entry.itemId) : null) } : item;
+    });
+  }
   const shape = (row, rawState = null) => {
     const state = shownState(row, rawState);
     return {
@@ -1146,6 +1161,23 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       // Yalnız AZALTMADA (tutar düştü ya da cari değişti — borç bu cariden çıktı): Düzenle'de eklenen peşin ödeme kartı küçültmez (ödemedir, iade değil); tutarı düşmeyen Düzenle kapsam okumaz (ders 47).
       const decrease = doc.account?.id && doc.account.id !== existing.accountId ? Number(existing.tryPayable) || 0 : roundMoney((Number(existing.tryPayable) || 0) - c2(doc.money.payable));
       const coverPre = (existing.kind === "sale" || existing.kind === "smm") && !existing.planId && decrease > 0.005 && plans()?.hasShrinkableCover?.(existing.accountId) ? coverState(existing.id) : null;
+      // 2.5.1 M2 tur 2 — S-DKM2-2 = A: satıştan iadenin Düzenle'si (iade büyüdü) cariyi Değersiz Alacak satırı varken eksiye götürüyorsa 409; öncesi Düzenle'den önceki bakiye.
+      // 2.5.1 M2 tur 3 — S-M2T2-2 = A ("iade gibi reddedilsin (S241 = A ile tutarlı)"): borç yönlü belgenin (satış faturası, SMM, alıştan iade) Düzenle'si TUTARI düşürüyorsa ya da cari değişiyorsa
+      // (borç bu cariden çıkar) aynı denetim — eski cari için. Tutarı düşmeyen Düzenle denetlenmez: aynı Düzenle'de eklenen peşin tahsilat bir tahsilattır (sıradan tahsilat da reddedilmez).
+      // Kural ve ileti lib/bank/doubtful.mjs writeOffBalanceGuard. Hiçbir şey yazılmadan ÖNCE çağrılır (öncesi Düzenle'den önceki bakiye).
+      const writeOffGuard = existing.kind === "sale_return"
+        ? writeOffBalanceGuard(store, existing.accountId, { action: "return" })
+        : INVOICE_KINDS[existing.kind]?.party === "debt" && decrease > 0.005
+          ? writeOffBalanceGuard(store, existing.accountId, { action: "edit" })
+          // 2.5.1 M2 tur 5 — SK-64 = A (28.11 06:13 UTC — KULLANICI KARARIYLA ÖNERİ UYGULANDI, 20:26 yetkisi; AYNEN: "… Alacak Yaz tutarının artırılması cariyi eksiye götürüyorsa … reddedilsin …
+          // Öneri A: Değersiz'li caride eksiye götüren her kayıt değişikliği tek kural."): alacak yönlü belgenin (Alış Faturası) Düzenle'si AYNI caride tutarı ARTIRIYORSA aynı denetim (S-M2T2-2'nin
+          // ayna yolu — Satıştan İade yukarıda). Cari değişimi eski cariden alacağı çıkarır (yükseltir) — denetlenmez.
+          // 2.5.1 M2 tur 6 — BAŞ MİMAR KARARI 28.11 11:55 UTC (1) (dar kontrol DK-M2T5 ORTA-1; SK-64 = A'nın eksik uygulanması): cari DEĞİŞMİYORSA denetim tutar koşulsuz kurulur —
+          // peşin ödeme cari kartında bir Ödeme satırıdır; tutar aynı kalıp peşin düşürülür / kaldırılırsa (ya da tutar düşerken peşin daha çok düşerse) bakiye düşer. Denetim yalnız
+          // 'bakiye düştü ve eksi' iken reddeder: net 0, tutar artışı ya da eksiye düşmeyen azaltma kabul. Hizmet ve Gider Alışı ile Stoğa Mal Alışı aynı tür (purchase).
+          : existing.kind === "purchase" && !(doc.account?.id && doc.account.id !== existing.accountId)
+            ? writeOffBalanceGuard(store, existing.accountId, { action: "edit", kind: "purchase" })
+            : null;
       // BULGU-2 (§19.6): faturanın KENDİ kartı açık, tahsilatsız ve yeni ödeme planı kayıtlıyla aynıysa kart kaldırılıp yeniden kurulmaz (writeIssued karar verir).
       const keepPlan = ownPlanToKeep(existing);
       reverseEffects(user, existing, touched, { force, edit: true, keepPlanId: keepPlan?.id || "" });
@@ -1192,6 +1224,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
         before: { accountId: existing.accountId, date: existing.issueDate, payable: existing.tryPayable, lines: before.map(line => ({ name: line.name, qty: line.qty, unitPrice: line.unitPrice, vatRate: line.vatRate })) },
         after: { accountId: doc.account.id, date: doc.date, payable: c2(doc.money.payable), lines: after.map(line => ({ name: line.name, qty: line.qty, unitPrice: line.unitPrice, vatRate: line.vatRate })) },
       });
+      writeOffGuard?.check();
       return written;
     } });
     k7.prime(result);
@@ -1251,8 +1284,10 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const cancelLimit = cancelWindowOf(row);
     const cancelRecheck = cancelRecheckOf(row, cancelLimit);
     const returnable = lines.map(line => ({ id: line.id, left: Math.max(0, Math.round((line.qty - (returned.get(line.id) || 0)) * 1000) / 1000) }));
+    const shaped = shape(row, state);
     return {
-      ...shape(row, state),
+      ...shaped,
+      closers: numberedClosers(shaped.closers),
       party: parseJson(row.partyJson, {}),
       seller: parseJson(row.sellerJson, {}),
       pricesIncludeVat: Boolean(row.pricesIncludeVat),
@@ -2512,6 +2547,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const result = bank.post({ user, module: "invoice", op: edit ? "update" : "create", prev: edit || undefined, similarOk: force.similar === true, guard: k7?.guard || null, write: () => {
       k7?.capture();
       period?.assertOpen(doc.date, "Fatura");
+      // 2.5.1 M2 tur 2 — S-DKM2-2 = A: yeni satıştan iade cariyi Değersiz Alacak yüzünden eksiye düşürüyorsa 409 (Düzenle'de denetim editInvoice'ta — öncesi Düzenle'den önceki bakiye).
+      const writeOffGuard = !edit && doc.kind === "sale_return" ? writeOffBalanceGuard(store, doc.account.id, { action: "return" }) : null;
       // v2.0.24: iadeden önce asıl faturanın açığı ve onu kapsayan kartlar (düzenlemede eski iade geri alınmadan önce).
       const before = pre !== undefined ? pre : doc.kind === "sale_return" && doc.original?.id ? coverState(doc.original.id) : null;
       ensureNewItems(user, doc, invoiceId, touched);
@@ -2699,6 +2736,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       // 2.2.0 (plan §4.3/4): POS komisyon faturası taslağı kaydedilince o ayın KDV'li kesinti ve iade satırları bu faturaya bağlanır (aynı işlem).
       if (id && !edit) bankModule?.()?.pos?.invoiceIssued?.(user, invoiceId);
       if (!edit) audit(user, id ? "invoice.issued" : "invoice.created", invoiceId, { kind: doc.kind, number, accountId: doc.account.id, payable: c2(money.payable), currency: doc.currency, date: doc.date, originalId: doc.original?.id || "", payment: { cash: payment.cash.length, cheques: payment.cheques.length, endorse: payment.endorse.length, mode: payment.mode } });
+      writeOffGuard?.check();
       return { id: invoiceId, number, ...(orderHeld ? { orderHeld } : {}) };
     } });
     k7?.prime(result);
@@ -2851,6 +2889,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       const fee = fromBank ? null : bankFeeOf(invoice.id);
       if (fee) throw new HttpError(409, bankFeeText(fee), { code: "invoice-bank-fee", eventNo: fee.no });
       period?.assertOpen(invoice.issueDate, "Bu fatura");
+      // 2.5.1 M2 tur 2 — S-DKM2-2 = A (iptal de iade de reddedilir; kural ve ileti lib/bank/doubtful.mjs writeOffBalanceGuard): Değersiz Alacak satırı olan caride iptal öncesi bakiye.
+      const writeOffGuard = writeOffBalanceGuard(store, invoice.accountId, { action: "cancel" });
       // 2.5.0 Ç5-A tur 2 — S160 = A: iptal (ve iptali çağıran silme, e-Belge iptali, Banka'dan Ters Kaydet) aşağıda bu faturaya bağlı tahsilatların bağını düşürür; bağlı
       // tahsilat (cari hareketi 'in' ya da Kapatılacak Fatura ile bağlanmış alınan evrak) kilitli dönemdeyse 409 — kilitli defter sessizce değişmez (yönetici kilidi açar).
       const lock = period?.lockedUntil() || "";
@@ -2901,6 +2941,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
         if (row.accountId) touched.cheques.accountIds.push(row.accountId);
       }
       audit(user, "invoice.cancelled", invoice.id, { number: invoice.number, kind: invoice.kind, payable: invoice.tryPayable, reason, ...(relinked.length ? { doubtfulRelinked: relinked.map(entry => ({ id: entry.id, date: entry.date, amount: entry.amount })) } : {}), ...(unbonded.length ? { chequesUnbonded: unbonded.map(row => row.chequeId) } : {}) });
+      // 2.5.1 M2 tur 2 — S-DKM2-2 = A: iptal cariyi Değersiz Alacak yüzünden eksiye düşürüyorsa 409 (önizlemede de — e-Arşiv iptali entegratöre gitmeden önce).
+      writeOffGuard?.check();
       if (dryRun) throw DRY_RUN;
       return invoice;
       } });
