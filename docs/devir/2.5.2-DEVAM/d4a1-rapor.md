@@ -73,7 +73,17 @@ Kopya /dev/shm/d4a1-mut (e12ebc8); her mutasyon uygulanıp ilgili testler TZ=UTC
 Görev metnindeki listeden YAPILMAYANLAR (kural bu turda kodlanmadı): "KDV açılış dönemi kaybolsun" (G-3 yok), "stok değeri toplamdan dağıtılsın" (stok değeri D3 planından gelir — plan dosyaları yasak; D3'ün kendi mutasyonu var), "banka açılış tarihi K olsun" (açılış günü D4b / yardımcı yazar; ürün tarafı M4), "kilit izi yeniden hesaplanmasın" (iş 10 yapılmadı — ölçüm §12). Çek 'Geri Al' korumasının mutasyonu yok: devir olayı evrakın ilk olayı olduğundan bugünkü "geri alınacak işlem yok" kuralı da reddeder — ulaşılamaz koruma (bilerek savunma).
 
 ## 8. Komşular (E)
-(doldurulacak)
+Liste `docs/kanit/2026-12-02/d4a1-komsu-liste.txt` (git grep taraması — değişen işlevlerin / uçların / göç sayısının adı geçen 380 test dosyası + şema kapısı, yedek, D2 / D3 devir testleri); parçalar ≤ 30 dk, her biri ayrı kanit kaydı.
+| Parça | Kapsam | Sayılar | Çıkış |
+|---|---|---|---|
+| p1-UTC (commit a73f73f) | ilk 190 dosya | 1838 / 1840 | 1 — iki başarısız: `banka-210-goc` (fin_events kolon listesinde devir_run), `banka-210-post-statik` (CHECK listesi ile çek olay adları — 'devir') → ikisi de BEKLENTİ BİLEREK DEĞİŞTİ, cff5ded6'da düzeldi (31 / 31 yeniden koşu) |
+| q02-UTC (cff5ded) | 3. çeyrek | 1011 / 1012 | 1 |
+| q03-UTC | 4. çeyrek | 1038 / 1038 | 0 |
+| q00-İstanbul | 1. çeyrek | 996 / 996 | 0 |
+| q01-İstanbul | 2. çeyrek | 856 / 856 | 0 |
+| q02-İstanbul | 3. çeyrek | 1011 / 1012 | 1 |
+| q03-İstanbul | 4. çeyrek | 1038 / 1038 | 0 |
+Tek kalan kırmızı (iki saat diliminde aynı): `test/mi2-grup-ozeti-251.test.mjs` '(d) dönem sınırı' — "no such column: e.devir_run": testin BELLEK İÇİ fikstür veri tabanında göç 56'nın sütunu yok (test fikstürü; ürün dosyası her zaman göçle tamamlanır). Ana oturumun kapsamı daraltan bildirimiyle bu turda DÜZELTİLMEDİ — fikstür D4b tur 1'de düzeltildi (yedek dalı `claude/ajan-252-d4b1`, commit 8fa9f588); birleşimde o düzeltmeyle birlikte alınmalı (aynı dosyaya bu turda dokunulmadı). Not: p1 yalnız UTC'de koşuldu; İstanbul'da p1 = q00 + q01 (yeşil).
 
 ## 9. BAŞ MİMAR KARARI GEREKİYOR
 - G-3 (KDV açılışının dönem boyutu — B-4) ve G-4 (arşiv başvurusu) YENİ TABLO ister; şemadaki her tablo devir planının tablo sınıflamasında (`plan-reader.mjs` DEVIR_TABLE_CLASSES) olmak zorunda, yoksa ön denetim devri HER şirkette durdurur (`siniflandirilmamis-tablo`). `plan-reader.mjs` bu turda yasak. Seçenekler: A (ÖNERİ) TUR 2'de göç 58 / 59 + sınıflama satırları birlikte; B bu tura iki satırlık dar izin. Bu yüzden iş 6 (KDV açılışı) ve iş 11'in başvuru yazımı YAPILMADI.
@@ -114,7 +124,9 @@ Yeni dosyalar `test/*.test.mjs` deseniyle `npm test`'e kendiliğinden girer; ci.
 "Yıl sonu devrinden sonra devredilen yılın (ör. 31.12.2026 ve öncesi) kayıtları arşivdedir; o tarihlere kayıt girilemez, düzeltilemez — dönem kilidi açılsa da. Düzeltme gerekirse Ayarlar › Yıl Sonu Devri › Devri Yenile. Devirden gelen açılış satırları (cari, kasa, stok, taksit kartı, çek / senet, banka) raporlarda ayrı 'Devir' satırında görünür, Ocak tahsilat / satış toplamlarına girmez; bu satırlar elle düzeltilmez."
 
 ## 17. Commit listesi ve dal ucu
-(doldurulacak)
+700d7c59 tasarım · 7b85c722 göç 55–57 + devir tabanı · bf987dec devir satırı koruması + S-UZ-1 + uzman testi + Kasa / yaşlandırma · 1281e536 modül testi · e12ebc80 kart açılışı rapor testi ·
+a73f73f4 Kanıt (iki TZ + eski kod) · 47a7d18a Kanıt (mutasyon 13/13 + kilit izi ölçümü) · 33578942 rapor taslağı · cff5ded6 iki komşu beklentisi + Kanıt p1-UTC · (bu commit) rapor son hâli.
+Dal ucu: `claude/ajan-252-d4a1` (git ls-remote ile son hâl raporun son iletisinde).
 
 ## 18. Ana oturumun yeniden koşacağı komutlar
 ```
