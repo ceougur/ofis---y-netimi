@@ -219,7 +219,7 @@ try {
     }, MODAL, { timeout: 20000 });
     await pause(500);
   };
-  for (const [vw, vh] of [[360, 640], [390, 844]]) {
+  for (const [vw, vh] of [[320, 568], [360, 640], [390, 844]]) {
     await page.setViewportSize({ width: vw, height: vh });
     await openKdv();
     // Kartlar (tutar + not) EKRANDA görünen alanın içinde mi: satırın kutusuna değil pencerenin görünen genişliğine göre (satırın kendisi taşarsa da yakalansın).
@@ -270,7 +270,7 @@ try {
       return { overflow: box.scrollWidth > box.clientWidth + 1, modalOverflow: modal.scrollWidth > modal.clientWidth + 1, scroll: `${box.scrollWidth}/${box.clientWidth}`, inside: r.left >= 0 && r.right <= innerWidth, rows: box.querySelectorAll("tbody tr").length, badge: box.querySelector(".hof-plan-badge")?.textContent.trim() || "" };
     });
     await shot(`e-mahsup-${vw}`);
-    ok(!m.overflow && !m.modalOverflow && m.inside && m.rows === 3 && m.badge === "Mahsuptan Sonra Değişti", `${vw} × ${vh}: tablo ${m.scroll} px (yana kaymıyor), pencere yana kaymıyor ${!m.modalOverflow}, Geri Al ekranda ${m.inside}, ${m.rows} ay, rozet "${m.badge}"`);
+    ok(!m.overflow && !m.modalOverflow && m.inside && m.rows === 3 && m.badge === "Mahsuptan Sonra Değişti", `${vw} × ${vh}: tablo ${m.scroll} px (${m.overflow ? "YANA KAYIYOR" : "yana kaymıyor"}), pencere ${m.modalOverflow ? "YANA KAYIYOR" : "yana kaymıyor"}, Geri Al ekranda ${m.inside}, ${m.rows} ay, rozet "${m.badge}"`);
     await closeModals();
   }
 

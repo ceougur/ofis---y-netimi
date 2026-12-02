@@ -11670,12 +11670,9 @@ input[type="search"]::-webkit-search-cancel-button {
 }
 /* 2.5.2 BKT-1 (aday dar kontrolü DÜŞÜK (5)): KDV Özeti'nin uzun adlı kartı ("Önceki Dönem İndirilecek KDV Azalışı (…)") 360 px'te kesiliyordu — kart satırdan geniş
    olamaz, adı satıra kırılır (alçak ekranın tek satır kuralı KDV Özeti'nde zaten sarılıyor). Kök: dar ekranda rapor alanının (grid) tek sütunu en geniş öğenin en dar
-   genişliğine (başlık + PDF / Excel düğmeleri) göre açılıyor, bütün rapor (kartlar, notlar) pencereden taşıyordu (390 px'te 316 px'lik alan, içerik 373 px). Dar ekranda
-   sütun alanın genişliğinde; içindeki tablo kendi kutusunda kayar. */
+   genişliğine (başlıktaki PDF / Yazdır / Excel grubu 329 px, sekmeler 510 px) göre açılıyor, bütün rapor (kartlar, notlar) pencereden taşıyordu (390 px'te 316 px'lik
+   alan, içerik 373 px). Dar ekranda bu ikisi satıra kırılır; içindeki tablo kendi kutusunda kayar. */
 @media (max-width: 720px) {
-  .hof-rc-main {
-    grid-template-columns: minmax(0, 1fr);
-  }
   /* PDF / Yazdır / Excel düğme grubu (329 px) dar ekranda başlığın altına iner ve kendi içinde satıra kırılır. */
   .hof-rc-head {
     flex-wrap: wrap;

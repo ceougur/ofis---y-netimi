@@ -210,6 +210,17 @@ try {
   await pause(1500);
   s = await state();
   ok(s.to === "2025-12-31", `yıl yeniden yazıldı: ${s.to}`);
+  // Yavaş yazım (tuş başı ~900 ms; bekleme süresinden uzun): ara yıllar (0002, 0020, 0202) yine uygulanmaz, sunucuya ara yıllı istek gitmez; son yıl uygulanır.
+  // Başlangıç kutusunda denenir: ara yıllı başlangıç (0002-…) ≤ bitiş olduğundan uygulansaydı liste isterdi.
+  listRequests.length = 0;
+  await clickDay(FROM);
+  for (const ch of "01012025") {
+    await page.keyboard.type(ch);
+    await pause(900);
+  }
+  await pause(900);
+  s = await state();
+  ok(s.from === "2025-01-01" && s.to === "2025-12-31" && zeroYear(listRequests).length === 0 && listRequests.length <= 1, `yavaş yazım (900 ms / tuş): ${s.from} – ${s.to}, ara yıllı istek ${zeroYear(listRequests).length}, liste isteği ${listRequests.length}`);
   // Bitiş < başlangıç: neden yazılır, istek gitmez.
   listRequests.length = 0;
   await clickDay(FROM);
