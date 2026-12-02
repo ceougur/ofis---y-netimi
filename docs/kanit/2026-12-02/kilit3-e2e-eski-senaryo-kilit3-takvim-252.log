@@ -4,6 +4,15 @@
   ✓ Tülin'in Borç kalemi: "Tülin Kilit Zinciri · Cari No 1 · Tahsil Edilecek Borç · 19.01.2027 · ₺1.245,40 · 4 gün kaldı"
   ✓ FF3 kalemi yok (kilitli dönemde bağsız kapanmış FF1'in bağı FF3'ü kapatır)
 
+■ Kilit 31.12: S255 + kilit (G3 — 28 = A) — Selim'in kartında 10.01 tahsilatı faturaya yazılamadı notu; zilde SKF2 kalemi yok
+  ✗ beklenmeyen hata: page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('.hof-modal-backdrop.is-visible [data-lock-cut="aentry-f209437c-8b59-49fe-b655-f2ce70455b05"]') to be visible[22m
+
+    at /home/user/ofis---y-netimi/.claude/worktrees/agent-ad783d6aae284dec7/test/e2e/senaryo-kilit3-takvim-252.mjs:99:16
+    at async step (/home/user/ofis---y-netimi/.claude/worktrees/agent-ad783d6aae284dec7/test/e2e/senaryo-kilit3-takvim-252.mjs:48:5)
+    at async file:///home/user/ofis---y-netimi/.claude/worktrees/agent-ad783d6aae284dec7/test/e2e/senaryo-kilit3-takvim-252.mjs:95:3
+
 ■ Kilit 30.06'ya GERİ alındı, sayfa yenilendi: şerit GÜNCEL kilidin sayısını gösterir (S-T4-1-K = A: TF2 408,00; Borç 1.117,40; FF3 10.000,00)
   ✓ güncel kilit 30.06 (veri tabanı)
   ✗ TF2 kalemi: "Tülin Kilit Zinciri · Tahsil Edilecek Fatura FIS2026000000006 · 22.12.2026 · ₺280,00 · 24 gün gecikti"
@@ -11,6 +20,6 @@
   ✗ FF3 kalemi: ""
   ✓ sayfa hatası yok ()
 
-# tests 8
+# tests 9
 # pass 5
-# fail 3
+# fail 4

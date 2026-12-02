@@ -65,7 +65,9 @@ d71'de kalan 7 yapım aşaması kaydı başka paketlerin (KIK ×6 Ç7b BM-KS-2, 
 | Önbellek taraması (tek borç sırasının sonucunu saklayan HER yer) | dues (DÜZELDİ), overview kart (DÜZELDİ), invoices settledCache / oneCache (settleKey = total_changes + data_version + gün — kilit yazımı değiştirir; LOCK_PRINT artık ayarı da içerir), plans queueOf (allObligations), `lib/bank/doubtful` belleği (total_changes · data_version), devir plan okuyucu (`devirVeriSurumu` kilidi içeriyor), reports allCalendar (yalnız tablo — tek borç sırası okumaz), overview vade-takip / nakit-akisi / Rapor Merkezi / WhatsApp seçimi (önbelleksiz okuma) | kâhin d66 / d71 / d75 (takvim, Vade Takip, projeksiyon, hatırlatma) |
 
 ## §4. YENİ TESTLER — eski kod (taban; AYRI kopya `git archive t252-kilit3-taban` → /dev/shm/kilit3-k3/eski, YALNIZ yeni test dosyaları + fikstür — ders 23, 51) ↔ yeni kod
-Eski kod: **17 testte 8 kırmızı / 9 yeşil, UTC = İstanbul BİREBİR**; yeni kod: **17 / 17 UTC ve İstanbul** (`kilit3-ilk-eski-*`, `kilit3-ilk-yeni-*`).
+Eski kod: **17 testte 8 kırmızı / 9 yeşil, UTC = İstanbul BİREBİR**; yeni kod: **17 / 17 UTC ve İstanbul** (son hâl `kilit3-son-eski-*`, `kilit3-son-yeni-*` — commit 2eda34471, kirli 0; ilk koşu
+`kilit3-ilk-*` aynı sayılar). Ekran: yeni senaryo `senaryo-kilit3-takvim-252` yeni kodda **9 / 9**, eski kodda (DEPO) **4 kırmızı** — şerit eski kilidin sayısında (TF2 ₺280,00, Borç ₺1.245,40,
+FF3 kalemi yok) ve Selim'in kartında not yok (`waitForSelector [data-lock-cut]` zaman aşımı — bağ kesilmiyor, G3).
 | Test | Eski kod | Kırmızının NEDENİ (ileti okundu — ders 38) | Yeni |
 |---|---|---|---|
 | kilit3-zincir-252 (1) | kırmızı | k1 / k2 SK: `fatura:SKF2:acik: program 30000 ↔ beklenen 0`, `kart:KSK:odenen 30000 ↔ 0` (G3); k3 / k5: `takvim:fatura:TF2: program 28000 ↔ beklenen 40800`, `takvim:hareket:tb 124540 ↔ 111740`, `takvim:fatura:FF3 yok ↔ 1000000`, `takvim:fatura:MHF3 yok ↔ 1000000`, `Anlık Durum gecikmiş 118000 ↔ cari kartları 2130800` (G1); k4: `fatura:TF2:acik 28000 ↔ 40800`, `fatura:FF3:acik 0 ↔ 1000000`, `fatura:MHA:acik 1000000 ↔ 0` (SK-65) | 1 / 1 |
@@ -78,11 +80,23 @@ Eski kod: **17 testte 8 kırmızı / 9 yeşil, UTC = İstanbul BİREBİR**; yeni
 - **B** mutasyon `test/kilit-mutasyon-251.mjs` (kopya `git archive HEAD server client test package.json`): **24 / 24 yakalandı, UTC ve İstanbul** (tur 1 + 2'nin 20'si + P1–P4; §6).
 - **C** v2.5.0'ın GERÇEK koduyla sınıf sınıf `test/kilit-v250-sinif.mjs` (yeni "zincir" kipi dahil): **132 / 132 UTC ve İstanbul**; fark YALNIZ beklenen farklar dosyasındaki sınıflarda: tur 1 / 2'ninkiler AYNEN +
   zincir k1 / k2 T (S-T4-1 = A), MH (S-T4-1-K = A; S-K3-1 soru — fatura durumu), SK (28 = A + S255 = A — tur 3), k3 / k5 F (S-T4-1-K = A), k4 F (SK-65 = A); yeni kod her kipte kararın sayısı; bakiye aynı. Açıklanmamış fark 0.
-- **D** devir gerçek veri (`test/devir-d3-gercek-veri.mjs --eski v2.5.0`): UTC t11 / t7 / t23 **22 / 22 · 22 / 22 · (t23 §5'in sonunda)**; "BEKLENEN FARK (S-T4-1)" 0 cari; sınıf dışı fark 0; İstanbul (sonda).
-- **E** komşular (`git grep` taraması + ad taraması — 282 dosya, `docs/kanit/2026-12-02/kilit3-komsu-listesi.txt`; TEST BÖLME 3 parça): UTC p0 **949 / 949** (11 dk), p1 **1.039 / 1.039** (11 dk),
-  p2 **1.021 / 1.021** (14 dk) = **3.009 / 3.009**; İstanbul (sonda).
-- **F** ekran senaryoları (sonda).
+- **D** devir gerçek veri (`test/devir-d3-gercek-veri.mjs --eski v2.5.0`; her tohum ayrı koşu ~12–13 dk — TEST BÖLME): UTC t11 / t7 / t23 **22 / 22 · 22 / 22 · 22 / 22**; İstanbul t11 / t7 / t23
+  **22 / 22 · 22 / 22 · 22 / 22**; her koşuda "BEKLENEN FARK (S-T4-1)" **0 cari, 0 karşılaştırma**, devirsiz eşdeğer sınıf dışı fark **0** (3.684 / 3.684 / 3.852 karşılaştırma). Açıklanmamış fark 0.
+- **E** komşular (`git grep` taraması — tek borç sırası / girdisi / takvim / Anlık Durum / kilit ucu / kart / Mahsup Et çağıranları — + ad taraması: 282 dosya, `docs/kanit/2026-12-02/kilit3-komsu-listesi.txt`;
+  TEST BÖLME 3 parça, her biri ≤ 14 dk):
+  | Parça | Dosya | UTC | İstanbul |
+  |---|---|---|---|
+  | p0 | 95 | 949 / 949 (11 dk) | 949 / 949 (11 dk) |
+  | p1 | 97 | 1.039 / 1.039 (11 dk) | 1.039 / 1.039 (11 dk) |
+  | p2 | 90 | 1.021 / 1.021 (14 dk) | 1.021 / 1.021 (14 dk) |
+  | **Toplam** | **282** | **3.009 / 3.009** | **3.009 / 3.009** |
+  Mevcut testlerin hiçbirinin beklentisi değişmedi.
+- **F** ekran senaryoları (UTC; `kilit3-e2e-*`): `senaryo-kilit-kural-farki-251` **12 / 12**, `senaryo-kilit2-bag-izi-251` **7 / 7**, yeni `senaryo-kilit3-takvim-252` **9 / 9** (eski kodda 4 kırmızı).
 - **G** girdinin her satırı: §1 sonu — açıklanmamış YOK.
+- **Ek — kâhinler (kodunu okumadan; yeni kod, UTC):** cari kâhini BÜTÜN senaryolar (`kos.mjs --mutasyonsuz`) — 29.339 denetimin 29.205'i geçti; kalan 134'ün **128'i 'YAPIM AŞAMASI KAPANDI'**
+  (yapım aşaması listesindeki 134 'Kilit paketi' kaydından 128'i kapanıyor: d66 68, d71 22, d75 38 — liste yeniden üretilince silinir) ve **6'sı G2'nin YENİ MHA satırları** (d75 k1 / k2 — S-K3-1);
+  listede kalan 'Kilit paketi' kaydı **6** (d75 k1 / k2 MHF3 — S-K3-1). Başka senaryoda fark YOK (öbür paketlerin kayıtları değişmedi). Muhasebe (defter) kâhini **187 / 187, 0 fark**.
+  (Ana oturumun tabanı: 100 kapanan / 34 süren / 16 yeni → yeni kodda 128 kapanan / 6 süren / 6 yeni — kalanların hepsi S-K3-1.)
 
 ## §6. MUTANT TABLOSU (UTC ve İstanbul — 24 / 24)
 | # | Mutant | Yakalayan (kırmızı test) |
@@ -96,7 +110,9 @@ Eski kod: **17 testte 8 kırmızı / 9 yeşil, UTC = İstanbul BİREBİR**; yeni
 ## §7. HIZ (ders 47, 52, 53)
 Öğe başına ağır okuma EKLENMEDİ: `lockPrintOf` istek başına iki tek satırlık sorgu (kilit denetim izi — `idx_audit_entity` dizinli `COUNT / MAX(rowid)` — ve tek ayar satırı); takvim / Anlık Durum
 anahtarı ve bütün carilerin kuyruk önbelleği (önceden de aynı iz sorgusunu koşuyordu) bunu çağırır. `lockChainOf` kilit değişim sayısı kadar (birkaç) — girdi başına bir kez; `linkCap`'e bir çıkarma.
-Takvim / Anlık Durum önbelleği YALNIZ kilit değişince yeniden hesaplanır (önceden hiç — hata buydu); günlük yazımda davranış aynı. Ölçüm: §19'da (yük koşulu sağlanırsa), değilse ÖLÇÜLMEDİ.
+Takvim / Anlık Durum önbelleği YALNIZ kilit değişince yeniden hesaplanır (önceden hiç — hata buydu); günlük yazımda davranış aynı.
+**HIZ ÖLÇÜLMEDİ** — neden: ölçüm kuralı yük ≤ 2 ister (ders 52); oturum boyunca yük 2,8–5,1 / 4 çekirdek (öbür ajanlar ve ana oturumun koşuları + benim paylaşılan kilitli koşularım), son okuma 3,00.
+Ana oturum ölçmeli (özel kilit, temiz-100k): takvim (`GET /api/workspace/dues` — soğuk / sıcak, kilit değişiminden sonra bir kez soğuk), Anlık Durum, cari kartı, Cari Listesi, Açık Faturalar, kilit ucu.
 
 ## §8. EKRAN GÖRÜNTÜLERİ (bakıldı — ders 57: yeni düğme / kutu / seçici YOK, istemciye dokunulmadı; değişen yalnız gösterilen sayılar)
 `docs/kanit/2026-12-02/kilit3-ekran/` (kopya /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kilit3/ekran/): 01 şerit (kilit 31.12), 02 zil (kilit 31.12 — Tülin TF2 ₺280,00 (kalan),
@@ -142,7 +158,7 @@ Tülin TF2 ₺408,00, Ferda FF3 ₺10.000,00, Mahir MHF3 ₺10.000,00, Selim SKF
 
 ## §11. SONRAKİ SÜRÜME (20.11 kuralı — programı / kullanıcıyı etkilemeyen ya da sayısı doğru görünüm)
 - §10 (3) not metni nüansı.
-- `lockPrintOf`'un AYAR kısmı (izsiz kilit değişimi) yalnız saf test ve kod okumasıyla sınandı; ürün yolu olmadığı için API testi / mutant yok (ayar kısmını düşüren mutant yaşar).
+- `lockPrintOf`'un AYAR kısmı (izsiz kilit değişimi) yalnız kod okumasıyla; ürün yolu olmadığı için (§10 (1)) API testi / mutant yok — ayar kısmını düşüren mutantın YAŞAYACAĞI çıkarım (koşulmadı).
 - Yeni ekran senaryosu yalnız UTC.
 
 ## §12. DOĞRULANMADI
@@ -153,5 +169,52 @@ Tülin TF2 ₺408,00, Ferda FF3 ₺10.000,00, Mahir MHF3 ₺10.000,00, Selim SKF
 - Tam `npm test` (ana oturum; ders 41 — tek borç sırasında yapısal değişiklik).
 - Windows (dosya silen / taşıyan / kilitleyen yeni test yok; CI'de okunacak).
 - v2.4.x ve öncesinden zincirleme göçle bu sınıflar (v2.5.0 gerçek kodu yeterli sayıldı; 2.0.13 öncesinde kilit yok).
-- Kâhinlerin bütün senaryoları (cari 121 / defter) — §19'da koşulduysa yazılır; ana oturum zaten karşılaştırır.
+- Kâhinlerin İstanbul koşusu (UTC koşuldu — §5 Ek; ana oturumun ölçümünde iki TZ bayt bayt aynıydı).
 - İki şirket / yedek geri yüklemede kilit zinciri (zincir şirketin kendi `audit_events`'inden; geri yüklenen veri kendi iziyle gelir — kod okuması).
+- Hız (§7).
+
+## §14. CI listesine eklenecek
+- `test/e2e/senaryo-kilit3-takvim-252.mjs` (ci.yml e2e listesi + kapı listesi + yayın listesi). Tur 1 + 2'nin `senaryo-kilit-kural-farki-251` ve `senaryo-kilit2-bag-izi-251` da hâlâ eklenecek.
+- Yeni `.test.mjs` dosyaları (3) npm test'e kendiliğinden girer. CI dışı: `test/kilit-v250-sinif.mjs --eski <v2.5.0>` (zincir kipi dahil), `test/kilit-mutasyon-251.mjs --kopya <kopya> [--secim …]`,
+  `test/kilit3-olcum.mjs --kok <kök>`.
+- Yapım aşaması listesi: kâhin karşılaştırmasında 128 'Kilit paketi' kaydı KAPANIYOR — liste birleşimde yeniden üretilmeli (`--yapim-asamasi-yaz`; ana oturum işi, `test/bagimsiz/**` yazmadım).
+
+## §15. Kılavuz metni önerisi (kılavuza DOKUNULMADI)
+- Dönem Kilidi'ni değiştirmek: "Kilidi daha erken bir güne alır ya da kaldırırsanız, o tarihten sonraki dönem yeniden açılır; sonradan kilidi yeniden ileri alsanız da arada açılmış dönem için eski kilit
+  günü geçerli sayılmaz. Tahsilat takvimi, bildirimler ve Anlık Durum kilidi değiştirdiğiniz anda yeni duruma göre güncellenir."
+- Taksit planına alınmış fatura ve kilitli dönem: "Taksit planına alınmış bir faturanın plan dışındaki kısmı kilitli dönemde kapanmışsa, kilit tarihinden sonra o faturaya bağladığınız tahsilat
+  taksitlere değil vadesi en önce gelen açık borca gider; taksit planı değişmez."
+
+## §16. Commit listesi (dal `worktree-agent-ad783d6aae284dec7`, taban bb6495899 `t252-kilit3-taban`) — rapor commit'iyle birlikte §17'de dal ucu
+(eskiden yeniye; üstte son kanıt + rapor commit'i ayrıca; model adı commit'lerde 0 — `git log … --format=%B` taraması)
+- 4e0eb745e NASIL BOZULUR + tasarım notu (koddan önce); kurgu ve CI dışı ölçüm betiği
+- f9eebf5fa iş 1 kök neden tablosu (rapor §1) + yeniden üretim testi
+- 18b9ac562 Kanıt: iş 1 — tabanda kırmızı (iki TZ), dört kodda kurgu ölçümü
+- 6c6f2cb08 G1 — takvim / Anlık Durum önbellek anahtarına Dönem Kilidi (lockPrintOf)
+- f0c536fba SK-65 = A — kilit zinciri + kalıcı test (saf + API)
+- 7e503b606 G3 — 28 = A + S255 = A: bağın kilit sınırı gösterilen açıktan + kalıcı test (ÜRÜN KODUNUN SON HÂLİ)
+- 4467813ac mutasyon P1–P4; v2.5.0 sınıf karşılaştırmasına zincir kipi; beklenen sayılar fikstürde
+- 265f3520b mutasyon betiğine --secim (test bölme)
+- 973f6b2d7 / 8af562e9b / 2eda34471 Kanıt: ara koşular
+- 89958bc46 / 57570f585 G1 + G3 ekran senaryosu
+
+## §17. Dal ucu / yedek dalı
+Yerel dal ucu ve `git ls-remote origin claude/ajan-252-kilit3` rapor commit'inden sonra okunur; son iletideki değer geçerlidir.
+
+## §18. Ana oturumun yeniden koşacağı komutlar
+```
+# yeni testler (iki TZ): node --test --test-concurrency=1 test/kilit3-zincir-252.test.mjs test/kilit3-sk65-252.test.mjs test/kilit3-s255-kilit-252.test.mjs   # 17/17
+# eski kod kırmızısı: git archive t252-kilit3-taban server client test tools package.json | tar -x -C <yer>; node_modules bağı; yalnız bu 3 test + test/fixtures/kilit3-zincir.mjs kopyalanır → 17'de 8 kırmızı (§4)
+# ekran: PLAYWRIGHT_BROWSERS_PATH=… node test/e2e/senaryo-kilit3-takvim-252.mjs   # 9/9; DEPO=<eski> → 4 kırmızı; + senaryo-kilit-kural-farki-251 (12/12), senaryo-kilit2-bag-izi-251 (7/7)
+# mutasyon: git archive HEAD server client test package.json | tar -x -C <kopya>; ln -s <node_modules> <kopya>/node_modules; node test/kilit-mutasyon-251.mjs --kopya <kopya>   # 24/24
+# v2.5.0 sınıf: node test/kilit-v250-sinif.mjs --eski <v2.5.0 kopyası>   # 132/132
+# gerçek veri: node test/devir-d3-gercek-veri.mjs --eski <v2.5.0 kopyası> --tohum 11|7|23   # 22/22, BEKLENEN FARK 0, sınıf dışı 0 (her biri ~13 dk)
+# komşular: docs/kanit/2026-12-02/kilit3-komsu-listesi.txt (282 dosya; 3 parça ~11–14 dk)   # 3009/3009
+# kurgu ölçümü (kâhinsiz, dört kod): node test/kilit3-olcum.mjs --kok <kök> --cikti <dosya>
+# kâhinler: node test/bagimsiz/cari/kos.mjs --mutasyonsuz --cikti <klasör> ; npm run test:kahin-defter
+```
+
+## §19. Ortam (bitişte)
+Yük 3,00 / 4 çekirdek (oturum boyunca 1,0–5,1; öbür ajanlar + ana oturum), bellek boş 6 GB (kullanılabilir 12 GB), disk boş 15 GB. Bütün koşular `flock -s` paylaşılan ölçüm kilidi altında ve
+`tools/kanit.mjs kos` ile; hız ölçülmedi (§7). Not defteri /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kilit3 (betikler, ham günlükler, kâhin çıktıları, ekran görüntüleri).
+Eski kod kopyaları (/dev/shm/kilit3-k3/eski, v250, t251, calisma, mut) bitişte YALNIZ kendi tam yollarıyla kaldırıldı (node_modules bağları önce).
