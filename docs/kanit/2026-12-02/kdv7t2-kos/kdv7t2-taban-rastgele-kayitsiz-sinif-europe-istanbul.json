@@ -1,0 +1,38 @@
+{
+  "ad": "kdv7t2-taban-rastgele-kayitsiz-sinif-europe-istanbul",
+  "komut": "node --test --test-name-pattern=KDV-7 test/kdv-ozeti-rastgele-251.test.mjs",
+  "commit": "ca7964605332f9dafb15861813a63136576b1efe",
+  "dal": "HEAD",
+  "kirli": 3,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-02T14:20:28.666Z",
+  "sure_sn": 61.5,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 1,
+    "gecen": 0,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.1 M1 küçük tur 5 — KDV Özeti rastgele sıra: aralık toplamı 391 − 191 (S-DKM1K-1 = A) › 2.5.2 KDV-7 kayıtsız ay atlanarak sonraki ayın mahsubu (arada alış İptal Et; kilitli / kilitsiz), 60 tohum: rapor = fiş = defter",
+      "konum": "test/kdv-ozeti-rastgele-251.test.mjs:292:3",
+      "hata": "60 tohumda 37 sapma: · tohum 1: 2026-07 rapor 0 / 170000 / 0 ≠ fiş 0 / 220000 / 0; 2026-07 'Zincirle Uyuşmayan Mahsup Fişi' notu; kayıtsız 2026-05 Ödenecek 200000 ≠ 0; kayıtsız 2026-05 azalış satırı; son fişten sonraki 2026-08 rapor 0 / 240000 / 0 ≠ ön izleme 0 / 390000 / 0; Ödenecek: rapor Ocak–2026-07 1020000, fişler 870000, mizan 360 870000 | kayıtsız 2026-05, 2026-06; fiş 2026-01 [0,0,80000]; fiş 2026-02 [80000,0,120000]; fiş 2026-03 [120000,170000,0]; fiş 2026-04 [0,480000,0]; alış iptal 2026-02; fiş 2026-07 [0,220000,0]; fişten sonra alış iptal 2026-01; fişten sonra alış iptal 2026-02 · tohum 3: 2026-06 rapor 0 / 40000 / 0 ≠ fiş 0 / 100000 / 0; 2026-06 'Zincirle Uyuşmayan Mahsup Fişi' notu; 2026-07 'Zincirle Uyuşmayan Mahsup Fişi' notu; 2026-08 'Zincirle Uyuşmayan Mahsup Fişi' notu; kayıtsız 2026-05 Ödenecek 150000 ≠ 0; kayıtsız 2026-05 azalış satırı; son fişten sonraki 2026-09 rapor 50000 / 0 / 50000 ≠ ön izleme 50000 / 40000 / 0; Ödenecek: rapor Ocak–2026-08 1010000, fişler 920000, mizan 360 920000 | kayıtsız 2026-05; fiş 2026-01 [0,260000,0]; fiş 2026-02 [0,0,0]; fiş 2026-03 [0,190000,0]; fiş 2026-04 [0,270000,0]; alış iptal 2026-01; fiş 2026-06 [0,100000,0]; fiş 2026-07 [0,100000,0]; fiş 2026-08 [0,0,50000]; fişten sonra alış iptal 2026-02; fişten sonra alış iptal 2026-04 (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kdv7t2/kanit/2026-12-02/kdv7t2-taban-rastgele-kayitsiz-sinif-europe-istanbul.log",
+  "klasor": "/dev/shm/kdv7t2-t/eski",
+  "ham_cikti_sha256": "8affb9b6e3709dcb99f8b6eec840edbaffab076c9de912ca5f7a4a84faba016c",
+  "ham_cikti_bayt": 85485
+}

@@ -1,0 +1,38 @@
+{
+  "ad": "kdv7-rastgele-eskitest-yenikod-utc",
+  "komut": "node --test test/kdv-ozeti-rastgele-251.test.mjs",
+  "commit": "abf8dbdb84399bf553ed4820b892dcd1e2380ef4",
+  "dal": "worktree-agent-aef178f3caa8a0625",
+  "kirli": 2,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-02T13:16:09.555Z",
+  "sure_sn": 398.6,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 2,
+    "gecen": 1,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.1 M1 küçük tur 5 — KDV Özeti rastgele sıra: aralık toplamı 391 − 191 (S-DKM1K-1 = A) › yıl dönümü Eylül 2026 – Mart 2027, 150 tohum: sapma 0 (taban t251-m1k4: 2)",
+      "konum": "test/kdv-ozeti-rastgele-251.test.mjs:182:3",
+      "hata": "150 tohumda 1 sapma: · tohum 14: 1. evre kayıtsız 2026-10: rapor 0 / 0 / 0 ≠ ön izleme 0 / 20000 / 0 (açıklayan not yok) | fiş 2026-09 [0,250000,0]; fiş 2026-10 RED 409; fiş 2026-11 [0,200000,0]; atla 2026-12; fiş 2027-01 [0,160000,0]; alış iptal 2026-09; alış iptal 2027-02; satış iptal 2026-12; alış ekle 2026-11; 2. evre fiş 2026-09 [0,270000,0]; 2. evre fiş 2026-10 RED 409; 2. evre fiş 2026-11 [0,180000,0]; 2. evre fiş 2026-12 [0,30000,0]; 2. evre fiş 2027-01 [0,160000,0]; 2. evre fiş 2027-02 [0,0,60000]; 2. evre fiş 2027-03 [60000,0,50000]; 2. evre alış iptal 2027-02 · + actual - expected (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kdv7/kanit/2026-12-02/kdv7-rastgele-eskitest-yenikod-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-aef178f3caa8a0625",
+  "ham_cikti_sha256": "29ea1e33857b40398bc555a4e619db63284c4277ad68e468bca596eb6fe6799d",
+  "ham_cikti_bayt": 3877
+}

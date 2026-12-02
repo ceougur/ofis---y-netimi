@@ -13,9 +13,22 @@
 //   yeniden mahsup edilir, sonra 1–2 değişiklik (çoğu alış İptal Et — azalış bugünkü kayıtsız ayda düşülür); kayıtsız ay değişmezi ve bugünkü ayın sonuna kadarki aralıkta
 //   Ödenecek − Sonraki + Önceki = 391 − 191 yeniden denetlenir. Taban (t251-aday-taban) kodunda kırmızı: kayıtsız ay 0 / 0 / 0 ↔ ön izleme, aralık 391 − 191'den eksik.
 //   Sahte saat (ders 13): her tohumun sunucusu sabit 'bugün'le açılır. Tohum sayısı KDV_RASTGELE_TOHUM / KDV_RASTGELE_YIL_TOHUM ile ARTIRILABİLİR (alt sınır 300 / 150).
+//   2.5.2 KDV-7 (S-DKA-1 = öneri A; KULLANICI KARARI 28.11 17:30 UTC "bir sonraki sürümde düzeltilsin"): ÜÇÜNCÜ SINIF 'kayıtsız ay atlanarak sonraki ayın mahsubu' — bir ya da iki
+//   ardışık kayıtsız ay; önceki aylar mahsup; önceki ayların alışı İptal Et (mahsuptan SONRA, kayıtsız ayı atlayan fişten ÖNCE — 'arada'); kayıtsız ay(lar) atlanıp sonraki ay(lar)
+//   mahsup; tohumların yarısında Dönem Kilidi kayıtsız ayın sonuna. DEĞİŞMEZ: her etkin fişin tek ay raporu = fiş (veri tabanına yazılan sayılar) ve 'Zincirle Uyuşmayan Mahsup Fişi'
+//   notu yok; kayıtsız ayda Ödenecek 0 ve azalış satırı yok; ilk aydan bugünkü aya Ödenecek − Sonraki + Önceki = 391 − 191; fişlerin ödeneceği toplamı = rapordaki ilk aydan son fişe
+//   Ödenecek = mizan 360. Taban (t252-kdv7-taban) kodunda kırmızı: azalış kayıtsız ayda, sonraki fişin raporu fişten ayrılır + 'Zincirle Uyuşmayan'. Tohum sayısı
+//   KDV_RASTGELE_KAYITSIZ_TOHUM ile ARTIRILABİLİR (alt sınır 60 — dosyanın CI süresine %20 bütçe). Öneri A ile 1. ve 2. evredeki 'kayıtsız ay = ön izleme' değişmezi, ön izlemesi
+//   'sonraki ay(lar) mahsup edilmiş' ENGELİ taşıyan ayda aranmaz (o ay mahsup edilemez; öneri A'nın örneği 'Temmuz 0' — ön izleme 500).
+//   2.5.2 KDV-7 TUR 2 (S-KDV7-1 = B; KULLANICI KARARI 02.12.2026 14:00 UTC "önerini uygula"): üçüncü sınıfa üretecin önceki sayılarından SONRA dal — tohumların bir kısmında
+//   kayıtsız ayı atlayan fiş(ler)den SONRA da kalan alışlardan İptal Et (V3; önceki iptallerle birlikte kısmen önce / kısmen sonra — V6); kilitli tohumda kilit iptal için kalkar, sonra
+//   yeniden konur. DEĞİŞMEZ (B): sonrasında etkin fiş olan kayıtsız ay ADIM ALMAZ — Ödenecek 0, Önceki = Sonraki (devreden aynen geçer; devreden yoksa 0 / 0 / 0), azalış satırı yok;
+//   her fişli ayda rapor = fiş; son fişten sonraki ayın raporu = o ayın ön izlemesi (azalış ön izlemenin / defterin düşeceği ayda). Taban (t252-kdv7t2-taban = KDV-7 ucu) kodunda
+//   kırmızı: fişten sonra iptal edilen tohumlarda kayıtsız ay azalışı alır (Ödenecek ≠ 0), sonraki fiş 'Zincirle Uyuşmayan', son fişten sonraki ay ön izlemeden ayrılır.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { boot, must } from "./banka-210-ortak.mjs";
+import { lockPeriod, trialBalances } from "./banka-210-hesap-ortak.mjs";
 
 const RC = "/api/workspace/report-center";
 const INV = "/api/workspace/invoices";
@@ -59,6 +72,11 @@ async function program(now, prefix) {
       const p = (await must(`ön izleme ${month}`, api.get(`${TAX}/vat-offset?month=${month}`))).preview;
       return [p.carryInMinor, p.payableMinor, p.carryOutMinor];
     },
+    /** 2.5.2 KDV-7: ön izlemenin 'sonraki ay(lar) mahsup edilmiş' engeli (o ay mahsup edilemez — öneri A'da kayıtsız ay adım almaz). */
+    laterBlocked: async month => (await must(`ön izleme ${month}`, api.get(`${TAX}/vat-offset?month=${month}`))).preview.blocks.some(text => /^Sonraki ay\(lar\) mahsup edilmiş/.test(text)),
+    lock: until => lockPeriod(api, until),
+    /** Mizan 360 (kuruş; alacak bakiyesi eksi). */
+    ledger360: async to => Math.round(((await trialBalances(api, `?to=${to}`))["360"] ?? 0) * 100),
     activeMonths: async () => (await must("fiş listesi", api.get(`${TAX}/vat-offset`))).offsets.filter(item => item.status === "active").map(item => item.month).sort(),
     /** Etkin fişlerin hepsini en yeniden başlayarak geri alır. */
     reverseAll: async () => {
@@ -137,6 +155,7 @@ async function runSeed(seed, { now, months, last, salt = [7919, 17] }) {
         const r = await h.report(`${m}-01`, monthEnd(m));
         if (r.h391 !== 0 || r.h191 !== 0 || active.has(m)) continue;
         const p = await h.preview(m);
+        if (JSON.stringify(r.three) !== JSON.stringify(p) && (await h.laterBlocked(m))) continue;
         const explained = EXPLAIN.some(key => key in r.summary);
         if (!explained && JSON.stringify(r.three) !== JSON.stringify(p)) broken.push(`${phase} kayıtsız ${m}: rapor ${r.three.join(" / ")} ≠ ön izleme ${p.join(" / ")} (açıklayan not yok)`);
       }
@@ -167,6 +186,92 @@ async function runSeed(seed, { now, months, last, salt = [7919, 17] }) {
   }
 }
 
+/**
+ * 2.5.2 KDV-7 — 'kayıtsız ay atlanarak sonraki ayın mahsubu' (S-DKA-1 = öneri A). Ocak–Ağustos 2026, bugün 15.09.2026; kayıtsız ay(lar) Mart–Haziran arasında. Dönen değer bozulan
+ * kuralların listesi. Yalnız İndirilecek KDV AZALIŞI (alış İptal Et) — artış / satış değişikliği öbür iki sınıfta.
+ */
+async function runSkipSeed(seed) {
+  const rng = (state => () => ((state = (state * 1103515245 + 12345) % 2147483648) / 2147483648))(seed * 15485863 + 29);
+  const months = ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08"];
+  const k = 2 + Math.floor(rng() * 4);
+  const quiet = new Set([months[k], ...(rng() < 0.3 ? [months[k + 1]] : [])]);
+  const h = await program("2026-09-15T12:00:00+03:00", `K${seed}`);
+  const log = [`kayıtsız ${[...quiet].join(", ")}`];
+  try {
+    const buys = [];
+    for (const [i, m] of months.entries()) {
+      if (quiet.has(m)) continue;
+      const ns = 1 + Math.floor(rng() * 3);
+      const nb = i < k && i > 0 && !buys.length ? 1 + Math.floor(rng() * 2) : Math.floor(rng() * 3);
+      for (let j = 0; j < ns; j += 1) await h.sell(`${m}-${String(5 + j).padStart(2, "0")}`, 1000 * (1 + Math.floor(rng() * 10)));
+      for (let j = 0; j < nb; j += 1) {
+        const id = await h.buy(`${m}-${String(10 + j).padStart(2, "0")}`, 500 * (1 + Math.floor(rng() * 10)));
+        if (i < k) buys.push([m, id]);
+      }
+    }
+    const fis = new Map();
+    const take = async m => {
+      const r = await h.offset(m);
+      log.push(`fiş ${m} ${r}`);
+      if (!r.startsWith("RED")) fis.set(m, JSON.parse(r));
+    };
+    for (const m of months.slice(0, k)) await take(m);
+    const cancels = 1 + Math.floor(rng() * 2);
+    for (let i = 0; i < cancels && buys.length; i += 1) {
+      const [m, id] = buys.splice(Math.floor(rng() * buys.length), 1)[0];
+      await h.cancel(id);
+      log.push(`alış iptal ${m}`);
+    }
+    const locked = rng() < 0.5;
+    const lastQuiet = [...quiet].sort().at(-1);
+    if (locked) {
+      await h.lock(monthEnd(lastQuiet));
+      log.push(`kilit ${monthEnd(lastQuiet)}`);
+    }
+    const after = months.slice(months.indexOf(lastQuiet) + 1);
+    const upto = 1 + Math.floor(rng() * after.length);
+    for (const m of after.slice(0, upto)) await take(m);
+    // KDV-7 tur 2 (S-KDV7-1 = B): fiş(ler)den SONRA iptal (üretecin önceki sayıları değişmez — yeni rng çağrıları burada başlar).
+    const late = rng() < 0.6 && buys.length ? 1 + Math.floor(rng() * Math.min(2, buys.length)) : 0;
+    if (late && locked) await h.lock("");
+    for (let i = 0; i < late && buys.length; i += 1) {
+      const [m, id] = buys.splice(Math.floor(rng() * buys.length), 1)[0];
+      await h.cancel(id);
+      log.push(`fişten sonra alış iptal ${m}`);
+    }
+    if (late && locked) await h.lock(monthEnd(lastQuiet));
+    const broken = [];
+    for (const [m, three] of fis) {
+      const r = await h.report(`${m}-01`, monthEnd(m));
+      if (JSON.stringify(r.three) !== JSON.stringify(three)) broken.push(`${m} rapor ${r.three.join(" / ")} ≠ fiş ${three.join(" / ")}`);
+      if ("Zincirle Uyuşmayan Mahsup Fişi" in r.summary) broken.push(`${m} 'Zincirle Uyuşmayan Mahsup Fişi' notu`);
+    }
+    for (const m of quiet) {
+      const r = await h.report(`${m}-01`, monthEnd(m));
+      if (r.three[1] !== 0) broken.push(`kayıtsız ${m} Ödenecek ${r.three[1]} ≠ 0`);
+      if (Object.keys(r.summary).some(key => key.startsWith("Önceki Dönem İndirilecek KDV Azalışı") || key.startsWith("Mahsup Fişi ile Bugünkü İndirilecek KDV Farkı"))) broken.push(`kayıtsız ${m} azalış satırı`);
+      // KDV-7 tur 2 (B): sonrasında etkin fiş olan kayıtsız ay adım almaz — devreden aynen geçer.
+      if ([...fis.keys()].some(month => month > m) && r.three[0] !== r.three[2]) broken.push(`kayıtsız ${m} adım aldı: Önceki ${r.three[0]} ≠ Sonraki ${r.three[2]}`);
+    }
+    const whole = await h.report("2026-01-01", "2026-09-30");
+    const balance = whole.three[1] - whole.three[2] + whole.three[0];
+    if (balance !== whole.h391 - whole.h191) broken.push(`Ocak–Eylül Ödenecek − Sonraki + Önceki ${balance} ≠ 391 − 191 ${whole.h391 - whole.h191}`);
+    const lastFis = [...fis.keys()].sort().at(-1);
+    // KDV-7 tur 2 (B): son fişten sonraki ay (azalışın düşeceği ay) raporu = ön izlemesi.
+    const firstAfter = nextMonth(lastFis);
+    const ra = await h.report(`${firstAfter}-01`, monthEnd(firstAfter));
+    const pa = await h.preview(firstAfter);
+    if (JSON.stringify(ra.three) !== JSON.stringify(pa)) broken.push(`son fişten sonraki ${firstAfter} rapor ${ra.three.join(" / ")} ≠ ön izleme ${pa.join(" / ")}`);
+    const fisPayable = [...fis.values()].reduce((sum, three) => sum + three[1], 0);
+    const reported = (await h.report("2026-01-01", monthEnd(lastFis))).three[1];
+    const ledger = -(await h.ledger360("2026-09-15"));
+    if (reported !== fisPayable || ledger !== fisPayable) broken.push(`Ödenecek: rapor Ocak–${lastFis} ${reported}, fişler ${fisPayable}, mizan 360 ${ledger}`);
+    return broken.length ? [`tohum ${seed}${locked ? " (kilitli)" : ""}: ${broken.join("; ")} | ${log.join("; ")}`] : [];
+  } finally {
+    await h.ctx.server.close();
+  }
+}
+
 async function runAll(seeds, shape) {
   const failures = [];
   for (let seed = 1; seed <= seeds; seed += 1) failures.push(...(await runSeed(seed, shape)));
@@ -182,6 +287,12 @@ describe("2.5.1 M1 küçük tur 5 — KDV Özeti rastgele sıra: aralık toplam�
   it(`yıl dönümü Eylül 2026 – Mart 2027, ${count("KDV_RASTGELE_YIL_TOHUM", 150)} tohum: sapma 0 (taban t251-m1k4: 2)`, async () => {
     const seeds = count("KDV_RASTGELE_YIL_TOHUM", 150);
     const failures = await runAll(seeds, { now: "2027-04-15T12:00:00+03:00", months: ["2026-09", "2026-10", "2026-11", "2026-12", "2027-01", "2027-02"], last: "2027-03", salt: [104729, 613] });
+    assert.deepEqual(failures, [], `${seeds} tohumda ${failures.length} sapma:\n${failures.join("\n")}`);
+  });
+  it(`2.5.2 KDV-7 kayıtsız ay atlanarak sonraki ayın mahsubu (arada alış İptal Et; kilitli / kilitsiz), ${count("KDV_RASTGELE_KAYITSIZ_TOHUM", 60)} tohum: rapor = fiş = defter`, async () => {
+    const seeds = count("KDV_RASTGELE_KAYITSIZ_TOHUM", 60);
+    const failures = [];
+    for (let seed = 1; seed <= seeds; seed += 1) failures.push(...(await runSkipSeed(seed)));
     assert.deepEqual(failures, [], `${seeds} tohumda ${failures.length} sapma:\n${failures.join("\n")}`);
   });
 });
