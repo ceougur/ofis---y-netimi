@@ -55,6 +55,8 @@ const optional = async (file, name) => {
 const STAMP = ["created_by", "created_at", "updated_by", "updated_at"];
 /** 2.2.0 göç 21'in v20 tablolarına eklediği kolonlar (İz 2.2–2.3). */
 const V21_COLUMNS = { bank_accounts: ["parent_id", "card_last4", "use_card", "use_cheque", "use_note", "use_pos"] };
+// 2.5.2 D4a tur 1 — BEKLENTİ BİLEREK DEĞİŞTİ (göç 56, yalnız ekleyici): devir satırını tanıyan alan (devir_run) fin_events'e de eklendi (d4a1-tasarim.md §1).
+const V56_COLUMNS = { fin_events: ["devir_run"] };
 export const V20_TABLES = {
   fin_events: ["id", "year", "seq", "no", "type", "date", "value_date", "status", "reversal_of", "reversed_by", "origin", "origin_key", "channel", "src_table", "src_id", "bank_ref", "counter_ref", "pos_id", "direction", "amount_minor", "try_minor", "currency", "method", "party_id", "invoice_id", "plan_id", "cheque_id", "description", "reference", "external_id", "counter_name", "counter_iban", "request_key", ...STAMP],
   bank_lines: ["id", "event_id", "seq", "role", "gl", "sub", "ref", "side", "try_minor", "currency", "fx_minor", "rate_e6", "rate_source", "memo"],
@@ -125,7 +127,7 @@ describe("v20 şeması (yeni kurulum)", () => {
       assert.equal(info.strict, 1, `${table} STRICT değil`);
       const actual = db.prepare(`PRAGMA table_info(${table})`).all().map(col => col.name).sort();
       // 2.2.0 (göç 21, yalnız ekleyici): hesabın işaretleri, kartın bağlı bankası ve son 4 hanesi.
-      assert.deepEqual(actual, [...columns, ...(V21_COLUMNS[table] || [])].sort(), `${table} kolonları plandakiyle aynı değil`);
+      assert.deepEqual(actual, [...columns, ...(V21_COLUMNS[table] || []), ...(V56_COLUMNS[table] || [])].sort(), `${table} kolonları plandakiyle aynı değil`);
     }
   });
 

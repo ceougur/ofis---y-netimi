@@ -154,6 +154,10 @@ describe("K6 statik: para tablosuna yazan her yer bank.post içinde ya da izinli
     const check = /kind TEXT NOT NULL CHECK \(kind IN \(([^)]*)\)\)/.exec(table)?.[1];
     assert.ok(check, "cheque_events.kind CHECK listesi göçte bulunamadı");
     const allowedKinds = new Set([...check.matchAll(/'([a-z_]+)'/g)].map(m => m[1]));
+    // 2.5.2 D4a tur 1 — BEKLENTİ BİLEREK DEĞİŞTİ: göç 55 (G-1) tabloyu yeniden kurup CHECK listesine 'devir' ekler (ilk CREATE metni değişmez); eklenen türler göçün kendi satırından okunur.
+    const added = /const kinds = `\$\{check\[1\]\.trim\(\)\}, ((?:'[a-z_]+'(?:, )?)+)`;/.exec(migrations)?.[1] || "";
+    assert.ok(added.includes("'devir'"), "göç 55'in eklediği 'devir' türü bulunamadı");
+    for (const m of added.matchAll(/'([a-z_]+)'/g)) allowedKinds.add(m[1]);
     assert.ok(allowedKinds.has("collect") && allowedKinds.has("pay"), [...allowedKinds].join(","));
     const inserts = serverFiles().flatMap(file => {
       const source = readFileSync(file, "utf8");
