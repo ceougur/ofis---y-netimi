@@ -148,6 +148,13 @@ describe("D4a tur 1 — devirli dosyada çek / senet, stok, taksit kartı; DEVİ
     const reports = [];
     for (const side of [devirsiz, devirli]) reports.push((await must("taksit", side.api.get(`/api/workspace/report-center/taksit-tahsilatlari?${JAN}`))).summary);
     assert.deepEqual(reports[1], reports[0]);
+    // S-UZ-1 = A: kartın devir açılışı (01.01.2027) Cari Bazında Tahsilat'a ve Cari Listesi'nin Tahsilat Dönemi'ne de GİRMEZ (devirsiz: Ocak'ta tahsilat yok).
+    const cari = [];
+    for (const side of [devirsiz, devirli]) cari.push((await must("cari-tahsilat", side.api.get(`/api/workspace/report-center/cari-tahsilat?${JAN}`))).summary);
+    assert.deepEqual(cari[1], cari[0], "Cari Bazında Tahsilat Ocak");
+    const listed = [];
+    for (const side of [devirsiz, devirli]) listed.push((await must("Cari Listesi", side.api.get("/api/workspace/accounts?period=month"))).accounts.find(item => item.id === ids.a).collected);
+    assert.deepEqual(listed[1], listed[0], "Cari Listesi Tahsilat Dönemi (Bu Ay)");
     const entry = devirli.store.get("SELECT id FROM plan_entries WHERE plan_id = ? AND devir_run <> ''", ids.plan);
     const del = await devirli.api.del(`/api/workspace/plans/${ids.plan}/entries/${entry.id}`);
     assert.equal([del.status, del.code].join(" "), "409 devir-row");
