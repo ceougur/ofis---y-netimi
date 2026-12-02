@@ -16,6 +16,7 @@
 //       açılırken uygulanır. Ortak katman geri yüklenen dosyaya o anki hâliyle aktarılır: kullanıcılar, parolalar ve
 //       lisans geri gitmez.
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmdirSync, rmSync, statSync, unlinkSync, writeFileSync } from "node:fs";
+import { copyFile as copyFileAsync } from "node:fs/promises";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { BACKUP_META_TABLE, BACKUP_NAME, compareBackups, companyFolderName, createBackup, listBackups, parseBackupName, readBackupIdentity } from "./backup.mjs";
@@ -280,6 +281,8 @@ export function applyStagedRestore({ dataDir, backupRoot, dbPath, keep = 30, log
   // 2.5.2 D4b tur 2: devrin 001 takası (lib/devir/swap.mjs stageRootSwap) — hazırlanan dosya yeni yıl dosyasıdır; devir denetimi AÇIK (kayıt defterinde bu yılın arşivi AYNI devir
   // çalışmasıyla yoksa — hazırlık yazılıp arşiv / kayıt yerleşmeden süreç öldüyse — UYGULANMAZ: canlı eski hâlinde kalır, çağıran kaydı geri alır).
   const devir = job?.devir && typeof job.devir === "object" && /^\d{4}$/.test(String(job.devir.year || "")) ? { runId: String(job.devir.runId || ""), year: String(job.devir.year), cutoff: String(job.devir.cutoff || "") } : null;
+  // 2.5.2 D4c tur 1: Devri Geri Al'ın 001 hazırlığı (stageRootUndo) — sonuçta aynen döner; arşiv kaydını açılışta lib/devir/undo.mjs resolveUndoJournalSync kaldırır (uygulandıysa).
+  const geriAl = job?.geriAl && typeof job.geriAl === "object" && /^\d{4}$/.test(String(job.geriAl.yil || "")) ? { id: String(job.geriAl.id || ""), devirRunId: String(job.geriAl.devirRunId || ""), yil: String(job.geriAl.yil) } : null;
   // Sunucu başka klasörlerle açıldıysa (taşınmış kurulum) hazırlanan kopya kendi veri klasöründe aranır.
   if (job?.source && !existsSync(job.source) && existsSync(path.join(stageDir, name))) job.source = path.join(stageDir, name);
   try {
@@ -317,10 +320,10 @@ export function applyStagedRestore({ dataDir, backupRoot, dbPath, keep = 30, log
     const temp = prepareRestoreFile({ source: job.source, dbPath, transplantFrom: safety?.path || null, log, notice: !devir });
     swapInRestoredFile(temp, dbPath);
     log?.info?.(devir ? `Yıl sonu devri uygulandı (001, ${devir.year}; ${devir.runId}; önceki veri: ${safety?.name || "—"})` : `Yedekten geri yüklendi: ${name} (önceki veri: ${safety?.name || "—"})`);
-    return { ok: true, name, safety: safety?.name || "", by: job.by || "", byName: job.byName || "", at: new Date().toISOString(), ...(devir ? { devir } : {}) };
+    return { ok: true, name, safety: safety?.name || "", by: job.by || "", byName: job.byName || "", at: new Date().toISOString(), ...(devir ? { devir } : {}), ...(geriAl ? { geriAl } : {}) };
   } catch (error) {
     log?.error?.(devir ? `Yıl sonu devrinin hazırlığı uygulanamadı (001, ${devir.year}; ${devir.runId}); sunucu devirden önceki veriyle açılıyor` : `Yedekten geri yükleme yapılamadı (${name || "—"}); sunucu mevcut veriyle açılıyor`, error);
-    return { ok: false, name, error: error.message, by: job?.by || "", byName: job?.byName || "", ...(devir ? { devir, code: error.code || "" } : {}) };
+    return { ok: false, name, error: error.message, by: job?.by || "", byName: job?.byName || "", ...(devir ? { devir, code: error.code || "" } : {}), ...(geriAl ? { geriAl } : {}) };
   } finally {
     // Yalnız programın hazırladığı kopya silinir (asıl yedek klasöründeki dosyaya dokunulmaz).
     if (job?.source && sameDir(path.dirname(String(job.source)), stageDir)) rmSync(stageDir, { recursive: true, force: true });
@@ -695,10 +698,27 @@ export function createCompanyBackups({ registry, dataDir, keep = 30, log = null,
     await moveWithRetry(tmp, markerPath(), { guard, ops, sleep, label: "hazirlik-isaret" });
     return job;
   }
+  // 2.5.2 D4c tur 1 — Devri Geri Al'ın 001 HAZIRLIĞI (lib/devir/undo.mjs; tasarım notu docs/devir/2.5.2-DEVAM/d4c1-tasarim.md §2 adım 6). stageRootRestore deseni (devirCheck: false — devir öncesi
+  // yedeğe dönüş bu akışın işidir); farkları: devir öncesi yedeğin veri dosyası ZAMANUYUMSUZ kopyalanır (olay döngüsü — ders 47; yedek yerinde kalır), kopya .tmp → ad yeniden denemeli (ders 48),
+  // işaret "geriAl" alanını taşır (açılışta uygulanınca arşiv kaydı lib/devir/undo.mjs resolveUndoJournalSync ile kaldırılır). Bekleyen başka geri yükleme varsa çağıran hiç başlatmaz.
+  async function stageRootUndo(user, file, { geriAl, guard = null, ops = FILE_OPS, sleep } = {}) {
+    const dir = path.join(dataDir, RESTORE_STAGE_DIR);
+    await removeWithRetry(dir, { ops, sleep, label: "hazirlik-temizle" });
+    mkdirSync(dir, { recursive: true });
+    const name = path.basename(file);
+    const copy = path.join(dir, name);
+    await copyFileAsync(file, `${copy}.tmp`);
+    await moveWithRetry(`${copy}.tmp`, copy, { guard, ops, sleep, label: "hazirlik-tasi" });
+    const job = { source: copy, name, from: file, companyId: ROOT_COMPANY_ID, by: user?.id || "", byName: user?.display_name || user?.username || "", at: new Date().toISOString(), devirCheck: false, geriAl: { id: String(geriAl?.id || ""), devirRunId: String(geriAl?.devirRunId || ""), yil: String(geriAl?.yil || "") } };
+    const tmp = `${markerPath()}.tmp`;
+    writeFileSync(tmp, JSON.stringify(job, null, 2));
+    await moveWithRetry(tmp, markerPath(), { guard, ops, sleep, label: "hazirlik-isaret" });
+    return job;
+  }
   function pendingRestore() {
     try {
       const job = JSON.parse(readFileSync(markerPath(), "utf8"));
-      return job?.source ? { name: job.name || path.basename(job.source), byName: job.byName || "", at: job.at || "", ...(job.devir ? { devir: job.devir } : {}) } : null;
+      return job?.source ? { name: job.name || path.basename(job.source), byName: job.byName || "", at: job.at || "", ...(job.devir ? { devir: job.devir } : {}), ...(job.geriAl ? { geriAl: job.geriAl } : {}) } : null;
     } catch {
       return null;
     }
@@ -715,13 +735,20 @@ export function createCompanyBackups({ registry, dataDir, keep = 30, log = null,
    * ({ staged: true }; sunucu yeniden açılırken uygulanır); diğer şirketlerde hemen uygular ({ restored: true }).
    */
   // allowPaused: yalnız bakım kipini kendisi tutan iş (D4 Devri Geri Al) — öbür her yol bakımdaki şirkete 503.
-  async function restoreCompany({ file, target, user, devirCheck = true, allowPaused = false }) {
+  // geriAl (2.5.2 D4c tur 1): yalnız Devri Geri Al (lib/devir/undo.mjs) — { id, devirRunId, yil }; 001'de hazırlık işarete yazılır (stageRootUndo), 002+'da BUGÜNKÜ geri yükleme yolu aynen.
+  // ops: dosya işlemleri (YALNIZ TEST — Devri Geri Al'ın kilitli dosya benzetimi; üretimde FILE_OPS).
+  async function restoreCompany({ file, target, user, devirCheck = true, allowPaused = false, geriAl = null, ops = FILE_OPS }) {
     if (isBusy(target.id)) throw new HttpError(409, busy.get(target.id) || "Bu şirkette başka bir işlem sürüyor; birkaç saniye sonra yeniden deneyin.");
     if (!allowPaused && isPaused(target.id)) throw new HttpError(503, `“${labelOf(target)}” şirketinde bakım (yıl sonu devri) sürüyor; bittikten sonra yeniden deneyin.`, { code: "maintenance" });
     assertNotShared(target, "geri yükleme");
     inspectBackup(file);
     // 2.5.0 D2 (G5): yedek arşiv kaydıyla tutarlı değilse (devirden önce alınmış / geri alınmış devrin sonrası) uygulanmaz — K yılı iki dosyada olmasın.
     if (devirCheck !== false) assertDevirConsistent({ file, archives: registry.archivesOf?.(target.id) || [], label: labelOf(target) });
+    if (target.id === ROOT_COMPANY_ID && geriAl) {
+      const job = await stageRootUndo(user, file, { geriAl, ops });
+      log?.info?.(`Devri geri alma hazırlandı (${labelOf(target)}, ${geriAl.yil}): ${job.name}; sunucu yeniden açılınca uygulanacak.`);
+      return { staged: true, name: job.name };
+    }
     if (target.id === ROOT_COMPANY_ID) {
       const job = stageRootRestore(user, file, { devirCheck });
       log?.info?.(`Geri yükleme hazırlandı (${labelOf(target)}): ${job.name}; sunucu yeniden açılınca uygulanacak.`);
@@ -767,7 +794,7 @@ export function createCompanyBackups({ registry, dataDir, keep = 30, log = null,
       }
       try {
         // 2.5.2 D4b tur 2: Windows'ta kısa süreli tutamağa karşı yeniden denemeli (olay döngüsü tutulmaz).
-        await swapInRestoredFileAsync(temp, dbPath);
+        await swapInRestoredFileAsync(temp, dbPath, { ops });
       } catch (error) {
         rmSync(temp, { force: true });
         throw new HttpError(500, `Veri dosyası değiştirilemedi; şirketin verisi değişmedi (${error.code || error.message}). Dosya başka bir programda açıksa kapatıp yeniden deneyin.`);
@@ -807,7 +834,7 @@ export function createCompanyBackups({ registry, dataDir, keep = 30, log = null,
   }
   const listDevirBackupsFor = company => listDevirBackups(folderOf(company)).map(item => ({ ...item, companyId: company.id, companyLabel: labelOf(company) }));
 
-  return { root: backupRoot, folderOf, listFor, list, latestFor, backup, backupMany, find, locate, assertRestorable, restoreCompany, migrate, scheduleTargets, storage, stageRootRestore, stageRootDevir, pendingRestore, cancelRestore, accessible, assertNotShared, createDevirBackupFor, listDevirBackupsFor };
+  return { root: backupRoot, folderOf, listFor, list, latestFor, backup, backupMany, find, locate, assertRestorable, restoreCompany, migrate, scheduleTargets, storage, stageRootRestore, stageRootDevir, stageRootUndo, pendingRestore, cancelRestore, accessible, assertNotShared, createDevirBackupFor, listDevirBackupsFor };
 }
 
 // ---------- 2.5.0 D2: ortak katman kümesi ve "Yedekten Geri Yükle"nin arşiv denetimi (docs/devir/D2-ALTYAPI-TASARIM.md §5.2, §7) ----------

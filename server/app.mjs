@@ -184,11 +184,13 @@ function buildApp(overrides, opening) {
   const stagedRestore = hub ? null : applyStagedRestore({ dataDir: config.dataDir, backupRoot: config.backupDir, dbPath: config.dbPath, keep: config.backupKeep, log });
   // 2.5.2 D4b tur 2: 001'in devri yeniden başlatmada UYGULANDIYSA önceki çalışmanın bakım izi "yarıda kaldı" değildir (kip, hazırlıktan yeniden başlatmaya kadar BİLEREK açık tutuldu) —
   // iz yalnız bütün girdileri bu devir çalışmasınınsa silinir (bakım kipi aşağıda kurulurken okunmasın).
-  if (stagedRestore?.ok && stagedRestore.devir?.runId) {
+  // 2.5.2 D4c tur 1: Devri Geri Al'ın 001 hazırlığı da aynı (kip, hazırlıktan yeniden başlatmaya kadar BİLEREK açık).
+  const stagedRunId = stagedRestore?.ok ? stagedRestore.devir?.runId || stagedRestore.geriAl?.id || "" : "";
+  if (stagedRunId) {
     const markerFile = path.join(config.dataDir, "bakim-kipi.json");
     try {
       const entries = existsSync(markerFile) ? JSON.parse(readFileSync(markerFile, "utf8"))?.entries || [] : [];
-      if (entries.length && entries.every(item => item?.runId === stagedRestore.devir.runId)) rmSync(markerFile, { force: true });
+      if (entries.length && entries.every(item => item?.runId === stagedRunId)) rmSync(markerFile, { force: true });
     } catch {
       // okunamayan iz bakım kipinde "okunamadı" diye gösterilir
     }
@@ -565,7 +567,8 @@ function buildApp(overrides, opening) {
   if (!hub) registerCompanyRoutes(router, { ...context, appFor: company => appFor(company), resetData: (company, ...args) => appFor(company).resetData(...args), closeCompany: id => closeCompany(id) });
   // 2.5.0 D2 (routes/devir.mjs): arşiv kaydı + durum, arşiv bütünlük denetimi, devir yedekleri listesi, bakım kipi durumu — ortak katmanda.
   // 2.5.2 D4b tur 2: dönüş değeri bakım kapısının iletisine "001 yeniden başlatma bekliyor" bilgisini verir.
-  devirRoutes = hub ? null : registerDevirRoutes(router, { ...context, archiveView: company => archiveView(company), archiveCache: () => archiveVerifyCache, appFor: company => appFor(company) });
+  // 2.5.2 D4c tur 1: stagedRestore — Devri Geri Al'ın 001 hazırlığı açılışta uygulanamadıysa nedeni yarım Geri Al'ın iletisine (routes/devir.mjs açılış denetimi).
+  devirRoutes = hub ? null : registerDevirRoutes(router, { ...context, archiveView: company => archiveView(company), archiveCache: () => archiveVerifyCache, appFor: company => appFor(company), stagedRestore });
   // Hareket tarihi ve dönem kilidi (v2.0.13): Kasa, Cari, Stok ve Taksit aynı kuralla. v2.0.26 (A1): kayıt tahsilatı da
   // (çalışma alanı rotaları) aynı kurala bağlı; bu yüzden onlardan önce kurulur.
   context.period = createPeriod({ store, now: config.now });

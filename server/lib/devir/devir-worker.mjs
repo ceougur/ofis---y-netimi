@@ -180,6 +180,18 @@ export function runApplyDry({ livePath, workDir, job, time, previewStamp = "", r
   }
 }
 
+// 2.5.2 D4c tur 1 — Devri Geri Al'ın "devirden sonra girilen kayıt" sayımı (lib/devir/undo.mjs countAfterDevir; iki dosya salt okunur — olay döngüsü tutulmaz, ders 47).
+if (!isMainThread && workerData?.devirGeriAlSay) {
+  let reply;
+  try {
+    const { countAfterDevir } = await import("./undo.mjs");
+    reply = { type: "result", ok: true, json: JSON.stringify(countAfterDevir(workerData)) };
+  } catch (error) {
+    reply = { type: "result", ok: false, message: String(error?.message || error), stack: String(error?.stack || "") };
+  }
+  parentPort.postMessage(reply);
+}
+
 if (!isMainThread && workerData?.devirUygula) {
   let reply;
   try {

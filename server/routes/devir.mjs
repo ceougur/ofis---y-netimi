@@ -16,6 +16,10 @@
 //                                           açılır → bakım kipi → kalıcı devir yedeği → boş alan → iş parçacığında iki çalışma dosyası (arşiv, yeni yıl) + değişmezler. Canlı dosya DEĞİŞMEZ.
 //                                           Kurulumda aynı anda tek devir (409 devir-suruyor); bakımdaki şirket 409 bakimda.
 //   GET  /api/admin/devir/uygula-dene/:id  { id, company, state (running | done | stopped), asama, runId, canli { once, sonra, ayni }, sonuc?, nedenler? (DEVİR NEDEN DURDU), calismaSilindi? }
+// 2.5.2 D4c TUR 1 — DEVRİ GERİ AL (yalnız yönetici, yalnız SON devir; ekran YOK — D5; tasarım notu docs/devir/2.5.2-DEVAM/d4c1-tasarim.md):
+//   GET  /api/admin/devir/geri-al/on-bilgi?company=  geri alınacak devir, devir öncesi yedeğin durumu, "devirden sonra girilen kayıt" sayımı, durduran nedenler (YALNIZ OKUR)
+//   POST /api/admin/devir/geri-al          { company, year?, confirm (şirket kodu), onay ("GERİ AL"), password, gerekce, kayitSayisi } → { id, state }
+//   GET  /api/admin/devir/geri-al/:id      { id, company, yil, state (running | done | stopped), asama, yedek, kaynak, sonrakiKayit, sonuc?, nedenler?, uyarilar? }
 import { existsSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { Worker } from "node:worker_threads";
@@ -24,6 +28,7 @@ import { HttpError, ok, readJson, sendBody, sendBuffer, text } from "../lib/http
 import { createReportHeader } from "../lib/report-header.mjs";
 import { reportFileBase } from "../lib/report-files.mjs";
 import { ROOT_COMPANY_ID } from "../lib/companies.mjs";
+import { resolveDbPath } from "../lib/db-path.mjs";
 import { checkCutoff, DEVIR_OPTIONS } from "../lib/devir/plan.mjs";
 import { devirReportPdf, devirReportXlsx } from "../lib/devir/report.mjs";
 import { runPreview } from "../lib/devir/plan-worker.mjs";
@@ -39,6 +44,11 @@ import { createAudit } from "../lib/audit.mjs";
 import { createStore, openDatabase } from "../lib/db.mjs";
 import { commitPendingMigration, verifyArchive } from "../lib/devir/archive-open.mjs";
 import { devirBackupRoot, verifyDevirBackup } from "../lib/devir/devir-backups.mjs";
+// 2.5.2 D4c tur 1 — Devri Geri Al.
+import { devirGeriAlIletisi } from "../lib/devir/iletiler.mjs";
+import { verifyPassword } from "../lib/passwords.mjs";
+import { assertDevirConsistent } from "../lib/company-backups.mjs";
+import { checkDevirBackup, devirYearsOrNull, fileBytes, finishUndo, liveStateOf, newUndoId, pickDevirBackup, removeUndoJournal, resolveUndoJournalSync, undoTargetOf, undoWordOk, UNDO_CONFIRM_WORD, writeUndoJournal, writeUndoTrace } from "../lib/devir/undo.mjs";
 
 const BACKUP_DIR_NAME = /^\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-\d{3}Z-[a-z0-9-]+$/;
 
@@ -52,7 +62,9 @@ const APPLY_TIMEOUT_MS = 90 * 60_000;
  * durur (iş parçacığında süreç ölümü benzetimi); diskDolu: aşama (kopya | plan | arsiv | budama | yeni-yil) — SQLITE_FULL; bosBayt: boş alan denetiminin gördüğü bayt; boz: "kasa" | "arsiv"
  * (değişmez denetiminin dişi). Üretimde boş; testler aynı süreçteki sunucu için yazar ve sonra temizler.
  */
-export const __devirUygulamaTest = { kes: "", diskDolu: "", bosBayt: null, boz: "", takasKes: "", takasOl: "", kilitli: null, izle: null, olcumSartAtla: false };
+export const __devirUygulamaTest = { kes: "", diskDolu: "", bosBayt: null, boz: "", takasKes: "", takasOl: "", kilitli: null, izle: null, olcumSartAtla: false, geriAlKes: "", geriAlOl: "" };
+// 2.5.2 D4c tur 1 YALNIZ TEST: geriAlKes — Devri Geri Al'ın adımında (lib/devir/undo.mjs UNDO_STEPS) hata (aynı süreç); geriAlOl — o adımda iş DURUR, temizlik çalışmaz (süreç ölümü benzetimi);
+// kilitli ve bosBayt Geri Al'da da kullanılır (kilitli: islem "canli-takas" | "sahipsiz-arsiv" | "hazirlik-tasi").
 // 2.5.2 D4b tur 2 YALNIZ TEST: takasKes — takasın adımında (lib/devir/swap.mjs SWAP_STEPS) hata (aynı süreç); takasOl — o adımda iş DURUR, temizlik çalışmaz (süreç ölümü benzetimi);
 // kilitli — { islem (taşımanın etiketi), kez } zorla EPERM; izle — (aşama) aşama geçişlerini bildirir (hız ölçümü); olcumSartAtla — YALNIZ HIZ ÖLÇÜMÜ (test/devir-d4b2-hiz-olcum.mjs):
 // takas şartı, ön izlemenin DURDURUR maddeleri ve başlatma redleri atlanır (ana oturumun 100 bin eğitim verisi ön denetimde / bekleyen değişmezde / hesabı atanmamış bakiyede durur; takasın süresi verinin
@@ -140,7 +152,7 @@ export function runPreviewWorker(data, { onProgress = () => {}, timeoutMs = PREV
   return { promise, terminate: () => worker?.terminate().catch(() => {}) };
 }
 
-export function registerDevirRoutes(router, { auth, companies, backups, maintenance, archiveView, archiveCache, appFor = null, now = null, log = null, busyCompanies = null, closeCompany = null, requestRestart = null }) {
+export function registerDevirRoutes(router, { auth, companies, backups, maintenance, archiveView, archiveCache, appFor = null, now = null, log = null, busyCompanies = null, closeCompany = null, requestRestart = null, store = null, stagedRestore = null }) {
   const companyFor = (admin, id) => {
     const company = companies.get(text(id));
     if (!company || !companies.canAccess(admin, company.id)) throw new HttpError(404, "Şirket bulunamadı ya da bu şirketi görme yetkiniz yok.");
@@ -325,6 +337,16 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       if (removed.length) log?.warn?.(`Yarıda kalan devir çalışma klasörleri silindi (${company.code}): ${removed.join(", ")}; canlı veri değişmemişti.`);
     } catch (error) {
       log?.warn?.(`Devir çalışma klasörleri denetlenemedi (${company.code}): ${error.message}`);
+    }
+    // 2.5.2 D4c tur 1: yarıda kalan Devri Geri Al (günlük) açılışta TAMAMLANIR ya da (geri yükleme olmamışsa) atılır — hâl dosyadan okunur (lib/devir/undo.mjs resolveUndoJournalSync;
+    // tasarım notu §4). 001'de hazırlık bu noktadan ÖNCE uygulanmıştır (app.mjs applyStagedRestore); uygulanamadıysa nedeni iletiye girer.
+    try {
+      const dataDir = companies.dirsOf(company).dataDir;
+      const failure = company.id === ROOT_COMPANY_ID && stagedRestore?.geriAl && !stagedRestore.ok ? stagedRestore.error || "hazırlık uygulanamadı" : "";
+      const resolved = resolveUndoJournalSync({ registry: companies, companyId: company.id, companyDataDir: dataDir, livePath: resolveDbPath(dataDir), now: () => clockNow(), log, failure });
+      if (resolved) companies.reconcileArchives?.();
+    } catch (error) {
+      log?.warn?.(`Yarıda kalan devri geri alma denetlenemedi (${company.code}): ${error.message}`);
     }
   }
   const publicApply = job => ({
@@ -625,7 +647,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     const option = text(body.option) || "borc-alacak";
     if (!DEVIR_OPTIONS[option]) throw refuse(400, onIzlemeReddiIletisi("DEVIR_SECENEK"));
     const label = `${company.code} · ${company.name}`;
-    if (applyRunning) throw refuse(409, devirUygulamaIletisi("devir-suruyor", { sirket: applyRunning.label }));
+    if (applyRunning || undoRunning) throw refuse(409, devirUygulamaIletisi("devir-suruyor", { sirket: (applyRunning || undoRunning).label }));
     if (maintenance?.has?.(company.id)) throw refuse(409, devirUygulamaIletisi("bakimda", { sirket: label }));
     const preview = previews.get(text(body.previewId));
     if (!preview || preview.state !== "done" || !preview.resultJson || preview.companyId !== company.id || preview.job.K !== cutoff || preview.job.option !== option || preview.stale) {
@@ -685,6 +707,326 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     const admin = auth.requirePermission(req, "system.manage");
     ok(res, publicApply(applyOf(admin, params.id)));
   });
+
+  // ---------- 2.5.2 D4c TUR 1: DEVRİ GERİ AL (bellekte; kurulumda aynı anda tek devir işlemi — tasarım notu docs/devir/2.5.2-DEVAM/d4c1-tasarim.md) ----------
+  // DEVİR NEDEN DURDU: her ret / durma nedeni dört alanlı Türkçe ileti (lib/devir/iletiler.mjs devirGeriAlIletisi); birden çok neden ön bilgide BİRLİKTE listelenir.
+  const undos = new Map(); // id → iş
+  let undoRunning = null;
+  const undoRefuse = (status, kod, ayrinti = {}) => refuse(status, devirGeriAlIletisi(kod, ayrinti));
+  const publicUndo = job => ({
+    id: job.id,
+    company: job.companyId,
+    yil: job.yil,
+    kesim: job.kesim,
+    devirCalisma: job.devirRunId,
+    state: job.state,
+    asama: job.asama,
+    startedAt: job.startedAt,
+    finishedAt: job.finishedAt || "",
+    yedek: job.yedek || "",
+    kaynak: job.kaynak || "",
+    sonrakiKayit: job.sonrakiKayit || null,
+    canli: job.canli,
+    ...(job.sonuc ? { sonuc: job.sonuc } : {}),
+    ...(job.nedenler.length ? { nedenler: job.nedenler } : {}),
+    ...(job.uyarilar.length ? { uyarilar: job.uyarilar } : {}),
+  });
+  const keepUndos = () => {
+    const done = [...undos.values()].filter(job => job.state !== "running").sort((a, b) => (a.finishedAt < b.finishedAt ? -1 : 1));
+    while (done.length > PREVIEW_KEEP) undos.delete(done.shift().id);
+  };
+  // "Devirden sonra girilen kayıt" sayımı iş parçacığında (iki dosya salt okunur; olay döngüsü tutulmaz — ders 47).
+  function runCountWorker(data, { timeoutMs = APPLY_TIMEOUT_MS } = {}) {
+    return new Promise((resolve, reject) => {
+      let settled = false;
+      const worker = new Worker(APPLY_ENTRY, { workerData: { ...data, devirGeriAlSay: true }, name: "destekofis-devir-geri-al-sayim" });
+      worker.unref();
+      const finish = (error, value) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        if (error) reject(error);
+        else resolve(value);
+        worker.terminate().catch(() => {});
+      };
+      const timer = setTimeout(() => finish(new Error("devirden sonraki kayıtların sayımı zamanında bitmedi")), timeoutMs);
+      timer.unref?.();
+      worker.on("message", message => (message?.ok ? finish(null, JSON.parse(message.json)) : finish(Object.assign(new Error(message?.message || "sayım başarısız"), { stack: message?.stack || "" }))));
+      worker.once("error", error => finish(error instanceof Error ? error : new Error(String(error))));
+      worker.once("exit", code => finish(new Error(`sayım iş parçacığı kapandı (kod ${code})`)));
+    });
+  }
+  // Ön koşullar (tasarım notu §2; bakım AÇILMADAN, yedek ALINMADAN). Dönüş: olgular + durduran nedenler (hepsi birlikte).
+  async function undoFacts(company, year, { count = true } = {}) {
+    const isRoot = company.id === ROOT_COMPANY_ID;
+    const dataDir = companies.dirsOf(company).dataDir;
+    const label = `${company.code} · ${company.name}`;
+    // Şirket ÖNCE açılır (bekleyen göç — D2 §12); canlı dosyanın yolu örnekten.
+    const livePath = appFor(company).config.dbPath;
+    const facts = { company, label, isRoot, dataDir, livePath, nedenler: [], entry: null, backup: null, source: "", sonrakiKayit: null };
+    if (isRoot) {
+      const pending = backups.pendingRestore?.();
+      if (pending) facts.nedenler.push(devirGeriAlIletisi("bekleyen-geri-yukleme", { hazirlayan: pending.byName, an: pending.at }));
+    }
+    const archives = companies.archivesOf?.(company.id) || [];
+    const picked = undoTargetOf({ archives, liveYears: devirYearsOrNull(livePath) || [], year });
+    if (!picked.entry) {
+      facts.nedenler.push(devirGeriAlIletisi(picked.kod, picked.ayrinti));
+      return facts;
+    }
+    facts.entry = picked.entry;
+    const yil = String(picked.entry.year);
+    const chosen = pickDevirBackup({ list: backups.listDevirBackupsFor(company), entry: picked.entry, year: yil });
+    if (!chosen.backup) {
+      facts.nedenler.push(devirGeriAlIletisi(chosen.kod, chosen.ayrinti));
+      return facts;
+    }
+    const checked = await checkDevirBackup({ backup: chosen.backup, company, year: yil, consistent: file => assertDevirConsistent({ file, archives: archives.filter(item => String(item.year) !== yil) }) });
+    if (!checked.file) {
+      facts.nedenler.push(devirGeriAlIletisi(checked.kod, checked.ayrinti));
+      return facts;
+    }
+    facts.backup = chosen.backup;
+    facts.source = checked.file;
+    if (count) {
+      try {
+        facts.sonrakiKayit = await runCountWorker({ livePath, backupPath: checked.file, cutoff: picked.entry.cutoff || "", devirAt: picked.entry.createdAt || "" });
+      } catch (error) {
+        log?.warn?.(`Devirden sonraki kayıtlar sayılamadı (${company.code}): ${error.stack || error.message}`);
+        facts.nedenler.push(devirGeriAlIletisi("beklenmeyen"));
+      }
+    }
+    return facts;
+  }
+  router.get("/api/admin/devir/geri-al/on-bilgi", async ({ req, res, url }) => {
+    const admin = auth.requirePermission(req, "system.manage");
+    const company = companyFor(admin, url.searchParams.get("company"));
+    const facts = await undoFacts(company, text(url.searchParams.get("year")));
+    const running = applyRunning || undoRunning;
+    if (running) facts.nedenler.push(devirGeriAlIletisi("geri-al-suruyor", { sirket: running.label }));
+    if (maintenance?.has?.(company.id)) facts.nedenler.push(devirUygulamaIletisi("bakimda", { sirket: facts.label }));
+    const sayi = facts.sonrakiKayit?.toplam || 0;
+    ok(res, {
+      company: company.id,
+      sirket: facts.label,
+      yil: facts.entry ? String(facts.entry.year) : "",
+      kesim: facts.entry?.cutoff || "",
+      devirAni: facts.entry?.createdAt || "",
+      devirCalisma: facts.entry?.runId || "",
+      yedek: facts.backup ? { ad: facts.backup.name, alindi: facts.backup.createdAt || "", boy: facts.backup.size || 0 } : null,
+      sonrakiKayit: facts.sonrakiKayit,
+      ikinciOnayGerekli: sayi > 0,
+      yenidenBaslatma: facts.isRoot,
+      onay: { kod: company.code, sozcuk: UNDO_CONFIRM_WORD },
+      nedenler: facts.nedenler,
+    });
+  });
+  router.post("/api/admin/devir/geri-al", async ({ req, res }) => {
+    const admin = auth.requirePermission(req, "system.manage");
+    const body = (await readJson(req)) || {};
+    const company = companyFor(admin, body.company);
+    const label = `${company.code} · ${company.name}`;
+    const running = applyRunning || undoRunning;
+    if (running) throw undoRefuse(409, "geri-al-suruyor", { sirket: running.label });
+    if (maintenance?.has?.(company.id)) throw refuse(409, devirUygulamaIletisi("bakimda", { sirket: label }));
+    // Onay (geri yükleme ucunun düzeni + "GERİ AL" yazımı — plan §6) ve gerekçe (denetim izi — G7).
+    if (text(body.confirm) !== company.code || !undoWordOk(body.onay)) throw undoRefuse(400, "onay-eksik", { kod: company.code, sozcuk: UNDO_CONFIRM_WORD });
+    const gerekce = text(body.gerekce);
+    if (gerekce.length < 3) throw undoRefuse(400, "gerekce-eksik");
+    const row = store?.get?.("SELECT password_hash AS hash FROM users WHERE id = ?", admin.id);
+    if (!row || !verifyPassword(String(body.password || ""), row.hash)) throw undoRefuse(403, "parola");
+    // Ön koşullar zamanuyumsuz (yedek denetimi, sayım): bu arada ikinci istek başlamasın.
+    const placeholder = { label, id: "" };
+    undoRunning = placeholder;
+    let facts;
+    try {
+      facts = await undoFacts(company, text(body.year));
+      if (facts.nedenler.length) throw refuse(409, { ...facts.nedenler[0], nedenler: facts.nedenler });
+      const sayi = facts.sonrakiKayit?.toplam || 0;
+      const raw = body.kayitSayisi;
+      const onayli = raw === undefined || raw === null || raw === "" ? null : Number(raw);
+      // İKİNCİ ONAY: devirden sonra kayıt varsa sayısı aynen onaylanmalı (bayat onayla geri alma yok — plan §6).
+      if (sayi > 0 && onayli !== sayi) throw refuse(409, { ...devirGeriAlIletisi("ikinci-onay", { sayi, onayli, tablolar: facts.sonrakiKayit.tablolar, yil: String(facts.entry.year) }), sonrakiKayit: facts.sonrakiKayit });
+    } catch (error) {
+      if (undoRunning === placeholder) undoRunning = null;
+      throw error;
+    }
+    const year = String(facts.entry.year);
+    const entry = {
+      id: newUndoId(year), companyId: company.id, label, yil: year, kesim: facts.entry.cutoff || "", devirRunId: facts.entry.runId || "", devirAni: facts.entry.createdAt || "", state: "running", asama: "basladi",
+      startedAt: clockNow().toISOString(), finishedAt: "", yedek: "", kaynak: facts.backup.name, kaynakDir: facts.backup.dir, source: facts.source, sonrakiKayit: facts.sonrakiKayit,
+      onayliSayi: facts.sonrakiKayit?.toplam || 0, gerekce, canli: { once: "", sonra: "", ayni: null }, sonuc: null, nedenler: [], uyarilar: [],
+    };
+    undos.set(entry.id, entry);
+    undoRunning = entry;
+    runUndo(entry, { company, admin, facts });
+    ok(res, publicUndo(entry));
+  });
+  router.get("/api/admin/devir/geri-al/:id", async ({ req, res, params }) => {
+    const admin = auth.requirePermission(req, "system.manage");
+    const entry = undos.get(text(params.id));
+    if (!entry || !companies.canAccess(admin, entry.companyId)) throw refuse(404, devirIletisi({ kod: "devir-geri-al-yok", baslik: "Geri Alma İşi Bulunamadı", neOldu: "İstenen devri geri alma işi bulunamadı (program yeniden başlatılmış olabilir)", neden: "Geri alma işleri yalnız program açıkken saklanır", neYapmali: ["Yıl Sonu Devri'nde devrin ve arşivin durumuna bakın"], nereye: DEVIR_TARGETS.yilSonuDevri, guvence: "Verileriniz değişmedi" }));
+    ok(res, publicUndo(entry));
+  });
+
+  // Yedek alınamadığında iletiye giden kısa neden (createDevirBackup'ın Türkçe iletisinden; iç kod yok).
+  const backupFailureText = error => {
+    const match = /alınamadı: ([^.]+)\./.exec(String(error?.message || ""));
+    return match ? match[1] : "";
+  };
+  const lockedError = error => TRANSIENT_FILE_ERRORS.some(code => String(error?.code || "") === code || String(error?.message || "").includes(code));
+
+  async function runUndo(entry, { company, admin, facts }) {
+    const hooks = { ...__devirUygulamaTest };
+    const ops = testOps(hooks.kilitli);
+    const step = async name => {
+      entry.asama = name;
+      await hooks.izle?.(`geri-al-${name}`);
+      if (hooks.geriAlKes === name) throw Object.assign(new Error(`geri alma kesintisi (${name}; YALNIZ TEST)`), { geriAlNeden: "kesinti" });
+      // Süreç ölümü benzetimi: iş burada durur, hiçbir temizlik çalışmaz (test sunucuyu kapatıp aynı klasörlerle yeniden açar).
+      if (hooks.geriAlOl === name) await new Promise(() => {});
+    };
+    const { isRoot, dataDir, livePath } = facts;
+    const year = entry.yil;
+    const st = { entered: false, keep: false, journal: null, staged: false, swapped: false };
+    try {
+      // 1. Bakım kipi (yazma 503, arka plan yazıcıları durur, güncelleme tutulur — D2); ön izleme iş parçacıkları sonlanır (BM-4).
+      await maintenance.enter(company.id, { reason: "devri-geri-al", runId: entry.id, by: admin, label: entry.label });
+      st.entered = true;
+      await terminatePreviews(company.id);
+      entry.canli.once = await liveDigest(livePath);
+      await step("kip");
+      // 2. ZORUNLU geri-al-öncesi yedek (kalıcı sınıf — G5). Alınamazsa DURUR.
+      try {
+        const backup = await backups.createDevirBackupFor(company, { label: `devri-geri-al-oncesi-${year}`, year, runId: entry.devirRunId, by: admin });
+        entry.yedek = backup?.name || "";
+      } catch (error) {
+        throw Object.assign(error, { geriAlNeden: "yedek-alinamadi", ayrinti: { neden: backupFailureText(error) } });
+      }
+      await step("yedek");
+      // 3. Boş alan (geri yüklemenin hazırlık kopyası + kendi güvenlik yedeği; 001'de açılışta güvenlik yedeği + hazırlık — devrin 001 çarpanı).
+      const need = (isRoot ? ROOT_SWAP_SPACE_FACTOR : SPACE_FACTOR) * Math.max(dataFileBytes(livePath), fileBytes(entry.source));
+      const space = checkFreeSpace({ dir: dataDir, need, free: hooks.bosBayt ?? null });
+      if (!space.ok) throw Object.assign(new Error("boş alan yetersiz"), { geriAlNeden: "disk-dolu", ayrinti: { gerekBayt: need, bosBayt: space.free } });
+      await step("alan");
+      // 4. Sayım YENİDEN (bakımda değişemez): onaylanandan farklıysa DURUR.
+      const count = await runCountWorker({ livePath, backupPath: entry.source, cutoff: entry.kesim, devirAt: entry.devirAni });
+      if (count.toplam !== entry.onayliSayi) throw Object.assign(new Error("kayıt sayısı değişti"), { geriAlNeden: "kayit-degisti", ayrinti: { sayi: count.toplam, onayli: entry.onayliSayi } });
+      entry.sonrakiKayit = count;
+      await step("sayim");
+      // 5. Günlük (açılışta tamamlamanın dayanağı).
+      st.journal = { id: entry.id, devirRunId: entry.devirRunId, yil: year, kesim: entry.kesim, sirket: company.id, kaynak: entry.kaynak, kaynakDir: entry.kaynakDir, yedek: entry.yedek, gerekce: entry.gerekce, kayitSayisi: count.toplam, yapan: { id: admin.id || "", ad: admin.display_name || admin.username || "" }, an: clockNow().toISOString() };
+      writeUndoJournal(dataDir, st.journal);
+      await step("gunluk");
+      // 6. Geri yükleme — BUGÜNKÜ yol (WhatsApp ilke 5: makine defteri dokunulmaz; toplu işler "restored").
+      if (isRoot) {
+        await backups.restoreCompany({ file: entry.source, target: company, user: admin, devirCheck: false, allowPaused: true, geriAl: { id: entry.id, devirRunId: entry.devirRunId, yil: year }, ops });
+        st.staged = true;
+        await step("geri-yukle");
+        // 001: kip yeniden başlatmaya kadar AÇIK (D4b 001 deseni); arşiv kaydı açılışta, hazırlık uygulanınca kalkar.
+        st.keep = true;
+        restartPending.set(company.id, { runId: entry.id, year, at: clockNow().toISOString(), reason: "devri-geri-al" });
+        const istendi = Boolean(requestRestart?.("devri-geri-al"));
+        entry.sonuc = { yenidenBaslatma: { gerekli: true, istendi } };
+        entry.uyarilar.push(devirGeriAlIletisi("yeniden-baslatma", { sirket: entry.label, yil: year, istendi }));
+        entry.canli.sonra = await liveDigest(livePath);
+        entry.canli.ayni = entry.canli.once === entry.canli.sonra;
+        entry.finishedAt = clockNow().toISOString();
+        entry.state = "done";
+        return;
+      }
+      try {
+        await backups.restoreCompany({ file: entry.source, target: company, user: admin, devirCheck: false, allowPaused: true, ops });
+      } catch (error) {
+        // Değişim olmadıysa (canlı hâlâ devirli) durur; olduysa (değişimden sonraki hata) sürer.
+        if (liveStateOf(livePath, st.journal) !== "devir-oncesi") throw Object.assign(error, { geriAlNeden: lockedError(error) ? "kilitli-dosya" : "beklenmeyen" });
+        log?.warn?.(`Devri geri almada geri yüklemeden sonra hata (${entry.label}): ${error.message}; dosya değişmişti, sürüyor.`);
+      }
+      st.swapped = true;
+      await step("geri-yukle");
+    } catch (error) {
+      if (!st.swapped) {
+        await stopUndo(entry, { error, st, livePath, dataDir });
+        if (st.entered && !st.keep) await maintenance.exit(company.id, { runId: entry.id }).catch(exitError => log?.error?.("Bakım kipi kapatılamadı", exitError));
+        if (undoRunning === entry) undoRunning = null;
+        keepUndos();
+        return;
+      }
+      log?.warn?.(`Devri geri almada geri yüklemeden sonra kesinti (${entry.label}): ${error.message}; devir öncesi hâl, tamamlanıyor.`);
+    }
+    if (st.swapped) {
+      try {
+        await finishAfterSwap(entry, { company, admin, dataDir, livePath, journal: st.journal, step, ops });
+      } catch (error) {
+        log?.warn?.(`Devri geri alma tamamlanırken hata (${entry.label}): ${error.stack || error.message}`);
+      }
+    }
+    if (st.entered && !st.keep) await maintenance.exit(company.id, { runId: entry.id }).catch(error => log?.error?.("Bakım kipi kapatılamadı", error));
+    if (undoRunning === entry) undoRunning = null;
+    keepUndos();
+  }
+  // Geri yükleme OLMADAN durma: canlı aynen (özetle denetlenir); günlük silinir; 001'in hazırlığı geri alınır.
+  async function stopUndo(entry, { error, st, livePath, dataDir }) {
+    const kod = error?.geriAlNeden || (error?.code === "maintenance-busy" ? "geri-al-suruyor" : "beklenmeyen");
+    if (!error?.geriAlNeden) log?.warn?.(`Devri geri alma tamamlanamadı (${entry.label}): ${error?.stack || error?.message || error}`);
+    try {
+      if (st.staged && backups.pendingRestore?.()?.geriAl?.id === entry.id) backups.cancelRestore();
+    } catch (cancelError) {
+      log?.warn?.(`Devri geri almanın hazırlığı kaldırılamadı: ${cancelError.message}`);
+    }
+    if (st.journal) removeUndoJournal(dataDir);
+    entry.nedenler.push(devirGeriAlIletisi(kod, error?.ayrinti || {}));
+    try {
+      entry.canli.sonra = await liveDigest(livePath);
+      entry.canli.ayni = Boolean(entry.canli.once) && entry.canli.once === entry.canli.sonra;
+    } catch {
+      entry.canli.sonra = "";
+    }
+    entry.finishedAt = clockNow().toISOString();
+    entry.state = "stopped";
+  }
+  // Geri yükleme OLDU (002+): kayıt → arşiv klasörü → eksik dosyalar → iz → günlük. Hata devri geri getirmez; bir kez daha denenir, olmazsa açılışta tamamlanır (uyarı).
+  async function finishAfterSwap(entry, { company, admin, dataDir, livePath, journal, step, ops }) {
+    const at = clockNow().toISOString();
+    let sonuc = null;
+    try {
+      sonuc = await finishUndo({ registry: companies, companyId: company.id, companyDataDir: dataDir, journal, at, step, ops });
+    } catch (error) {
+      log?.warn?.(`Devri geri almanın son adımları kesildi (${entry.label}): ${error.message}; yeniden deneniyor.`);
+      try {
+        sonuc = await finishUndo({ registry: companies, companyId: company.id, companyDataDir: dataDir, journal, at, ops });
+      } catch (again) {
+        log?.warn?.(`Devri geri almanın son adımları yeniden denemede de olmadı (${entry.label}): ${again.message}; açılışta tamamlanır.`);
+        sonuc = null;
+      }
+    }
+    companies.reconcileArchives?.();
+    const stillRegistered = companies.archiveOf(company.id, entry.yil)?.runId === entry.devirRunId;
+    if (!sonuc || stillRegistered) {
+      entry.uyarilar.push(devirGeriAlIletisi("tamamlanmasi-acilista", { yil: entry.yil }));
+    } else {
+      if (sonuc.arsivHata) entry.uyarilar.push(devirGeriAlIletisi("arsiv-tasinamadi", { yil: entry.yil }));
+      const missing = ["belgeler", "mesaj"].reduce((sum, key) => sum + (Number(sonuc[key]?.atlanan) || 0) + (sonuc[key]?.hata ? 1 : 0), 0);
+      if (missing) entry.uyarilar.push(devirGeriAlIletisi("eksik-dosya", { adet: missing }));
+      const moved = sonuc.arsivTasindi ? path.relative(dataDir, sonuc.arsivTasindi).split(path.sep).join("/") : "";
+      writeUndoTrace(livePath, {
+        actor: admin, type: "devir.undone", entity: entry.id, now: () => clockNow(),
+        data: { year: entry.yil, cutoff: entry.kesim, devirRunId: entry.devirRunId, reason: entry.gerekce, records: entry.sonrakiKayit?.toplam || 0, backup: entry.yedek, source: entry.kaynak, archiveMovedTo: moved },
+        lastUndo: { ok: true, id: entry.id, yil: entry.yil, an: at },
+      });
+      try {
+        await step("iz");
+      } catch (error) {
+        log?.warn?.(`Devri geri almanın izinden sonra kesinti (${entry.label}): ${error.message}; geri alma tamam.`);
+      }
+      removeUndoJournal(dataDir);
+    }
+    entry.sonuc = { kayitSilindi: Boolean(sonuc?.kayitSilindi) || !stillRegistered, arsivTasindi: sonuc?.arsivTasindi ? path.relative(dataDir, sonuc.arsivTasindi).split(path.sep).join("/") : "", belgeler: sonuc?.belgeler || null, mesaj: sonuc?.mesaj || null };
+    entry.canli.sonra = await liveDigest(livePath);
+    entry.canli.ayni = entry.canli.once === entry.canli.sonra;
+    entry.finishedAt = clockNow().toISOString();
+    entry.state = "done";
+  }
 
   router.get("/api/admin/maintenance", async ({ req, res }) => {
     const admin = auth.requirePermission(req, "system.manage");
