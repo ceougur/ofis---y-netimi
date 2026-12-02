@@ -99,7 +99,8 @@ export function runApplyDry({ livePath, workDir, job, time, previewStamp = "", r
     mark("plan");
     const plan = preview.plan;
     if (previewStamp && plan.meta.veriSurumu !== previewStamp) throw stop("on-izleme-bayat", { onceki: previewStamp, simdiki: plan.meta.veriSurumu });
-    if (preview.onDenetim?.durdurur?.length) throw stop("on-denetim", { iletiler: preview.onDenetim.durdurur });
+    // test.olcumOnDenetimAtla: YALNIZ HIZ ÖLÇÜMÜ (ana oturumun 100 bin satırlık eğitim verisi ön denetimde durabilir; uçlar bu alanı HİÇ vermez — routes/devir.mjs yalnız kes / diskDolu / boz).
+    if (preview.onDenetim?.durdurur?.length && !test?.olcumOnDenetimAtla) throw stop("on-denetim", { iletiler: preview.onDenetim.durdurur });
     step("plan");
     const at = new Date(time).toISOString();
     // 5. Arşiv kopyası.

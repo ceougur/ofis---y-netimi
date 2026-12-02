@@ -163,8 +163,13 @@ describe("K6 statik: para tablosuna yazan her yer bank.post içinde ya da izinli
       const source = readFileSync(file, "utf8");
       return [...source.matchAll(/(INSERT(?:\s+OR\s+\w+)?\s+INTO|UPDATE)\s+cheque_events\b([^"`]*)/gi)].map(m => ({ file: path.relative(ROOT, file).split(path.sep).join("/"), verb: m[1].toUpperCase().split(/\s+/)[0], rest: m[2] }));
     });
-    const insertSites = inserts.filter(site => site.verb === "INSERT");
-    assert.deepEqual(insertSites.map(site => site.file), ["server/routes/cheques.mjs"], `cheque_events'e INSERT yalnız cheques.mjs writeEvent'te: ${JSON.stringify(insertSites)}`);
+    // 2.5.2 D4b tur 1 — BEKLENTİ BİLEREK DEĞİŞTİ: devrin uygulayıcısı (server/lib/devir/apply.mjs writeOpenings) yeni yıl KOPYASINA açık evrakın tek 'devir' olayını yazar (kopyanın kendi
+    // bağlantısı; routes/cheques.mjs writeEvent iş parçacığında yok). O yerin türü DÜZ DİZE 'devir' olmalı ve göçün CHECK listesinde (aşağıda) — başka tür yazamaz.
+    const devirSites = inserts.filter(site => site.verb === "INSERT" && site.file === "server/lib/devir/apply.mjs");
+    for (const site of devirSites) assert.match(site.rest, /VALUES \(\?, \?, 'devir',/, `devir uygulayıcısı yalnız 'devir' türü yazar: ${site.rest}`);
+    if (devirSites.length) assert.ok(allowedKinds.has("devir"), "'devir' türü CHECK listesinde");
+    const insertSites = inserts.filter(site => site.verb === "INSERT" && site.file !== "server/lib/devir/apply.mjs");
+    assert.deepEqual(insertSites.map(site => site.file), ["server/routes/cheques.mjs"], `cheque_events'e INSERT yalnız cheques.mjs writeEvent'te (ve devir uygulayıcısının 'devir' olayı): ${JSON.stringify(insertSites)}`);
     for (const site of inserts.filter(item => item.verb === "UPDATE")) assert.ok(!/\bkind\s*=/.test(site.rest), `cheque_events.kind UPDATE ile değiştirilmez: ${site.file} ${site.rest}`);
     const source = readFileSync(path.join(ROOT, "server/routes/cheques.mjs"), "utf8");
     assert.match(functionBodies(source, "writeEvent"), /INSERT INTO cheque_events/, "INSERT writeEvent'in içinde");
