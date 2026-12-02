@@ -1,0 +1,32 @@
+{
+  "ad": "kdv7t2-komsu-europe-istanbul",
+  "komut": "node --test test/banka-210-fis.test.mjs test/banka-220-pos-kdv.test.mjs test/c7b-degismez-250.test.mjs test/c7b-eski-surum-sinif-250.test.mjs test/c7b-gecis-gunu-250.test.mjs test/c7b-goc52-kilit-izi-250.test.mjs test/c7b-kdv-donemi-250.test.mjs test/c7b-kdv-ozeti-donem-250.test.mjs test/c7b-kdv-s4-250.test.mjs test/c7b-kitap-turetme-250.test.mjs test/c7b-sifirla-kdv-mahsup-250.test.mjs test/defter-243-kapi.test.mjs test/defter-243-ux24-toplam.test.mjs test/defter-243-vergi.test.mjs test/defter-hiz-esdegerlik-250.test.mjs test/defter-kaynak-iz-250.test.mjs test/devir-d3-damga-kaynak.test.mjs test/ekstre-ayrinti-245.test.mjs test/fis-defteri-250.test.mjs test/kasa-acilis-iz-250.test.mjs test/kasa-acilis-once-250.test.mjs test/kasa-acilis-vergi-s94-250.test.mjs test/kdv-ozeti-devreden-251.test.mjs test/kdv-ozeti-devreden-onarim-251.test.mjs test/kdv-ozeti-karma-251.test.mjs test/kdv-ozeti-kayitsiz-atlama-252.test.mjs test/kdv-ozeti-kayitsiz-ay-251.test.mjs test/kdv-ozeti-mahsup-sonrasi-251.test.mjs test/kdv-ozeti-s4-guncel-degil-251.test.mjs test/kdv-ozeti-uyusmazlik-yonu-251.test.mjs test/kdv-ozeti-yalniz391-251.test.mjs test/kdv-ozeti-zincir-251.test.mjs test/license.test.mjs test/lisans-servisi-izolasyonu.test.mjs test/mobil-247.test.mjs test/platform-tasinabilirlik.test.mjs test/raporlar-210-banka.test.mjs test/raporlar-224.test.mjs test/stopaj-tevkifat-iade-244.test.mjs test/yazim-duzeni.test.mjs",
+  "commit": "6987aa24c7dd0a7f8c1ce76e2c2df416030e5d3b",
+  "dal": "worktree-agent-ac6142f20122d5c08",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-02T14:21:30.296Z",
+  "sure_sn": 130.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 438,
+    "gecen": 438,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kdv7t2/kanit/2026-12-02/kdv7t2-komsu-europe-istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ac6142f20122d5c08",
+  "ham_cikti_sha256": "c4e72c8eff100719876b0c760dbfdfc0097aad992d8bf954f7297ce2b8121b05",
+  "ham_cikti_bayt": 189806
+}

@@ -1,0 +1,32 @@
+{
+  "ad": "kdv7t2-yeni-test-yeni-kod-utc",
+  "komut": "node --test test/kdv-ozeti-kayitsiz-atlama-252.test.mjs",
+  "commit": "66458ee77baa3c3cc061263d1a11cb805b1e34ad",
+  "dal": "worktree-agent-ac6142f20122d5c08",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-02T14:16:43.785Z",
+  "sure_sn": 10.8,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 22,
+    "gecen": 22,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kdv7t2/kanit/2026-12-02/kdv7t2-yeni-test-yeni-kod-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ac6142f20122d5c08",
+  "ham_cikti_sha256": "615f9c34a2a48484f1d7352de8bff68f5840334de7ac919eb825273596aaaae9",
+  "ham_cikti_bayt": 12644
+}
