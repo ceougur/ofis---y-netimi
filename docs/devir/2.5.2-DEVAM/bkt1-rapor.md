@@ -214,5 +214,31 @@ test/e2e/senaryo-bkt1-cari-252.mjs, test/e2e/senaryo-bkt1-bildirim-252.mjs, test
 "Tarih kutusuna tarihi klavyeyle gün, ay, yıl sırasıyla yazabilirsiniz (ör. 15062026). Liste, yazmayı bitirdiğinizde ya da Enter'a / Tab'a bastığınızda güncellenir;
 takvim simgesinden de seçebilirsiniz."
 
-## COMMIT'LER, DAL UCU, ANA OTURUMUN YENİDEN KOŞACAĞI KOMUTLAR
-(sonda yazılır)
+## ORTAM VE SÜREÇ NOTU (dürüstlük)
+- Başlangıçta disk 1,5 GB'tı (5 GB sınırının altında): bütün test verisi ve tarayıcı geçici dosyaları /dev/shm'ye (TMPDIR=/dev/shm/bkt1-tmp) alındı; diske yalnız kanıt
+  yazıldı. Sonda disk 11 GB boş.
+- Ortak makinede yük çoğu zaman 4–7 arasıydı (öbür ajanlar). Görev metnindeki "4'ün üstündeyse tek seferlik bekle" uygulandı; birkaç koşu (mutasyon 1, M1–M14 ikinci tur,
+  kanıt 'son' koşuları) yük 4,7–7,4 iken başladı — sonuçlar geçerli (zamana bağlı eşik yok; hız ölçümü ayrı ve yük ≤ 2 iken). Ana oturumun ORTAM DENETİMİ kuralına göre
+  bu bir sapmadır; yazıyorum.
+- Kanıt kayıtlarındaki "+N izlenmeyen" node_modules bağı ve rapor taslağıdır. Bildirim senaryosunun yalnız bir ileti metni (yana kayıyor / kaymıyor sözcüğü) kanıt
+  koşusundan sonra düzeltildi; denetim mantığı aynı.
+- Geçici kopyalar (/dev/shm/bkt1-eski, /dev/shm/bkt1-mut, /dev/shm/bkt1-tmp) silindi (tam yolla).
+
+## COMMIT'LER
+67c5635c tasarım notu · aece7a3b tarih yardımcısı + komşular + stil + WhatsApp + ▸ · 0a7a763c Cari senaryosu + stil-uyum · 6338f4e9 uzun bildirim + KDV telefon ·
+a16d3ede tarama satır stili · 477daaf2 takvim bekletilmez · 38bb2398 testin dişi (yavaş yazım, 320 px), gereksiz grid kuralı çıktı · e4bdaba6 / a35949e0 / 6c86c59b /
+13730e48 kanıt + rapor · (bu raporun son commit'i).
+
+## ANA OTURUMUN YENİDEN KOŞACAĞI KOMUTLAR
+Tarayıcı sürecine tr dili gerekir (testler kendisi `LANG=tr_TR.UTF-8` verir). Kök: dal ucu; eski kod: `git worktree add --detach <yer> t252-bkt1-taban` + yalnız şu dört
+dosya kopyalanır: test/e2e/{senaryo-bkt1-cari-252,senaryo-bkt1-bildirim-252,tarih-elle-tarama-252,stil-uyum}.mjs.
+```
+for TZ in UTC Europe/Istanbul; do
+  TZ=$TZ HUKUK_LICENSE_URL=http://127.0.0.1:9 node tools/kanit.mjs kos bkt1-cari-$TZ -- node --disable-warning=ExperimentalWarning test/e2e/senaryo-bkt1-cari-252.mjs
+  TZ=$TZ HUKUK_LICENSE_URL=http://127.0.0.1:9 node tools/kanit.mjs kos bkt1-bildirim-$TZ -- node --disable-warning=ExperimentalWarning test/e2e/senaryo-bkt1-bildirim-252.mjs
+  TZ=$TZ HUKUK_LICENSE_URL=http://127.0.0.1:9 node tools/kanit.mjs kos bkt1-tarama-$TZ -- node --disable-warning=ExperimentalWarning test/e2e/tarih-elle-tarama-252.mjs
+done
+# beklenen: yeni 36/36, 23/23, 30/30; taban 7/36, 8/23, 19/30 (nedenler §6)
+# komşu: §7'deki 45 birim dosyası (node --test) + 30 senaryo + test/e2e/run.mjs
+# hız: flock -x <olcum.lock> node <scratchpad>/bkt1/olc-cari-donem.mjs <kök> <temiz-100k kopyası> 3   (betik kanıtta: bkt1-olc-cari-donem.mjs.txt)
+```
