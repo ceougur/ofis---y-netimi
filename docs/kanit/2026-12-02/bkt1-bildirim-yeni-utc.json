@@ -1,0 +1,32 @@
+{
+  "ad": "bkt1-bildirim-yeni-utc",
+  "komut": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-bkt1-bildirim-252.mjs",
+  "commit": "477daaf2e5a725485e03c30f101664fc21a181ff",
+  "dal": "worktree-agent-a9560cc5d44f3d4ff",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-02T14:04:47.718Z",
+  "sure_sn": 30,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 22,
+    "gecen": 22,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/bkt1/kanit/2026-12-02/bkt1-bildirim-yeni-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a9560cc5d44f3d4ff",
+  "ham_cikti_sha256": "c9298833c9c78a4d10b517470cc7f895c46c365d7c7978011a055f836a1d716f",
+  "ham_cikti_bayt": 2985
+}
