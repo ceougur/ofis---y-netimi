@@ -1,0 +1,627 @@
+// 2.5.2 D4b TUR 1 — devri UYGULAYAN kodun birinci yarısı: KOPYADA ÜRET → DOĞRULA (docs/devir/D3-D4-TASARIM.md §4.1 adım 3–7; tasarım notu docs/devir/2.5.2-DEVAM/d4b1-tasarim.md).
+// TAKAS YOK (D4b TUR 2): canlı şirket dosyası bu modülde HİÇBİR koşulda açılıp yazılmaz — yalnız salt okunur bağlantıdan VACUUM INTO ile TEK tutarlı kopya alınır; iki çalışma dosyası
+// (arsiv.sqlite, yeni-yil.sqlite) bu kopyadan doğar ve her yazım onların KENDİ bağlantısındadır (iş parçacığında — lib/devir/devir-worker.mjs; ana iş parçacığı tek büyük işlem açmaz, §4.11).
+// Yazım kümesi D3'ün devir planıdır (lib/devir/plan.mjs buildDevirPlan — "devir planı = yazım kümesi", §3.1): bu modül planı hesaplamaz, yalnız UYGULAR ve sonra iki dosyayı ÖLÇER.
+// Tek borç sırası / defter rotası / şüpheli defter türetmesi (D4a TUR 2) BURADA DEĞİŞTİRİLMEZ; onlara bağlı değişmezler ölçülür, "bekleyen" sınıfında raporlanır (§4 tasarım notu).
+import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, statfsSync } from "node:fs";
+import path from "node:path";
+import { randomUUID } from "node:crypto";
+import { DEVIR_TABLE_CLASSES } from "./plan-reader.mjs";
+import { ARCHIVE_MARK_KEY, DEVIR_YEARS_KEY, devirYearsOfSetting } from "./archives.mjs";
+import { pruneVouchersThrough } from "../ledger-vouchers.mjs";
+import { pruneThrough } from "../ledger-snapshots.mjs";
+import { mergeFloor } from "../number-floor.mjs";
+import { assertLines, openingLines } from "../bank/voucher.mjs";
+import { CASH_OPENING_TEXT } from "../cash-opening.mjs";
+
+export const DEVIR_WORK_DIR = "devir-calisma";
+export const WORK_FILES = Object.freeze({ arsiv: "arsiv.sqlite", yeniYil: "yeni-yil.sqlite" });
+/** Boş alan çarpanı (tasarım §4.1 adım 3): iki çalışma dosyası + budama / göç sırasında günlük payı. */
+export const SPACE_FACTOR = 3;
+const RUN_ID = /^devir-\d{4}-[a-z0-9-]{4,60}$/;
+const TABLE = /^[a-z_][a-z0-9_]*$/;
+
+/**
+ * Uygulayıcının tablo kuralı (§2 sınıflaması; DEVIR_TABLE_CLASSES ile AYNI tablo kümesi — test/devir-d4b1-sinif.test.mjs ikisinin şemayla eşitliğini denetler; şemaya sınıfsız tablo
+ * eklenince test KIRMIZI). arsiv: "aynen" | "budanir" (> K) | "bosaltilir" | "anonim" (WhatsApp içerik / telefon / PDF — B-1) | "evrak" / "supheli" / "kart" / "pos" (sahibinin tarihiyle);
+ * yeniYil: "aynen" | "budanir" (≤ K + açılış) | "acik-kalir" (planın açık kümesi kalır) | "alan" (yalnız devir alanı güncellenir) | "fis" / "donmus" (dar işlevler).
+ */
+export const APPLY_RULES = Object.freeze({
+  users: { arsiv: "aynen", yeniYil: "aynen" }, roles: { arsiv: "aynen", yeniYil: "aynen" },
+  sessions: { arsiv: "bosaltilir", yeniYil: "aynen" }, mobile_access: { arsiv: "bosaltilir", yeniYil: "aynen" }, mobile_codes: { arsiv: "bosaltilir", yeniYil: "aynen" },
+  mobile_devices: { arsiv: "bosaltilir", yeniYil: "aynen" }, mobile_sessions: { arsiv: "bosaltilir", yeniYil: "aynen" },
+  settings: { arsiv: "alan", yeniYil: "alan" }, records: { arsiv: "aynen", yeniYil: "aynen" }, overrides: { arsiv: "aynen", yeniYil: "aynen" }, deleted_records: { arsiv: "aynen", yeniYil: "aynen" },
+  notes: { arsiv: "aynen", yeniYil: "aynen" }, phones: { arsiv: "aynen", yeniYil: "aynen" }, liens: { arsiv: "aynen", yeniYil: "aynen" }, tasks: { arsiv: "aynen", yeniYil: "aynen" },
+  messages: { arsiv: "aynen", yeniYil: "aynen" }, case_notes: { arsiv: "aynen", yeniYil: "aynen" }, source_snapshots: { arsiv: "aynen", yeniYil: "aynen" }, case_documents: { arsiv: "aynen", yeniYil: "aynen" },
+  chat_conversations: { arsiv: "aynen", yeniYil: "aynen" }, chat_members: { arsiv: "aynen", yeniYil: "aynen" }, chat_messages: { arsiv: "aynen", yeniYil: "aynen" },
+  dataset_rows: { arsiv: "aynen", yeniYil: "aynen" }, dataset_imports: { arsiv: "aynen", yeniYil: "aynen" }, free_sheets: { arsiv: "aynen", yeniYil: "aynen" }, free_rows: { arsiv: "aynen", yeniYil: "aynen" },
+  free_cells: { arsiv: "aynen", yeniYil: "aynen" }, free_history: { arsiv: "aynen", yeniYil: "aynen" }, plan_groups: { arsiv: "aynen", yeniYil: "aynen" }, accounts: { arsiv: "aynen", yeniYil: "aynen" },
+  stock_items: { arsiv: "aynen", yeniYil: "aynen" }, audit_events: { arsiv: "aynen", yeniYil: "aynen" }, integrity_log: { arsiv: "aynen", yeniYil: "aynen" }, edoc_usage: { arsiv: "aynen", yeniYil: "aynen" },
+  edoc_usage_meta: { arsiv: "aynen", yeniYil: "aynen" }, einvoice_inbox: { arsiv: "aynen", yeniYil: "aynen" }, invoice_repeats: { arsiv: "aynen", yeniYil: "aynen" },
+  message_sends: { arsiv: "anonim", yeniYil: "aynen" }, wa_batches: { arsiv: "aynen", yeniYil: "aynen" }, wa_jobs: { arsiv: "anonim", yeniYil: "aynen" }, wa_job_pdfs: { arsiv: "anonim", yeniYil: "aynen" },
+  maliyet_sekmeler: { arsiv: "aynen", yeniYil: "aynen" }, maliyet_kartlar: { arsiv: "aynen", yeniYil: "aynen" }, maliyet_satirlar: { arsiv: "aynen", yeniYil: "aynen" },
+  maliyet_adimlar: { arsiv: "aynen", yeniYil: "aynen" }, maliyet_hucreler: { arsiv: "aynen", yeniYil: "aynen" }, maliyet_basliklar: { arsiv: "aynen", yeniYil: "aynen" },
+  staff_members: { arsiv: "aynen", yeniYil: "aynen" }, pos_terminals: { arsiv: "aynen", yeniYil: "aynen" }, pos_rates: { arsiv: "aynen", yeniYil: "aynen" }, fx_rates: { arsiv: "aynen", yeniYil: "aynen" },
+  bank_holidays: { arsiv: "aynen", yeniYil: "aynen" }, bank_accounts: { arsiv: "aynen", yeniYil: "alan" }, bank_statements: { arsiv: "aynen", yeniYil: "aynen" },
+  bank_statement_lines: { arsiv: "aynen", yeniYil: "aynen" }, bank_matches: { arsiv: "aynen", yeniYil: "aynen" }, request_keys: { arsiv: "aynen", yeniYil: "aynen" },
+  backup_meta: { arsiv: "aynen", yeniYil: "aynen" }, edoc_usage_defter: { arsiv: "aynen", yeniYil: "aynen" },
+  payments: { arsiv: "budanir", yeniYil: "budanir" }, cash_entries: { arsiv: "budanir", yeniYil: "budanir" }, account_entries: { arsiv: "budanir", yeniYil: "budanir" },
+  stock_moves: { arsiv: "budanir", yeniYil: "budanir" }, plan_entries: { arsiv: "budanir", yeniYil: "budanir" }, plan_imports: { arsiv: "budanir", yeniYil: "budanir" },
+  fin_events: { arsiv: "budanir", yeniYil: "budanir" }, bank_lines: { arsiv: "budanir", yeniYil: "budanir" }, vat_offsets: { arsiv: "budanir", yeniYil: "budanir" },
+  invoice_offsets: { arsiv: "budanir", yeniYil: "budanir" }, invoices: { arsiv: "budanir", yeniYil: "budanir" }, invoice_lines: { arsiv: "budanir", yeniYil: "budanir" },
+  ledger_vouchers: { arsiv: "budanir", yeniYil: "fis" }, ledger_voucher_lines: { arsiv: "budanir", yeniYil: "fis" },
+  ledger_snapshots: { arsiv: "donmus", yeniYil: "donmus" }, ledger_snapshot_runs: { arsiv: "donmus", yeniYil: "donmus" }, ledger_valuation_cards: { arsiv: "donmus", yeniYil: "donmus" },
+  pos_sales: { arsiv: "pos", yeniYil: "acik-kalir" }, pos_items: { arsiv: "pos", yeniYil: "acik-kalir" }, bank_plans: { arsiv: "aynen", yeniYil: "acik-kalir" }, bank_jobs: { arsiv: "aynen", yeniYil: "acik-kalir" },
+  trash: { arsiv: "aynen", yeniYil: "aynen" }, cheques: { arsiv: "evrak", yeniYil: "acik-kalir" }, cheque_events: { arsiv: "evrak", yeniYil: "acik-kalir" },
+  cheque_collections: { arsiv: "evrak", yeniYil: "acik-kalir" }, doubtful_receivables: { arsiv: "supheli", yeniYil: "acik-kalir" }, doubtful_provisions: { arsiv: "supheli", yeniYil: "acik-kalir" },
+  plans: { arsiv: "kart", yeniYil: "alan" }, plan_items: { arsiv: "kart", yeniYil: "aynen" },
+});
+
+const has = (store, table) => Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = ?", table));
+const hasColumn = (store, table, column) => store.all(`PRAGMA table_info(${table})`).some(row => row.name === column);
+const quote = value => `'${String(value).replaceAll("'", "''")}'`;
+export const nextDayOf = day => {
+  const date = new Date(`${day}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + 1);
+  return date.toISOString().slice(0, 10);
+};
+export const dayBeforeOf = day => {
+  const date = new Date(`${day}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() - 1);
+  return date.toISOString().slice(0, 10);
+};
+const changes = result => Number(result?.changes) || 0;
+
+/** Çalışma kimliği: devir-<yıl>-<benzersiz>. Klasör adı da odur (Windows'ta açılır — ders 33). */
+export const newRunId = year => `devir-${year}-${randomUUID().slice(0, 8)}`;
+export const isRunId = value => RUN_ID.test(String(value || ""));
+export const workRootOf = companyDataDir => path.join(companyDataDir, DEVIR_WORK_DIR);
+export function workDirOf(companyDataDir, runId) {
+  if (!isRunId(runId)) throw new TypeError("devir çalışma kimliği geçersiz");
+  return path.join(workRootOf(companyDataDir), runId);
+}
+
+/** Çalışma klasörünü siler — YALNIZ kendi tam yolu (ders 36); Windows'ta tutulan dosyada yeniden denemeli (rmSync maxRetries; ders 48). Dönüş: silindi mi. */
+export function removeWorkDir(dir) {
+  const root = path.dirname(path.resolve(dir));
+  if (path.basename(root) !== DEVIR_WORK_DIR || !isRunId(path.basename(dir))) throw new TypeError(`devir çalışma klasörü değil: ${dir}`);
+  rmSync(dir, { recursive: true, force: true, maxRetries: 8, retryDelay: 100 });
+  return !existsSync(dir);
+}
+/** Önceki çalışmadan kalan bütün çalışma klasörleri (kesinti / süreç ölümü — tasarım §4.2). keep: silinmeyecek kimlikler. Dönüş: silinen adlar. */
+export function cleanStaleWork(companyDataDir, { keep = new Set(), log = null } = {}) {
+  const root = workRootOf(companyDataDir);
+  let names = [];
+  try {
+    names = readdirSync(root, { withFileTypes: true }).filter(entry => entry.isDirectory() && isRunId(entry.name)).map(entry => entry.name);
+  } catch {
+    return [];
+  }
+  const removed = [];
+  for (const name of names) {
+    if (keep.has(name)) continue;
+    try {
+      if (removeWorkDir(path.join(root, name))) removed.push(name);
+    } catch (error) {
+      log?.warn?.(`Yarıda kalan devir çalışma klasörü silinemedi (${name}): ${error.message}`);
+    }
+  }
+  return removed;
+}
+
+/** Dosya + -wal boyu (bayt). */
+export function dataFileBytes(file) {
+  let total = 0;
+  for (const name of [file, `${file}-wal`]) {
+    try {
+      total += statSync(name).size;
+    } catch {
+      // yok
+    }
+  }
+  return total;
+}
+/** Boş alan denetimi (tasarım §4.1 adım 3). free: test için verilen bayt (YALNIZ TEST). Dönüş: { ok, free, need }. */
+export function checkFreeSpace({ dir, need, free = null }) {
+  let available = free;
+  if (available === null || available === undefined) {
+    const stats = statfsSync(dir);
+    available = Number(stats.bavail) * Number(stats.bsize);
+  }
+  return { ok: available >= need, free: available, need };
+}
+
+/**
+ * TEK tutarlı kopya ve ondan iki çalışma dosyası (tasarım §4.1 adım 3; G1.3 canlı dosya değişmez). openReadOnly: (yol) → salt okunur bağlantı (canlının VACUUM INTO'su; WAL anlık
+ * görüntüsü). Dönüş: { arsiv, yeniYil } yolları.
+ */
+export function makeWorkCopies({ livePath, workDir, openReadOnly }) {
+  mkdirSync(workDir, { recursive: true });
+  const arsiv = path.join(workDir, WORK_FILES.arsiv);
+  const yeniYil = path.join(workDir, WORK_FILES.yeniYil);
+  const source = openReadOnly(livePath);
+  try {
+    source.exec(`VACUUM INTO ${quote(arsiv)}`);
+  } finally {
+    source.close();
+  }
+  copyFileSync(arsiv, yeniYil);
+  return { arsiv, yeniYil };
+}
+
+// ---------- Tablo sayıları (değişmez Y2) ----------
+/** Her tablonun satır sayısı; B / A tablolarında DEVIR_TABLE_CLASSES'ın tarih ifadesiyle ≤K ve >K. */
+export function tableCountsOf(store, K) {
+  const out = {};
+  for (const { name } of store.all("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name")) {
+    const spec = DEVIR_TABLE_CLASSES[name];
+    const total = Number(store.get(`SELECT COUNT(*) AS n FROM ${name}`).n) || 0;
+    if (spec?.date) {
+      const before = Number(store.get(`SELECT COUNT(*) AS n FROM ${name} t WHERE COALESCE(${spec.date}, '') <= ?`, K).n) || 0;
+      out[name] = { toplam: total, kOncesi: before, kSonrasi: total - before };
+    } else out[name] = { toplam: total };
+  }
+  return out;
+}
+
+// ---------- ARŞİV kopyası (≤K) — tasarım §4.1 adım 5 ----------
+/**
+ * >K satırları budar (sınıf tablosu). Evrak / şüpheli / kart / POS sahibinin tarihiyle; ≤K evrakın durumu K'deki son olaydan geri kurulur; K'den sonra kapanan şüpheli kayıt ve kartın
+ * kapanışı geri alınır (arşivde o anki hâl). Dokunulmaz tablolara dokunulmaz. Dış işlemin içinde. Dönüş: { tablo: silinen satır }.
+ */
+export function pruneArchive(store, K) {
+  const out = {};
+  const del = (table, sql, ...args) => {
+    if (!has(store, table)) return;
+    out[table] = (out[table] || 0) + changes(store.run(sql, ...args));
+  };
+  // Çocuklar önce (sahibin tarihiyle).
+  del("invoice_lines", "DELETE FROM invoice_lines WHERE invoice_id IN (SELECT id FROM invoices WHERE issue_date > ?)", K);
+  del("invoices", "DELETE FROM invoices WHERE issue_date > ?", K);
+  del("bank_lines", "DELETE FROM bank_lines WHERE event_id IN (SELECT id FROM fin_events WHERE date > ?)", K);
+  for (const table of ["payments", "cash_entries", "account_entries", "stock_moves", "plan_entries", "fin_events", "vat_offsets", "invoice_offsets"]) del(table, `DELETE FROM ${table} WHERE date > ?`, K);
+  del("plan_imports", "DELETE FROM plan_imports WHERE substr(created_at, 1, 10) > ?", K);
+  if (has(store, "ledger_vouchers")) {
+    const pruned = pruneVouchersThrough(store, K, { keep: "through" });
+    out.ledger_vouchers = pruned.ledger_vouchers;
+    out.ledger_voucher_lines = pruned.ledger_voucher_lines;
+  }
+  // Evrak: K'den sonra alınan / verilen evrak (olay, tahsile verme ile); ≤K evrakın K sonrası olayları ve tahsile vermeleri.
+  if (has(store, "cheques")) {
+    del("cheque_collections", "DELETE FROM cheque_collections WHERE cheque_id IN (SELECT id FROM cheques WHERE issue_date > ?) OR given_date > ?", K, K);
+    del("cheque_events", "DELETE FROM cheque_events WHERE cheque_id IN (SELECT id FROM cheques WHERE issue_date > ?) OR date > ?", K, K);
+    del("cheques", "DELETE FROM cheques WHERE issue_date > ?", K);
+    // Kalan evrakın durumu = K'deki son olayın vardığı durum (olay sırası tarih, yazım anı, rowid — ekranların sırası).
+    const last = column => `(SELECT e.${column} FROM cheque_events e WHERE e.cheque_id = cheques.id ORDER BY e.date DESC, e.created_at DESC, e.rowid DESC LIMIT 1)`;
+    out["cheques.durum"] = changes(store.run(
+      `UPDATE cheques SET status = ${last("to_status")}, status_date = ${last("date")}
+        WHERE EXISTS (SELECT 1 FROM cheque_events e WHERE e.cheque_id = cheques.id) AND (status <> ${last("to_status")} OR status_date > ?)`,
+      K,
+    ));
+  }
+  if (has(store, "doubtful_receivables")) {
+    del("doubtful_provisions", "DELETE FROM doubtful_provisions WHERE doubtful_id IN (SELECT id FROM doubtful_receivables WHERE date > ?) OR date > ?", K, K);
+    del("doubtful_receivables", "DELETE FROM doubtful_receivables WHERE date > ?", K);
+    out["doubtful_receivables.kapanis"] = changes(store.run("UPDATE doubtful_receivables SET status = 'open', closed_date = '', close_event_id = '' WHERE status <> 'open' AND closed_date > ?", K));
+  }
+  if (has(store, "plans")) {
+    const later = "SELECT id FROM plans WHERE COALESCE(registered_on, '') > ?";
+    del("plan_entries", `DELETE FROM plan_entries WHERE plan_id IN (${later})`, K);
+    del("plan_items", `DELETE FROM plan_items WHERE plan_id IN (${later})`, K);
+    del("plans", "DELETE FROM plans WHERE COALESCE(registered_on, '') > ?", K);
+    if (hasColumn(store, "plans", "closed_at")) out["plans.kapanis"] = changes(store.run("UPDATE plans SET closed_at = NULL WHERE closed_at IS NOT NULL AND substr(closed_at, 1, 10) > ?", K));
+  }
+  if (has(store, "pos_sales")) {
+    del("pos_items", "DELETE FROM pos_items WHERE sale_id IN (SELECT id FROM pos_sales WHERE date > ?)", K);
+    del("pos_sales", "DELETE FROM pos_sales WHERE date > ?", K);
+    // K'den sonra bankaya geçen kalem arşivde (K'de) bekleyendir.
+    out["pos_items.durum"] = changes(store.run("UPDATE pos_items SET status = 'pending', settled_on = '', event_id = '' WHERE status <> 'pending' AND settled_on > ?", K));
+  }
+  return out;
+}
+
+/** Arşivin ortak katman / KVKK hazırlığı (oturum, mobil boşaltılır; WhatsApp içerik / telefon / PDF anonim ize — B-1; örnek kimliği yenilenir — G8). */
+export function scrubArchive(store) {
+  const out = {};
+  for (const table of ["sessions", "mobile_access", "mobile_codes", "mobile_devices", "mobile_sessions"]) if (has(store, table)) out[table] = changes(store.run(`DELETE FROM ${table}`));
+  if (has(store, "wa_job_pdfs")) out.wa_job_pdfs = changes(store.run("DELETE FROM wa_job_pdfs"));
+  if (has(store, "wa_jobs")) out.wa_jobs = changes(store.run("UPDATE wa_jobs SET phone_e164 = '', params_json = '[]', pdf_name = '', pdf_blob = NULL WHERE phone_e164 <> '' OR params_json <> '[]' OR pdf_name <> '' OR pdf_blob IS NOT NULL"));
+  if (has(store, "message_sends")) out.message_sends = changes(store.run("UPDATE message_sends SET phone = '', body = '' WHERE phone <> '' OR body <> ''"));
+  return out;
+}
+
+const setSetting = (store, key, value, at) =>
+  store.run("INSERT INTO settings (key, value, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at", key, value, at);
+const settingOf = (store, key) => store.get("SELECT value FROM settings WHERE key = ?", key)?.value ?? "";
+
+/**
+ * Arşiv kopyasının bütün adımı (tasarım §4.1 adım 5): (kilit ≥ K ise) kilit K−1'e geri çekilir → >K budama → kapanış fişleri kilitle AYNI işlemde (postAll lockThrough: kilit + freezeSync)
+ * → arşiv işareti, oturum / mobil / WhatsApp hazırlığı, örnek kimliği. services: devir-worker.mjs servicesFor(store). Dönüş: { budama, hazirlik, fisler, kilit }.
+ */
+export function prepareArchive(store, services, { K, plan, runId, companyId = "", user, at }) {
+  const { period, ledger } = services;
+  const out = {};
+  const before = period.lockedUntil() || "";
+  if (before && before >= K) {
+    // C2 §11 (D4): kilit önceden K'de (ya da sonrasında) ise kapanış fişi yazılamaz — kopyada önce kilit K'den önceki güne çekilir (yalnız (K−1, K] yeniden donar).
+    const back = dayBeforeOf(K);
+    store.tx(() => {
+      period.setLock(back);
+      ledger.snapshots.lockChanged({ previous: before, next: back, user, reason: "devir", sync: true });
+    });
+    out.kilitGeriCekildi = { onceki: before, yeni: back };
+  }
+  out.budama = store.tx(() => store.raw("devir.apply.arsiv", () => pruneArchive(store, K)));
+  const closing = (plan.archive?.kapanisFisleri || []).map(voucher => ({
+    type: voucher.type, cls: voucher.journalClass, date: voucher.date, description: voucher.description, source: `devir:${runId}`, requestKey: `${runId}:${voucher.kod}`, lines: voucher.lines,
+  }));
+  if (closing.length) out.fisler = ledger.vouchers.postAll(user, closing, { lockThrough: K }).map(item => ({ id: item.id, no: item.noText, tarih: item.date, tutarMinor: item.totalMinor }));
+  else {
+    out.fisler = [];
+    store.tx(() => {
+      const previous = period.lockedUntil() || "";
+      if (previous !== K) {
+        period.setLock(K);
+        ledger.snapshots.lockChanged({ previous, next: K, user, reason: "devir", sync: true });
+      }
+    });
+  }
+  out.hazirlik = store.tx(() =>
+    store.raw("devir.apply.arsiv", () => {
+      const scrub = scrubArchive(store);
+      setSetting(store, ARCHIVE_MARK_KEY, JSON.stringify({ companyId, year: String(K.slice(0, 4)), cutoff: K, runId, createdAt: at }), at);
+      setSetting(store, "meta.instanceId", `arsiv-${randomUUID()}`, at);
+      return scrub;
+    }),
+  );
+  out.kilit = period.lockedUntil() || "";
+  return out;
+}
+
+// ---------- YENİ YIL kopyası (>K + açılışlar) — tasarım §4.1 adım 6 ----------
+/**
+ * ≤K budama (B tabloları; fiş defteri dar işlevle; A tablolarında planın açık kümesi kalır). Açık evrakın ≤K olayları silinir (yerine tek "devir" olayı — writeOpenings). Dış işlemin içinde.
+ * Dönüş: { tablo: silinen satır }.
+ */
+export function pruneNewYear(store, K, plan) {
+  const out = {};
+  const del = (table, sql, ...args) => {
+    if (!has(store, table)) return;
+    out[table] = (out[table] || 0) + changes(store.run(sql, ...args));
+  };
+  del("invoice_lines", "DELETE FROM invoice_lines WHERE invoice_id IN (SELECT id FROM invoices WHERE issue_date <= ?)", K);
+  del("invoices", "DELETE FROM invoices WHERE issue_date <= ?", K);
+  del("bank_lines", "DELETE FROM bank_lines WHERE event_id IN (SELECT id FROM fin_events WHERE date <= ?)", K);
+  for (const table of ["payments", "cash_entries", "account_entries", "stock_moves", "plan_entries", "fin_events", "vat_offsets", "invoice_offsets"]) del(table, `DELETE FROM ${table} WHERE date <= ?`, K);
+  del("plan_imports", "DELETE FROM plan_imports WHERE substr(created_at, 1, 10) <= ?", K);
+  if (has(store, "ledger_vouchers")) {
+    const pruned = pruneVouchersThrough(store, K, { keep: "after" });
+    out.ledger_vouchers = pruned.ledger_vouchers;
+    out.ledger_voucher_lines = pruned.ledger_voucher_lines;
+  }
+  const openCheques = JSON.stringify((plan.newYear?.evraklar || []).map(row => row.evrak));
+  if (has(store, "cheques")) {
+    const closed = "SELECT id FROM cheques WHERE issue_date <= ? AND id NOT IN (SELECT value FROM json_each(?))";
+    del("cheque_collections", `DELETE FROM cheque_collections WHERE cheque_id IN (${closed})`, K, openCheques);
+    del("cheque_events", `DELETE FROM cheque_events WHERE cheque_id IN (${closed}) OR date <= ?`, K, openCheques, K);
+    del("cheques", `DELETE FROM cheques WHERE id IN (${closed})`, K, openCheques);
+  }
+  const openDoubtful = JSON.stringify((plan.newYear?.supheli || []).map(row => row.kayit));
+  if (has(store, "doubtful_receivables")) {
+    const closed = "SELECT id FROM doubtful_receivables WHERE date <= ? AND id NOT IN (SELECT value FROM json_each(?))";
+    del("doubtful_provisions", `DELETE FROM doubtful_provisions WHERE doubtful_id IN (${closed})`, K, openDoubtful);
+    del("doubtful_receivables", `DELETE FROM doubtful_receivables WHERE id IN (${closed})`, K, openDoubtful);
+  }
+  if (has(store, "pos_sales")) {
+    const done = "SELECT s.id FROM pos_sales s WHERE s.date <= ? AND NOT EXISTS (SELECT 1 FROM pos_items i WHERE i.sale_id = s.id AND (i.status = 'pending' OR i.settled_on > ?))";
+    del("pos_items", `DELETE FROM pos_items WHERE sale_id IN (${done})`, K, K);
+    del("pos_sales", `DELETE FROM pos_sales WHERE id IN (${done})`, K, K);
+  }
+  del("bank_plans", "DELETE FROM bank_plans WHERE planned_date <= ? AND status <> 'planned'", K);
+  del("bank_jobs", "DELETE FROM bank_jobs WHERE due_date <= ? AND status <> 'pending'", K);
+  return out;
+}
+
+/**
+ * Planın yazım kümesi (tasarım notu §3). services: { period, ledger, bank } (bank: lib/bank/post.mjs createBank — kasa / banka açılışı tek kaynaktan, işlem başlığıyla). Dış işlemin içinde.
+ * Dönüş: { yazilan: { tür: adet }, yazilmadi: [{ tur, adet, neden }], arsivBasvurulari: [...] }.
+ */
+export function writeOpenings(store, services, { K, plan, runId, user, at, liveLock = "" }) {
+  const { period, ledger, bank } = services;
+  const next = nextDayOf(K);
+  const dayStart = `${next}T00:00:00.000Z`;
+  const by = String(user?.id || "system");
+  const written = { cari: 0, kasa: 0, banka: 0, bankaHesabi: 0, stok: 0, kart: 0, evrak: 0, supheli: 0, fis: 0, bag: 0, ayar: 0 };
+  const skipped = [];
+  const archiveRefs = [];
+  const ny = plan.newYear || {};
+  // Kilit önce K'ye (canlı kilit K'den sonraysa N-13 açılış günü kilitli kalırdı); canlı kilit pruneThrough'tan sonra yeniden dondurularak geri konur.
+  const lockBefore = period.lockedUntil() || "";
+  if (lockBefore !== K) period.setLock(K);
+  // 1. Cari (planın sırası: net / toplam satırları → açık kalemler vade sırasıyla).
+  const insertEntry = store.db.prepare(
+    `INSERT INTO account_entries (id, account_id, kind, amount, date, note, source, source_id, due_date, expected_date, is_opening, created_by, created_at, devir_run)
+     VALUES (?, ?, ?, ?, ?, ?, '', '', ?, ?, ?, ?, ?, ?)`,
+  );
+  const accountExists = store.db.prepare("SELECT 1 AS found FROM accounts WHERE id = ?");
+  for (const account of ny.cariler || []) {
+    if (!accountExists.get(account.cari)) throw Object.assign(new Error(`devir: cari bulunamadı (${account.cari})`), { devirNeden: "yazim-reddedildi" });
+    for (const line of account.satirlar || []) {
+      insertEntry.run(line.kimlik, account.cari, line.yon === "debt" ? "debt" : "credit", line.tutarMinor / 100, line.tarih || next, line.aciklama || "Devir", line.vade || "", line.beklenenTarih || "", line.acilis ? 1 : 0, by, dayStart, runId);
+      written.cari += 1;
+    }
+  }
+  // 2. Kasa (tek kaynak para satırı: işlem başlığıyla) ve 3. banka açılışları.
+  const cash = ny.kasa;
+  const bankRows = (ny.banka || []).filter(row => row.bankaHesabi && row.minor);
+  const bankAccounts = has(store, "bank_accounts") ? store.all("SELECT id, kind, gl, gl_sub, currency, name, opening_date AS openingDate FROM bank_accounts WHERE COALESCE(opening_date, '') <= ? ORDER BY id", K) : [];
+  if ((cash && cash.minor) || bankRows.length || bankAccounts.length) {
+    bank.post({
+      user,
+      module: "devir",
+      op: "create",
+      write: () => {
+        if (cash && cash.minor) {
+          const entry = { kind: cash.minor > 0 ? "in" : "out", amount: Math.abs(cash.minor) / 100, date: cash.tarih || next, description: CASH_OPENING_TEXT, method: "cash" };
+          const eventId = bank.eventFor("cash_entries", entry);
+          store.run(
+            "INSERT INTO cash_entries (id, kind, amount, date, description, method, event_id, is_opening, created_by, created_at, devir_run) VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?)",
+            cash.kimlik, entry.kind, entry.amount, entry.date, entry.description, entry.method, eventId, by, dayStart, runId,
+          );
+          // İşlem başlığı da devir satırıdır (Devri Yenile / Geri Al yalnız kendi satırlarını bulur — G-2).
+          if (eventId) store.run("UPDATE fin_events SET devir_run = ? WHERE id = ?", runId, eventId);
+          written.kasa += 1;
+        }
+        // K'de var olan her hesap: açılış günü K+1 (tasarım §1.3; bakiye 0 da olsa).
+        for (const row of bankAccounts) {
+          store.run("UPDATE bank_accounts SET opening_date = ? WHERE id = ?", next, row.id);
+          written.bankaHesabi += 1;
+        }
+        const byId = new Map(bankAccounts.map(row => [row.id, row]));
+        for (const row of bankRows) {
+          const account = byId.get(row.bankaHesabi);
+          if (!account || (account.currency && account.currency !== "TRY")) {
+            skipped.push({ tur: "banka", kimlik: row.kimlik, neden: account ? "doviz-hesabi" : "hesap-yok" });
+            continue;
+          }
+          const amount = row.hesap === "102" ? row.minor : -row.minor;
+          const lines = openingLines({ id: account.id, kind: account.kind, gl: account.gl, glSub: account.gl_sub, currency: account.currency || "TRY" }, { amount, tryMinor: amount });
+          if (lines.length) assertLines(lines);
+          const event = bank.voucher({ type: "opening", date: next, bankRef: account.id, currency: account.currency || "TRY", description: `Açılış Bakiyesi · ${account.name || ""}`.trim(), origin: "devir", originKey: row.kimlik }, lines);
+          store.run("UPDATE fin_events SET devir_run = ? WHERE id = ?", runId, event.id);
+          written.banka += 1;
+        }
+      },
+    });
+  }
+  for (const row of (ny.banka || []).filter(row => !row.bankaHesabi && row.minor)) skipped.push({ tur: row.posTerminali ? "pos" : "banka-atanmamis", kimlik: row.kimlik, hesap: row.alt || row.hesap, minor: row.minor, neden: "tur-2" });
+  // 4. Stok (ürün ürün; miktar eksi dahil, değer planın — yearEnd).
+  const insertMove = store.db.prepare(
+    "INSERT INTO stock_moves (id, item_id, kind, qty, unit_price, amount, date, note, pay, is_opening, created_by, created_at, devir_run) VALUES (?, ?, ?, ?, ?, ?, ?, 'Devir Açılışı', 'none', 1, ?, ?, ?)",
+  );
+  for (const row of ny.stok || []) {
+    insertMove.run(row.kimlik, row.urun, row.miktar >= 0 ? "in" : "out", Math.abs(row.miktar), row.birimMaliyet || 0, (row.degerMinor || 0) / 100, row.tarih || next, by, dayStart, runId);
+    written.stok += 1;
+  }
+  // 5. Taksit kartı: ≤K tahsilat tek açılış (K+1), kartın kalanı.
+  const insertPlanEntry = store.db.prepare("INSERT INTO plan_entries (id, plan_id, item_id, kind, amount, date, note, opening, created_by, created_at, devir_run) VALUES (?, ?, NULL, 'in', ?, ?, 'Devir Açılışı', 1, ?, ?, ?)");
+  const markPlan = store.db.prepare("UPDATE plans SET devir_run = ?, devir_open_minor = ? WHERE id = ?");
+  for (const row of ny.kartlar || []) {
+    if (row.odenenMinor) insertPlanEntry.run(row.kimlik, row.kart, row.odenenMinor / 100, row.tarih || next, by, dayStart, runId);
+    markPlan.run(runId, row.kalanMinor || 0, row.kart);
+    written.kart += 1;
+  }
+  // 6. Evrak: ≤K olayları tek "devir" olayına (K+1); yazım anı K+1 gün başı (K sonrası olaylardan ÖNCE sıralanır — D4a raporu §14).
+  const insertChequeEvent = store.db.prepare(
+    "INSERT INTO cheque_events (id, cheque_id, kind, date, amount, account_id, from_status, to_status, note, effects_json, created_by, created_at, devir_run) VALUES (?, ?, 'devir', ?, ?, '', '', ?, ?, '[]', ?, ?, ?)",
+  );
+  for (const row of ny.evraklar || []) {
+    insertChequeEvent.run(row.kimlik, row.evrak, row.tarih || next, row.minor / 100, row.durum, `Devir · ${row.seriNo || ""}`.trim(), by, dayStart, runId);
+    written.evrak += 1;
+  }
+  // 7. Şüpheli: açık kaydın K+1 açılış tutarları (N-12; ≤K maddesinin bastırılması D4a TUR 2).
+  const markDoubtful = store.db.prepare("UPDATE doubtful_receivables SET devir_run = ?, devir_open_minor = ?, devir_provision_minor = ? WHERE id = ?");
+  for (const row of ny.supheli || []) {
+    markDoubtful.run(runId, row.kalanMinor || 0, row.karsilikMinor || 0, row.kayit);
+    written.supheli += 1;
+  }
+  // 8. N-13 (iç API: fiş + izi aynı işlemde).
+  if (ny.acilisFisi) {
+    const voucher = ny.acilisFisi;
+    ledger.vouchers.post(user, { type: voucher.type, cls: voucher.journalClass, date: voucher.date, description: voucher.description, source: `devir:${runId}`, requestKey: `${runId}:${voucher.kod}`, lines: voucher.lines });
+    written.fis += 1;
+  }
+  // 9. Bağlar: açık kaleme yönelen → devir kalemi; kapanmış ≤K belgeye yönelen → '' (arşiv başvurusu tablosu G-4 YOK — TUR 2; listede).
+  for (const link of ny.baglar || []) {
+    if (!TABLE.test(link.tablo) || !TABLE.test(link.alan) || !has(store, link.tablo) || !hasColumn(store, link.tablo, link.alan)) {
+      skipped.push({ tur: "bag", tablo: link.tablo, alan: link.alan, satir: link.satir, neden: "alan-yok" });
+      continue;
+    }
+    const value = link.tur === "acik-kalem" ? link.yeniHedef : "";
+    if (changes(store.run(`UPDATE ${link.tablo} SET ${link.alan} = ? WHERE id = ?`, value, link.satir))) written.bag += 1;
+    if (link.tur !== "acik-kalem") archiveRefs.push({ tablo: link.tablo, satir: link.satir, alan: link.alan, arsiv: link.arsiv || null });
+  }
+  for (const [tur, list] of [["vergi", ny.vergi], ["diger-alt-defter", ny.digerAltDefter], ["sablon", ny.sablonlar], ["mahsup-ayirimi", ny.mahsupAyirmalari]]) {
+    if (list?.length) skipped.push({ tur, adet: list.length, neden: tur === "vergi" ? "goc-g3" : "tur-2" });
+  }
+  // 10. Ayarlar: devir yılları (taban), fatura numara tabanı (seri, K yılı).
+  const years = devirYearsOfSetting(settingOf(store, DEVIR_YEARS_KEY)).filter(item => item.year !== String(K.slice(0, 4)));
+  years.push({ year: String(K.slice(0, 4)), cutoff: K, runId, at });
+  setSetting(store, DEVIR_YEARS_KEY, JSON.stringify(years), at);
+  written.ayar += 1;
+  if (has(store, "settings")) {
+    let floor = {};
+    try {
+      floor = JSON.parse(settingOf(store, "invoice.numberFloor") || "{}") || {};
+    } catch {
+      floor = {};
+    }
+    // Budanan ≤K belgelerin seri + yıl başına en büyük sırası (budamadan ÖNCE okunur — çağıran verir: plan.meta.numaraTabani yoksa budamadan önceki sayım).
+    for (const row of services.floorRows || []) {
+      const key = `${row.series}${Number(row.year)}`;
+      floor[key] = mergeFloor(floor[key] || null, { seq: Number(row.seq), number: row.number, issueDate: row.issueDate });
+    }
+    if ((services.floorRows || []).length) {
+      setSetting(store, "invoice.numberFloor", JSON.stringify(floor), at);
+      written.ayar += 1;
+    }
+  }
+  // 11. Donmuş defter: ≤K yok, kapsam K; canlı kilit K'den sonraysa (K, kilit] yeni yılın verisiyle yeniden donar.
+  const pruned = pruneThrough(store, K, { user, now: () => new Date(at) });
+  let relock = null;
+  if (liveLock && liveLock > K) {
+    period.setLock(liveLock);
+    relock = ledger.snapshots.lockChanged({ previous: K, next: liveLock, user, reason: "devir", sync: true });
+  }
+  return { yazilan: written, yazilmadi: skipped, arsivBasvurulari: archiveRefs, donmus: { ...pruned, yenidenDondurma: relock ? { kilit: liveLock, eylem: relock.action } : null } };
+}
+
+/** Budamadan ÖNCE: ≤K belgelerin (seri, yıl) başına en büyük sırası — fatura numara tabanına (G3). */
+export function floorRowsOf(store, K) {
+  if (!has(store, "invoices") || !hasColumn(store, "invoices", "seq")) return [];
+  return store.all(
+    `SELECT i.series, i.year, i.seq, i.number, i.issue_date AS issueDate FROM invoices i
+      JOIN (SELECT series, year, MAX(seq) AS seq FROM invoices WHERE issue_date <= ? AND seq > 0 AND COALESCE(series, '') <> '' GROUP BY series, year) m ON m.series = i.series AND m.year = i.year AND m.seq = i.seq
+      WHERE i.issue_date <= ?`,
+    K, K,
+  );
+}
+
+// ---------- DEĞİŞMEZLER (tasarım §4.1 adım 7; tasarım notu §4) ----------
+/**
+ * Tek borç sırasına / defter rotasına (D4a TUR 2) ya da KDV açılışına (G-3) BAĞLI hesaplar: bunların farkı bu turda ölçülür, kabul koşulu DEĞİLDİR. Evrak hesapları (101, 103, 121, 321)
+ * da burada: yeni yılda kalan ≤K açık evrak kaydı defter rotasında (routes/ledger.mjs — bu turda yasak) kendi ≤K tarihli maddesini ("free-in / free-out") hâlâ üretiyor; bastırılması
+ * tasarım §4.4 madde 2 — D4a TUR 2 (ölçüm ve kanıt: d4b1-rapor.md "D4a TUR 2'YE").
+ */
+const PARTY_LIKE = new Set(["101", "103", "120", "121", "126", "127", "128", "129", "131", "136", "159", "320", "321", "326", "331", "336", "340", "436"]);
+const VAT = new Set(["190", "191", "193", "360", "391"]);
+export function pendingRuleAccount(account) {
+  const code = String(account || "");
+  return PARTY_LIKE.has(code) || VAT.has(code) || code === "519" || /^[67]/.test(code);
+}
+
+/** Ana Defter maddelerinden hesap / alt hesap / cari bakiyeleri (kuruş; borç artı). range: { from, to } (yoksa hepsi). */
+export function balancesOf(entries, { from = "", to = "" } = {}) {
+  const out = new Map();
+  for (const entry of entries) {
+    if ((from && entry.date <= from) || (to && entry.date > to)) continue;
+    for (const line of entry.lines || []) {
+      const key = `${line.account}|${line.sub || ""}|${line.party || ""}`;
+      out.set(key, (out.get(key) || 0) + (Number(line.debit) || 0) - (Number(line.credit) || 0));
+    }
+  }
+  return out;
+}
+const accountOfKey = key => key.split("|")[0];
+const diffMaps = (want, got) => {
+  const out = [];
+  for (const key of new Set([...want.keys(), ...got.keys()])) {
+    const a = want.get(key) || 0;
+    const b = got.get(key) || 0;
+    if (a !== b) out.push({ anahtar: key, hesap: accountOfKey(key), beklenenMinor: a, bulunanMinor: b, farkMinor: b - a });
+  }
+  return out.sort((x, y) => (x.anahtar < y.anahtar ? -1 : x.anahtar > y.anahtar ? 1 : 0));
+};
+
+/**
+ * İki kopyada değişmezler. live: { balances (Map, bütün maddeler), balancesK (≤K), counts (tableCountsOf), stockQty (Map ürün → miktar ×1000, ≤K) } — budamadan ÖNCE yeni yıl kopyasından
+ * (canlının tutarlı kopyası) ölçülür. arsiv / yeniYil: { store, entries (build()), period, snapshots, integrity } — yazımdan SONRA. Dönüş: [{ kod, ad, dosya, kabul, ok, ayrinti }].
+ */
+export function measureInvariants({ K, plan, live, arsiv, yeniYil, writtenRows = {} }) {
+  const out = [];
+  const push = (kod, ad, dosya, kabul, ok, ayrinti = null) => out.push({ kod, ad, dosya, kabul, ok: Boolean(ok), ...(ayrinti ? { ayrinti } : {}) });
+  const next = nextDayOf(K);
+  // A1 / Y1: arşivde K'den sonra, yeni yılda K ve öncesi tarihli B satırı yok.
+  const rowsOutside = (store, side) => {
+    const bad = [];
+    for (const [table, spec] of Object.entries(DEVIR_TABLE_CLASSES)) {
+      if (spec.sinif !== "B" || !has(store, table) || table.startsWith("ledger_snapshot") || table === "ledger_valuation_cards") continue;
+      const op = side === "arsiv" ? ">" : "<=";
+      const n = Number(store.get(`SELECT COUNT(*) AS n FROM ${table} t WHERE COALESCE(${spec.date}, '') ${op} ?`, K).n) || 0;
+      if (n) bad.push({ tablo: table, satir: n });
+    }
+    return bad;
+  };
+  const a1 = rowsOutside(arsiv.store, "arsiv");
+  push("arsiv-k-sonrasi-satir", "Arşivde Kesim Gününden Sonra Satır Yok", "arsiv", true, !a1.length, a1.length ? { tablolar: a1 } : null);
+  const a1m = arsiv.entries.filter(entry => entry.date > K).length;
+  push("arsiv-k-sonrasi-madde", "Arşivde Kesim Gününden Sonra Ana Defter Maddesi Yok", "arsiv", true, a1m === 0, a1m ? { madde: a1m } : null);
+  const y1 = rowsOutside(yeniYil.store, "yeni");
+  push("yeni-k-oncesi-satir", "Yeni Yılda Kesim Günü ve Öncesi Satır Yok (Budanan Tablolar)", "yeni-yil", true, !y1.length, y1.length ? { tablolar: y1 } : null);
+  const y6 = yeniYil.entries.filter(entry => entry.date <= K);
+  push("yeni-k-oncesi-madde", "Yeni Yılda Kesim Günü ve Öncesi Tarihli Ana Defter Maddesi Yok", "yeni-yil", false, y6.length === 0, y6.length ? { madde: y6.length, ornek: y6.slice(0, 5).map(entry => ({ id: entry.id, tarih: entry.date })) } : null);
+  // A2 / A3 / A5: arşivin kapanıştan sonraki bakiyeleri.
+  const arsivBal = balancesOf(arsiv.entries, { to: K });
+  const leftover = [...arsivBal].filter(([key, minor]) => /^[67]/.test(accountOfKey(key)) && minor);
+  push("arsiv-sonuc-sifir", "Arşiv Kapanıştan Sonra 6 / 7 Sınıfı Sıfır", "arsiv", true, leftover.length === 0, leftover.length ? { hesaplar: leftover.slice(0, 20).map(([anahtar, minor]) => ({ anahtar, minor })) } : null);
+  const result = plan.archive?.donemSonucuMinor;
+  if (result !== null && result !== undefined) {
+    const got = (arsivBal.get("590||") || 0) + (arsivBal.get("591||") || 0);
+    const want = -result;
+    push("arsiv-donem-sonucu", "Arşiv 590 / 591 = Planın Dönem Sonucu", "arsiv", true, got === want, got === want ? null : { beklenenMinor: want, bulunanMinor: got });
+  }
+  const planClosing = new Map((plan.archive?.kapanisBakiyeleri || []).map(row => [`${row.hesap}|${row.alt || ""}|${row.cari || ""}`, row.minor]));
+  const arsivBalance = new Map([...arsivBal].filter(([key]) => /^[1-5]/.test(accountOfKey(key)) && arsivBal.get(key)));
+  const a5 = diffMaps(planClosing, arsivBalance);
+  push("arsiv-kapanis-bakiyeleri", "Arşiv Hesap Bakiyeleri = Planın Kapanış Bakiyeleri (Hesap, Alt Hesap, Cari)", "arsiv", true, a5.length === 0, a5.length ? { farklar: a5.slice(0, 30), adet: a5.length } : null);
+  // A4 / Y4: kilit, kapsam, taban.
+  const arsivLock = arsiv.period.lockedUntil() || "";
+  const arsivCover = arsiv.snapshots.coverage?.() ?? "";
+  push("arsiv-kilit", "Arşiv Kilidi ve Donmuş Defter Kapsamı = Kesim Günü", "arsiv", true, arsivLock === K && arsivCover === K, { kilit: arsivLock, kapsam: arsivCover });
+  const yeniLock = yeniYil.period.lockedUntil() || "";
+  const yeniCover = yeniYil.snapshots.coverage?.() ?? "";
+  const yeniBase = yeniYil.period.devirBase?.() || "";
+  const wantLock = live.lock && live.lock > K ? live.lock : K;
+  push("yeni-kilit", "Yeni Yıl Kilidi, Kapsamı ve Devir Tabanı", "yeni-yil", true, yeniLock === wantLock && yeniCover === wantLock && yeniBase === K, { kilit: yeniLock, kapsam: yeniCover, taban: yeniBase, beklenenKilit: wantLock });
+  // Y2: tablo sayıları (sınıf tablosuna göre).
+  const arsivCounts = tableCountsOf(arsiv.store, K);
+  const yeniCounts = tableCountsOf(yeniYil.store, K);
+  const countProblems = [];
+  for (const [table, rule] of Object.entries(APPLY_RULES)) {
+    const was = live.counts[table];
+    if (!was) continue;
+    const a = arsivCounts[table];
+    const y = yeniCounts[table];
+    const written = writtenRows[table] || 0;
+    if (rule.arsiv === "aynen" && table !== "audit_events" && a?.toplam !== was.toplam) countProblems.push({ tablo: table, dosya: "arsiv", beklenen: was.toplam, bulunan: a?.toplam });
+    if (rule.arsiv === "bosaltilir" && a?.toplam !== 0) countProblems.push({ tablo: table, dosya: "arsiv", beklenen: 0, bulunan: a?.toplam });
+    if (rule.arsiv === "budanir" && !table.startsWith("ledger_vouchers") && table !== "ledger_voucher_lines" && a?.toplam !== was.kOncesi) countProblems.push({ tablo: table, dosya: "arsiv", beklenen: was.kOncesi, bulunan: a?.toplam });
+    if (rule.yeniYil === "aynen" && !["audit_events", "settings"].includes(table) && y?.toplam !== was.toplam) countProblems.push({ tablo: table, dosya: "yeni-yil", beklenen: was.toplam, bulunan: y?.toplam });
+    if (rule.yeniYil === "budanir" && y?.toplam !== was.kSonrasi + written) countProblems.push({ tablo: table, dosya: "yeni-yil", beklenen: was.kSonrasi + written, bulunan: y?.toplam });
+  }
+  push("tablo-sayilari", "Tablo Sayıları (Arşiv ≤K + Yeni Yıl >K = Devir Öncesi; Dokunulmazlar Aynı)", "iki-dosya", true, countProblems.length === 0, countProblems.length ? { tablolar: countProblems } : null);
+  // Y3: stok ürün ürün (plan).
+  const opened = new Map(yeniYil.store.all("SELECT item_id AS urun, SUM(CASE kind WHEN 'in' THEN qty ELSE -qty END) AS miktar, SUM(amount) AS deger FROM stock_moves WHERE devir_run <> '' GROUP BY item_id").map(row => [row.urun, row]));
+  const stockWrong = [];
+  for (const row of plan.newYear?.stok || []) {
+    const got = opened.get(row.urun);
+    const qty = Math.round((Number(got?.miktar) || 0) * 1000);
+    const value = Math.round((Number(got?.deger) || 0) * 100);
+    const archiveQty = live.stockQty.get(row.urun) || 0;
+    if (qty !== Math.round(row.miktar * 1000) || value !== (row.degerMinor || 0) || archiveQty !== qty) stockWrong.push({ urun: row.urun, planMiktar: row.miktar, acilisMiktar: qty / 1000, arsivMiktar: archiveQty / 1000, planDegerMinor: row.degerMinor, acilisDegerMinor: value });
+  }
+  if (opened.size !== (plan.newYear?.stok || []).length) stockWrong.push({ urun: "*", planUrun: (plan.newYear?.stok || []).length, acilisUrun: opened.size });
+  push("stok-urun", "Stok Ürün Ürün: Arşiv Kesim Günü Miktarı = Yeni Yıl Açılışı (Miktar ve Değer)", "iki-dosya", true, stockWrong.length === 0, stockWrong.length ? { urunler: stockWrong.slice(0, 20) } : null);
+  // Y5: hesap bazında DEVİRLİ = DEVİRSİZ — yeni yıl (bütün) = canlı (bütün) − canlı (≤K) + arşiv (K, kapanıştan sonra).
+  const want = new Map();
+  for (const [key, minor] of live.balances) want.set(key, minor);
+  for (const [key, minor] of live.balancesK) want.set(key, (want.get(key) || 0) - minor);
+  for (const [key, minor] of arsivBal) if (/^[1-5]/.test(accountOfKey(key))) want.set(key, (want.get(key) || 0) + minor);
+  for (const [key, minor] of [...want]) if (!minor) want.delete(key);
+  const yeniBal = balancesOf(yeniYil.entries);
+  for (const [key, minor] of [...yeniBal]) if (!minor) yeniBal.delete(key);
+  const y5 = diffMaps(want, yeniBal);
+  const y5ok = y5.filter(row => !pendingRuleAccount(row.hesap));
+  const y5pending = y5.filter(row => pendingRuleAccount(row.hesap));
+  push("devirli-devirsiz", "Hesap Bazında Devirli = Devirsiz (Tek Borç Sırasına Bağlı Olmayan Hesaplar)", "yeni-yil", true, y5ok.length === 0, y5ok.length ? { farklar: y5ok.slice(0, 30), adet: y5ok.length } : null);
+  push("devirli-devirsiz-bekleyen", "Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı — D4a TUR 2 ve G-3 Bekleniyor)", "yeni-yil", false, y5pending.length === 0, y5pending.length ? { farklar: y5pending.slice(0, 40), adet: y5pending.length } : null);
+  // M1 / M2: tam Mutabakat.
+  const mutabakat = (side, result, kabul) => {
+    const failed = (result?.checks || []).filter(check => check.ok === false).map(check => ({ kod: check.code, ad: String(check.name || check.title || "").slice(0, 160), adet: check.count ?? null }));
+    push(`mutabakat-${side}`, `Mutabakat Testi (${side === "arsiv" ? "Arşiv" : "Yeni Yıl"})`, side === "arsiv" ? "arsiv" : "yeni-yil", kabul, Boolean(result) && failed.length === 0, failed.length ? { kirmizi: failed } : null);
+  };
+  mutabakat("arsiv", arsiv.integrity, true);
+  mutabakat("yeni-yil", yeniYil.integrity, false);
+  void next;
+  return out;
+}

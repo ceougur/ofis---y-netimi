@@ -187,6 +187,40 @@ export function clearSnapshots(store) {
   return counts;
 }
 
+/**
+ * 2.5.2 D4b tur 1 — devrin YENİ YIL dosyasındaki dar işlevi (docs/erp/C3-DONDURMA-TASARIM.md §11 kısıt (2); docs/devir/2.5.2-DEVAM/d4b1-tasarim.md §2). YALNIZ bakım kipindeki devir
+ * KOPYASINDA, dış işlemin İÇİNDE ve devrin yazımlarından SONRA çağrılır (kilit izi açılış satırlarıyla hesaplanır). ≤ cutoff dönemin donmuş satırları yeni yılda YOK (arşivde kalır):
+ * bütün donmuş satırlar, koşular ve değerleme kartları kaldırılır, yerine kapsamı cutoff olan TEK koşu yazılır (satırsız; durum toplamları 0 — "≤K kapsam dışı" seçeneği değil, "toplamları
+ * yazan özet koşu" seçeneği: açılış onarımı (damagedFrom) görünen satırları kayıtlı toplamla tutarlı bulur, kapsamı indirmez, dönemi GAP_RULE ile yeniden dondurmaz). Koşu tetikleyicilerin
+ * izin verdiği yoldan yazılır (bekleyen → tamamlandı) ve dondurma izini taşır; kilit izi (source_digest) budamadan ve açılışlardan SONRAKİ veriden — "Donmuş Dönemin Kaynağı Değişti"
+ * yanlış alarmı olmaz (tasarım §4.4 madde 5). Canlı kilit cutoff'tan sonraysa (cutoff, kilit] dönemini çağıran yeni yılın verisiyle yeniden dondurur (lockChanged / freezeSync — devir açılış
+ * satırları o dönemin içinde). Dönüş: { runs, lines, cards (silinen), run (yeni koşunun no'su) }.
+ */
+export function pruneThrough(store, cutoff, { now = systemClock, rule = LEDGER_RULE_VERSION, user = null } = {}) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(cutoff || ""))) throw new TypeError("pruneThrough: kesim günü YYYY-AA-GG olmalı");
+  if (!has(store, "ledger_snapshot_runs")) return { runs: 0, lines: 0, cards: 0, run: 0 };
+  if (!store.inTransaction) throw new Error("Donmuş defter yalnız veri tabanı işleminin içinde budanır (store.tx).");
+  const before = store.get("SELECT COALESCE(MAX(no), 0) AS no, COUNT(*) AS n FROM ledger_snapshot_runs");
+  const cleared = clearSnapshots(store);
+  const no = Number(before.no) + 1;
+  const at = now().toISOString();
+  const actor = { id: String(user?.id || "system"), name: String(user?.display_name || user?.name || "Sistem") };
+  store.run(
+    `INSERT INTO ledger_snapshot_runs (no, id, kind, state, from_date, through, rule_version, reason, created_by, created_at) VALUES (?, ?, 'freeze', 'pending', '', ?, ?, 'devir', ?, ?)`,
+    no, `lsr-${randomUUID()}`, cutoff, rule, actor.id, at,
+  );
+  freezeValuationCards(store, no);
+  store.run(
+    `UPDATE ledger_snapshot_runs SET state = 'done', source_digest = ?, digest_version = ?, finished_at = ? WHERE no = ? AND state = 'pending'`,
+    lockDigestOf(store, cutoff, { version: LOCK_SQL_VERSION }), LOCK_SQL_VERSION, at, no,
+  );
+  store.run(
+    "INSERT INTO audit_events (id, type, entity_id, actor_id, actor_name, payload_json, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+    `event-${randomUUID()}`, FROZEN_TRACE, ENTITY(no), actor.id, actor.name, JSON.stringify({ from: "", through: cutoff, rule, reason: "devir", lines: 0, entries: 0 }), at,
+  );
+  return { runs: Number(cleared.ledger_snapshot_runs) || 0, lines: Number(cleared.ledger_snapshots) || 0, cards: Number(cleared.ledger_valuation_cards) || 0, run: no };
+}
+
 const WORKER_ENTRY = new URL("./ledger-freeze-worker.mjs", import.meta.url);
 /**
  * Dondurma iş parçacığı: { dbPath, run: { no, from, through, rule } | null, batchLines, time } → satırları parça parça gönderir (her parçadan sonra ana iş parçacığının
