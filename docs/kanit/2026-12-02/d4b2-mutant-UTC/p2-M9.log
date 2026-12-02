@@ -1,0 +1,290 @@
+TAP version 13
+# Subtest: D4b tur 2 — 002 takasının kesme noktaları (ölüm → yeniden açılış; hata → aynı süreç): eski hâl ya da yeni yıl, ara durum yok
+    # Subtest: 002 · ölüm · kapat
+    ok 1 - 002 · ölüm · kapat
+      ---
+      duration_ms: 2229.224413
+      type: 'test'
+      ...
+    # Subtest: 002 · ölüm · sahipsiz
+    ok 2 - 002 · ölüm · sahipsiz
+      ---
+      duration_ms: 2063.772447
+      type: 'test'
+      ...
+    # Subtest: 002 · ölüm · arsiv
+    ok 3 - 002 · ölüm · arsiv
+      ---
+      duration_ms: 1931.329829
+      type: 'test'
+      ...
+    # Subtest: 002 · ölüm · canli
+    ok 4 - 002 · ölüm · canli
+      ---
+      duration_ms: 1804.356065
+      type: 'test'
+      ...
+    # Subtest: 002 · ölüm · kayit
+    ok 5 - 002 · ölüm · kayit
+      ---
+      duration_ms: 2092.419405
+      type: 'test'
+      ...
+    # Subtest: 002 · ölüm · rapor
+    ok 6 - 002 · ölüm · rapor
+      ---
+      duration_ms: 1995.662261
+      type: 'test'
+      ...
+    # Subtest: 002 · hata · kapat
+    ok 7 - 002 · hata · kapat
+      ---
+      duration_ms: 1685.229318
+      type: 'test'
+      ...
+    # Subtest: 002 · hata · sahipsiz
+    ok 8 - 002 · hata · sahipsiz
+      ---
+      duration_ms: 2048.061218
+      type: 'test'
+      ...
+    # Subtest: 002 · hata · arsiv
+    ok 9 - 002 · hata · arsiv
+      ---
+      duration_ms: 2151.294572
+      type: 'test'
+      ...
+    # Subtest: 002 · hata · canli
+    ok 10 - 002 · hata · canli
+      ---
+      duration_ms: 2078.873681
+      type: 'test'
+      ...
+    # Subtest: 002 · hata · kayit
+    ok 11 - 002 · hata · kayit
+      ---
+      duration_ms: 2066.275913
+      type: 'test'
+      ...
+    # Subtest: 002 · hata · rapor
+    ok 12 - 002 · hata · rapor
+      ---
+      duration_ms: 2215.439542
+      type: 'test'
+      ...
+    # Subtest: 8(a)–8(b) arası ölümden sonra YENİDEN DENEME: aynı yılın sahipsiz arşivi arsiv/silinen/<zaman>/<yıl>/'a TAŞINIR (silinmez), devir baştan yapılır
+    ok 13 - 8(a)–8(b) arası ölümden sonra YENİDEN DENEME: aynı yılın sahipsiz arşivi arsiv/silinen/<zaman>/<yıl>/'a TAŞINIR (silinmez), devir baştan yapılır
+      ---
+      duration_ms: 3337.246336
+      type: 'test'
+      ...
+    1..13
+ok 1 - D4b tur 2 — 002 takasının kesme noktaları (ölüm → yeniden açılış; hata → aynı süreç): eski hâl ya da yeni yıl, ara durum yok
+  ---
+  duration_ms: 27701.903752
+  type: 'suite'
+  ...
+# Subtest: D4b tur 2 — 001 takasının kesme noktaları (hazırlık devir denetimiyle; açılışta uygulanamayan hazırlığın kaydı geri alınır)
+    # Subtest: 001 · ölüm · kapat
+    ok 1 - 001 · ölüm · kapat
+      ---
+      duration_ms: 1963.85754
+      type: 'test'
+      ...
+    # Subtest: 001 · ölüm · hazirlik
+    ok 2 - 001 · ölüm · hazirlik
+      ---
+      duration_ms: 2116.852795
+      type: 'test'
+      ...
+    # Subtest: 001 · ölüm · sahipsiz
+    ok 3 - 001 · ölüm · sahipsiz
+      ---
+      duration_ms: 1810.594256
+      type: 'test'
+      ...
+    # Subtest: 001 · ölüm · arsiv
+    ok 4 - 001 · ölüm · arsiv
+      ---
+      duration_ms: 1624.273249
+      type: 'test'
+      ...
+    # Subtest: 001 · ölüm · kayit
+    ok 5 - 001 · ölüm · kayit
+      ---
+      duration_ms: 1915.225607
+      type: 'test'
+      ...
+    # Subtest: 001 · ölüm · rapor
+    ok 6 - 001 · ölüm · rapor
+      ---
+      duration_ms: 1758.051247
+      type: 'test'
+      ...
+    # Subtest: 001 · hata · kapat
+    ok 7 - 001 · hata · kapat
+      ---
+      duration_ms: 1664.549034
+      type: 'test'
+      ...
+    # Subtest: 001 · hata · hazirlik
+    ok 8 - 001 · hata · hazirlik
+      ---
+      duration_ms: 1466.432092
+      type: 'test'
+      ...
+    # Subtest: 001 · hata · sahipsiz
+    ok 9 - 001 · hata · sahipsiz
+      ---
+      duration_ms: 1559.260131
+      type: 'test'
+      ...
+    # Subtest: 001 · hata · arsiv
+    ok 10 - 001 · hata · arsiv
+      ---
+      duration_ms: 1898.7159
+      type: 'test'
+      ...
+    # Subtest: 001 · hata · kayit
+    ok 11 - 001 · hata · kayit
+      ---
+      duration_ms: 1683.377166
+      type: 'test'
+      ...
+    # Subtest: 001 · hata · rapor
+    ok 12 - 001 · hata · rapor
+      ---
+      duration_ms: 2110.305101
+      type: 'test'
+      ...
+    1..12
+ok 2 - D4b tur 2 — 001 takasının kesme noktaları (hazırlık devir denetimiyle; açılışta uygulanamayan hazırlığın kaydı geri alınır)
+  ---
+  duration_ms: 21575.054076
+  type: 'suite'
+  ...
+# Subtest: D4b tur 2 — Devir Raporu kalıcı (arsiv/<yıl>/devir-raporu.json) ve yan dosya
+    # Subtest: rapor ve kaydın kopyası (arsiv-kaydi.json) arşiv klasöründe; rapor iş parçacığının metni (ölçümlü), çalışma kimliği ve değişmezler
+    not ok 1 - rapor ve kaydın kopyası (arsiv-kaydi.json) arşiv klasöründe; rapor iş parçacığının metni (ölçümlü), çalışma kimliği ve değişmezler
+      ---
+      duration_ms: 1816.915213
+      type: 'test'
+      location: '/dev/shm/d4b2-mut/kod/test/devir-d4b2-kesinti.test.mjs:202:3'
+      failureType: 'testCodeFailure'
+      error: "ENOENT: no such file or directory, open '/tmp/destekofis-test-L7CVAS/data/arsiv/2026/devir-raporu.json'"
+      code: 'ENOENT'
+      stack: |-
+        readFileSync (node:fs:440:20)
+        TestContext.<anonymous> (file:///dev/shm/d4b2-mut/kod/test/devir-d4b2-kesinti.test.mjs:211:31)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..1
+not ok 3 - D4b tur 2 — Devir Raporu kalıcı (arsiv/<yıl>/devir-raporu.json) ve yan dosya
+  ---
+  duration_ms: 1818.680323
+  type: 'suite'
+  location: '/dev/shm/d4b2-mut/kod/test/devir-d4b2-kesinti.test.mjs:201:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: D4b tur 2 — 002 canlı takas (yeniden başlatma yok), iki şirkette yalnız seçilen
+    # Subtest: 002 devredilir: arşiv yerinde ve kayıtlı, canlı = doğrulanan yeni yıl kopyası (bayt bayt), devir.years, Devir Raporu kalıcı (plan ↔ ölçüm), denetim izi; 001 aynen; Mutabakat iki dosyada yeşil
+    not ok 1 - 002 devredilir: arşiv yerinde ve kayıtlı, canlı = doğrulanan yeni yıl kopyası (bayt bayt), devir.years, Devir Raporu kalıcı (plan ↔ ölçüm), denetim izi; 001 aynen; Mutabakat iki dosyada yeşil
+      ---
+      duration_ms: 2409.915437
+      type: 'test'
+      location: '/dev/shm/d4b2-mut/kod/test/devir-d4b2-takas.test.mjs:37:3'
+      failureType: 'testCodeFailure'
+      error: "ENOENT: no such file or directory, open '/tmp/destekofis-test-d7nr2S/data/sirketler/002/arsiv/2026/devir-raporu.json'"
+      code: 'ENOENT'
+      stack: |-
+        readFileSync (node:fs:440:20)
+        TestContext.<anonymous> (file:///dev/shm/d4b2-mut/kod/test/devir-d4b2-takas.test.mjs:72:31)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..1
+not ok 4 - D4b tur 2 — 002 canlı takas (yeniden başlatma yok), iki şirkette yalnız seçilen
+  ---
+  duration_ms: 2411.602568
+  type: 'suite'
+  location: '/dev/shm/d4b2-mut/kod/test/devir-d4b2-takas.test.mjs:36:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: D4b tur 2 — 001: hazırlık + yeniden başlatma (ortak katman canlıdan; kip yeniden başlatmaya kadar açık)
+    # Subtest: 001 devri: hazırlık + arşiv + kayıt yeniden başlatmadan ÖNCE; bekleyişte yazma 503 (dört alan), ortak katman yazımı açık; açılışta yeni yıl, kayıt, Mutabakat, iz; geri yükleme bildirimi yok
+    ok 1 - 001 devri: hazırlık + arşiv + kayıt yeniden başlatmadan ÖNCE; bekleyişte yazma 503 (dört alan), ortak katman yazımı açık; açılışta yeni yıl, kayıt, Mutabakat, iz; geri yükleme bildirimi yok
+      ---
+      duration_ms: 2062.288353
+      type: 'test'
+      ...
+    1..1
+ok 5 - D4b tur 2 — 001: hazırlık + yeniden başlatma (ortak katman canlıdan; kip yeniden başlatmaya kadar açık)
+  ---
+  duration_ms: 2062.625458
+  type: 'suite'
+  ...
+# Subtest: D4b tur 2 — takas şartı ve başlatma redleri (canlı aynen)
+    # Subtest: bekleyen değişmez kırmızıyken (açık kalem — D4a TUR 2) takas YAPILMAZ: Devir Denetimi Tutmadı, kopyalar silindi, arşiv / kayıt / hazırlık yok
+    ok 1 - bekleyen değişmez kırmızıyken (açık kalem — D4a TUR 2) takas YAPILMAZ: Devir Denetimi Tutmadı, kopyalar silindi, arşiv / kayıt / hazırlık yok
+      ---
+      duration_ms: 1148.90374
+      type: 'test'
+      ...
+    # Subtest: başlatma redleri: hesabı atanmamış 102.00 bakiyesi; 001'de bekleyen geri yükleme — 409, dört alan, yedek alınmaz, bakım açılmaz
+    ok 2 - başlatma redleri: hesabı atanmamış 102.00 bakiyesi; 001'de bekleyen geri yükleme — 409, dört alan, yedek alınmaz, bakım açılmaz
+      ---
+      duration_ms: 1555.58296
+      type: 'test'
+      ...
+    1..2
+ok 6 - D4b tur 2 — takas şartı ve başlatma redleri (canlı aynen)
+  ---
+  duration_ms: 2704.840842
+  type: 'suite'
+  ...
+# Subtest: D4b tur 2 — BM-D4B1 (1): K'den sonra ters kaydedilmiş ≤K fiş (ölçüldü → ön denetimin yeni DURDURUR maddesi)
+    # Subtest: Aralık fişi Ocak'ta ters kaydedildiyse devir (kuru koşu da, takas da) BAŞLAMAZ — 409, dört alanlı neden; Aralık içinde ters kaydedilen fiş devri durdurmaz
+    ok 1 - Aralık fişi Ocak'ta ters kaydedildiyse devir (kuru koşu da, takas da) BAŞLAMAZ — 409, dört alanlı neden; Aralık içinde ters kaydedilen fiş devri durdurmaz
+      ---
+      duration_ms: 1202.726631
+      type: 'test'
+      ...
+    1..1
+ok 7 - D4b tur 2 — BM-D4B1 (1): K'den sonra ters kaydedilmiş ≤K fiş (ölçüldü → ön denetimin yeni DURDURUR maddesi)
+  ---
+  duration_ms: 1203.010123
+  type: 'suite'
+  ...
+# Subtest: D4b tur 2 — aynı anda ikinci devir, bakımdaki şirket (dört alanlı ileti)
+    # Subtest: 002'nin takası sürerken: 001'e devir isteği 503 (bakım — ortak katman), 002'ye yazma 503 dört alan; bitince ikisi de serbest
+    ok 1 - 002'nin takası sürerken: 001'e devir isteği 503 (bakım — ortak katman), 002'ye yazma 503 dört alan; bitince ikisi de serbest
+      ---
+      duration_ms: 1939.429966
+      type: 'test'
+      ...
+    1..1
+ok 8 - D4b tur 2 — aynı anda ikinci devir, bakımdaki şirket (dört alanlı ileti)
+  ---
+  duration_ms: 1939.69764
+  type: 'suite'
+  ...
+1..8
+# tests 32
+# suites 8
+# pass 30
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 63306.200935

@@ -119,12 +119,27 @@ describe("D4b tur 2 — yeniden denemeli taşıma / silme (moveIntoPlace deseni)
     writeFileSync(live, "eski");
     writeFileSync(`${live}-shm`, "");
     writeFileSync(path.join(dir, "yeni"), "yeni");
-    const ops = flaky(2);
+    // Yan dosya silme iki kez EBUSY, ad değişimi iki kez EPERM (ayrı ayrı — mutasyon M14: ad değişiminin yeniden denemesi tek başına sınanır).
+    let rmFails = 2;
+    let renameFails = 2;
+    const calls = [];
+    const ops = {
+      rm(target, options) {
+        calls.push("rm");
+        if (rmFails-- > 0) throw Object.assign(new Error("EBUSY (sahte)"), { code: "EBUSY" });
+        return swap.FILE_OPS.rm(target, options);
+      },
+      rename(from, to, label) {
+        calls.push(`rename:${label}`);
+        if (renameFails-- > 0) throw eperm();
+        return swap.FILE_OPS.rename(from, to);
+      },
+    };
     const attempt = await backups.swapInRestoredFileAsync(path.join(dir, "yeni"), live, { ops, sleep: async () => {} });
     assert.equal(readFileSync(live, "utf8"), "yeni");
     assert.equal(existsSync(`${live}-shm`), false);
-    assert.ok(attempt >= 1);
-    assert.ok(ops.calls.length >= 4, `geçici hatalar denendi: ${ops.calls.length}`);
+    assert.equal(attempt, 3, "ad değişimi üçüncü denemede");
+    assert.deepEqual(calls.filter(call => call.startsWith("rename")), ["rename:canli-takas", "rename:canli-takas", "rename:canli-takas"]);
     writeFileSync(path.join(dir, "yeni2"), "yeni2");
     backups.swapInRestoredFile(path.join(dir, "yeni2"), live);
     assert.equal(readFileSync(live, "utf8"), "yeni2");
@@ -147,6 +162,16 @@ describe("D4b tur 2 — takasta zorla EPERM (uçtan uca)", () => {
     const { job } = await withLock({ islem: "arsiv-tasi", kez: 3 }, () => takas(side.api, { company: second.id }));
     assert.equal(job.state, "done", JSON.stringify(job.nedenler || []).slice(0, 500));
     assert.deepEqual(job.takas.adimlar.find(item => item.ad === "arsiv"), { ad: "arsiv", deneme: 4 });
+  });
+
+  it("geçici kilit (canlının ad değişimi 2 kez EPERM): devir tamam, canlı adımı 3. denemede, canlı = doğrulanan kopya", async () => {
+    const side = track(await boot({ now: NOW }));
+    const second = (await must("002", side.api.post("/api/companies", { name: "Geçici Canlı" }))).company;
+    await basicScenario(side.api, second.id);
+    const { job } = await withLock({ islem: "canli-takas", kez: 2 }, () => takas(side.api, { company: second.id }));
+    assert.equal(job.state, "done", JSON.stringify(job.nedenler || []).slice(0, 500));
+    assert.deepEqual(job.takas.adimlar.find(item => item.ad === "canli"), { ad: "canli", deneme: 3 });
+    assert.equal(job.takas.canliKopyaIleAyni, true);
   });
 
   it("kalıcı kilit (canlının ad değişimi 6 kez EPERM): 'Devir Dosyası Kullanımda', canlı ESKİ hâlinde, yerleşen arşiv kaldırılmış arşivlere taşındı, kayıt yok, kip kapandı", async () => {
