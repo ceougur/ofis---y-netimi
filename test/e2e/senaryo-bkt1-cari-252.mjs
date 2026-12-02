@@ -233,7 +233,11 @@ try {
   // Takvimden seçimin eşdeğeri: tek "change", tam değer → bir yükleme.
   listRequests.length = 0;
   await page.locator(FROM).fill("2025-03-01");
-  await pause(1500);
+  // Takvimden seçim bekletilmez (tuş yok → hemen; yazımın 700 ms beklemesi yalnız klavyede).
+  await pause(300);
+  const early = listRequests.length;
+  await pause(1200);
+  ok(early === 1, `takvim eşdeğeri bekletilmeden yüklendi: 300 ms içinde istek ${early} (beklenen 1)`);
   s = await state();
   onScreen = await collectedOnScreen();
   ok(s.from === "2025-03-01" && rangeLoads(listRequests, "2025-03-01", "2025-12-31").length === 1 && listRequests.length === 1 && money(onScreen[AHMET]) === dbCollected(AHMET, "2025-03-01", "2025-12-31"), `takvim eşdeğeri (fill 2025-03-01): istek ${listRequests.length}, Ahmet ${onScreen[AHMET]} = ${dbCollected(AHMET, "2025-03-01", "2025-12-31")}`);

@@ -258,7 +258,7 @@
   // Chromium tarih kutusu yıl yazılırken HER hanede "change" verir (0002 → 0020 → 0202 → 2026); dolu kutunun üstüne yazarken her bölümde. O "change"te pencereyi /
   // listeyi yeniden çizen ya da istek gönderen ekranda kutu yeniden kuruluyor (yazılan kayboluyor, imleç ilk bölüme düşüyor) ya da sunucuya ara yıllı istekler gidiyordu.
   // HOF.fullDate: makul TAM tarih (YYYY-AA-GG, yıl 1900–2999). HOF.dateEntry(kök, seçici, uygula): kökteki tarih kutularında değer tam ve makulse (ya da gerçekten
-  // boşaltıldıysa — yarım yazım boş sayılmaz) son tuştan `wait` ms sonra uygula(kutu); ara değerlerde hiçbir şey yapılmaz; Enter ya da kutudan çıkınca (odak yeni
+  // boşaltıldıysa — yarım yazım boş sayılmaz) son tuştan `wait` ms sonra (takvimden seçimde hemen) uygula(kutu); ara değerlerde hiçbir şey yapılmaz; Enter ya da kutudan çıkınca (odak yeni
   // yerine oturduktan sonra) beklemeden — yalnız kutu o arada değiştiyse. Dönen nesnenin owns(öğe) işlevi ekranın kendi "change" işleyicisinde bu kutuları atlamak içindir.
   // Uygula pencereyi yeniden çizecekse odaktaki kutunun satırı korunmalıdır (HOF.swapKeeping) — yoksa Enter / zaman aşımı yine kutuyu yeniden kurar.
   HOF.fullDate = value => /^(19|2\d)\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(String(value ?? ""));
@@ -279,16 +279,24 @@
       changed.delete(input);
       if (input.isConnected) apply(input);
     };
+    // Klavyeyle yazım mı, takvimden seçim mi: takvim penceresi kutuya tuş göndermez — son tuştan bu yana `wait` geçmişse "change" takvimdendir ve bekletilmez
+    // (önceki gibi hemen uygulanır); yazımda son tuştan `wait` ms sonra.
+    let keyAt = 0;
     root.addEventListener("change", event => {
       const input = pick(event);
       if (!input) return;
       changed.add(input);
       clearTimeout(timer);
-      timer = settled(input) ? setTimeout(() => run(input), wait) : 0;
+      timer = 0;
+      if (!settled(input)) return;
+      if (Date.now() - keyAt > wait) run(input);
+      else timer = setTimeout(() => run(input), wait);
     });
     root.addEventListener("keydown", event => {
       const input = pick(event);
-      if (input && event.key === "Enter") run(input);
+      if (!input) return;
+      if (event.key === "Enter") run(input);
+      else if (event.key !== "Tab" && event.key !== "Shift") keyAt = Date.now();
     });
     // focusout sırasında odak henüz yeni yerinde değildir (activeElement BODY): uygulama, yeni odaklanan öğe yerine oturduktan sonra (yeniden çizim onu korusun).
     root.addEventListener("focusout", event => {
