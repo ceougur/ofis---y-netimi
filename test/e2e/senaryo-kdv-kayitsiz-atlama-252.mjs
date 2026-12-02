@@ -4,6 +4,8 @@
 // ders 13); lisans servisi yok (ders 30); pencere seçicisi en üstteki görünür pencere (ders 39); yeni not kartı / satır komşusuyla aynı yazı (ders 57 — hesaplanmış stil).
 //   KÂHİN (elle; öneri A'nın örneği ve el hesabı, KDV %20): 391 Ocak 2.000, Şubat 1.000, Mart 400, Nisan 500, Mayıs 300, Haziran 200, Ağustos 200; 191 Ocak 1.000, Şubat 500
 //   (İptal Et), Mart 200, Haziran 100; Ocak–Haziran fişleri 1.000 / 500 / 200 / 500 / 300 / 100; Şubat alışı İptal Et; Temmuz atlanır; Ağustos fişi 200 + 500 = 700.
+// KDV-7 TUR 2 (D) — S-KDV7-1 = B (KULLANICI KARARI 02.12.2026 14:00 UTC "önerini uygula"): V3 — Ağustos fişi (200) kesildikten SONRA Şubat alışı İptal Et; atlanan Temmuz adım almaz,
+//   Ağustos 200 = fiş, azalış Eylül'de (500 = Eylül ön izlemesi). Taban (KDV-7 ucu) ekranında Temmuz 500, Ağustos 200 + 'Zincirle Uyuşmayan' notu, Eylül satırı yok.
 // Çıkış: "N geçti, M kaldı". Ekran görüntüleri EKRAN_DIR'e. (CI listesine eklenecek — ci.yml'ye bu turda eklenmedi.)
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -231,6 +233,31 @@ try {
   summary = await summaryOf();
   ok(digits(summary["Mahsup Fişi ile Bugünkü İndirilecek KDV Farkı (Şubat 2026)"]) === "300,00", `Haziran tek ay özet kartı adı (${JSON.stringify(Object.keys(summary))})`);
   await shot("kdv7-c-haziran");
+
+  console.log("D) S-KDV7-1 = B (V3): Ağustos fişinden SONRA Şubat alışı İptal Et (bugün 03.09.2026)");
+  const d = await install("2026-09-03T10:00:00+03:00", "a1b2c3d4e5f60718293a4b5c6d7e8f64");
+  const sb4 = await standard(d);
+  for (const m of ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06"]) await d.offset(m);
+  const aug4 = await d.offset("2026-08");
+  ok(aug4.carryInMinor === 0 && aug4.payableMinor === 20000 && aug4.carryOutMinor === 0, `V3 Ağustos fişi 0 / 200 / 0 (veri tabanı) (${JSON.stringify([aug4.carryInMinor, aug4.payableMinor, aug4.carryOutMinor])})`);
+  await d.cancel(sb4);
+  await open(d);
+  await range("2026-07-01", "2026-09-30");
+  summary = await summaryOf();
+  t = await table();
+  ok(JSON.stringify(three(summary)) === JSON.stringify(["0,00", "700,00", "0,00"]), `V3 Temmuz–Eylül özet 0 / 700 / 0 (${JSON.stringify(three(summary))})`);
+  const v3 = t.body.filter(row => RESULTS.includes(row[1]) || /İndirilecek KDV (Azalışı|Farkı)/.test(row[1])).map(row => [row[0], row[1], digits(row[5])]);
+  ok(
+    JSON.stringify(v3) === JSON.stringify([["Ağustos 2026", "Ödenecek KDV", "200,00"], ["Eylül 2026", "Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026)", "500,00"], ["Eylül 2026", "Ödenecek KDV", "500,00"]]),
+    `V3 ay satırları: Temmuz satırı yok, Ağustos 200 = fiş, azalış ve 500 Eylül'de (taban: Temmuz 500, Ağustos 200, Eylül yok) (${JSON.stringify(v3)})`,
+  );
+  ok(!("Zincirle Uyuşmayan Mahsup Fişi" in summary) && !("Mahsup Edilmemiş Ay" in summary), `V3 'Zincirle Uyuşmayan' / 'Mahsup Edilmemiş Ay' notu yok (${JSON.stringify(Object.keys(summary))})`);
+  const v3rows = await rowStyle("Önceki Dönem İndirilecek", "Ödenecek KDV");
+  ok(v3rows[0] && v3rows[1] && JSON.stringify(v3rows[0]) === JSON.stringify(v3rows[1]), `ders 57: Eylül azalış satırı komşu Ödenecek KDV satırıyla aynı yazı / yükseklik (${JSON.stringify(v3rows)})`);
+  await shot("kdv7t2-d-v3-temmuz-eylul");
+  await range("2026-07-01", "2026-07-31");
+  summary = await summaryOf();
+  ok(JSON.stringify(three(summary)) === JSON.stringify(["0,00", "0,00", "0,00"]), `V3 Temmuz tek ay 0 / 0 / 0 (taban 0 / 500 / 0) (${JSON.stringify(three(summary))})`);
 } catch (error) {
   failed += 1;
   console.log(`✗ beklenmeyen hata: ${error.stack || error.message}`);

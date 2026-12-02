@@ -401,22 +401,13 @@ export function registerTaxRoutes(router, { store, auth, audit, events, bank, pe
       return [...new Set([...list, ...busy])].sort();
     })();
     /**
-     * 2.5.2 KDV-7 — S-DKA-1 = öneri A (aday dar kontrolü ORTA-1; KULLANICI KARARI 28.11 17:30 UTC "bir sonraki sürümde düzeltilsin"): kayıtsız ay, kendisinden SONRAKİ İLK etkin fiş
-     * S4 birikimini (zincirin o aydaki azalışı kadar) ZATEN DÜŞMÜŞSE adım almaz — kayıtsız ay atlanıp sonraki ay mahsup edildiyse ve azalış o fişten önce girildiyse azalışı fiş düştü;
-     * zincir de fişin ayında düşer (rapor = fiş = defter; Dönem Kilidi kayıtsız ayı kapsasa da onarım gerekmez). Fişin düştüğü azalış defterin (ön izlemenin) S4 muhasebesiyle:
-     * min(0, C + (bugünkü İ − saklı İ)) − min(0, C), C = fişten önceki etkin fişlerin birikimi. Düşmediyse (azalış fişten SONRA girildi) kayıtsız ay küçük tur 8'deki gibi adım alır.
+     * 2.5.2 KDV-7 — S-DKA-1 = öneri A (aday dar kontrolü ORTA-1; KULLANICI KARARI 28.11 17:30 UTC "bir sonraki sürümde düzeltilsin") ve KDV-7 tur 2 — S-KDV7-1 = B (KULLANICI
+     * KARARI 02.12.2026 14:00 UTC "önerini uygula"; öneri A'nın genişletilmişi): atlanan (kayıtsız) ay, kendisinden SONRA etkin mahsup fişi olan bir aysa HİÇ adım almaz —
+     * azalış fişten önce girildiyse fiş onu düştü (fişin ayında), sonra girildiyse (ya da kısmen) kalan son fişten sonraki ilk adımda (ön izlemenin / defterin düşeceği ay) görünür;
+     * rapor = fiş = defter her sırada, Dönem Kilidi kayıtsız ayı kapsasa da onarım gerekmez. Koşul mahsup ön izlemesinin 'Sonraki ay(lar) mahsup edilmiş' engeliyle AYNI (o ay mahsup
+     * edilemez). Sonrasında etkin fiş yoksa kayıtsız ay küçük tur 8'deki gibi S4 birikimini düşer (davranış AYNEN).
      */
-    const ordered = [...active].sort((a, b) => (a.month < b.month ? -1 : a.month > b.month ? 1 : 0));
-    const fisDropped = new Map(
-      ordered.map(item => {
-        const before = carriedBefore(table, active, item.month);
-        return [item.month, Math.min(0, before + (table.of(item.month).input - Number(item.inMinor))) - Math.min(0, before)];
-      }),
-    );
-    const droppedAhead = month => {
-      const ahead = ordered.find(item => item.month > month);
-      return ahead ? fisDropped.get(ahead.month) : 0;
-    };
+    const fisAfter = month => active.some(item => item.month > month);
     const shape = (month, { out, input, carry, carried, payable, carryOut }) => ({ month, label: monthLabel(month), outMinor: out, inMinor: input, carryInMinor: carry, carriedInMinor: carried, payableMinor: payable, carryOutMinor: carryOut });
     /**
      * Fişi kullanılan (zincirdeki) ayın sonucu (S-DKM1-1 = A, S-M1-3 = C). step = bugünkü kayıtlarla aynı devredenle hesap. Güncel değilse (391 farklı ya da İ fişten büyük)
@@ -477,9 +468,9 @@ export function registerTaxRoutes(router, { store, auth, audit, events, bank, pe
       let carry = openingMinor;
       for (const month of span) {
         const step = monthPosition(table, done, month, carry);
-        // Kayıtsız ay (küçük tur 8): S4 birikimi yoksa adımı yok (devreden aynen taşınır); varsa mahsupsuz ay gibi hesaplanır, azalma burada düşülür — 2.5.2 KDV-7 (öneri A):
-        // sonraki ilk etkin fiş bu birikimi zaten düştüyse adım yok (azalış o fişin ayında).
-        if (!busySet.has(month) && (step.carried >= 0 || droppedAhead(month) >= -step.carried)) continue;
+        // Kayıtsız ay (küçük tur 8): S4 birikimi yoksa adımı yok (devreden aynen taşınır); varsa mahsupsuz ay gibi hesaplanır, azalma burada düşülür — 2.5.2 KDV-7 tur 2
+        // (S-KDV7-1 = B): sonrasında etkin fiş varsa adım yok (azalış o fişin ayında ya da son fişten sonraki ilk adımda).
+        if (!busySet.has(month) && (step.carried >= 0 || fisAfter(month))) continue;
         const offset = fis.get(month);
         if (offset && freeze?.has(month)) {
           const outMinor = Number(offset.outMinor);

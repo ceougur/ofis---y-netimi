@@ -20,6 +20,11 @@
 //   Ödenecek = mizan 360. Taban (t252-kdv7-taban) kodunda kırmızı: azalış kayıtsız ayda, sonraki fişin raporu fişten ayrılır + 'Zincirle Uyuşmayan'. Tohum sayısı
 //   KDV_RASTGELE_KAYITSIZ_TOHUM ile ARTIRILABİLİR (alt sınır 60 — dosyanın CI süresine %20 bütçe). Öneri A ile 1. ve 2. evredeki 'kayıtsız ay = ön izleme' değişmezi, ön izlemesi
 //   'sonraki ay(lar) mahsup edilmiş' ENGELİ taşıyan ayda aranmaz (o ay mahsup edilemez; öneri A'nın örneği 'Temmuz 0' — ön izleme 500).
+//   2.5.2 KDV-7 TUR 2 (S-KDV7-1 = B; KULLANICI KARARI 02.12.2026 14:00 UTC "önerini uygula"): üçüncü sınıfa üretecin önceki sayılarından SONRA dal — tohumların bir kısmında
+//   kayıtsız ayı atlayan fiş(ler)den SONRA da kalan alışlardan İptal Et (V3; önceki iptallerle birlikte kısmen önce / kısmen sonra — V6); kilitli tohumda kilit iptal için kalkar, sonra
+//   yeniden konur. DEĞİŞMEZ (B): sonrasında etkin fiş olan kayıtsız ay ADIM ALMAZ — Ödenecek 0, Önceki = Sonraki (devreden aynen geçer; devreden yoksa 0 / 0 / 0), azalış satırı yok;
+//   her fişli ayda rapor = fiş; son fişten sonraki ayın raporu = o ayın ön izlemesi (azalış ön izlemenin / defterin düşeceği ayda). Taban (t252-kdv7t2-taban = KDV-7 ucu) kodunda
+//   kırmızı: fişten sonra iptal edilen tohumlarda kayıtsız ay azalışı alır (Ödenecek ≠ 0), sonraki fiş 'Zincirle Uyuşmayan', son fişten sonraki ay ön izlemeden ayrılır.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { boot, must } from "./banka-210-ortak.mjs";
@@ -226,6 +231,15 @@ async function runSkipSeed(seed) {
     const after = months.slice(months.indexOf(lastQuiet) + 1);
     const upto = 1 + Math.floor(rng() * after.length);
     for (const m of after.slice(0, upto)) await take(m);
+    // KDV-7 tur 2 (S-KDV7-1 = B): fiş(ler)den SONRA iptal (üretecin önceki sayıları değişmez — yeni rng çağrıları burada başlar).
+    const late = rng() < 0.6 && buys.length ? 1 + Math.floor(rng() * Math.min(2, buys.length)) : 0;
+    if (late && locked) await h.lock("");
+    for (let i = 0; i < late && buys.length; i += 1) {
+      const [m, id] = buys.splice(Math.floor(rng() * buys.length), 1)[0];
+      await h.cancel(id);
+      log.push(`fişten sonra alış iptal ${m}`);
+    }
+    if (late && locked) await h.lock(monthEnd(lastQuiet));
     const broken = [];
     for (const [m, three] of fis) {
       const r = await h.report(`${m}-01`, monthEnd(m));
@@ -235,12 +249,19 @@ async function runSkipSeed(seed) {
     for (const m of quiet) {
       const r = await h.report(`${m}-01`, monthEnd(m));
       if (r.three[1] !== 0) broken.push(`kayıtsız ${m} Ödenecek ${r.three[1]} ≠ 0`);
-      if (Object.keys(r.summary).some(key => key.startsWith("Önceki Dönem İndirilecek KDV Azalışı"))) broken.push(`kayıtsız ${m} azalış satırı`);
+      if (Object.keys(r.summary).some(key => key.startsWith("Önceki Dönem İndirilecek KDV Azalışı") || key.startsWith("Mahsup Fişi ile Bugünkü İndirilecek KDV Farkı"))) broken.push(`kayıtsız ${m} azalış satırı`);
+      // KDV-7 tur 2 (B): sonrasında etkin fiş olan kayıtsız ay adım almaz — devreden aynen geçer.
+      if ([...fis.keys()].some(month => month > m) && r.three[0] !== r.three[2]) broken.push(`kayıtsız ${m} adım aldı: Önceki ${r.three[0]} ≠ Sonraki ${r.three[2]}`);
     }
     const whole = await h.report("2026-01-01", "2026-09-30");
     const balance = whole.three[1] - whole.three[2] + whole.three[0];
     if (balance !== whole.h391 - whole.h191) broken.push(`Ocak–Eylül Ödenecek − Sonraki + Önceki ${balance} ≠ 391 − 191 ${whole.h391 - whole.h191}`);
     const lastFis = [...fis.keys()].sort().at(-1);
+    // KDV-7 tur 2 (B): son fişten sonraki ay (azalışın düşeceği ay) raporu = ön izlemesi.
+    const firstAfter = nextMonth(lastFis);
+    const ra = await h.report(`${firstAfter}-01`, monthEnd(firstAfter));
+    const pa = await h.preview(firstAfter);
+    if (JSON.stringify(ra.three) !== JSON.stringify(pa)) broken.push(`son fişten sonraki ${firstAfter} rapor ${ra.three.join(" / ")} ≠ ön izleme ${pa.join(" / ")}`);
     const fisPayable = [...fis.values()].reduce((sum, three) => sum + three[1], 0);
     const reported = (await h.report("2026-01-01", monthEnd(lastFis))).three[1];
     const ledger = -(await h.ledger360("2026-09-15"));
