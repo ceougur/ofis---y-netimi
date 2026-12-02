@@ -16,6 +16,8 @@ Kanıtlar `docs/kanit/2026-12-02/d4b1-*`. Bu turda canlı şirket dosyası HİÇ
    Bir" 7 Adet / 840,00 TL (DOĞRULANMADI-1); taksit kartı 400,00 TL tek açılış + kalan 800,00 TL; K'de açık altı evrak tek "Devir" olayıyla (Ocak'ta tahsil edilen çek: Devir → Tahsil);
    arşivde 31.12.2026'dan sonra satır / madde yok, kilit ve donmuş defter kapsamı 31.12.2026, oturumlar boş, örnek kimliği yeni, günlük kipi DELETE.
 5. Arşiv kopyasında WhatsApp iş satırının telefon / içerik / PDF adı boşalır, PDF tablosu ve gönderim kaydının telefonu / metni boşalır (B-1); satırlar (iz) kalır.
+6. Arşiv kopyası K'DEKİ hâli taşır: K'den sonra tahsil / ciro edilen evrak arşivde K'deki durumunda (son ≤K olayından), K'den sonra kapatılan taksit kartı açık, K'den sonra kapanan
+   tahsile verme "Bankada Tahsilde", K'den sonra ters kaydedilen ≤K banka işlemi etkin, K'den sonra kapanan şüpheli kayıt açık, K'den sonra bankaya geçen POS kalemi bekleyen.
 
 ## 1. Değişen dosyalar
 | Dosya | Ne |
@@ -53,8 +55,8 @@ Not: p1–p4 bu iki düzeltmeden ÖNCEKİ commit'lerde koşuldu; düzeltmelerden
 |---|---|---|---|
 | `devir-d4b1-uygula` (7) | 0 geçti (4 iptal — `before` düştü) | "kuru koşu: 404 Endpoint bulunamadı" (uç yok) | 7/7 · 7/7 |
 | `devir-d4b1-durma` (19) | 0 / 19 | test kancası yok ("Cannot set properties of undefined (setting 'kes' / 'diskDolu' / 'bosBayt' / 'boz')" — `__devirUygulamaTest` dışa verilmemiş), "uygulayıcı yok (eski kod)" | 19/19 · 19/19 |
-| `devir-d4b1-sinif` (7) | 0 / 7 | "uygulayıcı yok (eski kod)", "dar işlev yok (eski kod)", "uygulayıcının iletileri yok (eski kod)" | 7/7 · 7/7 |
-Kanıt: `d4b1-yeni-UTC` / `-Europe-Istanbul` 33/33 (f1c0a40; sonrasında yalnız kanıt / rapor commit'leri), `d4b1-eski-*` 0/32 (+ `d4b1-eski-sinif-*` 0/7). Eski kodda "uç yok" kırmızısı
+| `devir-d4b1-sinif` (7 → 10) | 0 / 7 | "uygulayıcı yok (eski kod)", "dar işlev yok (eski kod)", "uygulayıcının iletileri yok (eski kod)" | 7/7 · 7/7 |
+Kanıt: `d4b1-yeni-UTC` / `-Europe-Istanbul` 33/33 (f1c0a40), düzeltmeden sonra `d4b1-yeni2-*` 34/34 ve son `d4b1-son-*` 64/64 (yeni testler 36 + komşular; iki TZ), `d4b1-eski-*` 0/32 (+ `d4b1-eski-sinif-*` 0/7; sınıf dosyasının sonradan eklenen üç testi de eski kodda "uygulayıcı yok"). Eski kodda "uç yok" kırmızısı
 tek başına dişi kanıtlamaz (ders 7 / D3 §3.12) — diş mutasyonla (§6).
 
 ## 5. Kabul koşullarının sayıları
@@ -94,7 +96,7 @@ sonucunda (`sonuc.tablolar.canli` + `arsiv.budama` + `yeniYil.budama` / `yazilan
 | değişmez tutmadı (yeni yıl kasa / arşiv kasa satırı kopyada bozuldu) | evet | evet | evet | Devir Denetimi Tutmadı (+ bozuk denetimlerin adları) |
 | süreç ölümü (yarım klasör kaldı) | — | açılışta silindi | — | (günlük) |
 
-## 6. Mutasyon (UTC; `d4b1-mutant-UTC/`) — 15 / 15 YAKALANDI
+## 6. Mutasyon (UTC; `d4b1-mutant-UTC/`, `d4b1-mutant2-UTC/`) — 19 / 19 YAKALANDI (ikisi ilk koşuda YAŞADI → test eklendi)
 | Mutant | İlk kırmızı |
 |---|---|
 | M1 yeni yıl budama sınırı `<=` → `<` | uygula: iş durdu (değişmez) |
@@ -113,7 +115,28 @@ sonucunda (`sonuc.tablolar.canli` + `arsiv.budama` + `yeniYil.budama` / `yazilan
 | M14 ön izleme damgası denetimi yok | durma: ön izlemeden sonra kayıt |
 | M15 arşivde evrak durumu geri kurulmaz | uygula: iş durdu |
 
-## 7. Hız (iş 7; ders 47, 52, 53) — §7 SONDA (ölçüm sürüyordu)
+Ek (100 bin verisinde bulunan açıkların düzeltmesi, §7): M16 arşivde K sonrası kapatılan kart açılmaz → YAKALANDI; M17 tahsile verme geri kurulmaz → YAKALANDI; M18 ters kaydın
+sınırı `>` → `>=` → ilk koşuda YAŞADI (eksik test: ters kaydı TAM K günü olan işlem) → test eklendi → YAKALANDI; M19 stok birim fiyatı yuvarlanmış kalır → ilk iki koşuda YAŞADI
+(senaryoda çarpım zaten tutuyordu; sonra 3 × 33,3333 de tutuyordu) → 1.000 × 33,3333 = 33.333,30 ≠ 33.333,33 örneği eklendi → YAKALANDI. TOPLAM 19 / 19 (`d4b1-mutant-UTC/`,
+`d4b1-mutant2-UTC/`). Mutasyon yalnız UTC.
+
+## 7. Hız (iş 7; ders 47, 52, 53) — ana oturumun temiz 100 bin verisinin KOPYASI (001: 404.871 satır, 82.429 para satırı; K = 31.12.2025, bugün 10.10.2026)
+Ölçüm `flock -x scratchpad/olcum.lock`, `test/devir-d4b1-hiz-olcum.mjs` (uygulayıcı iş parçacığı DOĞRUDAN; ön denetim ölçümde atlanır — eğitim verisi durdurabilir). Kanıt
+`d4b1-hiz-olcum-1.json` (düzeltmeden önce), `-2.json` (düzeltmeden sonra).
+| Koşu | Yük (başta → sonda) | Göç (v45 → 57, bir kez) | Kopya | Kopyada plan | Arşiv | Yeni yıl | Değişmezler (2 × Ana Defter + 2 × Mutabakat) | Toplam | Olay döngüsü en çok / p99 |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 1,65 → 1,28 (geçerli: < 2) | 22,3 sn | 0,9 sn | 16,5 sn | 7,7 sn | 3,3 sn | 16,9 sn | 45,5 sn | 108 ms / 12 ms |
+| 2 | 1,82 → 1,29 (geçerli) | 23,1 sn | 1,0 sn | 17,2 sn | 8,1 sn | 3,2 sn | 17,8 sn | 47,5 sn | 159 ms / 11 ms |
+BÜTÇE: olay döngüsü ≤ 50 ms → AŞILDI (en çok 108 / 159 ms; p99 11–12 ms). Olası neden (OKUNMADI — ölçülmedi): iş parçacığının sonucunun / durma ayrıntısının ana iş parçacığına
+yapılandırılmış kopyayla gelmesi ve `JSON.parse` (ayrıntı tüm değişmez + tablo sayımı nesnesini taşıyor). Çözüm önerisi (TUR 2): sonuç ve ayrıntı iş parçacığında JSON METNİNE
+çevrilir, ana iş parçacığı metni ayrıştırmadan iletir (D3 ön izlemesinin `resultJson` deseni); durma iletisi için yalnız bozuk değişmez adları ayrı ve küçük gönderilir. 1 M ≤ 5 dk
+bütçesi TUR 2'de (tam akışla); 100 bin'de toplam ~47 sn, aşamaların payı: plan %36, değişmezler %37.
+GERÇEK VERİDE SONUÇ (önemli): koşu 1 ARŞİVDE üç açık buldu (K sonrası kapatılan kartın >K "plan-close" maddesi 297, K sonrası kapanan tahsile vermenin >K "cheque-withdraw" maddesi 5,
+K sonrası ters kaydedilen ≤K işlem "ters kaydı yok" 8; arşiv Mutabakatı kırmızı) + stok açılış değerinde 6,35 TL yuvarlama kayması — hepsi bu turda DÜZELTİLDİ (44012a3; kalıcı test
+`devir-d4b1-sinif` "K'deki hâlin geri kurulması" + "stok birim fiyatı"; düzeltmeden önceki kodda kırmızı: `d4b1-duzeltme-once-UTC` — kart 'closed' kalıyordu). Koşu 2'de arşiv
+değişmezlerinin HEPSİ yeşil; devir yine DURUR (doğru davranış): "Devirli = Devirsiz (tek borç sırasına bağlı olmayan)" 102.00 −1.086.409,65 TL ve 108.00 −53.479.096,07 TL —
+HESABI ATANMAMIŞ banka / POS bakiyesinin açılışı bu turda YAZILMIYOR (`yazilmadi`: "banka-atanmamis", TUR 2). Yani eski sürümden gelen atanmamış hareketi olan müşteride devir
+TUR 2'ye kadar "Devir Denetimi Tutmadı" ile durur (veri değişmez).
 
 ## 8. DEVİR NEDEN DURDU — bu turda eklenen cümleler (`iletiler.mjs devirUygulamaIletisi`; hepsi iletiDenetimi'nden temiz, tablo adı yok, en az iki adım, güvence)
 - Önce Ön İzleme Gerekli: "Devir, onaylanmış bir ön izleme olmadan başlatılmak istendi (ön izleme yok, bitmemiş ya da başka bir şirketin, tarihin veya Cari Bakiye Tipi'nin). Devir yalnız
@@ -141,6 +164,9 @@ tek cümle, dört alanlı DEĞİL); uygulayıcının 409'u yalnız kapının aç
 4. Ödeme Sözü: uygulayıcı `expected_date`'i planın `beklenenTarih`'inden yazıyor; plan alanı D4a TUR 2'de gelince dolar (bugün boş).
 
 ## 10. D4b TUR 2'YE
+0. HESABI ATANMAMIŞ 102.00 / 108.00 ve POS bekleyen (108.NN) açılışları (100 bin verisinde 102.00 1.086.409,65 TL, 108.00 53.479.096,07 TL — yazılmadığı için devir duruyor; §7) ve
+   olay döngüsü bütçesi (en çok 159 ms > 50 ms; §7 çözüm önerisi). Yeni yılda K sonrası ters kaydın asıl işlemi budanınca (≤K) "ters kaydın asıl işlemi yok" olup olmadığı ÖLÇÜLMEDİ
+   (yeni yıl Mutabakatı bu turda "bekleyen").
 1. TAKAS (§4.1 adım 8–9), 001 hazırlığı + yeniden başlatma, `addArchive`, Devir Raporu'nun kalıcı yazımı, BM-4 (takastan önce ön izleme iş parçacığının sonlanması), Windows'ta yeniden
    denemeli taşıma (ders 48, CI iki koşu).
 2. Değişmezlerin "bekleyen" sınıfı D4a TUR 2'den sonra kabul sınıfına (yukarıda madde 1); yeni yılda tam Mutabakat kabul koşulu olur.
@@ -194,7 +220,12 @@ Yok (D4a tur 1'in dosyalarında ürün davranışı gerektiren kırmızı görü
 "Yıl Sonu Devri'nde devri başlattığınızda program önce şirketin kalıcı bir yedeğini alır (Yönetim › Yedekler › Devir Yedekleri) ve devri bir kopya üzerinde hazırlar; denetimler
 tutmazsa ya da diskte yer yoksa devir durur, nedeni ekranda yazar, verileriniz değişmez."
 
-## 19. Commit listesi ve dal ucu — SONDA
+## 19. Commit listesi ve dal ucu
+8fa9f58 İLK İŞ (mi2 fikstürü) · 84fb0c1 tasarım notu · 732c55e uygulayıcı (apply / worker / uçlar / dar işlevler / iletiler) · 2f894ac uygula testi · 37e29e6 durma testi ·
+e4b5c5f sınıf / ileti / dar işlev testi · 7c71409 K6 statik BİLEREK DEĞİŞTİ + hız betiği + Kanıt p1 · 686a0f5 rapor taslağı · d7eda73 Kanıt p2 · 4b4dd62 Kanıt p3 ·
+f1c0a40 B3 komşusunun düzeltmesi (ürün) + Kanıt p4 · cc6fad6 Kanıt yeni / eski · 11bc817 Kanıt mutasyon · 5897d90 rapor · 44012a3 100 bin verisinde bulunan açıkların düzeltmesi ·
+d408e5d sınır testleri + Kanıt son koşu / mutasyon ek / hız · (+ bu rapor commit'i). Yedek dalı `claude/ajan-252-d4b1` (son commit raporun sonunda — ana oturum `git ls-remote` ile okur).
+Son koşu (`d4b1-son-*`): yeni testler + dokunulan komşular (K6 statik, B3, mi2) iki TZ 64/64 (44012a3 + sınır testleri = d408e5d'nin içeriği).
 
 ## 20. Ana oturumun yeniden koşacağı komutlar
 ```
