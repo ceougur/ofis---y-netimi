@@ -19,6 +19,11 @@ export const DEVIR_WORK_DIR = "devir-calisma";
 export const WORK_FILES = Object.freeze({ arsiv: "arsiv.sqlite", yeniYil: "yeni-yil.sqlite" });
 /** Boş alan çarpanı (tasarım §4.1 adım 3): iki çalışma dosyası + budama / göç sırasında günlük payı. */
 export const SPACE_FACTOR = 3;
+/**
+ * 2.5.2 D4b tur 2: 001'in TAKASI için boş alan çarpanı. Yeni yıl açılışta uygulanırken (lib/company-backups.mjs applyStagedRestore) canlının güvenlik yedeği (VACUUM INTO) ve hazırlığın kopyası
+ * da yer ister (≈ 2 × dosya) — o anda arşiv, hazırlanan yeni yıl ve canlı da diskte. Yer yetmezse açılışta hazırlık uygulanmaz ve kayıt geri alınır (veri güvende ama devir boşa gider).
+ */
+export const ROOT_SWAP_SPACE_FACTOR = 5;
 const RUN_ID = /^devir-\d{4}-[a-z0-9-]{4,60}$/;
 const TABLE = /^[a-z_][a-z0-9_]*$/;
 

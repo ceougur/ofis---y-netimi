@@ -30,7 +30,7 @@ import { runPreview } from "../lib/devir/plan-worker.mjs";
 import { bakimKapisiIletisi, beklenmeyenHataIletisi, devirIletisi, devirTakasIletisi, devirUygulamaIletisi, DEVIR_TARGETS, onIzlemeBayatIletisi, onIzlemeReddiIletisi } from "../lib/devir/iletiler.mjs";
 import { devirVeriSurumu } from "../lib/devir/plan-reader.mjs";
 import { tersKayitKSonrasiIletisi, tersKayitKSonrasiOlgusu } from "../lib/devir/preflight.mjs";
-import { cleanStaleWork, dataFileBytes, checkFreeSpace, isRunId, newRunId, SPACE_FACTOR, workDirOf } from "../lib/devir/apply.mjs";
+import { cleanStaleWork, dataFileBytes, checkFreeSpace, isRunId, newRunId, ROOT_SWAP_SPACE_FACTOR, SPACE_FACTOR, workDirOf } from "../lib/devir/apply.mjs";
 import { hashFile } from "../lib/devir/archives.mjs";
 import { archiveDirOf, archiveFileOf, archiveKey, readArchiveFacts, readDevirYears, validYear } from "../lib/devir/archives.mjs";
 import { FILE_OPS, TRANSIENT_FILE_ERRORS, moveWithRetry, parkOrphanArchive, removeWithRetry, stageRootSwap, swapCompany } from "../lib/devir/swap.mjs";
@@ -425,7 +425,8 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       const backup = await backups.createDevirBackupFor(company, { label: `devir-oncesi-${year}`, year, runId: entry.runId, by: admin });
       entry.yedek = backup?.name || "";
       hook("yedek");
-      const need = SPACE_FACTOR * dataFileBytes(livePath);
+      // 001'in takası açılışta ek yer ister (güvenlik yedeği + hazırlık kopyası — apply.mjs ROOT_SWAP_SPACE_FACTOR).
+      const need = (isRoot && entry.mode === "takas" ? ROOT_SWAP_SPACE_FACTOR : SPACE_FACTOR) * dataFileBytes(livePath);
       const space = checkFreeSpace({ dir: dataDir, need, free: hooks.bosBayt ?? null });
       if (!space.ok) throw Object.assign(new Error("boş alan yetersiz"), { devirNeden: "disk-dolu", ayrinti: { gerekBayt: need, bosBayt: space.free } });
       hook("alan");

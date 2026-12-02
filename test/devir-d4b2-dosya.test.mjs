@@ -195,6 +195,30 @@ describe("D4b tur 2 — takasta zorla EPERM (uçtan uca)", () => {
     assert.equal((await side.api.post(at("/api/workspace/cash", second.id), { kind: "out", amount: "1", date: "2027-01-05", description: "Kilitten sonra" })).status, 200);
   });
 
+  it("boş alan: 001'in takası 5 × dosya ister (açılışta güvenlik yedeği + hazırlık kopyası), 002'ninki 3 ×; 4 × yer varken 001 DURUR (Diskte Yer Yok), 002 devredilir", async () => {
+    const apply = await import("../server/lib/devir/apply.mjs");
+    assert.equal(apply.ROOT_SWAP_SPACE_FACTOR, 5, "001'in takas çarpanı yok (eski kod)");
+    const side = track(await boot({ now: NOW }));
+    await basicScenario(side.api, ROOT);
+    const second = (await must("002", side.api.post("/api/companies", { name: "Yer İkinci" }))).company;
+    await basicScenario(side.api, second.id);
+    const size = file => apply.dataFileBytes(file);
+    routes.__devirUygulamaTest.bosBayt = 4 * size(side.server.app.config.dbPath);
+    try {
+      const { job } = await takas(side.api);
+      assert.equal(job.state, "stopped");
+      assert.equal(job.nedenler[0].kod, "disk-dolu");
+      assert.match(job.nedenler[0].neOldu, /^Devir için diskte en az .+ boş yer gerekiyor, .+ var\.$/);
+      assert.equal(existsSync(path.join(side.server.dataDir, "geri-yukleme.json")), false);
+      const live2 = path.join(side.server.app.companies.dirsOf(side.server.app.companies.get(second.id)).dataDir, "destekofis.sqlite");
+      routes.__devirUygulamaTest.bosBayt = 4 * size(live2);
+      const done = await takas(side.api, { company: second.id });
+      assert.equal(done.job.state, "done", JSON.stringify(done.job.nedenler || []).slice(0, 400));
+    } finally {
+      routes.__devirUygulamaTest.bosBayt = null;
+    }
+  });
+
   it("001 hazırlığının taşınması kalıcı kilitli: hazırlık yazılmaz, arşiv yerleşmez, kayıt eklenmez", async () => {
     const side = track(await boot({ now: NOW }));
     await basicScenario(side.api, ROOT);

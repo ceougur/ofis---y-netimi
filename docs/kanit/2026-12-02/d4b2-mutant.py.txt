@@ -74,6 +74,9 @@ MUTANTS = [
   ("M15 bakım kapısı eski tek cümleye döner", "server/app.mjs",
    """    return bakimKapisiIletisi(entry, { yenidenBaslatma: pending });""",
    """    return { ...bakimKapisiIletisi(entry, { yenidenBaslatma: pending }), metin: `${entry?.label ? `“${entry.label}” şirketinde ` : ""}yıl sonu devri yapılıyor; bu sırada kayıt girilemez. Birkaç dakika sonra yeniden deneyin.` };""", ["takas"], "2"),
+  ("M17 001'in takasında boş alan çarpanı 3 (açılıştaki yer gözetilmez)", "server/routes/devir.mjs",
+   """      const need = (isRoot && entry.mode === "takas" ? ROOT_SWAP_SPACE_FACTOR : SPACE_FACTOR) * dataFileBytes(livePath);""",
+   """      const need = SPACE_FACTOR * dataFileBytes(livePath);""", ["dosya"], "4"),
   ("M16 001 yeniden başlatmaya kadar kip açık tutulmaz", "server/routes/devir.mjs",
    """      setKeep();
       companies.reconcileArchives?.();""", """      companies.reconcileArchives?.();""", ["takas"], "1"),
