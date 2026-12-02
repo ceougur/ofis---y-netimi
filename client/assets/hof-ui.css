@@ -8666,6 +8666,7 @@ button.hof-source-card:focus-visible {
   display: inline-block;
   padding-left: 18px;
   color: var(--do-ink-soft);
+  white-space: nowrap;
 }
 .hof-rc-table tbody tr.is-item td {
   color: var(--do-muted);

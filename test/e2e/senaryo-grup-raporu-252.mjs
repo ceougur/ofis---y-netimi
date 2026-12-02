@@ -6,7 +6,7 @@
 // Tasarım: docs/devir/2.5.2-DEVAM/mi2d-tasarim.md. Sayılar VERİ TABANINDAN okunup ekranla karşılaştırılır (ders 3); beklenenler ELLE (ders 5):
 //   A Grubu › 1. Sınıf: Ela — Nakit 100 + POS 200 (cari); Elif — Havale / EFT 300 (taksit); Elif'in kartı 3 × 1.000, ilk vade 20 gün önce → 1. taksit 700 kalan GECİKTİ.
 //   A Grubu › 2. Sınıf: Ece — çek 400 + senet 500 = 900.  B Grubu: Can — nakit 70.  Grupsuz: Deniz — tahsilat yok.
-//   TOPLAM Tahsilat 1.570 (6 cari); A Grubu 1.500; Geciken Taksit 1 / 700 (Elif).
+//   TOPLAM Tahsilat 1.570 (5 cari: Elif, Ela, Ece, Can, Deniz); A Grubu 1.500; Geciken Taksit 1 / 700 (Elif).
 // Tarihler koşu gününe göre (ders 13) ve süreç saati yerel sabah 06:00'dan akar (ders 22 — "bugün" bir kez okunur); lisans servisi yok (ders 30); pencere seçicisi en üstteki
 // görünür pencere (ders 39); ders 57: yeni Grup / Alt Grup seçicileri aynı satırdaki komşularıyla yazı ailesi / punto / yükseklik / çerçeve bakımından aynı (hesaplanmış stil).
 // Çalıştırma: node test/e2e/senaryo-grup-raporu-252.mjs   (eski kod: DEPO=<eski kök> node <bu dosya>)
@@ -207,7 +207,7 @@ try {
   ok(money(cellOf(g, row("B Grubu"), "Tahsilat")) === dbB && cellOf(g, row("Grupsuz"), "Cari") === "1", `B Grubu ${cellOf(g, row("B Grubu"), "Tahsilat")}, Grupsuz 1 cari`);
   ok(cellOf(g, row("A Grubu"), "Geciken Taksit") === "1" && money(cellOf(g, row("A Grubu"), "Geciken Taksit Tutarı")) === 700, `A Grubu geciken: ${cellOf(g, row("A Grubu"), "Geciken Taksit")} / ${cellOf(g, row("A Grubu"), "Geciken Taksit Tutarı")} (beklenen 1 / 700)`);
   const foot = g.foot[0] || [];
-  ok(foot[0] === "TOPLAM" && money(foot[g.heads.indexOf("Tahsilat")]) === 1570 && foot[g.heads.indexOf("Cari")] === "6", `TOPLAM: ${JSON.stringify(foot)} (Tahsilat 1.570, Cari 6)`);
+  ok(foot[0] === "TOPLAM" && money(foot[g.heads.indexOf("Tahsilat")]) === 1570 && foot[g.heads.indexOf("Cari")] === "5", `TOPLAM: ${JSON.stringify(foot)} (Tahsilat 1.570, Cari 5)`);
   const subIndent = await page.$$eval(`${RC} .hof-rc-table tbody .hof-rc-sub`, nodes => nodes.map(node => getComputedStyle(node).paddingLeft));
   ok(subIndent.length === 2 && subIndent.every(value => value === "18px"), `alt grup satırları girintili: ${subIndent.join(", ")}`);
   await shot("grup-raporu-bugun-masaustu");
@@ -270,8 +270,18 @@ try {
   ok(la.rows.length === 1 && cellOf(la, la.rows[0], "Cari") === "Elif Öğrenci" && cellOf(la, la.rows[0], "Taksit") === "1. taksit" && money(cellOf(la, la.rows[0], "Kalan")) === 700, `A Grubu: ${JSON.stringify(la.rows)}`);
   await shot("geciken-taksitler-a");
 
-  console.log("\n■ 6. Hatırlanan seçim: başka rapora geçip Cari Bazında Tahsilat'a dönünce A › 1. Sınıf seçili");
+  console.log("\n■ 6. Taksit Tahsilatları (Bugün): Grupsuz → boş; A Grubu → Elif 300. Hatırlanan seçim: Cari Bazında Tahsilat'a dönünce A › 1. Sınıf seçili");
   await openReport("taksit-tahsilatlari");
+  await page.click(`${RC} .hof-rc-range [data-preset="today"]`);
+  await settle();
+  await page.selectOption(`${RC} select[data-param="group"]`, "__none");
+  await settle();
+  const tn = await table();
+  ok(tn.rows.length === 0 && /Grup: Grupsuz/.test(tn.scope), `Grupsuz: taksit tahsilatı yok (${tn.rows.length}) · ${tn.scope}`);
+  await page.selectOption(`${RC} select[data-param="group"]`, A);
+  await settle();
+  const ta = await table();
+  ok(ta.rows.length === 1 && cellOf(ta, ta.rows[0], "Cari") === "Elif Öğrenci" && money(cellOf(ta, ta.rows[0], "Tutar")) === 300 && money(ta.foot[0]?.[ta.heads.indexOf("Tutar")]) === 300, `A Grubu: ${JSON.stringify(ta.rows)}`);
   await openReport("cari-tahsilat");
   const kept = await page.evaluate(sel => [document.querySelector(`${sel} select[data-param="group"]`)?.selectedOptions[0]?.textContent.trim(), document.querySelector(`${sel} select[data-param="subgroup"]`)?.selectedOptions[0]?.textContent.trim()], RC);
   const keptTable = await table();
@@ -284,9 +294,16 @@ try {
   ok(overflow.doc <= overflow.win + 1, `yatay taşma yok: belge ${overflow.doc} px, pencere ${overflow.win} px`);
   const selects = await page.$$eval(`${RC} .hof-rc-params select`, nodes => nodes.map(node => Math.round(node.getBoundingClientRect().right)));
   ok(selects.every(right => right <= 390), `seçiciler ekranda: sağ kenarlar ${selects.join(", ")}`);
-  await shot("cari-tahsilat-390px");
+  await page.$eval(`${RC} .hof-rc-params`, node => node.scrollIntoView({ block: "start" }));
+  await shot("cari-tahsilat-390px-suzgecler");
   await openReport("grup-tahsilat-gecikme");
-  await shot("grup-raporu-390px");
+  await page.$eval(`${RC} .hof-rc-table`, node => node.scrollIntoView({ block: "start" }));
+  const subLines = await page.$$eval(`${RC} .hof-rc-sub`, nodes => nodes.map(node => Math.round(node.getBoundingClientRect().height)));
+  const lineHeight = await page.$eval(`${RC} .hof-rc-table tbody td`, node => parseFloat(getComputedStyle(node).lineHeight) || 20);
+  ok(subLines.length === 2 && subLines.every(h => h <= lineHeight * 1.5), `alt grup adı tek satırda (yükseklik ${subLines.join(", ")} px; satır ${lineHeight} px)`);
+  await shot("grup-raporu-390px-tablo");
+  await page.$eval(`${RC} .hof-rc-params`, node => node.scrollIntoView({ block: "start" }));
+  await shot("grup-raporu-390px-suzgecler");
   await page.setViewportSize({ width: 1440, height: 1000 });
   await closeAll();
 
