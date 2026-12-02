@@ -107,6 +107,16 @@ describe("Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor", () => {
     ids.yetim = await cari("Yetim Sahibi"); // grupsuz, hareketsiz kalır
     ids.yetimPlan = await kart(ids.yetim, 500, 2, "2026-09-05"); // 250 × 2: 05.09, 05.10 → ikisi GECİKİR (2 / 500)
     h.store.run("UPDATE plans SET account_id = '' WHERE id = ?", ids.yetimPlan.id);
+    // Silinmiş carinin kartı (eski veri; bugün hareketli cari silinemez): B Grubu'nda kart + taksit tahsilatı, cari veri tabanında silinmiş işaretlenir.
+    ids.silik = await cari("Eski Silik", { groupId: ids.B });
+    ids.silikPlan = await kart(ids.silik, 400, 2, "2026-09-05"); // 200 × 2 → 50 tahsilattan sonra 150 + 200 GECİKİR (2 / 350)
+    await kartTahsil(ids.silikPlan, 50, "cash");
+    h.store.run("UPDATE accounts SET deleted_at = ? WHERE id = ?", NOW, ids.silik.id);
+    // Grubu silinen cari: carinin bağı kalır, görünen grubu yok → Grupsuz (Cari ekranının kuralı).
+    ids.D = await group("D Grubu (Silinecek)");
+    ids.kemal = await cari("Kemal Er", { groupId: ids.D });
+    await tahsil(ids.kemal, 20, "cash");
+    await must("D Grubu'nu sil", api.del(`/api/workspace/plans/groups/${ids.D}`));
   });
   after(async () => h?.server.close());
 
@@ -123,6 +133,7 @@ describe("Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor", () => {
     assert.deepEqual(h.store.all("SELECT due_date AS d, amount FROM plan_items WHERE plan_id = ? ORDER BY due_date", ids.ecePlan.id).map(row => [row.d, row.amount]), [["2026-09-05", 100], ["2026-10-05", 100]]);
     assert.equal(h.store.get("SELECT total FROM plans WHERE id = ?", ids.ecePlan.id).total, 300, "taksit silmek kart toplamını değiştirmez");
     assert.equal(h.store.get("SELECT account_id AS a FROM plans WHERE id = ?", ids.yetimPlan.id).a, "");
+    assert.deepEqual([h.store.get("SELECT group_id AS g FROM accounts WHERE id = ?", ids.kemal.id).g, h.store.get("SELECT COUNT(*) AS n FROM plan_groups WHERE id = ?", ids.D).n], [ids.D, 0], "Kemal'in bağı silinmiş gruba");
     assert.ok(h.store.get("SELECT deleted_at AS d FROM accounts WHERE id = ?", ids.silinecek.id).d);
     assert.equal(h.store.get("SELECT SUM(e.amount) AS s FROM plan_entries e JOIN plans p ON p.id = e.plan_id WHERE p.account_id = ? AND e.opening = 1", ids.excel.id).s, 300);
   });
@@ -147,8 +158,8 @@ describe("Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor", () => {
     ["   › Alt Grupsuz", 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], // Arda (dünkü 50 bugüne girmez)
     ["B Grubu", 2, 2, 330, 70, 70, 0, 0, 0, 0, 0], // Bora, Kırtasiye Tedarik (silinen cari yok)
     ["C Grubu (Boş)", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    ["Grupsuz", 4, 0, 0, 60, 0, 0, 60, 0, 0, 300], // Nur, Ali Kaya (ikinci), Excel Velisi, Yetim Sahibi
-    ["Carisiz Taksit Kartları", 0, 2, 500, 0, 0, 0, 0, 0, 0, 0],
+    ["Grupsuz", 5, 0, 0, 80, 20, 0, 60, 0, 0, 300], // Nur, Ali Kaya (ikinci), Excel Velisi, Yetim Sahibi, Kemal (grubu silindi; nakit 20)
+    ["Carisiz Taksit Kartları", 0, 4, 850, 0, 0, 0, 0, 0, 0, 0], // Yetim'in kartı 2 / 500 + silinmiş Eski Silik'in kartı 2 / 350
   ];
   const COLS = ["Cari", "Geciken Taksit", "Geciken Taksit Tutarı", "Tahsilat", "Nakit", "POS", "Havale / EFT", "Çek", "Senet", "Önceden Ödenen (Açılış)"];
   const pickRow = (data, row) => [row[0], ...COLS.map(name => num(row[col(data, name)]))];
@@ -157,7 +168,7 @@ describe("Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor", () => {
     const data = await report("grup-tahsilat-gecikme", rangeQ("today"));
     assert.deepEqual(data.headers, ["Grup", "Cari", "Net Bakiye", "Taksitlerden Kalan", "Gecikmiş Borç", "Geciken Taksit", "Geciken Taksit Tutarı", "Tahsilat", "Nakit", "POS", "Havale / EFT", "Çek", "Senet", "Önceden Ödenen (Açılış)"]);
     assert.deepEqual(data.rows.map(row => pickRow(data, row)), TODAY_EXPECTED);
-    assert.deepEqual(pickRow(data, footerOf(data)), ["TOPLAM", 13, 7, 1330, 1640, 180, 200, 360, 400, 500, 300]);
+    assert.deepEqual(pickRow(data, footerOf(data)), ["TOPLAM", 14, 9, 1680, 1660, 200, 200, 360, 400, 500, 300]);
     assert.equal(data.footers.length, 1, "tek TOPLAM satırı");
     // Gecikmiş Borç (cari kartının; Grup Özeti'yle aynı) ≠ Geciken Taksit Tutarı (Geciken Taksitler) — Ece'nin kartında ayrışır; carisiz kart cari borcu değil.
     assert.deepEqual(data.rows.map(row => [row[0], num(row[col(data, "Gecikmiş Borç")]), num(row[col(data, "Taksitlerden Kalan")])]), [
@@ -179,13 +190,21 @@ describe("Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor", () => {
     const dun = await report("grup-tahsilat-gecikme", rangeQ("yesterday"));
     assert.deepEqual([t(dun, "A Grubu", "Tahsilat"), t(dun, "   › Alt Grupsuz", "Nakit"), num(footerOf(dun)[col(dun, "Tahsilat")])], [50, 50, 50]);
     const hafta = await report("grup-tahsilat-gecikme", rangeQ("thisWeek"));
-    assert.deepEqual([t(hafta, "A Grubu", "Tahsilat"), t(hafta, "A Grubu", "Nakit"), num(footerOf(hafta)[col(hafta, "Tahsilat")])], [1560, 160, 1690]);
+    assert.deepEqual([t(hafta, "A Grubu", "Tahsilat"), t(hafta, "A Grubu", "Nakit"), num(footerOf(hafta)[col(hafta, "Tahsilat")])], [1560, 160, 1710]);
     const ay = await report("grup-tahsilat-gecikme", rangeQ("thisMonth"));
-    assert.deepEqual([t(ay, "A Grubu", "Tahsilat"), t(ay, "   › 1. Sınıf", "Tahsilat"), t(ay, "B Grubu", "Tahsilat"), num(footerOf(ay)[col(ay, "Tahsilat")])], [1600, 650, 70, 1730], "Deniz'in B'deyken aldığı 40 bugünkü grubunda (A › 1. Sınıf)");
+    assert.deepEqual([t(ay, "A Grubu", "Tahsilat"), t(ay, "   › 1. Sınıf", "Tahsilat"), t(ay, "B Grubu", "Tahsilat"), num(footerOf(ay)[col(ay, "Tahsilat")])], [1600, 650, 70, 1750], "Deniz'in B'deyken aldığı 40 bugünkü grubunda (A › 1. Sınıf)");
     const bos = await report("grup-tahsilat-gecikme", rangeQ("empty"));
     assert.equal(num(footerOf(bos)[col(bos, "Tahsilat")]), 0);
     assert.equal(bos.headers.includes("Önceden Ödenen (Açılış)"), false, "dönemde açılış yoksa sütun yok");
-    for (const data of [dun, hafta, ay, bos]) assert.deepEqual([num(footerOf(data)[col(data, "Geciken Taksit")]), num(footerOf(data)[col(data, "Geciken Taksit Tutarı")])], [7, 1330], "geciken bugün itibarıyla");
+    for (const data of [dun, hafta, ay, bos]) assert.deepEqual([num(footerOf(data)[col(data, "Geciken Taksit")]), num(footerOf(data)[col(data, "Geciken Taksit Tutarı")])], [9, 1680], "geciken bugün itibarıyla");
+  });
+
+  it("(a) sunucunun dönem adları (adreste yalnız preset): Bugün, Dün, Bu Hafta (pazartesi–pazar) — ekranın düğmeleriyle aynı aralık", async () => {
+    for (const [preset, text, total] of [["today", "20.10.2026 – 20.10.2026", 1660], ["yesterday", "19.10.2026 – 19.10.2026", 50], ["thisWeek", "19.10.2026 – 25.10.2026", 1710]]) {
+      const data = await report("grup-tahsilat-gecikme", `preset=${preset}`);
+      assert.ok(data.subtitle.startsWith(text), `${preset}: ${data.subtitle}`);
+      assert.equal(num(footerOf(data)[col(data, "Tahsilat")]), total, `${preset}: Tahsilat`);
+    }
   });
 
   it("(a) Cari Türü süzgeci: Tedarikçiler → yalnız B'deki tedarikçi; carisiz kart satırı yok", async () => {
@@ -301,7 +320,7 @@ describe("Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor", () => {
     const orphan = rowNamed(groupReport, "Carisiz Taksit Kartları");
     const all = await report("geciken-taksitler", "");
     assert.deepEqual([parts.count + num(orphan[col(groupReport, "Geciken Taksit")]), r2(parts.amount + num(orphan[col(groupReport, "Geciken Taksit Tutarı")]))], [all.total, num(footerOf(all)[col(all, "Kalan")])], "gruplar + Grupsuz + carisiz kart = Tüm Gruplar");
-    assert.deepEqual([all.total, num(footerOf(all)[col(all, "Kalan")])], [7, 1330], "ELLE: 7 taksit / 1.330");
+    assert.deepEqual([all.total, num(footerOf(all)[col(all, "Kalan")])], [9, 1680], "ELLE: 9 taksit / 1.680");
   });
 
   it("Mİ-1 tek numara: grup süzgecinde de Geciken Taksitler'in numarası kart penceresiyle aynı (Ece: 1. taksiti silinmiş kart → '1. taksit', '2. taksit')", async () => {
@@ -333,7 +352,8 @@ describe("Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor", () => {
         if (query && !query.includes("subgroup")) parts = r2(parts + total);
       }
       const all = await report("taksit-tahsilatlari", rangeQ(range));
-      assert.equal(parts, all.rows.length ? num(footerOf(all)[col(all, "Tutar")]) : 0, `${range}: gruplar + Grupsuz = Tüm Gruplar (carisiz kartın tahsilatı yok)`);
+      const orphan = h.store.get("SELECT ROUND(COALESCE(SUM(CASE WHEN e.kind = 'in' OR e.opening = 1 THEN e.amount ELSE -e.amount END), 0), 2) AS t FROM plan_entries e JOIN plans p ON p.id = e.plan_id AND p.deleted_at IS NULL LEFT JOIN accounts a ON a.id = p.account_id WHERE (a.id IS NULL OR a.deleted_at IS NOT NULL) AND e.date BETWEEN ? AND ?", from, to).t;
+      assert.equal(r2(parts + orphan), all.rows.length ? num(footerOf(all)[col(all, "Tutar")]) : 0, `${range}: gruplar + Grupsuz + carisiz / silinmiş carinin kartı (${orphan}) = Tüm Gruplar`);
     }
     const bugun = await report("taksit-tahsilatlari", `${rangeQ("today")}&group=${ids.A}`);
     assert.deepEqual(bugun.rows.map(row => [row[col(bugun, "Cari")], num(row[col(bugun, "Tutar")])]), [["Ali Kaya", 300]], "ELLE: A Grubu bugün yalnız Ali'nin 300'ü");
@@ -383,7 +403,7 @@ describe("Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor", () => {
     await h.must("Silinenler'den geri al", h.api.post("/api/admin/trash/restore", { id: `account:${ids.silinecek.id}` }));
     const after = await report("grup-tahsilat-gecikme", rangeQ("today"));
     assert.equal(num(rowNamed(after, "B Grubu")[col(after, "Cari")]), 3);
-    assert.equal(num(footerOf(after)[col(after, "Cari")]), 14);
+    assert.equal(num(footerOf(after)[col(after, "Cari")]), 15);
   });
 
   it("(e) iki şirket: 002'nin grubu ve tahsilatı 001'e karışmaz; 001'in grup kimliği 002'de 404", async () => {
@@ -395,7 +415,7 @@ describe("Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor", () => {
     assert.equal((await raw("post", `/api/workspace/accounts/${acc.id}/entries?${q}`, { kind: "in", amount: "999", method: "cash", date: TODAY, cashForce: true, similarOk: true })).status, 200);
     const mine = await report("grup-tahsilat-gecikme", rangeQ("today"));
     assert.equal(rowNamed(mine, "Z Grubu"), undefined);
-    assert.equal(num(footerOf(mine)[col(mine, "Tahsilat")]), 1640, "001 değişmedi");
+    assert.equal(num(footerOf(mine)[col(mine, "Tahsilat")]), 1660, "001 değişmedi");
     const theirs = unwrap(await h.client.get(`/api/workspace/report-center/grup-tahsilat-gecikme?${rangeQ("today")}&${q}`)).data;
     assert.deepEqual(theirs.rows.map(row => [row[0], num(row[col(theirs, "Tahsilat")])]), [["Z Grubu", 999]]);
     const cross = unwrap(await h.client.get(`/api/workspace/report-center/cari-tahsilat?group=${ids.A}&${q}`));
