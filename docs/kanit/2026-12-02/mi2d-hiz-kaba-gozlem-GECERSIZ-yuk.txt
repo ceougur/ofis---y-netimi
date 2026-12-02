@@ -1,0 +1,28 @@
+=== taban · 15:15:31 · yük 4.39 5.88 6.17 2/276 12023
+kod /dev/shm/mi2d-rk/eski · veri /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/mi2d/veri-kopya · yük (başta) 4.39 5.88 6.17
+veri: 2084 cari (1896 gruplu), 102295 cari satırı, 13992 kart, 53848 taksit, 8162 kart hareketi, 40 grup
+Cari Bazında Tahsilat (Bu Yıl, süzgeçsiz): ortanca 2196.7 ms · en çok 2258 ms · olay döngüsü en çok 2195.7 ms · 200 · satır 378
+Geciken Taksitler (süzgeçsiz): ortanca 604.1 ms · en çok 762.6 ms · olay döngüsü en çok 0 ms · 200 · satır 18558
+Taksit Tahsilatları (Bu Yıl, süzgeçsiz): ortanca 185.9 ms · en çok 209.1 ms · olay döngüsü en çok 0 ms · 200 · satır 1539
+Taksit Vade Listesi (Bu Ay): ortanca 478.8 ms · en çok 548.7 ms · olay döngüsü en çok 477.4 ms · 200 · satır 918
+Cari Liste (Tümü, 300): ortanca 931.3 ms · en çok 966.8 ms · olay döngüsü en çok 964.2 ms · 200 · satır 2084
+Grup Özeti (Bugün, Tümü): ortanca 911.6 ms · en çok 1141.3 ms · olay döngüsü en çok 897.1 ms · 200 · satır 
+Rapor kataloğu: ortanca 3.8 ms · en çok 5.3 ms · olay döngüsü en çok 0 ms · 200 · satır 
+yük (sonda) 4.19 5.60 6.06
+=== yeni · 15:16:19 · yük 4.50 5.64 6.07 10/281 12257
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-af7f20083a8b91ac8 · veri /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/mi2d/veri-kopya · yük (başta) 4.50 5.64 6.07
+veri: 2084 cari (1896 gruplu), 102295 cari satırı, 13992 kart, 53848 taksit, 8162 kart hareketi, 40 grup
+Cari Bazında Tahsilat (Bu Yıl, süzgeçsiz): ortanca 1766.5 ms · en çok 2655.3 ms · olay döngüsü en çok 1709.2 ms · 200 · satır 378
+Geciken Taksitler (süzgeçsiz): ortanca 742.9 ms · en çok 872.2 ms · olay döngüsü en çok 647 ms · 200 · satır 18558
+Taksit Tahsilatları (Bu Yıl, süzgeçsiz): ortanca 202.9 ms · en çok 291 ms · olay döngüsü en çok 282.6 ms · 200 · satır 1539
+Taksit Vade Listesi (Bu Ay): ortanca 688.9 ms · en çok 793.7 ms · olay döngüsü en çok 790.6 ms · 200 · satır 918
+Cari Liste (Tümü, 300): ortanca 972.2 ms · en çok 1043.8 ms · olay döngüsü en çok 0 ms · 200 · satır 2084
+Grup Özeti (Bugün, Tümü): ortanca 1336.6 ms · en çok 1515.4 ms · olay döngüsü en çok 1329.6 ms · 200 · satır 
+Rapor kataloğu: ortanca 2.7 ms · en çok 3.7 ms · olay döngüsü en çok 0 ms · 200 · satır 
+YENİ Grup Bazında Tahsilat ve Gecikme (Bu Yıl): ortanca 1681.5 ms · en çok 1720.8 ms · olay döngüsü en çok 1715.5 ms · 200 · satır 46
+YENİ Grup Bazında Tahsilat ve Gecikme (Bugün): ortanca 1569.9 ms · en çok 1746.2 ms · olay döngüsü en çok 1744.8 ms · 200 · satır 46
+YENİ Cari Bazında Tahsilat (Bu Yıl, grup): ortanca 1872 ms · en çok 2587.7 ms · olay döngüsü en çok 0 ms · 200 · satır 32
+YENİ Geciken Taksitler (grup): ortanca 302.6 ms · en çok 307.7 ms · olay döngüsü en çok 295.7 ms · 200 · satır 1556
+YENİ Taksit Tahsilatları (Bu Yıl, alt grup): ortanca 275 ms · en çok 436.5 ms · olay döngüsü en çok 435.4 ms · 200 · satır 55
+YENİ Cari Bazında Tahsilat (Bu Yıl, Grupsuz): ortanca 1759.5 ms · en çok 2353 ms · olay döngüsü en çok 0 ms · 200 · satır 33
+yük (sonda) 4.62 5.36 5.93

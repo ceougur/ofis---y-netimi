@@ -1,0 +1,70 @@
+// Mİ-2 (d) hız ölçümü (ders 47, 53): yeni rapor + süzgeçli üç rapor + süzgeçsiz üç rapor ve Cari ekranının Liste / Grup Özeti (rowMatches değişti) — önce / sonra aynı veri.
+// Kullanım: flock -x <olcum.lock> node olc-mi2d.mjs <kod kökü> <veri kopyası> [tekrar=3] [yeni=1]
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { monitorEventLoopDelay } from "node:perf_hooks";
+import { pathToFileURL } from "node:url";
+
+process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+const [root, dir, repeatText = "3", fresh = "1"] = process.argv.slice(2);
+const repeat = Number(repeatText) || 3;
+const load = () => readFileSync("/proc/loadavg", "utf8").trim().split(" ").slice(0, 3).join(" ");
+console.log(`kod ${root} · veri ${dir} · yük (başta) ${load()}`);
+const { createApp } = await import(pathToFileURL(path.join(root, "server", "app.mjs")).href);
+const { createClient } = await import(pathToFileURL(path.join(root, "test", "helpers.mjs")).href);
+const PASS = "Kapi-Olcum-2026!";
+const app = createApp({
+  dataDir: path.join(dir, "data"), backupDir: path.join(dir, "backups"), logLevel: "silent", scheduleBackups: false,
+  env: { HUKUK_ADMIN_PASSWORD: PASS, HUKUK_DATASET_AUTOSYNC: "0" }, license: { enforce: false, machineId: "0123456789abcdef0123456789abcdef" },
+  startLicenseTimers: false, integrityScan: false, analysisWorker: false, now: "2026-10-08T12:00:00+03:00", moneyStrict: false,
+});
+const { port } = await app.listen(0, "127.0.0.1");
+const client = createClient(`http://127.0.0.1:${port}`);
+if ((await client.login("admin", PASS)).status !== 200) throw new Error("giriş");
+const store = app.store;
+const counts = store.get("SELECT (SELECT COUNT(*) FROM accounts WHERE deleted_at IS NULL) AS a, (SELECT COUNT(*) FROM account_entries) AS e, (SELECT COUNT(*) FROM plans) AS p, (SELECT COUNT(*) FROM plan_items) AS i, (SELECT COUNT(*) FROM plan_entries) AS pe, (SELECT COUNT(*) FROM plan_groups) AS g, (SELECT COUNT(*) FROM accounts WHERE group_id IS NOT NULL AND group_id <> '') AS ag");
+console.log(`veri: ${counts.a} cari (${counts.ag} gruplu), ${counts.e} cari satırı, ${counts.p} kart, ${counts.i} taksit, ${counts.pe} kart hareketi, ${counts.g} grup`);
+const group = store.get("SELECT g.id, (SELECT id FROM plan_groups s WHERE s.parent_id = g.id LIMIT 1) AS sub FROM plan_groups g WHERE g.parent_id IS NULL OR g.parent_id = '' LIMIT 1") || {};
+const h = monitorEventLoopDelay({ resolution: 5 });
+h.enable();
+const r = v => Math.round(v * 10) / 10;
+const results = new Map();
+const timed = async (label, url) => {
+  h.reset();
+  const s = performance.now();
+  const res = await client.get(url);
+  const ms = performance.now() - s;
+  if (!results.has(label)) results.set(label, []);
+  results.get(label).push({ ms, loop: h.max / 1e6, status: res.status, rows: res.data?.data?.total ?? res.data?.data?.accounts?.length ?? "" });
+};
+const Y = "from=2026-01-01&to=2026-12-31";
+const D = "from=2026-10-08&to=2026-10-08";
+const cases = [
+  ["Cari Bazında Tahsilat (Bu Yıl, süzgeçsiz)", `/api/workspace/report-center/cari-tahsilat?${Y}`],
+  ["Geciken Taksitler (süzgeçsiz)", "/api/workspace/report-center/geciken-taksitler"],
+  ["Taksit Tahsilatları (Bu Yıl, süzgeçsiz)", `/api/workspace/report-center/taksit-tahsilatlari?${Y}`],
+  ["Taksit Vade Listesi (Bu Ay)", "/api/workspace/report-center/taksit-vadeleri?from=2026-10-01&to=2026-10-31"],
+  ["Cari Liste (Tümü, 300)", "/api/workspace/accounts?status=all&limit=300"],
+  ["Grup Özeti (Bugün, Tümü)", "/api/workspace/accounts/group-summary?status=all&period=today"],
+  ["Rapor kataloğu", "/api/workspace/report-center"],
+  ...(fresh === "1"
+    ? [
+        ["YENİ Grup Bazında Tahsilat ve Gecikme (Bu Yıl)", `/api/workspace/report-center/grup-tahsilat-gecikme?${Y}`],
+        ["YENİ Grup Bazında Tahsilat ve Gecikme (Bugün)", `/api/workspace/report-center/grup-tahsilat-gecikme?${D}`],
+        ["YENİ Cari Bazında Tahsilat (Bu Yıl, grup)", `/api/workspace/report-center/cari-tahsilat?${Y}&group=${group.id}`],
+        ["YENİ Geciken Taksitler (grup)", `/api/workspace/report-center/geciken-taksitler?group=${group.id}`],
+        ["YENİ Taksit Tahsilatları (Bu Yıl, alt grup)", `/api/workspace/report-center/taksit-tahsilatlari?${Y}&group=${group.id}&subgroup=${group.sub}`],
+        ["YENİ Cari Bazında Tahsilat (Bu Yıl, Grupsuz)", `/api/workspace/report-center/cari-tahsilat?${Y}&group=__none`],
+      ]
+    : []),
+];
+for (const [label, url] of cases) await timed(`ısınma ${label}`, url);
+for (let i = 0; i < repeat; i += 1) for (const [label, url] of cases) await timed(label, url);
+for (const [label] of cases) {
+  const list = results.get(label).map(item => item.ms).sort((a, b) => a - b);
+  const loops = results.get(label).map(item => item.loop);
+  const last = results.get(label).at(-1);
+  console.log(`${label}: ortanca ${r(list[Math.floor(list.length / 2)])} ms · en çok ${r(list.at(-1))} ms · olay döngüsü en çok ${r(Math.max(...loops))} ms · ${last.status} · satır ${last.rows}`);
+}
+console.log(`yük (sonda) ${load()}`);
+await app.close();
