@@ -10,6 +10,7 @@
 //   Sonuç: her carinin dilimlerinin toplamı = borç bakiyesi; raporun cari toplamı = borçlu carilerin bakiyeleri toplamı. Portföydeki alınan evrak cari
 //   bakiyesinde değildir (alınınca cari alacaklanır); ayrı kalem olarak yaşlanır. Carisiz taksit kartları da bakiyeye bağlı değildir.
 const cents = value => Math.round((Number(value) || 0) * 100);
+const columnOf = (store, table, column) => store.all(`PRAGMA table_info(${table})`).some(row => row.name === column);
 
 /**
  * accounts: [{ id, name, balance }] (silinmemiş cariler; balance cari kartı bakiyesi, borç artı). items: [{ accountId, date, amount, … }] carinin
@@ -29,7 +30,10 @@ export function reconcileReceivables(store, { accounts = [], items = [], day = "
   const moves = new Map();
   const hasEntries = Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'account_entries'"));
   if (hasEntries) {
-    for (const row of store.all("SELECT id, account_id AS accountId, date, amount FROM account_entries WHERE kind IN ('debt', 'out') AND source <> 'invoice' AND amount > 0 ORDER BY date DESC, created_at DESC, rowid DESC")) {
+    // 2.5.2 D4a tur 1 — uzmanın ilk kabul testi ("Yaşlandırma raporu da faturanın orijinal vadesini göstermeli"; DEVİRLİ = DEVİRSİZ): yıl sonu devrinin açık kalemi (devir_run dolu,
+    // K+1 tarihli) kendi ASIL vadesiyle (due_date; vadesizde belge günü — plan) yaşlanır, devrin K+1 günüyle değil. Devirsiz satırlar bugünkü gibi (hareket tarihi).
+    const devir = columnOf(store, "account_entries", "devir_run") ? "CASE WHEN devir_run <> '' AND due_date <> '' THEN due_date ELSE date END" : "date";
+    for (const row of store.all(`SELECT id, account_id AS accountId, ${devir} AS date, amount FROM account_entries WHERE kind IN ('debt', 'out') AND source <> 'invoice' AND amount > 0 ORDER BY ${devir} DESC, created_at DESC, rowid DESC`)) {
       if (skip?.has(row.id)) continue;
       if (!moves.has(row.accountId)) moves.set(row.accountId, []);
       moves.get(row.accountId).push(row);

@@ -6,6 +6,7 @@
 // değişen çek ve olayın defter etkileri (cari hareketi, taksit tahsilatı) birlikte yazılır; biri başarısız olursa hepsi
 // geri alınır. Etkiler effects_json'da tutulur; "Geri al" bunları birebir tersine çevirir (silinen satır aynı kimlikle
 // geri eklenir). İki kişi aynı çeki aynı anda işlerse ikincisi "bu arada değişti" (409) alır (beklenen durum denetimi).
+import { assertNotDevirRow, devirRunOf } from "../lib/devir/kurallar.mjs";
 import { methodInput } from "../lib/pay-method.mjs";
 import { randomUUID } from "node:crypto";
 import { ACTIONS, DIRECTIONS, EVENT_LABELS, INSTRUMENTS, STATUSES, dueState, initialEvent, initialStatus, mapChequeHeaders, parseDirection, parseInstrument, parseStatus, plannedEffects, portfolioSummary, transition } from "../lib/cheques.mjs";
@@ -707,6 +708,8 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
       const history = eventsOf(cheque.id);
       const last = history.at(-1);
       if (history.length < 2) throw new HttpError(409, "Geri alınacak işlem yok. Kaydı kaldırmak için Sil'i kullanın.");
+      // 2.5.2 D4a tur 1 — devir olayı (G-1) geri alınmaz (lib/devir/kurallar.mjs): evrakın yeni yıldaki açılışıdır.
+      assertNotDevirRow({ devirRun: last.kind === "devir" ? "devir" : devirRunOf(store, "cheque_events", last.id) }, { what: "Bu çek / senedin son işlemi", date: last.date, action: "geri alınamaz" });
       if (last.invoiceId) throw new HttpError(409, "Bu ciro bir faturanın ödemesidir; geri almak için faturayı iptal edin.", { code: "invoice-linked", invoiceId: last.invoiceId });
       if (body.eventId && body.eventId !== last.id) throw new HttpError(409, "Bu evrakta bu arada başka bir işlem yapıldı. Kartı yenileyin.", { code: "cheque-stale" });
       // v2.0.24: kilitli dönemdeki işlem geri alınmaz (Kasa/cari etkisi kapanmış ayı değiştirirdi).

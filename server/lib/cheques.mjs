@@ -42,6 +42,8 @@ export const EVENT_LABELS = Object.freeze({
   endorse: "Ciro Edildi",
   bounce: "Karşılıksız / İade",
   pay: "Ödendi",
+  // 2.5.2 D4a tur 1 (G-1, göç 55): açık evrakın yeni yıl dosyasındaki tek açılış olayı (≤K olaylarının yerine; durum aynen).
+  devir: "Devir",
 });
 export const initialStatus = direction => (direction === "out" ? "pending" : "portfolio");
 export const initialEvent = direction => (direction === "out" ? "issue" : "receive");

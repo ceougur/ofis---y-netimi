@@ -4,6 +4,7 @@
 // Excel'den toplu alım: bilinen kolonlar (ad, telefon, adres, kayıt tarihi, grup…) alanlara, kalan her kolon kartta
 // aynı adla "ek alan" olur; taksit sorulmaz. Toplu taksitlendirme: seçilen carilere tek seferde taksit kartı.
 // Hesap kuralı server/lib/accounts.mjs içinde (saf, testli); burada doğrulama, kayıt ve yetki vardır.
+import { assertNotDevirRow, devirRunOf } from "../lib/devir/kurallar.mjs";
 import { createHash, randomUUID } from "node:crypto";
 import { methodInput } from "../lib/pay-method.mjs";
 import { doubtfulKeepOf, doubtfulSkipOf } from "../lib/doubtful-gl.mjs";
@@ -1288,6 +1289,8 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     const account = accountRow(params.id);
     // Gövde okunmadan önceki denetimler yalnız erken yanıt içindir (yok / yetkisiz / kilitli dönem); karar aşağıda işlemin İÇİNDE güncel satırla yinelenir.
     const opened = entryOf(account.id, params.entryId);
+    // 2.5.2 D4a tur 1 — devir satırı koruması (lib/devir/kurallar.mjs; tasarım §4.4 madde 3): devrin yazdığı açılış satırı normal ekrandan değişmez.
+    assertNotDevirRow({ devirRun: devirRunOf(store, "account_entries", opened.id) }, { what: "Bu cari hareketi", date: opened.date });
     const body = await readJson(req);
     // 2.5.0 Ç5-B — düzeltmede CARİ değişimi (gövdede accountId; BAŞ MİMAR 06.11 12:09: bugüne kadar yok sayılıyordu). Red sırası K10-1: kilitli dönem → (Kasa açılışı,
     // Ç5-K) → FATURA_DUZENLENMELI (S80 / S83 / S84: fatura formunda alınan / yapılan peşinin carisi ya da bağı yalnız faturadan değişir) → BAG_KALDIRILMALI (S57) →
@@ -1392,6 +1395,8 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     const account = accountRow(params.id);
     const previous = entryOf(account.id, params.entryId);
     requireEntryRight(user, previous);
+    // 2.5.2 D4a tur 1 — devir satırı koruması (lib/devir/kurallar.mjs; tasarım §4.4 madde 3): devrin yazdığı açılış satırı normal ekrandan değişmez.
+    assertNotDevirRow({ devirRun: devirRunOf(store, "account_entries", previous.id) }, { what: "Bu cari hareketi", date: previous.date });
     period?.assertOpen(previous.date, "Bu cari hareketi");
     assertOffsetFree(previous);
     if (previous.kind === "in" || previous.kind === "out") cash?.guardChange?.(previous, null, url.searchParams.get("cashForce") === "1", previous.kind === "in" ? "Bu tahsilat silinince" : "Bu ödeme silinince");

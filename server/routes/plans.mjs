@@ -2,6 +2,7 @@
 // taksit kartı (ad, bilgi notu, telefon, toplam, taksitler), kart üstünde tahsilat/ödeme girişi, gecikme uyarısı,
 // makbuz ve ekstre PDF'i, Excel'den ilk yükleme. Hareketler Kasa'ya kendiliğinden düşer (routes/cash.mjs bu servisi okur).
 // Hesap kuralı server/lib/plans.mjs içinde (saf, testli); burada yalnızca doğrulama, kayıt ve yetki vardır.
+import { assertNotDevirRow, devirRunOf } from "../lib/devir/kurallar.mjs";
 import { randomUUID } from "node:crypto";
 import { HttpError, limited, ok, readJson, sendBuffer, text } from "../lib/http.mjs";
 import { matrixText, parseAmount, roundMoney } from "../lib/money.mjs";
@@ -1290,6 +1291,8 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     // Gövde okunmadan önceki denetimler yalnız erken yanıt içindir (yok / yetkisiz / kilitli dönem); karar aşağıda işlemin İÇİNDE güncel satırla yinelenir.
     const opened = entryOf(plan.id, params.entryId);
     requireEntryRight(user, opened);
+    // 2.5.2 D4a tur 1 — devir satırı koruması (lib/devir/kurallar.mjs; tasarım §4.4 madde 3): devrin yazdığı açılış satırı normal ekrandan değişmez.
+    assertNotDevirRow({ devirRun: devirRunOf(store, "plan_entries", opened.id) }, { what: "Bu taksit hareketi", date: opened.date });
     period?.assertOpen(opened.date, "Bu taksit hareketi");
     assertCloseOpen(plan.id, "Kartın tahsilatı ve iadesi değiştirilemez.");
     const body = await readJson(req);
@@ -1356,6 +1359,8 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     const plan = planRow(params.id);
     const previous = entryOf(plan.id, params.entryId);
     requireEntryRight(user, previous);
+    // 2.5.2 D4a tur 1 — devir satırı koruması (lib/devir/kurallar.mjs; tasarım §4.4 madde 3): devrin yazdığı açılış satırı normal ekrandan değişmez.
+    assertNotDevirRow({ devirRun: devirRunOf(store, "plan_entries", previous.id) }, { what: "Bu taksit hareketi", date: previous.date });
     period?.assertOpen(previous.date, "Bu taksit hareketi");
     assertCloseOpen(plan.id, "Kartın tahsilatı ve iadesi değiştirilemez.");
     if (previous.kind === "in") assertNetPaid(plan.id, 0, previous.id);
