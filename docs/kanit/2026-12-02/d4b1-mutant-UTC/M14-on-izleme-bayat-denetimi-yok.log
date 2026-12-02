@@ -1,0 +1,444 @@
+TAP version 13
+# Subtest: D4b tur 1 — durma yolları: canlı dosya aynen, kopyalar silinir, kip kapanır, neden açık Türkçe
+    # Subtest: ön izlemesiz ya da başka seçeneğin ön izlemesiyle: 409 Önce Ön İzleme Gerekli — bakım kipi açılmaz, yedek alınmaz
+    ok 1 - ön izlemesiz ya da başka seçeneğin ön izlemesiyle: 409 Önce Ön İzleme Gerekli — bakım kipi açılmaz, yedek alınmaz
+      ---
+      duration_ms: 363.039386
+      type: 'test'
+      ...
+    # Subtest: ön izlemeden SONRA kayıt girildi: 409 Ön İzlemeden Sonra Kayıt Girildi — başlamaz (uzman görüşü (2))
+    not ok 2 - ön izlemeden SONRA kayıt girildi: 409 Ön İzlemeden Sonra Kayıt Girildi — başlamaz (uzman görüşü (2))
+      ---
+      duration_ms: 353.844919
+      type: 'test'
+      location: '/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/devir-d4b1-durma.test.mjs:57:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        200 !== 409
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 409
+      actual: 200
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/devir-d4b1-durma.test.mjs:63:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: bakımdaki şirket: 409 Şirket Bakımda; ikinci devir isteği (biri sürerken): 409 Başka Bir Devir Sürüyor
+    not ok 3 - bakımdaki şirket: 409 Şirket Bakımda; ikinci devir isteği (biri sürerken): 409 Başka Bir Devir Sürüyor
+      ---
+      duration_ms: 4.845259
+      type: 'test'
+      location: '/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/devir-d4b1-durma.test.mjs:70:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        ön izleme: 503 {"ok":false,"error":"“001 · Şirket 1” şirketinde yıl sonu devri yapılıyor; bu sırada kayıt girilemez. Birkaç dakika sonra yeniden deneyin.","code":"maintenance","maintenance":{"companyId":"sirket-001","label":"001 · Şirket 1","reason":"devir","reasonText":"yıl sonu devri yapılıyor","runId":"devir-2026-432d16ae","since":"2026-12-02T15:43:35.297Z","by":{"id":"user-b4dc93f0-22ce-4a06-982a-07875986c72e","name":"Ofis yöneticisi"},"updateHold":false},"retryAfter":30}
+        
+        503 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 503
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async previewOf (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/fixtures/devir-d4b1-ortak.mjs:22:19)
+        async TestContext.<anonymous> (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/devir-d4b1-durma.test.mjs:72:19)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: kesme noktası "kip": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+    not ok 4 - kesme noktası "kip": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+      ---
+      duration_ms: 3.241676
+      type: 'test'
+      location: '/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/devir-d4b1-durma.test.mjs:104:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        ön izleme: 503 {"ok":false,"error":"“001 · Şirket 1” şirketinde yıl sonu devri yapılıyor; bu sırada kayıt girilemez. Birkaç dakika sonra yeniden deneyin.","code":"maintenance","maintenance":{"companyId":"sirket-001","label":"001 · Şirket 1","reason":"devir","reasonText":"yıl sonu devri yapılıyor","runId":"devir-2026-432d16ae","since":"2026-12-02T15:43:35.297Z","by":{"id":"user-b4dc93f0-22ce-4a06-982a-07875986c72e","name":"Ofis yöneticisi"},"updateHold":false},"retryAfter":30}
+        
+        503 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 503
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async previewOf (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/fixtures/devir-d4b1-ortak.mjs:22:19)
+        async TestContext.<anonymous> (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/devir-d4b1-durma.test.mjs:108:25)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: kesme noktası "yedek": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+    not ok 5 - kesme noktası "yedek": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+      ---
+      duration_ms: 2.910246
+      type: 'test'
+      location: '/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/devir-d4b1-durma.test.mjs:104:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        ön izleme: 503 {"ok":false,"error":"“001 · Şirket 1” şirketinde yıl sonu devri yapılıyor; bu sırada kayıt girilemez. Birkaç dakika sonra yeniden deneyin.","code":"maintenance","maintenance":{"companyId":"sirket-001","label":"001 · Şirket 1","reason":"devir","reasonText":"yıl sonu devri yapılıyor","runId":"devir-2026-432d16ae","since":"2026-12-02T15:43:35.297Z","by":{"id":"user-b4dc93f0-22ce-4a06-982a-07875986c72e","name":"Ofis yöneticisi"},"updateHold":false},"retryAfter":30}
+        
+        503 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 503
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async previewOf (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/fixtures/devir-d4b1-ortak.mjs:22:19)
+        async TestContext.<anonymous> (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/devir-d4b1-durma.test.mjs:108:25)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: kesme noktası "alan": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+    not ok 6 - kesme noktası "alan": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+      ---
+      duration_ms: 4.418743
+      type: 'test'
+      location: '/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/devir-d4b1-durma.test.mjs:104:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        ön izleme: 503 {"ok":false,"error":"“001 · Şirket 1” şirketinde yıl sonu devri yapılıyor; bu sırada kayıt girilemez. Birkaç dakika sonra yeniden deneyin.","code":"maintenance","maintenance":{"companyId":"sirket-001","label":"001 · Şirket 1","reason":"devir","reasonText":"yıl sonu devri yapılıyor","runId":"devir-2026-432d16ae","since":"2026-12-02T15:43:35.297Z","by":{"id":"user-b4dc93f0-22ce-4a06-982a-07875986c72e","name":"Ofis yöneticisi"},"updateHold":false},"retryAfter":30}
+        
+        503 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 503
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async previewOf (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/fixtures/devir-d4b1-ortak.mjs:22:19)
+        async TestContext.<anonymous> (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/devir-d4b1-durma.test.mjs:108:25)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: kesme noktası "kopya": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+    not ok 7 - kesme noktası "kopya": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+      ---
+      duration_ms: 2.398894
+      type: 'test'
+      location: '/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/devir-d4b1-durma.test.mjs:104:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        ön izleme: 503 {"ok":false,"error":"“001 · Şirket 1” şirketinde yıl sonu devri yapılıyor; bu sırada kayıt girilemez. Birkaç dakika sonra yeniden deneyin.","code":"maintenance","maintenance":{"companyId":"sirket-001","label":"001 · Şirket 1","reason":"devir","reasonText":"yıl sonu devri yapılıyor","runId":"devir-2026-432d16ae","since":"2026-12-02T15:43:35.297Z","by":{"id":"user-b4dc93f0-22ce-4a06-982a-07875986c72e","name":"Ofis yöneticisi"},"updateHold":false},"retryAfter":30}
+        
+        503 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 503
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async previewOf (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/fixtures/devir-d4b1-ortak.mjs:22:19)
+        async TestContext.<anonymous> (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/devir-d4b1-durma.test.mjs:108:25)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: kesme noktası "plan": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+    not ok 8 - kesme noktası "plan": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+      ---
+      duration_ms: 3.870425
+      type: 'test'
+      location: '/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/devir-d4b1-durma.test.mjs:104:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        ön izleme: 503 {"ok":false,"error":"“001 · Şirket 1” şirketinde yıl sonu devri yapılıyor; bu sırada kayıt girilemez. Birkaç dakika sonra yeniden deneyin.","code":"maintenance","maintenance":{"companyId":"sirket-001","label":"001 · Şirket 1","reason":"devir","reasonText":"yıl sonu devri yapılıyor","runId":"devir-2026-432d16ae","since":"2026-12-02T15:43:35.297Z","by":{"id":"user-b4dc93f0-22ce-4a06-982a-07875986c72e","name":"Ofis yöneticisi"},"updateHold":false},"retryAfter":30}
+        
+        503 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 503
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async previewOf (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/fixtures/devir-d4b1-ortak.mjs:22:19)
+        async TestContext.<anonymous> (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/devir-d4b1-durma.test.mjs:108:25)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: kesme noktası "arsiv": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+    not ok 9 - kesme noktası "arsiv": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+      ---
+      duration_ms: 5.222333
+      type: 'test'
+      location: '/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/devir-d4b1-durma.test.mjs:104:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        ön izleme: 503 {"ok":false,"error":"“001 · Şirket 1” şirketinde yıl sonu devri yapılıyor; bu sırada kayıt girilemez. Birkaç dakika sonra yeniden deneyin.","code":"maintenance","maintenance":{"companyId":"sirket-001","label":"001 · Şirket 1","reason":"devir","reasonText":"yıl sonu devri yapılıyor","runId":"devir-2026-432d16ae","since":"2026-12-02T15:43:35.297Z","by":{"id":"user-b4dc93f0-22ce-4a06-982a-07875986c72e","name":"Ofis yöneticisi"},"updateHold":false},"retryAfter":30}
+        
+        503 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 503
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async previewOf (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/fixtures/devir-d4b1-ortak.mjs:22:19)
+        async TestContext.<anonymous> (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/devir-d4b1-durma.test.mjs:108:25)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: kesme noktası "yeni-yil": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+    not ok 10 - kesme noktası "yeni-yil": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+      ---
+      duration_ms: 4.234904
+      type: 'test'
+      location: '/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/devir-d4b1-durma.test.mjs:104:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        ön izleme: 503 {"ok":false,"error":"“001 · Şirket 1” şirketinde yıl sonu devri yapılıyor; bu sırada kayıt girilemez. Birkaç dakika sonra yeniden deneyin.","code":"maintenance","maintenance":{"companyId":"sirket-001","label":"001 · Şirket 1","reason":"devir","reasonText":"yıl sonu devri yapılıyor","runId":"devir-2026-432d16ae","since":"2026-12-02T15:43:35.297Z","by":{"id":"user-b4dc93f0-22ce-4a06-982a-07875986c72e","name":"Ofis yöneticisi"},"updateHold":false},"retryAfter":30}
+        
+        503 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 503
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async previewOf (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/fixtures/devir-d4b1-ortak.mjs:22:19)
+        async TestContext.<anonymous> (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/devir-d4b1-durma.test.mjs:108:25)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: kesme noktası "degismez": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+    not ok 11 - kesme noktası "degismez": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+      ---
+      duration_ms: 30.231577
+      type: 'test'
+      location: '/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/devir-d4b1-durma.test.mjs:104:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        ön izleme: 503 {"ok":false,"error":"“001 · Şirket 1” şirketinde yıl sonu devri yapılıyor; bu sırada kayıt girilemez. Birkaç dakika sonra yeniden deneyin.","code":"maintenance","maintenance":{"companyId":"sirket-001","label":"001 · Şirket 1","reason":"devir","reasonText":"yıl sonu devri yapılıyor","runId":"devir-2026-432d16ae","since":"2026-12-02T15:43:35.297Z","by":{"id":"user-b4dc93f0-22ce-4a06-982a-07875986c72e","name":"Ofis yöneticisi"},"updateHold":false},"retryAfter":30}
+        
+        503 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 503
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async previewOf (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/fixtures/devir-d4b1-ortak.mjs:22:19)
+        async TestContext.<anonymous> (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/devir-d4b1-durma.test.mjs:108:25)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: boş alan denetimi (0 bayt): iş durur (disk-dolu), kopyalar silindi, canlı aynen
+    not ok 12 - boş alan denetimi (0 bayt): iş durur (disk-dolu), kopyalar silindi, canlı aynen
+      ---
+      duration_ms: 4.575195
+      type: 'test'
+      location: '/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/devir-d4b1-durma.test.mjs:133:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        ön izleme: 503 {"ok":false,"error":"“001 · Şirket 1” şirketinde yıl sonu devri yapılıyor; bu sırada kayıt girilemez. Birkaç dakika sonra yeniden deneyin.","code":"maintenance","maintenance":{"companyId":"sirket-001","label":"001 · Şirket 1","reason":"devir","reasonText":"yıl sonu devri yapılıyor","runId":"devir-2026-432d16ae","since":"2026-12-02T15:43:35.297Z","by":{"id":"user-b4dc93f0-22ce-4a06-982a-07875986c72e","name":"Ofis yöneticisi"},"updateHold":false},"retryAfter":30}
+        
+        503 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 503
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async previewOf (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/fixtures/devir-d4b1-ortak.mjs:22:19)
+        async TestContext.<anonymous> (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/devir-d4b1-durma.test.mjs:137:25)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: kopya sırasında disk doldu: iş durur (disk-dolu), kopyalar silindi, canlı aynen
+    not ok 13 - kopya sırasında disk doldu: iş durur (disk-dolu), kopyalar silindi, canlı aynen
+      ---
+      duration_ms: 3.066113
+      type: 'test'
+      location: '/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/devir-d4b1-durma.test.mjs:133:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        ön izleme: 503 {"ok":false,"error":"“001 · Şirket 1” şirketinde yıl sonu devri yapılıyor; bu sırada kayıt girilemez. Birkaç dakika sonra yeniden deneyin.","code":"maintenance","maintenance":{"companyId":"sirket-001","label":"001 · Şirket 1","reason":"devir","reasonText":"yıl sonu devri yapılıyor","runId":"devir-2026-432d16ae","since":"2026-12-02T15:43:35.297Z","by":{"id":"user-b4dc93f0-22ce-4a06-982a-07875986c72e","name":"Ofis yöneticisi"},"updateHold":false},"retryAfter":30}
+        
+        503 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 503
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async previewOf (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/fixtures/devir-d4b1-ortak.mjs:22:19)
+        async TestContext.<anonymous> (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/devir-d4b1-durma.test.mjs:137:25)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: arşiv kopyasında disk doldu: iş durur (disk-dolu), kopyalar silindi, canlı aynen
+    not ok 14 - arşiv kopyasında disk doldu: iş durur (disk-dolu), kopyalar silindi, canlı aynen
+      ---
+      duration_ms: 4.043293
+      type: 'test'
+      location: '/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/devir-d4b1-durma.test.mjs:133:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        ön izleme: 503 {"ok":false,"error":"“001 · Şirket 1” şirketinde yıl sonu devri yapılıyor; bu sırada kayıt girilemez. Birkaç dakika sonra yeniden deneyin.","code":"maintenance","maintenance":{"companyId":"sirket-001","label":"001 · Şirket 1","reason":"devir","reasonText":"yıl sonu devri yapılıyor","runId":"devir-2026-432d16ae","since":"2026-12-02T15:43:35.297Z","by":{"id":"user-b4dc93f0-22ce-4a06-982a-07875986c72e","name":"Ofis yöneticisi"},"updateHold":false},"retryAfter":30}
+        
+        503 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 503
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async previewOf (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/fixtures/devir-d4b1-ortak.mjs:22:19)
+        async TestContext.<anonymous> (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/devir-d4b1-durma.test.mjs:137:25)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: yeni yıl budamasında disk doldu: iş durur (disk-dolu), kopyalar silindi, canlı aynen
+    not ok 15 - yeni yıl budamasında disk doldu: iş durur (disk-dolu), kopyalar silindi, canlı aynen
+      ---
+      duration_ms: 2.999621
+      type: 'test'
+      location: '/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/devir-d4b1-durma.test.mjs:133:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        ön izleme: 503 {"ok":false,"error":"“001 · Şirket 1” şirketinde yıl sonu devri yapılıyor; bu sırada kayıt girilemez. Birkaç dakika sonra yeniden deneyin.","code":"maintenance","maintenance":{"companyId":"sirket-001","label":"001 · Şirket 1","reason":"devir","reasonText":"yıl sonu devri yapılıyor","runId":"devir-2026-432d16ae","since":"2026-12-02T15:43:35.297Z","by":{"id":"user-b4dc93f0-22ce-4a06-982a-07875986c72e","name":"Ofis yöneticisi"},"updateHold":false},"retryAfter":30}
+        
+        503 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 503
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async previewOf (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/fixtures/devir-d4b1-ortak.mjs:22:19)
+        async TestContext.<anonymous> (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/devir-d4b1-durma.test.mjs:137:25)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: değişmez tutmadı (yeni yılın kasa açılışı kopyada bozuldu): iş durur (degismez), kopyalar silindi, canlı aynen
+    not ok 16 - değişmez tutmadı (yeni yılın kasa açılışı kopyada bozuldu): iş durur (degismez), kopyalar silindi, canlı aynen
+      ---
+      duration_ms: 2.324574
+      type: 'test'
+      location: '/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/devir-d4b1-durma.test.mjs:133:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        ön izleme: 503 {"ok":false,"error":"“001 · Şirket 1” şirketinde yıl sonu devri yapılıyor; bu sırada kayıt girilemez. Birkaç dakika sonra yeniden deneyin.","code":"maintenance","maintenance":{"companyId":"sirket-001","label":"001 · Şirket 1","reason":"devir","reasonText":"yıl sonu devri yapılıyor","runId":"devir-2026-432d16ae","since":"2026-12-02T15:43:35.297Z","by":{"id":"user-b4dc93f0-22ce-4a06-982a-07875986c72e","name":"Ofis yöneticisi"},"updateHold":false},"retryAfter":30}
+        
+        503 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 503
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async previewOf (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/fixtures/devir-d4b1-ortak.mjs:22:19)
+        async TestContext.<anonymous> (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/devir-d4b1-durma.test.mjs:137:25)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: değişmez tutmadı (arşivin kasa satırı kopyada bozuldu): iş durur (degismez), kopyalar silindi, canlı aynen
+    not ok 17 - değişmez tutmadı (arşivin kasa satırı kopyada bozuldu): iş durur (degismez), kopyalar silindi, canlı aynen
+      ---
+      duration_ms: 2.9745
+      type: 'test'
+      location: '/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/devir-d4b1-durma.test.mjs:133:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        ön izleme: 503 {"ok":false,"error":"“001 · Şirket 1” şirketinde yıl sonu devri yapılıyor; bu sırada kayıt girilemez. Birkaç dakika sonra yeniden deneyin.","code":"maintenance","maintenance":{"companyId":"sirket-001","label":"001 · Şirket 1","reason":"devir","reasonText":"yıl sonu devri yapılıyor","runId":"devir-2026-432d16ae","since":"2026-12-02T15:43:35.297Z","by":{"id":"user-b4dc93f0-22ce-4a06-982a-07875986c72e","name":"Ofis yöneticisi"},"updateHold":false},"retryAfter":30}
+        
+        503 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 503
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async previewOf (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/fixtures/devir-d4b1-ortak.mjs:22:19)
+        async TestContext.<anonymous> (file:///tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/devir-d4b1-durma.test.mjs:137:25)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..17
+not ok 1 - D4b tur 1 — durma yolları: canlı dosya aynen, kopyalar silinir, kip kapanır, neden açık Türkçe
+  ---
+  duration_ms: 2843.301842
+  type: 'suite'
+  location: '/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut/test/devir-d4b1-durma.test.mjs:24:1'
+  failureType: 'subtestsFailed'
+  error: '16 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: D4b tur 1 — ön denetim DURDURUR: uygulayıcı BAŞLAMAZ (yedek yok, kip yok); önceki kesintiden kalan çalışma klasörü açılışta silinir
+    # Subtest: Açılış Olabilir onay bekleyen kayıt (S-2 = A): 409 Ön Denetim Devri Durdurdu + ön denetimin kendi iletisi; yedek alınmadı; canlı aynen
+    ok 1 - Açılış Olabilir onay bekleyen kayıt (S-2 = A): 409 Ön Denetim Devri Durdurdu + ön denetimin kendi iletisi; yedek alınmadı; canlı aynen
+      ---
+      duration_ms: 699.536845
+      type: 'test'
+      ...
+    # Subtest: açılışta: devir-calisma/ altındaki yarım klasör (önceki kesinti) silinir — yalnız devir çalışma kimliği biçimindeki klasör; başka klasöre dokunulmaz
+    ok 2 - açılışta: devir-calisma/ altındaki yarım klasör (önceki kesinti) silinir — yalnız devir çalışma kimliği biçimindeki klasör; başka klasöre dokunulmaz
+      ---
+      duration_ms: 882.736483
+      type: 'test'
+      ...
+    1..2
+ok 2 - D4b tur 1 — ön denetim DURDURUR: uygulayıcı BAŞLAMAZ (yedek yok, kip yok); önceki kesintiden kalan çalışma klasörü açılışta silinir
+  ---
+  duration_ms: 1582.630896
+  type: 'suite'
+  ...
+1..2
+# tests 19
+# suites 2
+# pass 3
+# fail 16
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4824.691206

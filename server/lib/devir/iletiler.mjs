@@ -155,6 +155,99 @@ export function onIzlemeBayatIletisi({ onIzlemeAni = "" } = {}) {
   });
 }
 
+// ---------- 2.5.2 D4b TUR 1 — devri UYGULAYAN kodun durma nedenleri (kopyada üret → doğrula; tasarım notu docs/devir/2.5.2-DEVAM/d4b1-tasarim.md) ----------
+// Kodlar tablonun anahtarıdır (makine alanı). Kalıcı test: test/devir-d4b1-ileti.test.mjs — tablodaki HER neden üretilir, dört alanı temiz (iletiDenetimi + tablo adı yok), adım adım.
+// Ön izlemenin bayatlaması (onIzlemeBayatIletisi) ve ön denetimin kendi maddeleri (preflight.mjs) aynen kullanılır; burada yalnız uygulayıcının YENİ nedenleri.
+const KOPYA_GUVENCE = "Verileriniz değişmedi; hazırlanan kopyalar silindi";
+const fileSize = bytes => {
+  const value = Number(bytes) || 0;
+  if (value >= 1024 ** 3) return `${MONEY.format(value / 1024 ** 3)} GB`;
+  return `${MONEY.format(value / 1024 ** 2)} MB`;
+};
+const DEVIR_UYGULAMA_NEDENLERI = Object.freeze({
+  "on-izleme-gerekli": () => ({
+    baslik: "Önce Ön İzleme Gerekli",
+    neOldu: "Devir, onaylanmış bir ön izleme olmadan başlatılmak istendi (ön izleme yok, bitmemiş ya da başka bir şirketin, tarihin veya Cari Bakiye Tipi'nin)",
+    neden: "Devir yalnız incelediğiniz ön izlemenin sayılarıyla yapılır",
+    neYapmali: ["Yıl Sonu Devri'nde Ön İzleme'yi başlatın", "Ön izleme bitince sayıları ve Devir Raporu'nu inceleyin", "Aynı şirket, tarih ve Cari Bakiye Tipi ile devri yeniden onaylayın"],
+    nereye: DEVIR_TARGETS.yilSonuDevri,
+    guvence: "Verileriniz değişmedi",
+  }),
+  "on-denetim": ({ adet = 0 } = {}) => ({
+    baslik: "Ön Denetim Devri Durdurdu",
+    neOldu: `Ön denetimde devri durduran ${countText(adet)} neden var (her biri aşağıda ayrıca yazılı)`,
+    neden: "Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı",
+    neYapmali: ["Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın", "Ön İzleme'yi yeniden başlatın", "Durduran neden kalmayınca devri yeniden onaylayın"],
+    nereye: DEVIR_TARGETS.yilSonuDevri,
+    guvence: "Verileriniz değişmedi",
+  }),
+  "devir-suruyor": ({ sirket = "" } = {}) => ({
+    baslik: "Başka Bir Devir Sürüyor",
+    neOldu: `${sirket ? `“${sirket}” şirketinde ` : ""}şu anda bir yıl sonu devri yapılıyor`,
+    neden: "Aynı anda yalnız bir devir yapılır; iki devir aynı yedek ve dosya işlemlerini paylaşır",
+    neYapmali: ["Süren devrin bitmesini bekleyin", "Devir bitince bu şirketin devrini yeniden başlatın"],
+    nereye: DEVIR_TARGETS.yilSonuDevri,
+    guvence: "Verileriniz değişmedi",
+  }),
+  bakimda: ({ sirket = "" } = {}) => ({
+    baslik: "Şirket Bakımda",
+    neOldu: `${sirket ? `“${sirket}” şirketi` : "Şirket"} şu anda bakımda (devir, devri yenileme ya da devri geri alma sürüyor)`,
+    neden: "Bakımdaki şirkette yeni devir başlatılmaz",
+    neYapmali: ["Süren işlemin bitmesini bekleyin", "Yönetim › Sistem'de bakımın bittiğini görünce devri yeniden başlatın"],
+    nereye: DEVIR_TARGETS.yilSonuDevri,
+    guvence: "Verileriniz değişmedi",
+  }),
+  "disk-dolu": ({ gerekBayt = 0, bosBayt = null } = {}) => ({
+    baslik: "Diskte Yer Yok",
+    neOldu: gerekBayt
+      ? `Devir için diskte en az ${fileSize(gerekBayt)} boş yer gerekiyor${bosBayt !== null ? `, ${fileSize(bosBayt)} var` : ""}`
+      : "Devir kopyaları hazırlanırken disk doldu",
+    neden: "Devir önce şirket dosyasının iki kopyasını hazırlar; yer yetmezse kopyalar tamamlanamaz, devir durdu",
+    neYapmali: ["Programın kurulu olduğu diskte yer açın (gereksiz dosyaları silin ya da başka diske taşıyın)", "Yer açtıktan sonra devri yeniden başlatın"],
+    nereye: DEVIR_TARGETS.yilSonuDevri,
+    guvence: KOPYA_GUVENCE,
+  }),
+  degismez: ({ adlar = [] } = {}) => ({
+    baslik: "Devir Denetimi Tutmadı",
+    neOldu: `Hazırlanan kopyalarda devrin denetimi tutmadı${adlar.length ? `: ${listText(adlar.slice(0, 5))}${adlar.length > 5 ? ` ve ${countText(adlar.length - 5)} denetim daha` : ""}` : ""}`,
+    neden: "Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı",
+    neYapmali: ["Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın", "Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin", "Sorun sürerse Devir Raporu'nu destek ekibine iletin"],
+    nereye: DEVIR_TARGETS.mutabakatTesti,
+    guvence: KOPYA_GUVENCE,
+  }),
+  kesinti: () => ({
+    baslik: "Devir Yarıda Kesildi",
+    neOldu: "Devir kopyaları hazırlanırken işlem beklenmedik biçimde durdu (program kapandı ya da bilgisayar yeniden başladı)",
+    neden: "Yarım kalan kopya kullanılmaz; devir uygulanmadı",
+    neYapmali: ["Programı açık tutup devri yeniden başlatın", "Sorun sürerse destek ekibine haber verin"],
+    nereye: DEVIR_TARGETS.yilSonuDevri,
+    guvence: KOPYA_GUVENCE,
+  }),
+  "yazim-reddedildi": () => ({
+    baslik: "Açılış Kayıtları Yazılamadı",
+    neOldu: "Yeni yılın açılış kayıtları kopyaya yazılırken bir kayıt programın kuralına uymadı",
+    neden: "Eksik yazılan açılış yeni yılın bakiyelerini bozar; devir uygulanmadı",
+    neYapmali: ["Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın", "Ön İzleme'yi yeniden başlatın", "Sorun sürerse destek ekibine haber verin"],
+    nereye: DEVIR_TARGETS.mutabakatTesti,
+    guvence: KOPYA_GUVENCE,
+  }),
+  beklenmeyen: () => ({
+    baslik: "Devir Tamamlanamadı",
+    neOldu: "Devir kopyaları hazırlanırken beklenmeyen bir sorun çıktı",
+    neden: "Sonucu bilinmeyen devir uygulanmaz",
+    neYapmali: ["Devri yeniden başlatın", "Sorun sürerse Mutabakat Testi'ni çalıştırın ve sonucunu destek ekibine iletin"],
+    nereye: DEVIR_TARGETS.yilSonuDevri,
+    guvence: KOPYA_GUVENCE,
+  }),
+});
+/** Uygulayıcının durma nedenleri (kodlar). */
+export const DEVIR_UYGULAMA_KODLARI = Object.freeze(Object.keys(DEVIR_UYGULAMA_NEDENLERI));
+/** Devri UYGULAYAN kodun (D4b) durma nedeni → dört alanlı ileti. Bilinmeyen kod → "beklenmeyen". ayrinti: nedene özgü değerler (adet, şirket, bayt, denetim adları). */
+export function devirUygulamaIletisi(kod, ayrinti = {}) {
+  const key = Object.hasOwn(DEVIR_UYGULAMA_NEDENLERI, kod) ? kod : "beklenmeyen";
+  return devirIletisi({ kod: key, seviye: "durdurur", ...DEVIR_UYGULAMA_NEDENLERI[key](ayrinti || {}) });
+}
+
 // Yasak kalıplar (kullanıcıya giden metinde): değer sızıntısı, iç kod biçimi, yığın izi, İngilizce iletiler, ISO tarih, nokta ondalıklı tutar.
 const FORBIDDEN = [
   [/\bundefined\b/i, "undefined"],

@@ -1,0 +1,42 @@
+{
+ "K": "2025-12-31",
+ "today": "2026-10-10",
+ "yukBasta": "1.65 2.34 3.20 1/146 29920",
+ "yukSonda": "1.28 2.09 3.06 5/156 30279",
+ "gocMs": 22273,
+ "toplamMs": 45541,
+ "asamalar": [
+  [
+   "kopya",
+   946
+  ],
+  [
+   "plan",
+   17437
+  ],
+  [
+   "arsiv",
+   25089
+  ],
+  [
+   "yeni-yil",
+   28401
+  ],
+  [
+   "degismez",
+   45350
+  ]
+ ],
+ "isParcacigiSureleri": null,
+ "olayDongusuEnCokMs": 108,
+ "olayDongusuP99Ms": 12,
+ "paraSatiri": 0,
+ "yazilan": null,
+ "budamaYeniYil": null,
+ "degismezler": [],
+ "hata": {
+  "neden": "degismez",
+  "ileti": "degismez",
+  "ayrinti": "{\"degismezler\":[{\"kod\":\"arsiv-k-sonrasi-madde\",\"ad\":\"Arşivde Kesim Gününden Sonra Ana Defter Maddesi Yok\",\"dosya\":\"arsiv\",\"kabul\":true,\"ok\":false,\"ayrinti\":{\"madde\":302}},{\"kod\":\"devirli-devirsiz\",\"ad\":\"Hesap Bazında Devirli = Devirsiz (Tek Borç Sırasına Bağlı Olmayan Hesaplar)\",\"dosya\":\"yeni-yil\",\"kabul\":true,\"ok\":false,\"ayrinti\":{\"farklar\":[{\"anahtar\":\"102|102.00|\",\"hesap\":\"102\",\"beklenenMinor\":398961341,\"bulunanMinor\":290320376,\"farkMinor\":-108640965},{\"anahtar\":\"108|108.00|\",\"hesap\":\"108\",\"beklenenMinor\":5583243327,\"bulunanMinor\":235333720,\"farkMinor\":-5347909607},{\"anahtar\":\"153||\",\"hesap\":\"153\",\"beklenenMinor\":35000508781,\"bulunanMinor\":35000508146,\"farkMinor\":-635}],\"adet\":3}},{\"kod\":\"mutabakat-arsiv\",\"ad\":\"Mutabakat Testi (Arşiv)\",\"dosya\":\"arsiv\",\"kabul\":true,\"ok\":false,\"ayrinti\":{\"kirmizi\":[{\"kod\":\"bank:event:bacc-5a6e999e-b8b6-4119-95f1-8de69e0e1262\",\"ad\":\"İşlem Başlığı (kopya = satır) (GAR-TL · Ana TL Hesabı T11)\",\"adet\":5},{\"kod\":\"bank:event:bacc-75b66dce-ca76-4a92-aa1c-886a3c7fe4be\",\"ad\":\"İşlem Başlığı (kopya = satır) (ZIR-TL · Ana TL Hesabı T11)\",\"adet\":3},{\"kod\":\"cheque:collections\",\"ad\":\"Tahsildeki Çek ve Senetler (101.02 + 121.02 = bankaya tahsile verilen evrak)\",\"adet\":5}]}}],\"sonuc\":{\"calisma\":\"devir-2025-29d06dd6\",\"plan\":{\"veriSurumu\":\"953f4093e5685148d577672b\",\"K\":\"2025-12-31\",\"acilisGunu\":\"2026-01-01\",\"secenek\":\"borc-alacak\"},\"arsiv\":{\"budama\":{\"invoice_lines\":11448,\"invoices\":6561,\"bank_lines\":270,\"payments\":783,\"cash_entries\":2052,\"account_entries\":20525,\"stock_moves\":15795,\"plan_entries\":1566,\"fin_events\":838,\"vat_offsets\":0,\"invoice_offsets\":0,\"plan_imports\":0,\"ledger_vouchers\":0,\"ledger_voucher_lines\":0,\"cheque_collections\":21,\"cheque_events\":3942,\"cheques\":1944,\"cheques.durum\":648,\"doubtful_provisions\":8,\"doubtful_receivables\":18,\"doubtful_receivables.kapanis\":0,\"plan_items\":9693,\"plans\":2511,\"plans.kapanis\":351,\"pos_items\":0,\"pos_sales\":0,\"pos_items.durum\":0},\"fisler\":[{\"id\":\"lv-07172ac5-114a-4943-b902-e15b726757df\",\"no\":\"Fiş 2025-000001"
+ }
+}
