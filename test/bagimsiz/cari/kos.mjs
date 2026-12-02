@@ -163,6 +163,12 @@ async function kos(senaryo) {
       P[`adim:${adim.id}:alan`] = r.data?.field ?? "yok";
     }
   };
+  // 2.5.1 cari sürücü eşlemesi (KARARLAR.md §45 Y33-2 (a) — "ret kümesi: tür + neden kodu"; yalnız `fatura_iptal` ve `iade`): `adim:<id>:neden` programın ret yanıtının KOD alanından
+  // (ileti metninden DEĞİL): "doubtful-writeoff-balance" (Değersiz Alacak yüzünden eksiye düşüren iptal / iade — Değersiz sınırı tur 2'nin kodu, lib/bank/doubtful.mjs writeOffBalanceGuard)
+  // → "S-DKM2-2"; başka kodlu ret → "kod:<kod>"; kabul → "yok". Kâhin anahtarı yalnız S-DKM2-2 reddinde yazar (öbür adımlarda denetim yok).
+  const nedenYaz = (adim, r) => {
+    P[`adim:${adim.id}:neden`] = r.status === 200 ? "yok" : r.data?.code === "doubtful-writeoff-balance" ? "S-DKM2-2" : `kod:${r.data?.code ?? "yok"}`;
+  };
   // /3: hareketin cari kimliği — POST yanıtından sonra cari kartından `note` (= adım id) ile bulunur
   const hareketKaydet = async (ad, cariAd, bul) => {
     const r = await api("GET", `/api/workspace/accounts/${ids.cari[cariAd]}`);
@@ -497,7 +503,45 @@ async function kos(senaryo) {
         case "degersiz": {
           // KS7 / PLAN §3.11b/3: Değersiz Alacak Yaz — POST …/doubtful/:id/write-off {amount, date}
           const sp = ids.supheli?.[a.supheli] || {};
-          durum(a, await api("POST", `/api/workspace/accounts/${ids.cari[sp.cari]}/doubtful/${sp.id}/write-off`, { amount: tlMetin(kurusOf(a.tutar)), date: t }));
+          const r = await api("POST", `/api/workspace/accounts/${ids.cari[sp.cari]}/doubtful/${sp.id}/write-off`, { amount: tlMetin(kurusOf(a.tutar)), date: t });
+          durum(a, r);
+          // 2.5.1 cari sürücü eşlemesi (KARARLAR.md §45 Y33-2 (b) `degersiz_sil` için; yalnız kimlik okuma — istek aynı): bu yazımla doğan Değersiz Alacak satırının cari hareketi
+          // kimliği (`entryId`) yanıtın kaydındaki `writeOffs` listesinden — daha önce bu sürücünün gördüğü satırlar dışındaki TEK satır (aynı kayıtta iki Değersiz / silinip yeniden
+          // yazılan Değersiz). Okunamazsa kimlik boş kalır; okuma hatası yalnız `degersiz_sil` bu satırı isterse yazılır (bu adımın sonucu değişmez).
+          if (r.status === 200) {
+            const gorulen = new Set(Object.values(ids.degersizSatir || {}).map(x => x.entryId).filter(Boolean));
+            const yeni = (Array.isArray(r.data?.record?.writeOffs) ? r.data.record.writeOffs : []).filter(w => w?.entryId && !gorulen.has(w.entryId));
+            (ids.degersizSatir ||= {})[a.id] = { entryId: yeni.length === 1 ? yeni[0].entryId : null, supheli: a.supheli, okunan: yeni.length };
+          }
+          break;
+        }
+        case "degersiz_sil": {
+          // 2.5.1 cari sürücü eşlemesi (KARARLAR.md §45 Y33-2 (b)): Değersiz Alacak satırını sil — cari kartı → Şüpheli Alacak → kaydın Değersiz satırındaki × düğmesi
+          // (istemci hof-accounts.js doubtfulDelete) = DELETE /api/workspace/accounts/:id/doubtful/:did/write-offs/:entryId. Satır `degersiz` adımının yanıtından (ids.degersizSatir);
+          // Değersiz adımı programda reddedildiyse satır yoktur → istek boş kimlikle gider, programın reddi okunur ('ret'); kabul edildiği hâlde kimlik okunamadıysa OKUMA HATASI (ders 4).
+          const d = ids.degersizSatir?.[a.degersiz];
+          const sp = ids.supheli?.[d?.supheli ?? senaryo.adimlar.find(x => x.id === a.degersiz)?.supheli] || {};
+          if (P[`adim:${a.degersiz}:durum`] === "ok" && !d?.entryId) hatalar.push(`${a.id}: silinecek Değersiz Alacak satırının kimliği okunamadı (${a.degersiz} yanıtında ${d?.okunan ?? "?"} yeni satır)`);
+          durum(a, await api("DELETE", `/api/workspace/accounts/${ids.cari[sp.cari]}/doubtful/${sp.id}/write-offs/${encodeURIComponent(d?.entryId || "yok")}`));
+          break;
+        }
+        case "supheli_sil": {
+          // 2.5.1 cari sürücü eşlemesi (KARARLAR.md §45 Y33-3): Şüpheli Alacak kaydını sil — cari kartı → Şüpheli Alacak → kaydın Sil düğmesi (hof-accounts.js doubtfulDelete, kayıt
+          // hatası; Silinenler'e) = DELETE /api/workspace/accounts/:id/doubtful/:did. Kayıt `supheli_al` adımının yanıtından (ids.supheli, kayıt ADIYLA — tutarla / sırayla değil).
+          const sp = ids.supheli?.[a.supheli] || {};
+          const alAdimi = senaryo.adimlar.find(x => x.islem === "supheli_al" && x.ad === a.supheli);
+          if (alAdimi && P[`adim:${alAdimi.id}:durum`] === "ok" && !sp.id) hatalar.push(`${a.id}: silinecek şüpheli kaydın kimliği okunamadı (${a.supheli})`);
+          durum(a, await api("DELETE", `/api/workspace/accounts/${ids.cari[sp.cari]}/doubtful/${encodeURIComponent(sp.id || "yok")}`));
+          break;
+        }
+        case "mahsup": {
+          // 2.5.1 cari sürücü eşlemesi (KARARLAR.md §45 Y33-5): Mahsup Et — satış faturasının kartı → "Mahsup Et" → Karşı Belge = aynı carinin alış faturası, Mahsup Tutarı, Tarih
+          // (istemci hof-invoices.js offsetForm) = POST /api/workspace/invoices/:satış/offsets {counterType: "invoice", counterId: <alış>, amount, date, note}. Program TEK mahsup fişi
+          // yazar (kâhinin iki para dışı bağı); fişin yönü formun açıldığı fatura (`fatura`) → karşı belge (`karsi`). Yanıt kodu + gövde durum()'da (ders 3).
+          const r = await api("POST", `/api/workspace/invoices/${ids.fatura[a.fatura]}/offsets`, { counterType: "invoice", counterId: ids.fatura[a.karsi], amount: tlMetin(kurusOf(a.tutar)), date: t, note: a.id });
+          durum(a, r);
+          if (r.status === 200) (ids.mahsup ||= {})[a.id] = r.data?.offsetId;
+          ham[`mahsup:${a.id}`] = { http: r.status, offsetId: r.data?.offsetId, ...(r.status === 200 ? { satisAcik: r.data?.open } : { yanit: r.data }) };
           break;
         }
         case "cari_kalem_odendi": {
@@ -642,6 +686,7 @@ async function kos(senaryo) {
           const payment = a.geri === "nakit" ? { cash: [{ amount: tlMetin(iadeTutar), method: "cash", lineKey: "g1" }] } : {};
           const r = await api("POST", "/api/workspace/invoices", { kind: "sale_return", originalId: asil?.id, issueDate: t, lines: [{ originLineId: asil?.lines?.[0]?.id, qty: adet }], payment, ...(a.geri ? { cashForce: true, similarOk: true } : {}) });
           durum(a, r);
+          nedenYaz(a, r);
           ids.fatura[a.ad] = r.data?.id;
           ids.faturaCari[a.ad] = ids.faturaCari[a.fatura];
           ids.faturaTur[a.ad] = "iade";
@@ -773,7 +818,9 @@ async function kos(senaryo) {
           break;
         }
         case "fatura_iptal": {
-          durum(a, await api("POST", `/api/workspace/invoices/${ids.fatura[a.fatura]}/cancel`, { reason: "Kâhin denemesi" }));
+          const r = await api("POST", `/api/workspace/invoices/${ids.fatura[a.fatura]}/cancel`, { reason: "Kâhin denemesi" });
+          durum(a, r);
+          nedenYaz(a, r);
           break;
         }
         case "kart_kapat":
@@ -946,7 +993,9 @@ async function kos(senaryo) {
             // KS4: Tablodaki Nakit Akışı'nda Kasa sütunu var mı (yönetici gözüyle)
             P[`${k}:nakit:kasaSutunu`] = tot ? (kasaAlani(tot.cashIn) === "yok" && kasaAlani(tot.cashOut) === "yok" ? "yok" : "var") : "okunamadı";
             const kr = await api("GET", `/api/workspace/cash?${aralik}&method=cash`);
-            if (kr.data?.totals) Object.assign(P, { [`${k}:kasaRapor:giris`]: kurus(kr.data.totals.in), [`${k}:kasaRapor:cikis`]: kurus(kr.data.totals.out) });
+            // 2.5.1 cari sürücü eşlemesi (d71 — yıl dönümünü geçen ilk elle senaryo): süzgeçli Kasa raporunun dönem giriş / çıkışı yanıtın `period` alanında (Kasa ekranı
+            // "Tahsilat · <dönem>" göstergesi data.period.in); `totals` BÜTÜN hareketlerin toplamıdır (süzgeçsiz) — önceki okuma tek yıllık senaryolarda aynı sayıyı veriyordu.
+            if (kr.data?.period) Object.assign(P, { [`${k}:kasaRapor:giris`]: kurus(kr.data.period.in), [`${k}:kasaRapor:cikis`]: kurus(kr.data.period.out) });
             else hatalar.push(`${k} Kasa raporu okunamadı (${kr.status})`);
             // /2 B4b (K4): dört rapor aynı satır borcu (geniş dönem); Tahsilat Takvimi /dues (pencere), Vade Takip toplamı, Nakit Akışı Beklenen
             const genis = "from=2000-01-01&to=2099-12-31";

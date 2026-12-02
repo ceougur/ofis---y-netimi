@@ -1,0 +1,46 @@
+üretici: 20/20 aynı dizi
+  YENİ d38-c5-s128-ozge-kalemli-kart adim:km15:durum
+  YENİ d38-c5-s128-ozge-kalemli-kart k1:cari:M15:acikEsitBakiye
+  YENİ d38-c5-s128-ozge-kalemli-kart k1:cari:M15:acikToplam
+  YENİ d38-c5-s128-ozge-kalemli-kart k1:cari:M15:gecikmis
+  YENİ d38-c5-s128-ozge-kalemli-kart k1:fatura:M15T:acik
+  YENİ d38-c5-s128-ozge-kalemli-kart k1:hareket:m15x:beklenen
+  YENİ d38-c5-s128-ozge-kalemli-kart k1:hareket:m15x:kalan
+  YENİ d38-c5-s128-ozge-kalemli-kart k1:hareket:m15x:vade
+  YENİ d38-c5-s128-ozge-kalemli-kart k1:projeksiyon:hareket:m15x
+  YENİ d38-c5-s128-ozge-kalemli-kart k1:takvim:hareket:m15x
+  YENİ d38-c5-s128-ozge-kalemli-kart k1:vadeTakip:hareket:m15x
+  BELİRSİZ farkı d38-c5-s128-ozge-kalemli-kart
+  YENİ d40-c5-s130-sus-bilinen-sinir k1:cari:Q8:acikEsitBakiye
+  YENİ d40-c5-s130-sus-bilinen-sinir k1:cari:Q8:acikToplam
+  YENİ d40-c5-s130-sus-bilinen-sinir k1:cari:Q8:gecikmis
+  YENİ d40-c5-s130-sus-bilinen-sinir k1:fatura:Q8B:acik
+  YENİ d40-c5-s130-sus-bilinen-sinir k1:fatura:Q8F:acik
+  YENİ d40-c5-s130-sus-bilinen-sinir k1:fatura:Q8F:gosterilen
+  YENİ d40-c5-s130-sus-bilinen-sinir k1:fatura:Q8F:kartta
+  YENİ d40-c5-s130-sus-bilinen-sinir k1:fatura:Q8F:liste:gosterilen
+  YENİ d40-c5-s130-sus-bilinen-sinir k1:fatura:Q8F:liste:taksitte
+  YENİ d40-c5-s130-sus-bilinen-sinir k1:fatura:Q8F:taksitte
+  YENİ d40-c5-s130-sus-bilinen-sinir k1:hareket:q8x:beklenen
+  YENİ d40-c5-s130-sus-bilinen-sinir k1:hareket:q8x:kalan
+  YENİ d40-c5-s130-sus-bilinen-sinir k1:hareket:q8x:vade
+  YENİ d40-c5-s130-sus-bilinen-sinir k1:kart:KQ8:kalan
+  YENİ d40-c5-s130-sus-bilinen-sinir k1:kart:KQ8:odenen
+  YENİ d40-c5-s130-sus-bilinen-sinir k1:kart:KQ8:taksit1:odenen
+  YENİ d40-c5-s130-sus-bilinen-sinir k1:kart:KQ8:taksit2:odenen
+  YENİ d40-c5-s130-sus-bilinen-sinir k1:kart:KQ8:taksit3:odenen
+  YENİ d40-c5-s130-sus-bilinen-sinir k1:projeksiyon:hareket:q8x
+  YENİ d40-c5-s130-sus-bilinen-sinir k1:takvim:fatura:Q8F
+  YENİ d40-c5-s130-sus-bilinen-sinir k1:takvim:hareket:q8x
+  YENİ d40-c5-s130-sus-bilinen-sinir k1:vadeTakip:hareket:q8x
+  BELİRSİZ farkı d40-c5-s130-sus-bilinen-sinir
+  BELİRSİZ farkı d67-c5c-m28-sk60-netlesmis-hedef
+eski kurallar: 466/466 bayt bayt aynı
+2.5.0: 141 senaryo · eski 83107 denetim · yeni 83140 · değişen 0 · kalkan 0 · yeni 33 · yalnız etiketi değişen 0 · belirsiz farkı 3
+BEKLENMEYEN 36
+# tests 142
+# pass 141
+# fail 1
+141/142 denetim geçti
+
+[kanit] kc33-g3-UTC: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 141/142 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit 088bc0d · linux 6.18.44-fc-v880 x64 · Node v22.23.4

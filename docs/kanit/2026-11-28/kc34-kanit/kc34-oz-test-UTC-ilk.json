@@ -1,0 +1,38 @@
+{
+  "ad": "kc34-oz-test-UTC-ilk",
+  "komut": "python3 -I test/bagimsiz/cari/oz-test.py",
+  "commit": "df95c17b994f1d6cafd393b9ca786347bb3ff479",
+  "dal": "worktree-agent-ae86663508a9630eb",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v880 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-11-28T05:32:17.542Z",
+  "sure_sn": 335,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 17255,
+    "gecen": 17254,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "d69-c5c-dkm2-2-degersiz-iptal-iade.json adım b14i2 (fatura_iptal) S-DKM2-2 reddi — saf koşul tutuyor, bakiye aynı önce 142355 · sonra 142355 · Δ 0 · ΣD 200000",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc34-b34/kanit/2026-11-28/kc34-oz-test-UTC-ilk.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ae86663508a9630eb",
+  "ham_cikti_sha256": "eb11b50d04d1589ab1a442dd7c95330ae44b4e304d8d2617c63718779ee28366",
+  "ham_cikti_bayt": 54966
+}

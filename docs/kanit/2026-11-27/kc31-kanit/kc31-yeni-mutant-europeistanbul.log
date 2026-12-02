@@ -1,0 +1,25 @@
+  mutasyon 376 (2.5.1 C43 (3.1 yok): hatırlatma tutarı ve alıcısı yalnız taksit kartlarının gecikmişinden (2.5.0 kuralı)): YAKALANDI — ilk: d63-c5c-hatirlatma-kime k1:hatirlatma:A:gider
+  mutasyon 377 (2.5.1 C43 (S-C5C-1 B): vadesi yazılmamış kalem hatırlatmaya hiç girmez): YAKALANDI — ilk: d63-c5c-hatirlatma-kime k1:hatirlatma:A:gider
+  mutasyon 378 (2.5.1 C43 (1.2 / M1f B): vade günü gecikmiş sayılır (hatırlatmada)): YAKALANDI — ilk: d63-c5c-hatirlatma-kime k1:hatirlatma:Q:gider
+  mutasyon 379 (2.5.1 C43 (S-C5C-2 B): Diğer türü elenir ('Müşteri Değil')): YAKALANDI — ilk: d63-c5c-hatirlatma-kime k1:hatirlatma:R:gider
+  mutasyon 380 (2.5.1 C43 (S-C5C-3 B): tedarikçi elle eklenince gider): YAKALANDI — ilk: d63-c5c-hatirlatma-kime k1:hatirlatma:E:gider
+  mutasyon 381 (2.5.1 C43 (S72 B): söz günü gider (söz yalnız ertesi günden önce sürer)): YAKALANDI — ilk: d63-c5c-hatirlatma-kime k1:hatirlatma:K:gider
+  mutasyon 382 (2.5.1 C43 (2.2 okuması yok): şüpheli kaydı kapandıktan sonra da 'Şüpheli Alacağı Var'): YAKALANDI — ilk: d63-c5c-hatirlatma-kime k1:hatirlatma:H:gider
+  mutasyon 383 (2.5.1 C43 (S17 / 3.4 B): elle seçilen şüpheli caride şüpheli tutar da iletiye girer): YAKALANDI — ilk: d63-c5c-hatirlatma-kime k1:hatirlatma:G:vade
+  mutasyon 384 (2.5.1 C43 (3.2 öneri B): {{3}} şüpheliye alınmış kalemin vadesi de sayılır): YAKALANDI — ilk: d63-c5c-hatirlatma-kime k1:hatirlatma:G:vade
+  mutasyon 385 (2.5.1 C43 (S220 / 3.3 B): kapatılmış kartın Borçta Kalsın kalanı iki kez sayılır): YAKALANDI — ilk: d63-c5c-hatirlatma-kime k1:hatirlatma:Q:tutar
+  mutasyon 386 (2.5.1 C43 (2.5 B): neden sırası karışık (Ödeme Sözü Şüpheli'den, Gecikmiş Borç Yok Tedarikçi'den önce)): YAKALANDI — ilk: d63-c5c-hatirlatma-kime k1:hatirlatma:T:neden
+  mutasyon 387 (2.5.1 C43 (S-C5C-4 B): yeni Mevcut Borç kartının sınırı öbür kartların KENDİ hesabından (tutar − kendi tahsilatları)): YAKALANDI — ilk: d64-c5c-s260-yeni-kart-siniri adim:sak2:durum
+  mutasyon 388 (2.5.1 C43 (3.2 öneri B): kısmen ödenmiş kalemin vadesi {{3}}'e girmez): YAKALANDI — ilk: d63-c5c-hatirlatma-kime k1:hatirlatma:D3:vade
+  mutasyon 389 (2.5.1 C43 ((5) / 2.4 B): hatırlatma tutarı net borçla sınırlanmaz (karşı yönlü kalem düşülmez)): YAKALANDI — ilk: d63-c5c-hatirlatma-kime k1:hatirlatma:D3:tutar
+  mutasyon 390 (2.5.1 C43 (S73 B): söz yalnız kendi kalemini kapsar — öbür gecikmiş kalemle gider): YAKALANDI — ilk: d63-c5c-hatirlatma-kime k1:hatirlatma:I:gider
+  mutasyon 391 (2.5.1 C43 (S7-a B): elle seçilen şüpheli caride şüphesiz gecikmiş 0 iken de gider): YAKALANDI — ilk: d63-c5c-hatirlatma-kime k1:hatirlatma:Z:gider
+  mutasyon 392 (2.5.1 C43 (S-C5C-10 B): {{5}} şüpheli hariç bakiye): YAKALANDI — ilk: d63-c5c-hatirlatma-kime k1:hatirlatma:G:bakiye
+  mutasyon 393 (2.5.1 C43 (bilgi satırı (a) B): vadesiz kalemi olan HER giden sayılır): YAKALANDI — ilk: d63-c5c-hatirlatma-kime k1:hatirlatma:bilgi:vadesiz
+  mutasyon 394 (2.5.1 C43 (7.2 B): 'yeni' 2.5.0 kuralına bakmadan bütün gidenler): YAKALANDI — ilk: d63-c5c-hatirlatma-kime k1:hatirlatma:bilgi:yeni
+  mutasyon 395 (2.5.1 C43 (SK-56 SUS yok): kapanmış kalemdeki süren söz A okumasıyla değerle yazılır — SUS kuralı): YAKALANDI — ilk: d65-c5c-sus-sk56-sk57 k1:hatirlatma:AB:gider
+  mutasyon 396 (2.5.1 C43 (Y31-8 B): alacak yönlü (Ödenecek) kayıttaki söz de 'Ödeme Sözü Var'): YAKALANDI — ilk: d63-c5c-hatirlatma-kime k1:hatirlatma:AC:neden
+# tests 21
+# pass 21
+# fail 0
+21/21 denetim geçti

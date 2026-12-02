@@ -1,0 +1,30 @@
+d69-c5c-dkm2-2-degersiz-iptal-iade: 266/292 tuttu · YAPIM AŞAMASI 21 (AYRIŞTIRILMADI 21)
+  2.5.0 kararıyla değişen beklenti: 106 denetim · farkların 0/5'i bu sınıfta — SINIF DIŞI 5
+  ✗ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] adim:b14i1:neden: program "tuttu" · kâhin "S-DKM2-2" (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program "kod:ledger-integrity"))
+  ✗ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] adim:b14i2:neden: program "tuttu" · kâhin "S-DKM2-2" (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program "kod:ledger-integrity"))
+  ✗ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] adim:b15i:neden: program "tuttu" · kâhin "S-DKM2-2" (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program "kod:ledger-integrity"))
+  ✗ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] adim:b1i:neden: program "tuttu" · kâhin "S-DKM2-2" (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program "kod:ledger-integrity"))
+  ✗ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] adim:b6i:neden: program "tuttu" · kâhin "S-DKM2-2" (YAPIM AŞAMASI KAPANDI — listeden silin (AYRIŞTIRILMADI; liste program "kod:ledger-integrity"))
+d70-c5c-dkm2-3-supheli-sil: 42/42 tuttu
+  2.5.0 kararıyla değişen beklenti: 8 denetim · farkların 0/0'i bu sınıfta
+d71-c5c-mahsup-kilit-komsular: 309/357 tuttu · YAPIM AŞAMASI 48 (AYRIŞTIRILMADI 42, Ç7b 6)
+  2.5.0 kararıyla değişen beklenti: 194 denetim · farkların 0/0'i bu sınıfta
+  liste mutasyonu 1 (senaryo adı yok sayılır): YAKALANDI
+  liste mutasyonu 2 (alt dizgi (joker) eşleşmesi): YAKALANDI
+  liste mutasyonu 3 (program değeri karşılaştırılmaz): YAKALANDI
+  liste mutasyonu 4 (kapanan kayıt denetlenmez): YAKALANDI
+  liste mutasyonu 5 (kâhin beklentisi karşılaştırılmaz): YAKALANDI
+  yapım aşaması listesi mutasyonu 1 (senaryo adı yok sayılır): YAKALANDI
+  yapım aşaması listesi mutasyonu 2 (alt dizgi (joker) eşleşmesi): YAKALANDI
+  yapım aşaması listesi mutasyonu 3 (program değeri karşılaştırılmaz): YAKALANDI
+  yapım aşaması listesi mutasyonu 4 (kapanan kayıt denetlenmez): YAKALANDI
+  yapım aşaması listesi mutasyonu 5 (kâhin beklentisi karşılaştırılmaz): YAKALANDI
+
+GEÇERSİZ DENETİM (2.4.5 kararıyla; --legacy'de koşar — KARARLAR.md §8 C0): 0 denetim, 0 senaryo
+
+ATLANAN (2.4.5 kararıyla geçersiz — --legacy ile koşar): 0
+
+2.5.0 KARARIYLA DEĞİŞEN BEKLENTİ (KARARLAR.md §13; 2.4.9 kâhinine göre): 308 denetim, 3 senaryo · programla farkların 0'i bu sınıfta, 5'i SINIF DIŞI
+
+ÖZET [2.5.0]: 3 senaryo, 691 denetim, 5 fark (BULGU 0), 0 bilinen sınır (BILINEN.json; başarısız sayılmaz), 69 yapım aşaması (YAPIM-ASAMASI.json; paketlere göre: AYRIŞTIRILMADI 63, Ç7b 6; 69 denetim + 0 okuma hatası; geçti de başarısız da sayılmaz — yayın adayında liste BOŞ olmalı), 0 okuma hatası, 0 yakalanmayan mutasyon, 0 atlanan senaryo. Ham çıktı: /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kseml/cikti-mut6
+617/622 denetim geçti (69 yapım aşaması ayrı sayıldı — 69 denetim + 0 okuma hatası; geçti sayılmadı)

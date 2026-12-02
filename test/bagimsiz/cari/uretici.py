@@ -5,6 +5,8 @@
   python3 -I test/bagimsiz/cari/uretici.py --tohum 3 --islem 60 > senaryo.json
   python3 -I test/bagimsiz/cari/uretici.py --tur s1 --tohum 3 --islem 60 > senaryo.json   # /3 (2.4.5 madde 6, S1 + K6.1–K6.4)
   python3 -I test/bagimsiz/cari/uretici.py --tur m2 --tohum 3 --islem 120 > senaryo.json  # bakım 30 (§42): Değersiz sınırı sınıfı (girdi §3 madde 13)
+  python3 -I test/bagimsiz/cari/uretici.py --tur c5c --tohum 3 --islem 120 > senaryo.json # bakım 31 (§43): Ödeme Hatırlatma alıcı işlevi
+  python3 -I test/bagimsiz/cari/uretici.py --tur m28 --tohum 3 --islem 120 > senaryo.json # bakım 32 (§44): kilit sınırında bağ
 
 --tur s1 (24.10.2026, 2.4.5 kâhini): iki müşteri (D, E) + bir tedarikçi (S); Açılış Bakiyesi (vadeli/vadesiz, tedarikçide alacak yönlü), satış ve alış
 faturaları, elle Borç / Alacak (Vade Tarihi, Beklenen Ödeme Tarihi; ara sıra kaydın tarihinden önce ya da biçimsiz → 400 beklenir), KS7 bağsız kapatıcılar (faturasız stok
@@ -548,11 +550,211 @@ def uret_m2(tohum, islem):
     return sen
 
 
+def uret_c5c(tohum, islem):
+    """Bakım 31 (§43; girdi §3 "rastgele üreticiye uygun sınıflar"): her bölüm YENİ bir cari (müşteri / tedarikçi / Diğer); taksitsiz satış faturası, vadeli / vadesiz elle Borç (bugüne yakın
+    Vade ve Ödeme Sözü günleri — sınır günleri), bağsız tahsilat, Şüpheliye Al (+ ara sıra kapatan tahsilat ya da Değersiz), Mevcut Borç kartı + Taksit Tahsilatı (+ ara sıra Borçta Kalsın),
+    alış faturası, verilen avans, Pasife Al. Son kontrol bütün carilerle `hatirlatma` (elle ve WhatsApp tarafı nedenleri rastgele). Değişmezler oz-test.py §11'de. Adımların geçerliliği kâhinin
+    kendi ret kurallarına bırakılır (reddedilen adım senaryoda kalır)."""
+    rnd = random.Random(tohum * 7919 + 31)
+    bugun = date(2026, 10, 8)
+    adimlar, kartlar = [], []
+    sen = {"dil": M.DIL, "ad": "rastgele-c5c-%d" % tohum, "aciklama": "uretici.py --tur c5c --tohum %d --islem %d" % (tohum, islem),
+           "dayanak": "KARARLAR.md §43 (bakım 31); ders 17", "bugun": bugun.isoformat(), "adimlar": adimlar}
+    sayac = [0]
+    cariler = []
+
+    def ekle(x):
+        sayac[0] += 1
+        x["id"] = "r%03d" % sayac[0]
+        adimlar.append(x)
+        return x
+
+    def gun(a, b):
+        return (bugun + timedelta(days=rnd.randint(a, b))).isoformat()
+
+    n_c = n_f = 0
+    olaylar = []
+    while sayac[0] + len(olaylar) < islem:
+        n_c += 1
+        c = "C%d" % n_c
+        tur = rnd.choices(["musteri", "tedarikci", "diger"], weights=[7, 2, 1])[0]
+        x = {"id": "c-%d" % n_c, "islem": "cari_ac", "ad": c, "isim": "Rastgele C5C %d Cari %d" % (tohum, n_c % 6 if rnd.random() < 0.15 else n_c), "tarih": "2026-05-01"}
+        if tur != "musteri":
+            x["tur"] = tur
+        adimlar.append(x)
+        cariler.append(c)
+        for _ in range(rnd.randint(1, 4)):
+            op = rnd.choices(["fatura", "borc", "tahsilat", "supheli", "kart", "alis", "odeme"], weights=[3, 5, 3, 1, 1, 1, 1])[0]
+            t = gun(-60, 0)
+            if op == "fatura":
+                n_f += 1
+                olaylar.append((t, {"islem": "fatura", "ad": "RF%d" % n_f, "cari": c, "tutar": tl(rnd.randint(1, 50) * 2000), "tarih": t}))
+            elif op == "borc":
+                b = {"islem": "borc", "cari": c, "tutar": tl(rnd.randint(1, 50) * 1000), "tarih": t}
+                if rnd.random() < 0.7:
+                    b["vade"] = max(t, gun(-20, 3))
+                if rnd.random() < 0.4:
+                    b["beklenen"] = max(t, gun(-3, 5))
+                olaylar.append((t, b))
+            elif op == "tahsilat":
+                olaylar.append((t, {"islem": "tahsilat", "cari": c, "tutar": tl(rnd.randint(1, 40) * 1000), "tarih": t}))
+            elif op == "alis":
+                n_f += 1
+                olaylar.append((t, {"islem": "fatura", "ad": "RA%d" % n_f, "cari": c, "tur": "alis", "tutar": tl(rnd.randint(1, 20) * 1000), "tarih": t}))
+            elif op == "odeme":
+                olaylar.append((t, {"islem": "odeme", "cari": c, "tutar": tl(rnd.randint(1, 20) * 1000), "tarih": t}))
+            elif op == "supheli":
+                t0 = gun(-90, -70)
+                olaylar.append((t0, {"islem": "borc", "cari": c, "tutar": tl(60000), "tarih": t0, "vade": t0}))
+                s = "RS%d" % sayac[0]
+                t1, t2 = gun(-60, -40), gun(-30, -1)
+                olaylar.append((t1, {"islem": "supheli_al", "ad": s, "cari": c, "tutar": tl(rnd.choice([10000, 30000, 60000])), "tarih": t1}))
+                son = rnd.random()
+                if son < 0.3:
+                    olaylar.append((t2, {"islem": "tahsilat", "cari": c, "tutar": tl(rnd.choice([10000, 60000])), "tarih": t2}))
+                elif son < 0.5:
+                    olaylar.append((t2, {"islem": "degersiz", "supheli": s, "tutar": tl(10000), "tarih": t2}))
+            elif op == "kart" and not any(k[1] == c for k in kartlar):
+                t0 = gun(-150, -130)
+                tut = rnd.randint(2, 8) * 30000
+                olaylar.append((t0, {"islem": "borc", "cari": c, "tutar": tl(tut), "tarih": t0}))
+                k = "RK%d" % n_c
+                n = rnd.randint(2, 4)
+                ilk = (bugun - timedelta(days=rnd.randint(30, 100))).replace(day=5).isoformat()
+                t1, t2 = gun(-129, -128), gun(-60, -10)
+                olaylar.append((t1, {"islem": "kart_ac", "ad": k, "cari": c, "tutar": tl(tut), "taksit": n, "ilkVade": ilk, "tarih": t1, "mevcut": True}))
+                if rnd.random() < 0.5:
+                    olaylar.append((t2, {"islem": "kart_tahsilat", "kayit": k, "tutar": tl(tut // n), "tarih": t2}))
+                kartlar.append((k, c, rnd.random() < 0.3))
+    for _t, x in sorted(olaylar, key=lambda o: o[0]):
+        ekle(x)
+    for k, _c, kapat in kartlar:
+        if kapat:
+            ekle({"islem": "kart_kapat", "kart": k})
+    for c in cariler:
+        if rnd.random() < 0.08:
+            ekle({"islem": "pasife_al", "cari": c})
+    elle = [c for c in cariler if rnd.random() < 0.3]
+    dis = {}
+    for c in cariler:
+        if rnd.random() < 0.15:
+            dis[c] = [rnd.choice(M.C5C_DIS)]
+    adimlar.append({"id": "kson", "islem": "kontrol", "gecikmis": True, "hatirlatma": {"secim": cariler, "elle": elle, "dis": dis}})
+    return sen
+
+
+def uret_m28(tohum, islem):
+    """Bakım 32 (§44 Y32-4; girdi §4 "kilit + kilitten sonraki bağ sınıfı"): her bölüm YENİ bir cari; KİLİTLİ DÖNEMDE (Kasım–Aralık 2026) taksitsiz satış faturası (ara sıra iade için
+    2 adetli), vadeli / vadesiz elle Borç, bağsız ve faturaya bağlı tahsilat, faturaya bağlı çek; tedarikçide alış faturası, elle Alacak, bağsız / bağlı Ödeme; ara sıra Mevcut Borç kartı;
+    sonra dönem kilidi L = 31.12.2026 (kontrol `kkilit`); KİLİTTEN SONRA (Ocak 2027) yeni kalemler, bağsız tahsilat ve L'den önceki / sonraki faturalara BAĞLI tahsilat / çek / Ödeme, iade,
+    kart tahsilatı, ara sıra tarihi = L bağ (kilit adımından önce); kontroller k1 (kilitli, hatırlatmalı), kilit kalkınca k2, yeniden kilit k3. Değişmezler oz-test.py §12'de."""
+    rnd = random.Random(tohum * 104729 + 7)
+    L = "2026-12-31"
+    bugun = date(2027, 1, 25)
+    adimlar = []
+    sen = {"dil": M.DIL, "ad": "rastgele-m28-%d" % tohum, "aciklama": "uretici.py --tur m28 --tohum %d --islem %d" % (tohum, islem),
+           "dayanak": "KARARLAR.md §44 (bakım 32); ders 17", "bugun": bugun.isoformat(), "adimlar": adimlar}
+    sayac = [0]
+
+    def ekle(x):
+        sayac[0] += 1
+        x["id"] = "r%03d" % sayac[0]
+        adimlar.append(x)
+        return x
+
+    def g(a, b):
+        return (date(2026, 11, 1) + timedelta(days=rnd.randint(a, b))).isoformat()
+
+    once, sonra, cariler = [], [], []
+    n_c = n_f = 0
+    while sayac[0] + len(once) + len(sonra) + len(cariler) < islem:
+        n_c += 1
+        c = "M%d" % n_c
+        ted = rnd.random() < 0.2
+        x = {"id": "c-%d" % n_c, "islem": "cari_ac", "ad": c, "isim": "Rastgele M28 %d Cari %d" % (tohum, n_c), "tarih": "2026-10-01"}
+        if ted:
+            x["tur"] = "tedarikci"
+        adimlar.append(x)
+        cariler.append(c)
+        fat, kart = [], None
+        for _ in range(rnd.randint(2, 5)):
+            t = g(0, 60)  # kilitli dönem (≤ 31.12)
+            op = rnd.choices(["fatura", "borc", "tahsilat", "bagli", "evrak", "kart"], weights=[4, 3, 3, 2, 1, 0 if (ted or kart) else 1])[0]
+            if ted:
+                op = {"fatura": "alis", "borc": "alacak", "tahsilat": "odeme", "bagli": "odeme_bagli", "evrak": "odeme"}.get(op, "alis")
+            n_f += 1
+            if op in ("fatura", "alis"):
+                f = {"islem": "fatura", "ad": "MF%d" % n_f, "cari": c, "tutar": tl(rnd.randint(1, 20) * 5000), "tarih": t}
+                if op == "alis":
+                    f["tur"] = "alis"
+                elif rnd.random() < 0.3:
+                    f["adet"] = 2
+                once.append((t, f))
+                fat.append((f["ad"], t, f.get("adet", 1), f["tutar"]))
+            elif op in ("borc", "alacak"):
+                b = {"islem": op, "cari": c, "tutar": tl(rnd.randint(1, 20) * 5000), "tarih": t}
+                if rnd.random() < 0.7:
+                    b["vade"] = (date.fromisoformat(t) + timedelta(days=rnd.randint(0, 80))).isoformat()
+                once.append((t, b))
+            elif op in ("tahsilat", "odeme"):
+                once.append((t, {"islem": op, "cari": c, "tutar": tl(rnd.randint(1, 20) * 5000), "tarih": t}))
+            elif op in ("bagli", "odeme_bagli", "evrak") and fat:
+                hf = rnd.choice(fat)
+                if hf[1] <= t:
+                    isl = "odeme" if ted else ("evrak" if op == "evrak" else "tahsilat")
+                    y = {"islem": isl, "cari": c, "tutar": tl(rnd.randint(1, 20) * 2500), "tarih": t, "fatura": hf[0]}
+                    if isl == "evrak":
+                        y["ad"] = "ME%d" % n_f
+                    once.append((t, y))
+            elif op == "kart" and fat:
+                kart = "MK%d" % n_c
+                once.append((t, {"islem": "kart_ac", "ad": kart, "cari": c, "tutar": tl(rnd.randint(1, 4) * 5000), "taksit": rnd.randint(2, 3),
+                                 "ilkVade": (date.fromisoformat(t) + timedelta(days=rnd.randint(5, 30))).isoformat(), "tarih": t, "mevcut": True}))
+        for _ in range(rnd.randint(1, 4)):
+            t = (date(2027, 1, 1) + timedelta(days=rnd.randint(0, 20))).isoformat()  # kilitten sonra
+            op = rnd.choices(["bagli", "bagsiz", "yeni", "iade", "kart_tahsilat", "ayni_gun"], weights=[5, 2, 2, 1, 1 if kart else 0, 1])[0]
+            n_f += 1
+            uygun = [x_ for x_ in fat if x_[1] <= (L if op == "ayni_gun" else t)]
+            if op in ("bagli", "ayni_gun") and uygun:
+                hf = rnd.choice(uygun)
+                isl = "odeme" if ted else rnd.choice(["tahsilat", "tahsilat", "evrak"])
+                y = {"islem": isl, "cari": c, "tutar": tl(rnd.randint(1, 20) * 2500), "tarih": L if op == "ayni_gun" else t, "fatura": hf[0]}
+                if isl == "evrak":
+                    y["ad"] = "ME%d" % n_f
+                (once if op == "ayni_gun" else sonra).append((y["tarih"], y))
+            elif op == "bagsiz":
+                sonra.append((t, {"islem": "odeme" if ted else "tahsilat", "cari": c, "tutar": tl(rnd.randint(1, 20) * 5000), "tarih": t}))
+            elif op == "yeni":
+                f = {"islem": "fatura", "ad": "MF%d" % n_f, "cari": c, "tutar": tl(rnd.randint(1, 20) * 5000), "tarih": t}
+                if ted:
+                    f["tur"] = "alis"
+                sonra.append((t, f))
+                fat.append((f["ad"], t, 1, f["tutar"]))
+            elif op == "iade" and not ted:
+                ik = [x_ for x_ in fat if x_[2] == 2 and x_[1] <= L]
+                if ik:
+                    sonra.append((t, {"islem": "iade", "ad": "MI%d" % n_f, "fatura": ik[0][0], "adet": 1, "tarih": t}))
+            elif op == "kart_tahsilat" and kart:
+                sonra.append((t, {"islem": "kart_tahsilat", "kayit": kart, "tutar": tl(rnd.randint(1, 4) * 2500), "tarih": t, "fazlasiniAvansYaz": True}))
+    for _t, x in sorted(once, key=lambda o: o[0]):
+        ekle(x)
+    ekle({"islem": "donem_kilitle", "tarih": L})
+    adimlar.append({"id": "kkilit", "islem": "kontrol", "gecikmis": True})
+    for _t, x in sorted(sonra, key=lambda o: o[0]):
+        ekle(x)
+    adimlar.append({"id": "k1", "islem": "kontrol", "gecikmis": True, "hatirlatma": {"secim": cariler, "elle": [], "dis": {}}})
+    ekle({"islem": "donem_kilitle", "tarih": ""})
+    adimlar.append({"id": "k2", "islem": "kontrol", "gecikmis": True})
+    ekle({"islem": "donem_kilitle", "tarih": L})
+    adimlar.append({"id": "k3", "islem": "kontrol", "gecikmis": True})
+    return sen
+
+
 def main(argv):
     tohum = int(argv[argv.index("--tohum") + 1]) if "--tohum" in argv else 1
     islem = int(argv[argv.index("--islem") + 1]) if "--islem" in argv else 60
     tur = argv[argv.index("--tur") + 1] if "--tur" in argv else "ux18"
-    sen = uret_s1(tohum, islem) if tur == "s1" else uret_m2(tohum, islem) if tur == "m2" else uret(tohum, islem)
+    sen = uret_s1(tohum, islem) if tur == "s1" else uret_m2(tohum, islem) if tur == "m2" else uret_c5c(tohum, islem) if tur == "c5c" else uret_m28(tohum, islem) if tur == "m28" else uret(tohum, islem)
     sys.stdout.write(json.dumps(sen, ensure_ascii=False, indent=1) + "\n")
     return 0
 

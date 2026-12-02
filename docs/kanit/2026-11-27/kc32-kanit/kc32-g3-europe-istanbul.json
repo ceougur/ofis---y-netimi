@@ -1,0 +1,32 @@
+{
+  "ad": "kc32-g3-europe-istanbul",
+  "komut": "python3 -I docs/kanit/2026-11-27/kc32-arac/g3.py /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc32-b32/eski-m2/test/bagimsiz/cari test/bagimsiz/cari",
+  "commit": "b88fba81520d5ca81937ecd7692598ccd1b31c38",
+  "dal": "worktree-agent-a7608d0ed7f5e1209",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v880 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-11-27T20:41:17.860Z",
+  "sure_sn": 34.6,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 137,
+    "gecen": 136,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc32-b32/kanit/2026-11-27/kc32-g3-europe-istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a7608d0ed7f5e1209",
+  "ham_cikti_sha256": "fccd3c310c41447f0e38399e45360a1978db9ef3ffd73d3b5be1cc3da2b07aad",
+  "ham_cikti_bayt": 819
+}

@@ -1,0 +1,131 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "d72-c5c-sk63-tablodan-aktar-karti",
+ "bugun": "2027-01-15",
+ "aciklama": "2.5.1 bakım 33 (KARARLAR.md §45 Y33-6 (d) — SK-63, KULLANICIYA SORULMALI): Tablodan Aktar'ın mevcut borç kartı öbür kartın açık taksitini içine alıyorsa kâhin SUSAR (TA); öbür kart yoksa değer (TB). Anahtar açık sunucu (legacyTableTransfer). Bugün 15.01.2027.",
+ "dayanak": "KARARLAR.md §45 Y33-6 (d)",
+ "adimlar": [
+  {
+   "id": "r0",
+   "islem": "sunucu_yeniden",
+   "anahtar": {
+    "legacyTableTransfer": true
+   }
+  },
+  {
+   "id": "t",
+   "islem": "tablo_yukle",
+   "sekmeler": [
+    {
+     "ad": "Taksitler",
+     "tur": "taksit",
+     "kayitlar": [
+      {
+       "no": "T-1",
+       "isim": "Tuna Aktar",
+       "taksitler": [
+        [
+         "2027-02-20",
+         "300"
+        ],
+        [
+         "2027-03-20",
+         "300"
+        ]
+       ]
+      },
+      {
+       "no": "T-2",
+       "isim": "Tülay Aktar",
+       "taksitler": [
+        [
+         "2027-02-20",
+         "300"
+        ],
+        [
+         "2027-03-20",
+         "300"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c-ta",
+   "islem": "cari_ac",
+   "ad": "TA",
+   "isim": "Tuna Aktar",
+   "kayit": "T-1",
+   "tarih": "2026-11-01"
+  },
+  {
+   "id": "c-tb",
+   "islem": "cari_ac",
+   "ad": "TB",
+   "isim": "Tülay Aktar",
+   "kayit": "T-2",
+   "tarih": "2026-11-01"
+  },
+  {
+   "id": "tab",
+   "islem": "borc",
+   "cari": "TA",
+   "tutar": "600",
+   "tarih": "2026-12-01"
+  },
+  {
+   "id": "tbb",
+   "islem": "borc",
+   "cari": "TB",
+   "tutar": "600",
+   "tarih": "2026-12-01"
+  },
+  {
+   "id": "kta",
+   "islem": "kart_ac",
+   "ad": "KTA",
+   "cari": "TA",
+   "tutar": "600",
+   "taksit": 1,
+   "ilkVade": "2027-02-01",
+   "tarih": "2026-12-02",
+   "mevcut": true
+  },
+  {
+   "id": "xta",
+   "islem": "aktar",
+   "ad": "XTA",
+   "kayitlar": [
+    "T-1",
+    "T-2"
+   ],
+   "hesapIci": false,
+   "mevcutBorc": true,
+   "tarih": "2026-12-05"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "k1:cari:TA:bakiye": 60000,
+  "k1:cari:TB:bakiye": 60000,
+  "k1:cari:TB:gecikmis": 0,
+  "k1:kart:T-2:odenen": 0,
+  "k1:kart:T-2:kalan": 60000,
+  "k1:kart:KTA:toplam": 60000
+ },
+ "elleYok": [
+  "k1:cari:TA:gecikmis"
+ ],
+ "elleBelirsiz": [
+  [
+   "SK-63",
+   "T-1"
+  ]
+ ]
+}

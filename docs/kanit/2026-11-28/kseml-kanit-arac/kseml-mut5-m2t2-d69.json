@@ -1,0 +1,58 @@
+{
+  "ad": "kseml-mut5-m2t2-d69",
+  "komut": "node --disable-warning=ExperimentalWarning test/bagimsiz/cari/kos-mut-5.mjs test/bagimsiz/cari/senaryolar/d69-c5c-dkm2-2-degersiz-iptal-iade.json --mutasyonsuz --cikti /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kseml/cikti-mut5-m2t2",
+  "commit": "b84dabc065f71f2367d2e8fabc2fe0243386a9fc",
+  "dal": "worktree-agent-a809cf98f780fe51f",
+  "kirli": 0,
+  "izlenmeyen": 6,
+  "platform": "linux 6.18.44-fc-v880 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-11-28T03:37:45.564Z",
+  "sure_sn": 4.2,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 292,
+    "gecen": 287,
+    "basarisiz": 5,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 5 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "[BULGU PLAN · SINIF DIŞI] adim:b14i3:durum: program \"ret\" · kâhin \"ok\" (adım kabul edilir) · yanıt: doubtful-writeoff-balance Fatura iptal edilemez: bu caride 17.09.2026 tarihli 1.000,00 TL Değersiz Alacak satırı var; iptalden sonra cari 476,45 TL alacaklı (eksi bakiye) olurdu. Değersiz Alacak yazım",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU PLAN · SINIF DIŞI] adim:b14s1:durum: program \"ret\" · kâhin \"ok\" (adım kabul edilir) · yanıt: doubtful-writeoff-missing Değersiz Alacak satırı bulunamadı.",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU PLAN · SINIF DIŞI] k1:cari:B14:bakiye: program 242355 · kâhin 52355 (B1.1/B2.7 bakiye = borçlar − alacaklar)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU PLAN · SINIF DIŞI] k1:fatura:FB14:durum: program \"okunamadı\" · kâhin \"iptal\" (B2.5 iptal)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU BAŞ MİMAR · SINIF DIŞI] k1:hareket:b-b14:kalan: program 242355 · kâhin 52355 (C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta))",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kseml/kanit/2026-11-28/kseml-mut5-m2t2-d69.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a809cf98f780fe51f",
+  "ham_cikti_sha256": "51dbd40252a05819557f5208c8fdf51d9b8466dc9b61ed59eae9a17c2b5a04eb",
+  "ham_cikti_bayt": 2708
+}

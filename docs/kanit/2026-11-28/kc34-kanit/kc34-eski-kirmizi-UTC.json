@@ -1,0 +1,158 @@
+{
+  "ad": "kc34-eski-kirmizi-UTC",
+  "komut": "python3 -I docs/kanit/2026-11-28/kc34-arac/elle.py --model /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc34-b34/eski/test/bagimsiz/cari/model.py --senaryolar test/bagimsiz/cari/senaryolar --kirmizi-bekle",
+  "commit": "d443559a911a2192375264ae910806fdfc162be9",
+  "dal": "worktree-agent-ae86663508a9630eb",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v880 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-11-28T05:54:47.396Z",
+  "sure_sn": 0.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 370,
+    "gecen": 287,
+    "basarisiz": 83,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "ÇELİŞKİ",
+  "neden": "çıkış 0 ama özet: 83 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "d69-c5c-dkm2-2-degersiz-iptal-iade adim:b8i:durum elle \"ret\" · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d69-c5c-dkm2-2-degersiz-iptal-iade adim:b8i:neden elle \"S-DKM2-2\" · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d69-c5c-dkm2-2-degersiz-iptal-iade k1:cari:B8:bakiye elle -57645 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d69-c5c-dkm2-2-degersiz-iptal-iade adim:b12e:durum elle \"ret\" · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d69-c5c-dkm2-2-degersiz-iptal-iade adim:b12e:neden elle \"S-DKM2-2\" · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d69-c5c-dkm2-2-degersiz-iptal-iade k1:cari:B12:bakiye elle 42355 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d71-c5c-mahsup-kilit-komsular k1:fatura:MF3:acik elle 1000000 · kâhin 0",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d71-c5c-mahsup-kilit-komsular k1:fatura:MA:acik elle 1000000 · kâhin 0",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d71-c5c-mahsup-kilit-komsular k3:fatura:MF3:acik elle 1000000 · kâhin 0",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d71-c5c-mahsup-kilit-komsular k3:fatura:MA:acik elle 1000000 · kâhin 0",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d71-c5c-mahsup-kilit-komsular k2:hareket:mb:kalan elle 1000000 · kâhin 0",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d71-c5c-mahsup-kilit-komsular k2:fatura:MA:acik elle 1000000 · kâhin 0",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d71-c5c-mahsup-kilit-komsular k2:cari:M:gecikmis elle 0 · kâhin 1000000",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d71-c5c-mahsup-kilit-komsular adim:mm:durum elle \"ret\" · kâhin \"ok\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d71-c5c-mahsup-kilit-komsular adim:mm:neden elle \"S-KSEML-1\" · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d73-c5c-m2t2-degersiz-eksi-degisiklik adim:e1i:durum elle \"ret\" · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d73-c5c-m2t2-degersiz-eksi-degisiklik adim:e1i:neden elle \"S-DKM2-2\" · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d73-c5c-m2t2-degersiz-eksi-degisiklik k1:cari:E1:bakiye elle -257645 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d73-c5c-m2t2-degersiz-eksi-degisiklik adim:e1bi:durum elle \"ret\" · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d73-c5c-m2t2-degersiz-eksi-degisiklik adim:e1bi:neden elle \"S-DKM2-2\" · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d73-c5c-m2t2-degersiz-eksi-degisiklik k1:cari:E1B:bakiye elle -257645 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d73-c5c-m2t2-degersiz-eksi-degisiklik adim:e2e:durum elle \"ret\" · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d73-c5c-m2t2-degersiz-eksi-degisiklik adim:e2e:neden elle \"S-DKM2-2\" · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d73-c5c-m2t2-degersiz-eksi-degisiklik k1:cari:E2:bakiye elle 42355 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d73-c5c-m2t2-degersiz-eksi-degisiklik adim:e3s:durum elle \"ret\" · kâhin \"ok\"",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc34-b34/kanit/2026-11-28/kc34-eski-kirmizi-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ae86663508a9630eb",
+  "ham_cikti_sha256": "489f88639d1b8cd9a0809c5cc10d55300700e8fc6e9fa1cb9985ba6b31ec55ab",
+  "ham_cikti_bayt": 7333
+}

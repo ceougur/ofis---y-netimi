@@ -1,0 +1,14 @@
+  mutasyon 407 (2.5.1 C45 (SK-59 B — S135 = C kalsın): Taksitler'den açılan elle kart taksitli faturanın kendi taksitlerini O'ya ve tüketime katar (bakım 32 davranışı)): YAKALANDI — ilk: d40-c5-s130-sus-bilinen-sinir k1:cari:Q8:gecikmis
+  mutasyon 408 (2.5.1 C45 (S-DKM2-2 — iade): Değersiz yüzünden cariyi eksiye düşüren iade KABUL edilir): YAKALANDI — ilk: d69-c5c-dkm2-2-degersiz-iptal-iade adim:b2i:durum
+  mutasyon 409 (2.5.1 C45 (S-DKM2-2 — iptal): Değersiz yüzünden cariyi eksiye düşüren fatura iptali KABUL edilir): YAKALANDI — ilk: d69-c5c-dkm2-2-degersiz-iptal-iade adim:b1i:durum
+  mutasyon 410 (2.5.1 C45 (S-DKM2-3 SUS yok): şüpheli kaydın silinmesi değerle (kabul) yazılır — SUS kuralı): YAKALANDI — ilk: d70-c5c-dkm2-3-supheli-sil adim:z1sil:durum
+  mutasyon 411 (2.5.1 C45 (Mahsup Et — kilit): mahsup bağı kilit sınırını görmez (madde 24 — kilitli dönemin bağsız kapanışını geri alır)): YAKALANMADI
+  mutasyon 412 (2.5.1 C45 (S-DKM2-2 — Değersiz silme): Değersiz satırının silinmesi satırı kaldırmaz (silindikten sonra da ret)): YAKALANDI — ilk: d69-c5c-dkm2-2-degersiz-iptal-iade adim:b3i:durum
+  mutasyon 413 (2.5.1 C45 (SK-62 SUS yok): B' + ΣD < 0 iken iptal / iade değerle (kabul) yazılır — SUS kuralı): YAKALANDI — ilk: d69-c5c-dkm2-2-degersiz-iptal-iade adim:b8i:durum
+  mutasyon 414 (2.5.1 C45 (SK-61 SUS yok): Değersiz'li caride eksiye düşüren Düzenle (tutar azaltma) değerle (kabul) yazılır — SUS kuralı): YAKALANDI — ilk: d69-c5c-dkm2-2-degersiz-iptal-iade adim:b12e:durum
+  mutasyon 415 (2.5.1 C45 (SK-63 SUS yok): Tablodan Aktar kartının öbür kartın / taksitli faturanın açık taksitini içine alması değerle (kuyruk sırasıyla) yazılır — SUS kuralı): YAKALANDI — ilk: d72-c5c-sk63-tablodan-aktar-karti belirsiz:SK-63+T-1
+  mutasyon 416 (2.5.1 C45 (Y33-1 (b)): 'karta girmiş' kalem dışarıda kaldığı için işaretlenen (O = T) kart S110 elle kolu sayılır — çok kalemli kartın dağılımı tanımsız (bakım 32)): YAKALANDI — ilk: d40-c5-s130-sus-bilinen-sinir k1:cari:Q8:gecikmis
+# tests 10
+# pass 9
+# fail 1
+9/10 denetim geçti

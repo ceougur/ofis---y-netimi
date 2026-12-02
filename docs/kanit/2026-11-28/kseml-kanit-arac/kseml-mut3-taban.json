@@ -1,0 +1,32 @@
+{
+  "ad": "kseml-mut3-taban",
+  "komut": "node --disable-warning=ExperimentalWarning test/bagimsiz/cari/kos-mut-3.mjs test/bagimsiz/cari/senaryolar/d69-c5c-dkm2-2-degersiz-iptal-iade.json test/bagimsiz/cari/senaryolar/d70-c5c-dkm2-3-supheli-sil.json test/bagimsiz/cari/senaryolar/d71-c5c-mahsup-kilit-komsular.json --mutasyonsuz --cikti /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kseml/cikti-mut3",
+  "commit": "b84dabc065f71f2367d2e8fabc2fe0243386a9fc",
+  "dal": "worktree-agent-a809cf98f780fe51f",
+  "kirli": 0,
+  "izlenmeyen": 6,
+  "platform": "linux 6.18.44-fc-v880 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-11-28T03:37:08.306Z",
+  "sure_sn": 8.4,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 617,
+    "gecen": 617,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kseml/kanit/2026-11-28/kseml-mut3-taban.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a809cf98f780fe51f",
+  "ham_cikti_sha256": "655a56a62d6795592b96d18481f6496cbdbcb978c752e190ca2db5067f56b497",
+  "ham_cikti_bayt": 2147
+}

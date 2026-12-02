@@ -1,0 +1,158 @@
+{
+  "ad": "kseml-eslemeli-utc",
+  "komut": "node --disable-warning=ExperimentalWarning test/bagimsiz/cari/kos.mjs test/bagimsiz/cari/senaryolar/d69-c5c-dkm2-2-degersiz-iptal-iade.json test/bagimsiz/cari/senaryolar/d70-c5c-dkm2-3-supheli-sil.json test/bagimsiz/cari/senaryolar/d71-c5c-mahsup-kilit-komsular.json --mutasyonsuz --cikti /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kseml/cikti-eslemeli-utc",
+  "commit": "e44ee8873c63d6bdf5716d2cc7b9a3de9c6d92f6",
+  "dal": "worktree-agent-a809cf98f780fe51f",
+  "kirli": 2,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v880 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-11-28T02:53:27.572Z",
+  "sure_sn": 14.5,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 691,
+    "gecen": 614,
+    "basarisiz": 77,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 77 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "[BULGU KULLANICI] adim:b14i1:neden: program \"kod:ledger-integrity\" · kâhin \"S-DKM2-2\" (§45 Y33-2 (a) S-DKM2-2 = A: Değersiz Alacak yazılmış caride sonucu cariyi Değersiz yüzünden eksiye düşürecek iptal / iade reddedilir (ret kümesi: tür + neden kodu))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] adim:b14i2:neden: program \"kod:ledger-integrity\" · kâhin \"S-DKM2-2\" (§45 Y33-2 (a) S-DKM2-2 = A: Değersiz Alacak yazılmış caride sonucu cariyi Değersiz yüzünden eksiye düşürecek iptal / iade reddedilir (ret kümesi: tür + neden kodu))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] adim:b15i:neden: program \"kod:ledger-integrity\" · kâhin \"S-DKM2-2\" (§45 Y33-2 (a) S-DKM2-2 = A: Değersiz Alacak yazılmış caride sonucu cariyi Değersiz yüzünden eksiye düşürecek iptal / iade reddedilir (ret kümesi: tür + neden kodu))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] adim:b1i:neden: program \"kod:ledger-integrity\" · kâhin \"S-DKM2-2\" (§45 Y33-2 (a) S-DKM2-2 = A: Değersiz Alacak yazılmış caride sonucu cariyi Değersiz yüzünden eksiye düşürecek iptal / iade reddedilir (ret kümesi: tür + neden kodu))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] adim:b2i:durum: program \"ok\" · kâhin \"ret\" (§45 Y33-2 (a) [KULLANICI S-DKM2-2 = A]: iptal / iade cariyi Değersiz Alacak yüzünden eksiye düşürürdü (bakiye -247645, Değersiz toplamı 300000) — ret, hiçbir satır yazılmaz; Değersiz satırı silinince geçer)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] adim:b2i:neden: program \"yok\" · kâhin \"S-DKM2-2\" (§45 Y33-2 (a) S-DKM2-2 = A: Değersiz Alacak yazılmış caride sonucu cariyi Değersiz yüzünden eksiye düşürecek iptal / iade reddedilir (ret kümesi: tür + neden kodu))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU PLAN · SINIF DIŞI] adim:b5i:durum: program \"ret\" · kâhin \"ok\" (adım kabul edilir) · yanıt: ledger-integrity İşlem geri alındı: kayıt defterler arasında sapma oluşturacaktı (Şüpheli Alacak Kayıtları (kayıt = başlık = karşılık = değersiz satırı)). Hiçbir değişiklik yazılmadı; yöneticinize bildi",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] adim:b6i:neden: program \"kod:ledger-integrity\" · kâhin \"S-DKM2-2\" (§45 Y33-2 (a) S-DKM2-2 = A: Değersiz Alacak yazılmış caride sonucu cariyi Değersiz yüzünden eksiye düşürecek iptal / iade reddedilir (ret kümesi: tür + neden kodu))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] adim:b7i:durum: program \"ok\" · kâhin \"ret\" (§45 Y33-2 (a) [KULLANICI S-DKM2-2 = A]: iptal / iade cariyi Değersiz Alacak yüzünden eksiye düşürürdü (bakiye -102645, Değersiz toplamı 300000) — ret, hiçbir satır yazılmaz; Değersiz satırı silinince geçer)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] adim:b7i:neden: program \"yok\" · kâhin \"S-DKM2-2\" (§45 Y33-2 (a) S-DKM2-2 = A: Değersiz Alacak yazılmış caride sonucu cariyi Değersiz yüzünden eksiye düşürecek iptal / iade reddedilir (ret kümesi: tür + neden kodu))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU PLAN] k1:cari:B2:bakiye: program -247645 · kâhin 42355 (B1.1/B2.7 bakiye = borçlar − alacaklar)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU PLAN · SINIF DIŞI] k1:cari:B5:bakiye: program 290000 · kâhin 0 (B1.1/B2.7 bakiye = borçlar − alacaklar)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU PLAN] k1:cari:B7:bakiye: program -102645 · kâhin 42355 (B1.1/B2.7 bakiye = borçlar − alacaklar)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU PLAN · SINIF DIŞI] k1:fatura:FB5:durum: program \"okunamadı\" · kâhin \"iptal\" (B2.5 iptal)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU BAŞ MİMAR] k1:hareket:b-b2:kalan: program 0 · kâhin 42355 (C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU BAŞ MİMAR · SINIF DIŞI] k1:hareket:b-b5:kalan: program 290000 · kâhin 0 (C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU BAŞ MİMAR] k1:hareket:b-b7:kalan: program 0 · kâhin 42355 (C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[İNCELE YAYGIN] k1:projeksiyon:hareket:b-b2: program \"yok\" · kâhin {\"amount\":42355,\"date\":\"2026-09-12\",\"direction\":\"in\"} (KS10 madde 11: cari vadeli kalem projeksiyonda (tarih = Beklenen varsa o, yoksa Vade; tutar = FIFO Kalan; pencere bugün → +30, gecikenler dahil))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU BAŞ MİMAR · SINIF DIŞI] k1:projeksiyon:hareket:b-b5: program {\"amount\":290000,\"date\":\"2026-09-12\",\"direction\":\"in\"} · kâhin \"yok\" (KS10 madde 11: cari vadeli kalem projeksiyonda (tarih = Beklenen varsa o, yoksa Vade; tutar = FIFO Kalan; pencere bugün → +30, gecikenler dahil))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[İNCELE YAYGIN] k1:projeksiyon:hareket:b-b7: program \"yok\" · kâhin {\"amount\":42355,\"date\":\"2026-09-12\",\"direction\":\"in\"} (KS10 madde 11: cari vadeli kalem projeksiyonda (tarih = Beklenen varsa o, yoksa Vade; tutar = FIFO Kalan; pencere bugün → +30, gecikenler dahil))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] k1:takvim:hareket:b-b2: program \"yok\" · kâhin {\"amount\":42355,\"cari\":\"B2\",\"days\":-33,\"direction\":\"in\",\"dueDate\":\"2026-09-12\",\"label\":\"Tahsil Edilecek Borç\",\"person\":\"Beril İade\",\"state\":\"overdue\"} (K6.3 Kalan > 0 ve Vade / Beklenen Ödeme Tarihi'li elle kayıt kalemdir; tarih = Bekle",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU BAŞ MİMAR · SINIF DIŞI] k1:takvim:hareket:b-b5: program {\"amount\":290000,\"cari\":\"B5\",\"days\":-33,\"direction\":\"in\",\"dueDate\":\"2026-09-12\",\"label\":\"Tahsil Edilecek Borç\",\"person\":\"Bora Sıfıra İner\",\"state\":\"overdue\"} · kâhin \"yok\" (K6.3 Kalan > 0 ve Vade / Beklenen Ödeme Tarihi'li elle kayıt kal",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] k1:takvim:hareket:b-b7: program \"yok\" · kâhin {\"amount\":42355,\"cari\":\"B7\",\"days\":-33,\"direction\":\"in\",\"dueDate\":\"2026-09-12\",\"label\":\"Tahsil Edilecek Borç\",\"person\":\"Bülent Kısmi İade\",\"state\":\"overdue\"} (K6.3 Kalan > 0 ve Vade / Beklenen Ödeme Tarihi'li elle kayıt kalemdir; tarih ",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] k1:vadeTakip:hareket:b-b2: program \"yok\" · kâhin {\"amount\":42355,\"date\":\"2026-09-12\",\"direction\":\"in\"} (K6.3 Vade Takip (Anlık Durum) aynı kalemleri gösterir)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU BAŞ MİMAR · SINIF DIŞI] k1:vadeTakip:hareket:b-b5: program {\"amount\":290000,\"date\":\"2026-09-12\",\"direction\":\"in\"} · kâhin \"yok\" (K6.3 kalem olmayan kayıt Vade Takip'te yok)",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kseml/kanit/2026-11-28/kseml-eslemeli-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a809cf98f780fe51f",
+  "ham_cikti_sha256": "48aa5d8084c49ee5ffdf47e87dc1c652d9e567e3eee0c56488eabd6115143d7c",
+  "ham_cikti_bayt": 20243
+}

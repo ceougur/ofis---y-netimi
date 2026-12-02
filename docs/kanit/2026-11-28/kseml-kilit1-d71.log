@@ -1,0 +1,103 @@
+8.04 8.44 8.04 9/205 31263
+d71-c5c-mahsup-kilit-komsular: 306/357 tuttu
+  2.5.0 kararıyla değişen beklenti: 194 denetim · farkların 33/51'i bu sınıfta — SINIF DIŞI 18
+  ✗ [BULGU PLAN · SINIF DIŞI] adim:mm:durum: program "ret" · kâhin "ok" (adım kabul edilir) · yanıt:  Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.
+  ✗ [BULGU KULLANICI] k1:cari:SK:gecikmis: program 30000 · kâhin 0 (C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A))
+  ✗ [BULGU PLAN · SINIF DIŞI] k1:fatura:MA:acik: program 1000000 · kâhin 0 (S1 borç tarafı: alış faturası açığı = tutar − bağlı ödeme − en eskiden dağıtılan bağsız ödeme (KS9: Alış İadesi bağsız ödeme; tedarikçinin bağsız Tahsilat'ı önce K-b FIFO'sunda (alacak tarafı + açık alış iadesi notu), artanı kapatıcı alış iadesinin geri tahsilatı — KS8.1 simetri, kapattığı açık yeniden açılır))
+  ✗ [BULGU PLAN] k1:fatura:MA:gosterilen: program 1000000 · kâhin 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+  ✗ [BULGU PLAN] k1:fatura:MA:liste:gosterilen: program 1000000 · kâhin 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+  ✗ [BULGU BAŞ MİMAR] k1:fatura:MF3:acik: program 1000000 · kâhin 0 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) · S1 elle kayıtla tek kuyruk)
+  ✗ [BULGU BAŞ MİMAR] k1:fatura:MF3:gosterilen: program 1000000 · kâhin 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+  ✗ [BULGU BAŞ MİMAR] k1:fatura:MF3:liste:gosterilen: program 1000000 · kâhin 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+  ✗ [BULGU BAŞ MİMAR] k1:fatura:SKF2:acik: program 30000 · kâhin 0 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta))
+  ✗ [BULGU BAŞ MİMAR] k1:fatura:SKF2:gosterilen: program 30000 · kâhin 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+  ✗ [BULGU BAŞ MİMAR] k1:fatura:SKF2:liste:gosterilen: program 30000 · kâhin 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+  ✗ [BULGU BAŞ MİMAR] k1:fatura:SKF:acik: program 30000 · kâhin 60000 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta))
+  ✗ [BULGU BAŞ MİMAR] k1:fatura:SKF:kartta: program 30000 · kâhin 60000 (§35 Y23-2 KAPSAM (b): gösterilen + kartların aldığı = kendi açık)
+  ✗ [BULGU KULLANICI] k1:kart:KIK:odenen: program 0 · kâhin 30000 (C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50) · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c)))
+  ✗ [BULGU KULLANICI] k1:kart:KIK:toplam: program 30000 · kâhin 60000 (B1.3 kart tutarı = tablodaki kalan · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c)))
+  ✗ [İNCELE YAYGIN · SINIF DIŞI] k1:kart:KSK:kalan: program 30000 · kâhin 60000 (C13.4)
+  ✗ [İNCELE YAYGIN · SINIF DIŞI] k1:kart:KSK:odenen: program 30000 · kâhin 0 (C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50))
+  ✗ [İNCELE YAYGIN · SINIF DIŞI] k1:kart:KSK:taksit1:odenen: program 20000 · kâhin 0 (C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat)
+  ✗ [İNCELE YAYGIN · SINIF DIŞI] k1:kart:KSK:taksit2:odenen: program 10000 · kâhin 0 (C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat)
+  ✗ [BULGU KULLANICI · SINIF DIŞI] k1:kasaRapor:giris: program 1240000 · kâhin 180000 (B4 MM6 Nakit Akışı Kasa = Kasa raporu (yalnız nakit, bütün kaynaklar))
+  ✗ [İNCELE YAYGIN] k1:takvim:fatura:SKF2: program {"amount":30000,"direction":"in"} · kâhin "yok" (madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık))
+  ✗ [BULGU KULLANICI] k2:cari:M:gecikmis: program 0 · kâhin 1000000 (C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A))
+  ✗ [BULGU PLAN · SINIF DIŞI] k2:fatura:MA:acik: program 1000000 · kâhin 0 (S1 borç tarafı: alış faturası açığı = tutar − bağlı ödeme − en eskiden dağıtılan bağsız ödeme (KS9: Alış İadesi bağsız ödeme; tedarikçinin bağsız Tahsilat'ı önce K-b FIFO'sunda (alacak tarafı + açık alış iadesi notu), artanı kapatıcı alış iadesinin geri tahsilatı — KS8.1 simetri, kapattığı açık yeniden açılır))
+  ✗ [BULGU PLAN] k2:fatura:MA:gosterilen: program 1000000 · kâhin 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+  ✗ [BULGU PLAN] k2:fatura:MA:liste:gosterilen: program 1000000 · kâhin 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+  ✗ [BULGU KULLANICI · SINIF DIŞI] k2:hareket:mb:kalan: program 1000000 · kâhin 0 (C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta) · C16.2 S92 A net görünüm: karşı yönlü kalemler kendi belge tarihinde netleşir (S2 sırası; faturanın belge durumu ayrı — (5)); C17 S95 / S97 / S98 A (Y5-1))
+  ✗ [BULGU KULLANICI] k2:kart:KIK:odenen: program 0 · kâhin 30000 (C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50) · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c)))
+  ✗ [BULGU KULLANICI] k2:kart:KIK:toplam: program 30000 · kâhin 60000 (B1.3 kart tutarı = tablodaki kalan · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c)))
+  ✗ [BULGU KULLANICI · SINIF DIŞI] k2:kasaRapor:giris: program 1240000 · kâhin 180000 (B4 MM6 Nakit Akışı Kasa = Kasa raporu (yalnız nakit, bütün kaynaklar))
+  ✗ [İNCELE YAYGIN · SINIF DIŞI] k2:takvim:fatura:MF3: program "yok" · kâhin {"amount":1000000,"direction":"in"} (madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık) · C16.2 S92 A: karşı yönlü kalemli caride tutar NET kalan (kendi belge tarihinde netleşme))
+  ✗ [BULGU KULLANICI · SINIF DIŞI] k2:vadeTakip:hareket:mb: program {"amount":1000000,"date":"2027-03-31","direction":"in"} · kâhin "yok" (K6.3 kalem olmayan kayıt Vade Takip'te yok)
+  ✗ [BULGU KULLANICI] k3:cari:SK:gecikmis: program 30000 · kâhin 0 (C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A))
+  ✗ [BULGU PLAN · SINIF DIŞI] k3:fatura:MA:acik: program 1000000 · kâhin 0 (S1 borç tarafı: alış faturası açığı = tutar − bağlı ödeme − en eskiden dağıtılan bağsız ödeme (KS9: Alış İadesi bağsız ödeme; tedarikçinin bağsız Tahsilat'ı önce K-b FIFO'sunda (alacak tarafı + açık alış iadesi notu), artanı kapatıcı alış iadesinin geri tahsilatı — KS8.1 simetri, kapattığı açık yeniden açılır))
+  ✗ [BULGU PLAN] k3:fatura:MA:gosterilen: program 1000000 · kâhin 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+  ✗ [BULGU PLAN] k3:fatura:MA:liste:gosterilen: program 1000000 · kâhin 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+  ✗ [BULGU BAŞ MİMAR] k3:fatura:MF3:acik: program 1000000 · kâhin 0 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) · S1 elle kayıtla tek kuyruk)
+  ✗ [BULGU BAŞ MİMAR] k3:fatura:MF3:gosterilen: program 1000000 · kâhin 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+  ✗ [BULGU BAŞ MİMAR] k3:fatura:MF3:liste:gosterilen: program 1000000 · kâhin 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+  ✗ [BULGU BAŞ MİMAR] k3:fatura:SKF2:acik: program 30000 · kâhin 0 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta))
+  ✗ [BULGU BAŞ MİMAR] k3:fatura:SKF2:gosterilen: program 30000 · kâhin 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+  ✗ [BULGU BAŞ MİMAR] k3:fatura:SKF2:liste:gosterilen: program 30000 · kâhin 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+  ✗ [BULGU BAŞ MİMAR] k3:fatura:SKF:acik: program 30000 · kâhin 60000 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta))
+  ✗ [BULGU BAŞ MİMAR] k3:fatura:SKF:kartta: program 30000 · kâhin 60000 (§35 Y23-2 KAPSAM (b): gösterilen + kartların aldığı = kendi açık)
+  ✗ [BULGU KULLANICI] k3:kart:KIK:odenen: program 0 · kâhin 30000 (C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50) · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c)))
+  ✗ [BULGU KULLANICI] k3:kart:KIK:toplam: program 30000 · kâhin 60000 (B1.3 kart tutarı = tablodaki kalan · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c)))
+  ✗ [İNCELE YAYGIN · SINIF DIŞI] k3:kart:KSK:kalan: program 30000 · kâhin 60000 (C13.4)
+  ✗ [İNCELE YAYGIN · SINIF DIŞI] k3:kart:KSK:odenen: program 30000 · kâhin 0 (C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50))
+  ✗ [İNCELE YAYGIN · SINIF DIŞI] k3:kart:KSK:taksit1:odenen: program 20000 · kâhin 0 (C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat)
+  ✗ [İNCELE YAYGIN · SINIF DIŞI] k3:kart:KSK:taksit2:odenen: program 10000 · kâhin 0 (C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat)
+  ✗ [BULGU KULLANICI · SINIF DIŞI] k3:kasaRapor:giris: program 1240000 · kâhin 180000 (B4 MM6 Nakit Akışı Kasa = Kasa raporu (yalnız nakit, bütün kaynaklar))
+  ✗ [İNCELE YAYGIN] k3:takvim:fatura:SKF2: program {"amount":30000,"direction":"in"} · kâhin "yok" (madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık))
+  liste mutasyonu 1 (senaryo adı yok sayılır): YAKALANDI
+  liste mutasyonu 2 (alt dizgi (joker) eşleşmesi): YAKALANDI
+  liste mutasyonu 3 (program değeri karşılaştırılmaz): YAKALANDI
+  liste mutasyonu 4 (kapanan kayıt denetlenmez): YAKALANDI
+  liste mutasyonu 5 (kâhin beklentisi karşılaştırılmaz): YAKALANDI
+  yapım aşaması listesi mutasyonu 1 (senaryo adı yok sayılır): YAKALANDI
+  yapım aşaması listesi mutasyonu 2 (alt dizgi (joker) eşleşmesi): YAKALANDI
+  yapım aşaması listesi mutasyonu 3 (program değeri karşılaştırılmaz): YAKALANDI
+  yapım aşaması listesi mutasyonu 4 (kapanan kayıt denetlenmez): YAKALANDI
+  yapım aşaması listesi mutasyonu 5 (kâhin beklentisi karşılaştırılmaz): YAKALANDI
+
+GEÇERSİZ DENETİM (2.4.5 kararıyla; --legacy'de koşar — KARARLAR.md §8 C0): 0 denetim, 0 senaryo
+
+ATLANAN (2.4.5 kararıyla geçersiz — --legacy ile koşar): 0
+
+2.5.0 KARARIYLA DEĞİŞEN BEKLENTİ (KARARLAR.md §13; 2.4.9 kâhinine göre): 194 denetim, 1 senaryo · programla farkların 33'i bu sınıfta, 18'i SINIF DIŞI
+
+ÖZET [2.5.0]: 1 senaryo, 357 denetim, 51 fark (BULGU 40), 0 bilinen sınır (BILINEN.json; başarısız sayılmaz), 0 yapım aşaması (YAPIM-ASAMASI.json; paketlere göre: yok; 0 denetim + 0 okuma hatası; geçti de başarısız da sayılmaz — yayın adayında liste BOŞ olmalı), 0 okuma hatası, 0 yakalanmayan mutasyon, 0 atlanan senaryo. Ham çıktı: /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kseml/cikti-kilit1-d71
+306/357 denetim geçti
+
+[kanit] başarısız testler (25+):
+  ✖ [BULGU PLAN · SINIF DIŞI] adim:mm:durum: program "ret" · kâhin "ok" (adım kabul edilir) · yanıt:  Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.
+  ✖ [BULGU KULLANICI] k1:cari:SK:gecikmis: program 30000 · kâhin 0 (C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vades
+  ✖ [BULGU PLAN · SINIF DIŞI] k1:fatura:MA:acik: program 1000000 · kâhin 0 (S1 borç tarafı: alış faturası açığı = tutar − bağlı ödeme − en eskiden dağıtılan bağsız ödeme (KS9: Alış İadesi bağsız ödeme; tedarikçinin bağsız Tahsilat'ı önce K-b FIFO'sunda (alacak tarafı + açık alış iadesi notu), artanı kap
+  ✖ [BULGU PLAN] k1:fatura:MA:gosterilen: program 1000000 · kâhin 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+  ✖ [BULGU PLAN] k1:fatura:MA:liste:gosterilen: program 1000000 · kâhin 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+  ✖ [BULGU BAŞ MİMAR] k1:fatura:MF3:acik: program 1000000 · kâhin 0 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) · S1 elle kayıtla tek kuyruk)
+  ✖ [BULGU BAŞ MİMAR] k1:fatura:MF3:gosterilen: program 1000000 · kâhin 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+  ✖ [BULGU BAŞ MİMAR] k1:fatura:MF3:liste:gosterilen: program 1000000 · kâhin 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+  ✖ [BULGU BAŞ MİMAR] k1:fatura:SKF2:acik: program 30000 · kâhin 0 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta))
+  ✖ [BULGU BAŞ MİMAR] k1:fatura:SKF2:gosterilen: program 30000 · kâhin 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+  ✖ [BULGU BAŞ MİMAR] k1:fatura:SKF2:liste:gosterilen: program 30000 · kâhin 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+  ✖ [BULGU BAŞ MİMAR] k1:fatura:SKF:acik: program 30000 · kâhin 60000 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta))
+  ✖ [BULGU BAŞ MİMAR] k1:fatura:SKF:kartta: program 30000 · kâhin 60000 (§35 Y23-2 KAPSAM (b): gösterilen + kartların aldığı = kendi açık)
+  ✖ [BULGU KULLANICI] k1:kart:KIK:odenen: program 0 · kâhin 30000 (C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50) · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere ge
+  ✖ [BULGU KULLANICI] k1:kart:KIK:toplam: program 30000 · kâhin 60000 (B1.3 kart tutarı = tablodaki kalan · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c)))
+  ✖ [İNCELE YAYGIN · SINIF DIŞI] k1:kart:KSK:kalan: program 30000 · kâhin 60000 (C13.4)
+  ✖ [İNCELE YAYGIN · SINIF DIŞI] k1:kart:KSK:odenen: program 30000 · kâhin 0 (C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50))
+  ✖ [İNCELE YAYGIN · SINIF DIŞI] k1:kart:KSK:taksit1:odenen: program 20000 · kâhin 0 (C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat)
+  ✖ [İNCELE YAYGIN · SINIF DIŞI] k1:kart:KSK:taksit2:odenen: program 10000 · kâhin 0 (C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat)
+  ✖ [BULGU KULLANICI · SINIF DIŞI] k1:kasaRapor:giris: program 1240000 · kâhin 180000 (B4 MM6 Nakit Akışı Kasa = Kasa raporu (yalnız nakit, bütün kaynaklar))
+  ✖ [İNCELE YAYGIN] k1:takvim:fatura:SKF2: program {"amount":30000,"direction":"in"} · kâhin "yok" (madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık))
+  ✖ [BULGU KULLANICI] k2:cari:M:gecikmis: program 0 · kâhin 1000000 (C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vade
+  ✖ [BULGU PLAN · SINIF DIŞI] k2:fatura:MA:acik: program 1000000 · kâhin 0 (S1 borç tarafı: alış faturası açığı = tutar − bağlı ödeme − en eskiden dağıtılan bağsız ödeme (KS9: Alış İadesi bağsız ödeme; tedarikçinin bağsız Tahsilat'ı önce K-b FIFO'sunda (alacak tarafı + açık alış iadesi notu), artanı kap
+  ✖ [BULGU PLAN] k2:fatura:MA:gosterilen: program 1000000 · kâhin 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+  ✖ [BULGU PLAN] k2:fatura:MA:liste:gosterilen: program 1000000 · kâhin 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+
+[kanit] kseml-kilit1-d71: BAŞARISIZ (çıkış 1; 51 başarısız, 0 iptal) · çıkış 1 · 306/357 geçti, 51 başarısız, 0 iptal, 0 atlanan · commit e44ee88 +2 değişmiş dosya +1 izlenmeyen · linux 6.18.44-fc-v880 x64 · Node v22.23.4
+ÇIKIŞ kilit1-d71: 1

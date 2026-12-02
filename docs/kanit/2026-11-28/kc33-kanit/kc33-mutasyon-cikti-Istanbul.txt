@@ -1,0 +1,17 @@
+  407: d38-c5-s128-ozge-kalemli-kart.json (2.5.0), d40-c5-s130-sus-bilinen-sinir.json (2.5.0), d68-c5c-sk59-taksitli-fatura-kart.json (2.5.0)
+  408: d69-c5c-dkm2-2-degersiz-iptal-iade.json (2.5.0)
+  409: d69-c5c-dkm2-2-degersiz-iptal-iade.json (2.5.0)
+  410: d70-c5c-dkm2-3-supheli-sil.json (2.5.0)
+  411: d71-c5c-mahsup-kilit-komsular.json (2.5.0)
+  412: d69-c5c-dkm2-2-degersiz-iptal-iade.json (2.5.0)
+  413: d69-c5c-dkm2-2-degersiz-iptal-iade.json (2.5.0)
+  414: d69-c5c-dkm2-2-degersiz-iptal-iade.json (2.5.0)
+  415: d72-c5c-sk63-tablodan-aktar-karti.json (2.5.0)
+  416: d40-c5-s130-sus-bilinen-sinir.json (2.5.0), d68-c5c-sk59-taksitli-fatura-kart.json (2.5.0)
+128 dosya · 381 mutant · yakalanan 381
+# tests 381
+# pass 381
+# fail 0
+381/381 denetim geçti
+
+[kanit] kc33-mutasyon-tara-Istanbul: GEÇTİ · çıkış 0 · 381/381 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit a2d8c30 · linux 6.18.44-fc-v880 x64 · Node v22.23.4
