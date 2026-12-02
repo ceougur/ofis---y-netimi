@@ -32,6 +32,7 @@ QK = satir('S-T4-1-K (kilit paketi tur 1')
 QKI = satir('S-T4-1-K-İ (kilit paketi tur 2 raporu §9')
 QSK65 = satir('SK-65 (cari kâhini bakımı 34')
 QKSEML = satir('S-KSEML-1 (')
+QS255 = satir('S255 (TEK DAR KONTROL', IS250)
 QKD31 = satir('S-KD3-1 (muhasebe kâhini bakımı 3')
 BM1 = satir('(KİLİT PAKETİ TUR 1 raporu')
 BM2 = satir('(KİLİT PAKETİ TUR 2 raporu — ajan')
@@ -42,7 +43,7 @@ YA2 = parca('BM-252-YA-2 (yapım aşaması listesi', 'KİLİT PAKETİ İÇİN Ö
 
 TABAN = 't252-kilit3-taban'
 AD = 'kilit3'
-KILIT3 = f"""Sen DestekOfis projesinde 2.5.2'nin KİLİT PAKETİ TUR 3 kod ajanısın (PARA ÇEKİRDEĞİ: tek borç sırası + Dönem Kilidi; eforun high). Tur 1 ve tur 2 2.5.1'de başka ajanlarla bitti (dal ucu etiketi t251-kilit-tur2 = c8384d0f; ana dala GİRMEDİ). Ana oturum kilit tur 2 kodunu, çalışma dalına yeni birleşen cari kâhini 34 ile karşılaştırdı; kararlarla açıklanmayan farklar çıktı. Temiz bağlamla YALNIZ aşağıdaki işleri yaparsın (ders 46). Kâhin dosyalarını (`test/bagimsiz/**`) OKUMAZ, YAZMAZSIN — farkların listesi sana ana oturumun girdi dosyasında verilir.
+KILIT3 = f"""Sen DestekOfis projesinde 2.5.2'nin KİLİT PAKETİ TUR 3 kod ajanısın (PARA ÇEKİRDEĞİ: tek borç sırası + Dönem Kilidi; eforun high). Tur 1 ve tur 2 2.5.1'de başka ajanlarla bitti (dal ucu etiketi t251-kilit-tur2 = c8384d0f; ana dala GİRMEDİ). Ana oturum kilit tur 2 kodunu, çalışma dalına yeni birleşen cari kâhini 34 ile karşılaştırdı; kararlarla açıklanmayan farklar çıktı. Temiz bağlamla YALNIZ aşağıdaki işleri yaparsın (ders 46). Kâhinin MODEL dosyalarını OKUMAZSIN, `test/bagimsiz/**` YAZMAZSIN — farkların listesi sana ana oturumun girdi dosyasında verilir; senaryo girdilerini (`test/bagimsiz/cari/senaryolar/*.json`) okuyabilir, sürücüyü girdideki komutla koşabilirsin.
 
 {hazirlik(taban=TABAN, taban_ne="çalışma dalı (cari kâhini 31–34 + muhasebe kâhini 2–3 birleşimi dahil) + `git merge --no-ff t251-kilit-tur2` (kilit paketi tur 1 + 2) — ana oturumun birleşim commit'i")}
 3. Sonra oku: `{DEVAM}/kilit3-girdi.md` (TAMAMI — ana oturumun kâhin karşılaştırması: kilit tur 2 kodunda KAPANAN / SÜREN / YENİ farklar, her biri senaryo + anahtar + program değeri + beklenen değer + dayandığı KARAR; yeniden üretme komutları); tur 1 ve tur 2 raporları `docs/devir/2.5.1-DEVAM/kilit-rapor.md` ve `kilit2-rapor.md` (TAMAMI — §0 NASIL BOZULUR, §3 ölçümler, §9–§13, §18 komutlar); tur 1 + 2'nin farkı `git diff t251-kilit-taban t251-kilit-tur2 -- server client test`; tek borç sırasının kilit okuması (bağın kilit sınırı, kilit zinciri — S-T4-1-K-İ), Dönem Kilidi'nin ayar ve iz okuması, vade takip / takvim yolunun kilidi nereden okuduğu — YALNIZ OKU, sonra işe göre yaz.
@@ -63,6 +64,7 @@ SK-65'İN BU TURA BAĞLANMASI (2.5.1 BAŞ MİMAR KARARI 28.11 06:13 UTC, AYNEN):
 S-SUR-1 (AYNEN): {Q_SUR1}
 S-KD3-1 (AYNEN): {QKD31}
 S-KSEML-1 (AYNEN): {QKSEML}
+S255 (2.5.0, AYNEN — girdideki G3 sınıfı): {QS255}
 KİLİT TUR 1 RAPORUNUN BAŞ MİMAR KARARLARI (AYNEN): {BM1}
 KİLİT TUR 2 RAPORUNUN BAŞ MİMAR KARARLARI (AYNEN): {BM2}
 DEVİR NEDEN DURDU (AYNEN — ön denetim / kilit ucu iletilerine dokunursan): {NEDEN}
@@ -75,6 +77,7 @@ ANA OTURUMUN ÖN BULGUSU (2.5.2 BM-252-YA-2, AYNEN): {YA2}
 2. SK-65 = A'NIN PROGRAM YOLU: kilit geri alınıp ya da kaldırılıp yeniden İLERİ konunca geri alınmış kilidin günü bağın sınırında SAYILMAZ (kararın örneği: kilit 31.12 → 30.06 → 10.01 → 408,00 / 1.117,40; bakiye 1.525,40). S-T4-1-K-İ = A (kilit ZİNCİRİ — ileri alınan kilitte bağın tarihinden önceki son kilit günü) ile birlikte TEK okuma; kilidin her değişim sırası testte (iş 0 listesi).
 3. AYNI KURAL HER YOLDA (ders 10): kilit okuması değişen her yer — tek borç sırası, fatura kartı açığı, cari kartı / Cari Listesi gecikmiş, Açık Faturalar, TAKVİM / vade takip, ekstre, devir ön denetimi — aynı yardımcıdan aynı sonucu verir; girdideki 'takvim eski kilidin değerini gösteriyor' sınıfı bu işin kök nedenidir (önbellek / ayrı okuma — iş 1'de bulunur). Tarama `git grep` ile (tahminle değil); listesi rapora.
 4. Girdideki öbür PROGRAM HATASI sınıfları (iş 1 tablosu) — her biri ayrı commit + kalıcı test.
+   ESKİ KOD KOPYALARI (iş 1 (b), kabul A): `/dev/shm` BELLEKTİR ve tam kopya ~1 GB — kopyaları SEYREK aç (`git worktree add --detach --no-checkout <yer> <ref>` → `git -C <yer> sparse-checkout set server client test tools package.json package-lock.json` → `git -C <yer> checkout`; ya da `git archive <ref> server client test tools package.json package-lock.json | tar -x -C <yer>`), aynı anda en çok iki kopya; `free -g` 'available' 4 GB'ın altındaysa yeni kopya açma; iş bitince kendi tam yoluyla kaldır (`git worktree remove`).
 5. ESKİ VERİ (ders 17, 53 (b)): kilit izi olmayan eski veride (kilit var, iz yok — tur 2 raporu §10 madde 2) sayıların değişip değişmediği v2.5.0 verisiyle ölçülür; `test/kilit-v250-sinif.mjs` sınıf listesi güncel; her fark karar numarasıyla 'beklenen farklar' dosyasında.
 6. HIZ (ders 47, 52, 53): kilit okuması öğe başına ağır okuma eklemez; değişen her yol (cari kartı, Cari Listesi, Açık Faturalar, takvim, kilit ucu, devir ön izlemesi) temiz-100k'da (`{SP}/ana-kabul/temiz-100k` — OKUNUR, YAZILMAZ; kendi benzersiz kopyan) `flock -x {SP}/olcum.lock` ile, yük ≤ 2'de önce / sonra; ölçemiyorsan 'ÖLÇÜLMEDİ' + nedeni (ana oturum ölçer).
 
