@@ -2097,7 +2097,9 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
               const mismatches = view.mismatchesUntil ? view.mismatchesUntil(lastMonth) : [];
               // 2.5.1 M1 küçük tur 6 (karar (1)(b)): aralık dışındaki (önceki) "güncel değil" fiş aralığın sayısını etkiliyorsa o aylar (etkilemiyorsa boş).
               const staleBefore = view.staleBefore ? view.staleBefore(firstMonth, lastMonth) : [];
-              return { positions, startMinor, payableMinor, carryOutMinor, pending, mismatches, staleBefore, chain: view.mode === "chain" };
+              // 2.5.2 KDV-7 DÜŞÜK (1): aralık bugünkü aya kadar (ya da sonrasına) uzanıyor ama azalışın düşüleceği ay (bugünkü ay mahsuplu — sonraki ay) aralığın dışında.
+              const deferred = lastMonth && view.nowMonth && lastMonth >= view.nowMonth ? (view.deferred || []).filter(item => item.month > lastMonth) : [];
+              return { positions, startMinor, payableMinor, carryOutMinor, pending, mismatches, staleBefore, deferred, chain: view.mode === "chain" };
             })()
           : null;
         const docRows = list.map(row => [monthLabel(row.month), KIND[row.kind] || row.kind, `%${row.rate}`, String(row.count), money(roundMoney(row.net)), money(roundMoney(row.vat)), money(roundMoney(row.withheld))]);
@@ -2108,12 +2110,17 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
         const several = !firstMonth || !lastMonth || firstMonth !== lastMonth;
         // 2.5.1 M1 küçük tur 8: azalış satırının adı — azalışın geldiği ay(lar) parantez içinde (yazım düzeni: her sözcüğün ilk harfi büyük; ay adı olduğu gibi).
         const reductionLabel = from => `Önceki Dönem İndirilecek KDV Azalışı${from?.length ? ` (${from.map(monthLabel).join(", ")})` : ""}`;
+        // 2.5.2 KDV-7 DÜŞÜK (2): sonucu mahsup fişinden gelen ayda fiş birikimin tamamını düşmemişse satırın tutarı 'mahsup fişi ile bugünkü İndirilecek KDV farkı' (ayın fişten sonraki
+        // kendi artışı olabilir; tax.mjs reducedOffsetGap) — ad bunu söyler, sayı AYNEN.
+        const gapLabel = from => `Mahsup Fişi ile Bugünkü İndirilecek KDV Farkı${from?.length ? ` (${from.map(monthLabel).join(", ")})` : ""}`;
+        const itemLabel = item => (item.reducedOffsetGap ? gapLabel(item.reducedFrom) : reductionLabel(item.reducedFrom));
         // Aralıkta azalış düşülen aylar; özetteki tutar satırı yalnız azalışı aralığın BAŞINDAN önceki aylardan gelenler (aralık içindeki azalış 191 toplamında zaten var — aynı
         // tutar iki kez görünmez): böylece Ödenecek − Sonraki + Önceki = 391 − 191 + bu satır.
         const reducedItems = (vat?.positions || []).filter(item => item.reducedMinor > 0);
         const earlierParts = firstMonth ? reducedItems.flatMap(item => (item.reducedParts || []).filter(part => part.month < firstMonth)) : [];
         const earlierFrom = [...new Set(earlierParts.map(part => part.month))].sort();
         const earlierMinor = earlierParts.reduce((sum, part) => sum + part.minor, 0);
+        const earlierGap = earlierMinor > 0 && reducedItems.every(item => !(item.reducedParts || []).some(part => part.month < firstMonth) || item.reducedOffsetGap);
         const whole = month => (!range.from || range.from <= `${month}-01`) && (!range.to || range.to >= monthEndOf(`${month}-01`));
         const rows = [];
         if (vat && several) {
@@ -2127,7 +2134,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
             if (!item) continue;
             if (item.carryInMinor > 0) rows.push(vatLine(monthLabel(month), "Önceki Dönemden Devreden KDV", item.carryInMinor));
             // 2.5.1 M1 küçük tur 8 (mali müşavir S ORTA-1): önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtların bu ayda düşülen tutarı (S4; ayın sonucu bununla).
-            if (item.reducedMinor > 0) rows.push(vatLine(monthLabel(month), reductionLabel(item.reducedFrom), item.reducedMinor));
+            if (item.reducedMinor > 0) rows.push(vatLine(monthLabel(month), itemLabel(item), item.reducedMinor));
             rows.push(item.payableMinor > 0 || item.carryOutMinor <= 0 ? vatLine(monthLabel(month), "Ödenecek KDV", item.payableMinor) : vatLine(monthLabel(month), "Sonraki Döneme Devreden KDV", item.carryOutMinor));
           }
         } else rows.push(...docRows);
@@ -2197,7 +2204,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
             ["Hesaplanan KDV (391) (İadeler Düşülmüş)", money(roundMoney(heads.output))],
             ["İndirilecek KDV (191) (İadeler Düşülmüş)", money(roundMoney(heads.input))],
             ["Alıcı Olarak Kesilen Tevkifat (2 No.lu)", money(roundMoney(heads.withheld2))],
-            ...(earlierMinor > 0 ? [[reductionLabel(earlierFrom), lira(earlierMinor)]] : []),
+            ...(earlierMinor > 0 ? [[(earlierGap ? gapLabel : reductionLabel)(earlierFrom), lira(earlierMinor)]] : []),
             ...results.map(([label, minor]) => [label, lira(minor)]),
             // 2.4.3 MM3: aralıktaki aylardan mahsup edilenler ve mahsuptan sonra KDV'li kaydı değişen aylar. 2.5.1 M1 küçük tur: S-M1-3 = C — artıran değişiklik ("Güncel Değil"):
             // sayılar bugünkü kayıtlardan, not geri alıp yeniden mahsubu söyler; S-DKM1-1 = A — ayın kendi İndirilecek KDV'si fişten sonra azaldı: ayın sonucu fişten, not söyler.
@@ -2229,8 +2236,17 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
                     "İndirilecek KDV Azalışı Düşülen Ay",
                     `${reducedItems
                       .slice(0, 6)
-                      .map(item => `${monthLabel(item.month)}: ${lira(item.reducedMinor)}${item.reducedFrom?.length ? ` (${item.reducedFrom.map(monthLabel).join(", ")})` : ""}`)
+                      .map(item => `${monthLabel(item.month)}: ${lira(item.reducedMinor)}${item.reducedFrom?.length || item.reducedOffsetGap ? ` (${[item.reducedFrom?.length ? item.reducedFrom.map(monthLabel).join(", ") : "", item.reducedOffsetGap ? "mahsup fişi ile bugünkü İndirilecek KDV farkı" : ""].filter(Boolean).join("; ")})` : ""}`)
                       .join("; ")}${reducedItems.length > 6 ? ` ve ${reducedItems.length - 6} ay daha` : ""} (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar ${reducedItems.length > 1 ? "bu ayların" : "bu ayın"} İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)`,
+                  ],
+                ]
+              : []),
+            // 2.5.2 KDV-7 DÜŞÜK (1): bugünkü ay mahsuplu (ayın son günü) ve sonradan girilen İndirilecek KDV azalışı sonraki ayda düşülecek; o ay aralığın dışında — sayılar değişmez, not söyler.
+            ...(vat?.deferred?.length
+              ? [
+                  [
+                    "İndirilecek KDV Azalışı Düşülecek Ay",
+                    `${vat.deferred.map(item => `${monthLabel(item.month)}: ${lira(item.reducedMinor)}${item.reducedFrom?.length ? ` (${item.reducedFrom.map(monthLabel).join(", ")})` : ""}`).join("; ")} (mahsubu kesilmiş aylardan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar sonraki ayın mahsubunda düşülür; bu ${firstMonth === lastMonth ? "ayın" : "aralığın"} ödenecek ve devreden KDV'sine girmedi)`,
                   ],
                 ]
               : []),

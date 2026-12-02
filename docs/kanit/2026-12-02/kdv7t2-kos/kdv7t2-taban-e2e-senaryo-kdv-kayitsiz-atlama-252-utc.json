@@ -1,0 +1,53 @@
+{
+  "ad": "kdv7t2-taban-e2e-senaryo-kdv-kayitsiz-atlama-252-utc",
+  "komut": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-kdv-kayitsiz-atlama-252.mjs",
+  "commit": "ca7964605332f9dafb15861813a63136576b1efe",
+  "dal": "HEAD",
+  "kirli": 3,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-02T14:23:59.348Z",
+  "sure_sn": 18.1,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 22,
+    "gecen": 19,
+    "basarisiz": 3,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 3 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "V3 ay satırları: Temmuz satırı yok, Ağustos 200 = fiş, azalış ve 500 Eylül'de (taban: Temmuz 500, Ağustos 200, Eylül yok) ([[\"Temmuz 2026\",\"Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026)\",\"500,00\"],[\"Temmuz 2026\",\"Ödenecek KDV\",\"500,00\"],[\"Ağustos 2026\",\"Ödenecek KDV\",\"200,00\"]])",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "V3 'Zincirle Uyuşmayan' / 'Mahsup Edilmemiş Ay' notu yok ([\"Hesaplanan KDV (391) (İadeler Düşülmüş)\",\"İndirilecek KDV (191) (İadeler Düşülmüş)\",\"Alıcı Olarak Kesilen Tevkifat (2 No.lu)\",\"Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026)\",\"Önceki Dönemden Devreden KDV\",\"Ödenecek KDV\",\"Sonraki Döneme ",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "V3 Temmuz tek ay 0 / 0 / 0 (taban 0 / 500 / 0) ([\"0,00\",\"500,00\",\"0,00\"])",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "senaryo-kdv-kayitsiz-atlama-252: 19 geçti, 3 kaldı",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kdv7t2/kanit/2026-12-02/kdv7t2-taban-e2e-senaryo-kdv-kayitsiz-atlama-252-utc.log",
+  "klasor": "/dev/shm/kdv7t2-t/eski",
+  "ham_cikti_sha256": "bd0a01aefc077e40ed6c683df0d6bc657ae2a515dee8f4f0a5d43b2ff71fb4c2",
+  "ham_cikti_bayt": 6435
+}

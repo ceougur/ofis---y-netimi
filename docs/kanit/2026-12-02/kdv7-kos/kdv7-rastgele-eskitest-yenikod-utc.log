@@ -1,0 +1,58 @@
+TAP version 13
+# (node:6867) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.1 M1 küçük tur 5 — KDV Özeti rastgele sıra: aralık toplamı 391 − 191 (S-DKM1K-1 = A)
+    # Subtest: Ocak–Temmuz 2026, 300 tohum: sapma 0 (taban t251-m1k4: 11)
+    ok 1 - Ocak–Temmuz 2026, 300 tohum: sapma 0 (taban t251-m1k4: 11)
+      ---
+      duration_ms: 261375.653244
+      type: 'test'
+      ...
+    # Subtest: yıl dönümü Eylül 2026 – Mart 2027, 150 tohum: sapma 0 (taban t251-m1k4: 2)
+    not ok 2 - yıl dönümü Eylül 2026 – Mart 2027, 150 tohum: sapma 0 (taban t251-m1k4: 2)
+      ---
+      duration_ms: 136534.563489
+      type: 'test'
+      location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-aef178f3caa8a0625/test/kdv-ozeti-rastgele-251.test.mjs:182:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        150 tohumda 1 sapma:
+        tohum 14: 1. evre kayıtsız 2026-10: rapor 0 / 0 / 0 ≠ ön izleme 0 / 20000 / 0 (açıklayan not yok) | fiş 2026-09 [0,250000,0]; fiş 2026-10 RED 409; fiş 2026-11 [0,200000,0]; atla 2026-12; fiş 2027-01 [0,160000,0]; alış iptal 2026-09; alış iptal 2027-02; satış iptal 2026-12; alış ekle 2026-11; 2. evre fiş 2026-09 [0,270000,0]; 2. evre fiş 2026-10 RED 409; 2. evre fiş 2026-11 [0,180000,0]; 2. evre fiş 2026-12 [0,30000,0]; 2. evre fiş 2027-01 [0,160000,0]; 2. evre fiş 2027-02 [0,0,60000]; 2. evre fiş 2027-03 [60000,0,50000]; 2. evre alış iptal 2027-02
+        + actual - expected
+        
+        + [
+        +   'tohum 14: 1. evre kayıtsız 2026-10: rapor 0 / 0 / 0 ≠ ön izleme 0 / 20000 / 0 (açıklayan not yok) | fiş 2026-09 [0,250000,0]; fiş 2026-10 RED 409; fiş 2026-11 [0,200000,0]; atla 2026-12; fiş 2027-01 [0,160000,0]; alış iptal 2026-09; alış iptal 2027-02; satış iptal 2026-12; alış ekle 2026-11; 2. evre fiş 2026-09 [0,270000,0]; 2. evre fiş 2026-10 RED 409; 2. evre fiş 2026-11 [0,180000,0]; 2. evre fiş 2026-12 [0,30000,0]; 2. evre fiş 2027-01 [0,160000,0]; 2. evre fiş 2027-02 [0,0,60000]; 2. evre fiş 2027-03 [60000,0,50000]; 2. evre alış iptal 2027-02'
+        + ]
+        - []
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+        0: 'tohum 14: 1. evre kayıtsız 2026-10: rapor 0 / 0 / 0 ≠ ön izleme 0 / 20000 / 0 (açıklayan not yok) | fiş 2026-09 [0,250000,0]; fiş 2026-10 RED 409; fiş 2026-11 [0,200000,0]; atla 2026-12; fiş 2027-01 [0,160000,0]; alış iptal 2026-09; alış iptal 2027-02; satış iptal 2026-12; alış ekle 2026-11; 2. evre fiş 2026-09 [0,270000,0]; 2. evre fiş 2026-10 RED 409; 2. evre fiş 2026-11 [0,180000,0]; 2. evre fiş 2026-12 [0,30000,0]; 2. evre fiş 2027-01 [0,160000,0]; 2. evre fiş 2027-02 [0,0,60000]; 2. evre fiş 2027-03 [60000,0,50000]; 2. evre alış iptal 2027-02'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-aef178f3caa8a0625/test/kdv-ozeti-rastgele-251.test.mjs:185:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 1 - 2.5.1 M1 küçük tur 5 — KDV Özeti rastgele sıra: aralık toplamı 391 − 191 (S-DKM1K-1 = A)
+  ---
+  duration_ms: 397912.222151
+  type: 'suite'
+  location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-aef178f3caa8a0625/test/kdv-ozeti-rastgele-251.test.mjs:176:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 2
+# suites 1
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 398488.554215
