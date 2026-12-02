@@ -56,9 +56,10 @@ export function lockHistory(rows = []) {
   return out;
 }
 /** Verilen kayıt anındaki kilit günü (o andan önceki son kilit kaydı; yoksa ""). B12 (yazım anındaki kilit) — göç yerine iz okuması. Yalnız karşılıksız evrakta (S11 / S18 / S19)
- *  yazım anı esastır; bağlar (karar (3)) 2.5.1'den beri bondLockOf ile (bağın TARİHİ + GÜNCEL kilit). values: izde konmuş kilit günleri (artan, tekil — bondLockOf okur). */
+ *  yazım anı esastır; bağlar (karar (3)) 2.5.1'den beri bondLockOf ile (bağın TARİHİ + GÜNCEL kilit). values: izde konmuş kilit günleri (artan, tekil); chain: KİLİT ZİNCİRİ
+ *  (lockChainOf — bondLockOf okur). */
 export function lockAtOf(history = []) {
-  if (!history.length) return Object.assign(() => "", { active: false, values: [] });
+  if (!history.length) return Object.assign(() => "", { active: false, values: [], chain: [] });
   return Object.assign(at => {
     const when = String(at || "");
     let value = "";
@@ -67,7 +68,29 @@ export function lockAtOf(history = []) {
       value = row.value;
     }
     return value;
-  }, { active: true, values: [...new Set(history.map(row => row.value).filter(Boolean))].sort() });
+  }, { active: true, values: [...new Set(history.map(row => row.value).filter(Boolean))].sort(), chain: lockChainOf(history.map(row => row.value)) });
+}
+/**
+ * 2.5.2 KİLİT PAKETİ TUR 3 — SK-65 = A (YANITLANDI 28.11 06:13 UTC — KULLANICI KARARIYLA ÖNERİ UYGULANDI (20:26 yetkisi, AYNEN: "bir süre ekran başında olmayacağım. sorularına baş mimar
+ * önerilerini uygula"); öneri: "geri alınmış kilit dönemi açık sayılmıştır; sonradan konan kilit yalnız kendi gününü korur (S-T4-1-K = A'nın 'güncel kilit' ilkesi)"; örnek 31.12 → 30.06 → 10.01
+ * → 408,00 / 1.117,40). KİLİT ZİNCİRİ: kilidin değişim sırasından kalan, hâlâ geçerli kilit günleri (artan). Kaldırma ("") zinciri boşaltır; yeni gün v zincirin sonundan v'ye EŞİT ya da BÜYÜK
+ * günleri düşürür ve v'yi ekler — İLERİ alma (S-T4-1-K-İ = A) eski günleri korur, GERİ alma geri alınan günleri düşürür, aynı gün değişmez. Böylece geri alınmış / kaldırılmış kilidin günü
+ * sonradan İLERİ konan kilitte "son kilit günü" sayılmaz. Tek kilitte ve yalnız İLERİ alınan kilitte zincir = izdeki bütün günler (tur 2 ile AYNI sonuç).
+ * Not (rapor KULLANICIYA SORULMALI S-K3-2, uç durum): geri alma hedefinin ALTINDAKİ hiç geri alınmamış eski günler zincirde KALIR (ör. 31.03 → 31.12 → 30.06'da 31.03) — tur 2'nin bugünkü
+ * davranışı; kararlar bu sırayı söylemiyor.
+ */
+export function lockChainOf(days = []) {
+  const chain = [];
+  for (const raw of days) {
+    const day = String(raw || "");
+    if (!day) {
+      chain.length = 0;
+      continue;
+    }
+    while (chain.length && chain[chain.length - 1] >= day) chain.pop();
+    chain.push(day);
+  }
+  return chain;
 }
 /**
  * 2.5.1 KİLİT PAKETİ TUR 2 — S-T4-1-K = A (KULLANICI KARARIYLA ÖNERİ UYGULANDI 28.11 00:40 UTC — 27.11 20:26 yetkisi, AYNEN: "bir süre ekran başında olmayacağım. sorularına baş mimar
@@ -79,21 +102,23 @@ export function lockAtOf(history = []) {
  *   - kilit geriye alınmış → güncel kilit (ör. 30.06): ölçüm o günde;
  *   - kilit İLERİ alınmış (bağın tarihi de artık kilitli): bağın tarihinden önceki son kilit günü (ör. 31.12) — kilitli dönemin kilit anındaki kapanışı ileri almayla değişmez (bugünkü
  *     davranış AYNEN; kararın sorusunda yoktu → rapor 'KULLANICIYA SORULMALI', öneri bu okuma; devirde K sonrası kilit devirli = devirsiz'i bozmasın diye).
- * Güncel kilit girdinin `lockNow`'undan (lib/obligation-input.mjs — ayarın kendisi; iz kaybında da), yoksa izin son değerinden; kilit günleri izden (lockAt.values) + güncel kilit.
+ * Güncel kilit girdinin `lockNow`'undan (lib/obligation-input.mjs — ayarın kendisi; iz kaybında da), yoksa izin son değerinden. 2.5.2 KİLİT PAKETİ TUR 3 — SK-65 = A: kilit günleri izdeki
+ * BÜTÜN günler DEĞİL, KİLİT ZİNCİRİ (lockChainOf; önceden izdeki bütün günler — geri alınmış 31.12, sonradan 10.01'e İLERİ konunca yeniden "son kilit günü" oluyordu: 280,00 / 1.245,40).
+ * Güncel kilit zincirin sonu değilse (iz kaybı, izsiz ayar yazımı) aynı kuralla son adım sayılır — zincirin sonu her zaman güncel kilittir.
  */
 export function bondLockOf(input = {}) {
   const lockAt = typeof input.lockAt === "function" ? input.lockAt : null;
   const now = input.lockNow !== undefined && input.lockNow !== null ? String(input.lockNow || "") : lockAt ? String(lockAt("\uffff") || "") : "";
   if (!now) return () => "";
-  const values = [...new Set([...(lockAt?.values || []), now].filter(Boolean))].sort();
+  const chain = lockChainOf([...(lockAt?.chain || []), now]);
   return date => {
     const day = String(date || "");
     let best = "";
-    for (const value of values) {
+    for (const value of chain) {
       if (value >= day) break;
       best = value;
     }
-    return best && best > now ? now : best;
+    return best;
   };
 }
 /**
