@@ -1,0 +1,73 @@
+{
+  "ad": "kdv-t2t-yk-Istanbul",
+  "komut": "node --test test/kdv-ozeti-kayitsiz-atlama-252.test.mjs",
+  "commit": null,
+  "dal": null,
+  "kirli": null,
+  "izlenmeyen": null,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-02T15:43:13.802Z",
+  "sure_sn": 10,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 22,
+    "gecen": 14,
+    "basarisiz": 8,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 8 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.2 KDV-7 tur 2 — S-KDV7-1 = B: V3 (azalış Ağustos fişinden SONRA) ve V6 (kısmen önce / kısmen sonra); bugün 03.09.2026 › V3: Temmuz 0 / 0 / 0 (taban 0 / 500 / 0); Ağustos 0 / 200 / 0 = fiş, not yok (taban 'Zincirle Uyuşmayan'); Eylül 0 / 500 / 0 = Eylül ön izlemesi (taban 0)",
+      "konum": "test/kdv-ozeti-kayitsiz-atlama-252.test.mjs:411:3",
+      "hata": "V3 Temmuz (kayıtsız; sonrasında Ağustos fişi) 0 / 0 / 0 [[\"Hesaplanan KDV (391) (İadeler Düşülmüş)\",\"0,00 TL\"],[\"İndirilecek KDV (191) (İadeler Düşülmüş)\",\"0,00 TL\"],[\"Alıcı Olarak Kesilen Tevkifat (2 No.lu)\",\"0,00 TL\"],[\"Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026)\",\"500,00 TL\"],[\"Önceki Dönemden Devreden KDV\",\"0,00 TL\"],[\"Ödenecek KDV\",\"500,00 TL\"],[\"Sonraki Döneme Devreden KDV\",\"0,00 TL\"],[\"İndirilecek KDV Azalışı Düşülen Ay\",\"Temmuz 2026: 500,00 TL (Şubat 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)\"]] · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.2 KDV-7 tur 2 — S-KDV7-1 = B: V3 (azalış Ağustos fişinden SONRA) ve V6 (kısmen önce / kısmen sonra); bugün 03.09.2026 › V3 dönem seçenekleri: Temmuz–Ağustos 200 (taban 700), Üçüncü Çeyrek 700, Bu Yıl ve Tüm Zamanlar 3.300 = 391 4.600 − 191 1.300 (DEĞİŞMEDİ); satırlar Eylül'de; ekran = PDF = Excel",
+      "konum": "test/kdv-ozeti-kayitsiz-atlama-252.test.mjs:431:3",
+      "hata": "V3 Temmuz–Ağustos 200 · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.2 KDV-7 tur 2 — S-KDV7-1 = B: V3 (azalış Ağustos fişinden SONRA) ve V6 (kısmen önce / kısmen sonra); bugün 03.09.2026 › V3 + Dönem Kilidi 31.07 (atlanan ay) ve 31.08 (fiş ayı da): sayılar AYNEN; Eylül ön izlemesi kilit dışında",
+      "konum": "test/kdv-ozeti-kayitsiz-atlama-252.test.mjs:457:3",
+      "hata": "`V3 2026-08 (kilit 2026-07-31): 'Zincirle Uyuşmayan' / 'Mahsup Edilmemiş Ay' notu yok [[\"Hesaplanan KDV (391) (İadeler Düşülmüş)\",\"200,00 TL\"],[\"İndirilecek KDV (191) (İadeler Düşülmüş)\",\"0,00 TL\"],[\"Alıcı Olarak Kesilen Tevkifat (2 No.lu)\",\"0,00 TL\"],[\"Önceki Dönemden Devreden KDV\",\"0,00 TL\"],[\"Ödenecek KDV\",\"200,00 TL\"],[\"Sonraki Döneme Devreden KDV\",\"0,00 TL\"],[\"KDV Mahsup Fişi\",\"Ağustos 2026\"],[\"Mahsup Edilmemiş Ay\",\"Temmuz 2026 (devreden ve ödenecek KDV bu aylar sırayla mahsup edilmiş gibi hesaplandı; KDV Mahsup Fişi ön izlemesi defterdeki devredeni gösterir, ayları sırayla mahsup edin)\"],[\"Zincirle Uyuşmayan Mahsup Fişi\",\"Ağustos 2026 fişi ödenecek KDV 200,00 TL yazmış, sırayla mahsupta ödenecek KDV 200,00 TL olmalıydı — İndirilecek KDV'deki azalma sırayla mahsupta daha önceki bir ayda düşülür (raporda sırayla mahsup sayıları; bu ayın ve sonraki mahsupları geri alıp ayları sırayla mahsup edin)\"]]` (beklenen true, gelen false)"
+    },
+    {
+      "ad": "2.5.2 KDV-7 tur 2 — S-KDV7-1 = B: V3 (azalış Ağustos fişinden SONRA) ve V6 (kısmen önce / kısmen sonra); bugün 03.09.2026 › V6: Temmuz 0 / 0 / 0 (taban 700); Ağustos 0 / 700 / 0 = fiş (taban 200; satır 'Mahsup Fişi ile Bugünkü İndirilecek KDV Farkı (Şubat 2026)' 500); Eylül 0 / 200 / 0 = ön izleme; Bu Yıl 3.300",
+      "konum": "test/kdv-ozeti-kayitsiz-atlama-252.test.mjs:476:3",
+      "hata": "V6 Temmuz 0 / 0 / 0 [[\"Hesaplanan KDV (391) (İadeler Düşülmüş)\",\"0,00 TL\"],[\"İndirilecek KDV (191) (İadeler Düşülmüş)\",\"0,00 TL\"],[\"Alıcı Olarak Kesilen Tevkifat (2 No.lu)\",\"0,00 TL\"],[\"Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026)\",\"700,00 TL\"],[\"Önceki Dönemden Devreden KDV\",\"0,00 TL\"],[\"Ödenecek KDV\",\"700,00 TL\"],[\"Sonraki Döneme Devreden KDV\",\"0,00 TL\"],[\"İndirilecek KDV Azalışı Düşülen Ay\",\"Temmuz 2026: 700,00 TL (Şubat 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)\"]] · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.2 KDV-7 tur 2 — S-KDV7-1 = B: iki ardışık kayıtsız ay + fişten sonra azalış; sonrasında hiç fiş olmayan atlanan ay (AYNEN); bugün 03.09.2026 › 001: Mart ve Nisan 0 / 0 / 0 (taban Mart 500); Mayıs 0 / 200 / 0 = fiş, not yok; Haziran 0 / 500 / 0 = Haziran ön izlemesi; Bu Yıl 2.200 = 391 3.200 − 191 1.000",
+      "konum": "test/kdv-ozeti-kayitsiz-atlama-252.test.mjs:535:3",
+      "hata": "A2 2026-03 kayıtsız (sonrasında Mayıs fişi) 0 / 0 / 0 [[\"Hesaplanan KDV (391) (İadeler Düşülmüş)\",\"0,00 TL\"],[\"İndirilecek KDV (191) (İadeler Düşülmüş)\",\"0,00 TL\"],[\"Alıcı Olarak Kesilen Tevkifat (2 No.lu)\",\"0,00 TL\"],[\"Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026)\",\"500,00 TL\"],[\"Önceki Dönemden Devreden KDV\",\"0,00 TL\"],[\"Ödenecek KDV\",\"500,00 TL\"],[\"Sonraki Döneme Devreden KDV\",\"0,00 TL\"],[\"İndirilecek KDV Azalışı Düşülen Ay\",\"Mart 2026: 500,00 TL (Şubat 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)\"]] · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.2 KDV-7 tur 2 — S-KDV7-1 = B yıl dönümü: Aralık 2026 kayıtsız, Ocak 2027 mahsup, SONRA Ekim alışı İptal Et (bugün 03.02.2027) › Aralık 0 / 0 / 0 (taban 500); Ocak 2027 0 / 200 / 0 = fiş, not yok; Şubat 2027 0 / 500 / 0 = ön izleme; Bu Yıl (2027) 700 (taban 200); 2026 yılı 900 = 2026 fişleri; Tüm Zamanlar 1.600 (DEĞİŞMEDİ)",
+      "konum": "test/kdv-ozeti-kayitsiz-atlama-252.test.mjs:583:3",
+      "hata": "Y1 Aralık (kayıtsız; sonrasında Ocak 2027 fişi) 0 / 0 / 0 [[\"Hesaplanan KDV (391) (İadeler Düşülmüş)\",\"0,00 TL\"],[\"İndirilecek KDV (191) (İadeler Düşülmüş)\",\"0,00 TL\"],[\"Alıcı Olarak Kesilen Tevkifat (2 No.lu)\",\"0,00 TL\"],[\"Önceki Dönem İndirilecek KDV Azalışı (Ekim 2026)\",\"500,00 TL\"],[\"Önceki Dönemden Devreden KDV\",\"0,00 TL\"],[\"Ödenecek KDV\",\"500,00 TL\"],[\"Sonraki Döneme Devreden KDV\",\"0,00 TL\"],[\"İndirilecek KDV Azalışı Düşülen Ay\",\"Aralık 2026: 500,00 TL (Ekim 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)\"]] · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.2 KDV-7 tur 2 — S-KDV7-1 = B ayın son günü (31.08): Temmuz kayıtsız, Ağustos 31.08'de mahsup, SONRA Şubat alışı İptal Et › 31.08: Temmuz 0 / 0 / 0 (taban 500); Bu Ay (Ağustos) 200 = fiş + 'Düşülecek Ay' notu; Bu Yıl 3.300 (Eylül satırları); Tüm Zamanlar 2.800 + not (taban 3.300, not yok)",
+      "konum": "test/kdv-ozeti-kayitsiz-atlama-252.test.mjs:622:3",
+      "hata": "S1 Temmuz 0 / 0 / 0 · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.2 KDV-7 tur 2 — S-KDV7-1 = B ayın son günü (31.08): Temmuz kayıtsız, Ağustos 31.08'de mahsup, SONRA Şubat alışı İptal Et › ertesi gün (01.09): Bu Yıl ve Tüm Zamanlar 3.300, Eylül 500, not yok",
+      "konum": "test/kdv-ozeti-kayitsiz-atlama-252.test.mjs:641:3",
+      "hata": "`S1 Bu Yıl (01.09): 'Zincirle Uyuşmayan' / 'Mahsup Edilmemiş Ay' notu yok [[\"Hesaplanan KDV (391) (İadeler Düşülmüş)\",\"4.600,00 TL\"],[\"İndirilecek KDV (191) (İadeler Düşülmüş)\",\"1.300,00 TL\"],[\"Alıcı Olarak Kesilen Tevkifat (2 No.lu)\",\"0,00 TL\"],[\"Önceki Dönemden Devreden KDV\",\"0,00 TL\"],[\"Ödenecek KDV\",\"3.300,00 TL\"],[\"Sonraki Döneme Devreden KDV\",\"0,00 TL\"],[\"KDV Mahsup Fişi\",\"Ocak 2026, Şubat 2026, Mart 2026, Nisan 2026, Mayıs 2026, Haziran 2026, Ağustos 2026\"],[\"Mahsuptan Sonra Değişen Ay\",\"Şubat 2026 (bu ayın kayıtları fişten sonra değişti; ayın sonucu kesilmiş mahsup fişinden, İndirilecek KDV'deki azalma sonraki mahsupta düşülür)\"],[\"İndirilecek KDV Azalışı Düşülen Ay\",\"Temmuz 2026: 500,00 TL (Şubat 2026) (önceki ayların mahsubundan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar bu ayın İndirilecek KDV'sinden düşüldü; ödenecek ya da devreden KDV bununla hesaplandı)\"],[\"Mahsup Edilmemiş Ay\",\"Temmuz 2026 (devreden ve ödenecek KDV bu aylar sırayla mahsup edilmiş gibi hesaplandı; KDV Mahsup Fişi ön izlemesi defterdeki devredeni gösterir, ayları sırayla mahsup edin)\"],[\"Zincirle Uyuşmayan Mahsup Fişi\",\"Ağustos 2026 fişi ödenecek KDV 200,00 TL yazmış, sırayla mahsupta ödenecek KDV 200,00 TL olmalıydı — İndirilecek KDV'deki azalma sırayla mahsupta daha önceki bir ayda düşülür (raporda sırayla mahsup sayıları; bu ayın ve sonraki mahsupları geri alıp ayları sırayla mahsup edin)\"]]` (beklenen true, gelen false)"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-kdv/kanit/2026-12-02/kdv-t2t-yk-Istanbul.log",
+  "klasor": "/dev/shm/sa-kdv-t2t",
+  "ham_cikti_sha256": "d20bd41bbb8431fa4fd5cb74c41b592e9980c0679332057dc82abefa4afb1cfb",
+  "ham_cikti_bayt": 25259
+}

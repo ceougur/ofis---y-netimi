@@ -1,0 +1,38 @@
+{
+  "ad": "kdv-t1t-rastgele-UTC",
+  "komut": "node --test --test-name-pattern=KDV-7 test/kdv-ozeti-rastgele-251.test.mjs",
+  "commit": null,
+  "dal": null,
+  "kirli": null,
+  "izlenmeyen": null,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-02T15:42:15.327Z",
+  "sure_sn": 58.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 1,
+    "gecen": 0,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.1 M1 küçük tur 5 — KDV Özeti rastgele sıra: aralık toplamı 391 − 191 (S-DKM1K-1 = A) › 2.5.2 KDV-7 kayıtsız ay atlanarak sonraki ayın mahsubu (arada alış İptal Et; kilitli / kilitsiz), 60 tohum: rapor = fiş = defter",
+      "konum": "test/kdv-ozeti-rastgele-251.test.mjs:271:3",
+      "hata": "60 tohumda 60 sapma: · tohum 1: 2026-07 rapor 0 / 170000 / 0 ≠ fiş 0 / 220000 / 0; 2026-07 'Zincirle Uyuşmayan Mahsup Fişi' notu; kayıtsız 2026-05 Ödenecek 50000 ≠ 0; kayıtsız 2026-05 azalış satırı | kayıtsız 2026-05, 2026-06; fiş 2026-01 [0,0,80000]; fiş 2026-02 [80000,0,120000]; fiş 2026-03 [120000,170000,0]; fiş 2026-04 [0,480000,0]; alış iptal 2026-02; fiş 2026-07 [0,220000,0] · tohum 2: 2026-04 rapor 0 / 30000 / 0 ≠ fiş 0 / 130000 / 0; 2026-04 'Zincirle Uyuşmayan Mahsup Fişi' notu; kayıtsız 2026-03 Ödenecek 100000 ≠ 0; kayıtsız 2026-03 azalış satırı | kayıtsız 2026-03; fiş 2026-01 [0,40000,0]; fiş 2026-02 [0,400000,0]; alış iptal 2026-01; alış iptal 2026-02; fiş 2026-04 [0,130000,0] (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-kdv/kanit/2026-12-02/kdv-t1t-rastgele-UTC.log",
+  "klasor": "/dev/shm/sa-kdv-t1t",
+  "ham_cikti_sha256": "b4051b53e6d8ca1971b199560a12179116dabb36179218d95914573a02bcf6ac",
+  "ham_cikti_bayt": 89972
+}
