@@ -1,0 +1,5265 @@
+{
+ "senaryolar": 69,
+ "tz": [
+  "UTC"
+ ],
+ "dal": "A",
+ "program": "bu-depo",
+ "say": {
+  "AYNI": 6811,
+  "U": 45,
+  "P": 3,
+  "K": 45,
+  "R": 12,
+  "SINIFLANMADI": 0,
+  "OLCULEMEDI": 160,
+  "SUSMA": 0
+ },
+ "adimSusma": 0,
+ "araSusma": 2,
+ "susma": [],
+ "etiketSay": {
+  "F06-FINANSMAN-251": 20
+ },
+ "bekleyen": {
+  "2.5.1-Ç7b-B1 (F-06 finansman 780)": {
+   "senaryo": 5,
+   "denetim": 20,
+   "senaryolar": [
+    "rastgele-1",
+    "rastgele-2",
+    "rastgele-3",
+    "rastgele-7",
+    "s04-gider-yansitma-stopaj-devir"
+   ]
+  },
+  "D4-ARSIV (arşiv dosyası raporu)": {
+   "senaryo": 25,
+   "denetim": 45,
+   "senaryolar": [
+    "rastgele-1",
+    "rastgele-2",
+    "rastgele-3",
+    "rastgele-7",
+    "s04-gider-yansitma-stopaj-devir",
+    "s122-kd-kredi-devri",
+    "s124a-kd-acilis-olabilir-onay-devir",
+    "s124b-kd-acilis-olabilir-ret-devir",
+    "s125-kd-kural-farki-devir",
+    "s128-kd-degersiz-alacak-devir",
+    "s129-kd-k-oncesi-kayit-devir-tabani",
+    "s130-kd-esmm-defter-turu-devir",
+    "s131-kd-cari-turu-devir",
+    "s134-kd-ikinci-yil-devri-kar",
+    "s139a-kd2-kilit-K-fis-yeni-yila",
+    "s139b-kd2-kilit-tamamen-acilir",
+    "s147-kd3-uzman-ilk-kabul-raporlar",
+    "s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi",
+    "s148b-kd3-kilidi-ac-etkin-fis-kilit-K",
+    "s22-devir-temel",
+    "s23-devir-pos-valor-kg6",
+    "s24-devir-eksi-stok-kg9",
+    "s25-devir-onceki-yil-kg12",
+    "s28-devri-yenile-kg7",
+    "s47-m4-onceki-yil-kilitli"
+   ]
+  },
+  "D4-CARI-TURU (KD21)": {
+   "senaryo": 1,
+   "denetim": 2,
+   "senaryolar": [
+    "s131-kd-cari-turu-devir"
+   ]
+  },
+  "D4-DEFTER-TURU (KD20)": {
+   "senaryo": 1,
+   "denetim": 1,
+   "senaryolar": [
+    "s130-kd-esmm-defter-turu-devir"
+   ]
+  },
+  "D4-DEVIR-TABANI (KD10 / KD19: arşivdeki kayda dokunma)": {
+   "senaryo": 1,
+   "denetim": 4,
+   "senaryolar": [
+    "s129-kd-k-oncesi-kayit-devir-tabani"
+   ]
+  },
+  "D4-DEVRI-GERI-AL (N-15 / KD23)": {
+   "senaryo": 3,
+   "denetim": 3,
+   "senaryolar": [
+    "s133-kd-geri-al-yeniden-devir",
+    "s142-kd2-ayni-yil-ikinci-devir",
+    "s29-devri-geri-al"
+   ]
+  },
+  "D4-DEVRI-YENILE (N-14 / M9)": {
+   "senaryo": 7,
+   "denetim": 8,
+   "senaryolar": [
+    "rastgele-1",
+    "rastgele-2",
+    "rastgele-3",
+    "rastgele-7",
+    "s155-kd3-devri-yenile-st21",
+    "s28-devri-yenile-kg7",
+    "s45-m2-devirde-gecikmis-ayni"
+   ]
+  },
+  "D4-IKINCI-DEVIR (KD2 / KD24; S-1 aktarım)": {
+   "senaryo": 5,
+   "denetim": 10,
+   "senaryolar": [
+    "s133-kd-geri-al-yeniden-devir",
+    "s134-kd-ikinci-yil-devri-kar",
+    "s135-kd-ikinci-yil-devri-zarar",
+    "s142-kd2-ayni-yil-ikinci-devir",
+    "s156-kd3-zincirleme-devir-st21"
+   ]
+  },
+  "D4-KILITLI-DONEM (KD10: K öncesi yeni kayıt)": {
+   "senaryo": 1,
+   "denetim": 1,
+   "senaryolar": [
+    "s129-kd-k-oncesi-kayit-devir-tabani"
+   ]
+  },
+  "D4-M2": {
+   "senaryo": 1,
+   "denetim": 1,
+   "senaryolar": [
+    "s73-s24-devir-k-kilidi"
+   ]
+  },
+  "D4-YENI-YIL-BILANCO (KD1 / S-1 gösterimi)": {
+   "senaryo": 34,
+   "denetim": 37,
+   "senaryolar": [
+    "rastgele-1",
+    "rastgele-2",
+    "rastgele-3",
+    "rastgele-7",
+    "s04-gider-yansitma-stopaj-devir",
+    "s122-kd-kredi-devri",
+    "s123-kd-hesapsiz-acilis-oncesi-devir",
+    "s124a-kd-acilis-olabilir-onay-devir",
+    "s124b-kd-acilis-olabilir-ret-devir",
+    "s125-kd-kural-farki-devir",
+    "s128-kd-degersiz-alacak-devir",
+    "s129-kd-k-oncesi-kayit-devir-tabani",
+    "s130-kd-esmm-defter-turu-devir",
+    "s133-kd-geri-al-yeniden-devir",
+    "s134-kd-ikinci-yil-devri-kar",
+    "s135-kd-ikinci-yil-devri-zarar",
+    "s136a-kd2-mahsup-k-oncesi-alis-devirli",
+    "s139a-kd2-kilit-K-fis-yeni-yila",
+    "s139b-kd2-kilit-tamamen-acilir",
+    "s140-kd2-excel-kayit-tarihi-devir",
+    "s143a-kd2-hesapsiz-pos-devir-kapanissiz",
+    "s143b-kd2-hesapsiz-pos-devir-kapanisli",
+    "s148b-kd3-kilidi-ac-etkin-fis-kilit-K",
+    "s21-devir-ayni-adli-iki-cari",
+    "s22-devir-temel",
+    "s23-devir-pos-valor-kg6",
+    "s25-devir-onceki-yil-kg12",
+    "s27-devir-yoldaki-supheli-evrak-taksit",
+    "s28-devri-yenile-kg7",
+    "s31-eslestirme-sonra-devir",
+    "s32-yil-donumu-29-subat",
+    "s34-ocakta-aralik-iadesi",
+    "s48-m5-eksi-stok-devri",
+    "s50-m13-supheli-devir"
+   ]
+  },
+  "D4-YENI-YIL-HATIRLATMA (KD7 Ödeme Sözü; Ç5-C)": {
+   "senaryo": 3,
+   "denetim": 5,
+   "senaryolar": [
+    "s132-kd-odeme-sozu-devir",
+    "s63-s11-kilitli-karsiliksiz",
+    "s73-s24-devir-k-kilidi"
+   ]
+  },
+  "D4-YENI-YIL-KAYIT (yeni yıl dosyasına kayıt)": {
+   "senaryo": 24,
+   "denetim": 219,
+   "senaryolar": [
+    "rastgele-1",
+    "rastgele-2",
+    "rastgele-3",
+    "rastgele-7",
+    "s04-gider-yansitma-stopaj-devir",
+    "s122-kd-kredi-devri",
+    "s126-kd-excel-karti-devir",
+    "s131-kd-cari-turu-devir",
+    "s134-kd-ikinci-yil-devri-kar",
+    "s135-kd-ikinci-yil-devri-zarar",
+    "s137c-kd2-mahsup-devirden-sonra-silindi",
+    "s142-kd2-ayni-yil-ikinci-devir",
+    "s146a-kd3-bm5-k-sonrasi-kart-kapat-devirli",
+    "s151-kd3-evrak-yon-durum-devir",
+    "s152-kd3-bm6-odeme-kalemi-devir",
+    "s156-kd3-zincirleme-devir-st21",
+    "s24-devir-eksi-stok-kg9",
+    "s27-devir-yoldaki-supheli-evrak-taksit",
+    "s28-devri-yenile-kg7",
+    "s29-devri-geri-al",
+    "s34-ocakta-aralik-iadesi",
+    "s45-m2-devirde-gecikmis-ayni",
+    "s48-m5-eksi-stok-devri",
+    "s50-m13-supheli-devir"
+   ]
+  },
+  "D4-YENI-YIL-RAPOR (yeni yıl dosyası)": {
+   "senaryo": 56,
+   "denetim": 156,
+   "senaryolar": [
+    "rastgele-1",
+    "rastgele-2",
+    "rastgele-3",
+    "rastgele-7",
+    "s122-kd-kredi-devri",
+    "s123-kd-hesapsiz-acilis-oncesi-devir",
+    "s125-kd-kural-farki-devir",
+    "s126-kd-excel-karti-devir",
+    "s127-kd-kapali-odenmis-kart-devir",
+    "s128-kd-degersiz-alacak-devir",
+    "s129-kd-k-oncesi-kayit-devir-tabani",
+    "s130-kd-esmm-defter-turu-devir",
+    "s131-kd-cari-turu-devir",
+    "s132-kd-odeme-sozu-devir",
+    "s134-kd-ikinci-yil-devri-kar",
+    "s136a-kd2-mahsup-k-oncesi-alis-devirli",
+    "s137a-kd2-mahsup-kismi",
+    "s137b-kd2-mahsup-devirden-once-silindi",
+    "s137c-kd2-mahsup-devirden-sonra-silindi",
+    "s137d-kd2-mahsup-kilit-K-iken-yazildi",
+    "s138a-kd2-mahsup-k-oncesi-satis-devirli",
+    "s139a-kd2-kilit-K-fis-yeni-yila",
+    "s139b-kd2-kilit-tamamen-acilir",
+    "s140-kd2-excel-kayit-tarihi-devir",
+    "s143a-kd2-hesapsiz-pos-devir-kapanissiz",
+    "s143b-kd2-hesapsiz-pos-devir-kapanisli",
+    "s146a-kd3-bm5-k-sonrasi-kart-kapat-devirli",
+    "s147-kd3-uzman-ilk-kabul-raporlar",
+    "s148b-kd3-kilidi-ac-etkin-fis-kilit-K",
+    "s149a-kd3-st51-bakiye-sifir-sadece-bakiye",
+    "s149b-kd3-st51-bakiye-sifir-borc-alacak",
+    "s150-kd3-stok-urun-urun-devir",
+    "s151-kd3-evrak-yon-durum-devir",
+    "s152-kd3-bm6-odeme-kalemi-devir",
+    "s155-kd3-devri-yenile-st21",
+    "s156-kd3-zincirleme-devir-st21",
+    "s21-devir-ayni-adli-iki-cari",
+    "s22-devir-temel",
+    "s23-devir-pos-valor-kg6",
+    "s24-devir-eksi-stok-kg9",
+    "s26a-devir-borc-ve-alacaklari-aktar",
+    "s26b-devir-sadece-bakiyeyi-aktar",
+    "s27-devir-yoldaki-supheli-evrak-taksit",
+    "s28-devri-yenile-kg7",
+    "s29-devri-geri-al",
+    "s32-yil-donumu-29-subat",
+    "s34-ocakta-aralik-iadesi",
+    "s45-m2-devirde-gecikmis-ayni",
+    "s46-m3-m12-tek-net-satir-ekstre",
+    "s48-m5-eksi-stok-devri",
+    "s50-m13-supheli-devir",
+    "s56-r3-kilitli-bag",
+    "s63-s11-kilitli-karsiliksiz",
+    "s66-s18-avans-evrak-karsiliksiz",
+    "s72-s21-pos-valor-resmi-tatil",
+    "s73-s24-devir-k-kilidi"
+   ]
+  },
+  "GÖRÜNÜM-YOK (açık kalemler: programda okunacak uç yok)": {
+   "senaryo": 5,
+   "denetim": 14,
+   "senaryolar": [
+    "s145-kd3-kart-kapat-belge-tarihi",
+    "s56-r3-kilitli-bag",
+    "s63-s11-kilitli-karsiliksiz",
+    "s66-s18-avans-evrak-karsiliksiz",
+    "s73-s24-devir-k-kilidi"
+   ]
+  },
+  "GÖRÜNÜM-YOK (kilit bağ notu: programda okunacak uç yok)": {
+   "senaryo": 1,
+   "denetim": 1,
+   "senaryolar": [
+    "s56-r3-kilitli-bag"
+   ]
+  },
+  "Ç5-(2)": {
+   "senaryo": 1,
+   "denetim": 1,
+   "senaryolar": [
+    "s73-s24-devir-k-kilidi"
+   ]
+  },
+  "Ç5-(3)": {
+   "senaryo": 1,
+   "denetim": 1,
+   "senaryolar": [
+    "s73-s24-devir-k-kilidi"
+   ]
+  },
+  "Ç5-B1": {
+   "senaryo": 1,
+   "denetim": 1,
+   "senaryolar": [
+    "s73-s24-devir-k-kilidi"
+   ]
+  },
+  "Ç5-C": {
+   "senaryo": 5,
+   "denetim": 11,
+   "senaryolar": [
+    "rastgele-7",
+    "s132-kd-odeme-sozu-devir",
+    "s63-s11-kilitli-karsiliksiz",
+    "s66-s18-avans-evrak-karsiliksiz",
+    "s73-s24-devir-k-kilidi"
+   ]
+  },
+  "Ç5-S8": {
+   "senaryo": 1,
+   "denetim": 1,
+   "senaryolar": [
+    "s73-s24-devir-k-kilidi"
+   ]
+  }
+ },
+ "olculemedi": [
+  "rastgele-1 [UTC] devir arsiv:153 program 1507269 · kâhin 1491196 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-1 [UTC] devir arsiv:590 program -27971039 · kâhin -27954966 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-1 [UTC] devir arsiv_ana:153 program 1507269 · kâhin 1491196 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-1 [UTC] devir arsiv_ana:590 program -27971039 · kâhin -27954966 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-1 [UTC] devir yeni:153 program 1507269 · kâhin 1491196 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-1 [UTC] devir yeni:590 program -27971039 · kâhin -27954966 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-1 [UTC] devir yeni_ana:153 program 1507269 · kâhin 1491196 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-1 [UTC] devir yeni_ana:590 program -27971039 · kâhin -27954966 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-1 [UTC] devir kapanis:N01 program 900568 · kâhin 916641 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-1 [UTC] devir kapanis:R (Ç6 dönem sonucu) program 27971039 · kâhin 27954966 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-1 [UTC] devir kapanis:sonuc (N-07 590 − 591) program 27971039 · kâhin 27954966 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-1 [UTC] devir kapanis:DSS program 1507269 · kâhin 1491196 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-1 [UTC] devir stok_deger:U1 program 702063 · kâhin 697887 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-1 [UTC] devir stok_deger:U2 program 289729 · kâhin 280560 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-1 [UTC] devir stok_deger:U3 program 515477 · kâhin 512749 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-1 [UTC] devir N13:590 program -27971039 · kâhin -27954966 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-1 [UTC] devir N13:519 (fiş − Σ vergi) program 30210790 · kâhin 30194717 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-1 [UTC] devir@sadece_bakiye arsiv:153 program 1507269 · kâhin 1491196 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-1 [UTC] devir@sadece_bakiye arsiv:590 program -27971039 · kâhin -27954966 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-1 [UTC] devir@sadece_bakiye arsiv_ana:153 program 1507269 · kâhin 1491196 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-1 [UTC] devir@sadece_bakiye arsiv_ana:590 program -27971039 · kâhin -27954966 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-1 [UTC] devir@sadece_bakiye yeni:153 program 1507269 · kâhin 1491196 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-1 [UTC] devir@sadece_bakiye yeni:590 program -27971039 · kâhin -27954966 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-1 [UTC] devir@sadece_bakiye yeni_ana:153 program 1507269 · kâhin 1491196 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-1 [UTC] devir@sadece_bakiye yeni_ana:590 program -27971039 · kâhin -27954966 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-1 [UTC] devir@sadece_bakiye kapanis:N01 program 900568 · kâhin 916641 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-1 [UTC] devir@sadece_bakiye kapanis:R (Ç6 dönem sonucu) program 27971039 · kâhin 27954966 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-1 [UTC] devir@sadece_bakiye kapanis:sonuc (N-07 590 − 591) program 27971039 · kâhin 27954966 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-1 [UTC] devir@sadece_bakiye kapanis:DSS program 1507269 · kâhin 1491196 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-1 [UTC] devir@sadece_bakiye stok_deger:U1 program 702063 · kâhin 697887 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-1 [UTC] devir@sadece_bakiye stok_deger:U2 program 289729 · kâhin 280560 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-1 [UTC] devir@sadece_bakiye stok_deger:U3 program 515477 · kâhin 512749 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-1 [UTC] devir@sadece_bakiye N13:590 program -27971039 · kâhin -27954966 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-1 [UTC] devir@sadece_bakiye N13:519 (fiş − Σ vergi) program 30210790 · kâhin 30194717 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-2 [UTC] devir arsiv:153 program 2458954 · kâhin 2447532 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-2 [UTC] devir arsiv:590 program -24118976 · kâhin -24107554 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-2 [UTC] devir arsiv_ana:153 program 2458954 · kâhin 2447532 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-2 [UTC] devir arsiv_ana:590 program -24118976 · kâhin -24107554 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-2 [UTC] devir yeni:153 program 2458954 · kâhin 2447532 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-2 [UTC] devir yeni:590 program -24118976 · kâhin -24107554 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-2 [UTC] devir yeni_ana:153 program 2458954 · kâhin 2447532 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-2 [UTC] devir yeni_ana:590 program -24118976 · kâhin -24107554 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-2 [UTC] devir kapanis:N01 program 776746 · kâhin 788168 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-2 [UTC] devir kapanis:R (Ç6 dönem sonucu) program 24118976 · kâhin 24107554 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-2 [UTC] devir kapanis:sonuc (N-07 590 − 591) program 24118976 · kâhin 24107554 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-2 [UTC] devir kapanis:DSS program 2458954 · kâhin 2447532 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-2 [UTC] devir stok_deger:U1 program 655730 · kâhin 646227 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-2 [UTC] devir stok_deger:U2 program 693522 · kâhin 692088 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-2 [UTC] devir stok_deger:U3 program 1109702 · kâhin 1109217 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-2 [UTC] devir N13:590 program -24118976 · kâhin -24107554 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-2 [UTC] devir N13:519 (fiş − Σ vergi) program 25592280 · kâhin 25580858 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-2 [UTC] devir@borc_alacak arsiv:153 program 2458954 · kâhin 2447532 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-2 [UTC] devir@borc_alacak arsiv:590 program -24118976 · kâhin -24107554 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-2 [UTC] devir@borc_alacak arsiv_ana:153 program 2458954 · kâhin 2447532 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-2 [UTC] devir@borc_alacak arsiv_ana:590 program -24118976 · kâhin -24107554 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-2 [UTC] devir@borc_alacak yeni:153 program 2458954 · kâhin 2447532 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-2 [UTC] devir@borc_alacak yeni:590 program -24118976 · kâhin -24107554 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-2 [UTC] devir@borc_alacak yeni_ana:153 program 2458954 · kâhin 2447532 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-2 [UTC] devir@borc_alacak yeni_ana:590 program -24118976 · kâhin -24107554 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-2 [UTC] devir@borc_alacak kapanis:N01 program 776746 · kâhin 788168 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-2 [UTC] devir@borc_alacak kapanis:R (Ç6 dönem sonucu) program 24118976 · kâhin 24107554 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-2 [UTC] devir@borc_alacak kapanis:sonuc (N-07 590 − 591) program 24118976 · kâhin 24107554 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-2 [UTC] devir@borc_alacak kapanis:DSS program 2458954 · kâhin 2447532 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-2 [UTC] devir@borc_alacak stok_deger:U1 program 655730 · kâhin 646227 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-2 [UTC] devir@borc_alacak stok_deger:U2 program 693522 · kâhin 692088 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-2 [UTC] devir@borc_alacak stok_deger:U3 program 1109702 · kâhin 1109217 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-2 [UTC] devir@borc_alacak N13:590 program -24118976 · kâhin -24107554 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-2 [UTC] devir@borc_alacak N13:519 (fiş − Σ vergi) program 25592280 · kâhin 25580858 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-3 [UTC] devir arsiv:153 program 1459190 · kâhin 1453256 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-3 [UTC] devir arsiv:590 program -23819324 · kâhin -23813390 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-3 [UTC] devir arsiv_ana:153 program 1459190 · kâhin 1453256 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-3 [UTC] devir arsiv_ana:590 program -23819324 · kâhin -23813390 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-3 [UTC] devir yeni:153 program 1459190 · kâhin 1453256 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-3 [UTC] devir yeni:590 program -23819324 · kâhin -23813390 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-3 [UTC] devir yeni_ana:153 program 1459190 · kâhin 1453256 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-3 [UTC] devir yeni_ana:590 program -23819324 · kâhin -23813390 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-3 [UTC] devir kapanis:N01 program 710930 · kâhin 716864 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-3 [UTC] devir kapanis:R (Ç6 dönem sonucu) program 23819324 · kâhin 23813390 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-3 [UTC] devir kapanis:sonuc (N-07 590 − 591) program 23819324 · kâhin 23813390 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-3 [UTC] devir kapanis:DSS program 1459190 · kâhin 1453256 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-3 [UTC] devir stok_deger:U1 program 302502 · kâhin 298468 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-3 [UTC] devir stok_deger:U2 program 678419 · kâhin 677393 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-3 [UTC] devir stok_deger:U3 program 478269 · kâhin 477395 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-3 [UTC] devir N13:590 program -23819324 · kâhin -23813390 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-3 [UTC] devir N13:519 (fiş − Σ vergi) program 24995280 · kâhin 24989346 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-3 [UTC] devir@sadece_bakiye arsiv:153 program 1459190 · kâhin 1453256 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-3 [UTC] devir@sadece_bakiye arsiv:590 program -23819324 · kâhin -23813390 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-3 [UTC] devir@sadece_bakiye arsiv_ana:153 program 1459190 · kâhin 1453256 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-3 [UTC] devir@sadece_bakiye arsiv_ana:590 program -23819324 · kâhin -23813390 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-3 [UTC] devir@sadece_bakiye yeni:153 program 1459190 · kâhin 1453256 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-3 [UTC] devir@sadece_bakiye yeni:590 program -23819324 · kâhin -23813390 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-3 [UTC] devir@sadece_bakiye yeni_ana:153 program 1459190 · kâhin 1453256 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-3 [UTC] devir@sadece_bakiye yeni_ana:590 program -23819324 · kâhin -23813390 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-3 [UTC] devir@sadece_bakiye kapanis:N01 program 710930 · kâhin 716864 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-3 [UTC] devir@sadece_bakiye kapanis:R (Ç6 dönem sonucu) program 23819324 · kâhin 23813390 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-3 [UTC] devir@sadece_bakiye kapanis:sonuc (N-07 590 − 591) program 23819324 · kâhin 23813390 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-3 [UTC] devir@sadece_bakiye kapanis:DSS program 1459190 · kâhin 1453256 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-3 [UTC] devir@sadece_bakiye stok_deger:U1 program 302502 · kâhin 298468 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-3 [UTC] devir@sadece_bakiye stok_deger:U2 program 678419 · kâhin 677393 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-3 [UTC] devir@sadece_bakiye stok_deger:U3 program 478269 · kâhin 477395 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-3 [UTC] devir@sadece_bakiye N13:590 program -23819324 · kâhin -23813390 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-3 [UTC] devir@sadece_bakiye N13:519 (fiş − Σ vergi) program 24995280 · kâhin 24989346 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-7 [UTC] devir arsiv:153 program 1363236 · kâhin 1350707 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-7 [UTC] devir arsiv:590 program -29255807 · kâhin -29243278 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-7 [UTC] devir arsiv_ana:153 program 1363236 · kâhin 1350707 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-7 [UTC] devir arsiv_ana:590 program -29255807 · kâhin -29243278 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-7 [UTC] devir yeni:153 program 1363236 · kâhin 1350707 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-7 [UTC] devir yeni:590 program -29255807 · kâhin -29243278 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-7 [UTC] devir yeni_ana:153 program 1363236 · kâhin 1350707 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-7 [UTC] devir yeni_ana:590 program -29255807 · kâhin -29243278 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-7 [UTC] devir kapanis:N01 program 886134 · kâhin 898663 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-7 [UTC] devir kapanis:R (Ç6 dönem sonucu) program 29255807 · kâhin 29243278 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-7 [UTC] devir kapanis:sonuc (N-07 590 − 591) program 29255807 · kâhin 29243278 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-7 [UTC] devir kapanis:DSS program 1363236 · kâhin 1350707 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-7 [UTC] devir acik_kalem:C4 program 2026-07-09>2026-09-07:51466,2026-11-01>2026-11-01:131280,2026-11-23>2027-01-22:359810,2026-12-01>2026-12-31:421080,2026-12-31>2026-12-31:60099 · kâhin 2026-07-09>2026-09-07:51466,2026-08-02>2026-10-01:36166,2026-08-02>2026-10-31:36168,2026-11-01>2026-11-01:131280,2026-11-23>2027-01-22:359810,2026-12-01>2026-12-31:421080,2026-12-31>2026-12-31:60099 · bugün — (SÜRÜCÜ SINIRI (ÖLÇÜLEMEDİ; sürücü bakımı 7'de yeniden yazıldı): rastgele-7'de Excel kartı EXD1 (olay 602, Kayıt Tarihi 15.11.2026) yükleme anı 05.01.2027 10:00 İstanbul — sürücünün sahte saati o ana ilerler ve geri alınamaz; sonraki 15.11–31.12.2026 olaylarının hepsi (olay 603–728) 'geçmiş tarihli giriş' olur: 669 Kartı Kapat TK229 (olay günü 22.12.2026) programda kapanış günü = programın bugünü (05.01.2027 sonrası) → kart K'de AÇIK, kalan taksitlerde (36.166 / 36.168); POS satışlarının valörü giriş anında geçmiş olur. Ayrıca C4'ün devir satırlarında EXD1'in 'Excel'de Ödenmiş' 100,00'ü (P-D-EXCEL-ODENEN-YUKLEME-GUNU — yükleme gününde, K'den sonra) var. Kâhin olayları tarih sırasıyla günü gününe sayar. C4'ün devir açık kalemleri / ekstresi / net satırı ve TK229 karşılaştırılamaz (iki etken birlikte); aynı kök neden 2.5.1 raporu §7 'Saat K'yi geçmişken K öncesi olay'. Ayrıştırma: P'nin en küçük üretimi devir_uretim7.py u-excel-odenen-k-sonrasi (saat sıçraması YOK).)",
+  "rastgele-7 [UTC] devir acik_kalem_turu:C4 program [object Object] · kâhin [object Object] · bugün — (SÜRÜCÜ SINIRI (ÖLÇÜLEMEDİ; sürücü bakımı 7'de yeniden yazıldı): rastgele-7'de Excel kartı EXD1 (olay 602, Kayıt Tarihi 15.11.2026) yükleme anı 05.01.2027 10:00 İstanbul — sürücünün sahte saati o ana ilerler ve geri alınamaz; sonraki 15.11–31.12.2026 olaylarının hepsi (olay 603–728) 'geçmiş tarihli giriş' olur: 669 Kartı Kapat TK229 (olay günü 22.12.2026) programda kapanış günü = programın bugünü (05.01.2027 sonrası) → kart K'de AÇIK, kalan taksitlerde (36.166 / 36.168); POS satışlarının valörü giriş anında geçmiş olur. Ayrıca C4'ün devir satırlarında EXD1'in 'Excel'de Ödenmiş' 100,00'ü (P-D-EXCEL-ODENEN-YUKLEME-GUNU — yükleme gününde, K'den sonra) var. Kâhin olayları tarih sırasıyla günü gününe sayar. C4'ün devir açık kalemleri / ekstresi / net satırı ve TK229 karşılaştırılamaz (iki etken birlikte); aynı kök neden 2.5.1 raporu §7 'Saat K'yi geçmişken K öncesi olay'. Ayrıştırma: P'nin en küçük üretimi devir_uretim7.py u-excel-odenen-k-sonrasi (saat sıçraması YOK).)",
+  "rastgele-7 [UTC] devir cari_net:C4 program 152334 · kâhin 80000 · bugün — (SÜRÜCÜ SINIRI (ÖLÇÜLEMEDİ; sürücü bakımı 7'de yeniden yazıldı): rastgele-7'de Excel kartı EXD1 (olay 602, Kayıt Tarihi 15.11.2026) yükleme anı 05.01.2027 10:00 İstanbul — sürücünün sahte saati o ana ilerler ve geri alınamaz; sonraki 15.11–31.12.2026 olaylarının hepsi (olay 603–728) 'geçmiş tarihli giriş' olur: 669 Kartı Kapat TK229 (olay günü 22.12.2026) programda kapanış günü = programın bugünü (05.01.2027 sonrası) → kart K'de AÇIK, kalan taksitlerde (36.166 / 36.168); POS satışlarının valörü giriş anında geçmiş olur. Ayrıca C4'ün devir satırlarında EXD1'in 'Excel'de Ödenmiş' 100,00'ü (P-D-EXCEL-ODENEN-YUKLEME-GUNU — yükleme gününde, K'den sonra) var. Kâhin olayları tarih sırasıyla günü gününe sayar. C4'ün devir açık kalemleri / ekstresi / net satırı ve TK229 karşılaştırılamaz (iki etken birlikte); aynı kök neden 2.5.1 raporu §7 'Saat K'yi geçmişken K öncesi olay'. Ayrıştırma: P'nin en küçük üretimi devir_uretim7.py u-excel-odenen-k-sonrasi (saat sıçraması YOK).)",
+  "rastgele-7 [UTC] devir ekstre_toplam:C4 program [object Object] · kâhin [object Object] · bugün — (SÜRÜCÜ SINIRI (ÖLÇÜLEMEDİ; sürücü bakımı 7'de yeniden yazıldı): rastgele-7'de Excel kartı EXD1 (olay 602, Kayıt Tarihi 15.11.2026) yükleme anı 05.01.2027 10:00 İstanbul — sürücünün sahte saati o ana ilerler ve geri alınamaz; sonraki 15.11–31.12.2026 olaylarının hepsi (olay 603–728) 'geçmiş tarihli giriş' olur: 669 Kartı Kapat TK229 (olay günü 22.12.2026) programda kapanış günü = programın bugünü (05.01.2027 sonrası) → kart K'de AÇIK, kalan taksitlerde (36.166 / 36.168); POS satışlarının valörü giriş anında geçmiş olur. Ayrıca C4'ün devir satırlarında EXD1'in 'Excel'de Ödenmiş' 100,00'ü (P-D-EXCEL-ODENEN-YUKLEME-GUNU — yükleme gününde, K'den sonra) var. Kâhin olayları tarih sırasıyla günü gününe sayar. C4'ün devir açık kalemleri / ekstresi / net satırı ve TK229 karşılaştırılamaz (iki etken birlikte); aynı kök neden 2.5.1 raporu §7 'Saat K'yi geçmişken K öncesi olay'. Ayrıştırma: P'nin en küçük üretimi devir_uretim7.py u-excel-odenen-k-sonrasi (saat sıçraması YOK).)",
+  "rastgele-7 [UTC] devir ekstre_acik_kalem_sayisi:C4 program 5 · kâhin 7 · bugün — (SÜRÜCÜ SINIRI (ÖLÇÜLEMEDİ; sürücü bakımı 7'de yeniden yazıldı): rastgele-7'de Excel kartı EXD1 (olay 602, Kayıt Tarihi 15.11.2026) yükleme anı 05.01.2027 10:00 İstanbul — sürücünün sahte saati o ana ilerler ve geri alınamaz; sonraki 15.11–31.12.2026 olaylarının hepsi (olay 603–728) 'geçmiş tarihli giriş' olur: 669 Kartı Kapat TK229 (olay günü 22.12.2026) programda kapanış günü = programın bugünü (05.01.2027 sonrası) → kart K'de AÇIK, kalan taksitlerde (36.166 / 36.168); POS satışlarının valörü giriş anında geçmiş olur. Ayrıca C4'ün devir satırlarında EXD1'in 'Excel'de Ödenmiş' 100,00'ü (P-D-EXCEL-ODENEN-YUKLEME-GUNU — yükleme gününde, K'den sonra) var. Kâhin olayları tarih sırasıyla günü gününe sayar. C4'ün devir açık kalemleri / ekstresi / net satırı ve TK229 karşılaştırılamaz (iki etken birlikte); aynı kök neden 2.5.1 raporu §7 'Saat K'yi geçmişken K öncesi olay'. Ayrıştırma: P'nin en küçük üretimi devir_uretim7.py u-excel-odenen-k-sonrasi (saat sıçraması YOK).)",
+  "rastgele-7 [UTC] devir ekstre_satirlar:C4 program 2027-01-01,5372250,0,,5372250,2027-01-01,0,5219916,,152334,2027-01-01,51466,0,2026-09-07,203800,2027-01-01,131280,0,2026-11-01,335080,2027-01-01,421080,0,2026-12-31,756160,2027-01-01,60099,0,2026-12-31,816259,2027-01-01,359810,0,2027-01-22,1176069 · kâhin 2027-01-01,5299916,0,,5299916,2027-01-01,0,5219916,,80000,2027-01-01,51466,0,2026-09-07,131466,2027-01-01,36166,0,2026-10-01,167632,2027-01-01,36168,0,2026-10-31,203800,2027-01-01,131280,0,2026-11-01,335080,2027-01-01,421080,0,2026-12-31,756160,2027-01-01,60099,0,2026-12-31,816259,2027-01-01,359810,0,2027-01-22,1176069 · bugün — (SÜRÜCÜ SINIRI (ÖLÇÜLEMEDİ; sürücü bakımı 7'de yeniden yazıldı): rastgele-7'de Excel kartı EXD1 (olay 602, Kayıt Tarihi 15.11.2026) yükleme anı 05.01.2027 10:00 İstanbul — sürücünün sahte saati o ana ilerler ve geri alınamaz; sonraki 15.11–31.12.2026 olaylarının hepsi (olay 603–728) 'geçmiş tarihli giriş' olur: 669 Kartı Kapat TK229 (olay günü 22.12.2026) programda kapanış günü = programın bugünü (05.01.2027 sonrası) → kart K'de AÇIK, kalan taksitlerde (36.166 / 36.168); POS satışlarının valörü giriş anında geçmiş olur. Ayrıca C4'ün devir satırlarında EXD1'in 'Excel'de Ödenmiş' 100,00'ü (P-D-EXCEL-ODENEN-YUKLEME-GUNU — yükleme gününde, K'den sonra) var. Kâhin olayları tarih sırasıyla günü gününe sayar. C4'ün devir açık kalemleri / ekstresi / net satırı ve TK229 karşılaştırılamaz (iki etken birlikte); aynı kök neden 2.5.1 raporu §7 'Saat K'yi geçmişken K öncesi olay'. Ayrıştırma: P'nin en küçük üretimi devir_uretim7.py u-excel-odenen-k-sonrasi (saat sıçraması YOK).)",
+  "rastgele-7 [UTC] devir ekstre_aciklama:C4 program Devir — Borç Toplamı,Devir — Alacak Toplamı,Devir: F201 (2026-07-09),Devir: F332 (2026-11-01),Devir: F369 (2026-12-01),Devir: F399 (2026-12-31),Devir: F360 (2026-11-23) · kâhin Devir — Borç Toplamı,Devir — Alacak Toplamı,Devir: F201 (2026-07-09),Devir: <kayıt> (2026-08-02),Devir: <kayıt> (2026-08-02),Devir: F332 (2026-11-01),Devir: F369 (2026-12-01),Devir: F399 (2026-12-31),Devir: F360 (2026-11-23) · bugün — (SÜRÜCÜ SINIRI (ÖLÇÜLEMEDİ; sürücü bakımı 7'de yeniden yazıldı): rastgele-7'de Excel kartı EXD1 (olay 602, Kayıt Tarihi 15.11.2026) yükleme anı 05.01.2027 10:00 İstanbul — sürücünün sahte saati o ana ilerler ve geri alınamaz; sonraki 15.11–31.12.2026 olaylarının hepsi (olay 603–728) 'geçmiş tarihli giriş' olur: 669 Kartı Kapat TK229 (olay günü 22.12.2026) programda kapanış günü = programın bugünü (05.01.2027 sonrası) → kart K'de AÇIK, kalan taksitlerde (36.166 / 36.168); POS satışlarının valörü giriş anında geçmiş olur. Ayrıca C4'ün devir satırlarında EXD1'in 'Excel'de Ödenmiş' 100,00'ü (P-D-EXCEL-ODENEN-YUKLEME-GUNU — yükleme gününde, K'den sonra) var. Kâhin olayları tarih sırasıyla günü gününe sayar. C4'ün devir açık kalemleri / ekstresi / net satırı ve TK229 karşılaştırılamaz (iki etken birlikte); aynı kök neden 2.5.1 raporu §7 'Saat K'yi geçmişken K öncesi olay'. Ayrıştırma: P'nin en küçük üretimi devir_uretim7.py u-excel-odenen-k-sonrasi (saat sıçraması YOK).)",
+  "rastgele-7 [UTC] devir kart_acik_taksitler:TK229 program 2026-10-01,36166,2026-10-31,36168 · kâhin  · bugün — (SÜRÜCÜ SINIRI (ÖLÇÜLEMEDİ; sürücü bakımı 7'de yeniden yazıldı): rastgele-7'de Excel kartı EXD1 (olay 602, Kayıt Tarihi 15.11.2026) yükleme anı 05.01.2027 10:00 İstanbul — sürücünün sahte saati o ana ilerler ve geri alınamaz; sonraki 15.11–31.12.2026 olaylarının hepsi (olay 603–728) 'geçmiş tarihli giriş' olur: 669 Kartı Kapat TK229 (olay günü 22.12.2026) programda kapanış günü = programın bugünü (05.01.2027 sonrası) → kart K'de AÇIK, kalan taksitlerde (36.166 / 36.168); POS satışlarının valörü giriş anında geçmiş olur. Ayrıca C4'ün devir satırlarında EXD1'in 'Excel'de Ödenmiş' 100,00'ü (P-D-EXCEL-ODENEN-YUKLEME-GUNU — yükleme gününde, K'den sonra) var. Kâhin olayları tarih sırasıyla günü gününe sayar. C4'ün devir açık kalemleri / ekstresi / net satırı ve TK229 karşılaştırılamaz (iki etken birlikte); aynı kök neden 2.5.1 raporu §7 'Saat K'yi geçmişken K öncesi olay'. Ayrıştırma: P'nin en küçük üretimi devir_uretim7.py u-excel-odenen-k-sonrasi (saat sıçraması YOK).)",
+  "rastgele-7 [UTC] devir stok_deger:U1 program 267264 · kâhin 261967 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-7 [UTC] devir stok_deger:U2 program 529080 · kâhin 523276 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-7 [UTC] devir stok_deger:U3 program 566892 · kâhin 565464 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-7 [UTC] devir N13:590 program -29255807 · kâhin -29243278 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-7 [UTC] devir N13:519 (fiş − Σ vergi) program 31694016 · kâhin 31681487 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-7 [UTC] devir@sadece_bakiye arsiv:153 program 1363236 · kâhin 1350707 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-7 [UTC] devir@sadece_bakiye arsiv:590 program -29255807 · kâhin -29243278 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-7 [UTC] devir@sadece_bakiye arsiv_ana:153 program 1363236 · kâhin 1350707 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-7 [UTC] devir@sadece_bakiye arsiv_ana:590 program -29255807 · kâhin -29243278 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-7 [UTC] devir@sadece_bakiye yeni:153 program 1363236 · kâhin 1350707 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-7 [UTC] devir@sadece_bakiye yeni:590 program -29255807 · kâhin -29243278 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-7 [UTC] devir@sadece_bakiye yeni_ana:153 program 1363236 · kâhin 1350707 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-7 [UTC] devir@sadece_bakiye yeni_ana:590 program -29255807 · kâhin -29243278 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-7 [UTC] devir@sadece_bakiye kapanis:N01 program 886134 · kâhin 898663 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-7 [UTC] devir@sadece_bakiye kapanis:R (Ç6 dönem sonucu) program 29255807 · kâhin 29243278 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-7 [UTC] devir@sadece_bakiye kapanis:sonuc (N-07 590 − 591) program 29255807 · kâhin 29243278 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-7 [UTC] devir@sadece_bakiye kapanis:DSS program 1363236 · kâhin 1350707 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-7 [UTC] devir@sadece_bakiye acik_kalem:C4 program 2026-07-09>2026-09-07:51466,2026-11-01>2026-11-01:131280,2026-11-23>2027-01-22:359810,2026-12-01>2026-12-31:421080,2026-12-31>2026-12-31:60099 · kâhin 2026-07-09>2026-09-07:51466,2026-08-02>2026-10-01:36166,2026-08-02>2026-10-31:36168,2026-11-01>2026-11-01:131280,2026-11-23>2027-01-22:359810,2026-12-01>2026-12-31:421080,2026-12-31>2026-12-31:60099 · bugün — (SÜRÜCÜ SINIRI (ÖLÇÜLEMEDİ; sürücü bakımı 7'de yeniden yazıldı): rastgele-7'de Excel kartı EXD1 (olay 602, Kayıt Tarihi 15.11.2026) yükleme anı 05.01.2027 10:00 İstanbul — sürücünün sahte saati o ana ilerler ve geri alınamaz; sonraki 15.11–31.12.2026 olaylarının hepsi (olay 603–728) 'geçmiş tarihli giriş' olur: 669 Kartı Kapat TK229 (olay günü 22.12.2026) programda kapanış günü = programın bugünü (05.01.2027 sonrası) → kart K'de AÇIK, kalan taksitlerde (36.166 / 36.168); POS satışlarının valörü giriş anında geçmiş olur. Ayrıca C4'ün devir satırlarında EXD1'in 'Excel'de Ödenmiş' 100,00'ü (P-D-EXCEL-ODENEN-YUKLEME-GUNU — yükleme gününde, K'den sonra) var. Kâhin olayları tarih sırasıyla günü gününe sayar. C4'ün devir açık kalemleri / ekstresi / net satırı ve TK229 karşılaştırılamaz (iki etken birlikte); aynı kök neden 2.5.1 raporu §7 'Saat K'yi geçmişken K öncesi olay'. Ayrıştırma: P'nin en küçük üretimi devir_uretim7.py u-excel-odenen-k-sonrasi (saat sıçraması YOK).)",
+  "rastgele-7 [UTC] devir@sadece_bakiye acik_kalem_turu:C4 program [object Object] · kâhin [object Object] · bugün — (SÜRÜCÜ SINIRI (ÖLÇÜLEMEDİ; sürücü bakımı 7'de yeniden yazıldı): rastgele-7'de Excel kartı EXD1 (olay 602, Kayıt Tarihi 15.11.2026) yükleme anı 05.01.2027 10:00 İstanbul — sürücünün sahte saati o ana ilerler ve geri alınamaz; sonraki 15.11–31.12.2026 olaylarının hepsi (olay 603–728) 'geçmiş tarihli giriş' olur: 669 Kartı Kapat TK229 (olay günü 22.12.2026) programda kapanış günü = programın bugünü (05.01.2027 sonrası) → kart K'de AÇIK, kalan taksitlerde (36.166 / 36.168); POS satışlarının valörü giriş anında geçmiş olur. Ayrıca C4'ün devir satırlarında EXD1'in 'Excel'de Ödenmiş' 100,00'ü (P-D-EXCEL-ODENEN-YUKLEME-GUNU — yükleme gününde, K'den sonra) var. Kâhin olayları tarih sırasıyla günü gününe sayar. C4'ün devir açık kalemleri / ekstresi / net satırı ve TK229 karşılaştırılamaz (iki etken birlikte); aynı kök neden 2.5.1 raporu §7 'Saat K'yi geçmişken K öncesi olay'. Ayrıştırma: P'nin en küçük üretimi devir_uretim7.py u-excel-odenen-k-sonrasi (saat sıçraması YOK).)",
+  "rastgele-7 [UTC] devir@sadece_bakiye cari_net:C4 program 152334 · kâhin 80000 · bugün — (SÜRÜCÜ SINIRI (ÖLÇÜLEMEDİ; sürücü bakımı 7'de yeniden yazıldı): rastgele-7'de Excel kartı EXD1 (olay 602, Kayıt Tarihi 15.11.2026) yükleme anı 05.01.2027 10:00 İstanbul — sürücünün sahte saati o ana ilerler ve geri alınamaz; sonraki 15.11–31.12.2026 olaylarının hepsi (olay 603–728) 'geçmiş tarihli giriş' olur: 669 Kartı Kapat TK229 (olay günü 22.12.2026) programda kapanış günü = programın bugünü (05.01.2027 sonrası) → kart K'de AÇIK, kalan taksitlerde (36.166 / 36.168); POS satışlarının valörü giriş anında geçmiş olur. Ayrıca C4'ün devir satırlarında EXD1'in 'Excel'de Ödenmiş' 100,00'ü (P-D-EXCEL-ODENEN-YUKLEME-GUNU — yükleme gününde, K'den sonra) var. Kâhin olayları tarih sırasıyla günü gününe sayar. C4'ün devir açık kalemleri / ekstresi / net satırı ve TK229 karşılaştırılamaz (iki etken birlikte); aynı kök neden 2.5.1 raporu §7 'Saat K'yi geçmişken K öncesi olay'. Ayrıştırma: P'nin en küçük üretimi devir_uretim7.py u-excel-odenen-k-sonrasi (saat sıçraması YOK).)",
+  "rastgele-7 [UTC] devir@sadece_bakiye ekstre_toplam:C4 program [object Object] · kâhin [object Object] · bugün — (SÜRÜCÜ SINIRI (ÖLÇÜLEMEDİ; sürücü bakımı 7'de yeniden yazıldı): rastgele-7'de Excel kartı EXD1 (olay 602, Kayıt Tarihi 15.11.2026) yükleme anı 05.01.2027 10:00 İstanbul — sürücünün sahte saati o ana ilerler ve geri alınamaz; sonraki 15.11–31.12.2026 olaylarının hepsi (olay 603–728) 'geçmiş tarihli giriş' olur: 669 Kartı Kapat TK229 (olay günü 22.12.2026) programda kapanış günü = programın bugünü (05.01.2027 sonrası) → kart K'de AÇIK, kalan taksitlerde (36.166 / 36.168); POS satışlarının valörü giriş anında geçmiş olur. Ayrıca C4'ün devir satırlarında EXD1'in 'Excel'de Ödenmiş' 100,00'ü (P-D-EXCEL-ODENEN-YUKLEME-GUNU — yükleme gününde, K'den sonra) var. Kâhin olayları tarih sırasıyla günü gününe sayar. C4'ün devir açık kalemleri / ekstresi / net satırı ve TK229 karşılaştırılamaz (iki etken birlikte); aynı kök neden 2.5.1 raporu §7 'Saat K'yi geçmişken K öncesi olay'. Ayrıştırma: P'nin en küçük üretimi devir_uretim7.py u-excel-odenen-k-sonrasi (saat sıçraması YOK).)",
+  "rastgele-7 [UTC] devir@sadece_bakiye ekstre_acik_kalem_sayisi:C4 program 5 · kâhin 7 · bugün — (SÜRÜCÜ SINIRI (ÖLÇÜLEMEDİ; sürücü bakımı 7'de yeniden yazıldı): rastgele-7'de Excel kartı EXD1 (olay 602, Kayıt Tarihi 15.11.2026) yükleme anı 05.01.2027 10:00 İstanbul — sürücünün sahte saati o ana ilerler ve geri alınamaz; sonraki 15.11–31.12.2026 olaylarının hepsi (olay 603–728) 'geçmiş tarihli giriş' olur: 669 Kartı Kapat TK229 (olay günü 22.12.2026) programda kapanış günü = programın bugünü (05.01.2027 sonrası) → kart K'de AÇIK, kalan taksitlerde (36.166 / 36.168); POS satışlarının valörü giriş anında geçmiş olur. Ayrıca C4'ün devir satırlarında EXD1'in 'Excel'de Ödenmiş' 100,00'ü (P-D-EXCEL-ODENEN-YUKLEME-GUNU — yükleme gününde, K'den sonra) var. Kâhin olayları tarih sırasıyla günü gününe sayar. C4'ün devir açık kalemleri / ekstresi / net satırı ve TK229 karşılaştırılamaz (iki etken birlikte); aynı kök neden 2.5.1 raporu §7 'Saat K'yi geçmişken K öncesi olay'. Ayrıştırma: P'nin en küçük üretimi devir_uretim7.py u-excel-odenen-k-sonrasi (saat sıçraması YOK).)",
+  "rastgele-7 [UTC] devir@sadece_bakiye ekstre_satirlar:C4 program 2027-01-01,152334,0,,152334,2027-01-01,51466,0,2026-09-07,203800,2027-01-01,131280,0,2026-11-01,335080,2027-01-01,421080,0,2026-12-31,756160,2027-01-01,60099,0,2026-12-31,816259,2027-01-01,359810,0,2027-01-22,1176069 · kâhin 2027-01-01,80000,0,,80000,2027-01-01,51466,0,2026-09-07,131466,2027-01-01,36166,0,2026-10-01,167632,2027-01-01,36168,0,2026-10-31,203800,2027-01-01,131280,0,2026-11-01,335080,2027-01-01,421080,0,2026-12-31,756160,2027-01-01,60099,0,2026-12-31,816259,2027-01-01,359810,0,2027-01-22,1176069 · bugün — (SÜRÜCÜ SINIRI (ÖLÇÜLEMEDİ; sürücü bakımı 7'de yeniden yazıldı): rastgele-7'de Excel kartı EXD1 (olay 602, Kayıt Tarihi 15.11.2026) yükleme anı 05.01.2027 10:00 İstanbul — sürücünün sahte saati o ana ilerler ve geri alınamaz; sonraki 15.11–31.12.2026 olaylarının hepsi (olay 603–728) 'geçmiş tarihli giriş' olur: 669 Kartı Kapat TK229 (olay günü 22.12.2026) programda kapanış günü = programın bugünü (05.01.2027 sonrası) → kart K'de AÇIK, kalan taksitlerde (36.166 / 36.168); POS satışlarının valörü giriş anında geçmiş olur. Ayrıca C4'ün devir satırlarında EXD1'in 'Excel'de Ödenmiş' 100,00'ü (P-D-EXCEL-ODENEN-YUKLEME-GUNU — yükleme gününde, K'den sonra) var. Kâhin olayları tarih sırasıyla günü gününe sayar. C4'ün devir açık kalemleri / ekstresi / net satırı ve TK229 karşılaştırılamaz (iki etken birlikte); aynı kök neden 2.5.1 raporu §7 'Saat K'yi geçmişken K öncesi olay'. Ayrıştırma: P'nin en küçük üretimi devir_uretim7.py u-excel-odenen-k-sonrasi (saat sıçraması YOK).)",
+  "rastgele-7 [UTC] devir@sadece_bakiye ekstre_aciklama:C4 program Devir Bakiyesi,Devir: F201 (2026-07-09),Devir: F332 (2026-11-01),Devir: F369 (2026-12-01),Devir: F399 (2026-12-31),Devir: F360 (2026-11-23) · kâhin Devir Bakiyesi,Devir: F201 (2026-07-09),Devir: <kayıt> (2026-08-02),Devir: <kayıt> (2026-08-02),Devir: F332 (2026-11-01),Devir: F369 (2026-12-01),Devir: F399 (2026-12-31),Devir: F360 (2026-11-23) · bugün — (SÜRÜCÜ SINIRI (ÖLÇÜLEMEDİ; sürücü bakımı 7'de yeniden yazıldı): rastgele-7'de Excel kartı EXD1 (olay 602, Kayıt Tarihi 15.11.2026) yükleme anı 05.01.2027 10:00 İstanbul — sürücünün sahte saati o ana ilerler ve geri alınamaz; sonraki 15.11–31.12.2026 olaylarının hepsi (olay 603–728) 'geçmiş tarihli giriş' olur: 669 Kartı Kapat TK229 (olay günü 22.12.2026) programda kapanış günü = programın bugünü (05.01.2027 sonrası) → kart K'de AÇIK, kalan taksitlerde (36.166 / 36.168); POS satışlarının valörü giriş anında geçmiş olur. Ayrıca C4'ün devir satırlarında EXD1'in 'Excel'de Ödenmiş' 100,00'ü (P-D-EXCEL-ODENEN-YUKLEME-GUNU — yükleme gününde, K'den sonra) var. Kâhin olayları tarih sırasıyla günü gününe sayar. C4'ün devir açık kalemleri / ekstresi / net satırı ve TK229 karşılaştırılamaz (iki etken birlikte); aynı kök neden 2.5.1 raporu §7 'Saat K'yi geçmişken K öncesi olay'. Ayrıştırma: P'nin en küçük üretimi devir_uretim7.py u-excel-odenen-k-sonrasi (saat sıçraması YOK).)",
+  "rastgele-7 [UTC] devir@sadece_bakiye kart_acik_taksitler:TK229 program 2026-10-01,36166,2026-10-31,36168 · kâhin  · bugün — (SÜRÜCÜ SINIRI (ÖLÇÜLEMEDİ; sürücü bakımı 7'de yeniden yazıldı): rastgele-7'de Excel kartı EXD1 (olay 602, Kayıt Tarihi 15.11.2026) yükleme anı 05.01.2027 10:00 İstanbul — sürücünün sahte saati o ana ilerler ve geri alınamaz; sonraki 15.11–31.12.2026 olaylarının hepsi (olay 603–728) 'geçmiş tarihli giriş' olur: 669 Kartı Kapat TK229 (olay günü 22.12.2026) programda kapanış günü = programın bugünü (05.01.2027 sonrası) → kart K'de AÇIK, kalan taksitlerde (36.166 / 36.168); POS satışlarının valörü giriş anında geçmiş olur. Ayrıca C4'ün devir satırlarında EXD1'in 'Excel'de Ödenmiş' 100,00'ü (P-D-EXCEL-ODENEN-YUKLEME-GUNU — yükleme gününde, K'den sonra) var. Kâhin olayları tarih sırasıyla günü gününe sayar. C4'ün devir açık kalemleri / ekstresi / net satırı ve TK229 karşılaştırılamaz (iki etken birlikte); aynı kök neden 2.5.1 raporu §7 'Saat K'yi geçmişken K öncesi olay'. Ayrıştırma: P'nin en küçük üretimi devir_uretim7.py u-excel-odenen-k-sonrasi (saat sıçraması YOK).)",
+  "rastgele-7 [UTC] devir@sadece_bakiye stok_deger:U1 program 267264 · kâhin 261967 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-7 [UTC] devir@sadece_bakiye stok_deger:U2 program 529080 · kâhin 523276 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-7 [UTC] devir@sadece_bakiye stok_deger:U3 program 566892 · kâhin 565464 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-7 [UTC] devir@sadece_bakiye N13:590 program -29255807 · kâhin -29243278 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "rastgele-7 [UTC] devir@sadece_bakiye N13:519 (fiş − Σ vergi) program 31694016 · kâhin 31681487 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))",
+  "s126-kd-excel-karti-devir [UTC] devir kart_acik_taksitler:EX1 program 2026-11-01,40000,2026-12-01,40000 · kâhin 2027-01-15,40000,2027-03-15,40000 · bugün — (SÜRÜCÜ EŞLEME SINIRI (ÖLÇÜLEMEDİ): programın Excel / Sheets taksit yüklemesi Toplam + Taksit Sayısı + İlk Vade ile AYLIK eşit taksit üretir; kâhinin EX1'i düzensiz vadeli (01.10.2026, 15.01.2027, 15.03.2027) → programda 01.10 / 01.11 / 01.12.2026 (taban sürücüde de g1 / g2 / kt SINIFLANMADI'ydı). Kâhinin taksit tarihleri bu yolla kurulamaz.)",
+  "s126-kd-excel-karti-devir [UTC] devir@sadece_bakiye kart_acik_taksitler:EX1 program 2026-11-01,40000,2026-12-01,40000 · kâhin 2027-01-15,40000,2027-03-15,40000 · bugün — (SÜRÜCÜ EŞLEME SINIRI (ÖLÇÜLEMEDİ): programın Excel / Sheets taksit yüklemesi Toplam + Taksit Sayısı + İlk Vade ile AYLIK eşit taksit üretir; kâhinin EX1'i düzensiz vadeli (01.10.2026, 15.01.2027, 15.03.2027) → programda 01.10 / 01.11 / 01.12.2026 (taban sürücüde de g1 / g2 / kt SINIFLANMADI'ydı). Kâhinin taksit tarihleri bu yolla kurulamaz.)",
+  "s147-kd3-uzman-ilk-kabul-raporlar [UTC] devir kart_acik_taksitler:EX1 program 2026-09-01,100000 · kâhin 2027-02-01,100000 · bugün — (SÜRÜCÜ EŞLEME SINIRI (ÖLÇÜLEMEDİ; OLC-S126-EXCEL-DUZENSIZ-VADE ile aynı): programın Excel / Sheets taksit yüklemesi Toplam + Taksit Sayısı + İlk Vade ile AYLIK EŞİT taksit üretir; kâhinin EX1 vadeleri 01.07 / 01.08.2026 / 01.02.2027 (düzensiz) → program 01.07 / 01.08 / 01.09.2026. Kartın K'deki kalanı (100.000) iki tarafta AYNI; yalnız kalan taksitin vadesi şablonla taşınamıyor.)",
+  "s147-kd3-uzman-ilk-kabul-raporlar [UTC] devir@sadece_bakiye kart_acik_taksitler:EX1 program 2026-09-01,100000 · kâhin 2027-02-01,100000 · bugün — (SÜRÜCÜ EŞLEME SINIRI (ÖLÇÜLEMEDİ; OLC-S126-EXCEL-DUZENSIZ-VADE ile aynı): programın Excel / Sheets taksit yüklemesi Toplam + Taksit Sayısı + İlk Vade ile AYLIK EŞİT taksit üretir; kâhinin EX1 vadeleri 01.07 / 01.08.2026 / 01.02.2027 (düzensiz) → program 01.07 / 01.08 / 01.09.2026. Kartın K'deki kalanı (100.000) iki tarafta AYNI; yalnız kalan taksitin vadesi şablonla taşınamıyor.)",
+  "s27-devir-yoldaki-supheli-evrak-taksit [UTC] devir supheli_kalemler:C1 program null · kâhin [object Object] · bugün — (planda şüpheli kaydın fatura kalemi dökümü yok (kayıt başına kalan) — eşleme §0.4)",
+  "s27-devir-yoldaki-supheli-evrak-taksit [UTC] devir@sadece_bakiye supheli_kalemler:C1 program null · kâhin [object Object] · bugün — (planda şüpheli kaydın fatura kalemi dökümü yok (kayıt başına kalan) — eşleme §0.4)",
+  "s50-m13-supheli-devir [UTC] devir supheli_kalemler:C1 program null · kâhin [object Object],[object Object] · bugün — (planda şüpheli kaydın fatura kalemi dökümü yok (kayıt başına kalan) — eşleme §0.4)",
+  "s50-m13-supheli-devir [UTC] devir@sadece_bakiye supheli_kalemler:C1 program null · kâhin [object Object],[object Object] · bugün — (planda şüpheli kaydın fatura kalemi dökümü yok (kayıt başına kalan) — eşleme §0.4)"
+ ],
+ "bekleyenOlay": 491,
+ "devirSatir": 6186,
+ "durdurur": {
+  "acilis-olabilir · Açılış Olabilir Kayıtları Onaylayın · 31.12.2026 ve öncesi tarihli 1 kayıt \"Açılış Olabilir\" listesinde onay bekliyor. Bu kayıtların açılış mı olağan hareket mi olduğu devirden sonra yalnız Devri Yenile ile değiştirilebilir. Yapılacaklar: (1) Yönetim › Sistem › Açılış Olabilir Kayıtlar'ı açın. (2) Her kaydı onaylayın ya da reddedin. (3) Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın. Gidilecek yer: Yönetim › Sistem › Açılış Olabilir Kayıtlar. → Yönetim › Sistem › Açılış Olabilir Kayıtlar": [
+   "s124a-kd-acilis-olabilir-onay-devir:devir_red",
+   "s124a-kd-acilis-olabilir-onay-devir:devir_red@sadece_bakiye",
+   "s124b-kd-acilis-olabilir-ret-devir:devir_red",
+   "s124b-kd-acilis-olabilir-ret-devir:devir_red@sadece_bakiye"
+  ],
+  "kural-farki · Kural Farkı Düzeltme Fişi'ni Yazın · Kilitli dönemde (30.11.2026 ve öncesi) 1 kayıtta düzeltilmemiş Kural Değişikliği Farkı var; Kural Farkı Düzeltme Fişi'nin yazacağı tutar 3.000,00 TL (519 Eşleştirilecek Açılış Bakiyeleri alacak 3.000,00 TL ve 602 Diğer Gelirler (Hizmet, Taksitli Satış, Kayıt Tahsilatları) borç 3.000,00 TL). Kilitli dönemin defteri eski kuralla donmuş; fark düzeltilmeden devredilirse arşivin kapanışı güncel kuralla tutmaz. Yapılacaklar: (1) Yönetim › Sistem › Kural Farkı Düzeltme Fişi'ni açın. (2) Ön izlemedeki fişi kaydedin (tarihi 01.12.2026). (3) Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın. Gidilecek yer: Yönetim › Sistem › Kural Farkı Düzeltme Fişi. → Yönetim › Sistem › Kural Farkı Düzeltme Fişi": [
+   "s141-kd2-ret-nedenleri-kumesi:r3",
+   "s141-kd2-ret-nedenleri-kumesi:r3@sadece_bakiye"
+  ],
+  "kural-farki · Kural Farkı Düzeltme Fişi'ni Yazın · Kilitli dönemde (31.03.2026 ve öncesi) 1 kayıtta düzeltilmemiş Kural Değişikliği Farkı var; Kural Farkı Düzeltme Fişi'nin yazacağı tutar 3.000,00 TL (519 Eşleştirilecek Açılış Bakiyeleri alacak 3.000,00 TL ve 602 Diğer Gelirler (Hizmet, Taksitli Satış, Kayıt Tahsilatları) borç 3.000,00 TL). Kilitli dönemin defteri eski kuralla donmuş; fark düzeltilmeden devredilirse arşivin kapanışı güncel kuralla tutmaz. Yapılacaklar: (1) Yönetim › Sistem › Kural Farkı Düzeltme Fişi'ni açın. (2) Ön izlemedeki fişi kaydedin (tarihi 01.04.2026). (3) Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın. Gidilecek yer: Yönetim › Sistem › Kural Farkı Düzeltme Fişi. → Yönetim › Sistem › Kural Farkı Düzeltme Fişi": [
+   "s125-kd-kural-farki-devir:devir_red",
+   "s125-kd-kural-farki-devir:devir_red@sadece_bakiye"
+  ],
+  "kural-farki-fis-yeni-yilda · Kural Farkı Fişi Yeni Yılda · Kural Farkı Düzeltme Fişi Fiş 2027-000001 (01.01.2027, 3.000,00 TL) yeni yılın içinde yazılmış; düzelttiği fark 2026 ve öncesindeki kayıtlara ait. Fark ait olduğu yılda olmalı; fiş yeni yılda kalırsa 2026 yılının kârı yanlış devreder. Fiş 2026 içinde yazılınca 2026 yılının dönem sonucu 3.000,00 TL azalır. Yapılacaklar: (1) Yönetim › Sistem › Kural Farkı Düzeltme'de bu fişi Ters Kaydet ile geri alın. (2) Yönetim › Sistem › Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.12.2026 yazıp Kilitle'yi seçin (kilit geriye alınır). (3) Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde ön izlemedeki fişi kaydedin (tarihi 31.12.2026, tutarı 3.000,00 TL). (4) Dönem Kilidi'nde yeniden Son Kapalı Gün (Dahil) alanına 31.12.2026 yazıp Kilitle'yi seçin. (5) Dondurma bitince Ön İzleme'yi yeniden başlatın. Gidilecek yer: Yönetim › Sistem › Kural Farkı Düzeltme Fişi. → Yönetim › Sistem › Kural Farkı Düzeltme Fişi": [
+   "s139a-kd2-kilit-K-fis-yeni-yila:devir_r2",
+   "s139a-kd2-kilit-K-fis-yeni-yila:devir_r2@sadece_bakiye"
+  ],
+  "kural-farki-kilit · Kural Farkı Eski Yılda Düzeltilmeli · Dönem Kilidi 31.12.2026 gününde; kilitli dönemde (31.12.2026 ve öncesi) 1 kayıtta Kural Değişikliği Farkı var ve Kural Farkı Düzeltme Fişi kilit yüzünden 01.01.2027 tarihine, yani yeni yıla düşüyor (bugünkü fiş: 519 Eşleştirilecek Açılış Bakiyeleri alacak 3.000,00 TL ve 681 Önceki Dönem Gider ve Zararları borç 3.000,00 TL). Fark 2026 ve öncesindeki kayıtlara ait; fiş yeni yılda yazılırsa 2026 yılının kârı yanlış devreder. Fiş 2026 içinde yazılınca 2026 yılının dönem sonucu 3.000,00 TL azalır. Yapılacaklar: (1) Yönetim › Sistem › Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.12.2026 yazıp Kilitle'yi seçin (kilit geriye alınır). (2) Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde ön izlemedeki fişi kaydedin (tarihi 31.12.2026, tutarı 3.000,00 TL). (3) Dönem Kilidi'nde yeniden Son Kapalı Gün (Dahil) alanına 31.12.2026 yazıp Kilitle'yi seçin. (4) Dondurma bitince Ön İzleme'yi yeniden başlatın. Gidilecek yer: Yönetim › Sistem › Dönem Kilidi. → Yönetim › Sistem › Dönem Kilidi": [
+   "s139a-kd2-kilit-K-fis-yeni-yila:devir_r1",
+   "s139a-kd2-kilit-K-fis-yeni-yila:devir_r1@sadece_bakiye",
+   "s139b-kd2-kilit-tamamen-acilir:devir_r1",
+   "s139b-kd2-kilit-tamamen-acilir:devir_r1@sadece_bakiye",
+   "s141-kd2-ret-nedenleri-kumesi:r1",
+   "s141-kd2-ret-nedenleri-kumesi:r1@sadece_bakiye",
+   "s141-kd2-ret-nedenleri-kumesi:r2",
+   "s141-kd2-ret-nedenleri-kumesi:r2@sadece_bakiye",
+   "s148b-kd3-kilidi-ac-etkin-fis-kilit-K:devir_r1",
+   "s148b-kd3-kilidi-ac-etkin-fis-kilit-K:devir_r1@sadece_bakiye"
+  ]
+ },
+ "redFark": 0,
+ "uygulanamayan": 0,
+ "adimSinifsiz": 0,
+ "ozBozuk": 0,
+ "degismez": 0,
+ "hata": 0,
+ "sonuclar": [
+  {
+   "ad": "rastgele-1",
+   "tz": "UTC",
+   "ms": 53535,
+   "ozet": {
+    "AYNI": 376,
+    "K": 0,
+    "OLCULEMEDI": 34,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 4,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 54,
+    "devir": 1,
+    "rapor": 2,
+    "yapildi": 1129
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 199,
+    "olay_dongusu_p99_ms": 68,
+    "istek_sayisi": 4630,
+    "en_agir": [
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 1134,
+      "toplam_ms": 13673,
+      "en_cok_ms": 52
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 309,
+      "toplam_ms": 10883,
+      "en_cok_ms": 131
+     },
+     {
+      "istek": "POST /api/workspace/accounts/:id/entries",
+      "sayi": 173,
+      "toplam_ms": 6737,
+      "en_cok_ms": 159
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 1134,
+      "toplam_ms": 4111,
+      "en_cok_ms": 18
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 1134,
+      "toplam_ms": 2961,
+      "en_cok_ms": 20
+     },
+     {
+      "istek": "POST /api/workspace/cheques/:id/actions",
+      "sayi": 64,
+      "toplam_ms": 2693,
+      "en_cok_ms": 200
+     }
+    ]
+   }
+  },
+  {
+   "ad": "rastgele-2",
+   "tz": "UTC",
+   "ms": 49305,
+   "ozet": {
+    "AYNI": 348,
+    "K": 0,
+    "OLCULEMEDI": 34,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 4,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 59,
+    "devir": 1,
+    "rapor": 2,
+    "yapildi": 1081
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 180,
+    "olay_dongusu_p99_ms": 60,
+    "istek_sayisi": 4442,
+    "en_agir": [
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 1086,
+      "toplam_ms": 12336,
+      "en_cok_ms": 45
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 282,
+      "toplam_ms": 9954,
+      "en_cok_ms": 180
+     },
+     {
+      "istek": "POST /api/workspace/accounts/:id/entries",
+      "sayi": 170,
+      "toplam_ms": 6617,
+      "en_cok_ms": 154
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 1086,
+      "toplam_ms": 3653,
+      "en_cok_ms": 18
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 1086,
+      "toplam_ms": 2747,
+      "en_cok_ms": 12
+     },
+     {
+      "istek": "POST /api/workspace/cash",
+      "sayi": 59,
+      "toplam_ms": 1973,
+      "en_cok_ms": 109
+     }
+    ]
+   }
+  },
+  {
+   "ad": "rastgele-3",
+   "tz": "UTC",
+   "ms": 44576,
+   "ozet": {
+    "AYNI": 386,
+    "K": 0,
+    "OLCULEMEDI": 34,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 4,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 51,
+    "devir": 1,
+    "rapor": 2,
+    "yapildi": 1046
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 338,
+    "olay_dongusu_p99_ms": 63,
+    "istek_sayisi": 4292,
+    "en_agir": [
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 1051,
+      "toplam_ms": 11591,
+      "en_cok_ms": 338
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 250,
+      "toplam_ms": 8236,
+      "en_cok_ms": 87
+     },
+     {
+      "istek": "POST /api/workspace/accounts/:id/entries",
+      "sayi": 159,
+      "toplam_ms": 5569,
+      "en_cok_ms": 86
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 1051,
+      "toplam_ms": 3366,
+      "en_cok_ms": 14
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 1051,
+      "toplam_ms": 2489,
+      "en_cok_ms": 9
+     },
+     {
+      "istek": "POST /api/workspace/cheques/:id/actions",
+      "sayi": 62,
+      "toplam_ms": 2178,
+      "en_cok_ms": 81
+     }
+    ]
+   }
+  },
+  {
+   "ad": "rastgele-7",
+   "tz": "UTC",
+   "ms": 39587,
+   "ozet": {
+    "AYNI": 320,
+    "K": 0,
+    "OLCULEMEDI": 50,
+    "P": 3,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 4,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 56,
+    "devir": 1,
+    "rapor": 2,
+    "uygulanmadi": 1,
+    "yapildi": 987
+   },
+   "redler": 0,
+   "adim": 2,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 77,
+    "olay_dongusu_p99_ms": 52,
+    "istek_sayisi": 4049,
+    "en_agir": [
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 992,
+      "toplam_ms": 9815,
+      "en_cok_ms": 31
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 261,
+      "toplam_ms": 7714,
+      "en_cok_ms": 72
+     },
+     {
+      "istek": "POST /api/workspace/accounts/:id/entries",
+      "sayi": 150,
+      "toplam_ms": 4974,
+      "en_cok_ms": 62
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 992,
+      "toplam_ms": 2904,
+      "en_cok_ms": 9
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 992,
+      "toplam_ms": 2174,
+      "en_cok_ms": 8
+     },
+     {
+      "istek": "POST /api/workspace/cheques/:id/actions",
+      "sayi": 55,
+      "toplam_ms": 1803,
+      "en_cok_ms": 74
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s04-gider-yansitma-stopaj-devir",
+   "tz": "UTC",
+   "ms": 1787,
+   "ozet": {
+    "AYNI": 146,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 4,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 4,
+    "devir": 1,
+    "rapor": 3,
+    "yapildi": 13
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 24,
+    "olay_dongusu_p99_ms": 18,
+    "istek_sayisi": 106,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 90,
+      "en_cok_ms": 27
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 4,
+      "toplam_ms": 68,
+      "en_cok_ms": 27
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 19,
+      "toplam_ms": 67,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 19,
+      "toplam_ms": 37,
+      "en_cok_ms": 4
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 19,
+      "toplam_ms": 36,
+      "en_cok_ms": 4
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 30,
+      "en_cok_ms": 12
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s122-kd-kredi-devri",
+   "tz": "UTC",
+   "ms": 1629,
+   "ozet": {
+    "AYNI": 60,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 5,
+    "devir": 1,
+    "yapildi": 7
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 21,
+    "olay_dongusu_p99_ms": 21,
+    "istek_sayisi": 70,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 90,
+      "en_cok_ms": 28
+     },
+     {
+      "istek": "POST /api/workspace/bank/transfers",
+      "sayi": 2,
+      "toplam_ms": 40,
+      "en_cok_ms": 22
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 10,
+      "toplam_ms": 38,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "POST /api/workspace/bank/accounts",
+      "sayi": 2,
+      "toplam_ms": 37,
+      "en_cok_ms": 23
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 29,
+      "en_cok_ms": 11
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 10,
+      "toplam_ms": 25,
+      "en_cok_ms": 4
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s123-kd-hesapsiz-acilis-oncesi-devir",
+   "tz": "UTC",
+   "ms": 1589,
+   "ozet": {
+    "AYNI": 76,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 2
+   },
+   "olay": {
+    "bekleyen": 2,
+    "devir": 1,
+    "yapildi": 6
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 24,
+    "olay_dongusu_p99_ms": 23,
+    "istek_sayisi": 67,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 91,
+      "en_cok_ms": 27
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 9,
+      "toplam_ms": 34,
+      "en_cok_ms": 4
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 29,
+      "en_cok_ms": 12
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 9,
+      "toplam_ms": 26,
+      "en_cok_ms": 6
+     },
+     {
+      "istek": "POST /api/workspace/accounts/:id/entries",
+      "sayi": 1,
+      "toplam_ms": 26,
+      "en_cok_ms": 26
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 1,
+      "toplam_ms": 25,
+      "en_cok_ms": 25
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s124a-kd-acilis-olabilir-onay-devir",
+   "tz": "UTC",
+   "ms": 2382,
+   "ozet": {
+    "AYNI": 87,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 2,
+    "devir": 1,
+    "red": 1,
+    "yapildi": 6
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 166,
+    "olay_dongusu_p99_ms": 32,
+    "istek_sayisi": 86,
+    "en_agir": [
+     {
+      "istek": "GET /api/admin/devir/preview/:id",
+      "sayi": 24,
+      "toplam_ms": 45,
+      "en_cok_ms": 7
+     },
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 44,
+      "en_cok_ms": 15
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 10,
+      "toplam_ms": 41,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 1,
+      "toplam_ms": 37,
+      "en_cok_ms": 37
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 10,
+      "toplam_ms": 34,
+      "en_cok_ms": 9
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 10,
+      "toplam_ms": 25,
+      "en_cok_ms": 5
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s124b-kd-acilis-olabilir-ret-devir",
+   "tz": "UTC",
+   "ms": 2352,
+   "ozet": {
+    "AYNI": 79,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 2,
+    "devir": 1,
+    "red": 1,
+    "yapildi": 6
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 143,
+    "olay_dongusu_p99_ms": 30,
+    "istek_sayisi": 86,
+    "en_agir": [
+     {
+      "istek": "GET /api/admin/devir/preview/:id",
+      "sayi": 24,
+      "toplam_ms": 54,
+      "en_cok_ms": 9
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 10,
+      "toplam_ms": 45,
+      "en_cok_ms": 8
+     },
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 36,
+      "en_cok_ms": 12
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 1,
+      "toplam_ms": 30,
+      "en_cok_ms": 30
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 10,
+      "toplam_ms": 23,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 10,
+      "toplam_ms": 20,
+      "en_cok_ms": 4
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s125-kd-kural-farki-devir",
+   "tz": "UTC",
+   "ms": 2837,
+   "ozet": {
+    "AYNI": 76,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 3,
+    "devir": 1,
+    "red": 1,
+    "yapildi": 8
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 216,
+    "olay_dongusu_p99_ms": 18,
+    "istek_sayisi": 96,
+    "en_agir": [
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 12,
+      "toplam_ms": 68,
+      "en_cok_ms": 10
+     },
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 65,
+      "en_cok_ms": 21
+     },
+     {
+      "istek": "GET /api/admin/devir/preview/:id",
+      "sayi": 24,
+      "toplam_ms": 50,
+      "en_cok_ms": 3
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 1,
+      "toplam_ms": 45,
+      "en_cok_ms": 45
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 12,
+      "toplam_ms": 43,
+      "en_cok_ms": 9
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 12,
+      "toplam_ms": 37,
+      "en_cok_ms": 6
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s126-kd-excel-karti-devir",
+   "tz": "UTC",
+   "ms": 1622,
+   "ozet": {
+    "AYNI": 62,
+    "K": 0,
+    "OLCULEMEDI": 2,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 6,
+    "devir": 1,
+    "yapildi": 4
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 44,
+    "olay_dongusu_p99_ms": 23,
+    "istek_sayisi": 61,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 104,
+      "en_cok_ms": 31
+     },
+     {
+      "istek": "POST /api/workspace/plans/import",
+      "sayi": 1,
+      "toplam_ms": 44,
+      "en_cok_ms": 44
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 25,
+      "en_cok_ms": 10
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 7,
+      "toplam_ms": 25,
+      "en_cok_ms": 4
+     },
+     {
+      "istek": "POST /api/workspace/plans/:id/entries",
+      "sayi": 1,
+      "toplam_ms": 21,
+      "en_cok_ms": 21
+     },
+     {
+      "istek": "GET /api/admin/devir/preview/:id",
+      "sayi": 12,
+      "toplam_ms": 20,
+      "en_cok_ms": 5
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s127-kd-kapali-odenmis-kart-devir",
+   "tz": "UTC",
+   "ms": 1963,
+   "ozet": {
+    "AYNI": 101,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 5,
+    "devir": 1,
+    "faturada": 3,
+    "yapildi": 15
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 38,
+    "olay_dongusu_p99_ms": 24,
+    "istek_sayisi": 116,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 149,
+      "en_cok_ms": 30
+     },
+     {
+      "istek": "POST /api/workspace/plans/:id/entries",
+      "sayi": 4,
+      "toplam_ms": 80,
+      "en_cok_ms": 26
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 21,
+      "toplam_ms": 79,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 3,
+      "toplam_ms": 67,
+      "en_cok_ms": 40
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 44,
+      "en_cok_ms": 20
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 21,
+      "toplam_ms": 40,
+      "en_cok_ms": 5
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s128-kd-degersiz-alacak-devir",
+   "tz": "UTC",
+   "ms": 2033,
+   "ozet": {
+    "AYNI": 59,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 4,
+    "devir": 1,
+    "yapildi": 10
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 76,
+    "olay_dongusu_p99_ms": 36,
+    "istek_sayisi": 84,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 127,
+      "en_cok_ms": 48
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 2,
+      "toplam_ms": 106,
+      "en_cok_ms": 77
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 13,
+      "toplam_ms": 67,
+      "en_cok_ms": 9
+     },
+     {
+      "istek": "POST /api/workspace/accounts/:id/doubtful",
+      "sayi": 1,
+      "toplam_ms": 41,
+      "en_cok_ms": 41
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 13,
+      "toplam_ms": 36,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "POST /api/workspace/accounts/:id/doubtful/:id/provision",
+      "sayi": 1,
+      "toplam_ms": 35,
+      "en_cok_ms": 35
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s129-kd-k-oncesi-kayit-devir-tabani",
+   "tz": "UTC",
+   "ms": 1765,
+   "ozet": {
+    "AYNI": 97,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 8,
+    "devir": 1,
+    "yapildi": 13
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 26,
+    "olay_dongusu_p99_ms": 21,
+    "istek_sayisi": 95,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 115,
+      "en_cok_ms": 48
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 16,
+      "toplam_ms": 63,
+      "en_cok_ms": 7
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 2,
+      "toplam_ms": 48,
+      "en_cok_ms": 30
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 16,
+      "toplam_ms": 36,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 16,
+      "toplam_ms": 32,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 31,
+      "en_cok_ms": 12
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s130-kd-esmm-defter-turu-devir",
+   "tz": "UTC",
+   "ms": 1934,
+   "ozet": {
+    "AYNI": 128,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 5,
+    "devir": 1,
+    "yapildi": 4
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 38,
+    "olay_dongusu_p99_ms": 22,
+    "istek_sayisi": 60,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 129,
+      "en_cok_ms": 40
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 2,
+      "toplam_ms": 63,
+      "en_cok_ms": 39
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 43,
+      "en_cok_ms": 17
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 7,
+      "toplam_ms": 36,
+      "en_cok_ms": 6
+     },
+     {
+      "istek": "GET /api/admin/devir/preview/:id",
+      "sayi": 14,
+      "toplam_ms": 27,
+      "en_cok_ms": 3
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 7,
+      "toplam_ms": 23,
+      "en_cok_ms": 6
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s131-kd-cari-turu-devir",
+   "tz": "UTC",
+   "ms": 1671,
+   "ozet": {
+    "AYNI": 57,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 5,
+    "devir": 1,
+    "yapildi": 2
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 20,
+    "olay_dongusu_p99_ms": 15,
+    "istek_sayisi": 52,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 106,
+      "en_cok_ms": 35
+     },
+     {
+      "istek": "GET /api/admin/devir/preview/:id",
+      "sayi": 14,
+      "toplam_ms": 29,
+      "en_cok_ms": 6
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 24,
+      "en_cok_ms": 10
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 1,
+      "toplam_ms": 21,
+      "en_cok_ms": 21
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 5,
+      "toplam_ms": 20,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 5,
+      "toplam_ms": 12,
+      "en_cok_ms": 3
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s132-kd-odeme-sozu-devir",
+   "tz": "UTC",
+   "ms": 1464,
+   "ozet": {
+    "AYNI": 59,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 1,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 4,
+    "devir": 1,
+    "rapor": 1,
+    "uygulanmadi": 1,
+    "yapildi": 4
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 25,
+    "olay_dongusu_p99_ms": 12,
+    "istek_sayisi": 59,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 78,
+      "en_cok_ms": 26
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 7,
+      "toplam_ms": 27,
+      "en_cok_ms": 6
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 1,
+      "toplam_ms": 26,
+      "en_cok_ms": 26
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 24,
+      "en_cok_ms": 10
+     },
+     {
+      "istek": "GET /api/admin/devir/preview/:id",
+      "sayi": 12,
+      "toplam_ms": 16,
+      "en_cok_ms": 2
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 7,
+      "toplam_ms": 14,
+      "en_cok_ms": 3
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s133-kd-geri-al-yeniden-devir",
+   "tz": "UTC",
+   "ms": 1462,
+   "ozet": {
+    "AYNI": 75,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 3,
+    "devir": 1,
+    "yapildi": 5
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 24,
+    "olay_dongusu_p99_ms": 15,
+    "istek_sayisi": 62,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 76,
+      "en_cok_ms": 23
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 2,
+      "toplam_ms": 35,
+      "en_cok_ms": 22
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 8,
+      "toplam_ms": 25,
+      "en_cok_ms": 4
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 24,
+      "en_cok_ms": 10
+     },
+     {
+      "istek": "POST /api/workspace/cash/opening",
+      "sayi": 1,
+      "toplam_ms": 16,
+      "en_cok_ms": 16
+     },
+     {
+      "istek": "GET /api/admin/devir/preview/:id",
+      "sayi": 11,
+      "toplam_ms": 15,
+      "en_cok_ms": 2
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s134-kd-ikinci-yil-devri-kar",
+   "tz": "UTC",
+   "ms": 1555,
+   "ozet": {
+    "AYNI": 57,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 8,
+    "devir": 1,
+    "yapildi": 2
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 26,
+    "olay_dongusu_p99_ms": 12,
+    "istek_sayisi": 50,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 90,
+      "en_cok_ms": 27
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 31,
+      "en_cok_ms": 11
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 1,
+      "toplam_ms": 27,
+      "en_cok_ms": 27
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 5,
+      "toplam_ms": 18,
+      "en_cok_ms": 4
+     },
+     {
+      "istek": "GET /api/admin/devir/preview/:id",
+      "sayi": 12,
+      "toplam_ms": 16,
+      "en_cok_ms": 2
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 5,
+      "toplam_ms": 12,
+      "en_cok_ms": 4
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s135-kd-ikinci-yil-devri-zarar",
+   "tz": "UTC",
+   "ms": 1582,
+   "ozet": {
+    "AYNI": 57,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 4,
+    "devir": 1,
+    "yapildi": 2
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 24,
+    "olay_dongusu_p99_ms": 18,
+    "istek_sayisi": 51,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 94,
+      "en_cok_ms": 31
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 30,
+      "en_cok_ms": 11
+     },
+     {
+      "istek": "GET /api/admin/devir/preview/:id",
+      "sayi": 13,
+      "toplam_ms": 27,
+      "en_cok_ms": 6
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 1,
+      "toplam_ms": 22,
+      "en_cok_ms": 22
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 5,
+      "toplam_ms": 17,
+      "en_cok_ms": 4
+     },
+     {
+      "istek": "GET /api/workspace/ledger/integrity",
+      "sayi": 1,
+      "toplam_ms": 14,
+      "en_cok_ms": 14
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s136a-kd2-mahsup-k-oncesi-alis-devirli",
+   "tz": "UTC",
+   "ms": 1717,
+   "ozet": {
+    "AYNI": 58,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 5,
+    "devir": 1,
+    "yapildi": 8
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 25,
+    "olay_dongusu_p99_ms": 18,
+    "istek_sayisi": 75,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 102,
+      "en_cok_ms": 36
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 3,
+      "toplam_ms": 59,
+      "en_cok_ms": 26
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 11,
+      "toplam_ms": 44,
+      "en_cok_ms": 6
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 30,
+      "en_cok_ms": 12
+     },
+     {
+      "istek": "GET /api/admin/devir/preview/:id",
+      "sayi": 13,
+      "toplam_ms": 28,
+      "en_cok_ms": 7
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 11,
+      "toplam_ms": 26,
+      "en_cok_ms": 4
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s137a-kd2-mahsup-kismi",
+   "tz": "UTC",
+   "ms": 1631,
+   "ozet": {
+    "AYNI": 58,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 3,
+    "devir": 1,
+    "yapildi": 8
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 24,
+    "olay_dongusu_p99_ms": 18,
+    "istek_sayisi": 74,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 94,
+      "en_cok_ms": 29
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 3,
+      "toplam_ms": 57,
+      "en_cok_ms": 25
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 11,
+      "toplam_ms": 44,
+      "en_cok_ms": 6
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 29,
+      "en_cok_ms": 12
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 11,
+      "toplam_ms": 26,
+      "en_cok_ms": 4
+     },
+     {
+      "istek": "GET /api/admin/devir/preview/:id",
+      "sayi": 12,
+      "toplam_ms": 26,
+      "en_cok_ms": 3
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s137b-kd2-mahsup-devirden-once-silindi",
+   "tz": "UTC",
+   "ms": 1564,
+   "ozet": {
+    "AYNI": 58,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 3,
+    "devir": 1,
+    "yapildi": 9
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 24,
+    "olay_dongusu_p99_ms": 18,
+    "istek_sayisi": 77,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 98,
+      "en_cok_ms": 29
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 3,
+      "toplam_ms": 58,
+      "en_cok_ms": 25
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 12,
+      "toplam_ms": 46,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 31,
+      "en_cok_ms": 12
+     },
+     {
+      "istek": "GET /api/admin/devir/preview/:id",
+      "sayi": 11,
+      "toplam_ms": 26,
+      "en_cok_ms": 6
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 12,
+      "toplam_ms": 25,
+      "en_cok_ms": 4
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s137c-kd2-mahsup-devirden-sonra-silindi",
+   "tz": "UTC",
+   "ms": 1700,
+   "ozet": {
+    "AYNI": 58,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 4,
+    "devir": 1,
+    "yapildi": 8
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 25,
+    "olay_dongusu_p99_ms": 17,
+    "istek_sayisi": 75,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 97,
+      "en_cok_ms": 33
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 3,
+      "toplam_ms": 59,
+      "en_cok_ms": 26
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 11,
+      "toplam_ms": 46,
+      "en_cok_ms": 6
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 31,
+      "en_cok_ms": 13
+     },
+     {
+      "istek": "GET /api/admin/devir/preview/:id",
+      "sayi": 13,
+      "toplam_ms": 27,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 11,
+      "toplam_ms": 25,
+      "en_cok_ms": 4
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s137d-kd2-mahsup-kilit-K-iken-yazildi",
+   "tz": "UTC",
+   "ms": 1956,
+   "ozet": {
+    "AYNI": 47,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 11,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 3,
+    "devir": 1,
+    "yapildi": 9
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 26,
+    "olay_dongusu_p99_ms": 17,
+    "istek_sayisi": 80,
+    "en_agir": [
+     {
+      "istek": "PUT /api/admin/period-lock",
+      "sayi": 1,
+      "toplam_ms": 213,
+      "en_cok_ms": 213
+     },
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 93,
+      "en_cok_ms": 29
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 3,
+      "toplam_ms": 59,
+      "en_cok_ms": 27
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 12,
+      "toplam_ms": 52,
+      "en_cok_ms": 9
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 30,
+      "en_cok_ms": 12
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 12,
+      "toplam_ms": 29,
+      "en_cok_ms": 4
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s138a-kd2-mahsup-k-oncesi-satis-devirli",
+   "tz": "UTC",
+   "ms": 1763,
+   "ozet": {
+    "AYNI": 57,
+    "K": 10,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 4,
+    "devir": 1,
+    "red": 1,
+    "yapildi": 9
+   },
+   "redler": 1,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 27,
+    "olay_dongusu_p99_ms": 26,
+    "istek_sayisi": 82,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 95,
+      "en_cok_ms": 30
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 3,
+      "toplam_ms": 61,
+      "en_cok_ms": 27
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 13,
+      "toplam_ms": 52,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 30,
+      "en_cok_ms": 12
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 13,
+      "toplam_ms": 29,
+      "en_cok_ms": 4
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 13,
+      "toplam_ms": 27,
+      "en_cok_ms": 4
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s139a-kd2-kilit-K-fis-yeni-yila",
+   "tz": "UTC",
+   "ms": 3678,
+   "ozet": {
+    "AYNI": 76,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 3,
+    "devir": 1,
+    "red": 2,
+    "yapildi": 12
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 180,
+    "olay_dongusu_p99_ms": 16,
+    "istek_sayisi": 132,
+    "en_agir": [
+     {
+      "istek": "PUT /api/admin/period-lock",
+      "sayi": 3,
+      "toplam_ms": 365,
+      "en_cok_ms": 193
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 17,
+      "toplam_ms": 86,
+      "en_cok_ms": 11
+     },
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 66,
+      "en_cok_ms": 24
+     },
+     {
+      "istek": "GET /api/admin/devir/preview/:id",
+      "sayi": 34,
+      "toplam_ms": 65,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 17,
+      "toplam_ms": 44,
+      "en_cok_ms": 8
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 17,
+      "toplam_ms": 38,
+      "en_cok_ms": 5
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s139b-kd2-kilit-tamamen-acilir",
+   "tz": "UTC",
+   "ms": 2831,
+   "ozet": {
+    "AYNI": 76,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 4,
+    "devir": 1,
+    "red": 1,
+    "yapildi": 9
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 181,
+    "olay_dongusu_p99_ms": 17,
+    "istek_sayisi": 102,
+    "en_agir": [
+     {
+      "istek": "PUT /api/admin/period-lock",
+      "sayi": 3,
+      "toplam_ms": 219,
+      "en_cok_ms": 196
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 13,
+      "toplam_ms": 58,
+      "en_cok_ms": 7
+     },
+     {
+      "istek": "GET /api/admin/devir/preview/:id",
+      "sayi": 24,
+      "toplam_ms": 47,
+      "en_cok_ms": 4
+     },
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 43,
+      "en_cok_ms": 15
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 13,
+      "toplam_ms": 38,
+      "en_cok_ms": 7
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 13,
+      "toplam_ms": 33,
+      "en_cok_ms": 4
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s140-kd2-excel-kayit-tarihi-devir",
+   "tz": "UTC",
+   "ms": 1505,
+   "ozet": {
+    "AYNI": 83,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 3,
+    "devir": 1,
+    "rapor": 1,
+    "yapildi": 7
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 34,
+    "olay_dongusu_p99_ms": 16,
+    "istek_sayisi": 82,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 81,
+      "en_cok_ms": 24
+     },
+     {
+      "istek": "POST /api/workspace/plans/import",
+      "sayi": 3,
+      "toplam_ms": 56,
+      "en_cok_ms": 32
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 11,
+      "toplam_ms": 36,
+      "en_cok_ms": 4
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 25,
+      "en_cok_ms": 10
+     },
+     {
+      "istek": "GET /api/admin/devir/preview/:id",
+      "sayi": 12,
+      "toplam_ms": 19,
+      "en_cok_ms": 2
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 11,
+      "toplam_ms": 18,
+      "en_cok_ms": 3
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s141-kd2-ret-nedenleri-kumesi",
+   "tz": "UTC",
+   "ms": 4090,
+   "ozet": {
+    "AYNI": 81,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "devir": 1,
+    "red": 3,
+    "yapildi": 12
+   },
+   "redler": 1,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 179,
+    "olay_dongusu_p99_ms": 17,
+    "istek_sayisi": 152,
+    "en_agir": [
+     {
+      "istek": "PUT /api/admin/period-lock",
+      "sayi": 3,
+      "toplam_ms": 331,
+      "en_cok_ms": 172
+     },
+     {
+      "istek": "GET /api/admin/devir/preview/:id",
+      "sayi": 47,
+      "toplam_ms": 94,
+      "en_cok_ms": 8
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 18,
+      "toplam_ms": 77,
+      "en_cok_ms": 9
+     },
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 54,
+      "en_cok_ms": 19
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 18,
+      "toplam_ms": 41,
+      "en_cok_ms": 6
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 18,
+      "toplam_ms": 34,
+      "en_cok_ms": 4
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s142-kd2-ayni-yil-ikinci-devir",
+   "tz": "UTC",
+   "ms": 1544,
+   "ozet": {
+    "AYNI": 57,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 8,
+    "devir": 1,
+    "yapildi": 2
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 20,
+    "olay_dongusu_p99_ms": 16,
+    "istek_sayisi": 51,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 86,
+      "en_cok_ms": 24
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 33,
+      "en_cok_ms": 14
+     },
+     {
+      "istek": "GET /api/admin/devir/preview/:id",
+      "sayi": 13,
+      "toplam_ms": 31,
+      "en_cok_ms": 7
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 1,
+      "toplam_ms": 21,
+      "en_cok_ms": 21
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 5,
+      "toplam_ms": 18,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "GET /api/workspace/ledger/integrity",
+      "sayi": 1,
+      "toplam_ms": 17,
+      "en_cok_ms": 17
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s143a-kd2-hesapsiz-pos-devir-kapanissiz",
+   "tz": "UTC",
+   "ms": 1709,
+   "ozet": {
+    "AYNI": 86,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 3,
+    "devir": 1,
+    "yapildi": 8
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 25,
+    "olay_dongusu_p99_ms": 23,
+    "istek_sayisi": 75,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 92,
+      "en_cok_ms": 28
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 11,
+      "toplam_ms": 41,
+      "en_cok_ms": 4
+     },
+     {
+      "istek": "POST /api/workspace/accounts/:id/entries",
+      "sayi": 2,
+      "toplam_ms": 40,
+      "en_cok_ms": 20
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 30,
+      "en_cok_ms": 12
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 11,
+      "toplam_ms": 26,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 1,
+      "toplam_ms": 26,
+      "en_cok_ms": 26
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s143b-kd2-hesapsiz-pos-devir-kapanisli",
+   "tz": "UTC",
+   "ms": 1710,
+   "ozet": {
+    "AYNI": 86,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 3,
+    "devir": 1,
+    "yapildi": 10
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 24,
+    "olay_dongusu_p99_ms": 22,
+    "istek_sayisi": 85,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 92,
+      "en_cok_ms": 28
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 13,
+      "toplam_ms": 52,
+      "en_cok_ms": 6
+     },
+     {
+      "istek": "POST /api/workspace/bank/accounts",
+      "sayi": 2,
+      "toplam_ms": 40,
+      "en_cok_ms": 23
+     },
+     {
+      "istek": "POST /api/workspace/accounts/:id/entries",
+      "sayi": 2,
+      "toplam_ms": 37,
+      "en_cok_ms": 21
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 30,
+      "en_cok_ms": 12
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 13,
+      "toplam_ms": 30,
+      "en_cok_ms": 4
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s145-kd3-kart-kapat-belge-tarihi",
+   "tz": "UTC",
+   "ms": 1840,
+   "ozet": {
+    "AYNI": 75,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 2,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "devir": 1,
+    "rapor": 3,
+    "yapildi": 9
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 21,
+    "olay_dongusu_p99_ms": 20,
+    "istek_sayisi": 90,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 82,
+      "en_cok_ms": 26
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 12,
+      "toplam_ms": 45,
+      "en_cok_ms": 6
+     },
+     {
+      "istek": "POST /api/workspace/accounts/:id/entries",
+      "sayi": 2,
+      "toplam_ms": 32,
+      "en_cok_ms": 19
+     },
+     {
+      "istek": "GET /api/admin/devir/preview/:id",
+      "sayi": 13,
+      "toplam_ms": 31,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 26,
+      "en_cok_ms": 11
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 12,
+      "toplam_ms": 26,
+      "en_cok_ms": 4
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s146a-kd3-bm5-k-sonrasi-kart-kapat-devirli",
+   "tz": "UTC",
+   "ms": 1850,
+   "ozet": {
+    "AYNI": 69,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 4,
+    "devir": 1,
+    "yapildi": 4
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 32,
+    "olay_dongusu_p99_ms": 31,
+    "istek_sayisi": 64,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 112,
+      "en_cok_ms": 35
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 45,
+      "en_cok_ms": 23
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 7,
+      "toplam_ms": 35,
+      "en_cok_ms": 6
+     },
+     {
+      "istek": "POST /api/workspace/plans/:id/entries",
+      "sayi": 1,
+      "toplam_ms": 32,
+      "en_cok_ms": 32
+     },
+     {
+      "istek": "PUT /api/workspace/plans/:id/items/:id",
+      "sayi": 2,
+      "toplam_ms": 31,
+      "en_cok_ms": 16
+     },
+     {
+      "istek": "POST /api/workspace/bank/accounts",
+      "sayi": 1,
+      "toplam_ms": 29,
+      "en_cok_ms": 29
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s147-kd3-uzman-ilk-kabul-raporlar",
+   "tz": "UTC",
+   "ms": 1729,
+   "ozet": {
+    "AYNI": 97,
+    "K": 0,
+    "OLCULEMEDI": 2,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 5,
+    "devir": 1,
+    "yapildi": 10
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 43,
+    "olay_dongusu_p99_ms": 25,
+    "istek_sayisi": 86,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 116,
+      "en_cok_ms": 37
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 13,
+      "toplam_ms": 53,
+      "en_cok_ms": 6
+     },
+     {
+      "istek": "POST /api/workspace/plans/import",
+      "sayi": 1,
+      "toplam_ms": 44,
+      "en_cok_ms": 44
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 38,
+      "en_cok_ms": 15
+     },
+     {
+      "istek": "POST /api/workspace/accounts/:id/entries",
+      "sayi": 2,
+      "toplam_ms": 32,
+      "en_cok_ms": 17
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 13,
+      "toplam_ms": 26,
+      "en_cok_ms": 5
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi",
+   "tz": "UTC",
+   "ms": 2414,
+   "ozet": {
+    "AYNI": 78,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 1,
+    "devir": 1,
+    "rapor": 3,
+    "red": 2,
+    "yapildi": 12
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 157,
+    "olay_dongusu_p99_ms": 31,
+    "istek_sayisi": 109,
+    "en_agir": [
+     {
+      "istek": "PUT /api/admin/period-lock",
+      "sayi": 4,
+      "toplam_ms": 194,
+      "en_cok_ms": 172
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 17,
+      "toplam_ms": 66,
+      "en_cok_ms": 10
+     },
+     {
+      "istek": "GET /api/workspace/ledger/integrity",
+      "sayi": 4,
+      "toplam_ms": 56,
+      "en_cok_ms": 20
+     },
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 54,
+      "en_cok_ms": 20
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 1,
+      "toplam_ms": 37,
+      "en_cok_ms": 37
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 17,
+      "toplam_ms": 36,
+      "en_cok_ms": 5
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s148b-kd3-kilidi-ac-etkin-fis-kilit-K",
+   "tz": "UTC",
+   "ms": 3295,
+   "ozet": {
+    "AYNI": 76,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 3,
+    "devir": 1,
+    "red": 2,
+    "yapildi": 12
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 235,
+    "olay_dongusu_p99_ms": 19,
+    "istek_sayisi": 118,
+    "en_agir": [
+     {
+      "istek": "PUT /api/admin/period-lock",
+      "sayi": 4,
+      "toplam_ms": 385,
+      "en_cok_ms": 201
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 17,
+      "toplam_ms": 82,
+      "en_cok_ms": 12
+     },
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 58,
+      "en_cok_ms": 17
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 17,
+      "toplam_ms": 50,
+      "en_cok_ms": 7
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 17,
+      "toplam_ms": 45,
+      "en_cok_ms": 7
+     },
+     {
+      "istek": "GET /api/admin/devir/preview/:id",
+      "sayi": 23,
+      "toplam_ms": 43,
+      "en_cok_ms": 3
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s149a-kd3-st51-bakiye-sifir-sadece-bakiye",
+   "tz": "UTC",
+   "ms": 1551,
+   "ozet": {
+    "AYNI": 44,
+    "K": 16,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 4,
+    "devir": 1,
+    "red": 1,
+    "yapildi": 7
+   },
+   "redler": 1,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 25,
+    "olay_dongusu_p99_ms": 22,
+    "istek_sayisi": 75,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 88,
+      "en_cok_ms": 31
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 11,
+      "toplam_ms": 39,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 2,
+      "toplam_ms": 36,
+      "en_cok_ms": 22
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 26,
+      "en_cok_ms": 10
+     },
+     {
+      "istek": "GET /api/admin/devir/preview/:id",
+      "sayi": 11,
+      "toplam_ms": 24,
+      "en_cok_ms": 6
+     },
+     {
+      "istek": "POST /api/workspace/bank/accounts",
+      "sayi": 1,
+      "toplam_ms": 21,
+      "en_cok_ms": 21
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s149b-kd3-st51-bakiye-sifir-borc-alacak",
+   "tz": "UTC",
+   "ms": 1599,
+   "ozet": {
+    "AYNI": 44,
+    "K": 16,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 4,
+    "devir": 1,
+    "red": 1,
+    "yapildi": 7
+   },
+   "redler": 1,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 33,
+    "olay_dongusu_p99_ms": 26,
+    "istek_sayisi": 77,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 88,
+      "en_cok_ms": 30
+     },
+     {
+      "istek": "POST /api/workspace/bank/accounts",
+      "sayi": 1,
+      "toplam_ms": 39,
+      "en_cok_ms": 39
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 11,
+      "toplam_ms": 38,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 2,
+      "toplam_ms": 38,
+      "en_cok_ms": 23
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 26,
+      "en_cok_ms": 11
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 11,
+      "toplam_ms": 20,
+      "en_cok_ms": 4
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s150-kd3-stok-urun-urun-devir",
+   "tz": "UTC",
+   "ms": 1535,
+   "ozet": {
+    "AYNI": 113,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 1,
+    "devir": 1,
+    "yapildi": 10
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 25,
+    "olay_dongusu_p99_ms": 15,
+    "istek_sayisi": 80,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 75,
+      "en_cok_ms": 23
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 4,
+      "toplam_ms": 60,
+      "en_cok_ms": 22
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 13,
+      "toplam_ms": 40,
+      "en_cok_ms": 4
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 27,
+      "en_cok_ms": 12
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 13,
+      "toplam_ms": 20,
+      "en_cok_ms": 4
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 13,
+      "toplam_ms": 19,
+      "en_cok_ms": 3
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s151-kd3-evrak-yon-durum-devir",
+   "tz": "UTC",
+   "ms": 2225,
+   "ozet": {
+    "AYNI": 139,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 8,
+    "devir": 1,
+    "yapildi": 30
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 28,
+    "olay_dongusu_p99_ms": 21,
+    "istek_sayisi": 164,
+    "en_agir": [
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 33,
+      "toplam_ms": 117,
+      "en_cok_ms": 7
+     },
+     {
+      "istek": "POST /api/workspace/cheques",
+      "sayi": 10,
+      "toplam_ms": 114,
+      "en_cok_ms": 15
+     },
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 111,
+      "en_cok_ms": 35
+     },
+     {
+      "istek": "POST /api/workspace/cheques/:id/actions",
+      "sayi": 7,
+      "toplam_ms": 107,
+      "en_cok_ms": 20
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 33,
+      "toplam_ms": 54,
+      "en_cok_ms": 4
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 33,
+      "toplam_ms": 54,
+      "en_cok_ms": 4
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s152-kd3-bm6-odeme-kalemi-devir",
+   "tz": "UTC",
+   "ms": 1627,
+   "ozet": {
+    "AYNI": 94,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 2,
+    "devir": 1,
+    "yapildi": 10
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 21,
+    "olay_dongusu_p99_ms": 21,
+    "istek_sayisi": 84,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 83,
+      "en_cok_ms": 28
+     },
+     {
+      "istek": "POST /api/workspace/accounts/:id/entries",
+      "sayi": 3,
+      "toplam_ms": 48,
+      "en_cok_ms": 20
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 13,
+      "toplam_ms": 40,
+      "en_cok_ms": 4
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 2,
+      "toplam_ms": 37,
+      "en_cok_ms": 22
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 24,
+      "en_cok_ms": 9
+     },
+     {
+      "istek": "GET /api/admin/devir/preview/:id",
+      "sayi": 12,
+      "toplam_ms": 24,
+      "en_cok_ms": 7
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s155-kd3-devri-yenile-st21",
+   "tz": "UTC",
+   "ms": 1595,
+   "ozet": {
+    "AYNI": 58,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 5,
+    "devir": 1,
+    "yapildi": 8
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 26,
+    "olay_dongusu_p99_ms": 16,
+    "istek_sayisi": 74,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 92,
+      "en_cok_ms": 32
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 3,
+      "toplam_ms": 50,
+      "en_cok_ms": 23
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 11,
+      "toplam_ms": 34,
+      "en_cok_ms": 4
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 29,
+      "en_cok_ms": 12
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 11,
+      "toplam_ms": 21,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "GET /api/admin/devir/preview/:id",
+      "sayi": 12,
+      "toplam_ms": 20,
+      "en_cok_ms": 5
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s156-kd3-zincirleme-devir-st21",
+   "tz": "UTC",
+   "ms": 1572,
+   "ozet": {
+    "AYNI": 57,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 9,
+    "devir": 1,
+    "yapildi": 2
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 22,
+    "olay_dongusu_p99_ms": 15,
+    "istek_sayisi": 51,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 89,
+      "en_cok_ms": 28
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 30,
+      "en_cok_ms": 15
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 1,
+      "toplam_ms": 23,
+      "en_cok_ms": 23
+     },
+     {
+      "istek": "GET /api/admin/devir/preview/:id",
+      "sayi": 13,
+      "toplam_ms": 23,
+      "en_cok_ms": 3
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 5,
+      "toplam_ms": 18,
+      "en_cok_ms": 4
+     },
+     {
+      "istek": "POST /api/admin/devir/preview",
+      "sayi": 2,
+      "toplam_ms": 14,
+      "en_cok_ms": 13
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s21-devir-ayni-adli-iki-cari",
+   "tz": "UTC",
+   "ms": 1657,
+   "ozet": {
+    "AYNI": 83,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 2,
+    "devir": 1,
+    "yapildi": 6
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 26,
+    "olay_dongusu_p99_ms": 23,
+    "istek_sayisi": 66,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 96,
+      "en_cok_ms": 29
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 2,
+      "toplam_ms": 41,
+      "en_cok_ms": 25
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 9,
+      "toplam_ms": 36,
+      "en_cok_ms": 6
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 31,
+      "en_cok_ms": 12
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 9,
+      "toplam_ms": 23,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 9,
+      "toplam_ms": 23,
+      "en_cok_ms": 4
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s22-devir-temel",
+   "tz": "UTC",
+   "ms": 2037,
+   "ozet": {
+    "AYNI": 160,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 6,
+    "devir": 1,
+    "rapor": 1,
+    "yapildi": 27
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 26,
+    "olay_dongusu_p99_ms": 25,
+    "istek_sayisi": 156,
+    "en_agir": [
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 31,
+      "toplam_ms": 110,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 6,
+      "toplam_ms": 105,
+      "en_cok_ms": 27
+     },
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 98,
+      "en_cok_ms": 37
+     },
+     {
+      "istek": "POST /api/workspace/accounts/:id/entries",
+      "sayi": 3,
+      "toplam_ms": 61,
+      "en_cok_ms": 26
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 31,
+      "toplam_ms": 59,
+      "en_cok_ms": 7
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 31,
+      "toplam_ms": 58,
+      "en_cok_ms": 4
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s23-devir-pos-valor-kg6",
+   "tz": "UTC",
+   "ms": 1779,
+   "ozet": {
+    "AYNI": 42,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 3,
+    "devir": 1,
+    "yapildi": 3
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 24,
+    "olay_dongusu_p99_ms": 22,
+    "istek_sayisi": 59,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 95,
+      "en_cok_ms": 30
+     },
+     {
+      "istek": "GET /api/admin/devir/preview/:id",
+      "sayi": 12,
+      "toplam_ms": 31,
+      "en_cok_ms": 10
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 29,
+      "en_cok_ms": 12
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 6,
+      "toplam_ms": 26,
+      "en_cok_ms": 7
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 1,
+      "toplam_ms": 26,
+      "en_cok_ms": 26
+     },
+     {
+      "istek": "POST /api/workspace/bank/accounts",
+      "sayi": 1,
+      "toplam_ms": 23,
+      "en_cok_ms": 23
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s24-devir-eksi-stok-kg9",
+   "tz": "UTC",
+   "ms": 1690,
+   "ozet": {
+    "AYNI": 105,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 4,
+    "devir": 1,
+    "rapor": 1,
+    "yapildi": 6
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 29,
+    "olay_dongusu_p99_ms": 17,
+    "istek_sayisi": 69,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 90,
+      "en_cok_ms": 27
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 3,
+      "toplam_ms": 61,
+      "en_cok_ms": 26
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 10,
+      "toplam_ms": 39,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 30,
+      "en_cok_ms": 12
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 10,
+      "toplam_ms": 24,
+      "en_cok_ms": 4
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 10,
+      "toplam_ms": 21,
+      "en_cok_ms": 4
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s25-devir-onceki-yil-kg12",
+   "tz": "UTC",
+   "ms": 1860,
+   "ozet": {
+    "AYNI": 139,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 3,
+    "devir": 1,
+    "rapor": 1,
+    "yapildi": 15
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 29,
+    "olay_dongusu_p99_ms": 27,
+    "istek_sayisi": 107,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 78,
+      "en_cok_ms": 24
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 4,
+      "toplam_ms": 74,
+      "en_cok_ms": 28
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 19,
+      "toplam_ms": 70,
+      "en_cok_ms": 4
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 19,
+      "toplam_ms": 41,
+      "en_cok_ms": 6
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 19,
+      "toplam_ms": 40,
+      "en_cok_ms": 4
+     },
+     {
+      "istek": "POST /api/workspace/cash",
+      "sayi": 2,
+      "toplam_ms": 29,
+      "en_cok_ms": 15
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s26a-devir-borc-ve-alacaklari-aktar",
+   "tz": "UTC",
+   "ms": 1898,
+   "ozet": {
+    "AYNI": 78,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 2,
+    "devir": 1,
+    "rapor": 1,
+    "yapildi": 11
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 41,
+    "olay_dongusu_p99_ms": 22,
+    "istek_sayisi": 88,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 153,
+      "en_cok_ms": 72
+     },
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 85,
+      "en_cok_ms": 24
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 14,
+      "toplam_ms": 56,
+      "en_cok_ms": 6
+     },
+     {
+      "istek": "POST /api/workspace/accounts/:id/entries",
+      "sayi": 3,
+      "toplam_ms": 49,
+      "en_cok_ms": 23
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 1,
+      "toplam_ms": 42,
+      "en_cok_ms": 42
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 14,
+      "toplam_ms": 30,
+      "en_cok_ms": 4
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s26b-devir-sadece-bakiyeyi-aktar",
+   "tz": "UTC",
+   "ms": 1726,
+   "ozet": {
+    "AYNI": 78,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 2,
+    "devir": 1,
+    "rapor": 1,
+    "yapildi": 11
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 22,
+    "olay_dongusu_p99_ms": 22,
+    "istek_sayisi": 88,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 98,
+      "en_cok_ms": 29
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 14,
+      "toplam_ms": 45,
+      "en_cok_ms": 4
+     },
+     {
+      "istek": "POST /api/workspace/accounts/:id/entries",
+      "sayi": 3,
+      "toplam_ms": 40,
+      "en_cok_ms": 19
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 39,
+      "en_cok_ms": 19
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 14,
+      "toplam_ms": 34,
+      "en_cok_ms": 15
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 14,
+      "toplam_ms": 25,
+      "en_cok_ms": 4
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s27-devir-yoldaki-supheli-evrak-taksit",
+   "tz": "UTC",
+   "ms": 1924,
+   "ozet": {
+    "AYNI": 150,
+    "K": 0,
+    "OLCULEMEDI": 2,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 7,
+    "devir": 1,
+    "yapildi": 20
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 25,
+    "olay_dongusu_p99_ms": 23,
+    "istek_sayisi": 127,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 88,
+      "en_cok_ms": 24
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 23,
+      "toplam_ms": 84,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 3,
+      "toplam_ms": 50,
+      "en_cok_ms": 22
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 23,
+      "toplam_ms": 40,
+      "en_cok_ms": 4
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 23,
+      "toplam_ms": 37,
+      "en_cok_ms": 4
+     },
+     {
+      "istek": "POST /api/workspace/bank/accounts",
+      "sayi": 2,
+      "toplam_ms": 33,
+      "en_cok_ms": 20
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s28-devri-yenile-kg7",
+   "tz": "UTC",
+   "ms": 1643,
+   "ozet": {
+    "AYNI": 87,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 9,
+    "devir": 1,
+    "yapildi": 5
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 33,
+    "olay_dongusu_p99_ms": 22,
+    "istek_sayisi": 63,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 99,
+      "en_cok_ms": 33
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 8,
+      "toplam_ms": 37,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 1,
+      "toplam_ms": 35,
+      "en_cok_ms": 35
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 31,
+      "en_cok_ms": 12
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 8,
+      "toplam_ms": 26,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "POST /api/workspace/bank/accounts",
+      "sayi": 1,
+      "toplam_ms": 23,
+      "en_cok_ms": 23
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s29-devri-geri-al",
+   "tz": "UTC",
+   "ms": 2117,
+   "ozet": {
+    "AYNI": 75,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 3,
+    "devir": 1,
+    "yapildi": 5
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 38,
+    "olay_dongusu_p99_ms": 21,
+    "istek_sayisi": 67,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 137,
+      "en_cok_ms": 37
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 2,
+      "toplam_ms": 65,
+      "en_cok_ms": 40
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 44,
+      "en_cok_ms": 18
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 8,
+      "toplam_ms": 40,
+      "en_cok_ms": 8
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 8,
+      "toplam_ms": 36,
+      "en_cok_ms": 11
+     },
+     {
+      "istek": "POST /api/workspace/cash/opening",
+      "sayi": 1,
+      "toplam_ms": 29,
+      "en_cok_ms": 29
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s31-eslestirme-sonra-devir",
+   "tz": "UTC",
+   "ms": 1746,
+   "ozet": {
+    "AYNI": 109,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 1,
+    "devir": 1,
+    "yapildi": 6
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 28,
+    "olay_dongusu_p99_ms": 18,
+    "istek_sayisi": 67,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 97,
+      "en_cok_ms": 32
+     },
+     {
+      "istek": "PUT /api/admin/negative-policy",
+      "sayi": 1,
+      "toplam_ms": 65,
+      "en_cok_ms": 65
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 35,
+      "en_cok_ms": 15
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 9,
+      "toplam_ms": 34,
+      "en_cok_ms": 6
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 1,
+      "toplam_ms": 26,
+      "en_cok_ms": 26
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 9,
+      "toplam_ms": 22,
+      "en_cok_ms": 5
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s32-yil-donumu-29-subat",
+   "tz": "UTC",
+   "ms": 1909,
+   "ozet": {
+    "AYNI": 101,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 4,
+    "devir": 1,
+    "rapor": 3,
+    "red": 2,
+    "yapildi": 12
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 24,
+    "olay_dongusu_p99_ms": 17,
+    "istek_sayisi": 116,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 96,
+      "en_cok_ms": 29
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 20,
+      "toplam_ms": 86,
+      "en_cok_ms": 11
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 4,
+      "toplam_ms": 74,
+      "en_cok_ms": 27
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 20,
+      "toplam_ms": 49,
+      "en_cok_ms": 6
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 20,
+      "toplam_ms": 44,
+      "en_cok_ms": 4
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 30,
+      "en_cok_ms": 12
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s34-ocakta-aralik-iadesi",
+   "tz": "UTC",
+   "ms": 1579,
+   "ozet": {
+    "AYNI": 107,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 5,
+    "devir": 1,
+    "yapildi": 6
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 26,
+    "olay_dongusu_p99_ms": 17,
+    "istek_sayisi": 66,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 95,
+      "en_cok_ms": 32
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 2,
+      "toplam_ms": 44,
+      "en_cok_ms": 27
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 9,
+      "toplam_ms": 27,
+      "en_cok_ms": 4
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 24,
+      "en_cok_ms": 10
+     },
+     {
+      "istek": "GET /api/admin/devir/preview/:id",
+      "sayi": 12,
+      "toplam_ms": 18,
+      "en_cok_ms": 2
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 9,
+      "toplam_ms": 16,
+      "en_cok_ms": 4
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s39-mahsup-acik-kalem",
+   "tz": "UTC",
+   "ms": 1759,
+   "ozet": {
+    "AYNI": 64,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "devir": 1,
+    "rapor": 2,
+    "yapildi": 9
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 24,
+    "olay_dongusu_p99_ms": 17,
+    "istek_sayisi": 84,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 99,
+      "en_cok_ms": 29
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 3,
+      "toplam_ms": 63,
+      "en_cok_ms": 25
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 13,
+      "toplam_ms": 54,
+      "en_cok_ms": 7
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 35,
+      "en_cok_ms": 13
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 13,
+      "toplam_ms": 34,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "GET /api/admin/devir/preview/:id",
+      "sayi": 13,
+      "toplam_ms": 26,
+      "en_cok_ms": 7
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s45-m2-devirde-gecikmis-ayni",
+   "tz": "UTC",
+   "ms": 1705,
+   "ozet": {
+    "AYNI": 77,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 7,
+    "devir": 1,
+    "rapor": 1,
+    "yapildi": 12
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 22,
+    "olay_dongusu_p99_ms": 20,
+    "istek_sayisi": 91,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 113,
+      "en_cok_ms": 26
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 15,
+      "toplam_ms": 55,
+      "en_cok_ms": 7
+     },
+     {
+      "istek": "POST /api/workspace/accounts/:id/entries",
+      "sayi": 3,
+      "toplam_ms": 51,
+      "en_cok_ms": 20
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 2,
+      "toplam_ms": 36,
+      "en_cok_ms": 25
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 15,
+      "toplam_ms": 31,
+      "en_cok_ms": 6
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 30,
+      "en_cok_ms": 12
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s46-m3-m12-tek-net-satir-ekstre",
+   "tz": "UTC",
+   "ms": 1770,
+   "ozet": {
+    "AYNI": 102,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 2,
+    "devir": 1,
+    "yapildi": 14
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 30,
+    "olay_dongusu_p99_ms": 23,
+    "istek_sayisi": 99,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 120,
+      "en_cok_ms": 42
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 4,
+      "toplam_ms": 76,
+      "en_cok_ms": 30
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 17,
+      "toplam_ms": 70,
+      "en_cok_ms": 9
+     },
+     {
+      "istek": "POST /api/workspace/accounts/:id/entries",
+      "sayi": 3,
+      "toplam_ms": 54,
+      "en_cok_ms": 19
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 17,
+      "toplam_ms": 36,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 17,
+      "toplam_ms": 35,
+      "en_cok_ms": 4
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s47-m4-onceki-yil-kilitli",
+   "tz": "UTC",
+   "ms": 2013,
+   "ozet": {
+    "AYNI": 154,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 6,
+    "devir": 1,
+    "rapor": 1,
+    "yapildi": 19
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 24,
+    "olay_dongusu_p99_ms": 17,
+    "istek_sayisi": 124,
+    "en_agir": [
+     {
+      "istek": "PUT /api/admin/period-lock",
+      "sayi": 1,
+      "toplam_ms": 249,
+      "en_cok_ms": 249
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 5,
+      "toplam_ms": 80,
+      "en_cok_ms": 21
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 23,
+      "toplam_ms": 78,
+      "en_cok_ms": 8
+     },
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 75,
+      "en_cok_ms": 23
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 23,
+      "toplam_ms": 34,
+      "en_cok_ms": 4
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 23,
+      "toplam_ms": 33,
+      "en_cok_ms": 4
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s48-m5-eksi-stok-devri",
+   "tz": "UTC",
+   "ms": 1512,
+   "ozet": {
+    "AYNI": 88,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 5,
+    "devir": 1,
+    "yapildi": 4
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 27,
+    "olay_dongusu_p99_ms": 18,
+    "istek_sayisi": 57,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 83,
+      "en_cok_ms": 27
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 2,
+      "toplam_ms": 41,
+      "en_cok_ms": 24
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 27,
+      "en_cok_ms": 11
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 7,
+      "toplam_ms": 23,
+      "en_cok_ms": 4
+     },
+     {
+      "istek": "GET /api/admin/devir/preview/:id",
+      "sayi": 11,
+      "toplam_ms": 21,
+      "en_cok_ms": 4
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 7,
+      "toplam_ms": 14,
+      "en_cok_ms": 4
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s50-m13-supheli-devir",
+   "tz": "UTC",
+   "ms": 1697,
+   "ozet": {
+    "AYNI": 68,
+    "K": 0,
+    "OLCULEMEDI": 2,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 6,
+    "devir": 1,
+    "yapildi": 6
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 23,
+    "olay_dongusu_p99_ms": 21,
+    "istek_sayisi": 67,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 98,
+      "en_cok_ms": 28
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 9,
+      "toplam_ms": 38,
+      "en_cok_ms": 6
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 2,
+      "toplam_ms": 38,
+      "en_cok_ms": 24
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 31,
+      "en_cok_ms": 11
+     },
+     {
+      "istek": "GET /api/workspace/ledger/integrity",
+      "sayi": 1,
+      "toplam_ms": 24,
+      "en_cok_ms": 24
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 9,
+      "toplam_ms": 23,
+      "en_cok_ms": 8
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s56-r3-kilitli-bag",
+   "tz": "UTC",
+   "ms": 2057,
+   "ozet": {
+    "AYNI": 70,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 3,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 3,
+    "devir": 1,
+    "rapor": 6,
+    "yapildi": 21
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 23,
+    "olay_dongusu_p99_ms": 20,
+    "istek_sayisi": 137,
+    "en_agir": [
+     {
+      "istek": "PUT /api/admin/period-lock",
+      "sayi": 1,
+      "toplam_ms": 222,
+      "en_cok_ms": 222
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 6,
+      "toplam_ms": 93,
+      "en_cok_ms": 21
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 24,
+      "toplam_ms": 89,
+      "en_cok_ms": 11
+     },
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 76,
+      "en_cok_ms": 24
+     },
+     {
+      "istek": "POST /api/workspace/accounts/:id/entries",
+      "sayi": 4,
+      "toplam_ms": 73,
+      "en_cok_ms": 21
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 24,
+      "toplam_ms": 44,
+      "en_cok_ms": 6
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s63-s11-kilitli-karsiliksiz",
+   "tz": "UTC",
+   "ms": 2287,
+   "ozet": {
+    "AYNI": 92,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 7,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 11,
+    "devir": 1,
+    "rapor": 19,
+    "yapildi": 42
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 27,
+    "olay_dongusu_p99_ms": 19,
+    "istek_sayisi": 247,
+    "en_agir": [
+     {
+      "istek": "PUT /api/admin/period-lock",
+      "sayi": 1,
+      "toplam_ms": 254,
+      "en_cok_ms": 254
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 46,
+      "toplam_ms": 154,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 7,
+      "toplam_ms": 112,
+      "en_cok_ms": 24
+     },
+     {
+      "istek": "POST /api/workspace/cheques/:id/actions",
+      "sayi": 7,
+      "toplam_ms": 85,
+      "en_cok_ms": 14
+     },
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 80,
+      "en_cok_ms": 24
+     },
+     {
+      "istek": "POST /api/workspace/cheques",
+      "sayi": 6,
+      "toplam_ms": 76,
+      "en_cok_ms": 18
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s66-s18-avans-evrak-karsiliksiz",
+   "tz": "UTC",
+   "ms": 2250,
+   "ozet": {
+    "AYNI": 106,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 6,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 4,
+    "devir": 1,
+    "rapor": 11,
+    "yapildi": 20
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 30,
+    "olay_dongusu_p99_ms": 20,
+    "istek_sayisi": 145,
+    "en_agir": [
+     {
+      "istek": "PUT /api/admin/period-lock",
+      "sayi": 1,
+      "toplam_ms": 219,
+      "en_cok_ms": 219
+     },
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 105,
+      "en_cok_ms": 28
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 24,
+      "toplam_ms": 98,
+      "en_cok_ms": 8
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 4,
+      "toplam_ms": 88,
+      "en_cok_ms": 31
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 24,
+      "toplam_ms": 53,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 24,
+      "toplam_ms": 52,
+      "en_cok_ms": 5
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s72-s21-pos-valor-resmi-tatil",
+   "tz": "UTC",
+   "ms": 1940,
+   "ozet": {
+    "AYNI": 60,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 2,
+    "devir": 1,
+    "rapor": 8,
+    "yapildi": 21
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 23,
+    "olay_dongusu_p99_ms": 21,
+    "istek_sayisi": 142,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 110,
+      "en_cok_ms": 34
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 26,
+      "toplam_ms": 94,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 5,
+      "toplam_ms": 88,
+      "en_cok_ms": 24
+     },
+     {
+      "istek": "POST /api/workspace/accounts/:id/entries",
+      "sayi": 4,
+      "toplam_ms": 56,
+      "en_cok_ms": 16
+     },
+     {
+      "istek": "POST /api/workspace/bank/settle",
+      "sayi": 12,
+      "toplam_ms": 50,
+      "en_cok_ms": 14
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 26,
+      "toplam_ms": 44,
+      "en_cok_ms": 5
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s73-s24-devir-k-kilidi",
+   "tz": "UTC",
+   "ms": 2221,
+   "ozet": {
+    "AYNI": 85,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 6,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 12,
+    "devir": 1,
+    "rapor": 12,
+    "yapildi": 24
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 26,
+    "olay_dongusu_p99_ms": 23,
+    "istek_sayisi": 162,
+    "en_agir": [
+     {
+      "istek": "PUT /api/admin/period-lock",
+      "sayi": 2,
+      "toplam_ms": 374,
+      "en_cok_ms": 192
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 27,
+      "toplam_ms": 97,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 5,
+      "toplam_ms": 89,
+      "en_cok_ms": 22
+     },
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 78,
+      "en_cok_ms": 24
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 27,
+      "toplam_ms": 50,
+      "en_cok_ms": 4
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 27,
+      "toplam_ms": 49,
+      "en_cok_ms": 4
+     }
+    ]
+   }
+  }
+ ]
+}
