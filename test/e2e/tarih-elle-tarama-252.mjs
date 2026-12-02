@@ -16,6 +16,7 @@ process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
 const ROOT = process.env.DEPO ? path.resolve(process.env.DEPO) : path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const { createApp } = await import(pathToFileURL(path.join(ROOT, "server", "app.mjs")).href);
 const { createClient, installPageClock } = await import(pathToFileURL(path.join(ROOT, "test", "helpers.mjs")).href);
+const { controlStyles } = await import(pathToFileURL(path.join(path.dirname(fileURLToPath(import.meta.url)), "stil-uyum.mjs")).href);
 
 const PASS = "Prova-Admin-2026!";
 const NOW = "2026-06-20T10:00:00+03:00";
@@ -88,7 +89,11 @@ async function typeDate(sel) {
   }, sel);
   const bad = requests.filter(url => ZERO_YEAR.test(decodeURIComponent(url))).map(url => decodeURIComponent(url).replace(BASE, "").slice(0, 140));
   const toasts = (await page.$$eval(".hof-toast-error", nodes => nodes.length)) - seenToasts;
-  return { ...state, bad, toasts };
+  // DERS 57 taraması: kutunun EKRANDAKİ satırı (aynı pencerede, dikey ortası kutunun yüksekliği içinde duran kutu / seçiciler) — yazı ailesi, punto, yükseklik, çerçeve.
+  await page.evaluate(selector => (document.querySelector(selector)?.closest(".hof-modal") || document.body).setAttribute("data-stil-tarama", ""), sel);
+  const style = await controlStyles(page, ["[data-stil-tarama]"], { sameRowAs: sel });
+  await page.evaluate(() => document.querySelectorAll("[data-stil-tarama]").forEach(node => node.removeAttribute("data-stil-tarama")));
+  return { ...state, bad, toasts, style: { count: style.rows.length, diffs: style.diffs } };
 }
 
 const results = [];
@@ -110,7 +115,7 @@ async function check(name, file, open, sel) {
   console.log(
     result.error
       ? `  ? ${name} (${file}) ${sel}: AÇILAMADI — ${result.error}`
-      : `  ${broken ? "✗" : "✓"} ${name} (${file}) ${sel}: değer ${result.value} · odak ${result.focused ? "kutuda" : `KAYDI (${result.active})`} · 0 yıllı istek ${result.bad.length}${result.bad.length ? ` [${result.bad.slice(0, 2).join(" | ")}]` : ""} · yeni hata bildirimi ${result.toasts}`,
+      : `  ${broken ? "✗" : "✓"} ${name} (${file}) ${sel}: değer ${result.value} · odak ${result.focused ? "kutuda" : `KAYDI (${result.active})`} · 0 yıllı istek ${result.bad.length}${result.bad.length ? ` [${result.bad.slice(0, 2).join(" | ")}]` : ""} · yeni hata bildirimi ${result.toasts} · satır stili ${result.style.count} denetim, farklı ${result.style.diffs.length}${result.style.diffs.length ? ` ${JSON.stringify(result.style.diffs).slice(0, 300)}` : ""}`,
   );
 }
 const evalOpen = (fn, arg) => page.evaluate(fn, arg);
@@ -265,4 +270,7 @@ try {
 const broken = results.filter(item => item.broken);
 const unopened = results.filter(item => item.error);
 console.log(`\nÖZET: ${results.length} kutu · bozuk ${broken.length}${broken.length ? ` (${broken.map(item => item.name).join(", ")})` : ""} · açılamadı ${unopened.length}${unopened.length ? ` (${unopened.map(item => item.name).join(", ")})` : ""} · sayfa hatası ${errors.length}${errors.length ? ` [${errors.slice(0, 3).join(" | ")}]` : ""}`);
+const styleDiffs = results.filter(item => item.style?.diffs?.length);
+console.log(`Satır stili (DERS 57; bilgi — kutunun ekrandaki satırı): farklı satır ${styleDiffs.length}${styleDiffs.length ? ` (${styleDiffs.map(item => item.name).join(", ")})` : ""}`);
+console.log(`${results.length - broken.length - unopened.length} geçti, ${broken.length + unopened.length + errors.length} kaldı`);
 process.exit(broken.length || unopened.length || errors.length ? 1 : 0);
