@@ -1,0 +1,15 @@
+toplam yaprak 86239
+     441  KD3-1 S-SUR-1 = B (POS iadesi tahsilatı azaltır) + KD3-11 (kimlik yeniden numaralandı): devir: C1 odeme:k629 (1000) kalktı → fatura:F366 +1000; yenile: C1 odeme:k629 (1000) kalktı → fatura:F366 +1000
+     415  KD3-1 S-SUR-1 = B (POS iadesi tahsilatı azaltır) + KD3-11 (kimlik yeniden numaralandı): devir: C4 odeme:k632 (1000) kalktı → fatura:F201 +1000; devir: kimlik yeniden numaralandı [('borc:k335', 'borc:k334'), ('borc:k344', 'borc:k343')]; yenile: C4 odeme:k632 (1000) kalktı → fatura:F201 +1000; yenile: kimlik yeniden numaralandı [('borc:k335', 'borc:k334'), ('borc:k344', 'borc:k343')]
+       8  KD3-11: Devri Yenile sonrası Ocak KDV mahsubu yenilemesi `geriye_tarihli` (açık sınıf)
+    3922  KD3-11: üretici tarih sırası (olay kümesi aynı, yalnız sıra)
+       4  KD3-2 S-SUR-2 = A: Kartı Kapat kalanının belge tarihi kartın kendi günü (2026-04-10 → 2026-01-15)
+       2  KD3-2 S-SUR-2 = A: devir açık kalemi kart_kalani:TK2 belge tarihi 2026-11-01 → 2026-05-01 (ekstre açıklaması)
+    4303  YENI (K-D 3 senaryosu)
+       4  rastgele olay kümesi aynı
+  anlam denetimi rastgele-2: GEÇTİ — devir: C1 odeme:k629 (1000) kalktı → fatura:F366 +1000; yenile: C1 odeme:k629 (1000) kalktı → fatura:F366 +1000
+  anlam denetimi rastgele-7: GEÇTİ — devir: C4 odeme:k632 (1000) kalktı → fatura:F201 +1000; devir: kimlik yeniden numaralandı [('borc:k335', 'borc:k334'), ('borc:k344', 'borc:k343')]; yenile: C4 odeme:k632 (1000) kalktı → fatura:F201 +1000; yenile: kimlik yeniden numaralandı [('borc:k335', 'borc:k334'), ('borc:k344', 'borc:k343')]
+BEKLENMEYEN 0
+# tests 1
+# pass 1
+# fail 0

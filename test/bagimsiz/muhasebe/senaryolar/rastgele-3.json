@@ -3585,15 +3585,6 @@
    "tutar": 499280
   },
   {
-   "banka": "B1",
-   "cari": "C1",
-   "supheliden": true,
-   "tarih": "2026-08-15",
-   "tur": "tahsilat",
-   "tutar": 332853,
-   "yol": "havale"
-  },
-  {
    "K": 0,
    "M": 364600,
    "cari": "C2",
@@ -4373,6 +4364,15 @@
    "tur": "tahsilat",
    "tutar": 373300,
    "yol": "nakit"
+  },
+  {
+   "banka": "B1",
+   "cari": "C1",
+   "supheliden": true,
+   "tarih": "2026-08-15",
+   "tur": "tahsilat",
+   "tutar": 332853,
+   "yol": "havale"
   },
   {
    "karsi": "nakit",
@@ -7421,10 +7421,12 @@
   },
   {
    "ay": "2027-01",
+   "geriye_tarihli": true,
    "tur": "kdv_mahsup_geri_al"
   },
   {
    "ay": "2027-01",
+   "geriye_tarihli": true,
    "tur": "kdv_mahsup"
   },
   {

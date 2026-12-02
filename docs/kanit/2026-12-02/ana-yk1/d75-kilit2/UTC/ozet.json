@@ -1,0 +1,78 @@
+{
+ "kip": "2.5.0",
+ "ozet": [
+  {
+   "ad": "d75-c5c-kilit-ileri-zincir",
+   "toplam": 431,
+   "fark": 48,
+   "bulgu": 6,
+   "bilinen": 0
+  }
+ ],
+ "oncekiKural": "2.4.9",
+ "degisen": [
+  {
+   "senaryo": "d75-c5c-kilit-ileri-zincir",
+   "adet": 226
+  }
+ ],
+ "farkSinifi": {
+  "ic": 4,
+  "ks9": 0,
+  "dis": 44
+ },
+ "genelToplam": 431,
+ "genelFark": 48,
+ "okumaHatasi": 0,
+ "kacan": 0,
+ "bilinen": 0,
+ "bilinenKayitlar": [],
+ "bilinenListesiHatalari": [],
+ "atlanan": [],
+ "gecersizDenetim": [],
+ "yapimAsamasi": 8,
+ "yapimAsamasiDenetim": 8,
+ "yapimAsamasiKayitlar": [
+  {
+   "senaryo": "d75-c5c-kilit-ileri-zincir",
+   "anahtar": "k1:fatura:MHF3:acik",
+   "paket": "AYRIŞTIRILMADI"
+  },
+  {
+   "senaryo": "d75-c5c-kilit-ileri-zincir",
+   "anahtar": "k1:fatura:MHF3:gosterilen",
+   "paket": "AYRIŞTIRILMADI"
+  },
+  {
+   "senaryo": "d75-c5c-kilit-ileri-zincir",
+   "anahtar": "k1:fatura:MHF3:liste:gosterilen",
+   "paket": "AYRIŞTIRILMADI"
+  },
+  {
+   "senaryo": "d75-c5c-kilit-ileri-zincir",
+   "anahtar": "k2:fatura:MHF3:acik",
+   "paket": "AYRIŞTIRILMADI"
+  },
+  {
+   "senaryo": "d75-c5c-kilit-ileri-zincir",
+   "anahtar": "k2:fatura:MHF3:gosterilen",
+   "paket": "AYRIŞTIRILMADI"
+  },
+  {
+   "senaryo": "d75-c5c-kilit-ileri-zincir",
+   "anahtar": "k2:fatura:MHF3:liste:gosterilen",
+   "paket": "AYRIŞTIRILMADI"
+  },
+  {
+   "senaryo": "d75-c5c-kilit-ileri-zincir",
+   "anahtar": "k3:takvim:fatura:FF3",
+   "paket": "AYRIŞTIRILMADI"
+  },
+  {
+   "senaryo": "d75-c5c-kilit-ileri-zincir",
+   "anahtar": "k5:takvim:fatura:FF3",
+   "paket": "AYRIŞTIRILMADI"
+  }
+ ],
+ "yapimAsamasiListesiHatalari": []
+}

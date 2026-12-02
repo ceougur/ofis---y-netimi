@@ -1,0 +1,12 @@
+  S-M2T2-2 = A (§46 Y34-2) — d69 B12 SK-61 SUS → RET: 7
+  S-M2T2-1 = A (§46 Y34-1) — d69 B8 SK-62 SUS → RET: 9
+  S-M2T2-1 / S-M2T2-2 = A (§46) — d69 belirsiz kaydı (SK-61 / SK-62 susması kalktı): 1
+  S-KSEML-1 = A (§46 Y34-4) — d71 M Mahsup Et RET: 26
+  SK-63 = C (§46 Y34-5) — d72 belirsiz metni: 1
+  S-DKM2T3-1 = A (§46 Y34-3) — rastgele s1: Değersiz'li caride eksiye götüren elle Borç silme RET ve sonuçları (g3-neden.py ile doğrulandı): 211
+sınıflanan 255 · BEKLENMEYEN 0
+# tests 1
+# pass 1
+# fail 0
+
+[kanit] yk1-kc-g3-sinif-UTC: GEÇTİ · çıkış 0 · 1/1 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 956e030 +1 izlenmeyen · linux 6.18.44-fc-v1098 x64 · Node v22.23.4

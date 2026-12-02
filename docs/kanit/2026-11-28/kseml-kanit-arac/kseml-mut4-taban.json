@@ -1,0 +1,123 @@
+{
+  "ad": "kseml-mut4-taban",
+  "komut": "node --disable-warning=ExperimentalWarning test/bagimsiz/cari/kos-mut-4.mjs test/bagimsiz/cari/senaryolar/d69-c5c-dkm2-2-degersiz-iptal-iade.json test/bagimsiz/cari/senaryolar/d70-c5c-dkm2-3-supheli-sil.json test/bagimsiz/cari/senaryolar/d71-c5c-mahsup-kilit-komsular.json --mutasyonsuz --cikti /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kseml/cikti-mut4",
+  "commit": "b84dabc065f71f2367d2e8fabc2fe0243386a9fc",
+  "dal": "worktree-agent-a809cf98f780fe51f",
+  "kirli": 0,
+  "izlenmeyen": 6,
+  "platform": "linux 6.18.44-fc-v880 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-11-28T03:37:21.561Z",
+  "sure_sn": 9.9,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 617,
+    "gecen": 599,
+    "basarisiz": 18,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 18 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "[BULGU PLAN · SINIF DIŞI] k1:fatura:M0A:acik: program 20000 · kâhin 0 (S1 borç tarafı: alış faturası açığı = tutar − bağlı ödeme − en eskiden dağıtılan bağsız ödeme (KS9: Alış İadesi bağsız ödeme; tedarikçinin bağsız Tahsilat'ı önce K-b FIFO'sunda (alacak tarafı + açık alış iadesi notu), artanı kapa",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU PLAN] k1:fatura:M0A:gosterilen: program 20000 · kâhin 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU PLAN] k1:fatura:M0A:liste:gosterilen: program 20000 · kâhin 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI · SINIF DIŞI] k1:fatura:M0F:acik: program 80000 · kâhin 60000 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] k1:fatura:M0F:gosterilen: program 80000 · kâhin 60000 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] k1:fatura:M0F:liste:gosterilen: program 80000 · kâhin 60000 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU PLAN · SINIF DIŞI] k2:fatura:M0A:acik: program 20000 · kâhin 0 (S1 borç tarafı: alış faturası açığı = tutar − bağlı ödeme − en eskiden dağıtılan bağsız ödeme (KS9: Alış İadesi bağsız ödeme; tedarikçinin bağsız Tahsilat'ı önce K-b FIFO'sunda (alacak tarafı + açık alış iadesi notu), artanı kapa",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU PLAN] k2:fatura:M0A:gosterilen: program 20000 · kâhin 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU PLAN] k2:fatura:M0A:liste:gosterilen: program 20000 · kâhin 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI · SINIF DIŞI] k2:fatura:M0F:acik: program 80000 · kâhin 60000 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] k2:fatura:M0F:gosterilen: program 80000 · kâhin 60000 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] k2:fatura:M0F:liste:gosterilen: program 80000 · kâhin 60000 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU PLAN · SINIF DIŞI] k3:fatura:M0A:acik: program 20000 · kâhin 0 (S1 borç tarafı: alış faturası açığı = tutar − bağlı ödeme − en eskiden dağıtılan bağsız ödeme (KS9: Alış İadesi bağsız ödeme; tedarikçinin bağsız Tahsilat'ı önce K-b FIFO'sunda (alacak tarafı + açık alış iadesi notu), artanı kapa",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU PLAN] k3:fatura:M0A:gosterilen: program 20000 · kâhin 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU PLAN] k3:fatura:M0A:liste:gosterilen: program 20000 · kâhin 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI · SINIF DIŞI] k3:fatura:M0F:acik: program 80000 · kâhin 60000 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] k3:fatura:M0F:gosterilen: program 80000 · kâhin 60000 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] k3:fatura:M0F:liste:gosterilen: program 80000 · kâhin 60000 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kseml/kanit/2026-11-28/kseml-mut4-taban.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a809cf98f780fe51f",
+  "ham_cikti_sha256": "59e2ec9f653a46be121acac82c65730713765bd08bbf32c6068b9319710a573f",
+  "ham_cikti_bayt": 6145
+}

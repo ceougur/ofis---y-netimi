@@ -1,0 +1,15 @@
+  mutasyon 413 (2.5.1 C46 (S-M2T2-1 B — 'Değersiz yüzünden' koşulu geri gelir): B' + ΣD < 0 iken eksiye götüren iptal / iade KABUL edilir): YAKALANDI — ilk: d69-c5c-dkm2-2-degersiz-iptal-iade adim:b8i:durum
+  mutasyon 414 (2.5.1 C46 (S-M2T2-2 B): Değersiz'li caride eksiye götüren Düzenle (tutar düşürme) KABUL edilir): YAKALANDI — ilk: d69-c5c-dkm2-2-degersiz-iptal-iade adim:b12e:durum
+  mutasyon 417 (2.5.1 C46 (S-DKM2T3-1 B — silme): Değersiz'li caride eksiye götüren elle Borç satırı silme KABUL edilir): YAKALANDI — ilk: d73-c5c-m2t2-degersiz-eksi-degisiklik adim:e3s:durum
+  mutasyon 418 (2.5.1 C46 (S-DKM2T3-1 B — azaltma): Değersiz'li caride eksiye götüren elle Borç tutarı düşürme KABUL edilir): YAKALANDI — ilk: d73-c5c-m2t2-degersiz-eksi-degisiklik adim:e4e:durum
+  mutasyon 419 (2.5.1 C46 (S-DKM2T3-1 B — kart): Değersiz'li caride eksiye götüren (kendi borcunu taşıyan) taksit kartı silme KABUL edilir): YAKALANDI — ilk: d73-c5c-m2t2-degersiz-eksi-degisiklik adim:e7s:durum
+  mutasyon 420 (2.5.1 C46 (SK-64 SUS yok): Değersiz'li caride eksiye götüren Ödeme silme / Alacak artırma değerle (kabul) yazılır — SUS kuralı): YAKALANDI — ilk: d73-c5c-m2t2-degersiz-eksi-degisiklik adim:e8s:durum
+  mutasyon 421 (2.5.1 C46 (S-KSEML-1 B — sınır yok): Mahsup Et açığı aşarken KABUL edilir (bağlar önce — bakım 33)): YAKALANDI — ilk: d71-c5c-mahsup-kilit-komsular k1:fatura:MF3:acik
+  mutasyon 422 (2.5.1 C46 (S-KSEML-1 — yalnız satış): Mahsup Et sınırı yalnız satış faturasının açığından (alış faturasının açığı aşılabilir)): YAKALANDI — ilk: d74-c5c-kseml-mahsup-acik-siniri adim:n3m:durum
+  mutasyon 423 (2.5.1 C46 (§2 — ikinci şüpheli kayıt): carinin sonra yazılan şüpheli kaydı silinirken İLK kaydı silinir): YAKALANDI — ilk: d73-c5c-m2t2-degersiz-eksi-degisiklik k1:cari:E13:bakiye
+  mutasyon 424 (2.5.1 C46 (S-T4-1-K-İ B): kilit ileri alınınca yalnız güncel kilit (zincir yok — bağın tarihi ≤ yeni kilit ise madde 24)): YAKALANDI — ilk: d75-c5c-kilit-ileri-zincir k2:fatura:TF2:acik
+  mutasyon 425 (2.5.1 C46 (SK-65 SUS yok): kaldırma / geri almadan sonra ileri kurulan zincirde okuma (i) değerle yazılır — SUS kuralı): YAKALANDI — ilk: d75-c5c-kilit-ileri-zincir k4:fatura:TF:acik
+# tests 11
+# pass 11
+# fail 0
+11/11 denetim geçti

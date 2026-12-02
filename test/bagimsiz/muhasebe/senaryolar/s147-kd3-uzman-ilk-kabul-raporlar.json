@@ -1,0 +1,228 @@
+{
+ "aciklama": "K-D 3 S-UZ-1 = A + uzmanın ilk kabul testi: devir açılışları yalnız bakiyede, dönem satış / tahsilat / ödeme toplamlarına girmez; yaşlandırma asıl vadeyle.",
+ "ad": "s147-kd3-uzman-ilk-kabul-raporlar",
+ "bankalar": {
+  "B1": {
+   "ad": "Ziraat Vadesiz"
+  },
+  "B2": {
+   "ad": "İş Bankası Ticari"
+  }
+ },
+ "cariler": {
+  "C1": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C2": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C3": {
+   "ad": "Kaya Market",
+   "tur": "musteri"
+  },
+  "D1": {
+   "ad": "Ali Veli",
+   "tur": "diger"
+  },
+  "T1": {
+   "ad": "Demir Ltd",
+   "tur": "tedarikci"
+  },
+  "T2": {
+   "ad": "Ofis Kira",
+   "tur": "tedarikci"
+  }
+ },
+ "dallar": [],
+ "defter_turu": "bilanco",
+ "dil": "muhasebe-kahin/1",
+ "elle": {
+  "A": {
+   "ak": [
+    {
+     "k": "fatura:F1",
+     "kalan": 500000,
+     "tarih": "2026-12-10",
+     "tur": "fatura",
+     "vade": "2026-12-25"
+    }
+   ],
+   "devir/acilis/acik_kalemler/0/k": "fatura:F1",
+   "devir/acilis/acik_kalemler/0/kalan": 600000,
+   "devir/acilis/acik_kalemler/0/vade": "2026-12-25",
+   "devir/acilis/cariler/C1/bakiye": 600000,
+   "dt/devir_acilis": {
+    "C1": 600000,
+    "C3": 100000
+   },
+   "dt/devir_acilis_toplam": 700000,
+   "dt/excel_onceden_odenen": 0,
+   "dt/odeme": 0,
+   "dt/satis": 0,
+   "dt/tahsilat": 100000,
+   "dta/devir_acilis_toplam": 0,
+   "dta/excel_onceden_odenen": 100000,
+   "dta/odeme": 0,
+   "dta/satis": 1000000,
+   "dta/tahsilat": 600000,
+   "g/detay": [
+    {
+     "kalan": 500000,
+     "kalem": "fatura:F1",
+     "vade": "2026-12-25"
+    }
+   ],
+   "g/gecikmis": 500000,
+   "mz/satirlar/120|C1/bakiye": 500000,
+   "redler": []
+  }
+ },
+ "kapsam": [
+  "S-UZ-1",
+  "uzman (1)",
+  "03.10.2026",
+  "KG-5",
+  "M2",
+  "G2",
+  "N-10",
+  "BM§2 (4)"
+ ],
+ "kartlar": {
+  "KK1": {
+   "ad": "Şirket Kartı"
+  }
+ },
+ "krediler": {
+  "KR1": {
+   "ad": "Ticari Kredi",
+   "banka": "B1"
+  }
+ },
+ "olaylar": [
+  {
+   "cari": "C3",
+   "id": "EX1",
+   "odenen": 100000,
+   "taksitler": [
+    {
+     "tutar": 100000,
+     "vade": "2026-07-01"
+    },
+    {
+     "tutar": 100000,
+     "vade": "2026-08-01"
+    },
+    {
+     "tutar": 100000,
+     "vade": "2027-02-01"
+    }
+   ],
+   "tarih": "2026-06-01",
+   "toplam": 300000,
+   "tur": "taksit_excel"
+  },
+  {
+   "banka": "B1",
+   "cari": "C3",
+   "taksit_karti": "EX1",
+   "tarih": "2026-08-01",
+   "tur": "tahsilat",
+   "tutar": 100000,
+   "yol": "havale"
+  },
+  {
+   "K": 0,
+   "M": 1000000,
+   "cari": "C1",
+   "id": "F1",
+   "tarih": "2026-12-10",
+   "tur": "satis_faturasi",
+   "vade": "2026-12-25"
+  },
+  {
+   "banka": "B1",
+   "cari": "C1",
+   "fatura": "F1",
+   "tarih": "2026-12-15",
+   "tur": "tahsilat",
+   "tutar": 400000,
+   "yol": "havale"
+  },
+  {
+   "banka": "B1",
+   "cari": "C1",
+   "tarih": "2027-01-02",
+   "tur": "tahsilat",
+   "tutar": 100000,
+   "yol": "havale"
+  },
+  {
+   "K": "2026-12-31",
+   "ad": "devir",
+   "bugun": "2027-01-05",
+   "tur": "devir"
+  },
+  {
+   "ad": "dt",
+   "bas": "2027-01-01",
+   "rapor": "donem_toplamlari",
+   "son": "2027-01-31",
+   "tur": "rapor"
+  },
+  {
+   "ad": "dta",
+   "bas": "2026-01-01",
+   "dosya": "arsiv",
+   "rapor": "donem_toplamlari",
+   "son": "2026-12-31",
+   "tur": "rapor"
+  },
+  {
+   "ad": "ak",
+   "cari": "C1",
+   "rapor": "acik_kalemler",
+   "tarih": "2027-01-05",
+   "tur": "rapor"
+  },
+  {
+   "ad": "g",
+   "cari": "C1",
+   "rapor": "gecikmis",
+   "tarih": "2027-01-05",
+   "tur": "rapor"
+  },
+  {
+   "ad": "mz",
+   "bas": "2027-01-01",
+   "rapor": "mizan",
+   "son": "2027-01-31",
+   "tur": "rapor"
+  }
+ ],
+ "poslar": {
+  "POS1": {
+   "ad": "Ziraat POS",
+   "banka": "B1"
+  }
+ },
+ "urunler": {
+  "U1": {
+   "ad": "Kalem",
+   "alis_fiyati": 1000,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U2": {
+   "ad": "Defter",
+   "alis_fiyati": 2500,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U3": {
+   "ad": "Silgi",
+   "birim": "Adet"
+  }
+ }
+}

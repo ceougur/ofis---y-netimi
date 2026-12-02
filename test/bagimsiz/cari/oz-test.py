@@ -78,6 +78,10 @@
 29. Bakım 29 (§41; S266 = A, S265 = C): yeni d61 (U1 KS8 carisinde S104'ün örneği — Alacak açık, verilen avans yok; U2 KS8 alacak yönlü kalemsiz — iade geri ödemesi önce, fazlası avansı kapatır; U3 şüpheli / değersiz
    kayıtlı cari; U4 SK-54 SUS; U5 Alacak'ın vadesi avanstan önce; U7 S265 SUS; U8 S265 bileşimsiz — DENETLENİR) elle tablosu; mutantlar 362 (S266 yok) / 363 (S104 B) / 365 (S265 susması taşar) DEĞERLE, 364 (SK-54 SUS yok) /
    366 (S265 SUS yok) SUS kuralı `elleYok` / `elleBelirsiz` ile.
+30. Bakım 34 (§46; S-M2T2-1 / S-M2T2-2 / S-DKM2T3-1 / S-KSEML-1 = A, S-T4-1-K-İ = A, SK-63 = C): §12 (b) saf TYK kilit ZİNCİRİYLE (saf zincir senaryo adımlarından — model.py'den ayrı);
+   §12 (e) İLERİ kilit değişmezi (kilidi bütün bağlardan sonraya ileri almak hiçbir denetimi değiştirmez — Y34-6 (ç)); §13 S-DKM2-2 saf denetimi bütün ret türlerinde (iptal, iade, Düzenle, elle Borç
+   silme / azaltma, kart silme; adımın bakiye etkisi Δ şüphelisiz / Değersiz'siz dünyadan) ve SK-64 SUS; §14 Mahsup Et sınırı SAF (satış açığı saf TYK, alış açığı saf borç tarafı) — kabul ⇔ tutar ≤ iki açık;
+   mutantlar 413 / 414 (yeniden) ve 417–425 (420 / 425 SUS kuralı).
 Çıktı: TAP benzeri sayılar + son satır "N/M denetim geçti". Çıkış 0 yalnız hepsi geçerse.
 """
 import importlib.util
@@ -105,9 +109,43 @@ def calistir(sen, mut=0, kural="2.5.0"):
     return m, sonuc["denetimler"]
 
 
-def saf_tyk(m, cari):
+def saf_zincir(adimlar):
+    """Bakım 34 (§46 Y34-6 (a); model.py'den ayrı yazıldı): senaryonun `donem_kilitle` adımlarından kilit zinciri — boş tarih boşaltır, ilk kilit / geri alma yeniden başlatır, ileri alma ekler."""
+    z = []
+    for a in adimlar:
+        if a["islem"] != "donem_kilitle":
+            continue
+        t = a.get("tarih") or ""
+        if not t:
+            z = []
+        elif not z or t < z[-1]:
+            z = [t]
+        elif t > z[-1]:
+            z = z + [t]
+    return z
+
+
+def saf_tyk(m, cari, kesim=None, zincir=None):
     """C13.4'ün saf okuması (model.py'den bağımsız yazıldı): olay listesi tarih → (borç kalemleri önce) → yazım sırası; bağlı tahsilat önce kendi faturasını kapatır,
-    fazlası kendi tarihinde bağsız; bağsız para o anda açık kalemlere vade → belge → yazım sırasıyla; artan avans sonra doğan kaleme. Dönüş {kalem: kalan}."""
+    fazlası kendi tarihinde bağsız; bağsız para o anda açık kalemlere vade → belge → yazım sırasıyla; artan avans sonra doğan kaleme. Dönüş {kalem: kalan}.
+    Bakım 32 (§44 Y32-4; model.py'den ayrı yazıldı): dönem kilidi L varken tarihi > L bağ, tarihi ≤ L faturanın L itibarıyla açık kısmını (yalnız ≤ L kayıtlarla aynı saf hesap — kesim) aşmaz;
+    fazlası kendi tarihinde bağsız.
+    Bakım 34 (§46 Y34-6 (b); model.py'den ayrı): `zincir` verilmişse bağın sınırı L_b = zincirin bağın tarihinden önceki son halkası; L_b itibarıyla açık kısım yalnız ≤ L_b kayıtlarla ve alt halkalarla
+    (aynı saf hesap — kesim) kurulur. zincir yoksa güncel kilit tek halka (bakım 32)."""
+    if kesim:
+        Z = [z for z in (zincir or []) if z < kesim]
+    else:
+        Z = list(zincir) if zincir is not None else ([getattr(m, "kilit", "")] if getattr(m, "kilit", "") else [])
+
+    def lb(d):
+        c = [z for z in Z if z < d]
+        return c[-1] if c else None
+    sinirler = {}
+
+    def sinir_al(L):
+        if L not in sinirler:
+            sinirler[L] = saf_tyk(m, cari, kesim=L, zincir=Z)
+        return sinirler[L]
     kalem = {}
     for ad, f in m.faturalar.items():
         if f["cari"] == cari and f["durum"] == "kesildi" and f["tur"] == "satis":
@@ -119,17 +157,19 @@ def saf_tyk(m, cari):
         # bakım 2 C14.3 (S66 A + S1 A): carisiz evrakın karşılıksızında seçilen carinin ayrı borç kalemi — belge günü = vade = karşılıksız günü
         if e["durum"] == "karsiliksiz" and e.get("karsiliksizCari") == cari:
             kalem["kars:" + en] = [e["karsiliksizTarih"], e["karsiliksizTarih"], e["karsiliksizSeq"], e["tutar"]]
+    if kesim:
+        kalem = {ad: v for ad, v in kalem.items() if v[0] <= kesim}
     para = []
     bagli = defaultdict(list)
     for tn, t in m.tahsilatlar.items():
-        if t["cari"] != cari or not t["aktif"]:
+        if t["cari"] != cari or not t["aktif"] or (kesim and t["tarih"] > kesim):
             continue
         if t["fatura"] and t["fatura"] in kalem:
             bagli[t["fatura"]].append((t["tarih"], t["seq"], t["tutar"]))
         else:
             para.append((t["tarih"], t["seq"], t["tutar"]))
     for e in m.evraklar.values():
-        if e["cari"] != cari or e["durum"] in ("silindi", "karsiliksiz"):
+        if e["cari"] != cari or e["durum"] in ("silindi", "karsiliksiz") or (kesim and e["tarih"] > kesim):
             continue  # karşılıksız evrak kapatıcı değil (S8 / B2.2)
         if e["fatura"] and e["fatura"] in kalem:
             bagli[e["fatura"]].append((e["tarih"], e["seq"], e["tutar"]))
@@ -138,6 +178,11 @@ def saf_tyk(m, cari):
     for f, liste in bagli.items():
         for tarih, seq, tutar in sorted(liste):
             x = min(kalem[f][3], tutar)
+            Lb = lb(tarih)
+            if Lb and kalem[f][0] <= Lb:
+                sn = sinir_al(Lb)
+                x = min(x, sn.get(f, 0))
+                sn[f] = sn.get(f, 0) - x
             kalem[f][3] -= x
             if tutar > x:
                 para.append((tarih, seq, tutar - x))
@@ -155,6 +200,35 @@ def saf_tyk(m, cari):
     return {ad: v[3] for ad, v in kalem.items()}
 
 
+def saf_borc(m, cari):
+    """Bakım 34 (§46 Y34-4 — §14 için; model.py'den ayrı yazıldı): alış faturalarının saf açığı — Ödeme (faturaya bağlı önce kendi faturasını kapatır, fazlası kendi gününde bağsız; bağsız o gün
+    açık alış faturalarına belge tarihi → yazım sırasıyla; artan verilen avans sonra doğan alışa). Dönüş ({alış: kalan}, artan avans). Kilit kuralı YOK (yalnız kilitsiz alanda kullanılır)."""
+    kalem = {ad: [f["tarih"], f["seq"], f["tutar"]] for ad, f in m.faturalar.items() if f["cari"] == cari and f["durum"] == "kesildi" and f["tur"] == "alis"}
+    para = []
+    for o in m.odemeler.values():
+        if o["cari"] != cari or not o["aktif"]:
+            continue
+        if o.get("fatura") in kalem:
+            x = min(kalem[o["fatura"]][2], o["tutar"])
+            kalem[o["fatura"]][2] -= x
+            if o["tutar"] > x:
+                para.append((o["tarih"], o["seq"], o["tutar"] - x))
+        else:
+            para.append((o["tarih"], o["seq"], o["tutar"]))
+    olaylar = sorted([(v[0], 0, v[1], ad) for ad, v in kalem.items()] + [(p_[0], 1, p_[1], i) for i, p_ in enumerate(para)])
+    acik, avans = [], 0
+    for _t, sinif, _s, ref in olaylar:
+        if sinif == 0:
+            acik.append(ref)
+        else:
+            avans += para[ref][2]
+        for ad in sorted(acik, key=lambda a_: (kalem[a_][0], kalem[a_][1])):
+            x = min(kalem[ad][2], avans)
+            kalem[ad][2] -= x
+            avans -= x
+    return {ad: v[2] for ad, v in kalem.items()}, avans
+
+
 def _ay_sonra(iso, n):
     """Bakım 6 saf yardımcı (model.py'den ayrı): iso tarihin n ay sonrası, gün ay sonuna kırpılır."""
     y, a, g = (int(x) for x in iso.split("-"))
@@ -164,7 +238,7 @@ def _ay_sonra(iso, n):
     return "%04d-%02d-%02d" % (y, a, min(g, son))
 
 
-def saf_net(m, cari, netles=True):
+def saf_net(m, cari, netles=True, kesim=None):
     """C16.2 / C16.3 + bakım 5 (§17 Y5-1) + bakım 6 (§18 Y6-1 / Y6-2 / Y6-3)'ün saf okuması (model.py'den bağımsız yazıldı). Bakım 6: S102 A — ödeme önceki GÜNLERİN netleşmesini
     en yeniden başlayarak geri alır, aynı günün netleşmesi kalır; açılan karşı kalem ödeme bitince o gün açık karşı satırlara uygulanır (bakım 5'in K1 "en sonda yeniden kur" okuması
     S102 B'dir — kaldırıldı); S103 A — verilen avansın kalemle kapanışı kesin (geri alınan yalnız iki kalemin netleşmesi); S104 A — tek vade sırası; S99 A — taksitli faturanın
@@ -197,12 +271,19 @@ def saf_net(m, cari, netles=True):
     for on, o in m.odemeler.items():
         if o["cari"] == cari and o["aktif"]:
             S.append([1, False, o["tarih"], o["tarih"], (o["seq"], 0), o["tutar"], on, o["fatura"], None])
+    if kesim:
+        S = [x for x in S if x[2] <= kesim]  # bakım 32 (§44 Y32-4): L itibarıyla açık kısmın saf hesabı — yalnız ≤ L satırlar
+    L = "" if kesim else (getattr(m, "kilit", "") or "")
+    sinir = saf_net(m, cari, netles=False, kesim=L)[3] if L else {}  # L itibarıyla açık kısım: kalemler netleşmeden (belge görünümü)
     kalem = {s[6]: s for s in S if s[1]}
     for s in sorted((x for x in S if not x[1] and x[7] in kalem), key=lambda x: (x[2], x[4])):
         hedef = kalem[s[7]]
         if hedef[0] == s[0] or s[7] not in m.faturalar:
             continue  # bağ yalnız karşı yönlü (taksitsiz) faturaya (tahsilat → satış, ödeme → alış)
         x = min(hedef[5], s[5])
+        if L and s[2] > L and hedef[2] <= L:
+            x = min(x, sinir.get(s[7], 0))  # bakım 32 (§44 Y32-4): > L bağ ≤ L faturanın L itibarıyla açık kısmını aşmaz; fazlası kendi gününde bağsız
+            sinir[s[7]] = sinir.get(s[7], 0) - x
         hedef[5] -= x
         s[5] -= x
     sira = sorted(range(len(S)), key=lambda i: (S[i][2], 0 if S[i][1] else 1, S[i][4]))
@@ -392,7 +473,7 @@ def main():
         eski_sk = [b for b in _m.son_belirsiz if "SK-9 … SK-12" in b or "(SK-13;" in b]
         denetle("%s SK-9 … SK-13 susması yok (S102–S105 A, S99 A)" % ad, not eski_sk, json.dumps(eski_sk[:2], ensure_ascii=False))
     # 2. mutantlar 200–223 (… bakım 20: 313–316)
-    SUSMA_MUTANTLARI = {316, 324, 353, 357, 361, 364, 366, 375}  # bakım 30 (§42 — SK-55): 375 da SUS kuralı · bakım 29 (§41 — SK-54 / S265): 364 / 366 da SUS kuralı · bakım 20 (§31 C10x) / bakım 21b (§33 C10z) / bakım 26 (§38 — SK-47; 347 KALDIRILDI — S243 = A ile kural oldu) / bakım 27 (§39 — SK-51; 351 / 354 S249 / S251 ile DEĞERLE) / bakım 28 (§40 — S254): SUS kuralını değere çeviren mutant — `elleYok` / `elleBelirsiz` ile yakalanır
+    SUSMA_MUTANTLARI = {316, 324, 353, 357, 361, 364, 366, 375, 406, 410, 415, 420, 425}  # bakım 34 (§46): 413 / 414 artık DEĞERLE (S-M2T2-1 / S-M2T2-2 B), 420 (SK-64) ve 425 (SK-65) SUS kuralı · bakım 33 (§45): 410 (S-DKM2-3), 413 (SK-62), 414 (SK-61), 415 (SK-63) SUS kuralı · bakım 32 (§44 Y32-1): 395 artık DEĞERLE (SK-56 B) · bakım 31 (§43 — SK-56): 395 SUS kuralıydı · bakım 30 (§42 — SK-55): 375 da SUS kuralı · bakım 29 (§41 — SK-54 / S265): 364 / 366 da SUS kuralı · bakım 20 (§31 C10x) / bakım 21b (§33 C10z) / bakım 26 (§38 — SK-47; 347 KALDIRILDI — S243 = A ile kural oldu) / bakım 27 (§39 — SK-51; 351 / 354 S249 / S251 ile DEĞERLE) / bakım 28 (§40 — S254): SUS kuralını değere çeviren mutant — `elleYok` / `elleBelirsiz` ile yakalanır
     for n, ad in M.MUTASYONLAR.items():
         if n < 200:
             continue
@@ -580,6 +661,247 @@ def main():
                 m2_say += 1
                 denetle("rastgele-m2-%d adım %s Değersiz bakiyeyi eksiye düşürmez" % (t, adim[i]["id"]), m.bakiye(c) >= 0, "bakiye %d" % m.bakiye(c))
     print("  M2 (bakım 30): rastgele m2 tohum 1–3 × 120 — %d değişmez denetimi" % m2_say)
+    # 11. bakım 31 (§43 Y31-1 … Y31-12; girdi §3 değişmezleri): hatırlatma kontrolü olan her senaryoda (elle d63–d65 + rastgele c5c tohum 1–5 × 120) — elenmeyen her alıcıda {{4}} = Gecikmiş Borç > 0,
+    #     {{4}} ≤ net borç, {{3}} < bugün, tedarikçi hiçbir yoldan alıcı değil, şüpheli kaydı açık / söz süren cari yalnız elle eklenince alıcı (SAF denetim: kayıt kalanları ve açık sözlü kalemler model.py'nin
+    #     hatırlatma işlevinden ayrı okunur), silinmiş cari "Cari Silinmiş", önizleme sayıları kişi sayısıyla tutarlı.
+    c5c_say = 0
+    c5c_sen = [(os.path.basename(p), yukle(p)) for p in v3 if any(a.get("hatirlatma") is not None for a in yukle(p)["adimlar"])]
+    for t in (1, 2, 3, 4, 5):
+        r = subprocess.run([sys.executable, "-I", os.path.join(BURASI, "uretici.py"), "--tur", "c5c", "--tohum", str(t), "--islem", "120"], capture_output=True, check=True)
+        c5c_sen.append(("rastgele-c5c-%d" % t, json.loads(r.stdout)))
+    for ad, sen in c5c_sen:
+        adimlar = sen["adimlar"]
+        for i, a in enumerate(adimlar):
+            if a["islem"] != "kontrol" or a.get("hatirlatma") is None:
+                continue
+            m, out = calistir(dict(sen, adimlar=adimlar[:i + 1]))
+            k, h = a["id"], a["hatirlatma"]
+            kisiler = list(dict.fromkeys(list(h.get("secim") or []) + list(h.get("elle") or [])))
+            elle = set(h.get("elle") or ())
+            g_say, yazilan = 0, 0
+            for c in kisiler:
+                gk = "%s:hatirlatma:%s:gider" % (k, c)
+                if gk not in out:
+                    continue
+                yazilan += 1
+                gider = out[gk]["b"]
+                cc = m.cariler[c]
+                c5c_say += 1
+                denetle("%s %s %s tedarikçi alıcı değil" % (ad, k, c), not (gider and cc.get("tur") == "tedarikci"), "")
+                if cc.get("silindi"):
+                    c5c_say += 1
+                    denetle("%s %s %s silinmiş → Cari Silinmiş" % (ad, k, c), out.get("%s:hatirlatma:%s:neden" % (k, c), {}).get("b") == "Cari Silinmiş", "")
+                if not gider:
+                    continue
+                g_say += 1
+                tut = out.get("%s:hatirlatma:%s:tutar" % (k, c), {}).get("b")
+                gec = out.get("%s:cari:%s:gecikmis" % (k, c), {}).get("b")
+                vade = out.get("%s:hatirlatma:%s:vade" % (k, c), {}).get("b")
+                c5c_say += 4
+                denetle("%s %s %s {{4}} = Gecikmiş Borç > 0" % (ad, k, c), tut is not None and tut == gec and tut > 0, "tutar %s · gecikmiş %s" % (tut, gec))
+                denetle("%s %s %s {{4}} ≤ net borç" % (ad, k, c), tut is not None and tut <= max(0, m.bakiye(c)), "tutar %s · bakiye %s" % (tut, m.bakiye(c)))
+                denetle("%s %s %s {{3}} < bugün" % (ad, k, c), isinstance(vade, str) and vade < m.bugun, str(vade))
+                # SAF: şüpheli kaydı açık (kayıt kalanı > 0) ya da açık borç yönlü kalemde süren söz (Beklenen ≥ bugün) → yalnız elle eklenince alıcı
+                supheli = any(v > 0 for v in m.supheli_durum(c).values())
+                kal = m.kalanlar(c)
+                soz = any(hh["cari"] == c and hh["aktif"] and hh["tur"] in ("borc", "acilis") and hh.get("yon", "borc") == "borc" and (hh.get("beklenen") or "") >= m.bugun
+                          and kal.get(hn, hh["tutar"]) > 0 for hn, hh in m.hareketler.items())
+                denetle("%s %s %s şüpheli / söz süren yalnız elle" % (ad, k, c), c in elle or not (supheli or soz), "şüpheli %s · söz %s" % (supheli, soz))
+            gk = "%s:hatirlatma:giden" % k
+            if gk in out:
+                c5c_say += 2
+                toplam_el = sum(v["b"] for x, v in out.items() if x.startswith("%s:hatirlatma:elenen:" % k))
+                denetle("%s %s sayılar: giden + elenen = kişi" % (ad, k), out[gk]["b"] + toplam_el == len(kisiler) and yazilan == len(kisiler) and out[gk]["b"] == g_say,
+                        "giden %s · elenen %s · kişi %d · yazılan %d" % (out[gk]["b"], toplam_el, len(kisiler), yazilan))
+                denetle("%s %s bilgi satırları ≤ giden" % (ad, k), out["%s:hatirlatma:bilgi:vadesiz" % k]["b"] <= out[gk]["b"] and out["%s:hatirlatma:bilgi:yeni" % k]["b"] <= out[gk]["b"], "")
+    print("  C5C (bakım 31): %d senaryo (elle + rastgele c5c tohum 1–5 × 120) — %d değişmez denetimi" % (len(c5c_sen), c5c_say))
+    denetle("bakım 31 değişmez denetimi boş değil", c5c_say > 100, str(c5c_say))
+    # 12. bakım 32 (§44 Y32-4 (c); girdi §4 değişmezleri): kilit + kilitten sonraki bağ — elle d66 + rastgele m28 tohum 1–5 × 120. (a) kilitli dönemdeki her kalemin L itibarıyla kalanı
+    #     kilitten SONRAKİ adımlardan bağımsız: tam senaryonun L günü sonu görüntüsü (model, k1 anında) = senaryonun yalnız kilit adımına kadarki kısmının son kuyruğu (model); (b) SAF çapraz denetim
+    #     (saf_tyk — model.py'den ayrı, kilit sınırlı) basit carilerde k1 / k2 / k3 anında; (c) kalemler toplamı = bakiye (yazıldıysa `acikEsitBakiye` doğru); (d) kilit yeniden konunca (k3) k1 ile aynı.
+    m28_say = 0
+    m28_sen = [(os.path.basename(p), yukle(p)) for p in v3 if any(a["islem"] == "donem_kilitle" and a.get("tarih") for a in yukle(p)["adimlar"])
+               and any(a.get("id") == "k1" for a in yukle(p)["adimlar"]) and ("m28" in os.path.basename(p) or "mahsup" in os.path.basename(p) or "kilit-ileri" in os.path.basename(p))]  # bakım 33: d71 (Mahsup Et + kilit) · bakım 34: d75 (kilit zinciri)
+    for t in (1, 2, 3, 4, 5):
+        r = subprocess.run([sys.executable, "-I", os.path.join(BURASI, "uretici.py"), "--tur", "m28", "--tohum", str(t), "--islem", "120"], capture_output=True, check=True)
+        m28_sen.append(("rastgele-m28-%d" % t, json.loads(r.stdout)))
+    for ad, sen in m28_sen:
+        A = sen["adimlar"]
+        i_k = next(i for i, a in enumerate(A) if a["islem"] == "donem_kilitle" and a.get("tarih"))
+        i_1 = next(i for i, a in enumerate(A) if a.get("id") == "k1")
+        # kilit anı: kilit adımına kadarki adımlar, tarihi > L olanlar HARİÇ (kilitten önce yazılmış > L bağ — d66 H — kilit anında "sonraki bağ"dır)
+        mo, _ = calistir(dict(sen, adimlar=[a for a in A[:i_k + 1] if not (a.get("tarih") or "") > A[i_k]["tarih"]]))
+        mt, out1 = calistir(dict(sen, adimlar=A[:i_1 + 1]))
+        for c in mt.cariler:
+            if mt.cariler[c].get("silindi"):
+                continue
+            mo._onbellek, mt._onbellek = {}, {}
+            to, tt = mo.tyk250(c), mt.tyk250(c)
+            if to["neden"] or tt["neden"] or tt.get("kesim") is None:
+                continue
+            # > L bağların hedefleri ve tutarları (modelin durumundan, kuralından değil): faturaya bağlı tahsilat / evrak, iade (asıl fatura), kart tahsilatı (kartın bütün taksitleri)
+            Lk = A[i_k]["tarih"]
+            hedef_bag = defaultdict(int)
+            for t_ in mt.tahsilatlar.values():
+                if t_["cari"] == c and t_["aktif"] and t_["tarih"] > Lk:
+                    if t_.get("kart"):
+                        hedef_bag["kart:%s#" % t_["kart"]] += t_["tutar"]
+                    elif t_.get("fatura"):
+                        hedef_bag[t_["fatura"]] += t_["tutar"]
+            for e_ in mt.evraklar.values():
+                if e_["cari"] == c and e_.get("fatura") and e_["tarih"] > Lk and e_["durum"] not in ("silindi", "karsiliksiz"):
+                    hedef_bag[e_["fatura"]] += e_["tutar"]
+            for f_ in mt.faturalar.values():
+                if f_["cari"] == c and f_["tur"] == "iade" and f_["durum"] == "kesildi" and f_["tarih"] > Lk and f_.get("asil"):
+                    hedef_bag[f_["asil"]] += f_["tutar"]
+                    p_ = f_.get("s234")
+                    if isinstance(p_, dict) and p_.get("tur") == "kart":
+                        # bakım 33 (§45 Y33-6 (b)): > L iadenin S234 küçülmesi kartın taksit tutarını düşürür (2B-S3 = A — bağ değil, kartın kendisi küçülür) — o kadar azalma beklenir
+                        hedef_bag["kart:%s#" % p_["no"]] += p_["kucul"]
+            for kad, v in tt["kesim"].items():
+                o_ = to["kuyruk"].get(kad)
+                bag_ = hedef_bag.get(kad, 0) + sum(x for h_, x in hedef_bag.items() if h_.endswith("#") and kad.startswith(h_))
+                m28_say += 1
+                if bag_ == 0:
+                    # > L bağın hedefi olmayan kilitli dönem kalemi: L günü sonundaki kalanı kilitten sonraki adımlarla AYNI (bağ, bağsız kapanışı kaydırmaz)
+                    denetle("%s %s %s L itibarıyla kalan kilitten sonraki adımlardan bağımsız" % (ad, c, kad), o_ == v, "kilit anı %s · tam senaryonun L günü %s" % (o_, v))
+                else:
+                    # > L bağın hedefi: tam senaryodaki L günü kalanı = kilit anı kalanı − bağın (zamandan bağımsız, öne alınmış) payı; pay ≤ bağların tutarı, kalan ≥ 0
+                    denetle("%s %s %s hedefin L itibarıyla açığı yalnız > L bağ kadar azalır" % (ad, c, kad), o_ is not None and 0 <= v <= o_ and o_ - v <= bag_,
+                            "kilit anı %s · tam senaryonun L günü %s · > L bağ %d" % (o_, v, bag_))
+        for kk in [x for x in ("k1", "k2", "k3") if any(a.get("id") == x for a in A)]:
+            i_k_ = next(i for i, a in enumerate(A) if a.get("id") == kk)
+            m_, o_ = calistir(dict(sen, adimlar=A[:i_k_ + 1]))
+            for c in m_.cariler:
+                x_ = o_.get("%s:cari:%s:acikEsitBakiye" % (kk, c))
+                if x_ is not None:
+                    m28_say += 1
+                    denetle("%s %s %s kalemler toplamı = bakiye" % (ad, kk, c), x_["b"] is True, json.dumps(x_["b"]))
+                if c in m_.cariler and not m_.cariler[c].get("silindi") and basit(m_, c) and not m_.tyk250(c)["neden"]:
+                    bek = saf_tyk(m_, c, zincir=saf_zincir(A[:i_k_ + 1]))  # bakım 34: saf zincir (adımlardan)
+                    ma = dict(m_.aciklar(c))
+                    ma.update(m_.kalanlar(c))
+                    for kad, v in bek.items():
+                        m28_say += 1
+                        denetle("%s %s %s %s saf TYK (kilit sınırlı)" % (ad, kk, c, kad), ma.get(kad) == v, "saf %s · model %s" % (v, ma.get(kad)))
+            if kk == "k3" and saf_zincir(A[:i_k_ + 1]) == saf_zincir(A[:i_1 + 1]):  # bakım 34: (d) yalnız aynı kilit yeniden konunca (d75'te k3 GERİ alınmış kilit)
+                o1 = {x.split(":", 1)[1]: v["b"] for x, v in out1.items() if x.startswith("k1:") and ":hatirlatma:" not in x}
+                o3 = {x.split(":", 1)[1]: v["b"] for x, v in o_.items() if x.startswith("k3:")}
+                ortak = set(o1) & set(o3)
+                m28_say += 1
+                denetle("%s k3 (kilit yeniden) = k1" % ad, all(o1[x] == o3[x] for x in ortak) and len(ortak) > 0, ",".join(sorted(x for x in ortak if o1[x] != o3[x])[:5]))
+        # (e) bakım 34 (§46 Y34-6 (ç)) İLERİ kilit değişmezi: kilit varken her kontrolün önüne kilidi bütün adımlardan sonraya (senaryonun bugünü) İLERİ alan adım konunca o kontrolün iki dünyada
+        #     yazılan her denetimi aynı ("kilidi ileri almak gevşetmemeli"); bakım 33'ün kâhininde (S-T4-1-K-İ B) bağ ≤ yeni kilit olur ve madde 24'e döner
+        for kk in [x for x in ("k1", "k3") if any(a.get("id") == x for a in A)]:
+            i_k_ = next(i for i, a in enumerate(A) if a.get("id") == kk)
+            Zk = saf_zincir(A[:i_k_])
+            D = sen["bugun"]
+            if not Zk or D <= Zk[-1] or any((a.get("tarih") or "") > D for a in A[:i_k_]):
+                continue
+            _m0, o0 = calistir(dict(sen, adimlar=A[:i_k_ + 1]))
+            kx = dict(A[i_k_], id="kx")
+            _m1, o1_ = calistir(dict(sen, adimlar=A[:i_k_] + [{"id": "kilitx", "islem": "donem_kilitle", "tarih": D}, kx]))
+            a0 = {x.split(":", 1)[1]: v["b"] for x, v in o0.items() if x.startswith(kk + ":")}
+            a1 = {x.split(":", 1)[1]: v["b"] for x, v in o1_.items() if x.startswith("kx:")}
+            ortak = set(a0) & set(a1)
+            m28_say += 1
+            denetle("%s %s + kilit İLERİ (%s) = %s (Y34-6 (ç))" % (ad, kk, D, kk), len(ortak) > 0 and all(a0[x] == a1[x] for x in ortak),
+                    ",".join(sorted(x for x in ortak if a0[x] != a1[x])[:5]))
+    print("  M28 (bakım 32): %d senaryo (elle d66 + rastgele m28 tohum 1–5 × 120) — %d değişmez denetimi" % (len(m28_sen), m28_say))
+    denetle("bakım 32 değişmez denetimi boş değil", m28_say > 100, str(m28_say))
+    # 13. bakım 33 (§45 Y33-2) + bakım 34 (§46 Y34-1 … Y34-3): Değersiz Alacak satırı olan caride bakiyeyi düşüren DEĞİŞİKLİK — SAF denetim (model.py'nin `_dkm2_2`'sinden ayrı): her v3 elle
+    #     senaryoda, ilgili her adımdan sonra (önek koşusu): adımın bakiye etkisi Δ = şüpheli / Değersiz adımları çıkarılmış dünyada adımdan sonraki − önceki bakiye (şüpheli bakiyeyi değiştirmez; Değersiz
+    #     adımın kendi etkisini değiştirmez); koşul K = ΣD > 0 ∧ Δ < 0 ∧ B0 + Δ < 0. (a) ret türü (iptal, iade, Düzenle, elle Borç silme / Düzenle, kart silme): kabul ⇒ ¬K; S-DKM2-2 reddi ⇒ K ve bakiye
+    #     aynı; (b) SK-64 türü (Ödeme silme, Alacak Düzenle): K ⇒ durum yazılmamış ve SUS kaydı var; ¬K ⇒ bakım 33 düzeni (kural yok).
+    dkm_say = 0
+    SAF_DISI = ("supheli_al", "degersiz", "degersiz_sil", "supheli_sil")
+    for p in v3:
+        sen = yukle(p)
+        A = sen["adimlar"]
+        if not any(a["islem"] == "degersiz" for a in A):
+            continue
+        for i, a in enumerate(A):
+            if a["islem"] not in ("fatura_iptal", "iade", "fatura_duzenle", "hareket_sil", "hareket_duzenle", "kart_sil"):
+                continue
+            m0, o0 = calistir(dict(sen, adimlar=A[:i]))
+            if a["islem"] in ("fatura_iptal", "iade", "fatura_duzenle"):
+                f0 = m0.faturalar.get(a.get("fatura"))
+                c, tur = (f0["cari"], "ret") if f0 else (None, None)
+            elif a["islem"] == "kart_sil":
+                k0 = m0.kartlar.get(a.get("kart"))
+                c, tur = (k0["cari"], "ret") if k0 else (None, None)
+            else:
+                h0 = m0.hareketler.get(a.get("hareket"))
+                tur = None if not h0 else ("ret" if h0["tur"] == "borc" else "sk64" if (h0["tur"], a["islem"]) in (("odeme", "hareket_sil"), ("alacak", "hareket_duzenle")) else None)
+                c = h0["cari"] if h0 else None
+            if c is None or tur is None:
+                continue
+            SD = sum(x["tutar"] for x in m0.kapaticilar.values() if x["aktif"] and x["cari"] == c and x["tur"] == "degersiz")
+            if SD <= 0:
+                continue
+            B0 = m0.bakiye(c)
+            sil_ = [x for x in A[:i] if x["islem"] in SAF_DISI or (o0.get("adim:%s:durum" % x["id"]) or {}).get("b") == "ret"]  # gerçek dünyada reddedilen adımlar saf dünyada da yok
+            z0, _ = calistir(dict(sen, adimlar=[x for x in A[:i] if x not in sil_]))
+            z1, _ = calistir(dict(sen, adimlar=[x for x in A[:i + 1] if x not in sil_]))
+            Dl = z1.bakiye(c) - z0.bakiye(c)
+            K = Dl < 0 and B0 + Dl < 0
+            m1, o1 = calistir(dict(sen, adimlar=A[:i + 1]))
+            dur = (o1.get("adim:%s:durum" % a["id"]) or {}).get("b")
+            ned = (o1.get("adim:%s:neden" % a["id"]) or {}).get("b")
+            B1 = m1.bakiye(c)
+            dkm_say += 1
+            nm = "%s adım %s (%s)" % (os.path.basename(p), a["id"], a["islem"])
+            if tur == "ret":
+                if dur == "ok":
+                    denetle("%s kabul — saf koşul tutmuyor" % nm, not K, "önce %d · Δ %d · ΣD %d" % (B0, Dl, SD))
+                elif dur == "ret" and ned == "S-DKM2-2":
+                    denetle("%s S-DKM2-2 reddi — saf koşul tutuyor, bakiye aynı" % nm, K and B1 == B0, "önce %d · sonra %d · Δ %d · ΣD %d" % (B0, B1, Dl, SD))
+                else:
+                    denetle("%s başka kuralla ret ya da SUS — S-DKM2-2 değil" % nm, ned != "S-DKM2-2", "durum %r neden %r" % (dur, ned))
+            else:
+                if K:
+                    denetle("%s SK-64 SUS — durum yazılmamış, SUS kaydı var" % nm, dur is None and any(("adım %s:" % a["id"]) in b and "SK-64" in b for b in m1.son_belirsiz), "durum %r" % (dur,))
+                else:
+                    denetle("%s SK-64 alanı dışı — S-DKM2-2 reddi yok" % nm, ned != "S-DKM2-2", "durum %r" % (dur,))
+    print("  S-DKM2-2 (bakım 33 + 34): %d değişiklik adımı saf denetlendi" % dkm_say)
+    denetle("bakım 33 S-DKM2-2 denetimi boş değil", dkm_say >= 20, str(dkm_say))
+    # 14. bakım 34 (§46 Y34-4; S-KSEML-1 = A): Mahsup Et sınırı — SAF denetim (model.py'nin `mahsup`'undan ayrı): kilitsiz (ya da kilidin alış tarafına dokunmadığı), kartsız / evraksız / şüphelisiz /
+    #     kapatıcısız / iadesiz carilerde adımdan önceki saf satış açığı (saf_tyk, zincir adımlardan) ve saf alış açığı (saf_borc; verilen avans yoksa); kabul ⇔ tutar ≤ ikisi; ret ise neden S-KSEML-1.
+    ks_say = 0
+    for p in v3:
+        sen = yukle(p)
+        A = sen["adimlar"]
+        for i, a in enumerate(A):
+            if a["islem"] != "mahsup":
+                continue
+            m0, _ = calistir(dict(sen, adimlar=A[:i]))
+            F0, K0 = m0.faturalar.get(a["fatura"]), m0.faturalar.get(a["karsi"])
+            if not F0 or not K0:
+                continue
+            Sd, Ad = (a["fatura"], a["karsi"]) if F0["tur"] == "satis" else (a["karsi"], a["fatura"])
+            c = F0["cari"]
+            if (any(kt["cari"] == c for kt in m0.kartlar.values()) or any(e["cari"] == c for e in m0.evraklar.values()) or any(sp["cari"] == c for sp in m0.supheliler.values())
+                    or any(x["cari"] == c for x in m0.kapaticilar.values()) or any(f["cari"] == c and f["tur"] == "iade" for f in m0.faturalar.values())
+                    or any(h["cari"] == c and h["aktif"] and h["tur"] == "alacak" for h in m0.hareketler.values())):
+                continue
+            Z0 = saf_zincir(A[:i])
+            if Z0 and m0.faturalar[Ad]["tarih"] <= Z0[-1]:
+                continue
+            aS = saf_tyk(m0, c, zincir=Z0).get(Sd, 0)
+            ab, avans = saf_borc(m0, c)
+            if avans:
+                continue
+            aA = ab.get(Ad, 0)
+            _m1, o1 = calistir(dict(sen, adimlar=A[:i + 1]))
+            dur = (o1.get("adim:%s:durum" % a["id"]) or {}).get("b")
+            ned = (o1.get("adim:%s:neden" % a["id"]) or {}).get("b")
+            x = M.kurus(a["tutar"])
+            ks_say += 1
+            beklenen = "ok" if x <= min(aS, aA) else "ret"
+            denetle("%s adım %s Mahsup Et sınırı (saf satış %d · saf alış %d · tutar %d)" % (os.path.basename(p), a["id"], aS, aA, x),
+                    dur == beklenen and (beklenen == "ok" or ned == "S-KSEML-1"), "durum %r neden %r" % (dur, ned))
+    print("  S-KSEML-1 (bakım 34): %d Mahsup Et adımı saf denetlendi" % ks_say)
+    denetle("bakım 34 S-KSEML-1 denetimi boş değil", ks_say >= 8, str(ks_say))
     toplam = gecen + kalan
     if satirlar:
         print("BAŞARISIZ:")

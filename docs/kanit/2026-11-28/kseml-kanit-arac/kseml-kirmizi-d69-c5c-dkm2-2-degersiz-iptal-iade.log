@@ -1,0 +1,10 @@
+file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a809cf98f780fe51f/test/bagimsiz/cari/kos.mjs:1094
+          throw new Error(`koşucu işlemi bilmiyor: ${a.islem}`);
+                ^
+
+Error: koşucu işlemi bilmiyor: degersiz_sil
+    at kos (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a809cf98f780fe51f/test/bagimsiz/cari/kos.mjs:1094:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a809cf98f780fe51f/test/bagimsiz/cari/kos.mjs:1333:60
+
+Node.js v22.23.4

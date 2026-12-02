@@ -1,0 +1,158 @@
+{
+  "ad": "kc32-eski-kirmizi-utc",
+  "komut": "python3 -I docs/kanit/2026-11-27/kc32-arac/elle.py --model /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc32-b32/eski-kc31/test/bagimsiz/cari/model.py --senaryolar test/bagimsiz/cari/senaryolar --kirmizi-bekle",
+  "commit": "b88fba81520d5ca81937ecd7692598ccd1b31c38",
+  "dal": "worktree-agent-a7608d0ed7f5e1209",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v880 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-11-27T20:40:31.125Z",
+  "sure_sn": 0.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 665,
+    "gecen": 534,
+    "basarisiz": 131,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "ÇELİŞKİ",
+  "neden": "çıkış 0 ama özet: 131 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "d64-c5c-s260-yeni-kart-siniri k1:kart:KSA:odenen elle 30000 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d64-c5c-s260-yeni-kart-siniri k1:kart:KSA:kalan elle 30000 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d64-c5c-s260-yeni-kart-siniri k1:kart:KSA:taksit1:odenen elle 20000 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d64-c5c-s260-yeni-kart-siniri k1:kart:KSA:taksit2:odenen elle 10000 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d64-c5c-s260-yeni-kart-siniri k1:kart:KSA:taksit3:odenen elle 0 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d64-c5c-s260-yeni-kart-siniri k1:kart:KSA2:odenen elle 0 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d64-c5c-s260-yeni-kart-siniri k1:kart:KSA2:kalan elle 60000 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d64-c5c-s260-yeni-kart-siniri k1:kart:KSA2:taksit1:odenen elle 0 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d64-c5c-s260-yeni-kart-siniri k1:kart:KSA2:taksit2:odenen elle 0 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d64-c5c-s260-yeni-kart-siniri k1:cari:SA:gecikmis elle 40000 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d64-c5c-s260-yeni-kart-siniri k1:hatirlatma:SA:gider elle true · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d64-c5c-s260-yeni-kart-siniri k1:hatirlatma:SA:neden elle \"\" · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d64-c5c-s260-yeni-kart-siniri k1:hatirlatma:SA:etiket elle \"\" · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d64-c5c-s260-yeni-kart-siniri k1:hatirlatma:SA:vade elle \"2026-12-01\" · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d64-c5c-s260-yeni-kart-siniri k1:hatirlatma:SA:tutar elle 40000 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d64-c5c-s260-yeni-kart-siniri k1:hatirlatma:SA:bakiye elle 90000 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d64-c5c-s260-yeni-kart-siniri k1:hatirlatma:SA:kalemSayisi elle 2 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d64-c5c-s260-yeni-kart-siniri k1:hatirlatma:giden elle 3 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d64-c5c-s260-yeni-kart-siniri k1:hatirlatma:bilgi:vadesiz elle 0 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d64-c5c-s260-yeni-kart-siniri k1:hatirlatma:bilgi:yeni elle 0 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d64-c5c-s260-yeni-kart-siniri k1:hatirlatma:elenen:Cari Silinmiş elle 0 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d64-c5c-s260-yeni-kart-siniri k1:hatirlatma:elenen:WhatsApp Mesajı İstemiyor elle 0 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d64-c5c-s260-yeni-kart-siniri k1:hatirlatma:elenen:Pasif Cari elle 0 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d64-c5c-s260-yeni-kart-siniri k1:hatirlatma:elenen:Numara elle 0 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d64-c5c-s260-yeni-kart-siniri k1:hatirlatma:elenen:Tedarikçi elle 0 · kâhin \"ANAHTAR YOK\"",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc32-b32/kanit/2026-11-27/kc32-eski-kirmizi-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a7608d0ed7f5e1209",
+  "ham_cikti_sha256": "40e5ba64a721de1ba99e7493b0916030a16e20c8b4f1b362b3630fd36b6cf261",
+  "ham_cikti_bayt": 11850
+}

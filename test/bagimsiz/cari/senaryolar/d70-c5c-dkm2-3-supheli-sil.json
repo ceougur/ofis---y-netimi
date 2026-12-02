@@ -1,0 +1,169 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "d70-c5c-dkm2-3-supheli-sil",
+ "bugun": "2026-10-15",
+ "aciklama": "2.5.1 bakım 33 (KARARLAR.md §45 Y33-3 — S-DKM2-3 = C, BİLİNEN SINIR): şüpheli kaydın silinmesi (dil eki `supheli_sil`) — kâhin SUSAR (iki dünya); Z1 girdinin sınıfı (başka kayıttaki Değersiz'in sınırı bozulur — kod S-DKM2-3), Z2 / Z3 öbür silmeler (kod Y33-3 — kâhinin sınırı). Bakiye iki dünyada aynı → yazılır. Bugün 15.10.2026.",
+ "dayanak": "KARARLAR.md §45 Y33-3; kc33-kararlar.md §1.3",
+ "adimlar": [
+  {
+   "id": "c-z1",
+   "islem": "cari_ac",
+   "ad": "Z1",
+   "isim": "Zeki İki Kayıt",
+   "tarih": "2026-08-01"
+  },
+  {
+   "id": "c-z2",
+   "islem": "cari_ac",
+   "ad": "Z2",
+   "isim": "Zehra Tek Kayıt",
+   "tarih": "2026-08-01"
+  },
+  {
+   "id": "c-z3",
+   "islem": "cari_ac",
+   "ad": "Z3",
+   "isim": "Zafer Önceki Tahsilat",
+   "tarih": "2026-08-01"
+  },
+  {
+   "id": "z1b",
+   "islem": "borc",
+   "cari": "Z1",
+   "tutar": "6300",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "z2b",
+   "islem": "borc",
+   "cari": "Z2",
+   "tutar": "2000",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "z3b",
+   "islem": "borc",
+   "cari": "Z3",
+   "tutar": "6300",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "z1s2",
+   "islem": "supheli_al",
+   "ad": "Z1S2",
+   "cari": "Z1",
+   "tutar": "1000",
+   "tarih": "2026-09-10"
+  },
+  {
+   "id": "z2s",
+   "islem": "supheli_al",
+   "ad": "Z2S",
+   "cari": "Z2",
+   "tutar": "1000",
+   "tarih": "2026-09-10"
+  },
+  {
+   "id": "z3s2",
+   "islem": "supheli_al",
+   "ad": "Z3S2",
+   "cari": "Z3",
+   "tutar": "1000",
+   "tarih": "2026-09-10"
+  },
+  {
+   "id": "z3t",
+   "islem": "tahsilat",
+   "cari": "Z3",
+   "tutar": "1000",
+   "tarih": "2026-09-10"
+  },
+  {
+   "id": "z1s1",
+   "islem": "supheli_al",
+   "ad": "Z1S1",
+   "cari": "Z1",
+   "tutar": "3000",
+   "tarih": "2026-09-11"
+  },
+  {
+   "id": "z3s1",
+   "islem": "supheli_al",
+   "ad": "Z3S1",
+   "cari": "Z3",
+   "tutar": "3000",
+   "tarih": "2026-09-11"
+  },
+  {
+   "id": "z1t",
+   "islem": "tahsilat",
+   "cari": "Z1",
+   "tutar": "1000",
+   "tarih": "2026-09-12"
+  },
+  {
+   "id": "z1d",
+   "islem": "degersiz",
+   "supheli": "Z1S1",
+   "tutar": "3000",
+   "tarih": "2026-09-20"
+  },
+  {
+   "id": "z3d",
+   "islem": "degersiz",
+   "supheli": "Z3S1",
+   "tutar": "3000",
+   "tarih": "2026-09-20"
+  },
+  {
+   "id": "z1sil",
+   "islem": "supheli_sil",
+   "supheli": "Z1S2"
+  },
+  {
+   "id": "z2sil",
+   "islem": "supheli_sil",
+   "supheli": "Z2S"
+  },
+  {
+   "id": "z3sil",
+   "islem": "supheli_sil",
+   "supheli": "Z3S2"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol"
+  }
+ ],
+ "elleBeklenen": {
+  "adim:z1d:durum": "ok",
+  "adim:z3d:durum": "ok",
+  "adim:z1t:durum": "ok",
+  "adim:z3t:durum": "ok",
+  "k1:cari:Z1:bakiye": 230000,
+  "k1:cari:Z2:bakiye": 200000,
+  "k1:cari:Z3:bakiye": 230000
+ },
+ "elleYok": [
+  "adim:z1sil:durum",
+  "adim:z2sil:durum",
+  "adim:z3sil:durum"
+ ],
+ "elleBelirsiz": [
+  [
+   "cari Z1",
+   "S-DKM2-3",
+   "BİLİNEN SINIR"
+  ],
+  [
+   "cari Z2",
+   "Y33-3",
+   "kâhinin sınırı"
+  ],
+  [
+   "cari Z3",
+   "Y33-3",
+   "kâhinin sınırı"
+  ]
+ ]
+}

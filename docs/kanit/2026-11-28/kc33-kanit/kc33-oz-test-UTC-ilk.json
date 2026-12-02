@@ -1,0 +1,78 @@
+{
+  "ad": "kc33-oz-test-UTC-ilk",
+  "komut": "python3 -I test/bagimsiz/cari/oz-test.py",
+  "commit": "fc22058b3d60760c908797970dd579b838c33caa",
+  "dal": "worktree-agent-ad0a1ecaa0c12c221",
+  "kirli": 1,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v880 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-11-28T01:09:26.921Z",
+  "sure_sn": 288.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 16806,
+    "gecen": 16797,
+    "basarisiz": 9,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 9 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "d38-c5-s128-ozge-kalemli-kart.json k1:cari:M15:gecikmis yok (tanımsız — kâhin kurmaz) {\"b\": 40000, \"e\": \"KULLANICI\", \"k\": \"C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününü",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d38-c5-s128-ozge-kalemli-kart.json k1:fatura:M15T:acik yok (tanımsız — kâhin kurmaz) {\"b\": 20000, \"e\": \"BAŞ MİMAR\", \"k\": \"C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) · S1 elle kayıtla tek kuyruk\"}",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d38-c5-s128-ozge-kalemli-kart.json k1:hareket:m15x:kalan yok (tanımsız — kâhin kurmaz) {\"b\": 20000, \"e\": \"BAŞ MİMAR\", \"k\": \"C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)\"}",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d38-c5-s128-ozge-kalemli-kart.json k1:takvim:hareket:m15x yok (tanımsız — kâhin kurmaz) {\"b\": {\"amount\": 20000, \"dueDate\": \"2026-03-02\", \"direction\": \"in\", \"label\": \"Tahsil Edilecek Borç\", \"state\": \"overdue\", \"days\": -44, \"cari\": \"M15\", \"person\": \"Mukaddes Taksitli\"}, \"e\": \"KULLANICI\", \"k\": \"K6.3 Ka",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d38-c5-s128-ozge-kalemli-kart.json belirsiz: cari M15 tanımsız + SK-26 + BİLİNEN SINIR + S131 = C [\"k1: fatura M15T gösterilen açığı / 'Taksitte' durumu tanımsız (2.5.0 §35 Y23-6 (ii)): taksitli fatura (Bu Satışı Taksitlendir — S99) — kararın konusu Mevcut Borç kartı\", \"k1: cari M16 tanımsız (2.5.0 ",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d38-c5-s128-ozge-kalemli-kart.json belirsiz: cari M15 + KM15 + SK-18 [\"k1: fatura M15T gösterilen açığı / 'Taksitte' durumu tanımsız (2.5.0 §35 Y23-6 (ii)): taksitli fatura (Bu Satışı Taksitlendir — S99) — kararın konusu Mevcut Borç kartı\", \"k1: cari M16 tanımsız (2.5.0 C13.4 (11)): Mevcut Borç kart",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "mutasyon 411 DEĞERLE yakalandı (elle tablo) 2.5.1 C45 (Mahsup Et — kilit): mahsup bağı kilit sınırını görmez (madde 24 — kilitli dönemin bağsız kapanışını geri alır)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "mutasyon 412 DEĞERLE yakalandı (elle tablo) 2.5.1 C45 (S-DKM2-2 — Değersiz silme): silinen Değersiz satırı ΣD'de sayılmaya devam eder (silindikten sonra da ret)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "d71-c5c-mahsup-kilit-komsular.json IK kart:KIK#2 L itibarıyla kalan kilitten sonraki adımlardan bağımsız kilit anı 30000 · tam senaryonun L günü 0",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc33-b33/kanit/2026-11-28/kc33-oz-test-UTC-ilk.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ad0a1ecaa0c12c221",
+  "ham_cikti_sha256": "b7a32d02f0dc4f559566948770575a2bc2c358a2ed86954fa548fac2fba981cb",
+  "ham_cikti_bayt": 55229
+}

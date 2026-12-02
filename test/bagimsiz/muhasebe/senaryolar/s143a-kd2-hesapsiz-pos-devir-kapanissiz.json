@@ -1,0 +1,155 @@
+{
+ "aciklama": "K-D 2 S184 / S215: hesapsız POS tahsilatı Devir Kapanışı gününden önceyse 519, değilse 108.00 (Hesabı Atanmamış); devirde 108.00 aynen açılır.",
+ "ad": "s143a-kd2-hesapsiz-pos-devir-kapanissiz",
+ "bankalar": {
+  "B1": {
+   "ad": "Ziraat Vadesiz"
+  },
+  "B2": {
+   "ad": "İş Bankası Ticari"
+  }
+ },
+ "cariler": {
+  "C1": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C2": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C3": {
+   "ad": "Kaya Market",
+   "tur": "musteri"
+  },
+  "D1": {
+   "ad": "Ali Veli",
+   "tur": "diger"
+  },
+  "T1": {
+   "ad": "Demir Ltd",
+   "tur": "tedarikci"
+  },
+  "T2": {
+   "ad": "Ofis Kira",
+   "tur": "tedarikci"
+  }
+ },
+ "dallar": [],
+ "defter_turu": "bilanco",
+ "dil": "muhasebe-kahin/1",
+ "elle": {
+  "A": {
+   "bil/aktif/I.A": 140000,
+   "bil/aktif/I.C": 10000,
+   "bil/pasif/V.D": 50000,
+   "bil/pasif/V.G": 100000,
+   "devir/arsiv_kapanis/108.00": 40000,
+   "devir/yeni_acilis/102.B1": 100000,
+   "devir/yeni_acilis/108.00": 40000,
+   "devir/yeni_acilis/120|C1": 10000,
+   "devir/yeni_acilis/519": -100000,
+   "devir/yeni_acilis/590": -50000,
+   "g/gecikmis": 10000,
+   "mod/pos_atanmamis": 40000,
+   "redler": []
+  }
+ },
+ "kapsam": [
+  "S184",
+  "S215",
+  "S179",
+  "S189",
+  "K-14",
+  "§3 madde 5",
+  "§6.2",
+  "N-13"
+ ],
+ "kartlar": {
+  "KK1": {
+   "ad": "Şirket Kartı"
+  }
+ },
+ "krediler": {
+  "KR1": {
+   "ad": "Ticari Kredi",
+   "banka": "B1"
+  }
+ },
+ "olaylar": [
+  {
+   "banka": "B1",
+   "tarih": "2026-01-01",
+   "tur": "banka_acilis",
+   "tutar": 100000
+  },
+  {
+   "K": 0,
+   "M": 50000,
+   "cari": "C1",
+   "id": "F1",
+   "tarih": "2026-01-15",
+   "tur": "satis_faturasi"
+  },
+  {
+   "cari": "C1",
+   "tarih": "2026-02-10",
+   "tur": "hesapsiz_pos",
+   "tutar": 30000
+  },
+  {
+   "cari": "C1",
+   "tarih": "2026-03-05",
+   "tur": "hesapsiz_pos",
+   "tutar": 10000
+  },
+  {
+   "K": "2026-12-31",
+   "ad": "devir",
+   "tur": "devir"
+  },
+  {
+   "ad": "bil",
+   "rapor": "bilanco",
+   "tarih": "2027-01-31",
+   "tur": "rapor"
+  },
+  {
+   "ad": "mod",
+   "rapor": "moduller",
+   "tarih": "2027-01-31",
+   "tur": "rapor"
+  },
+  {
+   "ad": "g",
+   "cari": "C1",
+   "rapor": "gecikmis",
+   "tarih": "2027-01-02",
+   "tur": "rapor"
+  }
+ ],
+ "poslar": {
+  "POS1": {
+   "ad": "Ziraat POS",
+   "banka": "B1"
+  }
+ },
+ "urunler": {
+  "U1": {
+   "ad": "Kalem",
+   "alis_fiyati": 1000,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U2": {
+   "ad": "Defter",
+   "alis_fiyati": 2500,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U3": {
+   "ad": "Silgi",
+   "birim": "Adet"
+  }
+ }
+}

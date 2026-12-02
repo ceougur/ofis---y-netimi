@@ -1,0 +1,138 @@
+{
+  "ad": "kseml-mut1-m2t2-d69",
+  "komut": "node --disable-warning=ExperimentalWarning test/bagimsiz/cari/kos-mut-1.mjs test/bagimsiz/cari/senaryolar/d69-c5c-dkm2-2-degersiz-iptal-iade.json --mutasyonsuz --cikti /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kseml/cikti-mut1-m2t2",
+  "commit": "b84dabc065f71f2367d2e8fabc2fe0243386a9fc",
+  "dal": "worktree-agent-a809cf98f780fe51f",
+  "kirli": 0,
+  "izlenmeyen": 6,
+  "platform": "linux 6.18.44-fc-v880 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-11-28T03:36:49.735Z",
+  "sure_sn": 4.5,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 292,
+    "gecen": 271,
+    "basarisiz": 21,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 21 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "[BULGU PLAN · SINIF DIŞI] adim:b14i3:durum: program \"ret\" · kâhin \"ok\" (adım kabul edilir) · yanıt: doubtful-writeoff-balance Fatura iptal edilemez: bu caride 17.09.2026 tarihli 1.000,00 TL Değersiz Alacak satırı var (carinin 2 Değersiz Alacak satırı, toplam 3.000,00 TL); iptalden sonra cari 2.476,4",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI · SINIF DIŞI] adim:b15d2:durum: program \"ret\" · kâhin \"ok\" (§42 Y30-2 / Y30-3 (S264 / S269 / S270 / S-M2-1): Değersiz ≤ sınır(kayıt, tarih) = 300000 — kabul) · yanıt: doubtful-closed Bu şüpheli alacak kaydına 17.09.2026 tarihiyle değersiz alacak yazılamaz; yazılabilecek tutar kalmad",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU PLAN · SINIF DIŞI] adim:b3i:durum: program \"ret\" · kâhin \"ok\" (adım kabul edilir) · yanıt: doubtful-writeoff-balance Fatura iptal edilemez: bu caride 17.09.2026 tarihli 3.000,00 TL Değersiz Alacak satırı var; iptalden sonra cari 2.476,45 TL alacaklı (eksi bakiye) olurdu. Değersiz Alacak yazım",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU PLAN · SINIF DIŞI] adim:b4i:durum: program \"ret\" · kâhin \"ok\" (adım kabul edilir) · yanıt: doubtful-writeoff-balance İade faturası kaydedilemez: bu caride 17.09.2026 tarihli 3.000,00 TL Değersiz Alacak satırı var; iadeden sonra cari 2.476,45 TL alacaklı (eksi bakiye) olurdu. Değersiz Alacak y",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU PLAN · SINIF DIŞI] k1:cari:B14:bakiye: program 42355 · kâhin 52355 (B1.1/B2.7 bakiye = borçlar − alacaklar)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU PLAN · SINIF DIŞI] k1:cari:B3:bakiye: program 42355 · kâhin 52355 (B1.1/B2.7 bakiye = borçlar − alacaklar)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU PLAN · SINIF DIŞI] k1:cari:B4:bakiye: program 42355 · kâhin 52355 (B1.1/B2.7 bakiye = borçlar − alacaklar)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU PLAN · SINIF DIŞI] k1:fatura:FB14:durum: program \"okunamadı\" · kâhin \"iptal\" (B2.5 iptal)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU PLAN · SINIF DIŞI] k1:fatura:FB3:durum: program \"okunamadı\" · kâhin \"iptal\" (B2.5 iptal)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[İNCELE AJAN · SINIF DIŞI] k1:fatura:IB4:acik: program \"okunamadı\" · kâhin 0 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) · S1 elle kayıtla tek kuyruk (ajan ayrıntısı: iade))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[İNCELE AJAN] k1:fatura:IB4:gosterilen: program \"okunamadı\" · kâhin 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[İNCELE AJAN] k1:fatura:IB4:kartta: program \"okunamadı\" · kâhin 0 (§35 Y23-4: kartın almadığı fatura — kartta 0)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[İNCELE AJAN] k1:fatura:IB4:liste:gosterilen: program \"okunamadı\" · kâhin 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[İNCELE AJAN] k1:fatura:IB4:liste:taksitte: program \"okunamadı\" · kâhin false (§35 Y23-4: kartın almadığı fatura 'Taksitte' değil)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[İNCELE AJAN] k1:fatura:IB4:taksitte: program \"okunamadı\" · kâhin false (§35 Y23-4: kartın almadığı fatura 'Taksitte' değil)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU BAŞ MİMAR · SINIF DIŞI] k1:hareket:b-b14:kalan: program 42355 · kâhin 52355 (C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU BAŞ MİMAR · SINIF DIŞI] k1:hareket:b-b3:kalan: program 42355 · kâhin 52355 (C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[İNCELE AJAN · SINIF DIŞI] k1:hareket:b-b4:kalan: program 42355 · kâhin 52355 (C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta))",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[İNCELE AJAN] k1:projeksiyon:hareket:b-b4: program {\"amount\":42355,\"date\":\"2026-09-12\",\"direction\":\"in\"} · kâhin {\"amount\":52355,\"date\":\"2026-09-12\",\"direction\":\"in\"} (KS10 madde 11: cari vadeli kalem projeksiyonda (tarih = Beklenen varsa o, yoksa Vade; tutar = FIFO Kalan; pencere bugün → +30, gecik",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[İNCELE AJAN] k1:takvim:hareket:b-b4: program {\"amount\":42355,\"cari\":\"B4\",\"days\":-33,\"direction\":\"in\",\"dueDate\":\"2026-09-12\",\"label\":\"Tahsil Edilecek Borç\",\"person\":\"Banu Sil İade\",\"state\":\"overdue\"} · kâhin {\"amount\":52355,\"cari\":\"B4\",\"days\":-33,\"direction\":\"in\",\"dueDate\":\"2026-09-12\",\"label\":\"Tahs",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[İNCELE AJAN] k1:vadeTakip:hareket:b-b4: program {\"amount\":42355,\"date\":\"2026-09-12\",\"direction\":\"in\"} · kâhin {\"amount\":52355,\"date\":\"2026-09-12\",\"direction\":\"in\"} (K6.3 Vade Takip (Anlık Durum) aynı kalemleri gösterir)",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kseml/kanit/2026-11-28/kseml-mut1-m2t2-d69.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a809cf98f780fe51f",
+  "ham_cikti_sha256": "09c44d6286e00c454635065f4820cbeb555a4912cb0244f32dbbe26309edf79a",
+  "ham_cikti_bayt": 6596
+}

@@ -1,0 +1,187 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "d65-c5c-sus-sk56-sk57",
+ "bugun": "2026-10-08",
+ "aciklama": "2.5.1 Ç5-C (KARARLAR.md §43, §44): bakım 31'de kâhinin SUSTUĞU iki durum, bakım 32'de kullanıcı kararıyla tek davranış — SK-56 = A (söz verilen kalem kapandı, söz günü gelmedi, başka gecikmiş borç var → söz biter, 200 için hatırlatma gider; elle eklenen kişide etiket yok), SK-57 = A (taslak 3.6 örneğinde 600'ü aşan yeni kart RET).",
+ "dayanak": "KARARLAR.md §43 Y31-8, Y31-14; §44 Y32-1 / Y32-2 (SK-56 / SK-57 = A)",
+ "adimlar": [
+  {
+   "id": "c-AB",
+   "islem": "cari_ac",
+   "ad": "AB",
+   "isim": "Aslı Söz Kapandı",
+   "tarih": "2026-08-01"
+  },
+  {
+   "id": "c-SC",
+   "islem": "cari_ac",
+   "ad": "SC",
+   "isim": "Sami Arada",
+   "tarih": "2026-08-01"
+  },
+  {
+   "id": "c-AD",
+   "islem": "cari_ac",
+   "ad": "AD",
+   "isim": "Ada Söz Elle Kapandı",
+   "tarih": "2026-08-01"
+  },
+  {
+   "id": "ab1",
+   "islem": "borc",
+   "cari": "AB",
+   "tutar": "300",
+   "tarih": "2026-09-01",
+   "vade": "2026-09-01",
+   "beklenen": "2026-10-20"
+  },
+  {
+   "id": "ab2",
+   "islem": "borc",
+   "cari": "AB",
+   "tutar": "200",
+   "tarih": "2026-09-01",
+   "vade": "2026-09-10"
+  },
+  {
+   "id": "ad1",
+   "islem": "borc",
+   "cari": "AD",
+   "tutar": "300",
+   "tarih": "2026-09-01",
+   "vade": "2026-09-01",
+   "beklenen": "2026-10-20"
+  },
+  {
+   "id": "ad2",
+   "islem": "borc",
+   "cari": "AD",
+   "tutar": "200",
+   "tarih": "2026-09-01",
+   "vade": "2026-09-10"
+  },
+  {
+   "id": "scf",
+   "islem": "fatura",
+   "ad": "SCF",
+   "cari": "SC",
+   "tutar": "900",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "sck",
+   "islem": "kart_ac",
+   "ad": "KSC",
+   "cari": "SC",
+   "tutar": "600",
+   "taksit": 3,
+   "ilkVade": "2026-11-01",
+   "tarih": "2026-09-02",
+   "mevcut": true
+  },
+  {
+   "id": "sct",
+   "islem": "tahsilat",
+   "cari": "SC",
+   "tutar": "600",
+   "tarih": "2026-09-05"
+  },
+  {
+   "id": "scf2",
+   "islem": "fatura",
+   "ad": "SCF2",
+   "cari": "SC",
+   "tutar": "600",
+   "tarih": "2026-09-10"
+  },
+  {
+   "id": "sck2",
+   "islem": "kart_ac",
+   "ad": "KSC2",
+   "cari": "SC",
+   "tutar": "600,01",
+   "taksit": 2,
+   "ilkVade": "2026-12-01",
+   "tarih": "2026-09-10",
+   "mevcut": true
+  },
+  {
+   "id": "ab3",
+   "islem": "tahsilat",
+   "cari": "AB",
+   "tutar": "300",
+   "tarih": "2026-09-15"
+  },
+  {
+   "id": "ad3",
+   "islem": "tahsilat",
+   "cari": "AD",
+   "tutar": "300",
+   "tarih": "2026-09-15"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true,
+   "hatirlatma": {
+    "secim": [
+     "AB",
+     "SC",
+     "AD"
+    ],
+    "elle": [
+     "AD"
+    ],
+    "dis": {}
+   }
+  }
+ ],
+ "elleBeklenen": {
+  "k1:cari:AB:gecikmis": 20000,
+  "k1:cari:AB:bakiye": 20000,
+  "k1:cari:AD:gecikmis": 20000,
+  "k1:cari:AD:bakiye": 20000,
+  "k1:hatirlatma:AD:gider": true,
+  "k1:hatirlatma:AD:neden": "",
+  "k1:hatirlatma:AD:vade": "2026-09-10",
+  "k1:hatirlatma:AD:tutar": 20000,
+  "k1:hatirlatma:AD:bakiye": 20000,
+  "k1:hatirlatma:AD:kalemSayisi": 1,
+  "k1:cari:SC:bakiye": 90000,
+  "k1:hatirlatma:AB:gider": true,
+  "k1:hatirlatma:AB:neden": "",
+  "k1:hatirlatma:AB:etiket": "",
+  "k1:hatirlatma:AB:vade": "2026-09-10",
+  "k1:hatirlatma:AB:tutar": 20000,
+  "k1:hatirlatma:AB:bakiye": 20000,
+  "k1:hatirlatma:AB:kalemSayisi": 1,
+  "k1:hatirlatma:AD:etiket": "",
+  "adim:sck2:durum": "ret",
+  "k1:cari:SC:gecikmis": 60000,
+  "k1:hatirlatma:SC:gider": true,
+  "k1:hatirlatma:SC:neden": "",
+  "k1:hatirlatma:SC:etiket": "",
+  "k1:hatirlatma:SC:vade": "2026-09-10",
+  "k1:hatirlatma:SC:tutar": 60000,
+  "k1:hatirlatma:SC:bakiye": 90000,
+  "k1:hatirlatma:SC:kalemSayisi": 1,
+  "k1:hatirlatma:giden": 3,
+  "k1:hatirlatma:bilgi:vadesiz": 1,
+  "k1:hatirlatma:bilgi:yeni": 3,
+  "k1:hatirlatma:elenen:Cari Silinmiş": 0,
+  "k1:hatirlatma:elenen:WhatsApp Mesajı İstemiyor": 0,
+  "k1:hatirlatma:elenen:Pasif Cari": 0,
+  "k1:hatirlatma:elenen:Numara": 0,
+  "k1:hatirlatma:elenen:Tedarikçi": 0,
+  "k1:hatirlatma:elenen:Şüpheli Alacağı Var": 0,
+  "k1:hatirlatma:elenen:Ödeme Sözü Var": 0,
+  "k1:hatirlatma:elenen:Gecikmiş Borç Yok": 0,
+  "k1:hatirlatma:elenen:Zaten Kuyrukta": 0,
+  "k1:hatirlatma:elenen:Sonucu Belirsiz": 0,
+  "k1:hatirlatma:elenen:Daha Önce Gönderildi": 0
+ },
+ "elleYok": [
+  "k1:kart:KSC2:var"
+ ],
+ "elleBelirsiz": []
+}

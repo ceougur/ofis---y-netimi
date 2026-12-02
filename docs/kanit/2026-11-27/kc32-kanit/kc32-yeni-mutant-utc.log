@@ -1,0 +1,15 @@
+  mutasyon 395 (2.5.1 C44 (SK-56 B — bakım 31'de SUS kuralının mutantıydı): söz verilen kalem kapansa da söz, söz gününe kadar sürer ('Ödeme Sözü Var')): YAKALANDI — ilk: d65-c5c-sus-sk56-sk57 k1:hatirlatma:AB:gider
+  mutasyon 397 (2.5.1 C44 (madde 28 / S-T4-1 B — bakım 31 davranışı): kilitten sonraki bağ, kilitli dönemde bağsız kapanmış hedefini geri alır (madde 24 her durumda)): YAKALANDI — ilk: d66-c5c-m28-kilit-siniri-bag k1:fatura:TF2:acik
+  mutasyon 398 (2.5.1 C44 (Y32-4 (b) B): kilit kaldırılınca da kural sürer (son konan kilit)): YAKALANDI — ilk: d66-c5c-m28-kilit-siniri-bag k2:fatura:TF2:acik
+  mutasyon 399 (2.5.1 C44 (Y32-4 (a) — fazlası): > L bağın L itibarıyla açığı aşan kısmı bağsız değil, zamandan bağımsız hedeften sonraki açık kalemlere (S2) bağ gibi düşer): YAKALANDI — ilk: d66-c5c-m28-kilit-siniri-bag k1:hareket:kb:kalan
+  mutasyon 400 (2.5.1 C44 (Y32-4 (e) sınır): tarihi = L olan bağ da kilitten sonra sayılır (≥ L)): YAKALANDI — ilk: d66-c5c-m28-kilit-siniri-bag k1:hareket:gb:kalan
+  mutasyon 401 (2.5.1 C44 (Y32-4 (a) — borç tarafı): faturaya bağlı Ödeme'de kural yok): YAKALANDI — ilk: d66-c5c-m28-kilit-siniri-bag k1:hareket:ab:kalan
+  mutasyon 402 (2.5.1 C44 (SK-57 B): yeni Mevcut Borç kartının sınırı öbür kartın açık taksitlerini de sayar (taslak 3.6'da 900'e kadar)): YAKALANDI — ilk: d38-c5-s128-ozge-kalemli-kart adim:km14:durum
+  mutasyon 403 (2.5.1 C44 (SK-58 B): öbür kartın açık taksiti varken yeni kart karta girmemiş açık borcu taşımaz (alttaki borç kuyrukta kalır)): YAKALANDI — ilk: d38-c5-s128-ozge-kalemli-kart adim:km14:durum
+  mutasyon 404 (2.5.1 C44 (Y32-4 (a) — kart tahsilatı): kart tahsilatında kural yok (kilitli dönemde bağsız kapanmış taksiti geri alır)): YAKALANDI — ilk: d66-c5c-m28-kilit-siniri-bag k1:kart:CK:odenen
+  mutasyon 405 (2.5.1 C44 (Y32-4 (a) — iade bağı): satış iadesinin asıl fatura bağında kural yok): YAKALANDI — ilk: d66-c5c-m28-kilit-siniri-bag k1:hareket:ib:kalan
+  mutasyon 406 (2.5.1 C44 (SK-60 SUS yok): kilitli dönemde netleşmiş hedefe > L bağ netleşmesiz (belge) okumayla değerle yazılır — SUS kuralı): YAKALANDI — ilk: d67-c5c-m28-sk60-netlesmis-hedef k1:cari:N:gecikmis
+# tests 11
+# pass 11
+# fail 0
+11/11 denetim geçti

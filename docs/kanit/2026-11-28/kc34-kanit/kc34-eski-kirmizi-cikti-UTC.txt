@@ -1,0 +1,117 @@
+  ✗ d69-c5c-dkm2-2-degersiz-iptal-iade adim:b8i:durum elle "ret" · kâhin "ANAHTAR YOK"
+  ✗ d69-c5c-dkm2-2-degersiz-iptal-iade adim:b8i:neden elle "S-DKM2-2" · kâhin "ANAHTAR YOK"
+  ✗ d69-c5c-dkm2-2-degersiz-iptal-iade k1:cari:B8:bakiye elle -57645 · kâhin "ANAHTAR YOK"
+  ✗ d69-c5c-dkm2-2-degersiz-iptal-iade adim:b12e:durum elle "ret" · kâhin "ANAHTAR YOK"
+  ✗ d69-c5c-dkm2-2-degersiz-iptal-iade adim:b12e:neden elle "S-DKM2-2" · kâhin "ANAHTAR YOK"
+  ✗ d69-c5c-dkm2-2-degersiz-iptal-iade k1:cari:B12:bakiye elle 42355 · kâhin "ANAHTAR YOK"
+  ✗ d71-c5c-mahsup-kilit-komsular k1:fatura:MF3:acik elle 1000000 · kâhin 0
+  ✗ d71-c5c-mahsup-kilit-komsular k1:fatura:MA:acik elle 1000000 · kâhin 0
+  ✗ d71-c5c-mahsup-kilit-komsular k3:fatura:MF3:acik elle 1000000 · kâhin 0
+  ✗ d71-c5c-mahsup-kilit-komsular k3:fatura:MA:acik elle 1000000 · kâhin 0
+  ✗ d71-c5c-mahsup-kilit-komsular k2:hareket:mb:kalan elle 1000000 · kâhin 0
+  ✗ d71-c5c-mahsup-kilit-komsular k2:fatura:MA:acik elle 1000000 · kâhin 0
+  ✗ d71-c5c-mahsup-kilit-komsular k2:cari:M:gecikmis elle 0 · kâhin 1000000
+  ✗ d71-c5c-mahsup-kilit-komsular adim:mm:durum elle "ret" · kâhin "ok"
+  ✗ d71-c5c-mahsup-kilit-komsular adim:mm:neden elle "S-KSEML-1" · kâhin "ANAHTAR YOK"
+  ✗ d73-c5c-m2t2-degersiz-eksi-degisiklik adim:e1i:durum elle "ret" · kâhin "ANAHTAR YOK"
+  ✗ d73-c5c-m2t2-degersiz-eksi-degisiklik adim:e1i:neden elle "S-DKM2-2" · kâhin "ANAHTAR YOK"
+  ✗ d73-c5c-m2t2-degersiz-eksi-degisiklik k1:cari:E1:bakiye elle -257645 · kâhin "ANAHTAR YOK"
+  ✗ d73-c5c-m2t2-degersiz-eksi-degisiklik adim:e1bi:durum elle "ret" · kâhin "ANAHTAR YOK"
+  ✗ d73-c5c-m2t2-degersiz-eksi-degisiklik adim:e1bi:neden elle "S-DKM2-2" · kâhin "ANAHTAR YOK"
+  ✗ d73-c5c-m2t2-degersiz-eksi-degisiklik k1:cari:E1B:bakiye elle -257645 · kâhin "ANAHTAR YOK"
+  ✗ d73-c5c-m2t2-degersiz-eksi-degisiklik adim:e2e:durum elle "ret" · kâhin "ANAHTAR YOK"
+  ✗ d73-c5c-m2t2-degersiz-eksi-degisiklik adim:e2e:neden elle "S-DKM2-2" · kâhin "ANAHTAR YOK"
+  ✗ d73-c5c-m2t2-degersiz-eksi-degisiklik k1:cari:E2:bakiye elle 42355 · kâhin "ANAHTAR YOK"
+  ✗ d73-c5c-m2t2-degersiz-eksi-degisiklik adim:e3s:durum elle "ret" · kâhin "ok"
+  ✗ d73-c5c-m2t2-degersiz-eksi-degisiklik adim:e3s:neden elle "S-DKM2-2" · kâhin "ANAHTAR YOK"
+  ✗ d73-c5c-m2t2-degersiz-eksi-degisiklik k1:cari:E3:bakiye elle 42355 · kâhin -297645
+  ✗ d73-c5c-m2t2-degersiz-eksi-degisiklik adim:e4e:durum elle "ret" · kâhin "ok"
+  ✗ d73-c5c-m2t2-degersiz-eksi-degisiklik adim:e4e:neden elle "S-DKM2-2" · kâhin "ANAHTAR YOK"
+  ✗ d73-c5c-m2t2-degersiz-eksi-degisiklik k1:cari:E4:bakiye elle 42355 · kâhin -287645
+  ✗ d73-c5c-m2t2-degersiz-eksi-degisiklik adim:e7s:durum elle "ret" · kâhin "ok"
+  ✗ d73-c5c-m2t2-degersiz-eksi-degisiklik adim:e7s:neden elle "S-DKM2-2" · kâhin "ANAHTAR YOK"
+  ✗ d73-c5c-m2t2-degersiz-eksi-degisiklik k1:cari:E7:bakiye elle 330000 · kâhin -300000
+  ✗ d73-c5c-m2t2-degersiz-eksi-degisiklik adim:e11i:durum elle "ret" · kâhin "ANAHTAR YOK"
+  ✗ d73-c5c-m2t2-degersiz-eksi-degisiklik adim:e11i:neden elle "S-DKM2-2" · kâhin "ANAHTAR YOK"
+  ✗ d73-c5c-m2t2-degersiz-eksi-degisiklik k1:cari:E11:bakiye elle -57645 · kâhin "ANAHTAR YOK"
+  ✗ d73-c5c-m2t2-degersiz-eksi-degisiklik adim:e8s:durum yazılmamalıydı · kâhin "ok"
+  ✗ d73-c5c-m2t2-degersiz-eksi-degisiklik k1:cari:E8:bakiye yazılmamalıydı · kâhin -57645
+  ✗ d73-c5c-m2t2-degersiz-eksi-degisiklik adim:e9e:durum yazılmamalıydı · kâhin "ok"
+  ✗ d73-c5c-m2t2-degersiz-eksi-degisiklik k1:cari:E9:bakiye yazılmamalıydı · kâhin -57645
+  ✗ d73-c5c-m2t2-degersiz-eksi-degisiklik belirsiz kaydı yok: cari E8 + SK-64
+  ✗ d73-c5c-m2t2-degersiz-eksi-degisiklik belirsiz kaydı yok: cari E9 + SK-64
+  ✗ d74-c5c-kseml-mahsup-acik-siniri adim:n1m:durum elle "ret" · kâhin "ok"
+  ✗ d74-c5c-kseml-mahsup-acik-siniri adim:n1m:neden elle "S-KSEML-1" · kâhin "ANAHTAR YOK"
+  ✗ d74-c5c-kseml-mahsup-acik-siniri k1:fatura:NA:acik elle 1000000 · kâhin 0
+  ✗ d74-c5c-kseml-mahsup-acik-siniri adim:n2m:durum elle "ok" · kâhin "ret"
+  ✗ d74-c5c-kseml-mahsup-acik-siniri k1:fatura:N2S:acik elle 60000 · kâhin 100000
+  ✗ d74-c5c-kseml-mahsup-acik-siniri k1:fatura:N2A:acik elle 0 · kâhin 40000
+  ✗ d74-c5c-kseml-mahsup-acik-siniri adim:n3m:neden elle "S-KSEML-1" · kâhin "ANAHTAR YOK"
+  ✗ d74-c5c-kseml-mahsup-acik-siniri adim:n4m1:durum elle "ret" · kâhin "ok"
+  ✗ d74-c5c-kseml-mahsup-acik-siniri adim:n4m1:neden elle "S-KSEML-1" · kâhin "ANAHTAR YOK"
+  ✗ d74-c5c-kseml-mahsup-acik-siniri k1:fatura:N4A:acik elle 20000 · kâhin 0
+  ✗ d74-c5c-kseml-mahsup-acik-siniri adim:n5m1:durum elle "ret" · kâhin "ok"
+  ✗ d74-c5c-kseml-mahsup-acik-siniri adim:n5m1:neden elle "S-KSEML-1" · kâhin "ANAHTAR YOK"
+  ✗ d74-c5c-kseml-mahsup-acik-siniri k1:fatura:N5S:acik elle 80000 · kâhin 55000
+  ✗ d74-c5c-kseml-mahsup-acik-siniri adim:n7m:durum elle "ret" · kâhin "ok"
+  ✗ d74-c5c-kseml-mahsup-acik-siniri adim:n7m:neden elle "S-KSEML-1" · kâhin "ANAHTAR YOK"
+  ✗ d74-c5c-kseml-mahsup-acik-siniri k1:fatura:N7A:acik elle 100000 · kâhin 0
+  ✗ d75-c5c-kilit-ileri-zincir k2:fatura:TF2:acik elle 28000 · kâhin 40800
+  ✗ d75-c5c-kilit-ileri-zincir k2:hareket:tb:kalan elle 124540 · kâhin 111740
+  ✗ d75-c5c-kilit-ileri-zincir k2:cari:T:gecikmis elle 28000 · kâhin 40800
+  ✗ d75-c5c-kilit-ileri-zincir k2:hareket:fb2:kalan elle 1000000 · kâhin 0
+  ✗ d75-c5c-kilit-ileri-zincir k2:fatura:FF3:acik elle 0 · kâhin 1000000
+  ✗ d75-c5c-kilit-ileri-zincir k2:cari:F:gecikmis elle 0 · kâhin 1000000
+  ✗ d75-c5c-kilit-ileri-zincir k2:hareket:mb:kalan elle 1000000 · kâhin 0
+  ✗ d75-c5c-kilit-ileri-zincir k2:fatura:MHF3:acik elle 0 · kâhin 1000000
+  ✗ d75-c5c-kilit-ileri-zincir k2:cari:MH:gecikmis elle 0 · kâhin 1000000
+  ✗ d75-c5c-kilit-ileri-zincir k4:fatura:TF:acik yazılmamalıydı · kâhin 0
+  ✗ d75-c5c-kilit-ileri-zincir k4:fatura:TF2:acik yazılmamalıydı · kâhin 40800
+  ✗ d75-c5c-kilit-ileri-zincir k4:hareket:tb:kalan yazılmamalıydı · kâhin 111740
+  ✗ d75-c5c-kilit-ileri-zincir k4:cari:T:gecikmis yazılmamalıydı · kâhin 40800
+  ✗ d75-c5c-kilit-ileri-zincir k4:fatura:FF1:acik yazılmamalıydı · kâhin 0
+  ✗ d75-c5c-kilit-ileri-zincir k4:hareket:fb2:kalan yazılmamalıydı · kâhin 0
+  ✗ d75-c5c-kilit-ileri-zincir k4:fatura:FF3:acik yazılmamalıydı · kâhin 1000000
+  ✗ d75-c5c-kilit-ileri-zincir k4:cari:F:gecikmis yazılmamalıydı · kâhin 1000000
+  ✗ d75-c5c-kilit-ileri-zincir k4:fatura:MHF1:acik yazılmamalıydı · kâhin 0
+  ✗ d75-c5c-kilit-ileri-zincir k4:hareket:mb:kalan yazılmamalıydı · kâhin 0
+  ✗ d75-c5c-kilit-ileri-zincir k4:fatura:MHF3:acik yazılmamalıydı · kâhin 1000000
+  ✗ d75-c5c-kilit-ileri-zincir k4:fatura:MHA:acik yazılmamalıydı · kâhin 0
+  ✗ d75-c5c-kilit-ileri-zincir k4:cari:MH:gecikmis yazılmamalıydı · kâhin 1000000
+  ✗ d75-c5c-kilit-ileri-zincir belirsiz kaydı yok: cari T + SK-65
+  ✗ d75-c5c-kilit-ileri-zincir belirsiz kaydı yok: cari F + SK-65
+  ✗ d75-c5c-kilit-ileri-zincir belirsiz kaydı yok: cari MH + SK-65
+# tests 370
+# pass 287
+# fail 83
+287/370 denetim geçti
+KIRMIZI 83 / 370 (eski kâhin — beklenen: > 0)
+
+[kanit] başarısız testler (25+):
+  ✖ d69-c5c-dkm2-2-degersiz-iptal-iade adim:b8i:durum elle "ret" · kâhin "ANAHTAR YOK"
+  ✖ d69-c5c-dkm2-2-degersiz-iptal-iade adim:b8i:neden elle "S-DKM2-2" · kâhin "ANAHTAR YOK"
+  ✖ d69-c5c-dkm2-2-degersiz-iptal-iade k1:cari:B8:bakiye elle -57645 · kâhin "ANAHTAR YOK"
+  ✖ d69-c5c-dkm2-2-degersiz-iptal-iade adim:b12e:durum elle "ret" · kâhin "ANAHTAR YOK"
+  ✖ d69-c5c-dkm2-2-degersiz-iptal-iade adim:b12e:neden elle "S-DKM2-2" · kâhin "ANAHTAR YOK"
+  ✖ d69-c5c-dkm2-2-degersiz-iptal-iade k1:cari:B12:bakiye elle 42355 · kâhin "ANAHTAR YOK"
+  ✖ d71-c5c-mahsup-kilit-komsular k1:fatura:MF3:acik elle 1000000 · kâhin 0
+  ✖ d71-c5c-mahsup-kilit-komsular k1:fatura:MA:acik elle 1000000 · kâhin 0
+  ✖ d71-c5c-mahsup-kilit-komsular k3:fatura:MF3:acik elle 1000000 · kâhin 0
+  ✖ d71-c5c-mahsup-kilit-komsular k3:fatura:MA:acik elle 1000000 · kâhin 0
+  ✖ d71-c5c-mahsup-kilit-komsular k2:hareket:mb:kalan elle 1000000 · kâhin 0
+  ✖ d71-c5c-mahsup-kilit-komsular k2:fatura:MA:acik elle 1000000 · kâhin 0
+  ✖ d71-c5c-mahsup-kilit-komsular k2:cari:M:gecikmis elle 0 · kâhin 1000000
+  ✖ d71-c5c-mahsup-kilit-komsular adim:mm:durum elle "ret" · kâhin "ok"
+  ✖ d71-c5c-mahsup-kilit-komsular adim:mm:neden elle "S-KSEML-1" · kâhin "ANAHTAR YOK"
+  ✖ d73-c5c-m2t2-degersiz-eksi-degisiklik adim:e1i:durum elle "ret" · kâhin "ANAHTAR YOK"
+  ✖ d73-c5c-m2t2-degersiz-eksi-degisiklik adim:e1i:neden elle "S-DKM2-2" · kâhin "ANAHTAR YOK"
+  ✖ d73-c5c-m2t2-degersiz-eksi-degisiklik k1:cari:E1:bakiye elle -257645 · kâhin "ANAHTAR YOK"
+  ✖ d73-c5c-m2t2-degersiz-eksi-degisiklik adim:e1bi:durum elle "ret" · kâhin "ANAHTAR YOK"
+  ✖ d73-c5c-m2t2-degersiz-eksi-degisiklik adim:e1bi:neden elle "S-DKM2-2" · kâhin "ANAHTAR YOK"
+  ✖ d73-c5c-m2t2-degersiz-eksi-degisiklik k1:cari:E1B:bakiye elle -257645 · kâhin "ANAHTAR YOK"
+  ✖ d73-c5c-m2t2-degersiz-eksi-degisiklik adim:e2e:durum elle "ret" · kâhin "ANAHTAR YOK"
+  ✖ d73-c5c-m2t2-degersiz-eksi-degisiklik adim:e2e:neden elle "S-DKM2-2" · kâhin "ANAHTAR YOK"
+  ✖ d73-c5c-m2t2-degersiz-eksi-degisiklik k1:cari:E2:bakiye elle 42355 · kâhin "ANAHTAR YOK"
+  ✖ d73-c5c-m2t2-degersiz-eksi-degisiklik adim:e3s:durum elle "ret" · kâhin "ok"
+
+[kanit] kc34-eski-kirmizi-UTC: ÇELİŞKİ (çıkış 0 ama özet: 83 başarısız, 0 iptal) · çıkış 0 · 287/370 geçti, 83 başarısız, 0 iptal, 0 atlanan · commit d443559 · linux 6.18.44-fc-v880 x64 · Node v22.23.4

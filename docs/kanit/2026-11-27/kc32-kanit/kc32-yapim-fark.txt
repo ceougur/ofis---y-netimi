@@ -1,0 +1,4 @@
+eski 52 kayıt · yeni 474 kayıt · YENİ 422 · KAPANAN 0 · DEĞERİ DEĞİŞEN 0
+  YENİ — senaryo başına: {'d38-c5-s128-ozge-kalemli-kart': 5, 'd63-c5c-hatirlatma-kime': 178, 'd64-c5c-s260-yeni-kart-siniri': 65, 'd65-c5c-sus-sk56-sk57': 35, 'd66-c5c-m28-kilit-siniri-bag': 138, 'd67-c5c-m28-sk60-netlesmis-hedef': 1}
+  YENİ — paket etiketi: {'AYRIŞTIRILMADI': 412, 'Ç5-B tur 2': 10}
+  YENİ — anahtar türü: {'hatirlatma': 312, 'öbür': 110}

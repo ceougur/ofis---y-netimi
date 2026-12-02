@@ -1,0 +1,5 @@
+yk1-kahin-cari-UTC çıkış 1
+yk1-kahin-defter-UTC çıkış 0
+yk1-kahin-cari-Istanbul çıkış 1
+yk1-kahin-defter-Istanbul çıkış 0
+BITTI

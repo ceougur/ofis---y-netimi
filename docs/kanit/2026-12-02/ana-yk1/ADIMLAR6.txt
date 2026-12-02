@@ -1,0 +1,7 @@
+yk1-etiketli-kahin-cari-UTC çıkış 0
+yk1-etiketli-kahin-defter-UTC çıkış 0
+yk1-etiketli-kahin-cari-Istanbul çıkış 0
+yk1-etiketli-kahin-defter-Istanbul çıkış 0
+yk1-d71-kilit2-UTC çıkış 0
+yk1-d71-kilit2-Istanbul çıkış 0
+BITTI

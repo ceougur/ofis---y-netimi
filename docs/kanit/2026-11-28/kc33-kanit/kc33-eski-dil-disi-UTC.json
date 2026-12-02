@@ -1,0 +1,32 @@
+{
+  "ad": "kc33-eski-dil-disi-UTC",
+  "komut": "python3 -I docs/kanit/2026-11-28/kc33-arac/eski-dil-disi.py /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc33-b33/eski/test/bagimsiz/cari/model.py test/bagimsiz/cari/model.py test/bagimsiz/cari/senaryolar",
+  "commit": "088bc0d4686e3572a99533562cea97b66661d680",
+  "dal": "worktree-agent-ad0a1ecaa0c12c221",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v880 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-11-28T01:30:00.069Z",
+  "sure_sn": 0.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 1,
+    "gecen": 1,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc33-b33/kanit/2026-11-28/kc33-eski-dil-disi-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ad0a1ecaa0c12c221",
+  "ham_cikti_sha256": "29c46ae25f75416b4651e0651c112eeb6f4ac5aedfa702d57a078944aeb22e37",
+  "ham_cikti_bayt": 617
+}

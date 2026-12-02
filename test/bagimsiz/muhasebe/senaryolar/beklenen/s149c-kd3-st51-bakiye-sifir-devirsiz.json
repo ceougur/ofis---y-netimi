@@ -1,0 +1,54 @@
+{
+ "ad": "s149c-kd3-st51-bakiye-sifir-devirsiz",
+ "dallar": {
+  "A": {
+   "acilis_olabilir": [],
+   "degismezler": {
+    "canli": {
+     "aktif_pasif": [],
+     "buyuk_defter_mizan": [],
+     "gt_bilanco_kar": [],
+     "kasa_acilis_ilk": [],
+     "kdv_mahsup": [],
+     "madde_dengesi": [],
+     "mizan_dengesi": [],
+     "modul_defter": [],
+     "s127_tek_yazim": [],
+     "tahmini_aylik_toplam": [],
+     "tyk": []
+    }
+   },
+   "devirler": [],
+   "raporlar": {
+    "af": [],
+    "ak1": [
+     {
+      "k": "fatura:A2",
+      "kalan": -15000,
+      "tarih": "2027-01-08",
+      "tur": "fatura",
+      "vade": "2027-01-08"
+     }
+    ],
+    "ak2": [
+     {
+      "k": "tahsilat:T1",
+      "kalan": -15000,
+      "tarih": "2026-12-10",
+      "tur": "tahsilat",
+      "vade": "2026-12-10"
+     }
+    ],
+    "g": {
+     "cari": "C3",
+     "detay": [],
+     "gecikmis": 0,
+     "supheli": 0,
+     "tarih": "2027-01-20"
+    }
+   },
+   "redler": []
+  }
+ },
+ "dil": "muhasebe-kahin/1"
+}

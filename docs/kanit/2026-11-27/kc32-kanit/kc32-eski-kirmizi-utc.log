@@ -1,0 +1,136 @@
+  ✗ d64-c5c-s260-yeni-kart-siniri k1:kart:KSA:odenen elle 30000 · kâhin "ANAHTAR YOK"
+  ✗ d64-c5c-s260-yeni-kart-siniri k1:kart:KSA:kalan elle 30000 · kâhin "ANAHTAR YOK"
+  ✗ d64-c5c-s260-yeni-kart-siniri k1:kart:KSA:taksit1:odenen elle 20000 · kâhin "ANAHTAR YOK"
+  ✗ d64-c5c-s260-yeni-kart-siniri k1:kart:KSA:taksit2:odenen elle 10000 · kâhin "ANAHTAR YOK"
+  ✗ d64-c5c-s260-yeni-kart-siniri k1:kart:KSA:taksit3:odenen elle 0 · kâhin "ANAHTAR YOK"
+  ✗ d64-c5c-s260-yeni-kart-siniri k1:kart:KSA2:odenen elle 0 · kâhin "ANAHTAR YOK"
+  ✗ d64-c5c-s260-yeni-kart-siniri k1:kart:KSA2:kalan elle 60000 · kâhin "ANAHTAR YOK"
+  ✗ d64-c5c-s260-yeni-kart-siniri k1:kart:KSA2:taksit1:odenen elle 0 · kâhin "ANAHTAR YOK"
+  ✗ d64-c5c-s260-yeni-kart-siniri k1:kart:KSA2:taksit2:odenen elle 0 · kâhin "ANAHTAR YOK"
+  ✗ d64-c5c-s260-yeni-kart-siniri k1:cari:SA:gecikmis elle 40000 · kâhin "ANAHTAR YOK"
+  ✗ d64-c5c-s260-yeni-kart-siniri k1:hatirlatma:SA:gider elle true · kâhin "ANAHTAR YOK"
+  ✗ d64-c5c-s260-yeni-kart-siniri k1:hatirlatma:SA:neden elle "" · kâhin "ANAHTAR YOK"
+  ✗ d64-c5c-s260-yeni-kart-siniri k1:hatirlatma:SA:etiket elle "" · kâhin "ANAHTAR YOK"
+  ✗ d64-c5c-s260-yeni-kart-siniri k1:hatirlatma:SA:vade elle "2026-12-01" · kâhin "ANAHTAR YOK"
+  ✗ d64-c5c-s260-yeni-kart-siniri k1:hatirlatma:SA:tutar elle 40000 · kâhin "ANAHTAR YOK"
+  ✗ d64-c5c-s260-yeni-kart-siniri k1:hatirlatma:SA:bakiye elle 90000 · kâhin "ANAHTAR YOK"
+  ✗ d64-c5c-s260-yeni-kart-siniri k1:hatirlatma:SA:kalemSayisi elle 2 · kâhin "ANAHTAR YOK"
+  ✗ d64-c5c-s260-yeni-kart-siniri k1:hatirlatma:giden elle 3 · kâhin "ANAHTAR YOK"
+  ✗ d64-c5c-s260-yeni-kart-siniri k1:hatirlatma:bilgi:vadesiz elle 0 · kâhin "ANAHTAR YOK"
+  ✗ d64-c5c-s260-yeni-kart-siniri k1:hatirlatma:bilgi:yeni elle 0 · kâhin "ANAHTAR YOK"
+  ✗ d64-c5c-s260-yeni-kart-siniri k1:hatirlatma:elenen:Cari Silinmiş elle 0 · kâhin "ANAHTAR YOK"
+  ✗ d64-c5c-s260-yeni-kart-siniri k1:hatirlatma:elenen:WhatsApp Mesajı İstemiyor elle 0 · kâhin "ANAHTAR YOK"
+  ✗ d64-c5c-s260-yeni-kart-siniri k1:hatirlatma:elenen:Pasif Cari elle 0 · kâhin "ANAHTAR YOK"
+  ✗ d64-c5c-s260-yeni-kart-siniri k1:hatirlatma:elenen:Numara elle 0 · kâhin "ANAHTAR YOK"
+  ✗ d64-c5c-s260-yeni-kart-siniri k1:hatirlatma:elenen:Tedarikçi elle 0 · kâhin "ANAHTAR YOK"
+  ✗ d64-c5c-s260-yeni-kart-siniri k1:hatirlatma:elenen:Şüpheli Alacağı Var elle 0 · kâhin "ANAHTAR YOK"
+  ✗ d64-c5c-s260-yeni-kart-siniri k1:hatirlatma:elenen:Ödeme Sözü Var elle 0 · kâhin "ANAHTAR YOK"
+  ✗ d64-c5c-s260-yeni-kart-siniri k1:hatirlatma:elenen:Gecikmiş Borç Yok elle 0 · kâhin "ANAHTAR YOK"
+  ✗ d64-c5c-s260-yeni-kart-siniri k1:hatirlatma:elenen:Zaten Kuyrukta elle 0 · kâhin "ANAHTAR YOK"
+  ✗ d64-c5c-s260-yeni-kart-siniri k1:hatirlatma:elenen:Sonucu Belirsiz elle 0 · kâhin "ANAHTAR YOK"
+  ✗ d64-c5c-s260-yeni-kart-siniri k1:hatirlatma:elenen:Daha Önce Gönderildi elle 0 · kâhin "ANAHTAR YOK"
+  ✗ d65-c5c-sus-sk56-sk57 k1:hatirlatma:AB:gider elle true · kâhin "ANAHTAR YOK"
+  ✗ d65-c5c-sus-sk56-sk57 k1:hatirlatma:AB:neden elle "" · kâhin "ANAHTAR YOK"
+  ✗ d65-c5c-sus-sk56-sk57 k1:hatirlatma:AB:etiket elle "" · kâhin "ANAHTAR YOK"
+  ✗ d65-c5c-sus-sk56-sk57 k1:hatirlatma:AB:vade elle "2026-09-10" · kâhin "ANAHTAR YOK"
+  ✗ d65-c5c-sus-sk56-sk57 k1:hatirlatma:AB:tutar elle 20000 · kâhin "ANAHTAR YOK"
+  ✗ d65-c5c-sus-sk56-sk57 k1:hatirlatma:AB:bakiye elle 20000 · kâhin "ANAHTAR YOK"
+  ✗ d65-c5c-sus-sk56-sk57 k1:hatirlatma:AB:kalemSayisi elle 1 · kâhin "ANAHTAR YOK"
+  ✗ d65-c5c-sus-sk56-sk57 k1:hatirlatma:AD:etiket elle "" · kâhin "ANAHTAR YOK"
+  ✗ d65-c5c-sus-sk56-sk57 adim:sck2:durum elle "ret" · kâhin "ANAHTAR YOK"
+  ✗ d65-c5c-sus-sk56-sk57 k1:cari:SC:gecikmis elle 60000 · kâhin "ANAHTAR YOK"
+  ✗ d65-c5c-sus-sk56-sk57 k1:hatirlatma:SC:gider elle true · kâhin "ANAHTAR YOK"
+  ✗ d65-c5c-sus-sk56-sk57 k1:hatirlatma:SC:neden elle "" · kâhin "ANAHTAR YOK"
+  ✗ d65-c5c-sus-sk56-sk57 k1:hatirlatma:SC:etiket elle "" · kâhin "ANAHTAR YOK"
+  ✗ d65-c5c-sus-sk56-sk57 k1:hatirlatma:SC:vade elle "2026-09-10" · kâhin "ANAHTAR YOK"
+  ✗ d65-c5c-sus-sk56-sk57 k1:hatirlatma:SC:tutar elle 60000 · kâhin "ANAHTAR YOK"
+  ✗ d65-c5c-sus-sk56-sk57 k1:hatirlatma:SC:bakiye elle 90000 · kâhin "ANAHTAR YOK"
+  ✗ d65-c5c-sus-sk56-sk57 k1:hatirlatma:SC:kalemSayisi elle 1 · kâhin "ANAHTAR YOK"
+  ✗ d65-c5c-sus-sk56-sk57 k1:hatirlatma:giden elle 3 · kâhin "ANAHTAR YOK"
+  ✗ d65-c5c-sus-sk56-sk57 k1:hatirlatma:bilgi:vadesiz elle 1 · kâhin "ANAHTAR YOK"
+  ✗ d65-c5c-sus-sk56-sk57 k1:hatirlatma:bilgi:yeni elle 3 · kâhin "ANAHTAR YOK"
+  ✗ d65-c5c-sus-sk56-sk57 k1:hatirlatma:elenen:Cari Silinmiş elle 0 · kâhin "ANAHTAR YOK"
+  ✗ d65-c5c-sus-sk56-sk57 k1:hatirlatma:elenen:WhatsApp Mesajı İstemiyor elle 0 · kâhin "ANAHTAR YOK"
+  ✗ d65-c5c-sus-sk56-sk57 k1:hatirlatma:elenen:Pasif Cari elle 0 · kâhin "ANAHTAR YOK"
+  ✗ d65-c5c-sus-sk56-sk57 k1:hatirlatma:elenen:Numara elle 0 · kâhin "ANAHTAR YOK"
+  ✗ d65-c5c-sus-sk56-sk57 k1:hatirlatma:elenen:Tedarikçi elle 0 · kâhin "ANAHTAR YOK"
+  ✗ d65-c5c-sus-sk56-sk57 k1:hatirlatma:elenen:Şüpheli Alacağı Var elle 0 · kâhin "ANAHTAR YOK"
+  ✗ d65-c5c-sus-sk56-sk57 k1:hatirlatma:elenen:Ödeme Sözü Var elle 0 · kâhin "ANAHTAR YOK"
+  ✗ d65-c5c-sus-sk56-sk57 k1:hatirlatma:elenen:Gecikmiş Borç Yok elle 0 · kâhin "ANAHTAR YOK"
+  ✗ d65-c5c-sus-sk56-sk57 k1:hatirlatma:elenen:Zaten Kuyrukta elle 0 · kâhin "ANAHTAR YOK"
+  ✗ d65-c5c-sus-sk56-sk57 k1:hatirlatma:elenen:Sonucu Belirsiz elle 0 · kâhin "ANAHTAR YOK"
+  ✗ d65-c5c-sus-sk56-sk57 k1:hatirlatma:elenen:Daha Önce Gönderildi elle 0 · kâhin "ANAHTAR YOK"
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:fatura:TF2:acik elle 28000 · kâhin 40800
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hareket:tb:kalan elle 124540 · kâhin 111740
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:cari:T:gecikmis elle 28000 · kâhin 40800
+  ✗ d66-c5c-m28-kilit-siniri-bag k3:fatura:TF2:acik elle 28000 · kâhin 40800
+  ✗ d66-c5c-m28-kilit-siniri-bag k3:hareket:tb:kalan elle 124540 · kâhin 111740
+  ✗ d66-c5c-m28-kilit-siniri-bag k3:cari:T:gecikmis elle 28000 · kâhin 40800
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hareket:ff2:kalan elle 1000000 · kâhin 0
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:fatura:FF3:acik elle 0 · kâhin 1000000
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:cari:F:gecikmis elle 0 · kâhin 1000000
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hareket:kb:kalan elle 60000 · kâhin 40000
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:fatura:KF2:acik elle 0 · kâhin 20000
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:cari:K:gecikmis elle 30000 · kâhin 50000
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:kart:CK:odenen elle 60000 · kâhin 30000
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:kart:CK:kalan elle 30000 · kâhin 60000
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:kart:CK:taksit2:odenen elle 30000 · kâhin 0
+  ✗ d66-c5c-m28-kilit-siniri-bag k3:kart:CK:odenen elle 60000 · kâhin 30000
+  ✗ d66-c5c-m28-kilit-siniri-bag k3:kart:CK:kalan elle 30000 · kâhin 60000
+  ✗ d66-c5c-m28-kilit-siniri-bag k3:kart:CK:taksit2:odenen elle 30000 · kâhin 0
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hareket:hb:kalan elle 50000 · kâhin 0
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:fatura:HF2:acik elle 0 · kâhin 50000
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:cari:H:gecikmis elle 0 · kâhin 50000
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hareket:eb:kalan elle 50000 · kâhin 0
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:fatura:EF2:acik elle 0 · kâhin 50000
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:cari:E:gecikmis elle 0 · kâhin 50000
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hareket:ib:kalan elle 100000 · kâhin 50000
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:fatura:IF2:acik elle 0 · kâhin 50000
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:cari:I:gecikmis elle 0 · kâhin 50000
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hareket:ab:kalan elle 60000 · kâhin 40000
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:fatura:AF2:acik elle 0 · kâhin 20000
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hatirlatma:T:tutar elle 28000 · kâhin 40800
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hatirlatma:F:gider elle false · kâhin true
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hatirlatma:F:neden elle "Gecikmiş Borç Yok" · kâhin ""
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hatirlatma:F:etiket elle "Gecikmiş Borç Yok" · kâhin ""
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hatirlatma:K:vade elle "2027-01-12" · kâhin "2026-12-20"
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hatirlatma:K:tutar elle 30000 · kâhin 50000
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hatirlatma:K:kalemSayisi elle 1 · kâhin 2
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hatirlatma:C:vade elle "2027-01-05" · kâhin "2027-01-10"
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hatirlatma:H:gider elle false · kâhin true
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hatirlatma:H:neden elle "Gecikmiş Borç Yok" · kâhin ""
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hatirlatma:H:etiket elle "Gecikmiş Borç Yok" · kâhin ""
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hatirlatma:E:gider elle false · kâhin true
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hatirlatma:E:neden elle "Gecikmiş Borç Yok" · kâhin ""
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hatirlatma:E:etiket elle "Gecikmiş Borç Yok" · kâhin ""
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hatirlatma:I:gider elle false · kâhin true
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hatirlatma:I:neden elle "Gecikmiş Borç Yok" · kâhin ""
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hatirlatma:I:etiket elle "Gecikmiş Borç Yok" · kâhin ""
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hatirlatma:giden elle 5 · kâhin 9
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hatirlatma:elenen:Gecikmiş Borç Yok elle 4 · kâhin 0
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hatirlatma:bilgi:vadesiz elle 4 · kâhin 8
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hatirlatma:bilgi:yeni elle 4 · kâhin 8
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hatirlatma:F:vade yazılmamalıydı · kâhin "2027-01-05"
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hatirlatma:F:tutar yazılmamalıydı · kâhin 1000000
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hatirlatma:F:bakiye yazılmamalıydı · kâhin 1000000
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hatirlatma:F:kalemSayisi yazılmamalıydı · kâhin 1
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hatirlatma:H:vade yazılmamalıydı · kâhin "2026-12-20"
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hatirlatma:H:tutar yazılmamalıydı · kâhin 50000
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hatirlatma:H:bakiye yazılmamalıydı · kâhin 50000
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hatirlatma:H:kalemSayisi yazılmamalıydı · kâhin 1
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hatirlatma:E:vade yazılmamalıydı · kâhin "2026-12-20"
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hatirlatma:E:tutar yazılmamalıydı · kâhin 50000
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hatirlatma:E:bakiye yazılmamalıydı · kâhin 50000
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hatirlatma:E:kalemSayisi yazılmamalıydı · kâhin 1
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hatirlatma:I:vade yazılmamalıydı · kâhin "2026-12-20"
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hatirlatma:I:tutar yazılmamalıydı · kâhin 50000
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hatirlatma:I:bakiye yazılmamalıydı · kâhin 100000
+  ✗ d66-c5c-m28-kilit-siniri-bag k1:hatirlatma:I:kalemSayisi yazılmamalıydı · kâhin 1
+  ✗ d67-c5c-m28-sk60-netlesmis-hedef k1:cari:N:gecikmis yazılmamalıydı · kâhin 0
+  ✗ d67-c5c-m28-sk60-netlesmis-hedef k1:hareket:na:kalan yazılmamalıydı · kâhin 40000
+  ✗ d67-c5c-m28-sk60-netlesmis-hedef belirsiz kaydı yok: N + SK-60
+# tests 665
+# pass 534
+# fail 131
+534/665 denetim geçti
+KIRMIZI 131 / 665 (eski kâhin — beklenen: > 0)

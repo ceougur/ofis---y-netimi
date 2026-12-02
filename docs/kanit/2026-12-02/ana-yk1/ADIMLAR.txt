@@ -1,0 +1,15 @@
+yk1-kc-oz-UTC çıkış 0
+yk1-kc-elle-UTC çıkış 0
+yk1-kc-eski-kirmizi-UTC çıkış 1
+yk1-kc-g3-UTC çıkış 1
+yk1-kd-test-UTC çıkış 0
+yk1-kd-denetle-UTC çıkış 1
+yk1-kd-eski-kirmizi-UTC çıkış 1
+yk1-kc-oz-Istanbul çıkış 0
+yk1-kc-elle-Istanbul çıkış 0
+yk1-kc-eski-kirmizi-Istanbul çıkış 1
+yk1-kc-g3-Istanbul çıkış 1
+yk1-kd-test-Istanbul çıkış 0
+yk1-kd-denetle-Istanbul çıkış 1
+yk1-kd-eski-kirmizi-Istanbul çıkış 1
+BITTI

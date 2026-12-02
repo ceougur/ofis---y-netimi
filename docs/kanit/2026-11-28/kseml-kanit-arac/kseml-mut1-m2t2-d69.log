@@ -1,0 +1,42 @@
+d69-c5c-dkm2-2-degersiz-iptal-iade: 271/292 tuttu
+  2.5.0 kararıyla değişen beklenti: 106 denetim · farkların 8/21'i bu sınıfta — SINIF DIŞI 13
+  ✗ [BULGU PLAN · SINIF DIŞI] adim:b14i3:durum: program "ret" · kâhin "ok" (adım kabul edilir) · yanıt: doubtful-writeoff-balance Fatura iptal edilemez: bu caride 17.09.2026 tarihli 1.000,00 TL Değersiz Alacak satırı var (carinin 2 Değersiz Alacak satırı, toplam 3.000,00 TL); iptalden sonra cari 2.476,45 TL alacaklı (eksi bakiye
+  ✗ [BULGU KULLANICI · SINIF DIŞI] adim:b15d2:durum: program "ret" · kâhin "ok" (§42 Y30-2 / Y30-3 (S264 / S269 / S270 / S-M2-1): Değersiz ≤ sınır(kayıt, tarih) = 300000 — kabul) · yanıt: doubtful-closed Bu şüpheli alacak kaydına 17.09.2026 tarihiyle değersiz alacak yazılamaz; yazılabilecek tutar kalmadı (değersiz yazılarak kapanmış).
+  ✗ [BULGU PLAN · SINIF DIŞI] adim:b3i:durum: program "ret" · kâhin "ok" (adım kabul edilir) · yanıt: doubtful-writeoff-balance Fatura iptal edilemez: bu caride 17.09.2026 tarihli 3.000,00 TL Değersiz Alacak satırı var; iptalden sonra cari 2.476,45 TL alacaklı (eksi bakiye) olurdu. Değersiz Alacak yazımı cariyi alacaklıya düşü
+  ✗ [BULGU PLAN · SINIF DIŞI] adim:b4i:durum: program "ret" · kâhin "ok" (adım kabul edilir) · yanıt: doubtful-writeoff-balance İade faturası kaydedilemez: bu caride 17.09.2026 tarihli 3.000,00 TL Değersiz Alacak satırı var; iadeden sonra cari 2.476,45 TL alacaklı (eksi bakiye) olurdu. Değersiz Alacak yazımı cariyi alacaklıya 
+  ✗ [BULGU PLAN · SINIF DIŞI] k1:cari:B14:bakiye: program 42355 · kâhin 52355 (B1.1/B2.7 bakiye = borçlar − alacaklar)
+  ✗ [BULGU PLAN · SINIF DIŞI] k1:cari:B3:bakiye: program 42355 · kâhin 52355 (B1.1/B2.7 bakiye = borçlar − alacaklar)
+  ✗ [BULGU PLAN · SINIF DIŞI] k1:cari:B4:bakiye: program 42355 · kâhin 52355 (B1.1/B2.7 bakiye = borçlar − alacaklar)
+  ✗ [BULGU PLAN · SINIF DIŞI] k1:fatura:FB14:durum: program "okunamadı" · kâhin "iptal" (B2.5 iptal)
+  ✗ [BULGU PLAN · SINIF DIŞI] k1:fatura:FB3:durum: program "okunamadı" · kâhin "iptal" (B2.5 iptal)
+  ✗ [İNCELE AJAN · SINIF DIŞI] k1:fatura:IB4:acik: program "okunamadı" · kâhin 0 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) · S1 elle kayıtla tek kuyruk (ajan ayrıntısı: iade))
+  ✗ [İNCELE AJAN] k1:fatura:IB4:gosterilen: program "okunamadı" · kâhin 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+  ✗ [İNCELE AJAN] k1:fatura:IB4:kartta: program "okunamadı" · kâhin 0 (§35 Y23-4: kartın almadığı fatura — kartta 0)
+  ✗ [İNCELE AJAN] k1:fatura:IB4:liste:gosterilen: program "okunamadı" · kâhin 0 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+  ✗ [İNCELE AJAN] k1:fatura:IB4:liste:taksitte: program "okunamadı" · kâhin false (§35 Y23-4: kartın almadığı fatura 'Taksitte' değil)
+  ✗ [İNCELE AJAN] k1:fatura:IB4:taksitte: program "okunamadı" · kâhin false (§35 Y23-4: kartın almadığı fatura 'Taksitte' değil)
+  ✗ [BULGU BAŞ MİMAR · SINIF DIŞI] k1:hareket:b-b14:kalan: program 42355 · kâhin 52355 (C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta))
+  ✗ [BULGU BAŞ MİMAR · SINIF DIŞI] k1:hareket:b-b3:kalan: program 42355 · kâhin 52355 (C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta))
+  ✗ [İNCELE AJAN · SINIF DIŞI] k1:hareket:b-b4:kalan: program 42355 · kâhin 52355 (C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta))
+  ✗ [İNCELE AJAN] k1:projeksiyon:hareket:b-b4: program {"amount":42355,"date":"2026-09-12","direction":"in"} · kâhin {"amount":52355,"date":"2026-09-12","direction":"in"} (KS10 madde 11: cari vadeli kalem projeksiyonda (tarih = Beklenen varsa o, yoksa Vade; tutar = FIFO Kalan; pencere bugün → +30, gecikenler dahil))
+  ✗ [İNCELE AJAN] k1:takvim:hareket:b-b4: program {"amount":42355,"cari":"B4","days":-33,"direction":"in","dueDate":"2026-09-12","label":"Tahsil Edilecek Borç","person":"Banu Sil İade","state":"overdue"} · kâhin {"amount":52355,"cari":"B4","days":-33,"direction":"in","dueDate":"2026-09-12","label":"Tahsil Edilecek Borç","person":"Banu Sil İade","state":"overdue"} (K6.3 Kalan > 0 ve Vade / Beklenen Ödeme Tarihi'li elle kayıt kalemdir; tarih = Beklenen varsa o; tutar = Kalan; ufuk geçmiş + 7 gün · C16.1 S91 A: vadesiz kayıt kayıt gününde vadeli kalem (gün = kayıt günü))
+  ✗ [İNCELE AJAN] k1:vadeTakip:hareket:b-b4: program {"amount":42355,"date":"2026-09-12","direction":"in"} · kâhin {"amount":52355,"date":"2026-09-12","direction":"in"} (K6.3 Vade Takip (Anlık Durum) aynı kalemleri gösterir)
+  liste mutasyonu 1 (senaryo adı yok sayılır): YAKALANDI
+  liste mutasyonu 2 (alt dizgi (joker) eşleşmesi): YAKALANDI
+  liste mutasyonu 3 (program değeri karşılaştırılmaz): YAKALANDI
+  liste mutasyonu 4 (kapanan kayıt denetlenmez): YAKALANDI
+  liste mutasyonu 5 (kâhin beklentisi karşılaştırılmaz): YAKALANDI
+  yapım aşaması listesi mutasyonu 1 (senaryo adı yok sayılır): YAKALANDI
+  yapım aşaması listesi mutasyonu 2 (alt dizgi (joker) eşleşmesi): YAKALANDI
+  yapım aşaması listesi mutasyonu 3 (program değeri karşılaştırılmaz): YAKALANDI
+  yapım aşaması listesi mutasyonu 4 (kapanan kayıt denetlenmez): YAKALANDI
+  yapım aşaması listesi mutasyonu 5 (kâhin beklentisi karşılaştırılmaz): YAKALANDI
+
+GEÇERSİZ DENETİM (2.4.5 kararıyla; --legacy'de koşar — KARARLAR.md §8 C0): 0 denetim, 0 senaryo
+
+ATLANAN (2.4.5 kararıyla geçersiz — --legacy ile koşar): 0
+
+2.5.0 KARARIYLA DEĞİŞEN BEKLENTİ (KARARLAR.md §13; 2.4.9 kâhinine göre): 106 denetim, 1 senaryo · programla farkların 8'i bu sınıfta, 13'i SINIF DIŞI
+
+ÖZET [2.5.0]: 1 senaryo, 292 denetim, 21 fark (BULGU 11), 0 bilinen sınır (BILINEN.json; başarısız sayılmaz), 0 yapım aşaması (YAPIM-ASAMASI.json; paketlere göre: yok; 0 denetim + 0 okuma hatası; geçti de başarısız da sayılmaz — yayın adayında liste BOŞ olmalı), 0 okuma hatası, 0 yakalanmayan mutasyon, 0 atlanan senaryo. Ham çıktı: /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kseml/cikti-mut1-m2t2
+271/292 denetim geçti

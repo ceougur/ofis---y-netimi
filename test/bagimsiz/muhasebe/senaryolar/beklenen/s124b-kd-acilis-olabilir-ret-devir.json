@@ -239,7 +239,10 @@
    "redler": [
     {
      "kod": "DEVIR_ACILIS_OLABILIR",
-     "neden": "Açılış Olabilir Kayıtları Onaylayın: BY1",
+     "neden": "DEVIR_ACILIS_OLABILIR: Açılış Olabilir Kayıtları Onaylayın: BY1",
+     "nedenler": [
+      "DEVIR_ACILIS_OLABILIR"
+     ],
      "olay": 3,
      "tur": "devir"
     }

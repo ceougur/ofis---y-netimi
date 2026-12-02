@@ -1,0 +1,17 @@
+üretici: 20/20 aynı dizi
+  YENİ d38-c5-s128-ozge-kalemli-kart adim:km14:durum
+  YENİ d38-c5-s128-ozge-kalemli-kart k1:cari:M14:acikEsitBakiye
+  YENİ d38-c5-s128-ozge-kalemli-kart k1:cari:M14:acikToplam
+  YENİ d38-c5-s128-ozge-kalemli-kart k1:cari:M14:gecikmis
+  YENİ d38-c5-s128-ozge-kalemli-kart k1:kart:KM14A:kalan
+  YENİ d38-c5-s128-ozge-kalemli-kart k1:kart:KM14A:odenen
+  YENİ d38-c5-s128-ozge-kalemli-kart k1:kart:KM14A:taksit1:odenen
+  YENİ d38-c5-s128-ozge-kalemli-kart k1:kart:KM14A:taksit2:odenen
+  BELİRSİZ farkı d38-c5-s128-ozge-kalemli-kart
+eski kurallar: 451/451 bayt bayt aynı
+2.5.0: 136 senaryo · eski 81227 denetim · yeni 81235 · değişen 0 · kalkan 0 · yeni 8 · yalnız etiketi değişen 0 · belirsiz farkı 1
+BEKLENMEYEN 9
+# tests 137
+# pass 136
+# fail 1
+136/137 denetim geçti

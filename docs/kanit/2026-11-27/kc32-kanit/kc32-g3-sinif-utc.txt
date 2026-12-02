@@ -1,0 +1,6 @@
+  SK-57 = A (§44 Y32-2) — d38 M14 KM14 RET: 8
+  SK-57 = A (§44 Y32-2) — d38 belirsiz kaydı (M14 susması kalktı): 1
+sınıflanan 9 · BEKLENMEYEN 0
+# tests 1
+# pass 1
+# fail 0

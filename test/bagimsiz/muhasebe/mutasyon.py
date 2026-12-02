@@ -81,7 +81,7 @@ MUTANTLAR = [
     ("M48 Devri Geri Al devir öncesi yedeğe dönmez (N-15)", [('self.canli = kayit["yedek"]', "pass")]),
     ("M49 şüpheliye alma borç bakiyesiyle sınırlanmaz (J-01)", [('if v["tutar"] > bak:', "if False:")]),
     ("M51 kural farkı fişi kilit gününe (ilk açık gün değil, KG-15 A)",
-     [('f = d.fis_ekle(ertesi(d.kilit), 1, "kural_farki", satirlar)', 'f = d.fis_ekle(d.kilit, 1, "kural_farki", satirlar)')]),
+     [('f = d.fis_ekle(ertesi(d.kilit), 1, "kural_farki", satirlar, id=o.get("id"))', 'f = d.fis_ekle(d.kilit, 1, "kural_farki", satirlar, id=o.get("id"))')]),
     ("M54 Excel kartında önceden ödenen taksitten düşülmez (KG-5 A, B1; TYK'de kart_ac)",
      [('P = kt.get("odenen", 0) if (kt["kaynak"] == "excel" and self.k.KG5 == "A") else 0', "P = 0")]),
     ("M55 kapanmış dosyada hesaplanmış Dönem Net Kârı satırı da yazılır (çift sayım)",
@@ -89,7 +89,7 @@ MUTANTLAR = [
     ("M02 açık kalemin defter karşılığı gelir / gider (G14, N-10, M3 satırı)",
      [('[L(self.ch(c), t, c, k="devir:" + c, tur="devir_cari"), L(G, -t)])', '[L(self.ch(c), t, c, k="devir:" + c, tur="devir_cari"), L("600" if t > 0 else "770", -t)])')]),
     ("M14 cari kalemleri açık kalemler düşülmeden (G2, M2 net kalan)",
-     [("artik = ch_bal - sum(isaret(x) for x in ayri) - kart_top", "artik = ch_bal - kart_top")]),
+     [('artik = ch_bal - sum(x["kalan"] if x["taraf"] == "b" else -x["kalan"] for x in ayri) - kart_top', "artik = ch_bal - kart_top")]),
     ("M17 KG-12 A'da önceki yıllar ayrılmaz (M4 fişi yok)",
      [('if self.k.KG12 == "A":                       # KG-12 A + M4', 'if False:                       # KG-12 A + M4')]),
     ("M26 karşılık çözülmesi yok (J-04 / K6)", [('if r["karsilik"] > r["kalan"]:           # J-04 / K6', "if False:           # J-04 / K6")]),
@@ -133,7 +133,7 @@ MUTANTLAR = [
      [("if v and dn and int(dn[:4]) < yil(t):       # M8-4", "if False:       # M8-4")]),
     ("N12 S5: ayrıca bağlanan tahsilat da faturayla düşer", [('if v.get("fatura") and v.get("fatura_odemesi"):', 'if v.get("fatura"):')]),
     ("N13 M2: devir açık kalemi K+1 vadesiyle",
-     [('"tarih": o["tarih"],\n                                 "vade": o["vade"], "sira": list(o["sira"])})', '"tarih": o["tarih"],\n                                 "vade": t, "sira": list(o["sira"])})')]),
+     [('"tarih": o["tarih"],\n                         "vade": o["vade"], "sira": list(o["sira"])})', '"tarih": o["tarih"],\n                         "vade": t, "sira": list(o["sira"])})')]),
     ("N14 M2 B: yalnız faturalar ayrı açık kalem (Borç Yaz / açılış net satırda)",
      [('elif o["taraf"] == "b" or o["tur"] == "fatura":', 'elif o["tur"] == "fatura":')]),
     ("N15 M3 B: defterde her açık kalem ayrı satır",
@@ -147,9 +147,9 @@ MUTANTLAR = [
      [('kal = [{"urun": u, "miktar": x["miktar"], "deger": x["deger"]}', 'kal = [{"urun": u, "miktar": str(max(Fraction(x["miktar"]), Fraction(0))), "deger": x["deger"]}')]),
     ("N19 M7 B: önceki mali yılın farkı da 602 / 770'e", [("if sonuc_hesabi(h) and y < fis_yili:", "if False:")]),
     ("N20 M11: K 31 Aralık değilse de devir yapılır", [('if K[5:] != "12-31":', "if False:")]),
-    ("N21 M11: ileri tarihli K kabul edilir", [('if o.get("bugun") and K >= o["bugun"]:', "if False:")]),
-    ("N22 M12: bakiyesi 0 cariye devir / ekstre satırı", [("if not ch_bal:                            # M12", "if False:                            # M12")]),
-    ("N23 M1d: kapatılan kartın kalanı kuyruktan düşer", [('if top:\n            kk["kalani"].append', 'if False:\n            kk["kalani"].append')]),
+    ("N21 M11: ileri tarihli K kabul edilir", [('if bugun and K >= bugun:', "if False:")]),
+    ("N22 M12: bakiyesi 0 cariye devir / ekstre satırı", [('if not ch_bal and not hr["kalemler"]:     # M12', "if False:     # M12")]),
+    ("N23 M1d: kapatılan kartın kalanı kuyruktan düşer", [('if top:\n            # K-D 3 — S-SUR-2 = A', 'if False:\n            # K-D 3 — S-SUR-2 = A')]),
     ("N24 M1e: Mevcut Borç kartı alttaki borcu tüketmez",
      [('for y in (secim if secim is not None else self.acik("b")):\n                    if y["kart"] or kalan <= 0 or y.get("bekle"):',
        'for y in []:\n                    if y["kart"] or kalan <= 0 or y.get("bekle"):')]),
@@ -446,10 +446,9 @@ MUTANTLAR = [
     ("B89c W15 S53 sınır: kilitli yıl da bilgi verir", [("if yil(m.tarih) < y0 and (L is None or m.tarih > L) and m.tarih <= t:", "if yil(m.tarih) < y0 and m.tarih <= t:")]),
     ("B89d W15 S53 sınır: t'nin yılı da geçmiş yıl sayılır",
      [("if yil(m.tarih) < y0 and (L is None or m.tarih > L) and m.tarih <= t:", "if yil(m.tarih) <= y0 and (L is None or m.tarih > L) and m.tarih <= t:")]),
-    ("B90 W16 B5 (b): KG-5 maddesi kartın Kayıt Tarihi'nde", [('yg = yerel_gun(v["yukleme_ani"]) if v.get("yukleme_ani") else k.tarih', "yg = k.tarih")]),
+    # K-D 2 (S-KD-3 = B, README KD2-4): B90 ("KG-5 maddesi Kayıt Tarihi'nde") artık KURAL — kaldırıldı; tersi KD2-08. B90c (pencere) kodu kalktı — kaldırıldı.
     ("B90b W16 B5 sınır: yükleme günü UTC günü (yerel değil)",
      [("return x.astimezone(ISTANBUL).date().isoformat()", "return x.astimezone(datetime.timezone.utc).date().isoformat()")]),
-    ("B90c W16 B5 BİLİNEN SINIR: modül ↔ defter değişmezi pencereyi tanımaz", [('mod.get(("cari", c), 0) - pencere[c]', 'mod.get(("cari", c), 0)')]),
     ("B91 W18 B14 (b): Kural Farkı Düzeltme Fişi alt defter hesaplarını da düzeltir",
      [("        fark = {k: v for k, v in fark.items() if not alt_defter_mi(k[0])}\n", "")]),
     ("B91b W18 B14 sınır: fişten sonra kalan alt defter farkı raporlanmaz (Kesin Değil düşer)",
@@ -689,18 +688,19 @@ MUTANTLAR = [
      [("        for (h, Y), v in sorted(arsiv.onceki_yil_sonuc(K).items(), key=lambda x: (x[0][1], x[0][0])):", "        for (h, Y), v in []:")]),
     ("KD03 S-2: bekleyen 'Açılış Olabilir' adayıyla devir geçer", [("        if bekleyen:                                 # S-2 = A", "        if False:                                 # S-2 = A")]),
     ("KD04 S-3: düzeltilmemiş Kural Değişikliği Farkıyla devir geçer",
-     [("        if duz:                                      # S-3 = A", "        if False:                                      # S-3 = A"),
-      ("        if fark:\n            raise AssertionError(\"senaryo hatası: S-3", "        if False:\n            raise AssertionError(\"senaryo hatası: S-3")]),
+     [("        if duz:                                      # S-3 = A", "        if False:                                      # S-3 = A")]),
     ("KD05 BM§2 (1): Borç / Alacak Toplamı satırları kuyruğa girer (Alacak Toplamı gecikmiş kalemi kapatır)",
-     [("            kalemler = list(ayri)\n",
-       "            kalemler = list(ayri)\n"
+     [("            ayri, kalemler, artik, sup = hr[\"ayri\"], h[\"kalemler\"], hr[\"artik\"], h[\"sup\"]\n",
+       "            ayri, kalemler, artik, sup = hr[\"ayri\"], h[\"kalemler\"], hr[\"artik\"], h[\"sup\"]\n"
        "            if secenek == \"borc_alacak\":\n"
        "                _hb = sum(s[\"b\"] for m in arsiv.maddeler() if m.tarih <= K for s in m.satirlar if s[\"h\"] == ch and s[\"c\"] == c) - sum(x[\"kalan\"] for x in ayri if x[\"taraf\"] == \"b\")\n"
        "                _ha = sum(s[\"a\"] for m in arsiv.maddeler() if m.tarih <= K for s in m.satirlar if s[\"h\"] == ch and s[\"c\"] == c) - sum(x[\"kalan\"] for x in ayri if x[\"taraf\"] == \"a\")\n"
        "                if _hb and _ha:\n"
-       "                    kalemler += [{\"k\": \"devir_bt:\" + c, \"tur\": \"devir_net\", \"taraf\": \"b\", \"kalan\": _hb, \"tarih\": t, \"vade\": t, \"sira\": [0, 0, 0]},\n"
+       "                    _art = artik - _hb + _ha\n"
+       "                    kalemler = [x for x in kalemler if x[\"tur\"] != \"devir_net\"] + [{\"k\": \"devir_bt:\" + c, \"tur\": \"devir_net\", \"taraf\": \"b\", \"kalan\": _hb, \"tarih\": t, \"vade\": t, \"sira\": [0, 0, 0]},\n"
        "                                 {\"k\": \"devir_at:\" + c, \"tur\": \"devir_net\", \"taraf\": \"a\", \"kalan\": _ha, \"tarih\": t, \"vade\": t, \"sira\": [0, 0, 1]}]\n"
-       "                    artik = artik - _hb + _ha\n")]),
+       "                    if _art:\n"
+       "                        kalemler.append({\"k\": \"devir_net:\" + c, \"tur\": \"devir_net\", \"taraf\": \"b\" if _art > 0 else \"a\", \"kalan\": abs(_art), \"tarih\": t, \"vade\": t, \"sira\": [0, 0, 2]})\n")]),
     ("KD06 BM§2 (2): vadesiz açık kalem devirde vadesini kaybeder (K+1)",
      [('"vade": o["vade"], "sira": list(o["sira"])})', '"vade": t if o["vade"] == o["tarih"] else o["vade"], "sira": list(o["sira"])})')]),
     ("KD07 BM§2 (4): kapalı kart devirde K'ye kadar ödenen açılışını almaz",
@@ -725,6 +725,80 @@ MUTANTLAR = [
     ("KD17 BM§2 (5): devir tabanı değişmezi dişsiz", [('        out["devir_tabani"] = [m.id for m in d.maddeler() if m.tarih <= d.taban]', '        out["devir_tabani"] = []')]),
     ("KD18 S-1: kapanıştan sonra 590 = yalnız K yılı denetimi yok",
      [("            if -(bk.get((\"590\", None), 0) + bk.get((\"591\", None), 0)) != n7:", "            if False:")]),
+    # ---- kâhin bakımı K-D 2 (2.5.1; README KD2-1 … KD2-8): S-T2-1 = B, S-KD-1 = A, S-KD-2 = A, S-KD-3 = B, ret nedenleri kümesi, S184 / S215, §3 madde 6, Kilidi Aç.
+    ("KD2-01 S-T2-1: devir K sonrası mahsubun K öncesi karşı belgesini AYIRMAZ (Devir Raporu / ekstre)",
+     [('            qr = st21_kuyruk(arsiv, tam, c, K, "9999-12-31") if tam is not None else None', "            qr = None")]),
+    ("KD2-01b S-T2-1: yeni yıl kuyruğu ayrılmış K durumunu hiç yüklemez",
+     [("        if st is None or t is None:\n            return temel", "        if True:\n            return temel")]),
+    ("KD2-02 S-T2-1: devirsiz eş (ve yeni yıl) mahsubu K kilidine çeker (S24 = A'nın eski geniş okuması)",
+     [('and k.tur != "mahsup":   # K-D 2 S-T2-1 = B', ':   # K-D 2 S-T2-1 = B')]),
+    ("KD2-03 S-T2-1: yeni yıl kuyruğu ayrılmış durumu mahsubun gününden önce de yükler (t itibarıyla okuma bozulur)",
+     [('x.devir is None and K < x.tarih <= t for x in self.kaynaklar.values()', 'x.devir is None and K < x.tarih for x in self.kaynaklar.values()'),
+      ("qr = st21_kuyruk(arsiv, devirsiz_dosya(arsiv, self, did), c, K, t)", 'qr = st21_kuyruk(arsiv, devirsiz_dosya(arsiv, self, did), c, K, "9999-12-31")')]),
+    ("KD2-04 S-KD-1: kural farkı yalnız TOPLAMDAN aranır (toplam 0 alt defter farkı devri durdurmaz)",
+     [("        if alt:                                      # S-KD-1 = A", "        if alt and sum(alt.values()):                                      # S-KD-1 = A")]),
+    ("KD2-05 S-KD-1: alt defter farkı devri durdurmaz", [("        if alt:                                      # S-KD-1 = A", "        if False:                                      # S-KD-1 = A")]),
+    ("KD2-06 S-KD-2: kilit K'deyken fiş K+1'e yazılınca devir geçer",
+     [("        if kf is not None and next(f for f in canli.fisler if f.id == kf).tarih > K:   # S-KD-2 = A", "        if False:   # S-KD-2 = A")]),
+    ("KD2-07 S-KD-2: kilit K'de ve fiş yazılmamışken 'fiş yeni yıla düşer' nedeni yazılmaz",
+     [("            if canli.kilit is not None and ertesi(canli.kilit) > K:    # S-KD-2 = A", "            if False:    # S-KD-2 = A")]),
+    ("KD2-08 S-KD-3: Excel kartının maddesi yükleme anının gününde (B5 geri)",
+     [("        yg = k.tarih\n", '        yg = yerel_gun(v["yukleme_ani"]) if v.get("yukleme_ani") else k.tarih\n')]),
+    ("KD2-09 DEVİR NEDEN DURDU: ret ilk nedende kesilir (küme tek neden)", [("nedenler=[a for a, _ in nedenler])", "nedenler=[nedenler[0][0]])")]),
+    ("KD2-10 DEVİR NEDEN DURDU: durdurmayan durum (eksi stok, Kesin Değil) ret kümesine girer",
+     [("        return sorted(out.items())", '        if canli.degerleme(K)["eksi"]:\n            out["DEVIR_EKSI_STOK"] = "eksi stok"\n        return sorted(out.items())')]),
+    ("KD2-11 S184: Devir Kapanışı yapılmamış hesapsız POS tahsilatı 519'a geçer",
+     [('once = self._s179_sinif(k, "devir_kapanisi")', 'once = self._s179_sinif(k, "devir_kapanisi") or not any(x.tur == "devir_kapanisi" for x in self.d.kaynaklar.values())')]),
+    ("KD2-12 S215: devirde 108.00 Hesabı Atanmamış kovası açılmaz", [('            elif anah[0] == "pos_atanmamis":', "            elif False:")]),
+    ("KD2-13 §3 madde 6: aynı yılın ikinci devri geçer", [('        if any(yil(x["K"]) == yk for x in self.devirler):', "        if False:")]),
+    ("KD2-14 §3 madde 6: devredilmiş yıldan önceki yılın devri geçer", [('        if any(yil(x["K"]) > yk for x in self.devirler):', "        if False:")]),
+    ("KD2-15 Kilidi Aç: açılan dönemin donmuş satırları düşmez",
+     [("            if yeni is None:\n                d.donmus = d.donmus_sinir = d.donmus_kural = None\n            else:\n                d.donmus = [m for m in d.donmus if m.tarih <= yeni]\n"
+       "                d.donmus_sinir = yeni\n", "            pass\n")]),
+    ("KD2-16 Kilidi Aç: yeni yıl dosyasında kilit devir tabanının altına iner",
+     [("        if d.taban is not None and (yeni is None or yeni < d.taban):\n            yeni = d.taban\n", "")]),
+    ("KD2-17 S-T2-1: m2 değişmezi mahsup gününü denetlemez", [("            for tt in sorted(set(sorted(tarihler)[:10]) | mg):", "            for tt in sorted(tarihler)[:10]:")]),
+    # KD2-18 ("bakiyesi 0 caride ayrılmış açık kalem susması yok") K-D 3'te KALDIRILDI: susma kalktı (S-T5-1 = A — artık kural); tersi KD3-05 / KD3-05b
+    ("KD2-19 S184: hesapsız POS Hesabı Atanmamış kovası (modül) yazılmaz", [('            self.m(k, k.tarih, ("pos_atanmamis",), t)\n', "            pass\n")]),
+    ("KD2-20 §3 madde 6: Devri Geri Al devri kayıttan düşmez (yeniden devir 'yıl devredildi' reddi)", [("        kayit = self.devirler.pop()", "        kayit = self.devirler[-1]")]),
+    # ---- kâhin bakımı K-D 3 (2.5.1; README KD3-1 … KD3-17): S-SUR-1 = B, S-SUR-2 = A, S-UZ-1 = A, S-KD2-3 = A, S-T5-1 = A, uzman (4) / (5), karşılaştırma §3 1 / 5 / 6 / 7, DENENMEYEN dörtlü.
+    ("KD3-01 S-SUR-1: POS iadesi yine AYRI borç kalemi (A şıkkı; tahsilat azalmaz)", [('            pk = (s["e"] or {}).get("pos_iade_of")', "            pk = None")]),
+    ("KD3-01b S-SUR-1: kilitli / devredilmiş dönemdeki tahsilatın iadesinde susma yok", [("            if tk is None or (L is not None and tk.tarih <= L < m.tarih):", "            if tk is None:")]),
+    ("KD3-01c S-SUR-1: iade toplamı tahsilatı aşınca susma yok", [('            if azalt[(mm.id, ii)] > ss["a"]:', "            if False:")]),
+    ("KD3-01d S-SUR-1: bağsız tahsilattan sonra bağsız ödeme varken susma yok",
+     [('                susulan.append({"kaynak": m.kaynak, "neden": "SSUR1_SONRAKI_BAGSIZ", "tutar": s["b"]})', "                pass")]),
+    ("KD3-02 S-SUR-2: Kartı Kapat kalanının belge tarihi kapanış günü (B şıkkı)",
+     [('kk["kalani"].append(self.ekle("kart_kalani:" + kid, "kart_kalani", "b", top, ilk[0], tarih, ilk[1]))',
+       'kk["kalani"].append(self.ekle("kart_kalani:" + kid, "kart_kalani", "b", top, tarih, tarih, sira))')]),
+    ("KD3-03 S-UZ-1: devir kartının K'ye kadar ödeneni yeni yılın tahsilat toplamına girer (B şıkkı)",
+     [("            if k.devir is not None:                  # S-UZ-1 = A", '            if k.devir is not None and k.tur != "devir_taksit":                  # S-UZ-1 = A'),
+      ('            elif k.tur == "taksit_excel":            # 03.10.2026', '            elif k.tur in ("taksit_excel", "devir_taksit"):            # 03.10.2026')]),
+    ("KD3-04 S-KD2-3: etkin Kural Farkı Düzeltme Fişi varken Kilidi Aç geçer",
+     [("        kf = d.aktif_kf()\n        if kf is not None:\n            # K-D 3 — S-KD2-3", "        kf = d.aktif_kf()\n        if False:\n            # K-D 3 — S-KD2-3")]),
+    ("KD3-05 S-T5-1: bakiyesi 0 carinin ayrılmış devir kalemleri yeni yıl kuyruğuna yüklenmez", [("                    and self._devir_kalemleri_did(did, [], c, t)):", "                    and False):")]),
+    ("KD3-05b S-T5-1: Devir Raporu bakiyesi 0 carinin ayrılmış kalemini / net satırını yazmaz",
+     [('            if not ch_bal and not hr["kalemler"]:     # M12', "            if not ch_bal:     # M12")]),
+    ("KD3-07 uzman (4): devir stok değeri ürün ürün değil — toplam ilk ürüne",
+     [('kal = [{"urun": u, "miktar": x["miktar"], "deger": x["deger"]} for u, x in sorted(dg["urunler"].items())',
+       'kal = [{"urun": u, "miktar": x["miktar"], "deger": (dg["toplam"] if u == min(dg["urunler"]) else 0)} for u, x in sorted(dg["urunler"].items())')]),
+    ("KD3-08 uzman (5): devir evrak açılışında alınan / verilen yönü karışır",
+     [('        if e["yon"] == "alinan":\n            self.madde(k, k.tarih, 0, [Bo(h, t, evrak=v["evrak"]), Al(G, t)])',
+       '        if e["yon"] != "alinan":\n            self.madde(k, k.tarih, 0, [Bo(h, t, evrak=v["evrak"]), Al(G, t)])')]),
+    ("KD3-09 BM-5: devir kartı yeni yılda yapılan Kartı Kapat'la yükleme anında kapalı sayılır (kapanış olayı etkisiz)",
+     [('"kapali": bool(kt.get("kapali")) and not kt.get("kapama"),', '"kapali": bool(kt.get("kapali")),')]),
+    ("KD3-10 §3 madde 5: kalemsiz iadenin miktarı stoğa dönmez",
+     [('        if v.get("kalemler") or not v.get("miktar"):\n            return v.get("kalemler", [])', '        if True:\n            return v.get("kalemler", [])')]),
+    ("KD3-11 §3 madde 6: üretici olayları tarih sırasıyla yazmaz (K öncesi olay K sonrasından sonra)",
+     [("        out.extend(o for _, o in sorted(parca, key=lambda x: x[0]))", "        out.extend(o for _, o in parca)")]),
+    ("KD3-12 BM-6: ödeme rolündeki açık kalemin devir vadesi K+1 (asıl gün değil)",
+     [('            ayri.append({"k": o["k"], "tur": o["tur"], "taraf": o["taraf"], "kalan": o["kalan"], "tarih": o["tarih"],\n                         "vade": o["vade"],',
+       '            ayri.append({"k": o["k"], "tur": o["tur"], "taraf": o["taraf"], "kalan": o["kalan"], "tarih": o["tarih"],\n                         "vade": t if o["tur"] == "odeme" else o["vade"],')]),
+    ("KD3-14 KD3-17 (iv): devirli Açık Faturalar ayrışmasında susma yok", [('        if r == "acik_faturalar" and d.af_devir_ayrisma(o["cari"], o["tarih"], x):', "        if False:")]),
+    ("KD3-15 KD3-17 (iii): POS hesabı düzeyindeki Devir Kapanışı sınıra girmez",
+     [("        hepsi = [x for x in self.d.kaynaklar.values() if x.tur == tur]", '        hepsi = [x for x in self.d.kaynaklar.values() if x.tur == tur and not x.v.get("pos")]')]),
+    ("KD3-17 S-UZ-1 / 03.10.2026: Excel'den gelen önceden ödenen tahsilat toplamına girmez",
+     [('x = {"tahsilat": v.get("odenen", 0), "excel_onceden_odenen": v.get("odenen", 0)}', 'x = {"tahsilat": 0, "excel_onceden_odenen": v.get("odenen", 0)}')]),
+
 ]
 
 
@@ -752,10 +826,12 @@ def kos(src):
     tm = yukle(src)
     yukleyici = unittest.defaultTestLoader
     suite = unittest.TestSuite()
-    for sinif in (tm.Yardimci, tm.OlayMaddeleri, tm.Bakim12, tm.Bakim13, tm.Bakim14, tm.BakimKD, tm.ElleSenaryolar, tm.Rastgele, tm.DegismezDenetcileri):  # SenaryoHijyeni, Dosyalar hariç (Bakim12 / Bakim13 / Bakim14 / BakimKD: bakım 12 / 13 / 14 / K-D)
+    for sinif in (tm.Yardimci, tm.OlayMaddeleri, tm.Bakim12, tm.Bakim13, tm.Bakim14, tm.BakimKD, tm.BakimKD2, tm.BakimKD3, tm.ElleSenaryolar, tm.Rastgele, tm.DegismezDenetcileri):  # SenaryoHijyeni, Dosyalar hariç (Bakim12 / Bakim13 / Bakim14 / BakimKD / BakimKD2 / BakimKD3: bakım 12 / 13 / 14 / K-D / K-D 2 / K-D 3)
         suite.addTests(yukleyici.loadTestsFromTestCase(sinif))
     with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
-        r = unittest.TextTestRunner(stream=io.StringIO(), verbosity=0).run(suite)
+        # K-D 2: MUTASYON_HIZLI=1 ilk kırmızıda durur (failfast; ölü mutantın kırmızı test sayısı 1 görünür, sağ kalan yine bütün testleri koşar) — yüklü makinede
+        # 40 dk parçaya sığmak için; varsayılan (değişkensiz) eski davranış
+        r = unittest.TextTestRunner(stream=io.StringIO(), verbosity=0, failfast=os.environ.get("MUTASYON_HIZLI") == "1").run(suite)
     adlar = [t.id().split(".")[-1] for t, _ in r.failures + r.errors]
     return r.testsRun, adlar
 
