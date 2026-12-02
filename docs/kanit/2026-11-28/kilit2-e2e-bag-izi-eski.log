@@ -1,0 +1,30 @@
+(node:23919) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:23919) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+■ Cari kartı: kilitten sonra bağlı girilen tahsilatın satırı faturaya yazılamayan kısmı söyler
+  ✗ beklenmeyen hata: page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('.hof-modal-backdrop.is-visible [data-lock-cut="aentry-7f155d20-fd93-415a-8dae-57c4caef8386"]') to be visible[22m
+
+    at /home/user/ofis---y-netimi/.claude/worktrees/agent-afef9a8ddbf1cf3c0/test/e2e/senaryo-kilit2-bag-izi-251.mjs:75:16
+    at async step (/home/user/ofis---y-netimi/.claude/worktrees/agent-afef9a8ddbf1cf3c0/test/e2e/senaryo-kilit2-bag-izi-251.mjs:46:5)
+    at async file:///home/user/ofis---y-netimi/.claude/worktrees/agent-afef9a8ddbf1cf3c0/test/e2e/senaryo-kilit2-bag-izi-251.mjs:73:3
+
+■ Fatura kartı: Bu Faturayı Kapatanlar'da bağlı olup yazılamayan tutar
+  ✗ beklenmeyen hata: page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('.hof-modal-backdrop.is-visible .hof-inv-closers [data-lock-cut]') to be visible[22m
+
+    at /home/user/ofis---y-netimi/.claude/worktrees/agent-afef9a8ddbf1cf3c0/test/e2e/senaryo-kilit2-bag-izi-251.mjs:91:16
+    at async step (/home/user/ofis---y-netimi/.claude/worktrees/agent-afef9a8ddbf1cf3c0/test/e2e/senaryo-kilit2-bag-izi-251.mjs:46:5)
+    at async file:///home/user/ofis---y-netimi/.claude/worktrees/agent-afef9a8ddbf1cf3c0/test/e2e/senaryo-kilit2-bag-izi-251.mjs:89:3
+
+■ Kesinti olmayan carinin kartında not yok (ck — bağ açık kısımdan küçük)
+  ✓ not yok
+  ✓ sayfa hatası yok ()
+
+# tests 4
+# pass 2
+# fail 2

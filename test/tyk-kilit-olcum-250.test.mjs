@@ -87,7 +87,9 @@ describe("2.5.0 UD — kilit sınırı sınırlı geçişte gerçek kapanışa i
 // Tohumlu rastgele — mutabakat motorunun düzeni (çizelge geçmişten bugüne, dönem kilidi koşu ortasında konup kaldırılır; kilitliyken kilit gününe ya da öncesine yazım yok): taksitli
 // satış, Mevcut Borç kartı, kart tahsilatı (kalanı aşan — avans), Alacak, Borç, tahsilat, stoktan satış. Sınıfı (kilit sınırlı geçişin ölçümü değiştirdiği cari) SAYILIR; hiç
 // üretilmediyse test kırmızı (dişsiz kalmasın).
-describe("2.5.0 UD — değişmez: kilit izli rastgele üretici, 40 tohum × 250 cari (10.000 cari)", () => {
+describe("2.5.0 UD — değişmez: kilit izli rastgele üretici, 100 tohum × 250 cari (25.000 cari)", () => {
+  // BEKLENTİ BİLEREK DEĞİŞTİ (2.5.1 KİLİT PAKETİ TUR 2 — S-T4-1-K = A): kilidin ölçtüğü sınıf yalnız kilidi süren caride doğduğu için (aşağıda kaldırma olasılığı) ön ödeme ölçümlü cari
+  // 10.000 caride 26'ya indi (taban 81 — çoğu kilidi KALDIRILMIŞ caride, yazım anı kuralıyla); üretici 40 → 100 tohuma büyütüldü, sınıf eşikleri (≥ 50) AYNEN.
   const rng = seed => () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
   const dayOf = n => new Date(Date.UTC(2026, 6, 1 + n)).toISOString().slice(0, 10);
   const total = { cari: 0, kilitli: 0, olcum: 0, taksitli: 0 };
@@ -169,14 +171,17 @@ describe("2.5.0 UD — değişmez: kilit izli rastgele üretici, 40 tohum × 250
     step(5);
     if (r() < 0.9) cardPay(second);
     step();
-    if (r() < 0.8) {
+    // BEKLENTİ BİLEREK DEĞİŞTİ (2.5.1 KİLİT PAKETİ TUR 2 — S-T4-1-K = A, kullanıcı kararıyla öneri 28.11 00:40 UTC: bağın kilit sınırı bağın TARİHİ + GÜNCEL kilit): kilit kaldırılınca kural
+    // uygulanmaz (önceden yazım anındaki kilit sürüyordu) → kilidin ölçtüğü sınıf yalnız kilidi SÜREN caride doğar. Kaldırma olasılığı 0,8 → 0,2 (rastgele akış aynı: r() yine bir kez çekilir);
+    // üretici sınıfı yine görür (aşağıdaki sayaçlar). Değişmez (Σ kalem = bakiye, taksitli tavan) AYNEN.
+    if (r() < 0.2) {
       history.push({ at: at(), value: "" });
       lock = "";
     }
     step();
     return { lines, invoices, schedules, lockAt: lockAtOf(history), today: dayOf(day + 5) };
   };
-  for (let block = 0; block < 4; block += 1) {
+  for (let block = 0; block < 10; block += 1) {
     it(`tohum ${7000 + block * 10}–${7009 + block * 10}: 10 × 250 cari — Σ kalem = bakiye`, () => {
       for (let seed = 7000 + block * 10; seed < 7010 + block * 10; seed += 1) {
         const r = rng(seed);
@@ -203,7 +208,7 @@ describe("2.5.0 UD — değişmez: kilit izli rastgele üretici, 40 tohum × 250
   }
   it("üretici sınıfı gördü: kilidin kalemleri değiştirdiği ve ön ödeme ölçümü yapılan cariler üretildi", () => {
     console.log(`# kilit izli değişmez: ${JSON.stringify(total)} (kilitli = kilit izinin kalemleri değiştirdiği cari; olcum = ön ödeme ölçümlü cari)`);
-    assert.equal(total.cari, 10000);
+    assert.equal(total.cari, 25000);
     assert.ok(total.kilitli >= 50, `kilidin kalemleri değiştirdiği cari ${total.kilitli}`);
     assert.ok(total.olcum >= 50, `ön ödeme ölçümlü cari ${total.olcum}`);
   });

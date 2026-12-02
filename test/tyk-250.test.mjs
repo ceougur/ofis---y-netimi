@@ -403,7 +403,7 @@ describe("TYK tur 2a — Y-1: Kayıt Tarihi borçtan ÖNCE olan Mevcut Borç kar
   });
 });
 
-describe("TYK tur 2a — O-1: karar (3) bağın KURULDUĞU andaki kilitle (düzeltmeyle kurulan bağ = yeni kayıtla kurulan)", () => {
+describe("TYK tur 2a — O-1: karar (3) düzeltmeyle kurulan bağ = yeni kayıtla kurulan (2.5.1'den bağın TARİHİ + GÜNCEL kilit — S-T4-1-K = A)", () => {
   // ELLE (dar kontrol betiği k3-duzelt): F1 300 (01.08) · P1 300 bağsız (05.08; F1'i kapatır) · F2 300 (10.08, vade 01.12) · F3 300 (15.08, vade 15.08) · P2 300 (10.10)
   // F1'e bağlı. Kilit 20.08'e 15.09'da konuldu. Bağ kilitten SONRA kuruldu (P2 kilitten önce yazıldı, 20.09'da düzeltilip F1'e bağlandı) → karar (3): F1 kilitli dönemde
   // bağsız kapanmış, açılmaz; P2 bağsız gibi dağılır → S2: F3 (vade 15.08) kapanır ("kilitli dönemde kapanmıştı"), F2 açık (vadesi gelmedi) → gecikmiş 0.
@@ -419,10 +419,16 @@ describe("TYK tur 2a — O-1: karar (3) bağın KURULDUĞU andaki kilitle (düze
     assert.deepEqual(r.invoices.get("F3").closers.map(c => [c.id, c.mode, c.amount]), [["P2", "locked", 300]]);
     assert.deepEqual(r.invoices.get("F1").closers.map(c => [c.id, c.mode]), [["P1", "auto"]], "F1 kilitli dönemdeki bağsız kapanışıyla kalır");
   });
-  it("bağ kilitten önce kuruldu (düzeltme yok) → bağ geçerli: F3 300 gecikmiş", () => {
+  // BEKLENTİ BİLEREK DEĞİŞTİ (2.5.1 KİLİT PAKETİ TUR 2 — S-T4-1-K = A, kullanıcı kararıyla öneri 28.11 00:40 UTC: "bağ için tarih + güncel kilit"): bağın kilit sınırı bağın TARİHİNDEN (10.10 >
+  // kilit 20.08) — bağın kilitten ÖNCE yazılmış olması (yazım anı / düzeltme anı) artık bakılmaz → kural uygulanır: gecikmiş 0 (önceki beklenti 300, B12 yazım anı). Bağın tarihi kilidin
+  // İÇİNDEyse (aşağıdaki ikinci örnek: 18.08 ≤ 20.08, kilitten önce yazılmış — kilit anında vardı) bağ geçerli: F3 300 gecikmiş.
+  it("bağ kilitten önce kuruldu (düzeltme yok), tarihi kilitten SONRA → S-T4-1-K = A: kural yine uygulanır (gecikmiş 0); tarihi kilidin İÇİNDE → bağ geçerli (F3 300 gecikmiş)", () => {
     const r = run(new Map());
-    assert.equal(r.overdue("2026-10-20").amount, 300);
-    assert.deepEqual(r.invoices.get("F1").closers.map(c => [c.id, c.mode]), [["P2", "linked"]]);
+    assert.equal(r.overdue("2026-10-20").amount, 0);
+    assert.deepEqual(r.invoices.get("F1").closers.map(c => [c.id, c.mode]), [["P1", "auto"]]);
+    const inside = buildObligations({ lines: lines.map(line => (line.id === "P2" ? { ...line, date: "2026-08-18" } : line)), invoices: docs.map(d => d.inv), links: new Map([["P2", "F1"]]), lockAt: lockAtOf(history), today: "2026-10-20" });
+    assert.equal(inside.overdue("2026-10-20").amount, 300);
+    assert.deepEqual(inside.invoices.get("F1").closers.map(c => [c.id, c.mode]), [["P2", "linked"]]);
   });
   it("lockAtOf: kilitle AYNI anda yazılan kayıt kilidi görür (B12; durağan saat — yaşayan mutant N02)", () => {
     const at = lockAtOf(lockHistory([{ type: "ledger.period.locked", at: "2026-09-15T10:00:00.000Z", payload: { lockedUntil: "2026-08-20" } }]));

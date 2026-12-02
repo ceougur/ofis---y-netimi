@@ -1,0 +1,2229 @@
+TAP version 13
+# (node:21772) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21772) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: BM (d) — kilit sınırıyla kesilen bağ tahsilat hareketinde ve bağlanan faturanın kartında yazılır
+    # Subtest: a: fatura kartında kesilen tutar(lar) ve hareketlerin notu
+    not ok 1 - a: fatura kartında kesilen tutar(lar) ve hareketlerin notu
+      ---
+      duration_ms: 13.283871
+      type: 'test'
+      location: '/dev/shm/kilit2-k2/eski/test/kilit2-bag-izi-251.test.mjs:37:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        a_f1 lockCuts
+        + actual - expected
+        
+        + []
+        - [
+        -   [
+        -     'aentry-e62501ee-3edd-4f16-be3b-0d59e064d5b4',
+        -     '2027-01-06',
+        -     12800
+        -   ]
+        - ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'aentry-e62501ee-3edd-4f16-be3b-0d59e064d5b4'
+          1: '2027-01-06'
+          2: 12800
+      actual:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit2-k2/eski/test/kilit2-bag-izi-251.test.mjs:39:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: cb: fatura kartında kesilen tutar(lar) ve hareketlerin notu
+    not ok 2 - cb: fatura kartında kesilen tutar(lar) ve hareketlerin notu
+      ---
+      duration_ms: 9.63402
+      type: 'test'
+      location: '/dev/shm/kilit2-k2/eski/test/kilit2-bag-izi-251.test.mjs:37:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        cb_f lockCuts
+        + actual - expected
+        
+        + []
+        - [
+        -   [
+        -     'aentry-5211f28d-c27b-4219-8d26-873ff3d45d1c',
+        -     '2027-01-06',
+        -     10000
+        -   ]
+        - ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'aentry-5211f28d-c27b-4219-8d26-873ff3d45d1c'
+          1: '2027-01-06'
+          2: 10000
+      actual:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit2-k2/eski/test/kilit2-bag-izi-251.test.mjs:39:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: c2: fatura kartında kesilen tutar(lar) ve hareketlerin notu
+    not ok 3 - c2: fatura kartında kesilen tutar(lar) ve hareketlerin notu
+      ---
+      duration_ms: 17.015208
+      type: 'test'
+      location: '/dev/shm/kilit2-k2/eski/test/kilit2-bag-izi-251.test.mjs:37:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        c2_f lockCuts
+        + actual - expected
+        
+        + []
+        - [
+        -   [
+        -     'aentry-03b9e8dd-f51b-4f21-8116-d0d31cbd4061',
+        -     '2027-01-06',
+        -     1000
+        -   ]
+        - ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'aentry-03b9e8dd-f51b-4f21-8116-d0d31cbd4061'
+          1: '2027-01-06'
+          2: 1000
+      actual:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit2-k2/eski/test/kilit2-bag-izi-251.test.mjs:39:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: e: fatura kartında kesilen tutar(lar) ve hareketlerin notu
+    not ok 4 - e: fatura kartında kesilen tutar(lar) ve hareketlerin notu
+      ---
+      duration_ms: 12.724518
+      type: 'test'
+      location: '/dev/shm/kilit2-k2/eski/test/kilit2-bag-izi-251.test.mjs:37:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        e_p1 lockCuts
+        + actual - expected
+        
+        + []
+        - [
+        -   [
+        -     'aentry-630a2ea8-3107-4669-bf91-086dc891ad2d',
+        -     '2027-01-06',
+        -     12800
+        -   ]
+        - ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'aentry-630a2ea8-3107-4669-bf91-086dc891ad2d'
+          1: '2027-01-06'
+          2: 12800
+      actual:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit2-k2/eski/test/kilit2-bag-izi-251.test.mjs:39:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: ck: kesinti yok → not yok
+    ok 5 - ck: kesinti yok → not yok
+      ---
+      duration_ms: 18.757661
+      type: 'test'
+      ...
+    # Subtest: z: kesinti yok → not yok
+    ok 6 - z: kesinti yok → not yok
+      ---
+      duration_ms: 9.49626
+      type: 'test'
+      ...
+    # Subtest: b: kesinti var (iadesiz — bağ faturada yer bulamaz)
+    not ok 7 - b: kesinti var (iadesiz — bağ faturada yer bulamaz)
+      ---
+      duration_ms: 10.052116
+      type: 'test'
+      location: '/dev/shm/kilit2-k2/eski/test/kilit2-bag-izi-251.test.mjs:44:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   [],
+        +   0
+        -   [
+        -     12800
+        -   ],
+        -   12800
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 12800
+        1: 12800
+      actual:
+        0:
+        1: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit2-k2/eski/test/kilit2-bag-izi-251.test.mjs:48:31)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..7
+not ok 1 - BM (d) — kilit sınırıyla kesilen bağ tahsilat hareketinde ve bağlanan faturanın kartında yazılır
+  ---
+  duration_ms: 3095.063135
+  type: 'suite'
+  location: '/dev/shm/kilit2-k2/eski/test/kilit2-bag-izi-251.test.mjs:25:1'
+  failureType: 'subtestsFailed'
+  error: '5 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: BM (d) — kilit yokken not yok (bağ önceliği; karar (2))
+    # Subtest: a / cb / c2 / e: lockCuts boş, hareketlerde lockCut yok
+    ok 1 - a / cb / c2 / e: lockCuts boş, hareketlerde lockCut yok
+      ---
+      duration_ms: 22.602222
+      type: 'test'
+      ...
+    1..1
+ok 2 - BM (d) — kilit yokken not yok (bağ önceliği; karar (2))
+  ---
+  duration_ms: 2188.190625
+  type: 'suite'
+  ...
+# (node:21773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: BM (b) — Dönem Kilidi adımları ekrandaki adlarla
+    # Subtest: ekranın adları kaynağında: alan 'Son Kapalı Gün (Dahil)', düğmeler 'Kilitle' ve 'Kilidi Kaldır'
+    ok 1 - ekranın adları kaynağında: alan 'Son Kapalı Gün (Dahil)', düğmeler 'Kilitle' ve 'Kilidi Kaldır'
+      ---
+      duration_ms: 1.672131
+      type: 'test'
+      ...
+    # Subtest: ön denetimin ve kilit ucunun kaynağında ekranda OLMAYAN adlar yok ('Kilidi Aç'ı', 'Yeniden Kilitle', 'kilidi … gününe alın', 'Dönem Kilidi'ni yeniden')
+    not ok 2 - ön denetimin ve kilit ucunun kaynağında ekranda OLMAYAN adlar yok ('Kilidi Aç'ı', 'Yeniden Kilitle', 'kilidi … gününe alın', 'Dönem Kilidi'ni yeniden')
+      ---
+      duration_ms: 1.150547
+      type: 'test'
+      location: '/dev/shm/kilit2-k2/eski/test/kilit2-ileti-adimlari-251.test.mjs:27:3'
+      failureType: 'testCodeFailure'
+      error: "server/lib/devir/preflight.mjs: /Kilidi Aç'ı/"
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: |-
+        import { CHART, PLAN_SUBS, UNASSIGNED_SUBS } from "../general-ledger.mjs";
+        import { DEVIR_DECISIONS, MODULE_ACCOUNTS } from "./plan.mjs";
+        import { DEVIR_TARGETS, countText, dayText, devirIletisi, listText, localStamp, monthText, sideText, tlText } from "./iletiler.mjs";
+        
+        /** Gidilecek yerler (D5 ekran yönlendirmesi bu anahtarlardan; ad yazım düzenine uygun) — iletiler.mjs DEVIR_TARGETS. */
+        export const PREFLIGHT_TARGETS = DEVIR_TARGETS;
+        
+        const accountText = (code, sub = "") => `${code}${sub ? `.${sub.split(".").at(-1)}` : ""} ${CHART[code] || "Hesabı"}${sub && (PLAN_SUBS[sub] || UNASSIGNED_SUBS[sub]) ? ` (${PLAN_SUBS[sub] || UNASSIGNED_SUBS[sub]})` : ""}`;
+        const dayBefore = iso => {
+          const at = new Date(`${iso}T00:00:00Z`);
+          at.setUTCDate(at.getUTCDate() - 1);
+          return at.toISOString().slice(0, 10);
+        };
+        const RESTART = "Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın";
+        const sampleText = (rows = [], max = 3) => {
+          const shown = rows.slice(0, max).map(row => `${row.number || "numarasız belge"} — ${[row.cari, dayText(row.date), Number.isFinite(row.tutarMinor) ? tlText(row.tutarMinor) : ""].filter(Boolean).join(", ")}`);
+          return shown.length ? ` (ör. ${listText(shown)}${rows.length > max ? " …" : ""})` : "";
+        };
+        const TEST_SERIES = /^(TEF|TEA|TES)/;
+        const MODULE_NAMES = Object.freeze({ kasa: "Kasa'nın", evrak: "Çek / Senet'in", banka: "Banka'nın", cari: "Cari'nin", kart: "taksit kartlarının", supheli: "Şüpheli Alacaklar'ın", stok: "Stok'un", vergi: "vergi hesaplarının" });
+        const INVARIANT_TARGETS = Object.freeze({ "stok-dss": "stok", "stok-acilis": "stok", "stok-urun": "stok", denge: "defterMutabakati", "gecici-hesap": "defterMutabakati", "donem-sonucu": "defterMutabakati", "onceki-yillar": "defterMutabakati", "sonuc-sifir": "defterMutabakati" });
+        
+        /** Plan sorununun iletisi (plan.mjs sorunlar[].kod; okuyucunun sınıflandırılmamış tablosu). names: cari kimliği → ad. */
+        export function problemIletisi(problem, { names = new Map(), K = "" } = {}) {
+          const party = id => (!id ? "" : String(id).startsWith("plan:") ? "carisiz taksit kartı" : names.get(id) || "adı okunamayan cari");
+          const year = problem.yil || (K ? K.slice(0, 4) : "");
+          const base = { kod: `plan-${problem.kod}`, seviye: "durdurur", nereye: DEVIR_TARGETS.devirRaporu, ayrinti: problem };
+          const support = "Sorun sürerse Devir Raporu'nu (PDF) destek ekibine iletin";
+          const neden = "Devirden sonra arşivin kapanışı ile yeni yılın açılışı kuruşu kuruşuna aynı olmalı; tutmayan hesapla devir yapılırsa yeni yılın bakiyeleri yanlış başlar";
+          const steps = (...list) => [...list, RESTART, support];
+          switch (problem.kod) {
+            case "yil-kapanmis":
+              return devirIletisi({ ...base, baslik: "Bu Yıl Zaten Devredilmiş", neOldu: `${year} yılı için Kapanış Fişi zaten yazılmış`, neden: "Bir yıl yalnız bir kez devredilir; ikinci devir bakiyeleri iki kez taşır", neYapmali: ["Devir İçin Son İşlem Tarihi olarak henüz devredilmemiş yılın 31 Aralık'ını seçin", "Bu yılın devrini değiştirmek istiyorsanız Devri Yenile'yi kullanın"], nereye: DEVIR_TARGETS.yilSonuDevri });
+            case "donem-sonucu-farki":
+              return devirIletisi({ ...base, baslik: "Dönem Sonucu Tutmuyor", neOldu: `${year} yılının dönem sonucu Gelir Tablosu'nda ${tlText(problem.beklenenMinor)}, kapanışta ${tlText(problem.bulunanMinor)} (fark ${tlText(problem.beklenenMinor - problem.bulunanMinor)})`, neden, neYapmali: steps("Defter Mutabakatı'nı açıp farkı gösteren hesabı bulun", "Hesap planında olmayan bir gelir / gider hesabına kayıt varsa kaydı düzeltin"), nereye: DEVIR_TARGETS.defterMutabakati });
+            case "onceki-yil-dengesiz":
+              return devirIletisi({ ...base, baslik: "Önceki Yıl Sonucu Tutmuyor", neOldu: `${problem.yil} yılının Önceki Yıl Sonucu Fişi dengede değil (fark ${tlText(Math.abs(problem.farkMinor))})`, neden, neYapmali: steps(`Defter Mutabakatı'nı açıp ${problem.yil} yılının farkını gösteren hesabı bulun`, "Hesap planında olmayan bir gelir / gider hesabına kayıt varsa kaydı düzeltin"), nereye: DEVIR_TARGETS.defterMutabakati });
+            case "sonuc-hesabi-kaldi":
+              return devirIletisi({ ...base, baslik: "Gelir ve Gider Hesapları Kapanmıyor", neOldu: `Kapanıştan sonra gelir / gider hesaplarında bakiye kalıyor: ${listText((problem.hesaplar || []).map(row => `${accountText(row.hesap)} ${sideText(row.minor)}`))}`, neden, neYapmali: steps("Defter Mutabakatı'nı açıp bu hesapların kayıtlarını denetleyin", "Hesap planında olmayan bir alt hesaba yazılmış kayıt varsa kaydı düzeltin"), nereye: DEVIR_TARGETS.defterMutabakati });
+            case "yedi-sinifi-kaldi":
+              return devirIletisi({ ...base, baslik: "Maliyet Hesabı Kapanmıyor", neOldu: `${accountText(problem.hesap, problem.alt)} yansıtmayla kapanmıyor (${sideText(problem.minor)})`, neden, neYapmali: steps("Defter Mutabakatı'nı açıp bu hesabın kayıtlarını denetleyin", "Gider türü tanınmayan kayıt varsa gider türünü düzeltin"), nereye: DEVIR_TARGETS.defterMutabakati });
+            case "modul-farki": {
+              const module = MODULE_NAMES[MODULE_ACCOUNTS[problem.hesap]] || "ilgili modülün";
+              return devirIletisi({ ...base, baslik: "Hesap Bakiyesi Modülle Tutmuyor", neOldu: `${accountText(problem.hesap, problem.alt)}${problem.cari ? ` (${party(problem.cari)})` : ""} hesabının ${dayText(K)} bakiyesi Ana Defter'de ${tlText(problem.beklenenMinor)}, ${module} açılışında ${tlText(problem.bulunanMinor)} (fark ${tlText(problem.beklenenMinor - problem.bulunanMinor)})`, neden, neYapmali: steps("Defter Mutabakatı'nı açıp bu hesabın farkını giderin", "Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın"), nereye: DEVIR_TARGETS.defterMutabakati });
+            }
+            case "cari-satir-farki":
+              return devirIletisi({ ...base, baslik: "Cari Bakiyesi Tutmuyor", neOldu: `${party(problem.cari)} carisinin ${problem.hesap ? `${accountText(problem.hesap)} hesabındaki ` : ""}devir satırları ${dayText(K)} bakiyesini vermiyor (bakiye ${tlText(problem.beklenenMinor)}, satırların toplamı ${tlText(problem.bulunanMinor)})`, neden, neYapmali: steps("Carinin ekstresini açıp kesim günü bakiyesini denetleyin", "Mutabakat Testi'ni çalıştırın"), nereye: { ...DEVIR_TARGETS.cari, ...(problem.cari && !String(problem.cari).startsWith("plan:") ? { kayit: { tur: "cari", kimlik: problem.cari } } : {}) } });
+            case "supheli-farki":
+              return devirIletisi({ ...base, baslik: "Şüpheli Alacak Tutmuyor", neOldu: `${accountText(problem.hesap)}${problem.cari ? ` (${party(problem.cari)})` : ""} bakiyesi Ana Defter'de ${tlText(problem.beklenenMinor)}, şüpheli alacak kayıtlarında ${tlText(problem.bulunanMinor)}`, neden, neYapmali: steps("Cari › Şüpheli Alacaklar'da carinin kayıtlarını denetleyin", "Defter Mutabakatı'nı açıp şüpheli alacak hesabının farkını giderin", "Mutabakat Testi'ni çalıştırın"), nereye: DEVIR_TARGETS.supheli });
+            case "siniflandirilmamis-tablo":
+              return devirIletisi({ ...base, baslik: "Program Güncellemesi Gerekiyor", neOldu: "Veri dosyasında devirde ne olacağı bu sürümde tanımlı olmayan bir tablo var", neden: "Tanımsız tablonun kayıtları devirde kaybolabilir ya da iki yılda birden kalabilir", neYapmali: ["Programı en son sürüme güncelleyin", RESTART, support], nereye: DEVIR_TARGETS.yilSonuDevri });
+            case "degismez": {
+              const where = INVARIANT_TARGETS[problem.kod2] || (/^vergi-/.test(problem.kod2 || "") ? "kdvMahsup" : "defterMutabakati");
+              const first = where === "stok" ? "Stok'ta bu ürünlerin kesim günü ve öncesindeki hareketlerini denetleyin" : where === "kdvMahsup" ? "Vergi › KDV Mahsup Fişi'nde bu hesabın dönemlerini denetleyin" : "Defter Mutabakatı'nı açıp farkı gösteren hesabı bulun";
+              return devirIletisi({ ...base, kod: `degismez-${problem.kod2 || "denetim"}`, baslik: "Devir Denetimi Tutmuyor", neOldu: invariantText(problem), neden, neYapmali: steps(first, "Mutabakat Testi'ni çalıştırın"), nereye: DEVIR_TARGETS[where] });
+            }
+            default:
+              return devirIletisi({ ...base, baslik: "Devir Hesabı Tutmuyor", neOldu: "Devir hesabında beklenmeyen bir tutarsızlık bulundu", neden, neYapmali: ["Mutabakat Testi'ni çalıştırın", RESTART, support], nereye: DEVIR_TARGETS.mutabakatTesti });
+          }
+        }
+        
+        /** Değişmezin kullanıcı cümlesi (plan.mjs degismezler[].kod). */
+        function invariantText(row) {
+          const a = tlText(row.beklenenMinor);
+          const b = tlText(row.bulunanMinor);
+          switch (row.kod2) {
+            case "donem-sonucu":
+              return `Kapanışta 590 / 591'e yazılacak dönem sonucu (${b}) Gelir Tablosu'nun dönem net kârıyla (${a}) tutmuyor`;
+            case "onceki-yillar":
+              return `Kapanmamış önceki yılların sonucu (${b}) Bilanço'daki geçmiş yıllar tutarıyla (${a}) tutmuyor`;
+            case "stok-dss":
+              return `Kapanıştan sonra 153 Ticari Mallar bakiyesi (${b}) dönem sonu stok değeriyle (${a}) tutmuyor`;
+            case "stok-acilis":
+              return `Stok açılış değerlerinin toplamı (${b}) arşivdeki 153 Ticari Mallar bakiyesiyle (${a}) tutmuyor`;
+            case "stok-urun": {
+              const qty = (value, unit) => `${String(Math.round(Number(value) * 1000) / 1000).replace(".", ",")} ${unit || "Birim"}`;
+              const list = (row.urunler || []).slice(0, 5).map(item => `${item.ad || item.kod || "adı okunamayan ürün"}: arşivde ${qty(item.arsivMiktar, item.birim)} / ${tlText(item.arsivDegerMinor)}, açılışta ${qty(item.acilisMiktar, item.birim)} / ${tlText(item.acilisDegerMinor)}`);
+              return `${countText(row.bulunanMinor)} üründe kesim günü miktarı ya da değeri yeni yılın açılışıyla tutmuyor${list.length ? ` (${listText(list)}${row.bulunanMinor > list.length ? " …" : ""})` : ""}`;
+            }
+            case "sonuc-sifir":
+              return `Kapanıştan sonra gelir / gider hesaplarında toplam ${b} bakiye kalıyor`;
+            case "gecici-hesap":
+              return `Yeni yılın 519 Eşleştirilecek Açılış Bakiyeleri (${b}) arşivdeki bakiyesiyle (${a}) tutmuyor`;
+            case "denge":
+              return `Arşivin kapanış bilançosu dengede değil (fark ${b})`;
+            default:
+              if (/^vergi-\d{3}$/.test(row.kod2 || "")) return `${accountText(row.kod2.slice(6))} açılışı (${b}) arşivdeki bakiyesiyle (${a}) tutmuyor`;
+              return `Devir denetimi tutmadı (beklenen ${a}, bulunan ${b})`;
+          }
+        }
+        
+        /**
+         * Ön denetim. facts: readDevirFacts().preflight; plan: buildDevirPlan() çıktısı; context: { isRoot (001), today, readProblems, names (cari kimliği → ad) }. decisions: test içindir (varsayılan
+         * DEVIR_DECISIONS). Dönüş: { durdurur: [ileti], uyarir: [ileti], gecebilir: boolean } — ileti: iletiler.mjs devirIletisi (kod, seviye, baslik, neOldu, neden, neYapmali, nereye, git, metin,
+         * adet?, ornek?, belirgin?, ayrinti?). Sıra kararlı: aşağıdaki denetim sırası (aynı olgu → aynı liste).
+         */
+        export function devirPreflight(facts = {}, plan = null, { isRoot = false, today = "", readProblems = [], names = new Map(), decisions = DEVIR_DECISIONS } = {}) {
+          const stop = [];
+          const warn = [];
+          const K = plan?.meta?.K || facts.K || "";
+          const Kt = dayText(K);
+          const year = K ? K.slice(0, 4) : "";
+          const block = spec => stop.push(devirIletisi({ ...spec, seviye: "durdurur" }));
+          const notice = spec => warn.push(devirIletisi({ ...spec, seviye: "uyarir" }));
+          const byDecision = (decision, spec) => (decision === "A" ? block(spec) : decision === "B" ? notice(spec) : null);
+          const count = value => Number(value?.adet) || 0;
+          const years = facts.devirYillari || { dosya: [], kayit: [] };
+          const registered = new Map((years.kayit || []).map(row => [row.yil, row]));
+          const marked = new Map((years.dosya || []).map(row => [row.yil, row]));
+          const half = [...marked.keys()].filter(item => !registered.has(item)).sort();
+          if (year && registered.has(year)) {
+            const entry = registered.get(year);
+            const raw = String(marked.get(year)?.tarih || entry.tarih || "");
+            const when = localStamp(raw).gun || dayText(raw.slice(0, 10));
+            block({
+              kod: "devir-yil-devredilmis", baslik: "Bu Yıl Zaten Devredildi",
+              neOldu: `${year} yılı${when ? ` ${when} tarihinde` : ""} zaten devredilmiş; şirketin ${year} arşivi kayıtlı${entry.dosyaVar ? "" : ", ancak arşiv dosyası bulunamadı"}`,
+              neden: "Bir yıl yalnız bir kez devredilir; ikinci devir aynı yılın bakiyelerini yeni yıla ikinci kez taşır ve kayıtlar çift sayılır",
+              neYapmali: [
+                ...(entry.dosyaVar ? [] : ["Yönetim › Yedekler › Devir Yedekleri'nde bu yılın devir yedeğini denetleyin; arşiv dosyası geri gelmeden Devri Yenile ve Devri Geri Al yapılamaz, gerekirse destek ekibine haber verin"]),
+                `${year} yılında düzeltme yapmanız gerekiyorsa Yıl Sonu Devri'nde Devri Yenile'yi kullanın`,
+                "Devri baştan yapmak istiyorsanız önce Devri Geri Al ile bu devri geri alın, sonra yeniden devredin",
+              ],
+              nereye: entry.dosyaVar ? DEVIR_TARGETS.yilSonuDevri : DEVIR_TARGETS.devirYedekleri, ayrinti: { yil: year, dosyaVar: entry.dosyaVar },
+            });
+          }
+          const laterYears = year ? [...new Set([...registered.keys(), ...marked.keys()])].filter(item => item > year).sort() : [];
+          if (laterYears.length) {
+            const last = laterYears.at(-1);
+            block({
+              kod: "devir-sonraki-yil-devredilmis", baslik: "Sonraki Yıl Devredilmiş",
+              neOldu: `${listText(laterYears)} yılı zaten devredilmiş; seçilen ${year} yılı ondan önce`,
+              neden: `${last} yılı devredildiğinde ${year} ve öncesindeki kayıtlar arşive geçti; devredilmiş yıldan önceki bir yıl ayrıca devredilemez`,
+              neYapmali: [`Devir İçin Son İşlem Tarihi olarak ${last} yılından sonraki, henüz bitmiş ve devredilmemiş bir yılın 31 Aralık'ını seçin`, `Eski yılda düzeltme gerekiyorsa ${last} yılının devri için Devri Yenile'yi kullanın`],
+              nereye: DEVIR_TARGETS.yilSonuDevri, ayrinti: { yil: year, sonrakiYillar: laterYears },
+            });
+          }
+          if (half.length) {
+            block({
+              kod: "devir-yarim-kalmis", baslik: "Önceki Devir Yarıda Kalmış",
+              neOldu: `Veri dosyası ${listText(half)} yılının devredildiğini gösteriyor, ancak şirketin arşiv kaydında bu yılın arşivi yok`,
+              neden: "Önceki devir tamamlanmadan kesilmiş olabilir; durum netleşmeden yeni devir yapılırsa aynı yıl iki kez taşınabilir",
+              neYapmali: ["Programı kapatıp yeniden açın; yarıda kalan devir açılışta tanınırsa bu neden kalkar", "Sorun sürerse Yönetim › Yedekler › Devir Yedekleri'ndeki devir öncesi yedeği silmeden destek ekibine haber verin", RESTART],
+              nereye: DEVIR_TARGETS.devirYedekleri, ayrinti: { yillar: half },
+            });
+          }
+          if (count(facts.eBelgeBekleyen)) {
+            const n = count(facts.eBelgeBekleyen);
+            const tests = (facts.eBelgeBekleyen.ornek || []).filter(row => TEST_SERIES.test(row.number || ""));
+            block({
+              kod: "e-belge-bekleyen", baslik: "Gönderilecek e-Belge",
+              neOldu: `${Kt} ve öncesi tarihli ${countText(n)} e-Belge Gönderilecekler'de bekliyor${sampleText(facts.eBelgeBekleyen.ornek)}`,
+              neden: "Gönderilmemiş belge yeni yılda gönderilirse arşivdeki kaydıyla ayrışır; bu belgeler gönderilmeden ya da iptal edilmeden devir başlatılmaz",
+              neYapmali: ["Faturalar › Gönderilecekler'i açın", "Gönderilecek belgeleri Gönder ile gönderin", "Gönderilmeyecek belgeyi iptal edin", ...(tests.length ? [`Test serisi numaralı belgeleri (${listText(tests.slice(0, 3).map(row => row.number))}) göndermeyin, iptal edin`] : []), RESTART],
+              nereye: DEVIR_TARGETS.gonderilecekler, adet: n, ornek: facts.eBelgeBekleyen.ornek,
+            });
+          }
+          if (count(facts.eBelgeListedenSilinen)) {
+            const n = count(facts.eBelgeListedenSilinen);
+            block({
+              kod: "e-belge-listeden-silinen", baslik: "Listeden Silinen e-Belge",
+              neOldu: `${Kt} ve öncesi tarihli ${countText(n)} e-Belge Listeden Sil ile gönderilmeyecek olarak bırakılmış${sampleText(facts.eBelgeListedenSilinen.ornek)}`,
+              neden: "Bu belgeler yeni yılda gönderilirse numara sırası çakışabilir",
+              neYapmali: ["Faturalar › Gönderilecekler'de bu belgeleri bulun", "Belgeyi gönderin ya da iptal edin", RESTART],
+              nereye: DEVIR_TARGETS.gonderilecekler, adet: n, ornek: facts.eBelgeListedenSilinen.ornek,
+            });
+          }
+          if (count(facts.eBelgeBelirsiz)) {
+            const n = count(facts.eBelgeBelirsiz);
+            block({
+              kod: "e-belge-belirsiz", baslik: "Sonucu Belirsiz e-Belge Gönderimi",
+              neOldu: `${countText(n)} e-Belgenin gönderim sonucu henüz belli değil${sampleText(facts.eBelgeBelirsiz.ornek)}`,
+              neden: "Belgenin gidip gitmediği bilinmeden devredilirse yeni yılda ikinci kez gönderilebilir ya da hiç gönderilmemiş kalabilir",
+              neYapmali: ["Faturalar'da belgeyi açın", "Durum Sorgula ile sonucunu öğrenin", "Gitmediyse yeniden gönderin; gittiyse başka bir şey yapmanız gerekmez", RESTART],
+              nereye: DEVIR_TARGETS.faturalar, adet: n, ornek: facts.eBelgeBelirsiz.ornek,
+            });
+          }
+          if (count(facts.taslakFatura)) {
+            const n = count(facts.taslakFatura);
+            block({
+              kod: "taslak-fatura", baslik: "Taslak Fatura",
+              neOldu: `${Kt} ve öncesi tarihli ${countText(n)} taslak fatura var${sampleText(facts.taslakFatura.ornek)}`,
+              neden: "Taslak fatura devirde ne arşive ne yeni yıla kesin kayıt olarak geçer",
+              neYapmali: ["Faturalar'da taslakları açın", "Taslağı kaydedin ya da silin", RESTART],
+              nereye: DEVIR_TARGETS.faturalar, adet: n, ornek: facts.taslakFatura.ornek,
+            });
+          }
+          if (count(facts.bankaIsi)) {
+            const n = count(facts.bankaIsi);
+            block({
+              kod: "banka-isi", baslik: "Bekleyen Banka İşi",
+              neOldu: `${countText(n)} banka / POS işi bekliyor (ör. ay sonu komisyon faturası)${facts.bankaIsi.enEski ? `; en eskisinin tarihi ${dayText(facts.bankaIsi.enEski)}` : ""}`,
+              neden: "Bekleyen iş devirden sonra tamamlanırsa kaydı yanlış yıla düşer",
+              neYapmali: ["Banka › Bekleyen İşler'i açın", "İşleri tamamlayın ya da iptal edin", RESTART],
+              nereye: DEVIR_TARGETS.bankaIsleri, adet: n,
+            });
+          }
+          if (facts.defterMutabakati && facts.defterMutabakati.ok === false) {
+            const farklar = (facts.defterMutabakati.farklar || []).map(row => `${accountText(row.hesap)}: fark ${tlText(Math.round(Number(row.fark) * 100))}`);
+            block({
+              kod: "defter-mutabakati", baslik: "Defter Mutabakatı",
+              neOldu: `Ana Defter alt defterlerle tutmuyor${facts.defterMutabakati.dengeli === false ? " (defter dengesiz)" : ""}${farklar.length ? `: ${listText(farklar)}` : ""}`,
+              neden: "Tutmayan defterle devredilirse yeni yılın açılış bakiyeleri yanlış olur",
+              neYapmali: ["Raporlar › Ana Defter › Defter Mutabakatı'nı açın", "Farkı gösteren hesabın alt defterindeki (cari, kasa, banka, stok ya da evrak) kayıtlarını Ana Defter'le karşılaştırıp yanlış kaydı düzeltin", "Farkı bulamazsanız Mutabakat Testi'ni çalıştırıp sonucunu destek ekibine iletin", RESTART],
+              nereye: DEVIR_TARGETS.defterMutabakati, ayrinti: facts.defterMutabakati.farklar,
+            });
+          }
+          if (count(facts.acilisOlabilir)) {
+            const n = count(facts.acilisOlabilir);
+            byDecision(decisions.S2, {
+              kod: "acilis-olabilir", baslik: decisions.S2 === "A" ? "Açılış Olabilir Kayıtları Onaylayın" : "Açılış Olabilir Kayıtları",
+              neOldu: `${Kt} ve öncesi tarihli ${countText(n)} kayıt "Açılış Olabilir" listesinde onay bekliyor`,
+              neden: "Bu kayıtların açılış mı olağan hareket mi olduğu devirden sonra yalnız Devri Yenile ile değiştirilebilir",
+              neYapmali: ["Yönetim › Sistem › Açılış Olabilir Kayıtlar'ı açın", "Her kaydı onaylayın ya da reddedin", RESTART],
+              nereye: DEVIR_TARGETS.acilisOlabilir, adet: n,
+            });
+          }
+          const rule = facts.kuralFarki || {};
+          if (rule.dondurmaSuruyor) {
+            block({
+              kod: "dondurma-suruyor", baslik: "Dönem Kilidi Dondurması Sürüyor",
+              neOldu: "Kilitli dönemin defteri şu anda donduruluyor",
+              neden: "Dondurma bitmeden kilitli dönemin kesin bakiyeleri okunamaz",
+              neYapmali: ["Yönetim › Sistem › Dönem Kilidi'nde dondurmanın bitmesini bekleyin", RESTART],
+              nereye: DEVIR_TARGETS.donemKilidi,
+            });
+          }
+          const lineText = (rule.fisSatirlari || []).map(line => `${accountText(line.hesap, line.alt)} ${line.borc ? `borç ${tlText(line.borc)}` : `alacak ${tlText(line.alacak)}`}`);
+          const sourceText = rule.kaynakSayisi ? `${countText(rule.kaynakSayisi)} kayıtta ` : "";
+          const cover = rule.kapsam ? `${dayText(rule.kapsam)} ve öncesi` : "kilitli dönem";
+          const old = rule.eskiYil || null;
+          const profitText = old && old.karEtkisiMinor ? `${year} yılının dönem sonucu ${tlText(Math.abs(old.karEtkisiMinor))} ${old.karEtkisiMinor < 0 ? "azalır" : "artar"}` : "";
+          const lockSteps = (lockBack, fixSteps = []) => [
+            `Yönetim › Sistem › Dönem Kilidi'nde kilidi ${dayText(lockBack)} gününe alın`,
+            ...(old && old.tutarMinor ? [`Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde ön izlemedeki fişi kaydedin (tarihi ${dayText(K)}, tutarı ${tlText(old.tutarMinor)})`] : []),
+            ...fixSteps,
+            `Dönem Kilidi'ni yeniden ${dayText(rule.kilit || K)} gününe alın`,
+            "Dondurma bitince Ön İzleme'yi yeniden başlatın",
+          ];
+          if ((Number(rule.satir) || 0) > 0) {
+            if (K && rule.fisTarihi && rule.fisTarihi > K && rule.kOncesiFark) {
+              byDecision(decisions.S3, {
+                kod: "kural-farki-kilit", baslik: "Kural Farkı Eski Yılda Düzeltilmeli",
+                neOldu: `Dönem Kilidi ${dayText(rule.kilit)} gününde; kilitli dönemde (${cover}) ${sourceText}Kural Değişikliği Farkı var ve Kural Farkı Düzeltme Fişi kilit yüzünden ${dayText(rule.fisTarihi)} tarihine, yani yeni yıla düşüyor${lineText.length ? ` (bugünkü fiş: ${listText(lineText)})` : ""}`,
+                neden: `Fark ${year} ve öncesindeki kayıtlara ait; fiş yeni yılda yazılırsa ${year} yılının kârı yanlış devreder${profitText ? `. Fiş ${year} içinde yazılınca ${profitText}` : ""}`,
+                neYapmali: lockSteps(dayBefore(K)),
+                nereye: DEVIR_TARGETS.donemKilidi, ayrinti: { fisTarihi: rule.fisTarihi, eskiYil: old },
+              });
+            } else {
+              byDecision(decisions.S3, {
+                kod: "kural-farki", baslik: decisions.S3 === "A" ? "Kural Farkı Düzeltme Fişi'ni Yazın" : "Kural Değişikliği Farkı",
+                neOldu: `Kilitli dönemde (${cover}) ${sourceText}düzeltilmemiş Kural Değişikliği Farkı var${rule.tutarMinor ? `; Kural Farkı Düzeltme Fişi'nin yazacağı tutar ${tlText(rule.tutarMinor)}` : ""}${lineText.length ? ` (${listText(lineText)})` : ""}`,
+                neden: "Kilitli dönemin defteri eski kuralla donmuş; fark düzeltilmeden devredilirse arşivin kapanışı güncel kuralla tutmaz",
+                neYapmali: ["Yönetim › Sistem › Kural Farkı Düzeltme Fişi'ni açın", `Ön izlemedeki fişi kaydedin${rule.fisTarihi ? ` (tarihi ${dayText(rule.fisTarihi)})` : ""}`, RESTART],
+                nereye: DEVIR_TARGETS.kuralFarki,
+              });
+            }
+          }
+          if ((Number(rule.altDefter) || 0) > 0) {
+            const rows = rule.altDefterSatirlari || [];
+            const shown = rows.slice(0, 6).map(row => `${row.cari ? `${row.cariAd || "adı okunamayan cari"} — ` : ""}${accountText(row.hesap, row.alt)}: ${sideText(row.minor)}`);
+            const byParty = new Map();
+            for (const row of rows) if (row.cari) byParty.set(row.cari, (byParty.get(row.cari) || 0) + row.minor);
+            const zero = [...byParty.values()].some(sum => sum === 0) ? " Carinin toplamı 0,00 TL görünse de hesaplar ayrı ayrı tutmuyor." : "";
+            const active = rule.etkinFisler || [];
+            const reverseFirst = active.length
+              ? [`Önce ${DEVIR_TARGETS.kuralFarki.ekran}'nde Yazılmış Düzeltme Fişleri'nden ${listText(active.map(row => `${row.no} (${dayText(row.tarih)})`))} ${active.length > 1 ? "fişlerini" : "fişini"} Ters Kaydet ile geri alın; fiş etkinken kilit açılamaz`]
+              : [];
+            byDecision(decisions.S3, {
+              kod: "kural-farki-alt-defter", baslik: "Kilidi Açıp Yeniden Kilitleyin",
+              neOldu: `Kilitli dönemde (${cover}) alt defter hesaplarında Kural Değişikliği Farkı var: ${shown.length ? listText(shown) : `${countText(rule.altDefter)} hesap`}${rows.length > 6 ? ` ve ${countText(rows.length - 6)} satır daha` : ""}.${zero}`,
+              neden: "Alt defter hesabının (cari, banka, kasa, evrak) farkı Kural Farkı Düzeltme Fişi'yle düzeltilemez; düzeltilmeden devredilirse yeni yılın açılışı alt defterle tutmaz",
+              neYapmali: [...reverseFirst, "Yönetim › Sistem › Dönem Kilidi'nde Kilidi Aç'ı seçin", `Kilidi yeniden ${dayText(rule.kilit || rule.kapsam || K)} gününe koyun (Yeniden Kilitle); kilitli dönem güncel kuralla yeniden donar`, "Dondurma bitince Ön İzleme'yi yeniden başlatın"],
+              nereye: DEVIR_TARGETS.donemKilidi, ayrinti: rows,
+            });
+          }
+          if (K && rule.kOncesiFark && (rule.yeniYilFisleri || []).length) {
+            const vouchers = rule.yeniYilFisleri;
+            byDecision(decisions.S3, {
+              kod: "kural-farki-fis-yeni-yilda", baslik: "Kural Farkı Fişi Yeni Yılda",
+              neOldu: `Kural Farkı Düzeltme Fişi ${listText(vouchers.map(row => `${row.no} (${dayText(row.tarih)}, ${tlText(row.tutarMinor)})`))} yeni yılın içinde yazılmış; düzelttiği fark ${year} ve öncesindeki kayıtlara ait`,
+              neden: `Fark ait olduğu yılda olmalı; fiş yeni yılda kalırsa ${year} yılının kârı yanlış devreder${profitText ? `. Fiş ${year} içinde yazılınca ${profitText}` : ""}`,
+              neYapmali: ["Yönetim › Sistem › Kural Farkı Düzeltme'de bu fişi Ters Kaydet ile geri alın", ...lockSteps(dayBefore(K)).filter(step => !step.startsWith("Dondurma")), "Dondurma bitince Ön İzleme'yi yeniden başlatın"].filter((step, index, all) => all.indexOf(step) === index),
+              nereye: DEVIR_TARGETS.kuralFarki, ayrinti: { fisler: vouchers, eskiYil: old },
+            });
+          }
+          for (const problem of [...readProblems, ...(plan?.sorunlar || [])]) stop.push(problemIletisi(problem, { names, K }));
+          for (const invariant of plan?.degismezler || []) if (!invariant.ok) stop.push(problemIletisi({ ...invariant, kod: "degismez", kod2: invariant.kod }, { names, K }));
+          const offset = facts.aralikMahsubu;
+          if (offset && !offset.yapildi) {
+            notice({
+              kod: "aralik-mahsubu", baslik: "Önce Aralık Mahsubunu Yapın",
+              neOldu: `${monthText(offset.ay)} KDV Mahsup Fişi yapılmamış`,
+              neden: `Devirden sonra yalnız Devri Yenile ile yapılabilir; ${monthText(offset.ay)} indirilecek ve hesaplanan KDV'si yeni yılın hiçbir mahsubuna girmez`,
+              neYapmali: ["Vergi › KDV Mahsup Fişi'nde Aralık mahsubunu yapın", RESTART],
+              nereye: DEVIR_TARGETS.kdvMahsup, belirgin: true,
+            });
+          }
+          if (count(facts.iceAktarma)) {
+            const n = count(facts.iceAktarma);
+            notice({
+              kod: "ice-aktarma", baslik: "İçe Aktarmaların Geri Alınması Kapanacak",
+              neOldu: `${Kt} ve öncesinde yapılmış ${countText(n)} içe aktarma var`,
+              neden: "Devirden sonra bu içe aktarmaların Geri Al'ı kullanılamaz",
+              neYapmali: ["Geri almak istediğiniz içe aktarma varsa devirden önce Taksitler'de Geri Al'ı kullanın"],
+              nereye: DEVIR_TARGETS.taksitler, adet: n,
+            });
+          }
+          const repeats = plan?.newYear?.sablonlar || [];
+          if (repeats.length) {
+            notice({
+              kod: "tekrarlayan-sablon", baslik: "Tekrarlayan Fatura Şablonu Taşınacak",
+              neOldu: `${countText(repeats.length)} etkin tekrarlayan faturanın ${Kt} ve öncesi tarihli şablonu var`,
+              neden: "Şablon yeni yıla taslak olarak taşınır; tekrar yeni yılda bu taslaktan sürer",
+              neYapmali: ["Devirden sonra Faturalar'da taşınan şablonları gözden geçirin"],
+              nereye: DEVIR_TARGETS.faturalar, adet: repeats.length,
+            });
+          }
+          if (count(facts.gelenKutusu)) {
+            const n = count(facts.gelenKutusu);
+            notice({
+              kod: "gelen-kutusu", baslik: "Alınmamış Gelen e-Fatura",
+              neOldu: `Gelen e-Faturalar'da ${Kt} ve öncesi tarihli ${countText(n)} belge alınmamış`,
+              neden: "Aralık faturaları devirden önce alınmalı; sonra yalnız Devri Yenile ile girilebilir",
+              neYapmali: ["Faturalar › Gelen e-Faturalar'da belgeleri alın", RESTART],
+              nereye: DEVIR_TARGETS.gelenKutusu, adet: n,
+            });
+          }
+          if (count(facts.iptalSuresi)) {
+            const n = count(facts.iptalSuresi);
+            notice({
+              kod: "iptal-suresi", baslik: "İptal Süresi Dolmamış e-Belge",
+              neOldu: `${Kt} ve öncesi tarihli ${countText(n)} e-Arşiv / e-SMM belgesinin iptal süresi dolmadı`,
+              neden: "Arşivde iptal yapılamaz",
+              neYapmali: ["İptal edilecek belge varsa devirden önce Faturalar'da iptal edin"],
+              nereye: DEVIR_TARGETS.faturalar, adet: n,
+            });
+          }
+          const negativeStock = plan?.sayilar?.stok?.eksi || 0;
+          if (negativeStock) {
+            notice({
+              kod: "eksi-stok", baslik: "Eksi Stokla Devreden Ürünler",
+              neOldu: `${countText(negativeStock)} ürün eksi miktarla devredecek (değeri 0,00 TL)`,
+              neden: "Eksi miktar yeni yıla aynen geçer; ortalama maliyet yeni yılda sıfırdan başlar",
+              neYapmali: ["Ürün listesini Devir Raporu'nda görün", "Eksik alış faturası varsa devirden önce girin"],
+              nereye: DEVIR_TARGETS.stok, adet: negativeStock,
+            });
+          }
+          const cash = plan?.newYear?.kasa?.minor || 0;
+          if (cash < 0) {
+            notice({
+              kod: "eksi-kasa", baslik: "Eksi Kasa",
+              neOldu: `Kasa ${Kt} itibarıyla eksi bakiyede (${tlText(cash)})`,
+              neden: "Eksi kasa yeni yıla eksi açılışla geçer",
+              neYapmali: ["Kasa hareketlerini denetleyin; eksik giriş varsa devirden önce girin"],
+              nereye: DEVIR_TARGETS.kasa,
+            });
+          }
+          const wa = facts.whatsapp || null;
+          if (wa && wa.isSayisi > 0) {
+            const parts = [wa.suren ? `${countText(wa.suren)} süren` : "", wa.duraklatilmis ? `${countText(wa.duraklatilmis)} duraklatılmış` : ""].filter(Boolean);
+            notice({
+              kod: "whatsapp-gonderim", baslik: "WhatsApp Gönderimi Durdurulacak",
+              neOldu: `${countText(wa.isSayisi)} toplu WhatsApp gönderimi bitmedi (${listText(parts)}); ${countText(wa.kisiSayisi)} kişiye ileti henüz gitmedi${wa.sinirda ? `, bunların ${countText(wa.sinirda)} kişisi sınır nedeniyle bekliyor` : ""}`,
+              neden: "Devir başlarken bu gönderimler Durduruldu (Devir) olur ve kendiliğinden sürmez; iletisi gitmemiş kişiler almamış sayılır",
+              neYapmali: ["Gönderimin bitmesini istiyorsanız devirden önce bitmesini bekleyin", "Devirden sonra gerekirse yeni gönderim başlatın"],
+              nereye: DEVIR_TARGETS.whatsapp, adet: wa.kisiSayisi, ayrinti: wa,
+            });
+          }
+          if (isRoot) {
+            notice({
+              kod: "yeniden-baslatma", baslik: "Program Yeniden Başlatılacak",
+              neOldu: "İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir",
+              neden: "Devir sırasında öbür kullanıcıların bağlantısı kesilir",
+              neYapmali: ["Devirden önce öbür kullanıcılara haber verin"],
+              nereye: DEVIR_TARGETS.yilSonuDevri,
+            });
+          }
+          if (today && K) {
+            const gap = Math.round((Date.parse(`${today}T00:00:00Z`) - Date.parse(`${K}T00:00:00Z`)) / 86_400_000);
+            if (gap < 60) {
+              notice({
+                kod: "erken-devir", baslik: "Aralık Belgeleri Tamamlandı mı?",
+                neOldu: `Son işlem tarihinin üzerinden ${gap} gün geçti`,
+                neden: "Geç gelen Aralık belgesi devirden sonra yalnız Devri Yenile ile girilebilir",
+                neYapmali: ["Aralık faturalarının geldiğini ve Aralık beyannamesinin verildiğini denetleyin"],
+                nereye: DEVIR_TARGETS.faturalar,
+              });
+            }
+          }
+          return { durdurur: stop, uyarir: warn, gecebilir: stop.length === 0 };
+        }
+        
+      operator: 'doesNotMatch'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit2-k2/eski/test/kilit2-ileti-adimlari-251.test.mjs:30:158)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: S-KD-1 (alt defter farkı) iletisi: Kilidi Kaldır → Son Kapalı Gün (Dahil) alanına gün → Kilitle (ekranın adları AYNEN)
+    not ok 3 - S-KD-1 (alt defter farkı) iletisi: Kilidi Kaldır → Son Kapalı Gün (Dahil) alanına gün → Kilitle (ekranın adları AYNEN)
+      ---
+      duration_ms: 5.356278
+      type: 'test'
+      location: '/dev/shm/kilit2-k2/eski/test/kilit2-ileti-adimlari-251.test.mjs:33:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   "Yönetim › Sistem › Dönem Kilidi'nde Kilidi Aç'ı seçin.",
+        +   'Kilidi yeniden 31.12.2026 gününe koyun (Yeniden Kilitle); kilitli dönem güncel kuralla yeniden donar.',
+        -   "Yönetim › Sistem › Dönem Kilidi'nde Kilidi Kaldır'ı seçin.",
+        -   "Sonra Son Kapalı Gün (Dahil) alanına 31.12.2026 yazıp Kilitle'yi seçin; kilitli dönem güncel kuralla yeniden donar.",
+            "Dondurma bitince Ön İzleme'yi yeniden başlatın."
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: "Yönetim › Sistem › Dönem Kilidi'nde Kilidi Kaldır'ı seçin."
+        1: "Sonra Son Kapalı Gün (Dahil) alanına 31.12.2026 yazıp Kilitle'yi seçin; kilitli dönem güncel kuralla yeniden donar."
+        2: "Dondurma bitince Ön İzleme'yi yeniden başlatın."
+      actual:
+        0: "Yönetim › Sistem › Dönem Kilidi'nde Kilidi Aç'ı seçin."
+        1: 'Kilidi yeniden 31.12.2026 gününe koyun (Yeniden Kilitle); kilitli dönem güncel kuralla yeniden donar.'
+        2: "Dondurma bitince Ön İzleme'yi yeniden başlatın."
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit2-k2/eski/test/kilit2-ileti-adimlari-251.test.mjs:35:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: S-KD-2 (fiş yeni yıla düşecek) iletisi: kilit geriye 'Son Kapalı Gün (Dahil) … Kilitle' ile, fiş, sonra yeniden K
+    not ok 4 - S-KD-2 (fiş yeni yıla düşecek) iletisi: kilit geriye 'Son Kapalı Gün (Dahil) … Kilitle' ile, fiş, sonra yeniden K
+      ---
+      duration_ms: 1.157978
+      type: 'test'
+      location: '/dev/shm/kilit2-k2/eski/test/kilit2-ileti-adimlari-251.test.mjs:41:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   "Yönetim › Sistem › Dönem Kilidi'nde kilidi 30.12.2026 gününe alın.",
+        -   "Yönetim › Sistem › Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.12.2026 yazıp Kilitle'yi seçin (kilit geriye alınır).",
+            "Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde ön izlemedeki fişi kaydedin (tarihi 31.12.2026, tutarı 3.000,00 TL).",
+        +   "Dönem Kilidi'ni yeniden 31.12.2026 gününe alın.",
+        -   "Dönem Kilidi'nde yeniden Son Kapalı Gün (Dahil) alanına 31.12.2026 yazıp Kilitle'yi seçin.",
+            "Dondurma bitince Ön İzleme'yi yeniden başlatın."
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: "Yönetim › Sistem › Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.12.2026 yazıp Kilitle'yi seçin (kilit geriye alınır)."
+        1: "Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde ön izlemedeki fişi kaydedin (tarihi 31.12.2026, tutarı 3.000,00 TL)."
+        2: "Dönem Kilidi'nde yeniden Son Kapalı Gün (Dahil) alanına 31.12.2026 yazıp Kilitle'yi seçin."
+        3: "Dondurma bitince Ön İzleme'yi yeniden başlatın."
+      actual:
+        0: "Yönetim › Sistem › Dönem Kilidi'nde kilidi 30.12.2026 gününe alın."
+        1: "Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde ön izlemedeki fişi kaydedin (tarihi 31.12.2026, tutarı 3.000,00 TL)."
+        2: "Dönem Kilidi'ni yeniden 31.12.2026 gününe alın."
+        3: "Dondurma bitince Ön İzleme'yi yeniden başlatın."
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit2-k2/eski/test/kilit2-ileti-adimlari-251.test.mjs:42:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..4
+not ok 3 - BM (b) — Dönem Kilidi adımları ekrandaki adlarla
+  ---
+  duration_ms: 10.398
+  type: 'suite'
+  location: '/dev/shm/kilit2-k2/eski/test/kilit2-ileti-adimlari-251.test.mjs:23:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: BM (c) — S-KD-2 iletisi: etkin düzeltme fişi varken ÖNCE Ters Kaydet (BM-T5-3 ile aynı düzen)
+    # Subtest: etkin fiş varken 1. adım fişi (numara + tarih) Ters Kaydet ile geri almak; sonra kilidi geriye alma adımları AYNEN
+    not ok 1 - etkin fiş varken 1. adım fişi (numara + tarih) Ters Kaydet ile geri almak; sonra kilidi geriye alma adımları AYNEN
+      ---
+      duration_ms: 0.843098
+      type: 'test'
+      location: '/dev/shm/kilit2-k2/eski/test/kilit2-ileti-adimlari-251.test.mjs:52:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + "Yönetim › Sistem › Dönem Kilidi'nde kilidi 30.12.2026 gününe alın."
+        - "Önce Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş 2026-000001 (01.12.2026) fişini Ters Kaydet ile geri alın; fiş etkinken kilit geriye alınamaz."
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: "Önce Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş 2026-000001 (01.12.2026) fişini Ters Kaydet ile geri alın; fiş etkinken kilit geriye alınamaz."
+      actual: "Yönetim › Sistem › Dönem Kilidi'nde kilidi 30.12.2026 gününe alın."
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit2-k2/eski/test/kilit2-ileti-adimlari-251.test.mjs:54:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: fiş yokken Ters Kaydet adımı YOK (ileti yalnız kilit adımları)
+    ok 2 - fiş yokken Ters Kaydet adımı YOK (ileti yalnız kilit adımları)
+      ---
+      duration_ms: 0.290524
+      type: 'test'
+      ...
+    # Subtest: S-KD-1 iletisinde de etkin fişte 1. adım Ters Kaydet ('kilit kaldırılamaz')
+    not ok 3 - S-KD-1 iletisinde de etkin fişte 1. adım Ters Kaydet ('kilit kaldırılamaz')
+      ---
+      duration_ms: 0.51382
+      type: 'test'
+      location: '/dev/shm/kilit2-k2/eski/test/kilit2-ileti-adimlari-251.test.mjs:61:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        The input did not match the regular expression /^Önce .*Fiş 2026-000001 \(01\.12\.2026\) fişini Ters Kaydet ile geri alın; fiş etkinken kilit kaldırılamaz\.$/. Input:
+        
+        "Önce Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş 2026-000001 (01.12.2026) fişini Ters Kaydet ile geri alın; fiş etkinken kilit açılamaz."
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: "Önce Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş 2026-000001 (01.12.2026) fişini Ters Kaydet ile geri alın; fiş etkinken kilit açılamaz."
+      operator: 'match'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit2-k2/eski/test/kilit2-ileti-adimlari-251.test.mjs:63:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 4 - BM (c) — S-KD-2 iletisi: etkin düzeltme fişi varken ÖNCE Ters Kaydet (BM-T5-3 ile aynı düzen)
+  ---
+  duration_ms: 2.073603
+  type: 'suite'
+  location: '/dev/shm/kilit2-k2/eski/test/kilit2-ileti-adimlari-251.test.mjs:51:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:21788) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: S-SUR-1 = B — POS İşlemleri iadesi iade edilen tahsilatı azaltır, tahsilatın kapattığı borç kendi vadesiyle açılır
+    # Subtest: kararın örneği — POS tahsilatı bağsız, kısmi iade 10,00 → fatura 627,63 açık (kendi vadesi 31.10), 12.11'de gecikmiş 627,63
+    not ok 1 - kararın örneği — POS tahsilatı bağsız, kısmi iade 10,00 → fatura 627,63 açık (kendi vadesi 31.10), 12.11'de gecikmiş 627,63
+      ---
+      duration_ms: 1363.520116
+      type: 'test'
+      location: '/dev/shm/kilit2-k2/eski/test/kilit2-s-sur-1-251.test.mjs:78:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        açık kalemler (ayrı iade kalemi yok)
+        + actual - expected
+        
+          [
+            [
+              'F',
+              '2026-10-31',
+        +     61763
+        -     62763
+            ],
+        +   [
+        +     'payment',
+        +     '2026-11-12',
+        +     1000
+        +   ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'F'
+          1: '2026-10-31'
+          2: 62763
+      actual:
+        0:
+          0: 'F'
+          1: '2026-10-31'
+          2: 61763
+        1:
+          0: 'payment'
+          1: '2026-11-12'
+          2: 1000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit2-k2/eski/test/kilit2-s-sur-1-251.test.mjs:86:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: POS tahsilatı faturaya BAĞLI, kısmi iade 10,00 → aynı sayılar
+    not ok 2 - POS tahsilatı faturaya BAĞLI, kısmi iade 10,00 → aynı sayılar
+      ---
+      duration_ms: 845.871602
+      type: 'test'
+      location: '/dev/shm/kilit2-k2/eski/test/kilit2-s-sur-1-251.test.mjs:78:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        açık kalemler (ayrı iade kalemi yok)
+        + actual - expected
+        
+          [
+            [
+              'F',
+              '2026-10-31',
+        +     61763
+        -     62763
+            ],
+        +   [
+        +     'payment',
+        +     '2026-11-12',
+        +     1000
+        +   ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'F'
+          1: '2026-10-31'
+          2: 62763
+      actual:
+        0:
+          0: 'F'
+          1: '2026-10-31'
+          2: 61763
+        1:
+          0: 'payment'
+          1: '2026-11-12'
+          2: 1000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit2-k2/eski/test/kilit2-s-sur-1-251.test.mjs:86:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: tam iade 189,00 (bağlı) → fatura 806,63 açık, ayrı kalem yok
+    not ok 3 - tam iade 189,00 (bağlı) → fatura 806,63 açık, ayrı kalem yok
+      ---
+      duration_ms: 990.033421
+      type: 'test'
+      location: '/dev/shm/kilit2-k2/eski/test/kilit2-s-sur-1-251.test.mjs:78:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        açık kalemler (ayrı iade kalemi yok)
+        + actual - expected
+        
+          [
+            [
+              'F',
+              '2026-10-31',
+        +     61763
+        -     80663
+            ],
+        +   [
+        +     'payment',
+        +     '2026-11-12',
+        +     18900
+        +   ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'F'
+          1: '2026-10-31'
+          2: 80663
+      actual:
+        0:
+          0: 'F'
+          1: '2026-10-31'
+          2: 61763
+        1:
+          0: 'payment'
+          1: '2026-11-12'
+          2: 18900
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit2-k2/eski/test/kilit2-s-sur-1-251.test.mjs:86:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: iki kısmi iade 10,00 + 20,00 → fatura 647,63 açık
+    not ok 4 - iki kısmi iade 10,00 + 20,00 → fatura 647,63 açık
+      ---
+      duration_ms: 881.360544
+      type: 'test'
+      location: '/dev/shm/kilit2-k2/eski/test/kilit2-s-sur-1-251.test.mjs:78:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        açık kalemler (ayrı iade kalemi yok)
+        + actual - expected
+        
+          [
+            [
+              'F',
+              '2026-10-31',
+        +     61763
+        -     64763
+            ],
+        +   [
+        +     'payment',
+        +     '2026-11-12',
+        +     1000
+        +   ],
+        +   [
+        +     'payment',
+        +     '2026-11-12',
+        +     2000
+        +   ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'F'
+          1: '2026-10-31'
+          2: 64763
+      actual:
+        0:
+          0: 'F'
+          1: '2026-10-31'
+          2: 61763
+        1:
+          0: 'payment'
+          1: '2026-11-12'
+          2: 1000
+        2:
+          0: 'payment'
+          1: '2026-11-12'
+          2: 2000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit2-k2/eski/test/kilit2-s-sur-1-251.test.mjs:86:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: fatura peşinindeki POS tahsilatının iadesi → fatura 627,63 açık (kendi vadesi 10.11)
+    not ok 5 - fatura peşinindeki POS tahsilatının iadesi → fatura 627,63 açık (kendi vadesi 10.11)
+      ---
+      duration_ms: 1140.578539
+      type: 'test'
+      location: '/dev/shm/kilit2-k2/eski/test/kilit2-s-sur-1-251.test.mjs:78:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        açık kalemler (ayrı iade kalemi yok)
+        + actual - expected
+        
+          [
+            [
+              'F',
+              '2026-11-10',
+        +     61763
+        -     62763
+            ],
+        +   [
+        +     'payment',
+        +     '2026-11-12',
+        +     1000
+        +   ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'F'
+          1: '2026-11-10'
+          2: 62763
+      actual:
+        0:
+          0: 'F'
+          1: '2026-11-10'
+          2: 61763
+        1:
+          0: 'payment'
+          1: '2026-11-12'
+          2: 1000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit2-k2/eski/test/kilit2-s-sur-1-251.test.mjs:86:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: taksit kartının POS tahsilatı POS İşlemleri'nden iade → taksit 627,63 açık (kendi vadesi 31.10)
+    not ok 6 - taksit kartının POS tahsilatı POS İşlemleri'nden iade → taksit 627,63 açık (kendi vadesi 31.10)
+      ---
+      duration_ms: 997.45059
+      type: 'test'
+      location: '/dev/shm/kilit2-k2/eski/test/kilit2-s-sur-1-251.test.mjs:78:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        açık kalemler (ayrı iade kalemi yok)
+        + actual - expected
+        
+          [
+            [
+              'taksit',
+              '2026-10-31',
+        +     61763
+        -     62763
+            ],
+        +   [
+        +     'payment',
+        +     '2026-11-12',
+        +     1000
+        +   ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'taksit'
+          1: '2026-10-31'
+          2: 62763
+      actual:
+        0:
+          0: 'taksit'
+          1: '2026-10-31'
+          2: 61763
+        1:
+          0: 'payment'
+          1: '2026-11-12'
+          2: 1000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit2-k2/eski/test/kilit2-s-sur-1-251.test.mjs:86:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:21788) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kilit SONRADAN konmuş (12.11; tahsilat da iade de kilidin içinde) → B aynen
+    not ok 7 - kilit SONRADAN konmuş (12.11; tahsilat da iade de kilidin içinde) → B aynen
+      ---
+      duration_ms: 1282.635683
+      type: 'test'
+      location: '/dev/shm/kilit2-k2/eski/test/kilit2-s-sur-1-251.test.mjs:78:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        açık kalemler (ayrı iade kalemi yok)
+        + actual - expected
+        
+          [
+            [
+              'F',
+              '2026-10-31',
+        +     61763
+        -     62763
+            ],
+        +   [
+        +     'payment',
+        +     '2026-11-12',
+        +     1000
+        +   ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'F'
+          1: '2026-10-31'
+          2: 62763
+      actual:
+        0:
+          0: 'F'
+          1: '2026-10-31'
+          2: 61763
+        1:
+          0: 'payment'
+          1: '2026-11-12'
+          2: 1000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit2-k2/eski/test/kilit2-s-sur-1-251.test.mjs:86:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:21788) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21788) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: S-KD3-1 sınıfında kilit kaldırılınca → B: F1 10,00 kendi vadesiyle (15.12) açık, 02.01'de gecikmiş 10,00
+    not ok 8 - S-KD3-1 sınıfında kilit kaldırılınca → B: F1 10,00 kendi vadesiyle (15.12) açık, 02.01'de gecikmiş 10,00
+      ---
+      duration_ms: 1517.219423
+      type: 'test'
+      location: '/dev/shm/kilit2-k2/eski/test/kilit2-s-sur-1-251.test.mjs:100:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            [
+        +     'payment',
+        +     '2027-01-02',
+        -     'F',
+        -     '2026-12-15',
+              1000
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'F'
+          1: '2026-12-15'
+          2: 1000
+      actual:
+        0:
+          0: 'payment'
+          1: '2027-01-02'
+          2: 1000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit2-k2/eski/test/kilit2-s-sur-1-251.test.mjs:108:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..8
+not ok 5 - S-SUR-1 = B — POS İşlemleri iadesi iade edilen tahsilatı azaltır, tahsilatın kapattığı borç kendi vadesiyle açılır
+  ---
+  duration_ms: 9020.779894
+  type: 'suite'
+  location: '/dev/shm/kilit2-k2/eski/test/kilit2-s-sur-1-251.test.mjs:76:1'
+  failureType: 'subtestsFailed'
+  error: '8 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:21836) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21836) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: S-T4-1-K = A — bağın kilit sınırı bağın TARİHİ ve GÜNCEL kilitle (yazım anı değil)
+    # Subtest: (1) bağ kilitten ÖNCE yazılmış, kilit K sonra konmuş → A: kural uygulanır (280,00 / 1.245,40)
+    not ok 1 - (1) bağ kilitten ÖNCE yazılmış, kilit K sonra konmuş → A: kural uygulanır (280,00 / 1.245,40)
+      ---
+      duration_ms: 3223.424406
+      type: 'test'
+      location: '/dev/shm/kilit2-k2/eski/test/kilit2-s-t4-1-k-251.test.mjs:36:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        a açık kalemler
+        + actual - expected
+        
+          [
+            [
+              'a_f3',
+              'receivable',
+              '2026-12-22',
+        +     40800
+        -     28000
+            ],
+            [
+              'a_f2',
+              'receivable',
+              '2027-01-19',
+        +     111740
+        -     124540
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'a_f3'
+          1: 'receivable'
+          2: '2026-12-22'
+          3: 28000
+        1:
+          0: 'a_f2'
+          1: 'receivable'
+          2: '2027-01-19'
+          3: 124540
+      actual:
+        0:
+          0: 'a_f3'
+          1: 'receivable'
+          2: '2026-12-22'
+          3: 40800
+        1:
+          0: 'a_f2'
+          1: 'receivable'
+          2: '2027-01-19'
+          3: 111740
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit2-k2/eski/test/kilit2-s-t4-1-k-251.test.mjs:52:18)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+# (node:21836) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (2) kilit K iken yazılan bağ, kilit sonra KALDIRILMIŞ → A: bağ önceliği (408,00 / 1.117,40)
+    not ok 2 - (2) kilit K iken yazılan bağ, kilit sonra KALDIRILMIŞ → A: bağ önceliği (408,00 / 1.117,40)
+      ---
+      duration_ms: 3239.14552
+      type: 'test'
+      location: '/dev/shm/kilit2-k2/eski/test/kilit2-s-t4-1-k-251.test.mjs:36:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        a açık kalemler
+        + actual - expected
+        
+          [
+            [
+              'a_f3',
+              'receivable',
+              '2026-12-22',
+        +     28000
+        -     40800
+            ],
+            [
+              'a_f2',
+              'receivable',
+              '2027-01-19',
+        +     124540
+        -     111740
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'a_f3'
+          1: 'receivable'
+          2: '2026-12-22'
+          3: 40800
+        1:
+          0: 'a_f2'
+          1: 'receivable'
+          2: '2027-01-19'
+          3: 111740
+      actual:
+        0:
+          0: 'a_f3'
+          1: 'receivable'
+          2: '2026-12-22'
+          3: 28000
+        1:
+          0: 'a_f2'
+          1: 'receivable'
+          2: '2027-01-19'
+          3: 124540
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit2-k2/eski/test/kilit2-s-t4-1-k-251.test.mjs:52:18)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:21836) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21836) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (3) kilit sonra 30.06'ya GERİ alınmış → A: bağ önceliği (408,00 / 1.117,40; ölçüldü)
+    not ok 3 - (3) kilit sonra 30.06'ya GERİ alınmış → A: bağ önceliği (408,00 / 1.117,40; ölçüldü)
+      ---
+      duration_ms: 3281.910885
+      type: 'test'
+      location: '/dev/shm/kilit2-k2/eski/test/kilit2-s-t4-1-k-251.test.mjs:36:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        a açık kalemler
+        + actual - expected
+        
+          [
+            [
+              'a_f3',
+              'receivable',
+              '2026-12-22',
+        +     28000
+        -     40800
+            ],
+            [
+              'a_f2',
+              'receivable',
+              '2027-01-19',
+        +     124540
+        -     111740
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'a_f3'
+          1: 'receivable'
+          2: '2026-12-22'
+          3: 40800
+        1:
+          0: 'a_f2'
+          1: 'receivable'
+          2: '2027-01-19'
+          3: 111740
+      actual:
+        0:
+          0: 'a_f3'
+          1: 'receivable'
+          2: '2026-12-22'
+          3: 28000
+        1:
+          0: 'a_f2'
+          1: 'receivable'
+          2: '2027-01-19'
+          3: 124540
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit2-k2/eski/test/kilit2-s-t4-1-k-251.test.mjs:52:18)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:21836) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21836) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21836) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21836) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (4) kilit İLERİ alınmış (07.01; bağın tarihi de kilitli) → kilitli dönemin kapanışı değişmez (280,00 / 1.245,40) — kararın sorusunda yok, öneri
+    ok 4 - (4) kilit İLERİ alınmış (07.01; bağın tarihi de kilitli) → kilitli dönemin kapanışı değişmez (280,00 / 1.245,40) — kararın sorusunda yok, öneri
+      ---
+      duration_ms: 3546.789827
+      type: 'test'
+      ...
+# (node:21836) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21836) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (5) kilit kaldırılıp yeniden K'ye konmuş → 280,00 / 1.245,40
+    ok 5 - (5) kilit kaldırılıp yeniden K'ye konmuş → 280,00 / 1.245,40
+      ---
+      duration_ms: 3382.706167
+      type: 'test'
+      ...
+    1..5
+not ok 6 - S-T4-1-K = A — bağın kilit sınırı bağın TARİHİ ve GÜNCEL kilitle (yazım anı değil)
+  ---
+  duration_ms: 16675.796961
+  type: 'suite'
+  location: '/dev/shm/kilit2-k2/eski/test/kilit2-s-t4-1-k-251.test.mjs:34:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:21893) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D3 tur 3 — S-KD-1 = A: düzeltme fişinin düzeltemediği alt defter farkı (cari / alt hesap başına; toplamı 0 olsa da) devri DURDURUR; Kilidi Aç → Yeniden Kilitle ile geçer
+    # Subtest: aynı caride 120 −4.000 / 128 +4.000 (toplam 0): DURDURUR, ileti iki satırı ve çareyi söyler; Kilidi Aç → Yeniden Kilitle (gerçek API) → GEÇER
+    not ok 1 - aynı caride 120 −4.000 / 128 +4.000 (toplam 0): DURDURUR, ileti iki satırı ve çareyi söyler; Kilidi Aç → Yeniden Kilitle (gerçek API) → GEÇER
+      ---
+      duration_ms: 955.649966
+      type: 'test'
+      location: '/dev/shm/kilit2-k2/eski/test/zz-kilit2-yeni-devir-d3-kural.test.mjs:92:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   "Yönetim › Sistem › Dönem Kilidi'nde Kilidi Aç'ı seçin.",
+        +   'Kilidi yeniden 31.12.2026 gününe koyun (Yeniden Kilitle); kilitli dönem güncel kuralla yeniden donar.',
+        -   "Yönetim › Sistem › Dönem Kilidi'nde Kilidi Kaldır'ı seçin.",
+        -   "Sonra Son Kapalı Gün (Dahil) alanına 31.12.2026 yazıp Kilitle'yi seçin; kilitli dönem güncel kuralla yeniden donar.",
+            "Dondurma bitince Ön İzleme'yi yeniden başlatın."
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: "Yönetim › Sistem › Dönem Kilidi'nde Kilidi Kaldır'ı seçin."
+        1: "Sonra Son Kapalı Gün (Dahil) alanına 31.12.2026 yazıp Kilitle'yi seçin; kilitli dönem güncel kuralla yeniden donar."
+        2: "Dondurma bitince Ön İzleme'yi yeniden başlatın."
+      actual:
+        0: "Yönetim › Sistem › Dönem Kilidi'nde Kilidi Aç'ı seçin."
+        1: 'Kilidi yeniden 31.12.2026 gününe koyun (Yeniden Kilitle); kilitli dönem güncel kuralla yeniden donar.'
+        2: "Dondurma bitince Ön İzleme'yi yeniden başlatın."
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit2-k2/eski/test/zz-kilit2-yeni-devir-d3-kural.test.mjs:107:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: iki AYRI caride +4.000 / −4.000 (hesap toplamı 0): DURDURUR (cari başına)
+    ok 2 - iki AYRI caride +4.000 / −4.000 (hesap toplamı 0): DURDURUR (cari başına)
+      ---
+      duration_ms: 1204.512081
+      type: 'test'
+      ...
+    # Subtest: aynı cari, aynı hesap, aynı yılın iki maddesinde +4.000 / −4.000 (kilit günündeki birikim 0): kural farkı DURDURMAZ (yanlış durdurma yok)
+    ok 3 - aynı cari, aynı hesap, aynı yılın iki maddesinde +4.000 / −4.000 (kilit günündeki birikim 0): kural farkı DURDURMAZ (yanlış durdurma yok)
+      ---
+      duration_ms: 680.757303
+      type: 'test'
+      ...
+# (node:21893) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: fark hiç yokken (kilit 31.12.2026, kanca yok): kural farkı DURDURMAZ
+    ok 4 - fark hiç yokken (kilit 31.12.2026, kanca yok): kural farkı DURDURMAZ
+      ---
+      duration_ms: 983.42901
+      type: 'test'
+      ...
+    1..4
+not ok 7 - D3 tur 3 — S-KD-1 = A: düzeltme fişinin düzeltemediği alt defter farkı (cari / alt hesap başına; toplamı 0 olsa da) devri DURDURUR; Kilidi Aç → Yeniden Kilitle ile geçer
+  ---
+  duration_ms: 3825.891668
+  type: 'suite'
+  location: '/dev/shm/kilit2-k2/eski/test/zz-kilit2-yeni-devir-d3-kural.test.mjs:91:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:21893) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D3 tur 3 — S-KD-2 = A: kilit K'de / K'yi aşıyorken ≤K farkının fişi yeni yıla düşer → DURDURUR; kilit geri alınır, fiş eski yılda, eski yılın kârı fiş kadar değişir
+    # Subtest: kilit = 31.12.2026: DURDURUR (fiş 01.01.2027'ye düşüyor); ileti fiş tutarını (3.000,00 TL) ve kâr etkisini söyler; çare (kilit 30.12 → fiş 31.12 → kilit 31.12) → GEÇER, kâr 10.000 → 7.000
+    not ok 1 - kilit = 31.12.2026: DURDURUR (fiş 01.01.2027'ye düşüyor); ileti fiş tutarını (3.000,00 TL) ve kâr etkisini söyler; çare (kilit 30.12 → fiş 31.12 → kilit 31.12) → GEÇER, kâr 10.000 → 7.000
+      ---
+      duration_ms: 1465.437523
+      type: 'test'
+      location: '/dev/shm/kilit2-k2/eski/test/zz-kilit2-yeni-devir-d3-kural.test.mjs:165:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   "Yönetim › Sistem › Dönem Kilidi'nde kilidi 30.12.2026 gününe alın.",
+        -   "Yönetim › Sistem › Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.12.2026 yazıp Kilitle'yi seçin (kilit geriye alınır).",
+            "Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde ön izlemedeki fişi kaydedin (tarihi 31.12.2026, tutarı 3.000,00 TL).",
+        +   "Dönem Kilidi'ni yeniden 31.12.2026 gününe alın.",
+        -   "Dönem Kilidi'nde yeniden Son Kapalı Gün (Dahil) alanına 31.12.2026 yazıp Kilitle'yi seçin.",
+            "Dondurma bitince Ön İzleme'yi yeniden başlatın."
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: "Yönetim › Sistem › Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.12.2026 yazıp Kilitle'yi seçin (kilit geriye alınır)."
+        1: "Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde ön izlemedeki fişi kaydedin (tarihi 31.12.2026, tutarı 3.000,00 TL)."
+        2: "Dönem Kilidi'nde yeniden Son Kapalı Gün (Dahil) alanına 31.12.2026 yazıp Kilitle'yi seçin."
+        3: "Dondurma bitince Ön İzleme'yi yeniden başlatın."
+      actual:
+        0: "Yönetim › Sistem › Dönem Kilidi'nde kilidi 30.12.2026 gününe alın."
+        1: "Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde ön izlemedeki fişi kaydedin (tarihi 31.12.2026, tutarı 3.000,00 TL)."
+        2: "Dönem Kilidi'ni yeniden 31.12.2026 gününe alın."
+        3: "Dondurma bitince Ön İzleme'yi yeniden başlatın."
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit2-k2/eski/test/zz-kilit2-yeni-devir-d3-kural.test.mjs:180:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:21893) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21893) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21893) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21893) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kilit = 31.12.2026 iken fiş YENİ YILA yazılmış (01.01.2027): DURDURUR; Ters Kaydet → kilit 30.12 → fiş 31.12 → kilit 31.12 → GEÇER, kâr 7.000
+    ok 2 - kilit = 31.12.2026 iken fiş YENİ YILA yazılmış (01.01.2027): DURDURUR; Ters Kaydet → kilit 30.12 → fiş 31.12 → kilit 31.12 → GEÇER, kâr 7.000
+      ---
+      duration_ms: 1643.206312
+      type: 'test'
+      ...
+# (node:21893) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kilit K'den ÖNCE (30.06.2026): S-3 iletisi (fiş 01.07.2026, eski yılda) — S-KD-2 değil; fiş yazılınca GEÇER, kâr 7.000
+    ok 3 - kilit K'den ÖNCE (30.06.2026): S-3 iletisi (fiş 01.07.2026, eski yılda) — S-KD-2 değil; fiş yazılınca GEÇER, kâr 7.000
+      ---
+      duration_ms: 1323.344241
+      type: 'test'
+      ...
+    # Subtest: kilit hiç yok: kural farkı tanımsız — DURDURMAZ; kâr canlı türetmeden 7.000
+    ok 4 - kilit hiç yok: kural farkı tanımsız — DURDURMAZ; kâr canlı türetmeden 7.000
+      ---
+      duration_ms: 981.864472
+      type: 'test'
+      ...
+# (node:21893) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kilit K'yi AŞIYOR (15.01.2027), fark ≤K maddede: DURDURUR (fiş 16.01.2027); fark YALNIZ K'den sonraki maddedeyse S-3 genel iletisi
+    not ok 5 - kilit K'yi AŞIYOR (15.01.2027), fark ≤K maddede: DURDURUR (fiş 16.01.2027); fark YALNIZ K'den sonraki maddedeyse S-3 genel iletisi
+      ---
+      duration_ms: 1431.768711
+      type: 'test'
+      location: '/dev/shm/kilit2-k2/eski/test/zz-kilit2-yeni-devir-d3-kural.test.mjs:269:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + "Dönem Kilidi'ni yeniden 15.01.2027 gününe alın."
+        - "Dönem Kilidi'nde yeniden Son Kapalı Gün (Dahil) alanına 15.01.2027 yazıp Kilitle'yi seçin."
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: "Dönem Kilidi'nde yeniden Son Kapalı Gün (Dahil) alanına 15.01.2027 yazıp Kilitle'yi seçin."
+      actual: "Dönem Kilidi'ni yeniden 15.01.2027 gününe alın."
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit2-k2/eski/test/zz-kilit2-yeni-devir-d3-kural.test.mjs:279:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..5
+not ok 8 - D3 tur 3 — S-KD-2 = A: kilit K'de / K'yi aşıyorken ≤K farkının fişi yeni yıla düşer → DURDURUR; kilit geri alınır, fiş eski yılda, eski yılın kârı fiş kadar değişir
+  ---
+  duration_ms: 6846.76938
+  type: 'suite'
+  location: '/dev/shm/kilit2-k2/eski/test/zz-kilit2-yeni-devir-d3-kural.test.mjs:163:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:21893) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21893) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21893) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D3 tur 3 — S-KD-2 GERÇEK eski sürüm verisiyle (ders 17): v2.4.9'un GERÇEK kodunun ürettiği fikstür (surum-2.4.9-s127; kilit 31.12.2025, Excel kartları) — K = 31.12.2025
+    # Subtest: kilit K'de (31.12.2025), kural farkı ≤K maddelerde: DURDURUR 'Kural Farkı Eski Yılda Düzeltilmeli'; ilette yazan fiş tutarı = kilit 30.12.2025'e alınınca Kural Farkı Düzeltme ön izlemesinin tutarı; çare → GEÇER
+    ok 1 - kilit K'de (31.12.2025), kural farkı ≤K maddelerde: DURDURUR 'Kural Farkı Eski Yılda Düzeltilmeli'; ilette yazan fiş tutarı = kilit 30.12.2025'e alınınca Kural Farkı Düzeltme ön izlemesinin tutarı; çare → GEÇER
+      ---
+      duration_ms: 1499.003732
+      type: 'test'
+      ...
+    1..1
+ok 9 - D3 tur 3 — S-KD-2 GERÇEK eski sürüm verisiyle (ders 17): v2.4.9'un GERÇEK kodunun ürettiği fikstür (surum-2.4.9-s127; kilit 31.12.2025, Excel kartları) — K = 31.12.2025
+  ---
+  duration_ms: 2166.98704
+  type: 'suite'
+  ...
+# (node:22048) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: BM-T5-3 — etkin Kural Farkı Düzeltme Fişi varken devirin alt defter iletisi önce Ters Kaydet der
+    # Subtest: alt defter farkı + etkin fiş: 1. adım Ters Kaydet (fiş no + tarih); Kilidi Aç 409; adımlar uygulanınca alt defter farkı kalkar
+    not ok 1 - alt defter farkı + etkin fiş: 1. adım Ters Kaydet (fiş no + tarih); Kilidi Aç 409; adımlar uygulanınca alt defter farkı kalkar
+      ---
+      duration_ms: 1339.7957
+      type: 'test'
+      location: '/dev/shm/kilit2-k2/eski/test/zz-kilit2-yeni-kilit-bm-t5-3-251.test.mjs:31:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   "Önce Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş 2026-000001 (01.12.2026) fişini Ters Kaydet ile geri alın; fiş etkinken kilit açılamaz.",
+        +   "Yönetim › Sistem › Dönem Kilidi'nde Kilidi Aç'ı seçin.",
+        +   'Kilidi yeniden 30.11.2026 gününe koyun (Yeniden Kilitle); kilitli dönem güncel kuralla yeniden donar.',
+        -   "Önce Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş 2026-000001 (01.12.2026) fişini Ters Kaydet ile geri alın; fiş etkinken kilit kaldırılamaz.",
+        -   "Yönetim › Sistem › Dönem Kilidi'nde Kilidi Kaldır'ı seçin.",
+        -   "Sonra Son Kapalı Gün (Dahil) alanına 30.11.2026 yazıp Kilitle'yi seçin; kilitli dönem güncel kuralla yeniden donar.",
+            "Dondurma bitince Ön İzleme'yi yeniden başlatın."
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: "Önce Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş 2026-000001 (01.12.2026) fişini Ters Kaydet ile geri alın; fiş etkinken kilit kaldırılamaz."
+        1: "Yönetim › Sistem › Dönem Kilidi'nde Kilidi Kaldır'ı seçin."
+        2: "Sonra Son Kapalı Gün (Dahil) alanına 30.11.2026 yazıp Kilitle'yi seçin; kilitli dönem güncel kuralla yeniden donar."
+        3: "Dondurma bitince Ön İzleme'yi yeniden başlatın."
+      actual:
+        0: "Önce Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş 2026-000001 (01.12.2026) fişini Ters Kaydet ile geri alın; fiş etkinken kilit açılamaz."
+        1: "Yönetim › Sistem › Dönem Kilidi'nde Kilidi Aç'ı seçin."
+        2: 'Kilidi yeniden 30.11.2026 gününe koyun (Yeniden Kilitle); kilitli dönem güncel kuralla yeniden donar.'
+        3: "Dondurma bitince Ön İzleme'yi yeniden başlatın."
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit2-k2/eski/test/zz-kilit2-yeni-kilit-bm-t5-3-251.test.mjs:70:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..1
+not ok 10 - BM-T5-3 — etkin Kural Farkı Düzeltme Fişi varken devirin alt defter iletisi önce Ters Kaydet der
+  ---
+  duration_ms: 1341.462828
+  type: 'suite'
+  location: '/dev/shm/kilit2-k2/eski/test/zz-kilit2-yeni-kilit-bm-t5-3-251.test.mjs:30:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# \# tohum 11: {"checked":200,"S110":94,"S120":126,"S101":137,"S101kirpma":38,"S99denetlendi":67,"S99fatura":72,"coverBefore":113,"stockCover":222,"bare":95,"partial":102,"targeted":129,"back":84,"own":75} — dışarıda bırakılan sınıf YOK (S110 94, S120 126, S101 ön ödemeli 137, kırpılan + tahsilatlı 38 içeride); denetlenen 200 (S99 sınıfı 67, fatura açığı = net kuyruk 72 fatura)
+# \# tohum 12: {"checked":200,"S110":95,"S120":129,"S101":144,"S101kirpma":42,"S99denetlendi":75,"S99fatura":64,"coverBefore":120,"stockCover":221,"bare":86,"partial":112,"targeted":128,"back":78,"own":85} — dışarıda bırakılan sınıf YOK (S110 95, S120 129, S101 ön ödemeli 144, kırpılan + tahsilatlı 42 içeride); denetlenen 200 (S99 sınıfı 75, fatura açığı = net kuyruk 64 fatura)
+# \# tohum 13: {"checked":200,"S110":94,"S120":126,"S101":138,"S101kirpma":39,"S99denetlendi":66,"S99fatura":76,"coverBefore":114,"stockCover":236,"bare":95,"partial":102,"targeted":123,"back":73,"own":77} — dışarıda bırakılan sınıf YOK (S110 94, S120 126, S101 ön ödemeli 138, kırpılan + tahsilatlı 39 içeride); denetlenen 200 (S99 sınıfı 66, fatura açığı = net kuyruk 76 fatura)
+# Subtest: TYK — vade ve gecikmiş (S1, M1f)
+    # Subtest: S1: vadesiz kalemin vadesi belge günü — o gün gecikmiş DEĞİL, ertesi gün gecikmiş; M1f: vade günü gecikmiş değil
+    ok 1 - S1: vadesiz kalemin vadesi belge günü — o gün gecikmiş DEĞİL, ertesi gün gecikmiş; M1f: vade günü gecikmiş değil
+      ---
+      duration_ms: 4.593151
+      type: 'test'
+      ...
+    # Subtest: gecikmiş: netleşmemiş bağsız ödeme de açık borç kalemidir (EK-1 §1 T-09) — vadesi geçmiş satış gecikmişten kaybolmaz
+    ok 2 - gecikmiş: netleşmemiş bağsız ödeme de açık borç kalemidir (EK-1 §1 T-09) — vadesi geçmiş satış gecikmişten kaybolmaz
+      ---
+      duration_ms: 6.527588
+      type: 'test'
+      ...
+    # Subtest: elle Borç Yaz: Vade Tarihi yoksa belge günü (S1), varsa Vade Tarihi
+    ok 3 - elle Borç Yaz: Vade Tarihi yoksa belge günü (S1), varsa Vade Tarihi
+      ---
+      duration_ms: 0.516606
+      type: 'test'
+      ...
+    1..3
+ok 11 - TYK — vade ve gecikmiş (S1, M1f)
+  ---
+  duration_ms: 12.322098
+  type: 'suite'
+  ...
+# Subtest: TYK — bağsız ödemenin sırası (S2, karar (1), S68)
+    # Subtest: S2: bağsız tahsilat vadesi önce gelen borcu kapatır (belge tarihi değil)
+    ok 1 - S2: bağsız tahsilat vadesi önce gelen borcu kapatır (belge tarihi değil)
+      ---
+      duration_ms: 6.344274
+      type: 'test'
+      ...
+    # Subtest: S2 eşitlikte: aynı vade → belge tarihi → kayıt anı → yazım sırası (giriş sırası ters verilse de aynı — ders 31)
+    ok 2 - S2 eşitlikte: aynı vade → belge tarihi → kayıt anı → yazım sırası (giriş sırası ters verilse de aynı — ders 31)
+      ---
+      duration_ms: 0.637352
+      type: 'test'
+      ...
+    # Subtest: karar (1): ödeme KENDİ tarihinde açık borçlara — sonradan doğan erken vadeli borca kaymaz, kapanmış kalem yeniden açılmaz
+    ok 3 - karar (1): ödeme KENDİ tarihinde açık borçlara — sonradan doğan erken vadeli borca kaymaz, kapanmış kalem yeniden açılmaz
+      ---
+      duration_ms: 0.222038
+      type: 'test'
+      ...
+    # Subtest: karar (1): artan ödeme avanstır, sonra doğan borca doğduğu gün uygulanır
+    ok 4 - karar (1): artan ödeme avanstır, sonra doğan borca doğduğu gün uygulanır
+      ---
+      duration_ms: 0.383662
+      type: 'test'
+      ...
+    # Subtest: karar (1): aynı gün önce borç kalemleri — aynı gün kesilen fatura aynı günkü bağsız tahsilatla kapanır (kayıt anı sonra olsa da)
+    ok 5 - karar (1): aynı gün önce borç kalemleri — aynı gün kesilen fatura aynı günkü bağsız tahsilatla kapanır (kayıt anı sonra olsa da)
+      ---
+      duration_ms: 0.348974
+      type: 'test'
+      ...
+    # Subtest: S68: bizim bağlamadan yaptığımız ödeme vadesi en önce gelen alacak kalemini kapatır (iki yön)
+    ok 6 - S68: bizim bağlamadan yaptığımız ödeme vadesi en önce gelen alacak kalemini kapatır (iki yön)
+      ---
+      duration_ms: 0.373413
+      type: 'test'
+      ...
+    1..6
+ok 12 - TYK — bağsız ödemenin sırası (S2, karar (1), S68)
+  ---
+  duration_ms: 8.72227
+  type: 'suite'
+  ...
+# Subtest: TYK — bağlar (karar (2), (3))
+    # Subtest: karar (2): bağ hedefini her durumda kapatır; hedefi önceden kapatmış bağsız ödeme serbest kalır ve kendi tarihinde yeniden dağılır
+    ok 1 - karar (2): bağ hedefini her durumda kapatır; hedefi önceden kapatmış bağsız ödeme serbest kalır ve kendi tarihinde yeniden dağılır
+      ---
+      duration_ms: 0.461889
+      type: 'test'
+      ...
+    # Subtest: karar (3): kilitli dönemde bağsız kapanmış kalem kilitten sonraki bağla yeniden açılmaz; bağ bağsız gibi dağılır (kapatanlarda 'locked')
+    ok 2 - karar (3): kilitli dönemde bağsız kapanmış kalem kilitten sonraki bağla yeniden açılmaz; bağ bağsız gibi dağılır (kapatanlarda 'locked')
+      ---
+      duration_ms: 5.261302
+      type: 'test'
+      ...
+    # Subtest: lockAtOf: yazım anındaki kilit; kilit sonradan ilerlese de eski kaydın kilidi değişmez (S19)
+    ok 3 - lockAtOf: yazım anındaki kilit; kilit sonradan ilerlese de eski kaydın kilidi değişmez (S19)
+      ---
+      duration_ms: 0.170957
+      type: 'test'
+      ...
+    1..3
+ok 13 - TYK — bağlar (karar (2), (3))
+  ---
+  duration_ms: 6.025359
+  type: 'suite'
+  ...
+# Subtest: TYK — karşılıksız (S8, S11, S18, S19)
+    # Subtest: S8: evrakın kapattığı fatura karşılıksızla yeniden açılır, KENDİ vadesine kadar gecikmez
+    ok 1 - S8: evrakın kapattığı fatura karşılıksızla yeniden açılır, KENDİ vadesine kadar gecikmez
+      ---
+      duration_ms: 0.320471
+      type: 'test'
+      ...
+    # Subtest: S11 / S19: evrak kilitli dönemde alındı, karşılıksız kilitten sonra yazıldı → kapanış değişmez, karşılıksız ayrı borç (vade = karşılıksız günü)
+    ok 2 - S11 / S19: evrak kilitli dönemde alındı, karşılıksız kilitten sonra yazıldı → kapanış değişmez, karşılıksız ayrı borç (vade = karşılıksız günü)
+      ---
+      duration_ms: 0.479338
+      type: 'test'
+      ...
+    # Subtest: S18: kilitli dönemde alınıp dağılmamış (avans) evrak karşılıksız dönerse evrakın TAMAMI ayrı borç
+    ok 3 - S18: kilitli dönemde alınıp dağılmamış (avans) evrak karşılıksız dönerse evrakın TAMAMI ayrı borç
+      ---
+      duration_ms: 0.297797
+      type: 'test'
+      ...
+    # Subtest: S19: kilit karşılıksızdan SONRA ilerlerse karar değişmez (karşılıksız yazıldığında kilit yoktu → UX18 netleşmesi)
+    ok 4 - S19: kilit karşılıksızdan SONRA ilerlerse karar değişmez (karşılıksız yazıldığında kilit yoktu → UX18 netleşmesi)
+      ---
+      duration_ms: 0.189333
+      type: 'test'
+      ...
+    1..4
+ok 14 - TYK — karşılıksız (S8, S11, S18, S19)
+  ---
+  duration_ms: 1.455896
+  type: 'suite'
+  ...
+# Subtest: TYK — taksit kartları (S50, M1a, M1e, K8-3)
+    # Subtest: S50 + K8-3: kart seçilmeden alınan tahsilat ayrı kartın taksitlerini de S2 sırasıyla kapatır (vadesi gelmemiş taksit dahil)
+    ok 1 - S50 + K8-3: kart seçilmeden alınan tahsilat ayrı kartın taksitlerini de S2 sırasıyla kapatır (vadesi gelmemiş taksit dahil)
+      ---
+      duration_ms: 1.205761
+      type: 'test'
+      ...
+    # Subtest: M1e: kart tahsilatı kartın vadesi ilk gelen açık taksitini kapatır; kart ile alttaki borç birlikte sayılmaz (Σ kalem = bakiye)
+    ok 2 - M1e: kart tahsilatı kartın vadesi ilk gelen açık taksitini kapatır; kart ile alttaki borç birlikte sayılmaz (Σ kalem = bakiye)
+      ---
+      duration_ms: 4.641285
+      type: 'test'
+      ...
+    # Subtest: M1e + K8-3: Mevcut Borç kartı açıldığı an açık borçları S2 sırasıyla tüketir (en yeniden değil)
+    ok 3 - M1e + K8-3: Mevcut Borç kartı açıldığı an açık borçları S2 sırasıyla tüketir (en yeniden değil)
+      ---
+      duration_ms: 1.761335
+      type: 'test'
+      ...
+    # Subtest: M1e kapsamı: karttan SONRA kaydedilen borç (aynı gün) kartın içinde değildir; aynı gün karttan ÖNCE kaydedilen ödeme önce kapatır
+    ok 4 - M1e kapsamı: karttan SONRA kaydedilen borç (aynı gün) kartın içinde değildir; aynı gün karttan ÖNCE kaydedilen ödeme önce kapatır
+      ---
+      duration_ms: 0.984098
+      type: 'test'
+      ...
+    # Subtest: M1e kapsamı: kart açıldığında portföyde olan evrak sonradan karşılıksız dönerse kartın kapsamı DEĞİŞMEZ; yeniden açılan fatura kartın dışında (UX18 T17 (i))
+    ok 5 - M1e kapsamı: kart açıldığında portföyde olan evrak sonradan karşılıksız dönerse kartın kapsamı DEĞİŞMEZ; yeniden açılan fatura kartın dışında (UX18 T17 (i))
+      ---
+      duration_ms: 4.954779
+      type: 'test'
+      ...
+    # Subtest: M1a / S50: taksitli faturanın kendi kartının taksitleri de tek kuyrukta — bağsız tahsilat vadesi gelmiş taksiti kapatır
+    ok 6 - M1a / S50: taksitli faturanın kendi kartının taksitleri de tek kuyrukta — bağsız tahsilat vadesi gelmiş taksiti kapatır
+      ---
+      duration_ms: 1.049917
+      type: 'test'
+      ...
+    # Subtest: karar (3) × v2.0.24: kilitten önceki bağsız avans varken kilitten sonraki kart tahsilatı taksitli faturayı KAPATIR (fatura durumu); net görünümde karar (3) aynen
+    ok 7 - karar (3) × v2.0.24: kilitten önceki bağsız avans varken kilitten sonraki kart tahsilatı taksitli faturayı KAPATIR (fatura durumu); net görünümde karar (3) aynen
+      ---
+      duration_ms: 1.440839
+      type: 'test'
+      ...
+    1..7
+ok 15 - TYK — taksit kartları (S50, M1a, M1e, K8-3)
+  ---
+  duration_ms: 16.434125
+  type: 'suite'
+  ...
+# Subtest: TYK — netleşme (karar (5)) ve fatura durumu
+    # Subtest: karar (5) A (EK-2 S9 örneği): 10.000 vadesi geçmiş + 5.000 vadesi gelmemiş satış, 6.000 alış → gecikmiş 4.000; fatura durumu Açık kalır
+    ok 1 - karar (5) A (EK-2 S9 örneği): 10.000 vadesi geçmiş + 5.000 vadesi gelmemiş satış, 6.000 alış → gecikmiş 4.000; fatura durumu Açık kalır
+      ---
+      duration_ms: 0.844898
+      type: 'test'
+      ...
+    # Subtest: bize alacaklı kişi (alış > satış): gecikmiş 0
+    ok 2 - bize alacaklı kişi (alış > satış): gecikmiş 0
+      ---
+      duration_ms: 4.487682
+      type: 'test'
+      ...
+    # Subtest: Mahsup Et iki faturayı birlikte kapatır (fatura durumu)
+    ok 3 - Mahsup Et iki faturayı birlikte kapatır (fatura durumu)
+      ---
+      duration_ms: 0.378336
+      type: 'test'
+      ...
+    # Subtest: elle Alacak Yaz satış borcuna net görünümde kendi tarihinde uygulanır (Kalan net); fatura durumu değişmez
+    ok 4 - elle Alacak Yaz satış borcuna net görünümde kendi tarihinde uygulanır (Kalan net); fatura durumu değişmez
+      ---
+      duration_ms: 0.223702
+      type: 'test'
+      ...
+    1..4
+ok 16 - TYK — netleşme (karar (5)) ve fatura durumu
+  ---
+  duration_ms: 6.121556
+  type: 'suite'
+  ...
+# Subtest: TYK — şüpheli kuyruğu (M13, S3)
+    # Subtest: açık şüpheli kaydın kalanı gecikmişe girmez; kalem listede görünür (şüpheli tutarı ayrı alan)
+    ok 1 - açık şüpheli kaydın kalanı gecikmişe girmez; kalem listede görünür (şüpheli tutarı ayrı alan)
+      ---
+      duration_ms: 0.26791
+      type: 'test'
+      ...
+    1..1
+ok 17 - TYK — şüpheli kuyruğu (M13, S3)
+  ---
+  duration_ms: 0.319452
+  type: 'suite'
+  ...
+# Subtest: TYK — takvim kalemi (S67, S69, Y3-1, K6.3)
+    # Subtest: S67 / S69: vadesi geçmiş borç + ileri tarihli söz → kalem söz gününde, Gecikmiş, gün sayısı vadeden
+    ok 1 - S67 / S69: vadesi geçmiş borç + ileri tarihli söz → kalem söz gününde, Gecikmiş, gün sayısı vadeden
+      ---
+      duration_ms: 0.234571
+      type: 'test'
+      ...
+    # Subtest: Y3-1: söz VADEDEN ÖNCE ve ikisi de geçmişse gün sayısı sözden; vade geçmemişse K6.3 (söz günü)
+    ok 2 - Y3-1: söz VADEDEN ÖNCE ve ikisi de geçmişse gün sayısı sözden; vade geçmemişse K6.3 (söz günü)
+      ---
+      duration_ms: 0.081266
+      type: 'test'
+      ...
+    1..2
+ok 18 - TYK — takvim kalemi (S67, S69, Y3-1, K6.3)
+  ---
+  duration_ms: 0.390678
+  type: 'suite'
+  ...
+# Subtest: TYK — değişmezler (tohumlu rastgele, 500 olay × 4 tohum)
+    # Subtest: tohum 1: 0 ≤ gecikmiş ≤ max(0, CH); Σ açık borç − Σ açık alacak = CH; iki taraf birden açık değil; girdi sırası sonucu değiştirmez
+    ok 1 - tohum 1: 0 ≤ gecikmiş ≤ max(0, CH); Σ açık borç − Σ açık alacak = CH; iki taraf birden açık değil; girdi sırası sonucu değiştirmez
+      ---
+      duration_ms: 66.144185
+      type: 'test'
+      ...
+    # Subtest: tohum 2: 0 ≤ gecikmiş ≤ max(0, CH); Σ açık borç − Σ açık alacak = CH; iki taraf birden açık değil; girdi sırası sonucu değiştirmez
+    ok 2 - tohum 2: 0 ≤ gecikmiş ≤ max(0, CH); Σ açık borç − Σ açık alacak = CH; iki taraf birden açık değil; girdi sırası sonucu değiştirmez
+      ---
+      duration_ms: 52.826719
+      type: 'test'
+      ...
+    # Subtest: tohum 3: 0 ≤ gecikmiş ≤ max(0, CH); Σ açık borç − Σ açık alacak = CH; iki taraf birden açık değil; girdi sırası sonucu değiştirmez
+    ok 3 - tohum 3: 0 ≤ gecikmiş ≤ max(0, CH); Σ açık borç − Σ açık alacak = CH; iki taraf birden açık değil; girdi sırası sonucu değiştirmez
+      ---
+      duration_ms: 47.44649
+      type: 'test'
+      ...
+    # Subtest: tohum 4: 0 ≤ gecikmiş ≤ max(0, CH); Σ açık borç − Σ açık alacak = CH; iki taraf birden açık değil; girdi sırası sonucu değiştirmez
+    ok 4 - tohum 4: 0 ≤ gecikmiş ≤ max(0, CH); Σ açık borç − Σ açık alacak = CH; iki taraf birden açık değil; girdi sırası sonucu değiştirmez
+      ---
+      duration_ms: 34.119315
+      type: 'test'
+      ...
+    1..4
+ok 19 - TYK — değişmezler (tohumlu rastgele, 500 olay × 4 tohum)
+  ---
+  duration_ms: 200.830136
+  type: 'suite'
+  ...
+# Subtest: TYK tur 2a — Y-1: Kayıt Tarihi borçtan ÖNCE olan Mevcut Borç kartı borcu tüketir (v2.4.9; M1e)
+    # Subtest: stoktan veresiye satış → taksitlendir (kartın Kayıt Tarihi carinin Kayıt Tarihi): taksitler 500 / 500, gecikmiş 500 (önceden kart 'Bitti', gecikmiş 1.000)
+    ok 1 - stoktan veresiye satış → taksitlendir (kartın Kayıt Tarihi carinin Kayıt Tarihi): taksitler 500 / 500, gecikmiş 500 (önceden kart 'Bitti', gecikmiş 1.000)
+      ---
+      duration_ms: 5.456956
+      type: 'test'
+      ...
+    # Subtest: elle geriye tarihli kart (Kayıt Tarihi Borç Yaz'dan önce) aynı; Kayıt Tarihi borçtan SONRA olan kart (kontrol) aynı sonuç
+    ok 2 - elle geriye tarihli kart (Kayıt Tarihi Borç Yaz'dan önce) aynı; Kayıt Tarihi borçtan SONRA olan kart (kontrol) aynı sonuç
+      ---
+      duration_ms: 0.613284
+      type: 'test'
+      ...
+    # Subtest: karttan sonra yazılan tahsilat taksiti kapatır (kartın açılış günü tükettiği borcun günü): [200, 500], gecikmiş 200
+    ok 3 - karttan sonra yazılan tahsilat taksiti kapatır (kartın açılış günü tükettiği borcun günü): [200, 500], gecikmiş 200
+      ---
+      duration_ms: 0.459221
+      type: 'test'
+      ...
+    # Subtest: kartın anında bilinen avans: kart açıldığı an açık kalanı (800) tüketir → taksitler 400 / 400, gecikmiş 400
+    ok 4 - kartın anında bilinen avans: kart açıldığı an açık kalanı (800) tüketir → taksitler 400 / 400, gecikmiş 400
+      ---
+      duration_ms: 0.448572
+      type: 'test'
+      ...
+    1..4
+ok 20 - TYK tur 2a — Y-1: Kayıt Tarihi borçtan ÖNCE olan Mevcut Borç kartı borcu tüketir (v2.4.9; M1e)
+  ---
+  duration_ms: 7.181936
+  type: 'suite'
+  ...
+# Subtest: TYK tur 2a — O-1: karar (3) düzeltmeyle kurulan bağ = yeni kayıtla kurulan (2.5.1'den bağın TARİHİ + GÜNCEL kilit — S-T4-1-K = A)
+    # Subtest: bağ kilitten sonra düzeltmeyle kuruldu → kilit uygulanır: gecikmiş 0, F3 'kilitli dönemde kapanmıştı'
+    ok 1 - bağ kilitten sonra düzeltmeyle kuruldu → kilit uygulanır: gecikmiş 0, F3 'kilitli dönemde kapanmıştı'
+      ---
+      duration_ms: 0.434344
+      type: 'test'
+      ...
+    # Subtest: bağ kilitten önce kuruldu (düzeltme yok), tarihi kilitten SONRA → S-T4-1-K = A: kural yine uygulanır (gecikmiş 0); tarihi kilidin İÇİNDE → bağ geçerli (F3 300 gecikmiş)
+    not ok 2 - bağ kilitten önce kuruldu (düzeltme yok), tarihi kilitten SONRA → S-T4-1-K = A: kural yine uygulanır (gecikmiş 0); tarihi kilidin İÇİNDE → bağ geçerli (F3 300 gecikmiş)
+      ---
+      duration_ms: 0.958678
+      type: 'test'
+      location: '/dev/shm/kilit2-k2/eski/test/zz-kilit2-yeni-tyk-250.test.mjs:425:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        300 !== 0
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 0
+      actual: 300
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit2-k2/eski/test/zz-kilit2-yeni-tyk-250.test.mjs:427:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: lockAtOf: kilitle AYNI anda yazılan kayıt kilidi görür (B12; durağan saat — yaşayan mutant N02)
+    ok 3 - lockAtOf: kilitle AYNI anda yazılan kayıt kilidi görür (B12; durağan saat — yaşayan mutant N02)
+      ---
+      duration_ms: 0.152224
+      type: 'test'
+      ...
+    1..3
+not ok 21 - TYK tur 2a — O-1: karar (3) düzeltmeyle kurulan bağ = yeni kayıtla kurulan (2.5.1'den bağın TARİHİ + GÜNCEL kilit — S-T4-1-K = A)
+  ---
+  duration_ms: 1.681272
+  type: 'suite'
+  location: '/dev/shm/kilit2-k2/eski/test/zz-kilit2-yeni-tyk-250.test.mjs:406:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: TYK tur 2a — 'Hangi Taksite' bağı (karar (2)) ve O-3 kart kalemleri
+    # Subtest: bağlı tahsilat önce KENDİ taksitini kapatır; taksitini aşan kısmı vade sırasıyla (kartın kendi hesabıyla aynı)
+    ok 1 - bağlı tahsilat önce KENDİ taksitini kapatır; taksitini aşan kısmı vade sırasıyla (kartın kendi hesabıyla aynı)
+      ---
+      duration_ms: 4.750228
+      type: 'test'
+      ...
+    # Subtest: karar (3): kilitten sonra kurulan / düzeltilen 'Hangi Taksite' bağı kilitli dönemde bağsız kapanmış taksiti yeniden açmaz
+    ok 2 - karar (3): kilitten sonra kurulan / düzeltilen 'Hangi Taksite' bağı kilitli dönemde bağsız kapanmış taksiti yeniden açmaz
+      ---
+      duration_ms: 0.782469
+      type: 'test'
+      ...
+    # Subtest: O-3: taksitlere bölünmemiş kalan ('rest') ve Taksit İadesi ('back') kart kalemi olarak — vade ve kalanla
+    ok 3 - O-3: taksitlere bölünmemiş kalan ('rest') ve Taksit İadesi ('back') kart kalemi olarak — vade ve kalanla
+      ---
+      duration_ms: 0.571103
+      type: 'test'
+      ...
+    # Subtest: M13: şüpheli kuyruğu önce kayıt gününe kadar doğmuş kalemlerden — sonra doğan erken vadeli kalem ilk geçişte alınmaz (N06)
+    ok 4 - M13: şüpheli kuyruğu önce kayıt gününe kadar doğmuş kalemlerden — sonra doğan erken vadeli kalem ilk geçişte alınmaz (N06)
+      ---
+      duration_ms: 0.250024
+      type: 'test'
+      ...
+    # Subtest: bağlı tahsilattan çok iade / karşılıksız ters kaydı bağlı payı EN YENİ taksitten geriye geri alır (Taksit İadesi kalemi değil)
+    ok 5 - bağlı tahsilattan çok iade / karşılıksız ters kaydı bağlı payı EN YENİ taksitten geriye geri alır (Taksit İadesi kalemi değil)
+      ---
+      duration_ms: 0.585103
+      type: 'test'
+      ...
+    # Subtest: rastgele kartlar (tohum 21–23 × 150): kuyruğun taksit kalanları = kartın kendi hesabı (allocate)
+    ok 6 - rastgele kartlar (tohum 21–23 × 150): kuyruğun taksit kalanları = kartın kendi hesabı (allocate)
+      ---
+      duration_ms: 96.070904
+      type: 'test'
+      ...
+    1..6
+ok 22 - TYK tur 2a — 'Hangi Taksite' bağı (karar (2)) ve O-3 kart kalemleri
+  ---
+  duration_ms: 103.213016
+  type: 'suite'
+  ...
+# Subtest: TYK tur 2a — değişmez: kalemler toplamı = cari bakiyesi (kartlı, tohumlu rastgele)
+    # Subtest: tohum 11: 200 cari × 22 olay — Σ kalem = bakiye (S99 / S101 / S110 / S120 içeride); karşı yönsüz caride fatura açığı = net kuyruk
+    ok 1 - tohum 11: 200 cari × 22 olay — Σ kalem = bakiye (S99 / S101 / S110 / S120 içeride); karşı yönsüz caride fatura açığı = net kuyruk
+      ---
+      duration_ms: 674.506903
+      type: 'test'
+      ...
+    # Subtest: tohum 12: 200 cari × 22 olay — Σ kalem = bakiye (S99 / S101 / S110 / S120 içeride); karşı yönsüz caride fatura açığı = net kuyruk
+    ok 2 - tohum 12: 200 cari × 22 olay — Σ kalem = bakiye (S99 / S101 / S110 / S120 içeride); karşı yönsüz caride fatura açığı = net kuyruk
+      ---
+      duration_ms: 405.751019
+      type: 'test'
+      ...
+    # Subtest: tohum 13: 200 cari × 22 olay — Σ kalem = bakiye (S99 / S101 / S110 / S120 içeride); karşı yönsüz caride fatura açığı = net kuyruk
+    ok 3 - tohum 13: 200 cari × 22 olay — Σ kalem = bakiye (S99 / S101 / S110 / S120 içeride); karşı yönsüz caride fatura açığı = net kuyruk
+      ---
+      duration_ms: 421.284769
+      type: 'test'
+      ...
+    1..3
+ok 23 - TYK tur 2a — değişmez: kalemler toplamı = cari bakiyesi (kartlı, tohumlu rastgele)
+  ---
+  duration_ms: 1501.731009
+  type: 'suite'
+  ...
+# \# kilit izli değişmez: {"cari":25000,"kilitli":1504,"olcum":201,"taksitli":34511} (kilitli = kilit izinin kalemleri değiştirdiği cari; olcum = ön ödeme ölçümlü cari)
+# Subtest: 2.5.0 UD — dönem kilidi izi olan caride Mevcut Borç kartı: kalemler toplamı = bakiye
+    # Subtest: tohum 3'ün en küçük örneği: Σ kalem = bakiye 211.719,68; F2'nin açığı bakiye kadar; C2'nin taksiti Ödendi (taşıdığı borç bağsız parayla kapanmıştı — S101)
+    ok 1 - tohum 3'ün en küçük örneği: Σ kalem = bakiye 211.719,68; F2'nin açığı bakiye kadar; C2'nin taksiti Ödendi (taşıdığı borç bağsız parayla kapanmıştı — S101)
+      ---
+      duration_ms: 18.306034
+      type: 'test'
+      ...
+    # Subtest: aynı satırlar kilit izi OLMADAN: sonuç kilitliyle aynı (Σ kalem = bakiye, F2 211.719,68, C2 Ödendi)
+    ok 2 - aynı satırlar kilit izi OLMADAN: sonuç kilitliyle aynı (Σ kalem = bakiye, F2 211.719,68, C2 Ödendi)
+      ---
+      duration_ms: 2.37251
+      type: 'test'
+      ...
+    1..2
+ok 24 - 2.5.0 UD — dönem kilidi izi olan caride Mevcut Borç kartı: kalemler toplamı = bakiye
+  ---
+  duration_ms: 21.502068
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 UD — kilit sınırı sınırlı geçişte gerçek kapanışa iner: taksitli faturanın açığı kartın kendi kalanını aşmaz
+    # Subtest: tohum 6'nın en küçük örneği (34 satır): fatura açığı ≤ kartın kendi kalanı 781,40; Σ kalem = bakiye; kilit izi olmadan da aynı tavan
+    ok 1 - tohum 6'nın en küçük örneği (34 satır): fatura açığı ≤ kartın kendi kalanı 781,40; Σ kalem = bakiye; kilit izi olmadan da aynı tavan
+      ---
+      duration_ms: 6.673935
+      type: 'test'
+      ...
+    1..1
+ok 25 - 2.5.0 UD — kilit sınırı sınırlı geçişte gerçek kapanışa iner: taksitli faturanın açığı kartın kendi kalanını aşmaz
+  ---
+  duration_ms: 6.837816
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 UD — değişmez: kilit izli rastgele üretici, 100 tohum × 250 cari (25.000 cari)
+    # Subtest: tohum 7000–7009: 10 × 250 cari — Σ kalem = bakiye
+    ok 1 - tohum 7000–7009: 10 × 250 cari — Σ kalem = bakiye
+      ---
+      duration_ms: 1987.609778
+      type: 'test'
+      ...
+    # Subtest: tohum 7010–7019: 10 × 250 cari — Σ kalem = bakiye
+    ok 2 - tohum 7010–7019: 10 × 250 cari — Σ kalem = bakiye
+      ---
+      duration_ms: 1229.39645
+      type: 'test'
+      ...
+    # Subtest: tohum 7020–7029: 10 × 250 cari — Σ kalem = bakiye
+    ok 3 - tohum 7020–7029: 10 × 250 cari — Σ kalem = bakiye
+      ---
+      duration_ms: 1112.628754
+      type: 'test'
+      ...
+    # Subtest: tohum 7030–7039: 10 × 250 cari — Σ kalem = bakiye
+    ok 4 - tohum 7030–7039: 10 × 250 cari — Σ kalem = bakiye
+      ---
+      duration_ms: 1136.780022
+      type: 'test'
+      ...
+    # Subtest: tohum 7040–7049: 10 × 250 cari — Σ kalem = bakiye
+    ok 5 - tohum 7040–7049: 10 × 250 cari — Σ kalem = bakiye
+      ---
+      duration_ms: 1090.252226
+      type: 'test'
+      ...
+    # Subtest: tohum 7050–7059: 10 × 250 cari — Σ kalem = bakiye
+    ok 6 - tohum 7050–7059: 10 × 250 cari — Σ kalem = bakiye
+      ---
+      duration_ms: 1169.539783
+      type: 'test'
+      ...
+    # Subtest: tohum 7060–7069: 10 × 250 cari — Σ kalem = bakiye
+    ok 7 - tohum 7060–7069: 10 × 250 cari — Σ kalem = bakiye
+      ---
+      duration_ms: 1056.40834
+      type: 'test'
+      ...
+    # Subtest: tohum 7070–7079: 10 × 250 cari — Σ kalem = bakiye
+    ok 8 - tohum 7070–7079: 10 × 250 cari — Σ kalem = bakiye
+      ---
+      duration_ms: 1196.012134
+      type: 'test'
+      ...
+    # Subtest: tohum 7080–7089: 10 × 250 cari — Σ kalem = bakiye
+    ok 9 - tohum 7080–7089: 10 × 250 cari — Σ kalem = bakiye
+      ---
+      duration_ms: 1403.998766
+      type: 'test'
+      ...
+    # Subtest: tohum 7090–7099: 10 × 250 cari — Σ kalem = bakiye
+    ok 10 - tohum 7090–7099: 10 × 250 cari — Σ kalem = bakiye
+      ---
+      duration_ms: 1082.474059
+      type: 'test'
+      ...
+    # Subtest: üretici sınıfı gördü: kilidin kalemleri değiştirdiği ve ön ödeme ölçümü yapılan cariler üretildi
+    ok 11 - üretici sınıfı gördü: kilidin kalemleri değiştirdiği ve ön ödeme ölçümü yapılan cariler üretildi
+      ---
+      duration_ms: 0.947415
+      type: 'test'
+      ...
+    1..11
+ok 26 - 2.5.0 UD — değişmez: kilit izli rastgele üretici, 100 tohum × 250 cari (25.000 cari)
+  ---
+  duration_ms: 12466.860018
+  type: 'suite'
+  ...
+1..26
+# tests 103
+# suites 26
+# pass 77
+# fail 26
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 37859.622748

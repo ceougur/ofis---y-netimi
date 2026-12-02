@@ -1,0 +1,26 @@
+{
+  "aciklama": "2.5.1 KİLİT PAKETİ — v2.5.0'ın GERÇEK kodu ↔ yeni kod, aynı veri (v2.5.0'ın API'siyle üretilmiş; test/kilit-v250-sinif.mjs). Burada yazılı olmayan her fark BAŞARISIZ; yazılı olan fark gerçekten çıkmalı ve yeni kod kararın sayısını (fikstürün EXPECTED'ı) vermeli (ders 53 (b)). 2.5.1 KİLİT PAKETİ TUR 2: 'sonradan' kipi (v2.5.0 kilitsiz üretir, bağlardan sonra kilidi koyar — S-T4-1-K = A) ve 'pos' kilitsiz biçimleri (S-SUR-1 = B) eklendi.",
+  "kilitli": {
+    "a": "S-T4-1 = A — iade (bağlı) + bağsız tahsilatla kilitli dönemde tam kapanmış fatura; v2.5.0 bağ 128,00'i faturaya yazıp havalenin payını kaydırıyordu (408,00 / 1.117,40 → 280,00 / 1.245,40)",
+    "cb": "S-T4-1 = A — kısmi (kilit anında açık 50), bağ 150 açıktan büyük; v2.5.0 bağın tamamını faturaya yazıyordu",
+    "c2": "S-T4-1 = A — kısmi, aynı faturaya iki bağ (30 + 30 > açık 50)",
+    "e": "S-T4-1 = A — ödenecek yönü (alış faturası iade + bağsız Ödeme); NET görünümde ters kapanış ölçülmüyordu",
+    "e2": "S-T4-1 = A — ödenecek yönü iadesiz; NET görünümde ters kapanış ölçülmüyordu (fatura durumu v2.5.0'da da doğruydu)",
+    "g": "S-T4-1 = A — a ile aynı, aynı gün iki bağ"
+  },
+  "kilitsiz": {},
+  "pos": {
+    "kilitsiz-tam": "S-SUR-1 = B — POS İşlemleri iadesi iade edilen tahsilatı azaltır, F1 10,00 kendi vadesiyle (15.12) açılır; v2.5.0 iadeyi ayrı kalem (vade iade günü) yapıyordu",
+    "kilitsiz-bağlı": "S-SUR-1 = B — aynı, POS tahsilatı faturaya bağlı",
+    "kilitsiz-kısmi": "S-SUR-1 = B — aynı, kısmi POS tahsilatı (300): F1 210,00 kendi vadesiyle"
+  },
+  "sonradan": {
+    "a": "S-T4-1-K = A — bağ kilitten ÖNCE yazılmış (06.01), Dönem Kilidi K sonra (10.01) konmuş; v2.5.0 yazım anındaki kilitle bağ önceliği veriyordu, yeni kod bağın TARİHİ + GÜNCEL kilitle kuralı uygular (408,00 / 1.117,40 → 280,00 / 1.245,40 — kararın sorusundaki 1. satır)",
+    "b": "S-T4-1-K = A — bağ kilitten ÖNCE yazılmış (06.01), Dönem Kilidi K sonra (10.01) konmuş; v2.5.0 yazım anındaki kilitle bağ önceliği veriyordu, yeni kod bağın TARİHİ + GÜNCEL kilitle kuralı uygular (iadesiz: 300,00 / 672,00 → 172,00 / 800,00)",
+    "cb": "S-T4-1-K = A — bağ kilitten ÖNCE yazılmış (06.01), Dönem Kilidi K sonra (10.01) konmuş; v2.5.0 yazım anındaki kilitle bağ önceliği veriyordu, yeni kod bağın TARİHİ + GÜNCEL kilitle kuralı uygular (kısmi, bağ açıktan büyük: F3 300 + F2 900 → F3 200 + F2 1.000)",
+    "c2": "S-T4-1-K = A — bağ kilitten ÖNCE yazılmış (06.01), Dönem Kilidi K sonra (10.01) konmuş; v2.5.0 yazım anındaki kilitle bağ önceliği veriyordu, yeni kod bağın TARİHİ + GÜNCEL kilitle kuralı uygular (kısmi, iki bağ: F3 300 + F2 990 → F3 290 + F2 1.000)",
+    "e": "S-T4-1-K = A — bağ kilitten ÖNCE yazılmış (06.01), Dönem Kilidi K sonra (10.01) konmuş; v2.5.0 yazım anındaki kilitle bağ önceliği veriyordu, yeni kod bağın TARİHİ + GÜNCEL kilitle kuralı uygular (ödenecek yönü: 408,00 / 1.117,40 → 280,00 / 1.245,40)",
+    "e2": "S-T4-1-K = A — bağ kilitten ÖNCE yazılmış (06.01), Dönem Kilidi K sonra (10.01) konmuş; v2.5.0 yazım anındaki kilitle bağ önceliği veriyordu, yeni kod bağın TARİHİ + GÜNCEL kilitle kuralı uygular (ödenecek iadesiz: 300,00 / 672,00 → 172,00 / 800,00)",
+    "g": "S-T4-1-K = A — bağ kilitten ÖNCE yazılmış (06.01), Dönem Kilidi K sonra (10.01) konmuş; v2.5.0 yazım anındaki kilitle bağ önceliği veriyordu, yeni kod bağın TARİHİ + GÜNCEL kilitle kuralı uygular (aynı gün iki bağ: a ile aynı sayılar)"
+  }
+}
