@@ -1,0 +1,184 @@
+TAP version 13
+# (node:12971) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.2 KDV-7 — S-DKA-1 öneri A: Temmuz (kayıtsız) atlanır, Ağustos mahsup; arada Şubat alışı İptal Et (bugün 03.09.2026)
+    # Subtest: fişler (veri tabanı): Ocak–Haziran 1.000 / 500 / 200 / 500 / 300 / 100; Ağustos 0 / 700 / 0 (391 200 − (191 0 − 500)); mizan 360 alacak 3.300 (fiş / defter DEĞİŞMEDİ)
+    ok 1 - fişler (veri tabanı): Ocak–Haziran 1.000 / 500 / 200 / 500 / 300 / 100; Ağustos 0 / 700 / 0 (391 200 − (191 0 − 500)); mizan 360 alacak 3.300 (fiş / defter DEĞİŞMEDİ)
+      ---
+      duration_ms: 34.831272
+      type: 'test'
+      ...
+    # Subtest: rapor = fiş: Temmuz 0 / 0 / 0 (adım yok — taban 0 / 500 / 0), Ağustos 0 / 700 / 0 + 'Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026)' 500 (taban 200); not yok
+    ok 2 - rapor = fiş: Temmuz 0 / 0 / 0 (adım yok — taban 0 / 500 / 0), Ağustos 0 / 700 / 0 + 'Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026)' 500 (taban 200); not yok
+      ---
+      duration_ms: 271.094307
+      type: 'test'
+      ...
+    # Subtest: dönem seçenekleri: Temmuz–Ağustos 700, Üçüncü Çeyrek 700, Bu Yıl 3.300 = 391 4.600 − 191 1.300, Tüm Zamanlar 3.300; satır Ağustos'ta; ekran = PDF = Excel
+    ok 3 - dönem seçenekleri: Temmuz–Ağustos 700, Üçüncü Çeyrek 700, Bu Yıl 3.300 = 391 4.600 − 191 1.300, Tüm Zamanlar 3.300; satır Ağustos'ta; ekran = PDF = Excel
+      ---
+      duration_ms: 327.091678
+      type: 'test'
+      ...
+# (node:12971) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: Dönem Kilidi Temmuz'u kapsıyor (31.07): sayılar AYNEN; Ağustos Ters Kaydet → Temmuz azalışı alır (zincirde son fişten sonraki ilk ay) → Ağustos yeniden mahsup 700 = önce
+    ok 4 - Dönem Kilidi Temmuz'u kapsıyor (31.07): sayılar AYNEN; Ağustos Ters Kaydet → Temmuz azalışı alır (zincirde son fişten sonraki ilk ay) → Ağustos yeniden mahsup 700 = önce
+      ---
+      duration_ms: 615.392558
+      type: 'test'
+      ...
+    # Subtest: 002: iki ardışık kayıtsız ay (Mart, Nisan) atlanır → Mayıs fişi 0 / 700 / 0 = rapor; Mart ve Nisan 0 / 0 / 0; 001'e karışmaz
+    ok 5 - 002: iki ardışık kayıtsız ay (Mart, Nisan) atlanır → Mayıs fişi 0 / 700 / 0 = rapor; Mart ve Nisan 0 / 0 / 0; 001'e karışmaz
+      ---
+      duration_ms: 29.219831
+      type: 'test'
+      ...
+    1..5
+ok 1 - 2.5.2 KDV-7 — S-DKA-1 öneri A: Temmuz (kayıtsız) atlanır, Ağustos mahsup; arada Şubat alışı İptal Et (bugün 03.09.2026)
+  ---
+  duration_ms: 3463.184195
+  type: 'suite'
+  ...
+# Subtest: 2.5.2 KDV-7 — DÜŞÜK (1): ayın son günü (31.08) bütün aylar mahsuplu, sonra Şubat alışı İptal Et
+    # Subtest: fişler Ocak–Ağustos 1.000 / 500 / 200 / 500 / 300 / 100 / 500 / 200 (Ağustos mahsubu 31.08'de)
+    ok 1 - fişler Ocak–Ağustos 1.000 / 500 / 200 / 500 / 300 / 100 / 500 / 200 (Ağustos mahsubu 31.08'de)
+      ---
+      duration_ms: 0.538603
+      type: 'test'
+      ...
+    # Subtest: 31.08: Bu Yıl Ödenecek 3.800 = 391 5.100 − 191 1.300 (taban 3.300 — ertesi güne kadar eksik); Eylül satırı 500 = Eylül ön izlemesi
+    not ok 2 - 31.08: Bu Yıl Ödenecek 3.800 = 391 5.100 − 191 1.300 (taban 3.300 — ertesi güne kadar eksik); Eylül satırı 500 = Eylül ön izlemesi
+      ---
+      duration_ms: 11.784817
+      type: 'test'
+      location: '/dev/shm/kdv7-t/mut/test/kdv-ozeti-kayitsiz-atlama-252.test.mjs:275:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Bu Yıl 3.800 [["Hesaplanan KDV (391) (İadeler Düşülmüş)","5.100,00 TL"],["İndirilecek KDV (191) (İadeler Düşülmüş)","1.300,00 TL"],["Alıcı Olarak Kesilen Tevkifat (2 No.lu)","0,00 TL"],["Önceki Dönemden Devreden KDV","0,00 TL"],["Ödenecek KDV","3.300,00 TL"],["Sonraki Döneme Devreden KDV","0,00 TL"],["KDV Mahsup Fişi","Ocak 2026, Şubat 2026, Mart 2026, Nisan 2026, Mayıs 2026, Haziran 2026, Temmuz 2026, Ağustos 2026"],["Mahsuptan Sonra Değişen Ay","Şubat 2026 (bu ayın kayıtları fişten sonra değişti; ayın sonucu kesilmiş mahsup fişinden, İndirilecek KDV'deki azalma sonraki mahsupta düşülür)"]]
+        + actual - expected
+        
+          [
+            510000,
+            130000,
+            0,
+        +   330000,
+        -   380000,
+            0
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 510000
+        1: 130000
+        2: 0
+        3: 380000
+        4: 0
+      actual:
+        0: 510000
+        1: 130000
+        2: 0
+        3: 330000
+        4: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kdv7-t/mut/test/kdv-ozeti-kayitsiz-atlama-252.test.mjs:277:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 31.08: Tüm Zamanlar (bugüne kadar) ve Bu Ay 3.300 / 200 — sayılar AYNEN; 'İndirilecek KDV Azalışı Düşülecek Ay' notu Eylül 500'ü söyler
+    not ok 3 - 31.08: Tüm Zamanlar (bugüne kadar) ve Bu Ay 3.300 / 200 — sayılar AYNEN; 'İndirilecek KDV Azalışı Düşülecek Ay' notu Eylül 500'ü söyler
+      ---
+      duration_ms: 18.126086
+      type: 'test'
+      location: '/dev/shm/kdv7-t/mut/test/kdv-ozeti-kayitsiz-atlama-252.test.mjs:288:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Tüm Zamanlar notu
+        + actual - expected
+        
+        + undefined
+        - "Eylül 2026: 500,00 TL (Şubat 2026) (mahsubu kesilmiş aylardan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar sonraki ayın mahsubunda düşülür; bu aralığın ödenecek ve devreden KDV'sine girmedi)"
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: "Eylül 2026: 500,00 TL (Şubat 2026) (mahsubu kesilmiş aylardan sonra girilen, İndirilecek KDV'yi azaltan kayıtlar sonraki ayın mahsubunda düşülür; bu aralığın ödenecek ve devreden KDV'sine girmedi)"
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kdv7-t/mut/test/kdv-ozeti-kayitsiz-atlama-252.test.mjs:291:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: ertesi gün (01.09): Bu Yıl ve Tüm Zamanlar 3.800, not yok — eskisi gibi
+    ok 4 - ertesi gün (01.09): Bu Yıl ve Tüm Zamanlar 3.800, not yok — eskisi gibi
+      ---
+      duration_ms: 19.88248
+      type: 'test'
+      ...
+    1..4
+not ok 2 - 2.5.2 KDV-7 — DÜŞÜK (1): ayın son günü (31.08) bütün aylar mahsuplu, sonra Şubat alışı İptal Et
+  ---
+  duration_ms: 1853.630809
+  type: 'suite'
+  location: '/dev/shm/kdv7-t/mut/test/kdv-ozeti-kayitsiz-atlama-252.test.mjs:260:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 2.5.2 KDV-7 — DÜŞÜK (1) yıl sonu: 31.12.2026 Aralık mahsuplu, Kasım alışı İptal Et → azalış Ocak 2027'de
+    # Subtest: 31.12: Bu Yıl (2026) 700, not 'Ocak 2027: 500,00 TL (Kasım 2026)'; Ocak 2027 raporu 0 / 500 / 0 = ön izleme; 01.01.2027 Bu Yıl (2027) 500 + özet satırı (Kasım 2026)
+    not ok 1 - 31.12: Bu Yıl (2026) 700, not 'Ocak 2027: 500,00 TL (Kasım 2026)'; Ocak 2027 raporu 0 / 500 / 0 = ön izleme; 01.01.2027 Bu Yıl (2027) 500 + özet satırı (Kasım 2026)
+      ---
+      duration_ms: 4.875198
+      type: 'test'
+      location: '/dev/shm/kdv7-t/mut/test/kdv-ozeti-kayitsiz-atlama-252.test.mjs:324:3'
+      failureType: 'testCodeFailure'
+      error: `yıl sonu notu [["Hesaplanan KDV (391) (İadeler Düşülmüş)","1.200,00 TL"],["İndirilecek KDV (191) (İadeler Düşülmüş)","0,00 TL"],["Alıcı Olarak Kesilen Tevkifat (2 No.lu)","0,00 TL"],["Önceki Dönemden Devreden KDV","0,00 TL"],["Ödenecek KDV","700,00 TL"],["Sonraki Döneme Devreden KDV","0,00 TL"],["KDV Mahsup Fişi","Kasım 2026, Aralık 2026"],["Mahsuptan Sonra Değişen Ay","Kasım 2026 (bu ayın kayıtları fişten sonra değişti; ayın sonucu kesilmiş mahsup fişinden, İndirilecek KDV'deki azalma sonraki mahsupta düşülür)"]]`
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kdv7-t/mut/test/kdv-ozeti-kayitsiz-atlama-252.test.mjs:327:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..1
+not ok 3 - 2.5.2 KDV-7 — DÜŞÜK (1) yıl sonu: 31.12.2026 Aralık mahsuplu, Kasım alışı İptal Et → azalış Ocak 2027'de
+  ---
+  duration_ms: 1417.523858
+  type: 'suite'
+  location: '/dev/shm/kdv7-t/mut/test/kdv-ozeti-kayitsiz-atlama-252.test.mjs:311:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 2.5.2 KDV-7 — DÜŞÜK (2): Haziran fişinden SONRA Şubat alışı İptal Et (−500) ve Haziran'a alış KDV +300 — azalış satırının adı
+    # Subtest: Haziran 0 / 100 / 0 (fiş DEĞİŞMEDİ) satırı 'Mahsup Fişi ile Bugünkü İndirilecek KDV Farkı (Şubat 2026)' 300 (taban 'Önceki Dönem …'); Temmuz 'Önceki Dönem … (Şubat 2026)' 200 = ön izleme
+    ok 1 - Haziran 0 / 100 / 0 (fiş DEĞİŞMEDİ) satırı 'Mahsup Fişi ile Bugünkü İndirilecek KDV Farkı (Şubat 2026)' 300 (taban 'Önceki Dönem …'); Temmuz 'Önceki Dönem … (Şubat 2026)' 200 = ön izleme
+      ---
+      duration_ms: 115.620355
+      type: 'test'
+      ...
+    1..1
+ok 4 - 2.5.2 KDV-7 — DÜŞÜK (2): Haziran fişinden SONRA Şubat alışı İptal Et (−500) ve Haziran'a alış KDV +300 — azalış satırının adı
+  ---
+  duration_ms: 1375.849787
+  type: 'suite'
+  ...
+1..4
+# tests 11
+# suites 4
+# pass 8
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8779.305754

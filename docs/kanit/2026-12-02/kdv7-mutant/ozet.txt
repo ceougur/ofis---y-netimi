@@ -1,0 +1,11 @@
+M1-adim-hep deterministik çıkış 1 (# pass 7 # fail 4 ) · rastgele çıkış 1 (# pass 0 # fail 1 60 tohumda 60 sapma)
+M2-adim-kesin deterministik çıkış 1 (# pass 7 # fail 4 ) · rastgele çıkış 1 (# pass 0 # fail 1 60 tohumda 60 sapma)
+M3-son-fis deterministik çıkış 0 (# pass 11 # fail 0 ) · rastgele çıkış 1 (# pass 0 # fail 1 60 tohumda 27 sapma)
+M4-kilit deterministik çıkış 1 (# pass 10 # fail 1 ) · rastgele çıkış 1 (# pass 0 # fail 1 60 tohumda 29 sapma)
+M5-span-yok deterministik çıkış 1 (# pass 8 # fail 3 ) · rastgele çıkış 0 (# pass 1 # fail 0 )
+M6-ay-esit deterministik çıkış 1 (# pass 7 # fail 4 ) · rastgele çıkış 1 (# pass 0 # fail 1 60 tohumda 60 sapma)
+M7-ad-ters deterministik çıkış 1 (# pass 10 # fail 1 ) · rastgele çıkış 0 (# pass 1 # fail 0 )
+M8-not-her-aralik deterministik çıkış 1 (# pass 10 # fail 1 ) · rastgele çıkış 0 (# pass 1 # fail 0 )
+?? node_modules
+?? server/routes/report-center.mjs.asil
+?? server/routes/tax.mjs.asil

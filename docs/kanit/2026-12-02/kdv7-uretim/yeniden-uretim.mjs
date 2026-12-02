@@ -13,6 +13,8 @@ const INV = "/api/workspace/invoices";
 const TAX = "/api/workspace/tax";
 const LABELS = ["Önceki Dönemden Devreden KDV", "Ödenecek KDV", "Sonraki Döneme Devreden KDV"];
 const R = "Önceki Dönem İndirilecek KDV Azalışı";
+const G = "Mahsup Fişi ile Bugünkü İndirilecek KDV Farkı";
+const isR = text => String(text).startsWith(R) || String(text).startsWith(G);
 const NOTES = ["Mahsup Edilmemiş Ay", "Zincirle Uyuşmayan Mahsup Fişi", "Güncel Olmayan Önceki Fiş", "İndirilecek KDV Azalışı Düşülen Ay", "İndirilecek KDV Azalışı Düşülecek Ay", "Mahsuptan Sonra Değişen Ay"];
 const minor = text => {
   const raw = String(text ?? "").trim();
@@ -57,11 +59,11 @@ async function program(now, prefix) {
       const summary = Object.fromEntries(res.data.summary);
       const g = res.data.headers.indexOf("Belge Türü");
       const k = res.data.headers.indexOf("KDV");
-      const rows = res.data.rows.filter(row => String(row[g]).startsWith(R)).map(row => `${row[0]}: ${row[g]} ${tl(minor(row[k]))}`);
+      const rows = res.data.rows.filter(row => isR(row[g])).map(row => `${row[0]}: ${row[g]} ${tl(minor(row[k]))}`);
       const three = LABELS.map(name => minor(summary[name]));
       const h391 = minor(summary["Hesaplanan KDV (391) (İadeler Düşülmüş)"]);
       const h191 = minor(summary["İndirilecek KDV (191) (İadeler Düşülmüş)"]);
-      const extra = Object.keys(summary).filter(key => key.startsWith(R)).map(key => `${key} ${tl(minor(summary[key]))}`);
+      const extra = Object.keys(summary).filter(isR).map(key => `${key} ${tl(minor(summary[key]))}`);
       const notes = NOTES.filter(key => key in summary).map(key => `«${key}: ${summary[key]}»`);
       return { three, h391, h191, text: `Önceki / Ödenecek / Sonraki = ${three.map(tl).join(" / ")}; 391 − 191 = ${tl(h391 - h191)}; Ödenecek − Sonraki + Önceki = ${tl(three[1] - three[2] + three[0])}${extra.length ? `; özet ${extra.join(", ")}` : ""}${rows.length ? `; satır ${rows.join(" | ")}` : ""}${notes.length ? `; notlar ${notes.join(" ")}` : ""}` };
     },
@@ -178,6 +180,24 @@ say(`ROOT=${ROOT} TZ=${process.env.TZ || "(yok)"} bugün=${NOW}`);
     await h.buy("2026-06-20", 1500);
     say("V5 Şubat alışı İptal Et (−500), sonra Haziran alış KDV +300");
     await snapshot(h, "V5", ["2026-06", "2026-07"], [["Haziran–Temmuz", "2026-06-01", "2026-07-31"], ["Bu Yıl", "2026-01-01", "2026-12-31"]]);
+  } finally {
+    await h.close();
+  }
+}
+
+// V6 — kısmi: Şubat'ta ikinci alış (KDV 200); Ocak–Haziran mahsup; Şubat alışı (500) İptal Et → Temmuz atlanır, Ağustos mahsup (500'ü düşer) → SONRA ikinci Şubat alışı (200) İptal Et.
+{
+  const h = await program(NOW, "V6");
+  try {
+    const sb = await data(h);
+    const sb2 = await h.buy("2026-02-15", 1000);
+    for (const m of ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06"]) say(`V6 ${m}: ${await h.offset(m)}`);
+    await h.cancel(sb);
+    say("V6 Şubat alışı (KDV 500) İptal Et");
+    say(`V6 2026-08 (Temmuz atlandı): ${await h.offset("2026-08")}`);
+    await h.cancel(sb2);
+    say("V6 ikinci Şubat alışı (KDV 200) İptal Et (Ağustos fişinden SONRA)");
+    await snapshot(h, "V6", ["2026-07", "2026-08", "2026-09"], RANGES);
   } finally {
     await h.close();
   }
