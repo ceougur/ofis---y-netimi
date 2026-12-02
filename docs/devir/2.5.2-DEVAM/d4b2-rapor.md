@@ -280,7 +280,12 @@ fiş durdurmaz (testte). Ön izlemede görünmesi D4a TUR 2'YE.
 yıl program yeniden başlarken devreye girer; o ana kadar kayıt girilemez. Devir herhangi bir nedenle durursa nedeni ve yapılacaklar ekranda yazar; verileriniz devirden önceki hâlinde kalır."
 
 ## 20. Commit listesi ve dal ucu
-(COMMITLER)
+0f1a3b53 tasarım notu · 13f6f9f0 takas kodu (swap.mjs, uçlar, takas şartı, başlatma redleri, bakım kapısı iletisi, plan ↔ ölçüm) · 3b00b9a2 takas testi · 623cb184 kesme noktaları testi ·
+56ce74f1 Windows dosya testi · be2d30a0 ileti testi + D3 taraması + D2 BİLEREK DEĞİŞTİ · 9725c63a BM-D4B1 (1) · de62b415 Kanıt eski / yeni · 80b52500 komşu p1 düzeltmesi + ölçüm kancaları +
+mutasyon betiği · 0ece697e komşu p3 düzeltmesi (tur 1'den) · 8e0aa9ab mutasyon 16 / 16 · fee6f461 rapor taslağı · 99002783 001 boş alan 5 × + M17 · 71df2c72 Kanıt son koşu / mutant M17 ·
+b31ccd58 olay döngüsü (zamanuyumsuz silme, 002 izi kısa bağlantıyla) · ba21dc78 Kanıt hız 2 / son2 / geri yükleme komşuları · (+ bu rapor commit'i). Kod ucu b31ccd58 (son koşu `d4b2-son2-*`
+bu commit'te). Yedek dalı `claude/ajan-252-d4b2` (son commit ana oturumca `git ls-remote origin claude/ajan-252-d4b2` ile okunur; raporun gönderildiği an iletide yazılı).
+Temizlik: eski kod kopyası (`/dev/shm/d4b2-eski`) ve mutasyon kopyası `git worktree remove` ile (zorlamasız) kaldırıldı; 100 bin veri kopyaları (`scratchpad/d4b2/olcum-100k*`) silindi.
 
 ## 21. Ana oturumun yeniden koşacağı komutlar
 ```
