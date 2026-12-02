@@ -50,7 +50,8 @@ export async function applyDry(api, options = {}) {
 export function readDb(file, fn) {
   const db = new DatabaseSync(file, { readOnly: true });
   try {
-    return fn({ get: (sql, ...args) => db.prepare(sql).get(...args), all: (sql, ...args) => db.prepare(sql).all(...args) });
+    const plain = row => (row ? { ...row } : row);
+    return fn({ get: (sql, ...args) => plain(db.prepare(sql).get(...args)), all: (sql, ...args) => db.prepare(sql).all(...args).map(plain) });
   } finally {
     db.close();
   }
