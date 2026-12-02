@@ -258,8 +258,8 @@ describe("Mİ-2 — dönemlik tahsilat ve Grup Özeti", () => {
     const { collectionsByAccount } = await helper();
     const { DatabaseSync } = await import("node:sqlite");
     const db = new DatabaseSync(":memory:");
-    db.exec(`CREATE TABLE accounts (id TEXT, deleted_at TEXT); CREATE TABLE account_entries (id TEXT, account_id TEXT, kind TEXT, amount REAL, date TEXT, method TEXT, source TEXT DEFAULT '', source_id TEXT DEFAULT '', fin_ref TEXT DEFAULT '');
-      CREATE TABLE plans (id TEXT, account_id TEXT, deleted_at TEXT); CREATE TABLE plan_entries (id TEXT, plan_id TEXT, kind TEXT, amount REAL, date TEXT, method TEXT, opening INTEGER DEFAULT 0, cheque_id TEXT DEFAULT '');
+    db.exec(`CREATE TABLE accounts (id TEXT, deleted_at TEXT); CREATE TABLE account_entries (id TEXT, account_id TEXT, kind TEXT, amount REAL, date TEXT, method TEXT, source TEXT DEFAULT '', source_id TEXT DEFAULT '', fin_ref TEXT DEFAULT '', devir_run TEXT NOT NULL DEFAULT '');
+      CREATE TABLE plans (id TEXT, account_id TEXT, deleted_at TEXT); CREATE TABLE plan_entries (id TEXT, plan_id TEXT, kind TEXT, amount REAL, date TEXT, method TEXT, opening INTEGER DEFAULT 0, cheque_id TEXT DEFAULT '', devir_run TEXT NOT NULL DEFAULT '');
       CREATE TABLE cheques (id TEXT, instrument TEXT);
       INSERT INTO accounts VALUES ('x', NULL), ('silik', '2026-10-01');
       INSERT INTO account_entries (id, account_id, kind, amount, date, method) VALUES ('e0', 'x', 'in', 1, '2026-10-18', 'cash'), ('e1', 'x', 'in', 10, '2026-10-19', 'cash'), ('e2', 'x', 'in', 100, '2026-10-20', 'card'), ('e3', 'x', 'in', 1000, '2026-10-21', 'bank'), ('e4', 'silik', 'in', 5, '2026-10-20', 'cash');
