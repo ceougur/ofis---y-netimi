@@ -648,13 +648,16 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     if (mode_ === "auto" || mode_ === "locked") target.freeClosures.push(closure);
   };
   const lockLinks = [];
-  const linkCap = (link, target) => {
+  const linkCap = (link, target, held = 0) => {
     if (!lockCaps || !lockCaps.has(link.id)) return Infinity;
     const closedByL = lockCaps.get(link.id);
     if (closedByL === null) return 0; // ölçüm geçişi: bağ serbest
     // S-T4-1 = A (runQueue): kilit anındaki açık kısım = tutar − kilit gününe kadar bağsız kapanan − kilit duyarlı olmayan kapatıcıların payı (ölçüm geçişinden) − bu geçişte kilit
     // duyarlı bağların zaten aldığı (sınırlar runQueue'nun ölçümünden: caps değeri bağsız kapanış, caps.fixed öbür kapatıcılar).
-    return Math.max(0, target.amount - closedByL - (lockCaps.fixed?.get(link.id) || 0) - (target.lockTaken || 0));
+    // 2.5.2 KİLİT PAKETİ TUR 3 — 28 = A + S255 = A (kâhin d71 SK; rapor §1 satır 3): faturaya bağlı ödeme (sıra 3) yalnız faturanın GÖSTERİLEN açığına yazar (kartın tuttuğu `held` hariç —
+    // invoiceLinks); kilit anındaki açık kısım da o kısımdan ölçülür. Önceden sınır faturanın TAMAMINDAN ölçülüyordu (900 − 300 = 600 ≥ bağ 300): kilitli dönemde bağsız tahsilatla kapanmış
+    // gösterilen açık kilitten sonraki bağla yeniden açılıyor, bağsız para kartın taksitlerine kayıyordu. Kartın tutmadığı faturada (held 0) sınır AYNEN.
+    return Math.max(0, target.amount - held - closedByL - (lockCaps.fixed?.get(link.id) || 0) - (target.lockTaken || 0));
   };
   // Kilit duyarlı bağın bu geçişte hedefe yazdığı (linkCap'in "zaten aldığı"; aynı hedefe birden çok bağ — aynı gün iki bağlı tahsilat, bağ + kart tahsilatı).
   const lockTook = (id, target, take) => {
@@ -755,7 +758,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
       if (order === 3 && blocked > 0) capped.add(target.key);
       let take = avail;
       if (lock && target.date <= lock) {
-        if (lockCaps?.has(link.id)) take = Math.min(take, linkCap(link, target));
+        if (lockCaps?.has(link.id)) take = Math.min(take, linkCap(link, target, order === 3 ? held : 0));
         else if (!lockCaps) lockLinks.push({ id: link.id, targetKey: target.key, lock });
       }
       close(target, link.from, take, "linked");
