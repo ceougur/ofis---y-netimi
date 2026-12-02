@@ -1,0 +1,83 @@
+{
+  "ad": "d4b2-eski-dosya2-Europe-Istanbul",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 --test-timeout=120000 test/devir-d4b2-dosya.test.mjs",
+  "commit": "0dbe74ab7828bb1a9594dd584f78e4043d1f968f",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 6,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-02T17:57:30.943Z",
+  "sure_sn": 5.1,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 10,
+    "gecen": 0,
+    "basarisiz": 10,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 10 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4b tur 2 — yeniden denemeli taşıma / silme (moveIntoPlace deseni) › geçici EPERM üç kez: dördüncü denemede taşınır; beklemeler artan (100, 200, 300 ms), koruyucu her denemeden ÖNCE",
+      "konum": "test/devir-d4b2-dosya.test.mjs:52:3",
+      "hata": "yeniden denemeli taşıma yok (eski kod)"
+    },
+    {
+      "ad": "D4b tur 2 — yeniden denemeli taşıma / silme (moveIntoPlace deseni) › altı deneme de EPERM: hata (deneme sayısı ve işlem adıyla), dosya yerinde; kalıcı hata (ENOENT) ilk denemede; koruyucu fırlatırsa taşınmaz",
+      "konum": "test/devir-d4b2-dosya.test.mjs:67:3",
+      "hata": "yeniden denemeli taşıma yok (eski kod)"
+    },
+    {
+      "ad": "D4b tur 2 — yeniden denemeli taşıma / silme (moveIntoPlace deseni) › silme: EBUSY / ENOTEMPTY yeniden denenir; klasör tamamen gider",
+      "konum": "test/devir-d4b2-dosya.test.mjs:82:3",
+      "hata": "yeniden denemeli silme yok (eski kod)"
+    },
+    {
+      "ad": "D4b tur 2 — yeniden denemeli taşıma / silme (moveIntoPlace deseni) › GERÇEK tutamak: dosya açıkken taşıma denenir, tutamak 150 ms sonra kapanır — taşıma tamamlanır (Windows'ta yeniden denemeyle, Linux'ta ilk denemede)",
+      "konum": "test/devir-d4b2-dosya.test.mjs:92:3",
+      "hata": "yeniden denemeli taşıma yok (eski kod)"
+    },
+    {
+      "ad": "D4b tur 2 — yeniden denemeli taşıma / silme (moveIntoPlace deseni) › canlının yerine geçme (swapInRestoredFileAsync): -wal / -shm silme ve ad değişimi yeniden denemeli; eşzamanlı sürüm (açılış) de yeniden dener",
+      "konum": "test/devir-d4b2-dosya.test.mjs:115:3",
+      "hata": "yeniden denemeli takas yok (eski kod)"
+    },
+    {
+      "ad": "D4b tur 2 — takasta zorla EPERM (uçtan uca) › geçici kilit (arşivin taşınması 3 kez EPERM): devir tamam, arşiv adımı 4. denemede",
+      "konum": "test/devir-d4b2-dosya.test.mjs:158:3",
+      "hata": "takas: 404 {\"ok\":false,\"error\":\"Endpoint bulunamadı.\"} · 404 !== 200 (beklenen 200, gelen 404)"
+    },
+    {
+      "ad": "D4b tur 2 — takasta zorla EPERM (uçtan uca) › geçici kilit (canlının ad değişimi 2 kez EPERM): devir tamam, canlı adımı 3. denemede, canlı = doğrulanan kopya",
+      "konum": "test/devir-d4b2-dosya.test.mjs:167:3",
+      "hata": "takas: 404 {\"ok\":false,\"error\":\"Endpoint bulunamadı.\"} · 404 !== 200 (beklenen 200, gelen 404)"
+    },
+    {
+      "ad": "D4b tur 2 — takasta zorla EPERM (uçtan uca) › kalıcı kilit (canlının ad değişimi 6 kez EPERM): 'Devir Dosyası Kullanımda', canlı ESKİ hâlinde, yerleşen arşiv kaldırılmış arşivlere taşındı, kayıt yok, kip kapandı",
+      "konum": "test/devir-d4b2-dosya.test.mjs:177:3",
+      "hata": "takas: 404 {\"ok\":false,\"error\":\"Endpoint bulunamadı.\"} · 404 !== 200 (beklenen 200, gelen 404)"
+    },
+    {
+      "ad": "D4b tur 2 — takasta zorla EPERM (uçtan uca) › boş alan: 001'in takası 5 × dosya ister (açılışta güvenlik yedeği + hazırlık kopyası), 002'ninki 3 ×; 4 × yer varken 001 DURUR (Diskte Yer Yok), 002 devredilir",
+      "konum": "test/devir-d4b2-dosya.test.mjs:198:3",
+      "hata": "001'in takas çarpanı yok (eski kod) · undefined !== 5"
+    },
+    {
+      "ad": "D4b tur 2 — takasta zorla EPERM (uçtan uca) › 001 hazırlığının taşınması kalıcı kilitli: hazırlık yazılmaz, arşiv yerleşmez, kayıt eklenmez",
+      "konum": "test/devir-d4b2-dosya.test.mjs:222:3",
+      "hata": "takas: 404 {\"ok\":false,\"error\":\"Endpoint bulunamadı.\"} · 404 !== 200 (beklenen 200, gelen 404)"
+    }
+  ],
+  "ham_cikti": "../../../../home/user/ofis---y-netimi/.claude/worktrees/agent-aeebc4e2204cfba94/docs/kanit/2026-12-02/d4b2-eski-dosya2-Europe-Istanbul.log",
+  "klasor": "/dev/shm/d4b2-eski/eski",
+  "ham_cikti_sha256": "77cb1800b1af93bdbc7b6d76c66828354bfe8339ef140ab03226560c1c42698b",
+  "ham_cikti_bayt": 12925
+}
