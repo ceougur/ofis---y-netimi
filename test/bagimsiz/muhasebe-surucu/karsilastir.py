@@ -601,14 +601,20 @@ for i, o in enumerate(olaylar, start=1):
 # SÜRÜCÜ BAKIMI 6 (2.5.1 devir sürücüsü): kâhinin DEVİR reddi (Izli devir olayını uygulamaz) kâhinin tam koşusundan (öz denetimin redleri; olay no) — program tarafı
 # ön izlemenin POST reddi ya da ön denetimin DURDURUR maddeleri (program.mjs devirOnizle). Kodlar eşleme tablosuyla (sur-rapor.md §0.2) çevrilir; AYNI = ikisi de reddetti VE
 # programın DURDURUR kodları (eşlenmiş) kâhinin koduyla aynı küme.
-DEVIR_KOD = {"acilis-olabilir": "DEVIR_ACILIS_OLABILIR", "kural-farki": "DEVIR_KURAL_FARKI"}
+# SÜRÜCÜ BAKIMI 7 (kâhin K-D 2 KD2-5 — ret nedenleri KÜMESİ `nedenler`; eşleme docs/devir/2.5.2-DEVAM/sur7-rapor.md §0.2): bir program maddesi birden çok kâhin nedenine eşlenebilir
+# (`kural-farki-kilit` = "düzeltilmemiş fark" + "fiş yeni yıla düşer" → DEVIR_KURAL_FARKI + DEVIR_KURAL_FARKI_YENI_YIL). AYNI = ikisi de reddetti VE eşlenmiş program kümesi = kâhinin
+# `nedenler` kümesi (sırasız; `nedenler` yoksa tek kod — eski beklenen dosyaları).
+DEVIR_KOD = {"acilis-olabilir": ["DEVIR_ACILIS_OLABILIR"], "kural-farki": ["DEVIR_KURAL_FARKI"],
+             "kural-farki-kilit": ["DEVIR_KURAL_FARKI", "DEVIR_KURAL_FARKI_YENI_YIL"], "kural-farki-fis-yeni-yilda": ["DEVIR_KURAL_FARKI_YENI_YIL"],
+             "kural-farki-alt-defter": ["DEVIR_KURAL_FARKI_ALT_DEFTER"], "devir-yil-devredilmis": ["DEVIR_YIL_DEVREDILDI"],
+             "devir-sonraki-yil-devredilmis": ["DEVIR_SONRAKI_YIL_DEVREDILDI"]}
 for r_ in OZ.get("kahin_redler") or []:
     if r_.get("tur") == "devir" and r_.get("olay"):
-        kred[int(r_["olay"])] = {"kod": r_["kod"], "neden": r_.get("neden", "")}
+        kred[int(r_["olay"])] = {"kod": r_["kod"], "neden": r_.get("neden", ""), "nedenler": sorted(set(r_.get("nedenler") or [r_["kod"]]))}
 
 
 def devir_kodlari(x):
-    return sorted({DEVIR_KOD.get(k, k) for k in str(x.get("kod") or "").split(",") if k})
+    return sorted({k2 for k in str(x.get("kod") or "").split(",") if k for k2 in DEVIR_KOD.get(k, [k])})
 
 
 redler = []
@@ -621,7 +627,7 @@ for i, o in enumerate(olaylar, start=1):
     if o["tur"] == "devir":
         if pr or kr:
             pk = devir_kodlari(x) if pr else []
-            ayni = pr and kr and pk == [kred[i]["kod"]]
+            ayni = pr and kr and pk == kred[i].get("nedenler", [kred[i]["kod"]])
             redler.append({"no": i, "tur": "devir", "id": o.get("ad", ""), "kahin": kred.get(i), "program": {"status": x.get("status"), "kod": ",".join(pk), "ileti": (x.get("ileti") or "")[:240]} if pr else None,
                            "sonuc": "AYNI" if ayni else ("KOD_FARKLI" if pr and kr else "PROGRAM_REDDETTI" if pr else "KAHIN_REDDETTI")})
         continue
