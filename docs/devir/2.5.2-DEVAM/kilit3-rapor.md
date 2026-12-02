@@ -1,6 +1,25 @@
-# KİLİT PAKETİ TUR 3 raporu (2.5.2) — TASLAK (adım adım doldurulur)
+# KİLİT PAKETİ TUR 3 raporu (2.5.2) — G1 takvim / Anlık Durum önbelleği, SK-65 = A kilit zinciri, G3 S255 + kilit; G2 Mahsup Et → KULLANICIYA SORULMALI
 
-Taban `t252-kilit3-taban` (bb6495899; reset ile doğrulandı). Dal `worktree-agent-ad783d6aae284dec7`, yedek dalı `claude/ajan-252-kilit3`.
+Taban `t252-kilit3-taban` (bb6495899; reset ile doğrulandı). Dal `worktree-agent-ad783d6aae284dec7`, yedek dalı `claude/ajan-252-kilit3`. Ürün kodunun son hâli 7e503b606 (sonrası yalnız test aracı / kanıt / rapor).
+Model adı hiçbir yerde yazılmadı. Kâhin MODEL dosyaları okunmadı, `test/bagimsiz/**` yazılmadı (senaryo girdileri ve kâhinin KARARLAR.md'sindeki Y34-4 / Y34-6 metni okundu — §9'daki S-K3-2 için).
+
+## §0. DEĞİŞEN GÖZLENEBİLİR DAVRANIŞ (önce → sonra; örnek sayılar kâhinin d75 / d71 kurgusundan, bugün 15.01.2027)
+1. **Takvim (zil, Tahsilat Takvimi şeridi) ve Anlık Durum kartı — Dönem Kilidi değişince artık GÜNCEL sayıyı gösterir (G1).** Önce: kilit değişimi takvimin ve Anlık Durum'un önbellek anahtarını
+   değiştirmiyordu; fatura kartı, Açık Faturalar, cari kartı ve Vade Takip yeni sayıyı gösterirken takvim / zil / Anlık Durum ESKİ kilidin sayısını gösteriyordu. Örnek — kilit 31.12'den 30.06'ya
+   GERİ alınınca: takvimde Tahsil Edilecek Fatura TF2 **280,00 → 408,00**, Tahsil Edilecek Borç (tb) **1.245,40 → 1.117,40**, FF3 ve MHF3 kalemleri (10.000,00, gecikmiş) **yoktu → var**;
+   Anlık Durum alacak gecikmişi **1.180,00 → 21.308,00** (cari kartlarının Gecikmiş Borç toplamı). Kilit kaldırılınca aynı. Kilit değişmeyen günlük kullanımda değişiklik yok.
+2. **SK-65 = A — kilit GERİ alınıp ya da KALDIRILIP yeniden İLERİ konunca eski kilidin günü bağın sınırında sayılmaz.** Cari kartı / Cari Listesi Gecikmiş Borç, fatura kartı açığı, Açık Faturalar,
+   Faturalar listesi, takvim, Vade Takip, devir ön izlemesi (tek borç sırasının bütün okuyucuları). Kararın örneği 31.12 → 30.06 → 10.01 (ve d75 sırası 31.12 → 10.01 → 30.06 → 10.01;
+   kaldırma kolu 31.12 → kaldır → 10.01): T carisi **280,00 + 1.245,40 → 408,00 + 1.117,40**, Gecikmiş Borç **280,00 → 408,00**; F carisi FF3 **0 → 10.000,00** (gecikmiş), Borç fb2 Kalan
+   **10.000,00 → 0**. DEĞİŞMEYEN: tek kilit, yalnız İLERİ alınan kilit (S-T4-1-K-İ = A — 280,00 / 1.245,40), kaldırıp AYNI güne yeniden koyma (280,00), aynı güne yeniden kaydetme, iki kez geri
+   alma (408,00). Bakiye hiçbir durumda değişmez.
+3. **Mevcut Borç kartının içine aldığı faturaya kilitten sonra bağlı tahsilat (G3 — 28 = A + S255 = A).** Kilitli dönemde bağsız tahsilatla kapanmış GÖSTERİLEN açık (kartın almadığı kısım)
+   kilitten sonraki bağla artık yeniden açılmaz; bağ bağsız ödeme gibi vadesi en önce gelen açık borca gider. Örnek (SKF 900; kart 600 / 3 taksit, ilk vade 01.02; 10.12 bağsız 300; kilit 31.12;
+   SKF2 300 (05.01); 10.01 300 SKF'ye bağlı): SKF2 açık **300,00 → 0**, Gecikmiş Borç **300,00 → 0**, kartın Tahsil Edilen'i **300,00 → 0** (Kalan **300,00 → 600,00**; taksit 1 / 2 ödenen
+   200 / 100 → 0), SKF'nin kendi açığı **300,00 → 600,00** (kartta 600, gösterilen 0 — aynı); bakiye 600,00 aynı. Kilit kaldırılınca / kartsız faturada DEĞİŞMEDİ. Tur 2'nin BM (d) notu bu
+   sınıfta da çıkar: cari kartında 10.01 tahsilatının altında "Bu tahsilatın ₺300,00 tutarındaki kısmı, bağlı olduğu fatura kilitli dönemde kapandığı için vadesi en önce gelen açık borca gitti."
+   ve SKF'nin kartında Kapatanlar altında (§10 (3) — metin nüansı).
+4. **DEĞİŞMEYEN (KULLANICIYA SORULMALI S-K3-1):** Mahsup Et kabul → geriye tarihli bağsız → kilit sınıfında (d75 MH) fatura durumundaki MHA / MHF3 — program bugünkü gibi (§9).
 
 ## §1. KÖK NEDEN TABLOSU (iş 1 — koddan ÖNCE; commit edildikten sonra düzeltmeye geçildi)
 
@@ -18,3 +37,58 @@ Eski kodlarda (b): CI dışı `test/kilit3-olcum.mjs --kok <kopya>` — aynı ku
 | 4 | **G2 MAHSUP + KİLİT ZİNCİRİ** — d75 k1 / k2 MHA (YENİ) ve MHF3 (SÜREN) açık / gösterilen / liste — 12 satır | fatura durumunda MHA 10.000 açık (ödenecek), MHF3 10.000 açık; NET görünümde ikisi netleşir (gecikmiş 0, takvimde MHF3 yok, mb Kalan 10.000) | kâhin: MHA 0, MHF3 0 (mb 10.000) — Mahsup Et alış tarafını kapatır, satış tarafının kesilen kısmı bağsız gibi en eski açık alacağa (MHF3) | MHA: tur 2 `1fb3f766` (kilitten ÖNCE yazılmış, tarihi kilitten sonra Mahsup Et artık kurala giriyor; calisma / t251 / v250: kural yok, Mahsup Et MHF1'i kapatır, MHA 0, geriye tarihli bağsız mb'yi kapatır → MHF3 10.000). MHF3 dört kodda 10.000 (eski kodlarda kural uygulanmadığı için — kâhinin 0'ı kilit kuralının sonucu) | `server/lib/obligation-queue.mjs:663–672` Mahsup Et kilit sınırında İKİ belgeyi BİRLİKTE kırpıyor (`take` hem satışa hem alışa): MHF1 kilit anında geriye tarihli bağsızla kapanmış → sınır 0 → Mahsup Et HİÇ uygulanmıyor; kesilen 10.000 hiçbir yere dağılmıyor (ödemedeki `lockFreed` / bağsız dağılım karşılığı yok). NET görünümde alış faturası karşı yönlü kalem olarak alacakla netleşiyor (S92) — gecikmiş ve takvim iki okumada aynı | **KARAR GEREKİYOR → KULLANICIYA SORULMALI (S-K3-1)**: kararlar Mahsup Et'in kesilen kısmının KARŞI belgeye (alış faturası) ne yapacağını söylemiyor — 28 = A "bağ bağsız ödeme gibi dağılır" (alış kapanır, satış tarafı en eski alacağa) ↔ karar (5) "karşı yönlü iki fatura birbirini yalnız Mahsup Et ile kapatır" (Mahsup Et kesilince alış açık kalır). KODLANMADI (ders 43) |
 
 Ek gözlem (fark listesinde YOK, aynı kök neden 1): Anlık Durum kartının alacak gecikmişi (ve mobil özetin aynı kaynağı) kilit değişince eski — kalıcı testte k3'te kırmızı.
+
+**Girdinin 50 satırının sonucu (G — 'açıklanmamış' YOK):** G1 16 satır → DÜZELTİLDİ (kök neden 1; test `kilit3-zincir-252`); d75 k4 (kâhin SUSUYOR) → SK-65 = A DÜZELTİLDİ (test `kilit3-sk65-252`);
+G3 20 satır + takvim SKF2 2 satır → DÜZELTİLDİ (kök neden 3; testler `kilit3-s255-kilit-252`, `kilit3-zincir-252`); G2 12 satır → KULLANICIYA SORULMALI S-K3-1 (§9; KODLANMADI; testte yalnız
+iki okumada aynı sayılar). Yeni kodla kâhin sürücüsü (d66 / d71 / d75, iki okuma `docs/kanit/2026-12-02/kilit3-kahin-*`): girdideki 50 satırdan kalan YALNIZ G2'nin 12 satırı (d75 k1 / k2 MHA ×3 ve MHF3 ×3);
+d71'de kalan 7 yapım aşaması kaydı başka paketlerin (KIK ×6 Ç7b BM-KS-2, `adim:mm:neden` sürücü eşlemesi) — kilit paketi kaydı değil, değerleri tabanla aynı.
+
+## §2. DEĞİŞEN DOSYALAR (taban → dal ucu)
+- `server/lib/obligation-queue.mjs` — `lockChainOf` (YENİ, kilit zinciri — SK-65 = A); `lockAtOf` izden zinciri de verir (`chain`); `bondLockOf` sınır günlerini zincirden okur (önceden izdeki bütün
+  günler + güncel kilitle kırpma); `linkCap` sıra 3 bağında kartın tuttuğu kısmı (`held`) düşer (G3). Karşılıksız çek (S11 / S18 / S19) yazım anı okuması DEĞİŞMEDİ.
+- `server/lib/obligation-input.mjs` — `lockPrintOf` (YENİ; Dönem Kilidi'nin denetim izi + ayarı — tek yardımcı).
+- `server/routes/invoices.mjs` — fatura parmak izine (`fingerprint` — takvim ve Anlık Durum anahtarı) ve bütün carilerin kuyruk önbelleğinin kilit izine (`accountPrints` LOCK_PRINT; önceden yalnız
+  denetim izi) `lockPrintOf`.
+- `server/routes/accounts.mjs` — cari vade parmak izine (`dueFingerprint` — takvim ve Anlık Durum anahtarı) `lockPrintOf`.
+- İstemci, preflight, plan okuyucu, göç, `test/bagimsiz/**`, `.github/**`, `package.json`, `tools/**`: DOKUNULMADI.
+- Testler (YENİ): `test/kilit3-zincir-252.test.mjs`, `test/kilit3-sk65-252.test.mjs`, `test/kilit3-s255-kilit-252.test.mjs`; fikstür `test/fixtures/kilit3-zincir.mjs`; CI dışı ölçüm
+  `test/kilit3-olcum.mjs --kok <program kökü>`.
+- Testler (DEĞİŞEN, beklenti DEĞİŞMEDİ): `test/kilit-mutasyon-251.mjs` (P1–P4 + `--secim`; M2 / N5'in kaynak metni yeni satıra taşındı — anlam aynı), `test/kilit-v250-sinif.mjs` ("zincir" kipi),
+  `test/fixtures/kilit-v250-beklenen-farklar.json` ("zincir" bölümü — her fark karar numarasıyla). Mevcut hiçbir testin beklentisi değişmedi.
+
+## §3. TARAMA (ders 10; `git grep` — değişen yardımcıların çağıranları ve tek borç sırasının sonucunu SAKLAYAN önbellekler)
+| Değişen | Çağıran / yol | Durum / test |
+|---|---|---|
+| `lockChainOf` / `lockAtOf.chain` / `bondLockOf` | `obligation-queue` queueOnce (faturaya bağ, iade → asıl fatura, Mahsup Et, kart bağı / havuzu), `withPosRefunds` (S-KD3-1 = a); `lockAtOf` ← `obligation-input` lockResolver ← tek borç sırasının bütün girdileri: `routes/invoices` obligationsFor / obligationsOf / allSettled (cari kartı, Cari Listesi, fatura kartı / listesi / Açık Faturalar / Kapatanlar, takvim, Vade Takip, Nakit Akış, Anlık Durum, taksit kartı — `routes/plans`, Rapor Merkezi), `lib/bank/doubtful` (şüpheli kuyruğu, Değersiz sınırı), `lib/devir/plan-reader` (devir planı + devirsiz eşdeğer) | kilit3-sk65 (saf + API), kilit3-zincir, kilit2-s-t4-1-k, kilit-s-kd3-1, kilit2-s-sur-1, devir-d3-*, supheli-* (komşu koşusu) |
+| `linkCap(…, held)` (yalnız sıra 3) | queueOnce invoiceLinks(3) — S255 tutulan kısım; sıra 4 (iade) ve Mahsup Et / kart bağı DEĞİŞMEDİ | kilit3-s255-kilit (4 sınıf), izt4-s255, tyk-kilit-*, s229 / s230, kilit-s-t4-1 (komşu) |
+| `lockPrintOf` | `routes/invoices` fingerprint → `routes/dues.mjs:70` (takvim / zil), `routes/overview.mjs:97` (Anlık Durum kartı + mobil özet `lib/mobile.mjs` /api/mobil/overview); `routes/accounts` dueFingerprint → dues.mjs:54, overview.mjs:99; `routes/invoices` accountPrints LOCK_PRINT → allSettled artımlı önbellek | kilit3-zincir (k3 / k5 takvim, Anlık Durum, Cari Listesi), dues / takvim-* / tyk-onbellek / hiz-243 (komşu) |
+| Önbellek taraması (tek borç sırasının sonucunu saklayan HER yer) | dues (DÜZELDİ), overview kart (DÜZELDİ), invoices settledCache / oneCache (settleKey = total_changes + data_version + gün — kilit yazımı değiştirir; LOCK_PRINT artık ayarı da içerir), plans queueOf (allObligations), `lib/bank/doubtful` belleği (total_changes · data_version), devir plan okuyucu (`devirVeriSurumu` kilidi içeriyor), reports allCalendar (yalnız tablo — tek borç sırası okumaz), overview vade-takip / nakit-akisi / Rapor Merkezi / WhatsApp seçimi (önbelleksiz okuma) | kâhin d66 / d71 / d75 (takvim, Vade Takip, projeksiyon, hatırlatma) |
+
+## §4. YENİ TESTLER — eski kod (taban; AYRI kopya `git archive t252-kilit3-taban` → /dev/shm/kilit3-k3/eski, YALNIZ yeni test dosyaları + fikstür — ders 23, 51) ↔ yeni kod
+Eski kod: **17 testte 8 kırmızı / 9 yeşil, UTC = İstanbul BİREBİR**; yeni kod: **17 / 17 UTC ve İstanbul** (`kilit3-ilk-eski-*`, `kilit3-ilk-yeni-*`).
+| Test | Eski kod | Kırmızının NEDENİ (ileti okundu — ders 38) | Yeni |
+|---|---|---|---|
+| kilit3-zincir-252 (1) | kırmızı | k1 / k2 SK: `fatura:SKF2:acik: program 30000 ↔ beklenen 0`, `kart:KSK:odenen 30000 ↔ 0` (G3); k3 / k5: `takvim:fatura:TF2: program 28000 ↔ beklenen 40800`, `takvim:hareket:tb 124540 ↔ 111740`, `takvim:fatura:FF3 yok ↔ 1000000`, `takvim:fatura:MHF3 yok ↔ 1000000`, `Anlık Durum gecikmiş 118000 ↔ cari kartları 2130800` (G1); k4: `fatura:TF2:acik 28000 ↔ 40800`, `fatura:FF3:acik 0 ↔ 1000000`, `fatura:MHA:acik 1000000 ↔ 0` (SK-65) | 1 / 1 |
+| kilit3-sk65-252 saf (7) | 3 kırmızı (z-1/2/4/8, z-3, z-5/6) | `queue.lockChainOf is not a function` (yeni işlev) ve z-5'te `bondLockOf` 31.12 (kaldırılmış gün sayılıyor); z-7, z-9, tek kilit / İLERİ, z-10 eski kodda YEŞİL (beklenen: bu sıralarda tur 2 ile aynı sonuç) | 7 / 7 |
+| kilit3-sk65-252 API (5) | 2 kırmızı (z-5, z-3) | `fatura:TF2:acik: program 28000 ↔ beklenen 40800`, `fatura:FF3:acik 0 ↔ 1000000` (geri alınmış / kaldırılmış 31.12 sayılıyor); z-6 / z-7 / z-8 eski kodda YEŞİL (beklenen) | 5 / 5 |
+| kilit3-s255-kilit-252 (4) | 2 kırmızı ((a) kilitli, (b)) | (a) `skf2 30000 / cardPaid 30000 / overdue 30000` (beklenen 0 / 0 / 0); (b) `skf2 30000 / cardPaid 10000` (beklenen 20000 / 0); (a) kilit kaldırılınca ve (c) eski kodda YEŞİL (beklenen: düzeltme bu sınıfları değiştirmez) | 4 / 4 |
+
+## §5. KABUL KOŞULLARININ SAYILARI (ürün kodu 7e503b606)
+- **A** yeni testler: eski kodda 8 kırmızı (nedenleri §4), yenide 17 / 17 UTC ve İstanbul.
+- **B** mutasyon `test/kilit-mutasyon-251.mjs` (kopya `git archive HEAD server client test package.json`): **24 / 24 yakalandı, UTC ve İstanbul** (tur 1 + 2'nin 20'si + P1–P4; §6).
+- **C** v2.5.0'ın GERÇEK koduyla sınıf sınıf `test/kilit-v250-sinif.mjs` (yeni "zincir" kipi dahil): **132 / 132 UTC ve İstanbul**; fark YALNIZ beklenen farklar dosyasındaki sınıflarda: tur 1 / 2'ninkiler AYNEN +
+  zincir k1 / k2 T (S-T4-1 = A), MH (S-T4-1-K = A; S-K3-1 soru — fatura durumu), SK (28 = A + S255 = A — tur 3), k3 / k5 F (S-T4-1-K = A), k4 F (SK-65 = A); yeni kod her kipte kararın sayısı; bakiye aynı. Açıklanmamış fark 0.
+- **D** devir gerçek veri (`test/devir-d3-gercek-veri.mjs --eski v2.5.0`): UTC t11 / t7 / t23 **22 / 22 · 22 / 22 · (t23 §5'in sonunda)**; "BEKLENEN FARK (S-T4-1)" 0 cari; sınıf dışı fark 0; İstanbul (sonda).
+- **E** komşular (`git grep` taraması + ad taraması — 282 dosya, `docs/kanit/2026-12-02/kilit3-komsu-listesi.txt`; TEST BÖLME 3 parça): UTC p0 **949 / 949** (11 dk), p1 **1.039 / 1.039** (11 dk),
+  p2 **1.021 / 1.021** (14 dk) = **3.009 / 3.009**; İstanbul (sonda).
+- **F** ekran senaryoları (sonda).
+- **G** girdinin her satırı: §1 sonu — açıklanmamış YOK.
+
+## §6. MUTANT TABLOSU (UTC ve İstanbul — 24 / 24)
+| # | Mutant | Yakalayan (kırmızı test) |
+|---|---|---|
+| M1–M12, N1–N8 | tur 1 + 2 AYNEN (M2 / N5'in kaynak satırı yeni koda taşındı, anlam aynı) | tur 1 + 2 testleri (tablo `kilit2-rapor.md` §7) |
+| P1 | kilit zinciri yerine izdeki BÜTÜN günler (tur 2'nin okuması — SK-65 bozulur) | kilit3-sk65 + kilit3-zincir (9) |
+| P2 | kaldırma zinciri boşaltmasın | kilit3-sk65 (3) |
+| P3 | bağın kilit sınırı kartın tuttuğu kısmı düşmesin (G3) | kilit3-s255-kilit + kilit3-zincir (3) |
+| P4 | önbellek anahtarlarında Dönem Kilidi olmasın (G1) | kilit3-zincir (1) |

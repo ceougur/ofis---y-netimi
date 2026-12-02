@@ -1,0 +1,585 @@
+{
+ "toplam": 431,
+ "farklar": [
+  {
+   "anahtar": "k1:fatura:MHA:acik",
+   "beklenen": 0,
+   "program": 1000000,
+   "etiket": "PLAN",
+   "kural": "S1 borç tarafı: alış faturası açığı = tutar − bağlı ödeme − en eskiden dağıtılan bağsız ödeme (KS9: Alış İadesi bağsız ödeme; tedarikçinin bağsız Tahsilat'ı önce K-b FIFO'sunda (alacak tarafı + açık alış iadesi notu), artanı kapatıcı alış iadesinin geri tahsilatı — KS8.1 simetri, kapattığı açık yeniden açılır)",
+   "sinif": "BULGU",
+   "sinif246": "SINIF DIŞI"
+  },
+  {
+   "anahtar": "k1:fatura:MHA:gosterilen",
+   "beklenen": 0,
+   "program": 1000000,
+   "etiket": "PLAN",
+   "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen"
+  },
+  {
+   "anahtar": "k1:fatura:MHA:liste:gosterilen",
+   "beklenen": 0,
+   "program": 1000000,
+   "etiket": "PLAN",
+   "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen"
+  },
+  {
+   "anahtar": "k2:fatura:MHA:acik",
+   "beklenen": 0,
+   "program": 1000000,
+   "etiket": "PLAN",
+   "kural": "S1 borç tarafı: alış faturası açığı = tutar − bağlı ödeme − en eskiden dağıtılan bağsız ödeme (KS9: Alış İadesi bağsız ödeme; tedarikçinin bağsız Tahsilat'ı önce K-b FIFO'sunda (alacak tarafı + açık alış iadesi notu), artanı kapatıcı alış iadesinin geri tahsilatı — KS8.1 simetri, kapattığı açık yeniden açılır)",
+   "sinif": "BULGU",
+   "sinif246": "SINIF DIŞI"
+  },
+  {
+   "anahtar": "k2:fatura:MHA:gosterilen",
+   "beklenen": 0,
+   "program": 1000000,
+   "etiket": "PLAN",
+   "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen"
+  },
+  {
+   "anahtar": "k2:fatura:MHA:liste:gosterilen",
+   "beklenen": 0,
+   "program": 1000000,
+   "etiket": "PLAN",
+   "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen"
+  },
+  {
+   "anahtar": "k3:takvim:fatura:MHF3",
+   "beklenen": {
+    "amount": 1000000,
+    "direction": "in"
+   },
+   "program": "yok",
+   "etiket": "YAYGIN",
+   "kural": "madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık) · C16.2 S92 A: karşı yönlü kalemli caride tutar NET kalan (kendi belge tarihinde netleşme)",
+   "sinif": "İNCELE",
+   "sinif246": "SINIF DIŞI"
+  },
+  {
+   "anahtar": "k3:takvim:fatura:TF2",
+   "beklenen": {
+    "amount": 40800,
+    "direction": "in"
+   },
+   "program": {
+    "amount": 28000,
+    "direction": "in"
+   },
+   "etiket": "YAYGIN",
+   "kural": "madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık)",
+   "sinif": "İNCELE",
+   "sinif246": "SINIF DIŞI"
+  },
+  {
+   "anahtar": "k3:takvim:hareket:tb",
+   "beklenen": {
+    "amount": 111740,
+    "cari": "T",
+    "days": 4,
+    "direction": "in",
+    "dueDate": "2027-01-19",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Tülin Kilit İleri",
+    "state": "upcoming"
+   },
+   "program": {
+    "amount": 124540,
+    "cari": "T",
+    "days": 4,
+    "direction": "in",
+    "dueDate": "2027-01-19",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Tülin Kilit İleri",
+    "state": "upcoming"
+   },
+   "etiket": "AJAN",
+   "kural": "K6.3 Kalan > 0 ve Vade / Beklenen Ödeme Tarihi'li elle kayıt kalemdir; tarih = Beklenen varsa o; tutar = Kalan; ufuk geçmiş + 7 gün",
+   "sinif": "İNCELE",
+   "sinif246": "SINIF DIŞI"
+  },
+  {
+   "anahtar": "k5:takvim:fatura:MHF3",
+   "beklenen": {
+    "amount": 1000000,
+    "direction": "in"
+   },
+   "program": "yok",
+   "etiket": "YAYGIN",
+   "kural": "madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık) · C16.2 S92 A: karşı yönlü kalemli caride tutar NET kalan (kendi belge tarihinde netleşme)",
+   "sinif": "İNCELE",
+   "sinif246": "SINIF DIŞI"
+  },
+  {
+   "anahtar": "k5:takvim:fatura:TF2",
+   "beklenen": {
+    "amount": 40800,
+    "direction": "in"
+   },
+   "program": {
+    "amount": 28000,
+    "direction": "in"
+   },
+   "etiket": "YAYGIN",
+   "kural": "madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık)",
+   "sinif": "İNCELE",
+   "sinif246": "SINIF DIŞI"
+  },
+  {
+   "anahtar": "k5:takvim:hareket:tb",
+   "beklenen": {
+    "amount": 111740,
+    "cari": "T",
+    "days": 4,
+    "direction": "in",
+    "dueDate": "2027-01-19",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Tülin Kilit İleri",
+    "state": "upcoming"
+   },
+   "program": {
+    "amount": 124540,
+    "cari": "T",
+    "days": 4,
+    "direction": "in",
+    "dueDate": "2027-01-19",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Tülin Kilit İleri",
+    "state": "upcoming"
+   },
+   "etiket": "AJAN",
+   "kural": "K6.3 Kalan > 0 ve Vade / Beklenen Ödeme Tarihi'li elle kayıt kalemdir; tarih = Beklenen varsa o; tutar = Kalan; ufuk geçmiş + 7 gün",
+   "sinif": "İNCELE",
+   "sinif246": "SINIF DIŞI"
+  },
+  {
+   "anahtar": "k1:cari:MH:gecikmis",
+   "beklenen": 0,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 1000000)"
+  },
+  {
+   "anahtar": "k1:cari:T:gecikmis",
+   "beklenen": 28000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 40800)"
+  },
+  {
+   "anahtar": "k1:fatura:TF2:acik",
+   "beklenen": 28000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 40800)"
+  },
+  {
+   "anahtar": "k1:fatura:TF2:gosterilen",
+   "beklenen": 28000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 40800)"
+  },
+  {
+   "anahtar": "k1:fatura:TF2:liste:gosterilen",
+   "beklenen": 28000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 40800)"
+  },
+  {
+   "anahtar": "k1:hareket:mb:kalan",
+   "beklenen": 1000000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 0)"
+  },
+  {
+   "anahtar": "k1:hareket:tb:kalan",
+   "beklenen": 124540,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 111740)"
+  },
+  {
+   "anahtar": "k1:projeksiyon:hareket:tb",
+   "beklenen": {
+    "amount": 124540,
+    "date": "2027-01-19",
+    "direction": "in"
+   },
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program {\"amount\":111740,\"date\":\"2027-01-19\",\"direction\":\"in\"})"
+  },
+  {
+   "anahtar": "k1:takvim:fatura:MHF3",
+   "beklenen": "yok",
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program {\"amount\":1000000,\"direction\":\"in\"})"
+  },
+  {
+   "anahtar": "k1:takvim:fatura:TF2",
+   "beklenen": {
+    "amount": 28000,
+    "direction": "in"
+   },
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program {\"amount\":40800,\"direction\":\"in\"})"
+  },
+  {
+   "anahtar": "k1:takvim:hareket:tb",
+   "beklenen": {
+    "amount": 124540,
+    "cari": "T",
+    "days": 4,
+    "direction": "in",
+    "dueDate": "2027-01-19",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Tülin Kilit İleri",
+    "state": "upcoming"
+   },
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program {\"amount\":111740,\"cari\":\"T\",\"days\":4,\"direction\":\"in\",\"dueDate\":\"2027-01-19\",\"label\":\"Tahsil Edilecek Borç\",\"person\":\"Tülin Kilit İleri\",\"state\":\"upcoming\"})"
+  },
+  {
+   "anahtar": "k1:vadeTakip:hareket:tb",
+   "beklenen": {
+    "amount": 124540,
+    "date": "2027-01-19",
+    "direction": "in"
+   },
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program {\"amount\":111740,\"date\":\"2027-01-19\",\"direction\":\"in\"})"
+  },
+  {
+   "anahtar": "k2:cari:MH:gecikmis",
+   "beklenen": 0,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 1000000)"
+  },
+  {
+   "anahtar": "k2:cari:T:gecikmis",
+   "beklenen": 28000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 40800)"
+  },
+  {
+   "anahtar": "k2:fatura:TF2:acik",
+   "beklenen": 28000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 40800)"
+  },
+  {
+   "anahtar": "k2:fatura:TF2:gosterilen",
+   "beklenen": 28000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 40800)"
+  },
+  {
+   "anahtar": "k2:fatura:TF2:liste:gosterilen",
+   "beklenen": 28000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 40800)"
+  },
+  {
+   "anahtar": "k2:hareket:mb:kalan",
+   "beklenen": 1000000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 0)"
+  },
+  {
+   "anahtar": "k2:hareket:tb:kalan",
+   "beklenen": 124540,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 111740)"
+  },
+  {
+   "anahtar": "k2:projeksiyon:hareket:tb",
+   "beklenen": {
+    "amount": 124540,
+    "date": "2027-01-19",
+    "direction": "in"
+   },
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program {\"amount\":111740,\"date\":\"2027-01-19\",\"direction\":\"in\"})"
+  },
+  {
+   "anahtar": "k2:takvim:fatura:MHF3",
+   "beklenen": "yok",
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program {\"amount\":1000000,\"direction\":\"in\"})"
+  },
+  {
+   "anahtar": "k2:takvim:fatura:TF2",
+   "beklenen": {
+    "amount": 28000,
+    "direction": "in"
+   },
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program {\"amount\":40800,\"direction\":\"in\"})"
+  },
+  {
+   "anahtar": "k2:takvim:hareket:tb",
+   "beklenen": {
+    "amount": 124540,
+    "cari": "T",
+    "days": 4,
+    "direction": "in",
+    "dueDate": "2027-01-19",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Tülin Kilit İleri",
+    "state": "upcoming"
+   },
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program {\"amount\":111740,\"cari\":\"T\",\"days\":4,\"direction\":\"in\",\"dueDate\":\"2027-01-19\",\"label\":\"Tahsil Edilecek Borç\",\"person\":\"Tülin Kilit İleri\",\"state\":\"upcoming\"})"
+  },
+  {
+   "anahtar": "k2:vadeTakip:hareket:tb",
+   "beklenen": {
+    "amount": 124540,
+    "date": "2027-01-19",
+    "direction": "in"
+   },
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program {\"amount\":111740,\"date\":\"2027-01-19\",\"direction\":\"in\"})"
+  },
+  {
+   "anahtar": "k3:cari:F:gecikmis",
+   "beklenen": 1000000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 0)"
+  },
+  {
+   "anahtar": "k3:fatura:FF3:acik",
+   "beklenen": 1000000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 0)"
+  },
+  {
+   "anahtar": "k3:fatura:FF3:gosterilen",
+   "beklenen": 1000000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 0)"
+  },
+  {
+   "anahtar": "k3:fatura:FF3:liste:gosterilen",
+   "beklenen": 1000000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 0)"
+  },
+  {
+   "anahtar": "k3:hareket:fb2:kalan",
+   "beklenen": 0,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 1000000)"
+  },
+  {
+   "anahtar": "k3:vadeTakip:hareket:fb2",
+   "beklenen": "yok",
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program {\"amount\":1000000,\"date\":\"2027-03-31\",\"direction\":\"in\"})"
+  },
+  {
+   "anahtar": "k5:cari:F:gecikmis",
+   "beklenen": 1000000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 0)"
+  },
+  {
+   "anahtar": "k5:fatura:FF3:acik",
+   "beklenen": 1000000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 0)"
+  },
+  {
+   "anahtar": "k5:fatura:FF3:gosterilen",
+   "beklenen": 1000000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 0)"
+  },
+  {
+   "anahtar": "k5:fatura:FF3:liste:gosterilen",
+   "beklenen": 1000000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 0)"
+  },
+  {
+   "anahtar": "k5:hareket:fb2:kalan",
+   "beklenen": 0,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 1000000)"
+  },
+  {
+   "anahtar": "k5:vadeTakip:hareket:fb2",
+   "beklenen": "yok",
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program {\"amount\":1000000,\"date\":\"2027-03-31\",\"direction\":\"in\"})"
+  }
+ ],
+ "bilinen": [],
+ "hatalar": [],
+ "yapimAsamasi": [
+  {
+   "anahtar": "k1:fatura:MHF3:acik",
+   "beklenen": 0,
+   "program": 1000000,
+   "etiket": "BAŞ MİMAR",
+   "kural": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) · S1 elle kayıtla tek kuyruk",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Kilit paketi"
+  },
+  {
+   "anahtar": "k1:fatura:MHF3:gosterilen",
+   "beklenen": 0,
+   "program": 1000000,
+   "etiket": "BAŞ MİMAR",
+   "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Kilit paketi"
+  },
+  {
+   "anahtar": "k1:fatura:MHF3:liste:gosterilen",
+   "beklenen": 0,
+   "program": 1000000,
+   "etiket": "BAŞ MİMAR",
+   "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Kilit paketi"
+  },
+  {
+   "anahtar": "k2:fatura:MHF3:acik",
+   "beklenen": 0,
+   "program": 1000000,
+   "etiket": "BAŞ MİMAR",
+   "kural": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) · S1 elle kayıtla tek kuyruk",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Kilit paketi"
+  },
+  {
+   "anahtar": "k2:fatura:MHF3:gosterilen",
+   "beklenen": 0,
+   "program": 1000000,
+   "etiket": "BAŞ MİMAR",
+   "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Kilit paketi"
+  },
+  {
+   "anahtar": "k2:fatura:MHF3:liste:gosterilen",
+   "beklenen": 0,
+   "program": 1000000,
+   "etiket": "BAŞ MİMAR",
+   "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Kilit paketi"
+  },
+  {
+   "anahtar": "k3:takvim:fatura:FF3",
+   "beklenen": {
+    "amount": 1000000,
+    "direction": "in"
+   },
+   "program": "yok",
+   "etiket": "YAYGIN",
+   "kural": "madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık)",
+   "sinif": "İNCELE",
+   "sinif246": "SINIF DIŞI",
+   "paket": "Kilit paketi"
+  },
+  {
+   "anahtar": "k5:takvim:fatura:FF3",
+   "beklenen": {
+    "amount": 1000000,
+    "direction": "in"
+   },
+   "program": "yok",
+   "etiket": "YAYGIN",
+   "kural": "madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık)",
+   "sinif": "İNCELE",
+   "sinif246": "SINIF DIŞI",
+   "paket": "Kilit paketi"
+  }
+ ]
+}
