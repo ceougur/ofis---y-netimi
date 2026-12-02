@@ -1,0 +1,76 @@
+// BKT-1 hız ölçümü (ders 53 (a)): Cari Listesi'nin dönemli yüklemesi — ekrandan, temiz 100 bin satırlık veri kopyası; önce / sonra aynı veri.
+// Kullanım: flock -x <olcum.lock> node olc-cari-donem.mjs <kod kökü> <veri kopyası> [tekrar=3]
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+
+process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+const [root, dir, repeatText = "3"] = process.argv.slice(2);
+const repeat = Number(repeatText) || 3;
+const load = () => readFileSync("/proc/loadavg", "utf8").trim().split(" ").slice(0, 3).join(" ");
+console.log(`kod ${root} · veri ${dir} · yük (başta) ${load()}`);
+const { chromium } = await import(pathToFileURL(path.join(root, "node_modules/playwright/index.mjs")).href);
+const { createApp } = await import(pathToFileURL(path.join(root, "server", "app.mjs")).href);
+const PASS = "Kapi-Olcum-2026!";
+const app = createApp({
+  dataDir: path.join(dir, "data"), backupDir: path.join(dir, "backups"), logLevel: "silent", scheduleBackups: false,
+  env: { HUKUK_ADMIN_PASSWORD: PASS, HUKUK_DATASET_AUTOSYNC: "0" }, license: { enforce: false, machineId: "0123456789abcdef0123456789abcdef" },
+  startLicenseTimers: false, integrityScan: false, analysisWorker: false, now: "2026-10-08T12:00:00+03:00", moneyStrict: false,
+});
+const { port } = await app.listen(0, "127.0.0.1");
+const BASE = `http://127.0.0.1:${port}`;
+const counts = app.store.get("SELECT (SELECT COUNT(*) FROM accounts WHERE deleted_at IS NULL) AS a, (SELECT COUNT(*) FROM account_entries) AS e");
+console.log(`veri: ${counts.a} cari, ${counts.e} cari satırı`);
+const browser = await chromium.launch({ env: { ...process.env, LANG: "tr_TR.UTF-8" } });
+const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: "tr-TR" })).newPage();
+page.setDefaultTimeout(120000);
+const ACC = ".hof-modal-backdrop.is-visible [data-accounts]";
+const median = list => [...list].sort((a, b) => a - b)[Math.floor(list.length / 2)];
+const lastList = { at: 0 };
+page.on("response", response => {
+  if (new URL(response.url()).pathname === "/api/workspace/accounts" && response.request().method() === "GET") lastList.at = Date.now();
+});
+// Liste çizildi mi: Tahsilat sütunu (dönemliyse) ve en az bir satır, "Yükleniyor" yok.
+const drawn = withPeriod => page.waitForFunction(([sel, wanted]) => {
+  const head = [...document.querySelectorAll(`${sel} th`)].some(th => th.textContent.trim() === "Tahsilat");
+  return head === wanted && document.querySelectorAll(`${sel} tr[data-account]`).length > 0;
+}, [ACC, withPeriod], { polling: 20 });
+try {
+  await page.goto(`${BASE}/`);
+  await page.fill("#hof-auth input[name=username]", "admin");
+  await page.fill("#hof-auth input[name=password]", PASS);
+  await Promise.all([page.waitForEvent("load"), page.click('#hof-auth button[type="submit"]')]);
+  await page.waitForSelector("#hof-sidecard", { timeout: 120000 });
+  await page.evaluate(() => window.HOF.accounts.open());
+  await page.waitForSelector(`${ACC} tr[data-account]`, { timeout: 120000 });
+  const month = [];
+  const none = [];
+  const range = [];
+  for (let i = 0; i < repeat; i += 1) {
+    let t = Date.now();
+    await page.selectOption(`${ACC} select[data-period]`, "month");
+    await drawn(true);
+    month.push(Date.now() - t);
+    t = Date.now();
+    await page.selectOption(`${ACC} select[data-period]`, "");
+    await drawn(false);
+    none.push(Date.now() - t);
+    await page.selectOption(`${ACC} select[data-period]`, "range");
+    await page.waitForSelector(`${ACC} input[data-period-from]`);
+    await page.locator(`${ACC} input[data-period-from]`).fill("2026-01-01");
+    t = Date.now();
+    await page.locator(`${ACC} input[data-period-to]`).fill(`2026-0${(i % 3) + 6}-30`);
+    await drawn(true);
+    await page.waitForFunction(([sel, to]) => (document.querySelector(`${sel} .hof-plans-kpis`)?.textContent || "").includes(to), [ACC, `30.0${(i % 3) + 6}.2026`], { polling: 20 }).catch(() => null);
+    range.push(Date.now() - t);
+    await page.selectOption(`${ACC} select[data-period]`, "");
+    await drawn(false);
+  }
+  console.log(`Bu Ay seçimi → liste çizildi (ms): ${month.join(", ")} · ortanca ${median(month)}`);
+  console.log(`Dönem Yok → liste çizildi (ms): ${none.join(", ")} · ortanca ${median(none)}`);
+  console.log(`Tarih Aralığı (takvim eşdeğeri, bitiş seçimi) → liste çizildi (ms): ${range.join(", ")} · ortanca ${median(range)}`);
+} finally {
+  await browser.close().catch(() => null);
+  await app.close?.();
+  console.log(`yük (sonda) ${load()}`);
+}

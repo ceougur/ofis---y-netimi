@@ -125,7 +125,25 @@ senaryo-mi2-251 (2.5.1'in Tahsilat Dönemi sayıları) bu dalda §7'de.
 
 ## 7. KOMŞULAR (ders 10; `git grep` taraması)
 
-(koşular sürüyor — bitince yazılır)
+Komşu listesi taramayla: istemci kaynağını okuyan birim testleri (`grep -l "hof-core|hof-accounts|hof-ui.css|hof-tax|hof-cheques|hof-invoices|hof-bank-pos|
+hof-acilis-eslestirme|hof-workspace|client/assets" test/*.test.mjs` → 45 dosya) ve değişen seçicilere / yollara dokunan e2e'ler (`grep -l` data-period-from,
+data-filter="from|to", data-from, data-pos-filter / pos/sales, data-match-date, issueDate, hof-toast-long, data-group-toggle, data-vat-root, hof-rc-summary,
+data-select-all, waStatement, data-period="range" → 30 senaryo + run.mjs). Hepsi bu dalda (a35949e), kanit.mjs kayıtları docs/kanit/2026-12-02/bkt1-komsu-*:
+
+| Kayıt | Sonuç |
+|---|---|
+| birim 45 dosya UTC / İstanbul | GEÇTİ 450/450 · 450/450 |
+| senaryo-mi2-251 (2.5.1 Tahsilat Dönemi / Grup Özeti sayıları) | GEÇTİ 42/42; TABANDA da 42/42 — 42 denetim satırının metni (sayılar dahil) iki kodda BİREBİR aynı |
+| suzgec-cubugu-yaris 10/10 · senaryo-ui251-gorunum 72/72 · senaryo-kdv-mahsup-sonrasi-251 57/57 · senaryo-kdv-devreden-251 14/14 · senaryo-kdv-zincir-251 12/12 · senaryo-kdv-donemi-250 23/23 | GEÇTİ |
+| senaryo-acilis-eslestirme-250 29/29 · senaryo-iz1-kasa-acilis 21/21 · senaryo-duzeltme-kilidi-250 79/79 · senaryo-kasa-acilis-uyari-250 20/20 | GEÇTİ |
+| senaryo-213 64/64 · 216 54/54 · 220 25/25 · 222 60/60 · 223 29/29 · 224 69/69 | GEÇTİ |
+| senaryo-banka-210 429/429 · senaryo-banka-rapor-243 38/38 · senaryo-c7b-kabul-250 39/39 · senaryo-defter-243 33/33 · senaryo-iz32-230 41/41 · senaryo-pos-220 113/113 | GEÇTİ |
+| gg244-numara-tarih-onay 40/40 · senaryo-is-akisi-248 184/184 · senaryo-raporlar 87/87 · senaryo-tarih-248 43/43 · uiux-b-243 58/58 | GEÇTİ |
+| senaryo-whatsapp-gonder-248 189/189 (Gönderimler'in klavye adımı dahil) · senaryo-whatsapp 45/45 | GEÇTİ |
+| run.mjs (ana e2e) | GEÇTİ 50/50 |
+
+Parçalar (30 dk kuralı): birim (2 koşu, ~2 dk), e2e-1 (10 senaryo, 15:06–15:16), e2e-2 (10, 15:16–15:31), e2e-3 (10, 15:31–15:44), e2e-4 (run.mjs, 15:44–~15:58).
+Eksik / yarım parça yok. Tek TZ (UTC) — e2e komşular; yeni testler iki TZ.
 
 ## 8. MUTANT TABLOSU (docs/kanit/2026-12-02/bkt1-mutasyon-*.txt; her mutant ayrı kopyada tek değişiklik, UTC)
 
@@ -150,7 +168,17 @@ senaryo-mi2-251 (2.5.1'in Tahsilat Dönemi sayıları) bu dalda §7'de.
 
 ## 9. HIZ
 
-(ölçüm — bitince yazılır)
+Sunucu değişmedi; istemci değişikliği ekrandan ölçüldü (docs/kanit/2026-12-02/bkt1-hiz.txt; betik scratchpad/bkt1/olc-cari-donem.mjs). Temiz 100 bin veri (1.484 cari,
+102.295 cari satırı), her kod taze kopyada, özel kilit (`flock -x`), yük başta 1,34 / 1,61 (≤ 2 — GEÇERLİ). Süre: seçim → liste ekranda çizildi, 3 tekrar:
+
+| Yol | Taban (ms) | Bu dal (ms) |
+|---|---|---|
+| Bu Ay seçimi | 1240, 1007, 953 · ortanca 1007 | 1039, 1006, 1019 · ortanca 1019 |
+| Dönem Yok | 1182, 858, 958 · ortanca 958 | 1014, 1064, 881 · ortanca 1014 |
+| Tarih Aralığı (takvim eşdeğeri, bitiş seçimi) | 1143, 1269, 1180 · ortanca 1180 | 1177, 884, 934 · ortanca 934 |
+
+Fark ölçüm gürültüsü içinde (± %10–20); kötüleşme yok. Klavyeyle yazımda tasarım gereği son tuştan 700 ms bekleme vardır (tabanda bu yol hiç çalışmıyordu); istek sayısı
+yazılan tarih başına 3 (ara yıllı) → ≤ 1.
 
 ## KULLANICIYA SORULMALI
 Yok (para / kapama / "kime kaç kez" kuralına dokunulmadı; WhatsApp DÜŞÜK-1 baş mimar kararının (5) ilkesinin uygulanması — yeni kural değil).
