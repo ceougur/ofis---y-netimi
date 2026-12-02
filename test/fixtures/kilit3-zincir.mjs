@@ -116,3 +116,21 @@ export async function readAll({ api, must, ids }) {
   }
   return out;
 }
+
+// Karar sayıları (ELLE; test/kilit3-zincir-252.test.mjs başlığındaki gerekçeyle): LOCKED = kilit 31.12 ya da 10.01'e İLERİ (L_b = 31.12), FREE = kilit 30.06'ya GERİ, SK-65 sırası, kaldırılmış.
+// MH'de yalnız İKİ okumada (S-K3-1) aynı olan sayılar. Test ve CI dışı test/kilit-v250-sinif.mjs (zincir kipi) okur.
+export const LOCKED = {
+  "fatura:TF2:acik": 28000, "hareket:tb:kalan": 124540, "cari:T:gecikmis": 28000, "takvim:fatura:TF2": 28000, "takvim:hareket:tb": 124540, "vadeTakip:fatura:TF2": 28000, "vadeTakip:hareket:tb": 124540,
+  "fatura:FF3:acik": 0, "hareket:fb2:kalan": 1000000, "cari:F:gecikmis": 0, "takvim:fatura:FF3": "yok", "vadeTakip:fatura:FF3": "yok", "vadeTakip:hareket:fb2": 1000000,
+  "fatura:SKF:acik": 60000, "fatura:SKF:gosterilen": 0, "fatura:SKF:kartta": 60000, "fatura:SKF:liste:gosterilen": 0, "kart:KSK:odenen": 0, "kart:KSK:kalan": 60000,
+  "kart:KSK:taksit1:odenen": 0, "kart:KSK:taksit2:odenen": 0, "kart:KSK:taksit3:odenen": 0, "fatura:SKF2:acik": 0, "fatura:SKF2:liste:gosterilen": 0, "cari:SK:gecikmis": 0, "takvim:fatura:SKF2": "yok",
+  "cari:MH:gecikmis": 0, "takvim:fatura:MHF3": "yok", "hareket:mb:kalan": 1000000,
+};
+export const FREE = {
+  "fatura:TF2:acik": 40800, "hareket:tb:kalan": 111740, "cari:T:gecikmis": 40800, "takvim:fatura:TF2": 40800, "takvim:hareket:tb": 111740, "vadeTakip:fatura:TF2": 40800, "vadeTakip:hareket:tb": 111740,
+  "fatura:FF3:acik": 1000000, "hareket:fb2:kalan": 0, "cari:F:gecikmis": 1000000, "takvim:fatura:FF3": 1000000, "vadeTakip:fatura:FF3": 1000000, "vadeTakip:hareket:fb2": "yok",
+  "fatura:SKF:acik": 30000, "fatura:SKF:gosterilen": 0, "fatura:SKF:kartta": 30000, "fatura:SKF:liste:gosterilen": 0, "kart:KSK:odenen": 30000, "kart:KSK:kalan": 30000,
+  "kart:KSK:taksit1:odenen": 20000, "kart:KSK:taksit2:odenen": 10000, "kart:KSK:taksit3:odenen": 0, "fatura:SKF2:acik": 30000, "fatura:SKF2:liste:gosterilen": 30000, "cari:SK:gecikmis": 30000, "takvim:fatura:SKF2": 30000,
+  "cari:MH:gecikmis": 1000000, "takvim:fatura:MHF3": 1000000, "fatura:MHA:acik": 0, "fatura:MHF3:acik": 1000000, "hareket:mb:kalan": 0,
+};
+export const ALWAYS = { "cari:T:bakiye": 152540, "cari:F:bakiye": 1000000, "cari:MH:bakiye": 1000000, "cari:SK:bakiye": 60000, "cari:G:bakiye": 60000, "fatura:GF:acik": 60000, "cari:G:gecikmis": 60000, "takvim:fatura:GF": 60000 };

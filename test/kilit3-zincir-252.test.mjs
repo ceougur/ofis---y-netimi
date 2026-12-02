@@ -19,23 +19,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { boot, must } from "./banka-210-ortak.mjs";
-import { buildChain, readAll, TODAY } from "./fixtures/kilit3-zincir.mjs";
+import { ALWAYS, FREE, LOCKED, buildChain, readAll, TODAY } from "./fixtures/kilit3-zincir.mjs";
 
-const LOCKED = {
-  "fatura:TF2:acik": 28000, "hareket:tb:kalan": 124540, "cari:T:gecikmis": 28000, "takvim:fatura:TF2": 28000, "takvim:hareket:tb": 124540, "vadeTakip:fatura:TF2": 28000, "vadeTakip:hareket:tb": 124540,
-  "fatura:FF3:acik": 0, "hareket:fb2:kalan": 1000000, "cari:F:gecikmis": 0, "takvim:fatura:FF3": "yok", "vadeTakip:fatura:FF3": "yok", "vadeTakip:hareket:fb2": 1000000,
-  "fatura:SKF:acik": 60000, "fatura:SKF:gosterilen": 0, "fatura:SKF:kartta": 60000, "fatura:SKF:liste:gosterilen": 0, "kart:KSK:odenen": 0, "kart:KSK:kalan": 60000,
-  "kart:KSK:taksit1:odenen": 0, "kart:KSK:taksit2:odenen": 0, "kart:KSK:taksit3:odenen": 0, "fatura:SKF2:acik": 0, "fatura:SKF2:liste:gosterilen": 0, "cari:SK:gecikmis": 0, "takvim:fatura:SKF2": "yok",
-  "cari:MH:gecikmis": 0, "takvim:fatura:MHF3": "yok", "hareket:mb:kalan": 1000000,
-};
-const FREE = {
-  "fatura:TF2:acik": 40800, "hareket:tb:kalan": 111740, "cari:T:gecikmis": 40800, "takvim:fatura:TF2": 40800, "takvim:hareket:tb": 111740, "vadeTakip:fatura:TF2": 40800, "vadeTakip:hareket:tb": 111740,
-  "fatura:FF3:acik": 1000000, "hareket:fb2:kalan": 0, "cari:F:gecikmis": 1000000, "takvim:fatura:FF3": 1000000, "vadeTakip:fatura:FF3": 1000000, "vadeTakip:hareket:fb2": "yok",
-  "fatura:SKF:acik": 30000, "fatura:SKF:gosterilen": 0, "fatura:SKF:kartta": 30000, "fatura:SKF:liste:gosterilen": 0, "kart:KSK:odenen": 30000, "kart:KSK:kalan": 30000,
-  "kart:KSK:taksit1:odenen": 20000, "kart:KSK:taksit2:odenen": 10000, "kart:KSK:taksit3:odenen": 0, "fatura:SKF2:acik": 30000, "fatura:SKF2:liste:gosterilen": 30000, "cari:SK:gecikmis": 30000, "takvim:fatura:SKF2": 30000,
-  "cari:MH:gecikmis": 1000000, "takvim:fatura:MHF3": 1000000, "fatura:MHA:acik": 0, "fatura:MHF3:acik": 1000000, "hareket:mb:kalan": 0,
-};
-const ALWAYS = { "cari:T:bakiye": 152540, "cari:F:bakiye": 1000000, "cari:MH:bakiye": 1000000, "cari:SK:bakiye": 60000, "cari:G:bakiye": 60000, "fatura:GF:acik": 60000, "cari:G:gecikmis": 60000, "takvim:fatura:GF": 60000 };
 const STEPS = [
   ["k1 kilit 31.12", null, LOCKED],
   ["k2 kilit 10.01'e İLERİ (S-T4-1-K-İ = A: L_b = 31.12)", "2027-01-10", LOCKED],

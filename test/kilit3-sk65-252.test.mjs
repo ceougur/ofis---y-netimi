@@ -4,11 +4,14 @@
 //   T (tohum 11 eşdeğeri; test/fixtures/kilit3-zincir.mjs): bağ 06.01 TF'ye. Kural (L_b = 31.12) → TF2 280,00 + tb 1.245,40 (gecikmiş 280,00); kural yok → 408,00 + 1.117,40 (gecikmiş 408,00).
 //   F (madde 28): bağ 10.01 FF1'e. Kural → FF3 0 + fb2 10.000; kural yok → FF3 10.000 + fb2 0.
 // ESKİ KOD (taban) beklenen nedenle KIRMIZI: geri alınmış / kaldırılmış gün (31.12) sonradan İLERİ konan kilitte "son kilit günü" sayılıyor (z-3, z-5: 280 yerine 408 beklenir); saf işlev
-// testlerinde lockChainOf yok (içe aktarma hatası).
+// testlerinde lockChainOf yok ("queue.lockChainOf is not a function").
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { boot, must } from "./banka-210-ortak.mjs";
-import { bondLockOf, lockAtOf, lockChainOf } from "../server/lib/obligation-queue.mjs";
+// Ad alanıyla içe aktarılır: eski kodda lockChainOf yok — saf testler kendi içinde kırmızı olur, API testleri yine koşar (ders 38: kırmızının nedeni her testte ayrı okunur).
+import * as queue from "../server/lib/obligation-queue.mjs";
+const { bondLockOf, lockAtOf } = queue;
+const lockChainOf = days => queue.lockChainOf(days);
 import { buildChain, readAll, TODAY } from "./fixtures/kilit3-zincir.mjs";
 
 const at = i => `2027-01-1${i}T10:00:00.000Z`;

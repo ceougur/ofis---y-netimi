@@ -25,9 +25,15 @@ const SUR = ["test/kilit2-s-sur-1-251.test.mjs"];
 const KD31 = ["test/kilit-s-kd3-1-251.test.mjs"];
 const ILETI = ["test/kilit2-ileti-adimlari-251.test.mjs"];
 const IZ = ["test/kilit2-bag-izi-251.test.mjs"];
+// 2.5.2 KİLİT PAKETİ TUR 3: kilit zinciri (SK-65 = A), S255 + kilit (G3), önbellek anahtarı (G1).
+const I = "server/lib/obligation-input.mjs";
+const SK65 = ["test/kilit3-sk65-252.test.mjs"];
+const ZINCIR = ["test/kilit3-zincir-252.test.mjs"];
+const S255K = ["test/kilit3-s255-kilit-252.test.mjs"];
 const MUTANTS = [
   { ad: "M1 kilit anı ölçümü kalksın (kilit duyarlı olmayan kapatıcılar sınırdan düşer)", file: Q, from: "    caps.fixed = fixedBy;\n", to: "\n", tests: T41 },
-  { ad: "M2 fazla bağ faturada kalsın (sınır yok)", file: Q, from: "    return Math.max(0, target.amount - closedByL - (lockCaps.fixed?.get(link.id) || 0) - (target.lockTaken || 0));", to: "    return Infinity;", tests: T41 },
+  // M2 (tur 3): sınırın satırına kartın tuttuğu kısım (held) eklendi — anlam AYNEN.
+  { ad: "M2 fazla bağ faturada kalsın (sınır yok)", file: Q, from: "    return Math.max(0, target.amount - held - closedByL - (lockCaps.fixed?.get(link.id) || 0) - (target.lockTaken || 0));", to: "    return Infinity;", tests: T41 },
   { ad: "M3 iade bağı ölçümden düşsün (Bağlı kapatıcılar sınırda sayılmaz)", file: Q, from: '!c.reverse && c.mode !== "auto" && c.mode !== "locked").reduce', to: '!c.reverse && c.mode !== "auto" && c.mode !== "locked" && c.mode !== "linked").reduce', tests: T41 },
   // M4 (tur 2): kilitsiz eşdeğerliğin kaynağı artık bondLockOf (güncel kilit ayardan; S-T4-1-K = A) — mutantın anlamı AYNEN, yeri değişti.
   { ad: "M4 kilit yokken de kural uygulansın (kilitsiz eşdeğerlik)", file: Q, from: '  if (!now) return () => "";', to: '  if (!now) return () => "2026-12-31";', tests: T41 },
@@ -44,11 +50,17 @@ const MUTANTS = [
   { ad: "N2 POS iadesi yine ayrı kalem olsun (S-SUR-1 = B)", file: Q, from: "  const input = withPosRefunds(withEditCuts(given));", to: "  const input = withEditCuts(given);", tests: SUR },
   { ad: "N3 ileti eski düğme adını söylesin ('Kilidi Aç')", file: P, from: "\"Yönetim › Sistem › Dönem Kilidi'nde Kilidi Kaldır'ı seçin\"", to: "\"Yönetim › Sistem › Dönem Kilidi'nde Kilidi Aç'ı seçin\"", tests: ILETI },
   { ad: "N4 kilitli dönemdeki tahsilatın kilitten sonraki POS iadesi de tahsilattan düşsün (S-KD3-1 = a bozulur)", file: Q, from: "    if (lock && origin.date <= lock) continue;", to: "", tests: KD31 },
-  { ad: "N5 kilit ileri alınınca güncel kilit esas alınsın (literal okuma)", file: Q, from: "    return best && best > now ? now : best;", to: "    return day > now ? now : \"\";", tests: T41K },
+  // N5 (tur 3): bondLockOf artık zincirden okur (güncel kilitle kırpma zincirin içinde) — anlam AYNEN.
+  { ad: "N5 kilit ileri alınınca güncel kilit esas alınsın (literal okuma)", file: Q, from: "      best = value;\n    }\n    return best;\n  };", to: "      best = value;\n    }\n    return day > now ? now : \"\";\n  };", tests: T41K },
   { ad: "N6 kesilen bağın izi faturada / harekette yazılmasın (BM (d))", file: Q, from: "        (target.lockCuts ||= []).push({ payer: link.from, amount: cutAmount });", to: "", tests: IZ },
   { ad: "N7 kilit ucunun geriye alma iletisi eski adımı söylesin ('kilidi yeni güne alın')", file: R, from: "`Son Kapalı Gün (Dahil) alanına ${devirDay(target)} yazıp Kilitle'yi seçin`", to: "\"kilidi yeni güne alın\"", tests: ILETI },
   { ad: "N8 S-KD-2 iletisinde etkin fişte 'önce Ters Kaydet' adımı düşsün (BM (c))", file: P, from: "        neYapmali: [...reverseFirst(\"geriye alınamaz\"), ...lockSteps(dayBefore(K))],", to: "        neYapmali: lockSteps(dayBefore(K)),", tests: ILETI },
   { ad: "M11 etkin fiş ekran yanıtında görünmesin (Kilidi Kaldır etkin görünür)", file: R, from: "    const block = lockedUntil ? unlockBlock(\"\", lockedUntil) : null;", to: "    const block = null;", tests: KD },
+  // ---- TUR 3 mutantları (2.5.2) ----
+  { ad: "P1 kilit zinciri yerine izdeki BÜTÜN günler (SK-65 = A bozulur — tur 2'nin okuması)", file: Q, from: "  return chain;\n}", to: "  return [...new Set(days.filter(Boolean).map(String))].sort();\n}", tests: [...SK65, ...ZINCIR] },
+  { ad: "P2 kaldırma zinciri boşaltmasın (SK-65 = A'nın kaldırma kolu)", file: Q, from: "      chain.length = 0;\n", to: "", tests: SK65 },
+  { ad: "P3 bağın kilit sınırı kartın tuttuğu kısmı düşmesin (G3 — 28 = A + S255 = A)", file: Q, from: "linkCap(link, target, order === 3 ? held : 0)", to: "linkCap(link, target, 0)", tests: [...S255K, ...ZINCIR] },
+  { ad: "P4 önbellek anahtarlarında Dönem Kilidi olmasın (G1 — takvim / Anlık Durum / bütün cariler)", file: I, from: "    return `${trail}|${now}`;", to: "    return \"\";", tests: ZINCIR },
 ];
 
 let tests = 0;

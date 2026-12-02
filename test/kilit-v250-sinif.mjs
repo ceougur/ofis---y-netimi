@@ -122,5 +122,52 @@ for (const lock of [true, false]) {
     }
   }
 }
+// 2.5.2 KİLİT PAKETİ TUR 3 — "zincir" kipi: test/fixtures/kilit3-zincir.mjs kurgusu (kâhin d75 / d71 adımları: T tohum 11 eşdeğeri, F madde 28, G bağsız, MH Mahsup Et + geriye tarihli bağsız,
+// SK S255 + kilit) v2.5.0'ın API'siyle üretilir, kilit sırası v2.5.0'da uygulanır (k1 31.12 · k2 10.01 İLERİ · k3 30.06 GERİ · k4 10.01 yeniden İLERİ · k5 kaldır — her biri ayrı veri), programın
+// okuduğu BÜTÜN değerler (fatura kartı / liste, cari kartı, taksit kartı, takvim, Vade Takip) v2.5.0'da ve aynı veriyi açan yeni kodda okunur. Fark yalnız beklenen farklar dosyasının "zincir"
+// bölümündeki grup × kip çiftlerinde olabilir (grup = carinin anahtarları); yazılı grup gerçekten değişmeli, yeni kod kararın sayısını (fikstürün LOCKED / FREE / ALWAYS) vermeli, bakiye aynı.
+{
+  const zx = await import(pathToFileURL(path.join(NEW, "test/fixtures/kilit3-zincir.mjs")).href);
+  const VARIANTS = { k1: [], k2: ["2027-01-10"], k3: ["2027-01-10", "2026-06-30"], k4: ["2027-01-10", "2026-06-30", "2027-01-10"], k5: ["2027-01-10", "2026-06-30", "2027-01-10", ""] };
+  const GROUPS = { T: /:(TF2|TF|tb|T):/, F: /:(FF1|FF3|fb2|F):/, G: /:(GF|G):/, MH: /:(MHF1|MHF3|MHA|mb|MH):/, SK: /:(SKF|SKF2|SK):|KSK/ };
+  const groupOf = key => Object.keys(GROUPS).find(name => GROUPS[name].test(`:${key.split(":").slice(1).join(":")}:`)) || "?";
+  for (const [variant, steps] of Object.entries(VARIANTS)) {
+    const root = mkdtempSync(path.join(tmpdir(), "kilit3-v250-"));
+    const dirs = { dataDir: path.join(root, "data"), backupDir: path.join(root, "backups") };
+    try {
+      const old = await oldCode.base.boot({ ...dirs, now: `${zx.TODAY}T09:00:00` });
+      let ids;
+      let before;
+      try {
+        ids = await zx.buildChain({ api: old.api, must: oldCode.base.must });
+        for (const value of steps) await oldCode.base.must(`kilit ${value || "kaldır"}`, old.api.put("/api/admin/period-lock", { lockedUntil: value, force: true }));
+        before = await zx.readAll({ api: old.api, must: oldCode.base.must, ids });
+      } finally {
+        await old.server.close();
+      }
+      const now = await newCode.base.boot({ ...dirs, now: `${zx.TODAY}T10:00:00` });
+      try {
+        const after = await zx.readAll({ api: now.api, must: newCode.base.must, ids });
+        const allowed = expectedDiffs.zincir?.[variant] || {};
+        const changed = new Set(Object.keys(after).filter(key => JSON.stringify(after[key]) !== JSON.stringify(before[key])).map(groupOf));
+        for (const group of Object.keys(GROUPS)) {
+          const label = `zincir · ${variant} · ${group}`;
+          if (allowed[group]) check(changed.has(group), `${label}: beklenen fark ÇIKTI (${allowed[group].split(" — ")[0]})`);
+          else check(!changed.has(group), `${label}: v2.5.0 = yeni${changed.has(group) ? ` — FARK: ${Object.keys(after).filter(key => groupOf(key) === group && JSON.stringify(after[key]) !== JSON.stringify(before[key])).map(key => `${key} ${before[key]} → ${after[key]}`).join("; ")}` : ""}`);
+        }
+        check(!changed.has("?"), `zincir · ${variant}: grupsuz anahtar değişmedi`);
+        const want = { ...zx.ALWAYS, ...(["k1", "k2"].includes(variant) ? zx.LOCKED : zx.FREE) };
+        const wrong = Object.entries(want).filter(([key, value]) => after[key] !== value).map(([key, value]) => `${key} ${after[key]} ↔ ${value}`);
+        check(!wrong.length, `zincir · ${variant}: yeni kod kararın sayısı${wrong.length ? ` — ${wrong.join("; ")}` : ""}`);
+        const balances = ["T", "F", "G", "MH", "SK"].filter(key => before[`cari:${key}:bakiye`] !== after[`cari:${key}:bakiye`]);
+        check(!balances.length, `zincir · ${variant}: bakiye aynı${balances.length ? ` — ${balances.join(", ")}` : ""}`);
+      } finally {
+        await now.server.close();
+      }
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  }
+}
 console.log(`# tests ${tests}\n# pass ${tests - failed}\n# fail ${failed}`);
 process.exit(failed ? 1 : 0);
