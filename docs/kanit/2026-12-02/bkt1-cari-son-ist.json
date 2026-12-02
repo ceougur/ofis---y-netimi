@@ -1,0 +1,32 @@
+{
+  "ad": "bkt1-cari-son-ist",
+  "komut": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-bkt1-cari-252.mjs",
+  "commit": "e4bdaba6b79794c4336aefc9fa23b90d397a7fe9",
+  "dal": "worktree-agent-a9560cc5d44f3d4ff",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-02T14:51:17.257Z",
+  "sure_sn": 53.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 36,
+    "gecen": 36,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/bkt1/kanit/2026-12-02/bkt1-cari-son-ist.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a9560cc5d44f3d4ff",
+  "ham_cikti_sha256": "af4faa5807becb2d98ec9ddb63324a69f6b4e3ac0d4d8190ffd2a9776ae158f5",
+  "ham_cikti_bayt": 3525
+}
