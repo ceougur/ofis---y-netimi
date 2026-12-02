@@ -238,7 +238,8 @@ export function scrubArchive(store) {
   const out = {};
   for (const table of ["sessions", "mobile_access", "mobile_codes", "mobile_devices", "mobile_sessions"]) if (has(store, table)) out[table] = changes(store.run(`DELETE FROM ${table}`));
   if (has(store, "wa_job_pdfs")) out.wa_job_pdfs = changes(store.run("DELETE FROM wa_job_pdfs"));
-  if (has(store, "wa_jobs")) out.wa_jobs = changes(store.run("UPDATE wa_jobs SET phone_e164 = '', params_json = '[]', pdf_name = '', pdf_blob = NULL WHERE phone_e164 <> '' OR params_json <> '[]' OR pdf_name <> '' OR pdf_blob IS NOT NULL"));
+  // PDF'in kendisi 2.4.9 B3'ten beri wa_job_pdfs'te (yukarıda silindi); iş satırının eski PDF sütununa dokunulmaz (göç dışında anılmaz — test/whatsapp-b3-pdf-249.test.mjs T8).
+  if (has(store, "wa_jobs")) out.wa_jobs = changes(store.run("UPDATE wa_jobs SET phone_e164 = '', params_json = '[]', pdf_name = '' WHERE phone_e164 <> '' OR params_json <> '[]' OR pdf_name <> ''"));
   if (has(store, "message_sends")) out.message_sends = changes(store.run("UPDATE message_sends SET phone = '', body = '' WHERE phone <> '' OR body <> ''"));
   return out;
 }

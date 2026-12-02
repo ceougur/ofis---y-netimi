@@ -60,6 +60,25 @@ describe("D4b tur 1 — tablo sınıflaması (şemadaki her tablo)", () => {
   });
 });
 
+describe("D4b tur 1 — arşivin KVKK / ortak katman hazırlığı (B-1, G8)", () => {
+  it("scrubArchive: WhatsApp iş satırında telefon / içerik / PDF adı boşalır, PDF tablosu boşalır, gönderim kaydında telefon ve metin boşalır; oturum ve mobil tabloları boşalır; satır sayıları (iz) kalır", () => {
+    assert.ok(apply?.scrubArchive, "uygulayıcı yok (eski kod)");
+    const { db, store } = migrated();
+    db.exec("PRAGMA foreign_keys = OFF"); // örnek satırlar (kullanıcı / toplu gönderim satırı kurulmadan)
+    db.exec(`INSERT INTO wa_jobs (id, batch_id, account_id, account_name, phone_e164, template, params_json, pdf_name, state, created_at, updated_at)
+             VALUES ('j1', 'b1', 'c1', 'Ayşe Demir', '+905551112233', 'odeme_hatirlatma', '["Ayşe","1.200,00 TL"]', 'ekstre.pdf', 'delivered', 'x', 'x')`);
+    db.exec("INSERT INTO wa_job_pdfs (job_id, pdf, created_at) VALUES ('j1', X'255044', 'x')");
+    db.exec("INSERT INTO message_sends (id, batch_id, account_id, kind, phone, body, created_by, created_at) VALUES ('m1', 'b1', 'c1', 'message', '05551112233', 'Merhaba Ayşe', 'u', 'x')");
+    db.exec("INSERT INTO sessions (token_hash, user_id, expires_at, created_at) VALUES ('t', 'u', 'x', 'x')");
+    const out = store.tx(() => store.raw("test", () => apply.scrubArchive(store)));
+    assert.equal(out.wa_job_pdfs, 1);
+    assert.deepEqual({ ...db.prepare("SELECT phone_e164 AS p, params_json AS j, pdf_name AS n, account_id AS a, state AS s FROM wa_jobs").get() }, { p: "", j: "[]", n: "", a: "c1", s: "delivered" });
+    assert.equal(db.prepare("SELECT COUNT(*) AS n FROM wa_job_pdfs").get().n, 0);
+    assert.deepEqual({ ...db.prepare("SELECT phone AS p, body AS b, account_id AS a FROM message_sends").get() }, { p: "", b: "", a: "c1" });
+    assert.equal(db.prepare("SELECT COUNT(*) AS n FROM sessions").get().n, 0);
+  });
+});
+
 describe("D4b tur 1 — DEVİR NEDEN DURDU: uygulayıcının her nedeni dört alanlı, temiz", () => {
   const tables = new RegExp(`\\b(${Object.keys(reader.DEVIR_TABLE_CLASSES).join("|")})\\b`);
   const samples = {
