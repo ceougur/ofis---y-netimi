@@ -1,0 +1,316 @@
+{
+ "aciklama": "K-D 3 uzman (5): çek / senet × alınan / verilen × portföy / tahsilde / ciro / karşılıksız / kapanmış — devirde her biri kendi hesabı ve durumuyla.",
+ "ad": "s151-kd3-evrak-yon-durum-devir",
+ "bankalar": {
+  "B1": {
+   "ad": "Ziraat Vadesiz"
+  },
+  "B2": {
+   "ad": "İş Bankası Ticari"
+  }
+ },
+ "cariler": {
+  "C1": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C2": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C3": {
+   "ad": "Kaya Market",
+   "tur": "musteri"
+  },
+  "D1": {
+   "ad": "Ali Veli",
+   "tur": "diger"
+  },
+  "T1": {
+   "ad": "Demir Ltd",
+   "tur": "tedarikci"
+  },
+  "T2": {
+   "ad": "Ofis Kira",
+   "tur": "tedarikci"
+  }
+ },
+ "dallar": [],
+ "defter_turu": "bilanco",
+ "dil": "muhasebe-kahin/1",
+ "elle": {
+  "A": {
+   "devir/arsiv_kapanis/101.01": 100000,
+   "devir/arsiv_kapanis/101.02": 120000,
+   "devir/arsiv_kapanis/103": -200000,
+   "devir/arsiv_kapanis/121.01": 110000,
+   "devir/arsiv_kapanis/121.02": 130000,
+   "devir/arsiv_kapanis/321": -210000,
+   "devir/yeni_acilis/101.01": 100000,
+   "devir/yeni_acilis/101.02": 120000,
+   "devir/yeni_acilis/102.B1": 990000,
+   "devir/yeni_acilis/103": -200000,
+   "devir/yeni_acilis/120|C1": 350000,
+   "devir/yeni_acilis/121.01": 110000,
+   "devir/yeni_acilis/121.02": 130000,
+   "devir/yeni_acilis/320|T1": -390000,
+   "devir/yeni_acilis/321": -210000,
+   "mz/satirlar/101.01/bakiye": 0,
+   "mz/satirlar/101.02/bakiye": 100000,
+   "mz/satirlar/102.B1/bakiye": 700000,
+   "mz/satirlar/102.B2/bakiye": 130000,
+   "mz/satirlar/103/bakiye": 0,
+   "mz/satirlar/120|C1/bakiye": 600000,
+   "mz/satirlar/121.01/bakiye": 0,
+   "mz/satirlar/121.02/bakiye": 0,
+   "mz/satirlar/320|T1/bakiye": -530000,
+   "mz/satirlar/321/bakiye": 0,
+   "redler": []
+  }
+ },
+ "kapsam": [
+  "uzman (5)",
+  "M-08",
+  "M-09",
+  "N-09",
+  "Ç-01…Ç-12",
+  "T-04",
+  "T-07",
+  "T-08",
+  "M1c",
+  "§4.1"
+ ],
+ "kartlar": {
+  "KK1": {
+   "ad": "Şirket Kartı"
+  }
+ },
+ "krediler": {
+  "KR1": {
+   "ad": "Ticari Kredi",
+   "banka": "B1"
+  }
+ },
+ "olaylar": [
+  {
+   "banka": "B1",
+   "tarih": "2026-01-01",
+   "tur": "banka_acilis",
+   "tutar": 1000000
+  },
+  {
+   "K": 0,
+   "M": 1000000,
+   "cari": "C1",
+   "id": "F1",
+   "tarih": "2026-02-01",
+   "tur": "satis_faturasi"
+  },
+  {
+   "K": 0,
+   "M": 1000000,
+   "cari": "T1",
+   "fatura_turu": "gider",
+   "gider_turu": "genel",
+   "id": "A1",
+   "tarih": "2026-02-01",
+   "tur": "alis_faturasi"
+  },
+  {
+   "cari": "C1",
+   "evrak": "CA1",
+   "tarih": "2026-02-05",
+   "tur": "tahsilat",
+   "tutar": 100000,
+   "yol": "cek"
+  },
+  {
+   "cari": "C1",
+   "evrak": "SA1",
+   "tarih": "2026-02-05",
+   "tur": "tahsilat",
+   "tutar": 110000,
+   "yol": "senet"
+  },
+  {
+   "cari": "C1",
+   "evrak": "CA2",
+   "tarih": "2026-02-05",
+   "tur": "tahsilat",
+   "tutar": 120000,
+   "yol": "cek"
+  },
+  {
+   "cari": "C1",
+   "evrak": "SA2",
+   "tarih": "2026-02-05",
+   "tur": "tahsilat",
+   "tutar": 130000,
+   "yol": "senet"
+  },
+  {
+   "cari": "C1",
+   "evrak": "CA3",
+   "tarih": "2026-02-05",
+   "tur": "tahsilat",
+   "tutar": 140000,
+   "yol": "cek"
+  },
+  {
+   "cari": "C1",
+   "evrak": "SA3",
+   "tarih": "2026-02-05",
+   "tur": "tahsilat",
+   "tutar": 150000,
+   "yol": "senet"
+  },
+  {
+   "cari": "C1",
+   "evrak": "CA4",
+   "tarih": "2026-02-05",
+   "tur": "tahsilat",
+   "tutar": 50000,
+   "yol": "cek"
+  },
+  {
+   "banka": "B1",
+   "cari": "T1",
+   "evrak": "VC1",
+   "tarih": "2026-02-10",
+   "tur": "odeme",
+   "tutar": 200000,
+   "yol": "cek"
+  },
+  {
+   "banka": "B1",
+   "cari": "T1",
+   "evrak": "VS1",
+   "tarih": "2026-02-10",
+   "tur": "odeme",
+   "tutar": 210000,
+   "yol": "senet"
+  },
+  {
+   "banka": "B1",
+   "cari": "T1",
+   "evrak": "VC2",
+   "tarih": "2026-02-10",
+   "tur": "odeme",
+   "tutar": 60000,
+   "yol": "cek"
+  },
+  {
+   "cari": "T1",
+   "evrak": "CA3",
+   "tarih": "2026-02-15",
+   "tur": "odeme",
+   "yol": "ciro"
+  },
+  {
+   "banka": "B1",
+   "evrak": "CA2",
+   "tarih": "2026-03-01",
+   "tur": "evrak_tahsile_ver"
+  },
+  {
+   "banka": "B2",
+   "evrak": "SA2",
+   "tarih": "2026-03-01",
+   "tur": "evrak_tahsile_ver"
+  },
+  {
+   "banka": "B1",
+   "evrak": "CA4",
+   "tarih": "2026-03-20",
+   "tur": "evrak_tahsile_ver"
+  },
+  {
+   "evrak": "SA3",
+   "tarih": "2026-04-01",
+   "tur": "evrak_karsiliksiz"
+  },
+  {
+   "evrak": "CA4",
+   "tarih": "2026-04-10",
+   "tur": "evrak_tahsil"
+  },
+  {
+   "evrak": "VC2",
+   "tarih": "2026-05-01",
+   "tur": "verilen_evrak_ode"
+  },
+  {
+   "K": "2026-12-31",
+   "ad": "devir",
+   "tur": "devir"
+  },
+  {
+   "evrak": "CA2",
+   "tarih": "2027-01-05",
+   "tur": "evrak_tahsil"
+  },
+  {
+   "banka": "B1",
+   "evrak": "CA1",
+   "tarih": "2027-01-06",
+   "tur": "evrak_tahsile_ver"
+  },
+  {
+   "evrak": "SA2",
+   "tarih": "2027-01-07",
+   "tur": "evrak_tahsil"
+  },
+  {
+   "evrak": "VC1",
+   "tarih": "2027-01-08",
+   "tur": "verilen_evrak_ode"
+  },
+  {
+   "banka": "B1",
+   "evrak": "VS1",
+   "tarih": "2027-01-09",
+   "tur": "verilen_evrak_ode"
+  },
+  {
+   "evrak": "SA1",
+   "tarih": "2027-01-10",
+   "tur": "evrak_karsiliksiz"
+  },
+  {
+   "evrak": "CA3",
+   "tarih": "2027-01-12",
+   "tur": "evrak_karsiliksiz"
+  },
+  {
+   "ad": "mz",
+   "bas": "2027-01-01",
+   "rapor": "mizan",
+   "son": "2027-01-31",
+   "tur": "rapor"
+  }
+ ],
+ "poslar": {
+  "POS1": {
+   "ad": "Ziraat POS",
+   "banka": "B1"
+  }
+ },
+ "urunler": {
+  "U1": {
+   "ad": "Kalem",
+   "alis_fiyati": 1000,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U2": {
+   "ad": "Defter",
+   "alis_fiyati": 2500,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U3": {
+   "ad": "Silgi",
+   "birim": "Adet"
+  }
+ }
+}

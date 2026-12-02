@@ -1,0 +1,218 @@
+{
+ "aciklama": "K-D 3 BM-6: ödeme rolündeki açık kalem yeni yılda ödeme satırı olarak ve asıl vadesiyle taşınır.",
+ "ad": "s152-kd3-bm6-odeme-kalemi-devir",
+ "bankalar": {
+  "B1": {
+   "ad": "Ziraat Vadesiz"
+  },
+  "B2": {
+   "ad": "İş Bankası Ticari"
+  }
+ },
+ "cariler": {
+  "C1": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C2": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C3": {
+   "ad": "Kaya Market",
+   "tur": "musteri"
+  },
+  "D1": {
+   "ad": "Ali Veli",
+   "tur": "diger"
+  },
+  "T1": {
+   "ad": "Demir Ltd",
+   "tur": "tedarikci"
+  },
+  "T2": {
+   "ad": "Ofis Kira",
+   "tur": "tedarikci"
+  }
+ },
+ "dallar": [],
+ "defter_turu": "bilanco",
+ "dil": "muhasebe-kahin/1",
+ "elle": {
+  "A": {
+   "ak": [
+    {
+     "k": "odeme:OD1",
+     "kalan": 10000,
+     "tarih": "2026-12-05",
+     "tur": "odeme",
+     "vade": "2026-12-05"
+    }
+   ],
+   "devir/acilis/acik_kalemler": [
+    {
+     "belge_tarihi": "2026-12-20",
+     "cari": "C1",
+     "k": "odeme:OD2",
+     "kalan": 5000,
+     "tur": "odeme",
+     "vade": "2026-12-20"
+    },
+    {
+     "belge_tarihi": "2026-12-05",
+     "cari": "T2",
+     "k": "odeme:OD1",
+     "kalan": 30000,
+     "tur": "odeme",
+     "vade": "2026-12-05"
+    }
+   ],
+   "devir/acilis/cariler/T2": {
+    "acilis": 0,
+    "bakiye": 30000
+   },
+   "devir/acilis/ekstre/T2/satirlar": [
+    {
+     "aciklama": "Devir — Borç Toplamı",
+     "alacak": 0,
+     "bakiye": 50000,
+     "borc": 50000,
+     "tarih": "2027-01-01",
+     "vade": null
+    },
+    {
+     "aciklama": "Devir — Alacak Toplamı",
+     "alacak": 50000,
+     "bakiye": 0,
+     "borc": 0,
+     "tarih": "2027-01-01",
+     "vade": null
+    },
+    {
+     "aciklama": "Devir: OD1 (2026-12-05)",
+     "alacak": 0,
+     "bakiye": 30000,
+     "borc": 30000,
+     "tarih": "2027-01-01",
+     "vade": "2026-12-05"
+    }
+   ],
+   "redler": []
+  }
+ },
+ "kapsam": [
+  "BM-6",
+  "§3 madde 7",
+  "M2",
+  "S1",
+  "M12",
+  "T-05",
+  "G2"
+ ],
+ "kartlar": {
+  "KK1": {
+   "ad": "Şirket Kartı"
+  }
+ },
+ "krediler": {
+  "KR1": {
+   "ad": "Ticari Kredi",
+   "banka": "B1"
+  }
+ },
+ "olaylar": [
+  {
+   "K": 0,
+   "M": 50000,
+   "cari": "T2",
+   "fatura_turu": "gider",
+   "gider_turu": "genel",
+   "id": "A1",
+   "tarih": "2026-11-01",
+   "tur": "alis_faturasi",
+   "vade": "2026-11-30"
+  },
+  {
+   "K": 0,
+   "M": 30000,
+   "cari": "C1",
+   "id": "F5",
+   "tarih": "2026-12-01",
+   "tur": "satis_faturasi"
+  },
+  {
+   "banka": "B1",
+   "cari": "C1",
+   "fatura": "F5",
+   "tarih": "2026-12-02",
+   "tur": "tahsilat",
+   "tutar": 30000,
+   "yol": "havale"
+  },
+  {
+   "banka": "B1",
+   "cari": "T2",
+   "id": "OD1",
+   "tarih": "2026-12-05",
+   "tur": "odeme",
+   "tutar": 80000,
+   "yol": "havale"
+  },
+  {
+   "banka": "B1",
+   "cari": "C1",
+   "id": "OD2",
+   "tarih": "2026-12-20",
+   "tur": "odeme",
+   "tutar": 5000,
+   "yol": "havale"
+  },
+  {
+   "K": "2026-12-31",
+   "ad": "devir",
+   "bugun": "2027-01-05",
+   "tur": "devir"
+  },
+  {
+   "K": 0,
+   "M": 20000,
+   "cari": "T2",
+   "fatura_turu": "gider",
+   "gider_turu": "genel",
+   "id": "A2",
+   "tarih": "2027-01-10",
+   "tur": "alis_faturasi"
+  },
+  {
+   "ad": "ak",
+   "cari": "T2",
+   "rapor": "acik_kalemler",
+   "tarih": "2027-01-15",
+   "tur": "rapor"
+  }
+ ],
+ "poslar": {
+  "POS1": {
+   "ad": "Ziraat POS",
+   "banka": "B1"
+  }
+ },
+ "urunler": {
+  "U1": {
+   "ad": "Kalem",
+   "alis_fiyati": 1000,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U2": {
+   "ad": "Defter",
+   "alis_fiyati": 2500,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U3": {
+   "ad": "Silgi",
+   "birim": "Adet"
+  }
+ }
+}

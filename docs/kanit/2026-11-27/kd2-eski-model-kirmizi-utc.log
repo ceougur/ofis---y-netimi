@@ -1,0 +1,403 @@
+..............................F...FEEF.FFFE.F...........F.................................................F.F.F.F.FE.FEFEE..............................................................................E............................................................F..........
+======================================================================
+ERROR: test_KD2_8_kilit_ac_etkin_fisle_susar_ve_devir_tabani (__main__.BakimKD2.test_KD2_8_kilit_ac_etkin_fisle_susar_ve_devir_tabani)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/test_model.py", line 1602, in test_KD2_8_kilit_ac_etkin_fisle_susar_ve_devir_tabani
+    self.model(ols + [o("kural_farki_duzelt"), o("donem_kilidi_ac")])
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/test_model.py", line 1551, in model
+    r = m.kos()
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 2813, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 2839, in uygula
+    return getattr(self, "_o_" + tur)(o, d)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Model' object has no attribute '_o_donem_kilidi_ac'. Did you mean: '_o_donem_kilitle'?
+
+======================================================================
+ERROR: test_KD2_rastgele_tohum_ekleri (__main__.BakimKD2.test_KD2_rastgele_tohum_ekleri)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/test_model.py", line 1666, in test_KD2_rastgele_tohum_ekleri
+    r = M.kos(s)
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 4361, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 2813, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 2839, in uygula
+    return getattr(self, "_o_" + tur)(o, d)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Model' object has no attribute '_o_hesapsiz_pos'
+
+======================================================================
+ERROR: test_ret_nedenleri_kumesi_durdurmayan_girmez (__main__.BakimKD2.test_ret_nedenleri_kumesi_durdurmayan_girmez)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/test_model.py", line 1658, in test_ret_nedenleri_kumesi_durdurmayan_girmez
+    self.assertEqual([(x["kod"], x["nedenler"]) for x in r["redler"]], [("DEVIR_K_31_ARALIK", ["DEVIR_K_31_ARALIK", "DEVIR_K_GELECEK"])])
+                                 ~^^^^^^^^^^^^
+KeyError: 'nedenler'
+
+======================================================================
+ERROR: test_s139b_kd2_kilit_tamamen_acilir (__main__.ElleSenaryolar.test_s139b_kd2_kilit_tamamen_acilir)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/test_model.py", line 1686, in test
+    r = M.kos(x, M.Kurallar.etiketten(et))
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 4361, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 2813, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 2839, in uygula
+    return getattr(self, "_o_" + tur)(o, d)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Model' object has no attribute '_o_donem_kilidi_ac'. Did you mean: '_o_donem_kilitle'?
+
+======================================================================
+ERROR: test_s141_kd2_ret_nedenleri_kumesi (__main__.ElleSenaryolar.test_s141_kd2_ret_nedenleri_kumesi)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/test_model.py", line 1686, in test
+    r = M.kos(x, M.Kurallar.etiketten(et))
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 4361, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 2813, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 2839, in uygula
+    return getattr(self, "_o_" + tur)(o, d)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Model' object has no attribute '_o_donem_kilidi_ac'. Did you mean: '_o_donem_kilitle'?
+
+======================================================================
+ERROR: test_s143a_kd2_hesapsiz_pos_devir_kapanissiz (__main__.ElleSenaryolar.test_s143a_kd2_hesapsiz_pos_devir_kapanissiz)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/test_model.py", line 1686, in test
+    r = M.kos(x, M.Kurallar.etiketten(et))
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 4361, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 2813, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 2839, in uygula
+    return getattr(self, "_o_" + tur)(o, d)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Model' object has no attribute '_o_hesapsiz_pos'
+
+======================================================================
+ERROR: test_s143b_kd2_hesapsiz_pos_devir_kapanisli (__main__.ElleSenaryolar.test_s143b_kd2_hesapsiz_pos_devir_kapanisli)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/test_model.py", line 1686, in test
+    r = M.kos(x, M.Kurallar.etiketten(et))
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 4361, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 2813, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 2839, in uygula
+    return getattr(self, "_o_" + tur)(o, d)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Model' object has no attribute '_o_hesapsiz_pos'
+
+======================================================================
+ERROR: test_s91_b5_kg5_yukleme_yerel_gunu (__main__.ElleSenaryolar.test_s91_b5_kg5_yukleme_yerel_gunu)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/test_model.py", line 1688, in test
+    gercek = yol_al(r, yol, bek)
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/test_model.py", line 37, in yol_al
+    raise KeyError(f"{yol}: '{seg}' yok")
+KeyError: "mz0/satirlar/120|C1/bakiye: '120|C1' yok"
+
+======================================================================
+FAIL: test_KD4_S3_alt_defter_farki_ve_yeni_yila_dusen_fis_durdurur (__main__.BakimKD.test_KD4_S3_alt_defter_farki_ve_yeni_yila_dusen_fis_durdurur)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/test_model.py", line 1459, in test_KD4_S3_alt_defter_farki_ve_yeni_yila_dusen_fis_durdurur
+    m.devir({"K": "2026-12-31"})
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 3507, in devir
+    self._devir_on_denetim(canli, K)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 3553, in _devir_on_denetim
+    raise AssertionError("senaryo hatası: S-3 — devirde yalnız alt defter Kural Değişikliği Farkı var (B14: fişle düzeltilmez, Kilidi Aç → Yeniden Kilitle); "
+                         "kararın 'düzeltme fişinden sonra geçer'i bu durumda iki okumalı — kâhin susar (README KD4, KULLANICIYA SORULMALI 1)")
+AssertionError: senaryo hatası: S-3 — devirde yalnız alt defter Kural Değişikliği Farkı var (B14: fişle düzeltilmez, Kilidi Aç → Yeniden Kilitle); kararın 'düzeltme fişinden sonra geçer'i bu durumda iki okumalı — kâhin susar (README KD4, KULLANICIYA SORULMALI 1)
+
+======================================================================
+FAIL: test_KD9_excel_yukleme_K_sonrasi_kayit_tarihiyle (__main__.BakimKD.test_KD9_excel_yukleme_K_sonrasi_kayit_tarihiyle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/test_model.py", line 1476, in test_KD9_excel_yukleme_K_sonrasi_kayit_tarihiyle
+    m, r = self.model(ols)
+           ~~~~~~~~~~^^^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/test_model.py", line 1415, in model
+    r = m.kos()
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 2813, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 2832, in uygula
+    return self.devir(o)
+           ~~~~~~~~~~^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 3507, in devir
+    self._devir_on_denetim(canli, K)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 3561, in _devir_on_denetim
+    raise AssertionError(f"senaryo hatası: B5 — Excel kartı {k.id} Kayıt Tarihi ≤ K, yükleme günü > K (kart arşive, madde yeni yıla düşer); kâhin susar "
+                         "(README KD9, KULLANICIYA SORULMALI 3)")
+AssertionError: senaryo hatası: B5 — Excel kartı EX1 Kayıt Tarihi ≤ K, yükleme günü > K (kart arşive, madde yeni yıla düşer); kâhin susar (README KD9, KULLANICIYA SORULMALI 3)
+
+======================================================================
+FAIL: test_SKD1_alt_defter_farki_durdurur_kilidi_ac_yeniden_kilitle_gecer (__main__.BakimKD2.test_SKD1_alt_defter_farki_durdurur_kilidi_ac_yeniden_kilitle_gecer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/test_model.py", line 1574, in test_SKD1_alt_defter_farki_durdurur_kilidi_ac_yeniden_kilitle_gecer
+    m.devir({"K": "2026-12-31"})
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 3507, in devir
+    self._devir_on_denetim(canli, K)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 3553, in _devir_on_denetim
+    raise AssertionError("senaryo hatası: S-3 — devirde yalnız alt defter Kural Değişikliği Farkı var (B14: fişle düzeltilmez, Kilidi Aç → Yeniden Kilitle); "
+                         "kararın 'düzeltme fişinden sonra geçer'i bu durumda iki okumalı — kâhin susar (README KD4, KULLANICIYA SORULMALI 1)")
+AssertionError: senaryo hatası: S-3 — devirde yalnız alt defter Kural Değişikliği Farkı var (B14: fişle düzeltilmez, Kilidi Aç → Yeniden Kilitle); kararın 'düzeltme fişinden sonra geçer'i bu durumda iki okumalı — kâhin susar (README KD4, KULLANICIYA SORULMALI 1)
+
+======================================================================
+FAIL: test_SKD3_yukleme_ani_yok_sayilir (__main__.BakimKD2.test_SKD3_yukleme_ani_yok_sayilir)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/test_model.py", line 1625, in test_SKD3_yukleme_ani_yok_sayilir
+    self.assertEqual(M.kos(senaryo(ol(ani))), r0, ani)
+                     ~~~~~^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 4361, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 2813, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 2832, in uygula
+    return self.devir(o)
+           ~~~~~~~~~~^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 3507, in devir
+    self._devir_on_denetim(canli, K)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 3561, in _devir_on_denetim
+    raise AssertionError(f"senaryo hatası: B5 — Excel kartı {k.id} Kayıt Tarihi ≤ K, yükleme günü > K (kart arşive, madde yeni yıla düşer); kâhin susar "
+                         "(README KD9, KULLANICIYA SORULMALI 3)")
+AssertionError: senaryo hatası: B5 — Excel kartı EX1 Kayıt Tarihi ≤ K, yükleme günü > K (kart arşive, madde yeni yıla düşer); kâhin susar (README KD9, KULLANICIYA SORULMALI 3)
+
+======================================================================
+FAIL: test_ST21_bakiyesi_sifir_carinin_ayrilmis_kalemleri_susar (__main__.BakimKD2.test_ST21_bakiyesi_sifir_carinin_ayrilmis_kalemleri_susar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/test_model.py", line 1647, in test_ST21_bakiyesi_sifir_carinin_ayrilmis_kalemleri_susar
+    with self.assertRaises(AssertionError) as c:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: AssertionError not raised
+
+======================================================================
+FAIL: test_ST21_devirsiz_es_mahsubu_K_kilidine_cekerse_m2_yakalar (__main__.BakimKD2.test_ST21_devirsiz_es_mahsubu_K_kilidine_cekerse_m2_yakalar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/test_model.py", line 1642, in test_ST21_devirsiz_es_mahsubu_K_kilidine_cekerse_m2_yakalar
+    self.assertTrue(d["m2_gecikmis_ayni"])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_B5_pencere_kalkti_modul_defter (__main__.DegismezDenetcileri.test_B5_pencere_kalkti_modul_defter)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/test_model.py", line 1844, in test_B5_pencere_kalkti_modul_defter
+    self.assertEqual(d.bakiyeler("2026-03-01").get(("120", "C1"), 0), 2000)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2000
+
+======================================================================
+FAIL: test_senaryo_ve_beklenen_dosyalari_guncel (__main__.Dosyalar.test_senaryo_ve_beklenen_dosyalari_guncel)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/test_model.py", line 1951, in test_senaryo_ve_beklenen_dosyalari_guncel
+    self.assertEqual(UB.main(denetle=True), 0, "python3 test/bagimsiz/muhasebe/uret_beklenen.py ile yeniden yazın")
+                     ~~~~~~~^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/uret_beklenen.py", line 54, in main
+    for yol, icerik in ((os.path.join(SEN, s["ad"] + ".json"), metin(s)), (os.path.join(BEK, s["ad"] + ".json"), metin(beklenen(s)))):
+                                                                                                                       ~~~~~~~~^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/uret_beklenen.py", line 41, in beklenen
+    r = M.kos(s, M.Kurallar.etiketten(et))
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 4361, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 2813, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 2832, in uygula
+    return self.devir(o)
+           ~~~~~~~~~~^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 3507, in devir
+    self._devir_on_denetim(canli, K)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 3557, in _devir_on_denetim
+    raise AssertionError("senaryo hatası: S-3 — Kural Farkı Düzeltme Fişi K'den sonra (kilit K'ye dayanmış, fiş ilk açık güne düştü); kararın 'kapanan yılın İÇİNDE'si "
+                         "sağlanamıyor — kâhin susar (README KD4, KULLANICIYA SORULMALI 2)")
+AssertionError: senaryo hatası: S-3 — Kural Farkı Düzeltme Fişi K'den sonra (kilit K'ye dayanmış, fiş ilk açık güne düştü); kararın 'kapanan yılın İÇİNDE'si sağlanamıyor — kâhin susar (README KD4, KULLANICIYA SORULMALI 2)
+
+======================================================================
+FAIL: test_s136a_kd2_mahsup_k_oncesi_alis_devirli (__main__.ElleSenaryolar.test_s136a_kd2_mahsup_k_oncesi_alis_devirli)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/test_model.py", line 1689, in test
+    self.assertEqual(gercek, bek, f"{s['ad']} [{et}] {yol}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 25000 != 40000 : s136a-kd2-mahsup-k-oncesi-alis-devirli [A] g2/gecikmis
+
+======================================================================
+FAIL: test_s137a_kd2_mahsup_kismi (__main__.ElleSenaryolar.test_s137a_kd2_mahsup_kismi)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/test_model.py", line 1689, in test
+    self.assertEqual(gercek, bek, f"{s['ad']} [{et}] {yol}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 25000 != 35000 : s137a-kd2-mahsup-kismi [A] g2/gecikmis
+
+======================================================================
+FAIL: test_s137c_kd2_mahsup_devirden_sonra_silindi (__main__.ElleSenaryolar.test_s137c_kd2_mahsup_devirden_sonra_silindi)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/test_model.py", line 1689, in test
+    self.assertEqual(gercek, bek, f"{s['ad']} [{et}] {yol}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 25000 != 40000 : s137c-kd2-mahsup-devirden-sonra-silindi [A] devir/acilis/acik_kalemler/0/kalan
+
+======================================================================
+FAIL: test_s138a_kd2_mahsup_k_oncesi_satis_devirli (__main__.ElleSenaryolar.test_s138a_kd2_mahsup_k_oncesi_satis_devirli)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/test_model.py", line 1689, in test
+    self.assertEqual(gercek, bek, f"{s['ad']} [{et}] {yol}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'fatura': 'S3', 'kalan': 10000, 'vade': [112 chars]08'}] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+{'fatura': 'S3', 'kalan': 10000, 'vade': '2026-12-15', 'tarih': '2026-12-01'}
+
++ []
+- [{'fatura': 'S3', 'kalan': 10000, 'tarih': '2026-12-01', 'vade': '2026-12-15'},
+-  {'fatura': 'A2', 'kalan': -15000, 'tarih': '2027-01-08', 'vade': '2027-02-28'}] : s138a-kd2-mahsup-k-oncesi-satis-devirli [A] af
+
+======================================================================
+FAIL: test_s139a_kd2_kilit_K_fis_yeni_yila (__main__.ElleSenaryolar.test_s139a_kd2_kilit_K_fis_yeni_yila)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/test_model.py", line 1686, in test
+    r = M.kos(x, M.Kurallar.etiketten(et))
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 4361, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 2813, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 2832, in uygula
+    return self.devir(o)
+           ~~~~~~~~~~^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 3507, in devir
+    self._devir_on_denetim(canli, K)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 3557, in _devir_on_denetim
+    raise AssertionError("senaryo hatası: S-3 — Kural Farkı Düzeltme Fişi K'den sonra (kilit K'ye dayanmış, fiş ilk açık güne düştü); kararın 'kapanan yılın İÇİNDE'si "
+                         "sağlanamıyor — kâhin susar (README KD4, KULLANICIYA SORULMALI 2)")
+AssertionError: senaryo hatası: S-3 — Kural Farkı Düzeltme Fişi K'den sonra (kilit K'ye dayanmış, fiş ilk açık güne düştü); kararın 'kapanan yılın İÇİNDE'si sağlanamıyor — kâhin susar (README KD4, KULLANICIYA SORULMALI 2)
+
+======================================================================
+FAIL: test_s140_kd2_excel_kayit_tarihi_devir (__main__.ElleSenaryolar.test_s140_kd2_excel_kayit_tarihi_devir)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/test_model.py", line 1686, in test
+    r = M.kos(x, M.Kurallar.etiketten(et))
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 4361, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 2813, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 2832, in uygula
+    return self.devir(o)
+           ~~~~~~~~~~^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 3507, in devir
+    self._devir_on_denetim(canli, K)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 3561, in _devir_on_denetim
+    raise AssertionError(f"senaryo hatası: B5 — Excel kartı {k.id} Kayıt Tarihi ≤ K, yükleme günü > K (kart arşive, madde yeni yıla düşer); kâhin susar "
+                         "(README KD9, KULLANICIYA SORULMALI 3)")
+AssertionError: senaryo hatası: B5 — Excel kartı EX1 Kayıt Tarihi ≤ K, yükleme günü > K (kart arşive, madde yeni yıla düşer); kâhin susar (README KD9, KULLANICIYA SORULMALI 3)
+
+======================================================================
+FAIL: test_s142_kd2_ayni_yil_ikinci_devir (__main__.ElleSenaryolar.test_s142_kd2_ayni_yil_ikinci_devir)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/test_model.py", line 1689, in test
+    self.assertEqual(gercek, bek, f"{s['ad']} [{et}] {yol}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['DEVIR_K_31_ARALIK'] != ['DEVIR_YIL_DEVREDILDI', 'DEVIR_SONRAKI_YIL_DEVRE[55 chars]LDI']
+
+First differing element 0:
+'DEVIR_K_31_ARALIK'
+'DEVIR_YIL_DEVREDILDI'
+
+Second list contains 3 additional elements.
+First extra element 1:
+'DEVIR_SONRAKI_YIL_DEVREDILDI'
+
++ ['DEVIR_YIL_DEVREDILDI',
++  'DEVIR_SONRAKI_YIL_DEVREDILDI',
+- ['DEVIR_K_31_ARALIK']
+? ^                   ^
+
++  'DEVIR_K_31_ARALIK',
+? ^                   ^
+
++  'DEVIR_SONRAKI_YIL_DEVREDILDI'] : s142-kd2-ayni-yil-ikinci-devir [A] redler
+
+======================================================================
+FAIL: test_tohum_7 (__main__.Rastgele.test_tohum_7)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/test_model.py", line 1711, in test
+    r = M.kos(s)
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 4361, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 2813, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 2832, in uygula
+    return self.devir(o)
+           ~~~~~~~~~~^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 3507, in devir
+    self._devir_on_denetim(canli, K)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/eski-kirmizi/model.py", line 3561, in _devir_on_denetim
+    raise AssertionError(f"senaryo hatası: B5 — Excel kartı {k.id} Kayıt Tarihi ≤ K, yükleme günü > K (kart arşive, madde yeni yıla düşer); kâhin susar "
+                         "(README KD9, KULLANICIYA SORULMALI 3)")
+AssertionError: senaryo hatası: B5 — Excel kartı EXD1 Kayıt Tarihi ≤ K, yükleme günü > K (kart arşive, madde yeni yıla düşer); kâhin susar (README KD9, KULLANICIYA SORULMALI 3)
+
+----------------------------------------------------------------------
+Ran 272 tests in 48.474s
+
+FAILED (failures=16, errors=8)
+# tests 272
+# pass 248
+# fail 24
+# skipped 0

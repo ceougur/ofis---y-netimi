@@ -1,0 +1,32 @@
+{
+  "ad": "kd2-g3-ist",
+  "komut": "python3 -I docs/kanit/2026-11-27/kd2-g3-betik.py /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/g3-eski/senaryolar test/bagimsiz/muhasebe/senaryolar /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/kd2-g3-dokum-ist.json",
+  "commit": "9157cb255aea8c0cf3660010892b02b9f17ca7eb",
+  "dal": "worktree-agent-a298e206044635630",
+  "kirli": 1,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v880 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-11-27T16:08:57.909Z",
+  "sure_sn": 0.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 5,
+    "gecen": 5,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kd2-a29/2026-11-27/kd2-g3-ist.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a298e206044635630",
+  "ham_cikti_sha256": "46454484cce52f62d38221acb5e3ad23b59ee24b2765a97ae14f914b82543a4f",
+  "ham_cikti_bayt": 454
+}

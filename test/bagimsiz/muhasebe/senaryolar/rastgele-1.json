@@ -4088,15 +4088,6 @@
    "tutar": 626916
   },
   {
-   "banka": "B1",
-   "cari": "C4",
-   "supheliden": true,
-   "tarih": "2026-08-15",
-   "tur": "tahsilat",
-   "tutar": 417944,
-   "yol": "havale"
-  },
-  {
    "cari": "C5",
    "fatura": "F265",
    "id": "P275",
@@ -4935,6 +4926,15 @@
    "tarih": "2026-08-14",
    "tur": "satis_faturasi",
    "vade": "2026-08-29"
+  },
+  {
+   "banka": "B1",
+   "cari": "C4",
+   "supheliden": true,
+   "tarih": "2026-08-15",
+   "tur": "tahsilat",
+   "tutar": 417944,
+   "yol": "havale"
   },
   {
    "K": 8400,
@@ -8333,10 +8333,12 @@
   },
   {
    "ay": "2027-01",
+   "geriye_tarihli": true,
    "tur": "kdv_mahsup_geri_al"
   },
   {
    "ay": "2027-01",
+   "geriye_tarihli": true,
    "tur": "kdv_mahsup"
   },
   {

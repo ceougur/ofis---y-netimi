@@ -71,19 +71,75 @@
      "ana": {
       "120": {
        "alacak": 0,
-       "bakiye": 1200,
-       "borc": 1200,
+       "bakiye": 3200,
+       "borc": 3200,
        "devir": 0
       },
       "519": {
-       "alacak": 1200,
-       "bakiye": -1200,
+       "alacak": 3200,
+       "bakiye": -3200,
        "borc": 0,
        "devir": 0
       }
      },
      "bas": "2026-01-01",
      "satirlar": {
+      "120|C1": {
+       "alacak": 0,
+       "bakiye": 2000,
+       "borc": 2000,
+       "devir": 0
+      },
+      "120|C2": {
+       "alacak": 0,
+       "bakiye": 700,
+       "borc": 700,
+       "devir": 0
+      },
+      "120|C3": {
+       "alacak": 0,
+       "bakiye": 500,
+       "borc": 500,
+       "devir": 0
+      },
+      "519": {
+       "alacak": 3200,
+       "bakiye": -3200,
+       "borc": 0,
+       "devir": 0
+      }
+     },
+     "son": "2026-03-09",
+     "toplam": {
+      "alacak": 3200,
+      "bakiye": 0,
+      "borc": 3200,
+      "devir": 0
+     }
+    },
+    "mz1": {
+     "ana": {
+      "120": {
+       "alacak": 0,
+       "bakiye": 3200,
+       "borc": 1200,
+       "devir": 2000
+      },
+      "519": {
+       "alacak": 1200,
+       "bakiye": -3200,
+       "borc": 0,
+       "devir": -2000
+      }
+     },
+     "bas": "2026-03-05",
+     "satirlar": {
+      "120|C1": {
+       "alacak": 0,
+       "bakiye": 2000,
+       "borc": 0,
+       "devir": 2000
+      },
       "120|C2": {
        "alacak": 0,
        "bakiye": 700,
@@ -98,54 +154,16 @@
       },
       "519": {
        "alacak": 1200,
-       "bakiye": -1200,
+       "bakiye": -3200,
        "borc": 0,
-       "devir": 0
-      }
-     },
-     "son": "2026-03-09",
-     "toplam": {
-      "alacak": 1200,
-      "bakiye": 0,
-      "borc": 1200,
-      "devir": 0
-     }
-    },
-    "mz1": {
-     "ana": {
-      "120": {
-       "alacak": 0,
-       "bakiye": 500,
-       "borc": 500,
-       "devir": 0
-      },
-      "519": {
-       "alacak": 500,
-       "bakiye": -500,
-       "borc": 0,
-       "devir": 0
-      }
-     },
-     "bas": "2026-03-05",
-     "satirlar": {
-      "120|C3": {
-       "alacak": 0,
-       "bakiye": 500,
-       "borc": 500,
-       "devir": 0
-      },
-      "519": {
-       "alacak": 500,
-       "bakiye": -500,
-       "borc": 0,
-       "devir": 0
+       "devir": -2000
       }
      },
      "son": "2026-03-05",
      "toplam": {
-      "alacak": 500,
+      "alacak": 1200,
       "bakiye": 0,
-      "borc": 500,
+      "borc": 1200,
       "devir": 0
      }
     },

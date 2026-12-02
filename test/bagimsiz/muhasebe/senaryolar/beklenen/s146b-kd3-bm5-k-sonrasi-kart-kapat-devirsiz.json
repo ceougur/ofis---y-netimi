@@ -1,0 +1,75 @@
+{
+ "ad": "s146b-kd3-bm5-k-sonrasi-kart-kapat-devirsiz",
+ "dallar": {
+  "A": {
+   "acilis_olabilir": [],
+   "degismezler": {
+    "canli": {
+     "aktif_pasif": [],
+     "buyuk_defter_mizan": [],
+     "gt_bilanco_kar": [],
+     "kasa_acilis_ilk": [],
+     "kdv_mahsup": [],
+     "madde_dengesi": [],
+     "mizan_dengesi": [],
+     "modul_defter": [],
+     "s127_tek_yazim": [],
+     "tahmini_aylik_toplam": [],
+     "tyk": []
+    }
+   },
+   "devirler": [],
+   "raporlar": {
+    "ak": [
+     {
+      "k": "kart_kalani:TK2",
+      "kalan": 30000,
+      "tarih": "2026-10-01",
+      "tur": "kart_kalani",
+      "vade": "2027-01-01"
+     },
+     {
+      "k": "kart_kalani:TK2",
+      "kalan": 30000,
+      "tarih": "2026-10-01",
+      "tur": "kart_kalani",
+      "vade": "2027-01-15"
+     }
+    ],
+    "g1": {
+     "cari": "C3",
+     "detay": [
+      {
+       "kalan": 30000,
+       "kalem": "kart_kalani:TK2",
+       "vade": "2027-01-01"
+      }
+     ],
+     "gecikmis": 30000,
+     "supheli": 0,
+     "tarih": "2027-01-15"
+    },
+    "g2": {
+     "cari": "C3",
+     "detay": [
+      {
+       "kalan": 30000,
+       "kalem": "kart_kalani:TK2",
+       "vade": "2027-01-01"
+      },
+      {
+       "kalan": 30000,
+       "kalem": "kart_kalani:TK2",
+       "vade": "2027-01-15"
+      }
+     ],
+     "gecikmis": 60000,
+     "supheli": 0,
+     "tarih": "2027-01-16"
+    }
+   },
+   "redler": []
+  }
+ },
+ "dil": "muhasebe-kahin/1"
+}

@@ -1,0 +1,200 @@
+{
+ "aciklama": "K-D 3 (bakım 2 DENENMEYEN): ikinci yıl devrinde K sonrası Mahsup Et'in K öncesi karşı belgesi ayrılır; devirli = devirsiz.",
+ "ad": "s156-kd3-zincirleme-devir-st21",
+ "bankalar": {
+  "B1": {
+   "ad": "Ziraat Vadesiz"
+  },
+  "B2": {
+   "ad": "İş Bankası Ticari"
+  }
+ },
+ "cariler": {
+  "C1": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C2": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C3": {
+   "ad": "Kaya Market",
+   "tur": "musteri"
+  },
+  "D1": {
+   "ad": "Ali Veli",
+   "tur": "diger"
+  },
+  "T1": {
+   "ad": "Demir Ltd",
+   "tur": "tedarikci"
+  },
+  "T2": {
+   "ad": "Ofis Kira",
+   "tur": "tedarikci"
+  }
+ },
+ "dallar": [],
+ "defter_turu": "bilanco",
+ "dil": "muhasebe-kahin/1",
+ "elle": {
+  "A": {
+   "af": [
+    {
+     "fatura": "S1",
+     "kalan": 40000,
+     "tarih": "2027-12-05",
+     "vade": "2027-12-20"
+    },
+    {
+     "fatura": "S2",
+     "kalan": 15000,
+     "tarih": "2028-01-10",
+     "vade": "2028-01-30"
+    }
+   ],
+   "d2/acilis/acik_kalemler/0/k": "fatura:S1",
+   "d2/acilis/acik_kalemler/0/kalan": 40000,
+   "d2/acilis/acik_kalemler/1/k": "fatura:A1",
+   "d2/acilis/acik_kalemler/1/kalan": -15000,
+   "d2/acilis/acik_kalemler/2/k": "fatura:F0",
+   "d2/acilis/acik_kalemler/2/kalan": 10000,
+   "d2/kapanis/aktarim/2026": 10000,
+   "d2/yeni_acilis/120|C1": 25000,
+   "d2/yeni_acilis/570.2026": -10000,
+   "d2/yeni_acilis/590": -25000,
+   "g1/gecikmis": 25000,
+   "g2/gecikmis": 40000,
+   "g3/gecikmis": 55000,
+   "redler": []
+  }
+ },
+ "kapsam": [
+  "S-T2-1",
+  "S-1",
+  "§3 (13)",
+  "M2",
+  "G2"
+ ],
+ "kartlar": {
+  "KK1": {
+   "ad": "Şirket Kartı"
+  }
+ },
+ "krediler": {
+  "KR1": {
+   "ad": "Ticari Kredi",
+   "banka": "B1"
+  }
+ },
+ "olaylar": [
+  {
+   "K": 0,
+   "M": 10000,
+   "cari": "C3",
+   "id": "F0",
+   "tarih": "2026-05-01",
+   "tur": "satis_faturasi"
+  },
+  {
+   "K": "2026-12-31",
+   "ad": "d1",
+   "tur": "devir"
+  },
+  {
+   "K": 0,
+   "M": 40000,
+   "cari": "C1",
+   "id": "S1",
+   "tarih": "2027-12-05",
+   "tur": "satis_faturasi",
+   "vade": "2027-12-20"
+  },
+  {
+   "K": 0,
+   "M": 15000,
+   "cari": "C1",
+   "fatura_turu": "gider",
+   "gider_turu": "genel",
+   "id": "A1",
+   "tarih": "2027-12-10",
+   "tur": "alis_faturasi",
+   "vade": "2028-03-31"
+  },
+  {
+   "K": 0,
+   "M": 30000,
+   "cari": "C1",
+   "id": "S2",
+   "tarih": "2028-01-10",
+   "tur": "satis_faturasi",
+   "vade": "2028-01-30"
+  },
+  {
+   "fatura1": "S2",
+   "fatura2": "A1",
+   "tarih": "2028-01-17",
+   "tur": "mahsup",
+   "tutar": 15000
+  },
+  {
+   "K": "2027-12-31",
+   "ad": "d2",
+   "bugun": "2028-02-01",
+   "tur": "devir"
+  },
+  {
+   "ad": "g1",
+   "cari": "C1",
+   "rapor": "gecikmis",
+   "tarih": "2028-01-05",
+   "tur": "rapor"
+  },
+  {
+   "ad": "g2",
+   "cari": "C1",
+   "rapor": "gecikmis",
+   "tarih": "2028-01-20",
+   "tur": "rapor"
+  },
+  {
+   "ad": "g3",
+   "cari": "C1",
+   "rapor": "gecikmis",
+   "tarih": "2028-02-01",
+   "tur": "rapor"
+  },
+  {
+   "ad": "af",
+   "cari": "C1",
+   "rapor": "acik_faturalar",
+   "tarih": "2028-01-20",
+   "tur": "rapor"
+  }
+ ],
+ "poslar": {
+  "POS1": {
+   "ad": "Ziraat POS",
+   "banka": "B1"
+  }
+ },
+ "urunler": {
+  "U1": {
+   "ad": "Kalem",
+   "alis_fiyati": 1000,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U2": {
+   "ad": "Defter",
+   "alis_fiyati": 2500,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U3": {
+   "ad": "Silgi",
+   "birim": "Adet"
+  }
+ }
+}

@@ -297,17 +297,9 @@
         "belge_tarihi": "2026-10-29",
         "cari": "C1",
         "k": "fatura:F366",
-        "kalan": 61763,
+        "kalan": 62763,
         "tur": "fatura",
         "vade": "2026-10-29"
-       },
-       {
-        "belge_tarihi": "2026-11-12",
-        "cari": "C1",
-        "k": "odeme:k629",
-        "kalan": 1000,
-        "tur": "odeme",
-        "vade": "2026-11-12"
        },
        {
         "belge_tarihi": "2026-11-16",
@@ -692,23 +684,15 @@
       "ekstre": {
        "C1": {
         "Devir Bakiyesi": 0,
-        "acik_kalemler": 6,
+        "acik_kalemler": 5,
         "satirlar": [
          {
           "aciklama": "Devir: F366 (2026-10-29)",
           "alacak": 0,
-          "bakiye": 61763,
-          "borc": 61763,
+          "bakiye": 62763,
+          "borc": 62763,
           "tarih": "2027-01-01",
           "vade": "2026-10-29"
-         },
-         {
-          "aciklama": "Devir: k629 (2026-11-12)",
-          "alacak": 0,
-          "bakiye": 62763,
-          "borc": 1000,
-          "tarih": "2027-01-01",
-          "vade": "2026-11-12"
          },
          {
           "aciklama": "Devir: F385 (2026-11-16)",
@@ -2398,17 +2382,9 @@
         "belge_tarihi": "2026-10-29",
         "cari": "C1",
         "k": "fatura:F366",
-        "kalan": 61763,
+        "kalan": 62763,
         "tur": "fatura",
         "vade": "2026-10-29"
-       },
-       {
-        "belge_tarihi": "2026-11-12",
-        "cari": "C1",
-        "k": "odeme:k629",
-        "kalan": 1000,
-        "tur": "odeme",
-        "vade": "2026-11-12"
        },
        {
         "belge_tarihi": "2026-11-16",
@@ -2813,23 +2789,15 @@
       "ekstre": {
        "C1": {
         "Devir Bakiyesi": 0,
-        "acik_kalemler": 6,
+        "acik_kalemler": 5,
         "satirlar": [
          {
           "aciklama": "Devir: F366 (2026-10-29)",
           "alacak": 0,
-          "bakiye": 61763,
-          "borc": 61763,
+          "bakiye": 62763,
+          "borc": 62763,
           "tarih": "2027-01-01",
           "vade": "2026-10-29"
-         },
-         {
-          "aciklama": "Devir: k629 (2026-11-12)",
-          "alacak": 0,
-          "bakiye": 62763,
-          "borc": 1000,
-          "tarih": "2027-01-01",
-          "vade": "2026-11-12"
          },
          {
           "aciklama": "Devir: F385 (2026-11-16)",

@@ -398,7 +398,7 @@
        {
         "belge_tarihi": "2026-07-03",
         "cari": "C3",
-        "k": "borc:k335",
+        "k": "borc:k334",
         "kalan": 22200,
         "tur": "borc_yaz",
         "vade": "2026-07-03"
@@ -406,7 +406,7 @@
        {
         "belge_tarihi": "2026-07-09",
         "cari": "C3",
-        "k": "borc:k344",
+        "k": "borc:k343",
         "kalan": 13500,
         "tur": "borc_yaz",
         "vade": "2026-07-09"
@@ -527,7 +527,7 @@
         "belge_tarihi": "2026-07-09",
         "cari": "C4",
         "k": "fatura:F201",
-        "kalan": 50466,
+        "kalan": 51466,
         "tur": "fatura",
         "vade": "2026-09-07"
        },
@@ -554,14 +554,6 @@
         "kalan": 131280,
         "tur": "fatura",
         "vade": "2026-11-01"
-       },
-       {
-        "belge_tarihi": "2026-12-05",
-        "cari": "C4",
-        "k": "odeme:k632",
-        "kalan": 1000,
-        "tur": "odeme",
-        "vade": "2026-12-05"
        },
        {
         "belge_tarihi": "2026-12-01",
@@ -1100,7 +1092,7 @@
           "vade": "2026-06-14"
          },
          {
-          "aciklama": "Devir: k335 (2026-07-03)",
+          "aciklama": "Devir: k334 (2026-07-03)",
           "alacak": 0,
           "bakiye": 1248595,
           "borc": 22200,
@@ -1108,7 +1100,7 @@
           "vade": "2026-07-03"
          },
          {
-          "aciklama": "Devir: k344 (2026-07-09)",
+          "aciklama": "Devir: k343 (2026-07-09)",
           "alacak": 0,
           "bakiye": 1262095,
           "borc": 13500,
@@ -1232,7 +1224,7 @@
        "C4": {
         "Alacak Toplamı": 5219916,
         "Borç Toplamı": 5299916,
-        "acik_kalemler": 8,
+        "acik_kalemler": 7,
         "satirlar": [
          {
           "aciklama": "Devir — Borç Toplamı",
@@ -1253,15 +1245,15 @@
          {
           "aciklama": "Devir: F201 (2026-07-09)",
           "alacak": 0,
-          "bakiye": 130466,
-          "borc": 50466,
+          "bakiye": 131466,
+          "borc": 51466,
           "tarih": "2027-01-01",
           "vade": "2026-09-07"
          },
          {
           "aciklama": "Devir: TK229 (2026-08-02)",
           "alacak": 0,
-          "bakiye": 166632,
+          "bakiye": 167632,
           "borc": 36166,
           "tarih": "2027-01-01",
           "vade": "2026-10-01"
@@ -1269,7 +1261,7 @@
          {
           "aciklama": "Devir: TK229 (2026-08-02)",
           "alacak": 0,
-          "bakiye": 202800,
+          "bakiye": 203800,
           "borc": 36168,
           "tarih": "2027-01-01",
           "vade": "2026-10-31"
@@ -1277,18 +1269,10 @@
          {
           "aciklama": "Devir: F332 (2026-11-01)",
           "alacak": 0,
-          "bakiye": 334080,
+          "bakiye": 335080,
           "borc": 131280,
           "tarih": "2027-01-01",
           "vade": "2026-11-01"
-         },
-         {
-          "aciklama": "Devir: k632 (2026-12-05)",
-          "alacak": 0,
-          "bakiye": 335080,
-          "borc": 1000,
-          "tarih": "2027-01-01",
-          "vade": "2026-12-05"
          },
          {
           "aciklama": "Devir: F369 (2026-12-01)",
@@ -3127,7 +3111,7 @@
        {
         "belge_tarihi": "2026-07-03",
         "cari": "C3",
-        "k": "borc:k335",
+        "k": "borc:k334",
         "kalan": 22200,
         "tur": "borc_yaz",
         "vade": "2026-07-03"
@@ -3135,7 +3119,7 @@
        {
         "belge_tarihi": "2026-07-09",
         "cari": "C3",
-        "k": "borc:k344",
+        "k": "borc:k343",
         "kalan": 13500,
         "tur": "borc_yaz",
         "vade": "2026-07-09"
@@ -3256,7 +3240,7 @@
         "belge_tarihi": "2026-07-09",
         "cari": "C4",
         "k": "fatura:F201",
-        "kalan": 50466,
+        "kalan": 51466,
         "tur": "fatura",
         "vade": "2026-09-07"
        },
@@ -3283,14 +3267,6 @@
         "kalan": 131280,
         "tur": "fatura",
         "vade": "2026-11-01"
-       },
-       {
-        "belge_tarihi": "2026-12-05",
-        "cari": "C4",
-        "k": "odeme:k632",
-        "kalan": 1000,
-        "tur": "odeme",
-        "vade": "2026-12-05"
        },
        {
         "belge_tarihi": "2026-12-01",
@@ -3849,7 +3825,7 @@
           "vade": "2026-06-14"
          },
          {
-          "aciklama": "Devir: k335 (2026-07-03)",
+          "aciklama": "Devir: k334 (2026-07-03)",
           "alacak": 0,
           "bakiye": 1248595,
           "borc": 22200,
@@ -3857,7 +3833,7 @@
           "vade": "2026-07-03"
          },
          {
-          "aciklama": "Devir: k344 (2026-07-09)",
+          "aciklama": "Devir: k343 (2026-07-09)",
           "alacak": 0,
           "bakiye": 1262095,
           "borc": 13500,
@@ -3981,7 +3957,7 @@
        "C4": {
         "Alacak Toplamı": 5219916,
         "Borç Toplamı": 5299916,
-        "acik_kalemler": 8,
+        "acik_kalemler": 7,
         "satirlar": [
          {
           "aciklama": "Devir — Borç Toplamı",
@@ -4002,15 +3978,15 @@
          {
           "aciklama": "Devir: F201 (2026-07-09)",
           "alacak": 0,
-          "bakiye": 130466,
-          "borc": 50466,
+          "bakiye": 131466,
+          "borc": 51466,
           "tarih": "2027-01-01",
           "vade": "2026-09-07"
          },
          {
           "aciklama": "Devir: TK229 (2026-08-02)",
           "alacak": 0,
-          "bakiye": 166632,
+          "bakiye": 167632,
           "borc": 36166,
           "tarih": "2027-01-01",
           "vade": "2026-10-01"
@@ -4018,7 +3994,7 @@
          {
           "aciklama": "Devir: TK229 (2026-08-02)",
           "alacak": 0,
-          "bakiye": 202800,
+          "bakiye": 203800,
           "borc": 36168,
           "tarih": "2027-01-01",
           "vade": "2026-10-31"
@@ -4026,18 +4002,10 @@
          {
           "aciklama": "Devir: F332 (2026-11-01)",
           "alacak": 0,
-          "bakiye": 334080,
+          "bakiye": 335080,
           "borc": 131280,
           "tarih": "2027-01-01",
           "vade": "2026-11-01"
-         },
-         {
-          "aciklama": "Devir: k632 (2026-12-05)",
-          "alacak": 0,
-          "bakiye": 335080,
-          "borc": 1000,
-          "tarih": "2027-01-01",
-          "vade": "2026-12-05"
          },
          {
           "aciklama": "Devir: F369 (2026-12-01)",

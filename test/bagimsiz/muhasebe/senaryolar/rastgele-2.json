@@ -3231,15 +3231,6 @@
    "tutar": 437460
   },
   {
-   "banka": "B1",
-   "cari": "C3",
-   "supheliden": true,
-   "tarih": "2026-08-15",
-   "tur": "tahsilat",
-   "tutar": 291640,
-   "yol": "havale"
-  },
-  {
    "cari": "T3",
    "fatura": "A190",
    "kart": "KK1",
@@ -4206,6 +4197,15 @@
    "evrak": "E262",
    "tarih": "2026-08-14",
    "tur": "evrak_tahsile_ver"
+  },
+  {
+   "banka": "B1",
+   "cari": "C3",
+   "supheliden": true,
+   "tarih": "2026-08-15",
+   "tur": "tahsilat",
+   "tutar": 291640,
+   "yol": "havale"
   },
   {
    "banka": "B2",
@@ -7983,10 +7983,12 @@
   },
   {
    "ay": "2027-01",
+   "geriye_tarihli": true,
    "tur": "kdv_mahsup_geri_al"
   },
   {
    "ay": "2027-01",
+   "geriye_tarihli": true,
    "tur": "kdv_mahsup"
   },
   {
