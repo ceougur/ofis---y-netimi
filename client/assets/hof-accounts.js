@@ -258,7 +258,11 @@
   let periodDates = null;
   const swapPeriod = (root, html) => {
     const active = document.activeElement;
-    if (!(active && root.contains(active) && active.matches?.(`.hof-acc-period :is(${PERIOD_DATES})`))) return HOF.swap(root, html);
+    const bar = root.querySelector(".hof-acc-period");
+    // Satır yalnız yapısı aynı kalıyorsa korunur: seçici hâlâ Tarih Aralığı'nda ve kutucuk durumu çizilecekle aynı (seçici / kutucuk odak dışından — ör. klavyesiz
+    // değiştirildiyse satır yeniden kurulur, Tarih Aralığı kutuları kalkar ya da gelir).
+    const same = view.period === "range" && bar?.querySelector("select[data-period]")?.value === "range" && Boolean(bar.querySelector("input[data-paid]")?.checked) === Boolean(view.paid);
+    if (!(same && active && root.contains(active) && active.matches?.(`.hof-acc-period :is(${PERIOD_DATES})`))) return HOF.swap(root, html);
     HOF.swapKeeping(root, html, ".hof-acc-period", { pending: false });
     const live = root.querySelector(".hof-acc-period");
     const template = document.createElement("template");
