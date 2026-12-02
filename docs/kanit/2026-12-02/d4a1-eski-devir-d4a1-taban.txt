@@ -1,0 +1,193 @@
+TAP version 13
+# Subtest: D4a tur 1 — devir tabanı: ≤K yazım yok (kilitten bağımsız), Silinenler'den ≤K geri alma yok, sıfırlama tabanı korur
+    # Subtest: ön koşul (veri tabanı): ≤K iki satır yazıldı (biri silindi), taban 31.12.2026
+    not ok 1 - ön koşul (veri tabanı): ≤K iki satır yazıldı (biri silindi), taban 31.12.2026
+      ---
+      duration_ms: 0.711123
+      type: 'test'
+      location: '/dev/shm/d4a1-eski/test/devir-d4a1-taban.test.mjs:49:3'
+      failureType: 'testCodeFailure'
+      error: 'server.app.period.devirBase is not a function'
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a1-eski/test/devir-d4a1-taban.test.mjs:51:36)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: kilit KALDIRILSA da K ve öncesine cari / kasa / stok / fatura yazımı 409 devir-closed; K+1 serbest
+    not ok 2 - kilit KALDIRILSA da K ve öncesine cari / kasa / stok / fatura yazımı 409 devir-closed; K+1 serbest
+      ---
+      duration_ms: 21.73369
+      type: 'test'
+      location: '/dev/shm/d4a1-eski/test/devir-d4a1-taban.test.mjs:54:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        cari tahsilat K: 200 {"ok":true,"data":{"id":"account-ae25678d-0e07-4529-a23e-bde37bb70b19","refNo":"1","type":"customer","name":"Taban Müşterisi","phone":"","email":"","address":"","registeredOn":"2027-01-05","groupId":null,"subgroupId":null,"note":"","caseKey":"","caseSource":"","caseTitle":"","status":"active","taxNo":"","taxOffice":"","mersisNo":"","tradeRegistry":"","partyKind":"","firstName":"","familyName":"","
+        
+        200 !== 409
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 409
+      actual: 200
+      operator: 'strictEqual'
+      stack: |-
+        expectClosed (file:///dev/shm/d4a1-eski/test/devir-d4a1-taban.test.mjs:22:12)
+        TestContext.<anonymous> (file:///dev/shm/d4a1-eski/test/devir-d4a1-taban.test.mjs:57:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: ≤K var olan satır düzeltilemez, silinemez, K+1'e taşınamaz (kilitsizken de)
+    not ok 3 - ≤K var olan satır düzeltilemez, silinemez, K+1'e taşınamaz (kilitsizken de)
+      ---
+      duration_ms: 17.860554
+      type: 'test'
+      location: '/dev/shm/d4a1-eski/test/devir-d4a1-taban.test.mjs:68:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        düzelt: 200 {"ok":true,"data":{"id":"account-ae25678d-0e07-4529-a23e-bde37bb70b19","refNo":"1","type":"customer","name":"Taban Müşterisi","phone":"","email":"","address":"","registeredOn":"2027-01-05","groupId":null,"subgroupId":null,"note":"","caseKey":"","caseSource":"","caseTitle":"","status":"active","taxNo":"","taxOffice":"","mersisNo":"","tradeRegistry":"","partyKind":"","firstName":"","familyName":"","
+        
+        200 !== 409
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 409
+      actual: 200
+      operator: 'strictEqual'
+      stack: |-
+        expectClosed (file:///dev/shm/d4a1-eski/test/devir-d4a1-taban.test.mjs:22:12)
+        TestContext.<anonymous> (file:///dev/shm/d4a1-eski/test/devir-d4a1-taban.test.mjs:71:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: kilit tabandan İLERİDEYSE: ≤K → devir-closed (taban önce), K < tarih ≤ kilit → period-locked
+    not ok 4 - kilit tabandan İLERİDEYSE: ≤K → devir-closed (taban önce), K < tarih ≤ kilit → period-locked
+      ---
+      duration_ms: 6.263349
+      type: 'test'
+      location: '/dev/shm/d4a1-eski/test/devir-d4a1-taban.test.mjs:79:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        ≤K kilitliyken: kod
+        + actual - expected
+        
+        + 'period-locked'
+        - 'devir-closed'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'devir-closed'
+      actual: 'period-locked'
+      operator: 'strictEqual'
+      stack: |-
+        expectClosed (file:///dev/shm/d4a1-eski/test/devir-d4a1-taban.test.mjs:23:12)
+        TestContext.<anonymous> (file:///dev/shm/d4a1-eski/test/devir-d4a1-taban.test.mjs:81:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Silinenler'den ≤K kayıt geri alma 409 devir-closed (kilitsizken de); satır geri gelmez
+    not ok 5 - Silinenler'den ≤K kayıt geri alma 409 devir-closed (kilitsizken de); satır geri gelmez
+      ---
+      duration_ms: 26.748369
+      type: 'test'
+      location: '/dev/shm/d4a1-eski/test/devir-d4a1-taban.test.mjs:88:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        geri al: 200 {"ok":true,"data":{"restored":"account-entry","message":"Cari hareketi geri eklendi; bakiye ve Kasa yeniden hesaplandı."}}
+        
+        200 !== 409
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 409
+      actual: 200
+      operator: 'strictEqual'
+      stack: |-
+        expectClosed (file:///dev/shm/d4a1-eski/test/devir-d4a1-taban.test.mjs:22:12)
+        TestContext.<anonymous> (file:///dev/shm/d4a1-eski/test/devir-d4a1-taban.test.mjs:94:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: fiş defteri: K tarihli fiş 409 devir-closed (kilitsizken de); K+1 fiş yazılır
+    not ok 6 - fiş defteri: K tarihli fiş 409 devir-closed (kilitsizken de); K+1 fiş yazılır
+      ---
+      duration_ms: 7.568356
+      type: 'test'
+      location: '/dev/shm/d4a1-eski/test/devir-d4a1-taban.test.mjs:99:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        undefined
+        + actual - expected
+        
+        + undefined
+        - 'devir-closed'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'devir-closed'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a1-eski/test/devir-d4a1-taban.test.mjs:109:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: ikinci şirket (002) devirsiz: tabanı yok, 2026 yazımı serbest
+    ok 7 - ikinci şirket (002) devirsiz: tabanı yok, 2026 yazımı serbest
+      ---
+      duration_ms: 142.688261
+      type: 'test'
+      ...
+    # Subtest: Şirket Verisini Sıfırla (Tüm Hareketleri Sil) tabanı KORUR: sıfırlamadan sonra da K yazımı 409
+    not ok 8 - Şirket Verisini Sıfırla (Tüm Hareketleri Sil) tabanı KORUR: sıfırlamadan sonra da K yazımı 409
+      ---
+      duration_ms: 112.781741
+      type: 'test'
+      location: '/dev/shm/d4a1-eski/test/devir-d4a1-taban.test.mjs:129:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        sıfırlamadan sonra K: 200 {"ok":true,"data":{"id":"account-968fc265-b4c8-4e79-8d80-9b511d9b2c9a","refNo":"2","type":"customer","name":"Sıfırlama Sonrası","phone":"","email":"","address":"","registeredOn":"2027-01-05","groupId":null,"subgroupId":null,"note":"","caseKey":"","caseSource":"","caseTitle":"","status":"active","taxNo":"","taxOffice":"","mersisNo":"","tradeRegistry":"","partyKind":"","firstName":"","familyName":""
+        
+        200 !== 409
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 409
+      actual: 200
+      operator: 'strictEqual'
+      stack: |-
+        expectClosed (file:///dev/shm/d4a1-eski/test/devir-d4a1-taban.test.mjs:22:12)
+        TestContext.<anonymous> (file:///dev/shm/d4a1-eski/test/devir-d4a1-taban.test.mjs:136:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..8
+not ok 1 - D4a tur 1 — devir tabanı: ≤K yazım yok (kilitten bağımsız), Silinenler'den ≤K geri alma yok, sıfırlama tabanı korur
+  ---
+  duration_ms: 925.213542
+  type: 'suite'
+  location: '/dev/shm/d4a1-eski/test/devir-d4a1-taban.test.mjs:15:1'
+  failureType: 'subtestsFailed'
+  error: '7 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 8
+# suites 1
+# pass 1
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1395.371821
