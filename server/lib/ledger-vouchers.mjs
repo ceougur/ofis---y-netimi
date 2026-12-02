@@ -18,6 +18,7 @@ import { randomUUID } from "node:crypto";
 import { systemClock } from "./clock.mjs";
 import { ACCOUNT_PLAN, PARTY_ACCOUNTS } from "./general-ledger.mjs";
 import { HttpError } from "./http.mjs";
+import { devirClosedError } from "./devir/kurallar.mjs";
 import { boundedDetail } from "./log-detail.mjs";
 import { LEDGER_VOUCHER_TRIGGERS_V46, LEDGER_VOUCHER_TRIGGER_NAMES } from "./migrations.mjs";
 import { isIsoDate } from "./period.mjs";
@@ -355,6 +356,9 @@ export function createLedgerVouchers({ store, period = null, now = systemClock, 
       return { ...existing, replayed: true };
     }
     if (item.date > today()) throw bad(400, `İleri tarihli fiş yazılamaz (${dayText(item.date)}).`, "date-future", { field: "date" });
+    // 2.5.2 D4a tur 1 — devir tabanı (lib/devir/kurallar.mjs): devredilmiş yılın içine fiş yazılmaz (dönem kilidinden bağımsız).
+    const base = period?.devirBase?.() || "";
+    if (base && item.date <= base) throw devirClosedError(item.date, base, `${VOUCHER_TYPES[item.type].label}`);
     const lock = lockedUntil();
     if (lock && item.date <= lock) throw bad(409, `${VOUCHER_TYPES[item.type].label} ${dayText(item.date)} tarihli; ${dayText(lock)} ve öncesi kapatılmış (kilitli) dönemdir.`, "period-locked", { lockedUntil: lock });
     const year = Number(item.date.slice(0, 4));
