@@ -9,7 +9,8 @@
 // WINDOWS (ders 48): bütün taşımalar moveWithRetry (lib/devir/archive-open.mjs moveIntoPlace deseni — EPERM / EBUSY / EACCES, 6 deneme, artan bekleme, olay döngüsü tutulmaz, her denemeden
 // önce koruyucu); silmeler removeWithRetry. Tutamaklar çağıranda kapanır (şirket + arşiv örnekleri closeCompany; ön izleme iş parçacığı sonlandırılır; uygulayıcı iş parçacığı bitmiştir).
 // Bu modül şirket dosyasını AÇMAZ (yalnız taşır); kayıt defteri ve hazırlık çağıranın verdiği işlevlerle yazılır (döngüsel içe aktarma yok).
-import { existsSync, mkdirSync, renameSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, renameSync } from "node:fs";
+import { rm as rmAsync } from "node:fs/promises";
 import path from "node:path";
 import { ARCHIVE_ROOT, archiveDirOf, archiveFileOf, archiveSideFile, readArchiveFacts } from "./archives.mjs";
 import { WORK_FILES } from "./apply.mjs";
@@ -24,7 +25,8 @@ export const SWAP_STEPS = Object.freeze(["kapat", "hazirlik", "sahipsiz", "arsiv
 
 const defaultSleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 /** Dosya işlemleri (testler zorla EPERM üretmek için kendi işlemlerini verir — routes/devir.mjs YALNIZ TEST). */
-export const FILE_OPS = Object.freeze({ rename: (from, to) => renameSync(from, to), rm: (target, options) => rmSync(target, options) });
+// Silme ZAMANUYUMSUZ (2.5.2 D4b tur 2 olay döngüsü ölçümü: 001'in iki çalışma dosyasının (≈ 2 × 300 MB) eşzamanlı silinmesi ana iş parçacığını ~280 ms tutuyordu); ad değişimi tek sistem çağrısı.
+export const FILE_OPS = Object.freeze({ rename: (from, to) => renameSync(from, to), rm: (target, options) => rmAsync(target, options) });
 
 /**
  * Yeniden denemeli taşıma (moveIntoPlace deseni). guard: her denemeden ÖNCE çağrılır; fırlatırsa (iş iptal / bakım bitti) taşınmaz. Dönüş: deneme sayısı. Kalıcı hata ya da denemeler
@@ -49,7 +51,7 @@ export async function moveWithRetry(from, to, { attempts = MOVE_ATTEMPTS, guard 
 export async function removeWithRetry(target, { attempts = MOVE_ATTEMPTS, ops = FILE_OPS, sleep = defaultSleep, label = "" } = {}) {
   for (let attempt = 1; ; attempt += 1) {
     try {
-      ops.rm(target, { recursive: true, force: true }, label);
+      await ops.rm(target, { recursive: true, force: true }, label);
       return !existsSync(target);
     } catch (error) {
       if (attempt >= attempts || ![...TRANSIENT_FILE_ERRORS, "ENOTEMPTY"].includes(error?.code)) throw Object.assign(error, { devirIslem: label, denemeler: attempt });

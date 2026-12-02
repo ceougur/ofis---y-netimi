@@ -35,6 +35,8 @@ import { hashFile } from "../lib/devir/archives.mjs";
 import { archiveDirOf, archiveFileOf, archiveKey, readArchiveFacts, readDevirYears, validYear } from "../lib/devir/archives.mjs";
 import { FILE_OPS, TRANSIENT_FILE_ERRORS, moveWithRetry, parkOrphanArchive, removeWithRetry, stageRootSwap, swapCompany } from "../lib/devir/swap.mjs";
 import { swapInRestoredFileAsync } from "../lib/company-backups.mjs";
+import { createAudit } from "../lib/audit.mjs";
+import { createStore, openDatabase } from "../lib/db.mjs";
 import { commitPendingMigration, verifyArchive } from "../lib/devir/archive-open.mjs";
 import { devirBackupRoot, verifyDevirBackup } from "../lib/devir/devir-backups.mjs";
 
@@ -53,7 +55,7 @@ const APPLY_TIMEOUT_MS = 90 * 60_000;
 export const __devirUygulamaTest = { kes: "", diskDolu: "", bosBayt: null, boz: "", takasKes: "", takasOl: "", kilitli: null, izle: null, olcumSartAtla: false };
 // 2.5.2 D4b tur 2 YALNIZ TEST: takasKes — takasın adımında (lib/devir/swap.mjs SWAP_STEPS) hata (aynı süreç); takasOl — o adımda iş DURUR, temizlik çalışmaz (süreç ölümü benzetimi);
 // kilitli — { islem (taşımanın etiketi), kez } zorla EPERM; izle — (aşama) aşama geçişlerini bildirir (hız ölçümü); olcumSartAtla — YALNIZ HIZ ÖLÇÜMÜ (test/devir-d4b2-hiz-olcum.mjs):
-// takas şartı ve başlatma redleri atlanır (ana oturumun 100 bin eğitim verisi bekleyen değişmezde / hesabı atanmamış bakiyede durur; takasın dosya işlemlerinin süresi verinin
+// takas şartı, ön izlemenin DURDURUR maddeleri ve başlatma redleri atlanır (ana oturumun 100 bin eğitim verisi ön denetimde / bekleyen değişmezde / hesabı atanmamış bakiyede durur; takasın süresi verinin
 // boyuna bağlıdır, değişmezlere değil). Uçlar bu alanı HİÇ vermez (yalnız aynı süreçteki ölçüm betiği yazar).
 /** Devir Raporu'nun kalıcı yeri: arsiv/<yıl>/devir-raporu.json (tasarım §4.1 adım 9). */
 export const DEVIR_REPORT_FILE = "devir-raporu.json";
@@ -431,7 +433,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       if (!space.ok) throw Object.assign(new Error("boş alan yetersiz"), { devirNeden: "disk-dolu", ayrinti: { gerekBayt: need, bosBayt: space.free } });
       hook("alan");
       const json = await runApplyWorker(
-        { livePath, workDir: entry.workDir, job, time: clockNow().toISOString(), previewStamp: stamp, runId: entry.runId, user, companyId: company.id, test: { kes: hooks.kes, diskDolu: hooks.diskDolu, boz: hooks.boz } },
+        { livePath, workDir: entry.workDir, job, time: clockNow().toISOString(), previewStamp: stamp, runId: entry.runId, user, companyId: company.id, test: { kes: hooks.kes, diskDolu: hooks.diskDolu, boz: hooks.boz, olcumOnDenetimAtla: Boolean(hooks.olcumSartAtla), olcumDegismezAtla: Boolean(hooks.olcumSartAtla) } },
         {
           onProgress: asama => {
             entry.asama = asama;
@@ -490,13 +492,20 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       if (applyRunning === entry) applyRunning = null;
       keepApplies();
     }
-    // Denetim izi (kip kapandıktan sonra — bakımda iz yazılmaz; 001'de açılışta app.mjs yazar).
-    if (entry.state === "done" && entry.mode === "takas" && !isRoot) {
+  }
+  // Devrin denetim izi (002+): yeni yıl dosyasına KISA SÜRELİ bağlantıyla, şirket örneği yeniden açılmadan (takasın sonunda, meşgul işareti kalkmadan). 2.5.2 D4b tur 2 olay döngüsü ölçümü:
+  // izi şirket örneğinden (appFor) yazmak şirketi devrin içinde yeniden açıyordu — 32 MB'lık 002'de ana iş parçacığı ~1,1 sn tutuldu. Açılış artık ilk kullanıcı isteğinde (her açılış gibi).
+  // 001'in izini açılışta app.mjs yazar.
+  function writeSwapAudit(file, admin, entry, year) {
+    try {
+      const db = openDatabase(file);
       try {
-        appFor(company).context.audit(admin, "devir.completed", entry.runId, { year, cutoff: entry.cutoff, option: entry.option, archiveSha256: entry.takas?.kayit?.sha256 || "", backup: entry.yedek || "", report: Boolean(entry.takas?.rapor) });
-      } catch (error) {
-        log?.warn?.(`Devrin denetim izi yazılamadı (${company.code}): ${error.message}`);
+        createAudit(createStore(db), { now: () => clockNow() })(admin, "devir.completed", entry.runId, { year, cutoff: entry.cutoff, option: entry.option, archiveSha256: entry.takas?.kayit?.sha256 || "", backup: entry.yedek || "", report: Boolean(entry.takas?.rapor) });
+      } finally {
+        db.close();
       }
+    } catch (error) {
+      log?.warn?.(`Devrin denetim izi yazılamadı (${entry.label}): ${error.message}`);
     }
   }
 
@@ -574,6 +583,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       entry.canli.sonra = await liveDigest(livePath);
       entry.takas.canliKopyaIleAyni = entry.canli.sonra === entry.sonuc.dosyalar.yeniYil.sha256;
       await reportPhase({ entry, admin, dataDir, year, raporJson, ops, step });
+      writeSwapAudit(livePath, admin, entry, year);
     } finally {
       busyCompanies?.delete(company.id);
     }
@@ -624,7 +634,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     const previewData = JSON.parse(preview.resultJson);
     const durdurur = previewData.onDenetim?.durdurur || [];
     // Ön denetimin DURDURUR maddesi varsa uygulayıcı BAŞLAMAZ (bakım kipi açılmaz, yedek alınmaz).
-    if (durdurur.length) throw refuse(409, { ...devirUygulamaIletisi("on-denetim", { adet: durdurur.length }), nedenler: durdurur });
+    if (durdurur.length && !__devirUygulamaTest.olcumSartAtla) throw refuse(409, { ...devirUygulamaIletisi("on-denetim", { adet: durdurur.length }), nedenler: durdurur });
     if (mode === "takas" && !__devirUygulamaTest.olcumSartAtla) {
       // TUR 2 başlatma redleri (tasarım notu §1): açılışı bu sürümde yazılamayan banka / POS bakiyesi; 001'de bekleyen geri yükleme.
       const banka = previewData.plan?.newYear?.banka || [];

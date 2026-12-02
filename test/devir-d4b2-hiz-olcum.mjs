@@ -17,7 +17,15 @@ const load = () => readFileSync("/proc/loadavg", "utf8").trim();
 const loadStart = load();
 let t = performance.now();
 const server = await startTestServer({ dataDir, backupDir: path.join(path.dirname(dataDir), "backups-olcum"), now: { time: `${today}T10:00:00+03:00`, fixed: true }, env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9" } });
-const api = apiOf(await loginAdmin(server));
+// Ölçüm verisinin yönetici parolası ortam değişkeninden (OLCUM_PAROLA — veri setini üreten betikten okunur; depoya yazılmaz); yoksa testlerin parolası.
+const api = process.env.OLCUM_PAROLA
+  ? await (async () => {
+      const client = server.client();
+      const result = await client.login(process.env.OLCUM_KULLANICI || "admin", process.env.OLCUM_PAROLA);
+      if (result.status !== 200) throw new Error(`ölçüm verisine giriş yapılamadı (${result.status})`);
+      return apiOf(client);
+    })()
+  : apiOf(await loginAdmin(server));
 const company = (server.app.companies.list().find(item => item.code === which) || {}).id;
 if (!company) throw new Error(`şirket yok: ${which}`);
 const q = which === "001" ? "" : `?hofCompany=${company}`;
