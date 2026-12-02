@@ -221,6 +221,34 @@ describe("D4b tur 2 — takas şartı ve başlatma redleri (canlı aynen)", () =
   });
 });
 
+describe("D4b tur 2 — BM-D4B1 (1): K'den sonra ters kaydedilmiş ≤K fiş (ölçüldü → ön denetimin yeni DURDURUR maddesi)", () => {
+  it("Aralık fişi Ocak'ta ters kaydedildiyse devir (kuru koşu da, takas da) BAŞLAMAZ — 409, dört alanlı neden; Aralık içinde ters kaydedilen fiş devri durdurmaz", async () => {
+    const side = track(await boot({ now: NOW }));
+    const api = side.api;
+    await basicScenario(api, ROOT);
+    const user = { id: "u1", display_name: "Yönetici" };
+    const post = (date, key) => side.server.app.ledger.vouchers.post(user, { type: "manual", date, description: `Fiş ${key}`, requestKey: `d4b2-fis-${key}-0001`, lines: [{ account: "770", debit: 10000 }, { account: "500", credit: 10000 }] });
+    const reverse = (id, date, key) => must("ters kayıt", api.post(`/api/admin/ledger/vouchers/${id}/reverse`, { requestId: `d4b2-ters-kaydi-${key}-000001`, date }));
+    const inside = post("2026-12-10", "ic");
+    await reverse(inside.id, "2026-12-20", "ic");
+    const late = post("2026-12-15", "gec");
+    await reverse(late.id, "2027-01-03", "gec");
+    const live = side.server.app.config.dbPath;
+    const before = dataDigest(live);
+    for (const url of ["/api/admin/devir/uygula-dene", "/api/admin/devir/uygula"]) {
+      const { previewOf } = await import("./fixtures/devir-d4b1-ortak.mjs");
+      const preview = await previewOf(api, {});
+      const res = await api.post(url, { company: ROOT, cutoff: K, option: "borc-alacak", previewId: preview.id });
+      assert.equal(res.status, 409, `${url}: ${res.status} ${JSON.stringify(res.data).slice(0, 300)}`);
+      assert.equal(res.data.ileti?.nedenler?.[0]?.kod, "ters-kayit-k-sonrasi", `${url}: ${JSON.stringify(res.data).slice(0, 400)}`);
+      assert.match(res.data.ileti.nedenler[0].neOldu, /^31\.12\.2026 ve öncesi tarihli 1 fiş 31\.12\.2026 tarihinden sonra ters kaydedilmiş: Fiş 2026-000003 \(15\.12\.2026\) 03\.01\.2027 tarihinde Fiş 2027-000001 ile\.$/);
+      assert.match(res.data.ileti.nedenler[0].metin, /Verileriniz değişmedi\.$/);
+    }
+    assert.equal(dataDigest(live), before, "canlı aynen");
+    assert.equal((await must("bakım", api.get("/api/admin/maintenance"))).active.length, 0);
+  });
+});
+
 describe("D4b tur 2 — aynı anda ikinci devir, bakımdaki şirket (dört alanlı ileti)", () => {
   it("002'nin takası sürerken: 001'e devir isteği 503 (bakım — ortak katman), 002'ye yazma 503 dört alan; bitince ikisi de serbest", async () => {
     assert.ok(typeof routes.unwrittenMoney === "function", "takas yok (eski kod)");

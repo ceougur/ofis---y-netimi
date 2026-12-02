@@ -88,6 +88,8 @@ function allMessages() {
     ...(iletiModule.DEVIR_UYGULAMA_KODLARI || []).map(kod => iletiModule.devirUygulamaIletisi(kod, UYGULAMA_ORNEK[kod] || {})),
     ...(iletiModule.DEVIR_TAKAS_KODLARI || []).flatMap(kod => (UYGULAMA_ORNEK[kod] ? [UYGULAMA_ORNEK[kod], {}] : [{}]).map(ayrinti => iletiModule.devirTakasIletisi(kod, ayrinti))),
     ...(iletiModule.devirTakasIletisi ? [iletiModule.devirTakasIletisi("yeniden-baslatma", { sirket: "001 · Merkez", yil: "2026", istendi: false })] : []),
+    // BM-D4B1 (1): ön denetimin yeni DURDURUR maddesi (preflight.mjs; olgu devri uygulayan uçta okunur).
+    ...(preflightModule.tersKayitKSonrasiIletisi ? [preflightModule.tersKayitKSonrasiIletisi({ adet: 4, ornek: [{ no: "Fiş 2026-000003", tarih: "2026-12-15", tersNo: "Fiş 2027-000001", tersTarih: "2027-01-03" }] }, K), preflightModule.tersKayitKSonrasiIletisi({}, "")] : []),
     ...(iletiModule.bakimKapisiIletisi ? [
       iletiModule.bakimKapisiIletisi({ label: "002 · Örnek Ltd.", reason: "devir" }),
       iletiModule.bakimKapisiIletisi({ label: "002 · Örnek Ltd.", reason: "devri-yenile" }),

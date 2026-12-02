@@ -29,6 +29,7 @@ import { devirReportPdf, devirReportXlsx } from "../lib/devir/report.mjs";
 import { runPreview } from "../lib/devir/plan-worker.mjs";
 import { bakimKapisiIletisi, beklenmeyenHataIletisi, devirIletisi, devirTakasIletisi, devirUygulamaIletisi, DEVIR_TARGETS, onIzlemeBayatIletisi, onIzlemeReddiIletisi } from "../lib/devir/iletiler.mjs";
 import { devirVeriSurumu } from "../lib/devir/plan-reader.mjs";
+import { tersKayitKSonrasiIletisi, tersKayitKSonrasiOlgusu } from "../lib/devir/preflight.mjs";
 import { cleanStaleWork, dataFileBytes, checkFreeSpace, isRunId, newRunId, SPACE_FACTOR, workDirOf } from "../lib/devir/apply.mjs";
 import { hashFile } from "../lib/devir/archives.mjs";
 import { archiveDirOf, archiveFileOf, archiveKey, readArchiveFacts, readDevirYears, validYear } from "../lib/devir/archives.mjs";
@@ -628,6 +629,10 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     }
     // Şirket ÖNCE açılır (bekleyen göç — D2 §12), sonra veri damgası: ön izlemeden sonra kayıt girildiyse BAŞLAMAZ (uzman görüşü (2) → BAŞ MİMAR KARARI 27.11).
     const target = appFor(company);
+    // 2.5.2 D4b tur 2 — BM-D4B1 (1) (ÖLÇÜLDÜ: yeni yıl budaması yabancı anahtarla düşüyordu): K'den sonra ters kaydedilmiş ≤K fiş → ön denetimin YENİ DURDURUR maddesi (preflight.mjs);
+    // okuyucu yasak dosya olduğundan olgu burada okunur (iki kipte de; yedek alınmaz, bakım açılmaz).
+    const reversed = tersKayitKSonrasiOlgusu(target.store, cutoff);
+    if (reversed.adet) throw refuse(409, { ...devirUygulamaIletisi("on-denetim", { adet: 1 }), nedenler: [tersKayitKSonrasiIletisi(reversed, cutoff)] });
     const stamp = previewData.plan?.meta?.veriSurumu || "";
     if (!stamp || devirVeriSurumu(target.store) !== stamp) throw refuse(409, onIzlemeBayatIletisi({ onIzlemeAni: preview.finishedAt }));
     if (!target.config?.dbPath || target.config.dbPath === ":memory:") throw refuse(503, devirUygulamaIletisi("beklenmeyen"));

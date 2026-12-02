@@ -413,3 +413,35 @@ export function devirPreflight(facts = {}, plan = null, { isRoot = false, today 
   }
   return { durdurur: stop, uyarir: warn, gecebilir: stop.length === 0 };
 }
+
+// ---------- 2.5.2 D4b TUR 2 — BM-D4B1 (1): K'den SONRA ters kaydedilmiş ≤K saklanan fiş (YENİ DURDURUR maddesi; mevcut maddelere dokunulmadı) ----------
+// ÖLÇÜLDÜ (d4b2-rapor.md "BM-D4B1 (1)"): ≤K tarihli fiş K'den sonra Ters Kaydet ile geri alınmışsa yeni yıl kopyasının budaması asıl fişi silemez (ters kayıt ona bağlı — yabancı
+// anahtar) → devir "beklenmeyen" hatayla durur. Karar (BM-D4B1 (1), öneri (a)): ön denetim DURDURUR, DEVİR NEDEN DURDU cümlesiyle. Olgu salt okunur tek sorgu (fiş defteri küçük;
+// dizinli). Okuyucu (plan-reader.mjs preflightFacts) bu turda yasak dosya → olgu devri UYGULAYAN uçta (routes/devir.mjs) okunur; ön izlemeye girmesi D4a TUR 2'YE.
+const voucherNo = (year, no) => `Fiş ${year}-${String(Number(no) || 0).padStart(6, "0")}`;
+/** Olgu: { adet, ornek: [{ no, tarih, tersNo, tersTarih }] } — K ve öncesi tarihli, K'den sonra ters kaydedilmiş fişler. Fiş defteri yoksa adet 0. */
+export function tersKayitKSonrasiOlgusu(store, K) {
+  const has = store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'ledger_vouchers'");
+  if (!has) return { adet: 0, ornek: [] };
+  const rows = store.all(
+    `SELECT o.year AS year, o.no AS no, o.date AS date, r.year AS ryear, r.no AS rno, r.date AS rdate FROM ledger_vouchers r JOIN ledger_vouchers o ON o.id = r.reversal_of
+      WHERE r.type = 'reversal' AND o.date <= ? AND r.date > ? ORDER BY o.date, o.rowid`,
+    K, K,
+  );
+  return { adet: rows.length, ornek: rows.slice(0, 5).map(row => ({ no: voucherNo(row.year, row.no), tarih: row.date, tersNo: voucherNo(row.ryear, row.rno), tersTarih: row.rdate })) };
+}
+/** DURDURUR iletisi (ön denetimin maddesi biçiminde — kod "ters-kayit-k-sonrasi"). */
+export function tersKayitKSonrasiIletisi({ adet = 0, ornek = [] } = {}, K = "") {
+  const samples = ornek.slice(0, 3).map(row => `${row.no} (${dayText(row.tarih)}) ${dayText(row.tersTarih)} tarihinde ${row.tersNo} ile`);
+  return devirIletisi({
+    kod: "ters-kayit-k-sonrasi",
+    seviye: "durdurur",
+    baslik: "Eski Yılın Fişi Yeni Yılda Ters Kaydedilmiş",
+    neOldu: `${dayText(K) ? `${dayText(K)} ve öncesi` : "Devredilecek yıl içinde"} tarihli ${countText(adet)} fiş ${dayText(K) ? `${dayText(K)} tarihinden sonra` : "yeni yılda"} ters kaydedilmiş${samples.length ? `: ${listText(samples)}${adet > samples.length ? ` ve ${countText(adet - samples.length)} fiş daha` : ""}` : ""}`,
+    neden: "Devir eski yılın fişlerini arşive ayırır; yeni yılda kalan ters kayıt asıl fişsiz kalır ve iki yılın defteri tutmaz, bu yüzden devir duruyor",
+    neYapmali: ["Bu fişlerin listesini Fiş Defteri'nde inceleyin", "Ters kaydın eski yılın içinde yazılması gerekir; ters kayıt fişi silinemediği için destek ekibine başvurun", "Düzeltmeden sonra Ön İzleme'yi yeniden başlatın"],
+    nereye: DEVIR_TARGETS.yilSonuDevri,
+    guvence: "Verileriniz değişmedi",
+    adet,
+  });
+}
