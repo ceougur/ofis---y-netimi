@@ -1,0 +1,530 @@
+TAP version 13
+# (node:6986) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6986) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Kilit paketi tur 3 — S255 yolu + Dönem Kilidi (28 = A: kilitli dönemde bağsız kapanmış GÖSTERİLEN açık kilitten sonraki bağla açılmaz)
+    # Subtest: (a) d71 SK: kilitli dönemde bağsız gösterilen açığı kapatmış → bağ bağsız gibi SKF2'ye
+    not ok 1 - (a) d71 SK: kilitli dönemde bağsız gösterilen açığı kapatmış → bağ bağsız gibi SKF2'ye
+      ---
+      duration_ms: 926.758031
+      type: 'test'
+      location: '/dev/shm/kilit3-k3/eski/test/kilit3-s255-kilit-252.test.mjs:55:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+            balance: 60000,
+        +   cardLeft: 30000,
+        +   cardPaid: 30000,
+        +   overdue: 30000,
+        +   skf2: 30000,
+        +   skfInPlan: 30000,
+        +   skfOwn: 30000,
+        -   cardLeft: 60000,
+        -   cardPaid: 0,
+        -   overdue: 0,
+        -   skf2: 0,
+        -   skfInPlan: 60000,
+        -   skfOwn: 60000,
+            skfShown: 0
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        skfOwn: 60000
+        skfShown: 0
+        skfInPlan: 60000
+        skf2: 0
+        cardPaid: 0
+        cardLeft: 60000
+        overdue: 0
+        balance: 60000
+      actual:
+        skfOwn: 30000
+        skfShown: 0
+        skfInPlan: 30000
+        skf2: 30000
+        cardPaid: 30000
+        cardLeft: 30000
+        overdue: 30000
+        balance: 60000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit3-k3/eski/test/kilit3-s255-kilit-252.test.mjs:63:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+# (node:6986) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (a) kilit kaldırıldı → bağ önceliği (kilitsiz eşdeğer)
+    ok 2 - (a) kilit kaldırıldı → bağ önceliği (kilitsiz eşdeğer)
+      ---
+      duration_ms: 621.063952
+      type: 'test'
+      ...
+# (node:6986) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (b) kısmi: kilit anında gösterilen açık 200 → bağ 200, 100 bağsız SKF2'ye
+    not ok 3 - (b) kısmi: kilit anında gösterilen açık 200 → bağ 200, 100 bağsız SKF2'ye
+      ---
+      duration_ms: 622.185619
+      type: 'test'
+      location: '/dev/shm/kilit3-k3/eski/test/kilit3-s255-kilit-252.test.mjs:55:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+            balance: 80000,
+        +   cardLeft: 50000,
+        +   cardPaid: 10000,
+        +   overdue: 30000,
+        +   skf2: 30000,
+        +   skfInPlan: 50000,
+        +   skfOwn: 50000,
+        -   cardLeft: 60000,
+        -   cardPaid: 0,
+        -   overdue: 20000,
+        -   skf2: 20000,
+        -   skfInPlan: 60000,
+        -   skfOwn: 60000,
+            skfShown: 0
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        skfOwn: 60000
+        skfShown: 0
+        skfInPlan: 60000
+        skf2: 20000
+        cardPaid: 0
+        cardLeft: 60000
+        overdue: 20000
+        balance: 80000
+      actual:
+        skfOwn: 50000
+        skfShown: 0
+        skfInPlan: 50000
+        skf2: 30000
+        cardPaid: 10000
+        cardLeft: 50000
+        overdue: 30000
+        balance: 80000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit3-k3/eski/test/kilit3-s255-kilit-252.test.mjs:63:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:6986) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (c) bağ açık kısımdan küçük → bağın tamamı faturaya (değişmez)
+    ok 4 - (c) bağ açık kısımdan küçük → bağın tamamı faturaya (değişmez)
+      ---
+      duration_ms: 679.796506
+      type: 'test'
+      ...
+    1..4
+not ok 1 - Kilit paketi tur 3 — S255 yolu + Dönem Kilidi (28 = A: kilitli dönemde bağsız kapanmış GÖSTERİLEN açık kilitten sonraki bağla açılmaz)
+  ---
+  duration_ms: 2851.585748
+  type: 'suite'
+  location: '/dev/shm/kilit3-k3/eski/test/kilit3-s255-kilit-252.test.mjs:53:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:7009) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: SK-65 = A — kilit zinciri (saf işlev)
+    # Subtest: z-1 İLERİ alma eski günü korur; z-2 GERİ alma geri alınan günü düşürür; z-4 kaldırma boşaltır; z-8 aynı gün değişmez
+    not ok 1 - z-1 İLERİ alma eski günü korur; z-2 GERİ alma geri alınan günü düşürür; z-4 kaldırma boşaltır; z-8 aynı gün değişmez
+      ---
+      duration_ms: 0.652961
+      type: 'test'
+      location: '/dev/shm/kilit3-k3/eski/test/kilit3-sk65-252.test.mjs:21:3'
+      failureType: 'testCodeFailure'
+      error: 'queue.lockChainOf is not a function'
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        lockChainOf (file:///dev/shm/kilit3-k3/eski/test/kilit3-sk65-252.test.mjs:14:35)
+        TestContext.<anonymous> (file:///dev/shm/kilit3-k3/eski/test/kilit3-sk65-252.test.mjs:22:22)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+      ...
+    # Subtest: z-3 SK-65 kararın örneği (31.12 → 30.06 → 10.01): 06.01 tarihli bağın sınırı 30.06 (31.12 sayılmaz)
+    not ok 2 - z-3 SK-65 kararın örneği (31.12 → 30.06 → 10.01): 06.01 tarihli bağın sınırı 30.06 (31.12 sayılmaz)
+      ---
+      duration_ms: 0.112588
+      type: 'test'
+      location: '/dev/shm/kilit3-k3/eski/test/kilit3-sk65-252.test.mjs:27:3'
+      failureType: 'testCodeFailure'
+      error: 'queue.lockChainOf is not a function'
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        lockChainOf (file:///dev/shm/kilit3-k3/eski/test/kilit3-sk65-252.test.mjs:14:35)
+        TestContext.<anonymous> (file:///dev/shm/kilit3-k3/eski/test/kilit3-sk65-252.test.mjs:28:22)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: z-5 kaldırma kolu (31.12 → kaldır → 10.01): sınır yok; z-6 kaldırıp yeniden 31.12: 31.12 (tur 2 (5) AYNEN)
+    not ok 3 - z-5 kaldırma kolu (31.12 → kaldır → 10.01): sınır yok; z-6 kaldırıp yeniden 31.12: 31.12 (tur 2 (5) AYNEN)
+      ---
+      duration_ms: 0.890569
+      type: 'test'
+      location: '/dev/shm/kilit3-k3/eski/test/kilit3-sk65-252.test.mjs:33:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        '2026-12-31' !== ''
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: ''
+      actual: '2026-12-31'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit3-k3/eski/test/kilit3-sk65-252.test.mjs:34:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: z-7 iki kez geri alma (31.12 → 30.09 → 30.06): 30.06
+    ok 4 - z-7 iki kez geri alma (31.12 → 30.09 → 30.06): 30.06
+      ---
+      duration_ms: 0.19908
+      type: 'test'
+      ...
+    # Subtest: z-9 iz yok, ayar var (eski veri / iz kaybı): güncel kilit; iz ile ayar ayrışırsa ayar son adım
+    ok 5 - z-9 iz yok, ayar var (eski veri / iz kaybı): güncel kilit; iz ile ayar ayrışırsa ayar son adım
+      ---
+      duration_ms: 0.140109
+      type: 'test'
+      ...
+    # Subtest: tek kilit ve yalnız İLERİ alınan kilit: tur 2 ile AYNI (S-T4-1-K-İ = A — bağın tarihinden önceki son gün)
+    ok 6 - tek kilit ve yalnız İLERİ alınan kilit: tur 2 ile AYNI (S-T4-1-K-İ = A — bağın tarihinden önceki son gün)
+      ---
+      duration_ms: 0.171366
+      type: 'test'
+      ...
+    # Subtest: z-10 (KULLANICIYA SORULMALI S-K3-2 — uç durum; bugünkü davranış sabit): geri alma hedefinin altındaki eski gün kalır (31.03 → 31.12 → 30.06; bağ 15.05 → 31.03)
+    ok 7 - z-10 (KULLANICIYA SORULMALI S-K3-2 — uç durum; bugünkü davranış sabit): geri alma hedefinin altındaki eski gün kalır (31.03 → 31.12 → 30.06; bağ 15.05 → 31.03)
+      ---
+      duration_ms: 0.133952
+      type: 'test'
+      ...
+    1..7
+not ok 2 - SK-65 = A — kilit zinciri (saf işlev)
+  ---
+  duration_ms: 3.119974
+  type: 'suite'
+  location: '/dev/shm/kilit3-k3/eski/test/kilit3-sk65-252.test.mjs:20:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:7009) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:7009) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: SK-65 = A — kilit sırası programın API'sinden (bütün okumalar)
+    # Subtest: z-5 31.12 → kaldır → 10.01 (SK-65 = A: kaldırılmış 31.12 sayılmaz)
+    not ok 1 - z-5 31.12 → kaldır → 10.01 (SK-65 = A: kaldırılmış 31.12 sayılmaz)
+      ---
+      duration_ms: 1490.826199
+      type: 'test'
+      location: '/dev/shm/kilit3-k3/eski/test/kilit3-sk65-252.test.mjs:66:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + [
+        +   'fatura:TF2:acik: program 28000 ↔ beklenen 40800',
+        +   'hareket:tb:kalan: program 124540 ↔ beklenen 111740',
+        +   'cari:T:gecikmis: program 28000 ↔ beklenen 40800',
+        +   'takvim:fatura:TF2: program 28000 ↔ beklenen 40800',
+        +   'fatura:FF3:acik: program 0 ↔ beklenen 1000000',
+        +   'hareket:fb2:kalan: program 1000000 ↔ beklenen 0'
+        + ]
+        - []
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+        0: 'fatura:TF2:acik: program 28000 ↔ beklenen 40800'
+        1: 'hareket:tb:kalan: program 124540 ↔ beklenen 111740'
+        2: 'cari:T:gecikmis: program 28000 ↔ beklenen 40800'
+        3: 'takvim:fatura:TF2: program 28000 ↔ beklenen 40800'
+        4: 'fatura:FF3:acik: program 0 ↔ beklenen 1000000'
+        5: 'hareket:fb2:kalan: program 1000000 ↔ beklenen 0'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit3-k3/eski/test/kilit3-sk65-252.test.mjs:74:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:7009) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:7009) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: z-6 31.12 → kaldır → 31.12 (yeniden koy)
+    ok 2 - z-6 31.12 → kaldır → 31.12 (yeniden koy)
+      ---
+      duration_ms: 1408.014345
+      type: 'test'
+      ...
+# (node:7009) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: z-7 31.12 → 30.09 → 30.06 (iki kez geri al)
+    ok 3 - z-7 31.12 → 30.09 → 30.06 (iki kez geri al)
+      ---
+      duration_ms: 1436.745172
+      type: 'test'
+      ...
+# (node:7009) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: z-8 31.12 → 31.12 (aynı gün)
+    ok 4 - z-8 31.12 → 31.12 (aynı gün)
+      ---
+      duration_ms: 1271.855497
+      type: 'test'
+      ...
+# (node:7009) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:7009) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: z-3 31.12 → 30.06 → 10.01 (SK-65 = A kararın örneği: 408,00 / 1.117,40)
+    not ok 5 - z-3 31.12 → 30.06 → 10.01 (SK-65 = A kararın örneği: 408,00 / 1.117,40)
+      ---
+      duration_ms: 1472.612601
+      type: 'test'
+      location: '/dev/shm/kilit3-k3/eski/test/kilit3-sk65-252.test.mjs:66:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + [
+        +   'fatura:TF2:acik: program 28000 ↔ beklenen 40800',
+        +   'hareket:tb:kalan: program 124540 ↔ beklenen 111740',
+        +   'cari:T:gecikmis: program 28000 ↔ beklenen 40800',
+        +   'takvim:fatura:TF2: program 28000 ↔ beklenen 40800',
+        +   'fatura:FF3:acik: program 0 ↔ beklenen 1000000',
+        +   'hareket:fb2:kalan: program 1000000 ↔ beklenen 0'
+        + ]
+        - []
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+        0: 'fatura:TF2:acik: program 28000 ↔ beklenen 40800'
+        1: 'hareket:tb:kalan: program 124540 ↔ beklenen 111740'
+        2: 'cari:T:gecikmis: program 28000 ↔ beklenen 40800'
+        3: 'takvim:fatura:TF2: program 28000 ↔ beklenen 40800'
+        4: 'fatura:FF3:acik: program 0 ↔ beklenen 1000000'
+        5: 'hareket:fb2:kalan: program 1000000 ↔ beklenen 0'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit3-k3/eski/test/kilit3-sk65-252.test.mjs:74:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..5
+not ok 3 - SK-65 = A — kilit sırası programın API'sinden (bütün okumalar)
+  ---
+  duration_ms: 7081.304391
+  type: 'suite'
+  location: '/dev/shm/kilit3-k3/eski/test/kilit3-sk65-252.test.mjs:64:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:7036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:7036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:7036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:7036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:7036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:7036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Kilit paketi tur 3 — kilit zinciri ve kilit değişiminden sonra bütün okuma yolları (G1 takvim / SK-65 / G3 S255 + kilit)
+    # Subtest: her kilit adımında karar sayıları ve bütün okumalar aynı
+    not ok 1 - her kilit adımında karar sayıları ve bütün okumalar aynı
+      ---
+      duration_ms: 1943.857148
+      type: 'test'
+      location: '/dev/shm/kilit3-k3/eski/test/kilit3-zincir-252.test.mjs:48:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + [
+        +   'k1 kilit 31.12 fatura:SKF:acik: program 30000 ↔ beklenen 60000',
+        +   'k1 kilit 31.12 fatura:SKF:kartta: program 30000 ↔ beklenen 60000',
+        +   'k1 kilit 31.12 kart:KSK:odenen: program 30000 ↔ beklenen 0',
+        +   'k1 kilit 31.12 kart:KSK:kalan: program 30000 ↔ beklenen 60000',
+        +   'k1 kilit 31.12 kart:KSK:taksit1:odenen: program 20000 ↔ beklenen 0',
+        +   'k1 kilit 31.12 kart:KSK:taksit2:odenen: program 10000 ↔ beklenen 0',
+        +   'k1 kilit 31.12 fatura:SKF2:acik: program 30000 ↔ beklenen 0',
+        +   'k1 kilit 31.12 fatura:SKF2:liste:gosterilen: program 30000 ↔ beklenen 0',
+        +   'k1 kilit 31.12 cari:SK:gecikmis: program 30000 ↔ beklenen 0',
+        +   'k1 kilit 31.12 takvim:fatura:SKF2: program 30000 ↔ beklenen yok',
+        +   "k2 kilit 10.01'e İLERİ (S-T4-1-K-İ = A: L_b = 31.12) fatura:SKF:acik: program 30000 ↔ beklenen 60000",
+        +   "k2 kilit 10.01'e İLERİ (S-T4-1-K-İ = A: L_b = 31.12) fatura:SKF:kartta: program 30000 ↔ beklenen 60000",
+        +   "k2 kilit 10.01'e İLERİ (S-T4-1-K-İ = A: L_b = 31.12) kart:KSK:odenen: program 30000 ↔ beklenen 0",
+        +   "k2 kilit 10.01'e İLERİ (S-T4-1-K-İ = A: L_b = 31.12) kart:KSK:kalan: program 30000 ↔ beklenen 60000",
+        +   "k2 kilit 10.01'e İLERİ (S-T4-1-K-İ = A: L_b = 31.12) kart:KSK:taksit1:odenen: program 20000 ↔ beklenen 0",
+        +   "k2 kilit 10.01'e İLERİ (S-T4-1-K-İ = A: L_b = 31.12) kart:KSK:taksit2:odenen: program 10000 ↔ beklenen 0",
+        +   "k2 kilit 10.01'e İLERİ (S-T4-1-K-İ = A: L_b = 31.12) fatura:SKF2:acik: program 30000 ↔ beklenen 0",
+        +   "k2 kilit 10.01'e İLERİ (S-T4-1-K-İ = A: L_b = 31.12) fatura:SKF2:liste:gosterilen: program 30000 ↔ beklenen 0",
+        +   "k2 kilit 10.01'e İLERİ (S-T4-1-K-İ = A: L_b = 31.12) cari:SK:gecikmis: program 30000 ↔ beklenen 0",
+        +   "k2 kilit 10.01'e İLERİ (S-T4-1-K-İ = A: L_b = 31.12) takvim:fatura:SKF2: program 30000 ↔ beklenen yok",
+        +   "k3 kilit 30.06'ya GERİ (S-T4-1-K = A: güncel kilit) takvim:fatura:TF2: program 28000 ↔ beklenen 40800",
+        +   "k3 kilit 30.06'ya GERİ (S-T4-1-K = A: güncel kilit) takvim:hareket:tb: program 124540 ↔ beklenen 111740",
+        +   "k3 kilit 30.06'ya GERİ (S-T4-1-K = A: güncel kilit) takvim:fatura:FF3: program yok ↔ beklenen 1000000",
+        +   "k3 kilit 30.06'ya GERİ (S-T4-1-K = A: güncel kilit) takvim:fatura:MHF3: program yok ↔ beklenen 1000000",
+        +   "k3 kilit 30.06'ya GERİ (S-T4-1-K = A: güncel kilit) Anlık Durum gecikmiş 118000 ↔ cari kartları 2130800",
+        +   "k4 kilit yeniden 10.01'e İLERİ (SK-65 = A: geri alınmış 31.12 sayılmaz → L_b = 30.06) fatura:TF2:acik: program 28000 ↔ beklenen 40800",
+        +   "k4 kilit yeniden 10.01'e İLERİ (SK-65 = A: geri alınmış 31.12 sayılmaz → L_b = 30.06) hareket:tb:kalan: program 124540 ↔ beklenen 111740",
+        +   "k4 kilit yeniden 10.01'e İLERİ (SK-65 = A: geri alınmış 31.12 sayılmaz → L_b = 30.06) cari:T:gecikmis: program 28000 ↔ beklenen 40800",
+        +   "k4 kilit yeniden 10.01'e İLERİ (SK-65 = A: geri alınmış 31.12 sayılmaz → L_b = 30.06) takvim:fatura:TF2: program 28000 ↔ beklenen 40800",
+        +   "k4 kilit yeniden 10.01'e İLERİ (SK-65 = A: geri alınmış 31.12 sayılmaz → L_b = 30.06) takvim:hareket:tb: program 124540 ↔ beklenen 111740",
+        +   "k4 kilit yeniden 10.01'e İLERİ (SK-65 = A: geri alınmış 31.12 sayılmaz → L_b = 30.06) vadeTakip:fatura:TF2: program 28000 ↔ beklenen 40800",
+        +   "k4 kilit yeniden 10.01'e İLERİ (SK-65 = A: geri alınmış 31.12 sayılmaz → L_b = 30.06) vadeTakip:hareket:tb: program 124540 ↔ beklenen 111740",
+        +   "k4 kilit yeniden 10.01'e İLERİ (SK-65 = A: geri alınmış 31.12 sayılmaz → L_b = 30.06) fatura:FF3:acik: program 0 ↔ beklenen 1000000",
+        +   "k4 kilit yeniden 10.01'e İLERİ (SK-65 = A: geri alınmış 31.12 sayılmaz → L_b = 30.06) hareket:fb2:kalan: program 1000000 ↔ beklenen 0",
+        +   "k4 kilit yeniden 10.01'e İLERİ (SK-65 = A: geri alınmış 31.12 sayılmaz → L_b = 30.06) cari:F:gecikmis: program 0 ↔ beklenen 1000000",
+        +   "k4 kilit yeniden 10.01'e İLERİ (SK-65 = A: geri alınmış 31.12 sayılmaz → L_b = 30.06) takvim:fatura:FF3: program yok ↔ beklenen 1000000",
+        +   "k4 kilit yeniden 10.01'e İLERİ (SK-65 = A: geri alınmış 31.12 sayılmaz → L_b = 30.06) vadeTakip:fatura:FF3: program yok ↔ beklenen 1000000",
+        +   "k4 kilit yeniden 10.01'e İLERİ (SK-65 = A: geri alınmış 31.12 sayılmaz → L_b = 30.06) vadeTakip:hareket:fb2: program 1000000 ↔ beklenen yok",
+        +   "k4 kilit yeniden 10.01'e İLERİ (SK-65 = A: geri alınmış 31.12 sayılmaz → L_b = 30.06) cari:MH:gecikmis: program 0 ↔ beklenen 1000000",
+        +   "k4 kilit yeniden 10.01'e İLERİ (SK-65 = A: geri alınmış 31.12 sayılmaz → L_b = 30.06) takvim:fatura:MHF3: program yok ↔ beklenen 1000000",
+        +   "k4 kilit yeniden 10.01'e İLERİ (SK-65 = A: geri alınmış 31.12 sayılmaz → L_b = 30.06) fatura:MHA:acik: program 1000000 ↔ beklenen 0",
+        +   "k4 kilit yeniden 10.01'e İLERİ (SK-65 = A: geri alınmış 31.12 sayılmaz → L_b = 30.06) hareket:mb:kalan: program 1000000 ↔ beklenen 0",
+        +   'k5 kilit kaldırıldı (S-T4-1-K = A: bağ önceliği) takvim:fatura:TF2: program 28000 ↔ beklenen 40800',
+        +   'k5 kilit kaldırıldı (S-T4-1-K = A: bağ önceliği) takvim:hareket:tb: program 124540 ↔ beklenen 111740',
+        +   'k5 kilit kaldırıldı (S-T4-1-K = A: bağ önceliği) takvim:fatura:FF3: program yok ↔ beklenen 1000000',
+        +   'k5 kilit kaldırıldı (S-T4-1-K = A: bağ önceliği) takvim:fatura:MHF3: program yok ↔ beklenen 1000000',
+        +   'k5 kilit kaldırıldı (S-T4-1-K = A: bağ önceliği) Anlık Durum gecikmiş 118000 ↔ cari kartları 2130800'
+        + ]
+        - []
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+        0: 'k1 kilit 31.12 fatura:SKF:acik: program 30000 ↔ beklenen 60000'
+        1: 'k1 kilit 31.12 fatura:SKF:kartta: program 30000 ↔ beklenen 60000'
+        2: 'k1 kilit 31.12 kart:KSK:odenen: program 30000 ↔ beklenen 0'
+        3: 'k1 kilit 31.12 kart:KSK:kalan: program 30000 ↔ beklenen 60000'
+        4: 'k1 kilit 31.12 kart:KSK:taksit1:odenen: program 20000 ↔ beklenen 0'
+        5: 'k1 kilit 31.12 kart:KSK:taksit2:odenen: program 10000 ↔ beklenen 0'
+        6: 'k1 kilit 31.12 fatura:SKF2:acik: program 30000 ↔ beklenen 0'
+        7: 'k1 kilit 31.12 fatura:SKF2:liste:gosterilen: program 30000 ↔ beklenen 0'
+        8: 'k1 kilit 31.12 cari:SK:gecikmis: program 30000 ↔ beklenen 0'
+        9: 'k1 kilit 31.12 takvim:fatura:SKF2: program 30000 ↔ beklenen yok'
+        10: "k2 kilit 10.01'e İLERİ (S-T4-1-K-İ = A: L_b = 31.12) fatura:SKF:acik: program 30000 ↔ beklenen 60000"
+        11: "k2 kilit 10.01'e İLERİ (S-T4-1-K-İ = A: L_b = 31.12) fatura:SKF:kartta: program 30000 ↔ beklenen 60000"
+        12: "k2 kilit 10.01'e İLERİ (S-T4-1-K-İ = A: L_b = 31.12) kart:KSK:odenen: program 30000 ↔ beklenen 0"
+        13: "k2 kilit 10.01'e İLERİ (S-T4-1-K-İ = A: L_b = 31.12) kart:KSK:kalan: program 30000 ↔ beklenen 60000"
+        14: "k2 kilit 10.01'e İLERİ (S-T4-1-K-İ = A: L_b = 31.12) kart:KSK:taksit1:odenen: program 20000 ↔ beklenen 0"
+        15: "k2 kilit 10.01'e İLERİ (S-T4-1-K-İ = A: L_b = 31.12) kart:KSK:taksit2:odenen: program 10000 ↔ beklenen 0"
+        16: "k2 kilit 10.01'e İLERİ (S-T4-1-K-İ = A: L_b = 31.12) fatura:SKF2:acik: program 30000 ↔ beklenen 0"
+        17: "k2 kilit 10.01'e İLERİ (S-T4-1-K-İ = A: L_b = 31.12) fatura:SKF2:liste:gosterilen: program 30000 ↔ beklenen 0"
+        18: "k2 kilit 10.01'e İLERİ (S-T4-1-K-İ = A: L_b = 31.12) cari:SK:gecikmis: program 30000 ↔ beklenen 0"
+        19: "k2 kilit 10.01'e İLERİ (S-T4-1-K-İ = A: L_b = 31.12) takvim:fatura:SKF2: program 30000 ↔ beklenen yok"
+        20: "k3 kilit 30.06'ya GERİ (S-T4-1-K = A: güncel kilit) takvim:fatura:TF2: program 28000 ↔ beklenen 40800"
+        21: "k3 kilit 30.06'ya GERİ (S-T4-1-K = A: güncel kilit) takvim:hareket:tb: program 124540 ↔ beklenen 111740"
+        22: "k3 kilit 30.06'ya GERİ (S-T4-1-K = A: güncel kilit) takvim:fatura:FF3: program yok ↔ beklenen 1000000"
+        23: "k3 kilit 30.06'ya GERİ (S-T4-1-K = A: güncel kilit) takvim:fatura:MHF3: program yok ↔ beklenen 1000000"
+        24: "k3 kilit 30.06'ya GERİ (S-T4-1-K = A: güncel kilit) Anlık Durum gecikmiş 118000 ↔ cari kartları 2130800"
+        25: "k4 kilit yeniden 10.01'e İLERİ (SK-65 = A: geri alınmış 31.12 sayılmaz → L_b = 30.06) fatura:TF2:acik: program 28000 ↔ beklenen 40800"
+        26: "k4 kilit yeniden 10.01'e İLERİ (SK-65 = A: geri alınmış 31.12 sayılmaz → L_b = 30.06) hareket:tb:kalan: program 124540 ↔ beklenen 111740"
+        27: "k4 kilit yeniden 10.01'e İLERİ (SK-65 = A: geri alınmış 31.12 sayılmaz → L_b = 30.06) cari:T:gecikmis: program 28000 ↔ beklenen 40800"
+        28: "k4 kilit yeniden 10.01'e İLERİ (SK-65 = A: geri alınmış 31.12 sayılmaz → L_b = 30.06) takvim:fatura:TF2: program 28000 ↔ beklenen 40800"
+        29: "k4 kilit yeniden 10.01'e İLERİ (SK-65 = A: geri alınmış 31.12 sayılmaz → L_b = 30.06) takvim:hareket:tb: program 124540 ↔ beklenen 111740"
+        30: "k4 kilit yeniden 10.01'e İLERİ (SK-65 = A: geri alınmış 31.12 sayılmaz → L_b = 30.06) vadeTakip:fatura:TF2: program 28000 ↔ beklenen 40800"
+        31: "k4 kilit yeniden 10.01'e İLERİ (SK-65 = A: geri alınmış 31.12 sayılmaz → L_b = 30.06) vadeTakip:hareket:tb: program 124540 ↔ beklenen 111740"
+        32: "k4 kilit yeniden 10.01'e İLERİ (SK-65 = A: geri alınmış 31.12 sayılmaz → L_b = 30.06) fatura:FF3:acik: program 0 ↔ beklenen 1000000"
+        33: "k4 kilit yeniden 10.01'e İLERİ (SK-65 = A: geri alınmış 31.12 sayılmaz → L_b = 30.06) hareket:fb2:kalan: program 1000000 ↔ beklenen 0"
+        34: "k4 kilit yeniden 10.01'e İLERİ (SK-65 = A: geri alınmış 31.12 sayılmaz → L_b = 30.06) cari:F:gecikmis: program 0 ↔ beklenen 1000000"
+        35: "k4 kilit yeniden 10.01'e İLERİ (SK-65 = A: geri alınmış 31.12 sayılmaz → L_b = 30.06) takvim:fatura:FF3: program yok ↔ beklenen 1000000"
+        36: "k4 kilit yeniden 10.01'e İLERİ (SK-65 = A: geri alınmış 31.12 sayılmaz → L_b = 30.06) vadeTakip:fatura:FF3: program yok ↔ beklenen 1000000"
+        37: "k4 kilit yeniden 10.01'e İLERİ (SK-65 = A: geri alınmış 31.12 sayılmaz → L_b = 30.06) vadeTakip:hareket:fb2: program 1000000 ↔ beklenen yok"
+        38: "k4 kilit yeniden 10.01'e İLERİ (SK-65 = A: geri alınmış 31.12 sayılmaz → L_b = 30.06) cari:MH:gecikmis: program 0 ↔ beklenen 1000000"
+        39: "k4 kilit yeniden 10.01'e İLERİ (SK-65 = A: geri alınmış 31.12 sayılmaz → L_b = 30.06) takvim:fatura:MHF3: program yok ↔ beklenen 1000000"
+        40: "k4 kilit yeniden 10.01'e İLERİ (SK-65 = A: geri alınmış 31.12 sayılmaz → L_b = 30.06) fatura:MHA:acik: program 1000000 ↔ beklenen 0"
+        41: "k4 kilit yeniden 10.01'e İLERİ (SK-65 = A: geri alınmış 31.12 sayılmaz → L_b = 30.06) hareket:mb:kalan: program 1000000 ↔ beklenen 0"
+        42: 'k5 kilit kaldırıldı (S-T4-1-K = A: bağ önceliği) takvim:fatura:TF2: program 28000 ↔ beklenen 40800'
+        43: 'k5 kilit kaldırıldı (S-T4-1-K = A: bağ önceliği) takvim:hareket:tb: program 124540 ↔ beklenen 111740'
+        44: 'k5 kilit kaldırıldı (S-T4-1-K = A: bağ önceliği) takvim:fatura:FF3: program yok ↔ beklenen 1000000'
+        45: 'k5 kilit kaldırıldı (S-T4-1-K = A: bağ önceliği) takvim:fatura:MHF3: program yok ↔ beklenen 1000000'
+        46: 'k5 kilit kaldırıldı (S-T4-1-K = A: bağ önceliği) Anlık Durum gecikmiş 118000 ↔ cari kartları 2130800'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit3-k3/eski/test/kilit3-zincir-252.test.mjs:76:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..1
+not ok 4 - Kilit paketi tur 3 — kilit zinciri ve kilit değişiminden sonra bütün okuma yolları (G1 takvim / SK-65 / G3 S255 + kilit)
+  ---
+  duration_ms: 1945.458382
+  type: 'suite'
+  location: '/dev/shm/kilit3-k3/eski/test/kilit3-zincir-252.test.mjs:47:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..4
+# tests 17
+# suites 4
+# pass 9
+# fail 8
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13046.446628

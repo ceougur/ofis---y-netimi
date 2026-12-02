@@ -1,0 +1,7 @@
+ok 1 - P1 kilit zinciri yerine izdeki BÜTÜN günler (SK-65 = A bozulur — tur 2'nin okuması) — YAKALANDI (kırmızı test 9)
+ok 2 - P2 kaldırma zinciri boşaltmasın (SK-65 = A'nın kaldırma kolu) — YAKALANDI (kırmızı test 3)
+ok 3 - P3 bağın kilit sınırı kartın tuttuğu kısmı düşmesin (G3 — 28 = A + S255 = A) — YAKALANDI (kırmızı test 3)
+ok 4 - P4 önbellek anahtarlarında Dönem Kilidi olmasın (G1 — takvim / Anlık Durum / bütün cariler) — YAKALANDI (kırmızı test 1)
+# tests 4
+# pass 4
+# fail 0

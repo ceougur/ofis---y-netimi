@@ -1,0 +1,73 @@
+{
+  "ad": "kilit3-ilk-eski-Europe-Istanbul",
+  "komut": "node --test --test-concurrency=1 test/kilit3-zincir-252.test.mjs test/kilit3-sk65-252.test.mjs test/kilit3-s255-kilit-252.test.mjs",
+  "commit": null,
+  "dal": null,
+  "kirli": null,
+  "izlenmeyen": null,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-02T16:27:24.536Z",
+  "sure_sn": 13.1,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 17,
+    "gecen": 9,
+    "basarisiz": 8,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 8 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "Kilit paketi tur 3 — S255 yolu + Dönem Kilidi (28 = A: kilitli dönemde bağsız kapanmış GÖSTERİLEN açık kilitten sonraki bağla açılmaz) › (a) d71 SK: kilitli dönemde bağsız gösterilen açığı kapatmış → bağ bağsız gibi SKF2'ye",
+      "konum": "test/kilit3-s255-kilit-252.test.mjs:55:5",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "Kilit paketi tur 3 — S255 yolu + Dönem Kilidi (28 = A: kilitli dönemde bağsız kapanmış GÖSTERİLEN açık kilitten sonraki bağla açılmaz) › (b) kısmi: kilit anında gösterilen açık 200 → bağ 200, 100 bağsız SKF2'ye",
+      "konum": "test/kilit3-s255-kilit-252.test.mjs:55:5",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "SK-65 = A — kilit zinciri (saf işlev) › z-1 İLERİ alma eski günü korur; z-2 GERİ alma geri alınan günü düşürür; z-4 kaldırma boşaltır; z-8 aynı gün değişmez",
+      "konum": "test/kilit3-sk65-252.test.mjs:21:3",
+      "hata": "queue.lockChainOf is not a function"
+    },
+    {
+      "ad": "SK-65 = A — kilit zinciri (saf işlev) › z-3 SK-65 kararın örneği (31.12 → 30.06 → 10.01): 06.01 tarihli bağın sınırı 30.06 (31.12 sayılmaz)",
+      "konum": "test/kilit3-sk65-252.test.mjs:27:3",
+      "hata": "queue.lockChainOf is not a function"
+    },
+    {
+      "ad": "SK-65 = A — kilit zinciri (saf işlev) › z-5 kaldırma kolu (31.12 → kaldır → 10.01): sınır yok; z-6 kaldırıp yeniden 31.12: 31.12 (tur 2 (5) AYNEN)",
+      "konum": "test/kilit3-sk65-252.test.mjs:33:3",
+      "hata": "Expected values to be strictly equal: · '2026-12-31' !== '' (beklenen , gelen 2026-12-31)"
+    },
+    {
+      "ad": "SK-65 = A — kilit sırası programın API'sinden (bütün okumalar) › z-5 31.12 → kaldır → 10.01 (SK-65 = A: kaldırılmış 31.12 sayılmaz)",
+      "konum": "test/kilit3-sk65-252.test.mjs:66:5",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "SK-65 = A — kilit sırası programın API'sinden (bütün okumalar) › z-3 31.12 → 30.06 → 10.01 (SK-65 = A kararın örneği: 408,00 / 1.117,40)",
+      "konum": "test/kilit3-sk65-252.test.mjs:66:5",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "Kilit paketi tur 3 — kilit zinciri ve kilit değişiminden sonra bütün okuma yolları (G1 takvim / SK-65 / G3 S255 + kilit) › her kilit adımında karar sayıları ve bütün okumalar aynı",
+      "konum": "test/kilit3-zincir-252.test.mjs:48:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kilit3/kanit/2026-12-02/kilit3-ilk-eski-Europe-Istanbul.log",
+  "klasor": "/dev/shm/kilit3-k3/eski",
+  "ham_cikti_sha256": "cf78ccc0904bf65a44b401d95d7faf068cc1f22c1b758ba1b64f41280ade5238",
+  "ham_cikti_bayt": 31491
+}
