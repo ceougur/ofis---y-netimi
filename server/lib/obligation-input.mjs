@@ -11,6 +11,21 @@ import { dayText } from "./plans.mjs";
 import { createAccountLines } from "./account-lines.mjs";
 import { keptDueSql } from "./accounts.mjs";
 
+/**
+ * 2.5.2 KİLİT PAKETİ TUR 3 (rapor §1 satır 1 — G1, ders 10): Dönem Kilidi'nin tek borç sırasına giren durumu — denetim izi (sayı / son satır) + ayarın kendisi (güncel kilit; iz kaybında da).
+ * S-T4-1-K = A'dan (2.5.1 tur 2) beri kilidi değiştirmek açık kalemleri / Kalan'ı / gecikmişi değiştirir; tek borç sırasının SONUCUNU saklayan HER önbelleğin anahtarı bunu içerir: takvim
+ * (routes/dues.mjs — fatura ve cari vade parmak izleri), Anlık Durum (routes/overview.mjs — aynı iki iz), bütün carilerin kuyruk önbelleği (routes/invoices.mjs accountPrints LOCK_PRINT).
+ * Önceden takvim ve Anlık Durum kilit değişince ESKİ sonucu veriyordu (kâhin d66 k2, d75 k3 / k5). Okunamazsa "" (sahte depo).
+ */
+export function lockPrintOf(store) {
+  try {
+    const trail = store.get("SELECT COUNT(*) || '/' || COALESCE(MAX(rowid), 0) AS f FROM audit_events WHERE entity_id = 'period' AND type IN ('ledger.period.locked', 'ledger.period.unlocked')")?.f || "";
+    const now = store.get("SELECT value FROM settings WHERE key = 'ledger.lockedUntil'")?.value || "";
+    return `${trail}|${now}`;
+  } catch {
+    return "";
+  }
+}
 export function createObligationInput({ store }) {
   // 2.5.0 İzleyen küçük tur (docs/erp/C7B-FATURA-TASARIM.md §19.2): iadenin Mevcut Borç kartlarından kestiği tutar (payment_json.coverCuts — yalnız kesilmiş satıştan iadede; kuyruk kartın açıldığı
   // andaki kapsamını bununla kurar: lib/obligation-queue.mjs returnCutsOf). Öbür belgelerde NULL.

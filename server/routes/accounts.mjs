@@ -25,6 +25,7 @@ import { statementData, statementFileName, statementPdf } from "../lib/statement
 import { readSheetMatrices } from "../lib/sheets.mjs";
 import { DUE_WINDOW } from "../lib/insight/dues.mjs";
 import { calendarState } from "../lib/obligation-queue.mjs";
+import { lockPrintOf } from "../lib/obligation-input.mjs";
 import { inferRolesByValues, findHeaderRow, sanitizeCell, validateRows } from "../lib/import-gate.mjs";
 import { buildXlsx } from "../lib/xlsx-write.mjs";
 import { ANONYMOUS_TCKN, RETAIL_NAME, classifyTaxId, isRetailName, isValidIban, isValidMersis, normalizeIban } from "../lib/tax-id.mjs";
@@ -2307,7 +2308,8 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       doubtfulPrint = "";
     }
     const linksPrint = store.get("SELECT COUNT(*) || '/' || COALESCE(group_concat(invoice_id, ''), '') AS f FROM (SELECT invoice_id FROM account_entries WHERE invoice_id <> '' ORDER BY rowid)").f;
-    return createHash("sha256").update([row.n, row.at, row.total, dated, people, offsets, refunds, doubtfulPrint, linksPrint].join("|")).digest("base64url").slice(0, 22);
+    // 2.5.2 KİLİT PAKETİ TUR 3 (G1): Kalan Dönem Kilidi'ne de bağlıdır (S-T4-1-K = A) — kilit değişince takvim ve Anlık Durum yenilenir (lib/obligation-input.mjs lockPrintOf).
+    return createHash("sha256").update([row.n, row.at, row.total, dated, people, offsets, refunds, doubtfulPrint, linksPrint, lockPrintOf(store)].join("|")).digest("base64url").slice(0, 22);
   };
   const fingerprint = () => {
     const row = store.get("SELECT (SELECT COUNT(*) || '/' || COALESCE(MAX(COALESCE(updated_at, created_at)), '') FROM account_entries) AS e, (SELECT COUNT(*) || '/' || COALESCE(MAX(updated_at), '') || '/' || COUNT(deleted_at) FROM accounts) AS a");
