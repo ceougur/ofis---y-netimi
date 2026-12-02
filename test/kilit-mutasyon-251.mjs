@@ -63,9 +63,11 @@ const MUTANTS = [
   { ad: "P4 önbellek anahtarlarında Dönem Kilidi olmasın (G1 — takvim / Anlık Durum / bütün cariler)", file: I, from: "    return `${trail}|${now}`;", to: "    return \"\";", tests: ZINCIR },
 ];
 
+// 2.5.2 (TEST BÖLME — kullanıcı 02.12: 30 dakikayı aşacak koşu parçalara bölünür): --secim M1,N5,P1 yalnız adı bu öneklerle başlayan mutantları koşar (parçalar birlikte tam koşunun yerini tutar).
+const pick = argv.includes("--secim") ? new Set(String(argv[argv.indexOf("--secim") + 1] || "").split(",").filter(Boolean)) : null;
 let tests = 0;
 let failed = 0;
-for (const mutant of MUTANTS) {
+for (const mutant of MUTANTS.filter(m => !pick || pick.has(m.ad.split(" ")[0]))) {
   tests += 1;
   const file = path.join(COPY, mutant.file);
   const original = readFileSync(file, "utf8");
