@@ -50,9 +50,11 @@ const APPLY_TIMEOUT_MS = 90 * 60_000;
  * durur (iş parçacığında süreç ölümü benzetimi); diskDolu: aşama (kopya | plan | arsiv | budama | yeni-yil) — SQLITE_FULL; bosBayt: boş alan denetiminin gördüğü bayt; boz: "kasa" | "arsiv"
  * (değişmez denetiminin dişi). Üretimde boş; testler aynı süreçteki sunucu için yazar ve sonra temizler.
  */
-export const __devirUygulamaTest = { kes: "", diskDolu: "", bosBayt: null, boz: "", takasKes: "", takasOl: "", kilitli: null, izle: null };
+export const __devirUygulamaTest = { kes: "", diskDolu: "", bosBayt: null, boz: "", takasKes: "", takasOl: "", kilitli: null, izle: null, olcumSartAtla: false };
 // 2.5.2 D4b tur 2 YALNIZ TEST: takasKes — takasın adımında (lib/devir/swap.mjs SWAP_STEPS) hata (aynı süreç); takasOl — o adımda iş DURUR, temizlik çalışmaz (süreç ölümü benzetimi);
-// kilitli — { islem (taşımanın etiketi), kez } zorla EPERM; izle — (aşama) aşama geçişlerini bildirir (hız ölçümü).
+// kilitli — { islem (taşımanın etiketi), kez } zorla EPERM; izle — (aşama) aşama geçişlerini bildirir (hız ölçümü); olcumSartAtla — YALNIZ HIZ ÖLÇÜMÜ (test/devir-d4b2-hiz-olcum.mjs):
+// takas şartı ve başlatma redleri atlanır (ana oturumun 100 bin eğitim verisi bekleyen değişmezde / hesabı atanmamış bakiyede durur; takasın dosya işlemlerinin süresi verinin
+// boyuna bağlıdır, değişmezlere değil). Uçlar bu alanı HİÇ vermez (yalnız aynı süreçteki ölçüm betiği yazar).
 /** Devir Raporu'nun kalıcı yeri: arsiv/<yıl>/devir-raporu.json (tasarım §4.1 adım 9). */
 export const DEVIR_REPORT_FILE = "devir-raporu.json";
 // Takas şartı (tasarım notu §2): açılışı bu sürümde yazılamayan PARA kalemleri (apply.mjs writeOpenings "yazilmadi"). Şablon taslağı ve arşiv başvurusu para değildir.
@@ -405,6 +407,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     const hooks = { ...__devirUygulamaTest };
     const hook = name => {
       entry.asama = name;
+      hooks.izle?.(name);
       if (hooks.kes === name) throw Object.assign(new Error(`kesinti (${name})`), { devirNeden: "kesinti" });
     };
     const isRoot = company.id === ROOT_COMPANY_ID;
@@ -428,7 +431,13 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       hook("alan");
       const json = await runApplyWorker(
         { livePath, workDir: entry.workDir, job, time: clockNow().toISOString(), previewStamp: stamp, runId: entry.runId, user, companyId: company.id, test: { kes: hooks.kes, diskDolu: hooks.diskDolu, boz: hooks.boz } },
-        { onProgress: asama => (entry.asama = asama), onReport: text => (raporJson = text) },
+        {
+          onProgress: asama => {
+            entry.asama = asama;
+            hooks.izle?.(asama);
+          },
+          onReport: text => (raporJson = text),
+        },
       );
       entry.sonuc = JSON.parse(json);
       entry.sonuc.dosyalar = {};
@@ -438,9 +447,9 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       }
       if (entry.mode === "takas") {
         // TAKAS ŞARTI (tasarım notu §2): bütün değişmezler (kabul + bekleyen) yeşil; açılışı yazılamayan para kalemi yok.
-        const bekleyen = (entry.sonuc.degismezler || []).filter(row => !row.ok);
+        const bekleyen = hooks.olcumSartAtla ? [] : (entry.sonuc.degismezler || []).filter(row => !row.ok);
         if (bekleyen.length) throw Object.assign(new Error("takas şartı: değişmez"), { devirNeden: "degismez", ayrinti: { degismezler: bekleyen, sonuc: entry.sonuc } });
-        const yazilamayan = unwrittenMoney(entry.sonuc.yeniYil?.yazilmadi || []);
+        const yazilamayan = hooks.olcumSartAtla ? [] : unwrittenMoney(entry.sonuc.yeniYil?.yazilmadi || []);
         if (yazilamayan.length) throw takasStop("yazilamayan-kalem", { kalemler: yazilamayan });
         await swapPhase({ entry, company, admin, dataDir, livePath, year, isRoot, hooks, raporJson, setKeep: () => (keepMaintenance = true) });
       }
@@ -615,7 +624,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     const durdurur = previewData.onDenetim?.durdurur || [];
     // Ön denetimin DURDURUR maddesi varsa uygulayıcı BAŞLAMAZ (bakım kipi açılmaz, yedek alınmaz).
     if (durdurur.length) throw refuse(409, { ...devirUygulamaIletisi("on-denetim", { adet: durdurur.length }), nedenler: durdurur });
-    if (mode === "takas") {
+    if (mode === "takas" && !__devirUygulamaTest.olcumSartAtla) {
       // TUR 2 başlatma redleri (tasarım notu §1): açılışı bu sürümde yazılamayan banka / POS bakiyesi; 001'de bekleyen geri yükleme.
       const banka = previewData.plan?.newYear?.banka || [];
       const atanmamis = banka.filter(row => row.atanmamis && row.minor).map(row => ({ hesap: row.hesap, alt: row.alt, ad: row.ad, minor: row.minor }));
