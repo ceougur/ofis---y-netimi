@@ -1,5 +1,7 @@
 # 2.5.1'den Sonraki Sürüme Aktarım
 
+> 02.12.2026: sonraki sürüm **2.5.2** olarak PLANLANDI (kullanıcı kararı) — durum, dalgalar, takvim ve kesme çizgisi `docs/2.5.2-IS-LISTESI.md`'de; dalga 1 görev metinleri `docs/devir/2.5.2-DEVAM/`. Bu belge kapsamın tam metni olarak kalır.
+
 Kullanıcı kararı, 28.11.2026 (AYNEN):
 - "limit yetmez. devir zincirini D4a tur 1 i başlatma diğer sürüme bırakalım kalan işleri. değersiz tur ve kdv tur 6 bitince sürümü yayınlayalım. müşteri istekleride beklememiş olur."
 - "2.5.1 de yapmayı planladığımız kalan işlerin hepsini öbür sürüme güvenle aktar"
