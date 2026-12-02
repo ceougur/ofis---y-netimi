@@ -163,6 +163,10 @@
   // carilere gitmesin.
   const explicitOnly = () => Boolean(view.paid) || applied.paid;
   const filterBody = () => ({ q: view.q, type: view.type, group: view.group, subgroup: view.subgroup, status: view.status, balance: view.balance });
+  // 2.5.2 BKT-1 (WhatsApp DÜŞÜK-1, BAŞ MİMAR KARARI 28.11 03:35): ekrandaki liste hangi sorguyla yüklendi (view.listQuery). Süzgeç / görünüm değişip yeni yanıt
+  // gelene kadar ekranda ESKİ liste durur (ör. Grup Özeti'nde "Bu Dönemde Ödeme Yapanlar" kaldırılıp Liste'ye geçilince ödeyenler); o arada "Tümüne WhatsApp" ve
+  // "süzgeçteki hepsini seç" görünmez / pasiftir — gönderim bugünkü süzgeçle ekranda olmayan carilere giderdi.
+  const listFresh = () => Boolean(view.list) && view.listQuery === String(query());
   const listPdfUrl = () => `/api/workspace/accounts/liste.pdf?${query()}&title=${encodeURIComponent(moduleName())}`;
   const listXlsxUrl = () => `/api/workspace/accounts/export.xlsx?${query()}&title=${encodeURIComponent(moduleName())}`;
   const groupPdfUrl = () => `/api/workspace/accounts/group-summary.pdf?${groupsQuery()}&title=${encodeURIComponent(moduleName())}`;
@@ -190,8 +194,9 @@
     }
     const offset = more && view.list ? view.list.accounts.length : 0;
     const limit = keep && view.list ? Math.min(5000, Math.max(PAGE, view.list.accounts.length)) : PAGE;
+    const sent = String(query());
     try {
-      const data = await HOF.api(`/api/workspace/accounts?${query()}&limit=${limit}&offset=${offset}`, keep ? { background: true } : {});
+      const data = await HOF.api(`/api/workspace/accounts?${sent}&limit=${limit}&offset=${offset}`, keep ? { background: true } : {});
       if (!load.current()) return load.retry();
       load.applied();
       view.listError = "";
@@ -199,6 +204,7 @@
       if (keep && sign === view.listSign && view.mode === "list") return;
       view.listSign = sign;
       view.list = more && view.list ? { ...data, accounts: [...view.list.accounts, ...data.accounts] } : data;
+      if (!more) view.listQuery = sent;
       // Süzgeç değişince seçim sıfırlanır (görünmeyen cari seçili kalmasın; yanlış kişiye plan açılmasın).
       if (!more) {
         const visible = new Set(view.list.accounts.map(item => item.id));
@@ -245,6 +251,36 @@
     }
     if (view.mode === "list" && view.display === "groups") renderGroups();
   }
+  // 2.5.2 BKT-1: Tarih Aralığı kutusunda yazım sürerken (odak dönem satırının tarih kutusunda) pencere yeniden çizilse de dönem satırı KURULMAZ — kutu yeni düğüm
+  // olunca yarım yazılan bölümler ve imleç kayboluyordu (kullanıcı 30.11.2026, "YILI YAZARKEN BAŞA ATLIYOR"). Satırın değişen parçaları (bekleyen seçim ipucu,
+  // kutuların min / max'ı) yerinde güncellenir. Dönem seçicisi / kutucuk değişince (odak orada) satır olağan biçimde yeniden kurulur (Tarih Aralığı kutuları çıkar).
+  const PERIOD_DATES = "input[data-period-from], input[data-period-to]";
+  let periodDates = null;
+  const swapPeriod = (root, html) => {
+    const active = document.activeElement;
+    if (!(active && root.contains(active) && active.matches?.(`.hof-acc-period :is(${PERIOD_DATES})`))) return HOF.swap(root, html);
+    HOF.swapKeeping(root, html, ".hof-acc-period", { pending: false });
+    const live = root.querySelector(".hof-acc-period");
+    const template = document.createElement("template");
+    template.innerHTML = periodBar();
+    const fresh = template.content.querySelector(".hof-acc-period");
+    if (!live || !fresh || live === fresh) return;
+    for (const sel of ["input[data-period-from]", "input[data-period-to]"]) {
+      const was = live.querySelector(sel);
+      const now = fresh.querySelector(sel);
+      if (!was || !now) continue;
+      for (const attr of ["min", "max"]) {
+        const value = now.getAttribute(attr);
+        if (value === null) was.removeAttribute(attr);
+        else if (was.getAttribute(attr) !== value) was.setAttribute(attr, value);
+      }
+    }
+    const hint = live.querySelector("[data-period-pending]");
+    const next = fresh.querySelector("[data-period-pending]");
+    if (hint && next) hint.textContent = next.textContent;
+    else if (hint) hint.remove();
+    else if (next) live.appendChild(next);
+  };
   const render = () => (view.display === "groups" ? renderGroups() : renderList());
   const reload = () => (view.display === "groups" ? loadGroups() : loadList());
 
@@ -305,12 +341,15 @@
     modal.dialog.addEventListener("click", onClick);
     modal.dialog.addEventListener("change", onChange);
     modal.dialog.addEventListener("input", onInput);
+    // 2.5.2 BKT-1: Tarih Aralığı kutuları elle yazılırken ara değerlerde (0002 …) uygulanmaz; tam tarihte (son tuştan 700 ms sonra), Enter'da ya da kutudan çıkınca.
+    periodDates = HOF.dateEntry(modal.dialog, PERIOD_DATES, applyPeriodDate);
     modal.dialog.addEventListener("keydown", event => {
       const row = event.target.closest?.("tr[data-account]");
       if (row && event.key === "Enter" && view.mode === "list") loadAccount(row.dataset.account);
-      // 2.5.1 Mİ-2: Grup Özeti satırında Enter → Liste o gruba süzülür.
+      // 2.5.1 Mİ-2: Grup Özeti satırında Enter → Liste o gruba süzülür. 2.5.2 BKT-1 (UI/UX 2.5.1 DÜŞÜK): satırdaki ▸ düğmesinin Enter'ı satıra uygulanmaz —
+      // düğmenin kendi tıklaması alt grupları açar (önce Liste'ye geçiyordu).
       const groupRowEl = event.target.closest?.("tr[data-group-row]");
-      if (groupRowEl && event.key === "Enter" && view.mode === "list" && view.display === "groups") openGroupInList(groupRowEl.dataset.groupRow, groupRowEl.dataset.subgroupRow || "");
+      if (groupRowEl && event.key === "Enter" && !event.target.closest("button") && view.mode === "list" && view.display === "groups") openGroupInList(groupRowEl.dataset.groupRow, groupRowEl.dataset.subgroupRow || "");
     });
     if (accountId) loadAccount(accountId);
     else {
@@ -343,7 +382,7 @@
     const wa = HOF.whatsapp
       ? count
         ? '<button type="button" class="hof-button hof-button-small hof-whatsapp" data-act="waStatement" title="Seçilen carilere kişiye özel ekstreyi WhatsApp ile gönder">WhatsApp Ekstre</button><button type="button" class="hof-button hof-button-small hof-button-ghost hof-whatsapp" data-act="waMessage" title="Seçilen carilere toplu WhatsApp mesajı yaz">WhatsApp Mesaj</button>'
-        : total && !explicitOnly()
+        : total && !explicitOnly() && listFresh()
           ? `<button type="button" class="hof-button hof-button-small hof-button-ghost hof-whatsapp" data-act="waStatement" title="Süzgeçteki ${total} cariye ekstre">Tümüne WhatsApp Ekstre</button><button type="button" class="hof-button hof-button-small hof-button-ghost hof-whatsapp" data-act="waMessage" title="Süzgeçteki ${total} cariye mesaj">Tümüne WhatsApp Mesaj</button>`
           : ""
       : "";
@@ -357,6 +396,8 @@
   // WhatsApp toplu gönderim: seçim varsa seçilenler, yoksa süzgeçteki carilerin hepsi.
   function bulkWhatsapp(kind) {
     const count = selectedCount();
+    // 2.5.2 BKT-1 (WhatsApp DÜŞÜK-1): "süzgeçteki hepsi" ancak ekrandaki liste bugünkü süzgeçle yüklendiyse — yoksa istek ekranda görünmeyen carilere giderdi.
+    if ((!count || view.selectAll) && !listFresh()) return HOF.toast("Liste yeni süzgeçle yükleniyor; bitince yeniden deneyin.", { type: "info" });
     const selection = count && !view.selectAll ? { ids: [...view.selected] } : view.selectAll ? allSelection() : { all: true, ...filterBody() };
     const total = count || view.list?.total || 0;
     HOF.whatsapp?.open({
@@ -386,7 +427,7 @@
     };
     const allChecked = (view.selectAll && !view.excluded.size) || (!view.selectAll && data && data.accounts.length && data.accounts.every(item => view.selected.has(item.id)));
     const total = data?.total ?? data?.accounts.length ?? 0;
-    HOF.swap(root, `<div class="hof-cash-bar">${statusTabs()}${displayTabs()}
+    swapPeriod(root, `<div class="hof-cash-bar">${statusTabs()}${displayTabs()}
       <div class="hof-cash-add">${manage ? `<button type="button" class="hof-button hof-button-small" data-act="new">+ Yeni Cari</button><button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="import" title="Excel dosyasından ya da Google Sheets’ten carileri tek seferde aç (taksit sorulmaz)">Excel / Sheets’ten Yükle</button>` : ""}</div></div>
       <div class="hof-plans-filters hof-acc-filters"><input type="search" data-filter="q" value="${esc(view.q)}" placeholder="Ad, telefon, cari no, adres, ek alan ara…" aria-label="Ara"><select data-filter="type" aria-label="Tür"><option value="">Tüm Türler</option>${Object.entries(TYPES).map(([id, label]) => `<option value="${id}" ${id === view.type ? "selected" : ""}>${label}</option>`).join("")}</select>${groupOptions()}<select data-filter="balance" aria-label="Bakiye">${BALANCES.map(([id, label]) => `<option value="${id}" ${id === view.balance ? "selected" : ""}>${label}</option>`).join("")}</select><select data-filter="sort" aria-label="Sıralama">${SORTS.map(([id, label]) => `<option value="${id}" ${id === view.sort ? "selected" : ""}>${label}</option>`).join("")}</select>${outputs(listPdfUrl(), HOF.outputButton({ kind: "xlsx", href: listXlsxUrl(), what: "Cari Listesi", tip: "Ekrandaki listeyi (ek alanlarıyla) Excel olarak indir", attrs: "data-xlsx" }))}</div>
       ${periodBar()}
@@ -396,7 +437,7 @@
         !data
           ? HOF.listPending(view.listError)
           : data.accounts.length
-            ? `<table class="hof-table hof-cash-table hof-plans-table hof-acc-table"><thead><tr>${planning ? `<th class="hof-acc-check"><input type="checkbox" data-select-all aria-label="${explicitOnly() ? "Ekrandaki carileri seç" : `Süzgeçteki ${total} carinin hepsini seç`}" title="${explicitOnly() ? "Ekrandaki carileri seç" : `Süzgeçteki ${total} carinin hepsini seç`}" ${allChecked ? "checked" : ""}></th>` : ""}<th class="hof-plan-no">No</th><th>Cari</th><th class="num">Borç</th><th class="num">Alacak</th><th class="num">Bakiye</th>${data.period ? '<th class="num">Tahsilat</th>' : ""}<th>Taksit</th></tr></thead><tbody>${data.accounts.map(row).join("")}</tbody></table>${data.hasMore ? `<div class="hof-more"><button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="more">Daha Fazla Göster · ${total - data.accounts.length} cari daha</button></div>` : ""}`
+            ? `<table class="hof-table hof-cash-table hof-plans-table hof-acc-table"><thead><tr>${planning ? `<th class="hof-acc-check"><input type="checkbox" data-select-all aria-label="${explicitOnly() ? "Ekrandaki carileri seç" : `Süzgeçteki ${total} carinin hepsini seç`}" title="${explicitOnly() ? "Ekrandaki carileri seç" : `Süzgeçteki ${total} carinin hepsini seç`}" ${allChecked ? "checked" : ""}${explicitOnly() || listFresh() ? "" : " disabled"}></th>` : ""}<th class="hof-plan-no">No</th><th>Cari</th><th class="num">Borç</th><th class="num">Alacak</th><th class="num">Bakiye</th>${data.period ? '<th class="num">Tahsilat</th>' : ""}<th>Taksit</th></tr></thead><tbody>${data.accounts.map(row).join("")}</tbody></table>${data.hasMore ? `<div class="hof-more"><button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="more">Daha Fazla Göster · ${total - data.accounts.length} cari daha</button></div>` : ""}`
             : `<p class="hof-empty">${filtered || view.status !== "all" ? "Bu süzgeçte cari yok." : "Henüz cari yok."}${manage && !filtered ? " <b>+ Yeni Cari</b> ile tek kart açın ya da <b>Excel / Sheets’ten Yükle</b> ile listenizi bir kerede aktarın." : ""}</p>`
       }</div>
       <p class="hof-edit-meta">Bakiye = borç − alacak. <b class="hof-acc-balance is-debtor">Borçlu</b> (yeşil): bakiye borç tarafında; <b class="hof-acc-balance is-creditor">Alacaklı</b> (kırmızı): bakiye alacak tarafında. Taksit planları carinin borcuna, taksit tahsilatları alacağına yazılır. Tahsilat ve ödemeler Kasa’ya düşer.</p>
@@ -462,7 +503,7 @@
         : `<p class="hof-empty">Bu süzgeçte cari yok.</p>`
       : HOF.listPending(view.groupsError);
     const empty = data && data.totals.collected.total <= 0.005 && data.groups.length ? `<p class="hof-inline-note" data-groups-empty-period>${esc(periodText(data.period))} döneminde tahsilat yok; başka bir dönem seçin.</p>` : "";
-    HOF.swap(root, `<div class="hof-cash-bar">${statusTabs()}${displayTabs()}
+    swapPeriod(root, `<div class="hof-cash-bar">${statusTabs()}${displayTabs()}
       <div class="hof-cash-add">${manage ? `<button type="button" class="hof-button hof-button-small" data-act="new">+ Yeni Cari</button>` : ""}</div></div>
       <div class="hof-plans-filters hof-acc-filters"><input type="search" data-filter="q" value="${esc(view.q)}" placeholder="Ad, telefon, cari no, adres, ek alan ara…" aria-label="Ara"><select data-filter="type" aria-label="Tür"><option value="">Tüm Türler</option>${Object.entries(TYPES).map(([id, label]) => `<option value="${id}" ${id === view.type ? "selected" : ""}>${label}</option>`).join("")}</select><select data-filter="balance" aria-label="Bakiye">${BALANCES.map(([id, label]) => `<option value="${id}" ${id === view.balance ? "selected" : ""}>${label}</option>`).join("")}</select>${office().outputButtons ? office().outputButtons(groupPdfUrl(), "groups", "", "Cari Grup Özeti").replace(/<\/span>$/, `${HOF.outputButton({ kind: "xlsx", href: groupXlsxUrl(), what: "Cari Grup Özeti", tip: "Grup Özeti'ni Excel olarak indir", attrs: "data-xlsx" })}</span>`) : ""}</div>
       ${periodBar()}
@@ -1983,16 +2024,25 @@
     if (button.dataset.editEntry) return editEntry(account, { entry: entryOf(button.dataset.editEntry) });
     if (button.dataset.deleteEntry) return deleteEntry(account, entryOf(button.dataset.deleteEntry));
   }
+  // 2.5.2 BKT-1 (kullanıcı 30.11.2026): Tarih Aralığı kutusu — HOF.dateEntry yalnız makul tam tarihi (ya da boşaltılmış kutuyu) bildirir. Pencere yeniden çizilir ama
+  // odak tarih kutusundayken dönem satırı korunur (swapPeriod); liste ancak iki uç tam ve başlangıç ≤ bitiş olunca yüklenir (bugünkü kural).
+  function applyPeriodDate(input) {
+    const key = input.matches("[data-period-from]") ? "from" : "to";
+    if (view[key] === input.value) return;
+    view[key] = input.value;
+    clearSelection();
+    render();
+    if (periodReady()) reload();
+  }
   function onChange(event) {
-    // 2.5.1 Mİ-2: dönem seçici, tarih aralığı ve "Bu Dönemde Ödeme Yapanlar".
-    const period = event.target.closest("select[data-period], input[data-period-from], input[data-period-to], input[data-paid]");
+    if (periodDates?.owns(event.target)) return;
+    // 2.5.1 Mİ-2: dönem seçici ve "Bu Dönemde Ödeme Yapanlar" (tarih kutuları yukarıda — applyPeriodDate).
+    const period = event.target.closest("select[data-period], input[data-paid]");
     if (period) {
       if (period.matches("select[data-period]")) {
         view.period = period.value;
         if (!view.period) view.paid = false;
-      } else if (period.matches("input[data-period-from]")) view.from = period.value;
-      else if (period.matches("input[data-period-to]")) view.to = period.value;
-      else view.paid = period.checked;
+      } else view.paid = period.checked;
       clearSelection();
       render();
       if (view.period !== "range" || periodReady() || !view.period) reload();

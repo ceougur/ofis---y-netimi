@@ -6483,8 +6483,12 @@ body.hof-dense .dynamic-table th {
   gap: 8px;
   margin-bottom: 12px;
 }
+/* 2.5.2 BKT-1 (kullanıcı 30.11.2026, DERS 57): Cari'nin Tahsilat Dönemi satırındaki seçici ve tarih kutuları da süzgeçlerle AYNI kuraldan (önce tarayıcı varsayılanı —
+   farklı punto, çerçevesiz). */
 .hof-plans-filters input,
-.hof-plans-filters select {
+.hof-plans-filters select,
+.hof-acc-period select,
+.hof-acc-period input[type="date"] {
   height: 36px;
   padding: 0 10px;
   border: 1px solid var(--do-border);
@@ -6494,7 +6498,9 @@ body.hof-dense .dynamic-table th {
   color: var(--do-ink);
 }
 .hof-plans-filters input:focus-visible,
-.hof-plans-filters select:focus-visible {
+.hof-plans-filters select:focus-visible,
+.hof-acc-period select:focus-visible,
+.hof-acc-period input[type="date"]:focus-visible {
   outline: 2px solid var(--do-accent);
   outline-offset: 1px;
 }

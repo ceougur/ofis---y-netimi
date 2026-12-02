@@ -57,6 +57,12 @@
       modal.dialog.classList.add("hof-cheques-modal");
       modal.dialog.addEventListener("click", onClick);
       modal.dialog.addEventListener("change", onChange);
+      // 2.5.2 BKT-1 (kullanıcı 30.11.2026; komşu taraması): Vade Başı / Vade Sonu elle yazılırken ara yıllarda (0002, 0020, 0202) liste istenmez — tam tarihte,
+      // Enter'da ya da kutudan çıkınca (çubuk zaten korunuyordu: birleşik tur 7).
+      listDates = HOF.dateEntry(modal.dialog, LIST_DATES, input => {
+        view[input.dataset.filter] = input.value;
+        loadList();
+      });
       modal.dialog.addEventListener("keydown", event => {
         if (event.key === "Enter" && event.target.matches("[data-filter='q']")) {
           event.preventDefault();
@@ -722,7 +728,10 @@
     if (act === "edit") return chequeForm({ direction: view.cheque.direction, cheque: view.cheque });
     if (act === "delete") return remove(view.cheque);
   }
+  const LIST_DATES = 'input[data-filter="from"], input[data-filter="to"]';
+  let listDates = null;
   function onChange(event) {
+    if (listDates?.owns(event.target)) return;
     const name = event.target.dataset.filter;
     if (!name || name === "q") return;
     view[name] = event.target.value;

@@ -168,6 +168,14 @@
       modal.dialog.classList.add("hof-invoices-modal");
       modal.dialog.addEventListener("click", onClick);
       modal.dialog.addEventListener("change", onChange);
+      // 2.5.2 BKT-1 (kullanıcı 30.11.2026; komşu taraması): liste süzgecinin Başlangıç / Bitiş kutuları elle yazılırken ara yıllarda (0002, 0020, 0202) liste
+      // istenmez — tam tarihte, Enter'da ya da kutudan çıkınca (çubuk zaten korunuyordu).
+      listDates = HOF.dateEntry(modal.dialog, LIST_DATES, input => {
+        if (view.mode !== "list") return;
+        view[input.dataset.filter] = input.value;
+        view.preset = "custom";
+        loadList();
+      });
       modal.dialog.addEventListener("input", onInput);
       modal.dialog.addEventListener("keydown", onKey);
       // v2.2.0 (İz 2.4): peşin satırdaki "Banka Hesabı / Kredi Kartı Tanımla" ile kaydedilen hesap o satırda seçili gelir.
@@ -551,8 +559,11 @@
       return renderList();
     }
   }
+  const LIST_DATES = '[data-list-dates] input[data-filter="from"], [data-list-dates] input[data-filter="to"]';
+  let listDates = null;
   function onChange(event) {
     if (view.mode === "form") return formChange(event);
+    if (listDates?.owns(event.target)) return;
     if (view.mode === "settings") return event.target.matches("[data-logo-file]") ? pickLogo(event.target) : event.target.matches("[data-stamp-file]") ? pickStamp(event.target) : undefined;
     // Birleşik tur 6: Gelen e-Faturalar'ın tarih aralığı görünümde tutulur — yeniden çizim (canlı yenileme) yazılanı ay başına geri almaz.
     if (event.target.matches("[data-inbox-from], [data-inbox-to]")) {
@@ -2103,6 +2114,8 @@
     }
     if (target.dataset.f && HEAD_FIELDS.has(target.dataset.f)) {
       form[target.dataset.f] = target.value;
+      // 2.5.2 BKT-1: tarih elle yazılırken ara yılda (0002 …) hesap istenmez (aşağıda formChange ile aynı kural).
+      if (target.dataset.f === "issueDate" && target.value && !HOF.fullDate(target.value)) return;
       if (target.dataset.f !== "note") scheduleCalc();
     }
   }
@@ -2200,6 +2213,9 @@
     }
     if (target.dataset.f && HEAD_FIELDS.has(target.dataset.f)) {
       form[target.dataset.f] = target.value;
+      // 2.5.2 BKT-1 (kullanıcı 30.11.2026; komşu taraması): Tarih elle yazılırken ara yıllarda (0002, 0020, 0202) yan işler (KDV dönemi, ödeme bölümü, tarihteki
+      // bakiyeler, hesap) yapılmaz — her hanede sunucuya ara yıllı istek gidiyordu. Değer formda o anki hâliyle durur (Kaydet'te sunucu denetler).
+      if (target.dataset.f === "issueDate" && target.value && !HOF.fullDate(target.value)) return;
       if (target.dataset.f === "vatPeriod") {
         form.vatPeriodNote = "";
         const note = body()?.querySelector("[data-vat-period-note]");

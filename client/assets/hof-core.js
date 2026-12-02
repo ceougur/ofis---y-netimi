@@ -118,7 +118,9 @@
   // çiziliyordu: kutuya tıklayıp yazmaya başlayan kullanıcının tuşları boşa gidiyor, yazdığı metin siliniyordu (zorla: test/e2e/banka-210-arama-yaris.mjs).
   // 2.5.0 birleşik tur 6 (banka-210 incelemesinin ek bulgusu): POS süzgeci (data-pos-filter), Rapor Merkezi parametreleri (data-param) ve Gelen e-Faturalar tarih
   // alanları (data-inbox-from / -to) da listede — yoksa arka plan yenilemesinde odak BODY'ye düşüyordu.
-  const FOCUS_KEYS = ["data-filter", "data-q", "data-mv", "data-pos-filter", "data-param", "data-inbox-from", "data-inbox-to", "data-pick", "data-rc-search", "data-field", "data-range", "data-open-account", "data-open-plan", "data-case-action", "data-case-collect", "data-action", "data-act", "data-pulse", "data-pulse-go", "data-composer", "data-body", "data-current", "data-opt", "name", "id", "aria-label"];
+  const FOCUS_KEYS = ["data-filter", "data-q", "data-mv", "data-pos-filter", "data-param", "data-inbox-from", "data-inbox-to", "data-pick", "data-rc-search", "data-field", "data-range", "data-open-account", "data-open-plan", "data-case-action", "data-case-collect", "data-action", "data-act", "data-pulse", "data-pulse-go", "data-composer", "data-body", "data-current", "data-opt", "data-group-toggle", "name", "id", "aria-label"];
+  // 2.5.2 BKT-1 (UI/UX 2.5.1 DÜŞÜK): Cari → Grup Özeti'nin ▸ düğmesi (data-group-toggle) aria-label'ını açılınca değiştirir ("göster" → "gizle"); anahtar
+  // aria-label'a düşünce Space'ten sonraki yeniden çizimde odak bulunamıyor, BODY'ye düşüyordu.
   const TEXT_INPUT = /^(text|search|tel|email|url|number|password|date|datetime-local|month)?$/;
   // Birincil anahtar (eski davranış): ilk bulunan FOCUS_KEYS niteliği.
   const primaryFocusKey = node => {
@@ -250,6 +252,50 @@
         for (const child of after) parent.appendChild(child);
       }
     });
+  };
+
+  // ---------- Tarih kutusuna elle yazım (2.5.2 BKT-1; kullanıcı 30.11.2026: "TARİH PENCERESİNE TARİH GİRİŞİ YAPILAMIYOR … YILI YAZARKEN BAŞA ATLIYOR") ----------
+  // Chromium tarih kutusu yıl yazılırken HER hanede "change" verir (0002 → 0020 → 0202 → 2026); dolu kutunun üstüne yazarken her bölümde. O "change"te pencereyi /
+  // listeyi yeniden çizen ya da istek gönderen ekranda kutu yeniden kuruluyor (yazılan kayboluyor, imleç ilk bölüme düşüyor) ya da sunucuya ara yıllı istekler gidiyordu.
+  // HOF.fullDate: makul TAM tarih (YYYY-AA-GG, yıl 1900–2999). HOF.dateEntry(kök, seçici, uygula): kökteki tarih kutularında değer tam ve makulse (ya da gerçekten
+  // boşaltıldıysa — yarım yazım boş sayılmaz) son tuştan `wait` ms sonra uygula(kutu); ara değerlerde hiçbir şey yapılmaz; Enter ya da kutudan çıkınca (odak yeni
+  // yerine oturduktan sonra) beklemeden — yalnız kutu o arada değiştiyse. Dönen nesnenin owns(öğe) işlevi ekranın kendi "change" işleyicisinde bu kutuları atlamak içindir.
+  // Uygula pencereyi yeniden çizecekse odaktaki kutunun satırı korunmalıdır (HOF.swapKeeping) — yoksa Enter / zaman aşımı yine kutuyu yeniden kurar.
+  HOF.fullDate = value => /^(19|2\d)\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(String(value ?? ""));
+  HOF.dateEntry = (root, selector, apply, { wait = 700 } = {}) => {
+    const pick = event => {
+      const node = event.target;
+      return node?.matches?.(selector) && node.type === "date" ? node : null;
+    };
+    // Uygulanır değer: makul tam tarih ya da gerçekten boş kutu. Yarım yazım (değer "" + badInput) ve ara yıl (0202-…) hiçbir yolla uygulanmaz — ekran son
+    // uygulanan değerle kalır (Enter / çıkışta da).
+    const settled = input => (input.value ? HOF.fullDate(input.value) : !input.validity?.badInput);
+    const changed = new WeakSet();
+    let timer = 0;
+    const run = input => {
+      clearTimeout(timer);
+      timer = 0;
+      if (!changed.has(input) || !settled(input)) return;
+      changed.delete(input);
+      if (input.isConnected) apply(input);
+    };
+    root.addEventListener("change", event => {
+      const input = pick(event);
+      if (!input) return;
+      changed.add(input);
+      clearTimeout(timer);
+      timer = settled(input) ? setTimeout(() => run(input), wait) : 0;
+    });
+    root.addEventListener("keydown", event => {
+      const input = pick(event);
+      if (input && event.key === "Enter") run(input);
+    });
+    // focusout sırasında odak henüz yeni yerinde değildir (activeElement BODY): uygulama, yeni odaklanan öğe yerine oturduktan sonra (yeniden çizim onu korusun).
+    root.addEventListener("focusout", event => {
+      const input = pick(event);
+      if (input && changed.has(input)) setTimeout(() => run(input), 0);
+    });
+    return { owns: node => Boolean(node?.matches?.(selector)) && node.type === "date" };
   };
 
   // ---------- Form taslağı (2.4.3, kullanıcı kararı 17.10.2026: "Form state yönetimini izole hale getir; dosya/resim yükleme formun
