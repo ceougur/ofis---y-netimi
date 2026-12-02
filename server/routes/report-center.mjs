@@ -635,8 +635,8 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
     const footer = line("TOPLAM", totals, { count: lateCount, minor: lateMinor });
     const groupCount = summary.groups.filter(group => group.kind === "group").length;
     return {
-      subtitle: [rangeText(range), type ? TYPE_TEXT[type] : "Tüm cariler", "aktif ve pasif", "Bakiye: artı borçlu, eksi alacaklı", "carinin bugünkü grubuna göre"].join(" · "),
-      headers: ["Grup", "Cari", "Bakiye", "Taksitlerden Kalan", "Gecikmiş Borç", "Geciken Taksit", "Geciken Taksit Tutarı", "Tahsilat", ...ways.map(way => COLLECTION_LABELS[way]), ...(opening ? [COLLECTION_LABELS.opening] : [])],
+      subtitle: [rangeText(range), type ? TYPE_TEXT[type] : "Tüm cariler", "aktif ve pasif", "Net Bakiye: artı borçlu, eksi alacaklı", "carinin bugünkü grubuna göre"].join(" · "),
+      headers: ["Grup", "Cari", "Net Bakiye", "Taksitlerden Kalan", "Gecikmiş Borç", "Geciken Taksit", "Geciken Taksit Tutarı", "Tahsilat", ...ways.map(way => COLLECTION_LABELS[way]), ...(opening ? [COLLECTION_LABELS.opening] : [])],
       types: ["", "number", "money", "money", "money", "number", "money", "money", ...ways.map(() => "money"), ...(opening ? ["money"] : [])],
       rows,
       footers: rows.length ? [footer] : [],

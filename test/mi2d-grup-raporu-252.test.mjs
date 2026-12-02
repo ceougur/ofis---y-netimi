@@ -155,7 +155,7 @@ describe("Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor", () => {
 
   it("(a) ELLE Bugün: her grup / alt grup / Grupsuz / carisiz kart satırı ve TOPLAM; Diğer sütunu yok", async () => {
     const data = await report("grup-tahsilat-gecikme", rangeQ("today"));
-    assert.deepEqual(data.headers, ["Grup", "Cari", "Bakiye", "Taksitlerden Kalan", "Gecikmiş Borç", "Geciken Taksit", "Geciken Taksit Tutarı", "Tahsilat", "Nakit", "POS", "Havale / EFT", "Çek", "Senet", "Önceden Ödenen (Açılış)"]);
+    assert.deepEqual(data.headers, ["Grup", "Cari", "Net Bakiye", "Taksitlerden Kalan", "Gecikmiş Borç", "Geciken Taksit", "Geciken Taksit Tutarı", "Tahsilat", "Nakit", "POS", "Havale / EFT", "Çek", "Senet", "Önceden Ödenen (Açılış)"]);
     assert.deepEqual(data.rows.map(row => pickRow(data, row)), TODAY_EXPECTED);
     assert.deepEqual(pickRow(data, footerOf(data)), ["TOPLAM", 13, 7, 1330, 1640, 180, 200, 360, 400, 500, 300]);
     assert.equal(data.footers.length, 1, "tek TOPLAM satırı");
@@ -234,7 +234,7 @@ describe("Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor", () => {
       expected.forEach((item, i) => {
         const row = mine[i];
         assert.equal(row[0], item.name, `${range}: sıra`);
-        const got = [num(row[col(data, "Cari")]), num(row[col(data, "Bakiye")]), num(row[col(data, "Taksitlerden Kalan")]), num(row[col(data, "Gecikmiş Borç")]), num(row[col(data, "Geciken Taksit")]), num(row[col(data, "Tahsilat")]), num(row[col(data, "Nakit")]), num(row[col(data, "POS")]), num(row[col(data, "Havale / EFT")]), num(row[col(data, "Çek")]), num(row[col(data, "Senet")])];
+        const got = [num(row[col(data, "Cari")]), num(row[col(data, "Net Bakiye")]), num(row[col(data, "Taksitlerden Kalan")]), num(row[col(data, "Gecikmiş Borç")]), num(row[col(data, "Geciken Taksit")]), num(row[col(data, "Tahsilat")]), num(row[col(data, "Nakit")]), num(row[col(data, "POS")]), num(row[col(data, "Havale / EFT")]), num(row[col(data, "Çek")]), num(row[col(data, "Senet")])];
         const want = [item.count, item.balance, item.planRemaining, item.overdue, item.lateInstallments, item.collected.total, item.collected.cash, item.collected.card, item.collected.bank, item.collected.cheque, item.collected.note];
         assert.deepEqual(got, want, `${range}: ${item.name}`);
       });
