@@ -525,6 +525,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
         result = { kayit: companies.archiveOf(company.id, year), arsiv: archiveFileOf(dataDir, year), sahipsiz: null, adimlar: [] };
       }
       setKeep();
+      companies.reconcileArchives?.();
       restartPending.set(company.id, { runId: entry.runId, year, at });
       Object.assign(entry.takas, { arsiv: result.arsiv, sahipsiz: result.sahipsiz, kayit: result.kayit, adimlar: result.adimlar, hazirlik: result.hazirlik ? { ad: result.hazirlik.name } : null });
       await reportPhase({ entry, admin, dataDir, year, raporJson, ops, step });
@@ -544,15 +545,20 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       } catch (error) {
         if (!swappedLive(livePath, year, entry.runId)) {
           entry.takas.sahipsizTasindi = await parkOwnArchive({ dataDir, year, runId: entry.runId, companyId: company.id, ops });
+          companies.reconcileArchives?.();
           throw error.devirTakas ? error : takasStop(TRANSIENT_FILE_ERRORS.includes(error?.code) ? "kilitli-dosya" : "takas-kesildi", {}, error);
         }
-        // Yeni yıl canlıda, kayıt yazılamadı: kayıt diskten tanınır (işaret + devir.years aynı runId — D2 §2); ara durum yok.
-        log?.warn?.(`Devrin arşiv kaydı yazılamadı (${entry.label}: ${error?.message || error}); arşiv diskten tanınıyor.`);
-        companies.reconcileArchives?.();
+        // Yeni yıl canlıda (8b oldu). Kayıt yazılamadıysa diskten tanınır (işaret + devir.years aynı runId — D2 §2); kayıt yazıldıysa (kayıttan sonraki kesinti) devir tamam. Ara durum yok.
+        if (companies.archiveOf(company.id, year)?.runId !== entry.runId) {
+          log?.warn?.(`Devrin arşiv kaydı yazılamadı (${entry.label}: ${error?.message || error}); arşiv diskten tanınıyor.`);
+          companies.reconcileArchives?.();
+          entry.uyarilar.push(devirTakasIletisi("kayit-diskten", { yil: year }));
+        } else log?.warn?.(`Devrin takası kayıttan sonra kesildi (${entry.label}: ${error?.message || error}); devir tamam.`);
         result = { kayit: companies.archiveOf(company.id, year), arsiv: archiveFileOf(dataDir, year), sahipsiz: null, adimlar: [] };
-        entry.uyarilar.push(devirTakasIletisi("kayit-diskten", { yil: year }));
       }
       Object.assign(entry.takas, { arsiv: result.arsiv, sahipsiz: result.sahipsiz, kayit: result.kayit, adimlar: result.adimlar });
+      // Sahipsiz arşiv listesi (Yönetim) güncellenir: park edilen artık sahipsiz değil.
+      companies.reconcileArchives?.();
       // Takas edilen canlı dosya = doğrulanan kopya (bayt bayt) — şirket örneği yeniden açılmadan ÖNCE okunur (açılış ayar yazar).
       entry.canli.sonra = await liveDigest(livePath);
       entry.takas.canliKopyaIleAyni = entry.canli.sonra === entry.sonuc.dosyalar.yeniYil.sha256;
@@ -569,7 +575,12 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       entry.takas.rapor = "";
       entry.uyarilar.push(devirTakasIletisi("rapor-yazilamadi"));
     }
-    await step("rapor");
+    try {
+      // Devir tamam: bu adımdan sonraki kesinti (YALNIZ TEST kancası dahil) sonucu değiştirmez.
+      await step("rapor");
+    } catch (error) {
+      log?.warn?.(`Devir Raporu'ndan sonra kesinti (${entry.label}): ${error.message}; devir tamam.`);
+    }
     try {
       if (existsSync(entry.workDir)) entry.calismaSilindi = await removeWorkDirRetry(entry.workDir);
     } catch (error) {

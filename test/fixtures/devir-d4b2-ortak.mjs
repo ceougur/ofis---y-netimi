@@ -98,9 +98,11 @@ export async function takas(api, options = {}) {
 }
 
 /** Sunucuyu klasörü silmeden kapatır, aynı klasörlerle yeniden açar (süreç ölümü / yeniden başlatma benzetimi). Dönüş: yeni taraf. */
-export async function restart(side, { now = NOW } = {}) {
+export async function restart(side, { now = NOW, whileClosed = null } = {}) {
   const { dataDir, backupDir } = side.server;
   await side.server.app.close();
+  // Uygulama kapalıyken (süreç ölmüşken) dosyaların hâli okunur — yeniden açılış dosyaya dokunmadan önce.
+  if (whileClosed) await whileClosed();
   const server = await startTestServer({ dataDir, backupDir, now });
   const api = apiOf(await loginAdmin(server));
   return { server, api, app: server.app, previous: side };
