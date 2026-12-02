@@ -58,6 +58,18 @@ MUTANTS = [
     ("M15-arsiv-evrak-durumu-geri-kurulmaz", "server/lib/devir/apply.mjs",
      'WHERE EXISTS (SELECT 1 FROM cheque_events e WHERE e.cheque_id = cheques.id) AND (status <> ${last("to_status")} OR status_date > ?)`,',
      'WHERE 0 AND (status <> ${last("to_status")} OR status_date > ?)`,', [U]),
+    ("M16-arsiv-kart-kapanisi-geri-alinmaz", "server/lib/devir/apply.mjs",
+     "UPDATE plans SET status = 'active', closed_at = NULL WHERE status = 'closed' AND",
+     "UPDATE plans SET closed_at = NULL WHERE status = 'closed' AND", [C]),
+    ("M17-arsiv-tahsile-verme-geri-alinmaz", "server/lib/devir/apply.mjs",
+     "UPDATE cheque_collections SET status = 'pending', closed_date = '', close_event_id = '' WHERE status <> 'pending' AND closed_date > ?",
+     "UPDATE cheque_collections SET status = status WHERE 0 AND closed_date > ?", [C]),
+    ("M18-arsiv-ters-kayit-durumu-kalir", "server/lib/devir/apply.mjs",
+     "UPDATE fin_events SET status = 'active', reversed_by = '' WHERE status = 'reversed' AND date <= ? AND reversed_by IN (SELECT id FROM fin_events WHERE date > ?)",
+     "UPDATE fin_events SET status = 'active', reversed_by = '' WHERE status = 'reversed' AND date <= ? AND reversed_by IN (SELECT id FROM fin_events WHERE date >= ?)", [C]),
+    ("M19-stok-birim-fiyat-yuvarlanmis", "server/lib/devir/apply.mjs",
+     "const unit = qty > 0 && Math.round(qty * plain * 100) !== valueMinor ? valueMinor / 100 / qty : plain;",
+     "const unit = plain;", [C, U]),
 ]
 
 results = []

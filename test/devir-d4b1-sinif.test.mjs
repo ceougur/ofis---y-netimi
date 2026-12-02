@@ -98,6 +98,8 @@ describe("D4b tur 1 — arşivde K'deki hâlin geri kurulması (100 bin satırl�
     event("f2", "2027-01-05", "active", "", "reversal");
     event("f3", "2026-12-11", "reversed", "f4");
     event("f4", "2026-12-12", "active", "", "reversal");
+    event("f5", "2026-12-13", "reversed", "f6");
+    event("f6", K, "active", "", "reversal"); // ters kaydı TAM K günü: arşivde kalır, asıl işlem ters kaydedilmiş kalır (sınır)
     const out = store.tx(() => store.raw("test", () => apply.pruneArchive(store, K)));
     const status = id => db.prepare("SELECT status, closed_at AS c FROM plans WHERE id = ?").get(id);
     assert.deepEqual({ ...status("k-sonra") }, { status: "active", c: null });
@@ -106,7 +108,25 @@ describe("D4b tur 1 — arşivde K'deki hâlin geri kurulması (100 bin satırl�
     assert.deepEqual({ ...status("eski-once") }, { status: "closed", c: null });
     assert.equal(out["plans.kapanis"], 2);
     assert.deepEqual(db.prepare("SELECT id, status, closed_date AS d, close_event_id AS e FROM cheque_collections ORDER BY id").all().map(row => ({ ...row })), [{ id: "t1", status: "pending", d: "", e: "" }, { id: "t2", status: "collected", d: "2026-12-20", e: "e3" }]);
-    assert.deepEqual(db.prepare("SELECT id, status, reversed_by AS r FROM fin_events ORDER BY id").all().map(row => ({ ...row })), [{ id: "f1", status: "active", r: "" }, { id: "f3", status: "reversed", r: "f4" }, { id: "f4", status: "active", r: "" }]);
+    assert.deepEqual(db.prepare("SELECT id, status, reversed_by AS r FROM fin_events ORDER BY id").all().map(row => ({ ...row })), [
+      { id: "f1", status: "active", r: "" }, { id: "f3", status: "reversed", r: "f4" }, { id: "f4", status: "active", r: "" }, { id: "f5", status: "reversed", r: "f6" }, { id: "f6", status: "active", r: "" },
+    ]);
+  });
+
+  it("writeOpenings (stok): planın yuvarlanmış birim maliyeti miktarla çarpılınca planın değerini vermiyorsa birim fiyat değer ÷ miktar — Ana Defter'in açılış değeri (miktar × birim, kuruşa) = plan", async () => {
+    assert.ok(apply?.writeOpenings, "uygulayıcı yok (eski kod)");
+    const { stockOpeningValue } = await import("../server/lib/general-ledger.mjs");
+    const { db, store } = migrated();
+    db.exec("PRAGMA foreign_keys = OFF");
+    const period = createPeriod({ store, now: createClock({ time: "2027-01-05T10:00:00+03:00", fixed: true }) });
+    const plan = { newYear: { stok: [
+      { kimlik: "devir-2026-stok-u1", urun: "u1", miktar: 1000, birimMaliyet: 33.3333, degerMinor: 3333333, tarih: "2027-01-01" },
+      { kimlik: "devir-2026-stok-u2", urun: "u2", miktar: 7, birimMaliyet: 120, degerMinor: 84000, tarih: "2027-01-01" },
+    ] } };
+    store.tx(() => store.raw("test", () => apply.writeOpenings(store, { period, ledger: {}, bank: null }, { K, plan, runId: "devir-2026-deneme1", user: { id: "u" }, at: "2027-01-05T07:00:00.000Z" })));
+    const rows = db.prepare("SELECT item_id AS urun, qty, unit_price AS unitPrice, amount FROM stock_moves WHERE devir_run = 'devir-2026-deneme1' ORDER BY item_id").all().map(row => ({ ...row }));
+    assert.deepEqual(rows.map(row => [row.urun, Math.round(stockOpeningValue(row) * 100), Math.round(row.amount * 100)]), [["u1", 3333333, 3333333], ["u2", 84000, 84000]]);
+    assert.equal(rows[1].unitPrice, 120, "çarpım tutuyorsa planın birim maliyeti aynen");
   });
 });
 
