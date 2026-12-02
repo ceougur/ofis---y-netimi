@@ -31,6 +31,8 @@ import { INVOICE_KINDS } from "../lib/invoice-math.mjs";
 import { DETAIL_HEADERS, detailedStatement, projectColumns } from "../lib/statement-detail.mjs";
 import { reconcileReceivables } from "../lib/receivable-aging.mjs";
 import { DOUBTFUL_REASONS, DOUBTFUL_STATUS_LABELS } from "../lib/doubtful-gl.mjs";
+import { NO_GROUP, accountGroupIndex, groupChoice, groupTreeOf, matchesGroup } from "../lib/account-groups.mjs";
+import { COLLECTION_LABELS, COLLECTION_WAYS } from "../lib/account-collections.mjs";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const validDate = value => {
@@ -553,6 +555,101 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
     } catch {
       return []; // POS tabloları yoksa (göç öncesi veri)
     }
+  }
+  // ---------- 2.5.2 Mİ-2 (d): Grup / Alt Grup süzgeci ve "Grup Bazında Tahsilat ve Gecikme" ----------
+  // KULLANICI 27.11 (AYNEN, kısaltılmadan görev metninde): "… cari gruplarına göre geciken taksitler, o gruptan toplam alınan ödemeler, o grubun carilerinden geciken
+  // geciken taksitler gibi çeşitli filtrelemeler yapılabilsin …". Süzgeç carinin BUGÜNKÜ grubuna bakar (lib/account-groups.mjs — Cari ekranının kuralı; grup geçmişi
+  // tutulmuyor, BAŞ MİMAR KARARI 27.11). Seçim yoksa null (rapor bugünkü gibi). Seçiliyken silinmiş carinin ve carisiz kartın satırı görünmez (hiçbir cari grubuna
+  // ait değiller; yalnız "Tüm Gruplar"da). Tasarım: docs/devir/2.5.2-DEVAM/mi2d-tasarim.md.
+  function groupFilterOf(query) {
+    const choice = groupChoice(groupTreeOf(store), query);
+    if (!choice) return null;
+    const index = accountGroupIndex(store);
+    return {
+      ...choice,
+      keep(accountId) {
+        const row = accountId ? index.get(accountId) : null;
+        return Boolean(row && !row.deleted) && matchesGroup(row, choice);
+      },
+    };
+  }
+  const groupScope = filter => (filter ? `Grup: ${filter.text}` : "");
+  // Grup satırlarının sayıları Cari ekranının Grup Özeti'nden (routes/accounts.mjs groupSummary — Durum: Tümü; aynı hesap, ikinci hesap yok); "Geciken Taksit" ve
+  // "Geciken Taksit Tutarı" Geciken Taksitler raporunun satırlarından (installmentRows; aynı kuyruk görünümü) carinin bugünkü grubuna toplanır. Alt grup satırları
+  // kırılımdır: TOPLAM yalnız grup satırlarından (footers). Carisiz / silinmiş carinin kartındaki geciken taksit (eski veri) ayrı satırda — satırların toplamı =
+  // Geciken Taksitler'in "Tüm Gruplar" toplamı.
+  function groupCollectionReport(query, user) {
+    const range = rangeOf(query, "thisYear");
+    const type = TYPE_TEXT[query.type] ? query.type : "";
+    const summary = accounts().groupSummary(user, { q: "", group: "", subgroup: "", type, status: "all", balance: "all", sort: "no", plan: "", period: "range", from: range.from, to: range.to, paid: false });
+    const index = accountGroupIndex(store);
+    const late = new Map(); // anahtar: grup kimliği ya da "grup|alt grup" → { count, minor }
+    const orphan = { count: 0, minor: 0 };
+    const bump = (target, item) => {
+      target.count += 1;
+      target.minor += Math.round((Number(item.remaining) || 0) * 100);
+    };
+    const lateOf = key => {
+      if (!late.has(key)) late.set(key, { count: 0, minor: 0 });
+      return late.get(key);
+    };
+    for (const { plan, item } of installmentRows(row => row.state === "overdue")) {
+      const account = plan.accountId ? index.get(plan.accountId) : null;
+      if (!account || account.deleted) {
+        if (!type) bump(orphan, item);
+        continue;
+      }
+      if (type && account.type !== type) continue;
+      const group = account.groupName ? account.groupId : NO_GROUP;
+      bump(lateOf(group), item);
+      if (group !== NO_GROUP) bump(lateOf(`${group}|${account.subgroupName ? account.subgroupId : NO_GROUP}`), item);
+    }
+    const tot = summary.totals.collected;
+    const ways = COLLECTION_WAYS.filter(way => way !== "other" || tot.other > 0.005);
+    const opening = tot.opening > 0.005;
+    const zero = { count: 0, minor: 0 };
+    const line = (name, base, lateRow = zero) => [
+      name,
+      String(base.count),
+      money(base.balance),
+      money(base.planRemaining),
+      money(base.overdue),
+      String(lateRow.count),
+      money(lateRow.minor / 100),
+      money(base.collected.total),
+      ...ways.map(way => money(base.collected[way])),
+      ...(opening ? [money(base.collected.opening)] : []),
+    ];
+    const rows = [];
+    let lateCount = orphan.count;
+    let lateMinor = orphan.minor;
+    for (const group of summary.groups) {
+      const own = late.get(group.id) || zero;
+      lateCount += own.count;
+      lateMinor += own.minor;
+      rows.push(line(group.name, group, own));
+      for (const sub of group.subgroups) rows.push(line(`   › ${sub.name}`, sub, late.get(`${group.id}|${sub.id}`) || zero));
+    }
+    if (orphan.count) rows.push(line("Carisiz Taksit Kartları", { count: 0, balance: 0, planRemaining: 0, overdue: 0, collected: { total: 0, cash: 0, card: 0, bank: 0, cheque: 0, note: 0, other: 0, opening: 0 } }, orphan));
+    const totals = summary.totals;
+    const footer = line("TOPLAM", totals, { count: lateCount, minor: lateMinor });
+    const groupCount = summary.groups.filter(group => group.kind === "group").length;
+    return {
+      subtitle: [rangeText(range), type ? TYPE_TEXT[type] : "Tüm cariler", "aktif ve pasif", "Bakiye: artı borçlu, eksi alacaklı", "carinin bugünkü grubuna göre"].join(" · "),
+      headers: ["Grup", "Cari", "Bakiye", "Taksitlerden Kalan", "Gecikmiş Borç", "Geciken Taksit", "Geciken Taksit Tutarı", "Tahsilat", ...ways.map(way => COLLECTION_LABELS[way]), ...(opening ? [COLLECTION_LABELS.opening] : [])],
+      types: ["", "number", "money", "money", "money", "number", "money", "money", ...ways.map(() => "money"), ...(opening ? ["money"] : [])],
+      rows,
+      footers: rows.length ? [footer] : [],
+      summary: [
+        ["Grup", String(groupCount)],
+        ["Cari", String(totals.count)],
+        ["Tahsilat", money(totals.collected.total)],
+        ...(opening ? [[COLLECTION_LABELS.opening, money(totals.collected.opening)]] : []),
+        ["Gecikmiş Borç", money(totals.overdue)],
+        ["Geciken Taksit", String(lateCount)],
+        ["Geciken Taksit Tutarı", money(lateMinor / 100)],
+      ],
+    };
   }
   // ---------- Rapor kaydı ----------
   // params: "range" (tarih aralığı), "asOf", "account", "type", "side", "status", "direction", "category", "state", "planStatus", "taskStatus", "tab"
@@ -1874,15 +1971,19 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
       group: "Cari",
       title: "Cari Bazında Tahsilat",
       description: "Aralıkta her cariden alınan para: nakit / havale tahsilat, taksit tahsilatı, alınan çek / senet ve Excel'den yüklenen önceden ödenmiş tutar (açılış); toplam ve son tahsilat tarihi.",
-      params: ["range", "type"],
+      // 2.5.2 Mİ-2 (d): Grup / Alt Grup süzgeci (carinin bugünkü grubu); Bugün / Dün / Bu Hafta dönem düğmeleri (presets "collection").
+      params: ["range", "type", "group", "subgroup"],
+      presets: "collection",
       preset: "thisYear",
       build(query) {
         const range = rangeOf(query, "thisYear");
+        const filter = groupFilterOf(query);
         const ledgers = accounts().allLedgers();
         const list = [];
         const total = { cash: 0, plan: 0, cheque: 0, opening: 0, all: 0 };
         for (const account of ledgers.accounts) {
           if (query.type && TYPE_TEXT[query.type] && account.type !== query.type) continue;
+          if (filter && !filter.keep(account.id)) continue;
           const row = { account, cash: 0, plan: 0, cheque: 0, opening: 0, count: 0, last: "" };
           for (const line of ledgers.lines.get(account.id) || []) {
             if (!inRange(line.date, range) || !(line.credit > 0)) continue;
@@ -1905,13 +2006,24 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
         }
         list.sort((a, b) => b.sum - a.sum || collator.compare(a.account.name, b.account.name));
         return {
-          subtitle: [rangeText(range), query.type && TYPE_TEXT[query.type] ? TYPE_TEXT[query.type] : "Tüm cariler"].join(" · "),
+          subtitle: [rangeText(range), query.type && TYPE_TEXT[query.type] ? TYPE_TEXT[query.type] : "Tüm cariler", groupScope(filter)].filter(Boolean).join(" · "),
           headers: ["Cari No", "Cari", "Nakit / Havale", "Taksit Tahsilatı", "Çek / Senet (alınan)", "Önceden Ödenen (Açılış)", "Toplam", "İşlem", "Son Tahsilat"],
           types: ["", "", "money", "money", "money", "money", "money", "number", ""],
           rows: list.map(row => [row.account.refNo || "", row.account.name, row.cash ? money(row.cash) : "", row.plan ? money(row.plan) : "", row.cheque ? money(row.cheque) : "", row.opening ? money(row.opening) : "", money(row.sum), String(row.count), dayText(row.last)]),
           summary: [["Cari", String(list.length)], ["Nakit / Havale", money(total.cash)], ["Taksit Tahsilatı", money(total.plan)], ["Çek / Senet (alınan)", money(total.cheque)], ["Önceden Ödenen (Açılış)", money(total.opening)], ["Toplam", money(total.all)]],
         };
       },
+    },
+    {
+      // 2.5.2 Mİ-2 (d) (plan taslağı §3 (d); tasarım docs/devir/2.5.2-DEVAM/mi2d-tasarim.md): Cari ekranının Grup Özeti'nin Rapor Merkezi eşi + Geciken Taksitler'in sayıları.
+      id: "grup-tahsilat-gecikme",
+      group: "Cari",
+      title: "Grup Bazında Tahsilat ve Gecikme",
+      description: "Her cari grubu bir satır (alt grupları altında, grubu olmayanlar Grupsuz): cari sayısı, bakiye, taksitlerden kalan, gecikmiş borç, geciken taksit ve dönemin tahsilatı (Nakit, POS, Havale / EFT, Çek, Senet). Cari ekranının Grup Özeti ile aynı hesap; carinin eski tahsilatı bugünkü grubunda sayılır.",
+      params: ["range", "type"],
+      presets: "collection",
+      preset: "thisYear",
+      build: (query, user) => groupCollectionReport(query, user),
     },
     {
       id: "alacak-yaslandirma",
@@ -2514,9 +2626,11 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
       group: "Taksit",
       title: "Geciken Taksitler",
       description: "Bugün itibarıyla vadesi geçmiş, ödenmemiş taksitler; kaç gün geciktiği ve telefonu.",
-      params: [],
-      build() {
-        return installmentReport(item => item.state === "overdue", `${dayText(today())} itibarıyla`, { lateFirst: true });
+      // 2.5.2 Mİ-2 (d): Grup / Alt Grup süzgeci — kartın değil CARİNİN bugünkü grubu ("o grubun carilerinden geciken taksitler").
+      params: ["group", "subgroup"],
+      build(query) {
+        const filter = groupFilterOf(query);
+        return installmentReport(item => item.state === "overdue", [`${dayText(today())} itibarıyla`, groupScope(filter)].filter(Boolean).join(" · "), { lateFirst: true, planFilter: filter ? plan => filter.keep(plan.accountId) : null });
       },
     },
     {
@@ -2581,16 +2695,20 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
       group: "Taksit",
       title: "Taksit Tahsilatları",
       description: "Aralıktaki taksit tahsilatları, iadeler ve Excel'den yüklenen önceden ödenmiş tutarlar (açılış); makbuz numarası, nakit ya da çek/senetle alındığı.",
-      params: ["range"],
+      // 2.5.2 Mİ-2 (d): Grup / Alt Grup süzgeci (carinin bugünkü grubu); Bugün / Dün / Bu Hafta dönem düğmeleri.
+      params: ["range", "group", "subgroup"],
+      presets: "collection",
       preset: "thisYear",
       build(query) {
         const range = rangeOf(query, "thisYear");
-        const list = store.all(
-          `SELECT e.date, e.kind, e.amount, e.note, e.receipt_no AS receiptNo, e.cheque_id AS chequeId, e.opening, p.name AS planName, COALESCE(a.name, '') AS accountName, i.seq, e.item_id AS itemId, COALESCE(u.display_name, '') AS actorName
+        const filter = groupFilterOf(query);
+        const all = store.all(
+          `SELECT e.date, e.kind, e.amount, e.note, e.receipt_no AS receiptNo, e.cheque_id AS chequeId, e.opening, p.name AS planName, p.account_id AS accountId, COALESCE(a.name, '') AS accountName, i.seq, e.item_id AS itemId, COALESCE(u.display_name, '') AS actorName
            FROM plan_entries e JOIN plans p ON p.id = e.plan_id AND p.deleted_at IS NULL LEFT JOIN accounts a ON a.id = p.account_id LEFT JOIN plan_items i ON i.id = e.item_id LEFT JOIN users u ON u.id = e.created_by
            WHERE (? = '' OR e.date >= ?) AND (? = '' OR e.date <= ?) ORDER BY e.date, e.created_at`,
           range.from, range.from, range.to, range.to,
         );
+        const list = filter ? all.filter(row => filter.keep(row.accountId)) : all;
         // Açılış (devir, v2.0.8): programa girmeden önce ödenmiş kısım (Excel'den yüklenen "Ödenen"). Kasa'ya hiç girmedi.
         // v2.0.20 (kullanıcı: "hepsini toplasın raporlar da"): ayrı kalemde görünür VE toplam tahsil edilene dahildir.
         const total = { in: 0, out: 0, opening: 0 };
@@ -2601,7 +2719,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
           total[key] = roundMoney(total[key] + row.amount);
         }
         return {
-          subtitle: rangeText(range),
+          subtitle: [rangeText(range), groupScope(filter)].filter(Boolean).join(" · "),
           headers: ["Tarih", "Makbuz", "Kart", "Cari", "Taksit", "Tür", "Yöntem", "Tutar", "Açıklama", "Giren"],
           types: ["", "", "", "", "", "", "", "money", "", ""],
           // İade / ödeme satırı eksi yazılır: TOPLAM satırı doğrudan net tahsil edilendir.
@@ -3091,7 +3209,21 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
   }
 
   // Taksitler (vade listesi ve gecikenler) tek geçişte: kartlar, taksitler ve hareketler toplu okunur, allocate ile dağıtılır.
-  function installmentReport(filter, subtitle, { lateFirst = false } = {}) {
+  // 2.5.2 Mİ-2 (d): satır üreticisi ayrıldı — Geciken Taksitler / Taksit Vade Listesi ve Grup Bazında Tahsilat ve Gecikme'nin "Geciken Taksit" sütunları AYNI
+  // satırlardan (ders 10). planFilter (isteğe bağlı): kart süzgeci (Grup / Alt Grup — carinin grubu).
+  function installmentReport(filter, subtitle, { lateFirst = false, planFilter = null } = {}) {
+    const out = installmentRows(filter, { lateFirst, planFilter });
+    const stateText = item => (item.state === "paid" ? "Ödendi" : item.state === "overdue" ? `${Math.abs(item.days)} gün gecikti` : item.state === "today" ? "Bugün" : item.partial ? "Kısmen ödendi" : "Açık");
+    const sum = key => roundMoney(out.reduce((total, row) => total + row.item[key], 0));
+    return {
+      subtitle,
+      headers: ["Vade", "Ad", "Cari", "Telefon", "Taksit", "Tutar", "Ödenen", "Kalan", "Durum"],
+      types: ["", "", "", "", "", "money", "money", "money", ""],
+      rows: out.map(({ plan, item, no }) => [dayText(item.dueDate), plan.name, plan.accountName, plan.phone, itemText(no), money(item.amount), money(item.paid), money(item.remaining), stateText(item)]),
+      summary: [["Taksit", String(out.length)], ["Tutar", money(sum("amount"))], ["Ödenen", money(sum("paid"))], ["Kalan", money(sum("remaining"))]],
+    };
+  }
+  function installmentRows(filter, { lateFirst = false, planFilter = null } = {}) {
     const day = today();
     const list = store.all(
       `SELECT p.id, p.name, p.phone, p.total, p.status, p.account_id AS accountId, p.covers_balance AS coversBalance, COALESCE(a.name, '') AS accountName FROM plans p LEFT JOIN accounts a ON a.id = p.account_id WHERE p.deleted_at IS NULL AND p.status = 'active'`,
@@ -3110,6 +3242,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
     }
     const out = [];
     for (const plan of list) {
+      if (planFilter && !planFilter(plan)) continue;
       const own = allocate(plan, items.get(plan.id) || [], entries.get(plan.id) || [], { today: day });
       const ledger = plans()?.queueLedger ? plans().queueLedger(plan, own, queue, day) : own;
       // 2.5.1 Mİ (S-Mİ1-1 = A): Taksit sütunu görünen numara (kartın bütün taksitlerinden; süzgeçten önce).
@@ -3117,15 +3250,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
       for (const item of ledger.items) if (filter(item)) out.push({ plan, item, no: numbers.get(item.id) });
     }
     out.sort((a, b) => (lateFirst ? a.item.days - b.item.days : 0) || (a.item.dueDate < b.item.dueDate ? -1 : a.item.dueDate > b.item.dueDate ? 1 : 0) || collator.compare(a.plan.name, b.plan.name));
-    const stateText = item => (item.state === "paid" ? "Ödendi" : item.state === "overdue" ? `${Math.abs(item.days)} gün gecikti` : item.state === "today" ? "Bugün" : item.partial ? "Kısmen ödendi" : "Açık");
-    const sum = key => roundMoney(out.reduce((total, row) => total + row.item[key], 0));
-    return {
-      subtitle,
-      headers: ["Vade", "Ad", "Cari", "Telefon", "Taksit", "Tutar", "Ödenen", "Kalan", "Durum"],
-      types: ["", "", "", "", "", "money", "money", "money", ""],
-      rows: out.map(({ plan, item, no }) => [dayText(item.dueDate), plan.name, plan.accountName, plan.phone, itemText(no), money(item.amount), money(item.paid), money(item.remaining), stateText(item)]),
-      summary: [["Taksit", String(out.length)], ["Tutar", money(sum("amount"))], ["Ödenen", money(sum("paid"))], ["Kalan", money(sum("remaining"))]],
-    };
+    return out;
   }
 
   // ---------- Uçlar ----------
@@ -3146,7 +3271,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
     // v2.1.0 Aşama 14: Banka raporlarının süzgeçleri (bankAccount, bankMove, bankGroup, feeAccount) — Bulgu 4 dersi: listede olmayan parametre düşer.
     // 2.2.0 (İz 3.5): POS raporlarının süzgeçleri (posTerminal, posKind). 2.3.0 (İz 1.7): Şüpheli Alacaklar (doubtfulStatus, doubtfulReason).
     // 2.3.0 İz 3.3: anyAccount (Banka ve POS Hareketleri, Cari / Fatura / Taksit ve Banka Hareketleri: Hesap süzgeci).
-    for (const key of ["preset", "from", "to", "account", "type", "side", "status", "direction", "category", "state", "planStatus", "taskStatus", "tab", "payMethod", "bankAccount", "bankMove", "bankGroup", "feeAccount", "posTerminal", "posKind", "anyAccount", "posSale", "posPeriod", "doubtfulStatus", "doubtfulReason", "items"]) {
+    for (const key of ["preset", "from", "to", "account", "type", "side", "status", "direction", "category", "state", "planStatus", "taskStatus", "tab", "payMethod", "bankAccount", "bankMove", "bankGroup", "feeAccount", "posTerminal", "posKind", "anyAccount", "posSale", "posPeriod", "doubtfulStatus", "doubtfulReason", "items", "group", "subgroup"]) {
       const value = text(params.get(key));
       if (value) query[key] = value.slice(0, 200);
     }
@@ -3201,6 +3326,8 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
         return { id, group, title, description, params, preset: preset || "", ...(presets ? { presets } : {}), accountRequired: accountRequired === true, ...(emptyHint ? { emptyHint } : {}), ...(own.length ? { actions: own } : {}) };
       }),
       ...(choices ? { choices } : {}),
+      // 2.5.2 Mİ-2 (d): Grup / Alt Grup süzgecinin seçenekleri (cari grupları; Cari ekranıyla aynı sıra) — yalnız süzgeci olan rapor listedeyse.
+      ...(list.some(report => report.params.includes("group")) ? { groups: groupTreeOf(store) } : {}),
       today: today(),
     });
   });

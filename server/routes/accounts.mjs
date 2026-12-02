@@ -14,6 +14,7 @@ import { ACCOUNT_TYPES, TYPE_DEFAULT, accountLedger, accountTypeKey, balanceSide
 import { createAccountLines } from "../lib/account-lines.mjs";
 import { itemNumbers, numberedLines, numbersOfPlans, planItemNumbers, withNo } from "../lib/plan-item-no.mjs";
 import { COLLECTION_LABELS, COLLECTION_WAYS, PERIOD_LABELS, addCollected, collectionsByAccount, emptyCollected, periodOf } from "../lib/account-collections.mjs";
+import { NO_GROUP, matchesGroup } from "../lib/account-groups.mjs";
 import { HttpError, limited, ok, readJson, sendBuffer, text } from "../lib/http.mjs";
 import { matrixText, parseAmount, roundMoney } from "../lib/money.mjs";
 import { canUser } from "../lib/permissions.mjs";
@@ -300,7 +301,6 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
   };
   // Arama ve kart süzgeci (listede ve seçici aramasında AYNI kural): durum, tür, grup, alt grup ve arama metni (ad, not, adres, grup, ek
   // alanlar; telefon ve VKN/TCKN rakamla; Cari No tam). Bakiyeye bakmaz.
-  const NO_GROUP = "__none";
   const searchOf = q => {
     const needle = String(q || "").toLocaleLowerCase("tr-TR").trim();
     return { needle, numbers: needle.replace(/\D/g, "") };
@@ -309,8 +309,8 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     if (status !== "all" && row.status !== status) return false;
     if (type && row.type !== type) return false;
     // 2.5.1 Mİ-2: "Grupsuz" / "Alt Grupsuz" (Grup Özeti satırından): görünen grubu olmayan cari (grubu silinmişse de — listede "Grupsuz" yazar).
-    if (group === NO_GROUP ? Boolean(row.groupName) : group && row.groupId !== group) return false;
-    if (subgroup === NO_GROUP ? Boolean(row.subgroupName) : subgroup && row.subgroupId !== subgroup) return false;
+    // 2.5.2 Mİ-2 (d): kural TEK yerde (lib/account-groups.mjs) — Rapor Merkezi'nin Grup / Alt Grup süzgeci de onu kullanır.
+    if (!matchesGroup(row, { group, subgroup })) return false;
     if (needle) {
       // Ek alanlar ham JSON metninde aranır (200 bin caride her satırı ayrıştırmadan); ad, not, adres, grup ayrıca.
       const hay = `${row.name} ${row.note} ${row.address} ${row.city} ${row.district} ${row.taxOffice} ${row.email} ${row.groupName} ${row.subgroupName} ${row.caseTitle} ${row.fieldsJson}`.toLocaleLowerCase("tr-TR");
@@ -2441,5 +2441,5 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     return `Cari hareketi geri eklendi; bakiye ve Kasa yeniden hesaplandı.${kept.dropped ? ` ${bank.droppedText(kept.dropped)}` : ""}`;
   }
 
-  return { exists, accountRow, createFromPlan, matchPerson, planDuplicate, personIndex, personIndexFor, matchName, stockEntry, invoiceEntry, posEntry, doubtfulEntry, taxIdentity, fingerprint, deletedList, restoreDeleted, restoreEntry, detail, waFacts, list, allLedgers, assertUnlocked, invoiceLink, dueItems, openDueItems, dueFingerprint };
+  return { exists, accountRow, createFromPlan, matchPerson, planDuplicate, personIndex, personIndexFor, matchName, stockEntry, invoiceEntry, posEntry, doubtfulEntry, taxIdentity, fingerprint, deletedList, restoreDeleted, restoreEntry, detail, waFacts, list, groupSummary, allLedgers, assertUnlocked, invoiceLink, dueItems, openDueItems, dueFingerprint };
 }

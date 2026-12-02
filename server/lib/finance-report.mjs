@@ -187,6 +187,15 @@ export function presetRange(preset, today) {
       return { from: iso(y, 1, 1), to: iso(y, 12, 31) };
     case "last30":
       return { from: addDays(-30), to: today };
+    // 2.5.2 Mİ-2 (d): tahsilat raporlarının Bugün / Dün / Bu Hafta düğmeleri (Cari ekranının dönem seçicisiyle aynı: hafta pazartesi–pazar).
+    case "today":
+      return { from: today, to: today };
+    case "yesterday":
+      return { from: addDays(-1), to: addDays(-1) };
+    case "thisWeek": {
+      const weekday = (new Date(`${today}T00:00:00Z`).getUTCDay() + 6) % 7; // pazartesi 0
+      return { from: addDays(-weekday), to: addDays(6 - weekday) };
+    }
     default:
       return null;
   }

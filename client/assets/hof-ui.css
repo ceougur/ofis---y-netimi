@@ -8661,6 +8661,12 @@ button.hof-source-card:focus-visible {
   font: 700 12px var(--do-font);
   cursor: pointer;
 }
+/* 2.5.2 Mİ-2 (d): Grup Bazında Tahsilat ve Gecikme — alt grup satırı grubunun altında girintili (kırılım; TOPLAM'a ayrıca girmez). */
+.hof-rc-sub {
+  display: inline-block;
+  padding-left: 18px;
+  color: var(--do-ink-soft);
+}
 .hof-rc-table tbody tr.is-item td {
   color: var(--do-muted);
   font-size: 0.94em;
