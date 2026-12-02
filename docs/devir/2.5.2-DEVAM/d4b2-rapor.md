@@ -41,8 +41,8 @@ Görev metni `docs/devir/2.5.2-DEVAM/d4b2-istem.txt`; tasarım notu `d4b2-tasari
 | `server/lib/devir/devir-worker.mjs` | Devir Raporu iş parçacığında METNE (ölçümlü — plan ↔ ölçüm), yeni yıl dosyasında `wal_checkpoint(TRUNCATE)` |
 | `server/lib/devir/report.mjs` | yalnız "Plan ↔ Ölçüm" kolonları (ölçümlü raporda) |
 | `server/lib/devir/preflight.mjs` | yalnız BM-D4B1 (1)'in YENİ maddesi (dosyanın SONUNA eklendi; mevcut maddelere dokunulmadı — kilit paketi tur 3 ile çakışma yok) |
-| `server/lib/devir/apply.mjs` | yalnız `yazilmadi` satırına tutar (takas şartı iletisi için) |
-| `test/devir-d4b2-takas.test.mjs`, `-kesinti`, `-dosya`, `-ileti` (YENİ) + `test/fixtures/devir-d4b2-ortak.mjs` | 6 + 26 + 9 + 2 = 43 test |
+| `server/lib/devir/apply.mjs` | yalnız `yazilmadi` satırına tutar (takas şartı iletisi için) ve `ROOT_SWAP_SPACE_FACTOR` (001'in takası 5 × boş alan) |
+| `test/devir-d4b2-takas.test.mjs`, `-kesinti`, `-dosya`, `-ileti` (YENİ) + `test/fixtures/devir-d4b2-ortak.mjs` | 6 + 26 + 10 + 2 = 44 test |
 | `test/devir-d4b2-hiz-olcum.mjs` (YENİ, CI dışı) | tam akış + olay döngüsü aşama aşama |
 | `test/devir-d3-ileti-tum.test.mjs` | BM-D4B1 (5): iki uygulayıcı kataloğu + bakım kapısı + yeni ön denetim maddesi üretilir; KAYNAK TARAMASI tablo anahtarlarını da okur |
 | `test/devir-d2-bakim-250.test.mjs`, `test/devir-d3-damga-kaynak.test.mjs`, `test/maliyet-bagsizlik.test.mjs` | BİLEREK DEĞİŞTİ (§3) |
@@ -68,10 +68,13 @@ Liste (`d4b2-komsu-liste.txt`, 179 dosya) = `git grep -l -E "routes/devir|devir/
 |---|---|---|---|
 | `devir-d4b2-takas` (6) | 0 / 6 | "takas yok (eski kod)" (5); BM-D4B1 (1) testi: "uygula-dene: 200 … (devir başladı — yeni madde yok)" — eski kod aynı veride kuru koşuyu "Devir Tamamlanamadı / FOREIGN KEY constraint failed" ile düşürüyor (ölçüm §8) | 6/6 · 6/6 |
 | `devir-d4b2-kesinti` (26) | 0 / 26 | "takas yok (eski kod)" | 26/26 · 26/26 |
-| `devir-d4b2-dosya` (8 → 9) | 0 / 8 | "yeniden denemeli taşıma / silme / takas yok (eski kod)", "takas yok" | 9/9 · 9/9 |
+| `devir-d4b2-dosya` (8 → 10) | 0 / 8 ve son hâli 0 / 10 (`d4b2-eski-dosya2-*`) | "yeniden denemeli taşıma / silme / takas yok (eski kod)", "takas: 404", "001'in takas çarpanı yok (eski kod)" | 10/10 · 10/10 |
 | `devir-d4b2-ileti` (2) | 0 / 2 | "takasın iletileri yok (eski kod)", "bakım kapısının dört alanlı iletisi yok (eski kod)" | 2/2 · 2/2 |
-Kanıt: `d4b2-eski-UTC` / `-Europe-Istanbul` 0 / 42; `d4b2-yeni-UTC` / `-Europe-Istanbul` 90 / 90 (yeni 42 + dokunulan komşular d3-ileti-tum, d2-bakim, d4b1-uygula / durma / sinif). Dosya testinin 9. testi
-mutasyondan sonra eklendi (§6) — UTC + İstanbul yeşil (mutasyon koşusu içinde ve ayrıca). "Uç yok" kırmızısı tek başına diş değildir (ders 7) — diş mutasyonla (§6).
+Kanıt: `d4b2-eski-UTC` / `-Europe-Istanbul` 0 / 42; `d4b2-yeni-*` 90 / 90 (9725c63); SON KOD (b31ccd58) `d4b2-son2-UTC` / `-Europe-Istanbul` 101 / 101 (yeni 44 + dokunulan komşular d3-ileti-tum,
+d2-bakim, d4b1-uygula / durma / sinif, maliyet-bagsizlik, d3-damga-kaynak); ara koşu `d4b2-son-*` 101 / 101 (99002783). Zamanuyumsuz silme değişikliğinden sonra geri yükleme komşuları yeniden:
+`d4b2-komsu-geri-yukleme-UTC` 67 / 67 (yedek-220, yedek-220-inceleme, banka-210-gg-geri-yukle, geri-yukleme-uyari-244, devir-d2-yedek, devir-d2-arsiv, guvenilirlik-221-tatbikat,
+whatsapp-dk8-bekletti-geri-yukleme). NOT (dürüstlük): `d4b2-son-*` ve `d4b2-eski-dosya2-*` koşuları ölçüm kilidi (`flock -s`) OLMADAN koştu (o sırada ölçüm kilit bekliyordu, ölçümle çakışmadı).
+"Uç yok" kırmızısı tek başına diş değildir (ders 7) — diş mutasyonla (§6).
 
 ## 5. Kabul koşullarının sayıları
 ### 5.1 Değişmez tablosu (takastan SONRA; senaryo: kasa + stok + K'de kapalı cari, iki şirket)
@@ -114,7 +117,7 @@ yarım çalışma klasörü açılışta silindi; kip kapalı (001'in yeni yıl 
 | "Açmayı denedi → sonra dosya değişti" | — | takas: takas sırasında gelen okuma şirketi YENİDEN AÇMAZ (503), takastan sonra okuma yeni yılı görür; mutant M7 / M8 |
 Windows koşusu: ana oturumda CI (yedek dalında CI koşmaz).
 
-## 6. Mutasyon — 16 / 16 YAKALANDI, iki TZ (`d4b2-mutant-UTC/`, `d4b2-mutant-Europe-Istanbul/`; betik `d4b2-mutant.py.txt`)
+## 6. Mutasyon — 17 / 17 YAKALANDI, iki TZ (`d4b2-mutant-UTC/`, `d4b2-mutant-Europe-Istanbul/`; betik `d4b2-mutant.py.txt`)
 | Mutant | İlk kırmızı |
 |---|---|
 | M1 takas sırası (8b canlı, 8a arşivden ÖNCE) | kesinti: 002 ölüm arsiv — "canlı ESKİ hâlinde" |
@@ -133,9 +136,32 @@ Windows koşusu: ana oturumda CI (yedek dalında CI koşmaz).
 | M14 canlının yerine geçme yeniden denemesiz | ilk koşuda YAŞADI (sahte hatalar yan dosya silmede tükeniyordu — eksik test) → ad değişiminin denemesi ayrıca sınandı + e2e "geçici kilit (canlı 2 kez)" → YAKALANDI |
 | M15 bakım kapısı eski tek cümle | takas: 001 bekleyişte ileti |
 | M16 001 yeniden başlatmaya kadar kip açık tutulmaz | takas: 001 bekleyişte yazma 503 |
+| M17 001'in takasında boş alan çarpanı 3 | dosya: "boş alan: 001'in takası 5 × …" (4 × yerde 001 devredildi) |
+Mutasyon 99002783'ün kopyasında koştu; sonra gelen b31ccd58 (zamanuyumsuz silme, 002'nin izi kısa bağlantıyla) mutantların satırlarına dokunmadı (M9'un `writeDevirReport` satırı aynı).
 
 ## 7. Hız ve olay döngüsü (görev 5–6; ders 47, 52, 53)
-(HIZ_TABLOSU)
+Ana oturumun temiz 100 bin verisinin KOPYASI (her koşu taze kopya; 001: 404.871 satır, 82.429 para satırı, dosya 273 MB; 002: 48.110 satır, 32 MB; K = 31.12.2025, bugün 10.10.2026).
+`test/devir-d4b2-hiz-olcum.mjs` — TAM AKIŞ uçlardan (ön izleme → takaslı devir → takas → 002'de ilk istekle yeniden açılış), `flock -x scratchpad/olcum.lock`. Olay döngüsü AŞAMA AŞAMA
+(`__devirUygulamaTest.izle` — her aşama geçişinde histogram okunup sıfırlanır; aşama adı aralığın BAŞINDAKİ işarettir: "kopya" etiketli aralık iş parçacığının PLAN adımıdır, "yeni-yil" etiketli
+aralık DEĞİŞMEZLER'dir — iş parçacığı ilerlemeyi adım bitince bildirir). DEĞİŞMEZLER BU VERİDE TUTMUYOR (ön denetim: eğitim verisi; kabul: hesabı atanmamış 102.00 / 108.00; bekleyen: açık
+kalemler — D4a TUR 2) → ölçümde `olcumSartAtla` (YALNIZ ÖLÇÜM; takasın süresi dosya boyuna bağlıdır) ile takasa varıldı; kopyaya bozuk defter takas edildi (yalnız ölçüm kopyası).
+YÜK: 1. ölçüm 002 başta 1,99 (GEÇERLİ), 001 başta 4,75 (GEÇERSİZ); 2. ölçüm 002 2,89, 001 2,31 — ders 52'ye göre (> 2) GEÇERSİZ (başka ajanların yükü; özel kilit alındı ama makine yükü düşmedi).
+Sayılar YÖN GÖSTERİCİDİR; ana oturum yük ≤ 2 iken yeniden ölçmeli.
+
+| Koşu | Toplam devir (başlat → iş bitti) | İş parçacığı: kopya / plan / arşiv / yeni yıl / değişmez | Takas adımları (kapat → rapor) | Olay döngüsü en çok (aşama) |
+|---|---|---|---|---|
+| 002 · 1 (yük 1,99 ✓) | 6,1 sn | 0,1 / 1,7 / 0,7 / 0,3 / 1,6 sn | 19 + 5 + 48 ms; rapor + iz 1.122 ms | 1.118 ms — "takas-rapor": denetim izi şirket örneğinden yazılıyordu → şirket devrin içinde YENİDEN AÇILIYORDU (ana iş parçacığı) → DÜZELTİLDİ (b31ccd58: iz kısa süreli bağlantıyla) |
+| 002 · 2 (yük 2,89 ✗) | 6,8 sn | 0,1 / 2,0 / 0,7 / 0,3 / 1,8 sn | 23 + 6 + 47 + 86 ms | ≤ 16 ms her aşamada (bütçe 50 ms ✓); ilk istekle yeniden açılış 1.106 ms (bu aralıkta en çok 10 ms) |
+| 001 · 1 (yük 4,75 ✗) | 49,6 sn | 0,8 / 17,9 / 7,1 / 3,7 / 16,7 sn | 9 + 5 ms; rapor 456 ms (en çok 14) | 162 ms (iş parçacığının plan adımı sürerken), 98 ms "baslat" |
+| 001 · 2 (yük 2,31 ✗) | 55,1 sn | 0,8 / 18,8 / 9,4 / 4,0 / 18,6 sn | 4 + 5 ms; rapor 460 ms (en çok 16) | 145 ms (plan adımı sürerken), 114 ms "baslat", 111 ms ön izleme (D3) |
+Ek (1. ölçümün kuru dalı, düzeltmeden önce — 001 değişmezde durunca): durma yolunda en çok 283 ms (iki çalışma dosyasının — 2 × ~260 MB — EŞZAMANLI silinmesi) → DÜZELTİLDİ (b31ccd58:
+silme zamanuyumsuz; takasın yolunda da aynı yardımcı).
+OKUMA: (1) devrin KENDİ adımları (kip, yedek, alan, iş parçacığı, takas, rapor) 002'de ≤ 16 ms; takasın dosya işlemleri 100 bin'de onlarca milisaniye (yeniden adlandırma). (2) 001'de BÜTÇE AŞILDI:
+"baslat" 98–114 ms — olası neden (ÖLÇÜLMEDİ — ayrı ölçüm yok): başlatma ucunun ön izleme sonucunu (100 bin'de MB'larca JSON) ana iş parçacığında ayrıştırması + veri damgası; iş parçacığı
+sürerken 145–162 ms tek sıçrama — olası neden (ÖLÇÜLMEDİ): o ayrıştırılan nesnenin çöp toplaması. Öneri (D4b DÜZELTMESİNE): ön izleme iş parçacığı küçük bir özet (durduranlar, banka atanmamış,
+damga) ayrı metin olarak döndürsün (plan-worker.mjs — bu turda yasak dosya). (3) 001'in yeniden başlatmadaki uygulaması (güvenlik yedeği + hazırlık + aktarım) bu ölçümde YOK (ölçülmedi).
+(4) 1 M ≤ 5 dk: ÖLÇÜLMEDİ (1 M veri kopyası bu kapsayıcıda yok). 100 bin'de 001 ~50–55 sn; doğrusal büyürse 1 M ~8–9 dk → BÜTÇE RİSKİ (plan ve değişmez adımları %70).
+Kanıt: `d4b2-hiz-olcum-{002,001}-1.json` (1. ölçüm), `d4b2-hiz-olcum-{002,001}.json` (2. ölçüm).
 
 ## 8. BM-D4B1 (1) — ÖNCE ÖLÇÜLDÜ
 Senaryo: 15.12.2026 tarihli saklanan fiş (770 / 500, 100,00 TL) 03.01.2027 tarihinde Ters Kaydet ile geri alındı (+ Aralık içinde ters kaydedilen ikinci fiş). Ölçüm (eski kod = taban): kuru koşu
@@ -195,11 +221,15 @@ fiş durdurmaz (testte). Ön izlemede görünmesi D4a TUR 2'YE.
 2. Devri Geri Al: `restoreCompany({ devirCheck: false, allowPaused: true })` + `removeArchive` + `parkOrphanArchive` deseni (arsiv/silinen) hazır; açılıştaki geri alma `rollbackRootDevirSync`
    ile aynı sıra. 001 hazırlığı devir denetimi AÇIK (§BM-D4B2-2) — Geri Al'ın kendi hazırlığı `devirCheck: false` kalır.
 3. Arşiv açılışının bakım iletisi (`archiveMaintenanceMessage`) hâlâ tek cümle (okuma reddi; görev 4 (g) yalnız yazma kapısını istedi).
-4. 001'in açılışında yer: hazırlığın uygulanması güvenlik yedeği (VACUUM INTO) + hazırlık kopyası ister (≈ 2 × dosya). Takasın boş alan denetimi 3 × (tur 1); 001'de 5 × olmalı (§BM-D4B2-6).
+4. 001'in açılışında yer: hazırlığın uygulanması güvenlik yedeği (VACUUM INTO) + hazırlık kopyası ister (≈ 2 × dosya) — 001'in takası artık 5 × denetliyor (§BM-D4B2-6); açılışta yer yine
+   yetmezse hazırlık uygulanmaz, kayıt geri alınır (veri güvende) — Geri Al / Yenile'de aynı hesap.
 
 ## 12. D4b DÜZELTMESİNE
 1. Tur 1'den kalan komşu kırmızısı (`maliyet-bagsizlik` T3 — APPLY_RULES) bu turda kapatıldı (§3).
-2. Devir yedeği (`createDevirBackupFor` — D2 / D4-ÖN) 001'de ana iş parçacığında VACUUM INTO (hub bağlantısı) — olay döngüsü ölçümü §7 (dosya sınırı dışı; bu turda dokunulmadı).
+2. Devir yedeği (`createDevirBackupFor`): ölçümde ana iş parçacığını TUTMADI ("kip" aralığı 001'de 1.039 ms, en çok 12 ms) — kaygı kapandı.
+3. Olay döngüsü 001'de bütçeyi aşıyor ("baslat" 98–114 ms; §7): ön izleme sonucunun başlatmada ana iş parçacığında ayrıştırılması (olası neden — ÖLÇÜLMEDİ). Öneri: ön izleme iş parçacığı
+   (`plan-worker.mjs` — bu turda yasak) küçük bir özet metni de döndürsün; başlatma yalnız onu ayrıştırsın.
+4. Şirketin yeniden açılışı (002'de ilk istek ~1,1 sn) — devrin değil genel açılışın maliyeti (geri yüklemeden sonraki açılışla aynı); 1 M'de ölçülmeli.
 
 ## 13. KULLANICIYA SORULMALI
 - S-D4B2-1 (PARA / DEFTER kuralı — ders 43; KODLANMADI, bugünkü davranış: takaslı devir BAŞLAMAZ): Hesabı atanmamış eski banka / POS bakiyesi (102.00 / 108.00 — eski sürümden kalan, banka
@@ -219,7 +249,9 @@ fiş durdurmaz (testte). Ön izlemede görünmesi D4a TUR 2'YE.
 - BM-D4B2-4 (uygulandı): Hesabı atanmamış / POS bekleyen / bekleyen geri yükleme redleri yalnız TAKASLI devirde (kuru koşu ölçüm için sürer — 100 bin ölçümleri bunu kullanır).
 - BM-D4B2-5: BM-D4B1 (1)'in kararı (a) kullanıcıya ÇIKIŞ bırakmıyor: ters kayıt fişi silinemez, ters kaydın ters kaydı yok → "destek ekibine başvurun". Öneri: D4c'de (b) — yeni yılda ters
   kayıt kalır, asıl fişe bağı arşiv başvurusuna (G-4, göç 59) çevrilir; ya da çift (asıl + ters kayıt) arşivde birlikte kalır ve yeni yılın açılışı ters kaydın etkisini taşır.
-- BM-D4B2-6 (KODLANMADI — öneri): 001 takasının boş alan çarpanı 5 (açılışta güvenlik yedeği + hazırlık kopyası); bugün 3.
+- BM-D4B2-6 (UYGULANDI, değiştirilebilir): 001 takasının boş alan çarpanı 5 (açılışta güvenlik yedeği + hazırlık kopyası ≈ 2 × dosya); 002 ve kuru koşu 3 (tur 1). Test + mutant M17.
+- BM-D4B2-8 (uygulandı): 002'nin denetim izi `devir.completed` şirket örneğinden değil kısa süreli bağlantıyla yazılır (örnekten yazmak şirketi devrin içinde yeniden açıyordu — 1,1 sn olay
+  döngüsü; §7). İz kip kapanmadan, meşgul işareti kalkmadan yazılır (bakımda iz yazılmaz kuralı uygulamanın kapısıdır; doğrudan bağlantı yalnız bu tek satırı yazar).
 - BM-D4B2-7 (görev 4 (b), (f)): KDV açılışı (G-3, göç 58) ve arşiv başvurusu (G-4, göç 59) GÖÇ İSTER — bu turda YOK (göç yasağı). KDV'li şirkette takas "Açılışı Henüz Yazılamayan Kalem Var"
   ile durur; arşiv başvurusu (para değil) bugün '' yazılır, Devir Raporu'nda listelenir. Numaraları ana oturum verir.
 - (c) öbür alt defter ve (e) mahsup ayırımları: takas şartında "yazılamayan kalem"; (d) şablon taslakları: para değil — durdurmaz, raporda listelenir (TASLAK kopya yazımı D4c / D5'e).
