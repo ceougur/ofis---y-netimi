@@ -104,6 +104,16 @@ describe("2.4.6 Maliyet Hesap Kartı bağsızlığı (kaynak taraması)", () => 
         for (const [, table, body] of entries) assert.match(body.trim(), /^sinif:\s*"D"$/, `${table} devirde yalnız D (dokunulmaz) olabilir`);
         src = src.replace(list[0], "");
       }
+      if (file === "server/lib/devir/apply.mjs") {
+        // İzin (2.5.2 devir uygulayıcısı — D4b tur 1; plan-reader izniyle aynı desen): şemadaki HER tablonun uygulama kuralı listesi (APPLY_RULES) maliyet
+        // tablolarını yalnız { arsiv: "aynen", yeniYil: "aynen" } (veri iki dosyada da aynen kalır) olarak anabilir. Başka kuralla ya da listenin dışında anılırsa ihlal.
+        const list = /export const APPLY_RULES = Object\.freeze\(\{[\s\S]*?\n\}\);/.exec(src);
+        assert.ok(list, "devir uygulama kuralı listesi bulunamadı");
+        const entries = [...list[0].matchAll(/\b(maliyet_[a-z_]+)\s*:\s*\{([^}]*)\}/g)];
+        assert.ok(entries.length > 0, "devir uygulama kuralı listesi maliyet tablolarını sınıflamalı");
+        for (const [, table, body] of entries) assert.match(body.trim(), /^arsiv:\s*"aynen",\s*yeniYil:\s*"aynen"$/, `${table} devirde yalnız 'aynen' kalabilir`);
+        src = src.replace(list[0], "");
+      }
       src.split("\n").forEach((line, index) => {
         if (MALIYET_TABLE.test(line)) found.push(`${file}:${index + 1}: ${line.trim().slice(0, 120)}`);
       });
