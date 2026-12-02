@@ -1,0 +1,32 @@
+{
+  "ad": "dv-kd-model-Istanbul",
+  "komut": "python3 -I test/bagimsiz/muhasebe/test_model.py",
+  "commit": "37893ab8535d8fcd3d14d66facd51e11a3fb0e29",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-02T18:15:04.531Z",
+  "sure_sn": 79.1,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 298,
+    "gecen": 298,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-dv/kanit/2026-12-02/dv-kd-model-Istanbul.log",
+  "klasor": "/dev/shm/sa-dv",
+  "ham_cikti_sha256": "d843fc12475ad4cd3ba3d8edd90551213355016426792a458af5b1c992cdf963",
+  "ham_cikti_bayt": 451
+}

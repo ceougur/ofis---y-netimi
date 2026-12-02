@@ -1,0 +1,32 @@
+{
+  "ad": "dv-g5-taban-P5b",
+  "komut": "node --disable-warning=ExperimentalWarning test/bagimsiz/muhasebe-surucu/kos.mjs --senaryo s137b-kd2-mahsup-devirden-once-silindi,s137c-kd2-mahsup-devirden-sonra-silindi,s137d-kd2-mahsup-kilit-K-iken-yazildi,s138a-kd2-mahsup-k-oncesi-satis-devirli,s138b-kd2-mahsup-k-oncesi-satis-devirsiz,s139a-kd2-kilit-K-fis-yeni-yila,s139b-kd2-kilit-tamamen-acilir,s14-kdv-mahsup-360,s140-kd2-excel-kayit-tarihi-devir,s141-kd2-ret-nedenleri-kumesi,s142-kd2-ayni-yil-ikinci-devir,s143a-kd2-hesapsiz-pos-devir-kapanissiz,s143b-kd2-hesapsiz-pos-devir-kapanisli,s144-kd3-pos-iadesi-tahsilati-azaltir,s145-kd3-kart-kapat-belge-tarihi,s146a-kd3-bm5-k-sonrasi-kart-kapat-devirli,s146b-kd3-bm5-k-sonrasi-kart-kapat-devirsiz,s147-kd3-uzman-ilk-kabul-raporlar,s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi,s148b-kd3-kilidi-ac-etkin-fis-kilit-K,s149a-kd3-st51-bakiye-sifir-sadece-bakiye,s149b-kd3-st51-bakiye-sifir-borc-alacak,s149c-kd3-st51-bakiye-sifir-devirsiz,s15-supheli-alacak,s150-kd3-stok-urun-urun-devir,s151-kd3-evrak-yon-durum-devir,s152-kd3-bm6-odeme-kalemi-devir,s153-kd3-kalemsiz-iade-miktari,s155-kd3-devri-yenile-st21,s156-kd3-zincirleme-devir-st21,s16-stok-modulu-kg2-kg11,s17-cari-duzeltme-kg16,s18-acilislar-eslestirme,s19-taksit-kg5,s20-ters-bakiye-avans-ayni-ad,s21-devir-ayni-adli-iki-cari,s22-devir-temel,s23-devir-pos-valor-kg6,s24-devir-eksi-stok-kg9,s25-devir-onceki-yil-kg12,s26a-devir-borc-ve-alacaklari-aktar,s26b-devir-sadece-bakiyeyi-aktar,s27-devir-yoldaki-supheli-evrak-taksit,s28-devri-yenile-kg7,s29-devri-geri-al,s30-kilit-kural-farki-kg15,s31-eslestirme-sonra-devir,s32-yil-donumu-29-subat,s33-gecikmis-b1,s34-ocakta-aralik-iadesi,s35-banka-ters-kayit,s36-yuvarlama-kg2-ic-yuzde,s37-kart-borcuna-aktar,s38-cari-tur-degistir,s39-mahsup-acik-kalem,s40-s1-vadesiz-gecikmis,s41-s2-vade-sirasi --tz UTC --cikti /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-dv/g5-taban-P5b --program /dev/shm/sa-dv-g5taban --paralel 3",
+  "commit": "37893ab8535d8fcd3d14d66facd51e11a3fb0e29",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-02T18:25:55.599Z",
+  "sure_sn": 39.2,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 3631,
+    "gecen": 3310,
+    "basarisiz": 316,
+    "iptal": 0,
+    "atlanan": 5
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 316 başarısız, 0 iptal",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-dv/kanit/2026-12-02/dv-g5-taban-P5b.log",
+  "klasor": "/dev/shm/sa-dv",
+  "ham_cikti_sha256": "edfd850fbe437e8c384309ab4160f1310c8158cb1729ca16b5ddfaa88b03b61d",
+  "ham_cikti_bayt": 57564
+}

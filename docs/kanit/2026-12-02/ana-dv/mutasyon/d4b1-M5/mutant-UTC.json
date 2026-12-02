@@ -1,0 +1,21 @@
+[
+ {
+  "mutant": "M5-stok-acilis-miktari",
+  "dosya": "server/lib/devir/apply.mjs",
+  "testler": [
+   "test/devir-d4b1-uygula.test.mjs"
+  ],
+  "cikis": 1,
+  "tests": "7",
+  "pass": "0",
+  "fail": "7",
+  "cancelled": "0",
+  "durum": "YAKALANDI",
+  "ilk_kirmizi": [
+   "not ok 1 - iş bitti (durdurmadı); canlı dosya bayt bayt aynı (testin kendi sha256'sı ve ucun özeti); bakım kipi kapalı; kalıcı devir yedeği alındı",
+   "not ok 2 - kabul değişmezleri iki kopyada yeşil; bekleyen (D4a TUR 2) değişmezleri ayrı sınıfta ölçülmüş",
+   "not ok 3 - ARŞİV: K günü satırları var, K+1 satırları yok; Ocak'ta tahsil edilen çek arşivde portföyde; kilit ve kapsam K; kapanış fişleri K tarihli; arşiv işareti; oturum boş; örnek kimliği yeni"
+  ],
+  "sure_sn": 8.9
+ }
+]

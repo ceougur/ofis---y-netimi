@@ -1,0 +1,72 @@
+16:32 PARÇA P1 başladı · yük 1.40 1.37 1.61
+16:32 dv-d4a1-yeni-UTC çıkış 0 · [kanit] dv-d4a1-yeni-UTC: GEÇTİ · çıkış 0 · 36/36 geçti, 0 başarısız, 0 iptal, 0 atlanan
+16:32 dv-d4b1-yeni-UTC çıkış 0 · [kanit] dv-d4b1-yeni-UTC: GEÇTİ · çıkış 0 · 35/35 geçti, 0 başarısız, 0 iptal, 0 atlanan
+16:33 dv-d4a1-yeni-Istanbul çıkış 0 · [kanit] dv-d4a1-yeni-Istanbul: GEÇTİ · çıkış 0 · 36/36 geçti, 0 başarısız, 0 iptal, 0 atlanan
+16:33 dv-d4b1-yeni-Istanbul çıkış 0 · [kanit] dv-d4b1-yeni-Istanbul: GEÇTİ · çıkış 0 · 35/35 geçti, 0 başarısız, 0 iptal, 0 atlanan
+16:33 PARÇA P1 bitti
+16:33 PARÇA P2 başladı · yük 3.10 1.82 1.75
+16:33 dv-d4a1-eski-UTC çıkış 1 · [kanit] dv-d4a1-eski-UTC: BAŞARISIZ (çıkış 1; 14 başarısız, 17 iptal) · çıkış 1 · 5/36 geçti, 14 başarısız, 17 iptal, 0 atlanan
+16:33 dv-d4b1-eski-UTC çıkış 1 · [kanit] dv-d4b1-eski-UTC: BAŞARISIZ (çıkış 1; 31 başarısız, 4 iptal) · çıkış 1 · 0/35 geçti, 31 başarısız, 4 iptal, 0 atlanan
+16:33 dv-d4a1-eski-Istanbul çıkış 1 · [kanit] dv-d4a1-eski-Istanbul: BAŞARISIZ (çıkış 1; 14 başarısız, 17 iptal) · çıkış 1 · 5/36 geçti, 14 başarısız, 17 iptal, 0 atlanan
+16:34 dv-d4b1-eski-Istanbul çıkış 1 · [kanit] dv-d4b1-eski-Istanbul: BAŞARISIZ (çıkış 1; 31 başarısız, 4 iptal) · çıkış 1 · 0/35 geçti, 31 başarısız, 4 iptal, 0 atlanan
+16:34 PARÇA P2 bitti
+16:34 BITTI P1 P2
+16:43 PARÇA P7a başladı · yük 3.72 4.38 3.25
+16:57 dv-tam-P7a çıkış 0 · [kanit] dv-tam-P7a: GEÇTİ · çıkış 0 · 1774/1774 geçti, 0 başarısız, 0 iptal, 0 atlanan
+16:57 PARÇA P7a bitti
+16:57 PARÇA P7b başladı · yük 3.55 2.91 3.02
+17:17 dv-tam-P7b çıkış 0 · [kanit] dv-tam-P7b: GEÇTİ · çıkış 0 · 1521/1521 geçti, 0 başarısız, 0 iptal, 0 atlanan
+17:17 PARÇA P7b bitti
+17:17 PARÇA P7c başladı · yük 6.31 4.89 4.13
+17:38 dv-tam-P7c çıkış 1 · [kanit] dv-tam-P7c: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 1794/1795 geçti, 1 başarısız, 0 iptal, 0 atlanan
+17:38 PARÇA P7c bitti
+17:38 PARÇA P7d başladı · yük 4.37 4.26 4.22
+17:54 dv-tam-P7d çıkış 0 · [kanit] dv-tam-P7d: GEÇTİ · çıkış 0 · 1542/1542 geçti, 0 başarısız, 0 iptal, 0 atlanan
+17:54 PARÇA P7d bitti
+17:54 PARÇA P6 başladı · yük 3.91 4.17 4.29
+17:54 dv-mut-d4a1 çıkış 1 · [kanit] dv-mut-d4a1: BAŞARISIZ (özet satırı tanınmadı) · çıkış 1 · özet yok
+17:56 dv-mut-d4b1 çıkış 1 · [kanit] dv-mut-d4b1: BELİRSİZ (özet satırı tanınmadı) · çıkış 0 · özet yok
+17:56 PARÇA P6 bitti
+17:56 BITTI P7a P7b P7c P7d P6
+17:58 MUTASYON YENİDEN başladı · yük 3.70 4.12 4.25
+17:59 dv-mut-d4a1-2 çıkış 1 · [kanit] dv-mut-d4a1-2: BELİRSİZ (özet satırı tanınmadı) · çıkış 0 · özet yok
+17:59 dv-mut-d4b1-M5 çıkış 1 · [kanit] dv-mut-d4b1-M5: BELİRSİZ (özet satırı tanınmadı) · çıkış 0 · özet yok
+17:59 MUTASYON YENİDEN bitti
+18:00 PARÇA P3 başladı · yük 3.96 4.14 4.25
+devirli senaryo sayısı 69
+18:02 P3 DURDURULDU (69 devirli senaryo × 2 TZ tek parçada 30 dk'yı aşar) → P3a / P3b (TZ başına parça); yarım çıktı silindi
+18:02 PARÇA P3a başladı · yük 3.04 4.07 4.23
+devirli senaryo sayısı 69
+18:07 dv-sur-devirli-UTC çıkış 1 · [kanit] dv-sur-devirli-UTC: BAŞARISIZ (çıkış 1; 310 başarısız, 0 iptal) · çıkış 1 · 6681/7152 geçti, 310 başarısız, 0 iptal, 161 atlanan
+18:07 PARÇA P3a bitti
+18:07 PARÇA P3b başladı · yük 2.85 3.59 3.99
+devirli senaryo sayısı 69
+18:12 dv-sur-devirli-Istanbul çıkış 1 · [kanit] dv-sur-devirli-Istanbul: BAŞARISIZ (çıkış 1; 277 başarısız, 0 iptal) · çıkış 1 · 6695/7133 geçti, 277 başarısız, 0 iptal, 161 atlanan
+18:12 PARÇA P3b bitti
+18:12 PARÇA P4 başladı · yük 2.15 2.67 3.48
+18:12 dv-sur-oz-denetim çıkış 0 · [kanit] dv-sur-oz-denetim: GEÇTİ · çıkış 0 · 12/12 geçti, 0 başarısız, 0 iptal, 0 atlanan
+18:13 dv-sur-yeniden-uret çıkış 1 · [kanit] dv-sur-yeniden-uret: BAŞARISIZ (özet satırı tanınmadı) · çıkış 1 · özet yok
+18:14 dv-kd-model-UTC çıkış 0 · [kanit] dv-kd-model-UTC: GEÇTİ · çıkış 0 · 298/298 geçti, 0 başarısız, 0 iptal, 0 atlanan
+18:16 dv-kd-model-Istanbul çıkış 0 · [kanit] dv-kd-model-Istanbul: GEÇTİ · çıkış 0 · 298/298 geçti, 0 başarısız, 0 iptal, 0 atlanan
+18:16 PARÇA P4 bitti
+18:16 BITTI P3a P3b P4
+18:17 PARÇA P5a başladı · yük 1.37 1.80 2.81
+18:21 dv-g5-yeni-P5a çıkış 1 · [kanit] dv-g5-yeni-P5a: BAŞARISIZ (çıkış 1; 4 başarısız, 0 iptal) · çıkış 1 · 3799/3966 geçti, 4 başarısız, 0 iptal, 163 atlanan
+18:25 dv-g5-taban-P5a çıkış 1 · [kanit] dv-g5-taban-P5a: BAŞARISIZ (çıkış 1; 4 başarısız, 0 iptal) · çıkış 1 · 3799/3966 geçti, 4 başarısız, 0 iptal, 163 atlanan
+18:25 dv-g5-gerileme-P5a çıkış 1 · [kanit] dv-g5-gerileme-P5a: BAŞARISIZ (çıkış 1; 22 başarısız, 0 iptal) · çıkış 1 · 35/57 geçti, 22 başarısız, 0 iptal, 0 atlanan
+18:25 PARÇA P5a bitti
+18:25 PARÇA P5b başladı · yük 3.28 2.87 2.94
+18:25 dv-g5-yeni-P5b çıkış 1 · [kanit] dv-g5-yeni-P5b: BAŞARISIZ (çıkış 1; 316 başarısız, 0 iptal) · çıkış 1 · 3310/3631 geçti, 316 başarısız, 0 iptal, 5 atlanan
+18:26 dv-g5-taban-P5b çıkış 1 · [kanit] dv-g5-taban-P5b: BAŞARISIZ (çıkış 1; 316 başarısız, 0 iptal) · çıkış 1 · 3310/3631 geçti, 316 başarısız, 0 iptal, 5 atlanan
+18:28 dv-g5-gerileme-P5b çıkış 1 · [kanit] dv-g5-gerileme-P5b: BAŞARISIZ (çıkış 1; 37 başarısız, 0 iptal) · çıkış 1 · 20/57 geçti, 37 başarısız, 0 iptal, 0 atlanan
+18:28 PARÇA P5b bitti
+18:28 PARÇA P5c başladı · yük 2.51 3.03 3.02
+18:28 dv-g5-yeni-P5c çıkış 1 · [kanit] dv-g5-yeni-P5c: BAŞARISIZ (çıkış 1; 6 başarısız, 0 iptal) · çıkış 1 · 2156/2212 geçti, 6 başarısız, 0 iptal, 50 atlanan
+18:29 dv-g5-taban-P5c çıkış 1 · [kanit] dv-g5-taban-P5c: BAŞARISIZ (çıkış 1; 6 başarısız, 0 iptal) · çıkış 1 · 2156/2212 geçti, 6 başarısız, 0 iptal, 50 atlanan
+18:29 dv-g5-gerileme-P5c çıkış 1 · [kanit] dv-g5-gerileme-P5c: BAŞARISIZ (çıkış 1; 10 başarısız, 0 iptal) · çıkış 1 · 47/57 geçti, 10 başarısız, 0 iptal, 0 atlanan
+18:29 PARÇA P5c bitti
+18:29 BITTI P5a P5b P5c
+18:48 KÂHİN ADIMLARI başladı · yük 0.50 1.23 1.93
+18:48 dv-kahin-defter çıkış 0 · [kanit] dv-kahin-defter: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan
+18:59 dv-kahin-cari çıkış 0 · [kanit] dv-kahin-cari: GEÇTİ · çıkış 0 · 29211/29211 geçti, 0 başarısız, 0 iptal, 0 atlanan
+18:59 KÂHİN ADIMLARI bitti

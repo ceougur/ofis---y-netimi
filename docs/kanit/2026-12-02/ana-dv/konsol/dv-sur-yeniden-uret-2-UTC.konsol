@@ -1,0 +1,33 @@
+
+=== P-1 (öneri) s127 TK2 — kart kalanının belge tarihi
+  Olaylar (senaryo):
+     {"K": 0, "M": 90000, "cari": "C3", "id": "F2", "tarih": "2026-05-01", "tur": "satis_faturasi"}
+     {"cari": "C3", "fatura": "F2", "id": "TK2", "kaynak": "fatura", "taksitler": [{"tutar": 30000, "vade": "2026-06-01"}, {"tutar": 30000, "vade": "2026-07-01"}, {"tutar": 30000, "vade": "2027-02-01"}], "tarih": "2026-05-01"
+     {"cari": "C3", "taksit_karti": "TK2", "tarih": "2026-06-01", "tur": "tahsilat", "tutar": 30000, "yol": "nakit"}
+     {"kart": "TK2", "tarih": "2026-11-01", "tur": "taksit_kapat"}
+  PROGRAM (DEVİR PLANI newYear.cariler[].satirlar, açık kalemler):
+     debt       30000  vade 2026-07-01  belge.tarih 2026-05-01  sınıf kart-kalani  rol yukumluluk  'Devir: Taksit Kartı Kalanı (01.05.2026)'
+     debt       30000  vade 2026-11-01  belge.tarih 2026-05-01  sınıf kart-kalani  rol yukumluluk  'Devir: Taksit Kartı Kalanı (01.05.2026)'
+  KÂHİN (devir raporu acilis.acik_kalemler):
+     kart_kalani:TK2    kalan     30000  vade 2026-07-01  belge_tarihi 2026-05-01  tür kart_kalani
+     kart_kalani:TK2    kalan     30000  vade 2026-11-01  belge_tarihi 2026-05-01  tür kart_kalani
+
+=== R-1 rastgele-2 C1 — POS iadesi açık kalemde
+  Olaylar (senaryo):
+     {"K": 3542, "M": 354200, "cari": "C1", "id": "F366", "kalemler": [{"miktar": 8, "urun": "U3"}], "tarih": "2026-10-29", "tur": "satis_faturasi"}
+     {"cari": "C1", "id": "P377", "komisyon": 378, "pos": "POS1", "tarih": "2026-11-11", "tur": "tahsilat", "tutar": 18900, "valor": "2026-11-13", "yol": "pos"}
+     {"cari": "C1", "tahsilat": "P377", "tarih": "2026-11-12", "tur": "pos_iade", "tutar": 1000}
+  PROGRAM (DEVİR PLANI newYear.cariler[].satirlar, açık kalemler):
+     debt       62763  vade 2026-10-29  belge.tarih 2026-10-29  sınıf fatura  rol yukumluluk  'Devir: FIS2026000000110 (29.10.2026)'
+     debt        7200  vade 2026-12-01  belge.tarih 2026-11-16  sınıf fatura  rol yukumluluk  'Devir: FIS2026000000116 (16.11.2026)'
+     debt      363500  vade 2026-12-05  belge.tarih 2026-11-05  sınıf fatura  rol yukumluluk  'Devir: FIS2026000000112 (05.11.2026)'
+     debt      221760  vade 2026-12-14  belge.tarih 2026-12-14  sınıf fatura  rol yukumluluk  'Devir: FIS2026000000128 (14.12.2026)'
+     debt      150885  vade 2026-12-23  belge.tarih 2026-12-23  sınıf fatura  rol yukumluluk  'Devir: FIS2026000000132 (23.12.2026)'
+  KÂHİN (devir raporu acilis.acik_kalemler):
+     fatura:F366        kalan     62763  vade 2026-10-29  belge_tarihi 2026-10-29  tür fatura
+     fatura:F385        kalan      7200  vade 2026-12-01  belge_tarihi 2026-11-16  tür fatura
+     fatura:F372        kalan    363500  vade 2026-12-05  belge_tarihi 2026-11-05  tür fatura
+     fatura:F423        kalan    221760  vade 2026-12-14  belge_tarihi 2026-12-14  tür fatura
+     fatura:F436        kalan    150885  vade 2026-12-23  belge_tarihi 2026-12-23  tür fatura
+
+[kanit] dv-sur-yeniden-uret-2-UTC: BELİRSİZ (özet satırı tanınmadı) · çıkış 0 · özet yok · commit 37893ab +1 izlenmeyen · linux 6.18.44-fc-v1098 x64 · Node v22.23.4

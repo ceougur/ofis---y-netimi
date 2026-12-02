@@ -1,0 +1,79 @@
+TAP version 13
+# Subtest: 2.4.6 Maliyet Hesap Kartı bağsızlığı (kaynak taraması)
+    # Subtest: maliyet modülü SQL'de yalnız maliyet_* tablolarını anar (para / stok / cari / kasa / fatura / defter yok)
+    ok 1 - maliyet modülü SQL'de yalnız maliyet_* tablolarını anar (para / stok / cari / kasa / fatura / defter yok)
+      ---
+      duration_ms: 4.782115
+      type: 'test'
+      ...
+    # Subtest: maliyet modülü yalnız izinli yardımcıları içe alır (cari, kasa, stok, fatura, banka, defter, taksit, çek modülü yok)
+    ok 2 - maliyet modülü yalnız izinli yardımcıları içe alır (cari, kasa, stok, fatura, banka, defter, taksit, çek modülü yok)
+      ---
+      duration_ms: 1.942187
+      type: 'test'
+      ...
+    # Subtest: programın geri kalanı maliyet_* tablolarını anmaz (yalnız göç ve Şirket Verisini Sıfırla listesi)
+    not ok 3 - programın geri kalanı maliyet_* tablolarını anmaz (yalnız göç ve Şirket Verisini Sıfırla listesi)
+      ---
+      duration_ms: 76.96919
+      type: 'test'
+      location: '/dev/shm/sa-dv/test/maliyet-bagsizlik.test.mjs:83:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        başka modül maliyet tablosuna dokunuyor:
+        server/lib/devir/apply.mjs:39: maliyet_sekmeler: { arsiv: "aynen", yeniYil: "aynen" }, maliyet_kartlar: { arsiv: "aynen", yeniYil: "aynen" }, maliyet_s
+        server/lib/devir/apply.mjs:40: maliyet_adimlar: { arsiv: "aynen", yeniYil: "aynen" }, maliyet_hucreler: { arsiv: "aynen", yeniYil: "aynen" }, maliyet_b
+        + actual - expected
+        
+        + [
+        +   'server/lib/devir/apply.mjs:39: maliyet_sekmeler: { arsiv: "aynen", yeniYil: "aynen" }, maliyet_kartlar: { arsiv: "aynen", yeniYil: "aynen" }, maliyet_s',
+        +   'server/lib/devir/apply.mjs:40: maliyet_adimlar: { arsiv: "aynen", yeniYil: "aynen" }, maliyet_hucreler: { arsiv: "aynen", yeniYil: "aynen" }, maliyet_b'
+        + ]
+        - []
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+        0: 'server/lib/devir/apply.mjs:39: maliyet_sekmeler: { arsiv: "aynen", yeniYil: "aynen" }, maliyet_kartlar: { arsiv: "aynen", yeniYil: "aynen" }, maliyet_s'
+        1: 'server/lib/devir/apply.mjs:40: maliyet_adimlar: { arsiv: "aynen", yeniYil: "aynen" }, maliyet_hucreler: { arsiv: "aynen", yeniYil: "aynen" }, maliyet_b'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/sa-dv/test/maliyet-bagsizlik.test.mjs:111:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: mutabakat kapısı ve para tabloları listesi maliyet tablolarını içermez (para tablosu değil)
+    ok 4 - mutabakat kapısı ve para tabloları listesi maliyet tablolarını içermez (para tablosu değil)
+      ---
+      duration_ms: 0.55684
+      type: 'test'
+      ...
+    1..4
+not ok 1 - 2.4.6 Maliyet Hesap Kartı bağsızlığı (kaynak taraması)
+  ---
+  duration_ms: 85.13923
+  type: 'suite'
+  location: '/dev/shm/sa-dv/test/maliyet-bagsizlik.test.mjs:52:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 4
+# suites 1
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 158.518598
+
+[kanit] başarısız testler (1):
+  ✖ 2.4.6 Maliyet Hesap Kartı bağsızlığı (kaynak taraması) › programın geri kalanı maliyet_* tablolarını anmaz (yalnız göç ve Şirket Verisini Sıfırla listesi) [test/maliyet-bagsizlik.test.mjs:83:3] — başka modül maliyet tablosuna dokunuyor: · server/lib/devir/apply.mjs:39: maliyet_sekmeler: { arsiv: "aynen", yeniYil: "aynen" }, maliyet_kartlar: { arsiv: "aynen", yeniYil: "aynen" }, maliyet_s · server/lib/devir/apply.mjs:40: maliyet_adimlar: { arsiv: "aynen", yeniYil: "aynen" }, maliyet_hucreler: { arsiv: "aynen", yeniYil: "aynen" }, maliyet_b (beklenen , gelen )
+
+[kanit] dv-maliyet-tarama-UTC: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 3/4 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit 3ec4d73 +1 izlenmeyen · linux 6.18.44-fc-v1098 x64 · Node v22.23.4

@@ -1,0 +1,32 @@
+{
+  "ad": "dv-d4a1-yeni-UTC",
+  "komut": "env TMPDIR=/dev/shm/dv-tmp node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/devir-d4a1-goc.test.mjs test/devir-d4a1-taban.test.mjs test/devir-d4a1-uzman.test.mjs test/devir-d4a1-modul.test.mjs",
+  "commit": "3ec4d7395d320838a1620688f62192aac1f251a8",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-02T16:32:26.964Z",
+  "sure_sn": 6,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 36,
+    "gecen": 36,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-dv/kanit/2026-12-02/dv-d4a1-yeni-UTC.log",
+  "klasor": "/dev/shm/sa-dv",
+  "ham_cikti_sha256": "a214c22dcf17290703e578373ff642d68a25e8217649d5545e538bec735bd64c",
+  "ham_cikti_bayt": 12308
+}

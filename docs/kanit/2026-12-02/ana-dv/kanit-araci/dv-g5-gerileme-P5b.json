@@ -1,0 +1,32 @@
+{
+  "ad": "dv-g5-gerileme-P5b",
+  "komut": "python3 -I test/bagimsiz/muhasebe-surucu/gerileme.py /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-dv/g5-taban-P5b /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-dv/g5-yeni-P5b",
+  "commit": "37893ab8535d8fcd3d14d66facd51e11a3fb0e29",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-02T18:28:04.216Z",
+  "sure_sn": 0.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 57,
+    "gecen": 20,
+    "basarisiz": 37,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 37 başarısız, 0 iptal",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-dv/kanit/2026-12-02/dv-g5-gerileme-P5b.log",
+  "klasor": "/dev/shm/sa-dv",
+  "ham_cikti_sha256": "52d472d780f6f72989d6904d0a9ff331471443d33ce11d1ebc5b6a97edfa3762",
+  "ham_cikti_bayt": 26178
+}
