@@ -57,6 +57,19 @@ export const APPLY_RULES = Object.freeze({
   plans: { arsiv: "kart", yeniYil: "alan" }, plan_items: { arsiv: "kart", yeniYil: "aynen" },
 });
 
+/**
+ * Şemanın tabloları ↔ iki sınıf listesi (planın DEVIR_TABLE_CLASSES'ı ve uygulayıcının APPLY_RULES'u). Dönüş: { kuralsiz (şemada var, uygulayıcı kuralı yok), sinifsiz (şemada var, plan
+ * sınıfı yok), fazla (kuralı var, şemada yok — göç öncesi dosyada olağan) }. Boş değilse devir uygulanmaz (değişmez "tablo-kurali"); yeni tablo eklenince test KIRMIZI.
+ */
+export function tableRuleProblems(tables) {
+  const names = new Set([...tables].filter(name => !String(name).startsWith("sqlite_")));
+  return {
+    kuralsiz: [...names].filter(name => !Object.hasOwn(APPLY_RULES, name)).sort(),
+    sinifsiz: [...names].filter(name => !Object.hasOwn(DEVIR_TABLE_CLASSES, name)).sort(),
+    fazla: Object.keys(APPLY_RULES).filter(name => !names.has(name)).sort(),
+  };
+}
+
 const has = (store, table) => Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = ?", table));
 const hasColumn = (store, table, column) => store.all(`PRAGMA table_info(${table})`).some(row => row.name === column);
 const quote = value => `'${String(value).replaceAll("'", "''")}'`;
@@ -573,6 +586,9 @@ export function measureInvariants({ K, plan, live, arsiv, yeniYil, writtenRows =
   const yeniBase = yeniYil.period.devirBase?.() || "";
   const wantLock = live.lock && live.lock > K ? live.lock : K;
   push("yeni-kilit", "Yeni Yıl Kilidi, Kapsamı ve Devir Tabanı", "yeni-yil", true, yeniLock === wantLock && yeniCover === wantLock && yeniBase === K, { kilit: yeniLock, kapsam: yeniCover, taban: yeniBase, beklenenKilit: wantLock });
+  // Y0: şemadaki her tablonun uygulayıcı kuralı ve plan sınıfı var (yoksa o tablo devirde bilinmeyen biçimde kalırdı).
+  const rules = tableRuleProblems(Object.keys(live.counts));
+  push("tablo-kurali", "Şemadaki Her Tablonun Devir Kuralı Var", "iki-dosya", true, !rules.kuralsiz.length && !rules.sinifsiz.length, rules.kuralsiz.length || rules.sinifsiz.length ? { kuralsiz: rules.kuralsiz, sinifsiz: rules.sinifsiz } : null);
   // Y2: tablo sayıları (sınıf tablosuna göre).
   const arsivCounts = tableCountsOf(arsiv.store, K);
   const yeniCounts = tableCountsOf(yeniYil.store, K);

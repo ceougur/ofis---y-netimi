@@ -1,0 +1,158 @@
+// 2.5.2 D4b TUR 1 — (1) TABLO SINIFLAMASI: şemadaki her tablo hem planın sınıf listesinde (DEVIR_TABLE_CLASSES) hem uygulayıcının kuralında (APPLY_RULES); sınıfsız yeni tablo eklenince
+// KIRMIZI (zorlama: göçlerden sonra şemaya kuralsız tablo eklenir — kırmızının NEDENİ okunur, ders 38). (2) DEVİR NEDEN DURDU: uygulayıcının her durma nedeni üretilir, dört alanı temiz
+// (iç kod / İngilizce / alan adı / tablo adı yok), adım adım; kaynak taraması (tablodaki her kod sınanır). (3) DAR İŞLEVLER: pruneVouchersThrough (K / K+1 sınırı, aynı gün sırası, izler kalır,
+// tetikleyiciler geri gelir, işlem dışında çağrılamaz) ve pruneThrough (kapsam K, satırsız tek koşu, kilit izi tutar, açılış onarımı dokunmaz).
+import assert from "node:assert/strict";
+import { DatabaseSync } from "node:sqlite";
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { describe, it } from "node:test";
+import { runMigrations } from "../server/lib/migrations.mjs";
+import { createStore } from "../server/lib/db.mjs";
+import { createPeriod } from "../server/lib/period.mjs";
+import { createClock } from "../server/lib/clock.mjs";
+import { createLedgerVouchers } from "../server/lib/ledger-vouchers.mjs";
+import { lockDigestOf, LOCK_SQL_VERSION } from "../server/lib/integrity.mjs";
+import { boot, must } from "./banka-210-ortak.mjs";
+
+const apply = await import("../server/lib/devir/apply.mjs").catch(() => null);
+const iletiler = await import("../server/lib/devir/iletiler.mjs");
+const vouchersModule = await import("../server/lib/ledger-vouchers.mjs");
+const snapshotsModule = await import("../server/lib/ledger-snapshots.mjs");
+const reader = await import("../server/lib/devir/plan-reader.mjs");
+const K = "2026-12-31";
+
+function migrated() {
+  const db = new DatabaseSync(":memory:");
+  const store = createStore(db);
+  runMigrations(store);
+  return { db, store, tables: () => db.prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'").all().map(row => row.name) };
+}
+
+describe("D4b tur 1 — tablo sınıflaması (şemadaki her tablo)", () => {
+  it("göçlerden sonraki şemanın HER tablosu planın sınıf listesinde ve uygulayıcının kuralında; kural yalnız bilinen değerlerle", () => {
+    assert.ok(apply?.tableRuleProblems, "uygulayıcı yok (eski kod)");
+    const { tables } = migrated();
+    const problems = apply.tableRuleProblems(tables());
+    assert.deepEqual(problems.kuralsiz, [], "kuralı olmayan tablo");
+    assert.deepEqual(problems.sinifsiz, [], "sınıfı olmayan tablo");
+    // Koşullu tablolar (geri yüklemede gelen) şemada yoksa "fazla" olağandır; başka fazlalık yok.
+    assert.deepEqual(problems.fazla, ["backup_meta", "edoc_usage_defter"]);
+    assert.deepEqual(Object.keys(apply.APPLY_RULES).sort(), Object.keys(reader.DEVIR_TABLE_CLASSES).sort(), "iki liste aynı tablo kümesi");
+    const allowed = { arsiv: new Set(["aynen", "budanir", "bosaltilir", "anonim", "alan", "evrak", "supheli", "kart", "pos", "donmus"]), yeniYil: new Set(["aynen", "budanir", "acik-kalir", "alan", "fis", "donmus"]) };
+    for (const [table, rule] of Object.entries(apply.APPLY_RULES)) {
+      assert.ok(allowed.arsiv.has(rule.arsiv) && allowed.yeniYil.has(rule.yeniYil), `${table}: ${JSON.stringify(rule)}`);
+      const cls = reader.DEVIR_TABLE_CLASSES[table].sinif;
+      if (cls === "B") assert.ok(["budanir", "donmus"].includes(rule.arsiv), `${table}: B sınıfı arşivde budanır`);
+      if (cls === "D") assert.ok(["aynen", "alan", "anonim"].includes(rule.arsiv), `${table}: D sınıfı arşivde dokunulmaz (ayar / KVKK izi dışında)`);
+      if (cls === "O") assert.equal(rule.yeniYil, "aynen", `${table}: ortak katman yeni yılda aynen`);
+    }
+  });
+
+  it("ZORLAMA: şemaya kuralsız yeni tablo eklenince kırmızı (neden: tablonun adı kuralsız ve sınıfsız listede)", () => {
+    assert.ok(apply?.tableRuleProblems, "uygulayıcı yok (eski kod)");
+    const { db, tables } = migrated();
+    db.exec("CREATE TABLE yeni_para_tablosu (id TEXT PRIMARY KEY, amount REAL)");
+    const problems = apply.tableRuleProblems(tables());
+    assert.deepEqual(problems.kuralsiz, ["yeni_para_tablosu"]);
+    assert.deepEqual(problems.sinifsiz, ["yeni_para_tablosu"]);
+  });
+});
+
+describe("D4b tur 1 — DEVİR NEDEN DURDU: uygulayıcının her nedeni dört alanlı, temiz", () => {
+  const tables = new RegExp(`\\b(${Object.keys(reader.DEVIR_TABLE_CLASSES).join("|")})\\b`);
+  const samples = {
+    "on-izleme-gerekli": {}, "on-denetim": { adet: 3 }, "devir-suruyor": { sirket: "002 · Örnek Ltd." }, bakimda: { sirket: "001 · Merkez" },
+    "disk-dolu": { gerekBayt: 3 * 1024 ** 3, bosBayt: 512 * 1024 ** 2 }, degismez: { adlar: ["Arşivde Kesim Gününden Sonra Satır Yok", "Tablo Sayıları", "A", "B", "C", "D", "E"] },
+    kesinti: {}, "yazim-reddedildi": {}, beklenmeyen: {},
+  };
+  it("tablodaki HER kod üretilir (kaynak taraması: kod listesi = sınanan liste); dört alan, yasak kalıp yok, tablo adı yok, en az iki adım, güvence", () => {
+    assert.ok(iletiler.DEVIR_UYGULAMA_KODLARI, "uygulayıcının iletileri yok (eski kod)");
+    assert.deepEqual([...iletiler.DEVIR_UYGULAMA_KODLARI].sort(), Object.keys(samples).sort(), "yeni neden eklendiyse bu testte de üretilmeli");
+    for (const [kod, ayrinti] of Object.entries(samples)) {
+      const ileti = iletiler.devirUygulamaIletisi(kod, ayrinti);
+      assert.equal(ileti.kod, kod);
+      assert.equal(ileti.seviye, "durdurur");
+      assert.deepEqual(iletiler.iletiDenetimi(ileti), [], `${kod}: ${ileti.metin}`);
+      for (const value of [ileti.baslik, ileti.neOldu, ileti.neden, ileti.metin, ...ileti.neYapmali]) assert.equal(tables.test(value), false, `${kod}: tablo adı — ${value}`);
+      assert.ok(ileti.neYapmali.length >= 2, `${kod}: adım adım`);
+      assert.ok(ileti.nereye?.ekran, `${kod}: gidilecek yer`);
+      assert.match(ileti.metin, /Verileriniz değişmedi/, `${kod}: güvence`);
+    }
+    assert.match(iletiler.devirUygulamaIletisi("disk-dolu", samples["disk-dolu"]).neOldu, /en az 3,00 GB boş yer gerekiyor, 512,00 MB var/);
+    assert.match(iletiler.devirUygulamaIletisi("degismez", samples.degismez).neOldu, /Arşivde Kesim Gününden Sonra Satır Yok, Tablo Sayıları, A, B ve C ve 2 denetim daha/);
+    assert.match(iletiler.devirUygulamaIletisi("devir-suruyor", samples["devir-suruyor"]).neOldu, /“002 · Örnek Ltd\.” şirketinde/);
+    assert.equal(iletiler.devirUygulamaIletisi("bilinmeyen-kod").kod, "beklenmeyen", "bilinmeyen kod → beklenmeyen");
+  });
+});
+
+describe("D4b tur 1 — dar işlevler (fiş defteri ve donmuş defter budaması)", () => {
+  const now = createClock({ time: "2027-01-05T10:00:00+03:00", fixed: true });
+  const post = (vouchers, date, key) => vouchers.post({ id: "u1", display_name: "Yönetici" }, { type: "manual", date, description: key, requestKey: `deneme-${key}`, lines: [{ account: "770", debit: 1000 }, { account: "500", credit: 1000 }] });
+  const fresh = () => {
+    const { db, store } = migrated();
+    const vouchers = createLedgerVouchers({ store, period: createPeriod({ store, now }), now, ownedAccounts: () => new Set() });
+    for (const [date, key] of [["2026-12-30", "a"], [K, "b"], [K, "c"], ["2027-01-01", "d"], ["2027-01-01", "e"]]) post(vouchers, date, key);
+    return { db, store };
+  };
+  it("pruneVouchersThrough keep 'after': ≤K fişler ve satırları gider, K+1 fişleri yazım sırasıyla kalır, izler BUDANMAZ, tetikleyiciler geri gelir; işlem dışında çağrılamaz", () => {
+    assert.ok(vouchersModule.pruneVouchersThrough, "dar işlev yok (eski kod)");
+    const { db, store } = fresh();
+    assert.throws(() => vouchersModule.pruneVouchersThrough(store, K), /yalnız veri tabanı işleminin içinde/);
+    const result = store.tx(() => vouchersModule.pruneVouchersThrough(store, K, { keep: "after" }));
+    assert.deepEqual(result, { ledger_vouchers: 3, ledger_voucher_lines: 6 });
+    assert.deepEqual(db.prepare("SELECT description AS d FROM ledger_vouchers ORDER BY rowid").all().map(row => row.d), ["d", "e"]);
+    assert.equal(db.prepare("SELECT COUNT(*) AS n FROM ledger_voucher_lines").get().n, 4);
+    assert.equal(db.prepare("SELECT COUNT(*) AS n FROM audit_events WHERE type = 'ledger.voucher.created'").get().n, 5, "izler kalır (C2 §11 kısıt (1))");
+    assert.throws(() => db.exec("DELETE FROM ledger_vouchers"), /ledger_vouchers|değiştirilemez|silinemez/i, "tetikleyiciler yeniden kuruldu");
+  });
+  it("pruneVouchersThrough keep 'through' (arşiv): yalnız K ve öncesi kalır (K günü iki fiş dahil)", () => {
+    assert.ok(vouchersModule.pruneVouchersThrough, "dar işlev yok (eski kod)");
+    const { db, store } = fresh();
+    store.tx(() => vouchersModule.pruneVouchersThrough(store, K, { keep: "through" }));
+    assert.deepEqual(db.prepare("SELECT description AS d FROM ledger_vouchers ORDER BY rowid").all().map(row => row.d), ["a", "b", "c"]);
+  });
+
+  it("pruneThrough: kilitli (K) dosyada donmuş satırlar ve koşular gider, kapsamı K olan tek satırsız koşu kalır; kilit izi tutar; açılış onarımı dokunmaz; tetikleyiciler geri gelir", async () => {
+    assert.ok(snapshotsModule.pruneThrough, "dar işlev yok (eski kod)");
+    const side = await boot({ now: { time: "2027-01-05T10:00:00+03:00", fixed: true } });
+    let copy;
+    try {
+      const a = (await must("cari", side.api.post("/api/workspace/accounts", { name: "Dondurma Carisi", type: "customer" }))).id;
+      await must("Borç Yaz", side.api.post(`/api/workspace/accounts/${a}/entries`, { kind: "debt", amount: "500", date: "2026-11-01", note: "Kasım" }));
+      await must("kilit", side.api.put("/api/admin/period-lock", { lockedUntil: K }));
+      copy = path.join(mkdtempSync(path.join(tmpdir(), "d4b1-dar-")), "kopya.sqlite");
+      side.server.app.db.exec(`VACUUM INTO '${copy.replaceAll("'", "''")}'`);
+    } finally {
+      await side.server.close();
+    }
+    const db = new DatabaseSync(copy);
+    try {
+      const store = createStore(db);
+      const before = db.prepare("SELECT COUNT(*) AS runs, (SELECT COUNT(*) FROM ledger_snapshots) AS rows FROM ledger_snapshot_runs").get();
+      assert.ok(before.runs >= 1 && before.rows >= 1, "ön koşul: donmuş satır var");
+      assert.throws(() => snapshotsModule.pruneThrough(store, K), /işleminin içinde/);
+      const result = store.tx(() => store.raw("test", () => {
+        db.prepare("DELETE FROM account_entries WHERE date <= ?").run(K);
+        return snapshotsModule.pruneThrough(store, K, { now });
+      }));
+      assert.equal(result.lines, before.rows);
+      const runs = db.prepare("SELECT kind, state, from_date AS f, through AS t, reason, line_count AS n, source_digest AS d, digest_version AS v FROM ledger_snapshot_runs").all().map(row => ({ ...row }));
+      assert.equal(runs.length, 1);
+      assert.deepEqual({ ...runs[0], d: "" }, { kind: "freeze", state: "done", f: "", t: K, reason: "devir", n: 0, d: "", v: LOCK_SQL_VERSION });
+      assert.equal(runs[0].d, lockDigestOf(store, K, { version: LOCK_SQL_VERSION }), "kilit izi budamadan sonraki veriden");
+      assert.equal(db.prepare("SELECT COUNT(*) AS n FROM ledger_snapshots").get().n, 0);
+      assert.equal(db.prepare("SELECT COUNT(*) AS n FROM audit_events WHERE type = 'ledger.snapshot.frozen' AND entity_id = ?").get(`ledger-snapshot-run:${result.run}`).n, 1, "dondurma izi");
+      assert.throws(() => db.exec("DELETE FROM ledger_snapshot_runs"), /silinemez/);
+      const { servicesFor } = await import("../server/lib/devir/devir-worker.mjs");
+      const services = servicesFor(store, "2027-01-05T07:00:00.000Z");
+      assert.equal(services.ledger.snapshots.coverage(), K);
+      assert.deepEqual(services.ledger.snapshots.repairOnOpen(), { action: "none", pending: false, damaged: false }, "açılış onarımı kapsamı indirmez");
+      const problems = services.ledger.snapshots.checks();
+      assert.equal(JSON.stringify(problems).includes("Kaynağı Değişti"), false, `kilit izi yanlış alarmı yok: ${JSON.stringify(problems).slice(0, 400)}`);
+    } finally {
+      db.close();
+    }
+  });
+});
