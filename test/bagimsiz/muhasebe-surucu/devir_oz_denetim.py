@@ -5,6 +5,8 @@
 
 Bozmalar (görev metni İş 3): vade (bir açık kalemin vadesi +1 gün) · isaret (bir carinin net / toplam satırının yönü ters) · sira (kapanış fişlerinin sırası değişir) ·
 aktarim (önceki yıl sonucu fişi çıkarılır) · kart (kapalı / ödenmiş kart listeden düşer) · ondenetim (durdurması gereken DURDURUR maddesi kaldırılır → devir geçer).
+SÜRÜCÜ BAKIMI 7: redkod (programın `kural-farki-kilit` maddesi tek nedenli okunur — ret nedenleri kümesi eşlemesi) · olayatla (yeni olay türü — hesapsiz_pos / donem_kilidi_ac /
+devir_kapanisi — atlanır) · kayitgunu (s140: K+1 Kayıt Tarihli Excel kartı bir gün kayar, maddesi K kapanışına eklenir).
 
 Kullanım: python3 -I devir_oz_denetim.py --kok <depo> --cikti <kos.mjs çıktı klasörü> [--tz UTC,Europe-Istanbul]
 Çıkış 0 yalnız bütün bozmalar her saat diliminde KIRMIZI ise. Sonda node:test biçiminde özet.
@@ -29,6 +31,10 @@ BOZMALAR = [
     ("aktarim", ["s47-m4-onceki-yil-kilitli", "s25-devir-onceki-yil-kg12"]),
     ("kart", ["s127-kd-kapali-odenmis-kart-devir", "s27-devir-yoldaki-supheli-evrak-taksit"]),
     ("ondenetim", ["s124a-kd-acilis-olabilir-onay-devir", "s125-kd-kural-farki-devir"]),
+    # SÜRÜCÜ BAKIMI 7 (görev metni İş 4): yeni red kodu eşlemesi bozulur · yeni olay türü atlanır · s140 sınıfında Kayıt Tarihi bir gün kayar.
+    ("redkod", ["s139a-kd2-kilit-K-fis-yeni-yila", "s148b-kd3-kilidi-ac-etkin-fis-kilit-K"]),
+    ("olayatla", ["s143a-kd2-hesapsiz-pos-devir-kapanissiz", "s139b-kd2-kilit-tamamen-acilir"]),
+    ("kayitgunu", ["s140-kd2-excel-kayit-tarihi-devir"]),
 ]
 
 
@@ -37,6 +43,7 @@ def kirmizi(fark):
     for r in fark["raporlar"].values():
         n += sum(1 for x in r["satirlar"] if any(c in str(x["sinif"]).split("/") for c in ("SINIFLANMADI", "P", "K", "R")))
     n += sum(1 for r in fark["redler"] if r["sonuc"] != "AYNI" and not r.get("sinif"))
+    n += sum(1 for x in fark["uygulanamayan"] if x.get("sinif") == "SINIFLANMADI")   # SÜRÜCÜ BAKIMI 7: atlanan olay
     return n
 
 
@@ -75,6 +82,7 @@ for tzdir in A.tz.split(","):
                     if any(c in str(x["sinif"]).split("/") for c in ("SINIFLANMADI", "P", "K", "R")):
                         yeni.append(f"{rad} {x['alan']}:{x['anahtar']}")
             yeni += [f"RED #{r['no']} {r['sonuc']}" for r in bozuk["redler"] if r["sonuc"] != "AYNI" and not r.get("sinif")]
+            yeni += [f"OLAY #{x['no']} {x['tur']} {x['durum']}" for x in bozuk["uygulanamayan"] if x.get("sinif") == "SINIFLANMADI"]
             sonuc = (ad, bozuk.get("bozma"), k0, k1, "KIRMIZI" if k1 > k0 else "YAKALANMADI", yeni[:6])
             break
         if sonuc is None:
