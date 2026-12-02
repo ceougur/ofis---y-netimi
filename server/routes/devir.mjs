@@ -27,7 +27,7 @@ import { ROOT_COMPANY_ID } from "../lib/companies.mjs";
 import { checkCutoff, DEVIR_OPTIONS } from "../lib/devir/plan.mjs";
 import { devirReportPdf, devirReportXlsx } from "../lib/devir/report.mjs";
 import { runPreview } from "../lib/devir/plan-worker.mjs";
-import { beklenmeyenHataIletisi, devirIletisi, devirTakasIletisi, devirUygulamaIletisi, DEVIR_TARGETS, onIzlemeBayatIletisi, onIzlemeReddiIletisi } from "../lib/devir/iletiler.mjs";
+import { bakimKapisiIletisi, beklenmeyenHataIletisi, devirIletisi, devirTakasIletisi, devirUygulamaIletisi, DEVIR_TARGETS, onIzlemeBayatIletisi, onIzlemeReddiIletisi } from "../lib/devir/iletiler.mjs";
 import { devirVeriSurumu } from "../lib/devir/plan-reader.mjs";
 import { cleanStaleWork, dataFileBytes, checkFreeSpace, isRunId, newRunId, SPACE_FACTOR, workDirOf } from "../lib/devir/apply.mjs";
 import { hashFile } from "../lib/devir/archives.mjs";
@@ -500,7 +500,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     };
     const step = async name => {
       entry.asama = `takas-${name}`;
-      hooks.izle?.(entry.asama);
+      await hooks.izle?.(entry.asama);
       if (hooks.takasKes === name) throw takasStop("takas-kesildi", {}, new Error(`takas kesintisi (${name}; YALNIZ TEST)`));
       // Süreç ölümü benzetimi: iş burada durur, hiçbir temizlik çalışmaz (test sunucuyu kapatıp aynı klasörlerle yeniden açar).
       if (hooks.takasOl === name) await new Promise(() => {});
@@ -533,7 +533,8 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       entry.uyarilar.push(devirTakasIletisi("yeniden-baslatma", { sirket: entry.label, yil: year, istendi }));
       return;
     }
-    busyCompanies?.set(company.id, `“${entry.label}” şirketinde yıl sonu devri yerine konuyor; birkaç saniye sonra yeniden deneyin.`);
+    // Meşgul: şirket örneği takas bitene kadar YENİDEN AÇILMAZ (okuma da 503 — açılan örnek canlı dosyayı tutar, Windows'ta takası düşürür). İleti bakım kapısınınki (dört alan).
+    busyCompanies?.set(company.id, bakimKapisiIletisi({ label: entry.label, reason: "devir" }).metin);
     try {
       await closeCompany?.(company.id);
       await step("kapat");
