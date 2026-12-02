@@ -14,6 +14,7 @@
   "Cari kâhini 34",
   "Mahsup Et sınırı (soru)",
   "Cari kâhini 35",
+  "K1–K5 birleşik tur",
   "AYRIŞTIRILMADI"
  ],
  "kayitlar": [
@@ -4432,8 +4433,8 @@
    "program": 0,
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50) · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c))",
-   "paket": "Ç7b",
-   "not": "kseml ayrımı: S234 kart küçülmesi (§36 Y24-); kilitsiz varyantta ve v2.5.0'da da aynı (kseml-v71, kseml-v71-v250) — BAŞ MİMAR"
+   "paket": "K1–K5 birleşik tur",
+   "not": "2.5.2 ayrımı (2.5.1 BM-KS-2): kilit paketi tur 2 kodunda yeniden koşuldu (02.12, iki TZ bayt bayt aynı; kanıt docs/kanit/2026-12-02/ana-yk1/yk1-d71-kilit2-*) — fark SÜRÜYOR (kapanan 0, yeni 0); kartın gösterdiği Toplam / Ödenen (Kalan iki tarafta aynı) → K1–K5 birleşik tur; para kuralı gerekirse ders 43 sorusu o turda. Önceki not: kseml ayrımı: S234 kart küçülmesi (§36 Y24-); kilitsiz varyantta ve v2.5.0'da da aynı (kseml-v71, kseml-v71-v250) — BAŞ MİMAR"
   },
   {
    "senaryo": "d71-c5c-mahsup-kilit-komsular",
@@ -4442,8 +4443,8 @@
    "program": 30000,
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "B1.3 kart tutarı = tablodaki kalan · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c))",
-   "paket": "Ç7b",
-   "not": "kseml ayrımı: S234 kart küçülmesi (§36 Y24-); kilitsiz varyantta ve v2.5.0'da da aynı (kseml-v71, kseml-v71-v250) — BAŞ MİMAR"
+   "paket": "K1–K5 birleşik tur",
+   "not": "2.5.2 ayrımı (2.5.1 BM-KS-2): kilit paketi tur 2 kodunda yeniden koşuldu (02.12, iki TZ bayt bayt aynı; kanıt docs/kanit/2026-12-02/ana-yk1/yk1-d71-kilit2-*) — fark SÜRÜYOR (kapanan 0, yeni 0); kartın gösterdiği Toplam / Ödenen (Kalan iki tarafta aynı) → K1–K5 birleşik tur; para kuralı gerekirse ders 43 sorusu o turda. Önceki not: kseml ayrımı: S234 kart küçülmesi (§36 Y24-); kilitsiz varyantta ve v2.5.0'da da aynı (kseml-v71, kseml-v71-v250) — BAŞ MİMAR"
   },
   {
    "senaryo": "d71-c5c-mahsup-kilit-komsular",
@@ -4505,8 +4506,8 @@
    "program": 0,
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50) · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c))",
-   "paket": "Ç7b",
-   "not": "kseml ayrımı: S234 kart küçülmesi (§36 Y24-); kilitsiz varyantta ve v2.5.0'da da aynı (kseml-v71, kseml-v71-v250) — BAŞ MİMAR"
+   "paket": "K1–K5 birleşik tur",
+   "not": "2.5.2 ayrımı (2.5.1 BM-KS-2): kilit paketi tur 2 kodunda yeniden koşuldu (02.12, iki TZ bayt bayt aynı; kanıt docs/kanit/2026-12-02/ana-yk1/yk1-d71-kilit2-*) — fark SÜRÜYOR (kapanan 0, yeni 0); kartın gösterdiği Toplam / Ödenen (Kalan iki tarafta aynı) → K1–K5 birleşik tur; para kuralı gerekirse ders 43 sorusu o turda. Önceki not: kseml ayrımı: S234 kart küçülmesi (§36 Y24-); kilitsiz varyantta ve v2.5.0'da da aynı (kseml-v71, kseml-v71-v250) — BAŞ MİMAR"
   },
   {
    "senaryo": "d71-c5c-mahsup-kilit-komsular",
@@ -4515,8 +4516,8 @@
    "program": 30000,
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "B1.3 kart tutarı = tablodaki kalan · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c))",
-   "paket": "Ç7b",
-   "not": "kseml ayrımı: S234 kart küçülmesi (§36 Y24-); kilitsiz varyantta ve v2.5.0'da da aynı (kseml-v71, kseml-v71-v250) — BAŞ MİMAR"
+   "paket": "K1–K5 birleşik tur",
+   "not": "2.5.2 ayrımı (2.5.1 BM-KS-2): kilit paketi tur 2 kodunda yeniden koşuldu (02.12, iki TZ bayt bayt aynı; kanıt docs/kanit/2026-12-02/ana-yk1/yk1-d71-kilit2-*) — fark SÜRÜYOR (kapanan 0, yeni 0); kartın gösterdiği Toplam / Ödenen (Kalan iki tarafta aynı) → K1–K5 birleşik tur; para kuralı gerekirse ders 43 sorusu o turda. Önceki not: kseml ayrımı: S234 kart küçülmesi (§36 Y24-); kilitsiz varyantta ve v2.5.0'da da aynı (kseml-v71, kseml-v71-v250) — BAŞ MİMAR"
   },
   {
    "senaryo": "d71-c5c-mahsup-kilit-komsular",
@@ -4585,8 +4586,8 @@
    "program": 0,
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50) · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c))",
-   "paket": "Ç7b",
-   "not": "kseml ayrımı: S234 kart küçülmesi (§36 Y24-); kilitsiz varyantta ve v2.5.0'da da aynı (kseml-v71, kseml-v71-v250) — BAŞ MİMAR"
+   "paket": "K1–K5 birleşik tur",
+   "not": "2.5.2 ayrımı (2.5.1 BM-KS-2): kilit paketi tur 2 kodunda yeniden koşuldu (02.12, iki TZ bayt bayt aynı; kanıt docs/kanit/2026-12-02/ana-yk1/yk1-d71-kilit2-*) — fark SÜRÜYOR (kapanan 0, yeni 0); kartın gösterdiği Toplam / Ödenen (Kalan iki tarafta aynı) → K1–K5 birleşik tur; para kuralı gerekirse ders 43 sorusu o turda. Önceki not: kseml ayrımı: S234 kart küçülmesi (§36 Y24-); kilitsiz varyantta ve v2.5.0'da da aynı (kseml-v71, kseml-v71-v250) — BAŞ MİMAR"
   },
   {
    "senaryo": "d71-c5c-mahsup-kilit-komsular",
@@ -4595,8 +4596,8 @@
    "program": 30000,
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "B1.3 kart tutarı = tablodaki kalan · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c))",
-   "paket": "Ç7b",
-   "not": "kseml ayrımı: S234 kart küçülmesi (§36 Y24-); kilitsiz varyantta ve v2.5.0'da da aynı (kseml-v71, kseml-v71-v250) — BAŞ MİMAR"
+   "paket": "K1–K5 birleşik tur",
+   "not": "2.5.2 ayrımı (2.5.1 BM-KS-2): kilit paketi tur 2 kodunda yeniden koşuldu (02.12, iki TZ bayt bayt aynı; kanıt docs/kanit/2026-12-02/ana-yk1/yk1-d71-kilit2-*) — fark SÜRÜYOR (kapanan 0, yeni 0); kartın gösterdiği Toplam / Ödenen (Kalan iki tarafta aynı) → K1–K5 birleşik tur; para kuralı gerekirse ders 43 sorusu o turda. Önceki not: kseml ayrımı: S234 kart küçülmesi (§36 Y24-); kilitsiz varyantta ve v2.5.0'da da aynı (kseml-v71, kseml-v71-v250) — BAŞ MİMAR"
   },
   {
    "senaryo": "d71-c5c-mahsup-kilit-komsular",
