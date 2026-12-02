@@ -2156,7 +2156,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       period?.assertOpen(date, what);
       return "";
     } catch (error) {
-      if (error?.extra?.code === "period-locked") return error.message;
+      // 2.5.2 D4a tur 1: devir tabanı (409 devir-closed) da formun sorunudur (iletisi kullanıcıya aynen).
+      if (error?.extra?.code === "period-locked" || error?.extra?.code === "devir-closed") return error.message;
       throw error;
     }
   }

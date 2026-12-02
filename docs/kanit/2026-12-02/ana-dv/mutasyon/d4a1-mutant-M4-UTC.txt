@@ -1,0 +1,86 @@
+TAP version 13
+# Subtest: D4a tur 1 — uzmanın ilk kabul testi (ekran / rapor) + S-UZ-1 + devir satırı koruması
+    # Subtest: ön koşul (veri tabanı, ders 3): devirli dosyada ≤K satır yok; açılış satırları devir_run ile; 02.01 tahsilat aynen; taban 31.12.2026
+    ok 1 - ön koşul (veri tabanı, ders 3): devirli dosyada ≤K satır yok; açılış satırları devir_run ile; 02.01 tahsilat aynen; taban 31.12.2026
+      ---
+      duration_ms: 2.030401
+      type: 'test'
+      ...
+    # Subtest: uzman: güncel açık bakiye 5.000 (cari kartı) — devirli = devirsiz
+    ok 2 - uzman: güncel açık bakiye 5.000 (cari kartı) — devirli = devirsiz
+      ---
+      duration_ms: 9.639055
+      type: 'test'
+      ...
+    # Subtest: uzman: Ocak tahsilatı 1.000 — Cari Bazında Tahsilat (ekran = PDF = Excel), açılış dahil DEĞİL; devirli = devirsiz
+    ok 3 - uzman: Ocak tahsilatı 1.000 — Cari Bazında Tahsilat (ekran = PDF = Excel), açılış dahil DEĞİL; devirli = devirsiz
+      ---
+      duration_ms: 53.149545
+      type: 'test'
+      ...
+    # Subtest: uzman: Cari Listesi'nin Tahsilat Dönemi (Bu Ay) 1.000 — açılış dahil DEĞİL; devirli = devirsiz
+    ok 4 - uzman: Cari Listesi'nin Tahsilat Dönemi (Bu Ay) 1.000 — açılış dahil DEĞİL; devirli = devirsiz
+      ---
+      duration_ms: 6.622862
+      type: 'test'
+      ...
+    # Subtest: uzman: yaşlandırma raporunda faturanın ASIL vadesi — Vade Gecikme 16 gün (20.12.2026 → 05.01.2027), 1–30 gün 5.000; devirli = devirsiz (ekran = PDF = Excel)
+    ok 5 - uzman: yaşlandırma raporunda faturanın ASIL vadesi — Vade Gecikme 16 gün (20.12.2026 → 05.01.2027), 1–30 gün 5.000; devirli = devirsiz (ekran = PDF = Excel)
+      ---
+      duration_ms: 37.455257
+      type: 'test'
+      ...
+    # Subtest: DEVİRLİ = DEVİRSİZ (Ocak): satış / tahsilat / ödeme ve Kasa / banka raporlarının özeti
+    ok 6 - DEVİRLİ = DEVİRSİZ (Ocak): satış / tahsilat / ödeme ve Kasa / banka raporlarının özeti
+      ---
+      duration_ms: 58.290695
+      type: 'test'
+      ...
+    # Subtest: devir satırı korunur (409 devir-row, DEVİR NEDEN DURDU iletisi): cari açılış satırı düzeltilemez / silinemez; veri tabanı aynen
+    ok 7 - devir satırı korunur (409 devir-row, DEVİR NEDEN DURDU iletisi): cari açılış satırı düzeltilemez / silinemez; veri tabanı aynen
+      ---
+      duration_ms: 7.318609
+      type: 'test'
+      ...
+    # Subtest: banka: açılış günü K+1 (01.01.2027), devir açılışı Açılışı Düzelt ile değişmez; devirden SONRA açılan hesabın kendi açılışı düzeltilir
+    not ok 8 - banka: açılış günü K+1 (01.01.2027), devir açılışı Açılışı Düzelt ile değişmez; devirden SONRA açılan hesabın kendi açılışı düzeltilir
+      ---
+      duration_ms: 12.604994
+      type: 'test'
+      location: '/dev/shm/sa-dv-mut/test/devir-d4a1-uzman.test.mjs:134:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"account":{"id":"bacc-6f19c73e-bc90-4206-ada5-577a34c4fbca","code":"ZIR-TL","gl":"102","glSub":"102.01","kind":"demand","kindLabel":"Vadesiz","bankName":"Ziraat Bankası","name":"Ana TL Hesabı","label":"Ziraat Bankası · Ana TL Hesabı","currency":"TRY","iban":"","ibanText":"","accountNo":"","branchNa
+        
+        200 !== 409
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 409
+      actual: 200
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/sa-dv-mut/test/devir-d4a1-uzman.test.mjs:138:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..8
+not ok 1 - D4a tur 1 — uzmanın ilk kabul testi (ekran / rapor) + S-UZ-1 + devir satırı koruması
+  ---
+  duration_ms: 1174.213817
+  type: 'suite'
+  location: '/dev/shm/sa-dv-mut/test/devir-d4a1-uzman.test.mjs:18:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 8
+# suites 1
+# pass 7
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1594.52463

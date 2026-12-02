@@ -1,0 +1,38 @@
+{
+  "ad": "d4b1-komsu-p4-UTC",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/mutabakat-cekirdek.test.mjs test/nakit-akis-ileri-tarihli-yol.test.mjs test/nakit-akis-kasa-mm6.test.mjs test/names.test.mjs test/numara-silinen-tarih-244.test.mjs test/obligation-input-250.test.mjs test/odeme-yolu-222.test.mjs test/personel-ozluk-244.test.mjs test/plan-case-link.test.mjs test/plan-transfer.test.mjs test/plans.test.mjs test/pos-komisyon-satis-gunu-250.test.mjs test/pos-komisyon-v249-250.test.mjs test/projeksiyon-vade-246.test.mjs test/rapor-220.test.mjs test/rapor-230-iz5.test.mjs test/rapor-tablodaki-kisiler-244.test.mjs test/rapor-tablodaki-kisiler-f1.test.mjs test/raporlar-209.test.mjs test/raporlar-210-banka.test.mjs test/raporlar-224.test.mjs test/raporlar-230-banka.test.mjs test/s127-tek-kez-250.test.mjs test/s160-iptal-yollari-250.test.mjs test/s160-kilitli-tahsilat-bagi-250.test.mjs test/s223-turkce-ad-eslesme-250.test.mjs test/s229-acik-fatura-kart-payi-250.test.mjs test/s231-grup-adi-turkce-250.test.mjs test/sema-kapisi-bs7.test.mjs test/sessions.test.mjs test/silinenler-donem-kilidi-244.test.mjs test/sirket-pencere-221.test.mjs test/sirket-siniri-225.test.mjs test/sirketler-217.test.mjs test/stok-alis-iadesi-246.test.mjs test/supheli-230-elestirmen.test.mjs test/supheli-230-karar.test.mjs test/supheli-230-kontrol2.test.mjs test/supheli-230-yargic.test.mjs test/supheli-240-k4-iptal.test.mjs test/supheli-degersiz-hiz-m2t2-251.test.mjs test/supheli-degersiz-iptal-iade-m2t2-251.test.mjs test/supheli-degersiz-m2t3-251.test.mjs test/supheli-degersiz-m2t4-251.test.mjs test/supheli-degersiz-m2t5-251.test.mjs test/supheli-degersiz-m2t6-251.test.mjs test/supheli-degersiz-s264-250.test.mjs test/supheli-degersiz-siniri-m2-251.test.mjs test/supheli-etiket-pay-250.test.mjs test/supheli-ileti-b8-250.test.mjs test/supheli-kuyruk-defter-250.test.mjs test/t3hiz-esdegerlik-250.test.mjs test/tabela-adi-245.test.mjs test/tablo-borc-dosya-u2.test.mjs test/tablo-borc-r31e.test.mjs test/tablo-raporlari-u3-244.test.mjs test/tablodan-aktar-244.test.mjs test/takvim-govde-250.test.mjs test/trash.test.mjs test/tyk-250.test.mjs test/tyk-api-250.test.mjs test/tyk-birlesik8-ekranlar-250.test.mjs test/tyk-birlesik8-iade-250.test.mjs test/tyk-goc-249-250.test.mjs test/tyk-iade-geri-odeme-ud3-250.test.mjs test/tyk-kapanis-250.test.mjs test/tyk-kapanis-dis-250.test.mjs test/tyk-kilit-taksitli-250.test.mjs test/tyk-onbellek-250.test.mjs test/tyk-son-250.test.mjs test/tyk-tur2a-250.test.mjs test/tyk-tur2b1-250.test.mjs test/tyk-tur2b2-250.test.mjs test/ui-tur-a-249.test.mjs test/update-flow.test.mjs test/upgrade-identity.test.mjs test/ux18-cek-fatura-244.test.mjs test/vade-takip-gecikmis-b8-250.test.mjs test/vade-takip-gecikmis-b8b-250.test.mjs test/vade-takip-kaynak-yetki-210.test.mjs test/vade-takip-soz-b7-250.test.mjs test/whatsapp-b3-goc-249.test.mjs test/whatsapp-b3-pdf-249.test.mjs test/whatsapp-elle-alici-249.test.mjs test/whatsapp-onizleme-olcek-248.test.mjs test/whatsapp-q1-tum-kisi-donemi-248.test.mjs test/whatsapp-q2-yine-de-gonder-kabul-248.test.mjs test/whatsapp-t2-6-248.test.mjs test/whatsapp-w3-ekstre-248.test.mjs test/whatsapp-we-webhook-bilgisi-250.test.mjs test/yaslandirma-carisiz-evrak-250.test.mjs test/yedek-220-inceleme.test.mjs test/yedek-220.test.mjs test/yedek-denetim-221.test.mjs test/yevmiye-sira-244.test.mjs",
+  "commit": "4b4dd6255fb8934c1975e6b9682231269106b0e9",
+  "dal": "worktree-agent-a9dd083dc97ee9662",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-02T15:28:41.379Z",
+  "sure_sn": 563,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 1049,
+    "gecen": 1048,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.4.9 B3 — dondurulmuş PDF ayrı tabloda: davranış aynı, iş satırında boşluk yok › T8 kaynak tarama: wa_jobs.pdf_blob yalnız göç dosyasında anılır (yazım da okuma da yok; CRLF bilen)",
+      "konum": "test/whatsapp-b3-pdf-249.test.mjs:223:3",
+      "hata": "pdf_blob göç dışında anılıyor (PDF wa_job_pdfs'te durur): server/lib/devir/apply.mjs:241 · + actual - expected · + [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/kanit/2026-12-02/d4b1-komsu-p4-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a9dd083dc97ee9662",
+  "ham_cikti_sha256": "ba8dfd3c510710ef969b9594fc6a4251ab64a4d0c0fb9d6aafc3647c94fdc82f",
+  "ham_cikti_bayt": 437582
+}

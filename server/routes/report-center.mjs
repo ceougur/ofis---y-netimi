@@ -237,6 +237,10 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
   const admin = { id: "", role: "admin" };
 
   // ---------- Ortak yardımcılar ----------
+  // 2.5.2 D4a tur 1 — S-UZ-1 = A: devir açılış satırlarının cari defter satır kimlikleri (lib/accounts.mjs accountLedger: cari hareketi = kimliği, taksit hareketi = 'plan-entry:<kimlik>').
+  // TEK sorgu (kısmi dizinler idx_*_devir_run; ders 47) — devirsiz dosyada boş küme.
+  const devirLineIds = () =>
+    new Set(store.all("SELECT id FROM account_entries WHERE devir_run <> '' UNION ALL SELECT 'plan-entry:' || id FROM plan_entries WHERE devir_run <> ''").map(row => row.id));
   const rangeOf = (query, preset) => {
     const named = presetRange(query.preset || preset, today());
     const from = query.from || named?.from || "";
@@ -1879,13 +1883,15 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
       build(query) {
         const range = rangeOf(query, "thisYear");
         const ledgers = accounts().allLedgers();
+        // 2.5.2 D4a tur 1 — S-UZ-1 = A: devir açılış satırları (devir_run dolu) tahsilat raporuna GİRMEZ (yalnız bakiyede); Excel açılışı (devir_run boş) 03.10 kuralıyla AYNEN.
+        const devirLines = devirLineIds();
         const list = [];
         const total = { cash: 0, plan: 0, cheque: 0, opening: 0, all: 0 };
         for (const account of ledgers.accounts) {
           if (query.type && TYPE_TEXT[query.type] && account.type !== query.type) continue;
           const row = { account, cash: 0, plan: 0, cheque: 0, opening: 0, count: 0, last: "" };
           for (const line of ledgers.lines.get(account.id) || []) {
-            if (!inRange(line.date, range) || !(line.credit > 0)) continue;
+            if (!inRange(line.date, range) || !(line.credit > 0) || devirLines.has(line.id)) continue;
             // Açılış (devir): Excel'den yüklenen taksit kartının "Ödenen" kısmı (programa girmeden önce alınmış, Kasa dışı).
             // v2.0.20 (kullanıcı: "hepsini toplasın"): kendi kolonunda görünür ve Toplam'a dahildir; tarihi yükleme günüdür.
             let key = "";
@@ -2604,9 +2610,10 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
         const list = store.all(
           `SELECT e.date, e.kind, e.amount, e.note, e.receipt_no AS receiptNo, e.cheque_id AS chequeId, e.opening, p.name AS planName, COALESCE(a.name, '') AS accountName, i.seq, e.item_id AS itemId, COALESCE(u.display_name, '') AS actorName
            FROM plan_entries e JOIN plans p ON p.id = e.plan_id AND p.deleted_at IS NULL LEFT JOIN accounts a ON a.id = p.account_id LEFT JOIN plan_items i ON i.id = e.item_id LEFT JOIN users u ON u.id = e.created_by
-           WHERE (? = '' OR e.date >= ?) AND (? = '' OR e.date <= ?) ORDER BY e.date, e.created_at`,
+           WHERE e.devir_run = '' AND (? = '' OR e.date >= ?) AND (? = '' OR e.date <= ?) ORDER BY e.date, e.created_at`,
           range.from, range.from, range.to, range.to,
         );
+        // 2.5.2 D4a tur 1 — S-UZ-1 = A: yıl sonu devrinin taksit kartı açılışı (devir_run dolu) bu rapora GİRMEZ; Excel'den yüklenen açılış (devir_run boş) aşağıdaki kuralla AYNEN.
         // Açılış (devir, v2.0.8): programa girmeden önce ödenmiş kısım (Excel'den yüklenen "Ödenen"). Kasa'ya hiç girmedi.
         // v2.0.20 (kullanıcı: "hepsini toplasın raporlar da"): ayrı kalemde görünür VE toplam tahsil edilene dahildir.
         const total = { in: 0, out: 0, opening: 0 };

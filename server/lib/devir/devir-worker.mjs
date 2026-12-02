@@ -1,0 +1,177 @@
+// 2.5.2 D4b TUR 1 — devri UYGULAYAN iş parçacığı: KOPYADA ÜRET → DOĞRULA (docs/devir/D3-D4-TASARIM.md §4.1 adım 3–7, §4.11; tasarım notu docs/devir/2.5.2-DEVAM/d4b1-tasarim.md).
+// Ana iş parçacığı (routes/devir.mjs) bakım kipini açar, devir yedeğini alır, boş alanı denetler ve bu iş parçacığını başlatır; bütün kopya / budama / açılış / değişmez işi BURADA, iki
+// çalışma dosyasının KENDİ bağlantılarında yapılır (ana iş parçacığı tek büyük işlem açmaz; olay döngüsü tutulmaz). Canlı dosya yalnız salt okunur bağlantıyla, yalnız VACUUM INTO için
+// açılır — yazılmaz. Aşama iletileri { type: "progress", asama }; sonuç { type: "result", ok, sonuc } ya da { ok: false, neden: { kod, ayrinti } } / { ok: false, error }.
+// Bütün bağlantılar her yolda kapanır (Windows: çalışma klasörünü ana iş parçacığı siler — açık tutamak kalmamalı, ders 48).
+// YALNIZ TEST: workerData.test { kes: aşama (o noktada iş parçacığı ölür — kesinti benzetimi; temizlik çalışmaz), diskDolu: aşama (o noktada SQLITE_FULL), bozGeri: aşama ("degismez":
+// değişmezden önce yeni yıl kopyasında bir kasa satırının tutarı değiştirilir — değişmez denetiminin dişi) }. Üretimde verilmez.
+import { isMainThread, parentPort, workerData } from "node:worker_threads";
+import { createClock } from "../clock.mjs";
+import { createStore, openDatabase } from "../db.mjs";
+import { createIntegrity } from "../integrity.mjs";
+import { createMoneyLines } from "../bank/money-lines.mjs";
+import { createBank } from "../bank/post.mjs";
+import { createPeriod } from "../period.mjs";
+import { createRouter } from "../router.mjs";
+import { registerAccountRoutes } from "../../routes/accounts.mjs";
+import { registerLedgerRoutes } from "../../routes/ledger.mjs";
+import { registerPlanRoutes } from "../../routes/plans.mjs";
+import { registerStockRoutes } from "../../routes/stock.mjs";
+import { runPreview } from "./plan-worker.mjs";
+import { balancesOf, floorRowsOf, makeWorkCopies, measureInvariants, prepareArchive, pruneNewYear, tableCountsOf, writeOpenings } from "./apply.mjs";
+
+export const DEVIR_STEPS = Object.freeze(["kip", "yedek", "alan", "kopya", "plan", "arsiv", "yeni-yil", "degismez"]);
+
+/** Bir kopyanın hizmetleri (lib/integrity-scan-worker.mjs kurulumunun aynısı; yazılabilir bağlantı, arka plan yazıcısı yok). */
+export function servicesFor(store, time, { bank = false } = {}) {
+  const now = createClock({ time, fixed: true });
+  const router = createRouter();
+  const services = {};
+  const context = { store, now, audit: () => {}, events: null, trash: null, auth: null, bank: null, config: {}, canWriteInBackground: () => true };
+  services.period = createPeriod({ store, now });
+  services.money = createMoneyLines(store);
+  services.plans = registerPlanRoutes(router, { ...context, period: services.period, accounts: () => services.accounts, cheques: () => null, invoices: () => null });
+  services.accounts = registerAccountRoutes(router, { ...context, period: services.period, plans: () => services.plans, cheques: () => null });
+  services.stock = registerStockRoutes(router, { ...context, period: services.period, accounts: () => services.accounts, plans: () => services.plans });
+  services.ledger = registerLedgerRoutes(router, { ...context, period: services.period, accounts: () => services.accounts, integrity: () => null, money: services.money });
+  services.integrity = createIntegrity({ store, ledger: () => services.ledger, accounts: () => services.accounts, stock: () => services.stock, plans: () => services.plans, period: () => services.period, money: () => services.money, now });
+  if (bank) services.bank = createBank({ store, now });
+  services.now = now;
+  return services;
+}
+
+const diskFull = step => Object.assign(new Error(`database or disk is full (${step})`), { code: "SQLITE_FULL", devirNeden: "disk-dolu" });
+const stop = (kod, ayrinti = null) => Object.assign(new Error(kod), { devirNeden: kod, ayrinti });
+
+/** Kopyada üret → doğrula (adım 3–7). Dönüş: sonuç nesnesi (JSON). Hata: devirNeden alanlı Error (çağıran nedeni iletiye çevirir). */
+export function runApplyDry({ livePath, workDir, job, time, previewStamp = "", runId, user, companyId = "", test = {}, progress = () => {} }) {
+  const step = name => {
+    progress(name);
+    if (test?.kes === name) process.exit(7);
+    if (test?.diskDolu === name) throw diskFull(name);
+  };
+  const timings = {};
+  let lap = performance.now();
+  const mark = name => {
+    timings[name] = Math.round(performance.now() - lap);
+    lap = performance.now();
+  };
+  const opened = [];
+  const open = (file, readOnly = false) => {
+    const db = openDatabase(file, { readOnly });
+    opened.push(db);
+    return db;
+  };
+  const close = db => {
+    try {
+      db?.close();
+    } catch {
+      // zaten kapalı
+    }
+  };
+  try {
+    // 3. TEK tutarlı kopya, iki çalışma dosyası.
+    const files = makeWorkCopies({ livePath, workDir, openReadOnly: file => open(file, true) });
+    mark("kopya");
+    step("kopya");
+    // 4. Kopyada plan yeniden (D3'ün AYNI işlevi; salt okunur) + budamadan ÖNCEKİ ölçüler (canlının tutarlı kopyası).
+    const pristineDb = open(files.yeniYil, true);
+    const pristine = createStore(pristineDb);
+    const ps = servicesFor(pristine, time);
+    let preview;
+    let live;
+    pristineDb.exec("BEGIN");
+    try {
+      preview = runPreview({ store: pristine, ledger: ps.ledger, job });
+      const entries = ps.ledger.build();
+      live = {
+        balances: balancesOf(entries),
+        balancesK: balancesOf(entries, { to: job.K }),
+        counts: tableCountsOf(pristine, job.K),
+        stockQty: new Map(pristine.all("SELECT item_id AS urun, CAST(ROUND(SUM(CASE kind WHEN 'in' THEN qty ELSE -qty END) * 1000) AS INTEGER) AS q FROM stock_moves WHERE date <= ? GROUP BY item_id", job.K).map(row => [row.urun, Number(row.q) || 0])),
+        lock: ps.period.lockedUntil() || "",
+        floorRows: floorRowsOf(pristine, job.K),
+      };
+    } finally {
+      pristineDb.exec("COMMIT");
+      close(pristineDb);
+    }
+    mark("plan");
+    const plan = preview.plan;
+    if (previewStamp && plan.meta.veriSurumu !== previewStamp) throw stop("on-izleme-bayat", { onceki: previewStamp, simdiki: plan.meta.veriSurumu });
+    // test.olcumOnDenetimAtla: YALNIZ HIZ ÖLÇÜMÜ (ana oturumun 100 bin satırlık eğitim verisi ön denetimde durabilir; uçlar bu alanı HİÇ vermez — routes/devir.mjs yalnız kes / diskDolu / boz).
+    if (preview.onDenetim?.durdurur?.length && !test?.olcumOnDenetimAtla) throw stop("on-denetim", { iletiler: preview.onDenetim.durdurur });
+    step("plan");
+    const at = new Date(time).toISOString();
+    // 5. Arşiv kopyası.
+    const arsivDb = open(files.arsiv);
+    const arsivStore = createStore(arsivDb);
+    const as = servicesFor(arsivStore, time);
+    const arsivSonuc = prepareArchive(arsivStore, as, { K: job.K, plan, runId, companyId, user, at });
+    mark("arsiv");
+    step("arsiv");
+    // 6. Yeni yıl kopyası (TEK işlem).
+    const yeniDb = open(files.yeniYil);
+    const yeniStore = createStore(yeniDb);
+    const ys = servicesFor(yeniStore, time, { bank: true });
+    ys.floorRows = live.floorRows;
+    const yeniSonuc = yeniStore.tx(() =>
+      yeniStore.raw("devir.apply.yeni-yil", () => {
+        const budama = pruneNewYear(yeniStore, job.K, plan);
+        if (test?.diskDolu === "budama") throw diskFull("budama");
+        const yazim = writeOpenings(yeniStore, ys, { K: job.K, plan, runId, user, at, liveLock: live.lock });
+        return { budama, ...yazim };
+      }),
+    );
+    mark("yeni-yil");
+    step("yeni-yil");
+    // YALNIZ TEST: değişmez denetiminin dişi (kopyada bir açılış satırı bozulur).
+    if (test?.boz === "kasa") yeniStore.raw("test.boz", () => yeniStore.run("UPDATE cash_entries SET amount = amount + 1 WHERE devir_run <> ''"));
+    if (test?.boz === "arsiv") arsivStore.raw("test.boz", () => arsivStore.run("UPDATE cash_entries SET amount = amount + 1 WHERE rowid = (SELECT MAX(rowid) FROM cash_entries)"));
+    // 7. Değişmezler (iki kopyada).
+    const writtenRows = {};
+    for (const table of ["account_entries", "cash_entries", "stock_moves", "plan_entries", "fin_events", "cheque_events"]) writtenRows[table] = Number(yeniStore.get(`SELECT COUNT(*) AS n FROM ${table} WHERE devir_run = ?`, runId).n) || 0;
+    writtenRows.bank_lines = Number(yeniStore.get("SELECT COUNT(*) AS n FROM bank_lines WHERE event_id IN (SELECT id FROM fin_events WHERE devir_run = ?)", runId).n) || 0;
+    const measure = (store, services) => {
+      store.db.exec("BEGIN");
+      try {
+        return { store, entries: services.ledger.build(), period: services.period, snapshots: services.ledger.snapshots, integrity: services.integrity.run() };
+      } finally {
+        store.db.exec("COMMIT");
+      }
+    };
+    const degismezler = measureInvariants({ K: job.K, plan, live, arsiv: measure(arsivStore, as), yeniYil: measure(yeniStore, ys), writtenRows });
+    mark("degismez");
+    step("degismez");
+    // Arşivin günlük kipi DELETE (tek dosya; tasarım §4.1 adım 5).
+    arsivDb.exec("PRAGMA journal_mode = DELETE");
+    const bozuk = degismezler.filter(row => row.kabul && !row.ok);
+    const sonuc = {
+      calisma: runId,
+      plan: { veriSurumu: plan.meta.veriSurumu, K: plan.meta.K, acilisGunu: plan.meta.acilisGunu, secenek: plan.meta.secenek },
+      arsiv: arsivSonuc,
+      yeniYil: yeniSonuc,
+      tablolar: { canli: live.counts },
+      degismezler,
+      sureler: timings,
+    };
+    if (bozuk.length) throw stop("degismez", { degismezler: bozuk, sonuc });
+    return sonuc;
+  } finally {
+    for (const db of opened) close(db);
+  }
+}
+
+if (!isMainThread && workerData?.devirUygula) {
+  let reply;
+  try {
+    const sonuc = runApplyDry({ ...workerData, progress: asama => parentPort.postMessage({ type: "progress", asama }) });
+    reply = { type: "result", ok: true, json: JSON.stringify(sonuc) };
+  } catch (error) {
+    const kod = error?.devirNeden || (error?.code === "SQLITE_FULL" || /disk is full|ENOSPC/i.test(String(error?.message || "")) ? "disk-dolu" : "");
+    reply = kod
+      ? { type: "result", ok: false, neden: { kod, ayrinti: error?.ayrinti ? JSON.parse(JSON.stringify(error.ayrinti)) : null }, message: String(error?.message || "") }
+      : { type: "result", ok: false, status: Number(error?.status) || 500, code: error?.code || "", message: String(error?.message || error), stack: String(error?.stack || "") };
+  }
+  parentPort.postMessage(reply);
+}

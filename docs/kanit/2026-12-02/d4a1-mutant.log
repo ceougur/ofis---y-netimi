@@ -1,0 +1,14 @@
+M1 taban reddi kalksın {"UTC": [true, 5], "Europe/Istanbul": [true, 5]}
+M2 devir satırı düzenlenebilsin (koruma etkisiz) {"UTC": [true, 4], "Europe/Istanbul": [true, 4]}
+M3 çek devir olayının adı kaybolsun {"UTC": [true, 1], "Europe/Istanbul": [true, 1]}
+M4 banka devir açılışı düzeltilebilsin {"UTC": [true, 1], "Europe/Istanbul": [true, 1]}
+M5 Cari Bazında Tahsilat devir açılışını içersin {"UTC": [true, 1], "Europe/Istanbul": [true, 1]}
+M6 Cari Listesi dönem tahsilatı devir açılışını içersin {"UTC": [true, 1], "Europe/Istanbul": [true, 1]}
+M7 Taksit Tahsilatları devir açılışını içersin {"UTC": [true, 2], "Europe/Istanbul": [true, 2]}
+M8 Kasa raporu devir açılışını dönem girişi saysın {"UTC": [true, 2], "Europe/Istanbul": [true, 2]}
+M9 yaşlandırma devir kalemini K+1 günüyle yaşlandırsın {"UTC": [true, 1], "Europe/Istanbul": [true, 1]}
+M10 göç 55 rowid'leri korumasın {"UTC": [true, 1], "Europe/Istanbul": [true, 1]}
+M11 fiş defteri tabanı denetlemesin {"UTC": [true, 1], "Europe/Istanbul": [true, 1]}
+M12 stok hareketi düzeltmesinde koruma kalksın {"UTC": [true, 1], "Europe/Istanbul": [true, 1]}
+M13 Silinenler'den geri almada taban (restoreDate) etkisiz {"UTC": [true, 1], "Europe/Istanbul": [true, 1]}
+TOPLAM 13 / 13

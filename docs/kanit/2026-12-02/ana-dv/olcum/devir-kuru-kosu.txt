@@ -1,0 +1,42 @@
+{
+ "K": "2025-12-31",
+ "today": "2026-10-10",
+ "yukBasta": "1.34 1.57 2.15 1/124 4397",
+ "yukSonda": "1.43 1.57 2.12 2/126 4444",
+ "gocMs": 20665,
+ "toplamMs": 43470,
+ "asamalar": [
+  [
+   "kopya",
+   956
+  ],
+  [
+   "plan",
+   17630
+  ],
+  [
+   "arsiv",
+   24676
+  ],
+  [
+   "yeni-yil",
+   27535
+  ],
+  [
+   "degismez",
+   43276
+  ]
+ ],
+ "isParcacigiSureleri": null,
+ "olayDongusuEnCokMs": 128,
+ "olayDongusuP99Ms": 11,
+ "paraSatiri": 0,
+ "yazilan": null,
+ "budamaYeniYil": null,
+ "degismezler": [],
+ "hata": {
+  "neden": "degismez",
+  "ileti": "degismez",
+  "ayrinti": "{\"degismezler\":[{\"kod\":\"devirli-devirsiz\",\"ad\":\"Hesap Bazında Devirli = Devirsiz (Tek Borç Sırasına Bağlı Olmayan Hesaplar)\",\"dosya\":\"yeni-yil\",\"kabul\":true,\"ok\":false,\"ayrinti\":{\"farklar\":[{\"anahtar\":\"102|102.00|\",\"hesap\":\"102\",\"beklenenMinor\":398961341,\"bulunanMinor\":290320376,\"farkMinor\":-108640965},{\"anahtar\":\"108|108.00|\",\"hesap\":\"108\",\"beklenenMinor\":5583243327,\"bulunanMinor\":235333720,\"farkMinor\":-5347909607}],\"adet\":2}}],\"sonuc\":{\"calisma\":\"devir-2025-88455c01\",\"plan\":{\"veriSurumu\":\"953f4093e5685148d577672b\",\"K\":\"2025-12-31\",\"acilisGunu\":\"2026-01-01\",\"secenek\":\"borc-alacak\"},\"arsiv\":{\"budama\":{\"invoice_lines\":11448,\"invoices\":6561,\"bank_lines\":270,\"fin_events.durum\":8,\"payments\":783,\"cash_entries\":2052,\"account_entries\":20525,\"stock_moves\":15795,\"plan_entries\":1566,\"fin_events\":838,\"vat_offsets\":0,\"invoice_offsets\":0,\"plan_imports\":0,\"ledger_vouchers\":0,\"ledger_voucher_lines\":0,\"cheque_collections\":21,\"cheque_events\":3942,\"cheques\":1944,\"cheque_collections.durum\":5,\"cheques.durum\":648,\"doubtful_provisions\":8,\"doubtful_receivables\":18,\"doubtful_receivables.kapanis\":0,\"plan_items\":9693,\"plans\":2511,\"plans.kapanis\":351,\"pos_items\":0,\"pos_sales\":0,\"pos_items.durum\":0},\"fisler\":[{\"id\":\"lv-920026b8-deed-4582-a545-bb94f90dafb3\",\"no\":\"Fiş 2025-000001\",\"tarih\":\"2025-12-31\",\"tutarMinor\":2501513560},{\"id\":\"lv-49f343d1-54bd-40da-8249-ae0e68cbc8f0\",\"no\":\"Fiş 2025-000002\",\"tarih\":\"2025-12-31\",\"tutarMinor\":11113424660},{\"id\":\"lv-ecb992dd-c249-4547-9c11-9e5f957972e5\",\"no\":\"Fiş 2025-000003\",\"tarih\":\"2025-12-31\",\"tutarMinor\":11251777537},{\"id\":\"lv-d1ccad09-c417-48d8-9487-9cf120fc2ec0\",\"no\":\"Fiş 2025-000004\",\"tarih\":\"2025-12-31\",\"tutarMinor\":433324944},{\"id\":\"lv-459dd754-777a-4070-8950-846999523c4f\",\"no\":\"Fiş 2025-000005\",\"tarih\":\"2025-12-31\",\"tutarMinor\":4076083808},{\"id\":\"lv-63ce59f5-012c-41e3-a2e4-8d2dcb52232f\",\"no\":\"Fiş 2025-000006\",\"tarih\":\"2025-12-31\",\"tutarMinor\":4076083808},{\"id\":\"lv-d75e5ef3-387c-47d5-801e-98ee39cb30e6\",\"no\":\"Fiş 2025-000007\",\"tarih\":\"2025-12-31\",\"tut"
+ }
+}

@@ -1,0 +1,32 @@
+{
+  "ad": "dv-g5-taban-P5a",
+  "komut": "node --disable-warning=ExperimentalWarning test/bagimsiz/muhasebe-surucu/kos.mjs --senaryo rastgele-1,rastgele-2,rastgele-3,rastgele-7,s01-satis-tahsilat-nakit,s02-ihracat-tevkifat,s03-alis-stok-tevkifat-havale,s04-gider-yansitma-stopaj-devir,s05-iadeler,s06-esmm-gelen-smm,s07-duzenle-iptal-sil-kilit,s08-pos-kg6,s09-cek-senet-alinan,s10-cek-senet-verilen,s100-s68-bagsiz-odeme-vade-sirasi,s101-s72-soz-gunu,s102-s73-soz-butun-borc,s103-s79-olagan-bag-cari,s104-s80-formdaki-pesin-cari,s105-s81-olagan-normal-cari-siniri,s106-s83-alis-formundaki-pesin-odeme-cari,s107-s84-formdaki-pesin-bagi,s108-s85-normal-cari-tutar-tarih,s109-s85-geri-yuklenmis-cari-tutar,s11-kasa-carisiz-kg3,s110-s179-hesapsiz-sinir-en-gec-acilis,s111-s174-s180-kural-farki-kendi-yilinda,s112-s181-bagli-tahsilat-120-siniri,s113-s87-r8-geri-alma,s114-a2-kural-gecis-gunu,s115-a3-kg7-kdv-indirim-donemi,s116-a4-s189-s190-sinir,s117-a5-s192-tek-kuyruk-payi,s118-a1-s200-elle-once-sonra-fatura,s119-a2-s210-s211-kart-kapanir,s12-banka-islemleri,s120-a3-s213-acik-faturalar-supheli,s121-a5-s220-kart-kapat-onceden-gecikmis,s122-kd-kredi-devri,s123-kd-hesapsiz-acilis-oncesi-devir,s124a-kd-acilis-olabilir-onay-devir,s124b-kd-acilis-olabilir-ret-devir,s125-kd-kural-farki-devir,s126-kd-excel-karti-devir,s127-kd-kapali-odenmis-kart-devir,s128-kd-degersiz-alacak-devir,s129-kd-k-oncesi-kayit-devir-tabani,s13-kart-kredi-ters-bakiye,s130-kd-esmm-defter-turu-devir,s131-kd-cari-turu-devir,s132-kd-odeme-sozu-devir,s133-kd-geri-al-yeniden-devir,s134-kd-ikinci-yil-devri-kar,s135-kd-ikinci-yil-devri-zarar,s136a-kd2-mahsup-k-oncesi-alis-devirli,s136b-kd2-mahsup-k-oncesi-alis-devirsiz,s137a-kd2-mahsup-kismi --tz UTC --cikti /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-dv/g5-taban-P5a --program /dev/shm/sa-dv-g5taban --paralel 3",
+  "commit": "37893ab8535d8fcd3d14d66facd51e11a3fb0e29",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-02T18:21:48.657Z",
+  "sure_sn": 201,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 3966,
+    "gecen": 3799,
+    "basarisiz": 4,
+    "iptal": 0,
+    "atlanan": 163
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 4 başarısız, 0 iptal",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-dv/kanit/2026-12-02/dv-g5-taban-P5a.log",
+  "klasor": "/dev/shm/sa-dv",
+  "ham_cikti_sha256": "eaa52ec10b629c599ebd6e355c8ccc0e78bdab6a090a47aaa0b51b0adb9bca47",
+  "ham_cikti_bayt": 42656
+}

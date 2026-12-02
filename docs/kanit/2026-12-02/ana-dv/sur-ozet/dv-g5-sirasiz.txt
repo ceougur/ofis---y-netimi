@@ -1,0 +1,95 @@
+  rastgele-1: yalnız SIRA farkı
+  rastgele-2: yalnız SIRA farkı
+  rastgele-3: yalnız SIRA farkı
+  rastgele-7: yalnız SIRA farkı
+  s04-gider-yansitma-stopaj-devir: yalnız SIRA farkı
+  s122-kd-kredi-devri: yalnız SIRA farkı
+  s123-kd-hesapsiz-acilis-oncesi-devir: yalnız SIRA farkı
+  s124a-kd-acilis-olabilir-onay-devir: yalnız SIRA farkı
+  s124b-kd-acilis-olabilir-ret-devir: yalnız SIRA farkı
+  s125-kd-kural-farki-devir: yalnız SIRA farkı
+  s126-kd-excel-karti-devir: yalnız SIRA farkı
+  s127-kd-kapali-odenmis-kart-devir: yalnız SIRA farkı
+  s128-kd-degersiz-alacak-devir: yalnız SIRA farkı
+  s129-kd-k-oncesi-kayit-devir-tabani: yalnız SIRA farkı
+  s130-kd-esmm-defter-turu-devir: yalnız SIRA farkı
+  s131-kd-cari-turu-devir: yalnız SIRA farkı
+  s132-kd-odeme-sozu-devir: yalnız SIRA farkı
+  s133-kd-geri-al-yeniden-devir: yalnız SIRA farkı
+  s134-kd-ikinci-yil-devri-kar: yalnız SIRA farkı
+  s135-kd-ikinci-yil-devri-zarar: yalnız SIRA farkı
+  s136a-kd2-mahsup-k-oncesi-alis-devirli: yalnız SIRA farkı
+  s137a-kd2-mahsup-kismi: yalnız SIRA farkı
+  s137b-kd2-mahsup-devirden-once-silindi: yalnız SIRA farkı
+  s137c-kd2-mahsup-devirden-sonra-silindi: yalnız SIRA farkı
+  s137d-kd2-mahsup-kilit-K-iken-yazildi: yalnız SIRA farkı
+  s138a-kd2-mahsup-k-oncesi-satis-devirli: yalnız SIRA farkı
+  s139a-kd2-kilit-K-fis-yeni-yila: yalnız SIRA farkı
+  s139b-kd2-kilit-tamamen-acilir: yalnız SIRA farkı
+  s140-kd2-excel-kayit-tarihi-devir: yalnız SIRA farkı
+  s141-kd2-ret-nedenleri-kumesi: yalnız SIRA farkı
+  s142-kd2-ayni-yil-ikinci-devir: yalnız SIRA farkı
+  s143a-kd2-hesapsiz-pos-devir-kapanissiz: yalnız SIRA farkı
+  s143b-kd2-hesapsiz-pos-devir-kapanisli: yalnız SIRA farkı
+  s145-kd3-kart-kapat-belge-tarihi: yalnız SIRA farkı
+  s146a-kd3-bm5-k-sonrasi-kart-kapat-devirli: yalnız SIRA farkı
+  s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi: yalnız SIRA farkı
+  s148b-kd3-kilidi-ac-etkin-fis-kilit-K: yalnız SIRA farkı
+  s149a-kd3-st51-bakiye-sifir-sadece-bakiye: yalnız SIRA farkı
+  s149b-kd3-st51-bakiye-sifir-borc-alacak: yalnız SIRA farkı
+  s150-kd3-stok-urun-urun-devir: yalnız SIRA farkı
+  s151-kd3-evrak-yon-durum-devir: yalnız SIRA farkı
+  s152-kd3-bm6-odeme-kalemi-devir: yalnız SIRA farkı
+  s155-kd3-devri-yenile-st21: yalnız SIRA farkı
+  s156-kd3-zincirleme-devir-st21: yalnız SIRA farkı
+  s21-devir-ayni-adli-iki-cari: yalnız SIRA farkı
+  s22-devir-temel: yalnız SIRA farkı
+  s23-devir-pos-valor-kg6: yalnız SIRA farkı
+  s24-devir-eksi-stok-kg9: yalnız SIRA farkı
+  s25-devir-onceki-yil-kg12: yalnız SIRA farkı
+  s26a-devir-borc-ve-alacaklari-aktar: yalnız SIRA farkı
+  s26b-devir-sadece-bakiyeyi-aktar: yalnız SIRA farkı
+  s27-devir-yoldaki-supheli-evrak-taksit: yalnız SIRA farkı
+  s28-devri-yenile-kg7: yalnız SIRA farkı
+  s29-devri-geri-al: yalnız SIRA farkı
+  s31-eslestirme-sonra-devir: yalnız SIRA farkı
+  s32-yil-donumu-29-subat: yalnız SIRA farkı
+  s34-ocakta-aralik-iadesi: yalnız SIRA farkı
+  s39-mahsup-acik-kalem: yalnız SIRA farkı
+  s45-m2-devirde-gecikmis-ayni: yalnız SIRA farkı
+  s46-m3-m12-tek-net-satir-ekstre: yalnız SIRA farkı
+  s47-m4-onceki-yil-kilitli: yalnız SIRA farkı
+  s48-m5-eksi-stok-devri: yalnız SIRA farkı
+  s50-m13-supheli-devir: yalnız SIRA farkı
+  s56-r3-kilitli-bag: yalnız SIRA farkı
+  s63-s11-kilitli-karsiliksiz: yalnız SIRA farkı
+  s66-s18-avans-evrak-karsiliksiz: yalnız SIRA farkı
+  s72-s21-pos-valor-resmi-tatil: yalnız SIRA farkı
+  s73-s24-devir-k-kilidi: yalnız SIRA farkı
+DEĞER farkı olan senaryo: 0
+SIRA farkı görülen dizi yolları (sayı):
+     66  /devirler/devir/sonuclar/borc_alacak/sonuc/plan/newYear/cariler
+     66  /devirler/devir/sonuclar/sadece_bakiye/sonuc/plan/newYear/cariler
+     15  /devirler/devir/sonuclar/borc_alacak/sonuc/rapor/rows
+     15  /devirler/devir/sonuclar/sadece_bakiye/sonuc/rapor/rows
+      8  /devirler/devir/sonuclar/borc_alacak/sonuc/plan/newYear/evraklar
+      8  /devirler/devir/sonuclar/borc_alacak/sonuc/plan/archive/kapanisBakiyeleri
+      8  /devirler/devir/sonuclar/sadece_bakiye/sonuc/plan/newYear/evraklar
+      8  /devirler/devir/sonuclar/sadece_bakiye/sonuc/plan/archive/kapanisBakiyeleri
+      6  /devirler/devir/sonuclar/borc_alacak/sonuc/plan/newYear/kartlar
+      6  /devirler/devir/sonuclar/sadece_bakiye/sonuc/plan/newYear/kartlar
+      5  /devirler/devir/sonuclar/borc_alacak/sonuc/plan/newYear/stok
+      5  /devirler/devir/sonuclar/sadece_bakiye/sonuc/plan/newYear/stok
+      3  /devirler/devir/sonuclar/borc_alacak/sonuc/plan/newYear/baglar
+      3  /devirler/devir/sonuclar/sadece_bakiye/sonuc/plan/newYear/baglar
+      3  /devirler/devir_red/sonuclar/borc_alacak/sonuc/plan/newYear/cariler
+      3  /devirler/devir_red/sonuclar/sadece_bakiye/sonuc/plan/newYear/cariler
+      3  /devirler/devir_r1/sonuclar/borc_alacak/sonuc/plan/newYear/cariler
+      3  /devirler/devir_r1/sonuclar/sadece_bakiye/sonuc/plan/newYear/cariler
+      2  /devirler/d1/sonuclar/borc_alacak/sonuc/plan/newYear/cariler
+      2  /devirler/d1/sonuclar/sadece_bakiye/sonuc/plan/newYear/cariler
+      1  /devirler/devir_red/sonuclar/borc_alacak/sonuc/plan/archive/kapanisBakiyeleri
+      1  /devirler/devir_red/sonuclar/borc_alacak/sonuc/rapor/rows
+      1  /devirler/devir_red/sonuclar/sadece_bakiye/sonuc/plan/archive/kapanisBakiyeleri
+      1  /devirler/devir_red/sonuclar/sadece_bakiye/sonuc/rapor/rows
+      1  /devirler/devir_r2/sonuclar/borc_alacak/sonuc/plan/newYear/cariler

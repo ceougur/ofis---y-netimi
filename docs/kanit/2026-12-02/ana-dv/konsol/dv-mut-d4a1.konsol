@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-dv/mutant-d4a1.py", line 41, in <module>
+    open(f"{OUT}/d4a1-mutant-{name.split()[0]}-{tz.replace('/', '-')}.txt", "w", encoding="utf-8").write(out)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-dv/mut-d4a1/d4a1-mutant-M1-UTC.txt'
+
+[kanit] dv-mut-d4a1: BAŞARISIZ (özet satırı tanınmadı) · çıkış 1 · özet yok · commit 37893ab +1 izlenmeyen · linux 6.18.44-fc-v1098 x64 · Node v22.23.4

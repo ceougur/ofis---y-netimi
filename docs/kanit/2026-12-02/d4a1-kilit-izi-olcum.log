@@ -1,0 +1,17 @@
+{
+ "devirsiz": {
+  "ok": true,
+  "failed": []
+ },
+ "devirli": {
+  "ok": false,
+  "failed": [
+   "ledger:snapshot: ",
+   "ledger:rule-diff: "
+  ],
+  "failures": [
+   "{\"code\":\"ledger:snapshot\",\"name\":\"Donmuş Defter (31.12.2026 ve Öncesi)\",\"ok\":false,\"count\":1,\"sample\":[\"Donmuş Dönemin Kaynağı Değişti: 31.12.2026 ve öncesinin kaynak kayıtları dondurmadan sonra kapının görmediği bir yolla (eski sürüm, dış yazım) değişti; Kilidi Aç → Yeniden Kilitle ile güncel veri ",
+   "{\"code\":\"ledger:rule-diff\",\"name\":\"Kural Değişikliği Farkı (Kilitli Dönem: 31.12.2026 ve Öncesi)\",\"ok\":false,\"count\":2,\"difference\":500,\"sample\":[\"account:aentry-5861544c-3b7c-44ee-9080-b793aff5cdf5 (01.11.2026) · güncel türetmede yok\",\"account:aentry-1e89c9ef-91b8-4843-98d4-db3e17746822 (10.12.2026"
+  ]
+ }
+}

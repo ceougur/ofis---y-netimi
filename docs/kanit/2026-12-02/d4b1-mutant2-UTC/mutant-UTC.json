@@ -1,0 +1,72 @@
+[
+ {
+  "mutant": "M16-arsiv-kart-kapanisi-geri-alinmaz",
+  "dosya": "server/lib/devir/apply.mjs",
+  "testler": [
+   "test/devir-d4b1-sinif.test.mjs"
+  ],
+  "cikis": 1,
+  "tests": "9",
+  "pass": "8",
+  "fail": "1",
+  "cancelled": "0",
+  "durum": "YAKALANDI",
+  "ilk_kirmizi": [
+   "not ok 1 - pruneArchive: K'den sonra kapatılan kart açık (kapanış günü programın tanımıyla: closed_at, eski kartta son güncelleme), K'den sonra kapanan tahsile verme bekleyen, K'den sonra ters kaydedilen ≤K banka işlemi etkin; K ve öncesinde kapanmış olan AYNEN",
+   "not ok 3 - D4b tur 1 — arşivde K'deki hâlin geri kurulması (100 bin satırlık eğitim verisinde ölçülen üç açık — rapor §7)"
+  ],
+  "sure_sn": 2.1
+ },
+ {
+  "mutant": "M17-arsiv-tahsile-verme-geri-alinmaz",
+  "dosya": "server/lib/devir/apply.mjs",
+  "testler": [
+   "test/devir-d4b1-sinif.test.mjs"
+  ],
+  "cikis": 1,
+  "tests": "9",
+  "pass": "8",
+  "fail": "1",
+  "cancelled": "0",
+  "durum": "YAKALANDI",
+  "ilk_kirmizi": [
+   "not ok 1 - pruneArchive: K'den sonra kapatılan kart açık (kapanış günü programın tanımıyla: closed_at, eski kartta son güncelleme), K'den sonra kapanan tahsile verme bekleyen, K'den sonra ters kaydedilen ≤K banka işlemi etkin; K ve öncesinde kapanmış olan AYNEN",
+   "not ok 3 - D4b tur 1 — arşivde K'deki hâlin geri kurulması (100 bin satırlık eğitim verisinde ölçülen üç açık — rapor §7)"
+  ],
+  "sure_sn": 2.4
+ },
+ {
+  "mutant": "M18-arsiv-ters-kayit-durumu-kalir",
+  "dosya": "server/lib/devir/apply.mjs",
+  "testler": [
+   "test/devir-d4b1-sinif.test.mjs"
+  ],
+  "cikis": 1,
+  "tests": "9",
+  "pass": "8",
+  "fail": "1",
+  "cancelled": "0",
+  "durum": "YAKALANDI",
+  "ilk_kirmizi": [
+   "not ok 1 - pruneArchive: K'den sonra kapatılan kart açık (kapanış günü programın tanımıyla: closed_at, eski kartta son güncelleme), K'den sonra kapanan tahsile verme bekleyen, K'den sonra ters kaydedilen ≤K banka işlemi etkin; K ve öncesinde kapanmış olan AYNEN",
+   "not ok 3 - D4b tur 1 — arşivde K'deki hâlin geri kurulması (100 bin satırlık eğitim verisinde ölçülen üç açık — rapor §7)"
+  ],
+  "sure_sn": 2.0
+ },
+ {
+  "mutant": "M19-stok-birim-fiyat-yuvarlanmis",
+  "dosya": "server/lib/devir/apply.mjs",
+  "testler": [
+   "test/devir-d4b1-sinif.test.mjs",
+   "test/devir-d4b1-uygula.test.mjs"
+  ],
+  "cikis": 0,
+  "tests": "16",
+  "pass": "16",
+  "fail": "0",
+  "cancelled": "0",
+  "durum": "YASADI",
+  "ilk_kirmizi": [],
+  "sure_sn": 11.1
+ }
+]

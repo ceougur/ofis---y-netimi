@@ -11,6 +11,11 @@
 //   GET  /api/admin/devir/preview/:id       { id, company, state (running | done | failed), asama, result? { plan, onDenetim, rapor, zamanlama }, stale, error? } — sonuç iş parçacığında
 //                                           JSON'a çevrilmiş metin olarak eklenir (ana iş parçacığında büyük nesne yok)
 //   GET  /api/admin/devir/preview/:id/report.pdf | report.xlsx   Devir Raporu (ekran = PDF = Excel; aynı satırlar)
+// 2.5.2 D4b TUR 1 — devri UYGULAYAN kodun KURU KOŞUSU (kopyada üret → doğrula; TAKAS YOK — D4b TUR 2; docs/devir/2.5.2-DEVAM/d4b1-tasarim.md):
+//   POST /api/admin/devir/uygula-dene      { company, cutoff, option, previewId } → { id, state } — ön izleme ŞART (bitmiş, aynı şirket / K / seçenek; DURDURUR maddesi yoksa); şirket
+//                                           açılır → bakım kipi → kalıcı devir yedeği → boş alan → iş parçacığında iki çalışma dosyası (arşiv, yeni yıl) + değişmezler. Canlı dosya DEĞİŞMEZ.
+//                                           Kurulumda aynı anda tek devir (409 devir-suruyor); bakımdaki şirket 409 bakimda.
+//   GET  /api/admin/devir/uygula-dene/:id  { id, company, state (running | done | stopped), asama, runId, canli { once, sonra, ayni }, sonuc?, nedenler? (DEVİR NEDEN DURDU), calismaSilindi? }
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { Worker } from "node:worker_threads";
@@ -22,7 +27,10 @@ import { ROOT_COMPANY_ID } from "../lib/companies.mjs";
 import { checkCutoff, DEVIR_OPTIONS } from "../lib/devir/plan.mjs";
 import { devirReportPdf, devirReportXlsx } from "../lib/devir/report.mjs";
 import { runPreview } from "../lib/devir/plan-worker.mjs";
-import { beklenmeyenHataIletisi, devirIletisi, DEVIR_TARGETS, onIzlemeReddiIletisi } from "../lib/devir/iletiler.mjs";
+import { beklenmeyenHataIletisi, devirIletisi, devirUygulamaIletisi, DEVIR_TARGETS, onIzlemeBayatIletisi, onIzlemeReddiIletisi } from "../lib/devir/iletiler.mjs";
+import { devirVeriSurumu } from "../lib/devir/plan-reader.mjs";
+import { cleanStaleWork, dataFileBytes, checkFreeSpace, newRunId, removeWorkDir, SPACE_FACTOR, workDirOf } from "../lib/devir/apply.mjs";
+import { hashFile } from "../lib/devir/archives.mjs";
 import { archiveFileOf, archiveKey, readArchiveFacts, validYear } from "../lib/devir/archives.mjs";
 import { commitPendingMigration, verifyArchive } from "../lib/devir/archive-open.mjs";
 import { devirBackupRoot, verifyDevirBackup } from "../lib/devir/devir-backups.mjs";
@@ -32,6 +40,48 @@ const BACKUP_DIR_NAME = /^\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-\d{3}Z-[a-z0-9-]+$
 const PREVIEW_ENTRY = new URL("../lib/devir/plan-worker.mjs", import.meta.url);
 const PREVIEW_KEEP = 8;
 const PREVIEW_TIMEOUT_MS = 30 * 60_000;
+const APPLY_ENTRY = new URL("../lib/devir/devir-worker.mjs", import.meta.url);
+const APPLY_TIMEOUT_MS = 90 * 60_000;
+/**
+ * YALNIZ TEST (2.5.2 D4b tur 1; tasarım notu §5): kesme noktaları ve disk dolu benzetimi. kes: aşama (kip | yedek | alan | kopya | plan | arsiv | yeni-yil | degismez) — o noktada iş
+ * durur (iş parçacığında süreç ölümü benzetimi); diskDolu: aşama (kopya | plan | arsiv | budama | yeni-yil) — SQLITE_FULL; bosBayt: boş alan denetiminin gördüğü bayt; boz: "kasa" | "arsiv"
+ * (değişmez denetiminin dişi). Üretimde boş; testler aynı süreçteki sunucu için yazar ve sonra temizler.
+ */
+export const __devirUygulamaTest = { kes: "", diskDolu: "", bosBayt: null, boz: "" };
+
+/** Uygulayıcı iş parçacığı: workerData → sonuç metni (JSON). Hata: devirNeden alanlı Error ya da beklenmeyen hata. Kesinti (iş parçacığı sonuçsuz kapandı) → devirNeden "kesinti". */
+export function runApplyWorker(data, { onProgress = () => {}, timeoutMs = APPLY_TIMEOUT_MS } = {}) {
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    const worker = new Worker(APPLY_ENTRY, { workerData: { ...data, devirUygula: true }, name: "destekofis-devir-uygula" });
+    worker.unref();
+    const finish = (error, value) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      if (error) reject(error);
+      else resolve(value);
+      worker.terminate().catch(() => {});
+    };
+    const timer = setTimeout(() => finish(Object.assign(new Error("devir zamanında bitmedi"), { devirNeden: "kesinti" })), timeoutMs);
+    timer.unref?.();
+    worker.on("message", message => {
+      if (message?.type === "progress") return onProgress(message.asama);
+      if (message?.ok) return finish(null, message.json);
+      if (message?.neden) return finish(Object.assign(new Error(message.message || message.neden.kod), { devirNeden: message.neden.kod, ayrinti: message.neden.ayrinti }));
+      return finish(Object.assign(new Error(message?.message || "devir başarısız"), { stack: message?.stack || "" }));
+    });
+    worker.once("error", error => finish(error instanceof Error ? error : new Error(String(error))));
+    // Sonuçsuz kapanış = kesinti (süreç ölümü benzetimi; temizlik ana iş parçacığında).
+    worker.once("exit", code => finish(Object.assign(new Error(`devir iş parçacığı kapandı (kod ${code})`), { devirNeden: "kesinti" })));
+  });
+}
+/** Canlı dosyanın bayt bayt özeti: ana dosya + -wal (varsa). */
+async function liveDigest(file) {
+  const main = await hashFile(file);
+  const wal = existsSync(`${file}-wal`) ? await hashFile(`${file}-wal`) : "";
+  return wal ? `${main}:${wal}` : main;
+}
 
 /** Ön izleme iş parçacığı: { dbPath, time, job } → sonuç; onProgress(aşama). Hata: HttpError (aynı durum kodu) ya da 500. */
 export function runPreviewWorker(data, { onProgress = () => {}, timeoutMs = PREVIEW_TIMEOUT_MS } = {}) {
@@ -232,6 +282,148 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     const admin = auth.requirePermission(req, "system.manage");
     const { entry, data, ctx } = reportFile(admin, params.id);
     sendBuffer(res, devirReportXlsx(data, ctx), { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", name: `${reportFileBase(data.title, entry.job.today)}.xlsx` });
+  });
+
+  // ---------- 2.5.2 D4b TUR 1: devri UYGULAYAN kodun KURU KOŞUSU (bellekte; kurulumda aynı anda tek devir) ----------
+  const applies = new Map(); // id → iş
+  let applyRunning = null;
+  // Önceki çalışmadan kalan çalışma klasörleri (kesinti / süreç ölümü — tasarım §4.2): uçlar kurulurken (açılışta) bir kez silinir; yalnız kendi tam yolları (lib/devir/apply.mjs).
+  for (const company of companies.list?.() || []) {
+    try {
+      const removed = cleanStaleWork(companies.dirsOf(company).dataDir, { log });
+      if (removed.length) log?.warn?.(`Yarıda kalan devir çalışma klasörleri silindi (${company.code}): ${removed.join(", ")}; canlı veri değişmemişti.`);
+    } catch (error) {
+      log?.warn?.(`Devir çalışma klasörleri denetlenemedi (${company.code}): ${error.message}`);
+    }
+  }
+  const publicApply = job => ({
+    id: job.id,
+    company: job.companyId,
+    cutoff: job.cutoff,
+    option: job.option,
+    state: job.state,
+    asama: job.asama,
+    runId: job.runId,
+    startedAt: job.startedAt,
+    finishedAt: job.finishedAt || "",
+    yedek: job.yedek || "",
+    canli: job.canli,
+    ...(job.sonuc ? { sonuc: job.sonuc } : {}),
+    ...(job.nedenler.length ? { nedenler: job.nedenler } : {}),
+    ...(job.calismaSilindi !== undefined ? { calismaSilindi: job.calismaSilindi } : {}),
+  });
+  const keepApplies = () => {
+    const done = [...applies.values()].filter(job => job.state !== "running").sort((a, b) => (a.finishedAt < b.finishedAt ? -1 : 1));
+    while (done.length > PREVIEW_KEEP) applies.delete(done.shift().id);
+  };
+  async function runApply(entry, { company, target, admin, job, stamp, dataDir }) {
+    const hooks = { ...__devirUygulamaTest };
+    const hook = name => {
+      entry.asama = name;
+      if (hooks.kes === name) throw Object.assign(new Error(`kesinti (${name})`), { devirNeden: "kesinti" });
+    };
+    const livePath = target.config.dbPath;
+    const year = entry.cutoff.slice(0, 4);
+    const user = { id: admin.id || "system", display_name: admin.display_name || admin.username || "" };
+    try {
+      await maintenance.run(company.id, { reason: "devir", runId: entry.runId, by: admin, label: entry.label }, async () => {
+        entry.canli.once = await liveDigest(livePath);
+        hook("kip");
+        const backup = await backups.createDevirBackupFor(company, { label: `devir-oncesi-${year}`, year, runId: entry.runId, by: admin });
+        entry.yedek = backup?.name || "";
+        hook("yedek");
+        const need = SPACE_FACTOR * dataFileBytes(livePath);
+        const space = checkFreeSpace({ dir: dataDir, need, free: hooks.bosBayt ?? null });
+        if (!space.ok) throw Object.assign(new Error("boş alan yetersiz"), { devirNeden: "disk-dolu", ayrinti: { gerekBayt: need, bosBayt: space.free } });
+        hook("alan");
+        const json = await runApplyWorker(
+          { livePath, workDir: entry.workDir, job, time: clockNow().toISOString(), previewStamp: stamp, runId: entry.runId, user, companyId: company.id, test: { kes: hooks.kes, diskDolu: hooks.diskDolu, boz: hooks.boz } },
+          { onProgress: asama => (entry.asama = asama) },
+        );
+        entry.sonuc = JSON.parse(json);
+        entry.sonuc.dosyalar = {};
+        for (const [key, name] of [["arsiv", "arsiv.sqlite"], ["yeniYil", "yeni-yil.sqlite"]]) {
+          const file = path.join(entry.workDir, name);
+          entry.sonuc.dosyalar[key] = { yol: file, sha256: await hashFile(file), boy: dataFileBytes(file) };
+        }
+        entry.canli.sonra = await liveDigest(livePath);
+        entry.canli.ayni = entry.canli.once === entry.canli.sonra;
+      });
+      entry.finishedAt = clockNow().toISOString();
+      entry.state = "done";
+    } catch (error) {
+      // Durum EN SONDA "stopped" olur (kopyalar silinip canlının özeti yeniden okunduktan sonra) — yoklayan istemci yarım sonuç görmez.
+      const kod = error?.devirNeden || "beklenmeyen";
+      if (!error?.devirNeden) log?.warn?.(`Devir (kuru koşu) tamamlanamadı (${company.code}): ${error?.stack || error?.message || error}`);
+      const ayrinti = error?.ayrinti || {};
+      if (kod === "on-denetim") entry.nedenler.push(devirUygulamaIletisi(kod, { adet: (ayrinti.iletiler || []).length }), ...(ayrinti.iletiler || []));
+      else if (kod === "on-izleme-bayat") entry.nedenler.push(onIzlemeBayatIletisi({ onIzlemeAni: entry.onIzlemeAni }));
+      else if (kod === "degismez") {
+        entry.nedenler.push(devirUygulamaIletisi(kod, { adlar: (ayrinti.degismezler || []).map(row => row.ad) }));
+        entry.sonuc = ayrinti.sonuc || { degismezler: ayrinti.degismezler || [] };
+      } else entry.nedenler.push(devirUygulamaIletisi(kod, ayrinti));
+      // Kopyalar silinir (yalnız kendi tam yolu); canlı dosya aynen (özet yeniden okunur).
+      try {
+        entry.calismaSilindi = existsSync(entry.workDir) ? removeWorkDir(entry.workDir) : true;
+      } catch (removeError) {
+        entry.calismaSilindi = false;
+        log?.warn?.(`Devir çalışma klasörü silinemedi (${entry.workDir}): ${removeError.message}; bir sonraki açılışta silinir.`);
+      }
+      try {
+        entry.canli.sonra = await liveDigest(livePath);
+        entry.canli.ayni = Boolean(entry.canli.once) && entry.canli.once === entry.canli.sonra;
+      } catch {
+        entry.canli.sonra = "";
+      }
+      entry.finishedAt = clockNow().toISOString();
+      entry.state = "stopped";
+    } finally {
+      if (applyRunning === entry) applyRunning = null;
+      keepApplies();
+    }
+  }
+  router.post("/api/admin/devir/uygula-dene", async ({ req, res }) => {
+    const admin = auth.requirePermission(req, "system.manage");
+    const body = (await readJson(req)) || {};
+    const company = companyFor(admin, body.company);
+    const cutoff = text(body.cutoff);
+    const option = text(body.option) || "borc-alacak";
+    if (!DEVIR_OPTIONS[option]) throw refuse(400, onIzlemeReddiIletisi("DEVIR_SECENEK"));
+    const label = `${company.code} · ${company.name}`;
+    if (applyRunning) throw refuse(409, devirUygulamaIletisi("devir-suruyor", { sirket: applyRunning.label }));
+    if (maintenance?.has?.(company.id)) throw refuse(409, devirUygulamaIletisi("bakimda", { sirket: label }));
+    const preview = previews.get(text(body.previewId));
+    if (!preview || preview.state !== "done" || !preview.resultJson || preview.companyId !== company.id || preview.job.K !== cutoff || preview.job.option !== option || preview.stale) {
+      throw refuse(409, devirUygulamaIletisi("on-izleme-gerekli"));
+    }
+    const previewData = JSON.parse(preview.resultJson);
+    const durdurur = previewData.onDenetim?.durdurur || [];
+    // Ön denetimin DURDURUR maddesi varsa uygulayıcı BAŞLAMAZ (bakım kipi açılmaz, yedek alınmaz).
+    if (durdurur.length) throw refuse(409, { ...devirUygulamaIletisi("on-denetim", { adet: durdurur.length }), nedenler: durdurur });
+    // Şirket ÖNCE açılır (bekleyen göç — D2 §12), sonra veri damgası: ön izlemeden sonra kayıt girildiyse BAŞLAMAZ (uzman görüşü (2) → BAŞ MİMAR KARARI 27.11).
+    const target = appFor(company);
+    const stamp = previewData.plan?.meta?.veriSurumu || "";
+    if (!stamp || devirVeriSurumu(target.store) !== stamp) throw refuse(409, onIzlemeBayatIletisi({ onIzlemeAni: preview.finishedAt }));
+    if (!target.config?.dbPath || target.config.dbPath === ":memory:") throw refuse(503, devirUygulamaIletisi("beklenmeyen"));
+    const dataDir = companies.dirsOf(company).dataDir;
+    const runId = newRunId(cutoff.slice(0, 4));
+    const entry = {
+      id: `uygula-${randomUUID()}`, companyId: company.id, label, cutoff, option, runId, state: "running", asama: "basladi", startedAt: clockNow().toISOString(), finishedAt: "",
+      workDir: workDirOf(dataDir, runId), onIzlemeAni: preview.finishedAt, canli: { once: "", sonra: "", ayni: null }, sonuc: null, nedenler: [], yedek: "",
+    };
+    // Önceki kuru koşunun çalışma dosyaları (takas TUR 2'de) yeni denemeden önce silinir.
+    cleanStaleWork(dataDir, { log });
+    applies.set(entry.id, entry);
+    applyRunning = entry;
+    const job = { ...preview.job, hazirlayan: admin.display_name || admin.username || "", hazirlanma: clockNow().toISOString() };
+    runApply(entry, { company, target, admin, job, stamp, dataDir });
+    ok(res, publicApply(entry));
+  });
+  router.get("/api/admin/devir/uygula-dene/:id", async ({ req, res, params }) => {
+    const admin = auth.requirePermission(req, "system.manage");
+    const entry = applies.get(text(params.id));
+    if (!entry || !companies.canAccess(admin, entry.companyId)) throw refuse(404, devirIletisi({ kod: "devir-uygula-yok", baslik: "Devir İşi Bulunamadı", neOldu: "İstenen devir işi bulunamadı (program yeniden başlatılmış olabilir)", neden: "Devir işleri yalnız program açıkken saklanır", neYapmali: ["Devri yeniden başlatın"], nereye: DEVIR_TARGETS.yilSonuDevri, guvence: "Verileriniz değişmedi" }));
+    ok(res, publicApply(entry));
   });
 
   router.get("/api/admin/maintenance", async ({ req, res }) => {

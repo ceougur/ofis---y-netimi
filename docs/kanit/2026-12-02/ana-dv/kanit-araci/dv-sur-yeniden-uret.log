@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/dev/shm/sa-dv/test/bagimsiz/muhasebe-surucu/devir_yeniden_uret.py", line 51, in <module>
+    p, b, s = yukle("s127-kd-kapali-odenmis-kart-devir")
+              ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/sa-dv/test/bagimsiz/muhasebe-surucu/devir_yeniden_uret.py", line 21, in yukle
+    p = json.load(open(os.path.join(A.cikti, A.tz, f"{ad}.program.json"), encoding="utf-8"))
+                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-dv/sur-yeniden/UTC/s127-kd-kapali-odenmis-kart-devir.program.json'

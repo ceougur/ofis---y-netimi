@@ -1,0 +1,32 @@
+{
+  "ad": "sur-kahin-oz-UTC",
+  "komut": "python3 -I test/bagimsiz/muhasebe/test_model.py",
+  "commit": "280588369d7bef67963886200b72de99286e1e60",
+  "dal": "worktree-agent-ae02d026ae52fa58b",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v880 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-11-27T14:19:55.964Z",
+  "sure_sn": 134.5,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 249,
+    "gecen": 249,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/sur-ajan/kanit/2026-11-27/sur-kahin-oz-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ae02d026ae52fa58b",
+  "ham_cikti_sha256": "3640f92feece04f5e5089a792bea334f3a284a56aabde6c00e6108f082667f60",
+  "ham_cikti_bayt": 403
+}

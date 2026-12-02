@@ -1,0 +1,343 @@
+[
+ {
+  "mutant": "M1-yeni-yil-budama-sinir",
+  "dosya": "server/lib/devir/apply.mjs",
+  "testler": [
+   "test/devir-d4b1-uygula.test.mjs"
+  ],
+  "cikis": 1,
+  "tests": "7",
+  "pass": "0",
+  "fail": "7",
+  "cancelled": "0",
+  "durum": "YAKALANDI",
+  "ilk_kirmizi": [
+   "not ok 1 - iş bitti (durdurmadı); canlı dosya bayt bayt aynı (testin kendi sha256'sı ve ucun özeti); bakım kipi kapalı; kalıcı devir yedeği alındı",
+   "not ok 2 - kabul değişmezleri iki kopyada yeşil; bekleyen (D4a TUR 2) değişmezleri ayrı sınıfta ölçülmüş",
+   "not ok 3 - ARŞİV: K günü satırları var, K+1 satırları yok; Ocak'ta tahsil edilen çek arşivde portföyde; kilit ve kapsam K; kapanış fişleri K tarihli; arşiv işareti; oturum boş; örnek kimliği yeni"
+  ],
+  "sure_sn": 8.6
+ },
+ {
+  "mutant": "M2-arsiv-budama-sinir",
+  "dosya": "server/lib/devir/apply.mjs",
+  "testler": [
+   "test/devir-d4b1-uygula.test.mjs"
+  ],
+  "cikis": 1,
+  "tests": "7",
+  "pass": "0",
+  "fail": "7",
+  "cancelled": "0",
+  "durum": "YAKALANDI",
+  "ilk_kirmizi": [
+   "not ok 1 - iş bitti (durdurmadı); canlı dosya bayt bayt aynı (testin kendi sha256'sı ve ucun özeti); bakım kipi kapalı; kalıcı devir yedeği alındı",
+   "not ok 2 - kabul değişmezleri iki kopyada yeşil; bekleyen (D4a TUR 2) değişmezleri ayrı sınıfta ölçülmüş",
+   "not ok 3 - ARŞİV: K günü satırları var, K+1 satırları yok; Ocak'ta tahsil edilen çek arşivde portföyde; kilit ve kapsam K; kapanış fişleri K tarihli; arşiv işareti; oturum boş; örnek kimliği yeni"
+  ],
+  "sure_sn": 7.7
+ },
+ {
+  "mutant": "M3-cari-acilis-tutari",
+  "dosya": "server/lib/devir/apply.mjs",
+  "testler": [
+   "test/devir-d4b1-uygula.test.mjs"
+  ],
+  "cikis": 1,
+  "tests": "7",
+  "pass": "5",
+  "fail": "2",
+  "cancelled": "0",
+  "durum": "YAKALANDI",
+  "ilk_kirmizi": [
+   "not ok 4 - YENİ YIL: ≤K satır yok; K+1 kullanıcı satırları aynen; açılışlar (elle hesaplanan tutarlar) devir_run ile; taban, kilit, donmuş defter kapsamı K",
+   "not ok 1 - D4b tur 1 — kuru koşu (Borç ve Alacakları Aktar, kilitsiz): iki çalışma dosyası, değişmezler, canlı dosya aynen",
+   "not ok 1 - Sadece Bakiyeyi Aktar: uzmanın carisinde net 0 → yalnız açık kalem (6.000); kabul değişmezleri yeşil"
+  ],
+  "sure_sn": 7.8
+ },
+ {
+  "mutant": "M4-kasa-acilis-tutari",
+  "dosya": "server/lib/devir/apply.mjs",
+  "testler": [
+   "test/devir-d4b1-uygula.test.mjs"
+  ],
+  "cikis": 1,
+  "tests": "7",
+  "pass": "0",
+  "fail": "7",
+  "cancelled": "0",
+  "durum": "YAKALANDI",
+  "ilk_kirmizi": [
+   "not ok 1 - iş bitti (durdurmadı); canlı dosya bayt bayt aynı (testin kendi sha256'sı ve ucun özeti); bakım kipi kapalı; kalıcı devir yedeği alındı",
+   "not ok 2 - kabul değişmezleri iki kopyada yeşil; bekleyen (D4a TUR 2) değişmezleri ayrı sınıfta ölçülmüş",
+   "not ok 3 - ARŞİV: K günü satırları var, K+1 satırları yok; Ocak'ta tahsil edilen çek arşivde portföyde; kilit ve kapsam K; kapanış fişleri K tarihli; arşiv işareti; oturum boş; örnek kimliği yeni"
+  ],
+  "sure_sn": 7.9
+ },
+ {
+  "mutant": "M5-stok-acilis-miktari",
+  "durum": "UYGULANAMADI",
+  "eslesme": 0
+ },
+ {
+  "mutant": "M6-kopya-silinmez",
+  "dosya": "server/routes/devir.mjs",
+  "testler": [
+   "test/devir-d4b1-durma.test.mjs"
+  ],
+  "cikis": 1,
+  "tests": "19",
+  "pass": "9",
+  "fail": "10",
+  "cancelled": "0",
+  "durum": "YAKALANDI",
+  "ilk_kirmizi": [
+   "not ok 7 - kesme noktası \"kopya\": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı",
+   "not ok 8 - kesme noktası \"plan\": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı",
+   "not ok 9 - kesme noktası \"arsiv\": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı"
+  ],
+  "sure_sn": 13.0
+ },
+ {
+  "mutant": "M7-degismez-atlanir",
+  "dosya": "server/lib/devir/devir-worker.mjs",
+  "testler": [
+   "test/devir-d4b1-durma.test.mjs"
+  ],
+  "cikis": 1,
+  "tests": "19",
+  "pass": "17",
+  "fail": "2",
+  "cancelled": "0",
+  "durum": "YAKALANDI",
+  "ilk_kirmizi": [
+   "not ok 16 - değişmez tutmadı (yeni yılın kasa açılışı kopyada bozuldu): iş durur (degismez), kopyalar silindi, canlı aynen",
+   "not ok 17 - değişmez tutmadı (arşivin kasa satırı kopyada bozuldu): iş durur (degismez), kopyalar silindi, canlı aynen",
+   "not ok 1 - D4b tur 1 — durma yolları: canlı dosya aynen, kopyalar silinir, kip kapanır, neden açık Türkçe"
+  ],
+  "sure_sn": 13.6
+ },
+ {
+  "mutant": "M8-kesintide-canliya-yazim",
+  "dosya": "server/lib/devir/devir-worker.mjs",
+  "testler": [
+   "test/devir-d4b1-durma.test.mjs"
+  ],
+  "cikis": 1,
+  "tests": "19",
+  "pass": "8",
+  "fail": "11",
+  "cancelled": "0",
+  "durum": "YAKALANDI",
+  "ilk_kirmizi": [
+   "not ok 7 - kesme noktası \"kopya\": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı",
+   "not ok 8 - kesme noktası \"plan\": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı",
+   "not ok 9 - kesme noktası \"arsiv\": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı"
+  ],
+  "sure_sn": 14.8
+ },
+ {
+  "mutant": "M9-evrak-devir-olayi-ani",
+  "dosya": "server/lib/devir/apply.mjs",
+  "testler": [
+   "test/devir-d4b1-uygula.test.mjs"
+  ],
+  "cikis": 1,
+  "tests": "7",
+  "pass": "6",
+  "fail": "1",
+  "cancelled": "0",
+  "durum": "YAKALANDI",
+  "ilk_kirmizi": [
+   "not ok 4 - YENİ YIL: ≤K satır yok; K+1 kullanıcı satırları aynen; açılışlar (elle hesaplanan tutarlar) devir_run ile; taban, kilit, donmuş defter kapsamı K",
+   "not ok 1 - D4b tur 1 — kuru koşu (Borç ve Alacakları Aktar, kilitsiz): iki çalışma dosyası, değişmezler, canlı dosya aynen"
+  ],
+  "sure_sn": 8.2
+ },
+ {
+  "mutant": "M10-fis-budama-sinir",
+  "dosya": "server/lib/ledger-vouchers.mjs",
+  "testler": [
+   "test/devir-d4b1-sinif.test.mjs",
+   "test/devir-d4b1-uygula.test.mjs"
+  ],
+  "cikis": 1,
+  "tests": "16",
+  "pass": "15",
+  "fail": "1",
+  "cancelled": "0",
+  "durum": "YAKALANDI",
+  "ilk_kirmizi": [
+   "not ok 1 - pruneVouchersThrough keep 'after': ≤K fişler ve satırları gider, K+1 fişleri yazım sırasıyla kalır, izler BUDANMAZ, tetikleyiciler geri gelir; işlem dışında çağrılamaz",
+   "not ok 5 - D4b tur 1 — dar işlevler (fiş defteri ve donmuş defter budaması)"
+  ],
+  "sure_sn": 11.6
+ },
+ {
+  "mutant": "M11-donmus-iz-eski-veri",
+  "dosya": "server/lib/ledger-snapshots.mjs",
+  "testler": [
+   "test/devir-d4b1-sinif.test.mjs"
+  ],
+  "cikis": 1,
+  "tests": "9",
+  "pass": "8",
+  "fail": "1",
+  "cancelled": "0",
+  "durum": "YAKALANDI",
+  "ilk_kirmizi": [
+   "not ok 3 - pruneThrough: kilitli (K) dosyada donmuş satırlar ve koşular gider, kapsamı K olan tek satırsız koşu kalır; kilit izi tutar; açılış onarımı dokunmaz; tetikleyiciler geri gelir",
+   "not ok 5 - D4b tur 1 — dar işlevler (fiş defteri ve donmuş defter budaması)"
+  ],
+  "sure_sn": 2.4
+ },
+ {
+  "mutant": "M12-arsiv-kilit-geri-cekilmez",
+  "dosya": "server/lib/devir/apply.mjs",
+  "testler": [
+   "test/devir-d4b1-uygula.test.mjs"
+  ],
+  "cikis": 1,
+  "tests": "7",
+  "pass": "6",
+  "fail": "1",
+  "cancelled": "0",
+  "durum": "YAKALANDI",
+  "ilk_kirmizi": [
+   "not ok 2 - kilit 2026-12-31: arşivde kilit önce K'den önceki güne çekilir, kapanış K'de; yeni yılda kilit K, kapsam = kilit; canlı aynen",
+   "not ok 2 - D4b tur 1 — kuru koşu: Sadece Bakiyeyi Aktar ve dönem kilidi (K'de, K'den sonra)"
+  ],
+  "sure_sn": 7.5
+ },
+ {
+  "mutant": "M13-yeni-yil-kilit-K-ye-inmez",
+  "dosya": "server/lib/devir/apply.mjs",
+  "testler": [
+   "test/devir-d4b1-uygula.test.mjs"
+  ],
+  "cikis": 1,
+  "tests": "7",
+  "pass": "1",
+  "fail": "6",
+  "cancelled": "0",
+  "durum": "YAKALANDI",
+  "ilk_kirmizi": [
+   "not ok 1 - iş bitti (durdurmadı); canlı dosya bayt bayt aynı (testin kendi sha256'sı ve ucun özeti); bakım kipi kapalı; kalıcı devir yedeği alındı",
+   "not ok 2 - kabul değişmezleri iki kopyada yeşil; bekleyen (D4a TUR 2) değişmezleri ayrı sınıfta ölçülmüş",
+   "not ok 3 - ARŞİV: K günü satırları var, K+1 satırları yok; Ocak'ta tahsil edilen çek arşivde portföyde; kilit ve kapsam K; kapanış fişleri K tarihli; arşiv işareti; oturum boş; örnek kimliği yeni"
+  ],
+  "sure_sn": 7.2
+ },
+ {
+  "mutant": "M14-on-izleme-bayat-denetimi-yok",
+  "dosya": "server/routes/devir.mjs",
+  "testler": [
+   "test/devir-d4b1-durma.test.mjs"
+  ],
+  "cikis": 1,
+  "tests": "19",
+  "pass": "3",
+  "fail": "16",
+  "cancelled": "0",
+  "durum": "YAKALANDI",
+  "ilk_kirmizi": [
+   "not ok 2 - ön izlemeden SONRA kayıt girildi: 409 Ön İzlemeden Sonra Kayıt Girildi — başlamaz (uzman görüşü (2))",
+   "not ok 3 - bakımdaki şirket: 409 Şirket Bakımda; ikinci devir isteği (biri sürerken): 409 Başka Bir Devir Sürüyor",
+   "not ok 4 - kesme noktası \"kip\": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı"
+  ],
+  "sure_sn": 3.7
+ },
+ {
+  "mutant": "M15-arsiv-evrak-durumu-geri-kurulmaz",
+  "dosya": "server/lib/devir/apply.mjs",
+  "testler": [
+   "test/devir-d4b1-uygula.test.mjs"
+  ],
+  "cikis": 1,
+  "tests": "7",
+  "pass": "0",
+  "fail": "7",
+  "cancelled": "0",
+  "durum": "YAKALANDI",
+  "ilk_kirmizi": [
+   "not ok 1 - iş bitti (durdurmadı); canlı dosya bayt bayt aynı (testin kendi sha256'sı ve ucun özeti); bakım kipi kapalı; kalıcı devir yedeği alındı",
+   "not ok 2 - kabul değişmezleri iki kopyada yeşil; bekleyen (D4a TUR 2) değişmezleri ayrı sınıfta ölçülmüş",
+   "not ok 3 - ARŞİV: K günü satırları var, K+1 satırları yok; Ocak'ta tahsil edilen çek arşivde portföyde; kilit ve kapsam K; kapanış fişleri K tarihli; arşiv işareti; oturum boş; örnek kimliği yeni"
+  ],
+  "sure_sn": 9.5
+ },
+ {
+  "mutant": "M16-arsiv-kart-kapanisi-geri-alinmaz",
+  "dosya": "server/lib/devir/apply.mjs",
+  "testler": [
+   "test/devir-d4b1-sinif.test.mjs"
+  ],
+  "cikis": 1,
+  "tests": "9",
+  "pass": "8",
+  "fail": "1",
+  "cancelled": "0",
+  "durum": "YAKALANDI",
+  "ilk_kirmizi": [
+   "not ok 1 - pruneArchive: K'den sonra kapatılan kart açık (kapanış günü programın tanımıyla: closed_at, eski kartta son güncelleme), K'den sonra kapanan tahsile verme bekleyen, K'den sonra ters kaydedilen ≤K banka işlemi etkin; K ve öncesinde kapanmış olan AYNEN",
+   "not ok 3 - D4b tur 1 — arşivde K'deki hâlin geri kurulması (100 bin satırlık eğitim verisinde ölçülen üç açık — rapor §7)"
+  ],
+  "sure_sn": 2.2
+ },
+ {
+  "mutant": "M17-arsiv-tahsile-verme-geri-alinmaz",
+  "dosya": "server/lib/devir/apply.mjs",
+  "testler": [
+   "test/devir-d4b1-sinif.test.mjs"
+  ],
+  "cikis": 1,
+  "tests": "9",
+  "pass": "8",
+  "fail": "1",
+  "cancelled": "0",
+  "durum": "YAKALANDI",
+  "ilk_kirmizi": [
+   "not ok 1 - pruneArchive: K'den sonra kapatılan kart açık (kapanış günü programın tanımıyla: closed_at, eski kartta son güncelleme), K'den sonra kapanan tahsile verme bekleyen, K'den sonra ters kaydedilen ≤K banka işlemi etkin; K ve öncesinde kapanmış olan AYNEN",
+   "not ok 3 - D4b tur 1 — arşivde K'deki hâlin geri kurulması (100 bin satırlık eğitim verisinde ölçülen üç açık — rapor §7)"
+  ],
+  "sure_sn": 2.3
+ },
+ {
+  "mutant": "M18-arsiv-ters-kayit-durumu-kalir",
+  "dosya": "server/lib/devir/apply.mjs",
+  "testler": [
+   "test/devir-d4b1-sinif.test.mjs"
+  ],
+  "cikis": 1,
+  "tests": "9",
+  "pass": "8",
+  "fail": "1",
+  "cancelled": "0",
+  "durum": "YAKALANDI",
+  "ilk_kirmizi": [
+   "not ok 1 - pruneArchive: K'den sonra kapatılan kart açık (kapanış günü programın tanımıyla: closed_at, eski kartta son güncelleme), K'den sonra kapanan tahsile verme bekleyen, K'den sonra ters kaydedilen ≤K banka işlemi etkin; K ve öncesinde kapanmış olan AYNEN",
+   "not ok 3 - D4b tur 1 — arşivde K'deki hâlin geri kurulması (100 bin satırlık eğitim verisinde ölçülen üç açık — rapor §7)"
+  ],
+  "sure_sn": 2.1
+ },
+ {
+  "mutant": "M19-stok-birim-fiyat-yuvarlanmis",
+  "dosya": "server/lib/devir/apply.mjs",
+  "testler": [
+   "test/devir-d4b1-sinif.test.mjs",
+   "test/devir-d4b1-uygula.test.mjs"
+  ],
+  "cikis": 1,
+  "tests": "16",
+  "pass": "15",
+  "fail": "1",
+  "cancelled": "0",
+  "durum": "YAKALANDI",
+  "ilk_kirmizi": [
+   "not ok 2 - writeOpenings (stok): planın yuvarlanmış birim maliyeti miktarla çarpılınca planın değerini vermiyorsa birim fiyat değer ÷ miktar — Ana Defter'in açılış değeri (miktar × birim, kuruşa) = plan",
+   "not ok 3 - D4b tur 1 — arşivde K'deki hâlin geri kurulması (100 bin satırlık eğitim verisinde ölçülen üç açık — rapor §7)"
+  ],
+  "sure_sn": 10.6
+ }
+]

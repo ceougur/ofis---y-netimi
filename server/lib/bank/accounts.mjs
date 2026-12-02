@@ -15,6 +15,7 @@
 // Sihirbazı (§10.3): Devir Kapanışı (açılış gününden önceki 102.00/108.00 bakiyesi 500'e kapanır) + açılıştan sonraki eski havale satırlarını
 // hesaba bağlama; tek dış işlem, istek kimlikli, GERİ ALINABİLİR. "Bankaya Geçmiş Say" / "Kart Borcuna Aktar": 108.00 bakiyesinin hesaba
 // aktarımı (aynı geri alma yoluyla). Çalışmalar bank_jobs'ta ("setup" kaydı) ve işlem başlığında (legacy_assign) izlenir.
+import { assertNotDevirRow, devirRunOf } from "../devir/kurallar.mjs";
 import { randomUUID } from "node:crypto";
 import { HttpError, limited, text } from "../http.mjs";
 import { systemClock } from "../clock.mjs";
@@ -668,6 +669,8 @@ export function createBankAccounts({ store, bank, period, money, ledger, now = s
     const cheques = openChequeCount(row.id);
     if (cheques) throw new HttpError(409, `Bu hesaptan verilmiş ${cheques} ödenmemiş çek/senet var; hesap silinmez. Kullanılmayacaksa Pasife Alın.`, { code: "bank-account-has-cheques", count: cheques });
     const opening = openingOf(row.id);
+    // 2.5.2 D4a tur 1 — devirle gelen açılış (fin_events.devir_run) hesap silinerek ters kaydedilmez (lib/devir/kurallar.mjs).
+    if (opening) assertNotDevirRow({ devirRun: devirRunOf(store, "fin_events", opening.eventId) }, { what: "Bu hesabın açılış bakiyesi", date: opening.date, action: "hesap silinemez" });
     if (opening) period?.assertOpen(opening.date, "Bu hesabın açılışı");
     let reversed = null;
     bank.post({
@@ -691,6 +694,8 @@ export function createBankAccounts({ store, bank, period, money, ledger, now = s
     const existing = openingOf(row.id);
     const opening = openingInput(body, row, { confirmedDefault: Boolean(row.balance_confirmed) });
     if (existing) {
+      // 2.5.2 D4a tur 1 — devirle gelen açılış (K+1) Açılışı Düzelt ile değişmez; devirden SONRA açılan hesabın kendi açılışı (devir_run boş) düzeltilir.
+      assertNotDevirRow({ devirRun: devirRunOf(store, "fin_events", existing.eventId) }, { what: "Bu hesabın açılış bakiyesi", date: existing.date, action: "düzeltilemez" });
       period?.assertOpen(existing.date, "Bu hesabın açılışı");
       // GG2: kurulumlu hesabın açılış TARİHİ değişirse Devir Kapanışı başka bir güne göre kalırdı (aralıktaki eski hareket hem kapanmış hem
       // bağlanabilir olurdu). Tutar aynı günde düzeltilir; tarih için önce kurulum geri alınır.

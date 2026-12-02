@@ -1,0 +1,246 @@
+s137d-kd2-mahsup-kilit-K-iken-yazildi [TZ=UTC]: 13 olay · yapıldı 9 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 23 ms
+    s137d-kd2-mahsup-kilit-K-iken-yazildi [UTC] öz denetim TAMAM · AYNI 47 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 11 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s137d-kd2-mahsup-kilit-K-iken-yazildi [TZ=Europe/Istanbul]: 13 olay · yapıldı 9 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 27 ms
+    s137d-kd2-mahsup-kilit-K-iken-yazildi [Europe/Istanbul] öz denetim TAMAM · AYNI 47 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 11 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s139a-kd2-kilit-K-fis-yeni-yila [TZ=Europe/Istanbul]: 19 olay · yapıldı 12 · red 3 · api_yok 1 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 148 ms
+    s139a-kd2-kilit-K-fis-yeni-yila [Europe/Istanbul] öz denetim TAMAM · AYNI 62 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 24 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 3 · adım farkı 0 (sınıfsız 0)  (4 sn + 0 sn)
+s139a-kd2-kilit-K-fis-yeni-yila [TZ=UTC]: 19 olay · yapıldı 12 · red 3 · api_yok 1 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 153 ms
+    s139a-kd2-kilit-K-fis-yeni-yila [UTC] öz denetim TAMAM · AYNI 62 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 24 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 3 · adım farkı 0 (sınıfsız 0)  (4 sn + 0 sn)
+s139b-kd2-kilit-tamamen-acilir [TZ=UTC]: 16 olay · yapıldı 9 · red 2 · api_yok 1 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 211 ms
+    s139b-kd2-kilit-tamamen-acilir [UTC] öz denetim TAMAM · AYNI 58 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 26 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 2 · adım farkı 0 (sınıfsız 0)  (3 sn + 0 sn)
+s139b-kd2-kilit-tamamen-acilir [TZ=Europe/Istanbul]: 16 olay · yapıldı 9 · red 2 · api_yok 1 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 198 ms
+    s139b-kd2-kilit-tamamen-acilir [Europe/Istanbul] öz denetim TAMAM · AYNI 58 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 26 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 2 · adım farkı 0 (sınıfsız 0)  (3 sn + 0 sn)
+s140-kd2-excel-kayit-tarihi-devir [TZ=Europe/Istanbul]: 12 olay · yapıldı 7 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 40 ms
+    s140-kd2-excel-kayit-tarihi-devir [Europe/Istanbul] öz denetim TAMAM · AYNI 83 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s140-kd2-excel-kayit-tarihi-devir [TZ=UTC]: 12 olay · yapıldı 7 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 37 ms
+    s140-kd2-excel-kayit-tarihi-devir [UTC] öz denetim TAMAM · AYNI 69 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 33 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi [TZ=UTC]: 19 olay · yapıldı 11 · red 1 · api_yok 3 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 222 ms
+    s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi [UTC] öz denetim TAMAM · AYNI 56 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 26 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 1 · adım farkı 0 (sınıfsız 0)  (3 sn + 0 sn)
+s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi [TZ=Europe/Istanbul]: 19 olay · yapıldı 11 · red 1 · api_yok 3 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 171 ms
+    s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi [Europe/Istanbul] öz denetim TAMAM · AYNI 56 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 26 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 1 · adım farkı 0 (sınıfsız 0)  (3 sn + 0 sn)
+s148b-kd3-kilidi-ac-etkin-fis-kilit-K [TZ=UTC]: 19 olay · yapıldı 12 · red 2 · api_yok 2 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 155 ms
+    s148b-kd3-kilidi-ac-etkin-fis-kilit-K [UTC] öz denetim TAMAM · AYNI 62 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 24 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 2 · adım farkı 0 (sınıfsız 0)  (3 sn + 0 sn)
+s148b-kd3-kilidi-ac-etkin-fis-kilit-K [TZ=Europe/Istanbul]: 19 olay · yapıldı 12 · red 2 · api_yok 2 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 148 ms
+    s148b-kd3-kilidi-ac-etkin-fis-kilit-K [Europe/Istanbul] öz denetim TAMAM · AYNI 62 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 24 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 2 · adım farkı 0 (sınıfsız 0)  (3 sn + 0 sn)
+
+AYNI 722 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 255 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara adım 0) · red farkı 16 · uygulanamayan olay 14 · sınıfsız adım farkı 0 · değişmez 0 · öz denetim bozuk 0 · koşu hatası 0
+Ölçüm (olay döngüsü en çok, ms): s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi [UTC] 222 (koşu 3 sn; GET ledger ort 6 / en çok 11 ms) · s139b-kd2-kilit-tamamen-acilir [UTC] 211 (koşu 3 sn; GET ledger ort 6 / en çok 9 ms) · s139b-kd2-kilit-tamamen-acilir [Europe/Istanbul] 198 (koşu 3 sn; GET ledger ort 5 / en çok 12 ms) · s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi [Europe/Istanbul] 171 (koşu 3 sn; GET ledger ort 5 / en çok 8 ms) · s148b-kd3-kilidi-ac-etkin-fis-kilit-K [UTC] 155 (koşu 3 sn; GET ledger ort 4 / en çok 8 ms)
+DEVİR: karşılaştırılan devir satırı 834 · BEKLEYEN OLAY (devirden sonra, program devri uygulamıyor — U) 12
+ÖN DENETİM DURDURUR maddeleri (programın cümlesi → gidilecek yer):
+  kural-farki-fis-yeni-yilda · Kural Farkı Fişi Yeni Yılda · Kural Farkı Düzeltme Fişi Fiş 2027-000001 (01.01.2027, 3.000,00 TL) yeni yılın içinde yazılmış; düzelttiği fark 2026 ve öncesindeki kayıtlara ait. Fark ait olduğu yılda olmalı; fiş yeni yılda kalırsa 2026 yılının kârı yanlış devreder. Fiş 2026 içinde yazılınca 2026 yılının dönem sonucu 3.000,00 TL azalır. Yapılacaklar: (1) Yönetim › Sistem › Kural Farkı Düzeltme'de bu fişi Ters Kaydet ile geri alın. (2) Yönetim › Sistem › Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.12.2026 yazıp Kilitle'yi seçin (kilit geriye alınır). (3) Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde ön izlemedeki fişi kaydedin (tarihi 31.12.2026, tutarı 3.000,00 TL). (4) Dönem Kilidi'nde yeniden Son Kapalı Gün (Dahil) alanına 31.12.2026 yazıp Kilitle'yi seçin. (5) Dondurma bitince Ön İzleme'yi yeniden başlatın. Gidilecek yer: Yönetim › Sistem › Kural Farkı Düzeltme Fişi. → Yönetim › Sistem › Kural Farkı Düzeltme Fişi  [s139a-kd2-kilit-K-fis-yeni-yila:devir_r2, s139a-kd2-kilit-K-fis-yeni-yila:devir_r2@sadece_bakiye]
+  kural-farki-fis-yeni-yilda · Kural Farkı Fişi Yeni Yılda · Kural Farkı Düzeltme Fişi Fiş 2027-000003 (01.01.2027, 3.000,00 TL) yeni yılın içinde yazılmış; düzelttiği fark 2026 ve öncesindeki kayıtlara ait. Fark ait olduğu yılda olmalı; fiş yeni yılda kalırsa 2026 yılının kârı yanlış devreder. Fiş 2026 içinde yazılınca 2026 yılının dönem sonucu 3.000,00 TL azalır. Yapılacaklar: (1) Yönetim › Sistem › Kural Farkı Düzeltme'de bu fişi Ters Kaydet ile geri alın. (2) Yönetim › Sistem › Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.12.2026 yazıp Kilitle'yi seçin (kilit geriye alınır). (3) Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde ön izlemedeki fişi kaydedin (tarihi 31.12.2026, tutarı 3.000,00 TL). (4) Dönem Kilidi'nde yeniden Son Kapalı Gün (Dahil) alanına 31.12.2026 yazıp Kilitle'yi seçin. (5) Dondurma bitince Ön İzleme'yi yeniden başlatın. Gidilecek yer: Yönetim › Sistem › Kural Farkı Düzeltme Fişi. → Yönetim › Sistem › Kural Farkı Düzeltme Fişi  [s139a-kd2-kilit-K-fis-yeni-yila:devir, s139a-kd2-kilit-K-fis-yeni-yila:devir@sadece_bakiye, s148b-kd3-kilidi-ac-etkin-fis-kilit-K:devir, s148b-kd3-kilidi-ac-etkin-fis-kilit-K:devir@sadece_bakiye]
+  kural-farki-kilit · Kural Farkı Eski Yılda Düzeltilmeli · Dönem Kilidi 31.12.2026 gününde; kilitli dönemde (31.12.2026 ve öncesi) 1 kayıtta Kural Değişikliği Farkı var ve Kural Farkı Düzeltme Fişi kilit yüzünden 01.01.2027 tarihine, yani yeni yıla düşüyor (bugünkü fiş: 519 Eşleştirilecek Açılış Bakiyeleri alacak 3.000,00 TL ve 681 Önceki Dönem Gider ve Zararları borç 3.000,00 TL). Fark 2026 ve öncesindeki kayıtlara ait; fiş yeni yılda yazılırsa 2026 yılının kârı yanlış devreder. Fiş 2026 içinde yazılınca 2026 yılının dönem sonucu 3.000,00 TL azalır. Yapılacaklar: (1) Yönetim › Sistem › Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.12.2026 yazıp Kilitle'yi seçin (kilit geriye alınır). (2) Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde ön izlemedeki fişi kaydedin (tarihi 31.12.2026, tutarı 3.000,00 TL). (3) Dönem Kilidi'nde yeniden Son Kapalı Gün (Dahil) alanına 31.12.2026 yazıp Kilitle'yi seçin. (4) Dondurma bitince Ön İzleme'yi yeniden başlatın. Gidilecek yer: Yönetim › Sistem › Dönem Kilidi. → Yönetim › Sistem › Dönem Kilidi  [s139a-kd2-kilit-K-fis-yeni-yila:devir_r1, s139a-kd2-kilit-K-fis-yeni-yila:devir_r1@sadece_bakiye, s139b-kd2-kilit-tamamen-acilir:devir, s139b-kd2-kilit-tamamen-acilir:devir@sadece_bakiye, s139b-kd2-kilit-tamamen-acilir:devir_r1, s139b-kd2-kilit-tamamen-acilir:devir_r1@sadece_bakiye …]
+BEKLEYEN KURAL FARKLARI (kimlik: senaryo / denetim [UTC]): D4-YENI-YIL-BILANCO (KD1 / S-1 gösterimi) 1/1 · D4-YENI-YIL-RAPOR (yeni yıl dosyası) 2/5
+U etiketleri: 
+
+FARKLAR (285; ilk 200):
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [Europe/Istanbul] devir acik_kalem:C1 program 2026-12-05>2026-12-20:40000,2026-12-10>2027-03-31:-15000 · kâhin 2026-12-05>2026-12-20:25000 · bugün — → SINIFLANMADI
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [Europe/Istanbul] devir acik_kalem_turu:C1 program [object Object] · kâhin [object Object] · bugün — → SINIFLANMADI
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [Europe/Istanbul] devir ekstre_toplam:C1 program [object Object] · kâhin [object Object] · bugün — → SINIFLANMADI
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [Europe/Istanbul] devir ekstre_acik_kalem_sayisi:C1 program 2 · kâhin 1 · bugün — → SINIFLANMADI
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [Europe/Istanbul] devir ekstre_satirlar:C1 program 2027-01-01,40000,0,2026-12-20,40000,2027-01-01,0,15000,2027-03-31,25000 · kâhin 2027-01-01,15000,0,,15000,2027-01-01,0,15000,,0,2027-01-01,25000,0,2026-12-20,25000 · bugün — → SINIFLANMADI
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [Europe/Istanbul] devir ekstre_aciklama:C1 program Devir: S1 (2026-12-05),Devir: A1 (2026-12-10) · kâhin Devir — Borç Toplamı,Devir — Alacak Toplamı,Devir: S1 (2026-12-05) · bugün — → SINIFLANMADI
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [Europe/Istanbul] devir@sadece_bakiye acik_kalem:C1 program 2026-12-05>2026-12-20:40000,2026-12-10>2027-03-31:-15000 · kâhin 2026-12-05>2026-12-20:25000 · bugün — → SINIFLANMADI
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [Europe/Istanbul] devir@sadece_bakiye acik_kalem_turu:C1 program [object Object] · kâhin [object Object] · bugün — → SINIFLANMADI
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [Europe/Istanbul] devir@sadece_bakiye ekstre_acik_kalem_sayisi:C1 program 2 · kâhin 1 · bugün — → SINIFLANMADI
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [Europe/Istanbul] devir@sadece_bakiye ekstre_satirlar:C1 program 2027-01-01,40000,0,2026-12-20,40000,2027-01-01,0,15000,2027-03-31,25000 · kâhin 2027-01-01,25000,0,2026-12-20,25000 · bugün — → SINIFLANMADI
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [Europe/Istanbul] devir@sadece_bakiye ekstre_aciklama:C1 program Devir: S1 (2026-12-05),Devir: A1 (2026-12-10) · kâhin Devir: S1 (2026-12-05) · bugün — → SINIFLANMADI
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [UTC] devir acik_kalem:C1 program 2026-12-05>2026-12-20:40000,2026-12-10>2027-03-31:-15000 · kâhin 2026-12-05>2026-12-20:25000 · bugün — → SINIFLANMADI
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [UTC] devir acik_kalem_turu:C1 program [object Object] · kâhin [object Object] · bugün — → SINIFLANMADI
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [UTC] devir ekstre_toplam:C1 program [object Object] · kâhin [object Object] · bugün — → SINIFLANMADI
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [UTC] devir ekstre_acik_kalem_sayisi:C1 program 2 · kâhin 1 · bugün — → SINIFLANMADI
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [UTC] devir ekstre_satirlar:C1 program 2027-01-01,40000,0,2026-12-20,40000,2027-01-01,0,15000,2027-03-31,25000 · kâhin 2027-01-01,15000,0,,15000,2027-01-01,0,15000,,0,2027-01-01,25000,0,2026-12-20,25000 · bugün — → SINIFLANMADI
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [UTC] devir ekstre_aciklama:C1 program Devir: S1 (2026-12-05),Devir: A1 (2026-12-10) · kâhin Devir — Borç Toplamı,Devir — Alacak Toplamı,Devir: S1 (2026-12-05) · bugün — → SINIFLANMADI
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [UTC] devir@sadece_bakiye acik_kalem:C1 program 2026-12-05>2026-12-20:40000,2026-12-10>2027-03-31:-15000 · kâhin 2026-12-05>2026-12-20:25000 · bugün — → SINIFLANMADI
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [UTC] devir@sadece_bakiye acik_kalem_turu:C1 program [object Object] · kâhin [object Object] · bugün — → SINIFLANMADI
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [UTC] devir@sadece_bakiye ekstre_acik_kalem_sayisi:C1 program 2 · kâhin 1 · bugün — → SINIFLANMADI
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [UTC] devir@sadece_bakiye ekstre_satirlar:C1 program 2027-01-01,40000,0,2026-12-20,40000,2027-01-01,0,15000,2027-03-31,25000 · kâhin 2027-01-01,25000,0,2026-12-20,25000 · bugün — → SINIFLANMADI
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [UTC] devir@sadece_bakiye ekstre_aciklama:C1 program Devir: S1 (2026-12-05),Devir: A1 (2026-12-10) · kâhin Devir: S1 (2026-12-05) · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [Europe/Istanbul] RED #4 devir: kâhin DEVIR_KURAL_FARKI · program 409 kural-farki-kilit → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [Europe/Istanbul] RED #6 devir: kâhin DEVIR_KURAL_FARKI_YENI_YIL · program 409 kural-farki-fis-yeni-yilda → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [Europe/Istanbul] RED #11 devir: kâhin kabul · program 409 kural-farki-fis-yeni-yilda → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [Europe/Istanbul] OLAY #8 donem_kilidi_ac (api_yok) → SINIFLANMADI: olay türü sürücüde yok: donem_kilidi_ac
+  s139a-kd2-kilit-K-fis-yeni-yila [Europe/Istanbul] devir arsiv:519 program 0 · kâhin -300000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [Europe/Istanbul] devir arsiv:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [Europe/Istanbul] devir arsiv_ana:519 program 0 · kâhin -300000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [Europe/Istanbul] devir arsiv_ana:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [Europe/Istanbul] devir yeni:519 program 0 · kâhin -300000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [Europe/Istanbul] devir yeni:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [Europe/Istanbul] devir yeni_ana:519 program 0 · kâhin -300000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [Europe/Istanbul] devir yeni_ana:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [Europe/Istanbul] devir kapanis:R (Ç6 dönem sonucu) program 1300000 · kâhin 1000000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [Europe/Istanbul] devir kapanis:sonuc (N-07 590 − 591) program 1300000 · kâhin 1000000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [Europe/Istanbul] devir N13:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [Europe/Istanbul] devir N13:519 (fiş − Σ vergi) program 1300000 · kâhin 1000000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [Europe/Istanbul] devir@sadece_bakiye arsiv:519 program 0 · kâhin -300000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [Europe/Istanbul] devir@sadece_bakiye arsiv:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [Europe/Istanbul] devir@sadece_bakiye arsiv_ana:519 program 0 · kâhin -300000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [Europe/Istanbul] devir@sadece_bakiye arsiv_ana:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [Europe/Istanbul] devir@sadece_bakiye yeni:519 program 0 · kâhin -300000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [Europe/Istanbul] devir@sadece_bakiye yeni:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [Europe/Istanbul] devir@sadece_bakiye yeni_ana:519 program 0 · kâhin -300000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [Europe/Istanbul] devir@sadece_bakiye yeni_ana:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [Europe/Istanbul] devir@sadece_bakiye kapanis:R (Ç6 dönem sonucu) program 1300000 · kâhin 1000000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [Europe/Istanbul] devir@sadece_bakiye kapanis:sonuc (N-07 590 − 591) program 1300000 · kâhin 1000000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [Europe/Istanbul] devir@sadece_bakiye N13:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [Europe/Istanbul] devir@sadece_bakiye N13:519 (fiş − Σ vergi) program 1300000 · kâhin 1000000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [UTC] RED #4 devir: kâhin DEVIR_KURAL_FARKI · program 409 kural-farki-kilit → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [UTC] RED #6 devir: kâhin DEVIR_KURAL_FARKI_YENI_YIL · program 409 kural-farki-fis-yeni-yilda → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [UTC] RED #11 devir: kâhin kabul · program 409 kural-farki-fis-yeni-yilda → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [UTC] OLAY #8 donem_kilidi_ac (api_yok) → SINIFLANMADI: olay türü sürücüde yok: donem_kilidi_ac
+  s139a-kd2-kilit-K-fis-yeni-yila [UTC] devir arsiv:519 program 0 · kâhin -300000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [UTC] devir arsiv:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [UTC] devir arsiv_ana:519 program 0 · kâhin -300000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [UTC] devir arsiv_ana:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [UTC] devir yeni:519 program 0 · kâhin -300000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [UTC] devir yeni:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [UTC] devir yeni_ana:519 program 0 · kâhin -300000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [UTC] devir yeni_ana:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [UTC] devir kapanis:R (Ç6 dönem sonucu) program 1300000 · kâhin 1000000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [UTC] devir kapanis:sonuc (N-07 590 − 591) program 1300000 · kâhin 1000000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [UTC] devir N13:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [UTC] devir N13:519 (fiş − Σ vergi) program 1300000 · kâhin 1000000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [UTC] devir@sadece_bakiye arsiv:519 program 0 · kâhin -300000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [UTC] devir@sadece_bakiye arsiv:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [UTC] devir@sadece_bakiye arsiv_ana:519 program 0 · kâhin -300000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [UTC] devir@sadece_bakiye arsiv_ana:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [UTC] devir@sadece_bakiye yeni:519 program 0 · kâhin -300000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [UTC] devir@sadece_bakiye yeni:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [UTC] devir@sadece_bakiye yeni_ana:519 program 0 · kâhin -300000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [UTC] devir@sadece_bakiye yeni_ana:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [UTC] devir@sadece_bakiye kapanis:R (Ç6 dönem sonucu) program 1300000 · kâhin 1000000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [UTC] devir@sadece_bakiye kapanis:sonuc (N-07 590 − 591) program 1300000 · kâhin 1000000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [UTC] devir@sadece_bakiye N13:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s139a-kd2-kilit-K-fis-yeni-yila [UTC] devir@sadece_bakiye N13:519 (fiş − Σ vergi) program 1300000 · kâhin 1000000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [Europe/Istanbul] RED #4 devir: kâhin DEVIR_KURAL_FARKI · program 409 kural-farki-kilit → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [Europe/Istanbul] RED #7 devir: kâhin kabul · program 409 kural-farki-kilit → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [Europe/Istanbul] OLAY #5 donem_kilidi_ac (api_yok) → SINIFLANMADI: olay türü sürücüde yok: donem_kilidi_ac
+  s139b-kd2-kilit-tamamen-acilir [Europe/Istanbul] devir arsiv:519 program 0 · kâhin -300000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [Europe/Istanbul] devir arsiv:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [Europe/Istanbul] devir arsiv_ana:519 program 0 · kâhin -300000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [Europe/Istanbul] devir arsiv_ana:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [Europe/Istanbul] devir yeni:519 program 0 · kâhin -300000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [Europe/Istanbul] devir yeni:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [Europe/Istanbul] devir yeni_ana:519 program 0 · kâhin -300000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [Europe/Istanbul] devir yeni_ana:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [Europe/Istanbul] devir kapanis:R (Ç6 dönem sonucu) program 1300000 · kâhin 1000000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [Europe/Istanbul] devir kapanis:sonuc (N-07 590 − 591) program 1300000 · kâhin 1000000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [Europe/Istanbul] devir N13:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [Europe/Istanbul] devir N13:519 (fiş − Σ vergi) program 1300000 · kâhin 1000000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [Europe/Istanbul] devir@sadece_bakiye arsiv:519 program 0 · kâhin -300000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [Europe/Istanbul] devir@sadece_bakiye arsiv:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [Europe/Istanbul] devir@sadece_bakiye arsiv_ana:519 program 0 · kâhin -300000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [Europe/Istanbul] devir@sadece_bakiye arsiv_ana:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [Europe/Istanbul] devir@sadece_bakiye yeni:519 program 0 · kâhin -300000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [Europe/Istanbul] devir@sadece_bakiye yeni:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [Europe/Istanbul] devir@sadece_bakiye yeni_ana:519 program 0 · kâhin -300000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [Europe/Istanbul] devir@sadece_bakiye yeni_ana:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [Europe/Istanbul] devir@sadece_bakiye kapanis:R (Ç6 dönem sonucu) program 1300000 · kâhin 1000000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [Europe/Istanbul] devir@sadece_bakiye kapanis:sonuc (N-07 590 − 591) program 1300000 · kâhin 1000000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [Europe/Istanbul] devir@sadece_bakiye N13:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [Europe/Istanbul] devir@sadece_bakiye N13:519 (fiş − Σ vergi) program 1300000 · kâhin 1000000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [Europe/Istanbul] kf kural_farki:519 program -300000 · kâhin 0 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [Europe/Istanbul] kf kural_farki:602 program 300000 · kâhin 0 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [UTC] RED #4 devir: kâhin DEVIR_KURAL_FARKI · program 409 kural-farki-kilit → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [UTC] RED #7 devir: kâhin kabul · program 409 kural-farki-kilit → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [UTC] OLAY #5 donem_kilidi_ac (api_yok) → SINIFLANMADI: olay türü sürücüde yok: donem_kilidi_ac
+  s139b-kd2-kilit-tamamen-acilir [UTC] devir arsiv:519 program 0 · kâhin -300000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [UTC] devir arsiv:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [UTC] devir arsiv_ana:519 program 0 · kâhin -300000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [UTC] devir arsiv_ana:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [UTC] devir yeni:519 program 0 · kâhin -300000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [UTC] devir yeni:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [UTC] devir yeni_ana:519 program 0 · kâhin -300000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [UTC] devir yeni_ana:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [UTC] devir kapanis:R (Ç6 dönem sonucu) program 1300000 · kâhin 1000000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [UTC] devir kapanis:sonuc (N-07 590 − 591) program 1300000 · kâhin 1000000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [UTC] devir N13:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [UTC] devir N13:519 (fiş − Σ vergi) program 1300000 · kâhin 1000000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [UTC] devir@sadece_bakiye arsiv:519 program 0 · kâhin -300000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [UTC] devir@sadece_bakiye arsiv:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [UTC] devir@sadece_bakiye arsiv_ana:519 program 0 · kâhin -300000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [UTC] devir@sadece_bakiye arsiv_ana:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [UTC] devir@sadece_bakiye yeni:519 program 0 · kâhin -300000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [UTC] devir@sadece_bakiye yeni:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [UTC] devir@sadece_bakiye yeni_ana:519 program 0 · kâhin -300000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [UTC] devir@sadece_bakiye yeni_ana:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [UTC] devir@sadece_bakiye kapanis:R (Ç6 dönem sonucu) program 1300000 · kâhin 1000000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [UTC] devir@sadece_bakiye kapanis:sonuc (N-07 590 − 591) program 1300000 · kâhin 1000000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [UTC] devir@sadece_bakiye N13:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [UTC] devir@sadece_bakiye N13:519 (fiş − Σ vergi) program 1300000 · kâhin 1000000 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [UTC] kf kural_farki:519 program -300000 · kâhin 0 · bugün — → SINIFLANMADI
+  s139b-kd2-kilit-tamamen-acilir [UTC] kf kural_farki:602 program 300000 · kâhin 0 · bugün — → SINIFLANMADI
+  s140-kd2-excel-kayit-tarihi-devir [UTC] bil_K ana:120 program 1050000 · kâhin 1000000 · bugün 1000000 → SINIFLANMADI
+  s140-kd2-excel-kayit-tarihi-devir [UTC] bil_K ana:519 program -1050000 · kâhin -1000000 · bugün -1000000 → SINIFLANMADI
+  s140-kd2-excel-kayit-tarihi-devir [UTC] bil_K cari:C2 program 50000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s140-kd2-excel-kayit-tarihi-devir [UTC] devir arsiv:120|C2 program 50000 · kâhin 0 · bugün — → SINIFLANMADI
+  s140-kd2-excel-kayit-tarihi-devir [UTC] devir arsiv:519 program -1050000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s140-kd2-excel-kayit-tarihi-devir [UTC] devir arsiv_ana:120 program 1050000 · kâhin 1000000 · bugün — → SINIFLANMADI
+  s140-kd2-excel-kayit-tarihi-devir [UTC] devir arsiv_ana:519 program -1050000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s140-kd2-excel-kayit-tarihi-devir [UTC] devir yeni:120|C2 program 50000 · kâhin 0 · bugün — → SINIFLANMADI
+  s140-kd2-excel-kayit-tarihi-devir [UTC] devir yeni:519 program -1050000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s140-kd2-excel-kayit-tarihi-devir [UTC] devir yeni_ana:120 program 1050000 · kâhin 1000000 · bugün — → SINIFLANMADI
+  s140-kd2-excel-kayit-tarihi-devir [UTC] devir yeni_ana:519 program -1050000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s140-kd2-excel-kayit-tarihi-devir [UTC] devir cari_bakiye:C2 program 50000 · kâhin 0 · bugün — → SINIFLANMADI
+  s140-kd2-excel-kayit-tarihi-devir [UTC] devir cari_net:C2 program 50000 · kâhin 0 · bugün — → SINIFLANMADI
+  s140-kd2-excel-kayit-tarihi-devir [UTC] devir ekstre_cariler:küme program C1,C2,C3 · kâhin C1,C3 · bugün — → SINIFLANMADI
+  s140-kd2-excel-kayit-tarihi-devir [UTC] devir ekstre_toplam:C2 program [object Object] · kâhin [object Object] · bugün — → SINIFLANMADI
+  s140-kd2-excel-kayit-tarihi-devir [UTC] devir ekstre_satirlar:C2 program 2027-01-01,50000,0,,50000 · kâhin  · bugün — → SINIFLANMADI
+  s140-kd2-excel-kayit-tarihi-devir [UTC] devir ekstre_aciklama:C2 program Devir — Borç Toplamı · kâhin  · bugün — → SINIFLANMADI
+  s140-kd2-excel-kayit-tarihi-devir [UTC] devir kart_var:EX3 program true · kâhin false · bugün — → SINIFLANMADI
+  s140-kd2-excel-kayit-tarihi-devir [UTC] devir@sadece_bakiye arsiv:120|C2 program 50000 · kâhin 0 · bugün — → SINIFLANMADI
+  s140-kd2-excel-kayit-tarihi-devir [UTC] devir@sadece_bakiye arsiv:519 program -1050000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s140-kd2-excel-kayit-tarihi-devir [UTC] devir@sadece_bakiye arsiv_ana:120 program 1050000 · kâhin 1000000 · bugün — → SINIFLANMADI
+  s140-kd2-excel-kayit-tarihi-devir [UTC] devir@sadece_bakiye arsiv_ana:519 program -1050000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s140-kd2-excel-kayit-tarihi-devir [UTC] devir@sadece_bakiye yeni:120|C2 program 50000 · kâhin 0 · bugün — → SINIFLANMADI
+  s140-kd2-excel-kayit-tarihi-devir [UTC] devir@sadece_bakiye yeni:519 program -1050000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s140-kd2-excel-kayit-tarihi-devir [UTC] devir@sadece_bakiye yeni_ana:120 program 1050000 · kâhin 1000000 · bugün — → SINIFLANMADI
+  s140-kd2-excel-kayit-tarihi-devir [UTC] devir@sadece_bakiye yeni_ana:519 program -1050000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s140-kd2-excel-kayit-tarihi-devir [UTC] devir@sadece_bakiye cari_bakiye:C2 program 50000 · kâhin 0 · bugün — → SINIFLANMADI
+  s140-kd2-excel-kayit-tarihi-devir [UTC] devir@sadece_bakiye cari_net:C2 program 50000 · kâhin 0 · bugün — → SINIFLANMADI
+  s140-kd2-excel-kayit-tarihi-devir [UTC] devir@sadece_bakiye ekstre_cariler:küme program C1,C2,C3 · kâhin C1,C3 · bugün — → SINIFLANMADI
+  s140-kd2-excel-kayit-tarihi-devir [UTC] devir@sadece_bakiye ekstre_toplam:C2 program [object Object] · kâhin [object Object] · bugün — → SINIFLANMADI
+  s140-kd2-excel-kayit-tarihi-devir [UTC] devir@sadece_bakiye ekstre_satirlar:C2 program 2027-01-01,50000,0,,50000 · kâhin  · bugün — → SINIFLANMADI
+  s140-kd2-excel-kayit-tarihi-devir [UTC] devir@sadece_bakiye ekstre_aciklama:C2 program Devir Bakiyesi · kâhin  · bugün — → SINIFLANMADI
+  s140-kd2-excel-kayit-tarihi-devir [UTC] devir@sadece_bakiye kart_var:EX3 program true · kâhin false · bugün — → SINIFLANMADI
+  s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi [Europe/Istanbul] RED #13 devir: kâhin kabul · program 409 kural-farki-kilit → SINIFLANMADI
+  s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi [Europe/Istanbul] OLAY #6 donem_kilidi_ac (api_yok) → SINIFLANMADI: olay türü sürücüde yok: donem_kilidi_ac
+  s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi [Europe/Istanbul] OLAY #7 donem_kilidi_ac (api_yok) → SINIFLANMADI: olay türü sürücüde yok: donem_kilidi_ac
+  s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi [Europe/Istanbul] OLAY #10 donem_kilidi_ac (api_yok) → SINIFLANMADI: olay türü sürücüde yok: donem_kilidi_ac
+  s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi [Europe/Istanbul] devir arsiv:519 program 0 · kâhin -300000 · bugün — → SINIFLANMADI
+  s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi [Europe/Istanbul] devir arsiv:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi [Europe/Istanbul] devir arsiv_ana:519 program 0 · kâhin -300000 · bugün — → SINIFLANMADI
+  s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi [Europe/Istanbul] devir arsiv_ana:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi [Europe/Istanbul] devir yeni:519 program 0 · kâhin -300000 · bugün — → SINIFLANMADI
+  s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi [Europe/Istanbul] devir yeni:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi [Europe/Istanbul] devir yeni_ana:519 program 0 · kâhin -300000 · bugün — → SINIFLANMADI
+  s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi [Europe/Istanbul] devir yeni_ana:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi [Europe/Istanbul] devir kapanis:R (Ç6 dönem sonucu) program 1300000 · kâhin 1000000 · bugün — → SINIFLANMADI
+  s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi [Europe/Istanbul] devir kapanis:sonuc (N-07 590 − 591) program 1300000 · kâhin 1000000 · bugün — → SINIFLANMADI
+  s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi [Europe/Istanbul] devir N13:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi [Europe/Istanbul] devir N13:519 (fiş − Σ vergi) program 1300000 · kâhin 1000000 · bugün — → SINIFLANMADI
+  s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi [Europe/Istanbul] devir@sadece_bakiye arsiv:519 program 0 · kâhin -300000 · bugün — → SINIFLANMADI
+  s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi [Europe/Istanbul] devir@sadece_bakiye arsiv:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi [Europe/Istanbul] devir@sadece_bakiye arsiv_ana:519 program 0 · kâhin -300000 · bugün — → SINIFLANMADI
+  s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi [Europe/Istanbul] devir@sadece_bakiye arsiv_ana:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi [Europe/Istanbul] devir@sadece_bakiye yeni:519 program 0 · kâhin -300000 · bugün — → SINIFLANMADI
+  s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi [Europe/Istanbul] devir@sadece_bakiye yeni:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi [Europe/Istanbul] devir@sadece_bakiye yeni_ana:519 program 0 · kâhin -300000 · bugün — → SINIFLANMADI
+  s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi [Europe/Istanbul] devir@sadece_bakiye yeni_ana:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi [Europe/Istanbul] devir@sadece_bakiye kapanis:R (Ç6 dönem sonucu) program 1300000 · kâhin 1000000 · bugün — → SINIFLANMADI
+  s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi [Europe/Istanbul] devir@sadece_bakiye kapanis:sonuc (N-07 590 − 591) program 1300000 · kâhin 1000000 · bugün — → SINIFLANMADI
+  s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi [Europe/Istanbul] devir@sadece_bakiye N13:590 program -1300000 · kâhin -1000000 · bugün — → SINIFLANMADI
+  s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi [Europe/Istanbul] devir@sadece_bakiye N13:519 (fiş − Σ vergi) program 1300000 · kâhin 1000000 · bugün — → SINIFLANMADI
+  s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi [Europe/Istanbul] kf3 kural_farki:519 program -300000 · kâhin 0 · bugün — → SINIFLANMADI
+  s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi [Europe/Istanbul] kf3 kural_farki:602 program 300000 · kâhin 0 · bugün — → SINIFLANMADI
+  s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi [UTC] RED #13 devir: kâhin kabul · program 409 kural-farki-kilit → SINIFLANMADI
+
+# tests 1007
+# pass 722
+# fail 285
+# cancelled 0
+# skipped 0
+# todo 0
+Çıktı: /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-dv/sur-kl-ornek
+
+[kanit] dv-sur-kilitli-ornek: BAŞARISIZ (çıkış 1; 285 başarısız, 0 iptal) · çıkış 1 · 722/1007 geçti, 285 başarısız, 0 iptal, 0 atlanan · commit 67b4de4 +1 izlenmeyen · linux 6.18.44-fc-v1098 x64 · Node v22.23.4

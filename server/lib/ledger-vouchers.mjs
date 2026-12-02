@@ -18,6 +18,7 @@ import { randomUUID } from "node:crypto";
 import { systemClock } from "./clock.mjs";
 import { ACCOUNT_PLAN, PARTY_ACCOUNTS } from "./general-ledger.mjs";
 import { HttpError } from "./http.mjs";
+import { devirClosedError } from "./devir/kurallar.mjs";
 import { boundedDetail } from "./log-detail.mjs";
 import { LEDGER_VOUCHER_TRIGGERS_V46, LEDGER_VOUCHER_TRIGGER_NAMES } from "./migrations.mjs";
 import { isIsoDate } from "./period.mjs";
@@ -112,6 +113,24 @@ export function clearVouchers(store) {
     store.run("DELETE FROM ledger_voucher_lines");
     store.run("DELETE FROM ledger_vouchers");
     return counts;
+  });
+}
+
+/**
+ * 2.5.2 D4b tur 1 — devrin DAR budama yolu (docs/erp/C2-FIS-DEFTERI-TASARIM.md §11 D4 kısıtları; docs/devir/2.5.2-DEVAM/d4b1-tasarim.md §2). YALNIZ bakım kipindeki devir KOPYASINDA
+ * (lib/devir/apply.mjs), dış işlemin içinde çağrılır. keep "after" (yeni yıl dosyası): tarihi ≤ cutoff fişler ve satırları silinir; keep "through" (arşiv dosyası): tarihi > cutoff olanlar.
+ * Kısıtlar: (1) fiş izleri (audit_events "ledger.voucher.created") BUDANMAZ — bu işlev işlem geçmişine dokunmaz; (2) kalan fişlerin rowid sırası değişmez (yalnız silme; yeniden ekleme
+ * yok); (3) devrin "company.reset" benzeri bir izi YOK. Tetikleyiciler aynı işlemde kaldırılıp yeniden kurulur (withTriggersLifted). Dönüş: { ledger_vouchers, ledger_voucher_lines } silinen.
+ */
+export function pruneVouchersThrough(store, cutoff, { keep = "after" } = {}) {
+  if (!isIsoDate(cutoff)) throw new TypeError("pruneVouchersThrough: kesim günü YYYY-AA-GG olmalı");
+  if (keep !== "after" && keep !== "through") throw new TypeError('pruneVouchersThrough: keep "after" ya da "through"');
+  if (!has(store, "ledger_vouchers")) return { ledger_vouchers: 0, ledger_voucher_lines: 0 };
+  const where = keep === "after" ? "date <= ?" : "date > ?";
+  return withTriggersLifted(store, () => {
+    const lines = store.run(`DELETE FROM ledger_voucher_lines WHERE voucher_id IN (SELECT id FROM ledger_vouchers WHERE ${where})`, cutoff).changes;
+    const heads = store.run(`DELETE FROM ledger_vouchers WHERE ${where}`, cutoff).changes;
+    return { ledger_vouchers: Number(heads) || 0, ledger_voucher_lines: Number(lines) || 0 };
   });
 }
 
@@ -355,6 +374,9 @@ export function createLedgerVouchers({ store, period = null, now = systemClock, 
       return { ...existing, replayed: true };
     }
     if (item.date > today()) throw bad(400, `İleri tarihli fiş yazılamaz (${dayText(item.date)}).`, "date-future", { field: "date" });
+    // 2.5.2 D4a tur 1 — devir tabanı (lib/devir/kurallar.mjs): devredilmiş yılın içine fiş yazılmaz (dönem kilidinden bağımsız).
+    const base = period?.devirBase?.() || "";
+    if (base && item.date <= base) throw devirClosedError(item.date, base, `${VOUCHER_TYPES[item.type].label}`);
     const lock = lockedUntil();
     if (lock && item.date <= lock) throw bad(409, `${VOUCHER_TYPES[item.type].label} ${dayText(item.date)} tarihli; ${dayText(lock)} ve öncesi kapatılmış (kilitli) dönemdir.`, "period-locked", { lockedUntil: lock });
     const year = Number(item.date.slice(0, 4));

@@ -1,0 +1,38 @@
+{
+  "ad": "d4b1-duzeltme-once-UTC",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-name-pattern=K'deki hâlin geri kurulması test/devir-d4b1-sinif.test.mjs",
+  "commit": "cc6fad66cc58e6ab08f723ec927b1387168627c6",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-02T16:02:19.944Z",
+  "sure_sn": 0.7,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 1,
+    "gecen": 0,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4b tur 1 — arşivde K'deki hâlin geri kurulması (100 bin satırlık eğitim verisinde ölçülen üç açık — rapor §7) › pruneArchive: K'den sonra kapatılan kart açık (kapanış günü programın tanımıyla: closed_at, eski kartta son güncelleme), K'den sonra kapanan tahsile verme bekleyen, K'den sonra ters kaydedilen ≤K banka işlemi etkin; K ve öncesinde kapanmış olan AYNEN",
+      "konum": "test/devir-d4b1-sinif.test.mjs:83:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-02/d4b1-duzeltme-once-UTC.log",
+  "klasor": "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4b1/mut",
+  "ham_cikti_sha256": "9532d3dbf3c209bc8a02e32bcb85c8dcd9094520a430a2007a75852b862790b5",
+  "ham_cikti_bayt": 2539
+}
