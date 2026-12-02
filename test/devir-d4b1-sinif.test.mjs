@@ -79,6 +79,37 @@ describe("D4b tur 1 — arşivin KVKK / ortak katman hazırlığı (B-1, G8)", (
   });
 });
 
+describe("D4b tur 1 — arşivde K'deki hâlin geri kurulması (100 bin satırlık eğitim verisinde ölçülen üç açık — rapor §7)", () => {
+  it("pruneArchive: K'den sonra kapatılan kart açık (kapanış günü programın tanımıyla: closed_at, eski kartta son güncelleme), K'den sonra kapanan tahsile verme bekleyen, K'den sonra ters kaydedilen ≤K banka işlemi etkin; K ve öncesinde kapanmış olan AYNEN", () => {
+    assert.ok(apply?.pruneArchive, "uygulayıcı yok (eski kod)");
+    const { db, store } = migrated();
+    db.exec("PRAGMA foreign_keys = OFF");
+    const plan = (id, status, closedAt, updatedAt) =>
+      db.prepare("INSERT INTO plans (id, name, total, status, created_by, created_at, updated_at, registered_on, closed_at) VALUES (?, 'Kart', 100, ?, 'u', '2026-03-01T00:00:00Z', ?, '2026-03-01', ?)").run(id, status, updatedAt, closedAt);
+    plan("k-sonra", "closed", "2027-01-10", "2027-01-10T09:00:00Z");
+    plan("k-gunu", "closed", K, "2026-12-31T09:00:00Z");
+    plan("eski-bos", "closed", null, "2027-02-01T09:00:00Z"); // closed_at boş (2.0.13 öncesi) — kapanış günü son güncelleme
+    plan("eski-once", "closed", null, "2026-06-01T09:00:00Z");
+    db.exec(`INSERT INTO cheques (id, direction, instrument, amount, issue_date, due_date, status, created_by, created_at, updated_at) VALUES ('c1', 'in', 'cheque', 10, '2026-10-01', '2027-02-01', 'collected', 'u', 'x', 'x'), ('c2', 'in', 'cheque', 10, '2026-10-01', '2026-12-01', 'collected', 'u', 'x', 'x')`);
+    db.exec(`INSERT INTO cheque_collections (id, cheque_id, bank_account_id, given_date, status, closed_date, event_id, close_event_id, created_by, created_at, updated_at)
+             VALUES ('t1', 'c1', 'b', '2026-11-01', 'collected', '2027-01-15', 'e', 'e2', 'u', 'x', 'x'), ('t2', 'c2', 'b', '2026-11-01', 'collected', '2026-12-20', 'e', 'e3', 'u', 'x', 'x')`);
+    const event = (id, date, status, reversedBy, type = "fee") => db.prepare("INSERT INTO fin_events (id, year, seq, no, type, date, status, origin, src_table, method, reversed_by, created_by, created_at) VALUES (?, 2026, ?, ?, ?, ?, ?, 'manual', '', '', ?, 'u', 'x')").run(id, Number(id.replace(/\D/g, "")) || 1, id, type, date, status, reversedBy);
+    event("f1", "2026-12-10", "reversed", "f2");
+    event("f2", "2027-01-05", "active", "", "reversal");
+    event("f3", "2026-12-11", "reversed", "f4");
+    event("f4", "2026-12-12", "active", "", "reversal");
+    const out = store.tx(() => store.raw("test", () => apply.pruneArchive(store, K)));
+    const status = id => db.prepare("SELECT status, closed_at AS c FROM plans WHERE id = ?").get(id);
+    assert.deepEqual({ ...status("k-sonra") }, { status: "active", c: null });
+    assert.deepEqual({ ...status("eski-bos") }, { status: "active", c: null });
+    assert.deepEqual({ ...status("k-gunu") }, { status: "closed", c: K });
+    assert.deepEqual({ ...status("eski-once") }, { status: "closed", c: null });
+    assert.equal(out["plans.kapanis"], 2);
+    assert.deepEqual(db.prepare("SELECT id, status, closed_date AS d, close_event_id AS e FROM cheque_collections ORDER BY id").all().map(row => ({ ...row })), [{ id: "t1", status: "pending", d: "", e: "" }, { id: "t2", status: "collected", d: "2026-12-20", e: "e3" }]);
+    assert.deepEqual(db.prepare("SELECT id, status, reversed_by AS r FROM fin_events ORDER BY id").all().map(row => ({ ...row })), [{ id: "f1", status: "active", r: "" }, { id: "f3", status: "reversed", r: "f4" }, { id: "f4", status: "active", r: "" }]);
+  });
+});
+
 describe("D4b tur 1 — DEVİR NEDEN DURDU: uygulayıcının her nedeni dört alanlı, temiz", () => {
   const tables = new RegExp(`\\b(${Object.keys(reader.DEVIR_TABLE_CLASSES).join("|")})\\b`);
   const samples = {

@@ -13,6 +13,7 @@ import { pruneThrough } from "../ledger-snapshots.mjs";
 import { mergeFloor } from "../number-floor.mjs";
 import { assertLines, openingLines } from "../bank/voucher.mjs";
 import { CASH_OPENING_TEXT } from "../cash-opening.mjs";
+import { closeDaySql } from "../accounts.mjs";
 
 export const DEVIR_WORK_DIR = "devir-calisma";
 export const WORK_FILES = Object.freeze({ arsiv: "arsiv.sqlite", yeniYil: "yeni-yil.sqlite" });
@@ -192,6 +193,13 @@ export function pruneArchive(store, K) {
   del("invoice_lines", "DELETE FROM invoice_lines WHERE invoice_id IN (SELECT id FROM invoices WHERE issue_date > ?)", K);
   del("invoices", "DELETE FROM invoices WHERE issue_date > ?", K);
   del("bank_lines", "DELETE FROM bank_lines WHERE event_id IN (SELECT id FROM fin_events WHERE date > ?)", K);
+  // K'den SONRA ters kaydedilmiş ≤K banka işlemi K'de etkindi (ters kaydı arşive girmez): durum geri kurulur (100 bin verisinde ölçüldü — Mutabakat "ters kaydı yok").
+  if (has(store, "fin_events") && hasColumn(store, "fin_events", "reversed_by")) {
+    out["fin_events.durum"] = changes(store.run(
+      "UPDATE fin_events SET status = 'active', reversed_by = '' WHERE status = 'reversed' AND date <= ? AND reversed_by IN (SELECT id FROM fin_events WHERE date > ?)",
+      K, K,
+    ));
+  }
   for (const table of ["payments", "cash_entries", "account_entries", "stock_moves", "plan_entries", "fin_events", "vat_offsets", "invoice_offsets"]) del(table, `DELETE FROM ${table} WHERE date > ?`, K);
   del("plan_imports", "DELETE FROM plan_imports WHERE substr(created_at, 1, 10) > ?", K);
   if (has(store, "ledger_vouchers")) {
@@ -204,6 +212,8 @@ export function pruneArchive(store, K) {
     del("cheque_collections", "DELETE FROM cheque_collections WHERE cheque_id IN (SELECT id FROM cheques WHERE issue_date > ?) OR given_date > ?", K, K);
     del("cheque_events", "DELETE FROM cheque_events WHERE cheque_id IN (SELECT id FROM cheques WHERE issue_date > ?) OR date > ?", K, K);
     del("cheques", "DELETE FROM cheques WHERE issue_date > ?", K);
+    // K'den sonra kapanan (tahsil / geri alma / karşılıksız) tahsile verme K'de bankada tahsildeydi (100 bin verisinde ölçüldü — >K "cheque-withdraw" maddesi, Mutabakat "kapatan olay yok").
+    if (hasColumn(store, "cheque_collections", "closed_date")) out["cheque_collections.durum"] = changes(store.run("UPDATE cheque_collections SET status = 'pending', closed_date = '', close_event_id = '' WHERE status <> 'pending' AND closed_date > ?", K));
     // Kalan evrakın durumu = K'deki son olayın vardığı durum (olay sırası tarih, yazım anı, rowid — ekranların sırası).
     const last = column => `(SELECT e.${column} FROM cheque_events e WHERE e.cheque_id = cheques.id ORDER BY e.date DESC, e.created_at DESC, e.rowid DESC LIMIT 1)`;
     out["cheques.durum"] = changes(store.run(
@@ -222,7 +232,11 @@ export function pruneArchive(store, K) {
     del("plan_entries", `DELETE FROM plan_entries WHERE plan_id IN (${later})`, K);
     del("plan_items", `DELETE FROM plan_items WHERE plan_id IN (${later})`, K);
     del("plans", "DELETE FROM plans WHERE COALESCE(registered_on, '') > ?", K);
-    if (hasColumn(store, "plans", "closed_at")) out["plans.kapanis"] = changes(store.run("UPDATE plans SET closed_at = NULL WHERE closed_at IS NOT NULL AND substr(closed_at, 1, 10) > ?", K));
+    // K'den sonra kapatılan kart K'de açıktı: kapanış günü programın TANIMIYLA (lib/accounts.mjs closeDaySql — closed_at, eski kartta son güncelleme günü; D3 okuyucusuyla aynı) > K ise
+    // kart arşivde açık (100 bin verisinde ölçüldü: yalnız closed_at boşaltmak >K "plan-close" maddesini son güncelleme gününe taşıyordu).
+    if (hasColumn(store, "plans", "closed_at") && hasColumn(store, "plans", "registered_on")) {
+      out["plans.kapanis"] = changes(store.run(`UPDATE plans SET status = 'active', closed_at = NULL WHERE status = 'closed' AND substr(${closeDaySql("plans")}, 1, 10) > ?`, K));
+    }
   }
   if (has(store, "pos_sales")) {
     del("pos_items", "DELETE FROM pos_items WHERE sale_id IN (SELECT id FROM pos_sales WHERE date > ?)", K);
@@ -414,7 +428,13 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
     "INSERT INTO stock_moves (id, item_id, kind, qty, unit_price, amount, date, note, pay, is_opening, created_by, created_at, devir_run) VALUES (?, ?, ?, ?, ?, ?, ?, 'Devir Açılışı', 'none', 1, ?, ?, ?)",
   );
   for (const row of ny.stok || []) {
-    insertMove.run(row.kimlik, row.urun, row.miktar >= 0 ? "in" : "out", Math.abs(row.miktar), row.birimMaliyet || 0, (row.degerMinor || 0) / 100, row.tarih || next, by, dayStart, runId);
+    // Ana Defter açılış değerini miktar × birim fiyattan türetir (general-ledger.mjs stockOpeningValue — kuruşa yuvarlanır). Planın yuvarlanmış birim maliyeti bu çarpımda planın
+    // değerini vermiyorsa birim fiyat değer ÷ miktar yazılır (100 bin verisinde 1.060 üründe toplam 6,35 TL kayıyordu — ölçüldü).
+    const qty = Math.abs(row.miktar);
+    const valueMinor = row.degerMinor || 0;
+    const plain = row.birimMaliyet || 0;
+    const unit = qty > 0 && Math.round(qty * plain * 100) !== valueMinor ? valueMinor / 100 / qty : plain;
+    insertMove.run(row.kimlik, row.urun, row.miktar >= 0 ? "in" : "out", qty, unit, valueMinor / 100, row.tarih || next, by, dayStart, runId);
     written.stok += 1;
   }
   // 5. Taksit kartı: ≤K tahsilat tek açılış (K+1), kartın kalanı.
