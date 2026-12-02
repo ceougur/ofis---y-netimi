@@ -92,6 +92,19 @@ try {
     await page.keyboard.press("Escape");
   });
 
+  await step("Kilit 31.12: S255 + kilit (G3 — 28 = A) — Selim'in kartında 10.01 tahsilatı faturaya yazılamadı notu; zilde SKF2 kalemi yok", async () => {
+    await page.waitForFunction(() => Boolean(window.HOF?.accounts?.open), null, { timeout: 30000 });
+    await page.evaluate(id => window.HOF.accounts.open(id), ids.SK);
+    const MODAL = ".hof-modal-backdrop.is-visible";
+    await page.waitForSelector(`${MODAL} [data-lock-cut="${ids.skb}"]`, { timeout: 30000 });
+    await page.waitForTimeout(300);
+    const note = tl(await page.locator(`${MODAL} [data-lock-cut="${ids.skb}"]`).last().textContent());
+    ok(/^Bu tahsilatın ₺300,00 tutarındaki kısmı, bağlı olduğu fatura kilitli dönemde kapandığı için vadesi en önce gelen açık borca gitti\.$/.test(note), `satırın notu: "${note}"`);
+    await shot("selim-cari-karti-kilit-31-12");
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(300);
+  });
+
   await step("Kilit 30.06'ya GERİ alındı, sayfa yenilendi: şerit GÜNCEL kilidin sayısını gösterir (S-T4-1-K = A: TF2 408,00; Borç 1.117,40; FF3 10.000,00)", async () => {
     await must("kilit 30.06", ctx.api.put("/api/admin/period-lock", { lockedUntil: "2026-06-30", force: true }));
     ok((ctx.store.get("SELECT value FROM settings WHERE key = 'ledger.lockedUntil'")?.value || "") === "2026-06-30", "güncel kilit 30.06 (veri tabanı)");
