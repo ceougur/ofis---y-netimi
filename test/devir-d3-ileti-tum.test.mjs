@@ -40,6 +40,21 @@ const FACTS = {
   iptalSuresi: { adet: 1 },
   whatsapp: { isSayisi: 2, suren: 1, duraklatilmis: 1, kisiSayisi: 3, sinirda: 1 },
 };
+// 2.5.2 D4b tur 2: uygulayıcının nedenlerinin örnek ayrıntısı (gerçek değerlerle; boş ayrıntı da ayrıca üretilir).
+const UYGULAMA_ORNEK = {
+  "on-denetim": { adet: 2 },
+  "devir-suruyor": { sirket: "002 · Örnek Ltd." },
+  bakimda: { sirket: "001 · Merkez" },
+  "disk-dolu": { gerekBayt: 3 * 1024 ** 3, bosBayt: 512 * 1024 ** 2 },
+  degismez: { adlar: ["Arşivde Kesim Gününden Sonra Satır Yok", "Tablo Sayıları"] },
+  "atanmamis-banka": { kesim: K, kalemler: [{ hesap: "102", alt: "102.00", ad: "Hesabı Atanmamış Eski Hareketler", minor: 70000 }, { hesap: "108", alt: "108.00", ad: "Hesabı Atanmamış Eski Hareketler", minor: -2500 }] },
+  "pos-bekleyen": { kesim: K, kalemler: [{ alt: "108.01", ad: "Ziraat POS", minor: 25000 }] },
+  "bekleyen-geri-yukleme": { hazirlayan: "Ofis Yöneticisi", an: "2027-01-05T10:15:00.000Z" },
+  "yazilamayan-kalem": { kalemler: [{ ad: "KDV ve Vergi Açılışı", adet: 3, minor: 123400 }, { ad: "Mahsup Ayırımı", adet: 1, minor: 0 }] },
+  "yeniden-baslatma": { sirket: "001 · Merkez", yil: "2026", istendi: true },
+  "kayit-diskten": { yil: "2026" },
+  "hazirlik-uygulanmadi": { yil: "2026" },
+};
 const PROBLEMS = [
   { kod: "yil-kapanmis", yil: "2026" },
   { kod: "donem-sonucu-farki", yil: "2026", beklenenMinor: 120000, bulunanMinor: 100000 },
@@ -68,6 +83,18 @@ function allMessages() {
     iletiModule.beklenmeyenHataIletisi(),
     // Tur 4'ün yeni iletisi (eski kodda yok — eski kodda kırmızının nedeni öbür iddialardan okunsun diye kapı değil).
     ...(iletiModule.onIzlemeBayatIletisi ? [iletiModule.onIzlemeBayatIletisi({ onIzlemeAni: "2027-01-05T10:15:00.000Z" })] : []),
+    // 2.5.2 D4b tur 2 (BM-D4B1 (5)): devri UYGULAYAN kodun iki kataloğu (tur 1 — kuru koşu; tur 2 — takas) ve bakım kapısının iletisi de bu taramada (kataloglar tablo anahtarıyla —
+    // KAYNAK TARAMASI aşağıda tablo anahtarlarını da okur). Kataloğu olmayan (eski) kodda bu satırlar boş kalır.
+    ...(iletiModule.DEVIR_UYGULAMA_KODLARI || []).map(kod => iletiModule.devirUygulamaIletisi(kod, UYGULAMA_ORNEK[kod] || {})),
+    ...(iletiModule.DEVIR_TAKAS_KODLARI || []).flatMap(kod => (UYGULAMA_ORNEK[kod] ? [UYGULAMA_ORNEK[kod], {}] : [{}]).map(ayrinti => iletiModule.devirTakasIletisi(kod, ayrinti))),
+    ...(iletiModule.devirTakasIletisi ? [iletiModule.devirTakasIletisi("yeniden-baslatma", { sirket: "001 · Merkez", yil: "2026", istendi: false })] : []),
+    ...(iletiModule.bakimKapisiIletisi ? [
+      iletiModule.bakimKapisiIletisi({ label: "002 · Örnek Ltd.", reason: "devir" }),
+      iletiModule.bakimKapisiIletisi({ label: "002 · Örnek Ltd.", reason: "devri-yenile" }),
+      iletiModule.bakimKapisiIletisi({ label: "", reason: "devri-geri-al" }),
+      iletiModule.bakimKapisiIletisi({ label: "001 · Merkez", reason: "devir" }, { yenidenBaslatma: true }),
+      iletiModule.bakimKapisiIletisi(null),
+    ] : []),
   ];
   return { a, b, all: [...a.durdurur, ...a.uyarir, ...b.durdurur, ...extra] };
 }
@@ -114,6 +141,19 @@ describe("D3 tur 4 — her neden üretilir ve dört alanı temiz (iç kod / İng
     const produced = new Set(all.map(row => row.kod));
     const literal = new Set();
     for (const line of lines(source("preflight.mjs")).concat(lines(source("iletiler.mjs")))) for (const match of line.matchAll(/kod: "([a-z0-9-]+)"/g)) literal.add(match[1]);
+    // 2.5.2 D4b tur 2 (BM-D4B1 (5)): tablo anahtarıyla yazılmış kataloglar (uygulayıcı — tur 1; takas — tur 2) da taranır: tablodaki her anahtar üretilmiş olmalı.
+    const catalogs = [];
+    for (const name of ["DEVIR_UYGULAMA_NEDENLERI", "DEVIR_TAKAS_NEDENLERI"]) {
+      const block = source("iletiler.mjs").split(`const ${name} = Object.freeze({`)[1];
+      if (!block) continue;
+      catalogs.push(name);
+      for (const line of lines(block.split(/\r?\n\}\);/)[0])) {
+        const match = /^ {2}"?([a-z][a-z0-9-]*)"?: (?:\(|async)/.exec(line);
+        if (match) literal.add(match[1]);
+      }
+    }
+    if (iletiModule.DEVIR_UYGULAMA_KODLARI) assert.ok(catalogs.includes("DEVIR_UYGULAMA_NEDENLERI"), "uygulayıcının kataloğu kaynakta bulunamadı");
+    if (iletiModule.DEVIR_TAKAS_KODLARI) assert.ok(catalogs.includes("DEVIR_TAKAS_NEDENLERI"), "takasın kataloğu kaynakta bulunamadı");
     // "devir-nedeni": kurucunun boş kod yedeği; "degismez": plan değişmezinin sorun sarmalayıcısı (ileti kodu degismez-<kod> — aşağıda ayrıca).
     for (const kod of literal) if (kod !== "devir-nedeni" && kod !== "degismez") assert.ok(produced.has(kod), `kaynakta olup üretilmeyen neden: ${kod}`);
     const cases = new Set();

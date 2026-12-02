@@ -268,11 +268,13 @@ const DEVIR_TAKAS_NEDENLERI = Object.freeze({
     nereye: DEVIR_TARGETS.pos,
     guvence: "Verileriniz değişmedi",
   }),
-  "bekleyen-geri-yukleme": ({ ad = "", hazirlayan = "", an = "" } = {}) => {
+  // Yedeğin dosya adı iletiye yazılmaz (adındaki zaman damgası ISO biçimli — iletiDenetimi); hazırlayan ve an gün.ay.yıl saatle.
+  "bekleyen-geri-yukleme": ({ hazirlayan = "", an = "" } = {}) => {
     const stamp = localStamp(an);
+    const detail = [hazirlayan ? `hazırlayan ${hazirlayan}` : "", stamp.gun ? `${stamp.gun} saat ${stamp.saat}` : ""].filter(Boolean).join(", ");
     return {
       baslik: "Bekleyen Geri Yükleme Var",
-      neOldu: `İlk şirkette (001) program yeniden başlayınca uygulanacak bir yedekten geri yükleme bekliyor${ad ? ` (“${ad}”` : ""}${ad && hazirlayan ? `, hazırlayan ${hazirlayan}` : ""}${ad && stamp.gun ? `, ${stamp.gun} saat ${stamp.saat}` : ""}${ad ? ")" : ""}`,
+      neOldu: `İlk şirkette (001) program yeniden başlayınca uygulanacak bir yedekten geri yükleme bekliyor${detail ? ` (${detail})` : ""}`,
       neden: "Devir de ilk şirketin dosyasını program yeniden başlarken değiştirir; ikisi birlikte hazırlanırsa biri öbürünü ezer, bu yüzden devir başlatılmadı",
       neYapmali: ["Geri yüklemeyi istiyorsanız programı yeniden başlatın; istemiyorsanız Yönetim › Yedekler'de bekleyen geri yüklemeyi iptal edin", "Sonra Ön İzleme'yi yeniden başlatıp devri yeniden onaylayın"],
       nereye: DEVIR_TARGETS.yedekler,
