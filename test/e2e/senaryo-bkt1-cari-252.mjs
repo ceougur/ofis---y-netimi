@@ -295,21 +295,30 @@ try {
   await page.click(`${ACC} [data-display="groups"]`);
   await page.waitForSelector(`${ACC} [data-group-toggle="${GA}"]`);
   await page.focus(`${ACC} [data-group-toggle="${GA}"]`);
-  await page.keyboard.press("Enter");
-  await pause(700);
   const toggle = () =>
     page.evaluate(([sel, id]) => ({ display: document.querySelector(`${sel} table[data-groups]`) ? "groups" : "list", expanded: document.querySelector(`${sel} [data-group-toggle="${id}"]`)?.getAttribute("aria-expanded") ?? null, subShown: [...document.querySelectorAll(`${sel} tr.hof-acc-subrow[data-group-row="${id}"]`)].filter(row => !row.hidden).length, focus: document.activeElement?.matches?.(`[data-group-toggle="${id}"]`) ? "düğme" : document.activeElement?.tagName || "yok" }), [ACC, GA]);
+  // Önce Space (açar), sonra Space (kapatır), sonra Enter (açar) — her adımda odak düğmede.
+  await page.keyboard.press("Space");
+  await pause(700);
   let t = await toggle();
-  ok(t.display === "groups" && t.expanded === "true" && t.subShown === 2 && t.focus === "düğme", `Enter: görünüm ${t.display}, açık ${t.expanded}, görünen alt grup ${t.subShown}, odak ${t.focus}`);
+  ok(t.display === "groups" && t.expanded === "true" && t.subShown === 2 && t.focus === "düğme", `Space: görünüm ${t.display}, açık ${t.expanded}, görünen alt grup ${t.subShown}, odak ${t.focus}`);
+  if (t.focus !== "düğme") await page.focus(`${ACC} [data-group-toggle="${GA}"]`).catch(() => null);
+  await page.keyboard.press("Space");
+  await pause(700);
+  t = await toggle();
+  ok(t.display === "groups" && t.expanded === "false" && t.subShown === 0 && t.focus === "düğme", `ikinci Space: görünüm ${t.display}, açık ${t.expanded}, görünen alt grup ${t.subShown}, odak ${t.focus}`);
+  if (t.focus !== "düğme") await page.focus(`${ACC} [data-group-toggle="${GA}"]`).catch(() => null);
+  await page.keyboard.press("Enter");
+  await pause(700);
+  t = await toggle();
+  ok(t.display === "groups" && t.expanded === "true" && t.subShown === 2 && t.focus === "düğme", `Enter: görünüm ${t.display} (Liste'ye geçmedi), açık ${t.expanded}, görünen alt grup ${t.subShown}, odak ${t.focus}`);
   await shot("e-grup-enter");
-  await page.keyboard.press("Space");
-  await pause(700);
-  t = await toggle();
-  ok(t.display === "groups" && t.expanded === "false" && t.subShown === 0 && t.focus === "düğme", `Space: görünüm ${t.display}, açık ${t.expanded}, görünen alt grup ${t.subShown}, odak ${t.focus}`);
-  await page.keyboard.press("Space");
-  await pause(700);
-  t = await toggle();
-  ok(t.expanded === "true" && t.focus === "düğme", `ikinci Space: açık ${t.expanded}, odak ${t.focus}`);
+  if (t.display !== "groups") {
+    await page.click(`${ACC} [data-display="groups"]`);
+    await page.waitForSelector(`${ACC} [data-group-toggle="${GA}"]`);
+    if ((await page.getAttribute(`${ACC} [data-group-toggle="${GA}"]`, "aria-expanded")) !== "true") await page.click(`${ACC} [data-group-toggle="${GA}"]`);
+    await pause(500);
+  }
   // Alt grup satırında Enter bugünkü gibi Liste'ye geçer.
   await page.focus(`${ACC} tr.hof-acc-subrow[data-subgroup-row="${GA1}"]`);
   await page.keyboard.press("Enter");

@@ -934,6 +934,18 @@
   // Uzun bildirim kalıcı olduğu için SONRADAN açılan pencerenin (ör. iletinin söylediği × → "silinsin mi?" sorusu, Şüpheliden Çıkar formu) düğmelerini örtmemeli:
   // bildirim, göründüğü andaki pencere derinliğini taşır; daha derin bir pencere açıkken gizlenir (is-behind), o pencere kapanınca yeniden görünür.
   let modalDepth = () => 0;
+  // 2.5.2 BKT-1 (aday dar kontrolü DÜŞÜK (3)): telefonda (dar ekran) pencere ekranı kaplar; altta duran uzun bildirim kart satırlarının düğmelerini örtüyordu.
+  // Görünen uzun bildirimlerin yüksekliği --hof-toast-space'e yazılır: dar ekranda pencerenin içeriği o kadar yukarı kaydırılabilir (hof-ui.css padding +
+  // scroll-padding) ve bildirim çıktığında altında kalan odaktaki düğme bildirimin üstüne kaydırılır.
+  const longToastSpace = () => {
+    const host = document.getElementById("hof-toasts");
+    const shown = host ? [...host.querySelectorAll(".hof-toast-long:not(.is-behind)")] : [];
+    const top = shown.length ? Math.min(...shown.map(item => item.getBoundingClientRect().top)) : innerHeight;
+    const space = Math.max(0, Math.round(innerHeight - top));
+    document.documentElement.style.setProperty("--hof-toast-space", `${space}px`);
+    const active = document.activeElement;
+    if (space && active?.closest?.(".hof-modal") && active.getBoundingClientRect().bottom > top) active.scrollIntoView({ block: "nearest" });
+  };
   const syncLongToasts = () => {
     const host = document.getElementById("hof-toasts");
     if (!host) return;
@@ -943,7 +955,12 @@
       item.hofDepth = Math.min(item.hofDepth ?? depth, depth);
       item.classList.toggle("is-behind", depth > item.hofDepth);
     }
+    requestAnimationFrame(longToastSpace);
   };
+  // 2.5.2 BKT-1 (aday dar kontrolü DÜŞÜK (4)): pencere açıkken Tab pencerenin içinde döner; görünen uzun bildirimin düğmeleri (Kopyala, ×) bu döngüye katılır —
+  // kart açıkken bildirim klavyeyle kapatılabilsin. Tab yalnız sınırlarda yönlendirilir (pencerenin son öğesi → bildirim → pencerenin ilk öğesi); içeride (ör. tarih
+  // kutusunun bölümleri) tarayıcının kendi Tab'ı.
+  const longToastStops = () => [...document.querySelectorAll("#hof-toasts .hof-toast-long:not(.is-behind) button")].filter(item => !item.disabled && item.offsetParent !== null);
   HOF.toast = (message, { type = "info", action, timeout = 3600 } = {}) => {
     const host = toastHost();
     const long = HOF.isLongToast(message, type);
@@ -952,6 +969,12 @@
     const twin = !action && [...host.children].find(item => item.hofKey === sameKey && !item.hofLeaving);
     if (twin) {
       twin.hofRepeat(duration);
+      // 2.5.2 BKT-1 (aday dar kontrolü ORTA-2 = S-DKA-2): aynı ret ikinci kez (ör. kart kapatılıp yeniden açılınca) gelince gizli (is-behind) kalan uzun bildirim
+      // yalnız sayacını artırıyordu — görünen bildirim 0. İkizin pencere derinliği bugünkü derinliğe çekilir, gizleme yeniden hesaplanır.
+      if (twin.classList.contains("hof-toast-long")) {
+        twin.hofDepth = modalDepth();
+        syncLongToasts();
+      }
       return twin;
     }
     const node = HOF.el("div", { class: `hof-toast hof-toast-${type}${long ? " hof-toast-long" : ""}` });
@@ -993,13 +1016,20 @@
       node.appendChild(copy);
     }
     const close = HOF.el("button", { type: "button", class: "hof-toast-close", "aria-label": "Bildirimi kapat", text: "×" });
-    close.onclick = () => node.remove();
+    close.onclick = () => {
+      // Klavyeyle (Tab) bildirime gelinmişse odak geldiği yere döner — × kalkınca odak BODY'ye düşüp pencerenin dışına kaçmasın.
+      const back = node.contains(document.activeElement) ? node.hofReturn : null;
+      node.remove();
+      if (long) syncLongToasts();
+      if (back?.isConnected) back.focus({ preventScroll: true });
+    };
     node.appendChild(close);
     host.appendChild(node);
     if (long) {
       node.hofDepth = modalDepth();
       const longs = [...host.children].filter(item => item.classList.contains("hof-toast-long"));
       while (longs.length > LONG_TOAST_MAX) longs.shift().remove();
+      syncLongToasts();
     }
     // En fazla 4 bildirim görünür; eskisi kapanır.
     while (host.children.length > 4) host.firstElementChild.remove();
@@ -1219,10 +1249,23 @@
         if (!items.length) return;
         const first = items[0];
         const last = items[items.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
+        // 2.5.2 BKT-1 (DÜŞÜK (4)): görünen uzun bildirimin düğmeleri döngüde pencerenin son öğesinden sonra (longToastStops).
+        const stops = longToastStops();
+        const active = document.activeElement;
+        const into = target => {
+          event.preventDefault();
+          const toast = target.closest(".hof-toast");
+          if (toast && !toast.contains(active)) toast.hofReturn = active;
+          target.focus();
+        };
+        if (stops.length && !event.shiftKey && active === last) into(stops[0]);
+        else if (stops.length && event.shiftKey && active === first) into(stops[stops.length - 1]);
+        else if (stops.length && !event.shiftKey && active === stops[stops.length - 1]) into(first);
+        else if (stops.length && event.shiftKey && active === stops[0]) into(last);
+        else if (event.shiftKey && active === first) {
           event.preventDefault();
           last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
+        } else if (!event.shiftKey && active === last) {
           event.preventDefault();
           first.focus();
         }
