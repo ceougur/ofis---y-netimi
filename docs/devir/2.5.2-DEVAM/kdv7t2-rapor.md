@@ -1,5 +1,7 @@
 # KDV-7 TUR 2 (2.5.2) — S-KDV7-1 = B: rapor
 
+SONUÇ: kod tek koşul (tax.mjs); bütün koşular yeşil, taban kırmızıları beklenen nedenle; mutant 7 / 7 öldü; KULLANICIYA SORULMALI yok; hız ana oturumda.
+
 Taban `t252-kdv7t2-taban` (ca796460 = KDV-7 ucu; `git log --oneline -1` ile doğrulandı). Yedek dalı `claude/ajan-252-kdv7t2`. Tasarım notu `docs/devir/2.5.2-DEVAM/kdv7t2-tasarim.md`
 (İş 0, koddan önce — 2ed5e3cc1). Ortam (son okuma): yük 3,8–6,9 / 4 çekirdek (öbür ajanlar da koşuyor; her parçadan önce yük < 4'e tek seferlik beklendi), bellek kullanılabilir 5 GB,
 disk boş 13 GB.
@@ -54,8 +56,10 @@ Kanıt: `docs/kanit/2026-12-02/kdv7t2-kos/*.json|log` (`tools/kanit.mjs kos`).
 |---|---|
 | Deterministik test, yeni kod | UTC 22 / 22, İstanbul 22 / 22 |
 | Komşular (40 dosya; yeni testler dahil) | UTC 438 / 438, İstanbul 438 / 438 (KDV-7: 427 + 11 yeni) |
-| Rastgele dosyanın tamamı (300 + 150 + 60 tohum), yeni kod | PARÇA 4 / 5 — aşağıda |
-| KDV ekran senaryoları (UTC) + kâhin-defter | PARÇA 3 — aşağıda |
+| Rastgele dosyanın tamamı (300 + 150 + 60 tohum), yeni kod | UTC 3 / 3 (514 sn; sınıflar 316 / 134 / 64 sn), İstanbul 3 / 3 (601 sn; yük 5–7) — 1. / 2. sınıf yeni kodda da sapma 0 |
+| KDV ekran senaryoları (UTC) | senaryo-kdv-mahsup-sonrasi-251 57/57, senaryo-kdv-zincir-251 12/12, senaryo-kdv-devreden-251 14/14, senaryo-kdv-donemi-250 23/23, senaryo-ui251-gorunum 72/72, senaryo-defter-243 33/33, senaryo-c7b-kabul-250 39/39, senaryo-mobil-247 77/77, senaryo-banka-210 429/429; değiştirilen senaryo-kdv-kayitsiz-atlama-252 22/22 (UTC ve İstanbul) |
+| Kâhin-defter (`npm run test:kahin-defter`) | 187 / 187 |
+| Süre bütçesi (rastgele 3. sınıf) | 64 sn (KDV-7'de 57 sn) — dosyanın %12'si (bütçe %20) |
 | V1–V6 yeniden üretim (B) | `bsecenek-UTC.txt` ile satır satır aynı (UTC ve İstanbul) |
 | Bu Yıl / Tüm Zamanlar (aynı yıl) | V3, V6 3.300 / 3.300, A2 2.200 — değişmedi |
 
@@ -101,7 +105,6 @@ YOK. (Kararların söylemediği para / KDV kuralı ayrışması çıkmadı; aşa
 
 ## 11. SONRAKİ SÜRÜME (20.11 kuralı — programı etkilemeyen)
 - Rastgele 3. sınıf yıl dönümü ve Ters Kaydet'i kapsamıyor (M4, M6 yalnız deterministik testte ölüyor).
-- Rastgele 3. sınıfın süresi KDV-7'de 57 sn idi; fişten sonra iptal dalıyla yük altında ~117 sn (yük 3–5). Dosyanın tamamı §5'te.
 
 ## 12. DOĞRULANMADI
 - Kayıtsız ay ile sonraki fiş arasında KDV'li MAHSUPSUZ ay olduğunda (ör. Temmuz kayıtsız, Ağustos mahsupsuz, Eylül mahsuplu, iptal Eylül fişinden sonra): B ile azalış Ağustos'ta
@@ -121,7 +124,7 @@ ayında; fişten sonra girildiyse mahsup edeceğiniz sonraki ayda "Önceki Döne
 alışını iptal ederseniz azalma sonraki ayın mahsubunda düşülür; o gün açtığınız KDV Özeti bunu "İndirilecek KDV Azalışı Düşülecek Ay" notunda gösterir.'
 
 ## 16. COMMIT LİSTESİ, DAL UCU VE ANA OTURUMUN YENİDEN KOŞACAĞI KOMUTLAR
-- 2ed5e3cc1 tasarım notu · 66458ee77 KOD + testler + ekran adımı D · 6987aa24c rapor taslağı · 5286e741f Kanıt: parça 1 · 746b44aad Kanıt: mutantlar · (sonrakiler: parça 3–5 kanıtı, bu rapor)
+- 2ed5e3cc1 tasarım notu · 66458ee77 KOD + testler + ekran adımı D · 6987aa24c rapor taslağı · 5286e741f Kanıt: parça 1 · 746b44aad Kanıt: mutantlar · 8c7299d63 rapor + Y1 not denetimi kanıtı · 0f15beb55 / fc4a54bd5 Kanıt: rastgele UTC / İstanbul · (son) Kanıt: ekran senaryoları + rapor
 - Kod farkı yalnız 66458ee77 (`git diff t252-kdv7t2-taban..<uç> -- server test`). Dal ucu: son iletide (`git ls-remote origin claude/ajan-252-kdv7t2`).
 ```
 cd <KDV-7 + tur 2 birleşim ağacı>
