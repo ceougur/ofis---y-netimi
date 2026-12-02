@@ -92,3 +92,66 @@ Eski kod: **17 testte 8 kırmızı / 9 yeşil, UTC = İstanbul BİREBİR**; yeni
 | P2 | kaldırma zinciri boşaltmasın | kilit3-sk65 (3) |
 | P3 | bağın kilit sınırı kartın tuttuğu kısmı düşmesin (G3) | kilit3-s255-kilit + kilit3-zincir (3) |
 | P4 | önbellek anahtarlarında Dönem Kilidi olmasın (G1) | kilit3-zincir (1) |
+
+## §7. HIZ (ders 47, 52, 53)
+Öğe başına ağır okuma EKLENMEDİ: `lockPrintOf` istek başına iki tek satırlık sorgu (kilit denetim izi — `idx_audit_entity` dizinli `COUNT / MAX(rowid)` — ve tek ayar satırı); takvim / Anlık Durum
+anahtarı ve bütün carilerin kuyruk önbelleği (önceden de aynı iz sorgusunu koşuyordu) bunu çağırır. `lockChainOf` kilit değişim sayısı kadar (birkaç) — girdi başına bir kez; `linkCap`'e bir çıkarma.
+Takvim / Anlık Durum önbelleği YALNIZ kilit değişince yeniden hesaplanır (önceden hiç — hata buydu); günlük yazımda davranış aynı. Ölçüm: §19'da (yük koşulu sağlanırsa), değilse ÖLÇÜLMEDİ.
+
+## §8. EKRAN GÖRÜNTÜLERİ (bakıldı — ders 57: yeni düğme / kutu / seçici YOK, istemciye dokunulmadı; değişen yalnız gösterilen sayılar)
+`docs/kanit/2026-12-02/kilit3-ekran/` (kopya /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kilit3/ekran/): 01 şerit (kilit 31.12), 02 zil (kilit 31.12 — Tülin TF2 ₺280,00 (kalan),
+Borç ₺1.245,40; Selim ve Mahir kalemi yok), 03 Selim'in cari kartı (Bakiye 600,00 · Taksitten Kalan 600,00 · Gecikmiş Borç 0,00; SKF2 'Ödendi'), 04 şerit (kilit 30.06), 05 zil (kilit 30.06 —
+Tülin TF2 ₺408,00, Ferda FF3 ₺10.000,00, Mahir MHF3 ₺10.000,00, Selim SKF2 ₺300,00 gecikmiş; Tülin Borç ₺1.117,40 (kalan)). Sayılar kararla ve cari / fatura kartlarıyla aynı.
+
+## §9. KULLANICIYA SORULMALI (para / kapama — ders 43; KODLANMADI, program bugünkü davranışta)
+- **S-K3-1 (G2 — Mahsup Et + kilit; KAPAMA; UÇ DURUM: Mahsup Et kabul edildikten SONRA geriye tarihli bağsız tahsilat girilip sonra kilit konunca):** kilitten SONRA tarihli Mahsup Et (satış ↔ alış),
+  bağlandığı satış faturası kilit anında bağsız tahsilatla kapanmış çıkarsa (S-T4-1 = A / 28 = A: Mahsup Et o faturada 0 alır) kesilen tutar ne olsun? Örnek (kâhin d75 MH): MHF1 satış 01.11 10.000;
+  elle Borç 05.12 10.000 (vade 31.03); MHF3 satış 05.01 10.000; MHA alış 06.01 10.000; 07.01 Mahsup Et MHF1 ↔ MHA 10.000 (o anda MHF1 açık — kabul); SONRA 20.11 tarihli bağsız tahsilat 10.000;
+  kilit 31.12; bugün 15.01.
+  - **A (ÖNERİ — kâhinin okuması):** Mahsup Et alış faturasını (kilitli değil) KAPATIR; satış tarafının kesilen kısmı bağsız tahsilat gibi vadesi en önce gelen açık alacağa gider (MHF3). Fatura
+    durumu: MHA **0**, MHF3 **0**, Borç Kalan 10.000; Açık Faturalar'da ödenecek fatura yok.
+  - **B (programın bugünkü davranışı):** Mahsup Et kilit sınırıyla İKİ belgede birlikte kesilir (uygulanmamış sayılır). Fatura durumu: MHA **10.000 açık (ödenecek)**, MHF3 **10.000 açık**, Borç
+    Kalan 10.000 (karar (5): karşı yönlü iki fatura birbirini yalnız Mahsup Et ile kapatır).
+  - **C:** uç durum böyle kalsın (BİLİNEN SINIR) — kâhin bu sınıfta susar.
+  - Her seçenekte AYNI: bakiye 10.000 (borçlu); NET görünüm — cari kartı / Cari Listesi Gecikmiş Borç 0, takvim / zil / Vade Takip (MHA ↔ MHF3 netleşir). Ayrışma yalnız fatura durumunda
+    (Açık Faturalar, fatura kartı, Faturalar listesi; kâhin d75 k1 / k2'nin 12 satırı). Yaygın programlarda nasıl: belgesi okunmadı (dayanak yazılmaz).
+  - Öneri A'nın gerekçesi: Mahsup Et kullanıcının iki belgeyi kapatma iradesi; kilit sınırı yalnız KİLİTLİ faturanın kilit anındaki kapanışını korur — alış faturası kilitli değil; 28 = A'nın
+    "bağ bağsız ödeme gibi dağılır" sözü B'de karşılıksız kalıyor (kesilen tutar hiçbir kaleme dağılmıyor). A seçilirse kod: tek borç sırasında Mahsup Et'in kilit kesintisi karşı belgeyi
+    kırpmaz, satış tarafının kesilen kısmı bağsız alacak gibi kuyruğa girer + BM (d) izi Mahsup Et'te de (küçük tur; kâhin değişmez). B seçilirse kâhinin Y34-4 kırpması B'ye çekilir.
+- **S-K3-2 (kilit zinciri — SK-65 = A'nın söylemediği sıra; KAPAMA; UÇ DURUM):** geri alma hedefinin ALTINDA kalan, hiç geri alınmamış eski kilit günü bağın sınırında sayılsın mı? Örnek sıra:
+  kilit 31.03 → 31.12 (İLERİ) → 30.06 (GERİ); bağın tarihi 15.05 (31.03 ile 30.06 arası), hedef fatura 31.03'ten önce, kilitli dönemde bağsız kapanmış.
+  - **A (ÖNERİ; programda — tur 2'nin bugünkü davranışı AYNEN):** sayılır — 31.03'e kadarki dönem hiç açılmadı (SK-65'in gerekçesi: geri ALINAN dönem açık sayılır — burada 30.06–31.12);
+    bağın sınırı 31.03, kural uygulanır (tohum 11 eşdeğeri sınıf bu tarihlerle kurulursa 280,00 / 1.245,40 — TÜRETİLDİ, ölçülmedi).
+  - **B (kâhinin Y34-6 (a) okuması):** geri almada zincir yalnız yeni güne iner (Z = [30.06]) — bağın sınırı yok, bağ önceliği (408,00 / 1.117,40 — türetildi).
+  - **C:** uç durum böyle kalsın (BİLİNEN SINIR) — kâhin bu sırada susar.
+  - Kâhinin bugünkü senaryolarında bu sıra YOK (d75'te geri alma hedefinin altında gün yok) — iki okuma bütün senaryolarda aynı sonucu veriyor. Kod yeri: `lockChainOf` (B: geri almada
+    `chain.length = 0` — tek satır); saf test `kilit3-sk65-252` z-10 bugünkü davranışı sabitler.
+
+## §10. BAŞ MİMAR KARARI GEREKİYOR / DEĞERLENDİR
+1. **(değerlendir) BM-K2-2 — "kilit var, iz yok" eski veri:** gerçek program sürümlerinde OLUŞMUYOR. Dönem Kilidi denetim iziyle birlikte 2.0.13'te geldi (20e110dde — `ledger.period.locked`
+   aynı ucun içinde); v2.0.12'de Dönem Kilidi yok; kilidi yazan HER yol iz yazar (`routes/ledger.mjs` PUT, `lib/ledger-vouchers.mjs` fiş kilidi, şirket sıfırlama); `audit_events`'ten silen kod yok.
+   İz yalnız elle veri tabanı düzenlemesiyle kaybolur → kural saf testte (z-9: iz yok + ayar var → güncel kilit; iz ↔ ayar ayrışırsa ayar son adım). v2.5.0 gerçek verisiyle (izli) zincir kipi
+   132 / 132. Öneri: dar kontrolün BM-K2-2 'ölç' maddesi bu bulguyla kapatılabilir.
+2. **(değerlendir) Takvim / Anlık Durum anahtarı:** kilit izi fatura ve cari vade parmak izlerine eklendi (iki anahtar da takvim ve Anlık Durum'a giriyor — biri yetiyor; ikisi de "bu veri
+   kilide bağlı" diye tek yardımcıyla). Bütün carilerin kuyruk önbelleğinin kilit izi artık ayarı da içerir (izsiz ayar değişiminde de bütün cariler yenilenir).
+3. **(değerlendir — görünüm, sayılar doğru) BM (d) notu G3 sınıfında:** "Bu tahsilatın ₺300,00 tutarındaki kısmı, bağlı olduğu fatura kilitli dönemde kapandığı için …" — SKF'nin yalnız
+   GÖSTERİLEN açığı kapanmıştı; 600,00'ü hâlâ kartın taksitlerinde. Metin "faturanın kart dışındaki açığı kilitli dönemde kapandığı için" olabilir (iki istemci dosyasında YALNIZ iş notu) —
+   20.11 kuralıyla SONRAKİ SÜRÜME önerildi, değiştirilmedi.
+4. **(değerlendir) G3 yalnız sıra 3:** faturaya bağlı ödeme. Sıra 4 (iade → asıl fatura) kartça tutulan faturada farklı tutulan ölçüsü (`holds` / `capped`) kullanıyor; kilit + kart + iade
+   sınıfı üretilmedi (DOĞRULANMADI) — değiştirilmedi.
+
+## §11. SONRAKİ SÜRÜME (20.11 kuralı — programı / kullanıcıyı etkilemeyen ya da sayısı doğru görünüm)
+- §10 (3) not metni nüansı.
+- `lockPrintOf`'un AYAR kısmı (izsiz kilit değişimi) yalnız saf test ve kod okumasıyla sınandı; ürün yolu olmadığı için API testi / mutant yok (ayar kısmını düşüren mutant yaşar).
+- Yeni ekran senaryosu yalnız UTC.
+
+## §12. DOĞRULANMADI
+- Kilit + Mevcut Borç kartı + iade (sıra 4) sınıfında G3'ün karşılığı (§10 (4)).
+- Yaygın programların Mahsup Et + kilit ve kilit zinciri davranışı (belgesi okunmadı).
+
+## §13. DENENMEYEN
+- Tam `npm test` (ana oturum; ders 41 — tek borç sırasında yapısal değişiklik).
+- Windows (dosya silen / taşıyan / kilitleyen yeni test yok; CI'de okunacak).
+- v2.4.x ve öncesinden zincirleme göçle bu sınıflar (v2.5.0 gerçek kodu yeterli sayıldı; 2.0.13 öncesinde kilit yok).
+- Kâhinlerin bütün senaryoları (cari 121 / defter) — §19'da koşulduysa yazılır; ana oturum zaten karşılaştırır.
+- İki şirket / yedek geri yüklemede kilit zinciri (zincir şirketin kendi `audit_events`'inden; geri yüklenen veri kendi iziyle gelir — kod okuması).
