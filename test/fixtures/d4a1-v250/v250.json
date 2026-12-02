@@ -1,0 +1,185 @@
+{
+  "kod": "v2.5.0",
+  "surum": 54,
+  "kilit": "2026-10-31",
+  "evraklar": {
+    "portfoy": "cheque-3fa593d9-f4d7-44fb-a531-f7b9a7e55b7e",
+    "tahsil": "cheque-1b10f0b6-442a-4221-9e24-34ad0493f6d0",
+    "karsiliksiz": "cheque-3b960ee3-9629-44fb-86a0-f02e65852935",
+    "ciro": "cheque-5cb759f9-1832-4981-a3ab-2a569dcdb1fd",
+    "verilen": "cheque-7b3bd7c4-00ce-4f13-9b1c-7bd8241f87b0",
+    "odenen": "cheque-b91fc1d1-c814-499e-aa1c-432ea80c3cce",
+    "senet": "cheque-3da538f2-1e5b-4a9c-9901-b0e7e01c0c58",
+    "geri": "cheque-61b9ddb4-1505-4e04-8826-212c7c4b600b",
+    "ara": "cheque-c7210eaa-eac6-43f2-b7b6-aa7e11284915",
+    "sonra": "cheque-9d4c9b69-4628-4155-b974-68d119f17b58"
+  },
+  "olaylar": [
+    {
+      "r": 1,
+      "id": "cevent-db296234-e53b-4573-8fc7-a6544d64c1c8",
+      "chequeId": "cheque-3fa593d9-f4d7-44fb-a531-f7b9a7e55b7e",
+      "kind": "receive",
+      "date": "2026-10-01",
+      "amount": 1000,
+      "fromStatus": "",
+      "toStatus": "portfolio",
+      "method": "cash"
+    },
+    {
+      "r": 2,
+      "id": "cevent-f34250a1-ab80-4ebd-a7b4-6c80f4137540",
+      "chequeId": "cheque-1b10f0b6-442a-4221-9e24-34ad0493f6d0",
+      "kind": "receive",
+      "date": "2026-10-01",
+      "amount": 2000,
+      "fromStatus": "",
+      "toStatus": "portfolio",
+      "method": "cash"
+    },
+    {
+      "r": 3,
+      "id": "cevent-339080be-af30-4114-a49e-8696074d8150",
+      "chequeId": "cheque-1b10f0b6-442a-4221-9e24-34ad0493f6d0",
+      "kind": "collect",
+      "date": "2026-10-10",
+      "amount": 2000,
+      "fromStatus": "portfolio",
+      "toStatus": "collected",
+      "method": "cash"
+    },
+    {
+      "r": 4,
+      "id": "cevent-bd0bf3fb-1f2e-4bd3-8b09-787c1d3108de",
+      "chequeId": "cheque-3b960ee3-9629-44fb-86a0-f02e65852935",
+      "kind": "receive",
+      "date": "2026-10-01",
+      "amount": 3000,
+      "fromStatus": "",
+      "toStatus": "portfolio",
+      "method": "cash"
+    },
+    {
+      "r": 5,
+      "id": "cevent-a897b1fd-5ee6-4506-aae2-9f3497aebfab",
+      "chequeId": "cheque-3b960ee3-9629-44fb-86a0-f02e65852935",
+      "kind": "bounce",
+      "date": "2026-10-12",
+      "amount": 3000,
+      "fromStatus": "portfolio",
+      "toStatus": "bounced",
+      "method": "cash"
+    },
+    {
+      "r": 6,
+      "id": "cevent-2704ab98-19a4-47b7-9604-23d12732c1a0",
+      "chequeId": "cheque-5cb759f9-1832-4981-a3ab-2a569dcdb1fd",
+      "kind": "receive",
+      "date": "2026-10-01",
+      "amount": 4000,
+      "fromStatus": "",
+      "toStatus": "portfolio",
+      "method": "cash"
+    },
+    {
+      "r": 7,
+      "id": "cevent-22755839-8509-41ba-ab3c-2ca5ef08a801",
+      "chequeId": "cheque-5cb759f9-1832-4981-a3ab-2a569dcdb1fd",
+      "kind": "endorse",
+      "date": "2026-10-14",
+      "amount": 4000,
+      "fromStatus": "portfolio",
+      "toStatus": "endorsed",
+      "method": "cash"
+    },
+    {
+      "r": 8,
+      "id": "cevent-2b2d5ddc-8e0e-4985-8ca1-6dd50192ee12",
+      "chequeId": "cheque-7b3bd7c4-00ce-4f13-9b1c-7bd8241f87b0",
+      "kind": "issue",
+      "date": "2026-10-01",
+      "amount": 500,
+      "fromStatus": "",
+      "toStatus": "pending",
+      "method": "cash"
+    },
+    {
+      "r": 9,
+      "id": "cevent-3586aea2-6468-4b2c-9153-58c80bfc1122",
+      "chequeId": "cheque-b91fc1d1-c814-499e-aa1c-432ea80c3cce",
+      "kind": "issue",
+      "date": "2026-10-01",
+      "amount": 600,
+      "fromStatus": "",
+      "toStatus": "pending",
+      "method": "cash"
+    },
+    {
+      "r": 10,
+      "id": "cevent-2abbb3d7-b2c2-4ea7-a11e-3d9e27220157",
+      "chequeId": "cheque-b91fc1d1-c814-499e-aa1c-432ea80c3cce",
+      "kind": "pay",
+      "date": "2026-10-16",
+      "amount": 600,
+      "fromStatus": "pending",
+      "toStatus": "paid",
+      "method": "cash"
+    },
+    {
+      "r": 11,
+      "id": "cevent-c9e152e4-51d5-4cb5-b4e1-6c0c423c6fcb",
+      "chequeId": "cheque-3da538f2-1e5b-4a9c-9901-b0e7e01c0c58",
+      "kind": "receive",
+      "date": "2026-10-02",
+      "amount": 700,
+      "fromStatus": "",
+      "toStatus": "portfolio",
+      "method": "cash"
+    },
+    {
+      "r": 12,
+      "id": "cevent-72e8577f-2b08-4060-835f-c5870c7992a5",
+      "chequeId": "cheque-61b9ddb4-1505-4e04-8826-212c7c4b600b",
+      "kind": "receive",
+      "date": "2026-10-01",
+      "amount": 900,
+      "fromStatus": "",
+      "toStatus": "portfolio",
+      "method": "cash"
+    },
+    {
+      "r": 14,
+      "id": "cevent-26d42d37-9a8d-4b14-940b-d536998125ef",
+      "chequeId": "cheque-c7210eaa-eac6-43f2-b7b6-aa7e11284915",
+      "kind": "receive",
+      "date": "2026-10-21",
+      "amount": 950,
+      "fromStatus": "",
+      "toStatus": "portfolio",
+      "method": "cash"
+    },
+    {
+      "r": 15,
+      "id": "cevent-f18b37d3-c806-4aa1-bc59-1e931855a6eb",
+      "chequeId": "cheque-9d4c9b69-4628-4155-b974-68d119f17b58",
+      "kind": "receive",
+      "date": "2026-11-05",
+      "amount": 800,
+      "fromStatus": "",
+      "toStatus": "portfolio",
+      "method": "cash"
+    },
+    {
+      "r": 16,
+      "id": "cevent-573726d7-ad1d-4f8c-b894-10f4fbab0a12",
+      "chequeId": "cheque-9d4c9b69-4628-4155-b974-68d119f17b58",
+      "kind": "collect",
+      "date": "2026-11-10",
+      "amount": 800,
+      "fromStatus": "portfolio",
+      "toStatus": "collected",
+      "method": "cash"
+    }
+  ],
+  "mutabakat": true
+}

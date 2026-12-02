@@ -9,6 +9,7 @@
 // Mutabakat kapısı aynı kuralları veritabanı düzeyinde ikinci kez denetler (lib/integrity.mjs).
 import { systemClock } from "./clock.mjs";
 import { HttpError } from "./http.mjs";
+import { DEVIR_YEARS_KEY, devirBaseOf, devirClosedError } from "./devir/kurallar.mjs";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 export const isIsoDate = value => {
@@ -31,8 +32,15 @@ export function createPeriod({ store, now = systemClock }) {
     const value = String(store.setting(LOCK_KEY, "") || "");
     return isIsoDate(value) ? value : "";
   };
+  /**
+   * 2.5.2 D4a tur 1 — DEVİR TABANI (docs/devir/D3-D4-TASARIM.md §4.4 madde 1; lib/devir/kurallar.mjs): yıl sonu devriyle arşive ayrılmış son günün tarihi ("" = devir yok). Bu tarih
+   * ve öncesine HİÇBİR yazım yok — dönem kilidinden BAĞIMSIZ (kilit kaldırılsa da; Şirket Verisini Sıfırla devir.* ayarlarını korur — B-6).
+   */
+  const devirBase = () => devirBaseOf(store.setting(DEVIR_YEARS_KEY, ""));
   /** Kilitli döneme dokunuyor mu? (hareketin eski ya da yeni tarihi) */
   function assertOpen(date, what = "Bu hareket") {
+    const base = devirBase();
+    if (base && date && date <= base) throw devirClosedError(date, base, what);
     const lock = lockedUntil();
     if (lock && date && date <= lock) throw new HttpError(409, `${what} ${dayText(date)} tarihli; ${dayText(lock)} ve öncesi kapatılmış (kilitli) dönemdir. Değişiklik için yönetici dönem kilidini açmalı.`, { code: "period-locked", lockedUntil: lock });
   }
@@ -41,6 +49,8 @@ export function createPeriod({ store, now = systemClock }) {
    * tahsilatın tarihini söyler. `date`: faturaya bağlı en eski tahsilatın tarihi (yoksa boş). Kural carinin şüpheli durumuna bağlı DEĞİLDİR (karar metni).
    */
   function assertBondOpen(date, what = "Bu işlem") {
+    const base = devirBase();
+    if (base && date && date <= base) throw devirClosedError(date, base, `${what} faturaya bağlı bir tahsilatın bağını düşürür; o tahsilat`);
     const lock = lockedUntil();
     if (lock && date && date <= lock) throw new HttpError(409, `${what} faturaya bağlı ${dayText(date)} tarihli tahsilatın fatura bağını düşürür; ${dayText(lock)} ve öncesi kapatılmış (kilitli) dönemdir. Değişiklik için yönetici dönem kilidini açmalı.`, { code: "period-locked-bond", lockedUntil: lock, date });
   }
@@ -90,5 +100,5 @@ export function createPeriod({ store, now = systemClock }) {
     store.setSetting(LOCK_KEY, date);
     return date;
   }
-  return { today, lockedUntil, assertOpen, assertBondOpen, restoreDate, movementDate, dueDate, checkLock, setLock };
+  return { today, lockedUntil, devirBase, assertOpen, assertBondOpen, restoreDate, movementDate, dueDate, checkLock, setLock };
 }

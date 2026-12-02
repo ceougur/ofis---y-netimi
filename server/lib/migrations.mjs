@@ -1722,6 +1722,69 @@ export const MIGRATIONS = [
       });
     },
   },
+  {
+    version: 55,
+    name: "v2.5.2 D4a G-1 çek / senet olay türüne 'devir' (cheque_events yeniden kurulur; satırlar ve sıraları aynen; para dışı)",
+    up(store) {
+      // 2.5.2 D4a tur 1 (docs/devir/D3-D4-TASARIM.md §4.3 G-1; docs/devir/2.5.2-DEVAM/d4a1-tasarim.md §1): açık evrakın ≤K olayları yeni yıl dosyasında TEK 'devir' olayına (K+1) iner —
+      // olay türünün CHECK'i SQLite'ta değiştirilemez, tablo YENİDEN KURULUR. YALNIZ ŞEMA: satırlar rowid'leriyle AYNEN kopyalanır (olay sırasını rowid'den okuyan yollar — kart geçmişi,
+      // tek borç sırasının girdisi, dondurulmuş defterin seq'i — değişmez), değer yazılmaz; var olan indeksler kendi metinleriyle yeniden kurulur (tablonun tetikleyicisi / görünümü yok —
+      // göç testi denetler). Eşgüçlü: CHECK 'devir'i zaten içeriyorsa dokunulmaz. Eski sürüm (2.5.1 ve öncesi) dosyayı BS-7 kapısıyla salt okunur açar.
+      store.raw("migration.v55", () => {
+        const table = store.get("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'cheque_events'");
+        if (!table?.sql) return;
+        const check = /kind\s+TEXT\s+NOT\s+NULL\s+CHECK\s*\(\s*kind\s+IN\s*\(([^)]*)\)\s*\)/i.exec(table.sql);
+        if (!check) throw new Error("Göç 55: cheque_events tablosunun olay türü kuralı bulunamadı.");
+        if (/'devir'/.test(check[1])) return;
+        const kinds = `${check[1].trim()}, 'devir'`;
+        const created = table.sql.replace(check[0], `kind TEXT NOT NULL CHECK (kind IN (${kinds}))`).replace(/^\s*CREATE\s+TABLE\s+(IF\s+NOT\s+EXISTS\s+)?["`]?cheque_events["`]?/i, "CREATE TABLE cheque_events_v55");
+        const indexes = store.all("SELECT sql FROM sqlite_master WHERE type = 'index' AND tbl_name = 'cheque_events' AND sql IS NOT NULL ORDER BY name").map(row => row.sql);
+        const columns = store.all("PRAGMA table_info(cheque_events)").map(row => `"${row.name}"`).join(", ");
+        store.exec("DROP TABLE IF EXISTS cheque_events_v55");
+        store.exec(created);
+        store.exec(`INSERT INTO cheque_events_v55 (rowid, ${columns}) SELECT rowid, ${columns} FROM cheque_events ORDER BY rowid`);
+        store.exec("DROP TABLE cheque_events");
+        store.exec("ALTER TABLE cheque_events_v55 RENAME TO cheque_events");
+        for (const sql of indexes) store.exec(sql);
+      });
+    },
+  },
+  {
+    version: 56,
+    name: "v2.5.2 D4a G-2 devir satırını tanıyan alan (devir_run; B-3; yalnız ekleyici, para dışı)",
+    up(store) {
+      // 2.5.2 D4a tur 1 (tasarım §4.3 G-2, BAŞ MİMAR KARARI B-3 KABUL; d4a1-tasarim.md §1): devrin yeni yıl dosyasına yazdığı açılış satırı devir çalışma kimliğini (devir_run) taşır —
+      // normal ekranlar bu satırı düzenleyemez / silemez (lib/devir/satir-korumasi.mjs), Devri Yenile yalnız kendi satırlarını bulur, raporlar açılışı dönem hareketinden ayırır (S-UZ-1 = A).
+      // '' = devir satırı değil (var olan bütün satırlar; kullanıcının kendi açılışı — is_opening / Excel açılışı — da ''). Kısmi dizin: boş değer yer tutmaz. Eşgüçlü.
+      store.raw("migration.v56", () => {
+        for (const table of ["account_entries", "cash_entries", "stock_moves", "plan_entries", "fin_events", "cheque_events"]) {
+          if (!store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = ?", table)) continue;
+          addColumn(store, table, "devir_run", "TEXT NOT NULL DEFAULT ''");
+          store.exec(`CREATE INDEX IF NOT EXISTS idx_${table}_devir_run ON ${table}(devir_run) WHERE devir_run <> ''`);
+        }
+      });
+    },
+  },
+  {
+    version: 57,
+    name: "v2.5.2 D4a G-5 şüpheli kaydın ve taksit kartının devir açılış tutarı (yalnız ekleyici, para dışı)",
+    up(store) {
+      // 2.5.2 D4a tur 1 (tasarım §4.3 G-5; d4a1-tasarim.md §1): şüpheli kayıt ve taksit kartı yeni yılda ≤K tarihiyle KALIR; K+1 açılışı (N-12: 128 kalan, 129 karşılık; kartın tek açılışı)
+      // ayrı tutar ister ve ≤K maddesinin bastırılması (D4a tur 2) bu alanlardan okur. Sütunlar devir uygulayıcısının (D4b) yazdığıdır; '' / 0 = devirle gelmedi (var olan bütün kayıtlar).
+      // Göç 55'ten sonraki iki numara (58, 59) G-3 / G-4'e ayrılmıştır (d4a1-tasarim.md §1.1). Eşgüçlü.
+      store.raw("migration.v57", () => {
+        if (store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'doubtful_receivables'")) {
+          addColumn(store, "doubtful_receivables", "devir_run", "TEXT NOT NULL DEFAULT ''");
+          addColumn(store, "doubtful_receivables", "devir_open_minor", "INTEGER NOT NULL DEFAULT 0");
+          addColumn(store, "doubtful_receivables", "devir_provision_minor", "INTEGER NOT NULL DEFAULT 0");
+        }
+        if (store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'plans'")) {
+          addColumn(store, "plans", "devir_run", "TEXT NOT NULL DEFAULT ''");
+          addColumn(store, "plans", "devir_open_minor", "INTEGER NOT NULL DEFAULT 0");
+        }
+      });
+    },
+  },
 ];
 /** Excel / Sheets "Açılış portföyü" evrakının ilk olay notu (routes/cheques.mjs OPENING_PORTFOLIO_NOTE ile AYNI metin; göç 49). */
 const OPENING_PORTFOLIO_NOTE = "Açılış portföyü (Excel/Sheets)";

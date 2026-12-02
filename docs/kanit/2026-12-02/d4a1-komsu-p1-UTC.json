@@ -1,0 +1,43 @@
+{
+  "ad": "d4a1-komsu-p1-UTC",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/accounts-stock.test.mjs test/acilis-519-250.test.mjs test/acilis-duzeni-v249-250.test.mjs test/acilis-eslestirme-250.test.mjs test/acilis-isareti-246.test.mjs test/acilis-olabilir-250.test.mjs test/acilis-olabilir-yetki-250.test.mjs test/acilis-sinir-250.test.mjs test/asama0-226-kesinti.test.mjs test/asama0-226-saat.test.mjs test/asama0-226.test.mjs test/backup.test.mjs test/banka-210-acilis.test.mjs test/banka-210-altin.test.mjs test/banka-210-arayuz-hareket.test.mjs test/banka-210-arayuz.test.mjs test/banka-210-ariza.test.mjs test/banka-210-asama5-cari.test.mjs test/banka-210-asama6-kasa.test.mjs test/banka-210-asama78-modul.test.mjs test/banka-210-ayarlar.test.mjs test/banka-210-benzer.test.mjs test/banka-210-bozarim.test.mjs test/banka-210-defter.test.mjs test/banka-210-dun-bugun.test.mjs test/banka-210-ertelenen.test.mjs test/banka-210-eslesmis.test.mjs test/banka-210-fis.test.mjs test/banka-210-gg-cari.test.mjs test/banka-210-gg-eski.test.mjs test/banka-210-gg-geri-yukle.test.mjs test/banka-210-gg-kapi.test.mjs test/banka-210-gg-olay.test.mjs test/banka-210-gg-tarama.test.mjs test/banka-210-gg-turler.test.mjs test/banka-210-gg2-bag.test.mjs test/banka-210-gg2-devir.test.mjs test/banka-210-gg2-fis.test.mjs test/banka-210-gg2-gosterge.test.mjs test/banka-210-gg2-hesap.test.mjs test/banka-210-gg2-hiz.test.mjs test/banka-210-gg3-bag.test.mjs test/banka-210-gg3-eski-satir.test.mjs test/banka-210-goc-zinciri.test.mjs test/banka-210-goc.test.mjs test/banka-210-hareketler.test.mjs test/banka-210-hesap.test.mjs test/banka-210-hiz-esdegerlik.test.mjs test/banka-210-ileri-tarihli-eski.test.mjs test/banka-210-kabul-mizan.test.mjs test/banka-210-kapi-kapsam.test.mjs test/banka-210-kapi-plan.test.mjs test/banka-210-kapi.test.mjs test/banka-210-kurumsal-kart.test.mjs test/banka-210-nakit-akis-k10.test.mjs test/banka-210-onarim.test.mjs test/banka-210-post-kesinti.test.mjs test/banka-210-post-statik.test.mjs test/banka-210-post.test.mjs test/banka-210-rapor-bulgu.test.mjs test/banka-210-rapor-is-parcacigi.test.mjs test/banka-210-raporlar.test.mjs test/banka-210-saat.test.mjs test/banka-210-sihirbaz.test.mjs test/banka-210-sira.test.mjs test/banka-210-tek-kaynak.test.mjs test/banka-210-ters-kayit.test.mjs test/banka-210-transfer.test.mjs test/banka-210-yargic.test.mjs test/banka-210-yetki-matrisi.test.mjs test/banka-220-bakiye.test.mjs test/banka-220-cek-hesabi.test.mjs test/banka-220-hesap-kart.test.mjs test/banka-220-kredi-karti-metin.test.mjs test/banka-220-pos-bozma.test.mjs test/banka-220-pos-iz3.test.mjs test/banka-220-pos-kabul.test.mjs test/banka-220-pos-kdv.test.mjs test/banka-220-pos-kuyruk.test.mjs test/banka-220-pos-moduller.test.mjs test/banka-220-pos-valor.test.mjs test/banka-220-senet-121.test.mjs test/banka-220-tahsile-ver-dogrulama.test.mjs test/banka-220-tahsile-ver-isaret.test.mjs test/banka-220-tahsile-ver-tur2.test.mjs test/banka-220-tahsile-ver.test.mjs test/banka-230-46-iade-iptal.test.mjs test/banka-230-k8-cek.test.mjs test/banka-230-k8-taksit.test.mjs test/banka-230-supheli-bozma.test.mjs test/banka-230-supheli-ekran.test.mjs test/banka-230-supheli.test.mjs test/banka-alt-hesap-aciklama.test.mjs test/banka-bakiye-ileri-tarihli.test.mjs test/banka-onarim-kayit-250.test.mjs test/banka-rapor-243.test.mjs test/birlesik-tur1-yaris-250.test.mjs test/birlesik-tur2-yaris-250.test.mjs test/birlesik-tur3-yaris-250.test.mjs test/birlesik-tur4-degisiklik-yok-250.test.mjs test/bs3-silinmis-kayit-250.test.mjs test/bs4-birlesik-rapor-250.test.mjs test/bulgu-223.test.mjs test/c1-tur1-249.test.mjs test/c6h-bilanco-uc.test.mjs test/c6h-degerleme-dondurma.test.mjs test/c6h-esdegerlik.test.mjs test/c6h-kural-farki-fis.test.mjs test/c6h-tek-okuma.test.mjs test/c6h-uc.test.mjs test/c7b-eski-surum-sinif-250.test.mjs test/c7b-gecis-gunu-250.test.mjs test/c7b-goc52-kilit-izi-250.test.mjs test/c7b-kart-kapat-onay-250.test.mjs test/c7b-kilit-izi-250.test.mjs test/c7b-kitap-turetme-250.test.mjs test/c7b-tur3-eski-surum-250.test.mjs test/c7b-tur3-hiz-250.test.mjs test/c7b-tur3-kart-250.test.mjs test/c7b-tur3b-borcta-kalsin-250.test.mjs test/c7b-tur3b-eski-surum-250.test.mjs test/c7bfix-kart-kapat-kuyruk-250.test.mjs test/c7bt-ayni-adli-excel-karti-250.test.mjs test/cari-243.test.mjs test/cari-bilgi-222.test.mjs test/cari-duzeltme-yaris-250.test.mjs test/cari-hareket-249.test.mjs test/cari-vade-245.test.mjs test/cash.test.mjs test/cek-ciro-217.test.mjs test/cek-istek-kimligi-247.test.mjs test/cheques-overview.test.mjs test/columns.test.mjs test/createapp-acilis-geri-alma-249.test.mjs test/dataset.test.mjs test/db-tx-commit-hata-249.test.mjs test/db-tx-kayip-250.test.mjs test/db-tx-kayip-pragma-250.test.mjs test/defter-213.test.mjs test/defter-243-raporlar.test.mjs test/defter-243-stok-acilis.test.mjs test/defter-243-vergi.test.mjs test/defter-hiz-esdegerlik-250.test.mjs test/defter-hiz-esdegerlik-tur1d-250.test.mjs test/defter-kaynak-iz-250.test.mjs test/defter-turu-c4.test.mjs test/devir-arsiv-wal-250.test.mjs test/devir-d2-arsiv-250.test.mjs test/devir-d2-arsiv-goc-kesinti-250.test.mjs test/devir-d2-bakim-250.test.mjs test/devir-d2-yedek-250.test.mjs test/devir-d3-acik.test.mjs test/devir-d3-bag.test.mjs test/devir-d3-banka.test.mjs test/devir-d3-damga-kaynak.test.mjs test/devir-d3-damga.test.mjs test/devir-d3-esdeger.test.mjs test/devir-d3-eski-kapali-kart.test.mjs test/devir-d3-evrak-sinif.test.mjs test/devir-d3-evrak.test.mjs test/devir-d3-ikinci.test.mjs test/devir-d3-ileti-tum.test.mjs test/devir-d3-ileti.test.mjs test/devir-d3-kart-tarihi.test.mjs test/devir-d3-kilit-bag.test.mjs test/devir-d3-kural.test.mjs test/devir-d3-mahsup-borc.test.mjs test/devir-d3-mahsup.test.mjs test/devir-d3-olgu.test.mjs test/devir-d3-plan.test.mjs test/devir-d3-sifir-pay.test.mjs test/devir-d3-stok.test.mjs test/devir-d3-supheli.test.mjs test/devir-d3-tarih.test.mjs test/devir-d3-uc.test.mjs test/devir-d3-uzman.test.mjs test/devir-d3-wa.test.mjs test/devir-d3-zaman.test.mjs test/devir-d4on-belge-temizligi-251.test.mjs test/dkfix-s234-kapali-kart-250.test.mjs test/donem-213.test.mjs test/donmus-defter-250.test.mjs test/donmus-defter-kilit-ucu-250.test.mjs test/donmus-defter-tur1-250.test.mjs test/donmus-defter-tur3-250.test.mjs test/donmus-defter-tur4-250.test.mjs test/donmus-defter-yasam-250.test.mjs test/dues.test.mjs test/ebelge-240-ek-secenekler.test.mjs test/edoc-kullanim-birim-247.test.mjs",
+  "commit": "a73f73f4cc8f8e6883e5e5aa8e8de736f09fb03e",
+  "dal": "worktree-agent-a1eb35f8b1bf550ac",
+  "kirli": 0,
+  "izlenmeyen": 3,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-02T13:30:33.892Z",
+  "sure_sn": 1072.2,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 1840,
+    "gecen": 1838,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "v20 şeması (yeni kurulum) › göç numarası 20; §5.2'deki 16 tablo STRICT ve plandaki kolonlarla",
+      "konum": "test/banka-210-goc.test.mjs:117:3",
+      "hata": "fin_events kolonları plandakiyle aynı değil · + actual - expected · ... Skipped lines"
+    },
+    {
+      "ad": "K6 statik: para tablosuna yazan her yer bank.post içinde ya da izinli listede › cheque_events.kind'e yazılan her değer göçteki CHECK listesinde (plan Aşama 8)",
+      "konum": "test/banka-210-post-statik.test.mjs:151:3",
+      "hata": "CHECK listesi ile ekran adları aynı türler · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a1/kanit/2026-12-02/d4a1-komsu-p1-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a1eb35f8b1bf550ac",
+  "ham_cikti_sha256": "8566ff398f125b32a4f80e11059fbb7bac4a92547145adecaed7aa08f513d999",
+  "ham_cikti_bayt": 738027
+}

@@ -4,6 +4,7 @@
 //   çıkış (satış) : Kasa'ya tahsil edildi → Kasa'ya giriş · Cariye yazıldı → müşteri carisine borç
 //   yok           : yalnız miktar (ofiste çay, şeker, yağ tüketimi)
 // Kritik seviyenin altına düşen ürün sol menüde rozet ve listede uyarı olarak görünür.
+import { assertNotDevirRow, devirRunOf } from "../lib/devir/kurallar.mjs";
 import { randomUUID } from "node:crypto";
 import { STOCK_OPENING_NOTES, mapStockHeaders, parseQty, roundQty, stockLevel } from "../lib/accounts.mjs";
 import { inferRolesByValues, findHeaderRow, sanitizeCell, validateRows } from "../lib/import-gate.mjs";
@@ -531,6 +532,8 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
     // Gövde okunmadan önceki denetimler yalnız erken yanıt içindir (yok / yetkisiz / kilitli dönem); karar aşağıda işlemin İÇİNDE güncel satırla yinelenir.
     const opened = moveOf(item.id, params.moveId);
     requireMoveRight(user, opened);
+    // 2.5.2 D4a tur 1 — devir satırı koruması (lib/devir/kurallar.mjs; tasarım §4.4 madde 3): devrin yazdığı açılış satırı normal ekrandan değişmez.
+    assertNotDevirRow({ devirRun: devirRunOf(store, "stock_moves", opened.id) }, { what: "Bu stok hareketi", date: opened.date });
     period?.assertOpen(opened.date, "Bu stok hareketi");
     const body = await readJson(req);
     // 2.5.0 BİRLEŞİK TUR 1 (YB-1; routes/accounts.mjs PUT entries ile aynı): eksi stok, Kasa ve banka (K7) denetimleri, gövdeyle birleştirme ve Değişiklik
@@ -597,6 +600,8 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
     const item = itemRow(params.id);
     const previous = moveOf(item.id, params.moveId);
     requireMoveRight(user, previous);
+    // 2.5.2 D4a tur 1 — devir satırı koruması (lib/devir/kurallar.mjs; tasarım §4.4 madde 3): devrin yazdığı açılış satırı normal ekrandan değişmez.
+    assertNotDevirRow({ devirRun: devirRunOf(store, "stock_moves", previous.id) }, { what: "Bu stok hareketi", date: previous.date });
     period?.assertOpen(previous.date, "Bu stok hareketi");
     cash?.guardChange?.(cashSide(previous), null, url.searchParams.get("cashForce") === "1", "Bu stok hareketi silinince");
     let accountId = "";

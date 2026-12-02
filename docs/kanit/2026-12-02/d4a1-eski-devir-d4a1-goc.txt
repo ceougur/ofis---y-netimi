@@ -1,0 +1,207 @@
+TAP version 13
+# Subtest: D4a tur 1 — göç 55–57 (yeni dosya)
+    # Subtest: son göç 57; 55 / 56 / 57 adları ve sırası
+    not ok 1 - son göç 57; 55 / 56 / 57 adları ve sırası
+      ---
+      duration_ms: 1.244648
+      type: 'test'
+      location: '/dev/shm/d4a1-eski/test/devir-d4a1-goc.test.mjs:29:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        54 !== 57
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 57
+      actual: 54
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a1-eski/test/devir-d4a1-goc.test.mjs:30:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: G-1: cheque_events 'devir' türünü kabul eder, bilinmeyen türü reddeder
+    not ok 2 - G-1: cheque_events 'devir' türünü kabul eder, bilinmeyen türü reddeder
+      ---
+      duration_ms: 0.236792
+      type: 'test'
+      location: '/dev/shm/d4a1-eski/test/devir-d4a1-goc.test.mjs:35:3'
+      failureType: 'testCodeFailure'
+      error: "CHECK constraint failed: kind IN ('receive', 'issue', 'collect', 'endorse', 'pay', 'bounce')"
+      code: 'ERR_SQLITE_ERROR'
+      stack: |-
+        insert (file:///dev/shm/d4a1-eski/test/devir-d4a1-goc.test.mjs:37:198)
+        TestContext.<anonymous> (file:///dev/shm/d4a1-eski/test/devir-d4a1-goc.test.mjs:38:5)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: G-2: altı tabloda devir_run (boş varsayılan) + kısmi dizin
+    not ok 3 - G-2: altı tabloda devir_run (boş varsayılan) + kısmi dizin
+      ---
+      duration_ms: 0.350682
+      type: 'test'
+      location: '/dev/shm/d4a1-eski/test/devir-d4a1-goc.test.mjs:44:3'
+      failureType: 'testCodeFailure'
+      error: 'account_entries.devir_run'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a1-eski/test/devir-d4a1-goc.test.mjs:47:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: G-5: doubtful_receivables (devir_run, devir_open_minor, devir_provision_minor) ve plans (devir_run, devir_open_minor)
+    not ok 4 - G-5: doubtful_receivables (devir_run, devir_open_minor, devir_provision_minor) ve plans (devir_run, devir_open_minor)
+      ---
+      duration_ms: 0.224209
+      type: 'test'
+      location: '/dev/shm/d4a1-eski/test/devir-d4a1-goc.test.mjs:53:3'
+      failureType: 'testCodeFailure'
+      error: 'devir_run'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a1-eski/test/devir-d4a1-goc.test.mjs:55:91)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: eşgüçlü: 55 / 56 / 57 yeniden koşunca şema ve satırlar değişmez
+    ok 5 - eşgüçlü: 55 / 56 / 57 yeniden koşunca şema ve satırlar değişmez
+      ---
+      duration_ms: 6.416615
+      type: 'test'
+      ...
+    1..5
+not ok 1 - D4a tur 1 — göç 55–57 (yeni dosya)
+  ---
+  duration_ms: 272.085762
+  type: 'suite'
+  location: '/dev/shm/d4a1-eski/test/devir-d4a1-goc.test.mjs:22:1'
+  failureType: 'subtestsFailed'
+  error: '4 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: D4a tur 1 — v2.5.0'ın GERÇEK verisinde zincirleme göç (54 → 57)
+    # Subtest: şema 57; göç öncesi yedek alındı
+    not ok 1 - şema 57; göç öncesi yedek alındı
+      ---
+      duration_ms: 0.517455
+      type: 'test'
+      location: '/dev/shm/d4a1-eski/test/devir-d4a1-goc.test.mjs:89:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        54 !== 57
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 57
+      actual: 54
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a1-eski/test/devir-d4a1-goc.test.mjs:90:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: olaylar rowid'leriyle (boşluk dahil) ve değerleriyle AYNEN; devir_run boş
+    not ok 2 - olaylar rowid'leriyle (boşluk dahil) ve değerleriyle AYNEN; devir_run boş
+      ---
+      duration_ms: 0.3394
+      type: 'test'
+      location: '/dev/shm/d4a1-eski/test/devir-d4a1-goc.test.mjs:95:3'
+      failureType: 'testCodeFailure'
+      error: 'no such column: devir_run'
+      code: 'ERR_SQLITE_ERROR'
+      stack: |-
+        prepare (file:///dev/shm/d4a1-eski/server/lib/db.mjs:79:22)
+        query (file:///dev/shm/d4a1-eski/server/lib/db.mjs:378:14)
+        Object.all (file:///dev/shm/d4a1-eski/server/lib/db.mjs:396:28)
+        TestContext.<anonymous> (file:///dev/shm/d4a1-eski/test/devir-d4a1-goc.test.mjs:96:35)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: dizinler yeni dosyadakiyle aynı (göç 55 eski dizinleri kendi metinleriyle yeniden kurdu)
+    ok 3 - dizinler yeni dosyadakiyle aynı (göç 55 eski dizinleri kendi metinleriyle yeniden kurdu)
+      ---
+      duration_ms: 210.234776
+      type: 'test'
+      ...
+    # Subtest: kilit (31.10.2026) aynen; Mutabakat Testi YEŞİL (kilit izi — kilitli dönem değişmedi)
+    ok 4 - kilit (31.10.2026) aynen; Mutabakat Testi YEŞİL (kilit izi — kilitli dönem değişmedi)
+      ---
+      duration_ms: 25.761318
+      type: 'test'
+      ...
+    # Subtest: evrak ekranı: her evrakın durumu ve olay sayısı v2.5.0'daki gibi
+    ok 5 - evrak ekranı: her evrakın durumu ve olay sayısı v2.5.0'daki gibi
+      ---
+      duration_ms: 45.499908
+      type: 'test'
+      ...
+    # Subtest: aynı dosya yeniden açılınca göç koşmaz (applied boş), olaylar aynı
+    not ok 6 - aynı dosya yeniden açılınca göç koşmaz (applied boş), olaylar aynı
+      ---
+      duration_ms: 82.285823
+      type: 'test'
+      location: '/dev/shm/d4a1-eski/test/devir-d4a1-goc.test.mjs:129:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        54 !== 57
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 57
+      actual: 54
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a1-eski/test/devir-d4a1-goc.test.mjs:133:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..6
+not ok 2 - D4a tur 1 — v2.5.0'ın GERÇEK verisinde zincirleme göç (54 → 57)
+  ---
+  duration_ms: 508.752658
+  type: 'suite'
+  location: '/dev/shm/d4a1-eski/test/devir-d4a1-goc.test.mjs:67:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..2
+# tests 11
+# suites 2
+# pass 4
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1449.567685

@@ -1,0 +1,66 @@
+// 2.5.2 D4a TUR 1 — v2.5.0'ın GERÇEK koduyla (git worktree add --detach … v2.5.0; ders 23, 54) çek / senet verisi üretir — programın KENDİ API'siyle (elle kayıt yok).
+// Göç 55 (cheque_events yeniden kurulur) ve 56 / 57 (devir alanları) bu dosyada zincirleme koşar: olaylar rowid'leriyle aynen, kilit izi ve Mutabakat değişmez.
+// Kullanım (bu dosyayı .mjs adıyla kopyalayıp): ROOT=<v2.5.0 kökü> OUT=<boş klasör> HUKUK_LICENSE_URL=http://127.0.0.1:9 node uret.mjs
+// Çıktı: OUT/fixture/ (destekofis.sqlite.gz, v250.json) — test/fixtures/d4a1-v250/ altına kopyalanır.
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { gzipSync } from "node:zlib";
+import { DatabaseSync } from "node:sqlite";
+
+const { ROOT, OUT } = process.env;
+const helpers = await import(pathToFileURL(path.join(ROOT, "test/helpers.mjs")).href);
+const dataDir = path.join(OUT, "uretim-data");
+mkdirSync(dataDir, { recursive: true });
+const srv = await helpers.startTestServer({ dataDir, now: { time: "2026-11-20T10:00:00+03:00", fixed: true }, env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9" } });
+const c = await helpers.loginAdmin(srv);
+const must = async (label, p) => {
+  const r = await p;
+  if (r.status !== 200) throw new Error(`${label}: ${r.status} ${JSON.stringify(r.data).slice(0, 400)}`);
+  return r.data.data ?? r.data;
+};
+const A = (await must("müşteri", c.post("/api/workspace/accounts", { name: "Evrak Müşterisi", type: "customer" }))).id;
+const B = (await must("tedarikçi", c.post("/api/workspace/accounts", { name: "Evrak Tedarikçisi", type: "supplier" }))).id;
+await must("kasa açılışı", c.post("/api/workspace/cash/opening", { amount: "50000", date: "2026-01-01" }));
+const cheque = (label, body) => must(label, c.post("/api/workspace/cheques", { instrument: "cheque", bank: "Test Bankası", issueDate: "2026-10-01", dueDate: "2026-12-15", ...body }));
+const act = (label, id, body) => must(label, c.post(`/api/workspace/cheques/${id}/actions`, body));
+const ids = {};
+ids.portfoy = (await cheque("portföy", { direction: "in", serialNo: "P-1", accountId: A, amount: "1000" })).id;
+ids.tahsil = (await cheque("tahsil", { direction: "in", serialNo: "T-1", accountId: A, amount: "2000" })).id;
+await act("tahsil et", ids.tahsil, { action: "collect", date: "2026-10-10", method: "cash" });
+ids.karsiliksiz = (await cheque("karşılıksız", { direction: "in", serialNo: "K-1", accountId: A, amount: "3000" })).id;
+await act("karşılıksız", ids.karsiliksiz, { action: "bounce", date: "2026-10-12" });
+ids.ciro = (await cheque("ciro", { direction: "in", serialNo: "C-1", accountId: A, amount: "4000" })).id;
+await act("ciro", ids.ciro, { action: "endorse", date: "2026-10-14", accountId: B });
+ids.verilen = (await cheque("verilen", { direction: "out", serialNo: "V-1", accountId: B, amount: "500" })).id;
+ids.odenen = (await cheque("ödenen", { direction: "out", serialNo: "O-1", accountId: B, amount: "600" })).id;
+await act("öde", ids.odenen, { action: "pay", date: "2026-10-16", method: "cash" });
+ids.senet = (await must("senet", c.post("/api/workspace/cheques", { instrument: "note", direction: "in", serialNo: "S-1", accountId: A, amount: "700", issueDate: "2026-10-02", dueDate: "2027-02-01" }))).id;
+// Geri alınan olay: satır silinir → rowid boşluğu (göç 55 rowid'leri AYNEN taşımalı; sıra boşluklu olsa da korunur).
+ids.geri = (await cheque("geri alınacak", { direction: "in", serialNo: "G-1", accountId: A, amount: "900" })).id;
+await act("geri alınacak tahsil", ids.geri, { action: "collect", date: "2026-10-20", method: "cash" });
+ids.ara = (await cheque("ara", { direction: "in", serialNo: "A-1", accountId: A, amount: "950", issueDate: "2026-10-21" })).id;
+await must("geri al", c.post(`/api/workspace/cheques/${ids.geri}/undo`, {}));
+await must("kilit", c.put("/api/admin/period-lock", { lockedUntil: "2026-10-31" }));
+ids.sonra = (await cheque("kilitten sonra", { direction: "in", serialNo: "P-2", accountId: A, amount: "800", issueDate: "2026-11-05" })).id;
+await act("kilitten sonra tahsil", ids.sonra, { action: "collect", date: "2026-11-10", method: "cash" });
+const integrity = await must("Mutabakat", c.get("/api/workspace/ledger/integrity"));
+await srv.close();
+const file = path.join(dataDir, "destekofis.sqlite");
+const db = new DatabaseSync(file);
+db.exec("PRAGMA wal_checkpoint(TRUNCATE)");
+const facts = {
+  kod: "v2.5.0",
+  surum: db.prepare("PRAGMA user_version").get().user_version,
+  kilit: db.prepare("SELECT value FROM settings WHERE key = 'ledger.lockedUntil'").get()?.value || "",
+  evraklar: ids,
+  olaylar: db.prepare("SELECT rowid AS r, id, cheque_id AS chequeId, kind, date, amount, from_status AS fromStatus, to_status AS toStatus, method FROM cheque_events ORDER BY rowid").all().map(row => ({ ...row })),
+  mutabakat: Boolean(integrity.ok),
+};
+db.close();
+const out = path.join(OUT, "fixture");
+mkdirSync(out, { recursive: true });
+writeFileSync(path.join(out, "destekofis.sqlite.gz"), gzipSync(readFileSync(file)));
+writeFileSync(path.join(out, "v250.json"), `${JSON.stringify(facts, null, 2)}\n`);
+console.log(JSON.stringify({ surum: facts.surum, kilit: facts.kilit, olay: facts.olaylar.length, mutabakat: facts.mutabakat }));
+process.exit(0);
