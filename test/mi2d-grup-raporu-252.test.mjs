@@ -150,6 +150,13 @@ describe("Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor", () => {
     assert.deepEqual(catalog.groups.map(item => [item.name, item.subgroups.map(sub => sub.name)]), [["A Grubu", ["1. Sınıf", "2. Sınıf"]], ["B Grubu", []], ["C Grubu (Boş)", []]]);
   });
 
+  it("mobil katalog değişmedi: Grup / Alt Grup süzgeci mobil sözleşmede yok — Geciken Taksitler süzgeçsiz kalır (telefonda kendiliğinden açılır)", async () => {
+    const mobile = await h.must("mobil katalog", h.api.get("/api/mobil/reports"));
+    const byId = new Map(mobile.reports.map(item => [item.id, item.params]));
+    assert.deepEqual([byId.get("geciken-taksitler"), byId.get("cari-tahsilat"), byId.get("taksit-tahsilatlari")], [[], ["range", "type"], ["range"]]);
+    assert.equal(byId.has("grup-tahsilat-gecikme"), false, "yeni rapor mobil listede yok (MOBILE_REPORT_IDS)");
+  });
+
   // ELLE beklenen (Bugün): [ad, Cari, Geciken Taksit, Geciken Taksit Tutarı, Tahsilat, Nakit, POS, Havale / EFT, Çek, Senet, Önceden Ödenen (Açılış)]
   const TODAY_EXPECTED = [
     ["A Grubu", 7, 3, 500, 1510, 110, 200, 300, 400, 500, 0],
