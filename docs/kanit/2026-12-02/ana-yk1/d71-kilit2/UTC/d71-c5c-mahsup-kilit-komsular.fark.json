@@ -1,0 +1,304 @@
+{
+ "toplam": 357,
+ "farklar": [],
+ "bilinen": [],
+ "hatalar": [],
+ "yapimAsamasi": [
+  {
+   "anahtar": "adim:mm:neden",
+   "beklenen": "S-KSEML-1",
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§46 Y34-4 S-KSEML-1 = A: Mahsup Et faturanın bağsız tahsilattan / ödemeden SONRA kalan açığını aşamaz (ret kümesi: tür + neden kodu)",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "AYRIŞTIRILMADI"
+  },
+  {
+   "anahtar": "k1:cari:SK:gecikmis",
+   "beklenen": 0,
+   "program": 30000,
+   "etiket": "KULLANICI",
+   "kural": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-B tur 2"
+  },
+  {
+   "anahtar": "k1:fatura:SKF2:acik",
+   "beklenen": 0,
+   "program": 30000,
+   "etiket": "BAŞ MİMAR",
+   "kural": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta)",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "AYRIŞTIRILMADI"
+  },
+  {
+   "anahtar": "k1:fatura:SKF2:gosterilen",
+   "beklenen": 0,
+   "program": 30000,
+   "etiket": "BAŞ MİMAR",
+   "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "AYRIŞTIRILMADI"
+  },
+  {
+   "anahtar": "k1:fatura:SKF2:liste:gosterilen",
+   "beklenen": 0,
+   "program": 30000,
+   "etiket": "BAŞ MİMAR",
+   "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "AYRIŞTIRILMADI"
+  },
+  {
+   "anahtar": "k1:fatura:SKF:acik",
+   "beklenen": 60000,
+   "program": 30000,
+   "etiket": "BAŞ MİMAR",
+   "kural": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta)",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "AYRIŞTIRILMADI"
+  },
+  {
+   "anahtar": "k1:fatura:SKF:kartta",
+   "beklenen": 60000,
+   "program": 30000,
+   "etiket": "BAŞ MİMAR",
+   "kural": "§35 Y23-2 KAPSAM (b): gösterilen + kartların aldığı = kendi açık",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "AYRIŞTIRILMADI"
+  },
+  {
+   "anahtar": "k1:kart:KIK:odenen",
+   "beklenen": 30000,
+   "program": 0,
+   "etiket": "KULLANICI",
+   "kural": "C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50) · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c))",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç7b"
+  },
+  {
+   "anahtar": "k1:kart:KIK:toplam",
+   "beklenen": 60000,
+   "program": 30000,
+   "etiket": "KULLANICI",
+   "kural": "B1.3 kart tutarı = tablodaki kalan · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c))",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç7b"
+  },
+  {
+   "anahtar": "k1:kart:KSK:kalan",
+   "beklenen": 60000,
+   "program": 30000,
+   "etiket": "YAYGIN",
+   "kural": "C13.4",
+   "sinif": "İNCELE",
+   "sinif246": "SINIF DIŞI",
+   "paket": "AYRIŞTIRILMADI"
+  },
+  {
+   "anahtar": "k1:kart:KSK:odenen",
+   "beklenen": 0,
+   "program": 30000,
+   "etiket": "YAYGIN",
+   "kural": "C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50)",
+   "sinif": "İNCELE",
+   "sinif246": "SINIF DIŞI",
+   "paket": "AYRIŞTIRILMADI"
+  },
+  {
+   "anahtar": "k1:kart:KSK:taksit1:odenen",
+   "beklenen": 0,
+   "program": 20000,
+   "etiket": "YAYGIN",
+   "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat",
+   "sinif": "İNCELE",
+   "sinif246": "SINIF DIŞI",
+   "paket": "AYRIŞTIRILMADI"
+  },
+  {
+   "anahtar": "k1:kart:KSK:taksit2:odenen",
+   "beklenen": 0,
+   "program": 10000,
+   "etiket": "YAYGIN",
+   "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat",
+   "sinif": "İNCELE",
+   "sinif246": "SINIF DIŞI",
+   "paket": "AYRIŞTIRILMADI"
+  },
+  {
+   "anahtar": "k1:takvim:fatura:SKF2",
+   "beklenen": "yok",
+   "program": {
+    "amount": 30000,
+    "direction": "in"
+   },
+   "etiket": "YAYGIN",
+   "kural": "madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık)",
+   "sinif": "İNCELE",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "AYRIŞTIRILMADI"
+  },
+  {
+   "anahtar": "k2:kart:KIK:odenen",
+   "beklenen": 30000,
+   "program": 0,
+   "etiket": "KULLANICI",
+   "kural": "C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50) · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c))",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç7b"
+  },
+  {
+   "anahtar": "k2:kart:KIK:toplam",
+   "beklenen": 60000,
+   "program": 30000,
+   "etiket": "KULLANICI",
+   "kural": "B1.3 kart tutarı = tablodaki kalan · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c))",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç7b"
+  },
+  {
+   "anahtar": "k3:cari:SK:gecikmis",
+   "beklenen": 0,
+   "program": 30000,
+   "etiket": "KULLANICI",
+   "kural": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-B tur 2"
+  },
+  {
+   "anahtar": "k3:fatura:SKF2:acik",
+   "beklenen": 0,
+   "program": 30000,
+   "etiket": "BAŞ MİMAR",
+   "kural": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta)",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "AYRIŞTIRILMADI"
+  },
+  {
+   "anahtar": "k3:fatura:SKF2:gosterilen",
+   "beklenen": 0,
+   "program": 30000,
+   "etiket": "BAŞ MİMAR",
+   "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "AYRIŞTIRILMADI"
+  },
+  {
+   "anahtar": "k3:fatura:SKF2:liste:gosterilen",
+   "beklenen": 0,
+   "program": 30000,
+   "etiket": "BAŞ MİMAR",
+   "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "AYRIŞTIRILMADI"
+  },
+  {
+   "anahtar": "k3:fatura:SKF:acik",
+   "beklenen": 60000,
+   "program": 30000,
+   "etiket": "BAŞ MİMAR",
+   "kural": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta)",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "AYRIŞTIRILMADI"
+  },
+  {
+   "anahtar": "k3:fatura:SKF:kartta",
+   "beklenen": 60000,
+   "program": 30000,
+   "etiket": "BAŞ MİMAR",
+   "kural": "§35 Y23-2 KAPSAM (b): gösterilen + kartların aldığı = kendi açık",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "AYRIŞTIRILMADI"
+  },
+  {
+   "anahtar": "k3:kart:KIK:odenen",
+   "beklenen": 30000,
+   "program": 0,
+   "etiket": "KULLANICI",
+   "kural": "C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50) · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c))",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç7b"
+  },
+  {
+   "anahtar": "k3:kart:KIK:toplam",
+   "beklenen": 60000,
+   "program": 30000,
+   "etiket": "KULLANICI",
+   "kural": "B1.3 kart tutarı = tablodaki kalan · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c))",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç7b"
+  },
+  {
+   "anahtar": "k3:kart:KSK:kalan",
+   "beklenen": 60000,
+   "program": 30000,
+   "etiket": "YAYGIN",
+   "kural": "C13.4",
+   "sinif": "İNCELE",
+   "sinif246": "SINIF DIŞI",
+   "paket": "AYRIŞTIRILMADI"
+  },
+  {
+   "anahtar": "k3:kart:KSK:odenen",
+   "beklenen": 0,
+   "program": 30000,
+   "etiket": "YAYGIN",
+   "kural": "C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50)",
+   "sinif": "İNCELE",
+   "sinif246": "SINIF DIŞI",
+   "paket": "AYRIŞTIRILMADI"
+  },
+  {
+   "anahtar": "k3:kart:KSK:taksit1:odenen",
+   "beklenen": 0,
+   "program": 20000,
+   "etiket": "YAYGIN",
+   "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat",
+   "sinif": "İNCELE",
+   "sinif246": "SINIF DIŞI",
+   "paket": "AYRIŞTIRILMADI"
+  },
+  {
+   "anahtar": "k3:kart:KSK:taksit2:odenen",
+   "beklenen": 0,
+   "program": 10000,
+   "etiket": "YAYGIN",
+   "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat",
+   "sinif": "İNCELE",
+   "sinif246": "SINIF DIŞI",
+   "paket": "AYRIŞTIRILMADI"
+  },
+  {
+   "anahtar": "k3:takvim:fatura:SKF2",
+   "beklenen": "yok",
+   "program": {
+    "amount": 30000,
+    "direction": "in"
+   },
+   "etiket": "YAYGIN",
+   "kural": "madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık)",
+   "sinif": "İNCELE",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "AYRIŞTIRILMADI"
+  }
+ ]
+}

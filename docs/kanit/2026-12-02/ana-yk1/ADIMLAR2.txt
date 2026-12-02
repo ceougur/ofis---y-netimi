@@ -1,0 +1,7 @@
+yk1-kc-g3-neden-UTC çıkış 0
+yk1-kc-g3-sinif-UTC çıkış 0
+yk1-kd-eski-model-UTC çıkış 1
+yk1-kc-g3-neden-Istanbul çıkış 0
+yk1-kc-g3-sinif-Istanbul çıkış 0
+yk1-kd-eski-model-Istanbul çıkış 1
+BITTI

@@ -1,0 +1,16 @@
+  rastgele-s1-2: R = s098 · bağımlı yok · eski kâhin (R ∪ bağımlı çıkarılmış) ↔ yeni: fark 0, belirsiz farkı False · DOĞRULANDI
+      s098 hareket_sil s070 ΣD 359422 bakiye -170921 → -200921 S-DKM2T3-1
+  rastgele-s1-3: R = s024 · bağımlı s094 · eski kâhin (R ∪ bağımlı çıkarılmış) ↔ yeni: fark 0, belirsiz farkı False · DOĞRULANDI
+      s024 hareket_sil s002 ΣD 341249 bakiye 334930 → -55070 S-DKM2T3-1
+  rastgele-s1-5: R = s057 · bağımlı s073 · eski kâhin (R ∪ bağımlı çıkarılmış) ↔ yeni: fark 0, belirsiz farkı False · DOĞRULANDI
+      s057 hareket_sil s022 ΣD 620342 bakiye -9033 → -67032 S-DKM2T3-1
+  rastgele-s1-7: R = s108 · bağımlı yok · eski kâhin (R ∪ bağımlı çıkarılmış) ↔ yeni: fark 0, belirsiz farkı False · DOĞRULANDI
+      s108 hareket_sil s008 ΣD 506166 bakiye -85069 → -97344 S-DKM2T3-1
+  rastgele-s1-10: R = s075 · bağımlı s090 · eski kâhin (R ∪ bağımlı çıkarılmış) ↔ yeni: fark 0, belirsiz farkı False · DOĞRULANDI
+      s075 hareket_sil s005 ΣD 97902 bakiye 3215 → -26785 S-DKM2T3-1
+değişen rastgele senaryo 5 · doğrulanan 5 · sorunlu 0 · S-DKM2T3-1 reddi 5 adım
+# tests 5
+# pass 5
+# fail 0
+
+[kanit] yk1-kc-g3-neden-UTC: GEÇTİ · çıkış 0 · 5/5 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 956e030 +1 izlenmeyen · linux 6.18.44-fc-v1098 x64 · Node v22.23.4
