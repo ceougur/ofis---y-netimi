@@ -61,6 +61,10 @@ export const DEVIR_TARGETS = Object.freeze({
   devirRaporu: { ekran: "Devir Raporu", hedef: "devir:report" },
   yilSonuDevri: { ekran: "Ayarlar › Yıl Sonu Devri", hedef: "devir:wizard" },
   devirYedekleri: { ekran: "Yönetim › Yedekler › Devir Yedekleri", hedef: "admin:backups:devir" },
+  // 2.5.2 D4b tur 2
+  yedekler: { ekran: "Yönetim › Yedekler", hedef: "admin:backups" },
+  bankaEskiHareketler: { ekran: "Banka › Hesabı Atanmamış Eski Hareketler", hedef: "bank:legacy" },
+  pos: { ekran: "Banka › POS", hedef: "bank:pos" },
 });
 
 const sentence = value => {
@@ -240,12 +244,142 @@ const DEVIR_UYGULAMA_NEDENLERI = Object.freeze({
     guvence: KOPYA_GUVENCE,
   }),
 });
+// ---------- 2.5.2 D4b TUR 2 — TAKASIN iletileri (ayrı katalog: tur 1'in tablosu ve testi aynen; D3'ün ileti taraması iki kataloğu da okur — test/devir-d3-ileti-tum.test.mjs) ----------
+// Durdurur: başlatma redleri (devir başlamaz; yedek alınmaz) ve takas şartı / takas sırasındaki kesinti. Uyarır (seviye "uyarir"): devir UYGULANDI, kullanıcının bilmesi gereken durum.
+const DEVIR_TAKAS_NEDENLERI = Object.freeze({
+  // Başlatma redleri (devir başlamaz; yedek alınmaz, bakım açılmaz).
+  "atanmamis-banka": ({ kalemler = [], kesim = "" } = {}) => ({
+    baslik: "Hesabı Atanmamış Banka Bakiyesi Var",
+    neOldu: `${dayText(kesim) ? `Devir için son işlem tarihinde (${dayText(kesim)}) ` : "Kesim gününde "}hesabı atanmamış banka / POS bakiyesi var${kalemler.length ? `: ${listText(kalemler.slice(0, 4).map(row => `${row.alt || row.hesap} ${row.ad || "Hesabı Atanmamış Eski Hareketler"} ${sideText(row.minor)}`))}` : ""}${kalemler.length > 4 ? ` ve ${countText(kalemler.length - 4)} kalem daha` : ""}`,
+    neden: "Hesabı atanmamış eski banka ve POS hareketlerinin bakiyesi programın bu sürümünde yeni yıla açılış olarak taşınamıyor; devredilirse yeni yılda kaybolur, bu yüzden devir başlatılmadı",
+    neYapmali: [
+      "Hesabı Atanmamış Eski Hareketler'de her banka hareketini “Bu Hesaba Ata” ile bir banka hesabına atayın; POS / kart hareketleri için “Bankaya Geçmiş Say” ya da “Kart Borcuna Aktar”ı kullanın",
+      "Hareketler kilitli dönemdeyse önce Dönem Kilidi'ni bu hareketlerin tarihinden önceye çekin",
+      "Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın",
+    ],
+    nereye: DEVIR_TARGETS.bankaEskiHareketler,
+    guvence: "Verileriniz değişmedi",
+  }),
+  "pos-bekleyen": ({ kalemler = [], kesim = "" } = {}) => ({
+    baslik: "Bankaya Geçmemiş POS Tahsilatı Var",
+    neOldu: `${dayText(kesim) ? `Devir için son işlem tarihinde (${dayText(kesim)}) ` : "Kesim gününde "}bankaya geçmemiş POS tahsilatı var${kalemler.length ? `: ${listText(kalemler.slice(0, 4).map(row => `${row.ad || row.alt} ${tlText(Math.abs(row.minor))}`))}` : ""}${kalemler.length > 4 ? ` ve ${countText(kalemler.length - 4)} POS daha` : ""}`,
+    neden: "Bekleyen POS tahsilatının yeni yıla açılışı programın bu sürümünde henüz yazılamıyor; devredilirse bankaya geçiş yeni yılda yanlış bakiye üretir, bu yüzden devir başlatılmadı",
+    neYapmali: ["Banka › POS'ta son işlem tarihine kadarki bütün POS tahsilatlarının bankaya geçişini işleyin", "Bekleyen tahsilat kalmayınca Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın"],
+    nereye: DEVIR_TARGETS.pos,
+    guvence: "Verileriniz değişmedi",
+  }),
+  "bekleyen-geri-yukleme": ({ ad = "", hazirlayan = "", an = "" } = {}) => {
+    const stamp = localStamp(an);
+    return {
+      baslik: "Bekleyen Geri Yükleme Var",
+      neOldu: `İlk şirkette (001) program yeniden başlayınca uygulanacak bir yedekten geri yükleme bekliyor${ad ? ` (“${ad}”` : ""}${ad && hazirlayan ? `, hazırlayan ${hazirlayan}` : ""}${ad && stamp.gun ? `, ${stamp.gun} saat ${stamp.saat}` : ""}${ad ? ")" : ""}`,
+      neden: "Devir de ilk şirketin dosyasını program yeniden başlarken değiştirir; ikisi birlikte hazırlanırsa biri öbürünü ezer, bu yüzden devir başlatılmadı",
+      neYapmali: ["Geri yüklemeyi istiyorsanız programı yeniden başlatın; istemiyorsanız Yönetim › Yedekler'de bekleyen geri yüklemeyi iptal edin", "Sonra Ön İzleme'yi yeniden başlatıp devri yeniden onaylayın"],
+      nereye: DEVIR_TARGETS.yedekler,
+      guvence: "Verileriniz değişmedi",
+    };
+  },
+  // Takas şartı (kopyalar hazır, canlı dosya henüz aynen).
+  "yazilamayan-kalem": ({ kalemler = [] } = {}) => ({
+    baslik: "Açılışı Henüz Yazılamayan Kalem Var",
+    neOldu: `${kalemler.length ? "Şu kalemlerin" : "Bazı kalemlerin"} yeni yıla açılışı programın bu sürümünde henüz yazılamıyor${kalemler.length ? ": " : ""}${listText(kalemler.slice(0, 5).map(row => `${row.ad} (${countText(row.adet)} kalem${row.minor ? `, ${tlText(Math.abs(row.minor))}` : ""})`))}`,
+    neden: "Bu kalemler yeni yıla taşınmadan devir uygulanırsa yeni yılın bakiyeleri eksik kalır; devir uygulanmadı",
+    neYapmali: ["Kalemlerin listesini Ön İzleme'nin Devir Raporu'nda inceleyin", "Devri, programın bu kalemleri taşıyan sürümüne güncelledikten sonra yeniden başlatın"],
+    nereye: DEVIR_TARGETS.devirRaporu,
+    guvence: KOPYA_GUVENCE,
+  }),
+  // Takas sırasında (dosyalar yerine konurken).
+  "kilitli-dosya": () => ({
+    baslik: "Devir Dosyası Kullanımda",
+    neOldu: "Devir dosyaları yerine konurken bir dosya başka bir program (ör. virüs tarayıcısı, yedekleme ya da eşitleme programı) tarafından kullanılıyordu; program birkaç kez bekleyip yeniden denedi",
+    neden: "Dosya serbest kalmadan takas güvenle tamamlanamaz; devir uygulanmadı",
+    neYapmali: ["Veri klasörünü tarayan ya da eşitleyen programları kapatın ya da bu klasörü onların dışında bırakın", "Devri yeniden başlatın"],
+    nereye: DEVIR_TARGETS.yilSonuDevri,
+    guvence: "Şirketin verisi devirden önceki hâlinde; yarım kalan arşiv dosyası silinmedi, bir sonraki devirde kaldırılmış arşivlere taşınır",
+  }),
+  "takas-kesildi": () => ({
+    baslik: "Devir Yerine Konurken Kesildi",
+    neOldu: "Devir dosyaları yerine konurken beklenmeyen bir sorun çıktı ve takas tamamlanamadı",
+    neden: "Yarım kalan takas uygulanmaz; şirket devirden önceki hâlinde bırakıldı",
+    neYapmali: ["Devri yeniden başlatın", "Sorun sürerse Mutabakat Testi'ni çalıştırın ve sonucunu destek ekibine iletin"],
+    nereye: DEVIR_TARGETS.yilSonuDevri,
+    guvence: "Şirketin verisi devirden önceki hâlinde; devirden önce alınan yedek Yönetim › Yedekler › Devir Yedekleri'nde",
+  }),
+  // Bilgi / uyarı (devir uygulandı).
+  "yeniden-baslatma": ({ sirket = "", yil = "", istendi = false } = {}) => ({
+    seviye: "uyarir",
+    baslik: "Program Yeniden Başlatılacak",
+    neOldu: `${sirket ? `“${sirket}” şirketinin ` : "Şirketin "}${yil ? `${yil} yılı ` : ""}devri hazırlandı ve arşivi yerine kondu; yeni yıl dosyası program yeniden başlarken devreye girer`,
+    neden: "İlk şirketin (001) dosyası kullanıcı ve oturum bilgileriyle birlikte tutulduğu için çalışırken değiştirilemez; yeniden başlatmaya kadar bu şirkette kayıt girilemez",
+    neYapmali: istendi
+      ? ["Program birkaç saniye içinde kendiliğinden yeniden başlayacak; sonra yeniden giriş yapın", "Açılışta Devir Raporu'nu inceleyin ve Mutabakat Testi'ni çalıştırın"]
+      : ["Programı kapatıp yeniden açın (bu kurulumda program kendiliğinden yeniden başlayamıyor)", "Açılışta Devir Raporu'nu inceleyin ve Mutabakat Testi'ni çalıştırın"],
+    nereye: DEVIR_TARGETS.yilSonuDevri,
+  }),
+  "kayit-diskten": ({ yil = "" } = {}) => ({
+    seviye: "uyarir",
+    baslik: "Arşiv Kaydı Diskten Tanındı",
+    neOldu: `Devir uygulandı; ${yil ? `${yil} ` : ""}arşivinin kaydı yazılırken bir sorun çıktı, program arşivi dosyasının kendi işaretinden tanıdı`,
+    neden: "Arşivin bütünlük özeti ilk açılışta yeniden alınır",
+    neYapmali: ["Yönetim › Yedekler › Devir Yedekleri'nde arşivi “Doğrula” ile denetleyin"],
+    nereye: DEVIR_TARGETS.devirYedekleri,
+  }),
+  "rapor-yazilamadi": () => ({
+    seviye: "uyarir",
+    baslik: "Devir Raporu Kaydedilemedi",
+    neOldu: "Devir uygulandı ama Devir Raporu arşiv klasörüne kaydedilemedi",
+    neden: "Rapor devrin kalıcı izidir; devrin kendisi tamam",
+    neYapmali: ["Ön İzleme'nin Devir Raporu'nu PDF ya da Excel olarak indirip saklayın"],
+    nereye: DEVIR_TARGETS.devirRaporu,
+  }),
+  "hazirlik-uygulanmadi": ({ yil = "" } = {}) => ({
+    baslik: "Devir Program Açılırken Uygulanamadı",
+    neOldu: `İlk şirketin (001) ${yil ? `${yil} yılı ` : ""}devri program açılırken uygulanamadı (devir yarıda kesilmiş, program o sırada güncelleniyor ya da hazırlanan dosya okunamıyor olabilir)`,
+    neden: "Yarım devir uygulanmaz; arşiv kaydı geri alındı, şirket devirden önceki hâliyle açıldı",
+    neYapmali: ["Yıl Sonu Devri'nde Ön İzleme'yi yeniden başlatın", "Devri yeniden onaylayın"],
+    nereye: DEVIR_TARGETS.yilSonuDevri,
+    guvence: "Şirketin verisi devirden önceki hâlinde; arşiv dosyası silinmedi, kaldırılmış arşivlere taşındı",
+  }),
+});
+/** Takasın ileti kodları (durdurur + uyarır). */
+export const DEVIR_TAKAS_KODLARI = Object.freeze(Object.keys(DEVIR_TAKAS_NEDENLERI));
+/** Takasın uyarı / bilgi iletileri (devir uygulandı — durma nedeni değil). */
+export const DEVIR_TAKAS_UYARILARI = Object.freeze(["yeniden-baslatma", "kayit-diskten", "rapor-yazilamadi"]);
+/** Takasın nedeni → dört alanlı ileti. Bilinmeyen kod → "takas-kesildi". */
+export function devirTakasIletisi(kod, ayrinti = {}) {
+  const key = Object.hasOwn(DEVIR_TAKAS_NEDENLERI, kod) ? kod : "takas-kesildi";
+  return devirIletisi({ kod: key, seviye: "durdurur", ...DEVIR_TAKAS_NEDENLERI[key](ayrinti || {}) });
+}
+/**
+ * 2.5.2 D4b tur 2 (görev maddesi 4 (g)): bakım kapısının (D2 — bakımdaki şirkete yazma isteği 503) iletisi DEVİR NEDEN DURDU'nun dört alanıyla. entry: bakım kipinin kaydı
+ * (maintenance.get — label, reason). yenidenBaslatma: 001'in devri hazırlandı, program yeniden başlatılmayı bekliyor.
+ */
+const BAKIM_NEDENLERI = Object.freeze({ devir: "yıl sonu devri yapılıyor", "devri-yenile": "devir yenileniyor", "devri-geri-al": "devir geri alınıyor" });
+export function bakimKapisiIletisi(entry = null, { yenidenBaslatma = false } = {}) {
+  const sirket = entry?.label ? `“${entry.label}” şirketinde ` : "";
+  const what = yenidenBaslatma ? "yıl sonu devri hazırlandı, program yeniden başlatılmayı bekliyor" : BAKIM_NEDENLERI[entry?.reason] || "bakım yapılıyor";
+  return devirIletisi({
+    kod: "bakim-kapisi",
+    seviye: "durdurur",
+    baslik: yenidenBaslatma ? "Program Yeniden Başlatılmayı Bekliyor" : "Şirket Bakımda",
+    neOldu: `${sirket ? sirket : ""}${sirket ? what : what.charAt(0).toLocaleUpperCase("tr-TR") + what.slice(1)}; bu sırada kayıt girilemez`,
+    neden: yenidenBaslatma
+      ? "Yeni yıl dosyası program yeniden başlarken devreye girer; şimdi girilen kayıt o dosyada olmazdı"
+      : "Devir şirketin verisini arşiv ve yeni yıl olarak ayırırken araya giren kayıt iki dosyadan birinde kaybolurdu",
+    neYapmali: yenidenBaslatma
+      ? ["Programın yeniden başlamasını bekleyin; kendiliğinden başlamazsa programı kapatıp yeniden açın", "Sonra kaydı yeniden girin"]
+      : ["Birkaç dakika sonra yeniden deneyin", "Devrin durumunu Yıl Sonu Devri'nde izleyebilirsiniz"],
+    nereye: DEVIR_TARGETS.yilSonuDevri,
+    guvence: "Bu istekle hiçbir kayıt yazılmadı",
+  });
+}
 /** Uygulayıcının durma nedenleri (kodlar). */
 export const DEVIR_UYGULAMA_KODLARI = Object.freeze(Object.keys(DEVIR_UYGULAMA_NEDENLERI));
 /** Devri UYGULAYAN kodun (D4b) durma nedeni → dört alanlı ileti. Bilinmeyen kod → "beklenmeyen". ayrinti: nedene özgü değerler (adet, şirket, bayt, denetim adları). */
 export function devirUygulamaIletisi(kod, ayrinti = {}) {
   const key = Object.hasOwn(DEVIR_UYGULAMA_NEDENLERI, kod) ? kod : "beklenmeyen";
   return devirIletisi({ kod: key, seviye: "durdurur", ...DEVIR_UYGULAMA_NEDENLERI[key](ayrinti || {}) });
+
 }
 
 // Yasak kalıplar (kullanıcıya giden metinde): değer sızıntısı, iç kod biçimi, yığın izi, İngilizce iletiler, ISO tarih, nokta ondalıklı tutar.

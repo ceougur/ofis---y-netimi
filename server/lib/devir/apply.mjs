@@ -476,7 +476,8 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
     if (link.tur !== "acik-kalem") archiveRefs.push({ tablo: link.tablo, satir: link.satir, alan: link.alan, arsiv: link.arsiv || null });
   }
   for (const [tur, list] of [["vergi", ny.vergi], ["diger-alt-defter", ny.digerAltDefter], ["sablon", ny.sablonlar], ["mahsup-ayirimi", ny.mahsupAyirmalari]]) {
-    if (list?.length) skipped.push({ tur, adet: list.length, neden: tur === "vergi" ? "goc-g3" : "tur-2" });
+    // 2.5.2 D4b tur 2: tutar da (kuruş, mutlak toplam) — takas şartı (routes/devir.mjs unwrittenMoney) ve iletisi.
+    if (list?.length) skipped.push({ tur, adet: list.length, minor: list.reduce((sum, row) => sum + Math.abs(Number(row.minor ?? row.tutarMinor) || 0), 0), neden: tur === "vergi" ? "goc-g3" : "tur-2" });
   }
   // 10. Ayarlar: devir yılları (taban), fatura numara tabanı (seri, K yılı).
   const years = devirYearsOfSetting(settingOf(store, DEVIR_YEARS_KEY)).filter(item => item.year !== String(K.slice(0, 4)));

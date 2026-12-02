@@ -16,7 +16,7 @@
 //                                           açılır → bakım kipi → kalıcı devir yedeği → boş alan → iş parçacığında iki çalışma dosyası (arşiv, yeni yıl) + değişmezler. Canlı dosya DEĞİŞMEZ.
 //                                           Kurulumda aynı anda tek devir (409 devir-suruyor); bakımdaki şirket 409 bakimda.
 //   GET  /api/admin/devir/uygula-dene/:id  { id, company, state (running | done | stopped), asama, runId, canli { once, sonra, ayni }, sonuc?, nedenler? (DEVİR NEDEN DURDU), calismaSilindi? }
-import { existsSync } from "node:fs";
+import { existsSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { Worker } from "node:worker_threads";
 import { randomUUID } from "node:crypto";
@@ -27,11 +27,13 @@ import { ROOT_COMPANY_ID } from "../lib/companies.mjs";
 import { checkCutoff, DEVIR_OPTIONS } from "../lib/devir/plan.mjs";
 import { devirReportPdf, devirReportXlsx } from "../lib/devir/report.mjs";
 import { runPreview } from "../lib/devir/plan-worker.mjs";
-import { beklenmeyenHataIletisi, devirIletisi, devirUygulamaIletisi, DEVIR_TARGETS, onIzlemeBayatIletisi, onIzlemeReddiIletisi } from "../lib/devir/iletiler.mjs";
+import { beklenmeyenHataIletisi, devirIletisi, devirTakasIletisi, devirUygulamaIletisi, DEVIR_TARGETS, onIzlemeBayatIletisi, onIzlemeReddiIletisi } from "../lib/devir/iletiler.mjs";
 import { devirVeriSurumu } from "../lib/devir/plan-reader.mjs";
-import { cleanStaleWork, dataFileBytes, checkFreeSpace, newRunId, removeWorkDir, SPACE_FACTOR, workDirOf } from "../lib/devir/apply.mjs";
+import { cleanStaleWork, dataFileBytes, checkFreeSpace, isRunId, newRunId, SPACE_FACTOR, workDirOf } from "../lib/devir/apply.mjs";
 import { hashFile } from "../lib/devir/archives.mjs";
-import { archiveFileOf, archiveKey, readArchiveFacts, validYear } from "../lib/devir/archives.mjs";
+import { archiveDirOf, archiveFileOf, archiveKey, readArchiveFacts, readDevirYears, validYear } from "../lib/devir/archives.mjs";
+import { FILE_OPS, TRANSIENT_FILE_ERRORS, moveWithRetry, parkOrphanArchive, removeWithRetry, stageRootSwap, swapCompany } from "../lib/devir/swap.mjs";
+import { swapInRestoredFileAsync } from "../lib/company-backups.mjs";
 import { commitPendingMigration, verifyArchive } from "../lib/devir/archive-open.mjs";
 import { devirBackupRoot, verifyDevirBackup } from "../lib/devir/devir-backups.mjs";
 
@@ -47,10 +49,27 @@ const APPLY_TIMEOUT_MS = 90 * 60_000;
  * durur (iş parçacığında süreç ölümü benzetimi); diskDolu: aşama (kopya | plan | arsiv | budama | yeni-yil) — SQLITE_FULL; bosBayt: boş alan denetiminin gördüğü bayt; boz: "kasa" | "arsiv"
  * (değişmez denetiminin dişi). Üretimde boş; testler aynı süreçteki sunucu için yazar ve sonra temizler.
  */
-export const __devirUygulamaTest = { kes: "", diskDolu: "", bosBayt: null, boz: "" };
+export const __devirUygulamaTest = { kes: "", diskDolu: "", bosBayt: null, boz: "", takasKes: "", takasOl: "", kilitli: null, izle: null };
+// 2.5.2 D4b tur 2 YALNIZ TEST: takasKes — takasın adımında (lib/devir/swap.mjs SWAP_STEPS) hata (aynı süreç); takasOl — o adımda iş DURUR, temizlik çalışmaz (süreç ölümü benzetimi);
+// kilitli — { islem (taşımanın etiketi), kez } zorla EPERM; izle — (aşama) aşama geçişlerini bildirir (hız ölçümü).
+/** Devir Raporu'nun kalıcı yeri: arsiv/<yıl>/devir-raporu.json (tasarım §4.1 adım 9). */
+export const DEVIR_REPORT_FILE = "devir-raporu.json";
+// Takas şartı (tasarım notu §2): açılışı bu sürümde yazılamayan PARA kalemleri (apply.mjs writeOpenings "yazilmadi"). Şablon taslağı ve arşiv başvurusu para değildir.
+const UNWRITTEN_MONEY = Object.freeze({ vergi: "KDV ve Vergi Açılışı", "diger-alt-defter": "Öbür Alt Defter Açılışı", "mahsup-ayirimi": "Mahsup Ayırımı", banka: "Banka Hesabı Açılışı (Döviz ya da Bulunamayan Hesap)", "banka-atanmamis": "Hesabı Atanmamış Banka Bakiyesi", pos: "Bekleyen POS Tahsilatı" });
+export function unwrittenMoney(list) {
+  const byType = new Map();
+  for (const row of list || []) {
+    if (!Object.hasOwn(UNWRITTEN_MONEY, row?.tur)) continue;
+    const acc = byType.get(row.tur) || { tur: row.tur, ad: UNWRITTEN_MONEY[row.tur], adet: 0, minor: 0 };
+    acc.adet += Number(row.adet) || 1;
+    acc.minor += Math.abs(Number(row.minor) || 0);
+    byType.set(row.tur, acc);
+  }
+  return [...byType.values()];
+}
 
 /** Uygulayıcı iş parçacığı: workerData → sonuç metni (JSON). Hata: devirNeden alanlı Error ya da beklenmeyen hata. Kesinti (iş parçacığı sonuçsuz kapandı) → devirNeden "kesinti". */
-export function runApplyWorker(data, { onProgress = () => {}, timeoutMs = APPLY_TIMEOUT_MS } = {}) {
+export function runApplyWorker(data, { onProgress = () => {}, onReport = () => {}, timeoutMs = APPLY_TIMEOUT_MS } = {}) {
   return new Promise((resolve, reject) => {
     let settled = false;
     const worker = new Worker(APPLY_ENTRY, { workerData: { ...data, devirUygula: true }, name: "destekofis-devir-uygula" });
@@ -67,7 +86,11 @@ export function runApplyWorker(data, { onProgress = () => {}, timeoutMs = APPLY_
     timer.unref?.();
     worker.on("message", message => {
       if (message?.type === "progress") return onProgress(message.asama);
-      if (message?.ok) return finish(null, message.json);
+      if (message?.ok) {
+        // 2.5.2 D4b tur 2: Devir Raporu (plan ↔ ölçüm) iş parçacığında METNE çevrilmiş gelir; ana iş parçacığı ayrıştırmadan arşiv klasörüne yazar.
+        if (message.raporJson) onReport(message.raporJson);
+        return finish(null, message.json);
+      }
       if (message?.neden) return finish(Object.assign(new Error(message.message || message.neden.kod), { devirNeden: message.neden.kod, ayrinti: message.neden.ayrinti }));
       return finish(Object.assign(new Error(message?.message || "devir başarısız"), { stack: message?.stack || "" }));
     });
@@ -112,7 +135,7 @@ export function runPreviewWorker(data, { onProgress = () => {}, timeoutMs = PREV
   return { promise, terminate: () => worker?.terminate().catch(() => {}) };
 }
 
-export function registerDevirRoutes(router, { auth, companies, backups, maintenance, archiveView, archiveCache, appFor = null, now = null, log = null }) {
+export function registerDevirRoutes(router, { auth, companies, backups, maintenance, archiveView, archiveCache, appFor = null, now = null, log = null, busyCompanies = null, closeCompany = null, requestRestart = null }) {
   const companyFor = (admin, id) => {
     const company = companies.get(text(id));
     if (!company || !companies.canAccess(admin, company.id)) throw new HttpError(404, "Şirket bulunamadı ya da bu şirketi görme yetkiniz yok.");
@@ -285,8 +308,11 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
   });
 
   // ---------- 2.5.2 D4b TUR 1: devri UYGULAYAN kodun KURU KOŞUSU (bellekte; kurulumda aynı anda tek devir) ----------
+  // ---------- 2.5.2 D4b TUR 2: TAKAS (aynı iş; mode "takas" — kopyalar doğrulandıktan sonra yerine konur; tasarım notu docs/devir/2.5.2-DEVAM/d4b2-tasarim.md) ----------
   const applies = new Map(); // id → iş
   let applyRunning = null;
+  // 001'in devri hazırlandı, yeniden başlatma bekleniyor (bakım kipi bu süreçte açık kalır; app.mjs bakım kapısının iletisi bunu söyler). Süreç yeniden başlayınca boşalır.
+  const restartPending = new Map();
   // Önceki çalışmadan kalan çalışma klasörleri (kesinti / süreç ölümü — tasarım §4.2): uçlar kurulurken (açılışta) bir kez silinir; yalnız kendi tam yolları (lib/devir/apply.mjs).
   for (const company of companies.list?.() || []) {
     try {
@@ -301,6 +327,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     company: job.companyId,
     cutoff: job.cutoff,
     option: job.option,
+    mode: job.mode,
     state: job.state,
     asama: job.asama,
     runId: job.runId,
@@ -309,54 +336,124 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     yedek: job.yedek || "",
     canli: job.canli,
     ...(job.sonuc ? { sonuc: job.sonuc } : {}),
+    ...(job.takas ? { takas: job.takas } : {}),
     ...(job.nedenler.length ? { nedenler: job.nedenler } : {}),
+    ...(job.uyarilar.length ? { uyarilar: job.uyarilar } : {}),
     ...(job.calismaSilindi !== undefined ? { calismaSilindi: job.calismaSilindi } : {}),
   });
   const keepApplies = () => {
     const done = [...applies.values()].filter(job => job.state !== "running").sort((a, b) => (a.finishedAt < b.finishedAt ? -1 : 1));
     while (done.length > PREVIEW_KEEP) applies.delete(done.shift().id);
   };
+  const takasStop = (kod, ayrinti = {}, cause = null) => Object.assign(new Error(cause?.message || kod), { devirTakas: kod, ayrinti, ...(cause?.code ? { code: cause.code } : {}) });
+  // Bu şirketin süren ön izleme iş parçacıkları sonlandırılır (BM-4: canlı dosyada salt okunur tutamak — Windows'ta takası düşürür; ön izleme zaten bakımla bayatlamıştır).
+  async function terminatePreviews(companyId) {
+    const pending = [];
+    for (const job of previews.values()) {
+      if (job.companyId !== companyId || job.state !== "running" || typeof job.terminate !== "function") continue;
+      job.stale = true;
+      pending.push(Promise.resolve(job.terminate()).catch(() => {}));
+    }
+    await Promise.all(pending);
+    return pending.length;
+  }
+  // Devir Raporu kalıcı (arsiv/<yıl>/devir-raporu.json): iş parçacığında METNE çevrilmiş rapor aynen gömülür (ana iş parçacığı ayrıştırmaz — olay döngüsü).
+  async function writeDevirReport({ dataDir, year, entry, admin, raporJson, ops }) {
+    const file = path.join(archiveDirOf(dataDir, year), DEVIR_REPORT_FILE);
+    const head = JSON.stringify({
+      surum: 1, runId: entry.runId, sirket: { id: entry.companyId, ad: entry.label }, yil: String(year), kesim: entry.cutoff, secenek: entry.option,
+      yapan: { id: admin.id || "", ad: admin.display_name || admin.username || "" }, an: clockNow().toISOString(), yedek: entry.yedek || "",
+      degismezler: (entry.sonuc?.degismezler || []).map(row => ({ kod: row.kod, ad: row.ad, dosya: row.dosya, kabul: row.kabul, ok: row.ok })),
+    });
+    const text = `${head.slice(0, -1)},"rapor":${raporJson || "null"}}`;
+    writeFileSync(`${file}.yaziliyor`, text);
+    await moveWithRetry(`${file}.yaziliyor`, file, { ops, label: "rapor" });
+    return file;
+  }
+  // YALNIZ TEST (zorla EPERM): kilitli = { islem: taşımanın etiketi (arsiv-tasi | canli-takas | hazirlik-tasi | sahipsiz-arsiv | rapor …), kez: kaç deneme EPERM }.
+  const testOps = locked => {
+    if (!locked?.islem) return FILE_OPS;
+    let left = Number(locked.kez) || 0;
+    return {
+      rename: (from, to, label) => {
+        if (label === locked.islem && left > 0) {
+          left -= 1;
+          throw Object.assign(new Error(`EPERM: operation not permitted, rename '${from}' (YALNIZ TEST)`), { code: "EPERM" });
+        }
+        return FILE_OPS.rename(from, to);
+      },
+      rm: (target, options) => FILE_OPS.rm(target, options),
+    };
+  };
+  // Takas başarısız olduysa (aynı süreç) canlının hangi hâlde olduğu DOSYADAN okunur: devir.years bu yılı BU çalışmayla taşıyorsa yeni yıl (8b oldu), değilse eski hâl.
+  const swappedLive = (livePath, year, runId) => readDevirYears(livePath).some(item => item.year === String(year) && item.runId === runId);
+  // Eski hâlde kalan takasın kendi arşiv dosyası (8a oldu, 8b olmadı): kaldırılmış arşivlere taşınır (en iyi çaba; olmazsa bir sonraki devir park eder).
+  async function parkOwnArchive({ dataDir, year, runId, companyId, ops }) {
+    const file = archiveFileOf(dataDir, year);
+    if (!existsSync(file) || companies.archiveOf(companyId, year)) return null;
+    if (readArchiveFacts(file)?.mark?.runId !== runId) return null;
+    try {
+      return await parkOrphanArchive({ companyDataDir: dataDir, year, at: clockNow().toISOString(), ops });
+    } catch (error) {
+      log?.warn?.(`Yarım kalan devrin arşiv dosyası kaldırılmış arşivlere taşınamadı (${error.code || error.message}); bir sonraki devirde taşınır.`);
+      return null;
+    }
+  }
+
   async function runApply(entry, { company, target, admin, job, stamp, dataDir }) {
     const hooks = { ...__devirUygulamaTest };
     const hook = name => {
       entry.asama = name;
       if (hooks.kes === name) throw Object.assign(new Error(`kesinti (${name})`), { devirNeden: "kesinti" });
     };
+    const isRoot = company.id === ROOT_COMPANY_ID;
     const livePath = target.config.dbPath;
     const year = entry.cutoff.slice(0, 4);
     const user = { id: admin.id || "system", display_name: admin.display_name || admin.username || "" };
+    let entered = false;
+    let keepMaintenance = false;
+    let raporJson = "";
     try {
-      await maintenance.run(company.id, { reason: "devir", runId: entry.runId, by: admin, label: entry.label }, async () => {
-        entry.canli.once = await liveDigest(livePath);
-        hook("kip");
-        const backup = await backups.createDevirBackupFor(company, { label: `devir-oncesi-${year}`, year, runId: entry.runId, by: admin });
-        entry.yedek = backup?.name || "";
-        hook("yedek");
-        const need = SPACE_FACTOR * dataFileBytes(livePath);
-        const space = checkFreeSpace({ dir: dataDir, need, free: hooks.bosBayt ?? null });
-        if (!space.ok) throw Object.assign(new Error("boş alan yetersiz"), { devirNeden: "disk-dolu", ayrinti: { gerekBayt: need, bosBayt: space.free } });
-        hook("alan");
-        const json = await runApplyWorker(
-          { livePath, workDir: entry.workDir, job, time: clockNow().toISOString(), previewStamp: stamp, runId: entry.runId, user, companyId: company.id, test: { kes: hooks.kes, diskDolu: hooks.diskDolu, boz: hooks.boz } },
-          { onProgress: asama => (entry.asama = asama) },
-        );
-        entry.sonuc = JSON.parse(json);
-        entry.sonuc.dosyalar = {};
-        for (const [key, name] of [["arsiv", "arsiv.sqlite"], ["yeniYil", "yeni-yil.sqlite"]]) {
-          const file = path.join(entry.workDir, name);
-          entry.sonuc.dosyalar[key] = { yol: file, sha256: await hashFile(file), boy: dataFileBytes(file) };
-        }
-        entry.canli.sonra = await liveDigest(livePath);
-        entry.canli.ayni = entry.canli.once === entry.canli.sonra;
-      });
+      await maintenance.enter(company.id, { reason: "devir", runId: entry.runId, by: admin, label: entry.label });
+      entered = true;
+      entry.canli.once = await liveDigest(livePath);
+      hook("kip");
+      const backup = await backups.createDevirBackupFor(company, { label: `devir-oncesi-${year}`, year, runId: entry.runId, by: admin });
+      entry.yedek = backup?.name || "";
+      hook("yedek");
+      const need = SPACE_FACTOR * dataFileBytes(livePath);
+      const space = checkFreeSpace({ dir: dataDir, need, free: hooks.bosBayt ?? null });
+      if (!space.ok) throw Object.assign(new Error("boş alan yetersiz"), { devirNeden: "disk-dolu", ayrinti: { gerekBayt: need, bosBayt: space.free } });
+      hook("alan");
+      const json = await runApplyWorker(
+        { livePath, workDir: entry.workDir, job, time: clockNow().toISOString(), previewStamp: stamp, runId: entry.runId, user, companyId: company.id, test: { kes: hooks.kes, diskDolu: hooks.diskDolu, boz: hooks.boz } },
+        { onProgress: asama => (entry.asama = asama), onReport: text => (raporJson = text) },
+      );
+      entry.sonuc = JSON.parse(json);
+      entry.sonuc.dosyalar = {};
+      for (const [key, name] of [["arsiv", "arsiv.sqlite"], ["yeniYil", "yeni-yil.sqlite"]]) {
+        const file = path.join(entry.workDir, name);
+        entry.sonuc.dosyalar[key] = { yol: file, sha256: await hashFile(file), boy: dataFileBytes(file) };
+      }
+      if (entry.mode === "takas") {
+        // TAKAS ŞARTI (tasarım notu §2): bütün değişmezler (kabul + bekleyen) yeşil; açılışı yazılamayan para kalemi yok.
+        const bekleyen = (entry.sonuc.degismezler || []).filter(row => !row.ok);
+        if (bekleyen.length) throw Object.assign(new Error("takas şartı: değişmez"), { devirNeden: "degismez", ayrinti: { degismezler: bekleyen, sonuc: entry.sonuc } });
+        const yazilamayan = unwrittenMoney(entry.sonuc.yeniYil?.yazilmadi || []);
+        if (yazilamayan.length) throw takasStop("yazilamayan-kalem", { kalemler: yazilamayan });
+        await swapPhase({ entry, company, admin, dataDir, livePath, year, isRoot, hooks, raporJson, setKeep: () => (keepMaintenance = true) });
+      }
+      entry.canli.sonra = entry.canli.sonra || (await liveDigest(livePath));
+      entry.canli.ayni = entry.canli.once === entry.canli.sonra;
       entry.finishedAt = clockNow().toISOString();
       entry.state = "done";
     } catch (error) {
       // Durum EN SONDA "stopped" olur (kopyalar silinip canlının özeti yeniden okunduktan sonra) — yoklayan istemci yarım sonuç görmez.
       const kod = error?.devirNeden || "beklenmeyen";
-      if (!error?.devirNeden) log?.warn?.(`Devir (kuru koşu) tamamlanamadı (${company.code}): ${error?.stack || error?.message || error}`);
+      if (!error?.devirNeden && !error?.devirTakas) log?.warn?.(`Devir (${entry.mode === "takas" ? "takas" : "kuru koşu"}) tamamlanamadı (${company.code}): ${error?.stack || error?.message || error}`);
       const ayrinti = error?.ayrinti || {};
-      if (kod === "on-denetim") entry.nedenler.push(devirUygulamaIletisi(kod, { adet: (ayrinti.iletiler || []).length }), ...(ayrinti.iletiler || []));
+      if (error?.devirTakas) entry.nedenler.push(devirTakasIletisi(error.devirTakas, ayrinti));
+      else if (kod === "on-denetim") entry.nedenler.push(devirUygulamaIletisi(kod, { adet: (ayrinti.iletiler || []).length }), ...(ayrinti.iletiler || []));
       else if (kod === "on-izleme-bayat") entry.nedenler.push(onIzlemeBayatIletisi({ onIzlemeAni: entry.onIzlemeAni }));
       else if (kod === "degismez") {
         entry.nedenler.push(devirUygulamaIletisi(kod, { adlar: (ayrinti.degismezler || []).map(row => row.ad) }));
@@ -364,7 +461,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       } else entry.nedenler.push(devirUygulamaIletisi(kod, ayrinti));
       // Kopyalar silinir (yalnız kendi tam yolu); canlı dosya aynen (özet yeniden okunur).
       try {
-        entry.calismaSilindi = existsSync(entry.workDir) ? removeWorkDir(entry.workDir) : true;
+        entry.calismaSilindi = existsSync(entry.workDir) ? await removeWorkDirRetry(entry.workDir) : true;
       } catch (removeError) {
         entry.calismaSilindi = false;
         log?.warn?.(`Devir çalışma klasörü silinemedi (${entry.workDir}): ${removeError.message}; bir sonraki açılışta silinir.`);
@@ -378,11 +475,116 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       entry.finishedAt = clockNow().toISOString();
       entry.state = "stopped";
     } finally {
+      if (entered && !keepMaintenance) await maintenance.exit(company.id, { runId: entry.runId }).catch(error => log?.error?.("Bakım kipi kapatılamadı", error));
       if (applyRunning === entry) applyRunning = null;
       keepApplies();
     }
+    // Denetim izi (kip kapandıktan sonra — bakımda iz yazılmaz; 001'de açılışta app.mjs yazar).
+    if (entry.state === "done" && entry.mode === "takas" && !isRoot) {
+      try {
+        appFor(company).context.audit(admin, "devir.completed", entry.runId, { year, cutoff: entry.cutoff, option: entry.option, archiveSha256: entry.takas?.kayit?.sha256 || "", backup: entry.yedek || "", report: Boolean(entry.takas?.rapor) });
+      } catch (error) {
+        log?.warn?.(`Devrin denetim izi yazılamadı (${company.code}): ${error.message}`);
+      }
+    }
   }
-  router.post("/api/admin/devir/uygula-dene", async ({ req, res }) => {
+
+  // TAKAS (kopyalar doğrulandı; tasarım notu §3). Hata: devirTakas alanlı (canlının hâli dosyadan okunup iletiye yansır) — çağıranın catch'i "stopped" yapar. Yeni yıl canlıya geçtikten sonraki
+  // hata (kayıt / rapor) durdurmaz: uyarıya döner, devir tamam sayılır (ara durum yok — kayıt diskten tanınır).
+  async function swapPhase({ entry, company, admin, dataDir, livePath, year, isRoot, hooks, raporJson, setKeep }) {
+    const ops = testOps(hooks.kilitli);
+    const at = clockNow().toISOString();
+    const guard = () => {
+      const current = maintenance.get(company.id);
+      if (!current || current.runId !== entry.runId) throw takasStop("takas-kesildi", {}, new Error("bakım kipi kapandı"));
+    };
+    const step = async name => {
+      entry.asama = `takas-${name}`;
+      hooks.izle?.(entry.asama);
+      if (hooks.takasKes === name) throw takasStop("takas-kesildi", {}, new Error(`takas kesintisi (${name}; YALNIZ TEST)`));
+      // Süreç ölümü benzetimi: iş burada durur, hiçbir temizlik çalışmaz (test sunucuyu kapatıp aynı klasörlerle yeniden açar).
+      if (hooks.takasOl === name) await new Promise(() => {});
+    };
+    const entryFields = { cutoff: entry.cutoff, runId: entry.runId, sha256: entry.sonuc.dosyalar.arsiv.sha256, size: entry.sonuc.dosyalar.arsiv.boy, by: admin.display_name || admin.username || "", backup: entry.yedek || "" };
+    entry.takas = { yontem: isRoot ? "yeniden-baslatma" : "canli", adimlar: [] };
+    await terminatePreviews(company.id);
+    if (isRoot) {
+      await closeCompany?.(company.id); // 001'in açık arşiv örnekleri (ortak katmanın bağlantısı açık kalır — takas yeniden başlatmada)
+      await step("kapat");
+      let result;
+      try {
+        result = await stageRootSwap({ companyId: company.id, workDir: entry.workDir, companyDataDir: dataDir, year, cutoff: entry.cutoff, runId: entry.runId, entryFields, registry: companies, stage: (file, options) => backups.stageRootDevir(admin, file, options), step, guard, ops, at });
+      } catch (error) {
+        // Kayıt eklenmediyse hazırlık geri alınır (yeniden başlatmada uygulanmasın) ve kendi arşivi kaldırılmış arşivlere taşınır → eski hâl.
+        if (companies.archiveOf(company.id, year)?.runId !== entry.runId) {
+          if (backups.pendingRestore()?.devir?.runId === entry.runId) backups.cancelRestore();
+          entry.takas.sahipsizTasindi = await parkOwnArchive({ dataDir, year, runId: entry.runId, companyId: company.id, ops });
+          throw error.devirTakas ? error : takasStop(TRANSIENT_FILE_ERRORS.includes(error?.code) ? "kilitli-dosya" : "takas-kesildi", {}, error);
+        }
+        // Kayıt yazıldıktan sonraki kesinti: hazırlık + arşiv + kayıt tamam → yeniden başlatmada uygulanır (devir tamam; ara durum yok).
+        result = { kayit: companies.archiveOf(company.id, year), arsiv: archiveFileOf(dataDir, year), sahipsiz: null, adimlar: [] };
+      }
+      setKeep();
+      restartPending.set(company.id, { runId: entry.runId, year, at });
+      Object.assign(entry.takas, { arsiv: result.arsiv, sahipsiz: result.sahipsiz, kayit: result.kayit, adimlar: result.adimlar, hazirlik: result.hazirlik ? { ad: result.hazirlik.name } : null });
+      await reportPhase({ entry, admin, dataDir, year, raporJson, ops, step });
+      const istendi = Boolean(requestRestart?.("devir"));
+      entry.takas.yenidenBaslatma = { gerekli: true, istendi };
+      entry.uyarilar.push(devirTakasIletisi("yeniden-baslatma", { sirket: entry.label, yil: year, istendi }));
+      return;
+    }
+    busyCompanies?.set(company.id, `“${entry.label}” şirketinde yıl sonu devri yerine konuyor; birkaç saniye sonra yeniden deneyin.`);
+    try {
+      await closeCompany?.(company.id);
+      await step("kapat");
+      let result = null;
+      try {
+        result = await swapCompany({ companyId: company.id, livePath, workDir: entry.workDir, companyDataDir: dataDir, year, entryFields, registry: companies, swapIn: (temp, live, options) => swapInRestoredFileAsync(temp, live, options), step, guard, ops, at });
+      } catch (error) {
+        if (!swappedLive(livePath, year, entry.runId)) {
+          entry.takas.sahipsizTasindi = await parkOwnArchive({ dataDir, year, runId: entry.runId, companyId: company.id, ops });
+          throw error.devirTakas ? error : takasStop(TRANSIENT_FILE_ERRORS.includes(error?.code) ? "kilitli-dosya" : "takas-kesildi", {}, error);
+        }
+        // Yeni yıl canlıda, kayıt yazılamadı: kayıt diskten tanınır (işaret + devir.years aynı runId — D2 §2); ara durum yok.
+        log?.warn?.(`Devrin arşiv kaydı yazılamadı (${entry.label}: ${error?.message || error}); arşiv diskten tanınıyor.`);
+        companies.reconcileArchives?.();
+        result = { kayit: companies.archiveOf(company.id, year), arsiv: archiveFileOf(dataDir, year), sahipsiz: null, adimlar: [] };
+        entry.uyarilar.push(devirTakasIletisi("kayit-diskten", { yil: year }));
+      }
+      Object.assign(entry.takas, { arsiv: result.arsiv, sahipsiz: result.sahipsiz, kayit: result.kayit, adimlar: result.adimlar });
+      // Takas edilen canlı dosya = doğrulanan kopya (bayt bayt) — şirket örneği yeniden açılmadan ÖNCE okunur (açılış ayar yazar).
+      entry.canli.sonra = await liveDigest(livePath);
+      entry.takas.canliKopyaIleAyni = entry.canli.sonra === entry.sonuc.dosyalar.yeniYil.sha256;
+      await reportPhase({ entry, admin, dataDir, year, raporJson, ops, step });
+    } finally {
+      busyCompanies?.delete(company.id);
+    }
+  }
+  async function reportPhase({ entry, admin, dataDir, year, raporJson, ops, step }) {
+    try {
+      entry.takas.rapor = await writeDevirReport({ dataDir, year, entry, admin, raporJson, ops });
+    } catch (error) {
+      log?.warn?.(`Devir Raporu arşiv klasörüne yazılamadı (${entry.label}): ${error.message}`);
+      entry.takas.rapor = "";
+      entry.uyarilar.push(devirTakasIletisi("rapor-yazilamadi"));
+    }
+    await step("rapor");
+    try {
+      if (existsSync(entry.workDir)) entry.calismaSilindi = await removeWorkDirRetry(entry.workDir);
+    } catch (error) {
+      log?.warn?.(`Devir çalışma klasörü silinemedi (${entry.workDir}): ${error.message}; bir sonraki açılışta silinir.`);
+    }
+  }
+  // Çalışma klasörü (yalnız kendi tam yolu — apply.mjs removeWorkDir denetimi) yeniden denemeli silinir.
+  async function removeWorkDirRetry(dir) {
+    workDirOfCheck(dir);
+    return removeWithRetry(dir, { label: "calisma-klasoru" });
+  }
+  const workDirOfCheck = dir => {
+    if (path.basename(path.dirname(path.resolve(dir))) !== "devir-calisma" || !isRunId(path.basename(dir))) throw new TypeError(`devir çalışma klasörü değil: ${dir}`);
+  };
+
+  async function startApply(req, res, mode) {
     const admin = auth.requirePermission(req, "system.manage");
     const body = (await readJson(req)) || {};
     const company = companyFor(admin, body.company);
@@ -400,6 +602,18 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     const durdurur = previewData.onDenetim?.durdurur || [];
     // Ön denetimin DURDURUR maddesi varsa uygulayıcı BAŞLAMAZ (bakım kipi açılmaz, yedek alınmaz).
     if (durdurur.length) throw refuse(409, { ...devirUygulamaIletisi("on-denetim", { adet: durdurur.length }), nedenler: durdurur });
+    if (mode === "takas") {
+      // TUR 2 başlatma redleri (tasarım notu §1): açılışı bu sürümde yazılamayan banka / POS bakiyesi; 001'de bekleyen geri yükleme.
+      const banka = previewData.plan?.newYear?.banka || [];
+      const atanmamis = banka.filter(row => row.atanmamis && row.minor).map(row => ({ hesap: row.hesap, alt: row.alt, ad: row.ad, minor: row.minor }));
+      if (atanmamis.length) throw refuse(409, devirTakasIletisi("atanmamis-banka", { kalemler: atanmamis, kesim: cutoff }));
+      const pos = banka.filter(row => row.posTerminali && !row.bankaHesabi && row.minor).map(row => ({ alt: row.alt, ad: row.ad, minor: row.minor }));
+      if (pos.length) throw refuse(409, devirTakasIletisi("pos-bekleyen", { kalemler: pos, kesim: cutoff }));
+      if (company.id === ROOT_COMPANY_ID) {
+        const pending = backups.pendingRestore?.();
+        if (pending) throw refuse(409, devirTakasIletisi("bekleyen-geri-yukleme", { ad: pending.name, hazirlayan: pending.byName, an: pending.at }));
+      }
+    }
     // Şirket ÖNCE açılır (bekleyen göç — D2 §12), sonra veri damgası: ön izlemeden sonra kayıt girildiyse BAŞLAMAZ (uzman görüşü (2) → BAŞ MİMAR KARARI 27.11).
     const target = appFor(company);
     const stamp = previewData.plan?.meta?.veriSurumu || "";
@@ -408,22 +622,31 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     const dataDir = companies.dirsOf(company).dataDir;
     const runId = newRunId(cutoff.slice(0, 4));
     const entry = {
-      id: `uygula-${randomUUID()}`, companyId: company.id, label, cutoff, option, runId, state: "running", asama: "basladi", startedAt: clockNow().toISOString(), finishedAt: "",
-      workDir: workDirOf(dataDir, runId), onIzlemeAni: preview.finishedAt, canli: { once: "", sonra: "", ayni: null }, sonuc: null, nedenler: [], yedek: "",
+      id: `uygula-${randomUUID()}`, companyId: company.id, label, cutoff, option, runId, mode, state: "running", asama: "basladi", startedAt: clockNow().toISOString(), finishedAt: "",
+      workDir: workDirOf(dataDir, runId), onIzlemeAni: preview.finishedAt, canli: { once: "", sonra: "", ayni: null }, sonuc: null, takas: null, nedenler: [], uyarilar: [], yedek: "",
     };
-    // Önceki kuru koşunun çalışma dosyaları (takas TUR 2'de) yeni denemeden önce silinir.
+    // Önceki kuru koşunun çalışma dosyaları yeni denemeden önce silinir.
     cleanStaleWork(dataDir, { log });
     applies.set(entry.id, entry);
     applyRunning = entry;
     const job = { ...preview.job, hazirlayan: admin.display_name || admin.username || "", hazirlanma: clockNow().toISOString() };
     runApply(entry, { company, target, admin, job, stamp, dataDir });
     ok(res, publicApply(entry));
-  });
+  }
+  const applyOf = (admin, id) => {
+    const entry = applies.get(text(id));
+    if (!entry || !companies.canAccess(admin, entry.companyId)) throw refuse(404, devirIletisi({ kod: "devir-uygula-yok", baslik: "Devir İşi Bulunamadı", neOldu: "İstenen devir işi bulunamadı (program yeniden başlatılmış olabilir)", neden: "Devir işleri yalnız program açıkken saklanır", neYapmali: ["Devri yeniden başlatın"], nereye: DEVIR_TARGETS.yilSonuDevri, guvence: "Verileriniz değişmedi" }));
+    return entry;
+  };
+  router.post("/api/admin/devir/uygula-dene", async ({ req, res }) => startApply(req, res, "dene"));
   router.get("/api/admin/devir/uygula-dene/:id", async ({ req, res, params }) => {
     const admin = auth.requirePermission(req, "system.manage");
-    const entry = applies.get(text(params.id));
-    if (!entry || !companies.canAccess(admin, entry.companyId)) throw refuse(404, devirIletisi({ kod: "devir-uygula-yok", baslik: "Devir İşi Bulunamadı", neOldu: "İstenen devir işi bulunamadı (program yeniden başlatılmış olabilir)", neden: "Devir işleri yalnız program açıkken saklanır", neYapmali: ["Devri yeniden başlatın"], nereye: DEVIR_TARGETS.yilSonuDevri, guvence: "Verileriniz değişmedi" }));
-    ok(res, publicApply(entry));
+    ok(res, publicApply(applyOf(admin, params.id)));
+  });
+  router.post("/api/admin/devir/uygula", async ({ req, res }) => startApply(req, res, "takas"));
+  router.get("/api/admin/devir/uygula/:id", async ({ req, res, params }) => {
+    const admin = auth.requirePermission(req, "system.manage");
+    ok(res, publicApply(applyOf(admin, params.id)));
   });
 
   router.get("/api/admin/maintenance", async ({ req, res }) => {
@@ -432,4 +655,6 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     const status = maintenance.status();
     ok(res, { active: status.active.filter(item => ids.has(item.companyId)), lastAborted: status.lastAborted });
   });
+  // 2.5.2 D4b tur 2: bakım kapısının iletisi (server/app.mjs) 001'in "yeniden başlatma bekliyor" hâlini buradan okur.
+  return { restartPending: id => restartPending.has(String(id || "")) };
 }
