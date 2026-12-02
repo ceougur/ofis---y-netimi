@@ -1,0 +1,1245 @@
+{
+ "toplam": 893,
+ "farklar": [
+  {
+   "anahtar": "k1:cari:H:gecikmis",
+   "beklenen": 0,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 50000)"
+  },
+  {
+   "anahtar": "k1:cari:T:gecikmis",
+   "beklenen": 28000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 40800)"
+  },
+  {
+   "anahtar": "k1:fatura:HF2:acik",
+   "beklenen": 0,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 50000)"
+  },
+  {
+   "anahtar": "k1:fatura:HF2:gosterilen",
+   "beklenen": 0,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 50000)"
+  },
+  {
+   "anahtar": "k1:fatura:HF2:liste:gosterilen",
+   "beklenen": 0,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 50000)"
+  },
+  {
+   "anahtar": "k1:fatura:TF2:acik",
+   "beklenen": 28000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 40800)"
+  },
+  {
+   "anahtar": "k1:fatura:TF2:gosterilen",
+   "beklenen": 28000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 40800)"
+  },
+  {
+   "anahtar": "k1:fatura:TF2:liste:gosterilen",
+   "beklenen": 28000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 40800)"
+  },
+  {
+   "anahtar": "k1:hareket:ab:kalan",
+   "beklenen": 60000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 40000)"
+  },
+  {
+   "anahtar": "k1:hareket:hb:kalan",
+   "beklenen": 50000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 0)"
+  },
+  {
+   "anahtar": "k1:hareket:tb:kalan",
+   "beklenen": 124540,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 111740)"
+  },
+  {
+   "anahtar": "k1:projeksiyon:hareket:tb",
+   "beklenen": {
+    "amount": 124540,
+    "date": "2027-01-19",
+    "direction": "in"
+   },
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program {\"amount\":111740,\"date\":\"2027-01-19\",\"direction\":\"in\"})"
+  },
+  {
+   "anahtar": "k1:takvim:fatura:AF2",
+   "beklenen": "yok",
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program {\"amount\":20000,\"direction\":\"out\"})"
+  },
+  {
+   "anahtar": "k1:takvim:fatura:HF2",
+   "beklenen": "yok",
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program {\"amount\":50000,\"direction\":\"in\"})"
+  },
+  {
+   "anahtar": "k1:takvim:fatura:TF2",
+   "beklenen": {
+    "amount": 28000,
+    "direction": "in"
+   },
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program {\"amount\":40800,\"direction\":\"in\"})"
+  },
+  {
+   "anahtar": "k1:takvim:hareket:tb",
+   "beklenen": {
+    "amount": 124540,
+    "cari": "T",
+    "days": 4,
+    "direction": "in",
+    "dueDate": "2027-01-19",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Tülin S-T4-1",
+    "state": "upcoming"
+   },
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program {\"amount\":111740,\"cari\":\"T\",\"days\":4,\"direction\":\"in\",\"dueDate\":\"2027-01-19\",\"label\":\"Tahsil Edilecek Borç\",\"person\":\"Tülin S-T4-1\",\"state\":\"upcoming\"})"
+  },
+  {
+   "anahtar": "k1:vadeTakip:hareket:tb",
+   "beklenen": {
+    "amount": 124540,
+    "date": "2027-01-19",
+    "direction": "in"
+   },
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program {\"amount\":111740,\"date\":\"2027-01-19\",\"direction\":\"in\"})"
+  },
+  {
+   "anahtar": "k2:cari:E:gecikmis",
+   "beklenen": 50000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 0)"
+  },
+  {
+   "anahtar": "k2:cari:F:gecikmis",
+   "beklenen": 1000000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 0)"
+  },
+  {
+   "anahtar": "k2:cari:I:gecikmis",
+   "beklenen": 50000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 0)"
+  },
+  {
+   "anahtar": "k2:cari:K:gecikmis",
+   "beklenen": 50000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 30000)"
+  },
+  {
+   "anahtar": "k2:fatura:AF2:acik",
+   "beklenen": 20000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 0)"
+  },
+  {
+   "anahtar": "k2:fatura:AF2:gosterilen",
+   "beklenen": 20000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 0)"
+  },
+  {
+   "anahtar": "k2:fatura:AF2:liste:gosterilen",
+   "beklenen": 20000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 0)"
+  },
+  {
+   "anahtar": "k2:fatura:CF:acik",
+   "beklenen": 60000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 30000)"
+  },
+  {
+   "anahtar": "k2:fatura:CF:kartta",
+   "beklenen": 60000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 30000)"
+  },
+  {
+   "anahtar": "k2:fatura:EF2:acik",
+   "beklenen": 50000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 0)"
+  },
+  {
+   "anahtar": "k2:fatura:EF2:gosterilen",
+   "beklenen": 50000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 0)"
+  },
+  {
+   "anahtar": "k2:fatura:EF2:liste:gosterilen",
+   "beklenen": 50000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 0)"
+  },
+  {
+   "anahtar": "k2:fatura:FF3:acik",
+   "beklenen": 1000000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 0)"
+  },
+  {
+   "anahtar": "k2:fatura:FF3:gosterilen",
+   "beklenen": 1000000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 0)"
+  },
+  {
+   "anahtar": "k2:fatura:FF3:liste:gosterilen",
+   "beklenen": 1000000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 0)"
+  },
+  {
+   "anahtar": "k2:fatura:IF2:acik",
+   "beklenen": 50000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 0)"
+  },
+  {
+   "anahtar": "k2:fatura:IF2:gosterilen",
+   "beklenen": 50000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 0)"
+  },
+  {
+   "anahtar": "k2:fatura:IF2:liste:gosterilen",
+   "beklenen": 50000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 0)"
+  },
+  {
+   "anahtar": "k2:fatura:KF2:acik",
+   "beklenen": 20000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 0)"
+  },
+  {
+   "anahtar": "k2:fatura:KF2:gosterilen",
+   "beklenen": 20000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 0)"
+  },
+  {
+   "anahtar": "k2:fatura:KF2:liste:gosterilen",
+   "beklenen": 20000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 0)"
+  },
+  {
+   "anahtar": "k2:hareket:eb:kalan",
+   "beklenen": 0,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 50000)"
+  },
+  {
+   "anahtar": "k2:hareket:ff2:kalan",
+   "beklenen": 0,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 1000000)"
+  },
+  {
+   "anahtar": "k2:hareket:ib:kalan",
+   "beklenen": 50000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 100000)"
+  },
+  {
+   "anahtar": "k2:hareket:kb:kalan",
+   "beklenen": 40000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 60000)"
+  },
+  {
+   "anahtar": "k2:kart:CK:kalan",
+   "beklenen": 60000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 30000)"
+  },
+  {
+   "anahtar": "k2:kart:CK:odenen",
+   "beklenen": 30000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 60000)"
+  },
+  {
+   "anahtar": "k2:kart:CK:taksit2:odenen",
+   "beklenen": 0,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 30000)"
+  },
+  {
+   "anahtar": "k2:takvim:fatura:EF2",
+   "beklenen": {
+    "amount": 50000,
+    "direction": "in"
+   },
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program \"yok\")"
+  },
+  {
+   "anahtar": "k2:takvim:fatura:FF3",
+   "beklenen": {
+    "amount": 1000000,
+    "direction": "in"
+   },
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program \"yok\")"
+  },
+  {
+   "anahtar": "k2:takvim:fatura:IF2",
+   "beklenen": {
+    "amount": 50000,
+    "direction": "in"
+   },
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program \"yok\")"
+  },
+  {
+   "anahtar": "k2:takvim:fatura:KF2",
+   "beklenen": {
+    "amount": 20000,
+    "direction": "in"
+   },
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program \"yok\")"
+  },
+  {
+   "anahtar": "k2:vadeTakip:hareket:eb",
+   "beklenen": "yok",
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program {\"amount\":50000,\"date\":\"2027-02-28\",\"direction\":\"in\"})"
+  },
+  {
+   "anahtar": "k2:vadeTakip:hareket:ff2",
+   "beklenen": "yok",
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program {\"amount\":1000000,\"date\":\"2027-03-31\",\"direction\":\"in\"})"
+  },
+  {
+   "anahtar": "k3:cari:H:gecikmis",
+   "beklenen": 0,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 50000)"
+  },
+  {
+   "anahtar": "k3:cari:T:gecikmis",
+   "beklenen": 28000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 40800)"
+  },
+  {
+   "anahtar": "k3:fatura:HF2:acik",
+   "beklenen": 0,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 50000)"
+  },
+  {
+   "anahtar": "k3:fatura:HF2:gosterilen",
+   "beklenen": 0,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 50000)"
+  },
+  {
+   "anahtar": "k3:fatura:HF2:liste:gosterilen",
+   "beklenen": 0,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 50000)"
+  },
+  {
+   "anahtar": "k3:fatura:TF2:acik",
+   "beklenen": 28000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 40800)"
+  },
+  {
+   "anahtar": "k3:fatura:TF2:gosterilen",
+   "beklenen": 28000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 40800)"
+  },
+  {
+   "anahtar": "k3:fatura:TF2:liste:gosterilen",
+   "beklenen": 28000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 40800)"
+  },
+  {
+   "anahtar": "k3:hareket:ab:kalan",
+   "beklenen": 60000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 40000)"
+  },
+  {
+   "anahtar": "k3:hareket:hb:kalan",
+   "beklenen": 50000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 0)"
+  },
+  {
+   "anahtar": "k3:hareket:tb:kalan",
+   "beklenen": 124540,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 111740)"
+  },
+  {
+   "anahtar": "k3:projeksiyon:hareket:tb",
+   "beklenen": {
+    "amount": 124540,
+    "date": "2027-01-19",
+    "direction": "in"
+   },
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program {\"amount\":111740,\"date\":\"2027-01-19\",\"direction\":\"in\"})"
+  },
+  {
+   "anahtar": "k3:takvim:fatura:AF2",
+   "beklenen": "yok",
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program {\"amount\":20000,\"direction\":\"out\"})"
+  },
+  {
+   "anahtar": "k3:takvim:fatura:HF2",
+   "beklenen": "yok",
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program {\"amount\":50000,\"direction\":\"in\"})"
+  },
+  {
+   "anahtar": "k3:takvim:fatura:TF2",
+   "beklenen": {
+    "amount": 28000,
+    "direction": "in"
+   },
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program {\"amount\":40800,\"direction\":\"in\"})"
+  },
+  {
+   "anahtar": "k3:takvim:hareket:tb",
+   "beklenen": {
+    "amount": 124540,
+    "cari": "T",
+    "days": 4,
+    "direction": "in",
+    "dueDate": "2027-01-19",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Tülin S-T4-1",
+    "state": "upcoming"
+   },
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program {\"amount\":111740,\"cari\":\"T\",\"days\":4,\"direction\":\"in\",\"dueDate\":\"2027-01-19\",\"label\":\"Tahsil Edilecek Borç\",\"person\":\"Tülin S-T4-1\",\"state\":\"upcoming\"})"
+  },
+  {
+   "anahtar": "k3:vadeTakip:hareket:tb",
+   "beklenen": {
+    "amount": 124540,
+    "date": "2027-01-19",
+    "direction": "in"
+   },
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program {\"amount\":111740,\"date\":\"2027-01-19\",\"direction\":\"in\"})"
+  }
+ ],
+ "bilinen": [],
+ "hatalar": [],
+ "yapimAsamasi": [
+  {
+   "anahtar": "k1:hatirlatma:A:etiket",
+   "beklenen": "Tedarikçi",
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:A:gider",
+   "beklenen": false,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:A:neden",
+   "beklenen": "Tedarikçi",
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:C:bakiye",
+   "beklenen": 60000,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:C:etiket",
+   "beklenen": "",
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:C:gider",
+   "beklenen": true,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:C:kalemSayisi",
+   "beklenen": 1,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:C:neden",
+   "beklenen": "",
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:C:tutar",
+   "beklenen": 30000,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:C:vade",
+   "beklenen": "2027-01-05",
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:D:bakiye",
+   "beklenen": 150000,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:D:etiket",
+   "beklenen": "",
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:D:gider",
+   "beklenen": true,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:D:kalemSayisi",
+   "beklenen": 1,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:D:neden",
+   "beklenen": "",
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:D:tutar",
+   "beklenen": 50000,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:D:vade",
+   "beklenen": "2026-12-20",
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:E:etiket",
+   "beklenen": "Gecikmiş Borç Yok",
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:E:gider",
+   "beklenen": false,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:E:neden",
+   "beklenen": "Gecikmiş Borç Yok",
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:F:etiket",
+   "beklenen": "Gecikmiş Borç Yok",
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:F:gider",
+   "beklenen": false,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:F:neden",
+   "beklenen": "Gecikmiş Borç Yok",
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:G:bakiye",
+   "beklenen": 50000,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:G:etiket",
+   "beklenen": "",
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:G:gider",
+   "beklenen": true,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:G:kalemSayisi",
+   "beklenen": 1,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:G:neden",
+   "beklenen": "",
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:G:tutar",
+   "beklenen": 50000,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:G:vade",
+   "beklenen": "2026-12-20",
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:H:etiket",
+   "beklenen": "Gecikmiş Borç Yok",
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:H:gider",
+   "beklenen": false,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:H:neden",
+   "beklenen": "Gecikmiş Borç Yok",
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:I:etiket",
+   "beklenen": "Gecikmiş Borç Yok",
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:I:gider",
+   "beklenen": false,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:I:neden",
+   "beklenen": "Gecikmiş Borç Yok",
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:K:bakiye",
+   "beklenen": 90000,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:K:etiket",
+   "beklenen": "",
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:K:gider",
+   "beklenen": true,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:K:kalemSayisi",
+   "beklenen": 1,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:K:neden",
+   "beklenen": "",
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:K:tutar",
+   "beklenen": 30000,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:K:vade",
+   "beklenen": "2027-01-12",
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:T:bakiye",
+   "beklenen": 152540,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:T:etiket",
+   "beklenen": "",
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:T:gider",
+   "beklenen": true,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:T:kalemSayisi",
+   "beklenen": 1,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:T:neden",
+   "beklenen": "",
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:T:tutar",
+   "beklenen": 28000,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:T:vade",
+   "beklenen": "2026-12-22",
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:bilgi:vadesiz",
+   "beklenen": 4,
+   "program": "okunamadı",
+   "etiket": "BAŞ MİMAR",
+   "kural": "§43 Y31-10 (a) BAŞ MİMAR EKİ (S-C5C-1): giden kişilerden gecikmiş kalemlerinin HEPSİ vadesi yazılmamış olanlar",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:bilgi:yeni",
+   "beklenen": 4,
+   "program": "okunamadı",
+   "etiket": "YAYGIN",
+   "kural": "§43 Y31-10 (b) ÖNERİ 7.2: giden kişilerden 2.5.0 kuralıyla (yalnız açık taksit kartının kendi tahsilatlı gecikmişi) gitmeyecek olanlar",
+   "sinif": "İNCELE",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:elenen:Cari Silinmiş",
+   "beklenen": 0,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:elenen:Daha Önce Gönderildi",
+   "beklenen": 0,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:elenen:Gecikmiş Borç Yok",
+   "beklenen": 4,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:elenen:Numara",
+   "beklenen": 0,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:elenen:Pasif Cari",
+   "beklenen": 0,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:elenen:Sonucu Belirsiz",
+   "beklenen": 0,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:elenen:Tedarikçi",
+   "beklenen": 1,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:elenen:WhatsApp Mesajı İstemiyor",
+   "beklenen": 0,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:elenen:Zaten Kuyrukta",
+   "beklenen": 0,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:elenen:Ödeme Sözü Var",
+   "beklenen": 0,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:elenen:Şüpheli Alacağı Var",
+   "beklenen": 0,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  },
+  {
+   "anahtar": "k1:hatirlatma:giden",
+   "beklenen": 5,
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§43 Y31-1 … Y31-12 [taslak 1.1–1.3, 2.1–2.5, 3.1–3.5, 6.1–6.2; S-C5C-1 / 2 / 3 / 10 = A]: Ödeme Hatırlatma alıcı işlevi — tek neden 2.5 sırasıyla; {{4}} = Gecikmiş Borç, {{3}} en eski gecikmiş açık kalemin vadesi, {{5}} bakiye",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "Ç5-C"
+  }
+ ]
+}

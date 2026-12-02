@@ -15,6 +15,7 @@ import { describe, it } from "node:test";
 import { CURRENT, bootVersion, tagsAvailable } from "./guvenilirlik/surumler.mjs";
 import { readFixture, unpackFixture } from "./guvenilirlik/fikstur.mjs";
 import { c7bCorrectionLines, mergeLines } from "./fixtures/c7b-kural.mjs";
+import { eskiSurumKilidi } from "./fixtures/eski-kilit-yolu.mjs";
 
 process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
 const URL = "/api/admin/ledger/rule-diff-correction";
@@ -243,7 +244,7 @@ describe("Ç5-A tur 2b İş 2 — Kural Farkı Düzeltme Fişi", () => {
     }
   });
 
-  it("[5] fazla düzeltme: fişten sonra kilit kaldırılır → uyarı (kilit olmasa da görünür); yeniden kilitlenir → yine fazla; ters kayıtla temiz", { timeout: 240_000 }, async () => {
+  it("[5] fazla düzeltme (S-KD2-3 = A: yeni sürümde 409; eski sürüm verisinde): fişten sonra kilit kaldırılır → uyarı (kilit olmasa da görünür); yeniden kilitlenir → yine fazla; ters kayıtla temiz", { timeout: 240_000 }, async () => {
     const name = "surum-2.0.26-zincir";
     const ctx = await open(name);
     try {
@@ -252,8 +253,13 @@ describe("Ç5-A tur 2b İş 2 — Kural Farkı Düzeltme Fişi", () => {
       const view = (await api.get(URL)).data;
       const post = await api.post(URL, { requestId: rid(), digest: view.digest, confirm: true });
       assert.equal(post.status, 200);
-      assert.equal((await api.put("/api/admin/period-lock", { lockedUntil: "" })).status, 200);
-      await app.ledger.snapshots.runPending();
+      // 2.5.1 S-KD2-3 = A (kullanıcı 27.11 18:16 UTC): etkin fiş varken Kilidi Kaldır REDDEDİLİR — BEKLENTİ BİLEREK DEĞİŞTİ (önceden 200). "Fiş fazla" durumu artık yalnız eski sürümün
+      // verisinde oluşur (fiş yazılmış, eski sürümde kilit kaldırılmış); gösterme kuralı sürdüğü için durum eski sürümün kilit yoluyla kurulur (test/fixtures/eski-kilit-yolu.mjs).
+      const refused = await api.put("/api/admin/period-lock", { lockedUntil: "" });
+      assert.equal(refused.status, 409, JSON.stringify(refused.data).slice(0, 300));
+      assert.equal(refused.data?.code ?? refused.data?.error?.code, "rule-diff-correction-active");
+      assert.equal(app.period.lockedUntil(), lock, "ret kilidi değiştirmez");
+      await eskiSurumKilidi(app, "");
       const unlocked = await integrity(api);
       assert.ok(unlocked.item && unlocked.item.ok === false && unlocked.item.correction?.over === true, `kilit kalkınca fiş fazla görünür: ${JSON.stringify(unlocked.item)}`);
       assert.match(unlocked.item.hint, /artık fazla — Yönetim › Sistem › Kural Farkı Düzeltme'den ters kaydedin\.$/, "ipucundaki ekran yeri (tur 2e DÜŞÜK-3)");

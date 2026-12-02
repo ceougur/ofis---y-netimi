@@ -26,6 +26,7 @@ import { statementData, statementFileName, statementPdf } from "../lib/statement
 import { readSheetMatrices } from "../lib/sheets.mjs";
 import { DUE_WINDOW } from "../lib/insight/dues.mjs";
 import { calendarState } from "../lib/obligation-queue.mjs";
+import { lockPrintOf } from "../lib/obligation-input.mjs";
 import { inferRolesByValues, findHeaderRow, sanitizeCell, validateRows } from "../lib/import-gate.mjs";
 import { buildXlsx } from "../lib/xlsx-write.mjs";
 import { ANONYMOUS_TCKN, RETAIL_NAME, classifyTaxId, isRetailName, isValidIban, isValidMersis, normalizeIban } from "../lib/tax-id.mjs";
@@ -211,6 +212,13 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     // Kalan haritası kartın "ekran eki"dir (entryStates; kuyruk bir kez kurulur, sonuç verilir): eki hata verirse cari kartı da hata verir (2.4.9 whatsapp-elle-alici §13 b).
     const remaining = tyk ? (invoiceModule().entryStates ? invoiceModule().entryStates(account.id, ledger.lines, tyk) : tyk.entries) : null;
     if (remaining) for (const entry of entries) if (isManualDue(entry)) entry.remaining = remaining.get(entry.id)?.remaining ?? roundMoney(Number(entry.amount) || 0);
+    // 2.5.1 KİLİT PAKETİ TUR 2 — BM (d) (karar 28 = A "program bunu kayıtta yazar"): faturaya bağlı ödemenin kilit sınırıyla faturaya YAZILAMAYAN kısmı (tek borç sırası — lockCuts);
+    // hareket satırında kısa not. Yalnız varsa.
+    if (tyk?.invoices) {
+      const cuts = new Map();
+      for (const row of tyk.invoices.values()) for (const cut of row.lockCuts || []) if (cut.id) cuts.set(cut.id, roundMoney((cuts.get(cut.id) || 0) + (Number(cut.amount) || 0)));
+      if (cuts.size) for (const entry of entries) if (cuts.has(entry.id)) entry.lockCut = cuts.get(entry.id);
+    }
     // Birleşik tur 8 (S142 = A): özetin durum etiketi, geciken taksit sayısı ve sıradaki taksiti de kart penceresinin görünümünden (routes/plans.mjs queueSummaryOf); kartın kendi
     // hesabı totals.ownPaid / ownRemaining'de durur.
     const shownOf = shown && tyk && plans()?.queueSummaryOf ? plan => plans().queueSummaryOf(plan, tyk) : () => null;
@@ -2305,7 +2313,8 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       doubtfulPrint = "";
     }
     const linksPrint = store.get("SELECT COUNT(*) || '/' || COALESCE(group_concat(invoice_id, ''), '') AS f FROM (SELECT invoice_id FROM account_entries WHERE invoice_id <> '' ORDER BY rowid)").f;
-    return createHash("sha256").update([row.n, row.at, row.total, dated, people, offsets, refunds, doubtfulPrint, linksPrint].join("|")).digest("base64url").slice(0, 22);
+    // 2.5.2 KİLİT PAKETİ TUR 3 (G1): Kalan Dönem Kilidi'ne de bağlıdır (S-T4-1-K = A) — kilit değişince takvim ve Anlık Durum yenilenir (lib/obligation-input.mjs lockPrintOf).
+    return createHash("sha256").update([row.n, row.at, row.total, dated, people, offsets, refunds, doubtfulPrint, linksPrint, lockPrintOf(store)].join("|")).digest("base64url").slice(0, 22);
   };
   const fingerprint = () => {
     const row = store.get("SELECT (SELECT COUNT(*) || '/' || COALESCE(MAX(COALESCE(updated_at, created_at)), '') FROM account_entries) AS e, (SELECT COUNT(*) || '/' || COALESCE(MAX(updated_at), '') || '/' || COUNT(deleted_at) FROM accounts) AS a");

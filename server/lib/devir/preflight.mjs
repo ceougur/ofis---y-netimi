@@ -249,11 +249,19 @@ export function devirPreflight(facts = {}, plan = null, { isRoot = false, today 
   const cover = rule.kapsam ? `${dayText(rule.kapsam)} ve öncesi` : "kilitli dönem";
   const old = rule.eskiYil || null;
   const profitText = old && old.karEtkisiMinor ? `${year} yılının dönem sonucu ${tlText(Math.abs(old.karEtkisiMinor))} ${old.karEtkisiMinor < 0 ? "azalır" : "artar"}` : "";
+  // 2.5.1 KİLİT PAKETİ TUR 2 — BM (b): adımlar EKRANDAKİ adlarla (Yönetim › Sistem › Dönem Kilidi ve Mutabakat kartı: "Son Kapalı Gün (Dahil)" alanı, "Kilitle" ve "Kilidi Kaldır" düğmeleri —
+  // client/admin.html); önceden "kilidi … gününe alın" / "Kilidi Aç" / "Yeniden Kilitle" (ekranda yok). BM (c) (BM-T5-3 ile aynı düzen; S-KD2-3 = A): etkin Kural Farkı Düzeltme Fişi varken
+  // kilit geriye alınamaz / kaldırılamaz (sunucu reddeder) → önce fiş Ters Kaydet ile geri alınır. Etkin fişler ön denetimin olgusundan (rule.etkinFisler).
+  const lockDay = day => `Son Kapalı Gün (Dahil) alanına ${dayText(day)} yazıp Kilitle'yi seçin`;
+  const activeVouchers = rule.etkinFisler || [];
+  const reverseFirst = what => (activeVouchers.length
+    ? [`Önce ${DEVIR_TARGETS.kuralFarki.ekran}'nde Yazılmış Düzeltme Fişleri'nden ${listText(activeVouchers.map(row => `${row.no} (${dayText(row.tarih)})`))} ${activeVouchers.length > 1 ? "fişlerini" : "fişini"} Ters Kaydet ile geri alın; fiş etkinken kilit ${what}`]
+    : []);
   const lockSteps = (lockBack, fixSteps = []) => [
-    `Yönetim › Sistem › Dönem Kilidi'nde kilidi ${dayText(lockBack)} gününe alın`,
+    `Yönetim › Sistem › Dönem Kilidi'nde ${lockDay(lockBack)} (kilit geriye alınır)`,
     ...(old && old.tutarMinor ? [`Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde ön izlemedeki fişi kaydedin (tarihi ${dayText(K)}, tutarı ${tlText(old.tutarMinor)})`] : []),
     ...fixSteps,
-    `Dönem Kilidi'ni yeniden ${dayText(rule.kilit || K)} gününe alın`,
+    `Dönem Kilidi'nde yeniden ${lockDay(rule.kilit || K)}`,
     "Dondurma bitince Ön İzleme'yi yeniden başlatın",
   ];
   if ((Number(rule.satir) || 0) > 0) {
@@ -263,7 +271,7 @@ export function devirPreflight(facts = {}, plan = null, { isRoot = false, today 
         kod: "kural-farki-kilit", baslik: "Kural Farkı Eski Yılda Düzeltilmeli",
         neOldu: `Dönem Kilidi ${dayText(rule.kilit)} gününde; kilitli dönemde (${cover}) ${sourceText}Kural Değişikliği Farkı var ve Kural Farkı Düzeltme Fişi kilit yüzünden ${dayText(rule.fisTarihi)} tarihine, yani yeni yıla düşüyor${lineText.length ? ` (bugünkü fiş: ${listText(lineText)})` : ""}`,
         neden: `Fark ${year} ve öncesindeki kayıtlara ait; fiş yeni yılda yazılırsa ${year} yılının kârı yanlış devreder${profitText ? `. Fiş ${year} içinde yazılınca ${profitText}` : ""}`,
-        neYapmali: lockSteps(dayBefore(K)),
+        neYapmali: [...reverseFirst("geriye alınamaz"), ...lockSteps(dayBefore(K))],
         nereye: DEVIR_TARGETS.donemKilidi, ayrinti: { fisTarihi: rule.fisTarihi, eskiYil: old },
       });
     } else {
@@ -283,11 +291,13 @@ export function devirPreflight(facts = {}, plan = null, { isRoot = false, today 
     const byParty = new Map();
     for (const row of rows) if (row.cari) byParty.set(row.cari, (byParty.get(row.cari) || 0) + row.minor);
     const zero = [...byParty.values()].some(sum => sum === 0) ? " Carinin toplamı 0,00 TL görünse de hesaplar ayrı ayrı tutmuyor." : "";
+    // 2.5.1 KİLİT PAKETİ — BM-T5-3 (S-KD2-3 = A): etkin Kural Farkı Düzeltme Fişi varken Dönem Kilidi kaldırılamaz (sunucu reddeder) → önce fiş Ters Kaydet ile geri alınır (reverseFirst,
+    // yukarıda); fiş yokken ilk adım Kilidi Kaldır. Tur 2 — BM (b): adımlar ekrandaki adlarla.
     byDecision(decisions.S3, {
       kod: "kural-farki-alt-defter", baslik: "Kilidi Açıp Yeniden Kilitleyin",
       neOldu: `Kilitli dönemde (${cover}) alt defter hesaplarında Kural Değişikliği Farkı var: ${shown.length ? listText(shown) : `${countText(rule.altDefter)} hesap`}${rows.length > 6 ? ` ve ${countText(rows.length - 6)} satır daha` : ""}.${zero}`,
       neden: "Alt defter hesabının (cari, banka, kasa, evrak) farkı Kural Farkı Düzeltme Fişi'yle düzeltilemez; düzeltilmeden devredilirse yeni yılın açılışı alt defterle tutmaz",
-      neYapmali: ["Yönetim › Sistem › Dönem Kilidi'nde Kilidi Aç'ı seçin", `Kilidi yeniden ${dayText(rule.kilit || rule.kapsam || K)} gününe koyun (Yeniden Kilitle); kilitli dönem güncel kuralla yeniden donar`, "Dondurma bitince Ön İzleme'yi yeniden başlatın"],
+      neYapmali: [...reverseFirst("kaldırılamaz"), "Yönetim › Sistem › Dönem Kilidi'nde Kilidi Kaldır'ı seçin", `Sonra ${lockDay(rule.kilit || rule.kapsam || K)}; kilitli dönem güncel kuralla yeniden donar`, "Dondurma bitince Ön İzleme'yi yeniden başlatın"],
       nereye: DEVIR_TARGETS.donemKilidi, ayrinti: rows,
     });
   }

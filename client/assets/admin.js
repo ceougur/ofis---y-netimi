@@ -1080,6 +1080,25 @@
       note.hidden = !lockBusy;
     }
   }
+  // 2.5.1 KİLİT PAKETİ — S-KD2-3 = A: etkin Kural Farkı Düzeltme Fişi varken Kilidi Kaldır pasif; nedeni (sunucunun dört alanlı cümlesi) düğmenin altında görünür yazı (kalıcı
+  // ürün kararı: pasif düğmenin nedeni görünür). Sunucu PUT'ta da reddeder (kilidi daha erken güne almak dahil — ret iletisi bildirimde).
+  function renderUnlock(view) {
+    const clear = $("#adm-period-clear");
+    const reason = view?.lockedUntil && view.unlock?.allowed === false ? String(view.unlock.reason || "") : "";
+    clear.disabled = Boolean(reason);
+    clear.title = reason;
+    let note = $("#adm-period-unlock-note");
+    if (!note && reason) {
+      note = document.createElement("p");
+      note.className = "adm-muted adm-warn-text";
+      note.id = "adm-period-unlock-note";
+      $("#adm-period-status").before(note);
+    }
+    if (note) {
+      note.textContent = reason ? `Kilidi Kaldır kullanılamıyor: ${reason}` : "";
+      note.hidden = !reason;
+    }
+  }
   function renderLock({ lockedUntil, freeze }) {
     const status = $("#adm-period-status");
     const extra = lockedUntil ? freezeText(freeze) : "";
@@ -1125,6 +1144,7 @@
       if (document.activeElement !== input) input.value = view.lockedUntil || "";
       renderLock(view);
       $("#adm-period-clear").hidden = !view.lockedUntil;
+      renderUnlock(view);
       freezeFailures = 0;
       watchFreeze(view);
     } catch (error) {
@@ -1187,7 +1207,8 @@
     }
   }
   // Ç5-A tur 2b İş 2: Kural Farkı Düzeltme penceresi (hof-kural-farki.js) fiş yazınca / ters kaydedince Mutabakat satırı yenilenir.
-  document.addEventListener("hof:rule-diff-changed", () => loadIntegrity());
+  // 2.5.1 S-KD2-3: fiş yazılınca / ters kaydedilince Kilidi Kaldır'ın durumu da değişir — kart (kilit + Mutabakat satırı) yenilenir.
+  document.addEventListener("hof:rule-diff-changed", () => loadPeriod());
   $("#adm-period").addEventListener("submit", event => {
     event.preventDefault();
     if (lockBusy) return HOF.toast(lockBusy, { type: "error" });

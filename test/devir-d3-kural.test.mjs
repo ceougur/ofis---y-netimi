@@ -103,7 +103,8 @@ describe("D3 tur 3 — S-KD-1 = A: düzeltme fişinin düzeltemediği alt defter
       assert.match(row.neOldu, /Kural Müşterisi A — 120 Alıcılar \(Müşteri Carileri\): alacak yönünde 4\.000,00 TL/);
       assert.match(row.neOldu, /Kural Müşterisi A — 128 [^:]+: borç yönünde 4\.000,00 TL/);
       assert.match(row.neOldu, /Carinin toplamı 0,00 TL görünse de hesaplar ayrı ayrı tutmuyor\./);
-      assert.deepEqual(row.neYapmali, ["Yönetim › Sistem › Dönem Kilidi'nde Kilidi Aç'ı seçin.", "Kilidi yeniden 31.12.2026 gününe koyun (Yeniden Kilitle); kilitli dönem güncel kuralla yeniden donar.", "Dondurma bitince Ön İzleme'yi yeniden başlatın."]);
+      // BEKLENTİ BİLEREK DEĞİŞTİ (2.5.1 KİLİT PAKETİ TUR 2 — BM (b), BAŞ MİMAR KARARI 28.11 00:40 UTC: adımlar EKRANDAKİ adlarla — 'Son Kapalı Gün (Dahil)' alanı, 'Kilitle', 'Kilidi Kaldır'; önceki metin 'Kilidi Aç' / 'Yeniden Kilitle' / 'kilidi … gününe alın' ekranda yoktu).
+      assert.deepEqual(row.neYapmali, ["Yönetim › Sistem › Dönem Kilidi'nde Kilidi Kaldır'ı seçin.", "Sonra Son Kapalı Gün (Dahil) alanına 31.12.2026 yazıp Kilitle'yi seçin; kilitli dönem güncel kuralla yeniden donar.", "Dondurma bitince Ön İzleme'yi yeniden başlatın."]);
       assert.equal(row.nereye.ekran, "Yönetim › Sistem › Dönem Kilidi");
       assert.deepEqual(row.ayrinti.map(item => [item.hesap, item.cari, item.minor]).sort(), [["120", s.parties.A, -400000], ["128", s.parties.A, 400000]].sort(), "satırlar veriden (cari başına)");
       katalogaYaz("devir-d3-kural", "S-KD-1: aynı caride 120 −4.000 / 128 +4.000 (toplam 0), kilit 31.12.2026", row, "API + kural kancası");
@@ -175,10 +176,11 @@ describe("D3 tur 3 — S-KD-2 = A: kilit K'de / K'yi aşıyorken ≤K farkının
       cleanFields(row, row.kod);
       assert.match(row.neOldu, /^Dönem Kilidi 31\.12\.2026 gününde; kilitli dönemde \(31\.12\.2026 ve öncesi\) 1 kayıtta Kural Değişikliği Farkı var ve Kural Farkı Düzeltme Fişi kilit yüzünden 01\.01\.2027 tarihine, yani yeni yıla düşüyor/);
       assert.match(row.neden, /Fiş 2026 içinde yazılınca 2026 yılının dönem sonucu 3\.000,00 TL azalır\.$/);
+      // BEKLENTİ BİLEREK DEĞİŞTİ (2.5.1 KİLİT PAKETİ TUR 2 — BM (b), BAŞ MİMAR KARARI 28.11 00:40 UTC: adımlar EKRANDAKİ adlarla — 'Son Kapalı Gün (Dahil)' alanı, 'Kilitle', 'Kilidi Kaldır'; önceki metin 'Kilidi Aç' / 'Yeniden Kilitle' / 'kilidi … gününe alın' ekranda yoktu).
       assert.deepEqual(row.neYapmali, [
-        "Yönetim › Sistem › Dönem Kilidi'nde kilidi 30.12.2026 gününe alın.",
+        "Yönetim › Sistem › Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.12.2026 yazıp Kilitle'yi seçin (kilit geriye alınır).",
         "Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde ön izlemedeki fişi kaydedin (tarihi 31.12.2026, tutarı 3.000,00 TL).",
-        "Dönem Kilidi'ni yeniden 31.12.2026 gününe alın.",
+        "Dönem Kilidi'nde yeniden Son Kapalı Gün (Dahil) alanına 31.12.2026 yazıp Kilitle'yi seçin.",
         "Dondurma bitince Ön İzleme'yi yeniden başlatın.",
       ]);
       katalogaYaz("devir-d3-kural", "S-KD-2: kilit 31.12.2026, yeni kural 659 / 198 3.000,00 TL (fiş 01.01.2027'ye düşecekti)", row, "API + kural kancası");
@@ -273,7 +275,8 @@ describe("D3 tur 3 — S-KD-2 = A: kilit K'de / K'yi aşıyorken ≤K farkının
       const items = kural(a.preview());
       assert.deepEqual(items.map(row => row.kod), ["kural-farki-kilit"]);
       assert.match(items[0].neOldu, /Dönem Kilidi 15\.01\.2027 gününde; .* kilit yüzünden 16\.01\.2027 tarihine/);
-      assert.equal(items[0].neYapmali.at(-2), "Dönem Kilidi'ni yeniden 15.01.2027 gününe alın.");
+      // BEKLENTİ BİLEREK DEĞİŞTİ (2.5.1 KİLİT PAKETİ TUR 2 — BM (b), BAŞ MİMAR KARARI 28.11 00:40 UTC: adımlar EKRANDAKİ adlarla — 'Son Kapalı Gün (Dahil)' alanı, 'Kilitle', 'Kilidi Kaldır'; önceki metin 'Kilidi Aç' / 'Yeniden Kilitle' / 'kilidi … gününe alın' ekranda yoktu).
+      assert.equal(items[0].neYapmali.at(-2), "Dönem Kilidi'nde yeniden Son Kapalı Gün (Dahil) alanına 15.01.2027 yazıp Kilitle'yi seçin.");
       katalogaYaz("devir-d3-kural", "S-KD-2: kilit 15.01.2027 (K'yi aşıyor), fark 10.03.2026 maddesinde", items[0], "API + kural kancası");
     } finally {
       await a.close();

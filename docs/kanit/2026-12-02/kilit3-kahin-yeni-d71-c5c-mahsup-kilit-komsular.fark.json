@@ -1,0 +1,255 @@
+{
+ "toplam": 357,
+ "farklar": [
+  {
+   "anahtar": "k1:cari:SK:gecikmis",
+   "beklenen": 0,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 30000)"
+  },
+  {
+   "anahtar": "k1:fatura:SKF2:acik",
+   "beklenen": 0,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 30000)"
+  },
+  {
+   "anahtar": "k1:fatura:SKF2:gosterilen",
+   "beklenen": 0,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 30000)"
+  },
+  {
+   "anahtar": "k1:fatura:SKF2:liste:gosterilen",
+   "beklenen": 0,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 30000)"
+  },
+  {
+   "anahtar": "k1:fatura:SKF:acik",
+   "beklenen": 60000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 30000)"
+  },
+  {
+   "anahtar": "k1:fatura:SKF:kartta",
+   "beklenen": 60000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 30000)"
+  },
+  {
+   "anahtar": "k1:kart:KSK:kalan",
+   "beklenen": 60000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 30000)"
+  },
+  {
+   "anahtar": "k1:kart:KSK:odenen",
+   "beklenen": 0,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 30000)"
+  },
+  {
+   "anahtar": "k1:kart:KSK:taksit1:odenen",
+   "beklenen": 0,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 20000)"
+  },
+  {
+   "anahtar": "k1:kart:KSK:taksit2:odenen",
+   "beklenen": 0,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 10000)"
+  },
+  {
+   "anahtar": "k1:takvim:fatura:SKF2",
+   "beklenen": "yok",
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program {\"amount\":30000,\"direction\":\"in\"})"
+  },
+  {
+   "anahtar": "k3:cari:SK:gecikmis",
+   "beklenen": 0,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 30000)"
+  },
+  {
+   "anahtar": "k3:fatura:SKF2:acik",
+   "beklenen": 0,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 30000)"
+  },
+  {
+   "anahtar": "k3:fatura:SKF2:gosterilen",
+   "beklenen": 0,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 30000)"
+  },
+  {
+   "anahtar": "k3:fatura:SKF2:liste:gosterilen",
+   "beklenen": 0,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 30000)"
+  },
+  {
+   "anahtar": "k3:fatura:SKF:acik",
+   "beklenen": 60000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 30000)"
+  },
+  {
+   "anahtar": "k3:fatura:SKF:kartta",
+   "beklenen": 60000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 30000)"
+  },
+  {
+   "anahtar": "k3:kart:KSK:kalan",
+   "beklenen": 60000,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 30000)"
+  },
+  {
+   "anahtar": "k3:kart:KSK:odenen",
+   "beklenen": 0,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 30000)"
+  },
+  {
+   "anahtar": "k3:kart:KSK:taksit1:odenen",
+   "beklenen": 0,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 20000)"
+  },
+  {
+   "anahtar": "k3:kart:KSK:taksit2:odenen",
+   "beklenen": 0,
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program 10000)"
+  },
+  {
+   "anahtar": "k3:takvim:fatura:SKF2",
+   "beklenen": "yok",
+   "program": "tuttu",
+   "etiket": "YAPIM AŞAMASI",
+   "sinif": "YAPIM AŞAMASI KAPANDI",
+   "kural": "YAPIM AŞAMASI KAPANDI — listeden silin (Kilit paketi; liste program {\"amount\":30000,\"direction\":\"in\"})"
+  }
+ ],
+ "bilinen": [],
+ "hatalar": [],
+ "yapimAsamasi": [
+  {
+   "anahtar": "adim:mm:neden",
+   "beklenen": "S-KSEML-1",
+   "program": "okunamadı",
+   "etiket": "KULLANICI",
+   "kural": "§46 Y34-4 S-KSEML-1 = A: Mahsup Et faturanın bağsız tahsilattan / ödemeden SONRA kalan açığını aşamaz (ret kümesi: tür + neden kodu)",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "eşleme"
+  },
+  {
+   "anahtar": "k1:kart:KIK:odenen",
+   "beklenen": 30000,
+   "program": 0,
+   "etiket": "KULLANICI",
+   "kural": "C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50) · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c))",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "K1–K5 birleşik tur"
+  },
+  {
+   "anahtar": "k1:kart:KIK:toplam",
+   "beklenen": 60000,
+   "program": 30000,
+   "etiket": "KULLANICI",
+   "kural": "B1.3 kart tutarı = tablodaki kalan · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c))",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "K1–K5 birleşik tur"
+  },
+  {
+   "anahtar": "k2:kart:KIK:odenen",
+   "beklenen": 30000,
+   "program": 0,
+   "etiket": "KULLANICI",
+   "kural": "C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50) · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c))",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "K1–K5 birleşik tur"
+  },
+  {
+   "anahtar": "k2:kart:KIK:toplam",
+   "beklenen": 60000,
+   "program": 30000,
+   "etiket": "KULLANICI",
+   "kural": "B1.3 kart tutarı = tablodaki kalan · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c))",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "K1–K5 birleşik tur"
+  },
+  {
+   "anahtar": "k3:kart:KIK:odenen",
+   "beklenen": 30000,
+   "program": 0,
+   "etiket": "KULLANICI",
+   "kural": "C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50) · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c))",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "K1–K5 birleşik tur"
+  },
+  {
+   "anahtar": "k3:kart:KIK:toplam",
+   "beklenen": 60000,
+   "program": 30000,
+   "etiket": "KULLANICI",
+   "kural": "B1.3 kart tutarı = tablodaki kalan · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c))",
+   "sinif": "BULGU",
+   "sinif246": "2.5.0 kararıyla değişen",
+   "paket": "K1–K5 birleşik tur"
+  }
+ ]
+}

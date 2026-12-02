@@ -1,0 +1,33 @@
+# taban (t251-kilit-taban d183d780) — iş 1 ölçümü, kilitli
+{"key":"a","A":false,"items":[["a_f3","receivable","2026-12-22",40800],["a_f2","receivable","2027-01-19",111740]],"overdue":40800,"balance":152540,"apiOverdue":408,"apiBalance":1525.4,"closers":[["linked",12800],["linked",17520],["auto",4720]]}
+{"key":"b","A":true,"items":[["b_g3","receivable","2026-12-22",17200],["b_g2","receivable","2027-01-19",80000]],"overdue":17200,"balance":97200,"apiOverdue":172,"apiBalance":972,"closers":[["auto",50000]]}
+{"key":"cb","A":false,"items":[["cb_f3","receivable","2026-12-01",30000],["cb_f2","receivable","2027-02-01",90000]],"overdue":30000,"balance":120000,"apiOverdue":300,"apiBalance":1200,"closers":[["linked",15000],["linked",10000],["auto",15000]]}
+{"key":"ck","A":true,"items":[["ck_f","receivable","2026-05-01",2000],["ck_f3","receivable","2026-12-01",30000],["ck_f2","receivable","2027-02-01",100000]],"overdue":32000,"balance":132000,"apiOverdue":320,"apiBalance":1320,"closers":[["linked",3000],["linked",10000],["auto",25000]]}
+{"key":"c2","A":false,"items":[["c2_f3","receivable","2026-12-01",30000],["c2_f2","receivable","2027-02-01",99000]],"overdue":30000,"balance":129000,"apiOverdue":300,"apiBalance":1290,"closers":[]}
+{"key":"d","A":true,"items":[["d_s3","receivable","2026-12-01",20000]],"overdue":20000,"balance":20000,"apiOverdue":200,"apiBalance":200,"closers":[["offset",5000],["linked",10000],["auto",25000]]}
+{"key":"e","A":false,"items":[["e_p3","payable","2026-12-22",40800],["e_p2","payable","2027-01-19",111740]],"overdue":0,"balance":-152540,"apiOverdue":0,"apiBalance":-1525.4,"closers":[["linked",12800],["linked",17520],["auto",4720]]}
+{"key":"e2","A":false,"items":[["e2_p3","payable","2026-12-22",30000],["e2_p2","payable","2027-01-19",67200]],"overdue":0,"balance":-97200,"apiOverdue":0,"apiBalance":-972,"closers":[]}
+{"key":"g","A":false,"items":[["g_f3","receivable","2026-12-22",40800],["g_f2","receivable","2027-01-19",111740]],"overdue":40800,"balance":152540,"apiOverdue":408,"apiBalance":1525.4,"closers":[["linked",6400],["linked",6400],["linked",17520],["auto",4720]]}
+{"key":"z","A":true,"items":[["z_f","receivable","2026-05-01",20000]],"overdue":20000,"balance":20000,"apiOverdue":200,"apiBalance":200,"closers":[]}
+# yeni kod (437bec07) — kilitli
+{"key":"a","A":true,"items":[["a_f3","receivable","2026-12-22",28000],["a_f2","receivable","2027-01-19",124540]],"overdue":28000,"balance":152540,"apiOverdue":280,"apiBalance":1525.4,"closers":[["linked",17520],["auto",17520]]}
+{"key":"b","A":true,"items":[["b_g3","receivable","2026-12-22",17200],["b_g2","receivable","2027-01-19",80000]],"overdue":17200,"balance":97200,"apiOverdue":172,"apiBalance":972,"closers":[["auto",50000]]}
+{"key":"cb","A":true,"items":[["cb_f3","receivable","2026-12-01",20000],["cb_f2","receivable","2027-02-01",100000]],"overdue":20000,"balance":120000,"apiOverdue":200,"apiBalance":1200,"closers":[["linked",5000],["linked",10000],["auto",25000]]}
+{"key":"ck","A":true,"items":[["ck_f","receivable","2026-05-01",2000],["ck_f3","receivable","2026-12-01",30000],["ck_f2","receivable","2027-02-01",100000]],"overdue":32000,"balance":132000,"apiOverdue":320,"apiBalance":1320,"closers":[["linked",3000],["linked",10000],["auto",25000]]}
+{"key":"c2","A":true,"items":[["c2_f3","receivable","2026-12-01",29000],["c2_f2","receivable","2027-02-01",100000]],"overdue":29000,"balance":129000,"apiOverdue":290,"apiBalance":1290,"closers":[]}
+{"key":"d","A":true,"items":[["d_s3","receivable","2026-12-01",20000]],"overdue":20000,"balance":20000,"apiOverdue":200,"apiBalance":200,"closers":[["offset",5000],["linked",10000],["auto",25000]]}
+{"key":"e","A":true,"items":[["e_p3","payable","2026-12-22",28000],["e_p2","payable","2027-01-19",124540]],"overdue":0,"balance":-152540,"apiOverdue":0,"apiBalance":-1525.4,"closers":[["linked",17520],["auto",17520]]}
+{"key":"e2","A":true,"items":[["e2_p3","payable","2026-12-22",17200],["e2_p2","payable","2027-01-19",80000]],"overdue":0,"balance":-97200,"apiOverdue":0,"apiBalance":-972,"closers":[]}
+{"key":"g","A":true,"items":[["g_f3","receivable","2026-12-22",28000],["g_f2","receivable","2027-01-19",124540]],"overdue":28000,"balance":152540,"apiOverdue":280,"apiBalance":1525.4,"closers":[["linked",17520],["auto",17520]]}
+{"key":"z","A":true,"items":[["z_f","receivable","2026-05-01",20000]],"overdue":20000,"balance":20000,"apiOverdue":200,"apiBalance":200,"closers":[]}
+# yeni kod (437bec07) — kilitsiz
+{"key":"a","A":false,"items":[["a_f3","receivable","2026-12-22",40800],["a_f2","receivable","2027-01-19",111740]],"overdue":40800,"balance":152540,"apiOverdue":408,"apiBalance":1525.4,"closers":[["linked",12800],["linked",17520],["auto",4720]]}
+{"key":"b","A":false,"items":[["b_g3","receivable","2026-12-22",30000],["b_g2","receivable","2027-01-19",67200]],"overdue":30000,"balance":97200,"apiOverdue":300,"apiBalance":972,"closers":[["linked",12800],["auto",37200]]}
+{"key":"cb","A":false,"items":[["cb_f3","receivable","2026-12-01",30000],["cb_f2","receivable","2027-02-01",90000]],"overdue":30000,"balance":120000,"apiOverdue":300,"apiBalance":1200,"closers":[["linked",15000],["linked",10000],["auto",15000]]}
+{"key":"ck","A":true,"items":[["ck_f","receivable","2026-05-01",2000],["ck_f3","receivable","2026-12-01",30000],["ck_f2","receivable","2027-02-01",100000]],"overdue":32000,"balance":132000,"apiOverdue":320,"apiBalance":1320,"closers":[["linked",3000],["linked",10000],["auto",25000]]}
+{"key":"c2","A":false,"items":[["c2_f3","receivable","2026-12-01",30000],["c2_f2","receivable","2027-02-01",99000]],"overdue":30000,"balance":129000,"apiOverdue":300,"apiBalance":1290,"closers":[]}
+{"key":"d","A":true,"items":[["d_s3","receivable","2026-12-01",20000]],"overdue":20000,"balance":20000,"apiOverdue":200,"apiBalance":200,"closers":[["offset",5000],["linked",10000],["auto",25000]]}
+{"key":"e","A":false,"items":[["e_p3","payable","2026-12-22",40800],["e_p2","payable","2027-01-19",111740]],"overdue":0,"balance":-152540,"apiOverdue":0,"apiBalance":-1525.4,"closers":[["linked",12800],["linked",17520],["auto",4720]]}
+{"key":"e2","A":false,"items":[["e2_p3","payable","2026-12-22",30000],["e2_p2","payable","2027-01-19",67200]],"overdue":0,"balance":-97200,"apiOverdue":0,"apiBalance":-972,"closers":[]}
+{"key":"g","A":false,"items":[["g_f3","receivable","2026-12-22",40800],["g_f2","receivable","2027-01-19",111740]],"overdue":40800,"balance":152540,"apiOverdue":408,"apiBalance":1525.4,"closers":[["linked",6400],["linked",6400],["linked",17520],["auto",4720]]}
+{"key":"z","A":true,"items":[["z_f","receivable","2026-05-01",20000]],"overdue":20000,"balance":20000,"apiOverdue":200,"apiBalance":200,"closers":[]}
