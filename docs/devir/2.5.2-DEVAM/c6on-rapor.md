@@ -137,3 +137,56 @@ KÂHİN BAKIMINA GİRDİ (K) — program karar metnine uygun, kâhin göstermiyo
 | K-2 | bil_kd:KURAL_DEGISIKLIGI_FARKI | s30 bil0331 (fiş 01.04.2026; t = 31.03.2026) | var (ham: '2026 · 500: 1.500,00 TL', '519: −2.000,00 TL', '602: 700,00 TL', '770: −200,00 TL') | yok | tasarım §11.2: "Fiş tarihinden ÖNCEKİ t'lerin tabloları AYNEN (t'ye kadar fiş yok → ham fark)" |
 | K-3 | gt_kd:KURAL_DEGISIKLIGI_FARKI | s90 gt25 | var ('2025 · 602: 30,00 TL') | yok | kitap §7.4: Kesin Değil nedenleri "… Kural Değişikliği Farkı (Ç3)" Gelir Tablosu ve Bilanço |
 R: yok.
+
+## 3. BULGU-1 DÜZELTMESİ — testler, eşdeğerlik, mutantlar
+
+### 3.1 Değişen gözlenebilir davranış (önce → sonra)
+Gelir Tablosu (uç: income-statement; ekranı 2.5.2'de Ç6-EKRAN ile) — YALNIZ şu durumda: 2.5.1'de etkin Kural Farkı Düzeltme Fişi varken Dönem Kilidi fişin yılının başından önceye geri
+çekilmiş (2.5.1 bunu reddetmiyordu; 2.5.2'de 409) VE okunan dönem fişin tarihini içeriyor. Önce: "Kural Değişikliği Farkı" nedeni YOK (Bilanço aynı t'de gösteriyordu). Sonra: neden
+KALAN tutarla — aynı t'deki Bilanço ve Yönetim'in planıyla aynı hesaplar. Örnek (2.5.1'in koduyla üretilmiş veri, fiş 01.07.2026, kilit 31.12.2025'e geri; Gelir Tablosu 01.01–20.10.2026):
+| Sınıf | Gelir Tablosu nedeni önce | sonra | Bilanço 20.10.2026 nedeni (önce = sonra) | Yönetim planı (önce = sonra) |
+|---|---|---|---|---|
+| kasa | yok | '770: 300,00 TL', '770 (770.90): −300,00 TL' | '770: 300,00 TL', '770 (770.90): −300,00 TL' | 770: +300,00 · 770.90: −300,00 |
+| pos | yok | '602: −1.000,00 TL', '602 (602.90): 1.000,00 TL' | aynı | 602: −1.000,00 · 602.90: +1.000,00 |
+| stok | yok | '600: −400,00', '600 (600.90): 400,00', '610: 100,00', '610 (610.90): −100,00' | aynı | aynı dört satır |
+| elle borç-alacak | yok | '770: 700,00 TL', '770 (770.90): −700,00 TL' | aynı | aynı |
+Tutarlar (kalemler, ara toplamlar, Dönem Net Kârı) DEĞİŞMEDİ (kasa DNK −450,00 TL, pos 1.000,00 TL önce = sonra). Fişin dönemi dışında (2025, 01.01–30.06.2026, 01.08–20.10.2026) ve
+Bilanço'da yanıt 2.5.1 ile AYNEN. İki etkin fiş durumunda (ikinci fiş BULGU-1 durumunda yazılmış, 01.01.2026): t = 20.10.2026 KALAN 0 → neden yok (ham neden de yok → bilgi satırı da yok;
+§6-1); t = 30.06.2026 (yalnız ikinci fiş yazılmış) → neden = aynı t'deki Bilanço'nun KALAN'ı (kasa '671: −1.000,00', '681: 1.000,00', '770: −300,00', '770 (770.90): 300,00').
+
+### 3.2 Yeni testler (kalıcı; kırmızı eski kodda — t252-c6on-taban ayrı kopyası /dev/shm/c6on-x/eski)
+| Test | Yeni kod UTC | Yeni kod Europe/Istanbul | Eski kod UTC | Eski kod Europe/Istanbul | Kırmızı nedeni (iletiden okundu) |
+|---|---|---|---|---|---|
+| test/c6on-bulgu1.test.mjs | 13 / 13 | 13 / 13 | 5 / 13 (8 kırmızı) | 5 / 13 (8 kırmızı) | dört sınıfta "gt26: fişi içeren Gelir Tablosu'nda Kural Değişikliği Farkı nedeni yok (BULGU-1)" + iki fiş testinde t = 30.06 nedeni yok |
+| test/c6on-surum-sinif.test.mjs | 5 / 5 | 5 / 5 | 1 / 5 (4 kırmızı) | 1 / 5 | "<sınıf> bulgu-1:gt26: güncel kod 2.5.1'den farklı olmalı (KALAN nedeni) — 2.5.1 ile AYNI (BULGU-1 düzelmemiş)" (satış faturası BULGU-1 hücreleri 2.5.1 ile AYNI ölçüldü — orada KALAN yok) |
+Eski kodda geçen 5 / 13: dört KOMŞU ölçümü (kilit kaldırılmış + etkin fiş — bugünkü yanıt 2.5.1 ile AYNEN, tasarım gereği) ve 409 testi (taban zaten 409 veriyor — S-KLDK-1).
+Kanıt: docs/kanit/2026-12-03/c6on-bulgu1-yeni2-*, c6on-bulgu1-taban-eski-kod-*, c6on-surum-sinif-yeni2-*, c6on-surum-sinif-taban-eski-kod-*.
+
+### 3.3 Eski sürüm sınıf tablosu (v2.5.1 ↔ güncel; 2.5.1'in koduyla üretilmiş veri; iki TZ aynı)
+| Sınıf | kilitsiz (7 okuma) | fişsiz (7) | fiş — içinde / dışında (7) | BULGU-1 (7) |
+|---|---|---|---|---|
+| kasa | AYNI | AYNI | AYNI | gt26, gt26b FARK (yalnız neden); gt25, gt26a, bs1231, bs0630, bsNow AYNI |
+| pos | AYNI | AYNI | AYNI | aynı |
+| stok | AYNI | AYNI | AYNI | aynı |
+| elle borç-alacak | AYNI | AYNI | AYNI | aynı |
+| satış faturası | AYNI | AYNI | AYNI | 7 okumanın hepsi AYNI |
+
+### 3.4 Eşdeğerlik (taban ↔ yeni, aynı veri, bayt bayt; 13 c6h-v249 sınıfı × 6 durum × 9 okuma)
+UTC: 513 hücre, AYNI 501, FARK 12 — hepsi yalnız neden alanında ve hepsi beklenen yerde: dört sınıfın BULGU-1 gt26 / gt26b (8) ve iki fiş gt26a (4; ikinci fiş 01.01.2026 tarihli,
+dönemin içinde). Kurulamayan 21 durum: fiş yazılacak kural farkı olmayan sınıflar (boş, alış faturası, vergi), Açılış Olabilir onayı bekleyen sınıf (açılış — 2.5.1 fişi reddediyor) ve
+ikinci fişte düzeltilecek fark kalmayan sınıflar — bunların kilitsiz / fişsiz durumları karşılaştırıldı. Europe/Istanbul: SÜREN KOŞU (sonuç §3.4'e eklenecek).
+Kanıt: docs/kanit/2026-12-03/c6on-esdeger-UTC*.
+
+### 3.5 Mutantlar (hiçbiri commit edilmedi)
+| Mutant | Değişiklik | Sonuç |
+|---|---|---|
+| M1 düzeltme | koşul devre dışı (eski davranış) | YAKALANDI — 8 kırmızı (BULGU-1 nedeni yok) |
+| M2 düzeltme | KALAN yerine ham fark (yazılmış fişler düşülmez) | YAKALANDI — 8 kırmızı ("neden KALAN tutarla", "KALAN 0 → neden yok") |
+| M3 düzeltme | dönem içi süzgeç kaldırıldı (fiş dönem dışındayken de KALAN) | YAKALANDI — 4 kırmızı ("gt26c: fişin dönemi dışı — 2.5.1 ile AYNEN"); ilk sürümde YAŞIYORDU → teste 01.08–20.10.2026 okuması eklendi (004dd2dbe) |
+| S1 sürücü | Brüt Satış Kârı ← Net Satışlar | YAKALANDI — 4 SINIFLANMADI (s05, s16, s22, s36) |
+| S2 sürücü | Bilanço kalem işareti ters | YAKALANDI — 243 SINIFLANMADI |
+| S3 sürücü | Kesin Değil / bilgi satırları üretilmez | YAKALANDI — kapsam denetimi 88 SINIFLANMADI |
+| S4 sürücü | tahmini SMM satırı üretilmez | YAKALANDI — kapsam denetimi 38 SINIFLANMADI |
+| S5 sürücü | ters bakiye kaynak eşlemesi kaldırılır | YAKALANDI — 60 SINIFLANMADI + 2 P |
+| S6 sürücü | değerleme miktarı okunmaz | YAKALANDI — 4 SINIFLANMADI |
+Kontrol: değişmemiş sürücüyle aynı yeniden karşılaştırma → 0 satır değişti. Kanıt: c6on-mutant-duzeltme-*, c6on-mutant-surucu-*.
