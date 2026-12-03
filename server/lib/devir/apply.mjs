@@ -753,7 +753,7 @@ export function measureInvariants({ K, plan, live, arsiv, yeniYil, writtenRows =
   const y5ok = y5.filter(row => !pendingRuleAccount(row.hesap));
   const y5pending = y5.filter(row => pendingRuleAccount(row.hesap));
   push("devirli-devirsiz", "Hesap Bazında Devirli = Devirsiz (Tek Borç Sırasına Bağlı Olmayan Hesaplar)", "yeni-yil", true, y5ok.length === 0, y5ok.length ? { farklar: y5ok.slice(0, 30), adet: y5ok.length } : null);
-  push("devirli-devirsiz-bekleyen", "Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı — D4a TUR 2 ve G-3 Bekleniyor)", "yeni-yil", false, y5pending.length === 0, y5pending.length ? { farklar: y5pending.slice(0, 40), adet: y5pending.length } : null);
+  push("devirli-devirsiz-bekleyen", "Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı)", "yeni-yil", false, y5pending.length === 0, y5pending.length ? { farklar: y5pending.slice(0, 40), adet: y5pending.length } : null);
   // M1 / M2: tam Mutabakat.
   const mutabakat = (side, result, kabul) => {
     const failed = (result?.checks || []).filter(check => check.ok === false).map(check => ({
