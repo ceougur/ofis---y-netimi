@@ -1,0 +1,83 @@
+{
+  "ad": "kilit4a-e2e-taban-UTC",
+  "komut": "env DEPO=/dev/shm/kilit4a-taban CIKTI=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kilit4a/e2e-taban-UTC node test/e2e/senaryo-kilit4a-252.mjs",
+  "commit": "e0a3c88bb012d432f2cef8316d0f5fc931f01313",
+  "dal": "worktree-agent-a7d75abb49af3f8c6",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T05:54:44.926Z",
+  "sure_sn": 188.8,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 16,
+    "gecen": 6,
+    "basarisiz": 10,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 10 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "dönem fişin düzelttiği gün (şimdiki kilit değil)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "en erken gün yazıda",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "üç adım yazıda",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Ters Kaydet pasif",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "beklenmeyen hata: locator.textContent: Timeout 30000ms exceeded.",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "beklenmeyen hata: page.click: Timeout 30000ms exceeded.",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "beklenmeyen hata: page.click: Timeout 30000ms exceeded.",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "beklenmeyen hata: page.click: Timeout 30000ms exceeded.",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "beklenmeyen hata: page.click: Timeout 30000ms exceeded.",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "beklenmeyen hata: page.click: Timeout 30000ms exceeded.",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kilit4a/kanit/2026-12-03/kilit4a-e2e-taban-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a7d75abb49af3f8c6",
+  "ham_cikti_sha256": "dd567d273edca6296c9714abedef7f0d8dff138d247553ba2fd5e40bd6e1a7a2",
+  "ham_cikti_bayt": 24459
+}

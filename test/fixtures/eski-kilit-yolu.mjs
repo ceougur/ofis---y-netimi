@@ -23,9 +23,19 @@ export async function eskiSurumKilidi(app, value) {
   if (value && app.integrity?.adoptLock) app.integrity.adoptLock({ lock: value, digest: await snapshots.digestOf(value) });
 }
 
-/** Etkin (ters kaydedilmemiş) Kural Farkı Düzeltme Fişi var mı ve hedef bir AÇMA mı (kaldırma / daha erken gün) — S-KD2-3 = A'nın ret koşulu (beklenen 409). */
+/**
+ * Ret koşulu (beklenen 409): hedef bir AÇMA (kaldırma / daha erken gün) ve en az bir etkin (ters kaydedilmemiş) Kural Farkı Düzeltme Fişi'nin DÜZELTTİĞİ günün (fiş tarihi − 1)
+ * öncesine iniyor — 2.5.2 S-KLDK-1 = A (kullanıcı 03.12.2026 03:57 UTC; 2.5.1 S-KD2-3 = A'nın "her açma" okumasının yerine: o güne kadar geri alma serbest, fiş yerinde kalır).
+ */
 export function acmaReddedilir(app, value) {
   const current = app.period.lockedUntil();
-  const active = app.store.get("SELECT COUNT(*) AS n FROM ledger_vouchers v WHERE v.type = 'rule-diff-correction' AND NOT EXISTS (SELECT 1 FROM ledger_vouchers r WHERE r.reversal_of = v.id)").n;
-  return Boolean(current) && (!value || value < current) && active > 0;
+  if (!current || (value && value >= current)) return false;
+  const days = app.store
+    .all("SELECT v.date FROM ledger_vouchers v WHERE v.type = 'rule-diff-correction' AND NOT EXISTS (SELECT 1 FROM ledger_vouchers r WHERE r.reversal_of = v.id)")
+    .map(row => {
+      const at = new Date(`${row.date}T00:00:00Z`);
+      at.setUTCDate(at.getUTCDate() - 1);
+      return at.toISOString().slice(0, 10);
+    });
+  return days.some(day => !value || value < day);
 }

@@ -29,9 +29,23 @@
       <table class="hof-table" data-rule-diff-sources><thead><tr><th>Tarih</th><th>Kaynak</th><th>Açıklama</th><th>Hesap Farkı</th></tr></thead><tbody>
       ${view.sources.map(item => `<tr${item.excluded ? ' class="adm-muted"' : ""}><td>${esc(day(item.date))}</td><td>${esc(item.source)}</td><td>${esc(item.text)}${item.excluded ? " <small>(fişle düzeltilmez)</small>" : ""}${item.inFrozen ? "" : " <small>(donmuş defterde yok)</small>"}${item.inLive ? "" : " <small>(güncel türetmede yok)</small>"}</td><td>${item.deltas.map(delta => `${esc(delta.account)} ${signed(delta.minor)}`).join(" · ")}</td></tr>`).join("")}</tbody></table>`;
   }
+  // 2.5.2 KİLİT TUR 4a (S-KLDK-1 = A): fişin DÜZELTTİĞİ gün = fiş tarihi − 1 (fiş kilit + 1 tarihiyle yazılır; sunucu routes/ledger.mjs unlockBlock ile aynı okuma). Ters kayıt fişin KENDİ
+  // tarihiyle yazılır (lib/ledger-vouchers.mjs reverse); fiş kilitli dönemdeyse (tarih ≤ kilit) Ters Kaydet pasif ve nedeni görünür yazı — önce kilit fişin düzelttiği güne alınır.
+  const dayBefore = iso => {
+    const at = new Date(`${iso}T00:00:00Z`);
+    at.setUTCDate(at.getUTCDate() - 1);
+    return at.toISOString().slice(0, 10);
+  };
+  const reverseBlocked = (view, voucher) => (view.lockedUntil && voucher.date <= view.lockedUntil
+    ? `Fiş kilitli dönemde (${day(view.lockedUntil)} ve öncesi kilitli); ters kayıt fişin kendi tarihiyle (${day(voucher.date)}) yazılır. Önce Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına ${day(dayBefore(voucher.date))} yazıp Kilitle'yi seçin.`
+    : "");
   function vouchersList(view) {
     if (!view.vouchers.length) return "";
-    return `<h3>Yazılmış Düzeltme Fişleri</h3><ul class="adm-addresses" data-rule-diff-vouchers>${view.vouchers.map(voucher => `<li>${esc(voucher.noText)} · ${esc(day(voucher.date))} <button type="button" class="hof-button hof-button-ghost hof-button-small" data-rule-diff-reverse="${esc(voucher.id)}" data-no="${esc(voucher.noText)}">Ters Kaydet</button></li>`).join("")}</ul>`;
+    return `<h3>Yazılmış Düzeltme Fişleri</h3><ul class="adm-addresses" data-rule-diff-vouchers>${view.vouchers.map(voucher => {
+      const why = reverseBlocked(view, voucher);
+      // Satır iki parça (yazı + düğme; neden yazının altında) — düğme etkin / pasifte aynı görünür (ders 57).
+      return `<li><span>${esc(voucher.noText)} · ${esc(day(voucher.date))} (${esc(day(dayBefore(voucher.date)))} ve öncesini düzeltiyor)${why ? `<br><small class="adm-warn-text" data-rule-diff-reverse-why>${esc(why)}</small>` : ""}</span> <button type="button" class="hof-button hof-button-ghost hof-button-small" data-rule-diff-reverse="${esc(voucher.id)}" data-no="${esc(voucher.noText)}" data-date="${esc(voucher.date)}" style="flex: 0 0 auto; white-space: nowrap"${why ? ` disabled title="${esc(why)}"` : ""}>Ters Kaydet</button></li>`;
+    }).join("")}</ul>`;
   }
   function body(view) {
     const head = view.lockedUntil
@@ -85,7 +99,7 @@
       }
       const button = event.target.closest("[data-rule-diff-reverse]");
       if (!button) return;
-      const ok = await HOF.confirm({ title: `${button.dataset.no} ters kaydedilsin mi?`, message: "Ters kayıt fişi bugünün tarihiyle yazılır; kural farkı yeniden düzeltilmemiş görünür.", confirmLabel: "Ters Kaydet" });
+      const ok = await HOF.confirm({ title: `${button.dataset.no} ters kaydedilsin mi?`, message: `Ters kayıt fişi düzeltme fişinin kendi tarihiyle (${day(button.dataset.date)}) yazılır; kural farkı yeniden düzeltilmemiş görünür.`, confirmLabel: "Ters Kaydet" });
       if (!ok) return;
       button.disabled = true;
       try {

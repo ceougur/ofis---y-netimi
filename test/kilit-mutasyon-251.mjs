@@ -30,6 +30,8 @@ const I = "server/lib/obligation-input.mjs";
 const SK65 = ["test/kilit3-sk65-252.test.mjs"];
 const ZINCIR = ["test/kilit3-zincir-252.test.mjs"];
 const S255K = ["test/kilit3-s255-kilit-252.test.mjs"];
+// 2.5.2 KİLİT TUR 4a: S-KLDK-1 = A.
+const K4A = ["test/kilit4a-s-kldk-1-252.test.mjs"];
 const MUTANTS = [
   { ad: "M1 kilit anı ölçümü kalksın (kilit duyarlı olmayan kapatıcılar sınırdan düşer)", file: Q, from: "    caps.fixed = fixedBy;\n", to: "\n", tests: T41 },
   // M2 (tur 3): sınırın satırına kartın tuttuğu kısım (held) eklendi — anlam AYNEN.
@@ -42,7 +44,8 @@ const MUTANTS = [
   { ad: "M6 aynı hedefe ikinci bağ ilk bağın aldığını görmesin", file: Q, from: "    if (take > 0 && lockCaps?.has(id)) target.lockTaken = (target.lockTaken || 0) + take;", to: "    if (false) target.lockTaken = take;", tests: T41 },
   { ad: "M7 Kilidi Aç reddi kalksın", file: R, from: "    if (block) throw new HttpError(409, block.metin,", to: "    if (false) throw new HttpError(409, block.metin,", tests: [...KD, ...BM] },
   { ad: "M8 geriye alma (kısmi açma) reddedilmesin", file: R, from: "    if (!previous || (target && target >= previous)) return null;", to: "    if (!previous || target) return null;", tests: KD },
-  { ad: "M9 ret iletisinde 'Ters Kaydet' adımı düşsün", file: R, from: "      neYapmali: [`${DEVIR_TARGETS.kuralFarki.ekran}'nde Yazılmış Düzeltme Fişleri'nden ${fisler.length > 1 ? \"fişleri\" : \"fişi\"} Ters Kaydet ile geri alın`, ", to: "      neYapmali: [", tests: KD },
+  // M9 (2.5.2 kilit tur 4a): 'Ters Kaydet' adımı artık fiş grubu başına (S-KLDK-1 = A — adımlar en geç düzelttiği günden) — anlam AYNEN, yeri değişti.
+  { ad: "M9 ret iletisinde 'Ters Kaydet' adımı düşsün", file: R, from: "      steps.push(`${DEVIR_TARGETS.kuralFarki.ekran}'nde Yazılmış Düzeltme Fişleri'nden ${nos} için Ters Kaydet'i seçin", to: "      if (false) steps.push(`${DEVIR_TARGETS.kuralFarki.ekran}'nde Yazılmış Düzeltme Fişleri'nden ${nos} için Ters Kaydet'i seçin", tests: KD },
   // M10 (tur 2): 'önce Ters Kaydet' adımı iki iletinin ortak işlevinde (reverseFirst) — anlam AYNEN.
   { ad: "M10 devirin alt defter iletisinde 'önce Ters Kaydet' adımı düşsün", file: P, from: "  const reverseFirst = what => (activeVouchers.length\n", to: "  const reverseFirst = what => (false\n", tests: BM },
   // ---- TUR 2 mutantları ----
@@ -53,7 +56,8 @@ const MUTANTS = [
   // N5 (tur 3): bondLockOf artık zincirden okur (güncel kilitle kırpma zincirin içinde) — anlam AYNEN.
   { ad: "N5 kilit ileri alınınca güncel kilit esas alınsın (literal okuma)", file: Q, from: "      best = value;\n    }\n    return best;\n  };", to: "      best = value;\n    }\n    return day > now ? now : \"\";\n  };", tests: T41K },
   { ad: "N6 kesilen bağın izi faturada / harekette yazılmasın (BM (d))", file: Q, from: "        (target.lockCuts ||= []).push({ payer: link.from, amount: cutAmount });", to: "", tests: IZ },
-  { ad: "N7 kilit ucunun geriye alma iletisi eski adımı söylesin ('kilidi yeni güne alın')", file: R, from: "`Son Kapalı Gün (Dahil) alanına ${devirDay(target)} yazıp Kilitle'yi seçin`", to: "\"kilidi yeni güne alın\"", tests: ILETI },
+  // N7 (2.5.2 kilit tur 4a): son adım artık tek metin ("…; o dönemde fark hâlâ varsa …") — anlam AYNEN.
+  { ad: "N7 kilit ucunun geriye alma iletisi eski adımı söylesin ('kilidi yeni güne alın')", file: R, from: "`Sonra Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına ${devirDay(target)} yazıp Kilitle'yi seçin; o dönemde", to: "`Sonra kilidi yeni güne alın; o dönemde", tests: ILETI },
   { ad: "N8 S-KD-2 iletisinde etkin fişte 'önce Ters Kaydet' adımı düşsün (BM (c))", file: P, from: "        neYapmali: [...reverseFirst(\"geriye alınamaz\"), ...lockSteps(dayBefore(K))],", to: "        neYapmali: lockSteps(dayBefore(K)),", tests: ILETI },
   { ad: "M11 etkin fiş ekran yanıtında görünmesin (Kilidi Kaldır etkin görünür)", file: R, from: "    const block = lockedUntil ? unlockBlock(\"\", lockedUntil) : null;", to: "    const block = null;", tests: KD },
   // ---- TUR 3 mutantları (2.5.2) ----
@@ -61,6 +65,16 @@ const MUTANTS = [
   { ad: "P2 kaldırma zinciri boşaltmasın (SK-65 = A'nın kaldırma kolu)", file: Q, from: "      chain.length = 0;\n", to: "", tests: SK65 },
   { ad: "P3 bağın kilit sınırı kartın tuttuğu kısmı düşmesin (G3 — 28 = A + S255 = A)", file: Q, from: "linkCap(link, target, order === 3 ? held : 0)", to: "linkCap(link, target, 0)", tests: [...S255K, ...ZINCIR] },
   { ad: "P4 önbellek anahtarlarında Dönem Kilidi olmasın (G1 — takvim / Anlık Durum / bütün cariler)", file: I, from: "    return `${trail}|${now}`;", to: "    return \"\";", tests: ZINCIR },
+  // ---- KİLİT TUR 4a mutantları (2.5.2; S-KLDK-1 = A — kilit, etkin fişin düzelttiği güne kadar geri alınabilir) ----
+  { ad: "R1 sınır: düzelttiği güne geri alma da reddedilsin (< yerine ≤)", file: R, from: "const blocking = active.filter(voucher => !target || target < correctedThrough(voucher.date));", to: "const blocking = active.filter(voucher => !target || target <= correctedThrough(voucher.date));", tests: K4A },
+  { ad: "R2 düzelttiği gün yerine fişin tarihi", file: R, from: "  const correctedThrough = date => {\n", to: "  const correctedThrough = date => date;\n  const correctedThroughOld = date => {\n", tests: K4A },
+  { ad: "R3 düzelttiği gün yerine şimdiki kilit (BULGU 1)", file: R, from: "!target || target < correctedThrough(voucher.date));", to: "!target || target < previous);", tests: K4A },
+  { ad: "R4 ters kaydedilmiş fiş de etkin sayılsın", file: R, from: "    const active = postedRuleDiffCorrections(store).active;\n", to: "    const active = store.all(\"SELECT v.id, v.year, v.no, v.date FROM ledger_vouchers v WHERE v.type = 'rule-diff-correction' ORDER BY v.date, v.rowid\");\n", tests: K4A },
+  { ad: "R5 iki fişte yalnız ilki (en erken tarihli) denetlensin", file: R, from: "const blocking = active.filter(", to: "const blocking = active.slice(0, 1).filter(", tests: K4A },
+  { ad: "R6 iki fişte yalnız sonuncusu (en geç tarihli) denetlensin", file: R, from: "const blocking = active.filter(", to: "const blocking = active.slice(-1).filter(", tests: K4A },
+  { ad: "R7 kaldırma (boş hedef) serbest kalsın", file: R, from: "    if (!previous || (target && target >= previous)) return null;", to: "    if (!previous || !target || target >= previous) return null;", tests: K4A },
+  { ad: "R8 iletide dönem yine şimdiki kilitten yazılsın", file: R, from: "kilitli dönemin (${devirDay(groups[0].day)} ve öncesi)", to: "kilitli dönemin (${devirDay(previous)} ve öncesi)", tests: K4A },
+  { ad: "R9 adımlarda 'kilidi düzelttiği güne al' düşsün (çıkışsız)", file: R, from: "      if (lockAt > group.day) steps.push(", to: "      if (false) steps.push(", tests: K4A },
 ];
 
 // 2.5.2 (TEST BÖLME — kullanıcı 02.12: 30 dakikayı aşacak koşu parçalara bölünür): --secim M1,N5,P1 yalnız adı bu öneklerle başlayan mutantları koşar (parçalar birlikte tam koşunun yerini tutar).
