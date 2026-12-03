@@ -157,6 +157,96 @@ export function withPosRefunds(input) {
   return { ...input, lines: next };
 }
 
+// 2.5.2 D4a TUR 3 (tasarım docs/devir/2.5.2-DEVAM/d4a3-tasarim.md §1; rapor d4a2 §15.1) — DEVİRLİ DOSYANIN TEK BORÇ SIRASI ÖN GEÇİŞİ. Devrin yazdığı satırlar (lib/devir/apply.mjs) cari
+// defterinde doğru bakiyeyi verir; kuyruğun girdisi ise devirsiz dosyanın kalemlerini yeniden kurmalıdır (devirli = devirsiz):
+//   (1) netleşme — Borç Toplamı / Alacak Toplamı / Devir Bakiyesi TEK net satır (K'de netleşmiş; plan `kuyrugaGirenMinor`);
+//   (2) kart → net pay — devir kartı (açılış izi `devir-<yıl>-kart-`) ayrı kart: borcu kart tutarı, açılışı kart ödemesi; kartların K'deki kalan taksit parçaları (K'de ödenen en eski vadeden
+//       düşülür; K'den önce kapanmış kartta 0) vade sırasıyla, net satırdan en GEÇ vadeden geriye tutulur (R = max(0, min(net, Σ kalan))); açılış = tutar − tutulan, net = net − R;
+//   (3) BM-T2-1 = (b) — fatura kalemi (`devir-<yıl>-kalem-inv:<fatura>`) faturanın kendi kalemi gibi bağ / mahsup hedefi (anahtar `inv:<satır kimliği>`);
+//   (4) BM-T4-1 — iki tarafı da ≤K belgeye yönelen K sonrası Mahsup Et ('k-de-kapandi': iki bağ değeri devir kalemi ya da '') yeniden uygulanmaz.
+// Devir izi olmayan girdi AYNEN (aynı nesne) döner — devirsiz dosyada kuyruk DEĞİŞMEZ. Saf; satırların kopyası (cari defteri / ekstre satırları değişmez).
+const DEVIR_BASE_LINE = /^devir-(\d{4})-cari-.+-(borc-toplami|alacak-toplami|devir-bakiyesi)$/;
+const DEVIR_ITEM_LINE = /^devir-\d{4}-kalem-/;
+const DEVIR_INVOICE_ITEM = /^devir-\d{4}-kalem-inv:/;
+// K'de "Borçta Kalsın" ile kapanmış kartın taksit kalanları devirde taksit başına açık kalemdir (plan sınıfı 'kart-kalani', kimlik `devir-<yıl>-kalem-plan:<kart>:<taksit | rest>`); devirsiz dosyada
+// bu kalanlar kartın taksitlerinde durur (kapalı kart kuyruktan açık gibi gösterilir — S205). Ön geçiş kalemi karta geri taşır: kalem tutarsız, kartın açılışı o kadar az.
+const DEVIR_CARD_ITEM = /^devir-\d{4}-kalem-plan:([^:]+):/;
+export function withDevir(input) {
+  const lines = input?.lines || [];
+  if (!lines.some(line => line.devirCard || line.devirOpening || String(line.id || "").startsWith("devir-"))) return input;
+  const next = lines.map(line => ({ ...line }));
+  // (1) Netleşme.
+  const base = next.filter(line => DEVIR_BASE_LINE.test(String(line.id)));
+  let net = base.reduce((sum, line) => sum + cents(line.debit) - cents(line.credit), 0);
+  // (2) Kart → net pay: devir kartlarının K'de açık taksit parçaları.
+  const cardLines = next.filter(line => line.origin === "plan" && line.kind === "plan" && line.devirCard);
+  const openings = new Map(next.filter(line => line.devirOpening).map(line => [line.planId, line]));
+  const pieces = [];
+  for (const card of cardLines) {
+    const total = cents(card.devirTotal);
+    let paid = card.devirClosed ? total : Math.min(total, cents(card.devirPaid));
+    const rows = [...(input.schedules?.get(card.planId) || [])].sort((a, b) => (a.dueDate === b.dueDate ? (a.seq || 0) - (b.seq || 0) : a.dueDate < b.dueDate ? -1 : 1));
+    let room = total;
+    let sub = 0;
+    const own = [];
+    for (const row of rows) {
+      const amount = Math.max(0, Math.min(cents(row.amount), room));
+      room -= amount;
+      if (amount > 0) own.push({ planId: card.planId, vade: row.dueDate || card.date, date: card.date, at: String(card.at || ""), sub: sub++, amount });
+    }
+    if (room > 0) own.push({ planId: card.planId, vade: card.date, date: card.date, at: String(card.at || ""), sub: sub++, amount: room });
+    for (const piece of own) {
+      const cut = Math.min(piece.amount, paid);
+      paid -= cut;
+      piece.amount -= cut;
+      if (piece.amount > 0) pieces.push(piece);
+    }
+  }
+  if (cardLines.length) {
+    const retained = new Map();
+    const closedCards = new Set(cardLines.filter(card => card.devirClosed).map(card => card.planId));
+    for (const item of next) {
+      const owner = DEVIR_CARD_ITEM.exec(String(item.id))?.[1];
+      if (!owner || !closedCards.has(owner) || !(cents(item.debit) > 0)) continue;
+      retained.set(owner, (retained.get(owner) || 0) + cents(item.debit));
+      item.debit = 0;
+      item.credit = 0;
+    }
+    const fromItems = new Map(retained);
+    const open = pieces.reduce((sum, piece) => sum + piece.amount, 0);
+    let keep = Math.max(0, Math.min(net, open));
+    const order = (a, b) => (a.vade !== b.vade ? (a.vade < b.vade ? -1 : 1) : a.date !== b.date ? (a.date < b.date ? -1 : 1) : a.at !== b.at ? (a.at < b.at ? -1 : 1) : a.planId !== b.planId ? (a.planId < b.planId ? -1 : 1) : a.sub - b.sub);
+    for (const piece of [...pieces].sort(order).reverse()) {
+      if (!(keep > 0)) break;
+      const take = Math.min(piece.amount, keep);
+      keep -= take;
+      retained.set(piece.planId, (retained.get(piece.planId) || 0) + take);
+    }
+    net -= [...retained.entries()].reduce((sum, [planId, value]) => sum + value - (fromItems.get(planId) || 0), 0);
+    for (const card of cardLines) {
+      const total = cents(card.devirTotal);
+      // Mevcut Borç kartı da devirde ayrı karttır: kapsadığı borç K'de tükenmiş (kalanı net satırda), kuyrukta tüketeceği ≤K borcu yoktur.
+      Object.assign(card, { debit: roundMoney(total / 100), credit: 0, covers: false, coverTotal: 0, coverGross: 0, coverSource: "", coverSale: "" });
+      const opening = openings.get(card.planId);
+      if (opening) opening.credit = roundMoney((total - (retained.get(card.planId) || 0)) / 100);
+    }
+  }
+  base.forEach((line, index) => {
+    const amount = index === 0 ? net : 0;
+    line.debit = amount > 0 ? roundMoney(amount / 100) : 0;
+    line.credit = amount < 0 ? roundMoney(-amount / 100) : 0;
+    // Net ALACAK: devrin net satırına yalnız alacak tarafındaki YÜKÜMLÜLÜK OLMAYAN kalemler girer (avans, fazla ödeme, açık iade — plan accountRows; yükümlülükler ayrı açık kalem) →
+    // kuyrukta ödemedir (devirsiz dosyada K'de netleşmemiş avans; takvime / gecikmişe yükümlülük olarak girmez, sonra doğan borcu doğduğu gün kapatır — karar (1)).
+    if (amount < 0) line.kind = "in";
+  });
+  // (3) BM-T2-1 = (b): fatura sınıfı devir kalemi bağ / mahsup hedefi.
+  for (const line of next) if (DEVIR_INVOICE_ITEM.test(String(line.id))) line.devirKey = `inv:${line.id}`;
+  // (4) BM-T4-1: iki tarafı da ≤K belgeye yönelen mahsup yeniden uygulanmaz.
+  const oldSide = id => !id || DEVIR_ITEM_LINE.test(String(id));
+  const offsets = (input.offsets || []).filter(offset => !(oldSide(offset.invoiceId) && oldSide(offset.counterId)));
+  return { ...input, lines: next, offsets };
+}
+
 // S2 anahtarı: vade ↑ → belge tarihi ↑ → kayıt anı ↑ → yazım sırası ↑ → alt sıra (taksit no).
 const s2 = (a, b) =>
   a.vade !== b.vade ? (a.vade < b.vade ? -1 : 1)
@@ -195,7 +285,8 @@ export function calendarState({ vade, promise = "", day }) {
 export function buildObligations(given) {
   // 2.5.0 İzleyen tur 2 (S241 = A; §20.1): Düzenle azalışları faturaya gelen iade gibi (lib/cover-scope.mjs withEditCuts); yapay belgeler sonuçtan silinir.
   // 2.5.1 S-SUR-1 = B: POS İşlemleri iadesi asıl tahsilattan düşer (withPosRefunds).
-  const input = withPosRefunds(withEditCuts(given));
+  // 2.5.2 D4a TUR 3: devirli dosyanın ön geçişi (withDevir; devir izi yoksa girdi aynen).
+  const input = withDevir(withPosRefunds(withEditCuts(given)));
   const pieces = implicitRefunds(input);
   const side = runQueue(input, "side", pieces);
   const net = runQueue(input, "net", pieces);
@@ -587,7 +678,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     const vade = kind === "invoice" ? byId.get(line.sourceId)?.dueDate || line.date : kind === "entry" ? dueDates.get(line.id) || line.date : line.date;
     // recorded: borcun DOĞDUĞU an (v2.0.23; fatura için kaydedildiği an, öbürleri satırın kaydı) — Mevcut Borç kartı yalnız kendisinden önce doğmuş borcu tüketir.
     const recorded = String((kind === "invoice" ? byId.get(line.sourceId)?.issuedAt : "") || at || "");
-    const item = add({ ...base, key: kind === "invoice" ? `inv:${line.sourceId}` : `line:${line.id}`, kind, invoiceId: kind === "invoice" ? line.sourceId : "", role, side: sideOfRole(role), due, amount, vade, cls: due ? 0 : 2, promise: promises.get(line.id) || "", recorded });
+    const item = add({ ...base, key: kind === "invoice" ? `inv:${line.sourceId}` : line.devirKey || `line:${line.id}`, kind, invoiceId: kind === "invoice" ? line.sourceId : "", role, side: sideOfRole(role), due, amount, vade, cls: due ? 0 : 2, promise: promises.get(line.id) || "", recorded });
     if (kind === "invoice") {
       const invoice = byId.get(line.sourceId);
       if (invoice?.planId) {

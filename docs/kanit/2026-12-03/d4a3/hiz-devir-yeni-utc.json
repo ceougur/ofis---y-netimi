@@ -1,0 +1,142 @@
+{
+ "load": "1.25 1.33 2.00",
+ "drafts": 424,
+ "failed": 0,
+ "stops": [],
+ "results": {
+  "Anlık Durum / Vade Takip": [
+   {
+    "ms": 1509,
+    "loop": 1494.2,
+    "status": 200
+   },
+   {
+    "ms": 1706.2,
+    "loop": 0,
+    "status": 200
+   },
+   {
+    "ms": 1522.4,
+    "loop": 0,
+    "status": 200
+   },
+   {
+    "ms": 1516.9,
+    "loop": 7.1,
+    "status": 200
+   },
+   {
+    "ms": 1494.7,
+    "loop": 0,
+    "status": 200
+   }
+  ],
+  "Takvim (dues)": [
+   {
+    "ms": 268.1,
+    "loop": 100.7,
+    "status": 200
+   },
+   {
+    "ms": 265.9,
+    "loop": 98,
+    "status": 200
+   },
+   {
+    "ms": 345.6,
+    "loop": 98.4,
+    "status": 200
+   },
+   {
+    "ms": 263,
+    "loop": 96.4,
+    "status": 200
+   },
+   {
+    "ms": 273.8,
+    "loop": 112.3,
+    "status": 200
+   }
+  ],
+  "Geciken Taksit": [
+   {
+    "ms": 605,
+    "loop": 603.5,
+    "status": 200
+   },
+   {
+    "ms": 599.1,
+    "loop": 595.6,
+    "status": 200
+   },
+   {
+    "ms": 574.5,
+    "loop": 573,
+    "status": 200
+   },
+   {
+    "ms": 538.6,
+    "loop": 537.4,
+    "status": 200
+   },
+   {
+    "ms": 613.3,
+    "loop": 612.4,
+    "status": 200
+   }
+  ],
+  "devir ön izleme": [
+   {
+    "ms": 19524.9,
+    "loop": 251.1,
+    "status": "done"
+   }
+  ],
+  "kuru koşu (kopyada üret)": [
+   {
+    "ms": 61874.4,
+    "loop": 798.5,
+    "status": "stopped"
+   }
+  ],
+  "takaslı devir": [
+   {
+    "ms": 265.5,
+    "loop": 261.8,
+    "status": "başlamadı {\"ok\":false,\"error\":\"Devir için son işlem tarihinde (31.12.2026) hesabı atanmamış banka / POS bakiyesi var: 102.00 Hesabı Atanmamış Eski Hareketler borç yönünde 3.989.613,41 TL ve 108.00 Hesabı Atanmamış Eski Hareketler borç yönünde 55.832.433,27 TL. Hesabı atanmamış eski banka ve POS hareketlerinin bakiyesi programın bu sürümünde yeni yıla açılış olarak taşınamıyor; devredilirse yeni yılda kaybol"
+   }
+  ]
+ },
+ "dryReds": [
+  {
+   "kod": "yeni-k-oncesi-madde",
+   "kirmizi": [],
+   "ornek": "{\"madde\":2,\"ornek\":[{\"id\":\"doubtful-take:dbt-3e9c5034-0401-4824-805b-b2699b4e2550\",\"tarih\":\"2026-09-15\"},{\"id\":\"doubtful-take:dbt-850fe438-48b3-4419-bec8-7783375ea976\",\"tarih\":\"2026-10-03\"}]}"
+  },
+  {
+   "kod": "devirli-devirsiz",
+   "kirmizi": [],
+   "ornek": "{\"farklar\":[{\"anahtar\":\"102|102.00|\",\"hesap\":\"102\",\"beklenenMinor\":398961341,\"bulunanMinor\":0,\"farkMinor\":-398961341},{\"anahtar\":\"108|108.00|\",\"hesap\":\"108\",\"beklenenMinor\":5583243327,\"bulunanMinor\":0,\"farkMinor\":-5583243327}],\"adet\":2}"
+  },
+  {
+   "kod": "devirli-devirsiz-bekleyen",
+   "kirmizi": [],
+   "ornek": "{\"farklar\":[{\"anahtar\":\"120||account-2242338a-e304-479c-860e-559607894371\",\"hesap\":\"120\",\"beklenenMinor\":0,\"bulunanMinor\":-169070,\"farkMinor\":-169070},{\"anahtar\":\"336|336.90|\",\"hesap\":\"336\",\"beklenenMinor\":-3867559036,\"bulunanMinor\":0,\"farkMinor\":3867559036},{\"anahtar\":\"519||\",\"hesap\":\"519\",\"beklene"
+  },
+  {
+   "kod": "mutabakat-yeni-yil",
+   "kirmizi": [
+    "doubtful:balance:",
+    "doubtful:records:",
+    "ledger:rule-diff:1690.7",
+    "stock:opening:",
+    "opening:519:-7.97",
+    "invoice:cheque:",
+    "cheque:collections:0"
+   ],
+   "ornek": "{\"kirmizi\":[{\"kod\":\"doubtful:balance\",\"ad\":\"Şüpheli Alacak — Carinin Normal Alacağı Eksi Değil (120 = kart − açık şüpheli ≥ 0)\",\"adet\":1,\"ornek\":[\"Şüpheli Müşteri B T11: 120 = -1690.70 (açık şüpheli 1690.70; geriye tarihli tahsilat/alacak kaydın tarihinden önce)\"]},{\"kod\":\"doubtful:records\",\"ad\":\"Şü"
+  }
+ ],
+ "takasState": "başlamadı {\"ok\":false,\"error\":\"Devir için son işlem tarihinde (31.12.2026) hesabı atanmamış banka / POS bakiyesi var: 102.00 Hesabı Atanmamış Eski Hareketler borç yönünde 3.989.613,41 TL ve 108.00 Hesabı Atanmamış Eski Hareketler borç yönünde 55.832.433,27 TL. Hesabı atanmamış eski banka ve POS hareketlerinin bakiyesi programın bu sürümünde yeni yıla açılış olarak taşınamıyor; devredilirse yeni yılda kaybol",
+ "takasReds": []
+}

@@ -7,6 +7,8 @@
 // geri alınır. Etkiler effects_json'da tutulur; "Geri al" bunları birebir tersine çevirir (silinen satır aynı kimlikle
 // geri eklenir). İki kişi aynı çeki aynı anda işlerse ikincisi "bu arada değişti" (409) alır (beklenen durum denetimi).
 import { assertNotDevirRow, devirRunOf } from "../lib/devir/kurallar.mjs";
+// 2.5.2 D4a tur 2: devir tabanının ertesi günü (YYYY-MM-DD; UTC takvim aritmetiği).
+const nextDayOfBase = iso => new Date(Date.parse(`${iso}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
 import { methodInput } from "../lib/pay-method.mjs";
 import { randomUUID } from "node:crypto";
 import { ACTIONS, DIRECTIONS, EVENT_LABELS, INSTRUMENTS, STATUSES, dueState, initialEvent, initialStatus, mapChequeHeaders, parseDirection, parseInstrument, parseStatus, plannedEffects, portfolioSummary, transition } from "../lib/cheques.mjs";
@@ -131,7 +133,9 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
     const bondId = bondOf(cheque, history[0]);
     const bondRow = bondId ? store.get("SELECT id, number, kind, status FROM invoices WHERE id = ?", bondId) : null;
     const lock = period?.lockedUntil?.() || "";
-    const coreLocked = Boolean(lock && cheque.issueDate && cheque.issueDate <= lock);
+    // 2.5.2 D4a tur 2: devredilmiş yıldaki (≤ devir tabanı) evrakın ana alanları da düzenlenemez (sunucu PUT'u period.assertOpen ile zaten reddeder; form bunu önceden gösterir).
+    const devirBase = period?.devirBase?.() || "";
+    const coreLocked = Boolean(lock && cheque.issueDate && cheque.issueDate <= lock) || Boolean(devirBase && cheque.issueDate && cheque.issueDate <= devirBase);
     const canEditCore = manage && history.length === 1 && !cheque.invoiceId && !coreLocked && !cheque.deposited;
     // v2.0.26 (2. gözden geçirme İ3): formun giriş metni ve kartın kilit notu sunucuda, sunucunun gerçek kuralıyla (PUT/DELETE/undo)
     // aynı sırada seçilir: faturadan gelen → faturayı iptal; işlem görmüş → önce son işlemi geri al (son işlem ya da evrak kilitli
@@ -149,6 +153,7 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
           undoLocked ? ` Son işlem (${EVENT_LABELS[last.kind] || last.kind}, ${dayText(last.date)}) kapatılmış (kilitli) dönemde (${dayText(lock)} ve öncesi); geri almak için önce yönetici dönem kilidini açmalı.`
           : coreLocked ? ` Evrak kapatılmış (kilitli) dönemde ${received} (${dayText(cheque.issueDate)}); işlem geri alınsa da tutar, cari ve tarih için yönetici dönem kilidini açmalı.`
           : ""}`;
+      else if (devirBase && cheque.issueDate && cheque.issueDate <= devirBase) coreNote = `Bu evrak devredilmiş yılda ${received} (${dayText(cheque.issueDate)}; ${devirBase.slice(0, 4)} yılı ${dayText(devirBase)} tarihinde devredildi); yalnız vade, no, banka ve açıklama değiştirilebilir. Tutar, cari ve tarih devrin açılışına girdi; düzeltme gerekiyorsa yönetici Yıl Sonu Devri'nden devri geri almalı.`;
       else if (coreLocked) coreNote = `Bu evrak kapatılmış (kilitli) dönemde ${received}; yalnız vade, no, banka ve açıklama değiştirilebilir. Tutar, cari ve tarih için yönetici dönem kilidini açmalı.`;
     }
     // Kartta, işlem düğmelerinin altında görünür neden (pasif/eksik düğmenin nedeni yalnız düğme ipucunda kalmasın).
@@ -900,6 +905,9 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
         // girişteki kuralın aynısı; bütün aktarım kapıda geri alınmasın).
         const issueLabel = direction === "in" ? "Alış Tarihi" : "Veriliş Tarihi";
         if (issue > today()) return skip(index, `${issueLabel} ileri tarihli (${dayText(issue)}); ileri tarihli hareket girilmez`);
+        // 2.5.2 D4a tur 2 (BM-DKDV (3); eksik yol — Excel / Sheets çek yüklemesi): devredilmiş yıla (≤ devir tabanı) düşen satır nedeniyle atlanır (aktarımın kalanı yazılır).
+        const devirBase = period?.devirBase?.() || "";
+        if (devirBase && issue <= devirBase) return skip(index, `${issueLabel} (${dayText(issue)}) devredilmiş yılda; ${devirBase.slice(0, 4)} yılı ${dayText(devirBase)} tarihinde devredildi, o günler bu dosyada kapalıdır (hareketleri arşivde). Devirden önce alınan evrak devirle gelir; tarih ${dayText(nextDayOfBase(devirBase))} ya da sonrası olmalı`);
         const lock = period?.lockedUntil?.() || "";
         if (lock && issue <= lock) return skip(index, `${issueLabel} (${dayText(issue)}) kapatılmış (kilitli) dönemde; ${dayText(lock)} ve öncesine evrak girilmez`);
         const input = { direction, instrument, amount: roundMoney(amount), issueDate: issue, dueDate: due, accountId, planId: "", itemId: "", drawer, serialNo, bank, note: cell(row, col.note).slice(0, 500) };

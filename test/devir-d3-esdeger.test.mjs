@@ -111,14 +111,17 @@ describe("D3 devirsiz eşdeğer — API'den girilen veri, iki seçenek, gecikmi�
     });
   }
 
-  it("TEHLİKE (tasarım §3.5 madde 4): Borç / Alacak Toplamı kuyruğa AYRI ve bağsız alacak gibi girerse gecikmiş değişir — netleşme kuralı gerekli (bu testin dişi)", async () => {
+  // BEKLENTİ BİLEREK DEĞİŞTİ (2.5.2 D4a TUR 3 — d4a3-tasarim.md §1 (1)): netleşme kuralı artık TEK BORÇ SIRASININ kendisinde (lib/obligation-queue.mjs withDevir — devrin Borç / Alacak
+  // Toplamı satırları kimlikleriyle tanınır, tek net satır olur). Önceden bu test, satırlar kuyruğa AYRI girerse gecikmişin DEĞİŞTİĞİNİ (netleşmenin gerekli olduğunu) gösteriyordu; şimdi ayrı
+  // satırlarla da sonuç devirsizle AYNI. Kuralın dişi: test/devir-d4a3-kuyruk.test.mjs + mutasyon (netleşme kaldırılınca kırmızı — d4a3 rapor).
+  it("NETLEŞME KUYRUKTA (tasarım §3.5 madde 4; D4a TUR 3): Borç / Alacak Toplamı kuyruğa AYRI satır olarak verilse de gecikmiş devirsizle AYNI", async () => {
     assert.ok(planModule, "D3 devir planı modülü yok (eski kod)");
     const job = await waitPreview(api, { company: "sirket-001", cutoff: K, option: "borc-alacak" });
     const eq = fixture.createEquivalence(ctx.store);
     const c1 = job.result.plan.newYear.cariler.find(r => r.cari === ids.c1);
     assert.ok(c1.satirlar.some(r => r.tur === "alacak-toplami"), "senaryoda Alacak Toplamı satırı var");
     const [split] = eq.compare(ids.c1, c1, K, ["2027-01-01"], { split: true });
-    assert.notEqual(split.devirli, split.devirsiz, "ayrı satırlarla gecikmiş devirsizden farklı (Alacak Toplamı gecikmiş faturayı kapatır)");
+    assert.equal(split.devirli, split.devirsiz, "ayrı satırlar kuyrukta netleşir — gecikmiş devirsizle aynı");
   });
 
   it("ROL (D4a şartı): ödeme rolündeki kalem Borç Yaz gibi (yükümlülük) yazılırsa sonraki alışla netleşme değişir — planın `rol` alanı gerekli (bu testin dişi)", async () => {

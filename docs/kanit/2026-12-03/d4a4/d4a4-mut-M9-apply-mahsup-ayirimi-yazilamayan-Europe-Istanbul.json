@@ -1,0 +1,78 @@
+{
+  "ad": "d4a4-mut-M9-apply-mahsup-ayirimi-yazilamayan-Europe-Istanbul",
+  "komut": "node --test --test-concurrency=1 test/devir-d4a4-bekleyen.test.mjs test/devir-d4a3-kuyruk.test.mjs",
+  "commit": "3575293bdf6c2c48dde7c91c1e57f17c1d06d34b",
+  "dal": "HEAD",
+  "kirli": 4,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T09:51:24.828Z",
+  "sure_sn": 17.8,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 15,
+    "gecen": 7,
+    "basarisiz": 6,
+    "iptal": 2,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 6 başarısız, 2 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4a TUR 3 — §7 B7 / B8: Ocak'ta eski faturaya Kapatılacak Fatura, kapanmış faturaya bağ, iki tarafı ≤K mahsup, yeni yıl faturasıyla mahsup (BM-T2-1 = (b), BM-T4-1) › kuru koşunun bütün değişmezleri yeşil (D4a TUR 4: fatura kapama bağı ve mahsup fişleri devir kalemini tanır); takas kancasız geçti",
+      "konum": "test/devir-d4a3-kuyruk.test.mjs:243:3",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "D4a TUR 3 — §7 B7 / B8: Ocak'ta eski faturaya Kapatılacak Fatura, kapanmış faturaya bağ, iki tarafı ≤K mahsup, yeni yıl faturasıyla mahsup (BM-T2-1 = (b), BM-T4-1) › devirli = devirsiz (cariler, takvim) ve yeni yıl faturası FB3'ün durumu / kalanı aynı",
+      "konum": "test/devir-d4a3-kuyruk.test.mjs:248:3",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "D4a TUR 3 — §7 B7 / B8: Ocak'ta eski faturaya Kapatılacak Fatura, kapanmış faturaya bağ, iki tarafı ≤K mahsup, yeni yıl faturasıyla mahsup (BM-T2-1 = (b), BM-T4-1)",
+      "konum": "test/devir-d4a3-kuyruk.test.mjs:208:1",
+      "hata": "takas: [] · 'stopped' !== 'done' (beklenen done, gelen stopped)"
+    },
+    {
+      "ad": "D4a TUR 4 — 2c: Ocak'ta eski faturaya bağ / mahsup olan şirkette takaslı devir KANCASIZ geçer › takas ölçüm kancası OLMADAN geçer (tabanda: Devir Denetimi Tutmadı)",
+      "konum": "test/devir-d4a4-bekleyen.test.mjs:83:3",
+      "hata": "[{\"kod\":\"yazilamayan-kalem\",\"seviye\":\"durdurur\",\"baslik\":\"Açılışı Henüz Yazılamayan Kalem Var\",\"neOldu\":\"Şu kalemlerin yeni yıla açılışı programın bu sürümünde henüz yazılamıyor: Mahsup Ayırımı (2 kalem, 350,00 TL).\",\"neden\":\"Bu kalemler yeni yıla taşınmadan devir uygulanırsa yeni yılın bakiyeleri eksik kalır; devir uygulanmadı.\",\"neYapmali\":[\"Kalemlerin listesini Ön İzleme'nin Devir Raporu'nda inceleyin.\",\"Devri, programın bu kalemleri taşıyan sürümüne güncelledikten sonra yeniden başlatın.\"],\"nereye\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"git\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"metin\":\"Şu kalemlerin yeni yıla açılışı programın bu sürümünde henüz yazılamıyor: Mahsup Ayırımı (2 kalem, 350,00 TL). Bu kalemler yeni yıla taşınmadan devir uygulanırsa yeni yılın bakiyeleri eksik kalır; devir uygulanmadı. Yapılacaklar: (1) Kalemlerin listesini Ön İzleme'nin Devir Raporu'nda inceleyin. (2) Devri, programın bu kalemleri taşıyan sürümüne güncelledikten sonra yeniden başlatın. Gidilecek yer: Devir Raporu. Verileriniz değişmedi; hazırlanan kopyalar silindi.\",\"guvence\":\"Verileriniz değişmedi; hazırlanan kopyalar silindi.\"}] · 'stopped' !== 'done' (beklenen done, gelen stopped)"
+    },
+    {
+      "ad": "D4a TUR 4 — 2c: Ocak'ta eski faturaya bağ / mahsup olan şirkette takaslı devir KANCASIZ geçer › yeni yılın Mutabakat'ı: Fatura kapama bağı ve mahsup fişleri YEŞİL; cari bakiyeleri devirli = devirsiz",
+      "konum": "test/devir-d4a4-bekleyen.test.mjs:87:3",
+      "hata": "devir yapıldı"
+    },
+    {
+      "ad": "D4a TUR 4 — 2c: Ocak'ta eski faturaya bağ / mahsup olan şirkette takaslı devir KANCASIZ geçer › yeni yılda o carilere yazım kapıdan geçer (Borç Yaz 200; bağlı devir kalemi olan cari dahil)",
+      "konum": "test/devir-d4a4-bekleyen.test.mjs:95:3",
+      "hata": "devir yapıldı"
+    },
+    {
+      "ad": "D4a TUR 4 — 2c: Ocak'ta eski faturaya bağ / mahsup olan şirkette takaslı devir KANCASIZ geçer › DİŞ (devirli): var olmayan devir kalemine ve başka carinin devir kalemine bağ KIRMIZI",
+      "konum": "test/devir-d4a4-bekleyen.test.mjs:105:3",
+      "hata": "devir yapıldı"
+    },
+    {
+      "ad": "D4a TUR 4 — 2c: Ocak'ta eski faturaya bağ / mahsup olan şirkette takaslı devir KANCASIZ geçer › DİŞ (devirli): arşiv başvurusu OLMAYAN iki tarafı boş mahsup ve tutarı sıfır olan devir mahsubu KIRMIZI (devrin yazdığı biçim yalnız başvuruyla tanınır)",
+      "konum": "test/devir-d4a4-bekleyen.test.mjs:133:3",
+      "hata": "devir yapıldı"
+    },
+    {
+      "ad": "D4a TUR 4 — 2c: Ocak'ta eski faturaya bağ / mahsup olan şirkette takaslı devir KANCASIZ geçer › BİLİNEN (sınır dışı — routes/accounts.mjs hareket düzeltmesi; rapor BAŞ MİMAR KARARI GEREKİYOR): yeni yılda devir kalemine bağlı tahsilat düzeltilince bağ SESSİZCE boşalır (200, bağ '')",
+      "konum": "test/devir-d4a4-bekleyen.test.mjs:181:3",
+      "hata": "devir yapıldı"
+    }
+  ],
+  "ham_cikti": "../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a4/kanit/2026-12-03/d4a4-mut-M9-apply-mahsup-ayirimi-yazilamayan-Europe-Istanbul.log",
+  "klasor": "/dev/shm/d4a4-eski/mut",
+  "ham_cikti_sha256": "dfa7e3bf7f13296e2ac38d8ef1cd61b345a72bc756c3d8f62a2a5b911ba15dc0",
+  "ham_cikti_bayt": 13677
+}

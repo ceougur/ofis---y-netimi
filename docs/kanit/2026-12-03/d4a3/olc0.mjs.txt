@@ -1,0 +1,96 @@
+// d4a3 İŞ 0 — BM-DKMB-1 (4): kartlı carinin devirli dosyadaki Cari Listesi bakiyesi, Grup Özeti toplamı, Geciken Taksit; PROGRAMIN KENDİ devir uygulayıcısıyla (takaslı devir,
+// ölçüm şartı test kancasıyla atlanır) kurulmuş dosyada; devirsiz eşdeğeri (aynı senaryo ayrı sunucuda, devir yok) yan yana. Ayrıca projenin yardımcısıyla (devirliKur).
+// Kullanım (ağaç kökünden): W=<ağaç> HUKUK_LICENSE_URL=http://127.0.0.1:9 TZ=<tz> node olc0.mjs > çıktı.json
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+const W = process.env.W || process.cwd();
+const imp = rel => import(pathToFileURL(path.join(W, rel)).href);
+const { boot, must } = await imp("test/banka-210-ortak.mjs");
+const { devirliKur } = await imp("test/fixtures/devir-d4a-yeni-yil.mjs");
+const { takas, restart } = await imp("test/fixtures/devir-d4b2-ortak.mjs");
+const { applyDry } = await imp("test/fixtures/devir-d4b1-ortak.mjs");
+const { __devirUygulamaTest } = await imp("server/routes/devir.mjs");
+
+const NOW = { time: "2027-01-05T10:00:00+03:00", fixed: true };
+const JAN = "from=2027-01-01&to=2027-01-31";
+
+async function grupSenaryo(api) {
+  await api.post("/api/workspace/bank/setup/dismiss", {});
+  const group = async (name, parentId = "") => (await must(`grup ${name}`, api.post("/api/workspace/plans/groups", { name, ...(parentId ? { parentId } : {}) }))).id;
+  const G = { A: await group("A Grubu") };
+  G.A1 = await group("1. Sınıf", G.A);
+  G.B = await group("B Grubu");
+  const cari = (name, extra) => must(`cari ${name}`, api.post("/api/workspace/accounts", { name, type: "customer", ...extra }));
+  const accs = { a: await cari("Aslı A1", { groupId: G.A, subgroupId: G.A1 }), a2: await cari("Ali A Altsız", { groupId: G.A }), b: await cari("Bora B", { groupId: G.B }), n: await cari("Nur Grupsuz", {}) };
+  const plans = {};
+  for (const [k, acc] of Object.entries(accs)) {
+    plans[k] = await must(`kart ${k}`, api.post("/api/workspace/plans", { accountId: acc.id, name: acc.name, total: "1.200", mode: "auto", count: 3, firstDue: "2026-12-01", registeredOn: "2026-11-01" }));
+    await must(`Aralık tahsilat ${k}`, api.post(`/api/workspace/plans/${plans[k].id}/entries`, { kind: "in", amount: "400", date: "2026-12-10", method: "cash", cashForce: true }));
+  }
+  const jan = { a: "111", a2: "222", b: "333", n: "44" };
+  for (const [k, amt] of Object.entries(jan)) await must(`Ocak tahsilat ${k}`, api.post(`/api/workspace/plans/${plans[k].id}/entries`, { kind: "in", amount: amt, date: "2027-01-03", method: "cash", cashForce: true, similarOk: true }));
+  // Kartsız borç da (karışık cari): Aslı'ya Kasım Borç Yaz 500, vadesi 15.11.2026.
+  await must("Borç Yaz", api.post(`/api/workspace/accounts/${accs.a.id}/entries`, { kind: "debt", amount: "500", date: "2026-11-15", note: "Kasım" }));
+}
+
+async function olc(side) {
+  const list = await must("Cari Listesi", side.api.get("/api/workspace/accounts?status=all&limit=5000"));
+  const cari = Object.fromEntries(list.accounts.map(a => [a.name, { bakiye: a.balance, taksittenKalan: a.planRemaining, gecikmis: a.overdue, gecikmisAdet: a.overdueCount, gecikenTaksit: a.planOverdueCount, kartGecikmisi: a.overdueInstallments }]));
+  const kart = {};
+  for (const a of list.accounts) {
+    const v = await must("cari kartı", side.api.get(`/api/workspace/accounts/${a.id}`));
+    kart[a.name] = { bakiye: v.balance ?? v.account?.balance, gecikmis: v.overdue ?? v.account?.overdue ?? v.summary?.overdue, ozet: Object.fromEntries(Object.entries(v.summary || v.totals || {}).filter(([, x]) => typeof x === "number")) };
+  }
+  const gs = await must("Grup Özeti", side.api.get(`/api/workspace/accounts/group-summary?period=range&${JAN}&status=all`));
+  const gt = await side.api.get("/api/workspace/report-center/geciken-taksitler");
+  const gd = gt.data?.ok ? gt.data.data : gt.data;
+  return { cari, kart, grupOzetiToplam: gs.totals && { bakiye: gs.totals.balance, taksittenKalan: gs.totals.planRemaining, gecikmis: gs.totals.overdue, gecikenTaksit: gs.totals.lateInstallments }, grupOzeti: (gs.groups || []).map(g => [g.name, g.balance, g.planRemaining, g.overdue, g.lateInstallments]), gecikenTaksitRaporu: { status: gt.status, satir: gd?.rows?.length, ozet: gd?.summary } };
+}
+
+async function ikili(kur) {
+  const devirsiz = await boot({ now: NOW });
+  await kur(devirsiz.api);
+  const kaynak = await boot({ now: NOW });
+  await kur(kaynak.api);
+  const dry = await applyDry(kaynak.api, { option: "borc-alacak" });
+  const degismez = (dry.job?.sonuc?.degismezler || []).filter(row => !row.ok).map(row => ({ kod: row.kod, kabul: row.kabul, ayrinti: JSON.stringify(row.ayrinti || {}).slice(0, 600) }));
+  __devirUygulamaTest.olcumSartAtla = true;
+  let done;
+  try {
+    done = await takas(kaynak.api);
+  } finally {
+    __devirUygulamaTest.olcumSartAtla = false;
+  }
+  const devirli = await restart(kaynak);
+  const yardimciKaynak = await boot({ now: NOW });
+  await kur(yardimciKaynak.api);
+  const yardimci = await devirliKur(yardimciKaynak, { K: "2026-12-31", now: NOW });
+  const out = { takas: done.job.state, kuruKosuKirmizi: degismez, devirsiz: await olc(devirsiz), programinDevri: await olc(devirli), yardimci: await olc(yardimci) };
+  await devirsiz.server.close();
+  await devirli.server.close();
+  await yardimci.server.close();
+  await yardimciKaynak.server.close();
+  return out;
+}
+
+const { scenario } = await imp("test/fixtures/devir-d4b1-ortak.mjs");
+const sonuc = { tz: process.env.TZ || "", grup: await ikili(grupSenaryo) };
+// Ortak senaryo (D4a TUR 2'nin senaryosu): scenario() kendi sunucusunu açar — iki kez.
+{
+  const a = await scenario({});
+  const b = await scenario({});
+  const dry = await applyDry(b.api, { option: "borc-alacak" });
+  __devirUygulamaTest.olcumSartAtla = true;
+  let done;
+  try {
+    done = await takas(b.api);
+  } finally {
+    __devirUygulamaTest.olcumSartAtla = false;
+  }
+  const devirli = await restart(b.side);
+  sonuc.ortak = { takas: done.job.state, kuruKosuKirmizi: (dry.job?.sonuc?.degismezler || []).filter(row => !row.ok).map(row => ({ kod: row.kod, ayrinti: JSON.stringify(row.ayrinti || {}).slice(0, 900) })), devirsiz: await olc(a.side), programinDevri: await olc(devirli) };
+  await a.side.server.close();
+  await devirli.server.close();
+}
+console.log(JSON.stringify(sonuc, null, 1));
+process.exit(0);

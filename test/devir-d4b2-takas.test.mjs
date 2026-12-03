@@ -170,25 +170,35 @@ describe("D4b tur 2 — 001: hazırlık + yeniden başlatma (ortak katman canlı
 });
 
 describe("D4b tur 2 — takas şartı ve başlatma redleri (canlı aynen)", () => {
-  it("bekleyen değişmez kırmızıyken (açık kalem — D4a TUR 2) takas YAPILMAZ: Devir Denetimi Tutmadı, kopyalar silindi, arşiv / kayıt / hazırlık yok", async () => {
+  // BEKLENTİ BİLEREK DEĞİŞTİ (2.5.2 D4a TUR 3 — d4a3 rapor İş 8): TUR 2'nin örneği (açık kalemli cari: Aralık borç 10.000, tahsil 4.000) artık bütün değişmezlerde YEŞİL → takas geçer
+  // (test/devir-d4a3-kuyruk.test.mjs). 'Bekleyen' sınıfı boşalmadı: K sonrası eski yıl faturasına bağlanan tahsilat (Kapatılacak Fatura → devir kalemi, BM-T2-1 = (b)) yeni yılın Mutabakat
+  // Testi'nde 'Fatura kapama bağı ve mahsup fişleri' kırmızısı (lib/integrity.mjs — bu turun sınırı dışı) → örnek o veri.
+  // BEKLENTİ BİLEREK DEĞİŞTİ (2.5.2 D4a TUR 4 — İş 2c, d4a4-rapor): o kırmızı kapandı (denetim devir kalemini tanır; test/devir-d4a4-bekleyen.test.mjs — aynı veriyle takas KANCASIZ geçer).
+  // Açık kalan 'bekleyen' sınıfı: K'de BANKADA tahsilde olan evrak (≤K Bankaya Tahsile Ver) — yeni yılın Mutabakat Testi'nde 'Tahsildeki Çek ve Senetler' kırmızısı (verilme başlığı ≤K
+  // budandı; tasarım kararı — d4a4-rapor 'D4a TUR 5'E') → örnek o veri. Takasın durma yolu (ileti, kopyaların silinmesi, canlı aynen) değişmedi.
+  it("bekleyen değişmez kırmızıyken (K'de bankada tahsilde evrak — D4a TUR 4) takas YAPILMAZ: Devir Denetimi Tutmadı, kopyalar silindi, arşiv / kayıt / hazırlık yok", async () => {
     assert.ok(typeof routes.unwrittenMoney === "function", "takas yok (eski kod)");
     const side = track(await boot({ now: NOW }));
     const api = side.api;
     const u = (await must("uzman", api.post("/api/workspace/accounts", { name: "Uzman Müşterisi", type: "customer" }))).id;
-    await must("borç", api.post(`/api/workspace/accounts/${u}/entries`, { kind: "debt", amount: "10000", date: "2026-12-05", note: "Aralık satışı" }));
-    await must("tahsil", api.post(`/api/workspace/accounts/${u}/entries`, { kind: "in", amount: "4000", date: "2026-12-20", note: "Aralık tahsilatı", method: "cash", cashForce: true }));
+    await api.post("/api/workspace/bank/setup/dismiss", {});
+    const bank = (await must("banka", api.post("/api/workspace/bank/accounts", { bankName: "Ziraat Bankası", name: "Tahsil Hesabı", kind: "demand", currency: "TRY", useCheque: true, useNote: true, opening: { date: "2026-01-01", amount: "0", confirmed: true } }))).id;
+    const cheque = await must("alınan çek", api.post("/api/workspace/cheques", { direction: "in", instrument: "cheque", accountId: u, amount: "400", issueDate: "2026-11-10", dueDate: "2027-01-25", serialNo: "TKS-1", bank: "Ziraat" }));
+    await must("Aralık'ta bankaya tahsile", api.post(`/api/workspace/cheques/${cheque.id}/actions`, { action: "bank-deposit", date: "2026-12-10", bankAccountId: bank, method: "cash", cashForce: true }));
     const live = side.server.app.config.dbPath;
     const before = dataDigest(live);
     const { job } = await takas(api);
     assert.equal(job.state, "stopped");
     assert.equal(job.nedenler[0].kod, "degismez");
-    assert.match(job.nedenler[0].neOldu, /Devirli = Devirsiz \(Cari, 519/);
+    // 2.5.2 D4a TUR 2 (bilerek değişen beklenti): açık kalemin defter rotası (519) ve ≤K bastırma kapandı → hesap bazında devirli = devirsiz YEŞİL; kalan kırmızı yeni yılın
+    // Mutabakat Testi'nin Açılış Karşılığı (opening:519 — ikinci yükleyici açık kalemi saymıyor; d4a2-rapor 'D4a TUR 3'E'). Takas yine YAPILMAZ.
+    assert.match(job.nedenler[0].neOldu, /Mutabakat Testi \(Yeni Yıl\)/);
     assert.equal(job.calismaSilindi, true);
     assert.equal(dataDigest(live), before);
     assert.equal(existsSync(archiveFile(side.server.dataDir)), false);
     assert.equal(side.server.app.companies.archivesOf(ROOT).length, 0);
     assert.equal(existsSync(path.join(side.server.dataDir, "geri-yukleme.json")), false);
-    assert.equal((await api.post("/api/workspace/cash", { kind: "out", amount: "5", date: "2027-01-05", description: "Sonra" })).status, 200, "kip kapandı");
+    assert.equal((await api.post("/api/workspace/cash", { kind: "out", amount: "5", date: "2027-01-05", description: "Sonra", cashForce: true })).status, 200, "kip kapandı (Kasa'da nakit yok — eksi Kasa sorusu onaylı)");
   });
 
   it("başlatma redleri: hesabı atanmamış 102.00 bakiyesi; 001'de bekleyen geri yükleme — 409, dört alan, yedek alınmaz, bakım açılmaz", async () => {

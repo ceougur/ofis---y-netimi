@@ -1,0 +1,32 @@
+{
+  "ad": "d4a2-komsu2",
+  "komut": "node --test test/c7b-kdv-donemi-250.test.mjs test/c7b-kdv-ozeti-donem-250.test.mjs test/c7b-kdv-s4-250.test.mjs test/kdv-ozeti-devreden-251.test.mjs test/kdv-ozeti-karma-251.test.mjs test/kdv-ozeti-kayitsiz-atlama-252.test.mjs test/defter-243-vergi.test.mjs test/devir-d4b1-uygula.test.mjs test/devir-d4b1-sinif.test.mjs test/devir-d4b2-takas.test.mjs test/devir-d4a1-modul.test.mjs test/donmus-defter-yasam-250.test.mjs test/kural-farki-kapi-disi-250.test.mjs test/banka-210-gg-geri-yukle.test.mjs test/geri-yukleme-uyari-244.test.mjs",
+  "commit": "e86a07a836a5a2a7a9cc5e9971dd7f59bcbca2fb",
+  "dal": "worktree-agent-a9ac31697e999aa8d",
+  "kirli": 10,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T02:46:01.980Z",
+  "sure_sn": 47.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 134,
+    "gecen": 134,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a2/kanit/2026-12-03/d4a2-komsu2.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a9ac31697e999aa8d",
+  "ham_cikti_sha256": "b066d0aba4ce9d5b076eb49249212621bc627780648b5dfb25f50601915712ca",
+  "ham_cikti_bayt": 75506
+}

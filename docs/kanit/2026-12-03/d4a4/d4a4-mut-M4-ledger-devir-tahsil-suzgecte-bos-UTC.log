@@ -1,0 +1,54 @@
+TAP version 13
+# (node:11409) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:11409) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 4 — kapı (süzgeçli) türetme devirli dosyada süzgeçsizle aynı
+    # Subtest: ön koşul (veri tabanı): devir satırları var — devir kartı, devir evrak olayı, devir cari satırı
+    ok 1 - ön koşul (veri tabanı): devir satırları var — devir kartı, devir evrak olayı, devir cari satırı
+      ---
+      duration_ms: 0.90483
+      type: 'test'
+      ...
+    # Subtest: her süzgeçte: süzgeçli maddelerin her biri süzgeçsiz türetmedeki aynı kimlikli maddeyle birebir; devir maddeleri süzgeçte görünür
+    not ok 2 - her süzgeçte: süzgeçli maddelerin her biri süzgeçsiz türetmedeki aynı kimlikli maddeyle birebir; devir maddeleri süzgeçte görünür
+      ---
+      duration_ms: 16.980211
+      type: 'test'
+      location: '/dev/shm/d4a4-eski/mut/test/devir-d4a4-kapi.test.mjs:82:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        yalnız evraklar: cheque-deposit:chqcol-0mx7dlpz80000-4a5f204d-bcdc-46b2 süzgeçsizdekiyle aynı değil
+         süzgeçli: {"id":"cheque-deposit:chqcol-0mx7dlpz80000-4a5f204d-bcdc-46b2","date":"2026-12-10","source":"Bankaya Tahsile Ver","text":"Evrak No B-1","lines":[["101","101.02","",90000,0],["101","101.01","",0,90000]]}
+         süzgeçsiz: {"id":"cheque-deposit:chqcol-0mx7dlpz80000-4a5f204d-bcdc-46b2","date":"2027-01-01","source":"Bankaya Tahsile Ver","text":"Evrak No B-1","lines":[["101","101.02","",90000,0],["101","101.01","",0,90000]]}
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a4-eski/mut/test/devir-d4a4-kapi.test.mjs:96:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 1 - D4a TUR 4 — kapı (süzgeçli) türetme devirli dosyada süzgeçsizle aynı
+  ---
+  duration_ms: 4695.51405
+  type: 'suite'
+  location: '/dev/shm/d4a4-eski/mut/test/devir-d4a4-kapi.test.mjs:20:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 2
+# suites 1
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5283.782184

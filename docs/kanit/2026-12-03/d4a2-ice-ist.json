@@ -1,0 +1,32 @@
+{
+  "ad": "d4a2-ice-ist",
+  "komut": "env TZ=Europe/Istanbul node --test test/devir-d4a2-ice-aktarma.test.mjs",
+  "commit": "36b36b5a5631e2bf0a789f5de9a9d7225efc796d",
+  "dal": "worktree-agent-a9ac31697e999aa8d",
+  "kirli": 2,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T03:48:37.257Z",
+  "sure_sn": 1.1,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 2,
+    "gecen": 2,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a2/kanit/2026-12-03/d4a2-ice-ist.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a9ac31697e999aa8d",
+  "ham_cikti_sha256": "ed9b8a6fe08cd5407722150ae49ddac38b7f75dc74f508148702975c9fc2f70f",
+  "ham_cikti_bayt": 1143
+}

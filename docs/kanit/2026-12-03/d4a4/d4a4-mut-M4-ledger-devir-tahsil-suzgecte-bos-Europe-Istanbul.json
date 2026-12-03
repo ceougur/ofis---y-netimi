@@ -1,0 +1,38 @@
+{
+  "ad": "d4a4-mut-M4-ledger-devir-tahsil-suzgecte-bos-Europe-Istanbul",
+  "komut": "node --test --test-concurrency=1 test/devir-d4a4-kapi.test.mjs",
+  "commit": "3575293bdf6c2c48dde7c91c1e57f17c1d06d34b",
+  "dal": "HEAD",
+  "kirli": 5,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T09:52:21.932Z",
+  "sure_sn": 4.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 2,
+    "gecen": 1,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4a TUR 4 — kapı (süzgeçli) türetme devirli dosyada süzgeçsizle aynı › her süzgeçte: süzgeçli maddelerin her biri süzgeçsiz türetmedeki aynı kimlikli maddeyle birebir; devir maddeleri süzgeçte görünür",
+      "konum": "test/devir-d4a4-kapi.test.mjs:82:3",
+      "hata": "yalnız evraklar: cheque-deposit:chqcol-0mx7dltvc0000-0139a894-7a07-4172 süzgeçsizdekiyle aynı değil · süzgeçli: {\"id\":\"cheque-deposit:chqcol-0mx7dltvc0000-0139a894-7a07-4172\",\"date\":\"2026-12-10\",\"source\":\"Bankaya Tahsile Ver\",\"text\":\"Evrak No B-1\",\"lines\":[[\"101\",\"101.02\",\"\",90000,0],[\"101\",\"101.01\",\"\",0,90000]]} · süzgeçsiz: {\"id\":\"cheque-deposit:chqcol-0mx7dltvc0000-0139a894-7a07-4172\",\"date\":\"2027-01-01\",\"source\":\"Bankaya Tahsile Ver\",\"text\":\"Evrak No B-1\",\"lines\":[[\"101\",\"101.02\",\"\",90000,0],[\"101\",\"101.01\",\"\",0,90000]]} (beklenen true, gelen false)"
+    }
+  ],
+  "ham_cikti": "../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a4/kanit/2026-12-03/d4a4-mut-M4-ledger-devir-tahsil-suzgecte-bos-Europe-Istanbul.log",
+  "klasor": "/dev/shm/d4a4-eski/mut",
+  "ham_cikti_sha256": "d4fcfebc6f2fa9a7670459038d54c1cb2c232a9c21bfa56348204906c89a1e40",
+  "ham_cikti_bayt": 2590
+}

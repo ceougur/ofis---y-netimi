@@ -1,0 +1,20 @@
+// D4a tur 2 ölçüm (görev 8): plan_imports budaması UTC gününe göre mi? 01.01.2027 00:30 İstanbul (= 31.12.2026 21:30 UTC) Excel kart yüklemesi.
+const W = process.env.W;
+const { boot, must } = await import(`${W}/test/banka-210-ortak.mjs`);
+const side = await boot({ now: process.env.NOW || "2027-01-01T00:30:00+03:00" });
+try {
+  const api = side.api;
+  await must("kart", api.post("/api/workspace/plans/import", { matrix: [["Ad Soyad", "Toplam", "Taksit Sayısı", "İlk Vade", "Ödenen", "Kayıt Tarihi"], ["Gece Yükleyen", "900", "3", "15.01.2027", "0", "01.01.2027"]], headerAt: 0, roles: { 0: "name", 1: "total", 2: "count", 3: "firstDue", 4: "paid", 5: "registered" }, fileName: "gece.xlsx", linkRecords: false }));
+  const s = side.server.app.store;
+  const K = "2026-12-31";
+  const row = s.get("SELECT created_at AS at, substr(created_at, 1, 10) AS utcDay, date(created_at, 'localtime') AS localDay FROM plan_imports");
+  const plan = s.get("SELECT registered_on AS reg FROM plans");
+  console.log(JSON.stringify({
+    TZ: process.env.TZ, programBugun: side.server.app.period.today(), kayit: row, kartKayitTarihi: plan.reg,
+    // plan-reader.mjs iceAktarma ve apply.mjs budama ifadesi (substr(created_at, 1, 10) <= K) — kodun AYNI ifadesi:
+    arsivSayar: s.get("SELECT COUNT(*) AS n FROM plan_imports WHERE substr(created_at, 1, 10) <= ? AND COALESCE(undone_at, '') = ''", K).n,
+    yerelGunleSayardi: s.get("SELECT COUNT(*) AS n FROM plan_imports WHERE date(created_at, 'localtime') <= ? AND COALESCE(undone_at, '') = ''", K).n,
+  }));
+} finally {
+  await side.server.close();
+}

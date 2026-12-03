@@ -1,0 +1,38 @@
+{
+  "ad": "d4a4-c-testleri-taban",
+  "komut": "node --test --test-concurrency=1 --test-name-pattern=B4|D4a TUR 4 test/devir-d4a4-is-parcacigi.test.mjs test/devir-d4a4-kapi.test.mjs test/gecici-d4a4-donmus-yeni.test.mjs",
+  "commit": "8e7532ee8b007a0a20cf41bed0753f25c1f97835",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 4,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T09:27:09.563Z",
+  "sure_sn": 10.7,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 8,
+    "gecen": 7,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.0 Ç3 tamamlama — türetme ve donmuş defter sıkı satırlarla (eski sürüm verisi, güncel şema) › B4: iş parçacığı kipi — donmuş satırlar parça parça üretilir (parça 7 satır: tam parçalar + eksik son parça); yazılan = türetilen (sayı, borç, alacak), donmuş = canlı; koşunun toplamları satırlarla aynı",
+      "konum": "test/gecici-d4a4-donmus-yeni.test.mjs:252:3",
+      "hata": "kapsam 2026-10-05 < 2026-05-14 (beklenen true, gelen false)"
+    }
+  ],
+  "ham_cikti": "../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a4/kanit/2026-12-03/d4a4-c-testleri-taban.log",
+  "klasor": "/dev/shm/d4a4-eski/eski",
+  "ham_cikti_sha256": "008537df84b1bbf26ab7ca076c1f51ef7fe998110d584dc7e1fe6a26fccc4dfe",
+  "ham_cikti_bayt": 7678
+}

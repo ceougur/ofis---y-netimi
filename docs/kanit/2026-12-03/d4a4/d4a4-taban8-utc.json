@@ -1,0 +1,73 @@
+{
+  "ad": "d4a4-taban8-utc",
+  "komut": "node --test --test-concurrency=1 test/banka-210-kapi-plan.test.mjs test/defter-kaynak-iz-250.test.mjs test/devir-d3-damga-kaynak.test.mjs test/donmus-defter-bellek-250.test.mjs",
+  "commit": "8e7532ee8b007a0a20cf41bed0753f25c1f97835",
+  "dal": "worktree-agent-a5fbefeee124cef9b",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T09:07:18.734Z",
+  "sure_sn": 6.7,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 16,
+    "gecen": 8,
+    "basarisiz": 8,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 8 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "kapı süzgeci — sorgu planı veriyle büyümez (EXPLAIN QUERY PLAN) › günlük işlerin hiçbirinde büyük tablo baştan sona dolaşılmaz",
+      "konum": "test/banka-210-kapi-plan.test.mjs:167:3",
+      "hata": "cari havale tahsilatı: süzgeç yolunda tam tarama · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "kapı süzgeci — sorgu planı veriyle büyümez (EXPLAIN QUERY PLAN) › banka hesabı yazımları da süzgeç yolunda ve büyük tablo dolaşılmadan",
+      "konum": "test/banka-210-kapi-plan.test.mjs:201:3",
+      "hata": "Bu Hesaba Ata: süzgeç yolunda tam tarama · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "kapı süzgeci — sorgu planı veriyle büyümez (EXPLAIN QUERY PLAN) › Banka Fişi yazımları da süzgeç yolunda ve büyük tablo dolaşılmadan",
+      "konum": "test/banka-210-kapi-plan.test.mjs:232:3",
+      "hata": "masraf (KDV: fatura + havale): süzgeç yolunda tam tarama · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "kapı süzgeci — sorgu planı veriyle büyümez (EXPLAIN QUERY PLAN) › Bankaya Tahsile Ver yazımları da süzgeç yolunda ve büyük tablo dolaşılmadan",
+      "konum": "test/banka-210-kapi-plan.test.mjs:262:3",
+      "hata": "Bankaya Tahsile Ver: süzgeç yolunda tam tarama · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "Ç5-A tur 1f — Ana Defter türetmesinin okuduğu her sütun kilit izinde ya da gerekçeli açık istisnada (kalıcı kaynak tarama; §16) › türetmenin okuduğu her sütun: kilitli satırda değişince iz değişir ya da açık istisnada; istisnalar güncel (hepsi türetmede okunuyor)",
+      "konum": "test/defter-kaynak-iz-250.test.mjs:308:3",
+      "hata": "kilit izinde OLMAYAN ve istisna listesinde de olmayan türetme sütunları (LOCK_SQL'e ekleyin ya da gerekçeyle istisnaya yazın): cheque_events.devir_run, cheque_events.to_status, plan_entries.devir_run, plans.devir_open_minor, plans.devir_run, vat_openings.account, vat_openings.date, vat_openings.devir_run, vat_openings.id, vat_openings.minor, vat_openings.period · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "D3 tur 5 — veri damgasının iz türü listesi (kaynak taraması) › v-5: devirde budanan / kalan (B / A) her tablo ya damganın saydığı tablolarda ya yazımı iz türüyle / gerekçeyle karşılanmış",
+      "konum": "test/devir-d3-damga-kaynak.test.mjs:117:3",
+      "hata": "B / A tablosu damgada sayılmıyor ve gerekçesi yok · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.0 Ç3 tamamlama — türetme ve donmuş defter sıkı satırlarla (eski sürüm verisi, güncel şema) › B3: Ana Defter türetmesi (güncel kural ve 2.4.9 kopyası) kaynak satırlarını store.all ile okumaz; çıktı store.all'lı türetmeyle BİREBİR; donmuş okuma ve Kural Değişikliği Farkı da store.all'sız",
+      "konum": "test/donmus-defter-bellek-250.test.mjs:192:3",
+      "hata": "güncel kural: kaynak sorguları store.all'a düşmemeli · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.0 Ç3 tamamlama — türetme ve donmuş defter sıkı satırlarla (eski sürüm verisi, güncel şema) › B4: iş parçacığı kipi — donmuş satırlar parça parça üretilir (parça 7 satır: tam parçalar + eksik son parça); yazılan = türetilen (sayı, borç, alacak), donmuş = canlı; koşunun toplamları satırlarla aynı",
+      "konum": "test/donmus-defter-bellek-250.test.mjs:252:3",
+      "hata": "yeni dönem güncel kuralla: donmuş = canlı · + actual - expected · ... Skipped lines"
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a4/kanit/2026-12-03/d4a4-taban8-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a5fbefeee124cef9b",
+  "ham_cikti_sha256": "ae885271c36fd76fb11565c8b7e522273ac6c8fadb1228da18b1f2e6e6f37783",
+  "ham_cikti_bayt": 257030
+}

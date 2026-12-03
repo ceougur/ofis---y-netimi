@@ -8,7 +8,7 @@ import { doubtfulExpected, doubtfulRows, doubtfulUsed } from "../lib/bank/doubtf
 import { systemClock } from "../lib/clock.mjs";
 import { HttpError, ok, readJson, text } from "../lib/http.mjs";
 import { VOUCHER_TYPES, createLedgerVouchers, voucherJournalRows, voucherNoText } from "../lib/ledger-vouchers.mjs";
-import { DEVIR_TARGETS, dayText as devirDay, iletiMetni, listText, tlText } from "../lib/devir/iletiler.mjs";
+import { DEVIR_TARGETS, dayText as devirDay, devirIletisi, iletiMetni, listText, tlText } from "../lib/devir/iletiler.mjs";
 import { createLedgerSnapshots } from "../lib/ledger-snapshots.mjs";
 import { createHash } from "node:crypto";
 import { nextDayOf, oldRulePinnedPlans, openingMatchBalance, openingMatchPlan, openingMatchTargets, postedRuleDiffCorrections, ruleDiffCorrectionPlan, ruleDiffCorrectionYear } from "../lib/ledger-opening.mjs";
@@ -141,6 +141,24 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
           }
         }
       }
+      // 2.5.2 D4a TUR 2 — AÇIK KALEM 519 (tasarım §3.5 madde 2, kitap N-10; d4a2-tasarim.md §1): yıl sonu devrinin yazdığı cari satırı (devir_run dolu — göç 56; net / toplam satırı,
+      // açık kalem, ödeme rolündeki açık kalem — BM-6) GELİR / GİDER DEĞİLDİR: türetmeye AÇILIŞ işaretiyle girer (B CH / A 519 ya da B 519 / A CH, açılış sınıfı). Ödeme rolündeki kalem
+      // (Tahsilat / Ödeme satırı — kuyruğun sırası için) defterde aynı yönlü açılış satırıdır (Kasa / banka hareketi değildir). Devirsiz dosyada devir satırı yok → dal girilmez.
+      // Küçük ayrı sorgu (kısmi dizin idx_account_entries_devir_run; ders 47 — bütün satırlara kolon eklenmez).
+      // 2.5.2 D4a TUR 4 (BM-D4A2-AK-2 (a) + (d)): süzgeçli kurulumda (kapı) sorgu AYNI süzgeçle (okunan satırların kimlik kümesi — birincil anahtar) sınırlı; durum kolonunun
+      // dizini kapatılır (X: tekli + → kısmi dizin seçilmez). Süzgeçsizde kısmi dizin (yalnız devir satırları; devirsiz dosyada boş). Satırlar sıkı okumayla (all → leanAll, Ç3 kuralı).
+      if (hasColumn("account_entries", "devir_run") && out.accountEntries.length) {
+        const devirRows = new Set(all(`SELECT e.id FROM account_entries e WHERE ${X}e.devir_run <> ''${where("e", entryKeys, "AND")}`, wanted(set?.parties, set?.entries, set?.cheques)).map(row => row.id));
+        if (devirRows.size) {
+          for (const row of out.accountEntries) {
+            if (!devirRows.has(row.id)) continue;
+            row.isOpening = 1;
+            row.devir = 1;
+            if (row.kind === "in") row.kind = "credit";
+            else if (row.kind === "out") row.kind = "debt";
+          }
+        }
+      }
     }
     if (has("plans")) {
       // Kartın carisi silindiyse kart cari defterinde görünmez: ana defterde "carisiz kart" hesabında izlenir.
@@ -205,6 +223,49 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
           for (const entry of out.planEntries) if (pinned.has(entry.planId)) entry.planPinned = 1;
         }
       }
+      // 2.5.2 D4a TUR 2 — KART → NET PAY (tasarım §3.5 madde 5, §3.8 "KG-5 Excel kartı ve fatura kartının ≤K maddesi yeni yılda ÜRETİLMEZ", §4.4 madde 2; d4a2-tasarim.md §1):
+      // devirle yeni yıla gelen kart (plans.devir_run — göç 57) ≤K madde üretmez — kartın K kalanı carinin devir net satırında (M2), kart yeni yılda o payı TÜKETİR (Mevcut Borç kartı
+      // gibi: madde yok). Kartın tek açılış satırı (devir plan_entries — ≤K tahsilatların toplamı) net satırın içindedir → maddesiz. Devir tabanında ve öncesinde kapatılmış kartın
+      // kapanış maddesi (689 — eski kural) de ≤K kaynaklıdır → üretilmez (arşivde). K'den SONRA kapatılan / tahsil edilen kartın maddeleri AYNEN. Devirsiz dosyada küme boş.
+      // 2.5.2 D4a TUR 4 (BM-D4A2-AK-2 (a) + (d)): sıkı okuma (leanAll); süzgeçli kurulumda yalnız okunan kartlar (ve taksit satırlarının kartları — yüklenen kart sorgusuyla AYNI kapsam).
+      if (hasColumn("plans", "devir_run") && (out.plans.length || out.planEntries.length)) {
+        const scope = filter ? [...new Set([...out.plans.map(plan => plan.id), ...out.planEntries.map(entry => entry.planId)])] : null;
+        const devirPlans = new Map(
+          leanAll(
+            store,
+            `SELECT p.id, p.devir_open_minor AS openMinor, COALESCE((SELECT MIN(e.date) FROM plan_entries e WHERE e.plan_id = p.id AND e.devir_run <> ''), '') AS devirDate
+             FROM plans p WHERE ${X}p.devir_run <> ''${scope ? " AND p.id IN (SELECT value FROM json_each(?))" : ""}`,
+            ...(scope ? [JSON.stringify(scope)] : []),
+          ).map(row => [row.id, row]),
+        );
+        const base = devirPlans.size ? period?.devirBase?.() || "" : "";
+        if (devirPlans.size) {
+          for (const plan of out.plans) {
+            const devir = devirPlans.get(plan.id);
+            if (!devir) continue;
+            plan.devirCard = 1;
+            if (plan.status === "closed" && base && String(plan.closedOn || "") <= base) plan.status = "active";
+            if (plan.party || plan.coversBalance) {
+              plan.coversBalance = 1;
+              continue;
+            }
+            // Carisiz kart (127; cari boyutu plan:<kart>): kartın kendisi alt defterdir — K kalanı (göç 57 devir_open_minor) devrin gününde TEK açılış maddesi B 127 / A 519
+            // (journal()'ın yüklenen kart kuralı: T − P; P = T − K kalanı). Açılış tahsilatı maddesiz (aşağıda süzülür); K sonrası tahsilatlar AYNEN.
+            plan.importId = plan.importId || `devir:${plan.id}`;
+            plan.pinnedOld = 0;
+            plan.openingPaid = roundMoney((Number(plan.total) || 0) - (Number(devir.openMinor) || 0) / 100);
+            if (devir.devirDate) plan.date = devir.devirDate;
+          }
+        }
+        if (hasColumn("plan_entries", "devir_run") && out.planEntries.length) {
+          // Devir açılış satırı yalnız devir kartında (apply.mjs: kart başına tek satır) → kart kümesi boşsa sorgu yok; süzgeçte okunan kartlarla sınırlı.
+          const cards = filter ? [...new Set(out.planEntries.map(entry => entry.planId))] : null;
+          const devirEntries = devirPlans.size
+            ? new Set(leanAll(store, `SELECT e.id FROM plan_entries e WHERE ${X}e.devir_run <> ''${cards ? " AND e.plan_id IN (SELECT value FROM json_each(?))" : ""}`, ...(cards ? [JSON.stringify(cards)] : [])).map(row => row.id))
+            : new Set();
+          if (devirEntries.size) out.planEntries = out.planEntries.filter(entry => !devirEntries.has(entry.id));
+        }
+      }
     }
     // Fatura (v2.0.15): yalnız kesilmiş olanlar (taslak ve iptal deftere girmez). Carisi silinmiş fatura olamaz (silme engelli).
     // 2.5.0 Ç7b (KG-24 = A; BAŞ MİMAR KARARI B-3 = A): satış / SMM'nin ihracat istisna kodlu kalem payı (general-ledger exportSplit) — yalnız ihracat kalemi olan faturada, hesap
@@ -258,6 +319,24 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
       // defterde doğrudan gelir/gider karşılığıyla izlenir (portföy mutabakatı tutsun).
       // 2.5.0 Ç5-A (§2.5; B4): açılış evrakı işaretten (cheques.is_opening, göç 49 — Excel "Açılış portföyü"); eski dosyada kolon yok: 0 (formdan carisiz evrak kuralı).
       const chequeOpening = hasColumn("cheques", "is_opening") ? "c.is_opening" : "0";
+      // 2.5.2 D4a TUR 2 (≤K bastırma; tasarım d4a2 §1): devirle gelen evrakın açılışı TEK 'devir' olayından (K+1, kind 'devir', devir_run — göç 55 / 56): portföyde ya da bankada
+      // tahsilde olan alınan evrak B 101.01 / 121.01 — A 519, ödenecek verilen evrak B 519 — A 103 / 321 (açılış evrakı gibi; journal()'ın carisiz açılış kuralı). Ciroda ve karşılıksız
+      // evrakın açılışı yok (K'de evrak hesabında değil; karşılıksızın alacağı devrin cari satırında). Evrakın ≤K maddeleri (carisiz giriş / çıkış) aşağıda ÜRETİLMEZ.
+      const devirCheques = new Map();
+      if (hasColumn("cheque_events", "devir_run")) {
+        for (const ev of all(
+          `SELECT ev.cheque_id AS chequeId, ev.rowid AS seq, ev.date, ev.amount, ev.to_status AS toStatus, c.direction, c.instrument, c.serial_no AS serialNo
+           FROM cheque_events ev ${J} cheques c ON c.id = ev.cheque_id AND c.deleted_at IS NULL
+           WHERE ${X}ev.devir_run <> '' AND ${X}ev.kind = 'devir'${where("ev", [[set?.cheques, "SELECT id FROM cheque_events WHERE cheque_id IN $"]], "AND")}`,
+          wanted(set?.cheques),
+        )) {
+          devirCheques.set(ev.chequeId, ev);
+          const live = ev.direction === "in" ? ev.toStatus === "portfolio" || ev.toStatus === "bank" : ev.toStatus === "pending";
+          if (!live) continue;
+          const note = `Devir · evrak${ev.serialNo ? ` No ${ev.serialNo}` : ""}`;
+          out.accountEntries.push({ id: `devir-cheque:${ev.chequeId}`, seq: FREE_SEQ + Number(ev.seq), kind: ev.direction === "in" ? "credit" : "debt", amount: ev.amount, date: ev.date, note, source: "cheque", chequeDirection: ev.direction, chequeInstrument: ev.instrument, accountType: "", free: true, isOpening: 1, devir: 1 });
+        }
+      }
       for (const row of all(
         `SELECT c.id, c.rowid AS seq, c.direction, c.instrument, c.amount, c.issue_date AS date, c.status, c.serial_no AS serialNo, ${chequeOpening} AS isOpening,
                 (SELECT ev.date FROM cheque_events ev WHERE ev.cheque_id = c.id AND ev.kind = 'bounce' ORDER BY ev.created_at DESC LIMIT 1) AS bouncedOn,
@@ -277,6 +356,12 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
         // yazım sırasıyla (general-ledger journalOrder).
         const seq = FREE_SEQ + Number(row.seq);
         const isOpening = Number(row.isOpening) === 1 ? 1 : 0;
+        // 2.5.2 D4a TUR 2: devirle gelen evrak ≤K maddesini ÜRETMEZ (açılışı devir olayından — aşağıda); K'den SONRA karşılıksız dönen carisiz evrakın maddesi AYNEN.
+        const devirOf = devirCheques.get(row.id);
+        if (devirOf) {
+          if (row.direction === "in" && row.status === "bounced" && row.bouncedOn && row.bouncedOn >= devirOf.date && !row.hasDebt) out.accountEntries.push({ id: `free-bounce:${row.id}`, seq, kind: "debt", amount: row.amount, date: row.bouncedOn, note: `${note} · karşılıksız`, source: "cheque", chequeDirection: "in", chequeInstrument: row.instrument, accountType: "", free: true, bounce: true, isOpening, bankReturned: Number(row.bankReturned) ? 1 : 0 });
+          continue;
+        }
         if (row.direction === "in") {
           out.accountEntries.push({ id: `free-in:${row.id}`, seq, kind: "credit", amount: row.amount, date: row.date, note, source: "cheque", chequeDirection: "in", chequeInstrument: row.instrument, accountType: "", free: true, isOpening });
           if (row.status === "bounced" && row.bouncedOn && !row.hasDebt) out.accountEntries.push({ id: `free-bounce:${row.id}`, seq, kind: "debt", amount: row.amount, date: row.bouncedOn, note: `${note} · karşılıksız`, source: "cheque", chequeDirection: "in", chequeInstrument: row.instrument, accountType: "", free: true, bounce: true, isOpening, bankReturned: Number(row.bankReturned) ? 1 : 0 });
@@ -288,12 +373,30 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
     // "eski sürüm" kapanışı) kapanış tarihinde B 101.01 / A 101.02.
     if (collections && has("fin_events")) {
       out.chequeCollections = all(
-        `SELECT k.id, k.rowid AS seq, k.status, k.given_date AS givenDate, k.closed_date AS closedDate, k.close_event_id AS closeEventId, c.serial_no AS serialNo, c.instrument AS instrument,
+        `SELECT k.id, k.rowid AS seq, k.cheque_id AS chequeId, k.status, k.given_date AS givenDate, k.closed_date AS closedDate, k.close_event_id AS closeEventId, c.serial_no AS serialNo, c.instrument AS instrument,
                 COALESCE(NULLIF((SELECT f.try_minor FROM fin_events f WHERE f.id = k.event_id), 0), CAST(ROUND(c.amount * 100) AS INTEGER)) AS amountMinor,
                 CASE WHEN k.status = 'collected' AND k.close_event_id <> '' AND EXISTS (SELECT 1 FROM cheque_events ev WHERE ev.cheque_id = k.cheque_id AND +ev.kind = 'collect' AND ev.event_id = k.close_event_id) THEN 1 ELSE 0 END AS closedByCollect
          FROM cheque_collections k ${J} cheques c ON c.id = k.cheque_id AND c.deleted_at IS NULL${filter ? ` WHERE ${set?.cheques ? `k.cheque_id IN ${set.cheques}` : "0"}` : ""}`,
         wanted(set?.cheques),
       );
+      // 2.5.2 D4a TUR 2 (≤K bastırma): devirle gelen evrakın tahsil kaydı. Devrin açılışı evrakı portföye (101.01 / 121.01) yazar; K'de bankada tahsildeyse verilme maddesi
+      // devrin gününe taşınır (B 101.02 / A 101.01 K+1 — K+1 açılışından sonra bakiye devirsizdekiyle aynı: 101.02). K'den önce kapanmış kayıt (Bankadan Geri Al) maddesiz.
+      if (out.chequeCollections.length && hasColumn("cheque_events", "devir_run")) {
+        // 2.5.2 D4a TUR 4 (BM-D4A2-AK-2 (a) + (d)): sıkı okuma; süzgeçte yalnız okunan tahsil kayıtlarının evrakları (cheque_id dizini), durum kolonlarının dizini kapalı (X).
+        const scoped = filter ? [...new Set(out.chequeCollections.map(row => row.chequeId))] : null;
+        const devirDates = new Map(
+          leanAll(store, `SELECT ev.cheque_id AS chequeId, ev.date FROM cheque_events ev WHERE ${X}ev.devir_run <> '' AND ${X}ev.kind = 'devir'${scoped ? " AND ev.cheque_id IN (SELECT value FROM json_each(?))" : ""}`, ...(scoped ? [JSON.stringify(scoped)] : [])).map(row => [row.chequeId, row.date]),
+        );
+        if (devirDates.size) {
+          out.chequeCollections = out.chequeCollections.filter(row => {
+            const date = devirDates.get(row.chequeId);
+            if (!date) return true;
+            if (row.status !== "pending" && row.closedDate && row.closedDate < date) return false;
+            if (row.givenDate < date) row.givenDate = date;
+            return true;
+          });
+        }
+      }
     }
     // Şüpheli Ticari Alacaklar (2.3.0 İz 1; plan §3.11b; lib/bank/doubtful.mjs): kayıtlar ve karşılıklar — süzgeçte yalnız dokunulan carilerinki
     // (carinin bütün satırlarıyla; yalnız para satırı / evrak / fatura süzgecinde yüklenmez: ayırma carinin tam geçmişini ister, o denetimler
@@ -308,6 +411,22 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
     // düşer (integrity-scope FULL_TABLES). Alt defter hesabına (beklenen bakiyesi olan her hesap: cari kontrol hesapları dahil) fiş yazılmaz — Ç2 tur 1: fiş denetiminde
     // 400 (aşağıda subledgerAccounts); kapı ikinci katman (C2-FIS-DEFTERI-TASARIM.md §11).
     if (!filter) out.vouchers = voucherJournalRows(store);
+    // 2.5.2 D4a tur 2 (G-3, göç 58): devrin vergi açılışı (190 / 191 / 193 / 360 / 391) — devir ve dönem başına bir açılış maddesi (fiş sınıfı 'opening'), karşı 519. Kimlik dönemi taşır:
+    // `devir-vat:<devir>:<dönem | ->` (routes/tax.mjs figureTable KDV Özeti / mahsup dönem kırılımını buradan okur). Fiş defterine YAZILMAZ (alt defter hesabı — K6); süzgeçli kurulumda yok
+    // (fiş defteri gibi: yazımı yalnız devir uygulayıcısı yapar).
+    if (!filter && has("vat_openings")) {
+      const groups = new Map();
+      for (const row of store.all("SELECT id, rowid AS seq, account, period, minor, date, devir_run AS run FROM vat_openings ORDER BY date, rowid")) {
+        const key = `devir-vat:${row.run}:${row.period || "-"}`;
+        if (!groups.has(key)) groups.set(key, { id: key, seq: FREE_SEQ + Number(row.seq), date: row.date, cls: "opening", label: "Devir Açılışı", text: `Devir · KDV açılışı${row.period ? ` (${row.period})` : ""}`, lines: [] });
+        const minor = Number(row.minor) || 0;
+        const group = groups.get(key);
+        group.lines.push({ account: String(row.account), sub: "", party: "", debit: minor > 0 ? minor : 0, credit: minor < 0 ? -minor : 0 });
+        const net = minor;
+        group.lines.push({ account: "519", sub: "", party: "", debit: net < 0 ? -net : 0, credit: net > 0 ? net : 0 });
+      }
+      if (groups.size) out.vouchers = [...(out.vouchers || []), ...groups.values()];
+    }
     // 2.5.0 Ç7b tur 2c (KURAL GEÇİŞ GÜNÜ; lib/ledger-rule-shift.mjs): KG-3 / KG-8 / F-08'in eski ↔ yeni yönü — süzgeçli kurulumda da aynı (tek tanım; iki küçük sorgu).
     out.ruleShift = ruleShiftOf(store);
     return out;
@@ -416,6 +535,14 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
       out[360] = roundMoney(sums.v360 / 100);
       out[193] = roundMoney(sums.v193 / 100);
     }
+    // 2.5.2 D4a tur 2 (G-3, göç 58): devrin vergi açılışı vergi alt defterinin parçasıdır (faturalar ≤K budandı) — hesabın beklenenine katılır; 190 satırı yalnız açılışı varsa açılır.
+    if (has("vat_openings")) {
+      for (const row of store.all("SELECT account, COALESCE(SUM(minor), 0) AS n FROM vat_openings GROUP BY account")) {
+        const minor = Number(row.n) || 0;
+        if (!minor && !(row.account in out)) continue;
+        out[row.account] = roundMoney((Number(out[row.account]) || 0) + minor / 100);
+      }
+    }
     // 2.4.3 MM3 — Vergi Ödemesi ve KDV Mahsup Fişi (ikinci yükleyici: kendi tablolarından SQL; yevmiye general-ledger'ın kuralıyla). 360: bankadan
     // ödenen vergi (Banka Fişi satırı, ters kaydı dahil) + Kasa'dan ödenen vergi (cash_entries.tax_json) borç; etkin mahsubun ödenecek KDV'si alacak.
     // 391 / 191: etkin mahsubun ayı kapatan tutarları; 190 (yalnız mahsup kullanılmışsa satır açılır): yeni devreden − kullanılan devreden.
@@ -431,7 +558,7 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
       const v = store.get("SELECT COALESCE(SUM(out_minor), 0) AS o, COALESCE(SUM(in_minor), 0) AS i, COALESCE(SUM(carry_out_minor - carry_in_minor), 0) AS c, COALESCE(SUM(payable_minor), 0) AS p FROM vat_offsets WHERE status = 'active'");
       out[391] = roundMoney((out[391] || 0) + v.o / 100);
       out[191] = roundMoney((out[191] || 0) - v.i / 100);
-      out[190] = roundMoney(v.c / 100);
+      out[190] = roundMoney((Number(out[190]) || 0) + v.c / 100);
       out[360] = roundMoney((out[360] || 0) - v.p / 100);
     }
     // Banka Fişi'nin stopaj satırı (faizden kesilen; §3.11): 193'e eklenir.
@@ -602,7 +729,27 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
     };
     return { ...ileti, metin: iletiMetni(ileti), fisler, enErken: earliest };
   }
+  // 2.5.2 D4a tur 2 (KD2-8; d4a2-tasarim.md §1): devir tabanı (kapanmış yılın kesim günü — period.devirBase) kilidin ALTINDA kalamaz: kilidi kaldırmak ya da tabandan önceki bir
+  // güne almak reddedilir (taban kilitten bağımsız ≤K yazım reddi olsa da kilit ≥ taban — Dönem Kilidi ekranı ve dondurma kapsamı yıl ayrımıyla tutarlı). DEVİR NEDEN DURDU düzeni.
+  function devirLockBlock(target) {
+    const base = period?.devirBase?.() || "";
+    if (!base || (target && target >= base)) return null;
+    // DEVİR NEDEN DURDU düzeni (kullanıcı 27.11): dört alan + güvence; iç kod / ISO tarih yok (iletiDenetimi).
+    const ileti = devirIletisi({
+      kod: "devir-base-lock",
+      seviye: "durdurur",
+      baslik: "Kilit Devredilmiş Yılın Altına İnemez",
+      neOldu: `${base.slice(0, 4)} yılı ${devirDay(base)} kesim günüyle devredildi; o yılın hareketleri arşiv dosyasında, bu dosyada ${devirDay(base)} ve öncesi kapalı`,
+      neden: `Kilit ${target ? `${devirDay(target)} gününe alınırsa` : "kaldırılırsa"} devredilmiş yılın günleri bu dosyada açık görünür; oysa o günlere kayıt yazılamaz ve arşivle yeni yıl ayrı tutulmalıdır`,
+      neYapmali: [`Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına ${devirDay(base)} ya da sonrasını yazın`, `Devredilmiş yılda düzeltme gerekiyorsa ${DEVIR_TARGETS.yilSonuDevri.ekran}'nden Devri Geri Al'ı kullanın`],
+      nereye: DEVIR_TARGETS.yilSonuDevri,
+      guvence: "Dönem Kilidi değişmedi",
+    });
+    return { ileti, metin: ileti.metin, base };
+  }
   const assertUnlockAllowed = (target, previous) => {
+    const devir = devirLockBlock(target);
+    if (devir) throw new HttpError(409, devir.metin, { code: "devir-base-lock", devirBase: devir.base, ileti: devir.ileti });
     const block = unlockBlock(target, previous);
     if (block) throw new HttpError(409, block.metin, { code: "rule-diff-correction-active", ileti: { baslik: block.baslik, neOldu: block.neOldu, neden: block.neden, neYapmali: block.neYapmali, nereye: block.nereye }, fisler: block.fisler, enErken: block.enErken });
   };
@@ -612,8 +759,11 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
   router.get("/api/workspace/ledger/lock", async ({ req, res }) => {
     auth.requirePermission(req, "overview.view");
     const lockedUntil = period?.lockedUntil() || "";
-    const block = lockedUntil ? unlockBlock("", lockedUntil) : null;
-    ok(res, { lockedUntil, today: period?.today() || "", frozenThrough: snapshots.coverage(), freeze: freezeView(), unlock: block ? { allowed: false, reason: block.metin, code: "rule-diff-correction-active", enErken: block.enErken } : { allowed: true } });
+    // 2.5.2 D4a tur 2: devir tabanı varken Kilidi Kaldır pasif, nedeni ekranda (PUT yine reddeder); kart en erken günü de bilir (devirBase). KİLİT TUR 4a (S-KLDK-1 = A) ile birleşim:
+    // devir engeli öncelikli (enErken taşımaz → yanıtta yer almaz); Kural Farkı Düzeltme Fişi engelinde fişin düzelttiği en geç gün (enErken) aynen.
+    const devir = devirLockBlock("");
+    const block = devir || (lockedUntil ? unlockBlock("", lockedUntil) : null);
+    ok(res, { lockedUntil, today: period?.today() || "", frozenThrough: snapshots.coverage(), freeze: freezeView(), devirBase: period?.devirBase?.() || "", unlock: block ? { allowed: false, reason: block.metin, code: devir ? "devir-base-lock" : "rule-diff-correction-active", enErken: block.enErken } : { allowed: true } });
   });
   router.put("/api/admin/period-lock", async ({ req, res }) => {
     const user = auth.requirePermission(req, "system.manage");
@@ -791,7 +941,10 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
     const { balance, parts } = openingMatchBalance(book({ to: date }), date);
     let reason = "";
     let code = "";
+    // 2.5.2 D4a tur 2 (d4a1 §13): devir tabanı (devredilmiş yıl) kilitten bağımsız kapalı — ön denetim de görür (fiş yazımı lib/ledger-vouchers.mjs'te zaten 409 devir-closed).
+    const base = period?.devirBase?.() || "";
     if (date > today) [reason, code] = [`İleri tarihli fiş yazılamaz (${dayText(date)}).`, "date-future"];
+    else if (base && date <= base) [reason, code] = [`${base.slice(0, 4)} yılı devredildi; ${dayText(base)} ve öncesi bu dosyada kapalıdır (hareketleri arşivde). Fiş tarihi ${dayText(nextDayOf(base))} ya da sonrası olmalı.`, "devir-closed"];
     else if (lock && date <= lock) [reason, code] = [`${dayText(lock)} ve öncesi kapatılmış (kilitli) dönemdir; fiş tarihi ${dayText(nextDayOf(lock))} ya da sonrası olmalı.`, "period-locked"];
     else if (!balance) [reason, code] = ["Fiş tarihinde eşleştirilecek açılış bakiyesi (519) yok.", "opening-match-nothing"];
     return { date, today, lockedUntil: lock, balance, parts, reason, code };
@@ -805,6 +958,7 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
   function matchPlan(state, lines) {
     if (state.code === "date-future") throw new HttpError(400, state.reason, { code: state.code });
     if (state.code === "period-locked") throw new HttpError(409, state.reason, { code: state.code, lockedUntil: state.lockedUntil });
+    if (state.code === "devir-closed") throw new HttpError(409, state.reason, { code: state.code, devirBase: period?.devirBase?.() || "" });
     const plan = openingMatchPlan({ lines, balance: state.balance, subledger: subledgerAccounts() });
     if (plan.error) {
       const { status, code, message, ...extra } = plan.error;

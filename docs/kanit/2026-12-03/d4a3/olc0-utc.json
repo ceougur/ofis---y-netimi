@@ -1,0 +1,711 @@
+{
+ "tz": "UTC",
+ "grup": {
+  "takas": "done",
+  "kuruKosuKirmizi": [
+   {
+    "kod": "mutabakat-yeni-yil",
+    "kabul": false,
+    "ayrinti": "{\"kirmizi\":[{\"kod\":\"gl:120\",\"ad\":\"120 Alıcılar (Müşteri Carileri)\",\"adet\":null,\"fark\":-3200,\"defter\":2990,\"beklenen\":6190},{\"kod\":\"party:accounts\",\"ad\":\"Cari bazında mutabakat (her cari ayrı)\",\"adet\":4,\"fark\":-3200,\"ornek\":[\"1 Aslı A1: defter 1189 / kart 1989\",\"2 Ali A Altsız: defter 578 / kart 1378\",\"3 Bora B: defter 467 / kart 1267\",\"4 Nur Grupsuz: defter 756 / kart 1556\"]},{\"kod\":\"opening:519\",\"ad\":\"Açılış Karşılığı (519 Eşleştirilecek Açılış Bakiyeleri = Kasa, cari, banka, stok, taksit ve evrak açılışları + fişler)\",\"adet\":1,\"fark\":-2100,\"defter\":0,\"beklenen\":2100}]}"
+   }
+  ],
+  "devirsiz": {
+   "cari": {
+    "Aslı A1": {
+     "bakiye": 1189,
+     "taksittenKalan": 689,
+     "gecikmis": 789,
+     "gecikmisAdet": 2,
+     "gecikenTaksit": 1,
+     "kartGecikmisi": 289
+    },
+    "Ali A Altsız": {
+     "bakiye": 578,
+     "taksittenKalan": 578,
+     "gecikmis": 178,
+     "gecikmisAdet": 1,
+     "gecikenTaksit": 1,
+     "kartGecikmisi": 178
+    },
+    "Bora B": {
+     "bakiye": 467,
+     "taksittenKalan": 467,
+     "gecikmis": 67,
+     "gecikmisAdet": 1,
+     "gecikenTaksit": 1,
+     "kartGecikmisi": 67
+    },
+    "Nur Grupsuz": {
+     "bakiye": 756,
+     "taksittenKalan": 756,
+     "gecikmis": 356,
+     "gecikmisAdet": 1,
+     "gecikenTaksit": 1,
+     "kartGecikmisi": 356
+    }
+   },
+   "kart": {
+    "Aslı A1": {
+     "ozet": {
+      "debit": 1700,
+      "credit": 511,
+      "balance": 1189,
+      "collected": 511,
+      "planTotal": 1200,
+      "planRemaining": 689,
+      "overdue": 289,
+      "overdueCount": 1,
+      "overdueInstallments": 289,
+      "overdueDebt": 789,
+      "overdueDebtCount": 2,
+      "doubtfulQueue": 0
+     }
+    },
+    "Ali A Altsız": {
+     "ozet": {
+      "debit": 1200,
+      "credit": 622,
+      "balance": 578,
+      "collected": 622,
+      "planTotal": 1200,
+      "planRemaining": 578,
+      "overdue": 178,
+      "overdueCount": 1,
+      "overdueInstallments": 178,
+      "overdueDebt": 178,
+      "overdueDebtCount": 1,
+      "doubtfulQueue": 0
+     }
+    },
+    "Bora B": {
+     "ozet": {
+      "debit": 1200,
+      "credit": 733,
+      "balance": 467,
+      "collected": 733,
+      "planTotal": 1200,
+      "planRemaining": 467,
+      "overdue": 67,
+      "overdueCount": 1,
+      "overdueInstallments": 67,
+      "overdueDebt": 67,
+      "overdueDebtCount": 1,
+      "doubtfulQueue": 0
+     }
+    },
+    "Nur Grupsuz": {
+     "ozet": {
+      "debit": 1200,
+      "credit": 444,
+      "balance": 756,
+      "collected": 444,
+      "planTotal": 1200,
+      "planRemaining": 756,
+      "overdue": 356,
+      "overdueCount": 1,
+      "overdueInstallments": 356,
+      "overdueDebt": 356,
+      "overdueDebtCount": 1,
+      "doubtfulQueue": 0
+     }
+    }
+   },
+   "grupOzetiToplam": {
+    "bakiye": 2990,
+    "taksittenKalan": 2490,
+    "gecikmis": 1390,
+    "gecikenTaksit": 4
+   },
+   "grupOzeti": [
+    [
+     "A Grubu",
+     1767,
+     1267,
+     967,
+     2
+    ],
+    [
+     "B Grubu",
+     467,
+     467,
+     67,
+     1
+    ],
+    [
+     "Grupsuz",
+     756,
+     756,
+     356,
+     1
+    ]
+   ],
+   "gecikenTaksitRaporu": {
+    "status": 200,
+    "satir": 4,
+    "ozet": [
+     [
+      "Taksit",
+      "4"
+     ],
+     [
+      "Tutar",
+      "1.600,00 TL"
+     ],
+     [
+      "Ödenen",
+      "710,00 TL"
+     ],
+     [
+      "Kalan",
+      "890,00 TL"
+     ]
+    ]
+   }
+  },
+  "programinDevri": {
+   "cari": {
+    "Aslı A1": {
+     "bakiye": 1989,
+     "taksittenKalan": 1200,
+     "gecikmis": 1189,
+     "gecikmisAdet": 2,
+     "gecikenTaksit": 0,
+     "kartGecikmisi": 289
+    },
+    "Ali A Altsız": {
+     "bakiye": 1378,
+     "taksittenKalan": 1200,
+     "gecikmis": 578,
+     "gecikmisAdet": 1,
+     "gecikenTaksit": 0,
+     "kartGecikmisi": 178
+    },
+    "Bora B": {
+     "bakiye": 1267,
+     "taksittenKalan": 1200,
+     "gecikmis": 467,
+     "gecikmisAdet": 1,
+     "gecikenTaksit": 0,
+     "kartGecikmisi": 67
+    },
+    "Nur Grupsuz": {
+     "bakiye": 1556,
+     "taksittenKalan": 1200,
+     "gecikmis": 756,
+     "gecikmisAdet": 1,
+     "gecikenTaksit": 0,
+     "kartGecikmisi": 356
+    }
+   },
+   "kart": {
+    "Aslı A1": {
+     "ozet": {
+      "debit": 1700,
+      "credit": 511,
+      "balance": 1189,
+      "collected": 111,
+      "planTotal": 1200,
+      "planRemaining": 1200,
+      "overdue": 289,
+      "overdueCount": 1,
+      "overdueInstallments": 289,
+      "overdueDebt": 1189,
+      "overdueDebtCount": 2,
+      "doubtfulQueue": 0
+     }
+    },
+    "Ali A Altsız": {
+     "ozet": {
+      "debit": 1200,
+      "credit": 622,
+      "balance": 578,
+      "collected": 222,
+      "planTotal": 1200,
+      "planRemaining": 1200,
+      "overdue": 178,
+      "overdueCount": 1,
+      "overdueInstallments": 178,
+      "overdueDebt": 578,
+      "overdueDebtCount": 1,
+      "doubtfulQueue": 0
+     }
+    },
+    "Bora B": {
+     "ozet": {
+      "debit": 1200,
+      "credit": 733,
+      "balance": 467,
+      "collected": 333,
+      "planTotal": 1200,
+      "planRemaining": 1200,
+      "overdue": 67,
+      "overdueCount": 1,
+      "overdueInstallments": 67,
+      "overdueDebt": 467,
+      "overdueDebtCount": 1,
+      "doubtfulQueue": 0
+     }
+    },
+    "Nur Grupsuz": {
+     "ozet": {
+      "debit": 1200,
+      "credit": 444,
+      "balance": 756,
+      "collected": 44,
+      "planTotal": 1200,
+      "planRemaining": 1200,
+      "overdue": 356,
+      "overdueCount": 1,
+      "overdueInstallments": 356,
+      "overdueDebt": 756,
+      "overdueDebtCount": 1,
+      "doubtfulQueue": 0
+     }
+    }
+   },
+   "grupOzetiToplam": {
+    "bakiye": 6190,
+    "taksittenKalan": 4800,
+    "gecikmis": 2990,
+    "gecikenTaksit": 0
+   },
+   "grupOzeti": [
+    [
+     "A Grubu",
+     3367,
+     2400,
+     1767,
+     0
+    ],
+    [
+     "B Grubu",
+     1267,
+     1200,
+     467,
+     0
+    ],
+    [
+     "Grupsuz",
+     1556,
+     1200,
+     756,
+     0
+    ]
+   ],
+   "gecikenTaksitRaporu": {
+    "status": 200,
+    "satir": 0,
+    "ozet": [
+     [
+      "Taksit",
+      "0"
+     ],
+     [
+      "Tutar",
+      "0,00 TL"
+     ],
+     [
+      "Ödenen",
+      "0,00 TL"
+     ],
+     [
+      "Kalan",
+      "0,00 TL"
+     ]
+    ]
+   }
+  },
+  "yardimci": {
+   "cari": {
+    "Aslı A1": {
+     "bakiye": 1989,
+     "taksittenKalan": 1200,
+     "gecikmis": 1189,
+     "gecikmisAdet": 2,
+     "gecikenTaksit": 0,
+     "kartGecikmisi": 289
+    },
+    "Ali A Altsız": {
+     "bakiye": 1378,
+     "taksittenKalan": 1200,
+     "gecikmis": 578,
+     "gecikmisAdet": 1,
+     "gecikenTaksit": 0,
+     "kartGecikmisi": 178
+    },
+    "Bora B": {
+     "bakiye": 1267,
+     "taksittenKalan": 1200,
+     "gecikmis": 467,
+     "gecikmisAdet": 1,
+     "gecikenTaksit": 0,
+     "kartGecikmisi": 67
+    },
+    "Nur Grupsuz": {
+     "bakiye": 1556,
+     "taksittenKalan": 1200,
+     "gecikmis": 756,
+     "gecikmisAdet": 1,
+     "gecikenTaksit": 0,
+     "kartGecikmisi": 356
+    }
+   },
+   "kart": {
+    "Aslı A1": {
+     "ozet": {
+      "debit": 1700,
+      "credit": 511,
+      "balance": 1189,
+      "collected": 111,
+      "planTotal": 1200,
+      "planRemaining": 1200,
+      "overdue": 289,
+      "overdueCount": 1,
+      "overdueInstallments": 289,
+      "overdueDebt": 1189,
+      "overdueDebtCount": 2,
+      "doubtfulQueue": 0
+     }
+    },
+    "Ali A Altsız": {
+     "ozet": {
+      "debit": 1200,
+      "credit": 622,
+      "balance": 578,
+      "collected": 222,
+      "planTotal": 1200,
+      "planRemaining": 1200,
+      "overdue": 178,
+      "overdueCount": 1,
+      "overdueInstallments": 178,
+      "overdueDebt": 578,
+      "overdueDebtCount": 1,
+      "doubtfulQueue": 0
+     }
+    },
+    "Bora B": {
+     "ozet": {
+      "debit": 1200,
+      "credit": 733,
+      "balance": 467,
+      "collected": 333,
+      "planTotal": 1200,
+      "planRemaining": 1200,
+      "overdue": 67,
+      "overdueCount": 1,
+      "overdueInstallments": 67,
+      "overdueDebt": 467,
+      "overdueDebtCount": 1,
+      "doubtfulQueue": 0
+     }
+    },
+    "Nur Grupsuz": {
+     "ozet": {
+      "debit": 1200,
+      "credit": 444,
+      "balance": 756,
+      "collected": 44,
+      "planTotal": 1200,
+      "planRemaining": 1200,
+      "overdue": 356,
+      "overdueCount": 1,
+      "overdueInstallments": 356,
+      "overdueDebt": 756,
+      "overdueDebtCount": 1,
+      "doubtfulQueue": 0
+     }
+    }
+   },
+   "grupOzetiToplam": {
+    "bakiye": 6190,
+    "taksittenKalan": 4800,
+    "gecikmis": 2990,
+    "gecikenTaksit": 0
+   },
+   "grupOzeti": [
+    [
+     "A Grubu",
+     3367,
+     2400,
+     1767,
+     0
+    ],
+    [
+     "B Grubu",
+     1267,
+     1200,
+     467,
+     0
+    ],
+    [
+     "Grupsuz",
+     1556,
+     1200,
+     756,
+     0
+    ]
+   ],
+   "gecikenTaksitRaporu": {
+    "status": 200,
+    "satir": 0,
+    "ozet": [
+     [
+      "Taksit",
+      "0"
+     ],
+     [
+      "Tutar",
+      "0,00 TL"
+     ],
+     [
+      "Ödenen",
+      "0,00 TL"
+     ],
+     [
+      "Kalan",
+      "0,00 TL"
+     ]
+    ]
+   }
+  }
+ },
+ "ortak": {
+  "takas": "done",
+  "kuruKosuKirmizi": [
+   {
+    "kod": "mutabakat-yeni-yil",
+    "ayrinti": "{\"kirmizi\":[{\"kod\":\"gl:120\",\"ad\":\"120 Alıcılar (Müşteri Carileri)\",\"adet\":null,\"fark\":-800,\"defter\":1522,\"beklenen\":2322},{\"kod\":\"party:accounts\",\"ad\":\"Cari bazında mutabakat (her cari ayrı)\",\"adet\":1,\"fark\":-800,\"ornek\":[\"1 Evrak Müşterisi: defter -3478 / kart -2678\"]},{\"kod\":\"opening:519\",\"ad\":\"Açılış Karşılığı (519 Eşleştirilecek Açılış Bakiyeleri = Kasa, cari, banka, stok, taksit ve evrak açılışları + fişler)\",\"adet\":1,\"fark\":-11500,\"defter\":-50000,\"beklenen\":-38500}]}"
+   }
+  ],
+  "devirsiz": {
+   "cari": {
+    "Evrak Müşterisi": {
+     "bakiye": -3478,
+     "taksittenKalan": 0,
+     "gecikmis": 0,
+     "gecikmisAdet": 0,
+     "gecikenTaksit": 0,
+     "kartGecikmisi": 400
+    },
+    "Evrak Tedarikçisi": {
+     "bakiye": 3100,
+     "taksittenKalan": 0,
+     "gecikmis": 3100,
+     "gecikmisAdet": 3,
+     "gecikenTaksit": 0,
+     "kartGecikmisi": 0
+    },
+    "Uzman Müşterisi": {
+     "bakiye": 5000,
+     "taksittenKalan": 0,
+     "gecikmis": 5000,
+     "gecikmisAdet": 1,
+     "gecikenTaksit": 0,
+     "kartGecikmisi": 0
+    }
+   },
+   "kart": {
+    "Evrak Müşterisi": {
+     "ozet": {
+      "debit": 4866,
+      "credit": 8344,
+      "balance": -3478,
+      "collected": 444,
+      "planTotal": 1200,
+      "planRemaining": 0,
+      "overdue": 400,
+      "overdueCount": 1,
+      "overdueInstallments": 400,
+      "overdueDebt": 0,
+      "overdueDebtCount": 0,
+      "doubtfulQueue": 0
+     }
+    },
+    "Evrak Tedarikçisi": {
+     "ozet": {
+      "debit": 3100,
+      "credit": 0,
+      "balance": 3100,
+      "collected": 0,
+      "planTotal": 0,
+      "planRemaining": 0,
+      "overdue": 0,
+      "overdueCount": 0,
+      "overdueInstallments": 0,
+      "overdueDebt": 3100,
+      "overdueDebtCount": 3,
+      "doubtfulQueue": 0
+     }
+    },
+    "Uzman Müşterisi": {
+     "ozet": {
+      "debit": 10000,
+      "credit": 5000,
+      "balance": 5000,
+      "collected": 5000,
+      "planTotal": 0,
+      "planRemaining": 0,
+      "overdue": 0,
+      "overdueCount": 0,
+      "overdueInstallments": 0,
+      "overdueDebt": 5000,
+      "overdueDebtCount": 1,
+      "doubtfulQueue": 0
+     }
+    }
+   },
+   "grupOzetiToplam": {
+    "bakiye": 4622,
+    "taksittenKalan": 0,
+    "gecikmis": 8100,
+    "gecikenTaksit": 0
+   },
+   "grupOzeti": [
+    [
+     "Grupsuz",
+     4622,
+     0,
+     8100,
+     0
+    ]
+   ],
+   "gecikenTaksitRaporu": {
+    "status": 200,
+    "satir": 0,
+    "ozet": [
+     [
+      "Taksit",
+      "0"
+     ],
+     [
+      "Tutar",
+      "0,00 TL"
+     ],
+     [
+      "Ödenen",
+      "0,00 TL"
+     ],
+     [
+      "Kalan",
+      "0,00 TL"
+     ]
+    ]
+   }
+  },
+  "programinDevri": {
+   "cari": {
+    "Evrak Müşterisi": {
+     "bakiye": -2678,
+     "taksittenKalan": 1200,
+     "gecikmis": 0,
+     "gecikmisAdet": 0,
+     "gecikenTaksit": 0,
+     "kartGecikmisi": 400
+    },
+    "Evrak Tedarikçisi": {
+     "bakiye": 3100,
+     "taksittenKalan": 0,
+     "gecikmis": 3100,
+     "gecikmisAdet": 3,
+     "gecikenTaksit": 0,
+     "kartGecikmisi": 0
+    },
+    "Uzman Müşterisi": {
+     "bakiye": 5000,
+     "taksittenKalan": 0,
+     "gecikmis": 5000,
+     "gecikmisAdet": 1,
+     "gecikenTaksit": 0,
+     "kartGecikmisi": 0
+    }
+   },
+   "kart": {
+    "Evrak Müşterisi": {
+     "ozet": {
+      "debit": 4866,
+      "credit": 8344,
+      "balance": -3478,
+      "collected": 44,
+      "planTotal": 1200,
+      "planRemaining": 1200,
+      "overdue": 400,
+      "overdueCount": 1,
+      "overdueInstallments": 400,
+      "overdueDebt": 0,
+      "overdueDebtCount": 0,
+      "doubtfulQueue": 0
+     }
+    },
+    "Evrak Tedarikçisi": {
+     "ozet": {
+      "debit": 3100,
+      "credit": 0,
+      "balance": 3100,
+      "collected": 0,
+      "planTotal": 0,
+      "planRemaining": 0,
+      "overdue": 0,
+      "overdueCount": 0,
+      "overdueInstallments": 0,
+      "overdueDebt": 3100,
+      "overdueDebtCount": 3,
+      "doubtfulQueue": 0
+     }
+    },
+    "Uzman Müşterisi": {
+     "ozet": {
+      "debit": 10000,
+      "credit": 5000,
+      "balance": 5000,
+      "collected": 1000,
+      "planTotal": 0,
+      "planRemaining": 0,
+      "overdue": 0,
+      "overdueCount": 0,
+      "overdueInstallments": 0,
+      "overdueDebt": 5000,
+      "overdueDebtCount": 1,
+      "doubtfulQueue": 0
+     }
+    }
+   },
+   "grupOzetiToplam": {
+    "bakiye": 5422,
+    "taksittenKalan": 1200,
+    "gecikmis": 8100,
+    "gecikenTaksit": 0
+   },
+   "grupOzeti": [
+    [
+     "Grupsuz",
+     5422,
+     1200,
+     8100,
+     0
+    ]
+   ],
+   "gecikenTaksitRaporu": {
+    "status": 200,
+    "satir": 0,
+    "ozet": [
+     [
+      "Taksit",
+      "0"
+     ],
+     [
+      "Tutar",
+      "0,00 TL"
+     ],
+     [
+      "Ödenen",
+      "0,00 TL"
+     ],
+     [
+      "Kalan",
+      "0,00 TL"
+     ]
+    ]
+   }
+  }
+ }
+}

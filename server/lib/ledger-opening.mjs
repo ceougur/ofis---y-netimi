@@ -43,30 +43,38 @@ export function restoredOpeningReview(payload, restoredIsOpening) {
  *   500, rol opening / closing) · cariye işlenmemiş açılış evrakı (alınan −, verilen +, carisiz karşılıksız +) · saklanan fişler (ledger_voucher_lines).
  */
 export function openingCounterpart(store) {
-  const parts = { cash: 0, accounts: 0, plans: 0, stock: 0, bank: 0, unassigned: 0, cheques: 0, vouchers519: 0, vouchers500: 0 };
+  const parts = { cash: 0, accounts: 0, plans: 0, stock: 0, bank: 0, unassigned: 0, cheques: 0, devirCheques: 0, vat: 0, vouchers519: 0, vouchers500: 0 };
   const sum = (sql, ...args) => Number(store.get(sql, ...args)?.n) || 0;
   if (has(store, "cash_entries") && hasColumn(store, "cash_entries", "is_opening")) {
     parts.cash = -sum("SELECT COALESCE(SUM(CAST(ROUND(amount * 100) AS INTEGER)), 0) AS n FROM cash_entries WHERE is_opening = 1 AND kind = 'in' AND COALESCE(transfer_id, '') = ''");
   }
   if (has(store, "account_entries") && has(store, "accounts") && hasColumn(store, "account_entries", "is_opening")) {
     const review = hasColumn(store, "account_entries", "opening_review") ? " OR e.opening_review IN ('candidate', 'confirmed')" : "";
+    // 2.5.2 D4a TUR 3 (§15.3; tasarım d4a3 §3): yıl sonu devrinin yazdığı cari satırları (devir_run dolu — göç 56) defterde HEPSİ açılış maddesidir, karşı 519 (routes/ledger.mjs —
+    // Borç / Alacak Toplamı ve AÇIK KALEM satırları; açık kalem is_opening 0 yazılır, tek borç sırasında kendi vadesiyle durur). Devirsiz dosyada devir_run dolu satır yok → aynı toplam.
+    const devirRows = hasColumn(store, "account_entries", "devir_run") ? " OR e.devir_run <> ''" : "";
     // Ç5-A tur 1c (hız; C5-ACILIS-TASARIM §13 H4): CROSS JOIN yalnız birleşim SIRASINI belirler (sonuç aynı iç birleşim) — satırlar önce koşulla süzülür, cari yalnız eşleşen
     // satır için aranır. Planlayıcı aksi hâlde silinmemiş her cari için bütün satırlarını dolaşıyordu (100.000 satırda ~40 ms → ~20 ms).
     parts.accounts = sum(
       `SELECT COALESCE(SUM(CASE e.kind WHEN 'debt' THEN -CAST(ROUND(e.amount * 100) AS INTEGER) ELSE CAST(ROUND(e.amount * 100) AS INTEGER) END), 0) AS n
        FROM account_entries e CROSS JOIN accounts a ON a.id = e.account_id AND a.deleted_at IS NULL
-       WHERE e.kind IN ('debt', 'credit') AND e.source NOT IN ('cheque', 'invoice', 'doubtful', 'stock') AND (e.is_opening = 1${review})`,
+       WHERE e.kind IN ('debt', 'credit') AND e.source NOT IN ('cheque', 'invoice', 'doubtful', 'stock') AND (e.is_opening = 1${review}${devirRows})`,
     );
   }
   if (has(store, "plans") && has(store, "plan_entries") && hasColumn(store, "plans", "import_id")) {
+    // 2.5.2 D4a TUR 3 (§15.3): devirle gelen kart (plans.devir_run — göç 57) defterde Excel kartı gibi DEĞİL (routes/ledger.mjs): carili kartın K kalanı devrin cari satırında (kart ve
+    // devir açılışı maddesiz → 519'a girmez); carisiz kartın K kalanı (devir_open_minor) TEK açılış maddesi B 127 / A 519. Devirsiz dosyada devir_run dolu kart yok → aynı toplam.
+    const devirPlans = hasColumn(store, "plans", "devir_run");
+    const notDevir = devirPlans ? " AND p.devir_run = ''" : "";
     for (const row of store.all(
       `SELECT p.total, COALESCE((SELECT SUM(e.amount) FROM plan_entries e WHERE e.plan_id = p.id AND e.kind = 'in' AND e.opening = 1), 0) AS paid
-       FROM plans p WHERE p.deleted_at IS NULL AND p.import_id <> '' AND NOT p.covers_balance`,
+       FROM plans p WHERE p.deleted_at IS NULL AND p.import_id <> '' AND NOT p.covers_balance${notDevir}`,
     )) parts.plans -= cents(roundMoney((Number(row.total) || 0) - (Number(row.paid) || 0)));
     parts.plans += sum(
       `SELECT COALESCE(SUM(CAST(ROUND(e.amount * 100) AS INTEGER)), 0) AS n FROM plan_entries e JOIN plans p ON p.id = e.plan_id AND p.deleted_at IS NULL
-       WHERE e.kind = 'in' AND e.opening = 1 AND NOT (p.import_id <> '' AND NOT p.covers_balance)`,
+       WHERE e.kind = 'in' AND e.opening = 1 AND NOT (p.import_id <> '' AND NOT p.covers_balance)${notDevir}`,
     );
+    if (devirPlans && hasColumn(store, "plans", "devir_open_minor")) parts.plans -= sum("SELECT COALESCE(SUM(p.devir_open_minor), 0) AS n FROM plans p WHERE p.deleted_at IS NULL AND p.devir_run <> '' AND COALESCE(p.account_id, '') = ''");
   }
   if (has(store, "stock_moves") && hasColumn(store, "stock_moves", "is_opening")) {
     for (const row of store.all("SELECT qty, unit_price AS price FROM stock_moves WHERE is_opening = 1 AND kind = 'in' AND pay = 'none'")) {
@@ -94,11 +102,21 @@ export function openingCounterpart(store) {
       "debt",
     );
   }
+  // 2.5.2 D4a TUR 3 (§15.3): devirle gelen evrakın TEK 'devir' olayı (cheque_events.devir_run — göç 55 / 56) — portföyde / bankada alınan evrak B 101 / 121 — A 519, ödenecek verilen evrak
+  // B 519 — A 103 / 321; ciroda ve karşılıksız evrakın açılışı yok (routes/ledger.mjs ile aynı süzgeç). Vergi açılışı (vat_openings — göç 58): hesap tutarının karşısı 519.
+  if (has(store, "cheque_events") && has(store, "cheques") && hasColumn(store, "cheque_events", "devir_run")) {
+    parts.devirCheques = sum(
+      `SELECT COALESCE(SUM(CASE WHEN c.direction = 'in' THEN -CAST(ROUND(ev.amount * 100) AS INTEGER) ELSE CAST(ROUND(ev.amount * 100) AS INTEGER) END), 0) AS n
+       FROM cheque_events ev JOIN cheques c ON c.id = ev.cheque_id AND c.deleted_at IS NULL
+       WHERE ev.devir_run <> '' AND ev.kind = 'devir' AND ((c.direction = 'in' AND ev.to_status IN ('portfolio', 'bank')) OR (c.direction <> 'in' AND ev.to_status = 'pending'))`,
+    );
+  }
+  if (has(store, "vat_openings")) parts.vat = -sum("SELECT COALESCE(SUM(minor), 0) AS n FROM vat_openings");
   if (has(store, "ledger_voucher_lines")) {
     parts.vouchers519 = sum("SELECT COALESCE(SUM(debit_minor - credit_minor), 0) AS n FROM ledger_voucher_lines WHERE account = '519'");
     parts.vouchers500 = sum("SELECT COALESCE(SUM(debit_minor - credit_minor), 0) AS n FROM ledger_voucher_lines WHERE account = '500'");
   }
-  const counterpart = parts.cash + parts.accounts + parts.plans + parts.stock + parts.bank + parts.unassigned + parts.cheques + parts.vouchers519;
+  const counterpart = parts.cash + parts.accounts + parts.plans + parts.stock + parts.bank + parts.unassigned + parts.cheques + parts.devirCheques + parts.vat + parts.vouchers519;
   return { 519: counterpart, 500: parts.vouchers500, parts };
 }
 

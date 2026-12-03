@@ -1,0 +1,70 @@
+// D4a TUR 3 ekran görüntüsü (ders 57 / kalite çıtası): İş 0 grup senaryosu iki sunucuda — devirsiz ve programın takaslı devriyle açılan yeni yıl dosyası. Cari Listesi + Grup Özeti
+// (ekrandaki sayılar devirli = devirsiz olmalı). Kullanım: W=<kod kökü> OUT=<klasör> node ekran.mjs
+import path from "node:path";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+const W = process.env.W;
+const OUT = process.env.OUT;
+mkdirSync(OUT, { recursive: true });
+const imp = rel => import(pathToFileURL(path.join(W, rel)).href);
+const { boot, must } = await imp("test/banka-210-ortak.mjs");
+const { NOW } = await imp("test/fixtures/devir-d4b1-ortak.mjs");
+const { restart, takas } = await imp("test/fixtures/devir-d4b2-ortak.mjs");
+const { ADMIN_PASSWORD, installPageClock } = await imp("test/helpers.mjs");
+const { chromium } = await import(pathToFileURL(path.join(W, "node_modules", "playwright", "index.mjs")).href);
+
+async function build(side) {
+  const api = side.api;
+  await api.post("/api/workspace/bank/setup/dismiss", {});
+  const group = async (name, parentId = "") => (await must(`grup ${name}`, api.post("/api/workspace/plans/groups", { name, ...(parentId ? { parentId } : {}) }))).id;
+  const G = { A: await group("A Grubu") };
+  G.A1 = await group("1. Sınıf", G.A);
+  G.B = await group("B Grubu");
+  const cari = (name, extra) => must(`cari ${name}`, api.post("/api/workspace/accounts", { name, type: "customer", ...extra }));
+  const accs = { a: await cari("Aslı A1", { groupId: G.A, subgroupId: G.A1 }), a2: await cari("Ali A Altsız", { groupId: G.A }), b: await cari("Bora B", { groupId: G.B }), n: await cari("Nur Grupsuz", {}) };
+  const plans = {};
+  for (const [k, acc] of Object.entries(accs)) {
+    plans[k] = await must(`kart ${k}`, api.post("/api/workspace/plans", { accountId: acc.id, name: acc.name, total: "1.200", mode: "auto", count: 3, firstDue: "2026-12-01", registeredOn: "2026-11-01" }));
+    await must(`Aralık ${k}`, api.post(`/api/workspace/plans/${plans[k].id}/entries`, { kind: "in", amount: "400", date: "2026-12-10", method: "cash", cashForce: true }));
+  }
+  for (const [k, amt] of Object.entries({ a: "111", a2: "222", b: "333", n: "44" })) await must(`Ocak ${k}`, api.post(`/api/workspace/plans/${plans[k].id}/entries`, { kind: "in", amount: amt, date: "2027-01-03", method: "cash", cashForce: true, similarOk: true }));
+  await must("Borç Yaz", api.post(`/api/workspace/accounts/${accs.a.id}/entries`, { kind: "debt", amount: "500", date: "2026-11-15", note: "Kasım" }));
+}
+const devirsiz = await boot({ now: NOW });
+await build(devirsiz);
+const kaynak = await boot({ now: NOW });
+await build(kaynak);
+const done = await takas(kaynak.api);
+if (done.job.state !== "done") throw new Error(`takas ${done.job.state}`);
+const devirli = await restart(kaynak);
+const browser = await chromium.launch({ env: { ...process.env, LANG: "tr_TR.UTF-8" } });
+const ACC = ".hof-modal-backdrop.is-visible [data-accounts]";
+const texts = {};
+for (const [name, side] of [["devirsiz", devirsiz], ["devirli", devirli]]) {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, locale: "tr-TR" });
+  await context.addInitScript(() => document.addEventListener("DOMContentLoaded", () => document.head.appendChild(Object.assign(document.createElement("style"), { textContent: "#hof-license-bar,.hof-license-notice{display:none!important}" }))));
+  const page = await context.newPage();
+  page.setDefaultTimeout(30000);
+  await installPageClock(page, side.server.app.config.now);
+  await page.goto(`${side.server.base}/`);
+  await page.fill("#hof-auth input[name=username]", "admin");
+  await page.fill("#hof-auth input[name=password]", ADMIN_PASSWORD);
+  await Promise.all([page.waitForEvent("load"), page.click('#hof-auth button[type="submit"]')]);
+  await page.waitForSelector("#hof-sidecard", { timeout: 60000 });
+  await page.click('#hof-sidecard [data-action="accounts"]');
+  await page.waitForSelector(`${ACC} tr[data-account]`);
+  await page.waitForTimeout(1500);
+  await page.screenshot({ path: path.join(OUT, `${name}-cari-listesi.png`) });
+  texts[`${name}-liste`] = await page.$$eval(`${ACC} tr[data-account]`, rows => rows.map(row => row.innerText.replace(/\s+/g, " ").trim()));
+  await page.click(`${ACC} [data-display="groups"]`);
+  await page.waitForSelector(`${ACC} table[data-groups]`);
+  await page.waitForTimeout(1500);
+  await page.screenshot({ path: path.join(OUT, `${name}-grup-ozeti.png`) });
+  texts[`${name}-grup`] = await page.$$eval(`${ACC} table[data-groups] tr`, rows => rows.map(row => row.innerText.replace(/\s+/g, " ").trim()));
+  await context.close();
+}
+await browser.close();
+writeFileSync(path.join(OUT, "ekran-metin.json"), JSON.stringify(texts, null, 1));
+console.log(JSON.stringify(texts, null, 1));
+await devirsiz.server.close();
+await devirli.server.close();
