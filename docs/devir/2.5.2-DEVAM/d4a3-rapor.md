@@ -16,7 +16,8 @@ Kanıt klasörü `docs/kanit/2026-12-03/d4a3/`.
   2. Cari Listesi kart bakiyesi ve Grup Özeti devir kartını tanır (kart toplamı borç değil, devir açılışı alacak değil; K'de kapanmış kartta vazgeçme düşülmez).
   3. Mutabakat 519 beklenen tutarı devir cari satırlarını (açık kalem dahil), canlı devir evrak olaylarını ve KDV açılışlarını sayar; carili devir kartı açılışını saymaz, carisiz kartın K kalanını sayar.
   4. Sonuç: yeni yılın Mutabakat Testi ortak senaryoda ve KDV'li şirkette YEŞİL (önce gl:120, party:accounts, opening:519 kırmızı) → TAKASLI DEVİR ölçüm kancası OLMADAN geçer: açık kalemli +
-     evraklı + kartlı + stoklu ortak senaryoda, KDV'li şirkette, kartlı / gruplu şirkette, B2–B6 + B3b senaryolarında (önce hepsi 'Devir Denetimi Tutmadı' ile duruyordu).
+     evraklı + kartlı + stoklu ortak senaryoda, KDV'li şirkette, kartlı / gruplu şirkette, B2–B6 + B3b senaryolarında (önce hepsi 'Devir Denetimi Tutmadı' ile duruyordu). 100 bin satırlık
+     gerçekçi veride ise takas HÂLÂ DURUR (gl:120 / party:accounts kapandı, 519 farkı 144 milyondan 7,97 TL'ye indi; kalan sınıflar şüpheli alacak, atanmamış 102.00 / 108.00 vb. — §7a).
   5. Ekran: bu turda yeni düğme / kutu / seçici YOK (ders 57 stil karşılaştırmasına konu denetim yok); değişen yalnız devirli dosyada ekrandaki SAYILAR — ekran görüntüsü §8.
 
 ## 1. Dosyalar
@@ -100,7 +101,31 @@ eklediği yük değil). Ön izlemede 133 → 209 (UTC) / 154 → 145 (İst) ms �
 HÜKÜM: kötüleşen yol GÖRÜLMEDİ. Anlık Durum UTC +%14,4 tek yönde (İstanbul'da, sıra tersken +%1,1); yeni kodun bu yoldaki tek eki devirsiz dosyada `withDevir`'in hızlı çıkışı (satırlar
 üzerinde bir `some` — kimlik öneki denetimi) → 230 ms'yi açıklayamaz; tur içi oynama (1.544 / 1.686 eski, 1.770 / 1.924 yeni) aynı büyüklükte. Ana oturumun kabul ölçümünde 5 turla
 yinelenmesi önerilir (aşağıdaki §7a ek ölçüm bunu yapıyor).
-§7a — DEVİR YOLU (kuru koşu + takas) ve 5 turluk tek borç sırası ölçümü: [ÖLÇÜLÜYOR — taslaklar programın API'siyle silinip ön izleme → kuru koşu → takas]
+§7a — DEVİR YOLU ve 5 turluk tek borç sırası (`hiz-devir-{eski,yeni}-{utc,ist}.*`; aynı sıra kuralı). 100 bin veride ön denetimi durduran tek madde 424 taslak faturaydı → taslaklar
+programın KENDİ API'siyle silindi (DELETE /api/workspace/invoices/:id, 0 başarısız; hazırlık, ölçüm değil), sonra ön izleme → kuru koşu → takas. Sonda yük 1,25–2,00.
+| Yol | UTC eski → yeni | İstanbul eski → yeni (yeni ÖNCE koştu) |
+|---|---|---|
+| Anlık Durum / Vade Takip (5 tur ort.) | 1.819 → 1.550 ms | 1.865 → 1.870 ms |
+| Takvim (5 tur) | 353 → 283 | 340 → 334 |
+| Geciken Taksit (5 tur) | 665 → 586 | 699 → 727 (+%4) |
+| Devir ön izleme | 20.442 → 19.525 | 20.101 → 21.480 (+%6,9) |
+| Kuru koşu (kopyada üret + değişmezler) | 60.151 → 61.874 (+%2,9) | 60.847 → 61.609 (+%1,3) |
+| Takaslı devir (409 ret — aşağıda) | 281 → 266 | 228 → 233 |
+HÜKÜM: kötüleşen yol yok — iki TZ'de ikinci koşan taraf hızlı (sıra etkisi); §7'deki Anlık Durum +%14,4 5 turda −%14,8 / +%0,3 çıktı. Kuru koşunun "olay döngüsü en çok"u 798–913 ms —
+TABANDA DA 838–845 ms (bu turun eki değil; 50 ms bütçesini eski kod da aşıyor → SONRAKİ SÜRÜME değil, BİLİNEN durum: kuru koşunun ana döngüdeki kısmı ayrıca ölçülmeli).
+100 BİN VERİDE KURU KOŞUNUN DEĞİŞMEZLERİ (yeni bulgu — iki kodda, iki TZ AYNI sınıflar):
+| Değişmez | Taban | Bu tur |
+|---|---|---|
+| mutabakat-yeni-yil | gl:120 +6.464.476,78; party:accounts 848 cari; opening:519 +144.157.049,11; doubtful:balance; doubtful:records; ledger:rule-diff 1.690,70; stock:opening; invoice:cheque; cheque:collections | gl:120 ve party:accounts YEŞİL; opening:519 −7,97; doubtful:balance; doubtful:records; ledger:rule-diff 1.690,70; stock:opening; invoice:cheque; cheque:collections |
+| yeni-k-oncesi-madde | 2 madde `doubtful-take:` (15.09.2026, 03.10.2026) | AYNI |
+| devirli-devirsiz | 102.00 beklenen 3.989.613,41 / bulunan 0; 108.00 55.832.433,27 / 0 | AYNI |
+| devirli-devirsiz-bekleyen | 120 (bir cari −1.690,70 — şüpheli), 336.90 beklenen −38.675.590,36 / bulunan 0, 519 … (ileti 300 karakterde kesildi — kalanı OKUNMADI) | AYNI |
+Takas 409 (ikisinde): "Devir için son işlem tarihinde (31.12.2026) hesabı atanmamış banka / POS bakiyesi var: 102.00 Hesabı Atanmamış Eski Hareketler borç yönünde 3.989.613,41 TL ve 108.00
+Hesabı Atanmamış Eski Hareketler borç yönünde 55.832.433,27 TL. Hesabı atanmamış eski banka ve POS hareketlerinin bakiyesi programın bu sürümünde yeni yıla açılış olarak taşınamıyor; devredilirse
+yeni yılda kaybol…" (S-D4B2-1 = A'nın kapatacağı ret — bu turda kodlanmadı).
+Yorum: bu tur gerçekçi büyük veride gl:120 / party:accounts'u kapattı ve 519 farkını 144 milyondan 7,97 TL'ye indirdi; kalan sınıflar bu turda kodlanmayan işlere bağlı görünüyor — şüpheli
+alacak (doubtful:*, yeni-k-oncesi-madde `doubtful-take`, ledger:rule-diff ve 120'deki 1.690,70 aynı tutar → İş 7), atanmamış 102.00 / 108.00 (S-D4B2-1), 336.90, stock:opening, invoice:cheque,
+cheque:collections, 519'un −7,97'si: KÖK NEDENİ OKUNMADI (DOĞRULANMADI) → D4a TUR 4 ilk adımı bu verinin kuru koşusunu sınıf sınıf çözmek.
 
 ## 8. Ekran görüntüleri (`docs/kanit/2026-12-03/d4a3/ekran/`)
 İş 0 grup senaryosu iki sunucuda, ekrandan (giriş → Cari → Liste / Grup Özeti; 1440 px): `devirsiz-cari-listesi.png`, `devirli-cari-listesi.png`, `devirsiz-grup-ozeti.png`,
@@ -114,8 +139,9 @@ yinelenmesi önerilir (aşağıdaki §7a ek ölçüm bunu yapıyor).
   S-SUR7-1 için etki listesi ÇIKARILMADI (git grep yapılmadı) → D4a TUR 4'ün ilk adımı.
 - İş 6 (plan okuyucu / ön izleme / ön denetim maddeleri): YAPILMADI → D4a TUR 4.
 - İş 7 (şüpheli 128 / 129 ≤K): ÖLÇÜLDÜ (kod okuması): `doubtful_receivables.devir_open_minor` / `devir_provision_minor` devir uygulayıcısında YAZILIYOR ama hiçbir okuyucu (ne
-  `lib/doubtful-gl.mjs` ne `lib/bank/doubtful.mjs` SQL ikizi ne routes/ledger) okumuyor — yani "≤K bastırması" iki yükleyicide de YOK (d4a2 raporu ilk yükleyicide var sanıyordu). Devirli
-  dosyada şüpheli alacağın 128 / 129 ve kontrol hesabı etkisi ÖLÇÜLMEDİ (DOĞRULANMADI) → D4a TUR 4 (önce devirli şüpheli senaryosuyla ölç).
+  `lib/doubtful-gl.mjs` ne `lib/bank/doubtful.mjs` SQL ikizi ne routes/ledger) okumuyor — yani "≤K bastırması" iki yükleyicide de YOK (d4a2 raporu ilk yükleyicide var sanıyordu). 100 bin
+  veride ÖLÇÜLDÜ (§7a): kuru koşuda `yeni-k-oncesi-madde` 2 madde `doubtful-take:` (≤K), doubtful:balance / doubtful:records, ledger:rule-diff 1.690,70 ve bekleyen 120'de aynı −1.690,70 →
+  açık ürün açığı; kodlanmadı → D4a TUR 4 (devirli şüpheli senaryosuyla kırmızı test önce).
 - İş 9 (v2.5.1 zinciri, Tablodan Aktar ≤K kalıcı test): YAPILMADI → D4a TUR 4.
 
 ## 10. KULLANICIYA SORULMALI
@@ -165,7 +191,8 @@ nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlı
 ## 18. Sonraki turlara
 - D4a TUR 4'E: İş 4 (BAŞ MİMAR §11 (3) sonrası), İş 5'in dört sorusu (S-SUR7-1 önce `git grep` etki listesi; Tahsilat raporları toplamı değişiyorsa KULLANICIYA SORULMALI),
   S-D4A2-1 (K ve öncesinde mahsubu yapılmamış ay varsa ön denetimde DURUR — değiştireceği: ön izleme / uygula 409, Devir Raporu'nda yeni madde; bugün devir geçiyor ve 191 / 391 açılışta),
-  İş 6, İş 7 (önce ölç), İş 9, BM-6 (BAŞ MİMAR §11 (2) sonrası).
+  İş 6, İş 7 (§7a'da ölçüldü — kırmızı), İş 9, BM-6 (BAŞ MİMAR §11 (2) sonrası); 100 bin verinin kuru koşusundaki kalan sınıflar (336.90, stock:opening, invoice:cheque,
+  cheque:collections, opening:519 −7,97 — kök nedeni OKUNMADI) sınıf sınıf (ölçüm betiği `docs/kanit/2026-12-03/d4a3/olc-devir.mjs.txt`).
 - D4b DÜZELTMESİNE: integrity `invoice:offset` devir kalemi hedefi (§11 (1)) → 'bekleyen' sınıfının kaldırılması; `devirliKur` yardımcısı (§11 (4)); d4a2-defter'in takas bloklarındaki
   `olcumSartAtla` artık gereksiz (bu turun `devir-d4a3-takas` testi kancasız geçiyor) — kaldırılabilir.
 - D4c TUR 2'YE: Geri Al / Devri Yenile sonrasında tek borç sırasının ön geçişi (devir izi kalkınca girdi aynen — B12).
