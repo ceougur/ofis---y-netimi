@@ -13,7 +13,7 @@ import { restart, startTakas, waitJob } from "./fixtures/devir-d4b2-ortak.mjs";
 
 let seq = 0;
 const rid = () => `d4a5-donem-${process.pid}-${String(++seq).padStart(4, "0")}`;
-async function build(side) {
+async function build(side, variant = "esles") {
   const api = side.api;
   const clock = side.server.clock;
   clock.set("2026-02-01T10:00:00+03:00");
@@ -24,6 +24,12 @@ async function build(side) {
     requestId: rid(), date: "2026-02-01", confirm: true, lines: [{ account: "500", side: "credit", amount: "40.000" }, { account: "590", side: "credit", amount: "10.000" }],
   }));
   assert.equal(match.afterMinor, 0, "519 eşleştirmeyle sıfırlandı");
+  if (variant === "ters") {
+    // Eşleştirme ters kaydedilir (590 → 0, 519 yine 50.000), sonra 519 yalnız 500'e eşleştirilir: arşivde 590 = yalnız dönem sonucu 12.373,00.
+    await must("eşleştirmeyi ters kaydet", api.post(`/api/admin/ledger/vouchers/${match.voucher.id}/reverse`, { requestId: rid() }));
+    const again = await must("yeniden eşleştirme (yalnız 500)", api.post("/api/admin/ledger/opening-match", { requestId: rid(), date: "2026-02-01", confirm: true, lines: [{ account: "500", side: "credit", amount: "50.000" }] }));
+    assert.equal(again.afterMinor, 0);
+  }
   clock.set("2026-06-01T10:00:00+03:00");
   await must("Borç Yaz", api.post(`/api/workspace/accounts/${cari}/entries`, { kind: "debt", amount: "12.373", date: "2026-06-01", note: "Hizmet" }));
   clock.set(NOW.time);
@@ -82,6 +88,48 @@ describe("D4a TUR 5 — S-DKDV-1 = B: Açılış Eşleştirme ile 590'a yazılan
     assert.equal(yeni[602], undefined, "gelir hesabı yeni yıla açılmaz");
     assert.equal(yeni[590], eski[590] + eski[602], "devirli 590 = devirsiz 590 + dönem sonucu");
     for (const code of ["100", "120", "500"]) assert.equal(yeni[code], eski[code], `hesap ${code}`);
+    assert.deepEqual(await integrity(devirli.api), { ok: true, red: [] });
+  });
+});
+
+describe("D4a TUR 5 — S-DKDV-1 = B: ters kaydedilmiş Açılış Eşleştirme sayılmaz (ters kaydıyla birlikte 0); 590 yalnız dönem sonucu", () => {
+  let devirsiz;
+  let kaynak;
+  let devirli;
+  let dry;
+  let started;
+  let takasJob;
+  before(async () => {
+    devirsiz = await boot({ now: NOW });
+    await build(devirsiz, "ters");
+    kaynak = await boot({ now: NOW });
+    await build(kaynak, "ters");
+    dry = await applyDry(kaynak.api, { option: "borc-alacak" });
+    ({ started } = await startTakas(kaynak.api));
+    if (started.status === 200) {
+      takasJob = await waitJob(kaynak.api, started.data.id);
+      if (takasJob.state === "done") devirli = await restart(kaynak);
+    }
+  });
+  after(async () => {
+    await devirsiz?.server.close().catch(() => {});
+    if (devirli) await devirli.server.close().catch(() => {});
+    else await kaynak?.server.close().catch(() => {});
+  });
+
+  it("ön koşul (devirsiz): 590 = 0 (ters kayıtla), 500 = 50.000,00 alacak; Mutabakat yeşil", async () => {
+    assert.deepEqual(await trialOf(devirsiz.api), { 100: 50000, 120: 12373, 500: -50000, 602: -12373 });
+    assert.deepEqual(await integrity(devirsiz.api), { ok: true, red: [] });
+  });
+
+  it("kuru koşu bütün değişmezleri yeşil; takaslı devir biter; yeni yılda 590 = 12.373,00 alacak (yalnız dönem sonucu)", async () => {
+    const red = (dry.job?.sonuc?.degismezler || []).filter(row => !row.ok).map(row => ({ kod: row.kod, ayrinti: row.ayrinti }));
+    assert.deepEqual(red, []);
+    assert.equal(takasJob?.state, "done", JSON.stringify(takasJob?.error || takasJob?.nedenler || {}).slice(0, 1200));
+    assert.ok(devirli, "devir yapıldı");
+    const yeni = await trialOf(devirli.api);
+    assert.equal(yeni[590], -12373, JSON.stringify(yeni));
+    assert.equal(yeni[500], -50000);
     assert.deepEqual(await integrity(devirli.api), { ok: true, red: [] });
   });
 });
