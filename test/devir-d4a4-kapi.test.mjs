@@ -10,6 +10,7 @@ import { createPeriod } from "../server/lib/period.mjs";
 import { createRouter } from "../server/lib/router.mjs";
 import { registerLedgerRoutes } from "../server/routes/ledger.mjs";
 import { __devirUygulamaTest } from "../server/routes/devir.mjs";
+import { must } from "./banka-210-ortak.mjs";
 import { K, NOW, applyDry, scenario } from "./fixtures/devir-d4b1-ortak.mjs";
 import { restart, takas } from "./fixtures/devir-d4b2-ortak.mjs";
 
@@ -24,6 +25,13 @@ describe("D4a TUR 4 — kapı (süzgeçli) türetme devirli dosyada süzgeçsizl
   let store;
   before(async () => {
     ctx = await scenario({});
+    // K'de BANKADA tahsilde olan evrak (≤K Bankaya Tahsile Ver, Ocak'ta bankadan tahsil): yeni yılda tahsil kaydının verilme maddesi devrin gününe taşınır (routes/ledger.mjs devirDates)
+    // — süzgeçli kurulumda da (mutasyon M4: süzgeçte devir tarihi okunmazsa süzgeçli madde süzgeçsizden ayrılır).
+    await ctx.api.post("/api/workspace/bank/setup/dismiss", {});
+    const bank = (await must("banka", ctx.api.post("/api/workspace/bank/accounts", { bankName: "Ziraat Bankası", name: "Tahsil Hesabı", kind: "demand", currency: "TRY", useCheque: true, useNote: true, opening: { date: "2026-01-01", amount: "0", confirmed: true } }))).id;
+    ctx.ids.bankada = (await must("bankada evrak", ctx.api.post("/api/workspace/cheques", { instrument: "cheque", bank: "Test Bankası", direction: "in", serialNo: "B-1", accountId: ctx.ids.a, amount: "900", issueDate: "2026-10-03", dueDate: "2027-01-04" }))).id;
+    await must("tahsile", ctx.api.post(`/api/workspace/cheques/${ctx.ids.bankada}/actions`, { action: "bank-deposit", date: "2026-12-10", bankAccountId: bank }));
+    await must("Ocak bankadan tahsil", ctx.api.post(`/api/workspace/cheques/${ctx.ids.bankada}/actions`, { action: "collect", date: "2027-01-04", method: "bank" }));
     await applyDry(ctx.api, { option: "borc-alacak" });
     __devirUygulamaTest.olcumSartAtla = true;
     try {
@@ -53,6 +61,7 @@ describe("D4a TUR 4 — kapı (süzgeçli) türetme devirli dosyada süzgeçsizl
     assert.ok(n("SELECT COUNT(*) AS n FROM plans WHERE devir_run <> ''") > 0, "devir kartı");
     assert.ok(n("SELECT COUNT(*) AS n FROM cheque_events WHERE devir_run <> '' AND kind = 'devir'") > 0, "devir evrak olayı");
     assert.ok(n("SELECT COUNT(*) AS n FROM account_entries WHERE devir_run <> ''") > 0, "devir cari satırı");
+    assert.ok(n(`SELECT COUNT(*) AS n FROM cheque_collections k JOIN cheque_events ev ON ev.cheque_id = k.cheque_id AND ev.devir_run <> '' AND ev.kind = 'devir' WHERE k.given_date <= '${K}'`) > 0, "K'de bankada devir evrakının tahsil kaydı");
   });
 
   const cases = () => {
@@ -64,6 +73,7 @@ describe("D4a TUR 4 — kapı (süzgeçli) türetme devirli dosyada süzgeçsizl
       ["yalnız kart", { plans }],
       ["yalnız evraklar", { cheques }],
       ["tek evrak (Ocak'ta tahsil)", { cheques: [ctx.ids.ocakTahsil] }],
+      ["tek evrak (K'de bankada, Ocak'ta bankadan tahsil)", { cheques: [ctx.ids.bankada] }],
       ["tek cari (Evrak Müşterisi)", { parties: [ctx.ids.a] }],
       ["hepsi", { parties, plans, cheques }],
     ];
