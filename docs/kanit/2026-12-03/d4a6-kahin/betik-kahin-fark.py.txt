@@ -1,0 +1,37 @@
+"""Sürücü çıktısı eski ↔ yeni: her senaryonun fark.json'u birebir mi; ozet.json alanları; kırmızı (fail) test adları birebir mi."""
+import json, os, re, sys
+E, Y, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
+rapor = {"tz": {}, "ozet": {}, "kirmizi": {}}
+for tz in ("UTC", "Europe-Istanbul"):
+    de, dy = os.path.join(E, tz), os.path.join(Y, tz)
+    fe = sorted(f for f in os.listdir(de) if f.endswith(".fark.json"))
+    fy = sorted(f for f in os.listdir(dy) if f.endswith(".fark.json"))
+    farkli = []
+    for f in sorted(set(fe) | set(fy)):
+        a = open(os.path.join(de, f), "rb").read() if f in fe else None
+        b = open(os.path.join(dy, f), "rb").read() if f in fy else None
+        if a != b:
+            farkli.append(f)
+    rapor["tz"][tz] = {"eski": len(fe), "yeni": len(fy), "farkli": farkli}
+oe = json.load(open(os.path.join(E, "ozet.json")))
+oy = json.load(open(os.path.join(Y, "ozet.json")))
+for k in sorted(set(oe) | set(oy)):
+    if k in ("program", "dal"):
+        continue
+    if json.dumps(oe.get(k), sort_keys=True) != json.dumps(oy.get(k), sort_keys=True):
+        rapor["ozet"][k] = {"eski": oe.get(k), "yeni": oy.get(k)}
+
+
+def fails(p):
+    t = open(p, encoding="utf-8", errors="replace").read()
+    return sorted(set(re.findall(r"^\s*not ok \d+ - (.*)$", t, re.M)))
+
+
+ke = fails(sys.argv[4])
+ky = fails(sys.argv[5])
+rapor["kirmizi"] = {"eski": len(ke), "yeni": len(ky), "yalniz_eski": [x for x in ke if x not in ky], "yalniz_yeni": [x for x in ky if x not in ke]}
+json.dump(rapor, open(OUT, "w"), ensure_ascii=False, indent=1)
+for tz, v in rapor["tz"].items():
+    print(tz, "senaryo", v["eski"], v["yeni"], "farklı", len(v["farkli"]), v["farkli"][:20])
+print("ozet farklı alanlar", list(rapor["ozet"]))
+print("kırmızı", rapor["kirmizi"]["eski"], rapor["kirmizi"]["yeni"], "yalnız eski", rapor["kirmizi"]["yalniz_eski"][:10], "yalnız yeni", rapor["kirmizi"]["yalniz_yeni"][:10])
