@@ -247,4 +247,43 @@ bakım kapısı cümlesiyle (yukarıda §0-3). Ana oturumun okuması için örne
 yedeğe döndürür. Devirden sonra girdiğiniz kayıtlar varsa sayısı gösterilir; bu kayıtlar 'Devri Geri Al Öncesi' yedeğinde kalır. İlk şirkette (001) program yeniden başlar."
 
 ## 23. Commit listesi, dal ucu, ana oturumun yeniden koşacağı komutlar
-(§23a'da doldurulur.)
+Taban `t252-d4c1-taban` = 4d82ddf0 (D4b tur 2 ucu). Yedek dalı `claude/ajan-252-d4c1` (zorla gönderme hiç yapılmadı; her commit'ten sonra gönderildi). Commit'ler (eskiden yeniye):
+| Commit | Ajan | İçerik |
+|---|---|---|
+| 2180b08c6 | ilk | Devri Geri Al tasarım notu + Nasıl bozulur? listesi |
+| 234338346 | ilk | Geri Al sunucu tarafı (ön bilgi, başlat, durum; günlük + açılışta tamamlama; 001 hazırlık) + ilk test |
+| 12fbdfb3a | 1. devam | Geri Al yolları testi |
+| 34d1f5d6c | 1. devam | kesme noktaları testi + açılışta iz bir kez düzeltmesi |
+| ed699fcd6 | 1. devam | iletiler testi + "Yalnız Son Devir Geri Alınır" tam cümle |
+| d76b24ae7 | 1. devam | WhatsApp devirde kabul testi |
+| cd2e946a0 | 1. devam | Devri Yenile tasarım notu + Geri Al notuna eklemeler |
+| e4164ff45 | 1. devam | WhatsApp kabulüne açık toplu iş (M6'yı öldürür) |
+| 18fe8d5b2 | 1. devam | Kanıt: eski kod kırmızısı, yeni 44 / 44 iki TZ, mutasyon UTC, ileti cümleleri; hız ölçüm betiği |
+| e18ff7a02 | 1. devam | rapor taslağı; Kanıt: mutasyon Europe/Istanbul |
+| c44b6d086 | 1. devam | Kanıt: son kod 45 / 45 iki TZ; komşular 4 parça 2.245 / 2.245 (= `t252-d4c1-kesik2`) |
+| 57a020517 | 2. devam | hız ölçüm betiği: ölçüm verisine kendi parolasıyla giriş, 001'de yeniden başlatmalar, açılış süresi (ana oturumun sakladığı yama) |
+| 0086ad564 | 2. devam | Kanıt: hız 002 |
+| eeab5e0ed | 2. devam | Kanıt: ölçüm koşucusu kopyasında parola ortamdan |
+| 0c42d2a25 | 2. devam | Kanıt: hız 001 + açılış tabanı |
+| 0ab5309d0 | 2. devam | rapor: ikinci devam notu, §2, §3 |
+| 4231522ee | 2. devam | rapor §9; Kanıt: açılış önce / sonra |
+| (bu commit) | 2. devam | rapor §23 — dal ucu `git ls-remote origin claude/ajan-252-d4c1` ile okunur (son iletide yazılı) |
+
+Ürün kodu (`server/**`) en son ed699fcd6'da, testler en son e4164ff45'te değişti; sonrası yalnız kanıt / rapor / ölçüm betiği (CI dışı, `.test.mjs` değil).
+
+Ana oturumun yeniden koşacağı komutlar (kendi sınama ağacında; `KANIT_DIR=<not defteri>`, `HUKUK_LICENSE_URL=http://127.0.0.1:9`, yük koşuları `flock -s` ölçüm kilidi altında):
+1. Yeni testler iki TZ (beklenen 45 / 45, ~80 sn):
+   `TZ=UTC node tools/kanit.mjs kos d4c1-yeni-UTC -- node --test test/devir-d4c1-geri-al.test.mjs test/devir-d4c1-geri-al-yollar.test.mjs test/devir-d4c1-kesinti.test.mjs test/devir-d4c1-ileti.test.mjs test/devir-d4c1-whatsapp.test.mjs`
+   ve aynısı `TZ=Europe/Istanbul` (`d4c1-yeni-Europe-Istanbul`).
+2. Eski kod kırmızısı: `git worktree add --detach --no-checkout <yer> t252-d4c1-taban` → sparse (`server client test tools package.json package-lock.json`) → checkout; kopyaya YALNIZ
+   `test/devir-d4c1-*.test.mjs` + `test/fixtures/devir-d4c1-ortak.mjs`; dosya dosya koşu. Beklenen: geri-al 0 / 1, geri-al-yollar 0 / 5, kesinti 0 / 32, ileti 0 / 5, whatsapp 0 / 2 — neden
+   "Devri Geri Al yok (eski kod)" / "Devri Geri Al'ın iletileri yok" / bakım kapısında eski devir cümlesi (§3; iletisi okunmalı — ders 38).
+3. Mutasyon (15 mutant, beklenen 15 / 15 öldü; iki TZ): `python3 -I docs/kanit/2026-12-03/d4c1-mutasyon.py.txt <ayrı kopya kökü> <TZ> <çıktı.json>` (koşucu dosyayı kopyada değiştirir,
+   geri yazar; ana ağaçta KOŞULMAZ).
+4. Komşular (189 dosya, 4 parça, beklenen 666 + 468 + 603 + 508 = 2.245, hepsi geçer): parça n için `node --test $(sed -n '<aralık>p' docs/kanit/2026-12-03/d4c1-komsu-liste.txt)`,
+   aralıklar p0 `1,49`, p1 `50,99`, p2 `100,145`, p3 `146,189`; liste tamlığı ana oturumun kendi taramasıyla denetlenmeli (§2 TARAMA ÖLÇÜTÜ).
+5. Hız (ölçüm `flock -x`, yük ≤ 2; temiz-100k `data/` klasörünün TAZE kopyası, her koşuda ayrı): `OLCUM_PAROLA=<ölçüm verisinin parolası> node test/devir-d4c1-hiz-olcum.mjs <kopya>/data
+   2025-12-31 2026-10-10 002` ve `… 001`; açılış tabanı ve önce / sonra: `d4c1-acilis-taban.mjs.txt`, `d4c1-acilis-once-sonra.sh.txt` (kanıtta). Beklenen yön: Geri Al 002 ~1,1 sn, 001 ~3,0 sn +
+   yeniden başlatma ~20 sn (olağan açılış ~16,7 sn), olay döngüsü en çok ≤ 50 ms.
+6. Windows (ders 18, 48): dosya işlemi testleri (`devir-d4c1-geri-al-yollar`, `devir-d4c1-kesinti`) CI Windows × Node 22 / 24 iki koşu.
+7. Birleşimde yeniden koşu: D4a tur 1 + D4b tur 1–2 ile TEK sınama ağacında (ders 41 — Geri Al ortak katmana / yedeğe / açılışa dokunuyor: şema kapısı + geri yükleme testleri komşu).
