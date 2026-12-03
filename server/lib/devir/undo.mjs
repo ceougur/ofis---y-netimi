@@ -382,6 +382,23 @@ export function writeUndoTrace(file, { actor = null, type, entity, data = {}, la
   }
 }
 
+/** Dosyada bu işin izi var mı (salt okunur; okunamazsa false — iz yazılır). */
+export function hasTrace(file, type, entity) {
+  let db = null;
+  try {
+    db = new DatabaseSync(file, { readOnly: true });
+    return Boolean(db.prepare("SELECT 1 FROM audit_events WHERE type = ? AND entity_id = ? LIMIT 1").get(type, String(entity || "")));
+  } catch {
+    return false;
+  } finally {
+    try {
+      db?.close();
+    } catch {
+      // kapalı
+    }
+  }
+}
+
 /**
  * AÇILIŞTA yarım Geri Al (tasarım notu §4). Sunucu dinlemeden önce, şirket örneği açılmadan (001'de applyStagedRestore'dan sonra) çağrılır. Hâl DOSYADAN okunur:
  *   - "devirli" (geri yükleme olmadı: süreç günlükten sonra / geri yüklemeden önce öldü, ya da 001'in hazırlığı açılışta uygulanamadı) → günlük atılır, devirli hâl aynen; iz devir.undo_failed;
@@ -406,7 +423,8 @@ export function resolveUndoJournalSync({ registry, companyId, companyDataDir, li
     return { durum, journal };
   }
   const sonuc = finishUndoSync({ registry, companyId, companyDataDir, journal, at });
-  writeUndoTrace(livePath, { actor, type: "devir.undone", entity: journal.id, data: { year: journal.yil, cutoff: journal.kesim || "", devirRunId: journal.devirRunId || "", reason: journal.gerekce || "", records: journal.kayitSayisi || 0, backup: journal.yedek || "", source: journal.kaynak || "", archiveMovedTo: sonuc.arsivTasindi ? path.relative(companyDataDir, sonuc.arsivTasindi).split(path.sep).join("/") : "", completedOn: "acilis" }, lastUndo: { ok: true, id: journal.id, yil: journal.yil, an: at, acilistaTamamlandi: true }, now });
+  // İz yazılıp günlük silinmeden süreç öldüyse iz zaten vardır — ikinci kez yazılmaz (kesme noktası "iz").
+  if (!hasTrace(livePath, "devir.undone", journal.id)) writeUndoTrace(livePath, { actor, type: "devir.undone", entity: journal.id, data: { year: journal.yil, cutoff: journal.kesim || "", devirRunId: journal.devirRunId || "", reason: journal.gerekce || "", records: journal.kayitSayisi || 0, backup: journal.yedek || "", source: journal.kaynak || "", archiveMovedTo: sonuc.arsivTasindi ? path.relative(companyDataDir, sonuc.arsivTasindi).split(path.sep).join("/") : "", completedOn: "acilis" }, lastUndo: { ok: true, id: journal.id, yil: journal.yil, an: at, acilistaTamamlandi: true }, now });
   removeUndoJournal(companyDataDir);
   log?.warn?.(`Yarıda kalan devri geri alma (${journal.yil}) açılışta tamamlandı: arşiv kaydı ${sonuc.kayitSilindi ? "kaldırıldı" : "zaten yoktu"}${sonuc.arsivTasindi ? `, arşiv klasörü ${sonuc.arsivTasindi} yerine taşındı` : sonuc.arsivHata ? `, arşiv klasörü taşınamadı (${sonuc.arsivHata})` : ""}.`);
   return { durum, journal, sonuc };
