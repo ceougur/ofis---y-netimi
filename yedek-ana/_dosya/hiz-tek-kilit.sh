@@ -12,8 +12,14 @@ ES=/dev/shm/bkt2-eski
 [ -e $AG/server/app.mjs ] && [ -e $ES/server/app.mjs ] || { echo "$(date -u +%H:%M) H2: kopya yok" >> "$K/ADIMLAR.txt"; exit 5; }
 mkdir -p /dev/shm/bkt2-tmp
 exec 9>"$SP/olcum.lock"
-flock -x -n 9 || { echo "$(date -u +%H:%M) H2: özel kilit dolu — BAŞLAMADI" >> "$K/ADIMLAR.txt"; exit 7; }
-awk '{exit !($1 <= 2.0)}' /proc/loadavg || { echo "$(date -u +%H:%M) H2: yük $(cut -d' ' -f1-3 /proc/loadavg) > 2 — BAŞLAMADI" >> "$K/ADIMLAR.txt"; exit 8; }
+# 23:3x: özel kilit GÖRÜNÜR biçimde beklenir (flock -x -w; kibar sarıcılar yol verir — ders 50: sıra flock ile); alınınca kilitli yükler durur, 90 sn dinlenme,
+# yük > 2 ise 120 sn daha; yine > 2 ise kilit bırakılır, ölçülmez (çıkış 8).
+echo "$(date -u +%H:%M) H2: özel kilit bekleniyor (en çok ${BEKLE:-2400} sn) · yük $(cut -d' ' -f1-3 /proc/loadavg)" >> "$K/ADIMLAR.txt"
+flock -x -w ${BEKLE:-2400} 9 || { echo "$(date -u +%H:%M) H2: özel kilit ${BEKLE:-2400} sn içinde alınamadı — BAŞLAMADI" >> "$K/ADIMLAR.txt"; exit 7; }
+echo "$(date -u +%H:%M) H2: özel kilit alındı · yük $(cut -d' ' -f1-3 /proc/loadavg) — 90 sn dinlenme" >> "$K/ADIMLAR.txt"
+sleep 90
+awk '{exit !($1 <= 2.0)}' /proc/loadavg || sleep 120
+awk '{exit !($1 <= 2.0)}' /proc/loadavg || { echo "$(date -u +%H:%M) H2: kilit altında yük $(cut -d' ' -f1-3 /proc/loadavg) > 2 — ÖLÇÜLMEDİ" >> "$K/ADIMLAR.txt"; exit 8; }
 echo "$(date -u +%H:%M) H2 başladı (özel kilit tek sefer) · yük $(cut -d' ' -f1-3 /proc/loadavg)" >> "$K/ADIMLAR.txt"
 n=0
 for yan in taban yeni yeni taban; do

@@ -54,7 +54,7 @@ case $h in
 HV)
   [ -e $DEVIRLI/data ] && { echo "$(date -u +%H:%M:%S) devirli veri zaten var" >> $O/ADIMLAR.txt; exit 0; }
   mkdir -p $D/veri && rm -rf $D/veri/hv-tmp && mkdir -p $D/veri/hv-tmp/backups && cp -a $SRC/data $D/veri/hv-tmp/data || exit 1
-  ( cd /tmp && TZ=UTC flock -s -w 3600 $SP/olcum.lock timeout -k 5 1500 node --disable-warning=ExperimentalWarning $SP/d4a4/betik/olc-sinif.mjs $SONRA $D/veri/hv-tmp $O/HV-sinif-zorla-utc.json zorla > $O/HV-sinif-zorla-utc.log 2>&1 )
+  ( cd /tmp && TZ=UTC bash $SP/yuk-kilit.sh timeout -k 5 1500 node --disable-warning=ExperimentalWarning $SP/d4a4/betik/olc-sinif.mjs $SONRA $D/veri/hv-tmp $O/HV-sinif-zorla-utc.json zorla > $O/HV-sinif-zorla-utc.log 2>&1 )
   rc=$?; echo "$(date -u +%H:%M:%S) HV olc-sinif zorla çıkış $rc" >> $O/ADIMLAR.txt
   [ $rc -eq 0 ] && mv $D/veri/hv-tmp $DEVIRLI && echo "$(date -u +%H:%M:%S) devirli veri $DEVIRLI ($(du -sh $DEVIRLI | cut -f1))" >> $O/ADIMLAR.txt ;;
 HA)
