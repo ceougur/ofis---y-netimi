@@ -2,7 +2,7 @@
 
 Taban: `t252-se2-taban` = d207d1d20. Yedek dalı: `claude/ajan-252-se2`. Kâhinin beklentisine ve programın koduna DOKUNULMADI.
 
-SÜREN KOŞU: muhasebe sürücüsü TABAN (eski sürücü, /dev/shm/se2-ger/eski) 71 devir senaryosu × 2 TZ ve YENİ sürücü (devir + gp + s157–s162) × 2 TZ — başlangıç 03.12 ~17:05 UTC; çıktı not defteri se2/muh-ger-taban, se2/muh-ger-yeni; kanıt ad se2-ger-taban, se2-surucu-muhasebe-yeni
+SÜREN KOŞU: (1) muhasebe TABAN sürücüsü 71 devir senaryosu × 2 TZ (/dev/shm/se2-ger/eski; başlangıç ~17:35 UTC; çıktı not defteri se2/muh-ger-taban; kanıt ad se2-ger-taban); (2) cari `--yapim-asamasi-yaz` TZ=UTC (başlangıç ~17:40 UTC; konsol se2/cari-yaz-U.konsol; kanıt ad se2-kahin-cari-yapim-yaz-U). BİTTİ: muhasebe YENİ (78 süzgeç, iki TZ; se2/muh-ger-yeni; kanıt se2-surucu-muhasebe-yeni).
 
 ## 0. NASIL BOZULUR (koddan ÖNCE yazıldı)
 
