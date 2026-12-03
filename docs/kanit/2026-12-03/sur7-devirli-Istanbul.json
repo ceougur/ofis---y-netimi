@@ -1,0 +1,32 @@
+{
+  "ad": "sur7-devirli-Istanbul",
+  "komut": "node /home/user/ofis---y-netimi/.claude/worktrees/agent-a043f1e9b45a552f7/test/bagimsiz/muhasebe-surucu/kos.mjs --senaryo rastgele-1,rastgele-2,rastgele-3,rastgele-7,s04-gider-yansitma-stopaj-devir,s122-kd-kredi-devri,s123-kd-hesapsiz-acilis-oncesi-devir,s124a-kd-acilis-olabilir-onay-devir,s124b-kd-acilis-olabilir-ret-devir,s125-kd-kural-farki-devir,s126-kd-excel-karti-devir,s127-kd-kapali-odenmis-kart-devir,s128-kd-degersiz-alacak-devir,s129-kd-k-oncesi-kayit-devir-tabani,s130-kd-esmm-defter-turu-devir,s131-kd-cari-turu-devir,s132-kd-odeme-sozu-devir,s133-kd-geri-al-yeniden-devir,s134-kd-ikinci-yil-devri-kar,s135-kd-ikinci-yil-devri-zarar,s136a-kd2-mahsup-k-oncesi-alis-devirli,s137a-kd2-mahsup-kismi,s137b-kd2-mahsup-devirden-once-silindi,s137c-kd2-mahsup-devirden-sonra-silindi,s137d-kd2-mahsup-kilit-K-iken-yazildi,s138a-kd2-mahsup-k-oncesi-satis-devirli,s139a-kd2-kilit-K-fis-yeni-yila,s139b-kd2-kilit-tamamen-acilir,s140-kd2-excel-kayit-tarihi-devir,s141-kd2-ret-nedenleri-kumesi,s142-kd2-ayni-yil-ikinci-devir,s143a-kd2-hesapsiz-pos-devir-kapanissiz,s143b-kd2-hesapsiz-pos-devir-kapanisli,s145-kd3-kart-kapat-belge-tarihi,s146a-kd3-bm5-k-sonrasi-kart-kapat-devirli,s147-kd3-uzman-ilk-kabul-raporlar,s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi,s148b-kd3-kilidi-ac-etkin-fis-kilit-K,s149a-kd3-st51-bakiye-sifir-sadece-bakiye,s149b-kd3-st51-bakiye-sifir-borc-alacak,s150-kd3-stok-urun-urun-devir,s151-kd3-evrak-yon-durum-devir,s152-kd3-bm6-odeme-kalemi-devir,s155-kd3-devri-yenile-st21,s156-kd3-zincirleme-devir-st21,s21-devir-ayni-adli-iki-cari,s22-devir-temel,s23-devir-pos-valor-kg6,s24-devir-eksi-stok-kg9,s25-devir-onceki-yil-kg12,s26a-devir-borc-ve-alacaklari-aktar,s26b-devir-sadece-bakiyeyi-aktar,s27-devir-yoldaki-supheli-evrak-taksit,s28-devri-yenile-kg7,s29-devri-geri-al,s31-eslestirme-sonra-devir,s32-yil-donumu-29-subat,s34-ocakta-aralik-iadesi,s39-mahsup-acik-kalem,s45-m2-devirde-gecikmis-ayni,s46-m3-m12-tek-net-satir-ekstre,s47-m4-onceki-yil-kilitli,s48-m5-eksi-stok-devri,s50-m13-supheli-devir,s56-r3-kilitli-bag,s63-s11-kilitli-karsiliksiz,s66-s18-avans-evrak-karsiliksiz,s72-s21-pos-valor-resmi-tatil,s73-s24-devir-k-kilidi --tz Europe/Istanbul --cikti /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/sur7d/cikti-devirli-Istanbul --paralel 2",
+  "commit": "497192f55acdb0ea6c1c68ae90108fecb88c9042",
+  "dal": "worktree-agent-a043f1e9b45a552f7",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T00:07:54.561Z",
+  "sure_sn": 269,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 7076,
+    "gecen": 6856,
+    "basarisiz": 60,
+    "iptal": 0,
+    "atlanan": 160
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 60 başarısız, 0 iptal",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/sur7d/kanit/2026-12-03/sur7-devirli-Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a043f1e9b45a552f7",
+  "ham_cikti_sha256": "d10a37ab653978237a940f69c9430c8fb8af20b83ecc29fa752c9bffdd009481",
+  "ham_cikti_bayt": 62109
+}
