@@ -1,0 +1,7 @@
+kopya başlıyor 01:13:30 yük 2.64 2.77 1.99 6/166 2524
+kopya bitti 01:13:35
+özel kilit alındı 01:14:00 yük 3.15 2.90 2.06 2/126 3173
+yük > 2 — tek seferlik 120 sn bekleme
+bekleme sonrası 01:16:00 yük 0.42 1.94 1.81 1/131 3267
+ölçüm bitti 01:16:30 çıkış 0 yük 0.70 1.88 1.79 1/131 3307
+disk: /dev/vda        252G   26G   13G  68% /

@@ -1,0 +1,34 @@
+#!/bin/bash
+# D4c tur 1 — Geri Al hız ölçümü (ikinci devam ajanı). Kullanım: bash olc.sh <001|002> <etiket>
+# Kopya paylaşımlı kilitle (yük), ölçüm ÖZEL kilitle (ders 52). Kilit alınınca yük okunur; > 2 ise TEK SEFERLİK 120 sn beklenir ve yeniden okunur
+# (bekleme döngüsü yok); geçerlilik ölçüm betiğinin kendi 'yukBasta' alanıyla değerlendirilir.
+W=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4c1d2-olcum
+SRC=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/ana-kabul/temiz-100k/data
+LOCK=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/olcum.lock
+KOD=/home/user/ofis---y-netimi/.claude/worktrees/agent-a0b28218ed35254a4
+S=$1; E=$2
+D=$W/kopya-$S-$E
+OUT=$W/d4c1-hiz-olcum-$S-$E
+[ -n "$S" ] && [ -n "$E" ] || exit 2
+[ -e "$D" ] && { echo "kopya zaten var: $D"; exit 3; }
+mkdir -p "$D" || exit 1
+echo "kopya başlıyor $(date -u +%T) yük $(cat /proc/loadavg)" > "$OUT.log"
+flock -s -w 3600 "$LOCK" cp -a "$SRC" "$D/data" || exit 1
+echo "kopya bitti $(date -u +%T)" >> "$OUT.log"
+flock -x -w 3600 "$LOCK" bash -c '
+  OUT=$1; D=$2; S=$3; KOD=$4
+  echo "özel kilit alındı $(date -u +%T) yük $(cat /proc/loadavg)" >> "$OUT.log"
+  l=$(cut -d" " -f1 /proc/loadavg)
+  if awk -v l="$l" "BEGIN{exit !(l>2)}"; then
+    echo "yük > 2 — tek seferlik 120 sn bekleme" >> "$OUT.log"; sleep 120
+    echo "bekleme sonrası $(date -u +%T) yük $(cat /proc/loadavg)" >> "$OUT.log"
+  fi
+  cd "$KOD" || exit 1
+  OLCUM_PAROLA="Kapi-Olcum-2026!" HUKUK_LICENSE_URL=http://127.0.0.1:9 TZ=UTC timeout -k 5 1800 node test/devir-d4c1-hiz-olcum.mjs "$D/data" 2025-12-31 2026-10-10 "$S" > "$OUT.json" 2> "$OUT.err"
+  rc=$?
+  echo "ölçüm bitti $(date -u +%T) çıkış $rc yük $(cat /proc/loadavg)" >> "$OUT.log"
+  exit $rc
+' _ "$OUT" "$D" "$S" "$KOD"
+rc=$?
+echo "disk: $(df -h / | tail -1)" >> "$OUT.log"
+exit $rc
