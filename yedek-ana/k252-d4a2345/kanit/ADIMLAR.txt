@@ -1,0 +1,27 @@
+18:27 YÜK YÜKSEK (8.11 4.69 3.72) — ERTELENDİ: Y5-U YE5-U Y5-I YE5-I KB-U KB-I KC
+18:53 PARÇA Y5-U başladı · yük 2.04 5.55 6.64
+18:54 d4a2345-y5-UTC çıkış 0 · [kanit] d4a2345-y5-UTC: GEÇTİ · çıkış 0 · 62/62 geçti, 0 başarısız, 0 iptal, 0 atlanan
+18:54 PARÇA Y5-U bitti
+18:54 PARÇA YE5-U başladı · yük 2.19 5.15 6.46
+18:54 kopya /dev/shm/d4a5-ana-eski = 7da725066
+18:54 eski kopyaya yalnız TUR 5'in yeni dört test dosyası kondu
+18:54 d4a2345-ye5-UTC çıkış 1 · [kanit] d4a2345-ye5-UTC: BAŞARISIZ (çıkış 1; 35 başarısız, 0 iptal) · çıkış 1 · 7/42 geçti, 35 başarısız, 0 iptal, 0 atlanan
+18:54 PARÇA YE5-U bitti
+18:54 PARÇA Y5-I başladı · yük 2.14 4.99 6.38
+18:55 d4a2345-y5-Istanbul çıkış 0 · [kanit] d4a2345-y5-Istanbul: GEÇTİ · çıkış 0 · 62/62 geçti, 0 başarısız, 0 iptal, 0 atlanan
+18:55 PARÇA Y5-I bitti
+18:55 PARÇA YE5-I başladı · yük 2.64 4.75 6.24
+18:55 d4a2345-ye5-Istanbul çıkış 1 · [kanit] d4a2345-ye5-Istanbul: BAŞARISIZ (çıkış 1; 35 başarısız, 0 iptal) · çıkış 1 · 7/42 geçti, 35 başarısız, 0 iptal, 0 atlanan
+18:55 PARÇA YE5-I bitti
+18:55 PARÇA KB-U başladı · yük 2.50 4.61 6.17
+18:56 d4a2345-kilit4b1-UTC çıkış 0 · [kanit] d4a2345-kilit4b1-UTC: GEÇTİ · çıkış 0 · 189/189 geçti, 0 başarısız, 0 iptal, 0 atlanan
+18:56 PARÇA KB-U bitti
+18:56 PARÇA KB-I başladı · yük 3.87 4.66 6.05
+18:58 d4a2345-kilit4b1-Istanbul çıkış 0 · [kanit] d4a2345-kilit4b1-Istanbul: GEÇTİ · çıkış 0 · 189/189 geçti, 0 başarısız, 0 iptal, 0 atlanan
+18:58 PARÇA KB-I bitti
+18:58 YÜK YÜKSEK (4.97 4.82 5.97) — ERTELENDİ: KC
+19:30 PARÇA KC başladı · yük 0.21 0.89 2.02
+19:42 d4a2345-kahin-cari-UTC çıkış 0 · [kanit] d4a2345-kahin-cari-UTC: GEÇTİ · çıkış 0 · 29333/29333 geçti, 0 başarısız, 0 iptal, 0 atlanan
+19:42 d4a2345-kahin-defter-UTC çıkış 0 · [kanit] d4a2345-kahin-defter-UTC: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan
+19:42 PARÇA KC bitti
+19:42 YÜK YÜKSEK (5.03 4.08 3.22) — ERTELENDİ: S1 S2 S3 S4 SC1 SC2 SC3 SC4
