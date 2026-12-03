@@ -2,6 +2,28 @@
 
 Taban `t252-d4a5-taban` (7da725066). Yedek dalı `claude/ajan-252-d4a5`. Tasarım ve yeniden üretim: `docs/devir/2.5.2-DEVAM/d4a5-tasarim.md`.
 
+## §0 KESİNTİDEN SONRA (ilk ajan 03.12.2026 15:03:43 UTC'de kapsayıcı yenilenince kesildi; devam ajanı c7315aec9'dan sürdürdü)
+
+Kesik nokta `t252-d4a5-kesik` = c7315aec9; rapor taslağının commit edilmemiş 41 satırı ana oturumun sakladığı fark dosyasından uygulandı (b8cdea81c). Taban kopyası
+yeniden kuruldu: `/dev/shm/d4a5d-eski` (`git worktree add --detach` t252-d4a5-taban, seyrek). Durum koddan, commit listesinden ve not defterinden okundu (tahmin değil):
+
+| Madde | Durum | Commit / kanıt | Not |
+|---|---|---|---|
+| İş 0 yeniden üretim + nasıl bozulur + tasarım | BİTTİ | 5b4386119, ee38b73e8 | — |
+| İş 1 (2a; S-D4B2-1 = A) | BİTTİ | 55bdb02ba | — |
+| İş 2 (2b şüpheli ≤K) | BİTTİ | 816dc4f77 (+ 32dac8fe4 519 alanı, b4e874495 iz istisnası) | — |
+| İş 3 (invoice:cheque) | BİTTİ (kod + test); EKRAN GÖRÜNTÜSÜ YAPILMADI | f6ec2f15a | ilk ajanın betiği not defterinde (`d4a5/betik/ekran-evrak.mjs`), çıktı yok — bu devamda koşulur |
+| İş 4 (cheque:collections bekleyen) | BİTTİ | f6ec2f15a, a64c802df (BİLEREK test ön koşulu) | — |
+| İş 5 | YAPILMADI — ilk ajanın commit'lerinde YOK (`git diff --stat t252-d4a5-taban..c7315aec9` İş 5'in hiçbir yerine — devirliKur yardımcısı, 590 / 591 denetimi, Excel kartının cari girdisi, stok fiyatı — dokunmuyor; rapor taslağında da yok) | — | bu devamda S-DKDV-1 = B KODLANDI (48866acf6); kalanı 'D4a TUR 6'YA' (nedenleriyle, aşağıda) |
+| İş 6 kâhin karşılaştırması | YARIM → YENİDEN | not defterindeki 'yeni' koşular 14:30'da, ürün kodunu değiştiren 32dac8fe4'ten (14:59) ÖNCE; taban koşusu yarıda (kopya silindi) | kanıt sayılmaz; taban + son kod yeniden |
+| İş 7 hız | YARIM | c7315aec9: ölçümler 14:50'den önce (`neden-*` damgaları 14:50–14:55 UTC, betik onlardan önce) — 32dac8fe4'ten (14:59) ÖNCE; `dok-yeni` yok | 32dac8fe4'ün değiştirdiği Mutabakat ve 519 beklenen yolları + bu devamın değiştirdiği kuru koşu son kodla yeniden ölçülür; öbür yollar ölçülmüş |
+| İş 8 mutasyon | YARIM (kanıt değil) | not defterinde commit edilmemiş sonuç (M04, M08 YAŞADI; kopya 32dac8fe4'ten önce kurulmuş, silindi) | son kodla yeniden; yaşayanlara test |
+| İş 9 tam `npm test` | YARIM | parça 1 / 4 yarıda, sonuç yok | dört parça yeniden (son koddan sonra) |
+| Kabul (1–4) 100 bin sınıf tablosu iki TZ | BİTTİ (f6ec2f15a koduyla) | 5622f3de1 | bu devamın kodu devir denetimine dokunduğu için iki TZ yeniden |
+| Kabul — yeni testler taban kırmızı / yeni yeşil iki TZ | BİTTİ | cf7f439c6 | S-DKDV-1 testi bu devamda (`d4a5d-donem`) |
+| Kabul — devirsiz eşdeğerlik (bayt bayt) | YARIM | c7315aec9: 16 yolun 14'ü aynı; Mutabakat / 519 farkı 32dac8fe4'le kapatıldı, `dok-yeni` kanıtı yok | yeniden |
+| Komşu taraması (ders 10) | BİTTİ (5 parça) | cf7f439c6 | bu devamda devir komşuları (a00 + a01 + yeni test + Açılış Eşleştirme) yeniden: 236 / 236, 242 / 242 (UTC) |
+
 ## §1 Değişen gözlenebilir davranışlar (önce → sonra)
 
 1. **2a — Hesabı atanmamış 102.00 / 108.00 (S-D4B2-1 = A).** Önce: takaslı devir başlatılınca 409 "Hesabı Atanmamış Banka Bakiyesi Var" (100 bin veride
