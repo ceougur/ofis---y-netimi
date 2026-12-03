@@ -1,0 +1,14 @@
+M15 ÖLDÜ {'tests': 11, 'pass': 1, 'fail': 10, 'cancelled': 0} 1
+M16 ÖLDÜ {'tests': 8, 'pass': 3, 'fail': 5, 'cancelled': 0} 1
+M17 ÖLDÜ {'tests': 8, 'pass': 4, 'fail': 4, 'cancelled': 0} 1
+M18 ÖLDÜ {'tests': 8, 'pass': 5, 'fail': 3, 'cancelled': 0} 1
+M19 ÖLDÜ {'tests': 8, 'pass': 6, 'fail': 2, 'cancelled': 0} 1
+M20 ÖLDÜ {'tests': 2, 'pass': 1, 'fail': 1, 'cancelled': 0} 1
+M21 ÖLDÜ {'tests': 3, 'pass': 2, 'fail': 1, 'cancelled': 0} 1
+M22 ÖLDÜ {'tests': 2, 'pass': 1, 'fail': 1, 'cancelled': 0} 1
+M23 YAŞADI {'tests': 7, 'pass': 7, 'fail': 0, 'cancelled': 0} 0
+M24 YAŞADI {'tests': 4, 'pass': 4, 'fail': 0, 'cancelled': 0} 0
+M25 YAŞADI {'tests': 10, 'pass': 10, 'fail': 0, 'cancelled': 0} 0
+M26 ÖLDÜ {'tests': 8, 'pass': 7, 'fail': 1, 'cancelled': 0} 1
+M27 ÖLDÜ {'tests': 8, 'pass': 7, 'fail': 1, 'cancelled': 0} 1
+bitti 10 / 13
