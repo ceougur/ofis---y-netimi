@@ -1,0 +1,74 @@
+TAP version 13
+# (node:5957) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4b tur 1 — kuru koşu (Borç ve Alacakları Aktar, kilitsiz): iki çalışma dosyası, değişmezler, canlı dosya aynen
+    # Subtest: iş bitti (durdurmadı); canlı dosya bayt bayt aynı (testin kendi sha256'sı ve ucun özeti); bakım kipi kapalı; kalıcı devir yedeği alındı
+    ok 1 - iş bitti (durdurmadı); canlı dosya bayt bayt aynı (testin kendi sha256'sı ve ucun özeti); bakım kipi kapalı; kalıcı devir yedeği alındı
+      ---
+      duration_ms: 4.657807
+      type: 'test'
+      ...
+    # Subtest: bütün değişmezler kabul koşulu ('bekleyen' sınıfı yok) ve iki kopyada yeşil; eski bekleyen üç değişmez de ölçülmüş
+    ok 2 - bütün değişmezler kabul koşulu ('bekleyen' sınıfı yok) ve iki kopyada yeşil; eski bekleyen üç değişmez de ölçülmüş
+      ---
+      duration_ms: 1.356776
+      type: 'test'
+      ...
+    # Subtest: ARŞİV: K günü satırları var, K+1 satırları yok; Ocak'ta tahsil edilen çek arşivde portföyde; kilit ve kapsam K; kapanış fişleri K tarihli; arşiv işareti; oturum boş; örnek kimliği yeni
+    ok 3 - ARŞİV: K günü satırları var, K+1 satırları yok; Ocak'ta tahsil edilen çek arşivde portföyde; kilit ve kapsam K; kapanış fişleri K tarihli; arşiv işareti; oturum boş; örnek kimliği yeni
+      ---
+      duration_ms: 4.501222
+      type: 'test'
+      ...
+    # Subtest: YENİ YIL: ≤K satır yok; K+1 kullanıcı satırları aynen; açılışlar (elle hesaplanan tutarlar) devir_run ile; taban, kilit, donmuş defter kapsamı K
+    ok 4 - YENİ YIL: ≤K satır yok; K+1 kullanıcı satırları aynen; açılışlar (elle hesaplanan tutarlar) devir_run ile; taban, kilit, donmuş defter kapsamı K
+      ---
+      duration_ms: 3.136396
+      type: 'test'
+      ...
+    1..4
+ok 1 - D4b tur 1 — kuru koşu (Borç ve Alacakları Aktar, kilitsiz): iki çalışma dosyası, değişmezler, canlı dosya aynen
+  ---
+  duration_ms: 3767.528538
+  type: 'suite'
+  ...
+# (node:5957) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4b tur 1 — kuru koşu: Sadece Bakiyeyi Aktar ve dönem kilidi (K'de, K'den sonra)
+    # Subtest: Sadece Bakiyeyi Aktar: uzmanın carisinde net 0 → yalnız açık kalem (6.000); kabul değişmezleri yeşil
+    ok 1 - Sadece Bakiyeyi Aktar: uzmanın carisinde net 0 → yalnız açık kalem (6.000); kabul değişmezleri yeşil
+      ---
+      duration_ms: 5931.795996
+      type: 'test'
+      ...
+# (node:5957) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kilit 2026-12-31: arşivde kilit önce K'den önceki güne çekilir, kapanış K'de; yeni yılda kilit K, kapsam = kilit; canlı aynen
+    ok 2 - kilit 2026-12-31: arşivde kilit önce K'den önceki güne çekilir, kapanış K'de; yeni yılda kilit K, kapsam = kilit; canlı aynen
+      ---
+      duration_ms: 4935.858696
+      type: 'test'
+      ...
+# (node:5957) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kilit 2027-01-02: arşivde kilit önce K'den önceki güne çekilir, kapanış K'de; yeni yılda kilit aynen, kapsam = kilit; canlı aynen
+    ok 3 - kilit 2027-01-02: arşivde kilit önce K'den önceki güne çekilir, kapanış K'de; yeni yılda kilit aynen, kapsam = kilit; canlı aynen
+      ---
+      duration_ms: 6410.643854
+      type: 'test'
+      ...
+    1..3
+ok 2 - D4b tur 1 — kuru koşu: Sadece Bakiyeyi Aktar ve dönem kilidi (K'de, K'den sonra)
+  ---
+  duration_ms: 17279.101955
+  type: 'suite'
+  ...
+1..2
+# tests 7
+# suites 2
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 21433.667098
