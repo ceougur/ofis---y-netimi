@@ -101,9 +101,8 @@ export function runApplyDry({ livePath, workDir, job, time, previewStamp = "", r
     mark("plan");
     const plan = preview.plan;
     if (previewStamp && plan.meta.veriSurumu !== previewStamp) throw stop("on-izleme-bayat", { onceki: previewStamp, simdiki: plan.meta.veriSurumu });
-    // test.olcumOnDenetimAtla / olcumDegismezAtla: YALNIZ HIZ ÖLÇÜMÜ (ana oturumun 100 bin satırlık eğitim verisi ön denetimde / değişmezde durabilir). Uçlar bu alanları HTTP gövdesinden HİÇ
-    // almaz; routes/devir.mjs yalnız aynı süreçteki ölçüm betiğinin yazdığı __devirUygulamaTest.olcumSartAtla ile verir (test/devir-d4b2-hiz-olcum.mjs).
-    if (preview.onDenetim?.durdurur?.length && !test?.olcumOnDenetimAtla) throw stop("on-denetim", { iletiler: preview.onDenetim.durdurur });
+    // 2.5.2 D4a TUR 6 (İş 6): ölçüm için ön denetim / değişmez atlama alanları KALDIRILDI (BM-D4A3-1 (4)).
+    if (preview.onDenetim?.durdurur?.length) throw stop("on-denetim", { iletiler: preview.onDenetim.durdurur });
     step("plan");
     const at = new Date(time).toISOString();
     // 5. Arşiv kopyası.
@@ -193,7 +192,7 @@ export function runApplyDry({ livePath, workDir, job, time, previewStamp = "", r
       ...(canliMutabakat ? { canliMutabakat } : {}),
       sureler: timings,
     };
-    if (bozuk.length && !test?.olcumDegismezAtla) throw stop("degismez", { degismezler: bozuk, sonuc });
+    if (bozuk.length) throw stop("degismez", { degismezler: bozuk, sonuc });
     report?.(raporJson);
     return sonuc;
   } finally {

@@ -9,7 +9,6 @@ import { createStore, openDatabase } from "../server/lib/db.mjs";
 import { createPeriod } from "../server/lib/period.mjs";
 import { createRouter } from "../server/lib/router.mjs";
 import { registerLedgerRoutes } from "../server/routes/ledger.mjs";
-import { __devirUygulamaTest } from "../server/routes/devir.mjs";
 import { must } from "./banka-210-ortak.mjs";
 import { K, NOW, applyDry, scenario } from "./fixtures/devir-d4b1-ortak.mjs";
 import { restart, takas } from "./fixtures/devir-d4b2-ortak.mjs";
@@ -33,13 +32,8 @@ describe("D4a TUR 4 — kapı (süzgeçli) türetme devirli dosyada süzgeçsizl
     await must("tahsile", ctx.api.post(`/api/workspace/cheques/${ctx.ids.bankada}/actions`, { action: "bank-deposit", date: "2026-12-10", bankAccountId: bank }));
     await must("Ocak bankadan tahsil", ctx.api.post(`/api/workspace/cheques/${ctx.ids.bankada}/actions`, { action: "collect", date: "2027-01-04", method: "bank" }));
     await applyDry(ctx.api, { option: "borc-alacak" });
-    __devirUygulamaTest.olcumSartAtla = true;
-    try {
-      const done = await takas(ctx.api);
-      assert.equal(done.job.state, "done", JSON.stringify(done.job.nedenler || done.job.error || {}).slice(0, 600));
-    } finally {
-      __devirUygulamaTest.olcumSartAtla = false;
-    }
+    const done = await takas(ctx.api);
+    assert.equal(done.job.state, "done", JSON.stringify(done.job.nedenler || done.job.error || {}).slice(0, 600));
     const next = await restart(ctx.side);
     file = next.server.app.config.dbPath;
     await next.server.app.close();

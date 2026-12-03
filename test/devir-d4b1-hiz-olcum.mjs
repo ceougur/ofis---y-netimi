@@ -1,7 +1,7 @@
 // 2.5.2 D4b TUR 1 — HIZ ÖLÇÜMÜ (kalıcı test DEĞİL; npm test'e girmez — .test.mjs değil). Ders 47, 52, 53: kopya + budama + açılış + değişmezler süresi ve ana iş parçacığının olay döngüsü
 // en çok gecikmesi, ana oturumun temiz 100 bin satırlık verisinin KOPYASINDA (OKUNUR — yazılmaz). Kullanım (ölçüm kilidiyle):
 //   flock -x <not defteri>/olcum.lock node test/devir-d4b1-hiz-olcum.mjs <veri kopyası klasörü (data/)> <K> <bugün>
-// Kopya klasörü önce bir kez açılır (bekleyen göçler; süre ayrı yazılır), sonra uygulayıcı iş parçacığı DOĞRUDAN çağrılır (ön denetim ÖLÇÜMDE atlanır — eğitim verisi durdurabilir).
+// Kopya klasörü önce bir kez açılır (bekleyen göçler; süre ayrı yazılır), sonra uygulayıcı iş parçacığı DOĞRUDAN çağrılır (2.5.2 D4a TUR 6 İş 6: ön denetim ATLANMAZ — atlama alanı kaldırıldı).
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { monitorEventLoopDelay } from "node:perf_hooks";
@@ -27,7 +27,7 @@ t = performance.now();
 let result;
 let error = null;
 try {
-  result = JSON.parse(await runApplyWorker({ livePath, workDir, job, time: `${today}T07:00:00.000Z`, previewStamp: "", runId, user: { id: "olcum", display_name: "Ölçüm" }, companyId: "sirket-001", test: { olcumOnDenetimAtla: true } }, { onProgress: asama => progress.push([asama, Math.round(performance.now() - t)]) }));
+  result = JSON.parse(await runApplyWorker({ livePath, workDir, job, time: `${today}T07:00:00.000Z`, previewStamp: "", runId, user: { id: "olcum", display_name: "Ölçüm" }, companyId: "sirket-001", test: {} }, { onProgress: asama => progress.push([asama, Math.round(performance.now() - t)]) }));
 } catch (caught) {
   error = { neden: caught.devirNeden || "", ileti: String(caught.message).slice(0, 300), ayrinti: JSON.stringify(caught.ayrinti || null).slice(0, 2000) };
 }

@@ -3,7 +3,7 @@
 //     (600.90 / 602.90 / 649.90 / 770.90 değil), devir kartı (KG-5) kart → net pay → 'yeni-k-oncesi-madde' ve 'devirli-devirsiz-bekleyen' YEŞİL (D4a tur 1 sonunda ikisi de kırmızıydı:
 //     7 madde; 101.01 +5.000, 120 +800, 519 +11.500, 600.90 −1.200, 602.90 −9.100, 649.90 −7.500, 770.90 +500). 'mutabakat-yeni-yil'in kalan kırmızıları SINIR DIŞI yüklemelerde
 //     (Cari Listesi kart bakiyesi — routes/accounts.mjs list; 519 beklenen tutarı — lib/ledger-opening.mjs) → D4a TUR 3'E; burada sayılarıyla tutulur (değişirse test kırılır).
-// (2) Gerçek devir (takas; ölçüm şartı test kancasıyla atlanır — routes/devir.mjs __devirUygulamaTest.olcumSartAtla; şart 'bekleyen' sınıfıyla DURUR, karar d4a2-tasarim.md §6):
+// (2) Gerçek devir (takas; 2.5.2 D4a TUR 6 İş 6: ölçüm şartı ATLANMAZ — kanca kaldırıldı; şart bu senaryoda yeşil):
 //     yeni yılda devir kartı silinemez / tutarı değişmez (409 devir-row), Dönem Kilidi K altına inemez (409 devir-base-lock).
 // (3) KDV'li şirket: KDV açılışı dönem boyutuyla (vat_openings) yazılır; Ocak mahsup ön izlemesi ve KDV Özeti'nin devreden satırları devirli = devirsiz.
 // Sayılar veri tabanından / yanıttan (ders 3). Saat sahte (NOW = 05.01.2027; ders 13).
@@ -13,7 +13,6 @@ import { applyDry, scenario } from "./fixtures/devir-d4b1-ortak.mjs";
 import { boot, must } from "./banka-210-ortak.mjs";
 import { NOW } from "./fixtures/devir-d4b1-ortak.mjs";
 import { restart, takas } from "./fixtures/devir-d4b2-ortak.mjs";
-import { __devirUygulamaTest } from "../server/routes/devir.mjs";
 
 const row = (job, kod) => (job.sonuc?.degismezler || []).find(item => item.kod === kod);
 
@@ -53,13 +52,8 @@ describe("D4a tur 2 — gerçek devir (takas): devir kartı ve Dönem Kilidi kor
   before(async () => {
     ctx = await scenario({});
     await applyDry(ctx.api, { option: "borc-alacak" });
-    __devirUygulamaTest.olcumSartAtla = true;
-    try {
-      const done = await takas(ctx.api);
-      assert.equal(done.job.state, "done", JSON.stringify(done.job.nedenler || done.job.error || {}).slice(0, 600));
-    } finally {
-      __devirUygulamaTest.olcumSartAtla = false;
-    }
+    const done = await takas(ctx.api);
+    assert.equal(done.job.state, "done", JSON.stringify(done.job.nedenler || done.job.error || {}).slice(0, 600));
     next = await restart(ctx.side);
   });
   after(() => next?.server.close());
@@ -121,13 +115,8 @@ describe("D4a tur 2 — KDV açılışı (G-3): Ocak mahsubu ve KDV Özeti devir
     seen.before = await read(api);
     const { job } = await applyDry(api, { option: "borc-alacak" });
     seen.dry = job;
-    __devirUygulamaTest.olcumSartAtla = true;
-    try {
-      const done = await takas(api);
-      assert.equal(done.job.state, "done");
-    } finally {
-      __devirUygulamaTest.olcumSartAtla = false;
-    }
+    const done = await takas(api);
+    assert.equal(done.job.state, "done");
     next = await restart(side);
     seen.after = await read(next.api);
   });

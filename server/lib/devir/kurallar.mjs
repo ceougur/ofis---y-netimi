@@ -70,6 +70,21 @@ export function assertNotDevirRow(row, options = {}) {
   throw new HttpError(409, ileti.metin, { code: DEVIR_ROW_CODE, devirRun: run, ileti });
 }
 
+/**
+ * 2.5.2 D4a TUR 6 (İş 6'da bulundu — devir test yardımcısı programın kendi devrine geçince): K'de bakiyesi 0 olan banka hesabına devir açılış FİŞİ yazmaz (yalnız açılış günü K+1;
+ * apply.mjs "bakiye 0 da olsa"), bu yüzden fiş üstündeki devir satırı koruması (devir_run) o hesapta çalışmıyordu — yeni yılda "Açılış Bakiyesi Gir" K+1 gününe arşivde olmayan bir
+ * açılış yazabiliyordu (yeni yılın açılışı ≠ arşivin kapanışı 0). Hesap devirle geldiyse (açılış günü tabanın ertesi günü VE hesap devirden ÖNCE açılmış) devrin çalışma kimliği döner,
+ * değilse "" (devirden SONRA açılan hesabın kendi açılışı serbest).
+ */
+export function devirCarriedAccountRun(store, row) {
+  const years = devirYearsOfSetting(store.setting(DEVIR_YEARS_KEY, ""));
+  if (!years.length || !row?.opening_date) return "";
+  const base = devirBaseOf(store.setting(DEVIR_YEARS_KEY, ""));
+  const entry = years.find(item => item.cutoff === base);
+  if (!entry || row.opening_date !== nextDay(base)) return "";
+  return String(row.created_at || "") <= String(entry.at || "") ? String(entry.runId || "devir") : "";
+}
+
 /** Satırın devir satırı olup olmadığı (tablo + kimlik; tek sorgu). Göç 56 öncesi dosyada (sütun yok) her zaman "". */
 export function devirRunOf(store, table, id) {
   if (!id) return "";

@@ -10,7 +10,6 @@ import { restart, takas } from "./fixtures/devir-d4b2-ortak.mjs";
 // Ad alanıyla (eski kodda işlev yoktur → yalnız saf işlev testi düşer, öbür testler sayılarıyla koşar — eski kod kırmızısının nedeni okunur).
 const queue = await import("../server/lib/obligation-queue.mjs");
 const withDevir = input => queue.withDevir(input);
-import { __devirUygulamaTest } from "../server/routes/devir.mjs";
 
 const JAN = "from=2027-01-01&to=2027-01-31";
 const pay = { cash: [], cheques: [], endorse: [], rest: "open" };
@@ -43,10 +42,10 @@ async function snapshot(side) {
 }
 
 /**
- * Aynı kurulumu iki sunucuda yapar; birinde programın takaslı devri. Dönüş: { devirsiz, devirli, dry, ids }. skipGate: ölçüm şartı test kancasıyla atlanır (YALNIZ takas şartının bilinen,
- * bu turun sınırı dışındaki kırmızısı olan senaryoda — kırmızı ayrıca sınanır). Hata olursa açılan sunucular kapatılır (asılı kalmasın).
+ * Aynı kurulumu iki sunucuda yapar; birinde programın takaslı devri (2.5.2 D4a TUR 6 İş 6: ölçüm şartı hiçbir senaryoda atlanmaz — kanca kaldırıldı). Dönüş: { devirsiz, devirli, dry, ids }.
+ * Hata olursa açılan sunucular kapatılır (asılı kalmasın).
  */
-async function pair(build, { skipGate = false } = {}) {
+async function pair(build) {
   const opened = [];
   try {
     const devirsiz = await boot({ now: NOW });
@@ -57,12 +56,7 @@ async function pair(build, { skipGate = false } = {}) {
     const kaynakIds = await build(kaynak);
     const dry = await applyDry(kaynak.api, { option: "borc-alacak" });
     let done;
-    __devirUygulamaTest.olcumSartAtla = skipGate;
-    try {
-      done = await takas(kaynak.api);
-    } finally {
-      __devirUygulamaTest.olcumSartAtla = false;
-    }
+    done = await takas(kaynak.api);
     assert.equal(done.job.state, "done", `takas: ${JSON.stringify(done.job.error || done.job.sonuc?.degismezler?.filter(row => !row.ok) || {}).slice(0, 1500)}`);
     const devirli = await restart(kaynak);
     return { devirsiz, devirli, dry, ids, kaynakIds };
