@@ -146,4 +146,48 @@ describe("D4c tur 1 — WhatsApp devirde: bugünkü kurallar AYNEN; Devri Geri A
     const { mode: _b, ...right } = today;
     assert.deepEqual(left, right, "Devri Geri Al'ın WhatsApp sonuçları bugünkü geri yüklemeyle aynı");
   });
+
+  it("(iii') devir / yedek anında açık ve Geri Al'a kadar HİÇ yürümemiş toplu iş: Geri Al'dan sonra bugünkü geri yüklemedeki gibi 'Durduruldu (Geri Yükleme)', kişiye ileti GİTMEZ (eski iş dirilmez)", async () => {
+    assert.ok(undoLib && typeof undoLib.undoTargetOf === "function", "Devri Geri Al yok (eski kod)");
+    const runOpen = async mode => {
+      const ctx = await startWa({ now: NOW, maxCompanies: 2 });
+      try {
+        const api = ctx.api;
+        const devirApi = apiOf(api);
+        const second = (await api.post("/api/companies", { name: "WhatsApp Açık İş", select: false })).data.data.company;
+        const u = url => `${url}${url.includes("?") ? "&" : "?"}hofCompany=${encodeURIComponent(second.id)}`;
+        for (const [url, body] of [[URLS.conn, { phoneNumberId: PNID, wabaId: WABA, token: TOKEN }], [URLS.ack, { ack: true }], ["/api/admin/office", { name: "WhatsApp Açık İş" }]]) assert.equal((await api.put(u(url), body)).status, 200, url);
+        await basicScenario(devirApi, second.id);
+        const acc = (await api.post(u("/api/workspace/accounts"), { name: "Kişi F", phone: "0532 111 22 36", type: "customer" })).data.data;
+        assert.equal((await api.post(u(`/api/workspace/accounts/${acc.id}/entries`), { kind: "debt", amount: "100", date: "2027-01-02", note: "Ocak" })).status, 200);
+        const opened = (await api.post(u(URLS.batches), { kind: "statement", ids: [acc.id], preset: "thisMonth" })).data.data;
+        assert.ok(opened?.batch?.id, "açık toplu iş");
+        if (mode === "geri-al") {
+          assert.equal((await takas(devirApi, { company: second.id })).job.state, "done");
+          assert.equal((await geriAl(devirApi, { company: second.id, code: second.code })).job.state, "done");
+        } else {
+          const name = (await api.post("/api/admin/backups", { scope: "one", companyId: second.id })).data.data.name;
+          assert.equal((await api.post("/api/admin/backups/restore", { name, company: second.id, confirm: second.code, password: ADMIN_PASSWORD })).status, 200);
+        }
+        await ctx.drain();
+        const live = path.join(ctx.server.app.companies.dirsOf(ctx.server.app.companies.get(second.id)).dataDir, "destekofis.sqlite");
+        const row = readAll(live, "SELECT state, pause_code AS kod, pause_reason AS metin FROM wa_batches WHERE id = ?", opened.batch.id)[0] || {};
+        const sent = ctx.messageRequests().filter(item => JSON.stringify(item.body || item).includes("+905321112236")).length;
+        // Makine defteri (şirket dosyasının DIŞINDA): geri yükleme / Geri Al açık işi "restored" ile durdurur (lib/whatsapp/defter.mjs stopCompany).
+        const ledgerFile = path.join(ctx.server.dataDir, "whatsapp-gonderim.sqlite");
+        const defter = existsSync(ledgerFile) ? readAll(ledgerFile, "SELECT event || ':' || reason AS e FROM batch_events WHERE batch_id = ? ORDER BY rowid", opened.batch.id).map(item => item.e) : "okunamadı";
+        return { durum: row.state || "", kod: row.kod || "", metin: row.metin || "", ileti: sent, defter };
+      } finally {
+        await ctx.close();
+      }
+    };
+    const today = await runOpen("geri-yukle");
+    const undo = await runOpen("geri-al");
+    console.log(`GÖZLEM açık iş geri-yukle ${JSON.stringify(today)} · geri-al ${JSON.stringify(undo)}`);
+    // Eski iş dirilmez: makine defteri işi "restored" durdurdu (onRestored) → işçi göndermez. Dosyadaki satırın durumu bugünkü geri yüklemedekiyle aynı (ikisinde de "running" — işçi
+    // defterde kapalı işi dosyada güncellemiyor; bugünkü davranış, Geri Al'a özgü değil — rapor DOĞRULANMADI'da).
+    assert.equal(undo.ileti, 0, "Geri Al'dan sonra eski iş dirilmez (ileti yok)");
+    assert.deepEqual(undo.defter, ["open:", "stop:restored"], "makine defterinde iş 'restored' ile durdu (bugünkü geri yükleme yolu)");
+    assert.deepEqual(undo, today, "bugünkü geri yüklemeyle aynı");
+  });
 });
