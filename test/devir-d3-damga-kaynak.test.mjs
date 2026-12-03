@@ -131,6 +131,8 @@ describe("D3 tur 5 — veri damgasının iz türü listesi (kaynak taraması)", 
       vat_openings: "devir TÜREVİ — yalnız devir uygulayıcısı yazar (kaynak taraması devir-d4a4-kilit-istisna); kullanıcı yolu yok",
       // 2.5.2 D4a TUR 6 — BİLEREK DEĞİŞTİ (İş 1; göç 60): kayıt tahsilatı devir açılışı da devir TÜREVİ (aynı gerekçe).
       payment_openings: "devir TÜREVİ — yalnız devir uygulayıcısı yazar (kaynak taraması devir-d4a4-kilit-istisna); kullanıcı yolu yok",
+      // 2.5.2 D4a TUR 6 — BİLEREK DEĞİŞTİ (İş 3; göç 63): KDV Özeti detayının devir açılışı da devir TÜREVİ (aynı gerekçe).
+      vat_invoice_openings: "devir TÜREVİ — yalnız devir uygulayıcısı yazar (kaynak taraması devir-d4a4-kilit-istisna); kullanıcı yolu yok",
     };
     const classes = reader.DEVIR_TABLE_CLASSES;
     const uncovered = Object.entries(classes).filter(([, spec]) => spec.sinif === "B" || spec.sinif === "A").map(([table]) => table).filter(table => !counted.has(table) && !covered[table]);

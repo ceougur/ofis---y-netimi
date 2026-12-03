@@ -32,7 +32,8 @@ import { resolveDbPath } from "../lib/db-path.mjs";
 import { checkCutoff, DEVIR_OPTIONS } from "../lib/devir/plan.mjs";
 import { devirReportPdf, devirReportXlsx } from "../lib/devir/report.mjs";
 import { runPreview } from "../lib/devir/plan-worker.mjs";
-import { bakimKapisiIletisi, beklenmeyenHataIletisi, devirIletisi, devirTakasIletisi, devirUygulamaIletisi, DEVIR_TARGETS, onIzlemeBayatIletisi, onIzlemeReddiIletisi } from "../lib/devir/iletiler.mjs";
+import { bakimKapisiIletisi, beklenmeyenHataIletisi, degismezFarklari, devirIletisi, devirTakasIletisi, devirUygulamaIletisi, DEVIR_TARGETS, onIzlemeBayatIletisi, onIzlemeReddiIletisi } from "../lib/devir/iletiler.mjs";
+import { CHART } from "../lib/general-ledger.mjs";
 import { devirVeriSurumu } from "../lib/devir/plan-reader.mjs";
 import { tersKayitKSonrasiIletisi, tersKayitKSonrasiOlgusu } from "../lib/devir/preflight.mjs";
 import { cleanStaleWork, dataFileBytes, checkFreeSpace, isRunId, newRunId, ROOT_SWAP_SPACE_FACTOR, SPACE_FACTOR, workDirOf } from "../lib/devir/apply.mjs";
@@ -491,7 +492,9 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       else if (kod === "on-denetim") entry.nedenler.push(devirUygulamaIletisi(kod, { adet: (ayrinti.iletiler || []).length }), ...(ayrinti.iletiler || []));
       else if (kod === "on-izleme-bayat") entry.nedenler.push(onIzlemeBayatIletisi({ onIzlemeAni: entry.onIzlemeAni }));
       else if (kod === "degismez") {
-        entry.nedenler.push(devirUygulamaIletisi(kod, { adlar: (ayrinti.degismezler || []).map(row => row.ad) }));
+        // 2.5.2 D4a TUR 6 (İş 4 (b)): ilk farklar (hesap, beklenen, bulunan) ve canlı dosyanın Mutabakat Testi (devir-worker ölçer; yoksa null — adım eskisi gibi).
+        const live = ayrinti.sonuc?.canliMutabakat;
+        entry.nedenler.push(devirUygulamaIletisi(kod, { adlar: (ayrinti.degismezler || []).map(row => row.ad), farklar: degismezFarklari(ayrinti.degismezler || [], CHART), canliKirmizi: live ? live.kirmizi : null }));
         entry.sonuc = ayrinti.sonuc || { degismezler: ayrinti.degismezler || [] };
       } else entry.nedenler.push(devirUygulamaIletisi(kod, ayrinti));
       // Kopyalar silinir (yalnız kendi tam yolu); canlı dosya aynen (özet yeniden okunur).

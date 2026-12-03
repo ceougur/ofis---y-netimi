@@ -50,6 +50,8 @@ export const DEVIR_TABLE_CLASSES = Object.freeze({
   vat_openings: { sinif: "B", date: "date" }, archive_refs: { sinif: "D" },
   // 2.5.2 D4a TUR 6 (göç 60): kayıt tahsilatı alt defterinin devir açılışı ≤K budanır (yeni yılda yeniden açılış).
   payment_openings: { sinif: "B", date: "date" },
+  // 2.5.2 D4a TUR 6 (göç 63): KDV Özeti detayının devir açılışı (date = KDV günü; yalnız devir yazar).
+  vat_invoice_openings: { sinif: "B", date: "date" },
   // 2.5.2 D4a TUR 6 (göç 61; S-D4B1-1): ürün kartı fiyat geçmişi para değildir, dokunulmaz (iki dosyada aynen; sonraki devir yalnız kendi K'sinden sonraki değişikliği okur).
   stock_price_history: { sinif: "D" },
   ledger_snapshots: { sinif: "B", date: "date" }, ledger_snapshot_runs: { sinif: "B", date: "through" }, ledger_valuation_cards: { sinif: "B", date: "(SELECT r.through FROM ledger_snapshot_runs r WHERE r.no = t.run)" },

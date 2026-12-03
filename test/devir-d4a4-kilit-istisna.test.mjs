@@ -31,7 +31,8 @@ function writesOf(text) {
   return out;
 }
 // 2.5.2 D4a TUR 5 (2b): şüpheli kaydın devir karşılığı da (doubtful_receivables.devir_provision_minor) — türetme okur, yalnız devir uygulayıcısı yazar.
-const DEVIR_COLUMNS = /\b(devir_run|devir_open_minor|devir_provision_minor)\b/;
+// 2.5.2 D4a TUR 6 — BİLEREK GENİŞLEDİ (İş 3; göç 62): devrin açık kaleminin tek borç sırasındaki rolü (account_entries.devir_role) da yalnız devir uygulayıcısının yazımı.
+const DEVIR_COLUMNS = /\b(devir_run|devir_open_minor|devir_provision_minor|devir_role)\b/;
 const ALLOWED = file => rel(file).startsWith("server/lib/devir/") || rel(file) === "server/lib/migrations.mjs";
 
 describe("D4a TUR 4 — devir sütunlarının kilit izi / veri damgası istisnasının gerekçesi (kaynak taraması)", () => {
@@ -41,6 +42,9 @@ describe("D4a TUR 4 — devir sütunlarının kilit izi / veri damgası istisnas
     assert.ok(apply.some(w => w.verb === "INSERT" && w.table === "vat_openings"), "apply.mjs: INSERT INTO vat_openings");
     // 2.5.2 D4a TUR 6 (İş 1; göç 60): kayıt tahsilatı alt defterinin devir açılışı da yalnız devir uygulayıcısının yazımı.
     assert.ok(apply.some(w => w.verb === "INSERT" && w.table === "payment_openings"), "apply.mjs: INSERT INTO payment_openings");
+    // 2.5.2 D4a TUR 6 (İş 3; göç 62 / 63): açık kalemin rolü ve KDV Özeti detayının devir açılışı.
+    assert.ok(apply.some(w => w.verb === "INSERT" && w.table === "account_entries" && /devir_role/.test(w.body)), "apply.mjs: INSERT INTO account_entries (… devir_role)");
+    assert.ok(apply.some(w => w.verb === "INSERT" && w.table === "vat_invoice_openings"), "apply.mjs: INSERT INTO vat_invoice_openings");
     assert.ok(apply.some(w => w.verb === "UPDATE" && w.table === "doubtful_receivables" && /devir_provision_minor/.test(w.body)), "apply.mjs: UPDATE doubtful_receivables SET devir_run, devir_open_minor, devir_provision_minor");
     assert.ok(apply.some(w => w.verb === "INSERT" && w.table === "cheque_events" && /to_status/.test(w.body) && DEVIR_COLUMNS.test(w.body)), "apply.mjs: devir olayı");
     const cheques = writesOf(readFileSync(path.join(SERVER, "routes", "cheques.mjs"), "utf8"));
@@ -57,8 +61,9 @@ describe("D4a TUR 4 — devir sütunlarının kilit izi / veri damgası istisnas
     assert.deepEqual(bad, []);
   });
 
-  // 2.5.2 D4a TUR 6 — BİLEREK GENİŞLEDİ: payment_openings (göç 60 — kayıt tahsilatı açılışı) da aynı gerekçeyle (yalnız devir uygulayıcısı yazar).
-  for (const table of ["vat_openings", "payment_openings"]) {
+  // 2.5.2 D4a TUR 6 — BİLEREK GENİŞLEDİ: payment_openings (göç 60 — kayıt tahsilatı açılışı) ve vat_invoice_openings (göç 63 — KDV Özeti detayı) da aynı gerekçeyle (yalnız devir
+  // uygulayıcısı yazar).
+  for (const table of ["vat_openings", "payment_openings", "vat_invoice_openings"]) {
     it(`${table}'i yalnız devir uygulayıcısı yazar (lib/devir/ ve göç dışında yazma deyimi ya da dinamik silme listesi yok)`, () => {
       const bad = [];
       const listed = new RegExp(`['"\`]${table}['"\`]`);

@@ -68,6 +68,8 @@ export const APPLY_RULES = Object.freeze({
   vat_openings: { arsiv: "budanir", yeniYil: "budanir" }, archive_refs: { arsiv: "aynen", yeniYil: "aynen" },
   // 2.5.2 D4a TUR 6 (göç 60; BM-D4A4-1 (3)): kayıt tahsilatı alt defterinin (336.90) devir açılışı — KDV açılışı gibi ≤K / >K budanır (yeni yılda yeniden açılış).
   payment_openings: { arsiv: "budanir", yeniYil: "budanir" },
+  // 2.5.2 D4a TUR 6 (göç 63): KDV Özeti detayının devir açılışı — date = KDV günü; arşivde > K budanır (fatura arşivde AYNEN), yeni yılda ≤ K budanır (bir önceki devrin satırları).
+  vat_invoice_openings: { arsiv: "budanir", yeniYil: "budanir" },
   // 2.5.2 D4a TUR 6 (göç 61; S-D4B1-1): ürün kartı fiyat geçmişi iki dosyada aynen (arşivin kart fiyatı K fiyatına çekilir — prepareArchive; geçmişe yazmaz).
   stock_price_history: { arsiv: "aynen", yeniYil: "aynen" },
 });
@@ -214,7 +216,7 @@ export function pruneArchive(store, K) {
       K, K,
     ));
   }
-  for (const table of ["payments", "cash_entries", "account_entries", "stock_moves", "plan_entries", "fin_events", "vat_offsets", "invoice_offsets", "vat_openings", "payment_openings"]) del(table, `DELETE FROM ${table} WHERE date > ?`, K);
+  for (const table of ["payments", "cash_entries", "account_entries", "stock_moves", "plan_entries", "fin_events", "vat_offsets", "invoice_offsets", "vat_openings", "payment_openings", "vat_invoice_openings"]) del(table, `DELETE FROM ${table} WHERE date > ?`, K);
   del("plan_imports", `DELETE FROM plan_imports WHERE ${PLAN_IMPORT_DAY} > ?`, K);
   if (has(store, "ledger_vouchers")) {
     const pruned = pruneVouchersThrough(store, K, { keep: "through" });
@@ -332,20 +334,44 @@ export function prepareArchive(store, services, { K, plan, runId, companyId = ""
 }
 
 // ---------- YENİ YIL kopyası (>K + açılışlar) — tasarım §4.1 adım 6 ----------
+/** KDV Özeti detayının devir açılışı (göç 63): KDV günü K'den sonra olan ≤K faturaların fatura × oran satırları. Tablo / sütun yoksa 0. Dönüş: yazılan satır sayısı. */
+function keepVatDetail(store, K, { runId, at }) {
+  if (!has(store, "vat_invoice_openings") || !has(store, "invoices") || !has(store, "invoice_lines") || !hasColumn(store, "invoices", "vat_period")) return 0;
+  const vatDay = "(CASE WHEN i.kind = 'purchase' AND i.vat_period <> '' AND i.vat_period <> substr(i.issue_date, 1, 7) THEN i.vat_period || '-01' ELSE i.issue_date END)";
+  const party = hasColumn(store, "invoices", "party_json") ? "COALESCE(json_extract(i.party_json, '$.name'), '')" : "''";
+  return changes(
+    store.run(
+      `INSERT INTO vat_invoice_openings (id, invoice_id, invoice_no, invoice_date, party, kind, date, rate, net, vat, withheld, head_vat, head_withheld, devir_run, created_at)
+       SELECT 'devir-kdv:' || i.id || ':' || l.vat_rate, i.id, COALESCE(i.number, ''), i.issue_date, ${party}, i.kind, ${vatDay}, l.vat_rate, SUM(l.net * i.rate), SUM(l.vat * i.rate),
+              SUM(l.withheld * i.rate),
+              CASE WHEN ROW_NUMBER() OVER (PARTITION BY i.id ORDER BY l.vat_rate) = 1 THEN i.try_vat ELSE 0 END,
+              CASE WHEN ROW_NUMBER() OVER (PARTITION BY i.id ORDER BY l.vat_rate) = 1 THEN i.try_withheld ELSE 0 END, ?, ?
+       FROM invoice_lines l JOIN invoices i ON i.id = l.invoice_id AND i.status = 'issued'
+       WHERE i.issue_date <= ? AND ${vatDay} > ? GROUP BY i.id, l.vat_rate`,
+      runId,
+      at || new Date().toISOString(),
+      K,
+      K,
+    ),
+  );
+}
 /**
  * ≤K budama (B tabloları; fiş defteri dar işlevle; A tablolarında planın açık kümesi kalır). Açık evrakın ≤K olayları silinir (yerine tek "devir" olayı — writeOpenings). Dış işlemin içinde.
  * Dönüş: { tablo: silinen satır }.
  */
-export function pruneNewYear(store, K, plan) {
+export function pruneNewYear(store, K, plan, { runId = "", at = "" } = {}) {
   const out = {};
   const del = (table, sql, ...args) => {
     if (!has(store, table)) return;
     out[table] = (out[table] || 0) + changes(store.run(sql, ...args));
   };
+  // 2.5.2 D4a TUR 6 — KDV Özeti detayı (göç 63; BAŞ MİMAR KARARI BM-D4A3-1 (3)): K'den önce tarihli ama KDV günü (alışta KDV İndirim Dönemi'nin ilk günü — report-center KDV Özeti
+  // vatDay ile AYNI kural) K'den SONRA olan faturanın KDV satırları, fatura budanmadan ÖNCE yeni yıl dosyasında saklanır (fatura × oran; başlık KDV'si / tevkifatı en düşük oranlı satırda).
+  out.vat_invoice_openings = keepVatDetail(store, K, { runId, at });
   del("invoice_lines", "DELETE FROM invoice_lines WHERE invoice_id IN (SELECT id FROM invoices WHERE issue_date <= ?)", K);
   del("invoices", "DELETE FROM invoices WHERE issue_date <= ?", K);
   del("bank_lines", "DELETE FROM bank_lines WHERE event_id IN (SELECT id FROM fin_events WHERE date <= ?)", K);
-  for (const table of ["payments", "cash_entries", "account_entries", "stock_moves", "plan_entries", "fin_events", "vat_offsets", "invoice_offsets", "vat_openings", "payment_openings"]) del(table, `DELETE FROM ${table} WHERE date <= ?`, K);
+  for (const table of ["payments", "cash_entries", "account_entries", "stock_moves", "plan_entries", "fin_events", "vat_offsets", "invoice_offsets", "vat_openings", "payment_openings", "vat_invoice_openings"]) del(table, `DELETE FROM ${table} WHERE date <= ?`, K);
   del("plan_imports", `DELETE FROM plan_imports WHERE ${PLAN_IMPORT_DAY} <= ?`, K);
   if (has(store, "ledger_vouchers")) {
     const pruned = pruneVouchersThrough(store, K, { keep: "after" });
@@ -397,14 +423,16 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
   if (lockBefore !== K) period.setLock(K);
   // 1. Cari (planın sırası: net / toplam satırları → açık kalemler vade sırasıyla).
   const insertEntry = store.db.prepare(
-    `INSERT INTO account_entries (id, account_id, kind, amount, date, note, source, source_id, due_date, expected_date, is_opening, created_by, created_at, devir_run)
-     VALUES (?, ?, ?, ?, ?, ?, '', '', ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO account_entries (id, account_id, kind, amount, date, note, source, source_id, due_date, expected_date, is_opening, created_by, created_at, devir_run, devir_role)
+     VALUES (?, ?, ?, ?, ?, ?, '', '', ?, ?, ?, ?, ?, ?, ?)`,
   );
   const accountExists = store.db.prepare("SELECT 1 AS found FROM accounts WHERE id = ?");
   for (const account of ny.cariler || []) {
     if (!accountExists.get(account.cari)) throw Object.assign(new Error(`devir: cari bulunamadı (${account.cari})`), { devirNeden: "yazim-reddedildi" });
     for (const line of account.satirlar || []) {
-      insertEntry.run(line.kimlik, account.cari, line.yon === "debt" ? "debt" : "credit", line.tutarMinor / 100, line.tarih || next, line.aciklama || "Devir", line.vade || "", line.beklenenTarih || "", line.acilis ? 1 : 0, by, dayStart, runId);
+      // BM-6 (göç 62; BAŞ MİMAR KARARI BM-D4A3-1 (2) = B): ödeme rolündeki açık kalem borç / alacak satırı olarak yazılır, rolü ayrı işaret sütununda — tek borç sırası onu ödeme sayar
+      // (lib/obligation-input.mjs withExtras); öbür okuyucular sütunu okumaz.
+      insertEntry.run(line.kimlik, account.cari, line.yon === "debt" ? "debt" : "credit", line.tutarMinor / 100, line.tarih || next, line.aciklama || "Devir", line.vade || "", line.beklenenTarih || "", line.acilis ? 1 : 0, by, dayStart, runId, line.tur === "acik-kalem" && line.rol === "odeme" ? "odeme" : "");
       written.cari += 1;
     }
   }
@@ -549,7 +577,7 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
     if (row.kalanMinor > 0 && row.cari) {
       if (!accountExists.get(row.cari)) throw Object.assign(new Error(`devir: şüpheli kaydın carisi bulunamadı (${row.cari})`), { devirNeden: "yazim-reddedildi" });
       const note = `Devir: Şüpheli Alacak (Kayıt ${String(row.kayitTarihi || "").split("-").reverse().join(".")})`;
-      insertEntry.run(row.kimlik, row.cari, "debt", row.kalanMinor / 100, row.tarih || next, note, "", "", 1, by, dayStart, runId);
+      insertEntry.run(row.kimlik, row.cari, "debt", row.kalanMinor / 100, row.tarih || next, note, "", "", 1, by, dayStart, runId, "");
       written.cari += 1;
     }
     written.supheli += 1;

@@ -40,6 +40,36 @@ export const listText = items => {
   return `${list.slice(0, -1).join(", ")} ve ${list.at(-1)}`;
 };
 
+// 2.5.2 D4a TUR 6 (İş 4 (b)): "Devir Denetimi Tutmadı"nın fark satırı — hesap (alt hesap) adıyla, beklenen ve bulunan tutar yönüyle.
+const diffText = row => `${row.hesapAdi || row.hesap}: beklenen ${sideText(row.beklenenMinor)}, bulunan ${sideText(row.bulunanMinor)}`;
+/**
+ * Tutmayan değişmezlerden fark listesi (iletinin NE OLDU kısmı için; sıra değişmezlerin sırası, içinde kendi sırası): hesap / alt hesap bakiyesi farkları (beklenen ↔ bulunan),
+ * dönem sonucu (590 / 591), Mutabakat Testi'nin tutarlı kırmızı maddeleri (Ana Defter ↔ alt defter), ürün açılış değeri. chart: hesap kodu → ad (general-ledger CHART; çağıran verir —
+ * bu dosya defter modülünü içe aktarmaz).
+ */
+export function degismezFarklari(degismezler = [], chart = {}) {
+  const out = [];
+  const name = (code, sub = "") => `${sub && sub !== code ? sub : code} ${chart[code] || "Hesabı"}`;
+  for (const row of degismezler) {
+    if (row?.ok !== false) continue;
+    const a = row.ayrinti || {};
+    for (const diff of a.farklar || []) {
+      const [hesap = "", alt = "", cari = ""] = String(diff.anahtar || diff.hesap || "").split("|");
+      out.push({ hesap, hesapAdi: `${name(hesap, alt)}${cari ? " (cari)" : ""}`, beklenenMinor: Number(diff.beklenenMinor) || 0, bulunanMinor: Number(diff.bulunanMinor) || 0 });
+    }
+    if (a.beklenenMinor !== undefined && a.bulunanMinor !== undefined) out.push({ hesap: "590", hesapAdi: "590 / 591 Dönem Net Kârı / Zararı", beklenenMinor: Number(a.beklenenMinor) || 0, bulunanMinor: Number(a.bulunanMinor) || 0 });
+    for (const red of a.kirmizi || []) {
+      if (red.defter === undefined || red.beklenen === undefined) continue;
+      out.push({ hesap: "", hesapAdi: `Mutabakat Testi'nde ${red.ad || "bir denetim"} (alt defter ↔ Ana Defter)`, beklenenMinor: Math.round(Number(red.beklenen) * 100) || 0, bulunanMinor: Math.round(Number(red.defter) * 100) || 0 });
+    }
+    for (const item of a.urunler || []) {
+      if (item.planDegerMinor === undefined || item.acilisDegerMinor === undefined) continue;
+      out.push({ hesap: "153", hesapAdi: "153 Ticari Mallar (ürün açılış değeri)", beklenenMinor: Number(item.planDegerMinor) || 0, bulunanMinor: Number(item.acilisDegerMinor) || 0 });
+    }
+  }
+  return out;
+}
+
 /** Gidilecek yerler (ekran adları yazım düzeninde; hedef D5 yönlendirme anahtarı). preflight.mjs PREFLIGHT_TARGETS bunun takma adıdır. */
 export const DEVIR_TARGETS = Object.freeze({
   gonderilecekler: { ekran: "Faturalar › Gönderilecekler", hedef: "invoices:waiting" },
@@ -65,6 +95,8 @@ export const DEVIR_TARGETS = Object.freeze({
   yedekler: { ekran: "Yönetim › Yedekler", hedef: "admin:backups" },
   bankaEskiHareketler: { ekran: "Banka › Hesabı Atanmamış Eski Hareketler", hedef: "bank:legacy" },
   pos: { ekran: "Banka › POS", hedef: "bank:pos" },
+  // 2.5.2 D4a TUR 6 (İş 4 (a)): tanımı bulunamayan banka alt hesabı — hesap / kart / kredi tanımları.
+  bankaHesaplari: { ekran: "Banka › Hesaplar", hedef: "bank:accounts" },
 });
 
 const sentence = value => {
@@ -211,14 +243,28 @@ const DEVIR_UYGULAMA_NEDENLERI = Object.freeze({
     nereye: DEVIR_TARGETS.yilSonuDevri,
     guvence: KOPYA_GUVENCE,
   }),
-  degismez: ({ adlar = [] } = {}) => ({
-    baslik: "Devir Denetimi Tutmadı",
-    neOldu: `Hazırlanan kopyalarda devrin denetimi tutmadı${adlar.length ? `: ${listText(adlar.slice(0, 5))}${adlar.length > 5 ? ` ve ${countText(adlar.length - 5)} denetim daha` : ""}` : ""}`,
-    neden: "Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı",
-    neYapmali: ["Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın", "Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin", "Sorun sürerse Devir Raporu'nu destek ekibine iletin"],
-    nereye: DEVIR_TARGETS.mutabakatTesti,
-    guvence: KOPYA_GUVENCE,
-  }),
+  // 2.5.2 D4a TUR 6 (İş 4; BM-D4A5-1 (3) (b)): NE OLDU'da tutmayan hesap, beklenen ve bulunan tutar (en çok ilk 3 fark — degismezFarklari); "Mutabakat Testi'ni çalıştırın" adımı YALNIZ
+  // canlı dosyanın Mutabakat Testi de kırmızıysa (canliKirmizi: canlının kırmızı denetim adları — devir-worker yalnız bir değişmez tutmayınca ölçer). Canlı yeşilse fark devrin hesabındadır:
+  // kullanıcıya Mutabakat Testi'ni çalıştırması söylenmez (yeşil çıkar, yol göstermez), Devir Raporu'na ve destek ekibine yönlendirilir. Ölçülemediyse (null) adım eskisi gibi kalır (ders 4).
+  degismez: ({ adlar = [], farklar = [], canliKirmizi = null } = {}) => {
+    const shown = farklar.slice(0, 3);
+    const live = Array.isArray(canliKirmizi);
+    const liveRed = live && canliKirmizi.length > 0;
+    const diffs = shown.length ? `. ${shown.length === 1 ? "Fark" : `İlk ${countText(shown.length)} fark`}: ${shown.map(diffText).join("; ")}${farklar.length > shown.length ? ` (ve ${countText(farklar.length - shown.length)} fark daha)` : ""}` : "";
+    const liveList = liveRed ? `${listText(canliKirmizi.slice(0, 3))}${canliKirmizi.length > 3 ? ` ve ${countText(canliKirmizi.length - 3)} madde daha` : ""}` : "";
+    return {
+      baslik: "Devir Denetimi Tutmadı",
+      neOldu: `Hazırlanan kopyalarda devrin denetimi tutmadı${adlar.length ? `: ${listText(adlar.slice(0, 5))}${adlar.length > 5 ? ` ve ${countText(adlar.length - 5)} denetim daha` : ""}` : ""}${diffs}`,
+      neden: `Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı${live && !liveRed ? ". Canlı dosyanızın Mutabakat Testi yeşil; fark devrin hesabında" : ""}`,
+      neYapmali: liveRed
+        ? [`Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın (canlı dosyada kırmızı: ${liveList})`, "Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin", "Sorun sürerse Devir Raporu'nu destek ekibine iletin"]
+        : live
+          ? ["Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin", "Devir Raporu'nu (PDF) destek ekibine iletin; verilerinizde düzeltilecek kayıt görünmüyor"]
+          : ["Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın", "Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin", "Sorun sürerse Devir Raporu'nu destek ekibine iletin"],
+      nereye: liveRed || !live ? DEVIR_TARGETS.mutabakatTesti : DEVIR_TARGETS.devirRaporu,
+      guvence: KOPYA_GUVENCE,
+    };
+  },
   kesinti: () => ({
     baslik: "Devir Yarıda Kesildi",
     neOldu: "Devir kopyaları hazırlanırken işlem beklenmedik biçimde durdu (program kapandı ya da bilgisayar yeniden başladı)",
@@ -248,16 +294,18 @@ const DEVIR_UYGULAMA_NEDENLERI = Object.freeze({
 // Durdurur: başlatma redleri (devir başlamaz; yedek alınmaz) ve takas şartı / takas sırasındaki kesinti. Uyarır (seviye "uyarir"): devir UYGULANDI, kullanıcının bilmesi gereken durum.
 const DEVIR_TAKAS_NEDENLERI = Object.freeze({
   // Başlatma redleri (devir başlamaz; yedek alınmaz, bakım açılmaz).
+  // 2.5.2 D4a TUR 6 (İş 4; BM-D4A5-1 (3) (a)): S-D4B2-1 = A'dan beri hesabı atanmamış 102.00 / 108.00 bakiyesi yeni yıla açılışla taşınıyor (ret değil); ret yalnız SAHİBİ BULUNAMAYAN alt hesap
+  // (tanımı kalmamış banka hesabı, kredi kartı ya da kredinin 102 / 300 / 309 alt hesabı) için kalır — ileti yalnız bu alt hesapların gerçeğini söyler. Başlık AYNEN.
   "atanmamis-banka": ({ kalemler = [], kesim = "" } = {}) => ({
     baslik: "Hesabı Atanmamış Banka Bakiyesi Var",
-    neOldu: `${dayText(kesim) ? `Devir için son işlem tarihinde (${dayText(kesim)}) ` : "Kesim gününde "}hesabı atanmamış banka / POS bakiyesi var${kalemler.length ? `: ${listText(kalemler.slice(0, 4).map(row => `${row.alt || row.hesap} ${row.ad || "Hesabı Atanmamış Eski Hareketler"} ${sideText(row.minor)}`))}` : ""}${kalemler.length > 4 ? ` ve ${countText(kalemler.length - 4)} kalem daha` : ""}`,
-    neden: "Hesabı atanmamış eski banka ve POS hareketlerinin bakiyesi programın bu sürümünde yeni yıla açılış olarak taşınamıyor; devredilirse yeni yılda kaybolur, bu yüzden devir başlatılmadı",
+    neOldu: `${dayText(kesim) ? `Devir için son işlem tarihinde (${dayText(kesim)}) ` : "Kesim gününde "}${kalemler.length > 1 ? "tanımı bulunamayan banka alt hesaplarında" : "tanımı bulunamayan bir banka alt hesabında"} bakiye var${kalemler.length ? `: ${listText(kalemler.slice(0, 4).map(row => `${row.alt || row.hesap}${row.ad ? ` ${row.ad}` : ""} ${sideText(row.minor)}`))}` : ""}${kalemler.length > 4 ? ` ve ${countText(kalemler.length - 4)} alt hesap daha` : ""}`,
+    neden: "Bu alt hesabın banka hesabı, kredi kartı ya da kredi tanımı programda bulunamıyor (silinmiş ya da kaldırılmış); bakiyesinin yeni yılda hangi hesaba açılış olarak yazılacağı bilinmediğinden devredilirse yeni yılda kaybolur, bu yüzden devir başlatılmadı",
     neYapmali: [
-      "Hesabı Atanmamış Eski Hareketler'de her banka hareketini “Bu Hesaba Ata” ile bir banka hesabına atayın; POS / kart hareketleri için “Bankaya Geçmiş Say” ya da “Kart Borcuna Aktar”ı kullanın",
-      "Hareketler kilitli dönemdeyse önce Dönem Kilidi'ni bu hareketlerin tarihinden önceye çekin",
+      "Banka › Hesaplar'da bu alt hesabın banka hesabını, kredi kartını ya da kredisini yeniden tanımlayıp bakiyeyi ona aktarın; bakiye artık geçerli değilse ödeme ya da kapatma kaydıyla sıfırlayıp hesabı kapatın",
+      "Kayıtlar kilitli dönemdeyse önce Dönem Kilidi'ni bu kayıtların tarihinden önceye çekin",
       "Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın",
     ],
-    nereye: DEVIR_TARGETS.bankaEskiHareketler,
+    nereye: DEVIR_TARGETS.bankaHesaplari,
     guvence: "Verileriniz değişmedi",
   }),
   "pos-bekleyen": ({ kalemler = [], kesim = "" } = {}) => ({
