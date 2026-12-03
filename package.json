@@ -110,6 +110,7 @@
     "test:senaryo-kilit-kural-farki-251": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-kilit-kural-farki-251.mjs",
     "test:senaryo-kilit2-bag-izi-251": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-kilit2-bag-izi-251.mjs",
     "test:senaryo-kilit3-takvim-252": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-kilit3-takvim-252.mjs",
+    "test:senaryo-kilit4a-252": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-kilit4a-252.mjs",
     "test:senaryo-ui251-gorunum": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-ui251-gorunum.mjs",
     "test:senaryo-mi1-251": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-mi1-251.mjs",
     "test:senaryo-mi2-251": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-mi2-251.mjs",
