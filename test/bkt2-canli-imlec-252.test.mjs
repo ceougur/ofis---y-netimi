@@ -85,13 +85,17 @@ describe("2.5.2 BKT-2 F2: canlı kanal imleci", () => {
     }
   });
 
+  // Eski kodda da yeşil (imleçten bağımsız: son alınan kimlik bir veri olayından okunur) — düzeltme bu yolu daraltmadı.
   it("gerçekten kaçırılmış olabilecek durum eşitlenir: geçmiş bellekten düştü ya da sunucu yeniden başladı", async () => {
     const hub = createEventHub({ maxAgeMs: 3_600_000, pingMs: 3_600_000, replayMs: 40 });
     try {
       const first = open(hub, "a");
       hub.publish("workspace.changed", { kind: "records" });
+      const seen = first.conn.frames().find(frame => frame.type === "workspace.changed");
+      assert.ok(seen?.id, "a, bağlıyken olayı aldı");
+      hub.publish("workspace.changed", { kind: "records" }); // a koptuktan sonraki olay
       await sleep(80); // geçmiş süresi (40 ms) doldu: aradaki olay artık yeniden gönderilemez
-      const late = open(hub, "a", first.cursor.id);
+      const late = open(hub, "a", seen.id);
       assert.equal(late.resumed, false, "kaçırılan olay bellekte yok → eşitleme");
     } finally {
       hub.stop();
@@ -100,8 +104,10 @@ describe("2.5.2 BKT-2 F2: canlı kanal imleci", () => {
     const fresh = createEventHub({ maxAgeMs: 3_600_000, pingMs: 3_600_000 });
     try {
       const before = open(old, "a");
-      const restarted = open(fresh, "a", before.cursor.id);
-      assert.equal(restarted.resumed, false, "başka sunucu oturumunun imleci → eşitleme");
+      old.publish("workspace.changed", { kind: "records" });
+      const seen = before.conn.frames().find(frame => frame.type === "workspace.changed");
+      const restarted = open(fresh, "a", seen.id);
+      assert.equal(restarted.resumed, false, "başka sunucu oturumunun kimliği → eşitleme");
     } finally {
       old.stop();
       fresh.stop();
