@@ -1,0 +1,55 @@
+// Geçici sonda (commit edilmez; çalışırken test/fixtures/'e kopyalanır): KİLİT TUR 4b-1 komşusu "kart Geri Yükle'den sonra".
+// 2.5.1'in gerçek koduyla S5 (iki fiş, kilit 31.03.2026) kurulur → güncel kodla açılır → kart + ipucu okunur (A) → yedek → kilit 31.12.2025 + F1 Ters Kaydet (durum değişir, B)
+// → yedek geri yüklenir (001: sunucu yeniden açılır) → kart + ipucu yeniden okunur (C). Beklenen: C = A (kilit 31.03.2026, iki etkin fiş, aynı en erken / ipucu); B ≠ A.
+import assert from "node:assert/strict";
+import { CURRENT, bootVersion } from "../guvenilirlik/surumler.mjs";
+import { ADMIN_PASSWORD } from "../helpers.mjs";
+import { kur251, kopya, saatOf } from "./kilit4b1-veri251.mjs";
+
+const URL = "/api/admin/ledger/rule-diff-correction";
+const durum = await kur251({ fisSayisi: 2, kilit: "2026-03-31" });
+const c = kopya(durum);
+const dirs = { dataDir: c.dataDir, backupDir: c.backupDir, maxCompanies: 10, now: saatOf(durum.today), integrityScan: false };
+const oku = async (app, api) => {
+  const card = (await api.get("/api/workspace/ledger/lock")).data;
+  const view = (await api.get(URL)).data;
+  return {
+    kilit: app.store.get("SELECT value FROM settings WHERE key = 'ledger.lockedUntil'")?.value || "",
+    enErken: card.unlock?.enErken ?? null,
+    kart: card.unlock?.reason || "",
+    ipucu: view.vouchers.map(v => ({ no: v.noText, duzelttigiGun: v.duzelttigiGun, serbest: v.tersKayit?.serbest, neden: v.tersKayit?.neden || "", adimlar: (v.tersKayit?.adimlar || []).map(a => a.tur === "kilit" ? `kilit ${a.gun}` : `ters ${a.fisler.map(f => f.no).join("+")}`) })),
+  };
+};
+let s = await bootVersion(CURRENT, dirs);
+await s.app.ledger.snapshots.runPending();
+let api = await s.login();
+const A = await oku(s.app, api);
+console.log("A (yedekten önce)", JSON.stringify({ ...A, kart: A.kart.slice(0, 400) }));
+const yedek = await api.post("/api/admin/backups", { scope: "one", companyId: "sirket-001" });
+assert.equal(yedek.status, 200, `yedek ${JSON.stringify(yedek.data).slice(0, 300)}`);
+const name = yedek.data.backups[0].name;
+const k = await api.put("/api/admin/period-lock", { lockedUntil: "2025-12-31", force: true });
+assert.equal(k.status, 200, `kilit 31.12.2025 ${k.status}`);
+await s.app.ledger.snapshots.runPending();
+const f1 = A.ipucu.find(v => v.no === "Fiş 2026-000001");
+const f1id = (await api.get(URL)).data.vouchers.find(v => v.noText === "Fiş 2026-000001").id;
+const t = await api.post(`/api/admin/ledger/vouchers/${f1id}/reverse`, { requestId: `k4b1-gy-${process.pid}-00000001` });
+assert.equal(t.status, 200, `F1 Ters Kaydet ${t.status} ${JSON.stringify(t.data).slice(0, 300)}`);
+await s.app.ledger.snapshots.runPending();
+const B = await oku(s.app, api);
+console.log("B (değişiklikten sonra)", JSON.stringify({ ...B, kart: B.kart.slice(0, 400) }));
+assert.notDeepEqual(B, A, "değişiklik durumu değiştirdi");
+const r = await api.post("/api/admin/backups/restore", { name, company: "sirket-001", confirm: "001", password: ADMIN_PASSWORD });
+assert.equal(r.status, 200, `geri yükle ${r.status} ${JSON.stringify(r.data).slice(0, 300)}`);
+console.log("geri yükle", JSON.stringify(r.data));
+await s.close();
+s = await bootVersion(CURRENT, dirs);
+await s.app.ledger.snapshots.runPending();
+api = await s.login();
+const C = await oku(s.app, api);
+console.log("C (geri yüklemeden sonra)", JSON.stringify({ ...C, kart: C.kart.slice(0, 400) }));
+assert.deepEqual(C, A, "geri yüklenen durumda kart ve ipucu yedekten önceki ile aynı");
+console.log(`SONUÇ GEÇTİ — kilit ${C.kilit}, en erken ${C.enErken}, ipucu ${C.ipucu.map(v => `${v.no}: ${v.serbest ? "serbest" : v.adimlar.join(" → ")}`).join(" | ")} (f1 ${f1 ? "var" : "yok"})`);
+await s.close();
+c.cleanup();
+durum.cleanup();
