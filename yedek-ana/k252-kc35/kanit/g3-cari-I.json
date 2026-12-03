@@ -1,0 +1,1021 @@
+{
+ "kosu": 278,
+ "fark": 60,
+ "siniflar": {
+  "Y35-7 G8 etiket (S-PG-6 = A)": 26,
+  "Y35-13 S-KLDK-2 = A (d71 IK — iade kilitten sonra, asıl fatura kilitli dönemde)": 12,
+  "Y35-13 (b) SUS (d71 k2 — kilit kaldırılınca cari IK tanımsız; IK'nin faturaları)": 13,
+  "Y35-13 S-KLDK-2 = A (d71 — küçülme yok → Y24-9 (iv) susması kalktı)": 3,
+  "Y35-11 SK-63 = C (aktar özeti SUS)": 6
+ },
+ "farklar": [
+  {
+   "anahtar": "k1:takvim:hareket:o-ho",
+   "eski": {
+    "amount": 25000,
+    "cari": "HO",
+    "days": -10,
+    "direction": "in",
+    "dueDate": "2026-06-05",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Okan Ödeme",
+    "state": "overdue"
+   },
+   "yeni": {
+    "amount": 25000,
+    "cari": "HO",
+    "days": -10,
+    "direction": "in",
+    "dueDate": "2026-06-05",
+    "label": "Verilen Avans (Karşılığı Girilmedi)",
+    "person": "Okan Ödeme",
+    "state": "overdue"
+   },
+   "sinif": "Y35-7 G8 etiket (S-PG-6 = A)",
+   "tur": "elle",
+   "senaryo": "c14a-c1-hareket-turleri.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k2:takvim:hareket:o-ho",
+   "eski": {
+    "amount": 25000,
+    "cari": "HO",
+    "days": -10,
+    "direction": "in",
+    "dueDate": "2026-06-05",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Okan Ödeme",
+    "state": "overdue"
+   },
+   "yeni": {
+    "amount": 25000,
+    "cari": "HO",
+    "days": -10,
+    "direction": "in",
+    "dueDate": "2026-06-05",
+    "label": "Verilen Avans (Karşılığı Girilmedi)",
+    "person": "Okan Ödeme",
+    "state": "overdue"
+   },
+   "sinif": "Y35-7 G8 etiket (S-PG-6 = A)",
+   "tur": "elle",
+   "senaryo": "c14a-c1-hareket-turleri.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k3:takvim:hareket:o-ho",
+   "eski": {
+    "amount": 25000,
+    "cari": "HO",
+    "days": -10,
+    "direction": "in",
+    "dueDate": "2026-06-05",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Okan Ödeme",
+    "state": "overdue"
+   },
+   "yeni": {
+    "amount": 25000,
+    "cari": "HO",
+    "days": -10,
+    "direction": "in",
+    "dueDate": "2026-06-05",
+    "label": "Verilen Avans (Karşılığı Girilmedi)",
+    "person": "Okan Ödeme",
+    "state": "overdue"
+   },
+   "sinif": "Y35-7 G8 etiket (S-PG-6 = A)",
+   "tur": "elle",
+   "senaryo": "c14a-c1-hareket-turleri.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k1:takvim:hareket:o-p3",
+   "eski": {
+    "amount": 30000,
+    "cari": "P3",
+    "days": -9,
+    "direction": "in",
+    "dueDate": "2026-06-06",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Pelin Öde",
+    "state": "overdue"
+   },
+   "yeni": {
+    "amount": 30000,
+    "cari": "P3",
+    "days": -9,
+    "direction": "in",
+    "dueDate": "2026-06-06",
+    "label": "Verilen Avans (Karşılığı Girilmedi)",
+    "person": "Pelin Öde",
+    "state": "overdue"
+   },
+   "sinif": "Y35-7 G8 etiket (S-PG-6 = A)",
+   "tur": "elle",
+   "senaryo": "c14e-c1-pasife-al.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k2:takvim:hareket:o-p3",
+   "eski": {
+    "amount": 30000,
+    "cari": "P3",
+    "days": -9,
+    "direction": "in",
+    "dueDate": "2026-06-06",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Pelin Öde",
+    "state": "overdue"
+   },
+   "yeni": {
+    "amount": 30000,
+    "cari": "P3",
+    "days": -9,
+    "direction": "in",
+    "dueDate": "2026-06-06",
+    "label": "Verilen Avans (Karşılığı Girilmedi)",
+    "person": "Pelin Öde",
+    "state": "overdue"
+   },
+   "sinif": "Y35-7 G8 etiket (S-PG-6 = A)",
+   "tur": "elle",
+   "senaryo": "c14e-c1-pasife-al.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k3:takvim:hareket:o-p3",
+   "eski": {
+    "amount": 30000,
+    "cari": "P3",
+    "days": -9,
+    "direction": "in",
+    "dueDate": "2026-06-06",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Pelin Öde",
+    "state": "overdue"
+   },
+   "yeni": {
+    "amount": 30000,
+    "cari": "P3",
+    "days": -9,
+    "direction": "in",
+    "dueDate": "2026-06-06",
+    "label": "Verilen Avans (Karşılığı Girilmedi)",
+    "person": "Pelin Öde",
+    "state": "overdue"
+   },
+   "sinif": "Y35-7 G8 etiket (S-PG-6 = A)",
+   "tur": "elle",
+   "senaryo": "c14e-c1-pasife-al.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k1:takvim:hareket:o1",
+   "eski": {
+    "amount": 20000,
+    "cari": "T",
+    "days": -5,
+    "direction": "in",
+    "dueDate": "2026-06-10",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Tamer Avans",
+    "state": "overdue"
+   },
+   "yeni": {
+    "amount": 20000,
+    "cari": "T",
+    "days": -5,
+    "direction": "in",
+    "dueDate": "2026-06-10",
+    "label": "Verilen Avans (Karşılığı Girilmedi)",
+    "person": "Tamer Avans",
+    "state": "overdue"
+   },
+   "sinif": "Y35-7 G8 etiket (S-PG-6 = A)",
+   "tur": "elle",
+   "senaryo": "d17-c5-s93-verilen-avans.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k1:takvim:hareket:oa",
+   "eski": {
+    "amount": 60000,
+    "cari": "TA1",
+    "days": -10,
+    "direction": "in",
+    "dueDate": "2026-06-05",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Avni Aynı",
+    "state": "overdue"
+   },
+   "yeni": {
+    "amount": 60000,
+    "cari": "TA1",
+    "days": -10,
+    "direction": "in",
+    "dueDate": "2026-06-05",
+    "label": "Verilen Avans (Karşılığı Girilmedi)",
+    "person": "Avni Aynı",
+    "state": "overdue"
+   },
+   "sinif": "Y35-7 G8 etiket (S-PG-6 = A)",
+   "tur": "elle",
+   "senaryo": "d17-c5-s93-verilen-avans.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k1:takvim:hareket:ob",
+   "eski": {
+    "amount": 40000,
+    "cari": "TB",
+    "days": 0,
+    "direction": "in",
+    "dueDate": "2026-06-15",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Tuna Bugün",
+    "state": "today"
+   },
+   "yeni": {
+    "amount": 40000,
+    "cari": "TB",
+    "days": 0,
+    "direction": "in",
+    "dueDate": "2026-06-15",
+    "label": "Verilen Avans (Karşılığı Girilmedi)",
+    "person": "Tuna Bugün",
+    "state": "today"
+   },
+   "sinif": "Y35-7 G8 etiket (S-PG-6 = A)",
+   "tur": "elle",
+   "senaryo": "d17-c5-s93-verilen-avans.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k1:takvim:hareket:og",
+   "eski": {
+    "amount": 15000,
+    "cari": "TG",
+    "days": -7,
+    "direction": "in",
+    "dueDate": "2026-06-08",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Tuğba Bağ",
+    "state": "overdue"
+   },
+   "yeni": {
+    "amount": 15000,
+    "cari": "TG",
+    "days": -7,
+    "direction": "in",
+    "dueDate": "2026-06-08",
+    "label": "Verilen Avans (Karşılığı Girilmedi)",
+    "person": "Tuğba Bağ",
+    "state": "overdue"
+   },
+   "sinif": "Y35-7 G8 etiket (S-PG-6 = A)",
+   "tur": "elle",
+   "senaryo": "d17-c5-s93-verilen-avans.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k1:takvim:hareket:os",
+   "eski": {
+    "amount": 10000,
+    "cari": "TS",
+    "days": -14,
+    "direction": "in",
+    "dueDate": "2026-06-01",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Tülin Sonradan",
+    "state": "overdue"
+   },
+   "yeni": {
+    "amount": 10000,
+    "cari": "TS",
+    "days": -14,
+    "direction": "in",
+    "dueDate": "2026-06-01",
+    "label": "Verilen Avans (Karşılığı Girilmedi)",
+    "person": "Tülin Sonradan",
+    "state": "overdue"
+   },
+   "sinif": "Y35-7 G8 etiket (S-PG-6 = A)",
+   "tur": "elle",
+   "senaryo": "d17-c5-s93-verilen-avans.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k1:takvim:hareket:o1",
+   "eski": {
+    "amount": 20000,
+    "cari": "T",
+    "days": -6,
+    "direction": "in",
+    "dueDate": "2026-06-10",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Tamer Avans",
+    "state": "overdue"
+   },
+   "yeni": {
+    "amount": 20000,
+    "cari": "T",
+    "days": -6,
+    "direction": "in",
+    "dueDate": "2026-06-10",
+    "label": "Verilen Avans (Karşılığı Girilmedi)",
+    "person": "Tamer Avans",
+    "state": "overdue"
+   },
+   "sinif": "Y35-7 G8 etiket (S-PG-6 = A)",
+   "tur": "elle",
+   "senaryo": "d18-c5-s93-avans-ertesi-gun.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k1:takvim:hareket:oa",
+   "eski": {
+    "amount": 60000,
+    "cari": "TA1",
+    "days": -11,
+    "direction": "in",
+    "dueDate": "2026-06-05",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Avni Aynı",
+    "state": "overdue"
+   },
+   "yeni": {
+    "amount": 60000,
+    "cari": "TA1",
+    "days": -11,
+    "direction": "in",
+    "dueDate": "2026-06-05",
+    "label": "Verilen Avans (Karşılığı Girilmedi)",
+    "person": "Avni Aynı",
+    "state": "overdue"
+   },
+   "sinif": "Y35-7 G8 etiket (S-PG-6 = A)",
+   "tur": "elle",
+   "senaryo": "d18-c5-s93-avans-ertesi-gun.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k1:takvim:hareket:ob",
+   "eski": {
+    "amount": 40000,
+    "cari": "TB",
+    "days": -1,
+    "direction": "in",
+    "dueDate": "2026-06-15",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Tuna Bugün",
+    "state": "overdue"
+   },
+   "yeni": {
+    "amount": 40000,
+    "cari": "TB",
+    "days": -1,
+    "direction": "in",
+    "dueDate": "2026-06-15",
+    "label": "Verilen Avans (Karşılığı Girilmedi)",
+    "person": "Tuna Bugün",
+    "state": "overdue"
+   },
+   "sinif": "Y35-7 G8 etiket (S-PG-6 = A)",
+   "tur": "elle",
+   "senaryo": "d18-c5-s93-avans-ertesi-gun.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k1:takvim:hareket:og",
+   "eski": {
+    "amount": 15000,
+    "cari": "TG",
+    "days": -8,
+    "direction": "in",
+    "dueDate": "2026-06-08",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Tuğba Bağ",
+    "state": "overdue"
+   },
+   "yeni": {
+    "amount": 15000,
+    "cari": "TG",
+    "days": -8,
+    "direction": "in",
+    "dueDate": "2026-06-08",
+    "label": "Verilen Avans (Karşılığı Girilmedi)",
+    "person": "Tuğba Bağ",
+    "state": "overdue"
+   },
+   "sinif": "Y35-7 G8 etiket (S-PG-6 = A)",
+   "tur": "elle",
+   "senaryo": "d18-c5-s93-avans-ertesi-gun.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k1:takvim:hareket:os",
+   "eski": {
+    "amount": 10000,
+    "cari": "TS",
+    "days": -15,
+    "direction": "in",
+    "dueDate": "2026-06-01",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Tülin Sonradan",
+    "state": "overdue"
+   },
+   "yeni": {
+    "amount": 10000,
+    "cari": "TS",
+    "days": -15,
+    "direction": "in",
+    "dueDate": "2026-06-01",
+    "label": "Verilen Avans (Karşılığı Girilmedi)",
+    "person": "Tülin Sonradan",
+    "state": "overdue"
+   },
+   "sinif": "Y35-7 G8 etiket (S-PG-6 = A)",
+   "tur": "elle",
+   "senaryo": "d18-c5-s93-avans-ertesi-gun.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k1:takvim:hareket:v1o",
+   "eski": {
+    "amount": 20000,
+    "cari": "V1",
+    "days": -5,
+    "direction": "in",
+    "dueDate": "2026-06-10",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Volkan Avans",
+    "state": "overdue"
+   },
+   "yeni": {
+    "amount": 20000,
+    "cari": "V1",
+    "days": -5,
+    "direction": "in",
+    "dueDate": "2026-06-10",
+    "label": "Verilen Avans (Karşılığı Girilmedi)",
+    "person": "Volkan Avans",
+    "state": "overdue"
+   },
+   "sinif": "Y35-7 G8 etiket (S-PG-6 = A)",
+   "tur": "elle",
+   "senaryo": "d22-c5-s96-avans-kalemi.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k1:takvim:hareket:v3o",
+   "eski": {
+    "amount": 15000,
+    "cari": "V3",
+    "days": -7,
+    "direction": "in",
+    "dueDate": "2026-06-08",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Veysel Bağ",
+    "state": "overdue"
+   },
+   "yeni": {
+    "amount": 15000,
+    "cari": "V3",
+    "days": -7,
+    "direction": "in",
+    "dueDate": "2026-06-08",
+    "label": "Verilen Avans (Karşılığı Girilmedi)",
+    "person": "Veysel Bağ",
+    "state": "overdue"
+   },
+   "sinif": "Y35-7 G8 etiket (S-PG-6 = A)",
+   "tur": "elle",
+   "senaryo": "d22-c5-s96-avans-kalemi.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k1:takvim:hareket:v1o",
+   "eski": {
+    "amount": 20000,
+    "cari": "V1",
+    "days": -6,
+    "direction": "in",
+    "dueDate": "2026-06-10",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Volkan Avans",
+    "state": "overdue"
+   },
+   "yeni": {
+    "amount": 20000,
+    "cari": "V1",
+    "days": -6,
+    "direction": "in",
+    "dueDate": "2026-06-10",
+    "label": "Verilen Avans (Karşılığı Girilmedi)",
+    "person": "Volkan Avans",
+    "state": "overdue"
+   },
+   "sinif": "Y35-7 G8 etiket (S-PG-6 = A)",
+   "tur": "elle",
+   "senaryo": "d23-c5-s96-avans-ertesi-gun.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k1:takvim:hareket:v3o",
+   "eski": {
+    "amount": 15000,
+    "cari": "V3",
+    "days": -8,
+    "direction": "in",
+    "dueDate": "2026-06-08",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Veysel Bağ",
+    "state": "overdue"
+   },
+   "yeni": {
+    "amount": 15000,
+    "cari": "V3",
+    "days": -8,
+    "direction": "in",
+    "dueDate": "2026-06-08",
+    "label": "Verilen Avans (Karşılığı Girilmedi)",
+    "person": "Veysel Bağ",
+    "state": "overdue"
+   },
+   "sinif": "Y35-7 G8 etiket (S-PG-6 = A)",
+   "tur": "elle",
+   "senaryo": "d23-c5-s96-avans-ertesi-gun.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k1:takvim:hareket:s12o",
+   "eski": {
+    "amount": 25000,
+    "cari": "S12",
+    "days": -106,
+    "direction": "in",
+    "dueDate": "2026-03-01",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Sk Oniki",
+    "state": "overdue"
+   },
+   "yeni": {
+    "amount": 25000,
+    "cari": "S12",
+    "days": -106,
+    "direction": "in",
+    "dueDate": "2026-03-01",
+    "label": "Verilen Avans (Karşılığı Girilmedi)",
+    "person": "Sk Oniki",
+    "state": "overdue"
+   },
+   "sinif": "Y35-7 G8 etiket (S-PG-6 = A)",
+   "tur": "elle",
+   "senaryo": "d26-c5-bakim5-susan.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k1:takvim:hareket:t12bo",
+   "eski": {
+    "amount": 30000,
+    "cari": "T12b",
+    "days": -106,
+    "direction": "in",
+    "dueDate": "2026-03-01",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Küçük Alış",
+    "state": "overdue"
+   },
+   "yeni": {
+    "amount": 30000,
+    "cari": "T12b",
+    "days": -106,
+    "direction": "in",
+    "dueDate": "2026-03-01",
+    "label": "Verilen Avans (Karşılığı Girilmedi)",
+    "person": "Küçük Alış",
+    "state": "overdue"
+   },
+   "sinif": "Y35-7 G8 etiket (S-PG-6 = A)",
+   "tur": "elle",
+   "senaryo": "d33-c5-s102-s105-sinirlar.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k1:takvim:hareket:t12co",
+   "eski": {
+    "amount": 25000,
+    "cari": "T12c",
+    "days": -102,
+    "direction": "in",
+    "dueDate": "2026-03-05",
+    "label": "Tahsil Edilecek Borç",
+    "person": "İade Önce",
+    "state": "overdue"
+   },
+   "yeni": {
+    "amount": 25000,
+    "cari": "T12c",
+    "days": -102,
+    "direction": "in",
+    "dueDate": "2026-03-05",
+    "label": "Verilen Avans (Karşılığı Girilmedi)",
+    "person": "İade Önce",
+    "state": "overdue"
+   },
+   "sinif": "Y35-7 G8 etiket (S-PG-6 = A)",
+   "tur": "elle",
+   "senaryo": "d33-c5-s102-s105-sinirlar.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k1:takvim:hareket:e1",
+   "eski": {
+    "amount": 100000,
+    "cari": "E",
+    "days": -37,
+    "direction": "in",
+    "dueDate": "2026-09-01",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Ece Tedarikçi",
+    "state": "overdue"
+   },
+   "yeni": {
+    "amount": 100000,
+    "cari": "E",
+    "days": -37,
+    "direction": "in",
+    "dueDate": "2026-09-01",
+    "label": "Verilen Avans (Karşılığı Girilmedi)",
+    "person": "Ece Tedarikçi",
+    "state": "overdue"
+   },
+   "sinif": "Y35-7 G8 etiket (S-PG-6 = A)",
+   "tur": "elle",
+   "senaryo": "d63-c5c-hatirlatma-kime.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k1:takvim:hareket:w3",
+   "eski": {
+    "amount": 10000,
+    "cari": "W3",
+    "days": -37,
+    "direction": "in",
+    "dueDate": "2026-09-01",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Wilma İstemiyor",
+    "state": "overdue"
+   },
+   "yeni": {
+    "amount": 10000,
+    "cari": "W3",
+    "days": -37,
+    "direction": "in",
+    "dueDate": "2026-09-01",
+    "label": "Verilen Avans (Karşılığı Girilmedi)",
+    "person": "Wilma İstemiyor",
+    "state": "overdue"
+   },
+   "sinif": "Y35-7 G8 etiket (S-PG-6 = A)",
+   "tur": "elle",
+   "senaryo": "d63-c5c-hatirlatma-kime.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k1:kart:KIK:taksit1:odenen",
+   "eski": "YOK",
+   "yeni": 30000,
+   "sinif": "Y35-13 S-KLDK-2 = A (d71 IK — iade kilitten sonra, asıl fatura kilitli dönemde)",
+   "tur": "elle",
+   "senaryo": "d71-c5c-mahsup-kilit-komsular.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k1:kart:KIK:taksit2:odenen",
+   "eski": "YOK",
+   "yeni": 0,
+   "sinif": "Y35-13 S-KLDK-2 = A (d71 IK — iade kilitten sonra, asıl fatura kilitli dönemde)",
+   "tur": "elle",
+   "senaryo": "d71-c5c-mahsup-kilit-komsular.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k1:kart:KIK:taksit3:odenen",
+   "eski": "YOK",
+   "yeni": 0,
+   "sinif": "Y35-13 S-KLDK-2 = A (d71 IK — iade kilitten sonra, asıl fatura kilitli dönemde)",
+   "tur": "elle",
+   "senaryo": "d71-c5c-mahsup-kilit-komsular.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k1:kart:KIK:toplam",
+   "eski": 60000,
+   "yeni": 90000,
+   "sinif": "Y35-13 S-KLDK-2 = A (d71 IK — iade kilitten sonra, asıl fatura kilitli dönemde)",
+   "tur": "elle",
+   "senaryo": "d71-c5c-mahsup-kilit-komsular.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k2:cari:IK:gecikmis",
+   "eski": 0,
+   "yeni": "YOK",
+   "sinif": "Y35-13 S-KLDK-2 = A (d71 IK — iade kilitten sonra, asıl fatura kilitli dönemde)",
+   "tur": "elle",
+   "senaryo": "d71-c5c-mahsup-kilit-komsular.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k2:fatura:IKF:acik",
+   "eski": 30000,
+   "yeni": "YOK",
+   "sinif": "Y35-13 (b) SUS (d71 k2 — kilit kaldırılınca cari IK tanımsız; IK'nin faturaları)",
+   "tur": "elle",
+   "senaryo": "d71-c5c-mahsup-kilit-komsular.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k2:fatura:IKF:gosterilen",
+   "eski": 0,
+   "yeni": "YOK",
+   "sinif": "Y35-13 (b) SUS (d71 k2 — kilit kaldırılınca cari IK tanımsız; IK'nin faturaları)",
+   "tur": "elle",
+   "senaryo": "d71-c5c-mahsup-kilit-komsular.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k2:fatura:IKF:kartta",
+   "eski": 30000,
+   "yeni": "YOK",
+   "sinif": "Y35-13 (b) SUS (d71 k2 — kilit kaldırılınca cari IK tanımsız; IK'nin faturaları)",
+   "tur": "elle",
+   "senaryo": "d71-c5c-mahsup-kilit-komsular.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k2:fatura:IKF:liste:gosterilen",
+   "eski": 0,
+   "yeni": "YOK",
+   "sinif": "Y35-13 (b) SUS (d71 k2 — kilit kaldırılınca cari IK tanımsız; IK'nin faturaları)",
+   "tur": "elle",
+   "senaryo": "d71-c5c-mahsup-kilit-komsular.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k2:fatura:IKF:liste:taksitte",
+   "eski": true,
+   "yeni": "YOK",
+   "sinif": "Y35-13 (b) SUS (d71 k2 — kilit kaldırılınca cari IK tanımsız; IK'nin faturaları)",
+   "tur": "elle",
+   "senaryo": "d71-c5c-mahsup-kilit-komsular.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k2:fatura:IKF:taksitte",
+   "eski": true,
+   "yeni": "YOK",
+   "sinif": "Y35-13 (b) SUS (d71 k2 — kilit kaldırılınca cari IK tanımsız; IK'nin faturaları)",
+   "tur": "elle",
+   "senaryo": "d71-c5c-mahsup-kilit-komsular.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k2:fatura:IKI:acik",
+   "eski": 0,
+   "yeni": "YOK",
+   "sinif": "Y35-13 (b) SUS (d71 k2 — kilit kaldırılınca cari IK tanımsız; IK'nin faturaları)",
+   "tur": "elle",
+   "senaryo": "d71-c5c-mahsup-kilit-komsular.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k2:fatura:IKI:gosterilen",
+   "eski": 0,
+   "yeni": "YOK",
+   "sinif": "Y35-13 (b) SUS (d71 k2 — kilit kaldırılınca cari IK tanımsız; IK'nin faturaları)",
+   "tur": "elle",
+   "senaryo": "d71-c5c-mahsup-kilit-komsular.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k2:fatura:IKI:kartta",
+   "eski": 0,
+   "yeni": "YOK",
+   "sinif": "Y35-13 (b) SUS (d71 k2 — kilit kaldırılınca cari IK tanımsız; IK'nin faturaları)",
+   "tur": "elle",
+   "senaryo": "d71-c5c-mahsup-kilit-komsular.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k2:fatura:IKI:liste:gosterilen",
+   "eski": 0,
+   "yeni": "YOK",
+   "sinif": "Y35-13 (b) SUS (d71 k2 — kilit kaldırılınca cari IK tanımsız; IK'nin faturaları)",
+   "tur": "elle",
+   "senaryo": "d71-c5c-mahsup-kilit-komsular.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k2:fatura:IKI:liste:taksitte",
+   "eski": false,
+   "yeni": "YOK",
+   "sinif": "Y35-13 (b) SUS (d71 k2 — kilit kaldırılınca cari IK tanımsız; IK'nin faturaları)",
+   "tur": "elle",
+   "senaryo": "d71-c5c-mahsup-kilit-komsular.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k2:fatura:IKI:taksitte",
+   "eski": false,
+   "yeni": "YOK",
+   "sinif": "Y35-13 (b) SUS (d71 k2 — kilit kaldırılınca cari IK tanımsız; IK'nin faturaları)",
+   "tur": "elle",
+   "senaryo": "d71-c5c-mahsup-kilit-komsular.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k2:kart:KIK:kalan",
+   "eski": 30000,
+   "yeni": "YOK",
+   "sinif": "Y35-13 S-KLDK-2 = A (d71 IK — iade kilitten sonra, asıl fatura kilitli dönemde)",
+   "tur": "elle",
+   "senaryo": "d71-c5c-mahsup-kilit-komsular.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k2:kart:KIK:odenen",
+   "eski": 30000,
+   "yeni": "YOK",
+   "sinif": "Y35-13 S-KLDK-2 = A (d71 IK — iade kilitten sonra, asıl fatura kilitli dönemde)",
+   "tur": "elle",
+   "senaryo": "d71-c5c-mahsup-kilit-komsular.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k2:kart:KIK:toplam",
+   "eski": 60000,
+   "yeni": 90000,
+   "sinif": "Y35-13 S-KLDK-2 = A (d71 IK — iade kilitten sonra, asıl fatura kilitli dönemde)",
+   "tur": "elle",
+   "senaryo": "d71-c5c-mahsup-kilit-komsular.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k3:kart:KIK:taksit1:odenen",
+   "eski": "YOK",
+   "yeni": 30000,
+   "sinif": "Y35-13 S-KLDK-2 = A (d71 IK — iade kilitten sonra, asıl fatura kilitli dönemde)",
+   "tur": "elle",
+   "senaryo": "d71-c5c-mahsup-kilit-komsular.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k3:kart:KIK:taksit2:odenen",
+   "eski": "YOK",
+   "yeni": 0,
+   "sinif": "Y35-13 S-KLDK-2 = A (d71 IK — iade kilitten sonra, asıl fatura kilitli dönemde)",
+   "tur": "elle",
+   "senaryo": "d71-c5c-mahsup-kilit-komsular.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k3:kart:KIK:taksit3:odenen",
+   "eski": "YOK",
+   "yeni": 0,
+   "sinif": "Y35-13 S-KLDK-2 = A (d71 IK — iade kilitten sonra, asıl fatura kilitli dönemde)",
+   "tur": "elle",
+   "senaryo": "d71-c5c-mahsup-kilit-komsular.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k3:kart:KIK:toplam",
+   "eski": 60000,
+   "yeni": 90000,
+   "sinif": "Y35-13 S-KLDK-2 = A (d71 IK — iade kilitten sonra, asıl fatura kilitli dönemde)",
+   "tur": "elle",
+   "senaryo": "d71-c5c-mahsup-kilit-komsular.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "belirsiz",
+   "eski": "k1: kart KIK taksit satırları yazılmadı — küçülmeyle tutarı 0'a inen taksitin satırı kararda yok (görünüm; §36 Y24-9 (iv) — 2.5.1'E)",
+   "yeni": null,
+   "sinif": "Y35-13 S-KLDK-2 = A (d71 — küçülme yok → Y24-9 (iv) susması kalktı)",
+   "tur": "elle",
+   "senaryo": "d71-c5c-mahsup-kilit-komsular.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "belirsiz",
+   "eski": null,
+   "yeni": "k2: cari IK tanımsız (2.5.0 C13.4 (11)): Mevcut Borç kartı KIK açık borçtan büyük (EK-2B 32) — eksik kısım avansla kapanmış borçtan karşılanmıyor (S101 kurulmaz); iade IKI kilitten (2026-12-31) sonra bağ olarak kuruldu, kilit sonradan kaldırıldı / geri alındı — küçülmenin akıbeti kararda yok — KULLANICIYA SORULMALI S-KLDK-2 (§47 Y35-13 (b))",
+   "sinif": "Y35-13 (b) SUS (d71 k2 — kilit kaldırılınca cari IK tanımsız; IK'nin faturaları)",
+   "tur": "elle",
+   "senaryo": "d71-c5c-mahsup-kilit-komsular.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "belirsiz",
+   "eski": "k2: kart KIK taksit satırları yazılmadı — küçülmeyle tutarı 0'a inen taksitin satırı kararda yok (görünüm; §36 Y24-9 (iv) — 2.5.1'E)",
+   "yeni": null,
+   "sinif": "Y35-13 S-KLDK-2 = A (d71 — küçülme yok → Y24-9 (iv) susması kalktı)",
+   "tur": "elle",
+   "senaryo": "d71-c5c-mahsup-kilit-komsular.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "belirsiz",
+   "eski": "k3: kart KIK taksit satırları yazılmadı — küçülmeyle tutarı 0'a inen taksitin satırı kararda yok (görünüm; §36 Y24-9 (iv) — 2.5.1'E)",
+   "yeni": null,
+   "sinif": "Y35-13 S-KLDK-2 = A (d71 — küçülme yok → Y24-9 (iv) susması kalktı)",
+   "tur": "elle",
+   "senaryo": "d71-c5c-mahsup-kilit-komsular.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "adim:xta:atlanan",
+   "eski": 0,
+   "yeni": "YOK",
+   "sinif": "Y35-11 SK-63 = C (aktar özeti SUS)",
+   "tur": "elle",
+   "senaryo": "d72-c5c-sk63-tablodan-aktar-karti.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "adim:xta:kapsanan",
+   "eski": 2,
+   "yeni": "YOK",
+   "sinif": "Y35-11 SK-63 = C (aktar özeti SUS)",
+   "tur": "elle",
+   "senaryo": "d72-c5c-sk63-tablodan-aktar-karti.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "adim:xta:olusan",
+   "eski": 2,
+   "yeni": "YOK",
+   "sinif": "Y35-11 SK-63 = C (aktar özeti SUS)",
+   "tur": "elle",
+   "senaryo": "d72-c5c-sk63-tablodan-aktar-karti.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "adim:xta:tasinanAdet",
+   "eski": 0,
+   "yeni": "YOK",
+   "sinif": "Y35-11 SK-63 = C (aktar özeti SUS)",
+   "tur": "elle",
+   "senaryo": "d72-c5c-sk63-tablodan-aktar-karti.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "adim:xta:tasinanTutar",
+   "eski": 0,
+   "yeni": "YOK",
+   "sinif": "Y35-11 SK-63 = C (aktar özeti SUS)",
+   "tur": "elle",
+   "senaryo": "d72-c5c-sk63-tablodan-aktar-karti.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "belirsiz",
+   "eski": null,
+   "yeni": "adım xta: Tablodan Aktar'ın kartı T-1 SK-63 sınıfında — aktar özeti (oluşan, taşınan adet / tutar, kapsanan, atlanan) yazılmadı: BİLİNEN SINIR (kullanıcı kararı SK-63 = C) (§47 Y35-11)",
+   "sinif": "Y35-11 SK-63 = C (aktar özeti SUS)",
+   "tur": "elle",
+   "senaryo": "d72-c5c-sk63-tablodan-aktar-karti.json",
+   "kural": "2.5.0"
+  },
+  {
+   "anahtar": "k2:takvim:hareket:s014",
+   "eski": {
+    "amount": 24434,
+    "cari": "S",
+    "days": -94,
+    "direction": "in",
+    "dueDate": "2026-03-28",
+    "label": "Tahsil Edilecek Borç",
+    "person": "Rastgele Sigma Tedarik 4",
+    "state": "overdue"
+   },
+   "yeni": {
+    "amount": 24434,
+    "cari": "S",
+    "days": -94,
+    "direction": "in",
+    "dueDate": "2026-03-28",
+    "label": "Verilen Avans (Karşılığı Girilmedi)",
+    "person": "Rastgele Sigma Tedarik 4",
+    "state": "overdue"
+   },
+   "sinif": "Y35-7 G8 etiket (S-PG-6 = A)",
+   "tur": "rastgele",
+   "senaryo": "s1-4",
+   "kural": "2.5.0"
+  }
+ ]
+}

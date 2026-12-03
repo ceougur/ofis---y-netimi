@@ -1,0 +1,32 @@
+{
+  "ad": "kc35-g3-cari-I",
+  "komut": "python3 -I -B /dev/shm/kc35-yeni/docs/kanit/2026-12-03/kc35-arac/g3-cari.py /dev/shm/kc35-eski/test/bagimsiz/cari test/bagimsiz/cari /dev/shm/kc35-tmp/g3-cari-I.json",
+  "commit": "bea84751677d432f9ba0ec3753036b5c66242385",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T14:49:40.946Z",
+  "sure_sn": 35.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 278,
+    "gecen": 278,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-kc35/kanit/2026-12-03/kc35-g3-cari-I.log",
+  "klasor": "/dev/shm/kc35-yeni",
+  "ham_cikti_sha256": "cfee9189fbf369bc1b980e304ac37e6b611d1ba673fd89b7b20d9944cf90a3fc",
+  "ham_cikti_bayt": 453
+}

@@ -1,0 +1,49 @@
+diff --git a/docs/devir/2.5.2-DEVAM/d4a5-rapor.md b/docs/devir/2.5.2-DEVAM/d4a5-rapor.md
+index 31795ab43..bea578dc5 100644
+--- a/docs/devir/2.5.2-DEVAM/d4a5-rapor.md
++++ b/docs/devir/2.5.2-DEVAM/d4a5-rapor.md
+@@ -50,3 +50,44 @@ Devir Raporu'nu destek ekibine iletin. Gidilecek yer: Yönetim › Sistem › Mu
+ Ön denetim: DURDURUR yok; UYARIR aralik-mahsubu, yeniden-baslatma, erken-devir (taban = bu tur).
+ 
+ (Sonraki bölümler koşular bittikçe dolar.)
++
++Takas ZORLA (TANI; `hiz.sh hazirla`, bu turun kodu, UTC): takas `done`; gerçek yeni yıl dosyasının Mutabakat'ında yalnız `stock:opening` 903 ve `opening:519` −7,97
++(`d4a5-hiz/hazirla-devirli-ozet.json`). 336.90 farkı Mutabakat'ta görünmez (alt defteri de yok) — yalnız kuru koşunun devirli = devirsiz değişmezinde.
++
++## §3 Değişen dosyalar
++
++| Dosya | İş | Ne |
++|---|---|---|
++| server/lib/devir/apply.mjs | 2a, 2b, 3, 4, ad | hesapsız 102.00 / 108.00 açılış fişi; cari şüpheli satırı (adım 7); evrak bağında arşiv başvurusu (9b); tahsildeki evrak K+1 + devir başlığı (6b); değişmez adı |
++| server/routes/devir.mjs | 2a | takas başlatma reddi yalnız 102.00 / 108.00 dışındaki atanmamış alt hesapta |
++| server/lib/doubtful-gl.mjs | 2b | devir kaydı K+1 açılışı (Al / karşılık), ≤K karşılık ve devir alacakları sayılmaz |
++| server/lib/bank/doubtful.mjs | 2b | ikinci yükleyici devir alanları (yalnız devir kaydında), SQL alacaklarında devir- dışı, doubtful:records ≤K başlıkları arşive |
++| server/lib/ledger-opening.mjs | 2b | 519 beklenenine şüpheli karşılık açılışı parçası (yalnız devirli dosyada alan) |
++| server/lib/devir/plan-reader.mjs, plan.mjs | 3 | evrağın fatura bağı plana (kalan evrak + K sonrası evrak), künye |
++| server/lib/integrity.mjs | 3 | invoice:cheque devirli dosyada aynı carinin devir kalemini tanır (devirsiz sorgu aynı) |
++| server/routes/cheques.mjs, client/assets/hof-cheques.js | 3 | arşiv künyesi, kilit metni, 409 metni; Fatura satırı düz metin |
++| test/devir-d4a5-atanmamis / -supheli / -evrak.test.mjs | yeni | 7 + 22 + 8 test |
++| test/devir-d4b2-takas.test.mjs | BİLEREK | 102.00 reddi beklentisi kalktı; 'değişmez kırmızı → takas yok' dişi kopyada bozulan kasa açılışına taşındı (evrak artık durdurmuyor) |
++| test/devir-d4a4-kapi.test.mjs | BİLEREK | ön koşul: tahsildeki evrağın kaydı yeni yılda K+1'de, devir başlığıyla |
++| test/defter-kaynak-iz-250.test.mjs, test/devir-d4a4-kilit-istisna.test.mjs | BİLEREK | 2b'nin türettiği üç şüpheli devir sütunu gerekçeli istisnada (LOCK_SQL Dönem Kilidi — dosya sınırı dışı); tarama devir_provision_minor'ı da kapsar |
++
++TARAMA (ders 10 — komşular `git grep` ile: doubtful-gl / bank/doubtful / ledger-opening / devir / cheques / integrity okuyucuları; liste `d4a5-komsu/parca-*.txt`, 175 dosya):
++
++| Parça | Dosya | Sonuç (son kod) |
++|---|---|---|
++| a00 | 34 | 228 / 228 |
++| a01 | 30 | 242 / 242 (ilk koşuda devir-d4a4-kapi ön koşulu kırmızı → a64c802df) |
++| b00 | 39 | 384 / 384 |
++| b01 | 36 | 411 / 412 — defter-kaynak-iz-250 (2b sütunları kilit izinde değildi) → b4e874495; o dosya + kilit-istisna 7 / 7; b01'in tamamı tam testte (§9) |
++| b02 | 36 | 428 / 428 |
++
++## §4 Yeni / değişen testler — kırmızı (taban, ayrı kopya /dev/shm/d4a5-eski) → yeşil (bu tur), iki TZ
++
++| Test | Taban UTC / İstanbul | Kırmızı nedeni (iletisi okundu) | Bu tur UTC / İstanbul |
++|---|---|---|---|
++| devir-d4a5-atanmamis | 1 / 7, 1 / 7 | kuru koşu `102|102.00| beklenen −20000 bulunan 0`, `108|108.00| beklenen 30000 bulunan 0`; takas 409 "…hesabı atanmamış banka / POS bakiyesi var: 102.00 … alacak yönünde 200,00 TL ve 108.00 … borç yönünde 300,00 TL…"; devamı "devir yapıldı" | 7 / 7, 7 / 7 |
++| devir-d4a5-supheli | 2 / 22, 2 / 22 | yeni-k-oncesi-madde (doubtful-take ≤K), 128 / 129 bekleyen farkı, takas 'stopped' | 22 / 22, 22 / 22 |
++| devir-d4a5-evrak | 1 / 8, 1 / 8 | mutabakat-yeni-yil invoice:cheque + cheque:collections; takas 'stopped' | 8 / 8, 8 / 8 |
++| devir-d4b2-takas (BİLEREK) | — | — | 6 / 6 |
++| devir-d4a4-kapi (BİLEREK) | (tabanda eski ön koşul yeşil; yeni ön koşul tabanda kırmızı olur — given_date ≤ K) | — | 2 / 2, 2 / 2 |
++Son kodla birlikte koşu: `d4a5-yeni-UTC` / `d4a5-yeni-Europe-Istanbul` 45 / 45 (beş dosya; cf7f439c6).

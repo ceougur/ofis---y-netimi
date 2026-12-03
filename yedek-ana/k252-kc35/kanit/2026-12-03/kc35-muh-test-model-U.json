@@ -1,0 +1,32 @@
+{
+  "ad": "kc35-muh-test-model-U",
+  "komut": "python3 -I -B test/bagimsiz/muhasebe/test_model.py",
+  "commit": "bea84751677d432f9ba0ec3753036b5c66242385",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T14:12:16.547Z",
+  "sure_sn": 105.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 310,
+    "gecen": 310,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-kc35/kanit/2026-12-03/kc35-muh-test-model-U.log",
+  "klasor": "/dev/shm/kc35-yeni",
+  "ham_cikti_sha256": "0f9f27a064e188173f1c7cb4c169d3f9e8cd36448095d54486360a0205b7ab00",
+  "ham_cikti_bayt": 464
+}

@@ -1,0 +1,43 @@
+14:12 yeni kâhin kopyası /dev/shm/kc35-yeni = bea847516
+14:12 eski kâhin kopyası /dev/shm/kc35-eski = t252-kc35-taban (95ae1eeec)
+14:12 PARÇA TM-U başladı · yük 2.92 3.32 3.45
+14:14 kc35-muh-test-model-U çıkış 0 · [kanit] kc35-muh-test-model-U: GEÇTİ · çıkış 0 · 310/310 geçti, 0 başarısız, 0 iptal, 0 atlanan · son: # skipped 0
+14:14 PARÇA TM-U bitti
+14:14 YÜK YÜKSEK (4.62 3.79 3.61) — ERTELENDİ: TM-I ve sonrası
+14:22 PARÇA TM-I başladı · yük 3.79 3.88 3.74
+14:24 kc35-muh-test-model-I çıkış 0 · [kanit] kc35-muh-test-model-I: GEÇTİ · çıkış 0 · 310/310 geçti, 0 başarısız, 0 iptal, 0 atlanan · son: # skipped 0
+14:24 PARÇA TM-I bitti
+14:24 YÜK YÜKSEK (4.87 4.23 3.89) — ERTELENDİ: CY-U ve sonrası
+14:26 PARÇA CY-U başladı · yük 3.66 4.08 3.89
+14:27 kc35-cari-yeni-mut-U çıkış 0 · [kanit] kc35-cari-yeni-mut-U: GEÇTİ · çıkış 0 · 22/22 geçti, 0 başarısız, 0 iptal, 0 atlanan · son: # fail 0
+14:27 PARÇA CY-U bitti
+14:28 PARÇA CY-I başladı · yük 3.74 4.09 3.91
+14:28 kc35-cari-yeni-mut-I çıkış 0 · [kanit] kc35-cari-yeni-mut-I: GEÇTİ · çıkış 0 · 22/22 geçti, 0 başarısız, 0 iptal, 0 atlanan · son: # fail 0
+14:28 PARÇA CY-I bitti
+14:29 PARÇA G3-U başladı · yük 3.32 3.97 3.89
+14:30 kc35-g3-muh-U çıkış 0 · [kanit] kc35-g3-muh-U: GEÇTİ · çıkış 0 · 171/171 geçti, 0 başarısız, 0 iptal, 0 atlanan · son: # fail 0
+14:39 kc35-g3-cari-U çıkış 0 · [kanit] kc35-g3-cari-U: GEÇTİ · çıkış 0 · 278/278 geçti, 0 başarısız, 0 iptal, 0 atlanan · son: # fail 0
+14:39 PARÇA G3-U bitti
+14:40 PARÇA G3-I başladı · yük 1.51 1.72 2.64
+14:49 kc35-g3-muh-I çıkış 0 · [kanit] kc35-g3-muh-I: GEÇTİ · çıkış 0 · 171/171 geçti, 0 başarısız, 0 iptal, 0 atlanan · son: # fail 0
+14:50 kc35-g3-cari-I çıkış 0 · [kanit] kc35-g3-cari-I: GEÇTİ · çıkış 0 · 278/278 geçti, 0 başarısız, 0 iptal, 0 atlanan · son: # fail 0
+14:50 PARÇA G3-I bitti
+14:51 PARÇA EK-U başladı · yük 1.54 1.42 1.96
+14:57 kc35-eski-kirmizi-cari-U çıkış 1 · [kanit] kc35-eski-kirmizi-cari-U: BAŞARISIZ (özet satırı tanınmadı) · çıkış 1 · özet yok · son: AttributeError: 'Model' object has no attribute 'karsiligini_yaz'
+14:57 kc35-eski-kirmizi-muh-U çıkış 1 · [kanit] kc35-eski-kirmizi-muh-U: BAŞARISIZ (çıkış 1; 11 başarısız, 0 iptal) · çıkış 1 · 4/15 geçti, 11 başarısız, 0 iptal, 0 atlanan · son: # skipped 0
+14:57 PARÇA EK-U bitti
+14:58 PARÇA EK-I başladı · yük 1.86 1.54 1.79
+14:58 kc35-eski-kirmizi-cari-I çıkış 1 · [kanit] kc35-eski-kirmizi-cari-I: BAŞARISIZ (özet satırı tanınmadı) · çıkış 1 · özet yok · son: AttributeError: 'Model' object has no attribute 'karsiligini_yaz'
+14:58 kc35-eski-kirmizi-muh-I çıkış 1 · [kanit] kc35-eski-kirmizi-muh-I: BAŞARISIZ (çıkış 1; 11 başarısız, 0 iptal) · çıkış 1 · 4/15 geçti, 11 başarısız, 0 iptal, 0 atlanan · son: # skipped 0
+14:58 PARÇA EK-I bitti
+14:59 PARÇA OZ-U başladı · yük 1.00 1.33 1.70
+15:09 KAPSAYICI YENİLENDİ 15:03:43 — OZ-U yarıda kesildi (sonuç yok); /dev/shm kopyaları yeniden kurulacak
+15:10 yeni kâhin kopyası /dev/shm/kc35-yeni = bea847516
+15:10 eski kâhin kopyası /dev/shm/kc35-eski = t252-kc35-taban (95ae1eeec)
+15:10 PARÇA OZ-U başladı · yük 2.27 4.85 2.55
+15:16 kc35-cari-oz-test-U çıkış 0 · [kanit] kc35-cari-oz-test-U: GEÇTİ · çıkış 0 · 17717/17717 geçti, 0 başarısız, 0 iptal, 0 atlanan · son: 17717/17717 denetim geçti
+15:16 PARÇA OZ-U bitti
+15:17 PARÇA OZ-I başladı · yük 0.53 2.00 2.09
+15:24 kc35-cari-oz-test-I çıkış 0 · [kanit] kc35-cari-oz-test-I: GEÇTİ · çıkış 0 · 17717/17717 geçti, 0 başarısız, 0 iptal, 0 atlanan · son: 17717/17717 denetim geçti
+15:24 PARÇA OZ-I bitti
+15:25 PARÇA MY-U başladı · yük 2.35 2.39 2.25
