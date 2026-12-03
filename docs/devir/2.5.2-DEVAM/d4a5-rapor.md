@@ -24,6 +24,18 @@ yeniden kuruldu: `/dev/shm/d4a5d-eski` (`git worktree add --detach` t252-d4a5-ta
 | Kabul — devirsiz eşdeğerlik (bayt bayt) | YARIM | c7315aec9: 16 yolun 14'ü aynı; Mutabakat / 519 farkı 32dac8fe4'le kapatıldı, `dok-yeni` kanıtı yok | yeniden |
 | Komşu taraması (ders 10) | BİTTİ (5 parça) | cf7f439c6 | bu devamda devir komşuları (a00 + a01 + yeni test + Açılış Eşleştirme) yeniden: 236 / 236, 242 / 242 (UTC) |
 
+SON DURUM (devamın sonunda — yukarıdaki tablonun "YARIM / YAPILMADI" satırları):
+
+| Madde | Son durum | Bölüm / commit |
+|---|---|---|
+| İş 3 ekran görüntüsü | YAPILDI (devirli 100 bin kopyası, son kod) | §10 · ad2353fcc |
+| İş 5 | S-DKDV-1 = B KODLANDI + test; kalanı nedenleriyle D4a TUR 6'YA | §1 m.6, §5, §13 · 48866acf6, c6bec50dc |
+| İş 6 kâhin | YAPILDI — taban = son kod (cari 29.333, defter 187, sürücü iki TZ satır satır) | §11 · 5f3307ec8, de7eafb35 |
+| İş 7 hız + devirsiz eşdeğerlik | YAPILDI — 16 / 16 sha aynı, iki TZ; kötüleşme yok (2 ölçüm GEÇERSİZ, yerine dönüşümlü koşu) | §9 · eb972ee21 |
+| İş 8 mutasyon | YAPILDI — iki TZ, 18 / 20 öldü, 2 eşdeğer | §8 · a69740a9e, 7eef2f0d7 |
+| İş 9 tam `npm test` | YAPILDI — dört parça | §15 |
+| 100 bin sınıf tablosu iki TZ | son kodla yinelendi — §2 "bu tur" sütunu AYNEN, `arsiv-donem-sonucu` yeşil | §14 · a69740a9e |
+
 ## §1 Değişen gözlenebilir davranışlar (önce → sonra)
 
 1. **2a — Hesabı atanmamış 102.00 / 108.00 (S-D4B2-1 = A).** Önce: takaslı devir başlatılınca 409 "Hesabı Atanmamış Banka Bakiyesi Var" (100 bin veride
@@ -80,7 +92,7 @@ uygulanmadı. Yapılacaklar: (1) Mutabakat Testi'ni çalıştırın; kırmızı 
 Devir Raporu'nu destek ekibine iletin. Gidilecek yer: Yönetim › Sistem › Mutabakat Testi. Verileriniz değişmedi; hazırlanan kopyalar silindi."
 Ön denetim: DURDURUR yok; UYARIR aralik-mahsubu, yeniden-baslatma, erken-devir (taban = bu tur).
 
-(Sonraki bölümler koşular bittikçe dolar.)
+(§2 "bu tur" sütunu son kodla iki TZ AYNEN yinelendi — §14, `d4a5d-sinif`.)
 
 Takas ZORLA (TANI; `hiz.sh hazirla`, bu turun kodu, UTC): takas `done`; gerçek yeni yıl dosyasının Mutabakat'ında yalnız `stock:opening` 903 ve `opening:519` −7,97
 (`d4a5-hiz/hazirla-devirli-ozet.json`). 336.90 farkı Mutabakat'ta görünmez (alt defteri de yok) — yalnız kuru koşunun devirli = devirsiz değişmezinde.
@@ -253,3 +265,107 @@ faturalı kalan evrak, K'de bankada tahsildeki evrak, Açılış Eşleştirme il
 → yeşil) ve §8 (mutasyon). Önerilen: devir kâhini / sürücü bakımına bu beş sınıf için senaryo (kâhin bu turun dosya sınırı dışında — SONRAKİ bakımda).
 Yük: koşular 15:27–16:01 UTC, yük 3,7–4,8 (dört ajan + ana oturum) — hız ölçümü değil, sonuç sayıları yükten bağımsız.
 Geçersiz sayılan eski koşular: kesintiden önceki 'yeni' kâhin koşuları (14:30, 32dac8fe4'ten ÖNCE) kanıt SAYILMADI; hepsi yukarıda son kodla yinelendi.
+
+## §12 Değişen dosyalar — bu devamın eki (§3'e)
+
+| Dosya | İş | Ne |
+|---|---|---|
+| server/lib/devir/apply.mjs | İş 5 (S-DKDV-1 = B) | arşiv denetimi `arsiv-donem-sonucu`: beklenen = −(planın dönem sonucu) + K ve öncesi Açılış Eşleştirme fişlerinin (ters kaydı dahil) 590 / 591 tutarı (`openingMatchResultOf`, tek SQL; yalnız kuru koşu / uygulamada) |
+| test/devir-d4a5-donem-sonucu.test.mjs | İş 5 (yeni) | 5 test, iki senaryo: eşleştirmede 590'a 10.000 → yeni yıl 590 = −22.373,00; eşleştirme ters kaydedilip yalnız 500'e yeniden → 590 = −12.373,00 |
+
+Ürün kodunun tabandan farkı (son kod): `client/assets/hof-cheques.js`, `server/lib/bank/doubtful.mjs`, `server/lib/devir/apply.mjs`, `server/lib/devir/plan-reader.mjs`, `server/lib/devir/plan.mjs`,
+`server/lib/doubtful-gl.mjs`, `server/lib/integrity.mjs`, `server/lib/ledger-opening.mjs`, `server/routes/cheques.mjs`, `server/routes/devir.mjs` (10 dosya, `git diff --stat t252-d4a5-taban..HEAD -- server client`).
+DOSYA SINIRI notu: `server/routes/devir.mjs`'teki 2 satır (takas başlatma reddinden 102.00 / 108.00'in çıkması — 2a) görev metninin YAZAR listesinde adıyla yok ("`lib/devir/*.mjs` … takas" kapsamının
+rota ucu; ilk ajanın kararı) — ana oturum değerlendirsin. FARK 4'ün alanlarına (Dönem Kilidi kısmı, `unlockBlock`, kilit ret iletileri / kart yanıtı, Kural Farkı ön izleme ipucu,
+`hof-kural-farki.js`, Dönem Kilidi kartı) DOKUNULMADI (`git diff t252-d4a5-taban..HEAD -- server/routes/ledger.mjs client/assets/hof-kural-farki.js` boş). Göç YOK. Kâhin, `.github/**`,
+`package.json`, `tools/**`, `server/routes/accounts.mjs`, stok açılışı DEĞİŞMEDİ.
+
+## §13 Yeni testin kırmızı / yeşili — bu devamın eki (§4'e; taban kopyası `/dev/shm/d4a5d-eski`, kanıt `docs/kanit/2026-12-03/d4a5d-donem/`)
+
+| Test | Taban UTC / İstanbul | Kırmızı nedeni (iletisi okundu) | Son kod UTC / İstanbul |
+|---|---|---|---|
+| devir-d4a5-donem-sonucu (eşleştirme + ters kayıt) | 3 / 5, 3 / 5 | kuru koşu değişmezi `arsiv-donem-sonucu` beklenen −1237300, bulunan −2237300 (eşleştirmenin 590'ı sayılmıyor); takas 'stopped' "Devir Denetimi Tutmadı" | 5 / 5, 5 / 5 |
+
+Komşu taraması (ders 10; devir komşuları + yeni test + Açılış Eşleştirme testi, son kod, UTC): a00 + yeni test + acilis-eslestirme-250 → 236 / 236; a01 → 242 / 242 (`d4a5d-komsu3-*`). Bütünü tam testte (§15).
+
+## §14 Kabul koşullarının sayıları (son kod)
+
+| Koşul | Sonuç |
+|---|---|
+| Her iş tabanda BEKLENEN NEDENLE kırmızı, son kodda yeşil, iki TZ | 2a 1 / 7 → 7 / 7; 2b 2 / 22 → 22 / 22; İş 3 + 4 1 / 8 → 8 / 8; İş 5 3 / 5 → 5 / 5 (iki TZ, nedenler §4 / §13) |
+| Devirsiz dosyada gözlenebilir sayı değişmez (100 bin, 16 okuma yolu, yanıt sha'sı) | 16 / 16 eski = yeni, iki TZ (§9) |
+| 100 bin sınıf tablosu (takaslı devir, iki TZ, son kod) | §2'deki "bu tur" sütunu son kodla AYNEN yinelendi (`d4a5d-sinif`, a69740a9e): kalan yalnız 336.90 / 519 ±38.675.590,36 (D4a TUR 6 göçü) ve stock:opening 903 / opening:519 −7,97 (S-D4A4-1 — D4a TUR 6); `arsiv-donem-sonucu` YEŞİL; ön denetimde DURDURUR yok |
+| Kâhin karşılaştırması (cari, defter, sürücü iki TZ) | taban = son kod, satır satır (§11) |
+| Mutasyon (iki TZ) | 18 / 20 öldü; 2 eşdeğer (gerekçeli) (§8) |
+| Hız (değişen yollar, 100 bin, iki TZ) | kötüleşme yok; 2 ölçüm yük > 2 → GEÇERSİZ, yerine dönüşümlü koşu (§9) |
+| Tam `npm test` dört parça (UTC, sıralı) | §15 |
+
+## §16 DEVİR NEDEN DURDU (bu turun eklediği / değiştirdiği / kaldırdığı nedenler — programın cümlesiyle AYNEN)
+
+- KALDIRILAN (2a): K'de yalnız 102.00 / 108.00'de (hesabı atanmamış eski banka / POS hareketi) bakiye varken takas başlatma reddi "Hesabı Atanmamış Banka Bakiyesi Var" artık ÇIKMAZ (bakiye yeni yıla açılışla
+  taşınır). Silinmiş kart / kredi hesabının 300 / 309 gibi başka alt hesaplarında ve POS tanımına bağlı bekleyen 108.NN'de ret AYNEN.
+- DEĞİŞEN (ad): "Devir Denetimi Tutmadı" cümlesindeki değişmez adı → "Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı) ve Mutabakat Testi
+  (Yeni Yıl). Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı. Yapılacaklar: (1) Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın. (2) Ön İzleme'yi yeniden
+  başlatıp Devir Raporu'nu inceleyin. (3) Sorun sürerse Devir Raporu'nu destek ekibine iletin. Gidilecek yer: Yönetim › Sistem › Mutabakat Testi. Verileriniz değişmedi; hazırlanan kopyalar silindi."
+  (önce: "… 6 / 7 Sınıfı — D4a TUR 2 ve G-3 Bekleniyor) …" — iç iş adı kullanıcıya gidiyordu). Bu cümle son kodla 100 bin takasında okundu (`d4a5d-sinif/sinif-yeni-takas-UTC.json` → takas.nedenler[0].metin).
+- DAHA AZ ÇIKAN: "Devir Denetimi Tutmadı" artık şu durumlarda ÇIKMAZ — ≤K şüpheliye alınmış ve K'de açık kayıt (2b), kalan evrağın faturası arşivde (İş 3), K'de bankada tahsildeki evrak (İş 4),
+  Açılış Eşleştirme ile 590 / 591'e dağıtılmış 519 (İş 5; arşiv denetiminin "Arşiv 590 / 591 = Planın Dönem Sonucu" maddesi). Açılış Eşleştirme DIŞINDA bir fişle 590 / 591'e yazılmış tutarda aynı
+  madde AYNEN durdurur.
+- EKLENEN: yok.
+- EVRAK (devir durdurma değil, devirli dosyada evrak kilidi): Sil / tutar / cari / tarih değişikliği 409 — "Bu evrak Arşiv 2026 · Fatura No … ile kaydedildi; fatura devredilmiş yılda (arşivde) olduğu için
+  evrak silinemez; tutarı, carisi ve tarihi değişmez. Vade, no, banka ve açıklama Düzenle ile düzeltilir. Düzeltme gerekiyorsa yönetici Yıl Sonu Devri'nden devri geri almalı." (ekranda okundu, §10).
+- AÇIK KALAN (kural ihlali — D4a TUR 6'YA, §6'ya ek): (a) "Hesabı Atanmamış Banka Bakiyesi Var"ın `neden` cümlesi ("Hesabı atanmamış eski banka ve POS hareketlerinin bakiyesi programın bu
+  sürümünde yeni yıla açılış olarak taşınamıyor …") ve `neYapmali`'nın ilk maddesi ("… her banka hareketini “Bu Hesaba Ata” ile …") 2a'dan sonra yalnız 300 / 309 gibi kalan alt hesaplarda çıkıyor —
+  102.00 / 108.00 artık taşındığı için cümle o alt hesapların gerçeğini söylemeli (öneri: "Silinmiş kart / kredi hesabının bakiyesi (300 / 309 …) sahibi olmadığı için yeni yıla açılamıyor …; ne yapmalı:
+  hesabı yeniden tanımlayıp bakiyeyi ona aktarın ya da kapatın"); metin `lib/devir/iletiler.mjs`'te — bu devamda DEĞİŞTİRİLMEDİ (tam test zaten koşuyordu; ileti testi `devir-d3-ileti-tum` ile birlikte
+  yazılmalı). (b) "Devir Denetimi Tutmadı" cümlesi NE OLDU kısmında hesabı ve tutarı söylemiyor (100 bin veride: 336.90 38.675.590,36 TL; stok 903 ürün / 519 −7,97 TL) — kullanıcı "Mutabakat Testi'ni
+  çalıştırın" adımında canlı dosyasında kırmızı GÖRMEZ (kırmızı yalnız hazırlanan kopyada) — çıkmaz. Öneri: değişmezin ilk 3 farkı (hesap, beklenen, bulunan) cümleye; "Mutabakat Testi" adımı yalnız
+  canlıda da kırmızı varsa. D4a TUR 6'da (iki sınıf kapanınca bu cümle 100 bin veride çıkmayacak; kalan durumlar için yine gerekli).
+
+## §17 KULLANICIYA SORULMALI
+
+Yok (bu devam yeni para / defter kuralı ayrışması bulmadı; S-DKDV-1 = B kullanıcı yanıtıyla kodlandı).
+
+## §18 BAŞ MİMAR KARARI GEREKİYOR
+
+1. `server/routes/devir.mjs` (2a'nın takas başlatma reddi, 2 satır) dosya sınırında adıyla yok — kabul mü (§12 notu)?
+2. §7: D4a TUR 6 / D4c TUR 2 sırası (öneri D4a TUR 6 önce).
+3. §16 AÇIK KALAN (a) ve (b): ileti düzeltmeleri D4a TUR 6'ya mı, D5'e mi?
+4. İleride elle Mahsup Fişi ekranı (`manual` türü) açılırsa 590 / 591'e elle yazılan tutar devirde nasıl sayılır (dönem kârına mı, geçmiş yıl sonucuna mı) — para kuralı; o turda kullanıcıya sorulmalı (ders 43). Bugün yazan uç yok.
+5. Göç gerektiren iş bu devamda ÇIKMADI (İş 5'in kodlanan kısmı göçsüz; kalanlar §5 — 336.90 ve BM-6 / KDV Özeti göçleri zaten D4a TUR 6'da).
+
+## §19 SONRAKİ SÜRÜME (20.11 kuralı — programı / kullanıcıyı etkilemeyen)
+
+- Sürücü / devir kâhini bakımına bu turun beş sınıfı için senaryo (§11).
+- `routes/devir.mjs` UNWRITTEN_MONEY'deki kullanılmayan "mahsup-ayirimi" adı (temizlik).
+- Mutasyon betiğinin docstring'i eski not defteri yolunu (`d4a5/`) yazıyor (çıktı doğru yere: `d4a5d/`).
+
+## §20 DOĞRULANMADI
+
+- İstanbul'da iki hız ölçümü (devirli eski, kuru yeni) yük > 2 ile GEÇERSİZ; yeniden ölçülmedi — yerlerine UTC'deki dönüşümlü dört koşu. Kesin hüküm ana oturumun hız kabulünde.
+- 590 / 591'e yazan başka yol — TARANDI (`grep -rn` ile "590" / "591" sabitleri, `server/`): yalnız devrin kapanış fişi (`lib/devir/plan.mjs` N-07) ve Açılış Eşleştirme (hedef hesap). "Mahsup Fişi" (`manual`) türü
+  `lib/ledger-vouchers.mjs`'te tanımlı ama hiçbir uç yazmıyor (yorumu: "2.5.1 elle Mahsup Fişi ekranı"). O ekran gelirse elle 590 / 591 fişi devri "Arşiv 590 / 591 = Planın Dönem Sonucu" ile durdurur —
+  karar o ekranın turunda (§18 madde 5). DOĞRULANMADI kalan: aynı dosyada İKİNCİ devirde (yeni yıl dosyası arşiv olurken) önceki yılın Açılış Eşleştirme fişlerinin budanmış olduğu — yeni test tek
+  devir; sayılırlarsa sonuç güvenli yönde (devir durur, sessiz bozulma yok); sürücünün s142 ikinci devir senaryosu iki kodda AYNI.
+- Sürücüde bu turun sınıflarını birebir üreten senaryo var mı (§11).
+- Ekran görüntüsü yalnız İstanbul TZ'de ve en-US tarayıcı dilinde (tarih kutuları "mm/dd/yyyy" — ölçüm betiğinin dili).
+
+## §21 DENENMEYEN
+
+- Kesintiden önceki ilk ajanın ekran yürüyüşü yoktu; bu devamda yalnız evrak kartı (İş 3) ekranı görüldü — 2a (Banka Genel Bakış / Hesabı Atanmamış), 2b (Şüpheli Alacaklar Raporu, carinin kartı) ve İş 5
+  (Devir Raporu "Kapanış" bölümü, yeni yılın 590'ı) ekrandan YÜRÜNMEDİ; sayıları API yanıtlarıyla (testler, 100 bin sınıf tablosu) denendi. Ana oturumun ekran yürüyüşüne.
+- v2.5.1 gerçek koduyla üretilmiş veride (BM-K4A-2) bu turun dört sınıfı — D4a TUR 6'nın zincirleme göç işiyle (§6 madde 3).
+- Windows (CI'de görülecek; bu turun testleri dosya silme / taşıma yapmıyor — ders 48 riski düşük).
+- e2e: bu tur istemcide yalnız evrak kartının Fatura satırını değiştirdi (`hof-cheques.js` 1 satır; arşiv künyesi varken düz metin, yoksa eski bağlantı AYNEN); evrak ekranına dokunan e2e'ler
+  (`git grep -l "hof-chq\|data-chq\|Çek / Senet" test/e2e` → banka-210-ekran-aciklama-yetki, senaryo-211 / 214 / 215 / 219 / 224 / 226, senaryo-banka-210 / -temel) KOŞULMADI — ana oturumun adayında / CI e2e'de.
+
+## §22 'CI listesine eklenecek'
+
+Yok — yeni testler `test/*.test.mjs` kalıbında (`npm test` zaten alıyor): `test/devir-d4a5-atanmamis.test.mjs`, `test/devir-d4a5-supheli.test.mjs`, `test/devir-d4a5-evrak.test.mjs`,
+`test/devir-d4a5-donem-sonucu.test.mjs`. Yeni e2e yok.
+
+## §23 Kılavuz metni önerisi (kılavuza dokunulmadı)
+
+Yıl Sonu Devri bölümüne kısa ek: "Hesabı atanmamış eski banka / POS hareketlerinin bakiyesi yeni yıla aynı alt hesapla (Hesabı Atanmamış Eski Hareketler) taşınır; sonra Bu Hesaba Ata ile
+atanabilir." · "Şüpheliye alınmış alacak yeni yıla açık tutarı ve ayrılmış karşılığıyla taşınır." · "Faturası devredilmiş yılda kalan çek / senet silinemez; tutarı, carisi ve tarihi değişmez —
+kartta 'Arşiv <yıl> · Fatura No …' yazar." · "Açılış Eşleştirme'de 590'a dağıtılan tutar devirde dönem kârına eklenir."
