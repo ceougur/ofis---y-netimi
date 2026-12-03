@@ -1,0 +1,4 @@
+05:38:01 ma-taban başladı · yük 1.40
+05:41:33 ma-taban çıkış 0
+05:41:54 mb-eski başladı · yük 1.23
+05:41:56 mb-eski çıkış 0
