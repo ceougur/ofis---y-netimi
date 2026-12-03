@@ -678,7 +678,23 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
     };
     return { ...ileti, metin: iletiMetni(ileti), fisler };
   }
+  // 2.5.2 D4a tur 2 (KD2-8; d4a2-tasarim.md §1): devir tabanı (kapanmış yılın kesim günü — period.devirBase) kilidin ALTINDA kalamaz: kilidi kaldırmak ya da tabandan önceki bir
+  // güne almak reddedilir (taban kilitten bağımsız ≤K yazım reddi olsa da kilit ≥ taban — Dönem Kilidi ekranı ve dondurma kapsamı yıl ayrımıyla tutarlı). DEVİR NEDEN DURDU düzeni.
+  function devirLockBlock(target) {
+    const base = period?.devirBase?.() || "";
+    if (!base || (target && target >= base)) return null;
+    const ileti = {
+      baslik: "Kilit Devredilmiş Yılın Altına İnemez",
+      neOldu: `${base.slice(0, 4)} yılı ${devirDay(base)} kesim günüyle devredildi; o yılın hareketleri arşiv dosyasında, bu dosyada ${devirDay(base)} ve öncesi kapalı`,
+      neden: `Kilit ${target ? `${devirDay(target)} gününe alınırsa` : "kaldırılırsa"} devredilmiş yılın günleri bu dosyada açık görünür; oysa o günlere kayıt yazılamaz ve arşivle yeni yıl ayrı tutulmalıdır`,
+      neYapmali: [`Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına ${devirDay(base)} ya da sonrasını yazın`, `Devredilmiş yılda düzeltme gerekiyorsa ${DEVIR_TARGETS.yilSonuDevri.ekran}'nden Devri Geri Al'ı kullanın`],
+      nereye: DEVIR_TARGETS.yilSonuDevri,
+    };
+    return { ...ileti, metin: iletiMetni(ileti), base };
+  }
   const assertUnlockAllowed = (target, previous) => {
+    const devir = devirLockBlock(target);
+    if (devir) throw new HttpError(409, devir.metin, { code: "devir-base-lock", devirBase: devir.base, ileti: { baslik: devir.baslik, neOldu: devir.neOldu, neden: devir.neden, neYapmali: devir.neYapmali, nereye: devir.nereye } });
     const block = unlockBlock(target, previous);
     if (block) throw new HttpError(409, block.metin, { code: "rule-diff-correction-active", ileti: { baslik: block.baslik, neOldu: block.neOldu, neden: block.neden, neYapmali: block.neYapmali, nereye: block.nereye }, fisler: block.fisler });
   };
@@ -687,8 +703,10 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
   router.get("/api/workspace/ledger/lock", async ({ req, res }) => {
     auth.requirePermission(req, "overview.view");
     const lockedUntil = period?.lockedUntil() || "";
-    const block = lockedUntil ? unlockBlock("", lockedUntil) : null;
-    ok(res, { lockedUntil, today: period?.today() || "", frozenThrough: snapshots.coverage(), freeze: freezeView(), unlock: block ? { allowed: false, reason: block.metin, code: "rule-diff-correction-active" } : { allowed: true } });
+    // 2.5.2 D4a tur 2: devir tabanı varken Kilidi Kaldır pasif, nedeni ekranda (PUT yine reddeder); kart en erken günü de bilir (devirBase).
+    const devir = devirLockBlock("");
+    const block = devir || (lockedUntil ? unlockBlock("", lockedUntil) : null);
+    ok(res, { lockedUntil, today: period?.today() || "", frozenThrough: snapshots.coverage(), freeze: freezeView(), devirBase: period?.devirBase?.() || "", unlock: block ? { allowed: false, reason: block.metin, code: devir ? "devir-base-lock" : "rule-diff-correction-active" } : { allowed: true } });
   });
   router.put("/api/admin/period-lock", async ({ req, res }) => {
     const user = auth.requirePermission(req, "system.manage");
@@ -866,7 +884,10 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
     const { balance, parts } = openingMatchBalance(book({ to: date }), date);
     let reason = "";
     let code = "";
+    // 2.5.2 D4a tur 2 (d4a1 §13): devir tabanı (devredilmiş yıl) kilitten bağımsız kapalı — ön denetim de görür (fiş yazımı lib/ledger-vouchers.mjs'te zaten 409 devir-closed).
+    const base = period?.devirBase?.() || "";
     if (date > today) [reason, code] = [`İleri tarihli fiş yazılamaz (${dayText(date)}).`, "date-future"];
+    else if (base && date <= base) [reason, code] = [`${base.slice(0, 4)} yılı devredildi; ${dayText(base)} ve öncesi bu dosyada kapalıdır (hareketleri arşivde). Fiş tarihi ${dayText(nextDayOf(base))} ya da sonrası olmalı.`, "devir-closed"];
     else if (lock && date <= lock) [reason, code] = [`${dayText(lock)} ve öncesi kapatılmış (kilitli) dönemdir; fiş tarihi ${dayText(nextDayOf(lock))} ya da sonrası olmalı.`, "period-locked"];
     else if (!balance) [reason, code] = ["Fiş tarihinde eşleştirilecek açılış bakiyesi (519) yok.", "opening-match-nothing"];
     return { date, today, lockedUntil: lock, balance, parts, reason, code };
@@ -880,6 +901,7 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
   function matchPlan(state, lines) {
     if (state.code === "date-future") throw new HttpError(400, state.reason, { code: state.code });
     if (state.code === "period-locked") throw new HttpError(409, state.reason, { code: state.code, lockedUntil: state.lockedUntil });
+    if (state.code === "devir-closed") throw new HttpError(409, state.reason, { code: state.code, devirBase: period?.devirBase?.() || "" });
     const plan = openingMatchPlan({ lines, balance: state.balance, subledger: subledgerAccounts() });
     if (plan.error) {
       const { status, code, message, ...extra } = plan.error;

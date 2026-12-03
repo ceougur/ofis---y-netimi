@@ -5,6 +5,7 @@
 // aynı adla "ek alan" olur; taksit sorulmaz. Toplu taksitlendirme: seçilen carilere tek seferde taksit kartı.
 // Hesap kuralı server/lib/accounts.mjs içinde (saf, testli); burada doğrulama, kayıt ve yetki vardır.
 import { assertNotDevirRow, devirRunOf } from "../lib/devir/kurallar.mjs";
+import { DEVIR_TARGETS, devirIletisi } from "../lib/devir/iletiler.mjs";
 import { createHash, randomUUID } from "node:crypto";
 import { methodInput } from "../lib/pay-method.mjs";
 import { doubtfulKeepOf, doubtfulSkipOf } from "../lib/doubtful-gl.mjs";
@@ -335,6 +336,24 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
   // 2.5.0 Ç5-B: mutabakat kapısının ve Mutabakat Testi'nin list() çağrıları (ids ile ya da iç kimlikle — routes/ledger.mjs expected "ledger", lib/integrity.mjs
   // "integrity") TYK HESAPLAMAZ (tasarım §3 madde 12; her para yazımının kapısı yavaşlamasın). Gecikmiş alanları orada eski (taksit) değeriyle kalır, kullanılmaz.
   const GATE_USERS = new Set(["ledger", "integrity"]);
+  function assertTypeFree(previous, type) {
+    if (!store.all("PRAGMA table_info(account_entries)").some(column => column.name === "devir_run")) return;
+    const row = store.get("SELECT devir_run AS run, date FROM account_entries WHERE account_id = ? AND devir_run <> '' ORDER BY date LIMIT 1", previous.id);
+    if (!row) return;
+    const labels = { customer: "Müşteri", supplier: "Tedarikçi", other: "Diğer" };
+    const year = String(Number(String(row.date).slice(0, 4)) - 1);
+    const ileti = devirIletisi({
+      kod: "devir-account-type",
+      seviye: "durdurur",
+      baslik: "Devirli Carinin Türü Değiştirilemez",
+      neOldu: `${previous.name} carisinin ${year} yılından devreden açılış bakiyesi var (yıl sonu devri); türü ${labels[previous.type] || previous.type} olarak devredildi`,
+      neden: `Tür ${labels[type] || type} olursa devreden bakiye ana defterde başka bir cari hesabına geçer ve arşivdeki ${year} kapanışıyla eşleşmez`,
+      neYapmali: ["Bu carinin türünü değiştirmeyin; farklı türde çalışacaksanız yeni bir cari açın", `Türün ${year} yılında da farklı olması gerekiyorsa yönetici Yıl Sonu Devri'nden devri geri alıp türü düzelttikten sonra yeniden devretmeli`],
+      nereye: DEVIR_TARGETS.cari,
+      guvence: "Verileriniz değişmedi",
+    });
+    throw new HttpError(409, ileti.metin, { code: "devir-account-type", ileti });
+  }
   function list(user, { q = "", group = "", subgroup = "", type = "", status = "active", balance = "all", sort = "no", plan = "", ids = null, withOverdue = null, period = "", from = "", to = "", paid = false } = {}) {
     const only = ids ? JSON.stringify([...ids]) : null;
     // 2.5.1 Mİ-2: dönem verilmişse carilerin o dönemdeki tahsilatı (lib/account-collections.mjs — 'Cari Bazında Tahsilat' raporunun tanımı, toplu SQL). Dönem yoksa
@@ -784,6 +803,8 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     const next = dueInput(body, { kind: opening.kind, date: opening.date, previous: opening, fields: OPENING_DUE_FIELDS, what: "açılış bakiyesinin" });
     if (next.dueDate === opening.dueDate && next.expectedDate === opening.expectedDate) return false;
     period?.assertOpen(opening.date, "Açılış bakiyesi");
+    // 2.5.2 D4a tur 2 (BM-DKDV (2); eksik yol): devrin yazdığı açılış satırının (devir_run) vadesi / beklenen tarihi bu formdan değişmez — tek borç sırasındaki yeri devrin planından.
+    assertNotDevirRow({ devirRun: devirRunOf(store, "account_entries", opening.id) }, { what: "Açılış bakiyesinin vadesi", date: opening.date });
     store.run("UPDATE account_entries SET due_date = ?, expected_date = ?, updated_by = ?, updated_at = ? WHERE id = ?", next.dueDate, next.expectedDate, user.id, now(), opening.id);
     audit(user, "account.entry.due", opening.id, { accountId, previous: { dueDate: opening.dueDate, expectedDate: opening.expectedDate }, ...next });
     return true;
@@ -826,6 +847,9 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       const input = accountInput({ ...previous, groupName: "", subgroupName: "", ...body }, user, previous);
       // v2.0.26 (A3): kapanmış dönemde hareketi olan carinin türü değişmez (kilitli mizanda 120/320/336 sınıfı kayardı).
       if (input.type !== previous.type) assertUnlocked(previous.id, "türü değiştirilemez");
+      // 2.5.2 D4a tur 2 (S-D4A1-1 = A): devirle açılış bakiyesi gelmiş carinin türü değişmez — devrin satırı arşivdeki yılın kontrol hesabından (120 / 320 / 336) geldi; tür değişirse
+      // yeni yılın açılışı başka hesaba kayar, arşivin kapanışıyla eşleşmez. DEVİR NEDEN DURDU düzeni (dört alan gövdede).
+      if (input.type !== previous.type) assertTypeFree(previous, input.type);
       // Yargıç 2.3.0 #5 (15.10.2026; kabul K2 yalnız müşteri): şüpheli alacak kaydı olan carinin türü değişmez (128 satırları 320/336'ya kayardı).
       if (input.type !== previous.type) doubtful()?.assertNone?.(previous.id, "türü değiştirilemez", "Şüpheli ticari alacak yalnız müşteri (120) carisinde izlenir; önce kayıtları silin.");
       // v2.0.22: bilgi kolonları ayrı yazılır; tür ve durum yalnız değiştiyse (bilgi düzeltmesi mutabakat kapısını
