@@ -100,3 +100,18 @@ fişi, evrak "devir" olayı) "devirden sonra girilen" sayar → kullanıcı gere
   D5'E (ekranla birlikte).
 - d4b2 §11.4 (001 açılışında yer: güvenlik yedeği + hazırlık): Geri Al'ın 001 yolu 001 başlatmada AYNI hesabı ister → başlatmada 5 × (ROOT_SWAP_SPACE_FACTOR) denetlenir.
 - d4b1 §10 / d4b2: Yenile'ye ait olanlar `d4c-yenile-tasarim.md`'de; tek borç sırasına bağlı olanlar 'D4a TUR 2'YE'.
+
+## 9. WhatsApp kabul testinin BEKLENENLERİ (koddan ÖNCE; WHATSAPP DEVİRDE kararı + CLAUDE.md 'WHATSAPP SÜRENLER' genel ilkesi)
+(a) devirden ÖNCE kabul edilen ekstre → yeni yılda aynı dönemde "Daha Önce Gönderildi" (ilke 3). (b) devirden SONRA kabul edilen → Geri Al'dan sonra aynı dönemde "Daha Önce Gönderildi"
+(ilke 3 + 5: makine defteri dokunulmaz); "Yine de Gönder" (sendAgain) ile gider (ilke 4). (c1) devirden ÖNCE Sonucu Belirsiz (iş dosyada) → devirli dosyada ve Geri Al'dan sonra "Sonucu
+Belirsiz" ile elenir; işteki onaylı Yine de Gönder çalışır (ilke 2, 4). (c2) devirden SONRA Sonucu Belirsiz (iş Geri Al'dan sonra dosyada yok, yalnız defterde) → bugünkü geri yüklemedeki
+gibi yeni gönderimde ELENMEZ (kullanıcı kararı 31.10.2026 ek soru 1/4 "a"; ilke 5). (iii) devir anında açık toplu iş → Geri Al'dan sonraki adı ve kişinin aldığı ileti sayısı bugünkü geri
+yüklemeyle aynı (çift ileti yok). (e) iki şirket: yalnız seçilenin toplu işleri durur. KÂHİN: aynı senaryo bugünkü "Yedekten Geri Yükle" ile koşulur (devir yerine rutin yedek) — sonuçlar
+BİREBİR aynı olmalı (`test/devir-d4c1-whatsapp.test.mjs`).
+
+## 10. DEVAM TURUNDA (03.12.2026) değişenler — gerekçeli
+- §2 adım 10 / §4: açılışta tamamlamada iz `devir.undone` YALNIZ yoksa yazılır (`hasTrace`) — "iz" kesme noktasında (iz yazıldı, günlük silinmeden ölüm) açılış ikinci iz yazıyordu
+  (kesinti testi `002 · ölüm · iz` kırmızısıyla bulundu).
+- §1 "ikinci istek": Geri Al sürerken ikinci Geri Al / devir isteği rotaya hiç ulaşmaz — D2'nin ortak bakım kapısı 503 (`maintenance`, dört alanlı "devir geri alınıyor" cümlesi) verir;
+  `geri-al-suruyor` (409) yalnız bakım AÇILMADAN önceki zamanuyumsuz ön koşul penceresinde (yedek denetimi + sayım) çıkar. Ön bilgi (GET) kapıdan geçer, nedenleri BİRLİKTE listeler.
+- "Yalnız Son Devir Geri Alınır" iletisi yıl bilinmeyince de tam cümle (boş yıl "  yılının" yazıyordu; ileti testi buldu — program yolu her zaman yılı verir).
