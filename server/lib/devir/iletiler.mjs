@@ -296,10 +296,12 @@ const DEVIR_TAKAS_NEDENLERI = Object.freeze({
   // Başlatma redleri (devir başlamaz; yedek alınmaz, bakım açılmaz).
   // 2.5.2 D4a TUR 6 (İş 4; BM-D4A5-1 (3) (a)): S-D4B2-1 = A'dan beri hesabı atanmamış 102.00 / 108.00 bakiyesi yeni yıla açılışla taşınıyor (ret değil); ret yalnız SAHİBİ BULUNAMAYAN alt hesap
   // (tanımı kalmamış banka hesabı, kredi kartı ya da kredinin 102 / 300 / 309 alt hesabı) için kalır — ileti yalnız bu alt hesapların gerçeğini söyler. Başlık AYNEN.
-  "atanmamis-banka": ({ kalemler = [], kesim = "" } = {}) => ({
+  // 2.5.2 D4a TUR 7 (İş 1 (b) / (e); d4a7-tasarim.md §0 (c)): iki ret ön izlemenin DURDURUR maddesi olarak da verilir (onIzleme: true) — nedenin sonu "bu yüzden devir duruyor" (henüz
+  // başlatılmadı denmez); devri başlatan uçta (onIzleme yok) cümle AYNEN.
+  "atanmamis-banka": ({ kalemler = [], kesim = "", onIzleme = false } = {}) => ({
     baslik: "Hesabı Atanmamış Banka Bakiyesi Var",
     neOldu: `${dayText(kesim) ? `Devir için son işlem tarihinde (${dayText(kesim)}) ` : "Kesim gününde "}${kalemler.length > 1 ? "tanımı bulunamayan banka alt hesaplarında" : "tanımı bulunamayan bir banka alt hesabında"} bakiye var${kalemler.length ? `: ${listText(kalemler.slice(0, 4).map(row => `${row.alt || row.hesap}${row.ad ? ` ${row.ad}` : ""} ${sideText(row.minor)}`))}` : ""}${kalemler.length > 4 ? ` ve ${countText(kalemler.length - 4)} alt hesap daha` : ""}`,
-    neden: "Bu alt hesabın banka hesabı, kredi kartı ya da kredi tanımı programda bulunamıyor (silinmiş ya da kaldırılmış); bakiyesinin yeni yılda hangi hesaba açılış olarak yazılacağı bilinmediğinden devredilirse yeni yılda kaybolur, bu yüzden devir başlatılmadı",
+    neden: `Bu alt hesabın banka hesabı, kredi kartı ya da kredi tanımı programda bulunamıyor (silinmiş ya da kaldırılmış); bakiyesinin yeni yılda hangi hesaba açılış olarak yazılacağı bilinmediğinden devredilirse yeni yılda kaybolur, bu yüzden devir ${onIzleme ? "duruyor" : "başlatılmadı"}`,
     neYapmali: [
       "Banka › Hesaplar'da bu alt hesabın banka hesabını, kredi kartını ya da kredisini yeniden tanımlayıp bakiyeyi ona aktarın; bakiye artık geçerli değilse ödeme ya da kapatma kaydıyla sıfırlayıp hesabı kapatın",
       "Kayıtlar kilitli dönemdeyse önce Dönem Kilidi'ni bu kayıtların tarihinden önceye çekin",
@@ -308,11 +310,17 @@ const DEVIR_TAKAS_NEDENLERI = Object.freeze({
     nereye: DEVIR_TARGETS.bankaHesaplari,
     guvence: "Verileriniz değişmedi",
   }),
-  "pos-bekleyen": ({ kalemler = [], kesim = "" } = {}) => ({
+  "pos-bekleyen": ({ kalemler = [], kesim = "", onIzleme = false } = {}) => ({
     baslik: "Bankaya Geçmemiş POS Tahsilatı Var",
     neOldu: `${dayText(kesim) ? `Devir için son işlem tarihinde (${dayText(kesim)}) ` : "Kesim gününde "}bankaya geçmemiş POS tahsilatı var${kalemler.length ? `: ${listText(kalemler.slice(0, 4).map(row => `${row.ad || row.alt} ${tlText(Math.abs(row.minor))}`))}` : ""}${kalemler.length > 4 ? ` ve ${countText(kalemler.length - 4)} POS daha` : ""}`,
-    neden: "Bekleyen POS tahsilatının yeni yıla açılışı programın bu sürümünde henüz yazılamıyor; devredilirse bankaya geçiş yeni yılda yanlış bakiye üretir, bu yüzden devir başlatılmadı",
-    neYapmali: ["Banka › POS'ta son işlem tarihine kadarki bütün POS tahsilatlarının bankaya geçişini işleyin", "Bekleyen tahsilat kalmayınca Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın"],
+    neden: `Bekleyen POS tahsilatının yeni yıla açılışı programın bu sürümünde henüz yazılamıyor; devredilirse bankaya geçiş yeni yılda yanlış bakiye üretir, bu yüzden devir ${onIzleme ? "duruyor" : "başlatılmadı"}`,
+    // D4a TUR 7: valörü son işlem tarihinden SONRA olan tahsilat (ör. 30.12 satışı, 04.01 valör) son işlem tarihine kadar bankaya geçirilemez — eski tek adım ("bütün geçişleri işleyin") o durumda
+    // yapılamazdı; ikinci adım bunu açıkça söyler (asıl açılış BAŞ MİMAR KARARI'nı bekliyor — d4a7 raporu).
+    neYapmali: [
+      `Banka › POS'ta ${dayText(kesim) ? `valörü ${dayText(kesim)} ya da öncesi olan` : "valörü son işlem tarihinde ya da öncesinde olan"} bütün POS tahsilatlarının bankaya geçişini işleyin`,
+      `Valörü ${dayText(kesim) ? `${dayText(kesim)} tarihinden` : "son işlem tarihinden"} sonra olan (bankaya yeni yılda geçecek) tahsilat varsa bu sürümde devir yapılamaz; destek ekibine başvurun`,
+      "Bekleyen tahsilat kalmayınca Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın",
+    ],
     nereye: DEVIR_TARGETS.pos,
     guvence: "Verileriniz değişmedi",
   }),

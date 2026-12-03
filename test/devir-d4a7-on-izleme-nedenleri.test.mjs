@@ -43,7 +43,7 @@ describe("D4a TUR 7 — İş 1 (d): K'den sonra ters kaydedilmiş ≤K fiş ön 
     const items = preview.result.onDenetim.durdurur;
     assert.deepEqual(items.map(row => row.kod), ["ters-kayit-k-sonrasi"]);
     cleanFields(items[0], "ters-kayit-k-sonrasi");
-    assert.match(items[0].neOldu, /^31\.12\.2026 ve öncesi tarihli 1 fiş 31\.12\.2026 tarihinden sonra ters kaydedilmiş: Fiş 2026-000003 \(15\.12\.2026\) 03\.01\.2027 tarihinde Fiş 2027-000001 ile$/);
+    assert.match(items[0].neOldu, /^31\.12\.2026 ve öncesi tarihli 1 fiş 31\.12\.2026 tarihinden sonra ters kaydedilmiş: Fiş 2026-000003 \(15\.12\.2026\) 03\.01\.2027 tarihinde Fiş 2027-000001 ile\.$/);
     assert.equal(preview.result.onDenetim.gecebilir, false);
     const live = side.server.app.config.dbPath;
     const before = dataDigest(live);
@@ -79,7 +79,7 @@ describe("D4a TUR 7 — İş 1 (b) / (e): bankaya geçmemiş POS tahsilatı ön 
     const items = preview.result.onDenetim.durdurur;
     assert.deepEqual(items.map(row => row.kod), ["pos-bekleyen"]);
     cleanFields(items[0], "pos-bekleyen");
-    assert.equal(items[0].neOldu, "Devir için son işlem tarihinde (31.12.2026) bankaya geçmemiş POS tahsilatı var: Mağaza POS 780,00 TL");
+    assert.equal(items[0].neOldu, "Devir için son işlem tarihinde (31.12.2026) bankaya geçmemiş POS tahsilatı var: Mağaza POS 780,00 TL.");
     assert.doesNotMatch(items[0].neden, /başlatılmadı/, "ön izlemede devir başlatılmadı denmez");
     for (const url of ["/api/admin/devir/uygula-dene", "/api/admin/devir/uygula"]) {
       const res = await api.post(url, { company: "sirket-001", cutoff: K, option: "borc-alacak", previewId: preview.id });

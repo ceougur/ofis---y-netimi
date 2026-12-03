@@ -5,7 +5,7 @@
 // kesilmez — bütün nedenler birlikte, sıra kararlı (bu dosyadaki denetim sırası); uyarılar ayrı listede. S-KD-1 / S-KD-2 (kullanıcı 27.11, öneri A) kural farkı maddelerinde.
 import { CHART, PLAN_SUBS, UNASSIGNED_SUBS } from "../general-ledger.mjs";
 import { DEVIR_DECISIONS, MODULE_ACCOUNTS } from "./plan.mjs";
-import { DEVIR_TARGETS, countText, dayText, devirIletisi, listText, localStamp, monthText, sideText, tlText } from "./iletiler.mjs";
+import { DEVIR_TARGETS, countText, dayText, devirIletisi, devirTakasIletisi, listText, localStamp, monthText, sideText, tlText } from "./iletiler.mjs";
 
 /** Gidilecek yerler (D5 ekran yönlendirmesi bu anahtarlardan; ad yazım düzenine uygun) — iletiler.mjs DEVIR_TARGETS. */
 export const PREFLIGHT_TARGETS = DEVIR_TARGETS;
@@ -254,9 +254,15 @@ export function devirPreflight(facts = {}, plan = null, { isRoot = false, today 
   // kilit geriye alınamaz / kaldırılamaz (sunucu reddeder) → önce fiş Ters Kaydet ile geri alınır. Etkin fişler ön denetimin olgusundan (rule.etkinFisler).
   const lockDay = day => `Son Kapalı Gün (Dahil) alanına ${dayText(day)} yazıp Kilitle'yi seçin`;
   const activeVouchers = rule.etkinFisler || [];
-  const reverseFirst = what => (activeVouchers.length
-    ? [`Önce ${DEVIR_TARGETS.kuralFarki.ekran}'nde Yazılmış Düzeltme Fişleri'nden ${listText(activeVouchers.map(row => `${row.no} (${dayText(row.tarih)})`))} ${activeVouchers.length > 1 ? "fişlerini" : "fişini"} Ters Kaydet ile geri alın; fiş etkinken kilit ${what}`]
-    : []);
+  // 2.5.2 D4a TUR 7 (İş 1 (c) BM-K2-1; d4a7-tasarim.md §0 (c)): adım SUNUCUNUN kilit kuralıyla (routes/ledger.mjs unlockBlock — KİLİT TUR 4a, S-KLDK-1 = A, kullanıcı 03.12.2026 03:57 UTC):
+  // kilit, etkin fişin DÜZELTTİĞİ günün (fiş tarihi − 1) ÖNCESİNE alınamaz; o güne ya da sonrasına alınabilir (fiş yerinde kalır). lockTo verilirse YALNIZ o güne inişi engelleyen fişler
+  // yazılır (engelleyen yoksa adım yok — kullanıcı gereksiz Ters Kaydet yapmaz); verilmezse (Kilidi Kaldır) bütün etkin fişler.
+  const reverseFirst = (what, lockTo = null) => {
+    const blocking = lockTo ? activeVouchers.filter(row => lockTo < dayBefore(row.tarih)) : activeVouchers;
+    return blocking.length
+      ? [`Önce ${DEVIR_TARGETS.kuralFarki.ekran}'nde Yazılmış Düzeltme Fişleri'nden ${listText(blocking.map(row => `${row.no} (${dayText(row.tarih)})`))} ${blocking.length > 1 ? "fişlerini" : "fişini"} Ters Kaydet ile geri alın; ${blocking.length > 1 ? "fişler" : "fiş"} etkinken kilit ${what}`]
+      : [];
+  };
   const lockSteps = (lockBack, fixSteps = []) => [
     `Yönetim › Sistem › Dönem Kilidi'nde ${lockDay(lockBack)} (kilit geriye alınır)`,
     ...(old && old.tutarMinor ? [`Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde ön izlemedeki fişi kaydedin (tarihi ${dayText(K)}, tutarı ${tlText(old.tutarMinor)})`] : []),
@@ -271,7 +277,7 @@ export function devirPreflight(facts = {}, plan = null, { isRoot = false, today 
         kod: "kural-farki-kilit", baslik: "Kural Farkı Eski Yılda Düzeltilmeli",
         neOldu: `Dönem Kilidi ${dayText(rule.kilit)} gününde; kilitli dönemde (${cover}) ${sourceText}Kural Değişikliği Farkı var ve Kural Farkı Düzeltme Fişi kilit yüzünden ${dayText(rule.fisTarihi)} tarihine, yani yeni yıla düşüyor${lineText.length ? ` (bugünkü fiş: ${listText(lineText)})` : ""}`,
         neden: `Fark ${year} ve öncesindeki kayıtlara ait; fiş yeni yılda yazılırsa ${year} yılının kârı yanlış devreder${profitText ? `. Fiş ${year} içinde yazılınca ${profitText}` : ""}`,
-        neYapmali: [...reverseFirst("geriye alınamaz"), ...lockSteps(dayBefore(K))],
+        neYapmali: [...reverseFirst(`${dayText(dayBefore(K))} gününe alınamaz`, dayBefore(K)), ...lockSteps(dayBefore(K))],
         nereye: DEVIR_TARGETS.donemKilidi, ayrinti: { fisTarihi: rule.fisTarihi, eskiYil: old },
       });
     } else {
@@ -312,6 +318,16 @@ export function devirPreflight(facts = {}, plan = null, { isRoot = false, today 
       nereye: DEVIR_TARGETS.kuralFarki, ayrinti: { fisler: vouchers, eskiYil: old },
     });
   }
+  // 2.5.2 D4a TUR 7 (İş 1 (b) / (e); d4a7-tasarim.md §0 (c)): açılışı bu sürümde yazılamayan banka bakiyesi — sahibi bulunamayan alt hesap ve bankaya geçmemiş POS tahsilatı (planın banka
+  // satırları; seçim devri başlatan uçtakiyle AYNI — routes/devir.mjs) ÖN İZLEMEDE de DURDURUR. Önceden ön izleme "Devir Yapılabilir" diyor, kuru koşu yanlış nedenle ("Devir Denetimi
+  // Tutmadı" — 108 farkı) duruyor, gerçek neden yalnız takas başlatılınca çıkıyordu (DEVİR NEDEN DURDU).
+  const bankRows = plan?.newYear?.banka || [];
+  const unassigned = bankRows.filter(row => row.atanmamis && row.minor && !((row.hesap === "102" && row.alt === "102.00") || (row.hesap === "108" && row.alt === "108.00"))).map(row => ({ hesap: row.hesap, alt: row.alt, ad: row.ad, minor: row.minor }));
+  if (unassigned.length) stop.push(devirTakasIletisi("atanmamis-banka", { kalemler: unassigned, kesim: K, onIzleme: true }));
+  const posPending = bankRows.filter(row => row.posTerminali && !row.bankaHesabi && row.minor).map(row => ({ alt: row.alt, ad: row.ad, minor: row.minor }));
+  if (posPending.length) stop.push(devirTakasIletisi("pos-bekleyen", { kalemler: posPending, kesim: K, onIzleme: true }));
+  // 2.5.2 D4a TUR 7 (İş 1 (d)): K'den sonra ters kaydedilmiş ≤K fiş — ön izlemede DURDURUR (cümle devri başlatan uçtakiyle AYNI: tersKayitKSonrasiIletisi).
+  if (Number(facts.tersKayitKSonrasi?.adet) > 0) stop.push(tersKayitKSonrasiIletisi(facts.tersKayitKSonrasi, K));
   // Planın kendi sorunları (kapanış = açılış tutmuyor, sınıflandırılmamış tablo) ve değişmezleri.
   for (const problem of [...readProblems, ...(plan?.sorunlar || [])]) stop.push(problemIletisi(problem, { names, K }));
   for (const invariant of plan?.degismezler || []) if (!invariant.ok) stop.push(problemIletisi({ ...invariant, kod: "degismez", kod2: invariant.kod }, { names, K }));

@@ -820,7 +820,19 @@ export function createIntegrity({ store, ledger, accounts = () => null, stock = 
           const over = store.all(`SELECT i.number FROM invoices i WHERE i.status = 'issued' AND (SELECT COALESCE(SUM(${c("o.amount")}), 0) FROM invoice_offsets o WHERE o.invoice_id = i.id OR (o.counter_type = 'invoice' AND o.counter_id = i.id)) > ${c("i.try_payable")} LIMIT 5`);
           // 2.4.4 UX18: Kapatılacak Fatura ile bağlanan çek/senet (yalnız alış/veriliş olayının bağı; faturanın kendi evrakı değil) — cari kartındaki
           // bağın kuralı: evrakın carisinin kaydedilmiş, taksitsiz, yön uyumlu faturası; taksite sayılan evrak bağlanmaz. Silinen evrak sayılmaz.
-          const badBonds = has("cheques") && has("cheque_events") ? store.all(CHEQUE_BOND_SQL) : [];
+          // 2.5.2 D4a TUR 7 (İş 2 — 'bekleyen' sınıfının kaldırılması; d4a7-tasarim.md §0 (b)): DEVİRLİ dosyada K'den sonra Kapatılacak Fatura ile bağlanan evrağın hedefi devir kalemi de
+          // olabilir (fatura ≤K'de açık kaldı — bağ `devir-<yıl>-kalem-inv:<fatura>` AYNI carinin devir satırına yönelir; TUR 4'ün bağ / mahsup dalıyla aynı kural). Yön kuralı faturalınınkiyle
+          // aynı: alınan evrak alacak kalemini (borç yönlü satır — satış / SMM / alıştan iade), verilen evrak borç kalemini (alacak yönlü satır — alış / satıştan iade) kapatır; taksite sayılan
+          // evrak bağlanmaz. Devirsiz dosyada sorgu ÖNCEKİYLE AYNI (CHEQUE_BOND_SQL).
+          const badBonds = has("cheques") && has("cheque_events")
+            ? devirFile
+              ? store.all(
+                  `SELECT ev.id FROM cheque_events ev JOIN cheques c ON c.id = ev.cheque_id LEFT JOIN invoices i ON i.id = ev.invoice_id
+                     LEFT JOIN account_entries d ON d.id = ev.invoice_id AND d.devir_run <> '' AND d.id GLOB ${KALEM_INV} AND d.account_id = c.account_id
+                   WHERE ${CHEQUE_BOND_BAD} AND (d.id IS NULL OR c.plan_id <> '' OR (c.direction = 'in' AND d.kind <> 'debt') OR (c.direction = 'out' AND d.kind <> 'credit')) LIMIT 5`,
+                )
+              : store.all(CHEQUE_BOND_SQL)
+            : [];
           const bad = [...badLinks.map(row => `bağ ${row.id}`), ...badOffsets.map(row => `mahsup ${row.id}`), ...over.map(row => `mahsup toplamı faturayı aşıyor: ${row.number}`), ...badBonds.map(row => `evrak bağı ${row.id}`)];
           checks.push({ code: "invoice:offset", name: "Fatura kapama bağı ve mahsup fişleri", ok: bad.length === 0, count: bad.length, sample: bad.slice(0, 5) });
         }

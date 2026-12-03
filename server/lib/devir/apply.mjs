@@ -535,6 +535,8 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
   // türetiyor (routes/ledger.mjs devirDates — tek tarih). Arşivde kayıt AYNEN; tutar değişmez (evrağın tutarı).
   if (has(store, "cheque_collections") && has(store, "fin_events") && (ny.evraklar || []).length) {
     const kept = JSON.stringify((ny.evraklar || []).map(row => row.evrak));
+    // 2.5.2 D4a TUR 7 (İş 3; BM-D4A6-1 (1)): tahsil fişinin numarası plandan (≤K başlık bu kopyada budandı) — kayıt kimliğiyle eşleşir.
+    const slipNo = new Map((ny.evraklar || []).filter(row => row.tahsilFisi?.kayit).map(row => [row.tahsilFisi.kayit, row.tahsilFisi.no || ""]));
     const moved = store.all(
       `SELECT k.id, k.cheque_id AS chequeId, k.bank_account_id AS accountId, k.given_date AS givenDate, c.amount, c.account_id AS party, c.instrument, c.serial_no AS serialNo
        FROM json_each(?) j CROSS JOIN cheque_collections k ON k.cheque_id = j.value JOIN cheques c ON c.id = k.cheque_id
@@ -563,7 +565,7 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
             store.run("UPDATE cheque_collections SET given_date = ?, event_id = ? WHERE id = ?", next, id, row.id);
             // 2.5.2 D4a TUR 6 (İş 7; BM-D4A5-1 (5)): asıl verilme günü arşiv başvurusunda (G-4, göç 59) — evrak kartının "Bankada Tahsilde" etiketi onu gösterir (devirsizle aynı; sayılar
             // değişmez — defter ve süre hesabı given_date'i okur).
-            archiveRefs.push({ tablo: "cheque_collections", satir: row.id, alan: "given_date", arsiv: { yil: K.slice(0, 4), no: "", tarih: row.givenDate || "" }, eskiHedef: "" });
+            archiveRefs.push({ tablo: "cheque_collections", satir: row.id, alan: "given_date", arsiv: { yil: K.slice(0, 4), no: slipNo.get(row.id) || "", tarih: row.givenDate || "" }, eskiHedef: "" });
             written.evrakTahsil = (written.evrakTahsil || 0) + 1;
           }
         },
@@ -683,9 +685,9 @@ export function floorRowsOf(store, K) {
 
 // ---------- DEĞİŞMEZLER (tasarım §4.1 adım 7; tasarım notu §4) ----------
 /**
- * Tek borç sırasına / defter rotasına (D4a TUR 2) ya da KDV açılışına (G-3) BAĞLI hesaplar: bunların farkı bu turda ölçülür, kabul koşulu DEĞİLDİR. Evrak hesapları (101, 103, 121, 321)
- * da burada: yeni yılda kalan ≤K açık evrak kaydı defter rotasında (routes/ledger.mjs — bu turda yasak) kendi ≤K tarihli maddesini ("free-in / free-out") hâlâ üretiyor; bastırılması
- * tasarım §4.4 madde 2 — D4a TUR 2 (ölçüm ve kanıt: d4b1-rapor.md "D4a TUR 2'YE").
+ * Tek borç sırasına / defter rotasına (D4a TUR 2) ya da KDV açılışına (G-3) BAĞLI hesaplar. D4b tur 1–D4a TUR 6 arasında bunların farkı 'bekleyen' sınıfında ölçülüyordu (kabul koşulu
+ * değil). 2.5.2 D4a TUR 7 (İş 2 — 'BEKLEYEN' SINIFININ KALDIRILMASI; BM-D4A6-1 (4) (g); d4a7-tasarim.md §0 (b)): sınıf KALKTI — aşağıdaki üç değişmez (yeni-k-oncesi-madde,
+ * devirli-devirsiz-bekleyen, mutabakat-yeni-yil) her koşuda TAM denetimdir (kabul: true; kırmızıysa kuru koşu da takas da durur). Ayrım yalnız Devir Raporu'nda iki satır olarak kalır.
  */
 const PARTY_LIKE = new Set(["101", "103", "120", "121", "126", "127", "128", "129", "131", "136", "159", "320", "321", "326", "331", "336", "340", "436"]);
 const VAT = new Set(["190", "191", "193", "360", "391"]);
@@ -753,7 +755,7 @@ export function measureInvariants({ K, plan, live, arsiv, yeniYil, writtenRows =
   const y1 = rowsOutside(yeniYil.store, "yeni");
   push("yeni-k-oncesi-satir", "Yeni Yılda Kesim Günü ve Öncesi Satır Yok (Budanan Tablolar)", "yeni-yil", true, !y1.length, y1.length ? { tablolar: y1 } : null);
   const y6 = yeniYil.entries.filter(entry => entry.date <= K);
-  push("yeni-k-oncesi-madde", "Yeni Yılda Kesim Günü ve Öncesi Tarihli Ana Defter Maddesi Yok", "yeni-yil", false, y6.length === 0, y6.length ? { madde: y6.length, ornek: y6.slice(0, 5).map(entry => ({ id: entry.id, tarih: entry.date })) } : null);
+  push("yeni-k-oncesi-madde", "Yeni Yılda Kesim Günü ve Öncesi Tarihli Ana Defter Maddesi Yok", "yeni-yil", true, y6.length === 0, y6.length ? { madde: y6.length, ornek: y6.slice(0, 5).map(entry => ({ id: entry.id, tarih: entry.date })) } : null);
   // A2 / A3 / A5: arşivin kapanıştan sonraki bakiyeleri.
   const arsivBal = balancesOf(arsiv.entries, { to: K });
   const leftover = [...arsivBal].filter(([key, minor]) => /^[67]/.test(accountOfKey(key)) && minor);
@@ -823,7 +825,7 @@ export function measureInvariants({ K, plan, live, arsiv, yeniYil, writtenRows =
   const y5ok = y5.filter(row => !pendingRuleAccount(row.hesap));
   const y5pending = y5.filter(row => pendingRuleAccount(row.hesap));
   push("devirli-devirsiz", "Hesap Bazında Devirli = Devirsiz (Tek Borç Sırasına Bağlı Olmayan Hesaplar)", "yeni-yil", true, y5ok.length === 0, y5ok.length ? { farklar: y5ok.slice(0, 30), adet: y5ok.length } : null);
-  push("devirli-devirsiz-bekleyen", "Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı)", "yeni-yil", false, y5pending.length === 0, y5pending.length ? { farklar: y5pending.slice(0, 40), adet: y5pending.length } : null);
+  push("devirli-devirsiz-bekleyen", "Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı)", "yeni-yil", true, y5pending.length === 0, y5pending.length ? { farklar: y5pending.slice(0, 40), adet: y5pending.length } : null);
   // M1 / M2: tam Mutabakat.
   const mutabakat = (side, result, kabul) => {
     const failed = (result?.checks || []).filter(check => check.ok === false).map(check => ({
@@ -835,7 +837,7 @@ export function measureInvariants({ K, plan, live, arsiv, yeniYil, writtenRows =
     push(`mutabakat-${side}`, `Mutabakat Testi (${side === "arsiv" ? "Arşiv" : "Yeni Yıl"})`, side === "arsiv" ? "arsiv" : "yeni-yil", kabul, Boolean(result) && failed.length === 0, failed.length ? { kirmizi: failed } : null);
   };
   mutabakat("arsiv", arsiv.integrity, true);
-  mutabakat("yeni-yil", yeniYil.integrity, false);
+  mutabakat("yeni-yil", yeniYil.integrity, true);
   void next;
   return out;
 }

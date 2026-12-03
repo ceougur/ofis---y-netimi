@@ -161,7 +161,8 @@ export function runApplyDry({ livePath, workDir, job, time, previewStamp = "", r
     // Arşivin günlük kipi DELETE (tek dosya; tasarım §4.1 adım 5). Yeni yıl dosyasının günlüğü ana dosyaya işlenir (takasta yanında -wal kalmasın — tur 2, ders 48).
     arsivDb.exec("PRAGMA journal_mode = DELETE");
     yeniDb.exec("PRAGMA wal_checkpoint(TRUNCATE)");
-    const bozuk = degismezler.filter(row => row.kabul && !row.ok);
+    // 2.5.2 D4a TUR 7 (İş 2): 'bekleyen' sınıfı kalktı — HER değişmez tam denetimdir (kabul alanı rapor biçimi için kalır, hep true).
+    const bozuk = degismezler.filter(row => !row.ok);
     // 2.5.2 D4a TUR 6 (İş 4 (b)): bir değişmez tutmadıysa CANLI dosyanın Mutabakat Testi de ölçülür (salt okunur; yalnız bu durumda — tutan devirde ek süre yok). İleti "Mutabakat Testi'ni
     // çalıştırın" adımını yalnız canlıda da kırmızı varsa yazar. Ölçülemezse null (ileti eski adımı yazar).
     let canliMutabakat = null;

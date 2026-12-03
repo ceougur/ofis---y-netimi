@@ -49,9 +49,18 @@ describe("BM (b) — Dönem Kilidi adımları ekrandaki adlarla", () => {
 });
 
 describe("BM (c) — S-KD-2 iletisi: etkin düzeltme fişi varken ÖNCE Ters Kaydet (BM-T5-3 ile aynı düzen)", () => {
-  it("etkin fiş varken 1. adım fişi (numara + tarih) Ters Kaydet ile geri almak; sonra kilidi geriye alma adımları AYNEN", () => {
+  // BEKLENTİ BİLEREK DEĞİŞTİ (2.5.2 D4a TUR 7 — İş 1 (c) BM-K2-1; d4a7-tasarim.md §0 (c)): S-KLDK-1 = A (KİLİT TUR 4a, kullanıcı 03.12.2026 03:57 UTC) ile sunucu kilidi, etkin fişin
+  // DÜZELTTİĞİ günün (fiş tarihi − 1) ÖNCESİNE almayı reddeder; o güne / sonrasına izin verir. 01.12.2026 tarihli fiş 30.11'i düzeltir → kilidi 30.12'ye almak serbest, Ters Kaydet adımı
+  // GEREKSİZ (önceki beklenti 2.5.1'in "her geri almayı reddet" kuralıydı). Adım yalnız fiş kilidin gideceği günden SONRAKİ bir günü düzeltiyorsa (fiş yeni yılda) yazılır.
+  it("etkin fiş eski yılda (01.12.2026 — 30.11'i düzeltir): kilit 30.12'ye fiş yerinde kalarak alınır; Ters Kaydet adımı YOK, kilit adımları AYNEN", () => {
     const steps = stepsOf(run(facts({ etkinFisler: [voucher] })), "kural-farki-kilit");
-    assert.equal(steps[0], "Önce Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş 2026-000001 (01.12.2026) fişini Ters Kaydet ile geri alın; fiş etkinken kilit geriye alınamaz.");
+    assert.equal(steps[0], `Yönetim › Sistem › Dönem Kilidi'nde ${fieldText} alanına 30.12.2026 yazıp Kilitle'yi seçin (kilit geriye alınır).`);
+    assert.equal(steps.length, 4);
+  });
+  it("etkin fiş yeni yılda (01.01.2027 — 31.12'yi düzeltir): 1. adım YALNIZ o fişin Ters Kaydet'i (eski yıldaki fiş listelenmez); sonra kilidi geriye alma adımları AYNEN", () => {
+    const late = { kimlik: "v2", no: "Fiş 2027-000001", tarih: "2027-01-01" };
+    const steps = stepsOf(run(facts({ etkinFisler: [voucher, late] })), "kural-farki-kilit");
+    assert.equal(steps[0], "Önce Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş 2027-000001 (01.01.2027) fişini Ters Kaydet ile geri alın; fiş etkinken kilit 30.12.2026 gününe alınamaz.");
     assert.equal(steps[1], `Yönetim › Sistem › Dönem Kilidi'nde ${fieldText} alanına 30.12.2026 yazıp Kilitle'yi seçin (kilit geriye alınır).`);
     assert.equal(steps.length, 5);
   });

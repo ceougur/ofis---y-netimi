@@ -39,13 +39,14 @@ describe("D4b tur 1 — kuru koşu (Borç ve Alacakları Aktar, kilitsiz): iki �
     assert.equal(path.basename(path.dirname(files().arsiv.yol)), job.runId);
   });
 
-  it("kabul değişmezleri iki kopyada yeşil; bekleyen (D4a TUR 2) değişmezleri ayrı sınıfta ölçülmüş", () => {
+  // BEKLENTİ BİLEREK DEĞİŞTİ (2.5.2 D4a TUR 7 — İş 2, 'bekleyen' sınıfının kaldırılması; BM-D4A6-1 (4) (g); d4a7-tasarim.md §0 (b)): önceden üç değişmez (devirli-devirsiz-bekleyen,
+  // mutabakat-yeni-yil, yeni-k-oncesi-madde) kabul dışı 'bekleyen' sınıfındaydı; artık HER değişmez kabul koşuludur ve bu senaryoda hepsi yeşil.
+  it("bütün değişmezler kabul koşulu ('bekleyen' sınıfı yok) ve iki kopyada yeşil; eski bekleyen üç değişmez de ölçülmüş", () => {
     const rows = job.sonuc.degismezler;
-    const kabul = rows.filter(row => row.kabul);
-    assert.ok(kabul.length >= 12, `kabul değişmez sayısı ${kabul.length}`);
-    for (const row of kabul) assert.equal(row.ok, true, `${row.kod}: ${String(JSON.stringify(row.ayrinti)).slice(0, 600)}`);
-    const pending = new Set(rows.filter(row => !row.kabul).map(row => row.kod));
-    assert.deepEqual([...pending].sort(), ["devirli-devirsiz-bekleyen", "mutabakat-yeni-yil", "yeni-k-oncesi-madde"]);
+    assert.ok(rows.length >= 15, `değişmez sayısı ${rows.length}`);
+    assert.deepEqual(rows.filter(row => !row.kabul).map(row => row.kod), [], "kabul dışı değişmez yok");
+    for (const row of rows) assert.equal(row.ok, true, `${row.kod}: ${String(JSON.stringify(row.ayrinti)).slice(0, 600)}`);
+    for (const kod of ["devirli-devirsiz-bekleyen", "mutabakat-yeni-yil", "yeni-k-oncesi-madde"]) assert.ok(rows.some(row => row.kod === kod), kod);
   });
 
   it("ARŞİV: K günü satırları var, K+1 satırları yok; Ocak'ta tahsil edilen çek arşivde portföyde; kilit ve kapsam K; kapanış fişleri K tarihli; arşiv işareti; oturum boş; örnek kimliği yeni", () => {
