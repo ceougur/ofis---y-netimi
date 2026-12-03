@@ -99,7 +99,50 @@ d4a1-modul / d4b2-takas BİRLİKTE yeniden koşulmadı → ana oturumun yeniden 
 Görevin istediği ama bu turda KODLANMADIĞI için mutantı olmayanlar: netleşme, BM-T2-1 yönlendirme, BM-T2-2 yazım sırası, takas 'bekleyen' sessiz geçiş (swap.mjs değişmedi; mevcut
 `devir-d4b2-takas` testi durdurmayı tutuyor). 17 mutantın 14'ü yakalandı.
 
-## 7. Hız (ders 47 / 53) — <<HIZ>>
+## 7. Hız (ders 47 / 53) — KÖTÜLEŞEN YOL YOK (iki TZ; sapmalar ölçüm gürültüsü bandında, ±%12)
+İKİNCİ DEVAM AJANI ölçtü (ilk iki ajanın ölçümleri kesildi; yarım çıktılar GEÇERSİZ, kullanılmadı). Düzen: ana oturumun temiz 100 bin verisinin (`scratchpad/ana-kabul/temiz-100k`; 1.484 cari,
+102.295 cari satırı, 34.026 fatura, 13.992 kart, 11.660 çek) HER PARÇADA TAZE kopyası; ESKİ = taban `t252-d4a2-taban` (f8427f47, seyrek kopya `/dev/shm/d4a2d-eski`), YENİ = bu turun kodu
+(67e95f72'nin ürün kodu; üstündeki commit'ler yalnız kanıt / rapor). Ölçüm `flock -x scratchpad/olcum.lock` altında, parça başında 1 dk yükü ≤ 2 (bütün parçalarda 1,07–1,80 — GEÇERLİ;
+`/proc/loadavg` her çıktının başında / sonunda). TEST BÖLME (FARK 3): 8 parça (TZ × kod × okuma / devir), her biri ~1,5–2 dk, biter bitmez commit + yedek dalı. Betikler not defterinde
+`scratchpad/d4a2d/` (`hiz-zincir.sh`, `hiz-parca.sh`, `olc-hiz.mjs` — parola ortam değişkeninden; devir parçası `test/devir-d4b2-hiz-olcum.mjs … 2025-12-31 2026-10-10 001`).
+Okuma yolları üç tur; ortalama ms (eski → yeni), ilk tur soğuk:
+
+| Yol | İstanbul eski → yeni (fark) | UTC eski → yeni (fark) |
+|---|---|---|
+| Ana Defter (yıl) — `ledger` rows / expected | 3.298 → 3.190 (−%3,3) | 3.393 → 3.227 (−%4,9) |
+| Mutabakat Testi (beklenen tutarlar, KDV açılışı okuması) | 7.363 → 7.501 (+%1,9) | 7.963 → 7.242 (−%9,1) |
+| Cari kartı (en çok satırlı; accountLedger kart → net pay) | 170 → 175 (+%2,8) | 184 → 179 (−%2,4) |
+| KDV mahsup ön izlemesi (2026-09) | 4.246 → 4.181 (−%1,5) | 4.740 → 4.208 (−%11,2) |
+| KDV Özeti (yıl; `vat_openings`) | 2.234 → 2.156 (−%3,5) | 2.347 → 2.176 (−%7,3) |
+| Alacak Yaşlandırma | 2.037 → 2.061 (+%1,2) | 2.036 → 2.038 (+%0,1) |
+| Dönem Kilidi görünümü | 3 → 2 | 3 → 4 |
+| Mizan (rapor, bu yıl) | 1.648 → 1.570 (−%4,7) | 1.620 → 1.676 (+%3,4) |
+| Yevmiye (rapor, bu yıl) | 2.192 → 2.156 (−%1,7) | 2.189 → 2.273 (+%3,8) |
+| Cari Ekstre (en çok satırlı, bu yıl) | 188 → 173 (−%7,8) | 169 → 163 (−%3,3) |
+| Cari Listesi | 795 → 781 (−%1,9) | 745 → 786 (+%5,5) |
+| Takvim (tek borç sırası) | 816 → 809 (−%0,8); sıcak 226 / 230 | 857 → 829 (−%3,3); sıcak 253 / 264 |
+| Anlık Durum | 919 → 993 (+%8,0 — soğuk tur 2.488 → 2.695); sıcak 128 / 124 | 938 → 951 (+%1,3); sıcak 137 / 147 |
+| Açık Faturalar | 757 → 748 (−%1,3) | 750 → 786 (+%4,7) |
+| TOPLAM (14 yol, yuvarlanmış ortalamaların toplamı) | 26.666 → 26.496 (−%0,6) | 27.934 → 26.538 (−%5,0) |
+
+Devir (001, K 31.12.2025, bugün 10.10.2026; ölçüm kancası takas şartını atlar — D4b TUR 2'nin ölçüm düzeni; hepsi `done`, durduran neden 0):
+
+| TZ | Kod | Ön izleme ms (olay döngüsü en çok) | baslat olay döngüsü ms | İş parçacığı kopya / plan / arşiv / yeni yıl / değişmez ms | Toplam devir ms | Olay döngüsü en çok (kip → rapor) ms |
+|---|---|---|---|---|---|---|
+| İstanbul | eski | 15.650 (163) | 141 | 834 / 18.010 / 8.333 / 3.892 / 17.403 | 52.270 | 90 |
+| İstanbul | yeni | 15.162 (104) | 111 | 855 / 17.490 / 7.239 / 3.221 / 17.328 | 49.752 | 147 |
+| UTC | eski | 15.163 (109) | 108 | 927 / 16.686 / 7.685 / 3.362 / 16.766 | 48.771 | 127 |
+| UTC | yeni | 15.893 (107) | 108 | 801 / 17.073 / 7.839 / 3.319 / 17.495 | 50.147 | 89 |
+
+OKUMA: (1) Hiçbir okuma yolunda iki TZ'de birlikte kötüleşme yok; en büyük artışlar (Anlık Durum İstanbul +%8 — yalnız soğuk ilk tur; Cari Listesi UTC +%5,5) öbür TZ'de aynı yolda
+düşüşle eşleşiyor → gürültü. Devir toplamı eski 48,8–52,3 sn ↔ yeni 49,8–50,1 sn (aynı bant); G-3 / G-4 yazımı (arşiv / yeni yıl adımı) ölçülebilir süre eklemedi. (2) OLAY DÖNGÜSÜ: bu
+düzenekte istemci ve sunucu AYNI süreçte — eşzamanlı (senkron) çalışan bir istek kendi süresi kadar 'en çok' yazar ve değer turdan tura 0 ↔ tam süre arasında oynar (Ana Defter eski 3.395 / 0,
+yeni 0 / 3.200 gibi); bu yüzden yol yol olay döngüsü KARŞILAŞTIRMASI ancak süreyle birlikte okunur. Bütçe (50 ms) aşımları eski kodda da aynı yollarda (Ana Defter, Mizan, KDV Özeti,
+Yevmiye, Açık Faturalar, Anlık Durum ~120–150, devrin 'baslat'ı 108–141 ve iş parçacığı adımları 89–147) — BU TURUN GETİRDİĞİ DEĞİL (D4b DÜZELTMESİ / yapısal hız; d4b2 §7 ile aynı).
+(3) TEK AYRIK GÖZLEM: Takvim'in 3. (sıcak) turunda yeni kodda olay döngüsü en çok 99,6 ms (İstanbul) / 109,3 ms (UTC), eski kodda 6,0 / 6,9 ms; istek süresi DEĞİŞMEDİ (230 ↔ 226,
+264 ↔ 253 ms). Takvim'in yolu bu turda değişen dosyalara dokunmuyor (`routes/dues.mjs` → `insight/dues.mjs`; accountLedger / ledger.mjs / vat_openings / archive_refs kullanmıyor).
+Ek parça (GC gözlemli; aşağıda) bunun çöp toplayıcı duraklaması olup olmadığını ayırır: <<GC>>
+Ham çıktılar: `docs/kanit/2026-12-03/d4a2-hiz-{istanbul,utc}-{eski,yeni}-{okuma,devir}.txt` (+ ek `d4a2-hiz-gc-istanbul-{eski,yeni}-okuma.txt`).
 
 ## 8. Kâhin karşılaştırması
 | Koşu | Sonuç |
