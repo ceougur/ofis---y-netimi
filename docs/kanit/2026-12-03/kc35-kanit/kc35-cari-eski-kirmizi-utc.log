@@ -1,0 +1,121 @@
+FARK  d17-c5-s93-verilen-avans.json (43 beklenen)
+    BEKLENEN k1:takvim:hareket:o1: elle {"amount": 20000, "dueDate": "2026-06-10", "direction": "in", "label": "Verilen Avans (Karşılığı Girilmedi)", "state": "overdue", "days": -5, "cari": "T", "person": "Tamer Avans"} ≠ kâhin {"amount": 20000, "cari": "T", "days": -5, "direction": "in", "dueDate": "2026-06-10", "label": "Tahsil Edilecek Borç", "person": "Tamer Avans", "state": "overdue"}
+    BEKLENEN k1:takvim:hareket:ob: elle {"amount": 40000, "dueDate": "2026-06-15", "direction": "in", "label": "Verilen Avans (Karşılığı Girilmedi)", "state": "today", "days": 0, "cari": "TB", "person": "Tuna Bugün"} ≠ kâhin {"amount": 40000, "cari": "TB", "days": 0, "direction": "in", "dueDate": "2026-06-15", "label": "Tahsil Edilecek Borç", "person": "Tuna Bugün", "state": "today"}
+    BEKLENEN k1:takvim:hareket:os: elle {"amount": 10000, "dueDate": "2026-06-01", "direction": "in", "label": "Verilen Avans (Karşılığı Girilmedi)", "state": "overdue", "days": -14, "cari": "TS", "person": "Tülin Sonradan"} ≠ kâhin {"amount": 10000, "cari": "TS", "days": -14, "direction": "in", "dueDate": "2026-06-01", "label": "Tahsil Edilecek Borç", "person": "Tülin Sonradan", "state": "overdue"}
+    BEKLENEN k1:takvim:hareket:og: elle {"amount": 15000, "dueDate": "2026-06-08", "direction": "in", "label": "Verilen Avans (Karşılığı Girilmedi)", "state": "overdue", "days": -7, "cari": "TG", "person": "Tuğba Bağ"} ≠ kâhin {"amount": 15000, "cari": "TG", "days": -7, "direction": "in", "dueDate": "2026-06-08", "label": "Tahsil Edilecek Borç", "person": "Tuğba Bağ", "state": "overdue"}
+    BEKLENEN k1:takvim:hareket:oa: elle {"amount": 60000, "dueDate": "2026-06-05", "direction": "in", "label": "Verilen Avans (Karşılığı Girilmedi)", "state": "overdue", "days": -10, "cari": "TA1", "person": "Avni Aynı"} ≠ kâhin {"amount": 60000, "cari": "TA1", "days": -10, "direction": "in", "dueDate": "2026-06-05", "label": "Tahsil Edilecek Borç", "person": "Avni Aynı", "state": "overdue"}
+FARK  d18-c5-s93-avans-ertesi-gun.json (13 beklenen)
+    BEKLENEN k1:takvim:hareket:ob: elle {"amount": 40000, "dueDate": "2026-06-15", "direction": "in", "label": "Verilen Avans (Karşılığı Girilmedi)", "state": "overdue", "days": -1, "cari": "TB", "person": "Tuna Bugün"} ≠ kâhin {"amount": 40000, "cari": "TB", "days": -1, "direction": "in", "dueDate": "2026-06-15", "label": "Tahsil Edilecek Borç", "person": "Tuna Bugün", "state": "overdue"}
+FARK  d22-c5-s96-avans-kalemi.json (44 beklenen)
+    BEKLENEN k1:takvim:hareket:v1o: elle {"amount": 20000, "dueDate": "2026-06-10", "direction": "in", "label": "Verilen Avans (Karşılığı Girilmedi)", "state": "overdue", "days": -5, "cari": "V1", "person": "Volkan Avans"} ≠ kâhin {"amount": 20000, "cari": "V1", "days": -5, "direction": "in", "dueDate": "2026-06-10", "label": "Tahsil Edilecek Borç", "person": "Volkan Avans", "state": "overdue"}
+    BEKLENEN k1:takvim:hareket:v3o: elle {"amount": 15000, "dueDate": "2026-06-08", "direction": "in", "label": "Verilen Avans (Karşılığı Girilmedi)", "state": "overdue", "days": -7, "cari": "V3", "person": "Veysel Bağ"} ≠ kâhin {"amount": 15000, "cari": "V3", "days": -7, "direction": "in", "dueDate": "2026-06-08", "label": "Tahsil Edilecek Borç", "person": "Veysel Bağ", "state": "overdue"}
+FARK  d23-c5-s96-avans-ertesi-gun.json (6 beklenen)
+    BEKLENEN k1:takvim:hareket:v1o: elle {"amount": 20000, "dueDate": "2026-06-10", "direction": "in", "label": "Verilen Avans (Karşılığı Girilmedi)", "state": "overdue", "days": -6, "cari": "V1", "person": "Volkan Avans"} ≠ kâhin {"amount": 20000, "cari": "V1", "days": -6, "direction": "in", "dueDate": "2026-06-10", "label": "Tahsil Edilecek Borç", "person": "Volkan Avans", "state": "overdue"}
+FARK  d26-c5-bakim5-susan.json (62 beklenen)
+    BEKLENEN k1:takvim:hareket:s12o: elle {"amount": 25000, "dueDate": "2026-03-01", "direction": "in", "label": "Verilen Avans (Karşılığı Girilmedi)", "state": "overdue", "days": -106, "cari": "S12", "person": "Sk Oniki"} ≠ kâhin {"amount": 25000, "cari": "S12", "days": -106, "direction": "in", "dueDate": "2026-03-01", "label": "Tahsil Edilecek Borç", "person": "Sk Oniki", "state": "overdue"}
+FARK  d33-c5-s102-s105-sinirlar.json (71 beklenen)
+    BEKLENEN k1:takvim:hareket:t12bo: elle {"amount": 30000, "dueDate": "2026-03-01", "direction": "in", "label": "Verilen Avans (Karşılığı Girilmedi)", "state": "overdue", "days": -106, "cari": "T12b", "person": "Küçük Alış"} ≠ kâhin {"amount": 30000, "cari": "T12b", "days": -106, "direction": "in", "dueDate": "2026-03-01", "label": "Tahsil Edilecek Borç", "person": "Küçük Alış", "state": "overdue"}
+    BEKLENEN k1:takvim:hareket:t12co: elle {"amount": 25000, "dueDate": "2026-03-05", "direction": "in", "label": "Verilen Avans (Karşılığı Girilmedi)", "state": "overdue", "days": -102, "cari": "T12c", "person": "İade Önce"} ≠ kâhin {"amount": 25000, "cari": "T12c", "days": -102, "direction": "in", "dueDate": "2026-03-05", "label": "Tahsil Edilecek Borç", "person": "İade Önce", "state": "overdue"}
+FARK  d71-c5c-mahsup-kilit-komsular.json (90 beklenen)
+    BEKLENEN k1:kart:KIK:toplam: elle 90000 ≠ kâhin 60000
+    BEKLENEN k2:kart:KIK:toplam: elle 90000 ≠ kâhin 60000
+    BEKLENEN k3:kart:KIK:toplam: elle 90000 ≠ kâhin 60000
+    BEKLENEN k1:kart:KIK:taksit1:odenen: elle 30000 ≠ kâhin "ANAHTAR YOK"
+    BEKLENEN k1:kart:KIK:taksit2:odenen: elle 0 ≠ kâhin "ANAHTAR YOK"
+    BEKLENEN k1:kart:KIK:taksit3:odenen: elle 0 ≠ kâhin "ANAHTAR YOK"
+    BEKLENEN k3:kart:KIK:taksit1:odenen: elle 30000 ≠ kâhin "ANAHTAR YOK"
+    BEKLENEN k3:kart:KIK:taksit2:odenen: elle 0 ≠ kâhin "ANAHTAR YOK"
+    BEKLENEN k3:kart:KIK:taksit3:odenen: elle 0 ≠ kâhin "ANAHTAR YOK"
+    YOK olmalı k2:kart:KIK:odenen: kâhin 30000
+    YOK olmalı k2:kart:KIK:kalan: kâhin 30000
+    YOK olmalı k2:cari:IK:gecikmis: kâhin 0
+    BELİRSİZ yok: ['k2', 'cari IK', 'S-KLDK-2']
+FARK  d72-c5c-sk63-tablodan-aktar-karti.json (7 beklenen)
+    YOK olmalı adim:xta:olusan: kâhin 2
+    YOK olmalı adim:xta:tasinanAdet: kâhin 0
+    YOK olmalı adim:xta:tasinanTutar: kâhin 0
+    YOK olmalı adim:xta:kapsanan: kâhin 2
+    YOK olmalı adim:xta:atlanan: kâhin 0
+    BELİRSİZ yok: ['xta', 'aktar özeti']
+ÇÖKTÜ d76-c5c-pos-iadesi.json Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc35-a/eski/test/bagimsiz/cari/model.py", line 7768, in <module>
+    sys.exit(main(sys.argv))
+             ~~~~^^^^^^^^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc35-a/eski/test/bagimsiz/cari/model.py", line 7763, in main
+    sys.stdout.write(json.dumps(Model(senaryo, mut, kural).kos(), ensure_ascii=False, indent=2, sort_keys=True) + "\n")
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc35-a/eski/test/bagimsiz/cari/model.py", line 7569, in kos
+    fn = getattr(self, islem)
+AttributeError: 'Model' object has no attribute 'tahsilat_iade'. Did you mean: 'tahsilatlar'?
+
+ÇÖKTÜ d77-c5c-pos-iadesi-sus.json Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc35-a/eski/test/bagimsiz/cari/model.py", line 7768, in <module>
+    sys.exit(main(sys.argv))
+             ~~~~^^^^^^^^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc35-a/eski/test/bagimsiz/cari/model.py", line 7763, in main
+    sys.stdout.write(json.dumps(Model(senaryo, mut, kural).kos(), ensure_ascii=False, indent=2, sort_keys=True) + "\n")
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc35-a/eski/test/bagimsiz/cari/model.py", line 7569, in kos
+    fn = getattr(self, islem)
+AttributeError: 'Model' object has no attribute 'tahsilat_iade'. Did you mean: 'tahsilatlar'?
+
+FARK  d78-c5c-s-k3-2-geri-alinmamis-kilit-gunu.json (15 beklenen)
+    BEKLENEN k2:fatura:TF:acik: elle 0 ≠ kâhin "ANAHTAR YOK"
+    BEKLENEN k2:fatura:TF2:acik: elle 28000 ≠ kâhin "ANAHTAR YOK"
+    BEKLENEN k2:hareket:tb:kalan: elle 124540 ≠ kâhin "ANAHTAR YOK"
+    BEKLENEN k2:cari:T:gecikmis: elle 28000 ≠ kâhin "ANAHTAR YOK"
+FARK  d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade.json (7 beklenen)
+    BEKLENEN k1:fatura:SKF2:acik: elle 0 ≠ kâhin 30000
+    BEKLENEN k1:cari:S:gecikmis: elle 0 ≠ kâhin 30000
+    BEKLENEN k1:kart:KS:toplam: elle 60000 ≠ kâhin 30000
+    BEKLENEN k1:kart:KS:kalan: elle 60000 ≠ kâhin 30000
+FARK  d80-c5c-s-kldk-2-kilit-kalkinca-sus.json (2 beklenen)
+    YOK olmalı k1:cari:S:gecikmis: kâhin 30000
+    YOK olmalı k1:fatura:SKF2:acik: kâhin 30000
+    BELİRSİZ yok: ['cari S', 'S-KLDK-2']
+FARK  gp01-c5c-gider-odemesi-temel.json (30 beklenen)
+    BEKLENEN k1:cari:E:bakiye: elle 0 ≠ kâhin 950000
+    BEKLENEN k1:cari:E:gecikmis: elle 0 ≠ kâhin 950000
+    BEKLENEN k1:takvim:hareket:eo: elle "yok" ≠ kâhin {"amount": 900000, "cari": "E", "days": -47, "direction": "in", "dueDate": "2026-10-16", "label": "Tahsil Edilecek Borç", "person": "Ev Sahibi Kira", "state": "overdue"}
+    BEKLENEN k1:vadeTakip:hareket:eo: elle "yok" ≠ kâhin {"amount": 900000, "date": "2026-10-16", "direction": "in"}
+    BEKLENEN k1:projeksiyon:hareket:eo: elle "yok" ≠ kâhin {"amount": 900000, "date": "2026-10-16", "direction": "in"}
+    BEKLENEN k1:cari:P:bakiye: elle 0 ≠ kâhin 900000
+    BEKLENEN k1:takvim:hareket:po: elle "yok" ≠ kâhin {"amount": 900000, "cari": "P", "days": -47, "direction": "in", "dueDate": "2026-10-16", "label": "Tahsil Edilecek Borç", "person": "Pınar Kira Aşan", "state": "overdue"}
+    BEKLENEN k1:cari:B:bakiye: elle 200000 ≠ kâhin 700000
+    BEKLENEN k1:cari:B:gecikmis: elle 200000 ≠ kâhin 700000
+    BEKLENEN k1:takvim:hareket:bo: elle "yok" ≠ kâhin {"amount": 500000, "cari": "B", "days": -43, "direction": "in", "dueDate": "2026-10-20", "label": "Tahsil Edilecek Borç", "person": "Bora Aynı Gün", "state": "overdue"}
+    BEKLENEN k1:fatura:GA:acik: elle 150000 ≠ kâhin 0
+    BEKLENEN k1:cari:G:bakiye: elle -150000 ≠ kâhin 250000
+    BEKLENEN k1:takvim:hareket:go: elle "yok" ≠ kâhin {"amount": 250000, "cari": "G", "days": -27, "direction": "in", "dueDate": "2026-11-05", "label": "Tahsil Edilecek Borç", "person": "Gül Geriye Tarihli Alış", "state": "overdue"}
+    BEKLENEN adim:mo:durum: elle "ret" ≠ kâhin "ok"
+    BEKLENEN adim:mo:neden: elle "G9" ≠ kâhin "ANAHTAR YOK"
+    BEKLENEN k1:cari:M:bakiye: elle 0 ≠ kâhin 100000
+    BEKLENEN adim:to:durum: elle "ret" ≠ kâhin "ok"
+    BEKLENEN adim:to:neden: elle "G9" ≠ kâhin "ANAHTAR YOK"
+    BEKLENEN k1:fatura:TA:acik: elle 200000 ≠ kâhin 0
+    BEKLENEN k1:cari:T:bakiye: elle -200000 ≠ kâhin 0
+    BEKLENEN adim:dm:durum: elle "ret" ≠ kâhin "ok"
+    BEKLENEN adim:dm:neden: elle "S-PG-1" ≠ kâhin "ANAHTAR YOK"
+    BEKLENEN k1:kasa: elle -3000000 ≠ kâhin -3350000
+ÇÖKTÜ gp02-c5c-gider-odemesi-duzelt-sil-kilit.json Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc35-a/eski/test/bagimsiz/cari/model.py", line 7768, in <module>
+    sys.exit(main(sys.argv))
+             ~~~~^^^^^^^^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc35-a/eski/test/bagimsiz/cari/model.py", line 7763, in main
+    sys.stdout.write(json.dumps(Model(senaryo, mut, kural).kos(), ensure_ascii=False, indent=2, sort_keys=True) + "\n")
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc35-a/eski/test/bagimsiz/cari/model.py", line 7569, in kos
+    fn = getattr(self, islem)
+AttributeError: 'Model' object has no attribute 'odeme_duzenle'. Did you mean: 'hareket_duzenle'?
+
+ÇÖKTÜ gp03-c5c-gider-odemesi-karsiligini-yaz.json Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc35-a/eski/test/bagimsiz/cari/model.py", line 7768, in <module>
+    sys.exit(main(sys.argv))
+             ~~~~^^^^^^^^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc35-a/eski/test/bagimsiz/cari/model.py", line 7763, in main
+    sys.stdout.write(json.dumps(Model(senaryo, mut, kural).kos(), ensure_ascii=False, indent=2, sort_keys=True) + "\n")
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc35-a/eski/test/bagimsiz/cari/model.py", line 7569, in kos
+    fn = getattr(self, islem)
+AttributeError: 'Model' object has no attribute 'karsiligini_yaz'
+

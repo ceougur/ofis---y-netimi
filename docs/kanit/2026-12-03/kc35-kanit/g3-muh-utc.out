@@ -1,0 +1,8 @@
+senaryo 171 (eski kopyanın bütün elle + rastgele senaryoları, her dal); fark 4
+  İ15-2 S-PG-9 = B (devir bilgi satırı — yeni anahtar)                             1
+  İ15-4 S-KLDK-1 (Kilidi Aç reddinin neden metni — kod KILIDI_AC_DUZELTME_FISI aynı) 3
+# tests 171
+# pass 171
+# fail 0
+
+[kanit] kc35-g3-muh-utc: GEÇTİ · çıkış 0 · 171/171 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 6974d26 +1 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4
