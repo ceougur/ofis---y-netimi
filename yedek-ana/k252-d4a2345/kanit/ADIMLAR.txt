@@ -55,3 +55,19 @@
 20:35 d4a2345-surucu-calisma-4 çıkış 0 · [kanit] d4a2345-surucu-calisma-4: GEÇTİ (8 atlanan/todo) · çıkış 0 · 2474/2482 geçti, 0 başarısız, 0 iptal, 8 atlanan
 20:35 PARÇA SC4 bitti
 20:35 BITTI SC3 SC4
+20:50 PARÇA P8a başladı · yük 2.52 4.07 4.71
+21:04 d4a2345-tam-P8a çıkış 0 · [kanit] d4a2345-tam-P8a: GEÇTİ · çıkış 0 · 1836/1836 geçti, 0 başarısız, 0 iptal, 0 atlanan
+21:04 PARÇA P8a bitti
+21:04 YÜK YÜKSEK (4.17 3.96 4.20) — ERTELENDİ: P8b
+21:05 PARÇA P8b başladı · yük 2.58 3.57 4.06
+21:27 d4a2345-tam-P8b çıkış 0 · [kanit] d4a2345-tam-P8b: GEÇTİ · çıkış 0 · 1569/1569 geçti, 0 başarısız, 0 iptal, 0 atlanan
+21:27 PARÇA P8b bitti
+21:27 BITTI P8b
+21:27 YÜK YÜKSEK (4.64 4.32 4.48) — ERTELENDİ: P8c
+21:34 PARÇA P8c başladı · yük 2.69 3.63 4.17
+21:55 d4a2345-tam-P8c çıkış 0 · [kanit] d4a2345-tam-P8c: GEÇTİ · çıkış 0 · 1998/1998 geçti, 0 başarısız, 0 iptal, 0 atlanan
+21:55 PARÇA P8c bitti
+21:55 PARÇA P8d başladı · yük 1.29 2.38 3.26
+22:20 d4a2345-tam-P8d çıkış 0 · [kanit] d4a2345-tam-P8d: GEÇTİ · çıkış 0 · 1616/1616 geçti, 0 başarısız, 0 iptal, 0 atlanan
+22:20 PARÇA P8d bitti
+22:20 BITTI P8c P8d

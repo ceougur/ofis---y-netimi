@@ -9,3 +9,14 @@
 20:48 se2a-kahin-cari-U-go çıkış 0 · # skipped 0 # todo 0 
 20:48 PARÇA CK-U bitti
 20:48 YÜK YÜKSEK (4.60 4.72 4.96) — ERTELENDİ: CK-I KB-U KB-I
+21:04 YÜK YÜKSEK (4.17 3.96 4.20) — ERTELENDİ: CK-I KB-U KB-I
+21:27 YÜK YÜKSEK (4.64 4.32 4.48) — ERTELENDİ: CK-I KB-U KB-I
+22:20 PARÇA CK-I başladı · yük 0.88 1.31 1.74
+22:33 se2a-kahin-cari-I çıkış 0 · [kanit] se2a-kahin-cari-I: GEÇTİ · çıkış 0 · 29777/29777 geçti, 0 başarısız, 0 iptal, 0 atlanan
+22:33 se2a-kahin-cari-I-go çıkış 0 · # skipped 0 # todo 0 
+22:33 PARÇA CK-I bitti
+22:33 PARÇA KB-U başladı · yük 1.16 1.07 1.35
+22:51 se2a-birlesik-kahin-cari-U çıkış 0 · [kanit] se2a-birlesik-kahin-cari-U: GEÇTİ · çıkış 0 · 29777/29777 geçti, 0 başarısız, 0 iptal, 0 atlanan
+22:51 se2a-birlesik-kahin-defter-U çıkış 0 · [kanit] se2a-birlesik-kahin-defter-U: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan
+22:51 PARÇA KB-U bitti
+22:51 PARÇA KB-I başladı · yük 3.80 3.19 2.30
