@@ -135,6 +135,25 @@ try {
   await must("ikinci kullanıcı", api("POST", "/api/admin/users", { username: "ikinci", name: "İkinci Kişi", role: "admin", password: PASS2, mustChangePassword: false }));
   await page.goto(`${BASE}/`, { waitUntil: "load" });
   await page.waitForSelector(".dynamic-table tbody tr", { timeout: 20000 });
+
+  // (a0) GERÇEK sessiz ofis: sayfa yeni açıldı, bu sekmeye kimlikli hiçbir olay gelmedi (kurulumun olayları sayfa açılmadan önceydi; ikinci kullanıcı henüz yok) —
+  // tarayıcının "son alınan olay"ı boş. Önceden planlı yenileme kimliksiz bağlanıyor, sunucu "kaçırılanı bilmiyorum" diyor, ekranlar eşitleniyordu (F2'nin kökü).
+  console.log(`\n■ (a0) Sessiz ofis, sayfa yeni açıldı (hiç olay almadı): bağlantı ömrü ${LIFE_MS / 1000} sn; 10 sn`);
+  await pause(1000);
+  const start0 = await counters();
+  const mark0 = Date.now();
+  await pause(10000);
+  const end0 = await counters();
+  const hello0 = end0.hello.slice(start0.hello.length);
+  const resync0 = end0.resync - start0.resync;
+  const window0 = requests.filter(item => item.at >= mark0);
+  const reloads0 = window0.filter(item => RELOAD_PATHS.test(item.path));
+  console.log(`    yenilemeler (hello, resumed): ${JSON.stringify(hello0)} · pencere içindeki istekler: ${byPath(window0)}`);
+  ok(hello0.length >= 2, `(a0) planlı yenileme sayısı ${hello0.length} (≥ 2)`);
+  ok(resync0 === 0 && hello0.every(Boolean), `(a0) eşitleme (live:resync) ${resync0} (beklenen 0); her yenileme kaldığı yerden: ${hello0.every(Boolean)}`);
+  ok(reloads0.length === 0, `(a0) yenilemeden doğan Anlık Durum / Takvim / ekran isteği ${reloads0.length} (beklenen 0)${reloads0.length ? `: ${byPath(reloads0)}` : ""}`);
+  console.log(`    F2 TABLOSU (a0): neden = planlı yenileme ×${hello0.length}, sekme hiç olay almadı · eşitleme ${resync0} · istek (yenileme kaynaklı) ${reloads0.length} · bütün istekler ${window0.length}`);
+
   const context2 = await newContext();
   const page2 = await context2.newPage();
   page2.setDefaultTimeout(15000);
