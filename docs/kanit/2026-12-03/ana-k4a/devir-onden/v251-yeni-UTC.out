@@ -1,0 +1,17 @@
+MOD yeni · kod /dev/shm/sa-k4a · sürüm ? · TZ UTC · bugün 2026-11-10T12:00:00+03:00 · veri /dev/shm/k4a-v251-veri-UTC-yeni · kilit (başta) 2025-12-31 · etkin fiş [{"id":"lv-e60f8f92-fa06-4140-8e0d-d9c6c6c4bb64","no":"2026-1","date":"2026-01-01"}]
+4) [yeni] devir ön izlemesi (2.5.1'den gelen veri: kilit 31.03.2026, fiş 01.01.2026 etkin)
+  ÖN İZLEME (kilit 2025-12-31) durum done · durdurur: kural-farki-fis-yeni-yilda
+    [kural-farki-fis-yeni-yilda] Kural Farkı Fişi Yeni Yılda
+      neOldu: Kural Farkı Düzeltme Fişi Fiş 2026-000001 (01.01.2026, 22.300,00 TL) yeni yılın içinde yazılmış; düzelttiği fark 2025 ve öncesindeki kayıtlara ait.
+      adım 1: Yönetim › Sistem › Kural Farkı Düzeltme'de bu fişi Ters Kaydet ile geri alın.
+      adım 2: Yönetim › Sistem › Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.12.2025 yazıp Kilitle'yi seçin (kilit geriye alınır).
+      adım 3: Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde ön izlemedeki fişi kaydedin (tarihi 31.12.2025, tutarı 22.300,00 TL).
+      adım 4: Dönem Kilidi'nde yeniden Son Kapalı Gün (Dahil) alanına 31.12.2025 yazıp Kilitle'yi seçin.
+      adım 5: Dondurma bitince Ön İzleme'yi yeniden başlatın.
+5) [yeni] iletinin 1. adımı Ters Kaydet (kilit 2025-12-31): 200  · {"voucher":{"id":"lv-4ef7de54-cd8c-4505-a0b1-ae235147b285","year":2026,"no":2,"noText":"Fiş 2026-000002","date":"2026-01-01","type":"reversal","typeLabel":"Ters Kayıt Fişi","cls":"ordinary","description":"Ters kayıt: Fiş 2026-000001","source":"Kural Farkı Düzeltme","requestKey":"api:ana-v251-yeni-3206-000001","reversalOf":"lv-e60f8f92-fa06-4140-8e0d-d9c6c6c4bb64","reversedBy":"","totalMinor":2230000,"lineCount":3,"cr
+6) [yeni] S-KLDK-1 = A: kilit fişin düzelttiği güne (fiş etkin)
+  PUT kilit 2025-12-31: 200  → kilit 2025-12-31
+7) [yeni] Ters Kaydet (kilit 2025-12-31): 409 voucher-reversed · {"ok":false,"error":"Fiş 2026-000001 zaten ters kaydedildi.","code":"voucher-reversed","refId":"lv-4ef7de54-cd8c-4505-a0b1-ae235147b285"}
+  PUT kilit 2025-12-30: 200  → kilit 2025-12-30
+8) [yeni] Kural Farkı ön izleme: disabled false · tarih 2025-12-31 · tutar 2230000
+bitti

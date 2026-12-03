@@ -1,0 +1,388 @@
+(node:23384) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:23384) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ ön koşul: kilit 31.12.2025 (2025-12-31)
+  ✓ ön koşul: Kural Farkı Düzeltme Fişi Fiş 2026-000001 2026-01-01 (22300 TL)
+
+■ Kilitle 31.03.2026 (ileri) → kabul; Kilidi Kaldır PASİF, neden yazısında fişin DÜZELTTİĞİ dönem (31.12.2025 ve öncesi) ve en erken gün
+(node:23384) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ bildirim: 31.03.2026 ve öncesi kilitlendi.×
+  ✓ veri tabanı: kilit 2026-03-31
+  ✓ Kilidi Kaldır pasif
+  neden: Kilidi Kaldır kullanılamıyor: Fiş 2026-000001 (01.01.2026, 22.300,00 TL) numaralı Kural Farkı Düzeltme Fişi kilitli dönemin (31.03.2026 ve öncesi) Kural Değişikliği Farkını düzeltiyor. Kilit kaldırılırsa kilitli dönem yeniden donar ve aynı fark ikinci bir fişle yeniden düzeltilebilir; fark iki kez sayılır, defter tutmaz. Yapılacaklar: (1) Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden fişi Ters Kaydet ile geri alın. (2) Sonra Dönem Kilidi'nde Kilidi Kaldır'ı seçin. Gidilecek yer: Yönetim › Sistem › Kural Farkı Düzeltme Fişi.
+  ✗ dönem fişin düzelttiği gün (şimdiki kilit değil)
+  ✗ en erken gün yazıda
+  ✗ üç adım yazıda
+
+■ Kural Farkı Düzeltme: fiş kilitli dönemde → Ters Kaydet PASİF, nedeni görünür (önce kilidi 31.12.2025'e alın)
+  ✗ Ters Kaydet pasif
+  ✗ beklenmeyen hata: locator.textContent: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible)').locator('[data-rule-diff-reverse-why]')[22m
+
+    at /dev/shm/sa-k4a/test/e2e/senaryo-kilit4a-252.mjs:145:74
+    at async step (/dev/shm/sa-k4a/test/e2e/senaryo-kilit4a-252.mjs:60:5)
+    at async file:///dev/shm/sa-k4a/test/e2e/senaryo-kilit4a-252.mjs:141:3
+
+■ Kilitle 31.01.2026 (fişin düzelttiği günden sonra) → KABUL; fiş yerinde, ikinci fiş yok
+  ✗ beklenmeyen hata: page.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#adm-period-save')[22m
+[2m    - locator resolved to <button title="" type="submit" class="hof-button" id="adm-period-save">Kilitle</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <td>10.11.2025</td> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - <td>02.01.2025</td> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m  2 × retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m      - waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <p class="hof-eyebrow">DÖNEM KİLİDİ VE MUTABAKAT</p> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m  14 × retrying click action[22m
+[2m       - waiting 500ms[22m
+[2m       - waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <td>10.11.2025</td> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+[2m       - waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <td>02.01.2025</td> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+[2m       - waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <p class="hof-eyebrow">DÖNEM KİLİDİ VE MUTABAKAT</p> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+[2m       - waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <p class="hof-eyebrow">DÖNEM KİLİDİ VE MUTABAKAT</p> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m  - retrying click action[22m
+[2m    - waiting 500ms[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - <td>10.11.2025</td> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m  - retrying click action[22m
+[2m    - waiting 500ms[22m
+
+    at lockFromScreen (/dev/shm/sa-k4a/test/e2e/senaryo-kilit4a-252.mjs:87:14)
+    at async file:///dev/shm/sa-k4a/test/e2e/senaryo-kilit4a-252.mjs:161:17
+    at async step (/dev/shm/sa-k4a/test/e2e/senaryo-kilit4a-252.mjs:60:5)
+    at async file:///dev/shm/sa-k4a/test/e2e/senaryo-kilit4a-252.mjs:160:3
+
+■ Kilitle 30.11.2025 (düzelttiği günün öncesi) → RET; ileti kartta kalır (31.12.2025 ve öncesi + üç adım), kilit değişmez
+  ✗ beklenmeyen hata: page.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#adm-period-save')[22m
+[2m    - locator resolved to <button title="" type="submit" class="hof-button" id="adm-period-save">Kilitle</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <td>10.11.2025</td> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - <td>02.01.2025</td> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m  2 × retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m      - waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <p class="hof-eyebrow">DÖNEM KİLİDİ VE MUTABAKAT</p> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m  14 × retrying click action[22m
+[2m       - waiting 500ms[22m
+[2m       - waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <td>10.11.2025</td> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+[2m       - waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <td>02.01.2025</td> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+[2m       - waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <p class="hof-eyebrow">DÖNEM KİLİDİ VE MUTABAKAT</p> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+[2m       - waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <p class="hof-eyebrow">DÖNEM KİLİDİ VE MUTABAKAT</p> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m  - retrying click action[22m
+[2m    - waiting 500ms[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - <td>10.11.2025</td> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m  - retrying click action[22m
+[2m    - waiting 500ms[22m
+
+    at lockFromScreen (/dev/shm/sa-k4a/test/e2e/senaryo-kilit4a-252.mjs:87:14)
+    at async file:///dev/shm/sa-k4a/test/e2e/senaryo-kilit4a-252.mjs:169:17
+    at async step (/dev/shm/sa-k4a/test/e2e/senaryo-kilit4a-252.mjs:60:5)
+    at async file:///dev/shm/sa-k4a/test/e2e/senaryo-kilit4a-252.mjs:168:3
+
+■ Adım 1: Kilitle 31.12.2025 (fişin düzelttiği gün) → KABUL; ret yazısı kalkar
+  ✗ beklenmeyen hata: page.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#adm-period-save')[22m
+[2m    - locator resolved to <button title="" type="submit" class="hof-button" id="adm-period-save">Kilitle</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <td>10.11.2025</td> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - <td>02.01.2025</td> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m  2 × retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m      - waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <p class="hof-eyebrow">DÖNEM KİLİDİ VE MUTABAKAT</p> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m  14 × retrying click action[22m
+[2m       - waiting 500ms[22m
+[2m       - waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <td>10.11.2025</td> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+[2m       - waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <td>02.01.2025</td> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+[2m       - waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <p class="hof-eyebrow">DÖNEM KİLİDİ VE MUTABAKAT</p> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+[2m       - waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <p class="hof-eyebrow">DÖNEM KİLİDİ VE MUTABAKAT</p> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m  - retrying click action[22m
+[2m    - waiting 500ms[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - <td>10.11.2025</td> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m  - retrying click action[22m
+[2m    - waiting 500ms[22m
+
+    at lockFromScreen (/dev/shm/sa-k4a/test/e2e/senaryo-kilit4a-252.mjs:87:14)
+    at async file:///dev/shm/sa-k4a/test/e2e/senaryo-kilit4a-252.mjs:189:17
+    at async step (/dev/shm/sa-k4a/test/e2e/senaryo-kilit4a-252.mjs:60:5)
+    at async file:///dev/shm/sa-k4a/test/e2e/senaryo-kilit4a-252.mjs:188:3
+
+■ Adım 2: Kural Farkı Düzeltme → Ters Kaydet (etkin; onay metni fişin kendi tarihi 01.01.2026) → ters kayıt 01.01.2026 (veri tabanı)
+  ✗ beklenmeyen hata: page.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#adm-rule-diff-open')[22m
+[2m    - locator resolved to <button type="button" id="adm-rule-diff-open" class="hof-button hof-button-ghost">Kural Farkı Düzeltme</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <div class="hof-modal-body">…</div> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - <td>Cari (borç yaz)</td> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m  2 × retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m      - waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <p class="hof-eyebrow">DÖNEM KİLİDİ VE MUTABAKAT</p> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m  14 × retrying click action[22m
+[2m       - waiting 500ms[22m
+[2m       - waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <div class="hof-modal-body">…</div> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+[2m       - waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <td>Cari (borç yaz)</td> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+[2m       - waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <p class="hof-eyebrow">DÖNEM KİLİDİ VE MUTABAKAT</p> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+[2m       - waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <p class="hof-eyebrow">DÖNEM KİLİDİ VE MUTABAKAT</p> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m  - retrying click action[22m
+[2m    - waiting 500ms[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+
+    at openRuleDiff (/dev/shm/sa-k4a/test/e2e/senaryo-kilit4a-252.mjs:98:14)
+    at /dev/shm/sa-k4a/test/e2e/senaryo-kilit4a-252.mjs:196:11
+    at step (/dev/shm/sa-k4a/test/e2e/senaryo-kilit4a-252.mjs:60:11)
+    at /dev/shm/sa-k4a/test/e2e/senaryo-kilit4a-252.mjs:195:9
+
+■ Adım 3: Kilitle 30.11.2025 → KABUL; Kural Farkı Düzeltme farkı yeni fişle öneriyor (22.300,00)
+  ✗ beklenmeyen hata: page.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#adm-period-save')[22m
+[2m    - locator resolved to <button title="" type="submit" class="hof-button" id="adm-period-save">Kilitle</button>[22m
+[2m  - attempting click action[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - <td>02.01.2025</td> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m  - retrying click action[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - <td>10.11.2025</td> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m  - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - <td>02.01.2025</td> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m  2 × retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m      - waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <p class="hof-eyebrow">DÖNEM KİLİDİ VE MUTABAKAT</p> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m  14 × retrying click action[22m
+[2m       - waiting 500ms[22m
+[2m       - waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <td>10.11.2025</td> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+[2m       - waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <td>02.01.2025</td> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+[2m       - waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <p class="hof-eyebrow">DÖNEM KİLİDİ VE MUTABAKAT</p> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+[2m       - waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <p class="hof-eyebrow">DÖNEM KİLİDİ VE MUTABAKAT</p> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m  - retrying click action[22m
+[2m    - waiting 500ms[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - <td>10.11.2025</td> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m  - retrying click action[22m
+[2m    - waiting 500ms[22m
+
+    at lockFromScreen (/dev/shm/sa-k4a/test/e2e/senaryo-kilit4a-252.mjs:87:14)
+    at async file:///dev/shm/sa-k4a/test/e2e/senaryo-kilit4a-252.mjs:223:17
+    at async step (/dev/shm/sa-k4a/test/e2e/senaryo-kilit4a-252.mjs:60:5)
+    at async file:///dev/shm/sa-k4a/test/e2e/senaryo-kilit4a-252.mjs:222:3
+  ✓ sayfa hatası yok
+
+BAŞARISIZ: 6 denetim geçti, 10 başarısız.
+
+# tests 16
+# pass 6
+# fail 10
+
+[kanit] başarısız testler (10):
+  ✖ dönem fişin düzelttiği gün (şimdiki kilit değil)
+  ✖ en erken gün yazıda
+  ✖ üç adım yazıda
+  ✖ Ters Kaydet pasif
+  ✖ beklenmeyen hata: locator.textContent: Timeout 30000ms exceeded.
+  ✖ beklenmeyen hata: page.click: Timeout 30000ms exceeded.
+  ✖ beklenmeyen hata: page.click: Timeout 30000ms exceeded.
+  ✖ beklenmeyen hata: page.click: Timeout 30000ms exceeded.
+  ✖ beklenmeyen hata: page.click: Timeout 30000ms exceeded.
+  ✖ beklenmeyen hata: page.click: Timeout 30000ms exceeded.
+
+[kanit] k4a-e2e-eski-UTC: BAŞARISIZ (çıkış 1; 10 başarısız, 0 iptal) · çıkış 1 · 6/16 geçti, 10 başarısız, 0 iptal, 0 atlanan · commit 7295b58 +1 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4

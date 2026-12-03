@@ -1,0 +1,32 @@
+{
+  "ad": "k4a-ci-kapi-UTC",
+  "komut": "node --disable-warning=ExperimentalWarning --test test/ci-kapi-listesi.test.mjs",
+  "commit": "4e485d555b2d11019079223fe2752cda4b292a4f",
+  "dal": "claude/epic-thompson-w0lc2l",
+  "kirli": 3,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T12:06:54.462Z",
+  "sure_sn": 0.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 4,
+    "gecen": 4,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-k4a/kanit/2026-12-03/k4a-ci-kapi-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi",
+  "ham_cikti_sha256": "8c98526a719a7eab81a454e3fc81b9009cd35e577c40d52e2ccc41c170ae6181",
+  "ham_cikti_bayt": 1816
+}

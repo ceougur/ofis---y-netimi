@@ -1,0 +1,34 @@
+kod /dev/shm/k4a-eski · veri /dev/shm/k4a-hiz-verib-2 · yük (başta) 1.25 1.89 1.76
+(node:31130) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+veri: 1484 cari, 102295 cari satırı, 0 fiş (0 kural farkı düzeltme) · kilit -
+tur 1 · yük 1.30 1.85 1.75
+  PUT ileri 2026-03-31: 200 · 5005.5 ms · olay döngüsü en çok 12.1 ms · kilit 2026-03-31
+(node:31130) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  GET kilit kartı: 200 · 4 ms · olay döngüsü en çok 0 ms · kilit 2026-03-31
+  PUT geri 2026-01-31: 200 · 3012.9 ms · olay döngüsü en çok 7.2 ms · kilit 2026-01-31
+  GET kilit kartı: 200 · 4.4 ms · olay döngüsü en çok 0 ms · kilit 2026-01-31
+  PUT kaldır: 200 · 727.7 ms · olay döngüsü en çok 7.6 ms · kilit -
+  GET kilit kartı (kilitsiz): 200 · 2.6 ms · olay döngüsü en çok 0 ms · kilit -
+tur 2 · yük 1.32 1.84 1.74
+(node:31130) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  PUT ileri 2026-03-31: 200 · 5004.3 ms · olay döngüsü en çok 11.2 ms · kilit 2026-03-31
+(node:31130) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  GET kilit kartı: 200 · 3.2 ms · olay döngüsü en çok 0 ms · kilit 2026-03-31
+  PUT geri 2026-01-31: 200 · 3234.5 ms · olay döngüsü en çok 7.3 ms · kilit 2026-01-31
+  GET kilit kartı: 200 · 4.2 ms · olay döngüsü en çok 0 ms · kilit 2026-01-31
+  PUT kaldır: 200 · 928.8 ms · olay döngüsü en çok 11.1 ms · kilit -
+  GET kilit kartı (kilitsiz): 200 · 2 ms · olay döngüsü en çok 0 ms · kilit -
+tur 3 · yük 1.39 1.83 1.74
+  PUT ileri 2026-03-31: 200 · 5005 ms · olay döngüsü en çok 29.4 ms · kilit 2026-03-31
+(node:31130) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  GET kilit kartı: 200 · 2.4 ms · olay döngüsü en çok 0 ms · kilit 2026-03-31
+  PUT geri 2026-01-31: 200 · 3383 ms · olay döngüsü en çok 15.7 ms · kilit 2026-01-31
+  GET kilit kartı: 200 · 2.8 ms · olay döngüsü en çok 0 ms · kilit 2026-01-31
+  PUT kaldır: 200 · 855.9 ms · olay döngüsü en çok 8.9 ms · kilit -
+  GET kilit kartı (kilitsiz): 200 · 2.5 ms · olay döngüsü en çok 0 ms · kilit -
+yük (sonda) 1.37 1.81 1.73

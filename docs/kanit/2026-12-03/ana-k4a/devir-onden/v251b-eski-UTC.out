@@ -1,0 +1,8 @@
+MOD eski · kod /dev/shm/k4a-v251 · TZ UTC · kilit (başta) 2025-12-31 · etkin fiş []
+1) [2.5.1] fiş: 200 · 2026-01-01 · tutar 2230000
+   [2.5.1] defter 1–5 farkı (fişten sonra): {}
+2) [2.5.1] kilidi fişin düzelttiği günün (31.12.2025) ÖNCESİNE al: 30.11.2025
+  PUT kilit 2025-11-30: 200  → kilit 2025-11-30
+   [2.5.1] defter 1–5 farkı: {} · etkin fiş ["2026-1 2026-01-01"]
+   [2.5.1] Kural Farkı ön izleme: disabled true rule-diff-nothing · tarih 2025-12-01 · tutar 0
+bitti (veri bırakıldı)

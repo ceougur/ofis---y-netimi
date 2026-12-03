@@ -1,0 +1,32 @@
+kod /dev/shm/k4a-eski · veri /dev/shm/k4a-hiz-veri-4 · yük (başta) 2.08 1.75 1.54
+(node:28954) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+veri: 1484 cari, 102295 cari satırı, 0 fiş (0 kural farkı düzeltme) · kilit -
+tur 1 · yük 1.87 1.72 1.54
+  PUT ileri 2026-03-31: 200 · 5006.6 ms · olay döngüsü en çok 12.9 ms · kilit 2026-03-31
+(node:28954) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  GET kilit kartı: 200 · 3.8 ms · olay döngüsü en çok 0 ms · kilit 2026-03-31
+  PUT geri 2026-01-31: 200 · 3363.6 ms · olay döngüsü en çok 10.5 ms · kilit 2026-01-31
+  GET kilit kartı: 200 · 3.7 ms · olay döngüsü en çok 0 ms · kilit 2026-01-31
+  PUT kaldır: 200 · 606.4 ms · olay döngüsü en çok 7.3 ms · kilit -
+  GET kilit kartı (kilitsiz): 200 · 2.5 ms · olay döngüsü en çok 0 ms · kilit -
+tur 2 · yük 1.75 1.70 1.54
+  PUT ileri 2026-03-31: 200 · 5003.7 ms · olay döngüsü en çok 12.5 ms · kilit 2026-03-31
+(node:28954) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  GET kilit kartı: 200 · 2.8 ms · olay döngüsü en çok 0 ms · kilit 2026-03-31
+  PUT geri 2026-01-31: 200 · 3450.1 ms · olay döngüsü en çok 6 ms · kilit 2026-01-31
+  GET kilit kartı: 200 · 1.9 ms · olay döngüsü en çok 0 ms · kilit 2026-01-31
+  PUT kaldır: 200 · 859.6 ms · olay döngüsü en çok 7.9 ms · kilit -
+  GET kilit kartı (kilitsiz): 200 · 2.4 ms · olay döngüsü en çok 0 ms · kilit -
+tur 3 · yük 1.63 1.67 1.53
+  PUT ileri 2026-03-31: 200 · 5002 ms · olay döngüsü en çok 13 ms · kilit 2026-03-31
+(node:28954) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  GET kilit kartı: 200 · 2.3 ms · olay döngüsü en çok 0 ms · kilit 2026-03-31
+  PUT geri 2026-01-31: 200 · 3201.8 ms · olay döngüsü en çok 8.6 ms · kilit 2026-01-31
+  GET kilit kartı: 200 · 2.4 ms · olay döngüsü en çok 0 ms · kilit 2026-01-31
+  PUT kaldır: 200 · 761.9 ms · olay döngüsü en çok 6.8 ms · kilit -
+  GET kilit kartı (kilitsiz): 200 · 2.4 ms · olay döngüsü en çok 0 ms · kilit -
+yük (sonda) 1.56 1.66 1.53

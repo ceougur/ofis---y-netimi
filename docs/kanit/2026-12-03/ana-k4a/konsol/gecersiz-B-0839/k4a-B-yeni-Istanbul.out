@@ -1,0 +1,32 @@
+(node:24514) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24514) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+bugün 2026-11-10 kilit 2025-12-31 koşular 1:freeze/done/2025-12-31/2.4.9
+fis: 200 Fiş 2026-000001 tarih 2026-01-01 tutar 22300 (kilit 2025-12-31)
+   fişler: 2026-1 2026-01-01 22300 ters=- «Kural Değişikliği Farkı (Kilitli Dönem: 31.12.2025 ve Öncesi)» · defter farkı []
+(node:24514) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+kilit 2026-03-31: 200  → kilit 2026-03-31
+   fişler: 2026-1 2026-01-01 22300 ters=- «Kural Değişikliği Farkı (Kilitli Dönem: 31.12.2025 ve Öncesi)» · defter farkı []
+bak: kilit 2026-03-31 Kural Farkı yazılabilir false rule-diff-nothing 0 · kart unlock {"allowed":false,"reason":"Fiş 2026-000001 (01.01.2026, 22.300,00 TL) numaralı Kural Farkı Düzeltme Fişi kilitli dönemin (31.12.2025 ve öncesi) Kural Değişikliği Farkını düzeltiyor. Kilit kaldırılırsa fişin düzelttiği dönem yeniden donar ve aynı fark ikinci bir fişle yeniden düzeltilebilir; fark iki
+   fişler: 2026-1 2026-01-01 22300 ters=- «Kural Değişikliği Farkı (Kilitli Dönem: 31.12.2025 ve Öncesi)» · defter farkı []
+kilit 2026-01-31: 200  → kilit 2026-01-31
+   fişler: 2026-1 2026-01-01 22300 ters=- «Kural Değişikliği Farkı (Kilitli Dönem: 31.12.2025 ve Öncesi)» · defter farkı []
+bak: kilit 2026-01-31 Kural Farkı yazılabilir false rule-diff-nothing 0 · kart unlock {"allowed":false,"reason":"Fiş 2026-000001 (01.01.2026, 22.300,00 TL) numaralı Kural Farkı Düzeltme Fişi kilitli dönemin (31.12.2025 ve öncesi) Kural Değişikliği Farkını düzeltiyor. Kilit kaldırılırsa fişin düzelttiği dönem yeniden donar ve aynı fark ikinci bir fişle yeniden düzeltilebilir; fark iki
+   fişler: 2026-1 2026-01-01 22300 ters=- «Kural Değişikliği Farkı (Kilitli Dönem: 31.12.2025 ve Öncesi)» · defter farkı []
+kilit 2025-12-31: 200  → kilit 2025-12-31
+   fişler: 2026-1 2026-01-01 22300 ters=- «Kural Değişikliği Farkı (Kilitli Dönem: 31.12.2025 ve Öncesi)» · defter farkı []
+bak: kilit 2025-12-31 Kural Farkı yazılabilir false rule-diff-nothing 0 · kart unlock {"allowed":false,"reason":"Fiş 2026-000001 (01.01.2026, 22.300,00 TL) numaralı Kural Farkı Düzeltme Fişi kilitli dönemin (31.12.2025 ve öncesi) Kural Değişikliği Farkını düzeltiyor. Kilit kaldırılırsa fişin düzelttiği dönem yeniden donar ve aynı fark ikinci bir fişle yeniden düzeltilebilir; fark iki
+   fişler: 2026-1 2026-01-01 22300 ters=- «Kural Değişikliği Farkı (Kilitli Dönem: 31.12.2025 ve Öncesi)» · defter farkı []
+ters Fiş 2026-000001: 200 2026-01-01 
+   fişler: 2026-1 2026-01-01 22300 ters=2026-01-01 «Kural Değişikliği Farkı (Kilitli Dönem: 31.12.2025 ve Öncesi)» · defter farkı ["500: -11900↔0","519: -4000↔-26300"]
+kilit 2025-11-30: 200  → kilit 2025-11-30
+   fişler: 2026-1 2026-01-01 22300 ters=2026-01-01 «Kural Değişikliği Farkı (Kilitli Dönem: 31.12.2025 ve Öncesi)» · defter farkı ["500: -11900↔0","519: -4000↔-26300"]
+bak: kilit 2025-11-30 Kural Farkı yazılabilir true  22300 · kart unlock {"allowed":true}
+   fişler: 2026-1 2026-01-01 22300 ters=2026-01-01 «Kural Değişikliği Farkı (Kilitli Dönem: 31.12.2025 ve Öncesi)» · defter farkı ["500: -11900↔0","519: -4000↔-26300"]
+fis: 200 Fiş 2025-000001 tarih 2025-12-01 tutar 22300 (kilit 2025-11-30)
+   fişler: 2026-1 2026-01-01 22300 ters=2026-01-01 «Kural Değişikliği Farkı (Kilitli Dönem: 31.12.2025 ve Öncesi)» | 2025-1 2025-12-01 22300 ters=- «Kural Değişikliği Farkı (Kilitli Dönem: 30.11.2025 ve Öncesi)» · defter farkı []
+bak: kilit 2025-11-30 Kural Farkı yazılabilir false rule-diff-nothing 0 · kart unlock {"allowed":false,"reason":"Fiş 2025-000001 (01.12.2025, 22.300,00 TL) numaralı Kural Farkı Düzeltme Fişi kilitli dönemin (30.11.2025 ve öncesi) Kural Değişikliği Farkını düzeltiyor. Kilit kaldırılırsa fişin düzelttiği dönem yeniden donar ve aynı fark ikinci bir fişle yeniden düzeltilebilir; fark iki
+   fişler: 2026-1 2026-01-01 22300 ters=2026-01-01 «Kural Değişikliği Farkı (Kilitli Dönem: 31.12.2025 ve Öncesi)» | 2025-1 2025-12-01 22300 ters=- «Kural Değişikliği Farkı (Kilitli Dönem: 30.11.2025 ve Öncesi)» · defter farkı []
+koşular 1:freeze/done/2025-12-31/2.4.9 2:freeze/done/2026-03-31/2.5.0-defter 3:thaw/done/2026-01-31/ 4:thaw/done/2025-12-31/ 5:thaw/done/2025-11-30/

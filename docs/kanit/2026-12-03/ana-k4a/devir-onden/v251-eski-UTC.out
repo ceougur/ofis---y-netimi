@@ -1,0 +1,9 @@
+MOD eski · kod /dev/shm/k4a-v251 · sürüm ? · TZ UTC · bugün 2026-11-10T12:00:00+03:00 · veri /dev/shm/k4a-v251-veri-UTC · kilit (başta) 2025-12-31 · etkin fiş []
+1) [2.5.1] Kural Farkı ön izleme: disabled false · tarih 2026-01-01 · tutar 2230000
+   [2.5.1] fiş yazıldı: 200 · no 2026-1 · tarih 2026-01-01
+2) [2.5.1] kilit ileri
+  PUT kilit 2026-03-31: 200  → kilit 2026-03-31
+3) [2.5.1] kilidi fişin düzelttiği güne geri almayı dene
+  PUT kilit 2025-12-31: 200  → kilit 2025-12-31
+   [2.5.1] son durum: kilit 2025-12-31 · etkin fiş ["2026-1 2026-01-01"]
+bitti (veri bırakıldı)
