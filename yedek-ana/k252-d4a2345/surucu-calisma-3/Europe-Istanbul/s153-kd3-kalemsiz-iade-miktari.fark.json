@@ -1,0 +1,200 @@
+{
+ "adim_farklari": [],
+ "bekleyen_olay": 0,
+ "bugun_dal": "A",
+ "dal": "A",
+ "degismezler": {
+  "kahin_mizan_toplam_sifir": true,
+  "program_her_adimda_dengeli": true,
+  "program_her_adimda_mutabakat": true,
+  "program_mizan_toplam_sifir": true,
+  "program_mutabakat_testi": true
+ },
+ "etiketler": {
+  "F06-FINANSMAN-251": {
+   "dayanak": "kitap F-06 / M14 'finansman türü 780'; Ç7b tasarım notu §9 B-1 (BAŞ MİMAR KARARI 19.11 04:03) B-1 = B: '780 türü ve tanınmayan türün 770.90'ı 2.5.1' — programın gider türü listesinde finansman yok, 770'e düşer",
+   "is": "2.5.1 (Ç7b B-1; iş listesi B)"
+  },
+  "SURUCU-CARI-ACILIS-YOLU": {
+   "dayanak": "SÜRÜCÜ YOLU (karar değil): programda cari açılışı yalnız cari açılırken (routes/accounts.mjs POST openingBalance); sürücü cariyi açılış olayından ÖNCE başka olayla açmak zorunda kaldıysa açılış Borç / Alacak Yaz satırıdır (602.90 / 770.90)",
+   "is": "sürücü sınırı (eşleme)"
+  }
+ },
+ "olay_durumlari": {
+  "rapor": 1,
+  "yapildi": 12
+ },
+ "oz_denetim": {
+  "raporlar_ayni": true,
+  "redler_ayni": true
+ },
+ "ozet": {
+  "AYNI": 14,
+  "K": 0,
+  "OLCULEMEDI": 0,
+  "P": 0,
+  "R": 0,
+  "SINIFLANMADI": 0,
+  "SUSMA": 0,
+  "U": 0,
+  "adim_sinifsiz": 0,
+  "adim_susma": 0,
+  "ara_susma": 0
+ },
+ "raporlar": {
+  "dg": {
+   "dosya": "canli",
+   "ozet": {
+    "AYNI": 6,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0
+   },
+   "program_dengeli": true,
+   "satirlar": [
+    {
+     "alan": "ana",
+     "anahtar": "120",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ana",
+     "anahtar": "153",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ana",
+     "anahtar": "320",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ana",
+     "anahtar": "519",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "cari",
+     "anahtar": "C1",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "cari",
+     "anahtar": "T1",
+     "sinif": "AYNI"
+    }
+   ],
+   "stok_miktar": {
+    "kahin_urunler": {
+     "U1": {
+      "birim": "24000/17",
+      "deger": 19765,
+      "miktar": "14"
+     }
+    },
+    "program_basliklar": [
+     "Stok Kodu",
+     "Kalem",
+     "Tür",
+     "Kategori",
+     "Mevcut",
+     "Birim",
+     "Kritik Seviye",
+     "Birim Fiyat",
+     "Değer",
+     "Durum"
+    ],
+    "program_satirlar": [
+     [
+      "K-U2",
+      "Defter",
+      "Ürün",
+      "",
+      "0",
+      "Adet",
+      "",
+      "25,00 TL",
+      "0,00 TL",
+      "Tükendi"
+     ],
+     [
+      "K-U1",
+      "Kalem",
+      "Ürün",
+      "",
+      "14",
+      "Adet",
+      "",
+      "20,00 TL",
+      "280,00 TL",
+      ""
+     ],
+     [
+      "K-U3",
+      "Silgi",
+      "Ürün",
+      "",
+      "0",
+      "Adet",
+      "",
+      "0,00 TL",
+      "0,00 TL",
+      "Tükendi"
+     ]
+    ]
+   },
+   "tur": "degerleme",
+   "uygulanmadi": "Dönem sonu değerleme (§5) yok — yalnız stok MİKTARLARI karşılaştırıldı"
+  }
+ },
+ "redler": [],
+ "senaryo": "s153-kd3-kalemsiz-iade-miktari",
+ "son": [
+  {
+   "alan": "ana",
+   "anahtar": "120",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "ana",
+   "anahtar": "153",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "ana",
+   "anahtar": "320",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "ana",
+   "anahtar": "519",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "ana",
+   "anahtar": "600",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "ana",
+   "anahtar": "610",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "cari",
+   "anahtar": "C1",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "cari",
+   "anahtar": "T1",
+   "sinif": "AYNI"
+  }
+ ],
+ "tz": "Europe/Istanbul",
+ "uyarilar": [],
+ "uygulanamayan": []
+}

@@ -48,3 +48,10 @@
 20:31 d4a2345-surucu-calisma-2 çıkış 1 · [kanit] d4a2345-surucu-calisma-2: BAŞARISIZ (çıkış 1; 50 başarısız, 0 iptal) · çıkış 1 · 1802/1856 geçti, 50 başarısız, 0 iptal, 4 atlanan
 20:31 PARÇA SC2 bitti
 20:31 YÜK YÜKSEK (4.73 5.20 5.89) — ERTELENDİ: SC3 SC4
+20:34 PARÇA SC3 başladı · yük 2.00 3.81 5.25
+20:35 d4a2345-surucu-calisma-3 çıkış 1 · [kanit] d4a2345-surucu-calisma-3: BAŞARISIZ (çıkış 1; 78 başarısız, 0 iptal) · çıkış 1 · 2056/2140 geçti, 78 başarısız, 0 iptal, 6 atlanan
+20:35 PARÇA SC3 bitti
+20:35 PARÇA SC4 başladı · yük 2.62 3.77 5.18
+20:35 d4a2345-surucu-calisma-4 çıkış 0 · [kanit] d4a2345-surucu-calisma-4: GEÇTİ (8 atlanan/todo) · çıkış 0 · 2474/2482 geçti, 0 başarısız, 0 iptal, 8 atlanan
+20:35 PARÇA SC4 bitti
+20:35 BITTI SC3 SC4

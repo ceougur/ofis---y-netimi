@@ -4,3 +4,8 @@
 19:52 YÜK YÜKSEK (4.03 4.06 3.62) — ERTELENDİ: CK-U CK-I KB-U KB-I
 19:54 YÜK YÜKSEK (7.14 4.86 3.94) — ERTELENDİ: CK-U CK-I KB-U KB-I
 20:31 YÜK YÜKSEK (4.73 5.20 5.89) — ERTELENDİ: CK-U CK-I KB-U KB-I
+20:35 PARÇA CK-U başladı · yük 3.02 3.75 5.14
+20:48 se2a-kahin-cari-U çıkış 0 · [kanit] se2a-kahin-cari-U: GEÇTİ · çıkış 0 · 29777/29777 geçti, 0 başarısız, 0 iptal, 0 atlanan
+20:48 se2a-kahin-cari-U-go çıkış 0 · # skipped 0 # todo 0 
+20:48 PARÇA CK-U bitti
+20:48 YÜK YÜKSEK (4.60 4.72 4.96) — ERTELENDİ: CK-I KB-U KB-I

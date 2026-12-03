@@ -1,0 +1,1949 @@
+{
+ "senaryolar": 13,
+ "tz": [
+  "UTC",
+  "Europe/Istanbul"
+ ],
+ "dal": "A",
+ "program": "bu-depo",
+ "say": {
+  "AYNI": 2462,
+  "U": 12,
+  "P": 0,
+  "K": 0,
+  "R": 0,
+  "SINIFLANMADI": 0,
+  "OLCULEMEDI": 8,
+  "SUSMA": 0
+ },
+ "adimSusma": 0,
+ "araSusma": 0,
+ "susma": [],
+ "etiketSay": {},
+ "bekleyen": {
+  "D4-ARSIV (arşiv dosyası raporu)": {
+   "senaryo": 4,
+   "denetim": 7,
+   "senaryolar": [
+    "s22-devir-temel",
+    "s23-devir-pos-valor-kg6",
+    "s24-devir-eksi-stok-kg9",
+    "s25-devir-onceki-yil-kg12"
+   ]
+  },
+  "D4-DEVRI-YENILE (N-14 / M9)": {
+   "senaryo": 1,
+   "denetim": 1,
+   "senaryolar": [
+    "s45-m2-devirde-gecikmis-ayni"
+   ]
+  },
+  "D4-IKINCI-DEVIR (KD2 / KD24; S-1 aktarım)": {
+   "senaryo": 1,
+   "denetim": 1,
+   "senaryolar": [
+    "s156-kd3-zincirleme-devir-st21"
+   ]
+  },
+  "D4-M2": {
+   "senaryo": 1,
+   "denetim": 1,
+   "senaryolar": [
+    "s73-s24-devir-k-kilidi"
+   ]
+  },
+  "D4-YENI-YIL-BILANCO (KD1 / S-1 gösterimi)": {
+   "senaryo": 7,
+   "denetim": 7,
+   "senaryolar": [
+    "s21-devir-ayni-adli-iki-cari",
+    "s22-devir-temel",
+    "s23-devir-pos-valor-kg6",
+    "s25-devir-onceki-yil-kg12",
+    "s27-devir-yoldaki-supheli-evrak-taksit",
+    "s31-eslestirme-sonra-devir",
+    "s50-m13-supheli-devir"
+   ]
+  },
+  "D4-YENI-YIL-HATIRLATMA (KD7 Ödeme Sözü; Ç5-C)": {
+   "senaryo": 1,
+   "denetim": 1,
+   "senaryolar": [
+    "s73-s24-devir-k-kilidi"
+   ]
+  },
+  "D4-YENI-YIL-KAYIT (yeni yıl dosyasına kayıt)": {
+   "senaryo": 5,
+   "denetim": 12,
+   "senaryolar": [
+    "s156-kd3-zincirleme-devir-st21",
+    "s24-devir-eksi-stok-kg9",
+    "s27-devir-yoldaki-supheli-evrak-taksit",
+    "s45-m2-devirde-gecikmis-ayni",
+    "s50-m13-supheli-devir"
+   ]
+  },
+  "D4-YENI-YIL-RAPOR (yeni yıl dosyası)": {
+   "senaryo": 11,
+   "denetim": 35,
+   "senaryolar": [
+    "s156-kd3-zincirleme-devir-st21",
+    "s21-devir-ayni-adli-iki-cari",
+    "s22-devir-temel",
+    "s23-devir-pos-valor-kg6",
+    "s24-devir-eksi-stok-kg9",
+    "s26a-devir-borc-ve-alacaklari-aktar",
+    "s26b-devir-sadece-bakiyeyi-aktar",
+    "s27-devir-yoldaki-supheli-evrak-taksit",
+    "s45-m2-devirde-gecikmis-ayni",
+    "s50-m13-supheli-devir",
+    "s73-s24-devir-k-kilidi"
+   ]
+  },
+  "GÖRÜNÜM-YOK (açık kalemler: programda okunacak uç yok)": {
+   "senaryo": 1,
+   "denetim": 3,
+   "senaryolar": [
+    "s73-s24-devir-k-kilidi"
+   ]
+  },
+  "Ç5-(2)": {
+   "senaryo": 1,
+   "denetim": 1,
+   "senaryolar": [
+    "s73-s24-devir-k-kilidi"
+   ]
+  },
+  "Ç5-(3)": {
+   "senaryo": 1,
+   "denetim": 1,
+   "senaryolar": [
+    "s73-s24-devir-k-kilidi"
+   ]
+  },
+  "Ç5-B1": {
+   "senaryo": 1,
+   "denetim": 1,
+   "senaryolar": [
+    "s73-s24-devir-k-kilidi"
+   ]
+  },
+  "Ç5-C": {
+   "senaryo": 1,
+   "denetim": 2,
+   "senaryolar": [
+    "s73-s24-devir-k-kilidi"
+   ]
+  },
+  "Ç5-S8": {
+   "senaryo": 1,
+   "denetim": 1,
+   "senaryolar": [
+    "s73-s24-devir-k-kilidi"
+   ]
+  }
+ },
+ "olculemedi": [
+  "s27-devir-yoldaki-supheli-evrak-taksit [Europe/Istanbul] devir supheli_kalemler:C1 program null · kâhin [object Object] · bugün — (planda şüpheli kaydın fatura kalemi dökümü yok (kayıt başına kalan) — eşleme §0.4)",
+  "s27-devir-yoldaki-supheli-evrak-taksit [Europe/Istanbul] devir@sadece_bakiye supheli_kalemler:C1 program null · kâhin [object Object] · bugün — (planda şüpheli kaydın fatura kalemi dökümü yok (kayıt başına kalan) — eşleme §0.4)",
+  "s27-devir-yoldaki-supheli-evrak-taksit [UTC] devir supheli_kalemler:C1 program null · kâhin [object Object] · bugün — (planda şüpheli kaydın fatura kalemi dökümü yok (kayıt başına kalan) — eşleme §0.4)",
+  "s27-devir-yoldaki-supheli-evrak-taksit [UTC] devir@sadece_bakiye supheli_kalemler:C1 program null · kâhin [object Object] · bugün — (planda şüpheli kaydın fatura kalemi dökümü yok (kayıt başına kalan) — eşleme §0.4)",
+  "s50-m13-supheli-devir [Europe/Istanbul] devir supheli_kalemler:C1 program null · kâhin [object Object],[object Object] · bugün — (planda şüpheli kaydın fatura kalemi dökümü yok (kayıt başına kalan) — eşleme §0.4)",
+  "s50-m13-supheli-devir [Europe/Istanbul] devir@sadece_bakiye supheli_kalemler:C1 program null · kâhin [object Object],[object Object] · bugün — (planda şüpheli kaydın fatura kalemi dökümü yok (kayıt başına kalan) — eşleme §0.4)",
+  "s50-m13-supheli-devir [UTC] devir supheli_kalemler:C1 program null · kâhin [object Object],[object Object] · bugün — (planda şüpheli kaydın fatura kalemi dökümü yok (kayıt başına kalan) — eşleme §0.4)",
+  "s50-m13-supheli-devir [UTC] devir@sadece_bakiye supheli_kalemler:C1 program null · kâhin [object Object],[object Object] · bugün — (planda şüpheli kaydın fatura kalemi dökümü yok (kayıt başına kalan) — eşleme §0.4)"
+ ],
+ "bekleyenOlay": 128,
+ "devirSatir": 2228,
+ "durdurur": {},
+ "redFark": 0,
+ "uygulanamayan": 0,
+ "adimSinifsiz": 0,
+ "ozBozuk": 0,
+ "degismez": 0,
+ "hata": 0,
+ "sonuclar": [
+  {
+   "ad": "s156-kd3-zincirleme-devir-st21",
+   "tz": "Europe/Istanbul",
+   "ms": 1714,
+   "ozet": {
+    "AYNI": 57,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 9,
+    "devir": 1,
+    "yapildi": 2
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 23,
+    "olay_dongusu_p99_ms": 16,
+    "istek_sayisi": 52,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 90,
+      "en_cok_ms": 25
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 35,
+      "en_cok_ms": 13
+     },
+     {
+      "istek": "GET /api/admin/devir/preview/:id",
+      "sayi": 14,
+      "toplam_ms": 29,
+      "en_cok_ms": 8
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 1,
+      "toplam_ms": 24,
+      "en_cok_ms": 24
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 5,
+      "toplam_ms": 22,
+      "en_cok_ms": 6
+     },
+     {
+      "istek": "GET /api/workspace/ledger/integrity",
+      "sayi": 1,
+      "toplam_ms": 19,
+      "en_cok_ms": 19
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s156-kd3-zincirleme-devir-st21",
+   "tz": "UTC",
+   "ms": 1788,
+   "ozet": {
+    "AYNI": 57,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 9,
+    "devir": 1,
+    "yapildi": 2
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 26,
+    "olay_dongusu_p99_ms": 19,
+    "istek_sayisi": 53,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 103,
+      "en_cok_ms": 30
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 42,
+      "en_cok_ms": 17
+     },
+     {
+      "istek": "GET /api/admin/devir/preview/:id",
+      "sayi": 15,
+      "toplam_ms": 32,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 1,
+      "toplam_ms": 27,
+      "en_cok_ms": 27
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 5,
+      "toplam_ms": 25,
+      "en_cok_ms": 6
+     },
+     {
+      "istek": "GET /api/workspace/ledger/integrity",
+      "sayi": 1,
+      "toplam_ms": 22,
+      "en_cok_ms": 22
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s21-devir-ayni-adli-iki-cari",
+   "tz": "Europe/Istanbul",
+   "ms": 1774,
+   "ozet": {
+    "AYNI": 83,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 2,
+    "devir": 1,
+    "yapildi": 6
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 27,
+    "olay_dongusu_p99_ms": 25,
+    "istek_sayisi": 68,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 97,
+      "en_cok_ms": 32
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 2,
+      "toplam_ms": 43,
+      "en_cok_ms": 27
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 9,
+      "toplam_ms": 38,
+      "en_cok_ms": 7
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 29,
+      "en_cok_ms": 12
+     },
+     {
+      "istek": "GET /api/admin/devir/preview/:id",
+      "sayi": 14,
+      "toplam_ms": 25,
+      "en_cok_ms": 2
+     },
+     {
+      "istek": "POST /api/workspace/accounts/:id/entries",
+      "sayi": 1,
+      "toplam_ms": 24,
+      "en_cok_ms": 24
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s21-devir-ayni-adli-iki-cari",
+   "tz": "UTC",
+   "ms": 1613,
+   "ozet": {
+    "AYNI": 83,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 2,
+    "devir": 1,
+    "yapildi": 6
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 23,
+    "olay_dongusu_p99_ms": 21,
+    "istek_sayisi": 67,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 79,
+      "en_cok_ms": 26
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 2,
+      "toplam_ms": 34,
+      "en_cok_ms": 21
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 9,
+      "toplam_ms": 32,
+      "en_cok_ms": 6
+     },
+     {
+      "istek": "GET /api/admin/devir/preview/:id",
+      "sayi": 13,
+      "toplam_ms": 30,
+      "en_cok_ms": 6
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 23,
+      "en_cok_ms": 9
+     },
+     {
+      "istek": "POST /api/workspace/accounts/:id/entries",
+      "sayi": 1,
+      "toplam_ms": 19,
+      "en_cok_ms": 19
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s22-devir-temel",
+   "tz": "Europe/Istanbul",
+   "ms": 1937,
+   "ozet": {
+    "AYNI": 160,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 6,
+    "devir": 1,
+    "rapor": 1,
+    "yapildi": 27
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 28,
+    "olay_dongusu_p99_ms": 21,
+    "istek_sayisi": 156,
+    "en_agir": [
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 31,
+      "toplam_ms": 114,
+      "en_cok_ms": 6
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 6,
+      "toplam_ms": 95,
+      "en_cok_ms": 26
+     },
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 84,
+      "en_cok_ms": 27
+     },
+     {
+      "istek": "POST /api/workspace/accounts/:id/entries",
+      "sayi": 3,
+      "toplam_ms": 56,
+      "en_cok_ms": 21
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 31,
+      "toplam_ms": 53,
+      "en_cok_ms": 4
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 31,
+      "toplam_ms": 53,
+      "en_cok_ms": 4
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s22-devir-temel",
+   "tz": "UTC",
+   "ms": 2166,
+   "ozet": {
+    "AYNI": 160,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 6,
+    "devir": 1,
+    "rapor": 1,
+    "yapildi": 27
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 38,
+    "olay_dongusu_p99_ms": 25,
+    "istek_sayisi": 156,
+    "en_agir": [
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 31,
+      "toplam_ms": 146,
+      "en_cok_ms": 8
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 6,
+      "toplam_ms": 116,
+      "en_cok_ms": 31
+     },
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 100,
+      "en_cok_ms": 28
+     },
+     {
+      "istek": "POST /api/workspace/accounts/:id/entries",
+      "sayi": 3,
+      "toplam_ms": 82,
+      "en_cok_ms": 43
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 31,
+      "toplam_ms": 66,
+      "en_cok_ms": 4
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 31,
+      "toplam_ms": 64,
+      "en_cok_ms": 4
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s23-devir-pos-valor-kg6",
+   "tz": "Europe/Istanbul",
+   "ms": 1639,
+   "ozet": {
+    "AYNI": 42,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 3,
+    "devir": 1,
+    "yapildi": 3
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 36,
+    "olay_dongusu_p99_ms": 22,
+    "istek_sayisi": 59,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 101,
+      "en_cok_ms": 33
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 1,
+      "toplam_ms": 33,
+      "en_cok_ms": 33
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 32,
+      "en_cok_ms": 13
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 6,
+      "toplam_ms": 27,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "POST /api/workspace/bank/accounts",
+      "sayi": 1,
+      "toplam_ms": 25,
+      "en_cok_ms": 25
+     },
+     {
+      "istek": "GET /api/admin/devir/preview/:id",
+      "sayi": 12,
+      "toplam_ms": 21,
+      "en_cok_ms": 3
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s23-devir-pos-valor-kg6",
+   "tz": "UTC",
+   "ms": 1601,
+   "ozet": {
+    "AYNI": 42,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 3,
+    "devir": 1,
+    "yapildi": 3
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 23,
+    "olay_dongusu_p99_ms": 22,
+    "istek_sayisi": 60,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 99,
+      "en_cok_ms": 38
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 28,
+      "en_cok_ms": 11
+     },
+     {
+      "istek": "GET /api/admin/devir/preview/:id",
+      "sayi": 13,
+      "toplam_ms": 28,
+      "en_cok_ms": 7
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 6,
+      "toplam_ms": 26,
+      "en_cok_ms": 6
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 1,
+      "toplam_ms": 23,
+      "en_cok_ms": 23
+     },
+     {
+      "istek": "POST /api/workspace/bank/accounts",
+      "sayi": 1,
+      "toplam_ms": 21,
+      "en_cok_ms": 21
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s24-devir-eksi-stok-kg9",
+   "tz": "Europe/Istanbul",
+   "ms": 1618,
+   "ozet": {
+    "AYNI": 105,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 4,
+    "devir": 1,
+    "rapor": 1,
+    "yapildi": 6
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 21,
+    "olay_dongusu_p99_ms": 16,
+    "istek_sayisi": 70,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 77,
+      "en_cok_ms": 25
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 3,
+      "toplam_ms": 48,
+      "en_cok_ms": 22
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 10,
+      "toplam_ms": 32,
+      "en_cok_ms": 4
+     },
+     {
+      "istek": "GET /api/admin/devir/preview/:id",
+      "sayi": 13,
+      "toplam_ms": 26,
+      "en_cok_ms": 4
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 23,
+      "en_cok_ms": 9
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 10,
+      "toplam_ms": 22,
+      "en_cok_ms": 5
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s24-devir-eksi-stok-kg9",
+   "tz": "UTC",
+   "ms": 1601,
+   "ozet": {
+    "AYNI": 105,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 4,
+    "devir": 1,
+    "rapor": 1,
+    "yapildi": 6
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 27,
+    "olay_dongusu_p99_ms": 20,
+    "istek_sayisi": 68,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 100,
+      "en_cok_ms": 30
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 3,
+      "toplam_ms": 62,
+      "en_cok_ms": 28
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 10,
+      "toplam_ms": 41,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 29,
+      "en_cok_ms": 12
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 10,
+      "toplam_ms": 24,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 10,
+      "toplam_ms": 22,
+      "en_cok_ms": 4
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s25-devir-onceki-yil-kg12",
+   "tz": "Europe/Istanbul",
+   "ms": 1808,
+   "ozet": {
+    "AYNI": 139,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 3,
+    "devir": 1,
+    "rapor": 1,
+    "yapildi": 15
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 23,
+    "olay_dongusu_p99_ms": 18,
+    "istek_sayisi": 108,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 78,
+      "en_cok_ms": 24
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 4,
+      "toplam_ms": 69,
+      "en_cok_ms": 24
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 19,
+      "toplam_ms": 67,
+      "en_cok_ms": 4
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 19,
+      "toplam_ms": 35,
+      "en_cok_ms": 4
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 19,
+      "toplam_ms": 34,
+      "en_cok_ms": 3
+     },
+     {
+      "istek": "POST /api/workspace/cash",
+      "sayi": 2,
+      "toplam_ms": 29,
+      "en_cok_ms": 17
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s25-devir-onceki-yil-kg12",
+   "tz": "UTC",
+   "ms": 2060,
+   "ozet": {
+    "AYNI": 139,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 3,
+    "devir": 1,
+    "rapor": 1,
+    "yapildi": 15
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 40,
+    "olay_dongusu_p99_ms": 25,
+    "istek_sayisi": 109,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 114,
+      "en_cok_ms": 33
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 4,
+      "toplam_ms": 101,
+      "en_cok_ms": 43
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 19,
+      "toplam_ms": 92,
+      "en_cok_ms": 6
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 19,
+      "toplam_ms": 50,
+      "en_cok_ms": 6
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 19,
+      "toplam_ms": 46,
+      "en_cok_ms": 6
+     },
+     {
+      "istek": "POST /api/workspace/cash",
+      "sayi": 2,
+      "toplam_ms": 37,
+      "en_cok_ms": 21
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s26a-devir-borc-ve-alacaklari-aktar",
+   "tz": "Europe/Istanbul",
+   "ms": 1610,
+   "ozet": {
+    "AYNI": 78,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 2,
+    "devir": 1,
+    "rapor": 1,
+    "yapildi": 11
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 24,
+    "olay_dongusu_p99_ms": 21,
+    "istek_sayisi": 86,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 99,
+      "en_cok_ms": 31
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 14,
+      "toplam_ms": 53,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "POST /api/workspace/accounts/:id/entries",
+      "sayi": 3,
+      "toplam_ms": 45,
+      "en_cok_ms": 22
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 43,
+      "en_cok_ms": 19
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 14,
+      "toplam_ms": 33,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 14,
+      "toplam_ms": 31,
+      "en_cok_ms": 8
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s26a-devir-borc-ve-alacaklari-aktar",
+   "tz": "UTC",
+   "ms": 1700,
+   "ozet": {
+    "AYNI": 78,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 2,
+    "devir": 1,
+    "rapor": 1,
+    "yapildi": 11
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 30,
+    "olay_dongusu_p99_ms": 26,
+    "istek_sayisi": 88,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 78,
+      "en_cok_ms": 25
+     },
+     {
+      "istek": "POST /api/workspace/accounts/:id/entries",
+      "sayi": 3,
+      "toplam_ms": 57,
+      "en_cok_ms": 29
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 14,
+      "toplam_ms": 53,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 14,
+      "toplam_ms": 33,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 31,
+      "en_cok_ms": 12
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 14,
+      "toplam_ms": 28,
+      "en_cok_ms": 4
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s26b-devir-sadece-bakiyeyi-aktar",
+   "tz": "Europe/Istanbul",
+   "ms": 1809,
+   "ozet": {
+    "AYNI": 78,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 2,
+    "devir": 1,
+    "rapor": 1,
+    "yapildi": 11
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 30,
+    "olay_dongusu_p99_ms": 29,
+    "istek_sayisi": 88,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 131,
+      "en_cok_ms": 38
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 14,
+      "toplam_ms": 64,
+      "en_cok_ms": 8
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 57,
+      "en_cok_ms": 23
+     },
+     {
+      "istek": "POST /api/workspace/accounts/:id/entries",
+      "sayi": 3,
+      "toplam_ms": 55,
+      "en_cok_ms": 26
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 14,
+      "toplam_ms": 35,
+      "en_cok_ms": 8
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 14,
+      "toplam_ms": 31,
+      "en_cok_ms": 7
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s26b-devir-sadece-bakiyeyi-aktar",
+   "tz": "UTC",
+   "ms": 1712,
+   "ozet": {
+    "AYNI": 78,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 2,
+    "devir": 1,
+    "rapor": 1,
+    "yapildi": 11
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 26,
+    "olay_dongusu_p99_ms": 24,
+    "istek_sayisi": 88,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 105,
+      "en_cok_ms": 31
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 14,
+      "toplam_ms": 65,
+      "en_cok_ms": 14
+     },
+     {
+      "istek": "POST /api/workspace/accounts/:id/entries",
+      "sayi": 3,
+      "toplam_ms": 54,
+      "en_cok_ms": 25
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 14,
+      "toplam_ms": 49,
+      "en_cok_ms": 7
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 36,
+      "en_cok_ms": 14
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 14,
+      "toplam_ms": 33,
+      "en_cok_ms": 6
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s27-devir-yoldaki-supheli-evrak-taksit",
+   "tz": "Europe/Istanbul",
+   "ms": 2089,
+   "ozet": {
+    "AYNI": 150,
+    "K": 0,
+    "OLCULEMEDI": 2,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 7,
+    "devir": 1,
+    "yapildi": 20
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 31,
+    "olay_dongusu_p99_ms": 24,
+    "istek_sayisi": 129,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 103,
+      "en_cok_ms": 30
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 23,
+      "toplam_ms": 101,
+      "en_cok_ms": 6
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 3,
+      "toplam_ms": 62,
+      "en_cok_ms": 32
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 23,
+      "toplam_ms": 48,
+      "en_cok_ms": 6
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 23,
+      "toplam_ms": 46,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "POST /api/workspace/bank/accounts",
+      "sayi": 2,
+      "toplam_ms": 39,
+      "en_cok_ms": 25
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s27-devir-yoldaki-supheli-evrak-taksit",
+   "tz": "UTC",
+   "ms": 2221,
+   "ozet": {
+    "AYNI": 150,
+    "K": 0,
+    "OLCULEMEDI": 2,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 7,
+    "devir": 1,
+    "yapildi": 20
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 31,
+    "olay_dongusu_p99_ms": 27,
+    "istek_sayisi": 128,
+    "en_agir": [
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 23,
+      "toplam_ms": 119,
+      "en_cok_ms": 7
+     },
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 108,
+      "en_cok_ms": 35
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 3,
+      "toplam_ms": 70,
+      "en_cok_ms": 32
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 23,
+      "toplam_ms": 62,
+      "en_cok_ms": 9
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 23,
+      "toplam_ms": 53,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "POST /api/workspace/bank/accounts",
+      "sayi": 2,
+      "toplam_ms": 49,
+      "en_cok_ms": 27
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s31-eslestirme-sonra-devir",
+   "tz": "Europe/Istanbul",
+   "ms": 1661,
+   "ozet": {
+    "AYNI": 109,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 1,
+    "devir": 1,
+    "yapildi": 6
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 26,
+    "olay_dongusu_p99_ms": 22,
+    "istek_sayisi": 67,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 95,
+      "en_cok_ms": 21
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 9,
+      "toplam_ms": 44,
+      "en_cok_ms": 8
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 38,
+      "en_cok_ms": 18
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 9,
+      "toplam_ms": 32,
+      "en_cok_ms": 10
+     },
+     {
+      "istek": "POST /api/workspace/cash/opening",
+      "sayi": 1,
+      "toplam_ms": 30,
+      "en_cok_ms": 30
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 1,
+      "toplam_ms": 27,
+      "en_cok_ms": 27
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s31-eslestirme-sonra-devir",
+   "tz": "UTC",
+   "ms": 1820,
+   "ozet": {
+    "AYNI": 109,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 1,
+    "devir": 1,
+    "yapildi": 6
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 30,
+    "olay_dongusu_p99_ms": 22,
+    "istek_sayisi": 68,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 132,
+      "en_cok_ms": 28
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 60,
+      "en_cok_ms": 22
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 9,
+      "toplam_ms": 42,
+      "en_cok_ms": 9
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 1,
+      "toplam_ms": 31,
+      "en_cok_ms": 31
+     },
+     {
+      "istek": "POST /api/workspace/cash/opening",
+      "sayi": 1,
+      "toplam_ms": 28,
+      "en_cok_ms": 28
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 9,
+      "toplam_ms": 25,
+      "en_cok_ms": 5
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s45-m2-devirde-gecikmis-ayni",
+   "tz": "Europe/Istanbul",
+   "ms": 1735,
+   "ozet": {
+    "AYNI": 77,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 7,
+    "devir": 1,
+    "rapor": 1,
+    "yapildi": 12
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 26,
+    "olay_dongusu_p99_ms": 18,
+    "istek_sayisi": 93,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 85,
+      "en_cok_ms": 20
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 15,
+      "toplam_ms": 62,
+      "en_cok_ms": 7
+     },
+     {
+      "istek": "POST /api/workspace/accounts/:id/entries",
+      "sayi": 3,
+      "toplam_ms": 46,
+      "en_cok_ms": 20
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 2,
+      "toplam_ms": 38,
+      "en_cok_ms": 27
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 15,
+      "toplam_ms": 31,
+      "en_cok_ms": 8
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 15,
+      "toplam_ms": 31,
+      "en_cok_ms": 6
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s45-m2-devirde-gecikmis-ayni",
+   "tz": "UTC",
+   "ms": 1669,
+   "ozet": {
+    "AYNI": 77,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 7,
+    "devir": 1,
+    "rapor": 1,
+    "yapildi": 12
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 22,
+    "olay_dongusu_p99_ms": 20,
+    "istek_sayisi": 92,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 90,
+      "en_cok_ms": 28
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 15,
+      "toplam_ms": 53,
+      "en_cok_ms": 11
+     },
+     {
+      "istek": "POST /api/workspace/accounts/:id/entries",
+      "sayi": 3,
+      "toplam_ms": 42,
+      "en_cok_ms": 17
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 33,
+      "en_cok_ms": 14
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 2,
+      "toplam_ms": 32,
+      "en_cok_ms": 19
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 15,
+      "toplam_ms": 27,
+      "en_cok_ms": 3
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s50-m13-supheli-devir",
+   "tz": "Europe/Istanbul",
+   "ms": 1613,
+   "ozet": {
+    "AYNI": 68,
+    "K": 0,
+    "OLCULEMEDI": 2,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 6,
+    "devir": 1,
+    "yapildi": 6
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 31,
+    "olay_dongusu_p99_ms": 28,
+    "istek_sayisi": 66,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 122,
+      "en_cok_ms": 48
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 52,
+      "en_cok_ms": 28
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 2,
+      "toplam_ms": 45,
+      "en_cok_ms": 29
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 9,
+      "toplam_ms": 44,
+      "en_cok_ms": 7
+     },
+     {
+      "istek": "POST /api/workspace/accounts/:id/doubtful",
+      "sayi": 1,
+      "toplam_ms": 36,
+      "en_cok_ms": 36
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 9,
+      "toplam_ms": 25,
+      "en_cok_ms": 5
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s50-m13-supheli-devir",
+   "tz": "UTC",
+   "ms": 1768,
+   "ozet": {
+    "AYNI": 68,
+    "K": 0,
+    "OLCULEMEDI": 2,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 6,
+    "devir": 1,
+    "yapildi": 6
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 25,
+    "olay_dongusu_p99_ms": 24,
+    "istek_sayisi": 67,
+    "en_agir": [
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 119,
+      "en_cok_ms": 31
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 2,
+      "toplam_ms": 44,
+      "en_cok_ms": 26
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 9,
+      "toplam_ms": 37,
+      "en_cok_ms": 5
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 34,
+      "en_cok_ms": 12
+     },
+     {
+      "istek": "POST /api/workspace/accounts/:id/doubtful",
+      "sayi": 1,
+      "toplam_ms": 24,
+      "en_cok_ms": 24
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 9,
+      "toplam_ms": 23,
+      "en_cok_ms": 5
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s73-s24-devir-k-kilidi",
+   "tz": "Europe/Istanbul",
+   "ms": 2945,
+   "ozet": {
+    "AYNI": 85,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 6,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 12,
+    "devir": 1,
+    "rapor": 12,
+    "yapildi": 24
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 40,
+    "olay_dongusu_p99_ms": 25,
+    "istek_sayisi": 163,
+    "en_agir": [
+     {
+      "istek": "PUT /api/admin/period-lock",
+      "sayi": 2,
+      "toplam_ms": 679,
+      "en_cok_ms": 366
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 27,
+      "toplam_ms": 144,
+      "en_cok_ms": 13
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 5,
+      "toplam_ms": 139,
+      "en_cok_ms": 45
+     },
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 78,
+      "en_cok_ms": 22
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 78,
+      "en_cok_ms": 43
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 27,
+      "toplam_ms": 66,
+      "en_cok_ms": 6
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s73-s24-devir-k-kilidi",
+   "tz": "UTC",
+   "ms": 2919,
+   "ozet": {
+    "AYNI": 85,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 6,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "bekleyen": 12,
+    "devir": 1,
+    "rapor": 12,
+    "yapildi": 24
+   },
+   "redler": 0,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 32,
+    "olay_dongusu_p99_ms": 23,
+    "istek_sayisi": 164,
+    "en_agir": [
+     {
+      "istek": "PUT /api/admin/period-lock",
+      "sayi": 2,
+      "toplam_ms": 591,
+      "en_cok_ms": 328
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 27,
+      "toplam_ms": 146,
+      "en_cok_ms": 14
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 5,
+      "toplam_ms": 113,
+      "en_cok_ms": 33
+     },
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 95,
+      "en_cok_ms": 31
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 27,
+      "toplam_ms": 64,
+      "en_cok_ms": 6
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 27,
+      "toplam_ms": 60,
+      "en_cok_ms": 5
+     }
+    ]
+   }
+  }
+ ]
+}

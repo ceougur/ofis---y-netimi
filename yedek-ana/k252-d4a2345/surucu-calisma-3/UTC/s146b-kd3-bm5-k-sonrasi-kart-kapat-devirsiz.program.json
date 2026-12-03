@@ -1,0 +1,591 @@
+{
+ "senaryo": "s146b-kd3-bm5-k-sonrasi-kart-kapat-devirsiz",
+ "tz": "UTC",
+ "program": "bu-depo",
+ "ilk_tarih": "2026-10-01",
+ "olaylar": [
+  {
+   "no": 1,
+   "tur": "taksit_karti",
+   "id": "TK2",
+   "tarih": "2026-10-01",
+   "durum": "yapildi",
+   "status": 200,
+   "yol": "Yeni Borç kartı",
+   "ms": 58,
+   "saat": "2026-10-01",
+   "delta": {
+    "ana": {
+     "120": 90000,
+     "600": -90000
+    },
+    "alt": {},
+    "cari": {
+     "C3": 90000
+    }
+   },
+   "dengeli": true,
+   "mutabakat": true
+  },
+  {
+   "no": "2g",
+   "tur": "gun",
+   "tarih": "2026-11-01",
+   "onceki": "2026-10-01",
+   "durum": "yapildi",
+   "settled": 0,
+   "delta": {
+    "ana": {},
+    "alt": {},
+    "cari": {}
+   }
+  },
+  {
+   "no": 2,
+   "tur": "tahsilat",
+   "tarih": "2026-11-01",
+   "durum": "yapildi",
+   "status": 200,
+   "ms": 75,
+   "saat": "2026-11-01",
+   "delta": {
+    "ana": {
+     "102": 30000,
+     "120": -30000
+    },
+    "alt": {
+     "102.01": 30000
+    },
+    "cari": {
+     "C3": -30000
+    }
+   },
+   "dengeli": true,
+   "mutabakat": true
+  },
+  {
+   "no": "3g",
+   "tur": "gun",
+   "tarih": "2027-01-15",
+   "onceki": "2026-11-01",
+   "durum": "yapildi",
+   "settled": 0,
+   "delta": {
+    "ana": {},
+    "alt": {},
+    "cari": {}
+   }
+  },
+  {
+   "no": 3,
+   "tur": "taksit_kapat",
+   "tarih": "2027-01-15",
+   "durum": "yapildi",
+   "status": 200,
+   "yol": "Kartı Kapat (Borçta Kalsın)",
+   "ms": 18,
+   "saat": "2027-01-15",
+   "delta": {
+    "ana": {},
+    "alt": {},
+    "cari": {}
+   },
+   "dengeli": true,
+   "mutabakat": true
+  },
+  {
+   "no": 4,
+   "tur": "rapor",
+   "tarih": "2027-01-15",
+   "durum": "rapor"
+  },
+  {
+   "no": "5g",
+   "tur": "gun",
+   "tarih": "2027-01-16",
+   "onceki": "2027-01-15",
+   "durum": "yapildi",
+   "settled": 0,
+   "delta": {
+    "ana": {},
+    "alt": {},
+    "cari": {}
+   }
+  },
+  {
+   "no": 5,
+   "tur": "rapor",
+   "tarih": "2027-01-16",
+   "durum": "rapor"
+  },
+  {
+   "no": 6,
+   "tur": "rapor",
+   "tarih": "2027-01-16",
+   "durum": "rapor"
+  }
+ ],
+ "raporlar": {
+  "g1": {
+   "no": 4,
+   "tur": "gecikmis",
+   "ad": "g1",
+   "saat": "2027-01-15",
+   "cari": "C3",
+   "cari_kart": {
+    "gecikmis": 30000,
+    "gecikmis_sayi": 1,
+    "bakiye": 60000,
+    "supheli": {
+     "kalan": 0,
+     "sayi": 0
+    },
+    "kartlar": [
+     {
+      "id": "plan-0d0d110a-d5fa-4363-bdd8-6085ca16bda7",
+      "durum": "closed",
+      "gecikmis": 0
+     }
+    ]
+   },
+   "acik_faturalar": [],
+   "acik_faturalar_ham": {
+    "headers": [
+     "Vade",
+     "Fatura No",
+     "Taraf",
+     "Cari",
+     "Fatura Tarihi",
+     "Fatura Tutarı",
+     "Kalan",
+     "Gecikme",
+     "Dilim"
+    ],
+    "satir": 0
+   },
+   "dosya": "canli"
+  },
+  "g2": {
+   "no": 5,
+   "tur": "gecikmis",
+   "ad": "g2",
+   "saat": "2027-01-16",
+   "cari": "C3",
+   "cari_kart": {
+    "gecikmis": 60000,
+    "gecikmis_sayi": 2,
+    "bakiye": 60000,
+    "supheli": {
+     "kalan": 0,
+     "sayi": 0
+    },
+    "kartlar": [
+     {
+      "id": "plan-0d0d110a-d5fa-4363-bdd8-6085ca16bda7",
+      "durum": "closed",
+      "gecikmis": 0
+     }
+    ]
+   },
+   "acik_faturalar": [],
+   "acik_faturalar_ham": {
+    "headers": [
+     "Vade",
+     "Fatura No",
+     "Taraf",
+     "Cari",
+     "Fatura Tarihi",
+     "Fatura Tutarı",
+     "Kalan",
+     "Gecikme",
+     "Dilim"
+    ],
+    "satir": 0
+   },
+   "dosya": "canli"
+  },
+  "ak": {
+   "no": 6,
+   "tur": "acik_kalemler",
+   "ad": "ak",
+   "saat": "2027-01-16",
+   "cari": "C3",
+   "cari_kart": {
+    "gecikmis": 60000,
+    "gecikmis_sayi": 2,
+    "bakiye": 60000,
+    "supheli": {
+     "kalan": 0,
+     "sayi": 0
+    },
+    "kartlar": [
+     {
+      "id": "plan-0d0d110a-d5fa-4363-bdd8-6085ca16bda7",
+      "durum": "closed",
+      "gecikmis": 0
+     }
+    ]
+   },
+   "acik_faturalar": [],
+   "acik_faturalar_ham": {
+    "headers": [
+     "Vade",
+     "Fatura No",
+     "Taraf",
+     "Cari",
+     "Fatura Tarihi",
+     "Fatura Tutarı",
+     "Kalan",
+     "Gecikme",
+     "Dilim"
+    ],
+    "satir": 0
+   },
+   "dosya": "canli"
+  }
+ },
+ "kurulum": [
+  {
+   "ad": "banka-kurulum-gec",
+   "status": 200
+  },
+  {
+   "ad": "eksi-politika",
+   "status": 200
+  },
+  {
+   "ad": "benzer-uyari-kapali",
+   "status": 200
+  },
+  {
+   "ad": "cari:C1",
+   "status": 200
+  },
+  {
+   "ad": "cari:C2",
+   "status": 200
+  },
+  {
+   "ad": "cari:C3",
+   "status": 200
+  },
+  {
+   "ad": "cari:D1",
+   "status": 200
+  },
+  {
+   "ad": "cari:T1",
+   "status": 200
+  },
+  {
+   "ad": "cari:T2",
+   "status": 200
+  },
+  {
+   "ad": "urun:U1",
+   "status": 200
+  },
+  {
+   "ad": "urun:U2",
+   "status": 200
+  },
+  {
+   "ad": "urun:U3",
+   "status": 200
+  },
+  {
+   "ad": "banka:B1",
+   "status": 200
+  },
+  {
+   "ad": "banka-ayar:B1",
+   "status": 200
+  }
+ ],
+ "alt_hesap": {
+  "102.01": "102.B1"
+ },
+ "cari_kimlik": {
+  "account-3daab2ba-e6d3-43a2-b0d1-13d44f19207f": "C1",
+  "account-b11d0d5f-27a8-4f00-aad7-09958510a879": "C2",
+  "account-378bab7b-3161-4da2-bd7a-f205332f5895": "C3",
+  "account-6cd5deee-e72f-42f1-8ea2-c311b2cf6869": "D1",
+  "account-a70099d5-20a8-4589-91fe-ac20b21ebd7d": "T1",
+  "account-5159170a-4222-4deb-91fb-e6e7c957378d": "T2"
+ },
+ "cari_no": {
+  "1": "C1",
+  "2": "C2",
+  "3": "C3",
+  "4": "D1",
+  "5": "T1",
+  "6": "T2"
+ },
+ "adim": true,
+ "saat": "2027-01-16",
+ "ufuk": "2027-01-16",
+ "baslangic": {
+  "ana": {},
+  "alt": {},
+  "cari": {},
+  "ok": true,
+  "dengeli": true,
+  "mutabakat": true
+ },
+ "olayNo": 3,
+ "olayTarihi": "2027-01-15",
+ "son": {
+  "ana": {
+   "102": 30000,
+   "120": 60000,
+   "600": -90000
+  },
+  "alt": {
+   "102.01": 30000
+  },
+  "cari": {
+   "C3": 60000
+  },
+  "ok": true,
+  "dengeli": true,
+  "mutabakat": true
+ },
+ "son_tum": {
+  "ana": {
+   "102": 30000,
+   "120": 60000,
+   "600": -90000
+  },
+  "alt": {
+   "102.01": 30000
+  },
+  "cari": {},
+  "ok": false,
+  "dengeli": true,
+  "mutabakat": true
+ },
+ "mutabakat_testi": true,
+ "mutabakat_testi_uyarilari": [],
+ "mutabakat_denetimleri": [],
+ "mutabakat_kodlari": [
+  "balance:1",
+  "gl:100:1",
+  "gl:101:1",
+  "gl:102:1",
+  "gl:103:1",
+  "gl:108:1",
+  "gl:120:1",
+  "gl:127:1",
+  "gl:191:1",
+  "gl:193:1",
+  "gl:320:1",
+  "gl:336:1",
+  "gl:360:1",
+  "gl:391:1",
+  "party:accounts:1",
+  "party:plans:1",
+  "plans:totals:1",
+  "stock:qty:1",
+  "cents:payments:1",
+  "cents:cash_entries:1",
+  "cents:account_entries:1",
+  "cents:plans:1",
+  "cents:plan_items:1",
+  "cents:plan_entries:1",
+  "cents:stock_moves:1",
+  "cents:cheques:1",
+  "cents:cheque_events:1",
+  "cents:invoices:1",
+  "cents:invoices:1",
+  "cents:invoices:1",
+  "cents:invoices:1",
+  "cents:invoices:1",
+  "cents:invoices:1",
+  "cents:invoice_lines:1",
+  "cents:invoice_lines:1",
+  "stock:account:1",
+  "stock:orphan:1",
+  "stock:qty:1",
+  "cheque:account:1",
+  "invoice:lines:1",
+  "invoice:try:1",
+  "invoice:account:1",
+  "invoice:orphan:1",
+  "invoice:offset:1",
+  "invoice:stock:1",
+  "invoice:cheque:1",
+  "invoice:plan:1",
+  "invoice:returns:1",
+  "dates:format:payments:1",
+  "dates:future:payments:1",
+  "dates:format:cash_entries:1",
+  "dates:future:cash_entries:1",
+  "dates:format:account_entries:1",
+  "dates:future:account_entries:1",
+  "dates:format:stock_moves:1",
+  "dates:future:stock_moves:1",
+  "dates:format:plan_entries:1",
+  "dates:future:plan_entries:1",
+  "dates:format:cheque_events:1",
+  "dates:future:cheque_events:1",
+  "dates:format:fin_events:1",
+  "dates:future:fin_events:1",
+  "money:method:1",
+  "dates:due-before-start:1",
+  "bank:sub:102.01:1",
+  "bank:sub:1",
+  "bank:event:1",
+  "bank:opening:1",
+  "bank:voucher:1",
+  "bank:transfer:1",
+  "bank:carry:1",
+  "bank:ref:1",
+  "cheque:collections:1",
+  "money:report:1",
+  "bank:pool:1",
+  "money:event:1"
+ ],
+ "kilit_son": {
+  "lockedUntil": "",
+  "frozenThrough": ""
+ },
+ "olcum": {
+  "olay_dongusu_en_cok_ms": 34,
+  "olay_dongusu_p99_ms": 34,
+  "istek_sayisi": 61,
+  "istekler": [
+   {
+    "istek": "POST /api/workspace/accounts",
+    "sayi": 6,
+    "toplam_ms": 103,
+    "en_cok_ms": 34
+   },
+   {
+    "istek": "GET /api/workspace/ledger",
+    "sayi": 9,
+    "toplam_ms": 45,
+    "en_cok_ms": 6
+   },
+   {
+    "istek": "POST /api/workspace/stock",
+    "sayi": 3,
+    "toplam_ms": 38,
+    "en_cok_ms": 14
+   },
+   {
+    "istek": "POST /api/workspace/bank/accounts",
+    "sayi": 1,
+    "toplam_ms": 34,
+    "en_cok_ms": 34
+   },
+   {
+    "istek": "PUT /api/workspace/plans/:id/items/:id",
+    "sayi": 2,
+    "toplam_ms": 30,
+    "en_cok_ms": 18
+   },
+   {
+    "istek": "GET /api/workspace/report-center/mizan",
+    "sayi": 9,
+    "toplam_ms": 28,
+    "en_cok_ms": 5
+   },
+   {
+    "istek": "POST /api/workspace/plans/:id/entries",
+    "sayi": 1,
+    "toplam_ms": 27,
+    "en_cok_ms": 27
+   },
+   {
+    "istek": "GET /api/workspace/ledger/integrity",
+    "sayi": 1,
+    "toplam_ms": 25,
+    "en_cok_ms": 25
+   },
+   {
+    "istek": "GET /api/workspace/bank/sub-trial",
+    "sayi": 9,
+    "toplam_ms": 23,
+    "en_cok_ms": 4
+   },
+   {
+    "istek": "POST /api/workspace/plans",
+    "sayi": 1,
+    "toplam_ms": 22,
+    "en_cok_ms": 22
+   },
+   {
+    "istek": "PUT /api/workspace/plans/:id",
+    "sayi": 1,
+    "toplam_ms": 18,
+    "en_cok_ms": 18
+   },
+   {
+    "istek": "PUT /api/workspace/bank/accounts/:id",
+    "sayi": 1,
+    "toplam_ms": 13,
+    "en_cok_ms": 13
+   },
+   {
+    "istek": "POST /api/workspace/bank/settle",
+    "sayi": 4,
+    "toplam_ms": 10,
+    "en_cok_ms": 4
+   },
+   {
+    "istek": "POST /api/workspace/bank/setup/dismiss",
+    "sayi": 1,
+    "toplam_ms": 9,
+    "en_cok_ms": 9
+   },
+   {
+    "istek": "PUT /api/workspace/bank/settings",
+    "sayi": 1,
+    "toplam_ms": 9,
+    "en_cok_ms": 9
+   },
+   {
+    "istek": "GET /api/workspace/accounts/:id",
+    "sayi": 3,
+    "toplam_ms": 9,
+    "en_cok_ms": 3
+   },
+   {
+    "istek": "GET /api/workspace/report-center/acik-faturalar",
+    "sayi": 3,
+    "toplam_ms": 7,
+    "en_cok_ms": 3
+   },
+   {
+    "istek": "GET /api/workspace/bank/accounts",
+    "sayi": 1,
+    "toplam_ms": 6,
+    "en_cok_ms": 6
+   },
+   {
+    "istek": "PUT /api/admin/negative-policy",
+    "sayi": 1,
+    "toplam_ms": 5,
+    "en_cok_ms": 5
+   },
+   {
+    "istek": "GET /api/workspace/plans/:id",
+    "sayi": 1,
+    "toplam_ms": 2,
+    "en_cok_ms": 2
+   },
+   {
+    "istek": "GET /api/workspace/bank/pos",
+    "sayi": 1,
+    "toplam_ms": 2,
+    "en_cok_ms": 2
+   },
+   {
+    "istek": "GET /api/workspace/ledger/lock",
+    "sayi": 1,
+    "toplam_ms": 2,
+    "en_cok_ms": 2
+   }
+  ]
+ }
+}
