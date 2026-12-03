@@ -15,6 +15,8 @@ import { assertLines, openingLines } from "../bank/voucher.mjs";
 import { CASH_OPENING_TEXT } from "../cash-opening.mjs";
 import { closeDaySql } from "../accounts.mjs";
 
+// 2.5.2 D4a TUR 5 (2a): hesabı atanmamış alt hesap → ana hesabı (lib/bank/voucher.mjs UNASSIGNED_SUB'un tersi; 102.00 / 108.00 dışındaki "atanmamış" satır — ör. 300 / 309 — yazılmadı listesinde kalır).
+const UNASSIGNED_ROLE = Object.freeze({ "102.00": "102", "108.00": "108" });
 export const DEVIR_WORK_DIR = "devir-calisma";
 export const WORK_FILES = Object.freeze({ arsiv: "arsiv.sqlite", yeniYil: "yeni-yil.sqlite" });
 /** Boş alan çarpanı (tasarım §4.1 adım 3): iki çalışma dosyası + budama / göç sırasında günlük payı. */
@@ -394,7 +396,8 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
   const cash = ny.kasa;
   const bankRows = (ny.banka || []).filter(row => row.bankaHesabi && row.minor);
   const bankAccounts = has(store, "bank_accounts") ? store.all("SELECT id, kind, gl, gl_sub, currency, name, opening_date AS openingDate FROM bank_accounts WHERE COALESCE(opening_date, '') <= ? ORDER BY id", K) : [];
-  if ((cash && cash.minor) || bankRows.length || bankAccounts.length) {
+  const hasLoose = (ny.banka || []).some(row => row.atanmamis && !row.bankaHesabi && !row.posTerminali && row.minor && UNASSIGNED_ROLE[row.alt] === row.hesap);
+  if ((cash && cash.minor) || bankRows.length || bankAccounts.length || hasLoose) {
     bank.post({
       user,
       module: "devir",
@@ -430,10 +433,28 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
           store.run("UPDATE fin_events SET devir_run = ? WHERE id = ?", runId, event.id);
           written.banka += 1;
         }
+        // 2.5.2 D4a TUR 5 (İş 1 — 2a; S-D4B2-1 = A; d4a5-tasarim.md): hesabı atanmamış 102.00 / 108.00 bakiyesi AYNI atanmamış alt hesaba K+1 açılışı — TEK Banka Fişi (açılış türü,
+        // hesapsız: bankRef ''), satırları Devir Kapanışı'nın (lib/bank/voucher.mjs carryLines) TERSİ: borç bakiyesi B 102.00 / 108.00 — A 500 rolü (defterde 519, effectiveGl), alacak
+        // bakiyesi ters yön. Başlık devir izli (Devri Geri Al / Yenile bulur). POS tanımına bağlı 108.NN (pos-bekleyen) KAPSAM DIŞI — yazılmadı listesinde kalır.
+        const loose = (ny.banka || []).filter(row => row.atanmamis && !row.bankaHesabi && !row.posTerminali && row.minor && UNASSIGNED_ROLE[row.alt] === row.hesap);
+        if (loose.length) {
+          const lines = [];
+          for (const row of loose) {
+            const role = row.hesap === "102" ? "bank" : "pos";
+            const minor = Math.abs(row.minor);
+            const debit = row.minor > 0;
+            lines.push({ role, gl: row.hesap, sub: row.alt, ref: "", side: debit ? "D" : "C", tryMinor: minor, currency: "TRY", fxMinor: minor });
+            lines.push({ role: "opening", gl: "500", side: debit ? "C" : "D", tryMinor: minor, currency: "TRY", fxMinor: minor });
+          }
+          assertLines(lines);
+          const event = bank.voucher({ type: "opening", date: next, bankRef: "", currency: "TRY", description: "Açılış Bakiyesi · Hesabı Atanmamış Eski Hareketler", origin: "devir", originKey: `devir-${K.slice(0, 4)}-banka-atanmamis` }, lines);
+          store.run("UPDATE fin_events SET devir_run = ? WHERE id = ?", runId, event.id);
+          written.bankaAtanmamis = loose.length;
+        }
       },
     });
   }
-  for (const row of (ny.banka || []).filter(row => !row.bankaHesabi && row.minor)) skipped.push({ tur: row.posTerminali ? "pos" : "banka-atanmamis", kimlik: row.kimlik, hesap: row.alt || row.hesap, minor: row.minor, neden: "tur-2" });
+  for (const row of (ny.banka || []).filter(row => !row.bankaHesabi && row.minor && !(row.atanmamis && !row.posTerminali && UNASSIGNED_ROLE[row.alt] === row.hesap))) skipped.push({ tur: row.posTerminali ? "pos" : "banka-atanmamis", kimlik: row.kimlik, hesap: row.alt || row.hesap, minor: row.minor, neden: "tur-2" });
   // 4. Stok (ürün ürün; miktar eksi dahil, değer planın — yearEnd).
   const insertMove = store.db.prepare(
     "INSERT INTO stock_moves (id, item_id, kind, qty, unit_price, amount, date, note, pay, is_opening, created_by, created_at, devir_run) VALUES (?, ?, ?, ?, ?, ?, ?, 'Devir Açılışı', 'none', 1, ?, ?, ?)",

@@ -201,7 +201,9 @@ describe("D4b tur 2 — takas şartı ve başlatma redleri (canlı aynen)", () =
     assert.equal((await api.post("/api/workspace/cash", { kind: "out", amount: "5", date: "2027-01-05", description: "Sonra", cashForce: true })).status, 200, "kip kapandı (Kasa'da nakit yok — eksi Kasa sorusu onaylı)");
   });
 
-  it("başlatma redleri: hesabı atanmamış 102.00 bakiyesi; 001'de bekleyen geri yükleme — 409, dört alan, yedek alınmaz, bakım açılmaz", async () => {
+  // 2.5.2 D4a TUR 5 (2a; S-D4B2-1 = A — BEKLENTİ BİLEREK DEĞİŞTİ): hesabı atanmamış 102.00 bakiyesi artık başlatma reddi DEĞİL — yeni yıla K+1 açılışıyla yazılır (test/devir-d4a5-atanmamis.test.mjs);
+  // önceden 409 'atanmamis-banka' ("… programın bu sürümünde yeni yıla açılış olarak taşınamıyor …"). 001'de bekleyen geri yükleme reddi AYNEN.
+  it("başlatma: hesabı atanmamış 102.00 bakiyesi takası DURDURMAZ (S-D4B2-1 = A); 001'de bekleyen geri yükleme — 409, dört alan, yedek alınmaz, bakım açılmaz", async () => {
     assert.ok(typeof routes.unwrittenMoney === "function", "takas yok (eski kod)");
     const side = track(await boot({ now: NOW }));
     const api = side.api;
@@ -209,14 +211,10 @@ describe("D4b tur 2 — takas şartı ve başlatma redleri (canlı aynen)", () =
     await must("borç", api.post(`/api/workspace/accounts/${c}/entries`, { kind: "debt", amount: "700", date: "2026-11-05", note: "Kasım" }));
     const transfer = await api.post(`/api/workspace/accounts/${c}/entries`, { kind: "in", amount: "700", date: "2026-11-20", note: "Havale", method: "bank" });
     assert.equal(transfer.status, 200, `hesapsız havale: ${JSON.stringify(transfer.data).slice(0, 300)}`);
-    const backupsBefore = (await must("devir yedekleri", api.get("/api/admin/devir/backups"))).backups.length;
     const { started } = await startTakas(api);
-    assert.equal(started.status, 409);
-    assert.equal(started.data.ileti?.kod ?? started.code, "atanmamis-banka");
-    assert.match(started.data.error, /hesabı atanmamış banka \/ POS bakiyesi var: 102\.00 Hesabı Atanmamış Eski Hareketler borç yönünde 700,00 TL/);
-    assert.match(started.data.error, /Gidilecek yer: Banka › Hesabı Atanmamış Eski Hareketler\. Verileriniz değişmedi\./);
-    assert.equal((await must("devir yedekleri", api.get("/api/admin/devir/backups"))).backups.length, backupsBefore, "yedek alınmadı");
-    assert.equal((await must("bakım", api.get("/api/admin/maintenance"))).active.length, 0, "bakım açılmadı");
+    assert.equal(started.status, 200, `takas başlatma: ${started.status} ${JSON.stringify(started.data).slice(0, 400)}`);
+    const job = await waitJob(api, started.data.id);
+    assert.equal(job.state, "done", JSON.stringify(job.error || job.nedenler || {}).slice(0, 800));
 
     // Bekleyen 001 geri yüklemesi.
     const side2 = track(await boot({ now: NOW }));
