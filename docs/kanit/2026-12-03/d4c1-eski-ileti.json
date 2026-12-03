@@ -1,0 +1,58 @@
+{
+  "ad": "d4c1-eski-ileti",
+  "komut": "node --test test/devir-d4c1-ileti.test.mjs",
+  "commit": null,
+  "dal": null,
+  "kirli": null,
+  "izlenmeyen": null,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T00:15:05.357Z",
+  "sure_sn": 0.3,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 5,
+    "gecen": 0,
+    "basarisiz": 5,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 5 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4c tur 1 — Devri Geri Al'ın iletileri (DEVİR NEDEN DURDU) › kataloğun HER nedeni üretilir: dört alan temiz, tablo adı yok, durduranlarda en az iki adım ve verinin hâlini söyleyen güvence; uyarılar 'uyarir'",
+      "konum": "test/devir-d4c1-ileti.test.mjs:43:3",
+      "hata": "Devri Geri Al'ın iletileri yok (eski kod)"
+    },
+    {
+      "ad": "D4c tur 1 — Devri Geri Al'ın iletileri (DEVİR NEDEN DURDU) › bakım kapısı: Geri Al'ın bakımı ve 001'in Geri Al bekleyişi kendi cümlesiyle (devrin cümleleri aynen)",
+      "konum": "test/devir-d4c1-ileti.test.mjs:80:3",
+      "hata": "The input did not match the regular expression /“002 · Örnek” şirketinde devir geri alınıyor; bu sırada kayıt girilemez\\. Devir geri alınırken şirketin dosyası devir öncesi yedekle değiştirilir; araya giren kayıt kaybolurdu\\./. Input: · \"“002 · Örnek” şirketinde devir geri alınıyor; bu sırada kayıt girilemez. Devir şirketin verisini arşiv ve yeni yıl olarak ayırırken araya giren kayıt iki dosyadan birinde kaybolurdu. Yapılacaklar: (1) Birkaç dakika sonra yeniden deneyin. (2) Devrin durumunu Yıl Sonu Devri'nde izleyebilirsiniz. Gidilecek yer: Ayarlar › Yıl Sonu Devri. Bu istekle hiçbir kayıt yazılmadı.\" (beklenen , gelen “002 · Örnek” şirketinde devir geri alınıyor; bu sırada kayıt girilemez. Devir şirketin verisini arşiv ve yeni yıl olarak ayırırken araya giren kayıt iki dosyadan birinde kaybolurdu. Yapılacaklar: (1) Birkaç dakika sonra yeniden deneyin. (2) Devrin durumunu Yıl Sonu Devri'nde izleyebilirsiniz. Gidilecek yer: Ayarlar › Yıl Sonu Devri. Bu istekle hiçbir kayıt yazılmadı.)"
+    },
+    {
+      "ad": "D4c tur 1 — Devri Geri Al'ın iletileri (DEVİR NEDEN DURDU) › KAYNAK TARAMASI: Geri Al'ın kodundaki her neden (devirGeriAlIletisi / undoRefuse / geriAlNeden / kod:) kataloğun anahtarı; katalog kaynağı = DEVIR_GERI_AL_KODLARI",
+      "konum": "test/devir-d4c1-ileti.test.mjs:90:3",
+      "hata": "Devri Geri Al'ın iletileri yok (eski kod)"
+    },
+    {
+      "ad": "D4c tur 1 — Geri Al'ın saf yardımcıları (yalnız son devir; yedek seçimi; onay sözcüğü) › undoTargetOf: iki yıllık zincirde öncekinin Geri Al'ı 'son-devir-degil'; kayıt ↔ canlı çalışma farkı 'devir-tutarsiz'; yıl verilmezse son",
+      "konum": "test/devir-d4c1-ileti.test.mjs:116:3",
+      "hata": "Devri Geri Al yok (eski kod)"
+    },
+    {
+      "ad": "D4c tur 1 — Geri Al'ın saf yardımcıları (yalnız son devir; yedek seçimi; onay sözcüğü) › pickDevirBackup: kayıttaki ad; yoksa aynı yılın devir-öncesi etiketli + AYNI çalışmalı yedeği; yarım → bozuk; başka devrin → başka",
+      "konum": "test/devir-d4c1-ileti.test.mjs:129:3",
+      "hata": "Devri Geri Al yok (eski kod)"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4c1d/kanit/2026-12-03/d4c1-eski-ileti.log",
+  "klasor": "/dev/shm/d4c1d-eski",
+  "ham_cikti_sha256": "1bd0693149e9b295b46240a36db5f01aae79bf64c397f50665e8c2a24b453685",
+  "ham_cikti_bayt": 7726
+}
