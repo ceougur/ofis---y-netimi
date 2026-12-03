@@ -1,0 +1,18 @@
+HIZ · Cari Listesi dönemli yükleme (ekrandan) · nproc 4 · 15:56:40
+=== taban (9f560d9f2) · başta 1.34 2.09 3.05 1/137 30308 
+kod /dev/shm/bkt1-eski · veri /dev/shm/bkt1-olc-kopya · yük (başta) 1.34 2.09 3.05
+veri: 1484 cari, 102295 cari satırı
+Bu Ay seçimi → liste çizildi (ms): 1240, 1007, 953 · ortanca 1007
+Dönem Yok → liste çizildi (ms): 1182, 858, 958 · ortanca 958
+Tarih Aralığı (takvim eşdeğeri, bitiş seçimi) → liste çizildi (ms): 1143, 1269, 1180 · ortanca 1180
+yük (sonda) 1.61 2.03 2.98
+çıkış 0
+=== bu-dal (6c86c59b7) · başta 1.61 2.03 2.98 1/147 30634 
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-a9560cc5d44f3d4ff · veri /dev/shm/bkt1-olc-kopya · yük (başta) 1.61 2.03 2.98
+veri: 1484 cari, 102295 cari satırı
+Bu Ay seçimi → liste çizildi (ms): 1039, 1006, 1019 · ortanca 1019
+Dönem Yok → liste çizildi (ms): 1014, 1064, 881 · ortanca 1014
+Tarih Aralığı (takvim eşdeğeri, bitiş seçimi) → liste çizildi (ms): 1177, 884, 934 · ortanca 934
+yük (sonda) 1.98 2.06 2.94
+çıkış 0
+bitti 15:58:20
