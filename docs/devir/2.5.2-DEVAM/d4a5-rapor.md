@@ -156,27 +156,27 @@ iki tura bölünür).
 
 ## §8 Mutant tablosu (bu devam; ayrı kopya `/dev/shm/d4a5d-mut/kopya` — son kodun kopyası; betik `docs/kanit/2026-12-03/d4a5d-mutasyon/betik-mutasyon.py.txt`)
 
-| Mutant | Kural | Testler | UTC | İstanbul |
+| Mutant | Kural | Testler | UTC | İstanbul (sonuç satır satır UTC ile AYNI — `diff` boş) |
 |---|---|---|---|---|
-| M01 | 2a açılış yazılmaz | atanmamis | ÖLDÜ (6 / 7 kırmızı) | (İST sütunu) |
-| M02 | 2a takas reddi geri | atanmamis + d4b2-takas | ÖLDÜ | |
-| M03 | 2b açık tutar devirden okunmaz | supheli | ÖLDÜ | |
-| M04 | 2b "Al" ≤K tarihinde (ayırıcının olay tarihi) | supheli | YAŞADI — EŞDEĞER | |
-| M05 | 2b devir alacağı tahsilat sayılır (JS) | supheli | ÖLDÜ | |
-| M06a / M06b | 2b ≤K karşılık ayırıcıda / yevmiyede | supheli | ÖLDÜ / ÖLDÜ | |
-| M07 | 2b karşılık açılışı yazılmaz | supheli | ÖLDÜ | |
-| M08 | 2b devir alacağı tahsilat sayılır (SQL ikizi) | supheli | YAŞADI — EŞDEĞER | |
-| M09 | 2b ≤K başlık denetimi arşive bırakılmaz | supheli | ÖLDÜ | |
-| M10 | 2b cari şüpheli satırı yazılmaz | supheli | ÖLDÜ | |
-| M11 | 2b 519 beklenene karşılık parçası girmez | supheli | ÖLDÜ | |
-| M12 | 3 kalan evrağın fatura bağı plana girmez | evrak | ÖLDÜ | |
-| M13 | 3 Mutabakat devir kalemini tanımaz | evrak | ÖLDÜ | |
-| M14 | 3 kart arşiv künyesini okumaz | evrak | ÖLDÜ | |
-| M15 | 3 devir kalemine yönelen evrak bağına başvuru yazılmaz | evrak | ÖLDÜ | |
-| M16 | 4 tahsildeki evrak taşınmaz | evrak | ÖLDÜ | |
-| M17 | S-DKDV-1 denetim eşleştirmeyi saymaz | donem-sonucu | ÖLDÜ (2 / 5) | |
-| M18 | S-DKDV-1 ters kaydı saymaz | donem-sonucu | ÖLDÜ (1 / 5) | |
-| M19 | S-DKDV-1 her 590 / 591 satırını sayar (kapanış fişi dahil) | donem-sonucu | ÖLDÜ (3 / 5) | |
+| M01 | 2a açılış yazılmaz | atanmamis | ÖLDÜ (6 / 7 kırmızı) | ÖLDÜ (6 / 7 kırmızı) |
+| M02 | 2a takas reddi geri | atanmamis + d4b2-takas | ÖLDÜ | ÖLDÜ |
+| M03 | 2b açık tutar devirden okunmaz | supheli | ÖLDÜ | ÖLDÜ |
+| M04 | 2b "Al" ≤K tarihinde (ayırıcının olay tarihi) | supheli | YAŞADI — EŞDEĞER | YAŞADI — EŞDEĞER |
+| M05 | 2b devir alacağı tahsilat sayılır (JS) | supheli | ÖLDÜ | ÖLDÜ |
+| M06a / M06b | 2b ≤K karşılık ayırıcıda / yevmiyede | supheli | ÖLDÜ / ÖLDÜ | ÖLDÜ / ÖLDÜ |
+| M07 | 2b karşılık açılışı yazılmaz | supheli | ÖLDÜ | ÖLDÜ |
+| M08 | 2b devir alacağı tahsilat sayılır (SQL ikizi) | supheli | YAŞADI — EŞDEĞER | YAŞADI — EŞDEĞER |
+| M09 | 2b ≤K başlık denetimi arşive bırakılmaz | supheli | ÖLDÜ | ÖLDÜ |
+| M10 | 2b cari şüpheli satırı yazılmaz | supheli | ÖLDÜ | ÖLDÜ |
+| M11 | 2b 519 beklenene karşılık parçası girmez | supheli | ÖLDÜ | ÖLDÜ |
+| M12 | 3 kalan evrağın fatura bağı plana girmez | evrak | ÖLDÜ | ÖLDÜ |
+| M13 | 3 Mutabakat devir kalemini tanımaz | evrak | ÖLDÜ | ÖLDÜ |
+| M14 | 3 kart arşiv künyesini okumaz | evrak | ÖLDÜ | ÖLDÜ |
+| M15 | 3 devir kalemine yönelen evrak bağına başvuru yazılmaz | evrak | ÖLDÜ | ÖLDÜ |
+| M16 | 4 tahsildeki evrak taşınmaz | evrak | ÖLDÜ | ÖLDÜ |
+| M17 | S-DKDV-1 denetim eşleştirmeyi saymaz | donem-sonucu | ÖLDÜ (2 / 5) | ÖLDÜ (2 / 5) |
+| M18 | S-DKDV-1 ters kaydı saymaz | donem-sonucu | ÖLDÜ (1 / 5) | ÖLDÜ (1 / 5) |
+| M19 | S-DKDV-1 her 590 / 591 satırını sayar (kapanış fişi dahil) | donem-sonucu | ÖLDÜ (3 / 5) | ÖLDÜ (3 / 5) |
 
 EŞDEĞER mutantlar (gözlenebilir davranışı değiştiremez — test yazılamaz; kod okumasıyla gerekçe):
 - M04: ayırıcıda (`lib/doubtful-gl.mjs` allocateDoubtful) "Al" olayının tarihi yalnız sıralamada kullanılır; devir kaydının yeni yıldaki öbür bütün olayları ≥ K+1 (≤K karşılıklar atlanır,
