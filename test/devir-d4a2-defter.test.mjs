@@ -142,8 +142,15 @@ describe("D4a tur 2 — KDV açılışı (G-3): Ocak mahsubu ve KDV Özeti devir
     assert.equal(item.ok, true, String(JSON.stringify(item.ayrinti)).slice(0, 1200));
   });
 
+  it("kuru koşu: yeni yılın Mutabakat'ında 190 / 360 YEŞİL (KDV açılışı beklenen tutarlarda); kalan tek kırmızı opening:519 (BİLİNEN — lib/ledger-opening.mjs, D4a TUR 3'E)", () => {
+    const item = row(seen.dry, "mutabakat-yeni-yil");
+    const red = (item.ayrinti?.kirmizi || []).map(entry => [entry.kod, entry.defter, entry.beklenen]);
+    assert.deepEqual(red, [["opening:519", 0, -1520]]);
+  });
+
   it("yeni yıl dosyası (veri tabanı): KDV açılışı vat_openings'te, devir_run dolu; devreden 190 = 400,00 TL", () => {
     const rows = next.server.app.store.all("SELECT account, period, minor, date, devir_run AS run FROM vat_openings ORDER BY account, period");
+    assert.deepEqual(rows.map(r => [r.account, r.period, r.minor]), [["190", "", 40000], ["360", "", -12000]], "Aralık mahsubu yapılmış dosyada KDV açılışı: devreden 190 ve ödenecek 360 (dönemsiz)");
     assert.ok(rows.length >= 1, "KDV açılışı yazıldı");
     assert.ok(rows.every(r => r.run && r.date === "2027-01-01"), JSON.stringify(rows));
     const carry190 = rows.filter(r => r.account.startsWith("190")).reduce((sum, r) => sum + r.minor, 0);

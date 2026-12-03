@@ -60,3 +60,27 @@ Bekleyen sınıfı KIRMIZI, üç değişmez: `yeni-k-oncesi-madde` (7 madde — 
 10. İki kişi aynı anda: kilit / kart / tür değişimi aynı anda — ret iletisi tutarlı (tek yazım işlemi).
 11. Gece yarısı İstanbul ↔ UTC: `plan_imports` budaması UTC güne göre — 01.01 00:30 İstanbul (= 31.12 21:30 UTC) yüklemesi ölçülür (iki TZ).
 12. Açık kalemli / evraklı / KDV'li şirkette takaslı devir: önce 'bekleyen' ile durur, sonra geçer; değişmez tablosunun bütün sınıfları.
+
+## 5. Uygulanan (tur sonu — koddan; §1'deki plandan sapmalar burada)
+- §2 düzeltme: `archive_refs` plan okuyucu sınıfı `D` (tarihsiz, aynen kalır), uygulayıcı `{ arsiv: "aynen", yeniYil: "aynen" }`; `vat_openings` dizini `(account, period)`; ikisi göçle AYNI commit'te (BM-D4A1-1 = A).
+- Defter rotası (`routes/ledger.mjs`): açık kalem 519; devir evrakının ≤K maddesi bastırılır, "devir" olayı K+1 açılışı (canlıysa); tahsildeki evrakın ≤K tahsile verme günü K+1'e alınır, K'de
+  kapanmış tahsil maddesi düşer; devir kartı (KG-5) kart → net pay (carili / kapsayan kart Mevcut Borç gibi, carisiz kart tek açılışla); KDV açılışı (`vat_openings`) fiş benzeri açılış maddesi
+  (B 190 / 191 ya da A 391 / 360, karşı 519) ve beklenen tutarlara ek; Kilidi Aç / Kilidi Kaldır tabanın altına inmez (409 `devir-base-lock`, DEVİR NEDEN DURDU ileti alanlarıyla; kilit
+  görünümü `unlock.allowed=false` + neden); Açılış Eşleştirme fişi ≤K tarihli olamaz (409 `devir-closed`).
+- Cari defteri (`lib/accounts.mjs accountLedger`): devir kartı satırı tutarsız iz ("Taksit Planı (devir)"), devir açılış satırı tutarsız; K'den önce kapanmış kartın vazgeçilen kalanı yazılmaz.
+- KDV (`routes/tax.mjs`): devreden 190 açılış gününün bir önceki gününe (önceki dönemden devreden), dönemi ≤K olan 191 / 391 açılışı yeni yılın aylarına girmez.
+- Eksik yollar: cari türü (S-D4A1-1 = A; 409 `devir-account-type`), Cari Düzenle açılış vadesi ve Kasa Açılışı (409 `devir-row`), devir kartı silme / tutar / cari / Kayıt Tarihi (409
+  `devir-row`; Kayıt Tarihi ≤K kartta önce `devir-closed`), K'de kapanmış kartın yeniden açılması (409 `devir-closed`), Excel / Sheets çek ve taksit (Tablodan Aktar aynı yükleme yolu)
+  yüklemesinde ≤K satır nedeniyle ATLANIR (kalan yazılır); çek kartının ana alan notu devir cümlesiyle.
+- YAPILMADI (raporda 'D4a TUR 3'E'): tek borç sırası ön geçişi (netleşme, kart → net pay'in TYK tarafı, BM-6, BM-T2-1 / BM-T2-2), Ödeme Sözü, POS 108.NN, BM-K2-1 adımı, ön izleme bilgileri,
+  Devri Yenile okuyucu arayüzü. Gerekçe: para çekirdeği; bu turda defter rotası + eksik yollar + G-3 / G-4 kanıtla kapatıldı, kuyruk değişikliği eski kodla fark testi ve kâhin
+  karşılaştırması isteyen ayrı bir halka.
+
+## 6. Takas şartının 'bekleyen' sınıfı — KARAR: KALIR (kaldırılmadı, boşaltılmadı)
+- Ortak senaryoda D4a tur 1'in iki bekleyen değişmezi (`yeni-k-oncesi-madde`, `devirli-devirsiz-bekleyen`) bu turda YEŞİL; `mutabakat-yeni-yil` hâlâ KIRMIZI (gl:120 −800, party:accounts
+  1 cari, opening:519 −11.500) — kök neden bu turun dosya sınırı DIŞINDAKİ iki yükleyici: Cari Listesi kart bakiyesi (`routes/accounts.mjs list` — plans özetiyle; kart → net pay'i bilmiyor;
+  bu turda o işleve dokunma girişimi reddedildi) ve 519 beklenen tutarı (`lib/ledger-opening.mjs openingCounterpart` — devir satırını / devir evrak olayını / KDV açılışını saymıyor, devir kartı
+  açılışını sayıyor). KDV'li şirkette kalan tek kırmızı opening:519 (+1.800; aynı yükleyici).
+- Sınıf boşaltılırsa takas yeni yılda Mutabakat'ı kırmızı bir dosya açar; sınıf kaldırılırsa aynı. Bu yüzden 'bekleyen' KALIR, takas DURUR (S-D4B2-1 de yanıtsız). Sınır dışı iki yükleyici
+  düzelince (D4a TUR 3'E) sınıf boşalır; o zaman kaldırma kararı (D4b DÜZELTMESİNE) ölçümle verilir.
+- Geri Al → yeniden devir bu turda koşulmadı (D4c TUR 2'nin dosyası; DENENMEYEN).
