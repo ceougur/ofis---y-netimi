@@ -1099,6 +1099,21 @@
       note.hidden = !reason;
     }
   }
+  // 2.5.2 KİLİT TUR 4a (S-KLDK-1 = A): reddedilen geri almanın iletisi (fişin düzelttiği dönem, kilidin fiş yerinde kalarak inebileceği en erken gün ve adımlar) kartta görünür
+  // yazı olarak kalır — bildirim birkaç saniyede kaybolur, adımlar okunamaz. Kart yeniden yüklenince (kilit kaydedildi, fiş ters kaydedildi) silinir.
+  function renderLockRefused(text) {
+    let note = $("#adm-period-refused");
+    if (!note && text) {
+      note = document.createElement("p");
+      note.className = "adm-muted adm-warn-text";
+      note.id = "adm-period-refused";
+      $("#adm-period-status").before(note);
+    }
+    if (note) {
+      note.textContent = text;
+      note.hidden = !text;
+    }
+  }
   function renderLock({ lockedUntil, freeze }) {
     const status = $("#adm-period-status");
     const extra = lockedUntil ? freezeText(freeze) : "";
@@ -1145,6 +1160,7 @@
       renderLock(view);
       $("#adm-period-clear").hidden = !view.lockedUntil;
       renderUnlock(view);
+      renderLockRefused("");
       freezeFailures = 0;
       watchFreeze(view);
     } catch (error) {
@@ -1201,6 +1217,7 @@
       HOF.toastError(error);
       // Temizlik sürüyor (409 ledger-cleanup-running): kart ilerlemeyi gösterir, Kilitle temizlik bitince açılır.
       if (error?.data?.code === "ledger-cleanup-running") await loadPeriod();
+      if (error?.data?.code === "rule-diff-correction-active") renderLockRefused(`${value ? `Kilit ${dayText(value)} gününe alınamadı` : "Kilit kaldırılamadı"}: ${error.message}`);
     } finally {
       lockSaving = false;
       syncLockButton();

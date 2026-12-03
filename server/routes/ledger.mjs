@@ -552,33 +552,68 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
   // alır; kilit açılırsa dönem yeniden donar ve fark ikinci bir fişle yeniden düzeltilebilir (602 / 519 iki kez sayılır). "Açma" = kilidi kaldırmak ya da daha erken bir güne almak
   // (BAŞ MİMAR KD3-4 KABUL: donmuş satır düşürmeyen kısmi açma da); ileri almak / aynı güne yeniden kaydetmek açma değildir. Etkin fiş = ters kaydedilmemiş Kural Farkı Düzeltme Fişi
   // (lib/ledger-opening.mjs postedRuleDiffCorrections — Kural Farkı Düzeltme ekranının listesiyle aynı tanım). Dönüş: null ya da ileti { baslik, neOldu, neden, neYapmali, nereye, fisler }.
+  //
+  // 2.5.2 KİLİT TUR 4a — S-KLDK-1 = A (KULLANICI 03.12.2026 03:57 UTC, BM-SORU-1, AYNEN: "sorularına önerini uygula"): ret YALNIZ kilit, etkin fişin DÜZELTTİĞİ günün ÖNCESİNE
+  // alınmak (ya da kaldırılmak) istendiğinde; o güne ya da sonrasına geri alma serbest, fiş yerinde kalır, ikinci fiş açılmaz (2.5.1'deki gibi). İleti fişin düzelttiği dönemi ve üç adımı
+  // yazar (kilidi o güne al → Ters Kaydet (kendi tarihiyle) → kilidi istenen güne al). Birden çok etkin fiş: kural HER fişe ayrı (her fiş kendi düzelttiği günü korur); adımlar en geç
+  // düzelttiği günden başlayarak. (BM KD3-4'ün "her açmayı reddet" okuması bu kararla değişti.)
+  // FİŞİN DÜZELTTİĞİ GÜN = fiş tarihinin bir önceki günü: fiş YALNIZ POST rule-diff-correction'la, kilit + 1 tarihiyle yazılır (correctionView date = nextDayOf(lock); fiş
+  // değiştirilemez) — yazıldığı andaki kilit günü, açıklamasındaki "Kilitli Dönem: … ve Öncesi" ve kilit izinin o anki kapsamıyla aynı (docs/devir/2.5.2-DEVAM/kilit4a-tasarim.md).
+  const correctedThrough = date => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(date || ""))) return "";
+    const at = new Date(`${date}T00:00:00Z`);
+    at.setUTCDate(at.getUTCDate() - 1);
+    return at.toISOString().slice(0, 10);
+  };
   function unlockBlock(target, previous) {
     if (!previous || (target && target >= previous)) return null;
     const active = postedRuleDiffCorrections(store).active;
     if (!active.length) return null;
+    // Fişin yerinde kalarak kilidin inebileceği en erken gün: etkin fişlerin düzelttiği günlerin en geçi (her fiş kendi gününü korur).
+    const earliest = active.reduce((max, voucher) => (correctedThrough(voucher.date) > max ? correctedThrough(voucher.date) : max), "");
+    const blocking = active.filter(voucher => !target || target < correctedThrough(voucher.date));
+    if (!blocking.length) return null;
     const totalOf = id => Number(store.get("SELECT COALESCE(SUM(debit_minor), 0) AS n FROM ledger_voucher_lines WHERE voucher_id = ?", id)?.n) || 0;
-    const fisler = active.map(voucher => ({ id: voucher.id, no: voucherNoText(voucher.year, voucher.no), tarih: voucher.date, tutarMinor: totalOf(voucher.id) }));
-    const fisText = listText(fisler.map(row => `${row.no} (${devirDay(row.tarih)}, ${tlText(row.tutarMinor)})`));
+    const fisler = blocking.map(voucher => ({ id: voucher.id, no: voucherNoText(voucher.year, voucher.no), tarih: voucher.date, duzelttigiGun: correctedThrough(voucher.date), tutarMinor: totalOf(voucher.id) }));
+    const fisOf = row => `${row.no} (${devirDay(row.tarih)}, ${tlText(row.tutarMinor)})`;
+    // Düzelttiği güne göre (en geç önce) gruplar: aynı gün düzelten fişler tek adımda ters kaydedilir.
+    const days = [...new Set(fisler.map(row => row.duzelttigiGun))].sort().reverse();
+    const groups = days.map(day => ({ day, rows: fisler.filter(row => row.duzelttigiGun === day) }));
+    const neOldu = groups.length === 1
+      ? `${listText(groups[0].rows.map(fisOf))} numaralı Kural Farkı Düzeltme ${groups[0].rows.length > 1 ? "Fişleri" : "Fişi"} kilitli dönemin (${devirDay(groups[0].day)} ve öncesi) Kural Değişikliği Farkını düzeltiyor`
+      : `Kural Farkı Düzeltme Fişleri kilitli dönemlerin Kural Değişikliği Farkını düzeltiyor: ${listText(groups.map(group => `${listText(group.rows.map(fisOf))} ${devirDay(group.day)} ve öncesini`))}`;
+    const steps = [];
+    let lockAt = previous;
+    for (const group of groups) {
+      if (lockAt > group.day) steps.push(`Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına ${devirDay(group.day)} yazıp Kilitle'yi seçin (fişin düzelttiği gün; fiş yerinde kalır)`);
+      lockAt = group.day;
+      const nos = listText(group.rows.map(row => row.no));
+      steps.push(`${DEVIR_TARGETS.kuralFarki.ekran}'nde Yazılmış Düzeltme Fişleri'nden ${nos} için Ters Kaydet'i seçin (ters kayıt fişin kendi tarihiyle yazılır: ${listText([...new Set(group.rows.map(row => devirDay(row.tarih)))])})`);
+    }
+    steps.push(target
+      ? `Sonra Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına ${devirDay(target)} yazıp Kilitle'yi seçin; o dönemde fark hâlâ varsa program yeni düzeltme fişini önerir`
+      : "Sonra Dönem Kilidi'nde Kilidi Kaldır'ı seçin; kilit yeniden konduğunda o dönemde fark hâlâ varsa program yeni düzeltme fişini önerir");
     const ileti = {
       baslik: "Önce Düzeltme Fişini Ters Kaydedin",
-      neOldu: `${fisText} numaralı Kural Farkı Düzeltme ${fisler.length > 1 ? "Fişleri" : "Fişi"} kilitli dönemin (${devirDay(previous)} ve öncesi) Kural Değişikliği Farkını düzeltiyor`,
-      neden: `Kilit ${target ? `${devirDay(target)} gününe alınırsa` : "kaldırılırsa"} kilitli dönem yeniden donar ve aynı fark ikinci bir fişle yeniden düzeltilebilir; fark iki kez sayılır, defter tutmaz`,
-      neYapmali: [`${DEVIR_TARGETS.kuralFarki.ekran}'nde Yazılmış Düzeltme Fişleri'nden ${fisler.length > 1 ? "fişleri" : "fişi"} Ters Kaydet ile geri alın`, `Sonra Dönem Kilidi'nde ${target ? `Son Kapalı Gün (Dahil) alanına ${devirDay(target)} yazıp Kilitle'yi seçin` : "Kilidi Kaldır'ı seçin"}`],
+      neOldu,
+      neden: `Kilit ${target ? `${devirDay(target)} gününe alınırsa` : "kaldırılırsa"} ${fisler.length > 1 ? "fişlerin" : "fişin"} düzelttiği dönem yeniden donar ve aynı fark ikinci bir fişle yeniden düzeltilebilir; fark iki kez sayılır, defter tutmaz. Kilit, ${active.length > 1 ? "fişler" : "fiş"} yerinde kalarak en erken ${devirDay(earliest)} gününe geri alınabilir`,
+      neYapmali: steps,
       nereye: DEVIR_TARGETS.kuralFarki,
     };
-    return { ...ileti, metin: iletiMetni(ileti), fisler };
+    return { ...ileti, metin: iletiMetni(ileti), fisler, enErken: earliest };
   }
   const assertUnlockAllowed = (target, previous) => {
     const block = unlockBlock(target, previous);
-    if (block) throw new HttpError(409, block.metin, { code: "rule-diff-correction-active", ileti: { baslik: block.baslik, neOldu: block.neOldu, neden: block.neden, neYapmali: block.neYapmali, nereye: block.nereye }, fisler: block.fisler });
+    if (block) throw new HttpError(409, block.metin, { code: "rule-diff-correction-active", ileti: { baslik: block.baslik, neOldu: block.neOldu, neden: block.neden, neYapmali: block.neYapmali, nereye: block.nereye }, fisler: block.fisler, enErken: block.enErken });
   };
   // Dönem kilidi (v2.0.13): kilitli tarih ve öncesine hareket eklenemez/düzeltilemez/silinemez. Yalnız yönetici değiştirir.
-  // unlock (2.5.1 S-KD2-3): etkin düzeltme fişi varken Kilidi Kaldır pasif ve nedeni (ekran yazısı) — kart bunu gösterir; sunucu PUT'ta yine reddeder.
+  // unlock (2.5.1 S-KD2-3): etkin düzeltme fişi varken Kilidi Kaldır pasif ve nedeni (ekran yazısı) — kart bunu gösterir; sunucu PUT'ta yine reddeder. enErken (2.5.2 S-KLDK-1 = A): kilidin
+  // fiş yerinde kalarak geri alınabileceği en erken gün (etkin fişlerin düzelttiği günlerin en geçi) — Son Kapalı Gün (Dahil) ile o güne kadar geri alma serbest.
   router.get("/api/workspace/ledger/lock", async ({ req, res }) => {
     auth.requirePermission(req, "overview.view");
     const lockedUntil = period?.lockedUntil() || "";
     const block = lockedUntil ? unlockBlock("", lockedUntil) : null;
-    ok(res, { lockedUntil, today: period?.today() || "", frozenThrough: snapshots.coverage(), freeze: freezeView(), unlock: block ? { allowed: false, reason: block.metin, code: "rule-diff-correction-active" } : { allowed: true } });
+    ok(res, { lockedUntil, today: period?.today() || "", frozenThrough: snapshots.coverage(), freeze: freezeView(), unlock: block ? { allowed: false, reason: block.metin, code: "rule-diff-correction-active", enErken: block.enErken } : { allowed: true } });
   });
   router.put("/api/admin/period-lock", async ({ req, res }) => {
     const user = auth.requirePermission(req, "system.manage");
