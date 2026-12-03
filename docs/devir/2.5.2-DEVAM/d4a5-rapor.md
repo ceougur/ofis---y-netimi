@@ -1,4 +1,4 @@
-# D4a TUR 5 — RAPOR (TASLAK; adım adım doluyor)
+# D4a TUR 5 — RAPOR (SON; ilk ajan + kesintiden sonraki devam)
 
 Taban `t252-d4a5-taban` (7da725066). Yedek dalı `claude/ajan-252-d4a5`. Tasarım ve yeniden üretim: `docs/devir/2.5.2-DEVAM/d4a5-tasarim.md`.
 
@@ -381,3 +381,43 @@ Yok — yeni testler `test/*.test.mjs` kalıbında (`npm test` zaten alıyor): `
 Yıl Sonu Devri bölümüne kısa ek: "Hesabı atanmamış eski banka / POS hareketlerinin bakiyesi yeni yıla aynı alt hesapla (Hesabı Atanmamış Eski Hareketler) taşınır; sonra Bu Hesaba Ata ile
 atanabilir." · "Şüpheliye alınmış alacak yeni yıla açık tutarı ve ayrılmış karşılığıyla taşınır." · "Faturası devredilmiş yılda kalan çek / senet silinemez; tutarı, carisi ve tarihi değişmez —
 kartta 'Arşiv <yıl> · Fatura No …' yazar." · "Açılış Eşleştirme'de 590'a dağıtılan tutar devirde dönem kârına eklenir."
+
+## §24 Commit listesi, dal ucu
+
+Taban `t252-d4a5-taban` = 7da725066 → kesik nokta `t252-d4a5-kesik` = c7315aec9 (ilk ajan, 13 commit: 5b4386119 ee38b73e8 55bdb02ba 816dc4f77 f6ec2f15a 4b5fad258 5622f3de1 a64c802df
+376d34761 b4e874495 cf7f439c6 32dac8fe4 c7315aec9) → bu devam (zorlama yok, hepsi ileri):
+
+- b8cdea81c rapor taslağı: kesintiden kurtarılan §3, TARAMA, §4
+- 48866acf6 İş 5 (S-DKDV-1 = B) — ÜRÜN KODU (`server/lib/devir/apply.mjs`) + yeni test
+- 6df1fa8b1 Kanıt: KESİNTİDEN SONRA tablosu; S-DKDV-1 testi taban kırmızı / yeni yeşil (iki TZ); devir komşuları
+- c6bec50dc S-DKDV-1 testi: ters kaydedilmiş Açılış Eşleştirme senaryosu (yalnız test)
+- 5f3307ec8 Kanıt: kâhin cari / defter taban = son kod; genişletilmiş test 3 / 5 → 5 / 5 (iki TZ)
+- de7eafb35 Kanıt: muhasebe sürücüsü (iki TZ) taban = son kod
+- a69740a9e Kanıt: 100 bin sınıf tablosu son kodla (iki TZ); mutasyon UTC
+- 2fe59ddc3 rapor: İş 5 durumu, D4a TUR 6'YA, sıra önerisi, mutant tablosu
+- eb972ee21 Kanıt: hız + devirsiz eşdeğerlik (iki TZ + dönüşümlü dört koşu)
+- ad2353fcc Kanıt: evrak kartı ekran görüntüleri
+- 7eef2f0d7 Kanıt: mutasyon İstanbul
+- 98474a1ef rapor: kâhin karşılaştırması
+- 177732cf5 / 56601cb62 / d9c5efadf / a8a2059af Kanıt: tam `npm test` parça 1 / 2 / 3 / 4
+- 38b8c45e3 rapor: son durum, kabul sayıları, DEVİR NEDEN DURDU, soru / karar / sonraki / doğrulanmadı / denenmeyen / kılavuz
+- (son) bu bölümü ekleyen rapor commit'i — DAL UCU: yedek dalı `claude/ajan-252-d4a5`'in ucu (`git ls-remote origin claude/ajan-252-d4a5`); son iletide SHA yazılı.
+
+Ürün kodunu değiştiren commit'ler (tur boyunca): 55bdb02ba, 816dc4f77, f6ec2f15a, 4b5fad258, b4e874495 (yalnız test), 32dac8fe4, 48866acf6. Bu devamda ürün kodu yalnız 48866acf6'da
+değişti; ondan SONRA koşulanlar: kâhin (üç), 100 bin sınıf (iki TZ), mutasyon (iki TZ), hız, ekran, tam test (dört parça) — hepsi son ürün koduyla.
+
+## §25 Ana oturumun yeniden koşacağı komutlar
+
+Kök: ana oturumun sınama ağacı (dal ucu birleşmiş). Taban kopyası (eski kod kırmızısı): `git worktree add --detach --no-checkout <yer> t252-d4a5-taban` → seyrek checkout (server client test tools
+package.json package-lock.json) → node_modules bağı; YENİ test dosyaları bu kopyaya kopyalanır (ders 51 — düzeltme testin kendisinde değil).
+
+1. Bu turun testleri (iki TZ; tabanda kırmızı sayıları §4 / §13):
+   `TZ=UTC HUKUK_LICENSE_URL=http://127.0.0.1:9 node tools/kanit.mjs kos d4a5-yeni-UTC -- node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/devir-d4a5-atanmamis.test.mjs test/devir-d4a5-supheli.test.mjs test/devir-d4a5-evrak.test.mjs test/devir-d4a5-donem-sonucu.test.mjs test/devir-d4b2-takas.test.mjs test/devir-d4a4-kapi.test.mjs test/defter-kaynak-iz-250.test.mjs test/devir-d4a4-kilit-istisna.test.mjs test/acilis-eslestirme-250.test.mjs`
+   — aynısı `TZ=Europe/Istanbul` (ad `d4a5-yeni-IST`). Beklenen: hepsi yeşil (yeni dört dosya 7 + 22 + 8 + 5).
+2. Kâhin (CI adımları): `npm run test:kahin-cari` (29.333 / 29.333), `npm run test:kahin-defter` (187, 0 fark), `node test/bagimsiz/muhasebe-surucu/kos.mjs --program <kök> --cikti <klasör>`
+   (19.466 test, 18.878 geçti, 154 başarısız, 434 atlanan — tabanla AYNI; sınıflar §11).
+3. 100 bin sınıf tablosu: `OLCUM_PAROLA=… TZV=UTC flock -s -w 3600 <scratchpad>/olcum.lock bash docs/kanit/2026-12-03/d4a5d-sinif/betik-sinif.sh.txt <kök> <etiket> takas` (ve `TZV=Europe/Istanbul`)
+   — beklenen §2 "bu tur" sütunu; takas "Devir Denetimi Tutmadı" (336.90 + stok — D4a TUR 6).
+4. Hız kabul (ders 53 (a)): `ana-kabul/betik/kabul.sh` (aynı kopya, önce / sonra) — değişen yollar §9 listesi (Mutabakat, Ana Defter, Evrak Listesi, Şüpheli Alacaklar, 519 beklenen, kuru koşu).
+5. Tam `npm test` (ders 41; tur yapısal — yeni devir yolları): bu devamda dört parça 6927 / 6927 (§15); birleşimden sonra ana oturum bir kez.
+6. Ekran yürüyüşü: evrak kartı (§10) + §21'de DENENMEYEN ekranlar (Banka Genel Bakış / Hesabı Atanmamış, Şüpheli Alacaklar, carinin kartı, Devir Raporu "Kapanış").
