@@ -7326,3 +7326,71 @@ senaryolarda yok). **Bu bölümün ilk commit'i yalnız YORUMDUR (ders 40 — ö
   okumalı yerleri muhasebe K-D 3'ün sorularının cari karşılığıdır — YİNELENMEZ.
 - **BAŞ MİMAR değerlendirir (soru değil):** Y35-2 (A'nın ölçüsü: borç tarafı kuyruğunun ödeme günü sonundaki görüntüsü, adımın anında bir kez); Y35-3 (çift = net ödeme; Kasa brüt); Y35-4 (karşılık kimliği `<ödeme>:k`);
   Y35-7 (etiket yalnız Tedarikçi / Diğer carinin Ödeme avansında — Müşteri'ye ödeme "Tahsil Edilecek Borç" aynen; kod öncesi netleşme, Y35-7 NETLEŞME satırı); Y35-10 (a) (`yol: "pos"` POS iadesinin ön koşulu olarak dil ekine dahil).
+
+### Kod sırasında netleşen / DÜZELTİLEN yorum (bakım 35; yukarıdaki yorum tablosu ilk commit'teki hâliyle AYNEN durur)
+- **"Kâhinin BUGÜNKÜ okuması — S-K3-2" DÜZELTME:** "geri almada Z = [tarih] → 15.05 bağında L_b yok → madde 24 (B: TF2 408,00 / Borç 1.117,40)" cümlesi d78'in kurgusunda YANLIŞTI. Eski kâhin (taban)
+  d78'in k2'sinde B sayılarını değil **SK-65 SUS'unu** verir (eski kırmızı kanıtı: `k2:fatura:TF:acik`, `TF2:acik`, `hareket:tb:kalan` ANAHTAR YOK; belirsiz "… okuma (i) zincirde yok, okuma (ii) …
+  KULLANICIYA SORULMALI SK-65 (§46 Y34-6 (d))"). S-K3-2 = A geri alınmamış eski günü (31.03) zincirde tuttuğu için bu sınıf SK-65'ten ÇIKAR (değerle: TF 0, TF2 280,00, Borç 1.245,40). Mutant 441 eski okumayı
+  üretir (d78'de aynı SUS — beklenen neden). Sınıf yeni senaryoda (d78) olduğundan G3'e girmez.
+- **Y35-13 kod:** (a) Mevcut Borç kartı planında küçülme yok, iade `kldk2` işaretiyle Y32-4 / Y34-6 bağı; (b) kontrol anında L_b yoksa ya da asıl fatura > L_b → cari SUS (mutant 444); (c) taksitli faturanın
+  KENDİ kartı (S234 "fatura" planı) → SUS. d71 IK bu kuralla değişti (aşağıda SUS listesi).
+- **Y35-10 (c):** d77'de F6 adımı F5'in önüne alındı (G1 — aynı cari olmayan adımların tarih sırası; beklenen değişmedi).
+- **Öz test §12 (bakım 32 kilit değişmezleri — kilitli kalemin L itibarıyla kalanı kilitten sonraki adımlardan bağımsız):** Y35 susması (`sus_dkm` — Y35-9 / Y35-10 (c) / Y35-13) olan cari bu
+  denetimden atlanır (iki dünya — ör. kilitli dönemdeki POS tahsilatının > L iadesi, kararın sözüyle L itibarıyla kalanı açar).
+- **Üretici (rastgele; ayrı tohumlu kaynak, düşük oran, ana akış AYNEN):** c5c `random.Random(tohum × 3535 + 35)` — Gider Ödemesi (%15), işaretsiz ödeme + Karşılığını Yaz (%8), POS tahsilatı + POS iadesi
+  (%10; ara sıra aşan iade → RET); m28 `random.Random(tohum × 4747 + 47)` — kilitli / kilitten sonra Gider Ödemesi + Düzenle, kilitten sonra POS tahsilatı + iadesi. Bu adımlar işlem sayacına girmez.
+  İlk öz test koşusunda (keşif, UTC, 17704 / 17720) m28 rastgele senaryolarının ikisinde §12 denetimi kırmızıydı: üretici kilitli dönemdeki POS tahsilatını kilitten sonra iade ediyor (bilerek — SUS yolu sınanır) ve iade kilitli kalemi açıyordu;
+  model Y35-10 (c) ile SUSUYORDU ama §12 SUS'u tanımıyordu → yukarıdaki atlama (kural değişmedi). Aynı koşuda d71 (S-KLDK-2 elle güncellemesi bekleniyordu) ve d77 (G1 sırası) kırmızıydı.
+
+### Senaryolar (bakım 35; beklenenler kâhin koşulmadan ELLE — `kc35-arac/uret-elle-cari.py`, `d71-guncelle.py`, `d72-guncelle.py`, `g8-etiket.py`; commit'ten sonra koşuldu)
+| Senaryo | Kural | Ne sınar |
+|---|---|---|
+| gp01-c5c-gider-odemesi-temel (Gider Ödemesi — ayrı ön ek `gp`) | Y35-1 … Y35-3, Y35-7 | ortak örnek (G4), S-PG-3, aynı gün Borç Yaz, geriye tarihli alış, RET'ler (G9 Müşteri, G9 fatura, S-PG-1) |
+| gp02-c5c-gider-odemesi-duzelt-sil-kilit | Y35-4, Y35-5, Y35-7, G11 | düzeltme 12.000 → 10.000 (K 7.000), sil / geri al, `:k` RET G5, işaret kaldırma, kilit RET'leri |
+| gp03-c5c-gider-odemesi-karsiligini-yaz | Y35-6, Y35-7, Y35-9 | tek / toplu Karşılığını Yaz, kalanı kadar, kilitli YAZILAMAYAN, Müşteri / cari değişimi SUS |
+| d76-c5c-pos-iadesi | Y35-10 (a) / (b) | kararın örneği (627,63 gecikmiş), bağsız POS iadesi, aşan iade RET |
+| d77-c5c-pos-iadesi-sus | Y35-10 (c) | kilitli tahsilatın > L iadesi, sonraki bağsız tahsilat → SUS; kilitten sonraki yazılır |
+| d78-c5c-s-k3-2-geri-alinmamis-kilit-gunu | Y35-12 | 31.03 → 31.12 → 30.06: TF2 280,00 / Borç 1.245,40 |
+| d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade | Y35-13 (a) | kararın örneği (SKF2 kapanır, gecikmiş 0, kart 600) |
+| d80-c5c-s-kldk-2-kilit-kalkinca-sus | Y35-13 (b) | iadeden sonra kilit kaldırılır → cari SUS |
+| d71 (değişti) | Y35-13 | IK: kart küçülmez (900), iade taksit 2'yi kapatır; k2 (kilit kaldırıldı) cari IK SUS |
+| d72 (değişti) | Y35-11 | `aktar` özetinin beş anahtarı SUS (elleYok) |
+| d17, d18, d22, d23, d26, d33 (değişti) | Y35-7 | Tedarikçi / Diğer carinin ödeme avansının takvim etiketi "Verilen Avans (Karşılığı Girilmedi)" |
+
+### Dil ekleri (/3, bakım 35)
+`odeme {…, gider: true, giderTuru?}` · `odeme_duzenle {id, odeme, tutar?, tarih?, cari?, gider?}` · `karsiligini_yaz {id, odemeler: […], giderTuru?}` · `tahsilat {…, yol: "pos"}` ·
+`tahsilat_iade {id, tahsilat, tutar, tarih}`. Yeni çıktı anahtarları: `adim:<id>:yazilan` (sıralı liste), `adim:<id>:yazilamayan:<ödeme>` (= "kilit"); RET nedenleri "G5", "G9", "G11", "S-PG-1", "S-SUR-1".
+
+### SÜRÜCÜ İÇİN (kâhin tarafı; sürücüye DOKUNULMADI — eşleme ana oturumun / sürücünün işi)
+- `odeme {gider: true, giderTuru}` → programda Ödeme formunda "Gider Ödemesi" işareti + Gider Türü (YAPIM AŞAMASI); `giderTuru` yoksa carinin varsayılanı. Karşılık satırının kimliği `<ödeme>:k` (ekstre
+  satırı); `hareket_sil` / `hareket_duzenle` bu kimlikle → RET "G5" beklenir.
+- `odeme_duzenle` → işaretli ödemenin Düzenle'si; `gider: false` → işaretin kaldırılması.
+- `karsiligini_yaz` → "Karşılığını Yaz" (tek / toplu); `adim:<id>:yazilamayan:<ödeme>` = "kilit" programın "yazılamayanlar" listesindeki kilit nedenine eşlenir (metin değil, sınıf).
+- `tahsilat {yol: "pos"}` → POS ile tahsilat (Kasa'ya girmez); `tahsilat_iade` → POS İşlemleri › İade.
+- Takvim etiketi: Tedarikçi / Diğer carinin işaretsiz, bağsız Ödeme avansında "Verilen Avans (Karşılığı Girilmedi)" (Y35-7).
+- Tablodan Aktar SK-63 sınıfında `adim:<id>:olusan / tasinanAdet / tasinanTutar / kapsanan / atlanan` YAZILMAZ — sürücü bu anahtarları karşılaştırmaz (belirsiz satırı "aktar özeti").
+- Muhasebe kâhiniyle ad eşlemesi (aynı kural): cari "kilit" ↔ muhasebe `DONEM_KILITLI`; cari RET "S-SUR-1" ↔ muhasebe `POS_IADE_ASIMI`; cari "G9" (Müşteri / bağlı) ↔ muhasebe `GIDER_ODEMESI_MUSTERI` /
+  `GIDER_ODEMESI_BAGLI`; cari "S-PG-1" ↔ muhasebe `GIDER_TURU_YOK`.
+
+### SUS'a DÖNEN / SUS'tan ÇIKAN anahtarlar (G3'ten TAM liste — yalnız kural 2.5.0; `--kural 2.4.9` 0 fark)
+- **SUS'a DÖNEN:** d72 `adim:xta:olusan`, `adim:xta:tasinanAdet`, `adim:xta:tasinanTutar`, `adim:xta:kapsanan`, `adim:xta:atlanan` (+ belirsiz "aktar özeti" — Y35-11); d71 `k2:cari:IK:gecikmis`,
+  `k2:kart:KIK:kalan`, `k2:kart:KIK:odenen`, `k2:fatura:IKF:{acik, gosterilen, kartta, liste:gosterilen, liste:taksitte, taksitte}`, `k2:fatura:IKI:{acik, gosterilen, kartta, liste:gosterilen,
+  liste:taksitte, taksitte}` (+ belirsiz "k2: cari IK tanımsız … S-KLDK-2 (§47 Y35-13 (b))").
+- **SUS'tan ÇIKAN:** d71 `k1:kart:KIK:taksit1:odenen` (30000), `taksit2:odenen` (0), `taksit3:odenen` (0) ve k3'ün aynı üçü (Y24-9 (iv) susması kalktı — küçülme yok); belirsiz "k1 / k2 / k3: kart KIK
+  taksit satırları yazılmadı … Y24-9 (iv)" düştü.
+- **Değeri değişen:** d71 `k1 / k2 / k3:kart:KIK:toplam` 60000 → 90000 (Y35-13 (a)); 26 takvim etiketi (Y35-7: d17, d18, d22, d23, d26, d33, d63, c14a, c14e ve rastgele s1-4 — yalnız `label`).
+
+### G3 (taban `t252-kc35-taban` = bakım 34 ucu ↔ bakım 35; eski kopyanın BÜTÜN elle senaryoları (129) × 2 kural (2.5.0, 2.4.9) + eski üreticiyle s1 / ux18 tohum 1–10 × 120 işlem = 278 koşu;
+`kc35-arac/g3-cari.py`, iki TZ aynı)
+60 fark, **BEKLENMEYEN 0**: Y35-7 etiket 26; Y35-13 (d71 IK değer) 12; Y35-13 (b) SUS (d71 k2) 13; Y35-13 Y24-9 (iv) susması kalktı 3; Y35-11 SK-63 aktar özeti 6. Kural 2.4.9'da fark YOK (Y35-15).
+İlk koşu (sınıflayıcı d71'in k2 SUS'unu tanımıyordu) 16 "BEKLENMEYEN" verdi — hepsi d71 IK'nin Y35-13 (b) SUS'u (belirsiz satırı "S-KLDK-2 (§47 Y35-13 (b))" adını taşıyor); sınıflayıcıya kural adıyla
+eklendi, ikinci koşu temiz.
+
+### Eski kâhin kırmızısı (yeni / değişen 16 elle tablo, eski kâhin `t252-kc35-taban`, `kc35-arac/elle-kars.py`, iki TZ aynı)
+16 / 16 kırmızı, beklenen nedenle: d17 / d18 / d22 / d23 / d26 / d33 etiket "Tahsil Edilecek Borç"; d71 kart KIK toplam 60000 (S234 küçülmesi); d72 aktar özeti yazılıyor; d76 / d77 `tahsilat_iade` dilde yok;
+d78 k2 SK-65 SUS (yukarıdaki düzeltme); d79 SKF2 300 açık, kart 300; d80 değer yazılıyor, SUS yok; gp01 E 9.500 bakiye (işaret yok sayılıyor); gp02 `odeme_duzenle`, gp03 `karsiligini_yaz` dilde yok.
+
+### Mutantlar 426–447 (22; AYRI koşu `kc35-arac/cari-yeni-mut.py` — bakım 35'in 16 elle tablosunda; iki TZ aynı) — 22 / 22 YAKALANDI, BEKLENEN NEDENLE (ilk fark satırları kanıt dosyasında)
+426 (A yok) / 427 (net yok) / 428 (A yeniden ölçülür) → gp01–gp03 bakiye ve avans kalemi; 429 (POS Kasa'ya) → d76 / d77 kasa; 430 / 431 / 432 → gp01 RET G9 / G9 / S-PG-1 yok; 433 / 434 / 440 → gp02 G11 yok;
+435 / 436 → gp03 (kilitli yazılır / tutar yazılır); 437 (aşan iade kabul) / 438 (ayrı borç kalemi) → d76 / d77; 439 → gp02 G5 yok; 441 → d78 (SK-65 SUS — eski okuma); 442 → G8 etiketleri (8 tablo); 443 → d71 /
+d79 / d80 (küçülme); 444 → d71 / d80 (SUS yok); 445 → d72 (özet yazılır); 446 → gp03 (SUS yok); 447 → d77 (SUS yok). 444–447 `SUSMA_MUTANTLARI`'nda (elleYok / elleBelirsiz ile yakalanır).
