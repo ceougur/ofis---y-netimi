@@ -1,0 +1,110 @@
+{
+ "ad": "s159-b15-sk31-mahsup-kilitten-sonra",
+ "dallar": {
+  "A": {
+   "acilis_olabilir": [],
+   "degismezler": {
+    "canli": {
+     "aktif_pasif": [],
+     "buyuk_defter_mizan": [],
+     "gt_bilanco_kar": [],
+     "kasa_acilis_ilk": [],
+     "kdv_mahsup": [],
+     "madde_dengesi": [],
+     "mizan_dengesi": [],
+     "modul_defter": [],
+     "s127_tek_yazim": [],
+     "tahmini_aylik_toplam": [],
+     "tyk": []
+    }
+   },
+   "devirler": [],
+   "raporlar": {
+    "af": [],
+    "g": {
+     "cari": "C1",
+     "detay": [],
+     "gecikmis": 0,
+     "supheli": 0,
+     "tarih": "2027-01-15"
+    },
+    "mz": {
+     "ana": {
+      "102": {
+       "alacak": 0,
+       "bakiye": 1000000,
+       "borc": 1000000,
+       "devir": 0
+      },
+      "120": {
+       "alacak": 2000000,
+       "bakiye": 1000000,
+       "borc": 3000000,
+       "devir": 0
+      },
+      "600": {
+       "alacak": 2000000,
+       "bakiye": -2000000,
+       "borc": 0,
+       "devir": 0
+      },
+      "602": {
+       "alacak": 1000000,
+       "bakiye": -1000000,
+       "borc": 0,
+       "devir": 0
+      },
+      "770": {
+       "alacak": 0,
+       "bakiye": 1000000,
+       "borc": 1000000,
+       "devir": 0
+      }
+     },
+     "bas": "2026-01-01",
+     "satirlar": {
+      "102.B1": {
+       "alacak": 0,
+       "bakiye": 1000000,
+       "borc": 1000000,
+       "devir": 0
+      },
+      "120|C1": {
+       "alacak": 2000000,
+       "bakiye": 1000000,
+       "borc": 3000000,
+       "devir": 0
+      },
+      "600": {
+       "alacak": 2000000,
+       "bakiye": -2000000,
+       "borc": 0,
+       "devir": 0
+      },
+      "602.90": {
+       "alacak": 1000000,
+       "bakiye": -1000000,
+       "borc": 0,
+       "devir": 0
+      },
+      "770": {
+       "alacak": 0,
+       "bakiye": 1000000,
+       "borc": 1000000,
+       "devir": 0
+      }
+     },
+     "son": "2027-12-31",
+     "toplam": {
+      "alacak": 5000000,
+      "bakiye": 0,
+      "borc": 5000000,
+      "devir": 0
+     }
+    }
+   },
+   "redler": []
+  }
+ },
+ "dil": "muhasebe-kahin/1"
+}
