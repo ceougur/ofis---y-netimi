@@ -1,0 +1,17 @@
+16:35 sınama ağacı /dev/shm/sa-d4a234 = 7da725066 (t252-d4a234-sinama1; kopmadan sonra yeniden kuruldu)
+16:35 PARÇA Y-U başladı · yük 1.30 1.42 2.16
+16:38 d4a234-yeni-UTC çıkış 0 · [kanit] d4a234-yeni-UTC: GEÇTİ · çıkış 0 · 138/138 geçti, 0 başarısız, 0 iptal, 0 atlanan
+16:38 PARÇA Y-U bitti
+16:38 PARÇA Y-I başladı · yük 3.35 2.03 2.24
+16:39 d4a234-yeni-Istanbul çıkış 0 · [kanit] d4a234-yeni-Istanbul: GEÇTİ · çıkış 0 · 138/138 geçti, 0 başarısız, 0 iptal, 0 atlanan
+16:39 PARÇA Y-I bitti
+16:39 YÜK YÜKSEK (4.02 2.72 2.47) — ERTELENDİ: YE-U YE-I
+16:52 PARÇA YE-U başladı · yük 2.38 3.26 3.08
+16:52 kopya /dev/shm/d4a234-eski = 2fb556708
+16:52 eski kopyaya yalnız D4a2/3/4'ün yeni / değişen test dosyaları ve yardımcısı kondu (21)
+16:54 d4a234-eski-UTC çıkış 1 · [kanit] d4a234-eski-UTC: BAŞARISIZ (çıkış 1; 47 başarısız, 6 iptal) · çıkış 1 · 85/138 geçti, 47 başarısız, 6 iptal, 0 atlanan
+16:54 PARÇA YE-U bitti
+16:54 PARÇA YE-I başladı · yük 2.95 3.20 3.07
+16:56 d4a234-eski-Istanbul çıkış 1 · [kanit] d4a234-eski-Istanbul: BAŞARISIZ (çıkış 1; 48 başarısız, 6 iptal) · çıkış 1 · 84/138 geçti, 48 başarısız, 6 iptal, 0 atlanan
+16:56 PARÇA YE-I bitti
+16:56 BITTI YE-U YE-I
