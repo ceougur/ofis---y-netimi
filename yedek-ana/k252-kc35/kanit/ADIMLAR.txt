@@ -41,3 +41,12 @@
 15:24 kc35-cari-oz-test-I çıkış 0 · [kanit] kc35-cari-oz-test-I: GEÇTİ · çıkış 0 · 17717/17717 geçti, 0 başarısız, 0 iptal, 0 atlanan · son: 17717/17717 denetim geçti
 15:24 PARÇA OZ-I bitti
 15:25 PARÇA MY-U başladı · yük 2.35 2.39 2.25
+15:29 kc35-muh-yeni-mut-U çıkış 0 · [kanit] kc35-muh-yeni-mut-U: GEÇTİ · çıkış 0 · 29/29 geçti, 0 başarısız, 0 iptal, 0 atlanan · son: # fail 0
+15:29 PARÇA MY-U bitti
+15:32 PARÇA MY-I başladı · yük 3.53 3.83 3.06
+15:37 kc35-muh-yeni-mut-I çıkış 0 · [kanit] kc35-muh-yeni-mut-I: GEÇTİ · çıkış 0 · 29/29 geçti, 0 başarısız, 0 iptal, 0 atlanan · son: # fail 0
+15:37 PARÇA MY-I bitti
+15:40 PARÇA MP4-U başladı · yük 3.78 4.83 4.02
+15:53 kc35-muh-tam-mut-p4-U çıkış 0 · [kanit] kc35-muh-tam-mut-p4-U: GEÇTİ · çıkış 0 · 103/103 geçti, 0 başarısız, 0 iptal, 0 atlanan · son: # fail 0
+15:53 PARÇA MP4-U bitti
+15:56 YÜK YÜKSEK (5.28 6.86 6.39) — ERTELENDİ: MP4-I ve sonrası
