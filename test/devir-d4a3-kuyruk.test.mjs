@@ -144,7 +144,7 @@ describe("D4a TUR 3 — İş 0 / §15.1 / §15.2: kartlı cariler, gruplar (Cari
   });
 });
 
-describe("D4a TUR 3 — §7 B2–B6: sıra, bağsız tahsilat kartı kapatmış, alacaklı cari, K'de kapanmış kart, aynı vadeli iki kalem", () => {
+describe("D4a TUR 3 — §7 B2–B6 + B9: sıra, bağsız tahsilat kartı kapatmış, alacaklı cari, K'de kapanmış kart, aynı vadeli iki kalem, aynı caride iki kart", () => {
   let ctx;
   before(async () => {
     ctx = await pair(async side => {
@@ -178,11 +178,18 @@ describe("D4a TUR 3 — §7 B2–B6: sıra, bağsız tahsilat kartı kapatmış,
       ids.v = (await cari("Aynı Vade")).id;
       await entry("B6 bir", ids.v, { kind: "debt", amount: "120", date: "2026-12-05", note: "Bir", dueDate: "2026-12-10" });
       await entry("B6 iki", ids.v, { kind: "debt", amount: "80", date: "2026-12-05", note: "İki", dueDate: "2026-12-10" });
+      // B9 (mutasyon M04'ün dişi): AYNI caride iki kart + bağsız tahsilat (net < Σ kalan) — K kalanını hangi kartın tuttuğu (en geç vadeden geriye): devirsiz dosyada bağsız tahsilat
+      // önce ESKİ kartı kapatır; devirli dosyada da eski kartın küçük kalanı, yeni kartın tamamı açık kalmalı.
+      ids.m = (await cari("İki Kartlı")).id;
+      await card(ids.m, "Eski Kart", "2026-10-01");
+      await card(ids.m, "Yeni Kart", "2026-12-01", "2026-11-15");
+      await entry("B9 bağsız", ids.m, { kind: "in", amount: "1000", date: "2026-12-15", note: "Bağsız", method: "cash" });
       clock.set(NOW.time);
       // Ocak: kart tahsilatları ve bağsız tahsilatlar.
       await entry("B3 Ocak", ids.g, { kind: "in", amount: "150", date: "2027-01-02", note: "Ocak", method: "cash" });
       await entry("B6 Ocak", ids.v, { kind: "in", amount: "130", date: "2027-01-02", note: "Ocak", method: "cash" });
       await entry("B5 Ocak", ids.k, { kind: "in", amount: "100", date: "2027-01-03", note: "Ocak", method: "cash" });
+      await entry("B9 Ocak", ids.m, { kind: "in", amount: "100", date: "2027-01-04", note: "Ocak", method: "cash" });
       return ids;
     });
   });

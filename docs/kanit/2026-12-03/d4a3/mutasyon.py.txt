@@ -1,0 +1,60 @@
+# d4a3 mutasyon koşucusu: python3 -I mutasyon.py <kopya kökü> <TZ> <çıktı.json>
+# Her mutant: tek dosyada tek değişiklik (metin tam bir kez bulunmalı) → hedef testler → geri al (git checkout -- dosya).
+import json, os, subprocess, sys, time
+root, tz, out = sys.argv[1], sys.argv[2], sys.argv[3]
+Q = 'server/lib/obligation-queue.mjs'
+A = 'server/lib/accounts.mjs'
+R = 'server/routes/accounts.mjs'
+O = 'server/lib/ledger-opening.mjs'
+AP = 'server/lib/devir/apply.mjs'
+T = ['test/devir-d4a3-kuyruk.test.mjs', 'test/devir-d4a2-defter.test.mjs', 'test/devir-d4a1-modul.test.mjs', 'test/devir-d4b2-takas.test.mjs', 'test/devir-d3-esdeger.test.mjs']
+M = [
+  ('M01 netleşme kalksın', Q, "  let net = base.reduce((sum, line) => sum + cents(line.debit) - cents(line.credit), 0);", "  let net = 0;"),
+  ('M02 kart → net pay eski hâl (ön geçiş kartı görmez)', Q, "  const cardLines = next.filter(line => line.origin === \"plan\" && line.kind === \"plan\" && line.devirCard);", "  const cardLines = [];"),
+  ('M03 bağ hedefi (b) kalksın', Q, "line.devirKey || `line:${line.id}`", "`line:${line.id}`"),
+  ('M04 tutma yönü ters (en eski vadeden)', Q, "    for (const piece of [...pieces].sort(order).reverse()) {", "    for (const piece of [...pieces].sort(order)) {"),
+  ('M05 Cari Listesi devir kartını tanımasın', R, "        const devirOpening = devirOpenings.get(plan.id);", "        const devirOpening = null;"),
+  ('M06 Cari Listesi devir açılışını düşmesin (Grup Özeti dahil)', R, "paid - roundMoney(Number(devirOpening.amount) || 0) +", "paid +"),
+  ('M07 openingCounterpart devir cari satırını saymasın', O, "    const devirRows = hasColumn(store, \"account_entries\", \"devir_run\") ? \" OR e.devir_run <> ''\" : \"\";", "    const devirRows = \"\";"),
+  ('M08 openingCounterpart devir kartı açılışını saysın', O, "    const notDevir = devirPlans ? \" AND p.devir_run = ''\" : \"\";", "    const notDevir = \"\";"),
+  ('M09 openingCounterpart devir evrakını saymasın', O, "  const counterpart = parts.cash + parts.accounts + parts.plans + parts.stock + parts.bank + parts.unassigned + parts.cheques + parts.devirCheques + parts.vat + parts.vouchers519;", "  const counterpart = parts.cash + parts.accounts + parts.plans + parts.stock + parts.bank + parts.unassigned + parts.cheques + parts.vat + parts.vouchers519;"),
+  ('M10 openingCounterpart KDV açılışını saymasın', O, "  if (has(store, \"vat_openings\")) parts.vat = -sum(\"SELECT COALESCE(SUM(minor), 0) AS n FROM vat_openings\");", ""),
+  ('M11 net alacak ödeme sayılmasın (yükümlülük kalsın)', Q, "    if (amount < 0) line.kind = \"in\";", ""),
+  ('M12 K\'de kapanan kartın kalemleri karta dönmesin', Q, "      if (!owner || !closedCards.has(owner) || !(cents(item.debit) > 0)) continue;", "      if (true) continue;"),
+  ('M13 BM-T4-1 mahsup süzgeci kalksın', Q, "  const offsets = (input.offsets || []).filter(offset => !(oldSide(offset.invoiceId) && oldSide(offset.counterId)));", "  const offsets = input.offsets || [];"),
+  ('M14 devirClosedAtK hep yanlış', A, "export const devirClosedAtK = (plan, devirEntry) => Boolean(devirEntry) && plan?.status === \"closed\" &&", "export const devirClosedAtK = (plan, devirEntry) => false && plan?.status === \"closed\" &&"),
+  ('M15 bekleyen sınıfı sessizce geçsin (takas şartı)', 'server/routes/devir.mjs', "const bekleyen = hooks.olcumSartAtla ? [] : (entry.sonuc.degismezler || []).filter(row => !row.ok);", "const bekleyen = hooks.olcumSartAtla ? [] : (entry.sonuc.degismezler || []).filter(row => !row.ok && row.kabul !== false);"),
+  ('M16 K\'de ödenen en eskiden düşülmesin', Q, "      const cut = Math.min(piece.amount, paid);", "      const cut = 0;"),
+]
+# M15: apply.mjs'te 'bekleyen' (kabul: false) sınıfı — kabul bayrağı true yapılır (takas şartı geçer).
+res = []
+ONLY = sys.argv[4] if len(sys.argv) > 4 else ''
+for name, rel, old, new in M:
+  if ONLY and not name.startswith(ONLY): continue
+  path = os.path.join(root, rel)
+  src = open(path, encoding='utf-8').read()
+  if old is None:
+    import re
+    cnt = src.count('kabul: false')
+    if cnt == 0:
+      res.append({'mutant': name, 'durum': 'UYGULANAMADI (kabul: false yok)'}); continue
+    mutated = src.replace('kabul: false', 'kabul: true')
+  else:
+    if src.count(old) != 1:
+      res.append({'mutant': name, 'durum': f'UYGULANAMADI (metin {src.count(old)} kez)'}); continue
+    mutated = src.replace(old, new)
+  open(path, 'w', encoding='utf-8').write(mutated)
+  t0 = time.time()
+  env = dict(os.environ, TZ=tz, HUKUK_LICENSE_URL='http://127.0.0.1:9')
+  try:
+    p = subprocess.run(['timeout', '-k', '5', '420', 'node', '--test', *T], cwd=root, env=env, capture_output=True, text=True)
+    outp = p.stdout + p.stderr
+    rc = p.returncode
+  finally:
+    subprocess.run(['git', 'checkout', '--', rel], cwd=root)
+  fails = [l.strip() for l in outp.splitlines() if l.strip().startswith('not ok')][:6]
+  summary = {k: v for k, v in (l[2:].split(' ', 1) for l in outp.splitlines() if l.startswith('# ') and l[2:].split(' ', 1)[0] in ('tests', 'pass', 'fail', 'cancelled'))}
+  res.append({'mutant': name, 'dosya': rel, 'cikis': rc, 'ozet': summary, 'oldu': 'ÖLDÜ' if rc != 0 and int(summary.get('fail', '0') or 0) + int(summary.get('cancelled', '0') or 0) > 0 else ('ZAMAN AŞIMI' if rc == 124 else 'YAŞIYOR'), 'kirmizi': fails, 'sure_sn': round(time.time() - t0, 1)})
+  json.dump({'tz': tz, 'sonuc': res}, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+json.dump({'tz': tz, 'sonuc': res}, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print('\n'.join(f"{r['mutant']}: {r.get('oldu', r.get('durum'))} {r.get('ozet', '')}" for r in res))
