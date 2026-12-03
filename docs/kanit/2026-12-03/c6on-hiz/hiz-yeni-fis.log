@@ -1,0 +1,8 @@
+=== tur 1 · yeni · fis · başta yük 1.31 1.77 2.76 · GEÇERLİ · 22:00:26
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-a57f09e6227608379 · durum fis · kilit 2026-06-30 · kapsam 2026-06-30 · yük (başta) 1.19 1.69 2.71 · TZ UTC
+  fis Bilanço 2026-10-08: ilk 4804.3 · en iyi 4598.9 · ortanca 4929.2 · en kötü 5058.8 ms · olay döngüsü en çok 123.2 ms (n=5) · özet 9ce7cd9f00aa35d4 · {"kesinDegil":["tamamlanmamis-acilis","smm-tahmini","kural-farki","kapanmamis-yil","bilgi-amacli"],"bilgi":null,"dnk":4776835620}
+  fis GT yıl 2026: ilk 3363.8 · en iyi 3206.5 · ortanca 3252.5 · en kötü 3668.3 ms · olay döngüsü en çok 13.3 ms (n=5) · özet f73758540dae46c3 · {"kesinDegil":["smm-tahmini","kural-farki","bilgi-amacli"],"bilgi":null,"dnk":4776835620}
+  fis GT ikinci yarı 2026: ilk 3294.3 · en iyi 3372.6 · ortanca 3413.5 · en kötü 3561.3 ms · olay döngüsü en çok 11.7 ms (n=5) · özet 4e4672ba30ab8066 · {"kesinDegil":["smm-tahmini","kural-farki","bilgi-amacli"],"bilgi":null,"dnk":1965170586}
+  fis GT ilk yarı 2026: ilk 2836.6 · en iyi 2577.9 · ortanca 2652.8 · en kötü 2963.1 ms · olay döngüsü en çok 12.7 ms (n=5) · özet a0f76b4e866ca74f · {"kesinDegil":["smm-tahmini","kural-farki","bilgi-amacli"],"bilgi":null,"dnk":2811665034}
+  bellek (rss) 732 MB · yük (sonda) 1.49 1.65 2.60
+çıkış 0 · sonda yük 1.49 1.65 2.60 · 22:02:20

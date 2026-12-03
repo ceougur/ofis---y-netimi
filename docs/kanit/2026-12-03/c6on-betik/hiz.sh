@@ -17,7 +17,8 @@ echo "tur $TUR · kilit alındı $(date -u +%H:%M:%S) · yük $(cut -d' ' -f1-3 
 one() {
   kod=$1; kip=$2
   case $kod in yeni) ROOT=$YENI;; taban) ROOT=$TABAN;; esac
-  rm -rf "$D" && mkdir -p "$D" && cp -a "$P/$kip" "$D/v" || exit 1
+  if [ "$kip" = kilitsiz ]; then KAY=$S/ana-kabul/temiz-100k; else KAY=$P/$kip; fi
+  rm -rf "$D" && mkdir -p "$D" && cp -a "$KAY" "$D/v" || exit 1
   ok=GEÇERLİ
   for i in $(seq 1 30); do
     python3 -I -c "import sys; sys.exit(0 if float(open('/proc/loadavg').read().split()[0]) <= 2 else 1)" && break
@@ -30,7 +31,7 @@ one() {
   rm -rf "$D"
 }
 if [ $((TUR % 2)) -eq 1 ]; then ORDER="taban yeni"; else ORDER="yeni taban"; fi
-for kip in kilitsiz kilitli fis bulgu1; do
+for kip in kilitsiz fis bulgu1; do
   for kod in $ORDER; do one $kod $kip; done
 done
 echo "tur $TUR bitti $(date -u +%H:%M:%S) · yük $(cut -d' ' -f1-3 /proc/loadavg)"

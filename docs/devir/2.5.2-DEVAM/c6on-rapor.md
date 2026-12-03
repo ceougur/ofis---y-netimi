@@ -209,7 +209,7 @@ kasa (2.5.1 verisi: kilit 30.06.2026, Fiş 2026-000001 01.07.2026), PUT /api/adm
 | Devir modülü | `git grep -n "incomeStatement\b\|incomeStatementOf\|ruleDiffRemainder\|postedCorrectionsAt" -- server/lib/devir` | plan.mjs SAF `incomeStatement` / `balanceSheet` işlevlerini çağırır (kapanış fişleri, satır 130 / 158), `incomeStatementOf`'u ÇAĞIRMAZ; düzeltme saf işleve dokunmuyor → devir etkilenmez. NOT: 2.5.1 BM 27.11 19:58 (3) "devir modülü Gelir Tablosu modülünü çağırmıyor" cümlesi kelimesi kelimesine doğru değil — saf hesap işlevini çağırıyor (uç / KALAN yolunu değil); sonuç aynı |
 | plan-reader.mjs | aynı tarama | yalnız `closingDayOf` |
 | Mali tablo testleri (c6h-*, 12) | `git grep -l` income-statement / balance-sheet / rule-diff-correction … | 98 testin 97'si iki TZ yeşil; KIRMIZI 1: c6h-tek-okuma "kasa: fişten sonra kilit 31.12.2025'e geri çekilir — yeni = tur 4" (§6-4) |
-| Kural farkı / donmuş defter / kilit testleri (31) | aynı tarama + period-lock / frozenSums / lockedUntil süzgeci (kilit*, kural-farki*, donmuş-defter*) | §4.1 (SÜREN KOŞU) |
+| Kural farkı / donmuş defter / kilit / açılış testleri (31; liste c6on-komsu-B-liste.txt, c6on-komsu-C-liste.txt) | aynı tarama + period-lock / frozenSums / lockedUntil süzgeci (kilit*, kural-farki*, donmus-defter*) | B 150 / 150, C 226 / 226 — iki TZ yeşil |
 | Kâhin ↔ program | `npm run test:kahin-defter` | iki TZ 187 / 187 (0 fark, 0 yakalanmayan mutasyon) |
 | Muhasebe sürücüsü (81 senaryo; devir senaryoları dahil) | §2 | var olan satırlar 81 / 81 birebir; devir karşılaştırması (kapanış / açılış satırları) bu satırların içinde → sürücü bakımı 7 / SE2 satırları değişmedi (özet sayıları yalnız eklenen mali satırlar kadar arttı) |
 

@@ -1,0 +1,7 @@
+=== tur 1 · taban · kilitsiz · başta yük 1.29 2.38 3.26 · GEÇERLİ · 21:55:49
+kod /dev/shm/c6on-x/eski · durum kilitsiz · kilit (yok) · kapsam (yok) · yük (başta) 1.27 2.31 3.22 · TZ UTC
+  kilitsiz Bilanço 2026-10-08: ilk 3938.6 · en iyi 4000.9 · ortanca 4219.4 · en kötü 4484.6 ms · olay döngüsü en çok 96.6 ms (n=5) · özet fbfcaba9235ca274 · {"kesinDegil":["tamamlanmamis-acilis","smm-tahmini","kapanmamis-yil","bilgi-amacli"],"bilgi":null,"dnk":4314580905}
+  kilitsiz GT yıl 2026: ilk 2687.1 · en iyi 2301.5 · ortanca 2635.2 · en kötü 2762.8 ms · olay döngüsü en çok 12.9 ms (n=5) · özet 083103f9678a7b70 · {"kesinDegil":["smm-tahmini","bilgi-amacli"],"bilgi":null,"dnk":4314580905}
+  kilitsiz GT ikinci yarı 2026: ilk 2766.6 · en iyi 2559 · ortanca 2604.4 · en kötü 2814.5 ms · olay döngüsü en çok 10.3 ms (n=5) · özet 1c60287f58e5e462 · {"kesinDegil":["smm-tahmini","bilgi-amacli"],"bilgi":null,"dnk":1965170586}
+  bellek (rss) 701 MB · yük (sonda) 1.18 2.12 3.10
+çıkış 0 · sonda yük 1.18 2.12 3.10 · 21:57:07

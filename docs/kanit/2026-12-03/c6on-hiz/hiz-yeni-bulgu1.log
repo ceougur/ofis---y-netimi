@@ -1,0 +1,8 @@
+=== tur 1 · yeni · bulgu1 · başta yük 1.44 1.56 2.46 · GEÇERLİ · 22:04:08
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-a57f09e6227608379 · durum bulgu1 · kilit 2025-12-31 · kapsam 2025-12-31 · yük (başta) 1.47 1.57 2.44 · TZ UTC
+  bulgu1 Bilanço 2026-10-08: ilk 4951.7 · en iyi 4616.8 · ortanca 4876.9 · en kötü 5004.8 ms · olay döngüsü en çok 24.3 ms (n=5) · özet 0fbef9f21fde2449 · {"kesinDegil":["tamamlanmamis-acilis","smm-tahmini","kural-farki","kapanmamis-yil","bilgi-amacli"],"bilgi":null,"dnk":4776835620}
+  bulgu1 GT yıl 2026: ilk 3879.4 · en iyi 3274.8 · ortanca 3850 · en kötü 3982.7 ms · olay döngüsü en çok 11.2 ms (n=5) · özet e40dbde9da1f5425 · {"kesinDegil":["smm-tahmini","bilgi-amacli"],"bilgi":null,"dnk":4776835620}
+  bulgu1 GT ikinci yarı 2026: ilk 3842 · en iyi 3638.6 · ortanca 3828 · en kötü 3945.8 ms · olay döngüsü en çok 12.6 ms (n=5) · özet 2a286a0bc81e752a · {"kesinDegil":["smm-tahmini","bilgi-amacli"],"bilgi":null,"dnk":1965170586}
+  bulgu1 GT ilk yarı 2026: ilk 2580.3 · en iyi 2429.7 · ortanca 2775.6 · en kötü 2850.7 ms · olay döngüsü en çok 116.1 ms (n=5) · özet e9cb30adee9559f2 · {"kesinDegil":["smm-tahmini","bilgi-amacli"],"bilgi":null,"dnk":2811665034}
+  bellek (rss) 713 MB · yük (sonda) 1.86 1.67 2.39
+çıkış 0 · sonda yük 1.86 1.67 2.39 · 22:06:06
