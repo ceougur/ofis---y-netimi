@@ -38,6 +38,8 @@ const nextMonth = month => {
   return m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, "0")}`;
 };
 const dayText = iso => (iso ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}` : "");
+// 2.5.2 D4a tur 2 (G-3): bir önceki gün (YYYY-MM-DD; UTC takvim aritmetiği — saat dilimi yok).
+const previousDay = iso => new Date(Date.parse(`${iso}T00:00:00Z`) - 86_400_000).toISOString().slice(0, 10);
 const tlText = minor => `${new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(minor / 100).replace("-", "−")} TL`;
 const TYPE_OF_LABEL = new Map(Object.entries(TAX_TYPES).map(([key, label]) => [label, key]));
 const bad = (status, message, code, extra = {}) => new HttpError(status, message, { code, ...extra });
@@ -185,11 +187,16 @@ export function registerTaxRoutes(router, { store, auth, audit, events, bank, pe
     for (const entry of entries) {
       const offset = entry.id.startsWith("vat-offset");
       const month = String(entry.date).slice(0, 7);
-      const period = periods.get(entry.id) || month;
+      // 2.5.2 D4a tur 2 (G-3, göç 58; routes/ledger.mjs rows): devrin vergi açılışı (`voucher-open:devir-vat:<devir>:<dönem | ->`, devrin gününde). Devreden KDV (190) kesim gününde
+      // sayılır (K'ye kadarki 190 bakiyesi — devirsizde Ocak'ın devredeni); 191 / 391 kendi dönemine. Dönemi kesimden (açılışın ayından) önce olan tutar kapanmış yıla aittir (arşiv;
+      // yeni yılda mahsup edilemez — tarih ≤K) — aylara girmez.
+      const devirVat = entry.id.startsWith("voucher-open:devir-vat:") ? entry.id.slice("voucher-open:devir-vat:".length).split(":").at(-1) : null;
+      const period = devirVat !== null ? (devirVat === "-" ? "" : devirVat) : periods.get(entry.id) || month;
       for (const line of entry.lines) {
-        if (line.account === "190") carries.push([entry.date, line.debit - line.credit]);
+        if (line.account === "190") carries.push([devirVat !== null ? previousDay(entry.date) : entry.date, line.debit - line.credit]);
         if (offset || (line.account !== "391" && line.account !== "191")) continue;
-        const key = line.account === "191" ? period : month;
+        if (devirVat !== null && (!period || period < month)) continue;
+        const key = devirVat !== null ? period : line.account === "191" ? period : month;
         const row = months.get(key) || { out: 0, input: 0 };
         if (line.account === "391") row.out += line.credit - line.debit;
         else row.input += line.debit - line.credit;

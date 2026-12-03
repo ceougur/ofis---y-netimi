@@ -182,7 +182,9 @@ describe("D4b tur 2 — takas şartı ve başlatma redleri (canlı aynen)", () =
     const { job } = await takas(api);
     assert.equal(job.state, "stopped");
     assert.equal(job.nedenler[0].kod, "degismez");
-    assert.match(job.nedenler[0].neOldu, /Devirli = Devirsiz \(Cari, 519/);
+    // 2.5.2 D4a TUR 2 (bilerek değişen beklenti): açık kalemin defter rotası (519) ve ≤K bastırma kapandı → hesap bazında devirli = devirsiz YEŞİL; kalan kırmızı yeni yılın
+    // Mutabakat Testi'nin Açılış Karşılığı (opening:519 — ikinci yükleyici açık kalemi saymıyor; d4a2-rapor 'D4a TUR 3'E'). Takas yine YAPILMAZ.
+    assert.match(job.nedenler[0].neOldu, /Mutabakat Testi \(Yeni Yıl\)/);
     assert.equal(job.calismaSilindi, true);
     assert.equal(dataDigest(live), before);
     assert.equal(existsSync(archiveFile(side.server.dataDir)), false);

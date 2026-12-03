@@ -1,0 +1,38 @@
+{
+  "ad": "d4a2-komsu1",
+  "komut": "node --test test/devir-d4a1-modul.test.mjs test/devir-d4b1-uygula.test.mjs test/devir-d4b2-takas.test.mjs",
+  "commit": "65669987f99f789422ae94913df94b673970bb4d",
+  "dal": "worktree-agent-a9ac31697e999aa8d",
+  "kirli": 3,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T02:38:39.828Z",
+  "sure_sn": 14,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 22,
+    "gecen": 21,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4b tur 2 — takas şartı ve başlatma redleri (canlı aynen) › bekleyen değişmez kırmızıyken (açık kalem — D4a TUR 2) takas YAPILMAZ: Devir Denetimi Tutmadı, kopyalar silindi, arşiv / kayıt / hazırlık yok",
+      "konum": "test/devir-d4b2-takas.test.mjs:173:3",
+      "hata": "The input did not match the regular expression /Devirli = Devirsiz \\(Cari, 519/. Input: · 'Hazırlanan kopyalarda devrin denetimi tutmadı: Mutabakat Testi (Yeni Yıl).' (beklenen , gelen Hazırlanan kopyalarda devrin denetimi tutmadı: Mutabakat Testi (Yeni Yıl).)"
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a2/kanit/2026-12-03/d4a2-komsu1.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a9ac31697e999aa8d",
+  "ham_cikti_sha256": "a1e065e68cc2533eb82b7827ac8f8ab5a3cd15ee5688a648dd706ff53ee0dff9",
+  "ham_cikti_bayt": 14216
+}

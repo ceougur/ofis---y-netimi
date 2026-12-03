@@ -176,12 +176,14 @@ describe("D4a tur 1 — devirli dosyada çek / senet, stok, taksit kartı; DEVİ
     // (a) ≤K kartı / evrakı olan cari: devirli de 409 (kart ve evrak ≤K tarihiyle yeni yılda kalır) — kâhinle AYNI.
     assert.equal((await devirsiz.api.put(`/api/workspace/accounts/${ids.a}`, body)).status, 409);
     assert.equal((await devirli.api.put(`/api/workspace/accounts/${ids.a}`, body)).status, 409);
-    // (b) yalnız cari hareketi (Borç Yaz) olan cari: devirsiz 409, devirli 200 — ≤K hareketleri arşivde, yeni yılda yalnız K+1 devir satırı. AYRIŞMA → KULLANICIYA SORULMALI (KODLANMADI).
+    // (b) yalnız cari hareketi (Borç Yaz) olan cari: devirsiz 409. D4a tur 1'de devirli 200 idi (ayrışma) — S-D4A1-1 = A ile D4a TUR 2'de devirli de 409 devir-account-type
+    // (BİLEREK DEĞİŞEN BEKLENTİ; routes/accounts.mjs assertTypeFree; test/devir-d4a2-eksik-yol.test.mjs). Devirli = devirsiz.
     const yalniz = devirsiz.store.get("SELECT id FROM accounts WHERE name = 'Yalnız Hareketli Cari'")?.id;
     assert.ok(yalniz, "ön koşul: yalnız cari hareketli cari");
     const body2 = { name: "Yalnız Hareketli Cari", type: "supplier" };
     assert.equal((await devirsiz.api.put(`/api/workspace/accounts/${yalniz}`, body2)).status, 409, "devirsiz");
     const b = await devirli.api.put(`/api/workspace/accounts/${yalniz}`, body2);
-    assert.equal(b.status, 200, `devirli (ölçüm — bugünkü davranış): ${b.status} ${JSON.stringify(b.data).slice(0, 200)}`);
+    assert.equal(b.status, 409, `devirli (S-D4A1-1 = A): ${b.status} ${JSON.stringify(b.data).slice(0, 200)}`);
+    assert.equal(b.data.code, "devir-account-type");
   });
 });

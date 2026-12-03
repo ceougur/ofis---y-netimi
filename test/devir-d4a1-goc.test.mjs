@@ -27,9 +27,10 @@ describe("D4a tur 1 — göç 55–57 (yeni dosya)", () => {
   after(() => server?.close());
 
   it("son göç 57; 55 / 56 / 57 adları ve sırası", () => {
-    assert.equal(LATEST_VERSION, 57);
-    assert.deepEqual(MIGRATIONS.slice(-3).map(item => item.version), [55, 56, 57]);
-    assert.equal(server.app.store.get("PRAGMA user_version").user_version, 57);
+    // 2.5.2 D4a tur 2 — BEKLENTİ BİLEREK DEĞİŞTİ: göç 58 (G-3 KDV açılışı dönem boyutu), 59 (G-4 arşiv başvurusu) eklendi; 55–57'nin sırası aynı.
+    assert.equal(LATEST_VERSION, 59);
+    assert.deepEqual(MIGRATIONS.filter(item => item.version >= 55 && item.version <= 57).map(item => item.version), [55, 56, 57]);
+    assert.equal(server.app.store.get("PRAGMA user_version").user_version, 59); // 2.5.2 D4a tur 2 — BEKLENTİ BİLEREK DEĞİŞTİ (göç 58 / 59)
   });
 
   it("G-1: cheque_events 'devir' türünü kabul eder, bilinmeyen türü reddeder", () => {
@@ -59,7 +60,7 @@ describe("D4a tur 1 — göç 55–57 (yeni dosya)", () => {
   it("eşgüçlü: 55 / 56 / 57 yeniden koşunca şema ve satırlar değişmez", () => {
     const store = server.app.store;
     const before = store.all("SELECT type, name, sql FROM sqlite_master ORDER BY type, name");
-    for (const migration of MIGRATIONS.slice(-3)) store.tx(() => migration.up(store, {}));
+    for (const migration of MIGRATIONS.filter(item => item.version >= 55 && item.version <= 57)) store.tx(() => migration.up(store, {}));
     assert.deepEqual(store.all("SELECT type, name, sql FROM sqlite_master ORDER BY type, name"), before);
   });
 });
@@ -87,9 +88,9 @@ describe("D4a tur 1 — v2.5.0'ın GERÇEK verisinde zincirleme göç (54 → 57
   });
 
   it("şema 57; göç öncesi yedek alındı", () => {
-    assert.equal(server.app.store.get("PRAGMA user_version").user_version, 57);
+    assert.equal(server.app.store.get("PRAGMA user_version").user_version, 59); // 2.5.2 D4a tur 2 — BEKLENTİ BİLEREK DEĞİŞTİ (göç 58 / 59)
     const names = readdirSync(path.join(root, "backups"), { recursive: true }).map(String);
-    assert.ok(names.some(name => name.includes("pre-migration-v57")), `göç öncesi yedek: ${names.join(", ")}`);
+    assert.ok(names.some(name => name.includes("pre-migration-v59")), `göç öncesi yedek: ${names.join(", ")}`);
   });
 
   it("olaylar rowid'leriyle (boşluk dahil) ve değerleriyle AYNEN; devir_run boş", () => {
@@ -130,7 +131,7 @@ describe("D4a tur 1 — v2.5.0'ın GERÇEK verisinde zincirleme göç (54 → 57
     await server.close();
     server = await startTestServer({ dataDir, backupDir: path.join(root, "backups"), now: { time: NOW, fixed: true }, env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9" } });
     client = await loginAdmin(server);
-    assert.equal(server.app.store.get("PRAGMA user_version").user_version, 57);
+    assert.equal(server.app.store.get("PRAGMA user_version").user_version, 59); // 2.5.2 D4a tur 2 — BEKLENTİ BİLEREK DEĞİŞTİ (göç 58 / 59)
     assert.equal(server.app.store.get("SELECT COUNT(*) AS n FROM cheque_events").n, OLD.olaylar.length);
   });
 });
