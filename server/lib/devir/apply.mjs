@@ -536,7 +536,7 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
   if (has(store, "cheque_collections") && has(store, "fin_events") && (ny.evraklar || []).length) {
     const kept = JSON.stringify((ny.evraklar || []).map(row => row.evrak));
     const moved = store.all(
-      `SELECT k.id, k.cheque_id AS chequeId, k.bank_account_id AS accountId, c.amount, c.account_id AS party, c.instrument, c.serial_no AS serialNo
+      `SELECT k.id, k.cheque_id AS chequeId, k.bank_account_id AS accountId, k.given_date AS givenDate, c.amount, c.account_id AS party, c.instrument, c.serial_no AS serialNo
        FROM json_each(?) j CROSS JOIN cheque_collections k ON k.cheque_id = j.value JOIN cheques c ON c.id = k.cheque_id
        WHERE k.given_date <= ? AND (k.status = 'pending' OR (k.closed_date <> '' AND k.closed_date > ?)) ORDER BY k.given_date, k.rowid`,
       kept, K, K,
@@ -561,6 +561,9 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
             ctx?.events?.add(id);
             ctx?.created?.add(id);
             store.run("UPDATE cheque_collections SET given_date = ?, event_id = ? WHERE id = ?", next, id, row.id);
+            // 2.5.2 D4a TUR 6 (İş 7; BM-D4A5-1 (5)): asıl verilme günü arşiv başvurusunda (G-4, göç 59) — evrak kartının "Bankada Tahsilde" etiketi onu gösterir (devirsizle aynı; sayılar
+            // değişmez — defter ve süre hesabı given_date'i okur).
+            archiveRefs.push({ tablo: "cheque_collections", satir: row.id, alan: "given_date", arsiv: { yil: K.slice(0, 4), no: "", tarih: row.givenDate || "" }, eskiHedef: "" });
             written.evrakTahsil = (written.evrakTahsil || 0) + 1;
           }
         },

@@ -77,29 +77,33 @@ export function createChequeCollections({ store, bank, period, now }) {
   const stamp = () => now().toISOString();
   let ready = false;
   const has = () => (ready ||= Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'cheque_collections'")));
-  const VIEW_SQL = `SELECT k.id, k.cheque_id AS chequeId, k.bank_account_id AS bankAccountId, k.given_date AS givenDate, k.status, k.closed_date AS closedDate,
+  // 2.5.2 D4a TUR 6 (İş 7; BM-D4A5-1 (5)): shownDate — GÖSTERİLEN verilme günü: yeni yıl dosyasında devrin taşıdığı kayıtta asıl gün arşiv başvurusundan (archive_refs, apply.mjs 6b), değilse
+  // given_date. Etiket ve kartın gösterdiği gün bunu okur (devirli = devirsiz); para / süre / defter given_date'i okur (değişmedi). Göç 59 öncesi kopyada (tablo yok) given_date.
+  let refs = null;
+  const refsReady = () => (refs ??= Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'archive_refs'")));
+  const viewSql = () => `SELECT k.id, k.cheque_id AS chequeId, k.bank_account_id AS bankAccountId, k.given_date AS givenDate, k.status, k.closed_date AS closedDate,
       k.event_id AS eventId, k.close_event_id AS closeEventId, COALESCE(a.bank_name, '') AS bankName, COALESCE(a.name, '') AS accountName, COALESCE(a.code, '') AS accountCode,
-      COALESCE(e.no, '') AS eventNo, COALESCE(c.no, '') AS closeEventNo
-    FROM cheque_collections k LEFT JOIN bank_accounts a ON a.id = k.bank_account_id LEFT JOIN fin_events e ON e.id = k.event_id LEFT JOIN fin_events c ON c.id = k.close_event_id AND k.close_event_id <> ''`;
+      COALESCE(e.no, '') AS eventNo, COALESCE(c.no, '') AS closeEventNo, ${refsReady() ? "COALESCE(NULLIF(r.doc_date, ''), k.given_date)" : "k.given_date"} AS shownDate
+    FROM cheque_collections k LEFT JOIN bank_accounts a ON a.id = k.bank_account_id LEFT JOIN fin_events e ON e.id = k.event_id LEFT JOIN fin_events c ON c.id = k.close_event_id AND k.close_event_id <> ''${refsReady() ? " LEFT JOIN archive_refs r ON r.src_table = 'cheque_collections' AND r.src_id = k.id AND r.field = 'given_date'" : ""}`;
   const view = row =>
     row && {
       ...row,
       statusLabel: COLLECTION_LABELS[row.status] || row.status,
       bankLabel: row.bankName || row.accountName ? `${row.bankName} · ${row.accountName}` : "",
-      label: `Bankada Tahsilde · ${row.bankName || row.accountName || "Banka"} · ${dayText(row.givenDate)}`,
+      label: `Bankada Tahsilde · ${row.bankName || row.accountName || "Banka"} · ${dayText(row.shownDate || row.givenDate)}`,
     };
 
   /** Çekin bekleyen (bankada tahsilde) kaydı ya da null. */
-  const pendingOf = chequeId => (has() ? view(store.get(`${VIEW_SQL} WHERE k.cheque_id = ? AND k.status = 'pending'`, chequeId)) || null : null);
+  const pendingOf = chequeId => (has() ? view(store.get(`${viewSql()} WHERE k.cheque_id = ? AND k.status = 'pending'`, chequeId)) || null : null);
   /** Bütün bekleyen kayıtlar (çek kimliği → görünüm): liste, akış ve özet tek sorguda. */
   function pendingMap() {
     const out = new Map();
     if (!has()) return out;
-    for (const row of store.all(`${VIEW_SQL} WHERE k.status = 'pending'`)) out.set(row.chequeId, view(row));
+    for (const row of store.all(`${viewSql()} WHERE k.status = 'pending'`)) out.set(row.chequeId, view(row));
     return out;
   }
   /** Çekin bütün tahsil kayıtları (kartın geçmişi; eskiden yeniye). */
-  const historyOf = chequeId => (has() ? store.all(`${VIEW_SQL} WHERE k.cheque_id = ? ORDER BY k.rowid`, chequeId).map(view) : []);
+  const historyOf = chequeId => (has() ? store.all(`${viewSql()} WHERE k.cheque_id = ? ORDER BY k.rowid`, chequeId).map(view) : []);
 
   /** Seçicinin hesapları (yalnız YENİ tahsile vermeye uygunlar — işaret dahil; sıra Banka → Hesaplar'daki gibi). Bakiye dönmez. */
   function choices({ instrument = "cheque" } = {}) {
