@@ -25,6 +25,8 @@ const OKUMA = {
   gt26a: `${FS}/income-statement?from=2026-01-01&to=2026-06-30`,
   gt26: `${FS}/income-statement?from=2026-01-01&to=2026-10-20`,
   gt26b: `${FS}/income-statement?from=2026-07-01&to=2026-10-20`,
+  // Fişten (01.07.2026) SONRA başlayan dönem: fiş dönemin DIŞINDA — KALAN yalnız fiş dönem içindeyse (dönem içi süzgeç; tasarım §11.2).
+  gt26c: `${FS}/income-statement?from=2026-08-01&to=2026-10-20`,
   bsNow: `${FS}/balance-sheet?date=2026-10-20`,
   bs0630: `${FS}/balance-sheet?date=2026-06-30`,
   bs1231: `${FS}/balance-sheet?date=2025-12-31`,
@@ -87,7 +89,7 @@ describe("2.5.2 Ç6-ÖN BULGU-1 — kilit fişin yılından önceye geri çekilm
         assert.equal(gt.bilgi, undefined, `${sinif} ${key}: KALAN ≠ 0 iken bilgi satırı yok`);
         assert.equal(tutarlar(gt), tutarlar(data(eski, key)), `${sinif} ${key}: tutarlar (neden / bilgi dışı) 2.5.1 ile AYNI`);
       }
-      for (const key of ["gt25", "gt26a"]) assert.deepEqual(data(yeni, key), data(eski, key), `${sinif} ${key}: fişin dönemi dışı — yanıt (neden dahil) 2.5.1 ile AYNEN`);
+      for (const key of ["gt25", "gt26a", "gt26c"]) assert.deepEqual(data(yeni, key), data(eski, key), `${sinif} ${key}: fişin dönemi dışı — yanıt (neden dahil) 2.5.1 ile AYNEN`);
       for (const key of ["bsNow", "bs0630", "bs1231"]) assert.deepEqual(data(yeni, key), data(eski, key), `${sinif} ${key}: Bilanço 2.5.1 ile BİREBİR`);
     });
 
