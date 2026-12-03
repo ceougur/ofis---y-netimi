@@ -226,3 +226,14 @@ yeni / eski DÖNÜŞÜMLÜ dört koşu yapıldı (UTC, yük 0,67–1,60): Ana De
 farklar koşudan koşuya oynamanın (±10 %) içinde. Devirsiz dosyada İstanbul'da aynı yollar yeni kodda daha hızlı (Mutabakat 8173 → 7651). Bu DEVAMIN ürün kodu farkı yalnız devrin arşiv
 denetimine bir SQL sorgusu ekliyor (`openingMatchResultOf`; yalnız kuru koşu / uygulamada, devir başına bir kez); kuru koşu süresi değişmedi (UTC 57,9 → 56,5 sn). Sonuç: KÖTÜLEŞME YOK (gürültü);
 kesin hüküm ana oturumun hız kabul ölçümünde (`ana-kabul/betik/kabul.sh`, aynı kopya, önce / sonra).
+
+## §10 Ekran görüntüleri (bu devam; son kod, devirli 100 bin verinin KOPYASI, sahte saat 10.01.2027, TZ İstanbul; kanıt `docs/kanit/2026-12-03/d4a5d-ekran/`)
+
+| Görüntü | Ne görünüyor (bakıldı) |
+|---|---|
+| `yeni-00-evrak-listesi.png` | Çek / Senet listesi: Portföyde 422 evrak ₺1.285.832,33 · Bankada Tahsilde 2 evrak ₺6.424,27 (İş 4: tahsildeki evrak yeni yıla taşındı) · Ödenecek 2014 evrak · Vadesi Geçmiş 2438 evrak ₺15.182.329,12; alt toplam satırı "2.438 evrak · ₺15.182.329,12" kartla aynı. |
+| `yeni-kapanmis-fatura-evrak-karti.png` | Verilen çek S11-26-3 (faturası arşivde KAPANMIŞ; `invoice_id` boş, künye archive_refs'ten): Fatura satırı "Arşiv 2026 · Fatura No A11-10-3"; Sil düğmesi YOK (yalnız Ödeme Yap / Düzenle); açıklama cümlesi "Bu evrak Arşiv 2026 · Fatura No A11-10-3 ile kaydedildi; fatura devredilmiş yılda (arşivde) olduğu için evrak silinemez; tutarı, carisi ve tarihi değişmez. Vade, no, banka ve açıklama Düzenle ile düzeltilir. Düzeltme gerekiyorsa yönetici Yıl Sonu Devri'nden devri geri almalı."; İşlem Geçmişi "01.01.2027 Devir · Devir · S11-26-3". |
+| `yeni-acik-kalem-evrak-karti.png` | Verilen senet S11-51-3 (faturası yeni yıla AÇIK KALEM olarak geçmiş; `invoice_id` = devir kalemi): Fatura satırı "Arşiv 2026 · Fatura No A11-36-3"; Sil YOK; aynı açıklama cümlesi. |
+
+Ders 57 (hesaplanmış stil, `yeni-sonuc.json`): Fatura değeri ile komşu değer hücresi (Cari / Lehtar "Tedarikçi 10 T11") AYNI — DM Sans, 13.5px, 650, satır 18.225px, renk rgb(20, 43, 37); iki kartta da. Sayfa hatası (pageerror) 0.
+Not: tarih kutularındaki "mm/dd/yyyy" ölçüm betiğinin tarayıcı dilinden (en-US) — ürünün görünümü değil.
