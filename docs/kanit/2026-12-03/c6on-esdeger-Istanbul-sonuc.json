@@ -1,0 +1,195 @@
+{
+ "hucre": 513,
+ "ayni": 501,
+ "fark": [
+  {
+   "sinif": "kasa",
+   "durum": "bulgu-1",
+   "okuma": "gt26",
+   "yalnizNedenBilgi": true,
+   "taban": [],
+   "yeni": [
+    [
+     "770: 300,00 TL",
+     "770 (770.90): −300,00 TL"
+    ]
+   ]
+  },
+  {
+   "sinif": "kasa",
+   "durum": "bulgu-1",
+   "okuma": "gt26b",
+   "yalnizNedenBilgi": true,
+   "taban": [],
+   "yeni": [
+    [
+     "770: 300,00 TL",
+     "770 (770.90): −300,00 TL"
+    ]
+   ]
+  },
+  {
+   "sinif": "kasa",
+   "durum": "iki-fis",
+   "okuma": "gt26a",
+   "yalnizNedenBilgi": true,
+   "taban": [],
+   "yeni": [
+    [
+     "671: −1.000,00 TL",
+     "681: 1.000,00 TL",
+     "770: −300,00 TL",
+     "770 (770.90): 300,00 TL"
+    ]
+   ]
+  },
+  {
+   "sinif": "pos",
+   "durum": "bulgu-1",
+   "okuma": "gt26",
+   "yalnizNedenBilgi": true,
+   "taban": [],
+   "yeni": [
+    [
+     "602: −1.000,00 TL",
+     "602 (602.90): 1.000,00 TL"
+    ]
+   ]
+  },
+  {
+   "sinif": "pos",
+   "durum": "bulgu-1",
+   "okuma": "gt26b",
+   "yalnizNedenBilgi": true,
+   "taban": [],
+   "yeni": [
+    [
+     "602: −1.000,00 TL",
+     "602 (602.90): 1.000,00 TL"
+    ]
+   ]
+  },
+  {
+   "sinif": "pos",
+   "durum": "iki-fis",
+   "okuma": "gt26a",
+   "yalnizNedenBilgi": true,
+   "taban": [],
+   "yeni": [
+    [
+     "602: 1.000,00 TL",
+     "602 (602.90): −1.000,00 TL"
+    ]
+   ]
+  },
+  {
+   "sinif": "stok",
+   "durum": "bulgu-1",
+   "okuma": "gt26",
+   "yalnizNedenBilgi": true,
+   "taban": [],
+   "yeni": [
+    [
+     "600: −400,00 TL",
+     "600 (600.90): 400,00 TL",
+     "610: 100,00 TL",
+     "610 (610.90): −100,00 TL"
+    ]
+   ]
+  },
+  {
+   "sinif": "stok",
+   "durum": "bulgu-1",
+   "okuma": "gt26b",
+   "yalnizNedenBilgi": true,
+   "taban": [],
+   "yeni": [
+    [
+     "600: −400,00 TL",
+     "600 (600.90): 400,00 TL",
+     "610: 100,00 TL",
+     "610 (610.90): −100,00 TL"
+    ]
+   ]
+  },
+  {
+   "sinif": "stok",
+   "durum": "iki-fis",
+   "okuma": "gt26a",
+   "yalnizNedenBilgi": true,
+   "taban": [],
+   "yeni": [
+    [
+     "600: 400,00 TL",
+     "600 (600.90): −400,00 TL",
+     "610: −100,00 TL",
+     "610 (610.90): 100,00 TL"
+    ]
+   ]
+  },
+  {
+   "sinif": "elle-borc-alacak",
+   "durum": "bulgu-1",
+   "okuma": "gt26",
+   "yalnizNedenBilgi": true,
+   "taban": [],
+   "yeni": [
+    [
+     "770: 700,00 TL",
+     "770 (770.90): −700,00 TL"
+    ]
+   ]
+  },
+  {
+   "sinif": "elle-borc-alacak",
+   "durum": "bulgu-1",
+   "okuma": "gt26b",
+   "yalnizNedenBilgi": true,
+   "taban": [],
+   "yeni": [
+    [
+     "770: 700,00 TL",
+     "770 (770.90): −700,00 TL"
+    ]
+   ]
+  },
+  {
+   "sinif": "elle-borc-alacak",
+   "durum": "iki-fis",
+   "okuma": "gt26a",
+   "yalnizNedenBilgi": true,
+   "taban": [],
+   "yeni": [
+    [
+     "671: −800,00 TL",
+     "681: 800,00 TL",
+     "770: −700,00 TL",
+     "770 (770.90): 700,00 TL"
+    ]
+   ]
+  }
+ ],
+ "kurulamadi": [
+  "bos fis: 2.5.1 bos: fiş yazılabilir (rule-diff-nothing Düzeltilecek kural farkı yok.)",
+  "bos bulgu-1: 2.5.1 bos: fiş yazılabilir (rule-diff-nothing Düzeltilecek kural farkı yok.)",
+  "bos iki-fis: 2.5.1 bos: fiş yazılabilir (rule-diff-nothing Düzeltilecek kural farkı yok.)",
+  "bos kilit-kaldirildi: 2.5.1 bos: fiş yazılabilir (rule-diff-nothing Düzeltilecek kural farkı yok.)",
+  "satis-fatura iki-fis: 2.5.1 satis-fatura: fiş yazılabilir (rule-diff-nothing Fişle düzeltilebilen fark kalmadı.)",
+  "alis-fatura fis: 2.5.1 alis-fatura: fiş yazılabilir (rule-diff-nothing Düzeltilecek kural farkı yok.)",
+  "alis-fatura bulgu-1: 2.5.1 alis-fatura: fiş yazılabilir (rule-diff-nothing Düzeltilecek kural farkı yok.)",
+  "alis-fatura iki-fis: 2.5.1 alis-fatura: fiş yazılabilir (rule-diff-nothing Düzeltilecek kural farkı yok.)",
+  "alis-fatura kilit-kaldirildi: 2.5.1 alis-fatura: fiş yazılabilir (rule-diff-nothing Düzeltilecek kural farkı yok.)",
+  "banka iki-fis: 2.5.1 banka: fiş yazılabilir (rule-diff-nothing Fişle düzeltilebilen fark kalmadı.)",
+  "cek-senet iki-fis: 2.5.1 cek-senet: fiş yazılabilir (rule-diff-nothing Fişle düzeltilebilen fark kalmadı.)",
+  "supheli iki-fis: 2.5.1 supheli: fiş yazılabilir (rule-diff-nothing Fişle düzeltilebilen fark kalmadı.)",
+  "taksit iki-fis: 2.5.1 taksit: fiş yazılabilir (rule-diff-nothing Fişle düzeltilebilen fark kalmadı.)",
+  "vergi fis: 2.5.1 vergi: fiş yazılabilir (rule-diff-nothing Düzeltilecek kural farkı yok.)",
+  "vergi bulgu-1: 2.5.1 vergi: fiş yazılabilir (rule-diff-nothing Düzeltilecek kural farkı yok.)",
+  "vergi iki-fis: 2.5.1 vergi: fiş yazılabilir (rule-diff-nothing Düzeltilecek kural farkı yok.)",
+  "vergi kilit-kaldirildi: 2.5.1 vergi: fiş yazılabilir (rule-diff-nothing Düzeltilecek kural farkı yok.)",
+  "acilis fis: 2.5.1 acilis: fiş yazılabilir (rule-diff-candidates Önce Açılış Olabilir listesini tamamlayın: kilitli dönemde onay bekleyen 1 kayıt var (Yönetim › Sistem › Açılış Olabilir Kayıtlar).)",
+  "acilis bulgu-1: 2.5.1 acilis: fiş yazılabilir (rule-diff-candidates Önce Açılış Olabilir listesini tamamlayın: kilitli dönemde onay bekleyen 1 kayıt var (Yönetim › Sistem › Açılış Olabilir Kayıtlar).)",
+  "acilis iki-fis: 2.5.1 acilis: fiş yazılabilir (rule-diff-candidates Önce Açılış Olabilir listesini tamamlayın: kilitli dönemde onay bekleyen 1 kayıt var (Yönetim › Sistem › Açılış Olabilir Kayıtlar).)",
+  "acilis kilit-kaldirildi: 2.5.1 acilis: fiş yazılabilir (rule-diff-candidates Önce Açılış Olabilir listesini tamamlayın: kilitli dönemde onay bekleyen 1 kayıt var (Yönetim › Sistem › Açılış Olabilir Kayıtlar).)"
+ ]
+}
