@@ -38,14 +38,12 @@ describe("D4a tur 2 — defter rotası: ortak senaryo kuru koşu", () => {
     assert.equal(item.ok, true, String(JSON.stringify(item.ayrinti)).slice(0, 1500));
   });
 
-  it("BİLİNEN (D4a TUR 3'E): mutabakat-yeni-yil'in kalan kırmızıları yalnız sınır dışı yüklemelerde, sayılarıyla", () => {
+  // BEKLENTİ BİLEREK DEĞİŞTİ (D4a TUR 3 — d4a3-tasarim.md §2 / §3): TUR 2'de bu test kalan üç kırmızıyı sayılarıyla tutuyordu (gl:120 1.522 / 2.322, party:accounts Evrak Müşterisi
+  // −3.478 / −2.678, opening:519 −50.000 / −38.500); Cari Listesi devir kartını (routes/accounts.mjs list) ve 519 beklenen tutarı devir satırlarını (lib/ledger-opening.mjs) tanıdı → YEŞİL.
+  it("mutabakat-yeni-yil YEŞİL (D4a TUR 3: Cari Listesi devir kartı + 519 beklenen tutarı devir satırları — önceki BİLİNEN kırmızılar kapandı)", () => {
     const item = row(job, "mutabakat-yeni-yil");
-    assert.equal(item.ok, false);
-    const red = Object.fromEntries((item.ayrinti.kirmizi || []).map(entry => [entry.kod, entry]));
-    assert.deepEqual(Object.keys(red).sort(), ["gl:120", "opening:519", "party:accounts"]);
-    assert.deepEqual([red["gl:120"].defter, red["gl:120"].beklenen], [1522, 2322], "120: Cari Listesi kart bakiyesi (kart → net pay) — routes/accounts.mjs list");
-    assert.deepEqual(red["party:accounts"].ornek, ["1 Evrak Müşterisi: defter -3478 / kart -2678"]);
-    assert.deepEqual([red["opening:519"].defter, red["opening:519"].beklenen], [-50000, -38500], "519 beklenen: lib/ledger-opening.mjs openingCounterpart devir satırını tanımıyor");
+    assert.ok(item, "değişmez ölçüldü");
+    assert.equal(item.ok, true, String(JSON.stringify(item.ayrinti)).slice(0, 1200));
   });
 });
 
@@ -142,10 +140,11 @@ describe("D4a tur 2 — KDV açılışı (G-3): Ocak mahsubu ve KDV Özeti devir
     assert.equal(item.ok, true, String(JSON.stringify(item.ayrinti)).slice(0, 1200));
   });
 
-  it("kuru koşu: yeni yılın Mutabakat'ında 190 / 360 YEŞİL (KDV açılışı beklenen tutarlarda); kalan tek kırmızı opening:519 (BİLİNEN — lib/ledger-opening.mjs, D4a TUR 3'E)", () => {
+  // BEKLENTİ BİLEREK DEĞİŞTİ (D4a TUR 3 — d4a3-tasarim.md §3): TUR 2'de kalan tek kırmızı opening:519 (defter 0 / beklenen −1.520 — beklenen KDV açılışını saymıyordu) kapandı.
+  it("kuru koşu: yeni yılın Mutabakat'ında 190 / 360 ve opening:519 YEŞİL (KDV açılışı beklenen tutarlarda; 519 beklenen tutarı vergi açılışını sayar — D4a TUR 3)", () => {
     const item = row(seen.dry, "mutabakat-yeni-yil");
     const red = (item.ayrinti?.kirmizi || []).map(entry => [entry.kod, entry.defter, entry.beklenen]);
-    assert.deepEqual(red, [["opening:519", 0, -1520]]);
+    assert.deepEqual(red, []);
   });
 
   it("yeni yıl dosyası (veri tabanı): KDV açılışı vat_openings'te, devir_run dolu; devreden 190 = 400,00 TL", () => {

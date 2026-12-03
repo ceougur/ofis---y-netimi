@@ -12,7 +12,7 @@ import { doubtfulKeepOf, doubtfulSkipOf } from "../lib/doubtful-gl.mjs";
 import { negativeConfirmed } from "../lib/bank/module-ref.mjs";
 import { posMetaOf } from "../lib/bank/pos.mjs";
 import { doubtfulState, writeOffBalanceGuard } from "../lib/bank/doubtful.mjs";
-import { ACCOUNT_TYPES, TYPE_DEFAULT, accountLedger, accountTypeKey, balanceSide, classifyAccountType, closeDaySql, isAccountType, mapAccountHeaders, waivedOf, waivesSql } from "../lib/accounts.mjs";
+import { ACCOUNT_TYPES, TYPE_DEFAULT, accountLedger, accountTypeKey, balanceSide, classifyAccountType, closeDaySql, devirClosedAtK, isAccountType, isDevirCardEntry, mapAccountHeaders, waivedOf, waivesSql } from "../lib/accounts.mjs";
 import { createAccountLines } from "../lib/account-lines.mjs";
 import { itemNumbers, numberedLines, numbersOfPlans, planItemNumbers, withNo } from "../lib/plan-item-no.mjs";
 import { COLLECTION_LABELS, COLLECTION_WAYS, PERIOD_LABELS, addCollected, collectionsByAccount, emptyCollected, periodOf } from "../lib/account-collections.mjs";
@@ -376,6 +376,11 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       sums.get(row.accountId)[row.kind] = Number(row.amount) || 0;
     }
     const planMap = plans()?.summariesByAccount ? plans().summariesByAccount(ids, { queue: tykAll }) : new Map();
+    // 2.5.2 D4a TUR 3 (BM-D4A2-1 (1); tasarım d4a3 §2): devir kartı (açılış izi `devir-<yıl>-kart-`, lib/accounts.mjs isDevirCardEntry) carinin bakiyesine accountLedger'daki gibi girer —
+    // kartın K'deki kalanı devrin net satırında: kart toplamı borç değil, devir açılışı alacak değil (yalnız K sonrası tahsilatlar); K'de kapanmış kartın kalanı da devrin satırlarında (vazgeçme yok).
+    // Birincil anahtar aralığıyla okunur (devirsiz dosyada boş; tarama yok).
+    const devirOpenings = new Map();
+    for (const entry of store.all("SELECT id, plan_id AS planId, amount, date, opening FROM plan_entries WHERE id >= 'devir-' AND id < 'devir.' AND opening = 1 AND kind = 'in'")) if (isDevirCardEntry(entry)) devirOpenings.set(entry.planId, entry);
     // 2.3.0 İz 1.6 (plan §3.11b/5): cari başına açık şüpheli alacak (TL) — listede "Şüpheli" rozeti, ANLIK DURUM alacak toplamında ayrı satır.
     // Şüpheli hiç kullanılmamışsa tek sorgu, boş (lib/bank/doubtful.mjs doubtfulOpenByAccount).
     // TEK ADAY HIZ (t3hiz): ids'li çağrıda (kartın bakiye / sınır okuması, yazım yanıtı) yalnız o carilerin şüphelisi — önceden her çağrıda bütün şirketin ayırıcısı koşuyordu.
@@ -401,9 +406,10 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       for (const plan of accountPlans) {
         const total = roundMoney(Number(plan.total) || 0);
         const paid = roundMoney(Number(plan.totals.paid) || 0);
-        planDebit += plan.coversBalance ? 0 : total;
+        const devirOpening = devirOpenings.get(plan.id);
+        planDebit += plan.coversBalance || devirOpening ? 0 : total;
         // 2.5.0 Ç7b tur 3b: kapalı kartın düşülen kalanı TEK yardımcıdan (eski kuralda paid + max(0, tutar − paid) = bugünkü max(tutar, paid); Borçta Kalsın'da 0).
-        planCredit += paid + waivedOf(plan, paid);
+        planCredit += devirOpening ? paid - roundMoney(Number(devirOpening.amount) || 0) + (devirClosedAtK(plan, devirOpening) ? 0 : waivedOf(plan, paid)) : paid + waivedOf(plan, paid);
         if (plan.status !== "closed") {
           // S129 = A: "Taksitten Kalan" (liste, PDF, Excel) kart penceresinin Kalan'ıyla aynı — kullanıcı isteğinde kuyruktan; iç çağıranlarda (kuyruk okunmaz) kartın kendi hesabı.
           const view = tykAll && plans()?.shownTotalsOf ? plans().shownTotalsOf(plan, tykAll.get(row.id)) : null;

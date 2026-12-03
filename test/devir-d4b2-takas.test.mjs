@@ -170,13 +170,16 @@ describe("D4b tur 2 — 001: hazırlık + yeniden başlatma (ortak katman canlı
 });
 
 describe("D4b tur 2 — takas şartı ve başlatma redleri (canlı aynen)", () => {
-  it("bekleyen değişmez kırmızıyken (açık kalem — D4a TUR 2) takas YAPILMAZ: Devir Denetimi Tutmadı, kopyalar silindi, arşiv / kayıt / hazırlık yok", async () => {
+  // BEKLENTİ BİLEREK DEĞİŞTİ (2.5.2 D4a TUR 3 — d4a3 rapor İş 8): TUR 2'nin örneği (açık kalemli cari: Aralık borç 10.000, tahsil 4.000) artık bütün değişmezlerde YEŞİL → takas geçer
+  // (test/devir-d4a3-kuyruk.test.mjs). 'Bekleyen' sınıfı boşalmadı: K sonrası eski yıl faturasına bağlanan tahsilat (Kapatılacak Fatura → devir kalemi, BM-T2-1 = (b)) yeni yılın Mutabakat
+  // Testi'nde 'Fatura kapama bağı ve mahsup fişleri' kırmızısı (lib/integrity.mjs — bu turun sınırı dışı) → örnek o veri.
+  it("bekleyen değişmez kırmızıyken (K sonrası eski yıl faturasına bağ — D4a TUR 3) takas YAPILMAZ: Devir Denetimi Tutmadı, kopyalar silindi, arşiv / kayıt / hazırlık yok", async () => {
     assert.ok(typeof routes.unwrittenMoney === "function", "takas yok (eski kod)");
     const side = track(await boot({ now: NOW }));
     const api = side.api;
     const u = (await must("uzman", api.post("/api/workspace/accounts", { name: "Uzman Müşterisi", type: "customer" }))).id;
-    await must("borç", api.post(`/api/workspace/accounts/${u}/entries`, { kind: "debt", amount: "10000", date: "2026-12-05", note: "Aralık satışı" }));
-    await must("tahsil", api.post(`/api/workspace/accounts/${u}/entries`, { kind: "in", amount: "4000", date: "2026-12-20", note: "Aralık tahsilatı", method: "cash", cashForce: true }));
+    const invoice = await must("Aralık faturası", api.post("/api/workspace/invoices", { kind: "sale", accountId: u, issueDate: "2026-12-05", lines: [{ name: "Hizmet", qty: 1, unitPrice: 1000, discountRate: 0, vatRate: 0 }], payment: { cash: [], cheques: [], endorse: [], rest: "open", dueDate: "2026-12-20" }, force: true }));
+    await must("Ocak bağlı tahsilat", api.post(`/api/workspace/accounts/${u}/entries`, { kind: "in", amount: "400", date: "2027-01-02", note: "Ocak", method: "cash", cashForce: true, invoiceId: invoice.id }));
     const live = side.server.app.config.dbPath;
     const before = dataDigest(live);
     const { job } = await takas(api);

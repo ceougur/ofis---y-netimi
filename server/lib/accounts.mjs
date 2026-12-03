@@ -20,6 +20,9 @@ const EPS = 0.005;
 // ödenen 0 da olsa iz). Kartın K'deki kalanı devrin cari satırında (net) olduğu için kart satırı ve bu açılış carinin bakiyesine girmez (genel defter de: routes/ledger.mjs).
 const DEVIR_CARD_ENTRY = /^devir-\d{4}-kart-/;
 export const isDevirCardEntry = entry => Boolean(entry?.opening) && DEVIR_CARD_ENTRY.test(String(entry?.id || ""));
+// 2.5.2 D4a TUR 3: devir kartı devrin açılışından ÖNCE (K'de) kapanmış mı — kalanı devrin satırlarında (Borçta Kalsın: açık kalem; eski kural: düşülmüş); tek borç sırasının ön geçişi
+// (lib/obligation-queue.mjs withDevir) kartın K'de açık taksit parçası olmadığını buradan okur. Kapanış günü accountLedger'ın 'plan-close' kuralıyla aynı.
+export const devirClosedAtK = (plan, devirEntry) => Boolean(devirEntry) && plan?.status === "closed" && String(plan.closedAt || String(plan.updatedAt || "").slice(0, 10)) < String(devirEntry.date || "");
 
 // 2.5.0 Ç7b tur 3b (karar (6) 2B-S5 / S10 = A "Borçta Kalsın", KG-23 = A, S205 = A, B-11 = A; docs/erp/C7B-FATURA-TASARIM.md §17) — KAPATILAN KARTIN KALANI, TEK YARDIMCI.
 // Kartı Kapat yalnız ödeme planını bitirir; kalan carinin borcunda kalır (madde YOK), kapanış gününün ertesinden gecikmiş (vade = kapanış günü). Önceden kapatılmış kartlar (göç 53 '2.4.9') eski kuralda:
@@ -141,7 +144,7 @@ export function accountLedger(entries = [], plans = []) {
     // coverSale (Ç5-B kapanış düzeltmesi, ORTA-1): satışla açılan kartın satışı — stok hareketinin kimliği (kalıcı; routes/plans.mjs saleSources). Kart o satışı tutar
     // eşitliğine bakmadan tanır; boşsa (elle kart, izi olmayan eski kart) tanıma coverGross ile eskisi gibi (S133 = C).
     const coverGross = covers ? roundMoney(total + Math.max(0, Number(plan.returnCuts) || 0)) : 0;
-    lines.push({ id: `plan:${plan.id}`, origin: "plan", planId: plan.id, kind: "plan", covers, coverTotal, coverGross, coverSource: covers && plan.importId ? "transfer" : "", coverSale: covers ? plan.saleMoveId || "" : "", date: opened, at: plan.createdAt || "", label: covers ? "Taksit Planı (mevcut borç)" : devirCard ? "Taksit Planı (devir)" : "Taksit Planı", note: `${plan.name}${plan.itemCount ? ` · ${plan.itemCount} taksit` : ""}${covers ? ` · ${tlText(total)} borç taksitlendirildi` : ""}`, debit: covers || devirCard ? 0 : total, credit: 0, ...(devirCard && !covers ? { devirCard: true, devirTotal: total, devirPaid: roundMoney(Number(devirEntry.amount) || 0), devirDate: devirEntry.date } : {}) });
+    lines.push({ id: `plan:${plan.id}`, origin: "plan", planId: plan.id, kind: "plan", covers, coverTotal, coverGross, coverSource: covers && plan.importId ? "transfer" : "", coverSale: covers ? plan.saleMoveId || "" : "", date: opened, at: plan.createdAt || "", label: covers ? "Taksit Planı (mevcut borç)" : devirCard ? "Taksit Planı (devir)" : "Taksit Planı", note: `${plan.name}${plan.itemCount ? ` · ${plan.itemCount} taksit` : ""}${covers ? ` · ${tlText(total)} borç taksitlendirildi` : ""}`, debit: covers || devirCard ? 0 : total, credit: 0, ...(devirCard ? { devirCard: true, devirTotal: total, devirPaid: roundMoney(Number(devirEntry.amount) || 0), devirDate: devirEntry.date, devirClosed: devirClosedAtK(plan, devirEntry) } : {}) });
     for (const entry of plan.entries || []) {
       const amount = roundMoney(Number(entry.amount) || 0);
       const incoming = entry.kind === "in";
@@ -176,7 +179,7 @@ export function accountLedger(entries = [], plans = []) {
       // Kapatılan kartın ödenmeyen kısmı: ESKİ kuralda (göç 53 '2.4.9') artık istenmez — defterde alacak olarak düşülür (iz kalır). 2.5.0 Ç7b tur 3b (karar (6) "Borçta Kalsın"):
       // yeni kapatılan kartta düşülmez (waivedOf = 0) — kalan carinin borcunda kalır; kart toplamlarına (planTotal / planRemaining / eski anlamlı overdue) yine girmez (plan bitti).
       // 2.5.2 D4a TUR 2: K'de (devrin açılışından önce) kapanmış devir kartının düşülen kalanı devrin net satırında — ikinci kez düşülmez.
-      const writeOff = devirCard && String(plan.closedAt || String(plan.updatedAt || "").slice(0, 10)) < String(devirEntry.date || "") ? 0 : waivedOf(plan, paid);
+      const writeOff = devirCard && devirClosedAtK(plan, devirEntry) ? 0 : waivedOf(plan, paid);
       // 2.5.0 BİRLEŞİK TUR 5 (BT4 dar kontrol YB-1): satırın tarihi genel defterle AYNI kural (routes/ledger.mjs + lib/general-ledger.mjs "plan-close"): kapanış günü
       // (closed_at; 2.0.13 öncesi kapatılmışta closed_at boş → son güncelleme günü, FREEZE_CLOSE ilk güncellemede onu dondurur), Kayıt Tarihi'nden önce değil. Önceden
       // updated_at'ten okunuyordu: kapalı kartın notu / adı sonradan düzeltilince satır cari ekstresinde düzeltme gününe kayıyor, genel defter kapanış gününde kalıyordu.

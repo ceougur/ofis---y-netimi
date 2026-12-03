@@ -88,10 +88,9 @@ describe("D4a tur 1 — devirli dosyada çek / senet, stok, taksit kartı; DEVİ
     assert.deepEqual(kasa[1], kasa[0], "Kasa Hareketleri Ocak özeti");
     const balances = [];
     for (const side of [devirsiz, devirli]) balances.push((await must("cari", side.api.get("/api/workspace/accounts"))).accounts.filter(item => [ids.a, ids.b].includes(item.id)).map(item => [item.id, item.balance]).sort());
-    // TUR 2 SINIFI (d4a1-rapor 'D4a TUR 2'YE' — kart → net pay / ≤K kaynaklı türetme): ≤K kayıtlı taksit kartının "Taksit Planı" satırı (kayıt günü ≤K) yeni yılda cari defterinde
-    // hâlâ borç üretir; devrin cari açılışı kartın K kalanını zaten içerir → müşteride kartın kalanı (800) kadar fark. Tedarikçide fark yok. Ayrı sayaç: bu sınıf dışında fark yok.
-    const known = new Map([[ids.a, 800]]);
-    assert.deepEqual(balances[1].map(([id, value]) => [id, value - (known.get(id) || 0)]), balances[0], "cari bakiyeleri (TUR 2 kart sınıfı dışında)");
+    // BEKLENTİ BİLEREK DEĞİŞTİ (D4a TUR 3 — d4a3-tasarim.md §2): TUR 2'ye kadar 'bilinen fark' haritası müşteride kartın K kalanı (800,00) kadar farkı tutuyordu (Cari Listesi devir kartının
+    // toplamını ve açılışını normal kart gibi sayıyordu); Cari Listesi devir kartını tanıdı → harita BOŞ: devirli = devirsiz, her cari.
+    assert.deepEqual(balances[1], balances[0], "cari bakiyeleri (Cari Listesi) — devirli = devirsiz");
     const undo = await devirli.api.post(`/api/workspace/cheques/${ids.portfoy}/undo`, {});
     assert.equal(undo.status, 200, JSON.stringify(undo.data).slice(0, 300));
     assert.equal((await devirsiz.api.post(`/api/workspace/cheques/${ids.portfoy}/undo`, {})).status, 200, "devirsizde de geri alındı (iki dosya aynı kalsın)");
