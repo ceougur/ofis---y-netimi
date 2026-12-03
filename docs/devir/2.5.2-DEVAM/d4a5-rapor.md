@@ -48,6 +48,15 @@ yeniden kuruldu: `/dev/shm/d4a5d-eski` (`git worktree add --detach` t252-d4a5-ta
 5. **Devir Denetimi Tutmadı cümlesi:** değişmez adı "Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı — D4a TUR 2 ve G-3 Bekleniyor)" → "… (Cari, 519, KDV, 6 / 7 Sınıfı)"
    (iç iş adı kullanıcıya gidiyordu — 100 bin takasında görüldü).
 
+6. **İş 5 — S-DKDV-1 = B (Açılış Eşleştirme ile 590'a yazılan tutar; bu devamda, 48866acf6 + c6bec50dc).** Önce: Açılış Eşleştirme'de 519'un bir kısmı 590 Dönem Net Kârı'na
+   dağıtılmış şirkette (örnek: 519'daki 50.000,00 → 500'e 40.000,00 + 590'a 10.000,00; yıl içinde Borç Yaz 12.373,00) devir "Devir Denetimi Tutmadı — Hazırlanan kopyalarda
+   devrin denetimi tutmadı: Arşiv 590 / 591 = Planın Dönem Sonucu." ile duruyordu (değişmez beklenen −12.373,00, bulunan −22.373,00; Mutabakat yeşilken — kullanıcı için çıkmaz).
+   Sonra: denetim planın dönem sonucunu K ve öncesi tarihli Açılış Eşleştirme fişlerinin 590 / 591 tutarıyla (ters kaydı dahil) BİRLİKTE karşılaştırır; devir biter, arşivde
+   590 = 22.373,00, yeni yılda 590 açılışı 22.373,00 alacak (S-1 = A — aynen; geçmiş yıl kârı olarak), 500 / Kasa / cari devirsizle aynı. Eşleştirme ters kaydedilip yalnız 500'e
+   yeniden eşleştirildiyse yeni yılda 590 = 12.373,00 (yalnız dönem sonucu). Başka yoldan (Açılış Eşleştirme dışı fiş) 590 / 591'e yazılan tutar için denetim AYNEN durdurur.
+   Devir Raporu'nda "Kapanış" bölümünde 590'ın kapanış öncesi (10.000,00) / sonrası (22.373,00) satırı zaten görünüyor (rapor kodu değişmedi). Devirsiz dosyada hiçbir yanıt değişmez
+   (değişiklik yalnız devrin arşiv denetiminde).
+
 ## §2 100 BİN SINIF TABLOSU (temiz-100k; taban = `d4a5-taban/sinif-taban-*` UTC; bu tur = `d4a5-sinif/sinif-yeni-takas-*` UTC ve İstanbul, kod f6ec2f15a)
 
 | Değişmez / sınıf | Taban | Bu tur (UTC) | Bu tur (İstanbul) | Kök neden / not |

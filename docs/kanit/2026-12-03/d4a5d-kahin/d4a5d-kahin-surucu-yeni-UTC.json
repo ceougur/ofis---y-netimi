@@ -1,0 +1,32 @@
+{
+  "ad": "d4a5d-kahin-surucu-yeni-UTC",
+  "komut": "node test/bagimsiz/muhasebe-surucu/kos.mjs --program /dev/shm/d4a5d-yeni --cikti /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a5d/surucu-yeni-UTC",
+  "commit": "6df1fa8b15f3c0d8c10a1313304072a7f9e5e676",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T15:42:20.421Z",
+  "sure_sn": 1143.1,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 19466,
+    "gecen": 18878,
+    "basarisiz": 154,
+    "iptal": 0,
+    "atlanan": 434
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 154 başarısız, 0 iptal",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a5d/kanit/2026-12-03/d4a5d-kahin-surucu-yeni-UTC.log",
+  "klasor": "/dev/shm/d4a5d-yeni",
+  "ham_cikti_sha256": "f7b78013ca50c727df2fa35458078b7d7308f11b16d5393d9fc765ee96d5b2f2",
+  "ham_cikti_bayt": 190648
+}
