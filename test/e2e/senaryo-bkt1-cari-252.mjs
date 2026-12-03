@@ -261,6 +261,55 @@ try {
   s = await state();
   ok(s.from === "2025-03-01" && s.to === "2025-12-31", `Tarih Aralığı'na dönünce kutular ${s.from} – ${s.to}`);
 
+  console.log("B2) 2.5.2 BKT-2 (yaşayan mutantlar M21, M36, M38): kutudan çıkınca ve Enter'da HEMEN uygulanır (700 ms beklemeden); ipucu yerinde güncellenir");
+  await page.waitForSelector(FROM);
+  // M21: başlangıç yazılır, son tuştan hemen sonra bitiş kutusuna tıklanır (kutudan çıkış) → 300 ms içinde tek, doğru istek (bekleme 700 ms'ye kalsaydı 0).
+  listRequests.length = 0;
+  await clickDay(FROM);
+  await typeHuman("01042025");
+  await clickDay(TO);
+  await pause(200);
+  const outEarly = rangeLoads(listRequests, "2025-04-01", "2025-12-31").length;
+  await pause(1200);
+  s = await state();
+  ok(outEarly === 1 && listRequests.length === 1 && s.from === "2025-04-01" && s.active === "bitiş", `M21 kutudan çıkış: ~300 ms içinde aralıkla istek ${outEarly} (beklenen 1), toplam istek ${listRequests.length}, başlangıç ${s.from}, odak ${s.active}`);
+  await waitList();
+  onScreen = await collectedOnScreen();
+  ok(money(onScreen[AYLA]) === dbCollected(AYLA, "2025-04-01", "2025-12-31") && money(onScreen[AYLA]) === 600 && money(onScreen[AHMET]) === 0, `01.04–31.12.2025: Ayla ${onScreen[AYLA]} (beklenen 600), Ahmet ${onScreen[AHMET]} (beklenen 0)`);
+  // M36: bitiş yazılır, son tuştan hemen sonra Enter → 300 ms içinde tek, doğru istek.
+  listRequests.length = 0;
+  await clickDay(TO);
+  await typeHuman("30112025");
+  await page.keyboard.press("Enter");
+  await pause(200);
+  const enterEarly = rangeLoads(listRequests, "2025-04-01", "2025-11-30").length;
+  await pause(1200);
+  s = await state();
+  ok(enterEarly === 1 && listRequests.length === 1 && s.to === "2025-11-30" && s.active === "bitiş", `M36 Enter: ~300 ms içinde aralıkla istek ${enterEarly} (beklenen 1), toplam ${listRequests.length}, bitiş ${s.to}, odak ${s.active}`);
+  await waitList();
+  onScreen = await collectedOnScreen();
+  ok(money(onScreen[AYLA]) === dbCollected(AYLA, "2025-04-01", "2025-11-30") && money(onScreen[AYLA]) === 600, `01.04–30.11.2025: Ayla ${onScreen[AYLA]} (beklenen 600)`);
+  // M38: bitiş boşaltılır → ipucu "günlerini seçin"; odak bitişteyken bitiş < başlangıç yazılıp Enter → AYNI ipucu yerinde "sonra olamaz"a döner, istek yok.
+  listRequests.length = 0;
+  await page.locator(TO).fill("");
+  await pause(600);
+  s = await state();
+  ok(s.to === "" && /günlerini seçin/.test(s.hint) && s.active === "bitiş", `bitiş boşaltıldı: ipucu "${s.hint.slice(0, 60)}", odak ${s.active}`);
+  await clickDay(TO);
+  await typeHuman("01012025");
+  await page.keyboard.press("Enter");
+  await pause(400);
+  s = await state();
+  ok(s.to === "2025-01-01" && /^Başlangıç tarihi bitiş tarihinden sonra olamaz\./.test(s.hint) && s.active === "bitiş" && listRequests.length === 0, `M38: bitiş < başlangıç + Enter → ipucu "${s.hint.slice(0, 70)}", odak ${s.active}, istek ${listRequests.length}`);
+  await shot("b2-ipucu-sonra-olamaz");
+  // Geri: 31.12.2025 (sonraki adımlar Tarih Aralığı'ndan bağımsız).
+  await clickDay(TO);
+  await typeHuman("31122025");
+  await page.keyboard.press("Enter");
+  await pause(800);
+  s = await state();
+  ok(s.to === "2025-12-31" && !s.hint, `bitiş 31.12.2025: ipucu kalktı ("${s.hint}")`);
+
   console.log("D) WhatsApp DÜŞÜK-1 — Grup Özeti'nde 'Bu Dönemde Ödeme Yapanlar' kaldırılıp Liste'ye geçilince, yanıt gelene kadar 'Tümüne WhatsApp' yok");
   await page.selectOption(`${ACC} select[data-period]`, "today");
   await pause(600);
