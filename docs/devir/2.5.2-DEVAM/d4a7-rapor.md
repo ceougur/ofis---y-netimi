@@ -1,0 +1,56 @@
+# D4a TUR 7 — rapor (devir yeri; taban `t252-d4a7-taban` = `d30be786e`)
+
+Yazan: D4a TUR 7 ajanı, 03.12.2026. Tasarım ve yeniden üretim: `docs/devir/2.5.2-DEVAM/d4a7-tasarim.md` (İş 0, koddan önce commit edildi). Kanıtlar `docs/kanit/2026-12-03/d4a7-*`.
+Yedek dalı `claude/ajan-252-d4a7` (her commit'ten sonra gönderildi). TASLAK — bölümler tamamlandıkça commit edilir; 'SÜREN KOŞU' satırı en altta.
+
+## 1. Değişen gözlenebilir davranış (önce → sonra)
+
+1. **Yıl Sonu Devri › Ön İzleme — bankaya geçmemiş POS tahsilatı** (ör. 30.12'de 800 TL POS satışı, valör 04.01.2027; 108.01'de 780,00 TL bekliyor):
+   önce ön izleme "Devir Yapılabilir" (DURDURUR boş); Kuru Koşu yanlış nedenle durur ("Devir Denetimi Tutmadı … 108.01: beklenen borç 780,00, bulunan alacak 20,00"); gerçek neden yalnız devri başlatınca (409).
+   → sonra ön izleme DURDURUR "Bankaya Geçmemiş POS Tahsilatı Var" (… "bu yüzden devir duruyor"); Kuru Koşu ve devri başlatma aynı nedenle 409. Cümle üç adımlı (valörü kesimden sonra olan tahsilat için "bu sürümde devir yapılamaz; destek ekibine başvurun").
+2. **Ön İzleme — tanımı bulunamayan banka alt hesabındaki bakiye** (102.00 / 108.00 dışı; ör. silinmiş kartın 309.04 bakiyesi): önce yalnız devri başlatınca 409 → sonra ön izlemede DURDURUR "Hesabı Atanmamış Banka Bakiyesi Var" ("bu yüzden devir duruyor"). 102.00 / 108.00 (TUR 5: K+1 açılışıyla taşınır) DURDURMAZ — aynen.
+3. **Ön İzleme — K'den sonra ters kaydedilmiş ≤K fiş** (ör. 15.12 fişi 03.01.2027'de ters kaydedildi): önce ön izleme DURDURUR boş, Kuru Koşu / devir 409 → sonra ön izlemede DURDURUR "Eski Yılın Fişi Yeni Yılda Ters Kaydedilmiş". Aralık içinde ters kaydedilen fiş durdurmaz (aynen).
+4. **Ön İzleme — 'Dönem Kilidi Kural Farkı Fişinden Sonra' (kural-farki-kilit) iletisinin "önce Ters Kaydet" adımı** (BM-K2-1): önce adım, sunucunun kilit kuralından bağımsız olarak HER etkin fişi Ters Kaydet'e yolluyordu ("fiş etkinken kilit geriye alınamaz"). KİLİT TUR 4a (S-KLDK-1 = A, tabanda) ile sunucu kilidi, etkin fişin düzelttiği günün (fiş tarihi − 1) öncesine almıyor; o güne ya da sonrasına alıyor.
+   → sonra adım yalnız kilidi 30.12'ye inmekten ALIKOYAN fişi yazar: fiş 31.12.2026 ise Ters Kaydet adımı YOK (kilit 30.12'ye alınabilir; adımlar yürür — testle); fiş 01.01.2027 ise "Önce Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş 2027-000001 (01.01.2027) fişini Ters Kaydet ile geri alın; fiş etkinken kilit 30.12.2026 gününe alınamaz."
+5. **Kuru Koşu / devir — 'bekleyen' sınıfı kalktı** (İş 2): önce üç değişmez (Yeni Yılda Kesim Günü ve Öncesi Tarihli Ana Defter Maddesi Yok; Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı); Mutabakat Testi (Yeni Yıl)) kabul dışıydı — kırmızıyken Kuru Koşu 'done' bitiyor, devir "Devir Denetimi Tutmadı" ile duruyordu. → sonra üçü de tam denetim: kırmızıysa Kuru Koşu da durur. Ocak'ta eski yıl faturasına ÇEKLE Kapatılacak Fatura yapılmış şirkette (önce takas "Devir Denetimi Tutmadı — Mutabakat Testi (Yeni Yıl) › evrak bağı …" ile DURUYORDU) devir artık 'done', yeni yılın Mutabakat'ı yeşil, devirli = devirsiz.
+6. **Mutabakat Testi (yalnız DEVİRLİ dosya) — 'Fatura kapama bağı ve mahsup fişleri'**: K'den sonra Kapatılacak Fatura ile bağlanan evrağın hedefi devir kalemi (`devir-<yıl>-kalem-inv:<fatura>`, aynı cari, yön uyumlu, taksitsiz) ise geçerli sayılır. Devirsiz dosyada sorgu AYNEN (100 bin veride eski = yeni — §7).
+7. **Devir — evrak arşiv başvurusunun numarası** (İş 3; yalnız veri): K'de bankada tahsildeki evrak için yazılan başvurunun numarası boştu → devirsiz dosyadaki tahsil fişinin numarası (ör. `BNK-2026-000002`). Sayılar ve kartın bugünkü görünümü değişmez (görünüm D5).
+8. Ödeme Sözü (İş 1 (a)): DEĞİŞMEDİ — taban zaten doğru (koruma testi).
+9. Devri Yenile'nin iki dosyalı okuyucu ARAYÜZÜ (İş 1 (f)): yalnız okuyucu (`plan-reader.mjs linksAfterTwoFiles`); kullanıcıya görünen bir şey değişmez (Yenile D4c TUR 2).
+
+## 2. Değişen dosyalar
+
+`server/lib/devir/apply.mjs` (üç değişmez kabul; evrak numarası), `devir-worker.mjs` (durma ölçütü; YALNIZ TEST kancası `boz: "bag"`), `iletiler.mjs` (ön izleme cümlesi; POS adımları), `plan-reader.mjs` (evrak tahsil kaydı; etkin fişler koşulsuz; ters kayıt olgusu; `linksAfter` dışa; `linksAfterTwoFiles`), `plan.mjs` (evrak satırına `tahsilFisi`), `preflight.mjs` (reverseFirst sunucu kuralıyla; üç yeni DURDURUR), `server/lib/integrity.mjs` (yalnız evrak bağı alt sorgusu, devirli dalı), `server/routes/devir.mjs` (yalnız test kancası yorumu).
+Testler: yeni `test/devir-d4a7-{bekleyen-sinifi,evrak-kunye,kural-farki-etkin-fis,odeme-sozu,on-izleme-nedenleri,yenile-okuyucu}.test.mjs`, `test/fixtures/devir-d4a7-bag.mjs`; beklentisi BİLEREK değişen `test/devir-d4b1-uygula.test.mjs`, `test/kilit2-ileti-adimlari-251.test.mjs`, `test/devir-d3-ileti.test.mjs`, `test/kilit-mutasyon-251.mjs` (N8'in `from` metni).
+Göç: KULLANILMADI (göç 64 yazılmadı). `client/**`, kâhin, `.github/**`, `package.json`, `tools/**` dokunulmadı.
+
+## 3. İş 1 tablosu
+
+| Alt madde | Tabanda | Kök neden | Düzeltme | Kırmızı / yeşil testi |
+|---|---|---|---|---|
+| (a) Ödeme Sözü | DOĞRU (plan `beklenenTarih`, yeni yıl `expected_date`, Cari Listesi `promiseUntil` devirli = devirsiz) | — | yok (kod yazılmadı) | `devir-d4a7-odeme-sozu` KORUMA: tabanda 3/3 yeşil (beklenen), mutant M18 (söz taşınmaz) öldürür |
+| (b) POS 108.NN açılışı | açılış yazılmıyor; ≤K satış günü komisyon maddesi yeni yılda yeniden türetiliyor | pos-commission.mjs kapsamı (yazılabilir listede YOK) | ASIL AÇILIŞ: **BAŞ MİMAR KARARI GEREKİYOR** (§10). Bu turda nedenin ön izlemede görünmesi | `on-izleme-nedenleri` POS testi: tabanda DURDURUR boş → kırmızı; yeni yeşil |
+| (b) atanmamış alt hesap | ön izlemede görünmüyor | ön denetim banka satırlarına bakmıyor | DURDURUR `atanmamis-banka` | `on-izleme-nedenleri` 309.04 birim testi: tabanda "atanmamis-banka maddesi 0" → kırmızı; yeni yeşil |
+| (c) BM-K2-1 | fiş yeni yılda iken ilk adım "kilidi 30.12'ye alın" (sunucu 409 — bulgu); fiş 31.12 iken gereksiz Ters Kaydet | `etkinFisler` yalnız alt defter farkında doluydu; reverseFirst sunucu kuralını bilmiyordu (S-KLDK-1) | `etkinFisler` koşulsuz; reverseFirst(lockTo) | `kural-farki-etkin-fis`: durum 2 tabanda kırmızı, durum 1 tabanda yeşil (ön koşul); yeni 2/2 |
+| (d) K sonrası ters kayıt | ön izlemede görünmüyor | olgu yalnız devri başlatan uçta okunuyordu | `preflightFacts` olguyu okur; DURDURUR | `on-izleme-nedenleri` (d): tabanda kırmızı; yeni yeşil |
+| (e) bankaya geçmemiş POS | ön izleme "Devir Yapılabilir"; Kuru Koşu yanlış nedenle durur | (b) ile aynı | ön izleme DURDURUR + üç adımlı cümle | (b) POS testiyle aynı |
+| (f) Yenile iki dosyalı okuyucu | arayüz yok | `linksAfter` tek dosya okur | `linksAfterTwoFiles({ archive, newYear, K })` | `yenile-okuyucu`: tabanda "arayüz yok" ile 0/2; yeni 2/2 (devirsiz `linksAfter` = iki dosyalı) |
+
+Kırmızı nedenleri `docs/kanit/2026-12-03/d4a7-taban/` (iki TZ) — iletileri okundu.
+
+## 4. 'BEKLEYEN' SINIFI
+
+- Çelişkinin çözümü (0 (b)): TUR 4 2c nakit / havale Kapatılacak Fatura ve Mahsup Et yollarını düzeltmişti (tabanda yeşil); TUR 6 §18-2'nin gördüğü kalan yol ÇEKLE Kapatılacak Fatura: `cheque_events.invoice_id` devir kalemine yönelir, Mutabakat'ın evrak bağı alt sorgusu (`CHEQUE_BOND_SQL`) devir kalemini tanımıyordu → yeni yılda "evrak bağı …" kırmızısı.
+- Kaldırılan sınıf ve kullanan her yer: `apply.mjs` üç `push(…, false, …)` → `true` (yeni-k-oncesi-madde, devirli-devirsiz-bekleyen, mutabakat-yeni-yil); `devir-worker.mjs` `bozuk = degismezler.filter(row => row.kabul && !row.ok)` → `!row.ok`; `routes/devir.mjs` takas şartı zaten her `!ok`'ta duruyordu (değişmedi); `kabul` alanı rapor biçimi için kalır (hep true). Testler: `devir-d4b1-uygula` (beklenti bilerek: kabul dışı değişmez yok, hepsi yeşil).
+- Artık durmayan senaryo: Ocak'ta ≤K faturaya çek / nakit / havale ile Kapatılacak Fatura, K'de kapanmış faturaya nakit ve çek bağı, iki tarafı ≤K mahsup, karşısı ≤K mahsup, karşısı ≤K Alacak Yaz satırı mahsup, iade → asıl (`test/fixtures/devir-d4a7-bag.mjs`): takas kancasız 'done', yeni yıl Mutabakat yeşil, devirli = devirsiz (Cari Listesi bakiye / gecikmiş, K sonrası faturaların Ödenen / Açık / durumu, evrak listesi).
+- Kaldırılan / değişen durma cümlesi: yok (aynı "Devir Denetimi Tutmuyor" iletisi; yalnız artık Kuru Koşu'da da çıkar — test `bekleyen-sinifi` "yalnız yeni yılın Mutabakat'ı tutmayınca kuru koşu da DURUR").
+
+## 5. DEVİR NEDEN DURDU — eklenen / değişen nedenler (programın cümlesiyle AYNEN)
+
+Ön izleme DURDURUR (yeni):
+- **Bankaya Geçmemiş POS Tahsilatı Var** — Ne oldu: "Devir için son işlem tarihinde (31.12.2026) bankaya geçmemiş POS tahsilatı var: Ziraat POS 780,00 TL." Neden: "Bekleyen POS tahsilatının yeni yıla açılışı programın bu sürümünde henüz yazılamıyor; devredilirse bankaya geçiş yeni yılda yanlış bakiye üretir, bu yüzden devir duruyor." Ne yapmalı: "Banka › POS'ta valörü 31.12.2026 ya da öncesi olan bütün POS tahsilatlarının bankaya geçişini işleyin." / "Valörü 31.12.2026 tarihinden sonra olan (bankaya yeni yılda geçecek) tahsilat varsa bu sürümde devir yapılamaz; destek ekibine başvurun." / "Bekleyen tahsilat kalmayınca Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın." Nereye: Banka › POS. "Verileriniz değişmedi."
+- **Hesabı Atanmamış Banka Bakiyesi Var** — Ne oldu: "Devir için son işlem tarihinde (31.12.2026) tanımı bulunamayan bir banka alt hesabında bakiye var: 309.04 alacak yönünde 1.250,50 TL." Neden: "… bakiyesinin yeni yılda hangi hesaba açılış olarak yazılacağı bilinmediğinden devredilirse yeni yılda kaybolur, bu yüzden devir duruyor." Ne yapmalı ve Nereye (Banka › Hesaplar) devri başlatan uçtakiyle AYNEN.
+- **Eski Yılın Fişi Yeni Yılda Ters Kaydedilmiş** — Ne oldu: "31.12.2026 ve öncesi tarihli 1 fiş 31.12.2026 tarihinden sonra ters kaydedilmiş: 2026-000004 (15.12.2026) 03.01.2027 tarihinde 2027-000001 ile." Neden: "Devir eski yılın fişlerini arşive ayırır; yeni yılda kalan ters kayıt asıl fişsiz kalır ve iki yılın defteri tutmaz, bu yüzden devir duruyor." Ne yapmalı: "Bu fişlerin listesini Fiş Defteri'nde inceleyin." / "Ters kaydın eski yılın içinde yazılması gerekir; ters kayıt fişi silinemediği için destek ekibine başvurun." / "Düzeltmeden sonra Ön İzleme'yi yeniden başlatın." Nereye: Ayarlar › Yıl Sonu Devri.
+Devri başlatan uçta (409) değişen: **Bankaya Geçmemiş POS Tahsilatı Var** — Ne yapmalı tek adımdan ("Banka › POS'ta son işlem tarihine kadarki bütün POS tahsilatlarının bankaya geçişini işleyin" + yeniden başlat) yukarıdaki üç adıma (neden "… bu yüzden devir başlatılmadı." AYNEN).
+Ön izleme 'kural-farki-kilit' Ne yapmalı'nın ilk adımı: §1 madde 4.
+Kaldırılan neden: yok.
