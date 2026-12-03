@@ -1,7 +1,8 @@
 # D4a TUR 2 — rapor (2.5.2, devir yeri; TEK BORÇ SIRASI ZİNCİRİ'nin ikinci halkası)
 
 Görev metni `docs/devir/2.5.2-DEVAM/d4a2-istem.txt`. Taban `t252-d4a2-taban` (f8427f47). Tasarım notu `docs/devir/2.5.2-DEVAM/d4a2-tasarim.md` (§5 uygulananlar, §6 'bekleyen' kararı).
-Yedek dalı `claude/ajan-252-d4a2` — uç <<UC>>.
+Yedek dalı `claude/ajan-252-d4a2` — uç = bu raporun commit'i (raporun son iletisinde ve `git ls-remote origin claude/ajan-252-d4a2` ile; §25'in son satırı).
+KESİLEN TURUN DEVAMI (iki kez): ilk ajan 02:21–04:12 UTC (9 kod commit'i), birinci devam 04:18–04:36 UTC (kanıt + rapor taslağı, sayıların kanıt dosyalarıyla karşılaştırılması — §4 / §5 / §8 / §11 / §22'deki '[DEVAM AJANI DÜZELTTİ]' notları), ikinci devam 04:40 UTC'den (birinci devamın commit edilmemiş rapor düzenlemesi sahiplenildi ve commit edildi; HIZ §7 ölçüldü; §25 / §26 dolduruldu). Ürün kodu iki devamda DEĞİŞMEDİ.
 
 ÖZET (bir paragraf): Bu turda DEFTER ROTASI (≤K evrak maddesi bastırma, devir evrak açılışı, açık kalem 519, devir kartı kart → net pay — genel defter + cari defteri), G-3 (göç 58
 `vat_openings`, KDV Özeti / Ocak mahsubu devirli = devirsiz) ve G-4 (göç 59 `archive_refs`), EKSİK YOLLAR (Kilidi Aç tabanı, Açılış Eşleştirme ≤K, cari türü S-D4A1-1 = A, açılış vadesi,
@@ -261,7 +262,34 @@ Ekran görüntüsü ALINMADI (istemci değişmedi; ileti mevcut bildirim alanın
   devredilen yıla düşenler atlanır, devirle gelen açılış satırları (cari, kasa, taksit kartı) düzenlenemez, devirli carinin türü değiştirilemez. Düzeltme gerekiyorsa devri geri alın."
 
 ## 25. Commit listesi (taban → uç)
-<<COMMITLER>>
+Taban `t252-d4a2-taban` (f8427f47) → uç. Ürün kodunun son commit'i 67e95f72 (9 kod commit'i); üstündekiler yalnız kanıt / rapor ('Kanıt:' önekli — ürün kodu DEĞİŞMEDİ:
+`git diff --stat 67e95f72..<uç> -- server client test` boş).
+- 65669987f 2.5.2 D4a tur 2: kısa tasarım ve Nasıl bozulur? (iş 0)
+- e86a07a83 2.5.2 D4a tur 2: defter rotası — ≤K evrak maddesi bastırma, devir evrak açılışı, açık kalem 519, devir kartı (kart → net pay: genel defter + cari defteri)
+- 8648a6b7d 2.5.2 D4a tur 2: göç 58 (G-3 KDV açılışının dönem boyutu) + 59 (G-4 arşiv başvurusu) ve devir sınıflaması aynı commit'te; carisiz devir kartı 127 açılışı
+- 31f243b5b D4a tur 2: eksik yollar — Kilidi Aç devir tabanı, Açılış Eşleştirme ≤K, cari türü (S-D4A1-1 = A), açılış vadesi, Kasa Açılışı, devir kartı, Excel çek / taksit ≤K
+- 3edd3345e D4a tur 2: defter rotası ve G-3 KDV açılışı kalıcı testi (ortak senaryo kuru koşu, gerçek devir takası, KDV'li şirket; iki saat dilimi)
+- d1b78aba8 D4a tur 2: G-4 arşiv başvurusu kalıcı testi (Ocak iadesinin K'de kapalı asıl faturası archive_refs'te)
+- 36b36b5a5 D4a tur 2: KDV açılışı satırları ve yeni yıl Mutabakat'ı kalıcı testte (mutant M17 açığı); tasarım notu — uygulananlar, 'bekleyen' kararı
+- b54b6a5c7 D4a tur 2: içe aktarma kaydının devir günü yerel gün (01.01 00:30 İstanbul yüklemesi arşiv yılına sayılıyordu; görev 8 ölçümü)
+- 67e95f72b D4a tur 2: Kilidi Aç reddi DEVİR NEDEN DURDU düzeninde (devirIletisi; kod, seviye, güvence)
+- cd749b537 Kanıt: D4a tur 2 — kesilen turun commit edilmemiş kanıtları ve rapor taslağı (eski kod kırmızısı, iki TZ, komşular, mutasyon, kâhin, sürücü, ölçümler)
+- b6c9b4907 Kanıt: D4a tur 2 — sonradan eklenen iki alt testin eski kod kırmızısı (M17 Mutabakat listesi; G-4 'no such table: archive_refs')
+- 0050c3fe8 Kanıt: D4a tur 2 — rapor taslağının kesilen düzenlemesi (kanıt dosyalarıyla karşılaştırma düzeltmeleri)
+- 83caa3bf7 Kanıt: D4a tur 2 — HIZ parçası istanbul · eski kod · okuma (temiz 100 bin, flock -x)
+- ea514dfb6 Kanıt: D4a tur 2 — HIZ parçası istanbul · yeni kod · okuma (temiz 100 bin, flock -x)
+- 9229e3711 Kanıt: D4a tur 2 — HIZ parçası istanbul · eski kod · devir (temiz 100 bin, flock -x)
+- 2123aaffd Kanıt: D4a tur 2 — HIZ parçası istanbul · yeni kod · devir (temiz 100 bin, flock -x)
+- 253cd3e1c Kanıt: D4a tur 2 — HIZ parçası utc · eski kod · okuma (temiz 100 bin, flock -x)
+- 5f239d0c1 Kanıt: D4a tur 2 — HIZ parçası utc · yeni kod · okuma (temiz 100 bin, flock -x)
+- eda45392f Kanıt: D4a tur 2 — HIZ parçası utc · eski kod · devir (temiz 100 bin, flock -x)
+- 286500d6f Kanıt: D4a tur 2 — HIZ parçası utc · yeni kod · devir (temiz 100 bin, flock -x)
+- b154f6fc4 Kanıt: D4a tur 2 — rapor §7 HIZ (8 parça, iki TZ; kötüleşen yol yok; GC ek parçası bekleniyor)
+- 2aaa8245b Kanıt: D4a tur 2 — rapor §26 yeniden koşu komutları (yeni eski kod kopyası, hız betikleri)
+- 31092df21 Kanıt: D4a tur 2 — HIZ ek parçası (GC gözlemli) istanbul · eski kod · okuma
+- c595ecf05 Kanıt: D4a tur 2 — HIZ ek parçası (GC gözlemli) istanbul · yeni kod · okuma
+- 90c9f595e Kanıt: D4a tur 2 — rapor §7 GC ek koşusu (Takvim ~100 ms yeniden üretilmedi; üç koşu özeti)
+- (bu commit) Kanıt: D4a tur 2 — rapor §25 commit listesi, uç, KESİLEN TURUN DEVAMI satırı
 
 ## 26. Ana oturumun yeniden koşu komutları
 ```
@@ -282,4 +310,4 @@ python3 -I <scratchpad>/d4a2d/hiz-tablo.py docs/kanit/2026-12-03 <istanbul|utc>;
 ```
 
 ## 27. Kanıt
-`docs/kanit/2026-12-03/d4a2-*` (kanıt aracının json / log çiftleri; eski kod `d4a2-eski-kirmizi1..3`; mutasyon; sürücü özetleri; ölçüm çıktıları `d4a2-olc-*`).
+`docs/kanit/2026-12-03/d4a2-*` (kanıt aracının json / log çiftleri; eski kod `d4a2-eski-kirmizi1..3`; mutasyon; sürücü özetleri; ölçüm çıktıları `d4a2-olc-*`; HIZ `d4a2-hiz-*` — 8 parça + 2 GC ek parçası, §7).
