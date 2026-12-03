@@ -39,6 +39,8 @@ describe("D4a TUR 4 — devir sütunlarının kilit izi / veri damgası istisnas
     const apply = writesOf(readFileSync(path.join(SERVER, "lib", "devir", "apply.mjs"), "utf8"));
     assert.ok(apply.some(w => w.verb === "UPDATE" && w.table === "plans" && /devir_open_minor/.test(w.body)), "apply.mjs: UPDATE plans SET devir_run, devir_open_minor");
     assert.ok(apply.some(w => w.verb === "INSERT" && w.table === "vat_openings"), "apply.mjs: INSERT INTO vat_openings");
+    // 2.5.2 D4a TUR 6 (İş 1; göç 60): kayıt tahsilatı alt defterinin devir açılışı da yalnız devir uygulayıcısının yazımı.
+    assert.ok(apply.some(w => w.verb === "INSERT" && w.table === "payment_openings"), "apply.mjs: INSERT INTO payment_openings");
     assert.ok(apply.some(w => w.verb === "UPDATE" && w.table === "doubtful_receivables" && /devir_provision_minor/.test(w.body)), "apply.mjs: UPDATE doubtful_receivables SET devir_run, devir_open_minor, devir_provision_minor");
     assert.ok(apply.some(w => w.verb === "INSERT" && w.table === "cheque_events" && /to_status/.test(w.body) && DEVIR_COLUMNS.test(w.body)), "apply.mjs: devir olayı");
     const cheques = writesOf(readFileSync(path.join(SERVER, "routes", "cheques.mjs"), "utf8"));
@@ -55,21 +57,25 @@ describe("D4a TUR 4 — devir sütunlarının kilit izi / veri damgası istisnas
     assert.deepEqual(bad, []);
   });
 
-  it("vat_openings'i yalnız devir uygulayıcısı yazar (lib/devir/ ve göç dışında yazma deyimi ya da dinamik silme listesi yok)", () => {
-    const bad = [];
-    for (const file of files) {
-      if (ALLOWED(file)) continue;
-      const text = readFileSync(file, "utf8");
-      for (const w of writesOf(text)) if (w.table === "vat_openings") bad.push(`${rel(file)}: ${w.verb}`);
-      // Dinamik tablo adıyla yazan dosya (ör. DELETE FROM ${table}) tablo adını bir listede taşır: vat_openings geçen satırda okuma dışı bir şey varsa yazıcı sayılır.
-      if (writesOf(text).some(w => w.table.includes("${"))) {
-        text.split(/\r?\n/).forEach((line, index) => {
-          if (/['"`]vat_openings['"`]/.test(line)) bad.push(`${rel(file)}:${index + 1} (dinamik yazıcının tablo listesi)`);
-        });
+  // 2.5.2 D4a TUR 6 — BİLEREK GENİŞLEDİ: payment_openings (göç 60 — kayıt tahsilatı açılışı) da aynı gerekçeyle (yalnız devir uygulayıcısı yazar).
+  for (const table of ["vat_openings", "payment_openings"]) {
+    it(`${table}'i yalnız devir uygulayıcısı yazar (lib/devir/ ve göç dışında yazma deyimi ya da dinamik silme listesi yok)`, () => {
+      const bad = [];
+      const listed = new RegExp(`['"\`]${table}['"\`]`);
+      for (const file of files) {
+        if (ALLOWED(file)) continue;
+        const text = readFileSync(file, "utf8");
+        for (const w of writesOf(text)) if (w.table === table) bad.push(`${rel(file)}: ${w.verb}`);
+        // Dinamik tablo adıyla yazan dosya (ör. DELETE FROM ${table}) tablo adını bir listede taşır: tablo adı geçen satırda okuma dışı bir şey varsa yazıcı sayılır.
+        if (writesOf(text).some(w => w.table.includes("${"))) {
+          text.split(/\r?\n/).forEach((line, index) => {
+            if (listed.test(line)) bad.push(`${rel(file)}:${index + 1} (dinamik yazıcının tablo listesi)`);
+          });
+        }
       }
-    }
-    assert.deepEqual(bad, []);
-  });
+      assert.deepEqual(bad, []);
+    });
+  }
 
   it("evrak olayının yeni durumu (to_status) yalnız eklemede yazılır: hiçbir UPDATE cheque_events to_status'a ya da devir_run'a dokunmaz", () => {
     const bad = [];

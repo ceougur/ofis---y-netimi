@@ -66,6 +66,8 @@ export const APPLY_RULES = Object.freeze({
   plans: { arsiv: "kart", yeniYil: "alan" }, plan_items: { arsiv: "kart", yeniYil: "aynen" },
   // 2.5.2 D4a tur 2 (göç 58 / 59): KDV açılışı ≤K / >K budanır (yeni yılda açılış); arşiv başvurusu iki dosyada aynen (yeni yıla bu devrin satırları eklenir).
   vat_openings: { arsiv: "budanir", yeniYil: "budanir" }, archive_refs: { arsiv: "aynen", yeniYil: "aynen" },
+  // 2.5.2 D4a TUR 6 (göç 60; BM-D4A4-1 (3)): kayıt tahsilatı alt defterinin (336.90) devir açılışı — KDV açılışı gibi ≤K / >K budanır (yeni yılda yeniden açılış).
+  payment_openings: { arsiv: "budanir", yeniYil: "budanir" },
 });
 
 /**
@@ -210,7 +212,7 @@ export function pruneArchive(store, K) {
       K, K,
     ));
   }
-  for (const table of ["payments", "cash_entries", "account_entries", "stock_moves", "plan_entries", "fin_events", "vat_offsets", "invoice_offsets", "vat_openings"]) del(table, `DELETE FROM ${table} WHERE date > ?`, K);
+  for (const table of ["payments", "cash_entries", "account_entries", "stock_moves", "plan_entries", "fin_events", "vat_offsets", "invoice_offsets", "vat_openings", "payment_openings"]) del(table, `DELETE FROM ${table} WHERE date > ?`, K);
   del("plan_imports", `DELETE FROM plan_imports WHERE ${PLAN_IMPORT_DAY} > ?`, K);
   if (has(store, "ledger_vouchers")) {
     const pruned = pruneVouchersThrough(store, K, { keep: "through" });
@@ -330,7 +332,7 @@ export function pruneNewYear(store, K, plan) {
   del("invoice_lines", "DELETE FROM invoice_lines WHERE invoice_id IN (SELECT id FROM invoices WHERE issue_date <= ?)", K);
   del("invoices", "DELETE FROM invoices WHERE issue_date <= ?", K);
   del("bank_lines", "DELETE FROM bank_lines WHERE event_id IN (SELECT id FROM fin_events WHERE date <= ?)", K);
-  for (const table of ["payments", "cash_entries", "account_entries", "stock_moves", "plan_entries", "fin_events", "vat_offsets", "invoice_offsets", "vat_openings"]) del(table, `DELETE FROM ${table} WHERE date <= ?`, K);
+  for (const table of ["payments", "cash_entries", "account_entries", "stock_moves", "plan_entries", "fin_events", "vat_offsets", "invoice_offsets", "vat_openings", "payment_openings"]) del(table, `DELETE FROM ${table} WHERE date <= ?`, K);
   del("plan_imports", `DELETE FROM plan_imports WHERE ${PLAN_IMPORT_DAY} <= ?`, K);
   if (has(store, "ledger_vouchers")) {
     const pruned = pruneVouchersThrough(store, K, { keep: "after" });
@@ -576,7 +578,19 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
   // devir kalemi olarak yazılır ve mahsubun bağı ona yönelir (9. adım, BM-T2-1 = (b)); 'k-de-kapandi' mahsubu K kuyruğunda uygulanmış sayılır, yeni yılda yeniden uygulanmaz (BM-T4-1 —
   // lib/obligation-queue.mjs withDevir (4)). Sayısı yazılanlarda; takas şartını (routes/devir.mjs unwrittenMoney) artık durdurmaz (kanıt: devir-d4a4-bekleyen — devirli = devirsiz).
   if ((ny.mahsupAyirmalari || []).length) written.mahsupAyirimi = ny.mahsupAyirmalari.length;
-  for (const [tur, list] of [["vergi", has(store, "vat_openings") ? [] : ny.vergi], ["diger-alt-defter", ny.digerAltDefter], ["sablon", ny.sablonlar]]) {
+  // 9d. 2.5.2 D4a TUR 6 (göç 60; BM-D4A4-1 (3)): kayıt (dosya) tahsilatlarının 336.90 bakiyesi (planın 'kayit-tahsilati' satırı) kayıt tahsilatı alt defterinin açılışı olarak — ayrı tablo
+  // (kayıt tahsilatı satırı DEĞİL: Tahsilat raporları / Kasa / Banka okuyucuları onu Ocak hareketi saymaz). Defter maddesi routes/ledger.mjs rows (açılış sınıfı, karşı 519). Carisiz öbür
+  // cari kontrol hücresi ('carisiz') AYNEN yazılmadı listesinde (sahibi yok).
+  const paymentOpenings = has(store, "payment_openings") ? (ny.digerAltDefter || []).filter(row => row.neden === "kayit-tahsilati" && row.minor) : [];
+  if (paymentOpenings.length) {
+    const insertPaymentOpening = store.db.prepare("INSERT INTO payment_openings (id, account, sub, minor, date, devir_run, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)");
+    for (const row of paymentOpenings) {
+      insertPaymentOpening.run(row.kimlik, String(row.hesap), String(row.alt || ""), Number(row.minor) || 0, row.tarih || next, runId, dayStart);
+      written.kayitTahsilati = (written.kayitTahsilati || 0) + 1;
+    }
+  }
+  const otherSubledger = (ny.digerAltDefter || []).filter(row => !paymentOpenings.includes(row));
+  for (const [tur, list] of [["vergi", has(store, "vat_openings") ? [] : ny.vergi], ["diger-alt-defter", otherSubledger], ["sablon", ny.sablonlar]]) {
     // 2.5.2 D4b tur 2: tutar da (kuruş, mutlak toplam) — takas şartı (routes/devir.mjs unwrittenMoney) ve iletisi.
     if (list?.length) skipped.push({ tur, adet: list.length, minor: list.reduce((sum, row) => sum + Math.abs(Number(row.minor ?? row.tutarMinor) || 0), 0), neden: tur === "vergi" ? "goc-g3" : "tur-2" });
   }

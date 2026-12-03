@@ -122,11 +122,17 @@ export function openingCounterpart(store) {
     if (doubtful) parts.doubtful = doubtful;
   }
   if (has(store, "vat_openings")) parts.vat = -sum("SELECT COALESCE(SUM(minor), 0) AS n FROM vat_openings");
+  // 2.5.2 D4a TUR 6 (göç 60): kayıt tahsilatı alt defterinin devir açılışı (336.90) — karşısı 519 (routes/ledger.mjs rows). Alan yalnız devirli açılış varken yanıta girer (devirsiz dosyada
+  // Mutabakat yanıtı önceki koduyla bayt bayt aynı — devirsiz eşdeğerlik).
+  if (has(store, "payment_openings")) {
+    const opened = sum("SELECT COALESCE(SUM(minor), 0) AS n FROM payment_openings");
+    if (opened) parts.payments = -opened;
+  }
   if (has(store, "ledger_voucher_lines")) {
     parts.vouchers519 = sum("SELECT COALESCE(SUM(debit_minor - credit_minor), 0) AS n FROM ledger_voucher_lines WHERE account = '519'");
     parts.vouchers500 = sum("SELECT COALESCE(SUM(debit_minor - credit_minor), 0) AS n FROM ledger_voucher_lines WHERE account = '500'");
   }
-  const counterpart = parts.cash + parts.accounts + parts.plans + parts.stock + parts.bank + parts.unassigned + parts.cheques + parts.devirCheques + (parts.doubtful || 0) + parts.vat + parts.vouchers519;
+  const counterpart = parts.cash + parts.accounts + parts.plans + parts.stock + parts.bank + parts.unassigned + parts.cheques + parts.devirCheques + (parts.doubtful || 0) + parts.vat + (parts.payments || 0) + parts.vouchers519;
   return { 519: counterpart, 500: parts.vouchers500, parts };
 }
 

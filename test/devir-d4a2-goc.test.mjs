@@ -28,12 +28,14 @@ describe("D4a tur 2 — göç 58 / 59 (yeni dosya)", () => {
   });
   after(() => server?.close());
 
-  it("son göç 59; 58 / 59 adları ve sırası", () => {
-    assert.equal(LATEST_VERSION, 59);
-    assert.deepEqual(MIGRATIONS.slice(-2).map(item => item.version), [58, 59]);
-    assert.match(MIGRATIONS.at(-2).name, /G-3 KDV açılışının dönem boyutu/);
-    assert.match(MIGRATIONS.at(-1).name, /G-4 arşiv başvurusu/);
-    assert.equal(server.app.store.get("PRAGMA user_version").user_version, 59);
+  it("son göç 60; 58 / 59 adları ve sırası", () => {
+    // 2.5.2 D4a TUR 6 — BEKLENTİ BİLEREK DEĞİŞTİ: göç 60 (kayıt tahsilatı açılışı) eklendi; 58 / 59'un sırası ve adları aynı.
+    assert.equal(LATEST_VERSION, 60);
+    const own = MIGRATIONS.filter(item => item.version === 58 || item.version === 59);
+    assert.deepEqual(own.map(item => item.version), [58, 59]);
+    assert.match(own[0].name, /G-3 KDV açılışının dönem boyutu/);
+    assert.match(own[1].name, /G-4 arşiv başvurusu/);
+    assert.equal(server.app.store.get("PRAGMA user_version").user_version, 60);
   });
 
   it("G-3 vat_openings ve G-4 archive_refs: sütunlar, dizinler; boş", () => {
@@ -83,11 +85,12 @@ describe("D4a tur 2 — v2.5.0'ın GERÇEK verisinde zincirleme göç (54 → 59
     if (root) removeTestDir(root);
   });
 
-  it("şema 59; göç öncesi yedek alındı; iki yeni tablo boş; çek olayları aynen", () => {
+  it("şema 60; göç öncesi yedek alındı; iki yeni tablo boş; çek olayları aynen", () => {
     const store = server.app.store;
-    assert.equal(store.get("PRAGMA user_version").user_version, 59);
+    // 2.5.2 D4a TUR 6 — BEKLENTİ BİLEREK DEĞİŞTİ: göç 60 (kayıt tahsilatı açılışı) eklendi (yedeğin adı son göçün numarasını taşır).
+    assert.equal(store.get("PRAGMA user_version").user_version, 60);
     const names = readdirSync(path.join(root, "backups"), { recursive: true }).map(String);
-    assert.ok(names.some(name => name.includes("pre-migration-v59")), `göç öncesi yedek: ${names.join(", ")}`);
+    assert.ok(names.some(name => name.includes("pre-migration-v60")), `göç öncesi yedek: ${names.join(", ")}`);
     assert.equal(store.get("SELECT COUNT(*) AS n FROM vat_openings").n, 0);
     assert.equal(store.get("SELECT COUNT(*) AS n FROM archive_refs").n, 0);
     assert.equal(store.get("SELECT COUNT(*) AS n FROM cheque_events").n, OLD.olaylar.length);

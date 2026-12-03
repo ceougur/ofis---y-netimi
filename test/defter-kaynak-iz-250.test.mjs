@@ -101,6 +101,13 @@ export const EXCEPTIONS = new Map([
   ["vat_openings.minor", "D4a TUR 4 — KDV devir açılışı (göç 58): yalnız devir uygulayıcısı yazar"],
   ["vat_openings.date", "D4a TUR 4 — KDV devir açılışı (göç 58): yalnız devir uygulayıcısı yazar"],
   ["vat_openings.devir_run", "D4a TUR 4 — KDV devir açılışı (göç 58): yalnız devir uygulayıcısı yazar"],
+  // 2.5.2 D4a TUR 6 (İş 1) — BİLEREK DEĞİŞTİ: kayıt tahsilatı alt defterinin devir açılışı (göç 60, payment_openings) Ana Defter'de devrin gününde açılış maddesi (B / A 336.90 ↔ 519).
+  // Gerekçe vat_openings'inkiyle AYNI: tabloyu YALNIZ devir uygulayıcısı yazar (kaynak taraması devir-d4a4-kilit-istisna); kullanıcı yolu yok.
+  ["payment_openings.id", "D4a TUR 6 — kayıt tahsilatı devir açılışı (göç 60): tabloyu yalnız devir uygulayıcısı yazar (kaynak taraması devir-d4a4-kilit-istisna)"],
+  ["payment_openings.account", "D4a TUR 6 — kayıt tahsilatı devir açılışı (göç 60): yalnız devir uygulayıcısı yazar"],
+  ["payment_openings.sub", "D4a TUR 6 — kayıt tahsilatı devir açılışı (göç 60): yalnız devir uygulayıcısı yazar"],
+  ["payment_openings.minor", "D4a TUR 6 — kayıt tahsilatı devir açılışı (göç 60): yalnız devir uygulayıcısı yazar"],
+  ["payment_openings.date", "D4a TUR 6 — kayıt tahsilatı devir açılışı (göç 60): yalnız devir uygulayıcısı yazar"],
   // 2.5.2 D4a TUR 5 (İş 2 — 2b) — BİLEREK DEĞİŞTİ: türetme (lib/doubtful-gl.mjs ve lib/bank/doubtful.mjs SQL ikizi) devirle gelen şüpheli kaydın devir alanlarını okur (devrin gününde
   // "Şüpheli Alacak Devir Açılışı" / "Karşılık Devir Açılışı"). Gerekçe D4a TUR 4'ünkiyle AYNI: üç sütunu YALNIZ devir uygulayıcısı yazar (apply.mjs markDoubtful; kaynak taraması
   // devir-d4a4-kilit-istisna — düzenli ifadesi bu turda devir_provision_minor'ı da kapsar); kullanıcı yolu bu sütunlara dokunmaz.

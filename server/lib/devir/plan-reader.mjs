@@ -48,6 +48,8 @@ export const DEVIR_TABLE_CLASSES = Object.freeze({
   ledger_vouchers: { sinif: "B", date: "date" }, ledger_voucher_lines: { sinif: "B", date: "(SELECT v.date FROM ledger_vouchers v WHERE v.id = t.voucher_id)" },
   // 2.5.2 D4a tur 2 (göç 58 / 59; BM-D4A1-1 = A): KDV açılışının dönem boyutu ≤K budanır (yeni yılda yeniden açılış); arşiv başvurusu dokunulmaz.
   vat_openings: { sinif: "B", date: "date" }, archive_refs: { sinif: "D" },
+  // 2.5.2 D4a TUR 6 (göç 60): kayıt tahsilatı alt defterinin devir açılışı ≤K budanır (yeni yılda yeniden açılış).
+  payment_openings: { sinif: "B", date: "date" },
   ledger_snapshots: { sinif: "B", date: "date" }, ledger_snapshot_runs: { sinif: "B", date: "through" }, ledger_valuation_cards: { sinif: "B", date: "(SELECT r.through FROM ledger_snapshot_runs r WHERE r.no = t.run)" },
   pos_sales: { sinif: "A", date: "date" }, pos_items: { sinif: "A", date: "value_date" }, bank_plans: { sinif: "A", date: "planned_date" }, bank_jobs: { sinif: "A", date: "due_date" },
   trash: { sinif: "A", date: "substr(deleted_at, 1, 10)" }, cheques: { sinif: "A", date: "issue_date" }, cheque_events: { sinif: "A", date: "date" }, cheque_collections: { sinif: "A", date: "given_date" },

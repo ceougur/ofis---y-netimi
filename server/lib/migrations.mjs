@@ -1834,6 +1834,30 @@ export const MIGRATIONS = [
       });
     },
   },
+  {
+    version: 60,
+    name: "v2.5.2 D4a TUR 6 kayıt tahsilatı alt defterinin devir açılışı (payment_openings; 336.90; yalnız ekleyici)",
+    up(store) {
+      // 2.5.2 D4a TUR 6 (BM-D4A4-1 (3); docs/devir/2.5.2-DEVAM/d4a6-tasarim.md §1): kayıt (dosya) tahsilatlarının (payments) Sınıflandırılmamış Tahsilatlar (336.90) bakiyesi devirde
+      // yeni yıla AÇILIŞ olarak geçer — kayıt tahsilatları ≤K budanır, bakiyenin yeni yılda yazılacak yeri yoktu. Ayrı tablo (BM-D4A3-1 (2) gerekçesiyle: kayıt tahsilatı satırı olsaydı
+      // Tahsilat raporları, Kasa / Banka okuyucuları onu Ocak hareketi sayardı — her okuyucuda dışlama gerekirdi). Tutar kuruş (borç artı; 336.90'ın alacak bakiyesi eksi). Satırı yalnız
+      // devir uygulayıcısı yazar (devir_run dolu); Ana Defter maddesi açılış sınıfı, karşı 519 (routes/ledger.mjs rows); bir sonraki devirde ≤K budanır. Var olan dosyada boş tablo. Eşgüçlü.
+      store.raw("migration.v60", () => {
+        store.exec(`
+          CREATE TABLE IF NOT EXISTS payment_openings (
+            id TEXT PRIMARY KEY,
+            account TEXT NOT NULL,
+            sub TEXT NOT NULL DEFAULT '',
+            minor INTEGER NOT NULL,
+            date TEXT NOT NULL,
+            devir_run TEXT NOT NULL DEFAULT '',
+            created_at TEXT NOT NULL
+          );
+          CREATE INDEX IF NOT EXISTS idx_payment_openings_date ON payment_openings(date);
+        `);
+      });
+    },
+  },
 ];
 /** Excel / Sheets "Açılış portföyü" evrakının ilk olay notu (routes/cheques.mjs OPENING_PORTFOLIO_NOTE ile AYNI metin; göç 49). */
 const OPENING_PORTFOLIO_NOTE = "Açılış portföyü (Excel/Sheets)";
