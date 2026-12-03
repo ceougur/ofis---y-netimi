@@ -109,6 +109,9 @@ jobs:
       - run: npm run test:senaryo-kdv-zincir-251
       - run: npm run test:senaryo-kdv-mahsup-sonrasi-251
       - run: npm run test:senaryo-kdv-kayitsiz-atlama-252
+      - run: npm run test:senaryo-kilit-kural-farki-251
+      - run: npm run test:senaryo-kilit2-bag-izi-251
+      - run: npm run test:senaryo-kilit3-takvim-252
       - run: npm run test:senaryo-ui251-gorunum
       - run: npm run test:senaryo-mi1-251
       - run: npm run test:senaryo-mi2-251
