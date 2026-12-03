@@ -99,11 +99,11 @@ d4a1-modul / d4b2-takas BİRLİKTE yeniden koşulmadı → ana oturumun yeniden 
 Görevin istediği ama bu turda KODLANMADIĞI için mutantı olmayanlar: netleşme, BM-T2-1 yönlendirme, BM-T2-2 yazım sırası, takas 'bekleyen' sessiz geçiş (swap.mjs değişmedi; mevcut
 `devir-d4b2-takas` testi durdurmayı tutuyor). 17 mutantın 14'ü yakalandı.
 
-## 7. Hız (ders 47 / 53) — KÖTÜLEŞEN YOL YOK (iki TZ; sapmalar ölçüm gürültüsü bandında, ±%12)
+## 7. Hız (ders 47 / 53) — KÖTÜLEŞEN YOL GÖRÜLMEDİ (iki TZ + İstanbul ek koşusu; sapmalar koşu düzeyinde, dokunulmayan yollarda da aynı yönde)
 İKİNCİ DEVAM AJANI ölçtü (ilk iki ajanın ölçümleri kesildi; yarım çıktılar GEÇERSİZ, kullanılmadı). Düzen: ana oturumun temiz 100 bin verisinin (`scratchpad/ana-kabul/temiz-100k`; 1.484 cari,
 102.295 cari satırı, 34.026 fatura, 13.992 kart, 11.660 çek) HER PARÇADA TAZE kopyası; ESKİ = taban `t252-d4a2-taban` (f8427f47, seyrek kopya `/dev/shm/d4a2d-eski`), YENİ = bu turun kodu
 (67e95f72'nin ürün kodu; üstündeki commit'ler yalnız kanıt / rapor). Ölçüm `flock -x scratchpad/olcum.lock` altında, parça başında 1 dk yükü ≤ 2 (bütün parçalarda 1,07–1,80 — GEÇERLİ;
-`/proc/loadavg` her çıktının başında / sonunda). TEST BÖLME (FARK 3): 8 parça (TZ × kod × okuma / devir), her biri ~1,5–2 dk, biter bitmez commit + yedek dalı. Betikler not defterinde
+`/proc/loadavg` her çıktının başında / sonunda). TEST BÖLME (FARK 3): 8 parça (TZ × kod × okuma / devir) + 2 ek parça (GC gözlemli İstanbul okuma), her biri ~1,5–2 dk, biter bitmez commit + yedek dalı. Betikler not defterinde
 `scratchpad/d4a2d/` (`hiz-zincir.sh`, `hiz-parca.sh`, `olc-hiz.mjs` — parola ortam değişkeninden; devir parçası `test/devir-d4b2-hiz-olcum.mjs … 2025-12-31 2026-10-10 001`).
 Okuma yolları üç tur; ortalama ms (eski → yeni), ilk tur soğuk:
 
@@ -141,7 +141,16 @@ yeni 0 / 3.200 gibi); bu yüzden yol yol olay döngüsü KARŞILAŞTIRMASI ancak
 Yevmiye, Açık Faturalar, Anlık Durum ~120–150, devrin 'baslat'ı 108–141 ve iş parçacığı adımları 89–147) — BU TURUN GETİRDİĞİ DEĞİL (D4b DÜZELTMESİ / yapısal hız; d4b2 §7 ile aynı).
 (3) TEK AYRIK GÖZLEM: Takvim'in 3. (sıcak) turunda yeni kodda olay döngüsü en çok 99,6 ms (İstanbul) / 109,3 ms (UTC), eski kodda 6,0 / 6,9 ms; istek süresi DEĞİŞMEDİ (230 ↔ 226,
 264 ↔ 253 ms). Takvim'in yolu bu turda değişen dosyalara dokunmuyor (`routes/dues.mjs` → `insight/dues.mjs`; accountLedger / ledger.mjs / vat_openings / archive_refs kullanmıyor).
-Ek parça (GC gözlemli; aşağıda) bunun çöp toplayıcı duraklaması olup olmadığını ayırır: <<GC>>
+Ek parça (İstanbul, eski + yeni, aynı düzen + çöp toplayıcı gözlemi — `PerformanceObserver('gc')`, her istekten önce / sonra bir `setImmediate`; betik `scratchpad/d4a2d/olc-hiz-gc.mjs`,
+05:57–06:01 UTC, yük başta 0,70 / 1,57): Takvim'in olay döngüsü en çok yeni kodda 9,3 / 8,8 / 9,1 ms, eski kodda 11,6 / 9,1 / 7,4 ms — ~100 ms YENİDEN ÜRETİLMEDİ (düzensiz; iki ilk
+koşuda da yalnız 3. turda, istek süresini artırmadan çıkmıştı → kodla değil zamanlamayla ilgili; bu turun değişikliği Takvim yoluna girmiyor). O istekteki GC en uzun 2,6–3,2 ms (Scavenge).
+Bu ek koşuda yeni kod BÜTÜN yollarda biraz yavaş çıktı (14 yol toplamı 26.253 → 27.242, +%3,8; dokunulmayan Takvim +%12,7, Dönem Kilidi +%16,7; değişen Cari kartı +%15,0 (168 → 193 ms),
+Cari Ekstre +%13,8 (158 → 180), Ana Defter +%9,0 (3.161 → 3.447); Açık Faturalar −%8,7). Değişikliğe DOKUNMAYAN yolların da aynı oranda artması ve öbür iki koşunun (İstanbul −%0,6,
+UTC −%5,0) aynı yollarda eşit / hızlı çıkması koşu düzeyinde bir ortam farkını gösteriyor (yeni parça eski parçanın hemen arkasından, 1,57 yükle başladı; üç zincirin üçünde de eski önce
+koşuldu — sıra etkisi DIŞLANMADI). Cari kartı / Ekstre'nin değişen kodu (`accountLedger`: kart başına bir `find`, devir alanları) 129 satırlık caride mikro saniye düzeyinde iş ekler — 20 ms'lik
+farkı açıklayamaz. Üç koşunun ortalaması: Cari kartı 174 → 182 (+%4,8), Cari Ekstre 172 → 172 (0), Ana Defter 3.284 → 3.288 (0), Mizan 1.629 → 1.663 (+%2,1). HÜKÜM: kötüleşen yol
+GÖRÜLMEDİ (ders 53 (a)); sıra etkisini dışlamak için ana oturumun kabul ölçümünde yeni ↔ eski sırasının ters çevrilmesi önerilir (SONRAKİ SÜRÜME değil — birleşim kabulünün kendi işi).
+Kapsam notu: okuma yolları DEVİRSİZ 100 bin dosyada ölçüldü (devir dalları girilmez — yeni sorgu / alan maliyeti ölçülür); DEVİRLİ yeni yıl dosyasında okuma hızı DENENMEYEN (§22).
 Ham çıktılar: `docs/kanit/2026-12-03/d4a2-hiz-{istanbul,utc}-{eski,yeni}-{okuma,devir}.txt` (+ ek `d4a2-hiz-gc-istanbul-{eski,yeni}-okuma.txt`).
 
 ## 8. Kâhin karşılaştırması
