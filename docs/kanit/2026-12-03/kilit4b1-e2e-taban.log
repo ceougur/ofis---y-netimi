@@ -1,0 +1,173 @@
+(node:10751) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:10751) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:10751) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:10751) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+2.5.1 verisi (S5): Fiş 2026-000001 2026-01-01 22300 TL · Fiş 2025-000001 2025-11-01 1100 TL, kilit 2026-03-31
+  ✓ ön koşul: kilit 2026-03-31, 2 düzeltme fişi
+
+■ S5 Dönem Kilidi kartı: Kilidi Kaldır pasif; en erken 31.12.2025 (şimdiki kilitten önce)
+  ✓ Kilidi Kaldır pasif
+  kart: Kilidi Kaldır kullanılamıyor: Kural Farkı Düzeltme Fişleri kilitli dönemlerin Kural Değişikliği Farkını düzeltiyor: Fiş 2026-000001 (01.01.2026, 22.300,00 TL) 31.12.2025 ve öncesini ve Fiş 2025-000001 (01.11.2025, 1.100,00 TL) 31.10.2025 ve öncesini. Kilit kaldırılırsa fişlerin düzelttiği dönem yeniden donar ve aynı fark ikinci bir fişle yeniden düzeltilebilir; fark iki kez sayılır, defter tutmaz. Kilit, fişler yerinde kalarak en erken 31.12.2025 gününe geri alınabilir. Yapılacaklar: (1) Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 31.12.2025 yazıp Kilitle'yi seçin (fişin düzelttiği gün; fiş yerinde kalır). (2) Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş 2026-000001 için Ters Kaydet'i seçin (ters kayıt fişin kendi tarihiyle yazılır: 01.01.2026). (3) Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 31.10.2025 yazıp Kilitle'yi seçin (fişin düzelttiği gün; fiş yerinde kalır). (4) Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş 2025-000001 için Ters Kaydet'i seçin (ters kayıt fişin kendi tarihiyle yazılır: 01.11.2025). (5) Sonra Dönem Kilidi'nde Kilidi Kaldır'ı seçin; kilit yeniden konduğunda o dönemde fark hâlâ varsa program yeni düzeltme fişini önerir. Gidilecek yer: Yönetim › Sistem › Kural Farkı Düzeltme Fişi.
+  ✓ kart yazısı sunucunun iletisi
+  ✓ en erken 31.12.2025 (geri yönde)
+
+■ S5 Kural Farkı Düzeltme: F2'nin ipucu önce F1'i ters kaydettirir; ipucundaki ilk gün ekrandan okunur
+  ✓ Fiş 2026-000001: Ters Kaydet pasif (fiş kilitli dönemde)
+  Fiş 2026-000001 ipucu: Fiş kilitli dönemde (31.03.2026 ve öncesi kilitli); ters kayıt fişin kendi tarihiyle (01.01.2026) yazılır. Önce Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 31.12.2025 yazıp Kilitle'yi seçin.
+  ✗ Fiş 2026-000001: ekrandaki ipucu sunucunun alanı (istemci hesabı yok)
+  ✓ Fiş 2025-000001: Ters Kaydet pasif (fiş kilitli dönemde)
+  Fiş 2025-000001 ipucu: Fiş kilitli dönemde (31.03.2026 ve öncesi kilitli); ters kayıt fişin kendi tarihiyle (01.11.2025) yazılır. Önce Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 31.10.2025 yazıp Kilitle'yi seçin.
+  ✗ Fiş 2025-000001: ekrandaki ipucu sunucunun alanı (istemci hesabı yok)
+  ✗ F2 ipucu: önce Fiş 2026-000001 ters kaydedilmeli
+  ✗ F2 ipucunun ilk kilit günü 31.12.2025 (ekrandan: 2025-10-31)
+  ✓ listede F2'nin düzelttiği dönem
+
+■ S5 Adım 1: F2 ipucunun ilk günü (ekrandan) → Kilitle → KABUL
+  ✗ Kilitle 2025-10-31 KABUL — bildirim: Fiş 2026-000001 (01.01.2026, 22.300,00 TL) numaralı Kural Farkı Düzeltme Fişi kilitli dönemin (31.12.2025 ve öncesi) Kural Değişikliği Farkını düzeltiyor. Kilit 31.10.2025 gününe alınırsa fişin düzelt
+  ✗ veri tabanı: kilit 2026-03-31
+
+■ S5 Adım 2: F1 Ters Kaydet (etkin); F2'nin ipucu artık 31.10.2025
+  ✗ Fiş 2026-000001: Ters Kaydet etkin
+  ✗ beklenmeyen hata: locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible)').locator('[data-rule-diff-reverse="lv-3e438fc6-6110-4f07-be87-47c5e8507073"]')[22m
+[2m    - locator resolved to <button disabled type="button" data-date="2026-01-01" data-no="Fiş 2026-000001" class="hof-button hof-button-ghost hof-button-small" data-rule-diff-reverse="lv-3e438fc6-6110-4f07-be87-47c5e8507073" title="Fiş kilitli dönemde (31.03.2026 ve öncesi kilitli); ters kayıt fişin kendi tarihiyle (01.01.2026) yazılır. Önce Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 31.12.2025 yazıp Kilitle'yi seçin.">Ters Kaydet</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not enabled[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not enabled[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    58 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is not enabled[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+    at reverseFromScreen (/home/user/ofis---y-netimi/.claude/worktrees/agent-a0047e698b900eff3/test/e2e/senaryo-kilit4b1-252.mjs:156:16)
+    at async file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a0047e698b900eff3/test/e2e/senaryo-kilit4b1-252.mjs:222:5
+    at async step (/home/user/ofis---y-netimi/.claude/worktrees/agent-a0047e698b900eff3/test/e2e/senaryo-kilit4b1-252.mjs:60:5)
+    at async file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a0047e698b900eff3/test/e2e/senaryo-kilit4b1-252.mjs:220:3
+
+■ S5 Adım 3: Kilitle 31.10.2025 → KABUL → F2 Ters Kaydet (etkin; pasif ve etkin hâli aynı görünüm — ders 57)
+  ✗ beklenmeyen hata: page.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#adm-period-save')[22m
+[2m    - locator resolved to <button title="" type="submit" class="hof-button" id="adm-period-save">Kilitle</button>[22m
+[2m  - attempting click action[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - <p class="adm-warn-text" data-rule-diff-reason="">Fişle düzeltilebilen fark kalmadı.</p> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m  - retrying click action[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - <span>…</span> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m  - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - <td>02.01.2025</td> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m  2 × retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m      - waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <p class="hof-eyebrow">DÖNEM KİLİDİ VE MUTABAKAT</p> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m  14 × retrying click action[22m
+[2m       - waiting 500ms[22m
+[2m       - waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <span>…</span> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+[2m       - waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <td>02.01.2025</td> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+[2m       - waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <p class="hof-eyebrow">DÖNEM KİLİDİ VE MUTABAKAT</p> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+[2m       - waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <p class="hof-eyebrow">DÖNEM KİLİDİ VE MUTABAKAT</p> from <div data-hof-ui="" class="hof-modal-backdrop is-visible">…</div> subtree intercepts pointer events[22m
+[2m  - retrying click action[22m
+[2m    - waiting 500ms[22m
+
+    at lockFromScreen (/home/user/ofis---y-netimi/.claude/worktrees/agent-a0047e698b900eff3/test/e2e/senaryo-kilit4b1-252.mjs:131:14)
+    at async file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a0047e698b900eff3/test/e2e/senaryo-kilit4b1-252.mjs:232:17
+    at async step (/home/user/ofis---y-netimi/.claude/worktrees/agent-a0047e698b900eff3/test/e2e/senaryo-kilit4b1-252.mjs:60:5)
+    at async file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a0047e698b900eff3/test/e2e/senaryo-kilit4b1-252.mjs:231:3
+  ✓ S5 sayfa hatası yok
+(node:10751) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:10751) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+2.5.1 verisi (S6): Fiş 2026-000001 2026-01-01 22300 TL · Fiş 2025-000001 2025-11-01 1100 TL, kilit 2025-10-15
+  ✓ ön koşul: kilit 2025-10-15, 2 düzeltme fişi
+
+■ S6 Dönem Kilidi kartı: dönem şimdiki kilitle (15.10.2025 ve öncesi); 'en erken' yok; daha geriye alınamaz; ileri kilit adımı yok
+  kart: Kilidi Kaldır kullanılamıyor: Kural Farkı Düzeltme Fişleri kilitli dönemlerin Kural Değişikliği Farkını düzeltiyor: Fiş 2026-000001 (01.01.2026, 22.300,00 TL) 31.12.2025 ve öncesini ve Fiş 2025-000001 (01.11.2025, 1.100,00 TL) 31.10.2025 ve öncesini. Kilit kaldırılırsa fişlerin düzelttiği dönem yeniden donar ve aynı fark ikinci bir fişle yeniden düzeltilebilir; fark iki kez sayılır, defter tutmaz. Kilit, fişler yerinde kalarak en erken 31.12.2025 gününe geri alınabilir. Yapılacaklar: (1) Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş 2026-000001 için Ters Kaydet'i seçin (ters kayıt fişin kendi tarihiyle yazılır: 01.01.2026). (2) Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 31.10.2025 yazıp Kilitle'yi seçin (fişin düzelttiği gün; fiş yerinde kalır). (3) Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş 2025-000001 için Ters Kaydet'i seçin (ters kayıt fişin kendi tarihiyle yazılır: 01.11.2025). (4) Sonra Dönem Kilidi'nde Kilidi Kaldır'ı seçin; kilit yeniden konduğunda o dönemde fark hâlâ varsa program yeni düzeltme fişini önerir. Gidilecek yer: Yönetim › Sistem › Kural Farkı Düzeltme Fişi.
+  ✗ dönem şimdiki kilitle anlatılır
+  ✗ 'en erken' cümlesi yok (31.12.2025 şimdiki kilitten ileride)
+  ✗ daha geriye alınamaz cümlesi
+  ✗ kilidi ileri aldıran adım yok
+
+■ S6 Kilitle 30.09.2025 → RET; kartta kalan iletide iki Ters Kaydet + hedef, ileri adım ve 'en erken' yok
+  ✓ bildirim hata türünde: Kural Farkı Düzeltme Fişleri kilitli dönemlerin Kural Değişikliği Farkını düzeltiyor: Fiş 2026-000001 (01.01.2026, 22.300,00 TL) 31.12.2025 ve öncesini ve Fiş 2…
+  ✓ veri tabanı: kilit değişmedi (2025-10-15)
+  ret: Kilit 30.09.2025 gününe alınamadı: Kural Farkı Düzeltme Fişleri kilitli dönemlerin Kural Değişikliği Farkını düzeltiyor: Fiş 2026-000001 (01.01.2026, 22.300,00 TL) 31.12.2025 ve öncesini ve Fiş 2025-000001 (01.11.2025, 1.100,00 TL) 31.10.2025 ve öncesini. Kilit 30.09.2025 gününe alınırsa fişlerin düzelttiği dönem yeniden donar ve aynı fark ikinci bir fişle yeniden düzeltilebilir; fark iki kez sayılır, defter tutmaz. Kilit, fişler yerinde kalarak en erken 31.12.2025 gününe geri alınabilir. Yapılacaklar: (1) Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş 2026-000001 için Ters Kaydet'i seçin (ters kayıt fişin kendi tarihiyle yazılır: 01.01.2026). (2) Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 31.10.2025 yazıp Kilitle'yi seçin (fişin düzelttiği gün; fiş yerinde kalır). (3) Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş 2025-000001 için Ters Kaydet'i seçin (ters kayıt fişin kendi tarihiyle yazılır: 01.11.2025). (4) Sonra Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.09.2025 yazıp Kilitle'yi seçin; o dönemde fark hâlâ varsa program yeni düzeltme fişini önerir. Gidilecek yer: Yönetim › Sistem › Kural Farkı Düzeltme Fişi.
+  ✓ yazı reddedilen günle başlar
+  ✗ ileri kilit adımı ve 'en erken 31.12.2025' yok (DÜŞÜK-1)
+  ✗ adımlar: F1 Ters Kaydet → F2 Ters Kaydet → 30.09.2025
+  ✓ ret yazısı ile neden yazısı aynı stil ("DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif | 14px | 400 | rgb(138, 88, 16) | 21px)
+
+■ S6 iletinin adımları ekrandan: iki Ters Kaydet (etkin; fişler kilitli dönemde değil) → Kilitle 30.09.2025 KABUL → yeni fiş önerisi → Fişi Kaydet → fark bir kez
+  ✓ ipucu yok (iki fiş de kilitli dönemin dışında)
+  ✓ Fiş 2026-000001: Ters Kaydet etkin
+  ✓ onay metni fişin kendi tarihini söyler: Ters kayıt fişi düzeltme fişinin kendi tarihiyle (01.01.2026) yazılır; kural farkı yeniden düzeltilmemiş görünür.
+  ✓ veri tabanı: Fiş 2026-000001 ters kaydı 2026-01-01 (fişin kendi tarihi 2026-01-01)
+  ✓ Fiş 2025-000001: Ters Kaydet etkin
+  ✓ onay metni fişin kendi tarihini söyler: Ters kayıt fişi düzeltme fişinin kendi tarihiyle (01.11.2025) yazılır; kural farkı yeniden düzeltilmemiş görünür.
+  ✓ veri tabanı: Fiş 2025-000001 ters kaydı 2025-11-01 (fişin kendi tarihi 2025-11-01)
+(node:10751) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ bildirim: 30.09.2025 ve öncesi kilitlendi.×
+  ✓ veri tabanı: kilit 2025-09-30
+  toplam satırı: Toplam₺15.000,00₺15.000,00
+  ✓ program 30.09.2025 dönemindeki farkı yeni fişle öneriyor (15.000,00 TL; ekran = sunucu)
+  ✓ veri tabanı: yeni fiş henüz yazılmadı (2)
+  ✓ fiş yazılmadan önce 1–5 sınıfı fark bir kez görünür: {"500":1300000,"519":-1500000}
+  ✓ veri tabanı: yeni fiş yazıldı (3)
+  ✓ yeni fişten sonra fark kapandı — iki kez sayılmadı ({})
+  ✓ sayfa hatası yok
+
+BAŞARISIZ: 28 denetim geçti, 15 başarısız.
+
+# tests 43
+# pass 28
+# fail 15
