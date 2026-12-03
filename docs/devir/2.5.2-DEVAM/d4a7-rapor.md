@@ -54,3 +54,43 @@ Kırmızı nedenleri `docs/kanit/2026-12-03/d4a7-taban/` (iki TZ) — iletileri 
 Devri başlatan uçta (409) değişen: **Bankaya Geçmemiş POS Tahsilatı Var** — Ne yapmalı tek adımdan ("Banka › POS'ta son işlem tarihine kadarki bütün POS tahsilatlarının bankaya geçişini işleyin" + yeniden başlat) yukarıdaki üç adıma (neden "… bu yüzden devir başlatılmadı." AYNEN).
 Ön izleme 'kural-farki-kilit' Ne yapmalı'nın ilk adımı: §1 madde 4.
 Kaldırılan neden: yok.
+
+## 6. Yeni / değişen testler — kırmızı nedeni ve yeşil (iki TZ)
+
+| Test | Tabanda (UTC = İstanbul) | Kırmızının nedeni (ileti okundu) | Yeni kodda (UTC / İstanbul) |
+|---|---|---|---|
+| `devir-d4a7-bekleyen-sinifi` (9) | 1/9 (yalnız devirsiz DİŞ) | kuru koşunun tek kırmızısı mutabakat-yeni-yil › "evrak bağı …" ve kabul false; takas "Devir Denetimi Tutmadı"; yeni test: 'stopped' beklenirken 'done' (eski kopyaya yalnız test kancası — ders 51) | 9/9 · 9/9 |
+| `devir-d4a7-evrak-kunye` (4) | 2/4 | plan satırında `tahsilFisi` yok; başvurunun numarası '' (beklenen `BNK-2026-000002`) | 4/4 · 4/4 |
+| `devir-d4a7-kural-farki-etkin-fis` (2) | 1/2 | durum 2 (fiş 01.01.2027): ilk adım "kilidi 30.12'ye alın", sunucu 409 | 2/2 · 2/2 |
+| `devir-d4a7-odeme-sozu` (3) | 3/3 (KORUMA — beklenen) | — | 3/3 · 3/3 |
+| `devir-d4a7-on-izleme-nedenleri` (3) | 0/3 | DURDURUR boş (ters kayıt, POS); "atanmamis-banka maddesi" 0 | 3/3 · 3/3 |
+| `devir-d4a7-yenile-okuyucu` (2) | 0/2 | arayüz dışa aktarılmamış | 2/2 · 2/2 |
+| `devir-d4b1-uygula` (beklenti BİLEREK) | — | kabul dışı değişmez beklentisi kalktı | 7/7 · 7/7 |
+| `kilit2-ileti-adimlari-251` (BİLEREK) | — | 01.12 fişinde Ters Kaydet adımı yok (4 adım); 01.01.2027 fişinde yalnız o fiş (5 adım) | 8/8 · 8/8 |
+| `devir-d3-ileti` (BİLEREK) | — | kaynak tarayan denetim yeni yardımcı adlarını tanır; ikisinin `devirIletisi`'nden geçtiği ayrıca denetlenir | 13/13 · 13/13 |
+
+Kanıt: `docs/kanit/2026-12-03/d4a7-taban/` (taban, iki TZ), `docs/kanit/2026-12-03/d4a7-yeni/` (`d4a7-yeni-*`, mutasyon sonrası `d4a7-yeni2-*`).
+Komşu koşusu (devir-*, kilit*, c6h-*, *integrity*, *mutabakat*; UTC, geliştirme sırası): 802/803 — tek kırmızı `devir-d3-ileti` kaynak denetimi (düzeltildi, a236ef92e).
+
+## 7. Mutasyon (Kanıt 7; ayrı kopya `/dev/shm/d4a7-mut/kod`, iki TZ; betik `docs/kanit/2026-12-03/d4a7-mutasyon/betik-mutasyon.py.txt`)
+
+| Mutant | Kural | Tur 1 (ffe7acd83) | Tur 2 (7ad41dd7b) |
+|---|---|---|---|
+| M01 integrity devirli dalı kapalı | evrak bağı devir kalemini tanır | ÖLDÜ | ÖLDÜ |
+| M02 yön koşulu ters | alınan evrak borç kalemini kapatır | ÖLDÜ | ÖLDÜ |
+| M03 / M04 / M05 üç değişmez kabul dışı | 'bekleyen' sınıfı geri gelir | ÖLDÜ | ÖLDÜ |
+| M06 işçi mutabakat-yeni-yil'i saymaz | kuru koşu da durur | **YAŞADI** → test eklendi | ÖLDÜ |
+| M07 reverseFirst süzgeci yok | yalnız engelleyen fiş | ÖLDÜ | ÖLDÜ |
+| M08 / M09 / M10 ön izleme ters kayıt / POS / atanmamış yok | DURDURUR | ÖLDÜ | ÖLDÜ |
+| M11 102.00 / 108.00 de durdurur | .00 durdurmaz | ÖLDÜ | ÖLDÜ |
+| M12 ön izleme cümlesi "başlatılmadı" | "duruyor" | ÖLDÜ | ÖLDÜ |
+| M13 / M14 evrak numarası boş / plan tahsil fişi yok | İş 3 | ÖLDÜ | ÖLDÜ |
+| M15 / M16 okuyucu devir kalemini / arşiv başvurusunu tanımaz | İş 1 (f) | ÖLDÜ | ÖLDÜ |
+| M17 okuyucu 'entry' karşı belgesini okumaz | İş 1 (f) | **YAŞADI** → fikstüre karşısı ≤K Alacak Yaz satırı olan mahsup | ÖLDÜ |
+| M18 Ödeme Sözü taşınmaz | İş 1 (a) | ÖLDÜ | ÖLDÜ |
+| M19 takas iletisi ham nesne | DEVİR NEDEN DURDU | ÖLDÜ | ÖLDÜ |
+| **Toplam** | | 17 / 19 | **19 / 19** (iki TZ) |
+
+## 8. Kuru birleşim
+
+`git merge-tree --write-tree HEAD t252-k4b1-uc` → ağaç `6ad11337b…`, çakışma YOK; `git merge-tree --write-tree HEAD t252-bkt2-uc` → ağaç `5fc6905d4…`, çakışma YOK (HEAD 7ad41dd7b'de; sonraki commit'ler yalnız kanıt / rapor — son uçta yeniden §16'da).
