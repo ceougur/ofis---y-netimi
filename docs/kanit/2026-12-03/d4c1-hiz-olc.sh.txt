@@ -24,7 +24,7 @@ flock -x -w 3600 "$LOCK" bash -c '
     echo "bekleme sonrası $(date -u +%T) yük $(cat /proc/loadavg)" >> "$OUT.log"
   fi
   cd "$KOD" || exit 1
-  OLCUM_PAROLA="Kapi-Olcum-2026!" HUKUK_LICENSE_URL=http://127.0.0.1:9 TZ=UTC timeout -k 5 1800 node test/devir-d4c1-hiz-olcum.mjs "$D/data" 2025-12-31 2026-10-10 "$S" > "$OUT.json" 2> "$OUT.err"
+  OLCUM_PAROLA="${OLCUM_PAROLA:?ölçüm verisinin parolası ortamdan}" HUKUK_LICENSE_URL=http://127.0.0.1:9 TZ=UTC timeout -k 5 1800 node test/devir-d4c1-hiz-olcum.mjs "$D/data" 2025-12-31 2026-10-10 "$S" > "$OUT.json" 2> "$OUT.err"
   rc=$?
   echo "ölçüm bitti $(date -u +%T) çıkış $rc yük $(cat /proc/loadavg)" >> "$OUT.log"
   exit $rc
