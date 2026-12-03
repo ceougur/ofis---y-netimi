@@ -110,6 +110,8 @@ describe("D4a tur 2 — KDV açılışı (G-3): Ocak mahsubu ve KDV Özeti devir
     const c = (await must("müşteri", api.post("/api/workspace/accounts", { name: "KDV Müşterisi", type: "customer" }))).id;
     const s = (await must("tedarikçi", api.post("/api/workspace/accounts", { name: "KDV Tedarikçisi", type: "supplier" }))).id;
     const inv = (kind, accountId, number, issueDate, price, extra = {}) => must(`${kind} ${number}`, api.post("/api/workspace/invoices", { kind, accountId, number, issueDate, lines: [{ name: "Hizmet", qty: 1, unitPrice: price, discountRate: 0, vatRate: 20 }], payment: { rest: "open" }, force: true, ...extra }));
+    // G-4 (arşiv başvurusu): Kasım'da peşin kapanmış satış (K'de kapalı) ve Ocak'taki iadesi — iadenin ≤K asıl faturası arşivde, bağ archive_refs'e yazılır.
+    seen.paid = await inv("sale", c, "S-10", "2026-11-09", 100, { payment: { cash: [{ amount: 120, method: "cash" }], cheques: [], endorse: [], rest: "open" } });
     await inv("sale", c, "S-11", "2026-11-10", 1000);
     await inv("purchase", s, "A-11", "2026-11-15", 500);
     await must("Kasım mahsup", api.post("/api/workspace/tax/vat-offset", { month: "2026-11" }));
@@ -117,6 +119,7 @@ describe("D4a tur 2 — KDV açılışı (G-3): Ocak mahsubu ve KDV Özeti devir
     await inv("purchase", s, "A-12b", "2026-12-22", 4000);
     await must("Aralık mahsup", api.post("/api/workspace/tax/vat-offset", { month: "2026-12" }));
     await inv("sale", c, "S-01", "2027-01-03", 700);
+    seen.ret = await must("iade", api.post("/api/workspace/invoices", { kind: "sale_return", accountId: c, originalId: seen.paid.id, issueDate: "2027-01-04", lines: [{ originLineId: seen.paid.lines[0].id, qty: 1 }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true }));
     seen.before = await read(api);
     const { job } = await applyDry(api, { option: "borc-alacak" });
     seen.dry = job;
@@ -145,6 +148,12 @@ describe("D4a tur 2 — KDV açılışı (G-3): Ocak mahsubu ve KDV Özeti devir
     assert.ok(rows.every(r => r.run && r.date === "2027-01-01"), JSON.stringify(rows));
     const carry190 = rows.filter(r => r.account.startsWith("190")).reduce((sum, r) => sum + r.minor, 0);
     assert.equal(carry190, 40000, JSON.stringify(rows));
+  });
+
+  it("G-4 (veri tabanı): Ocak iadesinin ≤K asıl faturası (K'de kapalı) archive_refs'te — yıl, belge no, tarih, eski hedef", () => {
+    const refs = next.server.app.store.all("SELECT src_table AS tablo, src_id AS satir, field AS alan, year, doc_no AS no, doc_date AS tarih, archive_id AS hedef FROM archive_refs");
+    assert.deepEqual(refs.map(r => ({ ...r })), [{ tablo: "invoices", satir: seen.ret.id, alan: "original_id", year: "2026", no: seen.paid.number, tarih: "2026-11-09", hedef: seen.paid.id }]);
+    assert.ok(seen.paid.number, "asıl faturanın numarası");
   });
 
   it("Ocak mahsup ön izlemesi ve KDV Özeti'nin devreden satırları devirli = devirsiz", () => {
