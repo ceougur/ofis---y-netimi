@@ -202,7 +202,9 @@ nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlı
 - SÜRÜCÜ EŞLEMESİNE: `gerileme.py` devir planının dizilerini (newYear.cariler, archive.kapanisBakiyeleri, baglar) SIRALAMADAN karşılaştırıyor → her koşuda rastgele kimlik sırası yüzünden 106 / 122 koşuda sahte "FARKLI" (§6). Diziler kararlı anahtarla (cari adı + hesap; hesap kodu) sıralanıp karşılaştırılmalı. Sürücü devri UYGULAMIYOR (yalnız ön izleme): tek borç sırası / Cari Listesi / 519 devirli dosyada sürücüyle karşılaştırılamıyor — devir uygulanınca yeni yılın okumaları eşlemeye girmeli.
 
 ## 19. Commit'ler ve dal ucu
-[SONDA]
+e95a9d9bc tasarım · 36bac144c kod + testler · 8c58b5f78 M15 süre sınırı · de7634f6d komşu kanıtı · b33477de2 B3b + mutasyon · 27898daae kancasız takas testi · 859a3d536 hız (okuma) ·
+831125d10 ekran görüntüleri · e0dbd6e00 / ca832b3dd / 875e0de46 rapor + kâhin + devir yolu ölçümü · son commit: bu raporun kapanışı (yedek dalının ucu `git ls-remote origin claude/ajan-252-d4a3`).
+Kod commit'leri yalnız 36bac144c (sunucu + test) ve 8c58b5f78 / b33477de2 / 27898daae (test). /dev/shm kopyaları (d4a3-eski, d4a3-mut) silindi.
 
 ## 20. Yeniden koşu komutları
 ```
