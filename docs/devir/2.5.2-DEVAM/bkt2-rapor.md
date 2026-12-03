@@ -50,7 +50,7 @@ Sunucu canlı bağlantıyı belli aralıkla (5 dk + pay) kapatır, tarayıcı ye
   - Sekme kimlikli olay almış olsa bile Anlık Durum ve Takvim her yenilemede yeniden istenir (v1 testinde 4 yenilemede 6 istek: overview ×3, dues ×3).
 - **Sonra:**
   - Eşitleme 0, yenilemeden doğan istek 0 ((a0) 2–3, (a) 3 planlı yenileme). Her yenileme kaldığı yerden sürer. (a0) penceresinde yalnız sayfa açılışının kendi gecikmeli 4 isteği var, her biri 1 kez.
-  - Kopukken başka kullanıcının kaydı (b) ve sunucunun yeniden başlaması (c) bugünkü gibi ekrana gelir. İkisi eskide de yeşil (5. bölüm).
+  - Kopukken başka kullanıcının kaydı (b) ve sunucunun yeniden başlaması (c) bugünkü gibi ekrana gelir. İkisi eskide de yeşil (4.2).
 
 ### 1.5 M33: Rapor Merkezi Alt Grup seçicisi pasifken
 
@@ -299,7 +299,7 @@ Yorum: kötüleşme yok.
 - Eklenen iş: grup satırlarında toplama ve 1.484 carilik tek `filter`; milisaniyenin altında.
 - Not: temiz-100k'da grup yok ve Bu Yıl / Bugün içinde Excel açılışı yok. Tahsilat toplamı önce / sonra aynı (44.372.221,20 / 104.499,45). Ölçüm yolu ölçer, sayı değişimini değil; sayı değişimi birim testlerinde.
 
-Canlı bağlantının sessiz 15 dk istek sayısı: 4.2'deki tablo, ekran testi (a). Bağlantı ömrü kısaltılarak sıkıştırıldı: 4 planlı yenilemede eski 6 istek, yeni 0.
+Canlı bağlantının sessiz 15 dk istek sayısı: 4.2'deki tablo, ekran testi (a). Bağlantı ömrü kısaltılarak sıkıştırıldı: v3'te (a0) eski eşitleme 2 / istek 6, (a) eski eşitleme 3 / istek 14–15; yeni 0 / 0 (v1: 4 yenilemede eski 6 istek, yeni 0).
 
 Kanıt: `bkt2-hiz.txt`, `bkt2-hiz-tur3.txt`, `bkt2-hiz-ab.txt` + betikler (`bkt2-hiz-olc-*.mjs.txt`).
 
