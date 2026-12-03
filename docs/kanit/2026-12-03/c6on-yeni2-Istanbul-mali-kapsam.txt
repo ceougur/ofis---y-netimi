@@ -1,0 +1,4 @@
+[Europe-Istanbul] kâhin dal A mali raporu {'gelir_tablosu': 77, 'bilanco': 112, 'degerleme': 7}; karşılaştırılan {'gelir_tablosu': 38, 'bilanco': 63, 'degerleme': 4}
+  karşılaştırılmayan bilanco ×49: programda rapor yok (devirden sonra: 'bekleyen' olay var) — örnek rastgele-1:bil_arsiv, rastgele-1:bil_yeni, rastgele-2:bil_arsiv, rastgele-2:bil_yeni
+  karşılaştırılmayan degerleme ×3: programda rapor yok (devirden sonra: 'bekleyen' olay var) — örnek s150-kd3-stok-urun-urun-devir:dg, s24-devir-eksi-stok-kg9:deg, s48-m5-eksi-stok-devri:deg
+  karşılaştırılmayan gelir_tablosu ×39: programda rapor yok (devirden sonra: 'bekleyen' olay var) — örnek rastgele-1:gt_arsiv, rastgele-1:gt_yeni, rastgele-2:gt_arsiv, rastgele-2:gt_yeni

@@ -1,0 +1,2 @@
+PROGRAM ÇIKTISI GERİLEMESİ [UTC]: 81 koşu; BİREBİR 42; yalnız sıra / süre / Defter Türü ayarı 39; GERÇEK FARK 0
+fark türleri (gerileme.py yolları): {'sıra ya da gerçek': 5727, 'Defter Türü ayarı (meta defterTuru / veriSurumu)': 44, 'süre (zamanlama)': 706}

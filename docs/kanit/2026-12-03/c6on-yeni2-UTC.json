@@ -1,0 +1,32 @@
+{
+  "ad": "c6on-yeni2-UTC",
+  "komut": "node test/bagimsiz/muhasebe-surucu/kos.mjs --senaryo gp01-b15-gider-odemesi-temel,rastgele-1,rastgele-2,rastgele-3,rastgele-7,s01-satis-tahsilat-nakit,s02-ihracat-tevkifat,s03-alis-stok-tevkifat-havale,s04-gider-yansitma-stopaj-devir,s05-iadeler,s06-esmm-gelen-smm,s07-duzenle-iptal-sil-kilit,s08-pos-kg6,s09-cek-senet-alinan,s10-cek-senet-verilen,s11-kasa-carisiz-kg3,s12-banka-islemleri,s122-kd-kredi-devri,s123-kd-hesapsiz-acilis-oncesi-devir,s124a-kd-acilis-olabilir-onay-devir,s124b-kd-acilis-olabilir-ret-devir,s125-kd-kural-farki-devir,s128-kd-degersiz-alacak-devir,s129-kd-k-oncesi-kayit-devir-tabani,s13-kart-kredi-ters-bakiye,s130-kd-esmm-defter-turu-devir,s131-kd-cari-turu-devir,s133-kd-geri-al-yeniden-devir,s134-kd-ikinci-yil-devri-kar,s135-kd-ikinci-yil-devri-zarar,s136a-kd2-mahsup-k-oncesi-alis-devirli,s136b-kd2-mahsup-k-oncesi-alis-devirsiz,s139a-kd2-kilit-K-fis-yeni-yila,s139b-kd2-kilit-tamamen-acilir,s14-kdv-mahsup-360,s140-kd2-excel-kayit-tarihi-devir,s143a-kd2-hesapsiz-pos-devir-kapanissiz,s143b-kd2-hesapsiz-pos-devir-kapanisli,s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi,s148b-kd3-kilidi-ac-etkin-fis-kilit-K,s15-supheli-alacak,s150-kd3-stok-urun-urun-devir,s153-kd3-kalemsiz-iade-miktari,s16-stok-modulu-kg2-kg11,s17-cari-duzeltme-kg16,s18-acilislar-eslestirme,s19-taksit-kg5,s20-ters-bakiye-avans-ayni-ad,s21-devir-ayni-adli-iki-cari,s22-devir-temel,s23-devir-pos-valor-kg6,s24-devir-eksi-stok-kg9,s25-devir-onceki-yil-kg12,s27-devir-yoldaki-supheli-evrak-taksit,s28-devri-yenile-kg7,s30-kilit-kural-farki-kg15,s31-eslestirme-sonra-devir,s32-yil-donumu-29-subat,s34-ocakta-aralik-iadesi,s35-banka-ters-kayit,s36-yuvarlama-kg2-ic-yuzde,s37-kart-borcuna-aktar,s38-cari-tur-degistir,s43-s4-mahsuptan-sonra-ters,s44-s5-iptalde-avans,s47-m4-onceki-yil-kilitli,s48-m5-eksi-stok-devri,s49-m7-kural-farki-671-681,s50-m13-supheli-devir,s53-kasa-acilis-duzelt-fatura-sil-geri-yukle,s60-r6-kart-kapat-borcta-kalir,s62-r16-127-ters-bakiye,s74-s25-ab-kismi-ve-fazla,s83-s47-b6-acilis-olabilir-bekleyis,s84-s48-carisiz-acilis-evraki-karsiliksiz,s85-s49-formdan-carisiz-evrak,s87-s51-geri-alinan-acilis,s89-s53-kilitsiz-gecmis-yil,s90-s53-kilitli-gecmis-yil,s98-s65-acilis-ortada,s99-s66-formdan-carisiz-evrak-karsiliksiz --tz UTC --cikti /dev/shm/c6on-x/cikti/yeni2-UTC --veri /dev/shm/c6on-x/veri/yeni2-UTC --paralel 2",
+  "commit": "43265b48113d8d299226ed45d3144bfc2cea04e8",
+  "dal": "worktree-agent-a57f09e6227608379",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T20:37:25.657Z",
+  "sure_sn": 390,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 8004,
+    "gecen": 7737,
+    "basarisiz": 17,
+    "iptal": 0,
+    "atlanan": 250
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 17 başarısız, 0 iptal",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/c6on/kanit/2026-12-03/c6on-yeni2-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a57f09e6227608379",
+  "ham_cikti_sha256": "cd7371bd48a2a45042bb0e5fdf83fd96b87318c6719d89a403b207ac00e86b32",
+  "ham_cikti_bayt": 54353
+}
