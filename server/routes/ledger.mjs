@@ -42,6 +42,8 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
   // v2.1.0 (§3.11): para satırının hesap bağı (fin_ref; '' = Hesabı Atanmamış). v19 dosyasında (araçlar) kolon yoktur: ''.
   const refOf = (table, alias) => (store.all(`PRAGMA table_info(${table})`).some(column => column.name === "fin_ref") ? `${alias}.fin_ref` : "''");
   const hasColumn = (table, name) => store.all(`PRAGMA table_info(${table})`).some(column => column.name === name);
+  // 2.5.2 D4a TUR 2: devrin yazdığı satırların kimlikleri (devir_run dolu — göç 56 / 57; kısmi dizin). Devirsiz dosyada boş küme (tek dizin araması).
+  const devirIdsOf = table => new Set(store.all(`SELECT id FROM ${table} WHERE devir_run <> ''`).map(row => row.id));
   // Banka hesabı ve POS kartları (alt hesap kodları): yevmiyede moneyAccount, beklenenlerde yolun alt hesabı.
   function refs() {
     const out = { accounts: {}, pos: {} };
@@ -141,6 +143,22 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
           }
         }
       }
+      // 2.5.2 D4a TUR 2 — AÇIK KALEM 519 (tasarım §3.5 madde 2, kitap N-10; d4a2-tasarim.md §1): yıl sonu devrinin yazdığı cari satırı (devir_run dolu — göç 56; net / toplam satırı,
+      // açık kalem, ödeme rolündeki açık kalem — BM-6) GELİR / GİDER DEĞİLDİR: türetmeye AÇILIŞ işaretiyle girer (B CH / A 519 ya da B 519 / A CH, açılış sınıfı). Ödeme rolündeki kalem
+      // (Tahsilat / Ödeme satırı — kuyruğun sırası için) defterde aynı yönlü açılış satırıdır (Kasa / banka hareketi değildir). Devirsiz dosyada devir satırı yok → dal girilmez.
+      // Küçük ayrı sorgu (kısmi dizin idx_account_entries_devir_run; ders 47 — bütün satırlara kolon eklenmez).
+      if (hasColumn("account_entries", "devir_run") && out.accountEntries.length) {
+        const devirRows = devirIdsOf("account_entries");
+        if (devirRows.size) {
+          for (const row of out.accountEntries) {
+            if (!devirRows.has(row.id)) continue;
+            row.isOpening = 1;
+            row.devir = 1;
+            if (row.kind === "in") row.kind = "credit";
+            else if (row.kind === "out") row.kind = "debt";
+          }
+        }
+      }
     }
     if (has("plans")) {
       // Kartın carisi silindiyse kart cari defterinde görünmez: ana defterde "carisiz kart" hesabında izlenir.
@@ -205,6 +223,26 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
           for (const entry of out.planEntries) if (pinned.has(entry.planId)) entry.planPinned = 1;
         }
       }
+      // 2.5.2 D4a TUR 2 — KART → NET PAY (tasarım §3.5 madde 5, §3.8 "KG-5 Excel kartı ve fatura kartının ≤K maddesi yeni yılda ÜRETİLMEZ", §4.4 madde 2; d4a2-tasarim.md §1):
+      // devirle yeni yıla gelen kart (plans.devir_run — göç 57) ≤K madde üretmez — kartın K kalanı carinin devir net satırında (M2), kart yeni yılda o payı TÜKETİR (Mevcut Borç kartı
+      // gibi: madde yok). Kartın tek açılış satırı (devir plan_entries — ≤K tahsilatların toplamı) net satırın içindedir → maddesiz. Devir tabanında ve öncesinde kapatılmış kartın
+      // kapanış maddesi (689 — eski kural) de ≤K kaynaklıdır → üretilmez (arşivde). K'den SONRA kapatılan / tahsil edilen kartın maddeleri AYNEN. Devirsiz dosyada küme boş.
+      if (hasColumn("plans", "devir_run") && (out.plans.length || out.planEntries.length)) {
+        const devirPlans = devirIdsOf("plans");
+        const base = devirPlans.size ? period?.devirBase?.() || "" : "";
+        if (devirPlans.size) {
+          for (const plan of out.plans) {
+            if (!devirPlans.has(plan.id)) continue;
+            plan.coversBalance = 1;
+            plan.devirCard = 1;
+            if (plan.status === "closed" && base && String(plan.closedOn || "") <= base) plan.status = "active";
+          }
+        }
+        if (hasColumn("plan_entries", "devir_run") && out.planEntries.length) {
+          const devirEntries = devirIdsOf("plan_entries");
+          if (devirEntries.size) out.planEntries = out.planEntries.filter(entry => !devirEntries.has(entry.id));
+        }
+      }
     }
     // Fatura (v2.0.15): yalnız kesilmiş olanlar (taslak ve iptal deftere girmez). Carisi silinmiş fatura olamaz (silme engelli).
     // 2.5.0 Ç7b (KG-24 = A; BAŞ MİMAR KARARI B-3 = A): satış / SMM'nin ihracat istisna kodlu kalem payı (general-ledger exportSplit) — yalnız ihracat kalemi olan faturada, hesap
@@ -258,6 +296,24 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
       // defterde doğrudan gelir/gider karşılığıyla izlenir (portföy mutabakatı tutsun).
       // 2.5.0 Ç5-A (§2.5; B4): açılış evrakı işaretten (cheques.is_opening, göç 49 — Excel "Açılış portföyü"); eski dosyada kolon yok: 0 (formdan carisiz evrak kuralı).
       const chequeOpening = hasColumn("cheques", "is_opening") ? "c.is_opening" : "0";
+      // 2.5.2 D4a TUR 2 (≤K bastırma; tasarım d4a2 §1): devirle gelen evrakın açılışı TEK 'devir' olayından (K+1, kind 'devir', devir_run — göç 55 / 56): portföyde ya da bankada
+      // tahsilde olan alınan evrak B 101.01 / 121.01 — A 519, ödenecek verilen evrak B 519 — A 103 / 321 (açılış evrakı gibi; journal()'ın carisiz açılış kuralı). Ciroda ve karşılıksız
+      // evrakın açılışı yok (K'de evrak hesabında değil; karşılıksızın alacağı devrin cari satırında). Evrakın ≤K maddeleri (carisiz giriş / çıkış) aşağıda ÜRETİLMEZ.
+      const devirCheques = new Map();
+      if (hasColumn("cheque_events", "devir_run")) {
+        for (const ev of all(
+          `SELECT ev.cheque_id AS chequeId, ev.rowid AS seq, ev.date, ev.amount, ev.to_status AS toStatus, c.direction, c.instrument, c.serial_no AS serialNo
+           FROM cheque_events ev ${J} cheques c ON c.id = ev.cheque_id AND c.deleted_at IS NULL
+           WHERE ${X}ev.devir_run <> '' AND ev.kind = 'devir'${where("ev", [[set?.cheques, "SELECT id FROM cheque_events WHERE cheque_id IN $"]], "AND")}`,
+          wanted(set?.cheques),
+        )) {
+          devirCheques.set(ev.chequeId, ev);
+          const live = ev.direction === "in" ? ev.toStatus === "portfolio" || ev.toStatus === "bank" : ev.toStatus === "pending";
+          if (!live) continue;
+          const note = `Devir · evrak${ev.serialNo ? ` No ${ev.serialNo}` : ""}`;
+          out.accountEntries.push({ id: `devir-cheque:${ev.chequeId}`, seq: FREE_SEQ + Number(ev.seq), kind: ev.direction === "in" ? "credit" : "debt", amount: ev.amount, date: ev.date, note, source: "cheque", chequeDirection: ev.direction, chequeInstrument: ev.instrument, accountType: "", free: true, isOpening: 1, devir: 1 });
+        }
+      }
       for (const row of all(
         `SELECT c.id, c.rowid AS seq, c.direction, c.instrument, c.amount, c.issue_date AS date, c.status, c.serial_no AS serialNo, ${chequeOpening} AS isOpening,
                 (SELECT ev.date FROM cheque_events ev WHERE ev.cheque_id = c.id AND ev.kind = 'bounce' ORDER BY ev.created_at DESC LIMIT 1) AS bouncedOn,
@@ -277,6 +333,12 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
         // yazım sırasıyla (general-ledger journalOrder).
         const seq = FREE_SEQ + Number(row.seq);
         const isOpening = Number(row.isOpening) === 1 ? 1 : 0;
+        // 2.5.2 D4a TUR 2: devirle gelen evrak ≤K maddesini ÜRETMEZ (açılışı devir olayından — aşağıda); K'den SONRA karşılıksız dönen carisiz evrakın maddesi AYNEN.
+        const devirOf = devirCheques.get(row.id);
+        if (devirOf) {
+          if (row.direction === "in" && row.status === "bounced" && row.bouncedOn && row.bouncedOn >= devirOf.date && !row.hasDebt) out.accountEntries.push({ id: `free-bounce:${row.id}`, seq, kind: "debt", amount: row.amount, date: row.bouncedOn, note: `${note} · karşılıksız`, source: "cheque", chequeDirection: "in", chequeInstrument: row.instrument, accountType: "", free: true, bounce: true, isOpening, bankReturned: Number(row.bankReturned) ? 1 : 0 });
+          continue;
+        }
         if (row.direction === "in") {
           out.accountEntries.push({ id: `free-in:${row.id}`, seq, kind: "credit", amount: row.amount, date: row.date, note, source: "cheque", chequeDirection: "in", chequeInstrument: row.instrument, accountType: "", free: true, isOpening });
           if (row.status === "bounced" && row.bouncedOn && !row.hasDebt) out.accountEntries.push({ id: `free-bounce:${row.id}`, seq, kind: "debt", amount: row.amount, date: row.bouncedOn, note: `${note} · karşılıksız`, source: "cheque", chequeDirection: "in", chequeInstrument: row.instrument, accountType: "", free: true, bounce: true, isOpening, bankReturned: Number(row.bankReturned) ? 1 : 0 });
@@ -288,12 +350,26 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
     // "eski sürüm" kapanışı) kapanış tarihinde B 101.01 / A 101.02.
     if (collections && has("fin_events")) {
       out.chequeCollections = all(
-        `SELECT k.id, k.rowid AS seq, k.status, k.given_date AS givenDate, k.closed_date AS closedDate, k.close_event_id AS closeEventId, c.serial_no AS serialNo, c.instrument AS instrument,
+        `SELECT k.id, k.rowid AS seq, k.cheque_id AS chequeId, k.status, k.given_date AS givenDate, k.closed_date AS closedDate, k.close_event_id AS closeEventId, c.serial_no AS serialNo, c.instrument AS instrument,
                 COALESCE(NULLIF((SELECT f.try_minor FROM fin_events f WHERE f.id = k.event_id), 0), CAST(ROUND(c.amount * 100) AS INTEGER)) AS amountMinor,
                 CASE WHEN k.status = 'collected' AND k.close_event_id <> '' AND EXISTS (SELECT 1 FROM cheque_events ev WHERE ev.cheque_id = k.cheque_id AND +ev.kind = 'collect' AND ev.event_id = k.close_event_id) THEN 1 ELSE 0 END AS closedByCollect
          FROM cheque_collections k ${J} cheques c ON c.id = k.cheque_id AND c.deleted_at IS NULL${filter ? ` WHERE ${set?.cheques ? `k.cheque_id IN ${set.cheques}` : "0"}` : ""}`,
         wanted(set?.cheques),
       );
+      // 2.5.2 D4a TUR 2 (≤K bastırma): devirle gelen evrakın tahsil kaydı. Devrin açılışı evrakı portföye (101.01 / 121.01) yazar; K'de bankada tahsildeyse verilme maddesi
+      // devrin gününe taşınır (B 101.02 / A 101.01 K+1 — K+1 açılışından sonra bakiye devirsizdekiyle aynı: 101.02). K'den önce kapanmış kayıt (Bankadan Geri Al) maddesiz.
+      if (out.chequeCollections.length && hasColumn("cheque_events", "devir_run")) {
+        const devirDates = new Map(store.all("SELECT cheque_id AS chequeId, date FROM cheque_events WHERE devir_run <> '' AND kind = 'devir'").map(row => [row.chequeId, row.date]));
+        if (devirDates.size) {
+          out.chequeCollections = out.chequeCollections.filter(row => {
+            const date = devirDates.get(row.chequeId);
+            if (!date) return true;
+            if (row.status !== "pending" && row.closedDate && row.closedDate < date) return false;
+            if (row.givenDate < date) row.givenDate = date;
+            return true;
+          });
+        }
+      }
     }
     // Şüpheli Ticari Alacaklar (2.3.0 İz 1; plan §3.11b; lib/bank/doubtful.mjs): kayıtlar ve karşılıklar — süzgeçte yalnız dokunulan carilerinki
     // (carinin bütün satırlarıyla; yalnız para satırı / evrak / fatura süzgecinde yüklenmez: ayırma carinin tam geçmişini ister, o denetimler

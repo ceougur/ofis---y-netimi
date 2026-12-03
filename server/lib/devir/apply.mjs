@@ -446,7 +446,8 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
   const insertPlanEntry = store.db.prepare("INSERT INTO plan_entries (id, plan_id, item_id, kind, amount, date, note, opening, created_by, created_at, devir_run) VALUES (?, ?, NULL, 'in', ?, ?, 'Devir Açılışı', 1, ?, ?, ?)");
   const markPlan = store.db.prepare("UPDATE plans SET devir_run = ?, devir_open_minor = ? WHERE id = ?");
   for (const row of ny.kartlar || []) {
-    if (row.odenenMinor) insertPlanEntry.run(row.kimlik, row.kart, row.odenenMinor / 100, row.tarih || next, by, dayStart, runId);
+    // 2.5.2 D4a TUR 2 (kart → net pay): açılış HER kartta yazılır (ödenen 0 da olsa) — carinin defteri (lib/accounts.mjs isDevirCardEntry) devir kartını bu izden tanır.
+    insertPlanEntry.run(row.kimlik, row.kart, row.odenenMinor / 100, row.tarih || next, by, dayStart, runId);
     markPlan.run(runId, row.kalanMinor || 0, row.kart);
     written.kart += 1;
   }
@@ -660,7 +661,12 @@ export function measureInvariants({ K, plan, live, arsiv, yeniYil, writtenRows =
   push("devirli-devirsiz-bekleyen", "Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı — D4a TUR 2 ve G-3 Bekleniyor)", "yeni-yil", false, y5pending.length === 0, y5pending.length ? { farklar: y5pending.slice(0, 40), adet: y5pending.length } : null);
   // M1 / M2: tam Mutabakat.
   const mutabakat = (side, result, kabul) => {
-    const failed = (result?.checks || []).filter(check => check.ok === false).map(check => ({ kod: check.code, ad: String(check.name || check.title || "").slice(0, 160), adet: check.count ?? null }));
+    const failed = (result?.checks || []).filter(check => check.ok === false).map(check => ({
+      kod: check.code, ad: String(check.name || check.title || "").slice(0, 160), adet: check.count ?? null,
+      // 2.5.2 D4a TUR 2: Devir Raporu'nda farkın tutarı ve ilk örnekler (yalnız denetimin verdiği alanlar).
+      ...(check.difference !== undefined ? { fark: check.difference } : {}), ...(check.ledger !== undefined ? { defter: check.ledger, beklenen: check.subledger } : {}),
+      ...(Array.isArray(check.sample) && check.sample.length ? { ornek: check.sample.slice(0, 5) } : {}),
+    }));
     push(`mutabakat-${side}`, `Mutabakat Testi (${side === "arsiv" ? "Arşiv" : "Yeni Yıl"})`, side === "arsiv" ? "arsiv" : "yeni-yil", kabul, Boolean(result) && failed.length === 0, failed.length ? { kirmizi: failed } : null);
   };
   mutabakat("arsiv", arsiv.integrity, true);
