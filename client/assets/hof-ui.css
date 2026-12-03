@@ -8666,6 +8666,12 @@ button.hof-source-card:focus-visible {
   align-items: flex-end;
   gap: 8px;
 }
+/* 2.5.2 BKT-2 F1: yazılan tarih aralığı geçersizken nedeni kutuların altında, tam satır (telefonda da taşmaz). */
+.hof-rc-range-note {
+  flex-basis: 100%;
+  color: var(--do-danger);
+  font: 600 11.5px var(--do-font);
+}
 .hof-rc-account {
   min-width: 280px;
 }

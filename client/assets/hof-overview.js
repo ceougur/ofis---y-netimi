@@ -833,9 +833,11 @@
     const reportSoon = HOF.refresher(() => (report?.modal && !PANE_TABS.has(report.tab) && state()?.data ? run({ quiet: true }) : null), { delay: 400, gap: 2000 });
     HOF.onLedger(["cash", "accounts", "plans", "stock", "cheques", "bank", "invoices"], detail => (detail?.local ? reportSoon.now() : reportSoon()), 400);
     HOF.on("live:resync", () => reloadSoon(200));
-    HOF.on("live:hello", () => {
+    // 2.5.2 BKT-2 F2: kaldığı yerden süren yeniden bağlanmada (resumed; kaçırılanlar zaten geldi) kart yeniden yüklenmez, yalnız "canlı" işareti çizilir.
+    HOF.on("live:hello", data => {
       live = true;
-      reloadSoon(300);
+      if (data?.resumed) render();
+      else reloadSoon(300);
     });
     HOF.on("live:disconnected", () => {
       live = false;

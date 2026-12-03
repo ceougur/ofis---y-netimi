@@ -110,6 +110,11 @@ export function createEventHub({ log, pingMs = 25_000, maxPerUser = 12, maxTotal
     write(client, "retry: 4000\n\n");
     write(client, frame("hello", { ...hello, online: online(), resumed }));
     if (resumed) for (const entry of history) if (entry.seq > last && reaches(entry, userId)) write(client, entry.chunk);
+    // 2.5.2 BKT-2 F2: imleç — bu bağlantıya bu ana kadarki her olay (bu kullanıcıya gidenler) yazıldı; kimliği tarayıcının "son alınan olay"ı olur. Önceden
+    // yalnız veri olayı kimlik taşıyordu: sessiz ofiste (bu kullanıcıya hiç olay gitmeyen) sekme planlı yenilemede (5 dk) kimliksiz bağlanıyor, sunucu
+    // "kaçırılanı bilmiyorum" (resumed: false) diyor, ekranlar baştan eşitleniyordu — kaçırılan olay yokken. Şimdi yenileme kaldığı yerden sürer; gerçekten
+    // kaçırılmış olabilecek durumda (sunucu yeniden başladı, geçmiş bellekten düştü) eşitleme aynen yapılır.
+    write(client, frame("cursor", {}, `${epoch}.${sequence}`));
     // Bağlantı ömrü; herkes aynı anda yeniden bağlanmasın diye rastgele pay eklenir. Planlı yenilemede tarayıcıya
     // hemen (yarım saniyede) yeniden bağlanması söylenir; sonraki akışın ilk satırı bekleme süresini yine 4 sn yapar.
     client.expiry = setTimeout(() => {

@@ -49,6 +49,11 @@
       if (everConnected && !data.resumed) HOF.emit("live:resync");
       everConnected = true;
     });
+    // 2.5.2 BKT-2 F2: sunucunun imleci (her bağlanışta, hello ve kaçırılanlardan sonra) — sessiz ofiste de "son alınan olay" bilinir; planlı yenileme
+    // kaldığı yerden sürer (resumed), ekranlar boşuna yenilenmez.
+    source.addEventListener("cursor", event => {
+      if (event.lastEventId) lastId = event.lastEventId;
+    });
     source.addEventListener("presence", event => {
       online = new Set(parse(event)?.online || []);
       HOF.emit("live:presence", [...online]);
