@@ -18,7 +18,8 @@ for k in "$@"; do
   ( cd "$k" && find . -type f -size -2M ! -name '*.db' ! -name '*.sqlite*' ! -name '*-wal' ! -name '*-shm' ! -name '*.pem' ! -name '*.key' ! -name '.env*' ! -path '*/node_modules/*' -print0 ) |
     while IFS= read -r -d '' f; do mkdir -p "$AG/yedek-ana/$ad/$(dirname "$f")" && cp -p "$k/$f" "$AG/yedek-ana/$ad/$f"; done
 done
-git -C "$AG" add yedek-ana || exit 1
+# -f: deponun .gitignore'u *.log'u dışlıyor — ham çıktılar kanıttır, filtre yukarıdaki find'da (veri tabanı / anahtar YOK)
+git -C "$AG" add -f yedek-ana || exit 1
 if git -C "$AG" diff --cached --quiet; then echo "değişiklik yok"; exit 0; fi
 git -C "$AG" -c user.name=Claude -c user.email=noreply@anthropic.com commit -q -m "2.5.2 ana oturum yedeği $(date -u +%d.%m\ %H:%M) UTC: $*
 
