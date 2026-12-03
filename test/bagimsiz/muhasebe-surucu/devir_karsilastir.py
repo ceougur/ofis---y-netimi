@@ -58,9 +58,11 @@ def boz(P, ad):
                 x["kod"] = ",".join("kural-farki" if k == "kural-farki-kilit" else k for k in str(x["kod"]).split(","))
                 return f"olay {x['no']}: programın 'kural-farki-kilit' maddesi 'kural-farki' diye okundu"
         return None
-    if ad == "olayatla":
+    if ad in ("olayatla", "olayatla_kilit", "olayatla_kapanis"):
+        # olayatla: ilk yeni olay (senaryodaki sırayla); _kilit / _kapanis: yalnız donem_kilidi_ac / devir_kapanisi (her yeni olay türünün atlanması ayrı yakalanır).
+        turler = {"olayatla": ("hesapsiz_pos", "donem_kilidi_ac", "devir_kapanisi"), "olayatla_kilit": ("donem_kilidi_ac",), "olayatla_kapanis": ("devir_kapanisi",)}[ad]
         for x in P["olaylar"]:
-            if x.get("tur") in ("hesapsiz_pos", "donem_kilidi_ac", "devir_kapanisi") and x.get("durum") in ("yapildi", "red"):
+            if x.get("tur") in turler and x.get("durum") in ("yapildi", "red"):
                 x["durum"], x["neden"] = "api_yok", f"öz denetim: olay türü sürücüde atlandı ({x['tur']})"
                 return f"olay {x['no']} {x['tur']} atlandı (api_yok)"
         return None

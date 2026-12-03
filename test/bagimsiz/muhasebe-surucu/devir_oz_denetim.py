@@ -6,7 +6,7 @@
 Bozmalar (görev metni İş 3): vade (bir açık kalemin vadesi +1 gün) · isaret (bir carinin net / toplam satırının yönü ters) · sira (kapanış fişlerinin sırası değişir) ·
 aktarim (önceki yıl sonucu fişi çıkarılır) · kart (kapalı / ödenmiş kart listeden düşer) · ondenetim (durdurması gereken DURDURUR maddesi kaldırılır → devir geçer).
 SÜRÜCÜ BAKIMI 7: redkod (programın `kural-farki-kilit` maddesi tek nedenli okunur — ret nedenleri kümesi eşlemesi) · olayatla (yeni olay türü — hesapsiz_pos / donem_kilidi_ac /
-devir_kapanisi — atlanır) · kayitgunu (s140: K+1 Kayıt Tarihli Excel kartı bir gün kayar, maddesi K kapanışına eklenir).
+devir_kapanisi — atlanır; olayatla_kilit / olayatla_kapanis her türü ayrı) · kayitgunu (s140: K+1 Kayıt Tarihli Excel kartı bir gün kayar, maddesi K kapanışına eklenir).
 
 Kullanım: python3 -I devir_oz_denetim.py --kok <depo> --cikti <kos.mjs çıktı klasörü> [--tz UTC,Europe-Istanbul]
 Çıkış 0 yalnız bütün bozmalar her saat diliminde KIRMIZI ise. Sonda node:test biçiminde özet.
@@ -34,6 +34,8 @@ BOZMALAR = [
     # SÜRÜCÜ BAKIMI 7 (görev metni İş 4): yeni red kodu eşlemesi bozulur · yeni olay türü atlanır · s140 sınıfında Kayıt Tarihi bir gün kayar.
     ("redkod", ["s139a-kd2-kilit-K-fis-yeni-yila", "s148b-kd3-kilidi-ac-etkin-fis-kilit-K"]),
     ("olayatla", ["s143a-kd2-hesapsiz-pos-devir-kapanissiz", "s139b-kd2-kilit-tamamen-acilir"]),
+    ("olayatla_kilit", ["s139b-kd2-kilit-tamamen-acilir", "s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi"]),
+    ("olayatla_kapanis", ["s143b-kd2-hesapsiz-pos-devir-kapanisli"]),
     ("kayitgunu", ["s140-kd2-excel-kayit-tarihi-devir"]),
 ]
 
