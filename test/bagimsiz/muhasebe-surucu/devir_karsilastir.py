@@ -58,6 +58,21 @@ def boz(P, ad):
                 x["kod"] = ",".join("kural-farki" if k == "kural-farki-kilit" else k for k in str(x["kod"]).split(","))
                 return f"olay {x['no']}: programın 'kural-farki-kilit' maddesi 'kural-farki' diye okundu"
         return None
+    # SÜRÜCÜ BAKIMI 8 (2.5.2 SE2 — görev metni İş 7): poskod (aşan POS iadesinin program kodu başka bir 409 kodu okunur — POS_IADE_ASIMI eşlemesi bozulur) · olayatla_go
+    # (Gider Ödemesi olayı "uygulanmadi / GÖ" yerine sessizce atlanır — api_yok).
+    if ad == "poskod":
+        for x in P["olaylar"]:
+            if x.get("tur") == "pos_iade" and x.get("durum") == "red" and x.get("kod") == "pos-refund-exceeds":
+                x["kod"] = "period-locked"
+                return f"olay {x['no']}: aşan POS iadesinin kodu 'period-locked' okundu"
+        return None
+    if ad == "olayatla_go":
+        for x in P["olaylar"]:
+            if x.get("durum") == "uygulanmadi" and x.get("is") == "Gider Ödemesi (GÖ)":
+                x["durum"], x["neden"] = "api_yok", f"öz denetim: Gider Ödemesi olayı sürücüde atlandı ({x['tur']})"
+                x.pop("is", None)
+                return f"olay {x['no']} {x['tur']} (GÖ) atlandı (api_yok)"
+        return None
     if ad in ("olayatla", "olayatla_kilit", "olayatla_kapanis"):
         # olayatla: ilk yeni olay (senaryodaki sırayla); _kilit / _kapanis: yalnız donem_kilidi_ac / devir_kapanisi (her yeni olay türünün atlanması ayrı yakalanır).
         turler = {"olayatla": ("hesapsiz_pos", "donem_kilidi_ac", "devir_kapanisi"), "olayatla_kilit": ("donem_kilidi_ac",), "olayatla_kapanis": ("devir_kapanisi",)}[ad]
