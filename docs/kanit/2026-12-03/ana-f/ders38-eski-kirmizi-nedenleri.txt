@@ -1,0 +1,13 @@
+2.5.2 birleşim (f) — eski kod kırmızılarının NEDENİ okundu (ders 38), 03.12.2026 ~03:15 UTC, ana oturum
+Kaynak: bu klasördeki f-eski-*.konsol (TAP 'error:' satırları + başarısız test listesi)
+- d4b2 takas / kesinti / dosya / ileti (eski = t252-d4b2-taban + yeni test dosyaları): 'takas yok (eski kod)', takas ucu 404 'Endpoint bulunamadı.',
+  'yeniden denemeli taşıma / silme yok (eski kod)', 'takasın iletileri yok', 'bakım kapısının dört alanlı iletisi yok'; BM-D4B1 (1) testi: eski kod
+  uygula-dene'ye 200 veriyor (yeni kural 409 + dört alanlı neden bekliyor) — HEPSİ BEKLENEN neden (yeni davranış eski kodda yok).
+- d4c1 geri-al / yollar / kesinti / ileti / whatsapp (eski = t252-d4c1-taban + yeni testler): 'Devri Geri Al yok (eski kod)', 'Devri Geri Al'ın iletileri yok',
+  bakım iletisi düzenli ifadesi eşleşmiyor ('devir geri alınıyor; bu sırada kayıt girilemez') — BEKLENEN.
+- mi2d API (UTC + Istanbul aynı): yeni rapor 'grup-tahsilat-gecikme' 404 'Rapor bulunamadı.' (16 kırmızı), 3 yeşil = eski rapor davranışının korunduğu satırlar — BEKLENEN.
+- eski e2e grup-raporu: yeni raporun seçicisi [data-report="grup-tahsilat-gecikme"] 15 sn içinde yok — BEKLENEN.
+- eski e2e bkt1-bildirim: dar ekranlarda (320/360/390) kartlar ekran dışında / kesik, tablo yana kayıyor — BKT-1'in düzelttiği görünüm hatası, BEKLENEN.
+- eski e2e bkt1-cari: tarih kutusu '0002-06-12' (elle yazımda yıl), yanıt gelmeden 'Tümüne WhatsApp' / 'hepsini seç' etkin + all:true isteği, Space ile grup açma — BEKLENEN (rapor edilen hatalar).
+- eski e2e tarih-elle-tarama: elle yazım sırasında '0 yıllı istek' 3 (fatura / POS süzgeçleri, fatura tarihi), açılış eşleştirme fiş tarihi — BEKLENEN.
+Sonuç: beklenmeyen neden YOK; kırmızıların hepsi değişikliğin kendisinden.

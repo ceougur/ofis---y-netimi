@@ -95,6 +95,12 @@ describe("2.1.0 Rapor Merkezi BANKALI veriyle: bütün para raporları × bütü
   };
   const accName = {};
   const accType = {};
+  // 2.5.2 BM-F-1: Mİ-2 (d) Cari Bazında Tahsilat, Geciken Taksitler ve Taksit Tahsilatları'na Grup / Alt Grup süzgeci ekledi; her seçenek bağımsız beklenenle denensin diye
+  // A bir grubun alt grubunda, B aynı grupta alt grupsuz, öbür cariler grupsuz. Kimlikler before'da kurulur (seçenek dizileri orada dolar).
+  const accGroup = {};
+  const GRP = { id: "", sub: "" };
+  const GROUP_OPTS = [];
+  const SUB_OPTS = [];
   const vatOf = lines => r2(lines.reduce((t, l) => t + r2((l.qty * l.unitPrice * l.vatRate) / 100), 0));
   const netOf = lines => r2(lines.reduce((t, l) => t + l.qty * l.unitPrice, 0));
   const must = async (label, promise) => {
@@ -119,13 +125,19 @@ describe("2.1.0 Rapor Merkezi BANKALI veriyle: bütün para raporları × bütü
     await item("KLM", "Kalem", "goods", 100);
     await item("DFT", "Defter", "goods", 40);
     await item("HZM", "Danışmanlık", "service", 1000);
-    const account = async (key, name, type, phone) => {
-      ids[key] = (await must(name, api.post("/api/workspace/accounts", { name, type, registeredOn: ago(400), phone }))).id;
+    GRP.id = (await must("grup", api.post("/api/workspace/plans/groups", { name: "Banka Testi Grubu" }))).id;
+    GRP.sub = (await must("alt grup", api.post("/api/workspace/plans/groups", { name: "1. Alt Grup", parentId: GRP.id }))).id;
+    GROUP_OPTS.push("", GRP.id, "__none");
+    SUB_OPTS.push("", GRP.sub, "__none");
+    const account = async (key, name, type, phone, group = {}) => {
+      const grp = group.g ? { groupId: group.g, ...(group.s ? { subgroupId: group.s } : {}) } : {};
+      ids[key] = (await must(name, api.post("/api/workspace/accounts", { name, type, registeredOn: ago(400), phone, ...grp }))).id;
       accName[key] = name;
       accType[key] = type;
+      accGroup[key] = { g: group.g || "", s: group.s || "" };
     };
-    await account("A", "Ayşe Yılmaz", "customer", "0500 000 00 01");
-    await account("B", "Bora Ticaret", "customer", "0500 000 00 02");
+    await account("A", "Ayşe Yılmaz", "customer", "0500 000 00 01", { g: GRP.id, s: GRP.sub });
+    await account("B", "Bora Ticaret", "customer", "0500 000 00 02", { g: GRP.id });
     await account("C", "Cem Kaya", "customer", "0500 000 00 03");
     await account("S", "Tedarik AŞ", "supplier", "0500 000 00 04");
     await account("D", "Deniz Danışmanlık", "customer", "0500 000 00 05");
@@ -385,6 +397,9 @@ describe("2.1.0 Rapor Merkezi BANKALI veriyle: bütün para raporları × bütü
     planStatus: ["active", "closed", "all"],
     // 2.3.0 İz 3.3: Banka ve POS Hareketleri'nin Hesap süzgeci (her seçeneğiyle test/raporlar-230-banka.test.mjs'te; burada yalnız "Tüm Hesaplar").
     anyAccount: [""],
+    // 2.5.2 BM-F-1: Tüm Gruplar / Banka Testi Grubu / Grupsuz; alt grup (Tümü / 1. Alt Grup / Alt Grupsuz) yalnız grup seçiliyken — ekrandaki gibi (combos süzer).
+    group: GROUP_OPTS,
+    subgroup: SUB_OPTS,
   };
   const combos = report => {
     let list = [{ q: {}, range: null, label: "" }];
@@ -401,7 +416,16 @@ describe("2.1.0 Rapor Merkezi BANKALI veriyle: bütün para raporları × bütü
       }
       list = next;
     }
-    return list;
+    return list.filter(c => !c.subgroup || c.group === GRP.id);
+  };
+  // Carinin süzgeçteki gruba girip girmediği (bağımsız: kurulumdaki atamadan).
+  const inGroup = (key, c) => {
+    if (!c.group) return true;
+    const g = accGroup[key] || { g: "", s: "" };
+    if (c.group === "__none") return !g.g;
+    if (g.g !== c.group) return false;
+    if (!c.subgroup) return true;
+    return c.subgroup === "__none" ? !g.s : g.s === c.subgroup;
   };
   const effective = (report, combo) => (combo.rangeLabel && combo.rangeLabel !== "varsayılan" ? combo.range : report.preset ? presetOf(report.preset) : null);
 
@@ -549,7 +573,7 @@ describe("2.1.0 Rapor Merkezi BANKALI veriyle: bütün para raporları × bütü
       assert.equal(summaryOf(data, "Toplam Alacak"), sum(list, r => r.credit));
     },
     "cari-tahsilat"(data, c, range) {
-      const list = E.cari.filter(r => within(r.d, range) && ["collect", "plan", "cheque"].includes(r.tag) && r.credit > 0 && (!c.type || accType[r.acc] === c.type));
+      const list = E.cari.filter(r => within(r.d, range) && ["collect", "plan", "cheque"].includes(r.tag) && r.credit > 0 && (!c.type || accType[r.acc] === c.type) && inGroup(r.acc, c));
       assert.equal(summaryOf(data, "Toplam"), sum(list, r => r.credit), "tahsilat toplamı (havale/EFT dahil)");
       assert.equal(summaryOf(data, "Nakit / Havale"), sum(list.filter(r => r.tag === "collect"), r => r.credit), "nakit/havale");
       assert.equal(summaryOf(data, "Taksit Tahsilatı"), sum(list.filter(r => r.tag === "plan"), r => r.credit));
@@ -635,12 +659,12 @@ describe("2.1.0 Rapor Merkezi BANKALI veriyle: bütün para raporları × bütü
       assert.equal(summaryOf(data, "Tutar"), sum(items, it => it.amount));
       assert.equal(summaryOf(data, "Kalan"), sum(items, it => it.remaining));
     },
-    "geciken-taksitler"(data) {
-      const items = E.plans.flatMap(p => p.items).filter(it => it.due < TODAY && it.remaining > 0);
+    "geciken-taksitler"(data, c) {
+      const items = E.plans.filter(p => inGroup(p.acc, c)).flatMap(p => p.items).filter(it => it.due < TODAY && it.remaining > 0);
       assert.equal(summaryOf(data, "Kalan"), sum(items, it => it.remaining));
     },
     "taksit-tahsilatlari"(data, c, range) {
-      assert.equal(summaryOf(data, "Toplam Tahsil Edilen"), sum(E.planIn.filter(p => within(p.d, range)), p => p.amt), "taksit tahsilatı (havale dahil)");
+      assert.equal(summaryOf(data, "Toplam Tahsil Edilen"), sum(E.planIn.filter(p => within(p.d, range) && inGroup(p.acc, c)), p => p.amt), "taksit tahsilatı (havale dahil)");
     },
     "taksit-performans"(data, c, range) {
       const items = E.plans.flatMap(p => p.items).filter(it => within(it.due, range));

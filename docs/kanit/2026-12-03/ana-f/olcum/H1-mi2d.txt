@@ -1,0 +1,30 @@
+=== once (989a052e2) · 06:06:12 · yük 0.26 0.92 1.17
+kod /dev/shm/sa-kl · veri /dev/shm/f-olc/v · yük (başta) 0.26 0.92 1.17
+veri: 2084 cari (1896 gruplu), 102295 cari satırı, 13992 kart, 53848 taksit, 8162 kart hareketi, 40 grup
+Cari Bazında Tahsilat (Bu Yıl, süzgeçsiz): ortanca 1714.5 ms · en çok 2137.9 ms · olay döngüsü en çok 0 ms · 200 · satır 378
+Geciken Taksitler (süzgeçsiz): ortanca 663.2 ms · en çok 726.5 ms · olay döngüsü en çok 573.6 ms · 200 · satır 18558
+Taksit Tahsilatları (Bu Yıl, süzgeçsiz): ortanca 173.5 ms · en çok 203.4 ms · olay döngüsü en çok 0 ms · 200 · satır 1539
+Taksit Vade Listesi (Bu Ay): ortanca 489 ms · en çok 541.4 ms · olay döngüsü en çok 458.8 ms · 200 · satır 918
+Cari Liste (Tümü, 300): ortanca 813.4 ms · en çok 820.1 ms · olay döngüsü en çok 0 ms · 200 · satır 2084
+Grup Özeti (Bugün, Tümü): ortanca 904.6 ms · en çok 918.9 ms · olay döngüsü en çok 900.7 ms · 200 · satır 
+Rapor kataloğu: ortanca 2.9 ms · en çok 2.9 ms · olay döngüsü en çok 0 ms · 200 · satır 
+yük (sonda) 0.81 0.98 1.17
+çıkış 0
+=== sonra (b09f07147) · 06:06:59 · yük 0.81 0.98 1.17
+kod /dev/shm/sa-f · veri /dev/shm/f-olc/v · yük (başta) 0.81 0.98 1.17
+veri: 2084 cari (1896 gruplu), 102295 cari satırı, 13992 kart, 53848 taksit, 8162 kart hareketi, 40 grup
+Cari Bazında Tahsilat (Bu Yıl, süzgeçsiz): ortanca 1560.4 ms · en çok 1922 ms · olay döngüsü en çok 1921 ms · 200 · satır 378
+Geciken Taksitler (süzgeçsiz): ortanca 658 ms · en çok 669.1 ms · olay döngüsü en çok 655.9 ms · 200 · satır 18558
+Taksit Tahsilatları (Bu Yıl, süzgeçsiz): ortanca 171.2 ms · en çok 209.5 ms · olay döngüsü en çok 0 ms · 200 · satır 1539
+Taksit Vade Listesi (Bu Ay): ortanca 421.8 ms · en çok 453.4 ms · olay döngüsü en çok 0 ms · 200 · satır 918
+Cari Liste (Tümü, 300): ortanca 773.3 ms · en çok 925.7 ms · olay döngüsü en çok 922.2 ms · 200 · satır 2084
+Grup Özeti (Bugün, Tümü): ortanca 868.2 ms · en çok 872.1 ms · olay döngüsü en çok 0 ms · 200 · satır 
+Rapor kataloğu: ortanca 2.9 ms · en çok 3.9 ms · olay döngüsü en çok 0 ms · 200 · satır 
+YENİ Grup Bazında Tahsilat ve Gecikme (Bu Yıl): ortanca 1463.5 ms · en çok 1496.3 ms · olay döngüsü en çok 1494.2 ms · 200 · satır 46
+YENİ Grup Bazında Tahsilat ve Gecikme (Bugün): ortanca 1427.8 ms · en çok 1614.8 ms · olay döngüsü en çok 1613.8 ms · 200 · satır 46
+YENİ Cari Bazında Tahsilat (Bu Yıl, grup): ortanca 1635.2 ms · en çok 1678.2 ms · olay döngüsü en çok 0 ms · 200 · satır 32
+YENİ Geciken Taksitler (grup): ortanca 221.6 ms · en çok 251.3 ms · olay döngüsü en çok 0 ms · 200 · satır 1556
+YENİ Taksit Tahsilatları (Bu Yıl, alt grup): ortanca 240.8 ms · en çok 242.2 ms · olay döngüsü en çok 166.2 ms · 200 · satır 55
+YENİ Cari Bazında Tahsilat (Bu Yıl, Grupsuz): ortanca 1699.8 ms · en çok 1883.3 ms · olay döngüsü en çok 0 ms · 200 · satır 33
+yük (sonda) 1.26 1.05 1.18
+çıkış 0

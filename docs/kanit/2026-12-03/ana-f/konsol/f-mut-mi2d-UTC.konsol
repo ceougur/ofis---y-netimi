@@ -1,0 +1,16 @@
+M1 TOPLAM alt grup satırlarını da toplar · ÖLDÜ · 4 kırmızı: (a) ELLE Bugün: her grup / alt grup / Grupsuz / carisiz kart satırı ve | (a) ELLE dönemler: Dün (yalnız Arda 50), Bu Hafta (+ Arda), Bu Ay (+ D | (d) toplam = satırlar: her dönem × her Cari Türü; alt grup satırlarını
+M2 süzgeç silinmiş cariyi de tutar · ÖLDÜ · 2 kırmızı: (c) ÇAPRAZ Geciken Taksitler (her grup seçeneği): satır sayısı ve Kala | (c) ÇAPRAZ Taksit Tahsilatları (her grup seçeneği × dönem): satırlar =
+M3 Geciken Taksitler grup süzgecini yok sayar · ÖLDÜ · 3 kırmızı: (c) ÇAPRAZ Geciken Taksitler (her grup seçeneği): satır sayısı ve Kala | Mİ-1 tek numara: grup süzgecinde de Geciken Taksitler'in numarası kart | (e) süzgeç doğrulaması: bilinmeyen grup 404, başka grubun alt grubu 40
+M4 carisiz kart Grupsuz'a sayılır · ÖLDÜ · 3 kırmızı: (a) ELLE Bugün: her grup / alt grup / Grupsuz / carisiz kart satırı ve | (c) ÇAPRAZ Grup Özeti (Cari ekranı, Durum: Tümü, aynı dönem): Cari, Ba | (c) ÇAPRAZ Geciken Taksitler (her grup seçeneği): satır sayısı ve Kala
+M5 Grupsuz kuralı ters (grubu silinmiş cari grupsuz sayılmaz) · ÖLDÜ · 1 kırmızı: (c) ÇAPRAZ Cari Bazında Tahsilat (her grup seçeneği × her dönem): Topl
+M6 alt grup süzgeci yok sayılır · ÖLDÜ · 5 kırmızı: (c) ÇAPRAZ Cari Bazında Tahsilat (her grup seçeneği × her dönem): Topl | (c) ÇAPRAZ Geciken Taksitler (her grup seçeneği): satır sayısı ve Kala | Mİ-1 tek numara: grup süzgecinde de Geciken Taksitler'in numarası kart
+M7 Taksit Tahsilatları süzgeci yok · ÖLDÜ · 1 kırmızı: (c) ÇAPRAZ Taksit Tahsilatları (her grup seçeneği × dönem): satırlar =
+M8 Cari Bazında Tahsilat süzgeci yok · ÖLDÜ · 1 kırmızı: (c) ÇAPRAZ Cari Bazında Tahsilat (her grup seçeneği × her dönem): Topl
+M9 geciken tutarı Ödenen'den · ÖLDÜ · 3 kırmızı: (a) ELLE Bugün: her grup / alt grup / Grupsuz / carisiz kart satırı ve | (a) ELLE dönemler: Dün (yalnız Arda 50), Bu Hafta (+ Arda), Bu Ay (+ D | (c) ÇAPRAZ Geciken Taksitler (her grup seçeneği): satır sayısı ve Kala
+M10 bilinmeyen grup sessizce süzgeçsiz · ÖLDÜ · 2 kırmızı: (e) süzgeç doğrulaması: bilinmeyen grup 404, başka grubun alt grubu 40 | (e) iki şirket: 002'nin grubu ve tahsilatı 001'e karışmaz; 001'in grup
+M11 Bu Hafta pazar başlangıçlı · ÖLDÜ · 1 kırmızı: (a) sunucunun dönem adları (adreste yalnız preset): Bugün, Dün, Bu Haf
+M12 grup raporu Cari Türü süzgecini taksitte yok sayar · ÖLDÜ · 1 kırmızı: (a) Cari Türü süzgeci: Tedarikçiler → yalnız B'deki tedarikçi; carisiz
+M13 alt başlıkta grup yok · ÖLDÜ · 3 kırmızı: (c) ÇAPRAZ Cari Bazında Tahsilat (her grup seçeneği × her dönem): Topl | (e) süzgeç doğrulaması: bilinmeyen grup 404, başka grubun alt grubu 40 | (d) PDF ve Excel ekranla aynı: yeni rapor ve süzgeçli üç rapor — satır
+öldü 13 / 13
+
+[kanit] f-mut-mi2d-UTC: BELİRSİZ (özet satırı tanınmadı) · çıkış 0 · özet yok · commit 18b0a94 +1 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4

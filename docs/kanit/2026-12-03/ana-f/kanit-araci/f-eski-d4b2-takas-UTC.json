@@ -1,0 +1,63 @@
+{
+  "ad": "f-eski-d4b2-takas-UTC",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 --test-timeout=240000 test/devir-d4b2-takas.test.mjs",
+  "commit": "0dbe74ab7828bb1a9594dd584f78e4043d1f968f",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 6,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T02:40:19.813Z",
+  "sure_sn": 1.2,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 6,
+    "gecen": 0,
+    "basarisiz": 6,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 6 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4b tur 2 — 002 canlı takas (yeniden başlatma yok), iki şirkette yalnız seçilen › 002 devredilir: arşiv yerinde ve kayıtlı, canlı = doğrulanan yeni yıl kopyası (bayt bayt), devir.years, Devir Raporu kalıcı (plan ↔ ölçüm), denetim izi; 001 aynen; Mutabakat iki dosyada yeşil",
+      "konum": "test/devir-d4b2-takas.test.mjs:37:3",
+      "hata": "takas yok (eski kod) (beklenen true, gelen false)"
+    },
+    {
+      "ad": "D4b tur 2 — 001: hazırlık + yeniden başlatma (ortak katman canlıdan; kip yeniden başlatmaya kadar açık) › 001 devri: hazırlık + arşiv + kayıt yeniden başlatmadan ÖNCE; bekleyişte yazma 503 (dört alan), ortak katman yazımı açık; açılışta yeni yıl, kayıt, Mutabakat, iz; geri yükleme bildirimi yok",
+      "konum": "test/devir-d4b2-takas.test.mjs:105:3",
+      "hata": "takas yok (eski kod) (beklenen true, gelen false)"
+    },
+    {
+      "ad": "D4b tur 2 — takas şartı ve başlatma redleri (canlı aynen) › bekleyen değişmez kırmızıyken (açık kalem — D4a TUR 2) takas YAPILMAZ: Devir Denetimi Tutmadı, kopyalar silindi, arşiv / kayıt / hazırlık yok",
+      "konum": "test/devir-d4b2-takas.test.mjs:173:3",
+      "hata": "takas yok (eski kod) (beklenen true, gelen false)"
+    },
+    {
+      "ad": "D4b tur 2 — takas şartı ve başlatma redleri (canlı aynen) › başlatma redleri: hesabı atanmamış 102.00 bakiyesi; 001'de bekleyen geri yükleme — 409, dört alan, yedek alınmaz, bakım açılmaz",
+      "konum": "test/devir-d4b2-takas.test.mjs:194:3",
+      "hata": "takas yok (eski kod) (beklenen true, gelen false)"
+    },
+    {
+      "ad": "D4b tur 2 — BM-D4B1 (1): K'den sonra ters kaydedilmiş ≤K fiş (ölçüldü → ön denetimin yeni DURDURUR maddesi) › Aralık fişi Ocak'ta ters kaydedildiyse devir (kuru koşu da, takas da) BAŞLAMAZ — 409, dört alanlı neden; Aralık içinde ters kaydedilen fiş devri durdurmaz",
+      "konum": "test/devir-d4b2-takas.test.mjs:225:3",
+      "hata": "/api/admin/devir/uygula-dene: 200 {\"id\":\"uygula-b168b494-bf02-44de-bc5e-3f3a1e26b026\",\"company\":\"sirket-001\",\"cutoff\":\"2026-12-31\",\"option\":\"borc-alacak\",\"state\":\"running\",\"asama\":\"basladi\",\"runId\":\"devir-2026-cebc0182\",\"startedAt\":\"2027-01-05T07:00:00.000Z\",\"finishedAt\":\"\",\"yedek\":\"\",\"canli\":{\"once\":\"\",\"sonra\":\"\",\"ayni\":null}} · 200 !== 409 (beklenen 409, gelen 200)"
+    },
+    {
+      "ad": "D4b tur 2 — aynı anda ikinci devir, bakımdaki şirket (dört alanlı ileti) › 002'nin takası sürerken: 001'e devir isteği 503 (bakım — ortak katman), 002'ye yazma 503 dört alan; bitince ikisi de serbest",
+      "konum": "test/devir-d4b2-takas.test.mjs:253:3",
+      "hata": "takas yok (eski kod) (beklenen true, gelen false)"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-f/kanit/2026-12-03/f-eski-d4b2-takas-UTC.log",
+  "klasor": "/dev/shm/f-eski-d4b2",
+  "ham_cikti_sha256": "9d3f9219850e2ac6e08934f973c5e0a62dae87f210ffa71cec5de1fc569e5984",
+  "ham_cikti_bayt": 10187
+}

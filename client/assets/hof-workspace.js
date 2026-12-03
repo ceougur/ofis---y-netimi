@@ -713,9 +713,8 @@
       if (custom.from > custom.to) return "Başlangıç tarihi bitiş tarihinden sonra olamaz.";
       return "";
     };
-    rangeBox.addEventListener("change", event => {
-      const input = event.target.closest("input");
-      if (!input) return;
+    // 2.5.2 BKT-1 (kullanıcı 30.11.2026; komşu taraması): elle yazılırken ara yıllarda (0002, 0020, 0202) Kasa istenmez — tam tarihte, Enter'da ya da kutudan çıkınca.
+    HOF.dateEntry(rangeBox, "input[data-from], input[data-to]", input => {
       custom[input.matches("[data-from]") ? "from" : "to"] = input.value;
       load();
     });

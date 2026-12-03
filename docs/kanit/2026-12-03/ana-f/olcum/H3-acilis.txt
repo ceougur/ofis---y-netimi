@@ -1,0 +1,6 @@
+=== açılış önce / sonra · 001 · 06:09:52 · yük 1.70 1.27 1.24
+ısınma (sonra; göç yok — (f) şema sürümünü değiştirmez): {"yukBasta":"1.70 1.27 1.24 1/140 26228","acilisMs":[23033,22948],"bekleyenHazirlik":null,"yukSonda":"1.49 1.27 1.25 1/142 26306"}
+once: {"yukBasta":"1.61 1.30 1.26 1/142 26315","acilisMs":[24680,25266],"bekleyenHazirlik":null,"yukSonda":"1.26 1.25 1.24 1/138 26349"}
+sonra: {"yukBasta":"1.26 1.25 1.24 1/138 26358","acilisMs":[23696,22631],"bekleyenHazirlik":null,"yukSonda":"1.32 1.26 1.25 1/142 26410"}
+once: {"yukBasta":"1.32 1.26 1.25 1/142 26419","acilisMs":[23226,23039],"bekleyenHazirlik":null,"yukSonda":"1.23 1.24 1.24 1/138 26440"}
+sonra: {"yukBasta":"1.23 1.24 1.24 1/138 26449","acilisMs":[22207,22672],"bekleyenHazirlik":null,"yukSonda":"1.35 1.26 1.24 1/148 26644"}

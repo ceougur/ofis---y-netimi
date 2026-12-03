@@ -118,7 +118,9 @@
   // çiziliyordu: kutuya tıklayıp yazmaya başlayan kullanıcının tuşları boşa gidiyor, yazdığı metin siliniyordu (zorla: test/e2e/banka-210-arama-yaris.mjs).
   // 2.5.0 birleşik tur 6 (banka-210 incelemesinin ek bulgusu): POS süzgeci (data-pos-filter), Rapor Merkezi parametreleri (data-param) ve Gelen e-Faturalar tarih
   // alanları (data-inbox-from / -to) da listede — yoksa arka plan yenilemesinde odak BODY'ye düşüyordu.
-  const FOCUS_KEYS = ["data-filter", "data-q", "data-mv", "data-pos-filter", "data-param", "data-inbox-from", "data-inbox-to", "data-pick", "data-rc-search", "data-field", "data-range", "data-open-account", "data-open-plan", "data-case-action", "data-case-collect", "data-action", "data-act", "data-pulse", "data-pulse-go", "data-composer", "data-body", "data-current", "data-opt", "name", "id", "aria-label"];
+  const FOCUS_KEYS = ["data-filter", "data-q", "data-mv", "data-pos-filter", "data-param", "data-inbox-from", "data-inbox-to", "data-pick", "data-rc-search", "data-field", "data-range", "data-open-account", "data-open-plan", "data-case-action", "data-case-collect", "data-action", "data-act", "data-pulse", "data-pulse-go", "data-composer", "data-body", "data-current", "data-opt", "data-group-toggle", "name", "id", "aria-label"];
+  // 2.5.2 BKT-1 (UI/UX 2.5.1 DÜŞÜK): Cari → Grup Özeti'nin ▸ düğmesi (data-group-toggle) aria-label'ını açılınca değiştirir ("göster" → "gizle"); anahtar
+  // aria-label'a düşünce Space'ten sonraki yeniden çizimde odak bulunamıyor, BODY'ye düşüyordu.
   const TEXT_INPUT = /^(text|search|tel|email|url|number|password|date|datetime-local|month)?$/;
   // Birincil anahtar (eski davranış): ilk bulunan FOCUS_KEYS niteliği.
   const primaryFocusKey = node => {
@@ -250,6 +252,58 @@
         for (const child of after) parent.appendChild(child);
       }
     });
+  };
+
+  // ---------- Tarih kutusuna elle yazım (2.5.2 BKT-1; kullanıcı 30.11.2026: "TARİH PENCERESİNE TARİH GİRİŞİ YAPILAMIYOR … YILI YAZARKEN BAŞA ATLIYOR") ----------
+  // Chromium tarih kutusu yıl yazılırken HER hanede "change" verir (0002 → 0020 → 0202 → 2026); dolu kutunun üstüne yazarken her bölümde. O "change"te pencereyi /
+  // listeyi yeniden çizen ya da istek gönderen ekranda kutu yeniden kuruluyor (yazılan kayboluyor, imleç ilk bölüme düşüyor) ya da sunucuya ara yıllı istekler gidiyordu.
+  // HOF.fullDate: makul TAM tarih (YYYY-AA-GG, yıl 1900–2999). HOF.dateEntry(kök, seçici, uygula): kökteki tarih kutularında değer tam ve makulse (ya da gerçekten
+  // boşaltıldıysa — yarım yazım boş sayılmaz) son tuştan `wait` ms sonra (takvimden seçimde hemen) uygula(kutu); ara değerlerde hiçbir şey yapılmaz; Enter ya da kutudan çıkınca (odak yeni
+  // yerine oturduktan sonra) beklemeden — yalnız kutu o arada değiştiyse. Dönen nesnenin owns(öğe) işlevi ekranın kendi "change" işleyicisinde bu kutuları atlamak içindir.
+  // Uygula pencereyi yeniden çizecekse odaktaki kutunun satırı korunmalıdır (HOF.swapKeeping) — yoksa Enter / zaman aşımı yine kutuyu yeniden kurar.
+  HOF.fullDate = value => /^(19|2\d)\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(String(value ?? ""));
+  HOF.dateEntry = (root, selector, apply, { wait = 700 } = {}) => {
+    const pick = event => {
+      const node = event.target;
+      return node?.matches?.(selector) && node.type === "date" ? node : null;
+    };
+    // Uygulanır değer: makul tam tarih ya da gerçekten boş kutu. Yarım yazım (değer "" + badInput) ve ara yıl (0202-…) hiçbir yolla uygulanmaz — ekran son
+    // uygulanan değerle kalır (Enter / çıkışta da).
+    const settled = input => (input.value ? HOF.fullDate(input.value) : !input.validity?.badInput);
+    const changed = new WeakSet();
+    let timer = 0;
+    const run = input => {
+      clearTimeout(timer);
+      timer = 0;
+      if (!changed.has(input) || !settled(input)) return;
+      changed.delete(input);
+      if (input.isConnected) apply(input);
+    };
+    // Klavyeyle yazım mı, takvimden seçim mi: takvim penceresi kutuya tuş göndermez — son tuştan bu yana `wait` geçmişse "change" takvimdendir ve bekletilmez
+    // (önceki gibi hemen uygulanır); yazımda son tuştan `wait` ms sonra.
+    let keyAt = 0;
+    root.addEventListener("change", event => {
+      const input = pick(event);
+      if (!input) return;
+      changed.add(input);
+      clearTimeout(timer);
+      timer = 0;
+      if (!settled(input)) return;
+      if (Date.now() - keyAt > wait) run(input);
+      else timer = setTimeout(() => run(input), wait);
+    });
+    root.addEventListener("keydown", event => {
+      const input = pick(event);
+      if (!input) return;
+      if (event.key === "Enter") run(input);
+      else if (event.key !== "Tab" && event.key !== "Shift") keyAt = Date.now();
+    });
+    // focusout sırasında odak henüz yeni yerinde değildir (activeElement BODY): uygulama, yeni odaklanan öğe yerine oturduktan sonra (yeniden çizim onu korusun).
+    root.addEventListener("focusout", event => {
+      const input = pick(event);
+      if (input && changed.has(input)) setTimeout(() => run(input), 0);
+    });
+    return { owns: node => Boolean(node?.matches?.(selector)) && node.type === "date" };
   };
 
   // ---------- Form taslağı (2.4.3, kullanıcı kararı 17.10.2026: "Form state yönetimini izole hale getir; dosya/resim yükleme formun
@@ -888,6 +942,18 @@
   // Uzun bildirim kalıcı olduğu için SONRADAN açılan pencerenin (ör. iletinin söylediği × → "silinsin mi?" sorusu, Şüpheliden Çıkar formu) düğmelerini örtmemeli:
   // bildirim, göründüğü andaki pencere derinliğini taşır; daha derin bir pencere açıkken gizlenir (is-behind), o pencere kapanınca yeniden görünür.
   let modalDepth = () => 0;
+  // 2.5.2 BKT-1 (aday dar kontrolü DÜŞÜK (3)): telefonda (dar ekran) pencere ekranı kaplar; altta duran uzun bildirim kart satırlarının düğmelerini örtüyordu.
+  // Görünen uzun bildirimlerin yüksekliği --hof-toast-space'e yazılır: dar ekranda pencerenin içeriği o kadar yukarı kaydırılabilir (hof-ui.css padding +
+  // scroll-padding) ve bildirim çıktığında altında kalan odaktaki düğme bildirimin üstüne kaydırılır.
+  const longToastSpace = () => {
+    const host = document.getElementById("hof-toasts");
+    const shown = host ? [...host.querySelectorAll(".hof-toast-long:not(.is-behind)")] : [];
+    const top = shown.length ? Math.min(...shown.map(item => item.getBoundingClientRect().top)) : innerHeight;
+    const space = Math.max(0, Math.round(innerHeight - top));
+    document.documentElement.style.setProperty("--hof-toast-space", `${space}px`);
+    const active = document.activeElement;
+    if (space && active?.closest?.(".hof-modal") && active.getBoundingClientRect().bottom > top) active.scrollIntoView({ block: "nearest" });
+  };
   const syncLongToasts = () => {
     const host = document.getElementById("hof-toasts");
     if (!host) return;
@@ -897,7 +963,12 @@
       item.hofDepth = Math.min(item.hofDepth ?? depth, depth);
       item.classList.toggle("is-behind", depth > item.hofDepth);
     }
+    requestAnimationFrame(longToastSpace);
   };
+  // 2.5.2 BKT-1 (aday dar kontrolü DÜŞÜK (4)): pencere açıkken Tab pencerenin içinde döner; görünen uzun bildirimin düğmeleri (Kopyala, ×) bu döngüye katılır —
+  // kart açıkken bildirim klavyeyle kapatılabilsin. Tab yalnız sınırlarda yönlendirilir (pencerenin son öğesi → bildirim → pencerenin ilk öğesi); içeride (ör. tarih
+  // kutusunun bölümleri) tarayıcının kendi Tab'ı.
+  const longToastStops = () => [...document.querySelectorAll("#hof-toasts .hof-toast-long:not(.is-behind) button")].filter(item => !item.disabled && item.offsetParent !== null);
   HOF.toast = (message, { type = "info", action, timeout = 3600 } = {}) => {
     const host = toastHost();
     const long = HOF.isLongToast(message, type);
@@ -906,6 +977,12 @@
     const twin = !action && [...host.children].find(item => item.hofKey === sameKey && !item.hofLeaving);
     if (twin) {
       twin.hofRepeat(duration);
+      // 2.5.2 BKT-1 (aday dar kontrolü ORTA-2 = S-DKA-2): aynı ret ikinci kez (ör. kart kapatılıp yeniden açılınca) gelince gizli (is-behind) kalan uzun bildirim
+      // yalnız sayacını artırıyordu — görünen bildirim 0. İkizin pencere derinliği bugünkü derinliğe çekilir, gizleme yeniden hesaplanır.
+      if (twin.classList.contains("hof-toast-long")) {
+        twin.hofDepth = modalDepth();
+        syncLongToasts();
+      }
       return twin;
     }
     const node = HOF.el("div", { class: `hof-toast hof-toast-${type}${long ? " hof-toast-long" : ""}` });
@@ -947,13 +1024,20 @@
       node.appendChild(copy);
     }
     const close = HOF.el("button", { type: "button", class: "hof-toast-close", "aria-label": "Bildirimi kapat", text: "×" });
-    close.onclick = () => node.remove();
+    close.onclick = () => {
+      // Klavyeyle (Tab) bildirime gelinmişse odak geldiği yere döner — × kalkınca odak BODY'ye düşüp pencerenin dışına kaçmasın.
+      const back = node.contains(document.activeElement) ? node.hofReturn : null;
+      node.remove();
+      if (long) syncLongToasts();
+      if (back?.isConnected) back.focus({ preventScroll: true });
+    };
     node.appendChild(close);
     host.appendChild(node);
     if (long) {
       node.hofDepth = modalDepth();
       const longs = [...host.children].filter(item => item.classList.contains("hof-toast-long"));
       while (longs.length > LONG_TOAST_MAX) longs.shift().remove();
+      syncLongToasts();
     }
     // En fazla 4 bildirim görünür; eskisi kapanır.
     while (host.children.length > 4) host.firstElementChild.remove();
@@ -1173,10 +1257,23 @@
         if (!items.length) return;
         const first = items[0];
         const last = items[items.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
+        // 2.5.2 BKT-1 (DÜŞÜK (4)): görünen uzun bildirimin düğmeleri döngüde pencerenin son öğesinden sonra (longToastStops).
+        const stops = longToastStops();
+        const active = document.activeElement;
+        const into = target => {
+          event.preventDefault();
+          const toast = target.closest(".hof-toast");
+          if (toast && !toast.contains(active)) toast.hofReturn = active;
+          target.focus();
+        };
+        if (stops.length && !event.shiftKey && active === last) into(stops[0]);
+        else if (stops.length && event.shiftKey && active === first) into(stops[stops.length - 1]);
+        else if (stops.length && !event.shiftKey && active === stops[stops.length - 1]) into(first);
+        else if (stops.length && event.shiftKey && active === stops[0]) into(last);
+        else if (event.shiftKey && active === first) {
           event.preventDefault();
           last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
+        } else if (!event.shiftKey && active === last) {
           event.preventDefault();
           first.focus();
         }

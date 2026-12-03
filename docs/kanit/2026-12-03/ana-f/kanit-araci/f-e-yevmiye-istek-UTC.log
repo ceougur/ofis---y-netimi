@@ -1,0 +1,61 @@
+(node:22264) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+    [istek +962 ms · giriş] /api/events?hofCompany=sirket-001&hofPage=dataset://ofis
+
+■ tur 1: Hesap Planı Mizanı (hesap-mizani)
+    aç +1225 ms
+    [istek +1273 ms · hesap-mizani] /api/workspace/report-center/hesap-mizani?from=2026-01-01&to=2026-12-31&hofCompany=sirket-001&hofPage=dataset://ofis
+    açıldı (settle) +1602 ms
+    başlangıç: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0 · +4365 ms
+    bitiş: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0 · +7153 ms
+    canlı olaylar (bu turda): yok
+    [istek +7190 ms · Hesap Planı Mizanı Ön İzle] /api/workspace/report-center/hesap-mizani?from=2026-06-01&to=2026-06-20&hofCompany=sirket-001&hofPage=dataset://ofis
+
+■ tur 2: Yevmiye Defteri (yevmiye)
+    aç +7529 ms
+    [istek +7891 ms · yevmiye] /api/workspace/report-center/yevmiye?from=2026-01-01&to=2026-12-31&hofCompany=sirket-001&hofPage=dataset://ofis
+    açıldı (settle) +8232 ms
+    başlangıç: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0 · +11004 ms
+    bitiş: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0 · +13795 ms
+    canlı olaylar (bu turda): yok
+    [istek +13816 ms · Yevmiye Defteri Ön İzle] /api/workspace/report-center/yevmiye?from=2026-06-01&to=2026-06-20&hofCompany=sirket-001&hofPage=dataset://ofis
+
+■ tur 3: Yevmiye Defteri (yevmiye)
+    aç +14207 ms
+    [istek +14533 ms · yevmiye] /api/workspace/report-center/yevmiye?from=2026-06-01&to=2026-06-20&hofCompany=sirket-001&hofPage=dataset://ofis
+    açıldı (settle) +14854 ms
+    başlangıç: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0 · +17598 ms
+    bitiş: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0 · +20394 ms
+    canlı olaylar (bu turda): yok
+    [istek +20418 ms · Yevmiye Defteri Ön İzle] /api/workspace/report-center/yevmiye?from=2026-06-01&to=2026-06-20&hofCompany=sirket-001&hofPage=dataset://ofis
+
+■ tur 4: Kasa Hareketleri (kasa-hareketleri)
+    aç +20740 ms
+    [istek +21074 ms · kasa-hareketleri] /api/workspace/report-center/kasa-hareketleri?from=2026-01-01&to=2026-12-31&hofCompany=sirket-001&hofPage=dataset://ofis
+    açıldı (settle) +21400 ms
+    başlangıç: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0 · +24168 ms
+    bitiş: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0 · +26970 ms
+    canlı olaylar (bu turda): yok
+    [istek +26994 ms · Kasa Hareketleri Ön İzle] /api/workspace/report-center/kasa-hareketleri?from=2026-06-01&to=2026-06-20&hofCompany=sirket-001&hofPage=dataset://ofis
+
+■ tur 5: Yevmiye Defteri (yevmiye)
+    aç +27372 ms
+    [istek +27707 ms · yevmiye] /api/workspace/report-center/yevmiye?from=2026-06-01&to=2026-06-20&hofCompany=sirket-001&hofPage=dataset://ofis
+    açıldı (settle) +28027 ms
+    başlangıç: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0 · +30824 ms
+    bitiş: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0 · +33601 ms
+    canlı olaylar (bu turda): yok
+    [istek +33653 ms · Yevmiye Defteri Ön İzle] /api/workspace/report-center/yevmiye?from=2026-06-01&to=2026-06-20&hofCompany=sirket-001&hofPage=dataset://ofis
+
+■ tur 6: Defter Mutabakatı (YOK)
+
+■ tur 7: Yevmiye Defteri (yevmiye)
+    aç +33974 ms
+    [istek +34308 ms · yevmiye] /api/workspace/report-center/yevmiye?from=2026-06-01&to=2026-06-20&hofCompany=sirket-001&hofPage=dataset://ofis
+    açıldı (settle) +34650 ms
+    başlangıç: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0 · +37376 ms
+    bitiş: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0 · +40097 ms
+    canlı olaylar (bu turda): yok
+    [istek +40141 ms · Yevmiye Defteri Ön İzle] /api/workspace/report-center/yevmiye?from=2026-06-01&to=2026-06-20&hofCompany=sirket-001&hofPage=dataset://ofis
+
+sayfa hatası: yok

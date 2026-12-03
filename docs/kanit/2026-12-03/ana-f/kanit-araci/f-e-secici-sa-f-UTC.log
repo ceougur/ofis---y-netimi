@@ -1,0 +1,14 @@
+(node:23106) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+■ A. Cari Mizanı — Bu Yıl açık; 10.06–15.06 YAZILIR, Ön İzle'ye BASILMADAN Cari Türü değiştirilir
+  açılış kutuları {"from":"2026-01-01","to":"2026-12-31"}
+  yazıldı: başlangıç 2026-06-10 (odak true), bitiş 2026-06-15 (odak true) · kutular {"from":"2026-06-10","to":"2026-06-15"}
+  Cari Türü = Müşteriler seçildi → giden istek(ler): +6009 ms mizan 2026-01-01..2026-12-31 · kutular şimdi {"from":"2026-01-01","to":"2026-12-31"} · kapsam "01.01.2026 – 31.12.2026 · Müşteri"
+■ B. Cari Bazında Tahsilat — aynı yol, Grup seçicisiyle (yalnız yeni kod)
+  → giden istek(ler): +11819 ms cari-tahsilat 2026-01-01..2026-12-31 grup=__none · kutular {"from":"2026-01-01","to":"2026-12-31"}
+■ C. Kasa Hareketleri — Başlangıç yazılırken 4. rakamdan sonra canlı eşitleme (live:resync — sunucunun 5–6 dakikalık bağlantı yenilemesi) ZORLA yayılır (ders 20)
+  sonuç: değer 2026-06-01 (beklenen 2026-06-01) · odak kutuda · yazım sırasında giden istek(ler): +14578 ms kasa-hareketleri 2026-01-01..2026-12-31
+■ C. Kasa Hareketleri — Başlangıç yazılırken 4. rakamdan sonra başka bilgisayarın kasa değişikliği (ledger:changed) ZORLA yayılır (ders 20)
+  sonuç: değer 2026-06-01 (beklenen 2026-06-01) · odak kutuda · yazım sırasında giden istek(ler): +20079 ms kasa-hareketleri 2026-01-01..2026-12-31
+
+sayfa hatası: yok

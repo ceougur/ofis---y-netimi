@@ -1,0 +1,209 @@
+(node:15916) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Rapor Merkezi: tarih aralıklı 51 rapor; grup süzgeçli: Cari Bazında Tahsilat, Taksit Tahsilatları
+
+■ 1. Grup Bazında Tahsilat ve Gecikme — 10.06.2026 – 15.06.2026 elle yazılır, Ön İzle; TOPLAM'lar elle beklenenle
+  ✓ raporlar katalogda: grup true, cari tahsilat true, taksit tahsilatları true
+  ✓ Grup Bazında · Başlangıç 10.06.2026: değer 2026-06-10 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Grup Bazında · Bitiş 15.06.2026: değer 2026-06-15 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Ön İzle isteği yazılan aralıkla: 2026-06-10..2026-06-15
+  ✓ sonuçtan sonra kutular: 2026-06-10 / 2026-06-15
+  ✓ kapsam satırı: 10.06.2026 – 15.06.2026 · Tüm cariler · aktif ve pasif · Net Bakiye: artı borçlu, eksi alacaklı · carinin bugünkü grubuna göre
+  ✓ A Grubu 900 (1. Sınıf 500 + 2. Sınıf 400): ₺900,00 / ₺500,00 / ₺400,00
+  ✓ B Grubu 0 (Can'ın 70'i 02.06'da), Grupsuz 0: ₺0,00 / ₺0,00
+  ✓ TOPLAM 900 = Nakit 0 + POS 200 + Havale 300 + Çek 400 + Senet 0: ["TOPLAM","5","₺1.380,00","₺2.700,00","₺700,00","1","₺700,00","₺900,00","₺0,00","₺200,00","₺300,00","₺400,00","₺0,00"]
+  ✓ Grup Bazında (ikinci aralık) · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Grup Bazında (ikinci aralık) · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ 01.06–20.06: TOPLAM Tahsilat ₺1.570,00 (beklenen 1.570), B Grubu 70
+
+■ 2. Cari Bazında Tahsilat — Bu Yıl → tarihler elle yazılır, Ön İzle'ye BASILMADAN Grup seçilir (GÖZLEM) → Ön İzle → Alt Grup
+  ✓ Cari Bazında · Başlangıç 10.06.2026: değer 2026-06-10 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Cari Bazında · Bitiş 15.06.2026: değer 2026-06-15 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  GÖZLEM — Bu Yıl (2026-01-01 / 2026-12-31) açıkken 10.06–15.06 YAZILDI, Ön İzle'ye basılmadan Grup = A Grubu seçildi: giden istek 2026-01-01..2026-12-31 grup=group-d5 · kutular şimdi 2026-01-01 / 2026-12-31 (yazılan GİTTİ — kutular eski döneme döndü) · kapsam "01.01.2026 – 31.12.2026 · Tüm cariler · Grup: A Grubu" · TOPLAM 1500 (yazılan aralık uygulansaydı 900, Bu Yıl ile 1.500)
+  ✓ Cari Bazında (Grup A) · Başlangıç 10.06.2026: değer 2026-06-10 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Cari Bazında (Grup A) · Bitiş 15.06.2026: değer 2026-06-15 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Ön İzle isteği aralık + grup: 2026-06-10..2026-06-15 grup=group-d5
+  ✓ A Grubu 10.06–15.06 TOPLAM 900 (beklenen 900 = Ela POS 200 + Elif taksit 300 + Ece çek 400)
+  ✓ Alt Grup 1. Sınıf: TOPLAM 500 (beklenen 500), kutular 2026-06-10 / 2026-06-15, istek 2026-06-10..2026-06-15 grup=group-d5 alt=group-70
+
+■ 3. Taksit Tahsilatları — Grup A, 10.06–15.06 elle
+  ✓ Taksit Tahsilatları (Grup A) · Başlangıç 10.06.2026: değer 2026-06-10 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Taksit Tahsilatları (Grup A) · Bitiş 15.06.2026: değer 2026-06-15 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ tek satır Elif 300: [["15.06.2026","1","Elif Öğrenci","Elif Öğrenci","","Tahsilat","Nakit / havale","₺300,00","","Ofis yöneticisi"]]
+  ✓ sonuçtan sonra kutular: 2026-06-10 / 2026-06-15
+
+■ 4. Tarih aralıklı BÜTÜN raporlar (51): 01.06.2026 – 20.06.2026 elle, Ön İzle
+  ✓ Cari Mizanı · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Cari Mizanı · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Cari Mizanı: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ Cari Ekstre · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Cari Ekstre · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Cari Ekstre: cari gerekli — istek gitmedi (beklenen), kutular 2026-06-01 / 2026-06-20
+  ✓ Tüm Cari Hareketleri · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Tüm Cari Hareketleri · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Tüm Cari Hareketleri: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ Cari Bazında Tahsilat · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Cari Bazında Tahsilat · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Cari Bazında Tahsilat: Ön İzle isteği 2026-06-01..2026-06-20 grup=group-d5 alt=group-70 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ Grup Bazında Tahsilat ve Gecikme · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Grup Bazında Tahsilat ve Gecikme · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Grup Bazında Tahsilat ve Gecikme: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ Şüpheli Alacaklar · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Şüpheli Alacaklar · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Şüpheli Alacaklar: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ Kasa Hareketleri · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Kasa Hareketleri · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Kasa Hareketleri: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ Günlük Kasa Özeti · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Günlük Kasa Özeti · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Günlük Kasa Özeti: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ Gelir / Gider Kaynağa Göre · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Gelir / Gider Kaynağa Göre · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Gelir / Gider Kaynağa Göre: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ Aylık Kasa Özeti · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Aylık Kasa Özeti · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Aylık Kasa Özeti: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ Stok Hareketleri · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Stok Hareketleri · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Stok Hareketleri: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ Stok Hareket Özeti (envanter) · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Stok Hareket Özeti (envanter) · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Stok Hareket Özeti (envanter): Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ Satış Faturaları · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Satış Faturaları · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Satış Faturaları: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ Alış Faturaları · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Alış Faturaları · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Alış Faturaları: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ İade Faturaları · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ İade Faturaları · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ İade Faturaları: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ KDV Özeti (Beyanname Hazırlığı) · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ KDV Özeti (Beyanname Hazırlığı) · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ KDV Özeti (Beyanname Hazırlığı): Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ Ba-Bs Formu · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Ba-Bs Formu · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Ba-Bs Formu: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ Ürün Bazında Satış ve Kârlılık · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Ürün Bazında Satış ve Kârlılık · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Ürün Bazında Satış ve Kârlılık: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ Cari Bazında Satış ve Alış · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Cari Bazında Satış ve Alış · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Cari Bazında Satış ve Alış: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ Gider Raporu (Türüne Göre) · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Gider Raporu (Türüne Göre) · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Gider Raporu (Türüne Göre): Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ Stopaj ve Tevkifat Özeti · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Stopaj ve Tevkifat Özeti · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Stopaj ve Tevkifat Özeti: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ Çek / Senet Portföyü · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Çek / Senet Portföyü · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Çek / Senet Portföyü: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ Çek / Senet Hareketleri · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Çek / Senet Hareketleri · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Çek / Senet Hareketleri: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ Taksit Vade Listesi · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Taksit Vade Listesi · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Taksit Vade Listesi: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ Taksit Tahsilat Performansı · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Taksit Tahsilat Performansı · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Taksit Tahsilat Performansı: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ Taksit Tahsilatları · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Taksit Tahsilatları · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Taksit Tahsilatları: Ön İzle isteği 2026-06-01..2026-06-20 grup=group-d5 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ Banka Bakiye Raporu · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Banka Bakiye Raporu · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Banka Bakiye Raporu: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ Banka Hareket Raporu · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Banka Hareket Raporu · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Banka Hareket Raporu: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ Banka Masraf Raporu · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Banka Masraf Raporu · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Banka Masraf Raporu: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ Alt Hesap Mizanı · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Alt Hesap Mizanı · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Alt Hesap Mizanı: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ POS Ödeme Takvimi · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ POS Ödeme Takvimi · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ POS Ödeme Takvimi: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ Faturası Beklenen Komisyonlar · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Faturası Beklenen Komisyonlar · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Faturası Beklenen Komisyonlar: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+(node:15916) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ POS Satış Raporu · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ POS Satış Raporu · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+(node:15916) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ POS Satış Raporu: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+(node:15916) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ POS Komisyon Raporu · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ POS Komisyon Raporu · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ POS Komisyon Raporu: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+(node:15916) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ Günlük Banka Raporu · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Günlük Banka Raporu · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Günlük Banka Raporu: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ Aylık Banka Raporu · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Aylık Banka Raporu · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Aylık Banka Raporu: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ Banka Bazında Bakiye · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Banka Bazında Bakiye · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Banka Bazında Bakiye: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ Para Birimi Bazında Bakiye · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Para Birimi Bazında Bakiye · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+(node:15916) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ Para Birimi Bazında Bakiye: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ Bankalar Arası Transfer Raporu · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Bankalar Arası Transfer Raporu · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Bankalar Arası Transfer Raporu: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ Kasa ve Banka Transfer Raporu · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Kasa ve Banka Transfer Raporu · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Kasa ve Banka Transfer Raporu: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ Cari ve Banka Hareketleri · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Cari ve Banka Hareketleri · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Cari ve Banka Hareketleri: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ Fatura ve Banka Hareketleri · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Fatura ve Banka Hareketleri · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Fatura ve Banka Hareketleri: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+(node:15916) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ Taksit ve Banka Hareketleri · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Taksit ve Banka Hareketleri · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Taksit ve Banka Hareketleri: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ Banka ve POS Hareketleri · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Banka ve POS Hareketleri · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Banka ve POS Hareketleri: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ Banka Nakit Akış Raporu · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Banka Nakit Akış Raporu · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Banka Nakit Akış Raporu: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ Hesap Planı Mizanı · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Hesap Planı Mizanı · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Hesap Planı Mizanı: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ Yevmiye Defteri · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✗ Yevmiye Defteri · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 1 · yeni hata bildirimi 0
+  ✓ Yevmiye Defteri: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ Kayıt Tahsilatları · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Kayıt Tahsilatları · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Kayıt Tahsilatları: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ Kayıt Notları · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Kayıt Notları · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Kayıt Notları: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ Belgeler · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Belgeler · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ Belgeler: Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+  ✓ İşlem Geçmişi (denetim kaydı) · Başlangıç 01.06.2026: değer 2026-06-01 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ İşlem Geçmişi (denetim kaydı) · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 0 · yeni hata bildirimi 0
+  ✓ İşlem Geçmişi (denetim kaydı): Ön İzle isteği 2026-06-01..2026-06-20 · sonuçtan sonra kutular 2026-06-01 / 2026-06-20
+GÖZLEM (yaz → Ön İzle'siz Grup seç): istek ESKİ dönemle; kutularda yazılan GİTTİ; TOPLAM 1500
+  ✓ sayfa hatası: yok
+
+176 geçti, 1 kaldı
+
+[kanit] başarısız testler (1):
+  ✖ Yevmiye Defteri · Bitiş 20.06.2026: değer 2026-06-20 · odak kutuda · 0 yıllı istek 0 · yazarken rapor isteği 1 · yeni hata bildirimi 0
+
+[kanit] f-e-tarih-rm-UTC: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 176/177 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit 18b0a94 +1 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4
