@@ -1,0 +1,311 @@
+{
+ "adim_farklari": [],
+ "bekleyen_olay": 0,
+ "bugun_dal": "A",
+ "dal": "A",
+ "degismezler": {
+  "kahin_mizan_toplam_sifir": true,
+  "program_her_adimda_dengeli": true,
+  "program_her_adimda_mutabakat": true,
+  "program_mizan_toplam_sifir": true,
+  "program_mutabakat_testi": true
+ },
+ "etiketler": {
+  "F06-FINANSMAN-251": {
+   "dayanak": "kitap F-06 / M14 'finansman türü 780'; Ç7b tasarım notu §9 B-1 (BAŞ MİMAR KARARI 19.11 04:03) B-1 = B: '780 türü ve tanınmayan türün 770.90'ı 2.5.1' — programın gider türü listesinde finansman yok, 770'e düşer",
+   "is": "2.5.1 (Ç7b B-1; iş listesi B)"
+  },
+  "SURUCU-CARI-ACILIS-YOLU": {
+   "dayanak": "SÜRÜCÜ YOLU (karar değil): programda cari açılışı yalnız cari açılırken (routes/accounts.mjs POST openingBalance); sürücü cariyi açılış olayından ÖNCE başka olayla açmak zorunda kaldıysa açılış Borç / Alacak Yaz satırıdır (602.90 / 770.90)",
+   "is": "sürücü sınırı (eşleme)"
+  }
+ },
+ "olay_durumlari": {
+  "api_yok": 1,
+  "rapor": 4,
+  "red": 1,
+  "yapildi": 28
+ },
+ "oz_denetim": {
+  "raporlar_ayni": true,
+  "redler_ayni": true
+ },
+ "ozet": {
+  "AYNI": 30,
+  "K": 0,
+  "OLCULEMEDI": 0,
+  "P": 0,
+  "R": 0,
+  "SINIFLANMADI": 0,
+  "SUSMA": 0,
+  "U": 0,
+  "adim_sinifsiz": 0,
+  "adim_susma": 0,
+  "ara_susma": 0
+ },
+ "raporlar": {
+  "bd190": {
+   "dosya": "canli",
+   "ozet": {
+    "AYNI": 0,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0
+   },
+   "satirlar": [],
+   "tur": "buyuk_defter",
+   "uygulanmadi": "Büyük Defter (Ç6) yok"
+  },
+  "bil": {
+   "dosya": "canli",
+   "ozet": {
+    "AYNI": 8,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0
+   },
+   "program_dengeli": true,
+   "satirlar": [
+    {
+     "alan": "ana",
+     "anahtar": "102",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ana",
+     "anahtar": "120",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ana",
+     "anahtar": "320",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ana",
+     "anahtar": "360",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ana",
+     "anahtar": "519",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "alt",
+     "anahtar": "102.B1",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "cari",
+     "anahtar": "C1",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "cari",
+     "anahtar": "T1",
+     "sinif": "AYNI"
+    }
+   ],
+   "tur": "bilanco",
+   "uygulanmadi": "Bilanço (Ç6): kalemler, hesaplanmış Dönem Net Kârı, ters bakiye, Kesin Değil yok — yalnız 1–5 sınıfı hesap bakiyeleri karşılaştırıldı"
+  },
+  "gt": {
+   "dosya": "canli",
+   "ozet": {
+    "AYNI": 2,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0
+   },
+   "satirlar": [
+    {
+     "alan": "ana",
+     "anahtar": "600",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ana",
+     "anahtar": "770",
+     "sinif": "AYNI"
+    }
+   ],
+   "tur": "gelir_tablosu",
+   "uygulanmadi": "Gelir Tablosu (Ç6): kalemler, tahmini SMM, Kesin Değil yok — yalnız 6/7 hesap hareketleri karşılaştırıldı"
+  },
+  "mz": {
+   "brut": {
+    "kahin": {
+     "alacak": 786000,
+     "borc": 786000
+    },
+    "program": {
+     "alacak": 792000,
+     "borc": 792000
+    }
+   },
+   "dosya": "canli",
+   "ozet": {
+    "AYNI": 10,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0
+   },
+   "program_dengeli": true,
+   "program_mutabakat": true,
+   "satirlar": [
+    {
+     "alan": "ana",
+     "anahtar": "102",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ana",
+     "anahtar": "120",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ana",
+     "anahtar": "320",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ana",
+     "anahtar": "360",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ana",
+     "anahtar": "519",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ana",
+     "anahtar": "600",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ana",
+     "anahtar": "770",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "alt",
+     "anahtar": "102.B1",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "cari",
+     "anahtar": "C1",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "cari",
+     "anahtar": "T1",
+     "sinif": "AYNI"
+    }
+   ],
+   "tur": "mizan"
+  }
+ },
+ "redler": [
+  {
+   "id": "",
+   "kahin": {
+    "kod": "KDV_MAHSUP_TEKRAR",
+    "neden": "2026-04"
+   },
+   "no": 15,
+   "program": {
+    "ileti": "Nisan 2026 zaten mahsup edildi. Yeniden yapmak için önce o mahsubu geri alın.",
+    "kod": "vat-offset-blocked",
+    "status": 409
+   },
+   "sonuc": "AYNI",
+   "tur": "kdv_mahsup"
+  }
+ ],
+ "senaryo": "s14-kdv-mahsup-360",
+ "son": [
+  {
+   "alan": "ana",
+   "anahtar": "102",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "ana",
+   "anahtar": "120",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "ana",
+   "anahtar": "320",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "ana",
+   "anahtar": "360",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "ana",
+   "anahtar": "519",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "ana",
+   "anahtar": "600",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "ana",
+   "anahtar": "770",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "alt",
+   "anahtar": "102.B1",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "cari",
+   "anahtar": "C1",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "cari",
+   "anahtar": "T1",
+   "sinif": "AYNI"
+  }
+ ],
+ "tz": "UTC",
+ "uyarilar": [],
+ "uygulanamayan": [
+  {
+   "aciklama": "EKSİK YOL (DÜŞÜK): kitap V-03 'Gecikme zammı / faizi | 689 | 100 / 102.NN' ayrı olay; program Vergi Ödemesi'nde vergi tutarı > 0 ister (400 amount-range 'Vergi Tutarı sıfırdan büyük olmalı'); vergisi önceden ödenmiş gecikme zammı tek başına girilemez. v2.4.9 aynı. ATAMA: 2.5.1 (iş listesi B).",
+   "durum": "api_yok",
+   "id": "",
+   "is": null,
+   "neden": "gecikme zammı (V-03) tek başına girilemiyor: Vergi Ödemesi'nde vergi tutarı sıfırdan büyük olmalı (gecikme zammı yalnız vergiyle birlikte)",
+   "no": 18,
+   "sinif": "P",
+   "tur": "gecikme_zammi"
+  }
+ ]
+}

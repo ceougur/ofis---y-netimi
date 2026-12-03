@@ -25,3 +25,26 @@
 19:42 d4a2345-kahin-defter-UTC çıkış 0 · [kanit] d4a2345-kahin-defter-UTC: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan
 19:42 PARÇA KC bitti
 19:42 YÜK YÜKSEK (5.03 4.08 3.22) — ERTELENDİ: S1 S2 S3 S4 SC1 SC2 SC3 SC4
+19:45 PARÇA S1 başladı · yük 2.69 3.43 3.15
+19:46 d4a2345-surucu-yeni-1 çıkış 0 · [kanit] d4a2345-surucu-yeni-1: GEÇTİ (4 atlanan/todo) · çıkış 0 · 2496/2500 geçti, 0 başarısız, 0 iptal, 4 atlanan
+19:46 PARÇA S1 bitti
+19:46 YÜK YÜKSEK (5.78 4.17 3.42) — ERTELENDİ: S2 S3 S4 SC1 SC2 SC3 SC4
+19:51 PARÇA S2 başladı · yük 3.33 3.95 3.56
+19:52 d4a2345-surucu-yeni-2 çıkış 1 · [kanit] d4a2345-surucu-yeni-2: BAŞARISIZ (çıkış 1; 50 başarısız, 0 iptal) · çıkış 1 · 1802/1856 geçti, 50 başarısız, 0 iptal, 4 atlanan
+19:52 PARÇA S2 bitti
+19:52 YÜK YÜKSEK (4.03 4.06 3.62) — ERTELENDİ: S3 S4 SC1 SC2 SC3 SC4
+19:53 PARÇA S3 başladı · yük 3.36 3.82 3.56
+19:54 d4a2345-surucu-yeni-3 çıkış 1 · [kanit] d4a2345-surucu-yeni-3: BAŞARISIZ (çıkış 1; 78 başarısız, 0 iptal) · çıkış 1 · 2056/2140 geçti, 78 başarısız, 0 iptal, 6 atlanan
+19:54 PARÇA S3 bitti
+19:54 YÜK YÜKSEK (7.14 4.86 3.94) — ERTELENDİ: S4 SC1 SC2 SC3 SC4
+20:30 PARÇA S4 başladı · yük 2.54 5.26 5.99
+20:30 d4a2345-surucu-yeni-4 çıkış 0 · [kanit] d4a2345-surucu-yeni-4: GEÇTİ (8 atlanan/todo) · çıkış 0 · 2474/2482 geçti, 0 başarısız, 0 iptal, 8 atlanan
+20:30 PARÇA S4 bitti
+20:30 PARÇA SC1 başladı · yük 3.56 5.26 5.97
+20:30 kopya /dev/shm/d4a5-ana-calisma = b07465f08
+20:31 d4a2345-surucu-calisma-1 çıkış 0 · [kanit] d4a2345-surucu-calisma-1: GEÇTİ (4 atlanan/todo) · çıkış 0 · 2496/2500 geçti, 0 başarısız, 0 iptal, 4 atlanan
+20:31 PARÇA SC1 bitti
+20:31 PARÇA SC2 başladı · yük 3.90 5.15 5.91
+20:31 d4a2345-surucu-calisma-2 çıkış 1 · [kanit] d4a2345-surucu-calisma-2: BAŞARISIZ (çıkış 1; 50 başarısız, 0 iptal) · çıkış 1 · 1802/1856 geçti, 50 başarısız, 0 iptal, 4 atlanan
+20:31 PARÇA SC2 bitti
+20:31 YÜK YÜKSEK (4.73 5.20 5.89) — ERTELENDİ: SC3 SC4

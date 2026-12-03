@@ -1,0 +1,139 @@
+s135-kd-ikinci-yil-devri-zarar [TZ=Europe/Istanbul]: 7 olay · yapıldı 2 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 27 ms
+    s135-kd-ikinci-yil-devri-zarar [Europe/Istanbul] öz denetim TAMAM · AYNI 57 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s135-kd-ikinci-yil-devri-zarar [TZ=UTC]: 7 olay · yapıldı 2 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 41 ms
+    s135-kd-ikinci-yil-devri-zarar [UTC] öz denetim TAMAM · AYNI 57 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s136a-kd2-mahsup-k-oncesi-alis-devirli [TZ=UTC]: 14 olay · yapıldı 8 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 26 ms
+    s136a-kd2-mahsup-k-oncesi-alis-devirli [UTC] öz denetim TAMAM · AYNI 58 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s136a-kd2-mahsup-k-oncesi-alis-devirli [TZ=Europe/Istanbul]: 14 olay · yapıldı 8 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 45 ms
+    s136a-kd2-mahsup-k-oncesi-alis-devirli [Europe/Istanbul] öz denetim TAMAM · AYNI 58 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s136b-kd2-mahsup-k-oncesi-alis-devirsiz [TZ=Europe/Istanbul]: 14 olay · yapıldı 9 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 26 ms
+    s136b-kd2-mahsup-k-oncesi-alis-devirsiz [Europe/Istanbul] öz denetim TAMAM · AYNI 10 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 1 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s136b-kd2-mahsup-k-oncesi-alis-devirsiz [TZ=UTC]: 14 olay · yapıldı 9 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 46 ms
+    s136b-kd2-mahsup-k-oncesi-alis-devirsiz [UTC] öz denetim TAMAM · AYNI 10 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 1 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s137a-kd2-mahsup-kismi [TZ=UTC]: 12 olay · yapıldı 8 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 31 ms
+    s137a-kd2-mahsup-kismi [UTC] öz denetim TAMAM · AYNI 58 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s137a-kd2-mahsup-kismi [TZ=Europe/Istanbul]: 12 olay · yapıldı 8 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 56 ms
+    s137a-kd2-mahsup-kismi [Europe/Istanbul] öz denetim TAMAM · AYNI 58 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s137b-kd2-mahsup-devirden-once-silindi [TZ=UTC]: 13 olay · yapıldı 9 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 40 ms
+    s137b-kd2-mahsup-devirden-once-silindi [UTC] öz denetim TAMAM · AYNI 58 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s137b-kd2-mahsup-devirden-once-silindi [TZ=Europe/Istanbul]: 13 olay · yapıldı 9 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 64 ms
+    s137b-kd2-mahsup-devirden-once-silindi [Europe/Istanbul] öz denetim TAMAM · AYNI 58 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s137c-kd2-mahsup-devirden-sonra-silindi [TZ=Europe/Istanbul]: 13 olay · yapıldı 8 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 30 ms
+    s137c-kd2-mahsup-devirden-sonra-silindi [Europe/Istanbul] öz denetim TAMAM · AYNI 58 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s137c-kd2-mahsup-devirden-sonra-silindi [TZ=UTC]: 13 olay · yapıldı 8 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 48 ms
+    s137c-kd2-mahsup-devirden-sonra-silindi [UTC] öz denetim TAMAM · AYNI 58 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s137d-kd2-mahsup-kilit-K-iken-yazildi [TZ=UTC]: 13 olay · yapıldı 9 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 37 ms
+    s137d-kd2-mahsup-kilit-K-iken-yazildi [UTC] öz denetim TAMAM · AYNI 47 · U 0 · P 0 · K 0 · R 11 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s137d-kd2-mahsup-kilit-K-iken-yazildi [TZ=Europe/Istanbul]: 13 olay · yapıldı 9 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 32 ms
+    s137d-kd2-mahsup-kilit-K-iken-yazildi [Europe/Istanbul] öz denetim TAMAM · AYNI 47 · U 0 · P 0 · K 0 · R 11 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s138a-kd2-mahsup-k-oncesi-satis-devirli [TZ=UTC]: 15 olay · yapıldı 9 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 35 ms
+    s138a-kd2-mahsup-k-oncesi-satis-devirli [UTC] öz denetim TAMAM · AYNI 57 · U 0 · P 0 · K 10 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s138a-kd2-mahsup-k-oncesi-satis-devirli [TZ=Europe/Istanbul]: 15 olay · yapıldı 9 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 31 ms
+    s138a-kd2-mahsup-k-oncesi-satis-devirli [Europe/Istanbul] öz denetim TAMAM · AYNI 57 · U 0 · P 0 · K 10 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s138b-kd2-mahsup-k-oncesi-satis-devirsiz [TZ=UTC]: 14 olay · yapıldı 9 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 42 ms
+    s138b-kd2-mahsup-k-oncesi-satis-devirsiz [UTC] öz denetim TAMAM · AYNI 8 · U 1 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 1 · SUSMA 0 (adım 0, ara 0) · red farkı 1 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s138b-kd2-mahsup-k-oncesi-satis-devirsiz [TZ=Europe/Istanbul]: 14 olay · yapıldı 9 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 27 ms
+    s138b-kd2-mahsup-k-oncesi-satis-devirsiz [Europe/Istanbul] öz denetim TAMAM · AYNI 8 · U 1 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 1 · SUSMA 0 (adım 0, ara 0) · red farkı 1 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s139a-kd2-kilit-K-fis-yeni-yila [TZ=UTC]: 18 olay · yapıldı 12 · red 2 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 208 ms
+    s139a-kd2-kilit-K-fis-yeni-yila [UTC] öz denetim TAMAM · AYNI 76 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (4 sn + 0 sn)
+s139a-kd2-kilit-K-fis-yeni-yila [TZ=Europe/Istanbul]: 18 olay · yapıldı 12 · red 2 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 245 ms
+    s139a-kd2-kilit-K-fis-yeni-yila [Europe/Istanbul] öz denetim TAMAM · AYNI 76 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (4 sn + 0 sn)
+s139b-kd2-kilit-tamamen-acilir [TZ=UTC]: 15 olay · yapıldı 9 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 151 ms
+    s139b-kd2-kilit-tamamen-acilir [UTC] öz denetim TAMAM · AYNI 76 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (3 sn + 0 sn)
+s139b-kd2-kilit-tamamen-acilir [TZ=Europe/Istanbul]: 15 olay · yapıldı 9 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 208 ms
+    s139b-kd2-kilit-tamamen-acilir [Europe/Istanbul] öz denetim TAMAM · AYNI 76 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (3 sn + 0 sn)
+s14-kdv-mahsup-360 [TZ=UTC]: 34 olay · yapıldı 28 · red 1 · api_yok 1 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 28 ms
+    s14-kdv-mahsup-360 [UTC] öz denetim TAMAM · AYNI 30 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s14-kdv-mahsup-360 [TZ=Europe/Istanbul]: 34 olay · yapıldı 28 · red 1 · api_yok 1 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 27 ms
+    s14-kdv-mahsup-360 [Europe/Istanbul] öz denetim TAMAM · AYNI 30 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s140-kd2-excel-kayit-tarihi-devir [TZ=UTC]: 12 olay · yapıldı 7 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 45 ms
+    s140-kd2-excel-kayit-tarihi-devir [UTC] öz denetim TAMAM · AYNI 83 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s140-kd2-excel-kayit-tarihi-devir [TZ=Europe/Istanbul]: 12 olay · yapıldı 7 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 43 ms
+    s140-kd2-excel-kayit-tarihi-devir [Europe/Istanbul] öz denetim TAMAM · AYNI 83 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s141-kd2-ret-nedenleri-kumesi [TZ=UTC]: 16 olay · yapıldı 12 · red 3 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 176 ms
+    s141-kd2-ret-nedenleri-kumesi [UTC] öz denetim TAMAM · AYNI 81 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (5 sn + 0 sn)
+s141-kd2-ret-nedenleri-kumesi [TZ=Europe/Istanbul]: 16 olay · yapıldı 12 · red 3 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 164 ms
+    s141-kd2-ret-nedenleri-kumesi [Europe/Istanbul] öz denetim TAMAM · AYNI 81 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (5 sn + 0 sn)
+s142-kd2-ayni-yil-ikinci-devir [TZ=UTC]: 11 olay · yapıldı 2 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 30 ms
+    s142-kd2-ayni-yil-ikinci-devir [UTC] öz denetim TAMAM · AYNI 57 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s142-kd2-ayni-yil-ikinci-devir [TZ=Europe/Istanbul]: 11 olay · yapıldı 2 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 32 ms
+    s142-kd2-ayni-yil-ikinci-devir [Europe/Istanbul] öz denetim TAMAM · AYNI 57 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s143a-kd2-hesapsiz-pos-devir-kapanissiz [TZ=UTC]: 12 olay · yapıldı 8 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 28 ms
+    s143a-kd2-hesapsiz-pos-devir-kapanissiz [UTC] öz denetim TAMAM · AYNI 86 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s143a-kd2-hesapsiz-pos-devir-kapanissiz [TZ=Europe/Istanbul]: 12 olay · yapıldı 8 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 25 ms
+    s143a-kd2-hesapsiz-pos-devir-kapanissiz [Europe/Istanbul] öz denetim TAMAM · AYNI 86 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+
+AYNI 1800 · U 2 · P 2 · K 22 · R 24 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 4 · SUSMA 0 (adım 0, ara adım 0) · red farkı 2 · uygulanamayan olay 0 · sınıfsız adım farkı 0 · değişmez 0 · öz denetim bozuk 0 · koşu hatası 0
+Ölçüm (olay döngüsü en çok, ms): s139a-kd2-kilit-K-fis-yeni-yila [Europe/Istanbul] 245 (koşu 4 sn; GET ledger ort 5 / en çok 9 ms) · s139a-kd2-kilit-K-fis-yeni-yila [UTC] 208 (koşu 4 sn; GET ledger ort 6 / en çok 21 ms) · s139b-kd2-kilit-tamamen-acilir [Europe/Istanbul] 208 (koşu 3 sn; GET ledger ort 7 / en çok 13 ms) · s141-kd2-ret-nedenleri-kumesi [UTC] 176 (koşu 5 sn; GET ledger ort 5 / en çok 11 ms) · s141-kd2-ret-nedenleri-kumesi [Europe/Istanbul] 164 (koşu 5 sn; GET ledger ort 5 / en çok 13 ms)
+DEVİR: karşılaştırılan devir satırı 1612 · BEKLEYEN OLAY (devirden sonra, program devri uygulamıyor — U) 94
+ÖN DENETİM DURDURUR maddeleri (programın cümlesi → gidilecek yer):
+  kural-farki · Kural Farkı Düzeltme Fişi'ni Yazın · Kilitli dönemde (30.11.2026 ve öncesi) 1 kayıtta düzeltilmemiş Kural Değişikliği Farkı var; Kural Farkı Düzeltme Fişi'nin yazacağı tutar 3.000,00 TL (519 Eşleştirilecek Açılış Bakiyeleri alacak 3.000,00 TL ve 602 Diğer Gelirler (Hizmet, Taksitli Satış, Kayıt Tahsilatları) borç 3.000,00 TL). Kilitli dönemin defteri eski kuralla donmuş; fark düzeltilmeden devredilirse arşivin kapanışı güncel kuralla tutmaz. Yapılacaklar: (1) Yönetim › Sistem › Kural Farkı Düzeltme Fişi'ni açın. (2) Ön izlemedeki fişi kaydedin (tarihi 01.12.2026). (3) Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın. Gidilecek yer: Yönetim › Sistem › Kural Farkı Düzeltme Fişi. → Yönetim › Sistem › Kural Farkı Düzeltme Fişi  [s141-kd2-ret-nedenleri-kumesi:r3, s141-kd2-ret-nedenleri-kumesi:r3@sadece_bakiye]
+  kural-farki-fis-yeni-yilda · Kural Farkı Fişi Yeni Yılda · Kural Farkı Düzeltme Fişi Fiş 2027-000001 (01.01.2027, 3.000,00 TL) yeni yılın içinde yazılmış; düzelttiği fark 2026 ve öncesindeki kayıtlara ait. Fark ait olduğu yılda olmalı; fiş yeni yılda kalırsa 2026 yılının kârı yanlış devreder. Fiş 2026 içinde yazılınca 2026 yılının dönem sonucu 3.000,00 TL azalır. Yapılacaklar: (1) Yönetim › Sistem › Kural Farkı Düzeltme'de bu fişi Ters Kaydet ile geri alın. (2) Yönetim › Sistem › Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.12.2026 yazıp Kilitle'yi seçin (kilit geriye alınır). (3) Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde ön izlemedeki fişi kaydedin (tarihi 31.12.2026, tutarı 3.000,00 TL). (4) Dönem Kilidi'nde yeniden Son Kapalı Gün (Dahil) alanına 31.12.2026 yazıp Kilitle'yi seçin. (5) Dondurma bitince Ön İzleme'yi yeniden başlatın. Gidilecek yer: Yönetim › Sistem › Kural Farkı Düzeltme Fişi. → Yönetim › Sistem › Kural Farkı Düzeltme Fişi  [s139a-kd2-kilit-K-fis-yeni-yila:devir_r2, s139a-kd2-kilit-K-fis-yeni-yila:devir_r2@sadece_bakiye]
+  kural-farki-kilit · Kural Farkı Eski Yılda Düzeltilmeli · Dönem Kilidi 31.12.2026 gününde; kilitli dönemde (31.12.2026 ve öncesi) 1 kayıtta Kural Değişikliği Farkı var ve Kural Farkı Düzeltme Fişi kilit yüzünden 01.01.2027 tarihine, yani yeni yıla düşüyor (bugünkü fiş: 519 Eşleştirilecek Açılış Bakiyeleri alacak 3.000,00 TL ve 681 Önceki Dönem Gider ve Zararları borç 3.000,00 TL). Fark 2026 ve öncesindeki kayıtlara ait; fiş yeni yılda yazılırsa 2026 yılının kârı yanlış devreder. Fiş 2026 içinde yazılınca 2026 yılının dönem sonucu 3.000,00 TL azalır. Yapılacaklar: (1) Yönetim › Sistem › Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.12.2026 yazıp Kilitle'yi seçin (kilit geriye alınır). (2) Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde ön izlemedeki fişi kaydedin (tarihi 31.12.2026, tutarı 3.000,00 TL). (3) Dönem Kilidi'nde yeniden Son Kapalı Gün (Dahil) alanına 31.12.2026 yazıp Kilitle'yi seçin. (4) Dondurma bitince Ön İzleme'yi yeniden başlatın. Gidilecek yer: Yönetim › Sistem › Dönem Kilidi. → Yönetim › Sistem › Dönem Kilidi  [s139a-kd2-kilit-K-fis-yeni-yila:devir_r1, s139a-kd2-kilit-K-fis-yeni-yila:devir_r1@sadece_bakiye, s139b-kd2-kilit-tamamen-acilir:devir_r1, s139b-kd2-kilit-tamamen-acilir:devir_r1@sadece_bakiye, s141-kd2-ret-nedenleri-kumesi:r1, s141-kd2-ret-nedenleri-kumesi:r1@sadece_bakiye …]
+BEKLEYEN KURAL FARKLARI (kimlik: senaryo / denetim [UTC]): D4-ARSIV (arşiv dosyası raporu) 2/2 · D4-DEVRI-GERI-AL (N-15 / KD23) 1/1 · D4-IKINCI-DEVIR (KD2 / KD24; S-1 aktarım) 2/7 · D4-YENI-YIL-BILANCO (KD1 / S-1 gösterimi) 6/7 · D4-YENI-YIL-KAYIT (yeni yıl dosyasına kayıt) 3/3 · D4-YENI-YIL-RAPOR (yeni yıl dosyası) 10/27 · GÖRÜNÜM-YOK (açık kalemler: programda okunacak uç yok) 1/1
+ÖLÇÜLEMEDİ (4; sürücü sınırı — geçmiş günlü rapor (program as-of okumaz) ya da siniflama.json'daki eşleme sınırı):
+  s136b-kd2-mahsup-k-oncesi-alis-devirsiz [Europe/Istanbul] g1 gecikmis:C1 program 40000 · kâhin 25000 · bugün — (geçmiş günlü rapor: program 2027-01-17 gününe kadar girilmiş kayıtları da görür (as-of gecikmiş okuması yok))
+  s136b-kd2-mahsup-k-oncesi-alis-devirsiz [UTC] g1 gecikmis:C1 program 40000 · kâhin 25000 · bugün — (geçmiş günlü rapor: program 2027-01-17 gününe kadar girilmiş kayıtları da görür (as-of gecikmiş okuması yok))
+  s138b-kd2-mahsup-k-oncesi-satis-devirsiz [Europe/Istanbul] g1 gecikmis:C3 program 0 · kâhin 10000 · bugün — (geçmiş günlü rapor: program 2027-01-12 gününe kadar girilmiş kayıtları da görür (as-of gecikmiş okuması yok))
+  s138b-kd2-mahsup-k-oncesi-satis-devirsiz [UTC] g1 gecikmis:C3 program 0 · kâhin 10000 · bugün — (geçmiş günlü rapor: program 2027-01-12 gününe kadar girilmiş kayıtları da görür (as-of gecikmiş okuması yok))
+U etiketleri: 
+
+FARKLAR (50; ilk 200):
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [Europe/Istanbul] devir acik_kalem:C1 program 2026-12-05>2026-12-20:40000,2026-12-10>2027-03-31:-15000 · kâhin 2026-12-05>2026-12-20:25000 · bugün — → R
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [Europe/Istanbul] devir acik_kalem_turu:C1 program [object Object] · kâhin [object Object] · bugün — → R
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [Europe/Istanbul] devir ekstre_toplam:C1 program [object Object] · kâhin [object Object] · bugün — → R
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [Europe/Istanbul] devir ekstre_acik_kalem_sayisi:C1 program 2 · kâhin 1 · bugün — → R
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [Europe/Istanbul] devir ekstre_satirlar:C1 program 2027-01-01,40000,0,2026-12-20,40000,2027-01-01,0,15000,2027-03-31,25000 · kâhin 2027-01-01,15000,0,,15000,2027-01-01,0,15000,,0,2027-01-01,25000,0,2026-12-20,25000 · bugün — → R
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [Europe/Istanbul] devir ekstre_aciklama:C1 program Devir: S1 (2026-12-05),Devir: A1 (2026-12-10) · kâhin Devir — Borç Toplamı,Devir — Alacak Toplamı,Devir: S1 (2026-12-05) · bugün — → R
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [Europe/Istanbul] devir@sadece_bakiye acik_kalem:C1 program 2026-12-05>2026-12-20:40000,2026-12-10>2027-03-31:-15000 · kâhin 2026-12-05>2026-12-20:25000 · bugün — → R
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [Europe/Istanbul] devir@sadece_bakiye acik_kalem_turu:C1 program [object Object] · kâhin [object Object] · bugün — → R
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [Europe/Istanbul] devir@sadece_bakiye ekstre_acik_kalem_sayisi:C1 program 2 · kâhin 1 · bugün — → R
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [Europe/Istanbul] devir@sadece_bakiye ekstre_satirlar:C1 program 2027-01-01,40000,0,2026-12-20,40000,2027-01-01,0,15000,2027-03-31,25000 · kâhin 2027-01-01,25000,0,2026-12-20,25000 · bugün — → R
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [Europe/Istanbul] devir@sadece_bakiye ekstre_aciklama:C1 program Devir: S1 (2026-12-05),Devir: A1 (2026-12-10) · kâhin Devir: S1 (2026-12-05) · bugün — → R
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [UTC] devir acik_kalem:C1 program 2026-12-05>2026-12-20:40000,2026-12-10>2027-03-31:-15000 · kâhin 2026-12-05>2026-12-20:25000 · bugün — → R
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [UTC] devir acik_kalem_turu:C1 program [object Object] · kâhin [object Object] · bugün — → R
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [UTC] devir ekstre_toplam:C1 program [object Object] · kâhin [object Object] · bugün — → R
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [UTC] devir ekstre_acik_kalem_sayisi:C1 program 2 · kâhin 1 · bugün — → R
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [UTC] devir ekstre_satirlar:C1 program 2027-01-01,40000,0,2026-12-20,40000,2027-01-01,0,15000,2027-03-31,25000 · kâhin 2027-01-01,15000,0,,15000,2027-01-01,0,15000,,0,2027-01-01,25000,0,2026-12-20,25000 · bugün — → R
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [UTC] devir ekstre_aciklama:C1 program Devir: S1 (2026-12-05),Devir: A1 (2026-12-10) · kâhin Devir — Borç Toplamı,Devir — Alacak Toplamı,Devir: S1 (2026-12-05) · bugün — → R
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [UTC] devir@sadece_bakiye acik_kalem:C1 program 2026-12-05>2026-12-20:40000,2026-12-10>2027-03-31:-15000 · kâhin 2026-12-05>2026-12-20:25000 · bugün — → R
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [UTC] devir@sadece_bakiye acik_kalem_turu:C1 program [object Object] · kâhin [object Object] · bugün — → R
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [UTC] devir@sadece_bakiye ekstre_acik_kalem_sayisi:C1 program 2 · kâhin 1 · bugün — → R
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [UTC] devir@sadece_bakiye ekstre_satirlar:C1 program 2027-01-01,40000,0,2026-12-20,40000,2027-01-01,0,15000,2027-03-31,25000 · kâhin 2027-01-01,25000,0,2026-12-20,25000 · bugün — → R
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [UTC] devir@sadece_bakiye ekstre_aciklama:C1 program Devir: S1 (2026-12-05),Devir: A1 (2026-12-10) · kâhin Devir: S1 (2026-12-05) · bugün — → R
+  s138a-kd2-mahsup-k-oncesi-satis-devirli [Europe/Istanbul] RED #5 mahsup: kâhin kabul · program 409  → K
+  s138a-kd2-mahsup-k-oncesi-satis-devirli [Europe/Istanbul] devir acik_kalem:C3 program 2026-12-01>2026-12-15:10000 · kâhin 2026-11-05>2026-11-30:15000 · bugün — → K
+  s138a-kd2-mahsup-k-oncesi-satis-devirli [Europe/Istanbul] devir cari_net:C3 program 0 · kâhin -5000 · bugün — → K
+  s138a-kd2-mahsup-k-oncesi-satis-devirli [Europe/Istanbul] devir ekstre_toplam:C3 program [object Object] · kâhin [object Object] · bugün — → K
+  s138a-kd2-mahsup-k-oncesi-satis-devirli [Europe/Istanbul] devir ekstre_satirlar:C3 program 2027-01-01,40000,0,,40000,2027-01-01,0,40000,,0,2027-01-01,10000,0,2026-12-15,10000 · kâhin 2027-01-01,35000,0,,35000,2027-01-01,0,40000,,-5000,2027-01-01,15000,0,2026-11-30,10000 · bugün — → K
+  s138a-kd2-mahsup-k-oncesi-satis-devirli [Europe/Istanbul] devir ekstre_aciklama:C3 program Devir — Borç Toplamı,Devir — Alacak Toplamı,Devir: S3 (2026-12-01) · kâhin Devir — Borç Toplamı,Devir — Alacak Toplamı,Devir: S1 (2026-11-05) · bugün — → K
+  s138a-kd2-mahsup-k-oncesi-satis-devirli [Europe/Istanbul] devir@sadece_bakiye acik_kalem:C3 program 2026-12-01>2026-12-15:10000 · kâhin 2026-11-05>2026-11-30:15000 · bugün — → K
+  s138a-kd2-mahsup-k-oncesi-satis-devirli [Europe/Istanbul] devir@sadece_bakiye cari_net:C3 program 0 · kâhin -5000 · bugün — → K
+  s138a-kd2-mahsup-k-oncesi-satis-devirli [Europe/Istanbul] devir@sadece_bakiye ekstre_toplam:C3 program [object Object] · kâhin [object Object] · bugün — → K
+  s138a-kd2-mahsup-k-oncesi-satis-devirli [Europe/Istanbul] devir@sadece_bakiye ekstre_satirlar:C3 program 2027-01-01,10000,0,2026-12-15,10000 · kâhin 2027-01-01,0,5000,,-5000,2027-01-01,15000,0,2026-11-30,10000 · bugün — → K
+  s138a-kd2-mahsup-k-oncesi-satis-devirli [Europe/Istanbul] devir@sadece_bakiye ekstre_aciklama:C3 program Devir: S3 (2026-12-01) · kâhin Devir Bakiyesi,Devir: S1 (2026-11-05) · bugün — → K
+  s138a-kd2-mahsup-k-oncesi-satis-devirli [UTC] RED #5 mahsup: kâhin kabul · program 409  → K
+  s138a-kd2-mahsup-k-oncesi-satis-devirli [UTC] devir acik_kalem:C3 program 2026-12-01>2026-12-15:10000 · kâhin 2026-11-05>2026-11-30:15000 · bugün — → K
+  s138a-kd2-mahsup-k-oncesi-satis-devirli [UTC] devir cari_net:C3 program 0 · kâhin -5000 · bugün — → K
+  s138a-kd2-mahsup-k-oncesi-satis-devirli [UTC] devir ekstre_toplam:C3 program [object Object] · kâhin [object Object] · bugün — → K
+  s138a-kd2-mahsup-k-oncesi-satis-devirli [UTC] devir ekstre_satirlar:C3 program 2027-01-01,40000,0,,40000,2027-01-01,0,40000,,0,2027-01-01,10000,0,2026-12-15,10000 · kâhin 2027-01-01,35000,0,,35000,2027-01-01,0,40000,,-5000,2027-01-01,15000,0,2026-11-30,10000 · bugün — → K
+  s138a-kd2-mahsup-k-oncesi-satis-devirli [UTC] devir ekstre_aciklama:C3 program Devir — Borç Toplamı,Devir — Alacak Toplamı,Devir: S3 (2026-12-01) · kâhin Devir — Borç Toplamı,Devir — Alacak Toplamı,Devir: S1 (2026-11-05) · bugün — → K
+  s138a-kd2-mahsup-k-oncesi-satis-devirli [UTC] devir@sadece_bakiye acik_kalem:C3 program 2026-12-01>2026-12-15:10000 · kâhin 2026-11-05>2026-11-30:15000 · bugün — → K
+  s138a-kd2-mahsup-k-oncesi-satis-devirli [UTC] devir@sadece_bakiye cari_net:C3 program 0 · kâhin -5000 · bugün — → K
+  s138a-kd2-mahsup-k-oncesi-satis-devirli [UTC] devir@sadece_bakiye ekstre_toplam:C3 program [object Object] · kâhin [object Object] · bugün — → K
+  s138a-kd2-mahsup-k-oncesi-satis-devirli [UTC] devir@sadece_bakiye ekstre_satirlar:C3 program 2027-01-01,10000,0,2026-12-15,10000 · kâhin 2027-01-01,0,5000,,-5000,2027-01-01,15000,0,2026-11-30,10000 · bugün — → K
+  s138a-kd2-mahsup-k-oncesi-satis-devirli [UTC] devir@sadece_bakiye ekstre_aciklama:C3 program Devir: S3 (2026-12-01) · kâhin Devir Bakiyesi,Devir: S1 (2026-11-05) · bugün — → K
+  s138b-kd2-mahsup-k-oncesi-satis-devirsiz [Europe/Istanbul] RED #5 mahsup: kâhin kabul · program 409  → SINIFLANMADI
+  s138b-kd2-mahsup-k-oncesi-satis-devirsiz [UTC] RED #5 mahsup: kâhin kabul · program 409  → SINIFLANMADI
+  s14-kdv-mahsup-360 [Europe/Istanbul] OLAY #18 gecikme_zammi (api_yok) → P: gecikme zammı (V-03) tek başına girilemiyor: Vergi Ödemesi'nde vergi tutarı sıfırdan büyük olmalı (gecikme zammı yalnız vergiyle birlikte)
+  s14-kdv-mahsup-360 [UTC] OLAY #18 gecikme_zammi (api_yok) → P: gecikme zammı (V-03) tek başına girilemiyor: Vergi Ödemesi'nde vergi tutarı sıfırdan büyük olmalı (gecikme zammı yalnız vergiyle birlikte)
+  s141-kd2-ret-nedenleri-kumesi [Europe/Istanbul] RED #5 devir: kâhin DEVIR_ACILIS_OLABILIR · program 409 DEVIR_KURAL_FARKI,DEVIR_KURAL_FARKI_YENI_YIL → R
+  s141-kd2-ret-nedenleri-kumesi [UTC] RED #5 devir: kâhin DEVIR_ACILIS_OLABILIR · program 409 DEVIR_KURAL_FARKI,DEVIR_KURAL_FARKI_YENI_YIL → R
+
+# tests 1856
+# pass 1802
+# fail 50
+# cancelled 0
+# skipped 4
+# todo 0
+Çıktı: /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-d4a2345/surucu-calisma-2

@@ -1,0 +1,32 @@
+{
+  "ad": "d4a2345-surucu-yeni-1",
+  "komut": "node --disable-warning=ExperimentalWarning test/bagimsiz/muhasebe-surucu/kos.mjs --senaryo s04-gider-yansitma-stopaj-devir,s115-a3-kg7-kdv-indirim-donemi,s122-kd-kredi-devri,s123-kd-hesapsiz-acilis-oncesi-devir,s124a-kd-acilis-olabilir-onay-devir,s124b-kd-acilis-olabilir-ret-devir,s125-kd-kural-farki-devir,s126-kd-excel-karti-devir,s127-kd-kapali-odenmis-kart-devir,s128-kd-degersiz-alacak-devir,s129-kd-k-oncesi-kayit-devir-tabani,s130-kd-esmm-defter-turu-devir,s131-kd-cari-turu-devir,s132-kd-odeme-sozu-devir,s133-kd-geri-al-yeniden-devir,s134-kd-ikinci-yil-devri-kar --tz UTC,Europe/Istanbul --paralel 2 --cikti /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-d4a2345/surucu-yeni-1",
+  "commit": "f4cc65fa450ed4fdb46a1ee026fbccab3f736175",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T19:45:45.261Z",
+  "sure_sn": 51.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 2500,
+    "gecen": 2496,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 4
+  },
+  "hukum": "GEÇTİ",
+  "neden": "4 atlanan/todo",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-d4a2345/kanit/2026-12-03/d4a2345-surucu-yeni-1.log",
+  "klasor": "/dev/shm/sa-d4a2345",
+  "ham_cikti_sha256": "3dfabedc022aa5818e400679463504b4e10aed3799e4f0a1c8a62505496ef8d9",
+  "ham_cikti_bayt": 18658
+}

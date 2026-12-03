@@ -1,0 +1,4 @@
+148 budama yalnız yenide: vat_openings | ['s04-gider-yansitma-stopaj-devir', 's122-kd-kredi-devri', 's123-kd-hesapsiz-acilis-oncesi-devir', 's124a-kd-acilis-olabilir-onay-devir', 's124b-kd-acilis-olabilir-ret-devir', 's125-kd-kural-farki-devir', 's126-kd-excel-karti-devir', 's127-kd-kapali-odenmis-kart-devir'] | None
+148 budama yalnız yenide: archive_refs | ['s04-gider-yansitma-stopaj-devir', 's122-kd-kredi-devri', 's123-kd-hesapsiz-acilis-oncesi-devir', 's124a-kd-acilis-olabilir-onay-devir', 's124b-kd-acilis-olabilir-ret-devir', 's125-kd-kural-farki-devir', 's126-kd-excel-karti-devir', 's127-kd-kapali-odenmis-kart-devir'] | None
+2 budama plan_imports.kOncesi | ['s140-kd2-excel-kayit-tarihi-devir[Europe-Istanbul]'] | (1, 0)
+2 budama plan_imports.kSonrasi | ['s140-kd2-excel-kayit-tarihi-devir[Europe-Istanbul]'] | (2, 3)
