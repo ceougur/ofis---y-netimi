@@ -2,7 +2,7 @@
 
 Taban: `t252-se2-taban` = d207d1d20. Yedek dalı: `claude/ajan-252-se2`. Kâhinin beklentisine ve programın koduna DOKUNULMADI.
 
-SÜREN KOŞU: (1) muhasebe TABAN sürücüsü 71 devir senaryosu × 2 TZ (/dev/shm/se2-ger/eski; başlangıç ~17:35 UTC; çıktı not defteri se2/muh-ger-taban; kanıt ad se2-ger-taban); (2) cari `--yapim-asamasi-yaz` TZ=UTC (başlangıç ~17:40 UTC; konsol se2/cari-yaz-U.konsol; kanıt ad se2-kahin-cari-yapim-yaz-U). BİTTİ: muhasebe YENİ (78 süzgeç, iki TZ; se2/muh-ger-yeni; kanıt se2-surucu-muhasebe-yeni).
+SÜREN KOŞU: YOK (bütün koşular bitti; muhasebe kâhini mutasyon.py 30 dk sınırında yarıda kaldı — §7, §14).
 
 ## 0. NASIL BOZULUR (koddan ÖNCE yazıldı)
 
@@ -101,3 +101,139 @@ Kaynaklar: cari kâhini KARARLAR §47 (Y35-1 … Y35-15, SÜRÜCÜ İÇİN), muh
 ## 4. MUHASEBE SÜRÜCÜSÜ — GERİLEME (sürücü bakımı 7 sayıları)
 - `gerileme.py` ham program.json karşılaştırması devir senaryolarında KULLANILAMIYOR: AYNI taban sürücüsünün iki koşusu da 6/6 FARKLI (devir planında `newYear.cariler` sırası kayıt kimliğine bağlı) — kanıt `se2-gerileme-taban-taban.txt`; eski ↔ yeni ham sonuç 142/142 FARKLI aynı nedenle (`se2-gerileme-ham.txt`).
 - Yerine NORMALİZE karşılaştırma (`ger_fark.py`: senaryo × TZ özet sayıları, red sonuçları, adım farkları, uygulanamayan olaylar, satır kümesi — satır değerleri kâhin adlarıyla): 71 devir senaryosu × 2 TZ = 142 koşu, AYNI 128, FARKLI 14 — farkların HEPSİ beklenen: gp04, gp05, rastgele-1/2/3/7 (GÖ olayları artık `uygulanmadi`, GÖ'süz kâhin geçişi) ve s152 (+2 U satırı: devir raporundaki `bilgi` KARSILIGI_GIRILMEMIS_AVANS — İ15-2, GÖ planının görünümü). Öbür 64 devir senaryosunda (sürücü bakımı 7'nin hepsi) sayı değişmedi — kanıt `se2-gerileme-normalize.txt`.
+
+## 5. MUHASEBE SÜRÜCÜSÜ — SONUÇ (kod a529ffd2d + da2653580 + 9d0170ddf; koşu commit 824bb2d)
+
+- `kos.mjs` 78 süzgeç (gp01–05, s152, s157–s162, rastgele-1/2/3/7 + 64 devir senaryosu) × 2 TZ, `--paralel 2` — kanıt `se2-surucu-muhasebe-son`: 15140 test, 14696 geçti, 120 başarısız, 324 atlanan, çıkış 1.
+- 120 başarısızın HEPSİ tabanda da olan, bu işin dışındaki eski sınıflar: rastgele-7 P 3 × 2 TZ, s138a / s149a / s149b K (devir ekstre — K = kâhin önde), s137d R. Normalize gerileme (§4) bu senaryolarda AYNI.
+- Yeni senaryolarda (gp01–05, s152, s157–s162, rastgele-1/2/3/7; iki TZ) **SINIFLANMADI 0, adım sınıfsız 0** (kabul G) — tablo Ek B.
+- s157 tabanda da AYNI çıkıyordu; eşleme tablosu (§1.2) 'U KİLİT TUR 4b-2: S-KLDK-1' bekliyordu → programın bugünkü davranışı bu senaryoda kâhinle uyuşuyor (fark yok; etiket gerekmedi). s162 ÖLÇÜLEMEDİ 2 tabanda da vardı (değişmedi).
+- `devir_oz_denetim.py` — kanıt `se2-devir-oz-denetim`: 26/26 GEÇTİ; yeni iki bozma KIRMIZI: `poskod` (s161, aşan POS iadesinin kodu 'period-locked' okunursa RED KOD_FARKLI) ve `olayatla_go` (gp01, GÖ olayı atlanırsa api_yok). gp04 / gp05'te işaret / vade bozmaları da SINIFLANMADI verdi (elle deneme, not defteri `se2/boz-go`).
+
+## 6. DİŞ — MUTANTLAR
+
+### 6.1 Cari koşucu (ayrı kopya `/dev/shm/se2-mut/w`, commit 824bb2d; TZ=UTC; `kos.mjs --mutasyonsuz`)
+| # | Mutant | Sonuç | Yakalayan |
+|---|---|---|---|
+| M1 | `tahsilat_iade` hiçbir şey göndermez, başarı sayar | KIRMIZI — 17 başarısız (29762/29779) | d76 i3 ok ↔ ret, C1 bakiye 61763 ↔ 62763 … |
+| M2 | aşan iade reddi (`pos-refund-exceeds`) başarı sayılır | KIRMIZI — 2 başarısız | d76 i3 durum / neden |
+| M3 | POS tahsilatı havale ucuna (POS kurulmaz) | KIRMIZI — 26 başarısız | d76 / d77 i1 / i2 hata (satış bulunamadı) + bakiyeler |
+| M4 | GÖ işareti GÖ olmayan adıma (`tahsilat_iade`) | KIRMIZI — 20 başarısız; ayrıca `go_denetim.py` GÖ OLMAYAN 6 (çıkış 1) | listede olmayan GÖ farkları |
+| M5 | ret nedeni `code` yerine `error` alanından | KIRMIZI — 23 başarısız | b12e / b14i1 / e2e … `kod:<metin>` |
+- Kanıt `se2-mutant-cari-1` … `-5` (+ `*-konsol-son.txt`), `se2-go-denetim.txt`. Kopya her mutanttan sonra geri kondu (`cmp` aynı).
+
+### 6.2 Muhasebe sürücüsü
+- `devir_oz_denetim.py` bozmaları 26/26 KIRMIZI (yukarıda); yeni `poskod`, `olayatla_go`.
+- Taban sürücüsü (GÖ eşlemesi YOK) aynı senaryolarda 1260 başarısız (§2.2) — yeni eşlemenin kaldırılması kırmızı verir (kırmızı önce).
+
+## 7. KOMŞULAR (ci.yml kâhin adımları yerelde)
+| Komşu | UTC | Europe/Istanbul | Kanıt |
+|---|---|---|---|
+| `npm run test:kahin-cari` | GEÇTİ 29777/29777 | GEÇTİ 29777/29777 | `se2-kahin-cari-U` / `-I` |
+| cari `oz-test.py` | GEÇTİ 17717/17717 | GEÇTİ 17717/17717 | `se2-cari-oz-test-<TZ>` |
+| muhasebe kâhini `test_model.py` | GEÇTİ 310/310 | GEÇTİ 310/310 | `se2-kahin-muhasebe-model-<TZ>` |
+| `npm run test:kahin-defter` | GEÇTİ 187/187 | GEÇTİ 187/187 | `se2-kahin-defter-<TZ>` |
+| muhasebe kâhini `mutasyon.py` | BELİRSİZ — 30 dk arka plan sınırında kesildi (M55'e kadar 40 ÖLDÜ, 0 YAŞADI) | aynı | `se2-kahin-muhasebe-mutasyon-<TZ>-yarim.txt` |
+- `mutasyon.py` yeniden koşulmadı: kâhinin dosyalarına dokunulmadı (kabul E boş) → sonucu bu işle değişemez; DENENMEYEN'de.
+
+## 8. KABUL
+| Kabul | Sonuç |
+|---|---|
+| A — tabanda 'koşucu işlemi bilmiyor', sonra 0 | tabanda d76 çöküş (`se2-taban-kahin-cari-U`); yeni iki TZ 0 |
+| B — kâhin-cari iki TZ yeşil; AYRIŞTIRILMADI 0; GÖ işareti yalnız GÖ | GEÇTİ 29777/29777 × 2; yapım 640 kayıt, AYRIŞTIRILMADI 0; GÖ 34 adım, GÖ OLMAYAN 0 (iki TZ) |
+| C — mutantlar yakalanır | 5/5 cari KIRMIZI; muhasebe bozmaları 26/26 KIRMIZI |
+| D — `git diff t252-se2-taban -- server client` | BOŞ |
+| E — cari (kos.mjs / YAPIM-ASAMASI.json dışı) ve `test/bagimsiz/muhasebe` diff | ikisi de BOŞ |
+| F — iki öz test + kahin-defter iki TZ | GEÇTİ: cari oz-test 17717/17717 × 2, muhasebe test_model 310/310 × 2, kahin-defter 187/187 × 2 |
+| G — muhasebe yeni senaryolarda SINIFLANMADI 0; devirde gerileme yok | SINIFLANMADI 0 / adım sınıfsız 0; normalize gerileme 128 AYNI + 14 beklenen fark (yalnız GÖ ve s152 bilgi satırı) |
+
+## 9. KULLANICIYA SORULMALI
+- YOK (para / defter ayrışması bulunmadı; GÖ farkları program özelliği olmadığından, kilit farkları yanıtlanmış S-KLDK-2 / S-K3-1 kararlarından).
+
+## 10. BAŞ MİMAR KARARI GEREKİYOR
+1. **Mahsup Et reddi KODSUZ** (d71 mm; d74 n1m / n3m / n4m1 / n5m1 / n7m): program 409'u yalnız iletiyle veriyor; koşucu ileti metnine bağlanmadı (NB-4) → "kod:yok"; 6 kayıt 'eşleme' paketinde kalır. Seçenek: (a) programa ret kodu eklemek (Mahsup Et turu — kod değişikliği) ya da (b) eşleme kaydı olarak kalsın. Öneri (a): ileti metni kilit tur 4b-1'de değişiyor, kodsuz ret her ileti değişiminde kayar.
+2. **`cari_ac {tur: "diger"}`** koşucu "customer" gönderiyor (program `other` var): değiştirmek d63 Ödeme Hatırlatma "kime" sayılarını oynatır (bakım 31'den açık). Değiştirilmedi.
+3. **d71 KIK toplam (k1 / k2 / k3)** elle 'K1–K5 birleşik tur' etiketli kaldı; fark artık K1–K5 (30000 ↔ 60000) + S-KLDK-2 (60000 → 90000) karışımı — ana oturum ayrıştırmalı (iki pakete bölünemiyor: tek kayıt).
+
+## 11. PROGRAM BULGUSU
+- YOK. d76 aşan iade programda `pos-refund-exceeds` 409 ile reddediliyor (NB-6 tuttu); kilitli dönem reddi `period-locked` (NB-7).
+
+## 12. SONRAKİ SÜRÜME (2.5.1'E 20.11 kuralı — program davranışını değiştirmez)
+- Yapım üreticisi elle etiketi yalnız kendi sonucu AYRIŞTIRILMADI iken korur: d64 / d79 gecikmiş kayıtları sonraki `--yapim-asamasi-yaz`'da yeniden 'Ç5-B tur 2' olur (araç sınırı; ana oturum fark dökümünde görür).
+- Muhasebe `gerileme.py` devir senaryolarında kullanılamıyor (cari sırası kayıt kimliğine bağlı; aynı kodun iki koşusu FARKLI) — normalize karşılaştırma araca alınmalı (bu işte not defterindeki `ger_fark.py` kullanıldı; araç bakımı bu işin kapsamı dışında tutuldu).
+
+## 13. DOĞRULANMADI
+- s157 'KİLİT TUR 4b-2: S-KLDK-1' farkı beklenirken AYNI çıktı — kâhinin s157'de bugünkü davranışla örtüşen bir yol seçmiş olması mümkün; kâhin kodu OKUNMADI (kural), nedeni doğrulanmadı.
+- gp04 `karsiligini_yaz` devirden SONRA olduğu için 'bekleyen D4' (D4-YENI-YIL-KAYIT) sınıfına düştü, GÖ değil — iki iş birlikte; ayrıştırma GÖ turunda.
+
+## 14. DENENMEYEN
+- `test:kahin-tutar`, `test:kahin-ebelge`, `test:kahin-maliyet`, mobil kâhin koşulmadı (bu işin dosyalarına dokunmuyor).
+- Muhasebe kâhininin `mutasyon.py`'si iki TZ'de 30 dk arka plan sınırında yarıda kaldı (BELİRSİZ; tamamlanan 40 mutantın hepsi ÖLDÜ); kâhin dosyaları değişmediği için yeniden koşulmadı.
+- Tam `npm test` (görev metni gereği YOK), e2e, Windows (CI'de).
+- Muhasebe sürücüsünün devir dışı eski senaryoları (s01–s120 devirsiz) yeniden koşulmadı — değişen kod yalnız devir karşılaştırması, GÖ olay işaretleme, POS iade satırı ve red kodu eşlemesi; GÖ / POS iade olayı yalnız yeni senaryolarda ve rastgele-1/2/3/7'de.
+
+## 15. CI LİSTESİNE EKLENECEK
+- Muhasebe sürücüsü (`node test/bagimsiz/muhasebe-surucu/kos.mjs` + `devir_oz_denetim.py`) CI'de YOK — eklenecek (iki TZ).
+- `go_denetim.py` (GÖ işaretinin yalnız GÖ adımlarında olduğu) koşucunun içine ya da CI'ye.
+
+## 16. KILAVUZ ÖNERİSİ
+- YOK (program davranışı değişmedi).
+
+## Ek A — Sınıflama tablosu (CARİ; yapım aşaması listesi, 640 kayıt)
+| Paket | Kayıt | Senaryolar |
+|---|---|---|
+| Gider Ödemesi (GÖ) | 245 | gp01 32, gp02 106, gp03 82; Y35-7 etiketi 25 (c14a 3, c14e 3, d17 5, d18 5, d22 2, d23 2, d26 1, d33 2, d63 2) |
+| Ç5-C | 353 | (değişmedi; d64 SA / SD gecikmiş elle geri) |
+| KİLİT TUR 4b-2: S-KLDK-2 | 17 | d71 6, d79 11 |
+| KİLİT TUR 4b-2: S-K3-1 | 12 | d75 |
+| eşleme | 6 | d71 mm, d74 n1m / n3m / n4m1 / n5m1 / n7m (Mahsup Et kodsuz) |
+| K1–K5 birleşik tur | 5 | d71 KIK toplam k1 / k2 / k3 + KIK ödenen k1 / k3 (elle etiket korundu; tabanda 6 idi — k2 ödenen kapandı) |
+| Cari kâhini 36 | 2 | d77 projeksiyon / takvim sayaçları (kâhin sızıntısı) |
+| AYRIŞTIRILMADI | 0 | |
+
+## Ek B — Sınıflama tablosu (MUHASEBE; yeni senaryolar, iki TZ; son sütun satır + olay U'larının işleri)
+| Senaryo | TZ | AYNI | U | P | K | R | ÖLÇÜLEMEDİ | SINIFLANMADI | adım sınıfsız | U'nun işleri |
+|---|---|---|---|---|---|---|---|---|---|---|
+| gp01-b15-gider-odemesi-temel | UTC | 17 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | Gider Ödemesi (GÖ) 7; GÖRÜNÜM-YOK (açık kalemler: programda okunacak uç yok) 1 |
+| gp02-b15-gider-odemesi-duzelt-sil-kilit | UTC | 20 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | Gider Ödemesi (GÖ) 10 |
+| gp03-b15-karsiligini-yaz | UTC | 18 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | Gider Ödemesi (GÖ) 3; GÖRÜNÜM-YOK (açık kalemler: programda okunacak uç yok) 1 |
+| gp04-b15-devir-bilgi | UTC | 42 | 26 | 0 | 0 | 0 | 0 | 0 | 0 | D4-YENI-YIL-KAYIT (yeni yıl dosyasına kayıt) 1; Gider Ödemesi (GÖ) 27 |
+| gp05-b15-gider-odemesi-komsular | UTC | 116 | 43 | 0 | 0 | 0 | 0 | 0 | 0 | Gider Ödemesi (GÖ) 44; GÖRÜNÜM-YOK (açık kalemler: programda okunacak uç yok) 1 |
+| rastgele-1 | UTC | 352 | 50 | 0 | 0 | 0 | 34 | 0 | 0 | 2.5.1-Ç7b-B1 (F-06 finansman 780) 4; D4-ARSIV (arşiv dosyası raporu) 3; D4-DEVRI-YENILE (N-14 / M9) 1; D4-YENI-YIL-BILANCO (KD1 / S-1 gösterimi) 1; D4-YENI-YIL-KAYIT (yeni yıl dosyasına kayıt) 46; D4-YENI-YIL-RAPOR (yeni yıl dosyası) 4; Gider Ödemesi (GÖ) 57 |
+| rastgele-2 | UTC | 329 | 65 | 0 | 0 | 0 | 34 | 0 | 0 | 2.5.1-Ç7b-B1 (F-06 finansman 780) 4; D4-ARSIV (arşiv dosyası raporu) 3; D4-DEVRI-YENILE (N-14 / M9) 1; D4-YENI-YIL-BILANCO (KD1 / S-1 gösterimi) 1; D4-YENI-YIL-KAYIT (yeni yıl dosyasına kayıt) 50; D4-YENI-YIL-RAPOR (yeni yıl dosyası) 4; Gider Ödemesi (GÖ) 74 |
+| rastgele-3 | UTC | 371 | 41 | 0 | 0 | 0 | 34 | 0 | 0 | 2.5.1-Ç7b-B1 (F-06 finansman 780) 4; D4-ARSIV (arşiv dosyası raporu) 3; D4-DEVRI-YENILE (N-14 / M9) 1; D4-YENI-YIL-BILANCO (KD1 / S-1 gösterimi) 1; D4-YENI-YIL-KAYIT (yeni yıl dosyasına kayıt) 44; D4-YENI-YIL-RAPOR (yeni yıl dosyası) 4; Gider Ödemesi (GÖ) 54 |
+| rastgele-7 | UTC | 310 | 56 | 3 | 0 | 0 | 50 | 0 | 0 | 2.5.1-Ç7b-B1 (F-06 finansman 780) 4; D4-ARSIV (arşiv dosyası raporu) 3; D4-DEVRI-YENILE (N-14 / M9) 1; D4-YENI-YIL-BILANCO (KD1 / S-1 gösterimi) 1; D4-YENI-YIL-KAYIT (yeni yıl dosyasına kayıt) 47; D4-YENI-YIL-RAPOR (yeni yıl dosyası) 4; Gider Ödemesi (GÖ) 66; Ç5-C 1 |
+| s152-kd3-bm6-odeme-kalemi-devir | UTC | 94 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | D4-YENI-YIL-KAYIT (yeni yıl dosyasına kayıt) 1; D4-YENI-YIL-RAPOR (yeni yıl dosyası) 1; Gider Ödemesi (GÖ) 2 |
+| s157-b15-kldk1-kilidi-ac-duzelttigi-gun | UTC | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| s158-b15-kldk2-kilitten-sonra-bagli-iade | UTC | 12 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | KİLİT TUR 4b-2: S-KLDK-2 2 |
+| s159-b15-sk31-mahsup-kilitten-sonra | UTC | 16 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | KİLİT TUR 4b-2: S-K3-1 2 |
+| s160-b15-sk32-geri-alinmamis-kilit | UTC | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| s161-b15-pos-iade-asimi | UTC | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| s162-b15-kldk2-kilit-sonra-kalkar | UTC | 13 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |  |
+| gp01-b15-gider-odemesi-temel | Europe-Istanbul | 17 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | Gider Ödemesi (GÖ) 7; GÖRÜNÜM-YOK (açık kalemler: programda okunacak uç yok) 1 |
+| gp02-b15-gider-odemesi-duzelt-sil-kilit | Europe-Istanbul | 20 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | Gider Ödemesi (GÖ) 10 |
+| gp03-b15-karsiligini-yaz | Europe-Istanbul | 18 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | Gider Ödemesi (GÖ) 3; GÖRÜNÜM-YOK (açık kalemler: programda okunacak uç yok) 1 |
+| gp04-b15-devir-bilgi | Europe-Istanbul | 42 | 26 | 0 | 0 | 0 | 0 | 0 | 0 | D4-YENI-YIL-KAYIT (yeni yıl dosyasına kayıt) 1; Gider Ödemesi (GÖ) 27 |
+| gp05-b15-gider-odemesi-komsular | Europe-Istanbul | 116 | 43 | 0 | 0 | 0 | 0 | 0 | 0 | Gider Ödemesi (GÖ) 44; GÖRÜNÜM-YOK (açık kalemler: programda okunacak uç yok) 1 |
+| rastgele-1 | Europe-Istanbul | 352 | 50 | 0 | 0 | 0 | 34 | 0 | 0 | 2.5.1-Ç7b-B1 (F-06 finansman 780) 4; D4-ARSIV (arşiv dosyası raporu) 3; D4-DEVRI-YENILE (N-14 / M9) 1; D4-YENI-YIL-BILANCO (KD1 / S-1 gösterimi) 1; D4-YENI-YIL-KAYIT (yeni yıl dosyasına kayıt) 46; D4-YENI-YIL-RAPOR (yeni yıl dosyası) 4; Gider Ödemesi (GÖ) 57 |
+| rastgele-2 | Europe-Istanbul | 329 | 65 | 0 | 0 | 0 | 34 | 0 | 0 | 2.5.1-Ç7b-B1 (F-06 finansman 780) 4; D4-ARSIV (arşiv dosyası raporu) 3; D4-DEVRI-YENILE (N-14 / M9) 1; D4-YENI-YIL-BILANCO (KD1 / S-1 gösterimi) 1; D4-YENI-YIL-KAYIT (yeni yıl dosyasına kayıt) 50; D4-YENI-YIL-RAPOR (yeni yıl dosyası) 4; Gider Ödemesi (GÖ) 74 |
+| rastgele-3 | Europe-Istanbul | 371 | 41 | 0 | 0 | 0 | 34 | 0 | 0 | 2.5.1-Ç7b-B1 (F-06 finansman 780) 4; D4-ARSIV (arşiv dosyası raporu) 3; D4-DEVRI-YENILE (N-14 / M9) 1; D4-YENI-YIL-BILANCO (KD1 / S-1 gösterimi) 1; D4-YENI-YIL-KAYIT (yeni yıl dosyasına kayıt) 44; D4-YENI-YIL-RAPOR (yeni yıl dosyası) 4; Gider Ödemesi (GÖ) 54 |
+| rastgele-7 | Europe-Istanbul | 310 | 56 | 3 | 0 | 0 | 50 | 0 | 0 | 2.5.1-Ç7b-B1 (F-06 finansman 780) 4; D4-ARSIV (arşiv dosyası raporu) 3; D4-DEVRI-YENILE (N-14 / M9) 1; D4-YENI-YIL-BILANCO (KD1 / S-1 gösterimi) 1; D4-YENI-YIL-KAYIT (yeni yıl dosyasına kayıt) 47; D4-YENI-YIL-RAPOR (yeni yıl dosyası) 4; Gider Ödemesi (GÖ) 66; Ç5-C 1 |
+| s152-kd3-bm6-odeme-kalemi-devir | Europe-Istanbul | 94 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | D4-YENI-YIL-KAYIT (yeni yıl dosyasına kayıt) 1; D4-YENI-YIL-RAPOR (yeni yıl dosyası) 1; Gider Ödemesi (GÖ) 2 |
+| s157-b15-kldk1-kilidi-ac-duzelttigi-gun | Europe-Istanbul | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| s158-b15-kldk2-kilitten-sonra-bagli-iade | Europe-Istanbul | 12 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | KİLİT TUR 4b-2: S-KLDK-2 2 |
+| s159-b15-sk31-mahsup-kilitten-sonra | Europe-Istanbul | 16 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | KİLİT TUR 4b-2: S-K3-1 2 |
+| s160-b15-sk32-geri-alinmamis-kilit | Europe-Istanbul | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| s161-b15-pos-iade-asimi | Europe-Istanbul | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| s162-b15-kldk2-kilit-sonra-kalkar | Europe-Istanbul | 13 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |  |
+
+## Ek C — Paketlere düşenler
+- **KİLİT TUR 4b-2'YE**: cari d71 KIK taksit ödenen 6 + d79 11 (S-KLDK-2), d75 12 (S-K3-1); muhasebe s158 2 satır (U-KLDK2/s158/gecikmis, /kart — S-KLDK-2), s159 fatura + red mahsup 7 (U-K31 — S-K3-1). s157 (S-KLDK-1) fark vermedi.
+- **GÖ'YE**: cari 245 kayıt (34 adım işaretli; gp01 7, gp02 21, gp03 6); muhasebe gp01–05, rastgele-1/2/3/7, s152 olay ve satırları (Ek B), devir raporu `bilgi` KARSILIGI_GIRILMEMIS_AVANS. GÖ turu bitince: koşucudaki `goMu` işareti ve sürücüdeki GÖ'süz kâhin geçişi KALDIRILMALI (yoksa GÖ'nün kendi farkları gizlenir).
+- **Ç5-C'YE**: cari 353 (değişmedi; d64 SA / SD gecikmiş elle geri Ç5-C), muhasebe rastgele-7 1.
+
+## Ek D — Kâhin bakımına girdi
+- d77 (Y35-10 (c)): kâhin C4 iadesini SUSTURURKEN genel sayaçları (`k1:projeksiyon:cari`, `k1:takvim:cariKalemSayisi`) yazıyor; program S-KD3-1 = a ile ayrı kalem gösteriyor → kâhin bu iki sayacı da susturmalı ya da S-KD3-1 = a'ya göre saymalı (paket 'Cari kâhini 36').
+
+## Ek E — Yapım aşaması fark dökümü
+- §3.1 + kanıt `se2-yapim-fark.txt` (yeni 264, kapanan 9, değeri değişen 9), elle etiketler §3.2 + `se2-yapim-elle.txt`.
