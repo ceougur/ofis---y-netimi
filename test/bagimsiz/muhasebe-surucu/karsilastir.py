@@ -49,6 +49,7 @@ SIN = json.load(open(A.siniflama, encoding="utf-8")) if A.siniflama and os.path.
 # SÜRÜCÜ BAKIMI 6 (2.5.1 devir sürücüsü): devir ön izlemesi ↔ kâhinin devir raporu ayrı modülde (aynı klasör; kâhinin klasörüne yazmaz).
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import devir_karsilastir as DK  # noqa: E402
+import mali_karsilastir as MK  # noqa: E402   (Ç6-ÖN, 2.5.2: mali tablo eşlemesi)
 BOZMA = DK.boz(P, A.boz) if A.boz else None
 if A.boz and not BOZMA:
     print(f"BOZMA YAPILAMADI: {A.boz} (bu senaryoda bozulacak yer yok)")
@@ -693,6 +694,8 @@ def sinifla(senaryo, rapor, alan, anahtar):
             continue
         if k.get("anahtar") not in (None, "*", anahtar):
             continue
+        if k.get("anahtar_onek") and not str(anahtar).startswith(k["anahtar_onek"]):   # Ç6-ÖN: ay ekli Kesin Değil / bilgi kodları (KDV_MAHSUBU_YAPILMAMIS:<ay>)
+            continue
         return k
     return None
 
@@ -817,6 +820,55 @@ def karsilastir_gorunum(prg, kah, bug, et, rapor_adi, sadece=None, acik_toplam=N
 
 
 GECMIS_GUN = {}   # rapor adı → program o rapordan önce daha ileri günlü olay girmişti (kâhin yalnız ≤ t sayar; program as-of okumaz)
+
+
+MALI_KAHIN = []
+
+
+def mali_satirlar(o, r, ad, var_olan):
+    """Ç6-ÖN: bir mali tablo raporunun eşleme satırları (sınıflı). Kâhin: programın uyguladığı olaylarla kâhinin kendi koşusu (MK.kahin_raporlari; senaryo başına bir kez)."""
+    if not MALI_KAHIN:
+        MALI_KAHIN.append(MK.kahin_raporlari(S, P, B, M, DAL, A.dal))
+    kr, cikar, hata = MALI_KAHIN[0]
+    m = r["mali"]
+    on = {"gelir_tablosu": "gt", "bilanco": "bil", "degerleme": "deg"}[o["rapor"]]
+    if hata:
+        return [{"alan": f"{on}_yanit", "anahtar": "-", "program": None, "kahin": None, "bugun": None, "sinif": "OLCULEMEDI", "aciklama": f"kâhin programın uyguladığı olaylarla koşulamadı ({hata}); çıkarılan olaylar {cikar}"}]
+    k = kr.get(ad)
+    if k is None:
+        return [{"alan": f"{on}_yanit", "anahtar": "-", "program": None, "kahin": None, "bugun": None, "sinif": "OLCULEMEDI", "aciklama": f"kâhin bu raporu üretmedi (programın uyguladığı olaylarla; çıkarılan olaylar {cikar})"}]
+    if "hata" in m:
+        return [tyk_satir(f"{on}_yanit", "-", f"HATA {m.get('hata')} {m.get('kod')}", "rapor", YOK_BUGUN, set(), ad)]
+    out = []
+    iade = MK.kalemsiz_iade_var(r, P, MK.rapor_sonu(o["rapor"], m))
+    for alan, anahtar, p, kv in MK.satirlar(o["rapor"], m, k, P.get("urun_kimlik") or {}):
+        x = tyk_satir(alan, anahtar, p, kv, YOK_BUGUN, set(), ad)
+        if x["sinif"] == "SINIFLANMADI" and iade and MK.stok_degeri(alan, anahtar):
+            x["sinif"], x["aciklama"] = "OLCULEMEDI", MK.IADE_ACIKLAMA
+        elif x["sinif"] == "SINIFLANMADI" and alan in MK.HESAP_ALANLAR and not MK.turev_satiri(alan, anahtar):
+            t = MK.turev_sinif(alan, anahtar, var_olan)
+            if t:
+                x["sinif"], x["aciklama"] = t[0], t[1]
+                if t[2]:
+                    x["kimlik"] = t[2]
+        if cikar:
+            x["kahin_kosusu"] = f"programın uygulamadığı olaylar çıkarılarak ({len(cikar)} olay)"
+        out.append(x)
+    # İkinci geçiş: türev satırlar (kalem / toplam / hesaplanmış Dönem Net Kârı) önce aynı raporun mali hesap satırlarından, dayanak yoksa var olan karşılaştırmadan.
+    for x in out:
+        if x["sinif"] == "SINIFLANMADI" and MK.turev_satiri(x["alan"], x["anahtar"]):
+            t = MK.mali_turev(x, out, m) or MK.turev_sinif(x["alan"], x["anahtar"], var_olan)
+            if t and t[0] != "SINIFLANMADI":
+                x["sinif"], x["aciklama"] = t[0], t[1]
+                if t[2]:
+                    x["kimlik"] = t[2]
+            elif t:
+                x["aciklama"] = t[1]
+    var = {(x["alan"], x["anahtar"]) for x in out}
+    for alan, anahtar in sorted(MK.gerekli(o["rapor"], k) - var):
+        out.append({"alan": "mali_kapsam", "anahtar": f"{alan}:{anahtar}", "program": None, "kahin": "var", "bugun": None, "sinif": "SINIFLANMADI",
+                    "aciklama": "KAPSAM: kâhinin bu çıktısı hiçbir satırla karşılaştırılmadı (sürücü eşlemesi eksik)"})
+    return out
 
 
 def tyk_satir(alan, anahtar, p, k, b, kimlik, rapor_adi, yok=False):
@@ -1033,6 +1085,11 @@ for x_r, a, b, acik_r, ara_hata in rapor_sirasi:
     elif o["rapor"] == "acilis_fisleri":
         kah = (B["dallar"].get("A", {}).get("raporlar", {}) or {}).get(ad)
         out["satirlar"] = [tyk_satir("acilis_fisleri", o.get("tarih", ""), None, json.dumps(kah, ensure_ascii=False), None, {"D4-(7)"}, ad, yok=True)]
+    # Ç6-ÖN (2.5.2): mali tablo eşlemesi — programın Gelir Tablosu / Bilanço / değerleme yanıtı (`mali`) ↔ kâhinin raporu; satırlar AYRI alan adlarıyla (gt_* / bil_* / deg_*)
+    # eklenir, yukarıdaki hesap satırları DEĞİŞMEZ. Eşleme: docs/devir/2.5.2-DEVAM/c6on-rapor.md §1; modül mali_karsilastir.py.
+    if o["rapor"] in ("bilanco", "gelir_tablosu", "degerleme") and isinstance(r.get("mali"), dict):
+        out["satirlar"] = out["satirlar"] + mali_satirlar(o, r, ad, out["satirlar"])
+        out["mali_eslesme"] = "Ç6-ÖN: kalemler, tahmini SMM, Kesin Değil, bilgi, değerleme karşılaştırıldı (gt_* / bil_* / deg_* satırları)"
     out["ozet"] = {s: sum(1 for x in out["satirlar"] if (x["sinif"] == s if s in ("AYNI", "U", "SINIFLANMADI", "OLCULEMEDI", "SUSMA") else s in x["sinif"].split("/"))) for s in ("AYNI", "U", "P", "K", "R", "SINIFLANMADI", "OLCULEMEDI", "SUSMA")}
     raporlar[ad] = out
 

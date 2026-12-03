@@ -1454,6 +1454,25 @@ async function raporOku(o) {
   if (o.rapor === "yevmiye") out.yevmiye = await rapor("yevmiye", { ...(bas ? { from: bas } : {}), ...(son ? { to: son } : {}) });
   if (o.rapor === "buyuk_defter") out.buyuk_defter_yok = "Büyük Defter (hesap ekstresi) programda yok — Ç6";
   if (o.rapor === "degerleme") out.stok = await rapor("stok-durumu", {});
+  // Ç6-ÖN (2.5.2; iş listesi A 18): mali tablolar programın Ç6-HESAP okuma uçlarından (ekransız; server/routes/financial-statements.mjs). Ham yanıt YENİ `mali` alanında —
+  // yukarıdaki eski okumalar DEĞİŞMEZ (gerileme). Karşılaştırma mali_karsilastir.py; ürün kimliği → kâhin anahtarı `urun_kimlik`.
+  const mali = async yol => {
+    // Senaryonun `defter_turu`'su (kâhin dili) ↔ programın Defter Türü (Fatura Ayarları › Firma Bilgisi; lib/book-type.mjs — yalnız mali tabloların Bilgi Amaçlı / serbest meslek
+    // dipnotunu değiştirir). İlk mali tablo okumasından ÖNCE bir kez (eski sürüm aşamasında bu ayar yok); sonuç YENİ `defter_turu` alanında (kurulum listesi değişmez — gerileme).
+    if (!program.defter_turu && s.defter_turu) {
+      const kod = { bilanco: "balance", serbest_meslek: "professional", isletme: "operating" }[s.defter_turu] || null;
+      const r = kod ? await api("PUT", "/api/workspace/invoices/settings", { bookType: kod }, "kurulum:defter-turu") : null;
+      program.defter_turu = { senaryo: s.defter_turu, kod, status: r ? r.status : null, ...(r && !r.ok ? { ileti: r.ileti } : {}) };
+    }
+    const r = await api("GET", `/api/workspace/financial-statements/${yol}`, undefined, `rapor:mali-${o.rapor}`);
+    return r.ok ? r.data : { hata: r.status, kod: r.kod, ileti: r.ileti };
+  };
+  if (o.rapor === "gelir_tablosu") out.mali = await mali(`income-statement?${new URLSearchParams({ from: bas, to: son }).toString()}`);
+  if (o.rapor === "bilanco") out.mali = await mali(`balance-sheet?${new URLSearchParams({ date: son }).toString()}`);
+  if (o.rapor === "degerleme") out.mali = await mali(`stock-valuation?${new URLSearchParams({ date: son }).toString()}`);
+  if (out.mali) program.urun_kimlik = Object.fromEntries(Object.entries(ids.urun).map(([k, id]) => [id, k]));
+  // Ç6-ÖN: kalemsiz iadenin programda stoğa dönen miktarı bu ana kadar (değere bağlı mali satırlar ÖLÇÜLEMEDİ — devir karşılaştırmasının §0.4 sınırının aynısı).
+  if (out.mali) out.kalemsiz_iade = kalemsizIade.slice();
   // ---- B1 / Tek Yükümlülük Kuyruğu raporları (kâhin bakımı 1–2). Programın BUGÜNKÜ okumaları; "bugün" = raporun günü (sahte saat). Geçmiş günlü
   // raporda (o.tarih < o ana kadarki en büyük olay günü) program sonradan girilmiş kayıtları da görür — `gecmis_gunlu` işareti (karşılaştırıcı yazar).
   const cariKart = async c => {
