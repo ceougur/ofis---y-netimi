@@ -1,0 +1,43 @@
+{
+  "ad": "f-eski-d4c1-whatsapp-UTC",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/devir-d4c1-whatsapp.test.mjs",
+  "commit": "4d82ddf0c138752d232eccf2cf0d9fc5ced4d844",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 7,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T02:40:27.931Z",
+  "sure_sn": 0.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 2,
+    "gecen": 0,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4c tur 1 — WhatsApp devirde: bugünkü kurallar AYNEN; Devri Geri Al = bugünkü Yedekten Geri Yükle (ilke 1–5) › (a) (b) (c1) (c2) (iii) (e): Geri Al ile bugünkü geri yüklemenin sonuçları BİREBİR aynı; beklenenler ilkeden",
+      "konum": "test/devir-d4c1-whatsapp.test.mjs:125:3",
+      "hata": "Devri Geri Al yok (eski kod) (beklenen true, gelen ~)"
+    },
+    {
+      "ad": "D4c tur 1 — WhatsApp devirde: bugünkü kurallar AYNEN; Devri Geri Al = bugünkü Yedekten Geri Yükle (ilke 1–5) › (iii') devir / yedek anında açık ve Geri Al'a kadar HİÇ yürümemiş toplu iş: Geri Al'dan sonra bugünkü geri yüklemedeki gibi 'Durduruldu (Geri Yükleme)', kişiye ileti GİTMEZ (eski iş dirilmez)",
+      "konum": "test/devir-d4c1-whatsapp.test.mjs:150:3",
+      "hata": "Devri Geri Al yok (eski kod) (beklenen true, gelen ~)"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-f/kanit/2026-12-03/f-eski-d4c1-whatsapp-UTC.log",
+  "klasor": "/dev/shm/f-eski-d4c1",
+  "ham_cikti_sha256": "149cf23e4ca15cd3fd1c65b93bd7309342c485b7283b7c9397693912831d98c7",
+  "ham_cikti_bayt": 3185
+}

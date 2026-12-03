@@ -1,0 +1,108 @@
+{
+  "ad": "f-eski-e2e-senaryo-bkt1-bildirim-252-UTC",
+  "komut": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-bkt1-bildirim-252.mjs",
+  "commit": "9f560d9f26f3a73b43d65b9644e68ab6a91a2564",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 5,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T02:46:01.990Z",
+  "sure_sn": 30.7,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 23,
+    "gecen": 8,
+    "basarisiz": 15,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 15 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "1440 px: aynı ret ikinci kez — görünen uzun bildirim 0 (beklenen 1, ×2)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "390 px: aynı ret ikinci kez — görünen uzun bildirim 0 (beklenen 1, ×2)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "390 × 844: Değersiz satırının ×'ı ekranın altına kaydırılınca bildirimin üstünde (düğme alt 825, bildirim üst 456)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "390 × 844: kaydın ×'ı ekranın altına kaydırılınca bildirimin üstünde (düğme alt 825, bildirim üst 456)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "390 × 844: reddedilen ödemenin ×'ı ekranın altına kaydırılınca bildirimin üstünde (düğme alt 825, bildirim üst 456)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "360 × 640: Değersiz satırının ×'ı ekranın altına kaydırılınca bildirimin üstünde (düğme alt 621, bildirim üst 354)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "360 × 640: kaydın ×'ı ekranın altına kaydırılınca bildirimin üstünde (düğme alt 621, bildirim üst 354)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "360 × 640: reddedilen ödemenin ×'ı ekranın altına kaydırılınca bildirimin üstünde (düğme alt 621, bildirim üst 354)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "pencerenin son öğesinden Tab: pencere → pencere → pencere",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "× Enter denenemedi (Tab bildirime ulaşmadı)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "320 × 568: 10 kart / not (azalış: \"Önceki Dönem İndirilecek KDV Azalışı (Ocak 2026)\"); ekran dışında / kesik [\"Önceki Dönem İndirilecek KDV Azalışı (Ocak 2026)\",\"Ödenecek KDV\",\"KDV Mahsup Fişi\",\"Mahsuptan Sonra Değişen Ay\",\"İndirilecek KDV Azalışı Düşülen Ay\"]; pencere 282 px, rapor alanı 246 px (iç",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "360 × 640: 10 kart / not (azalış: \"Önceki Dönem İndirilecek KDV Azalışı (Ocak 2026)\"); ekran dışında / kesik [\"KDV Mahsup Fişi\",\"Mahsuptan Sonra Değişen Ay\",\"İndirilecek KDV Azalışı Düşülen Ay\"]; pencere 322 px, rapor alanı 286 px (içerik 360); pencere yana kayıyor true, sayfa false",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "390 × 844: 10 kart / not (azalış: \"Önceki Dönem İndirilecek KDV Azalışı (Ocak 2026)\"); ekran dışında / kesik [\"KDV Mahsup Fişi\",\"Mahsuptan Sonra Değişen Ay\",\"İndirilecek KDV Azalışı Düşülen Ay\"]; pencere 352 px, rapor alanı 316 px (içerik 373); pencere yana kayıyor true, sayfa false",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "390 × 844: tablo 635/314 px (YANA KAYIYOR), pencere yana kaymıyor, Geri Al ekranda true, 3 ay, rozet \"Mahsuptan Sonra Değişti\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "360 × 640: tablo 635/284 px (YANA KAYIYOR), pencere yana kaymıyor, Geri Al ekranda true, 3 ay, rozet \"Mahsuptan Sonra Değişti\"",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-f/kanit/2026-12-03/f-eski-e2e-senaryo-bkt1-bildirim-252-UTC.log",
+  "klasor": "/dev/shm/f-eski-bkt1",
+  "ham_cikti_sha256": "9ef3fc3633148c5906f214c5482e08b835754f71bb7c59feff4cb1dfd0df55b7",
+  "ham_cikti_bayt": 4173
+}

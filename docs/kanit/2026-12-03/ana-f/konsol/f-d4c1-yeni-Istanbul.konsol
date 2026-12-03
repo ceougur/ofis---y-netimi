@@ -1,0 +1,355 @@
+TAP version 13
+# Subtest: D4c tur 1 — 001 Devri Geri Al (hazırlık + yeniden başlatma)
+    # Subtest: 001: devir (yeniden başlatma) → devirden sonra 3 kayıt → Geri Al hazırlanır (kip açık, 'Program Yeniden Başlatılacak') → yeniden başlatmada devir öncesi hâl; kayıt / klasör / iz açılışta
+    ok 1 - 001: devir (yeniden başlatma) → devirden sonra 3 kayıt → Geri Al hazırlanır (kip açık, 'Program Yeniden Başlatılacak') → yeniden başlatmada devir öncesi hâl; kayıt / klasör / iz açılışta
+      ---
+      duration_ms: 1962.40584
+      type: 'test'
+      ...
+    1..1
+ok 1 - D4c tur 1 — 001 Devri Geri Al (hazırlık + yeniden başlatma)
+  ---
+  duration_ms: 1963.108629
+  type: 'suite'
+  ...
+# Subtest: D4c tur 1 — redler (DEVİR NEDEN DURDU: dört alanlı Türkçe ileti; veri ve yedek aynen)
+    # Subtest: devir yok / onay / gerekçe / parola / yedek yok / yedek bozuk / ikinci istek ve bakımda (nedenler birlikte)
+    ok 1 - devir yok / onay / gerekçe / parola / yedek yok / yedek bozuk / ikinci istek ve bakımda (nedenler birlikte)
+      ---
+      duration_ms: 1823.723729
+      type: 'test'
+      ...
+    1..1
+ok 2 - D4c tur 1 — redler (DEVİR NEDEN DURDU: dört alanlı Türkçe ileti; veri ve yedek aynen)
+  ---
+  duration_ms: 1823.899755
+  type: 'suite'
+  ...
+# Subtest: D4c tur 1 — Geri Al → yeniden devir; Geri Al'dan sonra genel geri yükleme
+    # Subtest: 002: Geri Al → aynı K ile yeniden devir → ilk devirle AYNI Devir Raporu; devirden SONRAKİ rutin yedek reddedilir, devirden ÖNCEKİ yüklenir
+    ok 1 - 002: Geri Al → aynı K ile yeniden devir → ilk devirle AYNI Devir Raporu; devirden SONRAKİ rutin yedek reddedilir, devirden ÖNCEKİ yüklenir
+      ---
+      duration_ms: 2455.542211
+      type: 'test'
+      ...
+    1..1
+ok 3 - D4c tur 1 — Geri Al → yeniden devir; Geri Al'dan sonra genel geri yükleme
+  ---
+  duration_ms: 2455.756123
+  type: 'suite'
+  ...
+# Subtest: D4c tur 1 — belgeler / mesaj arşivi / secret.key; disk dolu; kilitli dosya (Windows benzetimi)
+    # Subtest: belgeler: yedekten ÜZERİNE yazılmaz, yalnız eksikler tamamlanır; mesaj arşivi birleşir (canlıdaki büyümüş dosya korunur); secret.key canlı kalır
+    ok 1 - belgeler: yedekten ÜZERİNE yazılmaz, yalnız eksikler tamamlanır; mesaj arşivi birleşir (canlıdaki büyümüş dosya korunur); secret.key canlı kalır
+      ---
+      duration_ms: 1961.68348
+      type: 'test'
+      ...
+    # Subtest: disk dolu → 'Diskte Yer Yok', canlı / kayıt aynen; kilitli dosya: kalıcı kilitte 'Dosya Kullanımda', kısa kilitte yeniden deneyerek GEÇER; arşiv klasörü taşınamazsa uyarı + kayıtsız arşiv (yeniden devir taşır)
+    ok 2 - disk dolu → 'Diskte Yer Yok', canlı / kayıt aynen; kilitli dosya: kalıcı kilitte 'Dosya Kullanımda', kısa kilitte yeniden deneyerek GEÇER; arşiv klasörü taşınamazsa uyarı + kayıtsız arşiv (yeniden devir taşır)
+      ---
+      duration_ms: 8496.011236
+      type: 'test'
+      ...
+    1..2
+ok 4 - D4c tur 1 — belgeler / mesaj arşivi / secret.key; disk dolu; kilitli dosya (Windows benzetimi)
+  ---
+  duration_ms: 10458.165312
+  type: 'suite'
+  ...
+# Subtest: D4c tur 1 — 002 Devri Geri Al (canlı; iki şirkette yalnız seçilen)
+    # Subtest: 002: ön bilgi (yedek tamam, devirden sonra 3 kayıt), ikinci onay, Geri Al → canlı devir öncesi hâliyle BİREBİR, arşiv kaydı yok, klasör arsiv/silinen'de, iz; 001 aynen
+    ok 1 - 002: ön bilgi (yedek tamam, devirden sonra 3 kayıt), ikinci onay, Geri Al → canlı devir öncesi hâliyle BİREBİR, arşiv kaydı yok, klasör arsiv/silinen'de, iz; 001 aynen
+      ---
+      duration_ms: 2691.696372
+      type: 'test'
+      ...
+    1..1
+ok 5 - D4c tur 1 — 002 Devri Geri Al (canlı; iki şirkette yalnız seçilen)
+  ---
+  duration_ms: 2692.563927
+  type: 'suite'
+  ...
+# Subtest: D4c tur 1 — Devri Geri Al'ın iletileri (DEVİR NEDEN DURDU)
+    # Subtest: kataloğun HER nedeni üretilir: dört alan temiz, tablo adı yok, durduranlarda en az iki adım ve verinin hâlini söyleyen güvence; uyarılar 'uyarir'
+    ok 1 - kataloğun HER nedeni üretilir: dört alan temiz, tablo adı yok, durduranlarda en az iki adım ve verinin hâlini söyleyen güvence; uyarılar 'uyarir'
+      ---
+      duration_ms: 8.009161
+      type: 'test'
+      ...
+    # Subtest: bakım kapısı: Geri Al'ın bakımı ve 001'in Geri Al bekleyişi kendi cümlesiyle (devrin cümleleri aynen)
+    ok 2 - bakım kapısı: Geri Al'ın bakımı ve 001'in Geri Al bekleyişi kendi cümlesiyle (devrin cümleleri aynen)
+      ---
+      duration_ms: 0.381579
+      type: 'test'
+      ...
+    # Subtest: KAYNAK TARAMASI: Geri Al'ın kodundaki her neden (devirGeriAlIletisi / undoRefuse / geriAlNeden / kod:) kataloğun anahtarı; katalog kaynağı = DEVIR_GERI_AL_KODLARI
+    ok 3 - KAYNAK TARAMASI: Geri Al'ın kodundaki her neden (devirGeriAlIletisi / undoRefuse / geriAlNeden / kod:) kataloğun anahtarı; katalog kaynağı = DEVIR_GERI_AL_KODLARI
+      ---
+      duration_ms: 3.644186
+      type: 'test'
+      ...
+    1..3
+ok 6 - D4c tur 1 — Devri Geri Al'ın iletileri (DEVİR NEDEN DURDU)
+  ---
+  duration_ms: 12.678394
+  type: 'suite'
+  ...
+# Subtest: D4c tur 1 — Geri Al'ın saf yardımcıları (yalnız son devir; yedek seçimi; onay sözcüğü)
+    # Subtest: undoTargetOf: iki yıllık zincirde öncekinin Geri Al'ı 'son-devir-degil'; kayıt ↔ canlı çalışma farkı 'devir-tutarsiz'; yıl verilmezse son
+    ok 1 - undoTargetOf: iki yıllık zincirde öncekinin Geri Al'ı 'son-devir-degil'; kayıt ↔ canlı çalışma farkı 'devir-tutarsiz'; yıl verilmezse son
+      ---
+      duration_ms: 5.798958
+      type: 'test'
+      ...
+    # Subtest: pickDevirBackup: kayıttaki ad; yoksa aynı yılın devir-öncesi etiketli + AYNI çalışmalı yedeği; yarım → bozuk; başka devrin → başka
+    ok 2 - pickDevirBackup: kayıttaki ad; yoksa aynı yılın devir-öncesi etiketli + AYNI çalışmalı yedeği; yarım → bozuk; başka devrin → başka
+      ---
+      duration_ms: 0.458374
+      type: 'test'
+      ...
+    1..2
+ok 7 - D4c tur 1 — Geri Al'ın saf yardımcıları (yalnız son devir; yedek seçimi; onay sözcüğü)
+  ---
+  duration_ms: 6.511913
+  type: 'suite'
+  ...
+# Subtest: D4c tur 1 — 002 Devri Geri Al'ın kesme noktaları (her noktada devirli YA devir öncesi; devirli kalanda yeniden deneme tamamlanır)
+    # Subtest: 002 · ölüm · kip
+    ok 1 - 002 · ölüm · kip
+      ---
+      duration_ms: 2633.957521
+      type: 'test'
+      ...
+    # Subtest: 002 · ölüm · yedek
+    ok 2 - 002 · ölüm · yedek
+      ---
+      duration_ms: 2574.204203
+      type: 'test'
+      ...
+    # Subtest: 002 · ölüm · alan
+    ok 3 - 002 · ölüm · alan
+      ---
+      duration_ms: 2896.646913
+      type: 'test'
+      ...
+    # Subtest: 002 · ölüm · sayim
+    ok 4 - 002 · ölüm · sayim
+      ---
+      duration_ms: 3233.892554
+      type: 'test'
+      ...
+    # Subtest: 002 · ölüm · gunluk
+    ok 5 - 002 · ölüm · gunluk
+      ---
+      duration_ms: 3150.474727
+      type: 'test'
+      ...
+    # Subtest: 002 · ölüm · geri-yukle
+    ok 6 - 002 · ölüm · geri-yukle
+      ---
+      duration_ms: 2103.110683
+      type: 'test'
+      ...
+    # Subtest: 002 · ölüm · kayit
+    ok 7 - 002 · ölüm · kayit
+      ---
+      duration_ms: 2160.288273
+      type: 'test'
+      ...
+    # Subtest: 002 · ölüm · arsiv
+    ok 8 - 002 · ölüm · arsiv
+      ---
+      duration_ms: 1942.540355
+      type: 'test'
+      ...
+    # Subtest: 002 · ölüm · belgeler
+    ok 9 - 002 · ölüm · belgeler
+      ---
+      duration_ms: 2021.095464
+      type: 'test'
+      ...
+    # Subtest: 002 · ölüm · iz
+    ok 10 - 002 · ölüm · iz
+      ---
+      duration_ms: 2013.444916
+      type: 'test'
+      ...
+    # Subtest: 002 · hata · kip
+    ok 11 - 002 · hata · kip
+      ---
+      duration_ms: 2273.710681
+      type: 'test'
+      ...
+    # Subtest: 002 · hata · yedek
+    ok 12 - 002 · hata · yedek
+      ---
+      duration_ms: 2356.727749
+      type: 'test'
+      ...
+    # Subtest: 002 · hata · alan
+    ok 13 - 002 · hata · alan
+      ---
+      duration_ms: 2514.868867
+      type: 'test'
+      ...
+    # Subtest: 002 · hata · sayim
+    ok 14 - 002 · hata · sayim
+      ---
+      duration_ms: 2598.676199
+      type: 'test'
+      ...
+    # Subtest: 002 · hata · gunluk
+    ok 15 - 002 · hata · gunluk
+      ---
+      duration_ms: 2676.74225
+      type: 'test'
+      ...
+    # Subtest: 002 · hata · geri-yukle
+    ok 16 - 002 · hata · geri-yukle
+      ---
+      duration_ms: 1820.952101
+      type: 'test'
+      ...
+    # Subtest: 002 · hata · kayit
+    ok 17 - 002 · hata · kayit
+      ---
+      duration_ms: 1758.353085
+      type: 'test'
+      ...
+    # Subtest: 002 · hata · arsiv
+    ok 18 - 002 · hata · arsiv
+      ---
+      duration_ms: 1792.073818
+      type: 'test'
+      ...
+    # Subtest: 002 · hata · belgeler
+    ok 19 - 002 · hata · belgeler
+      ---
+      duration_ms: 1844.917833
+      type: 'test'
+      ...
+    # Subtest: 002 · hata · iz
+    ok 20 - 002 · hata · iz
+      ---
+      duration_ms: 1791.996002
+      type: 'test'
+      ...
+    1..20
+ok 8 - D4c tur 1 — 002 Devri Geri Al'ın kesme noktaları (her noktada devirli YA devir öncesi; devirli kalanda yeniden deneme tamamlanır)
+  ---
+  duration_ms: 46160.834155
+  type: 'suite'
+  ...
+# Subtest: D4c tur 1 — 001 Devri Geri Al'ın kesme noktaları (her noktada devirli YA devir öncesi; devirli kalanda yeniden deneme tamamlanır)
+    # Subtest: 001 · ölüm · kip
+    ok 1 - 001 · ölüm · kip
+      ---
+      duration_ms: 2417.327263
+      type: 'test'
+      ...
+    # Subtest: 001 · ölüm · yedek
+    ok 2 - 001 · ölüm · yedek
+      ---
+      duration_ms: 2428.173252
+      type: 'test'
+      ...
+    # Subtest: 001 · ölüm · alan
+    ok 3 - 001 · ölüm · alan
+      ---
+      duration_ms: 2472.389885
+      type: 'test'
+      ...
+    # Subtest: 001 · ölüm · sayim
+    ok 4 - 001 · ölüm · sayim
+      ---
+      duration_ms: 2748.393977
+      type: 'test'
+      ...
+    # Subtest: 001 · ölüm · gunluk
+    ok 5 - 001 · ölüm · gunluk
+      ---
+      duration_ms: 2571.608572
+      type: 'test'
+      ...
+    # Subtest: 001 · ölüm · geri-yukle
+    ok 6 - 001 · ölüm · geri-yukle
+      ---
+      duration_ms: 1957.653875
+      type: 'test'
+      ...
+    # Subtest: 001 · hata · kip
+    ok 7 - 001 · hata · kip
+      ---
+      duration_ms: 2426.450245
+      type: 'test'
+      ...
+    # Subtest: 001 · hata · yedek
+    ok 8 - 001 · hata · yedek
+      ---
+      duration_ms: 2380.08731
+      type: 'test'
+      ...
+    # Subtest: 001 · hata · alan
+    ok 9 - 001 · hata · alan
+      ---
+      duration_ms: 2462.999626
+      type: 'test'
+      ...
+    # Subtest: 001 · hata · sayim
+    ok 10 - 001 · hata · sayim
+      ---
+      duration_ms: 2408.8138
+      type: 'test'
+      ...
+    # Subtest: 001 · hata · gunluk
+    ok 11 - 001 · hata · gunluk
+      ---
+      duration_ms: 2426.12969
+      type: 'test'
+      ...
+    # Subtest: 001 · hata · geri-yukle
+    ok 12 - 001 · hata · geri-yukle
+      ---
+      duration_ms: 2528.012953
+      type: 'test'
+      ...
+    1..12
+ok 9 - D4c tur 1 — 001 Devri Geri Al'ın kesme noktaları (her noktada devirli YA devir öncesi; devirli kalanda yeniden deneme tamamlanır)
+  ---
+  duration_ms: 29229.078151
+  type: 'suite'
+  ...
+# GÖZLEM geri-yukle {"mode":"geri-yukle","devirliOnIzleme":["Daha Önce Gönderildi","gönderilecek","gönderilecek","Sonucu Belirsiz"],"eOnce":["accepted"],"sonraOnIzleme":["Daha Önce Gönderildi","Daha Önce Gönderildi","gönderilecek","Sonucu Belirsiz"],"eSonra":{"durum":"stopped","kod":"restored","metin":"Durduruldu (Geri Yükleme): bu toplu gönderim bu bilgisayarda zaten bitmişti; yedekteki eski işler yeniden başlatılmaz.","isler":["stopped"]},"bYineDe":["accepted"],"dIsDosyada":true,"dYineDe":200,"ileti":{"A":1,"B":2,"C":1,"D":2,"E":1},"rootDigestAyni":true,"rootDurmaNedenleri":["done"]}
+# GÖZLEM geri-al {"mode":"geri-al","devirliOnIzleme":["Daha Önce Gönderildi","gönderilecek","gönderilecek","Sonucu Belirsiz"],"eOnce":["accepted"],"sonraOnIzleme":["Daha Önce Gönderildi","Daha Önce Gönderildi","gönderilecek","Sonucu Belirsiz"],"eSonra":{"durum":"stopped","kod":"restored","metin":"Durduruldu (Geri Yükleme): bu toplu gönderim bu bilgisayarda zaten bitmişti; yedekteki eski işler yeniden başlatılmaz.","isler":["stopped"]},"bYineDe":["accepted"],"dIsDosyada":true,"dYineDe":200,"ileti":{"A":1,"B":2,"C":1,"D":2,"E":1},"rootDigestAyni":true,"rootDurmaNedenleri":["done"]}
+# Subtest: D4c tur 1 — WhatsApp devirde: bugünkü kurallar AYNEN; Devri Geri Al = bugünkü Yedekten Geri Yükle (ilke 1–5)
+    # Subtest: (a) (b) (c1) (c2) (iii) (e): Geri Al ile bugünkü geri yüklemenin sonuçları BİREBİR aynı; beklenenler ilkeden
+    ok 1 - (a) (b) (c1) (c2) (iii) (e): Geri Al ile bugünkü geri yüklemenin sonuçları BİREBİR aynı; beklenenler ilkeden
+      ---
+      duration_ms: 3290.546798
+      type: 'test'
+      ...
+# GÖZLEM açık iş geri-yukle {"durum":"running","kod":"","metin":"","ileti":0,"defter":["open:","stop:restored"]} · geri-al {"durum":"running","kod":"","metin":"","ileti":0,"defter":["open:","stop:restored"]}
+    # Subtest: (iii') devir / yedek anında açık ve Geri Al'a kadar HİÇ yürümemiş toplu iş: Geri Al'dan sonra bugünkü geri yüklemedeki gibi 'Durduruldu (Geri Yükleme)', kişiye ileti GİTMEZ (eski iş dirilmez)
+    ok 2 - (iii') devir / yedek anında açık ve Geri Al'a kadar HİÇ yürümemiş toplu iş: Geri Al'dan sonra bugünkü geri yüklemedeki gibi 'Durduruldu (Geri Yükleme)', kişiye ileti GİTMEZ (eski iş dirilmez)
+      ---
+      duration_ms: 2493.369505
+      type: 'test'
+      ...
+    1..2
+ok 10 - D4c tur 1 — WhatsApp devirde: bugünkü kurallar AYNEN; Devri Geri Al = bugünkü Yedekten Geri Yükle (ilke 1–5)
+  ---
+  duration_ms: 5784.814217
+  type: 'suite'
+  ...
+1..10
+# tests 45
+# suites 10
+# pass 45
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 102534.035893
+
+[kanit] f-d4c1-yeni-Istanbul: GEÇTİ · çıkış 0 · 45/45 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 18b0a94 +1 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4

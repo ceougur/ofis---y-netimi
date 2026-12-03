@@ -1,0 +1,158 @@
+{
+  "ad": "f-eski-d4c1-kesinti-UTC",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/devir-d4c1-kesinti.test.mjs",
+  "commit": "4d82ddf0c138752d232eccf2cf0d9fc5ced4d844",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 7,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T02:40:26.930Z",
+  "sure_sn": 0.5,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 32,
+    "gecen": 0,
+    "basarisiz": 32,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 32 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4c tur 1 — 002 Devri Geri Al'ın kesme noktaları (her noktada devirli YA devir öncesi; devirli kalanda yeniden deneme tamamlanır) › 002 · ölüm · kip",
+      "konum": "test/devir-d4c1-kesinti.test.mjs:89:7",
+      "hata": "Devri Geri Al yok (eski kod) (beklenen true, gelen ~)"
+    },
+    {
+      "ad": "D4c tur 1 — 002 Devri Geri Al'ın kesme noktaları (her noktada devirli YA devir öncesi; devirli kalanda yeniden deneme tamamlanır) › 002 · ölüm · yedek",
+      "konum": "test/devir-d4c1-kesinti.test.mjs:89:7",
+      "hata": "Devri Geri Al yok (eski kod) (beklenen true, gelen ~)"
+    },
+    {
+      "ad": "D4c tur 1 — 002 Devri Geri Al'ın kesme noktaları (her noktada devirli YA devir öncesi; devirli kalanda yeniden deneme tamamlanır) › 002 · ölüm · alan",
+      "konum": "test/devir-d4c1-kesinti.test.mjs:89:7",
+      "hata": "Devri Geri Al yok (eski kod) (beklenen true, gelen ~)"
+    },
+    {
+      "ad": "D4c tur 1 — 002 Devri Geri Al'ın kesme noktaları (her noktada devirli YA devir öncesi; devirli kalanda yeniden deneme tamamlanır) › 002 · ölüm · sayim",
+      "konum": "test/devir-d4c1-kesinti.test.mjs:89:7",
+      "hata": "Devri Geri Al yok (eski kod) (beklenen true, gelen ~)"
+    },
+    {
+      "ad": "D4c tur 1 — 002 Devri Geri Al'ın kesme noktaları (her noktada devirli YA devir öncesi; devirli kalanda yeniden deneme tamamlanır) › 002 · ölüm · gunluk",
+      "konum": "test/devir-d4c1-kesinti.test.mjs:89:7",
+      "hata": "Devri Geri Al yok (eski kod) (beklenen true, gelen ~)"
+    },
+    {
+      "ad": "D4c tur 1 — 002 Devri Geri Al'ın kesme noktaları (her noktada devirli YA devir öncesi; devirli kalanda yeniden deneme tamamlanır) › 002 · ölüm · geri-yukle",
+      "konum": "test/devir-d4c1-kesinti.test.mjs:89:7",
+      "hata": "Devri Geri Al yok (eski kod) (beklenen true, gelen ~)"
+    },
+    {
+      "ad": "D4c tur 1 — 002 Devri Geri Al'ın kesme noktaları (her noktada devirli YA devir öncesi; devirli kalanda yeniden deneme tamamlanır) › 002 · ölüm · kayit",
+      "konum": "test/devir-d4c1-kesinti.test.mjs:89:7",
+      "hata": "Devri Geri Al yok (eski kod) (beklenen true, gelen ~)"
+    },
+    {
+      "ad": "D4c tur 1 — 002 Devri Geri Al'ın kesme noktaları (her noktada devirli YA devir öncesi; devirli kalanda yeniden deneme tamamlanır) › 002 · ölüm · arsiv",
+      "konum": "test/devir-d4c1-kesinti.test.mjs:89:7",
+      "hata": "Devri Geri Al yok (eski kod) (beklenen true, gelen ~)"
+    },
+    {
+      "ad": "D4c tur 1 — 002 Devri Geri Al'ın kesme noktaları (her noktada devirli YA devir öncesi; devirli kalanda yeniden deneme tamamlanır) › 002 · ölüm · belgeler",
+      "konum": "test/devir-d4c1-kesinti.test.mjs:89:7",
+      "hata": "Devri Geri Al yok (eski kod) (beklenen true, gelen ~)"
+    },
+    {
+      "ad": "D4c tur 1 — 002 Devri Geri Al'ın kesme noktaları (her noktada devirli YA devir öncesi; devirli kalanda yeniden deneme tamamlanır) › 002 · ölüm · iz",
+      "konum": "test/devir-d4c1-kesinti.test.mjs:89:7",
+      "hata": "Devri Geri Al yok (eski kod) (beklenen true, gelen ~)"
+    },
+    {
+      "ad": "D4c tur 1 — 002 Devri Geri Al'ın kesme noktaları (her noktada devirli YA devir öncesi; devirli kalanda yeniden deneme tamamlanır) › 002 · hata · kip",
+      "konum": "test/devir-d4c1-kesinti.test.mjs:89:7",
+      "hata": "Devri Geri Al yok (eski kod) (beklenen true, gelen ~)"
+    },
+    {
+      "ad": "D4c tur 1 — 002 Devri Geri Al'ın kesme noktaları (her noktada devirli YA devir öncesi; devirli kalanda yeniden deneme tamamlanır) › 002 · hata · yedek",
+      "konum": "test/devir-d4c1-kesinti.test.mjs:89:7",
+      "hata": "Devri Geri Al yok (eski kod) (beklenen true, gelen ~)"
+    },
+    {
+      "ad": "D4c tur 1 — 002 Devri Geri Al'ın kesme noktaları (her noktada devirli YA devir öncesi; devirli kalanda yeniden deneme tamamlanır) › 002 · hata · alan",
+      "konum": "test/devir-d4c1-kesinti.test.mjs:89:7",
+      "hata": "Devri Geri Al yok (eski kod) (beklenen true, gelen ~)"
+    },
+    {
+      "ad": "D4c tur 1 — 002 Devri Geri Al'ın kesme noktaları (her noktada devirli YA devir öncesi; devirli kalanda yeniden deneme tamamlanır) › 002 · hata · sayim",
+      "konum": "test/devir-d4c1-kesinti.test.mjs:89:7",
+      "hata": "Devri Geri Al yok (eski kod) (beklenen true, gelen ~)"
+    },
+    {
+      "ad": "D4c tur 1 — 002 Devri Geri Al'ın kesme noktaları (her noktada devirli YA devir öncesi; devirli kalanda yeniden deneme tamamlanır) › 002 · hata · gunluk",
+      "konum": "test/devir-d4c1-kesinti.test.mjs:89:7",
+      "hata": "Devri Geri Al yok (eski kod) (beklenen true, gelen ~)"
+    },
+    {
+      "ad": "D4c tur 1 — 002 Devri Geri Al'ın kesme noktaları (her noktada devirli YA devir öncesi; devirli kalanda yeniden deneme tamamlanır) › 002 · hata · geri-yukle",
+      "konum": "test/devir-d4c1-kesinti.test.mjs:89:7",
+      "hata": "Devri Geri Al yok (eski kod) (beklenen true, gelen ~)"
+    },
+    {
+      "ad": "D4c tur 1 — 002 Devri Geri Al'ın kesme noktaları (her noktada devirli YA devir öncesi; devirli kalanda yeniden deneme tamamlanır) › 002 · hata · kayit",
+      "konum": "test/devir-d4c1-kesinti.test.mjs:89:7",
+      "hata": "Devri Geri Al yok (eski kod) (beklenen true, gelen ~)"
+    },
+    {
+      "ad": "D4c tur 1 — 002 Devri Geri Al'ın kesme noktaları (her noktada devirli YA devir öncesi; devirli kalanda yeniden deneme tamamlanır) › 002 · hata · arsiv",
+      "konum": "test/devir-d4c1-kesinti.test.mjs:89:7",
+      "hata": "Devri Geri Al yok (eski kod) (beklenen true, gelen ~)"
+    },
+    {
+      "ad": "D4c tur 1 — 002 Devri Geri Al'ın kesme noktaları (her noktada devirli YA devir öncesi; devirli kalanda yeniden deneme tamamlanır) › 002 · hata · belgeler",
+      "konum": "test/devir-d4c1-kesinti.test.mjs:89:7",
+      "hata": "Devri Geri Al yok (eski kod) (beklenen true, gelen ~)"
+    },
+    {
+      "ad": "D4c tur 1 — 002 Devri Geri Al'ın kesme noktaları (her noktada devirli YA devir öncesi; devirli kalanda yeniden deneme tamamlanır) › 002 · hata · iz",
+      "konum": "test/devir-d4c1-kesinti.test.mjs:89:7",
+      "hata": "Devri Geri Al yok (eski kod) (beklenen true, gelen ~)"
+    },
+    {
+      "ad": "D4c tur 1 — 001 Devri Geri Al'ın kesme noktaları (her noktada devirli YA devir öncesi; devirli kalanda yeniden deneme tamamlanır) › 001 · ölüm · kip",
+      "konum": "test/devir-d4c1-kesinti.test.mjs:89:7",
+      "hata": "Devri Geri Al yok (eski kod) (beklenen true, gelen ~)"
+    },
+    {
+      "ad": "D4c tur 1 — 001 Devri Geri Al'ın kesme noktaları (her noktada devirli YA devir öncesi; devirli kalanda yeniden deneme tamamlanır) › 001 · ölüm · yedek",
+      "konum": "test/devir-d4c1-kesinti.test.mjs:89:7",
+      "hata": "Devri Geri Al yok (eski kod) (beklenen true, gelen ~)"
+    },
+    {
+      "ad": "D4c tur 1 — 001 Devri Geri Al'ın kesme noktaları (her noktada devirli YA devir öncesi; devirli kalanda yeniden deneme tamamlanır) › 001 · ölüm · alan",
+      "konum": "test/devir-d4c1-kesinti.test.mjs:89:7",
+      "hata": "Devri Geri Al yok (eski kod) (beklenen true, gelen ~)"
+    },
+    {
+      "ad": "D4c tur 1 — 001 Devri Geri Al'ın kesme noktaları (her noktada devirli YA devir öncesi; devirli kalanda yeniden deneme tamamlanır) › 001 · ölüm · sayim",
+      "konum": "test/devir-d4c1-kesinti.test.mjs:89:7",
+      "hata": "Devri Geri Al yok (eski kod) (beklenen true, gelen ~)"
+    },
+    {
+      "ad": "D4c tur 1 — 001 Devri Geri Al'ın kesme noktaları (her noktada devirli YA devir öncesi; devirli kalanda yeniden deneme tamamlanır) › 001 · ölüm · gunluk",
+      "konum": "test/devir-d4c1-kesinti.test.mjs:89:7",
+      "hata": "Devri Geri Al yok (eski kod) (beklenen true, gelen ~)"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-f/kanit/2026-12-03/f-eski-d4c1-kesinti-UTC.log",
+  "klasor": "/dev/shm/f-eski-d4c1",
+  "ham_cikti_sha256": "14c295b31462777b824e816b2362c05bb9bfa49e907d328f4b9fedfe1cd9ec03",
+  "ham_cikti_bayt": 33655
+}

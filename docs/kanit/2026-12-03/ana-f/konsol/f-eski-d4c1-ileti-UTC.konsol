@@ -1,0 +1,150 @@
+TAP version 13
+# Subtest: D4c tur 1 — Devri Geri Al'ın iletileri (DEVİR NEDEN DURDU)
+    # Subtest: kataloğun HER nedeni üretilir: dört alan temiz, tablo adı yok, durduranlarda en az iki adım ve verinin hâlini söyleyen güvence; uyarılar 'uyarir'
+    not ok 1 - kataloğun HER nedeni üretilir: dört alan temiz, tablo adı yok, durduranlarda en az iki adım ve verinin hâlini söyleyen güvence; uyarılar 'uyarir'
+      ---
+      duration_ms: 0.967806
+      type: 'test'
+      location: '/dev/shm/f-eski-d4c1/test/devir-d4c1-ileti.test.mjs:43:3'
+      failureType: 'testCodeFailure'
+      error: "Devri Geri Al'ın iletileri yok (eski kod)"
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/f-eski-d4c1/test/devir-d4c1-ileti.test.mjs:44:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: bakım kapısı: Geri Al'ın bakımı ve 001'in Geri Al bekleyişi kendi cümlesiyle (devrin cümleleri aynen)
+    not ok 2 - bakım kapısı: Geri Al'ın bakımı ve 001'in Geri Al bekleyişi kendi cümlesiyle (devrin cümleleri aynen)
+      ---
+      duration_ms: 0.715778
+      type: 'test'
+      location: '/dev/shm/f-eski-d4c1/test/devir-d4c1-ileti.test.mjs:80:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        The input did not match the regular expression /“002 · Örnek” şirketinde devir geri alınıyor; bu sırada kayıt girilemez\. Devir geri alınırken şirketin dosyası devir öncesi yedekle değiştirilir; araya giren kayıt kaybolurdu\./. Input:
+        
+        "“002 · Örnek” şirketinde devir geri alınıyor; bu sırada kayıt girilemez. Devir şirketin verisini arşiv ve yeni yıl olarak ayırırken araya giren kayıt iki dosyadan birinde kaybolurdu. Yapılacaklar: (1) Birkaç dakika sonra yeniden deneyin. (2) Devrin durumunu Yıl Sonu Devri'nde izleyebilirsiniz. Gidilecek yer: Ayarlar › Yıl Sonu Devri. Bu istekle hiçbir kayıt yazılmadı."
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: "“002 · Örnek” şirketinde devir geri alınıyor; bu sırada kayıt girilemez. Devir şirketin verisini arşiv ve yeni yıl olarak ayırırken araya giren kayıt iki dosyadan birinde kaybolurdu. Yapılacaklar: (1) Birkaç dakika sonra yeniden deneyin. (2) Devrin durumunu Yıl Sonu Devri'nde izleyebilirsiniz. Gidilecek yer: Ayarlar › Yıl Sonu Devri. Bu istekle hiçbir kayıt yazılmadı."
+      operator: 'match'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/f-eski-d4c1/test/devir-d4c1-ileti.test.mjs:82:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: KAYNAK TARAMASI: Geri Al'ın kodundaki her neden (devirGeriAlIletisi / undoRefuse / geriAlNeden / kod:) kataloğun anahtarı; katalog kaynağı = DEVIR_GERI_AL_KODLARI
+    not ok 3 - KAYNAK TARAMASI: Geri Al'ın kodundaki her neden (devirGeriAlIletisi / undoRefuse / geriAlNeden / kod:) kataloğun anahtarı; katalog kaynağı = DEVIR_GERI_AL_KODLARI
+      ---
+      duration_ms: 0.396331
+      type: 'test'
+      location: '/dev/shm/f-eski-d4c1/test/devir-d4c1-ileti.test.mjs:90:3'
+      failureType: 'testCodeFailure'
+      error: "Devri Geri Al'ın iletileri yok (eski kod)"
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/f-eski-d4c1/test/devir-d4c1-ileti.test.mjs:91:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 1 - D4c tur 1 — Devri Geri Al'ın iletileri (DEVİR NEDEN DURDU)
+  ---
+  duration_ms: 2.812812
+  type: 'suite'
+  location: '/dev/shm/f-eski-d4c1/test/devir-d4c1-ileti.test.mjs:42:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: D4c tur 1 — Geri Al'ın saf yardımcıları (yalnız son devir; yedek seçimi; onay sözcüğü)
+    # Subtest: undoTargetOf: iki yıllık zincirde öncekinin Geri Al'ı 'son-devir-degil'; kayıt ↔ canlı çalışma farkı 'devir-tutarsiz'; yıl verilmezse son
+    not ok 1 - undoTargetOf: iki yıllık zincirde öncekinin Geri Al'ı 'son-devir-degil'; kayıt ↔ canlı çalışma farkı 'devir-tutarsiz'; yıl verilmezse son
+      ---
+      duration_ms: 0.819815
+      type: 'test'
+      location: '/dev/shm/f-eski-d4c1/test/devir-d4c1-ileti.test.mjs:116:3'
+      failureType: 'testCodeFailure'
+      error: 'Devri Geri Al yok (eski kod)'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/f-eski-d4c1/test/devir-d4c1-ileti.test.mjs:118:12)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: pickDevirBackup: kayıttaki ad; yoksa aynı yılın devir-öncesi etiketli + AYNI çalışmalı yedeği; yarım → bozuk; başka devrin → başka
+    not ok 2 - pickDevirBackup: kayıttaki ad; yoksa aynı yılın devir-öncesi etiketli + AYNI çalışmalı yedeği; yarım → bozuk; başka devrin → başka
+      ---
+      duration_ms: 0.465904
+      type: 'test'
+      location: '/dev/shm/f-eski-d4c1/test/devir-d4c1-ileti.test.mjs:129:3'
+      failureType: 'testCodeFailure'
+      error: 'Devri Geri Al yok (eski kod)'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/f-eski-d4c1/test/devir-d4c1-ileti.test.mjs:131:12)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 2 - D4c tur 1 — Geri Al'ın saf yardımcıları (yalnız son devir; yedek seçimi; onay sözcüğü)
+  ---
+  duration_ms: 1.483758
+  type: 'suite'
+  location: '/dev/shm/f-eski-d4c1/test/devir-d4c1-ileti.test.mjs:115:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..2
+# tests 5
+# suites 2
+# pass 0
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 223.243914
+
+[kanit] başarısız testler (5):
+  ✖ D4c tur 1 — Devri Geri Al'ın iletileri (DEVİR NEDEN DURDU) › kataloğun HER nedeni üretilir: dört alan temiz, tablo adı yok, durduranlarda en az iki adım ve verinin hâlini söyleyen güvence; uyarılar 'uyarir' [test/devir-d4c1-ileti.test.mjs:43:3] — Devri Geri Al'ın iletileri yok (eski kod)
+  ✖ D4c tur 1 — Devri Geri Al'ın iletileri (DEVİR NEDEN DURDU) › bakım kapısı: Geri Al'ın bakımı ve 001'in Geri Al bekleyişi kendi cümlesiyle (devrin cümleleri aynen) [test/devir-d4c1-ileti.test.mjs:80:3] — The input did not match the regular expression /“002 · Örnek” şirketinde devir geri alınıyor; bu sırada kayıt girilemez\. Devir geri alınırken şirketin dosyası devir öncesi yedekle değiştirilir; araya giren kayıt kaybolurdu\./. Input: · "“002 · Örnek” şirketinde devir geri alınıyor; bu sırada kayıt girilemez. Devir şirketin verisini arşiv ve yeni yıl olarak ayırırken araya giren kayıt iki dosyadan birinde kaybolurdu. Yapılacaklar: (1) Birkaç dakika sonra yeniden deneyin. (2) Devrin durumunu Yıl Sonu Devri'nde izleyebilirsiniz. Gidilecek yer: Ayarlar › Yıl Sonu Devri. Bu istekle hiçbir kayıt yazılmadı." (beklenen , gelen “002 · Örnek” şirketinde devir geri alınıyor; bu sırada kayıt girilemez. Devir şirketin verisini arşiv ve yeni yıl olarak ayırırken araya giren kayıt iki dosyadan birinde kaybolurdu. Yapılacaklar: (1) Birkaç dakika sonra yeniden deneyin. (2) Devrin durumunu Yıl Sonu Devri'nde izleyebilirsiniz. Gidilecek yer: Ayarlar › Yıl Sonu Devri. Bu istekle hiçbir kayıt yazılmadı.)
+  ✖ D4c tur 1 — Devri Geri Al'ın iletileri (DEVİR NEDEN DURDU) › KAYNAK TARAMASI: Geri Al'ın kodundaki her neden (devirGeriAlIletisi / undoRefuse / geriAlNeden / kod:) kataloğun anahtarı; katalog kaynağı = DEVIR_GERI_AL_KODLARI [test/devir-d4c1-ileti.test.mjs:90:3] — Devri Geri Al'ın iletileri yok (eski kod)
+  ✖ D4c tur 1 — Geri Al'ın saf yardımcıları (yalnız son devir; yedek seçimi; onay sözcüğü) › undoTargetOf: iki yıllık zincirde öncekinin Geri Al'ı 'son-devir-degil'; kayıt ↔ canlı çalışma farkı 'devir-tutarsiz'; yıl verilmezse son [test/devir-d4c1-ileti.test.mjs:116:3] — Devri Geri Al yok (eski kod)
+  ✖ D4c tur 1 — Geri Al'ın saf yardımcıları (yalnız son devir; yedek seçimi; onay sözcüğü) › pickDevirBackup: kayıttaki ad; yoksa aynı yılın devir-öncesi etiketli + AYNI çalışmalı yedeği; yarım → bozuk; başka devrin → başka [test/devir-d4c1-ileti.test.mjs:129:3] — Devri Geri Al yok (eski kod)
+
+[kanit] f-eski-d4c1-ileti-UTC: BAŞARISIZ (çıkış 1; 5 başarısız, 0 iptal) · çıkış 1 · 0/5 geçti, 5 başarısız, 0 iptal, 0 atlanan · commit 4d82ddf +7 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4

@@ -1,0 +1,224 @@
+02:33 eski kopya /dev/shm/f-eski-d4b2 = t252-d4b2-taban (0dbe74ab7) + 5 dosya (t252-d4c1-taban)
+02:33 eski kopya /dev/shm/f-eski-d4c1 = t252-d4c1-taban (4d82ddf0c) + 6 dosya (t252-d4c1-uc)
+02:33 eski kopya /dev/shm/f-eski-mi2d = t252-mi2d-taban (7e139a31c) + 2 dosya (t252-mi2d-uc)
+02:33 eski kopya /dev/shm/f-eski-bkt1 = t252-bkt1-taban (9f560d9f2) + 4 dosya (t252-bkt1-uc)
+02:33 mutasyon kopyası /dev/shm/f-mut = 18b0a9472
+02:33 PARÇA Y1 başladı · yük 1.16 0.79 0.91
+02:33 PARÇA E1 başladı · yük 1.16 0.79 0.91
+02:34 f-e2e-senaryo-grup-raporu-252-UTC çıkış 0 · [kanit] f-e2e-senaryo-grup-raporu-252-UTC: GEÇTİ · çıkış 0 · 32/32 geçti, 0 başarısız, 0 iptal, 0 atlanan
+02:34 f-d4b2-yeni-UTC çıkış 0 · [kanit] f-d4b2-yeni-UTC: GEÇTİ · çıkış 0 · 101/101 geçti, 0 başarısız, 0 iptal, 0 atlanan
+02:35 f-e2e-senaryo-bkt1-cari-252-UTC çıkış 0 · [kanit] f-e2e-senaryo-bkt1-cari-252-UTC: GEÇTİ · çıkış 0 · 36/36 geçti, 0 başarısız, 0 iptal, 0 atlanan
+02:35 f-e2e-senaryo-bkt1-bildirim-252-UTC çıkış 0 · [kanit] f-e2e-senaryo-bkt1-bildirim-252-UTC: GEÇTİ · çıkış 0 · 23/23 geçti, 0 başarısız, 0 iptal, 0 atlanan
+02:36 f-d4c1-yeni-UTC çıkış 0 · [kanit] f-d4c1-yeni-UTC: GEÇTİ · çıkış 0 · 45/45 geçti, 0 başarısız, 0 iptal, 0 atlanan
+02:36 f-mi2d-yeni-UTC çıkış 0 · [kanit] f-mi2d-yeni-UTC: GEÇTİ · çıkış 0 · 106/106 geçti, 0 başarısız, 0 iptal, 0 atlanan
+02:36 PARÇA Y1 bitti
+02:36 PARÇA Y2 başladı · yük 3.68 2.22 1.46
+02:38 f-d4b2-yeni-Istanbul çıkış 0 · [kanit] f-d4b2-yeni-Istanbul: GEÇTİ · çıkış 0 · 101/101 geçti, 0 başarısız, 0 iptal, 0 atlanan
+02:39 f-e2e-tarih-elle-tarama-252-UTC çıkış 0 · [kanit] f-e2e-tarih-elle-tarama-252-UTC: GEÇTİ · çıkış 0 · 30/30 geçti, 0 başarısız, 0 iptal, 0 atlanan
+02:39 PARÇA E1 bitti
+02:39 PARÇA E2 başladı · yük 3.56 2.67 1.73
+02:39 f-e2e-senaryo-grup-raporu-252-Istanbul çıkış 0 · [kanit] f-e2e-senaryo-grup-raporu-252-Istanbul: GEÇTİ · çıkış 0 · 32/32 geçti, 0 başarısız, 0 iptal, 0 atlanan
+02:39 f-d4c1-yeni-Istanbul çıkış 0 · [kanit] f-d4c1-yeni-Istanbul: GEÇTİ · çıkış 0 · 45/45 geçti, 0 başarısız, 0 iptal, 0 atlanan
+02:40 f-mi2d-yeni-Istanbul çıkış 0 · [kanit] f-mi2d-yeni-Istanbul: GEÇTİ · çıkış 0 · 106/106 geçti, 0 başarısız, 0 iptal, 0 atlanan
+02:40 PARÇA Y2 bitti
+02:40 PARÇA EB başladı · yük 2.64 2.66 1.81
+02:40 /dev/shm/f-eski-d4b2 zaten var — yeniden kurulmadı
+02:40 f-eski-d4b2-takas-UTC çıkış 1 · [kanit] f-eski-d4b2-takas-UTC: BAŞARISIZ (çıkış 1; 6 başarısız, 0 iptal) · çıkış 1 · 0/6 geçti, 6 başarısız, 0 iptal, 0 atlanan
+02:40 f-eski-d4b2-kesinti-UTC çıkış 1 · [kanit] f-eski-d4b2-kesinti-UTC: BAŞARISIZ (çıkış 1; 26 başarısız, 0 iptal) · çıkış 1 · 0/26 geçti, 26 başarısız, 0 iptal, 0 atlanan
+02:40 f-eski-d4b2-dosya-UTC çıkış 1 · [kanit] f-eski-d4b2-dosya-UTC: BAŞARISIZ (çıkış 1; 10 başarısız, 0 iptal) · çıkış 1 · 0/10 geçti, 10 başarısız, 0 iptal, 0 atlanan
+02:40 f-eski-d4b2-ileti-UTC çıkış 1 · [kanit] f-eski-d4b2-ileti-UTC: BAŞARISIZ (çıkış 1; 2 başarısız, 0 iptal) · çıkış 1 · 0/2 geçti, 2 başarısız, 0 iptal, 0 atlanan
+02:40 /dev/shm/f-eski-d4c1 zaten var — yeniden kurulmadı
+02:40 f-eski-d4c1-geri-al-UTC çıkış 1 · [kanit] f-eski-d4c1-geri-al-UTC: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 0/1 geçti, 1 başarısız, 0 iptal, 0 atlanan
+02:40 f-eski-d4c1-geri-al-yollar-UTC çıkış 1 · [kanit] f-eski-d4c1-geri-al-yollar-UTC: BAŞARISIZ (çıkış 1; 5 başarısız, 0 iptal) · çıkış 1 · 0/5 geçti, 5 başarısız, 0 iptal, 0 atlanan
+02:40 f-eski-d4c1-kesinti-UTC çıkış 1 · [kanit] f-eski-d4c1-kesinti-UTC: BAŞARISIZ (çıkış 1; 32 başarısız, 0 iptal) · çıkış 1 · 0/32 geçti, 32 başarısız, 0 iptal, 0 atlanan
+02:40 f-eski-d4c1-ileti-UTC çıkış 1 · [kanit] f-eski-d4c1-ileti-UTC: BAŞARISIZ (çıkış 1; 5 başarısız, 0 iptal) · çıkış 1 · 0/5 geçti, 5 başarısız, 0 iptal, 0 atlanan
+02:40 f-eski-d4c1-whatsapp-UTC çıkış 1 · [kanit] f-eski-d4c1-whatsapp-UTC: BAŞARISIZ (çıkış 1; 2 başarısız, 0 iptal) · çıkış 1 · 0/2 geçti, 2 başarısız, 0 iptal, 0 atlanan
+02:40 /dev/shm/f-eski-mi2d zaten var — yeniden kurulmadı
+02:40 f-e2e-senaryo-bkt1-cari-252-Istanbul çıkış 0 · [kanit] f-e2e-senaryo-bkt1-cari-252-Istanbul: GEÇTİ · çıkış 0 · 36/36 geçti, 0 başarısız, 0 iptal, 0 atlanan
+02:40 f-eski-mi2d-api-UTC çıkış 1 · [kanit] f-eski-mi2d-api-UTC: BAŞARISIZ (çıkış 1; 16 başarısız, 0 iptal) · çıkış 1 · 3/19 geçti, 16 başarısız, 0 iptal, 0 atlanan
+02:40 f-eski-mi2d-api-Istanbul çıkış 1 · [kanit] f-eski-mi2d-api-Istanbul: BAŞARISIZ (çıkış 1; 16 başarısız, 0 iptal) · çıkış 1 · 3/19 geçti, 16 başarısız, 0 iptal, 0 atlanan
+02:40 PARÇA EB bitti
+02:40 PARÇA M1 başladı · yük 2.69 2.67 1.82
+02:40 f-e2e-senaryo-bkt1-bildirim-252-Istanbul çıkış 0 · [kanit] f-e2e-senaryo-bkt1-bildirim-252-Istanbul: GEÇTİ · çıkış 0 · 23/23 geçti, 0 başarısız, 0 iptal, 0 atlanan
+02:42 f-mut-d4b2-p1-UTC çıkış 1 · [kanit] f-mut-d4b2-p1-UTC: BELİRSİZ (özet satırı tanınmadı) · çıkış 0 · özet yok
+02:44 f-mut-d4b2-p2-UTC çıkış 1 · [kanit] f-mut-d4b2-p2-UTC: BELİRSİZ (özet satırı tanınmadı) · çıkış 0 · özet yok
+02:44 f-mut-d4b2-p3-UTC çıkış 1 · [kanit] f-mut-d4b2-p3-UTC: BELİRSİZ (özet satırı tanınmadı) · çıkış 0 · özet yok
+02:44 f-e2e-tarih-elle-tarama-252-Istanbul çıkış 0 · [kanit] f-e2e-tarih-elle-tarama-252-Istanbul: GEÇTİ · çıkış 0 · 30/30 geçti, 0 başarısız, 0 iptal, 0 atlanan
+02:44 PARÇA E2 bitti
+02:44 PARÇA EE başladı · yük 1.98 2.44 1.93
+02:44 /dev/shm/f-eski-mi2d zaten var — yeniden kurulmadı
+02:44 f-mut-d4b2-p4-UTC çıkış 1 · [kanit] f-mut-d4b2-p4-UTC: BELİRSİZ (özet satırı tanınmadı) · çıkış 0 · özet yok
+02:44 PARÇA M1 bitti
+02:44 PARÇA M2 başladı · yük 2.43 2.52 1.96
+02:45 f-eski-e2e-grup-raporu-UTC çıkış 1 · [kanit] f-eski-e2e-grup-raporu-UTC: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 1/2 geçti, 1 başarısız, 0 iptal, 0 atlanan
+02:45 /dev/shm/f-eski-bkt1 zaten var — yeniden kurulmadı
+02:46 f-eski-e2e-senaryo-bkt1-cari-252-UTC çıkış 1 · [kanit] f-eski-e2e-senaryo-bkt1-cari-252-UTC: BAŞARISIZ (çıkış 1; 29 başarısız, 0 iptal) · çıkış 1 · 7/36 geçti, 29 başarısız, 0 iptal, 0 atlanan
+02:46 f-mut-d4b2-p1-Istanbul çıkış 1 · [kanit] f-mut-d4b2-p1-Istanbul: BELİRSİZ (özet satırı tanınmadı) · çıkış 0 · özet yok
+02:46 f-eski-e2e-senaryo-bkt1-bildirim-252-UTC çıkış 1 · [kanit] f-eski-e2e-senaryo-bkt1-bildirim-252-UTC: BAŞARISIZ (çıkış 1; 15 başarısız, 0 iptal) · çıkış 1 · 8/23 geçti, 15 başarısız, 0 iptal, 0 atlanan
+02:48 f-mut-d4b2-p2-Istanbul çıkış 1 · [kanit] f-mut-d4b2-p2-Istanbul: BELİRSİZ (özet satırı tanınmadı) · çıkış 0 · özet yok
+02:48 f-mut-d4b2-p3-Istanbul çıkış 1 · [kanit] f-mut-d4b2-p3-Istanbul: BELİRSİZ (özet satırı tanınmadı) · çıkış 0 · özet yok
+02:49 f-mut-d4b2-p4-Istanbul çıkış 1 · [kanit] f-mut-d4b2-p4-Istanbul: BELİRSİZ (özet satırı tanınmadı) · çıkış 0 · özet yok
+02:49 PARÇA M2 bitti
+02:49 PARÇA M3 başladı · yük 2.96 2.97 2.29
+02:49 f-eski-e2e-tarih-elle-tarama-252-UTC çıkış 1 · [kanit] f-eski-e2e-tarih-elle-tarama-252-UTC: BAŞARISIZ (çıkış 1; 11 başarısız, 0 iptal) · çıkış 1 · 19/30 geçti, 11 başarısız, 0 iptal, 0 atlanan
+02:49 PARÇA EE bitti
+02:49 PARÇA EK1 başladı · yük 3.01 2.97 2.33
+02:50 f-k-fatura-243-daha-fazla-yaris-UTC çıkış 0 · [kanit] f-k-fatura-243-daha-fazla-yaris-UTC: GEÇTİ · çıkış 0 · 9/9 geçti, 0 başarısız, 0 iptal, 0 atlanan
+02:50 f-k-fatura-243-duzen-kaymasi-UTC çıkış 0 · [kanit] f-k-fatura-243-duzen-kaymasi-UTC: GEÇTİ · çıkış 0 · 7/7 geçti, 0 başarısız, 0 iptal, 0 atlanan
+02:51 f-k-gg243-dar2-ekran-UTC çıkış 0 · [kanit] f-k-gg243-dar2-ekran-UTC: GEÇTİ · çıkış 0 · 21/21 geçti, 0 başarısız, 0 iptal, 0 atlanan
+02:51 f-k-senaryo-214-UTC çıkış 0 · [kanit] f-k-senaryo-214-UTC: GEÇTİ · çıkış 0 · 48/48 geçti, 0 başarısız, 0 iptal, 0 atlanan
+02:53 f-k-senaryo-216-UTC çıkış 0 · [kanit] f-k-senaryo-216-UTC: GEÇTİ · çıkış 0 · 54/54 geçti, 0 başarısız, 0 iptal, 0 atlanan
+02:55 f-k-senaryo-222-UTC çıkış 0 · [kanit] f-k-senaryo-222-UTC: GEÇTİ · çıkış 0 · 60/60 geçti, 0 başarısız, 0 iptal, 0 atlanan
+02:55 f-k-senaryo-acilis-eslestirme-250-UTC çıkış 0 · [kanit] f-k-senaryo-acilis-eslestirme-250-UTC: GEÇTİ · çıkış 0 · 29/29 geçti, 0 başarısız, 0 iptal, 0 atlanan
+02:56 f-k-senaryo-banka-210-temel-UTC çıkış 0 · [kanit] f-k-senaryo-banka-210-temel-UTC: GEÇTİ · çıkış 0 · 80/80 geçti, 0 başarısız, 0 iptal, 0 atlanan
+02:57 f-mut-d4c1-UTC çıkış 1 · [kanit] f-mut-d4c1-UTC: BELİRSİZ (özet satırı tanınmadı) · çıkış 0 · özet yok
+02:58 f-mut-mi2d-UTC çıkış 1 · [kanit] f-mut-mi2d-UTC: BELİRSİZ (özet satırı tanınmadı) · çıkış 0 · özet yok
+02:58 PARÇA M3 bitti
+02:58 PARÇA M4 başladı · yük 2.95 3.27 2.78
+03:01 f-k-senaryo-banka-210-UTC çıkış 0 · [kanit] f-k-senaryo-banka-210-UTC: GEÇTİ · çıkış 0 · 429/429 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:02 f-k-senaryo-banka-rapor-243-UTC çıkış 0 · [kanit] f-k-senaryo-banka-rapor-243-UTC: GEÇTİ · çıkış 0 · 38/38 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:03 f-k-senaryo-c7b-kabul-250-UTC çıkış 0 · [kanit] f-k-senaryo-c7b-kabul-250-UTC: GEÇTİ · çıkış 0 · 39/39 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:03 f-k-senaryo-degersiz-iptal-m2t2-251-UTC çıkış 0 · [kanit] f-k-senaryo-degersiz-iptal-m2t2-251-UTC: GEÇTİ · çıkış 0 · 41/41 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:04 f-k-senaryo-dkfix-250-UTC çıkış 0 · [kanit] f-k-senaryo-dkfix-250-UTC: GEÇTİ · çıkış 0 · 21/21 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:04 f-k-senaryo-iade-246-UTC çıkış 0 · [kanit] f-k-senaryo-iade-246-UTC: GEÇTİ · çıkış 0 · 26/26 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:05 f-k-senaryo-iz32-230-UTC çıkış 0 · [kanit] f-k-senaryo-iz32-230-UTC: GEÇTİ · çıkış 0 · 41/41 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:05 f-k-senaryo-izt4-250-UTC çıkış 0 · [kanit] f-k-senaryo-izt4-250-UTC: GEÇTİ · çıkış 0 · 21/21 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:06 f-k-senaryo-kdv-kayitsiz-atlama-252-UTC çıkış 0 · [kanit] f-k-senaryo-kdv-kayitsiz-atlama-252-UTC: GEÇTİ · çıkış 0 · 22/22 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:06 f-k-senaryo-pil-karti-245-UTC çıkış 0 · [kanit] f-k-senaryo-pil-karti-245-UTC: GEÇTİ · çıkış 0 · 85/85 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:06 f-k-senaryo-tarih-248-UTC çıkış 0 · [kanit] f-k-senaryo-tarih-248-UTC: GEÇTİ · çıkış 0 · 43/43 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:06 f-mut-d4c1-Istanbul çıkış 1 · [kanit] f-mut-d4c1-Istanbul: BELİRSİZ (özet satırı tanınmadı) · çıkış 0 · özet yok
+03:06 PARÇA M4 bitti
+03:06 BITTI Y1 Y2 EB M1 M2 M3 M4
+03:07 f-k-senaryo-ui251-gorunum-UTC çıkış 0 · [kanit] f-k-senaryo-ui251-gorunum-UTC: GEÇTİ · çıkış 0 · 72/72 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:07 PARÇA EK1 bitti
+03:07 PARÇA EK2 başladı · yük 2.20 3.66 3.37
+03:07 f-k-gg243-banka-kart-aciklama-UTC çıkış 0 · [kanit] f-k-gg243-banka-kart-aciklama-UTC: GEÇTİ · çıkış 0 · 11/11 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:07 PARÇA P8a başladı · yük 1.94 3.56 3.34
+03:08 f-k-senaryo-213-UTC çıkış 0 · [kanit] f-k-senaryo-213-UTC: GEÇTİ · çıkış 0 · 64/64 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:09 f-k-senaryo-215-UTC çıkış 0 · [kanit] f-k-senaryo-215-UTC: GEÇTİ · çıkış 0 · 73/73 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:10 f-k-senaryo-217-UTC çıkış 0 · [kanit] f-k-senaryo-217-UTC: GEÇTİ · çıkış 0 · 65/65 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:12 f-k-senaryo-220-UTC çıkış 0 · [kanit] f-k-senaryo-220-UTC: GEÇTİ · çıkış 0 · 25/25 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:14 f-k-senaryo-225-uyari-UTC çıkış 0 · [kanit] f-k-senaryo-225-uyari-UTC: GEÇTİ · çıkış 0 · 36/36 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:14 f-k-senaryo-banka-210-eski-satir-UTC çıkış 0 · [kanit] f-k-senaryo-banka-210-eski-satir-UTC: GEÇTİ · çıkış 0 · 29/29 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:15 ders 10 taraması (Mİ-2 server/lib/mobile.mjs değişti; test/e2e'de api/mobil geçen senaryolar): senaryo-mobil-ozet-247 + senaryo-mobil-iphone-248 komşu listesinde YOKTU → EK4'e eklendi (84 → 86; ikisi CI'de npm betik adıyla var)
+03:16 f-k-senaryo-banka-210b-UTC çıkış 0 · [kanit] f-k-senaryo-banka-210b-UTC: GEÇTİ · çıkış 0 · 90/90 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:16 f-k-senaryo-ekstre-ayrinti-245-UTC çıkış 0 · [kanit] f-k-senaryo-ekstre-ayrinti-245-UTC: GEÇTİ · çıkış 0 · 37/37 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:16 f-k-senaryo-ekstre-ayrinti-247-UTC çıkış 0 · [kanit] f-k-senaryo-ekstre-ayrinti-247-UTC: GEÇTİ · çıkış 0 · 34/34 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:17 f-k-senaryo-iz5-230-UTC çıkış 0 · [kanit] f-k-senaryo-iz5-230-UTC: GEÇTİ · çıkış 0 · 44/44 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:19 f-k-senaryo-izt-250-UTC çıkış 0 · [kanit] f-k-senaryo-izt-250-UTC: GEÇTİ · çıkış 0 · 20/20 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:19 f-k-senaryo-kdv-devreden-251-UTC çıkış 0 · [kanit] f-k-senaryo-kdv-devreden-251-UTC: GEÇTİ · çıkış 0 · 14/14 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:19 f-k-senaryo-kdv-donemi-250-UTC çıkış 0 · [kanit] f-k-senaryo-kdv-donemi-250-UTC: GEÇTİ · çıkış 0 · 23/23 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:19 f-tam-P8a çıkış 0 · [kanit] f-tam-P8a: GEÇTİ · çıkış 0 · 1810/1810 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:19 PARÇA P8a bitti
+03:19 PARÇA P8b başladı · yük 2.14 2.54 2.95
+03:19 f-k-senaryo-kdv-zincir-251-UTC çıkış 0 · [kanit] f-k-senaryo-kdv-zincir-251-UTC: GEÇTİ · çıkış 0 · 12/12 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:20 f-k-senaryo-mobil-yazma-247-UTC çıkış 0 · [kanit] f-k-senaryo-mobil-yazma-247-UTC: GEÇTİ · çıkış 0 · 74/74 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:20 f-k-senaryo-ux18-244-UTC çıkış 0 · [kanit] f-k-senaryo-ux18-244-UTC: GEÇTİ · çıkış 0 · 27/27 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:23 f-k-ui-ux-217-UTC çıkış 0 · [kanit] f-k-ui-ux-217-UTC: GEÇTİ · çıkış 0 · 407/407 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:23 f-k-uiux-a-243-UTC çıkış 0 · [kanit] f-k-uiux-a-243-UTC: GEÇTİ · çıkış 0 · 51/51 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:24 f-k-uiux-b-243-UTC çıkış 0 · [kanit] f-k-uiux-b-243-UTC: GEÇTİ · çıkış 0 · 58/58 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:24 f-k-yuruyus-s229-250-UTC çıkış 1 · [kanit] f-k-yuruyus-s229-250-UTC: BAŞARISIZ (özet satırı tanınmadı) · çıkış 1 · özet yok
+03:24 PARÇA EK2 bitti
+03:24 BITTI E1 E2 EE EK1 EK2
+03:25 f-k-yuruyus-s229-250-UTC-ortamli çıkış 1 · [kanit] f-k-yuruyus-s229-250-UTC-ortamli: BELİRSİZ (özet satırı tanınmadı) · çıkış 0 · özet yok (ROOT/OUT verilerek yeniden — ilk koşu ortam değişkensiz çağrıldığı için açılışta düştü, ürün koşmadı)
+03:26 f-k-yuruyus-s229-250-UTC-ortamli DEĞERLENDİRME: GEÇTİ — betiğin kendi özeti 'BEKLENEN DEĞİL: 0', 'sayfa hatası: yok', iç komut çıkış 0, 11 ekran görüntüsü (k252-f/yuruyus-s229); kanit aracının 'çıkış 1 / BELİRSİZ'i yalnız özet biçimini tanımamasından (ders 2: ham çıktı okundu)
+03:26 PARÇA EK3 başladı · yük 1.96 2.28 2.72
+03:26 f-k-banka-210-ekran-aciklama-yetki-UTC çıkış 0 · [kanit] f-k-banka-210-ekran-aciklama-yetki-UTC: GEÇTİ · çıkış 0 · 11/11 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:27 f-k-banka-210-kart-onbellek-yaris-UTC çıkış 0 · [kanit] f-k-banka-210-kart-onbellek-yaris-UTC: GEÇTİ · çıkış 0 · 49/49 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:27 f-k-hiz-243-arka-plan-UTC çıkış 0 · [kanit] f-k-hiz-243-arka-plan-UTC: GEÇTİ · çıkış 0 · 13/13 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:27 f-k-sema-kapisi-bs7-UTC çıkış 0 · [kanit] f-k-sema-kapisi-bs7-UTC: GEÇTİ · çıkış 0 · 12/12 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:28 f-k-senaryo-210-UTC çıkış 0 · [kanit] f-k-senaryo-210-UTC: GEÇTİ · çıkış 0 · 57/57 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:30 f-k-senaryo-211-UTC çıkış 0 · [kanit] f-k-senaryo-211-UTC: GEÇTİ · çıkış 0 · 59/59 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:30 f-k-senaryo-220-yedek-UTC çıkış 0 · [kanit] f-k-senaryo-220-yedek-UTC: GEÇTİ · çıkış 0 · 38/38 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:30 f-k-senaryo-225-UTC çıkış 0 · [kanit] f-k-senaryo-225-UTC: GEÇTİ · çıkış 0 · 57/57 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:30 f-k-senaryo-226-UTC çıkış 0 · [kanit] f-k-senaryo-226-UTC: GEÇTİ · çıkış 0 · 22/22 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:34 f-k-senaryo-c7b-tur3-250-UTC çıkış 0 · [kanit] f-k-senaryo-c7b-tur3-250-UTC: GEÇTİ · çıkış 0 · 39/39 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:35 f-k-senaryo-cari-243-UTC çıkış 0 · [kanit] f-k-senaryo-cari-243-UTC: GEÇTİ · çıkış 0 · 70/70 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:36 f-k-senaryo-defter-243-UTC çıkış 0 · [kanit] f-k-senaryo-defter-243-UTC: GEÇTİ · çıkış 0 · 33/33 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:37 f-k-senaryo-fatura-243-UTC çıkış 0 · [kanit] f-k-senaryo-fatura-243-UTC: GEÇTİ · çıkış 0 · 61/61 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:38 f-tam-P8b çıkış 0 · [kanit] f-tam-P8b: GEÇTİ · çıkış 0 · 1586/1586 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:38 PARÇA P8b bitti
+03:38 YÜK YÜKSEK (5.39 3.88 3.25) — ERTELENDİ: P8c P8d
+03:39 f-k-senaryo-is-akisi-248-UTC çıkış 0 · [kanit] f-k-senaryo-is-akisi-248-UTC: GEÇTİ · çıkış 0 · 184/184 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:40 f-k-senaryo-izt3-250-UTC çıkış 0 · [kanit] f-k-senaryo-izt3-250-UTC: GEÇTİ · çıkış 0 · 18/18 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:40 f-k-senaryo-kasa-acilis-uyari-250-UTC çıkış 0 · [kanit] f-k-senaryo-kasa-acilis-uyari-250-UTC: GEÇTİ · çıkış 0 · 20/20 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:41 f-k-senaryo-mi2-251-UTC çıkış 0 · [kanit] f-k-senaryo-mi2-251-UTC: GEÇTİ · çıkış 0 · 42/42 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:41 f-k-senaryo-mobil-247-UTC çıkış 0 · [kanit] f-k-senaryo-mobil-247-UTC: GEÇTİ · çıkış 0 · 77/77 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:42 f-k-senaryo-supheli-230-UTC çıkış 0 · [kanit] f-k-senaryo-supheli-230-UTC: GEÇTİ · çıkış 0 · 67/67 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:42 f-k-sirket-canli-yetki-244-UTC çıkış 0 · [kanit] f-k-sirket-canli-yetki-244-UTC: GEÇTİ · çıkış 0 · 8/8 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:43 f-k-suzgec-cubugu-yaris-UTC çıkış 0 · [kanit] f-k-suzgec-cubugu-yaris-UTC: GEÇTİ · çıkış 0 · 10/10 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:44 f-k-uiux-244-ux9-ux10-UTC çıkış 0 · [kanit] f-k-uiux-244-ux9-ux10-UTC: GEÇTİ · çıkış 0 · 74/74 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:44 PARÇA EK3 bitti
+03:44 PARÇA EK4 başladı · yük 3.53 3.84 3.44
+03:45 f-k-gg243-tumunu-gonder-UTC çıkış 0 · [kanit] f-k-gg243-tumunu-gonder-UTC: GEÇTİ · çıkış 0 · 17/17 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:46 f-k-gg244-numara-tarih-onay-UTC çıkış 0 · [kanit] f-k-gg244-numara-tarih-onay-UTC: GEÇTİ · çıkış 0 · 40/40 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:46 f-k-gg244-secilenleri-gonder-UTC çıkış 0 · [kanit] f-k-gg244-secilenleri-gonder-UTC: GEÇTİ · çıkış 0 · 45/45 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:49 f-k-run-UTC çıkış 0 · [kanit] f-k-run-UTC: GEÇTİ · çıkış 0 · 50/50 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:49 f-k-senaryo-221-UTC çıkış 0 · [kanit] f-k-senaryo-221-UTC: GEÇTİ · çıkış 0 · 28/28 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:50 EKRAN: YÜK YÜKSEK (4.31 3.91 3.55) — ERTELENDİ: T1 T2 T3 T4 T5
+03:50 f-k-senaryo-223-UTC çıkış 0 · [kanit] f-k-senaryo-223-UTC: GEÇTİ · çıkış 0 · 29/29 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:51 f-k-senaryo-224-UTC çıkış 0 · [kanit] f-k-senaryo-224-UTC: GEÇTİ · çıkış 0 · 69/69 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:52 f-k-senaryo-degersiz-siniri-m2-251-UTC çıkış 0 · [kanit] f-k-senaryo-degersiz-siniri-m2-251-UTC: GEÇTİ · çıkış 0 · 24/24 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:52 f-k-senaryo-ebelge-243-UTC çıkış 0 · [kanit] f-k-senaryo-ebelge-243-UTC: GEÇTİ · çıkış 0 · 20/20 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:54 EKRAN başladı (T1 T2 T3 T4 T5) · yük 3.01 3.89 3.69 · ağaç 18b0a9472
+03:55 f-k-senaryo-izt2-250-UTC çıkış 0 · [kanit] f-k-senaryo-izt2-250-UTC: GEÇTİ · çıkış 0 · 24/24 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:56 f-k-senaryo-kdv-mahsup-sonrasi-251-UTC çıkış 0 · [kanit] f-k-senaryo-kdv-mahsup-sonrasi-251-UTC: GEÇTİ · çıkış 0 · 57/57 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:57 f-k-senaryo-pos-220-UTC çıkış 0 · [kanit] f-k-senaryo-pos-220-UTC: GEÇTİ · çıkış 0 · 113/113 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:58 f-k-senaryo-raporlar-UTC çıkış 0 · [kanit] f-k-senaryo-raporlar-UTC: GEÇTİ · çıkış 0 · 87/87 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:58 f-k-senaryo-serit-sira-245-UTC çıkış 0 · [kanit] f-k-senaryo-serit-sira-245-UTC: GEÇTİ · çıkış 0 · 7/7 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:58 f-k-senaryo-supheli-kuyruk-250-UTC çıkış 0 · [kanit] f-k-senaryo-supheli-kuyruk-250-UTC: GEÇTİ · çıkış 0 · 15/15 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:59 f-k-senaryo-tahsile-ver-220-UTC çıkış 0 · [kanit] f-k-senaryo-tahsile-ver-220-UTC: GEÇTİ · çıkış 0 · 140/140 geçti, 0 başarısız, 0 iptal, 0 atlanan
+04:00 f-k-senaryo-tyk-tur2a-250-UTC çıkış 0 · [kanit] f-k-senaryo-tyk-tur2a-250-UTC: GEÇTİ · çıkış 0 · 51/51 geçti, 0 başarısız, 0 iptal, 0 atlanan
+04:01 f-e-tarih-rm-UTC çıkış 1 · [kanit] f-e-tarih-rm-UTC: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 176/177 geçti, 1 başarısız, 0 iptal, 0 atlanan
+04:01 f-k-senaryo-whatsapp-gonder-248-UTC çıkış 0 · [kanit] f-k-senaryo-whatsapp-gonder-248-UTC: GEÇTİ · çıkış 0 · 189/189 geçti, 0 başarısız, 0 iptal, 0 atlanan
+04:03 f-k-senaryo-whatsapp-UTC çıkış 0 · [kanit] f-k-senaryo-whatsapp-UTC: GEÇTİ · çıkış 0 · 45/45 geçti, 0 başarısız, 0 iptal, 0 atlanan
+04:04 f-k-senaryo-yedeksiz-sil-249-UTC çıkış 0 · [kanit] f-k-senaryo-yedeksiz-sil-249-UTC: GEÇTİ · çıkış 0 · 33/33 geçti, 0 başarısız, 0 iptal, 0 atlanan
+04:04 f-k-uiux-ui11-244-UTC çıkış 0 · [kanit] f-k-uiux-ui11-244-UTC: GEÇTİ · çıkış 0 · 153/153 geçti, 0 başarısız, 0 iptal, 0 atlanan
+04:04 f-k-senaryo-mobil-ozet-247-UTC çıkış 0 · [kanit] f-k-senaryo-mobil-ozet-247-UTC: GEÇTİ · çıkış 0 · 34/34 geçti, 0 başarısız, 0 iptal, 0 atlanan
+04:04 f-k-senaryo-mobil-iphone-248-UTC çıkış 0 · [kanit] f-k-senaryo-mobil-iphone-248-UTC: GEÇTİ · çıkış 0 · 45/45 geçti, 0 başarısız, 0 iptal, 0 atlanan
+04:04 PARÇA EK4 bitti
+04:04 PARÇA KC başladı · yük 2.01 2.45 3.00
+04:07 f-e-tarih-rm-Istanbul çıkış 1 · [kanit] f-e-tarih-rm-Istanbul: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 176/177 geçti, 1 başarısız, 0 iptal, 0 atlanan
+04:10 f-e-tarih-elle-tarama-252-UTC çıkış 0 · [kanit] f-e-tarih-elle-tarama-252-UTC: GEÇTİ · çıkış 0 · 30/30 geçti, 0 başarısız, 0 iptal, 0 atlanan
+04:11 f-e-senaryo-bkt1-cari-252-UTC çıkış 0 · [kanit] f-e-senaryo-bkt1-cari-252-UTC: GEÇTİ · çıkış 0 · 36/36 geçti, 0 başarısız, 0 iptal, 0 atlanan
+04:12 f-e-senaryo-bkt1-bildirim-252-UTC çıkış 0 · [kanit] f-e-senaryo-bkt1-bildirim-252-UTC: GEÇTİ · çıkış 0 · 23/23 geçti, 0 başarısız, 0 iptal, 0 atlanan
+04:12 EKRAN bitti (T1 T2 T3 T4 T5)
+04:20 PARÇA EK4 başladı · yük 1.54 2.97 1.91
+04:21 f-k-gg243-tumunu-gonder-UTC çıkış 0 · [kanit] f-k-gg243-tumunu-gonder-UTC: GEÇTİ · çıkış 0 · 17/17 geçti, 0 başarısız, 0 iptal, 0 atlanan
+04:22 f-k-gg244-numara-tarih-onay-UTC çıkış 0 · [kanit] f-k-gg244-numara-tarih-onay-UTC: GEÇTİ · çıkış 0 · 40/40 geçti, 0 başarısız, 0 iptal, 0 atlanan
+04:22 f-k-gg244-secilenleri-gonder-UTC çıkış 0 · [kanit] f-k-gg244-secilenleri-gonder-UTC: GEÇTİ · çıkış 0 · 45/45 geçti, 0 başarısız, 0 iptal, 0 atlanan
+04:25 f-k-run-UTC çıkış 0 · [kanit] f-k-run-UTC: GEÇTİ · çıkış 0 · 50/50 geçti, 0 başarısız, 0 iptal, 0 atlanan
+04:25 f-k-senaryo-221-UTC çıkış 0 · [kanit] f-k-senaryo-221-UTC: GEÇTİ · çıkış 0 · 28/28 geçti, 0 başarısız, 0 iptal, 0 atlanan
+04:26 f-canli-yeni-UTC çıkış 0 · [kanit] f-canli-yeni-UTC: GEÇTİ · çıkış 0 · 30/30 geçti, 0 başarısız, 0 iptal, 0 atlanan
+04:26 f-k-senaryo-223-UTC çıkış 0 · [kanit] f-k-senaryo-223-UTC: GEÇTİ · çıkış 0 · 29/29 geçti, 0 başarısız, 0 iptal, 0 atlanan
+04:27 f-k-senaryo-224-UTC çıkış 0 · [kanit] f-k-senaryo-224-UTC: GEÇTİ · çıkış 0 · 69/69 geçti, 0 başarısız, 0 iptal, 0 atlanan
+04:28 f-k-senaryo-degersiz-siniri-m2-251-UTC çıkış 0 · [kanit] f-k-senaryo-degersiz-siniri-m2-251-UTC: GEÇTİ · çıkış 0 · 24/24 geçti, 0 başarısız, 0 iptal, 0 atlanan
+04:28 f-k-senaryo-ebelge-243-UTC çıkış 0 · [kanit] f-k-senaryo-ebelge-243-UTC: GEÇTİ · çıkış 0 · 20/20 geçti, 0 başarısız, 0 iptal, 0 atlanan
+04:30 f-canli-eski-UTC çıkış 0 · [kanit] f-canli-eski-UTC: BAŞARISIZ (çıkış 1; 11 başarısız, 0 iptal) · çıkış 1 · 19/30 geçti, 11 başarısız, 0 iptal, 0 atlanan
+04:31 f-k-senaryo-izt2-250-UTC çıkış 0 · [kanit] f-k-senaryo-izt2-250-UTC: GEÇTİ · çıkış 0 · 24/24 geçti, 0 başarısız, 0 iptal, 0 atlanan
+04:32 f-k-senaryo-kdv-mahsup-sonrasi-251-UTC çıkış 0 · [kanit] f-k-senaryo-kdv-mahsup-sonrasi-251-UTC: GEÇTİ · çıkış 0 · 57/57 geçti, 0 başarısız, 0 iptal, 0 atlanan
+04:33 f-k-senaryo-pos-220-UTC çıkış 0 · [kanit] f-k-senaryo-pos-220-UTC: GEÇTİ · çıkış 0 · 113/113 geçti, 0 başarısız, 0 iptal, 0 atlanan
+04:45 KALAN başladı (12 öğe) · yük 1.19 2.58 1.85 · ağaç 18b0a9472
+04:45 f-k-senaryo-raporlar-UTC çıkış 0 · [kanit] f-k-senaryo-raporlar-UTC: GEÇTİ · çıkış 0 · 87/87 geçti, 0 başarısız, 0 iptal, 0 atlanan
+04:46 f-k-senaryo-serit-sira-245-UTC çıkış 0 · [kanit] f-k-senaryo-serit-sira-245-UTC: GEÇTİ · çıkış 0 · 7/7 geçti, 0 başarısız, 0 iptal, 0 atlanan
+04:46 f-k-senaryo-supheli-kuyruk-250-UTC çıkış 0 · [kanit] f-k-senaryo-supheli-kuyruk-250-UTC: GEÇTİ · çıkış 0 · 15/15 geçti, 0 başarısız, 0 iptal, 0 atlanan
+04:47 f-k-senaryo-tahsile-ver-220-UTC çıkış 0 · [kanit] f-k-senaryo-tahsile-ver-220-UTC: GEÇTİ · çıkış 0 · 140/140 geçti, 0 başarısız, 0 iptal, 0 atlanan
+04:48 f-k-senaryo-tyk-tur2a-250-UTC çıkış 0 · [kanit] f-k-senaryo-tyk-tur2a-250-UTC: GEÇTİ · çıkış 0 · 51/51 geçti, 0 başarısız, 0 iptal, 0 atlanan
+04:49 f-k-senaryo-whatsapp-gonder-248-UTC çıkış 0 · [kanit] f-k-senaryo-whatsapp-gonder-248-UTC: GEÇTİ · çıkış 0 · 189/189 geçti, 0 başarısız, 0 iptal, 0 atlanan
+04:52 f-k-senaryo-whatsapp-UTC çıkış 0 · [kanit] f-k-senaryo-whatsapp-UTC: GEÇTİ · çıkış 0 · 45/45 geçti, 0 başarısız, 0 iptal, 0 atlanan
+04:52 f-k-senaryo-yedeksiz-sil-249-UTC çıkış 0 · [kanit] f-k-senaryo-yedeksiz-sil-249-UTC: GEÇTİ · çıkış 0 · 33/33 geçti, 0 başarısız, 0 iptal, 0 atlanan
+04:59 f-k-uiux-ui11-244-UTC çıkış 0 · [kanit] f-k-uiux-ui11-244-UTC: GEÇTİ · çıkış 0 · 153/153 geçti, 0 başarısız, 0 iptal, 0 atlanan
+05:00 f-k-senaryo-mobil-ozet-247-UTC çıkış 0 · [kanit] f-k-senaryo-mobil-ozet-247-UTC: GEÇTİ · çıkış 0 · 34/34 geçti, 0 başarısız, 0 iptal, 0 atlanan
+05:00 f-k-senaryo-mobil-iphone-248-UTC çıkış 0 · [kanit] f-k-senaryo-mobil-iphone-248-UTC: GEÇTİ · çıkış 0 · 45/45 geçti, 0 başarısız, 0 iptal, 0 atlanan
+05:12 f-kahin-cari-UTC çıkış 0 · [kanit] f-kahin-cari-UTC: GEÇTİ · çıkış 0 · 29333/29333 geçti, 0 başarısız, 0 iptal, 0 atlanan
+05:12 f-kahin-defter-UTC çıkış 0 · [kanit] f-kahin-defter-UTC: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan
+05:12 KALAN bitti
+05:12 PARÇA P8c başladı · yük 1.64 1.76 1.81
+05:34 f-tam-P8c çıkış 1 · [kanit] f-tam-P8c: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 1842/1843 geçti, 1 başarısız, 0 iptal, 0 atlanan
+05:34 PARÇA P8c bitti
+05:34 PARÇA P8d başladı · yük 1.31 1.37 1.54
+05:56 f-tam-P8d çıkış 0 · [kanit] f-tam-P8d: GEÇTİ · çıkış 0 · 1582/1582 geçti, 0 başarısız, 0 iptal, 0 atlanan
+05:56 PARÇA P8d bitti
+05:56 BITTI P8c P8d
+06:20 P8c-yeniden başladı (b09f07147; BM-F-1 dosyası + raporlar-224 + mi2d) · yük 1.47 1.46 1.35 1/215 28826
+06:21 P8c-yeniden bitti · [kanit] f-tam-P8c-yeniden: GEÇTİ · çıkış 0 · 120/120 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit b09f071 +1 izlenmeyen · linux 6.18.44-fc-v115

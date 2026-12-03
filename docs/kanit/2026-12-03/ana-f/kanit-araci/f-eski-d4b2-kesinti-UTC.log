@@ -1,0 +1,652 @@
+TAP version 13
+# Subtest: D4b tur 2 — 002 takasının kesme noktaları (ölüm → yeniden açılış; hata → aynı süreç): eski hâl ya da yeni yıl, ara durum yok
+    # Subtest: 002 · ölüm · kapat
+    not ok 1 - 002 · ölüm · kapat
+      ---
+      duration_ms: 1.418636
+      type: 'test'
+      location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'takas yok (eski kod)'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        cutAt (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:34:10)
+        TestContext.<anonymous> (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:77:25)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+      ...
+    # Subtest: 002 · ölüm · sahipsiz
+    not ok 2 - 002 · ölüm · sahipsiz
+      ---
+      duration_ms: 0.200925
+      type: 'test'
+      location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'takas yok (eski kod)'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        cutAt (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:34:10)
+        TestContext.<anonymous> (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:77:25)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: 002 · ölüm · arsiv
+    not ok 3 - 002 · ölüm · arsiv
+      ---
+      duration_ms: 0.097401
+      type: 'test'
+      location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'takas yok (eski kod)'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        cutAt (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:34:10)
+        TestContext.<anonymous> (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:77:25)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 002 · ölüm · canli
+    not ok 4 - 002 · ölüm · canli
+      ---
+      duration_ms: 0.154019
+      type: 'test'
+      location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'takas yok (eski kod)'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        cutAt (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:34:10)
+        TestContext.<anonymous> (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:77:25)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 002 · ölüm · kayit
+    not ok 5 - 002 · ölüm · kayit
+      ---
+      duration_ms: 0.144046
+      type: 'test'
+      location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'takas yok (eski kod)'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        cutAt (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:34:10)
+        TestContext.<anonymous> (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:77:25)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 002 · ölüm · rapor
+    not ok 6 - 002 · ölüm · rapor
+      ---
+      duration_ms: 0.096141
+      type: 'test'
+      location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'takas yok (eski kod)'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        cutAt (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:34:10)
+        TestContext.<anonymous> (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:77:25)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 002 · hata · kapat
+    not ok 7 - 002 · hata · kapat
+      ---
+      duration_ms: 0.125203
+      type: 'test'
+      location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'takas yok (eski kod)'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        cutAt (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:34:10)
+        TestContext.<anonymous> (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:77:25)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 002 · hata · sahipsiz
+    not ok 8 - 002 · hata · sahipsiz
+      ---
+      duration_ms: 0.133423
+      type: 'test'
+      location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'takas yok (eski kod)'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        cutAt (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:34:10)
+        TestContext.<anonymous> (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:77:25)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 002 · hata · arsiv
+    not ok 9 - 002 · hata · arsiv
+      ---
+      duration_ms: 0.321508
+      type: 'test'
+      location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'takas yok (eski kod)'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        cutAt (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:34:10)
+        TestContext.<anonymous> (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:77:25)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 002 · hata · canli
+    not ok 10 - 002 · hata · canli
+      ---
+      duration_ms: 0.333991
+      type: 'test'
+      location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'takas yok (eski kod)'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        cutAt (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:34:10)
+        TestContext.<anonymous> (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:77:25)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 002 · hata · kayit
+    not ok 11 - 002 · hata · kayit
+      ---
+      duration_ms: 0.116148
+      type: 'test'
+      location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'takas yok (eski kod)'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        cutAt (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:34:10)
+        TestContext.<anonymous> (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:77:25)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 002 · hata · rapor
+    not ok 12 - 002 · hata · rapor
+      ---
+      duration_ms: 0.072847
+      type: 'test'
+      location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'takas yok (eski kod)'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        cutAt (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:34:10)
+        TestContext.<anonymous> (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:77:25)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 8(a)–8(b) arası ölümden sonra YENİDEN DENEME: aynı yılın sahipsiz arşivi arsiv/silinen/<zaman>/<yıl>/'a TAŞINIR (silinmez), devir baştan yapılır
+    not ok 13 - 8(a)–8(b) arası ölümden sonra YENİDEN DENEME: aynı yılın sahipsiz arşivi arsiv/silinen/<zaman>/<yıl>/'a TAŞINIR (silinmez), devir baştan yapılır
+      ---
+      duration_ms: 0.20599
+      type: 'test'
+      location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:113:3'
+      failureType: 'testCodeFailure'
+      error: 'takas yok (eski kod)'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        cutAt (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:34:10)
+        TestContext.<anonymous> (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:114:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..13
+not ok 1 - D4b tur 2 — 002 takasının kesme noktaları (ölüm → yeniden açılış; hata → aynı süreç): eski hâl ya da yeni yıl, ara durum yok
+  ---
+  duration_ms: 4.244279
+  type: 'suite'
+  location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:74:1'
+  failureType: 'subtestsFailed'
+  error: '13 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: D4b tur 2 — 001 takasının kesme noktaları (hazırlık devir denetimiyle; açılışta uygulanamayan hazırlığın kaydı geri alınır)
+    # Subtest: 001 · ölüm · kapat
+    not ok 1 - 001 · ölüm · kapat
+      ---
+      duration_ms: 0.413538
+      type: 'test'
+      location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:148:5'
+      failureType: 'testCodeFailure'
+      error: 'takas yok (eski kod)'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        cutAt (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:34:10)
+        TestContext.<anonymous> (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:149:25)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+      ...
+    # Subtest: 001 · ölüm · hazirlik
+    not ok 2 - 001 · ölüm · hazirlik
+      ---
+      duration_ms: 0.104934
+      type: 'test'
+      location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:148:5'
+      failureType: 'testCodeFailure'
+      error: 'takas yok (eski kod)'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        cutAt (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:34:10)
+        TestContext.<anonymous> (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:149:25)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 001 · ölüm · sahipsiz
+    not ok 3 - 001 · ölüm · sahipsiz
+      ---
+      duration_ms: 0.116804
+      type: 'test'
+      location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:148:5'
+      failureType: 'testCodeFailure'
+      error: 'takas yok (eski kod)'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        cutAt (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:34:10)
+        TestContext.<anonymous> (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:149:25)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 001 · ölüm · arsiv
+    not ok 4 - 001 · ölüm · arsiv
+      ---
+      duration_ms: 0.068927
+      type: 'test'
+      location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:148:5'
+      failureType: 'testCodeFailure'
+      error: 'takas yok (eski kod)'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        cutAt (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:34:10)
+        TestContext.<anonymous> (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:149:25)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 001 · ölüm · kayit
+    not ok 5 - 001 · ölüm · kayit
+      ---
+      duration_ms: 0.056555
+      type: 'test'
+      location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:148:5'
+      failureType: 'testCodeFailure'
+      error: 'takas yok (eski kod)'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        cutAt (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:34:10)
+        TestContext.<anonymous> (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:149:25)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 001 · ölüm · rapor
+    not ok 6 - 001 · ölüm · rapor
+      ---
+      duration_ms: 0.054026
+      type: 'test'
+      location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:148:5'
+      failureType: 'testCodeFailure'
+      error: 'takas yok (eski kod)'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        cutAt (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:34:10)
+        TestContext.<anonymous> (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:149:25)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 001 · hata · kapat
+    not ok 7 - 001 · hata · kapat
+      ---
+      duration_ms: 0.052394
+      type: 'test'
+      location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:148:5'
+      failureType: 'testCodeFailure'
+      error: 'takas yok (eski kod)'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        cutAt (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:34:10)
+        TestContext.<anonymous> (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:149:25)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 001 · hata · hazirlik
+    not ok 8 - 001 · hata · hazirlik
+      ---
+      duration_ms: 0.054649
+      type: 'test'
+      location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:148:5'
+      failureType: 'testCodeFailure'
+      error: 'takas yok (eski kod)'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        cutAt (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:34:10)
+        TestContext.<anonymous> (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:149:25)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 001 · hata · sahipsiz
+    not ok 9 - 001 · hata · sahipsiz
+      ---
+      duration_ms: 0.183018
+      type: 'test'
+      location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:148:5'
+      failureType: 'testCodeFailure'
+      error: 'takas yok (eski kod)'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        cutAt (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:34:10)
+        TestContext.<anonymous> (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:149:25)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 001 · hata · arsiv
+    not ok 10 - 001 · hata · arsiv
+      ---
+      duration_ms: 0.078983
+      type: 'test'
+      location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:148:5'
+      failureType: 'testCodeFailure'
+      error: 'takas yok (eski kod)'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        cutAt (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:34:10)
+        TestContext.<anonymous> (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:149:25)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 001 · hata · kayit
+    not ok 11 - 001 · hata · kayit
+      ---
+      duration_ms: 0.062363
+      type: 'test'
+      location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:148:5'
+      failureType: 'testCodeFailure'
+      error: 'takas yok (eski kod)'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        cutAt (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:34:10)
+        TestContext.<anonymous> (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:149:25)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 001 · hata · rapor
+    not ok 12 - 001 · hata · rapor
+      ---
+      duration_ms: 0.063001
+      type: 'test'
+      location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:148:5'
+      failureType: 'testCodeFailure'
+      error: 'takas yok (eski kod)'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        cutAt (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:34:10)
+        TestContext.<anonymous> (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:149:25)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..12
+not ok 2 - D4b tur 2 — 001 takasının kesme noktaları (hazırlık devir denetimiyle; açılışta uygulanamayan hazırlığın kaydı geri alınır)
+  ---
+  duration_ms: 1.486599
+  type: 'suite'
+  location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:146:1'
+  failureType: 'subtestsFailed'
+  error: '12 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: D4b tur 2 — Devir Raporu kalıcı (arsiv/<yıl>/devir-raporu.json) ve yan dosya
+    # Subtest: rapor ve kaydın kopyası (arsiv-kaydi.json) arşiv klasöründe; rapor iş parçacığının metni (ölçümlü), çalışma kimliği ve değişmezler
+    not ok 1 - rapor ve kaydın kopyası (arsiv-kaydi.json) arşiv klasöründe; rapor iş parçacığının metni (ölçümlü), çalışma kimliği ve değişmezler
+      ---
+      duration_ms: 751.282373
+      type: 'test'
+      location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:202:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        takas: 404 {"ok":false,"error":"Endpoint bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        takas (file:///dev/shm/f-eski-d4b2/test/fixtures/devir-d4b2-ortak.mjs:96:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:205:21)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..1
+not ok 3 - D4b tur 2 — Devir Raporu kalıcı (arsiv/<yıl>/devir-raporu.json) ve yan dosya
+  ---
+  duration_ms: 751.506626
+  type: 'suite'
+  location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-kesinti.test.mjs:201:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..3
+# tests 26
+# suites 3
+# pass 0
+# fail 26
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1119.692024

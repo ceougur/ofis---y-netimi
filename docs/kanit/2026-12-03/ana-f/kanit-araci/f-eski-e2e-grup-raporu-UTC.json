@@ -1,0 +1,38 @@
+{
+  "ad": "f-eski-e2e-grup-raporu-UTC",
+  "komut": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-grup-raporu-252.mjs",
+  "commit": "7e139a31c8da592f9e31874384c3556adc3e4ffe",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 3,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T02:44:33.487Z",
+  "sure_sn": 37.7,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 2,
+    "gecen": 1,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "beklenmeyen hata: page.waitForSelector: Timeout 15000ms exceeded.",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-f/kanit/2026-12-03/f-eski-e2e-grup-raporu-UTC.log",
+  "klasor": "/dev/shm/f-eski-mi2d",
+  "ham_cikti_sha256": "09fe4203185afa7a6b15418a356597e973fe5177f42778dff9650953ec98f434",
+  "ham_cikti_bayt": 782
+}

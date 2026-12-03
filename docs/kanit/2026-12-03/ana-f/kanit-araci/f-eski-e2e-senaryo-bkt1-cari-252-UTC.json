@@ -1,0 +1,158 @@
+{
+  "ad": "f-eski-e2e-senaryo-bkt1-cari-252-UTC",
+  "komut": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-bkt1-cari-252.mjs",
+  "commit": "9f560d9f26f3a73b43d65b9644e68ab6a91a2564",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 5,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T02:45:11.308Z",
+  "sure_sn": 50.5,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 36,
+    "gecen": 7,
+    "basarisiz": 29,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 29 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "1440 px Liste: 9 denetim (dönem satırında 3), farklı 3 — [{\"who\":\"select[data-period] «Tahsilat dönemi»\",\"differs\":{\"fontSize\":\"16px (ilk denetim 13px)\",\"height\":\"23px (ilk denetim 36px)\",\"borderTopWidth\":\"0px (ilk denetim 1px)\"}},{\"who\":\"input[type=date][data-period-from] «Başlangıç tarihi»\",\"diffe",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "390 px Liste: 9 denetim (dönem satırında 3), farklı 3 — [{\"who\":\"select[data-period] «Tahsilat dönemi»\",\"differs\":{\"fontSize\":\"16px (ilk denetim 13px)\",\"height\":\"23px (ilk denetim 36px)\",\"borderTopWidth\":\"0px (ilk denetim 1px)\"}},{\"who\":\"input[type=date][data-period-from] «Başlangıç tarihi»\",\"differ",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "başlangıç 15.06.2026 yazıldı, Tab ile bitişe geçildi: değer , odak bitiş",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "bitiş 15.06.2026: değerler 0002-06-01 – , odak bitiş",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "15.06.2026 Ahmet Tahsilat ekranda ₺0,00 = veri tabanı 250 (beklenen 250)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "ara yıllı (0002 …) liste isteği 0 (görülen 3: ?q=&type=&group=&subgroup=&status=active&balance=all&sort=no&period=range&from=0002-06-01&to=0002-06-15&limit=300&offset)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "iki tarih için liste isteği 3 (≤ 1; aralıkla yükleme 0)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "01.01.2025 → 31.12.2025 (dolu kutunun üstüne): 0002-12-05 – 0002-06-01, odak BUTTON",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "2025 Tahsilat ekranda Ahmet ₺0,00 / Ayla ₺0,00 / Deniz ₺0,00 = veri tabanı 400 / 600 / 0 (beklenen 400 / 600 / 0)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Tahsilat kartı toplamı 1.000,00 (₺4.100,00Borçlular · 4 cari₺0,00Alacaklılar · 0 cari₺0,00Taksitlerden Kalan (bakiyeye dahil)₺4.100,00Gecikmiş Borç · 4 kalem₺0,00Tahsilat · Tarih Aralığı · 01.0)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "dört bölüm yazımında ara yıllı istek 2, liste isteği 2 (≤ 2 — iki tarih)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "yazım sürdü → 0002-06-12, odak BODY, istek 0, ara yıllı 0",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Backspace (yarım tarih): istek 0, odak BODY, kutu \"0002-06-12\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "yıl yeniden yazıldı: 0002-06-12",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "yavaş yazım (900 ms / tuş): 0002-12-05 – 0002-06-12, ara yıllı istek 0, liste isteği 0",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "bitiş < başlangıç: neden \"Başlangıç tarihi bitiş tarihinden sonra olamaz. Seçim tamamlanana kada\", istek 0",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "yazarken canlı yenileme: başlangıç , odak başlangıç, ara yıllı istek 2",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "canlı kayıt listede: Bora ₺0,00 = veri tabanı 75",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "takvim eşdeğeri bekletilmeden yüklendi: 300 ms içinde istek 0 (beklenen 1)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "takvim eşdeğeri (fill 2025-03-01): istek 0, Ahmet ₺0,00 = 400",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Tarih Aralığı'na dönünce kutular 2025-03-01 – 0002-06-12",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "yanıt gelene kadar 'Tümüne WhatsApp' düğmesi 2 (beklenen 0; ekranda eski 1 satır)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "yanıt gelene kadar \"süzgeçteki hepsini seç\" kutusu pasif (disabled=false)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "o anda gönderim (targets) isteği all:true 1 (beklenen 0)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Space: görünüm groups, açık true, görünen alt grup 2, odak INPUT",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-f/kanit/2026-12-03/f-eski-e2e-senaryo-bkt1-cari-252-UTC.log",
+  "klasor": "/dev/shm/f-eski-bkt1",
+  "ham_cikti_sha256": "d80286c9be0a06e5b45bdfe9ca91cfd83389baa3e78bcfc1dec391c9e5808ef0",
+  "ham_cikti_bayt": 9074
+}

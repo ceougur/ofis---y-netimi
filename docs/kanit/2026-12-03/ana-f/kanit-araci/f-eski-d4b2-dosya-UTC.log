@@ -1,0 +1,266 @@
+TAP version 13
+# Subtest: D4b tur 2 — yeniden denemeli taşıma / silme (moveIntoPlace deseni)
+    # Subtest: geçici EPERM üç kez: dördüncü denemede taşınır; beklemeler artan (100, 200, 300 ms), koruyucu her denemeden ÖNCE
+    not ok 1 - geçici EPERM üç kez: dördüncü denemede taşınır; beklemeler artan (100, 200, 300 ms), koruyucu her denemeden ÖNCE
+      ---
+      duration_ms: 1.094217
+      type: 'test'
+      location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-dosya.test.mjs:52:3'
+      failureType: 'testCodeFailure'
+      error: 'yeniden denemeli taşıma yok (eski kod)'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-dosya.test.mjs:53:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: altı deneme de EPERM: hata (deneme sayısı ve işlem adıyla), dosya yerinde; kalıcı hata (ENOENT) ilk denemede; koruyucu fırlatırsa taşınmaz
+    not ok 2 - altı deneme de EPERM: hata (deneme sayısı ve işlem adıyla), dosya yerinde; kalıcı hata (ENOENT) ilk denemede; koruyucu fırlatırsa taşınmaz
+      ---
+      duration_ms: 0.215694
+      type: 'test'
+      location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-dosya.test.mjs:67:3'
+      failureType: 'testCodeFailure'
+      error: 'yeniden denemeli taşıma yok (eski kod)'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-dosya.test.mjs:68:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: silme: EBUSY / ENOTEMPTY yeniden denenir; klasör tamamen gider
+    not ok 3 - silme: EBUSY / ENOTEMPTY yeniden denenir; klasör tamamen gider
+      ---
+      duration_ms: 0.129687
+      type: 'test'
+      location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-dosya.test.mjs:82:3'
+      failureType: 'testCodeFailure'
+      error: 'yeniden denemeli silme yok (eski kod)'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-dosya.test.mjs:83:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: GERÇEK tutamak: dosya açıkken taşıma denenir, tutamak 150 ms sonra kapanır — taşıma tamamlanır (Windows'ta yeniden denemeyle, Linux'ta ilk denemede)
+    not ok 4 - GERÇEK tutamak: dosya açıkken taşıma denenir, tutamak 150 ms sonra kapanır — taşıma tamamlanır (Windows'ta yeniden denemeyle, Linux'ta ilk denemede)
+      ---
+      duration_ms: 0.140964
+      type: 'test'
+      location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-dosya.test.mjs:92:3'
+      failureType: 'testCodeFailure'
+      error: 'yeniden denemeli taşıma yok (eski kod)'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-dosya.test.mjs:93:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: canlının yerine geçme (swapInRestoredFileAsync): -wal / -shm silme ve ad değişimi yeniden denemeli; eşzamanlı sürüm (açılış) de yeniden dener
+    not ok 5 - canlının yerine geçme (swapInRestoredFileAsync): -wal / -shm silme ve ad değişimi yeniden denemeli; eşzamanlı sürüm (açılış) de yeniden dener
+      ---
+      duration_ms: 0.150526
+      type: 'test'
+      location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-dosya.test.mjs:115:3'
+      failureType: 'testCodeFailure'
+      error: 'yeniden denemeli takas yok (eski kod)'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-dosya.test.mjs:116:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..5
+not ok 1 - D4b tur 2 — yeniden denemeli taşıma / silme (moveIntoPlace deseni)
+  ---
+  duration_ms: 2.482911
+  type: 'suite'
+  location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-dosya.test.mjs:51:1'
+  failureType: 'subtestsFailed'
+  error: '5 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: D4b tur 2 — takasta zorla EPERM (uçtan uca)
+    # Subtest: geçici kilit (arşivin taşınması 3 kez EPERM): devir tamam, arşiv adımı 4. denemede
+    not ok 1 - geçici kilit (arşivin taşınması 3 kez EPERM): devir tamam, arşiv adımı 4. denemede
+      ---
+      duration_ms: 803.06098
+      type: 'test'
+      location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-dosya.test.mjs:158:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        takas: 404 {"ok":false,"error":"Endpoint bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        takas (file:///dev/shm/f-eski-d4b2/test/fixtures/devir-d4b2-ortak.mjs:96:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async withLock (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-dosya.test.mjs:153:14)
+        async TestContext.<anonymous> (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-dosya.test.mjs:162:21)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: geçici kilit (canlının ad değişimi 2 kez EPERM): devir tamam, canlı adımı 3. denemede, canlı = doğrulanan kopya
+    not ok 2 - geçici kilit (canlının ad değişimi 2 kez EPERM): devir tamam, canlı adımı 3. denemede, canlı = doğrulanan kopya
+      ---
+      duration_ms: 669.863844
+      type: 'test'
+      location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-dosya.test.mjs:167:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        takas: 404 {"ok":false,"error":"Endpoint bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        takas (file:///dev/shm/f-eski-d4b2/test/fixtures/devir-d4b2-ortak.mjs:96:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async withLock (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-dosya.test.mjs:153:14)
+        async TestContext.<anonymous> (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-dosya.test.mjs:171:21)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: kalıcı kilit (canlının ad değişimi 6 kez EPERM): 'Devir Dosyası Kullanımda', canlı ESKİ hâlinde, yerleşen arşiv kaldırılmış arşivlere taşındı, kayıt yok, kip kapandı
+    not ok 3 - kalıcı kilit (canlının ad değişimi 6 kez EPERM): 'Devir Dosyası Kullanımda', canlı ESKİ hâlinde, yerleşen arşiv kaldırılmış arşivlere taşındı, kayıt yok, kip kapandı
+      ---
+      duration_ms: 676.097463
+      type: 'test'
+      location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-dosya.test.mjs:177:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        takas: 404 {"ok":false,"error":"Endpoint bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        takas (file:///dev/shm/f-eski-d4b2/test/fixtures/devir-d4b2-ortak.mjs:96:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async withLock (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-dosya.test.mjs:153:14)
+        async TestContext.<anonymous> (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-dosya.test.mjs:184:21)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: boş alan: 001'in takası 5 × dosya ister (açılışta güvenlik yedeği + hazırlık kopyası), 002'ninki 3 ×; 4 × yer varken 001 DURUR (Diskte Yer Yok), 002 devredilir
+    not ok 4 - boş alan: 001'in takası 5 × dosya ister (açılışta güvenlik yedeği + hazırlık kopyası), 002'ninki 3 ×; 4 × yer varken 001 DURUR (Diskte Yer Yok), 002 devredilir
+      ---
+      duration_ms: 1.027502
+      type: 'test'
+      location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-dosya.test.mjs:198:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        001'in takas çarpanı yok (eski kod)
+        
+        undefined !== 5
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 5
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-dosya.test.mjs:200:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 001 hazırlığının taşınması kalıcı kilitli: hazırlık yazılmaz, arşiv yerleşmez, kayıt eklenmez
+    not ok 5 - 001 hazırlığının taşınması kalıcı kilitli: hazırlık yazılmaz, arşiv yerleşmez, kayıt eklenmez
+      ---
+      duration_ms: 537.730075
+      type: 'test'
+      location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-dosya.test.mjs:222:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        takas: 404 {"ok":false,"error":"Endpoint bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        takas (file:///dev/shm/f-eski-d4b2/test/fixtures/devir-d4b2-ortak.mjs:96:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async withLock (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-dosya.test.mjs:153:14)
+        async TestContext.<anonymous> (file:///dev/shm/f-eski-d4b2/test/devir-d4b2-dosya.test.mjs:225:21)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..5
+not ok 2 - D4b tur 2 — takasta zorla EPERM (uçtan uca)
+  ---
+  duration_ms: 2688.38337
+  type: 'suite'
+  location: '/dev/shm/f-eski-d4b2/test/devir-d4b2-dosya.test.mjs:149:1'
+  failureType: 'subtestsFailed'
+  error: '5 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..2
+# tests 10
+# suites 2
+# pass 0
+# fail 10
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3057.949443

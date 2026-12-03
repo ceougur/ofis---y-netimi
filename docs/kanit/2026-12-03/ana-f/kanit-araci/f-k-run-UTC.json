@@ -1,0 +1,32 @@
+{
+  "ad": "f-k-run-UTC",
+  "komut": "node --disable-warning=ExperimentalWarning test/e2e/run.mjs",
+  "commit": "18b0a94721f278051743a337f8a6a744cd8f4c1e",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T04:22:51.120Z",
+  "sure_sn": 147.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "e2e-run",
+    "toplam": 50,
+    "gecen": 50,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-f/kanit/2026-12-03/f-k-run-UTC.log",
+  "klasor": "/dev/shm/sa-f",
+  "ham_cikti_sha256": "5546f081d809fa89daa13e30b6a16034486c449c56b62e6c574291b11d4287b2",
+  "ham_cikti_bayt": 5601
+}

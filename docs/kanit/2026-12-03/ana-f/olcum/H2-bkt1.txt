@@ -1,0 +1,16 @@
+=== once (989a052e2) · 06:08:08 · yük 1.26 1.05 1.18
+kod /dev/shm/sa-kl · veri /dev/shm/f-olc/v · yük (başta) 1.26 1.05 1.18
+veri: 1484 cari, 102295 cari satırı
+Bu Ay seçimi → liste çizildi (ms): 1418, 975, 1011 · ortanca 1011
+Dönem Yok → liste çizildi (ms): 1022, 993, 952 · ortanca 993
+Tarih Aralığı (takvim eşdeğeri, bitiş seçimi) → liste çizildi (ms): 1054, 1155, 1157 · ortanca 1155
+yük (sonda) 1.63 1.17 1.21
+çıkış 0
+=== sonra (b09f07147) · 06:09:01 · yük 1.63 1.17 1.21
+kod /dev/shm/sa-f · veri /dev/shm/f-olc/v · yük (başta) 1.63 1.17 1.21
+veri: 1484 cari, 102295 cari satırı
+Bu Ay seçimi → liste çizildi (ms): 1279, 1028, 961 · ortanca 1028
+Dönem Yok → liste çizildi (ms): 1159, 902, 903 · ortanca 903
+Tarih Aralığı (takvim eşdeğeri, bitiş seçimi) → liste çizildi (ms): 1234, 1021, 970 · ortanca 1021
+yük (sonda) 1.70 1.27 1.24
+çıkış 0

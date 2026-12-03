@@ -1,0 +1,38 @@
+{
+  "ad": "f-eski-d4c1-geri-al-UTC",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/devir-d4c1-geri-al.test.mjs",
+  "commit": "4d82ddf0c138752d232eccf2cf0d9fc5ced4d844",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 7,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T02:40:25.893Z",
+  "sure_sn": 0.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 1,
+    "gecen": 0,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4c tur 1 — 002 Devri Geri Al (canlı; iki şirkette yalnız seçilen) › 002: ön bilgi (yedek tamam, devirden sonra 3 kayıt), ikinci onay, Geri Al → canlı devir öncesi hâliyle BİREBİR, arşiv kaydı yok, klasör arsiv/silinen'de, iz; 001 aynen",
+      "konum": "test/devir-d4c1-geri-al.test.mjs:40:3",
+      "hata": "Devri Geri Al yok (eski kod) (beklenen true, gelen ~)"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-f/kanit/2026-12-03/f-eski-d4c1-geri-al-UTC.log",
+  "klasor": "/dev/shm/f-eski-d4c1",
+  "ham_cikti_sha256": "d01d6eaaf7c19e764abd8b000943ba19756b2a01bfb2c5a9a347f591acd6d5ab",
+  "ham_cikti_bayt": 1867
+}
