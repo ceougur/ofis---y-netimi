@@ -1,0 +1,38 @@
+S1-gt-alt-yanlis: YAKALANDI — mutant {'AYNI': 1967, 'OLCULEMEDI': 82, 'U': 15, 'SINIFLANMADI': 4, 'P': 9, 'K': 4} · asıl {'AYNI': 1971, 'OLCULEMEDI': 82, 'U': 15, 'P': 9, 'K': 4} · sınıfı değişen satır 4 · kırmızı artışı 4 · kapsam satırı 0 · eksik fark dosyası 0
+   s05-iadeler gt gt_kalem:BSK AYNI → SINIFLANMADI
+   s16-stok-modulu-kg2-kg11 gt gt_kalem:BSK AYNI → SINIFLANMADI
+   s22-devir-temel gt_canli gt_kalem:BSK AYNI → SINIFLANMADI
+   s36-yuvarlama-kg2-ic-yuzde gt gt_kalem:BSK AYNI → SINIFLANMADI
+S2-bil-isaret-ters: YAKALANDI — mutant {'AYNI': 1694, 'OLCULEMEDI': 116, 'U': 15, 'SINIFLANMADI': 243, 'P': 9, 'K': 4} · asıl {'AYNI': 1971, 'OLCULEMEDI': 82, 'U': 15, 'P': 9, 'K': 4} · sınıfı değişen satır 277 · kırmızı artışı 243 · kapsam satırı 0 · eksik fark dosyası 0
+   rastgele-1 bil_canli_K bil_kalem:I.A AYNI → OLCULEMEDI
+   rastgele-1 bil_canli_K bil_kalem:I.C AYNI → OLCULEMEDI
+   rastgele-1 bil_canli_K bil_kalem:I.H AYNI → OLCULEMEDI
+   rastgele-1 bil_canli_K bil_kalem:II.D AYNI → OLCULEMEDI
+   rastgele-1 bil_canli_K bil_kalem:III.A AYNI → OLCULEMEDI
+   rastgele-1 bil_canli_K bil_kalem:III.B AYNI → OLCULEMEDI
+S3-kd-atlanir: YAKALANDI — mutant {'AYNI': 1894, 'OLCULEMEDI': 82, 'SINIFLANMADI': 88, 'U': 13} · asıl {'AYNI': 1971, 'OLCULEMEDI': 82, 'U': 15, 'P': 9, 'K': 4} · sınıfı değişen satır 180 · kırmızı artışı 75 · kapsam satırı 88 · eksik fark dosyası 0
+   rastgele-1 bil_canli_K bil_kd:SATISLARIN_MALIYETI_TAHMINI AYNI → None
+   rastgele-1 bil_canli_K bil_kd:TAMAMLANMAMIS_ACILIS AYNI → None
+   rastgele-1 bil_canli_K mali_kapsam:bil_kd:SATISLARIN_MALIYETI_TAHMINI None → SINIFLANMADI
+   rastgele-1 bil_canli_K mali_kapsam:bil_kd:TAMAMLANMAMIS_ACILIS None → SINIFLANMADI
+   rastgele-1 gt_canli gt_kd:SATISLARIN_MALIYETI_TAHMINI AYNI → None
+   rastgele-1 gt_canli mali_kapsam:gt_kd:SATISLARIN_MALIYETI_TAHMINI None → SINIFLANMADI
+S4-tahmin-atlanir: YAKALANDI — mutant {'AYNI': 1933, 'SINIFLANMADI': 38, 'OLCULEMEDI': 82, 'U': 15, 'P': 9, 'K': 4} · asıl {'AYNI': 1971, 'OLCULEMEDI': 82, 'U': 15, 'P': 9, 'K': 4} · sınıfı değişen satır 76 · kırmızı artışı 38 · kapsam satırı 38 · eksik fark dosyası 0
+   gp01-b15-gider-odemesi-temel gt gt_tahmini:smm AYNI → None
+   gp01-b15-gider-odemesi-temel gt mali_kapsam:gt_tahmini:smm None → SINIFLANMADI
+   rastgele-1 gt_canli gt_tahmini:smm AYNI → None
+   rastgele-1 gt_canli mali_kapsam:gt_tahmini:smm None → SINIFLANMADI
+   rastgele-2 gt_canli gt_tahmini:smm AYNI → None
+   rastgele-2 gt_canli mali_kapsam:gt_tahmini:smm None → SINIFLANMADI
+S5-kaynaklar-yok: YAKALANDI — mutant {'AYNI': 1950, 'SINIFLANMADI': 60, 'OLCULEMEDI': 58, 'U': 15, 'P': 11, 'K': 4} · asıl {'AYNI': 1971, 'OLCULEMEDI': 82, 'U': 15, 'P': 9, 'K': 4} · sınıfı değişen satır 62 · kırmızı artışı 62 · kapsam satırı 0 · eksik fark dosyası 0
+   rastgele-1 bil_canli_K bil_hesap:I.E|159 None → SINIFLANMADI
+   rastgele-1 bil_canli_K bil_hesap:I.E|320 AYNI → SINIFLANMADI
+   rastgele-1 bil_canli_K bil_hesap:V.F|DNK OLCULEMEDI → SINIFLANMADI
+   rastgele-1 bil_canli_K bil_kalem:I.E OLCULEMEDI → SINIFLANMADI
+   rastgele-1 bil_canli_K bil_kalem:V.F OLCULEMEDI → SINIFLANMADI
+   rastgele-1 bil_canli_K bil_toplam:aktif OLCULEMEDI → SINIFLANMADI
+S6-deg-miktar-sifir: YAKALANDI — mutant {'AYNI': 1967, 'OLCULEMEDI': 82, 'U': 15, 'P': 9, 'SINIFLANMADI': 4, 'K': 4} · asıl {'AYNI': 1971, 'OLCULEMEDI': 82, 'U': 15, 'P': 9, 'K': 4} · sınıfı değişen satır 4 · kırmızı artışı 4 · kapsam satırı 0 · eksik fark dosyası 0
+   s153-kd3-kalemsiz-iade-miktari dg deg_miktar:U1 AYNI → SINIFLANMADI
+   s16-stok-modulu-kg2-kg11 deg deg_miktar:U1 AYNI → SINIFLANMADI
+   s36-yuvarlama-kg2-ic-yuzde deg deg_miktar:U3 AYNI → SINIFLANMADI
+   s53-kasa-acilis-duzelt-fatura-sil-geri-yukle deg deg_miktar:U1 AYNI → SINIFLANMADI

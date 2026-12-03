@@ -1,0 +1,1 @@
+S0-asil: YAŞADI — mutant {'AYNI': 1971, 'OLCULEMEDI': 82, 'U': 15, 'P': 9, 'K': 4} · asıl {'AYNI': 1971, 'OLCULEMEDI': 82, 'U': 15, 'P': 9, 'K': 4} · sınıfı değişen satır 0 · kırmızı artışı 0 · kapsam satırı 0 · eksik fark dosyası 0
