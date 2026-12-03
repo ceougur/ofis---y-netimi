@@ -1,0 +1,32 @@
+{
+  "ad": "bkt2-komsu-e2e-senaryo-223-langsiz",
+  "komut": "npm run --silent test:senaryo-223",
+  "commit": "3e9a4832f858382d215b7116c36bbfdbfa5f5885",
+  "dal": "worktree-agent-ad016ea18add50435",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T09:14:39.087Z",
+  "sure_sn": 83.4,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 29,
+    "gecen": 29,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/bkt2/kanit/2026-12-03/bkt2-komsu-e2e-senaryo-223-langsiz.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ad016ea18add50435",
+  "ham_cikti_sha256": "30a760eb6accf51a79b80b8b515ccb88f7232ed7578e4924092e0444d9df7860",
+  "ham_cikti_bayt": 2786
+}
