@@ -6,7 +6,7 @@
 import assert from "node:assert/strict";
 import { after, describe, it } from "node:test";
 import { boot, must } from "./banka-210-ortak.mjs";
-import { NOW } from "./fixtures/devir-d4b1-ortak.mjs";
+import { applyDry, NOW } from "./fixtures/devir-d4b1-ortak.mjs";
 import { takas } from "./fixtures/devir-d4b2-ortak.mjs";
 import * as iletiler from "../server/lib/devir/iletiler.mjs";
 import * as routes from "../server/routes/devir.mjs";
@@ -109,5 +109,24 @@ describe("D4a TUR 6 — İş 4 (b): programın KENDİ takası değişmez tutmay�
     assert.deepEqual(iletiler.iletiDenetimi(ileti), []);
     // Rapor için cümleler AYNEN (ileti kataloğu).
     console.log(`İLETİ ${JSON.stringify({ baslik: ileti.baslik, neOldu: ileti.neOldu, neden: ileti.neden, neYapmali: ileti.neYapmali, nereye: ileti.nereye.ekran })}`);
+  });
+  // Mutasyon M25'te bulundu (yaşayan mutant = eksik test): takas yolunda rota da değişmezlere bakıp aynı iletiyle durdurduğundan işçinin kendi durması yalnız KURU KOŞUDA
+  // gözlenir — işçi tutmayan değişmezde durmazsa kuru koşu 'done' görünür, kullanıcı "kuru koşu tamam" sanar.
+  it("KURU KOŞU da aynı nedenle durur ('stopped', 'degismez'; 'done' DEĞİL)", async () => {
+    const side = await boot({ now: NOW });
+    opened.push(side);
+    const api = side.api;
+    await api.post("/api/workspace/bank/setup/dismiss", {});
+    await must("Kasa", api.post("/api/workspace/cash", { kind: "in", amount: "50", date: "2026-12-01", description: "Kasa", cashForce: true }));
+    routes.__devirUygulamaTest.boz = "kasa";
+    let job;
+    try {
+      ({ job } = await applyDry(api, { option: "borc-alacak" }));
+    } finally {
+      routes.__devirUygulamaTest.boz = "";
+    }
+    assert.equal(job.state, "stopped", JSON.stringify(job).slice(0, 600));
+    assert.equal(job.nedenler?.[0]?.kod, "degismez");
+    assert.match(job.nedenler[0].neOldu, /100 Kasa[^:]*: beklenen borç yönünde 50,00 TL, bulunan borç yönünde 51,00 TL/);
   });
 });
