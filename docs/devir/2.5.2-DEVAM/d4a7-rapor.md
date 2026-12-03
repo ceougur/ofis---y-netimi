@@ -94,3 +94,43 @@ Komşu koşusu (devir-*, kilit*, c6h-*, *integrity*, *mutabakat*; UTC, geliştir
 ## 8. Kuru birleşim
 
 `git merge-tree --write-tree HEAD t252-k4b1-uc` → ağaç `6ad11337b…`, çakışma YOK; `git merge-tree --write-tree HEAD t252-bkt2-uc` → ağaç `5fc6905d4…`, çakışma YOK (HEAD 7ad41dd7b'de; sonraki commit'ler yalnız kanıt / rapor — son uçta yeniden §16'da).
+
+## 9. 100 bin sınıf tablosu (ana oturumun `temiz-100k` verisinin kopyası; betik `docs/kanit/2026-12-03/d4a7-sinif/betik-*.txt`; `flock -s`)
+
+| Değişmez / sınıf | Taban UTC | Taban İstanbul | Bu tur UTC | Bu tur İstanbul | Not |
+|---|---|---|---|---|---|
+| Ön izleme | done, DURDURUR boş | done, boş | done, boş | done, boş | yeni üç DURDURUR maddesi bu veride tetiklenmez (beklenen) |
+| Kuru koşu değişmezleri | 16, hepsi yeşil (3'ü kabul dışı) | aynı | 16, hepsi yeşil, **hepsi kabul koşulu** | aynı | 'bekleyen' sınıfı kalktı (İş 2) |
+| devirli-devirsiz / devirli-devirsiz-bekleyen | 0 / 0 fark | 0 / 0 | 0 / 0 | 0 / 0 | — |
+| Takas (kancasız) | done | done | done | done | — |
+| Yeni yıl Mutabakat | 91 / 91 yeşil | 91 / 91 | 91 / 91 | 91 / 91 | — |
+| Süre (bilgi; yük > 2 — ölçüm DEĞİL) | 18,7 / 53,6 / 53,9 sn | 18,2 / 52,4 / 51,3 sn | 16,4 / 50,6 / 51,0 sn; Mutabakat 2,7 sn | 16,7 / 53,7 / 51,7 sn; Mutabakat 2,8 sn | ön izleme / kuru koşu / takas |
+| Olay döngüsü en çok (bilgi) | — | — | 207 / 362 / 360 ms | 160 / 319 / 302 ms | ön izleme / kuru koşu / takas |
+
+Kabul: 100 bin veride takaslı devir KANCASIZ 'done', yeni yılın Mutabakat'ı yeşil, devirli-devirsiz satırları 0 — iki TZ'de, 'bekleyen' sınıfı kalktıktan sonra da. KARŞILANDI.
+
+## 10. Devirsiz eşdeğerlik (İş 2 kabulü; `docs/kanit/2026-12-03/d4a7-esdeger/`)
+
+| Okuma yolu | Eski (taban) | Yeni (7ad41dd7b) | Eşit mi |
+|---|---|---|---|
+| Mutabakat Testi (`GET /api/workspace/ledger/integrity`, 100 bin, şimdi 10.01.2027) UTC | sha256 `97297290df0a9245`, 11.160 bayt, ok, kırmızı yok | aynı | **bayt bayt AYNI** (`cmp`) |
+| aynı — İstanbul | aynı | aynı | **bayt bayt AYNI** |
+
+Zaman alanları (`durationMs`, `ms`, `at`, `checkedAt`, `generatedAt`, `elapsedMs`, `startedAt`, `finishedAt`, `log`) hariç. Değişen öbür okuma yolları (ön izleme, kuru koşu, takas) yalnız devir işlemindedir — devirsiz dosyanın gözlenebilir sayısını değiştirmez; plan JSON'una `tahsilFisi` alanı eklendi (yalnız evrak banka durumunda).
+
+## 11. HIZ (Kanıt 6) — DOĞRULANMADI
+
+`flock -x -n <scratchpad>/olcum.lock` üç denemede de DOLU bulundu (başka işlerin ve bu turun kendi `flock -s` koşularının paylaşılan kilidi); görev metni gereği BEKLENMEDİ. Yük de çoğunlukla 2'nin üstündeydi (2,0–4,3).
+Ölçüm betiği hazır ve denenmiş parçalardan: `/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a7/betik/hiz.sh` (çağrı: `OLCUM_PAROLA=… flock -x -n <scratchpad>/olcum.lock bash hiz.sh UTC eski-once` ve `… Europe/Istanbul yeni-once`; ön izleme / kuru koşu / takas / yeni yıl Mutabakat + devirsiz Mutabakat, her aşamanın olay döngüsü en çoğu; her ölçümden hemen önce `/proc/loadavg`, 1 dk yük > 2 ise satır GEÇERSİZ yazar). Eski kod `/dev/shm/d4a7-eski/kod`; kopmada `git worktree add --detach <yer> t252-d4a7-taban` ile yeniden kurulur.
+Bilgi (ölçüm DEĞİL, `flock -s`, yük 2,5–4,3): yukarıdaki §9 / §10 süreleri tabanla aynı mertebede (ön izleme 16–19 sn, kuru koşu 50–54 sn, takas 51–54 sn, devirsiz Mutabakat soğuk 7,7–8,1 sn); kötüleşme GÖRÜLMEDİ. Değişen okuma yolları: `integrity.mjs` devirsiz dalı AYNI sorgu (devirli dalı yalnız devir dosyasında; bir LEFT JOIN); plan okuyucuda evrak başına tahsil kaydı toplu SQL ile (öğe başına okuma yok — ders 47); ön denetimde üç süzgeç planın banka satırları üzerinde (bellekte).
+
+## 12. BAŞ MİMAR KARARI GEREKİYOR
+
+**BM-D4A7-1 — bankaya geçmemiş POS tahsilatının (108.NN) yeni yıl açılışı** (İş 1 (b); (e)'nin asıl çözümü). Para kuralı AÇIK (K bakiyesi 108.NN'ye devreder; komisyon ≤K'de yazıldı) — kullanıcıya sorulacak para ayrışması YOK; engel DOSYA SINIRI:
+- Kök neden: yeni yılda kalan `pos_sales` satırı (bankaya yeni yılda geçecek) ≤K satış gününün komisyon maddesini (`pos-commission:psale-…`, 30.12) yeni yılda yeniden türetiyor (`server/lib/pos-commission.mjs` kapsamı — bu turun yazılabilir listesinde YOK). Açılış yalnız `apply.mjs`'te yazılsa yeni yılda 108.01 iki kez sayılır (açılış + yeniden türetilen satış / komisyon).
+- Önerilen tasarım (öneri): açılış B 108.NN = K net bakiyesi (örnekte 780,00), karşı hesap açılış rolü; `pos-commission.mjs` ≤K satış gününün komisyon maddesini devirli dosyada TÜRETMEZ (devir kalemi varken); bankaya geçişin (settledSql) yeni yıldaki S düşümü AYNEN kalır → valör günü 108.01 sıfırlanır. Gereken izin: `server/lib/pos-commission.mjs` (ve muhtemelen `lib/bank/*` banka geçişi okuyucusu) yazılabilir listeye; yeni sınıf testi devirli = devirsiz (Banka › POS bakiyesi, 108.01 / 102 / 653 Ana Defter, Vade Takip).
+- O zamana kadar: ön izleme DURDURUR (bu tur) — kullanıcı nedeni ön izlemede görür; valörü kesimden sonra olan tahsilat varsa "bu sürümde devir yapılamaz; destek ekibine başvurun".
+
+## 13. KULLANICIYA SORULMALI
+
+YOK (bu turda kararların söylemediği para / kapama ayrışması çıkmadı; POS açılışı dosya sınırı — §12).
