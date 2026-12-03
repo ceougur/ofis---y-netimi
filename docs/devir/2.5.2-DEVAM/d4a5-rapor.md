@@ -185,3 +185,44 @@ EŞDEĞER mutantlar (gözlenebilir davranışı değiştiremez — test yazılam
 - M08: SQL ikizi (`lib/bank/doubtful.mjs` doubtfulCredits) devir satırlarını okumasa da okusa da ayırıcı aynı satırı `isDevirCredit` ile (anahtar `account:devir-<yıl>-…`) zaten eler
   (M05 bunu öldürür); SQL süzgeci yalnız okunan satır sayısını azaltır (ders 47). Değersiz Yaz bağlamı (writeOffContextOf) da aynı ayırıcıdan geçer (testin 'degersiz' adımı).
 
+## §9 Hız tablosu ve devirsiz eşdeğerlik tablosu (bu devam; son kod 6df1fa8b1 anlığı = HEAD ürün kodu, taban 7da725066; 100 bin veri `ana-kabul` temiz-100k kopyası; kanıt `docs/kanit/2026-12-03/d4a5d-hiz/`)
+
+Yöntem: `flock -x scratchpad/olcum.lock`; her ölçüm taze veri kopyasında; ölçüm başında ve sonunda /proc/loadavg yazılır (`calisma-<TZ>.txt`); 1 dk yük > 2 olan ölçüm GEÇERSİZ.
+"Devirli" veri: devirsiz 100 bin verinin son kodla ZORLA takaslanmış kopyası (ölçüm şartı kancası; "Devir Denetimi Tutmadı" beklenen — kalan iki sınıf §6 1 / 2) — yalnız TANI; devirli
+yanıtların sha'sı eski ↔ yeni farklı olabilir (eski kod yeni yılın devir satırlarını tanımıyor — beklenen). Karşılaştırma TURUN tamamını kapsar (taban 7da725066 ↔ son kod: 2a / 2b / 3 / 4 + S-DKDV-1).
+
+**Devirsiz eşdeğerlik (16 yol × iki TZ): 16 / 16 yanıtın sha'sı eski = yeni, iki TZ'de de** (Mutabakat ve 519 beklenen dahil) → bu turun değişiklikleri devirsiz dosyada hiçbir yanıtı değiştirmiyor.
+
+| Yol (devirsiz, sıcak medyan ms) | UTC eski → yeni | İstanbul eski → yeni | sha eşit |
+|---|---|---|---|
+| Ana Defter (tam) | 3758 → 3769 | 3510 → 3212 | EVET |
+| Ana Defter (2026) | 3632 → 3866 | 3334 → 3434 | EVET |
+| Mutabakat | 8132 → 8289 | 8173 → 7651 | EVET |
+| Hesabı Atanmamış Eski Hareketler | 1153 → 1053 | 1030 → 997 | EVET |
+| Evrak Listesi | 313 → 262 | 266 → 267 | EVET |
+| türetme (süzgeçsiz) | 3639 → 3811 | 3456 → 3221 | EVET |
+| şüpheli carilerin kartı | 135 → 160 | 126 → 147 | EVET |
+| 519 beklenen | 222 → 226 | 215 → 219 | EVET |
+| öbür 8 yol (Şüpheli raporu ×2, şüpheli listesi, 40 evrak kartı, Banka Genel Bakış, türetme süzgeçli ×3) | ≤ 96 ms, fark ≤ 28 ms | ≤ 117 ms | EVET |
+
+| Yol (devirli, sıcak medyan ms) | UTC eski → yeni | İstanbul eski → yeni | Dönüşümlü 4 koşu (UTC; yeni / eski / yeni / eski) |
+|---|---|---|---|
+| Ana Defter (tam) | 1552 → 1441 | 1431 → 1361 (eski GEÇERSİZ) | 1392 / 1219 / 1186 / 1276 |
+| Ana Defter (2026) | 1385 → 1479 | 1244 → 1420 (eski GEÇERSİZ) | 1325 / 1391 / 1346 / 1200 |
+| Mutabakat | 2473 → 2759 | 2459 → 2406 (eski GEÇERSİZ) | 2342 / 2309 / 2270 / 2412 |
+| Evrak Listesi | 113 → 128 | 128 → 144 | 100 / 119 / 105 / 147 |
+| türetme (süzgeçsiz) | 1102 → 922 | 921 → 823 | 837 / 918 / 818 / 783 |
+
+| Devir uçları | UTC eski → yeni | İstanbul eski → yeni |
+|---|---|---|
+| Ön izleme (424 taslak) | 19,9 → 20,3 sn | 18,3 → 17,4 sn |
+| Kuru koşu (uygula-dene) | 57,9 → 56,5 sn | 52,1 → 55,1 sn (yeni GEÇERSİZ) |
+| Kuru koşu kırmızı değişmezleri | eski 4 (yeni-k-oncesi-madde, devirli-devirsiz, devirli-devirsiz-bekleyen, mutabakat-yeni-yil) → yeni 2 (devirli-devirsiz-bekleyen, mutabakat-yeni-yil — §6 1 / 2) | aynı |
+
+GEÇERSİZ ölçümler (yük kuralı): İstanbul "devirli eski" (başta 1,95 → sonda 2,03; JSON'daki ölçüm anı 2,04) ve İstanbul "kuru yeni" (başta 2,03). Yerlerine UTC'deki geçerli ölçüm ve
+dönüşümlü dört koşu konuldu; İstanbul'da yeniden ölçülmedi (DOĞRULANMADI — aşağıda).
+DEĞERLENDİRME: İlk sıralı koşuda devirli Ana Defter (2026) UTC +7 %, devirli Mutabakat UTC +12 %, devirsiz Ana Defter (2026) UTC +6 % görüldü. Sıra etkisini ayırmak için devirli veride
+yeni / eski DÖNÜŞÜMLÜ dört koşu yapıldı (UTC, yük 0,67–1,60): Ana Defter (2026) yeni 1325 / 1346 ↔ eski 1391 / 1200, Mutabakat yeni 2342 / 2270 ↔ eski 2309 / 2412 — tutarlı bir yön YOK,
+farklar koşudan koşuya oynamanın (±10 %) içinde. Devirsiz dosyada İstanbul'da aynı yollar yeni kodda daha hızlı (Mutabakat 8173 → 7651). Bu DEVAMIN ürün kodu farkı yalnız devrin arşiv
+denetimine bir SQL sorgusu ekliyor (`openingMatchResultOf`; yalnız kuru koşu / uygulamada, devir başına bir kez); kuru koşu süresi değişmedi (UTC 57,9 → 56,5 sn). Sonuç: KÖTÜLEŞME YOK (gürültü);
+kesin hüküm ana oturumun hız kabul ölçümünde (`ana-kabul/betik/kabul.sh`, aynı kopya, önce / sonra).
