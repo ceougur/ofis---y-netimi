@@ -258,10 +258,18 @@ Ekran görüntüsü ALINMADI (istemci değişmedi; ileti mevcut bildirim alanın
 ```
 cd <ağaç> && git checkout <uç>
 for tz in UTC Europe/Istanbul; do HUKUK_LICENSE_URL=http://127.0.0.1:9 node tools/kanit.mjs kos d4a2-yeni-$tz -- env TZ=$tz node --test test/devir-d4a2-goc.test.mjs test/devir-d4a2-defter.test.mjs test/devir-d4a2-eksik-yol.test.mjs test/devir-d4a2-ice-aktarma.test.mjs test/devir-d4a1-modul.test.mjs test/devir-d4a1-goc.test.mjs test/devir-d4b2-takas.test.mjs; done
-# eski kod kırmızısı: git worktree add --detach --no-checkout <yer> t252-d4a2-taban; sparse server client test tools package.json package-lock.json; yeni dört testi kopyala; aynı komut
+# eski kod kırmızısı (ikinci devamın kurduğu kopya; /dev/shm yenilenmede silinir — yoksa yeniden kur):
+#   git worktree add --detach --no-checkout /dev/shm/d4a2d-eski t252-d4a2-taban && git -C /dev/shm/d4a2d-eski sparse-checkout set server client test tools package.json package-lock.json \
+#     && git -C /dev/shm/d4a2d-eski checkout && ln -s /home/user/ofis---y-netimi/node_modules /dev/shm/d4a2d-eski/node_modules
+#   yeni dört test dosyasını (test/devir-d4a2-*.test.mjs) kopyaya koy; aynı komut (KANIT adı d4a2-eski-*)
 npm run test:kahin-cari; npm run test:kahin-defter
-node test/bagimsiz/muhasebe-surucu/kos.mjs --senaryo <devir senaryoları — scratchpad/d4a2/surucu-p00..p03> --tz UTC,Europe/Istanbul --paralel 2
-python3 -I <scratchpad>/d4a2/mutant.py <çıktı.json>   # mutant ağacı /dev/shm/d4a2-eski/mut (uçta)
+node test/bagimsiz/muhasebe-surucu/kos.mjs --senaryo <devir senaryoları — scratchpad/d4a2/surucu-liste.txt, dört parça> --tz UTC,Europe/Istanbul --paralel 2
+# mutasyon: scratchpad/d4a2/mutant.py'deki ROOT (/dev/shm/d4a2-eski/mut) YOK — uçtan yeni bir seyrek kopya kurup ROOT'u ona çevir (ilk ajanın betiği; üzerine yazılmaz, kopyası kullanılır):
+python3 -I <kopya>/mutant.py <çıktı.json>
+# HIZ (ikinci devam): her parça ayrı, temiz 100 bin'in taze kopyası, özel kilit; parola ortam değişkeninden (betiğe / depoya yazılmaz)
+OLCUM_PAROLA=<ölçüm verisinin parolası> flock -x <scratchpad>/olcum.lock bash <scratchpad>/d4a2d/hiz-zincir.sh <TZ> <istanbul|utc>   # 4 parça: eski / yeni × okuma / devir
+#   DİKKAT: hiz-parca.sh'de YENI = bu ajanın ağacı, hiz-zincir.sh her parçadan sonra BU ağaca commit + yedek dalına gönderir — ana oturum kendi kopyasında YENI'yi ve commit satırını değiştirir
+python3 -I <scratchpad>/d4a2d/hiz-tablo.py docs/kanit/2026-12-03 <istanbul|utc>; python3 -I <scratchpad>/d4a2d/devir-tablo.py docs/kanit/2026-12-03
 ```
 
 ## 27. Kanıt
