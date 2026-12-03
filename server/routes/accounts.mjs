@@ -577,8 +577,16 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       return { ...row, subgroups: real.length ? [...real, ...(rest ? [rest] : [])] : [] };
     });
     if (none.count) groups.push({ ...none, subgroups: [] });
-    const totals = { count: data.totals.count, balance: data.totals.balance, planRemaining: data.totals.planRemaining, overdue: data.totals.overdue, overdueCount: data.totals.overdueCount, lateInstallments: lateInstallments.value, collected: data.totals.collected, collectedCount: data.totals.collectedCount };
-    return { groups, totals, period: data.period, canManage: data.canManage, today: data.today };
+    // 2.5.2 S-GRT-1 = A (kullanıcı 03.12.2026 05:55 UTC): Grup Özeti'nin (ve onu okuyan 'Grup Bazında Tahsilat ve Gecikme' raporunun) Tahsilat'ı ve TOPLAM'ı Excel'den
+    // gelen açılışı (Önceden Ödenen) İÇERİR; 'Önceden Ödenen (Açılış)' Nakit / POS / Havale / EFT / Çek / Senet gibi kırılım sütunu (kırılımların toplamı = Tahsilat) —
+    // Cari Bazında Tahsilat ile aynı sayı (03.10.2026 kuralı). Açılış yükleme gününde, dönem içindeyse sayılır (Cari Bazında Tahsilat'ın satır tarihi kuralı). Cari
+    // Listesi'nin cari başına Tahsilat'ı kararda yok → DEĞİŞMEZ (list() aynı). "Tahsilat · N cari" açılışı olan cariyi de sayar.
+    const withOpening = row => ({ ...row, collected: { ...row.collected, total: roundMoney((Math.round(row.collected.total * 100) + Math.round(row.collected.opening * 100)) / 100) } });
+    const periodic = Boolean(data.totals.collected);
+    const collectedCount = periodic ? data.accounts.filter(item => item.collected && item.collected.total + item.collected.opening > 0.005).length : data.totals.collectedCount;
+    const totals = { count: data.totals.count, balance: data.totals.balance, planRemaining: data.totals.planRemaining, overdue: data.totals.overdue, overdueCount: data.totals.overdueCount, lateInstallments: lateInstallments.value, collected: data.totals.collected, collectedCount };
+    if (!periodic) return { groups, totals, period: data.period, canManage: data.canManage, today: data.today };
+    return { groups: groups.map(row => ({ ...withOpening(row), subgroups: row.subgroups.map(withOpening) })), totals: withOpening(totals), period: data.period, canManage: data.canManage, today: data.today };
   }
   // Grup Özeti'nin sütunları (ekran = PDF = Excel): Diğer ve Önceden Ödenen yalnız değer varsa.
   function groupSummaryColumns(summary) {
