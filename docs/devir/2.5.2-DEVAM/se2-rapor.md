@@ -72,3 +72,32 @@ Kaynaklar: cari kâhini KARARLAR §47 (Y35-1 … Y35-15, SÜRÜCÜ İÇİN), muh
 ### 2.2 Muhasebe sürücüsü (gp01–gp05, s148a, s148b, s152, s157–s162, rastgele-1/2/3/7; iki TZ) — kanıt `se2-taban-surucu-muhasebe`
 - 5184 test: 3616 geçti, 1260 başarısız, 308 atlanan; çıkış 1.
 - Eski sürücü GÖ olaylarını DÜZ ÖDEME olarak gönderiyordu (gp01 SINIFLANMADI 27 + red farkı 4, gp02 22, gp04 41, gp05 81, rastgele-1/2/3 ~91–93 SINIFLANMADI, rastgele-7 P 3); gp03 `karsiligini_yaz` api_yok 3; s158 SINIFLANMADI 2; s159 SINIFLANMADI 1 + red farkı 1; s162 ÖLÇÜLEMEDİ 2; s148a / s148b / s152 / s157 / s160 / s161 AYNI.
+
+## 3. CARİ — SONUÇ (kod deca61c33 + yapım listesi 824bb2d52)
+
+- `npm run test:kahin-cari` TZ=UTC: GEÇTİ, 29777/29777, yapım aşaması 640 (+0 okuma hatası) — kanıt `se2-kahin-cari-U`.
+- `npm run test:kahin-cari` TZ=Europe/Istanbul: GEÇTİ, 29777/29777, yapım aşaması 640 (+0 okuma hatası) — kanıt `se2-kahin-cari-I`.
+- 'koşucu işlemi bilmiyor': iki TZ'de 0 (tabanda d76'da çöküyordu). d76 59/59 tuttu (POS kurulumu 200/200/200; aşan iade `i3` ret, neden S-SUR-1).
+- GÖ işareti: 34 adım (gp01 7, gp02 21, gp03 6); `go_denetim.py` (ozet.json ↔ senaryo dosyası) GÖ OLMAYAN 0, iki TZ.
+
+### 3.1 Yapım aşaması listesi — taban (t252-se2-taban) ↔ yeni
+- Eski 385 kayıt (Ç5-C 353, eşleme 11, K1–K5 birleşik tur 6, Cari kâhini 35 3, Kilit paketi 12) → yeni 640 kayıt (Gider Ödemesi (GÖ) 245, Ç5-C 353, KİLİT TUR 4b-2: S-KLDK-2 17, KİLİT TUR 4b-2: S-K3-1 12, eşleme 6, K1–K5 birleşik tur 5, Cari kâhini 36 2; AYRIŞTIRILMADI 0).
+- Yeni 264: GÖ 245 (Y35-7 etiketi 25 — c14a 3, c14e 3, d17 5, d18 5, d22 2, d23 2, d26 1, d33 2, d63 2; gp01 32, gp02 106, gp03 82), d71 KIK taksit ödenen 6, d77 2, d79 11.
+- Kapanan 9: d69 b12e neden + d73 e2e/e3s/e4e/e7s neden (eşleme — ret nedeni artık `code` alanından: S-DKM2-2), d71 k2 KIK ödenen (K1–K5), d72 xta atlanan / kapsanan / olusan (Cari kâhini 35 — Y35-11 susma).
+- Değeri değişen 9: d71 mm + d74 n1m/n3m/n4m1/n5m1/n7m neden "okunamadı" → "kod:yok" (program Mahsup Et reddi KODSUZ — eşleme kalır, bkz. BAŞ MİMAR KARARI); d71 k1/k2/k3 KIK toplam kâhin 60000 → 90000 (Y35-13 S-KLDK-2 = A; program 30000 aynı).
+- Ham döküm: kanıt `se2-yapim-fark.txt`.
+
+### 3.2 Elle paket etiketleri (33; beklenen / program / kural DEĞİŞMEDİ — yalnız `paket` + `not`)
+| Kayıtlar | Üreticinin verdiği | Elle | Gerekçe |
+|---|---|---|---|
+| d64 k1:cari:SA:gecikmis, k1:cari:SD:gecikmis | Ç5-B tur 2 | Ç5-C | taban listesindeki ana oturum etiketi geri kondu (değer aynı; üretici kural metnindeki S92/S93 yüzünden Ç5-B tur 2 veriyor) |
+| d71 k1/k3 KIK taksit1/2/3 ödenen (6) | AYRIŞTIRILMADI | KİLİT TUR 4b-2: S-KLDK-2 | KC-35 Y35-13 S-KLDK-2 = A kâhinde, program henüz küçültüyor |
+| d75 MHA / MHF3 açık · gösterilen · liste gösterilen, k1 + k2 (12) | (eski elle: Kilit paketi) | KİLİT TUR 4b-2: S-K3-1 | S-K3-1 = A yanıtlandı (Y35-12; muhasebe s159 aynı) — kod 4b-2'de; eski not korunarak eklendi |
+| d77 k1:projeksiyon:cari, k1:takvim:cariKalemSayisi | AYRIŞTIRILMADI | Cari kâhini 36 (YENİ paket adı) | kâhin sızıntısı — Y35-10 (c) C4 iadesini susturuyor ama genel sayaçları yazıyor; program S-KD3-1 = a ile ayrı kalem gösteriyor |
+| d79 bütün 11 kayıt | AYRIŞTIRILMADI (10) + Ç5-B tur 2 (1) | KİLİT TUR 4b-2: S-KLDK-2 | d79 kararın kâhin örneği |
+| d71 k1/k2/k3 KIK toplam | K1–K5 birleşik tur (elle korundu; değer değişti notu üretici ekledi) | DOKUNULMADI | ana oturum yeniden ayrıştırmalı: fark artık K1–K5 (30000↔60000) + S-KLDK-2 (60000→90000) karışımı |
+- Döküm: kanıt `se2-yapim-elle.txt`. NOT: üretici elle etiketi yalnız kendi sonucu AYRIŞTIRILMADI iken korur — d64 / d79 gecikmiş kayıtları bir sonraki `--yapim-asamasi-yaz`'da yine Ç5-B tur 2 olur (araç sınırı; SONRAKİ SÜRÜME).
+
+## 4. MUHASEBE SÜRÜCÜSÜ — GERİLEME (sürücü bakımı 7 sayıları)
+- `gerileme.py` ham program.json karşılaştırması devir senaryolarında KULLANILAMIYOR: AYNI taban sürücüsünün iki koşusu da 6/6 FARKLI (devir planında `newYear.cariler` sırası kayıt kimliğine bağlı) — kanıt `se2-gerileme-taban-taban.txt`; eski ↔ yeni ham sonuç 142/142 FARKLI aynı nedenle (`se2-gerileme-ham.txt`).
+- Yerine NORMALİZE karşılaştırma (`ger_fark.py`: senaryo × TZ özet sayıları, red sonuçları, adım farkları, uygulanamayan olaylar, satır kümesi — satır değerleri kâhin adlarıyla): 71 devir senaryosu × 2 TZ = 142 koşu, AYNI 128, FARKLI 14 — farkların HEPSİ beklenen: gp04, gp05, rastgele-1/2/3/7 (GÖ olayları artık `uygulanmadi`, GÖ'süz kâhin geçişi) ve s152 (+2 U satırı: devir raporundaki `bilgi` KARSILIGI_GIRILMEMIS_AVANS — İ15-2, GÖ planının görünümü). Öbür 64 devir senaryosunda (sürücü bakımı 7'nin hepsi) sayı değişmedi — kanıt `se2-gerileme-normalize.txt`.
