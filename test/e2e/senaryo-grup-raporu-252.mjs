@@ -116,6 +116,8 @@ const table = () =>
     const cells = tr => [...tr.children].map(td => td.textContent.trim());
     return { heads: [...box.querySelectorAll("thead th")].map(th => th.textContent.trim()), rows: [...box.querySelectorAll("tbody tr")].map(cells).filter(row => row.length > 1), foot: [...box.querySelectorAll("tfoot tr")].map(cells), scope: document.querySelector(`${sel} .hof-rc-scope`)?.textContent.trim() || "" };
   }, RC);
+// Tablo gelmediyse (istek reddedildi / hata) adım çökmez: ✗ ile ekrandaki iletiyi yazar (ders 38 — kırmızının nedeni okunur).
+const tableOrWhy = async () => (await table()) || { heads: [], rows: [], foot: [], scope: `tablo yok — ekranda: ${await page.$eval(`${RC} [data-rc-result]`, node => node.textContent.trim().replace(/\s+/g, " ").slice(0, 160)).catch(() => "okunamadı")}` };
 const settle = async () => {
   await page.waitForFunction(sel => document.querySelector(`${sel} [data-rc-main]`)?.getAttribute("aria-busy") === "false", RC, { timeout: 20000 });
   await page.waitForTimeout(250);
@@ -298,10 +300,27 @@ try {
     await page.click(`${MODAL} .hof-rep [data-tab="all"]`);
     await page.waitForSelector(`${RC} [data-report="cari-tahsilat"]`, { timeout: 15000 });
   };
+  // M33 (dar kontrolün mutantı seçicinin değişim anındaki pasifliğini bozar): yanıt gelince süzgeç çubuğu baştan çizildiği için ANLIK durum ayrıca okunur — ön izleme
+  // yanıtı 1,5 sn geciktirilir, seçim değişir, 0,2 sn sonra (istek sürerken) seçici okunur.
+  const PREVIEW = url => /^\/api\/workspace\/report-center\/[^/]+$/.test(new URL(url).pathname);
+  const slowPreview = async route => {
+    await new Promise(resolve => setTimeout(resolve, 1500));
+    await route.continue().catch(() => {});
+  };
+  const groupWhileLoading = async value => {
+    await page.route(PREVIEW, slowPreview);
+    await page.selectOption(`${RC} select[data-param="group"]`, value);
+    await page.waitForTimeout(200);
+    const now = await subState();
+    const busy = await page.evaluate(sel => document.querySelector(`${sel} [data-rc-main]`)?.getAttribute("aria-busy"), RC);
+    await settle();
+    await page.unroute(PREVIEW, slowPreview);
+    return { ...now, busy };
+  };
   console.log("\n■ 6b. M09 / M33: A › 1. Sınıf seçiliyken Grup → B Grubu: alt grup sıfırlanır (istek alt grupsuz), pasif seçici nedenini yazar");
-  await page.selectOption(`${RC} select[data-param="group"]`, B);
-  await settle();
-  const toB = await table();
+  const subBNow = await groupWhileLoading(B);
+  ok(subBNow.busy === "true" && subBNow.disabled && subBNow.text === "Alt Grubu Yok" && subBNow.title === "Seçilen grubun alt grubu yok.", `M33 (istek sürerken): B Grubu seçilir seçilmez Alt Grup pasif ve nedeni görünür: ${JSON.stringify(subBNow)}`);
+  const toB = await tableOrWhy();
   const hrefB = await xlsxHref();
   ok(toB.rows.length === 1 && cellOf(toB, toB.rows[0], "Cari") === "Can Öğrenci" && money(toB.foot[0]?.[toB.heads.indexOf("Toplam")]) === 70 && /Grup: B Grubu/.test(toB.scope) && !/›/.test(toB.scope), `M09: B Grubu → ${JSON.stringify(toB.rows)} · Toplam ${toB.foot[0]?.[toB.heads.indexOf("Toplam")]} · ${toB.scope} (beklenen Can 70, alt grup yok)`);
   ok(/group=/.test(hrefB) && !/subgroup=/.test(hrefB), `M09: Excel bağında eski alt grup yok: ${hrefB}`);
@@ -309,12 +328,12 @@ try {
   ok(subB.disabled && subB.text === "Alt Grubu Yok" && subB.options.length === 1 && subB.title === "Seçilen grubun alt grubu yok.", `M33: alt grubu olmayan grupta Alt Grup pasif ve nedeni görünür: ${JSON.stringify(subB)}`);
   await page.$eval(`${RC} .hof-rc-params`, node => node.scrollIntoView({ block: "start" }));
   await shot("alt-grup-pasif-nedeni-b-grubu");
-  await page.selectOption(`${RC} select[data-param="group"]`, "");
-  await settle();
+  const subAllNow = await groupWhileLoading("");
+  ok(subAllNow.busy === "true" && subAllNow.disabled && subAllNow.text === "Önce Grup Seçin" && subAllNow.title === "Alt grup seçmek için önce grubu seçin.", `M33 (istek sürerken): Tüm Gruplar seçilir seçilmez Alt Grup pasif ve nedeni görünür: ${JSON.stringify(subAllNow)}`);
   const subAll = await subState();
   ok(subAll.disabled && subAll.text === "Önce Grup Seçin" && subAll.title === "Alt grup seçmek için önce grubu seçin.", `M33: grup seçilmeden Alt Grup pasif ve nedeni görünür: ${JSON.stringify(subAll)}`);
-  await page.selectOption(`${RC} select[data-param="group"]`, A);
-  await settle();
+  const subANow = await groupWhileLoading(A);
+  ok(subANow.busy === "true" && !subANow.disabled && subANow.text === "Tüm Alt Gruplar" && !subANow.title, `M33 (istek sürerken): A Grubu seçilir seçilmez Alt Grup etkin: ${JSON.stringify(subANow)}`);
   const subA = await subState();
   ok(!subA.disabled && subA.text === "Tüm Alt Gruplar" && !subA.title, `M33: alt gruplu grupta Alt Grup etkin: ${JSON.stringify(subA)}`);
   const styles6b = await paramStyles();
@@ -332,7 +351,7 @@ try {
   await must("C Grubu silinir", api("DELETE", `/api/workspace/plans/groups/${C}`));
   await openCenter();
   await openReport("cari-tahsilat");
-  const afterDelete = await table();
+  const afterDelete = await tableOrWhy();
   const groupValue = await page.$eval(`${RC} select[data-param="group"]`, node => [node.value, node.selectedOptions[0]?.textContent.trim()]);
   const hrefDel = await xlsxHref();
   ok(groupValue[0] === "" && groupValue[1] === "Tüm Gruplar" && !/group=/.test(hrefDel) && !/Grup:/.test(afterDelete.scope), `M32: silinmiş grup yerine Tüm Gruplar: seçici ${JSON.stringify(groupValue)} · ${hrefDel} · ${afterDelete.scope}`);
