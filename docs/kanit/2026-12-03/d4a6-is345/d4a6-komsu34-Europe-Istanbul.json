@@ -1,0 +1,38 @@
+{
+  "ad": "d4a6-komsu34-Europe-Istanbul",
+  "komut": "node --test --test-concurrency=2 test/banka-210-gg-geri-yukle.test.mjs test/defter-243-ux24-toplam.test.mjs test/defter-kaynak-iz-250.test.mjs test/devir-d3-damga-kaynak.test.mjs test/devir-d3-ikinci.test.mjs test/devir-d3-ileti-tum.test.mjs test/devir-d3-ileti.test.mjs test/devir-d3-kural.test.mjs test/devir-d3-olgu.test.mjs test/devir-d3-plan.test.mjs test/devir-d3-stok.test.mjs test/devir-d3-uzman.test.mjs test/devir-d3-wa.test.mjs test/devir-d4a1-goc.test.mjs test/devir-d4a1-modul.test.mjs test/devir-d4a1-taban.test.mjs test/devir-d4a2-defter.test.mjs test/devir-d4a2-goc.test.mjs test/devir-d4a2-ice-aktarma.test.mjs test/devir-d4a3-kuyruk.test.mjs test/devir-d4a3-takas.test.mjs test/devir-d4a4-bekleyen.test.mjs test/devir-d4a4-evrak-tahsil.test.mjs test/devir-d4a4-kilit-istisna.test.mjs test/devir-d4a5-atanmamis.test.mjs test/devir-d4a5-donem-sonucu.test.mjs test/devir-d4a5-evrak.test.mjs test/devir-d4a5-supheli.test.mjs test/devir-d4a6-iletiler.test.mjs test/devir-d4a6-kayit-tahsilati.test.mjs test/devir-d4a6-kdv-ozeti.test.mjs test/devir-d4a6-odeme-rolu.test.mjs test/devir-d4a6-stok-degeri.test.mjs test/devir-d4b1-durma.test.mjs test/devir-d4b1-sinif.test.mjs test/devir-d4b1-uygula.test.mjs test/devir-d4b2-ileti.test.mjs test/devir-d4b2-takas.test.mjs test/devir-d4c1-ileti.test.mjs test/donmus-defter-250.test.mjs test/donmus-defter-yasam-250.test.mjs test/geri-yukleme-uyari-244.test.mjs test/kdv-ozeti-karma-251.test.mjs test/kdv-ozeti-kayitsiz-atlama-252.test.mjs test/kdv-ozeti-mahsup-sonrasi-251.test.mjs test/kdv-ozeti-s4-guncel-degil-251.test.mjs test/kilit-bm-t5-3-251.test.mjs test/kilit-s-kd3-1-251.test.mjs test/kilit-s-t4-1-251.test.mjs test/kilit2-s-sur-1-251.test.mjs test/kilit2-s-t4-1-k-251.test.mjs test/maliyet-bagsizlik.test.mjs test/mi2-kuyruk-girdisi-251.test.mjs test/obligation-input-250.test.mjs test/sema-kapisi-bs7.test.mjs test/supheli-kuyruk-defter-250.test.mjs test/t3hiz-esdegerlik-250.test.mjs",
+  "commit": "4619d2851f0c1137661c233c0a644f987a9c2629",
+  "dal": "worktree-agent-a5ef2261ea6bdb5e8",
+  "kirli": 14,
+  "izlenmeyen": 6,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T19:17:19.924Z",
+  "sure_sn": 125.5,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 454,
+    "gecen": 453,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4b tur 2 — takasın iletileri ve bakım kapısı (DEVİR NEDEN DURDU) › takas kataloğunun HER nedeni üretilir: dört alan temiz, tablo adı yok, durduranlarda en az iki adım ve verinin hâlini söyleyen güvence; uyarılar 'uyarir'",
+      "konum": "test/devir-d4b2-ileti.test.mjs:26:3",
+      "hata": "The input did not match the regular expression /\\(31\\.12\\.2026\\) hesabı atanmamış banka \\/ POS bakiyesi var: 102\\.00 Hesabı Atanmamış Eski Hareketler borç yönünde 1\\.086\\.409,65 TL/. Input: · 'Devir için son işlem tarihinde (31.12.2026) tanımı bulunamayan bir banka alt hesabında bakiye var: 102.00 Hesabı Atanmamış Eski Hareketler borç yönünde 1.086.409,65 TL.' (beklenen , gelen Devir için son işlem tarihinde (31.12.2026) tanımı bulunamayan bir banka alt hesabında bakiye var: 102.00 Hesabı Atanmamış Eski Hareketler borç yönünde 1.086.409,65 TL.)"
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a6/kanit/2026-12-03/d4a6-komsu34-Europe-Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a5ef2261ea6bdb5e8",
+  "ham_cikti_sha256": "972ea37670cdaab3a94f3df7ad6da0249eea2cc882ea8ced47eb322309b73f2c",
+  "ham_cikti_bayt": 215183
+}
