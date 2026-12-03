@@ -5194,7 +5194,7 @@ S("s158-b15-kldk2-kilitten-sonra-bagli-iade", ["S-KLDK-2", "S-T4-1", "karar (3)"
     "mz/satirlar/120|C1/bakiye": 60000, "redler": [],
 }}, aciklama="Bakım 15 İ15-6: S-KLDK-2 = A — iade yazıldığı anda kilit varsa ve asıl fatura kilitli dönemde ise karar (4) küçülmesi yok; S-T4-1 çizgisi.")
 
-# ------------------------------------------------------------------------------------------------ S162 — S-KLDK-2 = A + S19 A: iadeden SONRA kilit kaldırılsa da küçülme yok (kilit = iadenin YAZILDIĞI an)
+# ------------------------------------------------------------------------------------------------ S162 — S-KLDK-2 = A + S19 A: iadeden SONRA kilit ileri alınırsa küçülme yok (yazılış kilidi); kilit KALDIRILIRSA EK-2B 28 ile kural kalkar → küçülme (başlık elle hesap düzeltmesinden sonra düzeltildi)
 S("s162-b15-kldk2-kilit-sonra-kalkar", ["S-KLDK-2", "S19", "EK-2B 28", "karar (4)"], [
     o("satis_faturasi", "2026-12-01", id="SKF", cari="C1", M=90000, K=0),
     o("taksit_karti", "2026-12-02", id="KS", cari="C1", kaynak="mevcut_borc", toplam=60000,
