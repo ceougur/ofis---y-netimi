@@ -16,7 +16,7 @@ from collections import Counter, defaultdict
 SEC_PROG = {"borc_alacak": "borc-alacak", "sadece_bakiye": "sadece-bakiye"}
 TOPLAM_ADI = {"borc-toplami": "Borç Toplamı", "alacak-toplami": "Alacak Toplamı", "devir-bakiyesi": "Devir Bakiyesi"}
 KAPANIS_SIRASI = ["N-01", "N-02", "N-03", "N-04", "N-05", "N-06", "N-07"]
-GO_SIFIR_ALAN = {"arsiv", "arsiv_ana", "yeni", "yeni_ana", "N13"}   # hucre_karsilastir / N13: eksik anahtar = 0
+bos = lambda v: v is None or (not isinstance(v, bool) and v == 0) or v in ("", [], {})   # GÖ geçişinde eksik anahtar: programın boş değeri
 GO_IS = "Gider Ödemesi (GÖ)"   # program.mjs ile aynı (uygulanmadi iş adı; cari koşucuda GO_PAKET)
 
 
@@ -233,9 +233,11 @@ def calistir(ctx):
                     q = gomap.get((alan, anahtar)) if gomap is not None else None
                     if q:
                         b, km = q.pop(0), {GO_IS}
-                    elif gomap is not None and q is None and alan in GO_SIFIR_ALAN:
-                        # anahtar birleşimiyle kurulan hücrelerde (iki yanda da boş olan anahtar satır üretmez) GÖ geçişinde satır yoksa GÖ'süz kâhin değeri 0'dır
-                        b, km = 0, {GO_IS}
+                    elif gomap is not None and q is None and bos(p):
+                        # GÖ geçişinde bu anahtarın satırı yok: program tarafı iki geçişte AYNI olduğundan anahtarı yalnız asıl kâhin getirdi — GÖ'süz kâhin de bu
+                        # anahtara bir şey yazmıyor. Program da BOŞ ise (0 / boş liste / boş sözlük / None) ikisi uyuşur → BUGÜN karşılığı program değeri. Program
+                        # DOLU ise uyuşma kanıtlanamaz: b YOK kalır (SINIFLANMADI — joker yok).
+                        b, km = p, {GO_IS}
                     sat.append(tyk_satir(alan, anahtar, p, k, b, km, rapor_adi))
 
                 def olc(alan, anahtar, p, k, neden):
