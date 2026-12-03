@@ -338,6 +338,10 @@ export function pruneNewYear(store, K, plan) {
   if (has(store, "cheques")) {
     const closed = "SELECT id FROM cheques WHERE issue_date <= ? AND id NOT IN (SELECT value FROM json_each(?))";
     del("cheque_collections", `DELETE FROM cheque_collections WHERE cheque_id IN (${closed})`, K, openCheques);
+    // 2.5.2 D4a TUR 4 (İş 2d; d4a4-tasarim.md §1 cheque:collections): AÇIK evrağın K ve öncesinde KAPANMIŞ tahsil kaydı (Bankaya Tahsile Ver → Bankadan Geri Al / tahsil / karşılıksız,
+    // kapanışı ≤K) yeni yılda hiçbir şey taşımaz — evrağın K durumu onu saymaz (plan-reader: closed_date ≤ K → bankada değil), Ana Defter maddesiz bırakır; başlıkları (fin_events ≤K)
+    // yukarıda budandı. Arşivde aynen (evrak sınıfı). K'de bankada olan (kapanışı yok ya da K'den sonra) kayıt KALIR (devir olayı + K sonrası kapanış ona bağlı).
+    if (hasColumn(store, "cheque_collections", "closed_date")) del("cheque_collections", "DELETE FROM cheque_collections WHERE closed_date <> '' AND closed_date <= ?", K);
     del("cheque_events", `DELETE FROM cheque_events WHERE cheque_id IN (${closed}) OR date <= ?`, K, openCheques, K);
     del("cheques", `DELETE FROM cheques WHERE id IN (${closed})`, K, openCheques);
   }
