@@ -1,0 +1,47 @@
+// D4a TUR 7 — devirsiz eşdeğerlik + hız (TUR 6 olc-esdeger6.mjs düzeninden; bu turun devirsiz dosyada değiştirdiği okuma yolu: Mutabakat — lib/integrity.mjs evrak bağı alt sorgusu yalnız
+// devirli dosyada değişti, devirsiz dosyada sorgu ÖNCEKİYLE AYNI olmalı). Yanıt: zaman alanları hariç sha256 + bayt; tam gövde (zaman alanları hariç) ayrıca dosyaya. Süre: 1 soğuk + 3 sıcak.
+// Kullanım: OLCUM_PAROLA=… node olc-esdeger7.mjs <kod kökü> <veri kopyası> <şimdi> <çıktı.json>
+import { createHash } from "node:crypto";
+import { readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { monitorEventLoopDelay, performance } from "node:perf_hooks";
+import { pathToFileURL } from "node:url";
+
+process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+const [root, dir, nowText, out] = process.argv.slice(2);
+const PASS = process.env.OLCUM_PAROLA;
+if (!PASS) throw new Error("OLCUM_PAROLA yok");
+const imp = rel => import(pathToFileURL(path.join(root, rel)).href);
+const { createApp } = await imp("server/app.mjs");
+const { createClient } = await imp("test/helpers.mjs");
+const app = createApp({
+  dataDir: path.join(dir, "data"), backupDir: path.join(dir, "backups"), logLevel: "silent", scheduleBackups: false,
+  env: { HUKUK_ADMIN_PASSWORD: PASS, HUKUK_DATASET_AUTOSYNC: "0" }, license: { enforce: false, machineId: "0123456789abcdef0123456789abcdef" },
+  startLicenseTimers: false, integrityScan: false, analysisWorker: false, now: nowText, moneyStrict: false,
+});
+const { port } = await app.listen(0, "127.0.0.1");
+const client = createClient(`http://127.0.0.1:${port}`);
+if ((await client.login("admin", PASS)).status !== 200) throw new Error("giriş");
+const TIME = new Set(["durationMs", "ms", "at", "checkedAt", "generatedAt", "elapsedMs", "startedAt", "finishedAt", "log"]);
+const strip = value => (Array.isArray(value) ? value.map(strip) : value && typeof value === "object" ? Object.fromEntries(Object.entries(value).filter(([k]) => !TIME.has(k)).map(([k, v]) => [k, strip(v)])) : value);
+const result = { load: readFileSync("/proc/loadavg", "utf8").trim(), yollar: {} };
+const loop = monitorEventLoopDelay({ resolution: 5 });
+const times = [];
+let body = null;
+let status = 0;
+loop.enable();
+for (let i = 0; i < 4; i += 1) {
+  const t0 = performance.now();
+  const res = await client.get("/api/workspace/ledger/integrity");
+  times.push(Math.round(performance.now() - t0));
+  status = res.status;
+  body = strip(res.data);
+}
+loop.disable();
+const text = JSON.stringify(body);
+result.yollar.Mutabakat = { status, sha: createHash("sha256").update(text).digest("hex").slice(0, 16), bytes: text.length, ok: body?.ok, kirmizi: (body?.checks || []).filter(c => !c.ok).map(c => c.code), soguk: times[0], sicakMedyan: [...times.slice(1)].sort((a, b) => a - b)[1], donguEnCokMs: Math.round(loop.max / 1e6) };
+result.loadSonda = readFileSync("/proc/loadavg", "utf8").trim();
+writeFileSync(out, JSON.stringify(result, null, 1));
+writeFileSync(out.replace(/\.json$/, "-govde.json"), text);
+await app.close();
+console.log(JSON.stringify(result));
