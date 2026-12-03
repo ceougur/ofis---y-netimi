@@ -2,7 +2,7 @@
 
 Taban: `t252-se2-taban` = d207d1d20. Yedek dalı: `claude/ajan-252-se2`. Kâhinin beklentisine ve programın koduna DOKUNULMADI.
 
-SÜREN KOŞU: (yok — her koşu bitince bu satır güncellenir)
+SÜREN KOŞU: muhasebe sürücüsü TABAN (eski sürücü, /dev/shm/se2-ger/eski) 71 devir senaryosu × 2 TZ ve YENİ sürücü (devir + gp + s157–s162) × 2 TZ — başlangıç 03.12 ~17:05 UTC; çıktı not defteri se2/muh-ger-taban, se2/muh-ger-yeni; kanıt ad se2-ger-taban, se2-surucu-muhasebe-yeni
 
 ## 0. NASIL BOZULUR (koddan ÖNCE yazıldı)
 
@@ -18,7 +18,7 @@ SÜREN KOŞU: (yok — her koşu bitince bu satır güncellenir)
 | NB-8 | İki saat dilimi | her koşu UTC + Europe/Istanbul; gün sınırında POS satış günü / iade günü kayması iki TZ'de aynı sayıyı vermeli |
 | NB-9 | Sunucu yeniden başlatma / yedek geri yükleme sonrası kimlik eşlemesi | POS / banka kimliği senaryo başına bir kez kurulur ve `ids` içinde tutulur; yeniden başlatmada (yedek geri yükleme adımları) satış yine hareket kimliğinden aranır (önbellekte satış kimliği TUTULMAZ) |
 | NB-10 | GÖ adımı sonraki adımların kimliğini kaydırır | GÖ adımı gönderilmediği için `ids.hareket[<gö>]` YOK; ona dayanan adım (sil / düzelt / geri yükle / `:k`) da GÖ işaretlenir (zincir) — "okuma hatası" ya da yanlış hareketi silme olmaz |
-| NB-11 | Muhasebe: yeni olay türü sürücüde atlanır ya da düz ödeme gönderilir | `odeme {gider_odemesi}`, `duzenle`, `karsiligini_yaz` olay türleri ayrı durumla ("bekleyen", kimlik `GÖ …`) yazılır; öz denetim bozması "yeni olay türü atlanır" kırmızı vermeli |
+| NB-11 | Muhasebe: yeni olay türü sürücüde atlanır ya da düz ödeme gönderilir | `odeme {gider_odemesi}`, `duzenle`, `karsiligini_yaz` olay türleri ayrı durumla ("uygulanmadi", iş `Gider Ödemesi (GÖ)`; taslakta "bekleyen" yazıyordu — uygulamada `uygulanmadi` seçildi: "bekleyen" devirden sonraki olayların durumudur, karıştırılmasın) yazılır; öz denetim bozması "yeni olay türü atlanır" kırmızı vermeli |
 | NB-12 | Muhasebe: `POS_IADE_ASIMI` reddi programın başka bir 409'uyla AYNI sayılır | ikisi de ret olduğunda kâhin kodu `POS_IADE_ASIMI` ise program kodu `pos-refund-exceeds` olmalı; değilse KOD_FARKLI (kırmızı); bozma "eşleme bozulur" kırmızı vermeli |
 
 ## 1. EŞLEME TABLOSU (koddan ÖNCE yazıldı)
@@ -61,3 +61,14 @@ Kaynaklar: cari kâhini KARARLAR §47 (Y35-1 … Y35-15, SÜRÜCÜ İÇİN), muh
 | S-KLDK-2 = A kilitten sonra bağlı iade (İ15-6; s158, s162) | programda yok | U 'KİLİT TUR 4b-2: S-KLDK-2' |
 | S-K3-1 = A Mahsup Et kilitten sonra (İ15-7; s159) | programda yok | U 'KİLİT TUR 4b-2: S-K3-1' |
 | S-K3-2 = A / S19 A (İ15-8; s160) | bugünkü davranış | AYNI beklenir |
+
+## 2. KIRMIZI ÖNCE — TABAN KOŞULARI (t252-se2-taban = d207d1d20; ham çıktılar not defterinde, özet kanıtta)
+
+### 2.1 Cari (`npm run test:kahin-cari` eşdeğeri, TZ=UTC) — kanıt `se2-taban-kahin-cari-U`
+- d75'e kadar koştu, d76'da ÇÖKTÜ: `Error: koşucu işlemi bilmiyor: tahsilat_iade` (beklenen neden — POS iadesi eşlemesi yok). Çıkış 1.
+- Tutmayanlar: c14a 3, c14e 3, d17 5, d18 5, d22 2, d23 2, d26 1, d33 2 (hepsi takvim etiketi Y35-7: kâhin "Verilen Avans (Karşılığı Girilmedi)" ↔ program "Tahsil Edilecek Borç"; tutar / gün / durum aynı); d63 2 etiket (e1, w3) + Ç5-C 178; d71 10 (KIK kartı S-KLDK-2: taksit1 ödenen 0 ↔ 30000, taksit2/3 "okunamadı" ↔ 0, KIK toplam 30000 ↔ 90000); d72 3 KAPANDI (xta özet — Y35-11 SUS).
+- Ret nedeni (taban okuması `kod:…` yok): d69 b12e, d73 e2e/e3s/e4e/e7s → program kodu `doubtful-writeoff-balance` (S-DKM2-2); d71 mm, d74 n1m/n3m/n4m1/n5m1/n7m → program reddi KODSUZ.
+
+### 2.2 Muhasebe sürücüsü (gp01–gp05, s148a, s148b, s152, s157–s162, rastgele-1/2/3/7; iki TZ) — kanıt `se2-taban-surucu-muhasebe`
+- 5184 test: 3616 geçti, 1260 başarısız, 308 atlanan; çıkış 1.
+- Eski sürücü GÖ olaylarını DÜZ ÖDEME olarak gönderiyordu (gp01 SINIFLANMADI 27 + red farkı 4, gp02 22, gp04 41, gp05 81, rastgele-1/2/3 ~91–93 SINIFLANMADI, rastgele-7 P 3); gp03 `karsiligini_yaz` api_yok 3; s158 SINIFLANMADI 2; s159 SINIFLANMADI 1 + red farkı 1; s162 ÖLÇÜLEMEDİ 2; s148a / s148b / s152 / s157 / s160 / s161 AYNI.
