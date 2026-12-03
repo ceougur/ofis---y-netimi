@@ -130,6 +130,42 @@ describe("D4a TUR 4 — 2c: Ocak'ta eski faturaya bağ / mahsup olan şirkette t
     assert.equal((await offsetCheck(devirli.api)).ok, true, "bağ geri yazılınca yeşil");
   });
 
+  it("DİŞ (devirli): arşiv başvurusu OLMAYAN iki tarafı boş mahsup ve tutarı sıfır olan devir mahsubu KIRMIZI (devrin yazdığı biçim yalnız başvuruyla tanınır)", async () => {
+    assert.ok(devirli, "devir yapıldı");
+    const file = devirli.server.app.config.dbPath;
+    let devirMahsup;
+    devirli = await restart(devirli, {
+      whileClosed: async () => {
+        const db = new DatabaseSync(file);
+        try {
+          devirMahsup = db
+            .prepare(
+              `SELECT o.id, o.account_id AS account, o.amount FROM invoice_offsets o
+                WHERE (o.invoice_id GLOB 'devir-*-kalem-*' OR (o.invoice_id = '' AND EXISTS (SELECT 1 FROM archive_refs r WHERE r.src_table = 'invoice_offsets' AND r.src_id = o.id AND r.field = 'invoice_id')))
+                  AND (o.counter_id GLOB 'devir-*-kalem-*' OR (o.counter_id = '' AND EXISTS (SELECT 1 FROM archive_refs r WHERE r.src_table = 'invoice_offsets' AND r.src_id = o.id AND r.field = 'counter_id'))) LIMIT 1`,
+            )
+            .get();
+          assert.ok(devirMahsup, "iki tarafı da devrin yazdığı biçimde (BM-T4-1) mahsup var (ön koşul)");
+          db.prepare("INSERT INTO invoice_offsets (id, account_id, invoice_id, counter_type, counter_id, amount, date, note, created_by, created_at) VALUES ('d4a4-bos-mahsup-devirli', ?, '', 'invoice', '', 5, '2027-01-04', '', 'test', '2027-01-04T10:00:00Z')").run(devirMahsup.account);
+          db.prepare("UPDATE invoice_offsets SET amount = 0 WHERE id = ?").run(devirMahsup.id);
+        } finally {
+          db.close();
+        }
+      },
+    });
+    const check = await offsetCheck(devirli.api);
+    assert.equal(check.ok, false, JSON.stringify(check));
+    assert.ok(check.sample.includes("mahsup d4a4-bos-mahsup-devirli"), `başvurusuz boş mahsup: ${JSON.stringify(check.sample)}`);
+    assert.ok(check.sample.includes(`mahsup ${devirMahsup.id}`), `tutarı sıfır devir mahsubu: ${JSON.stringify(check.sample)}`);
+    devirli = await restart(devirli, {
+      whileClosed: async () => {
+        rawRun(file, "DELETE FROM invoice_offsets WHERE id = 'd4a4-bos-mahsup-devirli'");
+        rawRun(file, "UPDATE invoice_offsets SET amount = ? WHERE id = ?", devirMahsup.amount, devirMahsup.id);
+      },
+    });
+    assert.equal((await offsetCheck(devirli.api)).ok, true, "geri alınınca yeşil");
+  });
+
   it("DİŞ (devirsiz): iki tarafı boş mahsup ve devir kalemi kalıbındaki bağ devirsiz dosyada KIRMIZI (denetim öncekiyle aynı)", async () => {
     const file = devirsiz.server.app.config.dbPath;
     const entry = (await must("Cari", devirsiz.api.get("/api/workspace/accounts?status=all&limit=50"))).accounts.find(a => a.name === "Bağ Bir");
