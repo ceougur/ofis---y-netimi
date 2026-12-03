@@ -1,0 +1,5 @@
+16:26 kopya /dev/shm/k4b1-yeni = t252-k4b1-uc (273454fe4)
+16:26 kopya /dev/shm/k4b1-eski = t252-k4b1-taban (ff173dc6d)
+16:26 PARÇA T-U başladı · yük 1.22 1.45 2.65
+16:33 k4b1-tablo-yeni-U çıkış 0 · [kanit] k4b1-tablo-yeni-U: GEÇTİ · çıkış 0 · 92/92 geçti, 0 başarısız, 0 iptal, 0 atlanan · son: # duration_ms 45261.500729
+16:33 PARÇA T-U bitti

@@ -50,3 +50,16 @@
 15:53 kc35-muh-tam-mut-p4-U çıkış 0 · [kanit] kc35-muh-tam-mut-p4-U: GEÇTİ · çıkış 0 · 103/103 geçti, 0 başarısız, 0 iptal, 0 atlanan · son: # fail 0
 15:53 PARÇA MP4-U bitti
 15:56 YÜK YÜKSEK (5.28 6.86 6.39) — ERTELENDİ: MP4-I ve sonrası
+16:02 PARÇA MP4-I başladı · yük 3.53 5.02 5.75
+16:08 kc35-muh-tam-mut-p4-I çıkış 0 · [kanit] kc35-muh-tam-mut-p4-I: GEÇTİ · çıkış 0 · 103/103 geçti, 0 başarısız, 0 iptal, 0 atlanan · son: # fail 0
+16:08 PARÇA MP4-I bitti
+16:09 PARÇA KK-U başladı · yük 2.17 4.03 5.13
+16:09 sınama ağacı /dev/shm/sa-kc35 = d207d1d20 (çalışma dalı b96ce987d + t252-kc35-uc)
+16:12 kc35-kahin-cari-program-U çıkış 1 · [kanit] kc35-kahin-cari-program-U: BAŞARISIZ (özet satırı tanınmadı) · çıkış 1 · özet yok · son:   ✖ [BULGU KULLANICI] k1:takvim:hareket:w3: program {"amount":10000,"cari":"W3","days":-37,"direction":"in","dueDate":"2026-09-01","label"
+16:12 kc35-kahin-defter-program-U çıkış 0 · [kanit] kc35-kahin-defter-program-U: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan · son: ÖZET: 187 denetim, 0 fark, 0 atlanan olay, 0 reddedilen olay, 0 yakalanmayan mutasyon. Ham çıktı: /dev/shm/kc35-tmp/kahin-defter-m3BBx1
+16:12 PARÇA KK-U bitti
+16:13 PARÇA KK-I başladı · yük 1.78 2.94 4.42
+16:25 kc35-kahin-cari-program-I çıkış 1 · [kanit] kc35-kahin-cari-program-I: BAŞARISIZ (özet satırı tanınmadı) · çıkış 1 · özet yok · son:   ✖ [BULGU KULLANICI] k1:takvim:hareket:w3: program {"amount":10000,"cari":"W3","days":-37,"direction":"in","dueDate":"2026-09-01","label"
+16:33 kc35-kahin-defter-program-I çıkış 0 · [kanit] kc35-kahin-defter-program-I: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan · son: ÖZET: 187 denetim, 0 fark, 0 atlanan olay, 0 reddedilen olay, 0 yakalanmayan mutasyon. Ham çıktı: /dev/shm/kc35-tmp/kahin-defter-uEPR93
+16:33 PARÇA KK-I bitti
+16:33 BITTI MP4-I KK-U KK-I
