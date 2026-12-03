@@ -42,8 +42,6 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
   // v2.1.0 (§3.11): para satırının hesap bağı (fin_ref; '' = Hesabı Atanmamış). v19 dosyasında (araçlar) kolon yoktur: ''.
   const refOf = (table, alias) => (store.all(`PRAGMA table_info(${table})`).some(column => column.name === "fin_ref") ? `${alias}.fin_ref` : "''");
   const hasColumn = (table, name) => store.all(`PRAGMA table_info(${table})`).some(column => column.name === name);
-  // 2.5.2 D4a TUR 2: devrin yazdığı satırların kimlikleri (devir_run dolu — göç 56 / 57; kısmi dizin). Devirsiz dosyada boş küme (tek dizin araması).
-  const devirIdsOf = table => new Set(store.all(`SELECT id FROM ${table} WHERE devir_run <> ''`).map(row => row.id));
   // Banka hesabı ve POS kartları (alt hesap kodları): yevmiyede moneyAccount, beklenenlerde yolun alt hesabı.
   function refs() {
     const out = { accounts: {}, pos: {} };
@@ -147,8 +145,10 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
       // açık kalem, ödeme rolündeki açık kalem — BM-6) GELİR / GİDER DEĞİLDİR: türetmeye AÇILIŞ işaretiyle girer (B CH / A 519 ya da B 519 / A CH, açılış sınıfı). Ödeme rolündeki kalem
       // (Tahsilat / Ödeme satırı — kuyruğun sırası için) defterde aynı yönlü açılış satırıdır (Kasa / banka hareketi değildir). Devirsiz dosyada devir satırı yok → dal girilmez.
       // Küçük ayrı sorgu (kısmi dizin idx_account_entries_devir_run; ders 47 — bütün satırlara kolon eklenmez).
+      // 2.5.2 D4a TUR 4 (BM-D4A2-AK-2 (a) + (d)): süzgeçli kurulumda (kapı) sorgu AYNI süzgeçle (okunan satırların kimlik kümesi — birincil anahtar) sınırlı; durum kolonunun
+      // dizini kapatılır (X: tekli + → kısmi dizin seçilmez). Süzgeçsizde kısmi dizin (yalnız devir satırları; devirsiz dosyada boş). Satırlar sıkı okumayla (all → leanAll, Ç3 kuralı).
       if (hasColumn("account_entries", "devir_run") && out.accountEntries.length) {
-        const devirRows = devirIdsOf("account_entries");
+        const devirRows = new Set(all(`SELECT e.id FROM account_entries e WHERE ${X}e.devir_run <> ''${where("e", entryKeys, "AND")}`, wanted(set?.parties, set?.entries, set?.cheques)).map(row => row.id));
         if (devirRows.size) {
           for (const row of out.accountEntries) {
             if (!devirRows.has(row.id)) continue;
@@ -227,8 +227,17 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
       // devirle yeni yıla gelen kart (plans.devir_run — göç 57) ≤K madde üretmez — kartın K kalanı carinin devir net satırında (M2), kart yeni yılda o payı TÜKETİR (Mevcut Borç kartı
       // gibi: madde yok). Kartın tek açılış satırı (devir plan_entries — ≤K tahsilatların toplamı) net satırın içindedir → maddesiz. Devir tabanında ve öncesinde kapatılmış kartın
       // kapanış maddesi (689 — eski kural) de ≤K kaynaklıdır → üretilmez (arşivde). K'den SONRA kapatılan / tahsil edilen kartın maddeleri AYNEN. Devirsiz dosyada küme boş.
+      // 2.5.2 D4a TUR 4 (BM-D4A2-AK-2 (a) + (d)): sıkı okuma (leanAll); süzgeçli kurulumda yalnız okunan kartlar (ve taksit satırlarının kartları — yüklenen kart sorgusuyla AYNI kapsam).
       if (hasColumn("plans", "devir_run") && (out.plans.length || out.planEntries.length)) {
-        const devirPlans = new Map(store.all("SELECT p.id, p.devir_open_minor AS openMinor, COALESCE((SELECT MIN(e.date) FROM plan_entries e WHERE e.plan_id = p.id AND e.devir_run <> ''), '') AS devirDate FROM plans p WHERE p.devir_run <> ''").map(row => [row.id, row]));
+        const scope = filter ? [...new Set([...out.plans.map(plan => plan.id), ...out.planEntries.map(entry => entry.planId)])] : null;
+        const devirPlans = new Map(
+          leanAll(
+            store,
+            `SELECT p.id, p.devir_open_minor AS openMinor, COALESCE((SELECT MIN(e.date) FROM plan_entries e WHERE e.plan_id = p.id AND e.devir_run <> ''), '') AS devirDate
+             FROM plans p WHERE ${X}p.devir_run <> ''${scope ? " AND p.id IN (SELECT value FROM json_each(?))" : ""}`,
+            ...(scope ? [JSON.stringify(scope)] : []),
+          ).map(row => [row.id, row]),
+        );
         const base = devirPlans.size ? period?.devirBase?.() || "" : "";
         if (devirPlans.size) {
           for (const plan of out.plans) {
@@ -249,7 +258,11 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
           }
         }
         if (hasColumn("plan_entries", "devir_run") && out.planEntries.length) {
-          const devirEntries = devirIdsOf("plan_entries");
+          // Devir açılış satırı yalnız devir kartında (apply.mjs: kart başına tek satır) → kart kümesi boşsa sorgu yok; süzgeçte okunan kartlarla sınırlı.
+          const cards = filter ? [...new Set(out.planEntries.map(entry => entry.planId))] : null;
+          const devirEntries = devirPlans.size
+            ? new Set(leanAll(store, `SELECT e.id FROM plan_entries e WHERE ${X}e.devir_run <> ''${cards ? " AND e.plan_id IN (SELECT value FROM json_each(?))" : ""}`, ...(cards ? [JSON.stringify(cards)] : [])).map(row => row.id))
+            : new Set();
           if (devirEntries.size) out.planEntries = out.planEntries.filter(entry => !devirEntries.has(entry.id));
         }
       }
@@ -314,7 +327,7 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
         for (const ev of all(
           `SELECT ev.cheque_id AS chequeId, ev.rowid AS seq, ev.date, ev.amount, ev.to_status AS toStatus, c.direction, c.instrument, c.serial_no AS serialNo
            FROM cheque_events ev ${J} cheques c ON c.id = ev.cheque_id AND c.deleted_at IS NULL
-           WHERE ${X}ev.devir_run <> '' AND ev.kind = 'devir'${where("ev", [[set?.cheques, "SELECT id FROM cheque_events WHERE cheque_id IN $"]], "AND")}`,
+           WHERE ${X}ev.devir_run <> '' AND ${X}ev.kind = 'devir'${where("ev", [[set?.cheques, "SELECT id FROM cheque_events WHERE cheque_id IN $"]], "AND")}`,
           wanted(set?.cheques),
         )) {
           devirCheques.set(ev.chequeId, ev);
@@ -369,7 +382,11 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
       // 2.5.2 D4a TUR 2 (≤K bastırma): devirle gelen evrakın tahsil kaydı. Devrin açılışı evrakı portföye (101.01 / 121.01) yazar; K'de bankada tahsildeyse verilme maddesi
       // devrin gününe taşınır (B 101.02 / A 101.01 K+1 — K+1 açılışından sonra bakiye devirsizdekiyle aynı: 101.02). K'den önce kapanmış kayıt (Bankadan Geri Al) maddesiz.
       if (out.chequeCollections.length && hasColumn("cheque_events", "devir_run")) {
-        const devirDates = new Map(store.all("SELECT cheque_id AS chequeId, date FROM cheque_events WHERE devir_run <> '' AND kind = 'devir'").map(row => [row.chequeId, row.date]));
+        // 2.5.2 D4a TUR 4 (BM-D4A2-AK-2 (a) + (d)): sıkı okuma; süzgeçte yalnız okunan tahsil kayıtlarının evrakları (cheque_id dizini), durum kolonlarının dizini kapalı (X).
+        const scoped = filter ? [...new Set(out.chequeCollections.map(row => row.chequeId))] : null;
+        const devirDates = new Map(
+          leanAll(store, `SELECT ev.cheque_id AS chequeId, ev.date FROM cheque_events ev WHERE ${X}ev.devir_run <> '' AND ${X}ev.kind = 'devir'${scoped ? " AND ev.cheque_id IN (SELECT value FROM json_each(?))" : ""}`, ...(scoped ? [JSON.stringify(scoped)] : [])).map(row => [row.chequeId, row.date]),
+        );
         if (devirDates.size) {
           out.chequeCollections = out.chequeCollections.filter(row => {
             const date = devirDates.get(row.chequeId);
