@@ -1,0 +1,43 @@
+{
+  "ad": "d4a2-eski-kirmizi3",
+  "komut": "env TZ=Europe/Istanbul node --test test/devir-d4a2-ice-aktarma.test.mjs",
+  "commit": "f8427f47edab41b9e902f5eaac0f0414d7b6d633",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 5,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T03:48:44.880Z",
+  "sure_sn": 1.1,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 2,
+    "gecen": 0,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4a tur 2 — içe aktarma kaydının devir günü yerel gün (01.01 00:30 İstanbul) › sınıflama ifadesi tek yerde: plan okuyucu ve uygulayıcı PLAN_IMPORT_DAY",
+      "konum": "test/devir-d4a2-ice-aktarma.test.mjs:32:3",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + 'substr(created_at, 1, 10)' (beklenen date(created_at, 'localtime'), gelen substr(created_at, 1, 10))"
+    },
+    {
+      "ad": "D4a tur 2 — içe aktarma kaydının devir günü yerel gün (01.01 00:30 İstanbul) › kaydın devir günü = programın günü = kartın Kayıt Tarihi (her saat diliminde); arşiv yılına sayılması bu güne göre",
+      "konum": "test/devir-d4a2-ice-aktarma.test.mjs:40:3",
+      "hata": "damga 2026-12-31T21:30:00.000Z · + actual - expected · + '2026-12-31' (beklenen 2027-01-01, gelen 2026-12-31)"
+    }
+  ],
+  "ham_cikti": "../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a2/kanit-eski/2026-12-03/d4a2-eski-kirmizi3.log",
+  "klasor": "/dev/shm/d4a2-eski/eski",
+  "ham_cikti_sha256": "333ff7cdf590879e75e02a7e6b7a73bcd564f0522840d84f8dfcf1680635dd3f",
+  "ham_cikti_bayt": 3143
+}

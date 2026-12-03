@@ -1,0 +1,270 @@
+TAP version 13
+# (node:11549) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:11549) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:11549) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a tur 2 — defter rotası: ortak senaryo kuru koşu
+    # Subtest: yeni-k-oncesi-madde YEŞİL: yeni yıl dosyasında ≤K tarihli defter maddesi yok (devir evrakı K+1 açılışı)
+    not ok 1 - yeni-k-oncesi-madde YEŞİL: yeni yıl dosyasında ≤K tarihli defter maddesi yok (devir evrakı K+1 açılışı)
+      ---
+      duration_ms: 1.260105
+      type: 'test'
+      location: '/dev/shm/d4a2-eski/eski/test/devir-d4a2-defter.test.mjs:29:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"madde":7,"ornek":[{"id":"account:free-in:cheque-a3c91398-2ce8-4fe4-bc97-dfc3c5308a89","tarih":"2026-10-01"},{"id":"account:free-in:cheque-d855a376-2acc-4214-8695-a3f039dca1b2","tarih":"2026-10-01"},{"id":"account:free-in:cheque-e424c446-9d14-4f9e-91e4-04c7c3544dc9","tarih":"2026-10-01"},{"id":"account:free-out:cheque-6a839e7e-0030-40e2-ac88-6baccbdf7a23","tarih":"2026-10-01"},{"id":"account:free-in:cheque-fcec038d-0ce3-479b-a512-a002c7c020fd","tarih":"2026-10-01"}]}
+        
+        false !== true
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a2-eski/eski/test/devir-d4a2-defter.test.mjs:32:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: devirli-devirsiz-bekleyen YEŞİL: hesap bazında devirli = devirsiz (101 / 120 / 519 / 600.90 / 602.90 / 649.90 / 770.90 dahil)
+    not ok 2 - devirli-devirsiz-bekleyen YEŞİL: hesap bazında devirli = devirsiz (101 / 120 / 519 / 600.90 / 602.90 / 649.90 / 770.90 dahil)
+      ---
+      duration_ms: 0.311992
+      type: 'test'
+      location: '/dev/shm/d4a2-eski/eski/test/devir-d4a2-defter.test.mjs:35:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"farklar":[{"anahtar":"101|101.01|","hesap":"101","beklenenMinor":100000,"bulunanMinor":600000,"farkMinor":500000},{"anahtar":"120||account-07b0a693-3b48-4b0e-8595-fd111b5e1e96","hesap":"120","beklenenMinor":-347800,"bulunanMinor":-267800,"farkMinor":80000},{"anahtar":"519||","hesap":"519","beklenenMinor":-5000000,"bulunanMinor":-3850000,"farkMinor":1150000},{"anahtar":"600|600.90|","hesap":"600","beklenenMinor":0,"bulunanMinor":-120000,"farkMinor":-120000},{"anahtar":"602|602.90|","hesap":"602","beklenenMinor":-33300,"bulunanMinor":-943300,"farkMinor":-910000},{"anahtar":"649|649.90|","hesap":"649","beklenenMinor":0,"bulunanMinor":-750000,"farkMinor":-750000},{"anahtar":"770|770.90|","hesap":"770","beklenenMinor":7500,"bulunanMinor":57500,"farkMinor":50000}],"adet":7}
+        
+        false !== true
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a2-eski/eski/test/devir-d4a2-defter.test.mjs:38:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: BİLİNEN (D4a TUR 3'E): mutabakat-yeni-yil'in kalan kırmızıları yalnız sınır dışı yüklemelerde, sayılarıyla
+    not ok 3 - BİLİNEN (D4a TUR 3'E): mutabakat-yeni-yil'in kalan kırmızıları yalnız sınır dışı yüklemelerde, sayılarıyla
+      ---
+      duration_ms: 1.745194
+      type: 'test'
+      location: '/dev/shm/d4a2-eski/eski/test/devir-d4a2-defter.test.mjs:41:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   'cheque:collections',
+        +   'gl:101',
+        +   'ledger:rule-diff'
+        -   'gl:120',
+        -   'opening:519',
+        -   'party:accounts'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'gl:120'
+        1: 'opening:519'
+        2: 'party:accounts'
+      actual:
+        0: 'cheque:collections'
+        1: 'gl:101'
+        2: 'ledger:rule-diff'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a2-eski/eski/test/devir-d4a2-defter.test.mjs:45:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 1 - D4a tur 2 — defter rotası: ortak senaryo kuru koşu
+  ---
+  duration_ms: 1904.674823
+  type: 'suite'
+  location: '/dev/shm/d4a2-eski/eski/test/devir-d4a2-defter.test.mjs:20:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: D4a tur 2 — gerçek devir (takas): devir kartı ve Dönem Kilidi korunur
+    # Subtest: ön koşul (veri tabanı): devir kartı yeni yılda devir_run ile, taban 31.12.2026
+    ok 1 - ön koşul (veri tabanı): devir kartı yeni yılda devir_run ile, taban 31.12.2026
+      ---
+      duration_ms: 0.483335
+      type: 'test'
+      ...
+    # Subtest: devir kartı silinmez (409 devir-closed / devir-row); veri tabanı aynen
+    ok 2 - devir kartı silinmez (409 devir-closed / devir-row); veri tabanı aynen
+      ---
+      duration_ms: 3.864366
+      type: 'test'
+      ...
+    # Subtest: Dönem Kilidi K altına alınamaz / kaldırılamaz (409 devir-base-lock)
+    not ok 3 - Dönem Kilidi K altına alınamaz / kaldırılamaz (409 devir-base-lock)
+      ---
+      duration_ms: 6.319532
+      type: 'test'
+      location: '/dev/shm/d4a2-eski/eski/test/devir-d4a2-defter.test.mjs:86:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"lockedUntil":"","frozenThrough":"","freeze":{"running":false,"phase":"","done":0,"total":0,"run":0,"error":"","coverage":"","cleanup":{"running":false,"removed":0},"pending":null,"active":false}}
+        
+        200 !== 409
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 409
+      actual: 200
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a2-eski/eski/test/devir-d4a2-defter.test.mjs:88:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 2 - D4a tur 2 — gerçek devir (takas): devir kartı ve Dönem Kilidi korunur
+  ---
+  duration_ms: 2181.858849
+  type: 'suite'
+  location: '/dev/shm/d4a2-eski/eski/test/devir-d4a2-defter.test.mjs:52:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: D4a tur 2 — KDV açılışı (G-3): Ocak mahsubu ve KDV Özeti devirli = devirsiz
+    # Subtest: kuru koşu: devirli-devirsiz-bekleyen YEŞİL (190 / 191 / 391 / 360 dahil)
+    not ok 1 - kuru koşu: devirli-devirsiz-bekleyen YEŞİL (190 / 191 / 391 / 360 dahil)
+      ---
+      duration_ms: 0.425126
+      type: 'test'
+      location: '/dev/shm/d4a2-eski/eski/test/devir-d4a2-defter.test.mjs:137:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"farklar":[{"anahtar":"190||","hesap":"190","beklenenMinor":40000,"bulunanMinor":0,"farkMinor":-40000},{"anahtar":"360||","hesap":"360","beklenenMinor":-10000,"bulunanMinor":0,"farkMinor":10000},{"anahtar":"519||","hesap":"519","beklenenMinor":0,"bulunanMinor":-150000,"farkMinor":-150000},{"anahtar":"602|602.90|","hesap":"602","beklenenMinor":0,"bulunanMinor":-360000,"farkMinor":-360000},{"anahtar":"770|770.90|","hesap":"770","beklenenMinor":0,"bulunanMinor":540000,"farkMinor":540000}],"adet":5}
+        
+        false !== true
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a2-eski/eski/test/devir-d4a2-defter.test.mjs:139:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: yeni yıl dosyası (veri tabanı): KDV açılışı vat_openings'te, devir_run dolu; devreden 190 = 400,00 TL
+    not ok 2 - yeni yıl dosyası (veri tabanı): KDV açılışı vat_openings'te, devir_run dolu; devreden 190 = 400,00 TL
+      ---
+      duration_ms: 0.247674
+      type: 'test'
+      location: '/dev/shm/d4a2-eski/eski/test/devir-d4a2-defter.test.mjs:142:3'
+      failureType: 'testCodeFailure'
+      error: 'no such table: vat_openings'
+      code: 'ERR_SQLITE_ERROR'
+      stack: |-
+        prepare (file:///dev/shm/d4a2-eski/eski/server/lib/db.mjs:79:22)
+        query (file:///dev/shm/d4a2-eski/eski/server/lib/db.mjs:378:14)
+        Object.all (file:///dev/shm/d4a2-eski/eski/server/lib/db.mjs:396:28)
+        TestContext.<anonymous> (file:///dev/shm/d4a2-eski/eski/test/devir-d4a2-defter.test.mjs:143:40)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Ocak mahsup ön izlemesi ve KDV Özeti'nin devreden satırları devirli = devirsiz
+    not ok 3 - Ocak mahsup ön izlemesi ve KDV Özeti'nin devreden satırları devirli = devirsiz
+      ---
+      duration_ms: 0.461086
+      type: 'test'
+      location: '/dev/shm/d4a2-eski/eski/test/devir-d4a2-defter.test.mjs:150:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+        +   carry: 0,
+        +   carryOut: 0,
+        +   carryRows: [],
+        -   carry: 40000,
+        -   carryOut: 26000,
+        -   carryRows: [
+        -     'Önceki Dönemden Devreden KDV=400,00 TL',
+        -     'Sonraki Döneme Devreden KDV=260,00 TL'
+        -   ],
+            in: 0,
+            out: 14000,
+        +   payable: 14000
+        -   payable: 0
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        out: 14000
+        in: 0
+        carry: 40000
+        payable: 0
+        carryOut: 26000
+        carryRows:
+          0: 'Önceki Dönemden Devreden KDV=400,00 TL'
+          1: 'Sonraki Döneme Devreden KDV=260,00 TL'
+      actual:
+        out: 14000
+        in: 0
+        carry: 0
+        payable: 14000
+        carryOut: 0
+        carryRows:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a2-eski/eski/test/devir-d4a2-defter.test.mjs:151:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 3 - D4a tur 2 — KDV açılışı (G-3): Ocak mahsubu ve KDV Özeti devirli = devirsiz
+  ---
+  duration_ms: 2030.73637
+  type: 'suite'
+  location: '/dev/shm/d4a2-eski/eski/test/devir-d4a2-defter.test.mjs:94:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..3
+# tests 9
+# suites 3
+# pass 2
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6496.984211

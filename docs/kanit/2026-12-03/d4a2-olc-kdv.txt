@@ -1,0 +1,11 @@
+(node:2902) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ONCE {"onizleme":{"out":14000,"in":6000,"carry":40000,"payable":0,"carryOut":32000,"blocks":["Ocak 2027 henüz bitmedi; mahsup ay sonundan (31.01.2027) sonra yapılır."]},"ozet":"[[\"Ocak 2027\",\"Alış\",\"%20\",\"1\",\"300,00 TL\",\"60,00 TL\",\"0,00 TL\"],[\"Ocak 2027\",\"Satış\",\"%20\",\"1\",\"700,00 TL\",\"140,00 TL\",\"0,00 TL\"],[\"Ocak 2027\",\"Önceki Dönemden Devreden KDV\",\"\",\"\",\"\",\"400,00 TL\",\"\"],[\"Ocak 2027\",\"Sonraki Döneme Devreden KDV\",\"\",\"\",\"\",\"320,00 TL\",\"\"]]"}
+(node:2902) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+state done []
+BOZ  bekleyen mutabakat-yeni-yil {"kirmizi":[{"kod":"opening:519","ad":"Açılış Karşılığı (519 Eşleştirilecek Açılış Bakiyeleri = Kasa, cari, banka, stok, taksit ve evrak açılışları + fişler)","adet":1,"fark":1800,"defter":0,"beklenen":-1800}]}
+yazilmadi []
+takas done []
+SONRA {"onizleme":{"out":14000,"in":6000,"carry":40000,"payable":0,"carryOut":32000,"blocks":["Ocak 2027 henüz bitmedi; mahsup ay sonundan (31.01.2027) sonra yapılır."]},"ozet":"[[\"Ocak 2027\",\"Satış\",\"%20\",\"1\",\"700,00 TL\",\"140,00 TL\",\"0,00 TL\"],[\"Ocak 2027\",\"Önceki Dönemden Devreden KDV\",\"\",\"\",\"\",\"400,00 TL\",\"\"],[\"Ocak 2027\",\"Sonraki Döneme Devreden KDV\",\"\",\"\",\"\",\"320,00 TL\",\"\"]]"}
+KDV FARKLI
