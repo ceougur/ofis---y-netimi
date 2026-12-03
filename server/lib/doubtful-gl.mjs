@@ -40,6 +40,10 @@ export const doubtfulKeepOf = ({ kind, source = "", doubtfulSkip = 0 } = {}) =>
   kind === "in" && (doubtfulSkip === true || Number(doubtfulSkip) === 1 || source === "invoice");
 
 export const DOUBTFUL_GL = Object.freeze({ doubtful: "128", provision: "129", groundless: "644", expense: "654", loss: "659" });
+// 2b: devir açılışının karşı hesabı ve sınıfı (lib/general-ledger.mjs OPENING_GL "519" / OPENING_CLASS 2 ile AYNI değer — o modül bu modülü içe aktarır; döngü kurulmasın diye sabit burada;
+// test/devir-d4a5-supheli.test.mjs eşitliği denetler).
+export const OPENING_GL = "519";
+export const OPENING_CLASS = 2;
 export const DOUBTFUL_CHART = Object.freeze({
   128: "Şüpheli Ticari Alacaklar",
   129: "Şüpheli Ticari Alacaklar Karşılığı (−)",
@@ -63,6 +67,16 @@ export const doubtfulStatusLabel = (record, state) => DOUBTFUL_STATUS_LABELS[dou
 // ayrı sınıftadır (15.10.2026, Uzun Doğrulama #199: aynı sınıfta anahtara — rastgele UUID; kapı 'account:<id>', yevmiye '<id>#<satır>' — göre
 // sıralanınca sıra rastgele ve iki yükleyicide farklıydı; tahsilat önce gelince değersiz satırı kalanı aşıp kayıt dışına düşüyordu).
 const ORDER = { take: 0, provision: 1, writeoff: 2, credit: 3, release: 4 };
+/**
+ * 2.5.2 D4a TUR 5 (İş 2 — 2b; D3-D4-TASARIM §2 / §3.5 (6) N-12 ve M13; d4a5-tasarim.md): DEVİRLE GELEN şüpheli kayıt (doubtful_receivables.devir_run dolu; kayıt yeni yıl dosyasında ≤K tarihiyle
+ * kalır). Yeni yılda ≤K "Al" ve ≤K karşılık maddesi ÜRETİLMEZ; kayıt devrin gününde (devirDate = K+1) K'deki açık tutarıyla (devir_open_minor) ve karşılığıyla (devir_provision_minor) açılır.
+ * Kaydın alanları iki yükleyicide aynı (lib/bank/doubtful.mjs doubtfulRows): devirDate, devirOpenMinor, devirProvisionMinor. devirDate boşsa kayıt devirsiz kuralla (değişmez).
+ */
+export const devirOpenOf = record => (record?.devirDate && Number.isFinite(Number(record.devirOpenMinor)) ? Math.max(0, Math.round(Number(record.devirOpenMinor))) : null);
+const takeDateOf = record => (devirOpenOf(record) === null ? record.date : record.devirDate);
+/** Devrin açılış satırı (cari / taksit — kimlik `devir-<yıl>-…`) şüpheliden düşen alacak DEĞİLDİR (K'deki bakiye; ≤K tahsilatı kaydın açık tutarında). SQL ikizi doubtfulCredits. */
+export const DEVIR_CREDIT_REF = /^(account|plan-entry):devir-\d{4}-/;
+export const isDevirCredit = credit => DEVIR_CREDIT_REF.test(String(credit?.ref ?? credit?.key ?? ""));
 // 2.5.0 tek aday düzeltme turu B1 (ders 31; dar kontrol t3c7a): aynı gün AYNI sınıftaki alacak satırları YAZIM SIRASIYLA — satırın yazım anı (at: created_at; faturada kesilme anı)
 // → kaynak tablonun rowid'i (seq) → anahtar (yalnız ikisi de eşitse; belirlenimci son anahtar). Önceden anahtara (rastgele UUID) göre sıralanıyordu: Ç5-A tur 3'ten beri bağlı satırın
 // payı (`linked` — kesitin aynı gün kuralı `done`) o ana kadar işlenen alacaklara bağlı olduğundan 120 / 128 dağılımı, kuyruk, gecikmiş ve sonraki işlemin kabul / reddi kimliğe
@@ -80,7 +94,13 @@ const by = (a, b) => {
   }
   return a.tie < b.tie ? -1 : a.tie > b.tie ? 1 : 0;
 };
-const fresh = record => ({ taken: record.amountMinor, collected: 0, writtenOff: 0, released: 0, remaining: record.amountMinor, provision: 0, provisionAdded: 0, provisionReleased: 0, provisionUsed: 0, lost: 0, closedOn: "", lastCreditDate: "", collectedSameDay: 0, collectedOnCloseDay: 0 });
+const fresh = record => {
+  // 2.5.2 D4a TUR 5 (İş 2 — 2b): devirle gelen kayıt yeni yılda K'deki açık tutarıyla (devir_open_minor) başlar; alınan tutar ile açık tutarın farkı ≤K'de düşen kısımdır (tahsilat ve
+  // Değersiz birlikte — ayrımı arşivde; d4a5-tasarim.md 'Kısa tasarım / 2b').
+  const open = devirOpenOf(record);
+  const remaining = open === null ? record.amountMinor : open;
+  return { taken: record.amountMinor, collected: Math.max(0, record.amountMinor - remaining), writtenOff: 0, released: 0, remaining, provision: 0, provisionAdded: 0, provisionReleased: 0, provisionUsed: 0, lost: 0, closedOn: "", lastCreditDate: "", collectedSameDay: 0, collectedOnCloseDay: 0 };
+};
 
 /**
  * Ayırma kuralı.
@@ -122,11 +142,19 @@ export function allocateDoubtful({ records = [], provisions = [], credits = [], 
   for (const item of provisions) {
     const record = recordById.get(item.recordId);
     if (!record || !byParty.has(record.party)) continue;
+    // 2b: devir kaydının ≤K karşılık satırları yeni yılda sayılmaz (K'deki karşılık devrin gününde tek açılış — aşağıda).
+    if (devirOpenOf(record) !== null && item.date < record.devirDate) continue;
     byParty.get(record.party).provisions.push({ ...item, party: record.party });
   }
+  for (const record of records) {
+    if (record.status === "cancelled" || devirOpenOf(record) === null || !byParty.has(record.party)) continue;
+    const minor = Math.max(0, Math.round(Number(record.devirProvisionMinor) || 0));
+    if (minor > 0) byParty.get(record.party).provisions.push({ id: `devir:${record.id}`, recordId: record.id, date: record.devirDate, amountMinor: minor, party: record.party, devir: true });
+  }
   // skip'li satır (Normal Cari Hesaba İşle, fatura peşini) ayırmaya hiç girmez: A 120 kalır. refs: carinin ayırıcıya giren alacaklarının ref'i (kesitin aynı gün kuralı — linked).
+  // 2b: devrin açılış satırları da girmez (isDevirCredit).
   for (const credit of credits) {
-    if (!byParty.has(credit.party) || !(credit.minor > 0) || credit.skip) continue;
+    if (!byParty.has(credit.party) || !(credit.minor > 0) || credit.skip || isDevirCredit(credit)) continue;
     byParty.get(credit.party).credits.push(credit);
     byParty.get(credit.party).refs.add(credit.ref ?? credit.key);
   }
@@ -134,7 +162,7 @@ export function allocateDoubtful({ records = [], provisions = [], credits = [], 
     const events = [
       // Aynı tarihte AÇILIŞ sırası (rowid = seq): kimlik rastgele UUID olduğundan ona göre sıralamak sırayı rastgele yapıyordu
       // (kâhin sürüm 4 tohum 4, 15.10.2026: aynı gün iki kayıt, tahsilat yanlış kayıttan düştü). seq yoksa kimlik.
-      ...group.records.map(record => ({ kind: "take", date: record.date, order: ORDER.take, tie: record.seq ?? record.id, record })),
+      ...group.records.map(record => ({ kind: "take", date: takeDateOf(record), order: ORDER.take, tie: record.seq ?? record.id, record })),
       ...group.provisions.map(item => ({ kind: "provision", date: item.date, order: ORDER.provision, tie: item.id, item })),
       ...group.credits.map(credit => ({ kind: "credit", date: credit.date, order: credit.target ? ORDER.writeoff : ORDER.credit, tie: credit.key, credit, write: writeOf(credit) })),
       ...group.records.filter(record => record.status === "released" && record.closedDate).map(record => ({ kind: "release", date: record.closedDate, order: ORDER.release, tie: record.id, record })),
@@ -326,12 +354,26 @@ export function applyDoubtfulToJournal(entries, doubtful) {
   const seqOf = record => (Number.isFinite(record?.seq) ? { seq: record.seq } : {});
   for (const record of records) {
     const control = record.control || "120";
-    entries.push({ ...seqOf(record), id: `doubtful-take:${record.id}`, date: record.date, source: "Şüpheli Alacağa Al", text: label(record), lines: [{ account: DOUBTFUL_GL.doubtful, debit: record.amountMinor, credit: 0, party: record.party }, { account: control, debit: 0, credit: record.amountMinor, party: record.party }] });
+    const open = devirOpenOf(record);
+    if (open === null) {
+      entries.push({ ...seqOf(record), id: `doubtful-take:${record.id}`, date: record.date, source: "Şüpheli Alacağa Al", text: label(record), lines: [{ account: DOUBTFUL_GL.doubtful, debit: record.amountMinor, credit: 0, party: record.party }, { account: control, debit: 0, credit: record.amountMinor, party: record.party }] });
+      continue;
+    }
+    // 2b: devir kaydı — K'deki açık tutar devrin gününde B 128 / A kontrol hesabı (açılış sınıfı). Karşısı devrin aynı gün yazdığı cari şüpheli satırı (B kontrol / A 519 — lib/devir/apply.mjs):
+    // netinde B 128 / A 519 (N-12); carinin kartı = kontrol + 128 (devirsizle aynı).
+    if (open > 0) entries.push({ ...seqOf(record), id: `doubtful-take:${record.id}`, date: record.devirDate, cls: OPENING_CLASS, source: "Şüpheli Alacak Devir Açılışı", text: label(record), lines: [{ account: DOUBTFUL_GL.doubtful, debit: open, credit: 0, party: record.party }, { account: control, debit: 0, credit: open, party: record.party }] });
   }
   const recordById = new Map(records.map(record => [record.id, record]));
+  for (const record of records) {
+    // 2b: devir kaydının K'deki karşılığı devrin gününde B 519 / A 129 (açılış sınıfı; lib/ledger-opening.mjs parçası 'doubtful').
+    if (devirOpenOf(record) === null) continue;
+    const minor = Math.max(0, Math.round(Number(record.devirProvisionMinor) || 0));
+    if (minor > 0) entries.push({ ...seqOf(record), id: `doubtful-provision:devir:${record.id}`, date: record.devirDate, cls: OPENING_CLASS, source: "Karşılık Devir Açılışı", text: label(record), lines: [{ account: OPENING_GL, debit: minor, credit: 0 }, { account: DOUBTFUL_GL.provision, debit: 0, credit: minor }] });
+  }
   for (const [index, item] of (doubtful?.provisions || []).entries()) {
     const record = recordById.get(item.recordId);
     if (!record || !(item.amountMinor > 0)) continue;
+    if (devirOpenOf(record) !== null && item.date < record.devirDate) continue;
     entries.push({ seq: Number.isFinite(item.seq) ? item.seq : index, id: `doubtful-provision:${item.id}`, date: item.date, source: "Karşılık Ayır", text: item.note || label(record), lines: [{ account: DOUBTFUL_GL.expense, debit: item.amountMinor, credit: 0 }, { account: DOUBTFUL_GL.provision, debit: 0, credit: item.amountMinor }] });
   }
   for (const extra of extras) {

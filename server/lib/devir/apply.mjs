@@ -488,8 +488,17 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
   }
   // 7. Şüpheli: açık kaydın K+1 açılış tutarları (N-12; ≤K maddesinin bastırılması D4a TUR 2).
   const markDoubtful = store.db.prepare("UPDATE doubtful_receivables SET devir_run = ?, devir_open_minor = ?, devir_provision_minor = ? WHERE id = ?");
+  // 2.5.2 D4a TUR 5 (İş 2 — 2b; d4a5-tasarim.md): planın cari satırları M13 gereği "128 hariç" — değişmez "carinin bakiyesi (CH + 128) K = K+1" için kaydın K'deki açık tutarı carinin kartına
+  // devrin gününde AYRI borç satırı olarak yazılır (kimlik planın şüpheli kimliği; açılış, devir izli). Defterde B kontrol hesabı / A 519; şüpheli yükleyicisi aynı gün B 128 / A kontrol hesabı
+  // (lib/doubtful-gl.mjs "Şüpheli Alacak Devir Açılışı") → netinde B 128 / A 519 (N-12). Ayırıcı bu satırı alacak saymaz (borç satırı; devir- kimlikli alacaklar da sayılmaz).
   for (const row of ny.supheli || []) {
     markDoubtful.run(runId, row.kalanMinor || 0, row.karsilikMinor || 0, row.kayit);
+    if (row.kalanMinor > 0 && row.cari) {
+      if (!accountExists.get(row.cari)) throw Object.assign(new Error(`devir: şüpheli kaydın carisi bulunamadı (${row.cari})`), { devirNeden: "yazim-reddedildi" });
+      const note = `Devir: Şüpheli Alacak (Kayıt ${String(row.kayitTarihi || "").split("-").reverse().join(".")})`;
+      insertEntry.run(row.kimlik, row.cari, "debt", row.kalanMinor / 100, row.tarih || next, note, "", "", 1, by, dayStart, runId);
+      written.cari += 1;
+    }
     written.supheli += 1;
   }
   // 8. N-13 (iç API: fiş + izi aynı işlemde).
