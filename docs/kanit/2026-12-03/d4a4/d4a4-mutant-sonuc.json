@@ -1,0 +1,316 @@
+[
+ {
+  "mutant": "M1-ledger-devir-satiri-suzgecsiz",
+  "tz": "UTC",
+  "cikis": 1,
+  "ozet": "[kanit] d4a4-mut-M1-ledger-devir-satiri-suzgecsiz-UTC: BAŞARISIZ (çıkış 1; 2 başarısız, 0 iptal) · çıkış 1 · 2/4 geçti, 2 başarısız, 0 iptal, 0 atlanan · commit 3575293 +4 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4",
+  "kirmizi": [
+   "    not ok 1 - günlük işlerin hiçbirinde büyük tablo baştan sona dolaşılmaz",
+   "    not ok 2 - banka hesabı yazımları da süzgeç yolunda ve büyük tablo dolaşılmadan",
+   "not ok 1 - kapı süzgeci — sorgu planı veriyle büyümez (EXPLAIN QUERY PLAN)"
+  ],
+  "sure_sn": 2.6
+ },
+ {
+  "mutant": "M1-ledger-devir-satiri-suzgecsiz",
+  "tz": "Europe/Istanbul",
+  "cikis": 1,
+  "ozet": "[kanit] d4a4-mut-M1-ledger-devir-satiri-suzgecsiz-Europe-Istanbul: BAŞARISIZ (çıkış 1; 2 başarısız, 0 iptal) · çıkış 1 · 2/4 geçti, 2 başarısız, 0 iptal, 0 atlanan · commit 3575293 +4 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4",
+  "kirmizi": [
+   "    not ok 1 - günlük işlerin hiçbirinde büyük tablo baştan sona dolaşılmaz",
+   "    not ok 2 - banka hesabı yazımları da süzgeç yolunda ve büyük tablo dolaşılmadan",
+   "not ok 1 - kapı süzgeci — sorgu planı veriyle büyümez (EXPLAIN QUERY PLAN)"
+  ],
+  "sure_sn": 2.6
+ },
+ {
+  "mutant": "M2-ledger-devir-satiri-suzgecte-bos",
+  "tz": "UTC",
+  "cikis": 1,
+  "ozet": "[kanit] d4a4-mut-M2-ledger-devir-satiri-suzgecte-bos-UTC: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 1/2 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit 3575293 +4 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4",
+  "kirmizi": [
+   "    not ok 2 - her süzgeçte: süzgeçli maddelerin her biri süzgeçsiz türetmedeki aynı kimlikli maddeyle birebir; devir maddeleri süzgeçte görünür",
+   "not ok 1 - D4a TUR 4 — kapı (süzgeçli) türetme devirli dosyada süzgeçsizle aynı"
+  ],
+  "sure_sn": 5.5
+ },
+ {
+  "mutant": "M2-ledger-devir-satiri-suzgecte-bos",
+  "tz": "Europe/Istanbul",
+  "cikis": 1,
+  "ozet": "[kanit] d4a4-mut-M2-ledger-devir-satiri-suzgecte-bos-Europe-Istanbul: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 1/2 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit 3575293 +4 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4",
+  "kirmizi": [
+   "    not ok 2 - her süzgeçte: süzgeçli maddelerin her biri süzgeçsiz türetmedeki aynı kimlikli maddeyle birebir; devir maddeleri süzgeçte görünür",
+   "not ok 1 - D4a TUR 4 — kapı (süzgeçli) türetme devirli dosyada süzgeçsizle aynı"
+  ],
+  "sure_sn": 4.8
+ },
+ {
+  "mutant": "M3-ledger-devir-karti-suzgecte-bos",
+  "tz": "UTC",
+  "cikis": 1,
+  "ozet": "[kanit] d4a4-mut-M3-ledger-devir-karti-suzgecte-bos-UTC: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 1/2 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit 3575293 +4 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4",
+  "kirmizi": [
+   "    not ok 2 - her süzgeçte: süzgeçli maddelerin her biri süzgeçsiz türetmedeki aynı kimlikli maddeyle birebir; devir maddeleri süzgeçte görünür",
+   "not ok 1 - D4a TUR 4 — kapı (süzgeçli) türetme devirli dosyada süzgeçsizle aynı"
+  ],
+  "sure_sn": 5.2
+ },
+ {
+  "mutant": "M3-ledger-devir-karti-suzgecte-bos",
+  "tz": "Europe/Istanbul",
+  "cikis": 1,
+  "ozet": "[kanit] d4a4-mut-M3-ledger-devir-karti-suzgecte-bos-Europe-Istanbul: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 1/2 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit 3575293 +4 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4",
+  "kirmizi": [
+   "    not ok 2 - her süzgeçte: süzgeçli maddelerin her biri süzgeçsiz türetmedeki aynı kimlikli maddeyle birebir; devir maddeleri süzgeçte görünür",
+   "not ok 1 - D4a TUR 4 — kapı (süzgeçli) türetme devirli dosyada süzgeçsizle aynı"
+  ],
+  "sure_sn": 4.3
+ },
+ {
+  "mutant": "M4-ledger-devir-tahsil-suzgecte-bos",
+  "tz": "UTC",
+  "cikis": 0,
+  "ozet": "[kanit] d4a4-mut-M4-ledger-devir-tahsil-suzgecte-bos-UTC: GEÇTİ · çıkış 0 · 2/2 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 3575293 +4 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4",
+  "kirmizi": [],
+  "sure_sn": 4.3
+ },
+ {
+  "mutant": "M4-ledger-devir-tahsil-suzgecte-bos",
+  "tz": "Europe/Istanbul",
+  "cikis": 0,
+  "ozet": "[kanit] d4a4-mut-M4-ledger-devir-tahsil-suzgecte-bos-Europe-Istanbul: GEÇTİ · çıkış 0 · 2/2 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 3575293 +4 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4",
+  "kirmizi": [],
+  "sure_sn": 4.7
+ },
+ {
+  "mutant": "M5-integrity-devir-kalemi-cari-denetimi-yok",
+  "tz": "UTC",
+  "cikis": 1,
+  "ozet": "[kanit] d4a4-mut-M5-integrity-devir-kalemi-cari-denetimi-yok-UTC: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 7/8 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit 3575293 +3 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4",
+  "kirmizi": [
+   "    not ok 5 - DİŞ (devirli): var olmayan devir kalemine ve başka carinin devir kalemine bağ KIRMIZI",
+   "not ok 1 - D4a TUR 4 — 2c: Ocak'ta eski faturaya bağ / mahsup olan şirkette takaslı devir KANCASIZ geçer"
+  ],
+  "sure_sn": 5.9
+ },
+ {
+  "mutant": "M5-integrity-devir-kalemi-cari-denetimi-yok",
+  "tz": "Europe/Istanbul",
+  "cikis": 1,
+  "ozet": "[kanit] d4a4-mut-M5-integrity-devir-kalemi-cari-denetimi-yok-Europe-Istanbul: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 7/8 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit 3575293 +3 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4",
+  "kirmizi": [
+   "    not ok 5 - DİŞ (devirli): var olmayan devir kalemine ve başka carinin devir kalemine bağ KIRMIZI",
+   "not ok 1 - D4a TUR 4 — 2c: Ocak'ta eski faturaya bağ / mahsup olan şirkette takaslı devir KANCASIZ geçer"
+  ],
+  "sure_sn": 6.2
+ },
+ {
+  "mutant": "M6-integrity-devirli-dosya-taninmaz",
+  "tz": "UTC",
+  "cikis": 1,
+  "ozet": "[kanit] d4a4-mut-M6-integrity-devirli-dosya-taninmaz-UTC: BAŞARISIZ (çıkış 1; 7 başarısız, 0 iptal) · çıkış 1 · 1/8 geçti, 7 başarısız, 0 iptal, 0 atlanan · commit 3575293 +3 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4",
+  "kirmizi": [
+   "    not ok 1 - kuru koşunun bütün değişmezleri yeşil (tabanda: mutabakat-yeni-yil › invoice:offset bağ 1 + mahsup 2)",
+   "    not ok 2 - takas ölçüm kancası OLMADAN geçer (tabanda: Devir Denetimi Tutmadı)",
+   "    not ok 3 - yeni yılın Mutabakat'ı: Fatura kapama bağı ve mahsup fişleri YEŞİL; cari bakiyeleri devirli = devirsiz",
+   "    not ok 4 - yeni yılda o carilere yazım kapıdan geçer (Borç Yaz 200; bağlı devir kalemi olan cari dahil)",
+   "    not ok 5 - DİŞ (devirli): var olmayan devir kalemine ve başka carinin devir kalemine bağ KIRMIZI",
+   "    not ok 6 - DİŞ (devirli): arşiv başvurusu OLMAYAN iki tarafı boş mahsup ve tutarı sıfır olan devir mahsubu KIRMIZI (devrin yazdığı biçim yalnız başvuruyla tanınır)"
+  ],
+  "sure_sn": 5.3
+ },
+ {
+  "mutant": "M6-integrity-devirli-dosya-taninmaz",
+  "tz": "Europe/Istanbul",
+  "cikis": 1,
+  "ozet": "[kanit] d4a4-mut-M6-integrity-devirli-dosya-taninmaz-Europe-Istanbul: BAŞARISIZ (çıkış 1; 7 başarısız, 0 iptal) · çıkış 1 · 1/8 geçti, 7 başarısız, 0 iptal, 0 atlanan · commit 3575293 +3 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4",
+  "kirmizi": [
+   "    not ok 1 - kuru koşunun bütün değişmezleri yeşil (tabanda: mutabakat-yeni-yil › invoice:offset bağ 1 + mahsup 2)",
+   "    not ok 2 - takas ölçüm kancası OLMADAN geçer (tabanda: Devir Denetimi Tutmadı)",
+   "    not ok 3 - yeni yılın Mutabakat'ı: Fatura kapama bağı ve mahsup fişleri YEŞİL; cari bakiyeleri devirli = devirsiz",
+   "    not ok 4 - yeni yılda o carilere yazım kapıdan geçer (Borç Yaz 200; bağlı devir kalemi olan cari dahil)",
+   "    not ok 5 - DİŞ (devirli): var olmayan devir kalemine ve başka carinin devir kalemine bağ KIRMIZI",
+   "    not ok 6 - DİŞ (devirli): arşiv başvurusu OLMAYAN iki tarafı boş mahsup ve tutarı sıfır olan devir mahsubu KIRMIZI (devrin yazdığı biçim yalnız başvuruyla tanınır)"
+  ],
+  "sure_sn": 5.2
+ },
+ {
+  "mutant": "M7-integrity-bos-taraf-basvurusuz",
+  "tz": "UTC",
+  "cikis": 1,
+  "ozet": "[kanit] d4a4-mut-M7-integrity-bos-taraf-basvurusuz-UTC: BAŞARISIZ (çıkış 1; 2 başarısız, 0 iptal) · çıkış 1 · 6/8 geçti, 2 başarısız, 0 iptal, 0 atlanan · commit 3575293 +3 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4",
+  "kirmizi": [
+   "    not ok 6 - DİŞ (devirli): arşiv başvurusu OLMAYAN iki tarafı boş mahsup ve tutarı sıfır olan devir mahsubu KIRMIZI (devrin yazdığı biçim yalnız başvuruyla tanınır)",
+   "    not ok 8 - BİLİNEN (sınır dışı — routes/accounts.mjs hareket düzeltmesi; rapor BAŞ MİMAR KARARI GEREKİYOR): yeni yılda devir kalemine bağlı tahsilat düzeltilince bağ SESSİZCE boşalır (200, bağ '')",
+   "not ok 1 - D4a TUR 4 — 2c: Ocak'ta eski faturaya bağ / mahsup olan şirkette takaslı devir KANCASIZ geçer"
+  ],
+  "sure_sn": 6.1
+ },
+ {
+  "mutant": "M7-integrity-bos-taraf-basvurusuz",
+  "tz": "Europe/Istanbul",
+  "cikis": 1,
+  "ozet": "[kanit] d4a4-mut-M7-integrity-bos-taraf-basvurusuz-Europe-Istanbul: BAŞARISIZ (çıkış 1; 2 başarısız, 0 iptal) · çıkış 1 · 6/8 geçti, 2 başarısız, 0 iptal, 0 atlanan · commit 3575293 +3 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4",
+  "kirmizi": [
+   "    not ok 6 - DİŞ (devirli): arşiv başvurusu OLMAYAN iki tarafı boş mahsup ve tutarı sıfır olan devir mahsubu KIRMIZI (devrin yazdığı biçim yalnız başvuruyla tanınır)",
+   "    not ok 8 - BİLİNEN (sınır dışı — routes/accounts.mjs hareket düzeltmesi; rapor BAŞ MİMAR KARARI GEREKİYOR): yeni yılda devir kalemine bağlı tahsilat düzeltilince bağ SESSİZCE boşalır (200, bağ '')",
+   "not ok 1 - D4a TUR 4 — 2c: Ocak'ta eski faturaya bağ / mahsup olan şirkette takaslı devir KANCASIZ geçer"
+  ],
+  "sure_sn": 5.6
+ },
+ {
+  "mutant": "M8-integrity-tutar-denetimi-devirde-yok",
+  "tz": "UTC",
+  "cikis": 1,
+  "ozet": "[kanit] d4a4-mut-M8-integrity-tutar-denetimi-devirde-yok-UTC: BAŞARISIZ (çıkış 1; 2 başarısız, 0 iptal) · çıkış 1 · 6/8 geçti, 2 başarısız, 0 iptal, 0 atlanan · commit 3575293 +3 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4",
+  "kirmizi": [
+   "    not ok 6 - DİŞ (devirli): arşiv başvurusu OLMAYAN iki tarafı boş mahsup ve tutarı sıfır olan devir mahsubu KIRMIZI (devrin yazdığı biçim yalnız başvuruyla tanınır)",
+   "    not ok 8 - BİLİNEN (sınır dışı — routes/accounts.mjs hareket düzeltmesi; rapor BAŞ MİMAR KARARI GEREKİYOR): yeni yılda devir kalemine bağlı tahsilat düzeltilince bağ SESSİZCE boşalır (200, bağ '')",
+   "not ok 1 - D4a TUR 4 — 2c: Ocak'ta eski faturaya bağ / mahsup olan şirkette takaslı devir KANCASIZ geçer"
+  ],
+  "sure_sn": 6.0
+ },
+ {
+  "mutant": "M8-integrity-tutar-denetimi-devirde-yok",
+  "tz": "Europe/Istanbul",
+  "cikis": 1,
+  "ozet": "[kanit] d4a4-mut-M8-integrity-tutar-denetimi-devirde-yok-Europe-Istanbul: BAŞARISIZ (çıkış 1; 2 başarısız, 0 iptal) · çıkış 1 · 6/8 geçti, 2 başarısız, 0 iptal, 0 atlanan · commit 3575293 +3 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4",
+  "kirmizi": [
+   "    not ok 6 - DİŞ (devirli): arşiv başvurusu OLMAYAN iki tarafı boş mahsup ve tutarı sıfır olan devir mahsubu KIRMIZI (devrin yazdığı biçim yalnız başvuruyla tanınır)",
+   "    not ok 8 - BİLİNEN (sınır dışı — routes/accounts.mjs hareket düzeltmesi; rapor BAŞ MİMAR KARARI GEREKİYOR): yeni yılda devir kalemine bağlı tahsilat düzeltilince bağ SESSİZCE boşalır (200, bağ '')",
+   "not ok 1 - D4a TUR 4 — 2c: Ocak'ta eski faturaya bağ / mahsup olan şirkette takaslı devir KANCASIZ geçer"
+  ],
+  "sure_sn": 5.9
+ },
+ {
+  "mutant": "M9-apply-mahsup-ayirimi-yazilamayan",
+  "tz": "UTC",
+  "cikis": 1,
+  "ozet": "[kanit] d4a4-mut-M9-apply-mahsup-ayirimi-yazilamayan-UTC: BAŞARISIZ (çıkış 1; 6 başarısız, 2 iptal) · çıkış 1 · 7/15 geçti, 6 başarısız, 2 iptal, 0 atlanan · commit 3575293 +4 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4",
+  "kirmizi": [
+   "    not ok 1 - kuru koşunun bütün değişmezleri yeşil (D4a TUR 4: fatura kapama bağı ve mahsup fişleri devir kalemini tanır); takas kancasız geçti",
+   "    not ok 2 - devirli = devirsiz (cariler, takvim) ve yeni yıl faturası FB3'ün durumu / kalanı aynı",
+   "not ok 4 - D4a TUR 3 — §7 B7 / B8: Ocak'ta eski faturaya Kapatılacak Fatura, kapanmış faturaya bağ, iki tarafı ≤K mahsup, yeni yıl faturasıyla mahsup (BM-T2-1 = (b), BM-T4-1)",
+   "    not ok 2 - takas ölçüm kancası OLMADAN geçer (tabanda: Devir Denetimi Tutmadı)",
+   "    not ok 3 - yeni yılın Mutabakat'ı: Fatura kapama bağı ve mahsup fişleri YEŞİL; cari bakiyeleri devirli = devirsiz",
+   "    not ok 4 - yeni yılda o carilere yazım kapıdan geçer (Borç Yaz 200; bağlı devir kalemi olan cari dahil)"
+  ],
+  "sure_sn": 17.4
+ },
+ {
+  "mutant": "M9-apply-mahsup-ayirimi-yazilamayan",
+  "tz": "Europe/Istanbul",
+  "cikis": 1,
+  "ozet": "[kanit] d4a4-mut-M9-apply-mahsup-ayirimi-yazilamayan-Europe-Istanbul: BAŞARISIZ (çıkış 1; 6 başarısız, 2 iptal) · çıkış 1 · 7/15 geçti, 6 başarısız, 2 iptal, 0 atlanan · commit 3575293 +4 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4",
+  "kirmizi": [
+   "    not ok 1 - kuru koşunun bütün değişmezleri yeşil (D4a TUR 4: fatura kapama bağı ve mahsup fişleri devir kalemini tanır); takas kancasız geçti",
+   "    not ok 2 - devirli = devirsiz (cariler, takvim) ve yeni yıl faturası FB3'ün durumu / kalanı aynı",
+   "not ok 4 - D4a TUR 3 — §7 B7 / B8: Ocak'ta eski faturaya Kapatılacak Fatura, kapanmış faturaya bağ, iki tarafı ≤K mahsup, yeni yıl faturasıyla mahsup (BM-T2-1 = (b), BM-T4-1)",
+   "    not ok 2 - takas ölçüm kancası OLMADAN geçer (tabanda: Devir Denetimi Tutmadı)",
+   "    not ok 3 - yeni yılın Mutabakat'ı: Fatura kapama bağı ve mahsup fişleri YEŞİL; cari bakiyeleri devirli = devirsiz",
+   "    not ok 4 - yeni yılda o carilere yazım kapıdan geçer (Borç Yaz 200; bağlı devir kalemi olan cari dahil)"
+  ],
+  "sure_sn": 18.1
+ },
+ {
+  "mutant": "M11-apply-kapanmis-tahsil-kaydi-kalir",
+  "tz": "UTC",
+  "cikis": 1,
+  "ozet": "[kanit] d4a4-mut-M11-apply-kapanmis-tahsil-kaydi-kalir-UTC: BAŞARISIZ (çıkış 1; 4 başarısız, 0 iptal) · çıkış 1 · 1/5 geçti, 4 başarısız, 0 iptal, 0 atlanan · commit 3575293 +4 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4",
+  "kirmizi": [
+   "    not ok 2 - kuru koşunun bütün değişmezleri yeşil (tabanda: mutabakat-yeni-yil › cheque:collections — withdrawn kayıtlar)",
+   "    not ok 3 - takas ölçüm kancası OLMADAN geçer",
+   "    not ok 4 - yeni yılda: ≤K kapanmış tahsil kaydı YOK, K sonrası kayıt AYNEN; Mutabakat'ın tahsil kaydı denetimi yeşil; evrak durumları devirli = devirsiz",
+   "    not ok 5 - yeni yılda G1 yeniden bankaya tahsile verilip tahsil edilir; denetim yeşil kalır",
+   "not ok 1 - D4a TUR 4 — 2d: K'de açık evrağın K ve öncesinde kapanmış tahsil kaydı yeni yıla taşınmaz"
+  ],
+  "sure_sn": 4.6
+ },
+ {
+  "mutant": "M11-apply-kapanmis-tahsil-kaydi-kalir",
+  "tz": "Europe/Istanbul",
+  "cikis": 1,
+  "ozet": "[kanit] d4a4-mut-M11-apply-kapanmis-tahsil-kaydi-kalir-Europe-Istanbul: BAŞARISIZ (çıkış 1; 4 başarısız, 0 iptal) · çıkış 1 · 1/5 geçti, 4 başarısız, 0 iptal, 0 atlanan · commit 3575293 +4 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4",
+  "kirmizi": [
+   "    not ok 2 - kuru koşunun bütün değişmezleri yeşil (tabanda: mutabakat-yeni-yil › cheque:collections — withdrawn kayıtlar)",
+   "    not ok 3 - takas ölçüm kancası OLMADAN geçer",
+   "    not ok 4 - yeni yılda: ≤K kapanmış tahsil kaydı YOK, K sonrası kayıt AYNEN; Mutabakat'ın tahsil kaydı denetimi yeşil; evrak durumları devirli = devirsiz",
+   "    not ok 5 - yeni yılda G1 yeniden bankaya tahsile verilip tahsil edilir; denetim yeşil kalır",
+   "not ok 1 - D4a TUR 4 — 2d: K'de açık evrağın K ve öncesinde kapanmış tahsil kaydı yeni yıla taşınmaz"
+  ],
+  "sure_sn": 4.4
+ },
+ {
+  "mutant": "M12-apply-tahsil-budamasi-fazla",
+  "tz": "UTC",
+  "cikis": 1,
+  "ozet": "[kanit] d4a4-mut-M12-apply-tahsil-budamasi-fazla-UTC: BAŞARISIZ (çıkış 1; 4 başarısız, 0 iptal) · çıkış 1 · 1/5 geçti, 4 başarısız, 0 iptal, 0 atlanan · commit 3575293 +4 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4",
+  "kirmizi": [
+   "    not ok 2 - kuru koşunun bütün değişmezleri yeşil (tabanda: mutabakat-yeni-yil › cheque:collections — withdrawn kayıtlar)",
+   "    not ok 3 - takas ölçüm kancası OLMADAN geçer",
+   "    not ok 4 - yeni yılda: ≤K kapanmış tahsil kaydı YOK, K sonrası kayıt AYNEN; Mutabakat'ın tahsil kaydı denetimi yeşil; evrak durumları devirli = devirsiz",
+   "    not ok 5 - yeni yılda G1 yeniden bankaya tahsile verilip tahsil edilir; denetim yeşil kalır",
+   "not ok 1 - D4a TUR 4 — 2d: K'de açık evrağın K ve öncesinde kapanmış tahsil kaydı yeni yıla taşınmaz"
+  ],
+  "sure_sn": 4.5
+ },
+ {
+  "mutant": "M12-apply-tahsil-budamasi-fazla",
+  "tz": "Europe/Istanbul",
+  "cikis": 1,
+  "ozet": "[kanit] d4a4-mut-M12-apply-tahsil-budamasi-fazla-Europe-Istanbul: BAŞARISIZ (çıkış 1; 4 başarısız, 0 iptal) · çıkış 1 · 1/5 geçti, 4 başarısız, 0 iptal, 0 atlanan · commit 3575293 +4 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4",
+  "kirmizi": [
+   "    not ok 2 - kuru koşunun bütün değişmezleri yeşil (tabanda: mutabakat-yeni-yil › cheque:collections — withdrawn kayıtlar)",
+   "    not ok 3 - takas ölçüm kancası OLMADAN geçer",
+   "    not ok 4 - yeni yılda: ≤K kapanmış tahsil kaydı YOK, K sonrası kayıt AYNEN; Mutabakat'ın tahsil kaydı denetimi yeşil; evrak durumları devirli = devirsiz",
+   "    not ok 5 - yeni yılda G1 yeniden bankaya tahsile verilip tahsil edilir; denetim yeşil kalır",
+   "not ok 1 - D4a TUR 4 — 2d: K'de açık evrağın K ve öncesinde kapanmış tahsil kaydı yeni yıla taşınmaz"
+  ],
+  "sure_sn": 4.9
+ },
+ {
+  "mutant": "M10-devir-sutunu-devir-disinda-yazilir",
+  "tz": "UTC",
+  "cikis": 1,
+  "ozet": "[kanit] d4a4-mut-M10-devir-sutunu-devir-disinda-yazilir-UTC: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 4/5 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit 3575293 +5 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4",
+  "kirmizi": [
+   "    not ok 2 - devir_run / devir_open_minor'ı yalnız devir uygulayıcısı yazar (lib/devir/ ve göç dışında yazma deyimi yok)",
+   "not ok 1 - D4a TUR 4 — devir sütunlarının kilit izi / veri damgası istisnasının gerekçesi (kaynak taraması)"
+  ],
+  "sure_sn": 0.5
+ },
+ {
+  "mutant": "M10-devir-sutunu-devir-disinda-yazilir",
+  "tz": "Europe/Istanbul",
+  "cikis": 1,
+  "ozet": "[kanit] d4a4-mut-M10-devir-sutunu-devir-disinda-yazilir-Europe-Istanbul: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 4/5 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit 3575293 +5 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4",
+  "kirmizi": [
+   "    not ok 2 - devir_run / devir_open_minor'ı yalnız devir uygulayıcısı yazar (lib/devir/ ve göç dışında yazma deyimi yok)",
+   "not ok 1 - D4a TUR 4 — devir sütunlarının kilit izi / veri damgası istisnasının gerekçesi (kaynak taraması)"
+  ],
+  "sure_sn": 0.5
+ },
+ {
+  "mutant": "M4-ledger-devir-tahsil-suzgecte-bos",
+  "tz": "UTC",
+  "cikis": 1,
+  "ozet": "[kanit] d4a4-mut-M4-ledger-devir-tahsil-suzgecte-bos-UTC: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 1/2 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit 3575293 +5 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4",
+  "kirmizi": [
+   "    not ok 2 - her süzgeçte: süzgeçli maddelerin her biri süzgeçsiz türetmedeki aynı kimlikli maddeyle birebir; devir maddeleri süzgeçte görünür",
+   "not ok 1 - D4a TUR 4 — kapı (süzgeçli) türetme devirli dosyada süzgeçsizle aynı"
+  ],
+  "sure_sn": 5.5
+ },
+ {
+  "mutant": "M4-ledger-devir-tahsil-suzgecte-bos",
+  "tz": "Europe/Istanbul",
+  "cikis": 1,
+  "ozet": "[kanit] d4a4-mut-M4-ledger-devir-tahsil-suzgecte-bos-Europe-Istanbul: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 1/2 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit 3575293 +5 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4",
+  "kirmizi": [
+   "    not ok 2 - her süzgeçte: süzgeçli maddelerin her biri süzgeçsiz türetmedeki aynı kimlikli maddeyle birebir; devir maddeleri süzgeçte görünür",
+   "not ok 1 - D4a TUR 4 — kapı (süzgeçli) türetme devirli dosyada süzgeçsizle aynı"
+  ],
+  "sure_sn": 4.6
+ }
+]

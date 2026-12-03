@@ -1,0 +1,90 @@
+  s103-s79-olagan-bag-cari [TZ] OLAY #21 duzenle (api_yok) → P: taksit kartı bağı programda tek kayıt düzeltmesi olarak yok (S44 = A / S79 = A — bağ düzeltmesi kabul)
+  s103-s79-olagan-bag-cari [TZ] OLAY #25 duzenle (api_yok) → P: taksit kartı bağı programda tek kayıt düzeltmesi olarak yok (S44 = A / S79 = A — bağ düzeltmesi kabul)
+  s108-s85-normal-cari-tutar-tarih [TZ] g3 gecikmis:C3 program - · kâhin - (kâhin susar (S192; kâhin bakımı 13 `susmalar`): C3 g3 2026-02-15 — kalem / vade dağılımı karşılaştırılmaz)
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [TZ] devir acik_kalem:C1 program 2026-12-05>2026-12-20:40000,2026-12-10>2027-03-31:-15000 · kâhin 2026-12-05>2026-12-20:25000 · bugün — → R
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [TZ] devir acik_kalem_turu:C1 program [object Object] · kâhin [object Object] · bugün — → R
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [TZ] devir ekstre_acik_kalem_sayisi:C1 program 2 · kâhin 1 · bugün — → R
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [TZ] devir ekstre_aciklama:C1 program Devir: S1 (2026-12-05),Devir: A1 (2026-12-10) · kâhin Devir — Borç Toplamı,Devir — Alacak Toplamı,Devir: S1 (2026-12-05) · bugün — → R
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [TZ] devir ekstre_satirlar:C1 program 2027-01-01,40000,0,2026-12-20,40000,2027-01-01,0,15000,2027-03-31,25000 · kâhin 2027-01-01,15000,0,,15000,2027-01-01,0,15000,,0,2027-01-01,25000,0,2026-12-20,25000 · bugün — → R
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [TZ] devir ekstre_toplam:C1 program [object Object] · kâhin [object Object] · bugün — → R
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [TZ] devir@sadece_bakiye acik_kalem:C1 program 2026-12-05>2026-12-20:40000,2026-12-10>2027-03-31:-15000 · kâhin 2026-12-05>2026-12-20:25000 · bugün — → R
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [TZ] devir@sadece_bakiye acik_kalem_turu:C1 program [object Object] · kâhin [object Object] · bugün — → R
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [TZ] devir@sadece_bakiye ekstre_acik_kalem_sayisi:C1 program 2 · kâhin 1 · bugün — → R
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [TZ] devir@sadece_bakiye ekstre_aciklama:C1 program Devir: S1 (2026-12-05),Devir: A1 (2026-12-10) · kâhin Devir: S1 (2026-12-05) · bugün — → R
+  s137d-kd2-mahsup-kilit-K-iken-yazildi [TZ] devir@sadece_bakiye ekstre_satirlar:C1 program 2027-01-01,40000,0,2026-12-20,40000,2027-01-01,0,15000,2027-03-31,25000 · kâhin 2027-01-01,25000,0,2026-12-20,25000 · bugün — → R
+  s138a-kd2-mahsup-k-oncesi-satis-devirli [TZ] RED #5 mahsup: kâhin kabul · program 409  → K
+  s138a-kd2-mahsup-k-oncesi-satis-devirli [TZ] devir acik_kalem:C3 program 2026-12-01>2026-12-15:10000 · kâhin 2026-11-05>2026-11-30:15000 · bugün — → K
+  s138a-kd2-mahsup-k-oncesi-satis-devirli [TZ] devir cari_net:C3 program 0 · kâhin -5000 · bugün — → K
+  s138a-kd2-mahsup-k-oncesi-satis-devirli [TZ] devir ekstre_aciklama:C3 program Devir — Borç Toplamı,Devir — Alacak Toplamı,Devir: S3 (2026-12-01) · kâhin Devir — Borç Toplamı,Devir — Alacak Toplamı,Devir: S1 (2026-11-05) · bugün — → K
+  s138a-kd2-mahsup-k-oncesi-satis-devirli [TZ] devir ekstre_satirlar:C3 program 2027-01-01,40000,0,,40000,2027-01-01,0,40000,,0,2027-01-01,10000,0,2026-12-15,10000 · kâhin 2027-01-01,35000,0,,35000,2027-01-01,0,40000,,-5000,2027-01-01,15000,0,2026-11-30,10000 · bugün — → K
+  s138a-kd2-mahsup-k-oncesi-satis-devirli [TZ] devir ekstre_toplam:C3 program [object Object] · kâhin [object Object] · bugün — → K
+  s138a-kd2-mahsup-k-oncesi-satis-devirli [TZ] devir@sadece_bakiye acik_kalem:C3 program 2026-12-01>2026-12-15:10000 · kâhin 2026-11-05>2026-11-30:15000 · bugün — → K
+  s138a-kd2-mahsup-k-oncesi-satis-devirli [TZ] devir@sadece_bakiye cari_net:C3 program 0 · kâhin -5000 · bugün — → K
+  s138a-kd2-mahsup-k-oncesi-satis-devirli [TZ] devir@sadece_bakiye ekstre_aciklama:C3 program Devir: S3 (2026-12-01) · kâhin Devir Bakiyesi,Devir: S1 (2026-11-05) · bugün — → K
+  s138a-kd2-mahsup-k-oncesi-satis-devirli [TZ] devir@sadece_bakiye ekstre_satirlar:C3 program 2027-01-01,10000,0,2026-12-15,10000 · kâhin 2027-01-01,0,5000,,-5000,2027-01-01,15000,0,2026-11-30,10000 · bugün — → K
+  s138a-kd2-mahsup-k-oncesi-satis-devirli [TZ] devir@sadece_bakiye ekstre_toplam:C3 program [object Object] · kâhin [object Object] · bugün — → K
+  s138b-kd2-mahsup-k-oncesi-satis-devirsiz [TZ] RED #5 mahsup: kâhin kabul · program 409  → SINIFLANMADI
+  s14-kdv-mahsup-360 [TZ] OLAY #18 gecikme_zammi (api_yok) → P: gecikme zammı (V-03) tek başına girilemiyor: Vergi Ödemesi'nde vergi tutarı sıfırdan büyük olmalı (gecikme zammı yalnız vergiyle birlikte)
+  s141-kd2-ret-nedenleri-kumesi [TZ] RED #5 devir: kâhin DEVIR_ACILIS_OLABILIR · program 409 DEVIR_KURAL_FARKI,DEVIR_KURAL_FARKI_YENI_YIL → R
+  s144-kd3-pos-iadesi-tahsilati-azaltir [TZ] ADIM 10 pos_iade  {"alt":{"102.B1":3000,"108.POS1":-3000},"ana":{"102":3000,"108":-3000}} → SINIFLANMADI
+  s144-kd3-pos-iadesi-tahsilati-azaltir [TZ] ADIM 10g gun→pos_iade  {"alt":{"102.B1":-5000,"108.POS1":5000},"ana":{"102":-5000,"108":5000}} → SINIFLANMADI
+  s144-kd3-pos-iadesi-tahsilati-azaltir [TZ] ADIM 16g gun→rapor  {"alt":{"102.B1":-3000,"108.POS1":3000},"ana":{"102":-3000,"108":3000}} → SINIFLANMADI
+  s144-kd3-pos-iadesi-tahsilati-azaltir [TZ] ADIM 9 pos_iade  {"alt":{"102.B1":5000,"108.POS1":-5000},"ana":{"102":5000,"108":-5000}} → SINIFLANMADI
+  s149a-kd3-st51-bakiye-sifir-sadece-bakiye [TZ] RED #4 mahsup: kâhin kabul · program 409  → K
+  s149a-kd3-st51-bakiye-sifir-sadece-bakiye [TZ] devir acik_kalem:C3 program  · kâhin 2026-11-05>2026-11-30:15000 · bugün — → K
+  s149a-kd3-st51-bakiye-sifir-sadece-bakiye [TZ] devir acik_kalem_turu:C3 program [object Object] · kâhin [object Object] · bugün — → K
+  s149a-kd3-st51-bakiye-sifir-sadece-bakiye [TZ] devir cari_net:C3 program 0 · kâhin -15000 · bugün — → K
+  s149a-kd3-st51-bakiye-sifir-sadece-bakiye [TZ] devir ekstre_acik_kalem_sayisi:C3 program 0 · kâhin 1 · bugün — → K
+  s149a-kd3-st51-bakiye-sifir-sadece-bakiye [TZ] devir ekstre_aciklama:C3 program  · kâhin Devir Bakiyesi,Devir: S1 (2026-11-05) · bugün — → K
+  s149a-kd3-st51-bakiye-sifir-sadece-bakiye [TZ] devir ekstre_cariler:küme program  · kâhin C3 · bugün — → K
+  s149a-kd3-st51-bakiye-sifir-sadece-bakiye [TZ] devir ekstre_satirlar:C3 program  · kâhin 2027-01-01,0,15000,,-15000,2027-01-01,15000,0,2026-11-30,0 · bugün — → K
+  s149a-kd3-st51-bakiye-sifir-sadece-bakiye [TZ] devir ekstre_toplam:C3 program [object Object] · kâhin [object Object] · bugün — → K
+  s149a-kd3-st51-bakiye-sifir-sadece-bakiye [TZ] devir@borc_alacak acik_kalem:C3 program  · kâhin 2026-11-05>2026-11-30:15000 · bugün — → K
+  s149a-kd3-st51-bakiye-sifir-sadece-bakiye [TZ] devir@borc_alacak acik_kalem_turu:C3 program [object Object] · kâhin [object Object] · bugün — → K
+  s149a-kd3-st51-bakiye-sifir-sadece-bakiye [TZ] devir@borc_alacak cari_net:C3 program 0 · kâhin -15000 · bugün — → K
+  s149a-kd3-st51-bakiye-sifir-sadece-bakiye [TZ] devir@borc_alacak ekstre_acik_kalem_sayisi:C3 program 0 · kâhin 1 · bugün — → K
+  s149a-kd3-st51-bakiye-sifir-sadece-bakiye [TZ] devir@borc_alacak ekstre_aciklama:C3 program  · kâhin Devir — Borç Toplamı,Devir — Alacak Toplamı,Devir: S1 (2026-11-05) · bugün — → K
+  s149a-kd3-st51-bakiye-sifir-sadece-bakiye [TZ] devir@borc_alacak ekstre_cariler:küme program  · kâhin C3 · bugün — → K
+  s149a-kd3-st51-bakiye-sifir-sadece-bakiye [TZ] devir@borc_alacak ekstre_satirlar:C3 program  · kâhin 2027-01-01,25000,0,,25000,2027-01-01,0,40000,,-15000,2027-01-01,15000,0,2026-11-30,0 · bugün — → K
+  s149a-kd3-st51-bakiye-sifir-sadece-bakiye [TZ] devir@borc_alacak ekstre_toplam:C3 program [object Object] · kâhin [object Object] · bugün — → K
+  s149b-kd3-st51-bakiye-sifir-borc-alacak [TZ] RED #4 mahsup: kâhin kabul · program 409  → K
+  s149b-kd3-st51-bakiye-sifir-borc-alacak [TZ] devir acik_kalem:C3 program  · kâhin 2026-11-05>2026-11-30:15000 · bugün — → K
+  s149b-kd3-st51-bakiye-sifir-borc-alacak [TZ] devir acik_kalem_turu:C3 program [object Object] · kâhin [object Object] · bugün — → K
+  s149b-kd3-st51-bakiye-sifir-borc-alacak [TZ] devir cari_net:C3 program 0 · kâhin -15000 · bugün — → K
+  s149b-kd3-st51-bakiye-sifir-borc-alacak [TZ] devir ekstre_acik_kalem_sayisi:C3 program 0 · kâhin 1 · bugün — → K
+  s149b-kd3-st51-bakiye-sifir-borc-alacak [TZ] devir ekstre_aciklama:C3 program  · kâhin Devir — Borç Toplamı,Devir — Alacak Toplamı,Devir: S1 (2026-11-05) · bugün — → K
+  s149b-kd3-st51-bakiye-sifir-borc-alacak [TZ] devir ekstre_cariler:küme program  · kâhin C3 · bugün — → K
+  s149b-kd3-st51-bakiye-sifir-borc-alacak [TZ] devir ekstre_satirlar:C3 program  · kâhin 2027-01-01,25000,0,,25000,2027-01-01,0,40000,,-15000,2027-01-01,15000,0,2026-11-30,0 · bugün — → K
+  s149b-kd3-st51-bakiye-sifir-borc-alacak [TZ] devir ekstre_toplam:C3 program [object Object] · kâhin [object Object] · bugün — → K
+  s149b-kd3-st51-bakiye-sifir-borc-alacak [TZ] devir@sadece_bakiye acik_kalem:C3 program  · kâhin 2026-11-05>2026-11-30:15000 · bugün — → K
+  s149b-kd3-st51-bakiye-sifir-borc-alacak [TZ] devir@sadece_bakiye acik_kalem_turu:C3 program [object Object] · kâhin [object Object] · bugün — → K
+  s149b-kd3-st51-bakiye-sifir-borc-alacak [TZ] devir@sadece_bakiye cari_net:C3 program 0 · kâhin -15000 · bugün — → K
+  s149b-kd3-st51-bakiye-sifir-borc-alacak [TZ] devir@sadece_bakiye ekstre_acik_kalem_sayisi:C3 program 0 · kâhin 1 · bugün — → K
+  s149b-kd3-st51-bakiye-sifir-borc-alacak [TZ] devir@sadece_bakiye ekstre_aciklama:C3 program  · kâhin Devir Bakiyesi,Devir: S1 (2026-11-05) · bugün — → K
+  s149b-kd3-st51-bakiye-sifir-borc-alacak [TZ] devir@sadece_bakiye ekstre_cariler:küme program  · kâhin C3 · bugün — → K
+  s149b-kd3-st51-bakiye-sifir-borc-alacak [TZ] devir@sadece_bakiye ekstre_satirlar:C3 program  · kâhin 2027-01-01,0,15000,,-15000,2027-01-01,15000,0,2026-11-30,0 · bugün — → K
+  s149b-kd3-st51-bakiye-sifir-borc-alacak [TZ] devir@sadece_bakiye ekstre_toplam:C3 program [object Object] · kâhin [object Object] · bugün — → K
+  s149c-kd3-st51-bakiye-sifir-devirsiz [TZ] RED #4 mahsup: kâhin kabul · program 409  → SINIFLANMADI
+  s42-s3-supheli-hatirlatma [TZ] acik fatura:F1 program - · kâhin - (kâhin susar (S192; kâhin bakımı 13 `susmalar`): C1 acik 2026-05-01 — kalem / vade dağılımı karşılaştırılmaz)
+  s42-s3-supheli-hatirlatma [TZ] acik fatura:F2 program - · kâhin - (kâhin susar (S192; kâhin bakımı 13 `susmalar`): C1 acik 2026-05-01 — kalem / vade dağılımı karşılaştırılmaz)
+  s42-s3-supheli-hatirlatma [TZ] g2 gecikmis:C1 program - · kâhin - (kâhin susar (S192; kâhin bakımı 13 `susmalar`): C1 g2 2026-04-11 — kalem / vade dağılımı karşılaştırılmaz)
+  s42-s3-supheli-hatirlatma [TZ] g3 gecikmis:C1 program - · kâhin - (kâhin susar (S192; kâhin bakımı 13 `susmalar`): C1 g3 2026-05-01 — kalem / vade dağılımı karşılaştırılmaz)
+  s42-s3-supheli-hatirlatma [TZ] h3 otomatik:C1 program - · kâhin - (kâhin susar (S192; kâhin bakımı 13 `susmalar`): C1 h3 2026-05-01 — kalem / vade dağılımı karşılaştırılmaz)
+  s67-s19-kilit-ilerletme [TZ] g2b gecikmis:C2 program 0 · kâhin 10000 · bugün — → SINIFLANMADI
+  s67-s19-kilit-ilerletme [TZ] g2c gecikmis:C2 program 0 · kâhin 10000 · bugün — → SINIFLANMADI
+  s68-s14-supheli-caride-bagli-cek [TZ] g2 gecikmis:C2 program - · kâhin - (kâhin susar (S168; kâhin bakımı 12 `susmalar`): C2 P4 2026-04-20)
+  s81-s44-geri-yuklenen-kasa-taksit-normal-cari [TZ] OLAY #31 duzenle (api_yok) → P: taksit kartı bağı programda tek kayıt düzeltmesi olarak yok (S44 = A / S79 = A — bağ düzeltmesi kabul)
+  s81-s44-geri-yuklenen-kasa-taksit-normal-cari [TZ] OLAY #32 duzenle (api_yok) → P: taksit kartı bağı programda tek kayıt düzeltmesi olarak yok (S44 = A / S79 = A — bağ düzeltmesi kabul)
+  s81-s44-geri-yuklenen-kasa-taksit-normal-cari [TZ] OLAY #36 duzenle (api_yok) → P: taksit kartı bağı programda tek kayıt düzeltmesi olarak yok (S44 = A / S79 = A — bağ düzeltmesi kabul)
+  s81-s44-geri-yuklenen-kasa-taksit-normal-cari [TZ] g3 gecikmis:C3 program - · kâhin - (kâhin susar (S192; kâhin bakımı 13 `susmalar`): C3 g3 2026-02-01 — kalem / vade dağılımı karşılaştırılmaz)
+  s81-s44-geri-yuklenen-kasa-taksit-normal-cari [TZ] g3b gecikmis:C3 program - · kâhin - (kâhin susar (S192; kâhin bakımı 13 `susmalar`): C3 g3b 2026-03-01 — kalem / vade dağılımı karşılaştırılmaz)
+  s82-s45-bagli-geri-yuklenen-kayit-cari [TZ] OLAY #30 duzenle (api_yok) → P: taksit kartı bağı programda tek kayıt düzeltmesi olarak yok (S44 = A / S79 = A — bağ düzeltmesi kabul)
+  s82-s45-bagli-geri-yuklenen-kayit-cari [TZ] RED #36 duzenle: kâhin kabul · program ekran plan-entry-no-party → P
+  s87-s51-geri-alinan-acilis [TZ] RED #21 acilis_onayla: kâhin kabul · program ekran opening-review-missing → OLCULEMEDI
+  s87-s51-geri-alinan-acilis [TZ] RED #22 acilis_onayla: kâhin kabul · program ekran opening-review-missing → OLCULEMEDI
+  s92-b11-kasa-acilis-oncesi-duzeltme [TZ] RED #4 duzenle: kâhin KASA_ACILIS_ONCE · program kabul → OLCULEMEDI
+  s92-b11-kasa-acilis-oncesi-duzeltme [TZ] RED #6 duzenle: kâhin KASA_ACILIS_ONCE · program kabul → OLCULEMEDI
+  s92-b11-kasa-acilis-oncesi-duzeltme [TZ] RED #9 duzenle: kâhin KASA_ACILIS_ONCE · program kabul → OLCULEMEDI
+  s94-s54-ayni-duzeltmede-bag-cari [TZ] OLAY #13 duzenle (api_yok) → P: taksit kartı bağı programda tek kayıt düzeltmesi olarak yok (S44 = A / S79 = A — bağ düzeltmesi kabul)
+  s95-s55-bag-hedefi-sonra [TZ] g1w kahin_susuyor:C1 program - · kâhin [object Object] (kâhin susuyor (S8 ↔ kilit; S11) — kâhinin kendi susması, karşılaştırılmaz)
+  s95-s55-bag-hedefi-sonra [TZ] g2 kahin_susuyor:C2 program - · kâhin [object Object] (kâhin susuyor (S8 ↔ kilit; S11) — kâhinin kendi susması, karşılaştırılmaz)
