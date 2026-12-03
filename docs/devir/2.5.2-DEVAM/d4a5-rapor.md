@@ -122,3 +122,66 @@ TARAMA (ders 10 — komşular `git grep` ile: doubtful-gl / bank/doubtful / ledg
 | devir-d4b2-takas (BİLEREK) | — | — | 6 / 6 |
 | devir-d4a4-kapi (BİLEREK) | (tabanda eski ön koşul yeşil; yeni ön koşul tabanda kırmızı olur — given_date ≤ K) | — | 2 / 2, 2 / 2 |
 Son kodla birlikte koşu: `d4a5-yeni-UTC` / `d4a5-yeni-Europe-Istanbul` 45 / 45 (beş dosya; cf7f439c6).
+
+## §5 İş 5 — durum (bu devam)
+
+| Madde | Durum | Neden |
+|---|---|---|
+| S-DKDV-1 = B | KODLANDI (48866acf6, test c6bec50dc) | dosya sınırında (`lib/devir/apply.mjs` arşiv denetimi); göç yok; taban 3 / 5 (beklenen nedenle) → 5 / 5, iki TZ |
+| S-SUR7-1 = A (Excel kartının ödenmiş kısmı cari defterde Kayıt Tarihi'nde) | D4a TUR 6'YA | kodu tek borç sırasının kart girdisinde ve cari defterde (`lib/obligation-input.mjs` / `lib/obligation-queue.mjs`, `lib/accounts.mjs`) — bu turun dosya sınırı DIŞI (obligation-queue "yalnız oku"; accounts YAZAR listesinde yok); ayrıca devirsiz dosyada sayı değiştiren tek kural (D4a TUR 3 görev metni: Tahsilat raporları toplamı değişiyorsa O RAPOR İÇİN sorulur) — etki listesi (`git grep`) önce çıkarılmalı |
+| S-D4B1-1 = A (faturasız girişli ürünün K değeri K'deki kart fiyatıyla) | D4a TUR 6'YA | stok açılış satırının fiyatı — bu turda "stok açılışı ve stok denetimi DEĞİŞTİRİLMEZ" (S-D4A4-1 yanıtı D4a TUR 6'da); aynı satırlar S-D4A4-1 = A (değer kuruşu kuruşuna) ile birlikte yazılmalı, ayrı turda iki kez yazmak çakışır |
+| D4a TUR 3 İş 6 (plan okuyucu / ön izleme / ön denetim: Ödeme Sözü plan satırı, POS bekleyen 108.NN, BM-K2-1 'önce Ters Kaydet' adımı + kalıcı test, tersKayitKSonrasi ön izlemede, bankaya geçmemiş POS, Devri Yenile'nin iki dosyalı okuyucu arayüzü) | D4a TUR 6'YA | görev metninin sırası: "1 ve 2 ve kanıtı MUTLAKA biter; 5'in kalanı D4a TUR 6'ya" — bu devamın zamanı kesintiden sonra yarım kalan zorunlu kanıta (kâhin, hız, mutasyon, tam test dört parça, sınıf tablosu yinelemesi) gitti; altı alt madde ayrı kırmızı test ister |
+| BM-D4A3-1 (4) devir test yardımcısı (devirliKur programın kimlik kalıbı / programın devri; ölçüm şartı atlama kancası kalkar) | D4a TUR 6'YA | aynı neden (zaman); yardımcıyı 3 dosya (iki test + bir ölçüm betiği), kancayı 6 test / ölçüm dosyası kullanıyor — kanca ancak kalan sınıflar (336.90 göçü, stok S-D4A4-1) kapanınca kalkar: D4a TUR 6'nın göçünden SONRA yapmak doğal sıra (kancasız takas o zaman 100 bin veride de geçer) |
+
+## §6 'D4a TUR 6'YA' listesi
+
+1. 336.90 kayıt tahsilatı açılışı (GÖÇ — BM-D4A4-1 (3)); 100 bin veride devirli-devirsiz-bekleyen 336.90 +38.675.590,36 / 519 −38.675.590,36 kalan tek para farkı.
+2. S-D4A4-1 = A (stok değeri kuruşu kuruşuna; tek açılış satırı; denetim değer üzerinden) + S-D4B1-1 = A (faturasız girişli ürünün K değeri) — aynı stok açılış satırı; 100 bin veride stock:opening 903 / opening:519 −7,97.
+3. BM-6 ayrı işaret sütunu (GÖÇ — BM-D4A3-1 (2)), KDV Özeti detayı (GÖÇ — BM-D4A3-1 (3)), v2.5.1 gerçek kodundan zincirleme göç + Tablodan Aktar ≤K kalıcı testi (D4a TUR 3 İş 9).
+4. S-SUR7-1 = A (dosya sınırı — yukarıda).
+5. D4a TUR 3 İş 6'nın altı alt maddesi (yukarıda).
+6. BM-D4A3-1 (4) devir test yardımcısı ve ölçüm şartı kancasının kaldırılması (göçten sonra).
+7. Bu turun BİLİNEN'i: K'de bankada tahsildeki evrağın kartında durum etiketi "Bankada Tahsilde · <banka> · 01.01.2027" (devirsizde asıl verilme günü) — görünüm (sayılar aynı); karar gerekirse D5 ekranıyla.
+8. `routes/devir.mjs` UNWRITTEN_MONEY'deki kullanılmayan "mahsup-ayirimi" adı (D4a TUR 4 §11 notu; temizlik — SONRAKİ SÜRÜME de olabilir).
+
+## §7 D4c TUR 2 ile D4a TUR 6'nın sırası — ÖNERİ (karar baş mimarda)
+
+ÖNERİ: **D4a TUR 6 ÖNCE, D4c TUR 2 SONRA.** Gerekçe: (1) D4a TUR 6 göç turu — yeni tablo / sütunlar (336.90 alt defteri, BM-6 işareti, KDV Özeti detayı) devir planının tablo sınıflamasına,
+budamaya ve Devri Geri Al / Devri Yenile'nin geri yazdığı tablolara girer; D4c TUR 2 (Devri Yenile + Geri Al → yeniden devir + B1 düzeltme yolu) önce gelirse bu yeni tabloları
+bilmeden yazılır ve D4a TUR 6'dan sonra yeniden açılır (BM-D4C1 (7): vat_openings / archive_refs geri almada ve Yenile'de — aynı aile). (2) 100 bin veride takaslı devrin önünde
+kalan engeller (336.90, stok) D4a TUR 6'da; 1 Şubat'ın kritik yolu bu. (3) D4c TUR 2'nin B1 düzeltmesi `routes/accounts.mjs`'te ve BKT-2 birleşimini bekliyor — o bekleme D4a TUR 6'yla
+paralel geçer. BEDELİ: S-YEN-1 ve S-D4A2-1 (D4c TUR 2) bir tur daha bekler; ikisi de takaslı devir kullanıcıya açılmadan (D5) önce kapanmalı — takvime sığıyor (yayın ~20 Ocak hedefi).
+Seçenek B (D4c TUR 2 önce): göç numaraları D4a TUR 6'da dağıtılacağı için D4c TUR 2 göçsüz kalır, ama yeni tabloları Geri Al / Yenile'ye D4a TUR 6 eklemek zorunda kalır (dosya sınırı
+iki tura bölünür).
+
+## §8 Mutant tablosu (bu devam; ayrı kopya `/dev/shm/d4a5d-mut/kopya` — son kodun kopyası; betik `docs/kanit/2026-12-03/d4a5d-mutasyon/betik-mutasyon.py.txt`)
+
+| Mutant | Kural | Testler | UTC | İstanbul |
+|---|---|---|---|---|
+| M01 | 2a açılış yazılmaz | atanmamis | ÖLDÜ (6 / 7 kırmızı) | (İST sütunu) |
+| M02 | 2a takas reddi geri | atanmamis + d4b2-takas | ÖLDÜ | |
+| M03 | 2b açık tutar devirden okunmaz | supheli | ÖLDÜ | |
+| M04 | 2b "Al" ≤K tarihinde (ayırıcının olay tarihi) | supheli | YAŞADI — EŞDEĞER | |
+| M05 | 2b devir alacağı tahsilat sayılır (JS) | supheli | ÖLDÜ | |
+| M06a / M06b | 2b ≤K karşılık ayırıcıda / yevmiyede | supheli | ÖLDÜ / ÖLDÜ | |
+| M07 | 2b karşılık açılışı yazılmaz | supheli | ÖLDÜ | |
+| M08 | 2b devir alacağı tahsilat sayılır (SQL ikizi) | supheli | YAŞADI — EŞDEĞER | |
+| M09 | 2b ≤K başlık denetimi arşive bırakılmaz | supheli | ÖLDÜ | |
+| M10 | 2b cari şüpheli satırı yazılmaz | supheli | ÖLDÜ | |
+| M11 | 2b 519 beklenene karşılık parçası girmez | supheli | ÖLDÜ | |
+| M12 | 3 kalan evrağın fatura bağı plana girmez | evrak | ÖLDÜ | |
+| M13 | 3 Mutabakat devir kalemini tanımaz | evrak | ÖLDÜ | |
+| M14 | 3 kart arşiv künyesini okumaz | evrak | ÖLDÜ | |
+| M15 | 3 devir kalemine yönelen evrak bağına başvuru yazılmaz | evrak | ÖLDÜ | |
+| M16 | 4 tahsildeki evrak taşınmaz | evrak | ÖLDÜ | |
+| M17 | S-DKDV-1 denetim eşleştirmeyi saymaz | donem-sonucu | ÖLDÜ (2 / 5) | |
+| M18 | S-DKDV-1 ters kaydı saymaz | donem-sonucu | ÖLDÜ (1 / 5) | |
+| M19 | S-DKDV-1 her 590 / 591 satırını sayar (kapanış fişi dahil) | donem-sonucu | ÖLDÜ (3 / 5) | |
+
+EŞDEĞER mutantlar (gözlenebilir davranışı değiştiremez — test yazılamaz; kod okumasıyla gerekçe):
+- M04: ayırıcıda (`lib/doubtful-gl.mjs` allocateDoubtful) "Al" olayının tarihi yalnız sıralamada kullanılır; devir kaydının yeni yıldaki öbür bütün olayları ≥ K+1 (≤K karşılıklar atlanır,
+  ≤K tahsilatlar budanmış) ve aynı gün sırası ORDER.take = 0 (ilk). "Al" ≤K'de de K+1'de de bütün olaylardan önce gelir → sıra değişmez. Yevmiyedeki "Al" maddesinin tarihi ayrı yoldan
+  (devir açılışı K+1 — M03 / M06b / M07 bunu öldürür).
+- M08: SQL ikizi (`lib/bank/doubtful.mjs` doubtfulCredits) devir satırlarını okumasa da okusa da ayırıcı aynı satırı `isDevirCredit` ile (anahtar `account:devir-<yıl>-…`) zaten eler
+  (M05 bunu öldürür); SQL süzgeci yalnız okunan satır sayısını azaltır (ders 47). Değersiz Yaz bağlamı (writeOffContextOf) da aynı ayırıcıdan geçer (testin 'degersiz' adımı).
+
