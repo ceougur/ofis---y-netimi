@@ -61,7 +61,9 @@ describe("2.4.3 C14 / C15 — Rapor Merkezi kataloğu", () => {
     const catalog = await must("katalog", api.get(RC));
     const flow = catalog.reports.find(item => item.id === "banka-nakit-akis");
     assert.equal(flow?.presets, "future");
-    assert.deepEqual(catalog.reports.filter(item => item.presets).map(item => item.id), ["banka-nakit-akis"]);
+    // 2.5.2 Mİ-2 (d): tahsilat raporlarında "collection" (Bugün / Dün / Bu Hafta düğmeleri); ileriye dönük yalnız Banka Nakit Akış Raporu.
+    assert.deepEqual(catalog.reports.filter(item => item.presets === "future").map(item => item.id), ["banka-nakit-akis"]);
+    assert.deepEqual(catalog.reports.filter(item => item.presets && item.presets !== "future").map(item => [item.id, item.presets]).sort(), [["cari-tahsilat", "collection"], ["grup-tahsilat-gecikme", "collection"], ["taksit-tahsilatlari", "collection"]]);
     const next = await must("önümüzdeki 30 gün", api.get(`${RC}/banka-nakit-akis?from=${TODAY}&to=2026-11-07`));
     assert.match(next.subtitle, /08\.10\.2026 itibarıyla · 08\.10\.2026 – 07\.11\.2026/);
     const all = await must("tüm beklenenler", api.get(`${RC}/banka-nakit-akis?preset=all`));

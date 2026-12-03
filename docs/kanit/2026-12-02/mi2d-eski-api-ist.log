@@ -1,0 +1,520 @@
+TAP version 13
+# (node:20441) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor
+    # Subtest: ön koşul: ileri tarihli tahsilat reddedildi (veri tabanında yok); Ece'nin 1. taksiti silindi; carisiz kart bağsız; silinen cari silinmiş
+    ok 1 - ön koşul: ileri tarihli tahsilat reddedildi (veri tabanında yok); Ece'nin 1. taksiti silindi; carisiz kart bağsız; silinen cari silinmiş
+      ---
+      duration_ms: 2.784614
+      type: 'test'
+      ...
+    # Subtest: katalog: yeni rapor Cari bölümünde; üç rapora Grup / Alt Grup süzgeci; grup ağacı ve Bugün / Dün / Bu Hafta düğmeleri
+    not ok 2 - katalog: yeni rapor Cari bölümünde; üç rapora Grup / Alt Grup süzgeci; grup ağacı ve Bugün / Dün / Bu Hafta düğmeleri
+      ---
+      duration_ms: 15.849834
+      type: 'test'
+      location: '/dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:141:3'
+      failureType: 'testCodeFailure'
+      error: 'Grup Bazında Tahsilat ve Gecikme listede'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:145:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (a) ELLE Bugün: her grup / alt grup / Grupsuz / carisiz kart satırı ve TOPLAM; Diğer sütunu yok
+    not ok 3 - (a) ELLE Bugün: her grup / alt grup / Grupsuz / carisiz kart satırı ve TOPLAM; Diğer sütunu yok
+      ---
+      duration_ms: 7.412299
+      type: 'test'
+      location: '/dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:167:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        grup-tahsilat-gecikme from=2026-10-20&to=2026-10-20: 404 {"ok":false,"error":"Rapor bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        Object.must (file:///dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:51:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:168:18)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (a) ELLE dönemler: Dün (yalnız Arda 50), Bu Hafta (+ Arda), Bu Ay (+ Deniz 40 → A › 1. Sınıf), boş dönem 0; Geciken sütunları dönemden bağımsız
+    not ok 4 - (a) ELLE dönemler: Dün (yalnız Arda 50), Bu Hafta (+ Arda), Bu Ay (+ Deniz 40 → A › 1. Sınıf), boş dönem 0; Geciken sütunları dönemden bağımsız
+      ---
+      duration_ms: 5.579693
+      type: 'test'
+      location: '/dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:188:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        grup-tahsilat-gecikme from=2026-10-19&to=2026-10-19: 404 {"ok":false,"error":"Rapor bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        Object.must (file:///dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:51:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:190:17)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (a) sunucunun dönem adları (adreste yalnız preset): Bugün, Dün, Bu Hafta (pazartesi–pazar) — ekranın düğmeleriyle aynı aralık
+    not ok 5 - (a) sunucunun dönem adları (adreste yalnız preset): Bugün, Dün, Bu Hafta (pazartesi–pazar) — ekranın düğmeleriyle aynı aralık
+      ---
+      duration_ms: 2.911523
+      type: 'test'
+      location: '/dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:202:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        grup-tahsilat-gecikme preset=today: 404 {"ok":false,"error":"Rapor bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        Object.must (file:///dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:51:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:204:20)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (a) Cari Türü süzgeci: Tedarikçiler → yalnız B'deki tedarikçi; carisiz kart satırı yok
+    not ok 6 - (a) Cari Türü süzgeci: Tedarikçiler → yalnız B'deki tedarikçi; carisiz kart satırı yok
+      ---
+      duration_ms: 4.975414
+      type: 'test'
+      location: '/dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:210:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        grup-tahsilat-gecikme from=2026-10-20&to=2026-10-20&type=supplier: 404 {"ok":false,"error":"Rapor bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        Object.must (file:///dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:51:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:211:18)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (d) toplam = satırlar: her dönem × her Cari Türü; alt grup satırlarının toplamı = grup satırı (her sayı sütunu)
+    not ok 7 - (d) toplam = satırlar: her dönem × her Cari Türü; alt grup satırlarının toplamı = grup satırı (her sayı sütunu)
+      ---
+      duration_ms: 6.41988
+      type: 'test'
+      location: '/dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:216:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        grup-tahsilat-gecikme from=2026-10-20&to=2026-10-20: 404 {"ok":false,"error":"Rapor bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        Object.must (file:///dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:51:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:219:22)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (c) ÇAPRAZ Grup Özeti (Cari ekranı, Durum: Tümü, aynı dönem): Cari, Bakiye, Taksitlerden Kalan, Gecikmiş Borç, Tahsilat ve kırılımı, Geciken Taksit — her satır, her dönem
+    not ok 8 - (c) ÇAPRAZ Grup Özeti (Cari ekranı, Durum: Tümü, aynı dönem): Cari, Bakiye, Taksitlerden Kalan, Gecikmiş Borç, Tahsilat ve kırılımı, Geciken Taksit — her satır, her dönem
+      ---
+      duration_ms: 1.968846
+      type: 'test'
+      location: '/dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:245:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        grup-tahsilat-gecikme from=2026-10-20&to=2026-10-20: 404 {"ok":false,"error":"Rapor bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        Object.must (file:///dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:51:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:248:20)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (c) ÇAPRAZ Cari Bazında Tahsilat (her grup seçeneği × her dönem): Toplam = grubun Tahsilat + Önceden Ödenen; satırlar = toplam; alt başlıkta grup
+    not ok 9 - (c) ÇAPRAZ Cari Bazında Tahsilat (her grup seçeneği × her dönem): Toplam = grubun Tahsilat + Önceden Ödenen; satırlar = toplam; alt başlıkta grup
+      ---
+      duration_ms: 6.164498
+      type: 'test'
+      location: '/dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:267:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        grup-tahsilat-gecikme from=2026-10-20&to=2026-10-20: 404 {"ok":false,"error":"Rapor bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        Object.must (file:///dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:51:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:269:27)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (b) BAĞIMSIZ SQL: grup başına dönem tahsilatı (cari girişleri + alınan evrak + taksit tahsilatı; açılış ayrı) = rapor satırı
+    not ok 10 - (b) BAĞIMSIZ SQL: grup başına dönem tahsilatı (cari girişleri + alınan evrak + taksit tahsilatı; açılış ayrı) = rapor satırı
+      ---
+      duration_ms: 2.857201
+      type: 'test'
+      location: '/dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:284:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        grup-tahsilat-gecikme from=2026-10-20&to=2026-10-20: 404 {"ok":false,"error":"Rapor bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        Object.must (file:///dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:51:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:295:20)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (c) ÇAPRAZ Geciken Taksitler (her grup seçeneği): satır sayısı ve Kalan toplamı = grup raporunun Geciken Taksit / Tutarı; parçalar + carisiz kart = Tüm Gruplar
+    not ok 11 - (c) ÇAPRAZ Geciken Taksitler (her grup seçeneği): satır sayısı ve Kalan toplamı = grup raporunun Geciken Taksit / Tutarı; parçalar + carisiz kart = Tüm Gruplar
+      ---
+      duration_ms: 5.305801
+      type: 'test'
+      location: '/dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:305:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        grup-tahsilat-gecikme from=2026-10-20&to=2026-10-20: 404 {"ok":false,"error":"Rapor bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        Object.must (file:///dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:51:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:306:25)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Mİ-1 tek numara: grup süzgecinde de Geciken Taksitler'in numarası kart penceresiyle aynı (Ece: 1. taksiti silinmiş kart → '1. taksit', '2. taksit')
+    not ok 12 - Mİ-1 tek numara: grup süzgecinde de Geciken Taksitler'in numarası kart penceresiyle aynı (Ece: 1. taksiti silinmiş kart → '1. taksit', '2. taksit')
+      ---
+      duration_ms: 7.858122
+      type: 'test'
+      location: '/dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:326:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            [
+        +     'Bora Er',
+        +     '1. taksit',
+        +     130
+        +   ],
+        +   [
+              'Ece Kaya',
+              '1. taksit',
+              100
+            ],
+            [
+        +     'Eski Silik',
+        +     '1. taksit',
+        +     150
+        +   ],
+        +   [
+        +     '',
+        +     '1. taksit',
+        +     250
+        +   ],
+        +   [
+        +     'Ali Kaya',
+        +     '2. taksit',
+        +     300
+        +   ],
+        +   [
+        +     'Bora Er',
+        +     '2. taksit',
+        +     200
+        +   ],
+        +   [
+              'Ece Kaya',
+              '2. taksit',
+              100
+            ],
+        +   [
+        +     'Eski Silik',
+        +     '2. taksit',
+        +     200
+        +   ],
+        +   [
+        +     '',
+        +     '2. taksit',
+        +     250
+        +   ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'Ece Kaya'
+          1: '1. taksit'
+          2: 100
+        1:
+          0: 'Ece Kaya'
+          1: '2. taksit'
+          2: 100
+      actual:
+        0:
+          0: 'Bora Er'
+          1: '1. taksit'
+          2: 130
+        1:
+          0: 'Ece Kaya'
+          1: '1. taksit'
+          2: 100
+        2:
+          0: 'Eski Silik'
+          1: '1. taksit'
+          2: 150
+        3:
+          0: ''
+          1: '1. taksit'
+          2: 250
+        4:
+          0: 'Ali Kaya'
+          1: '2. taksit'
+          2: 300
+        5:
+          0: 'Bora Er'
+          1: '2. taksit'
+          2: 200
+        6:
+          0: 'Ece Kaya'
+          1: '2. taksit'
+          2: 100
+        7:
+          0: 'Eski Silik'
+          1: '2. taksit'
+          2: 200
+        8:
+          0: ''
+          1: '2. taksit'
+          2: 250
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:328:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (c) ÇAPRAZ Taksit Tahsilatları (her grup seçeneği × dönem): satırlar = süzgeçteki carilerin kart tahsilatları (veri tabanından); Tümü = parçaların toplamı
+    not ok 13 - (c) ÇAPRAZ Taksit Tahsilatları (her grup seçeneği × dönem): satırlar = süzgeçteki carilerin kart tahsilatları (veri tabanından); Tümü = parçaların toplamı
+      ---
+      duration_ms: 6.125112
+      type: 'test'
+      location: '/dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:335:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        today/A Grubu: veri tabanıyla aynı
+        + actual - expected
+        
+          [
+        +   4,
+        +   720
+        -   1,
+        -   300
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 1
+        1: 300
+      actual:
+        0: 4
+        1: 720
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:351:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (e) süzgeç doğrulaması: bilinmeyen grup 404, başka grubun alt grubu 400, alt grup tek başına grubunu bulur; Grupsuz + alt grup yok sayılır
+    not ok 14 - (e) süzgeç doğrulaması: bilinmeyen grup 404, başka grubun alt grubu 400, alt grup tek başına grubunu bulur; Grupsuz + alt grup yok sayılır
+      ---
+      duration_ms: 4.744911
+      type: 'test'
+      location: '/dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:362:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"id":"cari-tahsilat","group":"Cari","title":"Cari Bazında Tahsilat","subtitle":"01.01.2026 – 31.12.2026 · Tüm cariler","headers":["Cari No","Cari","Nakit / Havale","Taksit Tahsilatı","Çek / Senet (alınan)","Önceden Ödenen (Açılış)","Toplam","İşlem","Son Tahsilat"],"types":["","","money","money","money","money","money","number",""],"rows":[["3","Ayla Kaya","","","900,00 TL","","900,00 TL","2","20.10.2026"],["2","Ali Kaya","","300,00 TL","","","300,00 TL","1","20.10.2026"],["1","Aslı Kaya","300,00 TL","","","","300,00 TL","2","20.10.2026"],["12","Excel Velisi","","","","300,00 TL","300,00 TL","1","20.10.2026"],["7","Bora Er","","70,00 TL","","","70,00 TL","1","20.10.2026"],["10","Nur Su","60,00 TL","","","","60,00 TL","1","20.10.2026"],["5","Arda Kaya","50,00 TL","","","","50,00 TL","1","19.10.2026"],["6","Deniz Kaya","40,00 TL","","","","40,00 TL","1","15.10.2026"],["14","Kemal Er","20,00 TL","","","","20,00 TL","1","20.10.2026"],["9","Pasif Kaya","10,00 TL","","","","10,00 TL","1","20.10.2026"]],"total":10,"footer":["TOPLAM","","480,00 TL","370,00 TL","900,00 TL","300,00 TL","2.050,00 TL","12",""],"footers":[["TOPLAM","","480,00 TL","370,00 TL","900,00 TL","300,00 TL","2.050,00 TL","12",""]],"summary":[["Cari","10"],["Nakit / Havale","480,00 TL"],["Taksit Tahsilatı","370,00 TL"],["Çek / Senet (alınan)","900,00 TL"],["Önceden Ödenen (Açılış)","300,00 TL"],["Toplam","2.050,00 TL"]],"tabs":null,"query":{}}
+        + actual - expected
+        
+          [
+        +   200,
+        +   undefined
+        -   404,
+        -   'group-missing'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 404
+        1: 'group-missing'
+      actual:
+        0: 200
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:364:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (d) PDF ve Excel ekranla aynı: yeni rapor ve süzgeçli üç rapor — satır sayısı, TOPLAM, alt başlıkta grup
+    not ok 15 - (d) PDF ve Excel ekranla aynı: yeni rapor ve süzgeçli üç rapor — satır sayısı, TOPLAM, alt başlıkta grup
+      ---
+      duration_ms: 4.165572
+      type: 'test'
+      location: '/dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:375:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        grup-tahsilat-gecikme from=2026-10-20&to=2026-10-20: 404 {"ok":false,"error":"Rapor bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        Object.must (file:///dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:51:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:379:22)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (e) silinen cari sayılmaz; Silinenler'den geri alınınca bugünkü grubunda (B) geri gelir
+    not ok 16 - (e) silinen cari sayılmaz; Silinenler'den geri alınınca bugünkü grubunda (B) geri gelir
+      ---
+      duration_ms: 1.907779
+      type: 'test'
+      location: '/dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:400:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        grup-tahsilat-gecikme from=2026-10-20&to=2026-10-20: 404 {"ok":false,"error":"Rapor bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        Object.must (file:///dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:51:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:401:20)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (e) iki şirket: 002'nin grubu ve tahsilatı 001'e karışmaz; 001'in grup kimliği 002'de 404
+    not ok 17 - (e) iki şirket: 002'nin grubu ve tahsilatı 001'e karışmaz; 001'in grup kimliği 002'de 404
+      ---
+      duration_ms: 420.354019
+      type: 'test'
+      location: '/dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:409:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        grup-tahsilat-gecikme from=2026-10-20&to=2026-10-20: 404 {"ok":false,"error":"Rapor bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        Object.must (file:///dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:51:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:416:18)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (e) yetkisiz: Finans Raporları yetkisi olmayan rol yeni raporu ve süzgeçli raporları göremez (403)
+    ok 18 - (e) yetkisiz: Finans Raporları yetkisi olmayan rol yeni raporu ve süzgeçli raporları göremez (403)
+      ---
+      duration_ms: 170.572023
+      type: 'test'
+      ...
+    1..18
+not ok 1 - Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor
+  ---
+  duration_ms: 2053.729294
+  type: 'suite'
+  location: '/dev/shm/mi2d-rk/eski/test/mi2d-grup-raporu-252.test.mjs:42:1'
+  failureType: 'subtestsFailed'
+  error: '16 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 18
+# suites 1
+# pass 2
+# fail 16
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2509.843638

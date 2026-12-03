@@ -155,7 +155,9 @@ export function transformMobile(kind, data) {
   if (kind === "reports") {
     const list = Array.isArray(data?.reports) ? data.reports : [];
     return {
-      reports: list.filter(report => REPORT_IDS.has(report.id)).map(({ id: reportId, group, title, description, params, preset, accountRequired }) => ({ id: reportId, group, title, description: description || "", params: params || [], preset: preset || "", accountRequired: accountRequired === true })),
+      // 2.5.2 Mİ-2 (d): masaüstünün Grup / Alt Grup süzgeci mobil sözleşmede yok (REPORT_PARAMS) — katalogda da gitmez; yoksa süzgeçsiz rapor (Geciken Taksitler)
+      // telefonda kendiliğinden açılmayı bırakırdı (client/mobil/app.js: params boşsa önizleme hemen yüklenir).
+      reports: list.filter(report => REPORT_IDS.has(report.id)).map(({ id: reportId, group, title, description, params, preset, accountRequired }) => ({ id: reportId, group, title, description: description || "", params: (params || []).filter(name => name !== "group" && name !== "subgroup"), preset: preset || "", accountRequired: accountRequired === true })),
       today: data?.today || "",
     };
   }
