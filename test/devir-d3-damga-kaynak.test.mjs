@@ -126,6 +126,9 @@ describe("D3 tur 5 — veri damgasının iz türü listesi (kaynak taraması)", 
       bank_plans: "banka planı — bank.plan.* izi",
       trash: "silme — kaynak tablonun satırı ve silme izi (… .deleted)",
       cheque_collections: "bankaya tahsile verme — çek / senet olayı (cheque_events sayılır) ve cheque.* / bank.* izi",
+      // 2.5.2 D4a TUR 4 — BİLEREK DEĞİŞTİ (BM-D4A2-AK-2 (e)): KDV devir açılışı (göç 58) devir TÜREVİ — tabloyu yalnız yıl sonu devrinin uygulayıcısı (server/lib/devir/) yazar,
+      // kullanıcının hiçbir yolu yazmaz / değiştirmez (kaynak taraması test/devir-d4a4-kilit-istisna.test.mjs); ön izleme ile uygulama arasında veri değişimi olamaz.
+      vat_openings: "devir TÜREVİ — yalnız devir uygulayıcısı yazar (kaynak taraması devir-d4a4-kilit-istisna); kullanıcı yolu yok",
     };
     const classes = reader.DEVIR_TABLE_CLASSES;
     const uncovered = Object.entries(classes).filter(([, spec]) => spec.sinif === "B" || spec.sinif === "A").map(([table]) => table).filter(table => !counted.has(table) && !covered[table]);

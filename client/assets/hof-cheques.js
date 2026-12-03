@@ -234,7 +234,7 @@
         ${fact("Ciro edilen", accountLink(cheque.endorseAccountId, cheque.endorseAccountName))}
         ${fact("Bankada Tahsilde", held ? `${esc(held.bankLabel)} · ${esc(HOF.formatDate(held.givenDate))}${held.eventNo ? ` · ${esc(held.eventNo)}` : ""}` : "")}
         ${fact("Son durum tarihi", cheque.status === "portfolio" || cheque.status === "pending" ? "" : esc(HOF.formatDate(cheque.statusDate)))}
-        ${fact("Fatura", cheque.invoiceId && HOF.can("invoices.view") ? `<a href="#" data-open-invoice="${esc(cheque.invoiceId)}" title="Bu evrak faturanın ödemesidir; faturayı iptal etmeden silinmez">${esc(cheque.invoiceNumber || "Faturayı Aç")}</a>` : "")}
+        ${fact("Fatura", cheque.invoiceArchive ? `<span data-chq-invoice-archive title="Bu evrağın faturası devredilmiş yılda (arşivde); evrak faturanın parçası olduğu için silinemez">${esc(cheque.invoiceArchive.label)}</span>` : cheque.invoiceId && HOF.can("invoices.view") ? `<a href="#" data-open-invoice="${esc(cheque.invoiceId)}" title="Bu evrak faturanın ödemesidir; faturayı iptal etmeden silinmez">${esc(cheque.invoiceNumber || "Faturayı Aç")}</a>` : "")}
         ${fact("Kapatılacak Fatura", bondHtml(cheque))}
         ${fact("Açıklama", esc(cheque.note))}
       </dl>

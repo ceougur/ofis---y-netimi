@@ -1,0 +1,21 @@
+// D4a TUR 4 tanı: yeni yılda invoice:cheque ve cheque:collections kırmızılarının kaynağı (salt okunur).
+import { DatabaseSync } from "node:sqlite";
+const [ny, ar] = process.argv.slice(2);
+const db = new DatabaseSync(ny, { readOnly: true });
+const arc = ar ? new DatabaseSync(ar, { readOnly: true }) : null;
+const stray = db.prepare("SELECT c.id, c.invoice_id, c.status, c.due_date, c.amount, i.id AS inv, i.status AS invStatus FROM cheques c LEFT JOIN invoices i ON i.id = c.invoice_id WHERE c.invoice_id <> '' AND c.deleted_at IS NULL AND (i.id IS NULL OR i.status <> 'issued')").all();
+console.log("invoice:cheque toplam", stray.length);
+for (const r of stray.slice(0, 6)) {
+  const inArc = arc?.prepare("SELECT id, status, issue_date, number, kind FROM invoices WHERE id = ?").get(r.invoice_id);
+  console.log(JSON.stringify({ ...r, arsivde: inArc || null }));
+}
+const statusSummary = {};
+for (const r of stray) { const k = `${r.status}|fatura ${r.inv ? r.invStatus : "yok"}`; statusSummary[k] = (statusSummary[k] || 0) + 1; }
+console.log("dağılım", JSON.stringify(statusSummary));
+const cols = db.prepare("PRAGMA table_info(cheque_collections)").all().map(c => c.name);
+console.log("cheque_collections sütunları", cols.join(","));
+const coll = db.prepare("SELECT * FROM cheque_collections").all();
+const byStatus = {};
+for (const r of coll) { const k = `${r.status}|${r.deposited_date || r.date || ""}`.slice(0, 20); byStatus[r.status] = (byStatus[r.status] || 0) + 1; }
+console.log("tahsil kayıtları", coll.length, JSON.stringify(byStatus));
+for (const r of coll.filter(r => r.status !== "open" && r.status !== "active").slice(0, 3)) console.log(JSON.stringify(r).slice(0, 600));

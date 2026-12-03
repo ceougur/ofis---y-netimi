@@ -1,0 +1,55 @@
+{
+ "label": "yeni",
+ "errors": [],
+ "kartlar": [
+  {
+   "kind": "kapanmis-fatura",
+   "id": "cheque-8911842d-a5aa-47c7-ac65-a06b7b2b347d~3",
+   "invoiceId": "",
+   "metin": "Arşiv 2026 · Fatura No A11-10-3",
+   "title": "Bu evrağın faturası devredilmiş yılda (arşivde); evrak faturanın parçası olduğu için silinemez",
+   "stil": {
+    "fontFamily": "\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+    "fontSize": "13.5px",
+    "fontWeight": "650",
+    "lineHeight": "18.225px",
+    "color": "rgb(20, 43, 37)"
+   },
+   "komsuMetin": "Tedarikçi 10 T11",
+   "komsuStil": {
+    "fontFamily": "\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+    "fontSize": "13.5px",
+    "fontWeight": "650",
+    "lineHeight": "18.225px",
+    "color": "rgb(20, 43, 37)"
+   },
+   "notlar": [],
+   "silDugmesi": false
+  },
+  {
+   "kind": "acik-kalem",
+   "id": "cheque-a87c7e41-9ebf-47eb-952b-c27e38861bf7~3",
+   "invoiceId": "devir-2026-kalem-inv:invoice-8978bc0f-d90e-4019-86c3-3697fcd4bbc7~3",
+   "metin": "Arşiv 2026 · Fatura No A11-36-3",
+   "title": "Bu evrağın faturası devredilmiş yılda (arşivde); evrak faturanın parçası olduğu için silinemez",
+   "stil": {
+    "fontFamily": "\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+    "fontSize": "13.5px",
+    "fontWeight": "650",
+    "lineHeight": "18.225px",
+    "color": "rgb(20, 43, 37)"
+   },
+   "komsuMetin": "Tedarikçi 10 T11",
+   "komsuStil": {
+    "fontFamily": "\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+    "fontSize": "13.5px",
+    "fontWeight": "650",
+    "lineHeight": "18.225px",
+    "color": "rgb(20, 43, 37)"
+   },
+   "notlar": [],
+   "silDugmesi": false
+  }
+ ],
+ "gorunenSatir": 300
+}

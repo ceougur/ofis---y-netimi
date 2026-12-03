@@ -1785,6 +1785,55 @@ export const MIGRATIONS = [
       });
     },
   },
+  {
+    version: 58,
+    name: "v2.5.2 D4a G-3 KDV açılışının dönem boyutu (vat_openings; yalnız ekleyici)",
+    up(store) {
+      // 2.5.2 D4a tur 2 (G-3, B-4; d4a2-tasarim.md §2): devrin yeni yıl dosyasına yazdığı vergi açılışı (190 / 191 / 193 / 360 / 391) — hesap × dönem (191: KDV İndirim Dönemi,
+      // 391: belge ayı; öbürlerinde boş). Faturalar ve mahsup kayıtları ≤K budandığı için KDV Özeti / Ocak mahsubu dönem kırılımını buradan okur; tutar kuruş (borç artı). Satırı
+      // yalnız devir uygulayıcısı yazar (devir_run dolu); bir sonraki devirde ≤K budanır (plan sınıfı B). Var olan dosyada boş tablo. Eşgüçlü.
+      store.raw("migration.v58", () => {
+        store.exec(`
+          CREATE TABLE IF NOT EXISTS vat_openings (
+            id TEXT PRIMARY KEY,
+            account TEXT NOT NULL,
+            period TEXT NOT NULL DEFAULT '',
+            minor INTEGER NOT NULL,
+            date TEXT NOT NULL,
+            devir_run TEXT NOT NULL DEFAULT '',
+            created_at TEXT NOT NULL
+          );
+          CREATE INDEX IF NOT EXISTS idx_vat_openings_account ON vat_openings(account, period);
+        `);
+      });
+    },
+  },
+  {
+    version: 59,
+    name: "v2.5.2 D4a G-4 arşiv başvurusu (archive_refs; yalnız ekleyici)",
+    up(store) {
+      // 2.5.2 D4a tur 2 (G-4; tasarım §4.3 "tek ek tablo birçok tabloya sütun eklemekten güvenli"; d4a2-tasarim.md §2): yeni yıldaki bir satırın ≤K kapanmış belgeye bağı devirde
+      // boşaltılır ('' — açık kalem değil); bağın arşivdeki karşılığı (yıl, belge no / tarihi, arşivdeki kimlik) burada kalır — ekran "Arşiv 2026 · Fatura No …" diye gösterir, bağ
+      // sessizce kopmaz (B1). Satırı yalnız devir uygulayıcısı yazar; tablo dokunulmazdır (plan sınıfı D). Var olan dosyada boş tablo. Eşgüçlü.
+      store.raw("migration.v59", () => {
+        store.exec(`
+          CREATE TABLE IF NOT EXISTS archive_refs (
+            id TEXT PRIMARY KEY,
+            devir_run TEXT NOT NULL,
+            src_table TEXT NOT NULL,
+            src_id TEXT NOT NULL,
+            field TEXT NOT NULL,
+            year TEXT NOT NULL,
+            doc_no TEXT NOT NULL DEFAULT '',
+            doc_date TEXT NOT NULL DEFAULT '',
+            archive_id TEXT NOT NULL DEFAULT '',
+            created_at TEXT NOT NULL
+          );
+          CREATE INDEX IF NOT EXISTS idx_archive_refs_src ON archive_refs(src_table, src_id);
+        `);
+      });
+    },
+  },
 ];
 /** Excel / Sheets "Açılış portföyü" evrakının ilk olay notu (routes/cheques.mjs OPENING_PORTFOLIO_NOTE ile AYNI metin; göç 49). */
 const OPENING_PORTFOLIO_NOTE = "Açılış portföyü (Excel/Sheets)";

@@ -337,6 +337,8 @@ export function registerCashRoutes(router, context) {
     }
     context.period?.assertOpen(existing.date, "Kasa açılışı");
     if (existing.date === entry.date && Math.abs(roundMoney(existing.amount) - entry.amount) < 0.005) return ok(res, { id: existing.id, created: false, unchanged: true, opening: { ...entry, id: existing.id } });
+    // 2.5.2 D4a tur 2 (BM-DKDV (1); eksik yol): Kasa → Açılış Bakiyesi formu (değişiklik varsa) devrin yazdığı kasa açılışını (is_opening + devir_run) değiştiremez — DEVİR NEDEN DURDU düzeni.
+    assertNotDevirRow({ devirRun: devirRunOf(store, "cash_entries", existing.id) }, { what: "Kasa açılış bakiyesi", date: existing.date, amountMinor: Math.round(roundMoney(existing.amount) * 100) });
     // BİRLEŞİK TUR 3 (YAN-A): form açıldıktan sonra açılış değiştiyse (ya da form açılışsızken açıldıysa) 409 — Kasa "Uyar" sorusundan ÖNCE (eskimiş formla önce
     // yanıltıcı Kasa sorusu, sonra kilit iletisi çıkmasın). "Değişiklik yok" kısa yolu önce: gövde güncel açılışla aynıysa hiçbir şey yazılmaz (yinelenen istek de
     // buraya düşer).

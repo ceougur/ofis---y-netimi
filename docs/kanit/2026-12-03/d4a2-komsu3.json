@@ -1,0 +1,38 @@
+{
+  "ad": "d4a2-komsu3",
+  "komut": "node --test --test-concurrency=2 test/devir-d4a1-taban.test.mjs test/devir-d4a1-modul.test.mjs test/devir-d4a1-uzman.test.mjs test/devir-d3-kart-tarihi.test.mjs test/donem-213.test.mjs test/plans.test.mjs test/plan-transfer.test.mjs test/tablodan-aktar-244.test.mjs test/cheques-overview.test.mjs test/iz1-kasa-acilis.test.mjs test/kasa-acilis-once-250.test.mjs test/cari-vade-245.test.mjs test/acilis-eslestirme-250.test.mjs test/donmus-defter-kilit-ucu-250.test.mjs test/koruma-taban-ailesi-250.test.mjs test/kilit-s-kd2-3-251.test.mjs test/cari-tur-222.test.mjs test/accounts-stock.test.mjs test/yaslandirma-carisiz-evrak-250.test.mjs",
+  "commit": "8648a6b7d8a00d8b49763edc44db345cf8cd8990",
+  "dal": "worktree-agent-a9ac31697e999aa8d",
+  "kirli": 5,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T02:52:53.043Z",
+  "sure_sn": 67.9,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 260,
+    "gecen": 259,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4a tur 1 — devirli dosyada çek / senet, stok, taksit kartı; DEVİRLİ = DEVİRSİZ › ÖLÇÜM — kâhin okuması (3) cari türü: arşivde hareketi olan carinin türü yeni yılda (kilit K) değişebiliyor mu?",
+      "konum": "test/devir-d4a1-modul.test.mjs:173:3",
+      "hata": "devirli (ölçüm — bugünkü davranış): 409 {\"ok\":false,\"error\":\"Yalnız Hareketli Cari carisinin 2026 yılından devreden açılış bakiyesi var (yıl sonu devri); türü Müşteri olarak devredildi. Tür Tedarikçi olursa devreden bakiye ana defterde başk · 409 !== 200 (beklenen 200, gelen 409)"
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a2/kanit/2026-12-03/d4a2-komsu3.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a9ac31697e999aa8d",
+  "ham_cikti_sha256": "9581f7e347876a95b2bf29ecfc8e4cb162fc3cd9b98536aa693ef3ee8f03ff91",
+  "ham_cikti_bayt": 113008
+}

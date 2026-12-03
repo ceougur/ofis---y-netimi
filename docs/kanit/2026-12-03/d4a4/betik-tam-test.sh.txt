@@ -1,0 +1,16 @@
+#!/bin/bash
+# D4a TUR 4 — tam npm test (package.json "test" ile AYNI dosya kümesi: test/**/*.test.mjs), sıralı liste dörde bölünür, her parça --test-concurrency=1, UTC.
+# Kullanım: bash tam-test.sh [parça no...]   (parçalar 1..4; tam npm test kilidi + ölçüm kilidi paylaşımlı)
+cd /home/user/ofis---y-netimi/.claude/worktrees/agent-a5fbefeee124cef9b || exit 1
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+mapfile -t ALL < <(find test -name '*.test.mjs' -not -path '*/node_modules/*' | LC_ALL=C sort)
+N=${#ALL[@]}
+Q=$(( (N + 3) / 4 ))
+echo "toplam dosya $N · parça başı $Q · $(git rev-parse --short HEAD)"
+for p in "${@:-1 2 3 4}"; do
+  for k in $p; do
+    F=("${ALL[@]:$(( (k - 1) * Q )):$Q}")
+    printf '%s\n' "${F[@]}" > $S/d4a4/tam-parca-$k.txt
+    TZ=UTC HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=$S/d4a4/kanit timeout -k 5 2700 flock -s -w 3600 $S/olcum.lock node tools/kanit.mjs kos d4a4-tam-$k -- node --disable-warning=ExperimentalWarning --test --test-concurrency=1 "${F[@]}" 2>&1 | grep "^\[kanit\]"
+  done
+done

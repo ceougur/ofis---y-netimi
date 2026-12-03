@@ -1,0 +1,14 @@
+mizan: [["102",700],["108",300],["120",500]]
+devirsiz kart Havale Müşterisi {"debit":1000,"credit":700,"balance":300,"collected":700,"planTotal":0,"planRemaining":0,"overdue":0,"overdueCount":0,"overdueInstallments":0,"overdueDebt":300,"overdueDebtCount":1,"overdueSince":"2026-09-01","doubtfulQueue":0,"promiseUntil":"","promiseActive":false}
+devirsiz kart POS Müşterisi {"debit":500,"credit":300,"balance":200,"collected":300,"planTotal":0,"planRemaining":0,"overdue":0,"overdueCount":0,"overdueInstallments":0,"overdueDebt":200,"overdueDebtCount":1,"overdueSince":"2026-09-01","doubtfulQueue":0,"promiseUntil":"","promiseActive":false}
+kuru koşu durumu: done
+KIRMIZI devirli-devirsiz {"farklar":[{"anahtar":"102|102.00|","hesap":"102","beklenenMinor":70000,"bulunanMinor":0,"farkMinor":-70000},{"anahtar":"108|108.00|","hesap":"108","beklenenMinor":30000,"bulunanMinor":0,"farkMinor":-30000}],"adet":2}
+KIRMIZI devirli-devirsiz-bekleyen {"farklar":[{"anahtar":"519||","hesap":"519","beklenenMinor":0,"bulunanMinor":100000,"farkMinor":100000}],"adet":1}
+takas başlatma: 200 {"id":"uygula-ba3c8d9e-dfe3-437f-9e3a-e557032fed0f","company":"sirket-001","cutoff":"2026-12-31","option":"borc-alacak","mode":"takas","state":"running","asama":"basladi","runId":"devir-2026-51d21e7f","startedAt":"2027-01-05T07:00:00.000Z","finishedAt":"","yedek":"","canli":{"once":"","sonra":"","ayni":null}}
+takas: done
+cari satırları: [{"kind":"debt","amount":300,"date":"2027-01-01","note":"Devir — Borç Toplamı","devir_run":"devir-2026-51d21e7f"},{"kind":"credit","amount":300,"date":"2027-01-01","note":"Devir — Alacak Toplamı","devir_run":"devir-2026-51d21e7f"},{"kind":"debt","amount":200,"date":"2027-01-01","note":"Devir: Borç Yaz (01.09.2026)","devir_run":"devir-2026-51d21e7f"},{"kind":"debt","amount":700,"date":"2027-01-01","note":"Devir — Borç Toplamı","devir_run":"devir-2026-51d21e7f"},{"kind":"credit","amount":700,"date":"2027-01-01","note":"Devir — Alacak Toplamı","devir_run":"devir-2026-51d21e7f"},{"kind":"debt","amount":300,"date":"2027-01-01","note":"Devir: Borç Yaz (01.09.2026)","devir_run":"devir-2026-51d21e7f"}]
+şüpheli: []
+ledger anahtarları: trial,reconciliation,entryCount
+mizan (yeni yıl): [["120",500],["519",1000]]
+cari kartı account-71361a53-a25c-4075-8928-97ce304762ad {"debit":500,"credit":300,"balance":200,"collected":0,"planTotal":0,"planRemaining":0,"overdue":0,"overdueCount":0,"overdueInstallments":0,"overdueDebt":200,"overdueDebtCount":1,"overdueSince":"2026-09-01","doubtfulQueue":0,"promiseUntil":"","promiseActive":false}
+cari kartı account-c27d754e-4426-4fbe-9135-e82279e8d6ca {"debit":1000,"credit":700,"balance":300,"collected":0,"planTotal":0,"planRemaining":0,"overdue":0,"overdueCount":0,"overdueInstallments":0,"overdueDebt":300,"overdueDebtCount":1,"overdueSince":"2026-09-01","doubtfulQueue":0,"promiseUntil":"","promiseActive":false}

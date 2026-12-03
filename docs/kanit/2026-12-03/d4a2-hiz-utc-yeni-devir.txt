@@ -1,0 +1,141 @@
+HIZ · parça devir · YENİ · TZ UTC · kod /home/user/ofis---y-netimi/.claude/worktrees/agent-a245425ecbcc342bd @ eda45392f · nproc 4 · başta 1.19 1.30 1.46 1/143 16398  · 05:39:59
+{
+ "K": "2025-12-31",
+ "today": "2026-10-10",
+ "sirket": "001",
+ "yukBasta": "1.19 1.30 1.46 1/150 16408",
+ "yukSonda": "1.26 1.30 1.44 1/153 16565",
+ "acilisMs": 23482,
+ "toplamDevirMs": 50147,
+ "durum": "done",
+ "nedenler": [],
+ "uyarilar": [
+  "Program Yeniden Başlatılacak"
+ ],
+ "takas": {
+  "yontem": "yeniden-baslatma",
+  "adimlar": [
+   {
+    "ad": "arsiv",
+    "deneme": 1
+   }
+  ],
+  "canliKopyaIleAyni": null
+ },
+ "isParcacigiSureleri": {
+  "kopya": 801,
+  "plan": 17073,
+  "arsiv": 7839,
+  "yeni-yil": 3319,
+  "degismez": 17495
+ },
+ "asamalar": [
+  {
+   "asama": "on-izleme",
+   "ms": 15893,
+   "olayDongusuEnCokMs": 107,
+   "p99Ms": 12
+  },
+  {
+   "asama": "baslat",
+   "ms": 507,
+   "olayDongusuEnCokMs": 108,
+   "p99Ms": 108
+  },
+  {
+   "asama": "kip",
+   "ms": 1002,
+   "olayDongusuEnCokMs": 13,
+   "p99Ms": 13
+  },
+  {
+   "asama": "yedek",
+   "ms": 0,
+   "olayDongusuEnCokMs": 0,
+   "p99Ms": 0
+  },
+  {
+   "asama": "alan",
+   "ms": 1004,
+   "olayDongusuEnCokMs": 13,
+   "p99Ms": 11
+  },
+  {
+   "asama": "kopya",
+   "ms": 17073,
+   "olayDongusuEnCokMs": 89,
+   "p99Ms": 12
+  },
+  {
+   "asama": "plan",
+   "ms": 7839,
+   "olayDongusuEnCokMs": 13,
+   "p99Ms": 11
+  },
+  {
+   "asama": "arsiv",
+   "ms": 3319,
+   "olayDongusuEnCokMs": 11,
+   "p99Ms": 11
+  },
+  {
+   "asama": "yeni-yil",
+   "ms": 17495,
+   "olayDongusuEnCokMs": 59,
+   "p99Ms": 12
+  },
+  {
+   "asama": "degismez",
+   "ms": 1325,
+   "olayDongusuEnCokMs": 44,
+   "p99Ms": 34
+  },
+  {
+   "asama": "takas-kapat",
+   "ms": 2,
+   "olayDongusuEnCokMs": 0,
+   "p99Ms": 0
+  },
+  {
+   "asama": "takas-hazirlik",
+   "ms": 0,
+   "olayDongusuEnCokMs": 0,
+   "p99Ms": 0
+  },
+  {
+   "asama": "takas-sahipsiz",
+   "ms": 0,
+   "olayDongusuEnCokMs": 0,
+   "p99Ms": 0
+  },
+  {
+   "asama": "takas-arsiv",
+   "ms": 6,
+   "olayDongusuEnCokMs": 0,
+   "p99Ms": 0
+  },
+  {
+   "asama": "takas-kayit",
+   "ms": 5,
+   "olayDongusuEnCokMs": 0,
+   "p99Ms": 0
+  },
+  {
+   "asama": "takas-rapor",
+   "ms": 569,
+   "olayDongusuEnCokMs": 16,
+   "p99Ms": 12
+  },
+  {
+   "asama": "yeniden-acilis",
+   "ms": 0,
+   "olayDongusuEnCokMs": 0,
+   "p99Ms": 0
+  }
+ ],
+ "dosyaBoylari": {
+  "arsiv": 272928768,
+  "yeniYil": 257941504
+ }
+}
+çıkış 0 · sonda 1.26 1.30 1.44 1/143 16567 · bitti 05:41:29

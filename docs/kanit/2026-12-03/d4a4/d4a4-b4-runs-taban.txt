@@ -1,0 +1,7 @@
+başlangıç kapsamı "" lockB 2026-05-14 kilit önce 2026-10-05
+koşular önce [{"no":1,"kind":"freeze","state":"pending","from_date":"","through":"2026-10-05","rule_version":"2.4.9","reason":"migration"}]
+bekleyen [{"no":1,"kind":"freeze","state":"abandoned","from_date":"","through":"2026-10-05","rule_version":"2.4.9","reason":"migration"},{"no":2,"kind":"freeze","state":"pending","from_date":"","through":"2026-05-14","rule_version":"2.4.9","reason":"migration"}]
+sonuç {"running":false,"phase":"tamam","done":474,"total":474,"run":2,"error":"","coverage":"2026-05-14","cleanup":{"running":false,"removed":0}}
+canlı 216 donmuş 216 yalnız canlı 80 yalnız donmuş 80
+["cash:cash-817a45b2-6565-467b-9bc7-3d6ef3a05654","2025-07-04",[["100","","",56357,0],["649","","",0,56357]]]
+["account:aentry-ca99f56a-973a-400d-83e0-a3ebaccb29f2","2025-07-04",[["120","","account-6f6c0fa8-f335-4d23-ab86-5952c16e327b",350000,0],["500","","",0,350000]]]

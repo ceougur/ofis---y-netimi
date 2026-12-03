@@ -1,0 +1,98 @@
+TAP version 13
+# (node:1981) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 5 — S-DKDV-1 = B: Açılış Eşleştirme ile 590'a yazılan tutar yılın kârının parçası; devir denetimi dönem sonucunu bu açılışla birlikte karşılaştırır
+    # Subtest: ön koşul (devirsiz): 590 = 10.000,00 alacak, 602 = 12.373,00 alacak, 500 = 40.000,00 alacak, 519 = 0; Mutabakat yeşil
+    ok 1 - ön koşul (devirsiz): 590 = 10.000,00 alacak, 602 = 12.373,00 alacak, 500 = 40.000,00 alacak, 519 = 0; Mutabakat yeşil
+      ---
+      duration_ms: 18.031556
+      type: 'test'
+      ...
+    # Subtest: kuru koşu durmaz ve bütün değişmezleri yeşil (tabanda: 'arsiv-donem-sonucu' beklenen −1.237.300 bulunan −2.237.300 kuruş)
+    not ok 2 - kuru koşu durmaz ve bütün değişmezleri yeşil (tabanda: 'arsiv-donem-sonucu' beklenen −1.237.300 bulunan −2.237.300 kuruş)
+      ---
+      duration_ms: 1.167067
+      type: 'test'
+      location: '/dev/shm/d4a5d-eski/test/devir-d4a5-donem-sonucu.test.mjs:67:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + [
+        +   {
+        +     ayrinti: {
+        +       beklenenMinor: -1237300,
+        +       bulunanMinor: -2237300
+        +     },
+        +     kod: 'arsiv-donem-sonucu'
+        +   }
+        + ]
+        - []
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+        0:
+          kod: 'arsiv-donem-sonucu'
+          ayrinti:
+            beklenenMinor: -1237300
+            bulunanMinor: -2237300
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a5d-eski/test/devir-d4a5-donem-sonucu.test.mjs:69:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: takaslı devir biter; yeni yılda 590 açılışı 22.373,00 alacak (eşleştirme 10.000 + dönem sonucu 12.373), 602 yok; öbür bilanço hesapları devirsizle aynı; Mutabakat yeşil
+    not ok 3 - takaslı devir biter; yeni yılda 590 açılışı 22.373,00 alacak (eşleştirme 10.000 + dönem sonucu 12.373), 602 yok; öbür bilanço hesapları devirsizle aynı; Mutabakat yeşil
+      ---
+      duration_ms: 0.359763
+      type: 'test'
+      location: '/dev/shm/d4a5d-eski/test/devir-d4a5-donem-sonucu.test.mjs:75:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Hazırlanan kopyalarda devrin denetimi tutmadı: Arşiv 590 / 591 = Planın Dönem Sonucu.","neden":"Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı.","neYapmali":["Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın.","Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin.","Sorun sürerse Devir Raporu'nu destek ekibine iletin."],"nereye":{"ekran":"Yönetim › Sistem › Mutabakat Testi","hedef":"admin:integrity"},"git":{"ekran":"Yönetim › Sistem › Mutabakat Testi","hedef":"admin:integrity"},"metin":"Hazırlanan kopyalarda devrin denetimi tutmadı: Arşiv 590 / 591 = Planın Dönem Sonucu. Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı. Yapılacaklar: (1) Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın. (2) Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin. (3) Sorun sürerse Devir Raporu'nu destek ekibine iletin. Gidilecek yer: Yönetim › Sistem › Mutabakat Testi. Verileriniz değişmedi; hazırlanan kopyalar silindi.","guvence":"Verileriniz değişmedi; hazırlanan kopyalar silindi."}]
+        
+        'stopped' !== 'done'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'done'
+      actual: 'stopped'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a5d-eski/test/devir-d4a5-donem-sonucu.test.mjs:77:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 1 - D4a TUR 5 — S-DKDV-1 = B: Açılış Eşleştirme ile 590'a yazılan tutar yılın kârının parçası; devir denetimi dönem sonucunu bu açılışla birlikte karşılaştırır
+  ---
+  duration_ms: 2542.244417
+  type: 'suite'
+  location: '/dev/shm/d4a5d-eski/test/devir-d4a5-donem-sonucu.test.mjs:37:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 3
+# suites 1
+# pass 1
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2996.670402
+
+[kanit] başarısız testler (2):
+  ✖ D4a TUR 5 — S-DKDV-1 = B: Açılış Eşleştirme ile 590'a yazılan tutar yılın kârının parçası; devir denetimi dönem sonucunu bu açılışla birlikte karşılaştırır › kuru koşu durmaz ve bütün değişmezleri yeşil (tabanda: 'arsiv-donem-sonucu' beklenen −1.237.300 bulunan −2.237.300 kuruş) [test/devir-d4a5-donem-sonucu.test.mjs:67:3] — Expected values to be strictly deep-equal: · + actual - expected · + [ (beklenen , gelen )
+  ✖ D4a TUR 5 — S-DKDV-1 = B: Açılış Eşleştirme ile 590'a yazılan tutar yılın kârının parçası; devir denetimi dönem sonucunu bu açılışla birlikte karşılaştırır › takaslı devir biter; yeni yılda 590 açılışı 22.373,00 alacak (eşleştirme 10.000 + dönem sonucu 12.373), 602 yok; öbür bilanço hesapları devirsizle aynı; Mutabakat yeşil [test/devir-d4a5-donem-sonucu.test.mjs:75:3] — [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Hazırlanan kopyalarda devrin denetimi tutmadı: Arşiv 590 / 591 = Planın Dönem Sonucu.","neden":"Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı.","neYapmali":["Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın.","Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin.","Sorun sürerse Devir Raporu'nu destek ekibine iletin."],"nereye":{"ekran":"Yönetim › Sistem › Mutabakat Testi","hedef":"admin:integrity"},"git":{"ekran":"Yönetim › Sistem › Mutabakat Testi","hedef":"admin:integrity"},"metin":"Hazırlanan kopyalarda devrin denetimi tutmadı: Arşiv 590 / 591 = Planın Dönem Sonucu. Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı. Yapılacaklar: (1) Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın. (2) Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin. (3) Sorun sürerse Devir Raporu'nu destek ekibine iletin. Gidilecek yer: Yönetim › Sistem › Mutabakat Testi. Verileriniz değişmedi; hazırlanan kopyalar silindi.","guvence":"Verileriniz değişmedi; hazırlanan kopyalar silindi."}] · 'stopped' !== 'done' (beklenen done, gelen stopped)
+
+[kanit] d4a5d-donem-taban-UTC: BAŞARISIZ (çıkış 1; 2 başarısız, 0 iptal) · çıkış 1 · 1/3 geçti, 2 başarısız, 0 iptal, 0 atlanan · commit 7da7250 +2 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4

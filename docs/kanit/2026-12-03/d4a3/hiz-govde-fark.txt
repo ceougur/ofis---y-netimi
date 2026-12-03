@@ -1,0 +1,12 @@
+== utc Takvim_dues_.json
+.generatedAt: 2027-01-10T09:00:28.329Z / 2027-01-10T09:00:30.492Z
+== utc defter_bütünlüğü_opening_519_.json
+.checks[25].parts.devirCheques: yalnız yeni
+.checks[25].parts.vat: yalnız yeni
+.durationMs: 7830 / 7427
+== ist Takvim_dues_.json
+.generatedAt: 2027-01-10T09:00:36.151Z / 2027-01-10T09:00:32.664Z
+== ist defter_bütünlüğü_opening_519_.json
+.checks[25].parts.devirCheques: yalnız yeni
+.checks[25].parts.vat: yalnız yeni
+.durationMs: 7899 / 8100

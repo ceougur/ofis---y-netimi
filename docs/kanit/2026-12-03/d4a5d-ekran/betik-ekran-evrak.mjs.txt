@@ -1,0 +1,94 @@
+// D4a TUR 5 — İş 3 ekran görüntüsü: devirli 100 bin verinin KOPYASINDA evrak kartı (Fatura satırı "Arşiv 2026 · Fatura No …", kilit notu) + ders 57 stil karşılaştırması.
+// Kullanım: OLCUM_PAROLA=… PLAYWRIGHT_BROWSERS_PATH=… node ekran-evrak.mjs <kod kökü> <veri kopyası> <çıktı klasörü> <etiket>
+import fs from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+
+process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+const [root, dir, out, label] = process.argv.slice(2);
+const PASS = process.env.OLCUM_PAROLA;
+const imp = rel => import(pathToFileURL(path.join(root, rel)).href);
+const { createApp } = await imp("server/app.mjs");
+const { chromium } = await import(pathToFileURL(path.join(root, "node_modules", "playwright", "index.mjs")).href);
+fs.mkdirSync(out, { recursive: true });
+const app = createApp({
+  dataDir: path.join(dir, "data"), backupDir: path.join(dir, "backups"), logLevel: "silent", scheduleBackups: false,
+  env: { HUKUK_ADMIN_PASSWORD: PASS, HUKUK_DATASET_AUTOSYNC: "0" }, license: { enforce: false, machineId: "0123456789abcdef0123456789abcdef" },
+  startLicenseTimers: false, integrityScan: false, analysisWorker: false, now: "2027-01-10T12:00:00+03:00", moneyStrict: false,
+});
+const { port } = await app.listen(0, "127.0.0.1");
+const BASE = `http://127.0.0.1:${port}`;
+const store = app.store;
+const browser = await chromium.launch();
+const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: "en-US" });
+await context.addInitScript(() => {
+  document.addEventListener("DOMContentLoaded", () => document.head.appendChild(Object.assign(document.createElement("style"), { textContent: "#hof-license-bar,.hof-license-notice{display:none!important}" })));
+});
+const page = await context.newPage();
+const errors = [];
+page.on("pageerror", error => errors.push(String(error.message)));
+const modal = ".hof-modal-backdrop.is-visible";
+const result = { label, errors, kartlar: [] };
+try {
+  await page.goto(`${BASE}/`);
+  await page.fill("#hof-auth input[name=username]", "admin");
+  await page.fill("#hof-auth input[name=password]", PASS);
+  await Promise.all([page.waitForEvent("load"), page.click('#hof-auth button[type="submit"]')]);
+  await page.waitForSelector("#hof-sidecard [data-action=cheques]", { timeout: 120000 });
+  await page.waitForTimeout(1500);
+  await page.click("#hof-sidecard [data-action=cheques]");
+  await page.waitForSelector(`${modal} tr[data-cheque]`, { timeout: 120000 });
+  await page.waitForTimeout(800);
+  const visible = await page.$$eval(`${modal} tr[data-cheque]`, rows => rows.map(row => row.getAttribute("data-cheque")));
+  const refs = new Set(store.all("SELECT src_id AS id FROM archive_refs WHERE src_table = 'cheques' AND field = 'invoice_id'").map(row => row.id));
+  const pick = [];
+  const closed = visible.find(id => refs.has(id) && store.get("SELECT invoice_id AS inv FROM cheques WHERE id = ?", id)?.inv === "");
+  const kalem = visible.find(id => refs.has(id) && /^devir-/.test(store.get("SELECT invoice_id AS inv FROM cheques WHERE id = ?", id)?.inv || ""));
+  if (closed) pick.push(["kapanmis-fatura", closed]);
+  if (kalem) pick.push(["acik-kalem", kalem]);
+  if (!pick.length && visible.length) pick.push(["ilk-satir", visible[0]]);
+  result.gorunenSatir = visible.length;
+  await page.screenshot({ path: path.join(out, `${label}-00-evrak-listesi.png`) });
+  for (const [kind, id] of pick) {
+    await page.click(`${modal} tr[data-cheque="${id}"]`);
+    await page.waitForSelector(`${modal} .hof-chq-actions`, { timeout: 60000 });
+    await page.waitForTimeout(500);
+    await page.screenshot({ path: path.join(out, `${label}-${kind}-evrak-karti.png`) });
+    const info = await page.evaluate(sel => {
+      const root = document.querySelector(sel);
+      const arch = root?.querySelector("[data-chq-invoice-archive]");
+      const styleOf = node => {
+        if (!node) return null;
+        const s = getComputedStyle(node);
+        return { fontFamily: s.fontFamily, fontSize: s.fontSize, fontWeight: s.fontWeight, lineHeight: s.lineHeight, color: s.color };
+      };
+      // Komşu: aynı tanım listesinin bir önceki / sonraki değer hücresi.
+      const cell = arch?.closest("dd");
+      const row = cell?.parentElement;
+      const sib = row?.previousElementSibling?.querySelector("dd") || row?.nextElementSibling?.querySelector("dd") || null;
+      return {
+        metin: arch ? arch.textContent.trim() : null,
+        title: arch ? arch.getAttribute("title") : null,
+        stil: styleOf(arch),
+        komsuMetin: sib ? sib.textContent.trim().slice(0, 80) : null,
+        komsuStil: styleOf(sib),
+        notlar: [...(root?.querySelectorAll(".hof-chq-note, .hof-note, [data-chq-lock], .hof-plan-note") || [])].map(n => n.textContent.trim().slice(0, 400)),
+        silDugmesi: Boolean(root?.querySelector('[data-act="delete"]:not([disabled])')),
+      };
+    }, modal);
+    result.kartlar.push({ kind, id, invoiceId: store.get("SELECT invoice_id AS inv FROM cheques WHERE id = ?", id)?.inv, ...info });
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(400);
+    if (!(await page.$(`${modal} tr[data-cheque]`))) {
+      await page.click("#hof-sidecard [data-action=cheques]");
+      await page.waitForSelector(`${modal} tr[data-cheque]`, { timeout: 60000 });
+    }
+  }
+} catch (error) {
+  result.hata = String(error.stack || error.message).slice(0, 800);
+  await page.screenshot({ path: path.join(out, `${label}-hata.png`) }).catch(() => null);
+}
+fs.writeFileSync(path.join(out, `${label}-sonuc.json`), JSON.stringify(result, null, 1));
+console.log(JSON.stringify(result, null, 1));
+await browser.close();
+await app.close();

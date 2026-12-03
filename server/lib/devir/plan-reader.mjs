@@ -25,6 +25,10 @@ import { DEVIR_YEARS_KEY, devirYearsOfSetting } from "./archives.mjs";
  * yeni yılda açılış · A açık olan kalır, kapanmış ≤K budanır. Şemada olup burada olmayan tablo planda "siniflandirilmamis-tablo" sorunudur (plan §8.16; test kırılır).
  * date: B / A tablosunun kesim ölçütü (satırın tarihi; YYYY-MM-DD ya da ISO anı) — yalnız sayım (ön izleme); budamanın kendisi D4'te.
  */
+// 2.5.2 D4a tur 2 (görev 8, ölçüm olc-planimp): içe aktarma kaydının günü programın YEREL günüdür (created_at UTC damgası; 01.01 00:30 İstanbul = 31.12 21:30 UTC). Önceden UTC günüyle
+// (substr) sınıflanıyordu: yeni yılın ilk saatlerindeki yükleme arşiv yılına sayılıyor, yeni yıl dosyasından budanıyordu (kartın Kayıt Tarihi yeni yıldayken Geri Al kaydı kayboluyordu).
+// SQLite 'localtime' sürecin saat dilimiyle (programın günü — lib/clock.mjs today — aynı süreç). Uygulayıcı (apply.mjs) aynı ifadeyi kullanır.
+export const PLAN_IMPORT_DAY = "date(created_at, 'localtime')";
 export const DEVIR_TABLE_CLASSES = Object.freeze({
   users: { sinif: "O" }, roles: { sinif: "O" }, sessions: { sinif: "O" }, mobile_access: { sinif: "O" }, mobile_codes: { sinif: "O" }, mobile_devices: { sinif: "O" }, mobile_sessions: { sinif: "O" },
   settings: { sinif: "D" }, records: { sinif: "D" }, overrides: { sinif: "D" }, deleted_records: { sinif: "D" }, notes: { sinif: "D" }, phones: { sinif: "D" }, liens: { sinif: "D" },
@@ -37,11 +41,13 @@ export const DEVIR_TABLE_CLASSES = Object.freeze({
   staff_members: { sinif: "D" }, pos_terminals: { sinif: "D" }, pos_rates: { sinif: "D" }, fx_rates: { sinif: "D" }, bank_holidays: { sinif: "D" }, bank_accounts: { sinif: "D" },
   bank_statements: { sinif: "D" }, bank_statement_lines: { sinif: "D" }, bank_matches: { sinif: "D" }, request_keys: { sinif: "D" }, backup_meta: { sinif: "D" }, edoc_usage_defter: { sinif: "D" },
   payments: { sinif: "B", date: "date" }, cash_entries: { sinif: "B", date: "date" }, account_entries: { sinif: "B", date: "date" }, stock_moves: { sinif: "B", date: "date" },
-  plan_entries: { sinif: "B", date: "date" }, plan_imports: { sinif: "B", date: "substr(created_at, 1, 10)" }, fin_events: { sinif: "B", date: "date" },
+  plan_entries: { sinif: "B", date: "date" }, plan_imports: { sinif: "B", date: PLAN_IMPORT_DAY }, fin_events: { sinif: "B", date: "date" },
   bank_lines: { sinif: "B", date: "(SELECT e.date FROM fin_events e WHERE e.id = t.event_id)" }, vat_offsets: { sinif: "B", date: "date" }, invoice_offsets: { sinif: "B", date: "date" },
   invoices: { sinif: "B", date: "issue_date" }, invoice_lines: { sinif: "B", date: "(SELECT i.issue_date FROM invoices i WHERE i.id = t.invoice_id)" },
   // BAŞ MİMAR KARARI 27.11 (4) (B-2; C2 §11, C3 §11 önerisi): saklanan fiş ve donmuş defter ≤K budanır, yeni yılda açılış fişi / kapsam K.
   ledger_vouchers: { sinif: "B", date: "date" }, ledger_voucher_lines: { sinif: "B", date: "(SELECT v.date FROM ledger_vouchers v WHERE v.id = t.voucher_id)" },
+  // 2.5.2 D4a tur 2 (göç 58 / 59; BM-D4A1-1 = A): KDV açılışının dönem boyutu ≤K budanır (yeni yılda yeniden açılış); arşiv başvurusu dokunulmaz.
+  vat_openings: { sinif: "B", date: "date" }, archive_refs: { sinif: "D" },
   ledger_snapshots: { sinif: "B", date: "date" }, ledger_snapshot_runs: { sinif: "B", date: "through" }, ledger_valuation_cards: { sinif: "B", date: "(SELECT r.through FROM ledger_snapshot_runs r WHERE r.no = t.run)" },
   pos_sales: { sinif: "A", date: "date" }, pos_items: { sinif: "A", date: "value_date" }, bank_plans: { sinif: "A", date: "planned_date" }, bank_jobs: { sinif: "A", date: "due_date" },
   trash: { sinif: "A", date: "substr(deleted_at, 1, 10)" }, cheques: { sinif: "A", date: "issue_date" }, cheque_events: { sinif: "A", date: "date" }, cheque_collections: { sinif: "A", date: "given_date" },
@@ -212,8 +218,11 @@ function cardsAt(store, K) {
     }));
 }
 
-/** K sonrası satırların ≤K faturaya bağları (tasarım §3.5 madde 7): açık fatura → devir kalemi, kapanmış → arşiv başvurusu (plan.mjs ayırır). */
-function linksAfter(store, K) {
+/**
+ * K sonrası satırların ≤K faturaya bağları (tasarım §3.5 madde 7): açık fatura → devir kalemi, kapanmış → arşiv başvurusu (plan.mjs ayırır).
+ * keptCheques: yeni yılda KALAN ≤K evrak (K'de açık — chequesAt); evrağın fatura bağı (cheques.invoice_id) yalnız onlarda ve K'den sonra alınan / verilen evrakta yazılır (budanan evrakta değil).
+ */
+function linksAfter(store, K, keptCheques = new Set()) {
   const out = [];
   const add = (table, rowId, field, date, invoiceId) => out.push({ table, rowId, field, date, invoiceId });
   const before = "SELECT id FROM invoices WHERE issue_date <= ?1";
@@ -234,6 +243,13 @@ function linksAfter(store, K) {
   if (columns(store, "invoices").has("original_id")) for (const row of store.all(`SELECT id, issue_date AS date, original_id AS inv FROM invoices WHERE issue_date > ?1 AND original_id <> '' AND original_id IN (${before})`, K)) add("invoices", row.id, "original_id", row.date, row.inv);
   if (has(store, "cheque_events") && columns(store, "cheque_events").has("invoice_id")) for (const row of store.all(`SELECT id, date, invoice_id AS inv FROM cheque_events WHERE date > ?1 AND invoice_id <> '' AND invoice_id IN (${before})`, K)) add("cheque_events", row.id, "invoice_id", row.date, row.inv);
   if (has(store, "fin_events")) for (const row of store.all(`SELECT id, date, invoice_id AS inv FROM fin_events WHERE date > ?1 AND invoice_id <> '' AND invoice_id IN (${before})`, K)) add("fin_events", row.id, "invoice_id", row.date, row.inv);
+  // 2.5.2 D4a TUR 5 (İş 3; BM-D4A4-1 (1)): faturayla kaydedilen evrağın fatura bağı (cheques.invoice_id — evrak faturanın parçası). Fatura açık kalem olarak devredildiyse bağ devir kalemine,
+  // ≤K kapanmışsa '' + arşiv başvurusu (plan.mjs / apply.mjs 9, 9b). Evrağın "faturaya bağlı" kilidi yeni yılda AYNEN (routes/cheques.mjs — arşiv başvurusundan okunur).
+  if (has(store, "cheques") && columns(store, "cheques").has("invoice_id")) {
+    for (const row of store.all(`SELECT id, issue_date AS date, invoice_id AS inv FROM cheques WHERE deleted_at IS NULL AND invoice_id <> '' AND invoice_id IN (${before})`, K)) {
+      if (row.date > K || keptCheques.has(row.id)) add("cheques", row.id, "invoice_id", row.date, row.inv);
+    }
+  }
   if (has(store, "plans") && columns(store, "plans").has("invoice_id")) for (const row of store.all(`SELECT id, COALESCE(NULLIF(registered_on, ''), substr(created_at, 1, 10)) AS date, invoice_id AS inv FROM plans WHERE deleted_at IS NULL AND invoice_id <> '' AND invoice_id IN (${before})`, K)) add("plans", row.id, "invoice_id", row.date, row.inv);
   return out;
 }
@@ -415,7 +431,7 @@ function preflightFacts({ store, ledger, live, K, today, accountList, names = ne
   const month = `${K.slice(0, 4)}-12`;
   facts.aralikMahsubu = { ay: month, yapildi: has(store, "vat_offsets") ? Boolean(store.get("SELECT 1 AS found FROM vat_offsets WHERE month = ? AND status = 'active'", month)) : false };
   // ≤K içe aktarmalar (Geri Al'ı kapanacak) ve aktif tekrarlayan faturanın ≤K şablonu (G4 UYARIR).
-  facts.iceAktarma = has(store, "plan_imports") ? { adet: Number(store.get("SELECT COUNT(*) AS n FROM plan_imports WHERE substr(created_at, 1, 10) <= ? AND COALESCE(undone_at, '') = ''", K).n) || 0 } : { adet: 0 };
+  facts.iceAktarma = has(store, "plan_imports") ? { adet: Number(store.get(`SELECT COUNT(*) AS n FROM plan_imports WHERE ${PLAN_IMPORT_DAY} <= ? AND COALESCE(undone_at, '') = ''`, K).n) || 0 } : { adet: 0 };
   facts.gelenKutusu = has(store, "einvoice_inbox") && columns(store, "einvoice_inbox").has("state") ? { adet: Number(store.get("SELECT COUNT(*) AS n FROM einvoice_inbox WHERE state = 'new' AND issue_date <> '' AND issue_date <= ?", K).n) || 0 } : { adet: 0 };
   // ≤K e-Arşiv belgesi iptal süresi içinde (iletimden 8 gün; arşivde iptal YAPILAMAZ — plan §5 UYARIR).
   if (has(store, "invoices") && columns(store, "invoices").has("e_at")) {
@@ -465,7 +481,7 @@ export function readDevirFacts({ store, ledger, K, today, company = null, accoun
   const repeats = has(store, "invoice_repeats")
     ? store.all("SELECT r.id, r.template_id AS templateId, r.next_date AS nextDate, COALESCE(i.number, '') AS templateNumber FROM invoice_repeats r LEFT JOIN invoices i ON i.id = r.template_id WHERE r.active = 1 AND i.issue_date <= ?", K)
     : [];
-  const links = linksAfter(store, K);
+  const links = linksAfter(store, K, new Set(cheques.map(row => row.id)));
   const { counts, problems } = tableCounts(store, K);
   timings.okuma = ms(start);
   // ---- yevmiye: canlı türetme BİR kez; karma yevmiye (kilitli dönem donmuş) ≤K ----

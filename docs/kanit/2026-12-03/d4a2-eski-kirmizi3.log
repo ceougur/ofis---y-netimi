@@ -1,0 +1,78 @@
+TAP version 13
+# (node:9951) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a tur 2 — içe aktarma kaydının devir günü yerel gün (01.01 00:30 İstanbul)
+    # Subtest: sınıflama ifadesi tek yerde: plan okuyucu ve uygulayıcı PLAN_IMPORT_DAY
+    not ok 1 - sınıflama ifadesi tek yerde: plan okuyucu ve uygulayıcı PLAN_IMPORT_DAY
+      ---
+      duration_ms: 1.082193
+      type: 'test'
+      location: '/dev/shm/d4a2-eski/eski/test/devir-d4a2-ice-aktarma.test.mjs:32:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + 'substr(created_at, 1, 10)'
+        - "date(created_at, 'localtime')"
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: "date(created_at, 'localtime')"
+      actual: 'substr(created_at, 1, 10)'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a2-eski/eski/test/devir-d4a2-ice-aktarma.test.mjs:33:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: kaydın devir günü = programın günü = kartın Kayıt Tarihi (her saat diliminde); arşiv yılına sayılması bu güne göre
+    not ok 2 - kaydın devir günü = programın günü = kartın Kayıt Tarihi (her saat diliminde); arşiv yılına sayılması bu güne göre
+      ---
+      duration_ms: 0.406951
+      type: 'test'
+      location: '/dev/shm/d4a2-eski/eski/test/devir-d4a2-ice-aktarma.test.mjs:40:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        damga 2026-12-31T21:30:00.000Z
+        + actual - expected
+        
+        + '2026-12-31'
+        - '2027-01-01'
+              ^
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: '2027-01-01'
+      actual: '2026-12-31'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a2-eski/eski/test/devir-d4a2-ice-aktarma.test.mjs:44:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 1 - D4a tur 2 — içe aktarma kaydının devir günü yerel gün (01.01 00:30 İstanbul)
+  ---
+  duration_ms: 571.709784
+  type: 'suite'
+  location: '/dev/shm/d4a2-eski/eski/test/devir-d4a2-ice-aktarma.test.mjs:22:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 2
+# suites 1
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1066.535347

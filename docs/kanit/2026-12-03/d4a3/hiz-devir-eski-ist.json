@@ -1,0 +1,144 @@
+{
+ "load": "1.03 1.18 1.56",
+ "drafts": 424,
+ "failed": 0,
+ "stops": [],
+ "results": {
+  "Anlık Durum / Vade Takip": [
+   {
+    "ms": 1867.3,
+    "loop": 1848.6,
+    "status": 200
+   },
+   {
+    "ms": 2086.6,
+    "loop": 8.2,
+    "status": 200
+   },
+   {
+    "ms": 1546.9,
+    "loop": 0,
+    "status": 200
+   },
+   {
+    "ms": 1748.9,
+    "loop": 13.8,
+    "status": 200
+   },
+   {
+    "ms": 2073,
+    "loop": 0,
+    "status": 200
+   }
+  ],
+  "Takvim (dues)": [
+   {
+    "ms": 350.3,
+    "loop": 117.1,
+    "status": 200
+   },
+   {
+    "ms": 300.6,
+    "loop": 98.4,
+    "status": 200
+   },
+   {
+    "ms": 411.5,
+    "loop": 121.7,
+    "status": 200
+   },
+   {
+    "ms": 335.9,
+    "loop": 124.9,
+    "status": 200
+   },
+   {
+    "ms": 299.8,
+    "loop": 117.6,
+    "status": 200
+   }
+  ],
+  "Geciken Taksit": [
+   {
+    "ms": 727.2,
+    "loop": 725.1,
+    "status": 200
+   },
+   {
+    "ms": 760.5,
+    "loop": 756.5,
+    "status": 200
+   },
+   {
+    "ms": 720.8,
+    "loop": 718.3,
+    "status": 200
+   },
+   {
+    "ms": 578,
+    "loop": 576.2,
+    "status": 200
+   },
+   {
+    "ms": 707.6,
+    "loop": 698.4,
+    "status": 200
+   }
+  ],
+  "devir ön izleme": [
+   {
+    "ms": 20101,
+    "loop": 226.2,
+    "status": "done"
+   }
+  ],
+  "kuru koşu (kopyada üret)": [
+   {
+    "ms": 60847,
+    "loop": 837.8,
+    "status": "stopped"
+   }
+  ],
+  "takaslı devir": [
+   {
+    "ms": 227.5,
+    "loop": 224.5,
+    "status": "başlamadı {\"ok\":false,\"error\":\"Devir için son işlem tarihinde (31.12.2026) hesabı atanmamış banka / POS bakiyesi var: 102.00 Hesabı Atanmamış Eski Hareketler borç yönünde 3.989.613,41 TL ve 108.00 Hesabı Atanmamış Eski Hareketler borç yönünde 55.832.433,27 TL. Hesabı atanmamış eski banka ve POS hareketlerinin bakiyesi programın bu sürümünde yeni yıla açılış olarak taşınamıyor; devredilirse yeni yılda kaybol"
+   }
+  ]
+ },
+ "dryReds": [
+  {
+   "kod": "yeni-k-oncesi-madde",
+   "kirmizi": [],
+   "ornek": "{\"madde\":2,\"ornek\":[{\"id\":\"doubtful-take:dbt-3e9c5034-0401-4824-805b-b2699b4e2550\",\"tarih\":\"2026-09-15\"},{\"id\":\"doubtful-take:dbt-850fe438-48b3-4419-bec8-7783375ea976\",\"tarih\":\"2026-10-03\"}]}"
+  },
+  {
+   "kod": "devirli-devirsiz",
+   "kirmizi": [],
+   "ornek": "{\"farklar\":[{\"anahtar\":\"102|102.00|\",\"hesap\":\"102\",\"beklenenMinor\":398961341,\"bulunanMinor\":0,\"farkMinor\":-398961341},{\"anahtar\":\"108|108.00|\",\"hesap\":\"108\",\"beklenenMinor\":5583243327,\"bulunanMinor\":0,\"farkMinor\":-5583243327}],\"adet\":2}"
+  },
+  {
+   "kod": "devirli-devirsiz-bekleyen",
+   "kirmizi": [],
+   "ornek": "{\"farklar\":[{\"anahtar\":\"120||account-2242338a-e304-479c-860e-559607894371\",\"hesap\":\"120\",\"beklenenMinor\":0,\"bulunanMinor\":-169070,\"farkMinor\":-169070},{\"anahtar\":\"336|336.90|\",\"hesap\":\"336\",\"beklenenMinor\":-3867559036,\"bulunanMinor\":0,\"farkMinor\":3867559036},{\"anahtar\":\"519||\",\"hesap\":\"519\",\"beklene"
+  },
+  {
+   "kod": "mutabakat-yeni-yil",
+   "kirmizi": [
+    "gl:120:6464476.78",
+    "party:accounts:6464476.78",
+    "doubtful:balance:",
+    "doubtful:records:",
+    "ledger:rule-diff:1690.7",
+    "stock:opening:",
+    "opening:519:144157049.11",
+    "invoice:cheque:",
+    "cheque:collections:0"
+   ],
+   "ornek": "{\"kirmizi\":[{\"kod\":\"gl:120\",\"ad\":\"120 Alıcılar (Müşteri Carileri)\",\"adet\":null,\"fark\":6464476.78,\"defter\":165536330.17,\"beklenen\":159071853.39},{\"kod\":\"party:accounts\",\"ad\":\"Cari bazında mutabakat (her cari ayrı)\",\"adet\":848,\"fark\":6464476.78,\"ornek\":[\"1 Müşteri 1 T11: defter 162315.82 / kart 142328"
+  }
+ ],
+ "takasState": "başlamadı {\"ok\":false,\"error\":\"Devir için son işlem tarihinde (31.12.2026) hesabı atanmamış banka / POS bakiyesi var: 102.00 Hesabı Atanmamış Eski Hareketler borç yönünde 3.989.613,41 TL ve 108.00 Hesabı Atanmamış Eski Hareketler borç yönünde 55.832.433,27 TL. Hesabı atanmamış eski banka ve POS hareketlerinin bakiyesi programın bu sürümünde yeni yıla açılış olarak taşınamıyor; devredilirse yeni yılda kaybol",
+ "takasReds": []
+}

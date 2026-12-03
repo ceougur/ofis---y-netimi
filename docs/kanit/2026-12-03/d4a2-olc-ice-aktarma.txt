@@ -1,0 +1,2 @@
+{"TZ":"Europe/Istanbul","programBugun":"2027-01-01","kayit":{"at":"2026-12-31T21:30:00.695Z","utcDay":"2026-12-31","localDay":"2027-01-01"},"kartKayitTarihi":"2027-01-01","arsivSayar":1,"yerelGunleSayardi":0}
+{"TZ":"UTC","programBugun":"2026-12-31","kayit":{"at":"2026-12-31T21:30:00.652Z","utcDay":"2026-12-31","localDay":"2026-12-31"},"kartKayitTarihi":"2026-12-31","arsivSayar":1,"yerelGunleSayardi":1}

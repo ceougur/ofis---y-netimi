@@ -1,0 +1,32 @@
+{
+  "ad": "d4a2-surucu-p4",
+  "komut": "node test/bagimsiz/muhasebe-surucu/kos.mjs --senaryo s156-kd3-zincirleme-devir-st21,s21-devir-ayni-adli-iki-cari,s22-devir-temel,s23-devir-pos-valor-kg6,s24-devir-eksi-stok-kg9,s25-devir-onceki-yil-kg12,s26a-devir-borc-ve-alacaklari-aktar,s26b-devir-sadece-bakiyeyi-aktar,s27-devir-yoldaki-supheli-evrak-taksit,s31-eslestirme-sonra-devir,s45-m2-devirde-gecikmis-ayni,s50-m13-supheli-devir,s73-s24-devir-k-kilidi --tz UTC,Europe/Istanbul --cikti /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a2/surucu-p4 --paralel 2",
+  "commit": "b54b6a5c770cc01d70e50428ac9e76cfda7b585b",
+  "dal": "worktree-agent-a9ac31697e999aa8d",
+  "kirli": 2,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T03:51:31.564Z",
+  "sure_sn": 29.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 2482,
+    "gecen": 2474,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 8
+  },
+  "hukum": "GEÇTİ",
+  "neden": "8 atlanan/todo",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a2/kanit/2026-12-03/d4a2-surucu-p4.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a9ac31697e999aa8d",
+  "ham_cikti_sha256": "74186a1f236d91f169d014c3aa129554c6666f775f1935444fe302d88528a1ec",
+  "ham_cikti_bayt": 13858
+}

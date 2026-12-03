@@ -1,0 +1,157 @@
+TAP version 13
+# (node:10864) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 4 — 2d: K'de açık evrağın K ve öncesinde kapanmış tahsil kaydı yeni yıla taşınmaz
+    # Subtest: ön koşul: devirsiz dosyada Mutabakat'ın tahsil kaydı denetimi yeşil (veri tutarlı)
+    ok 1 - ön koşul: devirsiz dosyada Mutabakat'ın tahsil kaydı denetimi yeşil (veri tutarlı)
+      ---
+      duration_ms: 22.734841
+      type: 'test'
+      ...
+    # Subtest: kuru koşunun bütün değişmezleri yeşil (tabanda: mutabakat-yeni-yil › cheque:collections — withdrawn kayıtlar)
+    not ok 2 - kuru koşunun bütün değişmezleri yeşil (tabanda: mutabakat-yeni-yil › cheque:collections — withdrawn kayıtlar)
+      ---
+      duration_ms: 3.65559
+      type: 'test'
+      location: '/dev/shm/d4a4-eski/mut/test/devir-d4a4-evrak-tahsil.test.mjs:73:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + [
+        +   {
+        +     ayrinti: {
+        +       kirmizi: [
+        +         {
+        +           ad: 'Tahsildeki Çek ve Senetler (101.02 + 121.02 = bankaya tahsile verilen evrak)',
+        +           adet: 6,
+        +           beklenen: 0,
+        +           defter: 0,
+        +           fark: 0,
+        +           kod: 'cheque:collections',
+        +           ornek: [
+        +             'chqcol-0mx7dkznn0000-2389a0b8-00a9-4b79 (withdrawn): verilme başlığı yok ya da kayıtla uyuşmuyor',
+        +             'chqcol-0mx7dkznn0000-2389a0b8-00a9-4b79 (withdrawn): verilme tarihi (05.12.2026) hesabın açılışından (01.01.2027) önce; hesabın açılışını Banka → Hesap Detayı → Açılışı Düzelt ile veriliş gününe ya da öncesine alın',
+        +             'chqcol-0mx7dkznn0000-2389a0b8-00a9-4b79 (withdrawn): kapanış başlığı (Bankadan Geri Al / karşılıksız) yok ya da kayıtla uyuşmuyor',
+        +             'chqcol-0mx7dkzo70000-5da29577-0482-4788 (withdrawn): verilme başlığı yok ya da kayıtla uyuşmuyor',
+        +             'chqcol-0mx7dkzo70000-5da29577-0482-4788 (withdrawn): verilme tarihi (06.12.2026) hesabın açılışından (01.01.2027) önce; hesabın açılışını Banka → Hesap Detayı → Açılışı Düzelt ile veriliş gününe ya da öncesine alın'
+        +           ]
+        +         }
+        +       ]
+        +     },
+        +     kod: 'mutabakat-yeni-yil'
+        +   }
+        + ]
+        - []
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+        0:
+          kod: 'mutabakat-yeni-yil'
+          ayrinti:
+            kirmizi:
+              0:
+                kod: 'cheque:collections'
+                ad: 'Tahsildeki Çek ve Senetler (101.02 + 121.02 = bankaya tahsile verilen evrak)'
+                adet: 6
+                fark: 0
+                defter: 0
+                beklenen: 0
+                ornek:
+                  0: 'chqcol-0mx7dkznn0000-2389a0b8-00a9-4b79 (withdrawn): verilme başlığı yok ya da kayıtla uyuşmuyor'
+                  1: 'chqcol-0mx7dkznn0000-2389a0b8-00a9-4b79 (withdrawn): verilme tarihi (05.12.2026) hesabın açılışından (01.01.2027) önce; hesabın açılışını Banka → Hesap Detayı → Açılışı Düzelt ile veriliş gününe ya da öncesine alın'
+                  2: 'chqcol-0mx7dkznn0000-2389a0b8-00a9-4b79 (withdrawn): kapanış başlığı (Bankadan Geri Al / karşılıksız) yok ya da kayıtla uyuşmuyor'
+                  3: 'chqcol-0mx7dkzo70000-5da29577-0482-4788 (withdrawn): verilme başlığı yok ya da kayıtla uyuşmuyor'
+                  4: 'chqcol-0mx7dkzo70000-5da29577-0482-4788 (withdrawn): verilme tarihi (06.12.2026) hesabın açılışından (01.01.2027) önce; hesabın açılışını Banka → Hesap Detayı → Açılışı Düzelt ile veriliş gününe ya da öncesine alın'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a4-eski/mut/test/devir-d4a4-evrak-tahsil.test.mjs:75:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: takas ölçüm kancası OLMADAN geçer
+    not ok 3 - takas ölçüm kancası OLMADAN geçer
+      ---
+      duration_ms: 0.55326
+      type: 'test'
+      location: '/dev/shm/d4a4-eski/mut/test/devir-d4a4-evrak-tahsil.test.mjs:78:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Hazırlanan kopyalarda devrin denetimi tutmadı: Mutabakat Testi (Yeni Yıl).","neden":"Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı.","neYapmali":["Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın.","Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin.","Sorun sürerse Devir Raporu'nu destek ekibine iletin."],"nereye":{"ekran":"Yönetim › Sistem › Mutabakat Testi","hedef":"admin:integrity"},"git":{"ekran":"Yönetim › Sistem › Mutabakat Testi","hedef":"admin:integrity"},"metin":"Hazırlanan kopyalarda devrin denetimi tutmadı: Mutabakat Testi (Yeni Yıl). Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı. Yapılacaklar: (1) Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın. (2) Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin. (3) Sorun sürerse Devir Raporu'nu destek ekibine iletin. Gidilecek yer: Yönetim › Sistem › Mutabakat Testi. Verileriniz değişmedi; hazırlanan kopyalar silindi.","guvence":"Verileriniz değişmedi; hazırlanan kopyalar silindi."}]
+        
+        'stopped' !== 'done'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'done'
+      actual: 'stopped'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a4-eski/mut/test/devir-d4a4-evrak-tahsil.test.mjs:79:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: yeni yılda: ≤K kapanmış tahsil kaydı YOK, K sonrası kayıt AYNEN; Mutabakat'ın tahsil kaydı denetimi yeşil; evrak durumları devirli = devirsiz
+    not ok 4 - yeni yılda: ≤K kapanmış tahsil kaydı YOK, K sonrası kayıt AYNEN; Mutabakat'ın tahsil kaydı denetimi yeşil; evrak durumları devirli = devirsiz
+      ---
+      duration_ms: 0.387856
+      type: 'test'
+      location: '/dev/shm/d4a4-eski/mut/test/devir-d4a4-evrak-tahsil.test.mjs:82:3'
+      failureType: 'testCodeFailure'
+      error: 'devir yapıldı'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a4-eski/mut/test/devir-d4a4-evrak-tahsil.test.mjs:83:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: yeni yılda G1 yeniden bankaya tahsile verilip tahsil edilir; denetim yeşil kalır
+    not ok 5 - yeni yılda G1 yeniden bankaya tahsile verilip tahsil edilir; denetim yeşil kalır
+      ---
+      duration_ms: 0.312263
+      type: 'test'
+      location: '/dev/shm/d4a4-eski/mut/test/devir-d4a4-evrak-tahsil.test.mjs:95:3'
+      failureType: 'testCodeFailure'
+      error: 'devir yapıldı'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a4-eski/mut/test/devir-d4a4-evrak-tahsil.test.mjs:96:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..5
+not ok 1 - D4a TUR 4 — 2d: K'de açık evrağın K ve öncesinde kapanmış tahsil kaydı yeni yıla taşınmaz
+  ---
+  duration_ms: 3853.899492
+  type: 'suite'
+  location: '/dev/shm/d4a4-eski/mut/test/devir-d4a4-evrak-tahsil.test.mjs:43:1'
+  failureType: 'subtestsFailed'
+  error: '4 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 5
+# suites 1
+# pass 1
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4363.681763

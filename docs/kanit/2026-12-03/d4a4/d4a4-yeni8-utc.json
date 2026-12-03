@@ -1,0 +1,32 @@
+{
+  "ad": "d4a4-yeni8-utc",
+  "komut": "node --test --test-concurrency=1 test/banka-210-kapi-plan.test.mjs test/defter-kaynak-iz-250.test.mjs test/devir-d3-damga-kaynak.test.mjs test/donmus-defter-bellek-250.test.mjs test/devir-d4a4-kilit-istisna.test.mjs",
+  "commit": "8e7532ee8b007a0a20cf41bed0753f25c1f97835",
+  "dal": "worktree-agent-a5fbefeee124cef9b",
+  "kirli": 3,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T09:14:58.802Z",
+  "sure_sn": 12.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 21,
+    "gecen": 21,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a4/kanit/2026-12-03/d4a4-yeni8-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a5fbefeee124cef9b",
+  "ham_cikti_sha256": "4d6adc2c83ef5b315c6c9664ddcb0165ced14f44c125d178fae9074f8aaf1108",
+  "ham_cikti_bayt": 10349
+}

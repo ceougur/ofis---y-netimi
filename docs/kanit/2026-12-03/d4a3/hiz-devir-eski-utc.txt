@@ -1,0 +1,30 @@
+kod /dev/shm/d4a3-eski · TZ UTC · yük 0.69 1.72 2.61
+tur 1 · yük 1.02 1.70 2.57
+  Anlık Durum / Vade Takip: 200 · 1712.1 ms · olay döngüsü en çok 1695.5 ms
+  Takvim (dues): 200 · 309.8 ms · olay döngüsü en çok 119 ms
+  Geciken Taksit: 200 · 747.8 ms · olay döngüsü en çok 746.1 ms
+tur 2 · yük 1.02 1.69 2.56
+  Anlık Durum / Vade Takip: 200 · 1963.7 ms · olay döngüsü en çok 0 ms
+  Takvim (dues): 200 · 315.6 ms · olay döngüsü en çok 103.3 ms
+  Geciken Taksit: 200 · 693.1 ms · olay döngüsü en çok 688.9 ms
+tur 3 · yük 1.02 1.68 2.55
+  Anlık Durum / Vade Takip: 200 · 1736.9 ms · olay döngüsü en çok 0 ms
+  Takvim (dues): 200 · 562.8 ms · olay döngüsü en çok 120.3 ms
+  Geciken Taksit: 200 · 631.1 ms · olay döngüsü en çok 629.1 ms
+tur 4 · yük 1.02 1.68 2.55
+  Anlık Durum / Vade Takip: 200 · 1864.3 ms · olay döngüsü en çok 8.6 ms
+  Takvim (dues): 200 · 312.6 ms · olay döngüsü en çok 106.6 ms
+  Geciken Taksit: 200 · 597.7 ms · olay döngüsü en çok 596.1 ms
+tur 5 · yük 1.01 1.67 2.54
+  Anlık Durum / Vade Takip: 200 · 1815.8 ms · olay döngüsü en çok 0 ms
+  Takvim (dues): 200 · 264.3 ms · olay döngüsü en çok 100.1 ms
+  Geciken Taksit: 200 · 655.2 ms · olay döngüsü en çok 653.3 ms
+  taslak silme: 424 taslak, 0 başarısız · 17652 ms (ölçüm değil — hazırlık)
+  devir ön izleme: done · 20441.8 ms · olay döngüsü en çok 221.8 ms
+  ön denetim DURDURUR: []
+  kuru koşu (kopyada üret): stopped · 60151.3 ms · olay döngüsü en çok 844.6 ms
+  kuru koşu kırmızı: [{"kod":"yeni-k-oncesi-madde","kirmizi":[],"ornek":"{\"madde\":2,\"ornek\":[{\"id\":\"doubtful-take:dbt-3e9c5034-0401-4824-805b-b2699b4e2550\",\"tarih\":\"2026-09-15\"},{\"id\":\"doubtful-take:dbt-850fe438-48b3-4419-bec8-7783375ea976\",\"tarih\":\"2026-10-03\"}]}"},{"kod":"devirli-devirsiz","kirmizi":[],"ornek":"{\"farklar\":[{\"anahtar\":\"102|102.00|\",\"hesap\":\"102\",\"beklenenMinor\":398961341,\"bulunanMinor\":0,\"farkMinor\":-398961341},{\"anahtar\":\"108|108.00|\",\"hesap\":\"108\",\"beklenenMinor\":5583243327,\"bulunanMinor\":0,\"farkMinor\":-5583243327}],\"adet\":2}"},{"kod":"devirli-devirsiz-bekleyen","kirmizi":[],"ornek":"{\"farklar\":[{\"anahtar\":\"120||account-2242338a-e304-479c-860e-559607894371\",\"hesap\":\"120\",\"beklenenMinor\":0,\"bulunanMinor\":-169070,\"farkMinor\":-169070},{\"anahtar\":\"336|336.90|\",\"hesap\":\"336\",\"beklenenMinor\":-3867559036,\"bulunanMinor\":0,\"farkMinor\":3867559036},{\"anahtar\":\"519||\",\"hesap\":\"519\",\"beklene"},{"kod":"mutabakat-yeni-yil","kirmizi":["gl:120:6464476.78","party:accounts:6464476.78","doubtful:balance:","doubtful:records:","ledger:rule-diff:1690.7","stock:opening:","opening:519:144157049.11","invoice:cheque:","cheque:collections:0"],"ornek":"{\"kirmizi\":[{\"kod\":\"gl:120\",\"ad\":\"120 Alıcılar (Müşteri Carileri)\",\"adet\":null,\"fark\":6464476.78,\"defter\":165536330.17,\"beklenen\":159071853.39},{\"kod\":\"party:accounts\",\"ad\":\"Cari bazında mutabakat (her cari ayrı)\",\"adet\":848,\"fark\":646447
+  takaslı devir: başlamadı {"ok":false,"error":"Devir için son işlem tarihinde (31.12.2026) hesabı atanmamış banka / POS bakiyesi var: 102.00 Hesabı Atanmamış Eski Hareketler borç yönünde 3.989.613,41 TL ve 108.00 Hesabı Atanmamış Eski Hareketler borç yönünde 55.832.433,27 TL. Hesabı atanmamış eski banka ve POS hareketlerinin bakiyesi programın bu sürümünde yeni yıla açılış olarak taşınamıyor; devredilirse yeni yılda kaybol · 280.6 ms · olay döngüsü en çok 276.8 ms
+  takas: başlamadı {"ok":false,"error":"Devir için son işlem tarihinde (31.12.2026) hesabı atanmamış banka / POS bakiyesi var: 102.00 Hesabı Atanmamış Eski Hareketler borç yönünde 3.989.613,41 TL ve 108.00 Hesabı Atanmamış Eski Hareketler borç yönünde 55.832.433,27 TL. Hesabı atanmamış eski banka ve POS hareketlerinin bakiyesi programın bu sürümünde yeni yıla açılış olarak taşınamıyor; devredilirse yeni yılda kaybol · kırmızı [] · ""
+yük (sonda) 1.41 1.59 2.41
+çıkış 0

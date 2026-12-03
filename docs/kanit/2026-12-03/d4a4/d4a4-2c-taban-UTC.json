@@ -1,0 +1,63 @@
+{
+  "ad": "d4a4-2c-taban-UTC",
+  "komut": "node --test --test-concurrency=1 test/devir-d4a4-bekleyen.test.mjs",
+  "commit": "8e7532ee8b007a0a20cf41bed0753f25c1f97835",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 4,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T09:42:26.617Z",
+  "sure_sn": 5.5,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 7,
+    "gecen": 1,
+    "basarisiz": 6,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 6 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4a TUR 4 — 2c: Ocak'ta eski faturaya bağ / mahsup olan şirkette takaslı devir KANCASIZ geçer › kuru koşunun bütün değişmezleri yeşil (tabanda: mutabakat-yeni-yil › invoice:offset bağ 1 + mahsup 2)",
+      "konum": "test/devir-d4a4-bekleyen.test.mjs:78:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "D4a TUR 4 — 2c: Ocak'ta eski faturaya bağ / mahsup olan şirkette takaslı devir KANCASIZ geçer › takas ölçüm kancası OLMADAN geçer (tabanda: Devir Denetimi Tutmadı)",
+      "konum": "test/devir-d4a4-bekleyen.test.mjs:83:3",
+      "hata": "[{\"kod\":\"degismez\",\"seviye\":\"durdurur\",\"baslik\":\"Devir Denetimi Tutmadı\",\"neOldu\":\"Hazırlanan kopyalarda devrin denetimi tutmadı: Mutabakat Testi (Yeni Yıl).\",\"neden\":\"Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı.\",\"neYapmali\":[\"Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın.\",\"Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin.\",\"Sorun sürerse Devir Raporu'nu destek ekibine iletin.\"],\"nereye\":{\"ekran\":\"Yönetim › Sistem › Mutabakat Testi\",\"hedef\":\"admin:integrity\"},\"git\":{\"ekran\":\"Yönetim › Sistem › Mutabakat Testi\",\"hedef\":\"admin:integrity\"},\"metin\":\"Hazırlanan kopyalarda devrin denetimi tutmadı: Mutabakat Testi (Yeni Yıl). Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı. Yapılacaklar: (1) Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın. (2) Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin. (3) Sorun sürerse Devir Raporu'nu destek ekibine iletin. Gidilecek yer: Yönetim › Sistem › Mutabakat Testi. Verileriniz değişmedi; hazırlanan kopyalar silindi.\",\"guvence\":\"Verileriniz değişmedi; hazırlanan kopyalar silindi.\"}] · 'stopped' !== 'done' (beklenen done, gelen stopped)"
+    },
+    {
+      "ad": "D4a TUR 4 — 2c: Ocak'ta eski faturaya bağ / mahsup olan şirkette takaslı devir KANCASIZ geçer › yeni yılın Mutabakat'ı: Fatura kapama bağı ve mahsup fişleri YEŞİL; cari bakiyeleri devirli = devirsiz",
+      "konum": "test/devir-d4a4-bekleyen.test.mjs:87:3",
+      "hata": "devir yapıldı"
+    },
+    {
+      "ad": "D4a TUR 4 — 2c: Ocak'ta eski faturaya bağ / mahsup olan şirkette takaslı devir KANCASIZ geçer › yeni yılda o carilere yazım kapıdan geçer (Borç Yaz 200; bağlı devir kalemi olan cari dahil)",
+      "konum": "test/devir-d4a4-bekleyen.test.mjs:95:3",
+      "hata": "devir yapıldı"
+    },
+    {
+      "ad": "D4a TUR 4 — 2c: Ocak'ta eski faturaya bağ / mahsup olan şirkette takaslı devir KANCASIZ geçer › DİŞ (devirli): var olmayan devir kalemine ve başka carinin devir kalemine bağ KIRMIZI",
+      "konum": "test/devir-d4a4-bekleyen.test.mjs:105:3",
+      "hata": "devir yapıldı"
+    },
+    {
+      "ad": "D4a TUR 4 — 2c: Ocak'ta eski faturaya bağ / mahsup olan şirkette takaslı devir KANCASIZ geçer › BİLİNEN (sınır dışı — routes/accounts.mjs hareket düzeltmesi; rapor BAŞ MİMAR KARARI GEREKİYOR): yeni yılda devir kalemine bağlı tahsilat düzeltilince bağ SESSİZCE boşalır (200, bağ '')",
+      "konum": "test/devir-d4a4-bekleyen.test.mjs:145:3",
+      "hata": "devir yapıldı"
+    }
+  ],
+  "ham_cikti": "../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a4/kanit/2026-12-03/d4a4-2c-taban-UTC.log",
+  "klasor": "/dev/shm/d4a4-eski/eski",
+  "ham_cikti_sha256": "4786ef9dda58566a6d86f0c97b09dd98927ddc4f6e894101ded917ea3c50c844",
+  "ham_cikti_bayt": 9721
+}

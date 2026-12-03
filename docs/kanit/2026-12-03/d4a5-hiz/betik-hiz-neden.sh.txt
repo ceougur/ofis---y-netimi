@@ -1,0 +1,14 @@
+#!/bin/bash
+# Ön izleme yavaşlamasının nedeni: bu turun kodu ↔ aynı kod + evrak bağı taraması kapalı (M12 — plan-reader linksAfter cheques). Kuru koşu kipi, UTC, sırayla iki kez.
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+V=/dev/shm/d4a5-veri/hiz-neden
+O=$S/d4a5/cikti/hiz
+export HUKUK_LICENSE_URL=http://127.0.0.1:9
+for tur in yeni m12 m12 yeni; do
+  if [ $tur = yeni ]; then R=/home/user/ofis---y-netimi/.claude/worktrees/agent-a137e4a8cc207a12e; else R=/dev/shm/d4a5-mut/hiz-m12; fi
+  rm -rf $V && mkdir -p $V/backups && cp -a $S/ana-kabul/temiz-100k/data $V/data || exit 1
+  echo "=== $tur · yük $(cat /proc/loadavg)" | tee -a $O/neden-calisma.txt
+  TZ=UTC timeout -k 5 900 node --disable-warning=ExperimentalWarning $S/d4a5/betik/olc-sinif.mjs $R $V $O/neden-$tur-$(date +%s).json kuru > /dev/null 2>&1
+  echo "çıkış $?" | tee -a $O/neden-calisma.txt
+done
+rm -rf $V

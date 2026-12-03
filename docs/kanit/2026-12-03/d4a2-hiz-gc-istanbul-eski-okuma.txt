@@ -1,0 +1,51 @@
+HIZ · parça okuma · ESKİ · TZ Europe/Istanbul · kod /dev/shm/d4a2d-eski @ f8427f47e · nproc 4 · başta 0.70 1.16 1.28 1/145 23714  · 05:57:54
+kod /dev/shm/d4a2d-eski · veri /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a2d/hiz-kopya · yük (başta) 0.70 1.16 1.28 · TZ Europe/Istanbul
+açılış 22503 ms
+veri: {"a":1484,"e":102295,"i":34026,"p":13992,"c":11660}; ölçülen cari account-d002cfb7-3833-49e3-bf65-2efc30940e4f (129 satır)
+tur 1 · yük 0.79 1.15 1.27
+  Ana Defter (yıl): 200 · 3137.8 ms · olay döngüsü en çok 3129 ms · GC en uzun 19.6 ms (Scavenge), toplam 332.9 ms
+  Mutabakat Testi: 200 · 8392.4 ms · olay döngüsü en çok 0 ms · GC en uzun 49.1 ms (Scavenge), toplam 896.7 ms
+  Cari kartı (en çok satırlı): 200 · 170 ms · olay döngüsü en çok 0 ms · GC yok
+  KDV mahsup ön izlemesi (2026-09): 200 · 4447.3 ms · olay döngüsü en çok 0 ms · GC en uzun 23.2 ms (Incremental), toplam 537.1 ms
+  KDV Özeti (yıl): 200 · 2146.3 ms · olay döngüsü en çok 0 ms · GC en uzun 7.6 ms (Scavenge), toplam 183.4 ms
+  Alacak Yaşlandırma: 200 · 2094.7 ms · olay döngüsü en çok 0 ms · GC en uzun 24.8 ms (Incremental), toplam 393.4 ms
+  Dönem Kilidi görünümü: 200 · 2.8 ms · olay döngüsü en çok 0 ms · GC yok
+  Mizan (rapor, bu yıl): 200 · 1499.5 ms · olay döngüsü en çok 0 ms · GC en uzun 22.1 ms (Scavenge), toplam 337.9 ms
+  Yevmiye (rapor, bu yıl): 200 · 2157.5 ms · olay döngüsü en çok 0 ms · GC en uzun 17.6 ms (Incremental), toplam 222.7 ms
+  Cari Ekstre (en çok satırlı, bu yıl): 200 · 148 ms · olay döngüsü en çok 0 ms · GC yok
+  Cari Listesi: 200 · 764.5 ms · olay döngüsü en çok 0 ms · GC en uzun 17.5 ms (Scavenge), toplam 100 ms
+  Takvim (dues): 200 · 1955 ms · olay döngüsü en çok 11.6 ms · GC en uzun 16.1 ms (Scavenge), toplam 302.8 ms
+  Anlık Durum: 200 · 2332.9 ms · olay döngüsü en çok 0 ms · GC en uzun 21.7 ms (Scavenge), toplam 330.6 ms
+  Açık Faturalar: 200 · 698.8 ms · olay döngüsü en çok 0 ms · GC en uzun 20.4 ms (Scavenge), toplam 267 ms
+tur 2 · yük 1.11 1.18 1.28
+  Ana Defter (yıl): 200 · 3174.6 ms · olay döngüsü en çok 0 ms · GC en uzun 34.3 ms (Incremental), toplam 375 ms
+  Mutabakat Testi: 200 · 6664.9 ms · olay döngüsü en çok 0 ms · GC en uzun 24.3 ms (Scavenge), toplam 555.8 ms
+  Cari kartı (en çok satırlı): 200 · 172.2 ms · olay döngüsü en çok 0 ms · GC yok
+  KDV mahsup ön izlemesi (2026-09): 200 · 3995.2 ms · olay döngüsü en çok 0 ms · GC en uzun 14.9 ms (Incremental), toplam 394.7 ms
+  KDV Özeti (yıl): 200 · 2243.7 ms · olay döngüsü en çok 0 ms · GC en uzun 9.1 ms (Scavenge), toplam 199.2 ms
+  Alacak Yaşlandırma: 200 · 2137.9 ms · olay döngüsü en çok 0 ms · GC en uzun 22.1 ms (Scavenge), toplam 422.6 ms
+  Dönem Kilidi görünümü: 200 · 1.9 ms · olay döngüsü en çok 0 ms · GC yok
+  Mizan (rapor, bu yıl): 200 · 1523.3 ms · olay döngüsü en çok 0 ms · GC en uzun 27.7 ms (Scavenge), toplam 392.1 ms
+  Yevmiye (rapor, bu yıl): 200 · 2115.2 ms · olay döngüsü en çok 0 ms · GC en uzun 7.8 ms (Scavenge), toplam 220 ms
+  Cari Ekstre (en çok satırlı, bu yıl): 200 · 164.1 ms · olay döngüsü en çok 0 ms · GC yok
+  Cari Listesi: 200 · 713.4 ms · olay döngüsü en çok 0 ms · GC en uzun 12.6 ms (Scavenge), toplam 98.9 ms
+  Takvim (dues): 200 · 252.7 ms · olay döngüsü en çok 9.1 ms · GC en uzun 3.2 ms (Scavenge), toplam 3.2 ms
+  Anlık Durum: 200 · 126.1 ms · olay döngüsü en çok 119.1 ms · GC en uzun 5.7 ms (Scavenge), toplam 5.7 ms
+  Açık Faturalar: 200 · 829.2 ms · olay döngüsü en çok 0 ms · GC en uzun 40.3 ms (Incremental), toplam 330.9 ms
+tur 3 · yük 1.38 1.25 1.30
+  Ana Defter (yıl): 200 · 3169.9 ms · olay döngüsü en çok 0 ms · GC en uzun 17.1 ms (Scavenge), toplam 323.7 ms
+  Mutabakat Testi: 200 · 6987.1 ms · olay döngüsü en çok 0 ms · GC en uzun 18.7 ms (Scavenge), toplam 593 ms
+  Cari kartı (en çok satırlı): 200 · 161.9 ms · olay döngüsü en çok 0 ms · GC yok
+  KDV mahsup ön izlemesi (2026-09): 200 · 4468.4 ms · olay döngüsü en çok 0 ms · GC en uzun 54.9 ms (Incremental), toplam 489.2 ms
+  KDV Özeti (yıl): 200 · 2072.1 ms · olay döngüsü en çok 0 ms · GC en uzun 8.3 ms (Scavenge), toplam 195.2 ms
+  Alacak Yaşlandırma: 200 · 1972.9 ms · olay döngüsü en çok 0 ms · GC en uzun 22 ms (Scavenge), toplam 376.2 ms
+  Dönem Kilidi görünümü: 200 · 1.9 ms · olay döngüsü en çok 0 ms · GC yok
+  Mizan (rapor, bu yıl): 200 · 1830.2 ms · olay döngüsü en çok 0 ms · GC en uzun 38.3 ms (Incremental), toplam 466.1 ms
+  Yevmiye (rapor, bu yıl): 200 · 2017 ms · olay döngüsü en çok 0 ms · GC en uzun 7.8 ms (Scavenge), toplam 223.7 ms
+  Cari Ekstre (en çok satırlı, bu yıl): 200 · 161.8 ms · olay döngüsü en çok 0 ms · GC yok
+  Cari Listesi: 200 · 828.3 ms · olay döngüsü en çok 0 ms · GC en uzun 22 ms (Scavenge), toplam 137 ms
+  Takvim (dues): 200 · 223.2 ms · olay döngüsü en çok 7.4 ms · GC en uzun 2.6 ms (Scavenge), toplam 2.6 ms
+  Anlık Durum: 200 · 117.3 ms · olay döngüsü en çok 109.8 ms · GC en uzun 6 ms (Scavenge), toplam 6 ms
+  Açık Faturalar: 200 · 682.7 ms · olay döngüsü en çok 0 ms · GC en uzun 22.6 ms (Scavenge), toplam 272.2 ms
+yük (sonda) 1.57 1.29 1.31
+çıkış 0 · sonda 1.57 1.29 1.31 1/147 23847 · bitti 05:59:36

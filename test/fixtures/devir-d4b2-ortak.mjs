@@ -82,14 +82,19 @@ export async function startTakas(api, { company = ROOT, option = "borc-alacak" }
   assert.equal(preview.state, "done", `ön izleme: ${JSON.stringify(preview.error || {}).slice(0, 400)}`);
   return { preview, started: await api.post("/api/admin/devir/uygula", { company, cutoff: K, option, previewId: preview.id }) };
 }
-/** İşin durumu belirli bir koşula gelene kadar (en çok ~5 dk). */
-export async function waitJob(api, id, until = job => job.state !== "running") {
-  for (let i = 0; i < 12000; i += 1) {
-    const job = (await api.get(`/api/admin/devir/uygula/${id}`)).data;
-    if (until(job)) return job;
+/**
+ * İşin durumu belirli bir koşula gelene kadar. 2.5.2 D4a TUR 3 (d4a2 rapor §16, M15): süre sınırı DUVAR SAATİYLE (varsayılan 5 dk; önceden 12.000 × 25 ms döngü sayacıydı — her
+ * istek yavaşladığında sınır fiilen sınırsızlaşıyor, mutant M15 asılı kaldı). Sınır dolunca işin son hâliyle hata atar (asılı kalmaz).
+ */
+export async function waitJob(api, id, until = job => job.state !== "running", { limitMs = 300_000 } = {}) {
+  const deadline = Date.now() + limitMs;
+  let last = null;
+  while (Date.now() < deadline) {
+    last = (await api.get(`/api/admin/devir/uygula/${id}`)).data;
+    if (until(last)) return last;
     await new Promise(resolve => setTimeout(resolve, 25));
   }
-  throw new Error("devir işi süresi doldu");
+  throw new Error(`devir işi süresi doldu (${Math.round(limitMs / 1000)} sn): ${JSON.stringify(last || {}).slice(0, 300)}`);
 }
 export async function takas(api, options = {}) {
   const { preview, started } = await startTakas(api, options);
