@@ -1,0 +1,7 @@
+toplam dosya 769 · parça başı 193 · ad2353fcc
+[kanit] d4a5d-tam-4: GEÇTİ · çıkış 0 · 1613/1613 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit ad2353f +1 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4
+
+real	23m37.650s
+user	12m29.445s
+sys	1m1.884s
+çıkış 0

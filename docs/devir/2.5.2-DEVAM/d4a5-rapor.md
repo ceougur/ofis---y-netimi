@@ -300,6 +300,18 @@ Komşu taraması (ders 10; devir komşuları + yeni test + Açılış Eşleştir
 | Hız (değişen yollar, 100 bin, iki TZ) | kötüleşme yok; 2 ölçüm yük > 2 → GEÇERSİZ, yerine dönüşümlü koşu (§9) |
 | Tam `npm test` dört parça (UTC, sıralı) | §15 |
 
+## §15 TAM TEST parça tablosu (İş 9; son kod — ürün kodu HEAD ile aynı; TAM checkout `/dev/shm/d4a5d-tam` = ad2353fcc, `package.json` "test" ile AYNI dosya kümesi `test/**/*.test.mjs` = 769 dosya, sıralı liste dörde bölündü; `--test-concurrency=1`, TZ=UTC, `HUKUK_LICENSE_URL=http://127.0.0.1:9`, `flock -s` ölçüm kilidi; kanıt `docs/kanit/2026-12-03/d4a5d-tam/`)
+
+| Parça | Dosya | Geçti / toplam | Başarısız / iptal / atlanan | Süre | Kırmızılar | Tabanda da mı |
+|---|---|---|---|---|---|---|
+| 1 | 193 | 1836 / 1836 | 0 / 0 / 0 | 17,5 dk | yok | — |
+| 2 | 193 | 1569 / 1569 | 0 / 0 / 0 | 24,3 dk | yok | — |
+| 3 | 193 | 1909 / 1909 | 0 / 0 / 0 | 25,9 dk | yok | — |
+| 4 | 190 | 1613 / 1613 | 0 / 0 / 0 | 23,6 dk | yok | — |
+| TOPLAM | 769 | **6927 / 6927** | 0 / 0 / 0 | 91,3 dk | yok | — |
+
+Dört parçanın dosya listesi birleşince 769 tekil dosya (eksik / çift yok — `tam-parca-*.txt`). Hüküm `tools/kanit.mjs kos`'un özetinden (çıkış kodu + `# tests/pass/fail/cancelled/skipped`), boru arkası
+`$?` değil. Yük: başka ajanlar çalışırken 2–6 (sonuç sayıları yükten bağımsız; hiçbir parça süre sınırına (75 dk) yaklaşmadı). Ders 30: lisans servisi kapalı adrese.
 ## §16 DEVİR NEDEN DURDU (bu turun eklediği / değiştirdiği / kaldırdığı nedenler — programın cümlesiyle AYNEN)
 
 - KALDIRILAN (2a): K'de yalnız 102.00 / 108.00'de (hesabı atanmamış eski banka / POS hareketi) bakiye varken takas başlatma reddi "Hesabı Atanmamış Banka Bakiyesi Var" artık ÇIKMAZ (bakiye yeni yıla açılışla
