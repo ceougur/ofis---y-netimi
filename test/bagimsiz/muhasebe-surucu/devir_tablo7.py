@@ -83,14 +83,14 @@ print("\n## Toplamlar (tz, grup)")
 for (tz, g), c in sorted(toplam.items()):
     print(f"{tz} {g}: " + " ".join(f"{k}={v}" for k, v in sorted(c.items())))
 
-print("\n## Bekleyen (U) — kimlik → senaryo sayısı · satır / olay sayısı (bütün TZ'ler toplamı)")
+print("\n## Bekleyen (U) — kimlik → senaryo sayısı · satır / olay sayısı (verilen BÜTÜN TZ klasörlerinin toplamı)")
 for k, (s, n) in sorted(bekleyen.items(), key=lambda kv: -kv[1][1]):
     print(f"- {k} → {len(s)} senaryo · {n}")
 
 if A.neden == "1":
     print("\n## DEVİR NEDEN DURDU — programın DURDURUR maddeleri (ilk TZ klasörü; cümleler saat diliminden bağımsız olmalı)")
     gorulen = {}
-    for kok in A.cikti.split(","):
+    for kok in A.cikti.split(",")[:1]:   # yalnız ilk klasörün ilk TZ'si (aynı madde iki kez sayılmasın)
         for d in tz_klasorleri(kok)[:1]:
             for f in sorted(glob.glob(os.path.join(d, "*.program.json"))):
                 ad = os.path.basename(f)[:-13]

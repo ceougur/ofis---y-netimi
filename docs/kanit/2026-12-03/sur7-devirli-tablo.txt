@@ -151,7 +151,7 @@ Europe-Istanbul yeni: AYNI=1825 K=42 OLCULEMEDI=2 P=0 R=11 SINIFLANMADI=0 SUSMA=
 UTC eski: AYNI=4986 K=0 OLCULEMEDI=158 P=3 R=0 SINIFLANMADI=0 SUSMA=0 U=43 adim_sinifsiz=0 olay:U=401 senaryo=44
 UTC yeni: AYNI=1825 K=42 OLCULEMEDI=2 P=0 R=11 SINIFLANMADI=0 SUSMA=0 U=2 adim_sinifsiz=0 olay:U=92 red:K=3 red:R=1 senaryo=25
 
-## Bekleyen (U) — kimlik → senaryo sayısı · satır / olay sayısı (bütün TZ'ler toplamı)
+## Bekleyen (U) — kimlik → senaryo sayısı · satır / olay sayısı (verilen BÜTÜN TZ klasörlerinin toplamı)
 - D4-YENI-YIL-KAYIT (yeni yıl dosyasına kayıt) → 24 senaryo · 438
 - D4-YENI-YIL-RAPOR (yeni yıl dosyası) → 56 senaryo · 312
 - D4-ARSIV (arşiv dosyası raporu) → 25 senaryo · 90
@@ -177,6 +177,6 @@ UTC yeni: AYNI=1825 K=42 OLCULEMEDI=2 P=0 R=11 SINIFLANMADI=0 SUSMA=0 U=2 adim_s
 - [kural-farki] Kural Farkı Düzeltme Fişi'ni Yazın — Kilitli dönemde (30.11.2026 ve öncesi) 1 kayıtta düzeltilmemiş Kural Değişikliği Farkı var; Kural Farkı Düzeltme Fişi'nin yazacağı tutar 3.000,00 TL (519 Eşleştirilecek Açılış Bakiyeleri alacak 3.000,00 TL ve 602 Diğer Gelirler (Hizmet, Taksitli Satış, Kayıt Tahsilatları) borç 3.000,00 TL). Kilitli dönemin defteri eski kuralla donmuş; fark düzeltilmeden devredilirse arşivin kapanışı güncel kuralla tutmaz. Yapılacaklar: (1) Yönetim › Sistem › Kural Farkı Düzeltme Fişi'ni açın. (2) Ön izlemedeki fişi kaydedin (tarihi 01.12.2026). (3) Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın. Gidilecek yer: Yönetim › Sistem › Kural Farkı Düzeltme Fişi. ⟶ gidilecek yer: Yönetim › Sistem › Kural Farkı Düzeltme Fişi
 
 ### Maddelerin görüldüğü yerler
-- kural-farki-kilit: s139a-kd2-kilit-K-fis-yeni-yila#4/borc_alacak, s139a-kd2-kilit-K-fis-yeni-yila#4/sadece_bakiye, s139b-kd2-kilit-tamamen-acilir#4/borc_alacak, s139b-kd2-kilit-tamamen-acilir#4/sadece_bakiye, s141-kd2-ret-nedenleri-kumesi#5/borc_alacak, s141-kd2-ret-nedenleri-kumesi#5/sadece_bakiye, s141-kd2-ret-nedenleri-kumesi#7/borc_alacak, s141-kd2-ret-nedenleri-kumesi#7/sadece_bakiye, s148b-kd3-kilidi-ac-etkin-fis-kilit-K#4/borc_alacak, s148b-kd3-kilidi-ac-etkin-fis-kilit-K#4/sadece_bakiye, s139a-kd2-kilit-K-fis-yeni-yila#4/borc_alacak, s139a-kd2-kilit-K-fis-yeni-yila#4/sadece_bakiye, s139b-kd2-kilit-tamamen-acilir#4/borc_alacak, s139b-kd2-kilit-tamamen-acilir#4/sadece_bakiye, s141-kd2-ret-nedenleri-kumesi#5/borc_alacak, s141-kd2-ret-nedenleri-kumesi#5/sadece_bakiye, s141-kd2-ret-nedenleri-kumesi#7/borc_alacak, s141-kd2-ret-nedenleri-kumesi#7/sadece_bakiye, s148b-kd3-kilidi-ac-etkin-fis-kilit-K#4/borc_alacak, s148b-kd3-kilidi-ac-etkin-fis-kilit-K#4/sadece_bakiye
-- kural-farki-fis-yeni-yilda: s139a-kd2-kilit-K-fis-yeni-yila#6/borc_alacak, s139a-kd2-kilit-K-fis-yeni-yila#6/sadece_bakiye, s139a-kd2-kilit-K-fis-yeni-yila#6/borc_alacak, s139a-kd2-kilit-K-fis-yeni-yila#6/sadece_bakiye
-- kural-farki: s141-kd2-ret-nedenleri-kumesi#9/borc_alacak, s141-kd2-ret-nedenleri-kumesi#9/sadece_bakiye, s141-kd2-ret-nedenleri-kumesi#9/borc_alacak, s141-kd2-ret-nedenleri-kumesi#9/sadece_bakiye
+- kural-farki-kilit: s139a-kd2-kilit-K-fis-yeni-yila#4/borc_alacak, s139a-kd2-kilit-K-fis-yeni-yila#4/sadece_bakiye, s139b-kd2-kilit-tamamen-acilir#4/borc_alacak, s139b-kd2-kilit-tamamen-acilir#4/sadece_bakiye, s141-kd2-ret-nedenleri-kumesi#5/borc_alacak, s141-kd2-ret-nedenleri-kumesi#5/sadece_bakiye, s141-kd2-ret-nedenleri-kumesi#7/borc_alacak, s141-kd2-ret-nedenleri-kumesi#7/sadece_bakiye, s148b-kd3-kilidi-ac-etkin-fis-kilit-K#4/borc_alacak, s148b-kd3-kilidi-ac-etkin-fis-kilit-K#4/sadece_bakiye
+- kural-farki-fis-yeni-yilda: s139a-kd2-kilit-K-fis-yeni-yila#6/borc_alacak, s139a-kd2-kilit-K-fis-yeni-yila#6/sadece_bakiye
+- kural-farki: s141-kd2-ret-nedenleri-kumesi#9/borc_alacak, s141-kd2-ret-nedenleri-kumesi#9/sadece_bakiye
