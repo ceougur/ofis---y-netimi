@@ -395,14 +395,18 @@ const DEVIR_GERI_AL_NEDENLERI = Object.freeze({
     nereye: DEVIR_TARGETS.yilSonuDevri,
     guvence: "Verileriniz değişmedi",
   }),
-  "son-devir-degil": ({ yil = "", sonYil = "" } = {}) => ({
-    baslik: "Yalnız Son Devir Geri Alınır",
-    neOldu: `${yearOf(yil)} yılının devri geri alınmak istendi; şirketin son devri ${yearOf(sonYil)} yılına ait`,
-    neden: `Devirler zincir hâlindedir: ${yearOf(sonYil)} yılının açılışları ${yearOf(yil)} devrinin sonucuna dayanır; önceki bir devir geri alınırsa sonraki yılın arşivi dayanaksız kalır`,
-    neYapmali: [`Önce ${yearOf(sonYil)} yılının devrini geri alın`, `Sonra gerekiyorsa ${yearOf(yil)} yılının devrini geri alın`],
-    nereye: DEVIR_TARGETS.yilSonuDevri,
-    guvence: "Verileriniz değişmedi",
-  }),
+  "son-devir-degil": ({ yil = "", sonYil = "" } = {}) => {
+    const eski = yearOf(yil) ? `${yearOf(yil)} yılının devri` : "önceki bir yılın devri";
+    const son = yearOf(sonYil) ? `${yearOf(sonYil)} yılının` : "son yılın";
+    return {
+      baslik: "Yalnız Son Devir Geri Alınır",
+      neOldu: `${eski.charAt(0).toLocaleUpperCase("tr-TR")}${eski.slice(1)} geri alınmak istendi; şirketin son devri ${yearOf(sonYil) ? `${yearOf(sonYil)} yılına ait` : "daha sonraki bir yıla ait"}`,
+      neden: `Devirler zincir hâlindedir: ${son} açılışları önceki devrin sonucuna dayanır; önceki bir devir geri alınırsa sonraki yılın arşivi dayanaksız kalır`,
+      neYapmali: [`Önce ${son} devrini geri alın`, `Sonra gerekiyorsa ${eski}ni geri alın`],
+      nereye: DEVIR_TARGETS.yilSonuDevri,
+      guvence: "Verileriniz değişmedi",
+    };
+  },
   "devir-tutarsiz": ({ yil = "" } = {}) => ({
     baslik: "Devir Kaydı Tutarsız",
     neOldu: `${yearOf(yil) ? `${yearOf(yil)} arşivinin` : "Arşivin"} kaydı ile şirketin çalışma dosyasındaki devir bilgisi birbirini tutmuyor`,
