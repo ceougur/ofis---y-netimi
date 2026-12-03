@@ -1,0 +1,547 @@
+gp04-b15-devir-bilgi [TZ=Europe/Istanbul]: 5 olay · yapıldı 3 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 28 ms
+    gp04-b15-devir-bilgi [Europe/Istanbul] öz denetim TAMAM · AYNI 52 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 41 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 1 (sınıfsız 1)  (2 sn + 0 sn)
+gp04-b15-devir-bilgi [TZ=UTC]: 5 olay · yapıldı 3 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 25 ms
+    gp04-b15-devir-bilgi [UTC] öz denetim TAMAM · AYNI 52 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 41 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 1 (sınıfsız 1)  (2 sn + 0 sn)
+gp05-b15-gider-odemesi-komsular [TZ=UTC]: 20 olay · yapıldı 15 · red 1 · api_yok 1 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 32 ms
+    gp05-b15-gider-odemesi-komsular [UTC] öz denetim TAMAM · AYNI 81 · U 1 · P 0 · K 0 · R 0 · SINIFLANMADI 81 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 1 · adım farkı 2 (sınıfsız 2)  (2 sn + 0 sn)
+gp05-b15-gider-odemesi-komsular [TZ=Europe/Istanbul]: 20 olay · yapıldı 15 · red 1 · api_yok 1 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 26 ms
+    gp05-b15-gider-odemesi-komsular [Europe/Istanbul] öz denetim TAMAM · AYNI 81 · U 1 · P 0 · K 0 · R 0 · SINIFLANMADI 81 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 1 · adım farkı 2 (sınıfsız 2)  (2 sn + 0 sn)
+rastgele-1 [TZ=UTC]: 1199 olay · yapıldı 1141 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 126 ms
+    rastgele-1 [UTC] öz denetim TAMAM · AYNI 335 · U 2 · P 0 · K 0 · R 0 · SINIFLANMADI 93 · ÖLÇÜLEMEDİ 34 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 11 (sınıfsız 11)  (57 sn + 54 sn)
+rastgele-1 [TZ=Europe/Istanbul]: 1199 olay · yapıldı 1141 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 174 ms
+    rastgele-1 [Europe/Istanbul] öz denetim TAMAM · AYNI 335 · U 2 · P 0 · K 0 · R 0 · SINIFLANMADI 93 · ÖLÇÜLEMEDİ 34 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 11 (sınıfsız 11)  (58 sn + 54 sn)
+rastgele-2 [TZ=UTC]: 1158 olay · yapıldı 1096 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 155 ms
+    rastgele-2 [UTC] öz denetim TAMAM · AYNI 328 · U 2 · P 0 · K 0 · R 0 · SINIFLANMADI 92 · ÖLÇÜLEMEDİ 34 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 13 (sınıfsız 13)  (55 sn + 42 sn)
+rastgele-2 [TZ=Europe/Istanbul]: 1158 olay · yapıldı 1096 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 142 ms
+    rastgele-2 [Europe/Istanbul] öz denetim TAMAM · AYNI 328 · U 2 · P 0 · K 0 · R 0 · SINIFLANMADI 92 · ÖLÇÜLEMEDİ 34 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 13 (sınıfsız 13)  (56 sn + 42 sn)
+rastgele-3 [TZ=UTC]: 1123 olay · yapıldı 1067 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 107 ms
+    rastgele-3 [UTC] öz denetim TAMAM · AYNI 346 · U 2 · P 0 · K 0 · R 0 · SINIFLANMADI 91 · ÖLÇÜLEMEDİ 34 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 17 (sınıfsız 17)  (49 sn + 13 sn)
+rastgele-3 [TZ=Europe/Istanbul]: 1123 olay · yapıldı 1067 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 138 ms
+    rastgele-3 [Europe/Istanbul] öz denetim TAMAM · AYNI 346 · U 2 · P 0 · K 0 · R 0 · SINIFLANMADI 91 · ÖLÇÜLEMEDİ 34 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 17 (sınıfsız 17)  (49 sn + 13 sn)
+rastgele-7 [TZ=UTC]: 1063 olay · yapıldı 1003 · red 0 · api_yok 0 · uygulanmadı 1 · sürücü hatası 0 · olay döngüsü en çok 180 ms
+    rastgele-7 [UTC] öz denetim TAMAM · AYNI 300 · U 2 · P 3 · K 0 · R 0 · SINIFLANMADI 93 · ÖLÇÜLEMEDİ 50 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 16 (sınıfsız 16)  (50 sn + 96 sn)
+s04-gider-yansitma-stopaj-devir [TZ=UTC]: 21 olay · yapıldı 13 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 35 ms
+    s04-gider-yansitma-stopaj-devir [UTC] öz denetim TAMAM · AYNI 146 · U 4 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+rastgele-7 [TZ=Europe/Istanbul]: 1063 olay · yapıldı 1003 · red 0 · api_yok 0 · uygulanmadı 1 · sürücü hatası 0 · olay döngüsü en çok 169 ms
+    rastgele-7 [Europe/Istanbul] öz denetim TAMAM · AYNI 300 · U 2 · P 3 · K 0 · R 0 · SINIFLANMADI 93 · ÖLÇÜLEMEDİ 50 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 16 (sınıfsız 16)  (50 sn + 97 sn)
+s04-gider-yansitma-stopaj-devir [TZ=Europe/Istanbul]: 21 olay · yapıldı 13 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 23 ms
+    s04-gider-yansitma-stopaj-devir [Europe/Istanbul] öz denetim TAMAM · AYNI 146 · U 4 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s122-kd-kredi-devri [TZ=UTC]: 13 olay · yapıldı 7 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 22 ms
+    s122-kd-kredi-devri [UTC] öz denetim TAMAM · AYNI 60 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s122-kd-kredi-devri [TZ=Europe/Istanbul]: 13 olay · yapıldı 7 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 24 ms
+    s122-kd-kredi-devri [Europe/Istanbul] öz denetim TAMAM · AYNI 60 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s123-kd-hesapsiz-acilis-oncesi-devir [TZ=UTC]: 9 olay · yapıldı 6 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 33 ms
+    s123-kd-hesapsiz-acilis-oncesi-devir [UTC] öz denetim TAMAM · AYNI 76 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 2) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s123-kd-hesapsiz-acilis-oncesi-devir [TZ=Europe/Istanbul]: 9 olay · yapıldı 6 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 30 ms
+    s123-kd-hesapsiz-acilis-oncesi-devir [Europe/Istanbul] öz denetim TAMAM · AYNI 76 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 2) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s124a-kd-acilis-olabilir-onay-devir [TZ=UTC]: 10 olay · yapıldı 6 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 193 ms
+    s124a-kd-acilis-olabilir-onay-devir [UTC] öz denetim TAMAM · AYNI 87 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (3 sn + 0 sn)
+s124a-kd-acilis-olabilir-onay-devir [TZ=Europe/Istanbul]: 10 olay · yapıldı 6 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 165 ms
+    s124a-kd-acilis-olabilir-onay-devir [Europe/Istanbul] öz denetim TAMAM · AYNI 87 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (3 sn + 0 sn)
+s124b-kd-acilis-olabilir-ret-devir [TZ=UTC]: 10 olay · yapıldı 6 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 157 ms
+    s124b-kd-acilis-olabilir-ret-devir [UTC] öz denetim TAMAM · AYNI 79 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (3 sn + 0 sn)
+s124b-kd-acilis-olabilir-ret-devir [TZ=Europe/Istanbul]: 10 olay · yapıldı 6 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 141 ms
+    s124b-kd-acilis-olabilir-ret-devir [Europe/Istanbul] öz denetim TAMAM · AYNI 79 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (3 sn + 0 sn)
+s125-kd-kural-farki-devir [TZ=UTC]: 13 olay · yapıldı 8 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 183 ms
+    s125-kd-kural-farki-devir [UTC] öz denetim TAMAM · AYNI 76 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (3 sn + 0 sn)
+s125-kd-kural-farki-devir [TZ=Europe/Istanbul]: 13 olay · yapıldı 8 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 166 ms
+    s125-kd-kural-farki-devir [Europe/Istanbul] öz denetim TAMAM · AYNI 76 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (3 sn + 0 sn)
+s126-kd-excel-karti-devir [TZ=UTC]: 11 olay · yapıldı 4 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 65 ms
+    s126-kd-excel-karti-devir [UTC] öz denetim TAMAM · AYNI 62 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 2 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s126-kd-excel-karti-devir [TZ=Europe/Istanbul]: 11 olay · yapıldı 4 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 39 ms
+    s126-kd-excel-karti-devir [Europe/Istanbul] öz denetim TAMAM · AYNI 62 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 2 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s127-kd-kapali-odenmis-kart-devir [TZ=UTC]: 24 olay · yapıldı 15 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 31 ms
+    s127-kd-kapali-odenmis-kart-devir [UTC] öz denetim TAMAM · AYNI 101 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s127-kd-kapali-odenmis-kart-devir [TZ=Europe/Istanbul]: 24 olay · yapıldı 15 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 36 ms
+    s127-kd-kapali-odenmis-kart-devir [Europe/Istanbul] öz denetim TAMAM · AYNI 101 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s128-kd-degersiz-alacak-devir [TZ=UTC]: 15 olay · yapıldı 10 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 25 ms
+    s128-kd-degersiz-alacak-devir [UTC] öz denetim TAMAM · AYNI 59 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s128-kd-degersiz-alacak-devir [TZ=Europe/Istanbul]: 15 olay · yapıldı 10 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 35 ms
+    s128-kd-degersiz-alacak-devir [Europe/Istanbul] öz denetim TAMAM · AYNI 59 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s129-kd-k-oncesi-kayit-devir-tabani [TZ=UTC]: 22 olay · yapıldı 13 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 29 ms
+    s129-kd-k-oncesi-kayit-devir-tabani [UTC] öz denetim TAMAM · AYNI 97 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s129-kd-k-oncesi-kayit-devir-tabani [TZ=Europe/Istanbul]: 22 olay · yapıldı 13 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 34 ms
+    s129-kd-k-oncesi-kayit-devir-tabani [Europe/Istanbul] öz denetim TAMAM · AYNI 97 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s130-kd-esmm-defter-turu-devir [TZ=UTC]: 10 olay · yapıldı 4 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 85 ms
+    s130-kd-esmm-defter-turu-devir [UTC] öz denetim TAMAM · AYNI 128 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s130-kd-esmm-defter-turu-devir [TZ=Europe/Istanbul]: 10 olay · yapıldı 4 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 23 ms
+    s130-kd-esmm-defter-turu-devir [Europe/Istanbul] öz denetim TAMAM · AYNI 128 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s131-kd-cari-turu-devir [TZ=UTC]: 8 olay · yapıldı 2 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 25 ms
+    s131-kd-cari-turu-devir [UTC] öz denetim TAMAM · AYNI 57 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s131-kd-cari-turu-devir [TZ=Europe/Istanbul]: 8 olay · yapıldı 2 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 26 ms
+    s131-kd-cari-turu-devir [Europe/Istanbul] öz denetim TAMAM · AYNI 57 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s132-kd-odeme-sozu-devir [TZ=UTC]: 11 olay · yapıldı 4 · red 0 · api_yok 0 · uygulanmadı 1 · sürücü hatası 0 · olay döngüsü en çok 31 ms
+    s132-kd-odeme-sozu-devir [UTC] öz denetim TAMAM · AYNI 59 · U 1 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s132-kd-odeme-sozu-devir [TZ=Europe/Istanbul]: 11 olay · yapıldı 4 · red 0 · api_yok 0 · uygulanmadı 1 · sürücü hatası 0 · olay döngüsü en çok 25 ms
+    s132-kd-odeme-sozu-devir [Europe/Istanbul] öz denetim TAMAM · AYNI 59 · U 1 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s133-kd-geri-al-yeniden-devir [TZ=UTC]: 9 olay · yapıldı 5 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 23 ms
+    s133-kd-geri-al-yeniden-devir [UTC] öz denetim TAMAM · AYNI 75 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s133-kd-geri-al-yeniden-devir [TZ=Europe/Istanbul]: 9 olay · yapıldı 5 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 31 ms
+    s133-kd-geri-al-yeniden-devir [Europe/Istanbul] öz denetim TAMAM · AYNI 75 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s134-kd-ikinci-yil-devri-kar [TZ=UTC]: 11 olay · yapıldı 2 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 26 ms
+    s134-kd-ikinci-yil-devri-kar [UTC] öz denetim TAMAM · AYNI 57 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s134-kd-ikinci-yil-devri-kar [TZ=Europe/Istanbul]: 11 olay · yapıldı 2 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 32 ms
+    s134-kd-ikinci-yil-devri-kar [Europe/Istanbul] öz denetim TAMAM · AYNI 57 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s135-kd-ikinci-yil-devri-zarar [TZ=UTC]: 7 olay · yapıldı 2 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 26 ms
+    s135-kd-ikinci-yil-devri-zarar [UTC] öz denetim TAMAM · AYNI 57 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s135-kd-ikinci-yil-devri-zarar [TZ=Europe/Istanbul]: 7 olay · yapıldı 2 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 28 ms
+    s135-kd-ikinci-yil-devri-zarar [Europe/Istanbul] öz denetim TAMAM · AYNI 57 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s136a-kd2-mahsup-k-oncesi-alis-devirli [TZ=UTC]: 14 olay · yapıldı 8 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 31 ms
+    s136a-kd2-mahsup-k-oncesi-alis-devirli [UTC] öz denetim TAMAM · AYNI 58 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s136a-kd2-mahsup-k-oncesi-alis-devirli [TZ=Europe/Istanbul]: 14 olay · yapıldı 8 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 27 ms
+    s136a-kd2-mahsup-k-oncesi-alis-devirli [Europe/Istanbul] öz denetim TAMAM · AYNI 58 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s137a-kd2-mahsup-kismi [TZ=UTC]: 12 olay · yapıldı 8 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 26 ms
+    s137a-kd2-mahsup-kismi [UTC] öz denetim TAMAM · AYNI 58 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s137a-kd2-mahsup-kismi [TZ=Europe/Istanbul]: 12 olay · yapıldı 8 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 27 ms
+    s137a-kd2-mahsup-kismi [Europe/Istanbul] öz denetim TAMAM · AYNI 58 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s137b-kd2-mahsup-devirden-once-silindi [TZ=UTC]: 13 olay · yapıldı 9 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 26 ms
+    s137b-kd2-mahsup-devirden-once-silindi [UTC] öz denetim TAMAM · AYNI 58 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s137b-kd2-mahsup-devirden-once-silindi [TZ=Europe/Istanbul]: 13 olay · yapıldı 9 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 26 ms
+    s137b-kd2-mahsup-devirden-once-silindi [Europe/Istanbul] öz denetim TAMAM · AYNI 58 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s137c-kd2-mahsup-devirden-sonra-silindi [TZ=UTC]: 13 olay · yapıldı 8 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 30 ms
+    s137c-kd2-mahsup-devirden-sonra-silindi [UTC] öz denetim TAMAM · AYNI 58 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s137c-kd2-mahsup-devirden-sonra-silindi [TZ=Europe/Istanbul]: 13 olay · yapıldı 8 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 21 ms
+    s137c-kd2-mahsup-devirden-sonra-silindi [Europe/Istanbul] öz denetim TAMAM · AYNI 58 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s137d-kd2-mahsup-kilit-K-iken-yazildi [TZ=UTC]: 13 olay · yapıldı 9 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 25 ms
+    s137d-kd2-mahsup-kilit-K-iken-yazildi [UTC] öz denetim TAMAM · AYNI 47 · U 0 · P 0 · K 0 · R 11 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s137d-kd2-mahsup-kilit-K-iken-yazildi [TZ=Europe/Istanbul]: 13 olay · yapıldı 9 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 23 ms
+    s137d-kd2-mahsup-kilit-K-iken-yazildi [Europe/Istanbul] öz denetim TAMAM · AYNI 47 · U 0 · P 0 · K 0 · R 11 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s138a-kd2-mahsup-k-oncesi-satis-devirli [TZ=UTC]: 15 olay · yapıldı 9 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 22 ms
+    s138a-kd2-mahsup-k-oncesi-satis-devirli [UTC] öz denetim TAMAM · AYNI 57 · U 0 · P 0 · K 10 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s138a-kd2-mahsup-k-oncesi-satis-devirli [TZ=Europe/Istanbul]: 15 olay · yapıldı 9 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 28 ms
+    s138a-kd2-mahsup-k-oncesi-satis-devirli [Europe/Istanbul] öz denetim TAMAM · AYNI 57 · U 0 · P 0 · K 10 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s139a-kd2-kilit-K-fis-yeni-yila [TZ=UTC]: 18 olay · yapıldı 12 · red 2 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 194 ms
+    s139a-kd2-kilit-K-fis-yeni-yila [UTC] öz denetim TAMAM · AYNI 76 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (5 sn + 0 sn)
+s139a-kd2-kilit-K-fis-yeni-yila [TZ=Europe/Istanbul]: 18 olay · yapıldı 12 · red 2 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 148 ms
+    s139a-kd2-kilit-K-fis-yeni-yila [Europe/Istanbul] öz denetim TAMAM · AYNI 76 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (5 sn + 0 sn)
+s139b-kd2-kilit-tamamen-acilir [TZ=UTC]: 15 olay · yapıldı 9 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 229 ms
+    s139b-kd2-kilit-tamamen-acilir [UTC] öz denetim TAMAM · AYNI 76 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (4 sn + 0 sn)
+s139b-kd2-kilit-tamamen-acilir [TZ=Europe/Istanbul]: 15 olay · yapıldı 9 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 250 ms
+    s139b-kd2-kilit-tamamen-acilir [Europe/Istanbul] öz denetim TAMAM · AYNI 76 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (3 sn + 0 sn)
+s140-kd2-excel-kayit-tarihi-devir [TZ=UTC]: 12 olay · yapıldı 7 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 44 ms
+    s140-kd2-excel-kayit-tarihi-devir [UTC] öz denetim TAMAM · AYNI 83 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s140-kd2-excel-kayit-tarihi-devir [TZ=Europe/Istanbul]: 12 olay · yapıldı 7 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 42 ms
+    s140-kd2-excel-kayit-tarihi-devir [Europe/Istanbul] öz denetim TAMAM · AYNI 83 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s141-kd2-ret-nedenleri-kumesi [TZ=UTC]: 16 olay · yapıldı 12 · red 3 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 245 ms
+    s141-kd2-ret-nedenleri-kumesi [UTC] öz denetim TAMAM · AYNI 81 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (5 sn + 0 sn)
+s141-kd2-ret-nedenleri-kumesi [TZ=Europe/Istanbul]: 16 olay · yapıldı 12 · red 3 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 157 ms
+    s141-kd2-ret-nedenleri-kumesi [Europe/Istanbul] öz denetim TAMAM · AYNI 81 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (5 sn + 0 sn)
+s142-kd2-ayni-yil-ikinci-devir [TZ=UTC]: 11 olay · yapıldı 2 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 25 ms
+    s142-kd2-ayni-yil-ikinci-devir [UTC] öz denetim TAMAM · AYNI 57 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s142-kd2-ayni-yil-ikinci-devir [TZ=Europe/Istanbul]: 11 olay · yapıldı 2 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 27 ms
+    s142-kd2-ayni-yil-ikinci-devir [Europe/Istanbul] öz denetim TAMAM · AYNI 57 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s143a-kd2-hesapsiz-pos-devir-kapanissiz [TZ=UTC]: 12 olay · yapıldı 8 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 22 ms
+    s143a-kd2-hesapsiz-pos-devir-kapanissiz [UTC] öz denetim TAMAM · AYNI 86 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s143a-kd2-hesapsiz-pos-devir-kapanissiz [TZ=Europe/Istanbul]: 12 olay · yapıldı 8 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 27 ms
+    s143a-kd2-hesapsiz-pos-devir-kapanissiz [Europe/Istanbul] öz denetim TAMAM · AYNI 86 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s143b-kd2-hesapsiz-pos-devir-kapanisli [TZ=UTC]: 14 olay · yapıldı 10 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 37 ms
+    s143b-kd2-hesapsiz-pos-devir-kapanisli [UTC] öz denetim TAMAM · AYNI 86 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s143b-kd2-hesapsiz-pos-devir-kapanisli [TZ=Europe/Istanbul]: 14 olay · yapıldı 10 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 39 ms
+    s143b-kd2-hesapsiz-pos-devir-kapanisli [Europe/Istanbul] öz denetim TAMAM · AYNI 86 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s145-kd3-kart-kapat-belge-tarihi [TZ=UTC]: 13 olay · yapıldı 9 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 27 ms
+    s145-kd3-kart-kapat-belge-tarihi [UTC] öz denetim TAMAM · AYNI 75 · U 2 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s145-kd3-kart-kapat-belge-tarihi [TZ=Europe/Istanbul]: 13 olay · yapıldı 9 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 26 ms
+    s145-kd3-kart-kapat-belge-tarihi [Europe/Istanbul] öz denetim TAMAM · AYNI 75 · U 2 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s146a-kd3-bm5-k-sonrasi-kart-kapat-devirli [TZ=UTC]: 9 olay · yapıldı 4 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 33 ms
+    s146a-kd3-bm5-k-sonrasi-kart-kapat-devirli [UTC] öz denetim TAMAM · AYNI 69 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s146a-kd3-bm5-k-sonrasi-kart-kapat-devirli [TZ=Europe/Istanbul]: 9 olay · yapıldı 4 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 28 ms
+    s146a-kd3-bm5-k-sonrasi-kart-kapat-devirli [Europe/Istanbul] öz denetim TAMAM · AYNI 69 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s147-kd3-uzman-ilk-kabul-raporlar [TZ=UTC]: 16 olay · yapıldı 10 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 67 ms
+    s147-kd3-uzman-ilk-kabul-raporlar [UTC] öz denetim TAMAM · AYNI 97 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 2 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s147-kd3-uzman-ilk-kabul-raporlar [TZ=Europe/Istanbul]: 16 olay · yapıldı 10 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 44 ms
+    s147-kd3-uzman-ilk-kabul-raporlar [Europe/Istanbul] öz denetim TAMAM · AYNI 97 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 2 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi [TZ=UTC]: 19 olay · yapıldı 12 · red 2 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 187 ms
+    s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi [UTC] öz denetim TAMAM · AYNI 78 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (3 sn + 0 sn)
+s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi [TZ=Europe/Istanbul]: 19 olay · yapıldı 12 · red 2 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 142 ms
+    s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi [Europe/Istanbul] öz denetim TAMAM · AYNI 78 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (3 sn + 0 sn)
+s148b-kd3-kilidi-ac-etkin-fis-kilit-K [TZ=UTC]: 18 olay · yapıldı 12 · red 2 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 170 ms
+    s148b-kd3-kilidi-ac-etkin-fis-kilit-K [UTC] öz denetim TAMAM · AYNI 76 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (4 sn + 0 sn)
+s148b-kd3-kilidi-ac-etkin-fis-kilit-K [TZ=Europe/Istanbul]: 18 olay · yapıldı 12 · red 2 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 198 ms
+    s148b-kd3-kilidi-ac-etkin-fis-kilit-K [Europe/Istanbul] öz denetim TAMAM · AYNI 76 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (4 sn + 0 sn)
+s149a-kd3-st51-bakiye-sifir-sadece-bakiye [TZ=UTC]: 13 olay · yapıldı 7 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 25 ms
+    s149a-kd3-st51-bakiye-sifir-sadece-bakiye [UTC] öz denetim TAMAM · AYNI 44 · U 0 · P 0 · K 16 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s149a-kd3-st51-bakiye-sifir-sadece-bakiye [TZ=Europe/Istanbul]: 13 olay · yapıldı 7 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 34 ms
+    s149a-kd3-st51-bakiye-sifir-sadece-bakiye [Europe/Istanbul] öz denetim TAMAM · AYNI 44 · U 0 · P 0 · K 16 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s149b-kd3-st51-bakiye-sifir-borc-alacak [TZ=UTC]: 13 olay · yapıldı 7 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 32 ms
+    s149b-kd3-st51-bakiye-sifir-borc-alacak [UTC] öz denetim TAMAM · AYNI 44 · U 0 · P 0 · K 16 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s149b-kd3-st51-bakiye-sifir-borc-alacak [TZ=Europe/Istanbul]: 13 olay · yapıldı 7 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 39 ms
+    s149b-kd3-st51-bakiye-sifir-borc-alacak [Europe/Istanbul] öz denetim TAMAM · AYNI 44 · U 0 · P 0 · K 16 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s150-kd3-stok-urun-urun-devir [TZ=UTC]: 12 olay · yapıldı 10 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 37 ms
+    s150-kd3-stok-urun-urun-devir [UTC] öz denetim TAMAM · AYNI 113 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s150-kd3-stok-urun-urun-devir [TZ=Europe/Istanbul]: 12 olay · yapıldı 10 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 32 ms
+    s150-kd3-stok-urun-urun-devir [Europe/Istanbul] öz denetim TAMAM · AYNI 113 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s151-kd3-evrak-yon-durum-devir [TZ=UTC]: 39 olay · yapıldı 30 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 30 ms
+    s151-kd3-evrak-yon-durum-devir [UTC] öz denetim TAMAM · AYNI 139 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s151-kd3-evrak-yon-durum-devir [TZ=Europe/Istanbul]: 39 olay · yapıldı 30 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 36 ms
+    s151-kd3-evrak-yon-durum-devir [Europe/Istanbul] öz denetim TAMAM · AYNI 139 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s152-kd3-bm6-odeme-kalemi-devir [TZ=UTC]: 13 olay · yapıldı 10 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 27 ms
+    s152-kd3-bm6-odeme-kalemi-devir [UTC] öz denetim TAMAM · AYNI 94 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s152-kd3-bm6-odeme-kalemi-devir [TZ=Europe/Istanbul]: 13 olay · yapıldı 10 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 26 ms
+    s152-kd3-bm6-odeme-kalemi-devir [Europe/Istanbul] öz denetim TAMAM · AYNI 94 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s155-kd3-devri-yenile-st21 [TZ=UTC]: 14 olay · yapıldı 8 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 29 ms
+    s155-kd3-devri-yenile-st21 [UTC] öz denetim TAMAM · AYNI 58 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s155-kd3-devri-yenile-st21 [TZ=Europe/Istanbul]: 14 olay · yapıldı 8 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 27 ms
+    s155-kd3-devri-yenile-st21 [Europe/Istanbul] öz denetim TAMAM · AYNI 58 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s156-kd3-zincirleme-devir-st21 [TZ=UTC]: 12 olay · yapıldı 2 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 28 ms
+    s156-kd3-zincirleme-devir-st21 [UTC] öz denetim TAMAM · AYNI 57 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s156-kd3-zincirleme-devir-st21 [TZ=Europe/Istanbul]: 12 olay · yapıldı 2 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 23 ms
+    s156-kd3-zincirleme-devir-st21 [Europe/Istanbul] öz denetim TAMAM · AYNI 57 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s21-devir-ayni-adli-iki-cari [TZ=UTC]: 9 olay · yapıldı 6 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 29 ms
+    s21-devir-ayni-adli-iki-cari [UTC] öz denetim TAMAM · AYNI 83 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s21-devir-ayni-adli-iki-cari [TZ=Europe/Istanbul]: 9 olay · yapıldı 6 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 33 ms
+    s21-devir-ayni-adli-iki-cari [Europe/Istanbul] öz denetim TAMAM · AYNI 83 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s22-devir-temel [TZ=UTC]: 35 olay · yapıldı 27 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 30 ms
+    s22-devir-temel [UTC] öz denetim TAMAM · AYNI 160 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s22-devir-temel [TZ=Europe/Istanbul]: 35 olay · yapıldı 27 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 27 ms
+    s22-devir-temel [Europe/Istanbul] öz denetim TAMAM · AYNI 160 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s23-devir-pos-valor-kg6 [TZ=UTC]: 7 olay · yapıldı 3 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 45 ms
+    s23-devir-pos-valor-kg6 [UTC] öz denetim TAMAM · AYNI 42 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s23-devir-pos-valor-kg6 [TZ=Europe/Istanbul]: 7 olay · yapıldı 3 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 29 ms
+    s23-devir-pos-valor-kg6 [Europe/Istanbul] öz denetim TAMAM · AYNI 42 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s24-devir-eksi-stok-kg9 [TZ=UTC]: 12 olay · yapıldı 6 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 27 ms
+    s24-devir-eksi-stok-kg9 [UTC] öz denetim TAMAM · AYNI 105 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s24-devir-eksi-stok-kg9 [TZ=Europe/Istanbul]: 12 olay · yapıldı 6 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 44 ms
+    s24-devir-eksi-stok-kg9 [Europe/Istanbul] öz denetim TAMAM · AYNI 105 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s25-devir-onceki-yil-kg12 [TZ=UTC]: 20 olay · yapıldı 15 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 29 ms
+    s25-devir-onceki-yil-kg12 [UTC] öz denetim TAMAM · AYNI 139 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s25-devir-onceki-yil-kg12 [TZ=Europe/Istanbul]: 20 olay · yapıldı 15 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 29 ms
+    s25-devir-onceki-yil-kg12 [Europe/Istanbul] öz denetim TAMAM · AYNI 139 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s26a-devir-borc-ve-alacaklari-aktar [TZ=UTC]: 15 olay · yapıldı 11 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 46 ms
+    s26a-devir-borc-ve-alacaklari-aktar [UTC] öz denetim TAMAM · AYNI 78 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s26a-devir-borc-ve-alacaklari-aktar [TZ=Europe/Istanbul]: 15 olay · yapıldı 11 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 28 ms
+    s26a-devir-borc-ve-alacaklari-aktar [Europe/Istanbul] öz denetim TAMAM · AYNI 78 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s26b-devir-sadece-bakiyeyi-aktar [TZ=UTC]: 15 olay · yapıldı 11 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 24 ms
+    s26b-devir-sadece-bakiyeyi-aktar [UTC] öz denetim TAMAM · AYNI 78 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s26b-devir-sadece-bakiyeyi-aktar [TZ=Europe/Istanbul]: 15 olay · yapıldı 11 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 34 ms
+    s26b-devir-sadece-bakiyeyi-aktar [Europe/Istanbul] öz denetim TAMAM · AYNI 78 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s27-devir-yoldaki-supheli-evrak-taksit [TZ=UTC]: 28 olay · yapıldı 20 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 29 ms
+    s27-devir-yoldaki-supheli-evrak-taksit [UTC] öz denetim TAMAM · AYNI 150 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 2 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s27-devir-yoldaki-supheli-evrak-taksit [TZ=Europe/Istanbul]: 28 olay · yapıldı 20 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 37 ms
+    s27-devir-yoldaki-supheli-evrak-taksit [Europe/Istanbul] öz denetim TAMAM · AYNI 150 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 2 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (3 sn + 0 sn)
+s28-devri-yenile-kg7 [TZ=UTC]: 15 olay · yapıldı 5 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 42 ms
+    s28-devri-yenile-kg7 [UTC] öz denetim TAMAM · AYNI 87 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s28-devri-yenile-kg7 [TZ=Europe/Istanbul]: 15 olay · yapıldı 5 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 26 ms
+    s28-devri-yenile-kg7 [Europe/Istanbul] öz denetim TAMAM · AYNI 87 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s29-devri-geri-al [TZ=UTC]: 9 olay · yapıldı 5 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 30 ms
+    s29-devri-geri-al [UTC] öz denetim TAMAM · AYNI 75 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s29-devri-geri-al [TZ=Europe/Istanbul]: 9 olay · yapıldı 5 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 31 ms
+    s29-devri-geri-al [Europe/Istanbul] öz denetim TAMAM · AYNI 75 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s31-eslestirme-sonra-devir [TZ=UTC]: 8 olay · yapıldı 6 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 31 ms
+    s31-eslestirme-sonra-devir [UTC] öz denetim TAMAM · AYNI 109 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s31-eslestirme-sonra-devir [TZ=Europe/Istanbul]: 8 olay · yapıldı 6 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 28 ms
+    s31-eslestirme-sonra-devir [Europe/Istanbul] öz denetim TAMAM · AYNI 109 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s32-yil-donumu-29-subat [TZ=UTC]: 22 olay · yapıldı 12 · red 2 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 26 ms
+    s32-yil-donumu-29-subat [UTC] öz denetim TAMAM · AYNI 101 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s32-yil-donumu-29-subat [TZ=Europe/Istanbul]: 22 olay · yapıldı 12 · red 2 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 55 ms
+    s32-yil-donumu-29-subat [Europe/Istanbul] öz denetim TAMAM · AYNI 101 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s34-ocakta-aralik-iadesi [TZ=UTC]: 12 olay · yapıldı 6 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 30 ms
+    s34-ocakta-aralik-iadesi [UTC] öz denetim TAMAM · AYNI 107 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s34-ocakta-aralik-iadesi [TZ=Europe/Istanbul]: 12 olay · yapıldı 6 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 29 ms
+    s34-ocakta-aralik-iadesi [Europe/Istanbul] öz denetim TAMAM · AYNI 107 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s39-mahsup-acik-kalem [TZ=UTC]: 12 olay · yapıldı 9 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 27 ms
+    s39-mahsup-acik-kalem [UTC] öz denetim TAMAM · AYNI 64 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s39-mahsup-acik-kalem [TZ=Europe/Istanbul]: 12 olay · yapıldı 9 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 29 ms
+    s39-mahsup-acik-kalem [Europe/Istanbul] öz denetim TAMAM · AYNI 64 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s45-m2-devirde-gecikmis-ayni [TZ=UTC]: 21 olay · yapıldı 12 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 25 ms
+    s45-m2-devirde-gecikmis-ayni [UTC] öz denetim TAMAM · AYNI 77 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s45-m2-devirde-gecikmis-ayni [TZ=Europe/Istanbul]: 21 olay · yapıldı 12 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 27 ms
+    s45-m2-devirde-gecikmis-ayni [Europe/Istanbul] öz denetim TAMAM · AYNI 77 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s46-m3-m12-tek-net-satir-ekstre [TZ=UTC]: 17 olay · yapıldı 14 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 28 ms
+    s46-m3-m12-tek-net-satir-ekstre [UTC] öz denetim TAMAM · AYNI 102 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s46-m3-m12-tek-net-satir-ekstre [TZ=Europe/Istanbul]: 17 olay · yapıldı 14 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 28 ms
+    s46-m3-m12-tek-net-satir-ekstre [Europe/Istanbul] öz denetim TAMAM · AYNI 102 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s47-m4-onceki-yil-kilitli [TZ=UTC]: 27 olay · yapıldı 19 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 30 ms
+    s47-m4-onceki-yil-kilitli [UTC] öz denetim TAMAM · AYNI 154 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s47-m4-onceki-yil-kilitli [TZ=Europe/Istanbul]: 27 olay · yapıldı 19 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 23 ms
+    s47-m4-onceki-yil-kilitli [Europe/Istanbul] öz denetim TAMAM · AYNI 154 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s48-m5-eksi-stok-devri [TZ=UTC]: 10 olay · yapıldı 4 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 40 ms
+    s48-m5-eksi-stok-devri [UTC] öz denetim TAMAM · AYNI 88 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s48-m5-eksi-stok-devri [TZ=Europe/Istanbul]: 10 olay · yapıldı 4 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 27 ms
+    s48-m5-eksi-stok-devri [Europe/Istanbul] öz denetim TAMAM · AYNI 88 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s50-m13-supheli-devir [TZ=UTC]: 13 olay · yapıldı 6 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 26 ms
+    s50-m13-supheli-devir [UTC] öz denetim TAMAM · AYNI 68 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 2 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s50-m13-supheli-devir [TZ=Europe/Istanbul]: 13 olay · yapıldı 6 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 26 ms
+    s50-m13-supheli-devir [Europe/Istanbul] öz denetim TAMAM · AYNI 68 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 2 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s56-r3-kilitli-bag [TZ=UTC]: 31 olay · yapıldı 21 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 35 ms
+    s56-r3-kilitli-bag [UTC] öz denetim TAMAM · AYNI 70 · U 3 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (3 sn + 0 sn)
+s56-r3-kilitli-bag [TZ=Europe/Istanbul]: 31 olay · yapıldı 21 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 26 ms
+    s56-r3-kilitli-bag [Europe/Istanbul] öz denetim TAMAM · AYNI 70 · U 3 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (3 sn + 0 sn)
+s63-s11-kilitli-karsiliksiz [TZ=UTC]: 73 olay · yapıldı 42 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 35 ms
+    s63-s11-kilitli-karsiliksiz [UTC] öz denetim TAMAM · AYNI 92 · U 7 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (3 sn + 0 sn)
+s63-s11-kilitli-karsiliksiz [TZ=Europe/Istanbul]: 73 olay · yapıldı 42 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 45 ms
+    s63-s11-kilitli-karsiliksiz [Europe/Istanbul] öz denetim TAMAM · AYNI 92 · U 7 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (3 sn + 0 sn)
+s66-s18-avans-evrak-karsiliksiz [TZ=UTC]: 36 olay · yapıldı 20 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 41 ms
+    s66-s18-avans-evrak-karsiliksiz [UTC] öz denetim TAMAM · AYNI 106 · U 6 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (3 sn + 0 sn)
+s66-s18-avans-evrak-karsiliksiz [TZ=Europe/Istanbul]: 36 olay · yapıldı 20 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 43 ms
+    s66-s18-avans-evrak-karsiliksiz [Europe/Istanbul] öz denetim TAMAM · AYNI 106 · U 6 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (3 sn + 0 sn)
+s72-s21-pos-valor-resmi-tatil [TZ=UTC]: 32 olay · yapıldı 21 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 27 ms
+    s72-s21-pos-valor-resmi-tatil [UTC] öz denetim TAMAM · AYNI 60 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s72-s21-pos-valor-resmi-tatil [TZ=Europe/Istanbul]: 32 olay · yapıldı 21 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 29 ms
+    s72-s21-pos-valor-resmi-tatil [Europe/Istanbul] öz denetim TAMAM · AYNI 60 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s73-s24-devir-k-kilidi [TZ=UTC]: 49 olay · yapıldı 24 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 28 ms
+    s73-s24-devir-k-kilidi [UTC] öz denetim TAMAM · AYNI 85 · U 6 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (3 sn + 0 sn)
+s73-s24-devir-k-kilidi [TZ=Europe/Istanbul]: 49 olay · yapıldı 24 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 33 ms
+    s73-s24-devir-k-kilidi [Europe/Istanbul] öz denetim TAMAM · AYNI 85 · U 6 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (3 sn + 0 sn)
+
+AYNI 13646 · U 76 · P 6 · K 90 · R 24 · SINIFLANMADI 982 · ÖLÇÜLEMEDİ 320 · SUSMA 0 (adım 0, ara adım 4) · red farkı 2 · uygulanamayan olay 2 · sınıfsız adım farkı 120 · değişmez 0 · öz denetim bozuk 0 · koşu hatası 0
+Ölçüm (olay döngüsü en çok, ms): s139b-kd2-kilit-tamamen-acilir [Europe/Istanbul] 250 (koşu 3 sn; GET ledger ort 5 / en çok 11 ms) · s141-kd2-ret-nedenleri-kumesi [UTC] 245 (koşu 5 sn; GET ledger ort 5 / en çok 20 ms) · s139b-kd2-kilit-tamamen-acilir [UTC] 229 (koşu 4 sn; GET ledger ort 4 / en çok 7 ms) · s148b-kd3-kilidi-ac-etkin-fis-kilit-K [Europe/Istanbul] 198 (koşu 4 sn; GET ledger ort 5 / en çok 9 ms) · s139a-kd2-kilit-K-fis-yeni-yila [UTC] 194 (koşu 5 sn; GET ledger ort 5 / en çok 11 ms)
+DEVİR: karşılaştırılan devir satırı 13256 · BEKLEYEN OLAY (devirden sonra, program devri uygulamıyor — U) 990
+ÖN DENETİM DURDURUR maddeleri (programın cümlesi → gidilecek yer):
+  acilis-olabilir · Açılış Olabilir Kayıtları Onaylayın · 31.12.2026 ve öncesi tarihli 1 kayıt "Açılış Olabilir" listesinde onay bekliyor. Bu kayıtların açılış mı olağan hareket mi olduğu devirden sonra yalnız Devri Yenile ile değiştirilebilir. Yapılacaklar: (1) Yönetim › Sistem › Açılış Olabilir Kayıtlar'ı açın. (2) Her kaydı onaylayın ya da reddedin. (3) Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın. Gidilecek yer: Yönetim › Sistem › Açılış Olabilir Kayıtlar. → Yönetim › Sistem › Açılış Olabilir Kayıtlar  [s124a-kd-acilis-olabilir-onay-devir:devir_red, s124a-kd-acilis-olabilir-onay-devir:devir_red@sadece_bakiye, s124b-kd-acilis-olabilir-ret-devir:devir_red, s124b-kd-acilis-olabilir-ret-devir:devir_red@sadece_bakiye]
+  kural-farki · Kural Farkı Düzeltme Fişi'ni Yazın · Kilitli dönemde (30.11.2026 ve öncesi) 1 kayıtta düzeltilmemiş Kural Değişikliği Farkı var; Kural Farkı Düzeltme Fişi'nin yazacağı tutar 3.000,00 TL (519 Eşleştirilecek Açılış Bakiyeleri alacak 3.000,00 TL ve 602 Diğer Gelirler (Hizmet, Taksitli Satış, Kayıt Tahsilatları) borç 3.000,00 TL). Kilitli dönemin defteri eski kuralla donmuş; fark düzeltilmeden devredilirse arşivin kapanışı güncel kuralla tutmaz. Yapılacaklar: (1) Yönetim › Sistem › Kural Farkı Düzeltme Fişi'ni açın. (2) Ön izlemedeki fişi kaydedin (tarihi 01.12.2026). (3) Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın. Gidilecek yer: Yönetim › Sistem › Kural Farkı Düzeltme Fişi. → Yönetim › Sistem › Kural Farkı Düzeltme Fişi  [s141-kd2-ret-nedenleri-kumesi:r3, s141-kd2-ret-nedenleri-kumesi:r3@sadece_bakiye]
+  kural-farki · Kural Farkı Düzeltme Fişi'ni Yazın · Kilitli dönemde (31.03.2026 ve öncesi) 1 kayıtta düzeltilmemiş Kural Değişikliği Farkı var; Kural Farkı Düzeltme Fişi'nin yazacağı tutar 3.000,00 TL (519 Eşleştirilecek Açılış Bakiyeleri alacak 3.000,00 TL ve 602 Diğer Gelirler (Hizmet, Taksitli Satış, Kayıt Tahsilatları) borç 3.000,00 TL). Kilitli dönemin defteri eski kuralla donmuş; fark düzeltilmeden devredilirse arşivin kapanışı güncel kuralla tutmaz. Yapılacaklar: (1) Yönetim › Sistem › Kural Farkı Düzeltme Fişi'ni açın. (2) Ön izlemedeki fişi kaydedin (tarihi 01.04.2026). (3) Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın. Gidilecek yer: Yönetim › Sistem › Kural Farkı Düzeltme Fişi. → Yönetim › Sistem › Kural Farkı Düzeltme Fişi  [s125-kd-kural-farki-devir:devir_red, s125-kd-kural-farki-devir:devir_red@sadece_bakiye]
+  kural-farki-fis-yeni-yilda · Kural Farkı Fişi Yeni Yılda · Kural Farkı Düzeltme Fişi Fiş 2027-000001 (01.01.2027, 3.000,00 TL) yeni yılın içinde yazılmış; düzelttiği fark 2026 ve öncesindeki kayıtlara ait. Fark ait olduğu yılda olmalı; fiş yeni yılda kalırsa 2026 yılının kârı yanlış devreder. Fiş 2026 içinde yazılınca 2026 yılının dönem sonucu 3.000,00 TL azalır. Yapılacaklar: (1) Yönetim › Sistem › Kural Farkı Düzeltme'de bu fişi Ters Kaydet ile geri alın. (2) Yönetim › Sistem › Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.12.2026 yazıp Kilitle'yi seçin (kilit geriye alınır). (3) Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde ön izlemedeki fişi kaydedin (tarihi 31.12.2026, tutarı 3.000,00 TL). (4) Dönem Kilidi'nde yeniden Son Kapalı Gün (Dahil) alanına 31.12.2026 yazıp Kilitle'yi seçin. (5) Dondurma bitince Ön İzleme'yi yeniden başlatın. Gidilecek yer: Yönetim › Sistem › Kural Farkı Düzeltme Fişi. → Yönetim › Sistem › Kural Farkı Düzeltme Fişi  [s139a-kd2-kilit-K-fis-yeni-yila:devir_r2, s139a-kd2-kilit-K-fis-yeni-yila:devir_r2@sadece_bakiye]
+  kural-farki-kilit · Kural Farkı Eski Yılda Düzeltilmeli · Dönem Kilidi 31.12.2026 gününde; kilitli dönemde (31.12.2026 ve öncesi) 1 kayıtta Kural Değişikliği Farkı var ve Kural Farkı Düzeltme Fişi kilit yüzünden 01.01.2027 tarihine, yani yeni yıla düşüyor (bugünkü fiş: 519 Eşleştirilecek Açılış Bakiyeleri alacak 3.000,00 TL ve 681 Önceki Dönem Gider ve Zararları borç 3.000,00 TL). Fark 2026 ve öncesindeki kayıtlara ait; fiş yeni yılda yazılırsa 2026 yılının kârı yanlış devreder. Fiş 2026 içinde yazılınca 2026 yılının dönem sonucu 3.000,00 TL azalır. Yapılacaklar: (1) Yönetim › Sistem › Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.12.2026 yazıp Kilitle'yi seçin (kilit geriye alınır). (2) Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde ön izlemedeki fişi kaydedin (tarihi 31.12.2026, tutarı 3.000,00 TL). (3) Dönem Kilidi'nde yeniden Son Kapalı Gün (Dahil) alanına 31.12.2026 yazıp Kilitle'yi seçin. (4) Dondurma bitince Ön İzleme'yi yeniden başlatın. Gidilecek yer: Yönetim › Sistem › Dönem Kilidi. → Yönetim › Sistem › Dönem Kilidi  [s139a-kd2-kilit-K-fis-yeni-yila:devir_r1, s139a-kd2-kilit-K-fis-yeni-yila:devir_r1@sadece_bakiye, s139b-kd2-kilit-tamamen-acilir:devir_r1, s139b-kd2-kilit-tamamen-acilir:devir_r1@sadece_bakiye, s141-kd2-ret-nedenleri-kumesi:r1, s141-kd2-ret-nedenleri-kumesi:r1@sadece_bakiye …]
+BEKLEYEN KURAL FARKLARI (kimlik: senaryo / denetim [UTC]): 2.5.1-Ç7b-B1 (F-06 finansman 780) 5/12 · D4-ARSIV (arşiv dosyası raporu) 25/45 · D4-CARI-TURU (KD21) 1/2 · D4-DEFTER-TURU (KD20) 1/1 · D4-DEVIR-TABANI (KD10 / KD19: arşivdeki kayda dokunma) 1/4 · D4-DEVRI-GERI-AL (N-15 / KD23) 3/3 · D4-DEVRI-YENILE (N-14 / M9) 7/8 · D4-IKINCI-DEVIR (KD2 / KD24; S-1 aktarım) 5/10 · D4-KILITLI-DONEM (KD10: K öncesi yeni kayıt) 1/1 · D4-M2 1/1 · D4-YENI-YIL-BILANCO (KD1 / S-1 gösterimi) 34/37 · D4-YENI-YIL-HATIRLATMA (KD7 Ödeme Sözü; Ç5-C) 3/5 · D4-YENI-YIL-KAYIT (yeni yıl dosyasına kayıt) 25/223 · D4-YENI-YIL-RAPOR (yeni yıl dosyası) 56/156 · GÖRÜNÜM-YOK (açık kalemler: programda okunacak uç yok) 6/15 · GÖRÜNÜM-YOK (kilit bağ notu: programda okunacak uç yok) 1/1 · Ç5-(2) 1/1 · Ç5-(3) 1/1 · Ç5-B1 1/1 · Ç5-C 5/11 · Ç5-S8 1/1
+ÖLÇÜLEMEDİ (320; sürücü sınırı — geçmiş günlü rapor (program as-of okumaz) ya da siniflama.json'daki eşleme sınırı):
+  rastgele-1 [Europe/Istanbul] devir arsiv:153 program 1507269 · kâhin 1491196 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))
+  rastgele-1 [Europe/Istanbul] devir arsiv:590 program -27971039 · kâhin -19728328 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))
+  rastgele-1 [Europe/Istanbul] devir arsiv_ana:153 program 1507269 · kâhin 1491196 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))
+  rastgele-1 [Europe/Istanbul] devir arsiv_ana:590 program -27971039 · kâhin -19728328 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))
+  rastgele-1 [Europe/Istanbul] devir yeni:153 program 1507269 · kâhin 1491196 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))
+  rastgele-1 [Europe/Istanbul] devir yeni:590 program -27971039 · kâhin -19728328 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))
+  rastgele-1 [Europe/Istanbul] devir yeni_ana:153 program 1507269 · kâhin 1491196 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))
+  rastgele-1 [Europe/Istanbul] devir yeni_ana:590 program -27971039 · kâhin -19728328 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))
+  rastgele-1 [Europe/Istanbul] devir kapanis:N01 program 900568 · kâhin 916641 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))
+  rastgele-1 [Europe/Istanbul] devir kapanis:R (Ç6 dönem sonucu) program 27971039 · kâhin 19728328 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))
+  rastgele-1 [Europe/Istanbul] devir kapanis:sonuc (N-07 590 − 591) program 27971039 · kâhin 19728328 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))
+  rastgele-1 [Europe/Istanbul] devir kapanis:DSS program 1507269 · kâhin 1491196 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))
+  rastgele-1 [Europe/Istanbul] devir stok_deger:U1 program 702063 · kâhin 697887 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))
+  rastgele-1 [Europe/Istanbul] devir stok_deger:U2 program 289729 · kâhin 280560 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))
+  rastgele-1 [Europe/Istanbul] devir stok_deger:U3 program 515477 · kâhin 512749 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))
+  rastgele-1 [Europe/Istanbul] devir N13:590 program -27971039 · kâhin -19728328 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))
+  rastgele-1 [Europe/Istanbul] devir N13:519 (fiş − Σ vergi) program 30210790 · kâhin 21968079 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))
+  rastgele-1 [Europe/Istanbul] devir@sadece_bakiye arsiv:153 program 1507269 · kâhin 1491196 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))
+  rastgele-1 [Europe/Istanbul] devir@sadece_bakiye arsiv:590 program -27971039 · kâhin -19728328 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))
+  rastgele-1 [Europe/Istanbul] devir@sadece_bakiye arsiv_ana:153 program 1507269 · kâhin 1491196 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))
+  rastgele-1 [Europe/Istanbul] devir@sadece_bakiye arsiv_ana:590 program -27971039 · kâhin -19728328 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))
+  rastgele-1 [Europe/Istanbul] devir@sadece_bakiye yeni:153 program 1507269 · kâhin 1491196 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))
+  rastgele-1 [Europe/Istanbul] devir@sadece_bakiye yeni:590 program -27971039 · kâhin -19728328 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))
+  rastgele-1 [Europe/Istanbul] devir@sadece_bakiye yeni_ana:153 program 1507269 · kâhin 1491196 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))
+  rastgele-1 [Europe/Istanbul] devir@sadece_bakiye yeni_ana:590 program -27971039 · kâhin -19728328 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))
+  rastgele-1 [Europe/Istanbul] devir@sadece_bakiye kapanis:N01 program 900568 · kâhin 916641 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))
+  rastgele-1 [Europe/Istanbul] devir@sadece_bakiye kapanis:R (Ç6 dönem sonucu) program 27971039 · kâhin 19728328 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))
+  rastgele-1 [Europe/Istanbul] devir@sadece_bakiye kapanis:sonuc (N-07 590 − 591) program 27971039 · kâhin 19728328 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))
+  rastgele-1 [Europe/Istanbul] devir@sadece_bakiye kapanis:DSS program 1507269 · kâhin 1491196 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))
+  rastgele-1 [Europe/Istanbul] devir@sadece_bakiye stok_deger:U1 program 702063 · kâhin 697887 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))
+  rastgele-1 [Europe/Istanbul] devir@sadece_bakiye stok_deger:U2 program 289729 · kâhin 280560 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))
+  rastgele-1 [Europe/Istanbul] devir@sadece_bakiye stok_deger:U3 program 515477 · kâhin 512749 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))
+  rastgele-1 [Europe/Istanbul] devir@sadece_bakiye N13:590 program -27971039 · kâhin -19728328 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))
+  rastgele-1 [Europe/Istanbul] devir@sadece_bakiye N13:519 (fiş − Σ vergi) program 30210790 · kâhin 21968079 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))
+  rastgele-1 [UTC] devir arsiv:153 program 1507269 · kâhin 1491196 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))
+  rastgele-1 [UTC] devir arsiv:590 program -27971039 · kâhin -19728328 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))
+  rastgele-1 [UTC] devir arsiv_ana:153 program 1507269 · kâhin 1491196 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))
+  rastgele-1 [UTC] devir arsiv_ana:590 program -27971039 · kâhin -19728328 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))
+  rastgele-1 [UTC] devir yeni:153 program 1507269 · kâhin 1491196 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))
+  rastgele-1 [UTC] devir yeni:590 program -27971039 · kâhin -19728328 · bugün — (kalemsiz iade programda asıl satırdan MİKTARLA seçilir ve stoğa döner (kâhinin kalemsiz iadesi miktarsız); stok miktarlarının bütün farkı bu iadelerden (stok_miktar satırları AYNI) — değere bağlı satır karşılaştırılamaz (sürücü eşleme sınırı; eşleme §0.4))
+U etiketleri: F06-FINANSMAN-251 24
+
+FARKLAR (1226; ilk 200):
+  gp04-b15-devir-bilgi [Europe/Istanbul] ADIM 2 odeme O2 {"ana":{"320":900000,"770":-900000},"cari":{"T2":900000}} → SINIFLANMADI
+  gp04-b15-devir-bilgi [Europe/Istanbul] devir arsiv:320|T2 program 900000 · kâhin 0 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [Europe/Istanbul] devir arsiv:591 program 0 · kâhin 900000 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [Europe/Istanbul] devir arsiv_ana:320 program 900000 · kâhin 0 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [Europe/Istanbul] devir arsiv_ana:591 program 0 · kâhin 900000 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [Europe/Istanbul] devir yeni:320|T2 program 900000 · kâhin 0 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [Europe/Istanbul] devir yeni:591 program 0 · kâhin 900000 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [Europe/Istanbul] devir yeni_ana:320 program 900000 · kâhin 0 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [Europe/Istanbul] devir yeni_ana:591 program 0 · kâhin 900000 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [Europe/Istanbul] devir kapanis:R (Ç6 dönem sonucu) program 0 · kâhin -900000 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [Europe/Istanbul] devir kapanis:sonuc (N-07 590 − 591) program 0 · kâhin -900000 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [Europe/Istanbul] devir acik_kalem:T2 program 2026-10-16>2026-10-16:900000 · kâhin  · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [Europe/Istanbul] devir acik_kalem_turu:T2 program [object Object] · kâhin [object Object] · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [Europe/Istanbul] devir cari_bakiye:T2 program 900000 · kâhin 0 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [Europe/Istanbul] devir ekstre_cariler:küme program D1,T2 · kâhin D1 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [Europe/Istanbul] devir ekstre_acik_kalem_sayisi:T2 program 1 · kâhin 0 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [Europe/Istanbul] devir ekstre_satirlar:T2 program 2027-01-01,900000,0,2026-10-16,900000 · kâhin  · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [Europe/Istanbul] devir ekstre_aciklama:T2 program Devir: <kayıt> (2026-10-16) · kâhin  · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [Europe/Istanbul] devir N13:591 program 0 · kâhin 900000 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [Europe/Istanbul] devir N13:519 (fiş − Σ vergi) program 0 · kâhin -900000 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [Europe/Istanbul] devir@sadece_bakiye arsiv:320|T2 program 900000 · kâhin 0 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [Europe/Istanbul] devir@sadece_bakiye arsiv:591 program 0 · kâhin 900000 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [Europe/Istanbul] devir@sadece_bakiye arsiv_ana:320 program 900000 · kâhin 0 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [Europe/Istanbul] devir@sadece_bakiye arsiv_ana:591 program 0 · kâhin 900000 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [Europe/Istanbul] devir@sadece_bakiye yeni:320|T2 program 900000 · kâhin 0 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [Europe/Istanbul] devir@sadece_bakiye yeni:591 program 0 · kâhin 900000 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [Europe/Istanbul] devir@sadece_bakiye yeni_ana:320 program 900000 · kâhin 0 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [Europe/Istanbul] devir@sadece_bakiye yeni_ana:591 program 0 · kâhin 900000 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [Europe/Istanbul] devir@sadece_bakiye kapanis:R (Ç6 dönem sonucu) program 0 · kâhin -900000 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [Europe/Istanbul] devir@sadece_bakiye kapanis:sonuc (N-07 590 − 591) program 0 · kâhin -900000 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [Europe/Istanbul] devir@sadece_bakiye acik_kalem:T2 program 2026-10-16>2026-10-16:900000 · kâhin  · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [Europe/Istanbul] devir@sadece_bakiye acik_kalem_turu:T2 program [object Object] · kâhin [object Object] · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [Europe/Istanbul] devir@sadece_bakiye cari_bakiye:T2 program 900000 · kâhin 0 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [Europe/Istanbul] devir@sadece_bakiye ekstre_cariler:küme program D1,T2 · kâhin D1 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [Europe/Istanbul] devir@sadece_bakiye ekstre_acik_kalem_sayisi:T2 program 1 · kâhin 0 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [Europe/Istanbul] devir@sadece_bakiye ekstre_satirlar:T2 program 2027-01-01,900000,0,2026-10-16,900000 · kâhin  · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [Europe/Istanbul] devir@sadece_bakiye ekstre_aciklama:T2 program Devir: <kayıt> (2026-10-16) · kâhin  · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [Europe/Istanbul] devir@sadece_bakiye N13:591 program 0 · kâhin 900000 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [Europe/Istanbul] devir@sadece_bakiye N13:519 (fiş − Σ vergi) program 0 · kâhin -900000 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [Europe/Istanbul] son ana:320 program 900000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  gp04-b15-devir-bilgi [Europe/Istanbul] son ana:770 program 0 · kâhin 900000 · bugün 900000 → SINIFLANMADI
+  gp04-b15-devir-bilgi [Europe/Istanbul] son cari:T2 program 900000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] ADIM 2 odeme O2 {"ana":{"320":900000,"770":-900000},"cari":{"T2":900000}} → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] devir arsiv:320|T2 program 900000 · kâhin 0 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] devir arsiv:591 program 0 · kâhin 900000 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] devir arsiv_ana:320 program 900000 · kâhin 0 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] devir arsiv_ana:591 program 0 · kâhin 900000 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] devir yeni:320|T2 program 900000 · kâhin 0 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] devir yeni:591 program 0 · kâhin 900000 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] devir yeni_ana:320 program 900000 · kâhin 0 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] devir yeni_ana:591 program 0 · kâhin 900000 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] devir kapanis:R (Ç6 dönem sonucu) program 0 · kâhin -900000 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] devir kapanis:sonuc (N-07 590 − 591) program 0 · kâhin -900000 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] devir acik_kalem:T2 program 2026-10-16>2026-10-16:900000 · kâhin  · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] devir acik_kalem_turu:T2 program [object Object] · kâhin [object Object] · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] devir cari_bakiye:T2 program 900000 · kâhin 0 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] devir ekstre_cariler:küme program D1,T2 · kâhin D1 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] devir ekstre_acik_kalem_sayisi:T2 program 1 · kâhin 0 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] devir ekstre_satirlar:T2 program 2027-01-01,900000,0,2026-10-16,900000 · kâhin  · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] devir ekstre_aciklama:T2 program Devir: <kayıt> (2026-10-16) · kâhin  · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] devir N13:591 program 0 · kâhin 900000 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] devir N13:519 (fiş − Σ vergi) program 0 · kâhin -900000 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] devir@sadece_bakiye arsiv:320|T2 program 900000 · kâhin 0 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] devir@sadece_bakiye arsiv:591 program 0 · kâhin 900000 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] devir@sadece_bakiye arsiv_ana:320 program 900000 · kâhin 0 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] devir@sadece_bakiye arsiv_ana:591 program 0 · kâhin 900000 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] devir@sadece_bakiye yeni:320|T2 program 900000 · kâhin 0 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] devir@sadece_bakiye yeni:591 program 0 · kâhin 900000 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] devir@sadece_bakiye yeni_ana:320 program 900000 · kâhin 0 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] devir@sadece_bakiye yeni_ana:591 program 0 · kâhin 900000 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] devir@sadece_bakiye kapanis:R (Ç6 dönem sonucu) program 0 · kâhin -900000 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] devir@sadece_bakiye kapanis:sonuc (N-07 590 − 591) program 0 · kâhin -900000 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] devir@sadece_bakiye acik_kalem:T2 program 2026-10-16>2026-10-16:900000 · kâhin  · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] devir@sadece_bakiye acik_kalem_turu:T2 program [object Object] · kâhin [object Object] · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] devir@sadece_bakiye cari_bakiye:T2 program 900000 · kâhin 0 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] devir@sadece_bakiye ekstre_cariler:küme program D1,T2 · kâhin D1 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] devir@sadece_bakiye ekstre_acik_kalem_sayisi:T2 program 1 · kâhin 0 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] devir@sadece_bakiye ekstre_satirlar:T2 program 2027-01-01,900000,0,2026-10-16,900000 · kâhin  · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] devir@sadece_bakiye ekstre_aciklama:T2 program Devir: <kayıt> (2026-10-16) · kâhin  · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] devir@sadece_bakiye N13:591 program 0 · kâhin 900000 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] devir@sadece_bakiye N13:519 (fiş − Σ vergi) program 0 · kâhin -900000 · bugün — → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] son ana:320 program 900000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] son ana:770 program 0 · kâhin 900000 · bugün 900000 → SINIFLANMADI
+  gp04-b15-devir-bilgi [UTC] son cari:T2 program 900000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] RED #9 pos_iade: kâhin kabul · program 409 pos-refund-exceeds → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] OLAY #8 sil (api_yok) → SINIFLANMADI: silinecek kayıt programda yok
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] ADIM 2 odeme O1 {"ana":{"320":500000,"770":-500000},"cari":{"T1":500000}} → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] ADIM 4 odeme O2 {"ana":{"336":500000,"770":-500000},"cari":{"D1":500000}} → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir arsiv:320|T1 program 600000 · kâhin 100000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir arsiv:336|D1 program 300000 · kâhin -200000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir arsiv:590 program -50000 · kâhin 0 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir arsiv:591 program 0 · kâhin 950000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir arsiv_ana:320 program 600000 · kâhin 100000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir arsiv_ana:336 program 300000 · kâhin -200000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir arsiv_ana:590 program -50000 · kâhin 0 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir arsiv_ana:591 program 0 · kâhin 950000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir yeni:320|T1 program 600000 · kâhin 100000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir yeni:336|D1 program 300000 · kâhin -200000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir yeni:590 program -50000 · kâhin 0 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir yeni:591 program 0 · kâhin 950000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir yeni_ana:320 program 600000 · kâhin 100000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir yeni_ana:336 program 300000 · kâhin -200000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir yeni_ana:590 program -50000 · kâhin 0 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir yeni_ana:591 program 0 · kâhin 950000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir kapanis:R (Ç6 dönem sonucu) program 50000 · kâhin -950000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir kapanis:sonuc (N-07 590 − 591) program 50000 · kâhin -950000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir acik_kalem:D1 program 2026-11-05>2026-11-05:300000 · kâhin  · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir acik_kalem_turu:D1 program [object Object] · kâhin [object Object] · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir acik_kalem:T1 program 2026-11-01>2026-11-01:100000,2026-11-05>2026-11-05:500000 · kâhin 2026-11-01>2026-11-01:100000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir acik_kalem_turu:T1 program [object Object] · kâhin [object Object] · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir cari_bakiye:D1 program 300000 · kâhin -200000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir cari_net:D1 program 0 · kâhin -200000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir cari_bakiye:T1 program 600000 · kâhin 100000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir ekstre_toplam:D1 program [object Object] · kâhin [object Object] · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir ekstre_acik_kalem_sayisi:D1 program 1 · kâhin 0 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir ekstre_satirlar:D1 program 2027-01-01,200000,0,,200000,2027-01-01,0,200000,,0,2027-01-01,300000,0,2026-11-05,300000 · kâhin 2027-01-01,500000,0,,500000,2027-01-01,0,700000,,-200000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir ekstre_aciklama:D1 program Devir — Borç Toplamı,Devir — Alacak Toplamı,Devir: <kayıt> (2026-11-05) · kâhin Devir — Borç Toplamı,Devir — Alacak Toplamı · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir ekstre_toplam:T1 program [object Object] · kâhin [object Object] · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir ekstre_acik_kalem_sayisi:T1 program 2 · kâhin 1 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir ekstre_satirlar:T1 program 2027-01-01,100000,0,2026-11-01,100000,2027-01-01,500000,0,2026-11-05,600000 · kâhin 2027-01-01,500000,0,,500000,2027-01-01,0,500000,,0,2027-01-01,100000,0,2026-11-01,100000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir ekstre_aciklama:T1 program Devir: <kayıt> (2026-11-01),Devir: <kayıt> (2026-11-05) · kâhin Devir — Borç Toplamı,Devir — Alacak Toplamı,Devir: <kayıt> (2026-11-01) · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir N13:590 program -50000 · kâhin 0 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir N13:591 program 0 · kâhin 950000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir N13:519 (fiş − Σ vergi) program 50000 · kâhin -950000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir@sadece_bakiye arsiv:320|T1 program 600000 · kâhin 100000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir@sadece_bakiye arsiv:336|D1 program 300000 · kâhin -200000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir@sadece_bakiye arsiv:590 program -50000 · kâhin 0 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir@sadece_bakiye arsiv:591 program 0 · kâhin 950000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir@sadece_bakiye arsiv_ana:320 program 600000 · kâhin 100000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir@sadece_bakiye arsiv_ana:336 program 300000 · kâhin -200000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir@sadece_bakiye arsiv_ana:590 program -50000 · kâhin 0 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir@sadece_bakiye arsiv_ana:591 program 0 · kâhin 950000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir@sadece_bakiye yeni:320|T1 program 600000 · kâhin 100000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir@sadece_bakiye yeni:336|D1 program 300000 · kâhin -200000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir@sadece_bakiye yeni:590 program -50000 · kâhin 0 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir@sadece_bakiye yeni:591 program 0 · kâhin 950000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir@sadece_bakiye yeni_ana:320 program 600000 · kâhin 100000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir@sadece_bakiye yeni_ana:336 program 300000 · kâhin -200000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir@sadece_bakiye yeni_ana:590 program -50000 · kâhin 0 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir@sadece_bakiye yeni_ana:591 program 0 · kâhin 950000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir@sadece_bakiye kapanis:R (Ç6 dönem sonucu) program 50000 · kâhin -950000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir@sadece_bakiye kapanis:sonuc (N-07 590 − 591) program 50000 · kâhin -950000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir@sadece_bakiye acik_kalem:D1 program 2026-11-05>2026-11-05:300000 · kâhin  · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir@sadece_bakiye acik_kalem_turu:D1 program [object Object] · kâhin [object Object] · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir@sadece_bakiye acik_kalem:T1 program 2026-11-01>2026-11-01:100000,2026-11-05>2026-11-05:500000 · kâhin 2026-11-01>2026-11-01:100000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir@sadece_bakiye acik_kalem_turu:T1 program [object Object] · kâhin [object Object] · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir@sadece_bakiye cari_bakiye:D1 program 300000 · kâhin -200000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir@sadece_bakiye cari_net:D1 program 0 · kâhin -200000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir@sadece_bakiye cari_bakiye:T1 program 600000 · kâhin 100000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir@sadece_bakiye ekstre_toplam:D1 program [object Object] · kâhin [object Object] · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir@sadece_bakiye ekstre_acik_kalem_sayisi:D1 program 1 · kâhin 0 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir@sadece_bakiye ekstre_satirlar:D1 program 2027-01-01,300000,0,2026-11-05,300000 · kâhin 2027-01-01,0,200000,,-200000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir@sadece_bakiye ekstre_aciklama:D1 program Devir: <kayıt> (2026-11-05) · kâhin Devir Bakiyesi · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir@sadece_bakiye ekstre_acik_kalem_sayisi:T1 program 2 · kâhin 1 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir@sadece_bakiye ekstre_satirlar:T1 program 2027-01-01,100000,0,2026-11-01,100000,2027-01-01,500000,0,2026-11-05,600000 · kâhin 2027-01-01,100000,0,2026-11-01,100000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir@sadece_bakiye ekstre_aciklama:T1 program Devir: <kayıt> (2026-11-01),Devir: <kayıt> (2026-11-05) · kâhin Devir: <kayıt> (2026-11-01) · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir@sadece_bakiye N13:590 program -50000 · kâhin 0 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir@sadece_bakiye N13:591 program 0 · kâhin 950000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] devir@sadece_bakiye N13:519 (fiş − Σ vergi) program 50000 · kâhin -950000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] mz ana:320 program 600000 · kâhin 100000 · bugün 100000 → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] mz ana:336 program 300000 · kâhin -200000 · bugün -200000 → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] mz ana:770 program 0 · kâhin 1000000 · bugün 1000000 → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] mz cari:D1 program 300000 · kâhin -200000 · bugün -200000 → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] mz cari:T1 program 600000 · kâhin 100000 · bugün 100000 → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] son ana:320 program 600000 · kâhin 100000 · bugün 100000 → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] son ana:336 program 300000 · kâhin -200000 · bugün -200000 → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] son ana:770 program 0 · kâhin 1000000 · bugün 1000000 → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] son cari:D1 program 300000 · kâhin -200000 · bugün -200000 → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [Europe/Istanbul] son cari:T1 program 600000 · kâhin 100000 · bugün 100000 → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [UTC] RED #9 pos_iade: kâhin kabul · program 409 pos-refund-exceeds → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [UTC] OLAY #8 sil (api_yok) → SINIFLANMADI: silinecek kayıt programda yok
+  gp05-b15-gider-odemesi-komsular [UTC] ADIM 2 odeme O1 {"ana":{"320":500000,"770":-500000},"cari":{"T1":500000}} → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [UTC] ADIM 4 odeme O2 {"ana":{"336":500000,"770":-500000},"cari":{"D1":500000}} → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [UTC] devir arsiv:320|T1 program 600000 · kâhin 100000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [UTC] devir arsiv:336|D1 program 300000 · kâhin -200000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [UTC] devir arsiv:590 program -50000 · kâhin 0 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [UTC] devir arsiv:591 program 0 · kâhin 950000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [UTC] devir arsiv_ana:320 program 600000 · kâhin 100000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [UTC] devir arsiv_ana:336 program 300000 · kâhin -200000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [UTC] devir arsiv_ana:590 program -50000 · kâhin 0 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [UTC] devir arsiv_ana:591 program 0 · kâhin 950000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [UTC] devir yeni:320|T1 program 600000 · kâhin 100000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [UTC] devir yeni:336|D1 program 300000 · kâhin -200000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [UTC] devir yeni:590 program -50000 · kâhin 0 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [UTC] devir yeni:591 program 0 · kâhin 950000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [UTC] devir yeni_ana:320 program 600000 · kâhin 100000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [UTC] devir yeni_ana:336 program 300000 · kâhin -200000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [UTC] devir yeni_ana:590 program -50000 · kâhin 0 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [UTC] devir yeni_ana:591 program 0 · kâhin 950000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [UTC] devir kapanis:R (Ç6 dönem sonucu) program 50000 · kâhin -950000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [UTC] devir kapanis:sonuc (N-07 590 − 591) program 50000 · kâhin -950000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [UTC] devir acik_kalem:D1 program 2026-11-05>2026-11-05:300000 · kâhin  · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [UTC] devir acik_kalem_turu:D1 program [object Object] · kâhin [object Object] · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [UTC] devir acik_kalem:T1 program 2026-11-01>2026-11-01:100000,2026-11-05>2026-11-05:500000 · kâhin 2026-11-01>2026-11-01:100000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [UTC] devir acik_kalem_turu:T1 program [object Object] · kâhin [object Object] · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [UTC] devir cari_bakiye:D1 program 300000 · kâhin -200000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [UTC] devir cari_net:D1 program 0 · kâhin -200000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [UTC] devir cari_bakiye:T1 program 600000 · kâhin 100000 · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [UTC] devir ekstre_toplam:D1 program [object Object] · kâhin [object Object] · bugün — → SINIFLANMADI
+  gp05-b15-gider-odemesi-komsular [UTC] devir ekstre_acik_kalem_sayisi:D1 program 1 · kâhin 0 · bugün — → SINIFLANMADI
+
+# tests 15268
+# pass 13722
+# fail 1226
+# cancelled 0
+# skipped 320
+# todo 0
+Çıktı: /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/se2/muh-ger-taban
