@@ -649,6 +649,16 @@ export function balancesOf(entries, { from = "", to = "" } = {}) {
   return out;
 }
 const accountOfKey = key => key.split("|")[0];
+/** S-DKDV-1 = B: K ve öncesi tarihli Açılış Eşleştirme fişlerinin (ve ters kayıtlarının) 590 / 591 net borcu (kuruş; tek toplu sorgu — ders 47). */
+function openingMatchResultOf(store, K) {
+  if (!has(store, "ledger_vouchers") || !has(store, "ledger_voucher_lines")) return 0;
+  return Number(store.get(
+    `SELECT COALESCE(SUM(l.debit_minor - l.credit_minor), 0) AS n FROM ledger_vouchers v CROSS JOIN ledger_voucher_lines l ON l.voucher_id = v.id
+     WHERE l.account IN ('590', '591') AND v.date <= ?
+       AND (v.type = 'opening-match' OR (v.type = 'reversal' AND v.reversal_of IN (SELECT id FROM ledger_vouchers WHERE type = 'opening-match')))`,
+    K,
+  ).n) || 0;
+}
 const diffMaps = (want, got) => {
   const out = [];
   for (const key of new Set([...want.keys(), ...got.keys()])) {
@@ -693,7 +703,9 @@ export function measureInvariants({ K, plan, live, arsiv, yeniYil, writtenRows =
   const result = plan.archive?.donemSonucuMinor;
   if (result !== null && result !== undefined) {
     const got = (arsivBal.get("590||") || 0) + (arsivBal.get("591||") || 0);
-    const want = -result;
+    // S-DKDV-1 = B (kullanıcı 03.12.2026, BM-SORU-1): Açılış Eşleştirme ile yıl içinde 590 / 591'e yazılan tutar YILIN kârının parçasıdır — arşivde 590'da kalır, denetim planın dönem
+    // sonucunu bu açılışla BİRLİKTE karşılaştırır (ters kaydı dahil). Başka yoldan 590 / 591'e yazılan tutar yine tutmaz (yalnız Açılış Eşleştirme fişi).
+    const want = -result + openingMatchResultOf(arsiv.store, K);
     push("arsiv-donem-sonucu", "Arşiv 590 / 591 = Planın Dönem Sonucu", "arsiv", true, got === want, got === want ? null : { beklenenMinor: want, bulunanMinor: got });
   }
   const planClosing = new Map((plan.archive?.kapanisBakiyeleri || []).map(row => [`${row.hesap}|${row.alt || ""}|${row.cari || ""}`, row.minor]));
