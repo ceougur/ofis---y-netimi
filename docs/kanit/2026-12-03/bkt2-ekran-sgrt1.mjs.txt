@@ -1,0 +1,139 @@
+// BKT-2 S-GRT-1 ekran görüntüsü (önce / sonra): Excel açılışı olan grupta Grup Özeti (Cari ekranı) ve 'Grup Bazında Tahsilat ve Gecikme' raporu, 1440 ve 390 px.
+// Veri programın API'siyle: A Grubu — Excel Veli (Excel'den 1.200 / 4 taksit, Ödenen 300; yükleme günü bugün) + Nakit Naci bugün 100 nakit; Grupsuz Ayşe (yalnız açılış 150).
+// Beklenen (karar metninden, S-GRT-1 = A): yeni kodda A Grubu Tahsilat 400 (Nakit 100 + Önceden Ödenen 300), Grupsuz 150, TOPLAM 550; eski kodda 100 / 0 / 100 (açılış ayrı sütunda).
+// Kullanım: DEPO=<kod kökü> EKRAN_DIR=<klasör> node ekran-sgrt1.mjs   (DEPO'nun node_modules'ündeki playwright kullanılır)
+import "/home/user/ofis---y-netimi/.claude/worktrees/agent-ad016ea18add50435/test/fixtures/surec-saati-sabah.mjs";
+import fs, { mkdtempSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+
+process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+const ROOT = path.resolve(process.env.DEPO);
+const OUT = path.resolve(process.env.EKRAN_DIR);
+fs.mkdirSync(OUT, { recursive: true });
+const imp = rel => import(pathToFileURL(path.join(ROOT, rel)).href);
+const { chromium } = createRequire(path.join(ROOT, "package.json"))("playwright");
+const { createApp } = await imp("server/app.mjs");
+const { buildXlsx } = await imp("server/lib/xlsx-write.mjs");
+const { escClose } = await imp("test/e2e/esc-kapat.mjs");
+const PASS = "Prova-Admin-2026!";
+const root = mkdtempSync(path.join(tmpdir(), "destekofis-bkt2-sgrt1-"));
+const startXlsx = path.join(root, "baslangic.xlsx");
+writeFileSync(startXlsx, buildXlsx([{ name: "Kayıtlar", columns: ["Ad Soyad", "Telefon"], rows: [{ "Ad Soyad": "Örnek Kişi", Telefon: "0532 000 00 09" }] }], { title: "Kayıtlar" }));
+const pad = n => String(n).padStart(2, "0");
+const d = new Date();
+const TODAY = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const app = createApp({ dataDir: path.join(root, "data"), backupDir: path.join(root, "backups"), logLevel: "warn", scheduleBackups: false, env: { HUKUK_ADMIN_PASSWORD: PASS, HUKUK_DATASET_AUTOSYNC: "0" }, license: { enforce: false, machineId: "0123456789abcdef0123456789abcdef" }, startLicenseTimers: false });
+const { port } = await app.listen(0, "127.0.0.1");
+const BASE = `http://127.0.0.1:${port}`;
+const browser = await chromium.launch({ env: { ...process.env, LANG: "tr_TR.UTF-8" } });
+const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: "tr-TR", deviceScaleFactor: 1 });
+await context.addInitScript(() => {
+  document.addEventListener("DOMContentLoaded", () => document.head.appendChild(Object.assign(document.createElement("style"), { textContent: "#hof-license-bar,.hof-license-notice{display:none!important}" })));
+});
+const page = await context.newPage();
+page.setDefaultTimeout(15000);
+const MODAL = ".hof-modal-backdrop.is-visible";
+const TOP = `${MODAL}:nth-last-child(1 of ${MODAL})`;
+const ACC = `${MODAL} [data-accounts]`;
+const RC = `${TOP} .hof-rc`;
+const api = (method, url, body) =>
+  page.evaluate(
+    async ([method, url, body]) => {
+      const res = await fetch(url, { method, headers: body ? { "content-type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined });
+      const json = await res.json().catch(() => null);
+      return { status: res.status, data: json && "ok" in json ? json.data ?? json : json };
+    },
+    [method, url, body],
+  );
+const must = async (label, promise) => {
+  const res = await promise;
+  if (res.status !== 200) throw new Error(`${label}: ${res.status} ${JSON.stringify(res.data).slice(0, 300)}`);
+  return res.data;
+};
+const closeAll = async () => {
+  for (let i = 0; i < 6 && (await page.$(MODAL)); i += 1) {
+    await escClose(page);
+    await page.waitForTimeout(250);
+  }
+};
+let code = 0;
+try {
+  await page.goto(`${BASE}/`);
+  await page.fill("#hof-auth input[name=username]", "admin");
+  await page.fill("#hof-auth input[name=password]", PASS);
+  await Promise.all([page.waitForEvent("load"), page.click('#hof-auth button[type="submit"]')]);
+  await page.waitForSelector("#hof-start .hof-drop");
+  await (await page.$("#hof-start .hof-drop input[type=file]")).setInputFiles(startXlsx);
+  await page.waitForSelector(`${MODAL} .hof-mapping`, { timeout: 30000 });
+  await Promise.all([page.waitForEvent("load", { timeout: 30000 }), page.click(`${MODAL} [data-mode="replace"]`)]);
+  await page.waitForSelector(".hof-analysis-result:not([hidden])", { timeout: 20000 });
+  await page.click(".hof-analysis-result [data-apply], .hof-analysis-result [data-done]").catch(() => escClose(page));
+  await page.goto(`${BASE}/`, { waitUntil: "load" });
+  await page.waitForSelector(".dynamic-table tbody tr", { timeout: 20000 });
+  await must("banka kurulumu geç", api("POST", "/api/workspace/bank/setup/dismiss", {}));
+  const A = (await must("A Grubu", api("POST", "/api/workspace/plans/groups", { name: "A Grubu" }))).id;
+  const excel = async (name, phone, total, count, paid) => {
+    const matrix = [["Ad Soyad", "Telefon", "Toplam Tutar", "Taksit Sayısı", "İlk Vade", "Ödenen"], [name, phone, total, count, "05.11.2026", paid]];
+    const preview = await must(`önizleme ${name}`, api("POST", "/api/workspace/plans/import/preview", { matrix }));
+    await must(`içe aktarım ${name}`, api("POST", "/api/workspace/plans/import", { matrix, headerAt: preview.headerAt, roles: preview.roles, fileName: "taksit.xlsx" }));
+    return app.store.get("SELECT id, phone FROM accounts WHERE name = ? AND deleted_at IS NULL", name);
+  };
+  const veli = await excel("Excel Veli", "0533 777 30 01", "1.200", "4", "300");
+  await must("Veli → A", api("PUT", `/api/workspace/accounts/${veli.id}`, { name: "Excel Veli", type: "customer", registeredOn: "2026-01-05", phone: veli.phone, groupId: A }));
+  const naci = await must("Nakit Naci", api("POST", "/api/workspace/accounts", { name: "Nakit Naci", type: "customer", registeredOn: "2026-01-05", phone: "0532 777 40 99", groupId: A }));
+  await must("Naci 100", api("POST", `/api/workspace/accounts/${naci.id}/entries`, { kind: "in", amount: "100", method: "cash", date: TODAY, cashForce: true, similarOk: true }));
+  await excel("Açılış Ayşe", "0533 777 30 02", "600", "3", "150");
+  const opening = app.store.get("SELECT COALESCE(SUM(amount), 0) AS s FROM plan_entries WHERE opening = 1 AND kind = 'in' AND date = ?", TODAY).s;
+  console.log(`veri tabanı: bugünkü Excel açılışı ${opening} (beklenen 450)`);
+  // Grup Özeti (Cari ekranı)
+  await page.goto(`${BASE}/`, { waitUntil: "load" });
+  await page.waitForSelector(".dynamic-table tbody tr", { timeout: 20000 });
+  await page.click('#hof-sidecard [data-action="accounts"]');
+  await page.waitForSelector(`${ACC} [data-act="new"]`);
+  await page.click(`${ACC} [data-display="groups"]`);
+  await page.waitForSelector(`${ACC} [data-collected-kpi]`);
+  await page.waitForTimeout(600);
+  const kpi = await page.evaluate(sel => ({ text: document.querySelector(`${sel} [data-collected-kpi]`)?.innerText.replace(/\s+/g, " "), tip: document.querySelector(`${sel} [data-collected-kpi]`)?.title, note: [...document.querySelectorAll(`${sel} .hof-edit-meta`)].map(n => n.textContent).join(" | ") }), ACC);
+  console.log(`Grup Özeti kartı: ${kpi.text} · ipucu: ${kpi.tip}`);
+  console.log(`Grup Özeti dipnot: ${kpi.note}`);
+  await page.screenshot({ path: path.join(OUT, "01-grup-ozeti-1440.png") });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: path.join(OUT, "02-grup-ozeti-390.png"), fullPage: false });
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  // Grup Bazında Tahsilat ve Gecikme (Bugün)
+  await closeAll();
+  await page.click('.hof-side-item[data-action="analytics"]');
+  await page.waitForSelector(`${MODAL} .hof-rep .hof-rep-tabs`, { timeout: 10000 });
+  await page.click(`${MODAL} .hof-rep [data-tab="all"]`);
+  await page.waitForSelector(`${RC} [data-report="grup-tahsilat-gecikme"]`, { timeout: 15000 });
+  await page.click(`${RC} [data-report="grup-tahsilat-gecikme"]`);
+  await page.waitForFunction(sel => document.querySelector(`${sel} [data-rc-main]`)?.getAttribute("aria-busy") === "false", RC, { timeout: 20000 });
+  await page.click(`${RC} [data-preset="today"]`);
+  await page.waitForTimeout(400);
+  await page.waitForFunction(sel => document.querySelector(`${sel} [data-rc-main]`)?.getAttribute("aria-busy") === "false", RC, { timeout: 20000 });
+  await page.waitForTimeout(400);
+  const t = await page.evaluate(sel => {
+    const box = document.querySelector(`${sel} .hof-rc-table table`);
+    const cells = tr => [...tr.children].map(td => td.textContent.trim());
+    return { heads: [...box.querySelectorAll("thead th")].map(th => th.textContent.trim()), rows: [...box.querySelectorAll("tbody tr")].map(cells), foot: [...box.querySelectorAll("tfoot tr")].map(cells) };
+  }, RC);
+  const at = name => t.heads.indexOf(name);
+  for (const row of [...t.rows, ...t.foot]) console.log(`rapor: ${row[0]} · Tahsilat ${row[at("Tahsilat")]} · Nakit ${row[at("Nakit")]} · Önceden Ödenen ${at("Önceden Ödenen (Açılış)") >= 0 ? row[at("Önceden Ödenen (Açılış)")] : "—"}`);
+  await page.screenshot({ path: path.join(OUT, "03-grup-raporu-1440.png") });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: path.join(OUT, "04-grup-raporu-390.png") });
+} catch (error) {
+  code = 1;
+  console.log(`HATA ${error.stack}`);
+  await page.screenshot({ path: path.join(OUT, "hata.png") }).catch(() => {});
+} finally {
+  await browser.close();
+  await app.close();
+  fs.rmSync(root, { recursive: true, force: true });
+}
+process.exit(code);

@@ -102,9 +102,13 @@
   const subgroupsOf = group => (group && group !== NO_GROUP ? center?.groups?.find(item => item.id === group)?.subgroups || [] : []);
   const optionsHtml = (list, value) => list.map(([key, label]) => `<option value="${esc(key)}" ${String(value || "") === key ? "selected" : ""}>${esc(label)}</option>`).join("");
   const groupOptions = value => optionsHtml([["", "Tüm Gruplar"], ...(center?.groups || []).map(item => [item.id, item.name]), [NO_GROUP, "Grupsuz"]], value);
+  // 2.5.2 BKT-2 (M33): alt grup seçicisi pasifken nedeni seçicinin kendisinde görünür — grup seçilmemişse "Önce Grup Seçin", grubun (ya da Grupsuz'un) alt grubu
+  // yoksa "Alt Grubu Yok" (üzerine gelince cümlesi); önceden pasif seçicide yalnız "Tüm Alt Gruplar" yazıyordu, neden pasif olduğu görünmüyordu.
+  const subgroupWhy = group => (subgroupsOf(group).length ? "" : group ? "Seçilen grubun alt grubu yok." : "Alt grup seçmek için önce grubu seçin.");
   const subgroupOptions = (group, value) => {
     const subs = subgroupsOf(group);
-    return optionsHtml([["", "Tüm Alt Gruplar"], ...subs.map(item => [item.id, item.name]), ...(subs.length ? [[NO_GROUP, "Alt Grupsuz"]] : [])], value);
+    if (!subs.length) return optionsHtml([["", group ? "Alt Grubu Yok" : "Önce Grup Seçin"]], "");
+    return optionsHtml([["", "Tüm Alt Gruplar"], ...subs.map(item => [item.id, item.name]), [NO_GROUP, "Alt Grupsuz"]], value);
   };
   const GROUP_KEY = "hof.rc.group.v1";
   const rememberedGroups = () => {
@@ -263,6 +267,7 @@
     }
     pending = null;
     center.params = params;
+    center.rangeNote = "";
     // 2.4.3 (C4): yer tutucu önceki sonucun yüksekliğinde (rapor değişince pencere çöküp açılmaz).
     center.holdHeight = root()?.querySelector("[data-rc-result]")?.offsetHeight || 0;
     center.preview = null;
@@ -289,7 +294,7 @@
     if (report.params.includes("range")) {
       parts.push(`<div class="hof-rc-param hof-rc-range"><div class="hof-rep-presets">${presetsOf(report).map(([id, label]) => `<button type="button" class="hof-rep-chip ${p.preset === id ? "is-on" : ""}" data-preset="${id}">${esc(label)}</button>`).join("")}</div>
         <label class="hof-rep-date"><span>Başlangıç</span><input type="date" data-param="from" value="${esc(p.preset === "all" ? "" : p.from || "")}"></label>
-        <label class="hof-rep-date"><span>Bitiş</span><input type="date" data-param="to" value="${esc(p.to || "")}"></label></div>`);
+        <label class="hof-rep-date"><span>Bitiş</span><input type="date" data-param="to" value="${esc(p.to || "")}"></label>${center.rangeNote ? `<small class="hof-muted hof-rc-range-note" data-rc-range-note role="status">${esc(center.rangeNote)}</small>` : ""}</div>`);
     }
     for (const name of report.params) {
       if (DYNAMIC[name]) {
@@ -300,7 +305,7 @@
         parts.push(`<label class="hof-rc-param"><span>${esc(spec.label)}</span><select data-param="${name}">${spec.options.map(([value, label]) => `<option value="${esc(value)}" ${String(p[name] || "") === value ? "selected" : ""}>${esc(label)}</option>`).join("")}</select></label>`);
       } else if (CHECKS[name]) parts.push(`<label class="hof-rc-param hof-rc-check"><span class="hof-rc-check-row"><input type="checkbox" data-param="${name}" ${p[name] === "1" ? "checked" : ""}> ${esc(CHECKS[name])}</span></label>`);
       else if (name === "group") parts.push(`<label class="hof-rc-param"><span>Grup</span><select data-param="group">${groupOptions(p.group)}</select></label>`);
-      else if (name === "subgroup") parts.push(`<label class="hof-rc-param"><span>Alt Grup</span><select data-param="subgroup"${subgroupsOf(p.group).length ? "" : " disabled"}>${subgroupOptions(p.group, p.subgroup)}</select></label>`);
+      else if (name === "subgroup") parts.push(`<label class="hof-rc-param"><span>Alt Grup</span><select data-param="subgroup"${subgroupsOf(p.group).length ? "" : ` disabled title="${esc(subgroupWhy(p.group))}"`}>${subgroupOptions(p.group, p.subgroup)}</select></label>`);
       else if (name === "category") parts.push(`<label class="hof-rc-param"><span>Kategori</span><input type="text" data-param="category" value="${esc(p.category || "")}" placeholder="Tümü" maxlength="80"></label>`);
       else if (name === "tab") {
         const tabs = center.preview?.tabs || [];
@@ -392,6 +397,7 @@
       inputs.forEach(input => (input.disabled = false));
       return;
     }
+    takeTypedRange();
     return run();
   }
   // background (birleşik tur 6; banka-210 incelemesinin ek bulgusu): canlı yenilemenin çizimi kullanıcının çalıştığı parametre çubuğunu (tarih, kategori, seçimler —
@@ -461,6 +467,7 @@
     if (slot && !slot.firstElementChild && HOF.accounts?.picker) {
       const field = HOF.accounts.picker({ value: center.account || {}, label: report.accountRequired ? "Cari" : "Cari (Boş Bırakılırsa Tüm Cariler)", onPick: account => {
         center.account = account && account.id ? { id: account.id, name: account.name } : null;
+        takeTypedRange();
         // 2.4.3 (C4): cari süzgeci değişince de eski sonuç yeni gelene kadar yerinde (soluk) kalır.
         if (!needsAccount(report)) run();
         else {
@@ -481,6 +488,58 @@
     main.classList.toggle("is-loading", on);
     const badge = main.querySelector("[data-rc-busy]");
     if (badge) badge.hidden = !on;
+  }
+  // 2.5.2 BKT-2 F1 (2.5.1'den gelen ORTA bulgu): tarih kutusuna yazılıp "Ön İzle"ye basılmadan BAŞKA süzgeç (grup, seçim kutusu, cari, sütun) değişince yazılan
+  // aralık kayboluyor, rapor eski dönemle (ör. Bu Yıl 01.01–31.12) hazırlanıyor ve kutular eski döneme dönüyordu — kullanıcı yazdığı dönemi gördüğünü sanıyordu.
+  // Şimdi: kutudaki aralık GEÇERLİYSE Ön İzle'deki kuralla alınır (dönem düğmesi söner, hatırlanır); GEÇERSİZSE (yarım / makul olmayan tarih, başlangıç > bitiş)
+  // rapor önceki dönemle hazırlanır ve nedeni kutunun yanında yazılır. Kutular değişmemişse hiçbir şey değişmez.
+  const dmy = value => (value ? String(value).split("-").reverse().join(".") : "—");
+  const periodText = () => {
+    const p = center.params;
+    const label = presetsOf(current()).find(([id]) => id === p.preset)?.[1];
+    if (p.preset === "all") return label || "Tüm Zamanlar";
+    return `${label ? `${label}: ` : ""}${dmy(p.from)} – ${dmy(p.to)}`;
+  };
+  function typedRange() {
+    const main = root()?.querySelector("[data-rc-main]");
+    const fromEl = main?.querySelector('[data-param="from"]');
+    const toEl = main?.querySelector('[data-param="to"]');
+    if (!center || !fromEl || !toEl) return { state: "none" };
+    const bad = input => Boolean(input.validity?.badInput) || (input.value !== "" && !HOF.fullDate(input.value));
+    if (bad(fromEl) || bad(toEl)) return { state: "invalid", why: "Tarih eksik ya da hatalı yazıldı" };
+    const from = fromEl.value;
+    const to = toEl.value;
+    if (from && to && from > to) return { state: "invalid", why: "Başlangıç tarihi bitiş tarihinden sonra olamaz" };
+    const p = center.params;
+    return { state: from === (p.preset === "all" ? "" : p.from || "") && to === (p.to || "") ? "same" : "ok", from, to };
+  }
+  // Ön İzle'nin kuralı: Tüm Zamanlar seçiliyken Başlangıç boş kalır (2.3.0 İz 5.2: "1976" görünmez); boş bırakılırsa aralık yine Tüm Zamanlar.
+  function applyRange({ from, to }) {
+    if (!from && center.params.preset === "all") Object.assign(center.params, { to: to || presetRange("all").to });
+    else Object.assign(center.params, { from: from || "", to: to || "", preset: "" });
+    rememberRange(center.id, center.params);
+  }
+  function setRangeNote(text) {
+    center.rangeNote = text;
+    const range = root()?.querySelector("[data-rc-main] .hof-rc-range");
+    if (!range) return;
+    let note = range.querySelector("[data-rc-range-note]");
+    if (!text) return note?.remove();
+    if (!note) {
+      note = document.createElement("small");
+      note.className = "hof-muted hof-rc-range-note";
+      note.dataset.rcRangeNote = "";
+      note.setAttribute("role", "status");
+      range.append(note);
+    }
+    note.textContent = text;
+  }
+  /** Başka süzgeç değişmeden hemen önce: yazılıp uygulanmamış tarih aralığını Ön İzle gibi al (geçersizse önceki dönem + not). */
+  function takeTypedRange() {
+    const range = typedRange();
+    if (range.state === "none") return;
+    if (range.state === "ok") applyRange(range);
+    setRangeNote(range.state === "invalid" ? `${range.why}; rapor önceki dönemle (${periodText()}) gösteriliyor.` : "");
   }
   /** Süzgeç değişince sonuç gelmeden önce: dönem düğmeleri, tarih alanları ve dışa aktarma bağları yeni süzgeci gösterir (tablo yerinde). */
   function syncControls(report) {
@@ -549,18 +608,20 @@
     if (target.dataset.preset) {
       Object.assign(center.params, { preset: target.dataset.preset }, presetRange(target.dataset.preset));
       rememberRange(center.id, center.params);
+      setRangeNote("");
       return run();
     }
     if (target.hasAttribute("data-rc-run")) {
       const main = root().querySelector("[data-rc-main]");
-      const from = main.querySelector('[data-param="from"]')?.value;
-      const to = main.querySelector('[data-param="to"]')?.value;
-      if (from && to && from > to) return HOF.toast("Başlangıç tarihi bitiş tarihinden sonra olamaz.", { type: "error" });
-      if (from !== undefined) {
-        // Tüm Zamanlar seçiliyken Başlangıç boş kalır (2.3.0 İz 5.2: "1976" görünmez); boş bırakılıp Ön İzle denince aralık yine Tüm Zamanlar.
-        if (!from && center.params.preset === "all") Object.assign(center.params, { to: to || presetRange("all").to });
-        else Object.assign(center.params, { from: from || "", to: to || "", preset: "" });
-        rememberRange(center.id, center.params);
+      const range = typedRange();
+      // 2.5.2 BKT-2 F1: geçersiz aralıkta istek gitmez; neden hem bildirimde hem kutunun yanında (yarım tarih önceden boş tarih sayılıp gönderiliyordu).
+      if (range.state === "invalid") {
+        setRangeNote(`${range.why}; rapor önceki dönemle (${periodText()}) gösteriliyor.`);
+        return HOF.toast(`${range.why}.`, { type: "error" });
+      }
+      if (range.state !== "none") {
+        applyRange(range);
+        setRangeNote("");
       }
       const category = main.querySelector('[data-param="category"]');
       if (category) center.params.category = category.value.trim();
@@ -574,6 +635,7 @@
     if (!name || !center) return;
     if (name === "from" || name === "to") return; // tarih "Ön izle" ile uygulanır (yazarken rapor tekrar tekrar hazırlanmasın)
     if (name === "category") return;
+    takeTypedRange();
     center.params[name] = event.target.type === "checkbox" ? (event.target.checked ? "1" : "") : event.target.value;
     // 2.5.2 Mİ-2 (d): grup değişince alt grup sıfırlanır ve seçicisi yeni grubun alt gruplarıyla kurulur (tablo yerinde kalır); seçim rapor başına hatırlanır.
     if (name === "group" || name === "subgroup") {
@@ -583,6 +645,8 @@
         if (sub) {
           sub.innerHTML = subgroupOptions(center.params.group, "");
           sub.disabled = !subgroupsOf(center.params.group).length;
+          if (subgroupWhy(center.params.group)) sub.title = subgroupWhy(center.params.group);
+          else sub.removeAttribute("title");
         }
       }
       rememberGroup(center.id, center.params);

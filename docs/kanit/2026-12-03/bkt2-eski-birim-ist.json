@@ -1,0 +1,113 @@
+{
+  "ad": "bkt2-eski-birim-ist",
+  "komut": "node --test test/bkt2-grup-tahsilat-acilis-252.test.mjs test/mi2d-grup-raporu-252.test.mjs test/mi2-grup-ozeti-251.test.mjs test/bkt2-canli-imlec-252.test.mjs",
+  "commit": "3e9de8d404ceeacd7b67853317a0136c857b37be",
+  "dal": "HEAD",
+  "kirli": 4,
+  "izlenmeyen": 6,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T09:34:43.616Z",
+  "sure_sn": 3.2,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 44,
+    "gecen": 28,
+    "basarisiz": 16,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 16 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.2 BKT-2 F2: canlı kanal imleci › ilk bağlanışta hello'dan sonra kimlikli imleç gelir; sessiz ofiste imleçle yeniden bağlanma kaldığı yerden sürer (eşitleme yok)",
+      "konum": "test/bkt2-canli-imlec-252.test.mjs:44:3",
+      "hata": "imleç çerçevesi yok: [\"hello\"] (beklenen true, gelen ~)"
+    },
+    {
+      "ad": "2.5.2 BKT-2 F2: canlı kanal imleci › başka kullanıcıya giden olaylar sırayı ilerletse de imleçle yeniden bağlanma kaldığı yerden sürer; bu kullanıcıya giden kaçırılmış olay yeniden gelir",
+      "konum": "test/bkt2-canli-imlec-252.test.mjs:66:3",
+      "hata": "Cannot read properties of null (reading 'id')"
+    },
+    {
+      "ad": "S-GRT-1 = A — grup raporu ve Grup Özeti'nin Tahsilat'ı Excel açılışını içerir › KARARIN ÖRNEĞİ (A Grubu, Bugün): grup raporu Tahsilat 600 = Cari Bazında Tahsilat 600 = Grup Özeti 600; Taksit Tahsilatları 500 (DEĞİŞMEZ)",
+      "konum": "test/bkt2-grup-tahsilat-acilis-252.test.mjs:87:3",
+      "hata": "grup raporu A: Tahsilat 600 = Nakit 300 + Önceden Ödenen 300 (önce 300) · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "S-GRT-1 = A — grup raporu ve Grup Özeti'nin Tahsilat'ı Excel açılışını içerir › ELLE Bugün: alt grup, Alt Grupsuz, yalnız açılışlı Grupsuz, TOPLAM; kırılımlar = Tahsilat; alt gruplar = grup",
+      "konum": "test/bkt2-grup-tahsilat-acilis-252.test.mjs:101:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · ... Skipped lines"
+    },
+    {
+      "ad": "S-GRT-1 = A — grup raporu ve Grup Özeti'nin Tahsilat'ı Excel açılışını içerir › dönem dışı açılış: Dün ve 01.01–19.10 açılışı içermez (yükleme günü bugün); boş dönem 0, açılış sütunu yok",
+      "konum": "test/bkt2-grup-tahsilat-acilis-252.test.mjs:120:3",
+      "hata": "Bu Yıl: grup raporu TOPLAM Tahsilat · 350 !== 800 (beklenen 800, gelen 350)"
+    },
+    {
+      "ad": "S-GRT-1 = A — grup raporu ve Grup Özeti'nin Tahsilat'ı Excel açılışını içerir › Grup Özeti (ekran yanıtı + PDF + Excel): Tahsilat açılış dahil; 'Tahsilat · N cari' yalnız açılışı olan cariyi de sayar; Liste'nin Tahsilat'ı DEĞİŞMEDİ (açılış hariç)",
+      "konum": "test/bkt2-grup-tahsilat-acilis-252.test.mjs:132:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "S-GRT-1 = A — grup raporu ve Grup Özeti'nin Tahsilat'ı Excel açılışını içerir › ÇAPRAZ (her grup seçeneği × dönem): Cari Bazında Tahsilat Toplam = grup raporu satırının Tahsilat'ı = Grup Özeti satırı",
+      "konum": "test/bkt2-grup-tahsilat-acilis-252.test.mjs:155:3",
+      "hata": "today/TOPLAM: Cari Bazında Tahsilat = grup raporu · 750 !== 300 (beklenen 300, gelen 750)"
+    },
+    {
+      "ad": "Mİ-2 — dönemlik tahsilat ve Grup Özeti › (c) Grup Özeti: her grup bir satır (boş grup dahil), alt grup kırılımı, Grupsuz; satırlar = TOPLAM = süzgeçsiz Liste kartları — HER süzgeç seçeneğiyle",
+      "konum": "test/mi2-grup-ozeti-251.test.mjs:154:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "Mİ-2 — dönemlik tahsilat ve Grup Özeti › (e) yetki: Cari'yi görmeyen özel rol 403; personel (Carileri Görme) görür — cari kartının defterinde de her tahsilatı görüyor",
+      "konum": "test/mi2-grup-ozeti-251.test.mjs:323:3",
+      "hata": "Grup Özeti Tahsilat 1.630 + açılış 300 (S-GRT-1 = A; önce 1.630) · 1630 !== 1930 (beklenen 1930, gelen 1630)"
+    },
+    {
+      "ad": "Mİ-2 — dönemlik tahsilat ve Grup Özeti › (d) 'Diğer': Kredi Kartına İade Diğer sütununda (POS'a karışmaz) — Liste, Grup Özeti, TOPLAM, PDF, Excel ve 'Cari Bazında Tahsilat' raporuyla aynı",
+      "konum": "test/mi2-grup-ozeti-251.test.mjs:344:3",
+      "hata": "TOPLAM: Diğer 45, POS 200; Tahsilat 1.675 + açılış 300 (S-GRT-1 = A; önce 1.675) · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor › (a) ELLE Bugün: her grup / alt grup / Grupsuz / carisiz kart satırı ve TOPLAM; Diğer sütunu yok",
+      "konum": "test/mi2d-grup-raporu-252.test.mjs:176:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · ... Skipped lines"
+    },
+    {
+      "ad": "Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor › (a) ELLE dönemler: Dün (yalnız Arda 50), Bu Hafta (+ Arda), Bu Ay (+ Deniz 40 → A › 1. Sınıf), boş dönem 0; Geciken sütunları dönemden bağımsız",
+      "konum": "test/mi2d-grup-raporu-252.test.mjs:199:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor › (a) sunucunun dönem adları (adreste yalnız preset): Bugün, Dün, Bu Hafta (pazartesi–pazar) — ekranın düğmeleriyle aynı aralık",
+      "konum": "test/mi2d-grup-raporu-252.test.mjs:214:3",
+      "hata": "today: Tahsilat · 1660 !== 1960 (beklenen 1960, gelen 1660)"
+    },
+    {
+      "ad": "Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor › (c) ÇAPRAZ Cari Bazında Tahsilat (her grup seçeneği × her dönem): Toplam = grubun Tahsilat'ı (açılış dahil); satırlar = toplam; alt başlıkta grup",
+      "konum": "test/mi2d-grup-raporu-252.test.mjs:280:3",
+      "hata": "today/Tüm Gruplar: Cari Bazında Tahsilat Toplam = grup Tahsilat (açılış dahil) · 1960 !== 1660 (beklenen 1660, gelen 1960)"
+    },
+    {
+      "ad": "Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor › (b) BAĞIMSIZ SQL: grup başına dönem tahsilatı (cari girişleri + alınan evrak + taksit tahsilatı + Excel açılışı) = rapor satırı; açılış sütunu ayrıca",
+      "konum": "test/mi2d-grup-raporu-252.test.mjs:300:3",
+      "hata": "today: Grupsuz veri tabanıyla aynı · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor › (e) iki şirket: 002'nin grubu ve tahsilatı 001'e karışmaz; 001'in grup kimliği 002'de 404",
+      "konum": "test/mi2d-grup-raporu-252.test.mjs:425:3",
+      "hata": "001 değişmedi (açılış dahil — S-GRT-1 = A) · 1660 !== 1960 (beklenen 1960, gelen 1660)"
+    }
+  ],
+  "ham_cikti": "../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/bkt2/kanit/2026-12-03/bkt2-eski-birim-ist.log",
+  "klasor": "/dev/shm/bkt2-eski/eski",
+  "ham_cikti_sha256": "ea4206a450eee1e77754ee37da48066a4a0829b600145f24c05b32f595e3e14d",
+  "ham_cikti_bayt": 36742
+}

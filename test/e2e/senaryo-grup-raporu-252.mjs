@@ -116,6 +116,8 @@ const table = () =>
     const cells = tr => [...tr.children].map(td => td.textContent.trim());
     return { heads: [...box.querySelectorAll("thead th")].map(th => th.textContent.trim()), rows: [...box.querySelectorAll("tbody tr")].map(cells).filter(row => row.length > 1), foot: [...box.querySelectorAll("tfoot tr")].map(cells), scope: document.querySelector(`${sel} .hof-rc-scope`)?.textContent.trim() || "" };
   }, RC);
+// Tablo gelmediyse (istek reddedildi / hata) adım çökmez: ✗ ile ekrandaki iletiyi yazar (ders 38 — kırmızının nedeni okunur).
+const tableOrWhy = async () => (await table()) || { heads: [], rows: [], foot: [], scope: `tablo yok — ekranda: ${await page.$eval(`${RC} [data-rc-result]`, node => node.textContent.trim().replace(/\s+/g, " ").slice(0, 160)).catch(() => "okunamadı")}` };
 const settle = async () => {
   await page.waitForFunction(sel => document.querySelector(`${sel} [data-rc-main]`)?.getAttribute("aria-busy") === "false", RC, { timeout: 20000 });
   await page.waitForTimeout(250);
@@ -286,6 +288,118 @@ try {
   const kept = await page.evaluate(sel => [document.querySelector(`${sel} select[data-param="group"]`)?.selectedOptions[0]?.textContent.trim(), document.querySelector(`${sel} select[data-param="subgroup"]`)?.selectedOptions[0]?.textContent.trim()], RC);
   const keptTable = await table();
   ok(kept.join(" › ") === "A Grubu › 1. Sınıf" && /Grup: A Grubu › 1\. Sınıf/.test(keptTable.scope), `hatırlandı: ${kept.join(" › ")} · ${keptTable.scope}`);
+
+  // 2.5.2 BKT-2 (Mİ-2 yaşayan mutantlar M09, M33, M32, M10): beklenenler elle (ders 5) — B Grubu bugün yalnız Can 70; Tüm Gruplar 1.570.
+  const subState = () =>
+    page.$eval(`${RC} select[data-param="subgroup"]`, node => ({ disabled: node.disabled, text: node.selectedOptions[0]?.textContent.trim() || "", options: [...node.options].map(option => option.textContent.trim()), title: node.getAttribute("title") || "" }));
+  const xlsxHref = () => page.$eval(`${RC} .hof-rep-out.is-xlsx`, node => node.getAttribute("href"));
+  const openCenter = async () => {
+    await closeAll();
+    await page.click('.hof-side-item[data-action="analytics"]');
+    await page.waitForSelector(`${MODAL} .hof-rep .hof-rep-tabs`, { timeout: 10000 });
+    await page.click(`${MODAL} .hof-rep [data-tab="all"]`);
+    await page.waitForSelector(`${RC} [data-report="cari-tahsilat"]`, { timeout: 15000 });
+  };
+  // M33 (dar kontrolün mutantı seçicinin değişim anındaki pasifliğini bozar): yanıt gelince süzgeç çubuğu baştan çizildiği için ANLIK durum ayrıca okunur — ön izleme
+  // yanıtı 1,5 sn geciktirilir, seçim değişir, 0,2 sn sonra (istek sürerken) seçici okunur.
+  const PREVIEW = url => /^\/api\/workspace\/report-center\/[^/]+$/.test(new URL(url).pathname);
+  const slowPreview = async route => {
+    await new Promise(resolve => setTimeout(resolve, 1500));
+    await route.continue().catch(() => {});
+  };
+  const groupWhileLoading = async value => {
+    await page.route(PREVIEW, slowPreview);
+    await page.selectOption(`${RC} select[data-param="group"]`, value);
+    await page.waitForTimeout(200);
+    const now = await subState();
+    const busy = await page.evaluate(sel => document.querySelector(`${sel} [data-rc-main]`)?.getAttribute("aria-busy"), RC);
+    await settle();
+    await page.unroute(PREVIEW, slowPreview);
+    return { ...now, busy };
+  };
+  console.log("\n■ 6b. M09 / M33: A › 1. Sınıf seçiliyken Grup → B Grubu: alt grup sıfırlanır (istek alt grupsuz), pasif seçici nedenini yazar");
+  const subBNow = await groupWhileLoading(B);
+  ok(subBNow.busy === "true" && subBNow.disabled && subBNow.text === "Alt Grubu Yok" && subBNow.title === "Seçilen grubun alt grubu yok.", `M33 (istek sürerken): B Grubu seçilir seçilmez Alt Grup pasif ve nedeni görünür: ${JSON.stringify(subBNow)}`);
+  const toB = await tableOrWhy();
+  const hrefB = await xlsxHref();
+  ok(toB.rows.length === 1 && cellOf(toB, toB.rows[0], "Cari") === "Can Öğrenci" && money(toB.foot[0]?.[toB.heads.indexOf("Toplam")]) === 70 && /Grup: B Grubu/.test(toB.scope) && !/›/.test(toB.scope), `M09: B Grubu → ${JSON.stringify(toB.rows)} · Toplam ${toB.foot[0]?.[toB.heads.indexOf("Toplam")]} · ${toB.scope} (beklenen Can 70, alt grup yok)`);
+  ok(/group=/.test(hrefB) && !/subgroup=/.test(hrefB), `M09: Excel bağında eski alt grup yok: ${hrefB}`);
+  const subB = await subState();
+  ok(subB.disabled && subB.text === "Alt Grubu Yok" && subB.options.length === 1 && subB.title === "Seçilen grubun alt grubu yok.", `M33: alt grubu olmayan grupta Alt Grup pasif ve nedeni görünür: ${JSON.stringify(subB)}`);
+  await page.$eval(`${RC} .hof-rc-params`, node => node.scrollIntoView({ block: "start" }));
+  await shot("alt-grup-pasif-nedeni-b-grubu");
+  const subAllNow = await groupWhileLoading("");
+  ok(subAllNow.busy === "true" && subAllNow.disabled && subAllNow.text === "Önce Grup Seçin" && subAllNow.title === "Alt grup seçmek için önce grubu seçin.", `M33 (istek sürerken): Tüm Gruplar seçilir seçilmez Alt Grup pasif ve nedeni görünür: ${JSON.stringify(subAllNow)}`);
+  const subAll = await subState();
+  ok(subAll.disabled && subAll.text === "Önce Grup Seçin" && subAll.title === "Alt grup seçmek için önce grubu seçin.", `M33: grup seçilmeden Alt Grup pasif ve nedeni görünür: ${JSON.stringify(subAll)}`);
+  const subANow = await groupWhileLoading(A);
+  ok(subANow.busy === "true" && !subANow.disabled && subANow.text === "Tüm Alt Gruplar" && !subANow.title, `M33 (istek sürerken): A Grubu seçilir seçilmez Alt Grup etkin: ${JSON.stringify(subANow)}`);
+  const subA = await subState();
+  ok(!subA.disabled && subA.text === "Tüm Alt Gruplar" && !subA.title, `M33: alt gruplu grupta Alt Grup etkin: ${JSON.stringify(subA)}`);
+  const styles6b = await paramStyles();
+  ok(sameStyle(styles6b), `ders 57: pasif / etkin Alt Grup komşularıyla aynı stil: ${JSON.stringify(styles6b.map(s => [s.name, s.size, s.height, s.border]))}`);
+
+  console.log("\n■ 6c. M32: hatırlanan grup silinince rapor Tüm Gruplar'la açılır");
+  const C = await group("C Grubu");
+  await openCenter();
+  await openReport("cari-tahsilat");
+  await page.selectOption(`${RC} select[data-param="group"]`, C);
+  await settle();
+  const remembered = await page.evaluate(() => JSON.parse(localStorage.getItem("hof.rc.group.v1") || "{}")["cari-tahsilat"]);
+  ok(remembered?.group === C, `C Grubu hatırlandı: ${JSON.stringify(remembered)}`);
+  await closeAll();
+  await must("C Grubu silinir", api("DELETE", `/api/workspace/plans/groups/${C}`));
+  await openCenter();
+  await openReport("cari-tahsilat");
+  const afterDelete = await tableOrWhy();
+  const groupValue = await page.$eval(`${RC} select[data-param="group"]`, node => [node.value, node.selectedOptions[0]?.textContent.trim()]);
+  const hrefDel = await xlsxHref();
+  ok(groupValue[0] === "" && groupValue[1] === "Tüm Gruplar" && !/group=/.test(hrefDel) && !/Grup:/.test(afterDelete.scope), `M32: silinmiş grup yerine Tüm Gruplar: seçici ${JSON.stringify(groupValue)} · ${hrefDel} · ${afterDelete.scope}`);
+  await page.click(`${RC} .hof-rc-range [data-preset="today"]`);
+  await settle();
+  const todayAll = await table();
+  ok(money(todayAll.foot[0]?.[todayAll.heads.indexOf("Toplam")]) === 1570, `M32: Tüm Gruplar bugün Toplam ${todayAll.foot[0]?.[todayAll.heads.indexOf("Toplam")]} (beklenen 1.570)`);
+
+  console.log("\n■ 6d. M10: Bu Hafta = pazartesi–pazar (bugün; hafta başı, ay sonu, yıl sonu, pazar — tarayıcı saati sabitlenerek)");
+  const isoUtc = (y, m, d) => new Date(Date.UTC(y, m - 1, d)).toISOString().slice(0, 10);
+  const weekOf = day => {
+    const [y, m, d] = day.split("-").map(Number);
+    const wd = (new Date(Date.UTC(y, m - 1, d)).getUTCDay() + 6) % 7;
+    return [isoUtc(y, m, d - wd), isoUtc(y, m, d - wd + 6)];
+  };
+  const weekBoxes = async target => {
+    await target.click(`${RC} .hof-rc-range [data-preset="thisWeek"]`);
+    await target.waitForFunction(sel => document.querySelector(`${sel} [data-rc-main]`)?.getAttribute("aria-busy") === "false", RC, { timeout: 20000 });
+    return target.$eval(`${RC} .hof-rc-range`, node => [node.querySelector('[data-param="from"]').value, node.querySelector('[data-param="to"]').value]);
+  };
+  const nowWeek = await weekBoxes(page);
+  ok(nowWeek.join("|") === weekOf(TODAY).join("|"), `bugün (${TODAY}) Bu Hafta: ${nowWeek.join(" – ")} (beklenen ${weekOf(TODAY).join(" – ")})`);
+  // Elle beklenenler (takvimden): 28.12.2026 Pazartesi, 31.12.2026 Perşembe, 30.11.2026 Pazartesi, 03.01.2027 Pazar, 01.03.2026 Pazar.
+  const CASES = [
+    ["2026-12-28", "2026-12-28", "2027-01-03", "hafta başı (pazartesi), yıl dönümünü aşar"],
+    ["2026-12-31", "2026-12-28", "2027-01-03", "yıl sonu (perşembe)"],
+    ["2026-11-30", "2026-11-30", "2026-12-06", "ay sonu (pazartesi)"],
+    ["2027-01-03", "2026-12-28", "2027-01-03", "pazar (yıl başı)"],
+    ["2026-03-01", "2026-02-23", "2026-03-01", "ay başı pazar (şubat sonu)"],
+  ];
+  const clockPage = await context.newPage();
+  clockPage.setDefaultTimeout(15000);
+  clockPage.on("pageerror", error => errors.push(`pageerror (saat sayfası) ${error.message}`));
+  await clockPage.clock.install({ time: Date.now() });
+  await clockPage.goto(`${BASE}/`, { waitUntil: "load" });
+  await clockPage.waitForSelector(".dynamic-table tbody tr", { timeout: 20000 });
+  await clockPage.click('.hof-side-item[data-action="analytics"]');
+  await clockPage.waitForSelector(`${MODAL} .hof-rep .hof-rep-tabs`, { timeout: 10000 });
+  await clockPage.click(`${MODAL} .hof-rep [data-tab="all"]`);
+  await clockPage.click(`${RC} [data-report="cari-tahsilat"]`);
+  await clockPage.waitForFunction(sel => document.querySelector(`${sel} [data-report="cari-tahsilat"]`)?.classList.contains("is-on"), RC);
+  for (const [day, from, to, why] of CASES) {
+    const [y, m, d] = day.split("-").map(Number);
+    await clockPage.clock.setFixedTime(new Date(y, m - 1, d, 10, 0, 0));
+    const got = await weekBoxes(clockPage);
+    ok(got[0] === from && got[1] === to, `M10 ${why}: ${day} → ${got.join(" – ")} (beklenen ${from} – ${to})`);
+  }
+  await clockPage.close();
 
   console.log("\n■ 7. Telefon genişliği (390 px): sayfa yatay taşmaz; süzgeçler sığar");
   await page.setViewportSize({ width: 390, height: 844 });
