@@ -130,6 +130,8 @@ export function runApplyDry({ livePath, workDir, job, time, previewStamp = "", r
     // YALNIZ TEST: değişmez denetiminin dişi (kopyada bir açılış satırı bozulur).
     if (test?.boz === "kasa") yeniStore.raw("test.boz", () => yeniStore.run("UPDATE cash_entries SET amount = amount + 1 WHERE devir_run <> ''"));
     if (test?.boz === "arsiv") arsivStore.raw("test.boz", () => arsivStore.run("UPDATE cash_entries SET amount = amount + 1 WHERE rowid = (SELECT MAX(rowid) FROM cash_entries)"));
+    // 2.5.2 D4a TUR 7 (mutasyon M06'da bulundu): YALNIZ yeni yılın Mutabakat'ını kırmızıya çeviren bozma — K sonrası son evrak bağı var olmayan devir kalemine yönelir (bakiyeler değişmez).
+    if (test?.boz === "bag") yeniStore.raw("test.boz", () => yeniStore.run("UPDATE cheque_events SET invoice_id = 'devir-0000-kalem-inv:yok' WHERE rowid = (SELECT MAX(rowid) FROM cheque_events WHERE invoice_id <> '' AND devir_run = '')"));
     // 7. Değişmezler (iki kopyada).
     const writtenRows = {};
     for (const table of ["account_entries", "cash_entries", "stock_moves", "plan_entries", "fin_events", "cheque_events", "vat_openings", "payment_openings", "vat_invoice_openings"]) writtenRows[table] = Number(yeniStore.get(`SELECT COUNT(*) AS n FROM ${table} WHERE devir_run = ?`, runId).n) || 0;

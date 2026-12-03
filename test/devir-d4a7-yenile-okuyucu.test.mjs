@@ -44,6 +44,8 @@ describe("D4a TUR 7 — İş 1 (f): Devri Yenile'nin iki dosyalı okuyucusu — 
   it("takaslı devir 'done'; iki dosyalı okuyucu devirsiz okuyucuyla aynı satırları verir (çek, nakit, havale bağı; K'de kapanmış faturaya bağ; mahsubun iki tarafı; iade → asıl)", () => {
     assert.equal(done.job.state, "done", JSON.stringify(done.job.nedenler || done.job.error || {}).slice(0, 800));
     assert.ok(Array.isArray(devirsiz) && devirsiz.length >= 6, `devirsiz bağ sayısı ${devirsiz?.length}`);
+    // Mutasyon M17'de eklendi: karşı belgesi ≤K Alacak Yaz satırı olan mahsup ('entry' — invoiceId '' + entryId) da sınanır.
+    assert.ok(devirsiz.some(row => row.table === "invoice_offsets" && row.field === "counter_id" && row.entryId), "karşısı ≤K Alacak Yaz satırı olan mahsup bağı var");
     const archiveFile = path.join(dataDir, "arsiv", K.slice(0, 4), "destekofis.sqlite");
     const newYearFile = devirli.server.app.config.dbPath;
     const got = readDb(archiveFile, archive => readDb(newYearFile, newYear => reader.linksAfterTwoFiles({ archive, newYear, K })));

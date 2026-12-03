@@ -143,3 +143,33 @@ describe("D4a TUR 7 — İş 2: 'bekleyen' sınıfı kalktı; Ocak'ta eski yıl 
     assert.ok(check.sample.some(text => text.startsWith("evrak bağı ")), JSON.stringify(check.sample));
   });
 });
+
+// Mutasyon M06'da bulundu (yaşayan mutant = eksik test): sınıf kalktıktan sonra YALNIZ yeni yılın Mutabakat'ı tutmayan devirde KURU KOŞU da durmalı ('bekleyen' diye 'done' bitmemeli —
+// kullanıcı kuru koşuda "geçti" görüp takasta durmasın). Bozma yalnız test kancasıyla (ders 20): yeni yıl kopyasında K sonrası son evrak bağı var olmayan devir kalemine yönelir; bakiyeler
+// değişmez → öbür değişmezler yeşil, tek kırmızı mutabakat-yeni-yil › invoice:offset. TABANDA BEKLENEN KIRMIZI: kuru koşu 'done' (değişmez kabul false).
+const devirRoutes = await import("../server/routes/devir.mjs");
+describe("D4a TUR 7 — İş 2: yalnız yeni yılın Mutabakat'ı tutmayınca kuru koşu da DURUR ('done' değil)", () => {
+  const opened = [];
+  after(async () => {
+    devirRoutes.__devirUygulamaTest.boz = "";
+    for (const side of opened) await side.server.close().catch(() => {});
+  });
+  it("kuru koşu 'stopped'; tek kırmızı değişmez mutabakat-yeni-yil (invoice:offset 'evrak bağı …'); ileti 'Devir Denetimi Tutmuyor' dört alanla", async () => {
+    const side = await boot({ now: NOW });
+    opened.push(side);
+    await bagSenaryosu(side);
+    devirRoutes.__devirUygulamaTest.boz = "bag";
+    let job;
+    try {
+      ({ job } = await applyDry(side.api, { option: "borc-alacak" }));
+    } finally {
+      devirRoutes.__devirUygulamaTest.boz = "";
+    }
+    const reds = (job.sonuc?.degismezler || []).filter(row => !row.ok);
+    assert.deepEqual(reds.map(row => row.kod), ["mutabakat-yeni-yil"], JSON.stringify(reds).slice(0, 800));
+    assert.match(JSON.stringify(reds[0].ayrinti || reds[0]), /evrak bağı/);
+    assert.equal(job.state, "stopped", JSON.stringify(job).slice(0, 600));
+    assert.equal(job.nedenler?.[0]?.kod, "degismez");
+    assert.ok(job.nedenler[0].neOldu && job.nedenler[0].neden && job.nedenler[0].neYapmali?.length, JSON.stringify(job.nedenler[0]).slice(0, 600));
+  });
+});

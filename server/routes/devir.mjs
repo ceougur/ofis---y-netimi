@@ -60,7 +60,7 @@ const APPLY_ENTRY = new URL("../lib/devir/devir-worker.mjs", import.meta.url);
 const APPLY_TIMEOUT_MS = 90 * 60_000;
 /**
  * YALNIZ TEST (2.5.2 D4b tur 1; tasarım notu §5): kesme noktaları ve disk dolu benzetimi. kes: aşama (kip | yedek | alan | kopya | plan | arsiv | yeni-yil | degismez) — o noktada iş
- * durur (iş parçacığında süreç ölümü benzetimi); diskDolu: aşama (kopya | plan | arsiv | budama | yeni-yil) — SQLITE_FULL; bosBayt: boş alan denetiminin gördüğü bayt; boz: "kasa" | "arsiv"
+ * durur (iş parçacığında süreç ölümü benzetimi); diskDolu: aşama (kopya | plan | arsiv | budama | yeni-yil) — SQLITE_FULL; bosBayt: boş alan denetiminin gördüğü bayt; boz: "kasa" | "arsiv" | "bag"
  * (değişmez denetiminin dişi). Üretimde boş; testler aynı süreçteki sunucu için yazar ve sonra temizler.
  */
 export const __devirUygulamaTest = { kes: "", diskDolu: "", bosBayt: null, boz: "", takasKes: "", takasOl: "", kilitli: null, izle: null, geriAlKes: "", geriAlOl: "" };
