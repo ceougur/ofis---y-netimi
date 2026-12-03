@@ -652,7 +652,14 @@ export function createIntegrity({ store, ledger, accounts = () => null, stock = 
     // hesaba yazılmış madde sapmadır. Yalnız açılış stoku olan veride görünür (denetim listesi 2.4.2 ile aynı kalır).
     if (lastEntries && hasColumn("stock_moves", "is_opening") && store.get("SELECT 1 AS found FROM stock_moves WHERE is_opening = 1 LIMIT 1")) {
       const want = new Map();
-      for (const row of store.all("SELECT id, qty, unit_price AS price FROM stock_moves WHERE is_opening = 1 AND kind = 'in' AND pay = 'none'")) {
+      // 2.5.2 D4a TUR 6 (S-D4A4-1 = A): devir izli açılışta denetim DEĞER üzerinden — beklenen, hareketin tutarı (kuruş; devir arşivin kapanış değerini kuruşu kuruşuna taşır);
+      // öbür açılışlar AYNEN miktar × birim fiyat (devirsiz dosyada sonuç değişmez).
+      const devirRun = hasColumn("stock_moves", "devir_run") ? "devir_run" : "''";
+      for (const row of store.all(`SELECT id, qty, unit_price AS price, amount, ${devirRun} AS devirRun FROM stock_moves WHERE is_opening = 1 AND kind = 'in' AND pay = 'none'`)) {
+        if (row.devirRun) {
+          want.set(`stock-open:${row.id}`, Math.round((Number(row.amount) || 0) * 100));
+          continue;
+        }
         const units = BigInt(Math.round((Number(row.qty) || 0) * 1000)) * BigInt(Math.round((Number(row.price) || 0) * 10000));
         want.set(`stock-open:${row.id}`, Number((units + 50_000n) / 100_000n));
       }

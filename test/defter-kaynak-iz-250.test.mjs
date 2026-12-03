@@ -108,6 +108,9 @@ export const EXCEPTIONS = new Map([
   ["payment_openings.sub", "D4a TUR 6 — kayıt tahsilatı devir açılışı (göç 60): yalnız devir uygulayıcısı yazar"],
   ["payment_openings.minor", "D4a TUR 6 — kayıt tahsilatı devir açılışı (göç 60): yalnız devir uygulayıcısı yazar"],
   ["payment_openings.date", "D4a TUR 6 — kayıt tahsilatı devir açılışı (göç 60): yalnız devir uygulayıcısı yazar"],
+  // 2.5.2 D4a TUR 6 (İş 2; S-D4A4-1 = A) — BİLEREK DEĞİŞTİ: türetme (general-ledger.mjs stockOpeningValue) devir izli stok açılışının değerini hareketin tutarından okur. devir_run'ı YALNIZ
+  // devir uygulayıcısı yazar (kaynak taraması devir-d4a4-kilit-istisna — DEVIR_COLUMNS); tutar (amount) kilit izinde zaten var; devir satırını değiştiren kullanıcı yolu 409.
+  ["stock_moves.devir_run", "D4a TUR 6 — devir izli stok açılışı (değer = tutar): devir_run'ı yalnız devir uygulayıcısı yazar (kaynak taraması devir-d4a4-kilit-istisna)"],
   // 2.5.2 D4a TUR 5 (İş 2 — 2b) — BİLEREK DEĞİŞTİ: türetme (lib/doubtful-gl.mjs ve lib/bank/doubtful.mjs SQL ikizi) devirle gelen şüpheli kaydın devir alanlarını okur (devrin gününde
   // "Şüpheli Alacak Devir Açılışı" / "Karşılık Devir Açılışı"). Gerekçe D4a TUR 4'ünkiyle AYNI: üç sütunu YALNIZ devir uygulayıcısı yazar (apply.mjs markDoubtful; kaynak taraması
   // devir-d4a4-kilit-istisna — düzenli ifadesi bu turda devir_provision_minor'ı da kapsar); kullanıcı yolu bu sütunlara dokunmaz.

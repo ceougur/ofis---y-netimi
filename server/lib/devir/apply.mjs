@@ -6,7 +6,7 @@
 import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, statfsSync } from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
-import { DEVIR_TABLE_CLASSES, PLAN_IMPORT_DAY } from "./plan-reader.mjs";
+import { DEVIR_TABLE_CLASSES, PLAN_IMPORT_DAY, cutPricesOf } from "./plan-reader.mjs";
 import { ARCHIVE_MARK_KEY, DEVIR_YEARS_KEY, devirYearsOfSetting } from "./archives.mjs";
 import { pruneVouchersThrough } from "../ledger-vouchers.mjs";
 import { pruneThrough } from "../ledger-snapshots.mjs";
@@ -68,6 +68,8 @@ export const APPLY_RULES = Object.freeze({
   vat_openings: { arsiv: "budanir", yeniYil: "budanir" }, archive_refs: { arsiv: "aynen", yeniYil: "aynen" },
   // 2.5.2 D4a TUR 6 (göç 60; BM-D4A4-1 (3)): kayıt tahsilatı alt defterinin (336.90) devir açılışı — KDV açılışı gibi ≤K / >K budanır (yeni yılda yeniden açılış).
   payment_openings: { arsiv: "budanir", yeniYil: "budanir" },
+  // 2.5.2 D4a TUR 6 (göç 61; S-D4B1-1): ürün kartı fiyat geçmişi iki dosyada aynen (arşivin kart fiyatı K fiyatına çekilir — prepareArchive; geçmişe yazmaz).
+  stock_price_history: { arsiv: "aynen", yeniYil: "aynen" },
 });
 
 /**
@@ -292,6 +294,17 @@ export function prepareArchive(store, services, { K, plan, runId, companyId = ""
     out.kilitGeriCekildi = { onceki: before, yeni: back };
   }
   out.budama = store.tx(() => store.raw("devir.apply.arsiv", () => pruneArchive(store, K)));
+  // 2.5.2 D4a TUR 6 (S-D4B1-1 = A): arşivin ürün kartları K günü sonundaki fiyatı taşır (planın değerlemesi — plan-reader cardPricesAtCut — ile aynı); kapanışla dondurulan kartlar da
+  // K günününkü olur, arşivin raporları kapanış fişleriyle aynı değeri okur. updated_at değişmez → fiyat geçmişine (göç 61 tetikleyicisi) yazılmaz. Yalnız ARŞİV kopyası.
+  const cutPrices = cutPricesOf(store, K);
+  if (cutPrices.size) {
+    out.kartFiyatiK = store.tx(() => store.raw("devir.apply.arsiv", () => {
+      const update = store.db.prepare("UPDATE stock_items SET unit_price = ? WHERE id = ?");
+      let n = 0;
+      for (const [id, price] of cutPrices) n += changes(update.run(price, id));
+      return n;
+    }));
+  }
   const closing = (plan.archive?.kapanisFisleri || []).map(voucher => ({
     type: voucher.type, cls: voucher.journalClass, date: voucher.date, description: voucher.description, source: `devir:${runId}`, requestKey: `${runId}:${voucher.kod}`, lines: voucher.lines,
   }));
@@ -463,8 +476,8 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
     "INSERT INTO stock_moves (id, item_id, kind, qty, unit_price, amount, date, note, pay, is_opening, created_by, created_at, devir_run) VALUES (?, ?, ?, ?, ?, ?, ?, 'Devir Açılışı', 'none', 1, ?, ?, ?)",
   );
   for (const row of ny.stok || []) {
-    // Ana Defter açılış değerini miktar × birim fiyattan türetir (general-ledger.mjs stockOpeningValue — kuruşa yuvarlanır). Planın yuvarlanmış birim maliyeti bu çarpımda planın
-    // değerini vermiyorsa birim fiyat değer ÷ miktar yazılır (100 bin verisinde 1.060 üründe toplam 6,35 TL kayıyordu — ölçüldü).
+    // 2.5.2 D4a TUR 6 (S-D4A4-1 = A): açılışın DEĞERİ tutardır (amount = planın değeri, kuruş) — Ana Defter, stok değerlemesi, Stok Hareketleri, Mutabakat stock:opening ve 519 beklenen
+    // devir izli açılışta tutarı okur (general-ledger.mjs stockOpeningValue). Birim fiyat yalnız gösterim: planın birim maliyeti çarpımda değeri vermiyorsa değer ÷ miktar.
     const qty = Math.abs(row.miktar);
     const valueMinor = row.degerMinor || 0;
     const plain = row.birimMaliyet || 0;

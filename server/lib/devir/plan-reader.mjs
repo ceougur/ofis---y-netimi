@@ -12,7 +12,7 @@ import { doubtfulCredits, doubtfulRows } from "../bank/doubtful.mjs";
 import { createStockValuation, loadValuationInput } from "../stock-valuation.mjs";
 import { closingDayOf } from "../financial-statements.mjs";
 import { bookTypeOf } from "../book-type.mjs";
-import { LEDGER_RULE_VERSION, reconcile, trialBalance } from "../general-ledger.mjs";
+import { LEDGER_RULE_VERSION, localDayOf, reconcile, trialBalance } from "../general-ledger.mjs";
 import { CLOSE_RULE_WAIVE, closeDaySql } from "../accounts.mjs";
 import { postedRuleDiffCorrections, ruleDiffCorrectionPlan, ruleDiffCorrectionYear } from "../ledger-opening.mjs";
 import { INVOICE_KINDS } from "../invoice-math.mjs";
@@ -50,6 +50,8 @@ export const DEVIR_TABLE_CLASSES = Object.freeze({
   vat_openings: { sinif: "B", date: "date" }, archive_refs: { sinif: "D" },
   // 2.5.2 D4a TUR 6 (göç 60): kayıt tahsilatı alt defterinin devir açılışı ≤K budanır (yeni yılda yeniden açılış).
   payment_openings: { sinif: "B", date: "date" },
+  // 2.5.2 D4a TUR 6 (göç 61; S-D4B1-1): ürün kartı fiyat geçmişi para değildir, dokunulmaz (iki dosyada aynen; sonraki devir yalnız kendi K'sinden sonraki değişikliği okur).
+  stock_price_history: { sinif: "D" },
   ledger_snapshots: { sinif: "B", date: "date" }, ledger_snapshot_runs: { sinif: "B", date: "through" }, ledger_valuation_cards: { sinif: "B", date: "(SELECT r.through FROM ledger_snapshot_runs r WHERE r.no = t.run)" },
   pos_sales: { sinif: "A", date: "date" }, pos_items: { sinif: "A", date: "value_date" }, bank_plans: { sinif: "A", date: "planned_date" }, bank_jobs: { sinif: "A", date: "due_date" },
   trash: { sinif: "A", date: "substr(deleted_at, 1, 10)" }, cheques: { sinif: "A", date: "issue_date" }, cheque_events: { sinif: "A", date: "date" }, cheque_collections: { sinif: "A", date: "given_date" },
@@ -58,6 +60,29 @@ export const DEVIR_TABLE_CLASSES = Object.freeze({
 
 const has = (store, table) => Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = ?", table));
 const columns = (store, table) => new Set(store.all(`PRAGMA table_info(${table})`).map(row => row.name));
+
+/**
+ * 2.5.2 D4a TUR 6 (S-D4B1-1 = A — faturasız girişli ürünün K değeri K'deki kart fiyatıyla; devir K gününün değerini dondurur): değerleme girdisindeki ürün kartlarının birim fiyatı
+ * K günü SONUNDAKİ fiyata çekilir — K'den sonraki (yerel gün) İLK fiyat değişikliğinin eski fiyatı (göç 61 stock_price_history; değişiklik yoksa bugünkü kart fiyatı AYNEN). Yalnız devir
+ * planının değerlemesi (arşivin kapanışı, yeni yılın açılışı) bunu okur; canlı dosyanın raporları DEĞİŞMEZ. Dönüş: girdinin kendisi (geçmiş yoksa) ya da kartları değişmiş kopyası.
+ * Arşiv kopyası da aynı fiyatı alır (apply.mjs prepareArchive — arşivin dondurulan kartları K günü).
+ */
+export function cardPricesAtCut(store, input, K) {
+  const prices = cutPricesOf(store, K);
+  if (!prices.size) return input;
+  return { ...input, items: input.items.map(item => (prices.has(item.id) ? { ...item, unitPriceE4: Math.round(prices.get(item.id) * 10000) } : item)) };
+}
+/** Map(ürün → K günü sonundaki kart fiyatı) — yalnız K'den sonra fiyatı değişmiş ürünler. */
+export function cutPricesOf(store, K) {
+  const out = new Map();
+  if (!has(store, "stock_price_history")) return out;
+  for (const row of store.all("SELECT item_id AS itemId, old_price AS oldPrice, changed_at AS changedAt FROM stock_price_history ORDER BY changed_at, id")) {
+    if (out.has(row.itemId)) continue;
+    const day = localDayOf(row.changedAt);
+    if (day && day > K) out.set(row.itemId, Number(row.oldPrice) || 0);
+  }
+  return out;
+}
 const minor = value => Math.round((Number(value) || 0) * 100);
 const ms = start => Math.round((performance.now() - start) * 10) / 10;
 
@@ -524,7 +549,7 @@ export function readDevirFacts({ store, ledger, K, today, company = null, accoun
   timings.tekBorcSirasi = ms(start);
   // ---- değerleme ----
   start = performance.now();
-  const valuation = createStockValuation(loadValuationInput(store));
+  const valuation = createStockValuation(cardPricesAtCut(store, loadValuationInput(store), K));
   valuation.at(K, { detail: true });
   const stockQtyK = stockQtyAt(store, K);
   timings.degerleme = ms(start);

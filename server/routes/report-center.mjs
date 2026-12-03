@@ -2883,8 +2883,10 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
         // MM4 (2.4.3): açılış stoku (işaretli, yalnız miktar) "Açılış Stoku" adıyla ve değeriyle (miktar × birim fiyat; Ana Defter B 153 / A 500 ile aynı
         // kural) görünür; Para kolonu "Açılış Bakiyesi". Giriş Tutarı açılışı da kapsar; açılış ayrıca özetlenir (yevmiyedeki 153 açılışıyla aynı).
         const opening = store.all("PRAGMA table_info(stock_moves)").some(column => column.name === "is_opening") ? "m.is_opening" : "0";
+        // 2.5.2 D4a TUR 6 (S-D4A4-1 = A): devir izli açılışın değeri hareketin tutarı (stockOpeningValue — defterle aynı); eski dosyada sütun yok: ''.
+        const devirRun = store.all("PRAGMA table_info(stock_moves)").some(column => column.name === "devir_run") ? "m.devir_run" : "''";
         const list = store.all(
-          `SELECT m.date, m.kind, m.reason, m.qty, m.unit_price AS unitPrice, m.amount, m.pay, m.note, ${opening} AS isOpening, i.name, i.code, i.unit, COALESCE(a.name, '') AS accountName, COALESCE(u.display_name, '') AS actorName
+          `SELECT m.date, m.kind, m.reason, m.qty, m.unit_price AS unitPrice, m.amount, m.pay, m.note, ${opening} AS isOpening, ${devirRun} AS devirRun, i.name, i.code, i.unit, COALESCE(a.name, '') AS accountName, COALESCE(u.display_name, '') AS actorName
            FROM stock_moves m JOIN stock_items i ON i.id = m.item_id LEFT JOIN accounts a ON a.id = m.account_id LEFT JOIN users u ON u.id = m.created_by
            WHERE (? = '' OR m.date >= ?) AND (? = '' OR m.date <= ?) ORDER BY m.date, m.created_at`,
           range.from, range.from, range.to, range.to,

@@ -1858,6 +1858,40 @@ export const MIGRATIONS = [
       });
     },
   },
+  {
+    version: 61,
+    name: "v2.5.2 D4a TUR 6 ürün kartı fiyat geçmişi (stock_price_history + tetikleyici; S-D4B1-1; yalnız ekleyici)",
+    up(store) {
+      // 2.5.2 D4a TUR 6 (S-D4B1-1 = A — kullanıcı kararı 03.12.2026 03:57 UTC; tasarım docs/devir/2.5.2-DEVAM/d4a6-tasarim.md (b)): faturasız girişli ürünün kesim günü (K) değeri K'deki
+      // kart fiyatıyla hesaplanır — devir K'den sonra (Ocak'ta) yapıldığında kart fiyatı o arada değişmişse K'deki fiyat bilinmeliydi (kart fiyatının geçmişi saklanmıyordu). Ürün kartının
+      // birim fiyatı her değiştiğinde (kart düzenleme, alışla güncelleme, Excel'den ürün yükleme, faturadan alış — hepsi updated_at'i iş saatiyle yazar) eski / yeni fiyat ve değişikliğin
+      // anı (updated_at: sahte saatle de iş saati) tetikleyiciyle saklanır; yalnız ekleyici. Göçten ÖNCEKİ değişiklikler bilinmez (BİLİNEN SINIR: o ürünlerde bugünkü kart fiyatı).
+      // updated_at'i değiştirmeyen yazım (devrin arşiv kopyasında kart fiyatını K fiyatına çekmesi) geçmişe yazmaz. Eşgüçlü; stock_items yoksa (çok eski şema) atlanır.
+      store.raw("migration.v61", () => {
+        const items = store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'stock_items'");
+        const updatedAt = items && store.all("PRAGMA table_info(stock_items)").some(column => column.name === "updated_at");
+        store.exec(`
+          CREATE TABLE IF NOT EXISTS stock_price_history (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            item_id TEXT NOT NULL,
+            old_price REAL,
+            new_price REAL,
+            changed_at TEXT NOT NULL DEFAULT ''
+          );
+          CREATE INDEX IF NOT EXISTS idx_stock_price_history_item ON stock_price_history(item_id, changed_at);
+        `);
+        if (updatedAt) {
+          store.exec(`
+            CREATE TRIGGER IF NOT EXISTS trg_stock_price_history AFTER UPDATE OF unit_price ON stock_items
+            WHEN OLD.unit_price IS NOT NEW.unit_price AND NEW.updated_at IS NOT OLD.updated_at
+            BEGIN
+              INSERT INTO stock_price_history (item_id, old_price, new_price, changed_at) VALUES (NEW.id, OLD.unit_price, NEW.unit_price, COALESCE(NEW.updated_at, ''));
+            END;
+          `);
+        }
+      });
+    },
+  },
 ];
 /** Excel / Sheets "Açılış portföyü" evrakının ilk olay notu (routes/cheques.mjs OPENING_PORTFOLIO_NOTE ile AYNI metin; göç 49). */
 const OPENING_PORTFOLIO_NOTE = "Açılış portföyü (Excel/Sheets)";
