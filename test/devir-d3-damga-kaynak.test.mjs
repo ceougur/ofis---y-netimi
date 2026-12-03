@@ -37,6 +37,10 @@ const VERI_DISI = Object.freeze({
   "case.status_note.": "durum notu",
   "maliyet.": "Maliyet Hesabı sekmeleri (para kaydı değil)",
   "dues.": "Tahsilat Takvimi hatırlatmasının elle kapatılması (ayar; para kaydı değil)",
+  // 2.5.2 D4b tur 2 BİLEREK DEĞİŞTİ (yeni iz türleri): devrin kendi izi — yeni yıl dosyasına devir BİTTİKTEN sonra (001'de açılışta) yazılır; dosyanın kendisi değişti (takas), damga
+  // yeni dosyadan okunur; para / kayıt yazmaz.
+  "devir.completed": "devrin tamamlandığının izi (takastan sonra; dosya değişti — damga yeni dosyadan)",
+  "devir.swap_failed": "001'in devir hazırlığı açılışta uygulanamadı (kayıt geri alındı; para / kayıt yazmaz)",
 });
 
 const files = [];

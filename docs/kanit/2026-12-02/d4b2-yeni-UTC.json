@@ -1,0 +1,32 @@
+{
+  "ad": "d4b2-yeni-UTC",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 --test-timeout=240000 test/devir-d4b2-takas.test.mjs test/devir-d4b2-kesinti.test.mjs test/devir-d4b2-dosya.test.mjs test/devir-d4b2-ileti.test.mjs test/devir-d3-ileti-tum.test.mjs test/devir-d2-bakim-250.test.mjs test/devir-d4b1-uygula.test.mjs test/devir-d4b1-durma.test.mjs test/devir-d4b1-sinif.test.mjs",
+  "commit": "9725c63a60be93ff20006f923c9648712615000e",
+  "dal": "worktree-agent-aeebc4e2204cfba94",
+  "kirli": 0,
+  "izlenmeyen": 5,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-02T17:07:43.180Z",
+  "sure_sn": 101.6,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 90,
+    "gecen": 90,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-02/d4b2-yeni-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-aeebc4e2204cfba94",
+  "ham_cikti_sha256": "56ac6cde8792203847d6402e23d032058c278bdea5a3a1db3bfc85e117f21e77",
+  "ham_cikti_bayt": 35478
+}

@@ -1,0 +1,117 @@
+# D4b tur 2 — MUTASYON (kalıcı kanıt: komut + mutantlar). Kullanım:
+#   python3 -I docs/kanit/2026-12-02/d4b2-mutant.py.txt <kod kopyası (git worktree, bu commit)> <TZ> <parça: 1|2> <çıktı klasörü>
+# Her mutant: tek dosyada tek değişiklik (tam metin eşleşmesi — bulunamazsa mutant GEÇERSİZ yazılır), ilgili testler koşulur, dosya geri yazılır. Yakalandı = test KIRMIZI (çıkış ≠ 0).
+# İlk kırmızı testin adı ve iletisinin ilk satırı kaydedilir (ders 38 — kırmızının nedeni okunur).
+import json, os, subprocess, sys, time
+
+root, tz, part, out = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
+os.makedirs(out, exist_ok=True)
+T = {
+  "takas": "test/devir-d4b2-takas.test.mjs",
+  "kesinti": "test/devir-d4b2-kesinti.test.mjs",
+  "dosya": "test/devir-d4b2-dosya.test.mjs",
+  "ileti": "test/devir-d4b2-ileti.test.mjs",
+}
+MUTANTS = [
+  # (ad, dosya, eski, yeni, testler, parça)
+  ("M1 takas sırası (8b canlı, 8a arşivden ÖNCE)", "server/lib/devir/swap.mjs",
+   """  steps.push({ ad: "arsiv", deneme: await moveWithRetry(files.arsiv, archiveFile, { guard, ops, sleep, label: "arsiv-tasi" }) });
+  await run(step, "arsiv");
+  // (8b) yeni yıl canlının yerine (TEK değişim anı).
+  steps.push({ ad: "canli", deneme: await swapIn(files.yeniYil, livePath, { guard, ops, sleep }) });""",
+   """  steps.push({ ad: "canli", deneme: await swapIn(files.yeniYil, livePath, { guard, ops, sleep }) });
+  steps.push({ ad: "arsiv", deneme: await moveWithRetry(files.arsiv, archiveFile, { guard, ops, sleep, label: "arsiv-tasi" }) });
+  await run(step, "arsiv");""", ["kesinti"], "1"),
+  ("M2 addArchive atlanır (002)", "server/lib/devir/swap.mjs",
+   """  const entry = registry.addArchive(companyId, archiveEntryOf({ ...entryFields, year, file: archiveFile, at }));
+  await run(step, "kayit");
+  return { arsiv: archiveFile, sahipsiz: parked, kayit: entry, adimlar: steps };""",
+   """  const entry = null;
+  await run(step, "kayit");
+  return { arsiv: archiveFile, sahipsiz: parked, kayit: entry, adimlar: steps };""", ["takas"], "1"),
+  ("M3 sahipsiz arşiv SİLİNİR (taşınmaz)", "server/lib/devir/swap.mjs",
+   """  await moveWithRetry(dir, target, { guard, ops, sleep, label: "sahipsiz-arsiv" });
+  return target;""",
+   """  ops.rm(dir, { recursive: true, force: true });
+  return target;""", ["kesinti"], "1"),
+  ("M4 yeniden deneme kaldırılır (tek deneme)", "server/lib/devir/swap.mjs",
+   """export const MOVE_ATTEMPTS = 6;""", """export const MOVE_ATTEMPTS = 1;""", ["dosya"], "1"),
+  ("M5 001 hazırlığı atlanır", "server/lib/devir/swap.mjs",
+   """  const staged = await stage(files.yeniYil, { devir: { runId, year: String(year), cutoff }, guard, ops, sleep });""",
+   """  const staged = null;""", ["takas"], "1"),
+  ("M6 kip kapanmaz (002)", "server/routes/devir.mjs",
+   """      if (entered && !keepMaintenance) await maintenance.exit(company.id, { runId: entry.runId }).catch(error => log?.error?.("Bakım kipi kapatılamadı", error));""",
+   """      if (entered && !keepMaintenance && entry.mode !== "takas") await maintenance.exit(company.id, { runId: entry.runId }).catch(error => log?.error?.("Bakım kipi kapatılamadı", error));""", ["takas"], "1"),
+  ("M7 tutamak kapanmaz (şirket örneği kapatılmaz)", "server/routes/devir.mjs",
+   """    try {
+      await closeCompany?.(company.id);
+      await step("kapat");
+      let result = null;""",
+   """    try {
+      await step("kapat");
+      let result = null;""", ["takas"], "2"),
+  ("M8 meşgul işareti yok (takas sırasında şirket yeniden açılır)", "server/routes/devir.mjs",
+   """    busyCompanies?.set(company.id, bakimKapisiIletisi({ label: entry.label, reason: "devir" }).metin);""",
+   """    void bakimKapisiIletisi;""", ["takas"], "2"),
+  ("M9 Devir Raporu yazılmaz", "server/routes/devir.mjs",
+   """      entry.takas.rapor = await writeDevirReport({ dataDir, year, entry, admin, raporJson, ops });""",
+   """      entry.takas.rapor = "";""", ["takas", "kesinti"], "2"),
+  ("M10 001 hazırlığında devir denetimi KAPALI", "server/lib/company-backups.mjs",
+   """    const job = { source: copy, name, from: file, companyId: ROOT_COMPANY_ID, by: user?.id || "", byName: user?.display_name || user?.username || "", at, devir: {""",
+   """    const job = { devirCheck: false, source: copy, name, from: file, companyId: ROOT_COMPANY_ID, by: user?.id || "", byName: user?.display_name || user?.username || "", at, devir: {""", ["kesinti"], "2"),
+  ("M11 takas şartı (bekleyen değişmez) kaldırılır", "server/routes/devir.mjs",
+   """        const bekleyen = hooks.olcumSartAtla ? [] : (entry.sonuc.degismezler || []).filter(row => !row.ok);""",
+   """        const bekleyen = hooks.olcumSartAtla ? [] : (entry.sonuc.degismezler || []).filter(row => !row.ok && row.kabul);""", ["takas"], "3"),
+  ("M12 açılışta uygulanamayan hazırlığın kaydı geri alınmaz", "server/app.mjs",
+   """      const result = rollbackRootDevirSync({ registry: companies, companyId: ROOT_COMPANY_ID, companyDataDir: config.dataDir, devir: stagedRestore.devir });""",
+   """      const result = { kayitSilindi: false, tasindi: null };""", ["kesinti"], "2"),
+  ("M13 ters kayıt (BM-D4B1 (1)) denetimi yok", "server/routes/devir.mjs",
+   """    if (reversed.adet) throw refuse(""", """    if (false && reversed.adet) throw refuse(""", ["takas"], "1"),
+  ("M14 canlının yerine geçme yeniden denemesiz", "server/lib/company-backups.mjs",
+   """  return moveWithRetry(temp, dbPath, { guard, ops, sleep, label: "canli-takas" });""",
+   """  ops.rename(temp, dbPath, "canli-takas");
+  return 1;""", ["dosya"], "3"),
+  ("M15 bakım kapısı eski tek cümleye döner", "server/app.mjs",
+   """    return bakimKapisiIletisi(entry, { yenidenBaslatma: pending });""",
+   """    return { ...bakimKapisiIletisi(entry, { yenidenBaslatma: pending }), metin: `${entry?.label ? `“${entry.label}” şirketinde ` : ""}yıl sonu devri yapılıyor; bu sırada kayıt girilemez. Birkaç dakika sonra yeniden deneyin.` };""", ["takas"], "2"),
+  ("M17 001'in takasında boş alan çarpanı 3 (açılıştaki yer gözetilmez)", "server/routes/devir.mjs",
+   """      const need = (isRoot && entry.mode === "takas" ? ROOT_SWAP_SPACE_FACTOR : SPACE_FACTOR) * dataFileBytes(livePath);""",
+   """      const need = SPACE_FACTOR * dataFileBytes(livePath);""", ["dosya"], "4"),
+  ("M16 001 yeniden başlatmaya kadar kip açık tutulmaz", "server/routes/devir.mjs",
+   """      setKeep();
+      companies.reconcileArchives?.();""", """      companies.reconcileArchives?.();""", ["takas"], "1"),
+]
+
+results = []
+for name, rel, old, new, tests, p in MUTANTS:
+  if p != part:
+    continue
+  path = os.path.join(root, rel)
+  src = open(path, encoding="utf-8").read()
+  if src.count(old) != 1:
+    results.append({"mutant": name, "durum": "GEÇERSİZ (metin bulunamadı)", "adet": src.count(old)})
+    continue
+  open(path, "w", encoding="utf-8").write(src.replace(old, new))
+  started = time.time()
+  try:
+    env = dict(os.environ, TZ=tz, HUKUK_LICENSE_URL="http://127.0.0.1:9")
+    proc = subprocess.run(["node", "--disable-warning=ExperimentalWarning", "--test", "--test-concurrency=1", "--test-timeout=180000", *[T[t] for t in tests]], cwd=root, env=env, capture_output=True, text=True, timeout=1500)
+    text = proc.stdout + proc.stderr
+    first = ""
+    lines = text.split("\n")
+    for i, line in enumerate(lines):
+      if line.strip().startswith("not ok"):
+        first = line.strip()
+        for nxt in lines[i + 1:i + 14]:
+          if "error:" in nxt:
+            idx = lines.index(nxt)
+            first += " — " + " ".join(l.strip() for l in lines[idx:idx + 3])[:300]
+            break
+        break
+    results.append({"mutant": name, "testler": tests, "cikis": proc.returncode, "durum": "YAKALANDI" if proc.returncode != 0 else "YAŞADI", "ilkKirmizi": first[:500], "sn": round(time.time() - started)})
+    open(os.path.join(out, f"p{part}-{name.split()[0]}.log"), "w", encoding="utf-8").write(text[-20000:])
+  finally:
+    open(path, "w", encoding="utf-8").write(src)
+json.dump(results, open(os.path.join(out, f"sonuc-p{part}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+for row in results:
+  print(row["mutant"], "→", row["durum"], row.get("ilkKirmizi", "")[:200])

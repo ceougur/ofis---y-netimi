@@ -1,6 +1,6 @@
 // DestekOfis merkezi sunucusu: uygulamayı kurar, göçleri çalıştırır ve HTTP isteklerini yönlendirir.
 import { createServer } from "node:http";
-import { existsSync, mkdirSync, readdirSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import path from "node:path";
 import { createAudit } from "./lib/audit.mjs";
 import { createAccess } from "./lib/access.mjs";
@@ -79,8 +79,10 @@ import { createBackup } from "./lib/backup.mjs";
 import { applyStagedRestore, commonLayer, createCompanyBackups } from "./lib/company-backups.mjs";
 import { ARCHIVE_READ_ONLY_CODE, archiveFileOf, archiveKey, validYear } from "./lib/devir/archives.mjs";
 import { archiveStatus, prepareArchive } from "./lib/devir/archive-open.mjs";
-import { MAINTENANCE_CODE, applyWriteGuard, archiveMaintenanceMessage, createMaintenance, isMaintenanceAbort, maintenanceMessage } from "./lib/devir/maintenance.mjs";
+import { MAINTENANCE_CODE, applyWriteGuard, archiveMaintenanceMessage, createMaintenance, isMaintenanceAbort } from "./lib/devir/maintenance.mjs";
 import { registerDevirRoutes } from "./routes/devir.mjs";
+import { bakimKapisiIletisi, devirTakasIletisi } from "./lib/devir/iletiler.mjs";
+import { rollbackRootDevirSync } from "./lib/devir/swap.mjs";
 import { resolveDbPath } from "./lib/db-path.mjs";
 import { createReportRunner } from "./lib/report-runner.mjs";
 import { USAGE_MONTHS, journalRowsOf, summarizeUsage, windowMonths } from "./lib/einvoice/kullanim.mjs";
@@ -180,6 +182,19 @@ function buildApp(overrides, opening) {
   const children = new Map();
   // Bekleyen 001 geri yüklemesi (v2.0.20): veri tabanı açılmadan uygulanır (Yönetim → Yedekler → Geri Yükle).
   const stagedRestore = hub ? null : applyStagedRestore({ dataDir: config.dataDir, backupRoot: config.backupDir, dbPath: config.dbPath, keep: config.backupKeep, log });
+  // 2.5.2 D4b tur 2: 001'in devri yeniden başlatmada UYGULANDIYSA önceki çalışmanın bakım izi "yarıda kaldı" değildir (kip, hazırlıktan yeniden başlatmaya kadar BİLEREK açık tutuldu) —
+  // iz yalnız bütün girdileri bu devir çalışmasınınsa silinir (bakım kipi aşağıda kurulurken okunmasın).
+  // 2.5.2 D4c tur 1: Devri Geri Al'ın 001 hazırlığı da aynı (kip, hazırlıktan yeniden başlatmaya kadar BİLEREK açık).
+  const stagedRunId = stagedRestore?.ok ? stagedRestore.devir?.runId || stagedRestore.geriAl?.id || "" : "";
+  if (stagedRunId) {
+    const markerFile = path.join(config.dataDir, "bakim-kipi.json");
+    try {
+      const entries = existsSync(markerFile) ? JSON.parse(readFileSync(markerFile, "utf8"))?.entries || [] : [];
+      if (entries.length && entries.every(item => item?.runId === stagedRunId)) rmSync(markerFile, { force: true });
+    } catch {
+      // okunamayan iz bakım kipinde "okunamadı" diye gösterilir
+    }
+  }
 
   const db = openDatabase(config.dbPath, archive ? { readOnly: true } : undefined);
   undo.push(() => db.close());
@@ -206,6 +221,19 @@ function buildApp(overrides, opening) {
   // maxCompanies yalnız programdan verilir (çok şirketli eski kurulumu canlandıran testler); kurulumda hep MAX_COMPANIES.
   const companies = hub ? hub.companies : createCompanyRegistry({ dataDir: config.dataDir, backupDir: config.backupDir, hubStore: store, log, ...(overrides.maxCompanies ? { maxCompanies: overrides.maxCompanies } : {}) });
   const companyId = overrides.companyId || ROOT_COMPANY_ID;
+  // 2.5.2 D4b tur 2: 001'in devir hazırlığı açılışta UYGULANAMADIYSA (kesinti, güncellemenin deneme açılışı, bozuk hazırlık) bu çalışmanın arşiv kaydı geri alınır ve arşiv klasörü
+  // kaldırılmış arşivlere taşınır — canlı eski hâlinde, K yılı tek dosyada (lib/devir/swap.mjs rollbackRootDevirSync); neden aşağıda denetim izinde ve devir.lastSwap'ta.
+  const devirRollback = !hub && stagedRestore?.devir && !stagedRestore.ok ? (() => {
+    try {
+      const result = rollbackRootDevirSync({ registry: companies, companyId: ROOT_COMPANY_ID, companyDataDir: config.dataDir, devir: stagedRestore.devir });
+      companies.reconcileArchives();
+      log.warn?.(`001'in ${stagedRestore.devir.year} devri açılışta uygulanamadı (${stagedRestore.error}); arşiv kaydı geri alındı${result.tasindi ? `, arşiv klasörü ${result.tasindi} yerine taşındı` : ""}.`);
+      return result;
+    } catch (error) {
+      log.error?.("Uygulanamayan devrin arşiv kaydı geri alınamadı", error);
+      return { error: error.message };
+    }
+  })() : null;
   // Bu örneğin şirketi ve yedek klasörü (<yedek kökü>/<kod> - <ad>; ad/kod değişince yeni klasör — her kullanımda çözülür).
   const selfCompany = () => companies.get(companyId) || { id: companyId, code: "001", name: "", dir: "" };
   const companyIdentity = () => {
@@ -306,7 +334,8 @@ function buildApp(overrides, opening) {
     undo.push(() => whatsapp.scheduler.stop()); // tersten: önce işçi (async, beklenmez; açılışta başlamamıştır), sonra defter
   }
   // 001 yedekten geri yüklendiyse (açılışta uygulandı) eski toplu gönderimler defterde durdurulur: geri yüklenen veri eski işleri diriltmez (plan §6 W2).
-  if (!hub && stagedRestore?.ok) whatsapp.ledger.stopCompany(companyId, "restored", new Date(config.now()).toISOString());
+  // 2.5.2 D4b tur 2: devrin 001 takası geri yükleme DEĞİLDİR — gönderimler "geri yükleme" diye durdurulmaz (002'nin canlı takasıyla aynı; Ç5-C'nin devir kısmı ayrı tur).
+  if (!hub && stagedRestore?.ok && !stagedRestore.devir) whatsapp.ledger.stopCompany(companyId, "restored", new Date(config.now()).toISOString());
   // 2.4.7 E4 (S4): açılışta bütün şirketlerin izi kullanım defterine aktarılır (önceki çalışmada deftere eklenemeyen satır tamamlanır).
   if (!hub) syncUsageAll();
   // 2.0.21 öncesinden gelen şirketler (gözden geçirme bulgusu): veri dosyası olan her şirket "açılmış" sayılır; dosyası
@@ -454,6 +483,7 @@ function buildApp(overrides, opening) {
   openFault("after-dataset");
   // Sunucunun yeniden başlatılması (001 geri yüklemesi): servis yöneticisi altında server.mjs bağlar; yoksa false.
   let restartHandler = null;
+  let devirRoutes = null; // 2.5.2 D4b tur 2 (aşağıda registerDevirRoutes'un dönüşü)
   const requestRestart = reason => {
     if (hub) return hub.requestRestart(reason);
     if (!restartHandler) return false;
@@ -501,7 +531,17 @@ function buildApp(overrides, opening) {
       counts: ({ from = "" } = {}) => usageLedger.counts({ from, companyId }),
     },
   };
-  if (stagedRestore) {
+  if (stagedRestore?.devir) {
+    // 2.5.2 D4b tur 2: devrin 001 takasının sonucu (denetim izi + devir.lastSwap — D5 Yıl Sonu Devri'nde gösterir; "devir." anahtarları Şirket Verisini Sıfırla'da kalır).
+    const actor = stagedRestore.by ? { id: stagedRestore.by, display_name: stagedRestore.byName } : null;
+    const { year, cutoff, runId } = stagedRestore.devir;
+    if (!schemaGate) audit(actor, stagedRestore.ok ? "devir.completed" : "devir.swap_failed", runId, { year, cutoff, company: "001", safety: stagedRestore.safety || "", error: stagedRestore.error || "", rollback: devirRollback || null });
+    try {
+      store.setSetting("devir.lastSwap", JSON.stringify({ ok: stagedRestore.ok, year, cutoff, runId, at: new Date().toISOString(), ...(stagedRestore.ok ? {} : { ileti: devirTakasIletisi("hazirlik-uygulanmadi", { yil: year }) }) }));
+    } catch (error) {
+      log.warn?.(`Devrin sonucu kaydedilemedi: ${error.message}`);
+    }
+  } else if (stagedRestore) {
     const actor = stagedRestore.by ? { id: stagedRestore.by, display_name: stagedRestore.byName } : null;
     // BS-7: 001 yeni şemalıyken (geri yükleme başarısız, kapı açık) denetim izi (şirket verisi) yazılmaz; sonuç satırı aşağıda YİNE yazılır.
     if (!schemaGate) audit(actor, stagedRestore.ok ? "system.backup_restored" : "system.backup_restore_failed", stagedRestore.name, { company: "001", safety: stagedRestore.safety || "", error: stagedRestore.error || "" });
@@ -526,7 +566,9 @@ function buildApp(overrides, opening) {
   registerMobileTunnelRoutes(router, context);
   if (!hub) registerCompanyRoutes(router, { ...context, appFor: company => appFor(company), resetData: (company, ...args) => appFor(company).resetData(...args), closeCompany: id => closeCompany(id) });
   // 2.5.0 D2 (routes/devir.mjs): arşiv kaydı + durum, arşiv bütünlük denetimi, devir yedekleri listesi, bakım kipi durumu — ortak katmanda.
-  if (!hub) registerDevirRoutes(router, { ...context, archiveView: company => archiveView(company), archiveCache: () => archiveVerifyCache, appFor: company => appFor(company) });
+  // 2.5.2 D4b tur 2: dönüş değeri bakım kapısının iletisine "001 yeniden başlatma bekliyor" bilgisini verir.
+  // 2.5.2 D4c tur 1: stagedRestore — Devri Geri Al'ın 001 hazırlığı açılışta uygulanamadıysa nedeni yarım Geri Al'ın iletisine (routes/devir.mjs açılış denetimi).
+  devirRoutes = hub ? null : registerDevirRoutes(router, { ...context, archiveView: company => archiveView(company), archiveCache: () => archiveVerifyCache, appFor: company => appFor(company), stagedRestore });
   // Hareket tarihi ve dönem kilidi (v2.0.13): Kasa, Cari, Stok ve Taksit aynı kuralla. v2.0.26 (A1): kayıt tahsilatı da
   // (çalışma alanı rotaları) aynı kurala bağlı; bu yüzden onlardan önce kurulur.
   context.period = createPeriod({ store, now: config.now });
@@ -709,7 +751,16 @@ function buildApp(overrides, opening) {
     if (hub) entry = registry.get(companyId);
     else if (HUB_ONLY.test(pathname)) entry = MAINTENANCE_HUB_BLOCKED.test(pathname) ? registry.list()[0] || null : null;
     else entry = registry.get(companyId);
-    if (entry) throw new HttpError(503, maintenanceMessage(entry), { code: MAINTENANCE_CODE, maintenance: entry, retryAfter: 30 });
+    if (entry) {
+      const ileti = maintenanceRefusal(entry);
+      throw new HttpError(503, ileti.metin, { code: MAINTENANCE_CODE, maintenance: entry, ileti, retryAfter: 30 });
+    }
+  }
+  // 2.5.2 D4b tur 2 (görev maddesi 4 (g)): bakım kapısının iletisi DEVİR NEDEN DURDU'nun dört alanıyla (lib/devir/iletiler.mjs bakimKapisiIletisi); 001'in devri hazırlanıp program yeniden
+  // başlatılmayı beklerken ayrı cümle (routes/devir.mjs restartPending). Makine alanı code: "maintenance" aynen.
+  function maintenanceRefusal(entry) {
+    const pending = Boolean(entry?.companyId) && (hub ? false : Boolean(devirRoutes?.restartPending(entry.companyId)));
+    return bakimKapisiIletisi(entry, { yenidenBaslatma: pending });
   }
   async function handle(req, res) {
     const url = new URL(req.url || "/", "http://localhost");
@@ -749,7 +800,8 @@ function buildApp(overrides, opening) {
       if (isMaintenanceAbort(error)) {
         const entry = maintenanceOf()?.get(companyId) || null;
         if (res.headersSent) return res.end();
-        return send(res, 503, { ok: false, error: maintenanceMessage(entry), code: MAINTENANCE_CODE, maintenance: entry }, { "retry-after": "30" });
+        const ileti = maintenanceRefusal(entry);
+        return send(res, 503, { ok: false, error: ileti.metin, code: MAINTENANCE_CODE, maintenance: entry, ileti }, { "retry-after": "30" });
       }
       log.error(`API hatası ${req.method} ${pathname}`, error);
       if (res.headersSent) return res.end();
@@ -1253,7 +1305,10 @@ function buildApp(overrides, opening) {
   function resetData(user, { mode = "movements", resetNumbers = true } = {}) {
     if (archiveGate) throw new HttpError(403, archiveGate.message, { code: ARCHIVE_READ_ONLY_CODE, archive: archiveGate });
     if (schemaGate) throw new HttpError(409, schemaGate.message, { code: schemaGate.code, schemaGate });
-    if (inMaintenance()) throw new HttpError(503, maintenanceMessage(maintenanceOf().get(companyId)), { code: MAINTENANCE_CODE, retryAfter: 30 });
+    if (inMaintenance()) {
+      const ileti = maintenanceRefusal(maintenanceOf().get(companyId));
+      throw new HttpError(503, ileti.metin, { code: MAINTENANCE_CODE, ileti, retryAfter: 30 });
+    }
     if (!["movements", "all"].includes(mode)) throw new HttpError(400, "Sıfırlama türü 'movements' ya da 'all' olmalı.");
     const company = companies.get(companyId);
     // Zorunlu yedek şirketin kendi klasörüne (v2.0.20: <kod> - <ad>, adında kod, içinde şirket kimliği).
