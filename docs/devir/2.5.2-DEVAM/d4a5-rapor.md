@@ -121,7 +121,7 @@ TARAMA (ders 10 — komşular `git grep` ile: doubtful-gl / bank/doubtful / ledg
 | a00 | 34 | 228 / 228 |
 | a01 | 30 | 242 / 242 (ilk koşuda devir-d4a4-kapi ön koşulu kırmızı → a64c802df) |
 | b00 | 39 | 384 / 384 |
-| b01 | 36 | 411 / 412 — defter-kaynak-iz-250 (2b sütunları kilit izinde değildi) → b4e874495; o dosya + kilit-istisna 7 / 7; b01'in tamamı tam testte (§9) |
+| b01 | 36 | 411 / 412 — defter-kaynak-iz-250 (2b sütunları kilit izinde değildi) → b4e874495; o dosya + kilit-istisna 7 / 7; b01'in tamamı tam testte (§15) |
 | b02 | 36 | 428 / 428 |
 
 ## §4 Yeni / değişen testler — kırmızı (taban, ayrı kopya /dev/shm/d4a5-eski) → yeşil (bu tur), iki TZ
@@ -312,6 +312,7 @@ Komşu taraması (ders 10; devir komşuları + yeni test + Açılış Eşleştir
 
 Dört parçanın dosya listesi birleşince 769 tekil dosya (eksik / çift yok — `tam-parca-*.txt`). Hüküm `tools/kanit.mjs kos`'un özetinden (çıkış kodu + `# tests/pass/fail/cancelled/skipped`), boru arkası
 `$?` değil. Yük: başka ajanlar çalışırken 2–6 (sonuç sayıları yükten bağımsız; hiçbir parça süre sınırına (75 dk) yaklaşmadı). Ders 30: lisans servisi kapalı adrese.
+
 ## §16 DEVİR NEDEN DURDU (bu turun eklediği / değiştirdiği / kaldırdığı nedenler — programın cümlesiyle AYNEN)
 
 - KALDIRILAN (2a): K'de yalnız 102.00 / 108.00'de (hesabı atanmamış eski banka / POS hareketi) bakiye varken takas başlatma reddi "Hesabı Atanmamış Banka Bakiyesi Var" artık ÇIKMAZ (bakiye yeni yıla açılışla
@@ -357,7 +358,7 @@ Yok (bu devam yeni para / defter kuralı ayrışması bulmadı; S-DKDV-1 = B kul
 - İstanbul'da iki hız ölçümü (devirli eski, kuru yeni) yük > 2 ile GEÇERSİZ; yeniden ölçülmedi — yerlerine UTC'deki dönüşümlü dört koşu. Kesin hüküm ana oturumun hız kabulünde.
 - 590 / 591'e yazan başka yol — TARANDI (`grep -rn` ile "590" / "591" sabitleri, `server/`): yalnız devrin kapanış fişi (`lib/devir/plan.mjs` N-07) ve Açılış Eşleştirme (hedef hesap). "Mahsup Fişi" (`manual`) türü
   `lib/ledger-vouchers.mjs`'te tanımlı ama hiçbir uç yazmıyor (yorumu: "2.5.1 elle Mahsup Fişi ekranı"). O ekran gelirse elle 590 / 591 fişi devri "Arşiv 590 / 591 = Planın Dönem Sonucu" ile durdurur —
-  karar o ekranın turunda (§18 madde 5). DOĞRULANMADI kalan: aynı dosyada İKİNCİ devirde (yeni yıl dosyası arşiv olurken) önceki yılın Açılış Eşleştirme fişlerinin budanmış olduğu — yeni test tek
+  karar o ekranın turunda (§18 madde 4). DOĞRULANMADI kalan: aynı dosyada İKİNCİ devirde (yeni yıl dosyası arşiv olurken) önceki yılın Açılış Eşleştirme fişlerinin budanmış olduğu — yeni test tek
   devir; sayılırlarsa sonuç güvenli yönde (devir durur, sessiz bozulma yok); sürücünün s142 ikinci devir senaryosu iki kodda AYNI.
 - Sürücüde bu turun sınıflarını birebir üreten senaryo var mı (§11).
 - Ekran görüntüsü yalnız İstanbul TZ'de ve en-US tarayıcı dilinde (tarih kutuları "mm/dd/yyyy" — ölçüm betiğinin dili).
@@ -403,7 +404,7 @@ Taban `t252-d4a5-taban` = 7da725066 → kesik nokta `t252-d4a5-kesik` = c7315aec
 - 38b8c45e3 rapor: son durum, kabul sayıları, DEVİR NEDEN DURDU, soru / karar / sonraki / doğrulanmadı / denenmeyen / kılavuz
 - (son) bu bölümü ekleyen rapor commit'i — DAL UCU: yedek dalı `claude/ajan-252-d4a5`'in ucu (`git ls-remote origin claude/ajan-252-d4a5`); son iletide SHA yazılı.
 
-Ürün kodunu değiştiren commit'ler (tur boyunca): 55bdb02ba, 816dc4f77, f6ec2f15a, 4b5fad258, b4e874495 (yalnız test), 32dac8fe4, 48866acf6. Bu devamda ürün kodu yalnız 48866acf6'da
+Ürün kodunu değiştiren commit'ler (tur boyunca): 55bdb02ba, 816dc4f77, f6ec2f15a, 4b5fad258, 32dac8fe4, 48866acf6 (b4e874495 ve a64c802df yalnız test). Bu devamda ürün kodu yalnız 48866acf6'da
 değişti; ondan SONRA koşulanlar: kâhin (üç), 100 bin sınıf (iki TZ), mutasyon (iki TZ), hız, ekran, tam test (dört parça) — hepsi son ürün koduyla.
 
 ## §25 Ana oturumun yeniden koşacağı komutlar
