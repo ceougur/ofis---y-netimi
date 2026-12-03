@@ -36,7 +36,10 @@
     ["thisMonth", "Bu Ay"],
     ["all", "Tüm Beklenenler"],
   ];
-  const presetsOf = report => (report?.presets === "future" ? FUTURE_PRESETS : PRESETS);
+  // 2.5.2 Mİ-2 (d): tahsilat raporları (Grup Bazında Tahsilat ve Gecikme, Cari Bazında Tahsilat, Taksit Tahsilatları; sunucu presets: "collection") — müşterinin ilk
+  // sorusu "bugün ne kadar ödeme alındı": Bugün / Dün / Bu Hafta (pazartesi–pazar; Cari ekranının dönem seçicisiyle aynı) + öbür düğmeler (üst küme; hatırlanan dönem geçerli).
+  const COLLECTION_PRESETS = [["today", "Bugün"], ["yesterday", "Dün"], ["thisWeek", "Bu Hafta"], ...PRESETS];
+  const presetsOf = report => (report?.presets === "future" ? FUTURE_PRESETS : report?.presets === "collection" ? COLLECTION_PRESETS : PRESETS);
   // 2.4.3 (C9): ekranda para biçimi programın öbür pencereleriyle aynı ("₺1.234,56"; HOF.formatMoney). Sunucunun rapor metni ("1.234,56 TL")
   // yalnız ekranda, para kolonlarında, TOPLAM'da ve özet kartlarında çevrilir; PDF ve Excel "TL" kalır (belge biçimi).
   const SCREEN_TL = /([-−]?)(\d{1,3}(?:\.\d{3})*,\d{2}) TL\b/g;
@@ -49,8 +52,12 @@
     const today = todayIso();
     const [y, m, d] = today.split("-").map(Number);
     const iso = (year, month, day) => new Date(Date.UTC(year, month - 1, day)).toISOString().slice(0, 10);
+    const weekday = (new Date(Date.UTC(y, m - 1, d)).getUTCDay() + 6) % 7; // pazartesi 0
     return (
       {
+        today: { from: today, to: today },
+        yesterday: { from: iso(y, m, d - 1), to: iso(y, m, d - 1) },
+        thisWeek: { from: iso(y, m, d - weekday), to: iso(y, m, d - weekday + 6) },
         thisMonth: { from: iso(y, m, 1), to: iso(y, m + 1, 0) },
         lastMonth: { from: iso(y, m - 1, 1), to: iso(y, m, 0) },
         last30: { from: iso(y, m, d - 30), to: today },
@@ -88,6 +95,41 @@
   const DYNAMIC = { bankAccount: "Banka Hesabı", feeAccount: "Banka Hesabı", posTerminal: "POS", anyAccount: "Hesap" };
   // 2.4.5 madde 6d (müşteri isteği M2): açılıp kapanan seçenekler (işaretliyse "1" gider). Cari Ekstre → Fatura Kalemlerini Göster (Ayrıntılı Cari Ekstre).
   const CHECKS = { items: "Fatura Kalemlerini Göster" };
+  // 2.5.2 Mİ-2 (d): Grup / Alt Grup süzgeci (Cari Bazında Tahsilat, Geciken Taksitler, Taksit Tahsilatları) — carinin bugünkü grubu; seçenekler sunucunun katalog
+  // yanıtından (groups: cari grupları, Cari ekranıyla aynı sıra). "Grupsuz" = görünen grubu olmayan cari (Cari ekranının Grup Özeti'ndeki satır); Alt Grup seçicisi
+  // seçilen grubun alt gruplarını gösterir (grubu daraltır). Son seçim rapor başına hatırlanır (dönem hafızası gibi); silinmiş grup hatırlanmışsa Tüm Gruplar.
+  const NO_GROUP = "__none";
+  const subgroupsOf = group => (group && group !== NO_GROUP ? center?.groups?.find(item => item.id === group)?.subgroups || [] : []);
+  const optionsHtml = (list, value) => list.map(([key, label]) => `<option value="${esc(key)}" ${String(value || "") === key ? "selected" : ""}>${esc(label)}</option>`).join("");
+  const groupOptions = value => optionsHtml([["", "Tüm Gruplar"], ...(center?.groups || []).map(item => [item.id, item.name]), [NO_GROUP, "Grupsuz"]], value);
+  const subgroupOptions = (group, value) => {
+    const subs = subgroupsOf(group);
+    return optionsHtml([["", "Tüm Alt Gruplar"], ...subs.map(item => [item.id, item.name]), ...(subs.length ? [[NO_GROUP, "Alt Grupsuz"]] : [])], value);
+  };
+  const GROUP_KEY = "hof.rc.group.v1";
+  const rememberedGroups = () => {
+    try {
+      return JSON.parse(localStorage.getItem(GROUP_KEY) || "{}") || {};
+    } catch {
+      return {};
+    }
+  };
+  const rememberGroup = (id, { group = "", subgroup = "" }) => {
+    try {
+      const all = rememberedGroups();
+      all[id] = { group, subgroup };
+      localStorage.setItem(GROUP_KEY, JSON.stringify(all));
+    } catch {
+      // gizli pencere / kapalı depolama: hafıza olmadan çalışır
+    }
+  };
+  const initialGroup = report => {
+    const saved = rememberedGroups()[report.id] || {};
+    const group = saved.group === NO_GROUP || (center?.groups || []).some(item => item.id === saved.group) ? saved.group : "";
+    const subs = subgroupsOf(group);
+    const subgroup = subs.length && (saved.subgroup === NO_GROUP || subs.some(item => item.id === saved.subgroup)) ? saved.subgroup : "";
+    return { group: group || "", subgroup };
+  };
   // Başka ekrandan belirli cari ve seçenekle açılış (cari kartı → Ayrıntılı Ekstre): select() bir kez okur.
   let pending = null;
 
@@ -118,6 +160,7 @@
       if (center !== state) return;
       center.reports = catalog.reports;
       center.choices = catalog.choices || {};
+      center.groups = catalog.groups || [];
       renderShell();
       select(catalog.reports.some(report => report.id === wanted) ? wanted : catalog.reports[0]?.id);
     } catch (error) {
@@ -211,6 +254,7 @@
     if (report.params.includes("payMethod")) params.payMethod = "noncash";
     if (report.params.includes("bankGroup")) params.bankGroup = "real";
     if (report.params.includes("doubtfulStatus")) params.doubtfulStatus = "open";
+    if (report.params.includes("group")) Object.assign(params, initialGroup(report));
     if (report.id === "cek-portfoy") params.status = "open";
     center.account = null;
     if (pending && pending.id === id) {
@@ -255,6 +299,8 @@
         const spec = SELECTS[name];
         parts.push(`<label class="hof-rc-param"><span>${esc(spec.label)}</span><select data-param="${name}">${spec.options.map(([value, label]) => `<option value="${esc(value)}" ${String(p[name] || "") === value ? "selected" : ""}>${esc(label)}</option>`).join("")}</select></label>`);
       } else if (CHECKS[name]) parts.push(`<label class="hof-rc-param hof-rc-check"><span class="hof-rc-check-row"><input type="checkbox" data-param="${name}" ${p[name] === "1" ? "checked" : ""}> ${esc(CHECKS[name])}</span></label>`);
+      else if (name === "group") parts.push(`<label class="hof-rc-param"><span>Grup</span><select data-param="group">${groupOptions(p.group)}</select></label>`);
+      else if (name === "subgroup") parts.push(`<label class="hof-rc-param"><span>Alt Grup</span><select data-param="subgroup"${subgroupsOf(p.group).length ? "" : " disabled"}>${subgroupOptions(p.group, p.subgroup)}</select></label>`);
       else if (name === "category") parts.push(`<label class="hof-rc-param"><span>Kategori</span><input type="text" data-param="category" value="${esc(p.category || "")}" placeholder="Tümü" maxlength="80"></label>`);
       else if (name === "tab") {
         const tabs = center.preview?.tabs || [];
@@ -369,6 +415,8 @@
     const DOC_NO = /(^|\s)([A-Za-zÇĞİÖŞÜçğıöşü]{1,8})(\d{4})(\d{4,})(?=$|\s)/g;
     const cellHtml = (cell, index) => {
       const html = esc(shown(cell, index));
+      // 2.5.2 Mİ-2 (d): Grup Bazında Tahsilat ve Gecikme'nin alt grup satırı ("   › 1. Sınıf"; PDF / Excel'de boşlukla girintili) ekranda da girintili.
+      if (index === 0 && /^ {3}› /.test(String(cell ?? ""))) return `<span class="hof-rc-sub">${html.trim()}</span>`;
       return index === docAt || (preview?.rowMarks && index === indentAt) ? html.replace(DOC_NO, "$1$2<wbr>$3<wbr>$4") : html;
     };
     // 2.4.3 UX24: TOPLAM satırları (yönü karışık raporda "TOPLAM Satış", "TOPLAM Alış", "Net"); eski yanıtta tek footer.
@@ -527,6 +575,18 @@
     if (name === "from" || name === "to") return; // tarih "Ön izle" ile uygulanır (yazarken rapor tekrar tekrar hazırlanmasın)
     if (name === "category") return;
     center.params[name] = event.target.type === "checkbox" ? (event.target.checked ? "1" : "") : event.target.value;
+    // 2.5.2 Mİ-2 (d): grup değişince alt grup sıfırlanır ve seçicisi yeni grubun alt gruplarıyla kurulur (tablo yerinde kalır); seçim rapor başına hatırlanır.
+    if (name === "group" || name === "subgroup") {
+      if (name === "group") {
+        center.params.subgroup = "";
+        const sub = event.target.closest("[data-rc-main]")?.querySelector('select[data-param="subgroup"]');
+        if (sub) {
+          sub.innerHTML = subgroupOptions(center.params.group, "");
+          sub.disabled = !subgroupsOf(center.params.group).length;
+        }
+      }
+      rememberGroup(center.id, center.params);
+    }
     run();
   }
 

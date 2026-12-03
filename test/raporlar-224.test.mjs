@@ -398,6 +398,10 @@ describe("2.0.24 Rapor Merkezi: bütün raporlar, bütün süzgeçler, ekran/PDF
     // 2.3.0 (İz 1.7): Şüpheli Alacaklar (her seçenek; sayılarla test/banka-230-supheli-ekran.test.mjs ve senaryo-supheli-230).
     doubtfulStatus: ["open", "closed", "all"],
     doubtfulReason: ["", "cheque", "note", "lawsuit", "enforcement", "other"],
+    // 2.5.2 Mİ-2 (d): Grup / Alt Grup süzgeci — bu veride cariler grupsuz: "Grupsuz" süzülmemişle aynı sayıları verir (bağımsız defter); grup kimlikli seçenekler,
+    // alt gruplar ve çapraz denetimler test/mi2d-grup-raporu-252.test.mjs'te.
+    group: ["", "__none"],
+    subgroup: [""],
   };
   const combos = report => {
     let list = [{ q: {}, range: null, label: "" }];
@@ -541,6 +545,13 @@ describe("2.0.24 Rapor Merkezi: bütün raporlar, bütün süzgeçler, ekran/PDF
       assert.equal(summaryOf(data, "Taksit Tahsilatı"), sum(list.filter(r => r.tag === "plan"), r => r.credit));
       assert.equal(summaryOf(data, "Çek / Senet (alınan)"), sum(list.filter(r => r.tag === "cheque"), r => r.credit));
     },
+    // 2.5.2 Mİ-2 (d): Grup Bazında Tahsilat ve Gecikme — Tahsilat + Önceden Ödenen = bağımsız tahsilat (Cari Bazında Tahsilat'ın beklenenleri); geciken = vadesi geçmiş kalan.
+    "grup-tahsilat-gecikme"(data, c, range) {
+      const list = E.cari.filter(r => within(r.d, range) && ["collect", "plan", "cheque"].includes(r.tag) && accType[r.acc] !== "supplier" && (!c.type || accType[r.acc] === c.type));
+      const opening = data.summary.some(([label]) => label === "Önceden Ödenen (Açılış)") ? summaryOf(data, "Önceden Ödenen (Açılış)") : 0;
+      assert.equal(r2(summaryOf(data, "Tahsilat") + opening), sum(list, r => r.credit), "grup raporu Tahsilat + Önceden Ödenen = bağımsız tahsilat");
+      if (!c.type) assert.equal(summaryOf(data, "Geciken Taksit Tutarı"), sum(E.plans.flatMap(p => p.items).filter(it => it.due < TODAY && it.remaining > 0), it => it.remaining), "geciken taksit tutarı");
+    },
     "alacak-yaslandirma"(data) {
       const receivable = sum(["A", "B", "C"], k => Math.max(0, allBalance(k)));
       const portfolio = sum(E.cheques.filter(ch => ch.dir === "in" && ch.status === "portfolio"), ch => ch.amount);
@@ -677,7 +688,7 @@ describe("2.0.24 Rapor Merkezi: bütün raporlar, bütün süzgeçler, ekran/PDF
   });
 
   // Her rapor kendi testinde: bütün süzgeç birleşimleri × ekran + PDF + Excel.
-  const REPORT_IDS = ["kasa-hareketleri", "kasa-gunluk", "kasa-kaynak", "kasa-aylik", "hesap-mizani", "yevmiye", "defter-mutabakati", "mutabakat-gunlugu", "banka-pos-hareketleri", "mizan", "cari-listesi", "cari-ekstre", "cari-hareketleri", "cari-tahsilat", "alacak-yaslandirma", "fatura-satis", "fatura-alis", "fatura-iade", "kdv-ozeti", "ba-bs", "urun-satis-karlilik", "cari-satis-alis", "gider-raporu", "stopaj-tevkifat", "acik-faturalar", "taksit-kartlari", "taksit-vadeleri", "geciken-taksitler", "taksit-performans", "taksit-tahsilatlari", "cek-portfoy", "cek-hareketleri", "cek-vade-dagilimi", "stok-durumu", "stok-hareketleri", "stok-ozet", "stok-kategori", "kayit-tahsilatlari", "notlar", "gorevler", "belgeler", "tablo-verisi", "islem-gecmisi", "supheli-alacaklar"];
+  const REPORT_IDS = ["kasa-hareketleri", "kasa-gunluk", "kasa-kaynak", "kasa-aylik", "hesap-mizani", "yevmiye", "defter-mutabakati", "mutabakat-gunlugu", "banka-pos-hareketleri", "mizan", "cari-listesi", "cari-ekstre", "cari-hareketleri", "cari-tahsilat", "grup-tahsilat-gecikme", "alacak-yaslandirma", "fatura-satis", "fatura-alis", "fatura-iade", "kdv-ozeti", "ba-bs", "urun-satis-karlilik", "cari-satis-alis", "gider-raporu", "stopaj-tevkifat", "acik-faturalar", "taksit-kartlari", "taksit-vadeleri", "geciken-taksitler", "taksit-performans", "taksit-tahsilatlari", "cek-portfoy", "cek-hareketleri", "cek-vade-dagilimi", "stok-durumu", "stok-hareketleri", "stok-ozet", "stok-kategori", "kayit-tahsilatlari", "notlar", "gorevler", "belgeler", "tablo-verisi", "islem-gecmisi", "supheli-alacaklar"];
   const stats = { reports: 0, combos: 0, requests: 0, footerColumns: 0 };
   test("katalog = testteki rapor listesi (yeni rapor eklenirse test de genişler)", () => {
     // v2.1.0 Aşama 14: Banka grubu (bank.reports) ayrı testte (test/banka-210-raporlar.test.mjs) her süzgeçle denenir.
@@ -701,7 +712,13 @@ describe("2.0.24 Rapor Merkezi: bütün raporlar, bütün süzgeçler, ekran/PDF
         const data = res.data;
         stats.footerColumns += checkFooter(data, tag);
         const range = effective(report, combo);
-        if (combo.empty) {
+        if (combo.empty && id === "grup-tahsilat-gecikme") {
+          // 2.5.2 Mİ-2 (d): Grup Özeti'nin eşi — grup satırları dönemden bağımsız görünür; Net Bakiye, Taksitlerden Kalan, Gecikmiş Borç, Geciken Taksit bugün
+          // itibarıyla (dönem yalnız tahsilat sütunlarına uygulanır). Boş dönemde tahsilat sütunları ve özetin Tahsilat'ı 0.
+          const periodCols = data.headers.map((header, index) => (["Tahsilat", "Nakit", "POS", "Havale / EFT", "Çek", "Senet", "Diğer", "Önceden Ödenen (Açılış)"].includes(header) ? index : -1)).filter(index => index >= 0);
+          for (const row of data.rows) for (const index of periodCols) assert.equal(moneyOf(row[index]) ?? 0, 0, `${tag}: boş dönemde ${row[0]} ${data.headers[index]} = ${row[index]}`);
+          assert.equal(summaryOf(data, "Tahsilat"), 0, `${tag}: boş dönemde özet Tahsilat`);
+        } else if (combo.empty) {
           // Aylık özet boş ayı sıfırlı satır olarak gösterebilir; tutar içeren satır olmamalı.
           for (const row of data.rows.filter(row => !isDevir(row) && row.some(cell => (moneyOf(cell) ?? 0) !== 0))) assert.fail(`${tag}: boş dönemde satır: ${JSON.stringify(row)}`);
           for (const [label, value] of data.summary) if (/Giriş|Çıkış|Borç|Alacak|Matrah|KDV|Tahsil|Toplam|Net|Gider|Ödenecek|Tutar/.test(label) && !/Banka \(|POS \/|Güncel|Portföy|Ödenecek \(|Fark/.test(label)) assert.equal(moneyOf(value) ?? numberOf(value) ?? 0, 0, `${tag}: boş dönemde "${label}" = ${value}`);

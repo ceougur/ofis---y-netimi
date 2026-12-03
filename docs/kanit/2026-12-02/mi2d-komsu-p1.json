@@ -1,0 +1,48 @@
+{
+  "ad": "mi2d-komsu-p1",
+  "komut": "node --test test/mi2d-grup-raporu-252.test.mjs test/mi1-taksit-no-251.test.mjs test/mi2-grup-ozeti-251.test.mjs test/mi2-tek-numara-251.test.mjs test/mi2-kuyruk-girdisi-251.test.mjs test/raporlar-209.test.mjs test/raporlar-224.test.mjs test/rapor-220.test.mjs test/rapor-230-iz5.test.mjs test/duzeltmeler-211.test.mjs test/plans.test.mjs test/plan-transfer.test.mjs test/kullanici-yetki-210.test.mjs test/yetki-243-muhasebe-finans.test.mjs test/tyk-birlesik8-ekranlar-250.test.mjs test/projeksiyon-vade-246.test.mjs test/banka-rapor-243.test.mjs test/yazim-duzeni.test.mjs test/cari-243.test.mjs test/reports.test.mjs test/accounts-stock.test.mjs test/mobil-247.test.mjs test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/iade-210.test.mjs test/is-akisi.test.mjs",
+  "commit": "3c2aa7af518c5ee9a896b44a558fa91379fd6755",
+  "dal": "worktree-agent-af7f20083a8b91ac8",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-02T14:22:15.368Z",
+  "sure_sn": 86.3,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 325,
+    "gecen": 322,
+    "basarisiz": 3,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 3 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.4.3 C14 / C15 — Rapor Merkezi kataloğu › C15: Banka Nakit Akış Raporu katalogda ileriye dönük (presets future); öbür raporlarda presets yok; ileriye dönük aralık kapsamda",
+      "konum": "test/banka-rapor-243.test.mjs:60:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.0.24 Rapor Merkezi: bütün raporlar, bütün süzgeçler, ekran/PDF/Excel, yetki › katalog: 43+ rapor listelenir, her rapora süzgeç seçeneği tanımlı",
+      "konum": "test/raporlar-224.test.mjs:674:3",
+      "hata": "cari-tahsilat: \"group\" süzgecinin seçenekleri testte yok"
+    },
+    {
+      "ad": "2.0.24 Rapor Merkezi: bütün raporlar, bütün süzgeçler, ekran/PDF/Excel, yetki › katalog = testteki rapor listesi (yeni rapor eklenirse test de genişler)",
+      "konum": "test/raporlar-224.test.mjs:682:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · ... Skipped lines"
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/mi2d/kanit/2026-12-02/mi2d-komsu-p1.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-af7f20083a8b91ac8",
+  "ham_cikti_sha256": "84482f3ce531b4cbd0ae8151bd99b015fa0688c76ca9b8f59272719e438db4ae",
+  "ham_cikti_bayt": 122903
+}

@@ -1,0 +1,43 @@
+# Mİ-2 (d) mutasyon koşusu: her mutant /dev/shm/mi2d-rk/mut kopyasında uygulanır, yeni API testi koşulur, dosya geri yazılır.
+# Kullanım: python3 -I mutasyon.py <kopya kökü>
+import os, re, subprocess, sys
+
+ROOT = sys.argv[1]
+RC = "server/routes/report-center.mjs"
+AG = "server/lib/account-groups.mjs"
+FR = "server/lib/finance-report.mjs"
+MUTANTS = [
+    ("M1 TOPLAM alt grup satırlarını da toplar", RC, "      lateCount += own.count;\n      lateMinor += own.minor;\n      rows.push(line(group.name, group, own));\n      for (const sub of group.subgroups) rows.push(line(`   › ${sub.name}`, sub, late.get(`${group.id}|${sub.id}`) || zero));",
+     "      lateCount += own.count;\n      lateMinor += own.minor;\n      rows.push(line(group.name, group, own));\n      for (const sub of group.subgroups) { const s = late.get(`${group.id}|${sub.id}`) || zero; lateCount += s.count; lateMinor += s.minor; rows.push(line(`   › ${sub.name}`, sub, s)); }"),
+    ("M2 süzgeç silinmiş cariyi de tutar", RC, "return Boolean(row && !row.deleted) && matchesGroup(row, choice);", "return Boolean(row) && matchesGroup(row, choice);"),
+    ("M3 Geciken Taksitler grup süzgecini yok sayar", RC, "planFilter: filter ? plan => filter.keep(plan.accountId) : null", "planFilter: null"),
+    ("M4 carisiz kart Grupsuz'a sayılır", RC, "      if (!account || account.deleted) {\n        if (!type) bump(orphan, item);\n        continue;\n      }", "      if (!account || account.deleted) {\n        if (!type) bump(lateOf(NO_GROUP), item);\n        continue;\n      }"),
+    ("M5 Grupsuz kuralı ters (grubu silinmiş cari grupsuz sayılmaz)", AG, "if (group === NO_GROUP ? Boolean(row.groupName) : group && row.groupId !== group) return false;", "if (group === NO_GROUP ? Boolean(row.groupId) : group && row.groupId !== group) return false;"),
+    ("M6 alt grup süzgeci yok sayılır", AG, "  if (subgroup === NO_GROUP ? Boolean(row.subgroupName) : subgroup && row.subgroupId !== subgroup) return false;\n", ""),
+    ("M7 Taksit Tahsilatları süzgeci yok", RC, "const list = filter ? all.filter(row => filter.keep(row.accountId)) : all;", "const list = all;"),
+    ("M8 Cari Bazında Tahsilat süzgeci yok", RC, "          if (filter && !filter.keep(account.id)) continue;\n", ""),
+    ("M9 geciken tutarı Ödenen'den", RC, "target.minor += Math.round((Number(item.remaining) || 0) * 100);", "target.minor += Math.round((Number(item.paid) || 0) * 100);"),
+    ("M10 bilinmeyen grup sessizce süzgeçsiz", AG, "  if (group && !top) throw new HttpError(404,", "  if (group && !top) return null;\n  if (false) throw new HttpError(404,"),
+    ("M11 Bu Hafta pazar başlangıçlı", FR, "const weekday = (new Date(`${today}T00:00:00Z`).getUTCDay() + 6) % 7; // pazartesi 0", "const weekday = new Date(`${today}T00:00:00Z`).getUTCDay();"),
+    ("M12 grup raporu Cari Türü süzgecini taksitte yok sayar", RC, "      if (type && account.type !== type) continue;\n      const group = account.groupName", "      const group = account.groupName"),
+    ("M13 alt başlıkta grup yok", RC, "const groupScope = filter => (filter ? `Grup: ${filter.text}` : \"\");", "const groupScope = () => \"\";"),
+]
+rows = []
+for name, rel, old, new in MUTANTS:
+    path = os.path.join(ROOT, rel)
+    src = open(path, encoding="utf-8").read()
+    if src.count(old) != 1:
+        rows.append((name, "UYGULANAMADI", ""))
+        continue
+    open(path, "w", encoding="utf-8").write(src.replace(old, new))
+    try:
+        env = dict(os.environ, HUKUK_LICENSE_URL="http://127.0.0.1:9", TZ="UTC")
+        out = subprocess.run(["node", "--test", "test/mi2d-grup-raporu-252.test.mjs"], cwd=ROOT, env=env, capture_output=True, text=True, timeout=600).stdout
+        fail = re.search(r"^# fail (\d+)", out, re.M)
+        names = re.findall(r"^    not ok \d+ - (.{0,70})", out, re.M)
+        rows.append((name, "ÖLDÜ" if fail and int(fail.group(1)) > 0 else "YAŞADI", f"{fail.group(1) if fail else '?'} kırmızı: " + " | ".join(names[:3])))
+    finally:
+        open(path, "w", encoding="utf-8").write(src)
+for row in rows:
+    print(" · ".join(row))
+print(f"öldü {sum(1 for r in rows if r[1] == 'ÖLDÜ')} / {len(rows)}")

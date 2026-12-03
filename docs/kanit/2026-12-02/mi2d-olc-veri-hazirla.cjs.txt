@@ -1,0 +1,7 @@
+const { DatabaseSync } = require("node:sqlite");
+const db = new DatabaseSync(process.argv[2]);
+db.exec(`CREATE TEMP TABLE t AS SELECT * FROM accounts WHERE deleted_at IS NULL ORDER BY rowid LIMIT 600;
+UPDATE t SET id = ('olc-a' || rowid), ref_no = ('OLC' || rowid), name = name || ' (Ölçüm Kopyası)';
+INSERT INTO accounts SELECT * FROM t;`);
+console.log(db.prepare("SELECT COUNT(*) n, SUM(group_id IS NOT NULL) g FROM accounts WHERE deleted_at IS NULL").get());
+db.close();
