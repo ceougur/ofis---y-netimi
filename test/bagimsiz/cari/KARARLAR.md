@@ -7316,9 +7316,13 @@ senaryolarda yok). **Bu bölümün ilk commit'i yalnız YORUMDUR (ders 40 — ö
   (Açılış)' Nakit / POS / Havale / Çek / Senet gibi kırılım sütunudur; kırılımların toplamı = Tahsilat. Cari ekranındaki Grup Özeti'nin Tahsilat'ı da aynı kuraldır." (girdi AYNEN). Senaryo / dil eki AÇILMADI.
 - **Y35-15 — kural seti / eski kurallar:** yeni yolların hepsi `k250`; `--kural 2.4.9` ve öncesi bayt bayt aynı (G3'te denetlenir); yeni dil adımları eski kurallarda çökmeden çalışır (gider işareti yok sayılmaz
   — aynı hesap; A'nın borç tarafı görüntüsü yalnız `k250`'de, eski kurallarda A = 0).
+- **Y35-7 NETLEŞME (kod ÖNCESİ, 03.12 — yorumun netleşen yeri; BAŞ MİMAR değerlendirir):** etiket YALNIZ cari türü Tedarikçi ya da Diğer olan carinin Ödeme avansında değişir; Müşteri türlü cariye Ödeme'nin
+  (iade bedeli vb.) avans kalemi "Tahsil Edilecek Borç" AYNEN. Gerekçe: G9 — karşılık yalnız Tedarikçi / Diğer'de girilebilir; "karşılığı girilmemiş ödeme" karşılığı girilebilen ödemedir (Müşteri'de
+  'Karşılığını Yaz' düğmesi de Y35-9 (a) SUS). Eski elle tablolarda değişen etiketler (betik kc35-a/arac/g8-etiket.py — kâhin koşulmadan; yalnız senaryonun ödeme adımı + carinin türü): d17 (o1, ob, os,
+  og, oa), d18 (ob), d22 (v1o, v3o), d23 (v1o), d26 (s12o), d33 (t12bo, t12co) — `k1:takvim:hareket:<ödeme>.label`. Eski kurallarda (`--kural 2.4.9` ve öncesi) C17 kalemi yok → etiket değişikliği yalnız `k250`.
 
 ### KULLANICIYA SORULMALI (bakım 35 — yorum aşaması; son hâl kanıt bölümünde)
 - Ön liste (kod sırasında kesinleşir): Y35-9 (a) (Müşteri türlü caride sonradan Karşılığını Yaz — UÇ), Y35-13 (b) (kilitten sonra bağlı iadeden SONRA kilidin kaldırılması / geri alınması — UÇ). Y35-10 (c)'nin iki
   okumalı yerleri muhasebe K-D 3'ün sorularının cari karşılığıdır — YİNELENMEZ.
 - **BAŞ MİMAR değerlendirir (soru değil):** Y35-2 (A'nın ölçüsü: borç tarafı kuyruğunun ödeme günü sonundaki görüntüsü, adımın anında bir kez); Y35-3 (çift = net ödeme; Kasa brüt); Y35-4 (karşılık kimliği `<ödeme>:k`);
-  Y35-7 (etiket türden bağımsız bütün Ödeme avanslarında — Müşteri'ye ödeme dahil; kararın sözü "karşılığı girilmemiş ödemenin alacak kalemi"); Y35-10 (a) (`yol: "pos"` POS iadesinin ön koşulu olarak dil ekine dahil).
+  Y35-7 (etiket yalnız Tedarikçi / Diğer carinin Ödeme avansında — Müşteri'ye ödeme "Tahsil Edilecek Borç" aynen; kod öncesi netleşme, Y35-7 NETLEŞME satırı); Y35-10 (a) (`yol: "pos"` POS iadesinin ön koşulu olarak dil ekine dahil).

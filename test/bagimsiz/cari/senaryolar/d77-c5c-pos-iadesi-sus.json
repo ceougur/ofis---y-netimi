@@ -1,0 +1,18 @@
+{"dil": "destekofis-cari/3", "ad": "d77-c5c-pos-iadesi-sus", "bugun": "2026-12-02", "aciklama": "2.5.2 bakım 35 (KARARLAR.md §47 Y35-10 (c)): POS iadesinin iki okumalı yerleri — kilitli dönemdeki (≤ L) POS tahsilatının > L iadesi (C4) ve bağsız POS tahsilatından sonra iadeye kadar başka bağsız tahsilat (C5) — kâhin SUSAR (adım kabul / adım yok dünyaları); kilitten sonraki POS tahsilatının iadesi (C6) yazılır. Elle tablo kc35-a/arac/uret-elle-cari.py — kâhin koşulmadan.", "dayanak": "KARARLAR.md §47 Y35-10 (c)", "adimlar": [
+{"id": "c-c4", "islem": "cari_ac", "ad": "C4", "isim": "Cahit Kilitli POS", "tarih": "2026-09-01"},
+{"id": "c-c5", "islem": "cari_ac", "ad": "C5", "isim": "Cemre Sonraki Bağsız", "tarih": "2026-09-01"},
+{"id": "c-c6", "islem": "cari_ac", "ad": "C6", "isim": "Ceyda Yalın", "tarih": "2026-09-01"},
+{"id": "f4", "islem": "fatura", "ad": "F4", "cari": "C4", "tutar": "500", "tarih": "2026-10-01"},
+{"id": "f5", "islem": "fatura", "ad": "F5", "cari": "C5", "tutar": "500", "tarih": "2026-11-01"},
+{"id": "f5b", "islem": "fatura", "ad": "F5B", "cari": "C5", "tutar": "300", "tarih": "2026-11-03"},
+{"id": "f6", "islem": "fatura", "ad": "F6", "cari": "C6", "tutar": "500", "tarih": "2026-10-01"},
+{"id": "p4", "islem": "tahsilat", "cari": "C4", "tutar": "500", "tarih": "2026-10-05", "yol": "pos", "fatura": "F4"},
+{"id": "p5", "islem": "tahsilat", "cari": "C5", "tutar": "500", "tarih": "2026-11-05", "yol": "pos"},
+{"id": "t5", "islem": "tahsilat", "cari": "C5", "tutar": "300", "tarih": "2026-11-07", "yol": "havale"},
+{"id": "p6", "islem": "tahsilat", "cari": "C6", "tutar": "500", "tarih": "2026-11-05", "yol": "pos", "fatura": "F6"},
+{"id": "kilit", "islem": "donem_kilitle", "tarih": "2026-10-31"},
+{"id": "i4", "islem": "tahsilat_iade", "tahsilat": "p4", "tutar": "100", "tarih": "2026-11-05"},
+{"id": "i5", "islem": "tahsilat_iade", "tahsilat": "p5", "tutar": "100", "tarih": "2026-11-10"},
+{"id": "i6", "islem": "tahsilat_iade", "tahsilat": "p6", "tutar": "100", "tarih": "2026-11-10"},
+{"id": "k1", "islem": "kontrol", "gecikmis": true}],
+"elleBeklenen": {"adim:i6:durum": "ok", "k1:fatura:F6:acik": 10000, "k1:cari:C6:bakiye": 10000, "k1:cari:C6:gecikmis": 10000, "k1:kasa": 0}, "elleYok": ["adim:i4:durum", "adim:i5:durum", "k1:fatura:F4:acik", "k1:cari:C4:bakiye", "k1:cari:C5:bakiye"], "elleBelirsiz": [["i4", "Y35-10"], ["i5", "Y35-10"]]}

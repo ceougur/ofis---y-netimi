@@ -2,8 +2,8 @@
  "dil": "destekofis-cari/3",
  "ad": "d72-c5c-sk63-tablodan-aktar-karti",
  "bugun": "2027-01-15",
- "aciklama": "2.5.1 bakım 33 (KARARLAR.md §45 Y33-6 (d) — SK-63, KULLANICIYA SORULMALI): Tablodan Aktar'ın mevcut borç kartı öbür kartın açık taksitini içine alıyorsa kâhin SUSAR (TA); öbür kart yoksa değer (TB). Anahtar açık sunucu (legacyTableTransfer). Bugün 15.01.2027.",
- "dayanak": "KARARLAR.md §45 Y33-6 (d)",
+ "aciklama": "2.5.1 bakım 33 (KARARLAR.md §45 Y33-6 (d) — SK-63, KULLANICIYA SORULMALI): Tablodan Aktar'ın mevcut borç kartı öbür kartın açık taksitini içine alıyorsa kâhin SUSAR (TA); öbür kart yoksa değer (TB). Anahtar açık sunucu (legacyTableTransfer). Bugün 15.01.2027. 2.5.2 bakım 35 (§47 Y35-11; SK-63 = C): Tablodan Aktar kartı SK-63 sınıfında → `xta` özetinin beş anahtarı (olusan, tasinanAdet, tasinanTutar, kapsanan, atlanan) SUS; durum ok.",
+ "dayanak": "KARARLAR.md §45 Y33-6 (d); §47 Y35-11",
  "adimlar": [
   {
    "id": "r0",
@@ -117,15 +117,25 @@
   "k1:cari:TB:gecikmis": 0,
   "k1:kart:T-2:odenen": 0,
   "k1:kart:T-2:kalan": 60000,
-  "k1:kart:KTA:toplam": 60000
+  "k1:kart:KTA:toplam": 60000,
+  "adim:xta:durum": "ok"
  },
  "elleYok": [
-  "k1:cari:TA:gecikmis"
+  "k1:cari:TA:gecikmis",
+  "adim:xta:olusan",
+  "adim:xta:tasinanAdet",
+  "adim:xta:tasinanTutar",
+  "adim:xta:kapsanan",
+  "adim:xta:atlanan"
  ],
  "elleBelirsiz": [
   [
    "SK-63",
    "T-1"
+  ],
+  [
+   "xta",
+   "aktar özeti"
   ]
  ]
 }

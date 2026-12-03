@@ -46,6 +46,6 @@
   "k1:cari:MA:gecikmis": 0,
   "k1:cari:TR:gecikmis": 0,
   "k1:takvim:cariKalemSayisi": 6,
-  "k1:takvim:hareket:ob": {"amount": 40000, "dueDate": "2026-06-15", "direction": "in", "label": "Tahsil Edilecek Borç", "state": "overdue", "days": -1, "cari": "TB", "person": "Tuna Bugün"}
+  "k1:takvim:hareket:ob": {"amount": 40000, "dueDate": "2026-06-15", "direction": "in", "label": "Verilen Avans (Karşılığı Girilmedi)", "state": "overdue", "days": -1, "cari": "TB", "person": "Tuna Bugün"}
  }
 }

@@ -1,0 +1,15 @@
+{"dil": "destekofis-cari/3", "ad": "d78-c5c-s-k3-2-geri-alinmamis-kilit-gunu", "bugun": "2027-01-15", "aciklama": "2.5.2 bakım 35 (KARARLAR.md §47 Y35-12; S-K3-2 = A): kilit 31.03 → 31.12 → 30.06'ya GERİ; hiç geri alınmamış 31.03 kilit günü 15.05 tarihli bağın (tahsilatın TF'ye bağlanması) sınırında SAYILIR → TF2 280,00 / Borç 1.245,40 (B: 408,00 / 1.117,40); bakiye aynı. Elle tablo kc35-a/arac/uret-elle-cari.py — kâhin koşulmadan.", "dayanak": "KARARLAR.md §46 Y34-6, §47 Y35-12; kc35-kararlar.md §1.4", "adimlar": [
+{"id": "c-t", "islem": "cari_ac", "ad": "T", "isim": "Tülin Kilit Zinciri", "tarih": "2026-09-01"},
+{"id": "tf", "islem": "fatura", "ad": "TF", "cari": "T", "tutar": "350,40", "adet": 2, "tarih": "2026-03-01"},
+{"id": "tb", "islem": "borc", "cari": "T", "tutar": "1245,40", "tarih": "2026-03-05", "vade": "2027-02-19"},
+{"id": "ti", "islem": "iade", "ad": "TI", "fatura": "TF", "adet": 1, "tarih": "2026-03-10"},
+{"id": "th", "islem": "tahsilat", "cari": "T", "tutar": "175,20", "tarih": "2026-03-15", "yol": "havale"},
+{"id": "tf2", "islem": "fatura", "ad": "TF2", "cari": "T", "tutar": "408", "tarih": "2026-03-22"},
+{"id": "tt", "islem": "tahsilat", "cari": "T", "tutar": "128", "tarih": "2026-05-15", "fatura": "TF", "yol": "havale"},
+{"id": "kl1", "islem": "donem_kilitle", "tarih": "2026-03-31"},
+{"id": "k0", "islem": "kontrol", "gecikmis": true},
+{"id": "kl2", "islem": "donem_kilitle", "tarih": "2026-12-31"},
+{"id": "k1", "islem": "kontrol", "gecikmis": true},
+{"id": "kl3", "islem": "donem_kilitle", "tarih": "2026-06-30"},
+{"id": "k2", "islem": "kontrol", "gecikmis": true}],
+"elleBeklenen": {"k0:fatura:TF:acik": 0, "k0:fatura:TF2:acik": 28000, "k0:hareket:tb:kalan": 124540, "k0:cari:T:bakiye": 152540, "k0:cari:T:gecikmis": 28000, "k1:fatura:TF:acik": 0, "k1:fatura:TF2:acik": 28000, "k1:hareket:tb:kalan": 124540, "k1:cari:T:bakiye": 152540, "k1:cari:T:gecikmis": 28000, "k2:fatura:TF:acik": 0, "k2:fatura:TF2:acik": 28000, "k2:hareket:tb:kalan": 124540, "k2:cari:T:bakiye": 152540, "k2:cari:T:gecikmis": 28000}}
