@@ -55,12 +55,18 @@ Eski kod: `git worktree add --detach --no-checkout /dev/shm/d4a2-eski/eski t252-
 |---|---|---|
 | devir-d4a2-goc (5) | 4 kırmızı: "57 !== 59", tablolar yok, sınıflama `undefined` | 34/34 (komşularla) GEÇTİ |
 | devir-d4a2-eksik-yol (8) | 7 kırmızı: kilit 200, eşleştirme 400 "hedef hesap satırı", tür 200, vade 200, kasa 200, çek "2 !== 1", taksit created 1 | 17/17 (+d4a1-modul) iki TZ GEÇTİ; son hâl 36/36 (eksik2-*) |
-| devir-d4a2-defter (11) | 7 kırmızı: 7 madde, hesap farkları, Mutabakat kırmızı listesi farklı, kilit 200, KDV 190 −40.000 / 360 +10.000, `no such table: vat_openings`, KDV önce ≠ sonra (2 yeşil: ön koşul ve devir kartı silme — Kayıt Tarihi ≤K kartta eski kod da 409 devir-closed) | 11/11 iki TZ GEÇTİ |
+| devir-d4a2-defter (11) | [DEVAM AJANI DÜZELTTİ: kanıt `d4a2-eski-kirmizi2` o anki dosyanın 9 alt testini koşmuş — 11 değil] 9'un 7'si kırmızı: 7 madde, hesap farkları, Mutabakat kırmızı listesi farklı, kilit 200, KDV 190 −40.000 / 360 +10.000, `no such table: vat_openings`, KDV önce ≠ sonra (2 yeşil: ön koşul ve devir kartı silme — Kayıt Tarihi ≤K kartta eski kod da 409 devir-closed). Sonradan eklenen 2 alt test (M17 ve G-4) devam ajanınca eski kodda ayrıca koşuldu (`d4a2-eski-kirmizi4`, UTC, yalnız bu iki alt test): 2 / 2 kırmızı — G-4 "no such table: archive_refs" (beklenen neden); M17 "yeni yıl Mutabakat kırmızı listesi: gelen [] / beklenen [opening:519 0 −1.520]" (eski kodda KDV açılışı hiç yazılmadığı için Mutabakat'ta 190 / 360 / 519 kırmızısı yok — testin asıl dişi mutant M17; bkz. §11 düzeltmesi) | 11/11 iki TZ GEÇTİ |
 | devir-d4a2-ice-aktarma (2) | 2 kırmızı (İstanbul): ifade `substr(created_at, 1, 10)`; "damga 2026-12-31T21:30Z · 2026-12-31 ≠ 2027-01-01" | 2/2 iki TZ GEÇTİ |
 Komşular (ders 10; `grep` ile): d4a2-komsu1 / 2 / 3 (KDV, d4b1 / d4b2, d4a1, dönmüş defter, kural farkı, geri yükleme, plans, plan-transfer, tablodan-aktar-244, cheques-overview,
 kasa açılışı, cari-vade-245, açılış eşleştirme, kilit, cari türü, yaşlandırma) — komsu3 259/260 (1 kırmızı = bilerek değişen d4a1-modul ÖLÇÜM (3)(b), düzeltildi), komsu2 134/134,
 d4a2-ice-* 22/22 (d3-kart-tarihi, d4b1-sinif, d4b1-uygula) iki TZ. Şema kapısı / geri yükleme komşuları: komsu2 (banka-210-gg-geri-yukle, geri-yukleme-uyari-244) yeşil;
-`sema-kapisi-bs7` ve tam `npm test` KOŞULMADI (görev metni: tam npm test yok — ana oturumda).
+tam `npm test` KOŞULMADI (görev metni: tam npm test yok — ana oturumda).
+[DEVAM AJANI DÜZELTTİ — kanıt dosyalarıyla karşılaştırma] (a) `sema-kapisi-bs7` KOŞULDU: `d4a2-goc` komutu `devir-d4a2-goc + devir-d4a1-goc + sema-kapisi-bs7 + donmus-defter-250`
+= 34 / 34 GEÇTİ (commit e86a07a8 + 10 kirli dosya — göç 58 / 59 o an ağaçta, commit 8648a6b7'den önce; UTC tek TZ). (b) `d4a2-komsu1` (commit 65669987 + 3 kirli, d4a1-modul + d4b1-uygula +
+d4b2-takas) 21 / 22 — tek kırmızı `devir-d4b2-takas.test.mjs:173` (beklenen durdurma metni "Devirli = Devirsiz (Cari, 519" gelmedi) = bilerek değişen beklenti (§2); değişmiş hâli komsu2'de
+(e86a07a8) yeşil. (c) Kanıtların commit'i: komsu2 e86a07a8, komsu3 / eksik-* 8648a6b7, defter-* d1b78aba, ice-* 36b36b5a, eksik2-* / kâhin defter / sürücü p1–p4 b54b6a5c, sürücü p3b / p4b /
+eski p2–p3 67e95f72 (uç). Son commit 67e95f72'nin (Kilidi Aç reddi devirIletisi) kendi testi eksik2-* (b54b6a5c + 2 kirli dosya — bu değişiklik o an ağaçtaydı) — uçta (67e95f72) devir-d4a2-* ve
+d4a1-modul / d4b2-takas BİRLİKTE yeniden koşulmadı → ana oturumun yeniden koşusu (§26) bunu kapatır.
 
 ## 5. Kabul sayıları
 - Ortak senaryo kuru koşu (veri tabanından, `job.sonuc.degismezler`): `yeni-k-oncesi-madde` 7 → 0; `devirli-devirsiz-bekleyen` 7 fark → 0; `mutabakat-yeni-yil` 3 kırmızı → 3 kırmızı
@@ -100,7 +106,7 @@ Görevin istediği ama bu turda KODLANMADIĞI için mutantı olmayanlar: netleş
 |---|---|
 | `npm run test:kahin-cari` (commit 36b36b5) | GEÇTİ 29.333 / 29.333 (7 bilinen sınır; 385 yapım aşaması ayrı) |
 | `npm run test:kahin-defter` (commit b54b6a5) | GEÇTİ 187 / 187, 0 fark, 33 mutasyonun hepsi yakalandı |
-| muhasebe sürücüsü devir senaryoları (61 senaryo × 2 TZ) | dört parça, her biri ≤ ~10 dk (TEST BÖLME). p1 GEÇTİ 2.496 / 2.500 (4 ölçülemedi); p2 1.802 / 1.856 (50 başarısız: K 22, R 24, P 2, red farkı 2); p3 2.056 / 2.140 (78 başarısız: K 68, red farkı 2, sınıfsız adım farkı 8); p4 GEÇTİ 2.474 / 2.482. ESKİ KOD (taban, aynı sürücü `--program`): p2 ve p3 BİREBİR aynı sayılar (1.802 / 1.856 · 2.056 / 2.140; aynı sınıf dağılımı) → bu turun GERİLEMESİ YOK, kırmızılar tabanda da var (siniflama.json'daki kanıtlı K / R / P kayıtları). Gerileme denetimi (`gerileme.py` eski ↔ yeni program çıktısı): farklar (1) budama listesine iki yeni tablo (79 → 81; dizin kayması), (2) rastgele kimlik sırası (s140 kapanış bakiyesi satır sırası), (3) s140 İstanbul'da içe aktarma uyarısının kalkması (§19 — bilinçli düzeltme). Sürücü programın ÖN İZLEMESİNİ karşılaştırır (devir uygulanmaz) — defter rotasının yeni yıl dosyasındaki etkisi sürücüde ÖLÇÜLMEZ (ortak senaryo + KDV testleri ölçer). |
+| muhasebe sürücüsü devir senaryoları (61 senaryo × 2 TZ) | dört parça, her biri ≤ ~10 dk (TEST BÖLME). p1 GEÇTİ 2.496 / 2.500 (4 ölçülemedi); p2 1.802 / 1.856 (50 başarısız: K 22, R 24, P 2, red farkı 2; 4 ölçülemedi); p3 2.056 / 2.140 (78 başarısız: K 68, red farkı 2, sınıfsız adım farkı 8; 6 ölçülemedi); p4 GEÇTİ 2.474 / 2.482 (8 ölçülemedi). [Devam ajanı kanıt json'larıyla karşılaştırdı: sayılar tutuyor; p1–p4 commit b54b6a5c, p3b / p4b ve eski p2 / p3 uçta 67e95f72 — p3b / p4b aynı sayılar.] ESKİ KOD (taban, aynı sürücü `--program`): p2 ve p3 BİREBİR aynı sayılar (1.802 / 1.856 · 2.056 / 2.140; aynı sınıf dağılımı) → bu turun GERİLEMESİ YOK, kırmızılar tabanda da var (siniflama.json'daki kanıtlı K / R / P kayıtları). Gerileme denetimi (`gerileme.py` eski ↔ yeni program çıktısı): farklar (1) budama listesine iki yeni tablo (79 → 81; dizin kayması), (2) rastgele kimlik sırası (s140 kapanış bakiyesi satır sırası), (3) s140 İstanbul'da içe aktarma uyarısının kalkması (§19 — bilinçli düzeltme). Sürücü programın ÖN İZLEMESİNİ karşılaştırır (devir uygulanmaz) — defter rotasının yeni yıl dosyasındaki etkisi sürücüde ÖLÇÜLMEZ (ortak senaryo + KDV testleri ölçer). |
 
 ## 9. Göç tablosu
 | Göç | Ad | Tablo | Sınıf (plan / uygulayıcı) | Kanıt |
@@ -118,7 +124,7 @@ devirli-devirsiz, mutabakat-arsiv: OK → OK. yeni-k-oncesi-madde: BOZ → OK. d
 | Şirket | Önce | Sonra |
 |---|---|---|
 | Ortak senaryo (açık kalem + evrak + kart + stok) | 3 bekleyen kırmızı → DURUR | 1 bekleyen kırmızı (mutabakat-yeni-yil) → DURUR |
-| KDV'li şirket | mutabakat-yeni-yil (gl:190, gl:360, opening:519) → DURUR | opening:519 → DURUR |
+| KDV'li şirket | [DEVAM AJANI DÜZELTTİ — kanıt `d4a2-eski-kirmizi2` / `-kirmizi4`, bugünkü test senaryosu eski kodda] devirli-devirsiz-bekleyen kırmızı (190 bulunan 0 / beklenen 40.000; 360 0 / −10.000; 519, 602.90 …) → DURUR; mutabakat-yeni-yil eski kodda YEŞİL (KDV açılışı hiç yazılmıyor, beklenende de yok) | devirli-devirsiz-bekleyen YEŞİL; mutabakat-yeni-yil opening:519 (defter 0, beklenen −1.520) → DURUR. DİKKAT: yeni yılın Mutabakat'ındaki bu kırmızı bu turun getirdiği YENİ kırmızıdır (KDV açılışı yazılıyor, 519 beklenen hesabı — `lib/ledger-opening.mjs`, sınır dışı — onu saymıyor); takas iki kodda da durduğu için kullanıcıya etkisi yok, kapanışı D4a TUR 3 (§15.3) |
 Ölçüm şartı test kancasıyla atlanınca takas iki şirkette de tamamlanır (yeni yılda kart / kilit / KDV testleri bunun üstünde). 'bekleyen' sınıfı KALIR (tasarım §6).
 
 ## 12. DEVİR NEDEN DURDU cümleleri (koddan AYNEN; ileti alanları + birleşik metin)
@@ -191,7 +197,7 @@ Ekran görüntüsü ALINMADI (istemci değişmedi; ileti mevcut bildirim alanın
 - v2.5.1 gerçek kodundan zincirleme göç.
 
 ## 22. DENENMEYEN
-- Tam `npm test`, `sema-kapisi-bs7`, e2e / ekran senaryosu, ekran görüntüsü (ders 57 — yeni denetim yok), Geri Al → yeniden devir, iki kişi aynı anda (kilit / tür), Şirket Verisini Sıfırla
+- Tam `npm test` (`sema-kapisi-bs7` yalnız UTC'de, göç commit'inden önceki kirli ağaçta koşuldu — §4 düzeltmesi), e2e / ekran senaryosu, ekran görüntüsü (ders 57 — yeni denetim yok), Geri Al → yeniden devir, iki kişi aynı anda (kilit / tür), Şirket Verisini Sıfırla
   sonrası yeni tablolar, yedek geri yükleme sonrası `vat_openings` / `archive_refs` aynen, Windows (CI'de görülecek; dosya adları Windows'a uygun), 100 bin veride devirli dosya hızı.
 
 ## 23. CI listesine eklenecek
