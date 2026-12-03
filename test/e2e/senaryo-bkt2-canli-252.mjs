@@ -193,10 +193,12 @@ try {
   console.log(`    F2 TABLOSU (a): neden = planlı yenileme ×${reconnects} · yenilendi mi = ${resyncs ? "evet" : "hayır"} · istek (yenileme kaynaklı) ${reloads.length} · bütün istekler ${window_.length}`);
 
   console.log("\n■ (b) Kopukken başka kullanıcının kaydı: ağ kesilir → ikinci kullanıcı Ali'ye 250 tahsilat → ağ gelir → ekranda Toplam 350");
-  const beforeOff = await counters();
   await context.setOffline(true);
-  // Açık akış ağ kesilince hemen düşmeyebilir; ömrü (3 sn) dolunca planlı yenileme ağsız kurulamaz → bağlantı gerçekten kopar. Kanıt: 3 sn ömürle 8 sn'de en az iki
-  // yenileme olurdu; ağsızken hiç hello gelmez.
+  // Ağ kesilmeden ÖNCE yola çıkmış bir planlı yenileme kesilmeden sonra tamamlanabilir (hello gelir); bu, ağsızken kurulan bağlantı değildir (ana oturum
+  // 03.12: taban kesilmeden önce alındığında 'yeni bağlantı 1' ile ara sıra kırmızı — yenileme yola çıkınca ağ kesilerek zorla üretildi, 2 / 2). Taban bir
+  // bağlantı ömrü (+ pay) SONRA alınır; ondan sonraki 8 sn'de (3 sn ömürle en az iki yenileme olurdu) ağsızken hiç hello gelmez.
+  await pause(LIFE_MS + 1000);
+  const beforeOff = await counters();
   await pause(8000);
   const offState = await counters();
   ok(offState.hello.length === beforeOff.hello.length, `bağlantı koptu: ağsız 8 sn'de yeni bağlantı ${offState.hello.length - beforeOff.hello.length} (bağlıyken ≥ 2 olurdu)`);
