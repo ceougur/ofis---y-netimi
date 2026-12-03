@@ -1,0 +1,15 @@
+test/kilit-s-t4-1-251.test.mjs
+test/kilit2-devir-sonradan-kilit-251.test.mjs
+test/kilit2-s-sur-1-251.test.mjs
+test/kilit2-s-t4-1-k-251.test.mjs
+test/kilit3-s255-kilit-252.test.mjs
+test/kilit3-sk65-252.test.mjs
+test/kilit3-zincir-252.test.mjs
+test/kilit4a-s-kldk-1-252.test.mjs
+test/kilit4b1-tablo-252.test.mjs
+test/kural-farki-alarm-250.test.mjs
+test/kural-farki-duzeltme-250.test.mjs
+test/kural-farki-kapi-disi-250.test.mjs
+test/kural-farki-yil-250.test.mjs
+test/pos-komisyon-v249-250.test.mjs
+test/supheli-kuyruk-defter-250.test.mjs

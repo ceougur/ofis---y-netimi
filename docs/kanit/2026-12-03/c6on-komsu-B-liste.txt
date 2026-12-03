@@ -1,0 +1,16 @@
+test/acilis-duzeni-v249-250.test.mjs
+test/acilis-olabilir-250.test.mjs
+test/acilis-onarimi-hiz-250.test.mjs
+test/c7b-eski-surum-sinif-250.test.mjs
+test/devir-d3-kural.test.mjs
+test/donmus-defter-250.test.mjs
+test/donmus-defter-kilit-ucu-250.test.mjs
+test/donmus-defter-tur1-250.test.mjs
+test/donmus-defter-tur3-250.test.mjs
+test/donmus-defter-tur4-250.test.mjs
+test/donmus-defter-yasam-250.test.mjs
+test/hesapsiz-acilis-v249-250.test.mjs
+test/kilit-bm-t5-3-251.test.mjs
+test/kilit-izi-alanlar-250.test.mjs
+test/kilit-s-kd2-3-251.test.mjs
+test/kilit-s-kd3-1-251.test.mjs
