@@ -1,0 +1,32 @@
+{
+  "ad": "d4c1-komsu-p0",
+  "komut": "node --test test/accounts-stock.test.mjs test/acilis-519-250.test.mjs test/acilis-isareti-246.test.mjs test/asama0-226.test.mjs test/banka-210-ariza.test.mjs test/banka-210-asama5-cari.test.mjs test/banka-210-asama6-kasa.test.mjs test/banka-210-asama78-modul.test.mjs test/banka-210-gg-geri-yukle.test.mjs test/banka-210-gg-olay.test.mjs test/banka-210-gg2-bag.test.mjs test/banka-210-gg3-bag.test.mjs test/banka-210-goc.test.mjs test/banka-210-kurumsal-kart.test.mjs test/banka-210-post-statik.test.mjs test/banka-210-post.test.mjs test/banka-210-rapor-is-parcacigi-kapanis.test.mjs test/banka-210-sira.test.mjs test/banka-210-yargic.test.mjs test/banka-210-yetki-matrisi.test.mjs test/banka-220-pos-valor.test.mjs test/banka-220-senet-121.test.mjs test/banka-220-tahsile-ver.test.mjs test/banka-230-46-iade-iptal.test.mjs test/banka-230-k8-taksit.test.mjs test/banka-230-supheli-bozma.test.mjs test/bulgu-223.test.mjs test/c1-tur1-249.test.mjs test/c6h-bilanco-uc.test.mjs test/c6h-degerleme-dondurma.test.mjs test/c7b-gecis-gunu-250.test.mjs test/cari-hareket-249.test.mjs test/cari-vade-245.test.mjs test/cek-istek-kimligi-247.test.mjs test/cheques-overview.test.mjs test/choices.test.mjs test/createapp-acilis-geri-alma-249.test.mjs test/defter-243-stok-acilis.test.mjs test/defter-243-vergi.test.mjs test/defter-turu-c4.test.mjs test/devir-arsiv-wal-250.test.mjs test/devir-d2-arsiv-250.test.mjs test/devir-d2-arsiv-goc-kesinti-250.test.mjs test/devir-d2-bakim-250.test.mjs test/devir-d2-yedek-250.test.mjs test/devir-d3-acik.test.mjs test/devir-d3-bag.test.mjs test/devir-d3-banka.test.mjs test/devir-d3-damga-kaynak.test.mjs",
+  "commit": "18fe8d5b256743f2447f804c19b4532316d60f30",
+  "dal": "worktree-agent-a6b6c2c7fd3275c6d",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T00:41:01.538Z",
+  "sure_sn": 116.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 666,
+    "gecen": 666,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4c1d/kanit/2026-12-03/d4c1-komsu-p0.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a6b6c2c7fd3275c6d",
+  "ham_cikti_sha256": "638b7ed23737dde576ef20a7f397ae61600fa4a5cfe041667b344f98520beccc",
+  "ham_cikti_bayt": 286283
+}

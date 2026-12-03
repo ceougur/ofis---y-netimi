@@ -1,0 +1,26 @@
+#!/bin/bash
+# D4c tur 1 — açılış yolu (app.mjs değişti) ÖNCE / SONRA (ders 53): aynı veri kopyasında eski kod (t252-d4c1-taban) ve yeni kod sırayla açılır.
+# Isınma (göçler; ölçülmez) yeni kodla; sonra eski × 2, yeni × 2 (her biri acilis-taban.mjs'in 2 açılışı). Ölçüm özel kilitle, kopya paylaşımlı kilitle.
+W=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4c1d2-olcum
+SRC=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/ana-kabul/temiz-100k/data
+LOCK=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/olcum.lock
+YENI=/home/user/ofis---y-netimi/.claude/worktrees/agent-a0b28218ed35254a4
+ESKI=$W/eski
+D=$W/kopya-acilis
+OUT=$W/d4c1-acilis-once-sonra.txt
+[ -e "$D" ] && { echo "kopya zaten var"; exit 3; }
+mkdir -p "$D" || exit 1
+flock -s -w 3600 "$LOCK" cp -a "$SRC" "$D/data" || exit 1
+flock -x -w 3600 "$LOCK" bash -c '
+  W=$1; D=$2; YENI=$3; ESKI=$4; OUT=$5
+  export HUKUK_LICENSE_URL=http://127.0.0.1:9 TZ=UTC
+  echo "özel kilit $(date -u +%T) yük $(cat /proc/loadavg)" > "$OUT"
+  echo "ısınma (yeni; göçler): $(timeout -k 5 600 node $W/acilis-taban.mjs $YENI $D/data 2>/dev/null)" >> "$OUT"
+  l=$(cut -d" " -f1 /proc/loadavg)
+  if awk -v l="$l" "BEGIN{exit !(l>2)}"; then echo "yük > 2 — tek seferlik 120 sn bekleme" >> "$OUT"; sleep 120; fi
+  for k in eski yeni eski yeni; do
+    R=$YENI; [ $k = eski ] && R=$ESKI
+    echo "$k: $(timeout -k 5 600 node $W/acilis-taban.mjs $R $D/data 2>/dev/null)" >> "$OUT"
+  done
+  echo "bitti $(date -u +%T) yük $(cat /proc/loadavg)" >> "$OUT"
+' _ "$W" "$D" "$YENI" "$ESKI" "$OUT"

@@ -19,6 +19,11 @@ export const DEVIR_WORK_DIR = "devir-calisma";
 export const WORK_FILES = Object.freeze({ arsiv: "arsiv.sqlite", yeniYil: "yeni-yil.sqlite" });
 /** Boş alan çarpanı (tasarım §4.1 adım 3): iki çalışma dosyası + budama / göç sırasında günlük payı. */
 export const SPACE_FACTOR = 3;
+/**
+ * 2.5.2 D4b tur 2: 001'in TAKASI için boş alan çarpanı. Yeni yıl açılışta uygulanırken (lib/company-backups.mjs applyStagedRestore) canlının güvenlik yedeği (VACUUM INTO) ve hazırlığın kopyası
+ * da yer ister (≈ 2 × dosya) — o anda arşiv, hazırlanan yeni yıl ve canlı da diskte. Yer yetmezse açılışta hazırlık uygulanmaz ve kayıt geri alınır (veri güvende ama devir boşa gider).
+ */
+export const ROOT_SWAP_SPACE_FACTOR = 5;
 const RUN_ID = /^devir-\d{4}-[a-z0-9-]{4,60}$/;
 const TABLE = /^[a-z_][a-z0-9_]*$/;
 
@@ -476,7 +481,8 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
     if (link.tur !== "acik-kalem") archiveRefs.push({ tablo: link.tablo, satir: link.satir, alan: link.alan, arsiv: link.arsiv || null });
   }
   for (const [tur, list] of [["vergi", ny.vergi], ["diger-alt-defter", ny.digerAltDefter], ["sablon", ny.sablonlar], ["mahsup-ayirimi", ny.mahsupAyirmalari]]) {
-    if (list?.length) skipped.push({ tur, adet: list.length, neden: tur === "vergi" ? "goc-g3" : "tur-2" });
+    // 2.5.2 D4b tur 2: tutar da (kuruş, mutlak toplam) — takas şartı (routes/devir.mjs unwrittenMoney) ve iletisi.
+    if (list?.length) skipped.push({ tur, adet: list.length, minor: list.reduce((sum, row) => sum + Math.abs(Number(row.minor ?? row.tutarMinor) || 0), 0), neden: tur === "vergi" ? "goc-g3" : "tur-2" });
   }
   // 10. Ayarlar: devir yılları (taban), fatura numara tabanı (seri, K yılı).
   const years = devirYearsOfSetting(settingOf(store, DEVIR_YEARS_KEY)).filter(item => item.year !== String(K.slice(0, 4)));

@@ -18,6 +18,7 @@ import { registerLedgerRoutes } from "../../routes/ledger.mjs";
 import { registerPlanRoutes } from "../../routes/plans.mjs";
 import { registerStockRoutes } from "../../routes/stock.mjs";
 import { runPreview } from "./plan-worker.mjs";
+import { devirReport } from "./report.mjs";
 import { balancesOf, floorRowsOf, makeWorkCopies, measureInvariants, prepareArchive, pruneNewYear, tableCountsOf, writeOpenings } from "./apply.mjs";
 
 export const DEVIR_STEPS = Object.freeze(["kip", "yedek", "alan", "kopya", "plan", "arsiv", "yeni-yil", "degismez"]);
@@ -44,7 +45,8 @@ const diskFull = step => Object.assign(new Error(`database or disk is full (${st
 const stop = (kod, ayrinti = null) => Object.assign(new Error(kod), { devirNeden: kod, ayrinti });
 
 /** Kopyada üret → doğrula (adım 3–7). Dönüş: sonuç nesnesi (JSON). Hata: devirNeden alanlı Error (çağıran nedeni iletiye çevirir). */
-export function runApplyDry({ livePath, workDir, job, time, previewStamp = "", runId, user, companyId = "", test = {}, progress = () => {} }) {
+export function runApplyDry({ livePath, workDir, job, time, previewStamp = "", runId, user, companyId = "", test = {}, progress = () => {}, report = null }) {
+  let raporJson = "";
   const step = name => {
     progress(name);
     if (test?.kes === name) process.exit(7);
@@ -99,7 +101,8 @@ export function runApplyDry({ livePath, workDir, job, time, previewStamp = "", r
     mark("plan");
     const plan = preview.plan;
     if (previewStamp && plan.meta.veriSurumu !== previewStamp) throw stop("on-izleme-bayat", { onceki: previewStamp, simdiki: plan.meta.veriSurumu });
-    // test.olcumOnDenetimAtla: YALNIZ HIZ ÖLÇÜMÜ (ana oturumun 100 bin satırlık eğitim verisi ön denetimde durabilir; uçlar bu alanı HİÇ vermez — routes/devir.mjs yalnız kes / diskDolu / boz).
+    // test.olcumOnDenetimAtla / olcumDegismezAtla: YALNIZ HIZ ÖLÇÜMÜ (ana oturumun 100 bin satırlık eğitim verisi ön denetimde / değişmezde durabilir). Uçlar bu alanları HTTP gövdesinden HİÇ
+    // almaz; routes/devir.mjs yalnız aynı süreçteki ölçüm betiğinin yazdığı __devirUygulamaTest.olcumSartAtla ile verir (test/devir-d4b2-hiz-olcum.mjs).
     if (preview.onDenetim?.durdurur?.length && !test?.olcumOnDenetimAtla) throw stop("on-denetim", { iletiler: preview.onDenetim.durdurur });
     step("plan");
     const at = new Date(time).toISOString();
@@ -140,11 +143,25 @@ export function runApplyDry({ livePath, workDir, job, time, previewStamp = "", r
         store.db.exec("COMMIT");
       }
     };
-    const degismezler = measureInvariants({ K: job.K, plan, live, arsiv: measure(arsivStore, as), yeniYil: measure(yeniStore, ys), writtenRows });
+    const arsivOlcum = measure(arsivStore, as);
+    const yeniOlcum = measure(yeniStore, ys);
+    const degismezler = measureInvariants({ K: job.K, plan, live, arsiv: arsivOlcum, yeniYil: yeniOlcum, writtenRows });
     mark("degismez");
     step("degismez");
-    // Arşivin günlük kipi DELETE (tek dosya; tasarım §4.1 adım 5).
+    // 2.5.2 D4b tur 2: Devir Raporu plan ↔ ÖLÇÜM (yeni yılın ölçülmüş açılışı = yeni yıl bakiyesi − canlının K sonrası hareketleri; report.mjs "Plan ↔ Ölçüm Farkı" sütunu). Rapor METNE
+    // burada çevrilir (ana iş parçacığı ayrıştırmaz — olay döngüsü; arşiv klasörüne aynen yazılır).
+    const later = new Map(live.balances);
+    for (const [key, minor] of live.balancesK) later.set(key, (later.get(key) || 0) - minor);
+    const measuredOpening = new Map();
+    const yeniBalances = balancesOf(yeniOlcum.entries);
+    for (const key of new Set([...yeniBalances.keys(), ...later.keys()])) {
+      const minor = (yeniBalances.get(key) || 0) - (later.get(key) || 0);
+      if (minor) measuredOpening.set(key, minor);
+    }
+    raporJson = JSON.stringify(devirReport(plan, preview.onDenetim || null, { companyLabel: job.company?.label || "", measured: measuredOpening, preparedBy: job.hazirlayan || "", preparedAt: job.hazirlanma || "" }));
+    // Arşivin günlük kipi DELETE (tek dosya; tasarım §4.1 adım 5). Yeni yıl dosyasının günlüğü ana dosyaya işlenir (takasta yanında -wal kalmasın — tur 2, ders 48).
     arsivDb.exec("PRAGMA journal_mode = DELETE");
+    yeniDb.exec("PRAGMA wal_checkpoint(TRUNCATE)");
     const bozuk = degismezler.filter(row => row.kabul && !row.ok);
     const sonuc = {
       calisma: runId,
@@ -155,18 +172,32 @@ export function runApplyDry({ livePath, workDir, job, time, previewStamp = "", r
       degismezler,
       sureler: timings,
     };
-    if (bozuk.length) throw stop("degismez", { degismezler: bozuk, sonuc });
+    if (bozuk.length && !test?.olcumDegismezAtla) throw stop("degismez", { degismezler: bozuk, sonuc });
+    report?.(raporJson);
     return sonuc;
   } finally {
     for (const db of opened) close(db);
   }
 }
 
+// 2.5.2 D4c tur 1 — Devri Geri Al'ın "devirden sonra girilen kayıt" sayımı (lib/devir/undo.mjs countAfterDevir; iki dosya salt okunur — olay döngüsü tutulmaz, ders 47).
+if (!isMainThread && workerData?.devirGeriAlSay) {
+  let reply;
+  try {
+    const { countAfterDevir } = await import("./undo.mjs");
+    reply = { type: "result", ok: true, json: JSON.stringify(countAfterDevir(workerData)) };
+  } catch (error) {
+    reply = { type: "result", ok: false, message: String(error?.message || error), stack: String(error?.stack || "") };
+  }
+  parentPort.postMessage(reply);
+}
+
 if (!isMainThread && workerData?.devirUygula) {
   let reply;
   try {
-    const sonuc = runApplyDry({ ...workerData, progress: asama => parentPort.postMessage({ type: "progress", asama }) });
-    reply = { type: "result", ok: true, json: JSON.stringify(sonuc) };
+    let raporJson = "";
+    const sonuc = runApplyDry({ ...workerData, progress: asama => parentPort.postMessage({ type: "progress", asama }), report: text => (raporJson = text) });
+    reply = { type: "result", ok: true, json: JSON.stringify(sonuc), raporJson };
   } catch (error) {
     const kod = error?.devirNeden || (error?.code === "SQLITE_FULL" || /disk is full|ENOSPC/i.test(String(error?.message || "")) ? "disk-dolu" : "");
     reply = kod

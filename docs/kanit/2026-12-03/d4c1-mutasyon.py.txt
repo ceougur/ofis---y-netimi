@@ -1,0 +1,54 @@
+# D4c tur 1 — mutasyon koşucusu (ajan d4c1d). Kullanım: python3 -I mutasyon.py <kopya kökü> <TZ> <çıktı dosyası>
+# Her mutant: dosyada TAM dize değiştirilir (dize bulunamazsa mutant GEÇERSİZ yazılır), seçili testler koşulur, dosya geri yazılır.
+import json, os, subprocess, sys, time
+
+root, tz, out_path = sys.argv[1], sys.argv[2], sys.argv[3]
+BASE = ["test/devir-d4c1-geri-al.test.mjs", "test/devir-d4c1-geri-al-yollar.test.mjs", "test/devir-d4c1-ileti.test.mjs", "test/devir-d4c1-whatsapp.test.mjs"]
+KES = BASE + ["test/devir-d4c1-kesinti.test.mjs"]
+R = "server/routes/devir.mjs"
+U = "server/lib/devir/undo.mjs"
+CB = "server/lib/company-backups.mjs"
+SW = "server/lib/devir/swap.mjs"
+MUTANTS = [
+    ("M1 zorunlu yedek atlanır", R, "const backup = await backups.createDevirBackupFor(company, { label: `devri-geri-al-oncesi-${year}`, year, runId: entry.devirRunId, by: admin });", "const backup = null;", 1, BASE),
+    ("M2 arşiv klasörü silinir (taşınmaz)", U, 'out.arsivTasindi = (await parkOrphanArchive({ companyDataDir, year: journal.yil, at, guard, ops, sleep })) || "";', 'rmSync(archiveDirOf(companyDataDir, journal.yil), { recursive: true, force: true }); out.arsivTasindi = "";', 1, BASE),
+    ("M3 arşiv kaydı kaldırılmaz", U, "    registry.removeArchive(companyId, journal.yil);\n", "", 2, BASE),
+    ("M4 belgeler yedekten üzerine yazılır", U, "export async function fillMissingFiles({ fromDir, toDir, kind }) {\n  const out = { kopyalanan: 0, atlanan: 0 };", "export async function fillMissingFiles({ fromDir, toDir, kind }) {\n  const out = { kopyalanan: 0, atlanan: 0 };\n  if (kind === \"belgeler\") rmSync(toDir, { recursive: true, force: true });", 1, BASE),
+    ("M5 mesaj-arsivi birleşmez", U, '  ["mesaj-arsivi", "mesaj"],\n', "", 1, BASE),
+    ("M6 wa_jobs / makine defteri birleşimi atlanır (onRestored)", CB, "        onRestored(target);", "        if (!allowPaused) onRestored(target);", 1, BASE),
+    ("M7 yalnız-son-devir denetimi kaldırılır", U, "if (wanted !== String(last.year)) return", "if (false && wanted !== String(last.year)) return", 1, BASE),
+    ("M8 ikinci onay atlanır", R, "if (sayi > 0 && onayli !== sayi) throw", "if (false) throw", 1, BASE),
+    ("M9 yeniden deneme kaldırılır (taşıma tek deneme)", SW, "export const MOVE_ATTEMPTS = 6;", "export const MOVE_ATTEMPTS = 1;", 1, BASE),
+    ("M10 001 hazırlığı atlanır", R, "await backups.restoreCompany({ file: entry.source, target: company, user: admin, devirCheck: false, allowPaused: true, geriAl: { id: entry.id, devirRunId: entry.devirRunId, yil: year }, ops });", ";", 1, BASE),
+    ("M11 günlük yazılmaz", R, "writeUndoJournal(dataDir, st.journal);", ";", 1, KES),
+    ("M12 kayıt geri yüklemeden ÖNCE kaldırılır (sıra yanlış)", R, "writeUndoJournal(dataDir, st.journal);", "companies.removeArchive(company.id, year); writeUndoJournal(dataDir, st.journal);", 1, KES),
+    ("M13 sayım devrin kendi satırlarını sayar", U, "live.has(\"devir_run\") ? `${alias}.devir_run = ''` : \"\"", "\"\"", 1, BASE),
+    ("M14 açılışta yarım Geri Al tamamlanmaz", R, "const resolved = resolveUndoJournalSync({ registry: companies,", "const resolved = null && resolveUndoJournalSync({ registry: companies,", 1, KES),
+    ("M15 açılışta iz iki kez (idempotluk kaldırılır)", U, 'if (!hasTrace(livePath, "devir.undone", journal.id)) writeUndoTrace(livePath, {', "writeUndoTrace(livePath, {", 1, KES),
+]
+env = dict(os.environ, TZ=tz, HUKUK_LICENSE_URL="http://127.0.0.1:9")
+results = []
+for name, rel, old, new, count, tests in MUTANTS:
+    path = os.path.join(root, rel)
+    src = open(path, encoding="utf-8").read()
+    found = src.count(old)
+    if found != count:
+        results.append({"mutant": name, "sonuc": f"GEÇERSİZ (dize {found} kez, beklenen {count})"})
+        continue
+    open(path, "w", encoding="utf-8").write(src.replace(old, new))
+    t0 = time.time()
+    try:
+        proc = subprocess.run(["timeout", "-k", "5", "900", "node", "--test", *tests], cwd=root, env=env, capture_output=True, text=True)
+        text = proc.stdout + proc.stderr
+    finally:
+        open(path, "w", encoding="utf-8").write(src)
+    def num(key):
+        for line in text.splitlines():
+            if line.startswith(f"# {key} "):
+                return int(line.split()[-1])
+        return None
+    fails = [line.strip()[7:].strip() for line in text.splitlines() if line.startswith("    not ok ") or line.startswith("        not ok ")]
+    results.append({"mutant": name, "cikis": proc.returncode, "tests": num("tests"), "fail": num("fail"), "cancelled": num("cancelled"), "sure_sn": round(time.time() - t0), "sonuc": "ÖLDÜ" if (num("fail") or 0) > 0 else "YAŞIYOR", "kirmizi_ornek": fails[:4]})
+    print(json.dumps(results[-1], ensure_ascii=False), flush=True)
+json.dump({"tz": tz, "sonuclar": results}, open(out_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+print("BİTTİ", tz, sum(1 for r in results if r.get("sonuc") == "ÖLDÜ"), "/", len(results))

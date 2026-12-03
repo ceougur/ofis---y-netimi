@@ -1,0 +1,20 @@
+// D4c tur 1 — 001 açılışının TABANI: Geri Al bitip yeniden başlatılmış (hazırlığı uygulanmış) veri kopyası bekleyen hazırlık OLMADAN yeniden açılır;
+// devir-d4c1-hiz-olcum.mjs'in 'acilisMs'iyle aynı açılış seçenekleri (Geri Al'ın açılışa eklediği payı ayırmak için). Kullanım: node acilis-taban.mjs <kod kökü> <data klasörü>
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+
+const [root, dataDir, today = "2026-10-10"] = process.argv.slice(2);
+const { startTestServer } = await import(pathToFileURL(path.join(root, "test", "helpers.mjs")).href);
+const load = () => readFileSync("/proc/loadavg", "utf8").trim();
+const out = { yukBasta: load(), acilisMs: [] };
+for (let i = 0; i < 2; i += 1) {
+  const t0 = performance.now();
+  const server = await startTestServer({ dataDir, backupDir: path.join(path.dirname(dataDir), "backups-olcum"), now: { time: `${today}T10:00:00+03:00`, fixed: true }, env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9" } });
+  out.acilisMs.push(Math.round(performance.now() - t0));
+  out.bekleyenHazirlik = server.app.stagedRestore ? { ok: server.app.stagedRestore.ok ?? null, geriAl: Boolean(server.app.stagedRestore.geriAl) } : null;
+  await server.app.close();
+}
+out.yukSonda = load();
+console.log(JSON.stringify(out));
+process.exit(0);

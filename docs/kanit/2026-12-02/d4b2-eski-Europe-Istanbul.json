@@ -1,0 +1,158 @@
+{
+  "ad": "d4b2-eski-Europe-Istanbul",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 --test-timeout=120000 test/devir-d4b2-takas.test.mjs test/devir-d4b2-kesinti.test.mjs test/devir-d4b2-dosya.test.mjs test/devir-d4b2-ileti.test.mjs",
+  "commit": "0dbe74ab7828bb1a9594dd584f78e4043d1f968f",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 6,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-02T17:07:30.583Z",
+  "sure_sn": 7.6,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 42,
+    "gecen": 0,
+    "basarisiz": 42,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 42 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4b tur 2 — yeniden denemeli taşıma / silme (moveIntoPlace deseni) › geçici EPERM üç kez: dördüncü denemede taşınır; beklemeler artan (100, 200, 300 ms), koruyucu her denemeden ÖNCE",
+      "konum": "test/devir-d4b2-dosya.test.mjs:52:3",
+      "hata": "yeniden denemeli taşıma yok (eski kod)"
+    },
+    {
+      "ad": "D4b tur 2 — yeniden denemeli taşıma / silme (moveIntoPlace deseni) › altı deneme de EPERM: hata (deneme sayısı ve işlem adıyla), dosya yerinde; kalıcı hata (ENOENT) ilk denemede; koruyucu fırlatırsa taşınmaz",
+      "konum": "test/devir-d4b2-dosya.test.mjs:67:3",
+      "hata": "yeniden denemeli taşıma yok (eski kod)"
+    },
+    {
+      "ad": "D4b tur 2 — yeniden denemeli taşıma / silme (moveIntoPlace deseni) › silme: EBUSY / ENOTEMPTY yeniden denenir; klasör tamamen gider",
+      "konum": "test/devir-d4b2-dosya.test.mjs:82:3",
+      "hata": "yeniden denemeli silme yok (eski kod)"
+    },
+    {
+      "ad": "D4b tur 2 — yeniden denemeli taşıma / silme (moveIntoPlace deseni) › GERÇEK tutamak: dosya açıkken taşıma denenir, tutamak 150 ms sonra kapanır — taşıma tamamlanır (Windows'ta yeniden denemeyle, Linux'ta ilk denemede)",
+      "konum": "test/devir-d4b2-dosya.test.mjs:92:3",
+      "hata": "yeniden denemeli taşıma yok (eski kod)"
+    },
+    {
+      "ad": "D4b tur 2 — yeniden denemeli taşıma / silme (moveIntoPlace deseni) › canlının yerine geçme (swapInRestoredFileAsync): -wal / -shm silme ve ad değişimi yeniden denemeli; eşzamanlı sürüm (açılış) de yeniden dener",
+      "konum": "test/devir-d4b2-dosya.test.mjs:115:3",
+      "hata": "yeniden denemeli takas yok (eski kod)"
+    },
+    {
+      "ad": "D4b tur 2 — takasta zorla EPERM (uçtan uca) › geçici kilit (arşivin taşınması 3 kez EPERM): devir tamam, arşiv adımı 4. denemede",
+      "konum": "test/devir-d4b2-dosya.test.mjs:143:3",
+      "hata": "takas: 404 {\"ok\":false,\"error\":\"Endpoint bulunamadı.\"} · 404 !== 200 (beklenen 200, gelen 404)"
+    },
+    {
+      "ad": "D4b tur 2 — takasta zorla EPERM (uçtan uca) › kalıcı kilit (canlının ad değişimi 6 kez EPERM): 'Devir Dosyası Kullanımda', canlı ESKİ hâlinde, yerleşen arşiv kaldırılmış arşivlere taşındı, kayıt yok, kip kapandı",
+      "konum": "test/devir-d4b2-dosya.test.mjs:152:3",
+      "hata": "takas: 404 {\"ok\":false,\"error\":\"Endpoint bulunamadı.\"} · 404 !== 200 (beklenen 200, gelen 404)"
+    },
+    {
+      "ad": "D4b tur 2 — takasta zorla EPERM (uçtan uca) › 001 hazırlığının taşınması kalıcı kilitli: hazırlık yazılmaz, arşiv yerleşmez, kayıt eklenmez",
+      "konum": "test/devir-d4b2-dosya.test.mjs:173:3",
+      "hata": "takas: 404 {\"ok\":false,\"error\":\"Endpoint bulunamadı.\"} · 404 !== 200 (beklenen 200, gelen 404)"
+    },
+    {
+      "ad": "D4b tur 2 — takasın iletileri ve bakım kapısı (DEVİR NEDEN DURDU) › takas kataloğunun HER nedeni üretilir: dört alan temiz, tablo adı yok, durduranlarda en az iki adım ve verinin hâlini söyleyen güvence; uyarılar 'uyarir'",
+      "konum": "test/devir-d4b2-ileti.test.mjs:26:3",
+      "hata": "takasın iletileri yok (eski kod)"
+    },
+    {
+      "ad": "D4b tur 2 — takasın iletileri ve bakım kapısı (DEVİR NEDEN DURDU) › bakım kapısının iletisi dört alanlı: şirket ve neden (devir / yenileme / geri alma), 001'in yeniden başlatma beklemesi ayrı cümle; eski cümlenin başı korunur",
+      "konum": "test/devir-d4b2-ileti.test.mjs:51:3",
+      "hata": "bakım kapısının dört alanlı iletisi yok (eski kod)"
+    },
+    {
+      "ad": "D4b tur 2 — 002 takasının kesme noktaları (ölüm → yeniden açılış; hata → aynı süreç): eski hâl ya da yeni yıl, ara durum yok › 002 · ölüm · kapat",
+      "konum": "test/devir-d4b2-kesinti.test.mjs:76:5",
+      "hata": "takas yok (eski kod) (beklenen true, gelen false)"
+    },
+    {
+      "ad": "D4b tur 2 — 002 takasının kesme noktaları (ölüm → yeniden açılış; hata → aynı süreç): eski hâl ya da yeni yıl, ara durum yok › 002 · ölüm · sahipsiz",
+      "konum": "test/devir-d4b2-kesinti.test.mjs:76:5",
+      "hata": "takas yok (eski kod) (beklenen true, gelen false)"
+    },
+    {
+      "ad": "D4b tur 2 — 002 takasının kesme noktaları (ölüm → yeniden açılış; hata → aynı süreç): eski hâl ya da yeni yıl, ara durum yok › 002 · ölüm · arsiv",
+      "konum": "test/devir-d4b2-kesinti.test.mjs:76:5",
+      "hata": "takas yok (eski kod) (beklenen true, gelen false)"
+    },
+    {
+      "ad": "D4b tur 2 — 002 takasının kesme noktaları (ölüm → yeniden açılış; hata → aynı süreç): eski hâl ya da yeni yıl, ara durum yok › 002 · ölüm · canli",
+      "konum": "test/devir-d4b2-kesinti.test.mjs:76:5",
+      "hata": "takas yok (eski kod) (beklenen true, gelen false)"
+    },
+    {
+      "ad": "D4b tur 2 — 002 takasının kesme noktaları (ölüm → yeniden açılış; hata → aynı süreç): eski hâl ya da yeni yıl, ara durum yok › 002 · ölüm · kayit",
+      "konum": "test/devir-d4b2-kesinti.test.mjs:76:5",
+      "hata": "takas yok (eski kod) (beklenen true, gelen false)"
+    },
+    {
+      "ad": "D4b tur 2 — 002 takasının kesme noktaları (ölüm → yeniden açılış; hata → aynı süreç): eski hâl ya da yeni yıl, ara durum yok › 002 · ölüm · rapor",
+      "konum": "test/devir-d4b2-kesinti.test.mjs:76:5",
+      "hata": "takas yok (eski kod) (beklenen true, gelen false)"
+    },
+    {
+      "ad": "D4b tur 2 — 002 takasının kesme noktaları (ölüm → yeniden açılış; hata → aynı süreç): eski hâl ya da yeni yıl, ara durum yok › 002 · hata · kapat",
+      "konum": "test/devir-d4b2-kesinti.test.mjs:76:5",
+      "hata": "takas yok (eski kod) (beklenen true, gelen false)"
+    },
+    {
+      "ad": "D4b tur 2 — 002 takasının kesme noktaları (ölüm → yeniden açılış; hata → aynı süreç): eski hâl ya da yeni yıl, ara durum yok › 002 · hata · sahipsiz",
+      "konum": "test/devir-d4b2-kesinti.test.mjs:76:5",
+      "hata": "takas yok (eski kod) (beklenen true, gelen false)"
+    },
+    {
+      "ad": "D4b tur 2 — 002 takasının kesme noktaları (ölüm → yeniden açılış; hata → aynı süreç): eski hâl ya da yeni yıl, ara durum yok › 002 · hata · arsiv",
+      "konum": "test/devir-d4b2-kesinti.test.mjs:76:5",
+      "hata": "takas yok (eski kod) (beklenen true, gelen false)"
+    },
+    {
+      "ad": "D4b tur 2 — 002 takasının kesme noktaları (ölüm → yeniden açılış; hata → aynı süreç): eski hâl ya da yeni yıl, ara durum yok › 002 · hata · canli",
+      "konum": "test/devir-d4b2-kesinti.test.mjs:76:5",
+      "hata": "takas yok (eski kod) (beklenen true, gelen false)"
+    },
+    {
+      "ad": "D4b tur 2 — 002 takasının kesme noktaları (ölüm → yeniden açılış; hata → aynı süreç): eski hâl ya da yeni yıl, ara durum yok › 002 · hata · kayit",
+      "konum": "test/devir-d4b2-kesinti.test.mjs:76:5",
+      "hata": "takas yok (eski kod) (beklenen true, gelen false)"
+    },
+    {
+      "ad": "D4b tur 2 — 002 takasının kesme noktaları (ölüm → yeniden açılış; hata → aynı süreç): eski hâl ya da yeni yıl, ara durum yok › 002 · hata · rapor",
+      "konum": "test/devir-d4b2-kesinti.test.mjs:76:5",
+      "hata": "takas yok (eski kod) (beklenen true, gelen false)"
+    },
+    {
+      "ad": "D4b tur 2 — 002 takasının kesme noktaları (ölüm → yeniden açılış; hata → aynı süreç): eski hâl ya da yeni yıl, ara durum yok › 8(a)–8(b) arası ölümden sonra YENİDEN DENEME: aynı yılın sahipsiz arşivi arsiv/silinen/<zaman>/<yıl>/'a TAŞINIR (silinmez), devir baştan yapılır",
+      "konum": "test/devir-d4b2-kesinti.test.mjs:113:3",
+      "hata": "takas yok (eski kod) (beklenen true, gelen false)"
+    },
+    {
+      "ad": "D4b tur 2 — 001 takasının kesme noktaları (hazırlık devir denetimiyle; açılışta uygulanamayan hazırlığın kaydı geri alınır) › 001 · ölüm · kapat",
+      "konum": "test/devir-d4b2-kesinti.test.mjs:148:5",
+      "hata": "takas yok (eski kod) (beklenen true, gelen false)"
+    },
+    {
+      "ad": "D4b tur 2 — 001 takasının kesme noktaları (hazırlık devir denetimiyle; açılışta uygulanamayan hazırlığın kaydı geri alınır) › 001 · ölüm · hazirlik",
+      "konum": "test/devir-d4b2-kesinti.test.mjs:148:5",
+      "hata": "takas yok (eski kod) (beklenen true, gelen false)"
+    }
+  ],
+  "ham_cikti": "../../../../home/user/ofis---y-netimi/.claude/worktrees/agent-aeebc4e2204cfba94/docs/kanit/2026-12-02/d4b2-eski-Europe-Istanbul.log",
+  "klasor": "/dev/shm/d4b2-eski/eski",
+  "ham_cikti_sha256": "30ef19d755e25b7a4354821c16eb730d7e9f1ce82f70de4fc8d083099c1176c5",
+  "ham_cikti_bayt": 52359
+}
