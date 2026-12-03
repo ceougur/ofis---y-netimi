@@ -21,9 +21,9 @@ async function build(side) {
   ids.n1 = await receive("D4A7-EV-2", "note", "700");
   ids.c3 = await receive("D4A7-EV-3", "cheque", "300");
   const act = (label, id, body) => must(label, api.post(`/api/workspace/cheques/${id}/actions`, { method: "cash", cashForce: true, ...body }));
-  side.server.clock.set("2026-12-20T10:00:00+03:00");
+  side.server.clock.set("2026-12-29T10:00:00+03:00");
   // Arada başka bir banka işlemi (numara sırası: tahsil fişlerinin numarası ardışık değil).
-  await must("virman öncesi giriş", api.post("/api/workspace/bank/vouchers", { type: "interest_income", accountId: ids.bank, amount: "10", date: "2026-12-19" }).catch(() => ({ status: 200 })));
+  await must("faiz geliri", api.post("/api/workspace/bank/vouchers", { type: "interest_in", accountId: ids.bank, amount: "10", date: "2026-12-19" }));
   await act("çek tahsile", ids.c1, { action: "bank-deposit", date: "2026-12-20", bankAccountId: ids.bank });
   await act("senet tahsile", ids.n1, { action: "bank-deposit", date: "2026-12-22", bankAccountId: ids.bank });
   // K'den SONRA tahsil edilen (K'de bankada tahsilde): ≤K verilme + Ocak tahsil.
@@ -33,6 +33,8 @@ async function build(side) {
   return ids;
 }
 
+const chequeList = async api => ((await must("evraklar", api.get("/api/workspace/cheques?limit=50"))).cheques || []).map(row => [row.serialNo, row.amount, row.status, Boolean(row.deposited), row.depositedAt || row.deposit?.date || ""]).sort();
+
 describe("D4a TUR 7 — İş 3: K'de bankada tahsildeki evrağın arşiv başvurusu devirsiz tahsil fişinin numarasını taşır", () => {
   let kaynak;
   let devirli;
@@ -40,9 +42,11 @@ describe("D4a TUR 7 — İş 3: K'de bankada tahsildeki evrağın arşiv başvur
   let dry;
   let done;
   let ids;
+  let devirsizListe;
   before(async () => {
     kaynak = await boot({ now: NOW });
     ids = await build(kaynak);
+    devirsizListe = await chequeList(kaynak.api);
     devirsizNo = readDb(kaynak.server.app.config.dbPath, db => db.all("SELECT k.id, c.serial_no AS serial, k.given_date AS gun, e.no FROM cheque_collections k JOIN cheques c ON c.id = k.cheque_id JOIN fin_events e ON e.id = k.event_id ORDER BY c.serial_no"));
     dry = await applyDry(kaynak.api, { option: "borc-alacak" });
     done = await takas(kaynak.api);
@@ -70,8 +74,9 @@ describe("D4a TUR 7 — İş 3: K'de bankada tahsildeki evrağın arşiv başvur
   });
 
   it("sayılar ve kartın bugünkü görünümü DEĞİŞMEZ: evrak durumu, tutar, verilme günü (kayıt K+1'de, arşiv başvurusu asıl gün); yeni yılın Mutabakat'ı yeşil", async () => {
-    const list = ((await must("evraklar", devirli.api.get("/api/workspace/cheques?limit=50"))).cheques || []).map(row => [row.serialNo, row.amount, row.status]).sort();
-    assert.deepEqual(list, [["D4A7-EV-1", 1500, "bank"], ["D4A7-EV-2", 700, "bank"], ["D4A7-EV-3", 300, "collected"]]);
+    const list = await chequeList(devirli.api);
+    assert.deepEqual(list, devirsizListe, "evrak listesi devirli = devirsiz");
+    assert.deepEqual(list.map(row => [row[0], row[1], row[2], row[3]]), [["D4A7-EV-1", 1500, "portfolio", true], ["D4A7-EV-2", 700, "portfolio", true], ["D4A7-EV-3", 300, "collected", false]]);
     const result = await must("Mutabakat", devirli.api.get("/api/workspace/ledger/integrity"));
     assert.deepEqual(result.checks.filter(check => !check.ok).map(check => check.code), []);
     const given = readDb(devirli.server.app.config.dbPath, db => db.all("SELECT given_date AS gun FROM cheque_collections ORDER BY given_date")).map(row => row.gun);
