@@ -499,7 +499,11 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
       written.vergi = (written.vergi || 0) + 1;
     }
   }
-  for (const [tur, list] of [["vergi", has(store, "vat_openings") ? [] : ny.vergi], ["diger-alt-defter", ny.digerAltDefter], ["sablon", ny.sablonlar], ["mahsup-ayirimi", ny.mahsupAyirmalari]]) {
+  // 2.5.2 D4a TUR 4 (İş 2c; d4a4-tasarim.md §2c): mahsup ayırımı artık "yazılamayan" değil — D4a TUR 3'ten beri iki türü de yeni yılda karşılanıyor: 'yeni-yila-ayrildi' payı ≤K belgenin
+  // devir kalemi olarak yazılır ve mahsubun bağı ona yönelir (9. adım, BM-T2-1 = (b)); 'k-de-kapandi' mahsubu K kuyruğunda uygulanmış sayılır, yeni yılda yeniden uygulanmaz (BM-T4-1 —
+  // lib/obligation-queue.mjs withDevir (4)). Sayısı yazılanlarda; takas şartını (routes/devir.mjs unwrittenMoney) artık durdurmaz (kanıt: devir-d4a4-bekleyen — devirli = devirsiz).
+  if ((ny.mahsupAyirmalari || []).length) written.mahsupAyirimi = ny.mahsupAyirmalari.length;
+  for (const [tur, list] of [["vergi", has(store, "vat_openings") ? [] : ny.vergi], ["diger-alt-defter", ny.digerAltDefter], ["sablon", ny.sablonlar]]) {
     // 2.5.2 D4b tur 2: tutar da (kuruş, mutlak toplam) — takas şartı (routes/devir.mjs unwrittenMoney) ve iletisi.
     if (list?.length) skipped.push({ tur, adet: list.length, minor: list.reduce((sum, row) => sum + Math.abs(Number(row.minor ?? row.tutarMinor) || 0), 0), neden: tur === "vergi" ? "goc-g3" : "tur-2" });
   }

@@ -233,18 +233,16 @@ describe("D4a TUR 3 — §7 B7 / B8: Ocak'ta eski faturaya Kapatılacak Fatura, 
       ids.fb3 = await sale("FB3", ids.b2, "2027-01-03", 300, "2027-01-30");
       await must("B2 mahsup karşı ≤K", api.post(`/api/workspace/invoices/${ids.fb3}/offsets`, { counterType: "invoice", counterId: ids.fb4, amount: "150", date: "2027-01-04" }));
       return ids;
-    }, { skipGate: true });
+    });
   });
   after(() => close(ctx));
 
-  // BİLİNEN (sınır dışı — d4a3 rapor 'BAŞ MİMAR KARARI GEREKİYOR'): yeni yılın Mutabakat'ındaki 'Fatura kapama bağı ve mahsup fişleri' denetimi (lib/integrity.mjs) bağ / mahsup hedefinin
-  // FATURA olmasını bekler; devrin yönlendirdiği bağ (devir kalemi — BM-T2-1 = (b)) ve iki tarafı ≤K belge olan mahsup ('' / devir kalemi) kırmızı → takas şartı bu şirkette durur.
-  it("kuru koşunun tek kırmızısı mutabakat-yeni-yil › invoice:offset (bağ 1 + mahsup 2 — sınır dışı, BİLİNEN); öbür bütün değişmezler yeşil", () => {
+  // BEKLENTİ BİLEREK DEĞİŞTİ (2.5.2 D4a TUR 4 — BM-D4A3-1 (1) = A; d4a4-tasarim.md §2c): TUR 3'te kuru koşunun tek kırmızısı mutabakat-yeni-yil › invoice:offset (bağ 1 + mahsup 2)
+  // idi ve takas ölçüm kancasıyla geçiyordu. Denetim artık devir kalemi hedefini (aynı carinin devir satırı) tanır, BM-T4-1'in yeniden uygulanmayan mahsubunu saymaz; mahsup ayırımı
+  // "yazılamayan kalem" sayılmaz → bütün değişmezler yeşil, takas KANCASIZ geçer (pair kancasız). Ayrıntılı kanıt ve dişler: test/devir-d4a4-bekleyen.test.mjs.
+  it("kuru koşunun bütün değişmezleri yeşil (D4a TUR 4: fatura kapama bağı ve mahsup fişleri devir kalemini tanır); takas kancasız geçti", () => {
     const red = (ctx.dry.job?.sonuc?.degismezler || []).filter(row => !row.ok);
-    assert.deepEqual(red.map(row => row.kod), ["mutabakat-yeni-yil"]);
-    const inner = red[0].ayrinti?.kirmizi || [];
-    assert.deepEqual(inner.map(row => [row.kod, row.adet]), [["invoice:offset", 3]]);
-    assert.deepEqual(inner[0].ornek.map(text => text.split(" ")[0]).sort(), ["bağ", "mahsup", "mahsup"]);
+    assert.deepEqual(red.map(row => ({ kod: row.kod, ayrinti: row.ayrinti })), []);
   });
 
   it("devirli = devirsiz (cariler, takvim) ve yeni yıl faturası FB3'ün durumu / kalanı aynı", async () => {
