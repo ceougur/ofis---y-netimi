@@ -70,7 +70,7 @@ S-D4B1-1, BM-K2-1, şüpheli ≤K.
 | Koşu | Taban (/dev/shm seyrek kopya, 601615818) | Bu tur |
 |---|---|---|
 | `npm run test:kahin-defter` | GEÇTİ 187 / 187, 0 fark | GEÇTİ 187 / 187, 0 fark |
-| `npm run test:kahin-cari` | [TABAN KOŞUSU — §6a] | GEÇTİ 29.333 / 29.333 (7 bilinen sınır; 385 yapım aşaması: Cari kâhini 35 3, K1–K5 birleşik tur 6, Kilit paketi 12, eşleme 11, Ç5-C 353 — 'D4a TUR 2' / 'D4a TUR 3' etiketli kayıt YOK) |
+| `npm run test:kahin-cari` | GEÇTİ 29.333 / 29.333 (7 bilinen sınır; 385 yapım aşaması, aynı paket dağılımı) | GEÇTİ 29.333 / 29.333 (7 bilinen sınır; 385 yapım aşaması: Cari kâhini 35 3, K1–K5 birleşik tur 6, Kilit paketi 12, eşleme 11, Ç5-C 353 — 'D4a TUR 2' / 'D4a TUR 3' etiketli kayıt YOK) |
 | Muhasebe sürücüsü, devir senaryoları (d4a2'nin 61 senaryosu × UTC + İstanbul, `--paralel 2`, tek parça ~3 dk) | 8.828 / 8.978 geçti, 128 başarısız (K 90, R 24, P 2, SINIFLANMADI 12), 22 atlanan | AYNI: 8.828 / 8.978, 128 başarısız — 128 fark satırı BİREBİR aynı (`surucu-{eski,yeni}-fark.txt`, diff boş) |
 Sürücünün `gerileme.py`'si 106 / 122 koşuda "program çıktısı FARKLI" diyor: farkların hepsi devir planındaki dizi SIRASI (cariler[0] adı / hesabı yer değiştiriyor; kapanış bakiyeleri dizisi
 [3] ↔ [4] yer değiştiriyor) — her koşuda yeni rastgele kimlik verilen carilerin kimlik sırası; plan kodu (`lib/devir/plan*.mjs`) bu turda DEĞİŞMEDİ, sınıflanmış fark satırları birebir aynı →
@@ -79,7 +79,28 @@ karşılaştırdığı çıktıya girmiyor; yeni fark yok, kapanan fark yok.
 Yanıtlanan dört soru kâhine HENÜZ girmedi ve bu turda kodlanmadı → ilgili fark değişmedi.
 
 ## 7. HIZ (100 bin satır temiz veri; kopya kendi klasöründe; `flock -x`; yük ≤ 2)
-[§7 AŞAĞIDA DOLDURULUR]
+Veri: 1.484 cari, 102.295 cari satırı, 34.026 fatura, 13.992 kart (devirsiz). Sıra etkisi dışlansın diye UTC'de eski → yeni, İstanbul'da yeni → eski. Her yol ısınmadan sonra 2 tur; tur
+başı yük 0,73–1,77 (1 dk). Ham: `hiz-okuma-{eski,yeni}-{utc,ist}.txt`, özet `hiz-okuma-ozet.md`, gövde özetleri `hiz-govde-sha256.txt`, gövde farkı `hiz-govde-fark.txt`.
+
+| Yol | UTC eski → yeni (ort. ms) | İstanbul eski → yeni | Gövde eski = yeni |
+|---|---|---|---|
+| Cari Listesi (50 / tümü) | 877 → 854 (−%2,6) / 876 → 825 (−%5,8) | 972 → 908 (−%6,6) / 829 → 812 (−%2,0) | AYNI |
+| Grup Özeti | 876 → 909 (+%3,8) | 861 → 837 (−%2,8) | AYNI |
+| Cari kartı (en büyük / kartlı) | 173 → 183 (+%5,8) / 172 → 171 | 158 → 160 / 195 → 165 | AYNI |
+| Ekstre (en büyük) | 174 → 160 (−%8,0) | 248 → 165 (−%33,7) | AYNI |
+| Takvim (dues) | 390 → 311 (−%20,1) | 319 → 307 (−%3,7) | AYNI (yalnız `generatedAt`) |
+| Anlık Durum / Vade Takip | 1.615 → 1.847 (+%14,4) | 1.760 → 1.779 (+%1,1) | AYNI |
+| Geciken Taksit | 673 → 692 (+%2,9) | 802 → 666 (−%17,0) | AYNI |
+| Mizan / Büyük Defter | 1.724 → 1.649 / 3.331 → 3.235 | 1.893 → 1.714 / 3.414 → 3.333 | AYNI |
+| Mutabakat (opening:519 dahil) | 7.743 → 7.707 (−%0,5) | 7.909 → 7.712 (−%2,5) | AYNI (`durationMs` + 519 `parts`'ta iki yeni 0 alan) |
+| KDV Özeti / Alacak Yaşlandırma / Açık Faturalar | 2.252 → 2.287 / 1.999 → 2.152 / 789 → 762 | 2.660 → 2.577 / 2.136 → 2.194 / 740 → 724 | AYNI |
+| Devir ön izleme (kopyada plan + ön denetim) | 19.097 → 20.781 (+%8,8) | 21.622 → 21.960 (+%1,6) | — (ön denetim DURDURUR 1: 424 taslak fatura) |
+"Olay döngüsü en çok": büyük defter / Anlık Durum / Grup Özeti / Geciken Taksit isteğin süresi kadar (eşzamanlı uçlar — TABANDA DA aynı; 50 ms bütçesini eski kod da aşıyor; bu turun
+eklediği yük değil). Ön izlemede 133 → 209 (UTC) / 154 → 145 (İst) ms — iş parçacığında koşuyor, ana döngüde değil.
+HÜKÜM: kötüleşen yol GÖRÜLMEDİ. Anlık Durum UTC +%14,4 tek yönde (İstanbul'da, sıra tersken +%1,1); yeni kodun bu yoldaki tek eki devirsiz dosyada `withDevir`'in hızlı çıkışı (satırlar
+üzerinde bir `some` — kimlik öneki denetimi) → 230 ms'yi açıklayamaz; tur içi oynama (1.544 / 1.686 eski, 1.770 / 1.924 yeni) aynı büyüklükte. Ana oturumun kabul ölçümünde 5 turla
+yinelenmesi önerilir (aşağıdaki §7a ek ölçüm bunu yapıyor).
+§7a — DEVİR YOLU (kuru koşu + takas) ve 5 turluk tek borç sırası ölçümü: [ÖLÇÜLÜYOR — taslaklar programın API'siyle silinip ön izleme → kuru koşu → takas]
 
 ## 8. Ekran görüntüleri (`docs/kanit/2026-12-03/d4a3/ekran/`)
 İş 0 grup senaryosu iki sunucuda, ekrandan (giriş → Cari → Liste / Grup Özeti; 1440 px): `devirsiz-cari-listesi.png`, `devirli-cari-listesi.png`, `devirsiz-grup-ozeti.png`,
@@ -150,8 +171,8 @@ nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlı
 - D4c TUR 2'YE: Geri Al / Devri Yenile sonrasında tek borç sırasının ön geçişi (devir izi kalkınca girdi aynen — B12).
 - D5'E (BM-T2-1 (b) seçici alanları): Kapatılacak Fatura / Mahsup Et seçicisi devir kalemini `account_entries.id` (`devir-<yıl>-kalem-inv:<fatura>`), eski faturanın numarası ve tarihi
   (satır açıklaması "Devir: <no> (<gg.aa.yyyy>)"; arşivdeki fatura kimliği kimlikte), kalanı tek borç sırasının `inv:<satır kimliği>` anahtarındaki `remaining`'den okur.
-- KÂHİN BAKIMINA: [§6'dan]
-- SÜRÜCÜ EŞLEMESİNE: [§6'dan]
+- KÂHİN BAKIMINA: bu turdan yeni kâhin okuması YOK (cari / defter kâhini taban = bu tur; yapım aşaması listesinde D4a etiketli kayıt yok). Yanıtlanan dört soru (S-SUR7-1, S-DKDV-1, S-D4B2-1, S-D4B1-1) ve S-D4A2-1 kâhinin toplu bakımına girer (kod D4a TUR 4'te).
+- SÜRÜCÜ EŞLEMESİNE: `gerileme.py` devir planının dizilerini (newYear.cariler, archive.kapanisBakiyeleri, baglar) SIRALAMADAN karşılaştırıyor → her koşuda rastgele kimlik sırası yüzünden 106 / 122 koşuda sahte "FARKLI" (§6). Diziler kararlı anahtarla (cari adı + hesap; hesap kodu) sıralanıp karşılaştırılmalı. Sürücü devri UYGULAMIYOR (yalnız ön izleme): tek borç sırası / Cari Listesi / 519 devirli dosyada sürücüyle karşılaştırılamıyor — devir uygulanınca yeni yılın okumaları eşlemeye girmeli.
 
 ## 19. Commit'ler ve dal ucu
 [SONDA]
