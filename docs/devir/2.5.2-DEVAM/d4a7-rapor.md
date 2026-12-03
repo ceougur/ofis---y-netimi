@@ -134,3 +134,59 @@ Bilgi (ölçüm DEĞİL, `flock -s`, yük 2,5–4,3): yukarıdaki §9 / §10 sü
 ## 13. KULLANICIYA SORULMALI
 
 YOK (bu turda kararların söylemediği para / kapama ayrışması çıkmadı; POS açılışı dosya sınırı — §12).
+
+## 17. GÖÇ
+
+KULLANILMADI (göç 64 yazılmadı; evrak numarası mevcut `archive_refs` biçiminin `arsiv.no` alanına yazılır).
+
+## 18. v2.5.1 ZİNCİRİ (İş 4)
+
+YAPILMADI — zaman, zorunlu işlere (0–3) ve kanıtlara (5–8) verildi; görev metni gereği SONRAKİ DEVİR TURUNA (§19). TUR 6'nın v2.5.1 zincir testi bu turun tam testinde koşuldu (§15).
+
+## 19. SONRAKİ DEVİR TURUNA
+
+1. **İş 4 — v2.5.1 zincirinin hacmi** (BM-D4A6-1 (4) (i)): iki şirket, 12+ ay, binlerce satır (cari, taksit kartı, Excel'den yüklenmiş kart, fatura, evrak, banka / POS, şüpheli, stok, kayıt tahsilatı) → göç → kuru ve takaslı devir her şirkette → devirli = devirsiz; bir şirketin devri öbürünün sayısını değiştirmez. Veri diskte (not defteri), ayrı `git worktree add --detach` kopyası (etiket v2.5.1).
+2. **BM-D4A7-1 kararından sonra POS 108.NN açılışı** (§12) — karar ve dosya izni gelince.
+3. **HIZ kabul ölçümü** (`flock -x`, yük ≤ 2) — betik hazır (§11); ana oturum ölçer ya da sonraki tur.
+4. (DÜŞÜK) `preflight.mjs` 'fis-yeni-yilda' maddesinin adımı "Yönetim › Sistem › Kural Farkı Düzeltme'de …" diyor; ileti hedefi (`DEVIR_TARGETS.kuralFarki`) "Yönetim › Sistem › Kural Farkı Düzeltme Fişi". Aynı kısa ad `ledger-snapshots.mjs` ipuçlarında ve beş testte / iki e2e'de beklentidir → tek turda ekran adıyla birlikte düzeltilmeli (bu turda dokunulmadı; sayılar değişmez — DÖNGÜYE GİRME kuralı).
+
+## 20. SONRAKİ SÜRÜME (DÖNGÜYE GİRME kuralı)
+
+- Ölçüm nüansı: `olc-sinif.mjs` 'yeni yıl Mutabakat' aşamasının olay döngüsü en çoğu 0 okunuyor (istek bitince histogram örneği henüz alınmadan okunuyor); süre ve sonuç doğru — betik iç bakımı.
+
+## 21. DOĞRULANMADI
+
+- HIZ (§11) — kilit dolu; betik yolu yukarıda.
+- Windows: yeni testler dosya silmez / taşımaz / kilitlemez (ders 48 kapsamı dışı); Windows koşusu ana oturumda CI ile.
+
+## 22. DENENMEYEN
+
+- İş 4 (v2.5.1 zinciri hacmi) — §18.
+- Ekran yürüyüşü: bu tur ekrana dokunmadı (`client/**` yazılmadı); ön izleme maddeleri ekranda mevcut DURDURUR listesiyle gösterilir — ekran görüntüsü alınmadı (D5 / ana oturum yürüyüşü).
+- 30 / 20 eşzamanlı kullanıcı, 1 M satır (son aday).
+
+## 23. BİLİNEN SINIRLAR
+
+- Bankaya geçmemiş POS tahsilatı olan şirkette devir YAPILAMAZ (ön izlemede açıkça durur) — BM-D4A7-1'e kadar.
+- Tanımı silinmiş banka alt hesabında (102.00 / 108.00 dışı) bakiye olan şirkette devir yapılamaz (öncekiyle aynı; artık ön izlemede görünür).
+
+## 24. CI listesine eklenecek
+
+YOK — yeni testlerin hepsi `test/**/*.test.mjs` (npm test kümesi; CI'de kendiliğinden koşar). Yeni e2e yok.
+
+## 25. Kılavuz metni önerisi (Yıl Sonu Devri › Ön İzleme)
+
+"Ön İzleme devri durduran bir neden bulursa, nedeni ve ne yapmanız gerektiğini listeler. Bankaya geçmemiş POS tahsilatı, tanımı silinmiş bir banka hesabındaki bakiye ya da yeni yılda ters kaydedilmiş eski yıl fişi varsa önce listedeki adımları uygulayın, sonra Ön İzleme'yi yeniden başlatın."
+
+## 26. D4c TUR 2'nin görev metnine girmesi gerekenler (TUR 6 §21'e EK)
+
+- Devri Yenile'nin plan okuyucusu: `server/lib/devir/plan-reader.mjs` `linksAfterTwoFiles({ archive, newYear, K })` — dönüş biçimi `linksAfter(store, K, keptCheques)` ile AYNI ({ table, rowId, field, date, invoiceId [, entryId] }); hedef devir kalemi (`devir-<yıl>-kalem-inv|line:<id>`) ya da '' + `archive_refs.archive_id`; devrin kendi satırları (devir_run dolu) okunmaz. Eşdeğerlik testi `test/devir-d4a7-yenile-okuyucu.test.mjs` (kâhin: aynı dosyanın devirden önceki tek dosya okuması). `keptCheques` karşılığı: yeni yılda kalan evrak (silinmemiş) — okuyucu ikisini birleştirir.
+- Evrak arşiv başvurusunun numarası (`archive_refs` → `arsiv.no`, tahsil fişi numarası) Yenile'de planla yeniden yazılır (aynı numara) — `devir-d4a7-evrak-kunye` Yenile için genişletilmeli.
+- 'Bekleyen' sınıfı yok: Yenile'nin kuru koşusu da her değişmezde durur.
+
+## 27. D5'in görev metnine girmesi gerekenler
+
+- Ön izleme yanıtının DURDURUR listesine üç yeni madde (kod `pos-bekleyen`, `atanmamis-banka`, `ters-kayit-k-sonrasi`) — dört alan + Nereye (Banka › POS, Banka › Hesaplar, Ayarlar › Yıl Sonu Devri); ekranda bugünkü DURDURUR düzeniyle gösterilir; ders 57.
+- 'kural-farki-kilit' maddesinin "önce Ters Kaydet" adımı artık koşullu (yalnız kilidi K − 1'e inmekten alıkoyan fiş).
+- Evrak künyesi: arşiv başvurusunda `no` (tahsil fişi numarası, ör. `BNK-2026-000002`), `tarih` (asıl verilme günü), `yil` — kartın "Bankada Tahsilde" etiketinde numara gösterimi D5'te.
+- Plan JSON'unda evrak satırı `tahsilFisi: { kayit, no, tarih }` (yalnız banka durumu) — Devir Raporu'nda gösterilebilir.
