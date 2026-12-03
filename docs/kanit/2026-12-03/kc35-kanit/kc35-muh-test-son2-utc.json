@@ -1,0 +1,32 @@
+{
+  "ad": "kc35-muh-test-son2-utc",
+  "komut": "python3 -I -B test/bagimsiz/muhasebe/test_model.py",
+  "commit": "a7970dc7db85459f5b93747957eb9a4bde82da9c",
+  "dal": "worktree-agent-a8ddd36a58c42634b",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T13:54:50.936Z",
+  "sure_sn": 116.6,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 310,
+    "gecen": 310,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc35-a/kanit/2026-12-03/kc35-muh-test-son2-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a8ddd36a58c42634b",
+  "ham_cikti_sha256": "a7551c640ec5b16a22f410a6fe783aeabb8b4b6ea46b28c1e343e266229ca8d6",
+  "ham_cikti_bayt": 464
+}

@@ -1,0 +1,32 @@
+{
+  "ad": "kc35-g3-muh-ist",
+  "komut": "python3 -I -B /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc35-a/arac/g3-muh.py /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc35-a/eski/test/bagimsiz/muhasebe test/bagimsiz/muhasebe /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc35-a/kanit/g3-muh-ist.json",
+  "commit": "6974d26c8169762cde8bb2cbb6b1a1f4c80e6f38",
+  "dal": "worktree-agent-a8ddd36a58c42634b",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T12:44:42.812Z",
+  "sure_sn": 29.1,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 171,
+    "gecen": 171,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc35-a/kanit/2026-12-03/kc35-g3-muh-ist.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a8ddd36a58c42634b",
+  "ham_cikti_sha256": "79b991764f3b7ae8f41264a9517730b8e507291b2d02862a26829e2e2c8a3c1c",
+  "ham_cikti_bayt": 297
+}

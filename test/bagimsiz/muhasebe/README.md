@@ -2436,3 +2436,229 @@ Sürücü ajanı programın devir planını (devir sihirbazı / Devir Raporu / y
 - Tohum 8 kök nedeni: `kd3-tohum8-teshis-utc` (betik `kd3-tohum8-teshis-betik.py`: ayırma her turda 86,00 artıyor — bağ olayları ve öğeler dökümde) ve `kd3-tohum8-sinir-utc` (betik
   `kd3-tohum8-sinir-betik.py`: döngü sınırı 1000 → tohum 8 ve 12 yakınsıyor, bütün değişmezler tutuyor; ikisinde de tarih sırasının `SUPHELI_YOK` reddi — SONRAYA 2).
 - Ortam: 4 çekirdek; koşular boyunca yük 2,4–10,8 (başka ajanların işleri; yük 4'ün üstündeyken bir kez beklendi), boş disk 11–12 GB, kullanılabilir bellek 13 GB.
+
+
+## Kâhin bakımı 15 (2.5.2; 03.12.2026; kodu görmeyen ajan; TOPLU KÂHİN BAKIMI — Gider Ödemesi (S-PG-1 = A, S-PG-2 = A, S-PG-9 = B; M1–M6), S-KLDK-1 = A (Kural Farkı Düzeltme Fişi varken kilidin geri alınması), S-SUR7-1 = A, kilit sınırı kuralları (S-KLDK-2 = A, S-K3-1 = A, S-K3-2 = A), POS iadesi (S-SUR-1 = B) denetimi; cari kâhini bakımı 35 ile aynı bakım)
+
+### Kaynaklar ve bağımsızlık
+- Tek karar kaynağı: ana oturumun girdi dosyası `docs/devir/2.5.2-DEVAM/kc35-kararlar.md` (§1.1 G1–G11 + Gider Türü listesi — 2.1'in dayanağı, §2.1–§2.5, §3, §4). OKUMA KURALI: "BUGÜN", "program bugün",
+  "ölçüldü", "2.5.1 kodunda …" cümleleri programın ÖLÇÜMÜDÜR — kural kaynağı SAYILMADI; kural seçilen şıktır. Kararın söylemediği alt durumda kâhin SUSAR (senaryo hatası) ve soru aşağıdadır (ders 40, 43).
+- Okunan: CLAUDE.md, `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md`, girdi (tamamı); bu README'nin 'Kaynaklar', 'Dosyalar', 'Çalıştırma', 'Senaryo dili', 'Model kapsamı', seçim tablosu, 'Değişmezler', 'KARAR GEREKİYOR',
+  'DENENMEYEN' yerleri, bakım 14 / K-D 2 / K-D 3 (tamamı) ve 'Kural Farkı', 'Kilidi Aç', 'Excel', 'POS', '770' geçen satırlar (aramayla); kâhin kaynakları `model.py` (`gider_hesabi`, `GIDER_HESAP`, `_odeme`,
+  `_pos_iade`, `kaynak`, `_denetle`, `_o_duzenle`, `_o_iptal`, `_o_sil`, `_o_geri_yukle`, `_o_donem_kilitle`, `_o_donem_kilidi_ac`, `_o_kural_farki_duzelt`, `_o_fis_ters`, `Kuyruk.bagla` / `kart_kucult` /
+  `_ayir_iste`, `_kuyruk_olaylari`, `devir`, `_devir_on_denetim`, `sonuc`), `senaryolar_elle.py` (yapı, s151–s156), `mutasyon.py` (yapı, son mutantlar). Cari kâhininin `KARARLAR.md` §44–§46 (kâhinin öbür yarısı;
+  muhasebe kurallarına kaynak SAYILMADI). `server/`, `client/`, `bulut/`, `packaging/`, `tools/` (yalnız `node tools/kanit.mjs kos` ÇALIŞTIRILDI), `test/bagimsiz/muhasebe-surucu/`, öbür `test/` klasörleri,
+  `docs/devir/**` (girdi ve kendi raporum dışında), `docs/erp/**` (Kaynaklar listesindeki kural kitabı bölümleri bu bakımda yeni okuma gerektirmedi — 770 / 760 / 770.90 eşlemesi girdinin listesinden, F-06 / M14 /
+  G-8 kâhinin `GIDER_HESAP` / `SINIFLANDIRILMAMIS_GIDER` sabitlerinde zaten yazılı), iş listeleri, başka ajanların `docs/kanit/**` dosyaları, depo geçmişi OKUNMADI; program çalıştırılmadı.
+
+### Kural başına yorum (önce yorum, sonra kod — ders 40; bu bölüm KODDAN ÖNCE commit'lendi)
+| # | Karar | Modelde bugün | Kâhin yorumu (ne değişir) | SUS'a dönen / çıkan | Eski → yeni |
+|---|---|---|---|---|---|
+| İ15-1 | 2.1 M1–M4, M6 (G1–G6, G9, G11) | dilde yok | `odeme {gider_odemesi: true, gider_adi}` iki madde (karşılık + ödeme); `karsiligini_yaz`; düzeltme `duzenle` | yok; yeni SUS İ15-2 (d) | yeni olay — eski senaryolar değişmez |
+| İ15-2 | 2.1 M5 (S-PG-9 = B) | devir raporunda bilgi yok | devir raporuna `bilgi` (yalnız doluysa) | yok | yalnız K'de açık avansı olan Tedarikçi / Diğer carili devirlerde YENİ anahtar (G3 sayar) |
+| İ15-3 | 2.1 S-PG-2 = A | Gider Raporu (Türüne Göre) yok | yok | yok | DENENMEYEN (rapor yok) |
+| İ15-4 | 2.2 S-KLDK-1 = A | K-D 3 KD3-4: etkin fiş varken Kilidi Aç KOŞULSUZ ret (`KILIDI_AC_DUZELTME_FISI`) | ret YALNIZ hedef < fişin düzelttiği gün (fiş başına); o gün dahil kabul, fiş yerinde, ikinci fiş yok; tarihsiz Kilidi Aç ret | yok | KD3-4'ün koşulsuz ret beklentileri (varsa) → kabul (G3 sayar) |
+| İ15-5 | 2.3 S-SUR7-1 = A | K-D 2 KD2-4 (S-KD-3 = B): madde kartın Kayıt Tarihi'nde | yok | yok | **zaten var — KD2-4** (modül ≠ defter diye susulan alan YOK: kâhinin modül toplamı da kaynaktan, kartın tarihiyle) |
+| İ15-6 | 2.4 S-KLDK-2 = A | `Kuyruk.bagla` iade için karar (4) kart küçülmesi kilitten bağımsız | yazılış kilidi (S19 A) ≥ asıl fatura tarihi ve iade > o kilit → küçülme YOK; bağ + karar (3) | yok | yalnız kilitten sonra yazılmış kartlı iade senaryolarında (eski senaryolarda yok — G3 sayar) |
+| İ15-7 | 2.4 S-K3-1 = A | karar (3) + S19 A (yazılış kilidi) | yok | yok | **zaten var — karar (3) / S19 A** (Mahsup Et kilitten SONRA yazıldığında A sayıları; elle senaryo ekle) |
+| İ15-8 | 2.4 S-K3-2 = A | kilit zinciri yok; bağın sınırı yazılış anındaki kilit (S19 A) | yok | yok | **zaten aynı — S19 A** (15.05 bağı 31.03 kilidinden sonra yazılınca sınırı 31.03; elle senaryo ekle) |
+| İ15-9 | 2.5 POS iadesi | KD3-1: iade tahsilatın CH kalemini azaltır; aşan iade SUS (KD3-1 (b)) | aşan iade (iade toplamı > tahsilat tutarı) → RET `POS_IADE_ASIMI` (girdi §1.2 "aşan iade RET") | SUS'tan çıkan: tahsilat tutarını aşan iade (KD3-1 (b)'nin yalnız bu kolu) | yok (aşan iade senaryosu yoktu) |
+
+- **İ15-1 — Gider Ödemesi defteri (M1–M4, M6; G1–G6, G9, G11) (KULLANICI):**
+  (a) Olay alanı `odeme {…, gider_odemesi: true, gider_adi: "<Gider Türü>"}`. Karşılık maddesi (M1): B gider hesabı / A carinin kontrol hesabı (`ch(cari)` — cari türüne göre), K tutarında, karşılığın (= ödemenin)
+  tarihiyle, KDV YOK, ödemenin maddesinden ÖNCE (G1 "karşılık önce"). Gider hesabı (S-PG-1 = A, girdinin listesi AYNEN): Kira, Elektrik Su ve Doğalgaz, İnternet ve Telefon, Kırtasiye ve Ofis Malzemesi, Yakıt ve Ulaşım,
+  Bakım ve Onarım, Danışmanlık Muhasebe ve Hukuk, Yemek ve İkram, Sigorta, Yazılım ve Abonelik, Temizlik ve Güvenlik, Maaş ve Personel → 770; Reklam ve Pazarlama, Nakliye ve Kargo → 760; Diğer Giderler ve türsüz
+  (alan yok) → 770.90. Listede olmayan ad (Demirbaş, Banka Masrafları, POS ve Ödeme Kuruluşu Komisyonları, öbürleri) → Red `GIDER_TURU_YOK`. Ödeme maddesi DEĞİŞMEZ (M2).
+  (b) K = max(0, P − A); A = ödeme anında (yazılış — olaylar tarih sırasıyla) carinin kuyruğunda ödeme günü sonundaki açık "ödenecek" kalemleri (CH alacak yönlü açık kalemler; tahsilat kaynaklı alınan avans HARİÇ) —
+  kayıtta SABİT (G6). Kuyrukta (G3): karşılık satırı ve ödemenin CH satırının K kadarı kuyruğa GİRMEZ (birlikte çıkar); ödemenin kalanı (A) bugünkü bağsız ödeme kuralıyla. Kasa / banka karşılıktan etkilenmez (M3);
+  Gelir Tablosu 770 / 770.90 → Genel Yönetim Giderleri, 760 → Pazarlama Satış ve Dağıtım Giderleri (M3 — kâhinin MSUGT eşlemesi AYNEN). Modül: cari −K (karşılık), ödeme +P aynen.
+  (c) RET: cari türü Müşteri → `GIDER_ODEMESI_MUSTERI`; yol çek / senet / ciro → `GIDER_ODEMESI_EVRAK` (S-PG-4 = A); faturaya / iadeye / taksit kartına bağlı → `GIDER_ODEMESI_BAGLI` (G9); kilitli dönem → bugünkü
+  `KILITLI_DONEM` (G11 / M4 — kaynak olayı zaten reddediliyor). Silme (R-04): ödeme silinince çift birlikte (tek kaynak); kilitli dönemdeki çift silinemez → `KILITLI_DONEM` (M4 — yeni denetim yalnız işaretli
+  ödemede; işaretsiz kaydın kilitli silinmesi bugünkü gibi denetlenmez). Düzeltme (G6 / S-PG-8 = A): `duzenle {degisiklik: {tutar | tarih | cari | gider_odemesi: false}}` — tutar değişince A sabit, K' = max(0, P' − A);
+  `gider_odemesi: false` karşılığı kaldırır (ödeme bağsız ödeme). Sonradan Karşılığını Yaz (M6 / G7): olay `karsiligini_yaz {ad, odemeler: […], gider_adi?}` — her ödeme için K = ödemenin CH kaleminin şimdiki kalanı
+  (Verilen Avans), madde ÖDEMENİN tarihiyle; yazılamayanlar: ödeme tarihi ≤ kilit → `DONEM_KILITLI`; ödeme bu dosyada değil (devirle arşivde) → `DEVIR_ONCESI`; yol çek / senet / ciro → `CEK_SENET`. Sonuç rapor
+  `raporlar[ad] = {yazilan: […], yazilamayan: [{odeme, kod}]}`; hiçbiri yazılamasa da olay reddedilmez.
+  (d) Kâhinin SUSTUĞU (senaryo hatası; KULLANICIYA SORULMALI / DENENMEYEN): Müşteri türlü caride Karşılığını Yaz; işaretli ödemenin carisi değişirken A > 0; şüpheli kayıtlı caride işaretli ödeme (S168 / M13 payı).
+- **İ15-2 — Devir (M5; S-PG-9 = B) (KULLANICI):** ≤ K'deki çift arşivde kalır, net 0 olduğundan yeni yıla açık kalem taşımaz (bugünkü devir kuralı). ≤ K'de karşılığı girilmemiş avans (Tedarikçi / Diğer carinin
+  ödemesinin K'de açık CH kalemi) bugünkü kuralla açık kalem olarak geçer; devir DURMAZ; devir raporuna `bilgi: [{kod: "KARSILIGI_GIRILMEMIS_AVANS", cari, odeme, kalan}]` (yalnız doluysa). Devirden sonra o ödeme için
+  Karşılığını Yaz → `DEVIR_ONCESI`.
+- **İ15-4 — S-KLDK-1 = A (KULLANICI):** Kural Farkı Düzeltme Fişi yazıldığında düzelttiği gün = fiş yazılırken kilit (fiş ertesi(kilit) tarihli) — fişte saklanır. `donem_kilidi_ac {tarih?}`: etkin (ters kaydedilmemiş) HER fiş
+  için hedef < fişin düzelttiği gün ya da tarihsiz → Red `KILIDI_AC_DUZELTME_FISI` (kod aynen; neden metni düzelttiği günü ve üç adımı söyler — metin kâhinin işi değil); hedef ≥ düzelttiği gün → KABUL (2.4.9 donmuş
+  satırları hedefin gerisine düşmez — donmuş sınırı düzelttiği güne eşit ya da geride), fiş yerinde, ikinci fiş açılmaz (fark yok). Üç adımlı yol: kilidi düzelttiği güne al → `fis_ters` (fişin KENDİ tarihiyle — tarihi
+  > kilit) → kilidi istenen güne al (fark varsa `kural_farki_yillik` yeniden doludur — "yeni fiş önerilir").
+- **İ15-6 — S-KLDK-2 = A (KULLANICI):** iadenin YAZILDIĞI andaki kilit L (S19 A) varsa, asıl faturanın tarihi ≤ L ve iadenin tarihi > L ise `Kuyruk.bagla` karar (4) kart küçülmesini YAPMAZ; iade bağı karar (2) / (3) ile
+  (L'deki bağsız kapanış geri alınmaz) — fazlası bağsız (S2). Kararın örneği (girdi AYNEN): SKF2 kapanır, gecikmiş 0, kart ödenen 0 / kalan 600; 120 bakiyesi 600.
+- **İ15-7 / İ15-8 — S-K3-1 = A, S-K3-2 = A:** muhasebe kuyruğunun kilit ölçüsü bağın YAZILDIĞI andaki kilittir (S19 A — README bakım 3 Y11 / Y12, KULLANICI); kilit zinciri yok. Kararların sınıfları bu ölçüyle: Mahsup Et
+  ya da bağ kilitten SONRA yazılmışsa cari kâhiniyle aynı sayı (A); kilitten ÖNCE yazılmış > L bağda muhasebe madde 24 (yazılış anında kilit yok) — cari kâhini kontrol anındaki kilidi (S-T4-1-K = A) kullanır →
+  iki kâhin AYRIŞIR (BAŞ MİMAR KARARI GEREKİYOR — aşağıda; bu bakımda kodlanmadı).
+- **İ15-9 — POS iadesi:** KD3-1 tamam (defter, kuyruk, kararın örneği s14x elle senaryosunda); yalnız aşan iade RET eklenir.
+
+### KULLANICIYA SORULMALI (ön liste — kod sırasında kesinleşir; bu bölüm yorum commit'indedir)
+- İ15-1 (d): Müşteri türlü caride sonradan Karşılığını Yaz (UÇ; cari kâhiniyle aynı soru — tek soru).
+- **BAŞ MİMAR KARARI GEREKİYOR:** İ15-7 / İ15-8 — kilit sınırının ölçüm anı: muhasebe S19 A (yazılış anı) ↔ cari S-T4-1-K = A (kontrol anı) iki kullanıcı kararı; kilitten ÖNCE yazılıp sonra kilitlenen > L bağ
+  sınıfında iki kâhin farklı sayı verir. Bu bakımda dokunulmadı.
+
+### Kod ve kod sırasında netleşen / DÜZELTİLEN yorum (bakım 15; yukarıdaki yorum tablosu ilk commit'teki hâliyle AYNEN durur — düzeltmeler burada)
+- **İ15-1 (c) DÜZELTME:** yorumdaki "işaretsiz kaydın kilitli silinmesi bugünkü gibi denetlenmez" YANLIŞTI — `_hedef` her sil / düzenle / geri yüklemede `kilit_denetimi` yapar (işaretli / işaretsiz aynı); yeni
+  denetim gerekmedi (gp02 kilitli silme RET'i bu yoldan).
+- **İ15-1 kod ayrıntısı:** karşılık maddesi `alt=5` (aynı kaynağın ödeme maddesinden önce — G1 "karşılık önce"); kuyrukta karşılık satırı (`gk_of`) çıkar, ödemenin `odeme:<id>` CH satırı K kadar azalır
+  (`_kuyruk_olaylari`); A `_denetle`'de yazılış anında ölçülüp `v["gider_A"]`'da SABİT (G6); düzeltmede (`_gider_duzelt_denetle`) A yeniden ÖLÇÜLMEZ. Karşılığını Yaz'da ödemenin açık avansı yoksa (K ≤ 0)
+  → SUS (senaryo hatası) — İ15-1 (d)'ye eklenir.
+- **İ15-1 (e) — devir değişmezinin dil sınırı (rastgele üretici):** üreticinin yeni Gider Ödemesi adımı (ayrı tohumlu kaynak `r15`, günde %3; ana akışın rastgele sayıları / kimlikleri / izlenen bakiyeleri
+  değişmez) Devri Yenile düzeltmesinin carisine (T3 — GEC1 alışı ≤ K) K SONRASINDA işaretli ödeme yazmaz. Kök neden (ilk koşuda tohum 1 / 3 `Rastgele` kırmızısı: 320|T3 ve bilanço I.E farkı 480,00 = GEC1):
+  devirli dosyada GEC1 ödemeden SONRA yazılır (A sabit — G6: alış açık kalır); devirsiz eşte (`devirsiz`) ≤ K düzeltmesi kilitten ÖNCE yazılmak zorunda — iki koşu aynı yazılış sırasını anlatamaz. Kural
+  DEĞİŞMEDİ; yalnız eşin anlatamadığı sınıf üreticiden çıkarıldı (DENENMEYEN satırı).
+- **İ15-4:** kod `f.ek["duzelttigi"] = d.kilit` (fiş yazılırken); ret metni düzelttiği günü ve üç adımı söyler → s148a / s148b beklenen dosyalarının YALNIZ `neden` alanı değişti (kod `KILIDI_AC_DUZELTME_FISI` aynı).
+- **İ15-6 kod + KOMŞU:** `Kuyruk.bagla` iade dalı yazılış kilidini `kilit_of` (= `etkin_kilit`, Y11 / EK-2B 28) ile okur: kilit iadeden sonra İLERİ alınırsa yazılış kilidi geçerli (küçülme yok); kilit
+  KALDIRILIRSA kâhinin MEVCUT kuralı "kural o dönem için kalkar" → karar (4) küçülmesi kurulur (s162). Cari kâhini bu ikinci durumda SUSAR (§47 Y35-13 (b)) — KULLANICIYA SORULMALI'da öneri olarak.
+- **İ15-7 DÜZELTME:** yorumdaki "zaten var — karar (3) / S19 A" YANLIŞTI — s159'un Açık Faturalar'ı / gecikmişi bu bakımın ilk kodunda kırmızıydı (MHF3 10.000 açık kalıyordu: kâhin Mahsup Et'in kilitte
+  kapanmış satış tarafını hiç dağıtmıyordu). `Kuyruk.mahsup` S-K3-1 eklendi: kilitten sonra yazılmış Mahsup Et'in belgesi kilit anında bağsız kapanmışsa (karar (3) — geri alınmaz; `_ayir_iste`'nin
+  `son_kilitli` sayacı) ve o belge SATIŞ (borç yönlü) ise kesilen kısım bağsız tahsilat gibi kendi gününde en eski açık karşı kaleme gider (`mahsup_kesilen` sentetik çift). SİMETRİĞİ (alış faturası
+  kilitte kapanmış) kararda yok: ilk denemede iki yöne uygulanınca s137d'nin devirli = devirsiz değişmezi (m2) bozuldu → kısıtlandı; karar (3) okuması AYNEN; KULLANICIYA SORULMALI (UÇ). Devirli dosyada
+  arşivde kalan satışın K sonrası Mahsup Et'i (kmap'te belge yok) bu kurala girmez — DENENMEYEN.
+- **İ15-8:** zaten aynı (S19 A) — s160 eski kâhinde de YEŞİL (eski kırmızı kanıtı).
+- **İ15-9:** KD3-1 (b) SUS'unun "iadeler tahsilatı aşar" kolu SUS'TAN ÇIKTI → RET `POS_IADE_ASIMI` (`_denetle`; etkin `pos_iade` toplamı + tutar > tahsilat tutarı; silinen iade sayılmaz — gp05);
+  `BakimKD3.test_SSUR1_iade_tahsilati_asarsa_susar_ve_coklu_iade_toplanir` buna göre güncellendi (ikinci iade RET, ilki yerinde: F1 300 açık).
+
+### Yeni / değişen elle senaryolar (bakım 15; beklenenler kâhin koşulmadan ELLE, commit'ten sonra koşuldu)
+| Senaryo | Kural | Ne sınar |
+|---|---|---|
+| gp01-b15-gider-odemesi-temel | İ15-1 G2–G4, G9, S-PG-1/3/4 | ortak örnek (A 0, K 9.000), S-PG-3 bölme, aynı gün Borç Yaz, 760, dört RET |
+| gp02-b15-gider-odemesi-duzelt-sil-kilit | İ15-1 G5, G6, G11, S-PG-8 | geriye tarihli alış (A sabit), düzeltme, sil / geri yükle, işaret kaldırma, kilit |
+| gp03-b15-karsiligini-yaz | İ15-1 (c) M6, S-PG-5/6 | kilitli yazılamaz, kilit kalkınca ödemenin tarihiyle, kalanı kadar, çek yazılamaz |
+| gp04-b15-devir-bilgi | İ15-2 S-PG-9 = B | devir bilgi satırı (durmaz), DEVIR_ONCESI |
+| gp05-b15-gider-odemesi-komsular (öz testten) | G2, G3, M5, S-SUR-1 | karşılık başka avansı kapatmaz; A'ya alınan avans girmez; silinen POS iadesi sınıra girmez; bilgi Müşteri'yi yazmaz |
+| s157-b15-kldk1-kilidi-ac-duzelttigi-gun | İ15-4 | o gün dahil kabul, öncesi / tarihsiz RET, üç adımlı yol |
+| s158-b15-kldk2-kilitten-sonra-bagli-iade | İ15-6 | kararın örneği (SKF2 kapanır, gecikmiş 0, kart 600) |
+| s159-b15-sk31-mahsup-kilitten-sonra | İ15-7 | MHA 0, MHF3 0, Borç 10.000 |
+| s160-b15-sk32-geri-alinmamis-kilit | İ15-8 | TF2 280,00 / Borç 1.245,40 |
+| s161-b15-pos-iade-asimi | İ15-9 | aşan iade RET; önceki iade yerinde |
+| s162-b15-kldk2-kilit-sonra-kalkar (öz testten) | İ15-6 + S19 A + EK-2B 28 | kilit ileri → küçülme yok; kilit kaldırılır → küçülme (gecikmiş 300) |
+| s148a / s148b (beklenen dosyası) | İ15-4 | yalnız ret `neden` metni |
+| s152 (beklenen dosyası) | İ15-2 | devir raporunda yeni `bilgi` satırı (T2 OD1 300,00) |
+| rastgele-1 / 2 / 3 / 7 | İ15-1 | üreticinin düşük oranlı Gider Ödemesi adımı (tohum başına 12–18 adım) |
+
+**ELLE HESAP DÜZELTMELERİ (ilk koşudan sonra; gerekçe dosyada, kural değişmedi):** gp01 Gelir Tablosu — ilk elle hesap kâhinin MEVCUT Alacak Yaz → 770.90 / Borç Yaz → 602.90 kuralını unutmuştu
+(E 24.000 → 27.000, DNK −24.000 → −25.000); s162 — ilk elle hesap Y11 / EK-2B 28'i (kilit kaldırılınca kural kalkar) unutup kaldırmadan sonra da s158 sayılarını yazmıştı → tablo "kilit ileri" ve
+"kilit kaldırma" diye ikiye bölündü.
+
+### Mutantlar (bakım 15): B132 … B140b — 29 ters mutant, her biri BEKLENEN NEDENLE kırmızı (ders 38; çıktıdaki kırmızı test adı kuralın senaryosu)
+B132 (A ölçülmez) / B132b (K = P) / B132e (hep 770.90) / B132f (760 → 770) / B133–B133d (dört RET) → gp01; B132c (karşılık kuyruğa girer) / B132g (A'ya alınan avans) / B136b (bilgi Müşteri'yi yazar) / B139b
+(silinen iade sayılır) → gp05; B132d (ödeme kalemi azalmaz) → KD2 rastgele tohum ekleri (tohum 9'da Gider Ödemesi); B134 / B134b (düzeltme) → gp02; B135 / B135b / B135d / B135e (Karşılığını Yaz) → gp03; B135c / B136
+(devir) → gp04; B137 / B137c (S-KLDK-1) → s157, B137b (tarihsiz kabul) → KD2-8; B138 (S-KLDK-2 = B) → s158, B138b (kilit bugünden) → s162; B139 (aşan iade) → BakimKD3 SSUR1; B140 (S-K3-1 yok) → s159;
+B140b (S-K3-1 alışa da) → s137d. İlk koşuda YAŞAYAN 5 (B132c, B132g, B136b, B138b, B139b) → gp05 / s162 eklendi, ikinci koşuda hepsi öldü.
+
+### G3 (taban `t252-kc35-taban` = K-D 3 ucu ↔ bakım 15; eski kopyanın 171 senaryo dosyası — bütün elle + rastgele, eski girdi AYNEN, her dal; `kc35-arac/g3-muh.py`, iki TZ aynı)
+4 fark, **BEKLENMEYEN 0**: s148a (2 ret) + s148b (1 ret) `neden` metni (İ15-4); s152 `raporlar/devir/bilgi` yeni anahtar (İ15-2). Eski rastgele girdilerde fark YOK (aşan POS iadesi yok).
+
+### Eski kâhin kırmızısı (yeni / değişen elle tablolar + SSUR1 testi, eski kâhin `t252-kc35-taban`, iki TZ aynı; `kc35-muh-eski-kirmizi-*`)
+15 testin 11'i kırmızı, nedenleri: gp01 (336|D1 9.500 — işaret yok sayılıyor), gp02 (760 satırı yok), gp03 / gp04 (`_o_karsiligini_yaz` yok), gp05 (O1'in avansı da açık), s157 (koşulsuz Kilidi Aç reddi),
+s158 / s162 (gecikmiş 300 — küçülme), s159 (MHF3 10.000 açık), s161 ve SSUR1 (aşan iade SUS — senaryo hatası). Yeşil 4: s148a / s148b / s152 (elle tablolarında değişen alan yok — yalnız beklenen dosyası)
+ve s160 (İ15-8 zaten aynı).
+
+### SÜRÜCÜ İÇİN (bakım 15; muhasebe sürücüsüne DOKUNULMADI — eşleme ana oturumun / sürücünün işi)
+- Yeni olay alanları / olaylar: `odeme {…, gider_odemesi: true, gider_adi?}` (Ödeme formundaki "Gider Ödemesi" işareti + Gider Türü — YAPIM AŞAMASI); `duzenle {kaynak, degisiklik: {tutar | tarih | cari |
+  gider_odemesi: false}}`; `karsiligini_yaz {ad, odemeler: […], gider_adi?}` → `raporlar[ad] = {yazilan: […], yazilamayan: [{odeme, kod}]}` (kod `DONEM_KILITLI` / `DEVIR_ONCESI` / `CEK_SENET`).
+- Yeni Red kodları: `GIDER_TURU_YOK`, `GIDER_ODEMESI_MUSTERI`, `GIDER_ODEMESI_EVRAK`, `GIDER_ODEMESI_BAGLI`, `POS_IADE_ASIMI`. Cari kâhiniyle ad eşlemesi: `GIDER_ODEMESI_MUSTERI` / `_BAGLI` ↔ cari "G9";
+  `GIDER_TURU_YOK` ↔ "S-PG-1"; `POS_IADE_ASIMI` ↔ "S-SUR-1"; `DONEM_KILITLI` ↔ "kilit".
+- Yeni rapor anahtarı: devir raporu `bilgi: [{kod: "KARSILIGI_GIRILMEMIS_AVANS", cari, odeme, kalan}]` (yalnız doluysa — boşken anahtar YOK).
+- **Anlamı değişen var olan alanlar:** `KILIDI_AC_DUZELTME_FISI` artık yalnız hedef < fişin düzelttiği gün ya da tarihsiz Kilidi Aç'ta (kod aynı; `neden` metni düzelttiği günü ve üç adımı söyler — sürücü metni
+  değil kodu karşılaştırır); aşan POS iadesi (iade toplamı > tahsilat tutarı) SUS değil RET; kilitten sonra kilitli dönemdeki faturaya bağlı iade kartı küçültmez (açık faturalar / gecikmiş / kartlar). Başka alan DEĞİŞMEDİ.
+
+### Tam mutasyon ve kanıt (bakım 15 — SON HÂL; ham çıktılar `docs/kanit/2026-12-03/kc35-kanit/`, araçlar `kc35-arac/`)
+Tam mutasyon (412 mutant) dört parçada (`MUTASYON_ARALIK` 0:103 / 103:206 / 206:309 / 309:412, `MUTASYON_HIZLI=1`, `MUTASYON_PARALEL=3`; her parça ≤ 30 dk, kendi 1800 s sınırıyla, bitince commit + yedek dalı), iki TZ:
+| Parça | UTC (s, çıkış, sonuç) | İstanbul (s, çıkış, sonuç) |
+|---|---|---|
+| p1 0:103 | 320,2 · 0 · 103 / 103 öldü | 325,3 · 0 · 103 / 103 öldü |
+| p2 103:206 | 262,3 · 0 · 103 / 103 öldü | 283,8 · 0 · 103 / 103 öldü |
+| p3 206:309 | 386,6 · 0 · 103 / 103 öldü | 286,5 · 0 · 103 / 103 öldü |
+| p4 309:412 | 404,5 · **1** · 102 / 103 — YAŞAYAN **KD3-01c** | 426,0 · **1** · 102 / 103 — YAŞAYAN **KD3-01c** |
+| KD3-01c yeniden (367:368, yeni testle) | 85,1 · 0 · ÖLDÜ | 86,4 · 0 · ÖLDÜ |
+**YAŞAYAN KD3-01c — kök neden ve kapanış:** mutant KD3-1 (b)'nin "iadeler tahsilatın CH kalemini aşıyor → SUS" denetimini kapatır. Onu öldüren tek test (`BakimKD3.test_SSUR1_iade_tahsilati_asarsa_…`) İ15-9 ile RET'e
+döndü (aşan iade artık kuyruğa hiç girmez). Denetim yine ULAŞILABİLİR: şüpheli caride bağsız POS tahsilatının bir kısmı şüpheliden düşer (K3) → CH kalemi tahsilat tutarından küçük; iade tutarı aşmayıp CH kalemini
+aşarsa kâhin SUSAR. Yeni test `BakimKD3.test_SSUR1_supheliden_dusmus_tahsilatin_iadesi_ch_kalemini_asarsa_susar` (F1 1.000; şüpheliye 800; bağsız POS 1.000 → CH 200; iade 500 → SUS, iade 150 → susma yok) —
+kural DEĞİŞMEDİ (eski kâhinde de yeşil; yalnız testin dişi). Mutant iki TZ'de ÖLDÜ. Böylece tam mutasyonda yaşayan 0.
+Öbür koşular (iki TZ, çıkış ve sayı): test_model 307 / 307 (527dc2e, ilk düzeltme sonrası) → 309 / 309 (6974d26) → **310 / 310** (a7970dc, yeni test); yeni mutantlar B132–B140b 29 / 29 ÖLDÜ (221,6 s / 210,5 s);
+G3 171 senaryo BEKLENMEYEN 0 (27,8 s / 29,1 s); eski kâhin kırmızısı 15 testin 11'i kırmızı (çıkış 1, beklenen nedenlerle — yukarıda). İki TZ çıktıları aynı.
+
+### KULLANICIYA SORULMALI (kc35 — cari bakım 35 + muhasebe bakım 15; SON HÂL, TEK liste; kâhinler bu durumlarda SUSAR ya da kararın bugünkü okumasını AYNEN tutar — kodlanmadı)
+Önceki bakımlarda sorulanlar YİNELENMEDİ (muhasebe K-D 3 KS 1 / KS 2 — POS iadesinin kilitli tahsilattaki iki okumalı yerleri — cari Y35-10 (c)'de yalnız SUS olarak; soru o bakımda). "Yaygın programlarda nasıl": hiçbir
+maddede Mikro / Netsis / Logo / AKINSOFT belgesi OKUNMADI → dayanak yazılmadı.
+
+**KS35-1 — S-KLDK-2 (b): kilitten sonra kilitli dönemdeki faturaya bağlı iade yazıldıktan SONRA kilit kaldırılır (ya da asıl faturayı açacak biçimde geri alınır) (UÇ).**
+Bugün: muhasebe kâhini kâhinin MEVCUT kuralını (Y11 / EK-2B 28 "kilit kaldırılınca kural o dönem için kalkar") uygular → küçülme kurulur (s162 g2); cari kâhini SUSAR (§47 Y35-13 (b), d80). İki kâhin bu sınıfta ayrı;
+karar hiçbirini söylemiyor.
+En küçük örnek (s162 / d80): SKF 01.12 900 · 02.12 Mevcut Borç kartı 600 (3 × 200; ilk vade 01.02.2027) · 10.12 bağsız tahsilat 300 · kilit 31.12 · 05.01 SKF2 300 · 10.01 SKF'ye bağlı iade 300 · (sonra) kilit kaldırılır;
+15.01'de bakılır.
+- **A — kilit kalkınca kural da kalkar (iade kilitsiz yazılmış gibi; S234 küçülmesi kurulur):** SKF2 300 AÇIK, gecikmiş 300; kart iade kadar küçülür (S234 / karar (4)); bakiye 600.
+- **B — iadenin yazıldığı andaki karar kalıcı (küçülme hiç kurulmaz):** SKF2 kapalı, gecikmiş 0; kart 600 (ödenen 0 / kalan 600); bakiye 600.
+- **C — Uç durum böyle kalsın (BİLİNEN SINIR):** muhasebe A, cari SUS; teslim notuna.
+- ÖNERİ: **A** — kilidin kaldırılmasının kâhinlerde zaten yerleşik anlamı "kural o dönem için kalkar" (Y11 / EK-2B 28); S-KLDK-2'nin gerekçesi kilitli dönemin korunması, kilit yoksa korunacak dönem yok. A seçilirse cari
+  kâhini muhasebeyle aynı sayıyı verir (Y35-13 (b) SUS'u kalkar — d71 k2 ve d80).
+
+**KS35-2 — S-KLDK-2 (c): kilitten sonra yazılan iade, kilitli dönemdeki TAKSİTLİ faturanın KENDİ kartını küçültecekse (S234 "fatura" planı).**
+Kararın örneği Mevcut Borç kartıydı; taksitli faturanın kendi kartında "L itibarıyla açık kısmı kapatır" sözünün okunuşu kararda yok. Bugün: muhasebe kâhini aynı kuralı uygular (küçülme yok); cari kâhini SUSAR (Y35-13 (c)).
+En küçük örnek: SKF 01.12 900, kendi kartı 3 × 300 (vade 01.02 / 01.03 / 01.04.2027) · 10.12 tahsilat 300 (taksit 1) · kilit 31.12 · 10.01 SKF'ye bağlı iade 300.
+- **A — kural aynen (küçülme yok; iade L itibarıyla açık kısmı en eski taksitten kapatır):** kart toplam 900, taksit 1 ve 2 ödenmiş, taksit 3 300 açık (vade 01.04); bakiye 300.
+- **B — taksitli faturanın kendi kartı istisna (bugünkü S234 küçülmesi):** kart toplam 600'e iner, taksit 1 ödenmiş, kalan 300 (S234'ün küçülme sırasıyla son taksit düşer; açık taksit 01.03); bakiye 300.
+  Sayılar ELLE (cari kâhini bu sınıfta SUSAR).
+- **C — Uç durum böyle kalsın (BİLİNEN SINIR).**
+- ÖNERİ: **A** — kararın gerekçesi (kilitli dönemdeki fatura değişmez) faturanın kartı için de aynı; muhasebe kâhini bunu zaten uyguluyor. Bakiye iki okumada aynı, fark kartın toplamı ve açık taksitin VADESİ (gecikmiş / takvim).
+
+**KS35-3 — Y35-9 (a) / İ15-1 (d): Müşteri türlü caride sonradan "Karşılığını Yaz" (UÇ).**
+G9 işareti Müşteri'de reddeder; sonradan yazmanın Müşteri'de olup olmadığı kararda yok. İki kâhin SUSAR.
+En küçük örnek: Müşteri C1'e 05.11 bağsız ödeme 500 (iade bedeli) → "Tahsil Edilecek Borç" 500; C1'in bu ödemesi için Karşılığını Yaz.
+- **A — yazılamaz (yazılamayanlar listesinde "Müşteri carisi"):** bakiye C1'den 500 alacak; kalem açık (takvim / gecikmiş / hatırlatmada görünür); gider yok.
+- **B — yazılır:** 500 gider (770.90 ya da seçilen tür), C1 bakiyesi 0, kalem yok.
+- **C — Uç durum böyle kalsın (BİLİNEN SINIR).**
+- ÖNERİ: **A** — G9 ile tutarlı (Müşteri'ye ödeme genellikle iade bedelidir, gider değildir; Gider Ödemesi yalnız Tedarikçi / Diğer).
+
+**KS35-4 — Y35-9 (b) / İ15-1 (d): Gider Ödemesi'nin Düzenle ile CARİSİ değiştirilirken A > 0 (ödemenin bir kısmı eski carinin açık borcunu kapatıyordu) (UÇ).**
+G6 "A kayıtta sabit" yalnız tutar düzeltmesini söylüyor; cari değişince A'nın yeni caride ne olacağı kararda yok. İki kâhin SUSAR.
+En küçük örnek: T1 alış 01.10 3.000 · 16.10 T1'e Gider Ödemesi 12.000 (A 3.000, K 9.000) · Düzenle: cari T1 → T2 (T2'de açık borç yok).
+- **A — A yeni caride yeniden ölçülür:** A' = 0, K' = 12.000 → T1'in alışı 3.000 yeniden AÇIK (T1'e borç 3.000), T2 bakiyesi 0, gider 12.000.
+- **B — A sabit kalır (3.000 yeni caride bağsız ödeme):** T1'in alışı 3.000 açık, T2'de Verilen Avans 3.000 (karşılığı girilmemiş), gider 9.000.
+- **C — Uç durum böyle kalsın (BİLİNEN SINIR).**
+- ÖNERİ: **A** — yeni carinin borcu olmayan bir alışı kapatıyor gibi görünmesi ve hayalet avans doğması engellenir; gider = ödenen tutar − yeni carinin açık borcu (G2'nin kuralı yeni caride).
+
+**KS35-5 — Y35-9 (c) / İ15-1 (d): Şüpheli Alacak kaydı olan caride Gider Ödemesi / Karşılığını Yaz (UÇ).**
+S168 / S130 (şüpheli payı) ile Gider Ödemesi'nin A'sı kararda bağlanmamış. İki kâhin SUSAR.
+En küçük örnek: Diğer türlü D1'de 01.09 satış 1.000, 01.11 Şüpheli Alacak kaydı 1.000 · 16.11 D1'e Gider Ödemesi 500.
+- **A — engellenir (RET; "Şüpheli alacağı olan cariye Gider Ödemesi yapılamaz — önce şüpheli kaydı kapatın"):** sayılar değişmez.
+- **B — bugünkü kural (A yalnız "ödenecek" kalemler; şüpheli pay A'ya girmez):** A 0, K 500 → 500 gider; şüpheli 1.000 aynen; bakiye 1.000.
+- **C — Uç durum böyle kalsın (BİLİNEN SINIR).**
+- ÖNERİ: **B** — şüpheli alacak cari "alacak" tarafıdır, Gider Ödemesi "ödenecek" tarafını ölçer; birbirine dokunmaz (A'nın tanımı G2'de zaten "ödenecek" kalemler). (Uç: C de kabul edilebilir.)
+
+**KS35-6 — S-K3-1'in SİMETRİĞİ: kilitten sonra yazılan Mahsup Et'in ALIŞ faturası kilit anında bağsız kapanmışsa (UÇ).**
+Karar S-K3-1 = A satış tarafını söylüyor; alış tarafı kararda yok. Bugün: muhasebe kâhini alış tarafında karar (3)'ü AYNEN tutar (s137d); cari kâhininde bu sınıfta senaryo yok.
+En küçük örnek (s137d): S1 satış 05.12 400 (vade 20.12) · A1 alış 10.12 150 (bağsız S1'in 150'sini kapatır) · kilit 31.12 · S2 satış 10.01 300 (vade 30.01) · 17.01 Mahsup Et S2 ↔ A1 150; 01.02'de bakılır.
+- **A — satış tarafıyla simetrik (alışın kesilen 150'si bağsız ödeme gibi en eski açık ödenecek kaleme; yoksa Verilen Avans):** açık kalemler S1 250, S2 150, Verilen Avans 150 (17.01); faturalardan gecikmiş 400; bakiye 550
+  (mahsup aynı caride bakiyeyi değiştirmez). Sayılar ELLE (kâhinde kodlanmadı). Not: kâhinde denendiğinde devirli = devirsiz değişmezi bozuldu (devirli dosyada A1 arşivde — kesilen kısmın kuralı devirde de yazılmalı; satış tarafının devirli hâli de DENENMEYEN).
+- **B — karar (3) aynen (kilitte kapanmış alış yerinde; mahsup S2'yi kapatamaz):** S1 250, S2 300 açık; gecikmiş 550; bakiye 550.
+- **C — Uç durum böyle kalsın (BİLİNEN SINIR).**
+- ÖNERİ: **A** — kullanıcının S-K3-1 = A kararının gerekçesi yöne bağlı değil; ama A seçilirse devirli dosya için (arşivdeki belgenin kesilen kısmı) ayrı kural gerekir — o yüzden kod iki yönde birlikte ve devir senaryosuyla.
+
+### BAŞ MİMAR KARARI GEREKİYOR (kc35 — iki kâhin ortak)
+- **BM35-1 — kilit sınırının ölçüm anı:** muhasebe kâhini bağın / iadenin / Mahsup Et'in YAZILDIĞI andaki kilidi kullanır (S19 A — README bakım 3 Y11 / Y12); cari kâhini KONTROL anındaki kilit zincirini
+  (S-T4-1-K = A, Y34-6, Y35-12). İkisi de kullanıcı kararı; "kilitten ÖNCE yazılıp sonra kilitlenen > L bağ" sınıfında iki kâhin farklı sayı verir. Bu bakımda dokunulmadı (KS35-1 bu ayrımın bir yüzü).
+- **BM35-2 — değerlendir (soru değil):** cari Y35-2 (A'nın ölçüsü: borç tarafı kuyruğunun ödeme günü sonundaki görüntüsü, adımın anında bir kez), Y35-3 (çift = net ödeme; Kasa brüt), Y35-4 (karşılık kimliği `<ödeme>:k`),
+  Y35-7 NETLEŞME (etiket yalnız Tedarikçi / Diğer carinin Ödeme avansında), Y35-10 (a) (`yol: "pos"` dil eki); muhasebe İ15-1 (b) (A'ya tahsilat kaynaklı alınan avans girmez — gp05), İ15-1 (e) (üreticide Devri
+  Yenile carisine K sonrası işaretli ödeme yazılmaz — devir eşinin anlatamadığı yazılış sırası), İ15-7 (S-K3-1 yalnız satış yönüne).
+
+### SONRAKİ SÜRÜME (2.5.1 / 20.11 kuralı — programı ve kullanıcıyı etkilemez; yeni tur açmaz)
+- Muhasebe rastgele üreticisine Karşılığını Yaz, Gider Ödemesi Düzenle ve aşan POS iadesi adımları (bu bakımda yalnız elle tablolarda ve mutantlarla).
+- Cari üretici devir üretmez → Gider Ödemesi'nin devir yolu (Y35-8) cari kâhininde yalnız muhasebe tarafında (gp04 / gp05).
+- Muhasebe üreticisinde Devri Yenile carisine K sonrası Gider Ödemesi (İ15-1 (e)) — devirsiz eşin yazılış sırası sorunu çözülünce açılabilir.
+- G3 sınıflayıcıları (`kc35-arac/g3-*.py`) kural adına / metin parçasına bakar; ileride ortak bir "bilinen fark" kayıt biçimi.
+
+### DENENMEYEN (kc35)
+- S-PG-2 Gider Raporu (Türüne Göre) — iki kâhinde rapor yok (İ15-3).
+- S-SUR7-1 (Excel / Sheets kartının ödenmiş kısmı) — cari kâhininde kart dilde yok (1.7); muhasebe zaten KD2-4 (İ15-5).
+- S-GRT-1 (Grup Bazında Tahsilat) — cari kâhininde rapor yok; kural metni Y35-14'te.
+- Y35-8: Gider Ödemesi'nin devri cari kâhininde (dilde devir yok); muhasebede gp04 / gp05.
+- Zil grubu "Karşılığı Girilmedi" (kâhinde zil çıktısı yok); mobil kanal (aynı adım).
+- Cari kâhininde POS iadesinin SİLİNMESİ (dilde `tahsilat_iade` silme yolu yok; muhasebede gp05).
+- Devirli dosyada S-K3-1 (arşivde kalan satışın K sonrası Mahsup Et'i) ve KS35-6'nın devirli hâli.
+- Y35-9 (ç): net görünümde Karşılığını Yaz'ın "kalan"ı (ayrışan senaryo kurulmadı).
+- Cari kâhininde S-KLDK-2 ile kilidin İLERİ alınması (muhasebede s162 (1)); cari d80 yalnız kaldırma.
+- Çek / senetle ödemede Gider Ödemesi işaretinin "kutu görünmez" hâli (S-PG-4) cari kâhininde (çek / senet ödemesi dilde yok); muhasebede RET `GIDER_ODEMESI_EVRAK` / `CEK_SENET`.

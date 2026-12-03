@@ -51,7 +51,7 @@
   "k1:projeksiyon:hareket:s11o": "yok",
   "k1:cari:S11:acikToplam": -20000,
   "k1:cari:S11:acikEsitBakiye": false,
-  "k1:takvim:hareket:s12o": {"amount": 25000, "dueDate": "2026-03-01", "direction": "in", "label": "Tahsil Edilecek Borç", "state": "overdue", "days": -106, "cari": "S12", "person": "Sk Oniki"},
+  "k1:takvim:hareket:s12o": {"amount": 25000, "dueDate": "2026-03-01", "direction": "in", "label": "Verilen Avans (Karşılığı Girilmedi)", "state": "overdue", "days": -106, "cari": "S12", "person": "Sk Oniki"},
   "k1:vadeTakip:hareket:s12o": {"amount": 25000, "date": "2026-03-01", "direction": "in"},
   "k1:projeksiyon:hareket:s12o": {"amount": 25000, "date": "2026-03-01", "direction": "in"},
   "k1:cari:S12:gecikmis": 25000,

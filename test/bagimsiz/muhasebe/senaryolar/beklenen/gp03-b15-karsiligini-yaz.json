@@ -1,0 +1,141 @@
+{
+ "ad": "gp03-b15-karsiligini-yaz",
+ "dallar": {
+  "A": {
+   "acilis_olabilir": [],
+   "degismezler": {
+    "canli": {
+     "aktif_pasif": [],
+     "buyuk_defter_mizan": [],
+     "gt_bilanco_kar": [],
+     "kasa_acilis_ilk": [],
+     "kdv_mahsup": [],
+     "madde_dengesi": [],
+     "mizan_dengesi": [],
+     "modul_defter": [],
+     "s127_tek_yazim": [],
+     "tahmini_aylik_toplam": [],
+     "tyk": []
+    }
+   },
+   "devirler": [],
+   "raporlar": {
+    "ak1": [],
+    "ky1": {
+     "yazilamayan": [
+      {
+       "kod": "DONEM_KILITLI",
+       "odeme": "O1"
+      }
+     ],
+     "yazilan": []
+    },
+    "ky2": {
+     "yazilamayan": [],
+     "yazilan": [
+      "O1"
+     ]
+    },
+    "ky3": {
+     "yazilamayan": [
+      {
+       "kod": "CEK_SENET",
+       "odeme": "O3"
+      }
+     ],
+     "yazilan": [
+      "O2"
+     ]
+    },
+    "mz": {
+     "ana": {
+      "102": {
+       "alacak": 1800000,
+       "bakiye": -1800000,
+       "borc": 0,
+       "devir": 0
+      },
+      "103": {
+       "alacak": 200000,
+       "bakiye": -200000,
+       "borc": 0,
+       "devir": 0
+      },
+      "320": {
+       "alacak": 900000,
+       "bakiye": 200000,
+       "borc": 1100000,
+       "devir": 0
+      },
+      "336": {
+       "alacak": 900000,
+       "bakiye": 0,
+       "borc": 900000,
+       "devir": 0
+      },
+      "770": {
+       "alacak": 0,
+       "bakiye": 1800000,
+       "borc": 1800000,
+       "devir": 0
+      }
+     },
+     "bas": "2026-01-01",
+     "satirlar": {
+      "102.B1": {
+       "alacak": 1800000,
+       "bakiye": -1800000,
+       "borc": 0,
+       "devir": 0
+      },
+      "103": {
+       "alacak": 200000,
+       "bakiye": -200000,
+       "borc": 0,
+       "devir": 0
+      },
+      "320|T1": {
+       "alacak": 0,
+       "bakiye": 200000,
+       "borc": 200000,
+       "devir": 0
+      },
+      "320|T2": {
+       "alacak": 900000,
+       "bakiye": 0,
+       "borc": 900000,
+       "devir": 0
+      },
+      "336|D1": {
+       "alacak": 900000,
+       "bakiye": 0,
+       "borc": 900000,
+       "devir": 0
+      },
+      "770": {
+       "alacak": 0,
+       "bakiye": 1300000,
+       "borc": 1300000,
+       "devir": 0
+      },
+      "770.90": {
+       "alacak": 0,
+       "bakiye": 500000,
+       "borc": 500000,
+       "devir": 0
+      }
+     },
+     "son": "2026-12-31",
+     "toplam": {
+      "alacak": 3800000,
+      "bakiye": 0,
+      "borc": 3800000,
+      "devir": 0
+     }
+    }
+   },
+   "redler": []
+  }
+ },
+ "dil": "muhasebe-kahin/1"
+}

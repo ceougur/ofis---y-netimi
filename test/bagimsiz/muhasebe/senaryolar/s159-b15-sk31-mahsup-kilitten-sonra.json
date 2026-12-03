@@ -1,0 +1,166 @@
+{
+ "aciklama": "Bakım 15 İ15-7: S-K3-1 = A — kilitten sonra yazılan Mahsup Et'in satış tarafı (kilit anında kapanmış fatura) bağsız gibi en eski açık alacağa.",
+ "ad": "s159-b15-sk31-mahsup-kilitten-sonra",
+ "bankalar": {
+  "B1": {
+   "ad": "Ziraat Vadesiz"
+  },
+  "B2": {
+   "ad": "İş Bankası Ticari"
+  }
+ },
+ "cariler": {
+  "C1": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C2": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C3": {
+   "ad": "Kaya Market",
+   "tur": "musteri"
+  },
+  "D1": {
+   "ad": "Ali Veli",
+   "tur": "diger"
+  },
+  "T1": {
+   "ad": "Demir Ltd",
+   "tur": "tedarikci"
+  },
+  "T2": {
+   "ad": "Ofis Kira",
+   "tur": "tedarikci"
+  }
+ },
+ "dallar": [],
+ "defter_turu": "bilanco",
+ "dil": "muhasebe-kahin/1",
+ "elle": {
+  "A": {
+   "af": [],
+   "g/gecikmis": 0,
+   "mz/satirlar/120|C1/bakiye": 1000000,
+   "redler": []
+  }
+ },
+ "kapsam": [
+  "S-K3-1",
+  "S-T4-1",
+  "karar (3)",
+  "S19"
+ ],
+ "kartlar": {
+  "KK1": {
+   "ad": "Şirket Kartı"
+  }
+ },
+ "krediler": {
+  "KR1": {
+   "ad": "Ticari Kredi",
+   "banka": "B1"
+  }
+ },
+ "olaylar": [
+  {
+   "K": 0,
+   "M": 1000000,
+   "cari": "C1",
+   "id": "MHF1",
+   "tarih": "2026-11-01",
+   "tur": "satis_faturasi"
+  },
+  {
+   "banka": "B1",
+   "cari": "C1",
+   "tarih": "2026-11-20",
+   "tur": "tahsilat",
+   "tutar": 1000000,
+   "yol": "havale"
+  },
+  {
+   "cari": "C1",
+   "id": "BY",
+   "tarih": "2026-12-05",
+   "tur": "borc_yaz",
+   "tutar": 1000000,
+   "vade": "2027-03-31"
+  },
+  {
+   "tarih": "2026-12-31",
+   "tur": "donem_kilitle"
+  },
+  {
+   "K": 0,
+   "M": 1000000,
+   "cari": "C1",
+   "id": "MHF3",
+   "tarih": "2027-01-05",
+   "tur": "satis_faturasi"
+  },
+  {
+   "K": 0,
+   "M": 1000000,
+   "cari": "C1",
+   "fatura_turu": "gider",
+   "gider_turu": "genel",
+   "id": "MHA",
+   "tarih": "2027-01-06",
+   "tur": "alis_faturasi"
+  },
+  {
+   "fatura1": "MHF1",
+   "fatura2": "MHA",
+   "tarih": "2027-01-07",
+   "tur": "mahsup",
+   "tutar": 1000000
+  },
+  {
+   "ad": "af",
+   "cari": "C1",
+   "rapor": "acik_faturalar",
+   "tarih": "2027-01-15",
+   "tur": "rapor"
+  },
+  {
+   "ad": "g",
+   "cari": "C1",
+   "rapor": "gecikmis",
+   "tarih": "2027-01-15",
+   "tur": "rapor"
+  },
+  {
+   "ad": "mz",
+   "bas": "2026-01-01",
+   "rapor": "mizan",
+   "son": "2027-12-31",
+   "tur": "rapor"
+  }
+ ],
+ "poslar": {
+  "POS1": {
+   "ad": "Ziraat POS",
+   "banka": "B1"
+  }
+ },
+ "urunler": {
+  "U1": {
+   "ad": "Kalem",
+   "alis_fiyati": 1000,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U2": {
+   "ad": "Defter",
+   "alis_fiyati": 2500,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U3": {
+   "ad": "Silgi",
+   "birim": "Adet"
+  }
+ }
+}

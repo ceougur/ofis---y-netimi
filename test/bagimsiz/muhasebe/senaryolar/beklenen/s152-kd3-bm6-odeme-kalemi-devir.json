@@ -179,6 +179,14 @@
       "320|T2": 30000,
       "591": 20000
      },
+     "bilgi": [
+      {
+       "cari": "T2",
+       "kalan": 30000,
+       "kod": "KARSILIGI_GIRILMEMIS_AVANS",
+       "odeme": "OD1"
+      }
+     ],
      "degismezler": {
       "arsiv_153_dss": [],
       "arsiv_6_7_sifir": [],
