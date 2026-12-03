@@ -6,7 +6,7 @@
 import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, statfsSync } from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
-import { DEVIR_TABLE_CLASSES } from "./plan-reader.mjs";
+import { DEVIR_TABLE_CLASSES, PLAN_IMPORT_DAY } from "./plan-reader.mjs";
 import { ARCHIVE_MARK_KEY, DEVIR_YEARS_KEY, devirYearsOfSetting } from "./archives.mjs";
 import { pruneVouchersThrough } from "../ledger-vouchers.mjs";
 import { pruneThrough } from "../ledger-snapshots.mjs";
@@ -208,7 +208,7 @@ export function pruneArchive(store, K) {
     ));
   }
   for (const table of ["payments", "cash_entries", "account_entries", "stock_moves", "plan_entries", "fin_events", "vat_offsets", "invoice_offsets", "vat_openings"]) del(table, `DELETE FROM ${table} WHERE date > ?`, K);
-  del("plan_imports", "DELETE FROM plan_imports WHERE substr(created_at, 1, 10) > ?", K);
+  del("plan_imports", `DELETE FROM plan_imports WHERE ${PLAN_IMPORT_DAY} > ?`, K);
   if (has(store, "ledger_vouchers")) {
     const pruned = pruneVouchersThrough(store, K, { keep: "through" });
     out.ledger_vouchers = pruned.ledger_vouchers;
@@ -328,7 +328,7 @@ export function pruneNewYear(store, K, plan) {
   del("invoices", "DELETE FROM invoices WHERE issue_date <= ?", K);
   del("bank_lines", "DELETE FROM bank_lines WHERE event_id IN (SELECT id FROM fin_events WHERE date <= ?)", K);
   for (const table of ["payments", "cash_entries", "account_entries", "stock_moves", "plan_entries", "fin_events", "vat_offsets", "invoice_offsets", "vat_openings"]) del(table, `DELETE FROM ${table} WHERE date <= ?`, K);
-  del("plan_imports", "DELETE FROM plan_imports WHERE substr(created_at, 1, 10) <= ?", K);
+  del("plan_imports", `DELETE FROM plan_imports WHERE ${PLAN_IMPORT_DAY} <= ?`, K);
   if (has(store, "ledger_vouchers")) {
     const pruned = pruneVouchersThrough(store, K, { keep: "after" });
     out.ledger_vouchers = pruned.ledger_vouchers;
