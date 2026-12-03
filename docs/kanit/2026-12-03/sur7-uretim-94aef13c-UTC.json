@@ -1,0 +1,32 @@
+{
+  "ad": "sur7-uretim-94aef13c-UTC",
+  "komut": "python3 -I -B test/bagimsiz/muhasebe-surucu/devir_uretim7.py --kok /home/user/ofis---y-netimi/.claude/worktrees/agent-a043f1e9b45a552f7 --cikti /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/sur7d/uretim-94aef13c --program /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/sur7d/eski-94aef13c --tz UTC",
+  "commit": "c818548c0a28f6249a6081c118e49b71ccf1d856",
+  "dal": "worktree-agent-a043f1e9b45a552f7",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T00:13:32.145Z",
+  "sure_sn": 11.5,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 7,
+    "gecen": 7,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/sur7d/kanit/2026-12-03/sur7-uretim-94aef13c-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a043f1e9b45a552f7",
+  "ham_cikti_sha256": "4e9d676e17a24be56a2b904f5ae4af4abd1f6320661a9eaf5637e95438663bf3",
+  "ham_cikti_bayt": 2025
+}
