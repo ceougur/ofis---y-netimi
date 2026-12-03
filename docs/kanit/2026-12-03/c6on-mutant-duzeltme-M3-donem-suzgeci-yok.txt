@@ -1,0 +1,1301 @@
+TAP version 13
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.2 Ç6-ÖN BULGU-1 — kilit fişin yılından önceye geri çekilmiş (2.5.1 verisi): Gelir Tablosu'nun nedeni KALAN ile
+    # Subtest: kasa: KALAN ≠ 0 — fişi içeren Gelir Tablosu'nda neden KALAN tutarla (Bilanço ve Yönetim ile aynı), dönem dışı ve tutarlar AYNEN
+    not ok 1 - kasa: KALAN ≠ 0 — fişi içeren Gelir Tablosu'nda neden KALAN tutarla (Bilanço ve Yönetim ile aynı), dönem dışı ve tutarlar AYNEN
+      ---
+      duration_ms: 5146.193493
+      type: 'test'
+      location: '/dev/shm/c6on-x/mut/test/c6on-bulgu1.test.mjs:69:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        kasa gt26c: fişin dönemi dışı — yanıt (neden dahil) 2.5.1 ile AYNEN
+        + actual - expected
+        ... Skipped lines
+        
+          {
+            bilgiAmacli: true,
+            bookType: 'unset',
+            entryCount: 1,
+            footnotes: [
+        ...
+              {
+        +       aciklama: "Kilitli dönemin donmuş defteri ile güncel kural arasındaki farkın Kural Farkı Düzeltme Fişi'yle kapanmamış kısmı aşağıdadır (Yönetim › Sistem › Kural Farkı Düzeltme); tablo donmuş defterdendir.",
+        +       ayrinti: [
+        +         '770: 300,00 TL',
+        +         '770 (770.90): −300,00 TL'
+        +       ],
+        +       baslik: 'Kural Değişikliği Farkı',
+        +       kod: 'kural-farki'
+        +     },
+        +     {
+                aciklama: 'Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır.',
+                baslik: 'Bilgi Amaçlı',
+                kod: 'bilgi-amacli'
+              }
+            ],
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        from: '2026-08-01'
+        to: '2026-10-20'
+        bookType: 'unset'
+        bilgiAmacli: true
+        entryCount: 1
+        items:
+          0:
+            kod: 'A'
+            ad: 'Brüt Satışlar'
+            gelir: true
+            tutarMinor: 0
+            hesaplar:
+          1:
+            kod: 'B'
+            ad: 'Satış İndirimleri (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          2:
+            kod: 'D'
+            ad: 'Satışların Maliyeti (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          3:
+            kod: 'E'
+            ad: 'Faaliyet Giderleri (−)'
+            gelir: false
+            tutarMinor: 15000
+            hesaplar:
+              0:
+                hesap: '632'
+                ad: 'Genel Yönetim Giderleri'
+                tutarMinor: 15000
+                altlar:
+                  0:
+                    hesap: '770.90'
+                    ad: 'Sınıflandırılmamış Kasa / Banka Giderleri'
+                    tutarMinor: 15000
+          4:
+            kod: 'F'
+            ad: 'Diğer Faaliyetlerden Olağan Gelir ve Kârlar'
+            gelir: true
+            tutarMinor: 0
+            hesaplar:
+          5:
+            kod: 'G'
+            ad: 'Diğer Faaliyetlerden Olağan Gider ve Zararlar (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          6:
+            kod: 'H'
+            ad: 'Finansman Giderleri (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          7:
+            kod: 'I'
+            ad: 'Olağandışı Gelir ve Kârlar'
+            gelir: true
+            tutarMinor: 0
+            hesaplar:
+          8:
+            kod: 'J'
+            ad: 'Olağandışı Gider ve Zararlar (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          9:
+            kod: 'K'
+            ad: 'Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+            aciklama: 'Program dönem kârı vergi karşılığı ayırmaz; Dönem Net Kârı vergi öncesidir.'
+        subtotals:
+          netSatislar: 0
+          brutSatisKari: 0
+          faaliyetKari: -15000
+          olaganKar: -15000
+          donemKari: -15000
+          donemNetKari: -15000
+        smm:
+          estimated: false
+          posted: false
+          minor: 0
+          dssPrevMinor: 0
+          dssMinor: 0
+          stockFlowMinor: 0
+          stockMovesMinor: 0
+          differenceMinor: 0
+        kesinDegil:
+          0:
+            kod: 'bilgi-amacli'
+            baslik: 'Bilgi Amaçlı'
+            aciklama: 'Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır.'
+        footnotes:
+          0:
+            kod: 'yasal-degil'
+            metin: 'Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir.'
+          1:
+            kod: 'donem-sonu'
+            metin: 'Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz.'
+          2:
+            kod: 'kasa-banka-gider'
+            metin: "Kasa ve banka 'Diğer Gider' çıkışları (150,00 TL) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir."
+            tutarMinor: 15000
+          3:
+            kod: 'siniflandirilmamis'
+            metin: 'Faturasız / sınıflandırılmamış gelir 0,00 TL, gider 150,00 TL (.90 alt hesaplar).'
+            gelirMinor: 0
+            giderMinor: 15000
+        warnings:
+      actual:
+        from: '2026-08-01'
+        to: '2026-10-20'
+        bookType: 'unset'
+        bilgiAmacli: true
+        entryCount: 1
+        items:
+          0:
+            kod: 'A'
+            ad: 'Brüt Satışlar'
+            gelir: true
+            tutarMinor: 0
+            hesaplar:
+          1:
+            kod: 'B'
+            ad: 'Satış İndirimleri (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          2:
+            kod: 'D'
+            ad: 'Satışların Maliyeti (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          3:
+            kod: 'E'
+            ad: 'Faaliyet Giderleri (−)'
+            gelir: false
+            tutarMinor: 15000
+            hesaplar:
+              0:
+                hesap: '632'
+                ad: 'Genel Yönetim Giderleri'
+                tutarMinor: 15000
+                altlar:
+                  0:
+                    hesap: '770.90'
+                    ad: 'Sınıflandırılmamış Kasa / Banka Giderleri'
+                    tutarMinor: 15000
+          4:
+            kod: 'F'
+            ad: 'Diğer Faaliyetlerden Olağan Gelir ve Kârlar'
+            gelir: true
+            tutarMinor: 0
+            hesaplar:
+          5:
+            kod: 'G'
+            ad: 'Diğer Faaliyetlerden Olağan Gider ve Zararlar (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          6:
+            kod: 'H'
+            ad: 'Finansman Giderleri (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          7:
+            kod: 'I'
+            ad: 'Olağandışı Gelir ve Kârlar'
+            gelir: true
+            tutarMinor: 0
+            hesaplar:
+          8:
+            kod: 'J'
+            ad: 'Olağandışı Gider ve Zararlar (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          9:
+            kod: 'K'
+            ad: 'Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+            aciklama: 'Program dönem kârı vergi karşılığı ayırmaz; Dönem Net Kârı vergi öncesidir.'
+        subtotals:
+          netSatislar: 0
+          brutSatisKari: 0
+          faaliyetKari: -15000
+          olaganKar: -15000
+          donemKari: -15000
+          donemNetKari: -15000
+        smm:
+          estimated: false
+          posted: false
+          minor: 0
+          dssPrevMinor: 0
+          dssMinor: 0
+          stockFlowMinor: 0
+          stockMovesMinor: 0
+          differenceMinor: 0
+        kesinDegil:
+          0:
+            kod: 'kural-farki'
+            baslik: 'Kural Değişikliği Farkı'
+            aciklama: "Kilitli dönemin donmuş defteri ile güncel kural arasındaki farkın Kural Farkı Düzeltme Fişi'yle kapanmamış kısmı aşağıdadır (Yönetim › Sistem › Kural Farkı Düzeltme); tablo donmuş defterdendir."
+            ayrinti:
+              0: '770: 300,00 TL'
+              1: '770 (770.90): −300,00 TL'
+          1:
+            kod: 'bilgi-amacli'
+            baslik: 'Bilgi Amaçlı'
+            aciklama: 'Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır.'
+        footnotes:
+          0:
+            kod: 'yasal-degil'
+            metin: 'Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir.'
+          1:
+            kod: 'donem-sonu'
+            metin: 'Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz.'
+          2:
+            kod: 'kasa-banka-gider'
+            metin: "Kasa ve banka 'Diğer Gider' çıkışları (150,00 TL) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir."
+            tutarMinor: 15000
+          3:
+            kod: 'siniflandirilmamis'
+            metin: 'Faturasız / sınıflandırılmamış gelir 0,00 TL, gider 150,00 TL (.90 alt hesaplar).'
+            gelirMinor: 0
+            giderMinor: 15000
+        warnings:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/c6on-x/mut/test/c6on-bulgu1.test.mjs:92:60)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kasa: iki etkin fiş — t = 20.10.2026 KALAN = 0 (neden yok, ham neden yokken bilgi de yok); t = 30.06.2026 yalnız ikinci fiş yazılmış → neden aynı t'deki Bilanço'nun KALAN'ı
+    ok 2 - kasa: iki etkin fiş — t = 20.10.2026 KALAN = 0 (neden yok, ham neden yokken bilgi de yok); t = 30.06.2026 yalnız ikinci fiş yazılmış → neden aynı t'deki Bilanço'nun KALAN'ı
+      ---
+      duration_ms: 4464.778861
+      type: 'test'
+      ...
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kasa: KOMŞU — kilit kaldırılmış + etkin fiş (2.5.1 verisi): BUGÜNKÜ yanıt ölçülür (kodlanmadı — KULLANICIYA SORULMALI); yeni kodda bu durum kurulamaz (409)
+    ok 3 - kasa: KOMŞU — kilit kaldırılmış + etkin fiş (2.5.1 verisi): BUGÜNKÜ yanıt ölçülür (kodlanmadı — KULLANICIYA SORULMALI); yeni kodda bu durum kurulamaz (409)
+      ---
+      duration_ms: 3979.844732
+      type: 'test'
+      ...
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: pos: KALAN ≠ 0 — fişi içeren Gelir Tablosu'nda neden KALAN tutarla (Bilanço ve Yönetim ile aynı), dönem dışı ve tutarlar AYNEN
+    not ok 4 - pos: KALAN ≠ 0 — fişi içeren Gelir Tablosu'nda neden KALAN tutarla (Bilanço ve Yönetim ile aynı), dönem dışı ve tutarlar AYNEN
+      ---
+      duration_ms: 4545.282414
+      type: 'test'
+      location: '/dev/shm/c6on-x/mut/test/c6on-bulgu1.test.mjs:69:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        pos gt26c: fişin dönemi dışı — yanıt (neden dahil) 2.5.1 ile AYNEN
+        + actual - expected
+        ... Skipped lines
+        
+          {
+            bilgiAmacli: true,
+            bookType: 'unset',
+            entryCount: 0,
+            footnotes: [
+        ...
+              {
+        +       aciklama: "Kilitli dönemin donmuş defteri ile güncel kural arasındaki farkın Kural Farkı Düzeltme Fişi'yle kapanmamış kısmı aşağıdadır (Yönetim › Sistem › Kural Farkı Düzeltme); tablo donmuş defterdendir.",
+        +       ayrinti: [
+        +         '602: −1.000,00 TL',
+        +         '602 (602.90): 1.000,00 TL'
+        +       ],
+        +       baslik: 'Kural Değişikliği Farkı',
+        +       kod: 'kural-farki'
+        +     },
+        +     {
+                aciklama: 'Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır.',
+                baslik: 'Bilgi Amaçlı',
+                kod: 'bilgi-amacli'
+              }
+            ],
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        from: '2026-08-01'
+        to: '2026-10-20'
+        bookType: 'unset'
+        bilgiAmacli: true
+        entryCount: 0
+        items:
+          0:
+            kod: 'A'
+            ad: 'Brüt Satışlar'
+            gelir: true
+            tutarMinor: 0
+            hesaplar:
+          1:
+            kod: 'B'
+            ad: 'Satış İndirimleri (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          2:
+            kod: 'D'
+            ad: 'Satışların Maliyeti (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          3:
+            kod: 'E'
+            ad: 'Faaliyet Giderleri (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          4:
+            kod: 'F'
+            ad: 'Diğer Faaliyetlerden Olağan Gelir ve Kârlar'
+            gelir: true
+            tutarMinor: 0
+            hesaplar:
+          5:
+            kod: 'G'
+            ad: 'Diğer Faaliyetlerden Olağan Gider ve Zararlar (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          6:
+            kod: 'H'
+            ad: 'Finansman Giderleri (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          7:
+            kod: 'I'
+            ad: 'Olağandışı Gelir ve Kârlar'
+            gelir: true
+            tutarMinor: 0
+            hesaplar:
+          8:
+            kod: 'J'
+            ad: 'Olağandışı Gider ve Zararlar (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          9:
+            kod: 'K'
+            ad: 'Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+            aciklama: 'Program dönem kârı vergi karşılığı ayırmaz; Dönem Net Kârı vergi öncesidir.'
+        subtotals:
+          netSatislar: 0
+          brutSatisKari: 0
+          faaliyetKari: 0
+          olaganKar: 0
+          donemKari: 0
+          donemNetKari: 0
+        smm:
+          estimated: false
+          posted: false
+          minor: 0
+          dssPrevMinor: 0
+          dssMinor: 0
+          stockFlowMinor: 0
+          stockMovesMinor: 0
+          differenceMinor: 0
+        kesinDegil:
+          0:
+            kod: 'bilgi-amacli'
+            baslik: 'Bilgi Amaçlı'
+            aciklama: 'Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır.'
+        footnotes:
+          0:
+            kod: 'yasal-degil'
+            metin: 'Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir.'
+          1:
+            kod: 'donem-sonu'
+            metin: 'Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz.'
+          2:
+            kod: 'kasa-banka-gider'
+            metin: "Kasa ve banka 'Diğer Gider' çıkışları (0,00 TL) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir."
+            tutarMinor: 0
+        warnings:
+      actual:
+        from: '2026-08-01'
+        to: '2026-10-20'
+        bookType: 'unset'
+        bilgiAmacli: true
+        entryCount: 0
+        items:
+          0:
+            kod: 'A'
+            ad: 'Brüt Satışlar'
+            gelir: true
+            tutarMinor: 0
+            hesaplar:
+          1:
+            kod: 'B'
+            ad: 'Satış İndirimleri (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          2:
+            kod: 'D'
+            ad: 'Satışların Maliyeti (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          3:
+            kod: 'E'
+            ad: 'Faaliyet Giderleri (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          4:
+            kod: 'F'
+            ad: 'Diğer Faaliyetlerden Olağan Gelir ve Kârlar'
+            gelir: true
+            tutarMinor: 0
+            hesaplar:
+          5:
+            kod: 'G'
+            ad: 'Diğer Faaliyetlerden Olağan Gider ve Zararlar (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          6:
+            kod: 'H'
+            ad: 'Finansman Giderleri (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          7:
+            kod: 'I'
+            ad: 'Olağandışı Gelir ve Kârlar'
+            gelir: true
+            tutarMinor: 0
+            hesaplar:
+          8:
+            kod: 'J'
+            ad: 'Olağandışı Gider ve Zararlar (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          9:
+            kod: 'K'
+            ad: 'Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+            aciklama: 'Program dönem kârı vergi karşılığı ayırmaz; Dönem Net Kârı vergi öncesidir.'
+        subtotals:
+          netSatislar: 0
+          brutSatisKari: 0
+          faaliyetKari: 0
+          olaganKar: 0
+          donemKari: 0
+          donemNetKari: 0
+        smm:
+          estimated: false
+          posted: false
+          minor: 0
+          dssPrevMinor: 0
+          dssMinor: 0
+          stockFlowMinor: 0
+          stockMovesMinor: 0
+          differenceMinor: 0
+        kesinDegil:
+          0:
+            kod: 'kural-farki'
+            baslik: 'Kural Değişikliği Farkı'
+            aciklama: "Kilitli dönemin donmuş defteri ile güncel kural arasındaki farkın Kural Farkı Düzeltme Fişi'yle kapanmamış kısmı aşağıdadır (Yönetim › Sistem › Kural Farkı Düzeltme); tablo donmuş defterdendir."
+            ayrinti:
+              0: '602: −1.000,00 TL'
+              1: '602 (602.90): 1.000,00 TL'
+          1:
+            kod: 'bilgi-amacli'
+            baslik: 'Bilgi Amaçlı'
+            aciklama: 'Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır.'
+        footnotes:
+          0:
+            kod: 'yasal-degil'
+            metin: 'Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir.'
+          1:
+            kod: 'donem-sonu'
+            metin: 'Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz.'
+          2:
+            kod: 'kasa-banka-gider'
+            metin: "Kasa ve banka 'Diğer Gider' çıkışları (0,00 TL) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir."
+            tutarMinor: 0
+        warnings:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/c6on-x/mut/test/c6on-bulgu1.test.mjs:92:60)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: pos: iki etkin fiş — t = 20.10.2026 KALAN = 0 (neden yok, ham neden yokken bilgi de yok); t = 30.06.2026 yalnız ikinci fiş yazılmış → neden aynı t'deki Bilanço'nun KALAN'ı
+    ok 5 - pos: iki etkin fiş — t = 20.10.2026 KALAN = 0 (neden yok, ham neden yokken bilgi de yok); t = 30.06.2026 yalnız ikinci fiş yazılmış → neden aynı t'deki Bilanço'nun KALAN'ı
+      ---
+      duration_ms: 4487.03254
+      type: 'test'
+      ...
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: pos: KOMŞU — kilit kaldırılmış + etkin fiş (2.5.1 verisi): BUGÜNKÜ yanıt ölçülür (kodlanmadı — KULLANICIYA SORULMALI); yeni kodda bu durum kurulamaz (409)
+    ok 6 - pos: KOMŞU — kilit kaldırılmış + etkin fiş (2.5.1 verisi): BUGÜNKÜ yanıt ölçülür (kodlanmadı — KULLANICIYA SORULMALI); yeni kodda bu durum kurulamaz (409)
+      ---
+      duration_ms: 4331.531948
+      type: 'test'
+      ...
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: stok: KALAN ≠ 0 — fişi içeren Gelir Tablosu'nda neden KALAN tutarla (Bilanço ve Yönetim ile aynı), dönem dışı ve tutarlar AYNEN
+    not ok 7 - stok: KALAN ≠ 0 — fişi içeren Gelir Tablosu'nda neden KALAN tutarla (Bilanço ve Yönetim ile aynı), dönem dışı ve tutarlar AYNEN
+      ---
+      duration_ms: 4343.303932
+      type: 'test'
+      location: '/dev/shm/c6on-x/mut/test/c6on-bulgu1.test.mjs:69:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        stok gt26c: fişin dönemi dışı — yanıt (neden dahil) 2.5.1 ile AYNEN
+        + actual - expected
+        ... Skipped lines
+        
+          {
+            bilgiAmacli: true,
+            bookType: 'unset',
+            entryCount: 1,
+            footnotes: [
+        ...
+              {
+        +       aciklama: "Kilitli dönemin donmuş defteri ile güncel kural arasındaki farkın Kural Farkı Düzeltme Fişi'yle kapanmamış kısmı aşağıdadır (Yönetim › Sistem › Kural Farkı Düzeltme); tablo donmuş defterdendir.",
+        +       ayrinti: [
+        +         '600: −400,00 TL',
+        +         '600 (600.90): 400,00 TL',
+        +         '610: 100,00 TL',
+        +         '610 (610.90): −100,00 TL'
+        +       ],
+        +       baslik: 'Kural Değişikliği Farkı',
+        +       kod: 'kural-farki'
+        +     },
+        +     {
+                aciklama: 'Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır.',
+                baslik: 'Bilgi Amaçlı',
+                kod: 'bilgi-amacli'
+              }
+            ],
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        from: '2026-08-01'
+        to: '2026-10-20'
+        bookType: 'unset'
+        bilgiAmacli: true
+        entryCount: 1
+        items:
+          0:
+            kod: 'A'
+            ad: 'Brüt Satışlar'
+            gelir: true
+            tutarMinor: 22000
+            hesaplar:
+              0:
+                hesap: '600'
+                ad: 'Yurt İçi Satışlar (Stok)'
+                tutarMinor: 22000
+                altlar:
+                  0:
+                    hesap: '600.90'
+                    ad: 'Belgesiz'
+                    tutarMinor: 22000
+          1:
+            kod: 'B'
+            ad: 'Satış İndirimleri (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          2:
+            kod: 'D'
+            ad: 'Satışların Maliyeti (−)'
+            gelir: false
+            tutarMinor: 12193
+            hesaplar:
+              0:
+                hesap: '621'
+                ad: 'Satışların Maliyeti (Tahmini)'
+                tahmini: true
+                tutarMinor: 12193
+                altlar:
+            tahmini: true
+          3:
+            kod: 'E'
+            ad: 'Faaliyet Giderleri (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          4:
+            kod: 'F'
+            ad: 'Diğer Faaliyetlerden Olağan Gelir ve Kârlar'
+            gelir: true
+            tutarMinor: 0
+            hesaplar:
+          5:
+            kod: 'G'
+            ad: 'Diğer Faaliyetlerden Olağan Gider ve Zararlar (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          6:
+            kod: 'H'
+            ad: 'Finansman Giderleri (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          7:
+            kod: 'I'
+            ad: 'Olağandışı Gelir ve Kârlar'
+            gelir: true
+            tutarMinor: 0
+            hesaplar:
+          8:
+            kod: 'J'
+            ad: 'Olağandışı Gider ve Zararlar (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          9:
+            kod: 'K'
+            ad: 'Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+            aciklama: 'Program dönem kârı vergi karşılığı ayırmaz; Dönem Net Kârı vergi öncesidir.'
+        subtotals:
+          netSatislar: 22000
+          brutSatisKari: 9807
+          faaliyetKari: 9807
+          olaganKar: 9807
+          donemKari: 9807
+          donemNetKari: 9807
+        smm:
+          estimated: true
+          posted: false
+          minor: 12193
+          dssPrevMinor: 110492
+          dssMinor: 54868
+          stockFlowMinor: -9900
+          stockMovesMinor: -9900
+          differenceMinor: 0
+        kesinDegil:
+          0:
+            kod: 'smm-tahmini'
+            baslik: 'Satışların Maliyeti Tahminidir'
+            aciklama: 'Dönem sonu stok değerlemesi yapılmadı; satışların maliyeti dönemsel ağırlıklı ortalama alış fiyatıyla tahmin edildi.'
+          1:
+            kod: 'bilgi-amacli'
+            baslik: 'Bilgi Amaçlı'
+            aciklama: 'Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır.'
+        footnotes:
+          0:
+            kod: 'yasal-degil'
+            metin: 'Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir.'
+          1:
+            kod: 'donem-sonu'
+            metin: 'Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz.'
+          2:
+            kod: 'kasa-banka-gider'
+            metin: "Kasa ve banka 'Diğer Gider' çıkışları (0,00 TL) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir."
+            tutarMinor: 0
+          3:
+            kod: 'siniflandirilmamis'
+            metin: 'Faturasız / sınıflandırılmamış gelir 220,00 TL, gider 0,00 TL (.90 alt hesaplar).'
+            gelirMinor: 22000
+            giderMinor: 0
+        warnings:
+      actual:
+        from: '2026-08-01'
+        to: '2026-10-20'
+        bookType: 'unset'
+        bilgiAmacli: true
+        entryCount: 1
+        items:
+          0:
+            kod: 'A'
+            ad: 'Brüt Satışlar'
+            gelir: true
+            tutarMinor: 22000
+            hesaplar:
+              0:
+                hesap: '600'
+                ad: 'Yurt İçi Satışlar (Stok)'
+                tutarMinor: 22000
+                altlar:
+                  0:
+                    hesap: '600.90'
+                    ad: 'Belgesiz'
+                    tutarMinor: 22000
+          1:
+            kod: 'B'
+            ad: 'Satış İndirimleri (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          2:
+            kod: 'D'
+            ad: 'Satışların Maliyeti (−)'
+            gelir: false
+            tutarMinor: 12193
+            hesaplar:
+              0:
+                hesap: '621'
+                ad: 'Satışların Maliyeti (Tahmini)'
+                tahmini: true
+                tutarMinor: 12193
+                altlar:
+            tahmini: true
+          3:
+            kod: 'E'
+            ad: 'Faaliyet Giderleri (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          4:
+            kod: 'F'
+            ad: 'Diğer Faaliyetlerden Olağan Gelir ve Kârlar'
+            gelir: true
+            tutarMinor: 0
+            hesaplar:
+          5:
+            kod: 'G'
+            ad: 'Diğer Faaliyetlerden Olağan Gider ve Zararlar (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          6:
+            kod: 'H'
+            ad: 'Finansman Giderleri (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          7:
+            kod: 'I'
+            ad: 'Olağandışı Gelir ve Kârlar'
+            gelir: true
+            tutarMinor: 0
+            hesaplar:
+          8:
+            kod: 'J'
+            ad: 'Olağandışı Gider ve Zararlar (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          9:
+            kod: 'K'
+            ad: 'Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+            aciklama: 'Program dönem kârı vergi karşılığı ayırmaz; Dönem Net Kârı vergi öncesidir.'
+        subtotals:
+          netSatislar: 22000
+          brutSatisKari: 9807
+          faaliyetKari: 9807
+          olaganKar: 9807
+          donemKari: 9807
+          donemNetKari: 9807
+        smm:
+          estimated: true
+          posted: false
+          minor: 12193
+          dssPrevMinor: 110492
+          dssMinor: 54868
+          stockFlowMinor: -9900
+          stockMovesMinor: -9900
+          differenceMinor: 0
+        kesinDegil:
+          0:
+            kod: 'smm-tahmini'
+            baslik: 'Satışların Maliyeti Tahminidir'
+            aciklama: 'Dönem sonu stok değerlemesi yapılmadı; satışların maliyeti dönemsel ağırlıklı ortalama alış fiyatıyla tahmin edildi.'
+          1:
+            kod: 'kural-farki'
+            baslik: 'Kural Değişikliği Farkı'
+            aciklama: "Kilitli dönemin donmuş defteri ile güncel kural arasındaki farkın Kural Farkı Düzeltme Fişi'yle kapanmamış kısmı aşağıdadır (Yönetim › Sistem › Kural Farkı Düzeltme); tablo donmuş defterdendir."
+            ayrinti:
+              0: '600: −400,00 TL'
+              1: '600 (600.90): 400,00 TL'
+              2: '610: 100,00 TL'
+              3: '610 (610.90): −100,00 TL'
+          2:
+            kod: 'bilgi-amacli'
+            baslik: 'Bilgi Amaçlı'
+            aciklama: 'Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır.'
+        footnotes:
+          0:
+            kod: 'yasal-degil'
+            metin: 'Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir.'
+          1:
+            kod: 'donem-sonu'
+            metin: 'Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz.'
+          2:
+            kod: 'kasa-banka-gider'
+            metin: "Kasa ve banka 'Diğer Gider' çıkışları (0,00 TL) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir."
+            tutarMinor: 0
+          3:
+            kod: 'siniflandirilmamis'
+            metin: 'Faturasız / sınıflandırılmamış gelir 220,00 TL, gider 0,00 TL (.90 alt hesaplar).'
+            gelirMinor: 22000
+            giderMinor: 0
+        warnings:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/c6on-x/mut/test/c6on-bulgu1.test.mjs:92:60)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: stok: iki etkin fiş — t = 20.10.2026 KALAN = 0 (neden yok, ham neden yokken bilgi de yok); t = 30.06.2026 yalnız ikinci fiş yazılmış → neden aynı t'deki Bilanço'nun KALAN'ı
+    ok 8 - stok: iki etkin fiş — t = 20.10.2026 KALAN = 0 (neden yok, ham neden yokken bilgi de yok); t = 30.06.2026 yalnız ikinci fiş yazılmış → neden aynı t'deki Bilanço'nun KALAN'ı
+      ---
+      duration_ms: 4330.645118
+      type: 'test'
+      ...
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: stok: KOMŞU — kilit kaldırılmış + etkin fiş (2.5.1 verisi): BUGÜNKÜ yanıt ölçülür (kodlanmadı — KULLANICIYA SORULMALI); yeni kodda bu durum kurulamaz (409)
+    ok 9 - stok: KOMŞU — kilit kaldırılmış + etkin fiş (2.5.1 verisi): BUGÜNKÜ yanıt ölçülür (kodlanmadı — KULLANICIYA SORULMALI); yeni kodda bu durum kurulamaz (409)
+      ---
+      duration_ms: 4082.419503
+      type: 'test'
+      ...
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: elle-borc-alacak: KALAN ≠ 0 — fişi içeren Gelir Tablosu'nda neden KALAN tutarla (Bilanço ve Yönetim ile aynı), dönem dışı ve tutarlar AYNEN
+    not ok 10 - elle-borc-alacak: KALAN ≠ 0 — fişi içeren Gelir Tablosu'nda neden KALAN tutarla (Bilanço ve Yönetim ile aynı), dönem dışı ve tutarlar AYNEN
+      ---
+      duration_ms: 4193.262755
+      type: 'test'
+      location: '/dev/shm/c6on-x/mut/test/c6on-bulgu1.test.mjs:69:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        elle-borc-alacak gt26c: fişin dönemi dışı — yanıt (neden dahil) 2.5.1 ile AYNEN
+        + actual - expected
+        ... Skipped lines
+        
+          {
+            bilgiAmacli: true,
+            bookType: 'unset',
+            entryCount: 1,
+            footnotes: [
+        ...
+              {
+        +       aciklama: "Kilitli dönemin donmuş defteri ile güncel kural arasındaki farkın Kural Farkı Düzeltme Fişi'yle kapanmamış kısmı aşağıdadır (Yönetim › Sistem › Kural Farkı Düzeltme); tablo donmuş defterdendir.",
+        +       ayrinti: [
+        +         '770: 700,00 TL',
+        +         '770 (770.90): −700,00 TL'
+        +       ],
+        +       baslik: 'Kural Değişikliği Farkı',
+        +       kod: 'kural-farki'
+        +     },
+        +     {
+                aciklama: 'Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır.',
+                baslik: 'Bilgi Amaçlı',
+                kod: 'bilgi-amacli'
+              }
+            ],
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        from: '2026-08-01'
+        to: '2026-10-20'
+        bookType: 'unset'
+        bilgiAmacli: true
+        entryCount: 1
+        items:
+          0:
+            kod: 'A'
+            ad: 'Brüt Satışlar'
+            gelir: true
+            tutarMinor: 0
+            hesaplar:
+          1:
+            kod: 'B'
+            ad: 'Satış İndirimleri (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          2:
+            kod: 'D'
+            ad: 'Satışların Maliyeti (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          3:
+            kod: 'E'
+            ad: 'Faaliyet Giderleri (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          4:
+            kod: 'F'
+            ad: 'Diğer Faaliyetlerden Olağan Gelir ve Kârlar'
+            gelir: true
+            tutarMinor: 0
+            hesaplar:
+          5:
+            kod: 'G'
+            ad: 'Diğer Faaliyetlerden Olağan Gider ve Zararlar (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          6:
+            kod: 'H'
+            ad: 'Finansman Giderleri (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          7:
+            kod: 'I'
+            ad: 'Olağandışı Gelir ve Kârlar'
+            gelir: true
+            tutarMinor: 0
+            hesaplar:
+          8:
+            kod: 'J'
+            ad: 'Olağandışı Gider ve Zararlar (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          9:
+            kod: 'K'
+            ad: 'Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+            aciklama: 'Program dönem kârı vergi karşılığı ayırmaz; Dönem Net Kârı vergi öncesidir.'
+        subtotals:
+          netSatislar: 0
+          brutSatisKari: 0
+          faaliyetKari: 0
+          olaganKar: 0
+          donemKari: 0
+          donemNetKari: 0
+        smm:
+          estimated: false
+          posted: false
+          minor: 0
+          dssPrevMinor: 0
+          dssMinor: 0
+          stockFlowMinor: 0
+          stockMovesMinor: 0
+          differenceMinor: 0
+        kesinDegil:
+          0:
+            kod: 'bilgi-amacli'
+            baslik: 'Bilgi Amaçlı'
+            aciklama: 'Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır.'
+        footnotes:
+          0:
+            kod: 'yasal-degil'
+            metin: 'Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir.'
+          1:
+            kod: 'donem-sonu'
+            metin: 'Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz.'
+          2:
+            kod: 'kasa-banka-gider'
+            metin: "Kasa ve banka 'Diğer Gider' çıkışları (0,00 TL) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir."
+            tutarMinor: 0
+        warnings:
+      actual:
+        from: '2026-08-01'
+        to: '2026-10-20'
+        bookType: 'unset'
+        bilgiAmacli: true
+        entryCount: 1
+        items:
+          0:
+            kod: 'A'
+            ad: 'Brüt Satışlar'
+            gelir: true
+            tutarMinor: 0
+            hesaplar:
+          1:
+            kod: 'B'
+            ad: 'Satış İndirimleri (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          2:
+            kod: 'D'
+            ad: 'Satışların Maliyeti (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          3:
+            kod: 'E'
+            ad: 'Faaliyet Giderleri (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          4:
+            kod: 'F'
+            ad: 'Diğer Faaliyetlerden Olağan Gelir ve Kârlar'
+            gelir: true
+            tutarMinor: 0
+            hesaplar:
+          5:
+            kod: 'G'
+            ad: 'Diğer Faaliyetlerden Olağan Gider ve Zararlar (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          6:
+            kod: 'H'
+            ad: 'Finansman Giderleri (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          7:
+            kod: 'I'
+            ad: 'Olağandışı Gelir ve Kârlar'
+            gelir: true
+            tutarMinor: 0
+            hesaplar:
+          8:
+            kod: 'J'
+            ad: 'Olağandışı Gider ve Zararlar (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+          9:
+            kod: 'K'
+            ad: 'Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (−)'
+            gelir: false
+            tutarMinor: 0
+            hesaplar:
+            aciklama: 'Program dönem kârı vergi karşılığı ayırmaz; Dönem Net Kârı vergi öncesidir.'
+        subtotals:
+          netSatislar: 0
+          brutSatisKari: 0
+          faaliyetKari: 0
+          olaganKar: 0
+          donemKari: 0
+          donemNetKari: 0
+        smm:
+          estimated: false
+          posted: false
+          minor: 0
+          dssPrevMinor: 0
+          dssMinor: 0
+          stockFlowMinor: 0
+          stockMovesMinor: 0
+          differenceMinor: 0
+        kesinDegil:
+          0:
+            kod: 'kural-farki'
+            baslik: 'Kural Değişikliği Farkı'
+            aciklama: "Kilitli dönemin donmuş defteri ile güncel kural arasındaki farkın Kural Farkı Düzeltme Fişi'yle kapanmamış kısmı aşağıdadır (Yönetim › Sistem › Kural Farkı Düzeltme); tablo donmuş defterdendir."
+            ayrinti:
+              0: '770: 700,00 TL'
+              1: '770 (770.90): −700,00 TL'
+          1:
+            kod: 'bilgi-amacli'
+            baslik: 'Bilgi Amaçlı'
+            aciklama: 'Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır.'
+        footnotes:
+          0:
+            kod: 'yasal-degil'
+            metin: 'Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir.'
+          1:
+            kod: 'donem-sonu'
+            metin: 'Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz.'
+          2:
+            kod: 'kasa-banka-gider'
+            metin: "Kasa ve banka 'Diğer Gider' çıkışları (0,00 TL) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir."
+            tutarMinor: 0
+        warnings:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/c6on-x/mut/test/c6on-bulgu1.test.mjs:92:60)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: elle-borc-alacak: iki etkin fiş — t = 20.10.2026 KALAN = 0 (neden yok, ham neden yokken bilgi de yok); t = 30.06.2026 yalnız ikinci fiş yazılmış → neden aynı t'deki Bilanço'nun KALAN'ı
+    ok 11 - elle-borc-alacak: iki etkin fiş — t = 20.10.2026 KALAN = 0 (neden yok, ham neden yokken bilgi de yok); t = 30.06.2026 yalnız ikinci fiş yazılmış → neden aynı t'deki Bilanço'nun KALAN'ı
+      ---
+      duration_ms: 4270.822086
+      type: 'test'
+      ...
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: elle-borc-alacak: KOMŞU — kilit kaldırılmış + etkin fiş (2.5.1 verisi): BUGÜNKÜ yanıt ölçülür (kodlanmadı — KULLANICIYA SORULMALI); yeni kodda bu durum kurulamaz (409)
+    ok 12 - elle-borc-alacak: KOMŞU — kilit kaldırılmış + etkin fiş (2.5.1 verisi): BUGÜNKÜ yanıt ölçülür (kodlanmadı — KULLANICIYA SORULMALI); yeni kodda bu durum kurulamaz (409)
+      ---
+      duration_ms: 4041.473891
+      type: 'test'
+      ...
+# (node:24537) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: yeni kod: etkin fiş varken kilidi fişin düzelttiği günden önceye almak ve kaldırmak REDDEDİLİR (409 rule-diff-correction-active) — BULGU-1 durumu yalnız 2.5.1 verisinde
+    ok 13 - yeni kod: etkin fiş varken kilidi fişin düzelttiği günden önceye almak ve kaldırmak REDDEDİLİR (409 rule-diff-correction-active) — BULGU-1 durumu yalnız 2.5.1 verisinde
+      ---
+      duration_ms: 773.008881
+      type: 'test'
+      ...
+    1..13
+not ok 1 - 2.5.2 Ç6-ÖN BULGU-1 — kilit fişin yılından önceye geri çekilmiş (2.5.1 verisi): Gelir Tablosu'nun nedeni KALAN ile
+  ---
+  duration_ms: 52991.617164
+  type: 'suite'
+  location: '/dev/shm/c6on-x/mut/test/c6on-bulgu1.test.mjs:67:1'
+  failureType: 'subtestsFailed'
+  error: '4 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 13
+# suites 1
+# pass 9
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 53405.812715
