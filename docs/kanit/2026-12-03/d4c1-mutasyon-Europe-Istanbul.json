@@ -1,0 +1,202 @@
+{
+ "tz": "Europe/Istanbul",
+ "sonuclar": [
+  {
+   "mutant": "M1 zorunlu yedek atlanır",
+   "cikis": 1,
+   "tests": 13,
+   "fail": 2,
+   "cancelled": 0,
+   "sure_sn": 20,
+   "sonuc": "ÖLDÜ",
+   "kirmizi_ornek": [
+    "1 - 001: devir (yeniden başlatma) → devirden sonra 3 kayıt → Geri Al hazırlanır (kip açık, 'Program Yeniden Başlatılacak') → yeniden başlatmada devir öncesi hâl; kayıt / klasör / iz açılışta",
+    "1 - 002: ön bilgi (yedek tamam, devirden sonra 3 kayıt), ikinci onay, Geri Al → canlı devir öncesi hâliyle BİREBİR, arşiv kaydı yok, klasör arsiv/silinen'de, iz; 001 aynen"
+   ]
+  },
+  {
+   "mutant": "M2 arşiv klasörü silinir (taşınmaz)",
+   "cikis": 1,
+   "tests": 13,
+   "fail": 3,
+   "cancelled": 0,
+   "sure_sn": 19,
+   "sonuc": "ÖLDÜ",
+   "kirmizi_ornek": [
+    "1 - 002: Geri Al → aynı K ile yeniden devir → ilk devirle AYNI Devir Raporu; devirden SONRAKİ rutin yedek reddedilir, devirden ÖNCEKİ yüklenir",
+    "2 - disk dolu → 'Diskte Yer Yok', canlı / kayıt aynen; kilitli dosya: kalıcı kilitte 'Dosya Kullanımda', kısa kilitte yeniden deneyerek GEÇER; arşiv klasörü taşınamazsa uyarı + kayıtsız arşiv (yeniden devir taşır)",
+    "1 - 002: ön bilgi (yedek tamam, devirden sonra 3 kayıt), ikinci onay, Geri Al → canlı devir öncesi hâliyle BİREBİR, arşiv kaydı yok, klasör arsiv/silinen'de, iz; 001 aynen"
+   ]
+  },
+  {
+   "mutant": "M3 arşiv kaydı kaldırılmaz",
+   "cikis": 1,
+   "tests": 13,
+   "fail": 4,
+   "cancelled": 0,
+   "sure_sn": 15,
+   "sonuc": "ÖLDÜ",
+   "kirmizi_ornek": [
+    "1 - 001: devir (yeniden başlatma) → devirden sonra 3 kayıt → Geri Al hazırlanır (kip açık, 'Program Yeniden Başlatılacak') → yeniden başlatmada devir öncesi hâl; kayıt / klasör / iz açılışta",
+    "1 - 002: Geri Al → aynı K ile yeniden devir → ilk devirle AYNI Devir Raporu; devirden SONRAKİ rutin yedek reddedilir, devirden ÖNCEKİ yüklenir",
+    "2 - disk dolu → 'Diskte Yer Yok', canlı / kayıt aynen; kilitli dosya: kalıcı kilitte 'Dosya Kullanımda', kısa kilitte yeniden deneyerek GEÇER; arşiv klasörü taşınamazsa uyarı + kayıtsız arşiv (yeniden devir taşır)",
+    "1 - 002: ön bilgi (yedek tamam, devirden sonra 3 kayıt), ikinci onay, Geri Al → canlı devir öncesi hâliyle BİREBİR, arşiv kaydı yok, klasör arsiv/silinen'de, iz; 001 aynen"
+   ]
+  },
+  {
+   "mutant": "M4 belgeler yedekten üzerine yazılır",
+   "cikis": 1,
+   "tests": 13,
+   "fail": 1,
+   "cancelled": 0,
+   "sure_sn": 22,
+   "sonuc": "ÖLDÜ",
+   "kirmizi_ornek": [
+    "1 - belgeler: yedekten ÜZERİNE yazılmaz, yalnız eksikler tamamlanır; mesaj arşivi birleşir (canlıdaki büyümüş dosya korunur); secret.key canlı kalır"
+   ]
+  },
+  {
+   "mutant": "M5 mesaj-arsivi birleşmez",
+   "cikis": 1,
+   "tests": 13,
+   "fail": 1,
+   "cancelled": 0,
+   "sure_sn": 21,
+   "sonuc": "ÖLDÜ",
+   "kirmizi_ornek": [
+    "1 - belgeler: yedekten ÜZERİNE yazılmaz, yalnız eksikler tamamlanır; mesaj arşivi birleşir (canlıdaki büyümüş dosya korunur); secret.key canlı kalır"
+   ]
+  },
+  {
+   "mutant": "M6 wa_jobs / makine defteri birleşimi atlanır (onRestored)",
+   "cikis": 1,
+   "tests": 13,
+   "fail": 1,
+   "cancelled": 0,
+   "sure_sn": 21,
+   "sonuc": "ÖLDÜ",
+   "kirmizi_ornek": [
+    "2 - (iii') devir / yedek anında açık ve Geri Al'a kadar HİÇ yürümemiş toplu iş: Geri Al'dan sonra bugünkü geri yüklemedeki gibi 'Durduruldu (Geri Yükleme)', kişiye ileti GİTMEZ (eski iş dirilmez)"
+   ]
+  },
+  {
+   "mutant": "M7 yalnız-son-devir denetimi kaldırılır",
+   "cikis": 1,
+   "tests": 13,
+   "fail": 1,
+   "cancelled": 0,
+   "sure_sn": 22,
+   "sonuc": "ÖLDÜ",
+   "kirmizi_ornek": [
+    "1 - undoTargetOf: iki yıllık zincirde öncekinin Geri Al'ı 'son-devir-degil'; kayıt ↔ canlı çalışma farkı 'devir-tutarsiz'; yıl verilmezse son"
+   ]
+  },
+  {
+   "mutant": "M8 ikinci onay atlanır",
+   "cikis": 1,
+   "tests": 13,
+   "fail": 1,
+   "cancelled": 0,
+   "sure_sn": 21,
+   "sonuc": "ÖLDÜ",
+   "kirmizi_ornek": [
+    "1 - 002: ön bilgi (yedek tamam, devirden sonra 3 kayıt), ikinci onay, Geri Al → canlı devir öncesi hâliyle BİREBİR, arşiv kaydı yok, klasör arsiv/silinen'de, iz; 001 aynen"
+   ]
+  },
+  {
+   "mutant": "M9 yeniden deneme kaldırılır (taşıma tek deneme)",
+   "cikis": 1,
+   "tests": 13,
+   "fail": 1,
+   "cancelled": 0,
+   "sure_sn": 16,
+   "sonuc": "ÖLDÜ",
+   "kirmizi_ornek": [
+    "2 - disk dolu → 'Diskte Yer Yok', canlı / kayıt aynen; kilitli dosya: kalıcı kilitte 'Dosya Kullanımda', kısa kilitte yeniden deneyerek GEÇER; arşiv klasörü taşınamazsa uyarı + kayıtsız arşiv (yeniden devir taşır)"
+   ]
+  },
+  {
+   "mutant": "M10 001 hazırlığı atlanır",
+   "cikis": 1,
+   "tests": 13,
+   "fail": 1,
+   "cancelled": 0,
+   "sure_sn": 21,
+   "sonuc": "ÖLDÜ",
+   "kirmizi_ornek": [
+    "1 - 001: devir (yeniden başlatma) → devirden sonra 3 kayıt → Geri Al hazırlanır (kip açık, 'Program Yeniden Başlatılacak') → yeniden başlatmada devir öncesi hâl; kayıt / klasör / iz açılışta"
+   ]
+  },
+  {
+   "mutant": "M11 günlük yazılmaz",
+   "cikis": 1,
+   "tests": 45,
+   "fail": 18,
+   "cancelled": 0,
+   "sure_sn": 92,
+   "sonuc": "ÖLDÜ",
+   "kirmizi_ornek": [
+    "1 - 001: devir (yeniden başlatma) → devirden sonra 3 kayıt → Geri Al hazırlanır (kip açık, 'Program Yeniden Başlatılacak') → yeniden başlatmada devir öncesi hâl; kayıt / klasör / iz açılışta",
+    "5 - 002 · ölüm · gunluk",
+    "6 - 002 · ölüm · geri-yukle",
+    "7 - 002 · ölüm · kayit"
+   ]
+  },
+  {
+   "mutant": "M12 kayıt geri yüklemeden ÖNCE kaldırılır (sıra yanlış)",
+   "cikis": 1,
+   "tests": 45,
+   "fail": 5,
+   "cancelled": 0,
+   "sure_sn": 93,
+   "sonuc": "ÖLDÜ",
+   "kirmizi_ornek": [
+    "1 - 001: devir (yeniden başlatma) → devirden sonra 3 kayıt → Geri Al hazırlanır (kip açık, 'Program Yeniden Başlatılacak') → yeniden başlatmada devir öncesi hâl; kayıt / klasör / iz açılışta",
+    "2 - disk dolu → 'Diskte Yer Yok', canlı / kayıt aynen; kilitli dosya: kalıcı kilitte 'Dosya Kullanımda', kısa kilitte yeniden deneyerek GEÇER; arşiv klasörü taşınamazsa uyarı + kayıtsız arşiv (yeniden devir taşır)",
+    "15 - 002 · hata · gunluk",
+    "11 - 001 · hata · gunluk"
+   ]
+  },
+  {
+   "mutant": "M13 sayım devrin kendi satırlarını sayar",
+   "cikis": 1,
+   "tests": 13,
+   "fail": 3,
+   "cancelled": 0,
+   "sure_sn": 20,
+   "sonuc": "ÖLDÜ",
+   "kirmizi_ornek": [
+    "1 - 001: devir (yeniden başlatma) → devirden sonra 3 kayıt → Geri Al hazırlanır (kip açık, 'Program Yeniden Başlatılacak') → yeniden başlatmada devir öncesi hâl; kayıt / klasör / iz açılışta",
+    "1 - devir yok / onay / gerekçe / parola / yedek yok / yedek bozuk / ikinci istek ve bakımda (nedenler birlikte)",
+    "1 - 002: ön bilgi (yedek tamam, devirden sonra 3 kayıt), ikinci onay, Geri Al → canlı devir öncesi hâliyle BİREBİR, arşiv kaydı yok, klasör arsiv/silinen'de, iz; 001 aynen"
+   ]
+  },
+  {
+   "mutant": "M14 açılışta yarım Geri Al tamamlanmaz",
+   "cikis": 1,
+   "tests": 45,
+   "fail": 19,
+   "cancelled": 0,
+   "sure_sn": 92,
+   "sonuc": "ÖLDÜ",
+   "kirmizi_ornek": [
+    "1 - 001: devir (yeniden başlatma) → devirden sonra 3 kayıt → Geri Al hazırlanır (kip açık, 'Program Yeniden Başlatılacak') → yeniden başlatmada devir öncesi hâl; kayıt / klasör / iz açılışta",
+    "5 - 002 · ölüm · gunluk",
+    "6 - 002 · ölüm · geri-yukle",
+    "7 - 002 · ölüm · kayit"
+   ]
+  },
+  {
+   "mutant": "M15 açılışta iz iki kez (idempotluk kaldırılır)",
+   "cikis": 1,
+   "tests": 45,
+   "fail": 1,
+   "cancelled": 0,
+   "sure_sn": 98,
+   "sonuc": "ÖLDÜ",
+   "kirmizi_ornek": [
+    "10 - 002 · ölüm · iz"
+   ]
+  }
+ ]
+}
