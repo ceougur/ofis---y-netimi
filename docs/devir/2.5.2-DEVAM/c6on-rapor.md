@@ -190,3 +190,25 @@ Kanıt: docs/kanit/2026-12-03/c6on-esdeger-UTC*.
 | S5 sürücü | ters bakiye kaynak eşlemesi kaldırılır | YAKALANDI — 60 SINIFLANMADI + 2 P |
 | S6 sürücü | değerleme miktarı okunmaz | YAKALANDI — 4 SINIFLANMADI |
 Kontrol: değişmemiş sürücüyle aynı yeniden karşılaştırma → 0 satır değişti. Kanıt: c6on-mutant-duzeltme-*, c6on-mutant-surucu-*.
+
+### 3.6 409 reddi (yeni kod = taban; S-KLDK-1 = A — BULGU-1 durumu 2.5.2'de YENİDEN OLUŞAMAZ, yalnız 2.5.1'den gelen veride)
+kasa (2.5.1 verisi: kilit 30.06.2026, Fiş 2026-000001 01.07.2026), PUT /api/admin/period-lock {lockedUntil: "2025-12-31", force: true} → 409, kilit veri tabanında 30.06.2026 kalır:
+- code: `rule-diff-correction-active`; ileti.baslik: "Önce Düzeltme Fişini Ters Kaydedin"
+- error (AYNEN): "Fiş 2026-000001 (01.07.2026, 6.300,00 TL) numaralı Kural Farkı Düzeltme Fişi kilitli dönemin (30.06.2026 ve öncesi) Kural Değişikliği Farkını düzeltiyor. Kilit 31.12.2025
+  gününe alınırsa fişin düzelttiği dönem yeniden donar ve aynı fark ikinci bir fişle yeniden düzeltilebilir; fark iki kez sayılır, defter tutmaz. Fiş yerinde kalırken kilit şimdiki
+  gününden (30.06.2026) daha geriye alınamaz. Yapılacaklar: (1) Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş 2026-000001 için Ters Kaydet'i
+  seçin (ters kayıt fişin kendi tarihiyle yazılır: 01.07.2026). (2) Sonra Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 31.12.2025 yazıp Kilitle'yi seçin; o dönemde fark hâlâ
+  varsa program yeni düzeltme fişini önerir. Gidilecek yer: Yönetim › Sistem › Kural Farkı Düzeltme Fişi."
+- `{lockedUntil: ""}` (kilidi kaldır) → aynı kod, "Kilit kaldırılırsa …", (2) "Sonra Dönem Kilidi'nde Kilidi Kaldır'ı seçin; kilit yeniden konduğunda …". pos / stok / elle borç-alacak aynı
+  (tutar 1.000,00 / 500,00 / 1.500,00 TL). Ölçüm: c6on-bulgu1.test.mjs son testi (iki TZ yeşil) ve /dev/shm/c6on-x/bulgu1-taban-UTC.json (taban).
+
+## 4. TARAMA — komşular (ders 10; `git grep` ile, tahminle değil)
+| Yol | Nasıl bulundu | Sonuç |
+|---|---|---|
+| `incomeStatementOf` çağıranlar | `git grep incomeStatementOf -- server` | routes/financial-statements.mjs (uç) ve financial-statements-worker.mjs (aynı işlev, iş parçacığı) — ikisi de düzeltilen yol; uç testleri BULGU-1 / sınıf tablosu / eşdeğerlikte |
+| Devir modülü | `git grep -n "incomeStatement\b\|incomeStatementOf\|ruleDiffRemainder\|postedCorrectionsAt" -- server/lib/devir` | plan.mjs SAF `incomeStatement` / `balanceSheet` işlevlerini çağırır (kapanış fişleri, satır 130 / 158), `incomeStatementOf`'u ÇAĞIRMAZ; düzeltme saf işleve dokunmuyor → devir etkilenmez. NOT: 2.5.1 BM 27.11 19:58 (3) "devir modülü Gelir Tablosu modülünü çağırmıyor" cümlesi kelimesi kelimesine doğru değil — saf hesap işlevini çağırıyor (uç / KALAN yolunu değil); sonuç aynı |
+| plan-reader.mjs | aynı tarama | yalnız `closingDayOf` |
+| Mali tablo testleri (c6h-*, 12) | `git grep -l` income-statement / balance-sheet / rule-diff-correction … | 98 testin 97'si iki TZ yeşil; KIRMIZI 1: c6h-tek-okuma "kasa: fişten sonra kilit 31.12.2025'e geri çekilir — yeni = tur 4" (§6-4) |
+| Kural farkı / donmuş defter / kilit testleri (31) | aynı tarama + period-lock / frozenSums / lockedUntil süzgeci (kilit*, kural-farki*, donmuş-defter*) | §4.1 (SÜREN KOŞU) |
+| Kâhin ↔ program | `npm run test:kahin-defter` | iki TZ 187 / 187 (0 fark, 0 yakalanmayan mutasyon) |
+| Muhasebe sürücüsü (81 senaryo; devir senaryoları dahil) | §2 | var olan satırlar 81 / 81 birebir; devir karşılaştırması (kapanış / açılış satırları) bu satırların içinde → sürücü bakımı 7 / SE2 satırları değişmedi (özet sayıları yalnız eklenen mali satırlar kadar arttı) |
