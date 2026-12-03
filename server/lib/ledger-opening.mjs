@@ -43,7 +43,7 @@ export function restoredOpeningReview(payload, restoredIsOpening) {
  *   500, rol opening / closing) · cariye işlenmemiş açılış evrakı (alınan −, verilen +, carisiz karşılıksız +) · saklanan fişler (ledger_voucher_lines).
  */
 export function openingCounterpart(store) {
-  const parts = { cash: 0, accounts: 0, plans: 0, stock: 0, bank: 0, unassigned: 0, cheques: 0, devirCheques: 0, doubtful: 0, vat: 0, vouchers519: 0, vouchers500: 0 };
+  const parts = { cash: 0, accounts: 0, plans: 0, stock: 0, bank: 0, unassigned: 0, cheques: 0, devirCheques: 0, vat: 0, vouchers519: 0, vouchers500: 0 };
   const sum = (sql, ...args) => Number(store.get(sql, ...args)?.n) || 0;
   if (has(store, "cash_entries") && hasColumn(store, "cash_entries", "is_opening")) {
     parts.cash = -sum("SELECT COALESCE(SUM(CAST(ROUND(amount * 100) AS INTEGER)), 0) AS n FROM cash_entries WHERE is_opening = 1 AND kind = 'in' AND COALESCE(transfer_id, '') = ''");
@@ -114,17 +114,19 @@ export function openingCounterpart(store) {
   // 2.5.2 D4a TUR 5 (İş 2 — 2b): devirle gelen şüpheli kaydın K'deki karşılığı devrin gününde B 519 / A 129 (lib/doubtful-gl.mjs "Karşılık Devir Açılışı"; yevmiyenin süzgeciyle aynı: silinmemiş
   // carinin iptal edilmemiş kaydı). Kaydın açık tutarı (B 128 / A kontrol) 519'a girmez — karşısı devrin cari şüpheli satırı (`accounts` parçasında, devir_run). Devirsiz dosyada 0.
   if (has(store, "doubtful_receivables") && hasColumn(store, "doubtful_receivables", "devir_provision_minor")) {
-    parts.doubtful = sum(
+    // Alan yalnız devirli şüpheli karşılığı varken yanıta girer: devirsiz dosyada Mutabakat'ın yanıtı ÖNCEKİYLE bayt bayt aynı (devirsiz eşdeğerlik — d4a5-rapor).
+    const doubtful = sum(
       `SELECT COALESCE(SUM(d.devir_provision_minor), 0) AS n FROM doubtful_receivables d JOIN accounts a ON a.id = d.account_id AND a.deleted_at IS NULL
        WHERE d.devir_run <> '' AND d.status <> 'cancelled' AND d.devir_provision_minor > 0`,
     );
+    if (doubtful) parts.doubtful = doubtful;
   }
   if (has(store, "vat_openings")) parts.vat = -sum("SELECT COALESCE(SUM(minor), 0) AS n FROM vat_openings");
   if (has(store, "ledger_voucher_lines")) {
     parts.vouchers519 = sum("SELECT COALESCE(SUM(debit_minor - credit_minor), 0) AS n FROM ledger_voucher_lines WHERE account = '519'");
     parts.vouchers500 = sum("SELECT COALESCE(SUM(debit_minor - credit_minor), 0) AS n FROM ledger_voucher_lines WHERE account = '500'");
   }
-  const counterpart = parts.cash + parts.accounts + parts.plans + parts.stock + parts.bank + parts.unassigned + parts.cheques + parts.devirCheques + parts.doubtful + parts.vat + parts.vouchers519;
+  const counterpart = parts.cash + parts.accounts + parts.plans + parts.stock + parts.bank + parts.unassigned + parts.cheques + parts.devirCheques + (parts.doubtful || 0) + parts.vat + parts.vouchers519;
   return { 519: counterpart, 500: parts.vouchers500, parts };
 }
 
