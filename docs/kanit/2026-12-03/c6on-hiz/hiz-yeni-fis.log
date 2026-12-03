@@ -6,3 +6,11 @@ kod /home/user/ofis---y-netimi/.claude/worktrees/agent-a57f09e6227608379 · duru
   fis GT ilk yarı 2026: ilk 2836.6 · en iyi 2577.9 · ortanca 2652.8 · en kötü 2963.1 ms · olay döngüsü en çok 12.7 ms (n=5) · özet a0f76b4e866ca74f · {"kesinDegil":["smm-tahmini","kural-farki","bilgi-amacli"],"bilgi":null,"dnk":2811665034}
   bellek (rss) 732 MB · yük (sonda) 1.49 1.65 2.60
 çıkış 0 · sonda yük 1.49 1.65 2.60 · 22:02:20
+=== tur 2 · yeni · fis · başta yük 1.82 1.31 1.39 · GEÇERLİ · 22:35:33
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-a57f09e6227608379 · durum fis · kilit 2026-06-30 · kapsam 2026-06-30 · yük (başta) 1.90 1.37 1.41 · TZ UTC
+  fis Bilanço 2026-10-08: ilk 4879.3 · en iyi 4645.1 · ortanca 4775.9 · en kötü 4980.6 ms · olay döngüsü en çok 100.4 ms (n=5) · özet 9ce7cd9f00aa35d4 · {"kesinDegil":["tamamlanmamis-acilis","smm-tahmini","kural-farki","kapanmamis-yil","bilgi-amacli"],"bilgi":null,"dnk":4776835620}
+  fis GT yıl 2026: ilk 3365.3 · en iyi 3169 · ortanca 3240.1 · en kötü 3315.2 ms · olay döngüsü en çok 11.4 ms (n=5) · özet f73758540dae46c3 · {"kesinDegil":["smm-tahmini","kural-farki","bilgi-amacli"],"bilgi":null,"dnk":4776835620}
+  fis GT ikinci yarı 2026: ilk 3221.1 · en iyi 3223.1 · ortanca 3320.3 · en kötü 3545.3 ms · olay döngüsü en çok 10.7 ms (n=5) · özet 4e4672ba30ab8066 · {"kesinDegil":["smm-tahmini","kural-farki","bilgi-amacli"],"bilgi":null,"dnk":1965170586}
+  fis GT ilk yarı 2026: ilk 2655.4 · en iyi 2483.8 · ortanca 2678.8 · en kötü 2786.7 ms · olay döngüsü en çok 8.9 ms (n=5) · özet a0f76b4e866ca74f · {"kesinDegil":["smm-tahmini","kural-farki","bilgi-amacli"],"bilgi":null,"dnk":2811665034}
+  bellek (rss) 705 MB · yük (sonda) 1.87 1.48 1.44
+çıkış 0 · sonda yük 1.87 1.48 1.44 · 22:37:23

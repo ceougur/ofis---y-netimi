@@ -7,12 +7,15 @@ P=/dev/shm/c6on-hiz/hazir
 D=/dev/shm/c6on-hiz/olc
 YENI=/home/user/ofis---y-netimi/.claude/worktrees/agent-a57f09e6227608379
 TABAN=/dev/shm/c6on-x/eski
-TUR=${1:-1}; OUT=$2; TEKRAR=${3:-5}
+TUR=${1:-1}; OUT=$2; TEKRAR=${3:-5}; DURUMLAR=${4:-"kilitsiz fis bulgu1"}
 export HUKUK_LICENSE_URL=http://127.0.0.1:9
 mkdir -p "$OUT" || exit 1
-exec 9>$S/olcum.lock
-echo "tur $TUR · kilit bekleniyor $(date -u +%H:%M:%S)"
-flock -x -w 3600 9 || { echo "KİLİT alınamadı"; exit 3; }
+# HIZ_KILIT_DIS=1: kilidi çağıran tutar (flock -x -w 3600 <kilit> env HIZ_KILIT_DIS=1 timeout … bash hiz.sh …) — kilit beklemesi 30 dk sınırını yemesin (tur 2 ilk deneme: 24 dk bekleme → sınır).
+if [ "$HIZ_KILIT_DIS" != 1 ]; then
+  exec 9>$S/olcum.lock
+  echo "tur $TUR · kilit bekleniyor $(date -u +%H:%M:%S)"
+  flock -x -w 3600 9 || { echo "KİLİT alınamadı"; exit 3; }
+fi
 echo "tur $TUR · kilit alındı $(date -u +%H:%M:%S) · yük $(cut -d' ' -f1-3 /proc/loadavg) · yeni $(git -C $YENI rev-parse --short=9 HEAD) · taban $(git -C $TABAN rev-parse --short=9 HEAD)"
 one() {
   kod=$1; kip=$2
@@ -31,7 +34,7 @@ one() {
   rm -rf "$D"
 }
 if [ $((TUR % 2)) -eq 1 ]; then ORDER="taban yeni"; else ORDER="yeni taban"; fi
-for kip in kilitsiz fis bulgu1; do
+for kip in $DURUMLAR; do
   for kod in $ORDER; do one $kod $kip; done
 done
 echo "tur $TUR bitti $(date -u +%H:%M:%S) · yük $(cut -d' ' -f1-3 /proc/loadavg)"

@@ -1,6 +1,6 @@
 # Ç6-ÖN — rapor taslağı (2.5.2, iş listesi A madde 18; taban `t252-c6on-taban` = 04cd95816; yedek dalı `claude/ajan-252-c6on`)
 
-SÜREN KOŞU: sürücü eşleme mutantları S1–S6 (var olan program.json'larla yeniden karşılaştırma; /dev/shm/c6on-x/surmut-cikti — yeniden üretilebilir) ve eşdeğerlik UTC (/dev/shm/c6on-x/esdeger-UTC.json). Kesilirse yalnız bu ikisi yeniden.
+SÜREN KOŞU: hız turları (§5; ABBA, scratchpad/c6on/hiz — her tur ayrı, kanıt docs/kanit/2026-12-03/c6on-hiz/ her turdan sonra commit). Kesilirse yalnız kesilen tur / durum yeniden (ders 55).
 Biten: taban sürücü iki TZ (4 başarısız — tabanın bilinen P'leri); yeni sürücü iki TZ (§2); BULGU-1 testi ve sınıf tablosu testi iki TZ, eski kod kırmızısı iki TZ; düzeltme mutantları M1–M3 (§3).
 
 ## 1. EŞLEME TABLOSU (koddan ÖNCE yazıldı)
@@ -174,8 +174,8 @@ Kanıt: docs/kanit/2026-12-03/c6on-bulgu1-yeni2-*, c6on-bulgu1-taban-eski-kod-*,
 ### 3.4 Eşdeğerlik (taban ↔ yeni, aynı veri, bayt bayt; 13 c6h-v249 sınıfı × 6 durum × 9 okuma)
 UTC: 513 hücre, AYNI 501, FARK 12 — hepsi yalnız neden alanında ve hepsi beklenen yerde: dört sınıfın BULGU-1 gt26 / gt26b (8) ve iki fiş gt26a (4; ikinci fiş 01.01.2026 tarihli,
 dönemin içinde). Kurulamayan 21 durum: fiş yazılacak kural farkı olmayan sınıflar (boş, alış faturası, vergi), Açılış Olabilir onayı bekleyen sınıf (açılış — 2.5.1 fişi reddediyor) ve
-ikinci fişte düzeltilecek fark kalmayan sınıflar — bunların kilitsiz / fişsiz durumları karşılaştırıldı. Europe/Istanbul: SÜREN KOŞU (sonuç §3.4'e eklenecek).
-Kanıt: docs/kanit/2026-12-03/c6on-esdeger-UTC*.
+ikinci fişte düzeltilecek fark kalmayan sınıflar — bunların kilitsiz / fişsiz durumları karşılaştırıldı. Europe/Istanbul: AYNI — 513 hücre, AYNI 501, FARK 12; FARK listesi ve kurulamayan 21 durum UTC ile birebir (sonuç dosyaları karşılaştırıldı).
+Kanıt: docs/kanit/2026-12-03/c6on-esdeger-UTC*, c6on-esdeger-Istanbul*.
 
 ### 3.5 Mutantlar (hiçbiri commit edilmedi)
 | Mutant | Değişiklik | Sonuç |

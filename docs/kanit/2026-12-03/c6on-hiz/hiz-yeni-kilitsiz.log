@@ -5,3 +5,10 @@ kod /home/user/ofis---y-netimi/.claude/worktrees/agent-a57f09e6227608379 · duru
   kilitsiz GT ikinci yarı 2026: ilk 2666.8 · en iyi 2576.2 · ortanca 2765.8 · en kötü 2800.3 ms · olay döngüsü en çok 22.5 ms (n=5) · özet 1c60287f58e5e462 · {"kesinDegil":["smm-tahmini","bilgi-amacli"],"bilgi":null,"dnk":1965170586}
   bellek (rss) 779 MB · yük (sonda) 1.54 1.98 2.96
 çıkış 0 · sonda yük 1.54 1.98 2.96 · 21:58:29
+=== tur 2 · yeni · kilitsiz · başta yük 1.16 1.07 1.35 · GEÇERLİ · 22:33:00
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-a57f09e6227608379 · durum kilitsiz · kilit (yok) · kapsam (yok) · yük (başta) 1.11 1.06 1.34 · TZ UTC
+  kilitsiz Bilanço 2026-10-08: ilk 4001.4 · en iyi 3926.7 · ortanca 3988.7 · en kötü 4070 ms · olay döngüsü en çok 88 ms (n=5) · özet fbfcaba9235ca274 · {"kesinDegil":["tamamlanmamis-acilis","smm-tahmini","kapanmamis-yil","bilgi-amacli"],"bilgi":null,"dnk":4314580905}
+  kilitsiz GT yıl 2026: ilk 2814.6 · en iyi 2577.8 · ortanca 2677.9 · en kötü 2773.4 ms · olay döngüsü en çok 10.6 ms (n=5) · özet 083103f9678a7b70 · {"kesinDegil":["smm-tahmini","bilgi-amacli"],"bilgi":null,"dnk":4314580905}
+  kilitsiz GT ikinci yarı 2026: ilk 2756.1 · en iyi 2469.1 · ortanca 2618.7 · en kötü 2750.9 ms · olay döngüsü en çok 15 ms (n=5) · özet 1c60287f58e5e462 · {"kesinDegil":["smm-tahmini","bilgi-amacli"],"bilgi":null,"dnk":1965170586}
+  bellek (rss) 708 MB · yük (sonda) 1.37 1.14 1.35
+çıkış 0 · sonda yük 1.37 1.14 1.35 · 22:34:17
