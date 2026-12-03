@@ -1,0 +1,22 @@
+01:21 ölçüm başladı · yük 0.41 1.42 1.66 1/126 5870
+01:22 okuma taban tur 1 çıkış 0 · yük 0.77 1.35 1.62
+01:23 okuma yeni tur 1 çıkış 0 · yük 1.15 1.35 1.60
+01:24 okuma taban tur 2 çıkış 0 · yük 1.30 1.36 1.59
+01:25 okuma yeni tur 2 çıkış 0 · yük 1.58 1.45 1.61
+01:26 kabul.sh taban çıkış 0 · yük 1.24 1.37 1.57
+01:27 kabul.sh yeni çıkış 0 · yük 1.25 1.36 1.56
+01:27 BITTI · yük 1.25 1.36 1.56 1/123 6382
+01:30 yazım2 başladı · yük 0.10 0.80 1.30 1/124 6826
+01:30 yazım2 taban tur 1 çıkış 0 · yük 0.47 0.83 1.30
+01:31 yazım2 yeni tur 1 çıkış 0 · yük 1.22 0.98 1.33
+01:31 yazım2 taban tur 2 çıkış 0 · yük 1.24 1.01 1.33
+01:32 yazım2 yeni tur 2 çıkış 0 · yük 1.16 1.01 1.32
+01:32 yazım2 BITTI · yük 1.16 1.01 1.32 1/126 7092
+01:35 profil taban çıkış 0 · yük 2.99 1.61 1.48
+01:35 profil yeni çıkış 0 · yük 3.34 1.82 1.55
+01:42 yazım3 başladı · yük 0.43 0.87 1.17 1/118 10022
+01:42 yazım3 taban tur 1 çıkış 0 · yük 0.68 0.90 1.17
+01:43 yazım3 yeni tur 1 çıkış 0 · yük 0.87 0.93 1.17
+01:43 yazım3 taban tur 2 çıkış 0 · yük 0.91 0.93 1.17
+01:43 yazım3 yeni tur 2 çıkış 0 · yük 1.00 0.95 1.17
+01:44 yazım3 BITTI · yük 1.00 0.95 1.17 1/118 10122

@@ -1,0 +1,645 @@
+TAP version 13
+# (node:23566) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: BM-T5-3 — etkin Kural Farkı Düzeltme Fişi varken devirin alt defter iletisi önce Ters Kaydet der
+    # Subtest: alt defter farkı + etkin fiş: 1. adım Ters Kaydet (fiş no + tarih); Kilidi Aç 409; adımlar uygulanınca alt defter farkı kalkar
+    not ok 1 - alt defter farkı + etkin fiş: 1. adım Ters Kaydet (fiş no + tarih); Kilidi Aç 409; adımlar uygulanınca alt defter farkı kalkar
+      ---
+      duration_ms: 1448.370628
+      type: 'test'
+      location: '/dev/shm/kilit-k1/eski/test/kilit-bm-t5-3-251.test.mjs:31:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        -   "Önce Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş 2026-000001 (01.12.2026) fişini Ters Kaydet ile geri alın; fiş etkinken kilit açılamaz.",
+            "Yönetim › Sistem › Dönem Kilidi'nde Kilidi Aç'ı seçin.",
+            'Kilidi yeniden 30.11.2026 gününe koyun (Yeniden Kilitle); kilitli dönem güncel kuralla yeniden donar.',
+            "Dondurma bitince Ön İzleme'yi yeniden başlatın."
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: "Önce Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş 2026-000001 (01.12.2026) fişini Ters Kaydet ile geri alın; fiş etkinken kilit açılamaz."
+        1: "Yönetim › Sistem › Dönem Kilidi'nde Kilidi Aç'ı seçin."
+        2: 'Kilidi yeniden 30.11.2026 gününe koyun (Yeniden Kilitle); kilitli dönem güncel kuralla yeniden donar.'
+        3: "Dondurma bitince Ön İzleme'yi yeniden başlatın."
+      actual:
+        0: "Yönetim › Sistem › Dönem Kilidi'nde Kilidi Aç'ı seçin."
+        1: 'Kilidi yeniden 30.11.2026 gününe koyun (Yeniden Kilitle); kilitli dönem güncel kuralla yeniden donar.'
+        2: "Dondurma bitince Ön İzleme'yi yeniden başlatın."
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit-k1/eski/test/kilit-bm-t5-3-251.test.mjs:70:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..1
+not ok 1 - BM-T5-3 — etkin Kural Farkı Düzeltme Fişi varken devirin alt defter iletisi önce Ters Kaydet der
+  ---
+  duration_ms: 1449.782763
+  type: 'suite'
+  location: '/dev/shm/kilit-k1/eski/test/kilit-bm-t5-3-251.test.mjs:30:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:23577) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23577) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: S-KD2-3 = A — etkin Kural Farkı Düzeltme Fişi varken Dönem Kilidi açılamaz
+    # Subtest: v2.4.9 verisi: fiş yazılır → Kilidi Kaldır ve geriye alma 409 (dört alan, kilit değişmez) → aynı gün 200 → Ters Kaydet → açılır → yeniden kilit → ikinci fiş yok, defter tutar
+    not ok 1 - v2.4.9 verisi: fiş yazılır → Kilidi Kaldır ve geriye alma 409 (dört alan, kilit değişmez) → aynı gün 200 → Ters Kaydet → açılır → yeniden kilit → ikinci fiş yok, defter tutar
+      ---
+      duration_ms: 959.818863
+      type: 'test'
+      location: '/dev/shm/kilit-k1/eski/test/kilit-s-kd2-3-251.test.mjs:32:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"lockedUntil":"","frozenThrough":"","freeze":{"running":false,"phase":"tamam","done":18,"total":18,"run":1,"error":"","coverage":"","cleanup":{"running":false,"removed":0},"pending":null,"active":false}}
+        
+        200 !== 409
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 409
+      actual: 200
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit-k1/eski/test/kilit-s-kd2-3-251.test.mjs:58:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..1
+not ok 2 - S-KD2-3 = A — etkin Kural Farkı Düzeltme Fişi varken Dönem Kilidi açılamaz
+  ---
+  duration_ms: 966.991616
+  type: 'suite'
+  location: '/dev/shm/kilit-k1/eski/test/kilit-s-kd2-3-251.test.mjs:31:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:23598) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23598) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23598) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: S-KD3-1 = a — kilitten sonra kısmi POS iadesi kilitli dönemi değiştirmez, ayrı kalem olur
+    # Subtest: tam POS tahsilatı (bağsız) — kararın örneği
+    ok 1 - tam POS tahsilatı (bağsız) — kararın örneği
+      ---
+      duration_ms: 1826.619641
+      type: 'test'
+      ...
+# (node:23598) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23598) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tam POS tahsilatı faturaya bağlı
+    ok 2 - tam POS tahsilatı faturaya bağlı
+      ---
+      duration_ms: 1699.529888
+      type: 'test'
+      ...
+# (node:23598) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kısmi POS tahsilatı (300; fatura 200 açık)
+    ok 3 - kısmi POS tahsilatı (300; fatura 200 açık)
+      ---
+      duration_ms: 1384.183848
+      type: 'test'
+      ...
+    1..3
+ok 3 - S-KD3-1 = a — kilitten sonra kısmi POS iadesi kilitli dönemi değiştirmez, ayrı kalem olur
+  ---
+  duration_ms: 4911.762928
+  type: 'suite'
+  ...
+# (node:23615) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23615) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: S-T4-1 = A — kilitten sonra kurulan bağ kilit anındaki bağsız kapanışı kaydırmaz (sınıf sınıf)
+    # Subtest: veri tabanı (ders 3): kilit K; bağlı tahsilat / ödemeler kilitten SONRA yazıldı, tarihleri K'den sonra, hedefleri ≤K belge
+    ok 1 - veri tabanı (ders 3): kilit K; bağlı tahsilat / ödemeler kilitten SONRA yazıldı, tarihleri K'den sonra, hedefleri ≤K belge
+      ---
+      duration_ms: 3.399858
+      type: 'test'
+      ...
+    # Subtest: a: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)
+    not ok 2 - a: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)
+      ---
+      duration_ms: 2.807942
+      type: 'test'
+      location: '/dev/shm/kilit-k1/eski/test/kilit-s-t4-1-251.test.mjs:44:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        a açık kalemler
+        + actual - expected
+        
+          [
+            [
+              'a_f3',
+              'receivable',
+              '2026-12-22',
+        +     40800
+        -     28000
+            ],
+            [
+              'a_f2',
+              'receivable',
+              '2027-01-19',
+        +     111740
+        -     124540
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'a_f3'
+          1: 'receivable'
+          2: '2026-12-22'
+          3: 28000
+        1:
+          0: 'a_f2'
+          1: 'receivable'
+          2: '2027-01-19'
+          3: 124540
+      actual:
+        0:
+          0: 'a_f3'
+          1: 'receivable'
+          2: '2026-12-22'
+          3: 40800
+        1:
+          0: 'a_f2'
+          1: 'receivable'
+          2: '2027-01-19'
+          3: 111740
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit-k1/eski/test/kilit-s-t4-1-251.test.mjs:47:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: b: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)
+    ok 3 - b: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)
+      ---
+      duration_ms: 6.072734
+      type: 'test'
+      ...
+    # Subtest: cb: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)
+    not ok 4 - cb: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)
+      ---
+      duration_ms: 1.638879
+      type: 'test'
+      location: '/dev/shm/kilit-k1/eski/test/kilit-s-t4-1-251.test.mjs:44:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        cb açık kalemler
+        + actual - expected
+        
+          [
+            [
+              'cb_f3',
+              'receivable',
+              '2026-12-01',
+        +     30000
+        -     20000
+            ],
+            [
+              'cb_f2',
+              'receivable',
+              '2027-02-01',
+        +     90000
+        -     100000
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'cb_f3'
+          1: 'receivable'
+          2: '2026-12-01'
+          3: 20000
+        1:
+          0: 'cb_f2'
+          1: 'receivable'
+          2: '2027-02-01'
+          3: 100000
+      actual:
+        0:
+          0: 'cb_f3'
+          1: 'receivable'
+          2: '2026-12-01'
+          3: 30000
+        1:
+          0: 'cb_f2'
+          1: 'receivable'
+          2: '2027-02-01'
+          3: 90000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit-k1/eski/test/kilit-s-t4-1-251.test.mjs:47:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: ck: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)
+    ok 5 - ck: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)
+      ---
+      duration_ms: 5.493559
+      type: 'test'
+      ...
+    # Subtest: c2: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)
+    not ok 6 - c2: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)
+      ---
+      duration_ms: 1.659106
+      type: 'test'
+      location: '/dev/shm/kilit-k1/eski/test/kilit-s-t4-1-251.test.mjs:44:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        c2 açık kalemler
+        + actual - expected
+        
+          [
+            [
+              'c2_f3',
+              'receivable',
+              '2026-12-01',
+        +     30000
+        -     29000
+            ],
+            [
+              'c2_f2',
+              'receivable',
+              '2027-02-01',
+        +     99000
+        -     100000
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'c2_f3'
+          1: 'receivable'
+          2: '2026-12-01'
+          3: 29000
+        1:
+          0: 'c2_f2'
+          1: 'receivable'
+          2: '2027-02-01'
+          3: 100000
+      actual:
+        0:
+          0: 'c2_f3'
+          1: 'receivable'
+          2: '2026-12-01'
+          3: 30000
+        1:
+          0: 'c2_f2'
+          1: 'receivable'
+          2: '2027-02-01'
+          3: 99000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit-k1/eski/test/kilit-s-t4-1-251.test.mjs:47:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: d: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)
+    ok 7 - d: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)
+      ---
+      duration_ms: 5.167111
+      type: 'test'
+      ...
+    # Subtest: e: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)
+    not ok 8 - e: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)
+      ---
+      duration_ms: 1.408208
+      type: 'test'
+      location: '/dev/shm/kilit-k1/eski/test/kilit-s-t4-1-251.test.mjs:44:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        e açık kalemler
+        + actual - expected
+        
+          [
+            [
+              'e_p3',
+              'payable',
+              '2026-12-22',
+        +     40800
+        -     28000
+            ],
+            [
+              'e_p2',
+              'payable',
+              '2027-01-19',
+        +     111740
+        -     124540
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'e_p3'
+          1: 'payable'
+          2: '2026-12-22'
+          3: 28000
+        1:
+          0: 'e_p2'
+          1: 'payable'
+          2: '2027-01-19'
+          3: 124540
+      actual:
+        0:
+          0: 'e_p3'
+          1: 'payable'
+          2: '2026-12-22'
+          3: 40800
+        1:
+          0: 'e_p2'
+          1: 'payable'
+          2: '2027-01-19'
+          3: 111740
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit-k1/eski/test/kilit-s-t4-1-251.test.mjs:47:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: e2: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)
+    not ok 9 - e2: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)
+      ---
+      duration_ms: 1.689846
+      type: 'test'
+      location: '/dev/shm/kilit-k1/eski/test/kilit-s-t4-1-251.test.mjs:44:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        e2 açık kalemler
+        + actual - expected
+        
+          [
+            [
+              'e2_p3',
+              'payable',
+              '2026-12-22',
+        +     30000
+        -     17200
+            ],
+            [
+              'e2_p2',
+              'payable',
+              '2027-01-19',
+        +     67200
+        -     80000
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'e2_p3'
+          1: 'payable'
+          2: '2026-12-22'
+          3: 17200
+        1:
+          0: 'e2_p2'
+          1: 'payable'
+          2: '2027-01-19'
+          3: 80000
+      actual:
+        0:
+          0: 'e2_p3'
+          1: 'payable'
+          2: '2026-12-22'
+          3: 30000
+        1:
+          0: 'e2_p2'
+          1: 'payable'
+          2: '2027-01-19'
+          3: 67200
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit-k1/eski/test/kilit-s-t4-1-251.test.mjs:47:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: g: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)
+    not ok 10 - g: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)
+      ---
+      duration_ms: 1.249378
+      type: 'test'
+      location: '/dev/shm/kilit-k1/eski/test/kilit-s-t4-1-251.test.mjs:44:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        g açık kalemler
+        + actual - expected
+        
+          [
+            [
+              'g_f3',
+              'receivable',
+              '2026-12-22',
+        +     40800
+        -     28000
+            ],
+            [
+              'g_f2',
+              'receivable',
+              '2027-01-19',
+        +     111740
+        -     124540
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'g_f3'
+          1: 'receivable'
+          2: '2026-12-22'
+          3: 28000
+        1:
+          0: 'g_f2'
+          1: 'receivable'
+          2: '2027-01-19'
+          3: 124540
+      actual:
+        0:
+          0: 'g_f3'
+          1: 'receivable'
+          2: '2026-12-22'
+          3: 40800
+        1:
+          0: 'g_f2'
+          1: 'receivable'
+          2: '2027-01-19'
+          3: 111740
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit-k1/eski/test/kilit-s-t4-1-251.test.mjs:47:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: z: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)
+    ok 11 - z: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)
+      ---
+      duration_ms: 4.710963
+      type: 'test'
+      ...
+    # Subtest: a (tohum 11 eşdeğeri) — fatura kartı: FIS-1'in kapatanları YALNIZ iade 175,20 + bağsız havale 175,20; 128,00 FIS-3'ü "Bağsız (kilitli dönemde kapanmıştı)" diye kapatır
+    not ok 12 - a (tohum 11 eşdeğeri) — fatura kartı: FIS-1'in kapatanları YALNIZ iade 175,20 + bağsız havale 175,20; 128,00 FIS-3'ü "Bağsız (kilitli dönemde kapanmıştı)" diye kapatır
+      ---
+      duration_ms: 6.73874
+      type: 'test'
+      location: '/dev/shm/kilit-k1/eski/test/kilit-s-t4-1-251.test.mjs:56:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        FIS-1 kapatanları: [["Bağlı",12800],["Bağlı",17520],["Otomatik (vadesi en önce gelen)",4720]]
+        + actual - expected
+        
+          [
+            [
+              'Bağlı',
+        +     12800
+        +   ],
+        +   [
+        +     'Bağlı',
+              17520
+            ],
+            [
+              'Otomatik (vadesi en önce gelen)',
+        +     4720
+        -     17520
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'Bağlı'
+          1: 17520
+        1:
+          0: 'Otomatik (vadesi en önce gelen)'
+          1: 17520
+      actual:
+        0:
+          0: 'Bağlı'
+          1: 12800
+        1:
+          0: 'Bağlı'
+          1: 17520
+        2:
+          0: 'Otomatik (vadesi en önce gelen)'
+          1: 4720
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit-k1/eski/test/kilit-s-t4-1-251.test.mjs:61:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: e (ödenecek yönü) — fatura durumu ve NET görünüm aynı: AL-1 kapalı (iade + bağsız Ödeme), 128,00 AL-3'te kilitli kapanış
+    not ok 13 - e (ödenecek yönü) — fatura durumu ve NET görünüm aynı: AL-1 kapalı (iade + bağsız Ödeme), 128,00 AL-3'te kilitli kapanış
+      ---
+      duration_ms: 1.166893
+      type: 'test'
+      location: '/dev/shm/kilit-k1/eski/test/kilit-s-t4-1-251.test.mjs:65:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        408 !== 280
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 280
+      actual: 408
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit-k1/eski/test/kilit-s-t4-1-251.test.mjs:68:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..13
+not ok 4 - S-T4-1 = A — kilitten sonra kurulan bağ kilit anındaki bağsız kapanışı kaydırmaz (sınıf sınıf)
+  ---
+  duration_ms: 3242.795448
+  type: 'suite'
+  location: '/dev/shm/kilit-k1/eski/test/kilit-s-t4-1-251.test.mjs:25:1'
+  failureType: 'subtestsFailed'
+  error: '8 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: S-T4-1 = A — kilit YOKKEN bağ önceliği aynen (karar (2); kural yalnız kilitli dönemde)
+    # Subtest: a (kilitsiz): bağ hedefini kapatır, bağsız ödeme serbest kalır — [408,1117.4]
+    ok 1 - a (kilitsiz): bağ hedefini kapatır, bağsız ödeme serbest kalır — [408,1117.4]
+      ---
+      duration_ms: 1.00473
+      type: 'test'
+      ...
+    # Subtest: e2 (kilitsiz): bağ hedefini kapatır, bağsız ödeme serbest kalır — [300,672]
+    ok 2 - e2 (kilitsiz): bağ hedefini kapatır, bağsız ödeme serbest kalır — [300,672]
+      ---
+      duration_ms: 0.445567
+      type: 'test'
+      ...
+    # Subtest: b (kilitsiz): bağ hedefini kapatır, bağsız ödeme serbest kalır — [300,672]
+    ok 3 - b (kilitsiz): bağ hedefini kapatır, bağsız ödeme serbest kalır — [300,672]
+      ---
+      duration_ms: 2.637435
+      type: 'test'
+      ...
+    1..3
+ok 5 - S-T4-1 = A — kilit YOKKEN bağ önceliği aynen (karar (2); kural yalnız kilitli dönemde)
+  ---
+  duration_ms: 2397.088445
+  type: 'suite'
+  ...
+1..5
+# tests 21
+# suites 5
+# pass 11
+# fail 10
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15538.069741

@@ -1,0 +1,32 @@
+{
+  "ad": "sur7-oz-denetim-Istanbul",
+  "komut": "python3 -I -B test/bagimsiz/muhasebe-surucu/devir_oz_denetim.py --kok /home/user/ofis---y-netimi/.claude/worktrees/agent-a043f1e9b45a552f7 --cikti /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/sur7d/cikti-devirli-Istanbul --tz Europe-Istanbul",
+  "commit": "8ada284c85b9e08921337f28bec70e0cbc7f1c4d",
+  "dal": "worktree-agent-a043f1e9b45a552f7",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T00:14:09.622Z",
+  "sure_sn": 3.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 11,
+    "gecen": 11,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/sur7d/kanit/2026-12-03/sur7-oz-denetim-Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a043f1e9b45a552f7",
+  "ham_cikti_sha256": "12193cc7e5df4e75d47bd087f0062999ec5a5f67138b3a8f88bc35b260839617",
+  "ham_cikti_bayt": 3221
+}

@@ -1,0 +1,3 @@
+Borç Yaz: ortanca 119.5 ms · en az 110.5 · p90 151.8 · en çok 174.8 · olay döngüsü en çok 122.9 ms · tek tek: 115.5, 133.8, 125.3, 121.9, 151.8, 174.8, 119.5, 119.1, 113, 110.5, 112.3, 113.3
+nakit tahsilat: ortanca 144.8 ms · en az 131.4 · p90 160.8 · en çok 201.6 · olay döngüsü en çok 0 ms · tek tek: 160, 136.8, 142.7, 160.8, 201.6, 144.8, 136, 142.7, 132.8, 131.4, 149, 148.6
+kod /dev/shm/sa-kl · tekrar 12 (+2 ısınma) · yük (sonda) 0.87 0.93 1.17

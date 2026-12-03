@@ -1,0 +1,58 @@
+{
+  "ad": "kilit-komsu-kural-utc",
+  "komut": "node --test --test-concurrency=2 test/acilis-duzeni-v249-250.test.mjs test/acilis-olabilir-250.test.mjs test/c6h-kural-farki-fis.test.mjs test/c6h-tek-okuma.test.mjs test/c7b-eski-surum-sinif-250.test.mjs test/devir-d3-kural.test.mjs test/devir-d3-olgu.test.mjs test/donmus-defter-tur1-250.test.mjs test/donmus-defter-tur3-250.test.mjs test/donmus-defter-tur4-250.test.mjs test/hesapsiz-acilis-v249-250.test.mjs test/kg16-geri-alma-250.test.mjs test/kural-farki-alarm-250.test.mjs test/kural-farki-duzeltme-250.test.mjs test/kural-farki-yil-250.test.mjs test/pos-komisyon-v249-250.test.mjs test/supheli-kuyruk-defter-250.test.mjs",
+  "commit": "544e7aa77726e873ab73bd6203de48168dcb6822",
+  "dal": "worktree-agent-a532fd824fd23d232",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v880 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-11-27T23:06:45.601Z",
+  "sure_sn": 202.3,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 163,
+    "gecen": 158,
+    "basarisiz": 5,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 5 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.0 Ç6-HESAP tur 4 — ORTA-2: Kural Farkı Düzeltme Fişi'nden sonra Kesin Değil (Yönetim'in KALAN'ı) › kasa: fişten sonra kilit 31.12.2025'e geri çekilir → fişin 770 / 770.90 satırı fazla → neden KALAN ile (Yönetim ön izlemesinin satırları)",
+      "konum": "test/c6h-kural-farki-fis.test.mjs:138:3",
+      "hata": "{\"ok\":false,\"error\":\"Fiş 2026-000001 (01.07.2026, 6.300,00 TL) numaralı Kural Farkı Düzeltme Fişi kilitli dönemin (30.06.2026 ve öncesi) Kural Değişikliği Farkını düzeltiyor. Kilit 31.12.2025 gününe alınırsa kilitli dönem yeniden donar ve aynı fark ikinci bir fişle yeniden düzeltilebilir; fark iki k · 409 !== 200 (beklenen 200, gelen 409)"
+    },
+    {
+      "ad": "2.5.0 Ç6-HESAP tur 5 — KALAN'ın kapsam okuması tek çağrıda: yanıtlar tur 4 ile BAYT BAYT aynı (13 kilitli fikstür) › kasa: fişten sonra kilit 31.12.2025'e geri çekilir (KALAN ≠ 0) — yeni = tur 4",
+      "konum": "test/c6h-tek-okuma.test.mjs:186:3",
+      "hata": "kilit 2025-12-31: 409 {\"ok\":false,\"error\":\"Fiş 2026-000001 (01.07.2026, 6.300,00 TL) numaralı Kural Farkı Düzeltme Fişi kilitli dönemin (30.06.2026 ve öncesi) Kural Değişikliği Farkını düzeltiyor. Kilit 31.12.2025 gününe alınırsa kilitli dönem yeniden donar ve aynı fark ikinci bir fişle yeniden düzeltilebilir; fark iki k · 409 !== 200 (beklenen 200, gelen 409)"
+    },
+    {
+      "ad": "Ç5-A tur 2b İş 2 — Kural Farkı Düzeltme Fişi › [5] fazla düzeltme: fişten sonra kilit kaldırılır → uyarı (kilit olmasa da görünür); yeniden kilitlenir → yine fazla; ters kayıtla temiz",
+      "konum": "test/kural-farki-duzeltme-250.test.mjs:246:3",
+      "hata": "Expected values to be strictly equal: · 409 !== 200 (beklenen 200, gelen 409)"
+    },
+    {
+      "ad": "Ç5-A tur 2e — Kural Farkı Düzeltme Fişi: yıl kuralı (program, v2.4.9 verisi) › [y7] S174 = A uçtan uca: fiş 2026 → kilit 30.12 (602) → kilit 31.12 (671) → aday onayı → 'Fişle düzeltilebilen fark kalmadı' + Düzeltildi; ikinci fiş; ters kayıt; kilit kaldır / yeniden kilitle",
+      "konum": "test/kural-farki-yil-250.test.mjs:147:3",
+      "hata": "kilit yok: 409 {\"ok\":false,\"error\":\"Fiş 2026-000001 (06.10.2026, 700,00 TL) numaralı Kural Farkı Düzeltme Fişi kilitli dönemin (31.12.2026 ve öncesi) Kural Değişikliği Farkını düzeltiyor. Kilit kaldırılırsa kilitli dönem yeniden donar ve aynı fark ikinci bir fişle yeniden düzeltilebilir; fark iki kez sayılır, deft · 409 !== 200 (beklenen 200, gelen 409)"
+    },
+    {
+      "ad": "Ç5-A tur 2e — Kural Farkı Düzeltme Fişi: yıl kuralı (program, v2.4.9 verisi) › [y10] S185 = A uçtan uca: 2027 fişi → kilit 30.11.2026'ya geri — (b) doğrudan: Düzeltildi, 2026'ya fiş yok, yeni 2026 farkı 602'ye; (a) önce kaldır: fiş fazla, ipucu kendi yılında ters kayıt, ters kayıtla temiz",
+      "konum": "test/kural-farki-yil-250.test.mjs:319:3",
+      "hata": "kilit 2026-11-30: 409 {\"ok\":false,\"error\":\"Fiş 2027-000001 (01.01.2027, 700,00 TL) numaralı Kural Farkı Düzeltme Fişi kilitli dönemin (31.12.2026 ve öncesi) Kural Değişikliği Farkını düzeltiyor. Kilit 30.11.2026 gününe alınırsa kilitli dönem yeniden donar ve aynı fark ikinci bir fişle yeniden düzeltilebilir; fark iki kez · 409 !== 200 (beklenen 200, gelen 409)"
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kilit-k1/kanit/2026-11-27/kilit-komsu-kural-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a532fd824fd23d232",
+  "ham_cikti_sha256": "63e0c552bb8bbeff1ba810b3cba746026397a4959a90f946767ba48060bfdece",
+  "ham_cikti_bayt": 124371
+}

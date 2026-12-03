@@ -49,6 +49,44 @@ def yilsiz(m):
 
 def boz(P, ad):
     """Öz denetim: programın PLAN girdisini bellekte boz (dosyaya yazılmaz). Dönüş: bozmanın yapıldığı yer (yapılamadıysa None)."""
+    # SÜRÜCÜ BAKIMI 7 — üç yeni bozma (görev metni İş 4): redkod (yeni red kodu eşlemesi bozulur: programın `kural-farki-kilit` maddesi tek nedenli `kural-farki` gibi okunur) ·
+    # olayatla (yeni olay türü atlanır: `hesapsiz_pos` / `donem_kilidi_ac` / `devir_kapanisi` olayı programa uygulanmamış — api_yok — sayılır) · kayitgunu (s140 sınıfı: K+1 Kayıt
+    # Tarihli Excel kartı bir gün kayar — kartın programdaki defter maddesi (olayın kendi farkı) arşivin K kapanışına eklenir, kart K'de sayılmış gibi).
+    if ad == "redkod":
+        for x in P["olaylar"]:
+            if x.get("tur") == "devir" and x.get("durum") == "red" and "kural-farki-kilit" in str(x.get("kod") or "").split(","):
+                x["kod"] = ",".join("kural-farki" if k == "kural-farki-kilit" else k for k in str(x["kod"]).split(","))
+                return f"olay {x['no']}: programın 'kural-farki-kilit' maddesi 'kural-farki' diye okundu"
+        return None
+    if ad in ("olayatla", "olayatla_kilit", "olayatla_kapanis"):
+        # olayatla: ilk yeni olay (senaryodaki sırayla); _kilit / _kapanis: yalnız donem_kilidi_ac / devir_kapanisi (her yeni olay türünün atlanması ayrı yakalanır).
+        turler = {"olayatla": ("hesapsiz_pos", "donem_kilidi_ac", "devir_kapanisi"), "olayatla_kilit": ("donem_kilidi_ac",), "olayatla_kapanis": ("devir_kapanisi",)}[ad]
+        for x in P["olaylar"]:
+            if x.get("tur") in turler and x.get("durum") in ("yapildi", "red"):
+                x["durum"], x["neden"] = "api_yok", f"öz denetim: olay türü sürücüde atlandı ({x['tur']})"
+                return f"olay {x['no']} {x['tur']} atlandı (api_yok)"
+        return None
+    if ad == "kayitgunu":
+        import datetime
+        for dad, d in (P.get("devirler") or {}).items():
+            K = d.get("K") or ""
+            if not K:
+                continue
+            k1 = (datetime.date.fromisoformat(K) + datetime.timedelta(days=1)).isoformat()
+            ters = {v: k for k, v in ((d.get("kimlik") or {}).get("cari") or {}).items()}
+            for x in P["olaylar"]:
+                if x.get("tur") == "taksit_excel" and x.get("tarih") == k1 and x.get("delta"):
+                    for sec in (d.get("sonuclar") or {}).values():
+                        ar = (((sec or {}).get("sonuc") or {}).get("plan") or {}).get("archive") or {}
+                        kb = ar.setdefault("kapanisBakiyeleri", [])
+                        for hesap, v in (x["delta"].get("ana") or {}).items():
+                            if hesap in ("120", "320", "336"):
+                                for c, cv in (x["delta"].get("cari") or {}).items():
+                                    kb.append({"hesap": hesap, "alt": "", "cari": ters.get(c, c), "minor": cv})
+                            else:
+                                kb.append({"hesap": hesap, "alt": "", "cari": "", "minor": v})
+                    return f"{dad}: {x.get('id')} (Kayıt Tarihi {k1}) bir gün kaydı — maddesi K kapanışına eklendi"
+        return None
     for dad, d in (P.get("devirler") or {}).items():
         sonuc = ((d.get("sonuclar") or {}).get(d.get("secenek")) or {}).get("sonuc") or {}
         plan = sonuc.get("plan") or {}

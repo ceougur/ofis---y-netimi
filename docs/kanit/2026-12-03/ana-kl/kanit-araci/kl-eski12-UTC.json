@@ -1,0 +1,158 @@
+{
+  "ad": "kl-eski12-UTC",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/kilit-bm-t5-3-251.test.mjs test/kilit-s-kd2-3-251.test.mjs test/kilit-s-kd3-1-251.test.mjs test/kilit-s-t4-1-251.test.mjs test/kilit2-bag-izi-251.test.mjs test/kilit2-devir-sonradan-kilit-251.test.mjs test/kilit2-ileti-adimlari-251.test.mjs test/kilit2-s-sur-1-251.test.mjs test/kilit2-s-t4-1-k-251.test.mjs test/kilit3-s255-kilit-252.test.mjs test/kilit3-sk65-252.test.mjs test/kilit3-zincir-252.test.mjs",
+  "commit": null,
+  "dal": null,
+  "kirli": null,
+  "izlenmeyen": null,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-02T18:34:02.732Z",
+  "sure_sn": 43.6,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 74,
+    "gecen": 23,
+    "basarisiz": 51,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 51 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "BM-T5-3 — etkin Kural Farkı Düzeltme Fişi varken devirin alt defter iletisi önce Ters Kaydet der › alt defter farkı + etkin fiş: 1. adım Ters Kaydet (fiş no + tarih); Kilidi Aç 409; adımlar uygulanınca alt defter farkı kalkar",
+      "konum": "test/kilit-bm-t5-3-251.test.mjs:31:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "S-KD2-3 = A — etkin Kural Farkı Düzeltme Fişi varken Dönem Kilidi açılamaz › v2.4.9 verisi: fiş yazılır → Kilidi Kaldır ve geriye alma 409 (dört alan, kilit değişmez) → aynı gün 200 → Ters Kaydet → açılır → yeniden kilit → ikinci fiş yok, defter tutar",
+      "konum": "test/kilit-s-kd2-3-251.test.mjs:32:3",
+      "hata": "{\"lockedUntil\":\"\",\"frozenThrough\":\"\",\"freeze\":{\"running\":false,\"phase\":\"tamam\",\"done\":18,\"total\":18,\"run\":1,\"error\":\"\",\"coverage\":\"\",\"cleanup\":{\"running\":false,\"removed\":0},\"pending\":null,\"active\":false}} · 200 !== 409 (beklenen 409, gelen 200)"
+    },
+    {
+      "ad": "S-T4-1 = A — kilitten sonra kurulan bağ kilit anındaki bağsız kapanışı kaydırmaz (sınıf sınıf) › a: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)",
+      "konum": "test/kilit-s-t4-1-251.test.mjs:44:5",
+      "hata": "a açık kalemler · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "S-T4-1 = A — kilitten sonra kurulan bağ kilit anındaki bağsız kapanışı kaydırmaz (sınıf sınıf) › cb: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)",
+      "konum": "test/kilit-s-t4-1-251.test.mjs:44:5",
+      "hata": "cb açık kalemler · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "S-T4-1 = A — kilitten sonra kurulan bağ kilit anındaki bağsız kapanışı kaydırmaz (sınıf sınıf) › c2: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)",
+      "konum": "test/kilit-s-t4-1-251.test.mjs:44:5",
+      "hata": "c2 açık kalemler · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "S-T4-1 = A — kilitten sonra kurulan bağ kilit anındaki bağsız kapanışı kaydırmaz (sınıf sınıf) › e: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)",
+      "konum": "test/kilit-s-t4-1-251.test.mjs:44:5",
+      "hata": "e açık kalemler · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "S-T4-1 = A — kilitten sonra kurulan bağ kilit anındaki bağsız kapanışı kaydırmaz (sınıf sınıf) › e2: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)",
+      "konum": "test/kilit-s-t4-1-251.test.mjs:44:5",
+      "hata": "e2 açık kalemler · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "S-T4-1 = A — kilitten sonra kurulan bağ kilit anındaki bağsız kapanışı kaydırmaz (sınıf sınıf) › g: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)",
+      "konum": "test/kilit-s-t4-1-251.test.mjs:44:5",
+      "hata": "g açık kalemler · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "S-T4-1 = A — kilitten sonra kurulan bağ kilit anındaki bağsız kapanışı kaydırmaz (sınıf sınıf) › a (tohum 11 eşdeğeri) — fatura kartı: FIS-1'in kapatanları YALNIZ iade 175,20 + bağsız havale 175,20; 128,00 FIS-3'ü \"Bağsız (kilitli dönemde kapanmıştı)\" diye kapatır",
+      "konum": "test/kilit-s-t4-1-251.test.mjs:56:3",
+      "hata": "FIS-1 kapatanları: [[\"Bağlı\",12800],[\"Bağlı\",17520],[\"Otomatik (vadesi en önce gelen)\",4720]] · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "S-T4-1 = A — kilitten sonra kurulan bağ kilit anındaki bağsız kapanışı kaydırmaz (sınıf sınıf) › e (ödenecek yönü) — fatura durumu ve NET görünüm aynı: AL-1 kapalı (iade + bağsız Ödeme), 128,00 AL-3'te kilitli kapanış",
+      "konum": "test/kilit-s-t4-1-251.test.mjs:65:3",
+      "hata": "Expected values to be strictly equal: · 408 !== 280 (beklenen 280, gelen 408)"
+    },
+    {
+      "ad": "BM (d) — kilit sınırıyla kesilen bağ tahsilat hareketinde ve bağlanan faturanın kartında yazılır › a: fatura kartında kesilen tutar(lar) ve hareketlerin notu",
+      "konum": "test/kilit2-bag-izi-251.test.mjs:37:5",
+      "hata": "a_f1 lockCuts · + actual - expected · + [] (beklenen , gelen )"
+    },
+    {
+      "ad": "BM (d) — kilit sınırıyla kesilen bağ tahsilat hareketinde ve bağlanan faturanın kartında yazılır › cb: fatura kartında kesilen tutar(lar) ve hareketlerin notu",
+      "konum": "test/kilit2-bag-izi-251.test.mjs:37:5",
+      "hata": "cb_f lockCuts · + actual - expected · + [] (beklenen , gelen )"
+    },
+    {
+      "ad": "BM (d) — kilit sınırıyla kesilen bağ tahsilat hareketinde ve bağlanan faturanın kartında yazılır › c2: fatura kartında kesilen tutar(lar) ve hareketlerin notu",
+      "konum": "test/kilit2-bag-izi-251.test.mjs:37:5",
+      "hata": "c2_f lockCuts · + actual - expected · + [] (beklenen , gelen )"
+    },
+    {
+      "ad": "BM (d) — kilit sınırıyla kesilen bağ tahsilat hareketinde ve bağlanan faturanın kartında yazılır › e: fatura kartında kesilen tutar(lar) ve hareketlerin notu",
+      "konum": "test/kilit2-bag-izi-251.test.mjs:37:5",
+      "hata": "e_p1 lockCuts · + actual - expected · + [] (beklenen , gelen )"
+    },
+    {
+      "ad": "BM (d) — kilit sınırıyla kesilen bağ tahsilat hareketinde ve bağlanan faturanın kartında yazılır › b: kesinti var (iadesiz — bağ faturada yer bulamaz)",
+      "konum": "test/kilit2-bag-izi-251.test.mjs:44:5",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "S-T4-1-K = A — 'Ocak tahsilatı girildikten sonra Aralık kilidi': devirli = devirsiz › a: her gün devirli = devirsiz (gecikmiş ve açık kalemler); S-T4-1 imzası yok; 2027-01-10 devirsiz = kararın sayısı",
+      "konum": "test/kilit2-devir-sonradan-kilit-251.test.mjs:48:5",
+      "hata": "a 2027-01-06 gecikmiş (devirli 28000 ↔ devirsiz 40800) · 28000 !== 40800 (beklenen 40800, gelen 28000)"
+    },
+    {
+      "ad": "S-T4-1-K = A — 'Ocak tahsilatı girildikten sonra Aralık kilidi': devirli = devirsiz › b: her gün devirli = devirsiz (gecikmiş ve açık kalemler); S-T4-1 imzası yok; 2027-01-10 devirsiz = kararın sayısı",
+      "konum": "test/kilit2-devir-sonradan-kilit-251.test.mjs:48:5",
+      "hata": "b 2027-01-06 gecikmiş (devirli 17200 ↔ devirsiz 30000) · 17200 !== 30000 (beklenen 30000, gelen 17200)"
+    },
+    {
+      "ad": "S-T4-1-K = A — 'Ocak tahsilatı girildikten sonra Aralık kilidi': devirli = devirsiz › cb: her gün devirli = devirsiz (gecikmiş ve açık kalemler); S-T4-1 imzası yok; 2027-01-10 devirsiz = kararın sayısı",
+      "konum": "test/kilit2-devir-sonradan-kilit-251.test.mjs:48:5",
+      "hata": "cb 2027-01-06 gecikmiş (devirli 20000 ↔ devirsiz 30000) · 20000 !== 30000 (beklenen 30000, gelen 20000)"
+    },
+    {
+      "ad": "S-T4-1-K = A — 'Ocak tahsilatı girildikten sonra Aralık kilidi': devirli = devirsiz › c2: her gün devirli = devirsiz (gecikmiş ve açık kalemler); S-T4-1 imzası yok; 2027-01-10 devirsiz = kararın sayısı",
+      "konum": "test/kilit2-devir-sonradan-kilit-251.test.mjs:48:5",
+      "hata": "c2 2027-01-06 gecikmiş (devirli 29000 ↔ devirsiz 30000) · 29000 !== 30000 (beklenen 30000, gelen 29000)"
+    },
+    {
+      "ad": "S-T4-1-K = A — 'Ocak tahsilatı girildikten sonra Aralık kilidi': devirli = devirsiz › g: her gün devirli = devirsiz (gecikmiş ve açık kalemler); S-T4-1 imzası yok; 2027-01-10 devirsiz = kararın sayısı",
+      "konum": "test/kilit2-devir-sonradan-kilit-251.test.mjs:48:5",
+      "hata": "g 2027-01-06 gecikmiş (devirli 28000 ↔ devirsiz 40800) · 28000 !== 40800 (beklenen 40800, gelen 28000)"
+    },
+    {
+      "ad": "BM (b) — Dönem Kilidi adımları ekrandaki adlarla › ön denetimin ve kilit ucunun kaynağında ekranda OLMAYAN adlar yok ('Kilidi Aç'ı', 'Yeniden Kilitle', 'kilidi … gününe alın', 'Dönem Kilidi'ni yeniden')",
+      "konum": "test/kilit2-ileti-adimlari-251.test.mjs:27:3",
+      "hata": "server/lib/devir/preflight.mjs: /Kilidi Aç'ı/ (beklenen , gelen |-)"
+    },
+    {
+      "ad": "BM (b) — Dönem Kilidi adımları ekrandaki adlarla › S-KD-1 (alt defter farkı) iletisi: Kilidi Kaldır → Son Kapalı Gün (Dahil) alanına gün → Kilitle (ekranın adları AYNEN)",
+      "konum": "test/kilit2-ileti-adimlari-251.test.mjs:33:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "BM (b) — Dönem Kilidi adımları ekrandaki adlarla › S-KD-2 (fiş yeni yıla düşecek) iletisi: kilit geriye 'Son Kapalı Gün (Dahil) … Kilitle' ile, fiş, sonra yeniden K",
+      "konum": "test/kilit2-ileti-adimlari-251.test.mjs:41:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "BM (c) — S-KD-2 iletisi: etkin düzeltme fişi varken ÖNCE Ters Kaydet (BM-T5-3 ile aynı düzen) › etkin fiş varken 1. adım fişi (numara + tarih) Ters Kaydet ile geri almak; sonra kilidi geriye alma adımları AYNEN",
+      "konum": "test/kilit2-ileti-adimlari-251.test.mjs:52:3",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + \"Yönetim › Sistem › Dönem Kilidi'nde kilidi 30.12.2026 gününe alın.\" (beklenen Önce Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş 2026-000001 (01.12.2026) fişini Ters Kaydet ile geri alın; fiş etkinken kilit geriye alınamaz., gelen Yönetim › Sistem › Dönem Kilidi'nde kilidi 30.12.2026 gününe alın.)"
+    },
+    {
+      "ad": "BM (c) — S-KD-2 iletisi: etkin düzeltme fişi varken ÖNCE Ters Kaydet (BM-T5-3 ile aynı düzen) › S-KD-1 iletisinde de etkin fişte 1. adım Ters Kaydet ('kilit kaldırılamaz')",
+      "konum": "test/kilit2-ileti-adimlari-251.test.mjs:61:3",
+      "hata": "The input did not match the regular expression /^Önce .*Fiş 2026-000001 \\(01\\.12\\.2026\\) fişini Ters Kaydet ile geri alın; fiş etkinken kilit kaldırılamaz\\.$/. Input: · \"Yönetim › Sistem › Dönem Kilidi'nde Kilidi Aç'ı seçin.\" (beklenen , gelen Yönetim › Sistem › Dönem Kilidi'nde Kilidi Aç'ı seçin.)"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-kl3/kanit/2026-12-02/kl-eski12-UTC.log",
+  "klasor": "/dev/shm/kl-eski12",
+  "ham_cikti_sha256": "3f29d63f7554b6ffbc152cd45b702a0e17d64b43b48fe64ceb70c1a0530efcd6",
+  "ham_cikti_bayt": 134896
+}

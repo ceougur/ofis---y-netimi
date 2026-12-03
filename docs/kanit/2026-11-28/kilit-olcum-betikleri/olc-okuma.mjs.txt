@@ -1,0 +1,25 @@
+// t-10 ölçümü: BAŞ MİMAR 20:57 okuması (bağın TARİHİ) ↔ programın düzeni (bağın YAZIM anındaki kilit — B12). node olc-okuma.mjs <kök> <fikstür> <sonradan-kilit|kilit-kaldir|kilit-geri>
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+const ROOT = path.resolve(process.argv[2]);
+const imp = rel => import(pathToFileURL(path.join(ROOT, rel)).href);
+const { boot, must } = await imp("test/banka-210-ortak.mjs");
+const fx = await import(pathToFileURL(path.resolve(process.argv[3])).href);
+const MODE = process.argv[4];
+const { buildObligations } = await imp("server/lib/obligation-queue.mjs");
+const { createObligationInput } = await imp("server/lib/obligation-input.mjs");
+const ctx = await boot({ now: { time: "2027-01-05T10:00:00+03:00", fixed: true } });
+try {
+  const ids = await fx.buildClasses({ api: ctx.api, must, clock: iso => ctx.server.clock.set(iso), lock: MODE !== "sonradan-kilit" });
+  ctx.server.clock.set("2027-01-10T13:00:00+03:00");
+  // sonradan-kilit: bağlar (06.01 tarihli) kilitten ÖNCE yazıldı, kilit K 10.01'de konur. kilit-kaldir: kilit 10.01'de kaldırılır. kilit-geri: kilit 30.06.2026'ya geri alınır.
+  const target = { "sonradan-kilit": fx.K, "kilit-kaldir": "", "kilit-geri": "2026-06-30" }[MODE];
+  await must("kilit", ctx.api.put("/api/admin/period-lock", { lockedUntil: target }));
+  const input = createObligationInput({ store: ctx.store });
+  for (const key of ["a", "e2"]) {
+    const v = fx.viewOf({ store: ctx.store, input, buildObligations, ids, key });
+    console.log(JSON.stringify({ mode: MODE, key, A: JSON.stringify(v.items) === JSON.stringify(fx.EXPECTED[key].items), items: v.items, overdue: v.overdue, balance: v.balance }));
+  }
+} finally {
+  ctx.server.close();
+}

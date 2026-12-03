@@ -7,7 +7,8 @@ import { DOUBTFUL_GL } from "../lib/doubtful-gl.mjs";
 import { doubtfulExpected, doubtfulRows, doubtfulUsed } from "../lib/bank/doubtful.mjs";
 import { systemClock } from "../lib/clock.mjs";
 import { HttpError, ok, readJson, text } from "../lib/http.mjs";
-import { VOUCHER_TYPES, createLedgerVouchers, voucherJournalRows } from "../lib/ledger-vouchers.mjs";
+import { VOUCHER_TYPES, createLedgerVouchers, voucherJournalRows, voucherNoText } from "../lib/ledger-vouchers.mjs";
+import { DEVIR_TARGETS, dayText as devirDay, iletiMetni, listText, tlText } from "../lib/devir/iletiler.mjs";
 import { createLedgerSnapshots } from "../lib/ledger-snapshots.mjs";
 import { createHash } from "node:crypto";
 import { nextDayOf, oldRulePinnedPlans, openingMatchBalance, openingMatchPlan, openingMatchTargets, postedRuleDiffCorrections, ruleDiffCorrectionPlan, ruleDiffCorrectionYear } from "../lib/ledger-opening.mjs";
@@ -546,10 +547,38 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
     lockJobs.add(tracked);
     return { job: tracked, traced: traced.catch(() => {}) };
   }
+  // 2.5.1 KİLİT PAKETİ — S-KD2-3 = A (KULLANICI 27.11 18:16 UTC, AYNEN: "önerlerini uygula" — Kural Değişikliği Farkı Düzeltme Fişi etkinken Dönem Kilidi'nin 'Kilidi Aç'ı REDDEDİLİR;
+  // program açık Türkçe iletiyle 'önce düzeltme fişini ters kaydedin' der — DEVİR NEDEN DURDU düzeninin dört alanıyla). Fiş kilitli dönemin (kilit ve öncesi) farkını ilk açık güne
+  // alır; kilit açılırsa dönem yeniden donar ve fark ikinci bir fişle yeniden düzeltilebilir (602 / 519 iki kez sayılır). "Açma" = kilidi kaldırmak ya da daha erken bir güne almak
+  // (BAŞ MİMAR KD3-4 KABUL: donmuş satır düşürmeyen kısmi açma da); ileri almak / aynı güne yeniden kaydetmek açma değildir. Etkin fiş = ters kaydedilmemiş Kural Farkı Düzeltme Fişi
+  // (lib/ledger-opening.mjs postedRuleDiffCorrections — Kural Farkı Düzeltme ekranının listesiyle aynı tanım). Dönüş: null ya da ileti { baslik, neOldu, neden, neYapmali, nereye, fisler }.
+  function unlockBlock(target, previous) {
+    if (!previous || (target && target >= previous)) return null;
+    const active = postedRuleDiffCorrections(store).active;
+    if (!active.length) return null;
+    const totalOf = id => Number(store.get("SELECT COALESCE(SUM(debit_minor), 0) AS n FROM ledger_voucher_lines WHERE voucher_id = ?", id)?.n) || 0;
+    const fisler = active.map(voucher => ({ id: voucher.id, no: voucherNoText(voucher.year, voucher.no), tarih: voucher.date, tutarMinor: totalOf(voucher.id) }));
+    const fisText = listText(fisler.map(row => `${row.no} (${devirDay(row.tarih)}, ${tlText(row.tutarMinor)})`));
+    const ileti = {
+      baslik: "Önce Düzeltme Fişini Ters Kaydedin",
+      neOldu: `${fisText} numaralı Kural Farkı Düzeltme ${fisler.length > 1 ? "Fişleri" : "Fişi"} kilitli dönemin (${devirDay(previous)} ve öncesi) Kural Değişikliği Farkını düzeltiyor`,
+      neden: `Kilit ${target ? `${devirDay(target)} gününe alınırsa` : "kaldırılırsa"} kilitli dönem yeniden donar ve aynı fark ikinci bir fişle yeniden düzeltilebilir; fark iki kez sayılır, defter tutmaz`,
+      neYapmali: [`${DEVIR_TARGETS.kuralFarki.ekran}'nde Yazılmış Düzeltme Fişleri'nden ${fisler.length > 1 ? "fişleri" : "fişi"} Ters Kaydet ile geri alın`, `Sonra Dönem Kilidi'nde ${target ? `Son Kapalı Gün (Dahil) alanına ${devirDay(target)} yazıp Kilitle'yi seçin` : "Kilidi Kaldır'ı seçin"}`],
+      nereye: DEVIR_TARGETS.kuralFarki,
+    };
+    return { ...ileti, metin: iletiMetni(ileti), fisler };
+  }
+  const assertUnlockAllowed = (target, previous) => {
+    const block = unlockBlock(target, previous);
+    if (block) throw new HttpError(409, block.metin, { code: "rule-diff-correction-active", ileti: { baslik: block.baslik, neOldu: block.neOldu, neden: block.neden, neYapmali: block.neYapmali, nereye: block.nereye }, fisler: block.fisler });
+  };
   // Dönem kilidi (v2.0.13): kilitli tarih ve öncesine hareket eklenemez/düzeltilemez/silinemez. Yalnız yönetici değiştirir.
+  // unlock (2.5.1 S-KD2-3): etkin düzeltme fişi varken Kilidi Kaldır pasif ve nedeni (ekran yazısı) — kart bunu gösterir; sunucu PUT'ta yine reddeder.
   router.get("/api/workspace/ledger/lock", async ({ req, res }) => {
     auth.requirePermission(req, "overview.view");
-    ok(res, { lockedUntil: period?.lockedUntil() || "", today: period?.today() || "", frozenThrough: snapshots.coverage(), freeze: freezeView() });
+    const lockedUntil = period?.lockedUntil() || "";
+    const block = lockedUntil ? unlockBlock("", lockedUntil) : null;
+    ok(res, { lockedUntil, today: period?.today() || "", frozenThrough: snapshots.coverage(), freeze: freezeView(), unlock: block ? { allowed: false, reason: block.metin, code: "rule-diff-correction-active" } : { allowed: true } });
   });
   router.put("/api/admin/period-lock", async ({ req, res }) => {
     const user = auth.requirePermission(req, "system.manage");
@@ -561,6 +590,8 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
     // Sıra (Ç3 tur 2, dar kontrol DÜŞÜK-1): doğrula → ön adım (POS) → süren dondurmayı durdur → kilit + koşu (tek işlem). Reddedilecek istek (geçersiz / gelecek tarih 400,
     // POS 409) hiçbir şeye dokunmaz: süren dondurma sürer.
     const target = period.checkLock(body?.lockedUntil);
+    // S-KD2-3 = A: etkin Kural Farkı Düzeltme Fişi varken açma (kaldırma / geriye alma) reddedilir — hiçbir şeye dokunmadan (POS ön adımı, dondurma); işlemin içinde yeniden denetlenir.
+    assertUnlockAllowed(target, period.lockedUntil());
     beforeLock(target, body?.force === true);
     const previous = period.lockedUntil();
     // 2.5.0 Ç3 (§4): başka güne süren dondurma durdurulur; bayat satırlar (geri çekilmiş dönem) kilitten önce parça parça silinir.
@@ -588,6 +619,8 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
         // Kilidin İŞLEMDEKİ önceki değeri (Ç3 tur 4): yukarıdaki beklemelerde (durdurma, temizlik) başka bir istek kilidi değiştirmiş olabilir; lockChanged'in "kilit değişmedi"
         // kararı (bekleyen koşu sürer) bayat değere dayanmaz.
         const previous = period.lockedUntil();
+        // S-KD2-3 (iki kişi aynı anda): yukarıdaki beklemelerde başka biri fiş yazmış ya da kilidi değiştirmiş olabilir — karar yazımla aynı işlemde.
+        assertUnlockAllowed(target, previous);
         const value = period.setLock(target);
         snapshots.lockChanged({ previous, next: value, user, reason: "lock" });
         return value;

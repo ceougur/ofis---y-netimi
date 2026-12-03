@@ -1,0 +1,200 @@
+TAP version 13
+# (node:23208) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23208) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: BM-T5-3 — etkin Kural Farkı Düzeltme Fişi varken devirin alt defter iletisi önce Ters Kaydet der
+    # Subtest: alt defter farkı + etkin fiş: 1. adım Ters Kaydet (fiş no + tarih); Kilidi Aç 409; adımlar uygulanınca alt defter farkı kalkar
+    ok 1 - alt defter farkı + etkin fiş: 1. adım Ters Kaydet (fiş no + tarih); Kilidi Aç 409; adımlar uygulanınca alt defter farkı kalkar
+      ---
+      duration_ms: 1614.782114
+      type: 'test'
+      ...
+    1..1
+ok 1 - BM-T5-3 — etkin Kural Farkı Düzeltme Fişi varken devirin alt defter iletisi önce Ters Kaydet der
+  ---
+  duration_ms: 1615.968931
+  type: 'suite'
+  ...
+# (node:23224) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23224) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# İLETİ (Kilidi Kaldır reddi): Fiş 2026-000001 (01.01.2026, 22.300,00 TL) numaralı Kural Farkı Düzeltme Fişi kilitli dönemin (31.12.2025 ve öncesi) Kural Değişikliği Farkını düzeltiyor. Kilit kaldırılırsa kilitli dönem yeniden donar ve aynı fark ikinci bir fişle yeniden düzeltilebilir; fark iki kez sayılır, defter tutmaz. Yapılacaklar: (1) Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden fişi Ters Kaydet ile geri alın. (2) Sonra Dönem Kilidi'nde Kilidi Kaldır'ı seçin. Gidilecek yer: Yönetim › Sistem › Kural Farkı Düzeltme Fişi.
+# (node:23224) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23224) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: S-KD2-3 = A — etkin Kural Farkı Düzeltme Fişi varken Dönem Kilidi açılamaz
+    # Subtest: v2.4.9 verisi: fiş yazılır → Kilidi Kaldır ve geriye alma 409 (dört alan, kilit değişmez) → aynı gün 200 → Ters Kaydet → açılır → yeniden kilit → ikinci fiş yok, defter tutar
+    ok 1 - v2.4.9 verisi: fiş yazılır → Kilidi Kaldır ve geriye alma 409 (dört alan, kilit değişmez) → aynı gün 200 → Ters Kaydet → açılır → yeniden kilit → ikinci fiş yok, defter tutar
+      ---
+      duration_ms: 1660.973619
+      type: 'test'
+      ...
+    1..1
+ok 2 - S-KD2-3 = A — etkin Kural Farkı Düzeltme Fişi varken Dönem Kilidi açılamaz
+  ---
+  duration_ms: 1661.858264
+  type: 'suite'
+  ...
+# (node:23237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: S-KD3-1 = a — kilitten sonra kısmi POS iadesi kilitli dönemi değiştirmez, ayrı kalem olur
+    # Subtest: tam POS tahsilatı (bağsız) — kararın örneği
+    ok 1 - tam POS tahsilatı (bağsız) — kararın örneği
+      ---
+      duration_ms: 1763.301686
+      type: 'test'
+      ...
+# (node:23237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tam POS tahsilatı faturaya bağlı
+    ok 2 - tam POS tahsilatı faturaya bağlı
+      ---
+      duration_ms: 1520.315462
+      type: 'test'
+      ...
+# (node:23237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kısmi POS tahsilatı (300; fatura 200 açık)
+    ok 3 - kısmi POS tahsilatı (300; fatura 200 açık)
+      ---
+      duration_ms: 1306.145248
+      type: 'test'
+      ...
+    1..3
+ok 3 - S-KD3-1 = a — kilitten sonra kısmi POS iadesi kilitli dönemi değiştirmez, ayrı kalem olur
+  ---
+  duration_ms: 4591.203963
+  type: 'suite'
+  ...
+# (node:23272) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23272) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: S-T4-1 = A — kilitten sonra kurulan bağ kilit anındaki bağsız kapanışı kaydırmaz (sınıf sınıf)
+    # Subtest: veri tabanı (ders 3): kilit K; bağlı tahsilat / ödemeler kilitten SONRA yazıldı, tarihleri K'den sonra, hedefleri ≤K belge
+    ok 1 - veri tabanı (ders 3): kilit K; bağlı tahsilat / ödemeler kilitten SONRA yazıldı, tarihleri K'den sonra, hedefleri ≤K belge
+      ---
+      duration_ms: 2.468048
+      type: 'test'
+      ...
+    # Subtest: a: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)
+    ok 2 - a: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)
+      ---
+      duration_ms: 7.104334
+      type: 'test'
+      ...
+    # Subtest: b: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)
+    ok 3 - b: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)
+      ---
+      duration_ms: 3.402884
+      type: 'test'
+      ...
+    # Subtest: cb: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)
+    ok 4 - cb: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)
+      ---
+      duration_ms: 8.522978
+      type: 'test'
+      ...
+    # Subtest: ck: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)
+    ok 5 - ck: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)
+      ---
+      duration_ms: 74.731594
+      type: 'test'
+      ...
+    # Subtest: c2: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)
+    ok 6 - c2: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)
+      ---
+      duration_ms: 8.432614
+      type: 'test'
+      ...
+    # Subtest: d: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)
+    ok 7 - d: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)
+      ---
+      duration_ms: 8.052818
+      type: 'test'
+      ...
+    # Subtest: e: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)
+    ok 8 - e: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)
+      ---
+      duration_ms: 3.854962
+      type: 'test'
+      ...
+    # Subtest: e2: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)
+    ok 9 - e2: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)
+      ---
+      duration_ms: 8.014217
+      type: 'test'
+      ...
+    # Subtest: g: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)
+    ok 10 - g: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)
+      ---
+      duration_ms: 3.997149
+      type: 'test'
+      ...
+    # Subtest: z: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)
+    ok 11 - z: açık kalemler, 2027-01-10 gecikmiş ve bakiye kararın sayıları (tek borç sırası + cari kartının yanıtı)
+      ---
+      duration_ms: 27.706616
+      type: 'test'
+      ...
+    # Subtest: a (tohum 11 eşdeğeri) — fatura kartı: FIS-1'in kapatanları YALNIZ iade 175,20 + bağsız havale 175,20; 128,00 FIS-3'ü "Bağsız (kilitli dönemde kapanmıştı)" diye kapatır
+    ok 12 - a (tohum 11 eşdeğeri) — fatura kartı: FIS-1'in kapatanları YALNIZ iade 175,20 + bağsız havale 175,20; 128,00 FIS-3'ü "Bağsız (kilitli dönemde kapanmıştı)" diye kapatır
+      ---
+      duration_ms: 22.301209
+      type: 'test'
+      ...
+    # Subtest: e (ödenecek yönü) — fatura durumu ve NET görünüm aynı: AL-1 kapalı (iade + bağsız Ödeme), 128,00 AL-3'te kilitli kapanış
+    ok 13 - e (ödenecek yönü) — fatura durumu ve NET görünüm aynı: AL-1 kapalı (iade + bağsız Ödeme), 128,00 AL-3'te kilitli kapanış
+      ---
+      duration_ms: 0.98457
+      type: 'test'
+      ...
+    1..13
+ok 4 - S-T4-1 = A — kilitten sonra kurulan bağ kilit anındaki bağsız kapanışı kaydırmaz (sınıf sınıf)
+  ---
+  duration_ms: 3338.563477
+  type: 'suite'
+  ...
+# Subtest: S-T4-1 = A — kilit YOKKEN bağ önceliği aynen (karar (2); kural yalnız kilitli dönemde)
+    # Subtest: a (kilitsiz): bağ hedefini kapatır, bağsız ödeme serbest kalır — [408,1117.4]
+    ok 1 - a (kilitsiz): bağ hedefini kapatır, bağsız ödeme serbest kalır — [408,1117.4]
+      ---
+      duration_ms: 1.059653
+      type: 'test'
+      ...
+    # Subtest: e2 (kilitsiz): bağ hedefini kapatır, bağsız ödeme serbest kalır — [300,672]
+    ok 2 - e2 (kilitsiz): bağ hedefini kapatır, bağsız ödeme serbest kalır — [300,672]
+      ---
+      duration_ms: 0.587519
+      type: 'test'
+      ...
+    # Subtest: b (kilitsiz): bağ hedefini kapatır, bağsız ödeme serbest kalır — [300,672]
+    ok 3 - b (kilitsiz): bağ hedefini kapatır, bağsız ödeme serbest kalır — [300,672]
+      ---
+      duration_ms: 0.44984
+      type: 'test'
+      ...
+    1..3
+ok 5 - S-T4-1 = A — kilit YOKKEN bağ önceliği aynen (karar (2); kural yalnız kilitli dönemde)
+  ---
+  duration_ms: 2898.230916
+  type: 'suite'
+  ...
+1..5
+# tests 21
+# suites 5
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16183.68546

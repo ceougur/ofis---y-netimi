@@ -1,0 +1,32 @@
+{
+  "ad": "kl4-sur7-oz-denetim",
+  "komut": "python3 -I test/bagimsiz/muhasebe-surucu/devir_oz_denetim.py --kok . --cikti /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-kl3/sur7-devirli",
+  "commit": "99178663363de77237f3a603bd029cfb7077b1a8",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T01:13:05.847Z",
+  "sure_sn": 6.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 22,
+    "gecen": 22,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-kl3/kanit/2026-12-03/kl4-sur7-oz-denetim.log",
+  "klasor": "/dev/shm/sa-kl",
+  "ham_cikti_sha256": "4c2d55f05a1db0042c280dbdef5ea1abe38d0034db78eb1a9f62742b3693db75",
+  "ham_cikti_bayt": 6376
+}

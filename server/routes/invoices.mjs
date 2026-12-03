@@ -31,7 +31,7 @@ import { CURRENCIES, EXEMPTIONS, EXPENSES, INVOICE_KINDS, InvoiceInputError, SCE
 import { PAY_STATES, settleInvoices } from "../lib/invoice-settle.mjs";
 import { CLOSER_MODES, buildObligations } from "../lib/obligation-queue.mjs";
 import { planInLabel, planItemNumbers } from "../lib/plan-item-no.mjs";
-import { createObligationInput } from "../lib/obligation-input.mjs";
+import { createObligationInput, lockPrintOf } from "../lib/obligation-input.mjs";
 import { editCutsOf } from "../lib/cover-scope.mjs";
 import { parseAmount, roundMoney } from "../lib/money.mjs";
 import { METHODS, METHODS_IN, METHODS_OUT, methodLabel, methodInput } from "../lib/pay-method.mjs";
@@ -783,7 +783,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     try {
       // Kilit izi JS'te anahtarlanır: "\u0000kilit" SQL'e bağlanıp geri okununca NUL'da kesiliyor (boş kimlik → iz HİÇ yazılmıyordu; kilit değişimi yalnız eski "iz
       // değişmedi → bütün cariler" kuralıyla görülüyordu — Ç5-B tur 2a'da bulundu, yaşayan mutant N09'un nedeni).
-      prints.set(LOCK_PRINT, `|${store.get("SELECT COUNT(*) || '/' || COALESCE(MAX(rowid), 0) AS f FROM audit_events WHERE entity_id = 'period' AND type IN ('ledger.period.locked', 'ledger.period.unlocked')").f}`);
+      // 2.5.2 KİLİT PAKETİ TUR 3 (G1): iz + ayarın kendisi (izsiz kilit değişimi de bütün carileri yeniler) — takvim / Anlık Durum ile AYNI yardımcı (lockPrintOf).
+      prints.set(LOCK_PRINT, `|${lockPrintOf(store)}`);
       fold(store.all("SELECT id, 'a' || COALESCE(deleted_at, '') AS f FROM accounts"));
       fold(store.all(printSql.entries));
       if (has("stock_moves")) fold(store.all(printSql.moves));
@@ -992,6 +993,9 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     ...(state?.inPlan > 0.005 ? { ownOpen: state.ownOpen, ownPayState: rawState?.state || "", inPlan: state.inPlan } : {}),
     // v2.0.17: "Bu Faturayı Kapatanlar" — her ödenen kuruşun kaynağı (tarih, tür, tutar, bağlı/otomatik/mahsup).
     closers: (state?.closers || []).map(item => ({ ...item, modeLabel: CLOSER_MODES[item.mode] || item.mode, methodLabel: item.method ? methodLabel(item.method) : "" })),
+    // 2.5.1 KİLİT PAKETİ TUR 2 — BM (d) (karar 28 = A "program bunu kayıtta yazar"): bu faturaya bağlı olup fatura kilitli dönemde kapandığı için faturaya YAZILAMAYAN tutarlar (tek borç sırası;
+    // fatura kartında kısa not). Yalnız varsa.
+    ...(state?.lockCuts?.length ? { lockCuts: state.lockCuts } : {}),
     };
   };
 
@@ -5514,7 +5518,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const row = store.get("SELECT COUNT(*) || '/' || COALESCE(MAX(updated_at), '') AS f FROM invoices");
     // Kapama (ödenen/kalan) cari hareketlerine de bağlıdır: tahsilat girilince açık fatura kapanır.
     const entries = store.get("SELECT COUNT(*) || '/' || COALESCE(MAX(COALESCE(updated_at, created_at)), '') AS f FROM account_entries");
-    return `${row.f}|${entries.f}`;
+    // 2.5.2 KİLİT PAKETİ TUR 3 (G1): faturanın açığı Dönem Kilidi'ne de bağlıdır (S-T4-1-K = A) — takvim ve Anlık Durum önbelleği kilit değişince yenilenir (lib/obligation-input.mjs lockPrintOf).
+    return `${row.f}|${entries.f}|${lockPrintOf(store)}`;
   };
   const countForAccount = accountId => store.get("SELECT COUNT(*) AS n FROM invoices WHERE account_id = ? AND status <> 'cancelled'", accountId).n;
   // Taksit kartı tahsilatı değişince (plans.mjs) faturanın kendi kartı faturanın açığına eşitlenir; aynı işlemin içinde.

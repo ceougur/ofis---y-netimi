@@ -1,0 +1,16 @@
+kod /dev/shm/kl-hiz-taban · veri /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-kl3/olcum/veri · yük (başta) 1.15 1.35 1.60
+veri: 34026 fatura, 61162 kalem, 102295 cari satırı
+en kalabalık cari: 129 satır
+  Takvim (zil): 200 · ilk 2383 ms (olay döngüsü 2178.9 ms) · ılık ortanca 235.1 ms (en az 213.5, en çok 319.2) · olay döngüsü en çok (ılık) 98.6 ms · boyut 39460
+  Anlık Durum: 200 · ilk 1918.4 ms (olay döngüsü 1916.8 ms) · ılık ortanca 100.4 ms (en az 98.1, en çok 107.6) · olay döngüsü en çok (ılık) 0 ms · boyut -
+  Cari Kartı (en kalabalık): 200 · ilk 139.1 ms (olay döngüsü 0 ms) · ılık ortanca 129.6 ms (en az 128.6, en çok 132.1) · olay döngüsü en çok (ılık) 0 ms · boyut -
+  Cari Listesi (ilk 50): 200 · ilk 571.3 ms (olay döngüsü 0 ms) · ılık ortanca 566.7 ms (en az 515.2, en çok 693) · olay döngüsü en çok (ılık) 0 ms · boyut 1484
+  Açık Faturalar: 200 · ilk 551.2 ms (olay döngüsü 0 ms) · ılık ortanca 575.9 ms (en az 469.1, en çok 654.7) · olay döngüsü en çok (ılık) 0 ms · boyut 8056
+  Kilit Durumu: 200 · ilk 2 ms (olay döngüsü 0 ms) · ılık ortanca 1.1 ms (en az 1.1, en çok 1.4) · olay döngüsü en çok (ılık) 0 ms · boyut -
+kilit önce '' → hedef 2026-06-30
+  Kilit Koy: 200 · 5007.7 ms · olay döngüsü en çok 15.6 ms
+  Kilit arka işi: 2027.3 ms sonra bitti (yoklama 500 ms) · olay döngüsü en çok 13.9 ms · kilit '2026-06-30' · donmuş kapsam "2026-06-30"
+  Takvim (kilitten sonra): 200 · ilk 209.1 ms (olay döngüsü 6.9 ms) · ılık ortanca 290.2 ms (en az 212.5, en çok 333.3) · olay döngüsü en çok (ılık) 100.1 ms · boyut 39460
+  Anlık Durum (kilitten sonra): 200 · ilk 122.6 ms (olay döngüsü 121.2 ms) · ılık ortanca 130 ms (en az 98.8, en çok 138) · olay döngüsü en çok (ılık) 0 ms · boyut -
+  Cari Listesi (kilitten sonra): 200 · ilk 8738.6 ms (olay döngüsü 0 ms) · boyut 1484
+yük (sonda) 1.30 1.36 1.59

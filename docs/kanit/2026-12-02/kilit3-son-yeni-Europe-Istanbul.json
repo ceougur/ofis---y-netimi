@@ -1,0 +1,32 @@
+{
+  "ad": "kilit3-son-yeni-Europe-Istanbul",
+  "komut": "node --test --test-concurrency=1 test/kilit3-zincir-252.test.mjs test/kilit3-sk65-252.test.mjs test/kilit3-s255-kilit-252.test.mjs",
+  "commit": "2eda34471960aaf7c4671afae8c619bd87437992",
+  "dal": "worktree-agent-ad783d6aae284dec7",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-02T18:01:08.804Z",
+  "sure_sn": 19.9,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 17,
+    "gecen": 17,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kilit3/kanit/2026-12-02/kilit3-son-yeni-Europe-Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ad783d6aae284dec7",
+  "ham_cikti_sha256": "e6737eaf54c83a7a7896a1744b394584c866fa572077310442ff72150eb8c25d",
+  "ham_cikti_bayt": 9628
+}

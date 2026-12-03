@@ -50,6 +50,8 @@ const oncekiGun = iso => new Date(Date.parse(`${iso}T00:00:00Z`) - 86400000).toI
 const ertesiGun = iso => new Date(Date.parse(`${iso}T00:00:00Z`) + 86400000).toISOString().slice(0, 10);
 const ertesiAy = ay => new Date(Date.UTC(Number(ay.slice(0, 4)), Number(ay.slice(5, 7)), 1)).toISOString().slice(0, 10);
 const gunAdi = iso => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}`;
+// SÜRÜCÜ BAKIMI 7: bir anın İstanbul (UTC+3, yaz saati yok) duvar saati, saat dilimi eki OLMADAN ("YYYY-AA-GGTSS:DD:ss") — sahte saat onu SÜRECİN yerel saati diye okur (lib/clock.mjs toMs).
+const istanbulDuvar = an => new Date(Date.parse(an) + 3 * 3600000).toISOString().slice(0, 19);
 
 // ---------------------------------------------------------------- sunucu
 const loop = monitorEventLoopDelay({ resolution: 5 });
@@ -404,6 +406,7 @@ const evrakDurum = {}; // fatura formuna alınan peşin ödemeler (olay sıra no
 const kasaAcilis = { durum: null }; // girilmiş Kasa açılışı (duzenle → Kasa Açılış Bakiyesini Düzelt formu tutar + tarihle gider)
 const faturaNo = {}; // kâhin fatura kimliği → programın belge numarası (Açık Faturalar raporu satırları)
 const faturaKarti = {}; // kâhin kart kimliği → { fatura, planId }: faturanın KENDİ kartı fatura formunda (payment.rest "installments") açıldı
+const mahsupKimligi = {}; // SÜRÜCÜ BAKIMI 7: kâhin mahsup kimliği → { fatura (programın faturası), offsetId }
 // Faturanın kendi taksit kartı (kâhin taksit_karti {kaynak: "fatura", fatura, tarih = fatura günü}): ekranda fatura formunun "Kalanı Taksitlendir"i
 // (routes/invoices.mjs paymentInput rest 'installments' → plans.createForAccount invoiceId). Önceki sürücü kartı ayrıca "Mevcut Borcu Taksitlendir"
 // (coversBalance) olarak açıyordu; kart faturaya bağlı olmadığı için EK-2B 35 (faturayla kalkan kart, tahsilatlı kartta silme) sınanamıyordu.
@@ -746,6 +749,13 @@ async function uygula(o, no) {
         if (r.ok) delete (h.tur === "banka" ? ids.banka : ids.kart)[h.anahtar];
         return sonuc(o, r, { yol: `Banka Hesapları › ${h.anahtar} Sil (açılış ters kaydedilir)` });
       }
+      if (mahsupKimligi[v.kaynak]) {
+        // SÜRÜCÜ BAKIMI 7: Mahsup Et'in silinmesi — fatura kartı › Mahsuplar › Sil (client/assets/hof-invoices.js; DELETE /api/workspace/invoices/:id/offsets/:offsetId).
+        const m = mahsupKimligi[v.kaynak];
+        const r = await api("DELETE", `/api/workspace/invoices/${encodeURIComponent(m.fatura)}/offsets/${encodeURIComponent(m.offsetId)}`);
+        if (r.ok) delete mahsupKimligi[v.kaynak];
+        return sonuc(o, r, { yol: "fatura kartı › Mahsuplar › Sil" });
+      }
       const fid = ids.olay[v.kaynak];
       if (!fid) return apiYok("silinecek kayıt programda yok");
       const kaynak = s.olaylar.find(x => x.id === v.kaynak);
@@ -790,7 +800,10 @@ async function uygula(o, no) {
       const a = ids.olay[v.fatura1];
       const b = ids.olay[v.fatura2];
       if (!a || !b) return apiYok("mahsup edilecek fatura programda yok");
-      return sonuc(o, await api("POST", `/api/workspace/invoices/${a}/offsets`, { counterType: "invoice", counterId: b, amount: tl(v.tutar), date: v.tarih }));
+      const r = await api("POST", `/api/workspace/invoices/${a}/offsets`, { counterType: "invoice", counterId: b, amount: tl(v.tutar), date: v.tarih });
+      // SÜRÜCÜ BAKIMI 7 (kâhin K-D 2 s137b `sil {kaynak: M1}`): mahsubun kimliği (yanıtın offsetId'si) saklanır — fatura kartı › Mahsuplar › Sil (DELETE offsets/:id).
+      if (r.ok && o.id && r.data?.offsetId) mahsupKimligi[o.id] = { fatura: a, offsetId: r.data.offsetId };
+      return sonuc(o, r);
     }
 
     // ---- tahsilat / ödeme
@@ -1191,6 +1204,41 @@ async function uygula(o, no) {
       const kilit = r.ok ? { frozenThrough: r.data?.frozenThrough ?? null, freeze: r.data?.freeze ? { state: r.data.freeze.state || r.data.freeze.status || "", ...Object.fromEntries(Object.entries(r.data.freeze).filter(([k]) => /run|through|rule|done|state|error/i.test(k)).slice(0, 8)) } : null } : {};
       return sonuc(o, r, { ...(v.kural === "2.4.9" ? { not: "kâhin: 2.4.9 kuralıyla donmuş kilit — sürücü kilidi ESKİ sürümde koyar, göç kilitli dönemi 2.4.9 kopyasıyla dondurur" } : {}), kilit, ...(r.donma ? { donma: r.donma } : {}) });
     }
+    case "donem_kilidi_ac": {
+      // SÜRÜCÜ BAKIMI 7 (kâhin K-D 2 KD2-8 `donem_kilidi_ac {tarih?}`; K-D 3 KD3-4 S-KD2-3 = A): Yönetim › Sistem › Dönem Kilidi (client/assets/admin.js savePeriod):
+      // tarih verilmişse "Son Kapalı Gün (Dahil)" = tarih → Kilitle (PUT period-lock {lockedUntil: tarih}); verilmemişse Kilidi Kaldır (PUT {lockedUntil: ""}). Kilidi Kaldır düğmesi
+      // etkin Kural Farkı Düzeltme Fişi varken PASİF (GET ledger/lock → unlock.allowed false, nedeni ekranda): istek GÖNDERİLMEZ — ekran ön koşulu reddi (kod = unlock.code; ders 3).
+      // Geriye alma (tarihli) ekranda gönderilir, sunucu 409 rule-diff-correction-active ile reddeder. Kabulden sonra dondurma bitene kadar beklenir (donem_kilitle ile aynı).
+      if (!v.tarih) {
+        const g = await api("GET", "/api/workspace/ledger/lock", undefined, "kilit-durum");
+        if (g.ok && g.data?.unlock && g.data.unlock.allowed === false) return { durum: "red", status: "ekran", kod: g.data.unlock.code || "", ileti: `Kilidi Kaldır düğmesi pasif: ${String(g.data.unlock.reason || "").slice(0, 300)} (istek gönderilmedi)`, yol: "ekran ön koşulu" };
+      }
+      const r = await api("PUT", "/api/admin/period-lock", { lockedUntil: v.tarih || "" });
+      if (r.ok) program.kilit = r.data?.lockedUntil || "";
+      if (r.ok && !server.eski) r.donma = await donmaBekle(`kilit-ac:${v.tarih || "kaldir"}`);
+      return sonuc(o, r, { yol: v.tarih ? `Dönem Kilidi: Son Kapalı Gün ${v.tarih} → Kilitle (geriye alma)` : "Dönem Kilidi › Kilidi Kaldır", ...(r.donma ? { donma: r.donma } : {}) });
+    }
+    case "hesapsiz_pos": {
+      // SÜRÜCÜ BAKIMI 7 (kâhin K-D 2 KD2-6 `hesapsiz_pos {cari, tutar}` — hesabı atanmamış POS tahsilatı; S184 / S215): cari kartı › Tahsilat, yol POS, POS seçilmeden
+      // (method card, posId yok). Programda POS tahsilatı yalnız TANIMLI POS YOKKEN hesapsız kalır (lib/bank/pos.mjs pick: POS yoksa fin_ref boş → 108.00 "Hesabı Atanmamış";
+      // Devir Kapanışı gününden önceyse kapanışla 519). Senaryoda bir POS açılmışsa ekranda hesapsız POS tahsilatı girilemez → api_yok (eşleme sınırı, nedeniyle).
+      if (Object.keys(ids.pos).length) return apiYok("POS tanımlıyken ekranda hesabı atanmamış POS tahsilatı girilemez (program POS'u kendiliğinden seçer)", "eşleme");
+      const r = await cariGiris(v.cari, { kind: "in", amount: tl(v.tutar), date: v.tarih, method: "card", note: v.aciklama || "Hesapsız POS Tahsilatı" });
+      if (r.ok && o.id) ids.olay[o.id] = r.data?.entryId;
+      return sonuc(o, r, { yol: "cari kartı › Tahsilat (POS, POS tanımsız → Hesabı Atanmamış)" });
+    }
+    case "devir_kapanisi": {
+      // SÜRÜCÜ BAKIMI 7 (kâhin K-D 2 KD2-6 `devir_kapanisi {tarih, yol: "pos", pos?}`): programda Devir Kapanışı bir banka hesabının Kurulum ve Aktarım Sihirbazı'nın parçasıdır
+      // (lib/bank/accounts.mjs setup — hesabın açılış gününden önceki Hesabı Atanmamış 102.00 / 108.00 bakiyesi kapanır; yol ayrımı yok). Ekranın yolu: Banka Hesapları › yeni hesap
+      // (açılış günü = olayın tarihi, açılış 0,00) → Kurulum ve Aktarım Sihirbazı (Devir Kapanışı açık, eski havale bağlama yok). Hesap kâhinde yok (anahtar DK<tarih>, 0 bakiye —
+      // karşılaştırmada 0 hücre yok sayılır). `pos` (POS hesabı düzeyi) programda karşılıksız → yalnız tarih.
+      if (v.yol && v.yol !== "pos") return apiYok(`devir_kapanisi yol ${v.yol}: senaryolarda yok (eşleme yazılmadı)`);
+      const anahtar = `DK${String(v.tarih).replace(/-/g, "")}`;
+      const hid = await bankaAc(anahtar, { tarih: v.tarih, tutar: 0 });
+      if (!hid) return apiYok("Devir Kapanışı için hesap açılamadı");
+      const r = await api("POST", "/api/workspace/bank/setup", { accountId: hid, carryClose: true, assign: "none", requestId: istekKimligi() });
+      return sonuc(o, r, { yol: `Banka Hesapları › ${anahtar} (açılış ${v.tarih}, 0,00) → Kurulum ve Aktarım Sihirbazı › Devir Kapanışı`, ...(r.ok ? { kapanis: r.data?.carry || r.data?.carryClose || null } : {}) });
+    }
     case "kural_farki_duzelt": {
       // SÜRÜCÜ BAKIMI 3: Kural Farkı Düzeltme Fişi programda (Ç5-A tur 2b İş 2, 2e, 2f; KG-15 A; S174 / S180 / S185 = A). Ekranın yolu (client/assets/hof-kural-farki.js):
       // pencere açılır (GET ön izleme); düğme pasifse (disabled + reason) istek GÖNDERİLMEZ — ekran ön koşulu reddi (status "ekran", kod = ön izlemenin code'u; ders 3:
@@ -1556,7 +1604,11 @@ try {
     // İstanbul yerel gününe yazar. Saat önce o günün olağan saatine ilerler, içe aktarma tam o anda yapılır. Önceki sürücü olayın Kayıt Tarihi'nde yüklüyordu.
     const yuklemeGunu = o.tur === "taksit_excel" && o.yukleme_ani ? new Date(Date.parse(o.yukleme_ani) + 3 * 3600000).toISOString().slice(0, 10) : "";
     await ilerle(o.tur === "kdv_mahsup" ? ertesiAy(o.ay) : o.tur === "kural_farki_duzelt" && program.kilit ? ertesiGun(program.kilit) : o.tur === "devir" ? devirGunu(o) : yuklemeGunu || o.tarih, no);
-    if (yuklemeGunu) saat(o.yukleme_ani);
+    // SÜRÜCÜ BAKIMI 7 (s140 saat dilimi farkı — rapor §3): kâhinin yükleme anı İSTANBUL DUVAR SAATİDİR (README K-D 2 KD2-4: yükleme günü İstanbul yerel günü). Önceki sürücü sahte
+    // saati o ANA (mutlak) kuruyordu: TZ=UTC sürecinde 01.01.2027 00:30 İstanbul = 31.12.2026 21:30 UTC → programın "bugün"ü 31.12.2026, Excel'in Kayıt Tarihi (01.01.2027) kullanıcının
+    // GELECEĞİ olur ve program Kayıt Tarihi'ni bugüne çeker (routes/plans.mjs scheduledStart) — kart eski yıla düşer (yalnız UTC'de). Sürücü öbür olaylarda da günü yerel duvar
+    // saatiyle kurar (olay günü = yerel öğlen); yükleme anı da her saat diliminde AYNI duvar saatine (sürecin yerel saati) kurulur — Europe/Istanbul'da önceki davranışla bayt bayt aynı.
+    if (yuklemeGunu) saat(istanbulDuvar(o.yukleme_ani));
     const t0 = performance.now();
     let r;
     program.olayNo = no;

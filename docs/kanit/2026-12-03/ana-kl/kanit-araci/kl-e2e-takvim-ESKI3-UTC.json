@@ -1,0 +1,53 @@
+{
+  "ad": "kl-e2e-takvim-ESKI3-UTC",
+  "komut": "env DEPO=/dev/shm/kl-eski3 node --disable-warning=ExperimentalWarning test/e2e/senaryo-kilit3-takvim-252.mjs",
+  "commit": "67b4de43aff828b04f4097009653af2c900417c8",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-02T18:36:12.876Z",
+  "sure_sn": 37.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 9,
+    "gecen": 5,
+    "basarisiz": 4,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 4 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "beklenmeyen hata: page.waitForSelector: Timeout 30000ms exceeded.",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "TF2 kalemi: \"Tülin Kilit Zinciri · Tahsil Edilecek Fatura FIS2026000000006 · 22.12.2026 · ₺280,00 · 24 gün gecikti\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Tülin'in Borç kalemi: \"Tülin Kilit Zinciri · Cari No 1 · Tahsil Edilecek Borç · 19.01.2027 · ₺1.245,40 · 4 gün kaldı\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "FF3 kalemi: \"\"",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-kl3/kanit/2026-12-02/kl-e2e-takvim-ESKI3-UTC.log",
+  "klasor": "/dev/shm/sa-kl",
+  "ham_cikti_sha256": "5b3ce79d248eb5b1d04798a88172064448a5cdae4f1acf8680af2dd08eeed0aa",
+  "ham_cikti_bayt": 1601
+}

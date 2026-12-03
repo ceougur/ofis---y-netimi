@@ -1,0 +1,9 @@
+# tests 2657
+# pass 2583
+# fail 17
+# cancelled 0
+# skipped 57
+# todo 0
+Çıktı: /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/sur7d/cikti-disi-yeni-UTC
+
+[kanit] sur7-disi-yeni-UTC: BAŞARISIZ (çıkış 1; 17 başarısız, 0 iptal) · çıkış 1 · 2583/2657 geçti, 17 başarısız, 0 iptal, 57 atlanan · commit 93ece6e +1 izlenmeyen · linux 6.18.44-fc-v1098 x64 · Node v22.23.4
