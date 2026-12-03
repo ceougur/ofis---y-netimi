@@ -8,7 +8,7 @@ import { doubtfulExpected, doubtfulRows, doubtfulUsed } from "../lib/bank/doubtf
 import { systemClock } from "../lib/clock.mjs";
 import { HttpError, ok, readJson, text } from "../lib/http.mjs";
 import { VOUCHER_TYPES, createLedgerVouchers, voucherJournalRows, voucherNoText } from "../lib/ledger-vouchers.mjs";
-import { DEVIR_TARGETS, dayText as devirDay, iletiMetni, listText, tlText } from "../lib/devir/iletiler.mjs";
+import { DEVIR_TARGETS, dayText as devirDay, devirIletisi, iletiMetni, listText, tlText } from "../lib/devir/iletiler.mjs";
 import { createLedgerSnapshots } from "../lib/ledger-snapshots.mjs";
 import { createHash } from "node:crypto";
 import { nextDayOf, oldRulePinnedPlans, openingMatchBalance, openingMatchPlan, openingMatchTargets, postedRuleDiffCorrections, ruleDiffCorrectionPlan, ruleDiffCorrectionYear } from "../lib/ledger-opening.mjs";
@@ -683,18 +683,22 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
   function devirLockBlock(target) {
     const base = period?.devirBase?.() || "";
     if (!base || (target && target >= base)) return null;
-    const ileti = {
+    // DEVİR NEDEN DURDU düzeni (kullanıcı 27.11): dört alan + güvence; iç kod / ISO tarih yok (iletiDenetimi).
+    const ileti = devirIletisi({
+      kod: "devir-base-lock",
+      seviye: "durdurur",
       baslik: "Kilit Devredilmiş Yılın Altına İnemez",
       neOldu: `${base.slice(0, 4)} yılı ${devirDay(base)} kesim günüyle devredildi; o yılın hareketleri arşiv dosyasında, bu dosyada ${devirDay(base)} ve öncesi kapalı`,
       neden: `Kilit ${target ? `${devirDay(target)} gününe alınırsa` : "kaldırılırsa"} devredilmiş yılın günleri bu dosyada açık görünür; oysa o günlere kayıt yazılamaz ve arşivle yeni yıl ayrı tutulmalıdır`,
       neYapmali: [`Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına ${devirDay(base)} ya da sonrasını yazın`, `Devredilmiş yılda düzeltme gerekiyorsa ${DEVIR_TARGETS.yilSonuDevri.ekran}'nden Devri Geri Al'ı kullanın`],
       nereye: DEVIR_TARGETS.yilSonuDevri,
-    };
-    return { ...ileti, metin: iletiMetni(ileti), base };
+      guvence: "Dönem Kilidi değişmedi",
+    });
+    return { ileti, metin: ileti.metin, base };
   }
   const assertUnlockAllowed = (target, previous) => {
     const devir = devirLockBlock(target);
-    if (devir) throw new HttpError(409, devir.metin, { code: "devir-base-lock", devirBase: devir.base, ileti: { baslik: devir.baslik, neOldu: devir.neOldu, neden: devir.neden, neYapmali: devir.neYapmali, nereye: devir.nereye } });
+    if (devir) throw new HttpError(409, devir.metin, { code: "devir-base-lock", devirBase: devir.base, ileti: devir.ileti });
     const block = unlockBlock(target, previous);
     if (block) throw new HttpError(409, block.metin, { code: "rule-diff-correction-active", ileti: { baslik: block.baslik, neOldu: block.neOldu, neden: block.neden, neYapmali: block.neYapmali, nereye: block.nereye }, fisler: block.fisler });
   };

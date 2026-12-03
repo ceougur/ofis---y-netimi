@@ -62,6 +62,8 @@ describe("D4a tur 2 — eksik yollar: devir satırı ve devir tabanı her yoldan
   it("Kilidi Aç / Kilidi Kaldır: kilit K'nin altına alınamaz, kaldırılamaz (409 devir-base-lock); K ve sonrası serbest; ekran nedeni görür", async () => {
     const off = expect409(await api.put("/api/admin/period-lock", { lockedUntil: "" }), "devir-base-lock", "kilidi kaldır");
     assert.equal(off.ileti.baslik, "Kilit Devredilmiş Yılın Altına İnemez");
+    assert.deepEqual(iletiDenetimi(off.ileti), [], "ileti DEVİR NEDEN DURDU düzeninde");
+    assert.equal(off.error, off.ileti.metin);
     assert.match(off.ileti.neOldu, /2026 yılı 31\.12\.2026 kesim günüyle devredildi/);
     const down = expect409(await api.put("/api/admin/period-lock", { lockedUntil: "2026-06-30" }), "devir-base-lock", "kilidi K altına al");
     assert.match(down.ileti.neden, /30\.06\.2026 gününe alınırsa/);
