@@ -90,3 +90,22 @@ describe("D4a TUR 7 — İş 1 (b) / (e): bankaya geçmemiş POS tahsilatı ön 
     assert.equal((await startApply(api, { previewId: preview.id })).status, 409);
   });
 });
+
+// İş 1 (b) — tanımı bulunamayan banka alt hesabındaki bakiye (102.00 / 108.00 dışı; açılışı yazılamaz — TUR 5 2a yalnız .00'ı taşır) ön izlemede de DURDURUR, cümle devri başlatan uçtakiyle aynı
+// yardımcıdan ("bu yüzden devir duruyor"). Programın kendi API'siyle bu durum kurulamıyor (alt hesabın tanımı silinmiş eski veri) → ön denetim planın banka satırlarıyla doğrudan çağrılır.
+// Ayrıca: yalnız 102.00 / 108.00 atanmamış bakiyesi DURDURMAZ (TUR 5: K+1 açılışıyla taşınır). TABANDA BEKLENEN KIRMIZI: DURDURUR listesinde 'atanmamis-banka' yok.
+describe("D4a TUR 7 — İş 1 (b): tanımı bulunamayan banka alt hesabındaki bakiye ön izlemede DURDURUR", () => {
+  it("309.04 alt hesabında bakiye → 'atanmamis-banka' dört alanla ('bu yüzden devir duruyor'); yalnız 102.00 / 108.00 → durdurmaz", async () => {
+    const { devirPreflight } = await import("../server/lib/devir/preflight.mjs");
+    const bankRow = (hesap, alt, minor) => ({ kimlik: `devir-2026-banka-${alt}`, hesap, alt, ad: alt.endsWith(".00") ? "Hesabı Atanmamış Eski Hareketler" : "", bankaHesabi: "", posTerminali: "", tur: "", tarih: "2027-01-01", minor, atanmamis: true });
+    const planOf = rows => ({ meta: { K }, newYear: { banka: rows }, sorunlar: [], degismezler: [] });
+    const stops = rows => devirPreflight({ K }, planOf(rows), { today: "2027-01-10" }).durdurur;
+    const got = stops([bankRow("102", "102.00", 70000), bankRow("309", "309.04", -125050)]).filter(row => row.kod === "atanmamis-banka");
+    assert.equal(got.length, 1, "atanmamis-banka maddesi");
+    cleanFields(got[0], "atanmamis-banka");
+    assert.match(got[0].neOldu, /tanımı bulunamayan bir banka alt hesabında bakiye var: 309\.04 alacak yönünde 1\.250,50 TL/);
+    assert.doesNotMatch(got[0].neOldu, /102\.00/);
+    assert.match(got[0].neden, /bu yüzden devir duruyor/);
+    assert.deepEqual(stops([bankRow("102", "102.00", 70000), bankRow("108", "108.00", -2500)]).filter(row => row.kod === "atanmamis-banka"), []);
+  });
+});
