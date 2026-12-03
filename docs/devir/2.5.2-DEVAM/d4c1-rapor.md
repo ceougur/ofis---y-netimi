@@ -119,8 +119,57 @@ Geri Al ↔ bugünkü geri yükleme gözlemleri BİREBİR (`deepEqual`). WhatsAp
 | M15 açılışta iz iki kez | ÖLDÜ (1) | ÖLDÜ (1) | kesinti 002 ölüm iz |
 Sonuç: 15 / 15 (UTC'de M6 ayrı koşuda); yaşayan mutant yok.
 
-## 9. HIZ
-(§9a'da doldurulur.)
+## 9. HIZ (ders 47, 52, 53)
+Ölçen: ikinci devam ajanı, 03.12.2026 01:14–01:35 UTC. Veri: ana oturumun temiz 100 bin verisinin (`ana-kabul/temiz-100k`, OKUNDU, yazılmadı) TAZE KOPYASI, her koşu ayrı
+kopya (001: 404.871 satır, dosya ~273 MB; 002: 48.110 satır, ~32 MB); K 31.12.2025, bugün 10.10.2026 (sahte saat). Kod 57a020517 (ürün kodu c44b6d086 ile AYNI — yalnız ölçüm betiği
+değişti). Betik `test/devir-d4c1-hiz-olcum.mjs` (devir ölçülmez; sonra Geri Al uçlardan: ön bilgi → başlat → iş bitti; 001'de devir de, Geri Al hazırlığı da yeniden başlatmada
+uygulanır, yeniden başlatma süresi ölçülür). Koşucu kanıtta `d4c1-hiz-olc.sh.txt`: kopya `flock -s`, ölçüm `flock -x scratchpad/olcum.lock`; kilit alınınca yük okunur, > 2 ise TEK
+seferlik 120 sn beklenir (döngü yok); geçerlilik betiğin kendi `yukBasta` alanıyla.
+
+VERİ SEÇİMİ (madde 7: "değişmezler D4a TUR 2'ye bağlı nedenle tutmuyorsa … hangisi olduğu yazılır"): bu veride devrin değişmezleri TUTMUYOR (açık kalemler — D4a TUR 2; hesabı
+atanmamış 102.00 / 108.00 — d4b2 §7 ile aynı) ve takas şartını tutan 100 bin'lik bir veri YOK (açık kalemsiz / evraksız / KDV'siz büyük veri üretilmedi) → devir, D4b tur 2'nin
+ölçümüyle aynı biçimde `olcumSartAtla` ile (YALNIZ ÖLÇÜM) takaslandı. Geri Al'ın adımları (yedek, sayım, dosya değişimi / hazırlık, kayıt, taşıma, belgeler) devrin değişmezlerine
+bakmaz, dosya boyuna bağlıdır. Geri Al bu veride TAMAMLANDI: 002 `done`; 001 `done` + yeniden başlatmada hazırlık uygulandı (`stagedOk: true`, `geriAl: true`), arşiv kaydı kalktı;
+durduran neden yok, devirden sonra kayıt 0; 001'de tek uyarı "Program Yeniden Başlatılacak".
+
+YÜK (ders 52; 4 çekirdek): 002 kilitte 3,15 → 120 sn bekleme → başta 0,42, sonda 0,70 GEÇERLİ; 001 başta 1,73, sonda 1,39 GEÇERLİ; 001 açılış tabanı 1. koşu başta 2,42 GEÇERSİZ
+(kanıtta `-gecersiz-yuk-2-42` adıyla, kullanılmadı), 2. koşu 1,25 GEÇERLİ; açılış önce / sonra koşusu 1,16–1,69 GEÇERLİ.
+
+| Adım (işaret adımın İŞİ BİTİNCE gelir; satır o adımın süresi) | 002 süre / olay döngüsü en çok | 001 süre / en çok |
+|---|---|---|
+| Ön bilgi (GET; "devirden sonra kayıt" sayımı iş parçacığında) | 1.199 ms / 14 ms | 617 ms / 12 ms |
+| Başlat (POST: onay, parola, sayım) + bakım kipi | 342 / 11 | 952 / 21 |
+| `devri-geri-al-oncesi-2025` zorunlu yedeği | 123 / 11 | 870 / 12 |
+| Alan denetimi | 0 / 0 | 0 / 0 |
+| Bakımda son sayım (iş parçacığı) | 193 / 10 | 335 / 10 |
+| Günlük | 0 / 0 | 0 / 0 |
+| Geri yükleme (002 canlı dosya değişimi; 001 hazırlık — zamanuyumsuz kopya) | 217 / 0 | 368 / 13 |
+| Arşiv kaydının kaldırılması | 2 / 0 | (001'de açılışta) |
+| Arşiv klasörünün `arsiv/silinen/`'e taşınması | 0 / 0 | (açılışta) |
+| Eksik belge / mesaj arşivi tamamlama | 0 / 0 | (açılışta) |
+| İz | 5 / 0 | (açılışta) |
+| Bitiş (günlük silme, son özet, kip çıkışı) + durum yoklamasının gecikmesi (≤ 200 ms) | 179 / 12 | 472 / 13 |
+| **Geri Al toplamı (başlat → iş bitti)** | **1.061 ms** | **2.997 ms** |
+| Ön bilgi dahil | 2.260 ms | 3.614 ms |
+| 002: Geri Al'dan sonra ilk istek (şirket yeniden açılır) | 1.536 ms / 0 ms | — |
+| 001: yeniden başlatma (hazırlığın uygulanması + kayıt / klasör / belgeler / iz; sunucu dinlemeden önce) | — | 20.003 ms |
+| 001: aynı kopyanın OLAĞAN açılışı (bekleyen hazırlık yok; taban, 2 açılış) | — | 16.878 / 16.664 ms |
+| **Olay döngüsü en çok (bütün aşamalar)** | **14 ms** | **21 ms** (bütçe 50 ms ✓) |
+
+AÇILIŞ ÖNCE / SONRA (ders 53 — `server/app.mjs` açılış yolu değişti: bekleyen Geri Al hazırlığı / yarım Geri Al günlüğü okunur): aynı taze kopyada (ısınma ile göçler önce
+uygulandı) eski kod (`t252-d4c1-taban`, ayrı `git archive` kopyası) ve yeni kod sırayla, her biri 2 açılış × 2 tur: ESKİ 16.832 / 16.587 / 16.181 / 16.568 ms (ort. 16.542),
+YENİ 17.174 / 16.332 / 17.282 / 16.427 ms (ort. 16.804) → +262 ms (%1,6); eski aralık 16,18–16,83 sn, yeni 16,33–17,28 sn — fark her çiftin İLK açılışında (+0,3 / +1,1 sn), ikinci
+açılışta yeni daha kısa (−0,26 / −0,14 sn); okuma: GÜRÜLTÜ içinde, belirgin kötüleşme YOK (yeni kodun açılıştaki ek işi: yarım Geri Al günlüğünün denetimi — `routes/devir.mjs` açılış denetimi, şirket başına günlük dosyası; `app.mjs`te yalnız hazırlık işaretinin kimliği). Kanıt `d4c1-acilis-once-sonra.txt`.
+
+OKUMA: (1) Geri Al'ın kendi adımları 100 bin'de 002'de ~1,1 sn, 001'de ~3,0 sn (+ yeniden başlatma); olay döngüsü bütçesi (50 ms) HER aşamada tuttu (en çok 21 ms — 001'in başlatma
+isteği). (2) §12-3 (üç sayım): ön bilgi 0,6–1,2 sn, bakımdaki son sayım 0,19–0,34 sn; hepsi iş parçacığında, olay döngüsüne etkisi ≤ 14 ms → üç sayım düzeni hız açısından UYGUN
+(öneri: kalsın — bayat onayı önleyen son sayımın bedeli bakım kipinde ≤ 0,35 sn). (3) 001'in yeniden başlatması 20,0 sn; bunun 16,7–16,9 sn'si programın bu veride OLAĞAN açılışı
+(Geri Al'dan bağımsız, eski kodda da aynı), Geri Al'ın açılışa eklediği ~3,1–3,3 sn. (4) 1 M satır: ÖLÇÜLMEDİ (1 M veri kopyası bu kapsayıcıda yok). Doğrusal tahmin (YÖN GÖSTERİCİ,
+ölçüm DEĞİL): 001 dosyası ~10× → zorunlu yedek ~9 sn, hazırlık kopyası ~4 sn, açılış payı ~30 sn; Geri Al ≤ ~1 dk, bütçe (5 dk) içinde görünüyor; ağır işler iş parçacığında /
+zamanuyumsuz olduğundan olay döngüsünün büyümesi beklenmez (ölçülmedi). (5) Devrin kendisi bu turda ölçülmedi (D4b tur 2'nin işi — d4b2 §7; ana oturum yeniden ölçüyor).
+Kanıt: `docs/kanit/2026-12-03/d4c1-hiz-olcum-{002,001}.{json,log}`, `d4c1-acilis-taban-001.json`, `d4c1-acilis-taban-001-gecersiz-yuk-2-42.json`, `d4c1-acilis-taban.mjs.txt`,
+`d4c1-acilis-once-sonra.{txt,sh.txt}`, `d4c1-hiz-olc.sh.txt` (ölçüm verisinin parolası ortamdan — `OLCUM_PAROLA`; depoya yazılmaz; ilk gönderilen kopyada yazılıydı, bir sonraki
+commit'te kaldırıldı — yalnız ana oturumun yerel ölçüm verisinin parolası, gizli anahtar değil).
 
 ## 10. DEVİR NEDEN DURDU — Geri Al'ın cümleleri (23 neden; `iletiler.mjs` DEVIR_GERI_AL_NEDENLERI; örnek değerlerle üretilmiş metinler `docs/kanit/2026-12-03/d4c1-iletiler-cumleler.md`)
 Durduranlar (19): Geri Alınacak Devir Yok · Yalnız Son Devir Geri Alınır · Devir Kaydı Tutarsız · Devir Öncesi Yedek Bulunamadı · Devir Öncesi Yedek Bozuk · Yedek Bu Devrin Değil · Onay Eksik ·
@@ -143,7 +192,7 @@ bakım kapısı cümlesiyle (yukarıda §0-3). Ana oturumun okuması için örne
    bugünkü `applyStagedRestore` (devirCheck kapalı) — UYGUN mu?
 2. **"Devirden sonra girilen kayıt" sayımının tanımı** (`d4c1-tasarim.md` §3: eklenen + değişen (updated_at > devir anı) + silinen (tarih > K); 31 tablo; arşiv / ortak katman / iz / ayar
    sayılmaz) — onay.
-3. Ön bilgi + başlatma + bakımdaki adım sayımı ÜÇ kez yapılıyor (bayat onay olmasın diye son sayım bakımda) — hız ölçümünde maliyeti (§9a).
+3. Ön bilgi + başlatma + bakımdaki adım sayımı ÜÇ kez yapılıyor (bayat onay olmasın diye son sayım bakımda) — hız ölçümünde maliyeti ≤ 1,2 sn (ön bilgi) + ≤ 0,35 sn (bakımda), olay döngüsü ≤ 14 ms (§9) → öneri: kalsın.
 4. Devir / Geri Al / (tur 2) Yenile için ORTAK tek "devir işi" kilidi (bugün `applyRunning` + `undoRunning`) — `d4c-yenile-tasarim.md` §3-4; ayrıca Yenile notunun §3 kararları 1–3.
 
 ## 13. 'D4a TUR 2'YE'
@@ -187,7 +236,8 @@ bakım kapısı cümlesiyle (yukarıda §0-3). Ana oturumun okuması için örne
   taşımak gerekir); "bozuk yedek: yarım" saf yardımcıyla.
 - İki yıllık arşiv zincirinde API'den Geri Al (yalnız saf `undoTargetOf` — iki yıl devri bu tabanda takas şartı yüzünden pahalı).
 - Güncelleme kurulumu Geri Al sürerken (D2'nin bakım tutması — mevcut D2 testleri; Geri Al'a özgü test YOK).
-- 1 M satırda Geri Al (§9a).
+- 1 M satırda Geri Al (§9: ÖLÇÜLMEDİ — 1 M kopya yok; yalnız doğrusal tahmin).
+- Takas şartını TUTAN 100 bin'lik veride hız (§9 VERİ SEÇİMİ: böyle veri yok; ölçüm `olcumSartAtla`'lı devirden sonra).
 
 ## 21. CI listesine eklenecek
 `test/devir-d4c1-*.test.mjs` `npm test` deseniyle zaten koşar (yeni e2e YOK). Ölçüm betiği `test/devir-d4c1-hiz-olcum.mjs` CI'ye girmez.
