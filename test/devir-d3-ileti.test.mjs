@@ -281,7 +281,16 @@ describe("D3 tur 3 — (d) kaynak tarayan denetim: durdurma / uyarı / ret yolu 
     const lines = read("server/lib/devir/preflight.mjs");
     const pushes = lines.map((line, index) => [index + 1, line]).filter(([, line]) => /\b(stop|warn)\.push\(/.test(line));
     assert.ok(pushes.length >= 3, "denetim noktası bulunamadı");
-    for (const [no, line] of pushes) assert.match(line, /(devirIletisi|problemIletisi)\(/, `preflight.mjs:${no} yardımcıyı atlıyor: ${line.trim()}`);
+    // 2.5.2 D4a TUR 7: ön izlemede devri başlatan uçla AYNI cümle — devirTakasIletisi (iletiler.mjs) ve tersKayitKSonrasiIletisi (preflight.mjs); ikisi de dört alanı devirIletisi'nden alır (aşağıda denetlenir).
+    for (const [no, line] of pushes) assert.match(line, /(devirIletisi|problemIletisi|devirTakasIletisi|tersKayitKSonrasiIletisi)\(/, `preflight.mjs:${no} yardımcıyı atlıyor: ${line.trim()}`);
+    const bodyOf = (fileLines, name) => {
+      const from = fileLines.findIndex(line => line.startsWith(`export function ${name}(`));
+      assert.ok(from >= 0, `${name} bulunamadı`);
+      const to = fileLines.findIndex((line, index) => index > from && line === "}");
+      return fileLines.slice(from, to + 1).join("\n");
+    };
+    assert.match(bodyOf(read("server/lib/devir/iletiler.mjs"), "devirTakasIletisi"), /return devirIletisi\(/, "devirTakasIletisi devirIletisi'nden geçmiyor");
+    assert.match(bodyOf(lines, "tersKayitKSonrasiIletisi"), /return devirIletisi\(/, "tersKayitKSonrasiIletisi devirIletisi'nden geçmiyor");
     for (const [no, line] of lines.map((line, index) => [index + 1, line.replace(/\/\/.*$/, "")])) assert.doesNotMatch(line, /\bmetin\s*:/, `preflight.mjs:${no} ham metin alanı: ${line.trim()}`);
   });
   it("routes/devir.mjs ön izleme bölümü: HttpError yalnız refuse() ile; başarısız işin iletisi ham hata iletisi değil", () => {
