@@ -615,8 +615,10 @@ export function buildDevirPlan(facts, { option = "borc-alacak" } = {}) {
       const target = link.entryId || link.invoiceId;
       const doc = docs.get(link.invoiceId);
       const offset = link.table === "invoice_offsets" && offsetKind.has(link.rowId) ? { mahsup: offsetKind.get(link.rowId) } : {};
+      // 2.5.2 D4a TUR 5 (İş 3): evrağın fatura bağı açık kaleme yönelse de arşivdeki faturanın künyesini taşır (ekran "Arşiv <yıl> · Fatura No …" — apply.mjs 9b başvurusu).
+      const archiveOf = link.table === "cheques" ? { arsiv: { yil: year, no: doc?.number || "", tarih: doc?.date || link.docDate || "" } } : {};
       return openKeys.has(key)
-        ? { tablo: link.table, satir: link.rowId, alan: link.field, tarih: link.date, eskiHedef: target, yeniHedef: `devir-${year}-kalem-${key}`, tur: "acik-kalem", ...offset }
+        ? { tablo: link.table, satir: link.rowId, alan: link.field, tarih: link.date, eskiHedef: target, yeniHedef: `devir-${year}-kalem-${key}`, tur: "acik-kalem", ...archiveOf, ...offset }
         : { tablo: link.table, satir: link.rowId, alan: link.field, tarih: link.date, eskiHedef: target, yeniHedef: "", tur: "arsiv-basvurusu", arsiv: { yil: year, no: doc?.number || "", tarih: doc?.date || link.docDate || "" }, ...offset };
     });
   const offsetPlan = reservations.map(row => ({ kimlik: `devir-${year}-mahsup-${row.mahsup}`, mahsup: row.mahsup, cari: row.cari, tarih: row.tarih, belgeler: [...row.belgeler].sort(cmp), karsi: row.karsi, tutarMinor: row.tutarMinor, tur: row.tur }));

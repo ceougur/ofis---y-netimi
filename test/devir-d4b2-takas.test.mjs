@@ -176,7 +176,9 @@ describe("D4b tur 2 — takas şartı ve başlatma redleri (canlı aynen)", () =
   // BEKLENTİ BİLEREK DEĞİŞTİ (2.5.2 D4a TUR 4 — İş 2c, d4a4-rapor): o kırmızı kapandı (denetim devir kalemini tanır; test/devir-d4a4-bekleyen.test.mjs — aynı veriyle takas KANCASIZ geçer).
   // Açık kalan 'bekleyen' sınıfı: K'de BANKADA tahsilde olan evrak (≤K Bankaya Tahsile Ver) — yeni yılın Mutabakat Testi'nde 'Tahsildeki Çek ve Senetler' kırmızısı (verilme başlığı ≤K
   // budandı; tasarım kararı — d4a4-rapor 'D4a TUR 5'E') → örnek o veri. Takasın durma yolu (ileti, kopyaların silinmesi, canlı aynen) değişmedi.
-  it("bekleyen değişmez kırmızıyken (K'de bankada tahsilde evrak — D4a TUR 4) takas YAPILMAZ: Devir Denetimi Tutmadı, kopyalar silindi, arşiv / kayıt / hazırlık yok", async () => {
+  // 2.5.2 D4a TUR 5 (İş 4; BM-D4A4-1 (2) = (a) — BEKLENTİ BİLEREK DEĞİŞTİ): K'de bankada tahsildeki evrak artık değişmezi KIRMIZI yapmıyor (verilme kaydı yeni yılda devrin gününe taşınır —
+  // test/devir-d4a5-evrak.test.mjs). Değişmezin dişi bu yüzden kopyada bozulan kasa açılışıyla (YALNIZ TEST kancası boz = "kasa"; d4b1-durma ile aynı); evrak senaryosu AYNEN durur.
+  it("değişmez kırmızıyken (kopyada kasa açılışı bozuk; K'de bankada tahsilde evrak da var) takas YAPILMAZ: Devir Denetimi Tutmadı, kopyalar silindi, arşiv / kayıt / hazırlık yok", async () => {
     assert.ok(typeof routes.unwrittenMoney === "function", "takas yok (eski kod)");
     const side = track(await boot({ now: NOW }));
     const api = side.api;
@@ -185,14 +187,19 @@ describe("D4b tur 2 — takas şartı ve başlatma redleri (canlı aynen)", () =
     const bank = (await must("banka", api.post("/api/workspace/bank/accounts", { bankName: "Ziraat Bankası", name: "Tahsil Hesabı", kind: "demand", currency: "TRY", useCheque: true, useNote: true, opening: { date: "2026-01-01", amount: "0", confirmed: true } }))).id;
     const cheque = await must("alınan çek", api.post("/api/workspace/cheques", { direction: "in", instrument: "cheque", accountId: u, amount: "400", issueDate: "2026-11-10", dueDate: "2027-01-25", serialNo: "TKS-1", bank: "Ziraat" }));
     await must("Aralık'ta bankaya tahsile", api.post(`/api/workspace/cheques/${cheque.id}/actions`, { action: "bank-deposit", date: "2026-12-10", bankAccountId: bank, method: "cash", cashForce: true }));
+    await must("Kasa (açılışı kopyada bozulacak)", api.post("/api/workspace/cash", { kind: "in", amount: "50", date: "2026-12-01", description: "Kasa", cashForce: true }));
     const live = side.server.app.config.dbPath;
     const before = dataDigest(live);
-    const { job } = await takas(api);
+    routes.__devirUygulamaTest.boz = "kasa";
+    let job;
+    try {
+      ({ job } = await takas(api));
+    } finally {
+      routes.__devirUygulamaTest.boz = "";
+    }
     assert.equal(job.state, "stopped");
     assert.equal(job.nedenler[0].kod, "degismez");
-    // 2.5.2 D4a TUR 2 (bilerek değişen beklenti): açık kalemin defter rotası (519) ve ≤K bastırma kapandı → hesap bazında devirli = devirsiz YEŞİL; kalan kırmızı yeni yılın
-    // Mutabakat Testi'nin Açılış Karşılığı (opening:519 — ikinci yükleyici açık kalemi saymıyor; d4a2-rapor 'D4a TUR 3'E'). Takas yine YAPILMAZ.
-    assert.match(job.nedenler[0].neOldu, /Mutabakat Testi \(Yeni Yıl\)/);
+    assert.match(job.nedenler[0].neOldu, /^Hazırlanan kopyalarda devrin denetimi tutmadı: /);
     assert.equal(job.calismaSilindi, true);
     assert.equal(dataDigest(live), before);
     assert.equal(existsSync(archiveFile(side.server.dataDir)), false);

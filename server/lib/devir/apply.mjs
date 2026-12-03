@@ -12,6 +12,7 @@ import { pruneVouchersThrough } from "../ledger-vouchers.mjs";
 import { pruneThrough } from "../ledger-snapshots.mjs";
 import { mergeFloor } from "../number-floor.mjs";
 import { assertLines, openingLines } from "../bank/voucher.mjs";
+import { newEventId, nextEventNo } from "../bank/event-no.mjs";
 import { CASH_OPENING_TEXT } from "../cash-opening.mjs";
 import { closeDaySql } from "../accounts.mjs";
 
@@ -486,6 +487,43 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
     insertChequeEvent.run(row.kimlik, row.evrak, row.tarih || next, row.minor / 100, row.durum, `Devir · ${row.seriNo || ""}`.trim(), by, dayStart, runId);
     written.evrak += 1;
   }
+  // 6b. 2.5.2 D4a TUR 5 (İş 4; BM-D4A4-1 (2) = (a)): K'de bankada tahsilde olan evrağın verilme kaydı (cheque_collections; bekleyen ya da K'den sonra kapanan) yeni yıl dosyasında devrin gününe
+  // taşınır, başlığı devrin yazdığı "Bankaya Tahsile Ver" başlığıdır (para satırı yok — NON_MONEY_TYPES; devir izli, İşlem No'lu; ≤K başlık budandı). Ana Defter bu kaydı zaten devrin gününe
+  // türetiyor (routes/ledger.mjs devirDates — tek tarih). Arşivde kayıt AYNEN; tutar değişmez (evrağın tutarı).
+  if (has(store, "cheque_collections") && has(store, "fin_events") && (ny.evraklar || []).length) {
+    const kept = JSON.stringify((ny.evraklar || []).map(row => row.evrak));
+    const moved = store.all(
+      `SELECT k.id, k.cheque_id AS chequeId, k.bank_account_id AS accountId, c.amount, c.account_id AS party, c.instrument, c.serial_no AS serialNo
+       FROM json_each(?) j CROSS JOIN cheque_collections k ON k.cheque_id = j.value JOIN cheques c ON c.id = k.cheque_id
+       WHERE k.given_date <= ? AND (k.status = 'pending' OR (k.closed_date <> '' AND k.closed_date > ?)) ORDER BY k.given_date, k.rowid`,
+      kept, K, K,
+    );
+    if (moved.length) {
+      bank.post({
+        user,
+        module: "devir",
+        op: "create",
+        write: ctx => {
+          for (const row of moved) {
+            const { year, seq, no } = nextEventNo(store, next, { now: () => new Date(at) });
+            const id = newEventId();
+            const minor = Math.round(Math.abs(Number(row.amount) || 0) * 100);
+            const title = `${row.instrument === "note" ? "Senet" : "Çek"}${row.serialNo ? ` No ${row.serialNo}` : ""}`;
+            store.run(
+              `INSERT INTO fin_events (id, year, seq, no, type, date, status, origin, origin_key, src_table, src_id, bank_ref, direction, amount_minor, try_minor, currency, method, party_id, cheque_id, description, created_by, created_at, devir_run)
+               VALUES (?, ?, ?, ?, 'cheque_deposit', ?, 'active', 'devir', ?, 'cheque_collections', ?, ?, '', ?, ?, 'TRY', '', ?, ?, ?, ?, ?, ?)`,
+              id, year, seq, no, next, `devir-${K.slice(0, 4)}-tahsil-${row.id}`, row.id, row.accountId, minor, minor, String(row.party || ""), row.chequeId, `Devir · Bankada Tahsilde · ${title}`, by, at, runId,
+            );
+            bank.assertWrittenNonMoney("fin_events", id);
+            ctx?.events?.add(id);
+            ctx?.created?.add(id);
+            store.run("UPDATE cheque_collections SET given_date = ?, event_id = ? WHERE id = ?", next, id, row.id);
+            written.evrakTahsil = (written.evrakTahsil || 0) + 1;
+          }
+        },
+      });
+    }
+  }
   // 7. Şüpheli: açık kaydın K+1 açılış tutarları (N-12; ≤K maddesinin bastırılması D4a TUR 2).
   const markDoubtful = store.db.prepare("UPDATE doubtful_receivables SET devir_run = ?, devir_open_minor = ?, devir_provision_minor = ? WHERE id = ?");
   // 2.5.2 D4a TUR 5 (İş 2 — 2b; d4a5-tasarim.md): planın cari satırları M13 gereği "128 hariç" — değişmez "carinin bakiyesi (CH + 128) K = K+1" için kaydın K'deki açık tutarı carinin kartına
@@ -515,7 +553,8 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
     }
     const value = link.tur === "acik-kalem" ? link.yeniHedef : "";
     if (changes(store.run(`UPDATE ${link.tablo} SET ${link.alan} = ? WHERE id = ?`, value, link.satir))) written.bag += 1;
-    if (link.tur !== "acik-kalem") archiveRefs.push({ tablo: link.tablo, satir: link.satir, alan: link.alan, arsiv: link.arsiv || null, eskiHedef: link.eskiHedef || "" });
+    // 2.5.2 D4a TUR 5 (İş 3): evrağın fatura bağı devir kalemine yönelse de başvurusu yazılır (routes/cheques.mjs kilit metni arşivdeki faturanın künyesini oradan okur).
+    if (link.tur !== "acik-kalem" || link.tablo === "cheques") archiveRefs.push({ tablo: link.tablo, satir: link.satir, alan: link.alan, arsiv: link.arsiv || null, eskiHedef: link.eskiHedef || "" });
   }
   // 9b. G-4 (göç 59): kapanmış ≤K belgeye yönelen bağın arşivdeki karşılığı — bağ boşaltıldı, başvuru kalır (B1: bağ sessizce kopmaz).
   if (archiveRefs.length && has(store, "archive_refs")) {

@@ -218,8 +218,11 @@ function cardsAt(store, K) {
     }));
 }
 
-/** K sonrası satırların ≤K faturaya bağları (tasarım §3.5 madde 7): açık fatura → devir kalemi, kapanmış → arşiv başvurusu (plan.mjs ayırır). */
-function linksAfter(store, K) {
+/**
+ * K sonrası satırların ≤K faturaya bağları (tasarım §3.5 madde 7): açık fatura → devir kalemi, kapanmış → arşiv başvurusu (plan.mjs ayırır).
+ * keptCheques: yeni yılda KALAN ≤K evrak (K'de açık — chequesAt); evrağın fatura bağı (cheques.invoice_id) yalnız onlarda ve K'den sonra alınan / verilen evrakta yazılır (budanan evrakta değil).
+ */
+function linksAfter(store, K, keptCheques = new Set()) {
   const out = [];
   const add = (table, rowId, field, date, invoiceId) => out.push({ table, rowId, field, date, invoiceId });
   const before = "SELECT id FROM invoices WHERE issue_date <= ?1";
@@ -240,6 +243,13 @@ function linksAfter(store, K) {
   if (columns(store, "invoices").has("original_id")) for (const row of store.all(`SELECT id, issue_date AS date, original_id AS inv FROM invoices WHERE issue_date > ?1 AND original_id <> '' AND original_id IN (${before})`, K)) add("invoices", row.id, "original_id", row.date, row.inv);
   if (has(store, "cheque_events") && columns(store, "cheque_events").has("invoice_id")) for (const row of store.all(`SELECT id, date, invoice_id AS inv FROM cheque_events WHERE date > ?1 AND invoice_id <> '' AND invoice_id IN (${before})`, K)) add("cheque_events", row.id, "invoice_id", row.date, row.inv);
   if (has(store, "fin_events")) for (const row of store.all(`SELECT id, date, invoice_id AS inv FROM fin_events WHERE date > ?1 AND invoice_id <> '' AND invoice_id IN (${before})`, K)) add("fin_events", row.id, "invoice_id", row.date, row.inv);
+  // 2.5.2 D4a TUR 5 (İş 3; BM-D4A4-1 (1)): faturayla kaydedilen evrağın fatura bağı (cheques.invoice_id — evrak faturanın parçası). Fatura açık kalem olarak devredildiyse bağ devir kalemine,
+  // ≤K kapanmışsa '' + arşiv başvurusu (plan.mjs / apply.mjs 9, 9b). Evrağın "faturaya bağlı" kilidi yeni yılda AYNEN (routes/cheques.mjs — arşiv başvurusundan okunur).
+  if (has(store, "cheques") && columns(store, "cheques").has("invoice_id")) {
+    for (const row of store.all(`SELECT id, issue_date AS date, invoice_id AS inv FROM cheques WHERE deleted_at IS NULL AND invoice_id <> '' AND invoice_id IN (${before})`, K)) {
+      if (row.date > K || keptCheques.has(row.id)) add("cheques", row.id, "invoice_id", row.date, row.inv);
+    }
+  }
   if (has(store, "plans") && columns(store, "plans").has("invoice_id")) for (const row of store.all(`SELECT id, COALESCE(NULLIF(registered_on, ''), substr(created_at, 1, 10)) AS date, invoice_id AS inv FROM plans WHERE deleted_at IS NULL AND invoice_id <> '' AND invoice_id IN (${before})`, K)) add("plans", row.id, "invoice_id", row.date, row.inv);
   return out;
 }
@@ -471,7 +481,7 @@ export function readDevirFacts({ store, ledger, K, today, company = null, accoun
   const repeats = has(store, "invoice_repeats")
     ? store.all("SELECT r.id, r.template_id AS templateId, r.next_date AS nextDate, COALESCE(i.number, '') AS templateNumber FROM invoice_repeats r LEFT JOIN invoices i ON i.id = r.template_id WHERE r.active = 1 AND i.issue_date <= ?", K)
     : [];
-  const links = linksAfter(store, K);
+  const links = linksAfter(store, K, new Set(cheques.map(row => row.id)));
   const { counts, problems } = tableCounts(store, K);
   timings.okuma = ms(start);
   // ---- yevmiye: canlı türetme BİR kez; karma yevmiye (kilitli dönem donmuş) ≤K ----

@@ -830,7 +830,16 @@ export function createIntegrity({ store, ledger, accounts = () => null, stock = 
       }
       // 5. Çek/senet ve taksit: faturayla açılan evrak/kart yalnız kesilmiş faturada yaşar.
       if (has("cheques")) {
-        const stray = store.all("SELECT c.id FROM cheques c LEFT JOIN invoices i ON i.id = c.invoice_id WHERE c.invoice_id <> '' AND c.deleted_at IS NULL AND (i.id IS NULL OR i.status <> 'issued') LIMIT 5");
+        // 2.5.2 D4a TUR 5 (İş 3; BM-D4A4-1 (1)): DEVİRLİ dosyada faturayla kaydedilen evrağın bağı devir kalemine de yönelebilir (fatura ≤K'de açık kaldı — lib/devir/plan-reader.mjs linksAfter;
+        // `devir-<yıl>-kalem-inv:<fatura>` aynı carinin devir satırı). ≤K kapanmış faturaya bağ yeni yılda '' (+ arşiv başvurusu) — denetime zaten girmez. Devirsiz dosyada sorgu ÖNCEKİYLE AYNI.
+        const devirCheques = has("account_entries") && store.all("PRAGMA table_info(account_entries)").some(col => col.name === "devir_run") && Boolean(store.get("SELECT 1 AS found FROM account_entries WHERE devir_run <> '' LIMIT 1"));
+        const stray = devirCheques
+          ? store.all(
+              `SELECT c.id FROM cheques c LEFT JOIN invoices i ON i.id = c.invoice_id
+                 LEFT JOIN account_entries d ON d.id = c.invoice_id AND d.devir_run <> '' AND d.id GLOB 'devir-[0-9][0-9][0-9][0-9]-kalem-inv:*' AND d.account_id = c.account_id
+               WHERE c.invoice_id <> '' AND c.deleted_at IS NULL AND (i.id IS NULL OR i.status <> 'issued') AND d.id IS NULL LIMIT 5`,
+            )
+          : store.all("SELECT c.id FROM cheques c LEFT JOIN invoices i ON i.id = c.invoice_id WHERE c.invoice_id <> '' AND c.deleted_at IS NULL AND (i.id IS NULL OR i.status <> 'issued') LIMIT 5");
         checks.push({ code: "invoice:cheque", name: "Fatura ↔ çek/senet bağı", ok: stray.length === 0, count: stray.length, sample: stray.map(row => row.id) });
       }
       if (hasColumn("plans", "invoice_id")) {
