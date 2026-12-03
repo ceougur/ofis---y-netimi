@@ -74,6 +74,8 @@ def tanim(tohum=None):
 class Uretici:
     def __init__(self, tohum, yil=2026, yogunluk=3):
         self.r = random.Random(tohum)
+        # bakım 15 (README İ15-1; kc35): Gider Ödemesi adımı AYRI tohumlu kaynaktan — ana akışın rastgele sayıları ve izlenen bakiyeleri değişmez
+        self.r15 = random.Random(tohum * 1515 + 15)
         self.yil, self.yogunluk = yil, yogunluk
         self.olaylar = []
         self.no = 0
@@ -484,11 +486,26 @@ class Uretici:
             self.ekle("alis_faturasi", f"{yil + 1}-01-01", id=f"ST21A{n}", cari=c, fatura_turu="gider", gider_turu="genel", M=mah, K=0)
             self.ekle("mahsup", f"{yil + 1}-01-01", id=f"ST21M{n}", fatura1=f"ST21S{n}", fatura2=f"ST21A{n}", tutar=mah)
 
+    def b15_gider_odemesi(self, t):
+        """Bakım 15 (README İ15-1; S-PG-1 / S-PG-3): düşük oranlı, bağsız, havaleyle Gider Ödemesi — Tedarikçi ya da Diğer cari, Gider Türü listeden ya da türsüz.
+        A (açık borca giden kısım) kâhinde ödeme anında ölçülür; üretici izlenen bakiyelere DOKUNMAZ (ana akış aynen)."""
+        # devir değişmezinin dil sınırı (README bakım 15 İ15-1 (e)): Devri Yenile düzeltmesinin carisi (T3 — GEC1 alışı ≤ K) K sonrasında işaretli ödeme ALMAZ. Devirli dosyada GEC1
+        # ödemeden SONRA yazılır (A sabit — G6: alış açık kalır); devirsiz eşte (`devirsiz`) ≤ K düzeltmesi kilitten ÖNCE yazılmak zorunda (yazılış sırası değişir) — iki koşu aynı yazılışı anlatamaz
+        c = self.r15.choice(TEDARIKCI + ("D2",) if t <= f"{self.yil}-12-31" else ("T1", "T2", "D2"))
+        tur = self.r15.choice(sorted(M.GIDER_ODEMESI_HESAP) + [None])
+        o = {"cari": c, "yol": "havale", "banka": "B1", "tutar": self.r15.randrange(100000, 2000000, 100), "gider_odemesi": True}
+        if tur is not None:
+            o["gider_adi"] = tur
+        self.no15 = getattr(self, "no15", 0) + 1               # ayrı sayaç: ana akışın kimlikleri değişmez
+        self.ekle("odeme", t, id=f"GO{self.no15}", **o)
+
     def gunler(self, bas, son):
         g = datetime.date.fromisoformat(bas)
         bit = datetime.date.fromisoformat(son)
         while g <= bit:
             t = g.isoformat()
+            if self.r15.random() < 0.03:
+                self.b15_gider_odemesi(t)
             for _ in range(self.r.choice(range(self.yogunluk + 2))):
                 f = self.r.choices([self.satis, self.alis, self.tahsilat, self.odeme, self.kasa_banka, self.evrak_islemi, self.stok_modulu, self.seyrek],
                                    weights=[22, 14, 18, 12, 12, 7, 7, 8])[0]

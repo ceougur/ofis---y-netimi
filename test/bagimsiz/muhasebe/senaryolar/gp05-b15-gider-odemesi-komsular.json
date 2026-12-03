@@ -1,0 +1,217 @@
+{
+ "aciklama": "Bakım 15 (kc35 öz test): Gider Ödemesi karşılığı başka avansı kapatmaz (G3), A'ya alınan avans girmez (G2), silinen POS iadesi sınıra girmez (S-SUR-1), devir bilgisi Müşteri'yi yazmaz (M5).",
+ "ad": "gp05-b15-gider-odemesi-komsular",
+ "bankalar": {
+  "B1": {
+   "ad": "Ziraat Vadesiz"
+  },
+  "B2": {
+   "ad": "İş Bankası Ticari"
+  }
+ },
+ "cariler": {
+  "C1": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C2": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C3": {
+   "ad": "Kaya Market",
+   "tur": "musteri"
+  },
+  "D1": {
+   "ad": "Ali Veli",
+   "tur": "diger"
+  },
+  "T1": {
+   "ad": "Demir Ltd",
+   "tur": "tedarikci"
+  },
+  "T2": {
+   "ad": "Ofis Kira",
+   "tur": "tedarikci"
+  }
+ },
+ "dallar": [],
+ "defter_turu": "bilanco",
+ "dil": "muhasebe-kahin/1",
+ "elle": {
+  "A": {
+   "ak1": [
+    {
+     "k": "odeme:O0",
+     "kalan": 100000,
+     "tarih": "2026-11-01",
+     "tur": "odeme",
+     "vade": "2026-11-01"
+    }
+   ],
+   "devir/bilgi": [
+    {
+     "cari": "T1",
+     "kalan": 100000,
+     "kod": "KARSILIGI_GIRILMEMIS_AVANS",
+     "odeme": "O0"
+    }
+   ],
+   "mz/satirlar/120|C2/bakiye": 30000,
+   "mz/satirlar/320|T1/bakiye": 100000,
+   "mz/satirlar/336|D1/bakiye": -200000,
+   "mz/satirlar/770/bakiye": 1000000,
+   "redler": []
+  }
+ },
+ "kapsam": [
+  "G2",
+  "G3",
+  "S-PG-9",
+  "S-SUR-1",
+  "M5"
+ ],
+ "kartlar": {
+  "KK1": {
+   "ad": "Şirket Kartı"
+  }
+ },
+ "krediler": {
+  "KR1": {
+   "ad": "Ticari Kredi",
+   "banka": "B1"
+  }
+ },
+ "olaylar": [
+  {
+   "banka": "B1",
+   "cari": "T1",
+   "id": "O0",
+   "tarih": "2026-11-01",
+   "tur": "odeme",
+   "tutar": 100000,
+   "yol": "havale"
+  },
+  {
+   "banka": "B1",
+   "cari": "T1",
+   "gider_adi": "Kira",
+   "gider_odemesi": true,
+   "id": "O1",
+   "tarih": "2026-11-05",
+   "tur": "odeme",
+   "tutar": 500000,
+   "yol": "havale"
+  },
+  {
+   "banka": "B1",
+   "cari": "D1",
+   "tarih": "2026-11-01",
+   "tur": "tahsilat",
+   "tutar": 200000,
+   "yol": "havale"
+  },
+  {
+   "banka": "B1",
+   "cari": "D1",
+   "gider_adi": "Kira",
+   "gider_odemesi": true,
+   "id": "O2",
+   "tarih": "2026-11-05",
+   "tur": "odeme",
+   "tutar": 500000,
+   "yol": "havale"
+  },
+  {
+   "K": 0,
+   "M": 50000,
+   "cari": "C2",
+   "id": "F2",
+   "tarih": "2026-10-01",
+   "tur": "satis_faturasi"
+  },
+  {
+   "cari": "C2",
+   "fatura": "F2",
+   "id": "P2",
+   "pos": "POS1",
+   "tarih": "2026-11-05",
+   "tur": "tahsilat",
+   "tutar": 50000,
+   "valor": "2026-11-16",
+   "yol": "pos"
+  },
+  {
+   "cari": "C2",
+   "id": "PI1",
+   "tahsilat": "P2",
+   "tarih": "2026-11-12",
+   "tur": "pos_iade",
+   "tutar": 30000
+  },
+  {
+   "kaynak": "PI1",
+   "tur": "sil"
+  },
+  {
+   "cari": "C2",
+   "id": "PI2",
+   "tahsilat": "P2",
+   "tarih": "2026-11-13",
+   "tur": "pos_iade",
+   "tutar": 30000
+  },
+  {
+   "banka": "B1",
+   "cari": "C3",
+   "id": "OC",
+   "tarih": "2026-12-10",
+   "tur": "odeme",
+   "tutar": 100000,
+   "yol": "havale"
+  },
+  {
+   "ad": "ak1",
+   "cari": "T1",
+   "rapor": "acik_kalemler",
+   "tarih": "2026-12-02",
+   "tur": "rapor"
+  },
+  {
+   "ad": "mz",
+   "bas": "2026-01-01",
+   "rapor": "mizan",
+   "son": "2026-12-31",
+   "tur": "rapor"
+  },
+  {
+   "K": "2026-12-31",
+   "ad": "devir",
+   "tur": "devir"
+  }
+ ],
+ "poslar": {
+  "POS1": {
+   "ad": "Ziraat POS",
+   "banka": "B1"
+  }
+ },
+ "urunler": {
+  "U1": {
+   "ad": "Kalem",
+   "alis_fiyati": 1000,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U2": {
+   "ad": "Defter",
+   "alis_fiyati": 2500,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U3": {
+   "ad": "Silgi",
+   "birim": "Adet"
+  }
+ }
+}

@@ -1,0 +1,192 @@
+{
+ "ad": "gp01-b15-gider-odemesi-temel",
+ "dallar": {
+  "A": {
+   "acilis_olabilir": [],
+   "degismezler": {
+    "canli": {
+     "aktif_pasif": [],
+     "buyuk_defter_mizan": [],
+     "gt_bilanco_kar": [],
+     "kasa_acilis_ilk": [],
+     "kdv_mahsup": [],
+     "madde_dengesi": [],
+     "mizan_dengesi": [],
+     "modul_defter": [],
+     "s127_tek_yazim": [],
+     "tahmini_aylik_toplam": [],
+     "tyk": []
+    }
+   },
+   "devirler": [],
+   "raporlar": {
+    "ak1": [],
+    "ak2": [],
+    "g1": {
+     "cari": "D1",
+     "detay": [],
+     "gecikmis": 0,
+     "supheli": 0,
+     "tarih": "2026-12-02"
+    },
+    "gt": {
+     "bas": "2026-01-01",
+     "bilgi_amacli": false,
+     "hesaplanmadi": false,
+     "hesaplar": {
+      "602.90": 200000,
+      "760": 600000,
+      "770": 1800000,
+      "770.90": 300000
+     },
+     "kalemler": {
+      "A": 200000,
+      "B": 0,
+      "BSK": 200000,
+      "C": 200000,
+      "D": 0,
+      "DK": -2500000,
+      "DNK": -2500000,
+      "E": 2700000,
+      "F": 0,
+      "FK": -2500000,
+      "G": 0,
+      "H": 0,
+      "I": 0,
+      "J": 0,
+      "K": 0,
+      "OK": -2500000
+     },
+     "kesin_degil": [],
+     "son": "2026-12-31",
+     "tahmini": false
+    },
+    "mz": {
+     "ana": {
+      "102": {
+       "alacak": 2600000,
+       "bakiye": -2600000,
+       "borc": 0,
+       "devir": 0
+      },
+      "320": {
+       "alacak": 1800000,
+       "bakiye": 100000,
+       "borc": 1900000,
+       "devir": 0
+      },
+      "336": {
+       "alacak": 900000,
+       "bakiye": 0,
+       "borc": 900000,
+       "devir": 0
+      },
+      "602": {
+       "alacak": 200000,
+       "bakiye": -200000,
+       "borc": 0,
+       "devir": 0
+      },
+      "760": {
+       "alacak": 0,
+       "bakiye": 600000,
+       "borc": 600000,
+       "devir": 0
+      },
+      "770": {
+       "alacak": 0,
+       "bakiye": 2100000,
+       "borc": 2100000,
+       "devir": 0
+      }
+     },
+     "bas": "2026-01-01",
+     "satirlar": {
+      "102.B1": {
+       "alacak": 2600000,
+       "bakiye": -2600000,
+       "borc": 0,
+       "devir": 0
+      },
+      "320|T1": {
+       "alacak": 600000,
+       "bakiye": 100000,
+       "borc": 700000,
+       "devir": 0
+      },
+      "320|T2": {
+       "alacak": 1200000,
+       "bakiye": 0,
+       "borc": 1200000,
+       "devir": 0
+      },
+      "336|D1": {
+       "alacak": 900000,
+       "bakiye": 0,
+       "borc": 900000,
+       "devir": 0
+      },
+      "602.90": {
+       "alacak": 200000,
+       "bakiye": -200000,
+       "borc": 0,
+       "devir": 0
+      },
+      "760": {
+       "alacak": 0,
+       "bakiye": 600000,
+       "borc": 600000,
+       "devir": 0
+      },
+      "770": {
+       "alacak": 0,
+       "bakiye": 1800000,
+       "borc": 1800000,
+       "devir": 0
+      },
+      "770.90": {
+       "alacak": 0,
+       "bakiye": 300000,
+       "borc": 300000,
+       "devir": 0
+      }
+     },
+     "son": "2026-12-31",
+     "toplam": {
+      "alacak": 5500000,
+      "bakiye": 0,
+      "borc": 5500000,
+      "devir": 0
+     }
+    }
+   },
+   "redler": [
+    {
+     "kod": "GIDER_ODEMESI_MUSTERI",
+     "neden": "Müşteri türlü caride Gider Ödemesi işareti yok (G9)",
+     "olay": 7,
+     "tur": "odeme"
+    },
+    {
+     "kod": "GIDER_ODEMESI_EVRAK",
+     "neden": "çek / senetle ödemede işaret yok (S-PG-4 = A)",
+     "olay": 8,
+     "tur": "odeme"
+    },
+    {
+     "kod": "GIDER_ODEMESI_BAGLI",
+     "neden": "faturaya / taksit kartına bağlı ödemede işaret yok (G9)",
+     "olay": 9,
+     "tur": "odeme"
+    },
+    {
+     "kod": "GIDER_TURU_YOK",
+     "neden": "Demirbaş: Gider Türü listesinde yok (S-PG-1 = A)",
+     "olay": 10,
+     "tur": "odeme"
+    }
+   ]
+  }
+ },
+ "dil": "muhasebe-kahin/1"
+}

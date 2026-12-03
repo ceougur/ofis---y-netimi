@@ -1,0 +1,34 @@
+ELLE: d64-c5c-s260-yeni-kart-siniri k1:cari:SA:gecikmis: Ç5-B tur 2 → Ç5-C
+ELLE: d64-c5c-s260-yeni-kart-siniri k1:cari:SD:gecikmis: Ç5-B tur 2 → Ç5-C
+ELLE: d71-c5c-mahsup-kilit-komsular k1:kart:KIK:taksit1:odenen: AYRIŞTIRILMADI → KİLİT TUR 4b-2: S-KLDK-2
+ELLE: d71-c5c-mahsup-kilit-komsular k1:kart:KIK:taksit2:odenen: AYRIŞTIRILMADI → KİLİT TUR 4b-2: S-KLDK-2
+ELLE: d71-c5c-mahsup-kilit-komsular k1:kart:KIK:taksit3:odenen: AYRIŞTIRILMADI → KİLİT TUR 4b-2: S-KLDK-2
+ELLE: d71-c5c-mahsup-kilit-komsular k3:kart:KIK:taksit1:odenen: AYRIŞTIRILMADI → KİLİT TUR 4b-2: S-KLDK-2
+ELLE: d71-c5c-mahsup-kilit-komsular k3:kart:KIK:taksit2:odenen: AYRIŞTIRILMADI → KİLİT TUR 4b-2: S-KLDK-2
+ELLE: d71-c5c-mahsup-kilit-komsular k3:kart:KIK:taksit3:odenen: AYRIŞTIRILMADI → KİLİT TUR 4b-2: S-KLDK-2
+ELLE: d75-c5c-kilit-ileri-zincir k1:fatura:MHA:acik: Kilit paketi → KİLİT TUR 4b-2: S-K3-1
+ELLE: d75-c5c-kilit-ileri-zincir k1:fatura:MHA:gosterilen: Kilit paketi → KİLİT TUR 4b-2: S-K3-1
+ELLE: d75-c5c-kilit-ileri-zincir k1:fatura:MHA:liste:gosterilen: Kilit paketi → KİLİT TUR 4b-2: S-K3-1
+ELLE: d75-c5c-kilit-ileri-zincir k1:fatura:MHF3:acik: Kilit paketi → KİLİT TUR 4b-2: S-K3-1
+ELLE: d75-c5c-kilit-ileri-zincir k1:fatura:MHF3:gosterilen: Kilit paketi → KİLİT TUR 4b-2: S-K3-1
+ELLE: d75-c5c-kilit-ileri-zincir k1:fatura:MHF3:liste:gosterilen: Kilit paketi → KİLİT TUR 4b-2: S-K3-1
+ELLE: d75-c5c-kilit-ileri-zincir k2:fatura:MHA:acik: Kilit paketi → KİLİT TUR 4b-2: S-K3-1
+ELLE: d75-c5c-kilit-ileri-zincir k2:fatura:MHA:gosterilen: Kilit paketi → KİLİT TUR 4b-2: S-K3-1
+ELLE: d75-c5c-kilit-ileri-zincir k2:fatura:MHA:liste:gosterilen: Kilit paketi → KİLİT TUR 4b-2: S-K3-1
+ELLE: d75-c5c-kilit-ileri-zincir k2:fatura:MHF3:acik: Kilit paketi → KİLİT TUR 4b-2: S-K3-1
+ELLE: d75-c5c-kilit-ileri-zincir k2:fatura:MHF3:gosterilen: Kilit paketi → KİLİT TUR 4b-2: S-K3-1
+ELLE: d75-c5c-kilit-ileri-zincir k2:fatura:MHF3:liste:gosterilen: Kilit paketi → KİLİT TUR 4b-2: S-K3-1
+ELLE: d77-c5c-pos-iadesi-sus k1:projeksiyon:cari: AYRIŞTIRILMADI → Cari kâhini 36
+ELLE: d77-c5c-pos-iadesi-sus k1:takvim:cariKalemSayisi: AYRIŞTIRILMADI → Cari kâhini 36
+ELLE: d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade k1:cari:S:gecikmis: Ç5-B tur 2 → KİLİT TUR 4b-2: S-KLDK-2
+ELLE: d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade k1:fatura:SKF2:acik: AYRIŞTIRILMADI → KİLİT TUR 4b-2: S-KLDK-2
+ELLE: d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade k1:fatura:SKF2:gosterilen: AYRIŞTIRILMADI → KİLİT TUR 4b-2: S-KLDK-2
+ELLE: d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade k1:fatura:SKF2:liste:gosterilen: AYRIŞTIRILMADI → KİLİT TUR 4b-2: S-KLDK-2
+ELLE: d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade k1:fatura:SKF:acik: AYRIŞTIRILMADI → KİLİT TUR 4b-2: S-KLDK-2
+ELLE: d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade k1:fatura:SKF:kartta: AYRIŞTIRILMADI → KİLİT TUR 4b-2: S-KLDK-2
+ELLE: d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade k1:kart:KS:kalan: AYRIŞTIRILMADI → KİLİT TUR 4b-2: S-KLDK-2
+ELLE: d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade k1:kart:KS:odenen: AYRIŞTIRILMADI → KİLİT TUR 4b-2: S-KLDK-2
+ELLE: d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade k1:kart:KS:taksit1:odenen: AYRIŞTIRILMADI → KİLİT TUR 4b-2: S-KLDK-2
+ELLE: d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade k1:kart:KS:taksit2:odenen: AYRIŞTIRILMADI → KİLİT TUR 4b-2: S-KLDK-2
+ELLE: d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade k1:takvim:fatura:SKF2: AYRIŞTIRILMADI → KİLİT TUR 4b-2: S-KLDK-2
+toplam 33 elle etiket; AYRIŞTIRILMADI kalan 0

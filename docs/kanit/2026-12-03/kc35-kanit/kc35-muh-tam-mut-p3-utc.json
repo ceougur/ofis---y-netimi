@@ -1,0 +1,32 @@
+{
+  "ad": "kc35-muh-tam-mut-p3-utc",
+  "komut": "python3 -I -B mutasyon.py",
+  "commit": "73b657133b3d478d33de39897ef7ac5c19baff48",
+  "dal": "worktree-agent-a8ddd36a58c42634b",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T13:13:49.976Z",
+  "sure_sn": 386.6,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 103,
+    "gecen": 103,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc35-a/kanit/2026-12-03/kc35-muh-tam-mut-p3-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a8ddd36a58c42634b",
+  "ham_cikti_sha256": "e9afc41862f90feb5e65dce4f64b02815b3254ad89f5c1e30dc2cec705275e90",
+  "ham_cikti_bayt": 16983
+}
