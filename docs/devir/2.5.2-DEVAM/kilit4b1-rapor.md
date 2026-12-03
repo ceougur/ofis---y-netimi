@@ -91,7 +91,23 @@ Tek hesap: `server/routes/ledger.mjs` → `lockGuide(previous)`. Ret iletisi (PU
 
 ## 6. Mutant tablosu
 
-(sürüyor)
+Düzen: `test/kilit-mutasyon-251.mjs`, kopyası `/dev/shm/kilit4b1-mut` (git worktree, HEAD 872d3902e, node_modules bağlı). Her mutantta tek metin değişikliği yapılır, "from" metni kaynakta tam bir kez bulunur (koşmadan denetim 42 / 42 geçerli), sonra TEK TABLO TESTİ koşulur. TZ=UTC.
+
+Parça 1 — `kilit4b1-mutasyon-p1` (T1–T9, 680 sn): 9 / 9 YAKALANDI.
+
+| Mutant | Kırmızı test (tablo, 92 içinde) |
+|---|---|
+| T1 kilit adımı koşulsuz (bugünkü hata, DÜŞÜK-1) | 27 |
+| T2 kilit grubun gününe taşınır (ileri adım) | 4 |
+| T3 'en erken' X ≥ L'de de yazılır (BM-K4A-2) | 28 |
+| T4 ipucu öteki etkin fişi saymaz (DÜŞÜK-2) | 10 |
+| T5 fiş sırası tersine | 10 |
+| T6 sınır: kilit adımı `>` yerine `≥` | 11 |
+| T7 sınır: 'en erken' `<` yerine `≤` | 9 |
+| T8 sınır: Ters Kaydet serbestliği `>` yerine `≥` | 3 |
+| T9 dönem günü her zaman düzelttiği gün (BM-K4A-2) | 19 |
+
+Parça 2 — taşınan M9 / R8 ve KİLİT 4a'nın öbür mutantları (M7, M8, M11, N7, R1–R9; her biri kendi testleriyle): SÜRÜYOR.
 
 ## 7. Hız
 
