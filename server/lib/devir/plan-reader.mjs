@@ -262,7 +262,7 @@ function cardsAt(store, K) {
  * K sonrası satırların ≤K faturaya bağları (tasarım §3.5 madde 7): açık fatura → devir kalemi, kapanmış → arşiv başvurusu (plan.mjs ayırır).
  * keptCheques: yeni yılda KALAN ≤K evrak (K'de açık — chequesAt); evrağın fatura bağı (cheques.invoice_id) yalnız onlarda ve K'den sonra alınan / verilen evrakta yazılır (budanan evrakta değil).
  */
-function linksAfter(store, K, keptCheques = new Set()) {
+export function linksAfter(store, K, keptCheques = new Set()) {
   const out = [];
   const add = (table, rowId, field, date, invoiceId) => out.push({ table, rowId, field, date, invoiceId });
   const before = "SELECT id FROM invoices WHERE issue_date <= ?1";
@@ -291,6 +291,55 @@ function linksAfter(store, K, keptCheques = new Set()) {
     }
   }
   if (has(store, "plans") && columns(store, "plans").has("invoice_id")) for (const row of store.all(`SELECT id, COALESCE(NULLIF(registered_on, ''), substr(created_at, 1, 10)) AS date, invoice_id AS inv FROM plans WHERE deleted_at IS NULL AND invoice_id <> '' AND invoice_id IN (${before})`, K)) add("plans", row.id, "invoice_id", row.date, row.inv);
+  return out;
+}
+
+/**
+ * 2.5.2 D4a TUR 7 (İş 1 (f); d4a7-tasarim.md §0 (c); d4c-yenile-tasarim.md §0 / §1 adım 7) — DEVRİ YENİLE'NİN İKİ DOSYALI OKUYUCU ARAYÜZÜ (yalnız okuyucu; Yenile D4c TUR 2).
+ * Devirden sonra ≤K veri arşiv dosyasında, K sonrası kullanıcı kayıtları yeni yıl dosyasındadır; yeni yıldaki bağ ≤K faturaya değil devrin yazdığı hedefe yönelir: açık kalmış faturada devir
+ * kalemi (`devir-<yıl>-kalem-inv:<fatura>` / Borç–Alacak Yaz satırında `…-kalem-line:<satır>`), K'de kapanmış faturada '' + arşiv başvurusu (archive_refs.archive_id = eski hedef — apply.mjs 9b).
+ * Bu işlev o iki biçimi ≤K belgenin kimliğine geri çevirir ve `linksAfter(devirsiz canlı, K, keptCheques)` ile AYNI satırları ({ table, rowId, field, date, invoiceId [, entryId] }) döndürür
+ * (eşdeğerlik testi devir-d4a7-yenile-okuyucu). archive / newYear: { get, all } (salt okunur). Devrin kendi satırları (devir_run dolu) okunmaz.
+ */
+export function linksAfterTwoFiles({ archive, newYear, K }) {
+  const out = [];
+  if (!has(archive, "invoices")) return out;
+  const oldInvoices = new Set(archive.all("SELECT id FROM invoices WHERE issue_date <= ?", K).map(row => row.id));
+  const oldEntries = has(archive, "account_entries") ? new Set(archive.all("SELECT id FROM account_entries WHERE date <= ?", K).map(row => row.id)) : new Set();
+  const refs = new Map(has(newYear, "archive_refs") ? newYear.all("SELECT src_table AS t, src_id AS id, field, archive_id AS target FROM archive_refs").map(row => [`${row.t}|${row.id}|${row.field}`, row.target || ""]) : []);
+  const KALEM = /^devir-\d{4}-kalem-(inv|line):(.+)$/;
+  // Yeni yıldaki değer → ≤K hedef: { kind: "inv" | "line", id } ya da null.
+  const targetOf = (table, rowId, field, value) => {
+    const match = KALEM.exec(String(value || ""));
+    if (match) return { kind: match[1], id: match[2] };
+    if (value === "" || value == null) {
+      const old = refs.get(`${table}|${rowId}|${field}`);
+      return old ? { kind: oldInvoices.has(old) ? "inv" : oldEntries.has(old) ? "line" : "", id: old } : null;
+    }
+    return oldInvoices.has(value) ? { kind: "inv", id: value } : null;
+  };
+  const own = (table, extra = "") => (columns(newYear, table).has("devir_run") ? `devir_run = ''${extra ? ` AND ${extra}` : ""}` : extra || "1 = 1");
+  const take = (table, field, dateSql, where, { entryAllowed = false } = {}) => {
+    if (!has(newYear, table) || !columns(newYear, table).has(field)) return;
+    for (const row of newYear.all(`SELECT id, ${dateSql} AS date, ${field} AS value FROM ${table} WHERE ${own(table, where)}`, K)) {
+      const target = targetOf(table, row.id, field, row.value);
+      if (!target) continue;
+      if (target.kind === "inv" && oldInvoices.has(target.id)) out.push({ table, rowId: row.id, field, date: row.date, invoiceId: target.id });
+      else if (entryAllowed && target.kind === "line" && oldEntries.has(target.id)) out.push({ table, rowId: row.id, field, date: row.date, invoiceId: "", entryId: target.id });
+    }
+  };
+  take("account_entries", "invoice_id", "date", "date > ?1");
+  take("account_entries", "refund_of", "date", "date > ?1");
+  take("invoice_offsets", "invoice_id", "date", "date > ?1");
+  // Mahsubun karşı belgesi: fatura (counter_type 'invoice') ya da ≤K Borç / Alacak Yaz satırı (counter_type 'entry' — linksAfter'daki gibi invoiceId '' + entryId).
+  take("invoice_offsets", "counter_id", "date", "date > ?1 AND counter_type = 'invoice'");
+  take("invoice_offsets", "counter_id", "date", "date > ?1 AND counter_type = 'entry'", { entryAllowed: true });
+  take("invoices", "original_id", "issue_date", "issue_date > ?1");
+  take("cheque_events", "invoice_id", "date", "date > ?1");
+  take("fin_events", "invoice_id", "date", "date > ?1");
+  // Evrak (cheques.invoice_id): yeni yılda kalan evrak ya K'de açıktı ya K'den sonra alındı / verildi — linksAfter'ın iki koşulunun birleşimi; silinmiş evrak okunmaz.
+  take("cheques", "invoice_id", "issue_date", "deleted_at IS NULL AND ?1 = ?1");
+  take("plans", "invoice_id", "COALESCE(NULLIF(registered_on, ''), substr(created_at, 1, 10))", "deleted_at IS NULL AND ?1 = ?1");
   return out;
 }
 
