@@ -1,7 +1,7 @@
 # Ç6-ÖN — rapor taslağı (2.5.2, iş listesi A madde 18; taban `t252-c6on-taban` = 04cd95816; yedek dalı `claude/ajan-252-c6on`)
 
-SÜREN KOŞU: tabanın muhasebe sürücüsü TZ=Europe/Istanbul (81 senaryo; çıktı /dev/shm/c6on-x/cikti/taban-Istanbul — yeniden üretilebilir; kesilirse yalnız bu koşu yeniden).
-Biten: taban sürücü TZ=UTC (kanit c6on-taban-UTC: çıkış 1; 5751/5923 geçti, 4 başarısız — rastgele-7 ×3 ve s14 P, tabanın bilinen P'leri; SINIFLANMADI 0).
+SÜREN KOŞU: sürücü eşleme mutantları S1–S6 (var olan program.json'larla yeniden karşılaştırma; /dev/shm/c6on-x/surmut-cikti — yeniden üretilebilir) ve eşdeğerlik UTC (/dev/shm/c6on-x/esdeger-UTC.json). Kesilirse yalnız bu ikisi yeniden.
+Biten: taban sürücü iki TZ (4 başarısız — tabanın bilinen P'leri); yeni sürücü iki TZ (§2); BULGU-1 testi ve sınıf tablosu testi iki TZ, eski kod kırmızısı iki TZ; düzeltme mutantları M1–M3 (§3).
 
 ## 1. EŞLEME TABLOSU (koddan ÖNCE yazıldı)
 
@@ -25,7 +25,7 @@ kâhinin kendi koşusu (`M.Model(S', dal).kos()["raporlar"][ad]`; program her ol
 | tahmini (SMM tahmini) | `smm.estimated` | `gt_tahmini:smm` | ayrıca "(Tahmini)" eki ↔ satırın `tahmini` |
 | hesaplanmadi | (programda karşılığı yok — kâhinde 77 raporun hepsinde false) | `gt_hesaplanmadi:-` | true olursa ÖLÇÜLEMEDİ |
 | bilgi_amacli | `bilgiAmacli` (Defter Türü ≠ Bilanço Esası) | `gt_bilgi_amacli:-` | sürücü senaryonun `defter_turu`'sunu programın Defter Türü'ne kurar (bilanco → balance, serbest_meslek → professional, isletme → operating; Fatura Ayarları ucu) |
-| kesin_degil kodları | `kesinDegil[].kod` (eşleme 1.4) | `gt_kd:<kâhin kodu>` / programda fazla: `gt_kd_program:<kod>` | kod düzeyi; ayrıntı (ör. kapanmamış yıllar) iki yanda varsa ayrıca |
+| kesin_degil kodları | `kesinDegil[].kod` (eşleme 1.4) | `gt_kd:<kâhin kodu>` değer "var" / "yok"; kâhinde karşılığı olmayan program kodu `gt_kd:p:<program kodu>` | kod düzeyi |
 
 ### 1.2 Bilanço (`bilanco`: kâhin {aktif, pasif, aktif_toplam, pasif_toplam, fark, donem_net_kari, gecmis_yillar_kapanmamis, gecmis_yillar_kar, gecmis_yillar_zarar, detay, kesin_degil, bilgi, bilgi_amacli, onceki_yil_dagitilmamis})
 | Kâhin | Program | Satır adı | Not |
@@ -38,9 +38,9 @@ kâhinin kendi koşusu (`M.Model(S', dal).kos()["raporlar"][ad]`; program her ol
 | gecmis_yillar_kapanmamis | V.GY `tutarMinor` (yoksa 0) | `bil_toplam:gecmis_yillar_kapanmamis` | |
 | gecmis_yillar_kar | V.GY satırı `hesap 570` tutarı (yoksa 0) | `bil_toplam:gecmis_yillar_kar` | |
 | gecmis_yillar_zarar (pozitif büyüklük) | −(V.GY satırı `hesap 580` tutarı) (programda eksi) | `bil_toplam:gecmis_yillar_zarar` | işaret çevrilir (kâhin büyüklük yazar) |
-| detay[kalem]{"120\|C1", "153 (Tahmini Değerleme)", "570.2025", "Dönem Net Kârı (Hesaplanmış)", "Geçmiş Yıllar — Kapanmamış (Hesaplanmış)"} | kalemin `hesaplar[]`: (kalem, ana hesap) toplamı; hesaplanmış satırlar: V.F `hesap ""` → "DNK", V.GY → "GY" | `bil_hesap:<kalem>\|<ana>` | cari ayrıntısı programda YOK (yalnız `cariSayisi`) → (kalem, ana hesap) düzeyinde karşılaştırılır; cari düzeyi sürücünün var olan `cari` satırlarında |
-| kesin_degil | `kesinDegil[].kod` (1.4) | `bil_kd:<kâhin kodu>` / `bil_kd_program:<kod>` | |
-| bilgi (KDV_MAHSUBU_YAPILMAMIS:<ay>) | `bilgi[].kod` (programda yalnız `kural-farki-duzeltildi`) | `bil_bilgi:<kod>` / `bil_bilgi_program:<kod>` | 1.4 |
+| detay[kalem]{"120\|C1", "153 (Tahmini Değerleme)", "570.2025", "Dönem Net Kârı (Hesaplanmış)", "Geçmiş Yıllar — Kapanmamış (Hesaplanmış)"} | kalemin `hesaplar[]`: (kalem, ana hesap) toplamı; hesaplanmış satırlar: V.F `hesap ""` → "DNK", V.GY → "GY" | `bil_hesap:<kalem>\|<ana>` | TERS BAKİYE (kitap §7.3; ilk koşudan sonra düzeltildi — eşleme hatasıydı, program hatası değil): program satırı KARŞI kalemin hesabıyla adlandırır (alacaklı 120 → III.D '340') ve kaynağı `kaynaklar[{hesap, tutarMinor}]`'da verir; kâhinin anahtarı KAYNAK hesap → eşleme `kaynaklar` ile (kaynakla açıklanmayan kalan satırın kendi hesabında). Bu düzeltmeyle 136/336, 120/340, 159/320, 309/136, 102/300, 198/360 yer farkları AYNI oldu. Cari ayrıntısı programda YOK (yalnız `cariSayisi`) → (kalem, ana hesap) düzeyinde karşılaştırılır; cari düzeyi sürücünün var olan `cari` satırlarında |
+| kesin_degil | `kesinDegil[].kod` (1.4) | `bil_kd:<kâhin kodu>` ("var" / "yok"; programa özgü kod `bil_kd:p:<kod>`) | |
+| bilgi (KDV_MAHSUBU_YAPILMAMIS:<ay>) | `bilgi[].kod` (programda yalnız `kural-farki-duzeltildi`) | `bil_bilgi:<kod>` ("var" / "yok") | 1.4 |
 | bilgi_amacli | `bilgiAmacli` | `bil_bilgi_amacli:-` | |
 | onceki_yil_dagitilmamis | (devir sonrası; programda devir yok — bu raporlar okunmuyor) | — | ölçülmez (devir sonrası) |
 
@@ -67,8 +67,9 @@ kâhinin kendi koşusu (`M.Model(S', dal).kos()["raporlar"][ad]`; program her ol
 | AKTIF_PASIF_FARKI (bu kümede 0) | `aktif-pasif-farki` | eşlenir |
 | EKSI_KASA / TERS_BAKIYE:<hesap> (bu kümede 0) | `eksi-bakiye` | eşlenir |
 | ACILIS_OLABILIR_ONAY_BEKLIYOR (Bil 6) | — (programda kod yok) | P adayı: S47 = A "Bilanço 'Kesin Değil — Onay Bekliyor'" (karar metni) |
-| SINIFLANDIRILMAMIS_TAHSILAT (Bil 1 — s11) | — (programda Kesin Değil değil; `siniflandirilmamis` dipnotu) | veriyle bakılır (K / R / U) |
-| ONCEKI_YIL_KDV_MAHSUBU_YAPILMAMIS (Bil 6), KDV_MAHSUBU_GUNCEL_DEGIL (Bil 1), bilgi KDV_MAHSUBU_YAPILMAMIS:<ay> | `onceki-yil-kdv` (kodu var, BESLEYEN YOK) | U — program özelliği yok: Ç6-EKRAN (C6 tasarım §10 B-e, KDV dönemi besleyen) |
+| SINIFLANDIRILMAMIS_TAHSILAT (Bil 1 — s11) | — (programda Kesin Değil değil; `siniflandirilmamis` dipnotu) | P (KG-3 'Kayıt tahsilatı B': "Gelir DEĞİL: 336.90 … + Kesin Değil"; 336.90 tutarı iki yanda AYNI, eksik olan yalnız Kesin Değil nedeni) |
+| ONCEKI_YIL_KDV_MAHSUBU_YAPILMAMIS (Bil 6), bilgi KDV_MAHSUBU_YAPILMAMIS:<ay> | `onceki-yil-kdv` (kodu var, BESLEYEN YOK) | U — BAŞ MİMAR KARARI 20.11 11:37 (B-e): Ç6-EKRAN ile kabul (bu kümede fark yalnız bilgi satırında çıktı: s04, s12) |
+| KDV_MAHSUBU_GUNCEL_DEGIL (Bil 1 — s43) | — (programda kod yok) | P (EK-1 M8 S4: "… uyarısı + Kesin Değil"); B-e'nin kapsamına girip girmediği BAŞ MİMAR KARARI GEREKİYOR (§6) |
 | — (kâhinde yok) | `defter-farki`, `eksi-birim-maliyet`, `siniflandirilmamis-hesap` | programda fazla çıkarsa veriyle bakılır |
 | — | bilgi `kural-farki-duzeltildi` (Fiş …) | veriyle bakılır (kâhinin bilgi listesinde yok) |
 
@@ -77,5 +78,62 @@ kâhinin kendi koşusu (`M.Model(S', dal).kos()["raporlar"][ad]`; program her ol
   sürücünün var olan `cari` satırları (Cari Mizanı) zaten karşılaştırıyor. Program özelliği yok — Ç6-EKRAN (cari kırılımı ekranda).
 - Devir sonrası raporlar (arşiv / yeni yıl dosyası; `onceki_yil_dagitilmamis`, V.D / V.E kapanmış yıllar): program devri uygulamıyor → bu raporlar okunmuyor (sürücüde 'bekleyen',
   kimlik D4-YENI-YIL-BILANCO / D4-ARSIV) — yeni karşılaştırma bunları DEĞİŞTİRMEZ.
+- KALEMSİZ İADE: program kalemsiz iadede miktarı asıl satırdan seçer ve stoğa döndürür, kâhinin kalemsiz iadesi miktarsız → dönem sonu stok değeri (153), tahmini SMM (621) ve bunlara bağlı kalem / toplam satırları karşılaştırılamaz. Sürücü: raporun tarihine kadar kalemsiz iade varsa bu satırlar ÖLÇÜLEMEDİ (rastgele-1/2/3/7). Değerler devir karşılaştırmasının kapanış DSS / N01 satırlarıyla birebir aynı — orada da aynı gerekçeyle ÖLÇÜLEMEDİ (§0.4).
 - `hesaplanmadi`: programda karşılık yok; kâhinde hep false → true görülürse ÖLÇÜLEMEDİ.
 - Kâhin raporu ara adımda susuyorsa (sürücünün var olan 'ara susma' kuralı) yeni satırlar da SUSMA.
+
+## 2. SÜRÜCÜ SONUÇLARI (kod 43265b4; 81 senaryo; kanıt docs/kanit/2026-12-03/c6on-yeni2-*)
+
+### 2.1 Koşu
+| TZ | kos çıkışı | geçen / toplam | başarısız | atlanan | taban (04cd958) |
+|---|---|---|---|---|---|
+| UTC | 1 | 7737 / 8004 | 17 = tabanın 4'ü + yeni P 9 + yeni K 4 | 250 | 5751 / 5923, 4 başarısız |
+| Europe/Istanbul | 1 | 7737 / 8004 | 17 (aynı) | 250 | 5751 / 5923, 4 başarısız |
+Başarısızlar sürücünün P / K satırlarıdır (kos P ve K'yı başarısız sayar); yeni bir sürücü / program hatası yok. İki TZ'nin AYNI olmayan mali satırları birebir aynı.
+
+### 2.2 Sınıflama (mali satırlar; iki TZ AYNI — SINIFLANMADI 0)
+| Senaryo kümesi | AYNI | ÖLÇÜLEMEDİ | U | P | K | R | SUSMA | SINIFLANMADI |
+|---|---|---|---|---|---|---|---|---|
+| elle yazılmış (s.., 76 senaryo) | 1730 | 18 | 7 | 9 | 4 | 0 | 0 | 0 |
+| rastgele (4) | 220 | 64 | 8 | 0 | 0 | 0 | 0 | 0 |
+| Gider Ödemesi (gp, 1) | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| TOPLAM UTC | 1971 | 82 | 15 | 9 | 4 | 0 | 0 | 0 |
+| TOPLAM Europe/Istanbul | 1971 | 82 | 15 | 9 | 4 | 0 | 0 | 0 |
+
+Rapor türüne göre (iki TZ aynı): Gelir Tablosu AYNI 785 / ÖLÇÜLEMEDİ 44 / U 13 / K 1; Bilanço AYNI 1167 / ÖLÇÜLEMEDİ 38 / P 9 / K 3 / U 2; değerleme AYNI 19.
+
+KAPSAM: kâhinin dal A mali raporları (81 senaryo) Gelir Tablosu 77, Bilanço 112, değerleme 7; karşılaştırılan 38 / 63 / 4; karşılaştırılmayan 39 / 49 / 3 raporun HEPSİ devirden sonra
+(programda rapor yok; senaryoda 'bekleyen' olay var — program devri uygulamıyor). Kâhinin her kalem / hesap / Kesin Değil / bilgi / tahmin / ürün çıktısı bir satırla karşılaştırıldı
+(kapsam denetimi `mali_kapsam` satırı 0).
+
+ÖLÇÜLEMEDİ 82: rastgele-1 / 2 / 3 / 7 (64 = her birinde Bilanço 7 + Gelir Tablosu 9) kalemsiz iade (§1.5; ör. rastgele-1 canlı Bilanço 153: program 15.072,69 TL · kâhin 14.911,96 TL;
+621: program 9.005,68 TL · kâhin 9.166,41 TL — devir karşılaştırmasının kapanış DSS / N01 değerleriyle aynı); s87 (18) var olan karşılaştırmanın 519 ÖLÇÜLEMEDİ satırından türev
+(519: program 145,00 TL · kâhin 138,00 TL; sürücünün var olan OLC-S87 kuralı).
+U 15: s04 / s12 bilgi 'KDV_MAHSUBU_YAPILMAMIS:<ay>' (2; B-e, Ç6-EKRAN); s04 Gelir Tablosu 770 / 780 ve E / FK / H kalemleri (5) ve rastgele 1/2/3/7 Gelir Tablosu 770 / 780 (8) — var olan
+karşılaştırmanın 770 / 780 U satırlarından türev (gider yansıtma / stopaj; sürücünün var olan U kuralı).
+
+### 2.3 Var olan karşılaştırmalar DEĞİŞMEDİ (iki TZ)
+- fark.json'ların mali OLMAYAN satırları: 81 / 81 senaryoda birebir (yalnız kök 'ozet' sayıları değişti; ozet farkı = eklenen mali satırların sınıf sayısı, 81 / 81 tuttu). Mali dışı sınıflar
+  taban = yeni: AYNI 4824, U 219, ÖLÇÜLEMEDİ 164, P 3.
+- program.json (gerileme.py + sınıflayıcı): BİREBİR 42; yalnız sıra / süre / Defter Türü ayarı 39; GERÇEK FARK 0. 'Sıra': plan-reader carileri rastgele kimlik sırasıyla okuyor
+  (`ORDER BY id`) — liste sırası koşudan koşuya değişir, çoklu küme olarak aynı. 'Defter Türü ayarı': sürücü ilk mali okumadan önce senaryonun Defter Türü'nü programa yazar (Fatura
+  Ayarları ucu) → plan meta defterTuru (yok → balance), veriSurumu, Devir Raporu özet satırları ve ayar / denetim kaydı sayısı (+2 / +2) değişir; muhasebe sayıları değişmez.
+  BAŞ MİMAR KARARI GEREKİYOR (§6-3).
+- D4-YENI-YIL-BILANCO: 34 senaryoda 37 bekleyen Bilanço olayı taban = yeni (değişmedi). Program devri uygulamadığı için bu raporlar okunmuyor; yeni mali karşılaştırma onlara dokunmuyor
+  (yukarıdaki KAPSAM: karşılaştırılmayan 49 Bilanço raporu bunlar + arşiv dosyası raporları).
+
+### 2.4 P / K / R listesi (her biri: senaryo, kalem, iki sayı)
+PROGRAM BULGUSU (P) — program karar metnindeki Kesin Değil nedenini göstermiyor (tutarlar AYNI; eksik olan neden satırı):
+| Kod | Satır | Senaryo / rapor | Program | Kâhin | Karar |
+|---|---|---|---|---|---|
+| P-1 | bil_kd:ACILIS_OLABILIR_ONAY_BEKLIYOR | s83 bil0 (519: 20,00 TL), s83 bil1 (519: 40,00 TL), s87 bil0 / bil1 (519: 145,00 / 138,00 — ÖLÇÜLEMEDİ), s89 bil (519: 150,00 TL), s90 bil, s98 bil (519: 3,00 TL) — 7 satır | yok | var | S47 = A: "'Açılış Olabilir' listesindeki eski kayıt onaya kadar 519'da; Bilanço 'Kesin Değil — Onay Bekliyor'." |
+| P-2 | bil_kd:SINIFLANDIRILMAMIS_TAHSILAT | s11 bil (III.C 336.90: 300,00 TL iki yanda) | yok | var | KG-3 'Kayıt tahsilatı B': "Gelir DEĞİL: 336.90 'Sınıflandırılmamış Tahsilatlar' (pasif) + Kesin Değil" |
+| P-3 | bil_kd:KDV_MAHSUBU_GUNCEL_DEGIL | s43 bil2 (360: 140,00 TL, 391: 20,00 TL iki yanda) | yok | var | EK-1 M8 (S4): "… 'KDV Mahsubu Güncel Değil (fark X TL)' uyarısı + Kesin Değil" — B-e kapsamı mı: §6-2 |
+
+KÂHİN BAKIMINA GİRDİ (K) — program karar metnine uygun, kâhin göstermiyor:
+| Kod | Satır | Senaryo / rapor | Program | Kâhin | Dayanak |
+|---|---|---|---|---|---|
+| K-1 | bil_bilgi:kural-farki-duzeltildi | s30 bil, s49 bil | var ('Kural Farkı Düzeltildi (Fiş …)') | yok | BM 21.11 09:49 ORTA-2: "… KALAN 0 ise … neden düşer, yerine bilgi satırı 'Kural Farkı Düzeltildi (Fiş <numara>)'" |
+| K-2 | bil_kd:KURAL_DEGISIKLIGI_FARKI | s30 bil0331 (fiş 01.04.2026; t = 31.03.2026) | var (ham: '2026 · 500: 1.500,00 TL', '519: −2.000,00 TL', '602: 700,00 TL', '770: −200,00 TL') | yok | tasarım §11.2: "Fiş tarihinden ÖNCEKİ t'lerin tabloları AYNEN (t'ye kadar fiş yok → ham fark)" |
+| K-3 | gt_kd:KURAL_DEGISIKLIGI_FARKI | s90 gt25 | var ('2025 · 602: 30,00 TL') | yok | kitap §7.4: Kesin Değil nedenleri "… Kural Değişikliği Farkı (Ç3)" Gelir Tablosu ve Bilanço |
+R: yok.
