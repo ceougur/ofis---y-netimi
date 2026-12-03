@@ -565,46 +565,90 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
     at.setUTCDate(at.getUTCDate() - 1);
     return at.toISOString().slice(0, 10);
   };
+  // 2.5.2 KİLİT TUR 4b-1 — S-DKK4A-1 = A (KULLANICI 03.12.2026 14:55 UTC, AYNEN: "önerini uygula,"; KİLİT 4a dar kontrolü DÜŞÜK-1 / DÜŞÜK-2 + BM-K4A-2): ret iletisi (PUT 409), kilit
+  // kartı (GET kilit) ve Kural Farkı ekranındaki fiş başına ters kayıt ipucu (GET rule-diff-correction) TEK hesaptan — lockGuide — kilidin ŞİMDİKİ yerinden; istemci tarih hesabı yapmaz.
+  // KURAL DEĞİŞMEDİ (S-KLDK-1 = A: açmada hedef < düzelttiği gün olan etkin fiş varsa ret). Adım planı: fişler düzelttiği güne göre en geçten; kilit adımı YALNIZ kilit o günden
+  // SONRAYSA (kilit zaten o günde / gerisindeyse adım yok, kilit olduğu yerde kalır — hiçbir adım kilidi İLERİ aldırmaz; 4a'da kilit grubun gününe taşınıyordu → gereksiz ileri adım).
+  // "En erken X gününe geri alınabilir" yalnız X < şimdiki kilit; değilse "kilit daha geriye alınamaz". Dönem günü = min(düzelttiği gün, şimdiki kilit) (BM-K4A-2). Tasarım notu
+  // docs/devir/2.5.2-DEVAM/kilit4b1-tasarim.md.
+  function lockGuide(previous) {
+    const active = postedRuleDiffCorrections(store).active;
+    const rows = active.map(voucher => ({ id: voucher.id, no: voucherNoText(voucher.year, voucher.no), tarih: voucher.date, duzelttigiGun: correctedThrough(voucher.date) }));
+    // Etkin fişlerin düzelttiği günlerin en geçi; kilit fişler yerinde kalarak ancak bu güne kadar geri alınabilir — yalnız şimdiki kilitten önceyse bir geri alma günüdür.
+    const latest = rows.reduce((max, row) => (row.duzelttigiGun > max ? row.duzelttigiGun : max), "");
+    const earliest = latest && latest < previous ? latest : "";
+    const many = rows.length > 1;
+    // Düzelttiği güne göre (en geç önce) gruplar: aynı gün düzelten fişler tek adımda ters kaydedilir.
+    const groupsOf = list => [...new Set(list.map(row => row.duzelttigiGun))].sort().reverse().map(day => ({ day, rows: list.filter(row => row.duzelttigiGun === day) }));
+    // Adımlar (yapısal; metin stepText'ten 1:1): ters kayıt fişin kendi tarihiyle → kilit fişin düzelttiği günde ya da gerisinde olmalı.
+    const plan = groups => {
+      const steps = [];
+      let lockAt = previous;
+      for (const group of groups) {
+        if (lockAt > group.day) steps.push({ tur: "kilit", gun: group.day });
+        lockAt = lockAt < group.day ? lockAt : group.day;
+        steps.push({ tur: "ters", fisler: group.rows.map(row => ({ id: row.id, no: row.no, tarih: row.tarih })) });
+      }
+      return steps;
+    };
+    const stepText = step => (step.tur === "kilit"
+      ? `Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına ${devirDay(step.gun)} yazıp Kilitle'yi seçin (fişin düzelttiği gün; fiş yerinde kalır)`
+      : `${DEVIR_TARGETS.kuralFarki.ekran}'nde Yazılmış Düzeltme Fişleri'nden ${listText(step.fisler.map(row => row.no))} için Ters Kaydet'i seçin (ters kayıt fişin kendi tarihiyle yazılır: ${listText([...new Set(step.fisler.map(row => devirDay(row.tarih)))])})`);
+    return {
+      earliest,
+      unlock(target) {
+        if (!active.length) return null;
+        const blocking = active.filter(voucher => !target || target < correctedThrough(voucher.date));
+        if (!blocking.length) return null;
+        const totalOf = id => Number(store.get("SELECT COALESCE(SUM(debit_minor), 0) AS n FROM ledger_voucher_lines WHERE voucher_id = ?", id)?.n) || 0;
+        const fisler = blocking.map(voucher => ({ id: voucher.id, no: voucherNoText(voucher.year, voucher.no), tarih: voucher.date, duzelttigiGun: correctedThrough(voucher.date), tutarMinor: totalOf(voucher.id) }));
+        const fisOf = row => `${row.no} (${devirDay(row.tarih)}, ${tlText(row.tutarMinor)})`;
+        // Dönem: fişin düzelttiği gün; kilit o günden önceyse ŞİMDİKİ kilit (kilitli dönem o kadar). Aynı görünen günlü fişler tek grupta.
+        const shownDay = day => (day < previous ? day : previous);
+        const shownGroups = [...new Set(fisler.map(row => shownDay(row.duzelttigiGun)))].sort().reverse().map(day => ({ day, rows: fisler.filter(row => shownDay(row.duzelttigiGun) === day) }));
+        const neOldu = shownGroups.length === 1
+          ? `${listText(shownGroups[0].rows.map(fisOf))} numaralı Kural Farkı Düzeltme ${shownGroups[0].rows.length > 1 ? "Fişleri" : "Fişi"} kilitli dönemin (${devirDay(shownGroups[0].day)} ve öncesi) Kural Değişikliği Farkını düzeltiyor`
+          : `Kural Farkı Düzeltme Fişleri kilitli dönemlerin Kural Değişikliği Farkını düzeltiyor: ${listText(shownGroups.map(group => `${listText(group.rows.map(fisOf))} ${devirDay(group.day)} ve öncesini`))}`;
+        const adimlar = plan(groupsOf(fisler));
+        const neYapmali = adimlar.map(stepText);
+        neYapmali.push(target
+          ? `Sonra Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına ${devirDay(target)} yazıp Kilitle'yi seçin; o dönemde fark hâlâ varsa program yeni düzeltme fişini önerir`
+          : "Sonra Dönem Kilidi'nde Kilidi Kaldır'ı seçin; kilit yeniden konduğunda o dönemde fark hâlâ varsa program yeni düzeltme fişini önerir");
+        adimlar.push({ tur: "hedef", gun: target || "" });
+        const ileti = {
+          baslik: "Önce Düzeltme Fişini Ters Kaydedin",
+          neOldu,
+          neden: `Kilit ${target ? `${devirDay(target)} gününe alınırsa` : "kaldırılırsa"} ${fisler.length > 1 ? "fişlerin" : "fişin"} düzelttiği dönem yeniden donar ve aynı fark ikinci bir fişle yeniden düzeltilebilir; fark iki kez sayılır, defter tutmaz. ${earliest
+            ? `Kilit, ${many ? "fişler" : "fiş"} yerinde kalarak en erken ${devirDay(earliest)} gününe geri alınabilir`
+            : `${many ? "Fişler" : "Fiş"} yerinde kalırken kilit şimdiki gününden (${devirDay(previous)}) daha geriye alınamaz`}`,
+          neYapmali,
+          nereye: DEVIR_TARGETS.kuralFarki,
+        };
+        return { ...ileti, metin: iletiMetni(ileti), fisler, enErken: earliest, adimlar };
+      },
+      // Kural Farkı ekranında fiş başına Ters Kaydet ipucu: fiş kilitli dönemdeyse (tarih ≤ kilit) önce daha geç günü düzelten etkin fişler ters kaydedilir, sonra kilit fişin düzelttiği
+      // güne alınır — PUT'un kabul edeceği sırayla (ilk kilit günü = en geç düzelttiği gün). adimlar fişin kendi Ters Kaydet'iyle biter.
+      reverse(id) {
+        const row = rows.find(item => item.id === id);
+        if (!row || !previous || row.tarih > previous) return { serbest: true };
+        const blockers = rows.filter(other => other.duzelttigiGun > row.duzelttigiGun);
+        const adimlar = plan([...groupsOf(blockers), { day: row.duzelttigiGun, rows: [row] }]);
+        const head = `Fiş kilitli dönemde (${devirDay(previous)} ve öncesi kilitli); ters kayıt fişin kendi tarihiyle (${devirDay(row.tarih)}) yazılır.`;
+        const before = adimlar.slice(0, -1).map(stepText);
+        const neden = blockers.length
+          ? `${head} Önce daha geç günü düzelten ${listText(groupsOf(blockers).flatMap(group => group.rows.map(item => item.no)))} ters kaydedilmeli: ${before.map((text, index) => `(${index + 1}) ${text}.`).join(" ")} Sonra bu fiş için Ters Kaydet'i seçin.`
+          : `${head} Önce ${before[0]}.`;
+        return { serbest: false, neden, adimlar };
+      },
+    };
+  }
   function unlockBlock(target, previous) {
     if (!previous || (target && target >= previous)) return null;
-    const active = postedRuleDiffCorrections(store).active;
-    if (!active.length) return null;
-    // Fişin yerinde kalarak kilidin inebileceği en erken gün: etkin fişlerin düzelttiği günlerin en geçi (her fiş kendi gününü korur).
-    const earliest = active.reduce((max, voucher) => (correctedThrough(voucher.date) > max ? correctedThrough(voucher.date) : max), "");
-    const blocking = active.filter(voucher => !target || target < correctedThrough(voucher.date));
-    if (!blocking.length) return null;
-    const totalOf = id => Number(store.get("SELECT COALESCE(SUM(debit_minor), 0) AS n FROM ledger_voucher_lines WHERE voucher_id = ?", id)?.n) || 0;
-    const fisler = blocking.map(voucher => ({ id: voucher.id, no: voucherNoText(voucher.year, voucher.no), tarih: voucher.date, duzelttigiGun: correctedThrough(voucher.date), tutarMinor: totalOf(voucher.id) }));
-    const fisOf = row => `${row.no} (${devirDay(row.tarih)}, ${tlText(row.tutarMinor)})`;
-    // Düzelttiği güne göre (en geç önce) gruplar: aynı gün düzelten fişler tek adımda ters kaydedilir.
-    const days = [...new Set(fisler.map(row => row.duzelttigiGun))].sort().reverse();
-    const groups = days.map(day => ({ day, rows: fisler.filter(row => row.duzelttigiGun === day) }));
-    const neOldu = groups.length === 1
-      ? `${listText(groups[0].rows.map(fisOf))} numaralı Kural Farkı Düzeltme ${groups[0].rows.length > 1 ? "Fişleri" : "Fişi"} kilitli dönemin (${devirDay(groups[0].day)} ve öncesi) Kural Değişikliği Farkını düzeltiyor`
-      : `Kural Farkı Düzeltme Fişleri kilitli dönemlerin Kural Değişikliği Farkını düzeltiyor: ${listText(groups.map(group => `${listText(group.rows.map(fisOf))} ${devirDay(group.day)} ve öncesini`))}`;
-    const steps = [];
-    let lockAt = previous;
-    for (const group of groups) {
-      if (lockAt > group.day) steps.push(`Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına ${devirDay(group.day)} yazıp Kilitle'yi seçin (fişin düzelttiği gün; fiş yerinde kalır)`);
-      lockAt = group.day;
-      const nos = listText(group.rows.map(row => row.no));
-      steps.push(`${DEVIR_TARGETS.kuralFarki.ekran}'nde Yazılmış Düzeltme Fişleri'nden ${nos} için Ters Kaydet'i seçin (ters kayıt fişin kendi tarihiyle yazılır: ${listText([...new Set(group.rows.map(row => devirDay(row.tarih)))])})`);
-    }
-    steps.push(target
-      ? `Sonra Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına ${devirDay(target)} yazıp Kilitle'yi seçin; o dönemde fark hâlâ varsa program yeni düzeltme fişini önerir`
-      : "Sonra Dönem Kilidi'nde Kilidi Kaldır'ı seçin; kilit yeniden konduğunda o dönemde fark hâlâ varsa program yeni düzeltme fişini önerir");
-    const ileti = {
-      baslik: "Önce Düzeltme Fişini Ters Kaydedin",
-      neOldu,
-      neden: `Kilit ${target ? `${devirDay(target)} gününe alınırsa` : "kaldırılırsa"} ${fisler.length > 1 ? "fişlerin" : "fişin"} düzelttiği dönem yeniden donar ve aynı fark ikinci bir fişle yeniden düzeltilebilir; fark iki kez sayılır, defter tutmaz. Kilit, ${active.length > 1 ? "fişler" : "fiş"} yerinde kalarak en erken ${devirDay(earliest)} gününe geri alınabilir`,
-      neYapmali: steps,
-      nereye: DEVIR_TARGETS.kuralFarki,
-    };
-    return { ...ileti, metin: iletiMetni(ileti), fisler, enErken: earliest };
+    return lockGuide(previous).unlock(target);
   }
   const assertUnlockAllowed = (target, previous) => {
     const block = unlockBlock(target, previous);
-    if (block) throw new HttpError(409, block.metin, { code: "rule-diff-correction-active", ileti: { baslik: block.baslik, neOldu: block.neOldu, neden: block.neden, neYapmali: block.neYapmali, nereye: block.nereye }, fisler: block.fisler, enErken: block.enErken });
+    if (block) throw new HttpError(409, block.metin, { code: "rule-diff-correction-active", ileti: { baslik: block.baslik, neOldu: block.neOldu, neden: block.neden, neYapmali: block.neYapmali, nereye: block.nereye }, fisler: block.fisler, enErken: block.enErken, adimlar: block.adimlar });
   };
   // Dönem kilidi (v2.0.13): kilitli tarih ve öncesine hareket eklenemez/düzeltilemez/silinemez. Yalnız yönetici değiştirir.
   // unlock (2.5.1 S-KD2-3): etkin düzeltme fişi varken Kilidi Kaldır pasif ve nedeni (ekran yazısı) — kart bunu gösterir; sunucu PUT'ta yine reddeder. enErken (2.5.2 S-KLDK-1 = A): kilidin
@@ -716,6 +760,8 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
     const pendingFreeze = snapshots.state().pending;
     const date = lock ? nextDayOf(lock) : "";
     const posted = postedRuleDiffCorrections(store);
+    // 2.5.2 KİLİT TUR 4b-1: fiş başına ters kayıt ipucu kilit iletisiyle AYNI hesaptan (lockGuide; kilidin şimdiki yerinden).
+    const guide = lockGuide(lock);
     const diff = cover && !pendingFreeze ? snapshots.ruleDiff({ detail: true }) : { through: cover, count: 0, sample: [], balances: [], entries: [] };
     // Eşleme yılı (671 / 681) TEK tanımdan (Yönetim satırı ile aynı — S174 = A, tur 2e); yazılmış fişler kendi yıllarıyla düşülür.
     const year = ruleDiffCorrectionYear({ lock, cover, today });
@@ -741,7 +787,7 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
       totalMinor: plan.lines.reduce((sum, line) => sum + line.debit, 0),
       excluded: plan.excluded.map(row => ({ ...row, name: accountName(row.account), reason: "Alt defter hesabı: bakiyesi kendi modülünün kayıtlarından gelir, fişle düzeltilmez (Kilidi Aç → Yeniden Kilitle ile kilitli dönem güncel kuralla yeniden donar)." })),
       sources, sourceCount: plan.sources.length, candidates,
-      vouchers: posted.active.map(voucher => ({ ...voucher, noText: vouchers.voucherNoText(voucher.year, voucher.no) })),
+      vouchers: posted.active.map(voucher => ({ ...voucher, noText: vouchers.voucherNoText(voucher.year, voucher.no), duzelttigiGun: correctedThrough(voucher.date), tersKayit: guide.reverse(voucher.id) })),
       disabled: Boolean(reason), reason, code,
     };
   }

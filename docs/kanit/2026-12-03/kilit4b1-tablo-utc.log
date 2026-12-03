@@ -1,0 +1,821 @@
+TAP version 13
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KİLİT TUR 4b-1 — tek tablo: kilit yerleri × fiş kümeleri × hedefler (2.5.1'in gerçek koduyla üretilmiş veri)
+    # Subtest: tek fiş · L < D · kilit 30.11.2025
+        # Subtest: kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+        ok 1 - kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+          ---
+          duration_ms: 306.719186
+          type: 'test'
+          ...
+        # Subtest: Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+        ok 2 - Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+          ---
+          duration_ms: 181.89931
+          type: 'test'
+          ...
+        # Subtest: hedef 31.12.2025 → KABUL
+        ok 3 - hedef 31.12.2025 → KABUL
+          ---
+          duration_ms: 472.357999
+          type: 'test'
+          ...
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 30.12.2025 → KABUL
+        ok 4 - hedef 30.12.2025 → KABUL
+          ---
+          duration_ms: 426.720852
+          type: 'test'
+          ...
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 01.01.2026 → KABUL
+        ok 5 - hedef 01.01.2026 → KABUL
+          ---
+          duration_ms: 462.900689
+          type: 'test'
+          ...
+        # Subtest: hedef 29.11.2025 → RET; adımlar yürür
+        ok 6 - hedef 29.11.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 428.222814
+          type: 'test'
+          ...
+        # Subtest: hedef kaldır → RET; adımlar yürür
+        ok 7 - hedef kaldır → RET; adımlar yürür
+          ---
+          duration_ms: 225.185787
+          type: 'test'
+          ...
+        1..7
+    ok 1 - tek fiş · L < D · kilit 30.11.2025
+      ---
+      duration_ms: 3542.556306
+      type: 'suite'
+      ...
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tek fiş · L = D · kilit 31.12.2025
+        # Subtest: kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+        ok 1 - kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+          ---
+          duration_ms: 174.74885
+          type: 'test'
+          ...
+        # Subtest: Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+        ok 2 - Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+          ---
+          duration_ms: 177.636271
+          type: 'test'
+          ...
+        # Subtest: hedef 31.12.2025 → KABUL
+        ok 3 - hedef 31.12.2025 → KABUL
+          ---
+          duration_ms: 371.129707
+          type: 'test'
+          ...
+        # Subtest: hedef 30.12.2025 → RET; adımlar yürür
+        ok 4 - hedef 30.12.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 373.240625
+          type: 'test'
+          ...
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 01.01.2026 → KABUL
+        ok 5 - hedef 01.01.2026 → KABUL
+          ---
+          duration_ms: 387.4435
+          type: 'test'
+          ...
+        # Subtest: hedef kaldır → RET; adımlar yürür
+        ok 6 - hedef kaldır → RET; adımlar yürür
+          ---
+          duration_ms: 201.072894
+          type: 'test'
+          ...
+        1..6
+    ok 2 - tek fiş · L = D · kilit 31.12.2025
+      ---
+      duration_ms: 2071.319533
+      type: 'suite'
+      ...
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tek fiş · L = F1 tarihi · kilit 01.01.2026
+        # Subtest: kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+        ok 1 - kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+          ---
+          duration_ms: 183.144985
+          type: 'test'
+          ...
+        # Subtest: Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+        ok 2 - Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+          ---
+          duration_ms: 528.179942
+          type: 'test'
+          ...
+        # Subtest: hedef 31.12.2025 → KABUL
+        ok 3 - hedef 31.12.2025 → KABUL
+          ---
+          duration_ms: 335.823351
+          type: 'test'
+          ...
+        # Subtest: hedef 30.12.2025 → RET; adımlar yürür
+        ok 4 - hedef 30.12.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 584.224611
+          type: 'test'
+          ...
+        # Subtest: hedef 01.01.2026 → KABUL
+        ok 5 - hedef 01.01.2026 → KABUL
+          ---
+          duration_ms: 355.998736
+          type: 'test'
+          ...
+        # Subtest: hedef kaldır → RET; adımlar yürür
+        ok 6 - hedef kaldır → RET; adımlar yürür
+          ---
+          duration_ms: 377.034443
+          type: 'test'
+          ...
+        1..6
+    ok 3 - tek fiş · L = F1 tarihi · kilit 01.01.2026
+      ---
+      duration_ms: 3067.496218
+      type: 'suite'
+      ...
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tek fiş · L > D · kilit 31.03.2026
+        # Subtest: kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+        ok 1 - kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+          ---
+          duration_ms: 216.312379
+          type: 'test'
+          ...
+        # Subtest: Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+        ok 2 - Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+          ---
+          duration_ms: 654.988505
+          type: 'test'
+          ...
+        # Subtest: hedef 31.12.2025 → KABUL
+        ok 3 - hedef 31.12.2025 → KABUL
+          ---
+          duration_ms: 469.249532
+          type: 'test'
+          ...
+        # Subtest: hedef 30.12.2025 → RET; adımlar yürür
+        ok 4 - hedef 30.12.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 882.548607
+          type: 'test'
+          ...
+        # Subtest: hedef 01.01.2026 → KABUL
+        ok 5 - hedef 01.01.2026 → KABUL
+          ---
+          duration_ms: 511.26547
+          type: 'test'
+          ...
+        # Subtest: hedef 30.03.2026 → KABUL
+        ok 6 - hedef 30.03.2026 → KABUL
+          ---
+          duration_ms: 486.481997
+          type: 'test'
+          ...
+        # Subtest: hedef kaldır → RET; adımlar yürür
+        ok 7 - hedef kaldır → RET; adımlar yürür
+          ---
+          duration_ms: 546.318021
+          type: 'test'
+          ...
+        1..7
+    ok 4 - tek fiş · L > D · kilit 31.03.2026
+      ---
+      duration_ms: 4480.111996
+      type: 'suite'
+      ...
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: iki fiş · L < D2 (S6) · kilit 15.10.2025
+        # Subtest: kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+        ok 1 - kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+          ---
+          duration_ms: 228.006973
+          type: 'test'
+          ...
+        # Subtest: Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+        ok 2 - Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+          ---
+          duration_ms: 234.87321
+          type: 'test'
+          ...
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 31.12.2025 → KABUL
+        ok 3 - hedef 31.12.2025 → KABUL
+          ---
+          duration_ms: 546.530796
+          type: 'test'
+          ...
+        # Subtest: hedef 31.10.2025 → KABUL
+        ok 4 - hedef 31.10.2025 → KABUL
+          ---
+          duration_ms: 532.444565
+          type: 'test'
+          ...
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 30.12.2025 → KABUL
+        ok 5 - hedef 30.12.2025 → KABUL
+          ---
+          duration_ms: 489.65431
+          type: 'test'
+          ...
+        # Subtest: hedef 30.10.2025 → KABUL
+        ok 6 - hedef 30.10.2025 → KABUL
+          ---
+          duration_ms: 612.881504
+          type: 'test'
+          ...
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 01.01.2026 → KABUL
+        ok 7 - hedef 01.01.2026 → KABUL
+          ---
+          duration_ms: 599.142101
+          type: 'test'
+          ...
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 01.11.2025 → KABUL
+        ok 8 - hedef 01.11.2025 → KABUL
+          ---
+          duration_ms: 493.850023
+          type: 'test'
+          ...
+        # Subtest: hedef 14.10.2025 → RET; adımlar yürür
+        ok 9 - hedef 14.10.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 666.601377
+          type: 'test'
+          ...
+        # Subtest: hedef kaldır → RET; adımlar yürür
+        ok 10 - hedef kaldır → RET; adımlar yürür
+          ---
+          duration_ms: 267.862415
+          type: 'test'
+          ...
+        1..10
+    ok 5 - iki fiş · L < D2 (S6) · kilit 15.10.2025
+      ---
+      duration_ms: 5873.898677
+      type: 'suite'
+      ...
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: iki fiş · L = D2 · kilit 31.10.2025
+        # Subtest: kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+        ok 1 - kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+          ---
+          duration_ms: 315.353579
+          type: 'test'
+          ...
+        # Subtest: Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+        ok 2 - Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+          ---
+          duration_ms: 218.861171
+          type: 'test'
+          ...
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 31.12.2025 → KABUL
+        ok 3 - hedef 31.12.2025 → KABUL
+          ---
+          duration_ms: 563.728441
+          type: 'test'
+          ...
+        # Subtest: hedef 31.10.2025 → KABUL
+        ok 4 - hedef 31.10.2025 → KABUL
+          ---
+          duration_ms: 546.577288
+          type: 'test'
+          ...
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 30.12.2025 → KABUL
+        ok 5 - hedef 30.12.2025 → KABUL
+          ---
+          duration_ms: 600.125139
+          type: 'test'
+          ...
+        # Subtest: hedef 30.10.2025 → RET; adımlar yürür
+        ok 6 - hedef 30.10.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 541.282646
+          type: 'test'
+          ...
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 01.01.2026 → KABUL
+        ok 7 - hedef 01.01.2026 → KABUL
+          ---
+          duration_ms: 543.150367
+          type: 'test'
+          ...
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 01.11.2025 → KABUL
+        ok 8 - hedef 01.11.2025 → KABUL
+          ---
+          duration_ms: 616.156762
+          type: 'test'
+          ...
+        # Subtest: hedef kaldır → RET; adımlar yürür
+        ok 9 - hedef kaldır → RET; adımlar yürür
+          ---
+          duration_ms: 329.452453
+          type: 'test'
+          ...
+        1..9
+    ok 6 - iki fiş · L = D2 · kilit 31.10.2025
+      ---
+      duration_ms: 5205.145879
+      type: 'suite'
+      ...
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: iki fiş · L = F2 tarihi · kilit 01.11.2025
+        # Subtest: kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+        ok 1 - kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+          ---
+          duration_ms: 273.282513
+          type: 'test'
+          ...
+        # Subtest: Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+        ok 2 - Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+          ---
+          duration_ms: 742.920331
+          type: 'test'
+          ...
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 31.12.2025 → KABUL
+        ok 3 - hedef 31.12.2025 → KABUL
+          ---
+          duration_ms: 554.188782
+          type: 'test'
+          ...
+        # Subtest: hedef 31.10.2025 → RET; adımlar yürür
+        ok 4 - hedef 31.10.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 558.142934
+          type: 'test'
+          ...
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 30.12.2025 → KABUL
+        ok 5 - hedef 30.12.2025 → KABUL
+          ---
+          duration_ms: 588.356309
+          type: 'test'
+          ...
+        # Subtest: hedef 30.10.2025 → RET; adımlar yürür
+        ok 6 - hedef 30.10.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 846.90849
+          type: 'test'
+          ...
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 01.01.2026 → KABUL
+        ok 7 - hedef 01.01.2026 → KABUL
+          ---
+          duration_ms: 573.454994
+          type: 'test'
+          ...
+        # Subtest: hedef 01.11.2025 → KABUL
+        ok 8 - hedef 01.11.2025 → KABUL
+          ---
+          duration_ms: 400.371426
+          type: 'test'
+          ...
+        # Subtest: hedef kaldır → RET; adımlar yürür
+        ok 9 - hedef kaldır → RET; adımlar yürür
+          ---
+          duration_ms: 478.286173
+          type: 'test'
+          ...
+        1..9
+    ok 7 - iki fiş · L = F2 tarihi · kilit 01.11.2025
+      ---
+      duration_ms: 6243.089966
+      type: 'suite'
+      ...
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: iki fiş · D2 < L < D1 · kilit 30.11.2025
+        # Subtest: kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+        ok 1 - kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+          ---
+          duration_ms: 197.009642
+          type: 'test'
+          ...
+        # Subtest: Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+        ok 2 - Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+          ---
+          duration_ms: 639.731615
+          type: 'test'
+          ...
+        # Subtest: hedef 31.12.2025 → KABUL
+        ok 3 - hedef 31.12.2025 → KABUL
+          ---
+          duration_ms: 635.486293
+          type: 'test'
+          ...
+        # Subtest: hedef 31.10.2025 → RET; adımlar yürür
+        ok 4 - hedef 31.10.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 595.611607
+          type: 'test'
+          ...
+        # Subtest: hedef 30.12.2025 → KABUL
+        ok 5 - hedef 30.12.2025 → KABUL
+          ---
+          duration_ms: 625.645318
+          type: 'test'
+          ...
+        # Subtest: hedef 30.10.2025 → RET; adımlar yürür
+        ok 6 - hedef 30.10.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 739.292953
+          type: 'test'
+          ...
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 01.01.2026 → KABUL
+        ok 7 - hedef 01.01.2026 → KABUL
+          ---
+          duration_ms: 565.7038
+          type: 'test'
+          ...
+        # Subtest: hedef 01.11.2025 → RET; adımlar yürür
+        ok 8 - hedef 01.11.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 428.163162
+          type: 'test'
+          ...
+        # Subtest: hedef 29.11.2025 → RET; adımlar yürür
+        ok 9 - hedef 29.11.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 507.343044
+          type: 'test'
+          ...
+        # Subtest: hedef kaldır → RET; adımlar yürür
+        ok 10 - hedef kaldır → RET; adımlar yürür
+          ---
+          duration_ms: 616.911742
+          type: 'test'
+          ...
+        1..10
+    ok 8 - iki fiş · D2 < L < D1 · kilit 30.11.2025
+      ---
+      duration_ms: 6469.169628
+      type: 'suite'
+      ...
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: iki fiş · L = D1 · kilit 31.12.2025
+        # Subtest: kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+        ok 1 - kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+          ---
+          duration_ms: 269.228363
+          type: 'test'
+          ...
+        # Subtest: Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+        ok 2 - Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+          ---
+          duration_ms: 716.366124
+          type: 'test'
+          ...
+        # Subtest: hedef 31.12.2025 → KABUL
+        ok 3 - hedef 31.12.2025 → KABUL
+          ---
+          duration_ms: 360.249242
+          type: 'test'
+          ...
+        # Subtest: hedef 31.10.2025 → RET; adımlar yürür
+        ok 4 - hedef 31.10.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 459.215508
+          type: 'test'
+          ...
+        # Subtest: hedef 30.12.2025 → RET; adımlar yürür
+        ok 5 - hedef 30.12.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 432.078771
+          type: 'test'
+          ...
+        # Subtest: hedef 30.10.2025 → RET; adımlar yürür
+        ok 6 - hedef 30.10.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 697.968347
+          type: 'test'
+          ...
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 01.01.2026 → KABUL
+        ok 7 - hedef 01.01.2026 → KABUL
+          ---
+          duration_ms: 538.11121
+          type: 'test'
+          ...
+        # Subtest: hedef 01.11.2025 → RET; adımlar yürür
+        ok 8 - hedef 01.11.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 539.124555
+          type: 'test'
+          ...
+        # Subtest: hedef kaldır → RET; adımlar yürür
+        ok 9 - hedef kaldır → RET; adımlar yürür
+          ---
+          duration_ms: 452.472133
+          type: 'test'
+          ...
+        1..9
+    ok 9 - iki fiş · L = D1 · kilit 31.12.2025
+      ---
+      duration_ms: 5527.615471
+      type: 'suite'
+      ...
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: iki fiş · L = F1 tarihi · kilit 01.01.2026
+        # Subtest: kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+        ok 1 - kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+          ---
+          duration_ms: 222.388677
+          type: 'test'
+          ...
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+        ok 2 - Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+          ---
+          duration_ms: 1514.524365
+          type: 'test'
+          ...
+        # Subtest: hedef 31.12.2025 → KABUL
+        ok 3 - hedef 31.12.2025 → KABUL
+          ---
+          duration_ms: 435.210125
+          type: 'test'
+          ...
+        # Subtest: hedef 31.10.2025 → RET; adımlar yürür
+        ok 4 - hedef 31.10.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 618.98475
+          type: 'test'
+          ...
+        # Subtest: hedef 30.12.2025 → RET; adımlar yürür
+        ok 5 - hedef 30.12.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 805.383994
+          type: 'test'
+          ...
+        # Subtest: hedef 30.10.2025 → RET; adımlar yürür
+        ok 6 - hedef 30.10.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 975.196479
+          type: 'test'
+          ...
+        # Subtest: hedef 01.01.2026 → KABUL
+        ok 7 - hedef 01.01.2026 → KABUL
+          ---
+          duration_ms: 399.954914
+          type: 'test'
+          ...
+        # Subtest: hedef 01.11.2025 → RET; adımlar yürür
+        ok 8 - hedef 01.11.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 673.18006
+          type: 'test'
+          ...
+        # Subtest: hedef kaldır → RET; adımlar yürür
+        ok 9 - hedef kaldır → RET; adımlar yürür
+          ---
+          duration_ms: 677.055791
+          type: 'test'
+          ...
+        1..9
+    ok 10 - iki fiş · L = F1 tarihi · kilit 01.01.2026
+      ---
+      duration_ms: 7363.1172
+      type: 'suite'
+      ...
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:5990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: iki fiş · L > D1 (S5) · kilit 31.03.2026
+        # Subtest: kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+        ok 1 - kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+          ---
+          duration_ms: 201.601354
+          type: 'test'
+          ...
+        # Subtest: Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+        ok 2 - Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+          ---
+          duration_ms: 1335.736382
+          type: 'test'
+          ...
+        # Subtest: hedef 31.12.2025 → KABUL
+        ok 3 - hedef 31.12.2025 → KABUL
+          ---
+          duration_ms: 400.676518
+          type: 'test'
+          ...
+        # Subtest: hedef 31.10.2025 → RET; adımlar yürür
+        ok 4 - hedef 31.10.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 602.539878
+          type: 'test'
+          ...
+        # Subtest: hedef 30.12.2025 → RET; adımlar yürür
+        ok 5 - hedef 30.12.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 623.549244
+          type: 'test'
+          ...
+        # Subtest: hedef 30.10.2025 → RET; adımlar yürür
+        ok 6 - hedef 30.10.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 810.41291
+          type: 'test'
+          ...
+        # Subtest: hedef 01.01.2026 → KABUL
+        ok 7 - hedef 01.01.2026 → KABUL
+          ---
+          duration_ms: 436.528163
+          type: 'test'
+          ...
+        # Subtest: hedef 01.11.2025 → RET; adımlar yürür
+        ok 8 - hedef 01.11.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 667.167469
+          type: 'test'
+          ...
+        # Subtest: hedef 30.03.2026 → KABUL
+        ok 9 - hedef 30.03.2026 → KABUL
+          ---
+          duration_ms: 394.085022
+          type: 'test'
+          ...
+# TABLO (TZ=UTC; 90 hücre):
+#   tek fiş · L < D · kart: en erken yok · ipucu yok (Ters Kaydet serbest)
+#   tek fiş · L < D · hedef 31.12.2025: KABUL · fark yok
+#   tek fiş · L < D · hedef 30.12.2025: KABUL · fark yok
+#   tek fiş · L < D · hedef 01.01.2026: KABUL · fark yok
+#   tek fiş · L < D · hedef 29.11.2025: RET (Fiş 2026-000001) · ters Fiş 2026-000001 200, hedef 29.11.2025 200 · fark {"500":1190000,"519":-2230000} → yeni fiş Fiş 2025-000001 2025-11-30 22300 TL → fark yok
+#   tek fiş · L < D · hedef kaldır: RET (Fiş 2026-000001) · ters Fiş 2026-000001 200, hedef kaldır 200 · fark yok
+#   tek fiş · L = D · kart: en erken yok · ipucu yok (Ters Kaydet serbest)
+#   tek fiş · L = D · hedef 31.12.2025: KABUL · fark yok
+#   tek fiş · L = D · hedef 30.12.2025: RET (Fiş 2026-000001) · ters Fiş 2026-000001 200, hedef 30.12.2025 200 · fark {"500":1190000,"519":-2230000} → yeni fiş Fiş 2025-000001 2025-12-31 22300 TL → fark yok
+#   tek fiş · L = D · hedef 01.01.2026: KABUL · fark yok
+#   tek fiş · L = D · hedef kaldır: RET (Fiş 2026-000001) · ters Fiş 2026-000001 200, hedef kaldır 200 · fark yok
+#   tek fiş · L = F1 tarihi · kart: en erken 31.12.2025 · ipucu Fiş 2026-000001 → kilit 31.12.2025 → ters Fiş 2026-000001
+#   tek fiş · L = F1 tarihi · ipucu Fiş 2026-000001: kilit 31.12.2025 200, ters Fiş 2026-000001 200
+#   tek fiş · L = F1 tarihi · hedef 31.12.2025: KABUL · fark yok
+#   tek fiş · L = F1 tarihi · hedef 30.12.2025: RET (Fiş 2026-000001) · kilit 31.12.2025 200, ters Fiş 2026-000001 200, hedef 30.12.2025 200 · fark {"500":1190000,"519":-2230000} → yeni fiş Fiş 2025-000001 2025-12-31 22300 TL → fark yok
+#   tek fiş · L = F1 tarihi · hedef 01.01.2026: KABUL · fark yok
+#   tek fiş · L = F1 tarihi · hedef kaldır: RET (Fiş 2026-000001) · kilit 31.12.2025 200, ters Fiş 2026-000001 200, hedef kaldır 200 · fark yok
+#   tek fiş · L > D · kart: en erken 31.12.2025 · ipucu Fiş 2026-000001 → kilit 31.12.2025 → ters Fiş 2026-000001
+#   tek fiş · L > D · ipucu Fiş 2026-000001: kilit 31.12.2025 200, ters Fiş 2026-000001 200
+#   tek fiş · L > D · hedef 31.12.2025: KABUL · fark yok
+#   tek fiş · L > D · hedef 30.12.2025: RET (Fiş 2026-000001) · kilit 31.12.2025 200, ters Fiş 2026-000001 200, hedef 30.12.2025 200 · fark {"500":1190000,"519":-2230000} → yeni fiş Fiş 2025-000001 2025-12-31 22300 TL → fark yok
+#   tek fiş · L > D · hedef 01.01.2026: KABUL · fark yok
+#   tek fiş · L > D · hedef 30.03.2026: KABUL · fark yok
+#   tek fiş · L > D · hedef kaldır: RET (Fiş 2026-000001) · kilit 31.12.2025 200, ters Fiş 2026-000001 200, hedef kaldır 200 · fark yok
+#   iki fiş · L < D2 (S6) · kart: en erken yok · ipucu yok (Ters Kaydet serbest)
+#   iki fiş · L < D2 (S6) · hedef 31.12.2025: KABUL · fark yok
+#   iki fiş · L < D2 (S6) · hedef 31.10.2025: KABUL · fark yok
+#   iki fiş · L < D2 (S6) · hedef 30.12.2025: KABUL · fark yok
+#   iki fiş · L < D2 (S6) · hedef 30.10.2025: KABUL · fark yok
+#   iki fiş · L < D2 (S6) · hedef 01.01.2026: KABUL · fark yok
+#   iki fiş · L < D2 (S6) · hedef 01.11.2025: KABUL · fark yok
+#   iki fiş · L < D2 (S6) · hedef 14.10.2025: RET (Fiş 2025-000001 + Fiş 2026-000001) · ters Fiş 2026-000001 200, ters Fiş 2025-000001 200, hedef 14.10.2025 200 · fark {"500":1300000,"519":-2340000} → yeni fiş Fiş 2025-000003 2025-10-15 23400 TL → fark yok
+#   iki fiş · L < D2 (S6) · hedef kaldır: RET (Fiş 2025-000001 + Fiş 2026-000001) · ters Fiş 2026-000001 200, ters Fiş 2025-000001 200, hedef kaldır 200 · fark yok
+#   iki fiş · L = D2 · kart: en erken yok · ipucu yok (Ters Kaydet serbest)
+#   iki fiş · L = D2 · hedef 31.12.2025: KABUL · fark yok
+#   iki fiş · L = D2 · hedef 31.10.2025: KABUL · fark yok
+#   iki fiş · L = D2 · hedef 30.12.2025: KABUL · fark yok
+#   iki fiş · L = D2 · hedef 30.10.2025: RET (Fiş 2025-000001 + Fiş 2026-000001) · ters Fiş 2026-000001 200, ters Fiş 2025-000001 200, hedef 30.10.2025 200 · fark {"500":1300000,"519":-2340000} → yeni fiş Fiş 2025-000003 2025-10-31 23400 TL → fark yok
+#   iki fiş · L = D2 · hedef 01.01.2026: KABUL · fark yok
+#   iki fiş · L = D2 · hedef 01.11.2025: KABUL · fark yok
+#   iki fiş · L = D2 · hedef kaldır: RET (Fiş 2025-000001 + Fiş 2026-000001) · ters Fiş 2026-000001 200, ters Fiş 2025-000001 200, hedef kaldır 200 · fark yok
+#   iki fiş · L = F2 tarihi · kart: en erken yok · ipucu Fiş 2025-000001 → ters Fiş 2026-000001 → kilit 31.10.2025 → ters Fiş 2025-000001
+#   iki fiş · L = F2 tarihi · ipucu Fiş 2025-000001: ters Fiş 2026-000001 200, kilit 31.10.2025 200, ters Fiş 2025-000001 200
+#   iki fiş · L = F2 tarihi · hedef 31.12.2025: KABUL · fark yok
+#   iki fiş · L = F2 tarihi · hedef 31.10.2025: RET (Fiş 2026-000001) · ters Fiş 2026-000001 200, hedef 31.10.2025 200 · fark {"500":1190000,"519":-2230000} → yeni fiş Fiş 2025-000002 2025-11-01 22300 TL → fark yok
+#   iki fiş · L = F2 tarihi · hedef 30.12.2025: KABUL · fark yok
+#   iki fiş · L = F2 tarihi · hedef 30.10.2025: RET (Fiş 2025-000001 + Fiş 2026-000001) · ters Fiş 2026-000001 200, kilit 31.10.2025 200, ters Fiş 2025-000001 200, hedef 30.10.2025 200 · fark {"500":1300000,"519":-2340000} → yeni fiş Fiş 2025-000003 2025-10-31 23400 TL → fark yok
+#   iki fiş · L = F2 tarihi · hedef 01.01.2026: KABUL · fark yok
+#   iki fiş · L = F2 tarihi · hedef 01.11.2025: KABUL · fark yok
+#   iki fiş · L = F2 tarihi · hedef kaldır: RET (Fiş 2025-000001 + Fiş 2026-000001) · ters Fiş 2026-000001 200, kilit 31.10.2025 200, ters Fiş 2025-000001 200, hedef kaldır 200 · fark yok
+#   iki fiş · D2 < L < D1 · kart: en erken yok · ipucu Fiş 2025-000001 → ters Fiş 2026-000001 → kilit 31.10.2025 → ters Fiş 2025-000001
+#   iki fiş · D2 < L < D1 · ipucu Fiş 2025-000001: ters Fiş 2026-000001 200, kilit 31.10.2025 200, ters Fiş 2025-000001 200
+#   iki fiş · D2 < L < D1 · hedef 31.12.2025: KABUL · fark yok
+#   iki fiş · D2 < L < D1 · hedef 31.10.2025: RET (Fiş 2026-000001) · ters Fiş 2026-000001 200, hedef 31.10.2025 200 · fark {"500":1190000,"519":-2230000} → yeni fiş Fiş 2025-000002 2025-11-01 22300 TL → fark yok
+#   iki fiş · D2 < L < D1 · hedef 30.12.2025: KABUL · fark yok
+#   iki fiş · D2 < L < D1 · hedef 30.10.2025: RET (Fiş 2025-000001 + Fiş 2026-000001) · ters Fiş 2026-000001 200, kilit 31.10.2025 200, ters Fiş 2025-000001 200, hedef 30.10.2025 200 · fark {"500":1300000,"519":-2340000} → yeni fiş Fiş 2025-000003 2025-10-31 23400 TL → fark yok
+#   iki fiş · D2 < L < D1 · hedef 01.01.2026: KABUL · fark yok
+#   iki fiş · D2 < L < D1 · hedef 01.11.2025: RET (Fiş 2026-000001) · ters Fiş 2026-000001 200, hedef 01.11.2025 200 · fark {"500":1190000,"519":-2230000} → yeni fiş Fiş 2025-000002 2025-11-02 22300 TL → fark yok
+#   iki fiş · D2 < L < D1 · hedef 29.11.2025: RET (Fiş 2026-000001) · ters Fiş 2026-000001 200, hedef 29.11.2025 200 · fark {"500":1190000,"519":-2230000} → yeni fiş Fiş 2025-000002 2025-11-30 22300 TL → fark yok
+#   iki fiş · D2 < L < D1 · hedef kaldır: RET (Fiş 2025-000001 + Fiş 2026-000001) · ters Fiş 2026-000001 200, kilit 31.10.2025 200, ters Fiş 2025-000001 200, hedef kaldır 200 · fark yok
+#   iki fiş · L = D1 · kart: en erken yok · ipucu Fiş 2025-000001 → ters Fiş 2026-000001 → kilit 31.10.2025 → ters Fiş 2025-000001
+#   iki fiş · L = D1 · ipucu Fiş 2025-000001: ters Fiş 2026-000001 200, kilit 31.10.2025 200, ters Fiş 2025-000001 200
+#   iki fiş · L = D1 · hedef 31.12.2025: KABUL · fark yok
+#   iki fiş · L = D1 · hedef 31.10.2025: RET (Fiş 2026-000001) · ters Fiş 2026-000001 200, hedef 31.10.2025 200 · fark {"500":1190000,"519":-2230000} → yeni fiş Fiş 2025-000002 2025-11-01 22300 TL → fark yok
+#   iki fiş · L = D1 · hedef 30.12.2025: RET (Fiş 2026-000001) · ters Fiş 2026-000001 200, hedef 30.12.2025 200 · fark {"500":1190000,"519":-2230000} → yeni fiş Fiş 2025-000002 2025-12-31 22300 TL → fark yok
+#   iki fiş · L = D1 · hedef 30.10.2025: RET (Fiş 2025-000001 + Fiş 2026-000001) · ters Fiş 2026-000001 200, kilit 31.10.2025 200, ters Fiş 2025-000001 200, hedef 30.10.2025 200 · fark {"500":1300000,"519":-2340000} → yeni fiş Fiş 2025-000003 2025-10-31 23400 TL → fark yok
+#   iki fiş · L = D1 · hedef 01.01.2026: KABUL · fark yok
+#   iki fiş · L = D1 · hedef 01.11.2025: RET (Fiş 2026-000001) · ters Fiş 2026-000001 200, hedef 01.11.2025 200 · fark {"500":1190000,"519":-2230000} → yeni fiş Fiş 2025-000002 2025-11-02 22300 TL → fark yok
+#   iki fiş · L = D1 · hedef kaldır: RET (Fiş 2025-000001 + Fiş 2026-000001) · ters Fiş 2026-000001 200, kilit 31.10.2025 200, ters Fiş 2025-000001 200, hedef kaldır 200 · fark yok
+#   iki fiş · L = F1 tarihi · kart: en erken 31.12.2025 · ipucu Fiş 2025-000001 → kilit 31.12.2025 → ters Fiş 2026-000001 → kilit 31.10.2025 → ters Fiş 2025-000001 | Fiş 2026-000001 → kilit 31.12.2025 → ters Fiş 2026-000001
+#   iki fiş · L = F1 tarihi · ipucu Fiş 2025-000001: kilit 31.12.2025 200, ters Fiş 2026-000001 200, kilit 31.10.2025 200, ters Fiş 2025-000001 200
+#   iki fiş · L = F1 tarihi · ipucu Fiş 2026-000001: kilit 31.12.2025 200, ters Fiş 2026-000001 200
+#   iki fiş · L = F1 tarihi · hedef 31.12.2025: KABUL · fark yok
+#   iki fiş · L = F1 tarihi · hedef 31.10.2025: RET (Fiş 2026-000001) · kilit 31.12.2025 200, ters Fiş 2026-000001 200, hedef 31.10.2025 200 · fark {"500":1190000,"519":-2230000} → yeni fiş Fiş 2025-000002 2025-11-01 22300 TL → fark yok
+#   iki fiş · L = F1 tarihi · hedef 30.12.2025: RET (Fiş 2026-000001) · kilit 31.12.2025 200, ters Fiş 2026-000001 200, hedef 30.12.2025 200 · fark {"500":1190000,"519":-2230000} → yeni fiş Fiş 2025-000002 2025-12-31 22300 TL → fark yok
+#   iki fiş · L = F1 tarihi · hedef 30.10.2025: RET (Fiş 2025-000001 + Fiş 2026-000001) · kilit 31.12.2025 200, ters Fiş 2026-000001 200, kilit 31.10.2025 200, ters Fiş 2025-000001 200, hedef 30.10.2025 200 · fark {"500":1300000,"519":-2340000} → yeni fiş Fiş 2025-000003 2025-10-31 23400 TL → fark yok
+#   iki fiş · L = F1 tarihi · hedef 01.01.2026: KABUL · fark yok
+#   iki fiş · L = F1 tarihi · hedef 01.11.2025: RET (Fiş 2026-000001) · kilit 31.12.2025 200, ters Fiş 2026-000001 200, hedef 01.11.2025 200 · fark {"500":1190000,"519":-2230000} → yeni fiş Fiş 2025-000002 2025-11-02 22300 TL → fark yok
+#   iki fiş · L = F1 tarihi · hedef kaldır: RET (Fiş 2025-000001 + Fiş 2026-000001) · kilit 31.12.2025 200, ters Fiş 2026-000001 200, kilit 31.10.2025 200, ters Fiş 2025-000001 200, hedef kaldır 200 · fark yok
+#   iki fiş · L > D1 (S5) · kart: en erken 31.12.2025 · ipucu Fiş 2025-000001 → kilit 31.12.2025 → ters Fiş 2026-000001 → kilit 31.10.2025 → ters Fiş 2025-000001 | Fiş 2026-000001 → kilit 31.12.2025 → ters Fiş 2026-000001
+#   iki fiş · L > D1 (S5) · ipucu Fiş 2025-000001: kilit 31.12.2025 200, ters Fiş 2026-000001 200, kilit 31.10.2025 200, ters Fiş 2025-000001 200
+#   iki fiş · L > D1 (S5) · ipucu Fiş 2026-000001: kilit 31.12.2025 200, ters Fiş 2026-000001 200
+#   iki fiş · L > D1 (S5) · hedef 31.12.2025: KABUL · fark yok
+#   iki fiş · L > D1 (S5) · hedef 31.10.2025: RET (Fiş 2026-000001) · kilit 31.12.2025 200, ters Fiş 2026-000001 200, hedef 31.10.2025 200 · fark {"500":1190000,"519":-2230000} → yeni fiş Fiş 2025-000002 2025-11-01 22300 TL → fark yok
+#   iki fiş · L > D1 (S5) · hedef 30.12.2025: RET (Fiş 2026-000001) · kilit 31.12.2025 200, ters Fiş 2026-000001 200, hedef 30.12.2025 200 · fark {"500":1190000,"519":-2230000} → yeni fiş Fiş 2025-000002 2025-12-31 22300 TL → fark yok
+#   iki fiş · L > D1 (S5) · hedef 30.10.2025: RET (Fiş 2025-000001 + Fiş 2026-000001) · kilit 31.12.2025 200, ters Fiş 2026-000001 200, kilit 31.10.2025 200, ters Fiş 2025-000001 200, hedef 30.10.2025 200 · fark {"500":1300000,"519":-2340000} → yeni fiş Fiş 2025-000003 2025-10-31 23400 TL → fark yok
+#   iki fiş · L > D1 (S5) · hedef 01.01.2026: KABUL · fark yok
+#   iki fiş · L > D1 (S5) · hedef 01.11.2025: RET (Fiş 2026-000001) · kilit 31.12.2025 200, ters Fiş 2026-000001 200, hedef 01.11.2025 200 · fark {"500":1190000,"519":-2230000} → yeni fiş Fiş 2025-000002 2025-11-02 22300 TL → fark yok
+#   iki fiş · L > D1 (S5) · hedef 30.03.2026: KABUL · fark yok
+#   iki fiş · L > D1 (S5) · hedef kaldır: RET (Fiş 2025-000001 + Fiş 2026-000001) · kilit 31.12.2025 200, ters Fiş 2026-000001 200, kilit 31.10.2025 200, ters Fiş 2025-000001 200, hedef kaldır 200 · fark yok
+        # Subtest: hedef kaldır → RET; adımlar yürür
+        ok 10 - hedef kaldır → RET; adımlar yürür
+          ---
+          duration_ms: 747.044951
+          type: 'test'
+          ...
+        1..10
+    ok 11 - iki fiş · L > D1 (S5) · kilit 31.03.2026
+      ---
+      duration_ms: 7293.252017
+      type: 'suite'
+      ...
+    1..11
+ok 1 - KİLİT TUR 4b-1 — tek tablo: kilit yerleri × fiş kümeleri × hedefler (2.5.1'in gerçek koduyla üretilmiş veri)
+  ---
+  duration_ms: 57138.876921
+  type: 'suite'
+  ...
+1..1
+# tests 92
+# suites 12
+# pass 92
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 57778.805828

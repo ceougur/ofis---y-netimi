@@ -211,7 +211,10 @@ describe("S-KLDK-1 = A — Kural Farkı Düzeltme Fişi varken kilit, fişin dü
       assert.deepEqual(gap(t.app), {}, "iki fişle defter");
       const nov = await t.refuse("2025-11-30", "30.11.2025 (yalnız F1 engeller)");
       assert.deepEqual(nov.body.fisler.map(row => row.no), ["Fiş 2026-000001"], "engelleyen yalnız 31.12.2025'i düzelten fiş");
-      assert.equal((await t.card()).unlock.enErken, "2025-12-31", "en erken gün = düzelttiği günlerin en geçi");
+      // 2.5.2 KİLİT TUR 4b-1 (S-DKK4A-1 = A, BM-K4A-2): 'en erken' yalnız şimdiki kilitten ÖNCEYSE bir geri alma günüdür — kilit zaten düzelttiği günlerin en geçinde (31.12.2025)
+      // → alan boş, iletide "kilit daha geriye alınamaz" (eski beklenti "2025-12-31" ileri / aynı günü 'en erken' diye yazıyordu).
+      assert.equal((await t.card()).unlock.enErken, "", "en erken gün yok (kilit düzelttiği günlerin en geçinde)");
+      assert.match((await t.card()).unlock.reason, /Fişler yerinde kalırken kilit şimdiki gününden \(31\.12\.2025\) daha geriye alınamaz/);
       assert.doesNotMatch(nov.ileti.metin, /2025-000001/, "31.10.2025'i düzelten fiş iletide yok");
       const oct = await t.refuse("2025-10-31", "31.10.2025 (F2'nin günü; yalnız F1)");
       assert.deepEqual(oct.body.fisler.map(row => row.no), ["Fiş 2026-000001"]);

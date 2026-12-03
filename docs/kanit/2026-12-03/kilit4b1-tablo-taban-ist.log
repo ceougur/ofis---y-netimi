@@ -1,0 +1,1634 @@
+TAP version 13
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KİLİT TUR 4b-1 — tek tablo: kilit yerleri × fiş kümeleri × hedefler (2.5.1'in gerçek koduyla üretilmiş veri)
+    # Subtest: tek fiş · L < D · kilit 30.11.2025
+        # Subtest: kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+        not ok 1 - kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+          ---
+          duration_ms: 422.381532
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:202:9'
+          failureType: 'testCodeFailure'
+          error: |-
+            kart: düzelttiği günlerin en geçi (31.12.2025) şimdiki kilitten (30.11.2025) önce değil — enErken boş
+            
+            '2025-12-31' !== ''
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: ''
+          actual: '2025-12-31'
+          operator: 'strictEqual'
+          stack: |-
+            enErkenVeDonem (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:167:12)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:215:13)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Promise.all (index 0)
+            async Suite.run (node:internal/test_runner/test:1442:7)
+            async Promise.all (index 0)
+            async Suite.run (node:internal/test_runner/test:1442:7)
+            async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+          ...
+        # Subtest: Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+        ok 2 - Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+          ---
+          duration_ms: 332.000356
+          type: 'test'
+          ...
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 31.12.2025 → KABUL
+        ok 3 - hedef 31.12.2025 → KABUL
+          ---
+          duration_ms: 562.513157
+          type: 'test'
+          ...
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 30.12.2025 → KABUL
+        ok 4 - hedef 30.12.2025 → KABUL
+          ---
+          duration_ms: 652.427156
+          type: 'test'
+          ...
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 01.01.2026 → KABUL
+        ok 5 - hedef 01.01.2026 → KABUL
+          ---
+          duration_ms: 728.831581
+          type: 'test'
+          ...
+        # Subtest: hedef 29.11.2025 → RET; adımlar yürür
+        not ok 6 - hedef 29.11.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 358.117518
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:262:11'
+          failureType: 'testCodeFailure'
+          error: |-
+            ret iletisi: düzelttiği günlerin en geçi (31.12.2025) şimdiki kilitten (30.11.2025) önce değil — enErken boş
+            
+            '2025-12-31' !== ''
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: ''
+          actual: '2025-12-31'
+          operator: 'strictEqual'
+          stack: |-
+            enErkenVeDonem (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:167:12)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:289:15)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: hedef kaldır → RET; adımlar yürür
+        not ok 7 - hedef kaldır → RET; adımlar yürür
+          ---
+          duration_ms: 324.247111
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:262:11'
+          failureType: 'testCodeFailure'
+          error: |-
+            ret iletisi: düzelttiği günlerin en geçi (31.12.2025) şimdiki kilitten (30.11.2025) önce değil — enErken boş
+            
+            '2025-12-31' !== ''
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: ''
+          actual: '2025-12-31'
+          operator: 'strictEqual'
+          stack: |-
+            enErkenVeDonem (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:167:12)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:289:15)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        1..7
+    not ok 1 - tek fiş · L < D · kilit 30.11.2025
+      ---
+      duration_ms: 4807.155457
+      type: 'suite'
+      location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:194:7'
+      failureType: 'subtestsFailed'
+      error: '3 subtests failed'
+      code: 'ERR_TEST_FAILURE'
+      stack: |-
+        async Promise.all (index 0)
+      ...
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tek fiş · L = D · kilit 31.12.2025
+        # Subtest: kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+        not ok 1 - kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+          ---
+          duration_ms: 248.012811
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:202:9'
+          failureType: 'testCodeFailure'
+          error: |-
+            kart: düzelttiği günlerin en geçi (31.12.2025) şimdiki kilitten (31.12.2025) önce değil — enErken boş
+            
+            '2025-12-31' !== ''
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: ''
+          actual: '2025-12-31'
+          operator: 'strictEqual'
+          stack: |-
+            enErkenVeDonem (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:167:12)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:215:13)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Promise.all (index 0)
+            async Suite.run (node:internal/test_runner/test:1442:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+        ok 2 - Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+          ---
+          duration_ms: 189.129328
+          type: 'test'
+          ...
+        # Subtest: hedef 31.12.2025 → KABUL
+        ok 3 - hedef 31.12.2025 → KABUL
+          ---
+          duration_ms: 375.418228
+          type: 'test'
+          ...
+        # Subtest: hedef 30.12.2025 → RET; adımlar yürür
+        not ok 4 - hedef 30.12.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 181.907465
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:262:11'
+          failureType: 'testCodeFailure'
+          error: |-
+            ret iletisi: düzelttiği günlerin en geçi (31.12.2025) şimdiki kilitten (31.12.2025) önce değil — enErken boş
+            
+            '2025-12-31' !== ''
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: ''
+          actual: '2025-12-31'
+          operator: 'strictEqual'
+          stack: |-
+            enErkenVeDonem (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:167:12)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:289:15)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 01.01.2026 → KABUL
+        ok 5 - hedef 01.01.2026 → KABUL
+          ---
+          duration_ms: 455.465284
+          type: 'test'
+          ...
+        # Subtest: hedef kaldır → RET; adımlar yürür
+        not ok 6 - hedef kaldır → RET; adımlar yürür
+          ---
+          duration_ms: 179.772119
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:262:11'
+          failureType: 'testCodeFailure'
+          error: |-
+            ret iletisi: düzelttiği günlerin en geçi (31.12.2025) şimdiki kilitten (31.12.2025) önce değil — enErken boş
+            
+            '2025-12-31' !== ''
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: ''
+          actual: '2025-12-31'
+          operator: 'strictEqual'
+          stack: |-
+            enErkenVeDonem (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:167:12)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:289:15)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        1..6
+    not ok 2 - tek fiş · L = D · kilit 31.12.2025
+      ---
+      duration_ms: 2134.076977
+      type: 'suite'
+      location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:194:7'
+      failureType: 'subtestsFailed'
+      error: '3 subtests failed'
+      code: 'ERR_TEST_FAILURE'
+      ...
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tek fiş · L = F1 tarihi · kilit 01.01.2026
+        # Subtest: kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+        not ok 1 - kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+          ---
+          duration_ms: 253.628182
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:202:9'
+          failureType: 'testCodeFailure'
+          error: |-
+            Fiş 2026-000001: düzelttiği gün sunucudan
+            + actual - expected
+            
+            + undefined
+            - '2025-12-31'
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: '2025-12-31'
+          operator: 'strictEqual'
+          stack: |-
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:220:22)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Promise.all (index 0)
+            async Suite.run (node:internal/test_runner/test:1442:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+        ok 2 - Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+          ---
+          duration_ms: 232.147918
+          type: 'test'
+          ...
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 31.12.2025 → KABUL
+        ok 3 - hedef 31.12.2025 → KABUL
+          ---
+          duration_ms: 493.177726
+          type: 'test'
+          ...
+        # Subtest: hedef 30.12.2025 → RET; adımlar yürür
+        not ok 4 - hedef 30.12.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 279.116676
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:262:11'
+          failureType: 'testCodeFailure'
+          error: 'ret iletisi: yapısal adımlar (adimlar) yanıtta yok'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: true
+          actual: false
+          operator: '=='
+          stack: |-
+            birebir (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:149:10)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:290:15)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: hedef 01.01.2026 → KABUL
+        ok 5 - hedef 01.01.2026 → KABUL
+          ---
+          duration_ms: 425.835766
+          type: 'test'
+          ...
+        # Subtest: hedef kaldır → RET; adımlar yürür
+        not ok 6 - hedef kaldır → RET; adımlar yürür
+          ---
+          duration_ms: 234.314416
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:262:11'
+          failureType: 'testCodeFailure'
+          error: 'ret iletisi: yapısal adımlar (adimlar) yanıtta yok'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: true
+          actual: false
+          operator: '=='
+          stack: |-
+            birebir (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:149:10)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:290:15)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        1..6
+    not ok 3 - tek fiş · L = F1 tarihi · kilit 01.01.2026
+      ---
+      duration_ms: 2747.132282
+      type: 'suite'
+      location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:194:7'
+      failureType: 'subtestsFailed'
+      error: '3 subtests failed'
+      code: 'ERR_TEST_FAILURE'
+      ...
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tek fiş · L > D · kilit 31.03.2026
+        # Subtest: kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+        not ok 1 - kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+          ---
+          duration_ms: 301.336214
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:202:9'
+          failureType: 'testCodeFailure'
+          error: |-
+            Fiş 2026-000001: düzelttiği gün sunucudan
+            + actual - expected
+            
+            + undefined
+            - '2025-12-31'
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: '2025-12-31'
+          operator: 'strictEqual'
+          stack: |-
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:220:22)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Promise.all (index 0)
+            async Suite.run (node:internal/test_runner/test:1442:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+        ok 2 - Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+          ---
+          duration_ms: 350.709476
+          type: 'test'
+          ...
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 31.12.2025 → KABUL
+        ok 3 - hedef 31.12.2025 → KABUL
+          ---
+          duration_ms: 542.667709
+          type: 'test'
+          ...
+        # Subtest: hedef 30.12.2025 → RET; adımlar yürür
+        not ok 4 - hedef 30.12.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 231.857169
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:262:11'
+          failureType: 'testCodeFailure'
+          error: 'ret iletisi: yapısal adımlar (adimlar) yanıtta yok'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: true
+          actual: false
+          operator: '=='
+          stack: |-
+            birebir (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:149:10)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:290:15)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: hedef 01.01.2026 → KABUL
+        ok 5 - hedef 01.01.2026 → KABUL
+          ---
+          duration_ms: 519.153315
+          type: 'test'
+          ...
+        # Subtest: hedef 30.03.2026 → KABUL
+        ok 6 - hedef 30.03.2026 → KABUL
+          ---
+          duration_ms: 557.002129
+          type: 'test'
+          ...
+        # Subtest: hedef kaldır → RET; adımlar yürür
+        not ok 7 - hedef kaldır → RET; adımlar yürür
+          ---
+          duration_ms: 294.228546
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:262:11'
+          failureType: 'testCodeFailure'
+          error: 'ret iletisi: yapısal adımlar (adimlar) yanıtta yok'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: true
+          actual: false
+          operator: '=='
+          stack: |-
+            birebir (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:149:10)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:290:15)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        1..7
+    not ok 4 - tek fiş · L > D · kilit 31.03.2026
+      ---
+      duration_ms: 4000.528459
+      type: 'suite'
+      location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:194:7'
+      failureType: 'subtestsFailed'
+      error: '3 subtests failed'
+      code: 'ERR_TEST_FAILURE'
+      ...
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: iki fiş · L < D2 (S6) · kilit 15.10.2025
+        # Subtest: kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+        not ok 1 - kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+          ---
+          duration_ms: 192.102838
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:202:9'
+          failureType: 'testCodeFailure'
+          error: |-
+            kart: düzelttiği günlerin en geçi (31.12.2025) şimdiki kilitten (15.10.2025) önce değil — enErken boş
+            
+            '2025-12-31' !== ''
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: ''
+          actual: '2025-12-31'
+          operator: 'strictEqual'
+          stack: |-
+            enErkenVeDonem (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:167:12)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:215:13)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Promise.all (index 0)
+            async Suite.run (node:internal/test_runner/test:1442:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+        ok 2 - Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+          ---
+          duration_ms: 161.496486
+          type: 'test'
+          ...
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 31.12.2025 → KABUL
+        ok 3 - hedef 31.12.2025 → KABUL
+          ---
+          duration_ms: 449.889586
+          type: 'test'
+          ...
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 31.10.2025 → KABUL
+        ok 4 - hedef 31.10.2025 → KABUL
+          ---
+          duration_ms: 463.332423
+          type: 'test'
+          ...
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 30.12.2025 → KABUL
+        ok 5 - hedef 30.12.2025 → KABUL
+          ---
+          duration_ms: 498.341416
+          type: 'test'
+          ...
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 30.10.2025 → KABUL
+        ok 6 - hedef 30.10.2025 → KABUL
+          ---
+          duration_ms: 517.033072
+          type: 'test'
+          ...
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 01.01.2026 → KABUL
+        ok 7 - hedef 01.01.2026 → KABUL
+          ---
+          duration_ms: 548.186333
+          type: 'test'
+          ...
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 01.11.2025 → KABUL
+        ok 8 - hedef 01.11.2025 → KABUL
+          ---
+          duration_ms: 633.281836
+          type: 'test'
+          ...
+        # Subtest: hedef 14.10.2025 → RET; adımlar yürür
+        not ok 9 - hedef 14.10.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 185.30667
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:262:11'
+          failureType: 'testCodeFailure'
+          error: `ret iletisi: iletideki adım kilidi geri yönde almalı — "31.10.2025 yazıp Kilitle" o an kilit 15.10.2025 iken (ileri / aynı gün adım): Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 31.10.2025 yazıp Kilitle'yi seçin (fişin düzelttiği gün; fiş yerinde kalır)`
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: true
+          actual: false
+          operator: '=='
+          stack: |-
+            metinKilitleriGeri (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:141:14)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:288:15)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: hedef kaldır → RET; adımlar yürür
+        not ok 10 - hedef kaldır → RET; adımlar yürür
+          ---
+          duration_ms: 166.137943
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:262:11'
+          failureType: 'testCodeFailure'
+          error: `ret iletisi: iletideki adım kilidi geri yönde almalı — "31.10.2025 yazıp Kilitle" o an kilit 15.10.2025 iken (ileri / aynı gün adım): Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 31.10.2025 yazıp Kilitle'yi seçin (fişin düzelttiği gün; fiş yerinde kalır)`
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: true
+          actual: false
+          operator: '=='
+          stack: |-
+            metinKilitleriGeri (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:141:14)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:288:15)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        1..10
+    not ok 5 - iki fiş · L < D2 (S6) · kilit 15.10.2025
+      ---
+      duration_ms: 4744.4157
+      type: 'suite'
+      location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:194:7'
+      failureType: 'subtestsFailed'
+      error: '3 subtests failed'
+      code: 'ERR_TEST_FAILURE'
+      ...
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: iki fiş · L = D2 · kilit 31.10.2025
+        # Subtest: kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+        not ok 1 - kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+          ---
+          duration_ms: 199.329803
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:202:9'
+          failureType: 'testCodeFailure'
+          error: |-
+            kart: düzelttiği günlerin en geçi (31.12.2025) şimdiki kilitten (31.10.2025) önce değil — enErken boş
+            
+            '2025-12-31' !== ''
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: ''
+          actual: '2025-12-31'
+          operator: 'strictEqual'
+          stack: |-
+            enErkenVeDonem (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:167:12)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:215:13)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Promise.all (index 0)
+            async Suite.run (node:internal/test_runner/test:1442:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+        ok 2 - Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+          ---
+          duration_ms: 171.424747
+          type: 'test'
+          ...
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 31.12.2025 → KABUL
+        ok 3 - hedef 31.12.2025 → KABUL
+          ---
+          duration_ms: 444.169159
+          type: 'test'
+          ...
+        # Subtest: hedef 31.10.2025 → KABUL
+        ok 4 - hedef 31.10.2025 → KABUL
+          ---
+          duration_ms: 351.604503
+          type: 'test'
+          ...
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 30.12.2025 → KABUL
+        ok 5 - hedef 30.12.2025 → KABUL
+          ---
+          duration_ms: 518.730248
+          type: 'test'
+          ...
+        # Subtest: hedef 30.10.2025 → RET; adımlar yürür
+        not ok 6 - hedef 30.10.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 183.127879
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:262:11'
+          failureType: 'testCodeFailure'
+          error: `ret iletisi: iletideki adım kilidi geri yönde almalı — "31.10.2025 yazıp Kilitle" o an kilit 31.10.2025 iken (ileri / aynı gün adım): Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 31.10.2025 yazıp Kilitle'yi seçin (fişin düzelttiği gün; fiş yerinde kalır)`
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: true
+          actual: false
+          operator: '=='
+          stack: |-
+            metinKilitleriGeri (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:141:14)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:288:15)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 01.01.2026 → KABUL
+        ok 7 - hedef 01.01.2026 → KABUL
+          ---
+          duration_ms: 528.929142
+          type: 'test'
+          ...
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 01.11.2025 → KABUL
+        ok 8 - hedef 01.11.2025 → KABUL
+          ---
+          duration_ms: 569.783607
+          type: 'test'
+          ...
+        # Subtest: hedef kaldır → RET; adımlar yürür
+        not ok 9 - hedef kaldır → RET; adımlar yürür
+          ---
+          duration_ms: 202.070135
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:262:11'
+          failureType: 'testCodeFailure'
+          error: `ret iletisi: iletideki adım kilidi geri yönde almalı — "31.10.2025 yazıp Kilitle" o an kilit 31.10.2025 iken (ileri / aynı gün adım): Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 31.10.2025 yazıp Kilitle'yi seçin (fişin düzelttiği gün; fiş yerinde kalır)`
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: true
+          actual: false
+          operator: '=='
+          stack: |-
+            metinKilitleriGeri (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:141:14)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:288:15)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        1..9
+    not ok 6 - iki fiş · L = D2 · kilit 31.10.2025
+      ---
+      duration_ms: 3806.981271
+      type: 'suite'
+      location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:194:7'
+      failureType: 'subtestsFailed'
+      error: '3 subtests failed'
+      code: 'ERR_TEST_FAILURE'
+      ...
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: iki fiş · L = F2 tarihi · kilit 01.11.2025
+        # Subtest: kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+        not ok 1 - kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+          ---
+          duration_ms: 204.339333
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:202:9'
+          failureType: 'testCodeFailure'
+          error: |-
+            kart: düzelttiği günlerin en geçi (31.12.2025) şimdiki kilitten (01.11.2025) önce değil — enErken boş
+            
+            '2025-12-31' !== ''
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: ''
+          actual: '2025-12-31'
+          operator: 'strictEqual'
+          stack: |-
+            enErkenVeDonem (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:167:12)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:215:13)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Promise.all (index 0)
+            async Suite.run (node:internal/test_runner/test:1442:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+        ok 2 - Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+          ---
+          duration_ms: 194.497695
+          type: 'test'
+          ...
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 31.12.2025 → KABUL
+        ok 3 - hedef 31.12.2025 → KABUL
+          ---
+          duration_ms: 487.605076
+          type: 'test'
+          ...
+        # Subtest: hedef 31.10.2025 → RET; adımlar yürür
+        not ok 4 - hedef 31.10.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 157.037747
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:262:11'
+          failureType: 'testCodeFailure'
+          error: |-
+            ret iletisi: düzelttiği günlerin en geçi (31.12.2025) şimdiki kilitten (01.11.2025) önce değil — enErken boş
+            
+            '2025-12-31' !== ''
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: ''
+          actual: '2025-12-31'
+          operator: 'strictEqual'
+          stack: |-
+            enErkenVeDonem (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:167:12)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:289:15)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 30.12.2025 → KABUL
+        ok 5 - hedef 30.12.2025 → KABUL
+          ---
+          duration_ms: 420.189072
+          type: 'test'
+          ...
+        # Subtest: hedef 30.10.2025 → RET; adımlar yürür
+        not ok 6 - hedef 30.10.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 154.066367
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:262:11'
+          failureType: 'testCodeFailure'
+          error: |-
+            ret iletisi: düzelttiği günlerin en geçi (31.12.2025) şimdiki kilitten (01.11.2025) önce değil — enErken boş
+            
+            '2025-12-31' !== ''
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: ''
+          actual: '2025-12-31'
+          operator: 'strictEqual'
+          stack: |-
+            enErkenVeDonem (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:167:12)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:289:15)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 01.01.2026 → KABUL
+        ok 7 - hedef 01.01.2026 → KABUL
+          ---
+          duration_ms: 450.765297
+          type: 'test'
+          ...
+        # Subtest: hedef 01.11.2025 → KABUL
+        ok 8 - hedef 01.11.2025 → KABUL
+          ---
+          duration_ms: 526.921918
+          type: 'test'
+          ...
+        # Subtest: hedef kaldır → RET; adımlar yürür
+        not ok 9 - hedef kaldır → RET; adımlar yürür
+          ---
+          duration_ms: 270.21071
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:262:11'
+          failureType: 'testCodeFailure'
+          error: |-
+            ret iletisi: düzelttiği günlerin en geçi (31.12.2025) şimdiki kilitten (01.11.2025) önce değil — enErken boş
+            
+            '2025-12-31' !== ''
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: ''
+          actual: '2025-12-31'
+          operator: 'strictEqual'
+          stack: |-
+            enErkenVeDonem (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:167:12)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:289:15)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        1..9
+    not ok 7 - iki fiş · L = F2 tarihi · kilit 01.11.2025
+      ---
+      duration_ms: 3868.395605
+      type: 'suite'
+      location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:194:7'
+      failureType: 'subtestsFailed'
+      error: '4 subtests failed'
+      code: 'ERR_TEST_FAILURE'
+      ...
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: iki fiş · D2 < L < D1 · kilit 30.11.2025
+        # Subtest: kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+        not ok 1 - kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+          ---
+          duration_ms: 185.643676
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:202:9'
+          failureType: 'testCodeFailure'
+          error: |-
+            kart: düzelttiği günlerin en geçi (31.12.2025) şimdiki kilitten (30.11.2025) önce değil — enErken boş
+            
+            '2025-12-31' !== ''
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: ''
+          actual: '2025-12-31'
+          operator: 'strictEqual'
+          stack: |-
+            enErkenVeDonem (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:167:12)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:215:13)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Promise.all (index 0)
+            async Suite.run (node:internal/test_runner/test:1442:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+        ok 2 - Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+          ---
+          duration_ms: 212.679255
+          type: 'test'
+          ...
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 31.12.2025 → KABUL
+        ok 3 - hedef 31.12.2025 → KABUL
+          ---
+          duration_ms: 498.624476
+          type: 'test'
+          ...
+        # Subtest: hedef 31.10.2025 → RET; adımlar yürür
+        not ok 4 - hedef 31.10.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 193.752192
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:262:11'
+          failureType: 'testCodeFailure'
+          error: |-
+            ret iletisi: düzelttiği günlerin en geçi (31.12.2025) şimdiki kilitten (30.11.2025) önce değil — enErken boş
+            
+            '2025-12-31' !== ''
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: ''
+          actual: '2025-12-31'
+          operator: 'strictEqual'
+          stack: |-
+            enErkenVeDonem (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:167:12)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:289:15)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 30.12.2025 → KABUL
+        ok 5 - hedef 30.12.2025 → KABUL
+          ---
+          duration_ms: 482.332312
+          type: 'test'
+          ...
+        # Subtest: hedef 30.10.2025 → RET; adımlar yürür
+        not ok 6 - hedef 30.10.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 210.408484
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:262:11'
+          failureType: 'testCodeFailure'
+          error: |-
+            ret iletisi: düzelttiği günlerin en geçi (31.12.2025) şimdiki kilitten (30.11.2025) önce değil — enErken boş
+            
+            '2025-12-31' !== ''
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: ''
+          actual: '2025-12-31'
+          operator: 'strictEqual'
+          stack: |-
+            enErkenVeDonem (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:167:12)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:289:15)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 01.01.2026 → KABUL
+        ok 7 - hedef 01.01.2026 → KABUL
+          ---
+          duration_ms: 542.181833
+          type: 'test'
+          ...
+        # Subtest: hedef 01.11.2025 → RET; adımlar yürür
+        not ok 8 - hedef 01.11.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 201.490656
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:262:11'
+          failureType: 'testCodeFailure'
+          error: |-
+            ret iletisi: düzelttiği günlerin en geçi (31.12.2025) şimdiki kilitten (30.11.2025) önce değil — enErken boş
+            
+            '2025-12-31' !== ''
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: ''
+          actual: '2025-12-31'
+          operator: 'strictEqual'
+          stack: |-
+            enErkenVeDonem (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:167:12)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:289:15)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: hedef 29.11.2025 → RET; adımlar yürür
+        not ok 9 - hedef 29.11.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 225.900759
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:262:11'
+          failureType: 'testCodeFailure'
+          error: |-
+            ret iletisi: düzelttiği günlerin en geçi (31.12.2025) şimdiki kilitten (30.11.2025) önce değil — enErken boş
+            
+            '2025-12-31' !== ''
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: ''
+          actual: '2025-12-31'
+          operator: 'strictEqual'
+          stack: |-
+            enErkenVeDonem (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:167:12)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:289:15)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: hedef kaldır → RET; adımlar yürür
+        not ok 10 - hedef kaldır → RET; adımlar yürür
+          ---
+          duration_ms: 174.827789
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:262:11'
+          failureType: 'testCodeFailure'
+          error: |-
+            ret iletisi: düzelttiği günlerin en geçi (31.12.2025) şimdiki kilitten (30.11.2025) önce değil — enErken boş
+            
+            '2025-12-31' !== ''
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: ''
+          actual: '2025-12-31'
+          operator: 'strictEqual'
+          stack: |-
+            enErkenVeDonem (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:167:12)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:289:15)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        1..10
+    not ok 8 - iki fiş · D2 < L < D1 · kilit 30.11.2025
+      ---
+      duration_ms: 3804.395403
+      type: 'suite'
+      location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:194:7'
+      failureType: 'subtestsFailed'
+      error: '6 subtests failed'
+      code: 'ERR_TEST_FAILURE'
+      ...
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: iki fiş · L = D1 · kilit 31.12.2025
+        # Subtest: kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+        not ok 1 - kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+          ---
+          duration_ms: 198.628006
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:202:9'
+          failureType: 'testCodeFailure'
+          error: |-
+            kart: düzelttiği günlerin en geçi (31.12.2025) şimdiki kilitten (31.12.2025) önce değil — enErken boş
+            
+            '2025-12-31' !== ''
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: ''
+          actual: '2025-12-31'
+          operator: 'strictEqual'
+          stack: |-
+            enErkenVeDonem (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:167:12)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:215:13)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Promise.all (index 0)
+            async Suite.run (node:internal/test_runner/test:1442:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+        ok 2 - Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+          ---
+          duration_ms: 168.294873
+          type: 'test'
+          ...
+        # Subtest: hedef 31.12.2025 → KABUL
+        ok 3 - hedef 31.12.2025 → KABUL
+          ---
+          duration_ms: 381.989402
+          type: 'test'
+          ...
+        # Subtest: hedef 31.10.2025 → RET; adımlar yürür
+        not ok 4 - hedef 31.10.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 176.938728
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:262:11'
+          failureType: 'testCodeFailure'
+          error: |-
+            ret iletisi: düzelttiği günlerin en geçi (31.12.2025) şimdiki kilitten (31.12.2025) önce değil — enErken boş
+            
+            '2025-12-31' !== ''
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: ''
+          actual: '2025-12-31'
+          operator: 'strictEqual'
+          stack: |-
+            enErkenVeDonem (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:167:12)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:289:15)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: hedef 30.12.2025 → RET; adımlar yürür
+        not ok 5 - hedef 30.12.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 194.077575
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:262:11'
+          failureType: 'testCodeFailure'
+          error: |-
+            ret iletisi: düzelttiği günlerin en geçi (31.12.2025) şimdiki kilitten (31.12.2025) önce değil — enErken boş
+            
+            '2025-12-31' !== ''
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: ''
+          actual: '2025-12-31'
+          operator: 'strictEqual'
+          stack: |-
+            enErkenVeDonem (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:167:12)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:289:15)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: hedef 30.10.2025 → RET; adımlar yürür
+        not ok 6 - hedef 30.10.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 190.427524
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:262:11'
+          failureType: 'testCodeFailure'
+          error: |-
+            ret iletisi: düzelttiği günlerin en geçi (31.12.2025) şimdiki kilitten (31.12.2025) önce değil — enErken boş
+            
+            '2025-12-31' !== ''
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: ''
+          actual: '2025-12-31'
+          operator: 'strictEqual'
+          stack: |-
+            enErkenVeDonem (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:167:12)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:289:15)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 01.01.2026 → KABUL
+        ok 7 - hedef 01.01.2026 → KABUL
+          ---
+          duration_ms: 482.660608
+          type: 'test'
+          ...
+        # Subtest: hedef 01.11.2025 → RET; adımlar yürür
+        not ok 8 - hedef 01.11.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 176.521829
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:262:11'
+          failureType: 'testCodeFailure'
+          error: |-
+            ret iletisi: düzelttiği günlerin en geçi (31.12.2025) şimdiki kilitten (31.12.2025) önce değil — enErken boş
+            
+            '2025-12-31' !== ''
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: ''
+          actual: '2025-12-31'
+          operator: 'strictEqual'
+          stack: |-
+            enErkenVeDonem (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:167:12)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:289:15)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: hedef kaldır → RET; adımlar yürür
+        not ok 9 - hedef kaldır → RET; adımlar yürür
+          ---
+          duration_ms: 174.928733
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:262:11'
+          failureType: 'testCodeFailure'
+          error: |-
+            ret iletisi: düzelttiği günlerin en geçi (31.12.2025) şimdiki kilitten (31.12.2025) önce değil — enErken boş
+            
+            '2025-12-31' !== ''
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: ''
+          actual: '2025-12-31'
+          operator: 'strictEqual'
+          stack: |-
+            enErkenVeDonem (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:167:12)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:289:15)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        1..9
+    not ok 9 - iki fiş · L = D1 · kilit 31.12.2025
+      ---
+      duration_ms: 3097.229466
+      type: 'suite'
+      location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:194:7'
+      failureType: 'subtestsFailed'
+      error: '6 subtests failed'
+      code: 'ERR_TEST_FAILURE'
+      ...
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: iki fiş · L = F1 tarihi · kilit 01.01.2026
+        # Subtest: kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+        not ok 1 - kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+          ---
+          duration_ms: 174.747308
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:202:9'
+          failureType: 'testCodeFailure'
+          error: |-
+            Fiş 2025-000001: düzelttiği gün sunucudan
+            + actual - expected
+            
+            + undefined
+            - '2025-10-31'
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: '2025-10-31'
+          operator: 'strictEqual'
+          stack: |-
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:220:22)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Promise.all (index 0)
+            async Suite.run (node:internal/test_runner/test:1442:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+        ok 2 - Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+          ---
+          duration_ms: 163.330555
+          type: 'test'
+          ...
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 31.12.2025 → KABUL
+        ok 3 - hedef 31.12.2025 → KABUL
+          ---
+          duration_ms: 368.199897
+          type: 'test'
+          ...
+        # Subtest: hedef 31.10.2025 → RET; adımlar yürür
+        not ok 4 - hedef 31.10.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 187.239487
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:262:11'
+          failureType: 'testCodeFailure'
+          error: 'ret iletisi: yapısal adımlar (adimlar) yanıtta yok'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: true
+          actual: false
+          operator: '=='
+          stack: |-
+            birebir (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:149:10)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:290:15)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: hedef 30.12.2025 → RET; adımlar yürür
+        not ok 5 - hedef 30.12.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 180.66847
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:262:11'
+          failureType: 'testCodeFailure'
+          error: 'ret iletisi: yapısal adımlar (adimlar) yanıtta yok'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: true
+          actual: false
+          operator: '=='
+          stack: |-
+            birebir (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:149:10)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:290:15)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: hedef 30.10.2025 → RET; adımlar yürür
+        not ok 6 - hedef 30.10.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 150.642916
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:262:11'
+          failureType: 'testCodeFailure'
+          error: 'ret iletisi: yapısal adımlar (adimlar) yanıtta yok'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: true
+          actual: false
+          operator: '=='
+          stack: |-
+            birebir (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:149:10)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:290:15)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 01.01.2026 → KABUL
+        ok 7 - hedef 01.01.2026 → KABUL
+          ---
+          duration_ms: 357.921085
+          type: 'test'
+          ...
+        # Subtest: hedef 01.11.2025 → RET; adımlar yürür
+        not ok 8 - hedef 01.11.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 292.575988
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:262:11'
+          failureType: 'testCodeFailure'
+          error: 'ret iletisi: yapısal adımlar (adimlar) yanıtta yok'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: true
+          actual: false
+          operator: '=='
+          stack: |-
+            birebir (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:149:10)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:290:15)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: hedef kaldır → RET; adımlar yürür
+        not ok 9 - hedef kaldır → RET; adımlar yürür
+          ---
+          duration_ms: 205.822143
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:262:11'
+          failureType: 'testCodeFailure'
+          error: 'ret iletisi: yapısal adımlar (adimlar) yanıtta yok'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: true
+          actual: false
+          operator: '=='
+          stack: |-
+            birebir (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:149:10)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:290:15)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        1..9
+    not ok 10 - iki fiş · L = F1 tarihi · kilit 01.01.2026
+      ---
+      duration_ms: 2958.010693
+      type: 'suite'
+      location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:194:7'
+      failureType: 'subtestsFailed'
+      error: '6 subtests failed'
+      code: 'ERR_TEST_FAILURE'
+      ...
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: iki fiş · L > D1 (S5) · kilit 31.03.2026
+        # Subtest: kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+        not ok 1 - kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+          ---
+          duration_ms: 189.629063
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:202:9'
+          failureType: 'testCodeFailure'
+          error: |-
+            Fiş 2025-000001: düzelttiği gün sunucudan
+            + actual - expected
+            
+            + undefined
+            - '2025-10-31'
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: '2025-10-31'
+          operator: 'strictEqual'
+          stack: |-
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:220:22)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Promise.all (index 0)
+            async Suite.run (node:internal/test_runner/test:1442:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+        ok 2 - Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+          ---
+          duration_ms: 206.478436
+          type: 'test'
+          ...
+# (node:9036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+        # Subtest: hedef 31.12.2025 → KABUL
+        ok 3 - hedef 31.12.2025 → KABUL
+          ---
+          duration_ms: 388.072084
+          type: 'test'
+          ...
+        # Subtest: hedef 31.10.2025 → RET; adımlar yürür
+        not ok 4 - hedef 31.10.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 208.761352
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:262:11'
+          failureType: 'testCodeFailure'
+          error: 'ret iletisi: yapısal adımlar (adimlar) yanıtta yok'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: true
+          actual: false
+          operator: '=='
+          stack: |-
+            birebir (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:149:10)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:290:15)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: hedef 30.12.2025 → RET; adımlar yürür
+        not ok 5 - hedef 30.12.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 229.399521
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:262:11'
+          failureType: 'testCodeFailure'
+          error: 'ret iletisi: yapısal adımlar (adimlar) yanıtta yok'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: true
+          actual: false
+          operator: '=='
+          stack: |-
+            birebir (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:149:10)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:290:15)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: hedef 30.10.2025 → RET; adımlar yürür
+        not ok 6 - hedef 30.10.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 198.665099
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:262:11'
+          failureType: 'testCodeFailure'
+          error: 'ret iletisi: yapısal adımlar (adimlar) yanıtta yok'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: true
+          actual: false
+          operator: '=='
+          stack: |-
+            birebir (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:149:10)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:290:15)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: hedef 01.01.2026 → KABUL
+        ok 7 - hedef 01.01.2026 → KABUL
+          ---
+          duration_ms: 423.306274
+          type: 'test'
+          ...
+        # Subtest: hedef 01.11.2025 → RET; adımlar yürür
+        not ok 8 - hedef 01.11.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 269.067895
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:262:11'
+          failureType: 'testCodeFailure'
+          error: 'ret iletisi: yapısal adımlar (adimlar) yanıtta yok'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: true
+          actual: false
+          operator: '=='
+          stack: |-
+            birebir (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:149:10)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:290:15)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: hedef 30.03.2026 → KABUL
+        ok 9 - hedef 30.03.2026 → KABUL
+          ---
+          duration_ms: 429.461819
+          type: 'test'
+          ...
+# TABLO (TZ=Europe/Istanbul; 35 hücre):
+#   tek fiş · L < D · hedef 31.12.2025: KABUL · fark yok
+#   tek fiş · L < D · hedef 30.12.2025: KABUL · fark yok
+#   tek fiş · L < D · hedef 01.01.2026: KABUL · fark yok
+#   tek fiş · L = D · hedef 31.12.2025: KABUL · fark yok
+#   tek fiş · L = D · hedef 01.01.2026: KABUL · fark yok
+#   tek fiş · L = F1 tarihi · hedef 31.12.2025: KABUL · fark yok
+#   tek fiş · L = F1 tarihi · hedef 01.01.2026: KABUL · fark yok
+#   tek fiş · L > D · hedef 31.12.2025: KABUL · fark yok
+#   tek fiş · L > D · hedef 01.01.2026: KABUL · fark yok
+#   tek fiş · L > D · hedef 30.03.2026: KABUL · fark yok
+#   iki fiş · L < D2 (S6) · hedef 31.12.2025: KABUL · fark yok
+#   iki fiş · L < D2 (S6) · hedef 31.10.2025: KABUL · fark yok
+#   iki fiş · L < D2 (S6) · hedef 30.12.2025: KABUL · fark yok
+#   iki fiş · L < D2 (S6) · hedef 30.10.2025: KABUL · fark yok
+#   iki fiş · L < D2 (S6) · hedef 01.01.2026: KABUL · fark yok
+#   iki fiş · L < D2 (S6) · hedef 01.11.2025: KABUL · fark yok
+#   iki fiş · L = D2 · hedef 31.12.2025: KABUL · fark yok
+#   iki fiş · L = D2 · hedef 31.10.2025: KABUL · fark yok
+#   iki fiş · L = D2 · hedef 30.12.2025: KABUL · fark yok
+#   iki fiş · L = D2 · hedef 01.01.2026: KABUL · fark yok
+#   iki fiş · L = D2 · hedef 01.11.2025: KABUL · fark yok
+#   iki fiş · L = F2 tarihi · hedef 31.12.2025: KABUL · fark yok
+#   iki fiş · L = F2 tarihi · hedef 30.12.2025: KABUL · fark yok
+#   iki fiş · L = F2 tarihi · hedef 01.01.2026: KABUL · fark yok
+#   iki fiş · L = F2 tarihi · hedef 01.11.2025: KABUL · fark yok
+#   iki fiş · D2 < L < D1 · hedef 31.12.2025: KABUL · fark yok
+#   iki fiş · D2 < L < D1 · hedef 30.12.2025: KABUL · fark yok
+#   iki fiş · D2 < L < D1 · hedef 01.01.2026: KABUL · fark yok
+#   iki fiş · L = D1 · hedef 31.12.2025: KABUL · fark yok
+#   iki fiş · L = D1 · hedef 01.01.2026: KABUL · fark yok
+#   iki fiş · L = F1 tarihi · hedef 31.12.2025: KABUL · fark yok
+#   iki fiş · L = F1 tarihi · hedef 01.01.2026: KABUL · fark yok
+#   iki fiş · L > D1 (S5) · hedef 31.12.2025: KABUL · fark yok
+#   iki fiş · L > D1 (S5) · hedef 01.01.2026: KABUL · fark yok
+#   iki fiş · L > D1 (S5) · hedef 30.03.2026: KABUL · fark yok
+        # Subtest: hedef kaldır → RET; adımlar yürür
+        not ok 10 - hedef kaldır → RET; adımlar yürür
+          ---
+          duration_ms: 201.582694
+          type: 'test'
+          location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:262:11'
+          failureType: 'testCodeFailure'
+          error: 'ret iletisi: yapısal adımlar (adimlar) yanıtta yok'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: true
+          actual: false
+          operator: '=='
+          stack: |-
+            birebir (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:149:10)
+            TestContext.<anonymous> (file:///dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:290:15)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        1..10
+    not ok 11 - iki fiş · L > D1 (S5) · kilit 31.03.2026
+      ---
+      duration_ms: 3684.115981
+      type: 'suite'
+      location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:194:7'
+      failureType: 'subtestsFailed'
+      error: '6 subtests failed'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    1..11
+not ok 1 - KİLİT TUR 4b-1 — tek tablo: kilit yerleri × fiş kümeleri × hedefler (2.5.1'in gerçek koduyla üretilmiş veri)
+  ---
+  duration_ms: 39654.870505
+  type: 'suite'
+  location: '/dev/shm/kilit4b1-eski/eski/test/kilit4b1-tablo-252.test.mjs:191:1'
+  failureType: 'subtestsFailed'
+  error: '11 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 92
+# suites 12
+# pass 46
+# fail 46
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 40086.462972
