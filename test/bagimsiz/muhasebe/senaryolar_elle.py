@@ -5038,8 +5038,9 @@ S("gp01-b15-gider-odemesi-temel", ["S-PG-1", "S-PG-3", "G1", "G2", "G3", "G4", "
     "mz/satirlar/770/bakiye": 1800000, "mz/satirlar/760/bakiye": 600000,
     # banka: −9.000 − 12.000 − 5.000 (RET'li ödemeler yazılmadı)
     "mz/satirlar/102.B1/bakiye": -2600000,
-    # Gelir Tablosu (M3): Faaliyet Giderleri (E) 760 + 770 = 24.000; dönem net 24.000 zarar
-    "gt/kalemler/E": 2400000, "gt/kalemler/DNK": -2400000,
+    # Gelir Tablosu (M3): Faaliyet Giderleri (E) 760 6.000 + 770 18.000 + Alacak Yaz AY1'in 770.90'ı 3.000 = 27.000; Borç Yaz BY1 602.90 2.000 gelir → dönem net 25.000 zarar
+    # (ELLE HESAP DÜZELTMESİ, ilk koşudan sonra: ilk elle hesapta kâhinin MEVCUT Alacak Yaz → 770.90 / Borç Yaz → 602.90 kuralı unutulmuştu (24.000 / −24.000); Gider Ödemesi kuralı değişmedi)
+    "gt/kalemler/E": 2700000, "gt/kalemler/DNK": -2500000,
     # RET: Müşteri (G9), çek (S-PG-4 = A), faturaya bağlı (G9), listede olmayan tür (S-PG-1 = A)
     "redler": ["GIDER_ODEMESI_MUSTERI", "GIDER_ODEMESI_EVRAK", "GIDER_ODEMESI_BAGLI", "GIDER_TURU_YOK"],
 }}, aciklama="Bakım 15 İ15-1 (Gider Ödemesi — YAPIM AŞAMASI): ortak örnek, S-PG-3 otomatik bölme, aynı gün Borç Yaz karşılığa dokunmaz, 760; RET'ler.")

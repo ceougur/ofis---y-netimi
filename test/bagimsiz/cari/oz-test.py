@@ -737,8 +737,8 @@ def main():
                 continue
             mo._onbellek, mt._onbellek = {}, {}
             to, tt = mo.tyk250(c), mt.tyk250(c)
-            if to["neden"] or tt["neden"] or tt.get("kesim") is None:
-                continue
+            if to["neden"] or tt["neden"] or tt.get("kesim") is None or any(x[1] == c and x[2].startswith("Y35") for x in mt.sus_dkm):
+                continue  # bakım 35: Y35-9 / Y35-10 (c) iki dünya SUS'u olan cari de (ör. kilitli dönemdeki POS tahsilatının > L iadesi)
             # > L bağların hedefleri ve tutarları (modelin durumundan, kuralından değil): faturaya bağlı tahsilat / evrak, iade (asıl fatura), kart tahsilatı (kartın bütün taksitleri)
             Lk = A[i_k]["tarih"]
             hedef_bag = defaultdict(int)
