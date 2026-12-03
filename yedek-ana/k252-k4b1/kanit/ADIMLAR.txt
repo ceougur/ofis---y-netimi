@@ -32,3 +32,11 @@
 16:55 k4b1-e2e-kural-farki-251-U çıkış 0 · [kanit] k4b1-e2e-kural-farki-251-U: GEÇTİ · çıkış 0 · 12/12 geçti, 0 başarısız, 0 iptal, 0 atlanan · son: # fail 0
 16:55 PARÇA EK-U bitti
 16:56 PARÇA MT-U başladı · yük 1.69 2.77 2.94
+16:58 NOT: EE-U (16:54) GEÇERSİZ — eski kopyada test/fixtures/kilit4b1-veri251.mjs yoktu (ERR_MODULE_NOT_FOUND); kosb-ek.sh ile yeniden koşulacak
+17:03 k4b1-mut-T-U çıkış 0 · [kanit] k4b1-mut-T-U: GEÇTİ · çıkış 0 · 9/9 geçti, 0 başarısız, 0 iptal, 0 atlanan · son: # fail 0
+17:03 PARÇA MT-U bitti
+17:04 PARÇA MR-U başladı · yük 3.51 3.79 3.40
+17:05 k4b1-mut-MNR-U çıkış 0 · [kanit] k4b1-mut-MNR-U: GEÇTİ · çıkış 0 · 14/14 geçti, 0 başarısız, 0 iptal, 0 atlanan · son: # fail 0
+17:05 PARÇA MR-U bitti
+17:05 BITTI T-U T-I TE-U TE-I KM-U KM-I E-U E-I EE-U EK-U MT-U MR-U
+17:05 PARÇA EE-U başladı · yük 3.74 3.85 3.45

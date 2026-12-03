@@ -1,22 +1,58 @@
-node:internal/modules/esm/resolve:275
-    throw new ERR_MODULE_NOT_FOUND(
-          ^
+(node:15906) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15906) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15906) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15906) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+2.5.1 verisi (S5): Fiş 2026-000001 2026-01-01 22300 TL · Fiş 2025-000001 2025-11-01 1100 TL, kilit 2026-03-31
+  ✓ ön koşul: kilit 2026-03-31, 2 düzeltme fişi
 
-Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/dev/shm/k4b1-eski/test/fixtures/kilit4b1-veri251.mjs' imported from /dev/shm/k4b1-yeni/test/e2e/senaryo-kilit4b1-252.mjs
-    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
-    at moduleResolve (node:internal/modules/esm/resolve:865:10)
-    at defaultResolve (node:internal/modules/esm/resolve:989:11)
-    at #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
-    at ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)
-    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)
-    at onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:680:36)
-    at TracingChannel.tracePromise (node:diagnostics_channel:350:14)
-    at ModuleLoader.import (node:internal/modules/esm/loader:679:21)
-    at defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31) {
-  code: 'ERR_MODULE_NOT_FOUND',
-  url: 'file:///dev/shm/k4b1-eski/test/fixtures/kilit4b1-veri251.mjs'
-}
+■ S5 Dönem Kilidi kartı: Kilidi Kaldır pasif; en erken 31.12.2025 (şimdiki kilitten önce)
+  ✓ Kilidi Kaldır pasif
+  kart: Kilidi Kaldır kullanılamıyor: Kural Farkı Düzeltme Fişleri kilitli dönemlerin Kural Değişikliği Farkını düzeltiyor: Fiş 2026-000001 (01.01.2026, 22.300,00 TL) 31.12.2025 ve öncesini ve Fiş 2025-000001 (01.11.2025, 1.100,00 TL) 31.10.2025 ve öncesini. Kilit kaldırılırsa fişlerin düzelttiği dönem yeniden donar ve aynı fark ikinci bir fişle yeniden düzeltilebilir; fark iki kez sayılır, defter tutmaz. Kilit, fişler yerinde kalarak en erken 31.12.2025 gününe geri alınabilir. Yapılacaklar: (1) Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 31.12.2025 yazıp Kilitle'yi seçin (fişin düzelttiği gün; fiş yerinde kalır). (2) Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş 2026-000001 için Ters Kaydet'i seçin (ters kayıt fişin kendi tarihiyle yazılır: 01.01.2026). (3) Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 31.10.2025 yazıp Kilitle'yi seçin (fişin düzelttiği gün; fiş yerinde kalır). (4) Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş 2025-000001 için Ters Kaydet'i seçin (ters kayıt fişin kendi tarihiyle yazılır: 01.11.2025). (5) Sonra Dönem Kilidi'nde Kilidi Kaldır'ı seçin; kilit yeniden konduğunda o dönemde fark hâlâ varsa program yeni düzeltme fişini önerir. Gidilecek yer: Yönetim › Sistem › Kural Farkı Düzeltme Fişi.
+  ✓ kart yazısı sunucunun iletisi
+  ✓ en erken 31.12.2025 (geri yönde)
 
-Node.js v22.23.4
+■ S5 Kural Farkı Düzeltme: F2'nin ipucu önce F1'i ters kaydettirir; ipucundaki ilk gün ekrandan okunur
+  ✓ Fiş 2026-000001: Ters Kaydet pasif (fiş kilitli dönemde)
+  Fiş 2026-000001 ipucu: Fiş kilitli dönemde (31.03.2026 ve öncesi kilitli); ters kayıt fişin kendi tarihiyle (01.01.2026) yazılır. Önce Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 31.12.2025 yazıp Kilitle'yi seçin.
+  ✗ Fiş 2026-000001: ekrandaki ipucu sunucunun alanı (istemci hesabı yok)
+  ✓ Fiş 2025-000001: Ters Kaydet pasif (fiş kilitli dönemde)
+  Fiş 2025-000001 ipucu: Fiş kilitli dönemde (31.03.2026 ve öncesi kilitli); ters kayıt fişin kendi tarihiyle (01.11.2025) yazılır. Önce Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 31.10.2025 yazıp Kilitle'yi seçin.
+  ✗ Fiş 2025-000001: ekrandaki ipucu sunucunun alanı (istemci hesabı yok)
+  ✗ F2 ipucu: önce Fiş 2026-000001 ters kaydedilmeli
+  ✗ F2 ipucunun ilk kilit günü 31.12.2025 (ekrandan: 2025-10-31)
+  ✓ listede F2'nin düzelttiği dönem
 
-[kanit] k4b1-ekran-eski-U: BAŞARISIZ (özet satırı tanınmadı) · çıkış 1 · özet yok · commit 273454f +1 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4
+■ S5 Adım 1: F2 ipucunun ilk günü (ekrandan) → Kilitle → KABUL
+  ✗ Kilitle 2025-10-31 KABUL — bildirim: Fiş 2026-000001 (01.01.2026, 22.300,00 TL) numaralı Kural Farkı Düzeltme Fişi kilitli dönemin (31.12.2025 ve öncesi) Kural Değişikliği Farkını düzeltiyor. Kilit 31.10.2025 gününe alınırsa fişin düzelt
+  ✗ veri tabanı: kilit 2026-03-31
+
+■ S5 Adım 2: F1 Ters Kaydet (etkin); F2'nin ipucu artık 31.10.2025
+  ✗ Fiş 2026-000001: Ters Kaydet etkin
+  ✗ beklenmeyen hata: locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible)').locator('[data-rule-diff-reverse="lv-6afadcd5-89ea-40eb-abda-00ea48c1e473"]')[22m
+[2m    - locator resolved to <button disabled type="button" data-date="2026-01-01" data-no="Fiş 2026-000001" class="hof-button hof-button-ghost hof-button-small" data-rule-diff-reverse="lv-6afadcd5-89ea-40eb-abda-00ea48c1e473" title="Fiş kilitli dönemde (31.03.2026 ve öncesi kilitli); ters kayıt fişin kendi tarihiyle (01.01.2026) yazılır. Önce Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 31.12.2025 yazıp Kilitle'yi seçin.">Ters Kaydet</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not enabled[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not enabled[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    58 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is not enabled[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+    at reverseFromScreen (/dev/shm/k4b1-yeni/test/e2e/senaryo-kilit4b1-252.mjs:156:16)
+    at async file:///dev/shm/k4b1-yeni/test/e2e/senaryo-kilit4b1-252.mjs:222:5
+    at async step (/dev/shm/k4b1-yeni/test/e2e/senaryo-kilit4b1-252.mjs:60:5)
+    at async file:///dev/shm/k4b1-yeni/test/e2e/senaryo-kilit4b1-252.mjs:220:3
+
+■ S5 Adım 3: Kilitle 31.10.2025 → KABUL → F2 Ters Kaydet (etkin; pasif ve etkin hâli aynı görünüm — ders 57)
