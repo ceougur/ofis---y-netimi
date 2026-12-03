@@ -61,7 +61,10 @@ describe("D4a TUR 4 — kapı (süzgeçli) türetme devirli dosyada süzgeçsizl
     assert.ok(n("SELECT COUNT(*) AS n FROM plans WHERE devir_run <> ''") > 0, "devir kartı");
     assert.ok(n("SELECT COUNT(*) AS n FROM cheque_events WHERE devir_run <> '' AND kind = 'devir'") > 0, "devir evrak olayı");
     assert.ok(n("SELECT COUNT(*) AS n FROM account_entries WHERE devir_run <> ''") > 0, "devir cari satırı");
-    assert.ok(n(`SELECT COUNT(*) AS n FROM cheque_collections k JOIN cheque_events ev ON ev.cheque_id = k.cheque_id AND ev.devir_run <> '' AND ev.kind = 'devir' WHERE k.given_date <= '${K}'`) > 0, "K'de bankada devir evrakının tahsil kaydı");
+    // 2.5.2 D4a TUR 5 (İş 4; BM-D4A4-1 (2) = (a) — BEKLENTİ BİLEREK DEĞİŞTİ): K'de bankada tahsildeki evrağın verilme kaydı yeni yılda devrin gününe (K+1) taşınır, başlığı devrin yazdığı
+    // "Bankaya Tahsile Ver" (fin_events.origin 'devir'); önceden yeni yılda ≤K tarihiyle kalıyordu (Ana Defter onu devrin gününe türetiyordu — süzgeçli kurulum bu testin konusu, AYNEN).
+    const KN = new Date(Date.parse(`${K}T00:00:00Z`) + 864e5).toISOString().slice(0, 10);
+    assert.ok(n(`SELECT COUNT(*) AS n FROM cheque_collections k JOIN cheque_events ev ON ev.cheque_id = k.cheque_id AND ev.devir_run <> '' AND ev.kind = 'devir' JOIN fin_events f ON f.id = k.event_id AND f.origin = 'devir' AND f.devir_run <> '' WHERE k.given_date = '${KN}'`) > 0, "K'de bankada devir evrakının tahsil kaydı (yeni yılda devrin gününde, devir başlığıyla)");
   });
 
   const cases = () => {
