@@ -61,6 +61,8 @@ export const APPLY_RULES = Object.freeze({
   trash: { arsiv: "aynen", yeniYil: "aynen" }, cheques: { arsiv: "evrak", yeniYil: "acik-kalir" }, cheque_events: { arsiv: "evrak", yeniYil: "acik-kalir" },
   cheque_collections: { arsiv: "evrak", yeniYil: "acik-kalir" }, doubtful_receivables: { arsiv: "supheli", yeniYil: "acik-kalir" }, doubtful_provisions: { arsiv: "supheli", yeniYil: "acik-kalir" },
   plans: { arsiv: "kart", yeniYil: "alan" }, plan_items: { arsiv: "kart", yeniYil: "aynen" },
+  // 2.5.2 D4a tur 2 (göç 58 / 59): KDV açılışı ≤K / >K budanır (yeni yılda açılış); arşiv başvurusu iki dosyada aynen (yeni yıla bu devrin satırları eklenir).
+  vat_openings: { arsiv: "budanir", yeniYil: "budanir" }, archive_refs: { arsiv: "aynen", yeniYil: "aynen" },
 });
 
 /**
@@ -205,7 +207,7 @@ export function pruneArchive(store, K) {
       K, K,
     ));
   }
-  for (const table of ["payments", "cash_entries", "account_entries", "stock_moves", "plan_entries", "fin_events", "vat_offsets", "invoice_offsets"]) del(table, `DELETE FROM ${table} WHERE date > ?`, K);
+  for (const table of ["payments", "cash_entries", "account_entries", "stock_moves", "plan_entries", "fin_events", "vat_offsets", "invoice_offsets", "vat_openings"]) del(table, `DELETE FROM ${table} WHERE date > ?`, K);
   del("plan_imports", "DELETE FROM plan_imports WHERE substr(created_at, 1, 10) > ?", K);
   if (has(store, "ledger_vouchers")) {
     const pruned = pruneVouchersThrough(store, K, { keep: "through" });
@@ -325,7 +327,7 @@ export function pruneNewYear(store, K, plan) {
   del("invoice_lines", "DELETE FROM invoice_lines WHERE invoice_id IN (SELECT id FROM invoices WHERE issue_date <= ?)", K);
   del("invoices", "DELETE FROM invoices WHERE issue_date <= ?", K);
   del("bank_lines", "DELETE FROM bank_lines WHERE event_id IN (SELECT id FROM fin_events WHERE date <= ?)", K);
-  for (const table of ["payments", "cash_entries", "account_entries", "stock_moves", "plan_entries", "fin_events", "vat_offsets", "invoice_offsets"]) del(table, `DELETE FROM ${table} WHERE date <= ?`, K);
+  for (const table of ["payments", "cash_entries", "account_entries", "stock_moves", "plan_entries", "fin_events", "vat_offsets", "invoice_offsets", "vat_openings"]) del(table, `DELETE FROM ${table} WHERE date <= ?`, K);
   del("plan_imports", "DELETE FROM plan_imports WHERE substr(created_at, 1, 10) <= ?", K);
   if (has(store, "ledger_vouchers")) {
     const pruned = pruneVouchersThrough(store, K, { keep: "after" });
@@ -479,9 +481,25 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
     }
     const value = link.tur === "acik-kalem" ? link.yeniHedef : "";
     if (changes(store.run(`UPDATE ${link.tablo} SET ${link.alan} = ? WHERE id = ?`, value, link.satir))) written.bag += 1;
-    if (link.tur !== "acik-kalem") archiveRefs.push({ tablo: link.tablo, satir: link.satir, alan: link.alan, arsiv: link.arsiv || null });
+    if (link.tur !== "acik-kalem") archiveRefs.push({ tablo: link.tablo, satir: link.satir, alan: link.alan, arsiv: link.arsiv || null, eskiHedef: link.eskiHedef || "" });
   }
-  for (const [tur, list] of [["vergi", ny.vergi], ["diger-alt-defter", ny.digerAltDefter], ["sablon", ny.sablonlar], ["mahsup-ayirimi", ny.mahsupAyirmalari]]) {
+  // 9b. G-4 (göç 59): kapanmış ≤K belgeye yönelen bağın arşivdeki karşılığı — bağ boşaltıldı, başvuru kalır (B1: bağ sessizce kopmaz).
+  if (archiveRefs.length && has(store, "archive_refs")) {
+    const insertRef = store.db.prepare("INSERT OR REPLACE INTO archive_refs (id, devir_run, src_table, src_id, field, year, doc_no, doc_date, archive_id, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+    for (const ref of archiveRefs) {
+      insertRef.run(`${runId}:${ref.tablo}:${ref.satir}:${ref.alan}`, runId, ref.tablo, ref.satir, ref.alan, String(ref.arsiv?.yil || K.slice(0, 4)), String(ref.arsiv?.no || ""), String(ref.arsiv?.tarih || ""), String(ref.eskiHedef || ""), at);
+      written.arsivBasvurusu = (written.arsivBasvurusu || 0) + 1;
+    }
+  }
+  // 9c. G-3 (göç 58): vergi açılışı hesap × dönem (KDV Özeti / Ocak mahsubu dönem kırılımını buradan okur; defter maddesi routes/ledger.mjs rows — açılış sınıfı, karşı 519).
+  if ((ny.vergi || []).length && has(store, "vat_openings")) {
+    const insertVat = store.db.prepare("INSERT INTO vat_openings (id, account, period, minor, date, devir_run, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)");
+    for (const row of ny.vergi) {
+      insertVat.run(row.kimlik, String(row.hesap), String(row.donem || ""), Number(row.minor) || 0, row.tarih || next, runId, dayStart);
+      written.vergi = (written.vergi || 0) + 1;
+    }
+  }
+  for (const [tur, list] of [["vergi", has(store, "vat_openings") ? [] : ny.vergi], ["diger-alt-defter", ny.digerAltDefter], ["sablon", ny.sablonlar], ["mahsup-ayirimi", ny.mahsupAyirmalari]]) {
     // 2.5.2 D4b tur 2: tutar da (kuruş, mutlak toplam) — takas şartı (routes/devir.mjs unwrittenMoney) ve iletisi.
     if (list?.length) skipped.push({ tur, adet: list.length, minor: list.reduce((sum, row) => sum + Math.abs(Number(row.minor ?? row.tutarMinor) || 0), 0), neden: tur === "vergi" ? "goc-g3" : "tur-2" });
   }
@@ -630,7 +648,7 @@ export function measureInvariants({ K, plan, live, arsiv, yeniYil, writtenRows =
     if (rule.arsiv === "aynen" && table !== "audit_events" && a?.toplam !== was.toplam) countProblems.push({ tablo: table, dosya: "arsiv", beklenen: was.toplam, bulunan: a?.toplam });
     if (rule.arsiv === "bosaltilir" && a?.toplam !== 0) countProblems.push({ tablo: table, dosya: "arsiv", beklenen: 0, bulunan: a?.toplam });
     if (rule.arsiv === "budanir" && !table.startsWith("ledger_vouchers") && table !== "ledger_voucher_lines" && a?.toplam !== was.kOncesi) countProblems.push({ tablo: table, dosya: "arsiv", beklenen: was.kOncesi, bulunan: a?.toplam });
-    if (rule.yeniYil === "aynen" && !["audit_events", "settings"].includes(table) && y?.toplam !== was.toplam) countProblems.push({ tablo: table, dosya: "yeni-yil", beklenen: was.toplam, bulunan: y?.toplam });
+    if (rule.yeniYil === "aynen" && !["audit_events", "settings", "archive_refs"].includes(table) && y?.toplam !== was.toplam) countProblems.push({ tablo: table, dosya: "yeni-yil", beklenen: was.toplam, bulunan: y?.toplam });
     if (rule.yeniYil === "budanir" && y?.toplam !== was.kSonrasi + written) countProblems.push({ tablo: table, dosya: "yeni-yil", beklenen: was.kSonrasi + written, bulunan: y?.toplam });
   }
   push("tablo-sayilari", "Tablo Sayıları (Arşiv ≤K + Yeni Yıl >K = Devir Öncesi; Dokunulmazlar Aynı)", "iki-dosya", true, countProblems.length === 0, countProblems.length ? { tablolar: countProblems } : null);

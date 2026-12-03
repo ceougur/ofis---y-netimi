@@ -228,14 +228,24 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
       // gibi: madde yok). Kartın tek açılış satırı (devir plan_entries — ≤K tahsilatların toplamı) net satırın içindedir → maddesiz. Devir tabanında ve öncesinde kapatılmış kartın
       // kapanış maddesi (689 — eski kural) de ≤K kaynaklıdır → üretilmez (arşivde). K'den SONRA kapatılan / tahsil edilen kartın maddeleri AYNEN. Devirsiz dosyada küme boş.
       if (hasColumn("plans", "devir_run") && (out.plans.length || out.planEntries.length)) {
-        const devirPlans = devirIdsOf("plans");
+        const devirPlans = new Map(store.all("SELECT p.id, p.devir_open_minor AS openMinor, COALESCE((SELECT MIN(e.date) FROM plan_entries e WHERE e.plan_id = p.id AND e.devir_run <> ''), '') AS devirDate FROM plans p WHERE p.devir_run <> ''").map(row => [row.id, row]));
         const base = devirPlans.size ? period?.devirBase?.() || "" : "";
         if (devirPlans.size) {
           for (const plan of out.plans) {
-            if (!devirPlans.has(plan.id)) continue;
-            plan.coversBalance = 1;
+            const devir = devirPlans.get(plan.id);
+            if (!devir) continue;
             plan.devirCard = 1;
             if (plan.status === "closed" && base && String(plan.closedOn || "") <= base) plan.status = "active";
+            if (plan.party || plan.coversBalance) {
+              plan.coversBalance = 1;
+              continue;
+            }
+            // Carisiz kart (127; cari boyutu plan:<kart>): kartın kendisi alt defterdir — K kalanı (göç 57 devir_open_minor) devrin gününde TEK açılış maddesi B 127 / A 519
+            // (journal()'ın yüklenen kart kuralı: T − P; P = T − K kalanı). Açılış tahsilatı maddesiz (aşağıda süzülür); K sonrası tahsilatlar AYNEN.
+            plan.importId = plan.importId || `devir:${plan.id}`;
+            plan.pinnedOld = 0;
+            plan.openingPaid = roundMoney((Number(plan.total) || 0) - (Number(devir.openMinor) || 0) / 100);
+            if (devir.devirDate) plan.date = devir.devirDate;
           }
         }
         if (hasColumn("plan_entries", "devir_run") && out.planEntries.length) {
@@ -384,6 +394,22 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
     // düşer (integrity-scope FULL_TABLES). Alt defter hesabına (beklenen bakiyesi olan her hesap: cari kontrol hesapları dahil) fiş yazılmaz — Ç2 tur 1: fiş denetiminde
     // 400 (aşağıda subledgerAccounts); kapı ikinci katman (C2-FIS-DEFTERI-TASARIM.md §11).
     if (!filter) out.vouchers = voucherJournalRows(store);
+    // 2.5.2 D4a tur 2 (G-3, göç 58): devrin vergi açılışı (190 / 191 / 193 / 360 / 391) — devir ve dönem başına bir açılış maddesi (fiş sınıfı 'opening'), karşı 519. Kimlik dönemi taşır:
+    // `devir-vat:<devir>:<dönem | ->` (routes/tax.mjs figureTable KDV Özeti / mahsup dönem kırılımını buradan okur). Fiş defterine YAZILMAZ (alt defter hesabı — K6); süzgeçli kurulumda yok
+    // (fiş defteri gibi: yazımı yalnız devir uygulayıcısı yapar).
+    if (!filter && has("vat_openings")) {
+      const groups = new Map();
+      for (const row of store.all("SELECT id, rowid AS seq, account, period, minor, date, devir_run AS run FROM vat_openings ORDER BY date, rowid")) {
+        const key = `devir-vat:${row.run}:${row.period || "-"}`;
+        if (!groups.has(key)) groups.set(key, { id: key, seq: FREE_SEQ + Number(row.seq), date: row.date, cls: "opening", label: "Devir Açılışı", text: `Devir · KDV açılışı${row.period ? ` (${row.period})` : ""}`, lines: [] });
+        const minor = Number(row.minor) || 0;
+        const group = groups.get(key);
+        group.lines.push({ account: String(row.account), sub: "", party: "", debit: minor > 0 ? minor : 0, credit: minor < 0 ? -minor : 0 });
+        const net = minor;
+        group.lines.push({ account: "519", sub: "", party: "", debit: net < 0 ? -net : 0, credit: net > 0 ? net : 0 });
+      }
+      if (groups.size) out.vouchers = [...(out.vouchers || []), ...groups.values()];
+    }
     // 2.5.0 Ç7b tur 2c (KURAL GEÇİŞ GÜNÜ; lib/ledger-rule-shift.mjs): KG-3 / KG-8 / F-08'in eski ↔ yeni yönü — süzgeçli kurulumda da aynı (tek tanım; iki küçük sorgu).
     out.ruleShift = ruleShiftOf(store);
     return out;
@@ -492,6 +518,14 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
       out[360] = roundMoney(sums.v360 / 100);
       out[193] = roundMoney(sums.v193 / 100);
     }
+    // 2.5.2 D4a tur 2 (G-3, göç 58): devrin vergi açılışı vergi alt defterinin parçasıdır (faturalar ≤K budandı) — hesabın beklenenine katılır; 190 satırı yalnız açılışı varsa açılır.
+    if (has("vat_openings")) {
+      for (const row of store.all("SELECT account, COALESCE(SUM(minor), 0) AS n FROM vat_openings GROUP BY account")) {
+        const minor = Number(row.n) || 0;
+        if (!minor && !(row.account in out)) continue;
+        out[row.account] = roundMoney((Number(out[row.account]) || 0) + minor / 100);
+      }
+    }
     // 2.4.3 MM3 — Vergi Ödemesi ve KDV Mahsup Fişi (ikinci yükleyici: kendi tablolarından SQL; yevmiye general-ledger'ın kuralıyla). 360: bankadan
     // ödenen vergi (Banka Fişi satırı, ters kaydı dahil) + Kasa'dan ödenen vergi (cash_entries.tax_json) borç; etkin mahsubun ödenecek KDV'si alacak.
     // 391 / 191: etkin mahsubun ayı kapatan tutarları; 190 (yalnız mahsup kullanılmışsa satır açılır): yeni devreden − kullanılan devreden.
@@ -507,7 +541,7 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
       const v = store.get("SELECT COALESCE(SUM(out_minor), 0) AS o, COALESCE(SUM(in_minor), 0) AS i, COALESCE(SUM(carry_out_minor - carry_in_minor), 0) AS c, COALESCE(SUM(payable_minor), 0) AS p FROM vat_offsets WHERE status = 'active'");
       out[391] = roundMoney((out[391] || 0) + v.o / 100);
       out[191] = roundMoney((out[191] || 0) - v.i / 100);
-      out[190] = roundMoney(v.c / 100);
+      out[190] = roundMoney((Number(out[190]) || 0) + v.c / 100);
       out[360] = roundMoney((out[360] || 0) - v.p / 100);
     }
     // Banka Fişi'nin stopaj satırı (faizden kesilen; §3.11): 193'e eklenir.
