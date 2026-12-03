@@ -101,6 +101,12 @@ export const EXCEPTIONS = new Map([
   ["vat_openings.minor", "D4a TUR 4 — KDV devir açılışı (göç 58): yalnız devir uygulayıcısı yazar"],
   ["vat_openings.date", "D4a TUR 4 — KDV devir açılışı (göç 58): yalnız devir uygulayıcısı yazar"],
   ["vat_openings.devir_run", "D4a TUR 4 — KDV devir açılışı (göç 58): yalnız devir uygulayıcısı yazar"],
+  // 2.5.2 D4a TUR 5 (İş 2 — 2b) — BİLEREK DEĞİŞTİ: türetme (lib/doubtful-gl.mjs ve lib/bank/doubtful.mjs SQL ikizi) devirle gelen şüpheli kaydın devir alanlarını okur (devrin gününde
+  // "Şüpheli Alacak Devir Açılışı" / "Karşılık Devir Açılışı"). Gerekçe D4a TUR 4'ünkiyle AYNI: üç sütunu YALNIZ devir uygulayıcısı yazar (apply.mjs markDoubtful; kaynak taraması
+  // devir-d4a4-kilit-istisna — düzenli ifadesi bu turda devir_provision_minor'ı da kapsar); kullanıcı yolu bu sütunlara dokunmaz.
+  ["doubtful_receivables.devir_run", "D4a TUR 5 — devirle gelen şüpheli kaydın izi: yalnız devir uygulayıcısı yazar (kaynak taraması devir-d4a4-kilit-istisna)"],
+  ["doubtful_receivables.devir_open_minor", "D4a TUR 5 — devirle gelen şüpheli kaydın K'deki açık tutarı: yalnız devir uygulayıcısı yazar (kaynak taraması devir-d4a4-kilit-istisna)"],
+  ["doubtful_receivables.devir_provision_minor", "D4a TUR 5 — devirle gelen şüpheli kaydın K'deki karşılığı: yalnız devir uygulayıcısı yazar (kaynak taraması devir-d4a4-kilit-istisna)"],
   // 2.5.0 Ç7b tur 2d — BEKLENTİ BİLEREK DEĞİŞTİ (tur 2c kararı (2), BAŞ MİMAR KARARI 19.11 06:39; C7B-FATURA-TASARIM §14.6): mahsubun kural sürümü (vat_offsets.rule_version) artık KİLİT
   // İZİNDE (lib/integrity.mjs vat_offsets_rule_lock, since 2.5.2) — tur 2c'nin istisnası kaldırıldı. Geçiş günü ayarı (settings 'ledger.ruleShiftThrough') da izde (rule_shift_lock);
   // settings.value satırı (yukarıda) Ç7a KG-6'nın Banka Ayarları değeri için kalır.

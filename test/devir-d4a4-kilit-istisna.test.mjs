@@ -30,7 +30,8 @@ function writesOf(text) {
   for (const match of text.matchAll(WRITE)) out.push({ verb: match[1].split(/\s+/)[0].toUpperCase(), table: match[2], body: match[3] });
   return out;
 }
-const DEVIR_COLUMNS = /\b(devir_run|devir_open_minor)\b/;
+// 2.5.2 D4a TUR 5 (2b): şüpheli kaydın devir karşılığı da (doubtful_receivables.devir_provision_minor) — türetme okur, yalnız devir uygulayıcısı yazar.
+const DEVIR_COLUMNS = /\b(devir_run|devir_open_minor|devir_provision_minor)\b/;
 const ALLOWED = file => rel(file).startsWith("server/lib/devir/") || rel(file) === "server/lib/migrations.mjs";
 
 describe("D4a TUR 4 — devir sütunlarının kilit izi / veri damgası istisnasının gerekçesi (kaynak taraması)", () => {
@@ -38,6 +39,7 @@ describe("D4a TUR 4 — devir sütunlarının kilit izi / veri damgası istisnas
     const apply = writesOf(readFileSync(path.join(SERVER, "lib", "devir", "apply.mjs"), "utf8"));
     assert.ok(apply.some(w => w.verb === "UPDATE" && w.table === "plans" && /devir_open_minor/.test(w.body)), "apply.mjs: UPDATE plans SET devir_run, devir_open_minor");
     assert.ok(apply.some(w => w.verb === "INSERT" && w.table === "vat_openings"), "apply.mjs: INSERT INTO vat_openings");
+    assert.ok(apply.some(w => w.verb === "UPDATE" && w.table === "doubtful_receivables" && /devir_provision_minor/.test(w.body)), "apply.mjs: UPDATE doubtful_receivables SET devir_run, devir_open_minor, devir_provision_minor");
     assert.ok(apply.some(w => w.verb === "INSERT" && w.table === "cheque_events" && /to_status/.test(w.body) && DEVIR_COLUMNS.test(w.body)), "apply.mjs: devir olayı");
     const cheques = writesOf(readFileSync(path.join(SERVER, "routes", "cheques.mjs"), "utf8"));
     assert.ok(cheques.some(w => w.verb === "INSERT" && w.table === "cheque_events" && /to_status/.test(w.body)), "cheques.mjs: olay eklemesi to_status'u yazar");
