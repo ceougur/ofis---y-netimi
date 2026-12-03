@@ -20,3 +20,44 @@ SÜREN KOŞU: (yok — her koşu bitince bu satır güncellenir)
 | NB-10 | GÖ adımı sonraki adımların kimliğini kaydırır | GÖ adımı gönderilmediği için `ids.hareket[<gö>]` YOK; ona dayanan adım (sil / düzelt / geri yükle / `:k`) da GÖ işaretlenir (zincir) — "okuma hatası" ya da yanlış hareketi silme olmaz |
 | NB-11 | Muhasebe: yeni olay türü sürücüde atlanır ya da düz ödeme gönderilir | `odeme {gider_odemesi}`, `duzenle`, `karsiligini_yaz` olay türleri ayrı durumla ("bekleyen", kimlik `GÖ …`) yazılır; öz denetim bozması "yeni olay türü atlanır" kırmızı vermeli |
 | NB-12 | Muhasebe: `POS_IADE_ASIMI` reddi programın başka bir 409'uyla AYNI sayılır | ikisi de ret olduğunda kâhin kodu `POS_IADE_ASIMI` ise program kodu `pos-refund-exceeds` olmalı; değilse KOD_FARKLI (kırmızı); bozma "eşleme bozulur" kırmızı vermeli |
+
+## 1. EŞLEME TABLOSU (koddan ÖNCE yazıldı)
+
+Kaynaklar: cari kâhini KARARLAR §47 (Y35-1 … Y35-15, SÜRÜCÜ İÇİN), muhasebe kâhini README bakım 15 (İ15-1 … İ15-9, SÜRÜCÜ İÇİN); programın uçları `server/routes/accounts.mjs`, `server/routes/bank-pos.mjs`, `server/lib/bank/pos.mjs`, `server/lib/period.mjs` (OKUNDU, DEĞİŞTİRİLMEDİ).
+
+### 1.1 Cari koşucu (`test/bagimsiz/cari/kos.mjs`)
+
+| Kâhin dili / çıktı | Program ucu / yanıt alanı | Not |
+|---|---|---|
+| `tahsilat {…, yol: "pos"}` (Y35-10 (a)) | `POST /api/workspace/accounts/:id/entries {kind: "in", method: "card", posId}` — cari kartındaki Tahsilat formu, yol POS | POS terminali senaryoda ilk POS tahsilatında BİR KEZ kurulur: `POST /api/workspace/bank/accounts` (banka hesabı) + `POST /api/workspace/bank/pos` (terminal; muhasebe sürücüsünün `posAc` gövdesi). Tek etkin POS. Kasa'ya girmez (kâhin mizan denetlemez — Y35-10 (a)) |
+| `tahsilat_iade {id, tahsilat, tutar, tarih}` (Y35-10 (a)) | POS İşlemleri › İade: satış `GET /api/workspace/bank/pos/sales?row=account_entries:<tahsilatın hareket kimliği>` → `POST /api/workspace/bank/pos/sales/:id/refund {amount, date, note: <adım id>}` (istemci `hof-bank-pos.js` İade penceresiyle aynı gövde) | satış bulunamazsa adım "hata" + okuma hatası (başarı sayılmaz) |
+| RET neden "S-SUR-1" (Y35-10 (b), aşan iade) | 409 `code: "pos-refund-exceeds"` (`writeRefund`) → `adim:<id>:neden` = "S-SUR-1" | neden YALNIZ `code` alanından; başka kod → "kod:<kod>"; kabul → "yok" |
+| `adim:<id>:neden` — hareket silme / düzeltme, fatura düzenleme, taksit kartı silme (BM-252-YA-1 / -2; d69 b12e, d73 e2e / e3s / e4e / e7s) | 409 `code: "doubtful-writeoff-balance"` → "S-DKM2-2" (bugün yalnız `fatura_iptal` / `iade`'de yazılıyordu; aynı yardımcı bu dört adıma da) | metin değil kod (NB-4) |
+| `adim:<id>:neden` — Mahsup Et "S-KSEML-1" (d71 mm, d74 n1m / n3m / n4m1 / n5m1 / n7m) | 409, `code` YOK (yalnız ileti "Mahsup tutarı … aşamaz") | **ÖLÇÜLEMEDİ — BAŞ MİMAR KARARI GEREKİYOR**: program kodu yok; ileti metnine bağlanmak NB-4'e aykırı. Koşucu "kod:yok" yazar; kayıtlar 'eşleme' paketinde KALIR |
+| `odeme {…, gider: true, giderTuru?}` (Y35-1 … Y35-4) | program özelliği yok — Gider Ödemesi (GÖ) | programa GÖNDERİLMEZ; `adim:<id>:durum` = "program özelliği yok — Gider Ödemesi (GÖ)"; senaryonun ilk GÖ adımından SONRAKİ her fark 'Gider Ödemesi (GÖ)' paketi |
+| `odeme_duzenle {…}` (Y35-5) | program özelliği yok — Gider Ödemesi (GÖ) | aynı |
+| `karsiligini_yaz {…}` (Y35-6) ve çıktıları `adim:<id>:yazilan`, `adim:<id>:yazilamayan:<ödeme>` | program özelliği yok — Gider Ödemesi (GÖ) | aynı |
+| `hareket_sil` / `hareket_duzenle` / `hareket_geri_yukle` hedefi `<ödeme>:k` ya da GÖ ödemesi (Y35-4) | program özelliği yok — Gider Ödemesi (GÖ) | hedef programda yok (GÖ adımı gönderilmedi) — zincir (NB-10) |
+| RET nedenleri "G5", "G9", "G11", "S-PG-1" | program özelliği yok — Gider Ödemesi (GÖ) | yalnız GÖ adımlarında |
+| Etiket "Verilen Avans (Karşılığı Girilmedi)" (Y35-7; takvim / Vade Takip `hareket:<ödeme>.label`) | programda yok (etiket bugün "Tahsil Edilecek Borç") | 'Gider Ödemesi (GÖ)' paketi (G8 etiket GÖ'nün parçası); tutar / gün / durum AYNI kalmalı (değişirse fark GÖ DEĞİL) |
+| SK-63: `adim:<id>:olusan / tasinanAdet / tasinanTutar / kapsanan / atlanan` (Y35-11, d72 xta) | (karşılaştırılmaz) | kâhin YAZMIYOR → koşucu zaten yalnız kâhinin denetimlerini karşılaştırır; listedeki 3 kayıt KAPANIR |
+| Y35-12 S-K3-2 = A (d78) | bugünkü kilit davranışı | A = bugünkü davranış: program = kâhin beklenir; fark olursa ders 6 |
+| Y35-13 S-KLDK-2 = A (d71 KIK kartı, d79) | programda yok (kilit 4b-2'de kodlanacak) | paket 'KİLİT TUR 4b-2: S-KLDK-2'; d80 kâhin SUSAR |
+| d75 'Kilit paketi' (S-K3-1 sınıfı) | programda yok (kilit 4b-2) | BM-K4B-0: paket adı 'KİLİT TUR 4b-2: S-K3-1' (elle etiket — raporda tek tek) |
+| `cari_ac {tur: "diger"}` | program türü `other` VAR; koşucu bugün `tedarikci` dışını `customer` gönderiyor | **DEĞİŞTİRİLMEDİ — BAŞ MİMAR KARARI GEREKİYOR** (bakım 31'den açık; d63 Ödeme Hatırlatma "kime" senaryosunu değiştirir — d01–d75 sayıları aynı kalmalı kuralı; GÖ senaryolarında `diger` cariler yalnız GÖ adımlarının carisi, GÖ'den sonraki her fark zaten GÖ paketi) |
+
+### 1.2 Muhasebe sürücüsü (`test/bagimsiz/muhasebe-surucu/**`)
+
+| Kâhin olayı / rapor / kod | Program ucu | Sınıf |
+|---|---|---|
+| `pos_iade` | (VAR — değişmedi) `GET /bank/pos/sales?row=…` + `POST /bank/pos/sales/:id/refund` | AYNI beklenir |
+| Red `POS_IADE_ASIMI` (İ15-9) | 409 `pos-refund-exceeds` | ikisi de ret + kâhin kodu `POS_IADE_ASIMI` → program kodu `pos-refund-exceeds` olmalı; değilse KOD_FARKLI (kırmızı) — YENİ kod denetimi |
+| `odeme {gider_odemesi: true, gider_adi?}` (İ15-1) | program özelliği yok | `uygulanmadi` → U 'Gider Ödemesi (GÖ)' (programa GÖNDERİLMEZ; iki model de uygulamaz — aynı hizada) |
+| `duzenle {kaynak: <GÖ ödemesi> | degisiklik.gider_odemesi}`, `sil` / `geri_yukle` kaynağı GÖ ödemesi | program özelliği yok | U 'Gider Ödemesi (GÖ)' |
+| `karsiligini_yaz {ad, odemeler, gider_adi?}` → `raporlar[ad]` | program özelliği yok | U 'Gider Ödemesi (GÖ)' |
+| Red `GIDER_TURU_YOK`, `GIDER_ODEMESI_MUSTERI`, `GIDER_ODEMESI_EVRAK`, `GIDER_ODEMESI_BAGLI` | program özelliği yok | GÖ olayı uygulanmadığı için red karşılaştırmasına girmez (U) |
+| Devir raporu `bilgi: [{kod: "KARSILIGI_GIRILMEMIS_AVANS", …}]` (İ15-2) | ön izlemede karşılığı yok | U 'Gider Ödemesi (GÖ)' |
+| `KILIDI_AC_DUZELTME_FISI` anlam değişikliği (İ15-4, S-KLDK-1 = A) | program bugün koşulsuz reddediyor | U 'KİLİT TUR 4b-2: S-KLDK-1' (s157, s148a / s148b) |
+| S-KLDK-2 = A kilitten sonra bağlı iade (İ15-6; s158, s162) | programda yok | U 'KİLİT TUR 4b-2: S-KLDK-2' |
+| S-K3-1 = A Mahsup Et kilitten sonra (İ15-7; s159) | programda yok | U 'KİLİT TUR 4b-2: S-K3-1' |
+| S-K3-2 = A / S19 A (İ15-8; s160) | bugünkü davranış | AYNI beklenir |
