@@ -1,0 +1,46 @@
+kod /dev/shm/sa-kl · veri /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-kl3/olcum/yveri · yük (başta) 0.47 0.83 1.30
+açılış 22200 ms
+veri: 1484 cari, 102295 cari satırı, 34026 fatura, 13992 kart, 11554 Kasa satırı, 3710 kayıt tahsilatı; en kalabalık cari 129 satır
+dönem kilidi: ''
+açılış sonrası kapı sayacı: {} · son run bölümleri (en büyük 8): [["plans",11318],["ledger",2114],["links",944],["accounts",605],["bank",591],["cents",449],["cheques",303],["stock",291]]
+Borç Yaz #1 (cari account-c76d48dd-a0bb-4137-9a77-3805e2d9ac66~1): durum 200 · toplam 297.1 ms · olay döngüsü en çok 292.8 ms · lastTx {"marksMs":0.1,"guardMs":9,"moneyMs":0.4} · kapı yolu scoped · kapı 8.6 ms (run 0, kilit 0) · tablolar ["account_entries"]
+    bölümler (en büyük 10): scoped=7.3 s.party=6.2 s.rows=0.3 s.bank=0.3 s.lock=0.2 s.links=0.1 s.scope=0.1
+    kapsam: {"parties":1,"plans":0,"cheques":0,"invoices":0,"items":0,"money":0,"events":0,"heavyParties":0,"built":116}
+nakit tahsilat #1 (en kalabalık cari account-d002cfb7-3833-49e3-bf65-2efc30940e4f): durum 200 · toplam 797.7 ms · olay döngüsü en çok 788.5 ms · lastTx {"marksMs":0.1,"guardMs":19.2,"moneyMs":0.2} · kapı yolu scoped · kapı 15.6 ms (run 0, kilit 0) · tablolar ["fin_events","account_entries"]
+    bölümler (en büyük 10): scoped=15.2 s.party=5.9 s.bank=4.6 s.money=3.8 s.rows=0.4 s.scope=0.2 s.links=0.1 s.lock=0
+    kapsam: {"parties":1,"plans":0,"cheques":0,"invoices":0,"items":0,"money":1,"events":1,"heavyParties":0,"built":131}
+Borç Yaz #2 (cari account-c76d48dd-a0bb-4137-9a77-3805e2d9ac66~1): durum 200 · toplam 558.2 ms · olay döngüsü en çok 555.7 ms · lastTx {"marksMs":0,"guardMs":5.8,"moneyMs":0.1} · kapı yolu scoped · kapı 5.8 ms (run 0, kilit 0) · tablolar ["account_entries"]
+    bölümler (en büyük 10): scoped=5.6 s.party=4.7 s.rows=0.5 s.bank=0.3 s.links=0 s.lock=0 s.scope=0
+    kapsam: {"parties":1,"plans":0,"cheques":0,"invoices":0,"items":0,"money":0,"events":0,"heavyParties":0,"built":117}
+nakit tahsilat #2 (en kalabalık cari account-d002cfb7-3833-49e3-bf65-2efc30940e4f): durum 200 · toplam 607.5 ms · olay döngüsü en çok 0 ms · lastTx {"marksMs":0.1,"guardMs":7.9,"moneyMs":0.1} · kapı yolu scoped · kapı 7.8 ms (run 0, kilit 0) · tablolar ["fin_events","account_entries"]
+    bölümler (en büyük 10): scoped=7.6 s.party=3.7 s.bank=2 s.money=1.4 s.rows=0.3 s.scope=0.1 s.links=0 s.lock=0
+    kapsam: {"parties":1,"plans":0,"cheques":0,"invoices":0,"items":0,"money":1,"events":1,"heavyParties":0,"built":132}
+Borç Yaz #3 (cari account-c76d48dd-a0bb-4137-9a77-3805e2d9ac66~1): durum 200 · toplam 321.6 ms · olay döngüsü en çok 0 ms · lastTx {"marksMs":0.1,"guardMs":6.9,"moneyMs":0.1} · kapı yolu scoped · kapı 6.8 ms (run 0, kilit 0) · tablolar ["account_entries"]
+    bölümler (en büyük 10): scoped=6.6 s.party=6 s.bank=0.4 s.rows=0.2 s.links=0 s.scope=0 s.lock=0
+    kapsam: {"parties":1,"plans":0,"cheques":0,"invoices":0,"items":0,"money":0,"events":0,"heavyParties":0,"built":118}
+nakit tahsilat #3 (en kalabalık cari account-d002cfb7-3833-49e3-bf65-2efc30940e4f): durum 200 · toplam 275 ms · olay döngüsü en çok 0 ms · lastTx {"marksMs":0.1,"guardMs":9.8,"moneyMs":0.1} · kapı yolu scoped · kapı 9.7 ms (run 0, kilit 0) · tablolar ["fin_events","account_entries"]
+    bölümler (en büyük 10): scoped=9.6 s.party=5.2 s.bank=2.2 s.money=1.7 s.rows=0.3 s.scope=0.1 s.links=0 s.lock=0
+    kapsam: {"parties":1,"plans":0,"cheques":0,"invoices":0,"items":0,"money":1,"events":1,"heavyParties":0,"built":133}
+Borç Yaz #4 (cari account-c76d48dd-a0bb-4137-9a77-3805e2d9ac66~1): durum 200 · toplam 459.4 ms · olay döngüsü en çok 457.4 ms · lastTx {"marksMs":0,"guardMs":5.2,"moneyMs":0.1} · kapı yolu scoped · kapı 5.1 ms (run 0, kilit 0) · tablolar ["account_entries"]
+    bölümler (en büyük 10): scoped=5.1 s.party=4.6 s.bank=0.3 s.rows=0.1 s.links=0 s.lock=0 s.scope=0
+    kapsam: {"parties":1,"plans":0,"cheques":0,"invoices":0,"items":0,"money":0,"events":0,"heavyParties":0,"built":119}
+nakit tahsilat #4 (en kalabalık cari account-d002cfb7-3833-49e3-bf65-2efc30940e4f): durum 200 · toplam 640.4 ms · olay döngüsü en çok 0 ms · lastTx {"marksMs":0,"guardMs":7.6,"moneyMs":0.1} · kapı yolu scoped · kapı 7.5 ms (run 0, kilit 0) · tablolar ["fin_events","account_entries"]
+    bölümler (en büyük 10): scoped=7.4 s.party=3.9 s.bank=1.8 s.money=1.3 s.rows=0.3 s.scope=0.1 s.links=0.1 s.lock=0
+    kapsam: {"parties":1,"plans":0,"cheques":0,"invoices":0,"items":0,"money":1,"events":1,"heavyParties":0,"built":134}
+Borç Yaz #5 (cari account-c76d48dd-a0bb-4137-9a77-3805e2d9ac66~1): durum 200 · toplam 424.8 ms · olay döngüsü en çok 0 ms · lastTx {"marksMs":0,"guardMs":5.1,"moneyMs":0.1} · kapı yolu scoped · kapı 5.1 ms (run 0, kilit 0) · tablolar ["account_entries"]
+    bölümler (en büyük 10): scoped=5 s.party=4.5 s.bank=0.3 s.rows=0.1 s.links=0 s.lock=0 s.scope=0
+    kapsam: {"parties":1,"plans":0,"cheques":0,"invoices":0,"items":0,"money":0,"events":0,"heavyParties":0,"built":120}
+nakit tahsilat #5 (en kalabalık cari account-d002cfb7-3833-49e3-bf65-2efc30940e4f): durum 200 · toplam 403.8 ms · olay döngüsü en çok 0 ms · lastTx {"marksMs":0.1,"guardMs":8.6,"moneyMs":0.1} · kapı yolu scoped · kapı 8.5 ms (run 0, kilit 0) · tablolar ["fin_events","account_entries"]
+    bölümler (en büyük 10): scoped=8.4 s.party=4 s.bank=2 s.money=1.9 s.rows=0.2 s.scope=0.2 s.links=0 s.lock=0
+    kapsam: {"parties":1,"plans":0,"cheques":0,"invoices":0,"items":0,"money":1,"events":1,"heavyParties":0,"built":135}
+Borç Yaz #6 (cari account-c76d48dd-a0bb-4137-9a77-3805e2d9ac66~1): durum 200 · toplam 180.7 ms · olay döngüsü en çok 178.4 ms · lastTx {"marksMs":0,"guardMs":5.1,"moneyMs":0.1} · kapı yolu scoped · kapı 5.1 ms (run 0, kilit 0) · tablolar ["account_entries"]
+    bölümler (en büyük 10): scoped=5 s.party=4.5 s.bank=0.3 s.rows=0.1 s.links=0 s.lock=0 s.scope=0
+    kapsam: {"parties":1,"plans":0,"cheques":0,"invoices":0,"items":0,"money":0,"events":0,"heavyParties":0,"built":121}
+nakit tahsilat #6 (en kalabalık cari account-d002cfb7-3833-49e3-bf65-2efc30940e4f): durum 200 · toplam 468.2 ms · olay döngüsü en çok 0 ms · lastTx {"marksMs":0.1,"guardMs":9.1,"moneyMs":0.1} · kapı yolu scoped · kapı 9 ms (run 0, kilit 0) · tablolar ["fin_events","account_entries"]
+    bölümler (en büyük 10): scoped=8.9 s.party=4.3 s.bank=2.4 s.money=1.7 s.rows=0.2 s.scope=0.2 s.links=0 s.lock=0
+    kapsam: {"parties":1,"plans":0,"cheques":0,"invoices":0,"items":0,"money":1,"events":1,"heavyParties":0,"built":136}
+Kasa Giriş: durum 200 · toplam 88.2 ms · olay döngüsü en çok 0 ms · lastTx {"marksMs":0.1,"guardMs":3.9,"moneyMs":0.1} · kapı yolu scoped · kapı 3.7 ms (run 0, kilit 0) · tablolar ["fin_events","cash_entries"]
+    bölümler (en büyük 10): scoped=3.6 s.money=1.6 s.bank=1.6 s.rows=0.3 s.scope=0.1 s.lock=0
+    kapsam: {"parties":0,"plans":0,"cheques":0,"invoices":0,"items":0,"money":1,"events":1,"heavyParties":0,"built":1}
+kapı sayacı (sonda): {"temiz":13}
+yük (sonda) 1.22 0.98 1.33

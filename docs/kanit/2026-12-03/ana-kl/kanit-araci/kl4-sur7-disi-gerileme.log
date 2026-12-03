@@ -1,0 +1,42 @@
+GERİLEME DENETİMİ: 102 koşu (senaryo × saat dilimi); program çıktısı BİREBİR 75, FARKLI 27
+  s103-s79-olagan-bag-cari [UTC] ESKİ ÇIKTI YOK
+  s104-s80-formdaki-pesin-cari [UTC] ESKİ ÇIKTI YOK
+  s106-s83-alis-formundaki-pesin-odeme-cari [UTC] ESKİ ÇIKTI YOK
+  s107-s84-formdaki-pesin-bagi [UTC] ESKİ ÇIKTI YOK
+  s109-s85-geri-yuklenmis-cari-tutar [UTC] ESKİ ÇIKTI YOK
+  s111-s174-s180-kural-farki-kendi-yilinda [UTC] ESKİ ÇIKTI YOK
+  s114-a2-kural-gecis-gunu [UTC] ESKİ ÇIKTI YOK
+  s17-cari-duzeltme-kg16 [UTC] ESKİ ÇIKTI YOK
+  s30-kilit-kural-farki-kg15 [UTC] ESKİ ÇIKTI YOK
+  s49-m7-kural-farki-671-681 [UTC] ESKİ ÇIKTI YOK
+  s71-s20-yedekten-eski-veri-kasa [UTC] ESKİ ÇIKTI YOK
+  s76-s26-geri-yuklenen-kasa-tutar-duzelt [UTC] ESKİ ÇIKTI YOK
+  s79-s40-geri-yuklenen-kasa-tutar-disi-alan [UTC] ESKİ ÇIKTI YOK
+  s80-s44-geri-yuklenen-kasa-fatura-bagi [UTC] ESKİ ÇIKTI YOK
+  s81-s44-geri-yuklenen-kasa-taksit-normal-cari [UTC] ESKİ ÇIKTI YOK
+  s82-s45-bagli-geri-yuklenen-kayit-cari [UTC] ESKİ ÇIKTI YOK
+  s83-s47-b6-acilis-olabilir-bekleyis [UTC] ESKİ ÇIKTI YOK
+  s87-s51-geri-alinan-acilis [UTC] ESKİ ÇIKTI YOK
+  s89-s53-kilitsiz-gecmis-yil [UTC] ESKİ ÇIKTI YOK
+  s90-s53-kilitli-gecmis-yil [UTC] ESKİ ÇIKTI YOK
+  s91-b5-kg5-yukleme-yerel-gunu [UTC] 6 FARK: /raporlar/mz0/cari_mizani/footer[5]: "10,00 TL" → "0,00 TL" · /raporlar/mz0/cari_mizani/footer[6]: "32,00 TL" → "42,00 TL" · /raporlar/mz0/cari_mizani/rows[0][5]: "10,00 TL" → "0,00 TL" · /raporlar/mz0/cari_mizani/rows[0][6]: "20,00 TL" → "30,00 TL" · /raporlar/mz0/cari_mizani/summary[2][1]: "10,00 TL" → "0,00 TL" · /raporlar/mz0/cari_mizani/summary[3][1]: "32,00 TL" → "42,00 TL"
+  s92-b11-kasa-acilis-oncesi-duzeltme [UTC] ESKİ ÇIKTI YOK
+  s94-s54-ayni-duzeltmede-bag-cari [UTC] ESKİ ÇIKTI YOK
+  s95-s55-bag-hedefi-sonra [UTC] ESKİ ÇIKTI YOK
+  s96-s56-s44-normal-cari-siniri [UTC] ESKİ ÇIKTI YOK
+  s97-s57-olagan-bagli-kayit-cari [UTC] ESKİ ÇIKTI YOK
+  s98-s65-acilis-ortada [UTC] ESKİ ÇIKTI YOK
+
+KİLİTLİ DÖNEM (Ç3 donmuş okuma ↔ eski kodun canlı türetmesi): 5 koşu
+  s07-duzenle-iptal-sil-kilit [UTC] kilit ['2026-07-02'] durum ['yapildi'] frozenThrough ['2026-07-02'] son {'lockedUntil': '2026-07-02', 'frozenThrough': '2026-07-02'} denetim ledger:snapshot + ledger:rule-diff TUTARLI (API yalnız tutmayanı listeler; donmuş koşu var, tutmayan yok) · eski↔yeni program çıktısı BİREBİR
+  s115-a3-kg7-kdv-indirim-donemi [UTC] kilit ['2026-12-31'] durum ['yapildi'] frozenThrough ['2026-12-31'] son {'lockedUntil': '2026-12-31', 'frozenThrough': '2026-12-31'} denetim ledger:snapshot + ledger:rule-diff TUTARLI (API yalnız tutmayanı listeler; donmuş koşu var, tutmayan yok) · eski↔yeni program çıktısı BİREBİR
+  s38-cari-tur-degistir [UTC] kilit ['2026-03-31'] durum ['yapildi'] frozenThrough ['2026-03-31'] son {'lockedUntil': '2026-03-31', 'frozenThrough': '2026-03-31'} denetim ledger:snapshot + ledger:rule-diff TUTARLI (API yalnız tutmayanı listeler; donmuş koşu var, tutmayan yok) · eski↔yeni program çıktısı BİREBİR
+  s67-s19-kilit-ilerletme [UTC] kilit ['2026-11-30', '2026-12-31', '2027-01-31'] durum ['yapildi', 'yapildi', 'yapildi'] frozenThrough ['2026-11-30', '2026-12-31', '2027-01-31'] son {'lockedUntil': '2027-01-31', 'frozenThrough': '2027-01-31'} denetim ledger:snapshot + ledger:rule-diff TUTARLI (API yalnız tutmayanı listeler; donmuş koşu var, tutmayan yok) · eski↔yeni program çıktısı BİREBİR
+  s69-s15-kartli-fatura-iptal [UTC] kilit ['2026-02-28'] durum ['yapildi'] frozenThrough ['2026-02-28'] son {'lockedUntil': '2026-02-28', 'frozenThrough': '2026-02-28'} denetim ledger:snapshot + ledger:rule-diff TUTARLI (API yalnız tutmayanı listeler; donmuş koşu var, tutmayan yok) · eski↔yeni program çıktısı BİREBİR
+
+# tests 102
+# pass 75
+# fail 27
+# cancelled 0
+# skipped 0
+# todo 0

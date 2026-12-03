@@ -1,0 +1,512 @@
+s02-ihracat-tevkifat [TZ=UTC]: 7 olay · yapıldı 4 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 22 ms
+    s02-ihracat-tevkifat [UTC] öz denetim TAMAM · AYNI 18 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s01-satis-tahsilat-nakit [TZ=UTC]: 9 olay · yapıldı 6 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 27 ms
+    s01-satis-tahsilat-nakit [UTC] öz denetim TAMAM · AYNI 12 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s03-alis-stok-tevkifat-havale [TZ=UTC]: 13 olay · yapıldı 10 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 29 ms
+    s03-alis-stok-tevkifat-havale [UTC] öz denetim TAMAM · AYNI 15 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s05-iadeler [TZ=UTC]: 12 olay · yapıldı 9 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 34 ms
+    s05-iadeler [UTC] öz denetim TAMAM · AYNI 24 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s06-esmm-gelen-smm [TZ=UTC]: 6 olay · yapıldı 4 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 27 ms
+    s06-esmm-gelen-smm [UTC] öz denetim TAMAM · AYNI 20 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s07-duzenle-iptal-sil-kilit [TZ=UTC]: 20 olay · yapıldı 15 · red 2 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 32 ms
+    s07-duzenle-iptal-sil-kilit [UTC] öz denetim TAMAM · AYNI 9 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s08-pos-kg6 [TZ=UTC]: 20 olay · yapıldı 14 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 22 ms
+    s08-pos-kg6 [UTC] öz denetim TAMAM · AYNI 29 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s09-cek-senet-alinan [TZ=UTC]: 25 olay · yapıldı 21 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 22 ms
+    s09-cek-senet-alinan [UTC] öz denetim TAMAM · AYNI 34 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s10-cek-senet-verilen [TZ=UTC]: 15 olay · yapıldı 12 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 20 ms
+    s10-cek-senet-verilen [UTC] öz denetim TAMAM · AYNI 22 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s100-s68-bagsiz-odeme-vade-sirasi [TZ=UTC]: 19 olay · yapıldı 15 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 22 ms
+    s100-s68-bagsiz-odeme-vade-sirasi [UTC] öz denetim TAMAM · AYNI 20 · U 3 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s101-s72-soz-gunu [TZ=UTC]: 28 olay · yapıldı 14 · red 0 · api_yok 0 · uygulanmadı 4 · sürücü hatası 0 · olay döngüsü en çok 22 ms
+    s101-s72-soz-gunu [UTC] öz denetim TAMAM · AYNI 27 · U 24 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s102-s73-soz-butun-borc [TZ=UTC]: 34 olay · yapıldı 22 · red 0 · api_yok 0 · uygulanmadı 2 · sürücü hatası 0 · olay döngüsü en çok 22 ms
+    s102-s73-soz-butun-borc [UTC] öz denetim TAMAM · AYNI 30 · U 21 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+Node.js v22.23.4
+    program koşusu düştü, karşılaştırma yapılmadı  (0 sn + NaN sn)
+Node.js v22.23.4
+    program koşusu düştü, karşılaştırma yapılmadı  (0 sn + NaN sn)
+Node.js v22.23.4
+    program koşusu düştü, karşılaştırma yapılmadı  (0 sn + NaN sn)
+Node.js v22.23.4
+    program koşusu düştü, karşılaştırma yapılmadı  (0 sn + NaN sn)
+Node.js v22.23.4
+    program koşusu düştü, karşılaştırma yapılmadı  (0 sn + NaN sn)
+s105-s81-olagan-normal-cari-siniri [TZ=UTC]: 34 olay · yapıldı 22 · red 5 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 21 ms
+    s105-s81-olagan-normal-cari-siniri [UTC] öz denetim TAMAM · AYNI 34 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s11-kasa-carisiz-kg3 [TZ=UTC]: 19 olay · yapıldı 16 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 18 ms
+    s11-kasa-carisiz-kg3 [UTC] öz denetim TAMAM · AYNI 21 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 2) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s108-s85-normal-cari-tutar-tarih [TZ=UTC]: 43 olay · yapıldı 29 · red 3 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 27 ms
+    s108-s85-normal-cari-tutar-tarih [UTC] öz denetim TAMAM · AYNI 60 · U 1 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 1 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+Node.js v22.23.4
+    program koşusu düştü, karşılaştırma yapılmadı  (0 sn + NaN sn)
+s110-s179-hesapsiz-sinir-en-gec-acilis [TZ=UTC]: 11 olay · yapıldı 9 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 22 ms
+    s110-s179-hesapsiz-sinir-en-gec-acilis [UTC] öz denetim TAMAM · AYNI 34 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 4 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 2 (sınıfsız 0)  (1 sn + 0 sn)
+Node.js v22.23.4
+    program koşusu düştü, karşılaştırma yapılmadı  (0 sn + NaN sn)
+s113-s87-r8-geri-alma [TZ=UTC]: 11 olay · yapıldı 7 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 16 ms
+    s113-s87-r8-geri-alma [UTC] öz denetim TAMAM · AYNI 8 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s112-s181-bagli-tahsilat-120-siniri [TZ=UTC]: 24 olay · yapıldı 19 · red 3 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 24 ms
+    s112-s181-bagli-tahsilat-120-siniri [UTC] öz denetim TAMAM · AYNI 11 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s115-a3-kg7-kdv-indirim-donemi [TZ=UTC]: 25 olay · yapıldı 18 · red 2 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 22 ms
+    s115-a3-kg7-kdv-indirim-donemi [UTC] öz denetim TAMAM · AYNI 24 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s116-a4-s189-s190-sinir [TZ=UTC]: 11 olay · yapıldı 10 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 24 ms
+    s116-a4-s189-s190-sinir [UTC] öz denetim TAMAM · AYNI 18 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s117-a5-s192-tek-kuyruk-payi [TZ=UTC]: 21 olay · yapıldı 17 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 26 ms
+    s117-a5-s192-tek-kuyruk-payi [UTC] öz denetim TAMAM · AYNI 16 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s118-a1-s200-elle-once-sonra-fatura [TZ=UTC]: 26 olay · yapıldı 17 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 23 ms
+    s118-a1-s200-elle-once-sonra-fatura [UTC] öz denetim TAMAM · AYNI 17 · U 1 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s119-a2-s210-s211-kart-kapanir [TZ=UTC]: 32 olay · yapıldı 22 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 24 ms
+    s119-a2-s210-s211-kart-kapanir [UTC] öz denetim TAMAM · AYNI 23 · U 4 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s12-banka-islemleri [TZ=UTC]: 17 olay · yapıldı 14 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 33 ms
+    s12-banka-islemleri [UTC] öz denetim TAMAM · AYNI 28 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s120-a3-s213-acik-faturalar-supheli [TZ=UTC]: 20 olay · yapıldı 16 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 26 ms
+    s120-a3-s213-acik-faturalar-supheli [UTC] öz denetim TAMAM · AYNI 17 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s121-a5-s220-kart-kapat-onceden-gecikmis [TZ=UTC]: 25 olay · yapıldı 16 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 21 ms
+    s121-a5-s220-kart-kapat-onceden-gecikmis [UTC] öz denetim TAMAM · AYNI 17 · U 4 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s13-kart-kredi-ters-bakiye [TZ=UTC]: 21 olay · yapıldı 18 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 31 ms
+    s13-kart-kredi-ters-bakiye [UTC] öz denetim TAMAM · AYNI 30 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s136b-kd2-mahsup-k-oncesi-alis-devirsiz [TZ=UTC]: 14 olay · yapıldı 9 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 25 ms
+    s136b-kd2-mahsup-k-oncesi-alis-devirsiz [UTC] öz denetim TAMAM · AYNI 10 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 1 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s138b-kd2-mahsup-k-oncesi-satis-devirsiz [TZ=UTC]: 14 olay · yapıldı 9 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 21 ms
+    s138b-kd2-mahsup-k-oncesi-satis-devirsiz [UTC] öz denetim TAMAM · AYNI 8 · U 1 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 1 · SUSMA 0 (adım 0, ara 0) · red farkı 1 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s14-kdv-mahsup-360 [TZ=UTC]: 34 olay · yapıldı 28 · red 1 · api_yok 1 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 24 ms
+    s14-kdv-mahsup-360 [UTC] öz denetim TAMAM · AYNI 30 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s146b-kd3-bm5-k-sonrasi-kart-kapat-devirsiz [TZ=UTC]: 9 olay · yapıldı 6 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 27 ms
+    s146b-kd3-bm5-k-sonrasi-kart-kapat-devirsiz [UTC] öz denetim TAMAM · AYNI 7 · U 1 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s144-kd3-pos-iadesi-tahsilati-azaltir [TZ=UTC]: 30 olay · yapıldı 21 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 21 ms
+    s144-kd3-pos-iadesi-tahsilati-azaltir [UTC] öz denetim TAMAM · AYNI 18 · U 3 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 1 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 4 (sınıfsız 4)  (1 sn + 0 sn)
+s149c-kd3-st51-bakiye-sifir-devirsiz [TZ=UTC]: 12 olay · yapıldı 7 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 19 ms
+    s149c-kd3-st51-bakiye-sifir-devirsiz [UTC] öz denetim TAMAM · AYNI 8 · U 2 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 1 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s15-supheli-alacak [TZ=UTC]: 23 olay · yapıldı 17 · red 2 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 22 ms
+    s15-supheli-alacak [UTC] öz denetim TAMAM · AYNI 31 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s153-kd3-kalemsiz-iade-miktari [TZ=UTC]: 13 olay · yapıldı 12 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 22 ms
+    s153-kd3-kalemsiz-iade-miktari [UTC] öz denetim TAMAM · AYNI 14 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+Node.js v22.23.4
+    program koşusu düştü, karşılaştırma yapılmadı  (0 sn + NaN sn)
+s16-stok-modulu-kg2-kg11 [TZ=UTC]: 17 olay · yapıldı 14 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 15 ms
+    s16-stok-modulu-kg2-kg11 [UTC] öz denetim TAMAM · AYNI 19 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s18-acilislar-eslestirme [TZ=UTC]: 16 olay · yapıldı 11 · red 3 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 22 ms
+    s18-acilislar-eslestirme [UTC] öz denetim TAMAM · AYNI 56 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s20-ters-bakiye-avans-ayni-ad [TZ=UTC]: 9 olay · yapıldı 7 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 21 ms
+    s20-ters-bakiye-avans-ayni-ad [UTC] öz denetim TAMAM · AYNI 20 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s19-taksit-kg5 [TZ=UTC]: 10 olay · yapıldı 6 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 50 ms
+    s19-taksit-kg5 [UTC] öz denetim TAMAM · AYNI 14 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+Node.js v22.23.4
+    program koşusu düştü, karşılaştırma yapılmadı  (0 sn + NaN sn)
+s35-banka-ters-kayit [TZ=UTC]: 16 olay · yapıldı 12 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 22 ms
+    s35-banka-ters-kayit [UTC] öz denetim TAMAM · AYNI 15 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s33-gecikmis-b1 [TZ=UTC]: 19 olay · yapıldı 15 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 27 ms
+    s33-gecikmis-b1 [UTC] öz denetim TAMAM · AYNI 10 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s36-yuvarlama-kg2-ic-yuzde [TZ=UTC]: 15 olay · yapıldı 12 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 26 ms
+    s36-yuvarlama-kg2-ic-yuzde [UTC] öz denetim TAMAM · AYNI 12 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s37-kart-borcuna-aktar [TZ=UTC]: 10 olay · yapıldı 8 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 27 ms
+    s37-kart-borcuna-aktar [UTC] öz denetim TAMAM · AYNI 11 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 2) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s38-cari-tur-degistir [TZ=UTC]: 11 olay · yapıldı 7 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 18 ms
+    s38-cari-tur-degistir [UTC] öz denetim TAMAM · AYNI 18 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s40-s1-vadesiz-gecikmis [TZ=UTC]: 32 olay · yapıldı 19 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 27 ms
+    s40-s1-vadesiz-gecikmis [UTC] öz denetim TAMAM · AYNI 22 · U 3 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s42-s3-supheli-hatirlatma [TZ=UTC]: 20 olay · yapıldı 13 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 23 ms
+    s42-s3-supheli-hatirlatma [UTC] öz denetim TAMAM · AYNI 12 · U 5 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 5 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s41-s2-vade-sirasi [TZ=UTC]: 24 olay · yapıldı 19 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 22 ms
+    s41-s2-vade-sirasi [UTC] öz denetim TAMAM · AYNI 11 · U 1 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+Node.js v22.23.4
+    program koşusu düştü, karşılaştırma yapılmadı  (0 sn + NaN sn)
+s43-s4-mahsuptan-sonra-ters [TZ=UTC]: 17 olay · yapıldı 14 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 30 ms
+    s43-s4-mahsuptan-sonra-ters [UTC] öz denetim TAMAM · AYNI 28 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s44-s5-iptalde-avans [TZ=UTC]: 14 olay · yapıldı 7 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 29 ms
+    s44-s5-iptalde-avans [UTC] öz denetim TAMAM · AYNI 16 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s51-m1e-mevcut-borc-karti [TZ=UTC]: 14 olay · yapıldı 10 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 27 ms
+    s51-m1e-mevcut-borc-karti [UTC] öz denetim TAMAM · AYNI 9 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s52-k3-supheli-caride-alacak-satirlari [TZ=UTC]: 34 olay · yapıldı 31 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 30 ms
+    s52-k3-supheli-caride-alacak-satirlari [UTC] öz denetim TAMAM · AYNI 25 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s53-kasa-acilis-duzelt-fatura-sil-geri-yukle [TZ=UTC]: 32 olay · yapıldı 21 · red 2 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 22 ms
+    s53-kasa-acilis-duzelt-fatura-sil-geri-yukle [UTC] öz denetim TAMAM · AYNI 26 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s54-r1-ayni-gun-borc-once [TZ=UTC]: 9 olay · yapıldı 6 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 26 ms
+    s54-r1-ayni-gun-borc-once [UTC] öz denetim TAMAM · AYNI 6 · U 1 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s55-r2-bag-kendi-tarihinde [TZ=UTC]: 15 olay · yapıldı 11 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 46 ms
+    s55-r2-bag-kendi-tarihinde [UTC] öz denetim TAMAM · AYNI 7 · U 1 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s57-r4-kart-kucultme [TZ=UTC]: 35 olay · yapıldı 24 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 34 ms
+    s57-r4-kart-kucultme [UTC] öz denetim TAMAM · AYNI 20 · U 1 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s58-r9-kartli-fatura-sil-iptal [TZ=UTC]: 30 olay · yapıldı 18 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 30 ms
+    s58-r9-kartli-fatura-sil-iptal [UTC] öz denetim TAMAM · AYNI 16 · U 1 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s59-r5-ayni-kisi-alis-satis [TZ=UTC]: 18 olay · yapıldı 11 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 23 ms
+    s59-r5-ayni-kisi-alis-satis [UTC] öz denetim TAMAM · AYNI 15 · U 1 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s60-r6-kart-kapat-borcta-kalir [TZ=UTC]: 16 olay · yapıldı 10 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 26 ms
+    s60-r6-kart-kapat-borcta-kalir [UTC] öz denetim TAMAM · AYNI 17 · U 1 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s61-r20-karsiliksiz-fatura-vadesi [TZ=UTC]: 33 olay · yapıldı 21 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 26 ms
+    s61-r20-karsiliksiz-fatura-vadesi [UTC] öz denetim TAMAM · AYNI 21 · U 1 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 1 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s62-r16-127-ters-bakiye [TZ=UTC]: 4 olay · yapıldı 2 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 16 ms
+    s62-r16-127-ters-bakiye [UTC] öz denetim TAMAM · AYNI 4 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s65-m1f-vade-gunu [TZ=UTC]: 17 olay · yapıldı 7 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 20 ms
+    s65-m1f-vade-gunu [UTC] öz denetim TAMAM · AYNI 19 · U 1 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s64-s12-kasa-acilistan-once [TZ=UTC]: 27 olay · yapıldı 15 · red 7 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 27 ms
+    s64-s12-kasa-acilistan-once [UTC] öz denetim TAMAM · AYNI 14 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s67-s19-kilit-ilerletme [TZ=UTC]: 43 olay · yapıldı 25 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 30 ms
+    s67-s19-kilit-ilerletme [UTC] öz denetim TAMAM · AYNI 21 · U 6 · P 0 · K 0 · R 0 · SINIFLANMADI 2 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s68-s14-supheli-caride-bagli-cek [TZ=UTC]: 46 olay · yapıldı 37 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 34 ms
+    s68-s14-supheli-caride-bagli-cek [UTC] öz denetim TAMAM · AYNI 25 · U 2 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 1 (adım 2, ara 0) · red farkı 0 · adım farkı 2 (sınıfsız 0)  (1 sn + 0 sn)
+s69-s15-kartli-fatura-iptal [TZ=UTC]: 32 olay · yapıldı 17 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 27 ms
+    s69-s15-kartli-fatura-iptal [UTC] öz denetim TAMAM · AYNI 19 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+Node.js v22.23.4
+    program koşusu düştü, karşılaştırma yapılmadı  (0 sn + NaN sn)
+s70-s20-silinenlerden-geri-yukle-kasa [TZ=UTC]: 19 olay · yapıldı 11 · red 2 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 15 ms
+    s70-s20-silinenlerden-geri-yukle-kasa [UTC] öz denetim TAMAM · AYNI 12 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+Node.js v22.23.4
+    program koşusu düştü, karşılaştırma yapılmadı  (0 sn + NaN sn)
+s74-s25-ab-kismi-ve-fazla [TZ=UTC]: 39 olay · yapıldı 26 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 26 ms
+    s74-s25-ab-kismi-ve-fazla [UTC] öz denetim TAMAM · AYNI 28 · U 5 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s75-s25-c-nakit-havale-pos [TZ=UTC]: 33 olay · yapıldı 21 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 32 ms
+    s75-s25-c-nakit-havale-pos [UTC] öz denetim TAMAM · AYNI 27 · U 4 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+Node.js v22.23.4
+    program koşusu düştü, karşılaştırma yapılmadı  (0 sn + NaN sn)
+s77-s27-pos-valor-yarim-gun [TZ=UTC]: 20 olay · yapıldı 12 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 24 ms
+    s77-s27-pos-valor-yarim-gun [UTC] öz denetim TAMAM · AYNI 4 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+Node.js v22.23.4
+    program koşusu düştü, karşılaştırma yapılmadı  (0 sn + NaN sn)
+Node.js v22.23.4
+    program koşusu düştü, karşılaştırma yapılmadı  (0 sn + NaN sn)
+Node.js v22.23.4
+    program koşusu düştü, karşılaştırma yapılmadı  (0 sn + NaN sn)
+Node.js v22.23.4
+    program koşusu düştü, karşılaştırma yapılmadı  (0 sn + NaN sn)
+s78-s39-kart-iade-supheli [TZ=UTC]: 53 olay · yapıldı 37 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 40 ms
+    s78-s39-kart-iade-supheli [UTC] öz denetim TAMAM · AYNI 45 · U 3 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s84-s48-carisiz-acilis-evraki-karsiliksiz [TZ=UTC]: 23 olay · yapıldı 14 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 21 ms
+    s84-s48-carisiz-acilis-evraki-karsiliksiz [UTC] öz denetim TAMAM · AYNI 28 · U 4 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+s85-s49-formdan-carisiz-evrak [TZ=UTC]: 20 olay · yapıldı 16 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 18 ms
+    s85-s49-formdan-carisiz-evrak [UTC] öz denetim TAMAM · AYNI 38 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+Node.js v22.23.4
+    program koşusu düştü, karşılaştırma yapılmadı  (0 sn + NaN sn)
+Node.js v22.23.4
+    program koşusu düştü, karşılaştırma yapılmadı  (0 sn + NaN sn)
+s86-s50-tek-kuyruk-kart-taksiti [TZ=UTC]: 38 olay · yapıldı 24 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 28 ms
+    s86-s50-tek-kuyruk-kart-taksiti [UTC] öz denetim TAMAM · AYNI 28 · U 4 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 3 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+Node.js v22.23.4
+    program koşusu düştü, karşılaştırma yapılmadı  (0 sn + NaN sn)
+s88-s52-odeme-sozu [TZ=UTC]: 31 olay · yapıldı 18 · red 0 · api_yok 0 · uygulanmadı 3 · sürücü hatası 0 · olay döngüsü en çok 22 ms
+    s88-s52-odeme-sozu [UTC] öz denetim TAMAM · AYNI 24 · U 24 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+Node.js v22.23.4
+    program koşusu düştü, karşılaştırma yapılmadı  (0 sn + NaN sn)
+Node.js v22.23.4
+    program koşusu düştü, karşılaştırma yapılmadı  (0 sn + NaN sn)
+Node.js v22.23.4
+    program koşusu düştü, karşılaştırma yapılmadı  (0 sn + NaN sn)
+s91-b5-kg5-yukleme-yerel-gunu [TZ=UTC]: 18 olay · yapıldı 10 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 29 ms
+    s91-b5-kg5-yukleme-yerel-gunu [UTC] öz denetim TAMAM · AYNI 23 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 1 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+Node.js v22.23.4
+    program koşusu düştü, karşılaştırma yapılmadı  (0 sn + NaN sn)
+Node.js v22.23.4
+    program koşusu düştü, karşılaştırma yapılmadı  (0 sn + NaN sn)
+Node.js v22.23.4
+    program koşusu düştü, karşılaştırma yapılmadı  (0 sn + NaN sn)
+s99-s66-formdan-carisiz-evrak-karsiliksiz [TZ=UTC]: 16 olay · yapıldı 10 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 30 ms
+    s99-s66-formdan-carisiz-evrak-karsiliksiz [UTC] öz denetim TAMAM · AYNI 11 · U 2 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (1 sn + 0 sn)
+
+AYNI 1540 · U 136 · P 1 · K 0 · R 0 · SINIFLANMADI 2 · ÖLÇÜLEMEDİ 12 · SUSMA 7 (adım 2, ara adım 4) · red farkı 2 · uygulanamayan olay 0 · sınıfsız adım farkı 4 · değişmez 0 · öz denetim bozuk 0 · koşu hatası 26
+Ölçüm (olay döngüsü en çok, ms): s19-taksit-kg5 [UTC] 50 (koşu 1 sn; GET ledger ort 6 / en çok 9 ms) · s55-r2-bag-kendi-tarihinde [UTC] 46 (koşu 1 sn; GET ledger ort 4 / en çok 7 ms) · s78-s39-kart-iade-supheli [UTC] 40 (koşu 2 sn; GET ledger ort 4 / en çok 6 ms) · s05-iadeler [UTC] 34 (koşu 1 sn; GET ledger ort 4 / en çok 5 ms) · s57-r4-kart-kucultme [UTC] 34 (koşu 1 sn; GET ledger ort 4 / en çok 6 ms)
+DEVİR: karşılaştırılan devir satırı 0 · BEKLEYEN OLAY (devirden sonra, program devri uygulamıyor — U) 0
+BEKLEYEN KURAL FARKLARI (kimlik: senaryo / denetim [UTC]): GÖRÜNÜM-YOK (açık kalemler: programda okunacak uç yok) 22/34 · Ç5-C 17/111
+SUSMA (7 satır; kâhin susar — karşılaştırılmadı):
+  s108-s85-normal-cari-tutar-tarih [UTC] g3 gecikmis:C3 program - · kâhin - (kâhin susar (S192; kâhin bakımı 13 `susmalar`): C3 g3 2026-02-15 — kalem / vade dağılımı karşılaştırılmaz)
+  s42-s3-supheli-hatirlatma [UTC] acik fatura:F1 program - · kâhin - (kâhin susar (S192; kâhin bakımı 13 `susmalar`): C1 acik 2026-05-01 — kalem / vade dağılımı karşılaştırılmaz)
+  s42-s3-supheli-hatirlatma [UTC] acik fatura:F2 program - · kâhin - (kâhin susar (S192; kâhin bakımı 13 `susmalar`): C1 acik 2026-05-01 — kalem / vade dağılımı karşılaştırılmaz)
+  s42-s3-supheli-hatirlatma [UTC] g2 gecikmis:C1 program - · kâhin - (kâhin susar (S192; kâhin bakımı 13 `susmalar`): C1 g2 2026-04-11 — kalem / vade dağılımı karşılaştırılmaz)
+  s42-s3-supheli-hatirlatma [UTC] g3 gecikmis:C1 program - · kâhin - (kâhin susar (S192; kâhin bakımı 13 `susmalar`): C1 g3 2026-05-01 — kalem / vade dağılımı karşılaştırılmaz)
+  s42-s3-supheli-hatirlatma [UTC] h3 otomatik:C1 program - · kâhin - (kâhin susar (S192; kâhin bakımı 13 `susmalar`): C1 h3 2026-05-01 — kalem / vade dağılımı karşılaştırılmaz)
+  s68-s14-supheli-caride-bagli-cek [UTC] g2 gecikmis:C2 program - · kâhin - (kâhin susar (S168; kâhin bakımı 12 `susmalar`): C2 P4 2026-04-20)
+ÖLÇÜLEMEDİ (12; sürücü sınırı — geçmiş günlü rapor (program as-of okumaz) ya da siniflama.json'daki eşleme sınırı):
+  s110-s179-hesapsiz-sinir-en-gec-acilis [UTC] mz1 ana:108 program -30000 · kâhin 0 · bugün 0 (kök neden (adım): OLC-S110-KART-ACILISSIZ)
+  s110-s179-hesapsiz-sinir-en-gec-acilis [UTC] mz1 ana:309 program 0 · kâhin -30000 · bugün -30000 (kök neden (adım): OLC-S110-KART-ACILISSIZ)
+  s110-s179-hesapsiz-sinir-en-gec-acilis [UTC] mz1 alt:108.00 program -30000 · kâhin 0 · bugün 0 (kök neden (adım): OLC-S110-KART-ACILISSIZ)
+  s110-s179-hesapsiz-sinir-en-gec-acilis [UTC] mz1 alt:309.KK1 program 0 · kâhin -30000 · bugün -30000 (kök neden (adım): OLC-S110-KART-ACILISSIZ)
+  s136b-kd2-mahsup-k-oncesi-alis-devirsiz [UTC] g1 gecikmis:C1 program 40000 · kâhin 25000 · bugün — (geçmiş günlü rapor: program 2027-01-17 gününe kadar girilmiş kayıtları da görür (as-of gecikmiş okuması yok))
+  s138b-kd2-mahsup-k-oncesi-satis-devirsiz [UTC] g1 gecikmis:C3 program 0 · kâhin 10000 · bugün — (geçmiş günlü rapor: program 2027-01-12 gününe kadar girilmiş kayıtları da görür (as-of gecikmiş okuması yok))
+  s144-kd3-pos-iadesi-tahsilati-azaltir [UTC] g1b gecikmis:C1 program 62763 · kâhin 61763 · bugün — (geçmiş günlü rapor: program 2026-11-25 gününe kadar girilmiş kayıtları da görür (as-of gecikmiş okuması yok))
+  s61-r20-karsiliksiz-fatura-vadesi [UTC] g2a gecikmis:C2 program 3000 · kâhin 0 · bugün — (geçmiş günlü rapor: program 2026-07-01 gününe kadar girilmiş kayıtları da görür (as-of gecikmiş okuması yok))
+  s86-s50-tek-kuyruk-kart-taksiti [UTC] g2a gecikmis:C2 program 0 · kâhin 100 · bugün — (geçmiş günlü rapor: program 2026-04-02 gününe kadar girilmiş kayıtları da görür (as-of gecikmiş okuması yok))
+  s86-s50-tek-kuyruk-kart-taksiti [UTC] kt2 kart:TKa program Açık  · kâhin Açık 2026-03-01 600/100 · bugün — (geçmiş günlü rapor: program 2026-04-02 gününe kadar girilmiş kayıtları da görür (as-of gecikmiş okuması yok))
+  s86-s50-tek-kuyruk-kart-taksiti [UTC] kt2 kart:TKb program Açık 2026-04-01 400/300 · kâhin Açık 2026-04-01 400/200 · bugün — (geçmiş günlü rapor: program 2026-04-02 gününe kadar girilmiş kayıtları da görür (as-of gecikmiş okuması yok))
+  s91-b5-kg5-yukleme-yerel-gunu [UTC] mz1 cari:C1 program 3000 · kâhin 2000 · bugün 2000 (BİLİNEN SINIR (senaryonun kendi açıklaması AYNEN: 'Kayıt Tarihi cari modülünde (ekstre ↔ defter ayrışması BİLİNEN SINIR)'): sürücü cari bakiyesini programın Cari Mizanı'ndan (cari modülü, kartın Kayıt Tarihi) okur, kâhin defterden (KG-5 maddesi yükleme gününde) — iki tarih arasındaki raporda cari bakiyesi ayrışır; defter (120 / 519) ayrıca karşılaştırılır. (SÜRÜCÜ BAKIMI 5: P7 Ç7b taksit küçük turunda kapandı — S219 = A; C1'in kartı artık açılıyor.))
+U etiketleri: 
+
+FARKLAR (35; ilk 200):
+  s103-s79-olagan-bag-cari [UTC] KOŞU HATASI: proto__ (node:internal/modules/esm/loader:680:36)
+    at TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+    at ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+    at defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///dev/shm/kl-sur7-taban/test/guvenilirlik/surumler.mjs'
+}
+
+Node.js v22.23.4
+
+  s104-s80-formdaki-pesin-cari [UTC] KOŞU HATASI: proto__ (node:internal/modules/esm/loader:680:36)
+    at TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+    at ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+    at defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///dev/shm/kl-sur7-taban/test/guvenilirlik/surumler.mjs'
+}
+
+Node.js v22.23.4
+
+  s106-s83-alis-formundaki-pesin-odeme-cari [UTC] KOŞU HATASI: proto__ (node:internal/modules/esm/loader:680:36)
+    at TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+    at ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+    at defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///dev/shm/kl-sur7-taban/test/guvenilirlik/surumler.mjs'
+}
+
+Node.js v22.23.4
+
+  s107-s84-formdaki-pesin-bagi [UTC] KOŞU HATASI: proto__ (node:internal/modules/esm/loader:680:36)
+    at TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+    at ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+    at defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///dev/shm/kl-sur7-taban/test/guvenilirlik/surumler.mjs'
+}
+
+Node.js v22.23.4
+
+  s109-s85-geri-yuklenmis-cari-tutar [UTC] KOŞU HATASI: proto__ (node:internal/modules/esm/loader:680:36)
+    at TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+    at ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+    at defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///dev/shm/kl-sur7-taban/test/guvenilirlik/surumler.mjs'
+}
+
+Node.js v22.23.4
+
+  s111-s174-s180-kural-farki-kendi-yilinda [UTC] KOŞU HATASI: proto__ (node:internal/modules/esm/loader:680:36)
+    at TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+    at ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+    at defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///dev/shm/kl-sur7-taban/test/guvenilirlik/surumler.mjs'
+}
+
+Node.js v22.23.4
+
+  s114-a2-kural-gecis-gunu [UTC] KOŞU HATASI: proto__ (node:internal/modules/esm/loader:680:36)
+    at TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+    at ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+    at defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///dev/shm/kl-sur7-taban/test/guvenilirlik/surumler.mjs'
+}
+
+Node.js v22.23.4
+
+  s138b-kd2-mahsup-k-oncesi-satis-devirsiz [UTC] RED #5 mahsup: kâhin kabul · program 409  → SINIFLANMADI
+  s14-kdv-mahsup-360 [UTC] OLAY #18 gecikme_zammi (api_yok) → P: gecikme zammı (V-03) tek başına girilemiyor: Vergi Ödemesi'nde vergi tutarı sıfırdan büyük olmalı (gecikme zammı yalnız vergiyle birlikte)
+  s144-kd3-pos-iadesi-tahsilati-azaltir [UTC] ADIM 9 pos_iade  {"alt":{"102.B1":5000,"108.POS1":-5000},"ana":{"102":5000,"108":-5000}} → SINIFLANMADI
+  s144-kd3-pos-iadesi-tahsilati-azaltir [UTC] ADIM 10g gun→pos_iade  {"alt":{"102.B1":-5000,"108.POS1":5000},"ana":{"102":-5000,"108":5000}} → SINIFLANMADI
+  s144-kd3-pos-iadesi-tahsilati-azaltir [UTC] ADIM 10 pos_iade  {"alt":{"102.B1":3000,"108.POS1":-3000},"ana":{"102":3000,"108":-3000}} → SINIFLANMADI
+  s144-kd3-pos-iadesi-tahsilati-azaltir [UTC] ADIM 16g gun→rapor  {"alt":{"102.B1":-3000,"108.POS1":3000},"ana":{"102":-3000,"108":3000}} → SINIFLANMADI
+  s149c-kd3-st51-bakiye-sifir-devirsiz [UTC] RED #4 mahsup: kâhin kabul · program 409  → SINIFLANMADI
+  s17-cari-duzeltme-kg16 [UTC] KOŞU HATASI: proto__ (node:internal/modules/esm/loader:680:36)
+    at TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+    at ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+    at defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///dev/shm/kl-sur7-taban/test/guvenilirlik/surumler.mjs'
+}
+
+Node.js v22.23.4
+
+  s30-kilit-kural-farki-kg15 [UTC] KOŞU HATASI: proto__ (node:internal/modules/esm/loader:680:36)
+    at TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+    at ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+    at defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///dev/shm/kl-sur7-taban/test/guvenilirlik/surumler.mjs'
+}
+
+Node.js v22.23.4
+
+  s49-m7-kural-farki-671-681 [UTC] KOŞU HATASI: proto__ (node:internal/modules/esm/loader:680:36)
+    at TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+    at ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+    at defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///dev/shm/kl-sur7-taban/test/guvenilirlik/surumler.mjs'
+}
+
+Node.js v22.23.4
+
+  s67-s19-kilit-ilerletme [UTC] g2b gecikmis:C2 program 0 · kâhin 10000 · bugün — → SINIFLANMADI
+  s67-s19-kilit-ilerletme [UTC] g2c gecikmis:C2 program 0 · kâhin 10000 · bugün — → SINIFLANMADI
+  s71-s20-yedekten-eski-veri-kasa [UTC] KOŞU HATASI: proto__ (node:internal/modules/esm/loader:680:36)
+    at TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+    at ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+    at defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///dev/shm/kl-sur7-taban/test/guvenilirlik/surumler.mjs'
+}
+
+Node.js v22.23.4
+
+  s76-s26-geri-yuklenen-kasa-tutar-duzelt [UTC] KOŞU HATASI: proto__ (node:internal/modules/esm/loader:680:36)
+    at TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+    at ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+    at defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///dev/shm/kl-sur7-taban/test/guvenilirlik/surumler.mjs'
+}
+
+Node.js v22.23.4
+
+  s79-s40-geri-yuklenen-kasa-tutar-disi-alan [UTC] KOŞU HATASI: proto__ (node:internal/modules/esm/loader:680:36)
+    at TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+    at ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+    at defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///dev/shm/kl-sur7-taban/test/guvenilirlik/surumler.mjs'
+}
+
+Node.js v22.23.4
+
+  s80-s44-geri-yuklenen-kasa-fatura-bagi [UTC] KOŞU HATASI: proto__ (node:internal/modules/esm/loader:680:36)
+    at TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+    at ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+    at defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///dev/shm/kl-sur7-taban/test/guvenilirlik/surumler.mjs'
+}
+
+Node.js v22.23.4
+
+  s81-s44-geri-yuklenen-kasa-taksit-normal-cari [UTC] KOŞU HATASI: proto__ (node:internal/modules/esm/loader:680:36)
+    at TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+    at ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+    at defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///dev/shm/kl-sur7-taban/test/guvenilirlik/surumler.mjs'
+}
+
+Node.js v22.23.4
+
+  s82-s45-bagli-geri-yuklenen-kayit-cari [UTC] KOŞU HATASI: proto__ (node:internal/modules/esm/loader:680:36)
+    at TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+    at ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+    at defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///dev/shm/kl-sur7-taban/test/guvenilirlik/surumler.mjs'
+}
+
+Node.js v22.23.4
+
+  s83-s47-b6-acilis-olabilir-bekleyis [UTC] KOŞU HATASI: proto__ (node:internal/modules/esm/loader:680:36)
+    at TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+    at ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+    at defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///dev/shm/kl-sur7-taban/test/guvenilirlik/surumler.mjs'
+}
+
+Node.js v22.23.4
+
+  s87-s51-geri-alinan-acilis [UTC] KOŞU HATASI: proto__ (node:internal/modules/esm/loader:680:36)
+    at TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+    at ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+    at defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///dev/shm/kl-sur7-taban/test/guvenilirlik/surumler.mjs'
+}
+
+Node.js v22.23.4
+
+  s89-s53-kilitsiz-gecmis-yil [UTC] KOŞU HATASI: proto__ (node:internal/modules/esm/loader:680:36)
+    at TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+    at ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+    at defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///dev/shm/kl-sur7-taban/test/guvenilirlik/surumler.mjs'
+}
+
+Node.js v22.23.4
+
+  s90-s53-kilitli-gecmis-yil [UTC] KOŞU HATASI: proto__ (node:internal/modules/esm/loader:680:36)
+    at TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+    at ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+    at defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///dev/shm/kl-sur7-taban/test/guvenilirlik/surumler.mjs'
+}
+
+Node.js v22.23.4
+
+  s92-b11-kasa-acilis-oncesi-duzeltme [UTC] KOŞU HATASI: proto__ (node:internal/modules/esm/loader:680:36)
+    at TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+    at ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+    at defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///dev/shm/kl-sur7-taban/test/guvenilirlik/surumler.mjs'
+}
+
+Node.js v22.23.4
+
+  s94-s54-ayni-duzeltmede-bag-cari [UTC] KOŞU HATASI: proto__ (node:internal/modules/esm/loader:680:36)
+    at TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+    at ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+    at defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///dev/shm/kl-sur7-taban/test/guvenilirlik/surumler.mjs'
+}
+
+Node.js v22.23.4
+
+  s95-s55-bag-hedefi-sonra [UTC] KOŞU HATASI: proto__ (node:internal/modules/esm/loader:680:36)
+    at TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+    at ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+    at defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///dev/shm/kl-sur7-taban/test/guvenilirlik/surumler.mjs'
+}
+
+Node.js v22.23.4
+
+  s96-s56-s44-normal-cari-siniri [UTC] KOŞU HATASI: proto__ (node:internal/modules/esm/loader:680:36)
+    at TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+    at ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+    at defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///dev/shm/kl-sur7-taban/test/guvenilirlik/surumler.mjs'
+}
+
+Node.js v22.23.4
+
+  s97-s57-olagan-bagli-kayit-cari [UTC] KOŞU HATASI: proto__ (node:internal/modules/esm/loader:680:36)
+    at TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+    at ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+    at defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///dev/shm/kl-sur7-taban/test/guvenilirlik/surumler.mjs'
+}
+
+Node.js v22.23.4
+
+  s98-s65-acilis-ortada [UTC] KOŞU HATASI: proto__ (node:internal/modules/esm/loader:680:36)
+    at TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+    at ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+    at defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///dev/shm/kl-sur7-taban/test/guvenilirlik/surumler.mjs'
+}
+
+Node.js v22.23.4
+
+
+# tests 1730
+# pass 1676
+# fail 35
+# cancelled 0
+# skipped 19
+# todo 0
+Çıktı: /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-kl3/sur7-disi-taban
+
+[kanit] kl4-sur7-disi-taban-UTC: BAŞARISIZ (çıkış 1; 35 başarısız, 0 iptal) · çıkış 1 · 1676/1730 geçti, 35 başarısız, 0 iptal, 19 atlanan · commit 9917866 +1 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4

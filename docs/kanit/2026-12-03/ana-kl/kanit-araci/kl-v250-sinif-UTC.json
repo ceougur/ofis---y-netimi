@@ -1,0 +1,32 @@
+{
+  "ad": "kl-v250-sinif-UTC",
+  "komut": "node --disable-warning=ExperimentalWarning test/kilit-v250-sinif.mjs --eski /dev/shm/v250",
+  "commit": "67b4de43aff828b04f4097009653af2c900417c8",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1098 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T00:03:22.671Z",
+  "sure_sn": 18.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 132,
+    "gecen": 132,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-kl3/kanit/2026-12-03/kl-v250-sinif-UTC.log",
+  "klasor": "/dev/shm/sa-kl",
+  "ham_cikti_sha256": "dfceaa7b36cbe8fa85f47ca6f02c774e590e50b794b9ade99a63a78befb57709",
+  "ham_cikti_bayt": 14584
+}

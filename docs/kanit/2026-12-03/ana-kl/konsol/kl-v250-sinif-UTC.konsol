@@ -1,0 +1,138 @@
+TAP version 13
+ok 1 - kilitli · a (tam): beklenen fark ÇIKTI (S-T4-1 = A) — v2.5.0 {"items":[["a_f3","2026-12-22",40800],["a_f2","2027-01-19",111740]],"overdue":40800,"balance":152540} → yeni {"items":[["a_f3","2026-12-22",28000],["a_f2","2027-01-19",124540]],"overdue":28000,"balance":152540}
+ok 2 - kilitli · a (tam): yeni kod kararın sayısı ({"items":[["a_f3","2026-12-22",28000],["a_f2","2027-01-19",124540]],"overdue":28000,"balance":152540})
+ok 3 - kilitli · a (tam): bakiye aynı (1525.4)
+ok 4 - kilitli · b (tam): v2.5.0 = yeni ({"items":[["b_g3","2026-12-22",17200],["b_g2","2027-01-19",80000]],"overdue":17200,"balance":97200})
+ok 5 - kilitli · b (tam): kararın sayısı (aynı kalan sınıf)
+ok 6 - kilitli · b (tam): bakiye aynı (972)
+ok 7 - kilitli · cb (kısmi): beklenen fark ÇIKTI (S-T4-1 = A) — v2.5.0 {"items":[["cb_f3","2026-12-01",30000],["cb_f2","2027-02-01",90000]],"overdue":30000,"balance":120000} → yeni {"items":[["cb_f3","2026-12-01",20000],["cb_f2","2027-02-01",100000]],"overdue":20000,"balance":120000}
+ok 8 - kilitli · cb (kısmi): yeni kod kararın sayısı ({"items":[["cb_f3","2026-12-01",20000],["cb_f2","2027-02-01",100000]],"overdue":20000,"balance":120000})
+ok 9 - kilitli · cb (kısmi): bakiye aynı (1200)
+ok 10 - kilitli · ck (kısmi): v2.5.0 = yeni ({"items":[["ck_f","2026-05-01",2000],["ck_f3","2026-12-01",30000],["ck_f2","2027-02-01",100000]],"overdue":32000,"balance":132000})
+ok 11 - kilitli · ck (kısmi): kararın sayısı (aynı kalan sınıf)
+ok 12 - kilitli · ck (kısmi): bakiye aynı (1320)
+ok 13 - kilitli · c2 (kısmi): beklenen fark ÇIKTI (S-T4-1 = A) — v2.5.0 {"items":[["c2_f3","2026-12-01",30000],["c2_f2","2027-02-01",99000]],"overdue":30000,"balance":129000} → yeni {"items":[["c2_f3","2026-12-01",29000],["c2_f2","2027-02-01",100000]],"overdue":29000,"balance":129000}
+ok 14 - kilitli · c2 (kısmi): yeni kod kararın sayısı ({"items":[["c2_f3","2026-12-01",29000],["c2_f2","2027-02-01",100000]],"overdue":29000,"balance":129000})
+ok 15 - kilitli · c2 (kısmi): bakiye aynı (1290)
+ok 16 - kilitli · d (kısmi): v2.5.0 = yeni ({"items":[["d_s3","2026-12-01",20000]],"overdue":20000,"balance":20000})
+ok 17 - kilitli · d (kısmi): kararın sayısı (aynı kalan sınıf)
+ok 18 - kilitli · d (kısmi): bakiye aynı (200)
+ok 19 - kilitli · e (tam): beklenen fark ÇIKTI (S-T4-1 = A) — v2.5.0 {"items":[["e_p3","2026-12-22",40800],["e_p2","2027-01-19",111740]],"overdue":0,"balance":-152540} → yeni {"items":[["e_p3","2026-12-22",28000],["e_p2","2027-01-19",124540]],"overdue":0,"balance":-152540}
+ok 20 - kilitli · e (tam): yeni kod kararın sayısı ({"items":[["e_p3","2026-12-22",28000],["e_p2","2027-01-19",124540]],"overdue":0,"balance":-152540})
+ok 21 - kilitli · e (tam): bakiye aynı (-1525.4)
+ok 22 - kilitli · e2 (tam): beklenen fark ÇIKTI (S-T4-1 = A) — v2.5.0 {"items":[["e2_p3","2026-12-22",30000],["e2_p2","2027-01-19",67200]],"overdue":0,"balance":-97200} → yeni {"items":[["e2_p3","2026-12-22",17200],["e2_p2","2027-01-19",80000]],"overdue":0,"balance":-97200}
+ok 23 - kilitli · e2 (tam): yeni kod kararın sayısı ({"items":[["e2_p3","2026-12-22",17200],["e2_p2","2027-01-19",80000]],"overdue":0,"balance":-97200})
+ok 24 - kilitli · e2 (tam): bakiye aynı (-972)
+ok 25 - kilitli · g (tam): beklenen fark ÇIKTI (S-T4-1 = A) — v2.5.0 {"items":[["g_f3","2026-12-22",40800],["g_f2","2027-01-19",111740]],"overdue":40800,"balance":152540} → yeni {"items":[["g_f3","2026-12-22",28000],["g_f2","2027-01-19",124540]],"overdue":28000,"balance":152540}
+ok 26 - kilitli · g (tam): yeni kod kararın sayısı ({"items":[["g_f3","2026-12-22",28000],["g_f2","2027-01-19",124540]],"overdue":28000,"balance":152540})
+ok 27 - kilitli · g (tam): bakiye aynı (1525.4)
+ok 28 - kilitli · z (boş): v2.5.0 = yeni ({"items":[["z_f","2026-05-01",20000]],"overdue":20000,"balance":20000})
+ok 29 - kilitli · z (boş): kararın sayısı (aynı kalan sınıf)
+ok 30 - kilitli · z (boş): bakiye aynı (200)
+ok 31 - kilitsiz · a (tam): v2.5.0 = yeni ({"items":[["a_f3","2026-12-22",40800],["a_f2","2027-01-19",111740]],"overdue":40800,"balance":152540})
+ok 32 - kilitsiz · a (tam): bakiye aynı (1525.4)
+ok 33 - kilitsiz · b (tam): v2.5.0 = yeni ({"items":[["b_g3","2026-12-22",30000],["b_g2","2027-01-19",67200]],"overdue":30000,"balance":97200})
+ok 34 - kilitsiz · b (tam): bakiye aynı (972)
+ok 35 - kilitsiz · cb (kısmi): v2.5.0 = yeni ({"items":[["cb_f3","2026-12-01",30000],["cb_f2","2027-02-01",90000]],"overdue":30000,"balance":120000})
+ok 36 - kilitsiz · cb (kısmi): bakiye aynı (1200)
+ok 37 - kilitsiz · ck (kısmi): v2.5.0 = yeni ({"items":[["ck_f","2026-05-01",2000],["ck_f3","2026-12-01",30000],["ck_f2","2027-02-01",100000]],"overdue":32000,"balance":132000})
+ok 38 - kilitsiz · ck (kısmi): bakiye aynı (1320)
+ok 39 - kilitsiz · c2 (kısmi): v2.5.0 = yeni ({"items":[["c2_f3","2026-12-01",30000],["c2_f2","2027-02-01",99000]],"overdue":30000,"balance":129000})
+ok 40 - kilitsiz · c2 (kısmi): bakiye aynı (1290)
+ok 41 - kilitsiz · d (kısmi): v2.5.0 = yeni ({"items":[["d_s3","2026-12-01",20000]],"overdue":20000,"balance":20000})
+ok 42 - kilitsiz · d (kısmi): bakiye aynı (200)
+ok 43 - kilitsiz · e (tam): v2.5.0 = yeni ({"items":[["e_p3","2026-12-22",40800],["e_p2","2027-01-19",111740]],"overdue":0,"balance":-152540})
+ok 44 - kilitsiz · e (tam): bakiye aynı (-1525.4)
+ok 45 - kilitsiz · e2 (tam): v2.5.0 = yeni ({"items":[["e2_p3","2026-12-22",30000],["e2_p2","2027-01-19",67200]],"overdue":0,"balance":-97200})
+ok 46 - kilitsiz · e2 (tam): bakiye aynı (-972)
+ok 47 - kilitsiz · g (tam): v2.5.0 = yeni ({"items":[["g_f3","2026-12-22",40800],["g_f2","2027-01-19",111740]],"overdue":40800,"balance":152540})
+ok 48 - kilitsiz · g (tam): bakiye aynı (1525.4)
+ok 49 - kilitsiz · z (boş): v2.5.0 = yeni ({"items":[["z_f","2026-05-01",20000]],"overdue":20000,"balance":20000})
+ok 50 - kilitsiz · z (boş): bakiye aynı (200)
+ok 51 - sonradan · a (tam): beklenen fark ÇIKTI (S-T4-1-K = A) — v2.5.0 {"items":[["a_f3","2026-12-22",40800],["a_f2","2027-01-19",111740]],"overdue":40800,"balance":152540} → yeni {"items":[["a_f3","2026-12-22",28000],["a_f2","2027-01-19",124540]],"overdue":28000,"balance":152540}
+ok 52 - sonradan · a (tam): yeni kod kararın sayısı ({"items":[["a_f3","2026-12-22",28000],["a_f2","2027-01-19",124540]],"overdue":28000,"balance":152540})
+ok 53 - sonradan · a (tam): bakiye aynı (1525.4)
+ok 54 - sonradan · b (tam): beklenen fark ÇIKTI (S-T4-1-K = A) — v2.5.0 {"items":[["b_g3","2026-12-22",30000],["b_g2","2027-01-19",67200]],"overdue":30000,"balance":97200} → yeni {"items":[["b_g3","2026-12-22",17200],["b_g2","2027-01-19",80000]],"overdue":17200,"balance":97200}
+ok 55 - sonradan · b (tam): yeni kod kararın sayısı ({"items":[["b_g3","2026-12-22",17200],["b_g2","2027-01-19",80000]],"overdue":17200,"balance":97200})
+ok 56 - sonradan · b (tam): bakiye aynı (972)
+ok 57 - sonradan · cb (kısmi): beklenen fark ÇIKTI (S-T4-1-K = A) — v2.5.0 {"items":[["cb_f3","2026-12-01",30000],["cb_f2","2027-02-01",90000]],"overdue":30000,"balance":120000} → yeni {"items":[["cb_f3","2026-12-01",20000],["cb_f2","2027-02-01",100000]],"overdue":20000,"balance":120000}
+ok 58 - sonradan · cb (kısmi): yeni kod kararın sayısı ({"items":[["cb_f3","2026-12-01",20000],["cb_f2","2027-02-01",100000]],"overdue":20000,"balance":120000})
+ok 59 - sonradan · cb (kısmi): bakiye aynı (1200)
+ok 60 - sonradan · ck (kısmi): v2.5.0 = yeni ({"items":[["ck_f","2026-05-01",2000],["ck_f3","2026-12-01",30000],["ck_f2","2027-02-01",100000]],"overdue":32000,"balance":132000})
+ok 61 - sonradan · ck (kısmi): kararın sayısı (aynı kalan sınıf)
+ok 62 - sonradan · ck (kısmi): bakiye aynı (1320)
+ok 63 - sonradan · c2 (kısmi): beklenen fark ÇIKTI (S-T4-1-K = A) — v2.5.0 {"items":[["c2_f3","2026-12-01",30000],["c2_f2","2027-02-01",99000]],"overdue":30000,"balance":129000} → yeni {"items":[["c2_f3","2026-12-01",29000],["c2_f2","2027-02-01",100000]],"overdue":29000,"balance":129000}
+ok 64 - sonradan · c2 (kısmi): yeni kod kararın sayısı ({"items":[["c2_f3","2026-12-01",29000],["c2_f2","2027-02-01",100000]],"overdue":29000,"balance":129000})
+ok 65 - sonradan · c2 (kısmi): bakiye aynı (1290)
+ok 66 - sonradan · d (kısmi): v2.5.0 = yeni ({"items":[["d_s3","2026-12-01",20000]],"overdue":20000,"balance":20000})
+ok 67 - sonradan · d (kısmi): kararın sayısı (aynı kalan sınıf)
+ok 68 - sonradan · d (kısmi): bakiye aynı (200)
+ok 69 - sonradan · e (tam): beklenen fark ÇIKTI (S-T4-1-K = A) — v2.5.0 {"items":[["e_p3","2026-12-22",40800],["e_p2","2027-01-19",111740]],"overdue":0,"balance":-152540} → yeni {"items":[["e_p3","2026-12-22",28000],["e_p2","2027-01-19",124540]],"overdue":0,"balance":-152540}
+ok 70 - sonradan · e (tam): yeni kod kararın sayısı ({"items":[["e_p3","2026-12-22",28000],["e_p2","2027-01-19",124540]],"overdue":0,"balance":-152540})
+ok 71 - sonradan · e (tam): bakiye aynı (-1525.4)
+ok 72 - sonradan · e2 (tam): beklenen fark ÇIKTI (S-T4-1-K = A) — v2.5.0 {"items":[["e2_p3","2026-12-22",30000],["e2_p2","2027-01-19",67200]],"overdue":0,"balance":-97200} → yeni {"items":[["e2_p3","2026-12-22",17200],["e2_p2","2027-01-19",80000]],"overdue":0,"balance":-97200}
+ok 73 - sonradan · e2 (tam): yeni kod kararın sayısı ({"items":[["e2_p3","2026-12-22",17200],["e2_p2","2027-01-19",80000]],"overdue":0,"balance":-97200})
+ok 74 - sonradan · e2 (tam): bakiye aynı (-972)
+ok 75 - sonradan · g (tam): beklenen fark ÇIKTI (S-T4-1-K = A) — v2.5.0 {"items":[["g_f3","2026-12-22",40800],["g_f2","2027-01-19",111740]],"overdue":40800,"balance":152540} → yeni {"items":[["g_f3","2026-12-22",28000],["g_f2","2027-01-19",124540]],"overdue":28000,"balance":152540}
+ok 76 - sonradan · g (tam): yeni kod kararın sayısı ({"items":[["g_f3","2026-12-22",28000],["g_f2","2027-01-19",124540]],"overdue":28000,"balance":152540})
+ok 77 - sonradan · g (tam): bakiye aynı (1525.4)
+ok 78 - sonradan · z (boş): v2.5.0 = yeni ({"items":[["z_f","2026-05-01",20000]],"overdue":20000,"balance":20000})
+ok 79 - sonradan · z (boş): kararın sayısı (aynı kalan sınıf)
+ok 80 - sonradan · z (boş): bakiye aynı (200)
+ok 81 - pos · kilitli · tam: v2.5.0 [["2027-01-02",0,[["payment","2027-01-02",1000]]],["2027-01-03",1000,[["payment","2027-01-02",1000]]]] = yeni [["2027-01-02",0,[["payment","2027-01-02",1000]]],["2027-01-03",1000,[["payment","2027-01-02",1000]]]]
+ok 82 - pos · kilitli · tam: S-KD3-1 = a (iade ayrı kalem 02.01; gecikmiş 02.01 / 03.01)
+ok 83 - pos · kilitli · bağlı: v2.5.0 [["2027-01-02",0,[["payment","2027-01-02",1000]]],["2027-01-03",1000,[["payment","2027-01-02",1000]]]] = yeni [["2027-01-02",0,[["payment","2027-01-02",1000]]],["2027-01-03",1000,[["payment","2027-01-02",1000]]]]
+ok 84 - pos · kilitli · bağlı: S-KD3-1 = a (iade ayrı kalem 02.01; gecikmiş 02.01 / 03.01)
+ok 85 - pos · kilitli · kısmi: v2.5.0 [["2027-01-02",20000,[["F1","2026-12-15",20000],["payment","2027-01-02",1000]]],["2027-01-03",21000,[["F1","2026-12-15",20000],["payment","2027-01-02",1000]]]] = yeni [["2027-01-02",20000,[["F1","2026-12-15",20000],["payment","2027-01-02",1000]]],["2027-01-03",21000,[["F1","2026-12-15",20000],["payment","2027-01-02",1000]]]]
+ok 86 - pos · kilitli · kısmi: S-KD3-1 = a (iade ayrı kalem 02.01; gecikmiş 02.01 / 03.01)
+ok 87 - pos · kilitsiz · tam: v2.5.0 [["2027-01-02",0,[["payment","2027-01-02",1000]]],["2027-01-03",1000,[["payment","2027-01-02",1000]]]] ≠ yeni [["2027-01-02",1000,[["F1","2026-12-15",1000]]],["2027-01-03",1000,[["F1","2026-12-15",1000]]]]
+ok 88 - pos · kilitsiz · tam: S-SUR-1 = B (F1 kendi vadesiyle açık, ayrı kalem yok)
+ok 89 - pos · kilitsiz · bağlı: v2.5.0 [["2027-01-02",0,[["payment","2027-01-02",1000]]],["2027-01-03",1000,[["payment","2027-01-02",1000]]]] ≠ yeni [["2027-01-02",1000,[["F1","2026-12-15",1000]]],["2027-01-03",1000,[["F1","2026-12-15",1000]]]]
+ok 90 - pos · kilitsiz · bağlı: S-SUR-1 = B (F1 kendi vadesiyle açık, ayrı kalem yok)
+ok 91 - pos · kilitsiz · kısmi: v2.5.0 [["2027-01-02",20000,[["F1","2026-12-15",20000],["payment","2027-01-02",1000]]],["2027-01-03",21000,[["F1","2026-12-15",20000],["payment","2027-01-02",1000]]]] ≠ yeni [["2027-01-02",21000,[["F1","2026-12-15",21000]]],["2027-01-03",21000,[["F1","2026-12-15",21000]]]]
+ok 92 - pos · kilitsiz · kısmi: S-SUR-1 = B (F1 kendi vadesiyle açık, ayrı kalem yok)
+ok 93 - zincir · k1 · T: beklenen fark ÇIKTI (S-T4-1 = A (tur 1))
+ok 94 - zincir · k1 · F: v2.5.0 = yeni
+ok 95 - zincir · k1 · G: v2.5.0 = yeni
+ok 96 - zincir · k1 · MH: beklenen fark ÇIKTI (S-T4-1-K = A (tur 2))
+ok 97 - zincir · k1 · SK: beklenen fark ÇIKTI (28 = A + S255 = A (tur 3, G3))
+ok 98 - zincir · k1: grupsuz anahtar değişmedi
+ok 99 - zincir · k1: yeni kod kararın sayısı
+ok 100 - zincir · k1: bakiye aynı
+ok 101 - zincir · k2 · T: beklenen fark ÇIKTI (S-T4-1 = A (tur 1))
+ok 102 - zincir · k2 · F: v2.5.0 = yeni
+ok 103 - zincir · k2 · G: v2.5.0 = yeni
+ok 104 - zincir · k2 · MH: beklenen fark ÇIKTI (S-T4-1-K = A (tur 2))
+ok 105 - zincir · k2 · SK: beklenen fark ÇIKTI (28 = A + S255 = A (tur 3, G3))
+ok 106 - zincir · k2: grupsuz anahtar değişmedi
+ok 107 - zincir · k2: yeni kod kararın sayısı
+ok 108 - zincir · k2: bakiye aynı
+ok 109 - zincir · k3 · T: v2.5.0 = yeni
+ok 110 - zincir · k3 · F: beklenen fark ÇIKTI (S-T4-1-K = A (tur 2))
+ok 111 - zincir · k3 · G: v2.5.0 = yeni
+ok 112 - zincir · k3 · MH: v2.5.0 = yeni
+ok 113 - zincir · k3 · SK: v2.5.0 = yeni
+ok 114 - zincir · k3: grupsuz anahtar değişmedi
+ok 115 - zincir · k3: yeni kod kararın sayısı
+ok 116 - zincir · k3: bakiye aynı
+ok 117 - zincir · k4 · T: v2.5.0 = yeni
+ok 118 - zincir · k4 · F: beklenen fark ÇIKTI (SK-65 = A (tur 3) + S-T4-1-K = A)
+ok 119 - zincir · k4 · G: v2.5.0 = yeni
+ok 120 - zincir · k4 · MH: v2.5.0 = yeni
+ok 121 - zincir · k4 · SK: v2.5.0 = yeni
+ok 122 - zincir · k4: grupsuz anahtar değişmedi
+ok 123 - zincir · k4: yeni kod kararın sayısı
+ok 124 - zincir · k4: bakiye aynı
+ok 125 - zincir · k5 · T: v2.5.0 = yeni
+ok 126 - zincir · k5 · F: beklenen fark ÇIKTI (S-T4-1-K = A (tur 2))
+ok 127 - zincir · k5 · G: v2.5.0 = yeni
+ok 128 - zincir · k5 · MH: v2.5.0 = yeni
+ok 129 - zincir · k5 · SK: v2.5.0 = yeni
+ok 130 - zincir · k5: grupsuz anahtar değişmedi
+ok 131 - zincir · k5: yeni kod kararın sayısı
+ok 132 - zincir · k5: bakiye aynı
+# tests 132
+# pass 132
+# fail 0
+
+[kanit] kl-v250-sinif-UTC: GEÇTİ · çıkış 0 · 132/132 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 67b4de4 +1 izlenmeyen · linux 6.18.44-fc-v1098 x64 · Node v22.23.4
