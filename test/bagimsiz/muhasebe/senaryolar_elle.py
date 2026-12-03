@@ -5195,7 +5195,7 @@ S("s158-b15-kldk2-kilitten-sonra-bagli-iade", ["S-KLDK-2", "S-T4-1", "karar (3)"
 }}, aciklama="Bakım 15 İ15-6: S-KLDK-2 = A — iade yazıldığı anda kilit varsa ve asıl fatura kilitli dönemde ise karar (4) küçülmesi yok; S-T4-1 çizgisi.")
 
 # ------------------------------------------------------------------------------------------------ S162 — S-KLDK-2 = A + S19 A: iadeden SONRA kilit kaldırılsa da küçülme yok (kilit = iadenin YAZILDIĞI an)
-S("s162-b15-kldk2-kilit-sonra-kalkar", ["S-KLDK-2", "S19", "karar (4)"], [
+S("s162-b15-kldk2-kilit-sonra-kalkar", ["S-KLDK-2", "S19", "EK-2B 28", "karar (4)"], [
     o("satis_faturasi", "2026-12-01", id="SKF", cari="C1", M=90000, K=0),
     o("taksit_karti", "2026-12-02", id="KS", cari="C1", kaynak="mevcut_borc", toplam=60000,
       taksitler=[{"vade": "2027-02-01", "tutar": 20000}, {"vade": "2027-03-01", "tutar": 20000}, {"vade": "2027-04-01", "tutar": 20000}]),
@@ -5203,16 +5203,22 @@ S("s162-b15-kldk2-kilit-sonra-kalkar", ["S-KLDK-2", "S19", "karar (4)"], [
     o("donem_kilitle", tarih="2026-12-31"),
     o("satis_faturasi", "2027-01-05", id="SKF2", cari="C1", M=30000, K=0),
     o("satis_iade_faturasi", "2027-01-10", id="SI", cari="C1", M=30000, K=0, asil_fatura="SKF"),
-    o("donem_kilidi_ac"),
-    R("g", "gecikmis", cari="C1", tarih="2027-01-15"), R("kt", "kartlar", cari="C1", tarih="2027-01-15"),
+    o("donem_kilitle", tarih="2027-01-31"),                  # kilit iadeden SONRA ileri alınır
+    R("g1", "gecikmis", cari="C1", tarih="2027-01-15"), R("kt1", "kartlar", cari="C1", tarih="2027-01-15"),
+    o("donem_kilidi_ac"),                                    # kilit kaldırılır
+    R("g2", "gecikmis", cari="C1", tarih="2027-01-15"),
     MZ("mz", "2026-01-01", "2027-12-31"),
 ], {"A": {
-    # S19 A (muhasebe kuyruğunun kilit ölçüsü bağın YAZILDIĞI an — KULLANICI): iade 31.12 kilidi varken yazıldı → s158 ile AYNI sayılar (cari kâhini burada SUSAR — §47 Y35-13 (b))
-    "g/gecikmis": 0,
-    "kt": {"KS": {"kapali": False, "taksitler": [{"vade": "2027-02-01", "tutar": 20000, "kalan": 20000}, {"vade": "2027-03-01", "tutar": 20000, "kalan": 20000},
-                                                 {"vade": "2027-04-01", "tutar": 20000, "kalan": 20000}]}},
+    # (1) S19 A (KULLANICI — muhasebe kuyruğunun kilit ölçüsü bağın YAZILDIĞI an; sonradan ilerleyen kilit değiştirmez): etkin L = min(31.12, 31.01) = 31.12 → s158 ile AYNI: gecikmiş 0, kart küçülmez
+    "g1/gecikmis": 0,
+    "kt1": {"KS": {"kapali": False, "taksitler": [{"vade": "2027-02-01", "tutar": 20000, "kalan": 20000}, {"vade": "2027-03-01", "tutar": 20000, "kalan": 20000},
+                                                  {"vade": "2027-04-01", "tutar": 20000, "kalan": 20000}]}},
+    # (2) Y11 / EK-2B 28 (kâhinin MEVCUT kuralı): kilit kaldırılınca kural o dönem için kalkar → iade kilitsiz yazılmış gibi: karar (4) küçülmesi (S-KLDK-2'nin B ailesi) → SKF2 300 açık, vadesi 05.01 → gecikmiş 300
+    # (ELLE HESAP DÜZELTMESİ, ilk koşudan sonra: ilk elle hesap EK-2B 28'i unutup kaldırmadan sonra da s158 sayılarını yazmıştı — kural değişmedi; cari kâhini bu durumda SUSAR — §47 Y35-13 (b))
+    "g2/gecikmis": 30000,
+    # bakiye iki durumda da 900 + 300 − 300 − 300 = 600
     "mz/satirlar/120|C1/bakiye": 60000, "redler": [],
-}}, aciklama="Bakım 15 (kc35 öz test): S-KLDK-2 = A + S19 A — iadeden sonra kilit kaldırılır; muhasebe kuyruğu yazılış kilidini kullanır (s158 ile aynı); cari kâhini SUS (BAŞ MİMAR ayrışması).")
+}}, aciklama="Bakım 15 (kc35 öz test): S-KLDK-2 = A + S19 A — iadeden sonra kilit ileri alınınca küçülme yine yok; kilit kaldırılınca EK-2B 28 ile kural kalkar (küçülme). Cari kâhini kaldırmada SUS.")
 
 # ------------------------------------------------------------------------------------------------ S159 — S-K3-1 = A: kilitten SONRA yazılmış Mahsup Et (kapanmış satış faturası)
 S("s159-b15-sk31-mahsup-kilitten-sonra", ["S-K3-1", "S-T4-1", "karar (3)", "S19"], [
