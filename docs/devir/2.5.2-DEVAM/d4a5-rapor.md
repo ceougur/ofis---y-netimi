@@ -237,3 +237,19 @@ kesin hüküm ana oturumun hız kabul ölçümünde (`ana-kabul/betik/kabul.sh`,
 
 Ders 57 (hesaplanmış stil, `yeni-sonuc.json`): Fatura değeri ile komşu değer hücresi (Cari / Lehtar "Tedarikçi 10 T11") AYNI — DM Sans, 13.5px, 650, satır 18.225px, renk rgb(20, 43, 37); iki kartta da. Sayfa hatası (pageerror) 0.
 Not: tarih kutularındaki "mm/dd/yyyy" ölçüm betiğinin tarayıcı dilinden (en-US) — ürünün görünümü değil.
+
+## §11 İş 6 — KÂHİN KARŞILAŞTIRMASI (bu devam; kâhin DEĞİŞMEDİ; taban `/dev/shm/d4a5d-eski` = 7da725066, son kod `/dev/shm/d4a5d-yeni` = 6df1fa8b1 anlığı — ürün kodu HEAD ile aynı; kanıt `docs/kanit/2026-12-03/d4a5d-kahin/`, betik `betik-kahin.sh.txt`)
+
+| Koşu (CI adımıyla aynı komut) | Taban | Son kod | Süre | Not |
+|---|---|---|---|---|
+| `npm run test:kahin-cari` (UTC) | GEÇTİ — 29.333 / 29.333 denetim, 0 fark, 7 bilinen sınır, 385 yapım aşaması (ayrı sayılır) | GEÇTİ — 29.333 / 29.333, aynı sayılar | ~14,5 dk (her biri) | — |
+| `npm run test:kahin-defter` (UTC) | GEÇTİ — 187 denetim, 0 fark, 0 yakalanmayan mutasyon | GEÇTİ — aynı | 9 sn | — |
+| Muhasebe / devir sürücüsü `test/bagimsiz/muhasebe-surucu/kos.mjs` (171 senaryo, iki TZ kendi içinde) | çıkış 1 — tests 19.466, pass 18.878, fail 154, skipped 434; sınıflar AYNI 18.424 · U 454 · P 24 · K 90 · R 24 · SINIFLANMADI 4 · ÖLÇÜLEMEDİ 412 · SUSMA 22 | çıkış 1 — BİREBİR aynı sayılar ve sınıflar | ~19 dk (her biri) | taban ↔ son kod çıktısı satır satır aynı; `surucu-fark-eski-yeni.txt` yalnız 936. satır: "Ölçüm (olay döngüsü en çok, ms)" — zamanlama ölçümü, içerik değil |
+
+Değerlendirme: bu turun hiçbir değişikliği kâhinlerin gördüğü bir yanıtı değiştirmedi. Sürücünün 154 başarısızı tabanda da aynı (bu turdan önceki bilinen kâhin ↔ program farkları; sınıfları
+yukarıda — yeni fark YOK, kapanan fark YOK). Sürücünün devirle ilgili senaryoları (ör. s123 hesapsız açılış öncesi devir, s128 değersiz alacak devir, s151 evrak yön / durum devir)
+iki kodda da "öz denetim TAMAM", hepsi AYNI. Bu turun düzelttiği durumları BİREBİR üreten (K'de bakiyesi kalan 102.00 / 108.00 ile takas, ≤K şüpheliye alınmış ve K'de açık kayıt, kapanmış
+faturalı kalan evrak, K'de bankada tahsildeki evrak, Açılış Eşleştirme ile 590) sürücü senaryosu olup olmadığı DOĞRULANMADI — bu sınıfların kanıtı §2 (100 bin sınıf tablosu), §4 (taban kırmızı
+→ yeşil) ve §8 (mutasyon). Önerilen: devir kâhini / sürücü bakımına bu beş sınıf için senaryo (kâhin bu turun dosya sınırı dışında — SONRAKİ bakımda).
+Yük: koşular 15:27–16:01 UTC, yük 3,7–4,8 (dört ajan + ana oturum) — hız ölçümü değil, sonuç sayıları yükten bağımsız.
+Geçersiz sayılan eski koşular: kesintiden önceki 'yeni' kâhin koşuları (14:30, 32dac8fe4'ten ÖNCE) kanıt SAYILMADI; hepsi yukarıda son kodla yinelendi.
