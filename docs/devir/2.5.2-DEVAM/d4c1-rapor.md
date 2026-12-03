@@ -3,6 +3,9 @@
 Yazan: D4c tur 1 DEVAM ajanı (03.12.2026; önceki ajan 02.12 ~19:00 UTC'de kullanım sınırıyla kesildi — FARK 1). Taban `t252-d4c1-taban` (4d82ddf0 = D4b tur 2 ucu); devam ucu
 `t252-d4c1-kesik` (23433834). Önceki ajanın iki commit'i (tasarım notu 2180b08c, sunucu tarafı 23433834) KENDİ KODUM GİBİ sınandı: eski kod kırmızısı, yenide yeşil, mutasyon — bütün D4c farkı.
 Tasarım notu `d4c1-tasarim.md` (§10'da bu turun gerekçeli değişiklikleri), Yenile notu `d4c-yenile-tasarim.md`.
+İKİNCİ DEVAM (03.12.2026): ilk devam ajanı ~01:00 UTC'de kapsayıcı yenilenince kesildi (uç c44b6d086 = `t252-d4c1-kesik2`); ikinci devam ajanı yalnız kalan işleri yaptı —
+hız ölçüm aracının commit edilmemiş farkı (ana oturumun sakladığı yamadan) commit'lendi ve ölçüm yapıldı (§9), §2 / §3'ün son koşu satırları kanıttan dolduruldu, §23 yazıldı.
+Biten adımlar (eski kod kırmızısı, mutasyon iki TZ, son kod 45 / 45 iki TZ, komşular) YENİDEN KOŞULMADI; ürün kodu bu devamda DEĞİŞMEDİ.
 
 ## 0. DEĞİŞEN GÖZLENEBİLİR DAVRANIŞ (önce → sonra; ekran YOK — yalnız yönetici API'si, ekran D5)
 1. **Devri Geri Al (YENİ).** Önce: devir geri alınamıyordu (uç yok — eski kodda 404). Sonra: `GET /api/admin/devir/geri-al/on-bilgi`, `POST /api/admin/devir/geri-al`, `GET /api/admin/devir/geri-al/:id`.
@@ -27,7 +30,19 @@ betiği `test/devir-d4c1-hiz-olcum.mjs`. Belgeler `d4c1-tasarim.md`, `d4c-yenile
 companies.mjs / whatsapp DEĞİŞMEDİ (gerekmedi). Tek borç sırası dosyaları, plan*.mjs, preflight.mjs, D4a tur 1 dosyaları, ledger-vouchers / ledger-snapshots DEĞİŞMEDİ. GÖÇ YOK.
 
 ## 2. TARAMA (komşular — ders 10)
-(§2a'da doldurulur — koşu sürüyor.)
+Komşu listesi 189 test dosyası (`docs/kanit/2026-12-03/d4c1-komsu-liste.txt`; `devir-d4c1-*` hariç), 4 parçada (TEST BÖLME), TZ=UTC, `kanit.mjs kos`:
+| Parça | Kapsam | Commit (kod) | Süre | Sayılar | Çıkış |
+|---|---|---|---|---|---|
+| `d4c1-komsu-p0` | 49 dosya (accounts-stock … devir-d3-damga-kaynak) | 18fe8d5b2 | 116,2 sn | 666 / 666; başarısız / iptal / atlanan 0 | 0 |
+| `d4c1-komsu-p1` | 50 dosya (devir-d3-damga … goc-244-silinen-numara) | e18ff7a02 | 122,0 sn | 468 / 468 | 0 |
+| `d4c1-komsu-p2` | 46 dosya (goc-245-cari-vade … s127-tek-kez-250) | e18ff7a02 | 127,9 sn | 603 / 603 | 0 |
+| `d4c1-komsu-p3` | 44 dosya (sema-kapisi-bs7 … yedek-220) | e18ff7a02 | 191,1 sn | 508 / 508 | 0 |
+| TOPLAM | 189 dosya | — | 557 sn | 2.245 / 2.245 | GEÇTİ (4 / 4 parça tam) |
+
+18fe8d5b2 ile e18ff7a02 / c44b6d086 arasında `server`, `test`, `client`, `tools` farkı YOK (yalnız kanıt ve rapor) → dört parça aynı kodu sınar. Şema kapısı (`sema-kapisi-bs7`) ve
+geri yükleme testleri (`yedek-220*`, `banka-210-gg-geri-yukle`, `geri-yukleme-uyari-244`, `isgecmisi-230-geri-yukleme-yetki`, WhatsApp geri yükleme testleri) listede (ders 10).
+TARAMA ÖLÇÜTÜ: ilk devam ajanının listeyi üreten `git grep` ifadesi kayda geçmedi (kesildi); ikinci devam ajanının yeniden kurma denemesi (geri yükleme / devir / bakım / WhatsApp
+anahtar sözcükleri) 268 dosya verdi, 178'i listeyle ortak — liste o ifadeyle birebir değil. Ana oturum yeniden koşusunda komşu listesini kendi taramasıyla kurmalı (DOĞRULANMADI §19).
 
 ## 3. Yeni testler — kırmızı nedeni + yeşil (iki TZ)
 | Dosya (test sayısı) | Eski kod (taban 4d82ddf0, ayrı `git archive` kopyası) | Yeni kod UTC · Europe/Istanbul |
@@ -36,8 +51,9 @@ companies.mjs / whatsapp DEĞİŞMEDİ (gerekmedi). Tek borç sırası dosyalar�
 | `devir-d4c1-geri-al-yollar` (5) | 0 / 5 — 5 × "Devri Geri Al yok (eski kod)" | 5 / 5 · 5 / 5 |
 | `devir-d4c1-kesinti` (32) | 0 / 32 — 32 × "Devri Geri Al yok (eski kod)" | 32 / 32 · 32 / 32 |
 | `devir-d4c1-ileti` (5) | 0 / 5 — "Devri Geri Al'ın iletileri yok" (2), "Devri Geri Al yok" (2), bakım kapısı: eski cümle "Devir şirketin verisini arşiv ve yeni yıl olarak ayırırken…" (beklenen "Devir geri alınırken…") | 5 / 5 · 5 / 5 |
-| `devir-d4c1-whatsapp` (2) | 0 / 1 — "Devri Geri Al yok (eski kod)" (ikinci test sonra eklendi; aynı kapıyla başlar) | 2 / 2 · 2 / 2 (son koşu §3a) |
-Kanıt: `d4c1-eski-*` (5 dosya), `d4c1-yeni-UTC` / `d4c1-yeni-Europe-Istanbul` 44 / 44 (commit d76b24a; whatsapp'ın ikinci testinden önce) + son koşu (§3a).
+| `devir-d4c1-whatsapp` (2) | 0 / 1 — "Devri Geri Al yok (eski kod)" (ikinci test sonra eklendi; aynı kapıyla başlar) | 2 / 2 · 2 / 2 (son koşu) |
+Kanıt: `d4c1-eski-*` (5 dosya), `d4c1-yeni-UTC` / `d4c1-yeni-Europe-Istanbul` 44 / 44 (commit d76b24a; whatsapp'ın ikinci testinden önce) + SON KOŞU `d4c1-son-UTC` 45 / 45 (81,9 sn) ve `d4c1-son-Europe-Istanbul`
+45 / 45 (78,2 sn) — commit e18ff7a02 (ürün ve test kodu c44b6d086 ile aynı), çıkış 0, başarısız / iptal / atlanan 0.
 
 ## 4. Kabul koşullarının sayıları
 - Geri Al'dan SONRA canlı = devir öncesi yedek: veri özeti (16 tablo + devir / kilit ayarları) AYNI; `tablesOf` (ortak katman / iz / ayar dışındaki BÜTÜN tablolar satır sayısı + 6 para toplamı)
@@ -162,6 +178,7 @@ bakım kapısı cümlesiyle (yukarıda §0-3). Ana oturumun okuması için örne
 - WhatsApp (iii'): geri yüklemeden (ve Geri Al'dan) sonra makine defterinde durdurulmuş işin DOSYADAKİ satırı "running" kalıyor (iki yolda da AYNI; işçi göndermiyor). Bugünkü geri yüklemenin
   davranışı — Geri Al'a özgü değil; ekranda nasıl göründüğü OKUNMADI. M6 deneyinde `onRestored` atlanınca da ileti GİTMEDİ (ileti sayısı 0) — işçinin göndermemesinin nedeni okunmadı; testin dişi
   defterdeki "stop:restored" satırıdır.
+- Komşu taramasının ölçütü (§2): liste kanıtta, onu üreten ifade kayıtta yok.
 - Plan metnindeki "s28" / "G10.24" maddeleri bu turda okunmadı (Yenile notu özetten).
 - Windows'ta çalışma (ana oturum CI ile).
 
