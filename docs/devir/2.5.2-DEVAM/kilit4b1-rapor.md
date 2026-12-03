@@ -58,7 +58,7 @@ Tek hesap: `server/routes/ledger.mjs` → `lockGuide(previous)`. Ret iletisi (PU
 - `test/e2e/senaryo-kilit4b1-252.mjs` (yeni): ekran senaryosu. ci.yml'ye EKLENMEDİ, §15'e bakın.
 - `test/kilit4a-s-kldk-1-252.test.mjs`: L = E beklentisi (madde 4).
 - `test/kilit-mutasyon-251.mjs`:
-  - M9 ve R8'in "from" metni yeni yere taşındı. Anlam aynı; ikisi de koşuldu (§7).
+  - M9 ve R8'in "from" metni yeni yere taşındı. Anlam aynı; ikisi de koşuldu (§6).
   - T1–T9 eklendi.
 - Kanıt: `docs/kanit/2026-12-03/kilit4b1-*`.
 - Belge: tasarım notu ve bu rapor.
