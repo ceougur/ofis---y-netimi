@@ -1,0 +1,32 @@
+{
+  "ad": "bkt2-yeni-birim-utc",
+  "komut": "node --test test/bkt2-grup-tahsilat-acilis-252.test.mjs test/mi2d-grup-raporu-252.test.mjs test/mi2-grup-ozeti-251.test.mjs test/bkt2-canli-imlec-252.test.mjs",
+  "commit": "d96e7e6ad8ae760f356e97410f087c894d544d69",
+  "dal": "worktree-agent-ad016ea18add50435",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T07:48:58.152Z",
+  "sure_sn": 4.4,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 44,
+    "gecen": 44,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/bkt2/kanit/2026-12-03/bkt2-yeni-birim-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ad016ea18add50435",
+  "ham_cikti_sha256": "bda14fa6428f13d1517dd8094f685a0784f7d57f3c37832e82e94b96f3fcee05",
+  "ham_cikti_bayt": 17568
+}
