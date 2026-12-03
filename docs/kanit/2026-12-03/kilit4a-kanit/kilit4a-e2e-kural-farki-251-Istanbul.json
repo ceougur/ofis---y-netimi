@@ -1,0 +1,32 @@
+{
+  "ad": "kilit4a-e2e-kural-farki-251-Istanbul",
+  "komut": "node test/e2e/senaryo-kilit-kural-farki-251.mjs",
+  "commit": "246b832377bea60ba792bcc53f7b82f17078067d",
+  "dal": "worktree-agent-a7d75abb49af3f8c6",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T06:23:01.467Z",
+  "sure_sn": 7.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 12,
+    "gecen": 12,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kilit4a/kanit/2026-12-03/kilit4a-e2e-kural-farki-251-Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a7d75abb49af3f8c6",
+  "ham_cikti_sha256": "0c58ec3f87508fa550c76ada055ab6f50e07688b02e89a3b467985d31f8ce02b",
+  "ham_cikti_bayt": 3086
+}

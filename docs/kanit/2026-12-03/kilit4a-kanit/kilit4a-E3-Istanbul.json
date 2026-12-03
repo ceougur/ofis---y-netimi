@@ -1,0 +1,32 @@
+{
+  "ad": "kilit4a-E3-Istanbul",
+  "komut": "node --test --test-concurrency=1 test/donmus-defter-bellek-250.test.mjs test/fis-defteri-kayit-250.test.mjs test/hesap-plani-sinif-250.test.mjs test/hesapsiz-acilis-v249-250.test.mjs test/kapali-kart-ekstre-tarihi-250.test.mjs test/pos-komisyon-v249-250.test.mjs test/supheli-kuyruk-defter-250.test.mjs test/yazim-duzeni.test.mjs test/platform-tasinabilirlik.test.mjs",
+  "commit": "246b832377bea60ba792bcc53f7b82f17078067d",
+  "dal": "worktree-agent-a7d75abb49af3f8c6",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T06:33:17.180Z",
+  "sure_sn": 27.6,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 82,
+    "gecen": 82,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kilit4a/kanit/2026-12-03/kilit4a-E3-Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a7d75abb49af3f8c6",
+  "ham_cikti_sha256": "b5b9d328d66d0f825741a92a70c9b68ae1b0dd192103c21402f8175b1273931f",
+  "ham_cikti_bayt": 34904
+}

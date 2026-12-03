@@ -1,0 +1,21 @@
+(node:30667) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30667) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+■ Cari kartı: kilitten sonra bağlı girilen tahsilatın satırı faturaya yazılamayan kısmı söyler
+  ✓ satırın notu: "Bu tahsilatın ₺128,00 tutarındaki kısmı, bağlı olduğu fatura kilitli dönemde kapandığı için vadesi en önce gelen açık borca gitti."
+  ✓ notu yalnız kesilen tahsilat taşır (1)
+  ✓ Gecikmiş Borç ₺280,00 (S-T4-1 = A)
+
+■ Fatura kartı: Bu Faturayı Kapatanlar'da bağlı olup yazılamayan tutar
+  ✓ fatura kartının notu: "06.01.2027 tarihli Tahsilat ₺128,00 bu faturaya bağlıydı; fatura kilitli dönemde kapandığı için bu tutar vadesi en önce gelen açık borca gitti."
+  ✓ kapatanlar listesinde 128,00 yok (fatura kilit anındaki kapanışıyla)
+
+■ Kesinti olmayan carinin kartında not yok (ck — bağ açık kısımdan küçük)
+  ✓ not yok
+  ✓ sayfa hatası yok ()
+
+# tests 7
+# pass 7
+# fail 0
