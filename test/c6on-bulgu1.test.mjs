@@ -91,20 +91,29 @@ describe("2.5.2 Ç6-ÖN BULGU-1 — kilit fişin yılından önceye geri çekilm
       for (const key of ["bsNow", "bs0630", "bs1231"]) assert.deepEqual(data(yeni, key), data(eski, key), `${sinif} ${key}: Bilanço 2.5.1 ile BİREBİR`);
     });
 
-    it(`${sinif}: KALAN = 0 (iki etkin fiş) — fişi içeren Gelir Tablosu'nda neden yok; ham neden yokken bilgi satırı da yok (bugünkü kural); yanıtlar 2.5.1 ile AYNEN`, { timeout: 300_000 }, async () => {
+    it(`${sinif}: iki etkin fiş — t = 20.10.2026 KALAN = 0 (neden yok, ham neden yokken bilgi de yok); t = 30.06.2026 yalnız ikinci fiş yazılmış → neden aynı t'deki Bilanço'nun KALAN'ı`, { timeout: 300_000 }, async () => {
       const { durum, yeni, eski } = await hucre(sinif, ["fis", "kilit:2025-12-31", "fis"]);
       assert.deepEqual(durum.fisler.map(fis => fis.date), ["2026-07-01", "2026-01-01"], `${sinif}: iki fiş`);
       assert.equal(data(yeni, "plan").code, "rule-diff-nothing", `${sinif}: Yönetim kalan 0`);
-      for (const key of ["gt26", "gt26a", "gt26b"]) {
+      // t = 20.10.2026: iki fiş de yazılmış → KALAN 0 → neden yok; ham neden yokken bilgi satırı da yok (c6h-kural-farki-fis kuralı; BAŞ MİMAR KARARI GEREKİYOR).
+      for (const key of ["gt26", "gt26b"]) {
         const gt = data(yeni, key);
         assert.equal(nedenOf(gt), null, `${sinif} ${key}: KALAN 0 → neden yok`);
-        assert.equal(gt.bilgi, undefined, `${sinif} ${key}: ham neden yokken bilgi satırı yok (c6h-kural-farki-fis kuralı; BAŞ MİMAR KARARI GEREKİYOR)`);
+        assert.equal(gt.bilgi, undefined, `${sinif} ${key}: ham neden yokken bilgi satırı yok`);
+        assert.equal(tutarlar(gt), tutarlar(data(eski, key)), `${sinif} ${key}: 2.5.1 ile AYNEN`);
       }
+      // t = 30.06.2026 (01.01–30.06.2026): §11.2 "t'deki tablo t'ye kadar yazılmış fişleri içerir" — yalnız ikinci fiş (01.01.2026) dönemin İÇİNDE, birinci (01.07.2026) henüz yok → KALAN ≠ 0
+      // (ikinci fişin satırları t'de fazla + 2025 farkının t'de düzeltilmemiş kısmı). KÂHİN: 2.5.1'in AYNI t'deki Bilanço'sunun KALAN'ı (Bilanço yolu değişmedi), 6 / 7 ve 153 satırları.
+      const bs0630 = nedenOf(data(eski, "bs0630"))?.ayrinti.filter(text => gtHesap(text.slice(0, 3))) || [];
+      assert.ok(bs0630.length, `${sinif}: 2.5.1 Bilanço 30.06.2026 KALAN ile (yalnız ikinci fiş yazılmış)`);
+      const gt26a = data(yeni, "gt26a");
+      assert.deepEqual(nedenOf(gt26a)?.ayrinti, bs0630, `${sinif} gt26a: fişi (01.01.2026) içeren 01.01–30.06.2026 Gelir Tablosu'nun nedeni = aynı t'deki Bilanço'nun KALAN'ı`);
+      assert.equal(tutarlar(gt26a), tutarlar(data(eski, "gt26a")), `${sinif} gt26a: tutarlar 2.5.1 ile AYNI`);
       // Bilanço'da da AYNI tek işlev kuralı: kilitli kısmın (≤ 31.12.2025) ham farkı varsa (kasa, elle: 2025 farkı) bilgi satırı; yoksa (pos, stok) neden de bilgi de yok.
       const ham2025 = Boolean(nedenOf(data(eski, "bs1231")));
       assert.deepEqual(data(yeni, "bsNow").bilgi?.map(row => row.baslik), ham2025 ? ["Kural Farkı Düzeltildi (Fiş 2026-000002, Fiş 2026-000001)"] : undefined, `${sinif}: Bilanço bilgi satırı (ham 2025 farkı ${ham2025})`);
       assert.equal(nedenOf(data(yeni, "bsNow")), null, `${sinif}: Bilanço KALAN 0 → neden yok`);
-      for (const key of Object.keys(OKUMA)) if (key !== "plan") assert.deepEqual(data(yeni, key), data(eski, key), `${sinif} ${key}: 2.5.1 ile AYNEN`);
+      for (const key of ["gt25", "bsNow", "bs0630", "bs1231"]) assert.deepEqual(data(yeni, key), data(eski, key), `${sinif} ${key}: 2.5.1 ile AYNEN`);
     });
 
     it(`${sinif}: KOMŞU — kilit kaldırılmış + etkin fiş (2.5.1 verisi): BUGÜNKÜ yanıt ölçülür (kodlanmadı — KULLANICIYA SORULMALI); yeni kodda bu durum kurulamaz (409)`, { timeout: 300_000 }, async () => {
