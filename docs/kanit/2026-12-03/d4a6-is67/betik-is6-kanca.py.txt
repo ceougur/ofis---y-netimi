@@ -1,0 +1,37 @@
+import sys
+root = sys.argv[1]
+
+
+def edit(rel, pairs):
+    p = f"{root}/{rel}"
+    t = open(p, encoding="utf-8").read()
+    for a, b in pairs:
+        assert t.count(a) == 1, (rel, a[:80])
+        t = t.replace(a, b)
+    open(p, "w", encoding="utf-8").write(t)
+
+
+edit("server/routes/devir.mjs", [
+    ('export const __devirUygulamaTest = { kes: "", diskDolu: "", bosBayt: null, boz: "", takasKes: "", takasOl: "", kilitli: null, izle: null, olcumSartAtla: false, geriAlKes: "", geriAlOl: "" };',
+     'export const __devirUygulamaTest = { kes: "", diskDolu: "", bosBayt: null, boz: "", takasKes: "", takasOl: "", kilitli: null, izle: null, geriAlKes: "", geriAlOl: "" };'),
+    ("""// kilitli — { islem (taşımanın etiketi), kez } zorla EPERM; izle — (aşama) aşama geçişlerini bildirir (hız ölçümü); olcumSartAtla — YALNIZ HIZ ÖLÇÜMÜ (test/devir-d4b2-hiz-olcum.mjs):
+// takas şartı, ön izlemenin DURDURUR maddeleri ve başlatma redleri atlanır (ana oturumun 100 bin eğitim verisi ön denetimde / bekleyen değişmezde / hesabı atanmamış bakiyede durur; takasın süresi verinin
+// boyuna bağlıdır, değişmezlere değil). Uçlar bu alanı HİÇ vermez (yalnız aynı süreçteki ölçüm betiği yazar).""",
+     """// kilitli — { islem (taşımanın etiketi), kez } zorla EPERM; izle — (aşama) aşama geçişlerini bildirir (hız ölçümü).
+// 2.5.2 D4a TUR 6 (İş 6; BM-D4A3-1 (4)): ölçüm şartı atlama kancası (olcumSartAtla) KALDIRILDI — 100 bin eğitim verisinde takaslı devir şartla biter; takas şartı, ön denetimin DURDURUR
+// maddeleri ve başlatma redleri hiçbir yoldan atlanmaz."""),
+    ("olcumOnDenetimAtla: Boolean(hooks.olcumSartAtla), olcumDegismezAtla: Boolean(hooks.olcumSartAtla) } },", "} },"),
+    ("const bekleyen = hooks.olcumSartAtla ? [] : (entry.sonuc.degismezler || []).filter(row => !row.ok);", "const bekleyen = (entry.sonuc.degismezler || []).filter(row => !row.ok);"),
+    ("const yazilamayan = hooks.olcumSartAtla ? [] : unwrittenMoney(entry.sonuc.yeniYil?.yazilmadi || []);", "const yazilamayan = unwrittenMoney(entry.sonuc.yeniYil?.yazilmadi || []);"),
+    ("if (durdurur.length && !__devirUygulamaTest.olcumSartAtla) throw refuse(", "if (durdurur.length) throw refuse("),
+    ('if (mode === "takas" && !__devirUygulamaTest.olcumSartAtla) {', 'if (mode === "takas") {'),
+])
+edit("server/lib/devir/devir-worker.mjs", [
+    ("""    // test.olcumOnDenetimAtla / olcumDegismezAtla: YALNIZ HIZ ÖLÇÜMÜ (ana oturumun 100 bin satırlık eğitim verisi ön denetimde / değişmezde durabilir). Uçlar bu alanları HTTP gövdesinden HİÇ
+    // almaz; routes/devir.mjs yalnız aynı süreçteki ölçüm betiğinin yazdığı __devirUygulamaTest.olcumSartAtla ile verir (test/devir-d4b2-hiz-olcum.mjs).
+    if (preview.onDenetim?.durdurur?.length && !test?.olcumOnDenetimAtla) throw stop(""",
+     """    // 2.5.2 D4a TUR 6 (İş 6): ölçüm için ön denetim / değişmez atlama alanları KALDIRILDI (BM-D4A3-1 (4)).
+    if (preview.onDenetim?.durdurur?.length) throw stop("""),
+    ("if (bozuk.length && !test?.olcumDegismezAtla) throw stop(", "if (bozuk.length) throw stop("),
+])
+print("tamam")

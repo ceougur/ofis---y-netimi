@@ -1,0 +1,51 @@
+import sys
+
+root = sys.argv[1]
+
+
+def edit(rel, pairs):
+    p = f"{root}/{rel}"
+    t = open(p, encoding="utf-8").read()
+    for a, b in pairs:
+        assert t.count(a) == 1, (rel, a[:90])
+        t = t.replace(a, b)
+    open(p, "w", encoding="utf-8").write(t)
+
+
+edit("server/lib/devir/apply.mjs", [
+    ("""      `SELECT k.id, k.cheque_id AS chequeId, k.bank_account_id AS accountId, c.amount, c.account_id AS party, c.instrument, c.serial_no AS serialNo""",
+     """      `SELECT k.id, k.cheque_id AS chequeId, k.bank_account_id AS accountId, k.given_date AS givenDate, c.amount, c.account_id AS party, c.instrument, c.serial_no AS serialNo"""),
+    ("""            store.run("UPDATE cheque_collections SET given_date = ?, event_id = ? WHERE id = ?", next, id, row.id);""",
+     """            store.run("UPDATE cheque_collections SET given_date = ?, event_id = ? WHERE id = ?", next, id, row.id);
+            // 2.5.2 D4a TUR 6 (İş 7; BM-D4A5-1 (5)): asıl verilme günü arşiv başvurusunda (G-4, göç 59) — evrak kartının "Bankada Tahsilde" etiketi onu gösterir (devirsizle aynı; sayılar
+            // değişmez — defter ve süre hesabı given_date'i okur).
+            archiveRefs.push({ tablo: "cheque_collections", satir: row.id, alan: "given_date", arsiv: { yil: K.slice(0, 4), no: "", tarih: row.givenDate || "" }, eskiHedef: "" });"""),
+])
+edit("server/lib/bank/collections.mjs", [
+    ("""  const VIEW_SQL = `SELECT k.id, k.cheque_id AS chequeId, k.bank_account_id AS bankAccountId, k.given_date AS givenDate, k.status, k.closed_date AS closedDate,
+      k.event_id AS eventId, k.close_event_id AS closeEventId, COALESCE(a.bank_name, '') AS bankName, COALESCE(a.name, '') AS accountName, COALESCE(a.code, '') AS accountCode,
+      COALESCE(e.no, '') AS eventNo, COALESCE(c.no, '') AS closeEventNo
+    FROM cheque_collections k LEFT JOIN bank_accounts a ON a.id = k.bank_account_id LEFT JOIN fin_events e ON e.id = k.event_id LEFT JOIN fin_events c ON c.id = k.close_event_id AND k.close_event_id <> ''`;""",
+     """  // 2.5.2 D4a TUR 6 (İş 7; BM-D4A5-1 (5)): shownDate — GÖSTERİLEN verilme günü: yeni yıl dosyasında devrin taşıdığı kayıtta asıl gün arşiv başvurusundan (archive_refs, apply.mjs 6b), değilse
+  // given_date. Etiket ve kartın gösterdiği gün bunu okur (devirli = devirsiz); para / süre / defter given_date'i okur (değişmedi). Göç 59 öncesi kopyada (tablo yok) given_date.
+  let refs = null;
+  const refsReady = () => (refs ??= Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'archive_refs'")));
+  const viewSql = () => `SELECT k.id, k.cheque_id AS chequeId, k.bank_account_id AS bankAccountId, k.given_date AS givenDate, k.status, k.closed_date AS closedDate,
+      k.event_id AS eventId, k.close_event_id AS closeEventId, COALESCE(a.bank_name, '') AS bankName, COALESCE(a.name, '') AS accountName, COALESCE(a.code, '') AS accountCode,
+      COALESCE(e.no, '') AS eventNo, COALESCE(c.no, '') AS closeEventNo, ${refsReady() ? "COALESCE(NULLIF(r.doc_date, ''), k.given_date)" : "k.given_date"} AS shownDate
+    FROM cheque_collections k LEFT JOIN bank_accounts a ON a.id = k.bank_account_id LEFT JOIN fin_events e ON e.id = k.event_id LEFT JOIN fin_events c ON c.id = k.close_event_id AND k.close_event_id <> ''${refsReady() ? " LEFT JOIN archive_refs r ON r.src_table = 'cheque_collections' AND r.src_id = k.id AND r.field = 'given_date'" : ""}`;"""),
+    ("""      label: `Bankada Tahsilde · ${row.bankName || row.accountName || "Banka"} · ${dayText(row.givenDate)}`,""",
+     """      label: `Bankada Tahsilde · ${row.bankName || row.accountName || "Banka"} · ${dayText(row.shownDate || row.givenDate)}`,"""),
+    ("""view(store.get(`${VIEW_SQL} WHERE k.cheque_id = ? AND k.status = 'pending'`, chequeId))""", """view(store.get(`${viewSql()} WHERE k.cheque_id = ? AND k.status = 'pending'`, chequeId))"""),
+    ("""store.all(`${VIEW_SQL} WHERE k.status = 'pending'`)""", """store.all(`${viewSql()} WHERE k.status = 'pending'`)"""),
+    ("""store.all(`${VIEW_SQL} WHERE k.cheque_id = ? ORDER BY k.rowid`, chequeId)""", """store.all(`${viewSql()} WHERE k.cheque_id = ? ORDER BY k.rowid`, chequeId)"""),
+])
+edit("server/routes/cheques.mjs", [
+    ("bankLabel: collection.bankLabel, givenDate: collection.givenDate, eventNo: collection.eventNo, label: collection.label } : null,",
+     "bankLabel: collection.bankLabel, givenDate: collection.shownDate || collection.givenDate, eventNo: collection.eventNo, label: collection.label } : null,"),
+    ("bankLabel: item.bankLabel, givenDate: item.givenDate, closedDate: item.closedDate,",
+     "bankLabel: item.bankLabel, givenDate: item.shownDate || item.givenDate, closedDate: item.closedDate,"),
+    ("const base = deposit.givenDate > row.dueDate ? deposit.givenDate : row.dueDate;",
+     "// 2.5.2 D4a TUR 6 (İş 7): beklenen tahsil günü gösterilen verilme gününden (devirli = devirsiz).\n      const given = deposit.shownDate || deposit.givenDate;\n      const base = given > row.dueDate ? given : row.dueDate;"),
+])
+print("tamam")
