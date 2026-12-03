@@ -1,0 +1,38 @@
+{
+  "ad": "d4a4-b4-ardisik-taban",
+  "komut": "node --test --test-name-pattern B3|B4 test/gecici-d4a4-b4.test.mjs",
+  "commit": "8e7532ee8b007a0a20cf41bed0753f25c1f97835",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T09:18:27.121Z",
+  "sure_sn": 1.6,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 2,
+    "gecen": 1,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.0 Ç3 tamamlama — türetme ve donmuş defter sıkı satırlarla (eski sürüm verisi, güncel şema) › B3: Ana Defter türetmesi (güncel kural ve 2.4.9 kopyası) kaynak satırlarını store.all ile okumaz; çıktı store.all'lı türetmeyle BİREBİR; donmuş okuma ve Kural Değişikliği Farkı da store.all'sız",
+      "konum": "test/gecici-d4a4-b4.test.mjs:192:3",
+      "hata": "donmuş okuma ve fark denetimi store.all'a düşmemeli · + actual - expected · + [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a4/kanit/2026-12-03/d4a4-b4-ardisik-taban.log",
+  "klasor": "/dev/shm/d4a4-eski/eski",
+  "ham_cikti_sha256": "f92758cad70098f9abe919a922d526aa3f700034ecc23fc839d06d964dbb7bce",
+  "ham_cikti_bayt": 3445
+}

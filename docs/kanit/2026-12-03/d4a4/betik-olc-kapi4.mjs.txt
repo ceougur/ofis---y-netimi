@@ -1,0 +1,66 @@
+// D4a TUR 4 hız (BM-D4A2-AK-2 (a)): kapının süzgeç yolundaki dört yazım ailesi (günlük cari yazımı, banka hesabı yazımı, Banka Fişi, Bankaya Tahsile Ver) — süre, olay döngüsü
+// en çok, kapı yolu ve kapı süresi. Yalnız ölçüm; veri KOPYADA. Parola yalnız ortam değişkeninden (OLCUM_PAROLA).
+// Kullanım: OLCUM_PAROLA=… node olc-kapi4.mjs <kod kökü> <veri kopyası> <şimdi (ISO)> <yazım günü> [tekrar=3]
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { monitorEventLoopDelay } from "node:perf_hooks";
+import { pathToFileURL } from "node:url";
+
+process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+const [root, dir, nowText, day, repeatText = "3"] = process.argv.slice(2);
+const repeat = Number(repeatText) || 3;
+const PASS = process.env.OLCUM_PAROLA;
+if (!PASS) throw new Error("OLCUM_PAROLA yok");
+const load = () => readFileSync("/proc/loadavg", "utf8").trim().split(" ").slice(0, 3).join(" ");
+console.log(`kod ${root} · veri ${dir} · şimdi ${nowText} · gün ${day} · yük (başta) ${load()}`);
+const { createApp } = await import(pathToFileURL(path.join(root, "server", "app.mjs")).href);
+const { createClient } = await import(pathToFileURL(path.join(root, "test", "helpers.mjs")).href);
+const app = createApp({
+  dataDir: path.join(dir, "data"), backupDir: path.join(dir, "backups"), logLevel: "silent", scheduleBackups: false,
+  env: { HUKUK_ADMIN_PASSWORD: PASS, HUKUK_DATASET_AUTOSYNC: "0" }, license: { enforce: false, machineId: "0123456789abcdef0123456789abcdef" },
+  startLicenseTimers: false, integrityScan: false, analysisWorker: false, now: nowText, moneyStrict: false,
+});
+const { port } = await app.listen(0, "127.0.0.1");
+const client = createClient(`http://127.0.0.1:${port}`);
+const login = await client.login("admin", PASS);
+if (login.status !== 200) throw new Error(`giriş ${login.status}`);
+const store = app.store;
+const one = sql => store.get(sql);
+const devir = one("SELECT (SELECT COUNT(*) FROM account_entries WHERE devir_run <> '') AS e, (SELECT COUNT(*) FROM cheque_events WHERE devir_run <> '') AS c, (SELECT COUNT(*) FROM plans WHERE devir_run <> '') AS p");
+const counts = one("SELECT (SELECT COUNT(*) FROM account_entries) AS e, (SELECT COUNT(*) FROM cheques) AS c, (SELECT COUNT(*) FROM fin_events) AS f");
+console.log(`veri: ${counts.e} cari satırı, ${counts.c} evrak, ${counts.f} banka başlığı · devir satırı: cari ${devir.e}, evrak olayı ${devir.c}, kart ${devir.p} · kilit '${app.period?.lockedUntil?.() || ""}'`);
+const h = monitorEventLoopDelay({ resolution: 5 });
+h.enable();
+const r = v => (typeof v === "number" ? Math.round(v * 10) / 10 : v);
+const results = [];
+async function write(label, call) {
+  h.reset();
+  const started = performance.now();
+  const response = await call();
+  const ms = performance.now() - started;
+  const loop = h.max / 1e6;
+  const gate = app.integrity.stats().gate || {};
+  results.push({ label, status: response.status, ms: r(ms), loop: r(loop), gate: gate.path, gateMs: r(gate.ms) });
+  console.log(`${label}: durum ${response.status} · toplam ${r(ms)} ms · olay döngüsü en çok ${r(loop)} ms · kapı yolu ${gate.path}${gate.reason ? ` (neden: ${gate.reason})` : ""} · kapı ${r(gate.ms)} ms`);
+  if (response.status !== 200) console.log(`    yanıt: ${JSON.stringify(response.data).slice(0, 400)}`);
+  return response.data?.data ?? response.data;
+}
+const must = async (label, call) => {
+  const res = await call();
+  if (res.status !== 200) throw new Error(`${label}: ${res.status} ${JSON.stringify(res.data).slice(0, 300)}`);
+  return res.data?.data ?? res.data;
+};
+const BANK = "/api/workspace/bank";
+const customer = (one("SELECT id FROM accounts WHERE deleted_at IS NULL AND type = 'customer' ORDER BY rowid LIMIT 1 OFFSET 10") || one("SELECT id FROM accounts WHERE deleted_at IS NULL AND type = 'customer' ORDER BY rowid LIMIT 1")).id;
+const account = await must("hesap", () => client.post(`${BANK}/accounts`, { bankName: "Ölçüm Bankası", name: "Kapı Ölçüm Hesabı", kind: "demand", useCheque: true, useNote: true, opening: { date: day, amount: "100.000", confirmed: true } }));
+for (let i = 0; i < repeat; i += 1) {
+  await write(`1 günlük cari yazımı (Borç Yaz) #${i + 1}`, () => client.post(`/api/workspace/accounts/${customer}/entries`, { kind: "debt", amount: "1", date: day, note: `kapı ${i}` }));
+  await write(`2 banka hesabı yazımı (hesap politikası) #${i + 1}`, () => client.put(`${BANK}/accounts/${account.id}`, { negativePolicy: i % 2 ? "warn" : "block", balanceConfirmed: false }));
+  await write(`3 Banka Fişi (diğer gider) #${i + 1}`, () => client.post(`${BANK}/vouchers`, { type: "other_out", accountId: account.id, amount: "1" }));
+  const cheque = await must("çek", () => client.post("/api/workspace/cheques", { direction: "in", instrument: "cheque", amount: "10", issueDate: day, dueDate: day, accountId: customer, serialNo: `KAPI-${i}`, bank: "Test" }));
+  await write(`4 Bankaya Tahsile Ver #${i + 1}`, () => client.post(`/api/workspace/cheques/${cheque.id}/actions`, { action: "bank-deposit", date: day, bankAccountId: account.id }));
+}
+console.log(`SONUÇ ${JSON.stringify(results)}`);
+console.log(`yük (sonda) ${load()}`);
+h.disable();
+await app.close();
