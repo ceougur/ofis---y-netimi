@@ -159,7 +159,9 @@ describe("Mİ-2 — dönemlik tahsilat ve Grup Özeti", () => {
     assert.deepEqual(byName["A Grubu"].subgroups.map(sub => [sub.name, sub.count, sub.collected.total]), [["1. Sınıf", 1, 600], ["2. Sınıf", 1, 900], ["Alt Grupsuz", 1, 0]]);
     assert.deepEqual([byName["B Grubu"].count, byName["B Grubu"].collected.total, byName["B Grubu"].subgroups.length], [2, 70, 0]);
     assert.deepEqual([byName["C Grubu (Boş)"].count, byName["C Grubu (Boş)"].collected.total], [0, 0]);
-    assert.deepEqual([byName.Grupsuz.count, byName.Grupsuz.collected.total, byName.Grupsuz.collected.opening], [3, 60, 300]);
+    // 2.5.2 S-GRT-1 = A (kullanıcı 03.12.2026; BEKLENTİ BİLEREK DEĞİŞTİ — ders 28): Grup Özeti'nin Tahsilat'ı Excel açılışını İÇERİR → Grupsuz 60 + açılış 300 = 360
+    // (önce 60, açılış ayrı). Liste'nin Tahsilat'ı açılış hariç kalır (kararda Liste yok) → aşağıda Grup Özeti = Liste Tahsilat + Liste açılışı.
+    assert.deepEqual([byName.Grupsuz.count, byName.Grupsuz.collected.total, byName.Grupsuz.collected.opening], [3, 360, 300]);
     const sum = (rows, key) => Math.round(rows.reduce((acc, row) => acc + (key.startsWith("c.") ? row.collected[key.slice(2)] : row[key]), 0) * 100) / 100;
     const options = [
       "period=today",
@@ -190,16 +192,19 @@ describe("Mİ-2 — dönemlik tahsilat ve Grup Özeti", () => {
       assert.equal(summary.totals.balance, list.totals.balance, `${option}: Bakiye = Borçlular − Alacaklılar`);
       assert.equal(summary.totals.planRemaining, list.totals.planRemaining, `${option}: Taksitlerden Kalan kartı`);
       assert.equal(summary.totals.overdue, list.totals.overdue, `${option}: Gecikmiş Borç kartı`);
-      assert.deepEqual(pick(summary.totals.collected), pick(list.totals.collected), `${option}: Tahsilat kartı`);
+      const withOpening = c => ({ ...c, total: Math.round((c.total + c.opening) * 100) / 100 });
+      assert.deepEqual(pick(summary.totals.collected), pick(withOpening(list.totals.collected)), `${option}: Tahsilat kartı (+ açılış — S-GRT-1 = A)`);
+      // Kırılımların toplamı = Tahsilat (açılış bir kırılım sütunu).
+      assert.equal(Math.round(["cash", "card", "bank", "cheque", "note", "other", "opening"].reduce((acc, way) => acc + summary.totals.collected[way], 0) * 100) / 100, summary.totals.collected.total, `${option}: kırılımlar = Tahsilat`);
       const late = list.accounts.reduce((acc, item) => acc + (item.planOverdueCount ?? item.overdueInstallmentCount ?? 0), 0);
       assert.equal(summary.totals.lateInstallments, late, `${option}: Geciken Taksit = satırlardaki "N geciken" toplamı`);
       // Satıra tıklayınca Liste o gruba süzülür: grubun sayıları = o süzgeçteki Liste.
       for (const row of summary.groups) {
         const filtered = await listOf(`${option}&group=${row.id}`);
-        assert.deepEqual([filtered.total, filtered.totals.collected.total], [row.count, row.collected.total], `${option}: ${row.name} satırı = Liste (grup süzgeci)`);
+        assert.deepEqual([filtered.total, withOpening(filtered.totals.collected).total], [row.count, row.collected.total], `${option}: ${row.name} satırı = Liste (grup süzgeci; Tahsilat + açılış)`);
         for (const sub of row.subgroups) {
           const subList = await listOf(`${option}&group=${row.id}&subgroup=${sub.id}`);
-          assert.deepEqual([subList.total, subList.totals.collected.total], [sub.count, sub.collected.total], `${option}: ${row.name} › ${sub.name} = Liste`);
+          assert.deepEqual([subList.total, withOpening(subList.totals.collected).total], [sub.count, sub.collected.total], `${option}: ${row.name} › ${sub.name} = Liste`);
         }
       }
     }
@@ -329,7 +334,7 @@ describe("Mİ-2 — dönemlik tahsilat ve Grup Özeti", () => {
     await staff.login("personel9", "Personel-2026!");
     const seen = unwrap(await staff.get("/api/workspace/accounts/group-summary?period=today"));
     assert.equal(seen.status, 200);
-    assert.equal(seen.data.totals.collected.total, 1630);
+    assert.equal(seen.data.totals.collected.total, 1930, "Grup Özeti Tahsilat 1.630 + açılış 300 (S-GRT-1 = A; önce 1.630)");
   });
 
   // 2.5.1 Mİ tur 3 (dar kontrol Mİ SONRAKİ SÜRÜME maddesi 'dişsiz test'; prensip §4 'yalnız teste dokunan DÜŞÜK aynı turda'): yukarıdaki senaryoda 'Diğer' hep 0'dı —
@@ -351,7 +356,7 @@ describe("Mİ-2 — dönemlik tahsilat ve Grup Özeti", () => {
     const s = await summaryOf("period=today");
     const b = s.groups.find(row => row.name === "B Grubu");
     assert.deepEqual([b.collected.total, b.collected.card, b.collected.other], [115, 0, 45], "B Grubu: taksit 70 + Diğer 45; POS 0");
-    assert.deepEqual([s.totals.collected.total, s.totals.collected.card, s.totals.collected.other], [1675, 200, 45], "TOPLAM: Diğer 45, POS 200");
+    assert.deepEqual([s.totals.collected.total, s.totals.collected.card, s.totals.collected.other], [1975, 200, 45], "TOPLAM: Diğer 45, POS 200; Tahsilat 1.675 + açılış 300 (S-GRT-1 = A; önce 1.675)");
     assert.equal(Math.round(s.groups.reduce((acc, row) => acc + row.collected.other, 0) * 100) / 100, s.totals.collected.other, "Diğer: satırlar = TOPLAM");
     const report = await h.must("rapor", h.api.get(`/api/workspace/report-center/cari-tahsilat?from=${TODAY}&to=${TODAY}`));
     const r = report.rows.find(row => row[report.headers.indexOf("Cari")] === "Kırtasiye Tedarik");

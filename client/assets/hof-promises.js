@@ -391,7 +391,8 @@
       if (change && !change.info) liveSoon();
     });
     HOF.on("live:resync", () => liveSoon());
-    HOF.on("live:hello", () => liveSoon());
+    // 2.5.2 BKT-2 F2: kaldığı yerden süren yeniden bağlanmada (resumed) kaçırılan olay yok — takvim boşuna yenilenmez.
+    HOF.on("live:hello", data => !data?.resumed && liveSoon());
     // Yedek yenileme: canlı bağlantı kopsa bile ekran açıkken 5 dakikada bir; sekmeye geri dönülünce de (1 dakikadan
     // eskiyse). Sunucu sonucu önbellekte tuttuğu için değişiklik yoksa yük getirmez.
     setInterval(() => {

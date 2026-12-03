@@ -1,0 +1,8 @@
+BKT-2 HIZ A/B · nproc 4 · başta 1.44 1.33 1.78 2/131 24468 · 08:53:53
+A/B · eski /dev/shm/bkt2-eski/eski · yeni /home/user/ofis---y-netimi/.claude/worktrees/agent-ad016ea18add50435 · tekrar 15 · yük (başta) 1.44 1.33 1.78
+  Grup Özeti (Bu Yıl): eski ortanca 1056 ms · yeni ortanca 943.8 ms · fark -10.6 % · Tahsilat 44372221.2 / Tahsilat 44372221.2
+  Grup Özeti (Bugün): eski ortanca 932.6 ms · yeni ortanca 936.9 ms · fark 0.5 % · Tahsilat 104499.45 / Tahsilat 104499.45
+  Grup Bazında Tahsilat ve Gecikme (Bu Yıl): eski ortanca 1494.7 ms · yeni ortanca 1506.1 ms · fark 0.8 % · 1 satır / 1 satır
+  Cari Bazında Tahsilat (Bu Yıl): eski ortanca 1854.9 ms · yeni ortanca 1711 ms · fark -7.8 % · 378 satır / 378 satır
+yük (sonda) 1.15 1.29 1.67
+çıkış 0 · sonda 1.15 1.29 1.67 1/130 24510 · 08:57:34
