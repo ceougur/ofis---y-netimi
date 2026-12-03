@@ -1,0 +1,82 @@
+TAP version 13
+# (node:3015) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3015) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a tur 2 — KDV açılışı (G-3): Ocak mahsubu ve KDV Özeti devirli = devirsiz
+    # Subtest: kuru koşu: yeni yılın Mutabakat'ında 190 / 360 YEŞİL (KDV açılışı beklenen tutarlarda); kalan tek kırmızı opening:519 (BİLİNEN — lib/ledger-opening.mjs, D4a TUR 3'E)
+    not ok 1 - kuru koşu: yeni yılın Mutabakat'ında 190 / 360 YEŞİL (KDV açılışı beklenen tutarlarda); kalan tek kırmızı opening:519 (BİLİNEN — lib/ledger-opening.mjs, D4a TUR 3'E)
+      ---
+      duration_ms: 2.041707
+      type: 'test'
+      location: '/dev/shm/d4a2d-eski/test/devir-d4a2-defter.test.mjs:145:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + []
+        - [
+        -   [
+        -     'opening:519',
+        -     0,
+        -     -1520
+        -   ]
+        - ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'opening:519'
+          1: 0
+          2: -1520
+      actual:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a2d-eski/test/devir-d4a2-defter.test.mjs:148:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 1)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: G-4 (veri tabanı): Ocak iadesinin ≤K asıl faturası (K'de kapalı) archive_refs'te — yıl, belge no, tarih, eski hedef
+    not ok 2 - G-4 (veri tabanı): Ocak iadesinin ≤K asıl faturası (K'de kapalı) archive_refs'te — yıl, belge no, tarih, eski hedef
+      ---
+      duration_ms: 0.21356
+      type: 'test'
+      location: '/dev/shm/d4a2d-eski/test/devir-d4a2-defter.test.mjs:160:3'
+      failureType: 'testCodeFailure'
+      error: 'no such table: archive_refs'
+      code: 'ERR_SQLITE_ERROR'
+      stack: |-
+        prepare (file:///dev/shm/d4a2d-eski/server/lib/db.mjs:79:22)
+        query (file:///dev/shm/d4a2d-eski/server/lib/db.mjs:378:14)
+        Object.all (file:///dev/shm/d4a2d-eski/server/lib/db.mjs:396:28)
+        TestContext.<anonymous> (file:///dev/shm/d4a2d-eski/test/devir-d4a2-defter.test.mjs:161:40)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 1 - D4a tur 2 — KDV açılışı (G-3): Ocak mahsubu ve KDV Özeti devirli = devirsiz
+  ---
+  duration_ms: 2229.357541
+  type: 'suite'
+  location: '/dev/shm/d4a2d-eski/test/devir-d4a2-defter.test.mjs:94:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 2
+# suites 1
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2590.039944
