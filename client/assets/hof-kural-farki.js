@@ -43,7 +43,8 @@
     if (!view.vouchers.length) return "";
     return `<h3>Yazılmış Düzeltme Fişleri</h3><ul class="adm-addresses" data-rule-diff-vouchers>${view.vouchers.map(voucher => {
       const why = reverseBlocked(view, voucher);
-      return `<li>${esc(voucher.noText)} · ${esc(day(voucher.date))} (${esc(day(dayBefore(voucher.date)))} ve öncesini düzeltiyor) <button type="button" class="hof-button hof-button-ghost hof-button-small" data-rule-diff-reverse="${esc(voucher.id)}" data-no="${esc(voucher.noText)}" data-date="${esc(voucher.date)}"${why ? ` disabled title="${esc(why)}"` : ""}>Ters Kaydet</button>${why ? `<br><small class="adm-warn-text" data-rule-diff-reverse-why>${esc(why)}</small>` : ""}</li>`;
+      // Satır iki parça (yazı + düğme; neden yazının altında) — düğme etkin / pasifte aynı görünür (ders 57).
+      return `<li><span>${esc(voucher.noText)} · ${esc(day(voucher.date))} (${esc(day(dayBefore(voucher.date)))} ve öncesini düzeltiyor)${why ? `<br><small class="adm-warn-text" data-rule-diff-reverse-why>${esc(why)}</small>` : ""}</span> <button type="button" class="hof-button hof-button-ghost hof-button-small" data-rule-diff-reverse="${esc(voucher.id)}" data-no="${esc(voucher.noText)}" data-date="${esc(voucher.date)}" style="flex: 0 0 auto; white-space: nowrap"${why ? ` disabled title="${esc(why)}"` : ""}>Ters Kaydet</button></li>`;
     }).join("")}</ul>`;
   }
   function body(view) {
