@@ -212,3 +212,74 @@ kasa (2.5.1 verisi: kilit 30.06.2026, Fiş 2026-000001 01.07.2026), PUT /api/adm
 | Kural farkı / donmuş defter / kilit testleri (31) | aynı tarama + period-lock / frozenSums / lockedUntil süzgeci (kilit*, kural-farki*, donmuş-defter*) | §4.1 (SÜREN KOŞU) |
 | Kâhin ↔ program | `npm run test:kahin-defter` | iki TZ 187 / 187 (0 fark, 0 yakalanmayan mutasyon) |
 | Muhasebe sürücüsü (81 senaryo; devir senaryoları dahil) | §2 | var olan satırlar 81 / 81 birebir; devir karşılaştırması (kapanış / açılış satırları) bu satırların içinde → sürücü bakımı 7 / SE2 satırları değişmedi (özet sayıları yalnız eklenen mali satırlar kadar arttı) |
+
+## 5. HIZ (temiz-100k, kendi kopyası; flock -x; yük ≤ 2; ABBA)
+SÜREN KOŞU — §5 doldurulacak. Durumlar 2.5.1'in koduyla kuruldu (docs/kanit/2026-12-03/c6on-betik/hiz-hazirla.mjs): kilit eski sürüm benzetimiyle 30.06.2026 (Ç6-HESAP tur 4 / 5 ölçümünün
+yolu; 2.5.1'in kendi ucuyla konan kilit güncel kuralla donuyor, fark çıkmıyor — 'rule-diff-nothing'), Fiş 2026-000001 (01.07.2026, 14 satır; 2.5.1 ucu), BULGU-1: kilit 31.12.2025'e geri (2.5.1 ucu, 200).
+
+## 6. BAŞ MİMAR KARARI GEREKİYOR
+1. KALAN = 0 iken ham neden de yoksa bilgi satırı (iki etkin fiş, kilit dönem başından önce; t = 20.10.2026): bugünkü tek işlev (`ruleFacts`) "ham neden yoksa bilgi satırı da yok"
+   der (tur 4, test c6h-kural-farki-fis); görev metni "KALAN = 0'da neden düşer + bilgi satırı". SEÇİLEN (a): tek işlev değişmez — neden de bilgi de yok (Bilanço ve öbür Gelir
+   Tablosu yolları bayt bayt aynı). (b) istenirse `ruleFacts`'e dokunur: fiş dönemin içindeyse ham neden olmasa da 'Kural Farkı Düzeltildi (Fiş …)' bilgi satırı. Görünüm kararı (para
+   kuralı değil). Sayılar: kasa iki fiş, Gelir Tablosu 01.01–20.10.2026 — neden yok, bilgi yok; aynı t'de Bilanço 'Kural Farkı Düzeltildi (Fiş 2026-000002, Fiş 2026-000001)'.
+2. P-3 (EK-1 M8 S4 'KDV Mahsubu Güncel Değil' Kesin Değil nedeni): BAŞ MİMAR KARARI 20.11 11:37 (B-e) KDV dönemi besleyen nedenleri Ç6-EKRAN'a bıraktı ("'Biten ay mahsupsuz' uyarısı +
+   'Önceki Yıl KDV Mahsubu Yapılmamış' nedeni … Ç6-EKRAN ile KABUL"); S4 nedeni orada ADIYLA geçmiyor. Okuma (i): S4 de aynı KDV dönemi beslemesine bağlı → U (Ç6-EKRAN);
+   okuma (ii): ayrı karar (EK-1 M8) → P (bugünkü sınıf). Sürücüde P yazıldı (tahminle U'ya çekilmedi); karar verilince siniflama.json'da tek satır değişir.
+3. Sürücünün Defter Türü ayarı yan etkisi: mali okumadan önce senaryonun Defter Türü programa yazılıyor (Fatura Ayarları ucu; kâhinin `bilgi_amacli`'si için şart). Sonradan okunan
+   devir planı meta'sı (defterTuru yok → balance), veriSurumu, Devir Raporu özet satırları ve ayar / denetim kaydı sayıları değişiyor (muhasebe sayıları DEĞİŞMİYOR; gerileme 0
+   GERÇEK fark). Seçenek: (a) böyle kalsın (sürücü 'Defter Türü ayarı' farkını gerileme aracında ayrı sayar); (b) Defter Türü ayarı senaryonun başında (ilk olaydan önce) yazılsın —
+   devir planı da aynı ayarla okunur, kâhinin devir beklentisiyle tutarlılığı ayrıca denetlenmeli. Öneri (a) bu tur; (b) sürücü bakımına.
+4. VAR OLAN TEST BEKLENTİSİ — test/c6h-tek-okuma.test.mjs "kasa: fişten sonra kilit 31.12.2025'e geri çekilir (KALAN ≠ 0) — yeni = tur 4": tur 4'ün gövdesini başvuru alıp Gelir
+   Tablosu'nu BAYT BAYT karşılaştırıyor; BULGU-1 durumunu (eski, nedensiz davranış) sabitliyor → düzeltmeyle iki TZ KIRMIZI (komşu A 97 / 98; ileti "kasa kilit geri · Gelir Tablosu
+   2026-01-01..2026-10-20: yeni = tur 4", fark yalnız kesinDegil'deki "kural-farki" — '770: 300,00 TL', '770 (770.90): −300,00 TL'). Görev metninin "c6h-tek-okuma geri çekilme durumunda
+   yalnız Bilanço'ya ve gt25'e bakıyor" cümlesi bu test için doğru değil. Dosya sınırı c6h-*'a yazmaya izin vermediği için UYGULANMADI; önerilen yama
+   docs/devir/2.5.2-DEVAM/c6on-oneri-c6h-tek-okuma.patch: BULGU-1 hücresinde (kapsam < dönem yılı başı ve etkin fiş dönemin içinde) karşılaştırma "kural-farki" nedeni dışında bayt
+   bayt sürer + kasa testine "Gelir Tablosu'nun nedeni KALAN ile (Bilanço ile aynı)" denetimi. Denendi (ayrı kopya): düzeltilmiş kodda 17 / 17 iki TZ; eski kodda 16 / 17 iki TZ, kırmızı
+   "BULGU-1: Gelir Tablosu'nun nedeni KALAN ile (Bilanço ile aynı)". Bu yama birleşmeden dal CI'de KIRMIZI olur (beklenti bilerek değişiyor — ders 28: beklentisi değişen test koşulup
+   yeşili görülmeli).
+
+## 7. KULLANICIYA SORULMALI
+S-C6ON-1 — Kilit kaldırılmış + etkin Kural Farkı Düzeltme Fişi (yalnız 2.5.1'den gelen veride oluşabilir; 2.5.2 kilidin kaldırılmasını 409 ile reddediyor). Bugün: Gelir Tablosu ve
+Bilanço'da neden YOK (2.5.1 ile aynı); fiş defterde duruyor, Yönetim fiş önermiyor ('rule-diff-no-lock') ama planı fişin tamamını ters gösteriyor. Sayılar (2.5.1'in koduyla üretilmiş veri,
+fiş 01.07.2026, sonra kilit kaldırıldı):
+| Sınıf | Fişin satırları (defterde) | Gelir Tablosu 01.01–20.10.2026 | Bilanço 20.10.2026 |
+|---|---|---|---|
+| kasa | 500 B 5.000 · 519 A 5.000 · 671 A 1.000 · 681 B 1.000 · 770 A 300 · 770.90 B 300 | neden yok; DNK −450,00 | neden yok; DNK −450,00 |
+| pos | 602 B 1.000 · 602.90 A 1.000 | neden yok; DNK 1.000,00 | neden yok |
+| stok | 600 B 400 · 600.90 A 400 · 610 A 100 · 610.90 B 100 | neden yok; DNK 62,76 | neden yok |
+| elle borç-alacak | 671 A 800 · 681 B 800 · 770 A 700 · 770.90 B 700 | neden yok; DNK −700,00 | neden yok |
+(Fişin satırları tablolara girmiş durumda: ör. kasa'da 500 Sermaye ile 519 arasında 5.000,00 TL yer değiştirmesi, 671 / 681 ±1.000,00 — toplamlar değişmiyor, dağılım fişin düzelttiği
+kilitli dönem artık olmadığı için gerekçesiz.)
+- Seçenek A: Kilit yokken etkin fiş varsa Gelir Tablosu ve Bilanço'da 'Kural Değişikliği Farkı' nedeni fişin tamamıyla (Yönetim'in kilitsiz planı) gösterilsin + 'Fişi Ters Kaydedin'
+  yönlendirmesi. Yaygın programlarda (Logo / Mikro / Netsis) kapanmış dönemin düzeltme fişi dönem açılınca ayrıca işaretlenir — DOĞRULANMADI (belge okunmadı; hafızadan yazılmadı).
+- Seçenek B: Böyle kalsın — 2.5.2'de yeni oluşamaz; Yönetim'deki plan yeterli.
+- Seçenek C: Uç durum böyle kalsın (BİLİNEN SINIR olarak yazılır).
+- ÖNERİ: A (tutar bozulmuyor ama dağılım gerekçesiz; neden satırı ucuz ve dürüst; tek tanım: Yönetim'in planı). Kod bu turda YAZILMADI (§11.2 kapsamıyor).
+
+## 8. PROGRAM BULGUSU (raporun başına; bu turda düzeltilmedi — dosya sınırı)
+- P-1 (S47 = A): Bilanço 'Kesin Değil — Onay Bekliyor' nedeni yok; 7 rapor (s83 ×2, s87 ×2, s89, s90, s98). Örnek s83 bil0: 519 = 20,00 TL iki yanda; kâhin Kesin Değil
+  ACILIS_OLABILIR_ONAY_BEKLIYOR, program yok.
+- P-2 (KG-3 'Kayıt tahsilatı B'): Bilanço'da 'Sınıflandırılmamış Tahsilat' Kesin Değil nedeni yok; s11: 336.90 = 300,00 TL iki yanda.
+- P-3 (EK-1 M8 S4): 'KDV Mahsubu Güncel Değil' Kesin Değil nedeni yok; s43 bil2 (360: 140,00 TL, 391: 20,00 TL iki yanda) — §6-2 kararıyla U'ya dönebilir.
+Üçünde de tutarlar AYNI; eksik olan yalnız Kesin Değil nedeni (Ç6-EKRAN'dan önce kapatılması önerilir — ekranda 'Kesin Değil' kutusu bu nedenlerle eksik görünür).
+
+## 9. KÂHİN BAKIMINA GİRDİ
+K-1 'Kural Farkı Düzeltildi' bilgi satırı (s30, s49) · K-2 fişten önceki t'de ham Kural Değişikliği Farkı (s30 bil0331) · K-3 Gelir Tablosu'nda Kural Değişikliği Farkı nedeni (s90 gt25).
+Kâhine YAZILMADI (ders 40); karar metinleri §2.4'te.
+
+## 10. SONRAKİ SÜRÜME (20.11 kuralı) / DOĞRULANMADI / DENENMEYEN / BİLİNEN SINIRLAR
+SONRAKİ SÜRÜME: Defter Türü ayarının senaryo başına alınması (§6-3 b); devir planı carilerin `ORDER BY id` (rastgele kimlik) sırası — sürücüde gürültü (çoklu küme ile karşılaştırıldı),
+program davranışı değil; kâhinin `hesaplanmadi` alanının program karşılığı yok (81 senaryoda hep false).
+DOĞRULANMADI: yaygın programların kilitsiz düzeltme fişi davranışı (S-C6ON-1); alt defter farkı (`exact: false`) + kilit dönem başından önce kurgusu kurulmadı.
+DENENMEYEN: Gelir Tablosu ekranı yok (Ç6-EKRAN) — ekran yürüyüşü / ekran görüntüsü YOK; Windows (CI'de görülecek); e2e senaryo-kilit-kural-farki-251 (CI e2e listesinde);
+eşdeğerlikte kurulamayan 21 durum (fiş yazılacak fark yok / Açılış Olabilir onayı bekliyor) — kilitsiz / fişsiz durumları karşılaştırıldı.
+BİLİNEN SINIRLAR: kalemsiz iade (rastgele 1/2/3/7) stok değerine bağlı mali satırlar ÖLÇÜLEMEDİ (devirdeki sınırın aynısı); s87 519 ÖLÇÜLEMEDİ (var olan OLC-S87).
+
+## 11. CI LİSTESİNE EKLENECEK / KILAVUZ
+CI: yeni testler `test/**/*.test.mjs` deseniyle `npm test`'e kendiliğinden girer (test/c6on-bulgu1.test.mjs, test/c6on-surum-sinif.test.mjs). İkisi v2.5.1 etiketini ister; etiket yoksa
+komşu eski sürüm testleri (c7b-eski-surum-sinif-250, kilit4b1) gibi ATLANIR (tasarım notu NB-6'daki "atlanmaz" cümlesi kodla uyuşmuyor — kod komşularla aynı `skip` düzeninde);
+Doğrulama Kapısı atlananı kabul etmediği için CI'de etiket bulunmalı (komşular bugün yeşil koştuğuna göre bulunuyor — CI'de görülecek). Muhasebe sürücüsü CI'de KOŞMUYOR
+(ci.yml: "karşılaştırma test/bagimsiz/muhasebe-surucu/ (sürücü) — Ç / D işleri yazıldıkça ayrı adım olarak eklenir"); eklenirse yeni mali P (9) / K (4) satırları başarısız sayılır →
+P'ler program düzeltmesine, K'lar kâhin bakımına bağlanana kadar ana oturumun kararı.
+KILAVUZ (öneri, Ç6-EKRAN ile): "Kilitli dönemin farkı Kural Farkı Düzeltme Fişi ile düzeltildiyse Gelir Tablosu ve Bilanço 'Kesin Değil' kutusunda fişle kapanmamış kısmı gösterir;
+fark tamamen kapandıysa kutu yerine 'Kural Farkı Düzeltildi' satırı görünür."
