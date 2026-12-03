@@ -13,8 +13,19 @@ const [dataDir, K = "2025-12-31", today = "2026-10-10", which = "002"] = process
 if (!dataDir || !existsSync(path.join(dataDir, "destekofis.sqlite"))) throw new Error("kullanım: devir-d4c1-hiz-olcum.mjs <data klasörü> <K> <bugün> [002]");
 const load = () => readFileSync("/proc/loadavg", "utf8").trim();
 const loadStart = load();
-const server = await startTestServer({ dataDir, backupDir: path.join(path.dirname(dataDir), "backups-olcum"), now: { time: `${today}T10:00:00+03:00`, fixed: true }, env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9" } });
-const api = apiOf(await loginAdmin(server));
+const open = () => startTestServer({ dataDir, backupDir: path.join(path.dirname(dataDir), "backups-olcum"), now: { time: `${today}T10:00:00+03:00`, fixed: true }, env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9" } });
+let server = await open();
+// Ana oturumun ölçüm verisinin yöneticisi kendi parolasıyla (OLCUM_PAROLA — ölçüm verisinin test parolası; D4b tur 2 betiğiyle aynı düzen).
+const password = process.env.OLCUM_PAROLA || ADMIN_PASSWORD;
+const login = async () => process.env.OLCUM_PAROLA
+  ? await (async () => {
+      const client = server.client();
+      const result = await client.login(process.env.OLCUM_KULLANICI || "admin", password);
+      if (result.status !== 200) throw new Error(`ölçüm verisine giriş yapılamadı (${result.status})`);
+      return apiOf(client);
+    })()
+  : apiOf(await loginAdmin(server));
+let api = await login();
 const company = (server.app.companies.list().find(item => item.code === which) || {}).id;
 if (!company) throw new Error(`şirket yok: ${which}`);
 const q = which === "001" ? "" : `?hofCompany=${company}`;
@@ -39,6 +50,12 @@ try {
   routes.__devirUygulamaTest.olcumSartAtla = false;
 }
 if (devir.state !== "done") throw new Error(`devir bitmedi: ${JSON.stringify(devir.nedenler || []).slice(0, 600)}`);
+// 001: devir yeniden başlatmada uygulanır.
+if (which === "001") {
+  await server.app.close();
+  server = await open();
+  api = await login();
+}
 // 2. Geri Al (ölçülür).
 const loop = monitorEventLoopDelay({ resolution: 10 });
 loop.enable();
@@ -58,7 +75,7 @@ routes.__devirUygulamaTest.izle = asama => close(asama);
 let undo;
 try {
   const code = server.app.companies.get(company).code;
-  const res = await api.post("/api/admin/devir/geri-al", { company, confirm: code, onay: "GERİ AL", password: ADMIN_PASSWORD, gerekce: "Hız ölçümü", kayitSayisi: info.sonrakiKayit?.toplam ?? 0 });
+  const res = await api.post("/api/admin/devir/geri-al", { company, confirm: code, onay: "GERİ AL", password, gerekce: "Hız ölçümü", kayitSayisi: info.sonrakiKayit?.toplam ?? 0 });
   if (res.status !== 200) throw new Error(`geri al başlatılamadı: ${res.status} ${JSON.stringify(res.data).slice(0, 500)}`);
   undo = await wait(`/api/admin/devir/geri-al/${res.data.id}`);
 } finally {
@@ -68,11 +85,23 @@ close("ilk-okuma");
 if (which !== "001") await api.get(`/api/workspace/cash${q}`);
 close("son");
 loop.disable();
+// 001: hazırlık yeniden başlatmada uygulanır (açılış — sunucu dinlemeden önce; olay döngüsü ölçülmez, süre ölçülür).
+let acilisMs = null;
+let acilisSonrasi = null;
+if (which === "001" && undo?.state === "done") {
+  await server.app.close();
+  const t0 = performance.now();
+  server = await open();
+  acilisMs = Math.round(performance.now() - t0);
+  api = await login();
+  await api.get("/api/workspace/cash");
+  acilisSonrasi = { stagedOk: server.app.stagedRestore?.ok ?? null, geriAl: Boolean(server.app.stagedRestore?.geriAl), arsivKaydi: Boolean(server.app.companies.archiveOf(company, K.slice(0, 4))) };
+}
 console.log(JSON.stringify({
   K, today, sirket: which, yukBasta: loadStart, yukSonda: load(), toplamGeriAlMs: Math.round(performance.now() - total0), durum: undo?.state,
   nedenler: (undo?.nedenler || []).map(item => item.baslik), uyarilar: (undo?.uyarilar || []).map(item => item.baslik), onBilgiNedenleri: (info.nedenler || []).map(item => item.baslik),
   sonrakiKayit: info.sonrakiKayit ? { toplam: info.sonrakiKayit.toplam, eklenen: info.sonrakiKayit.eklenen, degisen: info.sonrakiKayit.degisen, silinen: info.sonrakiKayit.silinen } : null,
-  asamalar: stages,
+  asamalar: stages, acilisMs, acilisSonrasi,
 }, null, 1));
 await server.app.close();
 process.exit(0);
