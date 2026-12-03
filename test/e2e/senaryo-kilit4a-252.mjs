@@ -82,10 +82,11 @@ async function lockFromScreen(day) {
   await page.waitForFunction(() => !document.querySelector("#adm-period-save")?.disabled, null, { timeout: 120000 });
   await page.fill("#adm-period-date", day);
   await human();
-  const count = await page.locator(".hof-toast").count();
+  // Önceki bildirimler işaretlenir; yeni bildirim işaretsiz olandır (eski bildirim tam o anda kapanırsa sayı artmaz — İstanbul koşusunda görüldü).
+  await page.evaluate(() => document.querySelectorAll(".hof-toast").forEach(el => el.setAttribute("data-k4a-eski", "1")));
   await page.click("#adm-period-save");
-  await page.waitForFunction(n => document.querySelectorAll(".hof-toast").length > n, count, { timeout: 60000 });
-  const toast = page.locator(".hof-toast").last();
+  await page.waitForSelector(".hof-toast:not([data-k4a-eski])", { state: "attached", timeout: 60000 });
+  const toast = page.locator(".hof-toast:not([data-k4a-eski])").last();
   const text = norm(await toast.textContent());
   const cls = (await toast.getAttribute("class")) || "";
   await app.ledger.snapshots.runPending();
