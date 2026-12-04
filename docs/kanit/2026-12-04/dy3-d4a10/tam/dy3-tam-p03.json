@@ -1,0 +1,32 @@
+{
+  "ad": "dy3-tam-p03",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/devir-d4a5-atanmamis.test.mjs test/devir-d4a5-donem-sonucu.test.mjs test/devir-d4a5-evrak.test.mjs test/devir-d4a5-supheli.test.mjs test/devir-d4a6-iletiler.test.mjs test/devir-d4a6-kayit-tahsilati.test.mjs test/devir-d4a6-kdv-ozeti.test.mjs test/devir-d4a6-odeme-rolu.test.mjs test/devir-d4a6-stok-degeri.test.mjs test/devir-d4a6-tablodan-aktar.test.mjs test/devir-d4a6-v251-zincir.test.mjs test/devir-d4a7-bekleyen-sinifi.test.mjs test/devir-d4a7-evrak-kunye.test.mjs test/devir-d4a7-kural-farki-etkin-fis.test.mjs test/devir-d4a7-odeme-sozu.test.mjs test/devir-d4a7-on-izleme-nedenleri.test.mjs test/devir-d4a7-yenile-okuyucu.test.mjs test/devir-d4a8-kdv-mahsup.test.mjs test/devir-d4a9-ileti.test.mjs test/devir-d4a9-kdv-devreden.test.mjs test/devir-d4a9-kdv-ileti.test.mjs test/devir-d4a9-kg17.test.mjs test/devir-d4a9-sur7.test.mjs test/devir-d4b1-durma.test.mjs test/devir-d4b1-sinif.test.mjs test/devir-d4b1-uygula.test.mjs test/devir-d4b2-dosya.test.mjs test/devir-d4b2-ileti.test.mjs test/devir-d4b2-kesinti.test.mjs test/devir-d4b2-takas.test.mjs test/devir-d4c1-geri-al-yollar.test.mjs test/devir-d4c1-geri-al.test.mjs test/devir-d4c1-ileti.test.mjs test/devir-d4c1-kesinti.test.mjs test/devir-d4c1-whatsapp.test.mjs test/devir-d4on-belge-temizligi-251.test.mjs test/devir-d4on-yedek-tasima-251.test.mjs test/devir-d4on-yol-251.test.mjs test/disa-aktarim-dugmeleri.test.mjs test/discovery.test.mjs test/dkfix-s234-kapali-kart-250.test.mjs test/documents.test.mjs test/donem-213.test.mjs test/donmus-defter-250.test.mjs test/donmus-defter-bellek-250.test.mjs test/donmus-defter-kilit-ucu-250.test.mjs test/donmus-defter-tur1-250.test.mjs test/donmus-defter-tur3-250.test.mjs test/donmus-defter-tur4-250.test.mjs test/donmus-defter-yasam-250.test.mjs test/drive-kaldirildi.test.mjs test/dues.test.mjs test/duzeltmeler-211.test.mjs test/duzeltmeler-212.test.mjs test/ebelge-240-birim.test.mjs test/ebelge-240-bitis-turu.test.mjs test/ebelge-240-ek-secenekler.test.mjs test/ebelge-240-gorunum.test.mjs test/ebelge-240-kontrol3.test.mjs test/ebelge-242-test-seri.test.mjs test/ebelge-243-gonderim.test.mjs test/ebelge-243.test.mjs test/ebelge-244-efatura-belirsiz-iptal.test.mjs test/ebelge-244-gonderim-izi.test.mjs test/ebelge-244-iptal-suresi.test.mjs test/ebelge-244-secilenleri-gonder.test.mjs test/ebelge-244-yerel-iptal.test.mjs test/ebelge-uygunluk.test.mjs test/edm-gercek-duzenek.test.mjs test/edm-gercek-sozlesme.test.mjs test/edm-giris-241.test.mjs test/edm-tek-ucus-giris-244.test.mjs test/edm-uygulama-adi-247.test.mjs test/edoc-kullanim-247.test.mjs test/edoc-kullanim-birim-247.test.mjs test/edoc-kullanim-kesinti-247.test.mjs test/edoc-kullanim-yedek-247.test.mjs",
+  "commit": "28bad48a52a214c72805ece095ec50fbd7fd1960",
+  "dal": "dy3-sinama",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T12:10:01.228Z",
+  "sure_sn": 844.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 719,
+    "gecen": 719,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/dy3/kanit/2026-12-04/dy3-tam-p03.log",
+  "klasor": "/dev/shm/dy3-sin",
+  "ham_cikti_sha256": "b993f9d3ae26b146d9d9bd3638c133a9d4f344ad863f5840ef1075e3e486edf3",
+  "ham_cikti_bayt": 272866
+}
