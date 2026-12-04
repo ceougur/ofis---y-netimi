@@ -1,0 +1,72 @@
+TAP version 13
+# (node:16286) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 12 İş 5 — sıfırlama, devir cümleleri, devir satırı ve Bu Ay toplamları (devirli dosya)
+    # Subtest: (5d) Genel Bakış 'Bu Ay' giriş / çıkış devir açılışını saymaz; yeni yılda açılan hesabın açılışı sayılır; bakiye devirsiz ile aynı
+    ok 1 - (5d) Genel Bakış 'Bu Ay' giriş / çıkış devir açılışını saymaz; yeni yılda açılan hesabın açılışı sayılır; bakiye devirsiz ile aynı
+      ---
+      duration_ms: 62.160277
+      type: 'test'
+      ...
+    # Subtest: (5c) devrin açılış satırı cari detayında düzenlenemez; Ocak tahsilatı düzenlenebilir; doğrudan istek 409 devir-row
+    ok 2 - (5c) devrin açılış satırı cari detayında düzenlenemez; Ocak tahsilatı düzenlenebilir; doğrudan istek 409 devir-row
+      ---
+      duration_ms: 8.130066
+      type: 'test'
+      ...
+    # Subtest: (5b) kapalı kartlı carinin türü ve Ocak'ta işlem görmüş devir evrakının notu devir cümlesini verir (kilit cümlesi değil)
+    not ok 3 - (5b) kapalı kartlı carinin türü ve Ocak'ta işlem görmüş devir evrakının notu devir cümlesini verir (kilit cümlesi değil)
+      ---
+      duration_ms: 4.832356
+      type: 'test'
+      location: '/dev/shm/d4a12-mut/test/devir-d4a12-is5.test.mjs:107:3'
+      failureType: 'testCodeFailure'
+      error: 'İşlem görmüş evrakta yalnız vade, no, banka ve açıklama değiştirilebilir. Tutar, cari ve tarih için önce son işlemi geri alın. Evrak kapatılmış (kilitli) dönemde alındı (05.12.2026); işlem geri alınsa da tutar, cari ve tarih için yönetici dönem kilidini açmalı.'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: 'İşlem görmüş evrakta yalnız vade, no, banka ve açıklama değiştirilebilir. Tutar, cari ve tarih için önce son işlemi geri alın. Evrak kapatılmış (kilitli) dönemde alındı (05.12.2026); işlem geri alınsa da tutar, cari ve tarih için yönetici dönem kilidini açmalı.'
+      operator: 'match'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a12-mut/test/devir-d4a12-is5.test.mjs:119:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:16286) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (5a) Tüm Hareketleri Sil: KDV açılışı ve arşiv başvurusu silinir, kilit devir tabanında (kilit K'den ilerideyken de), devir yılı kaydı aynen; geri yükleme devirli hâli getirir
+    ok 4 - (5a) Tüm Hareketleri Sil: KDV açılışı ve arşiv başvurusu silinir, kilit devir tabanında (kilit K'den ilerideyken de), devir yılı kaydı aynen; geri yükleme devirli hâli getirir
+      ---
+      duration_ms: 878.544712
+      type: 'test'
+      ...
+# (node:16286) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:16286) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (5a) devirsiz dosyada sıfırlama bugünkü gibi: kilit kalkar
+    ok 5 - (5a) devirsiz dosyada sıfırlama bugünkü gibi: kilit kalkar
+      ---
+      duration_ms: 241.486393
+      type: 'test'
+      ...
+    1..5
+not ok 1 - D4a TUR 12 İş 5 — sıfırlama, devir cümleleri, devir satırı ve Bu Ay toplamları (devirli dosya)
+  ---
+  duration_ms: 4060.163933
+  type: 'suite'
+  location: '/dev/shm/d4a12-mut/test/devir-d4a12-is5.test.mjs:63:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 5
+# suites 1
+# pass 4
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4431.136993

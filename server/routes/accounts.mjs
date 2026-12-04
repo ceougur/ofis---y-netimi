@@ -204,7 +204,10 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       if (!target) return "İade bulunamadı (silinmiş)";
       return target.valid ? refundLabelOf(target) : `${refundLabelOf(target)} · ${target.type === "invoice" ? "iptal edildi" : "cariye yazılmıyor"}`;
     };
-    const entries = entriesOf(account.id).map(entry => ({ ...entry, doubtfulSkip: Number(entry.doubtfulSkip) === 1, ...normalOf(entry), editable: entry.source === "" && (manage || (entry.createdBy === user.id && entry.kind === "in")), ...(entry.kind === "in" && entry.method === "card" && cardIds.has(entry.finRef) ? { cardRefund: true } : {}), ...(entry.refundOf ? { refundLabel: refundText(entry.refundOf) } : {}) }));
+    // 2.5.2 D4a TUR 12 (D1 — BM-D4A10-1 (4)(5c)): devrin yazdığı açılış satırı (devir_run) düzenlenemez işaretli — ekranda Düzelt / Sil çıkmaz (başka yoldan gelen istek yine
+    // açık iletili 409 devir-row). Devirsiz dosyada (devir tabanı '') sorgu yok, yanıt AYNEN.
+    const devirRows = period?.devirBase?.() ? new Set(store.all("SELECT id FROM account_entries WHERE account_id = ? AND devir_run <> ''", account.id).map(row => row.id)) : null;
+    const entries = entriesOf(account.id).map(entry => ({ ...entry, doubtfulSkip: Number(entry.doubtfulSkip) === 1, ...normalOf(entry), editable: entry.source === "" && !devirRows?.has(entry.id) && (manage || (entry.createdBy === user.id && entry.kind === "in")), ...(entry.kind === "in" && entry.method === "card" && cardIds.has(entry.finRef) ? { cardRefund: true } : {}), ...(entry.refundOf ? { refundLabel: refundText(entry.refundOf) } : {}) }));
     const planList = plans()?.forAccount ? plans().forAccount(account.id, user) : [];
     const ledger = accountLedger(entries, planList);
     // 2.4.5 madde 6 (BAŞ MİMAR KARARI K6.2): elle Borç / Alacak ve Açılış Bakiyesi satırının Kalan'ı (TL, kuruşa yuvarlı) — fatura kapamasıyla aynı
@@ -348,6 +351,23 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       baslik: "Devirli Carinin Türü Değiştirilemez",
       neOldu: `${previous.name} carisinin ${year} yılından devreden açılış bakiyesi var (yıl sonu devri); türü ${labels[previous.type] || previous.type} olarak devredildi`,
       neden: `Tür ${labels[type] || type} olursa devreden bakiye ana defterde başka bir cari hesabına geçer ve arşivdeki ${year} kapanışıyla eşleşmez`,
+      neYapmali: ["Bu carinin türünü değiştirmeyin; farklı türde çalışacaksanız yeni bir cari açın", `Türün ${year} yılında da farklı olması gerekiyorsa yönetici Yıl Sonu Devri'nden devri geri alıp türü düzelttikten sonra yeniden devretmeli`],
+      nereye: DEVIR_TARGETS.cari,
+      guvence: "Verileriniz değişmedi",
+    });
+    throw new HttpError(409, ileti.metin, { code: "devir-account-type", ileti });
+  }
+  function assertTypeDevirBase(previous, type) {
+    const base = period?.devirBase?.() || "";
+    if (!base || !movedThrough(previous.id, base)) return;
+    const labels = { customer: "Müşteri", supplier: "Tedarikçi", other: "Diğer" };
+    const year = base.slice(0, 4);
+    const ileti = devirIletisi({
+      kod: "devir-account-type",
+      seviye: "durdurur",
+      baslik: "Devirli Carinin Türü Değiştirilemez",
+      neOldu: `${previous.name} carisinin devredilmiş ${year} yılında (${dayText(base)} ve öncesi) kaydı var; ${year} yılı ${dayText(base)} tarihinde yıl sonu devriyle arşive ayrıldı ve cari ${labels[previous.type] || previous.type} türüyle devredildi`,
+      neden: `Tür ${labels[type] || type} olursa bu carinin ${year} kayıtları ana defterde başka bir cari hesabına geçer ve arşivdeki ${year} kapanışıyla eşleşmez`,
       neYapmali: ["Bu carinin türünü değiştirmeyin; farklı türde çalışacaksanız yeni bir cari açın", `Türün ${year} yılında da farklı olması gerekiyorsa yönetici Yıl Sonu Devri'nden devri geri alıp türü düzelttikten sonra yeniden devretmeli`],
       nereye: DEVIR_TARGETS.cari,
       guvence: "Verileriniz değişmedi",
@@ -868,6 +888,10 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       // kilit iletisi ("… Gerekirse yönetici dönem kilidini açmalı.") önce çıkıyordu; kilit devir tabanının altına inemediği için kullanıcı çıkmaza düşüyordu. Devirsiz dosyada devir satırı
       // yok → assertTypeFree hiçbir şey yapmaz, sıra ve ileti AYNEN.
       if (input.type !== previous.type) assertTypeFree(previous, input.type);
+      // 2.5.2 D4a TUR 12 (DK B7 devir yanı — BM-D4A10-1 (4)(5b)): devir açılış satırı ALMAMIŞ ama devredilmiş yılda (≤ devir tabanı) hareketi / kartı olan cari (örn. KAPALI
+      // taksit kartlı cari) de devir cümlesini alır — kilit cümlesi ("… yönetici dönem kilidini açmalı") kilit devir tabanının altına inemediği için çıkmazdı. Devirsiz dosyada
+      // taban '' → denetim yok, sıra ve ileti AYNEN.
+      if (input.type !== previous.type) assertTypeDevirBase(previous, input.type);
       // v2.0.26 (A3): kapanmış dönemde hareketi olan carinin türü değişmez (kilitli mizanda 120/320/336 sınıfı kayardı).
       if (input.type !== previous.type) assertUnlocked(previous.id, "türü değiştirilemez");
       // Yargıç 2.3.0 #5 (15.10.2026; kabul K2 yalnız müşteri): şüpheli alacak kaydı olan carinin türü değişmez (128 satırları 320/336'ya kayardı).
@@ -921,6 +945,10 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
   function lockedSince(accountId) {
     const lock = period?.lockedUntil?.() || "";
     if (!lock) return "";
+    return movedThrough(accountId, lock) ? lock : "";
+  }
+  // Carinin verilen gün ve öncesinde hareketi var mı (lockedSince'in tanımı; 2.5.2 D4a TUR 12'de devir tabanı denetimi de aynı tanımı kullanır).
+  function movedThrough(accountId, lock) {
     const hit = store.get(
       `SELECT 1 AS found WHERE EXISTS (SELECT 1 FROM account_entries WHERE account_id = ?1 AND date <= ?2)
           OR EXISTS (SELECT 1 FROM plans p WHERE p.account_id = ?1 AND p.deleted_at IS NULL
@@ -931,7 +959,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
                             OR (${waivesSql("p")} AND ${closeDaySql("p")} <= ?2)))`,
       accountId, lock,
     );
-    return hit ? lock : "";
+    return Boolean(hit);
   }
   /**
    * 2.4.3 (keşif A5): cari silinemiyorsa nedeni ({ message, extra }), silinebiliyorsa null. Silme ucu bununla 409 verir; cari kartı (detail)

@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+# D4a TUR 12 İş 8 — mutasyon: her mutant ayrı uygulanır, İş 5 testi iki TZ koşulur, dosya geri yazılır.
+# Kullanım: python3 -I mutasyon.py <kopya kökü> <çıktı klasörü>
+import os, subprocess, sys
+root, out = sys.argv[1], sys.argv[2]
+os.makedirs(out, exist_ok=True)
+M = [
+  ("M1-5a-tablo", "server/app.mjs", '    "vat_openings", "archive_refs"];', '    ];'),
+  ("M2-5a-kilit", "server/app.mjs", '    if (devirBase) {\n      store.raw("company.reset.lock"', '    if (false) {\n      store.raw("company.reset.lock"'),
+  ("M7-5a-ayni-islem", "server/app.mjs", '      if (unlocked) {\n        store.run("DELETE FROM settings WHERE key = ?", LOCK_KEY);', '      if (unlocked && unlocked !== devirBase) {\n        store.run("DELETE FROM settings WHERE key = ?", LOCK_KEY);'),
+  ("M8-5a-dondurmasiz", "server/app.mjs", "        pruneThrough(store, devirBase, { user, now: () => new Date(config.now()) });\n      }));", "      }));"),
+  ("M3-5b-tur", "server/routes/accounts.mjs", "    if (!base || !movedThrough(previous.id, base)) return;", "    return;"),
+  ("M4-5b-evrak", "server/routes/cheques.mjs", "          : devirBase && cheque.issueDate && cheque.issueDate <= devirBase ? ` Evrak devredilmiş yılda", "          : false ? ` Evrak devredilmiş yılda"),
+  ("M5-5c-satir", "server/routes/accounts.mjs", "    const devirRows = period?.devirBase?.() ?", "    const devirRows = false ?"),
+  ("M6-5d-buay", "server/lib/bank/money-lines.mjs", '    const notDevir = devirIds.length ? " AND', '    const notDevir = false ? " AND'),
+]
+res = []
+for name, rel, old, new in M:
+    p = os.path.join(root, rel)
+    src = open(p, encoding="utf-8").read()
+    if src.count(old) != 1:
+        res.append((name, "GECERSIZ", "")); continue
+    open(p, "w", encoding="utf-8").write(src.replace(old, new))
+    try:
+        row = [name]
+        for tz in ("UTC", "Europe/Istanbul"):
+            env = dict(os.environ, TZ=tz, TMPDIR="/dev/shm/d4a12-tmp", HUKUK_LICENSE_URL="http://127.0.0.1:9")
+            r = subprocess.run(["timeout", "-k", "5", "600", "node", "--test", "--test-concurrency=1", "test/devir-d4a12-is5.test.mjs"], cwd=root, env=env, capture_output=True, text=True)
+            o = r.stdout + r.stderr
+            open(os.path.join(out, f"{name}-{tz.replace('/', '-')}.txt"), "w", encoding="utf-8").write(o)
+            fail = [l.strip() for l in o.splitlines() if l.startswith("# fail")]
+            row.append(f"{tz}: cikis {r.returncode} {fail[0] if fail else '?'}")
+        res.append(tuple(row))
+    finally:
+        open(p, "w", encoding="utf-8").write(src)
+with open(os.path.join(out, "OZET.txt"), "w", encoding="utf-8") as f:
+    for r in res:
+        f.write(" | ".join(r) + "\n")
+print(open(os.path.join(out, "OZET.txt"), encoding="utf-8").read())

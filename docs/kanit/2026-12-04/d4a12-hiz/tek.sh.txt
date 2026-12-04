@@ -1,0 +1,16 @@
+#!/bin/bash
+# Tek ölçüm / yeniden üretim koşusu: tek.sh <kod kökü> <OLC_KIP> <TZ> <ad>
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+KOD=$1; KIP=$2; TZV=$3; AD=$4
+export HUKUK_LICENSE_URL=http://127.0.0.1:9
+OLCUM_PAROLA=$(openssl rand -hex 16) || exit 1
+export OLCUM_PAROLA
+mkdir -p $S/d4a12/hiz /dev/shm/d4a12-tmp
+V=/dev/shm/d4a12-veri/$AD
+rm -rf "$V" && mkdir -p "$V/backups" && cp -a $S/ana-kabul/temiz-100k/data "$V/data" || exit 1
+O=$S/d4a12/hiz/$AD
+echo "=== $AD · $(date -u +%H:%M:%S) · yük $(cut -d' ' -f1-3 /proc/loadavg)"
+OLC_KIP=$KIP TZ=$TZV TMPDIR=/dev/shm/d4a12-tmp timeout -k 5 1700 node --disable-warning=ExperimentalWarning $S/d4a12/betik/olc12.mjs $KOD "$V" $O.json > $O.log 2>&1; echo "çıkış $?"
+grep -v "^\s*$" $O.log | cut -c1-1600 | tail -14
+rm -rf "$V"
+rmdir /dev/shm/d4a12-veri 2>/dev/null
