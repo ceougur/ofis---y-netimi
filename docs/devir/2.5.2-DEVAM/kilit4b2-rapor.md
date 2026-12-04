@@ -101,7 +101,7 @@ Kuru denetim: aracın 56 mutantının hepsi bugünkü kaynakta TAM bir kez bulun
 |---|---|---|---|
 | A | taban beklenen nedenle kırmızı, yeni yeşil, iki TZ | KARŞILANDI — §3 tablosu (yeni test 9 / 18 → 18 / 18; tablo 2 / 101 → 101 / 101; kural-farki-yil 1 / 10 → geçti; devir-d3-sifir-pay 1 / 3 → 3 / 3; e2e 5 kırmızı → 63 / 63 (e2e yalnız UTC)) | kilit4b2-taban-*.txt, kilit4b2-komsu-*.txt, kilit4b2-e2e-senaryo-kilit4b2-252-{yeni,taban}.txt |
 | B | 2.5.1'in gerçek koduyla yazılmış veri eski ↔ yeni | KARŞILANDI — §0.1 (v2.5.1 = 2525b2f98 ile yazılan veri; UTC = İstanbul birebir); S-KLDK-2 / S-KS35-2 2.5.1 verisinde DEĞİŞMEZ (kayıt verisi — SORU 3) | kilit4b2-sonda251-*.txt |
-| C | mutant tablosu | yeni 15 / 15 YAKALANDI (§6); eski 41: §6b | kilit4b2-mutasyon-{a,b,c,d,e,f,g}.txt |
+| C | mutant tablosu | KARŞILANDI — yeni 15 / 15 (§6), eski 41 / 41 (§6b) YAKALANDI; yaşayan 0 | kilit4b2-mutasyon-{a,b,c,d,e,f,g}.txt |
 | D | kâhin ↔ program iki TZ; 'KİLİT TUR 4b-2' / 'Kilit paketi' sınıfı 0; S-K3-1'in U kuralı yok; d75 AYNI; s159 K | KARŞILANDI — cari kâhini iki TZ 29806 / 29806, 0 fark, 0 yakalanmayan mutasyon (ÖZET satırı iki TZ'de aynı); defter kâhini 187 / 187 iki TZ; yapım listesinde 'KİLİT TUR 4b-2' ve 'Kilit paketi' paketli kayıt 0, 'eşleme' 0, AYRIŞTIRILMADI 0 (§8); d75'in 12 kaydı KAPANDI (program = kâhin); s159 = K, s158 farksız, S-K3-1'in U kuralı yok (§9). NOT: kâhin koşusu elle etiketten ÖNCEKİ listeyle yapıldı (d71'in 6 kaydı o an 'KİLİT TUR 4b-2: S-KLDK-2'); etiketli listeyle yeniden koşu §8'de | kilit4b2-kahin-{cari,defter}-{utc,ist}.txt, kilit4b2-yapim-fark.txt, kilit4b2-surucu-*.txt |
 | E | devirli = devirsiz | KARŞILANMADI — BAŞ MİMAR KARARI GEREKİYOR 1 (devir planı okuyucusu dosya sınırı dışında) + KULLANICIYA SORULMALI 4 (S-T2-1 = B örneği ↔ S-KS35-6 = A). Bu turun kodunda üç devir eşdeğerlik testi KIRMIZI (6 test, iki TZ), tabanda YEŞİL (19 / 19, iki TZ) | kilit4b2-komsu-{utc,ist}-p1 / -p2 / -p4(b).txt, kilit4b2-taban-devir3-{utc,ist}.txt, kilit4b2-bm1-oneri-yamasi.txt |
 | F | 4a / 4b-1 / tablo testleri iki TZ yeşil | KARŞILANDI — komşu taraması p1–p6 içinde (kilit4a, kilit4b1, kilit4b1-tablo 101 / 101) | kilit4b2-komsu-*.txt |
@@ -109,7 +109,14 @@ Kuru denetim: aracın 56 mutantının hepsi bugünkü kaynakta TAM bir kez bulun
 | H | hız tablosu | §7 | kilit4b2-hiz.txt |
 
 ## 6b. ESKİ MUTANTLAR (2.5.1 kilit paketi + tur 2 / 3 / 4a / 4b-1) bu turun kodunda
-(SÜRÜYOR — tablo koşu bitince yazılır)
+Dört parça, her biri kendi `--kur` kopyası (TZ=UTC; süre 27 / 45 / 27 / 344 sn); ham çıktı docs/kanit/2026-12-04/kilit4b2-mutasyon-{d,e,f,g}.txt.
+| Parça | Mutantlar | Sonuç |
+|---|---|---|
+| d | M1–M12 (kilit anı ölçümü, fazla bağ, iade bağı, kilitsiz eşdeğerlik, ödenecek yönü, NET netleşme, ikinci bağ, Kilidi Aç / geriye alma reddi, ileti adımları, etkin fiş) | 12 / 12 YAKALANDI |
+| e | N1–N8, P1, P2, P4 (S-T4-1-K, S-SUR-1, düğme adı, S-KD3-1, kilit ileri alma, kesilen bağın izi, ileti adımları, SK-65 iki kolu, önbellek anahtarı) | 11 / 11 YAKALANDI |
+| f | R1–R9 (düzelttiği güne geri alma sınırları, ters kaydedilmiş fiş, iki fiş, kaldırma, ileti dönemi / adımı) | 9 / 9 YAKALANDI |
+| g | T1–T9 (4a / 4b-1 tablo: kilit adımı, ileri adım, 'en erken' cümlesi, öteki fiş, fiş sırası, sınırlar) | 9 / 9 YAKALANDI |
+ESKİ 41 / 41 YAKALANDI, YAŞAYAN 0, BELİRSİZ 0. Yeni 15 ile birlikte 56 / 56 (aracın bütün mutantları).
 
 ## 7. HIZ (ders 47, 53 (a))
 (SÜRÜYOR — ölçüm kilidi + yük ≤ 2 bekleniyor)
