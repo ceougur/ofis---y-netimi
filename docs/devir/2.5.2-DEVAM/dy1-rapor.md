@@ -58,3 +58,21 @@ Yaşayan mutantlar (eksik test adayı): M06 (`general-ledger.mjs` stockOpeningVa
 | kâhin defter | 187 / 187 iki TZ (0 yakalanmayan mutasyon) | GEÇTİ 187 / 187 (0 fark, 0 yakalanmayan mutasyon) | GEÇTİ 187 / 187 | ~7 sn | AYNI |
 
 İŞ 3 SONUCU: 2 iddia, 2 AYNI. Not: kâhin cari UTC ve İstanbul kayıtlarının `commit` alanı (23c2ae9 / ee8d0b6) sınama ağacının o anki ucudur; aradaki commit'ler yalnız `docs/` (ürün kodu ve `test/` f03e2e3fb ile aynı).
+
+## İŞ 4 — MUHASEBE SÜRÜCÜSÜ (devir senaryoları; sınama ağacı; TZ başına ayrı koşu: `node test/bagimsiz/muhasebe-surucu/kos.mjs --tz <TZ> --program /dev/shm/dy1-sin --cikti <not defteri>/dy1/surucu-<TZ>`)
+
+Taban referansı: TUR 8 §6'nın kullandığı TUR 7 devamı 'yeni' çıktısı (`scratchpad/d4a7/kahin/surucu-yeni` — kod `t252-d4a8-taban` ile bayt bayt aynı; TUR 8 §6) — SALT OKUNDU. Ek referans: TUR 8'in kendi çıktısı
+(`scratchpad/d4a8/kahin/surucu-yeni`). Yeni taban koşusu (`/dev/shm/dy1-cal`) GEREKMEDİ (referans çıktılar yerinde, 171 × 2 TZ fark.json). Karşılaştırma `betik/surucu-cmp.py.txt` → `surucu/karsilastirma.txt`;
+değişen iki senaryonun fark.json'ları `surucu/UTC-fark/`, `surucu/IST-fark/`; özetler `surucu/ozet-<TZ>.json.gz`.
+
+| İddia (TUR 8 §6 / §16) | Benim koşum UTC | Benim koşum İstanbul | Sonuç |
+|---|---|---|---|
+| 171 senaryonun 169'u her TZ'de tabanla bayt bayt AYNI; değişen s04 ve s130 | 169 AYNI · FARKLI yalnız `s04-gider-yansitma-stopaj-devir`, `s130-kd-esmm-defter-turu-devir` | aynı (169 / 2, aynı iki senaryo) | AYNI |
+| s04 ve s130 KDV mahsubu ön denetimiyle DURUR: "Mayıs 2026 … (Hesaplanan KDV 0,00 TL, İndirilecek KDV 800,00 TL)" / "Kasım 2026 … (2.000,00 / 600,00)"; iki seçenek (`devir`, `devir@sadece_bakiye`) | `durdurur['kdv-mahsup-yapilmamis · …Mayıs 2026 … 0,00 … 800,00…']` = s04 × 2 seçenek; `…Kasım 2026 … 2.000,00 … 600,00…` = s130 × 2 seçenek | aynı | AYNI |
+| TUR 8'in kendi koşusuyla tekrarlanabilirlik | 171 / 171 bayt bayt AYNI | 171 / 171 AYNI | AYNI |
+| geçti / denetim 19.310 / 19.924 · başarısız 170 · atlanan 444 (iki TZ toplamı) | 9.655 / 9.962 · 85 · 222 | 9.655 / 9.962 · 85 · 222 | AYNI (toplam 19.310 / 19.924 · 170 · 444) |
+| ozet.say AYNI 18.836 · U 474 · P 24 · K 90 · R 24 · SINIFLANMADI 8 · ÖLÇÜLEMEDİ 422 · SUSMA 22 (iki TZ) | 9.418 · 237 · 12 · 45 · 12 · 4 · 211 · 11 | aynı | AYNI (her biri tam yarısı) |
+| red farkı 10 → 14 — raporda "TZ başına" etiketli (§16 tablo başlığı) | 7 | 7 | SAYI AYNI, ETİKET FARKLI: 14, TUR 8'in iki TZ'yi tek koşuda yazdığı özetin TOPLAMI (TUR 8 `ozet.json`: `tz` [UTC, Europe/Istanbul], `redFark` 14); TZ başına 7 (taban 5). §16'daki öbür satırlar da (19.310 / 19.924 vb.) iki TZ toplamıdır. Yalnız rapor metni — program / sayı hatası DEĞİL (DÜŞÜK, belge) |
+
+Süreler: UTC 07:52–08:07 (yük kilidi 07:12–07:52 ölçümü bekledi), İstanbul 08:07–08:17 (her biri ≤ 30 dk; bölünmedi). Koşu sırasında 1 dk yük 5–10 (başka ajanların kâhin / sürücü koşuları da vardı) — sonuç sayılar / bayt, ölçüm DEĞİL.
+İŞ 4 SONUCU: 5 iddia AYNI; 1 rapor metni etiketi FARKLI (sayılar doğru, "TZ başına" yerine "iki TZ toplamı").
