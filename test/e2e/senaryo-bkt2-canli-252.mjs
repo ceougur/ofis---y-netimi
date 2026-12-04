@@ -38,8 +38,8 @@ const TODAY = iso(0);
 const startXlsx = path.join(root, "baslangic.xlsx");
 writeFileSync(startXlsx, buildXlsx([{ name: "Kayıtlar", columns: ["Ad Soyad", "Telefon"], rows: [{ "Ad Soyad": "Örnek Kişi", Telefon: "0532 000 00 09" }] }], { title: "Kayıtlar" }));
 const LIFE_MS = 3000;
-const options = () => ({ dataDir: path.join(root, "data"), backupDir: path.join(root, "backups"), logLevel: "warn", scheduleBackups: false, eventsMaxAgeMs: LIFE_MS, env: { HUKUK_ADMIN_PASSWORD: PASS, HUKUK_DATASET_AUTOSYNC: "0" }, license: { enforce: false, machineId: "0123456789abcdef0123456789abcdef" }, startLicenseTimers: false });
-let app = createApp(options());
+const appOptions = () => ({ dataDir: path.join(root, "data"), backupDir: path.join(root, "backups"), logLevel: "warn", scheduleBackups: false, eventsMaxAgeMs: LIFE_MS, env: { HUKUK_ADMIN_PASSWORD: PASS, HUKUK_DATASET_AUTOSYNC: "0" }, license: { enforce: false, machineId: "0123456789abcdef0123456789abcdef" }, startLicenseTimers: false });
+let app = createApp(appOptions());
 const { port } = await app.listen(0, "127.0.0.1");
 const BASE = `http://127.0.0.1:${port}`;
 const browser = await chromium.launch({ env: { ...process.env, LANG: "tr_TR.UTF-8" } });
@@ -224,7 +224,7 @@ try {
 
   console.log("\n■ (c) Sunucu yeniden başlar (aynı veri, aynı kapı) → ekran eşitlenir");
   await app.close();
-  app = createApp(options());
+  app = createApp(appOptions());
   await app.listen(port, "127.0.0.1");
   const beforeC = await counters();
   const markC = Date.now();
