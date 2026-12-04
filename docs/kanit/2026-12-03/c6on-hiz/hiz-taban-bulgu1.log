@@ -6,3 +6,19 @@ kod /dev/shm/c6on-x/eski · durum bulgu1 · kilit 2025-12-31 · kapsam 2025-12-3
   bulgu1 GT ilk yarı 2026: ilk 2790.6 · en iyi 2731.1 · ortanca 2803.4 · en kötü 2904.7 ms · olay döngüsü en çok 75.1 ms (n=5) · özet e9cb30adee9559f2 · {"kesinDegil":["smm-tahmini","bilgi-amacli"],"bilgi":null,"dnk":2811665034}
   bellek (rss) 681 MB · yük (sonda) 1.44 1.56 2.46
 çıkış 0 · sonda yük 1.44 1.56 2.46 · 22:04:08
+=== tur 2 · taban · bulgu1 · başta yük 1.19 1.26 1.67 · GEÇERLİ · 23:53:16
+kod /dev/shm/c6on-x/eski · durum bulgu1 · kilit 2025-12-31 · kapsam 2025-12-31 · yük (başta) 1.18 1.26 1.66 · TZ UTC
+  bulgu1 Bilanço 2026-10-08: ilk 4426.4 · en iyi 4678.7 · ortanca 4715.2 · en kötü 4921.7 ms · olay döngüsü en çok 15.9 ms (n=5) · özet 0fbef9f21fde2449 · {"kesinDegil":["tamamlanmamis-acilis","smm-tahmini","kural-farki","kapanmamis-yil","bilgi-amacli"],"bilgi":null,"dnk":4776835620}
+  bulgu1 GT yıl 2026: ilk 2653.3 · en iyi 2350.2 · ortanca 2500.3 · en kötü 2700 ms · olay döngüsü en çok 11.2 ms (n=5) · özet e40dbde9da1f5425 · {"kesinDegil":["smm-tahmini","bilgi-amacli"],"bilgi":null,"dnk":4776835620}
+  bulgu1 GT ikinci yarı 2026: ilk 2492.3 · en iyi 2399.8 · ortanca 2508.8 · en kötü 2653.2 ms · olay döngüsü en çok 14.9 ms (n=5) · özet 2a286a0bc81e752a · {"kesinDegil":["smm-tahmini","bilgi-amacli"],"bilgi":null,"dnk":1965170586}
+  bulgu1 GT ilk yarı 2026: ilk 2331.8 · en iyi 2259.6 · ortanca 2448.8 · en kötü 2757.1 ms · olay döngüsü en çok 9 ms (n=5) · özet e9cb30adee9559f2 · {"kesinDegil":["smm-tahmini","bilgi-amacli"],"bilgi":null,"dnk":2811665034}
+  bellek (rss) 1225 MB · yük (sonda) 1.35 1.30 1.64
+çıkış 0 · sonda yük 1.35 1.30 1.64 · 23:54:55
+=== tur 3 · taban · bulgu1 · başta yük 1.11 1.25 1.51 · GEÇERLİ · 00:00:58
+kod /dev/shm/c6on-x/eski · durum bulgu1 · kilit 2025-12-31 · kapsam 2025-12-31 · yük (başta) 2.14 1.49 1.59 · TZ UTC
+  bulgu1 Bilanço 2026-10-08: ilk 4432.3 · en iyi 4302.2 · ortanca 4377.9 · en kötü 4567.2 ms · olay döngüsü en çok 18.8 ms (n=5) · özet 0fbef9f21fde2449 · {"kesinDegil":["tamamlanmamis-acilis","smm-tahmini","kural-farki","kapanmamis-yil","bilgi-amacli"],"bilgi":null,"dnk":4776835620}
+  bulgu1 GT yıl 2026: ilk 2472.1 · en iyi 2288.9 · ortanca 2385 · en kötü 2494.8 ms · olay döngüsü en çok 9.7 ms (n=5) · özet e40dbde9da1f5425 · {"kesinDegil":["smm-tahmini","bilgi-amacli"],"bilgi":null,"dnk":4776835620}
+  bulgu1 GT ikinci yarı 2026: ilk 2559.1 · en iyi 2209.9 · ortanca 2388.9 · en kötü 2531.3 ms · olay döngüsü en çok 9.2 ms (n=5) · özet 2a286a0bc81e752a · {"kesinDegil":["smm-tahmini","bilgi-amacli"],"bilgi":null,"dnk":1965170586}
+  bulgu1 GT ilk yarı 2026: ilk 2561 · en iyi 2382 · ortanca 2489.3 · en kötü 2532.3 ms · olay döngüsü en çok 10.1 ms (n=5) · özet e9cb30adee9559f2 · {"kesinDegil":["smm-tahmini","bilgi-amacli"],"bilgi":null,"dnk":2811665034}
+  bellek (rss) 1127 MB · yük (sonda) 1.49 1.43 1.56
+çıkış 0 · sonda yük 1.49 1.43 1.56 · 00:02:33

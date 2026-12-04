@@ -14,3 +14,27 @@ kod /dev/shm/c6on-x/eski · durum fis · kilit 2026-06-30 · kapsam 2026-06-30 �
 !!! tur 2 ilk deneme 22:39 öncesinde 30 dk sınırında kesildi (kilit beklemesi 22:08–22:33) — yukarıdaki tur 2 · taban · fis kaydı BELİRSİZ; tur 2'nin fis + bulgu1 kısmı aşağıda yeniden (ders 55)
   fis GT ilk yarı 2026: ilk 2822.7 · en iyi 2496.3 · ortanca 2697.6 · en kötü 2786 ms · olay döngüsü en çok 25.2 ms (n=5) · özet a0f76b4e866ca74f · {"kesinDegil":["smm-tahmini","kural-farki","bilgi-amacli"],"bilgi":null,"dnk":2811665034}
   bellek (rss) 725 MB · yük (sonda) 1.56 1.52 1.46
+=== tur 2 · taban · fis · başta yük 1.67 1.17 1.76 · GEÇERLİ · 23:49:30
+kod /dev/shm/c6on-x/eski · durum fis · kilit 2026-06-30 · kapsam 2026-06-30 · yük (başta) 1.44 1.15 1.73 · TZ UTC
+  fis Bilanço 2026-10-08: ilk 4546.1 · en iyi 4664.2 · ortanca 4713.9 · en kötü 5024.1 ms · olay döngüsü en çok 126.6 ms (n=5) · özet 9ce7cd9f00aa35d4 · {"kesinDegil":["tamamlanmamis-acilis","smm-tahmini","kural-farki","kapanmamis-yil","bilgi-amacli"],"bilgi":null,"dnk":4776835620}
+  fis GT yıl 2026: ilk 3532.6 · en iyi 3178.3 · ortanca 3266.1 · en kötü 3467 ms · olay döngüsü en çok 10.8 ms (n=5) · özet f73758540dae46c3 · {"kesinDegil":["smm-tahmini","kural-farki","bilgi-amacli"],"bilgi":null,"dnk":4776835620}
+  fis GT ikinci yarı 2026: ilk 3448.9 · en iyi 3231.7 · ortanca 3418.1 · en kötü 3593.5 ms · olay döngüsü en çok 10.3 ms (n=5) · özet 4e4672ba30ab8066 · {"kesinDegil":["smm-tahmini","kural-farki","bilgi-amacli"],"bilgi":null,"dnk":1965170586}
+  fis GT ilk yarı 2026: ilk 2622.3 · en iyi 2627 · ortanca 2734.7 · en kötü 2839.5 ms · olay döngüsü en çok 10.4 ms (n=5) · özet a0f76b4e866ca74f · {"kesinDegil":["smm-tahmini","kural-farki","bilgi-amacli"],"bilgi":null,"dnk":2811665034}
+  bellek (rss) 716 MB · yük (sonda) 1.81 1.32 1.74
+çıkış 0 · sonda yük 1.81 1.32 1.74 · 23:51:23
+=== tur 3 · taban · fis · başta yük 1.20 1.35 1.61 · GEÇERLİ · 23:57:24
+kod /dev/shm/c6on-x/eski · durum fis · kilit 2026-06-30 · kapsam 2026-06-30 · yük (başta) 1.13 1.32 1.59 · TZ UTC
+  fis Bilanço 2026-10-08: ilk 4773.2 · en iyi 4464.5 · ortanca 4535.5 · en kötü 4781.9 ms · olay döngüsü en çok 91.7 ms (n=5) · özet 9ce7cd9f00aa35d4 · {"kesinDegil":["tamamlanmamis-acilis","smm-tahmini","kural-farki","kapanmamis-yil","bilgi-amacli"],"bilgi":null,"dnk":4776835620}
+  fis GT yıl 2026: ilk 3224.3 · en iyi 2969.6 · ortanca 3263.8 · en kötü 3424.2 ms · olay döngüsü en çok 13.6 ms (n=5) · özet f73758540dae46c3 · {"kesinDegil":["smm-tahmini","kural-farki","bilgi-amacli"],"bilgi":null,"dnk":4776835620}
+  fis GT ikinci yarı 2026: ilk 3235.7 · en iyi 3019 · ortanca 3146.5 · en kötü 3309.4 ms · olay döngüsü en çok 10.3 ms (n=5) · özet 4e4672ba30ab8066 · {"kesinDegil":["smm-tahmini","kural-farki","bilgi-amacli"],"bilgi":null,"dnk":1965170586}
+  fis GT ilk yarı 2026: ilk 2453.7 · en iyi 2500.3 · ortanca 2568.7 · en kötü 2674.4 ms · olay döngüsü en çok 11.8 ms (n=5) · özet a0f76b4e866ca74f · {"kesinDegil":["smm-tahmini","kural-farki","bilgi-amacli"],"bilgi":null,"dnk":2811665034}
+  bellek (rss) 717 MB · yük (sonda) 1.25 1.31 1.56
+çıkış 0 · sonda yük 1.25 1.31 1.56 · 23:59:10
+=== tur 4 · taban · fis · başta yük 1.09 1.27 1.44 · GEÇERLİ · 00:08:33
+kod /dev/shm/c6on-x/eski · durum fis · kilit 2026-06-30 · kapsam 2026-06-30 · yük (başta) 1.13 1.26 1.44 · TZ UTC
+  fis Bilanço 2026-10-08: ilk 4502.9 · en iyi 4211.5 · ortanca 4519.8 · en kötü 4619.6 ms · olay döngüsü en çok 77.5 ms (n=5) · özet 9ce7cd9f00aa35d4 · {"kesinDegil":["tamamlanmamis-acilis","smm-tahmini","kural-farki","kapanmamis-yil","bilgi-amacli"],"bilgi":null,"dnk":4776835620}
+  fis GT yıl 2026: ilk 2949.7 · en iyi 2896.9 · ortanca 3122.1 · en kötü 3285.1 ms · olay döngüsü en çok 12.8 ms (n=5) · özet f73758540dae46c3 · {"kesinDegil":["smm-tahmini","kural-farki","bilgi-amacli"],"bilgi":null,"dnk":4776835620}
+  fis GT ikinci yarı 2026: ilk 3296.2 · en iyi 2986.8 · ortanca 3161 · en kötü 3249.5 ms · olay döngüsü en çok 10.5 ms (n=5) · özet 4e4672ba30ab8066 · {"kesinDegil":["smm-tahmini","kural-farki","bilgi-amacli"],"bilgi":null,"dnk":1965170586}
+  fis GT ilk yarı 2026: ilk 2494.9 · en iyi 2472.9 · ortanca 2508.4 · en kötü 2657 ms · olay döngüsü en çok 10.7 ms (n=5) · özet a0f76b4e866ca74f · {"kesinDegil":["smm-tahmini","kural-farki","bilgi-amacli"],"bilgi":null,"dnk":2811665034}
+  bellek (rss) 697 MB · yük (sonda) 1.21 1.24 1.41
+çıkış 0 · sonda yük 1.21 1.24 1.41 · 00:10:18
