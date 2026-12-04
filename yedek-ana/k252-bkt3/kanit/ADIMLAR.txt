@@ -1,0 +1,70 @@
+05:39 B3 PARÇA Y başladı · yük 0.88 1.31 1.65 · bellek boş 11 GB · disk boş 4.6G
+05:39 b3-yeni-UTC çıkış 1 · [kanit] b3-yeni-UTC: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 42/43 geçti, 1 başarısız, 0 iptal, 0 atlanan
+05:39 b3-yeni-Istanbul çıkış 1 · [kanit] b3-yeni-Istanbul: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 42/43 geçti, 1 başarısız, 0 iptal, 0 atlanan
+05:39 B3 PARÇA Y bitti
+05:39 B3 PARÇA E başladı · yük 0.98 1.32 1.65 · bellek boş 11 GB · disk boş 4.6G
+05:39 b3-eski-UTC çıkış 1 · [kanit] b3-eski-UTC: BAŞARISIZ (çıkış 1; 18 başarısız, 0 iptal) · çıkış 1 · 25/43 geçti, 18 başarısız, 0 iptal, 0 atlanan
+05:39 b3-eski-Istanbul çıkış 1 · [kanit] b3-eski-Istanbul: BAŞARISIZ (çıkış 1; 18 başarısız, 0 iptal) · çıkış 1 · 25/43 geçti, 18 başarısız, 0 iptal, 0 atlanan
+05:39 B3 PARÇA E bitti
+05:39 B3 PARÇA T başladı · yük 1.06 1.32 1.65 · bellek boş 11 GB · disk boş 4.6G
+05:39 b3-tara-UTC çıkış 1 · [kanit] b3-tara-UTC: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 70/71 geçti, 1 başarısız, 0 iptal, 0 atlanan
+05:39 B3 PARÇA T bitti
+05:39 B3 PARÇA YE başladı · yük 1.13 1.33 1.65 · bellek boş 11 GB · disk boş 4.6G
+05:41 b3-yeni-e2e-UTC çıkış 0 · [kanit] b3-yeni-e2e-UTC: GEÇTİ · çıkış 0 · 18/18 geçti, 0 başarısız, 0 iptal, 0 atlanan
+05:43 b3-yeni-e2e-Istanbul çıkış 0 · [kanit] b3-yeni-e2e-Istanbul: GEÇTİ · çıkış 0 · 18/18 geçti, 0 başarısız, 0 iptal, 0 atlanan
+05:43 B3 PARÇA YE bitti
+05:43 B3 PARÇA EE başladı · yük 2.02 2.05 1.91 · bellek boş 9 GB · disk boş 4.5G
+05:45 b3-eski-e2e-UTC çıkış 1 · [kanit] b3-eski-e2e-UTC: BAŞARISIZ (çıkış 1; 4 başarısız, 0 iptal) · çıkış 1 · 14/18 geçti, 4 başarısız, 0 iptal, 0 atlanan
+05:47 b3-eski-e2e-Istanbul çıkış 1 · [kanit] b3-eski-e2e-Istanbul: BAŞARISIZ (çıkış 1; 4 başarısız, 0 iptal) · çıkış 1 · 14/18 geçti, 4 başarısız, 0 iptal, 0 atlanan
+05:47 B3 PARÇA EE bitti
+05:47 B3 BITTI Y E T YE EE
+05:50 B3 NOT: T parçası ci-kapi-listesi 70/71 — release.yml'de yeni senaryo yoktu (ana oturumun eksiği, ders 58 yakaladı); Y kılavuz testi ENOENT — seyrek ağaçta docs/kilavuz yoktu (ortam). Düzeltme: release.yml satırı → t252-bkt3-sinama2; iki ağaca docs/kilavuz. Y, E, T yeniden.
+05:50 B3 PARÇA Y başladı · yük 1.43 1.66 1.80 · bellek boş 9 GB · disk boş 4.2G
+05:50 b3-yeni-UTC çıkış 0 · [kanit] b3-yeni-UTC: GEÇTİ · çıkış 0 · 43/43 geçti, 0 başarısız, 0 iptal, 0 atlanan
+05:50 b3-yeni-Istanbul çıkış 0 · [kanit] b3-yeni-Istanbul: GEÇTİ · çıkış 0 · 43/43 geçti, 0 başarısız, 0 iptal, 0 atlanan
+05:50 B3 PARÇA Y bitti
+05:50 B3 PARÇA E başladı · yük 1.82 1.74 1.82 · bellek boş 8 GB · disk boş 4.2G
+05:50 b3-eski-UTC çıkış 1 · [kanit] b3-eski-UTC: BAŞARISIZ (çıkış 1; 18 başarısız, 0 iptal) · çıkış 1 · 25/43 geçti, 18 başarısız, 0 iptal, 0 atlanan
+05:50 b3-eski-Istanbul çıkış 1 · [kanit] b3-eski-Istanbul: BAŞARISIZ (çıkış 1; 18 başarısız, 0 iptal) · çıkış 1 · 25/43 geçti, 18 başarısız, 0 iptal, 0 atlanan
+05:50 B3 PARÇA E bitti
+05:50 B3 PARÇA T başladı · yük 1.93 1.77 1.83 · bellek boş 8 GB · disk boş 4.2G
+05:50 b3-tara-UTC çıkış 0 · [kanit] b3-tara-UTC: GEÇTİ · çıkış 0 · 71/71 geçti, 0 başarısız, 0 iptal, 0 atlanan
+05:50 B3 PARÇA T bitti
+05:50 B3 BITTI Y E T
+05:52 B3 PARÇA KU1 başladı · yük 1.44 1.68 1.80 · bellek boş 9 GB · disk boş 4.2G
+05:52 b3-komsu-UTC çıkış 0 · [kanit] b3-komsu-UTC: GEÇTİ · çıkış 0 · 190/190 geçti, 0 başarısız, 0 iptal, 0 atlanan
+05:52 B3 PARÇA KU1 bitti
+05:52 B3 PARÇA KU2 başladı · yük 2.08 1.82 1.84 · bellek boş 8 GB · disk boş 4.1G
+05:53 b3-komsu-Istanbul çıkış 0 · [kanit] b3-komsu-Istanbul: GEÇTİ · çıkış 0 · 190/190 geçti, 0 başarısız, 0 iptal, 0 atlanan
+05:53 B3 PARÇA KU2 bitti
+05:53 B3 BITTI KU1 KU2
+05:53 B3 PARÇA KE1 başladı · yük 2.06 1.87 1.86 · bellek boş 8 GB · disk boş 4.0G
+05:54 b3-senaryo-bkt2-canli-252-UTC çıkış 0 · [kanit] b3-senaryo-bkt2-canli-252-UTC: GEÇTİ · çıkış 0 · 13/13 geçti, 0 başarısız, 0 iptal, 0 atlanan
+05:55 b3-senaryo-grup-raporu-252-UTC çıkış 0 · [kanit] b3-senaryo-grup-raporu-252-UTC: GEÇTİ · çıkış 0 · 50/50 geçti, 0 başarısız, 0 iptal, 0 atlanan
+05:57 b3-senaryo-bkt2-rapor-merkezi-252-UTC çıkış 0 · [kanit] b3-senaryo-bkt2-rapor-merkezi-252-UTC: GEÇTİ · çıkış 0 · 48/48 geçti, 0 başarısız, 0 iptal, 0 atlanan
+06:00 b3-senaryo-mi2-251-UTC çıkış 0 · [kanit] b3-senaryo-mi2-251-UTC: GEÇTİ · çıkış 0 · 42/42 geçti, 0 başarısız, 0 iptal, 0 atlanan
+06:01 b3-senaryo-bkt1-cari-252-UTC çıkış 0 · [kanit] b3-senaryo-bkt1-cari-252-UTC: GEÇTİ · çıkış 0 · 43/43 geçti, 0 başarısız, 0 iptal, 0 atlanan
+06:01 b3-senaryo-bkt1-bildirim-252-UTC çıkış 0 · [kanit] b3-senaryo-bkt1-bildirim-252-UTC: GEÇTİ · çıkış 0 · 23/23 geçti, 0 başarısız, 0 iptal, 0 atlanan
+06:03 b3-tarih-form-tarama-252-UTC çıkış 0 · [kanit] b3-tarih-form-tarama-252-UTC: GEÇTİ · çıkış 0 · 14/14 geçti, 0 başarısız, 0 iptal, 0 atlanan
+06:03 B3 PARÇA KE1 bitti
+06:03 B3 PARÇA KE2 başladı · yük 0.99 1.40 1.66 · bellek boş 12 GB · disk boş 4.8G
+06:05 b3-senaryo-bkt2-canli-252-Istanbul çıkış 0 · [kanit] b3-senaryo-bkt2-canli-252-Istanbul: GEÇTİ · çıkış 0 · 13/13 geçti, 0 başarısız, 0 iptal, 0 atlanan
+06:05 H3: özel kilit bekleniyor (en çok 2400 sn) · yük 1.30 1.41 1.64
+06:05 b3-senaryo-grup-raporu-252-Istanbul çıkış 0 · [kanit] b3-senaryo-grup-raporu-252-Istanbul: GEÇTİ · çıkış 0 · 50/50 geçti, 0 başarısız, 0 iptal, 0 atlanan
+06:09 H3: ana oturum DURDURDU (DY1'in tam test parçası 1'in arkasında 40 dk'ya kadar bekleyecek ve bütün koşuları — devir TUR 9 dahil — bekletecekti); sakin aralıkta yeniden
+06:11 b3-senaryo-bkt2-rapor-merkezi-252-Istanbul çıkış 0 · [kanit] b3-senaryo-bkt2-rapor-merkezi-252-Istanbul: GEÇTİ · çıkış 0 · 48/48 geçti, 0 başarısız, 0 iptal, 0 atlanan
+06:13 b3-senaryo-mi2-251-Istanbul çıkış 0 · [kanit] b3-senaryo-mi2-251-Istanbul: GEÇTİ · çıkış 0 · 42/42 geçti, 0 başarısız, 0 iptal, 0 atlanan
+06:13 yürüyüş yeni başladı · yük 3.61 2.82 2.18
+06:14 b3-senaryo-bkt1-cari-252-Istanbul çıkış 0 · [kanit] b3-senaryo-bkt1-cari-252-Istanbul: GEÇTİ · çıkış 0 · 43/43 geçti, 0 başarısız, 0 iptal, 0 atlanan
+06:14 yürüyüş yeni çıkış 1
+06:14 yürüyüş taban başladı · yük 5.31 3.30 2.36
+06:14 b3-senaryo-bkt1-bildirim-252-Istanbul çıkış 0 · [kanit] b3-senaryo-bkt1-bildirim-252-Istanbul: GEÇTİ · çıkış 0 · 23/23 geçti, 0 başarısız, 0 iptal, 0 atlanan
+06:14 yürüyüş taban çıkış 1
+06:17 b3-tarih-form-tarama-252-Istanbul çıkış 0 · [kanit] b3-tarih-form-tarama-252-Istanbul: GEÇTİ · çıkış 0 · 14/14 geçti, 0 başarısız, 0 iptal, 0 atlanan
+06:17 B3 PARÇA KE2 bitti
+06:17 B3 BITTI KE1 KE2
+06:18 B3 PARÇA KC başladı · yük 3.79 4.37 3.10 · bellek boş 9 GB · disk boş 5.9G
+06:20 yürüyüş-2 yeni başladı · yük 3.76 4.37 3.28
+06:28 b3-kahin-cari-UTC çıkış 0 · [kanit] b3-kahin-cari-UTC: GEÇTİ · çıkış 0 · 29333/29333 geçti, 0 başarısız, 0 iptal, 0 atlanan
+06:40 yürüyüş-2 yeni çıkış 124
+06:40 yürüyüş-2 taban başladı · yük 1.18 1.21 1.73

@@ -1,0 +1,78 @@
+(node:9856) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+■ Kurulum: yönetici girer, başlangıç tablosu yüklenir
+
+■ 1. Gruplar, cariler, taksit, her yoldan tahsilat (programın kendi uçları)
+  ✓ veri tabanı bugün: A 1500, B 70, Grupsuz 0 (beklenen 1.500 / 70 / 0)
+
+■ 2. Raporlar → Tüm Raporlar → 'Grup Bazında Tahsilat ve Gecikme' (Enter ile) → Bugün
+  ✓ dönem düğmeleri: Bugün, Dün, Bu Hafta, Bu Ay, Geçen Ay, Son 30 Gün, Bu Yıl, Tüm Zamanlar
+  ✓ ilk açılış Bu Yıl (kalıcı ürün kararı)
+  ✓ sütunlar: Grup, Cari, Net Bakiye, Taksitlerden Kalan, Gecikmiş Borç, Geciken Taksit, Geciken Taksit Tutarı, Tahsilat, Nakit, POS, Havale / EFT, Çek, Senet
+  ✓ satırlar: A Grubu, › 1. Sınıf, › 2. Sınıf, B Grubu, Grupsuz
+  ✓ A Grubu: ["A Grubu","3","₺1.500,00","₺2.700,00","₺700,00","1","₺700,00","₺1.500,00","₺100,00","₺200,00","₺300,00","₺400,00","₺500,00"] (veri tabanı 1500)
+  ✓ alt gruplar 600 + 900 = A Grubu
+  ✓ B Grubu ₺70,00, Grupsuz 1 cari
+  ✓ A Grubu geciken: 1 / ₺700,00 (beklenen 1 / 700)
+  ✓ TOPLAM: ["TOPLAM","5","₺1.430,00","₺2.700,00","₺700,00","1","₺700,00","₺1.570,00","₺170,00","₺200,00","₺300,00","₺400,00","₺500,00"] (Tahsilat 1.570, Cari 5)
+  ✓ alt grup satırları girintili: 18px, 18px
+
+■ 3. Grup raporu PDF ve Excel: satır sayısı ve TOPLAM ekranla aynı
+  ✓ PDF: TOPLAM ve 1.570,00 (200)
+  ✓ Excel: 5 satır (ekran 5), TOPLAM Tahsilat 1570
+
+■ 4. Cari Bazında Tahsilat: Grup (klavye: Tab + ok tuşu) → A Grubu; Alt Grup → 1. Sınıf; ders 57 stil
+  ✓ Tüm Gruplar: Toplam ₺1.570,00 (= grup raporu TOPLAM 1.570)
+  ✓ süzgeç adları: Cari Türü, Grup, Alt Grup
+  ✓ grup seçilmeden Alt Grup pasif
+  ✓ Tab ile Cari Türü'nden Grup'a geçildi (group)
+  ✓ A Grubu: Ece Öğrenci, Ela Öğrenci, Elif Öğrenci · Toplam ₺1.500,00 · 04.12.2026 – 04.12.2026 · Tüm cariler · Grup: A Grubu
+  ✓ Alt Grup seçenekleri A'nınkiler: Tüm Alt Gruplar, 1. Sınıf, 2. Sınıf, Alt Grupsuz
+  ✓ A › 1. Sınıf: [["2","Ela Öğrenci","₺300,00","","","","₺300,00","2","04.12.2026"],["1","Elif Öğrenci","","₺300,00","","","₺300,00","1","04.12.2026"]] · 04.12.2026 – 04.12.2026 · Tüm cariler · Grup: A Grubu › 1. Sınıf
+  ✓ ders 57: aynı satırdaki kutular aynı (yazı ailesi / punto / yükseklik / çerçeve): [["from","12.5px","32px","1px"],["to","12.5px","32px","1px"],["type","12.5px","32px","1px"],["group","12.5px","32px","1px"],["subgroup","12.5px","32px","1px"]]
+  ✓ Excel bağı seçili grubu taşır: /api/workspace/report-center/cari-tahsilat/xlsx?from=2026-12-04&to=2026-12-04&group=group-15edd5ce-61f6-4859-9b89-7240d36f002e&subgroup=group-15307c88-0aed-4d37-a995-a8b34941c614
+
+■ 5. Geciken Taksitler: Grup B → boş; Grup A → Elif'in 1. taksiti; Grupsuz → boş
+  ✓ B Grubu: geciken yok ([]) · 04.12.2026 itibarıyla · Grup: B Grubu
+  ✓ A Grubu: [["14.11.2026","Elif Öğrenci","Elif Öğrenci","","1. taksit","₺1.000,00","₺300,00","₺700,00","20 gün gecikti"]]
+
+■ 6. Taksit Tahsilatları (Bugün): Grupsuz → boş; A Grubu → Elif 300. Hatırlanan seçim: Cari Bazında Tahsilat'a dönünce A › 1. Sınıf seçili
+  ✓ Grupsuz: taksit tahsilatı yok (0) · 04.12.2026 – 04.12.2026 · Grup: Grupsuz
+  ✓ A Grubu: [["04.12.2026","1","Elif Öğrenci","Elif Öğrenci","","Tahsilat","Nakit / havale","₺300,00","","Ofis yöneticisi"]]
+  ✓ hatırlandı: A Grubu › 1. Sınıf · 04.12.2026 – 04.12.2026 · Tüm cariler · Grup: A Grubu › 1. Sınıf
+
+■ 6b. M09 / M33: A › 1. Sınıf seçiliyken Grup → B Grubu: alt grup sıfırlanır (istek alt grupsuz), pasif seçici nedenini yazar
+  ✓ M33 (istek sürerken): B Grubu seçilir seçilmez Alt Grup pasif ve nedeni görünür: {"disabled":true,"text":"Alt Grubu Yok","options":["Alt Grubu Yok"],"title":"Seçilen grubun alt grubu yok.","busy":"true"}
+  ✓ M09: B Grubu → [["4","Can Öğrenci","₺70,00","","","","₺70,00","1","04.12.2026"]] · Toplam ₺70,00 · 04.12.2026 – 04.12.2026 · Tüm cariler · Grup: B Grubu (beklenen Can 70, alt grup yok)
+  ✓ M09: Excel bağında eski alt grup yok: /api/workspace/report-center/cari-tahsilat/xlsx?from=2026-12-04&to=2026-12-04&group=group-51734dd8-d82c-44af-a3a4-8fc323727ace
+  ✓ M33: alt grubu olmayan grupta Alt Grup pasif ve nedeni görünür: {"disabled":true,"text":"Alt Grubu Yok","options":["Alt Grubu Yok"],"title":"Seçilen grubun alt grubu yok."}
+  ✓ M33 (istek sürerken): Tüm Gruplar seçilir seçilmez Alt Grup pasif ve nedeni görünür: {"disabled":true,"text":"Önce Grup Seçin","options":["Önce Grup Seçin"],"title":"Alt grup seçmek için önce grubu seçin.","busy":"true"}
+  ✓ M33: grup seçilmeden Alt Grup pasif ve nedeni görünür: {"disabled":true,"text":"Önce Grup Seçin","options":["Önce Grup Seçin"],"title":"Alt grup seçmek için önce grubu seçin."}
+  ✓ M33 (istek sürerken): A Grubu seçilir seçilmez Alt Grup etkin: {"disabled":false,"text":"Tüm Alt Gruplar","options":["Tüm Alt Gruplar","1. Sınıf","2. Sınıf","Alt Grupsuz"],"title":"","busy":"true"}
+  ✓ M33: alt gruplu grupta Alt Grup etkin: {"disabled":false,"text":"Tüm Alt Gruplar","options":["Tüm Alt Gruplar","1. Sınıf","2. Sınıf","Alt Grupsuz"],"title":""}
+  ✓ ders 57: pasif / etkin Alt Grup komşularıyla aynı stil: [["from","12.5px","32px","1px"],["to","12.5px","32px","1px"],["type","12.5px","32px","1px"],["group","12.5px","32px","1px"],["subgroup","12.5px","32px","1px"]]
+
+■ 6c. M32: hatırlanan grup silinince rapor Tüm Gruplar'la açılır
+  ✓ C Grubu hatırlandı: {"group":"group-5485ec4e-f752-4fed-9838-1fa824f11f67","subgroup":""}
+  ✓ M32: silinmiş grup yerine Tüm Gruplar: seçici ["","Tüm Gruplar"] · /api/workspace/report-center/cari-tahsilat/xlsx?from=2026-12-04&to=2026-12-04 · 04.12.2026 – 04.12.2026 · Tüm cariler
+  ✓ M32: Tüm Gruplar bugün Toplam ₺1.570,00 (beklenen 1.570)
+
+■ 6d. M10: Bu Hafta = pazartesi–pazar (bugün; hafta başı, ay sonu, yıl sonu, pazar — tarayıcı saati sabitlenerek)
+  ✓ bugün (2026-12-04) Bu Hafta: 2026-11-30 – 2026-12-06 (beklenen 2026-11-30 – 2026-12-06)
+  ✓ M10 hafta başı (pazartesi), yıl dönümünü aşar: 2026-12-28 → 2026-12-28 – 2027-01-03 (beklenen 2026-12-28 – 2027-01-03)
+  ✓ M10 yıl sonu (perşembe): 2026-12-31 → 2026-12-28 – 2027-01-03 (beklenen 2026-12-28 – 2027-01-03)
+  ✓ M10 ay sonu (pazartesi): 2026-11-30 → 2026-11-30 – 2026-12-06 (beklenen 2026-11-30 – 2026-12-06)
+  ✓ M10 pazar (yıl başı): 2027-01-03 → 2026-12-28 – 2027-01-03 (beklenen 2026-12-28 – 2027-01-03)
+  ✓ M10 ay başı pazar (şubat sonu): 2026-03-01 → 2026-02-23 – 2026-03-01 (beklenen 2026-02-23 – 2026-03-01)
+
+■ 7. Telefon genişliği (390 px): sayfa yatay taşmaz; süzgeçler sığar
+  ✓ yatay taşma yok: belge 390 px, pencere 390 px
+  ✓ seçiciler ekranda: sağ kenarlar 162, 289, 194
+  ✓ alt grup adı tek satırda (yükseklik 20, 20 px; satır 19.5 px)
+  ✓ Mutabakat Testi tutarlı
+  ✓ sayfada JavaScript hatası yok
+
+Senaryo Mİ-2 (d) (Rapor Merkezi gruba göre rapor): 50 geçti, 0 kaldı. Ekranlar: test/e2e/artifacts/senaryo-grup-raporu-252
+
+[kanit] b3-senaryo-grup-raporu-252-Istanbul: GEÇTİ · çıkış 0 · 50/50 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 92fdac9 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4

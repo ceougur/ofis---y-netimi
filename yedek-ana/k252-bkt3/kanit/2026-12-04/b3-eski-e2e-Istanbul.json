@@ -1,0 +1,53 @@
+{
+  "ad": "b3-eski-e2e-Istanbul",
+  "komut": "node test/e2e/senaryo-bkt3-canli-yukleme-252.mjs",
+  "commit": "01c8a75d4515a47f04197695919107fae49fe2a1",
+  "dal": "HEAD",
+  "kirli": 2,
+  "izlenmeyen": 3,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T05:45:47.454Z",
+  "sure_sn": 125.6,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 18,
+    "gecen": 14,
+    "basarisiz": 4,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 4 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "ağ gelince kart yeniden istendi: 0 (taban 0)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "kart TAZE: Nakit Kasa ₺100,00 Bugün +₺100 · −₺0 = veri tabanı 600 (taban: ₺100,00 \"Bugün +₺100\")",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "ağ gelince tablo yeniden istendi: 0 (taban 0; kopuklukta düşen 1)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "ağ gelince ön izleme tazelendi: istek 0, Toplam (tablo yok) (beklenen 675; taban: istek 0)",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-bkt3/kanit/2026-12-04/b3-eski-e2e-Istanbul.log",
+  "klasor": "/dev/shm/bkt3-eski",
+  "ham_cikti_sha256": "a4a0262659658ffc36d48ed5f62d23f17fb380af2a90745edf7ace4b3b524947",
+  "ham_cikti_bayt": 3236
+}
