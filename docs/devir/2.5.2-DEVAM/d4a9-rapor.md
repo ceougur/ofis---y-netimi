@@ -2,7 +2,7 @@
 
 Taban `t252-d4a9-taban` = 634d859e5 (D4a TUR 8 ucu). Yedek dalı `claude/ajan-252-d4a9`. Tasarım notu `docs/devir/2.5.2-DEVAM/d4a9-tasarim.md`.
 
-SÜREN KOŞU (07:35 UTC): kâhin cari İstanbul (UTC bitti, 29.333 / 29.333); hız ek ölçümü (UTC, yeni önce, yeni yıl Hesap Planı Mizanı / Cari Mizanı 5 tur soğuk); tam npm test parça 1–2 (sırada). Bitenler commit'li: hız (4 ölçüm), mutasyon (8 × 2), kâhin defter (iki TZ) + sürücü. (Bu satır son commit'te kaldırılır.)
+SÜREN KOŞU (08:45 UTC): tam npm test YENİDEN dört parça (KG-17 kimlik düzeltmesinden sonra; `tam9b.sh`, sırayla 2–3 sonra 4–1); mutant M9 iki TZ. Bitenler commit'li: hız, mutasyon M1–M8, kâhin, tam test ilk koşu p1 (yeşil) + p2 (1 kırmızı — §18). (Bu satır son commit'te kaldırılır.)
 
 ## 0. ÖZET
 - İş 0 YAPILDI (tasarım §1–§4). İş 1 (KG-17 A) YAPILDI — yevmiye / Hesap Planı Mizanı; Cari Mizanı'nın Devir sütunu dosya sınırı dışında → BAŞ MİMAR KARARI GEREKİYOR (öneri yaması + testi kanıtta).
@@ -277,6 +277,23 @@ farklı: sürücü 07:01–07:17 UTC'de 1 dk yük 4–7 iken koştu (başka ajan
 istek sayısı farkı iş durumu yoklaması (taban da TZ'ler arasında 4.630 / 4.629 gibi oynuyor). Hız kanıtı bu değil, §8 (kilitli, yük ≤ 2).
 DİKKAT: sürücünün iki devir senaryosu ön denetimde (KDV) durduğu için sürücü KG-17'nin yeni yıl yevmiyesini GÖRMÜYOR — KG-17'nin bağımsız kanıtı yalnız elle yazılmış küçük senaryo
 (test, §4) + 100 bin (Mutabakat 92 / 92, §8). Devir kâhininin (D0) KG-17 beklentisi bu turda koşulmadı → kâhinin sonraki bakımına (§16).
+
+## 18. TAM `npm test` (İş 11; TAM ağaç — seyrek değil, UTC, `--test-concurrency=1`, 788 dosya / 4 parça × 197; ham `docs/kanit/2026-12-04/d4a9-tam/`)
+İLK KOŞU (ürün kodu 1efc3759a'daki hâl = KG-17 kimlik düzeltmesinden ÖNCE):
+| parça | başla → bitiş (UTC) | süre | sonuç | kırmızı |
+|---|---|---|---|---|
+| 1 | 07:49 → 08:11 | 1.348 sn | 1.860 / 1.860 GEÇTİ | — |
+| 2 | 08:11 → 08:34 | 1.360 sn | 1.572 / 1.573 — fail 1, cancelled 0 | `test/devir-d4a4-kapi.test.mjs` "her süzgeçte …": `yalnız cariler: account:devir-2026-cari-account-…-alacak-toplami süzgeçsizde yok` |
+KIRMIZININ NEDENİ (okundu — teşhis çıktısı `d4a9-kimlik/kapi-teshis-duzeltme-oncesi.txt`): KG-17'nin cari başına net maddesinin KİMLİĞİ carinin İLK okunan devir satırından alınıyordu; kapının süzgeçli
+türetmesi (Ana Defter'in dokunulan varlıklar yolu, D4a TUR 4) satırları farklı sırayla okuyor → aynı cari için süzgeçsizde `…-borc-toplami`, süzgeçlide `…-alacak-toplami` kimliği; TUTAR ve
+satırlar AYNI (ör. B 519 4.667,00 / A 120). BU TURUN HATASI (KG-17 kodu) — komşu koşusu (§3) kapı testini içermiyordu; TARAMA tablosu (§3a) general-ledger'ı içe aktaran 39 testi
+yalnız tam teste bırakmıştı. DÜZELTME (`server/lib/general-ledger.mjs`, 1 satır + yorum): kimlik = carinin devir satırlarının EN KÜÇÜK kimliği (okuma sırasından ve süzgeçten bağımsız).
+Düzeltmeden sonra kapı + beş yeni test 22 / 22 · 22 / 22 (iki TZ; `d4a9-kimlik/`). Dişi: düzeltmeden önceki kod = mutant M9 (§14; tam test parça 2 kırmızısı + M9 koşusu).
+Etkisi olmayanlar (gerekçe): hız ölçümü (madde başına bir dize karşılaştırması), kâhin (kimlik karşılaştırmıyor; sürücünün iki devir senaryosu KDV ön denetiminde duruyor), 100 bin kabul
+sayıları (tutarlar aynı) — bunlar YENİDEN KOŞULMADI (DENENMEYEN §15'e eklendi).
+YENİDEN KOŞU (düzeltilmiş kod; `betik-tam9b.sh.txt`; adlar `d4a9-tamb-p<k>`): aşağıdaki tablo koşu bittikçe doldurulur.
+| parça | başla → bitiş (UTC) | süre | sonuç | kırmızı |
+|---|---|---|---|---|
 
 ## 21. ANA OTURUMUN YENİDEN KOŞACAĞI KOMUTLAR
 Betiklerin hepsi kanıtta `betik-*.txt` olarak duruyor; içlerindeki `W` / `R` / `YENI` = bu ajanın ağacı, `ESKI` = `/dev/shm/d4a9-eski/kod` (silindi — `git worktree add --detach <yer> t252-d4a9-taban`
