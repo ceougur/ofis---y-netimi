@@ -1,0 +1,19 @@
+# Geçici ölçüm: mutasyon kopyasındaki collections.mjs'e sorgu süresi + plan dökümü ekler (kopya; asıl ağaç değişmez). Kullanım: python3 -I b6-plan.py <kopya kökü> <ekle|geri>
+import sys, shutil
+root, mode = sys.argv[1], sys.argv[2]
+p = root + "/server/lib/bank/collections.mjs"
+W = "/home/user/ofis---y-netimi/.claude/worktrees/agent-aeb3a323275a772bb/server/lib/bank/collections.mjs"
+if mode == "geri":
+    shutil.copyfile(W, p); print("geri"); sys.exit(0)
+s = open(p, encoding="utf-8").read()
+old = "  const rows = store.all(\n    `WITH ${devirCte}, ${free},${coll} lines(sub, date, dr, cr) AS (${lines.join(\"\\nUNION ALL\\n\")})"
+assert s.count(old) == 1, s.count(old)
+new = """  const __sql = `WITH ${devirCte}, ${free},${coll} lines(sub, date, dr, cr) AS (${lines.join("\\nUNION ALL\\n")}) SELECT sub, date, dr, cr FROM lines`;
+  if (process.env.B6_PLAN) {
+    for (const r of store.all(`EXPLAIN QUERY PLAN ${__sql}`)) console.log(`PLAN ${r.id} ${r.parent} ${r.detail}`);
+    lines.forEach((one, i) => { const t0 = performance.now(); const n = store.all(`WITH ${devirCte}, ${free},${coll} q AS (${one}) SELECT COUNT(*) AS n FROM q`)[0].n; console.log(`SATIR ${i} ${Math.round(performance.now() - t0)} ms · ${n} satır`); });
+  }
+""" + old
+s = s.replace(old, new)
+open(p, "w", encoding="utf-8").write(s)
+print("eklendi")

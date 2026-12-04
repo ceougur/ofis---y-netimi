@@ -25,11 +25,13 @@ MUT = [
   ("B6A", "B6: alt mizan devir olayını yine tanımaz (devirOn yanlış)", CO,
    """const devirOn = Boolean(""", """const devirOn = false && Boolean(""", [["node", "--test", "--test-concurrency=1", ALT]]),
   ("B6B", "B6: bankaya verme günü devrin gününe taşınmaz", CO,
-   """CASE WHEN dv.date IS NOT NULL AND k.given_date < dv.date THEN dv.date ELSE k.given_date END AS given_date""",
+   """CASE WHEN k.dv IS NOT NULL AND k.given_date < k.dv THEN k.dv ELSE k.given_date END AS given_date""",
    """k.given_date AS given_date""", [["node", "--test", "--test-concurrency=1", ALT]]),
   ("B6C", "B6: bankada tahsilde olan devir evrakının açılışı yazılmaz", CO,
    """d.toStatus IN ('portfolio', 'bank')""", """d.toStatus IN ('portfolio')""", [["node", "--test", "--test-concurrency=1", ALT]]),
-  ("R1", "İş R: yenileyici ön izleme yokken (düşen ön izlemede) de çalışır", RC,
+  ("B6D", "B6: evrakın devir günü araması boş döner (≤K carisiz giriş yine yazılır)", CO,
+   """const devirDate = col => (devirOn ? """, """const devirDate = col => (false ? """, [["node", "--test", "--test-concurrency=1", ALT]]),
+  ("R1","İş R: yenileyici ön izleme yokken (düşen ön izlemede) de çalışır", RC,
    """center?.host?.isConnected && center.preview ? run""", """center?.host?.isConnected ? run""", [["node", RM]]),
   ("R2", "İş R: ön izleme varken para olayında artık yenilemez", RC,
    """center?.host?.isConnected && center.preview ? run""", """center?.host?.isConnected && false ? run""", [["node", RM]]),
@@ -66,6 +68,13 @@ for mid, ne, rel, old, new, cmds in MUT:
                     print(f"    ilk kırmızı: {f}", flush=True)
     finally:
         shutil.copyfile(os.path.join(W, rel), p)
-    yak = {tz: any(rc != 0 for (z, rc, _, _) in sonuc if z == tz) for tz in ["UTC", "Europe/Istanbul"]}
-    print(f"SONUC {mid} · {ne} · UTC {'YAKALANDI' if yak['UTC'] else 'YAŞADI'} · İstanbul {'YAKALANDI' if yak['Europe/Istanbul'] else 'YAŞADI'}", flush=True)
+    # Hüküm kanıt satırından: en az bir test BAŞARISIZ → YAKALANDI; kanıt satırı yok / süre / kilit (çıkış 75, 124) → BELİRSİZ (ders 2); hepsi geçti → YAŞADI.
+    def hukum(tz):
+        rows = [(rc, oz) for (z, rc, oz, _) in sonuc if z == tz]
+        if any(re.search(r"[1-9]\d* başarısız", oz) for rc, oz in rows):
+            return "YAKALANDI"
+        if any(rc != 0 or not oz.startswith("[kanit]") for rc, oz in rows):
+            return "BELİRSİZ"
+        return "YAŞADI"
+    print(f"SONUC {mid} · {ne} · UTC {hukum('UTC')} · İstanbul {hukum('Europe/Istanbul')}", flush=True)
 print("MUT11 BITTI", flush=True)

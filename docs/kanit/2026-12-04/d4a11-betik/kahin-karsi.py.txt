@@ -1,0 +1,29 @@
+# D4a TUR 11 — İş 6: kâhin çıktılarını taban ↔ yeni karşılaştırır (kâhin değişmez). Süre / geçici yol / commit / olay döngüsü sayıları ayıklanır, kalan satırlar karşılaştırılır.
+# Kullanım: python3 -I kahin-karsi.py  (çıktı stdout; kanıt olarak kaydedilir)
+import re, os, difflib
+D = "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a11/kahin"
+def norm(line):
+    line = re.sub(r"/dev/shm/\S+|/tmp/\S+", "<yol>", line)
+    line = re.sub(r"commit \w+( \+\d+ [^·]+)?", "commit <c>", line)
+    line = re.sub(r"\(\d+ sn \+ \d+ sn\)", "(<sn>)", line)
+    line = re.sub(r"olay döngüsü en çok \d+ ms", "olay döngüsü en çok <ms>", line)
+    line = re.sub(r"\b\d+(\.\d+)? ?(ms|sn|s)\b", "<süre>", line)
+    line = re.sub(r"(taban|yeni)-(UTC|Europe-Istanbul)", "<taraf>-\\2", line)
+    return line.rstrip()
+for j in ("defter", "cari", "surucu"):
+    for tz in ("UTC", "Europe-Istanbul"):
+        a, b = f"{D}/kahin-{j}-taban-{tz}.out", f"{D}/kahin-{j}-yeni-{tz}.out"
+        if not (os.path.exists(a) and os.path.exists(b)):
+            print(f"=== {j} {tz}: EKSİK (taban {os.path.exists(a)}, yeni {os.path.exists(b)})"); continue
+        A = [norm(l) for l in open(a, encoding="utf-8", errors="replace")]
+        B = [norm(l) for l in open(b, encoding="utf-8", errors="replace")]
+        if j == "surucu":  # senaryolar paralel bitebilir: sıra farkı sayılmaz
+            A, B = sorted(A), sorted(B)
+        k = lambda L: [l for l in L if "[kanit]" in l or l.startswith("ÖZET") or "denetim geçti" in l]
+        print(f"=== {j} {tz}")
+        for x, y in zip(k(A), k(B)):
+            print(f"  taban: {x[:400]}\n  yeni : {y[:400]}")
+        diff = [l for l in difflib.unified_diff(A, B, lineterm="", n=0) if not l.startswith(("---", "+++", "@@"))]
+        print(f"  normalleştirilmiş satır farkı: {len(diff)}")
+        for l in diff[:40]:
+            print("   " + l[:300])

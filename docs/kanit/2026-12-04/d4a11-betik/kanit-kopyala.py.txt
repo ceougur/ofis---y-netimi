@@ -34,6 +34,11 @@ for g in sys.argv[1:]:
         for f in glob.glob(K + "/d4a11-4-*"): out.append(cp(f, DST + "/d4a11-4"))
         out.append(cp(SP + "/is-4.out", DST + "/d4a11-4", "is-4.out.txt"))
         for f in glob.glob(SP + "/b6/*.txt"): out.append(cp(f, DST + "/d4a11-b6"))
+    elif g == "ek":  # İş 4'ün sonraki koşuları (4b–4f: hız düzeltmesinden sonra) ve ders 58 tarayıcıları
+        for f in glob.glob(K + "/d4a11-4[b-z]-*"): out.append(cp(f, DST + "/d4a11-4"))
+        for f in glob.glob(K + "/d4a11-58a-*"): out.append(cp(f, DST + "/d4a11-ders58"))
+        for f in glob.glob(SP + "/ders58*.out"): out.append(cp(f, DST + "/d4a11-ders58", os.path.basename(f) + ".txt"))
+        for f in glob.glob(SP + "/b6-plan*.txt"): out.append(cp(f, DST + "/d4a11-hiz"))
     elif g == "x":
         for f in glob.glob(SP + "/x/taban/*.txt"): out.append(cp(f, DST + "/d4a11-x/taban"))
         out.append(cp(SP + "/x-taban.out", DST + "/d4a11-x", "x-taban.out.txt"))

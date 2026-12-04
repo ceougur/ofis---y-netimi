@@ -1,0 +1,82 @@
+TAP version 13
+# (node:30771) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30771) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30771) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 11 — Alt Hesap Mizanı ↔ Hesap Mizanı devirli dosyada (evrak sınıfları, iki yıl, iki seçenek)
+    # Subtest: borc-alacak · 2026: alt hesapların toplamı = Hesap Mizanı (Devir / Borç / Alacak / Bakiye); devirsiz dosyada da
+    ok 1 - borc-alacak · 2026: alt hesapların toplamı = Hesap Mizanı (Devir / Borç / Alacak / Bakiye); devirsiz dosyada da
+      ---
+      duration_ms: 31.886685
+      type: 'test'
+      ...
+    # Subtest: borc-alacak · 2027: alt hesapların toplamı = Hesap Mizanı (Devir / Borç / Alacak / Bakiye); devirsiz dosyada da
+    ok 2 - borc-alacak · 2027: alt hesapların toplamı = Hesap Mizanı (Devir / Borç / Alacak / Bakiye); devirsiz dosyada da
+      ---
+      duration_ms: 12.740319
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: ayırt edici sayılar (ders 59) — 2026 devirli alt mizan boş; 2027 devirli 101.01 [0; 3.050; 2.000; 1.050], 101.02 [0; 800; 0; 800], 121.01 [0; 450; 0; 450]; Mutabakat yeşil
+    ok 3 - borc-alacak: ayırt edici sayılar (ders 59) — 2026 devirli alt mizan boş; 2027 devirli 101.01 [0; 3.050; 2.000; 1.050], 101.02 [0; 800; 0; 800], 121.01 [0; 450; 0; 450]; Mutabakat yeşil
+      ---
+      duration_ms: 21.238209
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye · 2026: alt hesapların toplamı = Hesap Mizanı (Devir / Borç / Alacak / Bakiye); devirsiz dosyada da
+    ok 4 - sadece-bakiye · 2026: alt hesapların toplamı = Hesap Mizanı (Devir / Borç / Alacak / Bakiye); devirsiz dosyada da
+      ---
+      duration_ms: 13.335477
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye · 2027: alt hesapların toplamı = Hesap Mizanı (Devir / Borç / Alacak / Bakiye); devirsiz dosyada da
+    ok 5 - sadece-bakiye · 2027: alt hesapların toplamı = Hesap Mizanı (Devir / Borç / Alacak / Bakiye); devirsiz dosyada da
+      ---
+      duration_ms: 10.343043
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: ayırt edici sayılar (ders 59) — 2026 devirli alt mizan boş; 2027 devirli 101.01 [0; 3.050; 2.000; 1.050], 101.02 [0; 800; 0; 800], 121.01 [0; 450; 0; 450]; Mutabakat yeşil
+    ok 6 - sadece-bakiye: ayırt edici sayılar (ders 59) — 2026 devirli alt mizan boş; 2027 devirli 101.01 [0; 3.050; 2.000; 1.050], 101.02 [0; 800; 0; 800], 121.01 [0; 450; 0; 450]; Mutabakat yeşil
+      ---
+      duration_ms: 16.691146
+      type: 'test'
+      ...
+    # Subtest: verme kaydı ≤K günlü devirli dosya (TUR 5 öncesi devrin biçimi): alt mizan da devrin gününe taşır — 2027 alt toplam = Hesap Mizanı, 101.02 [0; 800; 0; 800]
+    not ok 7 - verme kaydı ≤K günlü devirli dosya (TUR 5 öncesi devrin biçimi): alt mizan da devrin gününe taşır — 2027 alt toplam = Hesap Mizanı, 101.02 [0; 800; 0; 800]
+      ---
+      duration_ms: 17.522828
+      type: 'test'
+      location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-aeb3a323275a772bb/test/devir-d4a11-alt-mizan.test.mjs:79:3'
+      failureType: 'testCodeFailure'
+      error: 'İşlem geri alındı: kayıt defterler arasında sapma oluşturacaktı (Tahsildeki Çek ve Senetler (101.02 + 121.02 = bankaya tahsile verilen evrak)). Hiçbir değişiklik yazılmadı; yöneticinize bildirin.'
+      code: 'ERR_TEST_FAILURE'
+      stack: |-
+        Object.check (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-aeb3a323275a772bb/server/lib/integrity.mjs:1198:17)
+        Object.tx (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-aeb3a323275a772bb/server/lib/db.mjs:521:47)
+        Object.run (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-aeb3a323275a772bb/server/lib/db.mjs:401:87)
+        TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-aeb3a323275a772bb/test/devir-d4a11-alt-mizan.test.mjs:82:32)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..7
+not ok 1 - D4a TUR 11 — Alt Hesap Mizanı ↔ Hesap Mizanı devirli dosyada (evrak sınıfları, iki yıl, iki seçenek)
+  ---
+  duration_ms: 7078.668775
+  type: 'suite'
+  location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-aeb3a323275a772bb/test/devir-d4a11-alt-mizan.test.mjs:17:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 7
+# suites 1
+# pass 6
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7892.179927
