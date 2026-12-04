@@ -54,6 +54,10 @@ async function open() {
   app.onRestartRequest(async () => {
     restarts += 1;
     await app.close();
+    // Gerçek servis yeniden başlarken program birkaç saniye kapalıdır. İkinci yeniden başlatmada (Devri Geri Al) 3 sn kapalı kalınır: ekran kapalı sunucuyu aşıp sonuca
+    // ulaşmalı. (Bekleyişi atlayan mutant M8 bu düzenekle de YAŞADI — sunucu yanıtı 400 ms sonra kapanır, ekran çoğu kez kapanıştan önce yeniler; rapor 'SONRAKİ SÜRÜME'.)
+    // İlkinde beklenmez — devir sürerken sayfa yenilenir (NASIL BOZULUR 7), kapalı sunucu tarayıcı hatası verirdi.
+    if (restarts >= 2) await new Promise(resolve => setTimeout(resolve, 3000));
     await open();
   });
   ({ port } = await app.listen(port, "127.0.0.1"));
@@ -359,25 +363,15 @@ try {
   await page.keyboard.type(PASS, { delay: 20 });
   await page.keyboard.press("Tab");
   await page.keyboard.type("Yanlış yıl devredildi", { delay: 30 });
-  const ikinci = await page.$(`${TOP} [name="ikinciOnay"]`);
-  if (ikinci) {
-    ok(await page.isDisabled(`${TOP} [data-devir-geri-al-onay]`), "kayıt varken ikinci onaysız Geri Al pasif");
-    ok(/kaydın kaybolmasını kabul ettiğinizi işaretleyin/.test(await text(page, `${TOP} [data-devir-geri-al-neden]`)), "nedeni görünür");
-    await page.check(`${TOP} [name="ikinciOnay"]`);
-  } else {
-    ok(true, "ön bilgide sonraki kayıt sayımı yok; ikinci onay 409 ile istenecek");
-  }
+  // Devirden sonra 1 kayıt girildi → ikinci onay kutusu BEKLENİR (ders 39: beklenen soru 'varsa' diye atlanmaz).
+  ok(Boolean(await page.$(`${TOP} [name="ikinciOnay"]`)), "devirden sonra kayıt var → ikinci onay kutusu görünür");
+  ok(/1 kaydın kaybolmasını kabul ediyorum/.test(await text(page, `${TOP} .hof-devir-ikinci`)), `ikinci onay sayısıyla: “${(await text(page, `${TOP} .hof-devir-ikinci`)).slice(0, 120)}”`);
+  ok(await page.isDisabled(`${TOP} [data-devir-geri-al-onay]`), "kayıt varken ikinci onaysız Geri Al pasif");
+  ok(/kaydın kaybolmasını kabul ettiğinizi işaretleyin/.test(await text(page, `${TOP} [data-devir-geri-al-neden]`)), "nedeni görünür");
+  await page.check(`${TOP} [name="ikinciOnay"]`);
   ok(!(await page.isDisabled(`${TOP} [data-devir-geri-al-onay]`)), "form dolu → Geri Al açık");
   await page.screenshot({ path: path.join(OUT, "13-geri-al-form.png") });
   await page.click(`${TOP} [data-devir-geri-al-onay]`);
-  // Ön bilgi sayımı yoksa sunucu 409 ile sayıyı verir: kutu çıkar, işaretlenince yeniden gönderilir.
-  const second = await page.waitForSelector(`${TOP} [name="ikinciOnay"]:not(:checked)`, { timeout: 5000 }).catch(() => null);
-  if (second) {
-    ok(/1 kaydın kaybolmasını kabul ediyorum/.test(await text(page, `${TOP} .hof-devir-ikinci`)), "ikinci onay: 1 kayıt");
-    await page.fill(`${TOP} [name="parola"]`, PASS);
-    await page.check(`${TOP} [name="ikinciOnay"]`);
-    await page.click(`${TOP} [data-devir-geri-al-onay]`);
-  }
   await page.waitForSelector(`${TOP} [data-devir-geri-al-sonuc="tamam"]`, { timeout: 240000 });
   ok(restarts === 2, `Geri Al'da program yeniden başladı (${restarts})`);
   await page.screenshot({ path: path.join(OUT, "14-geri-al-sonuc.png") });

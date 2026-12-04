@@ -1,11 +1,13 @@
 // 2.5.2 D5 TUR 1 — EKRAN, 2.5.1'DEN GELEN VERİ (kullanıcı 03.12.2026: "BİZ ŞUAN 2.5.1 SÜRÜMÜNÜ KULLANIYORUZ"): veri v2.5.1'in GERÇEK koduyla, o sürümün API'sinden girilir
 // (D5_V251=<v2.5.1 kökü>: git archive v2.5.1 client server package.json); sonra AYNI klasör yeni kodla açılır (göç) ve devir Yönetim › Yıl Sonu Devri ekranından yürünür.
-// Veri: müşteri (Kasım + Aralık KDV'li satış, Aralık nakit tahsilat, Ocak borcu), tedarikçi (Aralık KDV'li alış, açık), Kasım ve Aralık KDV mahsubu (v2.5.1'in kendi uçlarıyla), kasa
+// Veri: müşteri (Kasım + Aralık KDV'li satış, Aralık nakit tahsilat, Aralık'ta alınan ve vadesi Şubat 2027 olan 500,00 TL çek — portföyde, Ocak borcu), tedarikçi (Aralık KDV'li alış, açık), Kasım ve Aralık KDV mahsubu (v2.5.1'in kendi uçlarıyla), kasa
 // açılışı + K günü gideri + Ocak gideri, stok (Haziran giriş 10, Temmuz çıkış 4, Ocak giriş 2).
-// Beklenen (ELLE, belgelerden): müşteri arşiv 2.100,00 (1.200 + 2.400 − 1.500) / çalışma yılı 2.350,00 (+ Ocak 250); tedarikçi −600,00 her ikisinde; kasa arşiv 21.400,00
+// Beklenen (ELLE, belgelerden): müşteri arşiv 1.600,00 (1.200 + 2.400 − 1.500 − 500 çek) / çalışma yılı 1.850,00 (+ Ocak 250); çek hem arşivin hem çalışma yılının
+// portföyünde (vadesi K'den sonra); tedarikçi −600,00 her ikisinde; kasa arşiv 21.400,00
 // (20.000 + 1.500 − 100) / çalışma yılı 21.350,00 (− Ocak 50); stok arşiv 6 / çalışma yılı 8.
-// DERS 59 — hangi yanlış kod bu testi geçerdi? K gününü hariç sayan devir kasada 21.500 verirdi (K günü gideri); K+1'i dahil sayan devir arşivde müşteriyi 2.350 / stoğu 8 verirdi;
-// açılışı iki kez yazan devir çalışma yılında 4.450 verirdi; 2.5.1 verisinde Ön Denetim'i atlayan ekran durduran neden yokken de İleri'yi pasif bırakırsa adım ilerlemez (denetlenir).
+// DERS 59 — hangi yanlış kod bu testi geçerdi? K gününü hariç sayan devir kasada 21.500 verirdi (K günü gideri); K+1'i dahil sayan devir arşivde müşteriyi 1.850 / stoğu 8 verirdi;
+// çeki keşide tarihi yerine VADESİYLE yıla ayıran devir arşivde müşteriyi 2.100 verir, çeki arşiv portföyünde göstermezdi; açık çeki yeni yıla taşımayan devir çalışma yılı portföyünde çeki göstermezdi;
+// açılışı iki kez yazan devir çalışma yılında 3.450 verirdi; 2.5.1 verisinde Ön Denetim'i atlayan ekran durduran neden yokken de İleri'yi pasif bırakırsa adım ilerlemez (denetlenir).
 // Sahte saat 05.01.2027 (ders 13); lisans servisi yok (ders 30); en üstteki görünür pencere (ders 39).
 // Çalıştırma: D5_V251=/dev/shm/d5-v251 LANG=tr_TR.UTF-8 node test/e2e/senaryo-d5-v251-devir-252.mjs
 import "../fixtures/surec-saati-sabah.mjs";
@@ -108,6 +110,7 @@ try {
   await must("Aralık mahsubu", api("POST", "/api/workspace/tax/vat-offset", { month: "2026-12" }));
   await must("Aralık tahsilatı", api("POST", `/api/workspace/accounts/${c}/entries`, { kind: "in", amount: "1500", date: "2026-12-15", note: "Aralık tahsilatı", method: "cash", cashForce: true }));
   await must("K günü gideri", api("POST", "/api/workspace/cash", { kind: "out", amount: "100", date: K, description: "Yıl sonu gideri" }));
+  await must("alınan çek", api("POST", "/api/workspace/cheques", { direction: "in", instrument: "cheque", serialNo: "EGE-1", bank: "Akbank", accountId: c, amount: "500", issueDate: "2026-12-20", dueDate: "2027-02-15" }));
   const u = (await must("ürün", api("POST", "/api/workspace/stock", { name: "Seramik Karo", unit: "Adet", minQty: "", unitPrice: "", openingQty: "", openingCash: false, openingDate: "" }))).id;
   await must("giriş", api("POST", `/api/workspace/stock/${u}/moves`, { pay: "none", note: "giriş", kind: "in", qty: "10", unitPrice: "100", date: "2026-06-01" }));
   await must("çıkış", api("POST", `/api/workspace/stock/${u}/moves`, { pay: "none", note: "çıkış", kind: "out", qty: "4", date: "2026-07-01" }));
@@ -120,7 +123,7 @@ try {
     cash: (await must("kasa (2.5.1)", api("GET", "/api/workspace/cash"))).totals.balance,
     stock: (await must("stok (2.5.1)", api("GET", "/api/workspace/stock"))).items.find(row => row.id === u)?.qty,
   };
-  ok(pre.c === 2350 && pre.t === -600 && pre.cash === 21350 && Number(pre.stock) === 8, `2.5.1'de sayılar: müşteri ${pre.c}, tedarikçi ${pre.t}, kasa ${pre.cash}, stok ${pre.stock}`);
+  ok(pre.c === 1850 && pre.t === -600 && pre.cash === 21350 && Number(pre.stock) === 8, `2.5.1'de sayılar: müşteri ${pre.c}, tedarikçi ${pre.t}, kasa ${pre.cash}, stok ${pre.stock}`);
   await app.close();
 
   // ---------- 2) Aynı klasör yeni kodla (göç) ----------
@@ -175,7 +178,11 @@ try {
     stockArc: Number((await must("stok arşiv", api("GET", "/api/workspace/stock?hofArchive=2026"))).items.find(row => row.id === u)?.qty),
     stockNew: Number((await must("stok yeni", api("GET", "/api/workspace/stock"))).items.find(row => row.id === u)?.qty),
   };
-  ok(got.cArc === 2100 && got.cNew === 2350, `müşteri: arşiv 2.100 / çalışma yılı 2.350 — ${got.cArc} / ${got.cNew}`);
+  ok(got.cArc === 1600 && got.cNew === 1850, `müşteri: arşiv 1.600 / çalışma yılı 1.850 — ${got.cArc} / ${got.cNew}`);
+  const cekOf = data => (data.items || data.cheques || data.data || data || []).find?.(item => item.serialNo === "EGE-1");
+  const cekArc = cekOf(await must("evrak arşiv", api("GET", "/api/workspace/cheques?limit=500&hofArchive=2026")));
+  const cekNew = cekOf(await must("evrak yeni", api("GET", "/api/workspace/cheques?limit=500")));
+  ok(Number(cekArc?.amount) === 500 && Number(cekNew?.amount) === 500 && Boolean(cekArc?.status) && cekArc?.status === cekNew?.status, `çek EGE-1 (500,00, vade 15.02.2027) arşivde ve çalışma yılında aynı durumda — ${cekArc?.status || "yok"} / ${cekNew?.status || "yok"}`);
   ok(got.tArc === -600 && got.tNew === -600, `tedarikçi: −600 / −600 — ${got.tArc} / ${got.tNew}`);
   ok(got.cashArc === 21400 && got.cashNew === 21350, `kasa: arşiv 21.400 / çalışma yılı 21.350 — ${got.cashArc} / ${got.cashNew}`);
   ok(got.stockArc === 6 && got.stockNew === 8, `stok: arşiv 6 / çalışma yılı 8 — ${got.stockArc} / ${got.stockNew}`);
@@ -187,7 +194,7 @@ try {
   await arsiv.waitForSelector(`${TOP} .hof-plans-entries`);
   await arsiv.waitForTimeout(1000);
   const cardText = await arsiv.$eval(TOP, node => node.textContent.replace(/\s+/g, " "));
-  ok(/2\.100,00/.test(cardText), "arşivde cari kartı 2.100,00 bakiyeyle");
+  ok(/1\.600,00/.test(cardText), "arşivde cari kartı 1.600,00 bakiyeyle");
   ok(!(await arsiv.$(`${TOP} [data-devir-arsiv-not]`)), "arşiv kipinde 'bu dönem arşivde' notu yok");
   // NASIL BOZULUR 9: arşivde cari kartında yazma düğmesi görünmez.
   const buttons = await arsiv.$$eval(`${TOP} button`, nodes => nodes.filter(node => node.offsetParent !== null).map(node => node.textContent.replace(/\s+/g, " ").trim()).filter(Boolean));

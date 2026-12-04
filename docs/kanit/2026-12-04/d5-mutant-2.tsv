@@ -1,0 +1,4 @@
+M7	Arşivde sunucunun yazma bayrakları düşürülmez	saf	rc=1	YAKALANDI	# fail 1	not ok 4 - arşivde arşive giden yanıtların yazma bayrakları false (okuma bayrağı ve ortak yol yanıtı aynen); arşivsiz pencerede yanıt hiç değişmez	0sn
+M7	Arşivde sunucunun yazma bayrakları düşürülmez	e2e-v251	rc=1	YAKALANDI	senaryo-d5-v251-devir-252: 16 denetim geçti, 1 başarısız	✗ arşivde cari kartında yazma düğmesi yok (yazma: + Tahsilat, Borç Yaz, Alacak Yaz, − Ödeme, Düzenle, Pasife Al, Sil, Şüpheli Alacağa Al, ✎, ×; görünen düğmeler: ×, ← Liste, + Tahsilat, Borç Yaz, Alacak Yaz, − Ödeme, Yaz	12sn
+M8	Yeniden başlatma beklenmez	e2e-devir	rc=0	YAŞADI	senaryo-d5-devir-252: 70 denetim geçti, 0 başarısız		34sn
+BITTI
