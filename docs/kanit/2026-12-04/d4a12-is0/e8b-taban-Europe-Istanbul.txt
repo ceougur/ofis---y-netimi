@@ -1,0 +1,19 @@
+(node:26420) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+takas done 
+ÖNCE vat_openings [{"account":"190","period":"","minor":80000}] · archive_refs 0 · devir.years [{"year":"2026","cutoff":"2026-12-31","runId":"devir-2026-816bdd96","at":"2027-01-05T07:00:00.000Z"}]
+SIFIRLA movements: 200 
+  SONRA vat_openings [{"account":"190","period":"","minor":80000}] · account_entries 0 · cash_entries 0 · devir.years "[{\"year\":\"2026\",\"cutoff\":\"2026-12-31\",\"runId\":\"devir-2026-816bdd96\",\"at\":\"2027-01-05T07:00:00.000Z\"}]" · kilit ""
+  Hesap Mizanı 2027: [["190","800,00 TL","Borç"],["519","800,00 TL","Alacak"]]
+  KDV Özeti 2027 özet: [["Hesaplanan KDV (391) (İadeler Düşülmüş)","0,00 TL"],["İndirilecek KDV (191) (İadeler Düşülmüş)","0,00 TL"],["Alıcı Olarak Kesilen Tevkifat (2 No.lu)","0,00 TL"],["Önceki Dönemden Devreden KDV","800,00 TL"],["Ödenecek KDV","0,00 TL"],["Sonraki Döneme Devreden KDV","800,00 TL"]]
+  Mutabakat: ok=true kırmızı []
+  kilit görünümü: devirBase="2026-12-31" unlock={"allowed":false,"reason":"2026 yılı 31.12.2026 kesim günüyle devredildi; o yılın hareketleri arşiv dosyasında, bu dosyada 31.12.2026 ve öncesi kapalı. Kilit kaldırılırsa devredilmiş yılın günleri bu 
+  2026 tarihli kasa gideri: 409 "Hareket 01.06.2026 tarihli; bu şirketin 2026 yılı 31.12.2026 tarihinde yıl sonu devriyle arşive ayrıldı. 31.12.2026 ve öncesinin kayıtları arşivdedir ve değiştirilemez; yeni yılın açılış bakiyeleri bu kayıtlardan hesaplandı (dönem kilidi açılsa da bu kural sürer). Yapılacaklar: (1) Kaydı 01.01.2027
+SIFIRLA all: 200 
+  SONRA vat_openings [{"account":"190","period":"","minor":80000}] · account_entries 0 · cash_entries 0 · devir.years "[{\"year\":\"2026\",\"cutoff\":\"2026-12-31\",\"runId\":\"devir-2026-816bdd96\",\"at\":\"2027-01-05T07:00:00.000Z\"}]" · kilit ""
+  Hesap Mizanı 2027: [["190","800,00 TL","Borç"],["519","800,00 TL","Alacak"]]
+  KDV Özeti 2027 özet: [["Hesaplanan KDV (391) (İadeler Düşülmüş)","0,00 TL"],["İndirilecek KDV (191) (İadeler Düşülmüş)","0,00 TL"],["Alıcı Olarak Kesilen Tevkifat (2 No.lu)","0,00 TL"],["Önceki Dönemden Devreden KDV","800,00 TL"],["Ödenecek KDV","0,00 TL"],["Sonraki Döneme Devreden KDV","800,00 TL"]]
+  Mutabakat: ok=true kırmızı []
+  kilit görünümü: devirBase="2026-12-31" unlock={"allowed":false,"reason":"2026 yılı 31.12.2026 kesim günüyle devredildi; o yılın hareketleri arşiv dosyasında, bu dosyada 31.12.2026 ve öncesi kapalı. Kilit kaldırılırsa devredilmiş yılın günleri bu 
+  2026 tarihli kasa gideri: 409 "Hareket 01.06.2026 tarihli; bu şirketin 2026 yılı 31.12.2026 tarihinde yıl sonu devriyle arşive ayrıldı. 31.12.2026 ve öncesinin kayıtları arşivdedir ve değiştirilemez; yeni yılın açılış bakiyeleri bu kayıtlardan hesaplandı (dönem kilidi açılsa da bu kural sürer). Yapılacaklar: (1) Kaydı 01.01.2027
+bitti

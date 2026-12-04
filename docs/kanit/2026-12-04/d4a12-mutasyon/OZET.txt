@@ -1,0 +1,8 @@
+M1-5a-tablo | UTC: cikis 1 # fail 1 | Europe/Istanbul: cikis 1 # fail 1
+M2-5a-kilit | UTC: cikis 1 # fail 1 | Europe/Istanbul: cikis 1 # fail 1
+M7-5a-ayni-islem | UTC: cikis 1 # fail 1 | Europe/Istanbul: cikis 1 # fail 1
+M8-5a-dondurmasiz | UTC: cikis 0 # fail 0 | Europe/Istanbul: cikis 0 # fail 0
+M3-5b-tur | UTC: cikis 1 # fail 1 | Europe/Istanbul: cikis 1 # fail 1
+M4-5b-evrak | UTC: cikis 1 # fail 1 | Europe/Istanbul: cikis 1 # fail 1
+M5-5c-satir | UTC: cikis 1 # fail 1 | Europe/Istanbul: cikis 1 # fail 1
+M6-5d-buay | UTC: cikis 1 # fail 1 | Europe/Istanbul: cikis 1 # fail 1

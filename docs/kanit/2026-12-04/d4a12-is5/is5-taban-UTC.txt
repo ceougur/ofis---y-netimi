@@ -1,0 +1,151 @@
+TAP version 13
+# (node:27077) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 12 İş 5 — sıfırlama, devir cümleleri, devir satırı ve Bu Ay toplamları (devirli dosya)
+    # Subtest: (5d) Genel Bakış 'Bu Ay' giriş / çıkış devir açılışını saymaz; yeni yılda açılan hesabın açılışı sayılır; bakiye devirsiz ile aynı
+    not ok 1 - (5d) Genel Bakış 'Bu Ay' giriş / çıkış devir açılışını saymaz; yeni yılda açılan hesabın açılışı sayılır; bakiye devirsiz ile aynı
+      ---
+      duration_ms: 80.911224
+      type: 'test'
+      location: '/dev/shm/d4a12-eski/test/devir-d4a12-is5.test.mjs:77:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli Bu Ay giriş / çıkış ve bakiye = devirsiz
+        + actual - expected
+        ... Skipped lines
+        
+          {
+            balance: 58800,
+            bank: {
+              in: 0,
+              out: 0,
+        ...
+            },
+        +   in: 59100,
+        -   in: 3200,
+            out: 300
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        in: 3200
+        out: 300
+        balance: 58800
+        bank:
+          in: 0
+          out: 0
+          transferIn: 0
+          transferOut: 0
+      actual:
+        in: 59100
+        out: 300
+        balance: 58800
+        bank:
+          in: 0
+          out: 0
+          transferIn: 0
+          transferOut: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a12-eski/test/devir-d4a12-is5.test.mjs:85:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: (5c) devrin açılış satırı cari detayında düzenlenemez; Ocak tahsilatı düzenlenebilir; doğrudan istek 409 devir-row
+    not ok 2 - (5c) devrin açılış satırı cari detayında düzenlenemez; Ocak tahsilatı düzenlenebilir; doğrudan istek 409 devir-row
+      ---
+      duration_ms: 4.883006
+      type: 'test'
+      location: '/dev/shm/d4a12-eski/test/devir-d4a12-is5.test.mjs:88:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        devir satırı düzenlenemez: devir-2026-cari-account-8ac25f48-1b86-4836-9ab2-c82f2983fcfb-borc-toplami
+        
+        true !== false
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: false
+      actual: true
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a12-eski/test/devir-d4a12-is5.test.mjs:94:42)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (5b) kapalı kartlı carinin türü ve Ocak'ta işlem görmüş devir evrakının notu devir cümlesini verir (kilit cümlesi değil)
+    not ok 3 - (5b) kapalı kartlı carinin türü ve Ocak'ta işlem görmüş devir evrakının notu devir cümlesini verir (kilit cümlesi değil)
+      ---
+      duration_ms: 3.113307
+      type: 'test'
+      location: '/dev/shm/d4a12-eski/test/devir-d4a12-is5.test.mjs:107:3'
+      failureType: 'testCodeFailure'
+      error: '{"ok":false,"error":"Bu carinin 31.12.2026 ve öncesinde (kapatılmış dönem) hareketi var; cari türü değiştirilemez. Kapanmış dönemin mizanı değişirdi. Gerekirse yönetici dönem kilidini açmalı.","code":"period-locked","lockedUntil":"2026-12-31"}'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: '{"ok":false,"error":"Bu carinin 31.12.2026 ve öncesinde (kapatılmış dönem) hareketi var; cari türü değiştirilemez. Kapanmış dönemin mizanı değişirdi. Gerekirse yönetici dönem kilidini açmalı.","code":"period-locked","lockedUntil":"2026-12-31"}'
+      operator: 'match'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a12-eski/test/devir-d4a12-is5.test.mjs:112:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:27077) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (5a) Tüm Hareketleri Sil: KDV açılışı ve arşiv başvurusu silinir, kilit devir tabanında (kilit K'den ilerideyken de), devir yılı kaydı aynen; geri yükleme devirli hâli getirir
+    not ok 4 - (5a) Tüm Hareketleri Sil: KDV açılışı ve arşiv başvurusu silinir, kilit devir tabanında (kilit K'den ilerideyken de), devir yılı kaydı aynen; geri yükleme devirli hâli getirir
+      ---
+      duration_ms: 244.142168
+      type: 'test'
+      location: '/dev/shm/d4a12-eski/test/devir-d4a12-is5.test.mjs:123:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        KDV açılışı silindi
+        
+        1 !== 0
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 0
+      actual: 1
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a12-eski/test/devir-d4a12-is5.test.mjs:132:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:27077) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (5a) devirsiz dosyada sıfırlama bugünkü gibi: kilit kalkar
+    ok 5 - (5a) devirsiz dosyada sıfırlama bugünkü gibi: kilit kalkar
+      ---
+      duration_ms: 250.430121
+      type: 'test'
+      ...
+    1..5
+not ok 1 - D4a TUR 12 İş 5 — sıfırlama, devir cümleleri, devir satırı ve Bu Ay toplamları (devirli dosya)
+  ---
+  duration_ms: 2955.92364
+  type: 'suite'
+  location: '/dev/shm/d4a12-eski/test/devir-d4a12-is5.test.mjs:63:1'
+  failureType: 'subtestsFailed'
+  error: '4 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 5
+# suites 1
+# pass 1
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3285.117039

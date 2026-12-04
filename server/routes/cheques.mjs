@@ -163,6 +163,9 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
       else if (history.length > 1)
         coreNote = `İşlem görmüş evrakta yalnız vade, no, banka ve açıklama değiştirilebilir. Tutar, cari ve tarih için önce son işlemi geri alın.${
           undoLocked ? ` Son işlem (${EVENT_LABELS[last.kind] || last.kind}, ${dayText(last.date)}) kapatılmış (kilitli) dönemde (${dayText(lock)} ve öncesi); geri almak için önce yönetici dönem kilidini açmalı.`
+          // 2.5.2 D4a TUR 12 (DK B7 devir yanı — BM-D4A10-1 (4)(5b)): devredilmiş yılda (≤ devir tabanı) alınmış / verilmiş evrakta devir cümlesi kilit cümlesinden ÖNCE — kilit
+          // devir tabanının altına inemediği için "yönetici dönem kilidini açmalı" çıkmazdı. Devirsiz dosyada taban '' → cümle AYNEN.
+          : devirBase && cheque.issueDate && cheque.issueDate <= devirBase ? ` Evrak devredilmiş yılda ${received} (${dayText(cheque.issueDate)}; ${devirBase.slice(0, 4)} yılı ${dayText(devirBase)} tarihinde devredildi); işlem geri alınsa da tutar, cari ve tarih devrin açılışına girdi — düzeltme gerekiyorsa yönetici Yıl Sonu Devri'nden devri geri almalı.`
           : coreLocked ? ` Evrak kapatılmış (kilitli) dönemde ${received} (${dayText(cheque.issueDate)}); işlem geri alınsa da tutar, cari ve tarih için yönetici dönem kilidini açmalı.`
           : ""}`;
       else if (devirBase && cheque.issueDate && cheque.issueDate <= devirBase) coreNote = `Bu evrak devredilmiş yılda ${received} (${dayText(cheque.issueDate)}; ${devirBase.slice(0, 4)} yılı ${dayText(devirBase)} tarihinde devredildi); yalnız vade, no, banka ve açıklama değiştirilebilir. Tutar, cari ve tarih devrin açılışına girdi; düzeltme gerekiyorsa yönetici Yıl Sonu Devri'nden devri geri almalı.`;

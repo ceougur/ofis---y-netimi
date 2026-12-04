@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+# olc11.mjs → olc12.mjs (D4a TUR 12 İş 7): değişen yollar Genel Bakış, cari detayı, evrak kartı, cari türü değişikliği, Şirket Verisini Sıfırla.
+import sys
+src, dst = sys.argv[1], sys.argv[2]
+s = open(src, encoding="utf-8").read()
+s = s.replace("// D4a TUR 11 — İş 7 hız", "// D4a TUR 12 — İş 7 hız (olc11'den üretildi: uret-olc12.py)", 1)
+old_reads_start = s.index("const READS = year => [")
+old_reads_end = s.index("];", old_reads_start) + 2
+s = s[:old_reads_start] + """const bigAccount = () => app.store.get("SELECT account_id AS id FROM account_entries GROUP BY account_id ORDER BY COUNT(*) DESC LIMIT 1")?.id || "";
+const anyCheque = () => app.store.get("SELECT id FROM cheques ORDER BY issue_date DESC LIMIT 1")?.id || "";
+const READS = () => [
+  ["genelBakis", "/api/workspace/overview"],
+  ["cariDetay", `/api/workspace/accounts/${bigAccount()}`],
+  ["evrakKarti", `/api/workspace/cheques/${anyCheque()}`],
+];
+const typeChange = async tag => {
+  const row = app.store.get("SELECT a.id, a.name, a.type FROM accounts a WHERE a.deleted_at IS NULL AND EXISTS (SELECT 1 FROM account_entries e WHERE e.account_id = a.id AND e.date <= ?) ORDER BY a.id LIMIT 1", K);
+  if (!row) return;
+  loop.reset();
+  const s0 = performance.now();
+  const res = await client.put(`/api/workspace/accounts/${row.id}`, { name: row.name, type: row.type === "customer" ? "supplier" : "customer" });
+  out.olcum[tag] = { status: res.status, ms: [Math.round(performance.now() - s0)], donguEnCok: Math.round(loop.max / 1e6), kod: res.data?.code || "" };
+  console.log(`${tag}: ${res.status} ${res.data?.code || ""} · ms ${out.olcum[tag].ms[0]} · döngü en çok ${out.olcum[tag].donguEnCok}`);
+};
+const resetRun = async tag => {
+  const s0 = performance.now();
+  loop.reset();
+  const res = await client.post("/api/companies/sirket-001/reset", { mode: "movements", confirm: "001", password: PASS });
+  out.olcum[tag] = { status: res.status, ms: [Math.round(performance.now() - s0)], donguEnCok: Math.round(loop.max / 1e6), kilit: app.store.setting("ledger.lockedUntil", ""), vat: app.store.get("SELECT COUNT(*) AS n FROM vat_openings").n };
+  console.log(`${tag}: ${res.status} · ms ${out.olcum[tag].ms[0]} · döngü en çok ${out.olcum[tag].donguEnCok} · kilit ${out.olcum[tag].kilit} · vat ${out.olcum[tag].vat}`);
+};""" + s[old_reads_end:]
+s = s.replace("for (const [tag, url] of READS(2026)) await measure(`devirsiz-${tag}`, url);",
+ """for (const [tag, url] of READS()) await measure(`devirsiz-${tag}`, url);
+if (process.env.OLC_KIP === "sifirla-devirsiz") {
+  await typeChange("devirsiz-cariTuru");
+  await resetRun("devirsiz-sifirla");
+  writeFileSync(outFile, JSON.stringify(out, null, 1));
+  process.exit(0);
+}""", 1)
+a = s.index("    for (const [tag, url] of READS(2027)) await measure(`devirli-${tag}`, url);")
+b = s.index("  }\n}\nout.loadEnd")
+s = s[:a] + """    for (const [tag, url] of READS()) await measure(`devirli-${tag}`, url);
+    await typeChange("devirli-cariTuru");
+    await resetRun("devirli-sifirla");
+""" + s[b:]
+open(dst, "w", encoding="utf-8").write(s)
+print("ok", len(s))

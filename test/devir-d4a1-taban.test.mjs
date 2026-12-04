@@ -131,7 +131,8 @@ describe("D4a tur 1 — devir tabanı: ≤K yazım yok (kilitten bağımsız), S
     const reset = await api.post("/api/companies/sirket-001/reset", { confirm: "001", password: ADMIN_PASSWORD, mode: "movements" });
     assert.equal(reset.status, 200, JSON.stringify(reset.data).slice(0, 400));
     assert.equal(server.app.store.get("SELECT value FROM settings WHERE key = 'devir.years'")?.value, YEARS, "devir.years korundu");
-    assert.equal(server.app.store.get("SELECT value FROM settings WHERE key = 'ledger.lockedUntil'")?.value ?? "", "", "kilit sıfırlamada kalktı");
+    // 2.5.2 D4a TUR 12 (DK B2 eki — BM-D4A10-1 (3)(c)) BEKLENTİ DEĞİŞTİ: devirli dosyada sıfırlama kilidi '' yapmaz, devir tabanına (K) koyar (önceden '' bekleniyordu).
+    assert.equal(server.app.store.get("SELECT value FROM settings WHERE key = 'ledger.lockedUntil'")?.value ?? "", K, "kilit sıfırlamada devir tabanında");
     const account = body(await api.post("/api/workspace/accounts", { name: "Sıfırlama Sonrası", type: "customer" })).data;
     expectClosed(await api.post(`/api/workspace/accounts/${account.id}/entries`, { kind: "debt", amount: "10", date: K, note: "K" }), "sıfırlamadan sonra K");
     const ok = await api.post(`/api/workspace/accounts/${account.id}/entries`, { kind: "debt", amount: "10", date: "2027-01-01", note: "K+1" });

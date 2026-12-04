@@ -1,0 +1,38 @@
+kopya: 0c981b8e3 2. · kirli: 0
+=== parça 1: dosya 1–199 (199) · başla 18:56:03 · yük 1.26 1.24 1.30 · ilk test/accounts-stock.test.mjs · son test/devir-d2-yedek-250.test.mjs
+=== parça 1 çıkış 0 bitiş 19:11:32
+# tests 1880
+# pass 1880
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+[kanit] d4a12-tam-p1: GEÇTİ · çıkış 0 · 1880/1880 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 0c981b8 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+=== parça 2: dosya 200–399 (200) · başla 19:11:32 · yük 5.88 5.51 4.25 · ilk test/devir-d3-acik.test.mjs · son test/hakem-k3-kasa-istek-kimligi.test.mjs
+=== parça 2 çıkış 0 bitiş 19:32:45
+# tests 1586
+# pass 1586
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+[kanit] d4a12-tam-p2: GEÇTİ · çıkış 0 · 1586/1586 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 0c981b8 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+=== parça 3: dosya 400–599 (200) · başla 19:32:45 · yük 4.36 4.44 4.29 · ilk test/hakem-k4-yineleme-sirasi.test.mjs · son test/schema-map.test.mjs
+=== parça 3 çıkış 0 bitiş 19:52:52
+# tests 2024
+# pass 2024
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+[kanit] d4a12-tam-p3: GEÇTİ · çıkış 0 · 2024/2024 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 0c981b8 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+=== parça 4: dosya 600–799 (200) · başla 19:52:52 · yük 4.73 4.68 4.18 · ilk test/sections.test.mjs · son test/zip.test.mjs
+=== parça 4 çıkış 0 bitiş 20:07:42
+# tests 1691
+# pass 1691
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+[kanit] d4a12-tam-p4: GEÇTİ · çıkış 0 · 1691/1691 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 0c981b8 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+TAM12 BITTI

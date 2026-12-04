@@ -42,7 +42,7 @@ import { createMoneyLines } from "./lib/bank/money-lines.mjs";
 import { migrateBankGrants } from "./lib/bank/grants.mjs";
 import { markLegacyRows, repairBank } from "./lib/bank/repair.mjs";
 import { clearVouchers, repairLegacyReset } from "./lib/ledger-vouchers.mjs";
-import { clearSnapshots } from "./lib/ledger-snapshots.mjs";
+import { clearSnapshots, pruneThrough } from "./lib/ledger-snapshots.mjs";
 import { RULE_SHIFT_KEY } from "./lib/ledger-rule-shift.mjs";
 import { LOCK_KEY, createPeriod } from "./lib/period.mjs";
 import { registerDueRoutes } from "./routes/dues.mjs";
@@ -1285,7 +1285,10 @@ function buildApp(overrides, opening) {
     "doubtful_receivables", "doubtful_provisions",
     // 2.5.0 Ç7b tur 2e (SIFIRLA ↔ KDV MAHSUBU = HATA — BAŞ MİMAR KARARI 19.11 09:29; docs/erp/C7B-FATURA-TASARIM.md §15.3): KDV Mahsup Fişi (2.4.3) faturalar gibi hareket kaydıdır; listede
     // yoktu → sıfırlanan şirkette faturasız 191 / 360 / 391 / 190 kalıyordu (iki kipte de).
-    "vat_offsets"];
+    "vat_offsets",
+    // 2.5.2 D4a TUR 12 (DK B2 — BM-D4A10-1 (4)(5a); emsal 2.5.0 Ç7b vat_offsets): devrin yazdığı KDV açılışının dönem boyutu ve arşiv başvurusu yeni yılın hareket kaydıdır —
+    // listede yoktu → iki kipte de sıfırlanan devirli dosyada Hesap Mizanı 190 / 519 (KDV açılışı) ve arşiv bağları kalıyordu.
+    "vat_openings", "archive_refs"];
   const CARD_TABLES = ["accounts", "stock_items", "plan_groups", "dataset_rows", "dataset_imports", "records", "overrides", "deleted_records", "notes", "phones", "liens", "tasks", "case_notes", "case_documents", "source_snapshots", "free_cells", "free_rows", "free_history", "free_sheets", "messages",
     "bank_accounts", "pos_terminals", "pos_rates",
     // 2.4.4 Personel Özlük: çalışan kartları kart verisidir — "Tümünü Sıfırla" siler, "Tüm Hareketleri Sil" dokunmaz.
@@ -1319,6 +1322,10 @@ function buildApp(overrides, opening) {
     // kapısı işlemi geri alıyordu (409). Sıfırlamada kilit de kaldırılır (onay penceresinde yazar) ve işlem geçmişine
     // "ledger.period.unlocked" yazılır. "Tümünü Sıfırla" kilit ayarını zaten siliyordu; o da aynı kaydı bırakır.
     const unlocked = context.period?.lockedUntil?.() || "";
+    // 2.5.2 D4a TUR 12 (DK B2 eki — BM-D4A10-1 (3) (c)): devirli dosyada sıfırlama kilidi '' yapmaz, DEVİR TABANINA (devir yılı kaydındaki en büyük kesim günü) koyar; devir
+    // yılı kaydı (devir.*) iki kipte de KALIR (2.5.0 D2). 'Kilit devir tabanının altına inemez' kuralı (Kilidi Kaldır 409 devir-base-lock) sıfırlamadan sonra da tutar. Kilit,
+    // devrin kilidi K'ye koyduğu AYNI yolla konur (lib/devir/apply.mjs writeOpenings: period.setLock(K) + pruneThrough(K)). Devir yoksa bugünkü gibi ''.
+    const devirBase = context.period?.devirBase?.() || "";
     context.ledger?.snapshots?.cancel?.();
     store.raw("company.reset", () => store.tx(() => {
       const tables = mode === "all" ? [...MOVEMENT_TABLES, ...CARD_TABLES] : MOVEMENT_TABLES;
@@ -1358,7 +1365,7 @@ function buildApp(overrides, opening) {
       store.run("DELETE FROM settings WHERE key = ?", RULE_SHIFT_KEY);
       if (unlocked) {
         store.run("DELETE FROM settings WHERE key = ?", LOCK_KEY);
-        audit(user, "ledger.period.unlocked", "period", { previous: unlocked, lockedUntil: "", reason: "company.reset", mode });
+        audit(user, "ledger.period.unlocked", "period", { previous: unlocked, lockedUntil: devirBase, reason: "company.reset", mode });
       }
       if (mode === "all") {
         for (const row of store.all("SELECT key FROM settings")) {
@@ -1369,6 +1376,14 @@ function buildApp(overrides, opening) {
       if (has("fin_events")) markLegacyRows(store, { now: config.now });
       audit(user, "company.reset", companyId, { mode, resetNumbers, backup: backup?.name || "", counts, unlocked });
     }));
+    // Kilit devir tabanına AYRI işlemde konur: aynı işlemde kalsaydı mutabakat kapısı 'kilit aynı kalırken kapanmış dönemin satırları silindi' diye sıfırlamayı
+    // geri alıyordu (409 period-lock; 100 bin devirli veride görüldü). Devirdeki sıra da budur: önce satırlar, sonra period.setLock(K) + pruneThrough(K).
+    if (devirBase) {
+      store.raw("company.reset.lock", () => store.tx(() => {
+        context.period.setLock(devirBase);
+        pruneThrough(store, devirBase, { user, now: () => new Date(config.now()) });
+      }));
+    }
     try {
       whatsapp.ledger.stopCompany(companyId, "reset", new Date(config.now()).toISOString());
     } catch (error) {

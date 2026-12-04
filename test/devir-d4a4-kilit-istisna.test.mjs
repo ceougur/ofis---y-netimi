@@ -63,6 +63,30 @@ describe("D4a TUR 4 — devir sütunlarının kilit izi / veri damgası istisnas
 
   // 2.5.2 D4a TUR 6 — BİLEREK GENİŞLEDİ: payment_openings (göç 60 — kayıt tahsilatı açılışı) ve vat_invoice_openings (göç 63 — KDV Özeti detayı) da aynı gerekçeyle (yalnız devir
   // uygulayıcısı yazar).
+  // 2.5.2 D4a TUR 12 — BİLEREK GENİŞLEDİ (DK B2 — BM-D4A10-1 (4)(5a)): Şirket Verisini Sıfırla (server/app.mjs resetData) KDV açılışını hareket tablosu olarak SİLER. Silme, devrin
+  // yazdığı satırı değiştirmez, yalnız bütün tabloyu boşaltır (devir_run / devir_open_minor sütunlarının DELETE istisnasıyla aynı gerekçe). İstisna DAR: yalnız vat_openings, yalnız
+  // app.mjs'in MOVEMENT_TABLES listesinin satırları ve yalnız app.mjs'in bütün dinamik yazımları DELETE iken (başka bir dinamik INSERT / UPDATE eklenirse istisna düşer, test kırılır).
+  const RESET_ALLOWED = new Set(["vat_openings"]);
+  function resetListLines(file, text, table) {
+    const out = new Set();
+    if (rel(file) !== "server/app.mjs" || !RESET_ALLOWED.has(table)) return out;
+    if (!writesOf(text).filter(w => w.table.includes("${")).every(w => w.verb === "DELETE")) return out;
+    const lines = text.split(/\r?\n/);
+    const start = lines.findIndex(line => /\bconst MOVEMENT_TABLES = \[/.test(line));
+    if (start < 0) return out;
+    for (let index = start; index < lines.length; index += 1) {
+      out.add(index);
+      if (/\];/.test(lines[index])) break;
+    }
+    return out;
+  }
+  it("sıfırlama istisnası dar (diş): app.mjs'in listesi dışında, başka tabloda ya da dinamik INSERT varken istisna yok", () => {
+    const sample = 'const MOVEMENT_TABLES = ["a",\r\n  "vat_openings"];\r\nstore.run(`DELETE FROM ${table}`);\r\n';
+    assert.equal(resetListLines(path.join(SERVER, "app.mjs"), sample, "vat_openings").size, 2);
+    assert.equal(resetListLines(path.join(SERVER, "app.mjs"), sample, "payment_openings").size, 0);
+    assert.equal(resetListLines(path.join(SERVER, "routes", "x.mjs"), sample, "vat_openings").size, 0);
+    assert.equal(resetListLines(path.join(SERVER, "app.mjs"), `${sample}store.run(\`INSERT INTO \${table} VALUES (1)\`);`, "vat_openings").size, 0);
+  });
   for (const table of ["vat_openings", "payment_openings", "vat_invoice_openings"]) {
     it(`${table}'i yalnız devir uygulayıcısı yazar (lib/devir/ ve göç dışında yazma deyimi ya da dinamik silme listesi yok)`, () => {
       const bad = [];
@@ -73,8 +97,9 @@ describe("D4a TUR 4 — devir sütunlarının kilit izi / veri damgası istisnas
         for (const w of writesOf(text)) if (w.table === table) bad.push(`${rel(file)}: ${w.verb}`);
         // Dinamik tablo adıyla yazan dosya (ör. DELETE FROM ${table}) tablo adını bir listede taşır: tablo adı geçen satırda okuma dışı bir şey varsa yazıcı sayılır.
         if (writesOf(text).some(w => w.table.includes("${"))) {
+          const reset = resetListLines(file, text, table);
           text.split(/\r?\n/).forEach((line, index) => {
-            if (listed.test(line)) bad.push(`${rel(file)}:${index + 1} (dinamik yazıcının tablo listesi)`);
+            if (listed.test(line) && !reset.has(index)) bad.push(`${rel(file)}:${index + 1} (dinamik yazıcının tablo listesi)`);
           });
         }
       }
