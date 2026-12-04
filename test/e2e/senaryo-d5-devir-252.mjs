@@ -23,6 +23,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright";
+import { pdfText, xlsxSheets } from "../banka-210-ortak.mjs";
 
 process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -235,6 +236,28 @@ try {
   ok((await page.$$eval("#adm-devir .hof-rep-export a", nodes => nodes.map(node => node.getAttribute("href")))).every(href => href.includes(p2Id)), "PDF / Excel bağlantıları bu ön izlemenin");
   const pdf = await page.evaluate(async href => (await fetch(href)).headers.get("content-type"), await page.$eval("#adm-devir .hof-rep-export a", node => node.getAttribute("href")));
   ok(/pdf/.test(pdf || ""), `PDF iner (${pdf})`);
+  // Ekran = PDF = Excel: ekrandaki Devir Raporu'nun her satırının Kod'u ve Ad'ı PDF'te ve Excel'de de var (boşluklar yok sayılır — PDF uzun hücreyi satırlara böler).
+  const ekranSatir = await page.$$eval("#adm-devir [data-devir-rapor] tbody tr", rows => rows.map(row => [...row.cells].map(cell => cell.innerText.replace(/\s+/g, " ").trim())));
+  const hrefs = await page.$$eval("#adm-devir .hof-rep-export a", nodes => nodes.map(node => node.getAttribute("href")));
+  const indir = async ext => {
+    const href = hrefs.find(item => item.includes(`report.${ext}`));
+    const b64 = await page.evaluate(async url => {
+      const bytes = new Uint8Array(await (await fetch(url)).arrayBuffer());
+      let bin = "";
+      for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+      return btoa(bin);
+    }, href);
+    return Buffer.from(b64, "base64");
+  };
+  const sikistir = value => String(value).replace(/\s+/g, "");
+  const pdfMetin = sikistir(pdfText(await indir("pdf")));
+  const excelSatir = Object.values(xlsxSheets(await indir("xlsx"))).flat();
+  const excelMetin = sikistir(excelSatir.map(row => row.join("|")).join("\n"));
+  const anahtarlar = ekranSatir.flatMap(cells => [cells[1], cells[2]]).filter(Boolean);
+  const pdfEksik = anahtarlar.filter(item => !pdfMetin.includes(sikistir(item)));
+  const excelEksik = anahtarlar.filter(item => !excelMetin.includes(sikistir(item)));
+  ok(ekranSatir.length > 0 && pdfEksik.length === 0, `ekrandaki ${ekranSatir.length} satırın Kod ve Ad'ı PDF'te (eksik ${pdfEksik.length}: ${pdfEksik.slice(0, 4).join(" · ") || "—"})`);
+  ok(excelEksik.length === 0, `ekrandaki ${ekranSatir.length} satırın Kod ve Ad'ı Excel'de (eksik ${excelEksik.length}: ${excelEksik.slice(0, 4).join(" · ") || "—"}; Excel ${excelSatir.length} satır)`);
   // Denetle (kuru koşu): onay → Denetim Tamam; veri değişmez.
   const digestPreDene = dataDigest(livePath());
   await page.click("#adm-devir [data-devir-dene]");
@@ -356,6 +379,17 @@ try {
   const nAll = await noteAfter("all");
   ok(/31\.12\.2026 ve öncesine düşen hareketleri 2026 arşivinde/.test(nAll), `Tüm Zamanlar: kısmi not (“${nAll.slice(0, 90)}”)`);
   ok((await arsiv.$$(`${RC} [data-devir-arsiv-not]`)).length === 1, "tek not (çift eklenmez)");
+  // Notun 'Arşivi Aç'ı: aynı rapor aynı dönemle ARŞİVDE açılır ve arşivin verisini gösterir (Aralık tahsilatı 500,00; çalışma yılında Geçen Ay kayıt yok — ders 59).
+  await noteAfter("lastMonth");
+  await Promise.all([arsiv.waitForEvent("load"), arsiv.click(`${RC} [data-devir-arsiv-not] [data-devir-arsiv-ac]`)]);
+  await arsiv.waitForSelector("#hof-archive-bar", { timeout: 60000 });
+  ok(new URL(arsiv.url()).searchParams.get("arsiv") === "2026", "notun Arşivi Aç'ı: /?arsiv=2026");
+  await arsiv.waitForSelector(`${RC} [data-rc-result]`, { timeout: 30000 });
+  await arsiv.waitForTimeout(1500);
+  const arcRc = await arsiv.$eval(`${RC} [data-rc-main]`, node => node.innerText.replace(/\s+/g, " "));
+  ok(/Cari Bazında Tahsilat/.test(arcRc) && /01\.12\.2026\s*[–-]\s*31\.12\.2026/.test(arcRc) && /Deniz Yapı/.test(arcRc) && /500,00/.test(arcRc), `arşivde aynı rapor aynı dönemle, arşivin verisiyle (“${arcRc.slice(0, 160)}”)`);
+  ok(!(await arsiv.$(`${RC} [data-devir-arsiv-not]`)), "arşivde not yok");
+  await arsiv.screenshot({ path: path.join(OUT, "12b-arsivde-rapor.png") });
   await arsiv.close();
 
   // ---------- Devirden sonra bir kayıt → Devri Geri Al ----------
