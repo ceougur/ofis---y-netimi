@@ -1,0 +1,32 @@
+{
+  "ad": "d4a9-kimlik-UTC",
+  "komut": "node --test --test-concurrency=1 test/devir-d4a4-kapi.test.mjs test/devir-d4a9-kg17.test.mjs test/devir-d4a9-ileti.test.mjs test/devir-d4a9-sur7.test.mjs test/devir-d4a9-kdv-ileti.test.mjs test/devir-d4a9-kdv-devreden.test.mjs",
+  "commit": "2e3f009b37303f2087457dda470218d2cb7d062e",
+  "dal": "ajan-252-d4a9",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T08:35:38.185Z",
+  "sure_sn": 16.9,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 22,
+    "gecen": 22,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a9/kimlik/2026-12-04/d4a9-kimlik-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a74ff2fd90565c298",
+  "ham_cikti_sha256": "bc368c3c1f2c550a5527e2e385baa791b5657cdda8fb4097d0b8c0c79724ac67",
+  "ham_cikti_bayt": 16034
+}
