@@ -37,7 +37,10 @@ export function reconcileReceivables(store, { accounts = [], items = [], day = "
     // açık kalemden önce üstleniyor, 1–30 güne düşüyordu). Devirsiz dosyada ilk sıra anahtarı her satırda 0 → sıra ve çıktı aynı.
     const hasDevir = columnOf(store, "account_entries", "devir_run");
     const devir = hasDevir ? "CASE WHEN devir_run <> '' AND due_date <> '' THEN due_date ELSE date END" : "date";
-    const summaryLast = hasDevir ? "CASE WHEN devir_run <> '' AND due_date = '' THEN 1 ELSE 0 END, " : "";
+    // Dosyada devir satırı yoksa (devirsiz) ek sıra anahtarı hiç eklenmez — sorgu bugünkünün aynısı (İş 7 ölçümü: devirsiz 100 bin dosyada Alacak Yaşlandırma ~%4 yavaşlıyordu;
+    // yoklama kısmi dizinle (idx_account_entries_devir_run) tek satır).
+    const hasDevirRows = hasDevir && Boolean(store.get("SELECT 1 AS found FROM account_entries WHERE devir_run <> '' LIMIT 1"));
+    const summaryLast = hasDevirRows ? "CASE WHEN devir_run <> '' AND due_date = '' THEN 1 ELSE 0 END, " : "";
     for (const row of store.all(`SELECT id, account_id AS accountId, ${devir} AS date, amount FROM account_entries WHERE kind IN ('debt', 'out') AND source <> 'invoice' AND amount > 0 ORDER BY ${summaryLast}${devir} DESC, created_at DESC, rowid DESC`)) {
       if (skip?.has(row.id)) continue;
       if (!moves.has(row.accountId)) moves.set(row.accountId, []);
