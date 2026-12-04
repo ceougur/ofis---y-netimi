@@ -1,0 +1,32 @@
+{
+  "ad": "dy3-say-sin-kilit4b1-tablo-252",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/kilit4b1-tablo-252.test.mjs",
+  "commit": "7e3637f4987ef46cc091994e03268ad288d44a0a",
+  "dal": "dy3-sinama",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T15:28:22.398Z",
+  "sure_sn": 45.4,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 92,
+    "gecen": 92,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/dy3/kanit/2026-12-04/dy3-say-sin-kilit4b1-tablo-252.log",
+  "klasor": "/dev/shm/dy3-sin",
+  "ham_cikti_sha256": "74edf8fee10a8b6f41a238762f920957a59baca99712d76c442a0ae6ae1592d1",
+  "ham_cikti_bayt": 36175
+}

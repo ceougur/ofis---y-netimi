@@ -1,0 +1,9 @@
+#!/bin/bash
+# dosya başına test sayısı: say.sh <kopya> <etiket> <dosya...>
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/dy3
+K=$1; E=$2; shift 2
+for f in "$@"; do
+  b=$(basename $f .test.mjs)
+  $S/kos.sh $K UTC 1800 say-$E-$b node --disable-warning=ExperimentalWarning --test --test-concurrency=1 $f > $S/say/$E-$b.konsol 2>&1
+  echo "$E $f $(grep -E '^# (tests|pass|fail)' $S/say/$E-$b.konsol | tr '\n' ' ')" >> $S/say/ozet.txt
+done

@@ -1,0 +1,72 @@
+TAP version 13
+# Subtest: S-GRT-1 = A — grup raporu ve Grup Özeti'nin Tahsilat'ı Excel açılışını içerir
+    # Subtest: ön koşul (veri tabanı): açılışlar yükleme gününde (bugün) — Veli 300, Ayşe 150; karttan 200, Naci 100 + dün 50
+    ok 1 - ön koşul (veri tabanı): açılışlar yükleme gününde (bugün) — Veli 300, Ayşe 150; karttan 200, Naci 100 + dün 50
+      ---
+      duration_ms: 2.03614
+      type: 'test'
+      ...
+    # Subtest: KARARIN ÖRNEĞİ (A Grubu, Bugün): grup raporu Tahsilat 600 = Cari Bazında Tahsilat 600 = Grup Özeti 600; Taksit Tahsilatları 500 (DEĞİŞMEZ)
+    ok 2 - KARARIN ÖRNEĞİ (A Grubu, Bugün): grup raporu Tahsilat 600 = Cari Bazında Tahsilat 600 = Grup Özeti 600; Taksit Tahsilatları 500 (DEĞİŞMEZ)
+      ---
+      duration_ms: 32.901046
+      type: 'test'
+      ...
+    # Subtest: ELLE Bugün: alt grup, Alt Grupsuz, yalnız açılışlı Grupsuz, TOPLAM; kırılımlar = Tahsilat; alt gruplar = grup
+    ok 3 - ELLE Bugün: alt grup, Alt Grupsuz, yalnız açılışlı Grupsuz, TOPLAM; kırılımlar = Tahsilat; alt gruplar = grup
+      ---
+      duration_ms: 7.339477
+      type: 'test'
+      ...
+    # Subtest: dönem dışı açılış: Dün ve 01.01–19.10 açılışı içermez (yükleme günü bugün); boş dönem 0, açılış sütunu yok
+    ok 4 - dönem dışı açılış: Dün ve 01.01–19.10 açılışı içermez (yükleme günü bugün); boş dönem 0, açılış sütunu yok
+      ---
+      duration_ms: 37.007526
+      type: 'test'
+      ...
+    # Subtest: Grup Özeti (ekran yanıtı + PDF + Excel): Tahsilat açılış dahil; 'Tahsilat · N cari' yalnız açılışı olan cariyi de sayar; Liste'nin Tahsilat'ı da açılış dahil (S-BKT2-1 = A)
+    ok 5 - Grup Özeti (ekran yanıtı + PDF + Excel): Tahsilat açılış dahil; 'Tahsilat · N cari' yalnız açılışı olan cariyi de sayar; Liste'nin Tahsilat'ı da açılış dahil (S-BKT2-1 = A)
+      ---
+      duration_ms: 86.969614
+      type: 'test'
+      ...
+    # Subtest: ÇAPRAZ (her grup seçeneği × dönem): Cari Bazında Tahsilat Toplam = grup raporu satırının Tahsilat'ı = Grup Özeti satırı
+    ok 6 - ÇAPRAZ (her grup seçeneği × dönem): Cari Bazında Tahsilat Toplam = grup raporu satırının Tahsilat'ı = Grup Özeti satırı
+      ---
+      duration_ms: 68.941251
+      type: 'test'
+      ...
+    1..6
+ok 1 - S-GRT-1 = A — grup raporu ve Grup Özeti'nin Tahsilat'ı Excel açılışını içerir
+  ---
+  duration_ms: 927.666268
+  type: 'suite'
+  ...
+# Subtest: M26 — grubu silinen carinin geciken taksitleri grup raporunda Grupsuz'da
+    # Subtest: veri tabanı: carinin bağı silinmiş gruba; 3 taksit gecikmiş (900)
+    ok 1 - veri tabanı: carinin bağı silinmiş gruba; 3 taksit gecikmiş (900)
+      ---
+      duration_ms: 0.622687
+      type: 'test'
+      ...
+    # Subtest: grup raporu Grupsuz: Geciken Taksit 3 / 900; TOPLAM 3 = Geciken Taksitler (Grupsuz) = Grup Özeti
+    ok 2 - grup raporu Grupsuz: Geciken Taksit 3 / 900; TOPLAM 3 = Geciken Taksitler (Grupsuz) = Grup Özeti
+      ---
+      duration_ms: 12.369433
+      type: 'test'
+      ...
+    1..2
+ok 2 - M26 — grubu silinen carinin geciken taksitleri grup raporunda Grupsuz'da
+  ---
+  duration_ms: 402.10329
+  type: 'suite'
+  ...
+1..2
+# tests 8
+# suites 2
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1790.914378

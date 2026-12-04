@@ -1,0 +1,737 @@
+TAP version 13
+# Subtest: KİLİT TUR 4b-1 — tek tablo: kilit yerleri × fiş kümeleri × hedefler (2.5.1'in gerçek koduyla üretilmiş veri)
+    # Subtest: tek fiş · L < D · kilit 30.11.2025
+        # Subtest: kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+        ok 1 - kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+          ---
+          duration_ms: 214.404778
+          type: 'test'
+          ...
+        # Subtest: Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+        ok 2 - Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+          ---
+          duration_ms: 202.112039
+          type: 'test'
+          ...
+        # Subtest: hedef 31.12.2025 → KABUL
+        ok 3 - hedef 31.12.2025 → KABUL
+          ---
+          duration_ms: 454.286538
+          type: 'test'
+          ...
+        # Subtest: hedef 30.12.2025 → KABUL
+        ok 4 - hedef 30.12.2025 → KABUL
+          ---
+          duration_ms: 531.296817
+          type: 'test'
+          ...
+        # Subtest: hedef 01.01.2026 → KABUL
+        ok 5 - hedef 01.01.2026 → KABUL
+          ---
+          duration_ms: 487.68825
+          type: 'test'
+          ...
+        # Subtest: hedef 29.11.2025 → RET; adımlar yürür
+        ok 6 - hedef 29.11.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 375.742688
+          type: 'test'
+          ...
+        # Subtest: hedef kaldır → RET; adımlar yürür
+        ok 7 - hedef kaldır → RET; adımlar yürür
+          ---
+          duration_ms: 151.396927
+          type: 'test'
+          ...
+        1..7
+    ok 1 - tek fiş · L < D · kilit 30.11.2025
+      ---
+      duration_ms: 3440.080944
+      type: 'suite'
+      ...
+    # Subtest: tek fiş · L = D · kilit 31.12.2025
+        # Subtest: kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+        ok 1 - kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+          ---
+          duration_ms: 132.491693
+          type: 'test'
+          ...
+        # Subtest: Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+        ok 2 - Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+          ---
+          duration_ms: 132.188604
+          type: 'test'
+          ...
+        # Subtest: hedef 31.12.2025 → KABUL
+        ok 3 - hedef 31.12.2025 → KABUL
+          ---
+          duration_ms: 309.585554
+          type: 'test'
+          ...
+        # Subtest: hedef 30.12.2025 → RET; adımlar yürür
+        ok 4 - hedef 30.12.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 400.816112
+          type: 'test'
+          ...
+        # Subtest: hedef 01.01.2026 → KABUL
+        ok 5 - hedef 01.01.2026 → KABUL
+          ---
+          duration_ms: 599.544391
+          type: 'test'
+          ...
+        # Subtest: hedef kaldır → RET; adımlar yürür
+        ok 6 - hedef kaldır → RET; adımlar yürür
+          ---
+          duration_ms: 197.748601
+          type: 'test'
+          ...
+        1..6
+    ok 2 - tek fiş · L = D · kilit 31.12.2025
+      ---
+      duration_ms: 2118.217946
+      type: 'suite'
+      ...
+    # Subtest: tek fiş · L = F1 tarihi · kilit 01.01.2026
+        # Subtest: kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+        ok 1 - kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+          ---
+          duration_ms: 159.873618
+          type: 'test'
+          ...
+        # Subtest: Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+        ok 2 - Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+          ---
+          duration_ms: 464.341256
+          type: 'test'
+          ...
+        # Subtest: hedef 31.12.2025 → KABUL
+        ok 3 - hedef 31.12.2025 → KABUL
+          ---
+          duration_ms: 307.263913
+          type: 'test'
+          ...
+        # Subtest: hedef 30.12.2025 → RET; adımlar yürür
+        ok 4 - hedef 30.12.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 554.152852
+          type: 'test'
+          ...
+        # Subtest: hedef 01.01.2026 → KABUL
+        ok 5 - hedef 01.01.2026 → KABUL
+          ---
+          duration_ms: 345.109215
+          type: 'test'
+          ...
+        # Subtest: hedef kaldır → RET; adımlar yürür
+        ok 6 - hedef kaldır → RET; adımlar yürür
+          ---
+          duration_ms: 333.643698
+          type: 'test'
+          ...
+        1..6
+    ok 3 - tek fiş · L = F1 tarihi · kilit 01.01.2026
+      ---
+      duration_ms: 2875.385881
+      type: 'suite'
+      ...
+    # Subtest: tek fiş · L > D · kilit 31.03.2026
+        # Subtest: kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+        ok 1 - kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+          ---
+          duration_ms: 151.484726
+          type: 'test'
+          ...
+        # Subtest: Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+        ok 2 - Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+          ---
+          duration_ms: 535.536564
+          type: 'test'
+          ...
+        # Subtest: hedef 31.12.2025 → KABUL
+        ok 3 - hedef 31.12.2025 → KABUL
+          ---
+          duration_ms: 390.070108
+          type: 'test'
+          ...
+        # Subtest: hedef 30.12.2025 → RET; adımlar yürür
+        ok 4 - hedef 30.12.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 728.15832
+          type: 'test'
+          ...
+        # Subtest: hedef 01.01.2026 → KABUL
+        ok 5 - hedef 01.01.2026 → KABUL
+          ---
+          duration_ms: 409.105898
+          type: 'test'
+          ...
+        # Subtest: hedef 30.03.2026 → KABUL
+        ok 6 - hedef 30.03.2026 → KABUL
+          ---
+          duration_ms: 342.213363
+          type: 'test'
+          ...
+        # Subtest: hedef kaldır → RET; adımlar yürür
+        ok 7 - hedef kaldır → RET; adımlar yürür
+          ---
+          duration_ms: 401.176967
+          type: 'test'
+          ...
+        1..7
+    ok 4 - tek fiş · L > D · kilit 31.03.2026
+      ---
+      duration_ms: 3519.766619
+      type: 'suite'
+      ...
+    # Subtest: iki fiş · L < D2 (S6) · kilit 15.10.2025
+        # Subtest: kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+        ok 1 - kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+          ---
+          duration_ms: 153.679734
+          type: 'test'
+          ...
+        # Subtest: Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+        ok 2 - Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+          ---
+          duration_ms: 129.708179
+          type: 'test'
+          ...
+        # Subtest: hedef 31.12.2025 → KABUL
+        ok 3 - hedef 31.12.2025 → KABUL
+          ---
+          duration_ms: 523.883917
+          type: 'test'
+          ...
+        # Subtest: hedef 31.10.2025 → KABUL
+        ok 4 - hedef 31.10.2025 → KABUL
+          ---
+          duration_ms: 488.582593
+          type: 'test'
+          ...
+        # Subtest: hedef 30.12.2025 → KABUL
+        ok 5 - hedef 30.12.2025 → KABUL
+          ---
+          duration_ms: 528.037393
+          type: 'test'
+          ...
+        # Subtest: hedef 30.10.2025 → KABUL
+        ok 6 - hedef 30.10.2025 → KABUL
+          ---
+          duration_ms: 436.079257
+          type: 'test'
+          ...
+        # Subtest: hedef 01.01.2026 → KABUL
+        ok 7 - hedef 01.01.2026 → KABUL
+          ---
+          duration_ms: 561.320265
+          type: 'test'
+          ...
+        # Subtest: hedef 01.11.2025 → KABUL
+        ok 8 - hedef 01.11.2025 → KABUL
+          ---
+          duration_ms: 559.29772
+          type: 'test'
+          ...
+        # Subtest: hedef 14.10.2025 → RET; adımlar yürür
+        ok 9 - hedef 14.10.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 447.701929
+          type: 'test'
+          ...
+        # Subtest: hedef kaldır → RET; adımlar yürür
+        ok 10 - hedef kaldır → RET; adımlar yürür
+          ---
+          duration_ms: 190.693854
+          type: 'test'
+          ...
+        1..10
+    ok 5 - iki fiş · L < D2 (S6) · kilit 15.10.2025
+      ---
+      duration_ms: 4698.513347
+      type: 'suite'
+      ...
+    # Subtest: iki fiş · L = D2 · kilit 31.10.2025
+        # Subtest: kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+        ok 1 - kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+          ---
+          duration_ms: 138.977608
+          type: 'test'
+          ...
+        # Subtest: Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+        ok 2 - Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+          ---
+          duration_ms: 146.502382
+          type: 'test'
+          ...
+        # Subtest: hedef 31.12.2025 → KABUL
+        ok 3 - hedef 31.12.2025 → KABUL
+          ---
+          duration_ms: 484.421046
+          type: 'test'
+          ...
+        # Subtest: hedef 31.10.2025 → KABUL
+        ok 4 - hedef 31.10.2025 → KABUL
+          ---
+          duration_ms: 280.102339
+          type: 'test'
+          ...
+        # Subtest: hedef 30.12.2025 → KABUL
+        ok 5 - hedef 30.12.2025 → KABUL
+          ---
+          duration_ms: 485.800358
+          type: 'test'
+          ...
+        # Subtest: hedef 30.10.2025 → RET; adımlar yürür
+        ok 6 - hedef 30.10.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 395.510913
+          type: 'test'
+          ...
+        # Subtest: hedef 01.01.2026 → KABUL
+        ok 7 - hedef 01.01.2026 → KABUL
+          ---
+          duration_ms: 464.826499
+          type: 'test'
+          ...
+        # Subtest: hedef 01.11.2025 → KABUL
+        ok 8 - hedef 01.11.2025 → KABUL
+          ---
+          duration_ms: 453.617776
+          type: 'test'
+          ...
+        # Subtest: hedef kaldır → RET; adımlar yürür
+        ok 9 - hedef kaldır → RET; adımlar yürür
+          ---
+          duration_ms: 146.212358
+          type: 'test'
+          ...
+        1..9
+    ok 6 - iki fiş · L = D2 · kilit 31.10.2025
+      ---
+      duration_ms: 3522.202943
+      type: 'suite'
+      ...
+    # Subtest: iki fiş · L = F2 tarihi · kilit 01.11.2025
+        # Subtest: kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+        ok 1 - kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+          ---
+          duration_ms: 150.796547
+          type: 'test'
+          ...
+        # Subtest: Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+        ok 2 - Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+          ---
+          duration_ms: 423.106428
+          type: 'test'
+          ...
+        # Subtest: hedef 31.12.2025 → KABUL
+        ok 3 - hedef 31.12.2025 → KABUL
+          ---
+          duration_ms: 450.213794
+          type: 'test'
+          ...
+        # Subtest: hedef 31.10.2025 → RET; adımlar yürür
+        ok 4 - hedef 31.10.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 314.664765
+          type: 'test'
+          ...
+        # Subtest: hedef 30.12.2025 → KABUL
+        ok 5 - hedef 30.12.2025 → KABUL
+          ---
+          duration_ms: 441.589444
+          type: 'test'
+          ...
+        # Subtest: hedef 30.10.2025 → RET; adımlar yürür
+        ok 6 - hedef 30.10.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 570.526662
+          type: 'test'
+          ...
+        # Subtest: hedef 01.01.2026 → KABUL
+        ok 7 - hedef 01.01.2026 → KABUL
+          ---
+          duration_ms: 318.829369
+          type: 'test'
+          ...
+        # Subtest: hedef 01.11.2025 → KABUL
+        ok 8 - hedef 01.11.2025 → KABUL
+          ---
+          duration_ms: 269.681775
+          type: 'test'
+          ...
+        # Subtest: hedef kaldır → RET; adımlar yürür
+        ok 9 - hedef kaldır → RET; adımlar yürür
+          ---
+          duration_ms: 306.159086
+          type: 'test'
+          ...
+        1..9
+    ok 7 - iki fiş · L = F2 tarihi · kilit 01.11.2025
+      ---
+      duration_ms: 4098.100716
+      type: 'suite'
+      ...
+    # Subtest: iki fiş · D2 < L < D1 · kilit 30.11.2025
+        # Subtest: kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+        ok 1 - kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+          ---
+          duration_ms: 137.517609
+          type: 'test'
+          ...
+        # Subtest: Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+        ok 2 - Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+          ---
+          duration_ms: 421.441693
+          type: 'test'
+          ...
+        # Subtest: hedef 31.12.2025 → KABUL
+        ok 3 - hedef 31.12.2025 → KABUL
+          ---
+          duration_ms: 439.79254
+          type: 'test'
+          ...
+        # Subtest: hedef 31.10.2025 → RET; adımlar yürür
+        ok 4 - hedef 31.10.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 322.78367
+          type: 'test'
+          ...
+        # Subtest: hedef 30.12.2025 → KABUL
+        ok 5 - hedef 30.12.2025 → KABUL
+          ---
+          duration_ms: 517.584353
+          type: 'test'
+          ...
+        # Subtest: hedef 30.10.2025 → RET; adımlar yürür
+        ok 6 - hedef 30.10.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 524.668795
+          type: 'test'
+          ...
+        # Subtest: hedef 01.01.2026 → KABUL
+        ok 7 - hedef 01.01.2026 → KABUL
+          ---
+          duration_ms: 400.51859
+          type: 'test'
+          ...
+        # Subtest: hedef 01.11.2025 → RET; adımlar yürür
+        ok 8 - hedef 01.11.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 329.961953
+          type: 'test'
+          ...
+        # Subtest: hedef 29.11.2025 → RET; adımlar yürür
+        ok 9 - hedef 29.11.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 309.863688
+          type: 'test'
+          ...
+        # Subtest: hedef kaldır → RET; adımlar yürür
+        ok 10 - hedef kaldır → RET; adımlar yürür
+          ---
+          duration_ms: 312.591905
+          type: 'test'
+          ...
+        1..10
+    ok 8 - iki fiş · D2 < L < D1 · kilit 30.11.2025
+      ---
+      duration_ms: 4441.28185
+      type: 'suite'
+      ...
+    # Subtest: iki fiş · L = D1 · kilit 31.12.2025
+        # Subtest: kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+        ok 1 - kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+          ---
+          duration_ms: 161.505686
+          type: 'test'
+          ...
+        # Subtest: Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+        ok 2 - Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+          ---
+          duration_ms: 488.460087
+          type: 'test'
+          ...
+        # Subtest: hedef 31.12.2025 → KABUL
+        ok 3 - hedef 31.12.2025 → KABUL
+          ---
+          duration_ms: 340.018495
+          type: 'test'
+          ...
+        # Subtest: hedef 31.10.2025 → RET; adımlar yürür
+        ok 4 - hedef 31.10.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 332.195672
+          type: 'test'
+          ...
+        # Subtest: hedef 30.12.2025 → RET; adımlar yürür
+        ok 5 - hedef 30.12.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 487.251776
+          type: 'test'
+          ...
+        # Subtest: hedef 30.10.2025 → RET; adımlar yürür
+        ok 6 - hedef 30.10.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 701.093025
+          type: 'test'
+          ...
+        # Subtest: hedef 01.01.2026 → KABUL
+        ok 7 - hedef 01.01.2026 → KABUL
+          ---
+          duration_ms: 498.611724
+          type: 'test'
+          ...
+        # Subtest: hedef 01.11.2025 → RET; adımlar yürür
+        ok 8 - hedef 01.11.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 397.585065
+          type: 'test'
+          ...
+        # Subtest: hedef kaldır → RET; adımlar yürür
+        ok 9 - hedef kaldır → RET; adımlar yürür
+          ---
+          duration_ms: 474.955114
+          type: 'test'
+          ...
+        1..9
+    ok 9 - iki fiş · L = D1 · kilit 31.12.2025
+      ---
+      duration_ms: 4946.898275
+      type: 'suite'
+      ...
+    # Subtest: iki fiş · L = F1 tarihi · kilit 01.01.2026
+        # Subtest: kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+        ok 1 - kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+          ---
+          duration_ms: 137.628467
+          type: 'test'
+          ...
+        # Subtest: Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+        ok 2 - Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+          ---
+          duration_ms: 893.895131
+          type: 'test'
+          ...
+        # Subtest: hedef 31.12.2025 → KABUL
+        ok 3 - hedef 31.12.2025 → KABUL
+          ---
+          duration_ms: 298.992045
+          type: 'test'
+          ...
+        # Subtest: hedef 31.10.2025 → RET; adımlar yürür
+        ok 4 - hedef 31.10.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 686.954011
+          type: 'test'
+          ...
+        # Subtest: hedef 30.12.2025 → RET; adımlar yürür
+        ok 5 - hedef 30.12.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 515.294472
+          type: 'test'
+          ...
+        # Subtest: hedef 30.10.2025 → RET; adımlar yürür
+        ok 6 - hedef 30.10.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 779.654624
+          type: 'test'
+          ...
+        # Subtest: hedef 01.01.2026 → KABUL
+        ok 7 - hedef 01.01.2026 → KABUL
+          ---
+          duration_ms: 301.144604
+          type: 'test'
+          ...
+        # Subtest: hedef 01.11.2025 → RET; adımlar yürür
+        ok 8 - hedef 01.11.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 548.574896
+          type: 'test'
+          ...
+        # Subtest: hedef kaldır → RET; adımlar yürür
+        ok 9 - hedef kaldır → RET; adımlar yürür
+          ---
+          duration_ms: 570.472961
+          type: 'test'
+          ...
+        1..9
+    ok 10 - iki fiş · L = F1 tarihi · kilit 01.01.2026
+      ---
+      duration_ms: 5616.636387
+      type: 'suite'
+      ...
+    # Subtest: iki fiş · L > D1 (S5) · kilit 31.03.2026
+        # Subtest: kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+        ok 1 - kart ve Kural Farkı ipucu: kart = Kilidi Kaldır'ın ret iletisi; en erken / dönem; ipucu sunucudan
+          ---
+          duration_ms: 165.390139
+          type: 'test'
+          ...
+        # Subtest: Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+        ok 2 - Kural Farkı ipucunun adımları API'den yürür: ilk kilit günü KABUL, her adım 200, sonunda fişin Ters Kaydet'i 200
+          ---
+          duration_ms: 889.949987
+          type: 'test'
+          ...
+        # Subtest: hedef 31.12.2025 → KABUL
+        ok 3 - hedef 31.12.2025 → KABUL
+          ---
+          duration_ms: 313.5375
+          type: 'test'
+          ...
+        # Subtest: hedef 31.10.2025 → RET; adımlar yürür
+        ok 4 - hedef 31.10.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 501.866101
+          type: 'test'
+          ...
+        # Subtest: hedef 30.12.2025 → RET; adımlar yürür
+        ok 5 - hedef 30.12.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 572.19419
+          type: 'test'
+          ...
+        # Subtest: hedef 30.10.2025 → RET; adımlar yürür
+        ok 6 - hedef 30.10.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 686.299072
+          type: 'test'
+          ...
+        # Subtest: hedef 01.01.2026 → KABUL
+        ok 7 - hedef 01.01.2026 → KABUL
+          ---
+          duration_ms: 307.945633
+          type: 'test'
+          ...
+        # Subtest: hedef 01.11.2025 → RET; adımlar yürür
+        ok 8 - hedef 01.11.2025 → RET; adımlar yürür
+          ---
+          duration_ms: 475.150008
+          type: 'test'
+          ...
+        # Subtest: hedef 30.03.2026 → KABUL
+        ok 9 - hedef 30.03.2026 → KABUL
+          ---
+          duration_ms: 301.380779
+          type: 'test'
+          ...
+# TABLO (TZ=UTC; 90 hücre):
+#   tek fiş · L < D · kart: en erken yok · ipucu yok (Ters Kaydet serbest)
+#   tek fiş · L < D · hedef 31.12.2025: KABUL · fark yok
+#   tek fiş · L < D · hedef 30.12.2025: KABUL · fark yok
+#   tek fiş · L < D · hedef 01.01.2026: KABUL · fark yok
+#   tek fiş · L < D · hedef 29.11.2025: RET (Fiş 2026-000001) · ters Fiş 2026-000001 200, hedef 29.11.2025 200 · fark {"500":1190000,"519":-2230000} → yeni fiş Fiş 2025-000001 2025-11-30 22300 TL → fark yok
+#   tek fiş · L < D · hedef kaldır: RET (Fiş 2026-000001) · ters Fiş 2026-000001 200, hedef kaldır 200 · fark yok
+#   tek fiş · L = D · kart: en erken yok · ipucu yok (Ters Kaydet serbest)
+#   tek fiş · L = D · hedef 31.12.2025: KABUL · fark yok
+#   tek fiş · L = D · hedef 30.12.2025: RET (Fiş 2026-000001) · ters Fiş 2026-000001 200, hedef 30.12.2025 200 · fark {"500":1190000,"519":-2230000} → yeni fiş Fiş 2025-000001 2025-12-31 22300 TL → fark yok
+#   tek fiş · L = D · hedef 01.01.2026: KABUL · fark yok
+#   tek fiş · L = D · hedef kaldır: RET (Fiş 2026-000001) · ters Fiş 2026-000001 200, hedef kaldır 200 · fark yok
+#   tek fiş · L = F1 tarihi · kart: en erken 31.12.2025 · ipucu Fiş 2026-000001 → kilit 31.12.2025 → ters Fiş 2026-000001
+#   tek fiş · L = F1 tarihi · ipucu Fiş 2026-000001: kilit 31.12.2025 200, ters Fiş 2026-000001 200
+#   tek fiş · L = F1 tarihi · hedef 31.12.2025: KABUL · fark yok
+#   tek fiş · L = F1 tarihi · hedef 30.12.2025: RET (Fiş 2026-000001) · kilit 31.12.2025 200, ters Fiş 2026-000001 200, hedef 30.12.2025 200 · fark {"500":1190000,"519":-2230000} → yeni fiş Fiş 2025-000001 2025-12-31 22300 TL → fark yok
+#   tek fiş · L = F1 tarihi · hedef 01.01.2026: KABUL · fark yok
+#   tek fiş · L = F1 tarihi · hedef kaldır: RET (Fiş 2026-000001) · kilit 31.12.2025 200, ters Fiş 2026-000001 200, hedef kaldır 200 · fark yok
+#   tek fiş · L > D · kart: en erken 31.12.2025 · ipucu Fiş 2026-000001 → kilit 31.12.2025 → ters Fiş 2026-000001
+#   tek fiş · L > D · ipucu Fiş 2026-000001: kilit 31.12.2025 200, ters Fiş 2026-000001 200
+#   tek fiş · L > D · hedef 31.12.2025: KABUL · fark yok
+#   tek fiş · L > D · hedef 30.12.2025: RET (Fiş 2026-000001) · kilit 31.12.2025 200, ters Fiş 2026-000001 200, hedef 30.12.2025 200 · fark {"500":1190000,"519":-2230000} → yeni fiş Fiş 2025-000001 2025-12-31 22300 TL → fark yok
+#   tek fiş · L > D · hedef 01.01.2026: KABUL · fark yok
+#   tek fiş · L > D · hedef 30.03.2026: KABUL · fark yok
+#   tek fiş · L > D · hedef kaldır: RET (Fiş 2026-000001) · kilit 31.12.2025 200, ters Fiş 2026-000001 200, hedef kaldır 200 · fark yok
+#   iki fiş · L < D2 (S6) · kart: en erken yok · ipucu yok (Ters Kaydet serbest)
+#   iki fiş · L < D2 (S6) · hedef 31.12.2025: KABUL · fark yok
+#   iki fiş · L < D2 (S6) · hedef 31.10.2025: KABUL · fark yok
+#   iki fiş · L < D2 (S6) · hedef 30.12.2025: KABUL · fark yok
+#   iki fiş · L < D2 (S6) · hedef 30.10.2025: KABUL · fark yok
+#   iki fiş · L < D2 (S6) · hedef 01.01.2026: KABUL · fark yok
+#   iki fiş · L < D2 (S6) · hedef 01.11.2025: KABUL · fark yok
+#   iki fiş · L < D2 (S6) · hedef 14.10.2025: RET (Fiş 2025-000001 + Fiş 2026-000001) · ters Fiş 2026-000001 200, ters Fiş 2025-000001 200, hedef 14.10.2025 200 · fark {"500":1300000,"519":-2340000} → yeni fiş Fiş 2025-000003 2025-10-15 23400 TL → fark yok
+#   iki fiş · L < D2 (S6) · hedef kaldır: RET (Fiş 2025-000001 + Fiş 2026-000001) · ters Fiş 2026-000001 200, ters Fiş 2025-000001 200, hedef kaldır 200 · fark yok
+#   iki fiş · L = D2 · kart: en erken yok · ipucu yok (Ters Kaydet serbest)
+#   iki fiş · L = D2 · hedef 31.12.2025: KABUL · fark yok
+#   iki fiş · L = D2 · hedef 31.10.2025: KABUL · fark yok
+#   iki fiş · L = D2 · hedef 30.12.2025: KABUL · fark yok
+#   iki fiş · L = D2 · hedef 30.10.2025: RET (Fiş 2025-000001 + Fiş 2026-000001) · ters Fiş 2026-000001 200, ters Fiş 2025-000001 200, hedef 30.10.2025 200 · fark {"500":1300000,"519":-2340000} → yeni fiş Fiş 2025-000003 2025-10-31 23400 TL → fark yok
+#   iki fiş · L = D2 · hedef 01.01.2026: KABUL · fark yok
+#   iki fiş · L = D2 · hedef 01.11.2025: KABUL · fark yok
+#   iki fiş · L = D2 · hedef kaldır: RET (Fiş 2025-000001 + Fiş 2026-000001) · ters Fiş 2026-000001 200, ters Fiş 2025-000001 200, hedef kaldır 200 · fark yok
+#   iki fiş · L = F2 tarihi · kart: en erken yok · ipucu Fiş 2025-000001 → ters Fiş 2026-000001 → kilit 31.10.2025 → ters Fiş 2025-000001
+#   iki fiş · L = F2 tarihi · ipucu Fiş 2025-000001: ters Fiş 2026-000001 200, kilit 31.10.2025 200, ters Fiş 2025-000001 200
+#   iki fiş · L = F2 tarihi · hedef 31.12.2025: KABUL · fark yok
+#   iki fiş · L = F2 tarihi · hedef 31.10.2025: RET (Fiş 2026-000001) · ters Fiş 2026-000001 200, hedef 31.10.2025 200 · fark {"500":1190000,"519":-2230000} → yeni fiş Fiş 2025-000002 2025-11-01 22300 TL → fark yok
+#   iki fiş · L = F2 tarihi · hedef 30.12.2025: KABUL · fark yok
+#   iki fiş · L = F2 tarihi · hedef 30.10.2025: RET (Fiş 2025-000001 + Fiş 2026-000001) · ters Fiş 2026-000001 200, kilit 31.10.2025 200, ters Fiş 2025-000001 200, hedef 30.10.2025 200 · fark {"500":1300000,"519":-2340000} → yeni fiş Fiş 2025-000003 2025-10-31 23400 TL → fark yok
+#   iki fiş · L = F2 tarihi · hedef 01.01.2026: KABUL · fark yok
+#   iki fiş · L = F2 tarihi · hedef 01.11.2025: KABUL · fark yok
+#   iki fiş · L = F2 tarihi · hedef kaldır: RET (Fiş 2025-000001 + Fiş 2026-000001) · ters Fiş 2026-000001 200, kilit 31.10.2025 200, ters Fiş 2025-000001 200, hedef kaldır 200 · fark yok
+#   iki fiş · D2 < L < D1 · kart: en erken yok · ipucu Fiş 2025-000001 → ters Fiş 2026-000001 → kilit 31.10.2025 → ters Fiş 2025-000001
+#   iki fiş · D2 < L < D1 · ipucu Fiş 2025-000001: ters Fiş 2026-000001 200, kilit 31.10.2025 200, ters Fiş 2025-000001 200
+#   iki fiş · D2 < L < D1 · hedef 31.12.2025: KABUL · fark yok
+#   iki fiş · D2 < L < D1 · hedef 31.10.2025: RET (Fiş 2026-000001) · ters Fiş 2026-000001 200, hedef 31.10.2025 200 · fark {"500":1190000,"519":-2230000} → yeni fiş Fiş 2025-000002 2025-11-01 22300 TL → fark yok
+#   iki fiş · D2 < L < D1 · hedef 30.12.2025: KABUL · fark yok
+#   iki fiş · D2 < L < D1 · hedef 30.10.2025: RET (Fiş 2025-000001 + Fiş 2026-000001) · ters Fiş 2026-000001 200, kilit 31.10.2025 200, ters Fiş 2025-000001 200, hedef 30.10.2025 200 · fark {"500":1300000,"519":-2340000} → yeni fiş Fiş 2025-000003 2025-10-31 23400 TL → fark yok
+#   iki fiş · D2 < L < D1 · hedef 01.01.2026: KABUL · fark yok
+#   iki fiş · D2 < L < D1 · hedef 01.11.2025: RET (Fiş 2026-000001) · ters Fiş 2026-000001 200, hedef 01.11.2025 200 · fark {"500":1190000,"519":-2230000} → yeni fiş Fiş 2025-000002 2025-11-02 22300 TL → fark yok
+#   iki fiş · D2 < L < D1 · hedef 29.11.2025: RET (Fiş 2026-000001) · ters Fiş 2026-000001 200, hedef 29.11.2025 200 · fark {"500":1190000,"519":-2230000} → yeni fiş Fiş 2025-000002 2025-11-30 22300 TL → fark yok
+#   iki fiş · D2 < L < D1 · hedef kaldır: RET (Fiş 2025-000001 + Fiş 2026-000001) · ters Fiş 2026-000001 200, kilit 31.10.2025 200, ters Fiş 2025-000001 200, hedef kaldır 200 · fark yok
+#   iki fiş · L = D1 · kart: en erken yok · ipucu Fiş 2025-000001 → ters Fiş 2026-000001 → kilit 31.10.2025 → ters Fiş 2025-000001
+#   iki fiş · L = D1 · ipucu Fiş 2025-000001: ters Fiş 2026-000001 200, kilit 31.10.2025 200, ters Fiş 2025-000001 200
+#   iki fiş · L = D1 · hedef 31.12.2025: KABUL · fark yok
+#   iki fiş · L = D1 · hedef 31.10.2025: RET (Fiş 2026-000001) · ters Fiş 2026-000001 200, hedef 31.10.2025 200 · fark {"500":1190000,"519":-2230000} → yeni fiş Fiş 2025-000002 2025-11-01 22300 TL → fark yok
+#   iki fiş · L = D1 · hedef 30.12.2025: RET (Fiş 2026-000001) · ters Fiş 2026-000001 200, hedef 30.12.2025 200 · fark {"500":1190000,"519":-2230000} → yeni fiş Fiş 2025-000002 2025-12-31 22300 TL → fark yok
+#   iki fiş · L = D1 · hedef 30.10.2025: RET (Fiş 2025-000001 + Fiş 2026-000001) · ters Fiş 2026-000001 200, kilit 31.10.2025 200, ters Fiş 2025-000001 200, hedef 30.10.2025 200 · fark {"500":1300000,"519":-2340000} → yeni fiş Fiş 2025-000003 2025-10-31 23400 TL → fark yok
+#   iki fiş · L = D1 · hedef 01.01.2026: KABUL · fark yok
+#   iki fiş · L = D1 · hedef 01.11.2025: RET (Fiş 2026-000001) · ters Fiş 2026-000001 200, hedef 01.11.2025 200 · fark {"500":1190000,"519":-2230000} → yeni fiş Fiş 2025-000002 2025-11-02 22300 TL → fark yok
+#   iki fiş · L = D1 · hedef kaldır: RET (Fiş 2025-000001 + Fiş 2026-000001) · ters Fiş 2026-000001 200, kilit 31.10.2025 200, ters Fiş 2025-000001 200, hedef kaldır 200 · fark yok
+#   iki fiş · L = F1 tarihi · kart: en erken 31.12.2025 · ipucu Fiş 2025-000001 → kilit 31.12.2025 → ters Fiş 2026-000001 → kilit 31.10.2025 → ters Fiş 2025-000001 | Fiş 2026-000001 → kilit 31.12.2025 → ters Fiş 2026-000001
+#   iki fiş · L = F1 tarihi · ipucu Fiş 2025-000001: kilit 31.12.2025 200, ters Fiş 2026-000001 200, kilit 31.10.2025 200, ters Fiş 2025-000001 200
+#   iki fiş · L = F1 tarihi · ipucu Fiş 2026-000001: kilit 31.12.2025 200, ters Fiş 2026-000001 200
+#   iki fiş · L = F1 tarihi · hedef 31.12.2025: KABUL · fark yok
+#   iki fiş · L = F1 tarihi · hedef 31.10.2025: RET (Fiş 2026-000001) · kilit 31.12.2025 200, ters Fiş 2026-000001 200, hedef 31.10.2025 200 · fark {"500":1190000,"519":-2230000} → yeni fiş Fiş 2025-000002 2025-11-01 22300 TL → fark yok
+#   iki fiş · L = F1 tarihi · hedef 30.12.2025: RET (Fiş 2026-000001) · kilit 31.12.2025 200, ters Fiş 2026-000001 200, hedef 30.12.2025 200 · fark {"500":1190000,"519":-2230000} → yeni fiş Fiş 2025-000002 2025-12-31 22300 TL → fark yok
+#   iki fiş · L = F1 tarihi · hedef 30.10.2025: RET (Fiş 2025-000001 + Fiş 2026-000001) · kilit 31.12.2025 200, ters Fiş 2026-000001 200, kilit 31.10.2025 200, ters Fiş 2025-000001 200, hedef 30.10.2025 200 · fark {"500":1300000,"519":-2340000} → yeni fiş Fiş 2025-000003 2025-10-31 23400 TL → fark yok
+#   iki fiş · L = F1 tarihi · hedef 01.01.2026: KABUL · fark yok
+#   iki fiş · L = F1 tarihi · hedef 01.11.2025: RET (Fiş 2026-000001) · kilit 31.12.2025 200, ters Fiş 2026-000001 200, hedef 01.11.2025 200 · fark {"500":1190000,"519":-2230000} → yeni fiş Fiş 2025-000002 2025-11-02 22300 TL → fark yok
+#   iki fiş · L = F1 tarihi · hedef kaldır: RET (Fiş 2025-000001 + Fiş 2026-000001) · kilit 31.12.2025 200, ters Fiş 2026-000001 200, kilit 31.10.2025 200, ters Fiş 2025-000001 200, hedef kaldır 200 · fark yok
+#   iki fiş · L > D1 (S5) · kart: en erken 31.12.2025 · ipucu Fiş 2025-000001 → kilit 31.12.2025 → ters Fiş 2026-000001 → kilit 31.10.2025 → ters Fiş 2025-000001 | Fiş 2026-000001 → kilit 31.12.2025 → ters Fiş 2026-000001
+#   iki fiş · L > D1 (S5) · ipucu Fiş 2025-000001: kilit 31.12.2025 200, ters Fiş 2026-000001 200, kilit 31.10.2025 200, ters Fiş 2025-000001 200
+#   iki fiş · L > D1 (S5) · ipucu Fiş 2026-000001: kilit 31.12.2025 200, ters Fiş 2026-000001 200
+#   iki fiş · L > D1 (S5) · hedef 31.12.2025: KABUL · fark yok
+#   iki fiş · L > D1 (S5) · hedef 31.10.2025: RET (Fiş 2026-000001) · kilit 31.12.2025 200, ters Fiş 2026-000001 200, hedef 31.10.2025 200 · fark {"500":1190000,"519":-2230000} → yeni fiş Fiş 2025-000002 2025-11-01 22300 TL → fark yok
+#   iki fiş · L > D1 (S5) · hedef 30.12.2025: RET (Fiş 2026-000001) · kilit 31.12.2025 200, ters Fiş 2026-000001 200, hedef 30.12.2025 200 · fark {"500":1190000,"519":-2230000} → yeni fiş Fiş 2025-000002 2025-12-31 22300 TL → fark yok
+#   iki fiş · L > D1 (S5) · hedef 30.10.2025: RET (Fiş 2025-000001 + Fiş 2026-000001) · kilit 31.12.2025 200, ters Fiş 2026-000001 200, kilit 31.10.2025 200, ters Fiş 2025-000001 200, hedef 30.10.2025 200 · fark {"500":1300000,"519":-2340000} → yeni fiş Fiş 2025-000003 2025-10-31 23400 TL → fark yok
+#   iki fiş · L > D1 (S5) · hedef 01.01.2026: KABUL · fark yok
+#   iki fiş · L > D1 (S5) · hedef 01.11.2025: RET (Fiş 2026-000001) · kilit 31.12.2025 200, ters Fiş 2026-000001 200, hedef 01.11.2025 200 · fark {"500":1190000,"519":-2230000} → yeni fiş Fiş 2025-000002 2025-11-02 22300 TL → fark yok
+#   iki fiş · L > D1 (S5) · hedef 30.03.2026: KABUL · fark yok
+#   iki fiş · L > D1 (S5) · hedef kaldır: RET (Fiş 2025-000001 + Fiş 2026-000001) · kilit 31.12.2025 200, ters Fiş 2026-000001 200, kilit 31.10.2025 200, ters Fiş 2025-000001 200, hedef kaldır 200 · fark yok
+        # Subtest: hedef kaldır → RET; adımlar yürür
+        ok 10 - hedef kaldır → RET; adımlar yürür
+          ---
+          duration_ms: 526.477589
+          type: 'test'
+          ...
+        1..10
+    ok 11 - iki fiş · L > D1 (S5) · kilit 31.03.2026
+      ---
+      duration_ms: 5570.853601
+      type: 'suite'
+      ...
+    1..11
+ok 1 - KİLİT TUR 4b-1 — tek tablo: kilit yerleri × fiş kümeleri × hedefler (2.5.1'in gerçek koduyla üretilmiş veri)
+  ---
+  duration_ms: 44852.995162
+  type: 'suite'
+  ...
+1..1
+# tests 92
+# suites 12
+# pass 92
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 45294.547492

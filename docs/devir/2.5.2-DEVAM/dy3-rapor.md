@@ -135,3 +135,14 @@ Kanıt `docs/kanit/2026-12-04/dy3-d4a10/tam/` (kanit.mjs `dy3-tam-pNN.*`, parça
 | 08 | 74 | 15:06:27 | 446 | 565 | 565 | 0 | 0 | 0 | 0 |
 | 09 | 74 | 15:13:56 | 341 | 601 | 601 | 0 | 0 | 0 | 0 |
 | TOPLAM | 796 | | | 7160 | 7160 | 0 | 0 | 0 | |
+Sonuç: 796 dosya, **7.160 / 7.160 GEÇTİ**, 0 kırmızı, 0 iptal, 0 atlanan (TAP `# SKIP` satırı da 0); her parça çıkış 0. Kırmızı olmadığı için (b) çalışma dalı karşılaştırması ve (c) iki kez yeniden koşu GEREKMEDİ; `/dev/shm/dy3-cal` kurulmadı.
+TUR 10 ile fark (§13: 792 dosya, 7.045 test) TAM açıklandı (`tam/sayim/` — dosya başına ayrı koşu, UTC):
+| değişiklik (`git diff t252-d4a10-uc HEAD -- test`) | dosya | TUR 10 ucu | birleşim |
+|---|---|---|---|
+| YENİ `test/bkt2-canli-imlec-252.test.mjs` | +1 | — | 3 |
+| YENİ `test/bkt2-grup-tahsilat-acilis-252.test.mjs` | +1 | — | 8 |
+| YENİ `test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs` | +1 | — | 12 |
+| YENİ `test/kilit4b1-tablo-252.test.mjs` | +1 | — | 92 |
+| DEĞİŞEN `kilit4a-s-kldk-1-252` / `mi2-grup-ozeti-251` / `mi2d-grup-raporu-252` | 0 | 3 / 14 / 19 | 3 / 14 / 19 (sayı aynı) |
+| toplam | 792 → 796 | 7.045 | 7.045 + 115 = **7.160** (AYNI) |
+Silinen test dosyası yok. Uyarlanan iki test (`devir-d3-ileti-tum`, `devir-d3-ileti`) ve TUR 10'un taban kırmızısı `devir-d4a4-kapi` tam testte de YEŞİL (İş 1 (c) ile aynı).

@@ -1,0 +1,10 @@
+u10 test/kilit4a-s-kldk-1-252.test.mjs # tests 3 # pass 3 # fail 0 
+u10 test/mi2-grup-ozeti-251.test.mjs # tests 14 # pass 14 # fail 0 
+u10 test/mi2d-grup-raporu-252.test.mjs # tests 19 # pass 19 # fail 0 
+sin test/kilit4a-s-kldk-1-252.test.mjs # tests 3 # pass 3 # fail 0 
+sin test/mi2-grup-ozeti-251.test.mjs # tests 14 # pass 14 # fail 0 
+sin test/mi2d-grup-raporu-252.test.mjs # tests 19 # pass 19 # fail 0 
+sin test/bkt2-canli-imlec-252.test.mjs # tests 3 # pass 3 # fail 0 
+sin test/bkt2-grup-tahsilat-acilis-252.test.mjs # tests 8 # pass 8 # fail 0 
+sin test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs # tests 12 # pass 12 # fail 0 
+sin test/kilit4b1-tablo-252.test.mjs # tests 92 # pass 92 # fail 0 
