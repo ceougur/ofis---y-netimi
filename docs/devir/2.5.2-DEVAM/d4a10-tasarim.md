@@ -33,9 +33,11 @@ TASARIM (kararlar BM-D4A9-4 (2) ve (3) AYNEN):
 ## §4 İş 4 — KDV durdurmasının yıl kapsamı (S-D4A8-2 = B)
 Ön denetimin KDV maddesi devredilen yılın aylarıyla sınırlanır; önceki yılların mahsupsuz ayları UYARI ('Önceki Yıl KDV Mahsubu Yapılmamış') — ayrıntı kodlandıkça.
 
-## §5 İş 5 — v2.5.1 zinciri planı
-TUR 6 fikstürü (`test/fixtures/d4a6-v251/uret.mjs.txt`) `git worktree add --detach /dev/shm/d4a10-v251 v2.5.1` kopyasında iki şirket × 14 ay (Kasım 2025 – Aralık 2026) — ayrıntı ve
-tohum İş 5 başlarken.
+## §5 İş 5 — v2.5.1 zinciri (yapıldığı gibi)
+Yeni üretici `test/fixtures/d4a10-v251/uret.mjs.txt` (TUR 6 fikstürünün yerine — 7a kartı, iki yıllı KDV durumu ve şüpheli / POS / evrak kalemleri gerektiği için): v2.5.1'in gerçek kodunda
+(`git worktree add --detach /dev/shm/d4a10-v251 v2.5.1`) iki şirket × 24 ay (Ocak 2025 – Aralık 2026 + Ocak 2027 satırları), tohum 2510. Zincir `zincir.mjs.txt`: devirsiz ve devirli kopya,
+göç, Mutabakat, 001 ön izlemesi (KDV durdur / uyar), Aralık mahsubu, her şirkette kuru koşu + takaslı devir + yeniden başlatma, öbür şirketin veri özeti, devirli = devirsiz (okumalar +
+Hesap Mizanı bakiye denklemleri). Sonuç rapor §4.6.
 
 ## §6 Nasıl bozulur (İş 1 için)
 | # | bozma | beklenen | test |
