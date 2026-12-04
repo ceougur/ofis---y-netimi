@@ -251,3 +251,20 @@ veride Aralık maddesi görünmüyor; DOĞRULANMADI: neden boş. Devirsiz yevmiy
 | M8 Excel açılışı Kayıt Tarihi'nde (yarım A) | S-SUR7-2 bekçisi | lib/accounts.mjs | devir-d4a9-sur7 | 1 / 3 | 1 / 3 | "Tahsilat raporları YÜKLEME GÜNÜNDE (A — değişmez): … Aralık 4.000,00, Haziran yok" |
 Sonuç: 8 / 8 yakalandı, iki TZ. M2 / M3'ün dişi KG-17 testinin kendi denetimi DEĞİL, devrin değişmez denetimi (kurulum aşamasında) — test yeşil yola ancak devir tutarsa
 giriyor; yine de M2 / M3 bozulmuş KG-17'yle devir uygulanamıyor (program bozuk defteri yeni yıla yazmıyor). Sayı doğrulaması (M1) testin kendi denetiminden.
+
+## 14a. KÂHİN (İş 8; kâhin DEĞİŞMEDİ, model dosyaları okunmadı; ham `docs/kanit/2026-12-04/d4a9-kahin/`)
+Taban = TUR 8'in 'yeni' koşusu (ürün kodu = t252-d4a9-taban'ın server/ + test/bagimsiz'i). Komutlar CI adımlarıyla aynı (`betik-kahin9.sh.txt`); karşılaştırma `betik-cmp-kahin9.py.txt` +
+`betik-cmp-kahin9-ek.py.txt` (sıralı konsol, ozet.json yaprak farkı).
+| koşu | taban (TUR 8) | bu tur | fark |
+|---|---|---|---|
+| `npm run test:kahin-cari` UTC | 29.333 / 29.333 | 29.333 / 29.333 GEÇTİ | konsol yalnız kanıt adı satırı |
+| `npm run test:kahin-cari` İstanbul | 29.333 / 29.333 | 29.333 / 29.333 GEÇTİ | aynı |
+| `npm run test:kahin-defter` UTC / İstanbul | 187 / 187 | 187 / 187 GEÇTİ (0 fark, 0 yakalanmayan mutasyon) | aynı |
+| muhasebe sürücüsü (iki TZ tek koşu) | 19.310 / 19.924 · 170 başarısız · 444 atlanan | 19.310 / 19.924 · 170 başarısız · 444 atlanan (çıkış 1 — taban gibi) | `ozet.say` BİREBİR (AYNI 18.836 · U 474 · P 24 · K 90 · R 24 · SINIFLANMADI 8 · ÖLÇÜLEMEDİ 422 · SUSMA 22) |
+Sürücünün 171 fark.json'undan (her TZ) 169'u bayt bayt aynı; 2'si (`s04-gider-yansitma-stopaj-devir`, `s130-kd-esmm-defter-turu-devir` — iki TZ) yalnız KDV durdurma iletisinin İş 4 metni:
+`git/ekran` "Vergi › KDV Mahsup Fişi" → "Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur" ve 'ne yapmalı' cümlesi (BEKLENEN). Konsol sıralı karşılaştırmada fark: bu iki ileti + ölçüm satırı.
+MUHASEBE SÜRÜCÜSÜ RED / ÖLÇÜLEMEDİ: yeni red YOK, ÖLÇÜLEMEDİ 422 = taban (yeni ölçülemeyen YOK). ozet.json'un `sonuclar[*].olcum` alanları (istek sayısı ±1–18, en ağır istekler, olay döngüsü)
+farklı: sürücü 07:01–07:17 UTC'de 1 dk yük 4–7 iken koştu (başka ajanların yükü) — bütün istekler 2–6 kat yavaş (POST invoices toplam 8.770 → 51.973 ms, GET ledger 11.509 → 28.055 ms);
+istek sayısı farkı iş durumu yoklaması (taban da TZ'ler arasında 4.630 / 4.629 gibi oynuyor). Hız kanıtı bu değil, §8 (kilitli, yük ≤ 2).
+DİKKAT: sürücünün iki devir senaryosu ön denetimde (KDV) durduğu için sürücü KG-17'nin yeni yıl yevmiyesini GÖRMÜYOR — KG-17'nin bağımsız kanıtı yalnız elle yazılmış küçük senaryo
+(test, §4) + 100 bin (Mutabakat 92 / 92, §8). Devir kâhininin (D0) KG-17 beklentisi bu turda koşulmadı → kâhinin sonraki bakımına (§16).
