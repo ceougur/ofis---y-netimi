@@ -17,3 +17,13 @@
 [10:43:05] basla dy2-sin-komsu122-europe-istanbul TZ=Europe/Istanbul kopya=/dev/shm/dy2-sin yuk=2.15 3.76 4.29 bellek=7G
 [10:48:39] basla dy2-surucu-yeni TZ=UTC kopya=/dev/shm/dy2-sin yuk=2.54 2.92 3.73 bellek=7G
 [10:58:47] bitti dy2-sin-komsu122-europe-istanbul cikis=0
+[11:00:13] bitti dy2-surucu-yeni cikis=1
+[11:00:17] basla dy2-tam-p1 TZ=UTC kopya=/dev/shm/dy2-sin yuk=3.73 4.03 4.03 bellek=9G
+[11:00:32] bitti dy2-tam-p1 cikis=143
+[11:00:35] dy2-tam-p1 ilk başlatma 4 sn sonra DY2 tarafından durduruldu (arka plan 2 saat sınırı; ayrık süreçle yeniden başlatıldı) — sonuç sayılmaz
+[11:00:39] basla dy2-tam-p1 TZ=UTC kopya=/dev/shm/dy2-sin yuk=2.98 3.83 3.96 bellek=9G
+[11:01:06] basla dy2-kahin-defter-utc TZ=UTC kopya=/dev/shm/dy2-sin yuk=2.65 3.68 3.91 bellek=9G
+[11:01:11] bitti dy2-kahin-defter-utc cikis=0
+[11:01:11] basla dy2-kahin-defter-europe-istanbul TZ=Europe/Istanbul kopya=/dev/shm/dy2-sin yuk=2.67 3.67 3.91 bellek=9G
+[11:01:15] bitti dy2-kahin-defter-europe-istanbul cikis=0
+[11:01:25] basla dy2-kahin-cari-utc TZ=UTC kopya=/dev/shm/dy2-sin yuk=2.59 3.61 3.88 bellek=9G

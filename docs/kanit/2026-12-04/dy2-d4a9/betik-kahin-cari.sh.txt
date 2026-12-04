@@ -1,0 +1,10 @@
+#!/bin/bash
+# DY2 — iş 3 kâhin cari (CI adımıyla aynı: npm run test:kahin-cari), sınama ağacında, verilen TZ'lerde sırayla; her biri ayrı kanit.mjs kaydı + biter bitmez commit + yedek dalı.
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/dy2
+for z in "$@"; do n=$(echo $z | tr / - | tr A-Z a-z)
+  echo "=== cari $z başla $(date -u +%H:%M:%S) yük $(cut -d' ' -f1-3 /proc/loadavg)"
+  bash $S/betik/kos.sh /dev/shm/dy2-sin $z dy2-kahin-cari-$n 3000 npm run test:kahin-cari > $S/kahin-cari-$n.out 2>&1
+  c=$?
+  echo "=== cari $z çıkış $c bitiş $(date -u +%H:%M:%S)"
+  bash $S/betik/gonder.sh "2.5.2 DY2: Kanıt: kâhin cari $z (çıkış $c)"
+done

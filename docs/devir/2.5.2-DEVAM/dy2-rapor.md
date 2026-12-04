@@ -32,3 +32,22 @@ Tarama iki katlı:
 |---|---|---|---|---|
 | §3 komşu koşusu (7 dosya: `devir-d4a9-kdv-ileti`, `devir-d4a8-kdv-mahsup`, `devir-d3-plan`, `devir-d3-ileti`, `devir-d3-ileti-tum`, `devir-d3-uc`, `devir-d3-uzman`) — kayıt `dy2-sin-komsu67-*` | 67 / 67 · 67 / 67 | 67 / 67 (çıkış 0; 0 iptal, 0 atlanan) | 67 / 67 (çıkış 0) | AYNI |
 | uzaklık 1–2 (122 dosya, `komsu-s12.txt`; `devir-d4a4-kapi` ve general-ledger'ı doğrudan içe aktaran 25 test dahil) — kayıt `dy2-sin-komsu122-*` | (raporda bu küme yok) | 1.173 / 1.173 (çıkış 0; fail 0, cancelled 0, skipped 0, todo 0; 10:26 → 10:43) | 1.173 / 1.173 (çıkış 0; fail 0, cancelled 0, skipped 0, todo 0; 10:43 → 10:58) | YEŞİL (raporda karşılığı yok; TUR 9'un iddiasıyla ÇELİŞEN sonuç YOK) |
+
+## 3. KÂHİN (iş 3) — sınama ağacı, iki TZ, CI adımlarıyla aynı komut
+| koşu | raporda (§14a) | DY2 UTC | DY2 İstanbul | süre (kanit `sure_sn`) | sonuç |
+|---|---|---|---|---|---|
+| `npm run test:kahin-defter` — kayıt `dy2-kahin-defter-utc` / `-europe-istanbul` | 187 / 187 (0 fark, 0 yakalanmayan mutasyon) | 187 / 187, çıkış 0 — "ÖZET: 187 denetim, 0 fark, 0 atlanan olay, 0 reddedilen olay, 0 yakalanmayan mutasyon." | AYNI (aynı ÖZET satırı) | ~10 sn | AYNI |
+| `npm run test:kahin-cari` — kayıt `dy2-kahin-cari-utc` / `-europe-istanbul` | 29.333 / 29.333 | SÜRÜYOR | SÜRÜYOR | — | — |
+
+## 4. MUHASEBE SÜRÜCÜSÜ (iş 4) — devir senaryoları dahil; sürücü iki TZ'yi kendi içinde koşar
+TABAN = `/dev/shm/dy2-t8` = 0bac24b4c + `t252-d4a8-uc` (birleşim çakışmasız; seyrek: server, client, test, tools, docs/kilavuz, .claude, package*.json — bellek için; sürücü başka klasör okumadı, hata yok). Taban ↔ sınama ağacı ürün kodu farkı YALNIZ TUR 9'un beş dosyası (`server`, `client`, `test/bagimsiz`, `tools`, `package.json` ad farkı denetlendi). DY1'in ağacına dokunulmadı.
+Komut (TUR 9 `betik-kahin9.sh` 'surucu' ile aynı): `node test/bagimsiz/muhasebe-surucu/kos.mjs --program <kopya> --cikti <klasör>`; sarıcı `betik-surucu.sh.txt`; karşılaştırma `betik-surucu-cmp.py.txt` → `surucu-karsilastirma.txt`; özetler `surucu-taban-ozet.json`, `surucu-yeni-ozet.json`.
+
+| ölçü | raporda (taban · bu tur) | DY2 taban (`dy2-surucu-taban`, 10:27 → 10:40) | DY2 yeni (`dy2-surucu-yeni`, 10:48 → 11:00) | sonuç |
+|---|---|---|---|---|
+| node:test sayıları | 19.310 / 19.924 · 170 başarısız · 444 atlanan (çıkış 1) — ikisi aynı | 19.310 / 19.924, 170 başarısız, 0 iptal, 444 atlanan, çıkış 1 | 19.310 / 19.924, 170 başarısız, 0 iptal, 444 atlanan, çıkış 1 | AYNI |
+| `ozet.say` | AYNI 18.836 · U 474 · P 24 · K 90 · R 24 · SINIFLANMADI 8 · ÖLÇÜLEMEDİ 422 · SUSMA 22 (BİREBİR) | aynı sekiz sayı | aynı sekiz sayı (taban = yeni) | AYNI |
+| fark.json (her TZ) | 171; 169 bayt bayt aynı; 2 farklı | UTC 171 · İstanbul 171 | UTC 171 · İstanbul 171; yalnız birinde olan YOK; 169 bayt aynı, 2 farklı (iki TZ) | AYNI |
+| farklı iki dosya | `s04-gider-yansitma-stopaj-devir`, `s130-kd-esmm-defter-turu-devir` — yalnız KDV durdurma iletisinin yeni metni | — | aynı iki dosya, her birinde 4 farklı yaprak, HEPSİ `on_denetim/durdurur[0]` (`devir` ve `devir@sadece_bakiye`): gidilecek ekran "Vergi › KDV Mahsup Fişi" → "Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur" ve `metin`'in 'Yapılacak' cümlesindeki yer ("KDV Mahsubu'ndan" → "Raporlar › KDV Özeti › KDV Mahsup Fi…") | AYNI |
+
+Not: TUR 9 raporu sürücünün iki devir senaryosunun KDV ön denetiminde durduğunu ve KG-17'nin yeni yıl yevmiyesini sürücünün GÖRMEDİĞİNİ yazıyor — DY2 çıktısı da bunu doğruluyor (farklı yaprakların hepsi ön denetim iletisi; yeni yıla geçilmediği için yeni yıl defterinden fark yok). Sürücü KG-17'nin bağımsız kanıtı DEĞİL (raporla AYNI tespit).

@@ -1,0 +1,27 @@
+# DY2 — sürücü karşılaştırması (TUR 9 betik-cmp-kahin9.py yöntemi): taban = /dev/shm/dy2-t8 koşusu, yeni = /dev/shm/dy2-sin koşusu (ikisi de DY2'nin).
+# Kullanım: python3 -I surucu-cmp.py <taban klasörü> <yeni klasörü>
+import json, os, sys, filecmp
+A, B = sys.argv[1], sys.argv[2]
+for tz in ("UTC", "Europe-Istanbul"):
+    a, b = os.path.join(A, tz), os.path.join(B, tz)
+    fa = sorted(f for f in os.listdir(a) if f.endswith(".fark.json"))
+    fb = sorted(f for f in os.listdir(b) if f.endswith(".fark.json"))
+    farkli = [f for f in fa if f in fb and not filecmp.cmp(os.path.join(a, f), os.path.join(b, f), shallow=False)]
+    print(f"{tz}: fark.json taban {len(fa)} yeni {len(fb)} · yalnız tabanda {sorted(set(fa)-set(fb))} · yalnız yenide {sorted(set(fb)-set(fa))} · bayt aynı {len([f for f in fa if f in fb]) - len(farkli)} · bayt farklı {len(farkli)} {farkli}")
+    for f in farkli:
+        ja, jb = json.load(open(os.path.join(a, f))), json.load(open(os.path.join(b, f)))
+        sa, sb = json.dumps(ja, ensure_ascii=False, sort_keys=True), json.dumps(jb, ensure_ascii=False, sort_keys=True)
+        # farklı yaprakları dök
+        def yap(x, p=""):
+            if isinstance(x, dict):
+                for k, v in x.items(): yield from yap(v, f"{p}/{k}")
+            elif isinstance(x, list):
+                for i, v in enumerate(x): yield from yap(v, f"{p}[{i}]")
+            else: yield p, x
+        da, db = dict(yap(ja)), dict(yap(jb))
+        fk = [k for k in sorted(set(da) | set(db)) if da.get(k) != db.get(k)]
+        print(f"  {f}: farklı yaprak {len(fk)}")
+        for k in fk[:12]:
+            print(f"    {k}\n      taban: {str(da.get(k))[:300]}\n      yeni : {str(db.get(k))[:300]}")
+oa, ob = json.load(open(os.path.join(A, "ozet.json"))), json.load(open(os.path.join(B, "ozet.json")))
+print(f"ozet.say taban {oa.get('say')}\nozet.say yeni  {ob.get('say')}\nAYNI: {oa.get('say') == ob.get('say')}")

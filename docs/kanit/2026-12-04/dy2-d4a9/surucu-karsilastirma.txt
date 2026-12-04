@@ -1,0 +1,57 @@
+UTC: fark.json taban 171 yeni 171 · yalnız tabanda [] · yalnız yenide [] · bayt aynı 169 · bayt farklı 2 ['s04-gider-yansitma-stopaj-devir.fark.json', 's130-kd-esmm-defter-turu-devir.fark.json']
+  s04-gider-yansitma-stopaj-devir.fark.json: farklı yaprak 4
+    /raporlar/devir/on_denetim/durdurur[0]/git/ekran
+      taban: Vergi › KDV Mahsup Fişi
+      yeni : Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur
+    /raporlar/devir/on_denetim/durdurur[0]/metin
+      taban: Mayıs 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 0,00 TL, İndirilecek KDV 800,00 TL). Devredilen yılın günleri yeni yıl dosyasında kapalıdır; mahsup fişi devirden sonra yazılamaz ve devreden KDV yeni yıla geçmez, bu yüzden devir duruyor. Yapılacak: Devirden önce KDV Mahsubu'ndan Mayıs 2026'yı mahsu
+      yeni : Mayıs 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 0,00 TL, İndirilecek KDV 800,00 TL). Devredilen yılın günleri yeni yıl dosyasında kapalıdır; mahsup fişi devirden sonra yazılamaz ve devreden KDV yeni yıla geçmez, bu yüzden devir duruyor. Yapılacak: Devirden önce Raporlar › KDV Özeti › KDV Mahsup Fi
+    /raporlar/devir@sadece_bakiye/on_denetim/durdurur[0]/git/ekran
+      taban: Vergi › KDV Mahsup Fişi
+      yeni : Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur
+    /raporlar/devir@sadece_bakiye/on_denetim/durdurur[0]/metin
+      taban: Mayıs 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 0,00 TL, İndirilecek KDV 800,00 TL). Devredilen yılın günleri yeni yıl dosyasında kapalıdır; mahsup fişi devirden sonra yazılamaz ve devreden KDV yeni yıla geçmez, bu yüzden devir duruyor. Yapılacak: Devirden önce KDV Mahsubu'ndan Mayıs 2026'yı mahsu
+      yeni : Mayıs 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 0,00 TL, İndirilecek KDV 800,00 TL). Devredilen yılın günleri yeni yıl dosyasında kapalıdır; mahsup fişi devirden sonra yazılamaz ve devreden KDV yeni yıla geçmez, bu yüzden devir duruyor. Yapılacak: Devirden önce Raporlar › KDV Özeti › KDV Mahsup Fi
+  s130-kd-esmm-defter-turu-devir.fark.json: farklı yaprak 4
+    /raporlar/devir/on_denetim/durdurur[0]/git/ekran
+      taban: Vergi › KDV Mahsup Fişi
+      yeni : Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur
+    /raporlar/devir/on_denetim/durdurur[0]/metin
+      taban: Kasım 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 2.000,00 TL, İndirilecek KDV 600,00 TL). Devredilen yılın günleri yeni yıl dosyasında kapalıdır; mahsup fişi devirden sonra yazılamaz ve devreden KDV yeni yıla geçmez, bu yüzden devir duruyor. Yapılacak: Devirden önce KDV Mahsubu'ndan Kasım 2026'yı m
+      yeni : Kasım 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 2.000,00 TL, İndirilecek KDV 600,00 TL). Devredilen yılın günleri yeni yıl dosyasında kapalıdır; mahsup fişi devirden sonra yazılamaz ve devreden KDV yeni yıla geçmez, bu yüzden devir duruyor. Yapılacak: Devirden önce Raporlar › KDV Özeti › KDV Mahsu
+    /raporlar/devir@sadece_bakiye/on_denetim/durdurur[0]/git/ekran
+      taban: Vergi › KDV Mahsup Fişi
+      yeni : Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur
+    /raporlar/devir@sadece_bakiye/on_denetim/durdurur[0]/metin
+      taban: Kasım 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 2.000,00 TL, İndirilecek KDV 600,00 TL). Devredilen yılın günleri yeni yıl dosyasında kapalıdır; mahsup fişi devirden sonra yazılamaz ve devreden KDV yeni yıla geçmez, bu yüzden devir duruyor. Yapılacak: Devirden önce KDV Mahsubu'ndan Kasım 2026'yı m
+      yeni : Kasım 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 2.000,00 TL, İndirilecek KDV 600,00 TL). Devredilen yılın günleri yeni yıl dosyasında kapalıdır; mahsup fişi devirden sonra yazılamaz ve devreden KDV yeni yıla geçmez, bu yüzden devir duruyor. Yapılacak: Devirden önce Raporlar › KDV Özeti › KDV Mahsu
+Europe-Istanbul: fark.json taban 171 yeni 171 · yalnız tabanda [] · yalnız yenide [] · bayt aynı 169 · bayt farklı 2 ['s04-gider-yansitma-stopaj-devir.fark.json', 's130-kd-esmm-defter-turu-devir.fark.json']
+  s04-gider-yansitma-stopaj-devir.fark.json: farklı yaprak 4
+    /raporlar/devir/on_denetim/durdurur[0]/git/ekran
+      taban: Vergi › KDV Mahsup Fişi
+      yeni : Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur
+    /raporlar/devir/on_denetim/durdurur[0]/metin
+      taban: Mayıs 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 0,00 TL, İndirilecek KDV 800,00 TL). Devredilen yılın günleri yeni yıl dosyasında kapalıdır; mahsup fişi devirden sonra yazılamaz ve devreden KDV yeni yıla geçmez, bu yüzden devir duruyor. Yapılacak: Devirden önce KDV Mahsubu'ndan Mayıs 2026'yı mahsu
+      yeni : Mayıs 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 0,00 TL, İndirilecek KDV 800,00 TL). Devredilen yılın günleri yeni yıl dosyasında kapalıdır; mahsup fişi devirden sonra yazılamaz ve devreden KDV yeni yıla geçmez, bu yüzden devir duruyor. Yapılacak: Devirden önce Raporlar › KDV Özeti › KDV Mahsup Fi
+    /raporlar/devir@sadece_bakiye/on_denetim/durdurur[0]/git/ekran
+      taban: Vergi › KDV Mahsup Fişi
+      yeni : Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur
+    /raporlar/devir@sadece_bakiye/on_denetim/durdurur[0]/metin
+      taban: Mayıs 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 0,00 TL, İndirilecek KDV 800,00 TL). Devredilen yılın günleri yeni yıl dosyasında kapalıdır; mahsup fişi devirden sonra yazılamaz ve devreden KDV yeni yıla geçmez, bu yüzden devir duruyor. Yapılacak: Devirden önce KDV Mahsubu'ndan Mayıs 2026'yı mahsu
+      yeni : Mayıs 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 0,00 TL, İndirilecek KDV 800,00 TL). Devredilen yılın günleri yeni yıl dosyasında kapalıdır; mahsup fişi devirden sonra yazılamaz ve devreden KDV yeni yıla geçmez, bu yüzden devir duruyor. Yapılacak: Devirden önce Raporlar › KDV Özeti › KDV Mahsup Fi
+  s130-kd-esmm-defter-turu-devir.fark.json: farklı yaprak 4
+    /raporlar/devir/on_denetim/durdurur[0]/git/ekran
+      taban: Vergi › KDV Mahsup Fişi
+      yeni : Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur
+    /raporlar/devir/on_denetim/durdurur[0]/metin
+      taban: Kasım 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 2.000,00 TL, İndirilecek KDV 600,00 TL). Devredilen yılın günleri yeni yıl dosyasında kapalıdır; mahsup fişi devirden sonra yazılamaz ve devreden KDV yeni yıla geçmez, bu yüzden devir duruyor. Yapılacak: Devirden önce KDV Mahsubu'ndan Kasım 2026'yı m
+      yeni : Kasım 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 2.000,00 TL, İndirilecek KDV 600,00 TL). Devredilen yılın günleri yeni yıl dosyasında kapalıdır; mahsup fişi devirden sonra yazılamaz ve devreden KDV yeni yıla geçmez, bu yüzden devir duruyor. Yapılacak: Devirden önce Raporlar › KDV Özeti › KDV Mahsu
+    /raporlar/devir@sadece_bakiye/on_denetim/durdurur[0]/git/ekran
+      taban: Vergi › KDV Mahsup Fişi
+      yeni : Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur
+    /raporlar/devir@sadece_bakiye/on_denetim/durdurur[0]/metin
+      taban: Kasım 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 2.000,00 TL, İndirilecek KDV 600,00 TL). Devredilen yılın günleri yeni yıl dosyasında kapalıdır; mahsup fişi devirden sonra yazılamaz ve devreden KDV yeni yıla geçmez, bu yüzden devir duruyor. Yapılacak: Devirden önce KDV Mahsubu'ndan Kasım 2026'yı m
+      yeni : Kasım 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 2.000,00 TL, İndirilecek KDV 600,00 TL). Devredilen yılın günleri yeni yıl dosyasında kapalıdır; mahsup fişi devirden sonra yazılamaz ve devreden KDV yeni yıla geçmez, bu yüzden devir duruyor. Yapılacak: Devirden önce Raporlar › KDV Özeti › KDV Mahsu
+ozet.say taban {'AYNI': 18836, 'U': 474, 'P': 24, 'K': 90, 'R': 24, 'SINIFLANMADI': 8, 'OLCULEMEDI': 422, 'SUSMA': 22}
+ozet.say yeni  {'AYNI': 18836, 'U': 474, 'P': 24, 'K': 90, 'R': 24, 'SINIFLANMADI': 8, 'OLCULEMEDI': 422, 'SUSMA': 22}
+AYNI: True

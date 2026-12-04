@@ -1,0 +1,18 @@
+#!/bin/bash
+# DY2 — iş 6 TAM npm test (TUR 9 betik-tam9b.sh düzeni): package.json "test" kümesi = test/**/*.test.mjs (792 dosya; LC_ALL=C sıralı tam-liste.txt), DÖRT parça,
+# --test-concurrency=1, UTC, TAM (seyrek olmayan) sınama ağacı /dev/shm/dy2-sin. Parça sınırı 5400 sn (TUR 9 parçaları test süresi 1.348–1.460 sn, yük altında duvar 70 dk; ders 55).
+# Her parça biter bitmez kanıt commit + yedek dalı (gonder.sh). Kullanım: bash tam.sh 1 2 3 4
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/dy2
+mapfile -t ALL < $S/tam-liste.txt
+n=${#ALL[@]}; q=$(( (n + 3) / 4 ))
+mkdir -p $S/tam
+for k in "$@"; do
+  F=("${ALL[@]:$(( (k - 1) * q )):$q}")
+  printf '%s\n' "${F[@]}" > $S/tam/tam-parca-$k.txt
+  echo "=== parça $k (${#F[@]} dosya) başla $(date -u +%H:%M:%S) yük $(cut -d' ' -f1-3 /proc/loadavg)"
+  bash $S/betik/kos.sh /dev/shm/dy2-sin UTC dy2-tam-p$k 5400 node --disable-warning=ExperimentalWarning --test --test-concurrency=1 "${F[@]}" > $S/tam/tam-$k.txt 2>&1
+  c=$?
+  echo "=== parça $k çıkış $c bitiş $(date -u +%H:%M:%S)"
+  mkdir -p /dev/shm/dy2-sin/docs/kanit/2026-12-04/dy2-d4a9/tam && cp $S/tam/tam-parca-$k.txt /dev/shm/dy2-sin/docs/kanit/2026-12-04/dy2-d4a9/tam/
+  bash $S/betik/gonder.sh "2.5.2 DY2: Kanıt: tam npm test parça $k / 4 (çıkış $c)"
+done
