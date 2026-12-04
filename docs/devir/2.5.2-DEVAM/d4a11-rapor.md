@@ -1,7 +1,7 @@
 # 2.5.2 D4a TUR 11 — RAPOR (taslak adım adım; son ileti bu dosyanın son hâlidir)
 
-SÜREN KOŞU (15:20 UTC): İş 9 tam `npm test` dört parça (`betik/tam11.sh`, TAM kopya `/dev/shm/d4a11-tam` = a8e147c23, UTC). Bitenler: İş 6 kâhin, İş 7 hız, İş 8 mutasyon.
-Sonra: kuru birleşim son uçla, kanıt kopyası, temizlik. Kesilirse yalnız yarım kalan parça yeniden koşulur (`bash tam11.sh <parça>`).
+SÜREN KOŞU: YOK (16:30 UTC) — İş 6 / 7 / 8 / 9 bitti; kuru birleşim son uçla yapıldı.
+Arka planda süren işim yok.
 
 ## 1. ÖNCE → SONRA DAVRANIŞLAR (ekran adıyla)
 1. Raporlar › Rapor Merkezi (İş R): ön izleme ağ / sunucu hatasıyla düştükten sonra para olayı, bağlanışta eşitleme ve planlı yenileme ekranı KENDİLİĞİNDEN yenilemez.
@@ -198,7 +198,15 @@ idx_account_entries_devir_run" — devirsiz dosyada boş kısmi dizin). Bu iki y
 (tur içi dağılım ±%10). SONUÇ: ölçülebilir kötüleşme YOK; devirli 100 bin dosyada a8e147c23 yalnız tek satırlık yoklama ekler (ayrıca tam ölçülmedi — DENENMEYEN).
 
 ### TAM TEST PARÇA TABLOSU (TAM ağaç `/dev/shm/d4a11-tam`, 5ab6a874c, UTC, `--test-concurrency=1`, dört parça)
-⟨TAM⟩
+| parça | dosyalar (LC_ALL=C sıralı `find test -name '*.test.mjs'`, 798) | süre | tests | pass | fail | cancelled | skipped | todo | kanıt |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 1–199 (test/accounts-stock … test/devir-d2-yedek-250) | 15:12:51–15:29:06 | 1.880 | 1.880 | 0 | 0 | 0 | 0 | `d4a11-tam-p1` GEÇTİ |
+| 2 | 200–399 (test/devir-d3-acik … test/hakem-k4-yineleme-sirasi) | 15:29:06–15:52:12 | 1.590 | 1.590 | 0 | 0 | 0 | 0 | `d4a11-tam-p2` GEÇTİ |
+| 3 | 400–598 (test/hakem-k5-banka-eksi-kodu … test/schema-map) | 15:52:12–16:13:28 | 2.014 | 2.014 | 0 | 0 | 0 | 0 | `d4a11-tam-p3` GEÇTİ |
+| 4 | 599–798 (test/sections … test/zip) | 16:13:28–16:28:47 | 1.691 | 1.691 | 0 | 0 | 0 | 0 | `d4a11-tam-p4` GEÇTİ |
+| TOPLAM | 798 dosya | 75 dk | 7.175 | 7.175 | 0 | 0 | 0 | 0 | kod a8e147c23, UTC, `--test-concurrency=1` |
+Not: parça 2 sırasında bellek sınırında bir tarayıcı süreci çekirdekçe öldürüldü (başka işlerle ortak sınır); parçanın sayıları eksiksiz (1.590 / 1.590, iptal 0) — etkilenen bu
+koşu değil. Ardından kendi bitmiş mutasyon kopyamı (`/dev/shm/d4a11-mut`) kaldırdım. Tabanda kırmızı karşılaştırması gerekmedi (kırmızı yok).
 
 ## 7. MUTANT TABLOSU (`scratchpad/d4a11/betik/mut11.py`; hüküm kanıt satırından)
 | mutant | ne | UTC | İstanbul | ilk kırmızı |

@@ -1,0 +1,37 @@
+=== parça 1: dosya 1–199 (199) · başla 15:12:51 · yük 5.26 5.04 4.14 · ilk test/accounts-stock.test.mjs · son test/devir-d2-yedek-250.test.mjs
+=== parça 1 çıkış 0 bitiş 15:29:06
+# tests 1880
+# pass 1880
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+[kanit] d4a11-tam-p1: GEÇTİ · çıkış 0 · 1880/1880 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit a8e147c +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+=== parça 2: dosya 200–399 (200) · başla 15:29:06 · yük 6.83 6.44 5.74 · ilk test/devir-d3-acik.test.mjs · son test/hakem-k4-yineleme-sirasi.test.mjs
+=== parça 2 çıkış 0 bitiş 15:52:12
+# tests 1590
+# pass 1590
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+[kanit] d4a11-tam-p2: GEÇTİ · çıkış 0 · 1590/1590 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit a8e147c +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+=== parça 3: dosya 400–598 (199) · başla 15:52:12 · yük 2.93 3.86 4.82 · ilk test/hakem-k5-banka-eksi-kodu.test.mjs · son test/schema-map.test.mjs
+=== parça 3 çıkış 0 bitiş 16:13:28
+# tests 2014
+# pass 2014
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+[kanit] d4a11-tam-p3: GEÇTİ · çıkış 0 · 2014/2014 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit a8e147c +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+=== parça 4: dosya 599–798 (200) · başla 16:13:28 · yük 2.88 3.09 3.75 · ilk test/sections.test.mjs · son test/zip.test.mjs
+=== parça 4 çıkış 0 bitiş 16:28:47
+# tests 1691
+# pass 1691
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+[kanit] d4a11-tam-p4: GEÇTİ · çıkış 0 · 1691/1691 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit a8e147c +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+TAM11 BITTI
