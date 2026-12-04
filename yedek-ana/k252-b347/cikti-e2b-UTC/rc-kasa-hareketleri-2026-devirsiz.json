@@ -1,0 +1,144 @@
+{
+ "status": 200,
+ "data": {
+  "id": "kasa-hareketleri",
+  "group": "Kasa",
+  "title": "Kasa Hareketleri",
+  "subtitle": "01.01.2026 – 31.12.2026",
+  "headers": [
+   "Tarih",
+   "Kaynak",
+   "Açıklama",
+   "Giriş",
+   "Çıkış",
+   "Bakiye",
+   "Giren"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "money",
+   "money",
+   "money",
+   ""
+  ],
+  "rows": [
+   [
+    "01.01.2026",
+    "Devir",
+    "Dönem başı kasa",
+    "",
+    "",
+    "0,00 TL",
+    ""
+   ],
+   [
+    "01.01.2026",
+    "Kasa",
+    "Açılış Bakiyesi",
+    "50.000,00 TL",
+    "",
+    "50.000,00 TL",
+    "Ofis yöneticisi"
+   ],
+   [
+    "01.10.2026",
+    "Taksit",
+    "Kartlı Müşteri",
+    "1.000,00 TL",
+    "",
+    "51.000,00 TL",
+    "Ofis yöneticisi"
+   ],
+   [
+    "01.11.2026",
+    "Taksit",
+    "Kartlı Müşteri",
+    "1.000,00 TL",
+    "",
+    "52.000,00 TL",
+    "Ofis yöneticisi"
+   ],
+   [
+    "01.11.2026",
+    "Taksit",
+    "Kapalı Kart Müşteri",
+    "900,00 TL",
+    "",
+    "52.900,00 TL",
+    "Ofis yöneticisi"
+   ],
+   [
+    "20.12.2026",
+    "Cari",
+    "Uzman Müşteri · Aralık tahsilatı",
+    "4.000,00 TL",
+    "",
+    "56.900,00 TL",
+    "Ofis yöneticisi"
+   ],
+   [
+    "31.12.2026",
+    "Kasa",
+    "K günü gideri",
+    "",
+    "25,00 TL",
+    "56.875,00 TL",
+    "Ofis yöneticisi"
+   ]
+  ],
+  "total": 7,
+  "footer": [
+   "TOPLAM",
+   "",
+   "",
+   "56.900,00 TL",
+   "25,00 TL",
+   "",
+   ""
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "56.900,00 TL",
+    "25,00 TL",
+    "",
+    ""
+   ]
+  ],
+  "summary": [
+   [
+    "Devir",
+    "0,00 TL"
+   ],
+   [
+    "Dönem Giriş",
+    "56.900,00 TL"
+   ],
+   [
+    "Dönem Çıkış",
+    "25,00 TL"
+   ],
+   [
+    "Dönem Net",
+    "56.875,00 TL"
+   ],
+   [
+    "Dönem Sonu Kasa",
+    "56.875,00 TL"
+   ],
+   [
+    "Güncel Kasa (tüm hareketler)",
+    "60.075,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2026-01-01",
+   "to": "2026-12-31"
+  }
+ }
+}

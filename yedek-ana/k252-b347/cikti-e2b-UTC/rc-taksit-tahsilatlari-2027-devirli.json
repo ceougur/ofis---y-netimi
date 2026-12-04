@@ -1,0 +1,93 @@
+{
+ "status": 200,
+ "data": {
+  "id": "taksit-tahsilatlari",
+  "group": "Taksit",
+  "title": "Taksit Tahsilatları",
+  "subtitle": "01.01.2027 – 31.12.2027",
+  "headers": [
+   "Tarih",
+   "Makbuz",
+   "Kart",
+   "Cari",
+   "Taksit",
+   "Tür",
+   "Yöntem",
+   "Tutar",
+   "Açıklama",
+   "Giren"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "money",
+   "",
+   ""
+  ],
+  "rows": [
+   [
+    "03.01.2027",
+    "6",
+    "Kartlı Müşteri",
+    "Kartlı Müşteri",
+    "",
+    "Tahsilat",
+    "Nakit / havale",
+    "1.000,00 TL",
+    "",
+    "Ofis yöneticisi"
+   ]
+  ],
+  "total": 1,
+  "footer": [
+   "TOPLAM",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "1.000,00 TL",
+   "",
+   ""
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "1.000,00 TL",
+    "",
+    ""
+   ]
+  ],
+  "summary": [
+   [
+    "Tahsilat",
+    "1.000,00 TL"
+   ],
+   [
+    "İade / Ödeme",
+    "0,00 TL"
+   ],
+   [
+    "Toplam Tahsil Edilen",
+    "1.000,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2027-01-01",
+   "to": "2027-12-31"
+  }
+ }
+}

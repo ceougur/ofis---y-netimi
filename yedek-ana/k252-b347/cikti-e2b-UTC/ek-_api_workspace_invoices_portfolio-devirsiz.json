@@ -1,0 +1,46 @@
+{
+ "status": 200,
+ "data": {
+  "cheques": [
+   {
+    "id": "cheque-0ecddcaa-f832-48ad-9497-2dcee0c8e695",
+    "direction": "in",
+    "instrument": "cheque",
+    "serialNo": "DK-2",
+    "bank": "Akbank",
+    "drawer": "",
+    "accountId": "account-5608c5c1-ec15-42bb-a03a-090d7c8d0cff",
+    "planId": "",
+    "amount": 800,
+    "issueDate": "2026-12-06",
+    "dueDate": "2027-03-04",
+    "status": "portfolio",
+    "statusDate": "2026-12-06",
+    "endorseAccountId": "",
+    "note": "",
+    "invoiceId": "",
+    "invoiceNumber": "",
+    "bankAccountId": "",
+    "bankAccountLabel": "",
+    "createdBy": "user-4f5284af-41cf-49cf-a135-ab891b074abf",
+    "createdAt": "2026-12-28T07:00:00.000Z",
+    "updatedAt": "2026-12-28T07:00:00.000Z",
+    "actorName": "Ofis yöneticisi",
+    "accountName": "Evrak Müşteri",
+    "accountRef": "4",
+    "accountPhone": "",
+    "endorseAccountName": "",
+    "planName": "",
+    "party": "Evrak Müşteri",
+    "directionLabel": "Alınan",
+    "instrumentLabel": "Çek",
+    "statusLabel": "Portföyde",
+    "open": true,
+    "days": 58,
+    "dueStateKey": "later",
+    "deposited": false,
+    "collection": null
+   }
+  ]
+ }
+}

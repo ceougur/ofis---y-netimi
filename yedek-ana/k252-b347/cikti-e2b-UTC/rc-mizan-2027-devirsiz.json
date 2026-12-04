@@ -1,0 +1,121 @@
+{
+ "status": 200,
+ "data": {
+  "id": "mizan",
+  "group": "Cari",
+  "title": "Cari Mizanı",
+  "subtitle": "01.01.2027 – 31.12.2027 · Tüm cariler",
+  "headers": [
+   "Cari No",
+   "Cari",
+   "Tür",
+   "Devir",
+   "Borç",
+   "Alacak",
+   "Bakiye",
+   "Durum"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "money",
+   "money",
+   "money",
+   "money",
+   ""
+  ],
+  "rows": [
+   [
+    "1",
+    "Uzman Müşteri",
+    "Müşteri",
+    "6.000,00 TL",
+    "0,00 TL",
+    "1.000,00 TL",
+    "5.000,00 TL",
+    "Borçlu"
+   ],
+   [
+    "2",
+    "Kartlı Müşteri",
+    "Müşteri",
+    "4.000,00 TL",
+    "0,00 TL",
+    "1.000,00 TL",
+    "3.000,00 TL",
+    "Borçlu"
+   ],
+   [
+    "3",
+    "Tedarikçi Te",
+    "Tedarikçi",
+    "-6.000,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "6.000,00 TL",
+    "Alacaklı"
+   ],
+   [
+    "4",
+    "Evrak Müşteri",
+    "Müşteri",
+    "-800,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "800,00 TL",
+    "Alacaklı"
+   ]
+  ],
+  "total": 4,
+  "footer": [
+   "TOPLAM",
+   "",
+   "",
+   "3.200,00 TL",
+   "0,00 TL",
+   "2.000,00 TL",
+   "1.200,00 TL",
+   "Borçlu"
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "3.200,00 TL",
+    "0,00 TL",
+    "2.000,00 TL",
+    "1.200,00 TL",
+    "Borçlu"
+   ]
+  ],
+  "summary": [
+   [
+    "Cari Sayısı",
+    "4"
+   ],
+   [
+    "Dönem Borç",
+    "0,00 TL"
+   ],
+   [
+    "Dönem Alacak",
+    "2.000,00 TL"
+   ],
+   [
+    "Borçlular Toplamı",
+    "8.000,00 TL"
+   ],
+   [
+    "Alacaklılar Toplamı",
+    "6.800,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2027-01-01",
+   "to": "2027-12-31"
+  }
+ }
+}

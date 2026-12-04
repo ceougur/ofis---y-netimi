@@ -1,0 +1,117 @@
+{
+ "status": 200,
+ "data": {
+  "id": "taksit-tahsilatlari",
+  "group": "Taksit",
+  "title": "Taksit Tahsilatları",
+  "subtitle": "01.01.2026 – 31.12.2026",
+  "headers": [
+   "Tarih",
+   "Makbuz",
+   "Kart",
+   "Cari",
+   "Taksit",
+   "Tür",
+   "Yöntem",
+   "Tutar",
+   "Açıklama",
+   "Giren"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "money",
+   "",
+   ""
+  ],
+  "rows": [
+   [
+    "01.10.2026",
+    "1",
+    "Kartlı Müşteri",
+    "Kartlı Müşteri",
+    "",
+    "Tahsilat",
+    "Nakit / havale",
+    "1.000,00 TL",
+    "",
+    "Ofis yöneticisi"
+   ],
+   [
+    "01.11.2026",
+    "2",
+    "Kartlı Müşteri",
+    "Kartlı Müşteri",
+    "",
+    "Tahsilat",
+    "Nakit / havale",
+    "1.000,00 TL",
+    "",
+    "Ofis yöneticisi"
+   ],
+   [
+    "01.11.2026",
+    "3",
+    "Kapalı Kart Müşteri",
+    "Kapalı Kart Müşteri",
+    "",
+    "Tahsilat",
+    "Nakit / havale",
+    "900,00 TL",
+    "",
+    "Ofis yöneticisi"
+   ]
+  ],
+  "total": 3,
+  "footer": [
+   "TOPLAM",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "2.900,00 TL",
+   "",
+   ""
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "2.900,00 TL",
+    "",
+    ""
+   ]
+  ],
+  "summary": [
+   [
+    "Tahsilat",
+    "2.900,00 TL"
+   ],
+   [
+    "İade / Ödeme",
+    "0,00 TL"
+   ],
+   [
+    "Toplam Tahsil Edilen",
+    "2.900,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2026-01-01",
+   "to": "2026-12-31"
+  }
+ }
+}

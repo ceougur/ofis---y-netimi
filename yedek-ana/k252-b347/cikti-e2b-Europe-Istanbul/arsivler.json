@@ -1,0 +1,23 @@
+{
+ "archives": [
+  {
+   "year": "2026",
+   "cutoff": "2026-12-31",
+   "runId": "devir-2026-82f8ff6a",
+   "sha256": "c0f73f38b7fd2f0dea8ee26ea1dd2c4f2381ef8bcdbd8b4abc6fa88d2bb0c20f",
+   "size": 1589248,
+   "schemaVersion": 63,
+   "createdAt": "2027-01-05T07:00:00.000Z",
+   "createdBy": "Ofis yöneticisi",
+   "backup": "2026-12-04T07-49-35-557Z-devir-oncesi-2026",
+   "dir": "arsiv/2026",
+   "companyId": "sirket-001",
+   "companyLabel": "001 · Şirket 1",
+   "open": false,
+   "status": "unverified",
+   "statusLabel": "Denetlenmedi",
+   "fileSize": 1589248
+  }
+ ],
+ "orphans": []
+}

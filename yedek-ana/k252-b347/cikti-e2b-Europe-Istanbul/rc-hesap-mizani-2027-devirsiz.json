@@ -1,0 +1,159 @@
+{
+ "status": 200,
+ "data": {
+  "id": "hesap-mizani",
+  "group": "Ana Defter",
+  "title": "Hesap Planı Mizanı",
+  "subtitle": "01.01.2027 – 31.12.2027 · Borç = Alacak · Mutabakat tutarlı",
+  "headers": [
+   "Hesap",
+   "Hesap Adı",
+   "Devir",
+   "Borç",
+   "Alacak",
+   "Bakiye",
+   "Yön"
+  ],
+  "types": [
+   "",
+   "",
+   "money",
+   "money",
+   "money",
+   "money",
+   ""
+  ],
+  "rows": [
+   [
+    "100",
+    "Kasa (Nakit)",
+    "56.875,00 TL",
+    "3.200,00 TL",
+    "0,00 TL",
+    "60.075,00 TL",
+    "Borç"
+   ],
+   [
+    "101",
+    "Alınan Çekler",
+    "2.000,00 TL",
+    "0,00 TL",
+    "1.200,00 TL",
+    "800,00 TL",
+    "Borç"
+   ],
+   [
+    "120",
+    "Alıcılar (Müşteri Carileri)",
+    "9.200,00 TL",
+    "0,00 TL",
+    "2.000,00 TL",
+    "7.200,00 TL",
+    "Borç"
+   ],
+   [
+    "190",
+    "Devreden KDV",
+    "800,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "800,00 TL",
+    "Borç"
+   ],
+   [
+    "191",
+    "İndirilecek KDV",
+    "0,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    ""
+   ],
+   [
+    "320",
+    "Satıcılar (Tedarikçi Carileri)",
+    "-6.000,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "6.000,00 TL",
+    "Alacak"
+   ],
+   [
+    "391",
+    "Hesaplanan KDV",
+    "0,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    ""
+   ],
+   [
+    "519",
+    "Eşleştirilecek Açılış Bakiyeleri",
+    "-50.000,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "50.000,00 TL",
+    "Alacak"
+   ],
+   [
+    "600",
+    "Yurt İçi Satışlar (Stok)",
+    "-17.900,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "17.900,00 TL",
+    "Alacak"
+   ],
+   [
+    "770",
+    "Genel Yönetim Giderleri",
+    "5.025,00 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "5.025,00 TL",
+    "Borç"
+   ]
+  ],
+  "total": 10,
+  "footer": [
+   "TOPLAM",
+   "",
+   "0,00 TL",
+   "3.200,00 TL",
+   "3.200,00 TL",
+   "",
+   ""
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "0,00 TL",
+    "3.200,00 TL",
+    "3.200,00 TL",
+    "",
+    ""
+   ]
+  ],
+  "summary": [
+   [
+    "Dönem Borç",
+    "3.200,00 TL"
+   ],
+   [
+    "Dönem Alacak",
+    "3.200,00 TL"
+   ],
+   [
+    "Fark",
+    "0,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2027-01-01",
+   "to": "2027-12-31"
+  }
+ }
+}

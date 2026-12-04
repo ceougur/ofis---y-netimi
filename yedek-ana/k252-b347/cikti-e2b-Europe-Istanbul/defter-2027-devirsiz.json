@@ -1,0 +1,212 @@
+{
+ "trial": {
+  "accounts": [
+   {
+    "code": "100",
+    "name": "Kasa (Nakit)",
+    "opening": 56875,
+    "debit": 3200,
+    "credit": 0,
+    "balance": 60075
+   },
+   {
+    "code": "101",
+    "name": "Alınan Çekler",
+    "opening": 2000,
+    "debit": 0,
+    "credit": 1200,
+    "balance": 800
+   },
+   {
+    "code": "120",
+    "name": "Alıcılar (Müşteri Carileri)",
+    "opening": 9200,
+    "debit": 0,
+    "credit": 2000,
+    "balance": 7200
+   },
+   {
+    "code": "190",
+    "name": "Devreden KDV",
+    "opening": 800,
+    "debit": 0,
+    "credit": 0,
+    "balance": 800
+   },
+   {
+    "code": "191",
+    "name": "İndirilecek KDV",
+    "opening": 0,
+    "debit": 0,
+    "credit": 0,
+    "balance": 0
+   },
+   {
+    "code": "320",
+    "name": "Satıcılar (Tedarikçi Carileri)",
+    "opening": -6000,
+    "debit": 0,
+    "credit": 0,
+    "balance": -6000
+   },
+   {
+    "code": "391",
+    "name": "Hesaplanan KDV",
+    "opening": 0,
+    "debit": 0,
+    "credit": 0,
+    "balance": 0
+   },
+   {
+    "code": "519",
+    "name": "Eşleştirilecek Açılış Bakiyeleri",
+    "opening": -50000,
+    "debit": 0,
+    "credit": 0,
+    "balance": -50000
+   },
+   {
+    "code": "600",
+    "name": "Yurt İçi Satışlar (Stok)",
+    "opening": -17900,
+    "debit": 0,
+    "credit": 0,
+    "balance": -17900
+   },
+   {
+    "code": "770",
+    "name": "Genel Yönetim Giderleri",
+    "opening": 5025,
+    "debit": 0,
+    "credit": 0,
+    "balance": 5025
+   }
+  ],
+  "totals": {
+   "debit": 3200,
+   "credit": 3200,
+   "difference": 0
+  },
+  "balanced": true,
+  "unbalanced": 0
+ },
+ "reconciliation": {
+  "ok": true,
+  "balanced": true,
+  "checks": [
+   {
+    "code": "100",
+    "name": "Kasa (Nakit)",
+    "ledger": 60075,
+    "subledger": 60075,
+    "difference": 0,
+    "ok": true
+   },
+   {
+    "code": "101",
+    "name": "Alınan Çekler",
+    "ledger": 800,
+    "subledger": 800,
+    "difference": 0,
+    "ok": true
+   },
+   {
+    "code": "102",
+    "name": "Bankalar (Havale / EFT)",
+    "ledger": 0,
+    "subledger": 0,
+    "difference": 0,
+    "ok": true
+   },
+   {
+    "code": "103",
+    "name": "Verilen Çekler ve Ödeme Emirleri (−)",
+    "ledger": 0,
+    "subledger": 0,
+    "difference": 0,
+    "ok": true
+   },
+   {
+    "code": "108",
+    "name": "Kredi Kartı Tahsilatları (POS)",
+    "ledger": 0,
+    "subledger": 0,
+    "difference": 0,
+    "ok": true
+   },
+   {
+    "code": "120",
+    "name": "Alıcılar (Müşteri Carileri)",
+    "ledger": 7200,
+    "subledger": 7200,
+    "difference": 0,
+    "ok": true
+   },
+   {
+    "code": "127",
+    "name": "Carisiz Taksit Kartları",
+    "ledger": 0,
+    "subledger": 0,
+    "difference": 0,
+    "ok": true
+   },
+   {
+    "code": "190",
+    "name": "Devreden KDV",
+    "ledger": 800,
+    "subledger": 800,
+    "difference": 0,
+    "ok": true
+   },
+   {
+    "code": "191",
+    "name": "İndirilecek KDV",
+    "ledger": 0,
+    "subledger": 0,
+    "difference": 0,
+    "ok": true
+   },
+   {
+    "code": "193",
+    "name": "Peşin Ödenen Vergiler (Stopaj)",
+    "ledger": 0,
+    "subledger": 0,
+    "difference": 0,
+    "ok": true
+   },
+   {
+    "code": "320",
+    "name": "Satıcılar (Tedarikçi Carileri)",
+    "ledger": -6000,
+    "subledger": -6000,
+    "difference": 0,
+    "ok": true
+   },
+   {
+    "code": "336",
+    "name": "Diğer Cariler (Personel vb.)",
+    "ledger": 0,
+    "subledger": 0,
+    "difference": 0,
+    "ok": true
+   },
+   {
+    "code": "360",
+    "name": "Ödenecek Vergi ve Fonlar (Tevkifat, Stopaj)",
+    "ledger": 0,
+    "subledger": 0,
+    "difference": 0,
+    "ok": true
+   },
+   {
+    "code": "391",
+    "name": "Hesaplanan KDV",
+    "ledger": 0,
+    "subledger": 0,
+    "difference": 0,
+    "ok": true
+   }
+  ]
+ },
+ "entryCount": 17
+}

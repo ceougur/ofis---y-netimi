@@ -1,0 +1,157 @@
+{
+ "status": 200,
+ "data": {
+  "id": "cari-listesi",
+  "group": "Cari",
+  "title": "Cari Listesi ve Bakiyeler",
+  "subtitle": "Tüm cariler · 5 cari",
+  "headers": [
+   "Cari No",
+   "Cari",
+   "Tür",
+   "Telefon",
+   "Grup",
+   "Borç",
+   "Alacak",
+   "Bakiye",
+   "Durum",
+   "Geciken"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "money",
+   "money",
+   "money",
+   "",
+   "money"
+  ],
+  "rows": [
+   [
+    "1",
+    "Uzman Müşteri",
+    "Müşteri",
+    "",
+    "",
+    "10.000,00 TL",
+    "5.000,00 TL",
+    "5.000,00 TL",
+    "Borçlu",
+    ""
+   ],
+   [
+    "2",
+    "Kartlı Müşteri",
+    "Müşteri",
+    "",
+    "",
+    "6.000,00 TL",
+    "3.000,00 TL",
+    "3.000,00 TL",
+    "Borçlu",
+    "1.000,00 TL"
+   ],
+   [
+    "3",
+    "Tedarikçi Te",
+    "Tedarikçi",
+    "",
+    "",
+    "0,00 TL",
+    "6.000,00 TL",
+    "6.000,00 TL",
+    "Alacaklı",
+    ""
+   ],
+   [
+    "4",
+    "Evrak Müşteri",
+    "Müşteri",
+    "",
+    "",
+    "1.200,00 TL",
+    "2.000,00 TL",
+    "800,00 TL",
+    "Alacaklı",
+    ""
+   ],
+   [
+    "5",
+    "Kapalı Kart Müşteri",
+    "Müşteri",
+    "",
+    "",
+    "900,00 TL",
+    "900,00 TL",
+    "0,00 TL",
+    "Kapalı",
+    ""
+   ]
+  ],
+  "total": 5,
+  "footer": [
+   "TOPLAM",
+   "",
+   "",
+   "",
+   "",
+   "18.100,00 TL",
+   "16.900,00 TL",
+   "1.200,00 TL",
+   "Borçlu",
+   "1.000,00 TL"
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "",
+    "",
+    "18.100,00 TL",
+    "16.900,00 TL",
+    "1.200,00 TL",
+    "Borçlu",
+    "1.000,00 TL"
+   ]
+  ],
+  "summary": [
+   [
+    "Cari",
+    "5"
+   ],
+   [
+    "Toplam Borç",
+    "18.100,00 TL"
+   ],
+   [
+    "Toplam Alacak",
+    "16.900,00 TL"
+   ],
+   [
+    "Müşteri Alacakları (Borçlu Cariler)",
+    "8.000,00 TL"
+   ],
+   [
+    "Tedarikçi Borçları (Alacaklı Cariler)",
+    "6.800,00 TL"
+   ],
+   [
+    "Net Bakiye (Müşteri Alacakları − Tedarikçi Borçları)",
+    "1.200,00 TL"
+   ],
+   [
+    "Geciken Taksit",
+    "1.000,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2026-12-01",
+   "to": "2026-12-31"
+  }
+ }
+}

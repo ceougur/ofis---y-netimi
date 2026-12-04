@@ -1,0 +1,161 @@
+{
+ "status": 200,
+ "data": {
+  "id": "cari-hareketleri",
+  "group": "Cari",
+  "title": "Tüm Cari Hareketleri",
+  "subtitle": "01.01.2027 – 31.12.2027",
+  "headers": [
+   "Tarih",
+   "Cari",
+   "İşlem",
+   "Açıklama",
+   "Borç",
+   "Alacak"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "",
+   "money",
+   "money"
+  ],
+  "rows": [
+   [
+    "01.01.2027",
+    "Evrak Müşteri",
+    "Borç",
+    "Devir — Borç Toplamı",
+    "1.200,00 TL",
+    ""
+   ],
+   [
+    "01.01.2027",
+    "Evrak Müşteri",
+    "Alacak",
+    "Devir — Alacak Toplamı",
+    "",
+    "2.000,00 TL"
+   ],
+   [
+    "01.01.2027",
+    "Kapalı Kart Müşteri",
+    "Açılış (devir)",
+    "Devir Açılışı",
+    "",
+    ""
+   ],
+   [
+    "01.01.2027",
+    "Kartlı Müşteri",
+    "Borç",
+    "Devir — Borç Toplamı",
+    "6.000,00 TL",
+    ""
+   ],
+   [
+    "01.01.2027",
+    "Kartlı Müşteri",
+    "Alacak",
+    "Devir — Alacak Toplamı",
+    "",
+    "2.000,00 TL"
+   ],
+   [
+    "01.01.2027",
+    "Kartlı Müşteri",
+    "Açılış (devir)",
+    "Devir Açılışı",
+    "",
+    ""
+   ],
+   [
+    "01.01.2027",
+    "Tedarikçi Te",
+    "Alacak",
+    "Devir: AL-1 (15.12.2026)",
+    "",
+    "6.000,00 TL"
+   ],
+   [
+    "01.01.2027",
+    "Uzman Müşteri",
+    "Borç",
+    "Devir — Borç Toplamı",
+    "4.000,00 TL",
+    ""
+   ],
+   [
+    "01.01.2027",
+    "Uzman Müşteri",
+    "Alacak",
+    "Devir — Alacak Toplamı",
+    "",
+    "4.000,00 TL"
+   ],
+   [
+    "01.01.2027",
+    "Uzman Müşteri",
+    "Borç",
+    "Devir: FIS2026000000001 (10.11.2026)",
+    "6.000,00 TL",
+    ""
+   ],
+   [
+    "02.01.2027",
+    "Uzman Müşteri",
+    "Tahsilat",
+    "Ocak tahsilatı · Makbuz 5",
+    "",
+    "1.000,00 TL"
+   ],
+   [
+    "03.01.2027",
+    "Kartlı Müşteri",
+    "Taksit Tahsilatı",
+    "Makbuz 6",
+    "",
+    "1.000,00 TL"
+   ]
+  ],
+  "total": 12,
+  "footer": [
+   "TOPLAM",
+   "",
+   "",
+   "",
+   "17.200,00 TL",
+   "16.000,00 TL"
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "",
+    "17.200,00 TL",
+    "16.000,00 TL"
+   ]
+  ],
+  "summary": [
+   [
+    "Satır",
+    "12"
+   ],
+   [
+    "Toplam Borç",
+    "17.200,00 TL"
+   ],
+   [
+    "Toplam Alacak",
+    "16.000,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2027-01-01",
+   "to": "2027-12-31"
+  }
+ }
+}

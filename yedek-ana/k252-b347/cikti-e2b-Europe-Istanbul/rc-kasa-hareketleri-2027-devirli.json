@@ -1,0 +1,117 @@
+{
+ "status": 200,
+ "data": {
+  "id": "kasa-hareketleri",
+  "group": "Kasa",
+  "title": "Kasa Hareketleri",
+  "subtitle": "01.01.2027 – 31.12.2027",
+  "headers": [
+   "Tarih",
+   "Kaynak",
+   "Açıklama",
+   "Giriş",
+   "Çıkış",
+   "Bakiye",
+   "Giren"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "money",
+   "money",
+   "money",
+   ""
+  ],
+  "rows": [
+   [
+    "01.01.2027",
+    "Devir",
+    "Dönem başı kasa",
+    "",
+    "",
+    "56.875,00 TL",
+    ""
+   ],
+   [
+    "02.01.2027",
+    "Cari",
+    "Uzman Müşteri · Ocak tahsilatı",
+    "1.000,00 TL",
+    "",
+    "57.875,00 TL",
+    "Ofis yöneticisi"
+   ],
+   [
+    "03.01.2027",
+    "Taksit",
+    "Kartlı Müşteri",
+    "1.000,00 TL",
+    "",
+    "58.875,00 TL",
+    "Ofis yöneticisi"
+   ],
+   [
+    "04.01.2027",
+    "Çek / senet",
+    "Çek tahsili · No DK-1 · Evrak Müşteri",
+    "1.200,00 TL",
+    "",
+    "60.075,00 TL",
+    "Ofis yöneticisi"
+   ]
+  ],
+  "total": 4,
+  "footer": [
+   "TOPLAM",
+   "",
+   "",
+   "3.200,00 TL",
+   "",
+   "",
+   ""
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "3.200,00 TL",
+    "",
+    "",
+    ""
+   ]
+  ],
+  "summary": [
+   [
+    "Devir",
+    "56.875,00 TL"
+   ],
+   [
+    "Dönem Giriş",
+    "3.200,00 TL"
+   ],
+   [
+    "Dönem Çıkış",
+    "0,00 TL"
+   ],
+   [
+    "Dönem Net",
+    "3.200,00 TL"
+   ],
+   [
+    "Dönem Sonu Kasa",
+    "60.075,00 TL"
+   ],
+   [
+    "Güncel Kasa (tüm hareketler)",
+    "60.075,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2027-01-01",
+   "to": "2027-12-31"
+  }
+ }
+}

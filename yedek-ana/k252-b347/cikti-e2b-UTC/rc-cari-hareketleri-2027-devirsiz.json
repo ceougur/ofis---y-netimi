@@ -1,0 +1,81 @@
+{
+ "status": 200,
+ "data": {
+  "id": "cari-hareketleri",
+  "group": "Cari",
+  "title": "Tüm Cari Hareketleri",
+  "subtitle": "01.01.2027 – 31.12.2027",
+  "headers": [
+   "Tarih",
+   "Cari",
+   "İşlem",
+   "Açıklama",
+   "Borç",
+   "Alacak"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "",
+   "money",
+   "money"
+  ],
+  "rows": [
+   [
+    "02.01.2027",
+    "Uzman Müşteri",
+    "Tahsilat",
+    "Ocak tahsilatı · Makbuz 5",
+    "",
+    "1.000,00 TL"
+   ],
+   [
+    "03.01.2027",
+    "Kartlı Müşteri",
+    "Taksit Tahsilatı",
+    "Makbuz 6",
+    "",
+    "1.000,00 TL"
+   ]
+  ],
+  "total": 2,
+  "footer": [
+   "TOPLAM",
+   "",
+   "",
+   "",
+   "",
+   "2.000,00 TL"
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "",
+    "",
+    "2.000,00 TL"
+   ]
+  ],
+  "summary": [
+   [
+    "Satır",
+    "2"
+   ],
+   [
+    "Toplam Borç",
+    "0,00 TL"
+   ],
+   [
+    "Toplam Alacak",
+    "2.000,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2027-01-01",
+   "to": "2027-12-31"
+  }
+ }
+}

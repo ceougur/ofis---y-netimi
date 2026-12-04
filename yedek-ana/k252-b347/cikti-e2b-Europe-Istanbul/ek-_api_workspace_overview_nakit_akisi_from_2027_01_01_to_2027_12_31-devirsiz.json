@@ -1,0 +1,190 @@
+{
+ "status": 200,
+ "data": {
+  "today": "2027-01-05",
+  "from": "2027-01-05",
+  "to": "2027-12-31",
+  "cashToday": 60075,
+  "carried": {
+   "in": 0,
+   "out": 0
+  },
+  "opening": 60075,
+  "rows": [
+   {
+    "date": "2027-01-20",
+    "direction": "out",
+    "amount": 6000,
+    "source": "invoice",
+    "label": "Alış faturası AL-1",
+    "party": "Tedarikçi Te",
+    "phone": "",
+    "detail": "Fatura tarihi 15.12.2026",
+    "ref": {
+     "type": "invoice",
+     "id": "invoice-3d4b85fc-d719-4eb4-9e12-1d002e34d3bb"
+    },
+    "balance": 54075
+   },
+   {
+    "date": "2027-02-01",
+    "direction": "in",
+    "amount": 1000,
+    "source": "plan",
+    "label": "5. taksit",
+    "party": "Kartlı Müşteri",
+    "ref": {
+     "type": "plan",
+     "id": "plan-e332f445-48aa-4a01-af02-9a6645d239e3"
+    },
+    "seq": 5,
+    "fullAmount": 1000,
+    "partial": false,
+    "phone": "",
+    "refNo": "1",
+    "accountId": "account-d4b2db79-d195-444f-87f6-98f5e44ba348",
+    "accountName": "Kartlı Müşteri",
+    "balance": 55075
+   },
+   {
+    "date": "2027-03-01",
+    "direction": "in",
+    "amount": 1000,
+    "source": "plan",
+    "label": "6. taksit",
+    "party": "Kartlı Müşteri",
+    "ref": {
+     "type": "plan",
+     "id": "plan-e332f445-48aa-4a01-af02-9a6645d239e3"
+    },
+    "seq": 6,
+    "fullAmount": 1000,
+    "partial": false,
+    "phone": "",
+    "refNo": "1",
+    "accountId": "account-d4b2db79-d195-444f-87f6-98f5e44ba348",
+    "accountName": "Kartlı Müşteri",
+    "balance": 56075
+   },
+   {
+    "date": "2027-03-04",
+    "direction": "in",
+    "amount": 800,
+    "source": "cheque",
+    "label": "Alınan çek · No DK-2 · Akbank",
+    "party": "Evrak Müşteri",
+    "phone": "",
+    "ref": {
+     "type": "cheque",
+     "id": "cheque-47ada3d7-68d2-4788-a79e-b67daed31b36"
+    },
+    "balance": 56875
+   }
+  ],
+  "days": [
+   {
+    "date": "2027-01-20",
+    "in": 0,
+    "out": 6000,
+    "balance": 54075
+   },
+   {
+    "date": "2027-02-01",
+    "in": 1000,
+    "out": 0,
+    "balance": 55075
+   },
+   {
+    "date": "2027-03-01",
+    "in": 1000,
+    "out": 0,
+    "balance": 56075
+   },
+   {
+    "date": "2027-03-04",
+    "in": 800,
+    "out": 0,
+    "balance": 56875
+   }
+  ],
+  "totals": {
+   "in": 2800,
+   "out": 6000,
+   "net": -3200
+  },
+  "closing": 56875,
+  "lowest": {
+   "balance": 54075,
+   "date": "2027-01-20"
+  },
+  "negative": false,
+  "overdue": [
+   {
+    "date": "2026-11-30",
+    "direction": "in",
+    "amount": 5000,
+    "source": "invoice",
+    "label": "Satış faturası FIS2026000000001 (kalan)",
+    "party": "Uzman Müşteri",
+    "phone": "",
+    "detail": "Fatura tarihi 10.11.2026",
+    "ref": {
+     "type": "invoice",
+     "id": "invoice-1e1113dd-9ad7-4f20-b312-dee9aefde997"
+    }
+   },
+   {
+    "date": "2027-01-01",
+    "direction": "in",
+    "amount": 1000,
+    "source": "plan",
+    "label": "4. taksit",
+    "party": "Kartlı Müşteri",
+    "ref": {
+     "type": "plan",
+     "id": "plan-e332f445-48aa-4a01-af02-9a6645d239e3"
+    },
+    "seq": 4,
+    "fullAmount": 1000,
+    "partial": false,
+    "phone": "",
+    "refNo": "1",
+    "accountId": "account-d4b2db79-d195-444f-87f6-98f5e44ba348",
+    "accountName": "Kartlı Müşteri"
+   }
+  ],
+  "overdueTotals": {
+   "in": 6000,
+   "out": 0
+  },
+  "includeOverdue": false,
+  "bySource": {
+   "invoice:out": 6000,
+   "plan:in": 2000,
+   "cheque:in": 800
+  },
+  "start": {
+   "total": 60075,
+   "cash": 60075,
+   "realBank": 0,
+   "unassigned": 0,
+   "unassignedFuture": null,
+   "defined": false,
+   "labels": {
+    "realBank": "Gerçek Banka",
+    "posPending": "POS Bekleyen (Net)",
+    "posBlocked": "Blokeli POS",
+    "debt": "Kart ve Kredi Borcu",
+    "unassigned": "Hesabı Atanmamış Eski Hareketler"
+   }
+  },
+  "requested": {
+   "from": "2027-01-01",
+   "to": "2027-12-31"
+  },
+  "withTable": false,
+  "group": "",
+  "periods": null,
+  "rowTotal": 4
+ }
+}

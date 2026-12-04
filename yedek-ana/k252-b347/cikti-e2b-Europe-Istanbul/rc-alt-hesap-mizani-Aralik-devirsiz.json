@@ -1,0 +1,79 @@
+{
+ "status": 200,
+ "data": {
+  "id": "alt-hesap-mizani",
+  "group": "Banka",
+  "title": "Alt Hesap Mizanı",
+  "subtitle": "01.12.2026 – 31.12.2026 · Ana hesaplar alt hesaplarının toplamına eşit",
+  "headers": [
+   "Alt Hesap",
+   "Hesap Adı",
+   "Ana Hesap",
+   "Devir",
+   "Borç",
+   "Alacak",
+   "Bakiye",
+   "Yön"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "money",
+   "money",
+   "money",
+   "money",
+   ""
+  ],
+  "rows": [
+   [
+    "101.01",
+    "Portföydeki Çekler",
+    "101 Alınan Çekler",
+    "0,00 TL",
+    "2.000,00 TL",
+    "0,00 TL",
+    "2.000,00 TL",
+    "Borç"
+   ]
+  ],
+  "total": 1,
+  "footer": [
+   "TOPLAM",
+   "",
+   "",
+   "0,00 TL",
+   "2.000,00 TL",
+   "0,00 TL",
+   "",
+   ""
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "0,00 TL",
+    "2.000,00 TL",
+    "0,00 TL",
+    "",
+    ""
+   ]
+  ],
+  "summary": [
+   [
+    "101 Alınan Çekler",
+    "2.000,00 TL"
+   ],
+   [
+    "Alt Hesap Mutabakatı",
+    "Tutarlı"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2026-12-01",
+   "to": "2026-12-31"
+  }
+ }
+}

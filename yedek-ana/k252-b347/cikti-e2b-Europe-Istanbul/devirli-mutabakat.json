@@ -1,0 +1,502 @@
+{
+ "ok": true,
+ "checks": [
+  {
+   "code": "balance",
+   "name": "Çift yönlü kayıt (borç = alacak)",
+   "ok": true,
+   "difference": 0
+  },
+  {
+   "code": "gl:100",
+   "name": "100 Kasa (Nakit)",
+   "ok": true,
+   "difference": 0,
+   "ledger": 60075,
+   "subledger": 60075
+  },
+  {
+   "code": "gl:101",
+   "name": "101 Alınan Çekler",
+   "ok": true,
+   "difference": 0,
+   "ledger": 800,
+   "subledger": 800
+  },
+  {
+   "code": "gl:102",
+   "name": "102 Bankalar (Havale / EFT)",
+   "ok": true,
+   "difference": 0,
+   "ledger": 0,
+   "subledger": 0
+  },
+  {
+   "code": "gl:103",
+   "name": "103 Verilen Çekler ve Ödeme Emirleri (−)",
+   "ok": true,
+   "difference": 0,
+   "ledger": 0,
+   "subledger": 0
+  },
+  {
+   "code": "gl:108",
+   "name": "108 Kredi Kartı Tahsilatları (POS)",
+   "ok": true,
+   "difference": 0,
+   "ledger": 0,
+   "subledger": 0
+  },
+  {
+   "code": "gl:120",
+   "name": "120 Alıcılar (Müşteri Carileri)",
+   "ok": true,
+   "difference": 0,
+   "ledger": 7200,
+   "subledger": 7200
+  },
+  {
+   "code": "gl:127",
+   "name": "127 Carisiz Taksit Kartları",
+   "ok": true,
+   "difference": 0,
+   "ledger": 0,
+   "subledger": 0
+  },
+  {
+   "code": "gl:190",
+   "name": "190 Devreden KDV",
+   "ok": true,
+   "difference": 0,
+   "ledger": 800,
+   "subledger": 800
+  },
+  {
+   "code": "gl:191",
+   "name": "191 İndirilecek KDV",
+   "ok": true,
+   "difference": 0,
+   "ledger": 0,
+   "subledger": 0
+  },
+  {
+   "code": "gl:193",
+   "name": "193 Peşin Ödenen Vergiler (Stopaj)",
+   "ok": true,
+   "difference": 0,
+   "ledger": 0,
+   "subledger": 0
+  },
+  {
+   "code": "gl:320",
+   "name": "320 Satıcılar (Tedarikçi Carileri)",
+   "ok": true,
+   "difference": 0,
+   "ledger": -6000,
+   "subledger": -6000
+  },
+  {
+   "code": "gl:336",
+   "name": "336 Diğer Cariler (Personel vb.)",
+   "ok": true,
+   "difference": 0,
+   "ledger": 0,
+   "subledger": 0
+  },
+  {
+   "code": "gl:360",
+   "name": "360 Ödenecek Vergi ve Fonlar (Tevkifat, Stopaj)",
+   "ok": true,
+   "difference": 0,
+   "ledger": 0,
+   "subledger": 0
+  },
+  {
+   "code": "gl:391",
+   "name": "391 Hesaplanan KDV",
+   "ok": true,
+   "difference": 0,
+   "ledger": 0,
+   "subledger": 0
+  },
+  {
+   "code": "party:accounts",
+   "name": "Cari bazında mutabakat (her cari ayrı)",
+   "ok": true,
+   "count": 0,
+   "difference": 0,
+   "sample": []
+  },
+  {
+   "code": "party:plans",
+   "name": "Carisiz taksit kartları (kart bazında)",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  },
+  {
+   "code": "ledger:vouchers",
+   "name": "Fiş Defteri (her fiş dengeli, satırları tam, hesapları planda, ters kaydı asıl fişin aynası)",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  },
+  {
+   "code": "plans:totals",
+   "name": "Taksit kartları (tutar, tahsilat, kalan)",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  },
+  {
+   "code": "stock:qty",
+   "name": "Stok miktarı (girişler − çıkışlar)",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  },
+  {
+   "code": "opening:519",
+   "name": "Açılış Karşılığı (519 Eşleştirilecek Açılış Bakiyeleri = Kasa, cari, banka, stok, taksit ve evrak açılışları + fişler)",
+   "ok": true,
+   "count": 0,
+   "difference": 0,
+   "ledger": -50000,
+   "subledger": -50000,
+   "parts": {
+    "cash": -5687500,
+    "accounts": -320000,
+    "plans": 0,
+    "stock": 0,
+    "bank": 0,
+    "unassigned": 0,
+    "cheques": 0,
+    "devirCheques": -200000,
+    "vat": -80000,
+    "vouchers519": 1287500,
+    "vouchers500": 0
+   }
+  },
+  {
+   "code": "opening:500",
+   "name": "Açılış Karşılığı (500 Sermaye = fişler)",
+   "ok": true,
+   "count": 0,
+   "difference": 0,
+   "ledger": 0,
+   "subledger": 0
+  },
+  {
+   "code": "cents:payments",
+   "name": "Kuruş ve işaret (Kayıt Tahsilatları)",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  },
+  {
+   "code": "cents:cash_entries",
+   "name": "Kuruş ve işaret (Kasa Hareketleri)",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  },
+  {
+   "code": "cents:account_entries",
+   "name": "Kuruş ve işaret (Cari Hareketleri)",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  },
+  {
+   "code": "cents:plans",
+   "name": "Kuruş ve işaret (Taksit Kartları)",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  },
+  {
+   "code": "cents:plan_items",
+   "name": "Kuruş ve işaret (Taksitler)",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  },
+  {
+   "code": "cents:plan_entries",
+   "name": "Kuruş ve işaret (Taksit Tahsilatları)",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  },
+  {
+   "code": "cents:stock_moves",
+   "name": "Kuruş ve işaret (Stok Hareketleri)",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  },
+  {
+   "code": "cents:cheques",
+   "name": "Kuruş ve işaret (Çek/Senet)",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  },
+  {
+   "code": "cents:cheque_events",
+   "name": "Kuruş ve işaret (Çek/Senet Hareketleri)",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  },
+  {
+   "code": "cents:invoices",
+   "name": "Kuruş ve işaret (Faturalar)",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  },
+  {
+   "code": "cents:invoices",
+   "name": "Kuruş ve işaret (Faturalar)",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  },
+  {
+   "code": "cents:invoices",
+   "name": "Kuruş ve işaret (Faturalar)",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  },
+  {
+   "code": "cents:invoices",
+   "name": "Kuruş ve işaret (Faturalar)",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  },
+  {
+   "code": "cents:invoices",
+   "name": "Kuruş ve işaret (Faturalar)",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  },
+  {
+   "code": "cents:invoices",
+   "name": "Kuruş ve işaret (Faturalar)",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  },
+  {
+   "code": "cents:invoice_lines",
+   "name": "Kuruş ve işaret (Fatura Kalemleri)",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  },
+  {
+   "code": "cents:invoice_lines",
+   "name": "Kuruş ve işaret (Fatura Kalemleri)",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  },
+  {
+   "code": "stock:account",
+   "name": "Stok ↔ cari bağı (açık hesap)",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  },
+  {
+   "code": "stock:orphan",
+   "name": "Stok hareketi silinmiş cari satırı",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  },
+  {
+   "code": "stock:qty",
+   "name": "Stok miktarı (sıfırdan büyük)",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  },
+  {
+   "code": "cheque:account",
+   "name": "Çek/senet ↔ cari bağı",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  },
+  {
+   "code": "invoice:lines",
+   "name": "Fatura toplamı = kalemlerin toplamı",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  },
+  {
+   "code": "invoice:try",
+   "name": "Fatura TL karşılığı (matrah + KDV − tevkifat − stopaj)",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  },
+  {
+   "code": "invoice:account",
+   "name": "Fatura ↔ cari bağı",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  },
+  {
+   "code": "invoice:orphan",
+   "name": "Faturası olmayan cari satırı",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  },
+  {
+   "code": "invoice:offset",
+   "name": "Fatura kapama bağı ve mahsup fişleri",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  },
+  {
+   "code": "invoice:stock",
+   "name": "Fatura ↔ stok bağı",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  },
+  {
+   "code": "invoice:cheque",
+   "name": "Fatura ↔ çek/senet bağı",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  },
+  {
+   "code": "invoice:plan",
+   "name": "Fatura ↔ taksit kartı bağı",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  },
+  {
+   "code": "invoice:returns",
+   "name": "İade miktarı ≤ faturadaki miktar",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  },
+  {
+   "code": "dates:format:payments",
+   "name": "Tarihsiz ya da geçersiz tarihli hareket (Kayıt Tahsilatları)",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  },
+  {
+   "code": "dates:future:payments",
+   "name": "İleri tarihli hareket (Kayıt Tahsilatları)",
+   "ok": true,
+   "count": 0,
+   "gateCount": 0
+  },
+  {
+   "code": "dates:format:cash_entries",
+   "name": "Tarihsiz ya da geçersiz tarihli hareket (Kasa Hareketleri)",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  },
+  {
+   "code": "dates:future:cash_entries",
+   "name": "İleri tarihli hareket (Kasa Hareketleri)",
+   "ok": true,
+   "count": 0,
+   "gateCount": 0
+  },
+  {
+   "code": "dates:format:account_entries",
+   "name": "Tarihsiz ya da geçersiz tarihli hareket (Cari Hareketleri)",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  },
+  {
+   "code": "dates:future:account_entries",
+   "name": "İleri tarihli hareket (Cari Hareketleri)",
+   "ok": true,
+   "count": 0,
+   "gateCount": 0
+  },
+  {
+   "code": "dates:format:stock_moves",
+   "name": "Tarihsiz ya da geçersiz tarihli hareket (Stok Hareketleri)",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  },
+  {
+   "code": "dates:future:stock_moves",
+   "name": "İleri tarihli hareket (Stok Hareketleri)",
+   "ok": true,
+   "count": 0,
+   "gateCount": 0
+  },
+  {
+   "code": "dates:format:plan_entries",
+   "name": "Tarihsiz ya da geçersiz tarihli hareket (Taksit Tahsilatları)",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  },
+  {
+   "code": "dates:future:plan_entries",
+   "name": "İleri tarihli hareket (Taksit Tahsilatları)",
+   "ok": true,
+   "count": 0,
+   "gateCount": 0
+  },
+  {
+   "code": "dates:format:cheque_events",
+   "name": "Tarihsiz ya da geçersiz tarihli hareket (Çek/Senet Hareketleri)",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  },
+  {
+   "code": "dates:future:cheque_events",
+   "name": "İleri tarihli hareket (Çek/Senet Hareketleri)",
+   "ok": true,
+   "count": 0,
+   "gateCount": 0
+  },
+  {
+   "code": "money:method",
+   "name": "Tanınmayan ödeme yolu (nakit, havale/EFT, POS/kredi kartı dışında)",
+   "ok": true,
+   "count": 0,
+   "gateCount": 0,
+   "sample": []
+  },
+  {
+   "code": "dates:due-before-start",
+   "name": "Kayıt Tarihi'nden önceki taksit vadesi",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  }
+ ],
+ "failures": [],
+ "durationMs": 39,
+ "log": []
+}

@@ -1,0 +1,153 @@
+{
+ "status": 200,
+ "data": {
+  "cheques": [
+   {
+    "id": "cheque-0ecddcaa-f832-48ad-9497-2dcee0c8e695",
+    "direction": "in",
+    "instrument": "cheque",
+    "serialNo": "DK-2",
+    "bank": "Akbank",
+    "drawer": "",
+    "accountId": "account-5608c5c1-ec15-42bb-a03a-090d7c8d0cff",
+    "planId": "",
+    "amount": 800,
+    "issueDate": "2026-12-06",
+    "dueDate": "2027-03-04",
+    "status": "portfolio",
+    "statusDate": "2026-12-06",
+    "endorseAccountId": "",
+    "note": "",
+    "invoiceId": "",
+    "invoiceNumber": "",
+    "bankAccountId": "",
+    "bankAccountLabel": "",
+    "createdBy": "user-4f5284af-41cf-49cf-a135-ab891b074abf",
+    "createdAt": "2026-12-28T07:00:00.000Z",
+    "updatedAt": "2026-12-28T07:00:00.000Z",
+    "actorName": "Ofis yöneticisi",
+    "accountName": "Evrak Müşteri",
+    "accountRef": "4",
+    "accountPhone": "",
+    "endorseAccountName": "",
+    "planName": "",
+    "party": "Evrak Müşteri",
+    "directionLabel": "Alınan",
+    "instrumentLabel": "Çek",
+    "statusLabel": "Portföyde",
+    "open": true,
+    "days": 58,
+    "dueStateKey": "later",
+    "deposited": false,
+    "collection": null
+   },
+   {
+    "id": "cheque-93780545-1597-49af-a5d2-a76fa03caa1d",
+    "direction": "in",
+    "instrument": "cheque",
+    "serialNo": "DK-1",
+    "bank": "Akbank",
+    "drawer": "",
+    "accountId": "account-5608c5c1-ec15-42bb-a03a-090d7c8d0cff",
+    "planId": "",
+    "amount": 1200,
+    "issueDate": "2026-12-05",
+    "dueDate": "2027-01-04",
+    "status": "collected",
+    "statusDate": "2027-01-04",
+    "endorseAccountId": "",
+    "note": "",
+    "invoiceId": "",
+    "invoiceNumber": "",
+    "bankAccountId": "",
+    "bankAccountLabel": "",
+    "createdBy": "user-4f5284af-41cf-49cf-a135-ab891b074abf",
+    "createdAt": "2026-12-28T07:00:00.000Z",
+    "updatedAt": "2027-01-05T07:00:00.000Z",
+    "actorName": "Ofis yöneticisi",
+    "accountName": "Evrak Müşteri",
+    "accountRef": "4",
+    "accountPhone": "",
+    "endorseAccountName": "",
+    "planName": "",
+    "party": "Evrak Müşteri",
+    "directionLabel": "Alınan",
+    "instrumentLabel": "Çek",
+    "statusLabel": "Tahsil Edildi",
+    "open": false,
+    "days": -1,
+    "dueStateKey": "closed",
+    "deposited": false,
+    "collection": null
+   }
+  ],
+  "listed": {
+   "count": 2,
+   "amount": 2000
+  },
+  "summary": {
+   "in": {
+    "open": {
+     "count": 1,
+     "amount": 800
+    },
+    "overdue": {
+     "count": 0,
+     "amount": 0
+    },
+    "today": {
+     "count": 0,
+     "amount": 0
+    },
+    "soon": {
+     "count": 0,
+     "amount": 0
+    }
+   },
+   "out": {
+    "open": {
+     "count": 0,
+     "amount": 0
+    },
+    "overdue": {
+     "count": 0,
+     "amount": 0
+    },
+    "today": {
+     "count": 0,
+     "amount": 0
+    },
+    "soon": {
+     "count": 0,
+     "amount": 0
+    }
+   },
+   "endorsed": {
+    "count": 0,
+    "amount": 0
+   },
+   "collected": {
+    "count": 1,
+    "amount": 1200
+   },
+   "paid": {
+    "count": 0,
+    "amount": 0
+   },
+   "bounced": {
+    "count": 0,
+    "amount": 0
+   },
+   "deposited": {
+    "count": 0,
+    "amount": 0
+   }
+  },
+  "today": "2027-01-05",
+  "canManage": true,
+  "total": 2,
+  "offset": 0,
+  "limit": 300,
+  "hasMore": false
+ }
+}

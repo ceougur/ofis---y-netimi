@@ -1,0 +1,199 @@
+{
+ "status": 200,
+ "data": {
+  "today": "2027-01-05",
+  "from": "2027-01-01",
+  "to": "2027-12-31",
+  "late": true,
+  "rows": [
+   {
+    "date": "2026-11-30",
+    "direction": "in",
+    "amount": 5000,
+    "source": "account",
+    "label": "Tahsil Edilecek Borç",
+    "party": "Uzman Müşteri",
+    "phone": "",
+    "detail": "Devir: FIS2026000000001 (10.11.2026) · Kayıt 01.01.2027 · 6.000,00 TL · kalan",
+    "id": "account|devir-2026-kalem-inv:invoice-72c52141-2723-4f9a-9737-c1fa60c1cad7",
+    "entryId": "devir-2026-kalem-inv:invoice-72c52141-2723-4f9a-9737-c1fa60c1cad7",
+    "ref": {
+     "type": "account",
+     "id": "account-c29979b3-0697-4476-8e7c-5f05b57f27d7",
+     "entryId": "devir-2026-kalem-inv:invoice-72c52141-2723-4f9a-9737-c1fa60c1cad7"
+    },
+    "days": -36,
+    "state": "overdue"
+   },
+   {
+    "date": "2027-01-01",
+    "direction": "in",
+    "amount": 1000,
+    "source": "plan",
+    "label": "4. taksit",
+    "party": "Kartlı Müşteri",
+    "ref": {
+     "type": "plan",
+     "id": "plan-25395a50-8540-454f-b0a4-b5e374bc9072"
+    },
+    "seq": 4,
+    "fullAmount": 1000,
+    "partial": false,
+    "phone": "",
+    "refNo": "1",
+    "accountId": "account-c3e5bc6a-13eb-4fb8-b231-81cd1f555a16",
+    "accountName": "Kartlı Müşteri",
+    "detail": "Kart 1",
+    "days": -4,
+    "state": "overdue"
+   },
+   {
+    "date": "2027-01-20",
+    "direction": "out",
+    "amount": 6000,
+    "source": "account",
+    "label": "Ödenecek Borç",
+    "party": "Tedarikçi Te",
+    "phone": "",
+    "detail": "Devir: AL-1 (15.12.2026) · Kayıt 01.01.2027 · 6.000,00 TL",
+    "id": "account|devir-2026-kalem-inv:invoice-190ba9da-ee28-41b6-9ae0-14c550f2d43a",
+    "entryId": "devir-2026-kalem-inv:invoice-190ba9da-ee28-41b6-9ae0-14c550f2d43a",
+    "ref": {
+     "type": "account",
+     "id": "account-76826137-b607-4afc-8252-db744fb4dfe6",
+     "entryId": "devir-2026-kalem-inv:invoice-190ba9da-ee28-41b6-9ae0-14c550f2d43a"
+    },
+    "days": 15,
+    "state": "upcoming"
+   },
+   {
+    "date": "2027-02-01",
+    "direction": "in",
+    "amount": 1000,
+    "source": "plan",
+    "label": "5. taksit",
+    "party": "Kartlı Müşteri",
+    "ref": {
+     "type": "plan",
+     "id": "plan-25395a50-8540-454f-b0a4-b5e374bc9072"
+    },
+    "seq": 5,
+    "fullAmount": 1000,
+    "partial": false,
+    "phone": "",
+    "refNo": "1",
+    "accountId": "account-c3e5bc6a-13eb-4fb8-b231-81cd1f555a16",
+    "accountName": "Kartlı Müşteri",
+    "detail": "Kart 1",
+    "days": 27,
+    "state": "upcoming"
+   },
+   {
+    "date": "2027-03-01",
+    "direction": "in",
+    "amount": 1000,
+    "source": "plan",
+    "label": "6. taksit",
+    "party": "Kartlı Müşteri",
+    "ref": {
+     "type": "plan",
+     "id": "plan-25395a50-8540-454f-b0a4-b5e374bc9072"
+    },
+    "seq": 6,
+    "fullAmount": 1000,
+    "partial": false,
+    "phone": "",
+    "refNo": "1",
+    "accountId": "account-c3e5bc6a-13eb-4fb8-b231-81cd1f555a16",
+    "accountName": "Kartlı Müşteri",
+    "detail": "Kart 1",
+    "days": 55,
+    "state": "upcoming"
+   },
+   {
+    "date": "2027-03-04",
+    "direction": "in",
+    "amount": 800,
+    "source": "cheque",
+    "label": "Alınan çek · No DK-2 · Akbank",
+    "party": "Evrak Müşteri",
+    "phone": "",
+    "ref": {
+     "type": "cheque",
+     "id": "cheque-2202fdb9-fd85-4c7e-9c08-2a8fdfa69b9c"
+    },
+    "days": 58,
+    "state": "upcoming"
+   }
+  ],
+  "totals": {
+   "in": {
+    "overdue": {
+     "count": 2,
+     "amount": 6000
+    },
+    "today": {
+     "count": 0,
+     "amount": 0
+    },
+    "upcoming": {
+     "count": 3,
+     "amount": 2800
+    },
+    "total": {
+     "count": 5,
+     "amount": 8800
+    }
+   },
+   "out": {
+    "overdue": {
+     "count": 0,
+     "amount": 0
+    },
+    "today": {
+     "count": 0,
+     "amount": 0
+    },
+    "upcoming": {
+     "count": 1,
+     "amount": 6000
+    },
+    "total": {
+     "count": 1,
+     "amount": 6000
+    }
+   },
+   "noAmount": 0,
+   "count": 6,
+   "net": 2800
+  },
+  "preset": "",
+  "direction": "",
+  "sources": [
+   "plan",
+   "cheque",
+   "note",
+   "invoice",
+   "account",
+   "cash",
+   "bank",
+   "deadline"
+  ],
+  "allowed": [
+   "plan",
+   "cheque",
+   "note",
+   "invoice",
+   "account",
+   "cash",
+   "bank",
+   "deadline"
+  ],
+  "dormant": [],
+  "doubtful": {
+   "amount": 0,
+   "accountCount": 0
+  },
+  "rowTotal": 6
+ }
+}

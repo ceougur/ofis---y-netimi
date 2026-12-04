@@ -1,0 +1,109 @@
+{
+ "status": 200,
+ "data": {
+  "id": "yevmiye",
+  "group": "Ana Defter",
+  "title": "Yevmiye Defteri",
+  "subtitle": "01.01.2027 – 31.12.2027",
+  "headers": [
+   "Tarih",
+   "İşlem",
+   "Açıklama",
+   "Hesap",
+   "Borç",
+   "Alacak"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "",
+   "money",
+   "money"
+  ],
+  "rows": [
+   [
+    "02.01.2027",
+    "Cari tahsilat",
+    "Ocak tahsilatı",
+    "100",
+    "1.000,00 TL",
+    ""
+   ],
+   [
+    "02.01.2027",
+    "Cari tahsilat",
+    "Ocak tahsilatı",
+    "120",
+    "",
+    "1.000,00 TL"
+   ],
+   [
+    "03.01.2027",
+    "Taksit tahsilatı",
+    "",
+    "100",
+    "1.000,00 TL",
+    ""
+   ],
+   [
+    "03.01.2027",
+    "Taksit tahsilatı",
+    "",
+    "120",
+    "",
+    "1.000,00 TL"
+   ],
+   [
+    "04.01.2027",
+    "Çek / senet tahsili",
+    "",
+    "100",
+    "1.200,00 TL",
+    ""
+   ],
+   [
+    "04.01.2027",
+    "Çek / senet tahsili",
+    "",
+    "101.01",
+    "",
+    "1.200,00 TL"
+   ]
+  ],
+  "total": 6,
+  "footer": [
+   "TOPLAM",
+   "",
+   "",
+   "",
+   "3.200,00 TL",
+   "3.200,00 TL"
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "",
+    "3.200,00 TL",
+    "3.200,00 TL"
+   ]
+  ],
+  "summary": [
+   [
+    "Madde",
+    "3"
+   ],
+   [
+    "Satır",
+    "6"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2027-01-01",
+   "to": "2027-12-31"
+  }
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "status": 200,
+ "data": {
+  "id": "acik-faturalar",
+  "group": "Fatura",
+  "title": "Açık Faturalar ve Yaşlandırma",
+  "subtitle": "05.01.2027 itibarıyla · taksitli faturalar taksit kartında izlenir",
+  "headers": [
+   "Vade",
+   "Fatura No",
+   "Taraf",
+   "Cari",
+   "Fatura Tarihi",
+   "Fatura Tutarı",
+   "Kalan",
+   "Gecikme",
+   "Dilim"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "money",
+   "money",
+   "",
+   ""
+  ],
+  "rows": [],
+  "total": 0,
+  "footer": null,
+  "footers": [],
+  "summary": [
+   [
+    "Açık Alacak",
+    "0,00 TL"
+   ],
+   [
+    "Açık Borç",
+    "0,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2026-12-01",
+   "to": "2026-12-31"
+  }
+ }
+}

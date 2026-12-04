@@ -1,0 +1,101 @@
+{
+ "status": 200,
+ "data": {
+  "id": "cek-portfoy",
+  "group": "Çek / Senet",
+  "title": "Çek / Senet Portföyü",
+  "subtitle": "Alınan ve verilen · vade 01.01.2027 – 31.12.2027",
+  "headers": [
+   "Vade",
+   "Yön",
+   "Tür",
+   "No",
+   "Banka",
+   "Kimden / Kime",
+   "Durum",
+   "Tutar"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "money"
+  ],
+  "rows": [
+   [
+    "04.03.2027",
+    "Alınan",
+    "Çek",
+    "DK-2",
+    "Akbank",
+    "Evrak Müşteri",
+    "Portföyde",
+    "800,00 TL"
+   ],
+   [
+    "04.01.2027",
+    "Alınan",
+    "Çek",
+    "DK-1",
+    "Akbank",
+    "Evrak Müşteri",
+    "Tahsil Edildi",
+    "1.200,00 TL"
+   ]
+  ],
+  "total": 2,
+  "footer": [
+   "TOPLAM",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "2.000,00 TL"
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "2.000,00 TL"
+   ]
+  ],
+  "summary": [
+   [
+    "Listelenen",
+    "2 · 2.000,00 TL"
+   ],
+   [
+    "Portföyde (alınan)",
+    "800,00 TL"
+   ],
+   [
+    "Bankada Tahsilde",
+    "0,00 TL"
+   ],
+   [
+    "Ödenecek (verilen)",
+    "0,00 TL"
+   ],
+   [
+    "Vadesi Geçmiş Alınan",
+    "0,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2027-01-01",
+   "to": "2027-12-31"
+  }
+ }
+}

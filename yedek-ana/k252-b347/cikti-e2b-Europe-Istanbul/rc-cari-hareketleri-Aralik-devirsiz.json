@@ -1,0 +1,105 @@
+{
+ "status": 200,
+ "data": {
+  "id": "cari-hareketleri",
+  "group": "Cari",
+  "title": "Tüm Cari Hareketleri",
+  "subtitle": "01.12.2026 – 31.12.2026",
+  "headers": [
+   "Tarih",
+   "Cari",
+   "İşlem",
+   "Açıklama",
+   "Borç",
+   "Alacak"
+  ],
+  "types": [
+   "",
+   "",
+   "",
+   "",
+   "money",
+   "money"
+  ],
+  "rows": [
+   [
+    "05.12.2026",
+    "Evrak Müşteri",
+    "Çek / Senet",
+    "Çek alındı · No DK-1 · Akbank · vade 04.01.2027",
+    "",
+    "1.200,00 TL"
+   ],
+   [
+    "06.12.2026",
+    "Evrak Müşteri",
+    "Çek / Senet",
+    "Çek alındı · No DK-2 · Akbank · vade 04.03.2027",
+    "",
+    "800,00 TL"
+   ],
+   [
+    "12.12.2026",
+    "Evrak Müşteri",
+    "Fatura",
+    "Satış Faturası FIS2026000000002",
+    "1.200,00 TL",
+    ""
+   ],
+   [
+    "15.12.2026",
+    "Tedarikçi Te",
+    "Fatura",
+    "Alış Faturası AL-1",
+    "",
+    "6.000,00 TL"
+   ],
+   [
+    "20.12.2026",
+    "Uzman Müşteri",
+    "Tahsilat",
+    "Aralık tahsilatı · Makbuz 4",
+    "",
+    "4.000,00 TL"
+   ]
+  ],
+  "total": 5,
+  "footer": [
+   "TOPLAM",
+   "",
+   "",
+   "",
+   "1.200,00 TL",
+   "12.000,00 TL"
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "",
+    "1.200,00 TL",
+    "12.000,00 TL"
+   ]
+  ],
+  "summary": [
+   [
+    "Satır",
+    "5"
+   ],
+   [
+    "Toplam Borç",
+    "1.200,00 TL"
+   ],
+   [
+    "Toplam Alacak",
+    "12.000,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2026-12-01",
+   "to": "2026-12-31"
+  }
+ }
+}

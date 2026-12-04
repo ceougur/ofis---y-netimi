@@ -1,0 +1,111 @@
+{
+ "status": 200,
+ "data": {
+  "id": "cari-tahsilat",
+  "group": "Cari",
+  "title": "Cari Bazında Tahsilat",
+  "subtitle": "01.12.2026 – 31.12.2026 · Tüm cariler",
+  "headers": [
+   "Cari No",
+   "Cari",
+   "Nakit / Havale",
+   "Taksit Tahsilatı",
+   "Çek / Senet (alınan)",
+   "Önceden Ödenen (Açılış)",
+   "Toplam",
+   "İşlem",
+   "Son Tahsilat"
+  ],
+  "types": [
+   "",
+   "",
+   "money",
+   "money",
+   "money",
+   "money",
+   "money",
+   "number",
+   ""
+  ],
+  "rows": [
+   [
+    "1",
+    "Uzman Müşteri",
+    "4.000,00 TL",
+    "",
+    "",
+    "",
+    "4.000,00 TL",
+    "1",
+    "20.12.2026"
+   ],
+   [
+    "4",
+    "Evrak Müşteri",
+    "",
+    "",
+    "2.000,00 TL",
+    "",
+    "2.000,00 TL",
+    "2",
+    "06.12.2026"
+   ]
+  ],
+  "total": 2,
+  "footer": [
+   "TOPLAM",
+   "",
+   "4.000,00 TL",
+   "",
+   "2.000,00 TL",
+   "",
+   "6.000,00 TL",
+   "3",
+   ""
+  ],
+  "footers": [
+   [
+    "TOPLAM",
+    "",
+    "4.000,00 TL",
+    "",
+    "2.000,00 TL",
+    "",
+    "6.000,00 TL",
+    "3",
+    ""
+   ]
+  ],
+  "summary": [
+   [
+    "Cari",
+    "2"
+   ],
+   [
+    "Nakit / Havale",
+    "4.000,00 TL"
+   ],
+   [
+    "Taksit Tahsilatı",
+    "0,00 TL"
+   ],
+   [
+    "Çek / Senet (alınan)",
+    "2.000,00 TL"
+   ],
+   [
+    "Önceden Ödenen (Açılış)",
+    "0,00 TL"
+   ],
+   [
+    "Toplam",
+    "6.000,00 TL"
+   ]
+  ],
+  "tabs": null,
+  "query": {
+   "from": "2026-12-01",
+   "to": "2026-12-31"
+  }
+ }
+}
