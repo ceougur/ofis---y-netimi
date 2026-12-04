@@ -1,0 +1,53 @@
+{
+  "ad": "dy1-e8-yeni-Istanbul",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/devir-d4a8-kdv-mahsup.test.mjs",
+  "commit": "5eb8ca81bd1890673a97b18f1cd3f558b6e34d91",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T06:12:35.676Z",
+  "sure_sn": 4.7,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 5,
+    "gecen": 1,
+    "basarisiz": 4,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 4 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4a TUR 8 — İş 2: KDV mahsubu yapılmamış ay devri DURDURUR (S-D4A2-1 = A) › mahsupsuz Aralık: ön izleme 'kdv-mahsup-yapilmamis' (cümle kararın (2)'si AYNEN, dört alan temiz); Ocak dönemli Aralık belgesi tutara girmez; kuru koşu ve takas 409 aynı nedenle",
+      "konum": "test/devir-d4a8-kdv-mahsup.test.mjs:46:3",
+      "hata": "Expected values to be strictly equal: · 0 !== 1 (beklenen 1, gelen 0)"
+    },
+    {
+      "ad": "D4a TUR 8 — İş 2: KDV mahsubu yapılmamış ay devri DURDURUR (S-D4A2-1 = A) › birden çok ay birlikte (Ekim ve Kasım mahsupsuz, Aralık mahsupsuz) tek maddede ay sırasıyla; yalnız Ocak dönemli Aralık belgesi olan ay durdurmaz",
+      "konum": "test/devir-d4a8-kdv-mahsup.test.mjs:70:3",
+      "hata": "Expected values to be strictly equal: · 0 !== 1 (beklenen 1, gelen 0)"
+    },
+    {
+      "ad": "D4a TUR 8 — İş 2: KDV mahsubu yapılmamış ay devri DURDURUR (S-D4A2-1 = A) › ay Dönem Kilidi içinde ya da sonraki ay mahsup edilmişse önce o engelin adımı (KDV Mahsup Fişi o durumda mahsubu reddeder); yılın belirtme eki",
+      "konum": "test/devir-d4a8-kdv-mahsup.test.mjs:89:3",
+      "hata": "kdvMahsupsuzIletisi yok (taban) · + actual - expected · + 'undefined' (beklenen function, gelen undefined)"
+    },
+    {
+      "ad": "D4a TUR 8 — İş 2: KDV mahsubu yapılmamış ay devri DURDURUR (S-D4A2-1 = A) › S4: Kasım mahsubundan SONRA Kasım alışı İptal Et (İndirilecek KDV'yi azaltan kayıt) → Aralık'ın İndirilecek KDV'si mahsup ekranındaki gibi 800,00 − 100,00 = 700,00",
+      "konum": "test/devir-d4a8-kdv-mahsup.test.mjs:108:3",
+      "hata": "Expected values to be strictly equal: · 0 !== 1 (beklenen 1, gelen 0)"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/dy1/kanit/2026-12-04/dy1-e8-yeni-Istanbul.log",
+  "klasor": "/dev/shm/dy1-e8",
+  "ham_cikti_sha256": "01625f03f0edfe19aa65be1a47e348af6ff807ccd0414ad17b2fbd34decc8151",
+  "ham_cikti_bayt": 5568
+}

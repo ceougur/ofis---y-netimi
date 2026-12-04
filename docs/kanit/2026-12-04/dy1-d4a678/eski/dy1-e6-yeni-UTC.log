@@ -1,0 +1,1084 @@
+TAP version 13
+# Subtest: D4a TUR 6 — İş 4 (a): 'Hesabı Atanmamış Banka Bakiyesi Var' yalnız tanımı bulunamayan alt hesabın gerçeğini söyler
+    # Subtest: NE OLDU: kesim günü, alt hesaplar, yönlü tutar; 'POS' / 'Eski Hareketler' yok
+    not ok 1 - NE OLDU: kesim günü, alt hesaplar, yönlü tutar; 'POS' / 'Eski Hareketler' yok
+      ---
+      duration_ms: 1.233212
+      type: 'test'
+      location: '/dev/shm/dy1-e6/test/devir-d4a6-iletiler.test.mjs:21:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + 'Devir için son işlem tarihinde (31.12.2026) hesabı atanmamış banka / POS bakiyesi var: 309.04 Kurumsal Kart (Silinmiş) alacak yönünde 12.345,50 TL ve 300.02 Hesabı Atanmamış Eski Hareketler alacak yönünde 50.000,00 TL.'
+        - 'Devir için son işlem tarihinde (31.12.2026) tanımı bulunamayan banka alt hesaplarında bakiye var: 309.04 Kurumsal Kart (Silinmiş) alacak yönünde 12.345,50 TL ve 300.02 alacak yönünde 50.000,00 TL.'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'Devir için son işlem tarihinde (31.12.2026) tanımı bulunamayan banka alt hesaplarında bakiye var: 309.04 Kurumsal Kart (Silinmiş) alacak yönünde 12.345,50 TL ve 300.02 alacak yönünde 50.000,00 TL.'
+      actual: 'Devir için son işlem tarihinde (31.12.2026) hesabı atanmamış banka / POS bakiyesi var: 309.04 Kurumsal Kart (Silinmiş) alacak yönünde 12.345,50 TL ve 300.02 Hesabı Atanmamış Eski Hareketler alacak yönünde 50.000,00 TL.'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/dy1-e6/test/devir-d4a6-iletiler.test.mjs:22:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: NEDEN ve NE YAPMALI: tanım bulunamıyor; yeniden tanımlayıp bakiyeyi aktarın ya da kapatın; gidilecek yer Banka › Hesaplar
+    not ok 2 - NEDEN ve NE YAPMALI: tanım bulunamıyor; yeniden tanımlayıp bakiyeyi aktarın ya da kapatın; gidilecek yer Banka › Hesaplar
+      ---
+      duration_ms: 0.24316
+      type: 'test'
+      location: '/dev/shm/dy1-e6/test/devir-d4a6-iletiler.test.mjs:26:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        The input did not match the regular expression /tanımı programda bulunamıyor/. Input:
+        
+        'Hesabı atanmamış eski banka ve POS hareketlerinin bakiyesi programın bu sürümünde yeni yıla açılış olarak taşınamıyor; devredilirse yeni yılda kaybolur, bu yüzden devir başlatılmadı.'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: 'Hesabı atanmamış eski banka ve POS hareketlerinin bakiyesi programın bu sürümünde yeni yıla açılış olarak taşınamıyor; devredilirse yeni yılda kaybolur, bu yüzden devir başlatılmadı.'
+      operator: 'match'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/dy1-e6/test/devir-d4a6-iletiler.test.mjs:27:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: tek alt hesapta tekil cümle
+    not ok 3 - tek alt hesapta tekil cümle
+      ---
+      duration_ms: 0.285317
+      type: 'test'
+      location: '/dev/shm/dy1-e6/test/devir-d4a6-iletiler.test.mjs:34:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        The input did not match the regular expression /tanımı bulunamayan bir banka alt hesabında bakiye var: 309\.04/. Input:
+        
+        'Devir için son işlem tarihinde (31.12.2026) hesabı atanmamış banka / POS bakiyesi var: 309.04 Kurumsal Kart (Silinmiş) alacak yönünde 12.345,50 TL.'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: 'Devir için son işlem tarihinde (31.12.2026) hesabı atanmamış banka / POS bakiyesi var: 309.04 Kurumsal Kart (Silinmiş) alacak yönünde 12.345,50 TL.'
+      operator: 'match'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/dy1-e6/test/devir-d4a6-iletiler.test.mjs:35:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 1 - D4a TUR 6 — İş 4 (a): 'Hesabı Atanmamış Banka Bakiyesi Var' yalnız tanımı bulunamayan alt hesabın gerçeğini söyler
+  ---
+  duration_ms: 2.410986
+  type: 'suite'
+  location: '/dev/shm/dy1-e6/test/devir-d4a6-iletiler.test.mjs:17:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: D4a TUR 6 — İş 4 (b): 'Devir Denetimi Tutmadı' — ilk 3 fark (hesap, beklenen, bulunan); Mutabakat adımı yalnız canlıda kırmızı varsa
+not ok 2 - D4a TUR 6 — İş 4 (b): 'Devir Denetimi Tutmadı' — ilk 3 fark (hesap, beklenen, bulunan); Mutabakat adımı yalnız canlıda kırmızı varsa
+  ---
+  duration_ms: 0.062645
+  type: 'suite'
+  location: '/dev/shm/dy1-e6/test/devir-d4a6-iletiler.test.mjs:39:1'
+  failureType: 'testCodeFailure'
+  error: 'iletiler.degismezFarklari is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    SuiteContext.<anonymous> (file:///dev/shm/dy1-e6/test/devir-d4a6-iletiler.test.mjs:46:28)
+    Suite.runInAsyncScope (node:async_hooks:214:14)
+    Suite.createBuild (node:internal/test_runner/test:1402:13)
+    new Suite (node:internal/test_runner/test:1393:28)
+    Test.createSubtest (node:internal/test_runner/test:808:18)
+    run (node:internal/test_runner/harness:302:28)
+    test (node:internal/test_runner/harness:316:12)
+    file:///dev/shm/dy1-e6/test/devir-d4a6-iletiler.test.mjs:39:1
+    ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+  ...
+# Subtest: D4a TUR 6 — İş 4 (b): programın KENDİ takası değişmez tutmayınca (kopyada kasa açılışı bozuk; canlı yeşil) ileti farkı ve canlının yeşilini söyler
+    # Subtest: NE OLDU: 100 Kasa beklenen 50,00 / bulunan 51,00; Mutabakat Testi adımı yok; canlının Mutabakat'ı ölçüldü (kırmızısız)
+    not ok 1 - NE OLDU: 100 Kasa beklenen 50,00 / bulunan 51,00; Mutabakat Testi adımı yok; canlının Mutabakat'ı ölçüldü (kırmızısız)
+      ---
+      duration_ms: 1381.344275
+      type: 'test'
+      location: '/dev/shm/dy1-e6/test/devir-d4a6-iletiler.test.mjs:87:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        The input did not match the regular expression /100 Kasa[^:]*: beklenen borç yönünde 50,00 TL, bulunan borç yönünde 51,00 TL/. Input:
+        
+        'Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Tek Borç Sırasına Bağlı Olmayan Hesaplar).'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: 'Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Tek Borç Sırasına Bağlı Olmayan Hesaplar).'
+      operator: 'match'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/dy1-e6/test/devir-d4a6-iletiler.test.mjs:105:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: KURU KOŞU da aynı nedenle durur ('stopped', 'degismez'; 'done' DEĞİL)
+    not ok 2 - KURU KOŞU da aynı nedenle durur ('stopped', 'degismez'; 'done' DEĞİL)
+      ---
+      duration_ms: 1225.783939
+      type: 'test'
+      location: '/dev/shm/dy1-e6/test/devir-d4a6-iletiler.test.mjs:115:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        The input did not match the regular expression /100 Kasa[^:]*: beklenen borç yönünde 50,00 TL, bulunan borç yönünde 51,00 TL/. Input:
+        
+        'Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Tek Borç Sırasına Bağlı Olmayan Hesaplar).'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: 'Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Tek Borç Sırasına Bağlı Olmayan Hesaplar).'
+      operator: 'match'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/dy1-e6/test/devir-d4a6-iletiler.test.mjs:130:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 3 - D4a TUR 6 — İş 4 (b): programın KENDİ takası değişmez tutmayınca (kopyada kasa açılışı bozuk; canlı yeşil) ileti farkı ve canlının yeşilini söyler
+  ---
+  duration_ms: 2707.770515
+  type: 'suite'
+  location: '/dev/shm/dy1-e6/test/devir-d4a6-iletiler.test.mjs:81:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: D4a TUR 6 — İş 1: kayıt tahsilatı (336.90) bakiyesi yeni yıla alt defter açılışıyla taşınır (göç 60; karşı 519)
+    # Subtest: ön koşul (devirsiz): 100 = 1.700,00; 336 = 1.700,00 alacak; Mutabakat yeşil
+    ok 1 - ön koşul (devirsiz): 100 = 1.700,00; 336 = 1.700,00 alacak; Mutabakat yeşil
+      ---
+      duration_ms: 25.255241
+      type: 'test'
+      ...
+    # Subtest: kuru koşu durmaz; BÜTÜN değişmezler yeşil (tabanda 'devirli-devirsiz-bekleyen' 336.90 beklenen −170.000 bulunan −20.000 kuruş, 519 beklenen 0 bulunan −150.000)
+    not ok 2 - kuru koşu durmaz; BÜTÜN değişmezler yeşil (tabanda 'devirli-devirsiz-bekleyen' 336.90 beklenen −170.000 bulunan −20.000 kuruş, 519 beklenen 0 bulunan −150.000)
+      ---
+      duration_ms: 1.681981
+      type: 'test'
+      location: '/dev/shm/dy1-e6/test/devir-d4a6-kayit-tahsilati.test.mjs:74:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + [
+        +   {
+        +     ayrinti: {
+        +       adet: 2,
+        +       farklar: [
+        +         {
+        +           anahtar: '336|336.90|',
+        +           beklenenMinor: -170000,
+        +           bulunanMinor: -20000,
+        +           farkMinor: 150000,
+        +           hesap: '336'
+        +         },
+        +         {
+        +           anahtar: '519||',
+        +           beklenenMinor: 0,
+        +           bulunanMinor: -150000,
+        +           farkMinor: -150000,
+        +           hesap: '519'
+        +         }
+        +       ]
+        +     },
+        +     kod: 'devirli-devirsiz-bekleyen'
+        +   }
+        + ]
+        - []
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+        0:
+          kod: 'devirli-devirsiz-bekleyen'
+          ayrinti:
+            farklar:
+              0:
+                anahtar: '336|336.90|'
+                hesap: '336'
+                beklenenMinor: -170000
+                bulunanMinor: -20000
+                farkMinor: 150000
+              1:
+                anahtar: '519||'
+                hesap: '519'
+                beklenenMinor: 0
+                bulunanMinor: -150000
+                farkMinor: -150000
+            adet: 2
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/dy1-e6/test/devir-d4a6-kayit-tahsilati.test.mjs:76:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: takaslı devir biter ('done'); yeni yıl dosyası açılır
+    not ok 3 - takaslı devir biter ('done'); yeni yıl dosyası açılır
+      ---
+      duration_ms: 0.274527
+      type: 'test'
+      location: '/dev/shm/dy1-e6/test/devir-d4a6-kayit-tahsilati.test.mjs:80:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı).","neden":"Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı.","neYapmali":["Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın.","Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin.","Sorun sürerse Devir Raporu'nu destek ekibine iletin."],"nereye":{"ekran":"Yönetim › Sistem › Mutabakat Testi","hedef":"admin:integrity"},"git":{"ekran":"Yönetim › Sistem › Mutabakat Testi","hedef":"admin:integrity"},"metin":"Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı). Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı. Yapılacaklar: (1) Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın. (2) Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin. (3) Sorun sürerse Devir Raporu'nu destek ekibine iletin. Gidilecek yer: Yönetim › Sistem › Mutabakat Testi. Verileriniz değişmedi; hazırlanan kopyalar silindi.","guvence":"Verileriniz değişmedi; hazırlanan kopyalar silindi.
+        
+        'stopped' !== 'done'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'done'
+      actual: 'stopped'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/dy1-e6/test/devir-d4a6-kayit-tahsilati.test.mjs:82:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: yeni yıl: kayıt tahsilatı alt defterinin TEK açılışı (01.01.2027, −1.500,00, devir izli); ≤K kayıt tahsilatları budandı, Ocak tahsilatı AYNEN
+    not ok 4 - yeni yıl: kayıt tahsilatı alt defterinin TEK açılışı (01.01.2027, −1.500,00, devir izli); ≤K kayıt tahsilatları budandı, Ocak tahsilatı AYNEN
+      ---
+      duration_ms: 0.193904
+      type: 'test'
+      location: '/dev/shm/dy1-e6/test/devir-d4a6-kayit-tahsilati.test.mjs:86:3'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'app')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/dy1-e6/test/devir-d4a6-kayit-tahsilati.test.mjs:87:27)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: devirli = devirsiz: mizan 100 / 336 / 336.90 (519 = 0); Mutabakat YEŞİL
+    not ok 5 - devirli = devirsiz: mizan 100 / 336 / 336.90 (519 = 0); Mutabakat YEŞİL
+      ---
+      duration_ms: 10.139468
+      type: 'test'
+      location: '/dev/shm/dy1-e6/test/devir-d4a6-kayit-tahsilati.test.mjs:95:3'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'api')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/dy1-e6/test/devir-d4a6-kayit-tahsilati.test.mjs:97:39)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: açılış Ocak hareketi SAYILMAZ: Kayıt Tahsilatları (Ocak) 1 tahsilat / 200,00 ve Kasa Hareketleri (Ocak) özeti devirli = devirsiz
+    not ok 6 - açılış Ocak hareketi SAYILMAZ: Kayıt Tahsilatları (Ocak) 1 tahsilat / 200,00 ve Kasa Hareketleri (Ocak) özeti devirli = devirsiz
+      ---
+      duration_ms: 6.387761
+      type: 'test'
+      location: '/dev/shm/dy1-e6/test/devir-d4a6-kayit-tahsilati.test.mjs:105:3'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'api')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/dy1-e6/test/devir-d4a6-kayit-tahsilati.test.mjs:107:41)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Yevmiye (Ocak): açılış maddesi 'Devir · Kayıt Tahsilatı Açılışı' (B 519 / A 336.90 1.500,00, 01.01.2027); kayıt tahsilatı maddesi olarak değil
+    not ok 7 - Yevmiye (Ocak): açılış maddesi 'Devir · Kayıt Tahsilatı Açılışı' (B 519 / A 336.90 1.500,00, 01.01.2027); kayıt tahsilatı maddesi olarak değil
+      ---
+      duration_ms: 0.559882
+      type: 'test'
+      location: '/dev/shm/dy1-e6/test/devir-d4a6-kayit-tahsilati.test.mjs:113:3'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'api')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/dy1-e6/test/devir-d4a6-kayit-tahsilati.test.mjs:114:50)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..7
+not ok 4 - D4a TUR 6 — İş 1: kayıt tahsilatı (336.90) bakiyesi yeni yıla alt defter açılışıyla taşınır (göç 60; karşı 519)
+  ---
+  duration_ms: 2679.83802
+  type: 'suite'
+  location: '/dev/shm/dy1-e6/test/devir-d4a6-kayit-tahsilati.test.mjs:42:1'
+  failureType: 'subtestsFailed'
+  error: '6 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: D4a TUR 6 — İş 3 / KDV Özeti detayı: K'den önce tarihli, KDV dönemi K'den sonraki alış faturası devirli dosyada devirsizle AYNI satırda
+    # Subtest: ön koşul (devirsiz, girdilerden elle): Ocak alış %20 1 belge 300 / 60; Şubat alış %10 100 / 10 ve %20 200 / 40
+    ok 1 - ön koşul (devirsiz, girdilerden elle): Ocak alış %20 1 belge 300 / 60; Şubat alış %10 100 / 10 ve %20 200 / 40
+      ---
+      duration_ms: 24.785991
+      type: 'test'
+      ...
+    # Subtest: kuru koşu ve takaslı devir biter ('done'; ölçüm şartı atlanmadan)
+    ok 2 - kuru koşu ve takaslı devir biter ('done'; ölçüm şartı atlanmadan)
+      ---
+      duration_ms: 0.293473
+      type: 'test'
+      ...
+    # Subtest: yeni yıl dosyası: iki alış faturasının KDV satırları devir izli (A-12 bir oran, A-13 iki oran); devirsiz dosyada tablo boş
+    not ok 3 - yeni yıl dosyası: iki alış faturasının KDV satırları devir izli (A-12 bir oran, A-13 iki oran); devirsiz dosyada tablo boş
+      ---
+      duration_ms: 0.2571
+      type: 'test'
+      location: '/dev/shm/dy1-e6/test/devir-d4a6-kdv-ozeti.test.mjs:86:3'
+      failureType: 'testCodeFailure'
+      error: 'no such table: vat_invoice_openings'
+      code: 'ERR_SQLITE_ERROR'
+      stack: |-
+        prepare (file:///dev/shm/dy1-e6/server/lib/db.mjs:79:22)
+        query (file:///dev/shm/dy1-e6/server/lib/db.mjs:378:14)
+        Object.all (file:///dev/shm/dy1-e6/server/lib/db.mjs:396:28)
+        TestContext.<anonymous> (file:///dev/shm/dy1-e6/test/devir-d4a6-kdv-ozeti.test.mjs:87:36)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: KDV Özeti (Ocak): satırlar, TOPLAM satırları ve özet devirli = devirsiz
+    not ok 4 - KDV Özeti (Ocak): satırlar, TOPLAM satırları ve özet devirli = devirsiz
+      ---
+      duration_ms: 48.049383
+      type: 'test'
+      location: '/dev/shm/dy1-e6/test/devir-d4a6-kdv-ozeti.test.mjs:93:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        satırlar
+        + actual - expected
+        
+          [
+            [
+              'Ocak 2027',
+        -     'Alış',
+        -     '%20',
+        -     '1',
+        -     '300,00 TL',
+        -     '60,00 TL',
+        -     '0,00 TL'
+        -   ],
+        -   [
+        -     'Ocak 2027',
+              'Satış',
+              '%20',
+              '1',
+              '700,00 TL',
+              '140,00 TL',
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'Ocak 2027'
+          1: 'Alış'
+          2: '%20'
+          3: '1'
+          4: '300,00 TL'
+          5: '60,00 TL'
+          6: '0,00 TL'
+        1:
+          0: 'Ocak 2027'
+          1: 'Satış'
+          2: '%20'
+          3: '1'
+          4: '700,00 TL'
+          5: '140,00 TL'
+          6: '0,00 TL'
+      actual:
+        0:
+          0: 'Ocak 2027'
+          1: 'Satış'
+          2: '%20'
+          3: '1'
+          4: '700,00 TL'
+          5: '140,00 TL'
+          6: '0,00 TL'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/dy1-e6/test/devir-d4a6-kdv-ozeti.test.mjs:96:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: KDV Özeti (Şubat): satırlar, TOPLAM satırları ve özet devirli = devirsiz
+    not ok 5 - KDV Özeti (Şubat): satırlar, TOPLAM satırları ve özet devirli = devirsiz
+      ---
+      duration_ms: 33.75584
+      type: 'test'
+      location: '/dev/shm/dy1-e6/test/devir-d4a6-kdv-ozeti.test.mjs:93:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        satırlar
+        + actual - expected
+        
+        + []
+        - [
+        -   [
+        -     'Şubat 2027',
+        -     'Alış',
+        -     '%10',
+        -     '1',
+        -     '100,00 TL',
+        -     '10,00 TL',
+        -     '0,00 TL'
+        -   ],
+        -   [
+        -     'Şubat 2027',
+        -     'Alış',
+        -     '%20',
+        -     '1',
+        -     '200,00 TL',
+        -     '40,00 TL',
+        -     '0,00 TL'
+        -   ]
+        - ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'Şubat 2027'
+          1: 'Alış'
+          2: '%10'
+          3: '1'
+          4: '100,00 TL'
+          5: '10,00 TL'
+          6: '0,00 TL'
+        1:
+          0: 'Şubat 2027'
+          1: 'Alış'
+          2: '%20'
+          3: '1'
+          4: '200,00 TL'
+          5: '40,00 TL'
+          6: '0,00 TL'
+      actual:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/dy1-e6/test/devir-d4a6-kdv-ozeti.test.mjs:96:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: KDV Özeti (Yıl): satırlar, TOPLAM satırları ve özet devirli = devirsiz
+    not ok 6 - KDV Özeti (Yıl): satırlar, TOPLAM satırları ve özet devirli = devirsiz
+      ---
+      duration_ms: 33.856604
+      type: 'test'
+      location: '/dev/shm/dy1-e6/test/devir-d4a6-kdv-ozeti.test.mjs:93:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        satırlar
+        + actual - expected
+        ... Skipped lines
+        
+          [
+            [
+              'Ocak 2027',
+        -     'Alış',
+        -     '%20',
+        -     '1',
+        -     '300,00 TL',
+        -     '60,00 TL',
+        -     '0,00 TL'
+        -   ],
+        -   [
+        -     'Ocak 2027',
+              'Satış',
+              '%20',
+              '1',
+              '700,00 TL',
+              '140,00 TL',
+        ...
+              'Şubat 2027',
+        -     'Alış',
+        -     '%10',
+        -     '1',
+        -     '100,00 TL',
+        -     '10,00 TL',
+        -     '0,00 TL'
+        -   ],
+        -   [
+        -     'Şubat 2027',
+        -     'Alış',
+        -     '%20',
+        -     '1',
+        -     '200,00 TL',
+        -     '40,00 TL',
+        -     '0,00 TL'
+        -   ],
+        -   [
+        -     'Şubat 2027',
+              'Sonraki Döneme Devreden KDV',
+              '',
+              '',
+              '',
+              '50,00 TL',
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'Ocak 2027'
+          1: 'Alış'
+          2: '%20'
+          3: '1'
+          4: '300,00 TL'
+          5: '60,00 TL'
+          6: '0,00 TL'
+        1:
+          0: 'Ocak 2027'
+          1: 'Satış'
+          2: '%20'
+          3: '1'
+          4: '700,00 TL'
+          5: '140,00 TL'
+          6: '0,00 TL'
+        2:
+          0: 'Ocak 2027'
+          1: 'Ödenecek KDV'
+          2: ''
+          3: ''
+          4: ''
+          5: '80,00 TL'
+          6: ''
+        3:
+          0: 'Şubat 2027'
+          1: 'Alış'
+          2: '%10'
+          3: '1'
+          4: '100,00 TL'
+          5: '10,00 TL'
+          6: '0,00 TL'
+        4:
+          0: 'Şubat 2027'
+          1: 'Alış'
+          2: '%20'
+          3: '1'
+          4: '200,00 TL'
+          5: '40,00 TL'
+          6: '0,00 TL'
+        5:
+          0: 'Şubat 2027'
+          1: 'Sonraki Döneme Devreden KDV'
+          2: ''
+          3: ''
+          4: ''
+          5: '50,00 TL'
+          6: ''
+      actual:
+        0:
+          0: 'Ocak 2027'
+          1: 'Satış'
+          2: '%20'
+          3: '1'
+          4: '700,00 TL'
+          5: '140,00 TL'
+          6: '0,00 TL'
+        1:
+          0: 'Ocak 2027'
+          1: 'Ödenecek KDV'
+          2: ''
+          3: ''
+          4: ''
+          5: '80,00 TL'
+          6: ''
+        2:
+          0: 'Şubat 2027'
+          1: 'Sonraki Döneme Devreden KDV'
+          2: ''
+          3: ''
+          4: ''
+          5: '50,00 TL'
+          6: ''
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/dy1-e6/test/devir-d4a6-kdv-ozeti.test.mjs:96:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: KDV Özeti (ay ortası): satırlar, TOPLAM satırları ve özet devirli = devirsiz
+    not ok 7 - KDV Özeti (ay ortası): satırlar, TOPLAM satırları ve özet devirli = devirsiz
+      ---
+      duration_ms: 52.369634
+      type: 'test'
+      location: '/dev/shm/dy1-e6/test/devir-d4a6-kdv-ozeti.test.mjs:93:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        satırlar
+        + actual - expected
+        
+        + []
+        - [
+        -   [
+        -     'Şubat 2027',
+        -     'Alış',
+        -     '%10',
+        -     '1',
+        -     '100,00 TL',
+        -     '10,00 TL',
+        -     '0,00 TL'
+        -   ],
+        -   [
+        -     'Şubat 2027',
+        -     'Alış',
+        -     '%20',
+        -     '1',
+        -     '200,00 TL',
+        -     '40,00 TL',
+        -     '0,00 TL'
+        -   ]
+        - ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'Şubat 2027'
+          1: 'Alış'
+          2: '%10'
+          3: '1'
+          4: '100,00 TL'
+          5: '10,00 TL'
+          6: '0,00 TL'
+        1:
+          0: 'Şubat 2027'
+          1: 'Alış'
+          2: '%20'
+          3: '1'
+          4: '200,00 TL'
+          5: '40,00 TL'
+          6: '0,00 TL'
+      actual:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/dy1-e6/test/devir-d4a6-kdv-ozeti.test.mjs:96:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: yeni yıl Mutabakat Testi yeşil
+    ok 8 - yeni yıl Mutabakat Testi yeşil
+      ---
+      duration_ms: 14.466393
+      type: 'test'
+      ...
+    1..8
+not ok 5 - D4a TUR 6 — İş 3 / KDV Özeti detayı: K'den önce tarihli, KDV dönemi K'den sonraki alış faturası devirli dosyada devirsizle AYNI satırda
+  ---
+  duration_ms: 2873.779419
+  type: 'suite'
+  location: '/dev/shm/dy1-e6/test/devir-d4a6-kdv-ozeti.test.mjs:52:1'
+  failureType: 'subtestsFailed'
+  error: '5 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: D4a TUR 6 — İş 3 / BM-6: ödeme rolündeki açık kalem işaretle (devir_role) tek borç sırasına ÖDEME olarak girer; devirli = devirsiz
+    # Subtest: kuru koşu biter ('done')
+    ok 1 - kuru koşu biter ('done')
+      ---
+      duration_ms: 0.718932
+      type: 'test'
+      ...
+    # Subtest: takaslı devir biter ('done'; ölçüm şartı atlanmadan)
+    ok 2 - takaslı devir biter ('done'; ölçüm şartı atlanmadan)
+      ---
+      duration_ms: 0.12198
+      type: 'test'
+      ...
+    # Subtest: yeni yıl dosyası: T1 / T2'nin açık kalemi borç satırı + devir_role 'odeme'; M'ninki ve öbür bütün satırlar işaretsiz ('')
+    not ok 3 - yeni yıl dosyası: T1 / T2'nin açık kalemi borç satırı + devir_role 'odeme'; M'ninki ve öbür bütün satırlar işaretsiz ('')
+      ---
+      duration_ms: 0.180044
+      type: 'test'
+      location: '/dev/shm/dy1-e6/test/devir-d4a6-odeme-rolu.test.mjs:96:3'
+      failureType: 'testCodeFailure'
+      error: 'no such column: devir_role'
+      code: 'ERR_SQLITE_ERROR'
+      stack: |-
+        prepare (file:///dev/shm/dy1-e6/server/lib/db.mjs:79:22)
+        query (file:///dev/shm/dy1-e6/server/lib/db.mjs:378:14)
+        Object.all (file:///dev/shm/dy1-e6/server/lib/db.mjs:396:28)
+        TestContext.<anonymous> (file:///dev/shm/dy1-e6/test/devir-d4a6-odeme-rolu.test.mjs:98:24)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: faturalar (Ödenen / Açık / durum), Cari Listesi, cari kartı, Vade Takip, Ocak Tahsilat raporu ve Kasa Hareketleri: devirli = devirsiz
+    not ok 4 - faturalar (Ödenen / Açık / durum), Cari Listesi, cari kartı, Vade Takip, Ocak Tahsilat raporu ve Kasa Hareketleri: devirli = devirsiz
+      ---
+      duration_ms: 124.664877
+      type: 'test'
+      location: '/dev/shm/dy1-e6/test/devir-d4a6-odeme-rolu.test.mjs:105:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        T1 faturası
+        + actual - expected
+        
+          [
+            [
+              'AL-1',
+              'overdue',
+        +     0,
+        +     1500
+        -     1000,
+        -     500
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'AL-1'
+          1: 'overdue'
+          2: 1000
+          3: 500
+      actual:
+        0:
+          0: 'AL-1'
+          1: 'overdue'
+          2: 0
+          3: 1500
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/dy1-e6/test/devir-d4a6-odeme-rolu.test.mjs:112:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: yeni yıl Mutabakat Testi yeşil
+    ok 5 - yeni yıl Mutabakat Testi yeşil
+      ---
+      duration_ms: 14.666373
+      type: 'test'
+      ...
+    1..5
+not ok 6 - D4a TUR 6 — İş 3 / BM-6: ödeme rolündeki açık kalem işaretle (devir_role) tek borç sırasına ÖDEME olarak girer; devirli = devirsiz
+  ---
+  duration_ms: 2768.970851
+  type: 'suite'
+  location: '/dev/shm/dy1-e6/test/devir-d4a6-odeme-rolu.test.mjs:65:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: D4a TUR 6 — İş 2: stok açılışı değeri kuruşu kuruşuna (S-D4A4-1 = A) ve faturasız girişin K değeri K'deki kart fiyatıyla (S-D4B1-1 = A)
+    # Subtest: ön koşul (devirsiz, bugün): R 1.000 Adet / 1.000,07; Q kart fiyatı 120,00; fiyat geçmişinde Q'nun 05.01.2027 değişikliği (100 → 120)
+    not ok 1 - ön koşul (devirsiz, bugün): R 1.000 Adet / 1.000,07; Q kart fiyatı 120,00; fiyat geçmişinde Q'nun 05.01.2027 değişikliği (100 → 120)
+      ---
+      duration_ms: 2.920478
+      type: 'test'
+      location: '/dev/shm/dy1-e6/test/devir-d4a6-stok-degeri.test.mjs:70:3'
+      failureType: 'testCodeFailure'
+      error: 'no such table: stock_price_history'
+      code: 'ERR_SQLITE_ERROR'
+      stack: |-
+        prepare (file:///dev/shm/dy1-e6/server/lib/db.mjs:79:22)
+        query (file:///dev/shm/dy1-e6/server/lib/db.mjs:378:14)
+        Object.all (file:///dev/shm/dy1-e6/server/lib/db.mjs:396:28)
+        TestContext.<anonymous> (file:///dev/shm/dy1-e6/test/devir-d4a6-stok-degeri.test.mjs:75:27)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: kuru koşu biter ('done')
+    ok 2 - kuru koşu biter ('done')
+      ---
+      duration_ms: 0.236508
+      type: 'test'
+      ...
+    # Subtest: kuru koşu: BÜTÜN değişmezler yeşil (tabanda mutabakat-yeni-yil stock:opening / opening:519 kırmızı)
+    not ok 3 - kuru koşu: BÜTÜN değişmezler yeşil (tabanda mutabakat-yeni-yil stock:opening / opening:519 kırmızı)
+      ---
+      duration_ms: 1.764192
+      type: 'test'
+      location: '/dev/shm/dy1-e6/test/devir-d4a6-stok-degeri.test.mjs:84:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + [
+        +   {
+        +     ayrinti: '{"kirmizi":[{"kod":"stock:opening","ad":"Açılış Stoku ↔ Ana Defter (B 153 / A 519)","adet":1,"ornek":["stock-open:devir-2026-stok-stock-8f089207-0a5f-497c-b5da-f34cfe65025c: defter 153 1000.07 / 519 1000.07 · hareket 1000.1"]},{"kod":"opening:519","ad":"Açılış Karşılığı (519 Eşleştirilecek Açılış Bakiyeleri = Kasa, cari, banka, stok, taksit ve evrak açılışları + fişler)","adet":1,"fark":0.03,"defter":0,"beklenen":-0.03}]}',
+        +     kod: 'mutabakat-yeni-yil'
+        +   }
+        + ]
+        - []
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+        0:
+          kod: 'mutabakat-yeni-yil'
+          ayrinti: '{"kirmizi":[{"kod":"stock:opening","ad":"Açılış Stoku ↔ Ana Defter (B 153 / A 519)","adet":1,"ornek":["stock-open:devir-2026-stok-stock-8f089207-0a5f-497c-b5da-f34cfe65025c: defter 153 1000.07 / 519 1000.07 · hareket 1000.1"]},{"kod":"opening:519","ad":"Açılış Karşılığı (519 Eşleştirilecek Açılış Bakiyeleri = Kasa, cari, banka, stok, taksit ve evrak açılışları + fişler)","adet":1,"fark":0.03,"defter":0,"beklenen":-0.03}]}'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/dy1-e6/test/devir-d4a6-stok-degeri.test.mjs:86:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: takaslı devir biter ('done')
+    not ok 4 - takaslı devir biter ('done')
+      ---
+      duration_ms: 0.547198
+      type: 'test'
+      location: '/dev/shm/dy1-e6/test/devir-d4a6-stok-degeri.test.mjs:89:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Hazırlanan kopyalarda devrin denetimi tutmadı: Mutabakat Testi (Yeni Yıl).","neden":"Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı.","neYapmali":["Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın.","Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin.","Sorun sürerse Devir Raporu'nu destek ekibine iletin."],"nereye":{"ekran":"Yönetim › Sistem › Mutabakat Testi","hedef":"admin:integrity"},"git":{"ekran":"Yönetim › Sistem › Mutabakat Testi","hedef":"admin:integrity"},"metin":"Hazırlanan kopyalarda devrin denetimi tutmadı: Mutabakat Testi (Yeni Yıl). Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı. Yapılacaklar: (1) Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın. (2) Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin. (3) Sorun sürerse Devir Raporu'nu destek ekibine iletin. Gidilecek yer: Yönetim › Sistem › Mutabakat Testi. Verileriniz değişmedi; hazırlanan kopyalar silindi.","guvence":"Verileriniz değişmedi; hazırlanan kopyalar silindi."}]
+        
+        'stopped' !== 'done'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'done'
+      actual: 'stopped'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/dy1-e6/test/devir-d4a6-stok-degeri.test.mjs:91:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: yeni yıl: ürün başına TEK açılış satırı; tutar R 1.000,07, Q 700,00 (devir izli); Q'nun kartı bugünkü fiyat 120,00
+    not ok 5 - yeni yıl: ürün başına TEK açılış satırı; tutar R 1.000,07, Q 700,00 (devir izli); Q'nun kartı bugünkü fiyat 120,00
+      ---
+      duration_ms: 0.220701
+      type: 'test'
+      location: '/dev/shm/dy1-e6/test/devir-d4a6-stok-degeri.test.mjs:95:3'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'app')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/dy1-e6/test/devir-d4a6-stok-degeri.test.mjs:96:27)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: yeni yıl: Mutabakat YEŞİL (stock:opening ve opening:519 dahil); Ana Defter 153 = 1.700,07 (B), 519 = 0
+    not ok 6 - yeni yıl: Mutabakat YEŞİL (stock:opening ve opening:519 dahil); Ana Defter 153 = 1.700,07 (B), 519 = 0
+      ---
+      duration_ms: 0.205907
+      type: 'test'
+      location: '/dev/shm/dy1-e6/test/devir-d4a6-stok-degeri.test.mjs:106:3'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'api')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/dy1-e6/test/devir-d4a6-stok-degeri.test.mjs:107:46)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Stok Hareketleri (Ocak): Açılış Stoku Değeri 1.700,07; satır tutarları 1.000,07 ve 700,00
+    not ok 7 - Stok Hareketleri (Ocak): Açılış Stoku Değeri 1.700,07; satır tutarları 1.000,07 ve 700,00
+      ---
+      duration_ms: 0.323685
+      type: 'test'
+      location: '/dev/shm/dy1-e6/test/devir-d4a6-stok-degeri.test.mjs:113:3'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'api')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/dy1-e6/test/devir-d4a6-stok-degeri.test.mjs:114:59)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: arşiv: Q'nun kartı K fiyatıyla (100,00) — kapanışta dondurulan kart da 100,00; R'nin kartı değişmez
+    not ok 8 - arşiv: Q'nun kartı K fiyatıyla (100,00) — kapanışta dondurulan kart da 100,00; R'nin kartı değişmez
+      ---
+      duration_ms: 0.25896
+      type: 'test'
+      location: '/dev/shm/dy1-e6/test/devir-d4a6-stok-degeri.test.mjs:122:3'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'server')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/dy1-e6/test/devir-d4a6-stok-degeri.test.mjs:123:36)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..8
+not ok 7 - D4a TUR 6 — İş 2: stok açılışı değeri kuruşu kuruşuna (S-D4A4-1 = A) ve faturasız girişin K değeri K'deki kart fiyatıyla (S-D4B1-1 = A)
+  ---
+  duration_ms: 3343.807176
+  type: 'suite'
+  location: '/dev/shm/dy1-e6/test/devir-d4a6-stok-degeri.test.mjs:44:1'
+  failureType: 'subtestsFailed'
+  error: '7 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: D4a TUR 6 — İş 5: Tablodan Aktar, Kayıt Tarihi ≤K satırı atlar
+    # Subtest: ön koşul: devir tabanı 31.12.2026; tabloda iki kişi; kart yok
+    ok 1 - ön koşul: devir tabanı 31.12.2026; tabloda iki kişi; kart yok
+      ---
+      duration_ms: 0.971758
+      type: 'test'
+      ...
+    # Subtest: aktarım: ≤K satır nedeniyle atlanır (rapor), K+1 satır kart açar; veri tabanında yalnız bir kart ve onun borcu
+    ok 2 - aktarım: ≤K satır nedeniyle atlanır (rapor), K+1 satır kart açar; veri tabanında yalnız bir kart ve onun borcu
+      ---
+      duration_ms: 122.641252
+      type: 'test'
+      ...
+    1..2
+ok 8 - D4a TUR 6 — İş 5: Tablodan Aktar, Kayıt Tarihi ≤K satırı atlar
+  ---
+  duration_ms: 518.788664
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 6 — İş 5: v2.5.1'in GERÇEK verisinde zincirleme göç (54 → 63) ve devir: devirli = devirsiz
+    # Subtest: göç: şema 63; göç öncesi yedek alındı; satır sayıları aynen; yeni tablolar boş; Mutabakat yeşil (devirsiz dosya)
+    not ok 1 - göç: şema 63; göç öncesi yedek alındı; satır sayıları aynen; yeni tablolar boş; Mutabakat yeşil (devirsiz dosya)
+      ---
+      duration_ms: 1.36882
+      type: 'test'
+      location: '/dev/shm/dy1-e6/test/devir-d4a6-v251-zincir.test.mjs:81:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        59 !== 63
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 63
+      actual: 59
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/dy1-e6/test/devir-d4a6-v251-zincir.test.mjs:83:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: devir: kuru koşu ve takaslı devir 'done' (ölçüm şartı atlanmadan); bütün değişmezler tutar
+    not ok 2 - devir: kuru koşu ve takaslı devir 'done' (ölçüm şartı atlanmadan); bütün değişmezler tutar
+      ---
+      duration_ms: 0.379402
+      type: 'test'
+      location: '/dev/shm/dy1-e6/test/devir-d4a6-v251-zincir.test.mjs:93:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı).","neden":"Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı.","neYapmali":["Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın.","Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin.","Sorun sürerse Devir Raporu'nu destek ekibine iletin."],"nereye":{"ekran":"Yönetim › Sistem › Mutabakat Testi","hedef":"admin:integrity"},"git":{"ekran":"Yönetim › Sistem › Mutabakat Testi","hedef":"admin:integrity"},"metin":"Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı). Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı. Yapılacaklar: (1) Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın. (2) Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin. (3) Sorun sürerse Devir Raporu'nu destek ekibine iletin. Gidilecek yer: Yönetim › Sistem › Mutabakat Testi. Verileriniz değişmedi; hazırlanan kopyalar silindi.","guvence":"Verileriniz değişmedi; hazırlanan kopyalar silindi."}]
+        
+        'stopped' !== 'done'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'done'
+      actual: 'stopped'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/dy1-e6/test/devir-d4a6-v251-zincir.test.mjs:95:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: devirli dosya: yeni yılın Mutabakat'ı yeşil; okumalar devirsiz dosyayla AYNI
+    not ok 3 - devirli dosya: yeni yılın Mutabakat'ı yeşil; okumalar devirsiz dosyayla AYNI
+      ---
+      duration_ms: 0.216526
+      type: 'test'
+      location: '/dev/shm/dy1-e6/test/devir-d4a6-v251-zincir.test.mjs:100:3'
+      failureType: 'testCodeFailure'
+      error: 'takaslı devir bitmedi'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/dy1-e6/test/devir-d4a6-v251-zincir.test.mjs:101:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 9 - D4a TUR 6 — İş 5: v2.5.1'in GERÇEK verisinde zincirleme göç (54 → 63) ve devir: devirli = devirsiz
+  ---
+  duration_ms: 2715.305225
+  type: 'suite'
+  location: '/dev/shm/dy1-e6/test/devir-d4a6-v251-zincir.test.mjs:60:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..9
+# tests 38
+# suites 9
+# pass 10
+# fail 28
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 21001.620589

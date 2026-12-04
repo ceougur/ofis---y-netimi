@@ -1,0 +1,35 @@
+test/devir-d4a6-iletiler.test.mjs	geçti 0	kaldı 5
+?	geçti 10	kaldı 0
+test/devir-d4a6-kayit-tahsilati.test.mjs	geçti 0	kaldı 6
+test/devir-d4a6-kdv-ozeti.test.mjs	geçti 0	kaldı 5
+test/devir-d4a6-odeme-rolu.test.mjs	geçti 0	kaldı 2
+test/devir-d4a6-stok-degeri.test.mjs	geçti 0	kaldı 7
+test/devir-d4a6-v251-zincir.test.mjs	geçti 0	kaldı 3
+KALDI	test/devir-d4a6-iletiler.test.mjs	NE OLDU: kesim günü, alt hesaplar, yönlü tutar; 'POS' / 'Eski Hareketler' yok	Expected values to be strictly equal: | + actual - expected | + 'Devir için son işlem tarihinde (31.12.2026) hesabı atanmamış banka / POS bakiyesi var: 309.04 Kurumsal Kart (Silinmiş) alacak yönünde 12.345,50 TL ve 300.02 Hesabı Atanmamış Eski Hareketler alacak 
+KALDI	test/devir-d4a6-iletiler.test.mjs	NEDEN ve NE YAPMALI: tanım bulunamıyor; yeniden tanımlayıp bakiyeyi aktarın ya da kapatın; gidilecek yer Banka › Hesaplar	The input did not match the regular expression /tanımı programda bulunamıyor/. Input:
+KALDI	test/devir-d4a6-iletiler.test.mjs	tek alt hesapta tekil cümle	The input did not match the regular expression /tanımı bulunamayan bir banka alt hesabında bakiye var: 309\.04/. Input:
+KALDI	test/devir-d4a6-iletiler.test.mjs	NE OLDU: 100 Kasa beklenen 50,00 / bulunan 51,00; Mutabakat Testi adımı yok; canlının Mutabakat'ı ölçüldü (kırmızısız)	The input did not match the regular expression /100 Kasa[^:]*: beklenen borç yönünde 50,00 TL, bulunan borç yönünde 51,00 TL/. Input:
+KALDI	test/devir-d4a6-iletiler.test.mjs	KURU KOŞU da aynı nedenle durur ('stopped', 'degismez'; 'done' DEĞİL)	The input did not match the regular expression /100 Kasa[^:]*: beklenen borç yönünde 50,00 TL, bulunan borç yönünde 51,00 TL/. Input:
+KALDI	test/devir-d4a6-kayit-tahsilati.test.mjs	kuru koşu durmaz; BÜTÜN değişmezler yeşil (tabanda 'devirli-devirsiz-bekleyen' 336.90 beklenen −170.000 bulunan −20.000 kuruş, 519 beklenen 0 bulunan 	Expected values to be strictly deep-equal: | + actual - expected | + [
+KALDI	test/devir-d4a6-kayit-tahsilati.test.mjs	takaslı devir biter ('done'); yeni yıl dosyası açılır	[{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı).","neden":"Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı.","neYapmali":["Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın.","Ön İzleme'yi yeniden başlatıp Devir Ra
+KALDI	test/devir-d4a6-kayit-tahsilati.test.mjs	yeni yıl: kayıt tahsilatı alt defterinin TEK açılışı (01.01.2027, −1.500,00, devir izli); ≤K kayıt tahsilatları budandı, Ocak tahsilatı AYNEN	"Cannot read properties of undefined (reading 'app')"
+KALDI	test/devir-d4a6-kayit-tahsilati.test.mjs	devirli = devirsiz: mizan 100 / 336 / 336.90 (519 = 0); Mutabakat YEŞİL	"Cannot read properties of undefined (reading 'api')"
+KALDI	test/devir-d4a6-kayit-tahsilati.test.mjs	açılış Ocak hareketi SAYILMAZ: Kayıt Tahsilatları (Ocak) 1 tahsilat / 200,00 ve Kasa Hareketleri (Ocak) özeti devirli = devirsiz	"Cannot read properties of undefined (reading 'api')"
+KALDI	test/devir-d4a6-kayit-tahsilati.test.mjs	Yevmiye (Ocak): açılış maddesi 'Devir · Kayıt Tahsilatı Açılışı' (B 519 / A 336.90 1.500,00, 01.01.2027); kayıt tahsilatı maddesi olarak değil	"Cannot read properties of undefined (reading 'api')"
+KALDI	test/devir-d4a6-kdv-ozeti.test.mjs	yeni yıl dosyası: iki alış faturasının KDV satırları devir izli (A-12 bir oran, A-13 iki oran); devirsiz dosyada tablo boş	'no such table: vat_invoice_openings'
+KALDI	test/devir-d4a6-kdv-ozeti.test.mjs	KDV Özeti (Ocak): satırlar, TOPLAM satırları ve özet devirli = devirsiz	satırlar | + actual - expected
+KALDI	test/devir-d4a6-kdv-ozeti.test.mjs	KDV Özeti (Şubat): satırlar, TOPLAM satırları ve özet devirli = devirsiz	satırlar | + actual - expected | + []
+KALDI	test/devir-d4a6-kdv-ozeti.test.mjs	KDV Özeti (Yıl): satırlar, TOPLAM satırları ve özet devirli = devirsiz	satırlar | + actual - expected
+KALDI	test/devir-d4a6-kdv-ozeti.test.mjs	KDV Özeti (ay ortası): satırlar, TOPLAM satırları ve özet devirli = devirsiz	satırlar | + actual - expected | + []
+KALDI	test/devir-d4a6-odeme-rolu.test.mjs	yeni yıl dosyası: T1 / T2'nin açık kalemi borç satırı + devir_role 'odeme'; M'ninki ve öbür bütün satırlar işaretsiz ('')	'no such column: devir_role'
+KALDI	test/devir-d4a6-odeme-rolu.test.mjs	faturalar (Ödenen / Açık / durum), Cari Listesi, cari kartı, Vade Takip, Ocak Tahsilat raporu ve Kasa Hareketleri: devirli = devirsiz	T1 faturası | + actual - expected
+KALDI	test/devir-d4a6-stok-degeri.test.mjs	ön koşul (devirsiz, bugün): R 1.000 Adet / 1.000,07; Q kart fiyatı 120,00; fiyat geçmişinde Q'nun 05.01.2027 değişikliği (100 → 120)	'no such table: stock_price_history'
+KALDI	test/devir-d4a6-stok-degeri.test.mjs	kuru koşu: BÜTÜN değişmezler yeşil (tabanda mutabakat-yeni-yil stock:opening / opening:519 kırmızı)	Expected values to be strictly deep-equal: | + actual - expected | + [
+KALDI	test/devir-d4a6-stok-degeri.test.mjs	takaslı devir biter ('done')	[{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Hazırlanan kopyalarda devrin denetimi tutmadı: Mutabakat Testi (Yeni Yıl).","neden":"Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı.","neYapmali":["Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın.","Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin.","Sorun sürerse De
+KALDI	test/devir-d4a6-stok-degeri.test.mjs	yeni yıl: ürün başına TEK açılış satırı; tutar R 1.000,07, Q 700,00 (devir izli); Q'nun kartı bugünkü fiyat 120,00	"Cannot read properties of undefined (reading 'app')"
+KALDI	test/devir-d4a6-stok-degeri.test.mjs	yeni yıl: Mutabakat YEŞİL (stock:opening ve opening:519 dahil); Ana Defter 153 = 1.700,07 (B), 519 = 0	"Cannot read properties of undefined (reading 'api')"
+KALDI	test/devir-d4a6-stok-degeri.test.mjs	Stok Hareketleri (Ocak): Açılış Stoku Değeri 1.700,07; satır tutarları 1.000,07 ve 700,00	"Cannot read properties of undefined (reading 'api')"
+KALDI	test/devir-d4a6-stok-degeri.test.mjs	arşiv: Q'nun kartı K fiyatıyla (100,00) — kapanışta dondurulan kart da 100,00; R'nin kartı değişmez	"Cannot read properties of undefined (reading 'server')"
+KALDI	test/devir-d4a6-v251-zincir.test.mjs	göç: şema 63; göç öncesi yedek alındı; satır sayıları aynen; yeni tablolar boş; Mutabakat yeşil (devirsiz dosya)	Expected values to be strictly equal:
+KALDI	test/devir-d4a6-v251-zincir.test.mjs	devir: kuru koşu ve takaslı devir 'done' (ölçüm şartı atlanmadan); bütün değişmezler tutar	[{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı).","neden":"Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı.","neYapmali":["Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın.","Ön İzleme'yi yeniden başlatıp Devir Ra
+KALDI	test/devir-d4a6-v251-zincir.test.mjs	devirli dosya: yeni yılın Mutabakat'ı yeşil; okumalar devirsiz dosyayla AYNI	'takaslı devir bitmedi'

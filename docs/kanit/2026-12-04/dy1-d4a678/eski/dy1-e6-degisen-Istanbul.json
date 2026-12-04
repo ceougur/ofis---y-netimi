@@ -1,0 +1,48 @@
+{
+  "ad": "dy1-e6-degisen-Istanbul",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/devir-d4a5-evrak.test.mjs test/devir-d4a1-uzman.test.mjs test/devir-d4b2-ileti.test.mjs",
+  "commit": "85ca5a7b94b43432ee9e15aff2a5459937ee97ff",
+  "dal": "HEAD",
+  "kirli": 3,
+  "izlenmeyen": 9,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T06:11:37.895Z",
+  "sure_sn": 7.1,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 18,
+    "gecen": 15,
+    "basarisiz": 3,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 3 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4a tur 1 — uzmanın ilk kabul testi (ekran / rapor) + S-UZ-1 + devir satırı koruması › banka: açılış günü K+1 (01.01.2027), devir açılışı Açılışı Düzelt ile değişmez; devirden SONRA açılan hesabın kendi açılışı düzeltilir",
+      "konum": "test/devir-d4a1-uzman.test.mjs:134:3",
+      "hata": "{\"account\":{\"id\":\"bacc-522ec244-5eed-473d-a158-461d65bcdc6a\",\"code\":\"ZIR-TL\",\"gl\":\"102\",\"glSub\":\"102.01\",\"kind\":\"demand\",\"kindLabel\":\"Vadesiz\",\"bankName\":\"Ziraat Bankası\",\"name\":\"Ana TL Hesabı\",\"label\":\"Ziraat Bankası · Ana TL Hesabı\",\"currency\":\"TRY\",\"iban\":\"\",\"ibanText\":\"\",\"accountNo\":\"\",\"branchNa · 200 !== 409 (beklenen 409, gelen 200)"
+    },
+    {
+      "ad": "D4a TUR 5 — İş 3 / 4: evrağın fatura bağı ve K'de bankada tahsildeki evrak yeni yılda › devirli = devirsiz (devirden hemen sonra): 101 / 101.01 / 101.02 / 102 / 120, carinin kartı, evrak durumları; Mutabakat yeşil",
+      "konum": "test/devir-d4a5-evrak.test.mjs:156:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · ... Skipped lines"
+    },
+    {
+      "ad": "D4b tur 2 — takasın iletileri ve bakım kapısı (DEVİR NEDEN DURDU) › takas kataloğunun HER nedeni üretilir: dört alan temiz, tablo adı yok, durduranlarda en az iki adım ve verinin hâlini söyleyen güvence; uyarılar 'uyarir'",
+      "konum": "test/devir-d4b2-ileti.test.mjs:26:3",
+      "hata": "The input did not match the regular expression /\\(31\\.12\\.2026\\) tanımı bulunamayan bir banka alt hesabında bakiye var: 102\\.00 Hesabı Atanmamış Eski Hareketler borç yönünde 1\\.086\\.409,65 TL/. Input: · 'Devir için son işlem tarihinde (31.12.2026) hesabı atanmamış banka / POS bakiyesi var: 102.00 Hesabı Atanmamış Eski Hareketler borç yönünde 1.086.409,65 TL.' (beklenen , gelen Devir için son işlem tarihinde (31.12.2026) hesabı atanmamış banka / POS bakiyesi var: 102.00 Hesabı Atanmamış Eski Hareketler borç yönünde 1.086.409,65 TL.)"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/dy1/kanit/2026-12-04/dy1-e6-degisen-Istanbul.log",
+  "klasor": "/dev/shm/dy1-e6",
+  "ham_cikti_sha256": "5d375b09c2212c6a089970c460e1f66bab7274058cfe10e33aa89481a7526e66",
+  "ham_cikti_bayt": 13375
+}

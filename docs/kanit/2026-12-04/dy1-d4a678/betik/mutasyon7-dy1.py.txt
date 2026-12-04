@@ -1,0 +1,63 @@
+"""D4a TUR 7 — Kanıt 7 mutasyon: her düzeltilen kural için en az bir mutant, AYRI kopyada (/dev/shm/d4a7-mut/kod — git worktree, HEAD), iki saat dilimi.
+Kullanım: python3 -I mutasyon.py <kopya kökü> <çıktı.json> [mutant adı ...]
+Her mutant: dosyaya tek değişiklik (metin tam bir kez geçmeli), ilgili test dosyaları UTC ve Europe/Istanbul'da koşulur, dosya geri yazılır.
+Beklenen: her mutantta en az bir test kırmızı (iki TZ'de de). Yaşayan mutant raporda 'YAŞADI'."""
+import json, os, re, subprocess, sys, time
+
+ROOT = sys.argv[1]
+OUT = sys.argv[2]
+ONLY = set(sys.argv[3:])
+T = lambda name: f"test/{name}.test.mjs"
+MUTANTS = [
+    ("M01-integrity-devir-dali-kapali", "server/lib/integrity.mjs", "            ? devirFile\n", "            ? false\n", ["devir-d4a7-bekleyen-sinifi"]),
+    ("M02-integrity-yon-ters", "server/lib/integrity.mjs", "(c.direction = 'in' AND d.kind <> 'debt')", "(c.direction = 'in' AND d.kind <> 'credit')", ["devir-d4a7-bekleyen-sinifi"]),
+    ("M03-apply-mutabakat-yeni-yil-kabul-disi", "server/lib/devir/apply.mjs", 'mutabakat("yeni-yil", yeniYil.integrity, true);', 'mutabakat("yeni-yil", yeniYil.integrity, false);', ["devir-d4b1-uygula", "devir-d4a7-bekleyen-sinifi"]),
+    ("M04-apply-yeni-k-oncesi-madde-kabul-disi", "server/lib/devir/apply.mjs", '"yeni-yil", true, y6.length === 0', '"yeni-yil", false, y6.length === 0', ["devir-d4b1-uygula"]),
+    ("M05-apply-devirli-devirsiz-bekleyen-kabul-disi", "server/lib/devir/apply.mjs", '"yeni-yil", true, y5pending.length === 0', '"yeni-yil", false, y5pending.length === 0', ["devir-d4b1-uygula"]),
+    ("M06-worker-mutabakat-yeni-yil-sayilmaz", "server/lib/devir/devir-worker.mjs", "const bozuk = degismezler.filter(row => !row.ok);", 'const bozuk = degismezler.filter(row => !row.ok && row.kod !== "mutabakat-yeni-yil");', ["devir-d4a7-bekleyen-sinifi"]),
+    ("M07-preflight-ters-kaydet-suzgeci-yok", "server/lib/devir/preflight.mjs", "const blocking = lockTo ? activeVouchers.filter(row => lockTo < dayBefore(row.tarih)) : activeVouchers;", "const blocking = activeVouchers;", ["devir-d4a7-kural-farki-etkin-fis", "kilit2-ileti-adimlari-251"]),
+    ("M08-preflight-ters-kayit-k-sonrasi-yok", "server/lib/devir/preflight.mjs", "if (Number(facts.tersKayitKSonrasi?.adet) > 0)", "if (false)", ["devir-d4a7-on-izleme-nedenleri"]),
+    ("M09-preflight-pos-bekleyen-yok", "server/lib/devir/preflight.mjs", "if (posPending.length)", "if (false)", ["devir-d4a7-on-izleme-nedenleri"]),
+    ("M10-preflight-atanmamis-banka-yok", "server/lib/devir/preflight.mjs", "if (unassigned.length)", "if (false)", ["devir-d4a7-on-izleme-nedenleri"]),
+    ("M11-preflight-atanmamis-00-dahil", "server/lib/devir/preflight.mjs", 'row.atanmamis && row.minor && !((row.hesap === "102" && row.alt === "102.00") || (row.hesap === "108" && row.alt === "108.00"))', "row.atanmamis && row.minor", ["devir-d4a7-on-izleme-nedenleri"]),
+    ("M12-iletiler-on-izleme-cumlesi", "server/lib/devir/iletiler.mjs", 'yeni yılda kaybolur, bu yüzden devir ${onIzleme ? "duruyor" : "başlatılmadı"}', 'yeni yılda kaybolur, bu yüzden devir başlatılmadı', ["devir-d4a7-on-izleme-nedenleri"]),
+    ("M13-apply-evrak-no-bos", "server/lib/devir/apply.mjs", 'no: slipNo.get(row.id) || ""', 'no: ""', ["devir-d4a7-evrak-kunye"]),
+    ("M14-plan-tahsil-fisi-yok", "server/lib/devir/plan.mjs", 'const slip = item.stateK === "bank" && item.collection ?', "const slip = false ?", ["devir-d4a7-evrak-kunye"]),
+    ("M15-okuyucu-devir-kalemi-tanimaz", "server/lib/devir/plan-reader.mjs", "if (match) return { kind: match[1], id: match[2] };", "if (match) return null;", ["devir-d4a7-yenile-okuyucu"]),
+    ("M16-okuyucu-arsiv-basvurusu-yok", "server/lib/devir/plan-reader.mjs", "const old = refs.get(`${table}|${rowId}|${field}`);", "const old = undefined;", ["devir-d4a7-yenile-okuyucu"]),
+    ("M17-okuyucu-mahsup-karsi-satir-yok", "server/lib/devir/plan-reader.mjs", "  take(\"invoice_offsets\", \"counter_id\", \"date\", \"date > ?1 AND counter_type = 'entry'\", { entryAllowed: true });\n", "", ["devir-d4a7-yenile-okuyucu"]),
+    ("M18-odeme-sozu-tasinmaz", "server/lib/devir/apply.mjs", 'line.vade || "", line.beklenenTarih || "", line.acilis', 'line.vade || "", "", line.acilis', ["devir-d4a7-odeme-sozu"]),
+    ("M19-takas-iletisi-ham-nesne", "server/lib/devir/iletiler.mjs", 'return devirIletisi({ kod: key, seviye: "durdurur", ...DEVIR_TAKAS_NEDENLERI[key](ayrinti || {}) });', 'return ({ kod: key, seviye: "durdurur", ...DEVIR_TAKAS_NEDENLERI[key](ayrinti || {}) });', ["devir-d3-ileti"]),
+]
+
+def run(test, tz):
+    env = dict(os.environ, TZ=tz, HUKUK_LICENSE_URL="http://127.0.0.1:9")
+    t0 = time.time()
+    p = subprocess.run(["timeout", "-k", "5", "900", "node", "--test", "--test-concurrency=1", T(test)], cwd=ROOT, env=env, capture_output=True, text=True)
+    out = p.stdout + p.stderr
+    num = lambda k: int((re.findall(rf"^# {k} (\d+)$", out, re.M) or ["-1"])[-1])
+    fails = re.findall(r"^\s*not ok \d+ - (.*)$", out, re.M)
+    return {"test": test, "tz": tz, "cikis": p.returncode, "tests": num("tests"), "pass": num("pass"), "fail": num("fail"), "cancelled": num("cancelled"), "ilkKirmizi": [f[:200] for f in fails[:3]], "sn": round(time.time() - t0)}
+
+results = []
+for name, rel, frm, to, tests in MUTANTS:
+    if ONLY and name not in ONLY:
+        continue
+    path = os.path.join(ROOT, rel)
+    orig = open(path, encoding="utf-8").read()
+    n = orig.count(frm)
+    if n != 1:
+        results.append({"mutant": name, "hata": f"metin {n} kez geçiyor"})
+        print(name, "UYGULANAMADI", n, flush=True)
+        continue
+    open(path, "w", encoding="utf-8").write(orig.replace(frm, to))
+    try:
+        runs = [run(test, tz) for tz in ("UTC", "Europe/Istanbul") for test in tests]
+    finally:
+        open(path, "w", encoding="utf-8").write(orig)
+    killed = {tz: any(r["fail"] > 0 or r["cikis"] != 0 for r in runs if r["tz"] == tz) for tz in ("UTC", "Europe/Istanbul")}
+    verdict = "ÖLDÜ (iki TZ)" if all(killed.values()) else "YAŞADI" if not any(killed.values()) else f"KISMİ {killed}"
+    results.append({"mutant": name, "dosya": rel, "sonuc": verdict, "kosular": runs})
+    print(name, verdict, [(r["tz"], r["test"], r["pass"], r["fail"]) for r in runs], flush=True)
+    json.dump(results, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+json.dump(results, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

@@ -1,0 +1,12 @@
+#!/bin/bash
+D=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/dy1
+N="node --disable-warning=ExperimentalWarning --test --test-concurrency=1"
+for tz in UTC Europe/Istanbul; do n=${tz#*/}
+  bash $D/kos.sh /dev/shm/dy1-e6 $tz e6-degisen-$n 1200 -- $N test/devir-d4a5-evrak.test.mjs test/devir-d4a1-uzman.test.mjs test/devir-d4b2-ileti.test.mjs
+done
+cd /dev/shm/dy1-e7; T7=$(ls test/devir-d4a7-*.test.mjs | tr '\n' ' ')
+for tz in UTC Europe/Istanbul; do n=${tz#*/}; bash $D/kos.sh /dev/shm/dy1-e7 $tz e7-yeni-$n 1200 -- $N $T7; done
+git -C /dev/shm/dy1-e7 apply $D/d4a7-kanca-yalniz.patch || exit 1
+for tz in UTC Europe/Istanbul; do n=${tz#*/}; bash $D/kos.sh /dev/shm/dy1-e7 $tz e7-kanca-bekleyen-$n 1200 -- $N test/devir-d4a7-bekleyen-sinifi.test.mjs; done
+for tz in UTC Europe/Istanbul; do n=${tz#*/}; bash $D/kos.sh /dev/shm/dy1-e8 $tz e8-yeni-$n 1200 -- $N test/devir-d4a8-kdv-mahsup.test.mjs; done
+echo ZINCIR-BITTI

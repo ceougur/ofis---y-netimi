@@ -1,0 +1,7 @@
+?	geçti 15	kaldı 0
+test/devir-d4a1-uzman.test.mjs	geçti 0	kaldı 1
+test/devir-d4a5-evrak.test.mjs	geçti 0	kaldı 1
+test/devir-d4b2-ileti.test.mjs	geçti 0	kaldı 1
+KALDI	test/devir-d4a1-uzman.test.mjs	banka: açılış günü K+1 (01.01.2027), devir açılışı Açılışı Düzelt ile değişmez; devirden SONRA açılan hesabın kendi açılışı düzeltilir	{"account":{"id":"bacc-33bbb543-97f2-4af4-9c0e-fff676af4d39","code":"ZIR-TL","gl":"102","glSub":"102.01","kind":"demand","kindLabel":"Vadesiz","bankName":"Ziraat Bankası","name":"Ana TL Hesabı","label":"Ziraat Bankası · Ana TL Hesabı","currency":"TRY","iban":"","ibanText":"","accountNo":"","branchNa
+KALDI	test/devir-d4a5-evrak.test.mjs	devirli = devirsiz (devirden hemen sonra): 101 / 101.01 / 101.02 / 102 / 120, carinin kartı, evrak durumları; Mutabakat yeşil	Expected values to be strictly deep-equal: | + actual - expected
+KALDI	test/devir-d4b2-ileti.test.mjs	takas kataloğunun HER nedeni üretilir: dört alan temiz, tablo adı yok, durduranlarda en az iki adım ve verinin hâlini söyleyen güvence; uyarılar 'uyar	The input did not match the regular expression /\(31\.12\.2026\) tanımı bulunamayan bir banka alt hesabında bakiye var: 102\.00 Hesabı Atanmamış Eski Hareketler borç yönünde 1\.086\.409,65 TL/. Input:

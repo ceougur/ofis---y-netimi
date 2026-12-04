@@ -1,0 +1,41 @@
+# Kullanım: python3 -I tap-ozet.py <tap.txt> [--neden]  → dosya başına yaprak test geçti/kaldı; --neden ile kalanların ilk hata satırı
+import sys,re,collections
+f=sys.argv[1]; neden='--neden' in sys.argv
+L=open(f,encoding='utf-8',errors='replace').read().split('\n')
+res=collections.OrderedDict(); fails=[]
+i=0
+while i<len(L):
+    m=re.match(r'^(\s*)(ok|not ok) \d+ - (.*)$',L[i])
+    if m:
+        ind=len(m.group(1)); st=m.group(2); name=m.group(3)
+        loc='?'; typ='?'; err=''
+        j=i+1
+        if j<len(L) and L[j].strip()=='---':
+            j+=1
+            while j<len(L) and L[j].strip()!='...':
+                s=L[j].strip()
+                if s.startswith('location:'): loc=s.split("'")[1] if "'" in s else s
+                if s.startswith('type:'): typ=s.split("'")[1] if "'" in s else s
+                if s.startswith('error:') and not err:
+                    e=s[6:].strip()
+                    if e in ('|-','|','>-'):
+                        k=j+1
+                        while k<len(L) and not L[k].strip(): k+=1
+                        e=L[k].strip() if k<len(L) else ''
+                        # bir satır daha (actual) varsa ekle
+                        for kk in range(k+1,min(k+4,len(L))):
+                            t=L[kk].strip()
+                            if t.startswith('+ ') or t.startswith('- '): e+=' | '+t[:200]
+                    err=e[:400]
+                j+=1
+        fn=re.sub(r':\d+:\d+$','',loc); fn=re.sub(r'^.*?/(test/)',r'\1',fn)
+        if typ=='test':
+            r=res.setdefault(fn,[0,0]); r[0 if st=='ok' else 1]+=1
+            if st=='not ok': fails.append((fn,name,err))
+        elif typ=='?' and st=='not ok' and ind==0:
+            res.setdefault(fn,[0,0])[1]+=0; fails.append((fn,'[dosya düzeyi] '+name,err))
+        i=j
+    else: i+=1
+for k,(p,q) in res.items(): print(f'{k}\tgeçti {p}\tkaldı {q}')
+if neden:
+    for fn,n,e in fails: print(f'KALDI\t{fn}\t{n[:150]}\t{e}')

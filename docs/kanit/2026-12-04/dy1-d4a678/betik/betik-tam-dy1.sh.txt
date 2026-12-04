@@ -1,0 +1,20 @@
+#!/bin/bash
+# DY1 — tam npm test DÖRT PARÇA (TUR 8 betik-tam8 yöntemi): package.json "test" kümesi test/**/*.test.mjs, LC_ALL=C sıralı, dörde bölünür, --test-concurrency=1, UTC.
+# Kod: TAM sınama ağacı /dev/shm/dy1-sin (seyrek DEĞİL). Kilit: yuk-kilit.sh. Parça sınırı 3000 sn (TUR 7/8 en uzun parça 1279 sn; ders 55).
+# Kullanım: bash betik-tam-dy1.sh <kök> <etiket> <parça...>
+R=${1:?kök}; E=${2:?etiket}; shift 2
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+D=$S/dy1
+cd $R || exit 1
+export TMPDIR=/dev/shm/dy1-tmp; mkdir -p $TMPDIR || exit 1
+echo "kod $(git -C $R rev-parse --short HEAD) ağaç $(git -C $R rev-parse HEAD^{tree}) · değişmiş izlenen dosya $(git -C $R status -s --untracked-files=no | wc -l)"
+mkdir -p $D/kanit $D/tam
+mapfile -t ALL < $D/tam-liste.txt
+n=${#ALL[@]}; q=$(( (n + 3) / 4 ))
+for k in "$@"; do
+  F=("${ALL[@]:$(( (k - 1) * q )):$q}")
+  printf '%s\n' "${F[@]}" > $D/tam/$E-parca-$k.txt
+  echo "=== parça $k (${#F[@]} dosya) başla $(date -u +%H:%M:%S) yük $(cat /proc/loadavg) bellek $(free -g | awk '/Mem/{print $7}')G disk $(df -h / | awk 'NR==2{print $4}')"
+  TZ=UTC LANG=C.UTF-8 HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=$D/kanit bash $S/yuk-kilit.sh timeout -k 5 3000 node /home/user/ofis---y-netimi/tools/kanit.mjs kos dy1-$E-p$k -- node --disable-warning=ExperimentalWarning --test --test-concurrency=1 "${F[@]}" > $D/tam/$E-$k.txt 2>&1
+  echo "=== parça $k çıkış $? bitiş $(date -u +%H:%M:%S)"
+done

@@ -1,0 +1,6 @@
+test/devir-d4a8-kdv-mahsup.test.mjs	geçti 0	kaldı 4
+?	geçti 1	kaldı 0
+KALDI	test/devir-d4a8-kdv-mahsup.test.mjs	mahsupsuz Aralık: ön izleme 'kdv-mahsup-yapilmamis' (cümle kararın (2)'si AYNEN, dört alan temiz); Ocak dönemli Aralık belgesi tutara girmez; kuru koş	Expected values to be strictly equal:
+KALDI	test/devir-d4a8-kdv-mahsup.test.mjs	birden çok ay birlikte (Ekim ve Kasım mahsupsuz, Aralık mahsupsuz) tek maddede ay sırasıyla; yalnız Ocak dönemli Aralık belgesi olan ay durdurmaz	Expected values to be strictly equal:
+KALDI	test/devir-d4a8-kdv-mahsup.test.mjs	ay Dönem Kilidi içinde ya da sonraki ay mahsup edilmişse önce o engelin adımı (KDV Mahsup Fişi o durumda mahsubu reddeder); yılın belirtme eki	kdvMahsupsuzIletisi yok (taban) | + actual - expected | + 'undefined'
+KALDI	test/devir-d4a8-kdv-mahsup.test.mjs	S4: Kasım mahsubundan SONRA Kasım alışı İptal Et (İndirilecek KDV'yi azaltan kayıt) → Aralık'ın İndirilecek KDV'si mahsup ekranındaki gibi 800,00 − 10	Expected values to be strictly equal:

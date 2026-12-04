@@ -1,0 +1,7 @@
+#!/bin/bash
+D=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/dy1
+for tz in UTC Europe/Istanbul; do n=${tz#*/}; bash $D/kos.sh /dev/shm/dy1-m6 $tz mut6-$n 2400 -- python3 -I $D/mut/mutasyon6-dy1.py $tz; done
+bash $D/kos.sh /dev/shm/dy1-m7 UTC mut7-ikiTZ 3000 -- python3 -I $D/mut/mutasyon7-dy1.py /dev/shm/dy1-m7 $D/mut/m7-mutasyon.json
+for tz in UTC Europe/Istanbul; do n=${tz#*/}; bash $D/kos.sh /dev/shm/dy1-m8 $tz mut8-$n 2400 -- python3 -I $D/mut/mutasyon8-dy1.py $tz $D/mut/m8-mutasyon-$n.json; done
+for m in m6 m7 m8; do echo "$m kirli: $(git -C /dev/shm/dy1-$m status -s --untracked-files=no | wc -l)"; done
+echo MUT-BITTI

@@ -1,0 +1,158 @@
+{
+  "ad": "dy1-e6-yeni-Istanbul",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/devir-d4a6-iletiler.test.mjs test/devir-d4a6-kayit-tahsilati.test.mjs test/devir-d4a6-kdv-ozeti.test.mjs test/devir-d4a6-odeme-rolu.test.mjs test/devir-d4a6-stok-degeri.test.mjs test/devir-d4a6-tablodan-aktar.test.mjs test/devir-d4a6-v251-zincir.test.mjs",
+  "commit": "85ca5a7b94b43432ee9e15aff2a5459937ee97ff",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 9,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T06:10:05.586Z",
+  "sure_sn": 16.9,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 38,
+    "gecen": 10,
+    "basarisiz": 28,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 28 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4a TUR 6 — İş 4 (a): 'Hesabı Atanmamış Banka Bakiyesi Var' yalnız tanımı bulunamayan alt hesabın gerçeğini söyler › NE OLDU: kesim günü, alt hesaplar, yönlü tutar; 'POS' / 'Eski Hareketler' yok",
+      "konum": "test/devir-d4a6-iletiler.test.mjs:21:3",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + 'Devir için son işlem tarihinde (31.12.2026) hesabı atanmamış banka / POS bakiyesi var: 309.04 Kurumsal Kart (Silinmiş) alacak yönünde 12.345,50 TL ve 300.02 Hesabı Atanmamış Eski Hareketler alacak yönünde 50.000,00 TL.' (beklenen Devir için son işlem tarihinde (31.12.2026) tanımı bulunamayan banka alt hesaplarında bakiye var: 309.04 Kurumsal Kart (Silinmiş) alacak yönünde 12.345,50 TL ve 300.02 alacak yönünde 50.000,00 TL., gelen Devir için son işlem tarihinde (31.12.2026) hesabı atanmamış banka / POS bakiyesi var: 309.04 Kurumsal Kart (Silinmiş) alacak yönünde 12.345,50 TL ve 300.02 Hesabı Atanmamış Eski Hareketler alacak yönünde 50.000,00 TL.)"
+    },
+    {
+      "ad": "D4a TUR 6 — İş 4 (a): 'Hesabı Atanmamış Banka Bakiyesi Var' yalnız tanımı bulunamayan alt hesabın gerçeğini söyler › NEDEN ve NE YAPMALI: tanım bulunamıyor; yeniden tanımlayıp bakiyeyi aktarın ya da kapatın; gidilecek yer Banka › Hesaplar",
+      "konum": "test/devir-d4a6-iletiler.test.mjs:26:3",
+      "hata": "The input did not match the regular expression /tanımı programda bulunamıyor/. Input: · 'Hesabı atanmamış eski banka ve POS hareketlerinin bakiyesi programın bu sürümünde yeni yıla açılış olarak taşınamıyor; devredilirse yeni yılda kaybolur, bu yüzden devir başlatılmadı.' (beklenen , gelen Hesabı atanmamış eski banka ve POS hareketlerinin bakiyesi programın bu sürümünde yeni yıla açılış olarak taşınamıyor; devredilirse yeni yılda kaybolur, bu yüzden devir başlatılmadı.)"
+    },
+    {
+      "ad": "D4a TUR 6 — İş 4 (a): 'Hesabı Atanmamış Banka Bakiyesi Var' yalnız tanımı bulunamayan alt hesabın gerçeğini söyler › tek alt hesapta tekil cümle",
+      "konum": "test/devir-d4a6-iletiler.test.mjs:34:3",
+      "hata": "The input did not match the regular expression /tanımı bulunamayan bir banka alt hesabında bakiye var: 309\\.04/. Input: · 'Devir için son işlem tarihinde (31.12.2026) hesabı atanmamış banka / POS bakiyesi var: 309.04 Kurumsal Kart (Silinmiş) alacak yönünde 12.345,50 TL.' (beklenen , gelen Devir için son işlem tarihinde (31.12.2026) hesabı atanmamış banka / POS bakiyesi var: 309.04 Kurumsal Kart (Silinmiş) alacak yönünde 12.345,50 TL.)"
+    },
+    {
+      "ad": "D4a TUR 6 — İş 4 (b): 'Devir Denetimi Tutmadı' — ilk 3 fark (hesap, beklenen, bulunan); Mutabakat adımı yalnız canlıda kırmızı varsa",
+      "konum": "test/devir-d4a6-iletiler.test.mjs:39:1",
+      "hata": "iletiler.degismezFarklari is not a function"
+    },
+    {
+      "ad": "D4a TUR 6 — İş 4 (b): programın KENDİ takası değişmez tutmayınca (kopyada kasa açılışı bozuk; canlı yeşil) ileti farkı ve canlının yeşilini söyler › NE OLDU: 100 Kasa beklenen 50,00 / bulunan 51,00; Mutabakat Testi adımı yok; canlının Mutabakat'ı ölçüldü (kırmızısız)",
+      "konum": "test/devir-d4a6-iletiler.test.mjs:87:3",
+      "hata": "The input did not match the regular expression /100 Kasa[^:]*: beklenen borç yönünde 50,00 TL, bulunan borç yönünde 51,00 TL/. Input: · 'Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Tek Borç Sırasına Bağlı Olmayan Hesaplar).' (beklenen , gelen Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Tek Borç Sırasına Bağlı Olmayan Hesaplar).)"
+    },
+    {
+      "ad": "D4a TUR 6 — İş 4 (b): programın KENDİ takası değişmez tutmayınca (kopyada kasa açılışı bozuk; canlı yeşil) ileti farkı ve canlının yeşilini söyler › KURU KOŞU da aynı nedenle durur ('stopped', 'degismez'; 'done' DEĞİL)",
+      "konum": "test/devir-d4a6-iletiler.test.mjs:115:3",
+      "hata": "The input did not match the regular expression /100 Kasa[^:]*: beklenen borç yönünde 50,00 TL, bulunan borç yönünde 51,00 TL/. Input: · 'Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Tek Borç Sırasına Bağlı Olmayan Hesaplar).' (beklenen , gelen Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Tek Borç Sırasına Bağlı Olmayan Hesaplar).)"
+    },
+    {
+      "ad": "D4a TUR 6 — İş 1: kayıt tahsilatı (336.90) bakiyesi yeni yıla alt defter açılışıyla taşınır (göç 60; karşı 519) › kuru koşu durmaz; BÜTÜN değişmezler yeşil (tabanda 'devirli-devirsiz-bekleyen' 336.90 beklenen −170.000 bulunan −20.000 kuruş, 519 beklenen 0 bulunan −150.000)",
+      "konum": "test/devir-d4a6-kayit-tahsilati.test.mjs:74:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "D4a TUR 6 — İş 1: kayıt tahsilatı (336.90) bakiyesi yeni yıla alt defter açılışıyla taşınır (göç 60; karşı 519) › takaslı devir biter ('done'); yeni yıl dosyası açılır",
+      "konum": "test/devir-d4a6-kayit-tahsilati.test.mjs:80:3",
+      "hata": "[{\"kod\":\"degismez\",\"seviye\":\"durdurur\",\"baslik\":\"Devir Denetimi Tutmadı\",\"neOldu\":\"Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı).\",\"neden\":\"Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı.\",\"neYapmali\":[\"Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın.\",\"Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin.\",\"Sorun sürerse Devir Raporu'nu destek ekibine iletin.\"],\"nereye\":{\"ekran\":\"Yönetim › Sistem › Mutabakat Testi\",\"hedef\":\"admin:integrity\"},\"git\":{\"ekran\":\"Yönetim › Sistem › Mutabakat Testi\",\"hedef\":\"admin:integrity\"},\"metin\":\"Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı). Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı. Yapılacaklar: (1) Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın. (2) Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin. (3) Sorun sürerse Devir Raporu'nu destek ekibine iletin. Gidilecek yer: Yönetim › Sistem › Mutabakat Testi. Verileriniz değişmedi; hazırlanan kopyalar silindi.\",\"guvence\":\"Verileriniz değişmedi; hazırlanan kopyalar silindi. · 'stopped' !== 'done' (beklenen done, gelen stopped)"
+    },
+    {
+      "ad": "D4a TUR 6 — İş 1: kayıt tahsilatı (336.90) bakiyesi yeni yıla alt defter açılışıyla taşınır (göç 60; karşı 519) › yeni yıl: kayıt tahsilatı alt defterinin TEK açılışı (01.01.2027, −1.500,00, devir izli); ≤K kayıt tahsilatları budandı, Ocak tahsilatı AYNEN",
+      "konum": "test/devir-d4a6-kayit-tahsilati.test.mjs:86:3",
+      "hata": "Cannot read properties of undefined (reading 'app')"
+    },
+    {
+      "ad": "D4a TUR 6 — İş 1: kayıt tahsilatı (336.90) bakiyesi yeni yıla alt defter açılışıyla taşınır (göç 60; karşı 519) › devirli = devirsiz: mizan 100 / 336 / 336.90 (519 = 0); Mutabakat YEŞİL",
+      "konum": "test/devir-d4a6-kayit-tahsilati.test.mjs:95:3",
+      "hata": "Cannot read properties of undefined (reading 'api')"
+    },
+    {
+      "ad": "D4a TUR 6 — İş 1: kayıt tahsilatı (336.90) bakiyesi yeni yıla alt defter açılışıyla taşınır (göç 60; karşı 519) › açılış Ocak hareketi SAYILMAZ: Kayıt Tahsilatları (Ocak) 1 tahsilat / 200,00 ve Kasa Hareketleri (Ocak) özeti devirli = devirsiz",
+      "konum": "test/devir-d4a6-kayit-tahsilati.test.mjs:105:3",
+      "hata": "Cannot read properties of undefined (reading 'api')"
+    },
+    {
+      "ad": "D4a TUR 6 — İş 1: kayıt tahsilatı (336.90) bakiyesi yeni yıla alt defter açılışıyla taşınır (göç 60; karşı 519) › Yevmiye (Ocak): açılış maddesi 'Devir · Kayıt Tahsilatı Açılışı' (B 519 / A 336.90 1.500,00, 01.01.2027); kayıt tahsilatı maddesi olarak değil",
+      "konum": "test/devir-d4a6-kayit-tahsilati.test.mjs:113:3",
+      "hata": "Cannot read properties of undefined (reading 'api')"
+    },
+    {
+      "ad": "D4a TUR 6 — İş 3 / KDV Özeti detayı: K'den önce tarihli, KDV dönemi K'den sonraki alış faturası devirli dosyada devirsizle AYNI satırda › yeni yıl dosyası: iki alış faturasının KDV satırları devir izli (A-12 bir oran, A-13 iki oran); devirsiz dosyada tablo boş",
+      "konum": "test/devir-d4a6-kdv-ozeti.test.mjs:86:3",
+      "hata": "no such table: vat_invoice_openings"
+    },
+    {
+      "ad": "D4a TUR 6 — İş 3 / KDV Özeti detayı: K'den önce tarihli, KDV dönemi K'den sonraki alış faturası devirli dosyada devirsizle AYNI satırda › KDV Özeti (Ocak): satırlar, TOPLAM satırları ve özet devirli = devirsiz",
+      "konum": "test/devir-d4a6-kdv-ozeti.test.mjs:93:5",
+      "hata": "satırlar · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "D4a TUR 6 — İş 3 / KDV Özeti detayı: K'den önce tarihli, KDV dönemi K'den sonraki alış faturası devirli dosyada devirsizle AYNI satırda › KDV Özeti (Şubat): satırlar, TOPLAM satırları ve özet devirli = devirsiz",
+      "konum": "test/devir-d4a6-kdv-ozeti.test.mjs:93:5",
+      "hata": "satırlar · + actual - expected · + [] (beklenen , gelen )"
+    },
+    {
+      "ad": "D4a TUR 6 — İş 3 / KDV Özeti detayı: K'den önce tarihli, KDV dönemi K'den sonraki alış faturası devirli dosyada devirsizle AYNI satırda › KDV Özeti (Yıl): satırlar, TOPLAM satırları ve özet devirli = devirsiz",
+      "konum": "test/devir-d4a6-kdv-ozeti.test.mjs:93:5",
+      "hata": "satırlar · + actual - expected · ... Skipped lines"
+    },
+    {
+      "ad": "D4a TUR 6 — İş 3 / KDV Özeti detayı: K'den önce tarihli, KDV dönemi K'den sonraki alış faturası devirli dosyada devirsizle AYNI satırda › KDV Özeti (ay ortası): satırlar, TOPLAM satırları ve özet devirli = devirsiz",
+      "konum": "test/devir-d4a6-kdv-ozeti.test.mjs:93:5",
+      "hata": "satırlar · + actual - expected · + [] (beklenen , gelen )"
+    },
+    {
+      "ad": "D4a TUR 6 — İş 3 / BM-6: ödeme rolündeki açık kalem işaretle (devir_role) tek borç sırasına ÖDEME olarak girer; devirli = devirsiz › yeni yıl dosyası: T1 / T2'nin açık kalemi borç satırı + devir_role 'odeme'; M'ninki ve öbür bütün satırlar işaretsiz ('')",
+      "konum": "test/devir-d4a6-odeme-rolu.test.mjs:96:3",
+      "hata": "no such column: devir_role"
+    },
+    {
+      "ad": "D4a TUR 6 — İş 3 / BM-6: ödeme rolündeki açık kalem işaretle (devir_role) tek borç sırasına ÖDEME olarak girer; devirli = devirsiz › faturalar (Ödenen / Açık / durum), Cari Listesi, cari kartı, Vade Takip, Ocak Tahsilat raporu ve Kasa Hareketleri: devirli = devirsiz",
+      "konum": "test/devir-d4a6-odeme-rolu.test.mjs:105:3",
+      "hata": "T1 faturası · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "D4a TUR 6 — İş 2: stok açılışı değeri kuruşu kuruşuna (S-D4A4-1 = A) ve faturasız girişin K değeri K'deki kart fiyatıyla (S-D4B1-1 = A) › ön koşul (devirsiz, bugün): R 1.000 Adet / 1.000,07; Q kart fiyatı 120,00; fiyat geçmişinde Q'nun 05.01.2027 değişikliği (100 → 120)",
+      "konum": "test/devir-d4a6-stok-degeri.test.mjs:70:3",
+      "hata": "no such table: stock_price_history"
+    },
+    {
+      "ad": "D4a TUR 6 — İş 2: stok açılışı değeri kuruşu kuruşuna (S-D4A4-1 = A) ve faturasız girişin K değeri K'deki kart fiyatıyla (S-D4B1-1 = A) › kuru koşu: BÜTÜN değişmezler yeşil (tabanda mutabakat-yeni-yil stock:opening / opening:519 kırmızı)",
+      "konum": "test/devir-d4a6-stok-degeri.test.mjs:84:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "D4a TUR 6 — İş 2: stok açılışı değeri kuruşu kuruşuna (S-D4A4-1 = A) ve faturasız girişin K değeri K'deki kart fiyatıyla (S-D4B1-1 = A) › takaslı devir biter ('done')",
+      "konum": "test/devir-d4a6-stok-degeri.test.mjs:89:3",
+      "hata": "[{\"kod\":\"degismez\",\"seviye\":\"durdurur\",\"baslik\":\"Devir Denetimi Tutmadı\",\"neOldu\":\"Hazırlanan kopyalarda devrin denetimi tutmadı: Mutabakat Testi (Yeni Yıl).\",\"neden\":\"Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı.\",\"neYapmali\":[\"Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın.\",\"Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin.\",\"Sorun sürerse Devir Raporu'nu destek ekibine iletin.\"],\"nereye\":{\"ekran\":\"Yönetim › Sistem › Mutabakat Testi\",\"hedef\":\"admin:integrity\"},\"git\":{\"ekran\":\"Yönetim › Sistem › Mutabakat Testi\",\"hedef\":\"admin:integrity\"},\"metin\":\"Hazırlanan kopyalarda devrin denetimi tutmadı: Mutabakat Testi (Yeni Yıl). Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı. Yapılacaklar: (1) Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın. (2) Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin. (3) Sorun sürerse Devir Raporu'nu destek ekibine iletin. Gidilecek yer: Yönetim › Sistem › Mutabakat Testi. Verileriniz değişmedi; hazırlanan kopyalar silindi.\",\"guvence\":\"Verileriniz değişmedi; hazırlanan kopyalar silindi.\"}] · 'stopped' !== 'done' (beklenen done, gelen stopped)"
+    },
+    {
+      "ad": "D4a TUR 6 — İş 2: stok açılışı değeri kuruşu kuruşuna (S-D4A4-1 = A) ve faturasız girişin K değeri K'deki kart fiyatıyla (S-D4B1-1 = A) › yeni yıl: ürün başına TEK açılış satırı; tutar R 1.000,07, Q 700,00 (devir izli); Q'nun kartı bugünkü fiyat 120,00",
+      "konum": "test/devir-d4a6-stok-degeri.test.mjs:95:3",
+      "hata": "Cannot read properties of undefined (reading 'app')"
+    },
+    {
+      "ad": "D4a TUR 6 — İş 2: stok açılışı değeri kuruşu kuruşuna (S-D4A4-1 = A) ve faturasız girişin K değeri K'deki kart fiyatıyla (S-D4B1-1 = A) › yeni yıl: Mutabakat YEŞİL (stock:opening ve opening:519 dahil); Ana Defter 153 = 1.700,07 (B), 519 = 0",
+      "konum": "test/devir-d4a6-stok-degeri.test.mjs:106:3",
+      "hata": "Cannot read properties of undefined (reading 'api')"
+    },
+    {
+      "ad": "D4a TUR 6 — İş 2: stok açılışı değeri kuruşu kuruşuna (S-D4A4-1 = A) ve faturasız girişin K değeri K'deki kart fiyatıyla (S-D4B1-1 = A) › Stok Hareketleri (Ocak): Açılış Stoku Değeri 1.700,07; satır tutarları 1.000,07 ve 700,00",
+      "konum": "test/devir-d4a6-stok-degeri.test.mjs:113:3",
+      "hata": "Cannot read properties of undefined (reading 'api')"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/dy1/kanit/2026-12-04/dy1-e6-yeni-Istanbul.log",
+  "klasor": "/dev/shm/dy1-e6",
+  "ham_cikti_sha256": "c2563eb35cd85ebeaec7eac905cf42d9732f98ef03003d93d7b6606ccf82018e",
+  "ham_cikti_bayt": 49729
+}

@@ -1,0 +1,107 @@
+"""D4a TUR 6 — mutasyon: her düzeltilen kural ve her göç için mutant; AYRI kopyada (/dev/shm/d4a6-mut/kopya), iki TZ.
+TUR 5'in mutasyon.py'sinden (docs/kanit/2026-12-03/d4a5d-mutasyon/betik-mutasyon.py.txt).
+Kullanım: python3 -I mutasyon6.py <TZ> [mutant kimlikleri...] — çıktı: <scratchpad>/d4a6/cikti/mutasyon-<TZ>.json
+Kopya bu turun ucundan (worktree) bir kez kurulur; her mutant tek dosyayı değiştirir, testler koşar, dosya geri yazılır."""
+import json, os, re, shutil, subprocess, sys, time
+
+W = "/dev/shm/dy1-m6"
+S = "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad"
+K = "/dev/shm/dy1-m6"
+TZ = sys.argv[1]
+ONLY = set(sys.argv[2:])
+T_KT = "test/devir-d4a6-kayit-tahsilati.test.mjs"
+T_ST = "test/devir-d4a6-stok-degeri.test.mjs"
+T_OR = "test/devir-d4a6-odeme-rolu.test.mjs"
+T_KDV = "test/devir-d4a6-kdv-ozeti.test.mjs"
+T_IL = "test/devir-d4a6-iletiler.test.mjs"
+T_TA = "test/devir-d4a6-tablodan-aktar.test.mjs"
+T_V = "test/devir-d4a6-v251-zincir.test.mjs"
+T_EV = "test/devir-d4a5-evrak.test.mjs"
+T_KI = "test/devir-d4a4-kilit-istisna.test.mjs"
+T_B2 = "test/devir-d4b2-ileti.test.mjs"
+T_KAPI = "test/devir-d4a4-kapi.test.mjs"
+T_UZ = "test/devir-d4a1-uzman.test.mjs"
+
+M = [
+    # İş 1 — 336.90 (göç 60)
+    ("M01", "göç 60 atlanır (payment_openings yok)", "server/lib/migrations.mjs", 'store.raw("migration.v60", () => {', 'store.raw("migration.v60", () => { return;', [T_KT, T_V]),
+    ("M02", "devir kayıt tahsilatı açılışını yazmaz", "server/lib/devir/apply.mjs", "  if (paymentOpenings.length) {", "  if (false) {", [T_KT]),
+    ("M03", "519 beklenen kayıt tahsilatı açılışını saymaz", "server/lib/ledger-opening.mjs", "if (opened) parts.payments = -opened;", "if (false) parts.payments = -opened;", [T_KT]),
+    ("M04", "Ana Defter kayıt tahsilatı açılış fişini üretmez", "server/routes/ledger.mjs", "if (opened.length) out.vouchers = [...(out.vouchers || []), ...opened];", "", [T_KT]),
+    ("M05", "336 alt defteri açılışı saymaz", "server/routes/ledger.mjs", "if (opened) out[336] = roundMoney(out[336] + opened / 100);", "", [T_KT]),
+    # İş 2 — stok değeri (S-D4A4-1) + faturasız girişin K değeri (S-D4B1-1; göç 61)
+    ("M06", "defter devir stok açılışını miktar × fiyatla değerler", "server/lib/general-ledger.mjs", "(row.devirRun ? roundMoney(Number(row.amount) || 0) :", "(false ? roundMoney(Number(row.amount) || 0) :", [T_ST]),
+    ("M07", "Mutabakat stok açılış denetimi değer yerine miktar × fiyat", "server/lib/integrity.mjs", "        if (row.devirRun) {\n          want.set(", "        if (false) {\n          want.set(", [T_ST]),
+    ("M08", "519 beklenen stok açılışını miktar × fiyatla", "server/lib/ledger-opening.mjs", "      if (row.devirRun) {\n        parts.stock -=", "      if (false) {\n        parts.stock -=", [T_ST]),
+    ("M09", "göç 61 tetikleyicisi kurulmaz (fiyat geçmişi yazılmaz)", "server/lib/migrations.mjs", "        if (updatedAt) {", "        if (false) {", [T_ST]),
+    ("M10", "K'deki kart fiyatı okunmaz (bugünkü fiyat)", "server/lib/devir/plan-reader.mjs", "    if (day && day > K) out.set(row.itemId, Number(row.oldPrice) || 0);", "", [T_ST]),
+    ("M11", "göç 61 atlanır", "server/lib/migrations.mjs", 'store.raw("migration.v61", () => {', 'store.raw("migration.v61", () => { return;', [T_ST, T_V]),
+    # İş 3 — BM-6 (göç 62) + KDV Özeti detayı (göç 63)
+    ("M12", "göç 62 atlanır (devir_role yok)", "server/lib/migrations.mjs", 'store.raw("migration.v62", () => {', 'store.raw("migration.v62", () => { return;', [T_OR, T_V]),
+    ("M13", "devir ödeme rolünü yazmaz", "server/lib/devir/apply.mjs", 'line.tur === "acik-kalem" && line.rol === "odeme" ? "odeme" : ""', '""', [T_OR]),
+    ("M14", "kuyruk ödeme rolünü okumaz", "server/lib/obligation-input.mjs", "      if (payments?.has(line.id)) return", "      if (false) return", [T_OR]),
+    ("M15", "göç 63 atlanır (vat_invoice_openings yok)", "server/lib/migrations.mjs", 'store.raw("migration.v63", () => {', 'store.raw("migration.v63", () => { return;', [T_KDV, T_V]),
+    ("M16", "devir KDV Özeti detayını yazmaz", "server/lib/devir/apply.mjs", "out.vat_invoice_openings = keepVatDetail(store, K, { runId, at });", "out.vat_invoice_openings = 0;", [T_KDV]),
+    ("M17", "KDV Özeti devir detayını okumaz", "server/routes/report-center.mjs", "        const list = opened\n          ? store.all(", "        const list = false\n          ? store.all(", [T_KDV]),
+    # İş 4 — iki ileti
+    ("M18", "Devir Denetimi Tutmadı farkları yazmaz", "server/lib/devir/iletiler.mjs", "    const shown = farklar.slice(0, 3);", "    const shown = [];", [T_IL]),
+    ("M19", "canlı yeşilken de 'Mutabakat Testi'ni çalıştırın' der", "server/lib/devir/iletiler.mjs", "    const liveRed = live && canliKirmizi.length > 0;", "    const liveRed = live;", [T_IL]),
+    ("M20", "atanmamış banka iletisi eski metin", "server/lib/devir/iletiler.mjs", '"tanımı bulunamayan bir banka alt hesabında"', '"hesabı atanmamış bir banka alt hesabında"', [T_B2]),
+    # İş 5 — v2.5.1 zincirinde bulunan şüpheli günü
+    ("M21", "kuyruk devrin şüpheli satırını kaydın gününde saymaz", "server/lib/obligation-input.mjs", "      if (doubtful?.has(line.id)) return", "      if (false) return", [T_V]),
+    ("M22", "Tablodan Aktar devredilmiş yılı atlamaz", "server/routes/plans.mjs", "    if (base && start && start <= base) return", "    if (false) return", [T_TA]),
+    # İş 6 — kanca kalktı; banka açılışı
+    ("M23", "devirle gelen 0 bakiyeli banka hesabına açılış yazılır", "server/lib/devir/kurallar.mjs", '  return String(row.created_at || "") <= String(entry.at || "") ? String(entry.runId || "devir") : "";', '  return "";', [T_KI, T_UZ]),
+    ("M24", "işçi ön denetimin DURDURUR maddesinde durmaz", "server/lib/devir/devir-worker.mjs", "    if (preview.onDenetim?.durdurur?.length) throw", "    if (false) throw", [T_KAPI, T_B2]),
+    ("M25", "işçi tutmayan değişmezde durmaz", "server/lib/devir/devir-worker.mjs", '    if (bozuk.length) throw stop("degismez"', '    if (false) throw stop("degismez"', [T_IL, T_KAPI]),
+    # İş 7 — evrak etiketi
+    ("M26", "tahsildeki evrağın asıl günü arşive yazılmaz", "server/lib/devir/apply.mjs", '            archiveRefs.push({ tablo: "cheque_collections"', '            if (false) archiveRefs.push({ tablo: "cheque_collections"', [T_EV]),
+    ("M27", "etiket arşiv gününü okumaz", "server/lib/bank/collections.mjs", "dayText(row.shownDate || row.givenDate)", "dayText(row.givenDate)", [T_EV]),
+]
+
+if not os.path.isdir(K):
+    os.makedirs(K)
+    for part in ["server", "client", "test", "tools", "package.json", "package-lock.json"]:
+        src = os.path.join(W, part)
+        if os.path.isdir(src):
+            shutil.copytree(src, os.path.join(K, part), symlinks=True)
+        else:
+            shutil.copy2(src, os.path.join(K, part))
+    os.symlink("/home/user/ofis---y-netimi/node_modules", os.path.join(K, "node_modules"))
+
+
+def counts(out):
+    r = {}
+    for key in ["tests", "pass", "fail", "cancelled"]:
+        m = re.search(r"^# %s (\d+)" % key, out, re.M)
+        r[key] = int(m.group(1)) if m else None
+    return r
+
+
+env = dict(os.environ, TZ=TZ, HUKUK_LICENSE_URL="http://127.0.0.1:9")
+results = []
+for mid, ad, path, old, new, tests in M:
+    if ONLY and mid not in ONLY:
+        continue
+    full = os.path.join(K, path)
+    orig = open(full, encoding="utf-8").read()
+    n = orig.count(old)
+    if n != 1:
+        results.append({"mutant": mid, "ad": ad, "hata": f"eşleşme {n}"})
+        print(mid, "EŞLEŞME", n, flush=True)
+        continue
+    open(full, "w", encoding="utf-8").write(orig.replace(old, new))
+    t0 = time.time()
+    try:
+        p = subprocess.run(["timeout", "-k", "5", "600", "node", "--test", "--test-concurrency=1", *tests], cwd=K, env=env, capture_output=True, text=True)
+        out = p.stdout + p.stderr
+    finally:
+        open(full, "w", encoding="utf-8").write(orig)
+    c = counts(out)
+    sub_fails = re.findall(r"^\s+not ok \d+ - (.*)$", out, re.M)
+    killed = (p.returncode != 0) and ((c.get("fail") or 0) > 0 or (c.get("cancelled") or 0) > 0)
+    results.append({"mutant": mid, "ad": ad, "dosya": path, "testler": tests, "cikis": p.returncode, **c, "olduruldu": killed, "kirmizi": sub_fails[:6], "sn": round(time.time() - t0, 1)})
+    print(mid, "ÖLDÜ" if killed else "YAŞADI", c, p.returncode, flush=True)
+    json.dump({"tz": TZ, "sonuc": results}, open(f"{S}/dy1/mut/m6-mutasyon-{TZ.replace('/', '-')}.json", "w"), ensure_ascii=False, indent=1)
+json.dump({"tz": TZ, "sonuc": results}, open(f"{S}/dy1/mut/m6-mutasyon-{TZ.replace('/', '-')}.json", "w"), ensure_ascii=False, indent=1)
+print("bitti", sum(1 for r in results if r.get("olduruldu")), "/", len(results))

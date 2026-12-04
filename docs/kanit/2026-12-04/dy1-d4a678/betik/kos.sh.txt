@@ -1,0 +1,12 @@
+#!/bin/bash
+# DY1 tek koşu sarıcısı: bash kos.sh <kopya> <TZ> <ad> <sn> -- <komut...>   (yuk-kilit + kanit.mjs kos; ham çıktı $D/cikti/<ad>.txt)
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad; D=$S/dy1
+K=$1; TZV=$2; AD=$3; SN=$4; shift 5
+mkdir -p $D/cikti /dev/shm/dy1-tmp
+cd $K || exit 1
+echo "[$AD] $(date -u +%H:%M:%S) yük $(cut -d' ' -f1-3 /proc/loadavg) bellek $(free -g | awk '/Mem/{print $7}')G disk $(df -h / | awk 'NR==2{print $4}')" >> $D/cikti/zaman.log
+TZ=$TZV LANG=C.UTF-8 HUKUK_LICENSE_URL=http://127.0.0.1:9 TMPDIR=/dev/shm/dy1-tmp KANIT_DIR=$D/kanit bash $S/yuk-kilit.sh timeout -k 5 $SN node /home/user/ofis---y-netimi/tools/kanit.mjs kos dy1-$AD -- "$@" > $D/cikti/$AD.txt 2>&1
+rc=$?
+echo "[$AD] çıkış $rc $(date -u +%H:%M:%S)" >> $D/cikti/zaman.log
+echo "çıkış $rc"; grep -E '^# (tests|pass|fail|cancelled|skipped|todo)' $D/cikti/$AD.txt | tr '\n' ' '; echo
+exit $rc
