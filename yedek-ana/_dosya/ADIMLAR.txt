@@ -92,3 +92,8 @@
 01:06 PARÇA M5-U bitti
 01:06 YÜK YÜKSEK (6.34 4.99 3.79) — ERTELENDİ: M5-I
 01:06 M5-U OKUNDU: 18 öldü, 2 yaşadı (M04, M08) — D4a TUR 5 raporu §İş 8 tablosu ile AYNI (ikisi de ajanca 'YAŞADI — EŞDEĞER', gerekçe raporda satır 194/197); M5-I yük yüksek → ertelendi
+01:13 PARÇA M5-I başladı · yük 0.79 2.10 2.91
+01:15 d4a5-mut-M5-I çıkış 0 · 18 öldü · 2 yaşadı · 0 eşleşmedi
+01:15 PARÇA M5-I bitti
+01:15 BITTI M5-I
+01:15 M5-I OKUNDU: 18 öldü, 2 yaşadı (M04, M08) — UTC ile ve TUR 5 raporu ile AYNI
