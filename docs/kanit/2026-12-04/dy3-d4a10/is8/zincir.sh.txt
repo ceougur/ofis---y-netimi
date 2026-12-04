@@ -1,0 +1,15 @@
+#!/bin/bash
+# DY3 İş 8: v2.5.1 verisinden zincir, sınama ağacında, iki TZ (TUR 10 zincir.sh'ın eşi; kendi yollarım)
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/dy3
+for TZV in UTC Europe/Istanbul; do
+  TZE=$(echo $TZV | tr '/' '-')
+  IS=/dev/shm/dy3-zincir/$TZE
+  rm -rf "$IS" && mkdir -p "$IS" || exit 1
+  ( cd /dev/shm/dy3-sin && TZ=$TZV LANG=C.UTF-8 TMPDIR=/dev/shm/dy3-tmp ROOT=/dev/shm/dy3-sin VERI=$S/v251/veri IS=$IS HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=$S/kanit \
+    bash /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/yuk-kilit.sh timeout -k 5 1500 node /home/user/ofis---y-netimi/tools/kanit.mjs kos dy3-zincir-$TZE -- node --disable-warning=ExperimentalWarning $S/v251/zincir.mjs > $S/v251/zincir-$TZE.txt 2>&1 )
+  echo "zincir $TZV cikis $?"
+  cp "$IS/zincir-sonuc.json" $S/v251/zincir-sonuc-$TZE.json 2>/dev/null
+  grep -E "^SONUC|^FARK|^BILINEN" $S/v251/zincir-$TZE.txt | cut -c1-300 | head -20
+  rm -rf "$IS"
+done
+rmdir /dev/shm/dy3-zincir 2>/dev/null

@@ -2,7 +2,7 @@
 
 SONUÇ (taslak; her iş bitince güncellenir): bkz. §0.
 
-SÜREN KOŞU: komşu (İstanbul) zinciri + İş 8 v2.5.1 zinciri (başlangıç 15:31 UTC; kanıt scratchpad/dy3/v251/)
+SÜREN KOŞU: komşu (İstanbul) zinciri + İş 9 eşdeğerlik UTC (başlangıç 15:32 UTC; kanıt scratchpad/dy3/esd/)
 
 ## Hazırlık
 | kopya | kurulum | denetim |
@@ -146,3 +146,13 @@ TUR 10 ile fark (§13: 792 dosya, 7.045 test) TAM açıklandı (`tam/sayim/` —
 | DEĞİŞEN `kilit4a-s-kldk-1-252` / `mi2-grup-ozeti-251` / `mi2d-grup-raporu-252` | 0 | 3 / 14 / 19 | 3 / 14 / 19 (sayı aynı) |
 | toplam | 792 → 796 | 7.045 | 7.045 + 115 = **7.160** (AYNI) |
 Silinen test dosyası yok. Uyarlanan iki test (`devir-d3-ileti-tum`, `devir-d3-ileti`) ve TUR 10'un taban kırmızısı `devir-d4a4-kapi` tam testte de YEŞİL (İş 1 (c) ile aynı).
+
+## 8. v2.5.1 ZİNCİRİ (İş 8)
+Kanıt `docs/kanit/2026-12-04/dy3-d4a10/is8/` (`uret-cikti.txt`, `zincir-<TZ>.txt`, `zincir-sonuc-<TZ>.json`, kanit.mjs kayıtları — biçimi tanımadığı için 'BELİRSİZ', komut çıkışı 0; `zincir.sh.txt`). Etiket `v2.5.1` = 2525b2f988fd6ddb843091416a5be85736a15dd5 (`rev-parse` ile denetlendi). Üretim: v2.5.1'in GERÇEK kodu (`/dev/shm/dy3-v251`, `worktree add --detach --no-checkout` + seyrek), TUR 10'un üreticisi (`test/fixtures/d4a10-v251/uret.mjs.txt` — sınama ağacındakiyle `diff` boş) tohum 2510, TZ=UTC; veri not defterinde (disk). Zincir: TUR 10'un `zincir.mjs.txt`'i (aynı), ROOT = sınama ağacı, iki TZ, her biri ayrı `/dev/shm/dy3-zincir/<TZ>`.
+| iddia (rapor §4.6) | TUR 10 | DY3 | sonuç |
+|---|---|---|---|
+| üretim: istek sayısı / müşteri / tohum | 3.782 / 30 / 2510 | 3.782 / 30 / 2510 (109 sn) | AYNI |
+| her şirket: şema 54; accounts 38, account_entries 1.739, plans 3, plan_entries 5, invoices 48, cheques 4, stock_moves 49, payments 2, cash_entries 3, doubtful_receivables 1, bank_lines 52; vat_offsets 001: 17, 002: 24; Mutabakat yeşil, kırmızı yok | (aynı) | iki şirkette `sayilar` sözlüğü TUR 10'unkiyle BİREBİR | AYNI |
+| zincirin 15 ADIM satırı + BILINEN + SONUC (göç 54 → 63; Mutabakat açılış; 001 ön izleme yalnız `kdv-mahsup-yapilmamis` [2026-12] + uyarı [2025-07…12]; kuru koşu / takaslı devir 'done' iki şirket; öbür şirket değişmedi; devirli = devirsiz; Vade Takip 280 / 275; Geç Yüklenen Öğrenci 8.000, Ocak 'Önceden Ödenen (Açılış)' 4.000; KDV 191 4.512 · 391 −14.973,60 · 360 −30.012 / 002 360 −40.219,20; 153 37.484 = 37.504 − 20; özkaynak −3.457.374 / −3.460.654) | `d4a10-is5/zincir-<TZ>.txt` | şirket kimliği (`sirket-<uuid>` → `sirket-002`) eşlenince 17 satırın 17'si BİREBİR (UTC ve İstanbul ayrı `diff`) | AYNI |
+| 'SONUC AYNI farklar=0'; tek izinli fark S-D4A8-2 = B BİLİNEN FARKI (001 KDV Özeti Ocak 2027 'Mahsup Edilmemiş Ay: Temmuz 2025 … Aralık 2025' devirsizde var, devirlide yok) | iki TZ | iki TZ: 'SONUC AYNI farklar=0' + aynı BILINEN satırı | AYNI |
+Zincirin süresi (bilgi): UTC 14 sn, İstanbul 17 sn (kanit.mjs `sure_sn`). v2.5.1 kopyası `/dev/shm/dy3-v251` ve üretilen veri (not defteri `dy3/v251/veri`, 9,5 MB) TAM yoluyla silindi.

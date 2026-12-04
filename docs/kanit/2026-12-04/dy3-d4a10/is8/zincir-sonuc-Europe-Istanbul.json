@@ -1,0 +1,457 @@
+{
+  "tohum": 2510,
+  "v251": {
+    "sirket-001": {
+      "dosya": "destekofis.sqlite",
+      "surum": 54,
+      "kimlikler": {
+        "bank": "bacc-12414ee9-6ab6-4b3f-a578-03dc48894700",
+        "plan": "plan-9f189069-3a60-4d7e-971e-96b93a694dbe",
+        "excelOnce": "import-2e1b040d-c761-46f5-b92f-3a105731e721",
+        "excelSonra": "import-3f76e569-f2aa-4f1d-bcdf-145891454326",
+        "sRec": "dbt-0c20f693-3de9-4fc9-bfc7-32716792d822",
+        "caseKey": "satir:3feb3391e8edd142"
+      },
+      "sayilar": {
+        "accounts": 38,
+        "account_entries": 1739,
+        "plans": 3,
+        "plan_entries": 5,
+        "invoices": 48,
+        "cheques": 4,
+        "stock_moves": 49,
+        "payments": 2,
+        "cash_entries": 3,
+        "doubtful_receivables": 1,
+        "vat_offsets": 17,
+        "bank_lines": 52
+      },
+      "mutabakat": true,
+      "kirmizi": []
+    },
+    "sirket-68d40136-c83c-4bd3-bb3f-e7cdbdff4372": {
+      "dosya": "sirketler/002/destekofis.sqlite",
+      "surum": 54,
+      "kimlikler": {
+        "bank": "bacc-defb9cdc-7587-438b-b82e-b813180ce130",
+        "plan": "plan-8ecd8811-61cf-42da-b5d5-82a53dd3f8fe",
+        "excelOnce": "import-086cc0a4-f2bd-463d-9421-c38ecf270365",
+        "excelSonra": "import-18237bf3-3e80-457f-91f3-4c0d4baa6a47",
+        "sRec": "dbt-61ae6aa2-4cee-4d88-8aa8-e1c40abf150f",
+        "caseKey": "satir:3feb3391e8edd142"
+      },
+      "sayilar": {
+        "accounts": 38,
+        "account_entries": 1739,
+        "plans": 3,
+        "plan_entries": 5,
+        "invoices": 48,
+        "cheques": 4,
+        "stock_moves": 49,
+        "payments": 2,
+        "cash_entries": 3,
+        "doubtful_receivables": 1,
+        "vat_offsets": 24,
+        "bank_lines": 52
+      },
+      "mutabakat": true,
+      "kirmizi": []
+    }
+  },
+  "adimlar": [
+    {
+      "ad": "göç sirket-001",
+      "v251Surum": 54,
+      "devirsiz": 63,
+      "devirli": 63
+    },
+    {
+      "ad": "Mutabakat açılış sirket-001",
+      "devirsiz": {
+        "ok": true,
+        "kirmizi": []
+      },
+      "devirli": {
+        "ok": true,
+        "kirmizi": []
+      }
+    },
+    {
+      "ad": "göç (ilk erişimden sonra) sirket-001",
+      "devirsiz": 63,
+      "devirli": 63
+    },
+    {
+      "ad": "göç sirket-68d40136-c83c-4bd3-bb3f-e7cdbdff4372",
+      "v251Surum": 54,
+      "devirsiz": 54,
+      "devirli": 54
+    },
+    {
+      "ad": "Mutabakat açılış sirket-68d40136-c83c-4bd3-bb3f-e7cdbdff4372",
+      "devirsiz": {
+        "ok": true,
+        "kirmizi": []
+      },
+      "devirli": {
+        "ok": true,
+        "kirmizi": []
+      }
+    },
+    {
+      "ad": "göç (ilk erişimden sonra) sirket-68d40136-c83c-4bd3-bb3f-e7cdbdff4372",
+      "devirsiz": 63,
+      "devirli": 63
+    },
+    {
+      "ad": "ön izleme sirket-001 (mahsupsuz Aralık 2026)",
+      "state": "done",
+      "durdurur": [
+        "kdv-mahsup-yapilmamis"
+      ],
+      "kdvDurAylar": [
+        "2026-12"
+      ],
+      "kdvDurNeOldu": [
+        "Aralık 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 2.180,60 TL, İndirilecek KDV 626,00 TL)."
+      ],
+      "kdvUyarAylar": [
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "kdvUyarNeOldu": [
+        "2025 yılında KDV mahsubu yapılmamış 6 ay var — 2025: 6 ay (Hesaplanan KDV 14.973,60 TL, İndirilecek KDV 4.512,00 TL). Aylar: Temmuz 2025 (Hesaplanan KDV 2.133,80 TL, İndirilecek KDV 638,00 TL); Ağustos 2025 (Hesaplanan KDV 2.332,60 TL, İndirilecek KDV 843,60 TL); Eylül 2025 (Hesaplanan KDV 2.606,60 TL, İndirilecek KDV 866,80 TL); ve 3 ay daha (tam liste Devir Raporu'nun ayrıntısında)."
+      ],
+      "kdvUyarNeden": [
+        "Önceki yılların mahsupsuz ayları devri durdurmaz: 191 / 391 / 190 / 360 bakiyeleri bugünkü gibi dönemleriyle birlikte açılış olarak yeni yıla devreder; yeni yılın KDV Özeti'nde 'Önceki Dönemden Devreden' satırı devir yapılmamış dosyadakinden farklı görünebilir (hesap bakiyeleri aynıdır)."
+      ],
+      "kdvUyarNeYapmali": [
+        [
+          "Bu ayların vergisi program dışında ödendiyse bir şey yapmanız gerekmez; devir sürer.",
+          "Mahsup etmek isterseniz devirden önce Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile en eski aydan başlayarak sırayla mahsup edin."
+        ]
+      ]
+    },
+    {
+      "ad": "kuru koşu sirket-001",
+      "state": "done",
+      "uyarir": [
+        "onceki-yil-kdv-mahsubu",
+        "ice-aktarma",
+        "yeniden-baslatma",
+        "erken-devir"
+      ],
+      "hata": null
+    },
+    {
+      "ad": "takaslı devir sirket-001",
+      "state": "done",
+      "hata": null
+    },
+    {
+      "ad": "sirket-001 devri sirket-68d40136-c83c-4bd3-bb3f-e7cdbdff4372'i değiştirmedi",
+      "ayni": true
+    },
+    {
+      "ad": "kuru koşu sirket-68d40136-c83c-4bd3-bb3f-e7cdbdff4372",
+      "state": "done",
+      "uyarir": [
+        "ice-aktarma",
+        "erken-devir"
+      ],
+      "hata": null
+    },
+    {
+      "ad": "takaslı devir sirket-68d40136-c83c-4bd3-bb3f-e7cdbdff4372",
+      "state": "done",
+      "hata": null
+    },
+    {
+      "ad": "sirket-68d40136-c83c-4bd3-bb3f-e7cdbdff4372 devri sirket-001'i değiştirmedi",
+      "ayni": true
+    },
+    {
+      "ad": "devirli = devirsiz sirket-001",
+      "mutabakatDevirli": {
+        "ok": true,
+        "kirmizi": []
+      },
+      "mutabakatDevirsiz": {
+        "ok": true,
+        "kirmizi": []
+      },
+      "fark": 1,
+      "cariSayisi": 38,
+      "vadeTakvim": 280,
+      "gecYuklenen": {
+        "cari": {
+          "bakiye": 8000,
+          "gecikmis": 0,
+          "gecikmisAdet": 0,
+          "kartBakiye": 8000,
+          "kartGecikmis": 0
+        },
+        "taksitOcak": [
+          [
+            "Tahsilat",
+            "0,00 TL"
+          ],
+          [
+            "Önceden Ödenen (Açılış)",
+            "4.000,00 TL"
+          ],
+          [
+            "İade / Ödeme",
+            "0,00 TL"
+          ],
+          [
+            "Toplam Tahsil Edilen",
+            "4.000,00 TL"
+          ]
+        ]
+      },
+      "kdv": {
+        "190": [
+          0,
+          0
+        ],
+        "191": [
+          4512,
+          4512
+        ],
+        "360": [
+          -30012,
+          -30012
+        ],
+        "391": [
+          -14973.6,
+          -14973.6
+        ]
+      },
+      "defter": {
+        "satir": 19,
+        "devirli153": 37484,
+        "stokDeger": 37504,
+        "ozkaynakDevirli": -3457374,
+        "ozkaynakBeklenen": -3457374,
+        "sonucK": -3457374
+      }
+    },
+    {
+      "ad": "devirli = devirsiz sirket-68d40136-c83c-4bd3-bb3f-e7cdbdff4372",
+      "mutabakatDevirli": {
+        "ok": true,
+        "kirmizi": []
+      },
+      "mutabakatDevirsiz": {
+        "ok": true,
+        "kirmizi": []
+      },
+      "fark": 0,
+      "cariSayisi": 38,
+      "vadeTakvim": 275,
+      "gecYuklenen": {
+        "cari": {
+          "bakiye": 8000,
+          "gecikmis": 0,
+          "gecikmisAdet": 0,
+          "kartBakiye": 8000,
+          "kartGecikmis": 0
+        },
+        "taksitOcak": [
+          [
+            "Tahsilat",
+            "0,00 TL"
+          ],
+          [
+            "Önceden Ödenen (Açılış)",
+            "4.000,00 TL"
+          ],
+          [
+            "İade / Ödeme",
+            "0,00 TL"
+          ],
+          [
+            "Toplam Tahsil Edilen",
+            "4.000,00 TL"
+          ]
+        ]
+      },
+      "kdv": {
+        "190": [
+          0,
+          0
+        ],
+        "191": [
+          0,
+          0
+        ],
+        "360": [
+          -40219.2,
+          -40219.2
+        ],
+        "391": [
+          0,
+          0
+        ]
+      },
+      "defter": {
+        "satir": 17,
+        "devirli153": 30832,
+        "stokDeger": 30852,
+        "ozkaynakDevirli": -3460654,
+        "ozkaynakBeklenen": -3460654,
+        "sonucK": -3460654
+      }
+    }
+  ],
+  "farklar": [],
+  "sirketler": {
+    "sirket-001": {
+      "mutabakatDevirli": {
+        "ok": true,
+        "kirmizi": []
+      },
+      "mutabakatDevirsiz": {
+        "ok": true,
+        "kirmizi": []
+      },
+      "fark": 1,
+      "cariSayisi": 38,
+      "vadeTakvim": 280,
+      "gecYuklenen": {
+        "cari": {
+          "bakiye": 8000,
+          "gecikmis": 0,
+          "gecikmisAdet": 0,
+          "kartBakiye": 8000,
+          "kartGecikmis": 0
+        },
+        "taksitOcak": [
+          [
+            "Tahsilat",
+            "0,00 TL"
+          ],
+          [
+            "Önceden Ödenen (Açılış)",
+            "4.000,00 TL"
+          ],
+          [
+            "İade / Ödeme",
+            "0,00 TL"
+          ],
+          [
+            "Toplam Tahsil Edilen",
+            "4.000,00 TL"
+          ]
+        ]
+      },
+      "kdv": {
+        "190": [
+          0,
+          0
+        ],
+        "191": [
+          4512,
+          4512
+        ],
+        "360": [
+          -30012,
+          -30012
+        ],
+        "391": [
+          -14973.6,
+          -14973.6
+        ]
+      },
+      "defter": {
+        "satir": 19,
+        "devirli153": 37484,
+        "stokDeger": 37504,
+        "ozkaynakDevirli": -3457374,
+        "ozkaynakBeklenen": -3457374,
+        "sonucK": -3457374
+      }
+    },
+    "sirket-68d40136-c83c-4bd3-bb3f-e7cdbdff4372": {
+      "mutabakatDevirli": {
+        "ok": true,
+        "kirmizi": []
+      },
+      "mutabakatDevirsiz": {
+        "ok": true,
+        "kirmizi": []
+      },
+      "fark": 0,
+      "cariSayisi": 38,
+      "vadeTakvim": 275,
+      "gecYuklenen": {
+        "cari": {
+          "bakiye": 8000,
+          "gecikmis": 0,
+          "gecikmisAdet": 0,
+          "kartBakiye": 8000,
+          "kartGecikmis": 0
+        },
+        "taksitOcak": [
+          [
+            "Tahsilat",
+            "0,00 TL"
+          ],
+          [
+            "Önceden Ödenen (Açılış)",
+            "4.000,00 TL"
+          ],
+          [
+            "İade / Ödeme",
+            "0,00 TL"
+          ],
+          [
+            "Toplam Tahsil Edilen",
+            "4.000,00 TL"
+          ]
+        ]
+      },
+      "kdv": {
+        "190": [
+          0,
+          0
+        ],
+        "191": [
+          0,
+          0
+        ],
+        "360": [
+          -40219.2,
+          -40219.2
+        ],
+        "391": [
+          0,
+          0
+        ]
+      },
+      "defter": {
+        "satir": 17,
+        "devirli153": 30832,
+        "stokDeger": 30852,
+        "ozkaynakDevirli": -3460654,
+        "ozkaynakBeklenen": -3460654,
+        "sonucK": -3460654
+      }
+    }
+  },
+  "bilinenFarklar": [
+    {
+      "yer": "sirket-001.kdv.ozet.6",
+      "devirsiz": [
+        "Mahsup Edilmemiş Ay",
+        "Temmuz 2025, Ağustos 2025, Eylül 2025, Ekim 2025, Kasım 2025, Aralık 2025 (devreden ve ödenecek KDV bu aylar sırayla mahsup edilmiş gibi hesaplandı; KDV Mahsup Fişi ön izlemesi defterdeki devredeni gösterir, ayları sırayla mahsup edin)"
+      ],
+      "karar": "S-D4A8-2 = B (BM-SORU-4) — BİLİNEN FARK"
+    }
+  ]
+}

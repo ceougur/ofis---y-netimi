@@ -1,0 +1,19 @@
+ADIM göç sirket-001 {"v251Surum":54,"devirsiz":63,"devirli":63}
+ADIM Mutabakat açılış sirket-001 {"devirsiz":{"ok":true,"kirmizi":[]},"devirli":{"ok":true,"kirmizi":[]}}
+ADIM göç (ilk erişimden sonra) sirket-001 {"devirsiz":63,"devirli":63}
+ADIM göç sirket-68d40136-c83c-4bd3-bb3f-e7cdbdff4372 {"v251Surum":54,"devirsiz":54,"devirli":54}
+ADIM Mutabakat açılış sirket-68d40136-c83c-4bd3-bb3f-e7cdbdff4372 {"devirsiz":{"ok":true,"kirmizi":[]},"devirli":{"ok":true,"kirmizi":[]}}
+ADIM göç (ilk erişimden sonra) sirket-68d40136-c83c-4bd3-bb3f-e7cdbdff4372 {"devirsiz":63,"devirli":63}
+ADIM ön izleme sirket-001 (mahsupsuz Aralık 2026) {"state":"done","durdurur":["kdv-mahsup-yapilmamis"],"kdvDurAylar":["2026-12"],"kdvDurNeOldu":["Aralık 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 2.180,60 TL, İndirilecek KDV 626,00 TL)."],"kdvUyarAylar":["2025-07","2025-08","2025-09","2025-10","2025-11","2025-12"],"kdvUyarNeOldu":["2025 yılında KDV mahsubu yapılmamış 6 ay var — 2025: 6 ay (Hesaplanan KDV 14.973,60 TL, İndirilecek KDV 4.512,00 TL). Aylar: Temmuz 2025 (Hesaplanan KDV 2.133,80 TL, İndirilecek KDV 638,00 TL); Ağustos 2025 (Hesaplanan KDV 2.332,60 TL, İndirilecek KDV 843,60 TL); Eylül 2025 (Hesaplanan KDV 2.606,60 TL, İndirilecek
+ADIM kuru koşu sirket-001 {"state":"done","uyarir":["onceki-yil-kdv-mahsubu","ice-aktarma","yeniden-baslatma","erken-devir"],"hata":null}
+ADIM takaslı devir sirket-001 {"state":"done","hata":null}
+ADIM sirket-001 devri sirket-68d40136-c83c-4bd3-bb3f-e7cdbdff4372'i değiştirmedi {"ayni":true}
+ADIM kuru koşu sirket-68d40136-c83c-4bd3-bb3f-e7cdbdff4372 {"state":"done","uyarir":["ice-aktarma","erken-devir"],"hata":null}
+ADIM takaslı devir sirket-68d40136-c83c-4bd3-bb3f-e7cdbdff4372 {"state":"done","hata":null}
+ADIM sirket-68d40136-c83c-4bd3-bb3f-e7cdbdff4372 devri sirket-001'i değiştirmedi {"ayni":true}
+ADIM devirli = devirsiz sirket-001 {"mutabakatDevirli":{"ok":true,"kirmizi":[]},"mutabakatDevirsiz":{"ok":true,"kirmizi":[]},"fark":1,"cariSayisi":38,"vadeTakvim":280,"gecYuklenen":{"cari":{"bakiye":8000,"gecikmis":0,"gecikmisAdet":0,"kartBakiye":8000,"kartGecikmis":0},"taksitOcak":[["Tahsilat","0,00 TL"],["Önceden Ödenen (Açılış)","4.000,00 TL"],["İade / Ödeme","0,00 TL"],["Toplam Tahsil Edilen","4.000,00 TL"]]},"kdv":{"190":[0,0],"191":[4512,4512],"360":[-30012,-30012],"391":[-14973.6,-14973.6]},"defter":{"satir":19,"devirli153":37484,"stokDeger":37504,"ozkaynakDevirli":-3457374,"ozkaynakBeklenen":-3457374,"sonucK":-3457374}}
+ADIM devirli = devirsiz sirket-68d40136-c83c-4bd3-bb3f-e7cdbdff4372 {"mutabakatDevirli":{"ok":true,"kirmizi":[]},"mutabakatDevirsiz":{"ok":true,"kirmizi":[]},"fark":0,"cariSayisi":38,"vadeTakvim":275,"gecYuklenen":{"cari":{"bakiye":8000,"gecikmis":0,"gecikmisAdet":0,"kartBakiye":8000,"kartGecikmis":0},"taksitOcak":[["Tahsilat","0,00 TL"],["Önceden Ödenen (Açılış)","4.000,00 TL"],["İade / Ödeme","0,00 TL"],["Toplam Tahsil Edilen","4.000,00 TL"]]},"kdv":{"190":[0,0],"191":[0,0],"360":[-40219.2,-40219.2],"391":[0,0]},"defter":{"satir":17,"devirli153":30832,"stokDeger":30852,"ozkaynakDevirli":-3460654,"ozkaynakBeklenen":-3460654,"sonucK":-3460654}}
+BILINEN {"yer":"sirket-001.kdv.ozet.6","devirsiz":["Mahsup Edilmemiş Ay","Temmuz 2025, Ağustos 2025, Eylül 2025, Ekim 2025, Kasım 2025, Aralık 2025 (devreden ve ödenecek KDV bu aylar sırayla mahsup edilmiş gibi hesaplandı; KDV Mahsup Fişi ön izlemesi defterdeki devredeni gösterir, ayları sırayla mahsup edin)"],"karar":"S-D4A8-2 = B (BM-SORU-4) — BİLİNEN FARK"}
+SONUC AYNI farklar=0
+
+[kanit] dy3-zincir-UTC: BELİRSİZ (özet satırı tanınmadı) · çıkış 0 · özet yok · commit e4bd450 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
