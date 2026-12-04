@@ -1,0 +1,14 @@
+{"dil": "destekofis-cari/3", "ad": "d76-c5c-pos-iadesi", "bugun": "2026-11-12", "aciklama": "2.5.2 bakım 35 (KARARLAR.md §47 Y35-10 (a) / (b); §46 Y34-7): POS iadesi tahsilatı azaltır, kapattığı fatura KENDİ vadesiyle yeniden açılır (kararın örneği 3.577,42 / 2.770,79 / 189,00 / 10,00 → 627,63 gecikmiş); bağsız POS iadesi; aşan iade RET S-SUR-1. Elle tablo kc35-a/arac/uret-elle-cari.py — kâhin koşulmadan.", "dayanak": "KARARLAR.md §46 Y34-7, §47 Y35-10; kc35-kararlar.md §1.2", "adimlar": [
+{"id": "c-c1", "islem": "cari_ac", "ad": "C1", "isim": "Canan POS Bağlı", "tarih": "2026-09-01"},
+{"id": "c-c3", "islem": "cari_ac", "ad": "C3", "isim": "Cüneyt POS Bağsız", "tarih": "2026-09-01"},
+{"id": "f1", "islem": "fatura", "ad": "F1", "cari": "C1", "tutar": "3577,42", "tarih": "2026-10-01"},
+{"id": "f2", "islem": "fatura", "ad": "F2", "cari": "C3", "tutar": "100", "tarih": "2026-10-16"},
+{"id": "h1", "islem": "tahsilat", "cari": "C1", "tutar": "2770,79", "tarih": "2026-10-20", "yol": "havale", "fatura": "F1"},
+{"id": "p1", "islem": "tahsilat", "cari": "C1", "tutar": "189", "tarih": "2026-11-05", "yol": "pos", "fatura": "F1"},
+{"id": "p2", "islem": "tahsilat", "cari": "C3", "tutar": "150", "tarih": "2026-11-10", "yol": "pos"},
+{"id": "k0", "islem": "kontrol", "gecikmis": true},
+{"id": "i1", "islem": "tahsilat_iade", "tahsilat": "p1", "tutar": "10", "tarih": "2026-11-12"},
+{"id": "i2", "islem": "tahsilat_iade", "tahsilat": "p2", "tutar": "30", "tarih": "2026-11-11"},
+{"id": "i3", "islem": "tahsilat_iade", "tahsilat": "p1", "tutar": "180", "tarih": "2026-11-12"},
+{"id": "k1", "islem": "kontrol", "gecikmis": true}],
+"elleBeklenen": {"k0:fatura:F1:acik": 61763, "k0:cari:C1:bakiye": 61763, "k0:cari:C1:gecikmis": 61763, "k0:fatura:F2:acik": 0, "k0:cari:C3:bakiye": -5000, "k0:kasa": 0, "adim:i1:durum": "ok", "k1:fatura:F1:acik": 62763, "k1:cari:C1:bakiye": 62763, "k1:cari:C1:gecikmis": 62763, "adim:i2:durum": "ok", "k1:fatura:F2:acik": 0, "k1:cari:C3:bakiye": -2000, "adim:i3:durum": "ret", "adim:i3:neden": "S-SUR-1", "k1:kasa": 0}}

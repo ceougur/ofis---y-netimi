@@ -1,0 +1,158 @@
+{
+  "ad": "bkt2-eski-e2e-senaryo-bkt2-rapor-merkezi-252-ist",
+  "komut": "node test/e2e/senaryo-bkt2-rapor-merkezi-252.mjs",
+  "commit": "3e9de8d404ceeacd7b67853317a0136c857b37be",
+  "dal": "HEAD",
+  "kirli": 4,
+  "izlenmeyen": 6,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T09:35:50.825Z",
+  "sure_sn": 184,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 48,
+    "gecen": 7,
+    "basarisiz": 41,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 41 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "istek dönemi 2026-01-01 – 2026-12-31 (beklenen yazılan 2026-11-18 – 2026-11-28; önceki dönem 2026-01-01 – 2026-12-31); yazım sırasında istek 0",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "kutular korundu: 2026-01-01 – 2026-12-31, seçili dönem düğmesi \"thisYear\", not \"\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "TOPLAM 350 = satırlar 350 = veri tabanı 250 (Ali; Bu Yıl olsaydı 350)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "rapor başlığı dönemi: 01.01.2026 – 31.12.2026 · Tüm cariler · Grup: A Grubu",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "yarım tarih: istek önceki dönemle 2026-01-01 – 2026-12-31",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "neden görünür: \"\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "kutular rapordaki dönemi gösterir: 2026-01-01 – 2026-12-31",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "390 px: yatay taşma yok (belge 390 / pencere 390), not sağ kenarı 9999",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "bitiş < başlangıç: istek önceki dönemle 2026-01-01 – 2026-12-31, grup uygulandı (01.01.2026 – 31.12.2026 · Tüm cariler · Grup: A Grubu)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "neden: \"\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Ön İzle (bitiş < başlangıç): istek 0, not \"\", bildirim \"Başlangıç tarihi bitiş tarihinden sonra olamaz.Kopyala×\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Ön İzle (yarım tarih): istek 1 (önceden boş tarih sayılıp gidiyordu), not \"\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "sonra Cari Türü değişti: istek 2026-01-01 – 2026-12-31",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Satış Faturaları: cari seçilince istek 2026-01-01 – 2026-12-31 (?from=2026-01-01&to=2026-12-31&account=account-277ef559-5365-4822-bd4b-4cf527424ef4&hofCompany=sirke)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Cari Ekstre · Sütunlar (Tarih gizlendi): istek 2026-01-01 – 2026-12-31, kutular 2026-01-01 – 2026-12-31",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Cari Mizanı · Cari Türü: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Cari Ekstre · Fatura Kalemlerini Göster: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Tüm Cari Hareketleri · Cari Türü: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Cari Bazında Tahsilat · Cari Türü: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Grup Bazında Tahsilat ve Gecikme · Cari Türü: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Şüpheli Alacaklar · Durum: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Satış Faturaları · Cari: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Alış Faturaları · Cari: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "İade Faturaları · Cari: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Çek / Senet Portföyü · Yön: istek 1976-01-01 – 2026-12-03 (önce  – 2026-12-03); kutular  – 2026-12-03",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/bkt2/kanit/2026-12-03/bkt2-eski-e2e-senaryo-bkt2-rapor-merkezi-252-ist.log",
+  "klasor": "/dev/shm/bkt2-eski/eski",
+  "ham_cikti_sha256": "af3df88012e5434e224480f2f24b78c1c0b73674f8f82d64f3943ccfd80573d5",
+  "ham_cikti_bayt": 10239
+}

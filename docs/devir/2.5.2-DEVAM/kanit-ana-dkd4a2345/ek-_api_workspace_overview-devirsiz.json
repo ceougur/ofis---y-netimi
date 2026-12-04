@@ -1,0 +1,113 @@
+{
+ "status": 200,
+ "data": {
+  "today": "2027-01-05",
+  "at": "2027-01-05T07:00:00.000Z",
+  "cash": {
+   "balance": 60075,
+   "allEntries": 60075,
+   "today": {
+    "in": 0,
+    "out": 0
+   },
+   "month": {
+    "in": 3200,
+    "out": 0
+   },
+   "futureEntries": 0,
+   "byMethod": {
+    "cash": 60075,
+    "bank": 0,
+    "card": 0
+   },
+   "byMethodAt": {
+    "cash": 60075,
+    "bank": 0,
+    "card": 0
+   },
+   "bank": {
+    "labels": {
+     "realBank": "Gerçek Banka",
+     "posPending": "POS Bekleyen (Net)",
+     "posBlocked": "Blokeli POS",
+     "debt": "Kart ve Kredi Borcu",
+     "unassigned": "Hesabı Atanmamış Eski Hareketler"
+    },
+    "defined": false,
+    "balance": 0,
+    "today": {
+     "in": 0,
+     "out": 0
+    },
+    "transfer": {
+     "in": 0,
+     "out": 0
+    },
+    "month": {
+     "in": 0,
+     "out": 0,
+     "transferIn": 0,
+     "transferOut": 0
+    },
+    "debt": {
+     "card": 0,
+     "loan": 0,
+     "total": 0,
+     "shown": false
+    },
+    "unassigned": {
+     "bank": 0,
+     "card": 0,
+     "total": 0,
+     "future": null
+    },
+    "posNet": 0,
+    "posBlocked": 0,
+    "pos": false
+   }
+  },
+  "stock": {
+   "critical": 0,
+   "out": 0,
+   "negative": 0,
+   "products": 0,
+   "services": 0,
+   "value": 0
+  },
+  "receivable": {
+   "total": 8800,
+   "accounts": 8000,
+   "cheques": 800,
+   "chequeCount": 1,
+   "overdue": 6000,
+   "overdueCount": 2,
+   "chequesDue": 0,
+   "doubtful": 0,
+   "doubtfulCount": 0
+  },
+  "payable": {
+   "total": 6800,
+   "accounts": 6800,
+   "cheques": 0,
+   "chequeCount": 0,
+   "chequesDue": 0,
+   "chequesDueCount": 0
+  },
+  "invoices": {
+   "month": {
+    "sale": 0,
+    "purchase": 0,
+    "vat": 0,
+    "saleCount": 0,
+    "purchaseCount": 0
+   },
+   "openSale": 5000,
+   "overdueSale": 5000,
+   "openPurchase": 6000,
+   "overduePurchase": 0,
+   "drafts": 0
+  },
+  "chequesVisible": true,
+  "canReport": true
+ }
+}

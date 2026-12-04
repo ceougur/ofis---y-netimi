@@ -1,0 +1,123 @@
+{
+  "ad": "b3-eski-Istanbul",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs test/mi2-grup-ozeti-251.test.mjs test/bkt2-grup-tahsilat-acilis-252.test.mjs test/devir-d4a1-modul.test.mjs",
+  "commit": "01c8a75d4515a47f04197695919107fae49fe2a1",
+  "dal": "HEAD",
+  "kirli": 2,
+  "izlenmeyen": 3,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T05:50:38.282Z",
+  "sure_sn": 5.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 43,
+    "gecen": 25,
+    "basarisiz": 18,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 18 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "S-GRT-1 = A — grup raporu ve Grup Özeti'nin Tahsilat'ı Excel açılışını içerir › Grup Özeti (ekran yanıtı + PDF + Excel): Tahsilat açılış dahil; 'Tahsilat · N cari' yalnız açılışı olan cariyi de sayar; Liste'nin Tahsilat'ı da açılış dahil (S-BKT2-1 = A)",
+      "konum": "test/bkt2-grup-tahsilat-acilis-252.test.mjs:132:3",
+      "hata": "Liste: Tahsilat açılış dahil = Grup Özeti (S-BKT2-1 = A) · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "S-BKT2-1 = A — Cari Listesi'nin Tahsilat'ı (satır, kart, TOPLAM, N cari, 'Bu Dönemde Ödeme Yapanlar', PDF, Excel) Excel açılışını İÇERİR › KARARIN ÖRNEĞİ (A Grubu, Bugün): Liste kartı 600 (önce 300) = Grup Özeti A 600 = grup raporu 600 = Cari Bazında Tahsilat 600; Taksit Tahsilatları 500 DEĞİŞMEZ",
+      "konum": "test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs:88:3",
+      "hata": "Liste A Grubu kartı: Tahsilat 600 = Nakit 300 + Önceden Ödenen 300 · 2 cari (taban: 300) · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "S-BKT2-1 = A — Cari Listesi'nin Tahsilat'ı (satır, kart, TOPLAM, N cari, 'Bu Dönemde Ödeme Yapanlar', PDF, Excel) Excel açılışını İÇERİR › Tümü, Bugün: kart 750 · 3 cari (taban 300 · 2); Ayşe (yalnız açılış) satırı 150; kırılımların toplamı = Tahsilat (satır ve kart)",
+      "konum": "test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs:105:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "S-BKT2-1 = A — Cari Listesi'nin Tahsilat'ı (satır, kart, TOPLAM, N cari, 'Bu Dönemde Ödeme Yapanlar', PDF, Excel) Excel açılışını İÇERİR › 'Bu Dönemde Ödeme Yapanlar': yalnız açılışı olan Ayşe GÖRÜNÜR; kart / N cari süzgeçsizle AYNI (taban: Ayşe yok)",
+      "konum": "test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs:121:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "S-BKT2-1 = A — Cari Listesi'nin Tahsilat'ı (satır, kart, TOPLAM, N cari, 'Bu Dönemde Ödeme Yapanlar', PDF, Excel) Excel açılışını İÇERİR › dönem: Dün 50 (açılış dönem dışı); Bu Hafta / Bu Ay / Tarih Aralığı 800; yükleme gününden önceki aralık 50; boş dönem 0 / 0 cari",
+      "konum": "test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs:131:3",
+      "hata": "Bu Hafta: Liste kartı · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "S-BKT2-1 = A — Cari Listesi'nin Tahsilat'ı (satır, kart, TOPLAM, N cari, 'Bu Dönemde Ödeme Yapanlar', PDF, Excel) Excel açılışını İÇERİR › Grup Özeti satırı = o gruba süzülmüş Liste kartı (Tahsilat ve N cari) — her grup / alt grup / Alt Grupsuz / Grupsuz × işaretli / işaretsiz × dönem",
+      "konum": "test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs:142:3",
+      "hata": "period=today A Grubu: satır (Tahsilat, açılış, Cari) = Liste kartı · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "S-BKT2-1 = A — Cari Listesi'nin Tahsilat'ı (satır, kart, TOPLAM, N cari, 'Bu Dönemde Ödeme Yapanlar', PDF, Excel) Excel açılışını İÇERİR › çıktılar: Liste PDF (Yazdır aynı PDF) ve Excel = ekran — satır Tahsilat, TOPLAM, özet 'Tahsilat · 3 cari'; Excel'de kırılım sütunlarının toplamı = Tahsilat; Ödeme Yapanlar'da Ayşe",
+      "konum": "test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs:157:3",
+      "hata": "PDF'te yalnız açılışı olan Ayşe var (beklenen true, gelen false)"
+    },
+    {
+      "ad": "ORTA-2 — Grup Özeti 'Bu Dönemde Ödeme Yapanlar' işaretli TOPLAM = işaretsiz TOPLAM (dar kontrolün örneği: Tümü 1.255 / 7 cari) › API (Bugün ve Bu Yıl): Grup Özeti işaretli TOPLAM = işaretsiz TOPLAM, N cari aynı — Tümü 1.255 / 7, Aktif 1.005 / 6 (taban: işaretli 600 / 2)",
+      "konum": "test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs:221:3",
+      "hata": "all period=range&from=2026-10-20&to=2026-10-20: işaretli = işaretsiz · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "ORTA-2 — Grup Özeti 'Bu Dönemde Ödeme Yapanlar' işaretli TOPLAM = işaretsiz TOPLAM (dar kontrolün örneği: Tümü 1.255 / 7 cari) › Liste: Tümü kartı 1.255 · 7 cari (9 cari listede); Ödeme Yapanlar 7 satır — aynı adlı iki cari AYRI satır (100 / 60), pasif Pelin yalnız Tümü'nde; B Grubu Liste = Grup Özeti = grup raporu = Cari Bazında Tahsilat 410",
+      "konum": "test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs:233:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "ORTA-2 — Grup Özeti 'Bu Dönemde Ödeme Yapanlar' işaretli TOPLAM = işaretsiz TOPLAM (dar kontrolün örneği: Tümü 1.255 / 7 cari) › Grup Özeti Excel / PDF: işaretli ve işaretsiz TOPLAM satırı aynı (1.255,00)",
+      "konum": "test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs:252:3",
+      "hata": "Excel&paid=1 · 600 !== 1255 (beklenen 1255, gelen 600)"
+    },
+    {
+      "ad": "Kılavuz: Cari Listesi'nin Grup Özeti ve Tahsilat Dönemi maddeleri — Tahsilat Excel'den gelen önceden ödeneni içerir (HTML = PDF) › HTML (Grup Özeti ve Tahsilat Dönemi maddeleri) ve client/kilavuz PDF'i iki cümleyi de taşır",
+      "konum": "test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs:272:3",
+      "hata": "Grup Özeti maddesi:  Grup Özeti: listenin üstünde Liste yerine Grup Özeti'ne tıklayın. Her grubun cari sayısı, bakiyesi, gecikmiş borcu ve seçtiğiniz dönemdeki tahsilatı (nakit, POS, havale / EFT, çek, senet) görünür. ▸ ile alt grupları açın; bir satıra tıklayınca liste o gruba süzülür. PDF, Yazdır ve Excel ekrandakiyl (beklenen true, gelen false)"
+    },
+    {
+      "ad": "Mİ-2 — dönemlik tahsilat ve Grup Özeti › (b) ELLE: Bugün — her yol ayrı; tedarikçi ödemesi, silinen tahsilat, dünkü tahsilat sayılmaz; açılış Tahsilat'a dahil, kırılımda ayrı (S-BKT2-1 = A)",
+      "konum": "test/mi2-grup-ozeti-251.test.mjs:104:3",
+      "hata": "önceden ödenen 300 Tahsilat'a dahil, kırılımda ayrı · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "Mİ-2 — dönemlik tahsilat ve Grup Özeti › (b) ELLE: Dün, Bu Hafta, Bu Ay, Tarih Aralığı; Tümü durumunda pasif dahil",
+      "konum": "test/mi2-grup-ozeti-251.test.mjs:122:3",
+      "hata": "Expected values to be strictly equal: · 1680 !== 1980 (beklenen 1980, gelen 1680)"
+    },
+    {
+      "ad": "Mİ-2 — dönemlik tahsilat ve Grup Özeti › (b) 'Bu Dönemde Ödeme Yapanlar' grup / tür / bakiye / gecikme süzgeçleriyle BİRLİKTE; kartlar süzgeçten SONRA",
+      "konum": "test/mi2-grup-ozeti-251.test.mjs:137:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "Mİ-2 — dönemlik tahsilat ve Grup Özeti › (c) Grup Özeti: her grup bir satır (boş grup dahil), alt grup kırılımı, Grupsuz; satırlar = TOPLAM = süzgeçsiz Liste kartları — HER süzgeç seçeneğiyle",
+      "konum": "test/mi2-grup-ozeti-251.test.mjs:158:3",
+      "hata": "period=today: Tahsilat kartı = Liste kartı (S-GRT-1 = A + S-BKT2-1 = A) · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "Mİ-2 — dönemlik tahsilat ve Grup Özeti › (a) EŞDEĞERLİK: cari başına Tahsilat (açılış dahil — S-BKT2-1 = A) = 'Cari Bazında Tahsilat' raporunun Toplam'ı; açılış = raporun açılış sütunu (Bugün, Bu Ay, tüm yıl)",
+      "konum": "test/mi2-grup-ozeti-251.test.mjs:217:3",
+      "hata": "period=today: Excel Velisi Tahsilat = rapor Toplam · 0 !== 300 (beklenen 300, gelen 0)"
+    },
+    {
+      "ad": "Mİ-2 — dönemlik tahsilat ve Grup Özeti › (d) Liste PDF / Excel: dönem seçiliyse Tahsilat sütunu; Excel'in 'Gecikmiş Borç' sütunu dolu (önceden 'Geciken' başlığı hep boştu)",
+      "konum": "test/mi2-grup-ozeti-251.test.mjs:308:3",
+      "hata": "2.5.2 S-BKT2-1 = A (kullanıcı 03.12.2026 11:15 UTC; BEKLENTİ BİLEREK DEĞİŞTİ — ders 28): Excel TOPLAM 1.630 + açılış 300 · 1630 !== 1930 (beklenen 1930, gelen 1630)"
+    },
+    {
+      "ad": "Mİ-2 — dönemlik tahsilat ve Grup Özeti › (d) 'Diğer': Kredi Kartına İade Diğer sütununda (POS'a karışmaz) — Liste, Grup Özeti, TOPLAM, PDF, Excel ve 'Cari Bazında Tahsilat' raporuyla aynı",
+      "konum": "test/mi2-grup-ozeti-251.test.mjs:349:3",
+      "hata": "kart: Tahsilat 1.975 = 1.630 + Diğer 45 + açılış 300; POS 200 değişmedi · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-bkt3/kanit/2026-12-04/b3-eski-Istanbul.log",
+  "klasor": "/dev/shm/bkt3-eski",
+  "ham_cikti_sha256": "e035b25bfa17a44a27779feb0325eb4343106bb56dfe25d73122fd417f341dc6",
+  "ham_cikti_bayt": 35494
+}

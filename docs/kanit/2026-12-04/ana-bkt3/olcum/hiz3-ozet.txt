@@ -1,0 +1,21 @@
+BKT-3 hız — ABBA (taban / yeni / yeni / taban), temiz 100 bin veri, her koşu 7 ölçüm, özel kilit, başta yük ≤ 2
+- Cari Listesi (Bu Yıl): birleşik ortanca taban 737.8 → yeni 743.5 ms (+0.8 %) · ABBA koşu ortancaları +0.8 % · en az 641.2 → 641.9 · olay döngüsü en çok taban 816.3 / yeni 10.0 ms · toplam (Tahsilat, cari) AYNI [('44372221.2', '378')]
+    1-taban: ortanca 735.8 · yayılım 641.2–867.6 (35 %)
+    4-taban: ortanca 739.8 · yayılım 686.3–831.1 (21 %)
+    2-yeni: ortanca 749.2 · yayılım 641.9–950.1 (48 %)
+    3-yeni: ortanca 737.7 · yayılım 668.4–1449.6 (117 %)
+- Cari Listesi (Bu Yıl + Ödeme Yapanlar): birleşik ortanca taban 717.0 → yeni 748.2 ms (+4.4 %) · ABBA koşu ortancaları +4.4 % · en az 619.3 → 629.0 · olay döngüsü en çok taban 838.3 / yeni 1108.3 ms · toplam (Tahsilat, cari) AYNI [('44372221.2', '378')]
+    1-taban: ortanca 723.0 · yayılım 636.2–771.8 (21 %)
+    4-taban: ortanca 710.9 · yayılım 619.3–843.2 (36 %)
+    2-yeni: ortanca 751.7 · yayılım 664.8–889.3 (34 %)
+    3-yeni: ortanca 744.7 · yayılım 629.0–1111.3 (77 %)
+- Grup Özeti (Bu Yıl): birleşik ortanca taban 742.5 → yeni 739.0 ms (-0.5 %) · ABBA koşu ortancaları +0.4 % · en az 621.8 → 652.9 · olay döngüsü en çok taban 831.0 / yeni 817.9 ms · toplam (Tahsilat, cari) AYNI [('44372221.2', '378')]
+    1-taban: ortanca 707.9 · yayılım 621.8–775.9 (25 %)
+    4-taban: ortanca 773.9 · yayılım 663.5–832.3 (25 %)
+    2-yeni: ortanca 760.7 · yayılım 652.9–983.2 (51 %)
+    3-yeni: ortanca 726.5 · yayılım 710.3–845.3 (19 %)
+- Grup Özeti (Bu Yıl + Ödeme Yapanlar): birleşik ortanca taban 747.1 → yeni 755.3 ms (+1.1 %) · ABBA koşu ortancaları +0.6 % · en az 630.5 → 621.4 · olay döngüsü en çok taban 778.0 / yeni 807.9 ms · toplam (Tahsilat, cari) AYNI [('44372221.2', '378')]
+    1-taban: ortanca 781.4 · yayılım 642.9–857.2 (33 %)
+    4-taban: ortanca 680.5 · yayılım 630.5–810.7 (29 %)
+    2-yeni: ortanca 712.5 · yayılım 621.4–826.5 (33 %)
+    3-yeni: ortanca 757.9 · yayılım 660.1–820.1 (24 %)

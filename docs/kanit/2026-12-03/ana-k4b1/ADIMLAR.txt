@@ -1,0 +1,56 @@
+16:26 kopya /dev/shm/k4b1-yeni = t252-k4b1-uc (273454fe4)
+16:26 kopya /dev/shm/k4b1-eski = t252-k4b1-taban (ff173dc6d)
+16:26 PARÇA T-U başladı · yük 1.22 1.45 2.65
+16:33 k4b1-tablo-yeni-U çıkış 0 · [kanit] k4b1-tablo-yeni-U: GEÇTİ · çıkış 0 · 92/92 geçti, 0 başarısız, 0 iptal, 0 atlanan · son: # duration_ms 45261.500729
+16:33 PARÇA T-U bitti
+16:34 PARÇA T-I başladı · yük 0.69 1.31 2.13
+16:37 k4b1-tablo-yeni-I çıkış 0 · [kanit] k4b1-tablo-yeni-I: GEÇTİ · çıkış 0 · 92/92 geçti, 0 başarısız, 0 iptal, 0 atlanan · son: # duration_ms 42865.883393
+16:37 PARÇA T-I bitti
+16:38 PARÇA TE-U başladı · yük 3.29 2.06 2.25
+16:38 k4b1-tablo-eski-U çıkış 1 · [kanit] k4b1-tablo-eski-U: BAŞARISIZ (çıkış 1; 46 başarısız, 0 iptal) · çıkış 1 · 46/92 geçti, 46 başarısız, 0 iptal, 0 atlanan · son:   ✖ KİLİT TUR 4b-1 — tek tablo: kilit yerleri × fiş kümeleri × hedefler (2.5.1'in gerçek koduyla üretilmiş veri) › iki fiş �
+16:38 PARÇA TE-U bitti
+16:41 PARÇA TE-I başladı · yük 1.69 2.26 2.33
+16:42 k4b1-tablo-eski-I çıkış 1 · [kanit] k4b1-tablo-eski-I: BAŞARISIZ (çıkış 1; 46 başarısız, 0 iptal) · çıkış 1 · 46/92 geçti, 46 başarısız, 0 iptal, 0 atlanan · son:   ✖ KİLİT TUR 4b-1 — tek tablo: kilit yerleri × fiş kümeleri × hedefler (2.5.1'in gerçek koduyla üretilmiş veri) › iki fiş �
+16:42 PARÇA TE-I bitti
+16:43 PARÇA KM-U başladı · yük 2.89 2.41 2.38
+16:44 k4b1-komsu-U çıkış 0 · [kanit] k4b1-komsu-U: GEÇTİ · çıkış 0 · 97/97 geçti, 0 başarısız, 0 iptal, 0 atlanan · son: # duration_ms 77232.443143
+16:44 PARÇA KM-U bitti
+16:47 PARÇA KM-I başladı · yük 3.62 3.55 2.93
+16:48 k4b1-komsu-I çıkış 0 · [kanit] k4b1-komsu-I: GEÇTİ · çıkış 0 · 97/97 geçti, 0 başarısız, 0 iptal, 0 atlanan · son: # duration_ms 75048.367008
+16:48 PARÇA KM-I bitti
+16:51 PARÇA E-U başladı · yük 1.68 3.33 3.08
+16:52 k4b1-ekran-yeni-U çıkış 0 · [kanit] k4b1-ekran-yeni-U: GEÇTİ · çıkış 0 · 51/51 geçti, 0 başarısız, 0 iptal, 0 atlanan · son: # fail 0
+16:52 PARÇA E-U bitti
+16:53 PARÇA E-I başladı · yük 2.36 3.22 3.06
+16:53 k4b1-ekran-yeni-I çıkış 0 · [kanit] k4b1-ekran-yeni-I: GEÇTİ · çıkış 0 · 51/51 geçti, 0 başarısız, 0 iptal, 0 atlanan · son: # fail 0
+16:53 PARÇA E-I bitti
+16:54 PARÇA EE-U başladı · yük 2.95 3.19 3.07
+16:54 k4b1-ekran-eski-U çıkış 1 · [kanit] k4b1-ekran-eski-U: BAŞARISIZ (özet satırı tanınmadı) · çıkış 1 · özet yok · son: Node.js v22.23.4
+16:54 PARÇA EE-U bitti
+16:55 PARÇA EK-U başladı · yük 2.79 3.11 3.05
+16:55 k4b1-e2e-kilit4a-U çıkış 0 · [kanit] k4b1-e2e-kilit4a-U: GEÇTİ · çıkış 0 · 35/35 geçti, 0 başarısız, 0 iptal, 0 atlanan · son: # fail 0
+16:55 k4b1-e2e-kural-farki-251-U çıkış 0 · [kanit] k4b1-e2e-kural-farki-251-U: GEÇTİ · çıkış 0 · 12/12 geçti, 0 başarısız, 0 iptal, 0 atlanan · son: # fail 0
+16:55 PARÇA EK-U bitti
+16:56 PARÇA MT-U başladı · yük 1.69 2.77 2.94
+16:58 NOT: EE-U (16:54) GEÇERSİZ — eski kopyada test/fixtures/kilit4b1-veri251.mjs yoktu (ERR_MODULE_NOT_FOUND); kosb-ek.sh ile yeniden koşulacak
+17:03 k4b1-mut-T-U çıkış 0 · [kanit] k4b1-mut-T-U: GEÇTİ · çıkış 0 · 9/9 geçti, 0 başarısız, 0 iptal, 0 atlanan · son: # fail 0
+17:03 PARÇA MT-U bitti
+17:04 PARÇA MR-U başladı · yük 3.51 3.79 3.40
+17:05 k4b1-mut-MNR-U çıkış 0 · [kanit] k4b1-mut-MNR-U: GEÇTİ · çıkış 0 · 14/14 geçti, 0 başarısız, 0 iptal, 0 atlanan · son: # fail 0
+17:05 PARÇA MR-U bitti
+17:05 BITTI T-U T-I TE-U TE-I KM-U KM-I E-U E-I EE-U EK-U MT-U MR-U
+17:05 PARÇA EE-U başladı · yük 3.74 3.85 3.45
+17:06 k4b1-ekran-eski-U çıkış 1 · [kanit] k4b1-ekran-eski-U: BAŞARISIZ (çıkış 1; 15 başarısız, 0 iptal) · çıkış 1 · 28/43 geçti, 15 başarısız, 0 iptal, 0 atlanan · son:   ✖ adımlar: F1 Ters Kaydet → F2 Ters Kaydet → 30.09.2025
+17:06 PARÇA EE-U bitti
+17:06 BITTI EE-U
+17:13 PARÇA EK-I başladı · yük 3.47 4.08 3.76
+17:13 k4b1-e2e-kilit4a-I çıkış 0 · [kanit] k4b1-e2e-kilit4a-I: GEÇTİ · çıkış 0 · 35/35 geçti, 0 başarısız, 0 iptal, 0 atlanan · son: # fail 0
+17:13 k4b1-e2e-kural-farki-251-I çıkış 0 · [kanit] k4b1-e2e-kural-farki-251-I: GEÇTİ · çıkış 0 · 12/12 geçti, 0 başarısız, 0 iptal, 0 atlanan · son: # fail 0
+17:13 PARÇA EK-I bitti
+17:14 PARÇA MT-I başladı · yük 3.11 3.95 3.75
+17:20 k4b1-mut-T-I çıkış 0 · [kanit] k4b1-mut-T-I: GEÇTİ · çıkış 0 · 9/9 geçti, 0 başarısız, 0 iptal, 0 atlanan · son: # fail 0
+17:20 PARÇA MT-I bitti
+17:21 PARÇA MR-I başladı · yük 2.34 3.16 3.48
+17:22 k4b1-mut-MNR-I çıkış 0 · [kanit] k4b1-mut-MNR-I: GEÇTİ · çıkış 0 · 14/14 geçti, 0 başarısız, 0 iptal, 0 atlanan · son: # fail 0
+17:22 PARÇA MR-I bitti
+17:22 BITTI EK-I MT-I MR-I

@@ -1703,17 +1703,31 @@ class BakimKD3(unittest.TestCase):
         self.assertEqual(r["raporlar"]["g"]["detay"], [{"kalem": "fatura:F1", "vade": "2026-12-15", "kalan": 1000}])
 
     def test_SSUR1_iade_tahsilati_asarsa_susar_ve_coklu_iade_toplanir(self):
-        # KD3-1 (b): iade toplamı tahsilatın CH kalemini aşıyor → kâhin SUSAR; iki kısmi iade (6 + 4) tek iade (10) ile aynı sonucu verir
-        with self.assertRaises(AssertionError) as c:
-            self.model(self.POS + [o("pos_iade", "2026-12-29", tahsilat="P1", cari="C1", tutar=30000), o("pos_iade", "2026-12-30", tahsilat="P1", cari="C1", tutar=30000),
-                                   E.R("g", "gecikmis", cari="C1", tarih="2026-12-31")])
-        self.assertIn("S-SUR-1", str(c.exception))
+        # KD3-1 (b) → bakım 15 İ15-9 (S-SUR-1 = B; girdi §1.2 "aşan iade RET"): iade toplamı tahsilatın tutarını aşıyor → SUS'tan ÇIKTI: ikinci iade RET (POS_IADE_ASIMI), ilki yerinde
+        # (F1 açık 300); iki kısmi iade (6 + 4) tek iade (10) ile aynı sonucu verir
+        _, r = self.model(self.POS + [o("pos_iade", "2026-12-29", tahsilat="P1", cari="C1", tutar=30000), o("pos_iade", "2026-12-30", tahsilat="P1", cari="C1", tutar=30000),
+                                      E.R("ak", "acik_kalemler", cari="C1", tarih="2026-12-31")])
+        self.assertEqual([x["kod"] for x in r["redler"]], ["POS_IADE_ASIMI"])
+        self.assertEqual(sum(x["kalan"] for x in r["raporlar"]["ak"] if x["k"] == "fatura:F1"), 30000)
         def g(iadeler):
             _, r = self.model(self.POS + iadeler + [E.R("g", "gecikmis", cari="C1", tarih="2026-12-31"), E.R("ak", "acik_kalemler", cari="C1", tarih="2026-12-31")])
             return r["raporlar"]["g"], r["raporlar"]["ak"]
         tek = g([o("pos_iade", "2026-12-30", tahsilat="P1", cari="C1", tutar=1000)])
         self.assertEqual(tek, g([o("pos_iade", "2026-12-29", tahsilat="P1", cari="C1", tutar=600), o("pos_iade", "2026-12-30", tahsilat="P1", cari="C1", tutar=400)]))
         self.assertEqual(tek[1], [{"k": "fatura:F1", "tur": "fatura", "kalan": 1000, "vade": "2026-12-15", "tarih": "2026-12-01"}])
+
+    def test_SSUR1_supheliden_dusmus_tahsilatin_iadesi_ch_kalemini_asarsa_susar(self):
+        # KD3-1 (b)'nin KALAN kolu (bakım 15; kc35 tam mutasyonunda KD3-01c YAŞADI — önceki öldüren test İ15-9 ile RET'e döndü): tahsilat TUTARINI aşan iade artık RET (İ15-9);
+        # ama şüpheli caride bağsız POS tahsilatının bir kısmı şüpheliden düşer (K3) → CH kalemi tutardan küçük; iade tutarı aşmayıp CH kalemini aşarsa kâhin SUSAR (README KD3-1 (b)).
+        # F1 1.000; 02.12 şüpheliye 800; 10.12 bağsız POS 1.000 → 800 şüpheliden, CH kalemi 200; iade 500 (≤ 1.000 → RET yok) > 200 → SUS; iade 150 ≤ 200 → susma yok
+        ols = [o("satis_faturasi", "2026-12-01", id="F1", cari="C1", M=100000, K=0, vade="2026-12-15"),
+               o("supheliye_al", "2026-12-02", id="S1", cari="C1", tutar=80000),
+               o("tahsilat", "2026-12-10", id="P1", cari="C1", yol="pos", pos="POS1", tutar=100000, valor="2026-12-17")]
+        with self.assertRaises(AssertionError) as c:
+            self.model(ols + [o("pos_iade", "2026-12-20", tahsilat="P1", cari="C1", tutar=50000), E.R("g", "gecikmis", cari="C1", tarih="2026-12-31")])
+        self.assertIn("CH kalemini", str(c.exception))
+        _, r = self.model(ols + [o("pos_iade", "2026-12-20", tahsilat="P1", cari="C1", tutar=15000), E.R("g", "gecikmis", cari="C1", tarih="2026-12-31")])
+        self.assertEqual(r["redler"], [])
 
     def test_SSUR1_bagsiz_tahsilattan_sonra_bagsiz_odeme_susar(self):
         # KD3-1 (KULLANICIYA SORULMALI 2, UÇ): F1 100 (vade 10.01), F2 100 (20.01), F3 100 (30.01); 15.01 bağsız POS 200 (F1 + F2); 18.01 bağsız havale 100 (F3); 22.01 POS

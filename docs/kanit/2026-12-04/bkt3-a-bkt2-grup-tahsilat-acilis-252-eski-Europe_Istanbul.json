@@ -1,0 +1,38 @@
+{
+  "ad": "bkt3-a-bkt2-grup-tahsilat-acilis-252-eski-Europe_Istanbul",
+  "komut": "node --test test/bkt2-grup-tahsilat-acilis-252.test.mjs",
+  "commit": null,
+  "dal": null,
+  "kirli": null,
+  "izlenmeyen": null,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T02:28:38.844Z",
+  "sure_sn": 1.7,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 8,
+    "gecen": 7,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "S-GRT-1 = A — grup raporu ve Grup Özeti'nin Tahsilat'ı Excel açılışını içerir › Grup Özeti (ekran yanıtı + PDF + Excel): Tahsilat açılış dahil; 'Tahsilat · N cari' yalnız açılışı olan cariyi de sayar; Liste'nin Tahsilat'ı da açılış dahil (S-BKT2-1 = A)",
+      "konum": "test/bkt2-grup-tahsilat-acilis-252.test.mjs:132:3",
+      "hata": "Liste: Tahsilat açılış dahil = Grup Özeti (S-BKT2-1 = A) · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/bkt3/kanit/2026-12-04/bkt3-a-bkt2-grup-tahsilat-acilis-252-eski-Europe_Istanbul.log",
+  "klasor": "/dev/shm/bkt3-k/eski",
+  "ham_cikti_sha256": "1692afc71b313d9470ce4e2d798190196209e2f1314e38c50400265614e193f6",
+  "ham_cikti_bayt": 4683
+}

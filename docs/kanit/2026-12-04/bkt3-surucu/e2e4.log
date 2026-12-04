@@ -1,0 +1,115 @@
+(node:7181) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+C) Stil — süzgeç satırı ile Tahsilat Dönemi satırı aynı yazı ailesi / punto / yükseklik / çerçeve (DERS 57)
+  ✓ 1440 px Liste: 9 denetim (dönem satırında 3), farklı 0
+  ✓ 390 px Liste: 9 denetim (dönem satırında 3), farklı 0
+A) Tarih Aralığı'na gerçek klavyeyle yazım (tuş başı 120 ms + Tab)
+  ✓ başlangıç 15.06.2026 yazıldı, Tab ile bitişe geçildi: değer 2026-06-15, odak bitiş
+  ✓ bitiş boşken neden yazılı: "Başlangıç ve bitiş günlerini seçin. Seçim tamamlanana kadar ekran, PDF ve Excel "
+  ✓ bitiş 15.06.2026: değerler 2026-06-15 – 2026-06-15, odak bitiş
+  ✓ 15.06.2026 Ahmet Tahsilat ekranda ₺250,00 = veri tabanı 250 (beklenen 250)
+  ✓ ara yıllı (0002 …) liste isteği 0 (görülen 0)
+  ✓ iki tarih için liste isteği 1 (≤ 1; aralıkla yükleme 1)
+  ✓ 01.01.2025 → 31.12.2025 (dolu kutunun üstüne): 2025-01-01 – 2025-12-31, odak bitiş
+  ✓ 2025 Tahsilat ekranda Ahmet ₺400,00 / Ayla ₺600,00 / Deniz ₺0,00 = veri tabanı 400 / 600 / 0 (beklenen 400 / 600 / 0)
+  ✓ Tahsilat kartı toplamı 1.000,00 (₺4.100,00Borçlular · 4 cari₺0,00Alacaklılar · 0 cari₺0,00Taksitlerden Kalan (bakiyeye dahil)₺4.100,00Gecikmiş Borç · 4 kalem₺1.000,00Tahsilat · Tarih Aralığı · )
+  ✓ dört bölüm yazımında ara yıllı istek 0, liste isteği 2 (≤ 2 — iki tarih)
+B) Nasıl bozulur: ara yılda Enter, Backspace, bitiş < başlangıç, canlı yenileme, takvim eşdeğeri, seçici değişimi
+  ✓ ara yılda (0002-12-31 …) Enter: istek 0 (beklenen 0), kutu 0020-12-31
+  ✓ yazım sürdü → 2025-12-31, odak bitiş, istek 0, ara yıllı 0
+  ✓ Backspace (yarım tarih): istek 0, odak bitiş, kutu ""
+  ✓ yıl yeniden yazıldı: 2025-12-31
+  ✓ yavaş yazım (900 ms / tuş): 2025-01-01 – 2025-12-31, ara yıllı istek 0, liste isteği 0
+  ✓ bitiş < başlangıç: neden "Başlangıç tarihi bitiş tarihinden sonra olamaz. Seçim tamamlanana kada", istek 0
+  ✓ yazarken canlı yenileme: başlangıç 2025-01-01, odak başlangıç, ara yıllı istek 0
+  ✓ canlı kayıt listede: Bora ₺75,00 = veri tabanı 75
+  ✓ takvim eşdeğeri bekletilmeden yüklendi: 300 ms içinde istek 1 (beklenen 1)
+  ✓ takvim eşdeğeri (fill 2025-03-01): istek 1, Ahmet ₺400,00 = 400
+  ✓ Bugün seçilince Tarih Aralığı kutuları kalktı
+  ✓ Tarih Aralığı'na dönünce kutular 2025-03-01 – 2025-12-31
+B2) 2.5.2 BKT-2 (yaşayan mutantlar M21, M36, M38): kutudan çıkınca ve Enter'da HEMEN uygulanır (700 ms beklemeden); ipucu yerinde güncellenir
+  ✓ M21 kutudan çıkış: ~300 ms içinde aralıkla istek 1 (beklenen 1), toplam istek 1, başlangıç 2025-04-01, odak bitiş
+  ✓ 01.04–31.12.2025: Ayla ₺600,00 (beklenen 600), Ahmet ₺0,00 (beklenen 0)
+  ✓ M36 Enter: ~300 ms içinde aralıkla istek 1 (beklenen 1), toplam 1, bitiş 2025-11-30, odak bitiş
+  ✓ 01.04–30.11.2025: Ayla ₺600,00 (beklenen 600)
+  ✓ bitiş boşaltıldı: ipucu "Başlangıç ve bitiş günlerini seçin. Seçim tamamlanana kadar ", odak bitiş
+  ✓ M38: bitiş < başlangıç + Enter → ipucu "Başlangıç tarihi bitiş tarihinden sonra olamaz. Seçim tamamlanana kada", odak bitiş, istek 0
+  ✓ bitiş 31.12.2025: ipucu kalktı ("")
+D) WhatsApp DÜŞÜK-1 — Grup Özeti'nde 'Bu Dönemde Ödeme Yapanlar' kaldırılıp Liste'ye geçilince, yanıt gelene kadar 'Tümüne WhatsApp' yok
+  ✓ Bugün + ödeyenler: listede 1 cari (Deniz)
+  ✓ yanıt gelene kadar 'Tümüne WhatsApp' düğmesi 0 (beklenen 0; ekranda eski 1 satır)
+  ✓ yanıt gelene kadar "süzgeçteki hepsini seç" kutusu pasif (disabled=true)
+  ✓ o anda gönderim (targets) isteği all:true 0 (beklenen 0)
+  ✓ yanıt gelince 4 cari, 'Tümüne WhatsApp' 2 düğme, hepsini seç etkin (disabled=false)
+E) Grup Özeti ▸ — Enter alt grupları açar, Space kapatır, odak düğmede
+  ✓ Space: görünüm groups, açık true, görünen alt grup 2, odak düğme
+  ✓ ikinci Space: görünüm groups, açık false, görünen alt grup 0, odak düğme
+  ✓ Enter: görünüm groups (Liste'ye geçmedi), açık true, görünen alt grup 2, odak düğme
+  ✓ alt grup satırında Enter → Liste (1. Sınıf): 1 cari
+  ✓ 1440 px Grup Özeti: 6 denetim, farklı 0
+  ✓ 390 px Grup Özeti: 6 denetim, farklı 0
+  ✓ sayfa hatası yok (0)
+
+43 geçti, 0 kaldı
+
+[kanit] bkt3-e2e4-senaryo-bkt1-cari-252-yeni-Europe_Istanbul: GEÇTİ · çıkış 0 · 43/43 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 20139d8 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+senaryo-bkt1-cari-252 yeni Europe/Istanbul çıkış 0
+(node:7887) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+A) S-DKA-2 — aynı ret ikinci kez: uzun bildirim görünür
+  ✓ 1440 px: ilk ret — görünen uzun bildirim 1
+  ✓ 1440 px: aynı ret ikinci kez — görünen uzun bildirim 1 (sayaç ×2) (beklenen 1, ×2)
+  ✓ 1440 px: ret — ödeme satırı yerinde, bakiye 0 = önce 0
+  ✓ 390 px: ilk ret — görünen uzun bildirim 1
+  ✓ 390 px: aynı ret ikinci kez — görünen uzun bildirim 1 (sayaç ×2) (beklenen 1, ×2)
+  ✓ 390 px: ret — ödeme satırı yerinde, bakiye 0 = önce 0
+B) DÜŞÜK (3) — telefonda bildirim kart satırlarının düğmelerini örtmez
+  ✓ 390 × 844: Değersiz satırının ×'ı ekranın altına kaydırılınca bildirimin üstünde (düğme alt 538, bildirim üst 549)
+  ✓ 390 × 844: kaydın ×'ı ekranın altına kaydırılınca bildirimin üstünde (düğme alt 538, bildirim üst 549)
+  ✓ 390 × 844: reddedilen ödemenin ×'ı ekranın altına kaydırılınca bildirimin üstünde (düğme alt 538, bildirim üst 549)
+  ✓ 360 × 640: Değersiz satırının ×'ı ekranın altına kaydırılınca bildirimin üstünde (düğme alt 387, bildirim üst 398)
+  ✓ 360 × 640: kaydın ×'ı ekranın altına kaydırılınca bildirimin üstünde (düğme alt 387, bildirim üst 398)
+  ✓ 360 × 640: reddedilen ödemenin ×'ı ekranın altına kaydırılınca bildirimin üstünde (düğme alt 387, bildirim üst 398)
+C) DÜŞÜK (4) — kart açıkken bildirimin ×'ına Tab ile ulaşılır
+  ✓ pencerenin son öğesinden Tab: bildirim:Bildirimi Kopyala → bildirim:Bildirimi kapat → pencere
+  ✓ × Enter: görünen uzun bildirim 0, odak pencerede (Kapat)
+D) DÜŞÜK (5) — KDV Özeti uzun adlı azalış kartı telefonda kesilmez
+  ✓ 320 × 568: 10 kart / not (azalış: "Önceki Dönem İndirilecek KDV Azalışı (Ocak 2026)"); ekran dışında / kesik []; pencere 282 px, rapor alanı 246 px (içerik 246); pencere yana kayıyor false, sayfa false
+  ✓ 360 × 640: 10 kart / not (azalış: "Önceki Dönem İndirilecek KDV Azalışı (Ocak 2026)"); ekran dışında / kesik []; pencere 322 px, rapor alanı 286 px (içerik 286); pencere yana kayıyor false, sayfa false
+  ✓ 390 × 844: 10 kart / not (azalış: "Önceki Dönem İndirilecek KDV Azalışı (Ocak 2026)"); ekran dışında / kesik []; pencere 352 px, rapor alanı 316 px (içerik 316); pencere yana kayıyor false, sayfa false
+E) DÜŞÜK (6) — Mahsup Edilen Aylar telefonda yana kaymaz
+  ✓ 390 × 844: tablo 314/314 px (yana kaymıyor), pencere yana kaymıyor, Geri Al ekranda true, 3 ay, rozet "Mahsuptan Sonra Değişti"
+  ✓ 360 × 640: tablo 284/284 px (yana kaymıyor), pencere yana kaymıyor, Geri Al ekranda true, 3 ay, rozet "Mahsuptan Sonra Değişti"
+F) DERS 57 — 2.5.1'in yeni denetimleri komşularıyla aynı (yazı ailesi / punto / yükseklik / çerçeve)
+  ✓ KDV Özeti parametre satırı: 2 denetim, farklı 0
+  ✓ KDV Mahsup Fişi ay seçicisi: 1 denetim, farklı 0 (select[data-vat-month]: fontFamily="DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif fontSize=12.5px height=32px borderTopWidth=1px fon)
+  ✓ Değersiz Alacak Yaz penceresi: 3 denetim, farklı 0
+  ✓ sayfa hatası yok (0)
+
+23 geçti, 0 kaldı
+
+[kanit] bkt3-e2e4-senaryo-bkt1-bildirim-252-yeni-Europe_Istanbul: GEÇTİ · çıkış 0 · 23/23 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 20139d8 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+senaryo-bkt1-bildirim-252 yeni Europe/Istanbul çıkış 0
+(node:8313) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Form tarih alanlarına gerçek klavyeyle 15.06.2026; yazım ortasında zorla canlı yenileme:
+  ✓ cari-tahsilat-tarih (hof-accounts.js) .hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) input[type=date][name="date"]: değer 2026-06-15 · odak alanda · form açık · yeni hata 0
+  ✓ cari-odeme-tarih (hof-accounts.js) .hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) input[type=date][name="date"]: değer 2026-06-15 · odak alanda · form açık · yeni hata 0
+  ✓ cari-kayit-tarihi (hof-accounts.js) .hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) input[type=date][name="registeredOn"]: değer 2026-06-15 · odak alanda · form açık · yeni hata 0
+  ✓ taksit-yeni-kayit-tarihi (hof-plans.js) .hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) input[type=date][name="registeredOn"]: değer 2026-06-15 · odak alanda · form açık · yeni hata 0
+  ✓ taksit-tahsilat-tarih (hof-plans.js) .hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) input[type=date][name="date"]: değer 2026-06-15 · odak alanda · form açık · yeni hata 0
+  ✓ personel-dogum-tarihi (hof-staff.js) .hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) input[type=date][name="birthDate"]: değer 2026-06-15 · odak alanda · form açık · yeni hata 0
+  ✓ personel-ise-giris (hof-staff.js) .hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) input[type=date][name="hireDate"]: değer 2026-06-15 · odak alanda · form açık · yeni hata 0
+  ✓ personel-ayrilis (hof-staff.js) .hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) input[type=date][name="leaveDate"]: değer 2026-06-15 · odak alanda · form açık · yeni hata 0
+  ✓ stok-giris-tarih (hof-stock.js) .hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) input[type=date][name="date"]: değer 2026-06-15 · odak alanda · form açık · yeni hata 0
+  ✓ vergi-odeme-tarih (hof-tax.js) .hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) input[type=date][name="date"]: değer 2026-06-15 · odak alanda · form açık · yeni hata 0
+  ✓ cek-vade (hof-cheques.js) .hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) input[type=date][name="dueDate"]: değer 2026-06-15 · odak alanda · form açık · yeni hata 0
+  ✓ cek-alis-tarihi (hof-cheques.js) .hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) input[type=date][name="issueDate"]: değer 2026-06-15 · odak alanda · form açık · yeni hata 0
+  ✓ kasa-tahsilat-tarih (hof-workspace.js) .hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) input[type=date][name="date"]: değer 2026-06-15 · odak alanda · form açık · yeni hata 0
+  ✓ kasa-odeme-tarih (hof-workspace.js) .hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) input[type=date][name="date"]: değer 2026-06-15 · odak alanda · form açık · yeni hata 0
+
+ÖZET: 14 alan · bozuk 0 · açılamadı 0 · sayfa hatası 0
+14 geçti, 0 kaldı
+
+[kanit] bkt3-e2e4-tarih-form-tarama-252-yeni-Europe_Istanbul: GEÇTİ · çıkış 0 · 14/14 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 20139d8 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+tarih-form-tarama-252 yeni Europe/Istanbul çıkış 0

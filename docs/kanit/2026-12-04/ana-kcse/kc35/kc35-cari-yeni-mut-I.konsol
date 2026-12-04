@@ -1,0 +1,90 @@
+mutasyon 426 (2.5.2 C47 (S-PG-3 / Y35-2 — A yok): Gider Ödemesinin açık borca giden kısmı 0 sayılır (bütün tutar gidere yazılır)): YAKALANDI — 3 tablo: gp01, gp02, gp03
+    gp01 k1:cari:P:bakiye: elle 0 ≠ -300000
+    gp01 k1:hareket:pa:kalan: elle 0 ≠ 300000
+    gp02 k1:cari:P2:bakiye: elle 0 ≠ -300000
+    gp02 k1:hareket:p2a:kalan: elle 0 ≠ 300000
+    gp03 k0:cari:X1:bakiye: elle 0 ≠ -300000
+    gp03 k0:hareket:xa:kalan: elle 0 ≠ 300000
+mutasyon 427 (2.5.2 C47 (Y35-2 — net yok): işaretli ödeme bakiyede brüt tutarla (P) yazılır (gidere yazılan K düşülmez)): YAKALANDI — 3 tablo: gp01, gp02, gp03
+    gp01 k1:cari:E:bakiye: elle 0 ≠ 900000
+    gp01 k1:cari:E:gecikmis: elle 0 ≠ 900000
+    gp02 k1:cari:P2:bakiye: elle 0 ≠ 700000
+    gp02 k1:takvim:hareket:pd: elle "yok" ≠ {"amount": 700000, "cari": "P2", "days": -47, "direction": "in", "dueDate": "2026-10-16", "label": "Verilen Avans (Karşılığı Girilmedi)", "person": "Pelin Düzeltme", "state": "overdue"}
+    gp03 k0:cari:X1:bakiye: elle 0 ≠ 900000
+    gp03 k1:cari:A1:bakiye: elle 0 ≠ 900000
+mutasyon 428 (2.5.2 C47 (S-PG-8 B): Düzenle'de açık borca giden kısım YENİDEN ölçülür (A sabit değil)): YAKALANDI — 1 tablo: gp02
+    gp02 k1:cari:P2:bakiye: elle 0 ≠ -300000
+    gp02 k1:hareket:p2a:kalan: elle 0 ≠ 300000
+mutasyon 429 (2.5.2 C47 (Y35-10 (a)): POS tahsilatı Kasa'ya girer): YAKALANDI — 2 tablo: d76, d77
+    d76 k0:kasa: elle 0 ≠ 33900
+    d76 k1:kasa: elle 0 ≠ 33900
+    d77 k1:kasa: elle 0 ≠ 150000
+mutasyon 430 (2.5.2 C47 (G9 yok): Müşteri türlü caride Gider Ödemesi kabul): YAKALANDI — 1 tablo: gp01
+    gp01 adim:mo:durum: elle "ret" ≠ "ok"
+    gp01 adim:mo:neden: elle "G9" ≠ "ANAHTAR YOK"
+mutasyon 431 (2.5.2 C47 (G9 — fatura bağı): faturaya bağlı ödemede Gider Ödemesi kabul): YAKALANDI — 1 tablo: gp01
+    gp01 adim:to:durum: elle "ret" ≠ "ok"
+    gp01 adim:to:neden: elle "G9" ≠ "ANAHTAR YOK"
+mutasyon 432 (2.5.2 C47 (S-PG-1 — gider türü): listede olmayan gider türü (Demirbaş) kabul): YAKALANDI — 1 tablo: gp01
+    gp01 adim:dm:durum: elle "ret" ≠ "ok"
+    gp01 adim:dm:neden: elle "S-PG-1" ≠ "ANAHTAR YOK"
+mutasyon 433 (2.5.2 C47 (G11 — yeni ödeme): kilitli tarihli Gider Ödemesi kabul): YAKALANDI — 1 tablo: gp02
+    gp02 adim:kky:durum: elle "ret" ≠ "ok"
+    gp02 adim:kky:neden: elle "G11" ≠ "ANAHTAR YOK"
+mutasyon 434 (2.5.2 C47 (G11 — Düzenle): kilitli dönemdeki işaretli ödemenin Düzenle'si kabul): YAKALANDI — 1 tablo: gp02
+    gp02 adim:kkd:durum: elle "ret" ≠ "ok"
+    gp02 adim:kkd:neden: elle "G11" ≠ "ANAHTAR YOK"
+mutasyon 435 (2.5.2 C47 (Y35-6 — kilit): Karşılığını Yaz kilitli dönemdeki ödemeyi de yazar): YAKALANDI — 1 tablo: gp03
+    gp03 adim:ky1:yazilan: elle [] ≠ ["l1o"]
+    gp03 adim:ky1:yazilamayan:l1o: elle "kilit" ≠ "ANAHTAR YOK"
+mutasyon 436 (2.5.2 C47 (Y35-6 — K): Karşılığını Yaz ödemenin tutarını yazar (avansın açık kalanı değil)): YAKALANDI — 1 tablo: gp03
+    gp03 k1:cari:A2:bakiye: elle 0 ≠ -400000
+    gp03 k1:fatura:A2F:acik: elle 0 ≠ 400000
+mutasyon 437 (2.5.2 C47 (S-SUR-1 = B yok): POS iadelerinin toplamı tahsilatı aşınca kabul): YAKALANDI — 1 tablo: d76
+    d76 k1:fatura:F1:acik: elle 62763 ≠ 80763
+    d76 k1:cari:C1:bakiye: elle 62763 ≠ 80763
+mutasyon 438 (2.5.2 C47 (Y35-10 (b)): POS iadesi ayrı borç kalemi olarak yazılır (kapattığı kalemi kendi vadesiyle açmaz)): YAKALANDI — 2 tablo: d76, d77
+    d76 k1:fatura:F1:acik: elle 62763 ≠ 61763
+    d76 k1:cari:C1:gecikmis: elle 62763 ≠ 61763
+    d77 k1:fatura:F6:acik: elle 10000 ≠ 0
+    d77 YOK olmalı k1:fatura:F4:acik = 0
+mutasyon 439 (2.5.2 C47 (G5 yok): işaretli ödemenin gider (:k) satırı ayrı silinebilir / düzenlenebilir): YAKALANDI — 1 tablo: gp02
+    gp02 adim:g5a:neden: elle "G5" ≠ "ANAHTAR YOK"
+    gp02 adim:g5b:neden: elle "G5" ≠ "ANAHTAR YOK"
+mutasyon 440 (2.5.2 C47 (G11 — sil / geri yükle): kilitli dönemdeki işaretli ödeme silinir / geri yüklenir): YAKALANDI — 1 tablo: gp02
+    gp02 adim:kks:durum: elle "ret" ≠ "ok"
+    gp02 adim:kks:neden: elle "G11" ≠ "ANAHTAR YOK"
+mutasyon 441 (2.5.2 C47 (S-K3-2 B — bakım 34'ün okuması): kilit geri alınınca eski kilit günleri zincirden düşer): YAKALANDI — 1 tablo: d78
+    d78 k2:fatura:TF:acik: elle 0 ≠ "ANAHTAR YOK"
+    d78 k2:fatura:TF2:acik: elle 28000 ≠ "ANAHTAR YOK"
+mutasyon 442 (2.5.2 C47 (Y35-7 G8 — etiket): Tedarikçi / Diğer carinin ödeme kalemi 'Tahsil Edilecek Borç' etiketiyle): YAKALANDI — 8 tablo: d17, d18, d22, d23, d26, d33, gp02, gp03
+    d17 k1:takvim:hareket:o1: elle {"amount": 20000, "dueDate": "2026-06-10", "direction": "in", "label": "Verilen Avans (Karşılığı Girilmedi)", "state": "overdue", "days": -5, "cari": "T", "person": "Tamer Avans"} ≠ {"amount": 20000, "cari": "T", "days": -5, "direction": "in", "dueDate": "2026-06-10", "lab
+    d17 k1:takvim:hareket:ob: elle {"amount": 40000, "dueDate": "2026-06-15", "direction": "in", "label": "Verilen Avans (Karşılığı Girilmedi)", "state": "today", "days": 0, "cari": "TB", "person": "Tuna Bugün"} ≠ {"amount": 40000, "cari": "TB", "days": 0, "direction": "in", "dueDate": "2026-06-15", "label"
+    d18 k1:takvim:hareket:ob: elle {"amount": 40000, "dueDate": "2026-06-15", "direction": "in", "label": "Verilen Avans (Karşılığı Girilmedi)", "state": "overdue", "days": -1, "cari": "TB", "person": "Tuna Bugün"} ≠ {"amount": 40000, "cari": "TB", "days": -1, "direction": "in", "dueDate": "2026-06-15", "la
+    d22 k1:takvim:hareket:v1o: elle {"amount": 20000, "dueDate": "2026-06-10", "direction": "in", "label": "Verilen Avans (Karşılığı Girilmedi)", "state": "overdue", "days": -5, "cari": "V1", "person": "Volkan Avans"} ≠ {"amount": 20000, "cari": "V1", "days": -5, "direction": "in", "dueDate": "2026-06-10", 
+    d22 k1:takvim:hareket:v3o: elle {"amount": 15000, "dueDate": "2026-06-08", "direction": "in", "label": "Verilen Avans (Karşılığı Girilmedi)", "state": "overdue", "days": -7, "cari": "V3", "person": "Veysel Bağ"} ≠ {"amount": 15000, "cari": "V3", "days": -7, "direction": "in", "dueDate": "2026-06-08", "l
+mutasyon 443 (2.5.2 C47 (S-KLDK-2 B): kilitten sonra kilitli dönemdeki faturaya bağlı iade kartı yine küçültür (S234)): YAKALANDI — 3 tablo: d71, d79, d80
+    d71 k1:kart:KIK:toplam: elle 90000 ≠ 60000
+    d71 k2:kart:KIK:toplam: elle 90000 ≠ 60000
+    d79 k1:fatura:SKF2:acik: elle 0 ≠ 30000
+    d79 k1:cari:S:gecikmis: elle 0 ≠ 30000
+    d80 YOK olmalı k1:cari:S:gecikmis = 30000
+    d80 YOK olmalı k1:fatura:SKF2:acik = 30000
+mutasyon 444 (2.5.2 C47 (S-KLDK-2 (b) SUS yok): kilit kaldırılınca da iade bağı değerle yazılır — SUS kuralı): YAKALANDI — 2 tablo: d71, d80
+    d71 BELİRSİZ yok ['k2', 'cari IK', 'S-KLDK-2']
+    d80 YOK olmalı k1:cari:S:gecikmis = 30000
+    d80 YOK olmalı k1:fatura:SKF2:acik = 30000
+mutasyon 445 (2.5.2 C47 (Y35-11 SK-63 SUS yok): SK-63 sınıfındaki Tablodan Aktar kartının özeti değerle yazılır — SUS kuralı): YAKALANDI — 1 tablo: d72
+    d72 YOK olmalı adim:xta:olusan = 2
+    d72 YOK olmalı adim:xta:tasinanAdet = 0
+mutasyon 446 (2.5.2 C47 (Y35-9 SUS yok): şüpheli / Müşteri / cari değişimi olan Gider Ödemesi adımları değerle yazılır — SUS kuralı): YAKALANDI — 1 tablo: gp03
+    gp03 YOK olmalı adim:kym:durum = "ok"
+    gp03 YOK olmalı adim:xd:durum = "ok"
+mutasyon 447 (2.5.2 C47 (Y35-10 (c) SUS yok): kilitli / iki okumalı POS iadesi değerle yazılır — SUS kuralı): YAKALANDI — 1 tablo: d77
+    d77 YOK olmalı adim:i4:durum = "ok"
+    d77 YOK olmalı adim:i5:durum = "ok"
+# tests 22
+# pass 22
+# fail 0
+
+[kanit] kc35-cari-yeni-mut-I: GEÇTİ · çıkış 0 · 22/22 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit bea8475 · linux 6.18.44-fc-v1157 x64 · Node v22.23.4

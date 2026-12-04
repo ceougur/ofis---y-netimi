@@ -1,0 +1,32 @@
+{
+  "ad": "k4b1-birlesim-kapi-I",
+  "komut": "node --test --test-concurrency=2 test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs",
+  "commit": "a1eabcc9317005f80f255240aec0e9be1f16c051",
+  "dal": "claude/epic-thompson-w0lc2l",
+  "kirli": 3,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T18:23:55.127Z",
+  "sure_sn": 3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 54,
+    "gecen": 54,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-k4b1/kanit/2026-12-03/k4b1-birlesim-kapi-I.log",
+  "klasor": "/home/user/ofis---y-netimi",
+  "ham_cikti_sha256": "1cfbfd3b49f631e584a96de8ccf26651115e35835ab79803578155b30a334a21",
+  "ham_cikti_bayt": 16046
+}

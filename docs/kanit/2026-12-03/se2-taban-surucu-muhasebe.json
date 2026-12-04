@@ -1,0 +1,32 @@
+{
+  "ad": "se2-taban-surucu-muhasebe",
+  "komut": "node test/bagimsiz/muhasebe-surucu/kos.mjs --senaryo gp0,s148a,s148b,s152,s157,s158,s159,s160,s161,s162,rastgele-1,rastgele-2,rastgele-3,rastgele-7 --cikti /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/se2/muh-taban --veri /dev/shm/se2-tmp/muh-taban-veri --paralel 2",
+  "commit": "d207d1d20a8caa945188e9dae7f03123787c09c0",
+  "dal": "worktree-agent-accc9bd76bb746639",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T16:42:41.514Z",
+  "sure_sn": 465.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 5184,
+    "gecen": 3616,
+    "basarisiz": 1260,
+    "iptal": 0,
+    "atlanan": 308
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1260 başarısız, 0 iptal",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/se2/kanit/2026-12-03/se2-taban-surucu-muhasebe.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-accc9bd76bb746639",
+  "ham_cikti_sha256": "20cb59b302a91ad56c91814c48d6cffe33206ea52e02a91f3ad8561afb25ecd9",
+  "ham_cikti_bayt": 58792
+}

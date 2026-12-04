@@ -1,0 +1,32 @@
+{
+  "ad": "kc35-cari-yeni-mut-utc",
+  "komut": "python3 -I -B /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc35-a/arac/cari-yeni-mut.py test/bagimsiz/cari",
+  "commit": "6974d26c8169762cde8bb2cbb6b1a1f4c80e6f38",
+  "dal": "worktree-agent-a8ddd36a58c42634b",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T12:35:26.739Z",
+  "sure_sn": 58.4,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 22,
+    "gecen": 22,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc35-a/kanit/2026-12-03/kc35-cari-yeni-mut-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a8ddd36a58c42634b",
+  "ham_cikti_sha256": "0779d93b2c6f48502ae66da5e6d72d8e23af9fb934d3c6d6b9ecbe460293a633",
+  "ham_cikti_bayt": 7751
+}

@@ -466,8 +466,22 @@ async function duzenleHareket(kaynak, degisiklik, fid) {
   if (r.ok) guncel[kaynak.id] = yeni;
   return sonuc(kaynak, r, { yol: `${kaynak.tur} Düzenle (${Object.keys(degisiklik).join(", ")})` });
 }
+// SÜRÜCÜ BAKIMI 8 (2.5.2 SE2; kâhin bakımı 15 İ15-1 — se2-rapor.md §1.2): Gider Ödemesi programda YOK. `odeme {gider_odemesi: true}`, `karsiligini_yaz`, kaynağı bir Gider Ödemesi
+// olan `duzenle` / `sil` / `geri_yukle` / `iptal` ve `duzenle {degisiklik: {gider_odemesi}}` programa GÖNDERİLMEZ (düz ödemeye çevrilmez — tahminle eşleme yok): "uygulanmadi",
+// iş "Gider Ödemesi (GÖ)" → karşılaştırmada U (iki model de uygulamaz — aynı hizada; uygulanamayan listesinde senaryo / olay / paket görünür).
+const GO_IS = "Gider Ödemesi (GÖ)";
+const goOdemesi = id => s.olaylar.some(x => x.id === id && x.tur === "odeme" && x.gider_odemesi);
+function goOlayi(o) {
+  if (o.tur === "odeme" && o.gider_odemesi) return "Gider Ödemesi işaretli ödeme";
+  if (o.tur === "karsiligini_yaz") return "Karşılığını Yaz";
+  if (o.kaynak && goOdemesi(o.kaynak)) return `Gider Ödemesi ${o.kaynak} üstünde ${o.tur}`;
+  if (o.tur === "duzenle" && o.degisiklik && "gider_odemesi" in o.degisiklik) return "Gider Ödemesi işaretini değiştiren düzeltme";
+  return null;
+}
 async function uygula(o, no) {
   const v = o;
+  const go = goOlayi(o);
+  if (go) return uygulanmadi(GO_IS, `program özelliği yok — ${GO_IS}: ${go}`);
   switch (o.tur) {
     // ---- açılışlar (2.5.0'da karşı hesap 519 — Ç5; program bugün 500'e yazar)
     case "kasa_acilis": {
@@ -760,7 +774,7 @@ async function uygula(o, no) {
       if (!fid) return apiYok("silinecek kayıt programda yok");
       const kaynak = s.olaylar.find(x => x.id === v.kaynak);
       // Cari kartından girilen tahsilat / ödeme (kâhin T-xx) cari kartındaki satırdan, taksit tahsilatı kartın satırından silinir; faturalar ve taslak Faturalar'dan.
-      if (kaynak && (kaynak.tur === "tahsilat" || kaynak.tur === "odeme") && ids.satir[v.kaynak]) {
+      if (kaynak && (kaynak.tur === "tahsilat" || kaynak.tur === "odeme" || kaynak.tur === "pos_iade") && ids.satir[v.kaynak]) {   // SÜRÜCÜ BAKIMI 8: POS iadesinin satırı da
         const [tablo, eid] = ids.satir[v.kaynak].split(":");
         const url = tablo === "plan_entries" ? `/api/workspace/plans/${ids.taksit[kaynak.taksit_karti]}/entries/${eid}` : `/api/workspace/accounts/${ids.cari[kaynak.cari]}/entries/${eid}`;
         return sonuc(o, await api("DELETE", url), { yol: tablo === "plan_entries" ? "taksit kartı satırı Sil" : "cari kartı satırı Sil" });
@@ -945,7 +959,20 @@ async function uygula(o, no) {
       const satis = await api("GET", `/api/workspace/bank/pos/sales?row=${encodeURIComponent(ids.satir[v.tahsilat] || "")}`);
       const sale = (satis.data?.sales || []).find(x => x.kind === "sale") || (satis.data?.sales || [])[0];
       if (!sale) return apiYok("POS satışı bulunamadı");
-      return sonuc(o, await api("POST", `/api/workspace/bank/pos/sales/${sale.id}/refund`, { amount: tl(v.tutar), date: v.tarih }));
+      // SÜRÜCÜ BAKIMI 8 (2.5.2 SE2; kâhin bakımı 15 gp05 "silinen POS iadesi sınıra girmez"): iadenin cari kartındaki satırı (kind out, yol kart) iadeden ÖNCE / SONRA cari
+      // kartı okunarak bulunur (yeni satır) ve `sil {kaynak: <iade>}` için tutulur (cari kartı satırı Sil — tahsilat / ödeme silmesiyle aynı yol). Gövde / açıklama DEĞİŞMEDİ.
+      const cid = ids.cari[v.cari];
+      const once = cid && o.id ? new Set(((await api("GET", `/api/workspace/accounts/${cid}`, undefined, "pos-iade-once")).data?.entries || []).map(x => x.id)) : null;
+      const r = await api("POST", `/api/workspace/bank/pos/sales/${sale.id}/refund`, { amount: tl(v.tutar), date: v.tarih });
+      if (r.ok && once) {
+        const yeni = ((await api("GET", `/api/workspace/accounts/${cid}`, undefined, "pos-iade-sonra")).data?.entries || []).filter(x => !once.has(x.id) && x.kind === "out");
+        if (yeni.length === 1) {
+          ids.olay[o.id] = yeni[0].id;
+          ids.satir[o.id] = `account_entries:${yeni[0].id}`;
+        }
+        return sonuc(o, r, yeni.length === 1 ? {} : { uyari: `POS iadesinin cari satırı bulunamadı (${yeni.length} yeni satır) — silinemez` });
+      }
+      return sonuc(o, r);
     }
     case "pos_aktar":
     case "pos_komisyon_faturasi":

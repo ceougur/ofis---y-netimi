@@ -1,0 +1,37 @@
+(node:4323) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+veri: bugün 2026-12-04; veri tabanı (bugün) Excel açılışı 450 (beklenen 450) · karttan nakit 200 (200) · cari nakit 100 (100)
+  ✓ ön koşul veri tabanından
+
+■ 1. Cari Listesi → Tahsilat Dönemi Bugün
+  kart: ₺300,00 Tahsilat · Bugün · 04.12.2026 · 2 cari
+  başlıklar:  | NO | CARİ | BORÇ | ALACAK | BAKİYE | TAHSİLAT | TAKSİT
+   | 1 | Excel Veli A Grubu · 0533 777 30 01 | ₺1.200,00 | ₺500,00 | ₺700,00 Borçlu | ₺200,00 Nakit ₺200,00 Önceden Ödenen (Açılış) ₺300,00 | ₺700,00 1 kart 05.12.2026 · sıradaki taksit
+   | 2 | Nakit Naci A Grubu · 0532 777 40 99 | ₺0,00 | ₺150,00 | ₺150,00 Alacaklı | ₺100,00 Nakit ₺100,00 | —
+   | 3 | Açılış Ayşe Grupsuz · 0533 777 30 02 | ₺600,00 | ₺150,00 | ₺450,00 Borçlu Gecikmiş ₺50,00 | ₺0,00 Önceden Ödenen (Açılış) ₺150,00 | ₺450,00 1 kart · 1 geciken 05.11.2026 · 29 gün gecikti (1. ta
+  ✗ Tahsilat kartı ₺750,00 · 3 cari — ekranda "₺300,00 Tahsilat · Bugün · 04.12.2026 · 2 cari"
+  ✗ Excel Veli Tahsilat 500 (Nakit 200 + Önceden Ödenen 300) — ekranda ₺200,00 Nakit ₺200,00 Önceden Ödenen (Açılış) ₺300,00
+  ✓ Nakit Naci 100 (dünkü 50 Bugün'e girmez) — ekranda ₺100,00 Nakit ₺100,00
+  ✗ Açılış Ayşe 150 (yalnız açılış) — ekranda ₺0,00 Önceden Ödenen (Açılış) ₺150,00
+  ✗ satırların Tahsilat toplamı = kart (750) — satırlar 300, kart "₺300,00 Tahsilat · Bugün · 04.12.2026 · 2 cari"
+  görünüm (ders 57): Tahsilat kartı {"font":"\"DM Sans\"","size":"16px","h":82,"border":"1px"} · komşu {"font":"\"DM Sans\"","size":"16px","h":82,"border":"1px"}
+  ✓ Tahsilat kartı komşu kartla aynı yazı ailesi / çerçeve / yükseklik
+
+■ 2. Bu Dönemde Ödeme Yapanlar işaretli
+  kart: ₺300,00 Tahsilat · Bugün · 04.12.2026 · 2 cari · satırlar: Excel Veli A Grubu · 0533 777 30 01 / Nakit Naci A Grubu · 0532 777 40 99
+  ✗ 3 satır ve Açılış Ayşe görünür (yalnız açılışla ödemiş) — 2 satır
+  ✗ işaretliyken kart yine ₺750,00 — ekranda "₺300,00 Tahsilat · Bugün · 04.12.2026 · 2 cari"
+
+■ 3. Grup Özeti — işaretli ve işaretsiz TOPLAM aynı
+  (işaretli) A Grubu | 2 | ₺550,00 Borçlu | ₺700,00 | ₺0,00 | 0 | ₺600,00 | ₺300,00 | ₺0,00 | ₺0,00 | ₺0,00 | ₺0,00 | ₺300,00
+  (işaretli) TOPLAM | 2 | ₺550,00 Borçlu | ₺700,00 | ₺0,00 | 0 | ₺600,00 | ₺300,00 | ₺0,00 | ₺0,00 | ₺0,00 | ₺0,00 | ₺300,00
+  ✓ A Grubu 600 — ekranda ₺600,00
+  ✗ Grupsuz 150 (işaretliyken de görünür — ORTA-2) — ekranda undefined
+  ✗ TOPLAM 750 = kart — ekranda ₺600,00 · kart "₺600,00 Tahsilat · Bugün · 04.12.2026 · 2 cari"
+  ✓ işaretsiz TOPLAM 750 (= işaretli) — ekranda ₺750,00
+
+■ 4. 390 px
+  ✓ 390 px yatay taşma yok (0)
+  ✓ sayfa hatası yok (0) 
+
+SONUÇ: 7 geçti, 8 başarısız

@@ -1,0 +1,140 @@
+(node:11612) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+■ Kurulum: yönetici girer, başlangıç tablosu; A Grubu, Ali Veli (60 gün önce 100, 10 gün önce 250 nakit tahsilat)
+  ✓ veri tabanı: Ali'nin 18.11.2026 – 28.11.2026 tahsilatı 250 (beklenen 250)
+  katalog: 64 rapor, tarih aralıklı 51, aralıkla birlikte başka süzgeci olan 26 (yalnız aralık / kategori: 25)
+
+■ 1. Raporlar → Tüm Raporlar
+
+■ 2. Cari Bazında Tahsilat: aralık yazılır (Ön İzle'ye basılmaz) → Grup: A Grubu → istek ve TOPLAM yazılan dönemle
+  ✗ istek dönemi 2026-01-01 – 2026-12-31 (beklenen yazılan 2026-11-18 – 2026-11-28; önceki dönem 2026-01-01 – 2026-12-31); yazım sırasında istek 0
+  ✗ kutular korundu: 2026-01-01 – 2026-12-31, seçili dönem düğmesi "thisYear", not ""
+  ✗ TOPLAM 350 = satırlar 350 = veri tabanı 250 (Ali; Bu Yıl olsaydı 350)
+  ✗ rapor başlığı dönemi: 01.01.2026 – 31.12.2026 · Tüm cariler · Grup: A Grubu
+
+■ 3. Geçersiz aralık: yarım tarih → Grup değişir → önceki dönem + neden kutuların altında; bitiş < başlangıç; Ön İzle istek göndermez; dönem düğmesi notu siler
+  ✗ yarım tarih: istek önceki dönemle 2026-01-01 – 2026-12-31
+  ✗ neden görünür: ""
+  ✗ kutular rapordaki dönemi gösterir: 2026-01-01 – 2026-12-31
+  ✓ ders 57: not varken denetimlerin stili aynı: [["from","12.5px","32px"],["to","12.5px","32px"],["type","12.5px","32px"],["group","12.5px","32px"],["subgroup","12.5px","32px"]]
+  ✗ 390 px: yatay taşma yok (belge 390 / pencere 390), not sağ kenarı 9999
+  ✗ bitiş < başlangıç: istek önceki dönemle 2026-01-01 – 2026-12-31, grup uygulandı (01.01.2026 – 31.12.2026 · Tüm cariler · Grup: A Grubu)
+  ✗ neden: ""
+  ✗ Ön İzle (bitiş < başlangıç): istek 0, not "", bildirim "Başlangıç tarihi bitiş tarihinden sonra olamaz.Kopyala×"
+  ✗ Ön İzle (yarım tarih): istek 1 (önceden boş tarih sayılıp gidiyordu), not ""
+  ✓ dönem düğmesi (Bu Ay) notu sildi: not "", düğme thisMonth
+  ✓ Ön İzle (geçerli): istek 2026-11-18 – 2026-11-28, düğme ""
+
+■ 4. Canlı yenileme yazım sürerken: kutular korunur (arka plan yenilemesi yazılanı UYGULAMAZ), sonra süzgeç değişince yazılan alınır
+  ✓ canlı yenileme: 1 sessiz istek, dönemi 2026-01-01 – 2026-12-31 (uygulanmış dönem 2026-01-01 – 2026-12-31)
+  ✓ yazılan kutularda kaldı: 2026-11-18 – 2026-11-28
+  ✗ sonra Cari Türü değişti: istek 2026-01-01 – 2026-12-31
+
+■ 5. Cari seçici ve Sütunlar yolları (onPick, sütun kaydı)
+  ✗ Satış Faturaları: cari seçilince istek 2026-01-01 – 2026-12-31 (?from=2026-01-01&to=2026-12-31&account=account-8a9d981a-2248-4b17-a6f5-392b73f2cc4b&hofCompany=sirke)
+  ✗ Cari Ekstre · Sütunlar (Tarih gizlendi): istek 2026-01-01 – 2026-12-31, kutular 2026-01-01 – 2026-12-31
+
+■ 6. Bütün tarih aralıklı ve başka süzgeçli raporlar (26): aralık klavyeyle yazılır → başka süzgeç değişir → istek dönemi = yazılan
+  ✗ Cari Mizanı · Cari Türü: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31
+  ✗ Cari Ekstre · Fatura Kalemlerini Göster: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31
+  ✗ Tüm Cari Hareketleri · Cari Türü: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31
+  ✗ Cari Bazında Tahsilat · Cari Türü: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31
+  ✗ Grup Bazında Tahsilat ve Gecikme · Cari Türü: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31
+  ✗ Şüpheli Alacaklar · Durum: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31
+  ✗ Satış Faturaları · Cari: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31
+  ✗ Alış Faturaları · Cari: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31
+  ✗ İade Faturaları · Cari: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31
+  ✗ Çek / Senet Portföyü · Yön: istek 1976-01-01 – 2026-12-03 (önce  – 2026-12-03); kutular  – 2026-12-03
+  ✗ Taksit Tahsilatları · Grup: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31
+  ✗ Banka Bakiye Raporu · Hesap Grubu: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31
+(node:11612) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✗ Banka Hareket Raporu · Banka Hesabı: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31
+(node:11612) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11612) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✗ Banka Masraf Raporu · Banka Hesabı: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31
+  ✗ POS Ödeme Takvimi · POS: istek 1976-01-01 – 2026-12-03 (önce  – 2026-12-03); kutular  – 2026-12-03
+  ✗ Faturası Beklenen Komisyonlar · POS: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31
+  ✗ POS Satış Raporu · POS: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31
+(node:11612) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✗ POS Komisyon Raporu · POS: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31
+  ✗ Günlük Banka Raporu · Banka Hesabı: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31
+(node:11612) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✗ Aylık Banka Raporu · Banka Hesabı: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31
+  ✗ Bankalar Arası Transfer Raporu · Banka Hesabı: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31
+  ✗ Kasa ve Banka Transfer Raporu · Banka Hesabı: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31
+(node:11612) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✗ Cari ve Banka Hareketleri · Hesap: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31
+  ✗ Fatura ve Banka Hareketleri · Hesap: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31
+(node:11612) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11612) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✗ Taksit ve Banka Hareketleri · Hesap: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31
+  ✗ Banka ve POS Hareketleri · Yol: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31
+
+  F1 TABLOSU (rapor | değişen süzgeç | önceki dönem | istek dönemi):
+    Cari Mizanı | Cari Türü (select) | 2026-01-01 – 2026-12-31 | 2026-01-01 – 2026-12-31
+    Cari Ekstre | Fatura Kalemlerini Göster (check) | 2026-01-01 – 2026-12-31 | 2026-01-01 – 2026-12-31
+    Tüm Cari Hareketleri | Cari Türü (select) | 2026-01-01 – 2026-12-31 | 2026-01-01 – 2026-12-31
+    Cari Bazında Tahsilat | Cari Türü (select) | 2026-01-01 – 2026-12-31 | 2026-01-01 – 2026-12-31
+    Grup Bazında Tahsilat ve Gecikme | Cari Türü (select) | 2026-01-01 – 2026-12-31 | 2026-01-01 – 2026-12-31
+    Şüpheli Alacaklar | Durum (select) | 2026-01-01 – 2026-12-31 | 2026-01-01 – 2026-12-31
+    Satış Faturaları | Cari (account) | 2026-01-01 – 2026-12-31 | 2026-01-01 – 2026-12-31
+    Alış Faturaları | Cari (account) | 2026-01-01 – 2026-12-31 | 2026-01-01 – 2026-12-31
+    İade Faturaları | Cari (account) | 2026-01-01 – 2026-12-31 | 2026-01-01 – 2026-12-31
+    Çek / Senet Portföyü | Yön (select) |  – 2026-12-03 | 1976-01-01 – 2026-12-03
+    Taksit Tahsilatları | Grup (select) | 2026-01-01 – 2026-12-31 | 2026-01-01 – 2026-12-31
+    Banka Bakiye Raporu | Hesap Grubu (select) | 2026-01-01 – 2026-12-31 | 2026-01-01 – 2026-12-31
+    Banka Hareket Raporu | Banka Hesabı (select) | 2026-01-01 – 2026-12-31 | 2026-01-01 – 2026-12-31
+    Banka Masraf Raporu | Banka Hesabı (select) | 2026-01-01 – 2026-12-31 | 2026-01-01 – 2026-12-31
+    POS Ödeme Takvimi | POS (select) |  – 2026-12-03 | 1976-01-01 – 2026-12-03
+    Faturası Beklenen Komisyonlar | POS (select) | 2026-01-01 – 2026-12-31 | 2026-01-01 – 2026-12-31
+    POS Satış Raporu | POS (select) | 2026-01-01 – 2026-12-31 | 2026-01-01 – 2026-12-31
+    POS Komisyon Raporu | POS (select) | 2026-01-01 – 2026-12-31 | 2026-01-01 – 2026-12-31
+    Günlük Banka Raporu | Banka Hesabı (select) | 2026-01-01 – 2026-12-31 | 2026-01-01 – 2026-12-31
+    Aylık Banka Raporu | Banka Hesabı (select) | 2026-01-01 – 2026-12-31 | 2026-01-01 – 2026-12-31
+    Bankalar Arası Transfer Raporu | Banka Hesabı (select) | 2026-01-01 – 2026-12-31 | 2026-01-01 – 2026-12-31
+    Kasa ve Banka Transfer Raporu | Banka Hesabı (select) | 2026-01-01 – 2026-12-31 | 2026-01-01 – 2026-12-31
+    Cari ve Banka Hareketleri | Hesap (select) | 2026-01-01 – 2026-12-31 | 2026-01-01 – 2026-12-31
+    Fatura ve Banka Hareketleri | Hesap (select) | 2026-01-01 – 2026-12-31 | 2026-01-01 – 2026-12-31
+    Taksit ve Banka Hareketleri | Hesap (select) | 2026-01-01 – 2026-12-31 | 2026-01-01 – 2026-12-31
+    Banka ve POS Hareketleri | Yol (select) | 2026-01-01 – 2026-12-31 | 2026-01-01 – 2026-12-31
+  ✓ sayfada JavaScript hatası yok
+
+Senaryo BKT-2 F1 (Rapor Merkezi yazılan tarih aralığı): 7 geçti, 41 kaldı. Ekranlar: test/e2e/artifacts/senaryo-bkt2-rapor-merkezi-252
+
+[kanit] başarısız testler (25+):
+  ✖ istek dönemi 2026-01-01 – 2026-12-31 (beklenen yazılan 2026-11-18 – 2026-11-28; önceki dönem 2026-01-01 – 2026-12-31); yazım sırasında istek 0
+  ✖ kutular korundu: 2026-01-01 – 2026-12-31, seçili dönem düğmesi "thisYear", not ""
+  ✖ TOPLAM 350 = satırlar 350 = veri tabanı 250 (Ali; Bu Yıl olsaydı 350)
+  ✖ rapor başlığı dönemi: 01.01.2026 – 31.12.2026 · Tüm cariler · Grup: A Grubu
+  ✖ yarım tarih: istek önceki dönemle 2026-01-01 – 2026-12-31
+  ✖ neden görünür: ""
+  ✖ kutular rapordaki dönemi gösterir: 2026-01-01 – 2026-12-31
+  ✖ 390 px: yatay taşma yok (belge 390 / pencere 390), not sağ kenarı 9999
+  ✖ bitiş < başlangıç: istek önceki dönemle 2026-01-01 – 2026-12-31, grup uygulandı (01.01.2026 – 31.12.2026 · Tüm cariler · Grup: A Grubu)
+  ✖ neden: ""
+  ✖ Ön İzle (bitiş < başlangıç): istek 0, not "", bildirim "Başlangıç tarihi bitiş tarihinden sonra olamaz.Kopyala×"
+  ✖ Ön İzle (yarım tarih): istek 1 (önceden boş tarih sayılıp gidiyordu), not ""
+  ✖ sonra Cari Türü değişti: istek 2026-01-01 – 2026-12-31
+  ✖ Satış Faturaları: cari seçilince istek 2026-01-01 – 2026-12-31 (?from=2026-01-01&to=2026-12-31&account=account-8a9d981a-2248-4b17-a6f5-392b73f2cc4b&hofCompany=sirke)
+  ✖ Cari Ekstre · Sütunlar (Tarih gizlendi): istek 2026-01-01 – 2026-12-31, kutular 2026-01-01 – 2026-12-31
+  ✖ Cari Mizanı · Cari Türü: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31
+  ✖ Cari Ekstre · Fatura Kalemlerini Göster: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31
+  ✖ Tüm Cari Hareketleri · Cari Türü: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31
+  ✖ Cari Bazında Tahsilat · Cari Türü: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31
+  ✖ Grup Bazında Tahsilat ve Gecikme · Cari Türü: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31
+  ✖ Şüpheli Alacaklar · Durum: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31
+  ✖ Satış Faturaları · Cari: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31
+  ✖ Alış Faturaları · Cari: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31
+  ✖ İade Faturaları · Cari: istek 2026-01-01 – 2026-12-31 (önce 2026-01-01 – 2026-12-31); kutular 2026-01-01 – 2026-12-31
+  ✖ Çek / Senet Portföyü · Yön: istek 1976-01-01 – 2026-12-03 (önce  – 2026-12-03); kutular  – 2026-12-03
+
+[kanit] b2-eski-senaryo-bkt2-rapor-merkezi-252-UTC: BAŞARISIZ (çıkış 1; 41 başarısız, 0 iptal) · çıkış 1 · 7/48 geçti, 41 başarısız, 0 iptal, 0 atlanan · commit 3e9de8d +4 değişmiş dosya +6 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4

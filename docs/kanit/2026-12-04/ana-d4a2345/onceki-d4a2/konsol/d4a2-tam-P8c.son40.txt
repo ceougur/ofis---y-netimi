@@ -1,0 +1,40 @@
+      ---
+      duration_ms: 40.227848
+      type: 'test'
+      ...
+    # Subtest: bilinmeyen → 409 backup-failed, reason Türkçe; günlükte şirket kodu + ham ileti; şirket yerinde
+    ok 11 - bilinmeyen → 409 backup-failed, reason Türkçe; günlükte şirket kodu + ham ileti; şirket yerinde
+      ---
+      duration_ms: 41.80958
+      type: 'test'
+      ...
+    1..11
+ok 429 - 2.4.9 S1 TUR 1 — yedek hatasının nedeni Türkçe (errcode / error.code eşlemesi; hata zorla üretilir)
+  ---
+  duration_ms: 821.557582
+  type: 'suite'
+  ...
+# Subtest: 2.4.9 S1 — paylaşılan veri dosyası: withoutBackup ile de company-shared reddi aynen
+    # Subtest: 409 company-shared, klasör yerinde, iki şirket kayıtta
+    ok 1 - 409 company-shared, klasör yerinde, iki şirket kayıtta
+      ---
+      duration_ms: 4.265614
+      type: 'test'
+      ...
+    1..1
+ok 430 - 2.4.9 S1 — paylaşılan veri dosyası: withoutBackup ile de company-shared reddi aynen
+  ---
+  duration_ms: 326.147454
+  type: 'suite'
+  ...
+1..430
+# tests 1845
+# suites 433
+# pass 1845
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1474438.840715
+
+[kanit] d4a2-tam-P8c: GEÇTİ · çıkış 0 · 1845/1845 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 6016158 +1 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4

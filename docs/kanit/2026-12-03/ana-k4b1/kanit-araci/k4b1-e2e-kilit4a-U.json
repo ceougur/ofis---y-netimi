@@ -1,0 +1,32 @@
+{
+  "ad": "k4b1-e2e-kilit4a-U",
+  "komut": "node test/e2e/senaryo-kilit4a-252.mjs",
+  "commit": "273454fe47e7724836792df83b3202d106cf7ab0",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T16:55:34.453Z",
+  "sure_sn": 13.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 35,
+    "gecen": 35,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-k4b1/kanit/2026-12-03/k4b1-e2e-kilit4a-U.log",
+  "klasor": "/dev/shm/k4b1-yeni",
+  "ham_cikti_sha256": "36b853c4f8b3b82c3008ff11ef28ed91cfe7ea944b2ec2cfbad329f8e7078312",
+  "ham_cikti_bayt": 6409
+}

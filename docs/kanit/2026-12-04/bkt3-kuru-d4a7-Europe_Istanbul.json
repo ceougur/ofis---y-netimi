@@ -1,0 +1,32 @@
+{
+  "ad": "bkt3-kuru-d4a7-Europe_Istanbul",
+  "komut": "node --test test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs test/devir-d4a1-modul.test.mjs",
+  "commit": "527c7ee323ee61aa4906de615c6daf8d84c75b3f",
+  "dal": "HEAD",
+  "kirli": 953,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T05:28:48.754Z",
+  "sure_sn": 3.1,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 21,
+    "gecen": 21,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/bkt3/kanit/2026-12-04/bkt3-kuru-d4a7-Europe_Istanbul.log",
+  "klasor": "/dev/shm/bkt3-k/kuru",
+  "ham_cikti_sha256": "220a3f2517f79287f28f38778ae290c7dcd8fa2211eb505417c273b32dd3e89a",
+  "ham_cikti_bayt": 10181
+}

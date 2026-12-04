@@ -1,0 +1,45 @@
+{
+ "senaryo": 171,
+ "fark": 4,
+ "siniflar": {
+  "İ15-4 S-KLDK-1 (Kilidi Aç reddinin neden metni — kod KILIDI_AC_DUZELTME_FISI aynı)": 3,
+  "İ15-2 S-PG-9 = B (devir bilgi satırı — yeni anahtar)": 1
+ },
+ "farklar": [
+  {
+   "senaryo": "s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi",
+   "yol": "/dallar/A/redler/0/neden",
+   "eski": "ne oldu: 2026-04-01 tarihli Kural Farkı Düzeltme Fişi (KF1) etkin · neden: kilit açılınca fark ikinci kez düzeltilebilir · ne yapmalı: önce düzeltme fişini ters kaydedin · nereye: Dönem Kilidi → Kural Farkı Düzeltme Fişi",
+   "yeni": "ne oldu: 2026-04-01 tarihli Kural Farkı Düzeltme Fişi (KF1) etkin, düzelttiği gün 2026-03-31 · neden: kilit o günün öncesine alınınca fark ikinci kez düzeltilebilir · ne yapmalı: kilidi önce o güne alın, fişi Ters Kaydedin, sonra kilidi istediğiniz güne alın · nereye: Dönem Kilidi → Kural Farkı Düzeltme Fişi",
+   "sinif": "İ15-4 S-KLDK-1 (Kilidi Aç reddinin neden metni — kod KILIDI_AC_DUZELTME_FISI aynı)"
+  },
+  {
+   "senaryo": "s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi",
+   "yol": "/dallar/A/redler/1/neden",
+   "eski": "ne oldu: 2026-04-01 tarihli Kural Farkı Düzeltme Fişi (KF1) etkin · neden: kilit açılınca fark ikinci kez düzeltilebilir · ne yapmalı: önce düzeltme fişini ters kaydedin · nereye: Dönem Kilidi → Kural Farkı Düzeltme Fişi",
+   "yeni": "ne oldu: 2026-04-01 tarihli Kural Farkı Düzeltme Fişi (KF1) etkin, düzelttiği gün 2026-03-31 · neden: kilit o günün öncesine alınınca fark ikinci kez düzeltilebilir · ne yapmalı: kilidi önce o güne alın, fişi Ters Kaydedin, sonra kilidi istediğiniz güne alın · nereye: Dönem Kilidi → Kural Farkı Düzeltme Fişi",
+   "sinif": "İ15-4 S-KLDK-1 (Kilidi Aç reddinin neden metni — kod KILIDI_AC_DUZELTME_FISI aynı)"
+  },
+  {
+   "senaryo": "s148b-kd3-kilidi-ac-etkin-fis-kilit-K",
+   "yol": "/dallar/A/redler/1/neden",
+   "eski": "ne oldu: 2027-01-01 tarihli Kural Farkı Düzeltme Fişi (KF1) etkin · neden: kilit açılınca fark ikinci kez düzeltilebilir · ne yapmalı: önce düzeltme fişini ters kaydedin · nereye: Dönem Kilidi → Kural Farkı Düzeltme Fişi",
+   "yeni": "ne oldu: 2027-01-01 tarihli Kural Farkı Düzeltme Fişi (KF1) etkin, düzelttiği gün 2026-12-31 · neden: kilit o günün öncesine alınınca fark ikinci kez düzeltilebilir · ne yapmalı: kilidi önce o güne alın, fişi Ters Kaydedin, sonra kilidi istediğiniz güne alın · nereye: Dönem Kilidi → Kural Farkı Düzeltme Fişi",
+   "sinif": "İ15-4 S-KLDK-1 (Kilidi Aç reddinin neden metni — kod KILIDI_AC_DUZELTME_FISI aynı)"
+  },
+  {
+   "senaryo": "s152-kd3-bm6-odeme-kalemi-devir",
+   "yol": "/dallar/A/raporlar/devir/bilgi",
+   "eski": "YOK",
+   "yeni": [
+    {
+     "cari": "T2",
+     "kalan": 30000,
+     "kod": "KARSILIGI_GIRILMEMIS_AVANS",
+     "odeme": "OD1"
+    }
+   ],
+   "sinif": "İ15-2 S-PG-9 = B (devir bilgi satırı — yeni anahtar)"
+  }
+ ]
+}

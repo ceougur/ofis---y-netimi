@@ -1,0 +1,32 @@
+{
+  "ad": "bkt2-komsu-e2e-suzgec-cubugu-yaris",
+  "komut": "npm run --silent test:suzgec-cubugu-yaris",
+  "commit": "3e9a4832f858382d215b7116c36bbfdbfa5f5885",
+  "dal": "worktree-agent-ad016ea18add50435",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T09:06:43.593Z",
+  "sure_sn": 111.9,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 20,
+    "gecen": 20,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/bkt2/kanit/2026-12-03/bkt2-komsu-e2e-suzgec-cubugu-yaris.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ad016ea18add50435",
+  "ham_cikti_sha256": "ff7ef3cdb2cb5446b5bffe5292ff38214cb1d6e268fc5ab6f58621a1592ce807",
+  "ham_cikti_bayt": 4923
+}

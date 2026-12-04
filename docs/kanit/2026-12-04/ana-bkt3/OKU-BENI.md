@@ -1,0 +1,23 @@
+# BKT-3 — ana oturumun yeniden koşusu ve birleşimi (AKIŞ; ders 16: ajan raporu kanıt değil)
+
+- Kapsam (iş listesi D, BM-BKT3-1): S-BKT2-1 = A — Cari Listesi'nin Tahsilat'ı (satır, kart, TOPLAM, N cari, 'Bu Dönemde Ödeme Yapanlar', PDF, Excel) Excel açılışını (Önceden Ödenen) içerir, Grup Özeti ile aynı tek hesaptan; Grup Özeti 'Ödeme Yapanlar' işaretli TOPLAM = işaretsiz (BKT-2 dar kontrolü ORTA-2); bağlantı gelince kart / tablo / ön izleme tazelenir; kılavuz cümleleri (HTML = PDF).
+- Yeni kod: `t252-bkt3-sinama2` (92fdac99e = ajanın ucu `t252-bkt3-uc` dc3b1065d + ana oturumun CI listesi / package.json / yayın iş akışı eki) · eski kod: `t252-bkt3-taban` (01c8a75d4) + YALNIZ BKT-3'ün yeni / değişen test dosyaları (ders 7, 51) — ayrı `git worktree` kopyalarında (/dev/shm; etiketten yeniden kurulur).
+- Birleşim: `t252-bkt3-birlesim` (çalışma dalı 1be55d8c7 + sınama2; `git merge-tree` kuru birleşimi çakışmasız; belge dışı ağaç, KC-35 + SE2 sınama ağacının içindeki BKT-3 birleşimi 6b2b21ebd ile AYNI).
+- Yeniden koşu (`betik/kosb3.sh.txt`; kanıt aracı kayıtları `kanit-araci/`; adımlar ve saatler `ADIMLAR.txt`):
+  - BKT-3 birim testleri: UTC 43 / 43, İstanbul 43 / 43. İlk koşuda kılavuz testi ENOENT (seyrek ağaçta docs/kilavuz yoktu — ortam); iki ağaca eklendi, Y / E / T yeniden koşuldu.
+  - Eski kod kırmızısı: iki TZ 25 / 43, 18 kırmızı — NEDENİ iletilerde okundu ve beklenenle aynı: Liste'nin Tahsilat'ı açılışı içermiyor (kart 300 · 2 cari, Ayşe satırı yok), Grup Özeti işaretli TOPLAM 600 (işaretsiz 1.255 değil), kılavuz cümlesi yok.
+  - Kaynak tarayıcılar + CI / kanıt listesi (ders 58): 71 / 71. İlk koşuda ci-kapi-listesi 70 / 71 — yayın iş akışında yeni ekran senaryosu yoktu (ana oturumun eksiği); düzeltme 92fdac99e.
+  - BKT-3 ekran senaryosu (senaryo-bkt3-canli-yukleme-252): yeni 18 / 18 iki TZ; eski 14 / 18 iki TZ — 4 kırmızının nedeni: bağlantı gelince kart, tablo ve ön izleme yeniden istenmiyor (istek 0).
+  - Komşu birim testleri (18 dosya): UTC 190 / 190, İstanbul 190 / 190.
+  - Komşu ekran senaryoları, iki TZ, hepsi GEÇTİ: bkt2-canli 13 / 13, grup-raporu 50 / 50, bkt2-rapor-merkezi 48 / 48, mi2-251 42 / 42, bkt1-cari 43 / 43, bkt1-bildirim 23 / 23, tarih-form-tarama 14 / 14.
+  - Kâhin ↔ program (CI'nin adımları, yerelde): kâhin cari 29333 / 29333, kâhin defter 187 / 187 (UTC).
+- Ekran yürüyüşü: `EKRAN-YURUYUSU.md` (görüntüler `ekran-yeni/`).
+- Hız (ders 53 (a); `olcum/`, betik `betik/hiz-b3.sh.txt` + `betik/olc-bkt3-ana.mjs.txt`, özet `betik/hiz-ozet.py.txt`): ABBA taban / yeni / yeni / taban, temiz 100 bin veri (1.484 cari, 102.295 cari satırı), her koşu 7 ölçüm, özel kilit altında, başta yük ≤ 2 (04.12 07:43–07:49 UTC; GEÇERLİ). Birleşik ortanca taban → yeni:
+  - Cari Listesi (Bu Yıl): 737,8 → 743,5 ms (+0,8 %; ABBA +0,8 %)
+  - Cari Listesi (Bu Yıl + Ödeme Yapanlar): 717,0 → 748,2 ms (+4,4 %; ABBA +4,4 %; en az 619,3 → 629,0)
+  - Grup Özeti (Bu Yıl): 742,5 → 739,0 ms (−0,5 %; ABBA +0,4 %)
+  - Grup Özeti (Bu Yıl + Ödeme Yapanlar): 747,1 → 755,3 ms (+1,1 %; ABBA +0,6 %)
+  - Toplamlar AYNI (Tahsilat 44.372.221,20 · 378 cari) dört koşuda da.
+  - Hüküm: kötüleşme sayılmadı. Eklenen iş satır başına bir nesne kopyası (mikrosaniye); +4,4 %, aynı tarafın kendi koşuları arasındaki yayılımın (%21–77) içinde. Olay döngüsü en çok değeri iki tarafta da ~6 ms ile ~1,1 sn arasında oynuyor (önceden var olan eşzamanlı istek). +4,4 % TEK dar kontrolde ayrıca değerlendirilir (BKT-2'nin +5,5 %'i gibi).
+- İlk hız denemesi (06:05) DY1'in tam test parçasının arkasında 40 dakikaya kadar bekleyeceği için durduruldu; ölçüm 07:41'de özel kilit alınınca sessiz pencerede yapıldı.
+- Konsol çıktıları kanıt aracı kayıtlarıyla (`kanit-araci/*.log`) aynı içerikte olduğundan ayrıca konmadı.

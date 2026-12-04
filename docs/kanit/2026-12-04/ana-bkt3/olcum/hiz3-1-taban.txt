@@ -1,0 +1,9 @@
+kod /dev/shm/bkt3-eski · veri /dev/shm/bkt3-hiz-veri-1 · yük (başta) 0.38 1.08 1.75
+(node:23570) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+veri: 1484 cari, 102295 cari satırı, 8162 taksit hareketi, 0 grup
+  Cari Listesi (Bu Yıl): ortanca 735.8 ms (802.2 / 659.8 / 735.8 / 696.9 / 826.8 / 641.2 / 867.6) · olay döngüsü en çok 816.3 ms · Tahsilat 44372221.2 · 378 cari · satır 1484
+  Cari Listesi (Bu Yıl + Ödeme Yapanlar): ortanca 723 ms (636.2 / 650 / 723 / 735.5 / 742 / 680.4 / 771.8) · olay döngüsü en çok 768.6 ms · Tahsilat 44372221.2 · 378 cari · satır 378
+  Grup Özeti (Bu Yıl): ortanca 707.9 ms (647.4 / 641.4 / 621.8 / 707.9 / 775.9 / 771 / 754.8) · olay döngüsü en çok 705.7 ms · Tahsilat 44372221.2 · 378 cari · satır 1 grup
+  Grup Özeti (Bu Yıl + Ödeme Yapanlar): ortanca 781.4 ms (713.2 / 781.7 / 781.4 / 744.6 / 857.2 / 847.7 / 642.9) · olay döngüsü en çok 778 ms · Tahsilat 44372221.2 · 378 cari · satır 1 grup
+yük (sonda) 0.71 1.06 1.71

@@ -118,6 +118,10 @@ IHRACAT_GELIR = "601"        # F-02 (KG-24 A)
 CH_HESAP = {"musteri": "120", "tedarikci": "320", "diger": "336"}   # G-2 (KG-25 A)
 GIDER_HESAP = {"genel": "770", "satis": "760", "finansman": "780", "demirbas": "255", "ceza": "689"}  # F-06 + EK-1 M14
 SINIFLANDIRILMAMIS_GIDER = "770.90"   # EK-1 M14: gider türü seçilmemiş / tanınmayan (kitap G-8)
+# bakım 15 (README İ15-1; S-PG-1 = A — girdinin Gider Türü listesi AYNEN): Gider Ödemesi karşılığının gider hesabı; Diğer Giderler ve türsüz → 770.90; listede olmayan ad → RET
+GIDER_ODEMESI_HESAP = dict([(a, "770") for a in ("Kira", "Elektrik Su ve Doğalgaz", "İnternet ve Telefon", "Kırtasiye ve Ofis Malzemesi", "Yakıt ve Ulaşım", "Bakım ve Onarım",
+                                                  "Danışmanlık Muhasebe ve Hukuk", "Yemek ve İkram", "Sigorta", "Yazılım ve Abonelik", "Temizlik ve Güvenlik", "Maaş ve Personel")]
+                           + [(a, "760") for a in ("Reklam ve Pazarlama", "Nakliye ve Kargo")] + [("Diğer Giderler", SINIFLANDIRILMAMIS_GIDER)])
 YANSITMA = {"760": ("631", "761"), "770": ("632", "771"), "780": ("660", "781")}   # §2, N-02, N-03
 # 2.4.9 kuralı (KG-15; çekirdek §1 ve §6 P2 bulguları): açılış karşı hesabı 500, açılış evrakı 602 / 770, cari açılışı AÇIKLAMADAN.
 ESKI_ACILIS_KARSI = "500"
@@ -886,6 +890,14 @@ class Gecis:
         self.m(k, k.tarih, ("cari", c), t)
         if v.get("taksit_karti"):
             self.m(k, k.tarih, ("taksit_odenen", v["taksit_karti"]), -t)
+        if v.get("gider_odemesi"):
+            # bakım 15 (README İ15-1 (a)–(b); M1, G2–G4, G6): karşılık maddesi B gider hesabı / A carinin kontrol hesabı, K = max(0, P − A) (A yazılışta SABİT), ödemenin tarihiyle, KDV yok;
+            # kuyrukta karşılık satırı ve ödemenin K kadarı birlikte çıkar (Dosya._kuyruk_olaylari)
+            K = max(0, t - v.get("gider_A", 0))
+            if K > 0:
+                gh = GIDER_ODEMESI_HESAP.get(v.get("gider_adi"), SINIFLANDIRILMAMIS_GIDER)
+                self.madde(k, k.tarih, 1, [Bo(gh, K), Al(self.ch(c), K, c, k="gk:" + k.id, tur="gider_karsiligi", gk_of=k.id)], tur="gider_karsiligi", alt=5)
+                self.m(k, k.tarih, ("cari", c), -K)
 
     def _carisiz_gelir_hesabi(self, kayit):
         d = self.k.KG3
@@ -1634,6 +1646,7 @@ class Kuyruk:
         S19 A (README Y12): kilit = bağın YAZILDIĞI andaki kilit (sonradan ilerleyen kilit kararı değiştirmez)."""
         L = self.kilit_of(kaynak) if (self.kilit_of is not None and kaynak) else self.kilit
         kilitli_bag = L is not None and self.simdi > L
+        self.son_kilitli = 0                         # bakım 15 (S-K3-1): bu çağrıda kilit nedeniyle geri alınmayan tutar
         for y in hed:
             if gerek <= 0:
                 break
@@ -1652,6 +1665,7 @@ class Kuyruk:
                 gerek -= n
             if kil_f and gerek > 0:
                 self.notlar.append({"kaynak": kaynak, "hedef": y["k"], "tutar": min(gerek, kil_f), "tarih": self.simdi})
+                self.son_kilitli += min(gerek, kil_f)
                 gerek -= min(gerek, kil_f)
 
     def hedefler(self, link):
@@ -1675,7 +1689,11 @@ class Kuyruk:
                 self._tahsis(x, y, n, False)
                 x["bagla"] += n
         if x["tur"] == "iade":                       # karar (4) / EK-2B 32 (a): faturayı taksitlendiren kart küçülür
+            # bakım 15 — S-KLDK-2 = A (README İ15-6): iadenin YAZILDIĞI andaki kilit L (S19 A) varsa, asıl fatura ≤ L ve iade > L → küçülme YOK (kilitten sonra bağlanan tahsilat gibi)
+            L_ = self.kilit_of(x["kaynak"]) if (self.kilit_of is not None and x.get("kaynak")) else self.kilit
             for y in hed:
+                if L_ is not None and y["tarih"] <= L_ < self.simdi:
+                    continue
                 for t_ in y["tuketen"]:
                     if x["kalan"] <= 0:
                         break
@@ -1711,7 +1729,7 @@ class Kuyruk:
             top += m
         return top
 
-    def mahsup(self, k1, k2, tut, kaynak=None):      # F-16: iki faturanın karşılıklı kapanması (bağ; karar (2))
+    def mahsup(self, k1, k2, tut, kaynak=None, sira=(1, 0, 0)):   # F-16: iki faturanın karşılıklı kapanması (bağ; karar (2))
         for x in self.kmap.get(k1, []):
             for y in self.kmap.get(k2, []):
                 if x["taraf"] == y["taraf"] or tut <= 0:
@@ -1725,7 +1743,22 @@ class Kuyruk:
                     tut -= n
                 if tut > 0:
                     self._ayir_iste([x], tut, kaynak)
+                    kx = self.son_kilitli
                     self._ayir_iste([y], tut, kaynak)
+                    ky = self.son_kilitli
+                    # bakım 15 — S-K3-1 = A (KULLANICI; README İ15-7): kilitten SONRA yazılmış Mahsup Et'in bir belgesi kilit anında bağsız kapanmışsa (karar (3) — geri alınmaz) Mahsup Et
+                    # ÖBÜR belgeyi yine kapatır; kapanmış belgenin kesilen kısmı bağsız tahsilat / ödeme gibi kendi gününde en eski açık karşı kaleme gider (S2)
+                    # Kararın sınıfı: kapanmış belge SATIŞ (borç yönlü) faturası. Simetriği (alış faturası kilitte kapanmış) kararda yok — karar (3) okuması AYNEN (s137d; KULLANICIYA SORULMALI)
+                    for s_, o_, ks in ((x, y, kx), (y, x, ky)):
+                        if s_["taraf"] != "b":
+                            continue
+                        n = min(tut, ks, o_["rez_by"].get(self.ev, 0) + self.avail(o_))
+                        if n > 0:
+                            self._rez_al(o_, n)
+                            z = self.ekle("mahsup:" + str(kaynak), "mahsup_kesilen", s_["taraf"], n, self.simdi, None, sira, kaynak=kaynak)
+                            self._tahsis(z, o_, n, False)
+                            self.ekle("mahsup:" + str(kaynak), "mahsup_kesilen", o_["taraf"], n, self.simdi, None, sira, kaynak=kaynak)
+                            tut -= n
                 self._birak(x)
                 self._birak(y)
 
@@ -2547,6 +2580,16 @@ class Dosya:
                 raise AssertionError(f"senaryo hatası: S-SUR-1 — POS iadeleri ({azalt[(mm.id, ii)]}) tahsilatın {pk} CH kalemini ({ss['a']}) aşıyor; kâhin susar "
                                      "(README KD3-1 (b))")
             cikar.add((m.id, i))
+        # bakım 15 (README İ15-1 (b); G3): Gider Ödemesi karşılığı kuyruğa girmez; ödemenin CH kalemi K kadar azalır (kalanı A bugünkü bağsız ödeme kuralıyla)
+        for m, i, s in satirlar:
+            gk = (s["e"] or {}).get("gk_of")
+            if not gk:
+                continue
+            cikar.add((m.id, i))
+            for mm, ii, ss in satirlar:
+                if mm.kaynak == gk and (ss["e"] or {}).get("k") == "odeme:" + gk:
+                    azalt[(mm.id, ii)] = azalt.get((mm.id, ii), 0) + s["a"]
+                    break
         olaylar = []
         for m, i, s in satirlar:
             if (m.id, i) in cikar:
@@ -2675,7 +2718,7 @@ class Dosya:
             elif tur == "kapama":
                 q.kart_kapat(x, anahtar_[0], sira)
             elif tur == "mahsup":
-                q.mahsup(*x)
+                q.mahsup(*x, sira=sira)
                 q.net()
             elif tur == "supheli" and fifo:
                 if q.R >= 0:
@@ -3123,6 +3166,35 @@ class Model:
             e = d.gecis().evrak.get(v["evrak"])
             if e is None or e["durum"] != "portfoy":
                 raise Red("EVRAK_DURUMU")
+        if tur == "odeme" and v.get("gider_odemesi"):
+            self._gider_denetle(d, tarih, v)
+            v["gider_A"] = self._gider_A(d, v["cari"], tarih, v["tutar"])
+        if tur == "pos_iade":
+            # bakım 15 — S-SUR-1 = B (README İ15-9; girdi §1.2 "aşan iade RET"): POS iadelerinin toplamı iade edilen tahsilatın tutarını aşamaz
+            tk = d.kaynaklar.get(v["tahsilat"])
+            onceki = sum(x.v["tutar"] for x in d.kaynaklar.values() if x.tur == "pos_iade" and x.durum == "aktif" and x.v.get("tahsilat") == v["tahsilat"])
+            if tk is not None and onceki + v["tutar"] > tk.v["tutar"]:
+                raise Red("POS_IADE_ASIMI", f"POS iadeleri {onceki + v['tutar']} > tahsilat {tk.v['tutar']}")
+
+    def _gider_denetle(self, d, tarih, v):
+        """Bakım 15 (README İ15-1 (c); G9, S-PG-1 = A, S-PG-4 = A): Gider Ödemesi işaretinin RET'leri; şüpheli kayıtlı caride kâhin SUSAR (İ15-1 (d))."""
+        c = v["cari"]
+        if self.tanim["cariler"][c]["tur"] == "musteri":
+            raise Red("GIDER_ODEMESI_MUSTERI", "Müşteri türlü caride Gider Ödemesi işareti yok (G9)")
+        if v.get("yol") in ("cek", "senet", "ciro"):
+            raise Red("GIDER_ODEMESI_EVRAK", "çek / senetle ödemede işaret yok (S-PG-4 = A)")
+        if v.get("fatura") or v.get("taksit_karti") or v.get("fatura_odemesi"):
+            raise Red("GIDER_ODEMESI_BAGLI", "faturaya / taksit kartına bağlı ödemede işaret yok (G9)")
+        if v.get("gider_adi") is not None and v["gider_adi"] not in GIDER_ODEMESI_HESAP:
+            raise Red("GIDER_TURU_YOK", f"{v['gider_adi']}: Gider Türü listesinde yok (S-PG-1 = A)")
+        if any(x.tur == "supheliye_al" and x.durum == "aktif" and x.v.get("cari") == c for x in d.kaynaklar.values()):
+            raise AssertionError(f"senaryo hatası: şüpheli kayıtlı caride ({c}) Gider Ödemesi — S168 / M13 payı kararda yok; kâhin susar (README İ15-1 (d))")
+
+    @staticmethod
+    def _gider_A(d, c, tarih, P):
+        """Bakım 15 (README İ15-1 (b); G2, S-PG-3 = A): ödemenin açık borca giden kısmı A = ödeme anında (yazılış) carinin ödeme günü sonundaki açık ödenecek (alacak yönlü)
+        kalemleri — tahsilat kaynaklı alınan avans HARİÇ; kayıtta SABİT."""
+        return min(P, sum(a["kalan"] for a in d.acik_kalemler(c, tarih) if a["taraf"] == "a" and a["tur"] != "tahsilat"))
 
     def _s181_sinir(self, d, gun, v, bak):
         """S181 = B (KULLANICI KURALIYLA ÖNERİ UYGULANDI 14.11 09:00; S155 = A; README bakım 12 Ş13, Ş15): şüpheli caride faturaya BAĞLI tahsilat / evrakın 120'ye düşen
@@ -3205,8 +3277,60 @@ class Model:
         if not s44_yolu:
             self._s57_kapsam(d, k, dg)
             self._s81_sinir(d, k, dg)                # S81 A (README bakım 10 L5–L7): olağan düzeltmede plan §3.11b/2 sınırı
+        if k.tur == "odeme" and (k.v.get("gider_odemesi") or dg.get("gider_odemesi")):
+            self._gider_duzelt_denetle(d, k, dg)
         self._duzelt(k, dg)
         d.degisti()
+
+    def _gider_duzelt_denetle(self, d, k, dg):
+        """Bakım 15 (README İ15-1 (c); G6, S-PG-8 = A): işaretli ödemenin düzeltmesi — tutar değişince A SABİT (K' = max(0, P' − A)); `gider_odemesi: false` karşılığı kaldırır.
+        Yeni cari Müşteri / yol çek-senet / bağ → bugünkü işaret RET'leri; cari değişirken A > 0 → kâhin SUSAR (İ15-1 (d)). İşaretsiz ödemeye düzeltmeyle işaret dilde yok (Karşılığını Yaz)."""
+        if not k.v.get("gider_odemesi"):
+            raise AssertionError("senaryo hatası: işaretsiz ödemeye düzeltmeyle Gider Ödemesi işareti — dilde yok (Karşılığını Yaz); README İ15-1")
+        if dg.get("gider_odemesi") is False:
+            return
+        yeni = dict(k.v, **dg)
+        self._gider_denetle(d, dg.get("tarih", k.tarih), yeni)
+        if "cari" in dg and dg["cari"] != k.v["cari"] and k.v.get("gider_A", 0) > 0:
+            raise AssertionError(f"senaryo hatası: işaretli ödemenin ({k.id}) carisi değişirken açık borca gitmiş kısım ({k.v['gider_A']}) — yeni caride neye gideceği kararda yok; "
+                                 "kâhin susar (README İ15-1 (d))")
+
+    def _o_karsiligini_yaz(self, o, d):              # bakım 15 (README İ15-1 (c), M6 / G7)
+        """Sonradan Karşılığını Yaz: her ödeme için K = ödemenin CH kaleminin şimdiki kalanı (Verilen Avans), madde ÖDEMENİN tarihiyle (A = P − K sabitlenir). Yazılamayanlar (olay
+        reddedilmez): ödeme tarihi ≤ kilit → DONEM_KILITLI; ödeme devirle arşivde → DEVIR_ONCESI; çek / senet / ciro → CEK_SENET. Müşteri / şüpheli caride, kalanı olmayan ödemede kâhin SUSAR."""
+        ga = o.get("gider_adi")
+        if ga is not None and ga not in GIDER_ODEMESI_HESAP:
+            raise Red("GIDER_TURU_YOK", f"{ga}: Gider Türü listesinde yok (S-PG-1 = A)")
+        yazilan, yazilamayan, plan = [], [], []
+        for oid in o["odemeler"]:
+            k = d.kaynaklar.get(oid)
+            if k is None:
+                if d is self.canli and any(oid in a.kaynaklar for a in self.arsivler):
+                    yazilamayan.append({"odeme": oid, "kod": "DEVIR_ONCESI"})
+                    continue
+                raise Red("YOK", oid)
+            if k.tur != "odeme" or k.durum != "aktif" or k.v.get("gider_odemesi") or k.v.get("fatura") or k.v.get("taksit_karti") or k.v.get("fatura_odemesi"):
+                raise AssertionError(f"senaryo hatası: karsiligini_yaz {oid} — yalnız etkin, işaretsiz, bağsız Ödeme (README İ15-1 (c))")
+            if d.kilit is not None and k.tarih <= d.kilit:
+                yazilamayan.append({"odeme": oid, "kod": "DONEM_KILITLI"})
+                continue
+            if k.v.get("yol") in ("cek", "senet", "ciro"):
+                yazilamayan.append({"odeme": oid, "kod": "CEK_SENET"})
+                continue
+            c = k.v["cari"]
+            if self.tanim["cariler"][c]["tur"] == "musteri" or any(x.tur == "supheliye_al" and x.durum == "aktif" and x.v.get("cari") == c for x in d.kaynaklar.values()):
+                raise AssertionError(f"senaryo hatası: Müşteri / şüpheli kayıtlı caride ({c}) Karşılığını Yaz — kararda yok; kâhin susar (README İ15-1 (d))")
+            K = sum(a["kalan"] for a in d.acik_kalemler(c, "9999-12-31") if a["k"] == "odeme:" + oid and a["taraf"] == "b")
+            if K <= 0:
+                raise AssertionError(f"senaryo hatası: karsiligini_yaz {oid} — ödemenin açık avansı yok; kararda yok, kâhin susar (README İ15-1 (d))")
+            plan.append((k, K))
+            yazilan.append(oid)
+        for k, K in plan:
+            k.v.update(gider_odemesi=True, gider_A=k.v["tutar"] - K)
+            if ga is not None:
+                k.v["gider_adi"] = ga
+        d.degisti()
+        self.raporlar[o["ad"]] = {"yazilan": yazilan, "yazilamayan": yazilamayan}
 
     @staticmethod
     def _s80_pesin(k, dg):
@@ -3596,8 +3720,12 @@ class Model:
             # K-D 3 — S-KD2-3 = A (KULLANICI KARARI 27.11 18:16; README KD3-4): Kural Farkı Düzeltme Fişi ETKİNKEN (S197 = B: ters kaydedilmemiş) Kilidi Aç REDDEDİLİR — kararın
             # sözü koşulsuz (donmuş satır düşürmeyen kısmi açma da); hiçbir şey değişmez. Cümle programın işi (DEVİR NEDEN DURDU düzeni: ne oldu / neden / ne yapmalı / nereye)
             f = next(x for x in d.fisler if x.id == kf)
-            raise Red("KILIDI_AC_DUZELTME_FISI", f"ne oldu: {f.tarih} tarihli Kural Farkı Düzeltme Fişi ({kf}) etkin · neden: kilit açılınca fark ikinci kez düzeltilebilir · "
-                                                 "ne yapmalı: önce düzeltme fişini ters kaydedin · nereye: Dönem Kilidi → Kural Farkı Düzeltme Fişi")
+            dg_ = f.ek.get("duzelttigi")
+            # bakım 15 — S-KLDK-1 = A (KULLANICI; README İ15-4): ret YALNIZ hedef fişin düzelttiği günün ÖNCESİNDEYSE (ya da tarihsiz); o gün dahil KABUL, fiş yerinde, ikinci fiş yok
+            if dg_ is None or yeni is None or yeni < dg_:
+                raise Red("KILIDI_AC_DUZELTME_FISI", f"ne oldu: {f.tarih} tarihli Kural Farkı Düzeltme Fişi ({kf}) etkin, düzelttiği gün {dg_} · neden: kilit o günün öncesine "
+                                                     "alınınca fark ikinci kez düzeltilebilir · ne yapmalı: kilidi önce o güne alın, fişi Ters Kaydedin, sonra kilidi istediğiniz güne alın · "
+                                                     "nereye: Dönem Kilidi → Kural Farkı Düzeltme Fişi")
         if d.taban is not None and (yeni is None or yeni < d.taban):
             yeni = d.taban
         if d.donmus is not None and (yeni is None or yeni < d.donmus_sinir):
@@ -3630,6 +3758,7 @@ class Model:
             top[(h, c)] += v                         # aynı mali yıl: eski kuralın hesabının tersi (KG-15 A örneği)
         satirlar = [L(h, v, c) for (h, c), v in sorted(top.items(), key=lambda x: (x[0][0], x[0][1] or "")) if v]
         f = d.fis_ekle(ertesi(d.kilit), 1, "kural_farki", satirlar, id=o.get("id"))   # K-D 2: isteğe bağlı kimlik (ters kayıt için)
+        f.ek["duzelttigi"] = d.kilit                   # bakım 15 — S-KLDK-1 (README İ15-4): fişin düzelttiği gün = yazılırken kilit
         d.kural_farki_fisi = f.id
 
     # -- raporlar
@@ -3806,7 +3935,22 @@ class Model:
              "s19_devir": kayit.get("s19_devir", [])}
         if onceki is not None:
             r["fark"] = {k: acl.get(k, 0) - onceki.get(k, 0) for k in sorted(set(acl) | set(onceki)) if acl.get(k, 0) != onceki.get(k, 0)}
+        bilgi = self._devir_bilgi(arsiv, K)
+        if bilgi:
+            r["bilgi"] = bilgi
         return r
+
+    def _devir_bilgi(self, arsiv, K):
+        """Bakım 15 (README İ15-2; M5, S-PG-9 = B): ≤ K'de karşılığı girilmemiş avans — Tedarikçi / Diğer carinin işaretsiz, bağsız ödemesinin K'de açık CH kalemi → BİLGİ satırı (devir durmaz)."""
+        out = []
+        for k in sorted(arsiv.kaynaklar.values(), key=lambda x: x.seq):
+            if (k.tur != "odeme" or k.durum != "aktif" or k.tarih > K or k.v.get("gider_odemesi") or k.v.get("fatura") or k.v.get("taksit_karti")
+                    or k.v.get("fatura_odemesi") or self.tanim["cariler"][k.v["cari"]]["tur"] not in ("tedarikci", "diger")):
+                continue
+            kal = sum(a["kalan"] for a in arsiv.acik_kalemler(k.v["cari"], K) if a["k"] == "odeme:" + k.id and a["taraf"] == "b")
+            if kal > 0:
+                out.append({"kod": "KARSILIGI_GIRILMEMIS_AVANS", "cari": k.v["cari"], "odeme": k.id, "kalan": kal})
+        return out
 
     def _kapanis(self, arsiv, K, did):
         """EK-1 M4 Önceki Yıl Sonucu Fişleri (K tarihli, kapanış sınıfı, eskiden yeniye) → N-01 (K yılının SMM'si) → N-02/N-03 → N-04

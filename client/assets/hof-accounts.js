@@ -463,16 +463,19 @@
     return `<div class="hof-acc-period" role="group" aria-label="Tahsilat dönemi"><span class="hof-acc-period-label" data-period-label>Tahsilat Dönemi:</span><select data-period aria-label="Tahsilat dönemi">${PERIODS.filter(([id]) => id || view.display === "list").map(([id, label]) => `<option value="${id}" ${id === view.period ? "selected" : ""}>${label}</option>`).join("")}</select>${range}${paid}${hint}</div>`;
   };
   const periodText = period => (period ? `${period.label}${period.from === period.to ? ` · ${HOF.formatDate(period.from)}` : ` · ${HOF.formatDate(period.from)} – ${HOF.formatDate(period.to)}`}` : "");
-  // Tahsilat hücresi: toplam + sıfır olmayan yollar (ekran = PDF / Excel'deki sütunlar); önceden ödenen ayrı satırda, toplama karışmaz.
+  // Tahsilat hücresi: toplam + sıfır olmayan yollar (ekran = PDF / Excel'deki sütunlar); önceden ödenen (Excel'den gelen açılış) ayrı satırda, kırılım olarak — toplama
+  // DAHİL (2.5.2 S-BKT2-1 = A; sunucu list() withOpening).
   const collectedHtml = collected => {
     if (!collected) return "";
     const parts = WAYS.filter(([way]) => collected[way] > 0.005).map(([way, label]) => `${label} ${money(collected[way])}`);
     const opening = collected.opening > 0.005 ? `<small class="hof-muted" data-collected-opening>${esc(OPENING_LABEL)} ${esc(money(collected.opening))}</small>` : "";
     return `${collected.total > 0.005 ? `<b class="hof-cash-in">${esc(money(collected.total))}</b>` : `<span class="hof-muted">${esc(money(0))}</span>`}${parts.length ? `<small>${esc(parts.join(" · "))}</small>` : ""}${opening}`;
   };
+  // 2.5.2 S-GRT-1 = A (kullanıcı 03.12.2026 05:55 UTC) ve S-BKT2-1 = A (kullanıcı 03.12.2026 11:15 UTC): Liste'nin ve Grup Özeti'nin Tahsilat'ı Excel'den gelen açılışı
+  // İÇERİR (sunucu list() — tek kural); açılış ipucunda kırılım olarak ayrıca yazılır.
   const collectedKpi = data => {
     const c = data.totals.collected;
-    const tip = [...WAYS.filter(([way]) => way !== "other" || c.other > 0.005).map(([way, label]) => `${label} ${money(c[way])}`), ...(c.opening > 0.005 ? [`${OPENING_LABEL} ${money(c.opening)} (tahsilata dahil değil)`] : [])].join(" · ");
+    const tip = [...WAYS.filter(([way]) => way !== "other" || c.other > 0.005).map(([way, label]) => `${label} ${money(c[way])}`), ...(c.opening > 0.005 ? [`${OPENING_LABEL} ${money(c.opening)} (tahsilata dahil)`] : [])].join(" · ");
     return `<div class="hof-acc-collected" data-collected-kpi title="${esc(tip)}"><strong>${esc(money(c.total))}</strong><span>Tahsilat · ${esc(periodText(data.period))} · ${(data.totals.collectedCount ?? 0).toLocaleString("tr-TR")} cari</span></div>`;
   };
   // Grup Özeti'nin sütunları (sunucunun PDF / Excel'iyle aynı kural: Diğer ve Önceden Ödenen yalnız değer varsa).
@@ -514,7 +517,7 @@
       ${data ? `<div class="hof-kpis hof-plans-kpis">${collectedKpi(data)}<div><strong>${esc((data.totals.count ?? 0).toLocaleString("tr-TR"))}</strong><span>Cari · ${data.groups.filter(row => row.kind === "group").length} grup</span></div></div>` : ""}
       ${empty}
       <div class="hof-cash-list">${table}</div>
-      <p class="hof-edit-meta">Satıra tıklayın (ya da Enter): Liste o gruba süzülmüş açılır. ▸ alt grupları gösterir. Tahsilat seçilen dönemde carilerden alınan paradır (nakit, POS, havale / EFT, çek, senet); Excel'den gelen önceden ödenen ayrı sütunda, tahsilata dahil değil. Carinin eski tahsilatı bugünkü grubunda sayılır.</p>
+      <p class="hof-edit-meta">Satıra tıklayın (ya da Enter): Liste o gruba süzülmüş açılır. ▸ alt grupları gösterir. Tahsilat seçilen dönemde carilerden alınan paradır (nakit, POS, havale / EFT, çek, senet ve Excel'den gelen önceden ödenen); önceden ödenen kendi sütununda da görünür, tahsilata dahildir. Carinin eski tahsilatı bugünkü grubunda sayılır.</p>
       <div class="hof-actions"><button type="button" class="hof-button" data-close>Kapat</button></div>`);
   }
   // Grup Özeti satırından Liste'ye: o grup (ve alt grup) süzgeciyle; durum, tür, arama, bakiye, dönem ve "ödeme yapanlar" korunur.

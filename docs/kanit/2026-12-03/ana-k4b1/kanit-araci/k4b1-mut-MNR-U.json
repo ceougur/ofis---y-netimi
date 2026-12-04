@@ -1,0 +1,32 @@
+{
+  "ad": "k4b1-mut-MNR-U",
+  "komut": "node test/kilit-mutasyon-251.mjs --kopya /dev/shm/k4b1-mut-U --secim M7,M8,M9,M11,N7,R1,R2,R3,R4,R5,R6,R7,R8,R9",
+  "commit": "273454fe47e7724836792df83b3202d106cf7ab0",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T17:04:31.945Z",
+  "sure_sn": 40.4,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 14,
+    "gecen": 14,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-k4b1/kanit/2026-12-03/k4b1-mut-MNR-U.log",
+  "klasor": "/dev/shm/k4b1-yeni",
+  "ham_cikti_sha256": "355bb458b4dd090121e4f849b61e2ae3428f99c421932e5a1427683131030eba",
+  "ham_cikti_bayt": 1396
+}

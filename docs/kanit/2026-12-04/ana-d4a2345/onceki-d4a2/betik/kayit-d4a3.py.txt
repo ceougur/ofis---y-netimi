@@ -1,0 +1,50 @@
+import os, sys
+T = os.environ['T']
+p = 'docs/2.5.2-IS-LISTESI.md'
+L = open(p, encoding='utf-8').read().split('\n')
+i = [k for k, l in enumerate(L) if '— BM-D4A2-AK-2 (' in l and l.startswith('- BAŞ MİMAR KARARI')]
+if len(i) != 1:
+    print('BM-D4A2-AK-2 bulunamadı', len(i)); sys.exit(1)
+yeni = ("- BAŞ MİMAR KARARI 03.12.2026 " + T + " UTC — BM-D4A3-1 (D4a TUR 3 raporu §11 'BAŞ MİMAR KARARI GEREKİYOR' ve tur bölümü; kullanıcıya gösterilir, değiştirebilir; "
+        "para / kapama sırası kuralı DEĞİL — veri ve denetim düzeni; ders 43'e girmez): "
+        "(1) 'BEKLEYEN' SINIFI: ÖNERİ A — tutarlılık denetiminin fatura kapama bağı ve mahsup fişleri denetimi devir kalemi hedefini tanır ve BM-T4-1'in yeniden uygulanmayan "
+        "mahsubunu saymaz; devirsiz dosyada denetimin sonucu DEĞİŞMEZ (eşdeğerlik testi, eski kodla); sınıf boşalınca kaldırılır. Gerekçe: B'de Ocak'ta eski yıl faturasına "
+        "Kapatılacak Fatura / Mahsup Et yapan her şirkette (yaygın) devir durur; kırmızı hesap tutarsızlığından değil, denetimin devir kalemini tanımamasından. "
+        "(2) BM-6 (ödeme rolündeki açık kalem): ÖNERİ B — ayrı işaret sütunu (göç). Gerekçe: Giriş / Çıkış türüyle yazmak Tahsilat / Ödeme raporlarının ve kasa / banka "
+        "okuyucularının HER birinde dışlama ister; unutulan okuyucu devir satırını Ocak hareketi sayar. "
+        "(3) KDV ÖZETİ DETAYI (D4a TUR 3 İş 4): göçle saklama — devir anında dönemi K'den sonraya düşen faturaların numarası, tarihi, karşı tarafı, matrahı ve KDV'si yeni yıl "
+        "dosyasında tutulur; arşivden okuma YOK (yeni yıl dosyası tek başına okunur; arşiv taşınabilir / silinebilir). Gerekçe: devirli = devirsiz; KDV Özeti ekran = PDF = Excel "
+        "fatura bazında. "
+        "(4) DEVİR TEST YARDIMCISI (devirliKur): programın kimlik kalıbını yazar ya da programın devrini çağırır; takas testlerindeki ölçüm şartı atlama kancası kaldırılır "
+        "(D4a TUR 3'ün kancasız takas testi geçiyor). "
+        "(5) TUR BÖLÜMÜ: D4a TUR 4 = D4a TUR 2'nin 8 kırmızısı (BM-D4A2-AK-2) + 100 bin satırlık gerçekçi veride takaslı devrin geçmesi, sınıf sınıf (S-D4B2-1 = A, D4a TUR 3 İş 7 "
+        "şüpheli ≤K, yukarıdaki (1), 336.90, stok açılışı, fatura ↔ çek, çek tahsilatları, 519'un −7,97'si). D4a TUR 5 = S-SUR7-1, S-DKDV-1, S-D4B1-1, D4a TUR 3 İş 6, (2), (3), "
+        "D4a TUR 3 İş 9 (v2.5.1 gerçek kodundan zincirleme göç, Tablodan Aktar ≤K), (4). S-D4A2-1 D4c TUR 2'de (kayıtlı karar AYNEN). D4a TUR 2 + D4a TUR 3 + D4a TUR 4 birlikte "
+        "birleşir (BM-D4A2-AK-2 AYNEN); TUR 5 ayrı birleşir. Gerekçe: TUR 3 kapsamın yarısını bitirdi (zaman kanıta gitti); birleşimi bekleten 8 kırmızı ve gerçek veride devrin "
+        "yürümesi (1 Şubat hedefi) öne; göç gerektiren işler ayrı turda, göç numarası ana oturumdan. TUR 4'ün tabanı t252-d4a4-taban = t252-d4a3-uc (8e7532ee8; çalışma dalının "
+        "kodu bunun içinde — fark yalnız belge); KİLİT TUR 4a ayrı birleşir, bilinen çakışma çözümü t252-k4a-sinama1'de.")
+L.insert(i[0] + 1, yeni)
+# BAĞIMLILIK 10. maddeye kısa not
+j = [k for k, l in enumerate(L) if l.startswith('10. Devir: D4b (devri uygulama)')]
+if len(j) != 1:
+    print('madde 10 bulunamadı', len(j)); sys.exit(1)
+L[j[0]] = L[j[0]].rstrip() + (" — 03.12 " + T + " UTC: D4a TUR 3 RAPOR GELDİ (uç 8e7532ee8 = t252-d4a3-uc; kuyruk 7 / 7, kancasız takas 2 / 2, mutasyon 16 / 16 iki TZ; "
+                              "devirsiz dosyada değişen sayı yok; 100 bin veride takas hâlâ duruyor) → D4a TUR 4 (D BM-D4A3-1)")
+open(p, 'w', encoding='utf-8').write('\n'.join(L))
+k = 'docs/2.5.2-IS-LISTESI-KAYIT.md'
+ks = open(k, encoding='utf-8').read().rstrip('\n')
+ks += ("\n- 03.12.2026 " + T + " UTC — D4a TUR 3 RAPOR GELDİ (uç 8e7532ee8; rapor docs/devir/2.5.2-DEVAM/d4a3-rapor.md; İş 0–3 + 8 yapıldı, 4–7 + 9 TUR 4/5'e); "
+       "BM-D4A3-1 yazıldı (dört baş mimar kararı + tur bölümü); D4a TUR 4 görev metni hazırlanıyor (taban t252-d4a4-taban = t252-d4a3-uc). KİLİT 4a: ekran senaryoları iki TZ "
+       "yeşil (35 / 12 / 7), eski kodda yeni senaryo beklenen nedenle kırmızı (ilk 4 neden: kilit kartı / en erken gün / üç adım / Ters Kaydet pasif); kabul B 08:39 koşusu "
+       "GEÇERSİZ (eski taraf ölçüm kilidinde 300 sn'ye takıldı, betik çıkış kodunu yanlış yazdı) → betik düzeltildi, 09:00 yeniden koşu iki TZ: eski ↔ yeni tutarlar birebir "
+       "(fiş 22.300, 2025-000001 01.12.2025, defter farkı []), tek fark yeni kilit kartının Kilidi Kaldır engeli (beklenen); ekran görüntülerine bakıldı (22.300 = 500 11.900 + "
+       "602 10.400 / 519 22.300); görünüm notu: bildirimler Kural Farkı Düzeltme penceresinin açıklama satırını örtüyor (sayılar doğru — 20.11 kuralı, B'deki KİLİT 4a §12 "
+       "satırına ek). Hız ABBA ölçümü sürüyor.\n")
+open(k, 'w', encoding='utf-8').write(ks)
+# B satırına görünüm eki
+bi = [k for k, l in enumerate(L) if l.startswith('- (03.12.2026 06:41 UTC; KİLİT TUR 4a raporu §12')]
+if len(bi) == 1:
+    L[bi[0]] = L[bi[0]].rstrip() + " — EK (ana oturum ekran yürüyüşü " + T + " UTC): Kural Farkı Düzeltme penceresinde üst üste binen bildirimler penceredeki açıklama satırını örtüyor (sayılar doğru)."
+    open(p, 'w', encoding='utf-8').write('\n'.join(L))
+    print('B eki yazıldı')
+print('tamam', T)

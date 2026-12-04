@@ -1,0 +1,48 @@
+{
+  "ad": "bkt3-mut-m9-isaretsiz-de-yukleme-senaryo-bkt3-canli-yukleme-252-Europe_Istanbul",
+  "komut": "node test/e2e/senaryo-bkt3-canli-yukleme-252.mjs",
+  "commit": "20139d84d64a71048cdf5a01fe8ecf179e4d0eef",
+  "dal": "worktree-agent-a4ad9071ed93bd098",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T05:06:00.252Z",
+  "sure_sn": 123.8,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 18,
+    "gecen": 15,
+    "basarisiz": 3,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 3 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "başarılı yükleme işareti sildi (işaretler []): eşitleme 2, kart isteği 3 (beklenen 0 / 0)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "403 işaretlenmedi: eşitleme 2, kart isteği 3 (beklenen 0 / 0)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "sessiz ofiste eşitleme 3, yenileme kaynaklı istek 9 (beklenen 0 / 0): /api/workspace/overview ×3, /api/workspace/dues ×6",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/bkt3/kanit/2026-12-04/bkt3-mut-m9-isaretsiz-de-yukleme-senaryo-bkt3-canli-yukleme-252-Europe_Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a4ad9071ed93bd098",
+  "ham_cikti_sha256": "02d8952d660670975de2010a7e925a260e5c774928c0c108f1fe0ffb07ede7f2",
+  "ham_cikti_bayt": 3787
+}

@@ -1,0 +1,60 @@
+#!/bin/bash
+# 2.5.2 ana oturum — D4a TUR 2 AKIŞ yeniden koşusu. Ağaç /dev/shm/sa-d4a2 = 601615818 (t252-f-sinama2 + t252-d4a2-uc; birleşimle aynı kod).
+# Her parça ≤ ~30 dk (TEST BÖLME). Kullanım: bash kosd.sh <parça>...  (iki kol ayrı arka plan işi; ders 50)
+#  KOL B: P8a..P8d (TAM npm test dört parça, UTC)
+#  KOL C: KC (kâhin ↔ program cari + defter, UTC) · S1..S4 (muhasebe sürücüsü devir senaryoları, iki TZ; ajanın parçalarıyla aynı listeler) · M1 M2 (mutasyon, ajanın betiği, ROOT ayrı kopya)
+SP=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+D=$SP/k252-d4a2
+K=$D/kanit
+ANA=/home/user/ofis---y-netimi
+AG=/dev/shm/sa-d4a2
+MUT=/dev/shm/d4a2r-mut
+mkdir -p "$K" /dev/shm/d4a2r-tmp
+kos() { # ağaç ad tz sınır komut...
+  local agac=$1 ad=$2 tz=$3 sinir=$4; shift 4
+  ( cd "$agac" && TZ=$tz HUKUK_LICENSE_URL=http://127.0.0.1:9 PLAYWRIGHT_BROWSERS_PATH=$SP/pw-1194 KANIT_DIR=$K TMPDIR=/dev/shm/d4a2r-tmp timeout -k 5 "$sinir" flock -s "$SP/olcum.lock" node $ANA/tools/kanit.mjs kos "$ad" -- "$@" > "$K/$ad.konsol" 2>&1 )
+  local rc=$?
+  echo "$(date -u +%H:%M) $ad çıkış $rc · $(grep -a '^\[kanit\] '"$ad" "$K/$ad.konsol" | sed 's/ · commit.*//' | cut -c1-170)" >> "$K/ADIMLAR.txt"
+}
+dortte() { ( cd $AG && python3 -I -c "import glob,sys;n=int(sys.argv[1]);a=sorted(glob.glob('test/**/*.test.mjs',recursive=True));k=(len(a)+3)//4;print(' '.join(a[n*k:(n+1)*k]))" "$1" ); }
+mut_kur() {
+  [ -e $MUT ] && return 0
+  git -C $ANA worktree add -q --detach --no-checkout $MUT 601615818 || return 1
+  git -C $MUT sparse-checkout set server client test tools package.json package-lock.json || return 1
+  git -C $MUT checkout -q || return 1
+  ln -s $ANA/node_modules $MUT/node_modules || return 1
+  echo "$(date -u +%H:%M) mutasyon kopyası $MUT = $(git -C $MUT rev-parse --short HEAD)" >> "$K/ADIMLAR.txt"
+}
+mut_temiz() {
+  local kirli; kirli=$(git -C $MUT status --porcelain | grep -vx '?? node_modules')
+  [ -z "$kirli" ] && return 0
+  echo "$(date -u +%H:%M) MUTASYON KOPYASI KİRLİ — DURDU: $kirli" | head -5 >> "$K/ADIMLAR.txt"; exit 4
+}
+kalan=("$@")
+for parca in "$@"; do
+  if awk '{exit !($1 > 4.0)}' /proc/loadavg; then echo "$(date -u +%H:%M) YÜK YÜKSEK ($(cut -d' ' -f1-3 /proc/loadavg)) — ERTELENDİ: ${kalan[*]}" >> "$K/ADIMLAR.txt"; exit 3; fi
+  kalan=("${kalan[@]:1}")
+  echo "$(date -u +%H:%M) PARÇA $parca başladı · yük $(cut -d' ' -f1-3 /proc/loadavg)" >> "$K/ADIMLAR.txt"
+  case $parca in
+  P8a|P8b|P8c|P8d)
+    n=$(( $(printf '%d' "'${parca:2:1}") - 97 ))
+    kos $AG d4a2-tam-$parca UTC 1800 node --disable-warning=ExperimentalWarning --test --test-concurrency=1 $(dortte $n) ;;
+  KC)
+    kos $AG d4a2-kahin-cari-UTC UTC 1800 node --disable-warning=ExperimentalWarning test/bagimsiz/cari/kos.mjs
+    kos $AG d4a2-kahin-defter-UTC UTC 900 node --disable-warning=ExperimentalWarning test/bagimsiz/defter/kos.mjs ;;
+  S1|S2|S3|S4)
+    n=${parca:1:1}
+    rm -rf "$D/surucu-out-$parca"
+    kos $AG d4a2-surucu-$parca UTC 1800 node --disable-warning=ExperimentalWarning test/bagimsiz/muhasebe-surucu/kos.mjs --senaryo "$(paste -sd, $D/surucu-p$n.liste)" --tz UTC,Europe/Istanbul --paralel 2 --cikti "$D/surucu-out-$parca" ;;
+  M1|M2)
+    mut_kur || { echo "$(date -u +%H:%M) mutasyon kopyası KURULAMADI" >> "$K/ADIMLAR.txt"; exit 5; }
+    mut_temiz
+    if [ $parca = M1 ]; then only="M01,M02,M03,M04,M05,M06,M07,M08"; else only="M09,M10,M11,M12,M13,M14,M15,M16,M17"; fi
+    ( cd $D && ONLY=$only SINIR=240 TMPDIR=/dev/shm/d4a2r-tmp timeout -k 5 1800 flock -s "$SP/olcum.lock" python3 -I $D/mutant.py $D/mutasyon-$parca.json > $K/d4a2-mut-$parca.konsol 2>&1 )
+    rc=$?; echo "$(date -u +%H:%M) d4a2-mut-$parca çıkış $rc · $(tail -c 300 $K/d4a2-mut-$parca.konsol | tr '\n' ' ')" >> "$K/ADIMLAR.txt"
+    mut_temiz ;;
+  *) echo "$(date -u +%H:%M) bilinmeyen parça $parca" >> "$K/ADIMLAR.txt" ;;
+  esac
+  echo "$(date -u +%H:%M) PARÇA $parca bitti" >> "$K/ADIMLAR.txt"
+done
+echo "$(date -u +%H:%M) BITTI $*" >> "$K/ADIMLAR.txt"

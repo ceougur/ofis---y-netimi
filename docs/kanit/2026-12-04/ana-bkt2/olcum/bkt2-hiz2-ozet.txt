@@ -1,0 +1,6 @@
+BKT-2 HIZ (H2) — ABBA (taban yeni yeni taban), temiz 100 bin veri (1.484 cari, 102.295 cari satırı), her ölçüm 5 tekrar, özel kilit altında; satır başı 1 dk yük 0,47 / 0,32 / 0,33 / 0,29 (hepsi ≤ 2 → GEÇERLİ).
+Yol · taban ortancaları · yeni ortancaları · ABBA ortalama farkı · 10 örneğin birleşik ortancası taban → yeni
+Grup Özeti (Bu Yıl) · [701.6, 741.9] · [738.1, 723.0] · +1.2% · 732.1 → 730.5 ms (-0.2%)
+Grup Özeti (Bugün) · [667.8, 703.5] · [726.2, 758.7] · +8.3% · 703.3 → 741.8 ms (+5.5%)
+Grup Bazında Tahsilat ve Gecikme (Bu Yıl) · [1224.3, 1244.9] · [1228.8, 1192.9] · -1.9% · 1226.6 → 1196.0 ms (-2.5%)
+Cari Bazında Tahsilat (Bu Yıl) · [1389.6, 1340.9] · [1444.7, 1303.5] · +0.6% · 1365.2 → 1312.9 ms (-3.8%)

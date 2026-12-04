@@ -1,0 +1,20 @@
+BKT-2 HIZ · nproc 4 · başta 1.23 1.32 1.99 2/129 24163 · 08:48:07
+=== tur 3 · /home/user/ofis---y-netimi/.claude/worktrees/agent-ad016ea18add50435 (eb9625dde) · başta 1.23 1.32 1.99 1/130 24175 
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-ad016ea18add50435 · veri /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/bkt2/olcum-kopya · yük (başta) 1.23 1.32 1.99
+veri: 1484 cari, 102295 cari satırı, 8162 taksit hareketi, 0 grup
+  Grup Özeti (Bu Yıl): ortanca 1132.6 ms (1203.8 / 1275.3 / 968.2 / 1263.3 / 998.9 / 1262.7 / 1132.6 / 1131.5 / 871.6) · olay döngüsü en çok 1271.9 ms · TOPLAM Tahsilat 44372221.2
+  Grup Özeti (Bugün): ortanca 1013.6 ms (1185.5 / 916.6 / 1212.1 / 1127.3 / 1013.6 / 975.8 / 1036 / 942.8 / 868.4) · olay döngüsü en çok 0 ms · TOPLAM Tahsilat 104499.45
+  Grup Bazında Tahsilat ve Gecikme (Bu Yıl): ortanca 1835.5 ms (2064.9 / 1497.9 / 1946.8 / 1816.7 / 1835.5 / 1921.1 / 2007.9 / 1463.4 / 1468.2) · olay döngüsü en çok 2007 ms · 1 satır · TOPLAM ["TOPLAM","1484","-114.564.625,93 TL","72.359.704,32 TL"]
+  Cari Bazında Tahsilat (Bu Yıl): ortanca 1943.2 ms (2312.7 / 1901.4 / 2401.7 / 1943.2 / 2556.3 / 1825.6 / 2256.9 / 1596.8 / 1661.1) · olay döngüsü en çok 2306.9 ms · 378 satır · TOPLAM ["TOPLAM","34.104.374,46 TL","7.399.952,64 TL","2.867.894,10 TL"]
+yük (sonda) 1.16 1.29 1.93
+çıkış 0 · sonda 1.16 1.29 1.93 1/131 24228
+=== tur 3 · /dev/shm/bkt2-eski/eski (3e9de8d40) · başta 1.14 1.29 1.92 1/131 24235 
+kod /dev/shm/bkt2-eski/eski · veri /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/bkt2/olcum-kopya · yük (başta) 1.14 1.29 1.92
+veri: 1484 cari, 102295 cari satırı, 8162 taksit hareketi, 0 grup
+  Grup Özeti (Bu Yıl): ortanca 918.5 ms (877.2 / 857.9 / 1058.2 / 860.8 / 926.6 / 880.2 / 1058 / 918.5 / 1046.5) · olay döngüsü en çok 915.9 ms · TOPLAM Tahsilat 44372221.2
+  Grup Özeti (Bugün): ortanca 942.4 ms (874.3 / 1100.5 / 942.4 / 888.2 / 924 / 1049.7 / 1103.5 / 904.6 / 1001.6) · olay döngüsü en çok 884.5 ms · TOPLAM Tahsilat 104499.45
+  Grup Bazında Tahsilat ve Gecikme (Bu Yıl): ortanca 1717 ms (1653 / 1702.4 / 1739.5 / 1355.9 / 1829.6 / 1564.6 / 1718.2 / 1720.4 / 1717) · olay döngüsü en çok 1716.5 ms · 1 satır · TOPLAM ["TOPLAM","1484","-114.564.625,93 TL","72.359.704,32 TL"]
+  Cari Bazında Tahsilat (Bu Yıl): ortanca 1860 ms (1942.6 / 1860 / 1584.5 / 2038.4 / 1689.1 / 1832.3 / 1885.1 / 1781.6 / 2784.4) · olay döngüsü en çok 2782.9 ms · 378 satır · TOPLAM ["TOPLAM","34.104.374,46 TL","7.399.952,64 TL","2.867.894,10 TL"]
+yük (sonda) 1.44 1.35 1.89
+çıkış 0 · sonda 1.44 1.35 1.89 1/131 24258
+bitti 08:50:59

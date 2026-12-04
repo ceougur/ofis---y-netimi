@@ -1,0 +1,25 @@
+#!/bin/bash
+# KİLİT TUR 4b-1 — hız ölçümü (önce / sonra; ABBA sırası; her koşu kendi TAZE kopyası). Kullanım: flock -x <olcum.lock> bash olc-k4b1.sh <eski kök> <yeni kök> <çıktı>
+# Veri: temiz-100k (okunur, yazılmaz; etkin fiş yok) + 2.5.1'in gerçek koduyla üretilmiş bir / iki etkin fişli küçük veri (/dev/shm/kilit4b1-olc/kaynak/fis1|fis2).
+OLD=$1; NEW=$2; OUT=$3
+[ -d "$OLD/server" ] && [ -d "$NEW/server" ] && [ -n "$OUT" ] || { echo "kullanım: olc-k4b1.sh <eski> <yeni> <çıktı>"; exit 2; }
+export HUKUK_LICENSE_URL=http://127.0.0.1:9
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+B=$S/kilit4b1/olc/olc-k4b1.mjs
+RUN=/dev/shm/kilit4b1-olc/kopya
+echo "HIZ · KİLİT TUR 4b-1 · eski $OLD ($(git -C $OLD rev-parse --short HEAD)) · yeni $NEW ($(git -C $NEW rev-parse --short HEAD)) · nproc $(nproc) · başta $(cat /proc/loadavg) · $(date -u +%H:%M:%S)" > $OUT
+for set in 100k fis1 fis2; do
+  case $set in
+    100k) SRC=$S/ana-kabul/temiz-100k; PASS='Kapi-Olcum-2026!'; NOW='2026-10-08T12:00:00+03:00';;
+    *) SRC=/dev/shm/kilit4b1-olc/kaynak/$set; PASS='Test-Admin-2026!'; NOW='2026-11-10T12:00:00+03:00';;
+  esac
+  for side in eski yeni yeni eski; do
+    ROOT=$OLD; [ $side = yeni ] && ROOT=$NEW
+    rm -rf /dev/shm/kilit4b1-olc/kopya && mkdir -p $RUN && cp -a $SRC/data $RUN/data && cp -a $SRC/backups $RUN/backups || exit 1
+    sync; l0=$(cut -d' ' -f1 /proc/loadavg)
+    echo "=== $set · $side · başta $(cat /proc/loadavg) $(awk -v l=$l0 'BEGIN{print (l>2)?"· GEÇERSİZ (yük > 2)":""}')" >> $OUT
+    timeout 900 node --disable-warning=ExperimentalWarning $B "$ROOT" $RUN "$PASS" "$NOW" 7 >> $OUT 2>&1; echo "çıkış $? · sonda $(cat /proc/loadavg)" >> $OUT
+  done
+done
+rm -rf /dev/shm/kilit4b1-olc/kopya
+echo "bitti $(date -u +%H:%M:%S)" >> $OUT

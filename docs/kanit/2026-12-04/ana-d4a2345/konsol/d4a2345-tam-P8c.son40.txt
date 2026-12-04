@@ -1,0 +1,40 @@
+    ok 1 - asıl dosya bozuk → ikinci kopyadan; bozuk dosya yanına alınır
+      ---
+      duration_ms: 938.331705
+      type: 'test'
+      ...
+    # Subtest: asıl dosya ve ikinci kopya bozuk → ortak veri tabanındaki kopyadan
+    ok 2 - asıl dosya ve ikinci kopya bozuk → ortak veri tabanındaki kopyadan
+      ---
+      duration_ms: 793.664171
+      type: 'test'
+      ...
+    # Subtest: üçü de yok → diskteki şirket klasörlerinden; asıl kimlik, kod ve ad yedeklerinden
+    ok 3 - üçü de yok → diskteki şirket klasörlerinden; asıl kimlik, kod ve ad yedeklerinden
+      ---
+      duration_ms: 915.827219
+      type: 'test'
+      ...
+    # Subtest: dosya hiç yoksa ve kopya varsa yeni liste yazılmaz, kopyadan kurulur
+    ok 4 - dosya hiç yoksa ve kopya varsa yeni liste yazılmaz, kopyadan kurulur
+      ---
+      duration_ms: 762.342677
+      type: 'test'
+      ...
+    1..4
+ok 437 - 2.0.21 · şirket listesi bozulursa şirketler kaybolmaz
+  ---
+  duration_ms: 3412.819445
+  type: 'suite'
+  ...
+1..437
+# tests 1998
+# suites 452
+# pass 1998
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1288695.21963
+
+[kanit] d4a2345-tam-P8c: GEÇTİ · çıkış 0 · 1998/1998 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit f4cc65f +1 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4

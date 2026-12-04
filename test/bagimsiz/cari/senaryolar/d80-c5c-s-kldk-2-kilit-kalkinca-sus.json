@@ -1,0 +1,11 @@
+{"dil": "destekofis-cari/3", "ad": "d80-c5c-s-kldk-2-kilit-kalkinca-sus", "bugun": "2027-01-15", "aciklama": "2.5.2 bakım 35 (KARARLAR.md §47 Y35-13 (b)): d79'un iadesinden SONRA kilit kaldırılır — iade artık > L_b bağı değil; küçülmenin sonradan kurulup kurulmayacağı kararda yok → cari S tanımsız (SUS). Elle tablo kc35-a/arac/uret-elle-cari.py — kâhin koşulmadan.", "dayanak": "KARARLAR.md §47 Y35-13 (b)", "adimlar": [
+{"id": "c-s", "islem": "cari_ac", "ad": "S", "isim": "Sevgi Kilit İade", "tarih": "2026-09-01"},
+{"id": "skf", "islem": "fatura", "ad": "SKF", "cari": "S", "tutar": "900", "adet": 3, "tarih": "2026-12-01"},
+{"id": "ks", "islem": "kart_ac", "ad": "KS", "cari": "S", "tutar": "600", "taksit": 3, "ilkVade": "2027-02-01", "tarih": "2026-12-02", "mevcut": true},
+{"id": "st", "islem": "tahsilat", "cari": "S", "tutar": "300", "tarih": "2026-12-10"},
+{"id": "kilit", "islem": "donem_kilitle", "tarih": "2026-12-31"},
+{"id": "skf2", "islem": "fatura", "ad": "SKF2", "cari": "S", "tutar": "300", "tarih": "2027-01-05"},
+{"id": "si", "islem": "iade", "ad": "SI", "fatura": "SKF", "adet": 1, "tarih": "2027-01-10"},
+{"id": "kilit0", "islem": "donem_kilitle", "tarih": ""},
+{"id": "k1", "islem": "kontrol", "gecikmis": true}],
+"elleBeklenen": {"adim:si:durum": "ok", "k1:cari:S:bakiye": 60000}, "elleYok": ["k1:cari:S:gecikmis", "k1:fatura:SKF2:acik"], "elleBelirsiz": [["cari S", "S-KLDK-2"]]}

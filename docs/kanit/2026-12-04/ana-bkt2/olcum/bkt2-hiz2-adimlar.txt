@@ -1,0 +1,12 @@
+23:29 H2: özel kilit bekleniyor (en çok 2400 sn) · yük 1.97 2.77 2.98
+23:40 H2: özel kilit alındı · yük 2.01 2.18 2.57 — 90 sn dinlenme
+23:41 H2 başladı (özel kilit tek sefer) · yük 0.47 1.62 2.33
+23:41 H2 hız 1 taban başladı · yük 0.47 1.62 2.33
+23:42 H2 hız 1 taban çıkış 0 · yük 0.89 1.58 2.28
+23:43 H2 hız 2 yeni başladı · yük 0.32 1.29 2.14
+23:44 H2 hız 2 yeni çıkış 0 · yük 0.91 1.31 2.10
+23:45 H2 hız 3 yeni başladı · yük 0.33 1.07 1.97
+23:45 H2 hız 3 yeni çıkış 0 · yük 0.80 1.09 1.93
+23:46 H2 hız 4 taban başladı · yük 0.29 0.89 1.81
+23:47 H2 hız 4 taban çıkış 0 · yük 0.79 0.94 1.78
+23:47 H2 BITTI

@@ -32,6 +32,8 @@ const ZINCIR = ["test/kilit3-zincir-252.test.mjs"];
 const S255K = ["test/kilit3-s255-kilit-252.test.mjs"];
 // 2.5.2 KİLİT TUR 4a: S-KLDK-1 = A.
 const K4A = ["test/kilit4a-s-kldk-1-252.test.mjs"];
+// 2.5.2 KİLİT TUR 4b-1: tek tablo testi (S-DKK4A-1 = A).
+const K4B1 = ["test/kilit4b1-tablo-252.test.mjs"];
 const MUTANTS = [
   { ad: "M1 kilit anı ölçümü kalksın (kilit duyarlı olmayan kapatıcılar sınırdan düşer)", file: Q, from: "    caps.fixed = fixedBy;\n", to: "\n", tests: T41 },
   // M2 (tur 3): sınırın satırına kartın tuttuğu kısım (held) eklendi — anlam AYNEN.
@@ -45,7 +47,8 @@ const MUTANTS = [
   { ad: "M7 Kilidi Aç reddi kalksın", file: R, from: "    if (block) throw new HttpError(409, block.metin,", to: "    if (false) throw new HttpError(409, block.metin,", tests: [...KD, ...BM] },
   { ad: "M8 geriye alma (kısmi açma) reddedilmesin", file: R, from: "    if (!previous || (target && target >= previous)) return null;", to: "    if (!previous || target) return null;", tests: KD },
   // M9 (2.5.2 kilit tur 4a): 'Ters Kaydet' adımı artık fiş grubu başına (S-KLDK-1 = A — adımlar en geç düzelttiği günden) — anlam AYNEN, yeri değişti.
-  { ad: "M9 ret iletisinde 'Ters Kaydet' adımı düşsün", file: R, from: "      steps.push(`${DEVIR_TARGETS.kuralFarki.ekran}'nde Yazılmış Düzeltme Fişleri'nden ${nos} için Ters Kaydet'i seçin", to: "      if (false) steps.push(`${DEVIR_TARGETS.kuralFarki.ekran}'nde Yazılmış Düzeltme Fişleri'nden ${nos} için Ters Kaydet'i seçin", tests: KD },
+  // (2.5.2 kilit tur 4b-1): adımlar artık yapısal planda (lockGuide plan; metin stepText'ten 1:1) — anlam AYNEN, yeri değişti.
+  { ad: "M9 ret iletisinde 'Ters Kaydet' adımı düşsün", file: R, from: "        steps.push({ tur: \"ters\", fisler:", to: "        if (false) steps.push({ tur: \"ters\", fisler:", tests: KD },
   // M10 (tur 2): 'önce Ters Kaydet' adımı iki iletinin ortak işlevinde (reverseFirst) — anlam AYNEN.
   { ad: "M10 devirin alt defter iletisinde 'önce Ters Kaydet' adımı düşsün", file: P, from: "  const reverseFirst = what => (activeVouchers.length\n", to: "  const reverseFirst = what => (false\n", tests: BM },
   // ---- TUR 2 mutantları ----
@@ -73,8 +76,19 @@ const MUTANTS = [
   { ad: "R5 iki fişte yalnız ilki (en erken tarihli) denetlensin", file: R, from: "const blocking = active.filter(", to: "const blocking = active.slice(0, 1).filter(", tests: K4A },
   { ad: "R6 iki fişte yalnız sonuncusu (en geç tarihli) denetlensin", file: R, from: "const blocking = active.filter(", to: "const blocking = active.slice(-1).filter(", tests: K4A },
   { ad: "R7 kaldırma (boş hedef) serbest kalsın", file: R, from: "    if (!previous || (target && target >= previous)) return null;", to: "    if (!previous || !target || target >= previous) return null;", tests: K4A },
-  { ad: "R8 iletide dönem yine şimdiki kilitten yazılsın", file: R, from: "kilitli dönemin (${devirDay(groups[0].day)} ve öncesi)", to: "kilitli dönemin (${devirDay(previous)} ve öncesi)", tests: K4A },
+  // R8 (2.5.2 kilit tur 4b-1): dönem günü artık görünen gruptan (min(düzelttiği gün, kilit) — BM-K4A-2) — anlam AYNEN, yeri değişti.
+  { ad: "R8 iletide dönem yine şimdiki kilitten yazılsın", file: R, from: "kilitli dönemin (${devirDay(shownGroups[0].day)} ve öncesi)", to: "kilitli dönemin (${devirDay(previous)} ve öncesi)", tests: K4A },
   { ad: "R9 adımlarda 'kilidi düzelttiği güne al' düşsün (çıkışsız)", file: R, from: "      if (lockAt > group.day) steps.push(", to: "      if (false) steps.push(", tests: K4A },
+  // ---- KİLİT TUR 4b-1 mutantları (2.5.2; S-DKK4A-1 = A — ileti / kart / ipucu tek hesaptan, kilidin şimdiki yerinden; TEK TABLO TESTİ yakalamalı) ----
+  { ad: "T1 kilit adımı koşulsuz yazılsın (ileri / aynı gün adım)", file: R, from: "        if (lockAt > group.day) steps.push({ tur: \"kilit\"", to: "        steps.push({ tur: \"kilit\"", tests: K4B1 },
+  { ad: "T2 kilit grubun gününe taşınsın (KİLİT 4a'daki DÜŞÜK-1: ileri adım)", file: R, from: "        lockAt = lockAt < group.day ? lockAt : group.day;", to: "        lockAt = group.day;", tests: K4B1 },
+  { ad: "T3 'en erken' cümlesi kilitten ileride / aynı günde de yazılsın (BM-K4A-2)", file: R, from: "const earliest = latest && latest < previous ? latest : \"\";", to: "const earliest = latest;", tests: K4B1 },
+  { ad: "T4 ipucu öteki etkin fişi saymasın (DÜŞÜK-2)", file: R, from: "const blockers = rows.filter(other => other.duzelttigiGun > row.duzelttigiGun);", to: "const blockers = [];", tests: K4B1 },
+  { ad: "T5 fiş sırası tersine (en erken düzelttiği günden başlasın)", file: R, from: "[...new Set(list.map(row => row.duzelttigiGun))].sort().reverse()", to: "[...new Set(list.map(row => row.duzelttigiGun))].sort()", tests: K4B1 },
+  { ad: "T6 sınır: kilit adımı kilit fişin gününde de yazılsın (> yerine ≥)", file: R, from: "if (lockAt > group.day) steps.push({ tur: \"kilit\"", to: "if (lockAt >= group.day) steps.push({ tur: \"kilit\"", tests: K4B1 },
+  { ad: "T7 sınır: 'en erken' kilit gününe eşitken de yazılsın (< yerine ≤)", file: R, from: "latest && latest < previous ? latest", to: "latest && latest <= previous ? latest", tests: K4B1 },
+  { ad: "T8 sınır: kilit fişin tarihindeyken Ters Kaydet serbest sayılsın (> yerine ≥)", file: R, from: "row.tarih > previous) return { serbest: true };", to: "row.tarih >= previous) return { serbest: true };", tests: K4B1 },
+  { ad: "T9 dönem günü kilit fişin gününden önceyken de düzelttiği gün (BM-K4A-2)", file: R, from: "const shownDay = day => (day < previous ? day : previous);", to: "const shownDay = day => day;", tests: K4B1 },
 ];
 
 // 2.5.2 (TEST BÖLME — kullanıcı 02.12: 30 dakikayı aşacak koşu parçalara bölünür): --secim M1,N5,P1 yalnız adı bu öneklerle başlayan mutantları koşar (parçalar birlikte tam koşunun yerini tutar).

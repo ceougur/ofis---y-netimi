@@ -1,0 +1,48 @@
+#!/bin/bash
+# 2.5.2 ana oturum — D4a TUR 2 HIZ KABUL ÖLÇÜMÜ (ders 47, 52, 53 (a): DEĞİŞEN her yol, önce / sonra aynı veri kopyasıyla). ÖNCE = /dev/shm/sa-f (kodu çalışma dalı 2bf6bdbd6 ile birebir —
+# docs dışı fark 0), SONRA = /dev/shm/sa-d4a2 (601615818 = t252-f-sinama2 + t252-d4a2-uc sınama birleşimi). TEK özel kilit (flock -x); kilit alınınca 90 sn dinlenme, yük > 2 ise TEK seferlik
+# 120 sn daha (döngü yok — ders 50); her satırın başında yük; başta yük > 2 olan satır GEÇERSİZ. Sıra etkisine karşı ABBA (önce, sonra, sonra, önce). Veri: temiz 100 bin (OKUNUR, yazılmaz), her koşu
+# TAZE kopya (/dev/shm). Parola ortamdan (olc-kart.mjs'ten okunur; dosyaya / depoya yazılmaz). Ajanın betikleri (scratchpad/d4a2d/olc-hiz.mjs) yalnız okunur.
+# Kullanım: bash kosd-hiz.sh [HA HB HC]   HA okuma UTC ABBA · HB devir 001 UTC ABBA · HC okuma İstanbul (önce, sonra)
+SP=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+D=$SP/k252-d4a2
+O=$D/hiz
+ONCE=/dev/shm/sa-f
+SONRA=/dev/shm/sa-d4a2
+SRC=$SP/ana-kabul/temiz-100k
+K=/dev/shm/d4a2r-olc
+mkdir -p $O /dev/shm/d4a2r-tmp
+[ $# -eq 0 ] && set -- HA HB HC
+OLCUM_PAROLA=$(python3 -I -c "import re,sys;print(re.search(r'const PASS = \"([^\"]+)\"', open(sys.argv[1]).read()).group(1))" $SP/ana-kabul/betik/olc-kart.mjs) || { echo "parola okunamadı" >> $O/ADIMLAR.txt; exit 1; }
+export OLCUM_PAROLA HUKUK_LICENSE_URL=http://127.0.0.1:9 TMPDIR=/dev/shm/d4a2r-tmp
+echo "$(date -u +%H:%M:%S) kilit bekleniyor (özel) · yük $(cat /proc/loadavg)" >> $O/ADIMLAR.txt
+exec 9>$SP/olcum.lock
+flock -x -w 5400 9 || { echo "$(date -u +%H:%M:%S) özel kilit 5400 sn içinde alınamadı" >> $O/ADIMLAR.txt; exit 1; }
+echo "$(date -u +%H:%M:%S) özel kilit alındı · yük $(cat /proc/loadavg) — 90 sn dinlenme" >> $O/ADIMLAR.txt
+sleep 90
+if awk '{exit !($1 > 2.0)}' /proc/loadavg; then echo "$(date -u +%H:%M:%S) yük > 2 ($(cat /proc/loadavg)) — tek seferlik 120 sn" >> $O/ADIMLAR.txt; sleep 120; fi
+yuk() { echo "yük $(cut -d' ' -f1-3 /proc/loadavg)$(awk '{if ($1 > 2.0) print " · GEÇERSİZ (yük > 2)"}' /proc/loadavg)"; }
+taze() { rm -rf "$K" && mkdir -p "$K" && cp -a "$1" "$K/v" || { echo "$(date -u +%H:%M:%S) kopya kurulamadı ($1)" >> $O/ADIMLAR.txt; exit 1; }; sync; }
+kok() { if [ $1 = once ]; then echo $ONCE; else echo $SONRA; fi; }
+for h in "$@"; do
+  echo "$(date -u +%H:%M:%S) $h başladı · $(yuk)" >> $O/ADIMLAR.txt
+  case $h in
+  HA|HC)
+    if [ $h = HA ]; then TZV=UTC; SIRA="once sonra sonra once"; else TZV=Europe/Istanbul; SIRA="once sonra"; fi
+    for yan in $SIRA; do
+      R=$(kok $yan); taze $SRC
+      echo "=== $yan ($(git -C $R rev-parse --short HEAD)) · TZ $TZV · $(date -u +%H:%M:%S) · $(yuk)" >> $O/$h-okuma.txt
+      TZ=$TZV timeout -k 5 900 node --disable-warning=ExperimentalWarning $SP/d4a2d/olc-hiz.mjs $R $K/v 3 >> $O/$h-okuma.txt 2>&1; echo "çıkış $?" >> $O/$h-okuma.txt
+    done ;;
+  HB)
+    n=0
+    for yan in once sonra sonra once; do
+      n=$((n+1)); R=$(kok $yan); taze $SRC/data
+      echo "=== devir 001 · $yan ($(git -C $R rev-parse --short HEAD)) · UTC · $(date -u +%H:%M:%S) · $(yuk)" >> $O/HB-devir.txt
+      ( cd $R && TZ=UTC timeout -k 5 1200 node --disable-warning=ExperimentalWarning test/devir-d4b2-hiz-olcum.mjs $K/v 2025-12-31 2026-10-10 001 > $O/HB-devir-$n-$yan.json 2> $O/HB-devir-$n-$yan.log ); echo "çıkış $?" >> $O/HB-devir.txt
+    done ;;
+  esac
+  echo "$(date -u +%H:%M:%S) $h bitti · $(yuk)" >> $O/ADIMLAR.txt
+done
+rm -rf "$K"
+echo "$(date -u +%H:%M:%S) BİTTİ $*" >> $O/ADIMLAR.txt

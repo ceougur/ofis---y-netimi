@@ -1,0 +1,37 @@
+d4a2-yeni-UTC çıkış 0 # tests 53 # pass 53 # fail 0 # cancelled 0 # skipped 0 
+d4a2-yeni-Europe-Istanbul çıkış 0 # tests 53 # pass 53 # fail 0 # cancelled 0 # skipped 0 
+d4a2-eski-UTC çıkış 1 # tests 27 # pass 6 # fail 21 # cancelled 0 # skipped 0 
+d4a2-eski-Europe-Istanbul çıkış 1 # tests 27 # pass 5 # fail 22 # cancelled 0 # skipped 0 
+06:32 PARÇA P8a başladı · yük 2.63 2.02 1.56
+06:32 PARÇA KC başladı · yük 2.63 2.02 1.56
+06:45 d4a2-kahin-cari-UTC çıkış 0 · [kanit] d4a2-kahin-cari-UTC: GEÇTİ · çıkış 0 · 29333/29333 geçti, 0 başarısız, 0 iptal, 0 atlanan
+06:45 d4a2-kahin-defter-UTC çıkış 0 · [kanit] d4a2-kahin-defter-UTC: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan
+06:45 PARÇA KC bitti
+06:45 PARÇA S1 başladı · yük 2.80 2.64 2.22
+06:45 d4a2-surucu-S1 çıkış 0 · [kanit] d4a2-surucu-S1: GEÇTİ (4 atlanan/todo) · çıkış 0 · 2496/2500 geçti, 0 başarısız, 0 iptal, 4 atlanan
+06:45 PARÇA S1 bitti
+06:45 PARÇA S2 başladı · yük 3.38 2.80 2.29
+06:46 d4a2-surucu-S2 çıkış 1 · [kanit] d4a2-surucu-S2: BAŞARISIZ (çıkış 1; 50 başarısız, 0 iptal) · çıkış 1 · 1802/1856 geçti, 50 başarısız, 0 iptal, 4 atlanan
+06:46 PARÇA S2 bitti
+06:46 BITTI KC S1 S2
+06:46 PARÇA S3 başladı · yük 2.90 2.86 2.34
+06:47 d4a2-surucu-S3 çıkış 1 · [kanit] d4a2-surucu-S3: BAŞARISIZ (çıkış 1; 78 başarısız, 0 iptal) · çıkış 1 · 2056/2140 geçti, 78 başarısız, 0 iptal, 6 atlanan
+06:47 PARÇA S3 bitti
+06:47 YÜK YÜKSEK (4.22 3.16 2.47) — ERTELENDİ: S4 M1 M2
+06:47 d4a2-tam-P8a çıkış 1 · [kanit] d4a2-tam-P8a: BAŞARISIZ (çıkış 1; 5 başarısız, 0 iptal) · çıkış 1 · 1807/1812 geçti, 5 başarısız, 0 iptal, 0 atlanan
+06:47 PARÇA P8a bitti
+06:47 YÜK YÜKSEK (4.20 3.19 2.48) — ERTELENDİ: P8b P8c P8d
+06:49 PARÇA P8b başladı · yük 1.22 2.48 2.30
+07:13 d4a2-tam-P8b çıkış 1 · [kanit] d4a2-tam-P8b: BAŞARISIZ (çıkış 1; 3 başarısız, 0 iptal) · çıkış 1 · 1597/1600 geçti, 3 başarısız, 0 iptal, 0 atlanan
+07:13 PARÇA P8b bitti
+07:13 YÜK YÜKSEK (6.06 5.75 5.01) — ERTELENDİ: P8c P8d S4
+07:53 PARÇA P8c başladı · yük 1.56 1.38 1.38
+08:18 d4a2-tam-P8c çıkış 0 · [kanit] d4a2-tam-P8c: GEÇTİ · çıkış 0 · 1845/1845 geçti, 0 başarısız, 0 iptal, 0 atlanan
+08:18 PARÇA P8c bitti
+08:18 PARÇA P8d başladı · yük 3.66 4.03 3.89
+08:34 d4a2-tam-P8d çıkış 0 · [kanit] d4a2-tam-P8d: GEÇTİ · çıkış 0 · 1591/1591 geçti, 0 başarısız, 0 iptal, 0 atlanan
+08:34 PARÇA P8d bitti
+08:34 PARÇA S4 başladı · yük 2.00 2.18 2.96
+08:34 d4a2-surucu-S4 çıkış 0 · [kanit] d4a2-surucu-S4: GEÇTİ (8 atlanan/todo) · çıkış 0 · 2474/2482 geçti, 0 başarısız, 0 iptal, 8 atlanan
+08:34 PARÇA S4 bitti
+08:34 BITTI P8c P8d S4

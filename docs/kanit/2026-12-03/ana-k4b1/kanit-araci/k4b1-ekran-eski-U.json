@@ -1,0 +1,108 @@
+{
+  "ad": "k4b1-ekran-eski-U",
+  "komut": "env DEPO=/dev/shm/k4b1-eski CIKTI=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-k4b1/ekran-eski-U node test/e2e/senaryo-kilit4b1-252.mjs",
+  "commit": "273454fe47e7724836792df83b3202d106cf7ab0",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T17:05:30.946Z",
+  "sure_sn": 79.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 43,
+    "gecen": 28,
+    "basarisiz": 15,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 15 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "Fiş 2026-000001: ekrandaki ipucu sunucunun alanı (istemci hesabı yok)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Fiş 2025-000001: ekrandaki ipucu sunucunun alanı (istemci hesabı yok)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "F2 ipucu: önce Fiş 2026-000001 ters kaydedilmeli",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "F2 ipucunun ilk kilit günü 31.12.2025 (ekrandan: 2025-10-31)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Kilitle 2025-10-31 KABUL — bildirim: Fiş 2026-000001 (01.01.2026, 22.300,00 TL) numaralı Kural Farkı Düzeltme Fişi kilitli dönemin (31.12.2025 ve öncesi) Kural Değişikliği Farkını düzeltiyor. Kilit 31.10.2025 gününe alınırsa fişin düzelt",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "veri tabanı: kilit 2026-03-31",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Fiş 2026-000001: Ters Kaydet etkin",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "beklenmeyen hata: locator.click: Timeout 30000ms exceeded.",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "beklenmeyen hata: page.click: Timeout 30000ms exceeded.",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "dönem şimdiki kilitle anlatılır",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "'en erken' cümlesi yok (31.12.2025 şimdiki kilitten ileride)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "daha geriye alınamaz cümlesi",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "kilidi ileri aldıran adım yok",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "ileri kilit adımı ve 'en erken 31.12.2025' yok (DÜŞÜK-1)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "adımlar: F1 Ters Kaydet → F2 Ters Kaydet → 30.09.2025",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-k4b1/kanit/2026-12-03/k4b1-ekran-eski-U.log",
+  "klasor": "/dev/shm/k4b1-yeni",
+  "ham_cikti_sha256": "a3964bd93417c0189613d2e6f2b54eb1738659409d0b6f814a4886ae84b7a334",
+  "ham_cikti_bayt": 15918
+}
