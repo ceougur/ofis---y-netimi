@@ -1,0 +1,100 @@
+TAP version 13
+# (node:8765) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: kapı süzgeci — sorgu planı veriyle büyümez (EXPLAIN QUERY PLAN)
+    # Subtest: günlük işlerin hiçbirinde büyük tablo baştan sona dolaşılmaz
+    not ok 1 - günlük işlerin hiçbirinde büyük tablo baştan sona dolaşılmaz
+      ---
+      duration_ms: 90.209935
+      type: 'test'
+      location: '/dev/shm/d4a4-eski/mut/test/banka-210-kapi-plan.test.mjs:167:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        cari havale tahsilatı: süzgeç yolunda tam tarama
+        + actual - expected
+        
+        + [
+        +   {
+        +     scans: [
+        +       'SCAN e'
+        +     ],
+        +     sql: "SELECT e.id FROM account_entries e WHERE +e.devir_run <> ''"
+        +   }
+        + ]
+        - []
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+        0:
+          sql: "SELECT e.id FROM account_entries e WHERE +e.devir_run <> ''"
+          scans:
+            0: 'SCAN e'
+      operator: 'deepStrictEqual'
+      stack: |-
+        check (file:///dev/shm/d4a4-eski/mut/test/banka-210-kapi-plan.test.mjs:161:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///dev/shm/d4a4-eski/mut/test/banka-210-kapi-plan.test.mjs:171:14)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: banka hesabı yazımları da süzgeç yolunda ve büyük tablo dolaşılmadan
+    not ok 2 - banka hesabı yazımları da süzgeç yolunda ve büyük tablo dolaşılmadan
+      ---
+      duration_ms: 133.289957
+      type: 'test'
+      location: '/dev/shm/d4a4-eski/mut/test/banka-210-kapi-plan.test.mjs:201:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        sihirbaz: 409 {"ok":false,"error":"Aktarılacak eski hareket yok: açılıştan önceki Hesabı Atanmamış bakiye sıfır ve açılıştan sonra bağlanacak havale hareketi yok.","code":"bank-setup-empty","future":0,"futureFirst":""}
+        
+        409 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 409
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///dev/shm/d4a4-eski/mut/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async file:///dev/shm/d4a4-eski/mut/test/banka-210-kapi-plan.test.mjs:216:13
+        async check (file:///dev/shm/d4a4-eski/mut/test/banka-210-kapi-plan.test.mjs:155:5)
+        async TestContext.<anonymous> (file:///dev/shm/d4a4-eski/mut/test/banka-210-kapi-plan.test.mjs:215:14)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Banka Fişi yazımları da süzgeç yolunda ve büyük tablo dolaşılmadan
+    ok 3 - Banka Fişi yazımları da süzgeç yolunda ve büyük tablo dolaşılmadan
+      ---
+      duration_ms: 414.410862
+      type: 'test'
+      ...
+    # Subtest: Bankaya Tahsile Ver yazımları da süzgeç yolunda ve büyük tablo dolaşılmadan
+    ok 4 - Bankaya Tahsile Ver yazımları da süzgeç yolunda ve büyük tablo dolaşılmadan
+      ---
+      duration_ms: 301.025472
+      type: 'test'
+      ...
+    1..4
+not ok 1 - kapı süzgeci — sorgu planı veriyle büyümez (EXPLAIN QUERY PLAN)
+  ---
+  duration_ms: 1724.85663
+  type: 'suite'
+  location: '/dev/shm/d4a4-eski/mut/test/banka-210-kapi-plan.test.mjs:138:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 4
+# suites 1
+# pass 2
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2344.257296

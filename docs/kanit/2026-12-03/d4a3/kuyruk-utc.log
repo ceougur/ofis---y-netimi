@@ -1,0 +1,82 @@
+TAP version 13
+# (node:12801) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 3 — ön geçiş saf işlevi: devir izi olmayan girdi AYNEN döner (devirsiz dosyada kuyruk değişmez)
+    # Subtest: devir izi yok → aynı nesne; netleşme + kart → net pay toplamı korur
+    ok 1 - devir izi yok → aynı nesne; netleşme + kart → net pay toplamı korur
+      ---
+      duration_ms: 2.534693
+      type: 'test'
+      ...
+    1..1
+ok 1 - D4a TUR 3 — ön geçiş saf işlevi: devir izi olmayan girdi AYNEN döner (devirsiz dosyada kuyruk değişmez)
+  ---
+  duration_ms: 3.271166
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 3 — İş 0 / §15.1 / §15.2: kartlı cariler, gruplar (Cari Listesi, Grup Özeti, Geciken Taksit, taksitler, takvim) devirli = devirsiz
+    # Subtest: kuru koşunun BÜTÜN değişmezleri yeşil ('bekleyen' sınıfı dahil) ve takas geçti
+    ok 1 - kuru koşunun BÜTÜN değişmezleri yeşil ('bekleyen' sınıfı dahil) ve takas geçti
+      ---
+      duration_ms: 0.421232
+      type: 'test'
+      ...
+    # Subtest: sayılar (İş 0 tablosu, d4a3-tasarim §0): devirsiz 2.990 / 2.490 / 1.390 / 4 — devirli AYNI
+    ok 2 - sayılar (İş 0 tablosu, d4a3-tasarim §0): devirsiz 2.990 / 2.490 / 1.390 / 4 — devirli AYNI
+      ---
+      duration_ms: 79.287584
+      type: 'test'
+      ...
+    1..2
+ok 2 - D4a TUR 3 — İş 0 / §15.1 / §15.2: kartlı cariler, gruplar (Cari Listesi, Grup Özeti, Geciken Taksit, taksitler, takvim) devirli = devirsiz
+  ---
+  duration_ms: 3824.906989
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 3 — §7 B2–B6: sıra, bağsız tahsilat kartı kapatmış, alacaklı cari, K'de kapanmış kart, aynı vadeli iki kalem
+    # Subtest: kuru koşunun BÜTÜN değişmezleri yeşil ve takas geçti
+    ok 1 - kuru koşunun BÜTÜN değişmezleri yeşil ve takas geçti
+      ---
+      duration_ms: 0.672071
+      type: 'test'
+      ...
+    # Subtest: devirli = devirsiz (her cari, her kart, takvim)
+    ok 2 - devirli = devirsiz (her cari, her kart, takvim)
+      ---
+      duration_ms: 66.377433
+      type: 'test'
+      ...
+    1..2
+ok 3 - D4a TUR 3 — §7 B2–B6: sıra, bağsız tahsilat kartı kapatmış, alacaklı cari, K'de kapanmış kart, aynı vadeli iki kalem
+  ---
+  duration_ms: 3522.382747
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 3 — §7 B7 / B8: Ocak'ta eski faturaya Kapatılacak Fatura, kapanmış faturaya bağ, iki tarafı ≤K mahsup, yeni yıl faturasıyla mahsup (BM-T2-1 = (b), BM-T4-1)
+    # Subtest: kuru koşunun tek kırmızısı mutabakat-yeni-yil › invoice:offset (bağ 1 + mahsup 2 — sınır dışı, BİLİNEN); öbür bütün değişmezler yeşil
+    ok 1 - kuru koşunun tek kırmızısı mutabakat-yeni-yil › invoice:offset (bağ 1 + mahsup 2 — sınır dışı, BİLİNEN); öbür bütün değişmezler yeşil
+      ---
+      duration_ms: 0.79443
+      type: 'test'
+      ...
+    # Subtest: devirli = devirsiz (cariler, takvim) ve yeni yıl faturası FB3'ün durumu / kalanı aynı
+    ok 2 - devirli = devirsiz (cariler, takvim) ve yeni yıl faturası FB3'ün durumu / kalanı aynı
+      ---
+      duration_ms: 59.804584
+      type: 'test'
+      ...
+    1..2
+ok 4 - D4a TUR 3 — §7 B7 / B8: Ocak'ta eski faturaya Kapatılacak Fatura, kapanmış faturaya bağ, iki tarafı ≤K mahsup, yeni yıl faturasıyla mahsup (BM-T2-1 = (b), BM-T4-1)
+  ---
+  duration_ms: 3274.212109
+  type: 'suite'
+  ...
+1..4
+# tests 7
+# suites 4
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11090.451745

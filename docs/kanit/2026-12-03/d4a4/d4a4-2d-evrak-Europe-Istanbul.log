@@ -1,0 +1,49 @@
+TAP version 13
+# (node:7938) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 4 — 2d: K'de açık evrağın K ve öncesinde kapanmış tahsil kaydı yeni yıla taşınmaz
+    # Subtest: ön koşul: devirsiz dosyada Mutabakat'ın tahsil kaydı denetimi yeşil (veri tutarlı)
+    ok 1 - ön koşul: devirsiz dosyada Mutabakat'ın tahsil kaydı denetimi yeşil (veri tutarlı)
+      ---
+      duration_ms: 22.487623
+      type: 'test'
+      ...
+    # Subtest: kuru koşunun bütün değişmezleri yeşil (tabanda: mutabakat-yeni-yil › cheque:collections — withdrawn kayıtlar)
+    ok 2 - kuru koşunun bütün değişmezleri yeşil (tabanda: mutabakat-yeni-yil › cheque:collections — withdrawn kayıtlar)
+      ---
+      duration_ms: 1.329102
+      type: 'test'
+      ...
+    # Subtest: takas ölçüm kancası OLMADAN geçer
+    ok 3 - takas ölçüm kancası OLMADAN geçer
+      ---
+      duration_ms: 0.129428
+      type: 'test'
+      ...
+    # Subtest: yeni yılda: ≤K kapanmış tahsil kaydı YOK, K sonrası kayıt AYNEN; Mutabakat'ın tahsil kaydı denetimi yeşil; evrak durumları devirli = devirsiz
+    ok 4 - yeni yılda: ≤K kapanmış tahsil kaydı YOK, K sonrası kayıt AYNEN; Mutabakat'ın tahsil kaydı denetimi yeşil; evrak durumları devirli = devirsiz
+      ---
+      duration_ms: 22.740545
+      type: 'test'
+      ...
+    # Subtest: yeni yılda G1 yeniden bankaya tahsile verilip tahsil edilir; denetim yeşil kalır
+    ok 5 - yeni yılda G1 yeniden bankaya tahsile verilip tahsil edilir; denetim yeşil kalır
+      ---
+      duration_ms: 47.931922
+      type: 'test'
+      ...
+    1..5
+ok 1 - D4a TUR 4 — 2d: K'de açık evrağın K ve öncesinde kapanmış tahsil kaydı yeni yıla taşınmaz
+  ---
+  duration_ms: 3778.47016
+  type: 'suite'
+  ...
+1..1
+# tests 5
+# suites 1
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4230.04821

@@ -1,0 +1,14 @@
+"""Hız + devirsiz eşdeğerlik özeti: python3 -I hiz-ozet.py <hiz klasörü> <TZA>"""
+import json, sys, os
+O, TZA = sys.argv[1], sys.argv[2]
+for tur in ["devirsiz", "devirli"]:
+    e = json.load(open(os.path.join(O, f"{tur}-eski-{TZA}.json")))
+    y = json.load(open(os.path.join(O, f"{tur}-yeni-{TZA}.json")))
+    print(f"## {tur} · {TZA} · yük eski {e.get('load')} · yeni {y.get('load')}")
+    print("| Yol | eski sha | yeni sha | aynı | eski sıcak medyan ms | yeni sıcak medyan ms | eski / yeni olay döngüsü en çok ms |")
+    for yol, a in e["yollar"].items():
+        b = y["yollar"].get(yol, {})
+        print(f"| {yol} | {a.get('sha')} | {b.get('sha')} | {'EVET' if a.get('sha') == b.get('sha') else 'HAYIR'} | {a.get('sicakMedyan')} | {b.get('sicakMedyan')} | {a.get('donguEnCokMs')} / {b.get('donguEnCokMs')} |")
+for kod in ["eski", "yeni"]:
+    k = json.load(open(os.path.join(O, f"kuru-{kod}-{TZA}.json")))
+    print(f"kuru {kod}: ön izleme {k.get('previewMs')} ms · kuru koşu {k.get('dryMs')} ms · yük {k.get('load')} · kırmızı {[r['kod'] for r in k.get('dryDegismezler', []) if not r.get('ok')]}")

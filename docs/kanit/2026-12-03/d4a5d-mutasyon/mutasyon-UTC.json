@@ -1,0 +1,431 @@
+{
+ "tz": "UTC",
+ "sonuc": [
+  {
+   "mutant": "M01",
+   "ad": "2a açılış yazılmaz",
+   "dosya": "server/lib/devir/apply.mjs",
+   "testler": [
+    "test/devir-d4a5-atanmamis.test.mjs"
+   ],
+   "cikis": 1,
+   "tests": 7,
+   "pass": 1,
+   "fail": 6,
+   "cancelled": 0,
+   "olduruldu": true,
+   "kirmizi": [
+    "kuru koşunun bütün değişmezleri yeşil (tabanda: devirli-devirsiz 102.00 / 108.00 farkı)",
+    "takas başlatma reddedilmez (tabanda 409 'atanmamis-banka') ve ölçüm kancası OLMADAN biter",
+    "yeni yılda: açılış Banka Fişi K+1, hesabı atanmamış alt hesaplara, karşı 500 rolü (defterde 519), devir izli",
+    "devirli = devirsiz: Alt Hesap Mizanı 102.00 / 108.00, mizan, Hesabı Atanmamış toplamları, Banka Genel Bakış; Mutabakat yeşil",
+    "Ocak'ta hesapsız havale: iki dosyada aynı artış; Mutabakat yeşil",
+    "Ocak'ta yeni banka hesabı (açılış 05.01.2027) + Kurulum Sihirbazı (Devir Kapanışı): iki dosyada aynı kapanış tutarı ve aynı sonuç"
+   ],
+   "sn": 3.7
+  },
+  {
+   "mutant": "M02",
+   "ad": "2a takas reddi geri",
+   "dosya": "server/routes/devir.mjs",
+   "testler": [
+    "test/devir-d4a5-atanmamis.test.mjs",
+    "test/devir-d4b2-takas.test.mjs"
+   ],
+   "cikis": 1,
+   "tests": 13,
+   "pass": 7,
+   "fail": 6,
+   "cancelled": 0,
+   "olduruldu": true,
+   "kirmizi": [
+    "takas başlatma reddedilmez (tabanda 409 'atanmamis-banka') ve ölçüm kancası OLMADAN biter",
+    "yeni yılda: açılış Banka Fişi K+1, hesabı atanmamış alt hesaplara, karşı 500 rolü (defterde 519), devir izli",
+    "devirli = devirsiz: Alt Hesap Mizanı 102.00 / 108.00, mizan, Hesabı Atanmamış toplamları, Banka Genel Bakış; Mutabakat yeşil",
+    "Ocak'ta hesapsız havale: iki dosyada aynı artış; Mutabakat yeşil",
+    "Ocak'ta yeni banka hesabı (açılış 05.01.2027) + Kurulum Sihirbazı (Devir Kapanışı): iki dosyada aynı kapanış tutarı ve aynı sonuç",
+    "başlatma: hesabı atanmamış 102.00 bakiyesi takası DURDURMAZ (S-D4B2-1 = A); 001'de bekleyen geri yükleme — 409, dört alan, yedek alınmaz, bakım açılmaz"
+   ],
+   "sn": 14.1
+  },
+  {
+   "mutant": "M03",
+   "ad": "2b açık tutar devirden okunmaz",
+   "dosya": "server/lib/doubtful-gl.mjs",
+   "testler": [
+    "test/devir-d4a5-supheli.test.mjs"
+   ],
+   "cikis": 1,
+   "tests": 22,
+   "pass": 4,
+   "fail": 18,
+   "cancelled": 0,
+   "olduruldu": true,
+   "kirmizi": [
+    "kuru koşunun bütün değişmezleri yeşil (tabanda: yeni-k-oncesi-madde, 128 / 129 bekleyen farkı)",
+    "takas başlatılır ve ölçüm kancası OLMADAN biter",
+    "yeni yılda: ≤K kapanmış kayıt budandı; açık kayıtlar devir izli, açık tutar / karşılık K'deki; carinin şüpheli satırı K+1 açılış",
+    "devirli = devirsiz (devirden hemen sonra): mizan 100 / 120 / 128 / 129, carinin kartı, kuyruk, şüpheli listesi; Mutabakat yeşil",
+    "Ocak'ta tahsilat: iki dosyada aynı mizan (6xx hareketi dahil), kart, kuyruk, liste; Mutabakat yeşil",
+    "Ocak'ta ek-karsilik: iki dosyada aynı mizan (6xx hareketi dahil), kart, kuyruk, liste; Mutabakat yeşil"
+   ],
+   "sn": 7.4
+  },
+  {
+   "mutant": "M04",
+   "ad": "2b Al ≤K tarihinde",
+   "dosya": "server/lib/doubtful-gl.mjs",
+   "testler": [
+    "test/devir-d4a5-supheli.test.mjs"
+   ],
+   "cikis": 0,
+   "tests": 22,
+   "pass": 22,
+   "fail": 0,
+   "cancelled": 0,
+   "olduruldu": false,
+   "kirmizi": [],
+   "sn": 8.9
+  },
+  {
+   "mutant": "M05",
+   "ad": "2b devir alacağı tahsilat sayılır (JS)",
+   "dosya": "server/lib/doubtful-gl.mjs",
+   "testler": [
+    "test/devir-d4a5-supheli.test.mjs"
+   ],
+   "cikis": 1,
+   "tests": 22,
+   "pass": 13,
+   "fail": 9,
+   "cancelled": 0,
+   "olduruldu": true,
+   "kirmizi": [
+    "kuru koşunun bütün değişmezleri yeşil (tabanda: yeni-k-oncesi-madde, 128 / 129 bekleyen farkı)",
+    "takas başlatılır ve ölçüm kancası OLMADAN biter",
+    "yeni yılda: ≤K kapanmış kayıt budandı; açık kayıtlar devir izli, açık tutar / karşılık K'deki; carinin şüpheli satırı K+1 açılış",
+    "devirli = devirsiz (devirden hemen sonra): mizan 100 / 120 / 128 / 129, carinin kartı, kuyruk, şüpheli listesi; Mutabakat yeşil",
+    "Ocak'ta tahsilat: iki dosyada aynı mizan (6xx hareketi dahil), kart, kuyruk, liste; Mutabakat yeşil",
+    "Ocak'ta ek-karsilik: iki dosyada aynı mizan (6xx hareketi dahil), kart, kuyruk, liste; Mutabakat yeşil"
+   ],
+   "sn": 7.9
+  },
+  {
+   "mutant": "M06a",
+   "ad": "2b ≤K karşılık ayırıcıda sayılır",
+   "dosya": "server/lib/doubtful-gl.mjs",
+   "testler": [
+    "test/devir-d4a5-supheli.test.mjs"
+   ],
+   "cikis": 1,
+   "tests": 22,
+   "pass": 4,
+   "fail": 18,
+   "cancelled": 0,
+   "olduruldu": true,
+   "kirmizi": [
+    "kuru koşunun bütün değişmezleri yeşil (tabanda: yeni-k-oncesi-madde, 128 / 129 bekleyen farkı)",
+    "takas başlatılır ve ölçüm kancası OLMADAN biter",
+    "yeni yılda: ≤K kapanmış kayıt budandı; açık kayıtlar devir izli, açık tutar / karşılık K'deki; carinin şüpheli satırı K+1 açılış",
+    "devirli = devirsiz (devirden hemen sonra): mizan 100 / 120 / 128 / 129, carinin kartı, kuyruk, şüpheli listesi; Mutabakat yeşil",
+    "Ocak'ta tahsilat: iki dosyada aynı mizan (6xx hareketi dahil), kart, kuyruk, liste; Mutabakat yeşil",
+    "Ocak'ta ek-karsilik: iki dosyada aynı mizan (6xx hareketi dahil), kart, kuyruk, liste; Mutabakat yeşil"
+   ],
+   "sn": 6.8
+  },
+  {
+   "mutant": "M06b",
+   "ad": "2b ≤K karşılık maddesi yevmiyede üretilir",
+   "dosya": "server/lib/doubtful-gl.mjs",
+   "testler": [
+    "test/devir-d4a5-supheli.test.mjs"
+   ],
+   "cikis": 1,
+   "tests": 22,
+   "pass": 4,
+   "fail": 18,
+   "cancelled": 0,
+   "olduruldu": true,
+   "kirmizi": [
+    "kuru koşunun bütün değişmezleri yeşil (tabanda: yeni-k-oncesi-madde, 128 / 129 bekleyen farkı)",
+    "takas başlatılır ve ölçüm kancası OLMADAN biter",
+    "yeni yılda: ≤K kapanmış kayıt budandı; açık kayıtlar devir izli, açık tutar / karşılık K'deki; carinin şüpheli satırı K+1 açılış",
+    "devirli = devirsiz (devirden hemen sonra): mizan 100 / 120 / 128 / 129, carinin kartı, kuyruk, şüpheli listesi; Mutabakat yeşil",
+    "Ocak'ta tahsilat: iki dosyada aynı mizan (6xx hareketi dahil), kart, kuyruk, liste; Mutabakat yeşil",
+    "Ocak'ta ek-karsilik: iki dosyada aynı mizan (6xx hareketi dahil), kart, kuyruk, liste; Mutabakat yeşil"
+   ],
+   "sn": 7.5
+  },
+  {
+   "mutant": "M07",
+   "ad": "2b karşılık açılışı yazılmaz",
+   "dosya": "server/lib/doubtful-gl.mjs",
+   "testler": [
+    "test/devir-d4a5-supheli.test.mjs"
+   ],
+   "cikis": 1,
+   "tests": 22,
+   "pass": 4,
+   "fail": 18,
+   "cancelled": 0,
+   "olduruldu": true,
+   "kirmizi": [
+    "kuru koşunun bütün değişmezleri yeşil (tabanda: yeni-k-oncesi-madde, 128 / 129 bekleyen farkı)",
+    "takas başlatılır ve ölçüm kancası OLMADAN biter",
+    "yeni yılda: ≤K kapanmış kayıt budandı; açık kayıtlar devir izli, açık tutar / karşılık K'deki; carinin şüpheli satırı K+1 açılış",
+    "devirli = devirsiz (devirden hemen sonra): mizan 100 / 120 / 128 / 129, carinin kartı, kuyruk, şüpheli listesi; Mutabakat yeşil",
+    "Ocak'ta tahsilat: iki dosyada aynı mizan (6xx hareketi dahil), kart, kuyruk, liste; Mutabakat yeşil",
+    "Ocak'ta ek-karsilik: iki dosyada aynı mizan (6xx hareketi dahil), kart, kuyruk, liste; Mutabakat yeşil"
+   ],
+   "sn": 6.5
+  },
+  {
+   "mutant": "M08",
+   "ad": "2b devir alacağı tahsilat sayılır (SQL)",
+   "dosya": "server/lib/bank/doubtful.mjs",
+   "testler": [
+    "test/devir-d4a5-supheli.test.mjs"
+   ],
+   "cikis": 0,
+   "tests": 22,
+   "pass": 22,
+   "fail": 0,
+   "cancelled": 0,
+   "olduruldu": false,
+   "kirmizi": [],
+   "sn": 8.4
+  },
+  {
+   "mutant": "M09",
+   "ad": "2b ≤K başlık denetimi arşive bırakılmaz",
+   "dosya": "server/lib/bank/doubtful.mjs",
+   "testler": [
+    "test/devir-d4a5-supheli.test.mjs"
+   ],
+   "cikis": 1,
+   "tests": 22,
+   "pass": 4,
+   "fail": 18,
+   "cancelled": 0,
+   "olduruldu": true,
+   "kirmizi": [
+    "kuru koşunun bütün değişmezleri yeşil (tabanda: yeni-k-oncesi-madde, 128 / 129 bekleyen farkı)",
+    "takas başlatılır ve ölçüm kancası OLMADAN biter",
+    "yeni yılda: ≤K kapanmış kayıt budandı; açık kayıtlar devir izli, açık tutar / karşılık K'deki; carinin şüpheli satırı K+1 açılış",
+    "devirli = devirsiz (devirden hemen sonra): mizan 100 / 120 / 128 / 129, carinin kartı, kuyruk, şüpheli listesi; Mutabakat yeşil",
+    "Ocak'ta tahsilat: iki dosyada aynı mizan (6xx hareketi dahil), kart, kuyruk, liste; Mutabakat yeşil",
+    "Ocak'ta ek-karsilik: iki dosyada aynı mizan (6xx hareketi dahil), kart, kuyruk, liste; Mutabakat yeşil"
+   ],
+   "sn": 7.0
+  },
+  {
+   "mutant": "M10",
+   "ad": "2b cari şüpheli satırı yazılmaz",
+   "dosya": "server/lib/devir/apply.mjs",
+   "testler": [
+    "test/devir-d4a5-supheli.test.mjs"
+   ],
+   "cikis": 1,
+   "tests": 22,
+   "pass": 4,
+   "fail": 18,
+   "cancelled": 0,
+   "olduruldu": true,
+   "kirmizi": [
+    "kuru koşunun bütün değişmezleri yeşil (tabanda: yeni-k-oncesi-madde, 128 / 129 bekleyen farkı)",
+    "takas başlatılır ve ölçüm kancası OLMADAN biter",
+    "yeni yılda: ≤K kapanmış kayıt budandı; açık kayıtlar devir izli, açık tutar / karşılık K'deki; carinin şüpheli satırı K+1 açılış",
+    "devirli = devirsiz (devirden hemen sonra): mizan 100 / 120 / 128 / 129, carinin kartı, kuyruk, şüpheli listesi; Mutabakat yeşil",
+    "Ocak'ta tahsilat: iki dosyada aynı mizan (6xx hareketi dahil), kart, kuyruk, liste; Mutabakat yeşil",
+    "Ocak'ta ek-karsilik: iki dosyada aynı mizan (6xx hareketi dahil), kart, kuyruk, liste; Mutabakat yeşil"
+   ],
+   "sn": 7.0
+  },
+  {
+   "mutant": "M11",
+   "ad": "2b 519 beklenene karşılık parçası girmez",
+   "dosya": "server/lib/ledger-opening.mjs",
+   "testler": [
+    "test/devir-d4a5-supheli.test.mjs"
+   ],
+   "cikis": 1,
+   "tests": 22,
+   "pass": 4,
+   "fail": 18,
+   "cancelled": 0,
+   "olduruldu": true,
+   "kirmizi": [
+    "kuru koşunun bütün değişmezleri yeşil (tabanda: yeni-k-oncesi-madde, 128 / 129 bekleyen farkı)",
+    "takas başlatılır ve ölçüm kancası OLMADAN biter",
+    "yeni yılda: ≤K kapanmış kayıt budandı; açık kayıtlar devir izli, açık tutar / karşılık K'deki; carinin şüpheli satırı K+1 açılış",
+    "devirli = devirsiz (devirden hemen sonra): mizan 100 / 120 / 128 / 129, carinin kartı, kuyruk, şüpheli listesi; Mutabakat yeşil",
+    "Ocak'ta tahsilat: iki dosyada aynı mizan (6xx hareketi dahil), kart, kuyruk, liste; Mutabakat yeşil",
+    "Ocak'ta ek-karsilik: iki dosyada aynı mizan (6xx hareketi dahil), kart, kuyruk, liste; Mutabakat yeşil"
+   ],
+   "sn": 7.1
+  },
+  {
+   "mutant": "M12",
+   "ad": "3 kalan evrağın fatura bağı plana girmez",
+   "dosya": "server/lib/devir/plan-reader.mjs",
+   "testler": [
+    "test/devir-d4a5-evrak.test.mjs"
+   ],
+   "cikis": 1,
+   "tests": 8,
+   "pass": 1,
+   "fail": 7,
+   "cancelled": 0,
+   "olduruldu": true,
+   "kirmizi": [
+    "kuru koşunun bütün değişmezleri yeşil (tabanda: mutabakat-yeni-yil — invoice:cheque, cheque:collections)",
+    "takas başlatılır ve ölçüm kancası OLMADAN biter",
+    "İş 3: açık faturanın evrağı devir kalemine, kapanmış faturanınki '' + arşiv başvurusu (künye: yıl, fatura no)",
+    "İş 3: evrak kartı — faturaya bağlı kilit AYNEN (Sil yok, ana alanlar kapalı), 'Arşiv 2026 · Fatura No …', kilidin nedeni açık Türkçe; Sil / tutar değişikliği 409 açık cümle",
+    "İş 4: K'de bankada tahsildeki evrağın verilme kaydı K+1'e, başlığı devir izli 'Bankaya Tahsile Ver'; tutar aynı",
+    "devirli = devirsiz (devirden hemen sonra): 101 / 101.01 / 101.02 / 102 / 120, carinin kartı, evrak durumları; Mutabakat yeşil"
+   ],
+   "sn": 3.7
+  },
+  {
+   "mutant": "M13",
+   "ad": "3 Mutabakat devir kalemini tanımaz",
+   "dosya": "server/lib/integrity.mjs",
+   "testler": [
+    "test/devir-d4a5-evrak.test.mjs"
+   ],
+   "cikis": 1,
+   "tests": 8,
+   "pass": 1,
+   "fail": 7,
+   "cancelled": 0,
+   "olduruldu": true,
+   "kirmizi": [
+    "kuru koşunun bütün değişmezleri yeşil (tabanda: mutabakat-yeni-yil — invoice:cheque, cheque:collections)",
+    "takas başlatılır ve ölçüm kancası OLMADAN biter",
+    "İş 3: açık faturanın evrağı devir kalemine, kapanmış faturanınki '' + arşiv başvurusu (künye: yıl, fatura no)",
+    "İş 3: evrak kartı — faturaya bağlı kilit AYNEN (Sil yok, ana alanlar kapalı), 'Arşiv 2026 · Fatura No …', kilidin nedeni açık Türkçe; Sil / tutar değişikliği 409 açık cümle",
+    "İş 4: K'de bankada tahsildeki evrağın verilme kaydı K+1'e, başlığı devir izli 'Bankaya Tahsile Ver'; tutar aynı",
+    "devirli = devirsiz (devirden hemen sonra): 101 / 101.01 / 101.02 / 102 / 120, carinin kartı, evrak durumları; Mutabakat yeşil"
+   ],
+   "sn": 3.8
+  },
+  {
+   "mutant": "M14",
+   "ad": "3 kart arşiv künyesini okumaz",
+   "dosya": "server/routes/cheques.mjs",
+   "testler": [
+    "test/devir-d4a5-evrak.test.mjs"
+   ],
+   "cikis": 1,
+   "tests": 8,
+   "pass": 7,
+   "fail": 1,
+   "cancelled": 0,
+   "olduruldu": true,
+   "kirmizi": [
+    "İş 3: evrak kartı — faturaya bağlı kilit AYNEN (Sil yok, ana alanlar kapalı), 'Arşiv 2026 · Fatura No …', kilidin nedeni açık Türkçe; Sil / tutar değişikliği 409 açık cümle"
+   ],
+   "sn": 4.2
+  },
+  {
+   "mutant": "M15",
+   "ad": "3 devir kalemine yönelen evrak bağına başvuru yazılmaz",
+   "dosya": "server/lib/devir/apply.mjs",
+   "testler": [
+    "test/devir-d4a5-evrak.test.mjs"
+   ],
+   "cikis": 1,
+   "tests": 8,
+   "pass": 6,
+   "fail": 2,
+   "cancelled": 0,
+   "olduruldu": true,
+   "kirmizi": [
+    "İş 3: açık faturanın evrağı devir kalemine, kapanmış faturanınki '' + arşiv başvurusu (künye: yıl, fatura no)",
+    "İş 3: evrak kartı — faturaya bağlı kilit AYNEN (Sil yok, ana alanlar kapalı), 'Arşiv 2026 · Fatura No …', kilidin nedeni açık Türkçe; Sil / tutar değişikliği 409 açık cümle"
+   ],
+   "sn": 5.8
+  },
+  {
+   "mutant": "M16",
+   "ad": "4 tahsildeki evrak taşınmaz",
+   "dosya": "server/lib/devir/apply.mjs",
+   "testler": [
+    "test/devir-d4a5-evrak.test.mjs"
+   ],
+   "cikis": 1,
+   "tests": 8,
+   "pass": 1,
+   "fail": 7,
+   "cancelled": 0,
+   "olduruldu": true,
+   "kirmizi": [
+    "kuru koşunun bütün değişmezleri yeşil (tabanda: mutabakat-yeni-yil — invoice:cheque, cheque:collections)",
+    "takas başlatılır ve ölçüm kancası OLMADAN biter",
+    "İş 3: açık faturanın evrağı devir kalemine, kapanmış faturanınki '' + arşiv başvurusu (künye: yıl, fatura no)",
+    "İş 3: evrak kartı — faturaya bağlı kilit AYNEN (Sil yok, ana alanlar kapalı), 'Arşiv 2026 · Fatura No …', kilidin nedeni açık Türkçe; Sil / tutar değişikliği 409 açık cümle",
+    "İş 4: K'de bankada tahsildeki evrağın verilme kaydı K+1'e, başlığı devir izli 'Bankaya Tahsile Ver'; tutar aynı",
+    "devirli = devirsiz (devirden hemen sonra): 101 / 101.01 / 101.02 / 102 / 120, carinin kartı, evrak durumları; Mutabakat yeşil"
+   ],
+   "sn": 5.0
+  },
+  {
+   "mutant": "M17",
+   "ad": "S-DKDV-1 denetim eşleştirmeyi saymaz",
+   "dosya": "server/lib/devir/apply.mjs",
+   "testler": [
+    "test/devir-d4a5-donem-sonucu.test.mjs"
+   ],
+   "cikis": 1,
+   "tests": 5,
+   "pass": 3,
+   "fail": 2,
+   "cancelled": 0,
+   "olduruldu": true,
+   "kirmizi": [
+    "kuru koşu durmaz ve bütün değişmezleri yeşil (tabanda: 'arsiv-donem-sonucu' beklenen −1.237.300 bulunan −2.237.300 kuruş)",
+    "takaslı devir biter; yeni yılda 590 açılışı 22.373,00 alacak (eşleştirme 10.000 + dönem sonucu 12.373), 602 yok; öbür bilanço hesapları devirsizle aynı; Mutabakat yeşil"
+   ],
+   "sn": 9.9
+  },
+  {
+   "mutant": "M18",
+   "ad": "S-DKDV-1 ters kaydı saymaz",
+   "dosya": "server/lib/devir/apply.mjs",
+   "testler": [
+    "test/devir-d4a5-donem-sonucu.test.mjs"
+   ],
+   "cikis": 1,
+   "tests": 5,
+   "pass": 4,
+   "fail": 1,
+   "cancelled": 0,
+   "olduruldu": true,
+   "kirmizi": [
+    "kuru koşu bütün değişmezleri yeşil; takaslı devir biter; yeni yılda 590 = 12.373,00 alacak (yalnız dönem sonucu)"
+   ],
+   "sn": 10.7
+  },
+  {
+   "mutant": "M19",
+   "ad": "S-DKDV-1 her 590 / 591 satırını sayar (kapanış dahil)",
+   "dosya": "server/lib/devir/apply.mjs",
+   "testler": [
+    "test/devir-d4a5-donem-sonucu.test.mjs"
+   ],
+   "cikis": 1,
+   "tests": 5,
+   "pass": 2,
+   "fail": 3,
+   "cancelled": 0,
+   "olduruldu": true,
+   "kirmizi": [
+    "kuru koşu durmaz ve bütün değişmezleri yeşil (tabanda: 'arsiv-donem-sonucu' beklenen −1.237.300 bulunan −2.237.300 kuruş)",
+    "takaslı devir biter; yeni yılda 590 açılışı 22.373,00 alacak (eşleştirme 10.000 + dönem sonucu 12.373), 602 yok; öbür bilanço hesapları devirsizle aynı; Mutabakat yeşil",
+    "kuru koşu bütün değişmezleri yeşil; takaslı devir biter; yeni yılda 590 = 12.373,00 alacak (yalnız dönem sonucu)"
+   ],
+   "sn": 10.3
+  }
+ ]
+}

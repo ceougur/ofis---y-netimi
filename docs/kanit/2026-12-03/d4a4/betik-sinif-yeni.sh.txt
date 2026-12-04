@@ -1,0 +1,12 @@
+#!/bin/bash
+# D4a TUR 4 — 100 bin sınıf tablosu YENİ kodla (bu turun ucu): kuru koşu + takas (kancasız), sonra zorla (tanı: yeni yıl Mutabakat'ı). Her koşu taze kopyada; kopya sonra silinir.
+# Kullanım: OLCUM_PAROLA=… flock -s <scratchpad>/olcum.lock bash sinif-yeni.sh
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+YENI=/home/user/ofis---y-netimi/.claude/worktrees/agent-a5fbefeee124cef9b
+export HUKUK_LICENSE_URL=http://127.0.0.1:9
+for mode in takas zorla; do
+  rm -rf /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a4/veri/sinif-yeni && mkdir -p $S/d4a4/veri/sinif-yeni/backups && cp -a $S/ana-kabul/temiz-100k/data $S/d4a4/veri/sinif-yeni/data || exit 1
+  echo "=== $mode · $(git -C $YENI rev-parse --short HEAD) · $(cat /proc/loadavg)"
+  TZ=UTC timeout -k 5 1500 node --disable-warning=ExperimentalWarning $S/d4a4/betik/olc-sinif.mjs $YENI $S/d4a4/veri/sinif-yeni $S/d4a4/sinif-yeni-$mode-utc.json $mode > $S/d4a4/sinif-yeni-$mode-utc.log 2>&1; echo "çıkış $?"
+done
+rm -rf /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a4/veri/sinif-yeni

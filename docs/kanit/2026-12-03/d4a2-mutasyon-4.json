@@ -1,0 +1,52 @@
+[
+ {
+  "mutant": "M02 G-3 dönem boyutu yok sayılıyor (yazım)",
+  "dosya": "server/lib/devir/apply.mjs",
+  "UTC": {
+   "cikis": 0,
+   "tests": 25,
+   "pass": 25,
+   "fail": 0,
+   "cancelled": 0,
+   "sn": 7,
+   "kirmizi": []
+  },
+  "Europe/Istanbul": {
+   "cikis": 0,
+   "tests": 25,
+   "pass": 25,
+   "fail": 0,
+   "cancelled": 0,
+   "sn": 7,
+   "kirmizi": []
+  },
+  "durum": "YAŞADI"
+ },
+ {
+  "mutant": "M17 beklenen tutarda KDV açılışı okunmuyor",
+  "dosya": "server/routes/ledger.mjs",
+  "UTC": {
+   "cikis": 1,
+   "tests": 25,
+   "pass": 24,
+   "fail": 1,
+   "cancelled": 0,
+   "sn": 7,
+   "kirmizi": [
+    "D4a tur 2 — KDV açılışı (G-3): Ocak mahsubu ve KDV Özeti devirli = devirsiz"
+   ]
+  },
+  "Europe/Istanbul": {
+   "cikis": 1,
+   "tests": 25,
+   "pass": 24,
+   "fail": 1,
+   "cancelled": 0,
+   "sn": 8,
+   "kirmizi": [
+    "D4a tur 2 — KDV açılışı (G-3): Ocak mahsubu ve KDV Özeti devirli = devirsiz"
+   ]
+  },
+  "durum": "YAKALANDI"
+ }
+]

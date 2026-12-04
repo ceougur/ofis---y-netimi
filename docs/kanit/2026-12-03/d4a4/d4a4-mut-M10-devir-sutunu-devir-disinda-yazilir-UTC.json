@@ -1,0 +1,38 @@
+{
+  "ad": "d4a4-mut-M10-devir-sutunu-devir-disinda-yazilir-UTC",
+  "komut": "node --test --test-concurrency=1 test/devir-d4a4-kilit-istisna.test.mjs",
+  "commit": "3575293bdf6c2c48dde7c91c1e57f17c1d06d34b",
+  "dal": "HEAD",
+  "kirli": 5,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T09:52:01.225Z",
+  "sure_sn": 0.3,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 5,
+    "gecen": 4,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4a TUR 4 — devir sütunlarının kilit izi / veri damgası istisnasının gerekçesi (kaynak taraması) › devir_run / devir_open_minor'ı yalnız devir uygulayıcısı yazar (lib/devir/ ve göç dışında yazma deyimi yok)",
+      "konum": "test/devir-d4a4-kilit-istisna.test.mjs:47:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a4/kanit/2026-12-03/d4a4-mut-M10-devir-sutunu-devir-disinda-yazilir-UTC.log",
+  "klasor": "/dev/shm/d4a4-eski/mut",
+  "ham_cikti_sha256": "93d509724e51d2e242abe8f289416b6b06084413fe766ea35c13af853305b1b9",
+  "ham_cikti_bayt": 3347
+}

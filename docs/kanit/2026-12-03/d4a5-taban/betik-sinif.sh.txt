@@ -1,0 +1,15 @@
+#!/bin/bash
+# D4a TUR 5 — 100 bin sınıf tablosu: <kod kökü> <etiket> [kipler...]. Her kip taze veri kopyasında; kopya sonra silinir.
+# Kullanım: OLCUM_PAROLA=… flock -s -w 3600 <scratchpad>/olcum.lock bash sinif.sh <kod> <etiket> takas zorla
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+KOD=$1; ET=$2; shift 2
+TZV=${TZV:-UTC}
+export HUKUK_LICENSE_URL=http://127.0.0.1:9
+for mode in "$@"; do
+  V=/dev/shm/d4a5-veri/sinif-$ET-$mode-$(echo $TZV | tr '/' '-')
+  rm -rf "$V" && mkdir -p "$V/backups" && cp -a $S/ana-kabul/temiz-100k/data "$V/data" || exit 1
+  O=$S/d4a5/cikti/sinif-$ET-$mode-$(echo $TZV | tr '/' '-')
+  echo "=== $mode · $KOD · $(cat /proc/loadavg)"
+  TZ=$TZV timeout -k 5 1700 node --disable-warning=ExperimentalWarning $S/d4a5/betik/olc-sinif.mjs $KOD "$V" $O.json $mode > $O.log 2>&1; echo "çıkış $?"
+  rm -rf "$V"
+done

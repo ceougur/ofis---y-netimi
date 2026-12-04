@@ -1,0 +1,32 @@
+{
+ "devirsiz-liste": [
+  "1 Aslı A1 A Grubu › 1. Sınıf ₺1.700,00 ₺511,00 ₺1.189,00 Borçlu Gecikmiş ₺789,00 ₺689,00 1 kart · 1 geciken 01.01.2027 · 4 gün gecikti (2. taksit)",
+  "2 Ali A Altsız A Grubu ₺1.200,00 ₺622,00 ₺578,00 Borçlu Gecikmiş ₺178,00 ₺578,00 1 kart · 1 geciken 01.01.2027 · 4 gün gecikti (2. taksit)",
+  "3 Bora B B Grubu ₺1.200,00 ₺733,00 ₺467,00 Borçlu Gecikmiş ₺67,00 ₺467,00 1 kart · 1 geciken 01.01.2027 · 4 gün gecikti (2. taksit)",
+  "4 Nur Grupsuz Grupsuz ₺1.200,00 ₺444,00 ₺756,00 Borçlu Gecikmiş ₺356,00 ₺756,00 1 kart · 1 geciken 01.01.2027 · 4 gün gecikti (2. taksit)"
+ ],
+ "devirsiz-grup": [
+  "GRUP CARİ BAKİYE TAKSİTLERDEN KALAN GECİKMİŞ BORÇ GECİKEN TAKSİT TAHSİLAT NAKİT POS HAVALE / EFT ÇEK SENET",
+  "▸A Grubu 2 ₺1.767,00 Borçlu ₺1.267,00 ₺967,00 2 ₺0,00 ₺0,00 ₺0,00 ₺0,00 ₺0,00 ₺0,00",
+  "› 1. Sınıf1₺1.189,00Borçlu₺689,00₺789,001₺0,00₺0,00₺0,00₺0,00₺0,00₺0,00",
+  "› Alt Grupsuz1₺578,00Borçlu₺578,00₺178,001₺0,00₺0,00₺0,00₺0,00₺0,00₺0,00",
+  "B Grubu 1 ₺467,00 Borçlu ₺467,00 ₺67,00 1 ₺0,00 ₺0,00 ₺0,00 ₺0,00 ₺0,00 ₺0,00",
+  "Grupsuz 1 ₺756,00 Borçlu ₺756,00 ₺356,00 1 ₺0,00 ₺0,00 ₺0,00 ₺0,00 ₺0,00 ₺0,00",
+  "TOPLAM 4 ₺2.990,00 Borçlu ₺2.490,00 ₺1.390,00 4 ₺0,00 ₺0,00 ₺0,00 ₺0,00 ₺0,00 ₺0,00"
+ ],
+ "devirli-liste": [
+  "1 Aslı A1 A Grubu › 1. Sınıf ₺1.700,00 ₺511,00 ₺1.189,00 Borçlu Gecikmiş ₺789,00 ₺689,00 1 kart · 1 geciken 01.01.2027 · 4 gün gecikti (2. taksit)",
+  "2 Ali A Altsız A Grubu ₺1.200,00 ₺622,00 ₺578,00 Borçlu Gecikmiş ₺178,00 ₺578,00 1 kart · 1 geciken 01.01.2027 · 4 gün gecikti (2. taksit)",
+  "3 Bora B B Grubu ₺1.200,00 ₺733,00 ₺467,00 Borçlu Gecikmiş ₺67,00 ₺467,00 1 kart · 1 geciken 01.01.2027 · 4 gün gecikti (2. taksit)",
+  "4 Nur Grupsuz Grupsuz ₺1.200,00 ₺444,00 ₺756,00 Borçlu Gecikmiş ₺356,00 ₺756,00 1 kart · 1 geciken 01.01.2027 · 4 gün gecikti (2. taksit)"
+ ],
+ "devirli-grup": [
+  "GRUP CARİ BAKİYE TAKSİTLERDEN KALAN GECİKMİŞ BORÇ GECİKEN TAKSİT TAHSİLAT NAKİT POS HAVALE / EFT ÇEK SENET",
+  "▸A Grubu 2 ₺1.767,00 Borçlu ₺1.267,00 ₺967,00 2 ₺0,00 ₺0,00 ₺0,00 ₺0,00 ₺0,00 ₺0,00",
+  "› 1. Sınıf1₺1.189,00Borçlu₺689,00₺789,001₺0,00₺0,00₺0,00₺0,00₺0,00₺0,00",
+  "› Alt Grupsuz1₺578,00Borçlu₺578,00₺178,001₺0,00₺0,00₺0,00₺0,00₺0,00₺0,00",
+  "B Grubu 1 ₺467,00 Borçlu ₺467,00 ₺67,00 1 ₺0,00 ₺0,00 ₺0,00 ₺0,00 ₺0,00 ₺0,00",
+  "Grupsuz 1 ₺756,00 Borçlu ₺756,00 ₺356,00 1 ₺0,00 ₺0,00 ₺0,00 ₺0,00 ₺0,00 ₺0,00",
+  "TOPLAM 4 ₺2.990,00 Borçlu ₺2.490,00 ₺1.390,00 4 ₺0,00 ₺0,00 ₺0,00 ₺0,00 ₺0,00 ₺0,00"
+ ]
+}

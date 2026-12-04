@@ -1,0 +1,11 @@
+#!/bin/bash
+# D4a TUR 5 — komşu testleri parça parça: komsu.sh <parça dosyası> <ad> <TZ>
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-a137e4a8cc207a12e
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+cd "$W" || exit 1
+mapfile -t FILES < "$1"
+export HUKUK_LICENSE_URL=http://127.0.0.1:9
+export KANIT_DIR="$S/d4a5/kanit"
+export TZ="$3"
+mkdir -p "$KANIT_DIR"
+exec flock -s -w 3600 "$S/olcum.lock" node tools/kanit.mjs kos "d4a5-$2" -- node --test --test-concurrency=1 "${FILES[@]}"

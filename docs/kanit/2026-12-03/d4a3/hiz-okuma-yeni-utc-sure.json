@@ -1,0 +1,199 @@
+{
+ "load": "2.33 1.40 1.41",
+ "results": {
+  "Cari Listesi": [
+   {
+    "ms": 838.2,
+    "loop": 0,
+    "status": 200
+   },
+   {
+    "ms": 869.4,
+    "loop": 0,
+    "status": 200
+   }
+  ],
+  "Cari Listesi (tümü)": [
+   {
+    "ms": 854.3,
+    "loop": 0,
+    "status": 200
+   },
+   {
+    "ms": 795.6,
+    "loop": 0,
+    "status": 200
+   }
+  ],
+  "Grup Özeti": [
+   {
+    "ms": 990.2,
+    "loop": 988.8,
+    "status": 200
+   },
+   {
+    "ms": 827.7,
+    "loop": 823.1,
+    "status": 200
+   }
+  ],
+  "cari kartı (en büyük)": [
+   {
+    "ms": 189.1,
+    "loop": 0,
+    "status": 200
+   },
+   {
+    "ms": 176.5,
+    "loop": 173.9,
+    "status": 200
+   }
+  ],
+  "cari kartı (kartlı)": [
+   {
+    "ms": 170.8,
+    "loop": 0,
+    "status": 200
+   },
+   {
+    "ms": 171.4,
+    "loop": 0,
+    "status": 200
+   }
+  ],
+  "ekstre (en büyük)": [
+   {
+    "ms": 137.7,
+    "loop": 0,
+    "status": 200
+   },
+   {
+    "ms": 181.8,
+    "loop": 0,
+    "status": 200
+   }
+  ],
+  "Takvim (dues)": [
+   {
+    "ms": 277.3,
+    "loop": 17,
+    "status": 200
+   },
+   {
+    "ms": 345.4,
+    "loop": 12.4,
+    "status": 200
+   }
+  ],
+  "Anlık Durum / Vade Takip": [
+   {
+    "ms": 1769.9,
+    "loop": 1755.3,
+    "status": 200
+   },
+   {
+    "ms": 1924.4,
+    "loop": 1911.6,
+    "status": 200
+   }
+  ],
+  "Geciken Taksit": [
+   {
+    "ms": 818.2,
+    "loop": 814.7,
+    "status": 200
+   },
+   {
+    "ms": 566.6,
+    "loop": 565.7,
+    "status": 200
+   }
+  ],
+  "mizan": [
+   {
+    "ms": 1743.5,
+    "loop": 0,
+    "status": 200
+   },
+   {
+    "ms": 1555.3,
+    "loop": 0,
+    "status": 200
+   }
+  ],
+  "büyük defter": [
+   {
+    "ms": 3102.2,
+    "loop": 3101.7,
+    "status": 200
+   },
+   {
+    "ms": 3368.2,
+    "loop": 0,
+    "status": 200
+   }
+  ],
+  "defter bütünlüğü (opening:519)": [
+   {
+    "ms": 7430.3,
+    "loop": 0,
+    "status": 200
+   },
+   {
+    "ms": 7983.4,
+    "loop": 0,
+    "status": 200
+   }
+  ],
+  "KDV Özeti": [
+   {
+    "ms": 2327.4,
+    "loop": 0,
+    "status": 200
+   },
+   {
+    "ms": 2245.8,
+    "loop": 2246,
+    "status": 200
+   }
+  ],
+  "Alacak Yaşlandırma": [
+   {
+    "ms": 2123.9,
+    "loop": 0,
+    "status": 200
+   },
+   {
+    "ms": 2179.6,
+    "loop": 0,
+    "status": 200
+   }
+  ],
+  "Açık Faturalar": [
+   {
+    "ms": 814.6,
+    "loop": 0,
+    "status": 200
+   },
+   {
+    "ms": 710.1,
+    "loop": 0,
+    "status": 200
+   }
+  ],
+  "devir ön izleme": [
+   {
+    "ms": 20781.3,
+    "loop": 209.5,
+    "status": "done"
+   }
+  ],
+  "takaslı devir": [
+   {
+    "ms": 133.3,
+    "loop": 129.6,
+    "status": "başlamadı 409"
+   }
+  ]
+ }
+}

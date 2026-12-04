@@ -1,0 +1,28 @@
+# Eski ↔ yeni: gövde eşitliği (devirsiz dosyada sonuç DEĞİŞMEZ) ve süre / olay döngüsü tablosu.
+import json, os, sys, hashlib
+S = '/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a3'
+def load(ad):
+    d = os.path.join(S, 'hiz-govde-' + ad)
+    return d, json.load(open(os.path.join(d, '_sure.json')))
+out = []
+for tz in ['utc', 'ist']:
+    de, se = load('eski-' + tz)
+    dy, sy = load('yeni-' + tz)
+    out.append(f'## {tz.upper()} — yük sonda eski {se["load"]} / yeni {sy["load"]}')
+    out.append('| Yol | eski ms (tur1 / tur2) | yeni ms (tur1 / tur2) | ort. fark | olay döngüsü en çok eski / yeni | gövde eski = yeni |')
+    out.append('|---|---|---|---|---|---|')
+    for label, rows in se['results'].items():
+        ry = sy['results'].get(label, [])
+        fn = label.replace(' ', '_')
+        files = [f for f in os.listdir(de) if f.endswith('.json') and not f.startswith('_')]
+        same = '—'
+        import re
+        name = re.sub(r'[^A-Za-z0-9ğüşıöçĞÜŞİÖÇ]+', '_', label) + '.json'
+        if os.path.exists(os.path.join(de, name)) and os.path.exists(os.path.join(dy, name)):
+            a = open(os.path.join(de, name), 'rb').read(); b = open(os.path.join(dy, name), 'rb').read()
+            same = 'AYNI' if a == b else 'FARKLI'
+        me = [r['ms'] for r in rows]; my = [r['ms'] for r in ry]
+        avg = lambda v: sum(v) / len(v) if v else 0
+        diff = (avg(my) - avg(me)) / avg(me) * 100 if avg(me) else 0
+        out.append(f'| {label} | {" / ".join(map(str, me))} | {" / ".join(map(str, my))} | {diff:+.1f}% | {max(r["loop"] for r in rows)} / {max((r["loop"] for r in ry), default=0)} | {same} |')
+print('\n'.join(out))

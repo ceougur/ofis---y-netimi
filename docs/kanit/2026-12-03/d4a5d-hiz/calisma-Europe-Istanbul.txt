@@ -1,0 +1,12 @@
+=== devirsiz · yeni · Europe/Istanbul · yük 1.27 1.55 2.79 2/131 28686
+çıkış 0 · yük (sonda) 1.22 1.45 2.65 1/139 28832
+=== devirsiz · eski · Europe/Istanbul · yük 1.22 1.45 2.65 1/139 28839
+çıkış 0 · yük (sonda) 1.74 1.55 2.56 1/139 28884
+=== devirli · yeni · Europe/Istanbul · yük 1.74 1.55 2.56 2/143 28895
+çıkış 0 · yük (sonda) 1.95 1.62 2.56 2/139 28910
+=== devirli · eski · Europe/Istanbul · yük 1.95 1.62 2.56 1/139 28917
+çıkış 0 · yük (sonda) 2.03 1.66 2.55 2/141 28932
+=== kuru · yeni · Europe/Istanbul · yük 2.03 1.66 2.55 2/141 28939
+çıkış 0 · yük (sonda) 1.35 1.55 2.40 2/135 29113
+=== kuru · eski · Europe/Istanbul · yük 1.35 1.55 2.40 2/136 29121
+çıkış 0 · yük (sonda) 1.84 1.61 2.32 2/134 29187

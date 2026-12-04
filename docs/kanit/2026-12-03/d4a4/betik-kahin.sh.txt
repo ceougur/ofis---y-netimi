@@ -1,0 +1,18 @@
+#!/bin/bash
+# D4a TUR 4 — kâhin karşılaştırmaları (CI'nin adımlarıyla aynı komutlar): cari, defter, muhasebe sürücüsü; taban (eski kopya) ve yeni (bu turun ucu).
+# Kullanım: bash kahin.sh <eski|yeni> [cari defter surucu]
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+YENI=/home/user/ofis---y-netimi/.claude/worktrees/agent-a5fbefeee124cef9b
+kod=$1; shift
+if [ "$kod" = eski ]; then R=/dev/shm/d4a4-eski/eski; else R=$YENI; fi
+cd $R || exit 1
+for k in "${@:-cari defter surucu}"; do
+  for j in $k; do
+    case $j in
+      cari) C=(npm run test:kahin-cari);;
+      defter) C=(npm run test:kahin-defter);;
+      surucu) rm -rf /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a4/surucu-$kod; C=(node test/bagimsiz/muhasebe-surucu/kos.mjs --program $R --cikti $S/d4a4/surucu-$kod);;
+    esac
+    HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=$S/d4a4/kanit timeout -k 5 1800 flock -s -w 3600 $S/olcum.lock node $YENI/tools/kanit.mjs kos d4a4-kahin-$j-$kod -- "${C[@]}" 2>&1 | grep "^\[kanit\]"
+  done
+done

@@ -1,0 +1,18 @@
+#!/bin/bash
+# D4a TUR 4 komşu testleri: üç parça (A1 / A2 = devir-d4*, B = d3 + fatura + kapı + kaynak iz + mutabakat), iki TZ, her parça ≤ 30 dk.
+# Kullanım: komsu.sh <TZ> [parça...]
+cd /home/user/ofis---y-netimi/.claude/worktrees/agent-a5fbefeee124cef9b || exit 1
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+tz=$1; shift
+n=$(echo $tz | tr '/' '-')
+ALL=($(ls test/devir-d4*.test.mjs))
+H=$(( ${#ALL[@]} / 2 ))
+A1="${ALL[@]:0:$H}"
+A2="${ALL[@]:$H}"
+B="test/devir-d3-ileti-tum.test.mjs test/devir-d3-kilit-bag.test.mjs test/devir-d3-mahsup-borc.test.mjs test/devir-d3-mahsup.test.mjs test/devir-d3-sifir-pay.test.mjs test/devir-d3-tarih.test.mjs test/devir-d3-damga-kaynak.test.mjs test/devir-d3-ileti.test.mjs test/fatura-217.test.mjs test/ux18-cek-fatura-244.test.mjs test/banka-210-kapi-plan.test.mjs test/defter-kaynak-iz-250.test.mjs test/donmus-defter-bellek-250.test.mjs test/mutabakat-213.test.mjs test/mutabakat-cekirdek.test.mjs test/mutabakat-yil-donumu.test.mjs"
+for p in "${@:-A1 A2 B}"; do
+  for q in $p; do
+    case $q in A1) F=$A1;; A2) F=$A2;; B) F=$B;; esac
+    TZ=$tz HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=$S/d4a4/kanit timeout -k 5 1800 flock -s -w 3600 $S/olcum.lock node tools/kanit.mjs kos d4a4-komsu-$q-$n -- node --test --test-concurrency=1 $F 2>&1 | grep "^\[kanit\]"
+  done
+done

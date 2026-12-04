@@ -1,0 +1,35 @@
+#!/bin/bash
+# D4a TUR 5 devamı — hız + devirsiz eşdeğerlik (ders 47, 52, 53 (a)). Kullanım:
+#   bash hiz.sh hazirla            → devirli 100 bin veri (bu turun kodu, zorla takas — TANI; ölçüm değil) /dev/shm/d4a5-veri/hiz-devirli
+#   OLCUM_PAROLA=… flock -x <scratchpad>/olcum.lock bash hiz.sh olc <TZ> <sira: eski-once|yeni-once>
+# Her ölçüm taze veri kopyasında; ölçümden hemen önce /proc/loadavg yazılır (1 dk yük > 2 → GEÇERSİZ).
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+ESKI=/dev/shm/d4a5d-eski
+YENI=/dev/shm/d4a5d-yeni
+V=/dev/shm/d4a5d-veri
+O=$S/d4a5d/cikti/hiz
+export HUKUK_LICENSE_URL=http://127.0.0.1:9
+mkdir -p $O
+if [ "$1" = hazirla ]; then
+  rm -rf $V/hiz-devirli && mkdir -p $V/hiz-devirli/backups && cp -a $S/ana-kabul/temiz-100k/data $V/hiz-devirli/data || exit 1
+  TZ=UTC timeout -k 5 1500 node --disable-warning=ExperimentalWarning $S/d4a5d/betik/olc-sinif.mjs $YENI $V/hiz-devirli $O/hazirla-devirli.json zorla > $O/hazirla-devirli.log 2>&1; echo "hazırla çıkış $?"
+  exit 0
+fi
+TZV=$2; SIRA=$3; TZA=$(echo $TZV | tr '/' '-')
+if [ "$SIRA" = eski-once ]; then KODLAR="eski yeni"; else KODLAR="yeni eski"; fi
+olc() { # olc <tür> <kod> <kaynak veri> <şimdi>
+  local tur=$1 kod=$2 src=$3 nowt=$4 R
+  if [ $kod = eski ]; then R=$ESKI; else R=$YENI; fi
+  rm -rf $V/hiz-olcum && mkdir -p $V/hiz-olcum/backups && cp -a $src/data $V/hiz-olcum/data || exit 1
+  echo "=== $tur · $kod · $TZV · yük $(cat /proc/loadavg)" | tee -a $O/calisma-$TZA.txt
+  if [ $tur = kuru ]; then
+    TZ=$TZV timeout -k 5 900 node --disable-warning=ExperimentalWarning $S/d4a5d/betik/olc-sinif.mjs $R $V/hiz-olcum $O/$tur-$kod-$TZA.json kuru > $O/$tur-$kod-$TZA.log 2>&1
+  else
+    TZ=$TZV timeout -k 5 900 node --disable-warning=ExperimentalWarning $S/d4a5d/betik/olc-esdeger.mjs $R $V/hiz-olcum $nowt $O/$tur-$kod-$TZA.json > $O/$tur-$kod-$TZA.log 2>&1
+  fi
+  echo "çıkış $? · yük (sonda) $(cat /proc/loadavg)" | tee -a $O/calisma-$TZA.txt
+}
+for kod in $KODLAR; do olc devirsiz $kod $S/ana-kabul/temiz-100k 2026-10-08T12:00:00+03:00; done
+for kod in $KODLAR; do olc devirli $kod $V/hiz-devirli 2027-01-10T12:00:00+03:00; done
+for kod in $KODLAR; do olc kuru $kod $S/ana-kabul/temiz-100k; done
+rm -rf $V/hiz-olcum
