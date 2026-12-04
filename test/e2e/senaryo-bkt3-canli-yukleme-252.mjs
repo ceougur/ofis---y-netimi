@@ -7,6 +7,7 @@
 //   S) Başarısız yükleme ardından BAŞARILI yükleme (işaret silinir) → planlı yenilemelerde eşitleme 0, kart isteği 0 (mutant: başarıda silmeme).
 //   Y) 403 (yetkisizlik) → işaret konmaz → eşitleme 0, kart isteği 0 (mutant: 403'ü işaretleme).
 //   Q) Sessiz ofis (≥ 3 planlı yenileme) → eşitleme 0, yenileme kaynaklı istek 0 (BKT-2 F2 kazancı; mutant: işaretsizken de yükleme).
+//   T) Kayıtlar tablosu: tablonun yenilemesi (arayüz paketinin kendi fetch'i) düşer → ağ gelince tablo yeniden istenir (taban 0).
 //   L) Cari Listesi (Tahsilat Dönemi Bugün) açık: liste yenilemesi düşer → ağ gelince liste tazelenir (Ali 650, kart).
 //   R) Rapor Merkezi (Cari Bazında Tahsilat, Bugün) açık: ön izleme yenilemesi düşer → ağ gelince tazelenir (Toplam 675).
 // Lisans servisi yok (ders 30); "bugün" bir kez okunur (ders 22); pencere seçicisi en üstteki görünür pencere (ders 39).
@@ -224,6 +225,30 @@ try {
   ok(helloQ.length >= 3 && helloQ.every(Boolean), `planlı yenileme ${helloQ.length} (≥ 3), hepsi kaldığı yerden: ${JSON.stringify(helloQ)}`);
   ok(afterQ.resync - beforeQ.resync === 0 && reloadsQ.length === 0, `sessiz ofiste eşitleme ${afterQ.resync - beforeQ.resync}, yenileme kaynaklı istek ${reloadsQ.length} (beklenen 0 / 0)${reloadsQ.length ? `: ${byPath(reloadsQ)}` : ""}`);
   table.push(["Sessiz ofis (≥ 3 planlı yenileme)", reloadsQ.length, `eşitleme ${afterQ.resync - beforeQ.resync}`]);
+
+  // ---------- T) Kayıtlar tablosu ----------
+  // Tablonun okuması arayüz paketinin kendi fetch'iyle gider (HOF.api değil; hof-boot.js wrapFetch → HOF.trackRowsRequest). Kopukluk paketin olası yeniden denemelerini
+  // de düşürecek kadar (10 sn) sürer — ağ gelince taban yeni istek atmaz (zorla üretim, ders 20); yeni: planlı (kaldığı yerden süren) bağlanışta tek eşitleme → tablo istenir.
+  console.log("\n■ T) Kayıtlar tablosu: tablo yenilemesi kopuklukta düşer → ağ gelince tazelenir");
+  const ROWS = /sheets\.getRows/;
+  const rowsUrl = url => ROWS.test(url.pathname);
+  await nextHellos(1);
+  await page.route(rowsUrl, route => route.abort("internetdisconnected"));
+  const markT = Date.now();
+  await page.evaluate(() => window.HOF.refreshData());
+  const deadlineT = Date.now() + 8000;
+  while (!failedRequests.some(item => item.at >= markT && ROWS.test(item.path)) && Date.now() < deadlineT) await pause(100);
+  const failedT = failedRequests.filter(item => item.at >= markT && ROWS.test(item.path)).length;
+  ok(failedT >= 1, `kopuklukta tablo yenilemesi düştü: ${failedT} (ön koşul)`);
+  await pause(Math.max(0, markT + 10000 - Date.now()));
+  await page.unroute(rowsUrl);
+  await pause(300);
+  const markT2 = Date.now();
+  await nextHellos(1);
+  await pause(2500);
+  const reqT = requests.filter(item => item.at >= markT2 && ROWS.test(item.path)).length;
+  ok(reqT >= 1, `ağ gelince tablo yeniden istendi: ${reqT} (taban 0; kopuklukta düşen ${failedRequests.filter(item => item.at >= markT && ROWS.test(item.path)).length})`);
+  table.push(["Kayıtlar tablosu", reqT, "—"]);
 
   // ---------- L) Cari Listesi ----------
   console.log("\n■ L) Cari Listesi (Tahsilat Dönemi Bugün) açık: liste yenilemesi kopuklukta düşer → ağ gelince tazelenir");

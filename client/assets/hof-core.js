@@ -1689,6 +1689,7 @@
   let rowsInFlight = 0;
   let refreshPending = false;
   const triggerRefetch = () => window.dispatchEvent(new Event("visibilitychange"));
+  const ROWS_KEY = "/api/trpc/sheets.getRows";
   HOF.trackRowsRequest = promise => {
     rowsInFlight += 1;
     const done = () => {
@@ -1699,6 +1700,12 @@
       }
     };
     promise.then(done, done);
+    // 2.5.2 BKT-3 (ORTA-1, aynı kalıp): tablonun okuması arayüz paketinin kendi fetch'iyle gider (HOF.api değil) — ağ hatası / 5xx'te işaretlenir, kaldığı yerden süren
+    // yeniden bağlanmada tek eşitleme tabloyu da tazeler (hof-boot.js live:resync → refreshData); başarı işareti siler; paketin kendi iptali (AbortError) işaretlenmez.
+    promise.then(
+      response => (response.status >= 500 ? HOF.live?.loadFailed?.(ROWS_KEY) : response.ok && HOF.live?.loadOk?.(ROWS_KEY)),
+      error => error?.name !== "AbortError" && HOF.live?.loadFailed?.(ROWS_KEY),
+    );
     // Tablonun gösterdiği satırların bir kopyası: bir kayda gidilirken (arama, sohbet, kart listeleri) kaydın hangi
     // sekmede olduğunu bilmek için. Paket her istekte yanıtı ayrıca okur; burada klonu okunur.
     promise
