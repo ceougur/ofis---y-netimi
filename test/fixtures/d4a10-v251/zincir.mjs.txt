@@ -62,8 +62,10 @@ async function snapshot(api, co) {
     const r = await get(id, `/api/workspace/report-center/${id}?${q}`);
     return { satir: (r.rows || []).length, ozet: r.summary, rows: r.rows };
   };
-  const hm = await get("Hesap Planı Mizanı", "/api/workspace/ledger?from=2027-01-01&to=2027-12-31");
-  const hesap = Object.fromEntries(hm.trial.accounts.map(row => [row.code, [row.debit, row.credit, row.balance]]));
+  // Hesap Planı Mizanı: dönem borç / alacağı devirli dosyada açılış fişini içerir, 6xx / 7xx yıl sonunda 590 / 570'e kapanır — dönem hareketi karşılaştırılmaz (ilk koşunun 47 farkı
+  // bundandı). Karşılaştırılan: BAKİYELER (sıfır olmayan); devirsiz dosyada K'ye kadarki bakiye ayrıca (sonuç hesaplarının arşivde kalan kısmı) — denklemler aşağıda (ledgerCheck).
+  const bal = async q => Object.fromEntries((await get("Hesap Planı Mizanı", `/api/workspace/ledger${q}`)).trial.accounts.filter(row => Math.abs(row.balance) > 0.004).map(row => [row.code, row.balance]));
+  const hesap = { tum: await bal(""), k: await bal("?from=2000-01-01&to=2026-12-31") };
   const cm = await get("Cari Mizanı", "/api/workspace/overview/mizan?from=2027-01-01&to=2027-12-31&idle=1");
   const cariMizani = Object.fromEntries(cm.rows.map(row => [row.name, [row.opening, row.debit, row.credit, row.closing]]));
   const stok = (await get("stok", "/api/workspace/stock")).items?.map(item => [item.name, item.qty, item.value ?? item.stockValue ?? null]).sort((a, b) => String(a[0]).localeCompare(String(b[0])));
@@ -72,6 +74,36 @@ async function snapshot(api, co) {
     tahsilat: await report("cari-tahsilat"), taksit: await report("taksit-tahsilatlari"), kasa: await report("kasa-hareketleri"), kdv: await report("kdv-ozeti"),
     hesap, cariMizani, stok,
   };
+}
+const OCAK_FATURASIZ_GIRIS = 20;
+const RESULT = /^[67]\d\d$/;
+/** BİLİNEN FARKLAR (karar metninden — sayılmaz, ayrı listelenir): S-D4A8-2 = B (kullanıcı 04.12.2026 BM-SORU-4: "BİLİNEN FARK (kullanıcı kabul etti): o durumda yeni yılın KDV Özeti'nde
+ *  'Önceki Dönemden Devreden' satırı devirsiz dosyadan farklı olabilir — hesap bakiyeleri aynı") — önceki yılın mahsupsuz aylarının KDV Özeti satırı ('Mahsup Edilmemiş Ay') devirli dosyada yok. */
+const KNOWN = [{ yer: /^[^.]+\.kdv\.ozet\.\d+$/, kosul: row => JSON.stringify(row.devirsiz || row.devirli || "").includes("Mahsup Edilmemiş Ay") && /2025/.test(JSON.stringify(row.devirsiz || "")), karar: "S-D4A8-2 = B (BM-SORU-4) — BİLİNEN FARK" }];
+const EQUITY = /^(570|580|590|591)$/;
+const r2 = n => Math.round(n * 100) / 100;
+/** Devirli = devirsiz (Hesap Planı Mizanı bakiyeleri): (1) sonuç dışı, 153 ve 570/580/590/591 dışı her hesap AYNI bakiye; (2) 6xx / 7xx: devirli = devirsiz − devirsizin K'deki bakiyesi
+ *  (yeni yılın hareketi); (3) devirli 153 = stok listesinin değer toplamı (devir stok değerini 153 açılışına taşır; devirsiz dosyada 153 yok); (4) denge: devirli (153 + 570/580/590/591) =
+ *  devirsiz (570/580/590/591) + devirsizin K'deki sonuç hesapları toplamı. */
+function ledgerCheck(co, a, b, stokDeger) {
+  const codes = new Set([...Object.keys(a.tum), ...Object.keys(b.tum)]);
+  const rows = [];
+  for (const code of [...codes].sort()) {
+    const dl = a.tum[code] || 0;
+    const ds = b.tum[code] || 0;
+    let want = ds;
+    if (RESULT.test(code)) want = r2(ds - (b.k[code] || 0));
+    // 153: stok listesi bugünün (05.01.2027) değeri; uret.mjs'in 03.01.2027 faturasız Ocak girişi (5 Adet × 4,00 = 20,00 — deftere yazılmaz) K değerinde yok (girdiden, ders 5).
+    else if (code === "153") want = r2(stokDeger - OCAK_FATURASIZ_GIRIS);
+    else if (EQUITY.test(code)) continue;
+    rows.push({ code, devirli: dl, beklenen: want });
+    if (Math.abs(dl - want) > 0.004) out.farklar.push({ yer: `${co}.hesapBakiye.${code}`, devirli: dl, beklenen: want, devirsiz: ds, devirsizK: b.k[code] || 0 });
+  }
+  const sum = (obj, re) => r2(Object.entries(obj).filter(([code]) => re.test(code)).reduce((acc, [, v]) => acc + v, 0));
+  const sol = r2((a.tum["153"] || 0) + sum(a.tum, EQUITY));
+  const sag = r2(sum(b.tum, EQUITY) + sum(b.k, RESULT));
+  if (Math.abs(sol - sag) > 0.004) out.farklar.push({ yer: `${co}.ozkaynakDengesi`, devirli: sol, beklenen: sag });
+  return { satir: rows.length, devirli153: a.tum["153"] || 0, stokDeger: r2(stokDeger), ozkaynakDevirli: sol, ozkaynakBeklenen: sag, sonucK: sum(b.k, RESULT) };
 }
 function diff(prefix, a, b) {
   if (JSON.stringify(a) === JSON.stringify(b)) return;
@@ -87,6 +119,8 @@ const kaynak = await open("devirli");
 for (const co of COS) {
   step(`göç ${co}`, { v251Surum: OLD.sirketler[co].surum, devirsiz: userVersion(fileOf(devirsiz, co)), devirli: userVersion(fileOf(kaynak, co)) });
   step(`Mutabakat açılış ${co}`, { devirsiz: await integrity(devirsiz.side.api, co), devirli: await integrity(kaynak.side.api, co) });
+  // İkinci şirketin dosyası açılışta değil İLK ERİŞİMDE göç eder (ilk koşu: açılışta 54) — Mutabakat isteğinden sonra yeniden okunur.
+  step(`göç (ilk erişimden sonra) ${co}`, { devirsiz: userVersion(fileOf(devirsiz, co)), devirli: userVersion(fileOf(kaynak, co)) });
 }
 // 001: KDV ön denetimi (İş 4) — Aralık 2026 durdurur, 2025 uyarır.
 const first = COS[0];
@@ -107,24 +141,35 @@ for (const co of COS) {
   step(`kuru koşu ${co}`, { state: dry.job.state, uyarir: (dry.preview.result?.onDenetim?.uyarir || []).map(row => row.kod), hata: dry.job.error || dry.job.ileti || null });
   const done = await takas(kaynak.side.api, { company: co });
   step(`takaslı devir ${co}`, { state: done.job.state, hata: done.job.state === "done" ? null : JSON.stringify(done.job).slice(0, 1500) });
+  // Devir hazırlanınca program yeniden başlatılmayı bekler (bütün şirketlerde kayıt kapalı — 503 'maintenance'; ilk koşuda 002'nin ön izlemesi böyle durdu): yeni yıl dosyası
+  // yeniden açılışta devreye girer. Sıradaki şirketin devrinden önce yeniden başlatılır; öbür şirketin dosyası yeniden açılıştan SONRA da aynı olmalı.
+  kaynak.side = await restart(kaynak.side);
   for (const [x, digest] of others) step(`${co} devri ${x}'i değiştirmedi`, { ayni: dataDigest(fileOf(kaynak, x)) === digest });
 }
-const devirli = await restart(kaynak.side);
+const devirli = kaynak.side;
 for (const co of COS) {
   const a = await snapshot(devirli.api, co);
   const b = await snapshot(devirsiz.side.api, co);
   const before = out.farklar.length;
-  diff(co, a, b);
+  const { hesap: ha, ...ra } = a;
+  const { hesap: hb, ...rb } = b;
+  diff(co, ra, rb);
+  const stokDeger = (b.stok || []).reduce((acc, row) => acc + (Number(row[2]) || 0), 0);
+  const defter = ledgerCheck(co, ha, hb, stokDeger);
   out.sirketler[co] = {
     mutabakatDevirli: await integrity(devirli.api, co), mutabakatDevirsiz: await integrity(devirsiz.side.api, co),
     fark: out.farklar.length - before, cariSayisi: Object.keys(a.cari).length, vadeTakvim: a.takvim.length,
     gecYuklenen: { cari: a.cari["Geç Yüklenen Öğrenci"] || null, taksitOcak: a.taksit.ozet ?? null },
-    kdv: Object.fromEntries(["190", "191", "360", "391"].map(code => [code, a.hesap[code] || null])),
+    kdv: Object.fromEntries(["190", "191", "360", "391"].map(code => [code, [ha.tum[code] ?? 0, hb.tum[code] ?? 0]])), defter,
   };
   step(`devirli = devirsiz ${co}`, out.sirketler[co]);
 }
 await devirli.server.app.close().catch(() => {});
 await devirsiz.side.server.app.close().catch(() => {});
+writeFileSync(path.join(IS, "zincir-sonuc.json"), `${JSON.stringify(out, null, 2)}\n`);
+out.bilinenFarklar = out.farklar.filter(row => KNOWN.some(k => k.yer.test(row.yer) && k.kosul(row))).map(row => ({ ...row, karar: KNOWN.find(k => k.yer.test(row.yer) && k.kosul(row)).karar }));
+out.farklar = out.farklar.filter(row => !KNOWN.some(k => k.yer.test(row.yer) && k.kosul(row)));
+for (const row of out.bilinenFarklar) console.log(`BILINEN ${JSON.stringify(row).slice(0, 500)}`);
 writeFileSync(path.join(IS, "zincir-sonuc.json"), `${JSON.stringify(out, null, 2)}\n`);
 const bad = out.farklar.length > 0 || out.adimlar.some(row => row.state && row.state !== "done" && !/ön izleme/.test(row.ad)) || out.adimlar.some(row => row.ayni === false)
   || Object.values(out.sirketler).some(row => !row.mutabakatDevirli.ok || !row.mutabakatDevirsiz.ok);
