@@ -1,0 +1,17 @@
+
+[kanit] d4a11-r-komsu-birim-UTC: GEÇTİ · çıkış 0 · 11/11 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit adcd0cc +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+[kanit] d4a11-r-komsu-senaryo-bkt3-canli-yukleme-252-UTC: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 17/18 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit adcd0cc +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+[kanit] d4a11-r-komsu-senaryo-bkt2-canli-252-UTC: GEÇTİ · çıkış 0 · 13/13 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 579b58b +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+[kanit] d4a11-r-komsu-senaryo-bkt2-rapor-merkezi-252-UTC: GEÇTİ · çıkış 0 · 48/48 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 55fca0b +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+[kanit] d4a11-r-komsu-senaryo-grup-raporu-252-UTC: GEÇTİ · çıkış 0 · 50/50 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 55fca0b +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+[kanit] d4a11-r-komsu-suzgec-cubugu-yaris-UTC: GEÇTİ · çıkış 0 · 10/10 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 55fca0b +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+[kanit] d4a11-r-komsu-senaryo-raporlar-UTC: GEÇTİ · çıkış 0 · 87/87 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 55fca0b +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+
+[kanit] d4a11-r-komsu-birim-Europe_Istanbul: GEÇTİ · çıkış 0 · 11/11 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 55fca0b +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+[kanit] d4a11-r-komsu-senaryo-bkt3-canli-yukleme-252-Europe_Istanbul: GEÇTİ · çıkış 0 · 19/19 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 55fca0b +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+[kanit] d4a11-r-komsu-senaryo-bkt2-canli-252-Europe_Istanbul: GEÇTİ · çıkış 0 · 13/13 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 55fca0b +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+[kanit] d4a11-r-komsu-senaryo-bkt2-rapor-merkezi-252-Europe_Istanbul: GEÇTİ · çıkış 0 · 48/48 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 7cc7d95 +1 değişmiş dosya +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+[kanit] d4a11-r-komsu-senaryo-grup-raporu-252-Europe_Istanbul: GEÇTİ · çıkış 0 · 50/50 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 87bf226 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+[kanit] d4a11-r-komsu-suzgec-cubugu-yaris-Europe_Istanbul: GEÇTİ · çıkış 0 · 10/10 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 87bf226 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+[kanit] d4a11-r-komsu-senaryo-raporlar-Europe_Istanbul: GEÇTİ · çıkış 0 · 87/87 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 87bf226 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+KOMSU-R BITTI

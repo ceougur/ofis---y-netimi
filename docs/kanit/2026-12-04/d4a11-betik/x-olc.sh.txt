@@ -1,0 +1,13 @@
+#!/bin/bash
+# İş 0 (b) / (d) — TUR 8 deney betiği (uret8.mjs) sekiz POS alt durumu + iki KDV senaryosu, verilen kökte, iki TZ. Kullanım: x-olc.sh <kök> <etiket>
+SP=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+R=$1; L=$2; O=$SP/d4a11/x/$L
+mkdir -p $O /dev/shm/d4a11-tmp
+cd $R || exit 1
+for tz in UTC Europe/Istanbul; do t=${tz//\//_}
+  for s in pos-temel pos-iade-ocak pos-iki-pos pos-sifir pos-taksit pos-kdv pos-k-oncesi pos-k-gunu kdv-mahsupsuz kdv-mahsuplu; do
+    TZ=$tz TMPDIR=/dev/shm/d4a11-tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 timeout -k 5 300 bash $SP/yuk-kilit.sh node $SP/d4a11/betik/uret8.mjs $R $s > $O/$s-$t.txt 2>&1
+    echo "$s $t çıkış $? $(date -u +%H:%M:%S)"
+  done
+done
+echo X-OLC BITTI

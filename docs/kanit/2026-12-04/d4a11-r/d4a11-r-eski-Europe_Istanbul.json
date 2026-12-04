@@ -1,0 +1,108 @@
+{
+  "ad": "d4a11-r-eski-Europe_Istanbul",
+  "komut": "node test/e2e/senaryo-d4a11-rapor-merkezi-252.mjs",
+  "commit": "7bb56d471db214fe2e228470c93ae7c8428a30c9",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T11:38:38.676Z",
+  "sure_sn": 73.7,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 22,
+    "gecen": 7,
+    "basarisiz": 15,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 15 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "T1 para olayı: Başlangıç kutusu '2026-10-25' kalır (kutu '2026-12-04')",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "T1 para olayı: odak Bitiş kutusunda kalır (odak BODY)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "T1 para olayı: ana alan yeniden kurulmaz (kurulum 2)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "T1 para olayı: ön izleme isteği atılmaz (istek 1)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "T1 para olayı: 'Sunucuya ulaşılamadı' yazısı kalır",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "(b) bağlanışta eşitleme gerçekten oldu (eşitleme 0) — adım ayırt edici",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "(b)/(c) eşitleme ve planlı yenilemeden sonra kutu '2026-12-04', odak BODY, kurulum 2",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "(b)/(c) ön izleme isteği atılmaz (istek 1)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Ön İzle: istek yazılan dönemle (from 2026-12-04)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "T2 üç para olayı: cari araması 'Al' kalır (kutu '')",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "T2: odak cari aramasında (odak BODY)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "T2: ana alan yeniden kurulmaz (kurulum 3)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "T2: öneri listesi açık",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "R kalıcı 500: para olaylarında ön izleme isteği yok (istek 4)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "R kalıcı 500: 'Sunucu işlemi tamamlayamadı.' bildirimi tekrarlanmaz (yeni bildirim 4 [\"Sunucu işlemi tamamlayamadı.\",\"Sunucu işlemi tamamlayamadı.\",\"Sunucu işlemi tamamlayamadı.\",\"Sunucu işlemi tamamlayamadı.\"])",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a11/kanit/2026-12-04/d4a11-r-eski-Europe_Istanbul.log",
+  "klasor": "/dev/shm/d4a11-eski",
+  "ham_cikti_sha256": "7b3b054c91292c9e3cda5490d41b1e16e641c099958b12d7e67cdbc7b48a6184",
+  "ham_cikti_bayt": 1924
+}

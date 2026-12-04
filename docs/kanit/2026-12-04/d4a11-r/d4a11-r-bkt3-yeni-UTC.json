@@ -1,0 +1,32 @@
+{
+  "ad": "d4a11-r-bkt3-yeni-UTC",
+  "komut": "node test/e2e/senaryo-bkt3-canli-yukleme-252.mjs",
+  "commit": "c66bf3fa9e8122fffe1434713569b680dcdc1eab",
+  "dal": "worktree-agent-aeb3a323275a772bb",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T12:01:15.660Z",
+  "sure_sn": 129.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 19,
+    "gecen": 19,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a11/kanit/2026-12-04/d4a11-r-bkt3-yeni-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-aeb3a323275a772bb",
+  "ham_cikti_sha256": "3ff0a00938ab9e38cbc9db8da7968d3b4943897b2ae65f00ff7fefe146f6ccbb",
+  "ham_cikti_bayt": 3831
+}

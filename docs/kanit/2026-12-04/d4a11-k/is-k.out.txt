@@ -1,0 +1,16 @@
+ok 1 - M10 devirin alt defter iletisinde 'önce Ters Kaydet' adımı düşsün — YAKALANDI (kırmızı test 1)
+ok 2 - N2 POS iadesi yine ayrı kalem olsun (S-SUR-1 = B) — YAKALANDI (kırmızı test 8)
+ok 3 - M11 etkin fiş ekran yanıtında görünmesin (Kilidi Kaldır etkin görünür) — YAKALANDI (kırmızı test 1)
+# tests 3
+# pass 3
+# fail 0
+[kanit] d4a11-k-mutant-UTC: GEÇTİ · çıkış 0 · 3/3 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 579b58b +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+ok 1 - M10 devirin alt defter iletisinde 'önce Ters Kaydet' adımı düşsün — YAKALANDI (kırmızı test 1)
+ok 2 - N2 POS iadesi yine ayrı kalem olsun (S-SUR-1 = B) — YAKALANDI (kırmızı test 8)
+ok 3 - M11 etkin fiş ekran yanıtında görünmesin (Kilidi Kaldır etkin görünür) — YAKALANDI (kırmızı test 1)
+# tests 3
+# pass 3
+# fail 0
+[kanit] d4a11-k-mutant-Europe_Istanbul: GEÇTİ · çıkış 0 · 3/3 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 579b58b +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+?? node_modules
+IS-K BITTI

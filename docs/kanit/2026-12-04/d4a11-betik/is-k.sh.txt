@@ -1,0 +1,11 @@
+#!/bin/bash
+# İş K — üç mutant (N2, M10, M11) ayrı TAM kopyada (/dev/shm/d4a11-kmut), iki TZ.
+SP=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+K=$SP/d4a11/betik/kos.sh
+C=/dev/shm/d4a11-kmut
+[ -e $C/node_modules ] || ln -s /home/user/ofis---y-netimi/node_modules $C/node_modules
+for tz in UTC Europe/Istanbul; do t=${tz//\//_}
+  timeout -k 5 1700 bash $K d4a11-k-mutant-$t $C $tz node test/kilit-mutasyon-251.mjs --kopya $C --secim N2,M10,M11 2>&1 | grep -E "^(ok|not ok)|^# |\[kanit\] d4a11" | cut -c1-300
+done
+cd $C && git status -s | head -5
+echo IS-K BITTI

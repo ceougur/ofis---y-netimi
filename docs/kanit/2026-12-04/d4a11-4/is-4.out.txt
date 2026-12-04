@@ -1,0 +1,18 @@
+[kanit] d4a11-4-yeni-UTC: GEÇTİ · çıkış 0 · 6/6 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 87bf226 +1 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+[kanit] d4a11-4-eski-UTC: BAŞARISIZ (çıkış 1; 6 başarısız, 0 iptal) · çıkış 1 · 0/6 geçti, 6 başarısız, 0 iptal, 0 atlanan · commit 7bb56d4 +1 değişmiş dosya +3 izlenmeyen · lin
+[kanit] d4a11-4-yeni-Europe_Istanbul: GEÇTİ · çıkış 0 · 6/6 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit c66bf3f +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+[kanit] d4a11-4-eski-Europe_Istanbul: BAŞARISIZ (çıkış 1; 6 başarısız, 0 iptal) · çıkış 1 · 0/6 geçti, 6 başarısız, 0 iptal, 0 atlanan · commit 7bb56d4 +1 değişmiş dosya +3 izlen
+[kanit] d4a11-r-bkt3-yeni-UTC: GEÇTİ · çıkış 0 · 19/19 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit c66bf3f +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+[kanit] d4a11-r-bkt3-eski-UTC: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 18/19 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit 7bb56d4 +2 değişmiş dosya +2 izlenmeyen
+b4 komşu taban UTC 0
+b4 komşu yeni UTC 0
+b6 yeni UTC 0
+b6 taban UTC 0
+b4 komşu taban Europe_Istanbul 0
+b4 komşu yeni Europe_Istanbul 0
+b6 yeni Europe_Istanbul 0
+b6 taban Europe_Istanbul 0
+ M test/platform-tasinabilirlik.test.mjs
+?? node_modules
+?? test/e2e/senaryo-d4a11-rapor-merkezi-252.mjs
+IS-4 BITTI

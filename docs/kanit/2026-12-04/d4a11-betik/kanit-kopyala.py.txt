@@ -1,0 +1,66 @@
+# D4a TUR 11 — not defterindeki kanıtı depoya kopyalar: python3 -I kanit-kopyala.py <grup...>  (gruplar: r t k 1 4 x betik kahin mut hiz tam)
+# Betikler .txt ekiyle (kaynak tarayıcılar docs/kanit'i program kodu sanmasın). Yalnız harf büyüklüğüyle ayrışan iki ad üretirse durur (ders 33).
+import os, shutil, sys, glob
+SP = "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a11"
+DST = "/home/user/ofis---y-netimi/.claude/worktrees/agent-aeb3a323275a772bb/docs/kanit/2026-12-04"
+K = SP + "/kanit/2026-12-04"
+def cp(src, dst_dir, name=None):
+    os.makedirs(dst_dir, exist_ok=True)
+    d = os.path.join(dst_dir, name or os.path.basename(src))
+    shutil.copyfile(src, d)
+    return d
+def tree(src, dst_dir):
+    for f in sorted(glob.glob(src + "/*")):
+        if os.path.isfile(f):
+            cp(f, dst_dir)
+out = []
+for g in sys.argv[1:]:
+    if g == "r":
+        for f in glob.glob(K + "/d4a11-r-*"): out.append(cp(f, DST + "/d4a11-r"))
+        out.append(cp(SP + "/komsu-r.out", DST + "/d4a11-r", "komsu-r.out.txt"))
+        for e in ["r-yeni-UTC", "r-yeni-Europe_Istanbul", "r-eski-UTC", "bkt3-yeni-UTC"]:
+            tree(SP + "/ekran/" + e, DST + "/d4a11-r/ekran-" + e)
+    elif g == "t":
+        for f in glob.glob(K + "/d4a11-t-*"): out.append(cp(f, DST + "/d4a11-t"))
+    elif g == "k":
+        for f in glob.glob(K + "/d4a11-k-*"): out.append(cp(f, DST + "/d4a11-k"))
+        for f in ["kmut-kuru-taban.txt", "kmut-kuru-yeni.txt"]: out.append(cp(SP + "/" + f, DST + "/d4a11-k"))
+        out.append(cp(SP + "/is-k.out", DST + "/d4a11-k", "is-k.out.txt"))
+    elif g == "1":
+        for f in glob.glob(K + "/d4a11-1-*"): out.append(cp(f, DST + "/d4a11-1"))
+        out.append(cp(SP + "/is-1.out", DST + "/d4a11-1", "is-1.out.txt"))
+        for f in glob.glob(SP + "/b4/*.txt"): out.append(cp(f, DST + "/d4a11-b4"))
+    elif g == "4":
+        for f in glob.glob(K + "/d4a11-4-*"): out.append(cp(f, DST + "/d4a11-4"))
+        out.append(cp(SP + "/is-4.out", DST + "/d4a11-4", "is-4.out.txt"))
+        for f in glob.glob(SP + "/b6/*.txt"): out.append(cp(f, DST + "/d4a11-b6"))
+    elif g == "x":
+        for f in glob.glob(SP + "/x/taban/*.txt"): out.append(cp(f, DST + "/d4a11-x/taban"))
+        out.append(cp(SP + "/x-taban.out", DST + "/d4a11-x", "x-taban.out.txt"))
+    elif g == "betik":
+        for f in glob.glob(SP + "/betik/*"):
+            if os.path.isfile(f): out.append(cp(f, DST + "/d4a11-betik", os.path.basename(f) + ".txt"))
+    elif g == "kahin":
+        for f in glob.glob(K + "/d4a11-kahin-*"): out.append(cp(f, DST + "/d4a11-kahin"))
+        for f in glob.glob(SP + "/kahin/*.out"): out.append(cp(f, DST + "/d4a11-kahin", os.path.basename(f) + ".txt"))
+        for f in glob.glob(SP + "/kahin/*.txt"): out.append(cp(f, DST + "/d4a11-kahin"))
+        for f in ["kahin-yeni.out", "kahin-taban.out"]:
+            if os.path.exists(SP + "/" + f): out.append(cp(SP + "/" + f, DST + "/d4a11-kahin", f + ".txt"))
+    elif g == "mut":
+        for f in glob.glob(K + "/d4a11-mut-*"): out.append(cp(f, DST + "/d4a11-mutasyon"))
+        for f in glob.glob(SP + "/mut*.out"): out.append(cp(f, DST + "/d4a11-mutasyon", os.path.basename(f) + ".txt"))
+    elif g == "hiz":
+        for f in glob.glob(SP + "/hiz/*"):
+            if os.path.isfile(f): out.append(cp(f, DST + "/d4a11-hiz", os.path.basename(f) if f.endswith(".txt") else os.path.basename(f) + ".txt"))
+    elif g == "tam":
+        for f in glob.glob(K + "/d4a11-tam-*"): out.append(cp(f, DST + "/d4a11-tam"))
+        for f in glob.glob(SP + "/tam*.out"): out.append(cp(f, DST + "/d4a11-tam", os.path.basename(f) + ".txt"))
+# ders 33: aynı klasörde yalnız harf büyüklüğüyle ayrışan iki ad
+seen = {}
+for root, dirs, files in os.walk(DST):
+    for n in dirs + files:
+        k = (root, n.upper())
+        if k in seen and seen[k] != n:
+            print("HARF ÇAKIŞMASI", root, seen[k], n); sys.exit(1)
+        seen[k] = n
+print(len(out), "dosya kopyalandı")

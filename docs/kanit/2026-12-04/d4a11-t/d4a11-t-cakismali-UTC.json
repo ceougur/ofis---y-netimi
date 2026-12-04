@@ -1,0 +1,38 @@
+{
+  "ad": "d4a11-t-cakismali-UTC",
+  "komut": "node --test test/platform-tasinabilirlik.test.mjs",
+  "commit": "ffde0a74051a470e0a330d5840262fc976ab6369",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T11:42:36.001Z",
+  "sure_sn": 1.2,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 8,
+    "gecen": 7,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "platform taşınabilirliği: aynı klasörde yalnız harf büyüklüğüyle ayrışan iki ad yok (ders 33) › depodaki (izlenen) adlarda harf büyüklüğü çakışması yok",
+      "konum": "test/platform-tasinabilirlik.test.mjs:143:3",
+      "hata": "Windows'ta biri ötekinin üstüne yazılır — aynı klasörde yalnız harf büyüklüğüyle ayrışan adlar: · docs/kanit/2026-12-03/d4a2-ice-UTC.json ↔ docs/kanit/2026-12-03/d4a2-ice-utc.json · docs/kanit/2026-12-03/d4a2-ice-UTC.log ↔ docs/kanit/2026-12-03/d4a2-ice-utc.log (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a11/kanit/2026-12-04/d4a11-t-cakismali-UTC.log",
+  "klasor": "/dev/shm/d4a11-harf",
+  "ham_cikti_sha256": "baa1db285825861a52716edc9bd993c88fd38fcf42dc7dc4067495390fcd8490",
+  "ham_cikti_bayt": 4570
+}

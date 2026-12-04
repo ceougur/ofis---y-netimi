@@ -1,0 +1,19 @@
+// İş K — kilit mutasyon aracının KURU denetimi: her mutantın kaynak metni kendi dosyasında kaç kez geçiyor (TAM bir kez olmalı).
+// Kullanım: node kmut-kuru.mjs <kök>   (aracın MUTANTS dizisi ve sabitleri kaynaktan okunur; araç koşulmaz)
+import { readFileSync } from "node:fs";
+import path from "node:path";
+
+const ROOT = path.resolve(process.argv[2] || ".");
+const src = readFileSync(path.join(ROOT, "test/kilit-mutasyon-251.mjs"), "utf8");
+const start = src.indexOf("const Q = ");
+const end = src.indexOf("\n];", src.indexOf("const MUTANTS = [")) + 3;
+const MUTANTS = new Function(`${src.slice(start, end)}\nreturn MUTANTS;`)();
+let bad = 0;
+for (const m of MUTANTS) {
+  const text = readFileSync(path.join(ROOT, m.file), "utf8");
+  const n = text.split(m.from).length - 1;
+  if (n !== 1) bad += 1;
+  console.log(`${n === 1 ? "GEÇERLİ " : "GEÇERSİZ"} ${n} kez · ${m.ad.split(" ")[0]} · ${m.file}`);
+}
+console.log(`# mutant ${MUTANTS.length} · geçerli ${MUTANTS.length - bad} · geçersiz ${bad}`);
+process.exit(bad ? 1 : 0);

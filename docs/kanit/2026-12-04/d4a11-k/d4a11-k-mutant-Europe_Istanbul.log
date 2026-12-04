@@ -1,0 +1,6 @@
+ok 1 - M10 devirin alt defter iletisinde 'önce Ters Kaydet' adımı düşsün — YAKALANDI (kırmızı test 1)
+ok 2 - N2 POS iadesi yine ayrı kalem olsun (S-SUR-1 = B) — YAKALANDI (kırmızı test 8)
+ok 3 - M11 etkin fiş ekran yanıtında görünmesin (Kilidi Kaldır etkin görünür) — YAKALANDI (kırmızı test 1)
+# tests 3
+# pass 3
+# fail 0
