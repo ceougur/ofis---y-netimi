@@ -50,6 +50,7 @@ GÖÇ: YOK — 64 KULLANILMADI (saklı veri biçimi değişmedi; iz satırı mev
 
 Testler (yeni): `test/devir-d4a10-sur7.test.mjs` (13), `test/devir-d4a10-kapi.test.mjs` (3), `test/devir-d4a10-cari-mizani.test.mjs` (5), `test/devir-d4a10-kdv-kapsam.test.mjs` (4);
 fikstür `test/fixtures/d4a10-v251/uret.mjs.txt`, `zincir.mjs.txt` (`.txt` — `npm test` kalıbına girmez, kaynak tarayıcılarından geçer).
+Mevcut testlerde uyarlama (tam test parça 2'nin iki kırmızısı — İş 4'ün yeni yardımcısı, commit 0b1aeadfb): `test/devir-d3-ileti-tum.test.mjs` olgusuna önceki yılın (2025-11) mahsupsuz ayı eklendi ('kaynakta olup üretilmeyen neden: onceki-yil-kdv-mahsubu'); `test/devir-d3-ileti.test.mjs` izin listesine `oncekiYilKdvIletisi` + gövdesinin `devirIletisi`'nden geçtiği denetimi ('preflight.mjs:429 yardımcıyı atlıyor'). Dar koşu iki TZ: iki dosya yeşil (`d4a10-tam/dar-yeni-d3-*`).
 
 ## 3. TARAMA (değişen kodun komşuları — ders 10)
 | değişen yer | okuyan yollar (test/ taramasıyla) | nasıl denendi |
@@ -224,7 +225,13 @@ boş — Excel kartı yok). SONUÇ: kötüleşme ölçülemedi; KESİN değil (s
 Tarihi'nde) 100 binde boş; devirsiz eşdeğerlik bu yüzden bayt bayt. Sınıf testlerde (d4a10-sur7) ve v2.5.1 zincirinde (her şirkette iki Excel kartı) denendi. Devir evrakı 4 (portföyde gelen).
 
 ## 10. KÂHİN (İş 9)
-(koşu sırada — taban tarafı TUR 9'un 'yeni' koşusu: kodu ad5035650 / 2e25ff905, server/ ve test/bagimsiz/ yolları e8d6fbd84 ile AYNI (git diff --stat boş))
+Taban tarafı TUR 9'un 'yeni' koşusu (`scratchpad/d4a9/kahin/`; kodu ad5035650, server/ ve test/bagimsiz/ yolları e8d6fbd84 ile AYNI — git diff --stat boş, 04.12 okundu). Kanıt `docs/kanit/2026-12-04/d4a10-kahin/` (json + log + ham .out + `surucu-taban-karsilastirma.txt`).
+| koşu | yeni (bu tur) | taban |
+|---|---|---|
+| cari kâhini UTC / İstanbul | 29.333 / 29.333 GEÇTİ (iki TZ) | aynı |
+| defter kâhini UTC / İstanbul | 187 / 187 GEÇTİ (iki TZ) | aynı |
+| kâhin sürücüsü UTC (`npm run test:kahin-devir` sınıfı; çıkış 1 — bilinen kural farkları) | 19.324 geçti / 160 kırmızı / 440 atlanan; FARKLAR 170 | 19.310 / 170 / 444; FARKLAR 180 |
+FARKLAR karşılaştırması (satır satır, çoklu küme): yalnız tabanda olan 10 fark — hepsi `rastgele-7` C4 / EXD1, iki TZ: `bil_arsiv` / `bil_canli_K` / `mz_arsiv` cari C4 program 1.186.069 · kâhin 1.176.069 (fark 10.000 = K sonrası yüklenmiş Excel açılışı) ve `devir` / `devir@sadece_bakiye` EXD1 açık taksitleri (program 30.000 · kâhin 20.000) → İş 1 (7a + Kayıt Tarihi) ile KAPANDI. YALNIZ YENİDE OLAN FARK: YOK (gerileme yok). Sürücünün RED satırları 34 = 34, ÖLÇÜLEMEDİ 10 = 10 (sayıca aynı). Sürücü yalnız UTC koşuldu (görev metni; tabanın da UTC koşusu var).
 
 ## 11. MUTASYON (İş 11) — ayrı kopya `/dev/shm/d4a10-mut` (66a4434f5), iki TZ; kanıt `d4a10-mutasyon/`
 | mutant | yer | UTC | İstanbul | ilk kırmızı |
