@@ -476,11 +476,12 @@ function computeChequeSubTrial(store, { from = "", to = "" } = {}) {
   const devirOn = Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'cheque_events'")) && store.all("PRAGMA table_info(cheque_events)").some(column => column.name === "devir_run");
   const devirCte = devirOn
     ? `devir AS (SELECT ev.cheque_id AS id, ev.date, ev.amount, ev.to_status AS toStatus FROM cheque_events ev
-        WHERE ev.devir_run <> '' AND ev.kind = 'devir' AND ev.rowid = (SELECT MAX(x.rowid) FROM cheque_events x WHERE x.cheque_id = ev.cheque_id AND x.devir_run <> '' AND x.kind = 'devir'))`
+        WHERE ev.devir_run <> '' AND ev.kind = 'devir' AND ev.rowid = (SELECT MAX(x.rowid) FROM cheque_events x WHERE x.cheque_id = ev.cheque_id AND x.devir_run <> '' AND +x.kind = 'devir'))`
     : "devir AS (SELECT '' AS id, '' AS date, 0 AS amount, '' AS toStatus WHERE 0)";
   // Evrakın devir günü (yoksa NULL) — evrak başına dizinli arama (idx_cheque_events_cheque; `devir` CTE'sinin seçtiği olayla aynı: en son devir olayı). CTE'yi evrak başına
-  // yeniden okumak 100 bin veride devirli dosyada ~5,6 sn sürüyordu (ders 47; İş 7 ölçümü).
-  const devirDate = col => (devirOn ? `(SELECT ev.date FROM cheque_events ev WHERE ev.cheque_id = ${col} AND ev.kind = 'devir' AND ev.devir_run <> '' ORDER BY ev.rowid DESC LIMIT 1)` : "NULL");
+  // yeniden okumak 100 bin veride devirli dosyada ~5,6 sn sürüyordu (ders 47; İş 7 ölçümü). `+kind`: istatistiksiz planlayıcı aksi hâlde idx_cheque_events_kind'i seçip
+  // her evrak için BÜTÜN devir olaylarını tarıyor (yeni yıl dosyasında olayların hepsi 'devir'; 6.148 olayda ~4,8 sn) — tekli artı kind dizinini kapatır, evrak dizini kalır.
+  const devirDate = col => (devirOn ? `(SELECT ev.date FROM cheque_events ev WHERE ev.cheque_id = ${col} AND +ev.kind = 'devir' AND ev.devir_run <> '' ORDER BY ev.rowid DESC LIMIT 1)` : "NULL");
   const lines = [
     `SELECT ${bank(`e.kind = 'debt' AND c.direction = 'in' AND e.account_id = c.account_id AND ${returned("c.id")}`, "c.instrument")} AS sub, e.date AS date,
             CASE WHEN e.kind = 'debt' THEN 0 ELSE ${cents("e.amount")} END AS dr, CASE WHEN e.kind = 'debt' THEN ${cents("e.amount")} ELSE 0 END AS cr
