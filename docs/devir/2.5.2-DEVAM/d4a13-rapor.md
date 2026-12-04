@@ -6,6 +6,61 @@ Taban t252-d4a13-taban = 7a2b6adc8. Yedek dalı claude/ajan-252-d4a13.
 - İş 0: 7854332fd (tasarım notu d4a13-tasarim.md + yeniden üretim kanıtı d4a13-is0/).
 - O1: 117edb0d5 — test/devir-d4a13-o1.test.mjs iki TZ 3 / 3; taban 2 / 3 (sınıf (a) 30.06 Cari Mizanı 600 / 1.800 ↔ beklenen 0 / 2.400).
 - O2: a1307f87d — test/devir-d4a13-o2.test.mjs + iki komşu iki TZ 17 / 17; taban 1 / 4 (iki tablo 1 + 1, 336 / 519, KDV 1, yevmiye 2).
+- O2 Mutabakat değerlendirmesi → kaynak denetimi testi c8c4ec906 (test/devir-d4a13-sifirla-kapsam.test.mjs).
 - YENİ BULGU (O1 sırasında): sınıf (a) dosyasında Kural Farkı Düzeltme Fişi'nden sonra devir kuru koşusu 'Devir Denetimi Tutmadı' (519 beklenen 1.800 ↔ bulunan 4.200) — taban ile
   AYNI, iki TZ (kanıt d4a13-o1/bulgu-a/).
-- SÜREN KOŞU: —
+- İş 2 (X): DUR — BAŞ MİMAR KARARI GEREKİYOR (dosya sınırı; aşağıda). KOD YAZILMADI.
+- İş 3, İş S, İş V: YAPILMADI → SONRAKİ DEVİR TURUNA (D4a TUR 14) — görev metninin 'zaman yetmezse' kuralı (X'in DUR'u + zorunlu kanıt 6–9 önce).
+- Kuru birleşim (21:0x UTC): çalışma dalı c1ae77592 ve KİLİT 4b-2 de524e421 ile `git merge-tree --write-tree` ÇAKIŞMASIZ (801b49de4 / b2af73111); KİLİT 4b-2 ile ortak dosya YOK.
+- SÜREN KOŞU: kâhin (yeni) 20:53 UTC başladı (ölçüm kilidi bekleniyor) → docs/kanit/2026-12-04/d4a13-kahin/; mutasyon UTC (kilit bekleniyor) → docs/kanit/2026-12-04/d4a13-mutasyon/;
+  kapsam testi (yeni + taban, iki TZ; kilit bekleniyor) → docs/kanit/2026-12-04/d4a13-o2/kapsam*/.
+
+## X — İŞ 2: DUR (BAŞ MİMAR KARARI GEREKİYOR — dosya sınırı; KOD YAZILMADI)
+Görev metninin kuralı: "X.6 dosya sınırının DIŞINA çıkmak gerekirse DUR". Tasarım (TUR 9 §X.2 (1c) + (3)) POS satışının MODÜL SATIRINI (carinin tahsilat satırı
+`account_entries` / kayıt tahsilatı `payments` / taksit tahsilatı `plan_entries` / perakende `stock_moves`) yeni yıl dosyasında ≤K tarihiyle TUTAR ve carinin defterinde
+yalnız `lib/accounts.mjs accountLedger` / `routes/accounts.mjs entriesOf`'u değiştirmeyi öngörür. Koddan okundu (deney YAPILMADI — sınır dışı değişiklik gerektirdiği koddan kesin):
+1. **Cari Listesi bakiyesi** `server/routes/accounts.mjs:393` (YAZILMAZ): `SELECT account_id, kind, SUM(amount) FROM account_entries GROUP BY account_id, kind` — bütün satırları toplar.
+   Tutulan ≤K POS satırı (30.12, 800) carinin bakiyesinden İKİNCİ KEZ düşer (bir kez devrin net satırında). Bu liste Mutabakat `party:accounts`'un (integrity.mjs:552–565)
+   "kart" tarafı, Rapor Merkezi Cari Listesi / Cari Mizanı süzgeci ve yaşlandırmanın bakiye okumasıdır (routes/accounts.mjs:384–386 yorumu). → `accountLedger`'a iz eklense de
+   Cari Listesi ↔ cari kartı ↔ Hesap Mizanı ayrışır; Mutabakat `party:accounts` kırmızı olur (ya da defter de çift sayarsa ikisi birlikte yanlış).
+2. **Taksit kartı** `routes/accounts.mjs:437` (YAZILMAZ) `planCredit = paid − devirOpening − devirIz` — kartın tutulan ≤K POS tahsilatı `paid`'de, devrin kart açılışı (apply.mjs
+   `odenenMinor − excelIzMinor`) da onu içerir → çift sayım; plan-reader'da açılıştan düşmek (sınır içi) routes/accounts.mjs'in formülünü değiştirmeden kartın `paid`'ini düzeltmez.
+3. **Kayıt tahsilatı** `payments`: göç 56'da `devir_run` sütunu YOK (yalnız account_entries / cash_entries / stock_moves / plan_entries / fin_events / cheque_events) → iz işareti
+   ya yeni göç (bu turda yalnız göç 64 İş S'ye ayrılmış) ya da `fin_events.devir_run` birleştirmesiyle her okuyucuda; kayıt bakiyesi (göç 60 payment_openings açılışı) çift sayar.
+4. **İşaretin kendisi**: `account_entries.devir_run` dolu satır bugün `routes/ledger.mjs:150–160`'ta açılış satırına çevrilip KG-17 net maddesine girer (kind in → credit) — POS satırı
+   için ayrı rol (`devir_role = 'pos'`; sütun göç 62'de var) gerekir; `obligation-input.mjs:198` (KİLİT 4b-2 dosyası — YAZILMAZ) `devir_role <> ''` satırları ödeme rolü sayar.
+5. Mutabakat `pos:source` (pos.mjs 1417–1440; YAZILMAZ) etkin satışın POS'lu MODÜL SATIRINI ister → modül satırını tutmadan (TUR 8 yaması gibi yalnız Banka Fişi açılışı) X'in
+   kabulü (Mutabakat yeşil) pos.mjs değişmeden sağlanamaz.
+SEÇENEKLER (baş mimara; para kuralı DEĞİŞMEZ — S-D4A11-2 = A aynen):
+- **S1 (öneri)**: tasarım aynen + dosya sınırı genişler: tutulan POS modül satırı `devir_run` + `devir_role = 'pos'` (account_entries / plan_entries; payments için `fin_events.devir_run`
+  birleştirmesi, göçsüz); okuyucular bu satırı İZ sayar (tutar 0): `routes/accounts.mjs` (liste toplamı + kart `planCredit`), `routes/plans.mjs` (kartın `paid`'i), kayıt tahsilatı
+  okuyucuları (case-collections, payment_openings açılışı plan-reader'da), `obligation-input.mjs` (KİLİT 4b-2 ile sıra — kesişim), `account-collections.mjs` (`devir_run = ''`
+  süzgeci zaten var), `receivable-aging.mjs`; defterde (sınır içi) B 108.T brüt / A 519 + ≤K komisyonu A 108.T / B 519 (K+1); Alt Hesap Mizanı (`lib/bank/accounts.mjs`
+  subTrialData — YAZILMAZ listesinde değil ama X.6'da da yok) satırı satış gününde (≤K) yerleştirir → 2027 görünümünde sütun farkı (Devir 780 ↔ Hesap Mizanı Borç 800 / Alacak 20;
+  bakiye aynı) — TUR 11 İş 4'ün 'alt = ana' kuralı için o dosya da sınıra girer. Tahmini dokunulan dosya: 8–10; para çekirdeği; ayrı tur + kâhin bakımı.
+- **S2**: 'pos-bekleyen' durdurması 2.5.2'de KALIR (bugünkü güvenli varsayılan; cümle AYNEN — aşağıda); X sonraki sürüme. Kullanıcıya etkisi: K'de valörü K'den sonra olan POS
+  tahsilatı olan müşteri bu sürümde devir yapamaz (iletinin 2. adımı "destek ekibine başvurun").
+- **S3**: devir, K'de bekleyen POS'u yeni yıla 'Bankaya Geçmiş Say' benzeri TEK Banka Fişi açılışıyla (B 108.T net / A 519) taşır ve satışı yeni yılda "devirle bankaya
+  geçmiş" sayar — KULLANICI KARARI S-D4A11-2 = A'nın (brüt + ters komisyon, bankanın dökümü AYNEN) ÖBÜR seçeneği → ders 43: kullanıcıya sorulmadan yapılamaz.
+ÖNERİ: S1, ayrı tur (yalnız X) — kâhin bakımı + dar kontrol; 2.5.2 kapsamı için zaman yetmezse S2 (kullanıcıya söylenir).
+DEVİR NEDEN DURDU — 'pos-bekleyen' cümlesi DEĞİŞMEDİ (TUR 11 kanıtından AYNEN, d4a11-x/taban/pos-temel-UTC.txt):
+  başlık "Bankaya Geçmiş POS Tahsilatı Var"; ne oldu "Devir için son işlem tarihinde (31.12.2026) bankaya geçmemiş POS tahsilatı var: Ziraat POS 780,00 TL."; neden "Bekleyen POS
+  tahsilatının yeni yıla açılışı programın bu sürümünde henüz yazılamıyor; devredilirse bankaya geçiş yeni yılda yanlış bakiye üretir, bu yüzden devir duruyor."; ne yapmalı
+  ["Banka › POS'ta valörü 31.12.2026 ya da öncesi olan bütün POS tahsilatlarının bankaya geçişini işleyin.", "Valörü 31.12.2026 tarihinden sonra olan (bankaya yeni yılda geçecek)
+  tahsilat varsa bu sürümde devir yapılamaz; destek ekibine başvurun.", "Bekleyen tahsilat kalmayınca Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın."]; nereye "Banka › POS".
+X.4 (6) Devri Yenile × bekleyen POS → D4c TUR 2 notu AYNEN sürer (X girmediği için bugün devir zaten durur).
+
+## O1 — MUTABAKAT DEĞERLENDİRMESİ (integrity.mjs YALNIZ OKUNDU; kod YOK)
+Neden yakalamadı: `party:accounts` (integrity.mjs:552–565) carinin Ana Defter bakiyesini (`partyBalances(entries)` — bütün maddeler, TARİHSİZ) Cari Listesi bakiyesiyle (bütün satırlar)
+karşılaştırır. O1'in farkı TUTAR değil YER (sınıf (a): 'Excel'de ödenmiş' 600 cari tarafta 15.06'da, defterde yükleme günü 03.12'de) — tüm zamanların toplamı iki tarafta eşit → yeşil.
+`period-lock` özeti (1185, 1313, 1409) donmuş DEFTERİ (maddeleri) izler; carinin tarihli görünümü (Cari Mizanı / Ekstre — lib/accounts.mjs accountLedger) donmuş defterin parçası değil.
+ÖNERİ (yama DENENMEDİ — integrity.mjs bu turda yazılmaz): `party:accounts-at-lock` — kilit varken her cari için `accountLedger` bakiyesi (≤ kilit günü) = `partyBalances(entries ≤ kilit)`;
+fark → "Kilitli dönemde carinin defteri ile cari ekstresi ayrıştı". Maliyet: Cari Mizanı'nın kilit gününde bir kez kurulması (100 bin veride ölçülmeli — ders 47). Bu turun kalıcı
+testi (test/devir-d4a13-o1.test.mjs) aynı karşılaştırmayı (Cari Mizanı ↔ Hesap Mizanı 120, 30.06 / 30.11 / 31.12) iki sınıfta yapar.
+
+## O2 — MUTABAKAT DEĞERLENDİRMESİ (integrity.mjs YALNIZ OKUNDU; kod YOK)
+Neden yakalamadı: göç 60 / 63 tabloları KENDİ alt defteridir — Ana Defter maddesi onlardan türer (B 336 / A 519 ya da KDV ↔ 519; dengeli), karşılaştırılacak ikinci kaynak (cari / kasa /
+banka satırı) yok; `balance`, `gl:*` ve `party:*` yeşil kalır (tabanda yeniden üretildi: sıfırlamadan sonra iki tablo 1 + 1, Mutabakat yeşil). Bu sınıf (bir B tablosu sıfırlama listesinden
+düşer) Mutabakat'la değil KAYNAK denetimiyle yakalanır → bu turda eklendi: `test/devir-d4a13-sifirla-kapsam.test.mjs` — plan sınıfı B olan her tablo (plan-reader DEVIR_TABLE_CLASSES)
+sıfırlama listelerinde ya da kendi silme işlevi olan dört defter tablosunda (ledger_vouchers / lines — clearVouchers; ledger_snapshot_runs / ledger_valuation_cards — clearSnapshots).
+Tabanda kırmızı (payment_openings, vat_invoice_openings), bende yeşil (iki TZ — tablo aşağıda). Sonraki göçte eklenen B tablosu da yakalanır.
