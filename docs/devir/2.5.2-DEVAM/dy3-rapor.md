@@ -2,7 +2,7 @@
 
 SONUÇ (taslak; her iş bitince güncellenir): bkz. §0.
 
-SÜREN KOŞU: tam test parça 07 (UTC, 79 dosya; başlangıç 14:06 UTC; kanıt scratchpad/dy3/kanit/2026-12-04/dy3-tam-p07.*)
+SÜREN KOŞU: tam test zinciri (parça 07…) + İş 6 TUR 10 mutasyonu (başlangıç 14:16 UTC; kanıt scratchpad/dy3/mut/)
 
 ## Hazırlık
 | kopya | kurulum | denetim |
@@ -87,3 +87,19 @@ Kanıt `docs/kanit/2026-12-04/dy3-d4a10/is5/` (kanit.mjs kayıtları `dy3-surucu
 ÖLÇÜLEMEDİ AÇIKLAMASI (bulgu DEĞİL): TUR 10'un kendi koşusunda da taban → yeni 'atlanan' 444 → 440 (−4) ve 'ÖLÇÜLEMEDİ' özet satırı 418'di; benim t9 → sin 448 → 444 (−4), ÖLÇÜLEMEDİ 426 → 422: TUR 10'un etkisi İKİ koşuda da AYNI (−4 ÖLÇÜLEMEDİ → AYNI'ya; özet satırı t9 'AYNI 19.276 · P 24 · SINIFLANMADI 8' → sin 'AYNI 19.290 · P 18 · SINIFLANMADI 4': +14 AYNI = 10 kapanan fark + 4 ölçülebilir olan). Raporun '10 = 10' sayısı bu sürücü çıktısında karşılığını bulamadım (ÖN DENETİM DURDURUR listesi iki tarafta 10 = 10 satır — muhtemelen o) — DOĞRULANMADI (sayım yöntemi raporda yazılı değil).
 MUTLAK SAYILAR: toplam denetim 20.912 (TUR 10: 19.924; +988), U 1.018 (TUR 10: 474), ÖLÇÜLEMEDİ +4 — taban artık çalışma dalının KC-35 + SE2 birleşimini içeriyor (Gider Ödemesi senaryoları kâhinde 'program özelliği yok' / bekleyen; cari kâhini de 121 → 129 senaryo). İki taraf AYNI sürücüyle, AYNI tabanla koşulduğu için fark yalnız TUR 10'un ürün kodudur.
 Sürücü çıktı klasörleri (`/dev/shm/dy3-surucu-t9`, `/dev/shm/dy3-surucu-sin`, 34 MB'şar) karşılaştırmadan sonra TAM yoluyla silindi.
+
+## 6. TUR 10 MUTASYONU — birleşim ağacının kopyasında (İş 6)
+Kanıt `docs/kanit/2026-12-04/dy3-d4a10/is6/` (her mutant × TZ ham çıktı `M*-<TZ>.txt`, özet `mut10-<TZ>-konsol.txt`, betik `mutant.py.txt` = TUR 10'un `mutant.py.txt`'i; YALNIZ üç satır değişti: ROOT `/dev/shm/dy3-mut`, OUT kendi not defteri klasörüm, TMPDIR `/dev/shm/dy3-tmp`). Kopya `/dev/shm/dy3-mut` = sınama ağacının HEAD'i (b54cc7443; ürün kodu birleşimle aynı), seyrek. Komut: `python3 -I mutant.py <TZ>` (kanit.mjs `dy3-mut10-<TZ>` — biçimi tanımadığı için kayıt BELİRSİZ / çıkış 1 görünebilir; sonuç satırları aşağıda).
+| mutant | UTC | İstanbul | kırmızı test adları ↔ TUR 10 `d4a10-mutasyon/` | sonuç |
+|---|---|---|---|---|
+| M1 kapı düzenli ifadesi | YAKALANDI (3 / 2 / 1 / 0) | YAKALANDI | AYNI | AYNI |
+| M2 Cari Mizanı Devir koşulu | YAKALANDI (5 / 2 / 3 / 0) | YAKALANDI | AYNI | AYNI |
+| M3 KDV yıl süzgeci | YAKALANDI (4 / 2 / 2 / 0) | YAKALANDI | AYNI | AYNI |
+| M4 önceki yıl uyarısı | YAKALANDI (4 / 2 / 2 / 0) | YAKALANDI | AYNI | AYNI |
+| M5 ekstre Kayıt Tarihi | YAKALANDI (13 / 10 / 3 / 0) | YAKALANDI | AYNI | AYNI |
+| M6 Tahsilat yükleme günü | YAKALANDI (13 / 11 / 2 / 0) | YAKALANDI | AYNI | AYNI |
+| M7 devir açılışı izi | YAKALANDI (13 / 12 / 1 / 0) | YAKALANDI | AYNI | AYNI |
+| M8 Cari Listesi izi | YAKALANDI (13 / 10 / 0 / 3 iptal) | YAKALANDI (3 iptal) | AYNI; kuru koşu iletisi AYNEN: "Devir Denetimi Tutmadı" — "Mutabakat Testi'nde 120 Alıcılar (Müşteri Carileri) (alt defter ↔ Ana Defter): beklenen borç yönünde 4.000,00 TL, bulunan borç yönünde 8.000,00 TL." (iki TZ; TUR 10'unkiyle `neOldu` birebir) | AYNI |
+| M9 iz ledger'da alacak | YAKALANDI (13 / 12 / 1 / 0) | YAKALANDI | AYNI | AYNI |
+| M10 arşiv izi budanır | YAKALANDI (13 / 10 / 0 / 3 iptal) | YAKALANDI (3 iptal) | AYNI; "Devir Denetimi Tutmadı" — "İlk 3 fark: 120 Alıcılar (Müşteri Carileri) (cari): beklenen borç yönünde 8.000,00 TL, bulunan borç yönünde 12.000,00 TL; 519 … beklenen alacak yönünde 8.000,00 TL …" (iki TZ; `neOldu` TUR 10'unkiyle birebir) | AYNI |
+(sayılar: tests / pass / fail / cancelled; İstanbul sayıları UTC ile aynı.) Toplam 20 / 20 YAKALANDI; geçersiz (kaynak metni bulunamadı) YOK; yaşayan YOK → TUR 10 ucunda (`dy3-mut10`) ek koşu GEREKMEDİ. Her mutanttan sonra kopya temiz ('KOPYA TEMİZ', iki TZ). Kopya `/dev/shm/dy3-mut` TAM yoluyla kaldırıldı.

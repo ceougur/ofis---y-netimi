@@ -1,0 +1,143 @@
+TAP version 13
+# Subtest: D4a TUR 10 — İş 1: S-SUR7-2 = A — devirsiz dosyada defter Kayıt Tarihi'nde, Tahsilat raporları yükleme gününde
+    # Subtest: Cari Ekstre: ödenmiş satırı 15.06.2026'da; tarihli bakiye (30.11.2026) 8.000,00
+    ok 1 - Cari Ekstre: ödenmiş satırı 15.06.2026'da; tarihli bakiye (30.11.2026) 8.000,00
+      ---
+      duration_ms: 0.603623
+      type: 'test'
+      ...
+    # TABLO {"ekstreAcilisGunu":"15.06.2026","bakiye3011":8000,"mizan3011":{"debit":12000,"credit":4000,"closing":8000},"mizanAralik":{"opening":8000,"debit":0,"credit":0},"vadeTakip":[["2026-08-15",4000],["2026-09-15",4000]],"cariTahsilatHaziran":null,"cariTahsilatAralik":{"acilis":4000,"toplam":4000},"taksitTahsilatHaziran":0,"taksitTahsilatAralik":4000,"cariEkraniHaziran":{"acilis":0,"toplam":0},"cariEkraniAralik":{"acilis":4000,"toplam":4000}}
+    # Subtest: Cari Mizanı: 01.01–30.11 Borç 12.000 / Alacak 4.000 / Bakiye 8.000; Aralık Devir 8.000, Alacak 0
+    ok 2 - Cari Mizanı: 01.01–30.11 Borç 12.000 / Alacak 4.000 / Bakiye 8.000; Aralık Devir 8.000, Alacak 0
+      ---
+      duration_ms: 1.095816
+      type: 'test'
+      ...
+    # Subtest: Vade Takip: açık kalemler (15.08 ve 15.09, 4.000'er)
+    ok 3 - Vade Takip: açık kalemler (15.08 ve 15.09, 4.000'er)
+      ---
+      duration_ms: 0.114414
+      type: 'test'
+      ...
+    # Subtest: Tahsilat raporları YÜKLEME GÜNÜNDE (Aralık 4.000, Haziran yok)
+    ok 4 - Tahsilat raporları YÜKLEME GÜNÜNDE (Aralık 4.000, Haziran yok)
+      ---
+      duration_ms: 0.209122
+      type: 'test'
+      ...
+    # Subtest: Mutabakat yeşil
+    ok 5 - Mutabakat yeşil
+      ---
+      duration_ms: 16.416954
+      type: 'test'
+      ...
+    1..5
+ok 1 - D4a TUR 10 — İş 1: S-SUR7-2 = A — devirsiz dosyada defter Kayıt Tarihi'nde, Tahsilat raporları yükleme gününde
+  ---
+  duration_ms: 711.904452
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 10 — İş 1: Vade Takip — Kayıt Tarihi ile yükleme günü arasında başka borcu olan cari (TUR 9 §15 DENENMEDİ)
+    # Subtest: kartın ödenmiş kısmı kartın kendi taksitlerini kapatır; araya giren borç açık kalır (bakiye 9.000)
+    ok 1 - kartın ödenmiş kısmı kartın kendi taksitlerini kapatır; araya giren borç açık kalır (bakiye 9.000)
+      ---
+      duration_ms: 0.420418
+      type: 'test'
+      ...
+    # TABLO {"ekstreAcilisGunu":"15.06.2026","bakiye3011":9000,"mizan3011":{"debit":13000,"credit":4000,"closing":9000},"mizanAralik":{"opening":9000,"debit":0,"credit":0},"vadeTakip":[["2026-08-15",4000],["2026-09-15",4000]],"cariTahsilatHaziran":null,"cariTahsilatAralik":{"acilis":4000,"toplam":4000},"taksitTahsilatHaziran":0,"taksitTahsilatAralik":4000,"cariEkraniHaziran":{"acilis":0,"toplam":0},"cariEkraniAralik":{"acilis":4000,"toplam":4000}}
+    # Subtest: Mutabakat yeşil
+    ok 2 - Mutabakat yeşil
+      ---
+      duration_ms: 13.872419
+      type: 'test'
+      ...
+    1..2
+ok 2 - D4a TUR 10 — İş 1: Vade Takip — Kayıt Tarihi ile yükleme günü arasında başka borcu olan cari (TUR 9 §15 DENENMEDİ)
+  ---
+  duration_ms: 415.474321
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 10 — İş 1: 7a — yükleme K'den SONRA (03.01.2027): devir 'done', devirli = devirsiz
+    # Subtest: devirli = devirsiz (bakiye, Cari Mizanı 2027, ekstre dönem sonu, Vade Takip, üç Tahsilat okuması)
+    not ok 1 - devirli = devirsiz (bakiye, Cari Mizanı 2027, ekstre dönem sonu, Vade Takip, üç Tahsilat okuması)
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: '/dev/shm/dy3-mut/test/devir-d4a10-sur7.test.mjs:122:5'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: sayılar elle: bakiye 8.000; Vade Takip 15.08 / 15.09 4.000'er; Tahsilat Ocak yükleme ayında
+    not ok 2 - sayılar elle: bakiye 8.000; Vade Takip 15.08 / 15.09 4.000'er; Tahsilat Ocak yükleme ayında
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: '/dev/shm/dy3-mut/test/devir-d4a10-sur7.test.mjs:126:5'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: yeni yıl Mutabakat yeşil (iki dosya)
+    not ok 3 - yeni yıl Mutabakat yeşil (iki dosya)
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: '/dev/shm/dy3-mut/test/devir-d4a10-sur7.test.mjs:134:5'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    1..3
+not ok 3 - D4a TUR 10 — İş 1: 7a — yükleme K'den SONRA (03.01.2027): devir 'done', devirli = devirsiz
+  ---
+  duration_ms: 3145.887928
+  type: 'suite'
+  location: '/dev/shm/dy3-mut/test/devir-d4a10-sur7.test.mjs:105:3'
+  failureType: 'hookFailed'
+  error: `devirliKur: kuru koşu bitmedi: [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Hazırlanan kopyalarda devrin denetimi tutmadı: Arşiv Hesap Bakiyeleri = Planın Kapanış Bakiyeleri (Hesap, Alt Hesap, Cari), Tablo Sayıları (Arşiv ≤K + Yeni Yıl >K = Devir Öncesi; Dokunulmazlar Aynı) ve Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı). İlk 3 fark: 120 Alıcılar (Müşteri Carileri) (cari): beklenen borç yönünde 8.000,00 TL, bulunan borç yönünde 12.000,00 TL; 519 Eşleştirilecek Açılış Bakiyeleri: beklenen alacak yönünde 8.000,00 TL, bulunan alacak yönünde 12.000,00 TL; 120 Alıcılar (Müşteri Carileri) (cari): beklenen borç yönünde 12.000,00 TL, bulunan borç yönünde 8.000,00 TL (ve 1 fark daha).","neden":"Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil; fark devrin hesabında.","neYapmali":["Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin.","Devir Raporu'nu (PDF) destek ekibine iletin; verilerinizde düzeltilecek kayıt görünmüyor."],"nereye":{"ekran":"Devir Raporu","hedef":"devir:report"},"git":{"ekran":"Devir Raporu","hedef":"devir:report"},"metin":"Hazırlanan kopyalarda devrin denetimi tutmadı`
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    devirliKur (file:///dev/shm/dy3-mut/test/fixtures/devir-d4a-yeni-yil.mjs:59:41)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async SuiteContext.<anonymous> (file:///dev/shm/dy3-mut/test/devir-d4a10-sur7.test.mjs:115:17)
+    async TestHook.run (node:internal/test_runner/test:1054:7)
+    async Suite.runHook (node:internal/test_runner/test:965:9)
+    async Suite.run (node:internal/test_runner/test:1436:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: D4a TUR 10 — İş 1: olağan — yükleme K'den ÖNCE (03.12.2026): devir 'done', devirli = devirsiz
+    # Subtest: devirli = devirsiz (bakiye, Cari Mizanı 2027, ekstre dönem sonu, Vade Takip, üç Tahsilat okuması)
+    ok 1 - devirli = devirsiz (bakiye, Cari Mizanı 2027, ekstre dönem sonu, Vade Takip, üç Tahsilat okuması)
+      ---
+      duration_ms: 0.325592
+      type: 'test'
+      ...
+    # OLCUM {"devirsiz":{"bakiye":8000,"mizan":{"closing":8000},"mizanSonra":{"opening":8000,"debit":0,"credit":0,"closing":8000},"ekstreDonemSonu":8000,"vadeTakip":[["2026-08-15",4000],["2026-09-15",4000]],"cariTahsilatOcak":null,"taksitTahsilatOcak":0,"cariEkraniOcak":{"acilis":0,"toplam":0}},"devirli":{"bakiye":8000,"mizan":{"closing":8000},"mizanSonra":{"opening":8000,"debit":0,"credit":0,"closing":8000},"ekstreDonemSonu":8000,"vadeTakip":[["2026-08-15",4000],["2026-09-15",4000]],"cariTahsilatOcak":null,"taksitTahsilatOcak":0,"cariEkraniOcak":{"acilis":0,"toplam":0}}}
+    # Subtest: sayılar elle: bakiye 8.000; Vade Takip 15.08 / 15.09 4.000'er; Tahsilat Ocak yükleme ayında
+    ok 2 - sayılar elle: bakiye 8.000; Vade Takip 15.08 / 15.09 4.000'er; Tahsilat Ocak yükleme ayında
+      ---
+      duration_ms: 0.111827
+      type: 'test'
+      ...
+    # Subtest: yeni yıl Mutabakat yeşil (iki dosya)
+    ok 3 - yeni yıl Mutabakat yeşil (iki dosya)
+      ---
+      duration_ms: 76.707392
+      type: 'test'
+      ...
+    1..3
+ok 4 - D4a TUR 10 — İş 1: olağan — yükleme K'den ÖNCE (03.12.2026): devir 'done', devirli = devirsiz
+  ---
+  duration_ms: 3801.363887
+  type: 'suite'
+  ...
+1..4
+# tests 13
+# suites 4
+# pass 10
+# fail 0
+# cancelled 3
+# skipped 0
+# todo 0
+# duration_ms 8892.04516
