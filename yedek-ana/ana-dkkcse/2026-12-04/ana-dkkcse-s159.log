@@ -1,0 +1,18 @@
+s159-b15-sk31-mahsup-kilitten-sonra [TZ=UTC]: 18 olay · yapıldı 14 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 28 ms
+    s159-b15-sk31-mahsup-kilitten-sonra [UTC] öz denetim TAMAM · AYNI 16 · U 1 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+s159-b15-sk31-mahsup-kilitten-sonra [TZ=Europe/Istanbul]: 18 olay · yapıldı 14 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 46 ms
+    s159-b15-sk31-mahsup-kilitten-sonra [Europe/Istanbul] öz denetim TAMAM · AYNI 16 · U 1 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (2 sn + 0 sn)
+
+AYNI 32 · U 2 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara adım 0) · red farkı 0 · uygulanamayan olay 0 · sınıfsız adım farkı 0 · değişmez 0 · öz denetim bozuk 0 · koşu hatası 0
+Ölçüm (olay döngüsü en çok, ms): s159-b15-sk31-mahsup-kilitten-sonra [Europe/Istanbul] 46 (koşu 2 sn; GET ledger ort 7 / en çok 17 ms) · s159-b15-sk31-mahsup-kilitten-sonra [UTC] 28 (koşu 2 sn; GET ledger ort 5 / en çok 13 ms)
+DEVİR: karşılaştırılan devir satırı 0 · BEKLEYEN OLAY (devirden sonra, program devri uygulamıyor — U) 0
+BEKLEYEN KURAL FARKLARI (kimlik: senaryo / denetim [UTC]): KİLİT TUR 4b-2: S-K3-1 1/2
+U etiketleri: 
+
+# tests 34
+# pass 34
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+Çıktı: /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/ana-dkkcse/muh-s159

@@ -1,0 +1,954 @@
+{
+ "senaryo": "s159-b15-sk31-mahsup-kilitten-sonra",
+ "tz": "Europe/Istanbul",
+ "program": "bu-depo",
+ "ilk_tarih": "2026-11-01",
+ "olaylar": [
+  {
+   "no": 1,
+   "tur": "satis_faturasi",
+   "id": "MHF1",
+   "tarih": "2026-11-01",
+   "durum": "yapildi",
+   "status": 200,
+   "ms": 52,
+   "saat": "2026-11-01",
+   "delta": {
+    "ana": {
+     "120": 1000000,
+     "600": -1000000
+    },
+    "alt": {},
+    "cari": {
+     "C1": 1000000
+    }
+   },
+   "dengeli": true,
+   "mutabakat": true
+  },
+  {
+   "no": "2g",
+   "tur": "gun",
+   "tarih": "2026-11-20",
+   "onceki": "2026-11-01",
+   "durum": "yapildi",
+   "settled": 0,
+   "delta": {
+    "ana": {},
+    "alt": {},
+    "cari": {}
+   }
+  },
+  {
+   "no": 2,
+   "tur": "tahsilat",
+   "tarih": "2026-11-20",
+   "durum": "yapildi",
+   "status": 200,
+   "ms": 96,
+   "saat": "2026-11-20",
+   "delta": {
+    "ana": {
+     "102": 1000000,
+     "120": -1000000
+    },
+    "alt": {
+     "102.01": 1000000
+    },
+    "cari": {
+     "C1": -1000000
+    }
+   },
+   "dengeli": true,
+   "mutabakat": true
+  },
+  {
+   "no": "3g",
+   "tur": "gun",
+   "tarih": "2026-12-05",
+   "onceki": "2026-11-20",
+   "durum": "yapildi",
+   "settled": 0,
+   "delta": {
+    "ana": {},
+    "alt": {},
+    "cari": {}
+   }
+  },
+  {
+   "no": 3,
+   "tur": "borc_yaz",
+   "id": "BY",
+   "tarih": "2026-12-05",
+   "durum": "yapildi",
+   "status": 200,
+   "ms": 14,
+   "saat": "2026-12-05",
+   "delta": {
+    "ana": {
+     "120": 1000000,
+     "602": -1000000
+    },
+    "alt": {},
+    "cari": {
+     "C1": 1000000
+    }
+   },
+   "dengeli": true,
+   "mutabakat": true
+  },
+  {
+   "no": "4g",
+   "tur": "gun",
+   "tarih": "2026-12-31",
+   "onceki": "2026-12-05",
+   "durum": "yapildi",
+   "settled": 0,
+   "delta": {
+    "ana": {},
+    "alt": {},
+    "cari": {}
+   }
+  },
+  {
+   "no": 4,
+   "tur": "donem_kilitle",
+   "tarih": "2026-12-31",
+   "durum": "yapildi",
+   "status": 200,
+   "kilit": {
+    "frozenThrough": "2026-12-31",
+    "freeze": {
+     "state": "",
+     "running": false,
+     "done": 6,
+     "run": 1,
+     "error": ""
+    }
+   },
+   "donma": {
+    "ms": 2,
+    "frozenThrough": "2026-12-31"
+   },
+   "ms": 260,
+   "saat": "2026-12-31",
+   "delta": {
+    "ana": {},
+    "alt": {},
+    "cari": {}
+   },
+   "dengeli": true,
+   "mutabakat": true
+  },
+  {
+   "no": "5g",
+   "tur": "gun",
+   "tarih": "2027-01-05",
+   "onceki": "2026-12-31",
+   "durum": "yapildi",
+   "settled": 0,
+   "delta": {
+    "ana": {},
+    "alt": {},
+    "cari": {}
+   }
+  },
+  {
+   "no": 5,
+   "tur": "satis_faturasi",
+   "id": "MHF3",
+   "tarih": "2027-01-05",
+   "durum": "yapildi",
+   "status": 200,
+   "ms": 15,
+   "saat": "2027-01-05",
+   "delta": {
+    "ana": {
+     "120": 1000000,
+     "600": -1000000
+    },
+    "alt": {},
+    "cari": {
+     "C1": 1000000
+    }
+   },
+   "dengeli": true,
+   "mutabakat": true
+  },
+  {
+   "no": "6g",
+   "tur": "gun",
+   "tarih": "2027-01-06",
+   "onceki": "2027-01-05",
+   "durum": "yapildi",
+   "settled": 0,
+   "delta": {
+    "ana": {},
+    "alt": {},
+    "cari": {}
+   }
+  },
+  {
+   "no": 6,
+   "tur": "alis_faturasi",
+   "id": "MHA",
+   "tarih": "2027-01-06",
+   "durum": "yapildi",
+   "status": 200,
+   "ms": 17,
+   "saat": "2027-01-06",
+   "delta": {
+    "ana": {
+     "120": -1000000,
+     "770": 1000000
+    },
+    "alt": {},
+    "cari": {
+     "C1": -1000000
+    }
+   },
+   "dengeli": true,
+   "mutabakat": true
+  },
+  {
+   "no": "7g",
+   "tur": "gun",
+   "tarih": "2027-01-07",
+   "onceki": "2027-01-06",
+   "durum": "yapildi",
+   "settled": 0,
+   "delta": {
+    "ana": {},
+    "alt": {},
+    "cari": {}
+   }
+  },
+  {
+   "no": 7,
+   "tur": "mahsup",
+   "tarih": "2027-01-07",
+   "durum": "red",
+   "status": 409,
+   "kod": "",
+   "ileti": "Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.",
+   "ms": 3,
+   "saat": "2027-01-07",
+   "delta": {
+    "ana": {},
+    "alt": {},
+    "cari": {}
+   },
+   "dengeli": true,
+   "mutabakat": true
+  },
+  {
+   "no": "8g",
+   "tur": "gun",
+   "tarih": "2027-01-15",
+   "onceki": "2027-01-07",
+   "durum": "yapildi",
+   "settled": 0,
+   "delta": {
+    "ana": {},
+    "alt": {},
+    "cari": {}
+   }
+  },
+  {
+   "no": 8,
+   "tur": "rapor",
+   "tarih": "2027-01-15",
+   "durum": "rapor"
+  },
+  {
+   "no": 9,
+   "tur": "rapor",
+   "tarih": "2027-01-15",
+   "durum": "rapor"
+  },
+  {
+   "no": "10g",
+   "tur": "gun",
+   "tarih": "2027-12-31",
+   "onceki": "2027-01-15",
+   "durum": "yapildi",
+   "settled": 0,
+   "delta": {
+    "ana": {},
+    "alt": {},
+    "cari": {}
+   }
+  },
+  {
+   "no": 10,
+   "tur": "rapor",
+   "durum": "rapor"
+  }
+ ],
+ "raporlar": {
+  "af": {
+   "no": 8,
+   "tur": "acik_faturalar",
+   "ad": "af",
+   "saat": "2027-01-15",
+   "cari": "C1",
+   "cari_kart": {
+    "gecikmis": 0,
+    "gecikmis_sayi": 0,
+    "bakiye": 1000000,
+    "supheli": {
+     "kalan": 0,
+     "sayi": 0
+    },
+    "kartlar": []
+   },
+   "acik_faturalar": [
+    {
+     "fatura": "MHF3",
+     "taraf": "Alacak (Satış)",
+     "kalan": 1000000,
+     "vade": "2027-01-05",
+     "tarih": "2027-01-05"
+    },
+    {
+     "fatura": "MHA",
+     "taraf": "Borç (Alış)",
+     "kalan": -1000000,
+     "vade": "2027-01-06",
+     "tarih": "2027-01-06"
+    }
+   ],
+   "acik_faturalar_ham": {
+    "headers": [
+     "Vade",
+     "Fatura No",
+     "Taraf",
+     "Cari",
+     "Fatura Tarihi",
+     "Fatura Tutarı",
+     "Kalan",
+     "Gecikme",
+     "Dilim"
+    ],
+    "satir": 2
+   },
+   "dosya": "canli"
+  },
+  "g": {
+   "no": 9,
+   "tur": "gecikmis",
+   "ad": "g",
+   "saat": "2027-01-15",
+   "cari": "C1",
+   "cari_kart": {
+    "gecikmis": 0,
+    "gecikmis_sayi": 0,
+    "bakiye": 1000000,
+    "supheli": {
+     "kalan": 0,
+     "sayi": 0
+    },
+    "kartlar": []
+   },
+   "acik_faturalar": [
+    {
+     "fatura": "MHF3",
+     "taraf": "Alacak (Satış)",
+     "kalan": 1000000,
+     "vade": "2027-01-05",
+     "tarih": "2027-01-05"
+    },
+    {
+     "fatura": "MHA",
+     "taraf": "Borç (Alış)",
+     "kalan": -1000000,
+     "vade": "2027-01-06",
+     "tarih": "2027-01-06"
+    }
+   ],
+   "acik_faturalar_ham": {
+    "headers": [
+     "Vade",
+     "Fatura No",
+     "Taraf",
+     "Cari",
+     "Fatura Tarihi",
+     "Fatura Tutarı",
+     "Kalan",
+     "Gecikme",
+     "Dilim"
+    ],
+    "satir": 2
+   },
+   "dosya": "canli"
+  },
+  "mz": {
+   "no": 10,
+   "tur": "mizan",
+   "ad": "mz",
+   "saat": "2027-12-31",
+   "mizan": [
+    {
+     "hesap": "102",
+     "devir": 0,
+     "borc": 1000000,
+     "alacak": 0,
+     "bakiye": 1000000
+    },
+    {
+     "hesap": "120",
+     "devir": 0,
+     "borc": 3000000,
+     "alacak": 2000000,
+     "bakiye": 1000000
+    },
+    {
+     "hesap": "600",
+     "devir": 0,
+     "borc": 0,
+     "alacak": 2000000,
+     "bakiye": -2000000
+    },
+    {
+     "hesap": "602",
+     "devir": 0,
+     "borc": 0,
+     "alacak": 1000000,
+     "bakiye": -1000000
+    },
+    {
+     "hesap": "770",
+     "devir": 0,
+     "borc": 1000000,
+     "alacak": 0,
+     "bakiye": 1000000
+    }
+   ],
+   "mizan_toplam": {
+    "borc": 5000000,
+    "alacak": 5000000
+   },
+   "dengeli": true,
+   "mutabakat": {
+    "ok": true,
+    "balanced": true,
+    "checks": [
+     {
+      "code": "100",
+      "name": "Kasa (Nakit)",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "101",
+      "name": "Alınan Çekler",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "102",
+      "name": "Bankalar (Havale / EFT)",
+      "ledger": 10000,
+      "subledger": 10000,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "103",
+      "name": "Verilen Çekler ve Ödeme Emirleri (−)",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "108",
+      "name": "Kredi Kartı Tahsilatları (POS)",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "120",
+      "name": "Alıcılar (Müşteri Carileri)",
+      "ledger": 10000,
+      "subledger": 10000,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "127",
+      "name": "Carisiz Taksit Kartları",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "191",
+      "name": "İndirilecek KDV",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "193",
+      "name": "Peşin Ödenen Vergiler (Stopaj)",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "320",
+      "name": "Satıcılar (Tedarikçi Carileri)",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "336",
+      "name": "Diğer Cariler (Personel vb.)",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "360",
+      "name": "Ödenecek Vergi ve Fonlar (Tevkifat, Stopaj)",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "391",
+      "name": "Hesaplanan KDV",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     }
+    ]
+   },
+   "alt": [
+    {
+     "alt": "102.01",
+     "hesap": "102",
+     "devir": 0,
+     "borc": 1000000,
+     "alacak": 0,
+     "bakiye": 1000000
+    }
+   ],
+   "cari_mizani": {
+    "headers": [
+     "Cari No",
+     "Cari",
+     "Tür",
+     "Devir",
+     "Borç",
+     "Alacak",
+     "Bakiye",
+     "Durum"
+    ],
+    "rows": [
+     [
+      "1",
+      "Ahmet Yılmaz",
+      "Müşteri",
+      "0,00 TL",
+      "30.000,00 TL",
+      "20.000,00 TL",
+      "10.000,00 TL",
+      "Borçlu"
+     ]
+    ],
+    "footer": [
+     "TOPLAM",
+     "",
+     "",
+     "0,00 TL",
+     "30.000,00 TL",
+     "20.000,00 TL",
+     "10.000,00 TL",
+     "Borçlu"
+    ],
+    "summary": [
+     [
+      "Cari Sayısı",
+      "1"
+     ],
+     [
+      "Dönem Borç",
+      "30.000,00 TL"
+     ],
+     [
+      "Dönem Alacak",
+      "20.000,00 TL"
+     ],
+     [
+      "Borçlular Toplamı",
+      "10.000,00 TL"
+     ],
+     [
+      "Alacaklılar Toplamı",
+      "0,00 TL"
+     ]
+    ]
+   },
+   "dosya": "canli"
+  }
+ },
+ "kurulum": [
+  {
+   "ad": "banka-kurulum-gec",
+   "status": 200
+  },
+  {
+   "ad": "eksi-politika",
+   "status": 200
+  },
+  {
+   "ad": "benzer-uyari-kapali",
+   "status": 200
+  },
+  {
+   "ad": "cari:C1",
+   "status": 200
+  },
+  {
+   "ad": "cari:C2",
+   "status": 200
+  },
+  {
+   "ad": "cari:C3",
+   "status": 200
+  },
+  {
+   "ad": "cari:D1",
+   "status": 200
+  },
+  {
+   "ad": "cari:T1",
+   "status": 200
+  },
+  {
+   "ad": "cari:T2",
+   "status": 200
+  },
+  {
+   "ad": "urun:U1",
+   "status": 200
+  },
+  {
+   "ad": "urun:U2",
+   "status": 200
+  },
+  {
+   "ad": "urun:U3",
+   "status": 200
+  },
+  {
+   "ad": "banka:B1",
+   "status": 200
+  },
+  {
+   "ad": "banka-ayar:B1",
+   "status": 200
+  }
+ ],
+ "alt_hesap": {
+  "102.01": "102.B1"
+ },
+ "cari_kimlik": {
+  "account-eb20474c-3fa6-4311-b483-b16c938e53e7": "C1",
+  "account-c4738693-e92d-42f4-902d-2a70b33ea5f4": "C2",
+  "account-9b8fc40a-72ef-46ea-8fa8-0c3bac7c6c0c": "C3",
+  "account-fa10e296-5cd2-4283-9198-7a48d1624891": "D1",
+  "account-697e52da-ad8b-46ad-a14e-554ad58ed04e": "T1",
+  "account-1995335c-89b1-4bda-a4cd-e815e6accaf0": "T2"
+ },
+ "cari_no": {
+  "1": "C1",
+  "2": "C2",
+  "3": "C3",
+  "4": "D1",
+  "5": "T1",
+  "6": "T2"
+ },
+ "adim": true,
+ "saat": "2027-12-31",
+ "ufuk": "2027-12-31",
+ "baslangic": {
+  "ana": {},
+  "alt": {},
+  "cari": {},
+  "ok": true,
+  "dengeli": true,
+  "mutabakat": true
+ },
+ "olayNo": 7,
+ "olayTarihi": "2027-01-07",
+ "kilit": "2026-12-31",
+ "son": {
+  "ana": {
+   "102": 1000000,
+   "120": 1000000,
+   "600": -2000000,
+   "602": -1000000,
+   "770": 1000000
+  },
+  "alt": {
+   "102.01": 1000000
+  },
+  "cari": {
+   "C1": 1000000
+  },
+  "ok": true,
+  "dengeli": true,
+  "mutabakat": true
+ },
+ "son_tum": {
+  "ana": {
+   "102": 1000000,
+   "120": 1000000,
+   "600": -2000000,
+   "602": -1000000,
+   "770": 1000000
+  },
+  "alt": {
+   "102.01": 1000000
+  },
+  "cari": {},
+  "ok": false,
+  "dengeli": true,
+  "mutabakat": true
+ },
+ "mutabakat_testi": true,
+ "mutabakat_testi_uyarilari": [],
+ "mutabakat_denetimleri": [],
+ "mutabakat_kodlari": [
+  "balance:1",
+  "gl:100:1",
+  "gl:101:1",
+  "gl:102:1",
+  "gl:103:1",
+  "gl:108:1",
+  "gl:120:1",
+  "gl:127:1",
+  "gl:191:1",
+  "gl:193:1",
+  "gl:320:1",
+  "gl:336:1",
+  "gl:360:1",
+  "gl:391:1",
+  "party:accounts:1",
+  "party:plans:1",
+  "plans:totals:1",
+  "stock:qty:1",
+  "cents:payments:1",
+  "cents:cash_entries:1",
+  "cents:account_entries:1",
+  "cents:plans:1",
+  "cents:plan_items:1",
+  "cents:plan_entries:1",
+  "cents:stock_moves:1",
+  "cents:cheques:1",
+  "cents:cheque_events:1",
+  "cents:invoices:1",
+  "cents:invoices:1",
+  "cents:invoices:1",
+  "cents:invoices:1",
+  "cents:invoices:1",
+  "cents:invoices:1",
+  "cents:invoice_lines:1",
+  "cents:invoice_lines:1",
+  "stock:account:1",
+  "stock:orphan:1",
+  "stock:qty:1",
+  "cheque:account:1",
+  "invoice:lines:1",
+  "invoice:try:1",
+  "invoice:account:1",
+  "invoice:orphan:1",
+  "invoice:offset:1",
+  "invoice:stock:1",
+  "invoice:cheque:1",
+  "invoice:plan:1",
+  "invoice:returns:1",
+  "dates:format:payments:1",
+  "dates:future:payments:1",
+  "dates:format:cash_entries:1",
+  "dates:future:cash_entries:1",
+  "dates:format:account_entries:1",
+  "dates:future:account_entries:1",
+  "dates:format:stock_moves:1",
+  "dates:future:stock_moves:1",
+  "dates:format:plan_entries:1",
+  "dates:future:plan_entries:1",
+  "dates:format:cheque_events:1",
+  "dates:future:cheque_events:1",
+  "dates:format:fin_events:1",
+  "dates:future:fin_events:1",
+  "money:method:1",
+  "dates:due-before-start:1",
+  "bank:sub:102.01:1",
+  "bank:sub:1",
+  "bank:event:1",
+  "bank:opening:1",
+  "bank:voucher:1",
+  "bank:transfer:1",
+  "bank:carry:1",
+  "bank:ref:1",
+  "cheque:collections:1",
+  "money:report:1",
+  "bank:pool:1",
+  "money:event:1"
+ ],
+ "kilit_son": {
+  "lockedUntil": "2026-12-31",
+  "frozenThrough": "2026-12-31"
+ },
+ "olcum": {
+  "olay_dongusu_en_cok_ms": 46,
+  "olay_dongusu_p99_ms": 39,
+  "istek_sayisi": 96,
+  "istekler": [
+   {
+    "istek": "PUT /api/admin/period-lock",
+    "sayi": 1,
+    "toplam_ms": 258,
+    "en_cok_ms": 258
+   },
+   {
+    "istek": "POST /api/workspace/accounts",
+    "sayi": 6,
+    "toplam_ms": 185,
+    "en_cok_ms": 50
+   },
+   {
+    "istek": "GET /api/workspace/ledger",
+    "sayi": 19,
+    "toplam_ms": 124,
+    "en_cok_ms": 17
+   },
+   {
+    "istek": "POST /api/workspace/invoices",
+    "sayi": 3,
+    "toplam_ms": 73,
+    "en_cok_ms": 41
+   },
+   {
+    "istek": "POST /api/workspace/stock",
+    "sayi": 3,
+    "toplam_ms": 66,
+    "en_cok_ms": 25
+   },
+   {
+    "istek": "GET /api/workspace/report-center/mizan",
+    "sayi": 19,
+    "toplam_ms": 63,
+    "en_cok_ms": 15
+   },
+   {
+    "istek": "GET /api/workspace/bank/sub-trial",
+    "sayi": 19,
+    "toplam_ms": 57,
+    "en_cok_ms": 14
+   },
+   {
+    "istek": "POST /api/workspace/accounts/:id/entries",
+    "sayi": 2,
+    "toplam_ms": 57,
+    "en_cok_ms": 43
+   },
+   {
+    "istek": "POST /api/workspace/bank/accounts",
+    "sayi": 1,
+    "toplam_ms": 37,
+    "en_cok_ms": 37
+   },
+   {
+    "istek": "GET /api/workspace/bank/accounts",
+    "sayi": 1,
+    "toplam_ms": 27,
+    "en_cok_ms": 27
+   },
+   {
+    "istek": "GET /api/workspace/ledger/integrity",
+    "sayi": 1,
+    "toplam_ms": 23,
+    "en_cok_ms": 23
+   },
+   {
+    "istek": "PUT /api/workspace/bank/settings",
+    "sayi": 1,
+    "toplam_ms": 22,
+    "en_cok_ms": 22
+   },
+   {
+    "istek": "POST /api/workspace/bank/settle",
+    "sayi": 9,
+    "toplam_ms": 17,
+    "en_cok_ms": 4
+   },
+   {
+    "istek": "PUT /api/workspace/bank/accounts/:id",
+    "sayi": 1,
+    "toplam_ms": 15,
+    "en_cok_ms": 15
+   },
+   {
+    "istek": "POST /api/workspace/bank/setup/dismiss",
+    "sayi": 1,
+    "toplam_ms": 14,
+    "en_cok_ms": 14
+   },
+   {
+    "istek": "PUT /api/admin/negative-policy",
+    "sayi": 1,
+    "toplam_ms": 10,
+    "en_cok_ms": 10
+   },
+   {
+    "istek": "GET /api/workspace/accounts/:id",
+    "sayi": 2,
+    "toplam_ms": 5,
+    "en_cok_ms": 2
+   },
+   {
+    "istek": "GET /api/workspace/report-center/acik-faturalar",
+    "sayi": 2,
+    "toplam_ms": 5,
+    "en_cok_ms": 3
+   },
+   {
+    "istek": "GET /api/workspace/ledger/lock",
+    "sayi": 2,
+    "toplam_ms": 4,
+    "en_cok_ms": 2
+   },
+   {
+    "istek": "POST /api/workspace/invoices/:id/offsets",
+    "sayi": 1,
+    "toplam_ms": 3,
+    "en_cok_ms": 3
+   },
+   {
+    "istek": "GET /api/workspace/bank/pos",
+    "sayi": 1,
+    "toplam_ms": 2,
+    "en_cok_ms": 2
+   }
+  ]
+ }
+}

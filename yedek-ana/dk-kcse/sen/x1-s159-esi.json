@@ -1,0 +1,13 @@
+{"dil": "destekofis-cari/3", "ad": "x1-s159-esi", "bugun": "2027-01-15",
+ "aciklama": "dar kontrol KC-35+SE2: muhasebe s159'un cari eşi — bağsız tahsilat Mahsup Et'ten ÖNCE girilir, kilit arada.",
+ "adimlar": [
+  {"id": "c-mh", "islem": "cari_ac", "ad": "MH", "isim": "Mahir Önce Tahsilat", "tarih": "2026-10-01"},
+  {"id": "mhf1", "islem": "fatura", "ad": "MHF1", "cari": "MH", "tutar": "10000", "tarih": "2026-11-01"},
+  {"id": "mhp", "islem": "tahsilat", "cari": "MH", "tutar": "10000", "tarih": "2026-11-20"},
+  {"id": "mb", "islem": "borc", "cari": "MH", "tutar": "10000", "tarih": "2026-12-05", "vade": "2027-03-31"},
+  {"id": "kilit1", "islem": "donem_kilitle", "tarih": "2026-12-31"},
+  {"id": "mhf3", "islem": "fatura", "ad": "MHF3", "cari": "MH", "tutar": "10000", "tarih": "2027-01-05"},
+  {"id": "mha", "islem": "fatura", "ad": "MHA", "cari": "MH", "tur": "alis", "tutar": "10000", "tarih": "2027-01-06"},
+  {"id": "mhm", "islem": "mahsup", "fatura": "MHF1", "karsi": "MHA", "tutar": "10000", "tarih": "2027-01-07"},
+  {"id": "k1", "islem": "kontrol", "gecikmis": true}
+ ]}

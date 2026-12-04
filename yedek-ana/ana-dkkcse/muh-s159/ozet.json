@@ -1,0 +1,180 @@
+{
+ "senaryolar": 1,
+ "tz": [
+  "UTC",
+  "Europe/Istanbul"
+ ],
+ "dal": "A",
+ "program": "bu-depo",
+ "say": {
+  "AYNI": 32,
+  "U": 2,
+  "P": 0,
+  "K": 0,
+  "R": 0,
+  "SINIFLANMADI": 0,
+  "OLCULEMEDI": 0,
+  "SUSMA": 0
+ },
+ "adimSusma": 0,
+ "araSusma": 0,
+ "susma": [],
+ "etiketSay": {},
+ "bekleyen": {
+  "KİLİT TUR 4b-2: S-K3-1": {
+   "senaryo": 1,
+   "denetim": 2,
+   "senaryolar": [
+    "s159-b15-sk31-mahsup-kilitten-sonra"
+   ]
+  }
+ },
+ "olculemedi": [],
+ "bekleyenOlay": 0,
+ "devirSatir": 0,
+ "durdurur": {},
+ "redFark": 0,
+ "uygulanamayan": 0,
+ "adimSinifsiz": 0,
+ "ozBozuk": 0,
+ "degismez": 0,
+ "hata": 0,
+ "sonuclar": [
+  {
+   "ad": "s159-b15-sk31-mahsup-kilitten-sonra",
+   "tz": "Europe/Istanbul",
+   "ms": 2084,
+   "ozet": {
+    "AYNI": 16,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 1,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "rapor": 3,
+    "red": 1,
+    "yapildi": 14
+   },
+   "redler": 1,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 46,
+    "olay_dongusu_p99_ms": 39,
+    "istek_sayisi": 96,
+    "en_agir": [
+     {
+      "istek": "PUT /api/admin/period-lock",
+      "sayi": 1,
+      "toplam_ms": 258,
+      "en_cok_ms": 258
+     },
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 185,
+      "en_cok_ms": 50
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 19,
+      "toplam_ms": 124,
+      "en_cok_ms": 17
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 3,
+      "toplam_ms": 73,
+      "en_cok_ms": 41
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 66,
+      "en_cok_ms": 25
+     },
+     {
+      "istek": "GET /api/workspace/report-center/mizan",
+      "sayi": 19,
+      "toplam_ms": 63,
+      "en_cok_ms": 15
+     }
+    ]
+   }
+  },
+  {
+   "ad": "s159-b15-sk31-mahsup-kilitten-sonra",
+   "tz": "UTC",
+   "ms": 1719,
+   "ozet": {
+    "AYNI": 16,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 1,
+    "adim_sinifsiz": 0,
+    "adim_susma": 0,
+    "ara_susma": 0
+   },
+   "olay": {
+    "rapor": 3,
+    "red": 1,
+    "yapildi": 14
+   },
+   "redler": 1,
+   "adim": 0,
+   "olcum": {
+    "olay_dongusu_en_cok_ms": 28,
+    "olay_dongusu_p99_ms": 26,
+    "istek_sayisi": 96,
+    "en_agir": [
+     {
+      "istek": "PUT /api/admin/period-lock",
+      "sayi": 1,
+      "toplam_ms": 415,
+      "en_cok_ms": 415
+     },
+     {
+      "istek": "GET /api/workspace/ledger",
+      "sayi": 19,
+      "toplam_ms": 103,
+      "en_cok_ms": 13
+     },
+     {
+      "istek": "POST /api/workspace/accounts",
+      "sayi": 6,
+      "toplam_ms": 77,
+      "en_cok_ms": 21
+     },
+     {
+      "istek": "POST /api/workspace/invoices",
+      "sayi": 3,
+      "toplam_ms": 65,
+      "en_cok_ms": 25
+     },
+     {
+      "istek": "GET /api/workspace/bank/sub-trial",
+      "sayi": 19,
+      "toplam_ms": 46,
+      "en_cok_ms": 7
+     },
+     {
+      "istek": "POST /api/workspace/stock",
+      "sayi": 3,
+      "toplam_ms": 38,
+      "en_cok_ms": 14
+     }
+    ]
+   }
+  }
+ ]
+}

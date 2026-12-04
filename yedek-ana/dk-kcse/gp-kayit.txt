@@ -1,0 +1,220 @@
+gp01 adim:bo:durum | b "ok" | p "program özelliği yok — Gider Ödemesi (GÖ)" | GÖ adımı bo programa gönderilmedi
+gp01 adim:dm:durum | b "ret" | p "program özelliği yok — Gider Ödemesi (GÖ)" | GÖ adımı dm programa gönderilmedi
+gp01 adim:dm:neden | b "S-PG-1" | p "okunamadı" | GÖ adımı dm programa gönderilmedi
+gp01 adim:eo:durum | b "ok" | p "program özelliği yok — Gider Ödemesi (GÖ)" | GÖ adımı eo programa gönderilmedi
+gp01 adim:go:durum | b "ok" | p "program özelliği yok — Gider Ödemesi (GÖ)" | GÖ adımı go programa gönderilmedi
+gp01 adim:mo:durum | b "ret" | p "program özelliği yok — Gider Ödemesi (GÖ)" | GÖ adımı mo programa gönderilmedi
+gp01 adim:mo:neden | b "G9" | p "okunamadı" | GÖ adımı mo programa gönderilmedi
+gp01 adim:po:durum | b "ok" | p "program özelliği yok — Gider Ödemesi (GÖ)" | GÖ adımı po programa gönderilmedi
+gp01 adim:to:durum | b "ret" | p "program özelliği yok — Gider Ödemesi (GÖ)" | GÖ adımı to programa gönderilmedi
+gp01 adim:to:neden | b "G9" | p "okunamadı" | GÖ adımı to programa gönderilmedi
+gp01 k1:cari:P:bakiye | b 0 | p -300000 | senaryonun ilk GÖ adımından (eo) sonra
+gp01 k1:hareket:pa:kalan | b 0 | p 300000 | senaryonun ilk GÖ adımından (eo) sonra
+gp01 k1:kasa | b -3000000 | p 0 | senaryonun ilk GÖ adımından (eo) sonra
+gp01 k1:kasaRapor:cikis | b 3000000 | p 0 | senaryonun ilk GÖ adımından (eo) sonra
+gp01 k1:projeksiyon:cari | b 1 | p 2 | senaryonun ilk GÖ adımından (eo) sonra
+gp01 k1:projeksiyon:cariToplam:P | b 0 | p -300000 | senaryonun ilk GÖ adımından (eo) sonra
+gp01 k1:projeksiyon:hareket:bo | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (eo) sonra
+gp01 k1:projeksiyon:hareket:eo | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (eo) sonra
+gp01 k1:projeksiyon:hareket:go | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (eo) sonra
+gp01 k1:projeksiyon:hareket:pa | b "yok" | p {"amount": 300000, "date": "2026-10-01", "direction": "out"} | senaryonun ilk GÖ adımından (eo) sonra
+gp01 k1:projeksiyon:hareket:po | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (eo) sonra
+gp01 k1:takvim:cariKalemSayisi | b 1 | p 2 | senaryonun ilk GÖ adımından (eo) sonra
+gp01 k1:takvim:hareket:bo | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (eo) sonra
+gp01 k1:takvim:hareket:eo | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (eo) sonra
+gp01 k1:takvim:hareket:go | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (eo) sonra
+gp01 k1:takvim:hareket:pa | b "yok" | p {"amount": 300000, "cari": "P", "days": -62, "direction": "out", "dueDate": "2026-10-01", "label": "Ödenecek B | senaryonun ilk GÖ adımından (eo) sonra
+gp01 k1:takvim:hareket:po | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (eo) sonra
+gp01 k1:vadeTakip:hareket:bo | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (eo) sonra
+gp01 k1:vadeTakip:hareket:eo | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (eo) sonra
+gp01 k1:vadeTakip:hareket:go | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (eo) sonra
+gp01 k1:vadeTakip:hareket:pa | b "yok" | p {"amount": 300000, "date": "2026-10-01", "direction": "out"} | senaryonun ilk GÖ adımından (eo) sonra
+gp01 k1:vadeTakip:hareket:po | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (eo) sonra
+gp02 adim:ct:durum | b "ok" | p "program özelliği yok — Gider Ödemesi (GÖ)" | GÖ adımı ct programa gönderilmedi
+gp02 adim:ctd:durum | b "ok" | p "program özelliği yok — Gider Ödemesi (GÖ)" | GÖ adımı ctd programa gönderilmedi
+gp02 adim:dt2:durum | b "ret" | p "program özelliği yok — Gider Ödemesi (GÖ)" | GÖ adımı dt2 programa gönderilmedi
+gp02 adim:dt2:neden | b "G11" | p "okunamadı" | GÖ adımı dt2 programa gönderilmedi
+gp02 adim:dt:durum | b "ok" | p "program özelliği yok — Gider Ödemesi (GÖ)" | GÖ adımı dt programa gönderilmedi
+gp02 adim:dtd:durum | b "ok" | p "program özelliği yok — Gider Ödemesi (GÖ)" | GÖ adımı dtd programa gönderilmedi
+gp02 adim:g5a:durum | b "ret" | p "program özelliği yok — Gider Ödemesi (GÖ)" | GÖ adımı g5a programa gönderilmedi
+gp02 adim:g5a:neden | b "G5" | p "okunamadı" | GÖ adımı g5a programa gönderilmedi
+gp02 adim:g5b:durum | b "ret" | p "program özelliği yok — Gider Ödemesi (GÖ)" | GÖ adımı g5b programa gönderilmedi
+gp02 adim:g5b:neden | b "G5" | p "okunamadı" | GÖ adımı g5b programa gönderilmedi
+gp02 adim:ik:durum | b "ok" | p "program özelliği yok — Gider Ödemesi (GÖ)" | GÖ adımı ik programa gönderilmedi
+gp02 adim:ikd:durum | b "ok" | p "program özelliği yok — Gider Ödemesi (GÖ)" | GÖ adımı ikd programa gönderilmedi
+gp02 adim:kk:durum | b "ok" | p "program özelliği yok — Gider Ödemesi (GÖ)" | GÖ adımı kk programa gönderilmedi
+gp02 adim:kkd:durum | b "ret" | p "program özelliği yok — Gider Ödemesi (GÖ)" | GÖ adımı kkd programa gönderilmedi
+gp02 adim:kkd:neden | b "G11" | p "okunamadı" | GÖ adımı kkd programa gönderilmedi
+gp02 adim:kks:durum | b "ret" | p "program özelliği yok — Gider Ödemesi (GÖ)" | GÖ adımı kks programa gönderilmedi
+gp02 adim:kks:neden | b "G11" | p "okunamadı" | GÖ adımı kks programa gönderilmedi
+gp02 adim:kky:durum | b "ret" | p "program özelliği yok — Gider Ödemesi (GÖ)" | GÖ adımı kky programa gönderilmedi
+gp02 adim:kky:neden | b "G11" | p "okunamadı" | GÖ adımı kky programa gönderilmedi
+gp02 adim:pd:durum | b "ok" | p "program özelliği yok — Gider Ödemesi (GÖ)" | GÖ adımı pd programa gönderilmedi
+gp02 adim:pdd:durum | b "ok" | p "program özelliği yok — Gider Ödemesi (GÖ)" | GÖ adımı pdd programa gönderilmedi
+gp02 adim:s2g:durum | b "ret" | p "program özelliği yok — Gider Ödemesi (GÖ)" | GÖ adımı s2g programa gönderilmedi
+gp02 adim:s2g:neden | b "G11" | p "okunamadı" | GÖ adımı s2g programa gönderilmedi
+gp02 adim:s2o:durum | b "ok" | p "program özelliği yok — Gider Ödemesi (GÖ)" | GÖ adımı s2o programa gönderilmedi
+gp02 adim:s2sil:durum | b "ok" | p "program özelliği yok — Gider Ödemesi (GÖ)" | GÖ adımı s2sil programa gönderilmedi
+gp02 adim:sgy:durum | b "ok" | p "program özelliği yok — Gider Ödemesi (GÖ)" | GÖ adımı sgy programa gönderilmedi
+gp02 adim:ss:durum | b "ok" | p "program özelliği yok — Gider Ödemesi (GÖ)" | GÖ adımı ss programa gönderilmedi
+gp02 adim:ssil:durum | b "ok" | p "program özelliği yok — Gider Ödemesi (GÖ)" | GÖ adımı ssil programa gönderilmedi
+gp02 k1:cari:D:bakiye | b 0 | p -300000 | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k1:cari:I:bakiye | b 900000 | p 0 | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k1:cari:I:gecikmis | b 900000 | p 0 | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k1:cari:P2:bakiye | b 0 | p -300000 | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k1:hareket:da:kalan | b 0 | p 300000 | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k1:hareket:p2a:kalan | b 0 | p 300000 | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k1:kasa | b -4900000 | p 0 | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k1:kasaRapor:cikis | b 4900000 | p 0 | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k1:projeksiyon:cari | b 1 | p 2 | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k1:projeksiyon:cariToplam:D | b 0 | p -300000 | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k1:projeksiyon:cariToplam:P2 | b 0 | p -300000 | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k1:projeksiyon:hareket:ct | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k1:projeksiyon:hareket:da | b "yok" | p {"amount": 300000, "date": "2026-10-01", "direction": "out"} | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k1:projeksiyon:hareket:dt | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k1:projeksiyon:hareket:ik | b {"amount": 900000, "date": "2026-10-16", "direction": "in"} | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k1:projeksiyon:hareket:kk | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k1:projeksiyon:hareket:p2a | b "yok" | p {"amount": 300000, "date": "2026-10-01", "direction": "out"} | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k1:projeksiyon:hareket:pd | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k1:projeksiyon:hareket:s2o | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k1:projeksiyon:hareket:ss | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k1:takvim:cariKalemSayisi | b 1 | p 2 | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k1:takvim:hareket:ct | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k1:takvim:hareket:da | b "yok" | p {"amount": 300000, "cari": "D", "days": -62, "direction": "out", "dueDate": "2026-10-01", "label": "Ödenecek B | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k1:takvim:hareket:dt | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k1:takvim:hareket:ik | b {"amount": 900000, "cari": "I", "days": -47, "direction": "in", "dueDate": "2026-10-16", "label": "Verilen Ava | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k1:takvim:hareket:kk | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k1:takvim:hareket:p2a | b "yok" | p {"amount": 300000, "cari": "P2", "days": -62, "direction": "out", "dueDate": "2026-10-01", "label": "Ödenecek  | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k1:takvim:hareket:pd | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k1:takvim:hareket:s2o | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k1:takvim:hareket:ss | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k1:vadeTakip:hareket:ct | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k1:vadeTakip:hareket:da | b "yok" | p {"amount": 300000, "date": "2026-10-01", "direction": "out"} | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k1:vadeTakip:hareket:dt | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k1:vadeTakip:hareket:ik | b {"amount": 900000, "date": "2026-10-16", "direction": "in"} | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k1:vadeTakip:hareket:kk | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k1:vadeTakip:hareket:p2a | b "yok" | p {"amount": 300000, "date": "2026-10-01", "direction": "out"} | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k1:vadeTakip:hareket:pd | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k1:vadeTakip:hareket:s2o | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k1:vadeTakip:hareket:ss | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k2:cari:D:bakiye | b 0 | p -300000 | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k2:cari:I:bakiye | b 900000 | p 0 | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k2:cari:I:gecikmis | b 900000 | p 0 | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k2:cari:P2:bakiye | b 0 | p -300000 | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k2:hareket:da:kalan | b 0 | p 300000 | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k2:hareket:p2a:kalan | b 0 | p 300000 | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k2:kasa | b -5800000 | p 0 | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k2:kasaRapor:cikis | b 5800000 | p 0 | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k2:projeksiyon:cari | b 1 | p 2 | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k2:projeksiyon:cariToplam:D | b 0 | p -300000 | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k2:projeksiyon:cariToplam:P2 | b 0 | p -300000 | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k2:projeksiyon:hareket:ct | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k2:projeksiyon:hareket:da | b "yok" | p {"amount": 300000, "date": "2026-10-01", "direction": "out"} | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k2:projeksiyon:hareket:dt | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k2:projeksiyon:hareket:ik | b {"amount": 900000, "date": "2026-10-16", "direction": "in"} | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k2:projeksiyon:hareket:kk | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k2:projeksiyon:hareket:p2a | b "yok" | p {"amount": 300000, "date": "2026-10-01", "direction": "out"} | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k2:projeksiyon:hareket:pd | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k2:projeksiyon:hareket:s2o | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k2:projeksiyon:hareket:ss | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k2:takvim:cariKalemSayisi | b 1 | p 2 | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k2:takvim:hareket:ct | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k2:takvim:hareket:da | b "yok" | p {"amount": 300000, "cari": "D", "days": -62, "direction": "out", "dueDate": "2026-10-01", "label": "Ödenecek B | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k2:takvim:hareket:dt | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k2:takvim:hareket:ik | b {"amount": 900000, "cari": "I", "days": -47, "direction": "in", "dueDate": "2026-10-16", "label": "Verilen Ava | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k2:takvim:hareket:kk | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k2:takvim:hareket:p2a | b "yok" | p {"amount": 300000, "cari": "P2", "days": -62, "direction": "out", "dueDate": "2026-10-01", "label": "Ödenecek  | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k2:takvim:hareket:pd | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k2:takvim:hareket:s2o | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k2:takvim:hareket:ss | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k2:vadeTakip:hareket:ct | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k2:vadeTakip:hareket:da | b "yok" | p {"amount": 300000, "date": "2026-10-01", "direction": "out"} | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k2:vadeTakip:hareket:dt | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k2:vadeTakip:hareket:ik | b {"amount": 900000, "date": "2026-10-16", "direction": "in"} | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k2:vadeTakip:hareket:kk | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k2:vadeTakip:hareket:p2a | b "yok" | p {"amount": 300000, "date": "2026-10-01", "direction": "out"} | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k2:vadeTakip:hareket:pd | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k2:vadeTakip:hareket:s2o | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp02 k2:vadeTakip:hareket:ss | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (pd) sonra
+gp03 adim:ky1:durum | b "ok" | p "program özelliği yok — Gider Ödemesi (GÖ)" | GÖ adımı ky1 programa gönderilmedi
+gp03 adim:ky1:yazilamayan:l1o | b "kilit" | p "okunamadı" | GÖ adımı ky1 programa gönderilmedi
+gp03 adim:ky1:yazilan | b [] | p "okunamadı" | GÖ adımı ky1 programa gönderilmedi
+gp03 adim:ky2:durum | b "ok" | p "program özelliği yok — Gider Ödemesi (GÖ)" | GÖ adımı ky2 programa gönderilmedi
+gp03 adim:ky2:yazilamayan:l1o | b "kilit" | p "okunamadı" | GÖ adımı ky2 programa gönderilmedi
+gp03 adim:ky2:yazilan | b ["a1o", "a2o", "a3o"] | p "okunamadı" | GÖ adımı ky2 programa gönderilmedi
+gp03 adim:ky3:durum | b "ok" | p "program özelliği yok — Gider Ödemesi (GÖ)" | GÖ adımı ky3 programa gönderilmedi
+gp03 adim:ky3:yazilan | b ["l1o"] | p "okunamadı" | GÖ adımı ky3 programa gönderilmedi
+gp03 adim:xo:durum | b "ok" | p "program özelliği yok — Gider Ödemesi (GÖ)" | GÖ adımı xo programa gönderilmedi
+gp03 k0:cari:X1:bakiye | b 0 | p -300000 | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k0:hareket:xa:kalan | b 0 | p 300000 | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k0:kasa | b -4150000 | p -2950000 | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k0:kasaRapor:cikis | b 4150000 | p 2950000 | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k0:projeksiyon:cari | b 5 | p 6 | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k0:projeksiyon:cariToplam:X1 | b 0 | p -300000 | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k0:projeksiyon:hareket:xa | b "yok" | p {"amount": 300000, "date": "2026-10-01", "direction": "out"} | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k0:projeksiyon:hareket:xo | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k0:takvim:cariKalemSayisi | b 5 | p 6 | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k0:takvim:hareket:a1o | b {"amount": 900000, "cari": "A1", "days": -22, "direction": "in", "dueDate": "2026-11-10", "label": "Verilen Av | p {"amount": 900000, "cari": "A1", "days": -22, "direction": "in", "dueDate": "2026-11-10", "label": "Tahsil Edi | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k0:takvim:hareket:a2o | b {"amount": 500000, "cari": "A2", "days": -22, "direction": "in", "dueDate": "2026-11-10", "label": "Verilen Av | p {"amount": 500000, "cari": "A2", "days": -22, "direction": "in", "dueDate": "2026-11-10", "label": "Tahsil Edi | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k0:takvim:hareket:a3o | b {"amount": 200000, "cari": "A3", "days": -27, "direction": "in", "dueDate": "2026-11-05", "label": "Verilen Av | p {"amount": 200000, "cari": "A3", "days": -27, "direction": "in", "dueDate": "2026-11-05", "label": "Tahsil Edi | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k0:takvim:hareket:l1o | b {"amount": 900000, "cari": "L1", "days": -47, "direction": "in", "dueDate": "2026-10-16", "label": "Verilen Av | p {"amount": 900000, "cari": "L1", "days": -47, "direction": "in", "dueDate": "2026-10-16", "label": "Tahsil Edi | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k0:takvim:hareket:xa | b "yok" | p {"amount": 300000, "cari": "X1", "days": -62, "direction": "out", "dueDate": "2026-10-01", "label": "Ödenecek  | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k0:takvim:hareket:xo | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k0:vadeTakip:hareket:xa | b "yok" | p {"amount": 300000, "date": "2026-10-01", "direction": "out"} | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k0:vadeTakip:hareket:xo | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k1:cari:A1:bakiye | b 0 | p 900000 | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k1:cari:A1:gecikmis | b 0 | p 900000 | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k1:cari:A2:bakiye | b 0 | p 500000 | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k1:cari:A2:gecikmis | b 0 | p 500000 | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k1:cari:A3:bakiye | b 0 | p 200000 | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k1:cari:A3:gecikmis | b 0 | p 200000 | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k1:cari:X1:bakiye | b 0 | p -300000 | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k1:hareket:xa:kalan | b 0 | p 300000 | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k1:kasa | b -4150000 | p -2950000 | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k1:kasaRapor:cikis | b 4150000 | p 2950000 | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k1:projeksiyon:cari | b 2 | p 6 | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k1:projeksiyon:cariToplam:A1 | b 0 | p 900000 | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k1:projeksiyon:cariToplam:A3 | b 0 | p 200000 | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k1:projeksiyon:cariToplam:X1 | b 0 | p -300000 | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k1:projeksiyon:hareket:a1o | b "yok" | p {"amount": 900000, "date": "2026-11-10", "direction": "in"} | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k1:projeksiyon:hareket:a2o | b "yok" | p {"amount": 500000, "date": "2026-11-10", "direction": "in"} | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k1:projeksiyon:hareket:a3o | b "yok" | p {"amount": 200000, "date": "2026-11-05", "direction": "in"} | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k1:projeksiyon:hareket:xa | b "yok" | p {"amount": 300000, "date": "2026-10-01", "direction": "out"} | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k1:projeksiyon:hareket:xo | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k1:takvim:cariKalemSayisi | b 2 | p 6 | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k1:takvim:hareket:a1o | b "yok" | p {"amount": 900000, "cari": "A1", "days": -22, "direction": "in", "dueDate": "2026-11-10", "label": "Tahsil Edi | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k1:takvim:hareket:a2o | b "yok" | p {"amount": 500000, "cari": "A2", "days": -22, "direction": "in", "dueDate": "2026-11-10", "label": "Tahsil Edi | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k1:takvim:hareket:a3o | b "yok" | p {"amount": 200000, "cari": "A3", "days": -27, "direction": "in", "dueDate": "2026-11-05", "label": "Tahsil Edi | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k1:takvim:hareket:l1o | b {"amount": 900000, "cari": "L1", "days": -47, "direction": "in", "dueDate": "2026-10-16", "label": "Verilen Av | p {"amount": 900000, "cari": "L1", "days": -47, "direction": "in", "dueDate": "2026-10-16", "label": "Tahsil Edi | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k1:takvim:hareket:xa | b "yok" | p {"amount": 300000, "cari": "X1", "days": -62, "direction": "out", "dueDate": "2026-10-01", "label": "Ödenecek  | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k1:takvim:hareket:xo | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k1:vadeTakip:hareket:a1o | b "yok" | p {"amount": 900000, "date": "2026-11-10", "direction": "in"} | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k1:vadeTakip:hareket:a2o | b "yok" | p {"amount": 500000, "date": "2026-11-10", "direction": "in"} | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k1:vadeTakip:hareket:a3o | b "yok" | p {"amount": 200000, "date": "2026-11-05", "direction": "in"} | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k1:vadeTakip:hareket:xa | b "yok" | p {"amount": 300000, "date": "2026-10-01", "direction": "out"} | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k1:vadeTakip:hareket:xo | b "yok" | p "okunamadı" | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k2:cari:A1:bakiye | b 0 | p 900000 | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k2:cari:A1:gecikmis | b 0 | p 900000 | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k2:cari:A2:bakiye | b 0 | p 500000 | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k2:cari:A2:gecikmis | b 0 | p 500000 | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k2:cari:A3:bakiye | b 0 | p 200000 | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k2:cari:A3:gecikmis | b 0 | p 200000 | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k2:cari:L1:bakiye | b 0 | p 900000 | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k2:cari:L1:gecikmis | b 0 | p 900000 | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k2:kasa | b -4150000 | p -2950000 | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k2:kasaRapor:cikis | b 4150000 | p 2950000 | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k2:projeksiyon:cariToplam:A1 | b 0 | p 900000 | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k2:projeksiyon:cariToplam:A3 | b 0 | p 200000 | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k2:projeksiyon:cariToplam:L1 | b 0 | p 900000 | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k2:projeksiyon:hareket:a1o | b "yok" | p {"amount": 900000, "date": "2026-11-10", "direction": "in"} | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k2:projeksiyon:hareket:a2o | b "yok" | p {"amount": 500000, "date": "2026-11-10", "direction": "in"} | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k2:projeksiyon:hareket:a3o | b "yok" | p {"amount": 200000, "date": "2026-11-05", "direction": "in"} | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k2:projeksiyon:hareket:l1o | b "yok" | p {"amount": 900000, "date": "2026-10-16", "direction": "in"} | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k2:takvim:hareket:a1o | b "yok" | p {"amount": 900000, "cari": "A1", "days": -22, "direction": "in", "dueDate": "2026-11-10", "label": "Tahsil Edi | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k2:takvim:hareket:a2o | b "yok" | p {"amount": 500000, "cari": "A2", "days": -22, "direction": "in", "dueDate": "2026-11-10", "label": "Tahsil Edi | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k2:takvim:hareket:a3o | b "yok" | p {"amount": 200000, "cari": "A3", "days": -27, "direction": "in", "dueDate": "2026-11-05", "label": "Tahsil Edi | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k2:takvim:hareket:l1o | b "yok" | p {"amount": 900000, "cari": "L1", "days": -47, "direction": "in", "dueDate": "2026-10-16", "label": "Tahsil Edi | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k2:vadeTakip:hareket:a1o | b "yok" | p {"amount": 900000, "date": "2026-11-10", "direction": "in"} | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k2:vadeTakip:hareket:a2o | b "yok" | p {"amount": 500000, "date": "2026-11-10", "direction": "in"} | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k2:vadeTakip:hareket:a3o | b "yok" | p {"amount": 200000, "date": "2026-11-05", "direction": "in"} | senaryonun ilk GÖ adımından (xo) sonra
+gp03 k2:vadeTakip:hareket:l1o | b "yok" | p {"amount": 900000, "date": "2026-10-16", "direction": "in"} | senaryonun ilk GÖ adımından (xo) sonra
