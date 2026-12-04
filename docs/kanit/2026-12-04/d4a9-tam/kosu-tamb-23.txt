@@ -1,0 +1,5 @@
+kod 7ec22826a · değişmiş izlenen dosya 0 · disk 5.8G
+=== parça 2 (197 dosya) başla 08:36:41 yük 2.45 3.87 5.07 2/192 8982
+=== parça 2 çıkış 0 bitiş 09:46:19
+=== parça 3 (197 dosya) başla 09:46:19 yük 1.49 2.51 3.58 2/188 2395
+=== parça 3 çıkış 0 bitiş 10:18:46
