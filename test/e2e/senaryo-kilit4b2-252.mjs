@@ -118,7 +118,8 @@ async function open(durum) {
 async function openSystem() {
   await page.goto(`${server.base}/admin.html#system`, { waitUntil: "load" });
   await page.click('.adm-tabs [data-tab="system"]');
-  await page.waitForSelector("#adm-period-clear", { state: "visible", timeout: 60000 });
+  // Kilidi Kaldır kilitsiz dosyada gizli (4b-2: kilitsiz yer de koşulur) — sekmenin açıldığı her zaman görünen gün alanından okunur.
+  await page.waitForSelector("#adm-period-date", { state: "visible", timeout: 60000 });
   await page.waitForFunction(() => !/Yükleniyor/.test(document.querySelector("#adm-period-status")?.textContent || ""), null, { timeout: 30000 });
   await human();
 }
