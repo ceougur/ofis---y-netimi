@@ -1,0 +1,38 @@
+{
+  "ad": "d4a9-m9-Europe-Istanbul",
+  "komut": "node --test --test-concurrency=1 test/devir-d4a4-kapi.test.mjs",
+  "commit": null,
+  "dal": null,
+  "kirli": null,
+  "izlenmeyen": null,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T09:22:00.465Z",
+  "sure_sn": 6.3,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 2,
+    "gecen": 1,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4a TUR 4 — kapı (süzgeçli) türetme devirli dosyada süzgeçsizle aynı › her süzgeçte: süzgeçli maddelerin her biri süzgeçsiz türetmedeki aynı kimlikli maddeyle birebir; devir maddeleri süzgeçte görünür",
+      "konum": "test/devir-d4a4-kapi.test.mjs:79:3",
+      "hata": "yalnız cariler: account:devir-2026-kalem-line:aentry-25e97c7b-1e08-4ee1-8ae5-e8b7240fee5f süzgeçsizde yok"
+    }
+  ],
+  "ham_cikti": "../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a9/m9/2026-12-04/d4a9-m9-Europe-Istanbul.log",
+  "klasor": "/dev/shm/d4a9-m9/kod",
+  "ham_cikti_sha256": "ef0cb3e862b7aec7035241191c81c739fb0418e2a6a2f0a7be10ce17a75f0b85",
+  "ham_cikti_bayt": 2456
+}
