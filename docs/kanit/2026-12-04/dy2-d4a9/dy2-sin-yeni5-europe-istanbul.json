@@ -1,0 +1,32 @@
+{
+  "ad": "dy2-sin-yeni5-europe-istanbul",
+  "komut": "node --test --test-concurrency=1 test/devir-d4a9-kg17.test.mjs test/devir-d4a9-ileti.test.mjs test/devir-d4a9-sur7.test.mjs test/devir-d4a9-kdv-ileti.test.mjs test/devir-d4a9-kdv-devreden.test.mjs",
+  "commit": "cc2b1bd31dff246269d170e002b363ba51202d1a",
+  "dal": "dy2-sinama",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T10:24:37.275Z",
+  "sure_sn": 10.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 20,
+    "gecen": 20,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/dy2/kanit/2026-12-04/dy2-sin-yeni5-europe-istanbul.log",
+  "klasor": "/dev/shm/dy2-sin",
+  "ham_cikti_sha256": "812ca910444c893e58ec8d8839c919a0d669c0aa78bd398ef2a3c816ddc25305",
+  "ham_cikti_bayt": 15467
+}

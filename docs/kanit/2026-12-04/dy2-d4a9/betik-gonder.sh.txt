@@ -1,0 +1,14 @@
+#!/bin/bash
+# DY2: gonder.sh "<ileti başlığı>"  — yalnız dy2 yollarını ekler, commit eder, yedek dalına gönderir.
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/dy2
+cd /dev/shm/dy2-sin || exit 1
+cp $S/kosu-gunluk.txt docs/kanit/2026-12-04/dy2-d4a9/kosu-gunluk.txt 2>/dev/null
+cp $S/kanit/2026-12-04/* docs/kanit/2026-12-04/dy2-d4a9/ 2>/dev/null
+git add docs/devir/2.5.2-DEVAM/dy2-rapor.md docs/kanit/2026-12-04/dy2-d4a9 || exit 1
+git commit -q -m "$1" -m "Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01EhegDvmPQ9hx2ibfitm6og" || { echo "commit yok"; }
+for b in 0 2 4 8 16; do
+  sleep $b
+  git push -q origin HEAD:refs/heads/claude/ajan-252-dy2 2>&1 && { echo "gonderildi $(git rev-parse --short HEAD)"; exit 0; }
+done
+echo "GONDERILEMEDI"; exit 1

@@ -1,0 +1,8 @@
+[10:23:58] basla dy2-eski-yeni5-utc TZ=UTC kopya=/dev/shm/dy2-e9 yuk=1.60 3.45 4.24 bellek=7G
+[10:24:09] bitti dy2-eski-yeni5-utc cikis=1
+[10:24:15] basla dy2-eski-yeni5-ist TZ=Europe/Istanbul kopya=/dev/shm/dy2-e9 yuk=1.52 3.34 4.20 bellek=7G
+[10:24:27] bitti dy2-eski-yeni5-ist cikis=1
+[10:24:27] basla dy2-sin-yeni5-utc TZ=UTC kopya=/dev/shm/dy2-sin yuk=1.93 3.34 4.18 bellek=7G
+[10:24:37] bitti dy2-sin-yeni5-utc cikis=0
+[10:24:37] basla dy2-sin-yeni5-europe-istanbul TZ=Europe/Istanbul kopya=/dev/shm/dy2-sin yuk=1.94 3.30 4.16 bellek=7G
+[10:24:47] bitti dy2-sin-yeni5-europe-istanbul cikis=0

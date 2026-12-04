@@ -1,0 +1,11 @@
+#!/bin/bash
+# DY2 koşu sarıcısı: kos.sh <kopya> <TZ> <ad> <sn> <komut...>
+K=$1; Z=$2; AD=$3; SN=$4; shift 4
+SP=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+mkdir -p /dev/shm/dy2-tmp $SP/dy2/kanit
+cd "$K" || exit 1
+echo "[$(date -u +%H:%M:%S)] basla $AD TZ=$Z kopya=$K yuk=$(cut -d' ' -f1-3 /proc/loadavg) bellek=$(free -g | awk 'NR==2{print $7}')G" >> $SP/dy2/kosu-gunluk.txt
+TZ=$Z LANG=C.UTF-8 HUKUK_LICENSE_URL=http://127.0.0.1:9 TMPDIR=/dev/shm/dy2-tmp KANIT_DIR=$SP/dy2/kanit bash $SP/yuk-kilit.sh timeout -k 5 $SN node /home/user/ofis---y-netimi/tools/kanit.mjs kos "$AD" -- "$@"
+c=$?
+echo "[$(date -u +%H:%M:%S)] bitti $AD cikis=$c" >> $SP/dy2/kosu-gunluk.txt
+exit $c
