@@ -269,14 +269,14 @@ Göç 64 KULLANILMADI (İş 2 yeni tablo / sütun istemedi — `vat_offsets`, `i
 Yapılmadı: İş 1'in BM-D4A8-1'e takılması ve İş 2'nin komşu / mutasyon / kâhin / hız / tam test kanıtı zamanı aldı; v2.5.1 zincirinin İş 1 (Aralık sonu POS satışı) parçası BM-D4A8-1 kararına
 bağlı. Kalan adım AYNEN TUR 7 İş 4'ün tanımı (iki şirket, 12+ ay, binlerce satır, /dev/shm'de üretim, tohum + komut; İş 2'nin KDV mahsubu yapılmış ayları dahil) → §SONRAKİ DEVİR TURUNA.
 
-## 14. KURU BİRLEŞİM (`git merge-tree --write-tree HEAD <etiket>`, 04.12 ~02:10 UTC, HEAD a84b8eb82 — ürün kodu sonraki commit'lerde değişmedi)
+## 14. KURU BİRLEŞİM (`git merge-tree --write-tree --name-only HEAD <etiket>`; ilk 04.12 ~02:10 UTC HEAD a84b8eb82, SON 04.12 05:10 UTC HEAD 8ec3fbb44 — ürün kodu b17219ee4'ten beri değişmedi)
 
-| etiket | sonuç |
-|---|---|
-| t252-k4b1-uc | ÇAKIŞMASIZ (ağaç cb7915780) |
-| t252-bkt2-uc | ÇAKIŞMASIZ (ağaç 98482777d) |
-| t252-se2-sinama1 | ÇAKIŞMASIZ (ağaç dbf56eec2) |
-| t252-c6on-uc | ÇAKIŞMASIZ (ağaç c2d3651fc) |
+| etiket | ilk (a84b8eb82) | son (8ec3fbb44) |
+|---|---|---|
+| t252-k4b1-uc | ÇAKIŞMASIZ (ağaç cb7915780) | ÇAKIŞMASIZ (ağaç c7390b93e) |
+| t252-bkt2-uc | ÇAKIŞMASIZ (ağaç 98482777d) | ÇAKIŞMASIZ (ağaç 938c3c4c6) |
+| t252-se2-sinama1 | ÇAKIŞMASIZ (ağaç dbf56eec2) | ÇAKIŞMASIZ (ağaç caa7330ab) |
+| t252-c6on-uc | ÇAKIŞMASIZ (ağaç c2d3651fc) | ÇAKIŞMASIZ (ağaç 23f61ce6e) |
 
 ## 15. DEVİRSİZ EŞDEĞERLİK
 Bu turun ürün kodu YALNIZ devir ön izlemesinin olgusu ve ön denetimi (`plan-reader.mjs`, `preflight.mjs`; `git diff --stat t252-d4a8-taban..HEAD -- server` yalnız bu iki dosya). Devirsiz dosyanın
