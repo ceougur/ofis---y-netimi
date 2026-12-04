@@ -22,3 +22,13 @@
 01:34:18 HAK DEĞERLENDİRME (ana oturum): n=30 / taraf, ABBA, yük ≤ 1 — Kasa Giriş toplam ortanca önce 9,4 / sonra 8,4 ms (p90 14,6 / 14,4), kapı 3,90 / 3,60; nakit tahsilat önce 177,9 / sonra 156,3 ms (p90 194,4 / 188,3), kapı 8,55 / 7,80 — KÖTÜLEŞME YOK; HA'nın tek ölçümdeki +2–3 ms'i gürültü (HA-3 bütün yollarda yavaş). Olay döngüsü 5 ms çözünürlükte ikili (yakalarsa ~istek süresi, kaçırırsa 0) — toplam süre esas.
 01:34:22 ZİNCİR HK HB: özel kilit bekleniyor (en çok 2400 sn) · yük 1.24 1.03 1.49
 01:35:23 HMG (ana oturum): devirsiz 100 bin veride Mutabakat yanıtı önce ↔ sonra TEK fark: opening:519 satırının parts nesnesine iki YENİ alt kalem (devirCheques 0, vat 0 — server/lib/ledger-opening.mjs:46; devir evrak açılışı ve KDV açılışı, D4a TUR 2–5); ok / count / difference / ledger / subledger ve bütün öbür satırlar AYNI → BEKLENEN (devirsiz dosyada sayı değişmez). HM hızı: Mutabakat ortanca önce 6071,8 / 6007,3 — sonra 5744,8 / 5459,8 ms; Ana Defter önce 2466,3 / 2473,3 — sonra 2498,1 / 2637,5 ms (yanıt aynı a0ddc028; oran 1,04 — tek koşu oynaklığı bandında, HA-3 ile aynı saatte yavaşlık) → KÖTÜLEŞME YOK.
+01:36:30 ZİNCİR HK HB başladı (özel kilit tek sefer) · yük 0.37 0.86 1.38
+01:36:30 HK başladı · yük 0.37 0.86 1.38
+01:36:30 HK: özel kilit DIŞ SARICIDA tutuluyor · yük 0.37 0.86 1.38 1/124 28283 — 90 sn dinlenme
+01:40:02 HK bitti · yük 1.47 0.95 1.28
+01:40:02 HB başladı · yük 1.47 0.95 1.28
+01:40:02 HB: özel kilit DIŞ SARICIDA tutuluyor · yük 1.47 0.95 1.28 1/127 28791 — 90 sn dinlenme
+01:46:09 HB bitti · yük 1.85 1.27 1.28
+01:46:09 ZİNCİR HK HB bitti
+01:46:39 HK + HB DEĞERLENDİRME (ana oturum): HK iki TZ dört yazım yolu (Borç Yaz, banka hesabı, Banka Fişi, Bankaya Tahsile Ver) toplam ve kapı ortancaları gürültü bandında (en büyük fark Bankaya Tahsile Ver İstanbul 13,7 → 14,6 ms, kapı 10,3 → 10,7; UTC 13,9 → 14,1 / 10,0 → 9,9) — KÖTÜLEŞME YOK; HB devir 001 (100 bin, takaslı, 'done' dört koşuda) toplam önce 38,3 / 37,3 — sonra 38,1 / 38,9 sn (×1,02); ön izleme 12,6 / 12,8 → 12,4 / 12,4 sn (iyileşme); 'degismez' aşaması 0,94 / 0,87 → 1,03 / 1,24 sn (+~0,23 sn — D4a TUR 4–5'in yeni devir değişmezleri, kabul koşulu; olay döngüsü en çok 37 / 24 → 35 / 61 ms) → KABUL (toplam gürültü bandında; ön izleme bütçe aşımı madde 20'de zaten açık).
+01:46:49 HV başladı · yük 1.52 1.26 1.27
