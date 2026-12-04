@@ -108,6 +108,7 @@
     "test:senaryo-bkt1-bildirim-252": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-bkt1-bildirim-252.mjs",
     "test:tarih-elle-tarama-252": "node --disable-warning=ExperimentalWarning test/e2e/tarih-elle-tarama-252.mjs",
     "test:senaryo-bkt2-rapor-merkezi-252": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-bkt2-rapor-merkezi-252.mjs",
+    "test:senaryo-d4a11-rapor-merkezi-252": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-d4a11-rapor-merkezi-252.mjs",
     "test:senaryo-bkt2-canli-252": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-bkt2-canli-252.mjs",
     "test:senaryo-bkt3-canli-yukleme-252": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-bkt3-canli-yukleme-252.mjs",
     "test:tarih-form-tarama-252": "node --disable-warning=ExperimentalWarning test/e2e/tarih-form-tarama-252.mjs",
