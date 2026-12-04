@@ -300,7 +300,8 @@ Ders 58 tarayıcıları iki TZ yeşil (lisans 5/5, platform 8/8, yazım 6/6, ci-
 
 ## 20. COMMIT LİSTESİ (dal `claude/ajan-252-d4a11`)
 adcd0ccc9 (İş R), ccc3c67f7 (İş T), 579b58b3a (İş K), 55fca0bdb (BKT-3 e2e beklentisi), 7cc7d9552 (tasarım notu a/e/f/g), 87bf22649 (İş 1 + testler), c66bf3fa9 (İş 4),
-fcc8ed49a (tasarım notu b/c/d), b24c89409 (rapor taslağı), 93e74b986 (kanıt), c7521c37e (B6 ön koşul testi), 55155d30e (hız düzeltmesi 1 + taslak), 5ab6a874c (hız düzeltmesi 2: `+kind`), 9c8c3415f (kanıt + taslak), a8e147c23 (devirsiz yaşlandırma sorgusu tabanla aynı), 676be5111 (kanıt: kâhin, hız), ⟨SON⟩. Dal ucu: ⟨UC⟩.
+fcc8ed49a (tasarım notu b/c/d), b24c89409 (rapor taslağı), 93e74b986 (kanıt), c7521c37e (B6 ön koşul testi), 55155d30e (hız düzeltmesi 1 + taslak), 5ab6a874c (hız düzeltmesi 2: `+kind`), 9c8c3415f (kanıt + taslak), a8e147c23 (devirsiz yaşlandırma sorgusu tabanla aynı), 676be5111 (kanıt: kâhin, hız), 0fa6f8065 (kanıt: mutasyon + taslak), 44f186edc (kanıt: tam test), 0d9e826da (kuru birleşim), ve bu satırı yazan son rapor commit'i.
+Dal ucu: bu raporu taşıyan son commit (kodun son hâli a8e147c23; sonrası yalnız kanıt / belge).
 
 ## 21. ANA OTURUMUN YENİDEN KOŞACAĞI KOMUTLAR (iki TZ)
 - `node --test --test-concurrency=1 test/devir-d4a11-yaslandirma.test.mjs test/devir-d4a1-uzman.test.mjs test/devir-d4a11-alt-mizan.test.mjs test/platform-tasinabilirlik.test.mjs`
