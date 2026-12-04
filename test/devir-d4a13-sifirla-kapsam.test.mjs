@@ -1,5 +1,5 @@
 // 2.5.2 D4a TUR 13 — O2'nin Mutabakat değerlendirmesinden çıkan kaynak denetimi (BM-D4A12-1 (3)(b); BM-SORU-13 'değerlendir'): devrin budadığı / yeni yıla yazdığı her tablo (plan sınıfı B —
-// server/lib/devir/plan-reader.mjs DEVIR_TABLE_CLASSES) Şirket Verisini Sıfırla'nın silme listelerinde (server/app.mjs MOVEMENT_TABLES / CARD_TABLES) ya da kendi silme işlevi olan dört defter
+// server/lib/devir/plan-reader.mjs DEVIR_TABLE_CLASSES) Şirket Verisini Sıfırla'nın silme listelerinde (server/app.mjs MOVEMENT_TABLES / CARD_TABLES) ya da kendi silme işlevi olan beş defter
 // tablosunda olmalı. Neden test: devrin açılış tabloları (göç 60 payment_openings, göç 63 vat_invoice_openings) kendi alt defteridir — Ana Defter maddesi onlardan türer (karşı hesap 519,
 // dengeli), Mutabakat'ın karşılaştıracağı ikinci kaynak yok; listeden düşen tablo Mutabakat'ı yeşil bırakır (O2'nin tabanda yeniden üretimi: iki tablo dolu, Mutabakat yeşil). Yeni bir B tablosu
 // (ör. sonraki göç) eklenip sıfırlama listesine girmezse bu test kırmızı olur.
@@ -12,8 +12,9 @@ import { fileURLToPath } from "node:url";
 import { DEVIR_TABLE_CLASSES } from "../server/lib/devir/plan-reader.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
-// Sıfırlamada kendi işleviyle silinenler (server/app.mjs resetData: clearVouchers — lib/ledger-vouchers.mjs; clearSnapshots — lib/ledger-snapshots.mjs).
-const OWN_CLEAR = new Set(["ledger_vouchers", "ledger_voucher_lines", "ledger_snapshot_runs", "ledger_valuation_cards"]);
+// Sıfırlamada kendi işleviyle silinenler (server/app.mjs resetData: clearVouchers — lib/ledger-vouchers.mjs; clearSnapshots — lib/ledger-snapshots.mjs; ledger_snapshots 2.5.0 Ç3'te
+// listeden çıkarıldı — listedeki adı yalnız yorumda geçer, yorum satırları sayılmaz).
+const OWN_CLEAR = new Set(["ledger_vouchers", "ledger_voucher_lines", "ledger_snapshots", "ledger_snapshot_runs", "ledger_valuation_cards"]);
 
 function listOf(source, name) {
   const match = new RegExp(`const ${name} = \\[([\\s\\S]*?)\\];`).exec(source);

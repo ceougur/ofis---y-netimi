@@ -62,5 +62,5 @@ testi (test/devir-d4a13-o1.test.mjs) aynı karşılaştırmayı (Cari Mizanı �
 Neden yakalamadı: göç 60 / 63 tabloları KENDİ alt defteridir — Ana Defter maddesi onlardan türer (B 336 / A 519 ya da KDV ↔ 519; dengeli), karşılaştırılacak ikinci kaynak (cari / kasa /
 banka satırı) yok; `balance`, `gl:*` ve `party:*` yeşil kalır (tabanda yeniden üretildi: sıfırlamadan sonra iki tablo 1 + 1, Mutabakat yeşil). Bu sınıf (bir B tablosu sıfırlama listesinden
 düşer) Mutabakat'la değil KAYNAK denetimiyle yakalanır → bu turda eklendi: `test/devir-d4a13-sifirla-kapsam.test.mjs` — plan sınıfı B olan her tablo (plan-reader DEVIR_TABLE_CLASSES)
-sıfırlama listelerinde ya da kendi silme işlevi olan dört defter tablosunda (ledger_vouchers / lines — clearVouchers; ledger_snapshot_runs / ledger_valuation_cards — clearSnapshots).
+sıfırlama listelerinde ya da kendi silme işlevi olan beş defter tablosunda (ledger_vouchers / lines — clearVouchers; ledger_snapshots / ledger_snapshot_runs / ledger_valuation_cards — clearSnapshots).
 Tabanda kırmızı (payment_openings, vat_invoice_openings), bende yeşil (iki TZ — tablo aşağıda). Sonraki göçte eklenen B tablosu da yakalanır.
