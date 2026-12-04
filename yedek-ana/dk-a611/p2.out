@@ -1,0 +1,16 @@
+== UTC eski
+(node:24478) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+cikis 0
+== UTC yeni
+(node:24524) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+cikis 0
+== Europe/Istanbul eski
+(node:24715) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+cikis 0
+== Europe/Istanbul yeni
+(node:24779) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+cikis 0

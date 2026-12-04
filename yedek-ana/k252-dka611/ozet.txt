@@ -1,0 +1,19 @@
+uret v249 çıkış 0
+zincir 249→251 çıkış 0
+uret v251 çıkış 0
+p3 UTC veri=v249-251 kod=v251 çıkış 0
+p3 UTC veri=v249-251 kod=once çıkış 0
+p3 UTC veri=v249-251 kod=yeni çıkış 0
+p3 UTC veri=v251 kod=v251 çıkış 0
+p3 UTC veri=v251 kod=once çıkış 0
+p3 UTC veri=v251 kod=yeni çıkış 0
+p1 UTC movements çıkış 0
+p1 UTC all çıkış 0
+p3 Europe-Istanbul veri=v249-251 kod=v251 çıkış 0
+p3 Europe-Istanbul veri=v249-251 kod=once çıkış 0
+p3 Europe-Istanbul veri=v249-251 kod=yeni çıkış 0
+p3 Europe-Istanbul veri=v251 kod=v251 çıkış 0
+p3 Europe-Istanbul veri=v251 kod=once çıkış 0
+p3 Europe-Istanbul veri=v251 kod=yeni çıkış 0
+p1 Europe-Istanbul movements çıkış 0
+p1 Europe-Istanbul all çıkış 0

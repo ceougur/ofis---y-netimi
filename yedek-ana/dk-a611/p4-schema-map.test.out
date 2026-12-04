@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: kolon eşleme
+    # Subtest: yeniden adlandırılan, eklenen ve kaldırılan kolonları ayırır; aynı adlar aynen eşlenir
+    ok 1 - yeniden adlandırılan, eklenen ve kaldırılan kolonları ayırır; aynı adlar aynen eşlenir
+      ---
+      duration_ms: 1.941321
+      type: 'test'
+      ...
+    # Subtest: değer örtüşmesi ad benzemese de eşler; yazım düzeltmesi ve büyük/küçük harf farkı eşlenir
+    ok 2 - değer örtüşmesi ad benzemese de eşler; yazım düzeltmesi ve büyük/küçük harf farkı eşlenir
+      ---
+      duration_ms: 0.677273
+      type: 'test'
+      ...
+    # Subtest: her kolon en çok bir kolonla eşlenir; benzemeyenler eşlenmez
+    ok 3 - her kolon en çok bir kolonla eşlenir; benzemeyenler eşlenmez
+      ---
+      duration_ms: 0.16351
+      type: 'test'
+      ...
+    # Subtest: kayıt anahtarları eşlemeye göre yeniden adlandırılır; hedef ad zaten varsa dokunulmaz
+    ok 4 - kayıt anahtarları eşlemeye göre yeniden adlandırılır; hedef ad zaten varsa dokunulmaz
+      ---
+      duration_ms: 0.200764
+      type: 'test'
+      ...
+    1..4
+ok 1 - kolon eşleme
+  ---
+  duration_ms: 4.669546
+  type: 'suite'
+  ...
+1..1
+# tests 4
+# suites 1
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 91.837355

@@ -1,0 +1,382 @@
+TAP version 13
+# (node:27148) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 10 — İş 1: S-SUR7-2 = A — devirsiz dosyada defter Kayıt Tarihi'nde, Tahsilat raporları yükleme gününde
+    # Subtest: Cari Ekstre: ödenmiş satırı 15.06.2026'da; tarihli bakiye (30.11.2026) 8.000,00
+    not ok 1 - Cari Ekstre: ödenmiş satırı 15.06.2026'da; tarihli bakiye (30.11.2026) 8.000,00
+      ---
+      duration_ms: 1.251975
+      type: 'test'
+      location: '/dev/shm/dk-a611-eski/test/devir-d4a10-sur7.test.mjs:52:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + '03.12.2026'
+        - '15.06.2026'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: '15.06.2026'
+      actual: '03.12.2026'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/dk-a611-eski/test/devir-d4a10-sur7.test.mjs:54:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # TABLO {"ekstreAcilisGunu":"03.12.2026","bakiye3011":12000,"mizan3011":{"debit":12000,"credit":0,"closing":12000},"mizanAralik":{"opening":12000,"debit":0,"credit":4000},"vadeTakip":[["2026-08-15",4000],["2026-09-15",4000]],"cariTahsilatHaziran":null,"cariTahsilatAralik":{"acilis":4000,"toplam":4000},"taksitTahsilatHaziran":0,"taksitTahsilatAralik":4000,"cariEkraniHaziran":{"acilis":0,"toplam":0},"cariEkraniAralik":{"acilis":4000,"toplam":4000}}
+    # Subtest: Cari Mizanı: 01.01–30.11 Borç 12.000 / Alacak 4.000 / Bakiye 8.000; Aralık Devir 8.000, Alacak 0
+    not ok 2 - Cari Mizanı: 01.01–30.11 Borç 12.000 / Alacak 4.000 / Bakiye 8.000; Aralık Devir 8.000, Alacak 0
+      ---
+      duration_ms: 1.431221
+      type: 'test'
+      location: '/dev/shm/dk-a611-eski/test/devir-d4a10-sur7.test.mjs:57:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+        +   closing: 12000,
+        +   credit: 0,
+        -   closing: 8000,
+        -   credit: 4000,
+            debit: 12000
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        debit: 12000
+        credit: 4000
+        closing: 8000
+      actual:
+        debit: 12000
+        credit: 0
+        closing: 12000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/dk-a611-eski/test/devir-d4a10-sur7.test.mjs:58:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Vade Takip: açık kalemler (15.08 ve 15.09, 4.000'er)
+    ok 3 - Vade Takip: açık kalemler (15.08 ve 15.09, 4.000'er)
+      ---
+      duration_ms: 0.099487
+      type: 'test'
+      ...
+    # Subtest: Tahsilat raporları YÜKLEME GÜNÜNDE (Aralık 4.000, Haziran yok)
+    ok 4 - Tahsilat raporları YÜKLEME GÜNÜNDE (Aralık 4.000, Haziran yok)
+      ---
+      duration_ms: 0.160376
+      type: 'test'
+      ...
+    # Subtest: Mutabakat yeşil
+    ok 5 - Mutabakat yeşil
+      ---
+      duration_ms: 18.497399
+      type: 'test'
+      ...
+    1..5
+not ok 1 - D4a TUR 10 — İş 1: S-SUR7-2 = A — devirsiz dosyada defter Kayıt Tarihi'nde, Tahsilat raporları yükleme gününde
+  ---
+  duration_ms: 486.808086
+  type: 'suite'
+  location: '/dev/shm/dk-a611-eski/test/devir-d4a10-sur7.test.mjs:41:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: D4a TUR 10 — İş 1: Vade Takip — Kayıt Tarihi ile yükleme günü arasında başka borcu olan cari (TUR 9 §15 DENENMEDİ)
+    # Subtest: kartın ödenmiş kısmı kartın kendi taksitlerini kapatır; araya giren borç açık kalır (bakiye 9.000)
+    not ok 1 - kartın ödenmiş kısmı kartın kendi taksitlerini kapatır; araya giren borç açık kalır (bakiye 9.000)
+      ---
+      duration_ms: 0.493807
+      type: 'test'
+      location: '/dev/shm/dk-a611-eski/test/devir-d4a10-sur7.test.mjs:90:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        13000 !== 9000
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 9000
+      actual: 13000
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/dk-a611-eski/test/devir-d4a10-sur7.test.mjs:93:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # TABLO {"ekstreAcilisGunu":"03.12.2026","bakiye3011":13000,"mizan3011":{"debit":13000,"credit":0,"closing":13000},"mizanAralik":{"opening":13000,"debit":0,"credit":4000},"vadeTakip":[["2026-08-15",4000],["2026-09-15",4000]],"cariTahsilatHaziran":null,"cariTahsilatAralik":{"acilis":4000,"toplam":4000},"taksitTahsilatHaziran":0,"taksitTahsilatAralik":4000,"cariEkraniHaziran":{"acilis":0,"toplam":0},"cariEkraniAralik":{"acilis":4000,"toplam":4000}}
+    # Subtest: Mutabakat yeşil
+    ok 2 - Mutabakat yeşil
+      ---
+      duration_ms: 17.768041
+      type: 'test'
+      ...
+    1..2
+not ok 2 - D4a TUR 10 — İş 1: Vade Takip — Kayıt Tarihi ile yükleme günü arasında başka borcu olan cari (TUR 9 §15 DENENMEDİ)
+  ---
+  duration_ms: 313.456101
+  type: 'suite'
+  location: '/dev/shm/dk-a611-eski/test/devir-d4a10-sur7.test.mjs:76:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: D4a TUR 10 — İş 1: 7a — yükleme K'den SONRA (03.01.2027): devir 'done', devirli = devirsiz
+    # Subtest: devirli = devirsiz (bakiye, Cari Mizanı 2027, ekstre dönem sonu, Vade Takip, üç Tahsilat okuması)
+    not ok 1 - devirli = devirsiz (bakiye, Cari Mizanı 2027, ekstre dönem sonu, Vade Takip, üç Tahsilat okuması)
+      ---
+      duration_ms: 0.944971
+      type: 'test'
+      location: '/dev/shm/dk-a611-eski/test/devir-d4a10-sur7.test.mjs:122:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        ... Skipped lines
+        
+          {
+        +   bakiye: 16000,
+        -   bakiye: 8000,
+            cariEkraniOcak: {
+              acilis: 4000,
+              toplam: 4000
+            },
+            cariTahsilatOcak: {
+        ...
+            },
+        +   ekstreDonemSonu: 16000,
+        -   ekstreDonemSonu: 8000,
+            mizan: {
+        +     closing: 16000
+        -     closing: 8000
+            },
+            mizanSonra: {
+        +     closing: 16000,
+        -     closing: 8000,
+              credit: 0,
+              debit: 0,
+        +     opening: 16000
+        -     opening: 8000
+            },
+            taksitTahsilatOcak: 4000,
+            vadeTakip: [
+              [
+                '2026-08-15',
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        bakiye: 8000
+        mizan:
+          closing: 8000
+        mizanSonra:
+          opening: 8000
+          debit: 0
+          credit: 0
+          closing: 8000
+        ekstreDonemSonu: 8000
+        vadeTakip:
+          0:
+            0: '2026-08-15'
+            1: 4000
+          1:
+            0: '2026-09-15'
+            1: 4000
+        cariTahsilatOcak:
+          acilis: 4000
+          toplam: 4000
+        taksitTahsilatOcak: 4000
+        cariEkraniOcak:
+          acilis: 4000
+          toplam: 4000
+      actual:
+        bakiye: 16000
+        mizan:
+          closing: 16000
+        mizanSonra:
+          opening: 16000
+          debit: 0
+          credit: 0
+          closing: 16000
+        ekstreDonemSonu: 16000
+        vadeTakip:
+          0:
+            0: '2026-08-15'
+            1: 4000
+          1:
+            0: '2026-09-15'
+            1: 4000
+        cariTahsilatOcak:
+          acilis: 4000
+          toplam: 4000
+        taksitTahsilatOcak: 4000
+        cariEkraniOcak:
+          acilis: 4000
+          toplam: 4000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/dk-a611-eski/test/devir-d4a10-sur7.test.mjs:124:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # OLCUM {"devirsiz":{"bakiye":8000,"mizan":{"closing":8000},"mizanSonra":{"opening":8000,"debit":0,"credit":0,"closing":8000},"ekstreDonemSonu":8000,"vadeTakip":[["2026-08-15",4000],["2026-09-15",4000]],"cariTahsilatOcak":{"acilis":4000,"toplam":4000},"taksitTahsilatOcak":4000,"cariEkraniOcak":{"acilis":4000,"toplam":4000}},"devirli":{"bakiye":16000,"mizan":{"closing":16000},"mizanSonra":{"opening":16000,"debit":0,"credit":0,"closing":16000},"ekstreDonemSonu":16000,"vadeTakip":[["2026-08-15",4000],["2026-09-15",4000]],"cariTahsilatOcak":{"acilis":4000,"toplam":4000},"taksitTahsilatOcak":4000,"cariEkraniOcak":{"acilis":4000,"toplam":4000}}}
+    # Subtest: sayılar elle: bakiye 8.000; Vade Takip 15.08 / 15.09 4.000'er; Tahsilat Ocak yükleme ayında
+    ok 2 - sayılar elle: bakiye 8.000; Vade Takip 15.08 / 15.09 4.000'er; Tahsilat Ocak yükleme ayında
+      ---
+      duration_ms: 0.223938
+      type: 'test'
+      ...
+    # Subtest: yeni yıl Mutabakat yeşil (iki dosya)
+    ok 3 - yeni yıl Mutabakat yeşil (iki dosya)
+      ---
+      duration_ms: 41.187075
+      type: 'test'
+      ...
+    1..3
+not ok 3 - D4a TUR 10 — İş 1: 7a — yükleme K'den SONRA (03.01.2027): devir 'done', devirli = devirsiz
+  ---
+  duration_ms: 749.266761
+  type: 'suite'
+  location: '/dev/shm/dk-a611-eski/test/devir-d4a10-sur7.test.mjs:105:3'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: D4a TUR 10 — İş 1: olağan — yükleme K'den ÖNCE (03.12.2026): devir 'done', devirli = devirsiz
+    # Subtest: devirli = devirsiz (bakiye, Cari Mizanı 2027, ekstre dönem sonu, Vade Takip, üç Tahsilat okuması)
+    not ok 1 - devirli = devirsiz (bakiye, Cari Mizanı 2027, ekstre dönem sonu, Vade Takip, üç Tahsilat okuması)
+      ---
+      duration_ms: 0.476706
+      type: 'test'
+      location: '/dev/shm/dk-a611-eski/test/devir-d4a10-sur7.test.mjs:122:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        ... Skipped lines
+        
+          {
+            bakiye: 8000,
+            cariEkraniOcak: {
+              acilis: 0,
+              toplam: 0
+        ...
+            taksitTahsilatOcak: 0,
+        +   vadeTakip: []
+        -   vadeTakip: [
+        -     [
+        -       '2026-08-15',
+        -       4000
+        -     ],
+        -     [
+        -       '2026-09-15',
+        -       4000
+        -     ]
+        -   ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        bakiye: 8000
+        mizan:
+          closing: 8000
+        mizanSonra:
+          opening: 8000
+          debit: 0
+          credit: 0
+          closing: 8000
+        ekstreDonemSonu: 8000
+        vadeTakip:
+          0:
+            0: '2026-08-15'
+            1: 4000
+          1:
+            0: '2026-09-15'
+            1: 4000
+        cariTahsilatOcak: ~
+        taksitTahsilatOcak: 0
+        cariEkraniOcak:
+          acilis: 0
+          toplam: 0
+      actual:
+        bakiye: 8000
+        mizan:
+          closing: 8000
+        mizanSonra:
+          opening: 8000
+          debit: 0
+          credit: 0
+          closing: 8000
+        ekstreDonemSonu: 8000
+        vadeTakip:
+        cariTahsilatOcak: ~
+        taksitTahsilatOcak: 0
+        cariEkraniOcak:
+          acilis: 0
+          toplam: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/dk-a611-eski/test/devir-d4a10-sur7.test.mjs:124:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # OLCUM {"devirsiz":{"bakiye":8000,"mizan":{"closing":8000},"mizanSonra":{"opening":8000,"debit":0,"credit":0,"closing":8000},"ekstreDonemSonu":8000,"vadeTakip":[["2026-08-15",4000],["2026-09-15",4000]],"cariTahsilatOcak":null,"taksitTahsilatOcak":0,"cariEkraniOcak":{"acilis":0,"toplam":0}},"devirli":{"bakiye":8000,"mizan":{"closing":8000},"mizanSonra":{"opening":8000,"debit":0,"credit":0,"closing":8000},"ekstreDonemSonu":8000,"vadeTakip":[],"cariTahsilatOcak":null,"taksitTahsilatOcak":0,"cariEkraniOcak":{"acilis":0,"toplam":0}}}
+    # Subtest: sayılar elle: bakiye 8.000; Vade Takip 15.08 / 15.09 4.000'er; Tahsilat Ocak yükleme ayında
+    ok 2 - sayılar elle: bakiye 8.000; Vade Takip 15.08 / 15.09 4.000'er; Tahsilat Ocak yükleme ayında
+      ---
+      duration_ms: 0.078947
+      type: 'test'
+      ...
+    # Subtest: yeni yıl Mutabakat yeşil (iki dosya)
+    ok 3 - yeni yıl Mutabakat yeşil (iki dosya)
+      ---
+      duration_ms: 29.490683
+      type: 'test'
+      ...
+    1..3
+not ok 4 - D4a TUR 10 — İş 1: olağan — yükleme K'den ÖNCE (03.12.2026): devir 'done', devirli = devirsiz
+  ---
+  duration_ms: 719.095952
+  type: 'suite'
+  location: '/dev/shm/dk-a611-eski/test/devir-d4a10-sur7.test.mjs:105:3'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..4
+# tests 13
+# suites 4
+# pass 8
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2724.416848

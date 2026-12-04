@@ -1,0 +1,21 @@
+== test/sema-kapisi-bs7.test.mjs
+cikis 0
+# tests 4
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+== test/schema-map.test.mjs
+cikis 0
+# tests 4
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+== test/devir-d4a6-v251-zincir.test.mjs
+cikis 0
+# tests 3
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0

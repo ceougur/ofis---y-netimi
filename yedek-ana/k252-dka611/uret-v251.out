@@ -1,0 +1,8 @@
+(node:13855) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"import":{"created":1}}
+{"plans":[{"id":"plan-057f719e-d737-484c-bf68-511e759205d3","registered_on":"2026-06-15","import_id":"import-2e8ac467-4a3b-4ed9-ac7d-1aa2982df9c9","account_id":"account-503391af-3b30-4cbe-839e-57bc4947710a","total":2400}],"entries":[{"plan_id":"plan-057f719e-d737-484c-bf68-511e759205d3","kind":"in","amount":600,"date":"2026-12-03","opening":1}]}
+(node:13855) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"lock":200,"data":{"lockedUntil":"2026-11-30","frozenThrough":"2026-11-30","freeze":{"running":false,"phase":"tamam","done":2,"total":2,"run":1,"error":"","coverage":"2026-11-30","cleanup":{"running":false,"removed":0},"pending":null,"active":false}}}
+{"mutabakat249":true,"kirmizi":[]}

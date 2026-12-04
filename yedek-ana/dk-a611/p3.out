@@ -1,0 +1,618 @@
+== UTC uret
+(node:24488) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"import":{"created":1}}
+{"plans":[{"id":"plan-4888d874-1044-48b5-b44c-05fffd5f4f32","registered_on":"2026-06-15","import_id":"import-2e7d4486-57cc-4aac-9739-94743cd122a8","account_id":"account-d810f7b5-517f-4457-9d82-1c3404aa0a0d","total":2400}],"entries":[{"plan_id":"plan-4888d874-1044-48b5-b44c-05fffd5f4f32","kind":"in","amount":600,"date":"2026-12-03","opening":1}]}
+{"lock":200,"data":{"lockedUntil":"2026-11-30"}}
+{"mutabakat249":true,"kirmizi":[]}
+== UTC oku eski
+ },
+ "2026-11-30": {
+  "cariMizani": [
+   [
+    "1",
+    "Haziran Öğrencisi",
+    "Müşteri",
+    "0,00 TL",
+    "2.400,00 TL",
+    "0,00 TL",
+    "2.400,00 TL",
+    "Borçlu"
+   ]
+  ],
+  "cariToplam": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "0,00 TL",
+    "2.400,00 TL",
+    "0,00 TL",
+    "2.400,00 TL",
+    "Borçlu"
+   ]
+  ],
+  "hesap120_127": [
+   [
+    "120",
+    "Alıcılar (Müşteri Carileri)",
+    "0,00 TL",
+    "2.400,00 TL",
+    "0,00 TL",
+    "2.400,00 TL",
+    "Borç"
+   ]
+  ]
+ },
+ "2026-12-31": {
+  "cariMizani": [
+   [
+    "1",
+    "Haziran Öğrencisi",
+    "Müşteri",
+    "0,00 TL",
+    "2.400,00 TL",
+    "600,00 TL",
+    "1.800,00 TL",
+    "Borçlu"
+   ]
+  ],
+  "cariToplam": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "0,00 TL",
+    "2.400,00 TL",
+    "600,00 TL",
+    "1.800,00 TL",
+    "Borçlu"
+   ]
+  ],
+  "hesap120_127": [
+   [
+    "120",
+    "Alıcılar (Müşteri Carileri)",
+    "0,00 TL",
+    "2.400,00 TL",
+    "600,00 TL",
+    "1.800,00 TL",
+    "Borç"
+   ]
+  ]
+ },
+ "kart": {
+  "bakiye": 1800,
+  "satirlar": [
+   [
+    "2026-06-15",
+    "plan",
+    2400,
+    0,
+    "Taksit Planı"
+   ],
+   [
+    "2026-12-03",
+    "plan-in",
+    0,
+    600,
+    "Açılış (devir) · 1. taksit"
+   ]
+  ]
+ },
+ "ekstre30Kasim": {
+  "rows": [
+   [
+    "01.01.2026",
+    "Devir",
+    "Dönem başı bakiye",
+    "",
+    "",
+    "0,00 TL"
+   ],
+   [
+    "15.06.2026",
+    "Taksit Planı",
+    "Haziran Öğrencisi · 4 taksit",
+    "2.400,00 TL",
+    "",
+    "2.400,00 TL B"
+   ]
+  ],
+  "summary": [
+   [
+    "Devir",
+    "0,00 TL"
+   ],
+   [
+    "Dönem Borç",
+    "2.400,00 TL"
+   ],
+   [
+    "Dönem Alacak",
+    "0,00 TL"
+   ],
+   [
+    "Dönem Sonu",
+    "2.400,00 TL Borçlu"
+   ]
+  ]
+ },
+ "mutabakat": {
+  "ok": true,
+  "kirmizi": []
+ },
+ "pinnedOld": 1,
+ "snapshotRuns": [
+  {
+   "no": 1,
+   "kind": "freeze",
+   "state": "pending",
+   "from_date": "",
+   "through": "2026-11-30",
+   "rule_version": "2.4.9"
+  }
+ ]
+}
+(node:24539) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+== UTC oku yeni
+    "Müşteri",
+    "0,00 TL",
+    "2.400,00 TL",
+    "600,00 TL",
+    "1.800,00 TL",
+    "Borçlu"
+   ]
+  ],
+  "cariToplam": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "0,00 TL",
+    "2.400,00 TL",
+    "600,00 TL",
+    "1.800,00 TL",
+    "Borçlu"
+   ]
+  ],
+  "hesap120_127": [
+   [
+    "120",
+    "Alıcılar (Müşteri Carileri)",
+    "0,00 TL",
+    "2.400,00 TL",
+    "0,00 TL",
+    "2.400,00 TL",
+    "Borç"
+   ]
+  ]
+ },
+ "2026-12-31": {
+  "cariMizani": [
+   [
+    "1",
+    "Haziran Öğrencisi",
+    "Müşteri",
+    "0,00 TL",
+    "2.400,00 TL",
+    "600,00 TL",
+    "1.800,00 TL",
+    "Borçlu"
+   ]
+  ],
+  "cariToplam": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "0,00 TL",
+    "2.400,00 TL",
+    "600,00 TL",
+    "1.800,00 TL",
+    "Borçlu"
+   ]
+  ],
+  "hesap120_127": [
+   [
+    "120",
+    "Alıcılar (Müşteri Carileri)",
+    "0,00 TL",
+    "2.400,00 TL",
+    "600,00 TL",
+    "1.800,00 TL",
+    "Borç"
+   ]
+  ]
+ },
+ "kart": {
+  "bakiye": 1800,
+  "satirlar": [
+   [
+    "2026-06-15",
+    "plan",
+    2400,
+    0,
+    "Taksit Planı"
+   ],
+   [
+    "2026-06-15",
+    "plan-in",
+    0,
+    600,
+    "Açılış (devir) · 1. taksit"
+   ]
+  ]
+ },
+ "ekstre30Kasim": {
+  "rows": [
+   [
+    "01.01.2026",
+    "Devir",
+    "Dönem başı bakiye",
+    "",
+    "",
+    "0,00 TL"
+   ],
+   [
+    "15.06.2026",
+    "Taksit Planı",
+    "Haziran Öğrencisi · 4 taksit",
+    "2.400,00 TL",
+    "",
+    "2.400,00 TL B"
+   ],
+   [
+    "15.06.2026",
+    "Açılış (devir) · 1. taksit",
+    "Excel'de ödenmiş (açılış)",
+    "",
+    "600,00 TL",
+    "1.800,00 TL B"
+   ]
+  ],
+  "summary": [
+   [
+    "Devir",
+    "0,00 TL"
+   ],
+   [
+    "Dönem Borç",
+    "2.400,00 TL"
+   ],
+   [
+    "Dönem Alacak",
+    "600,00 TL"
+   ],
+   [
+    "Dönem Sonu",
+    "1.800,00 TL Borçlu"
+   ]
+  ]
+ },
+ "mutabakat": {
+  "ok": true,
+  "kirmizi": []
+ },
+ "pinnedOld": 1,
+ "snapshotRuns": [
+  {
+   "no": 1,
+   "kind": "freeze",
+   "state": "pending",
+   "from_date": "",
+   "through": "2026-11-30",
+   "rule_version": "2.4.9"
+  }
+ ]
+}
+== Europe/Istanbul uret
+(node:24759) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"import":{"created":1}}
+{"plans":[{"id":"plan-dd97443a-944f-4224-991a-d0a07615c973","registered_on":"2026-06-15","import_id":"import-32e22028-9cf7-4860-8b39-6001fca6645d","account_id":"account-904b5056-b588-4eb0-b65d-995326396255","total":2400}],"entries":[{"plan_id":"plan-dd97443a-944f-4224-991a-d0a07615c973","kind":"in","amount":600,"date":"2026-12-03","opening":1}]}
+{"lock":200,"data":{"lockedUntil":"2026-11-30"}}
+{"mutabakat249":true,"kirmizi":[]}
+== Europe/Istanbul oku eski
+   ]
+  ]
+ },
+ "2026-11-30": {
+  "cariMizani": [
+   [
+    "1",
+    "Haziran Öğrencisi",
+    "Müşteri",
+    "0,00 TL",
+    "2.400,00 TL",
+    "0,00 TL",
+    "2.400,00 TL",
+    "Borçlu"
+   ]
+  ],
+  "cariToplam": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "0,00 TL",
+    "2.400,00 TL",
+    "0,00 TL",
+    "2.400,00 TL",
+    "Borçlu"
+   ]
+  ],
+  "hesap120_127": [
+   [
+    "120",
+    "Alıcılar (Müşteri Carileri)",
+    "0,00 TL",
+    "2.400,00 TL",
+    "0,00 TL",
+    "2.400,00 TL",
+    "Borç"
+   ]
+  ]
+ },
+ "2026-12-31": {
+  "cariMizani": [
+   [
+    "1",
+    "Haziran Öğrencisi",
+    "Müşteri",
+    "0,00 TL",
+    "2.400,00 TL",
+    "600,00 TL",
+    "1.800,00 TL",
+    "Borçlu"
+   ]
+  ],
+  "cariToplam": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "0,00 TL",
+    "2.400,00 TL",
+    "600,00 TL",
+    "1.800,00 TL",
+    "Borçlu"
+   ]
+  ],
+  "hesap120_127": [
+   [
+    "120",
+    "Alıcılar (Müşteri Carileri)",
+    "0,00 TL",
+    "2.400,00 TL",
+    "600,00 TL",
+    "1.800,00 TL",
+    "Borç"
+   ]
+  ]
+ },
+ "kart": {
+  "bakiye": 1800,
+  "satirlar": [
+   [
+    "2026-06-15",
+    "plan",
+    2400,
+    0,
+    "Taksit Planı"
+   ],
+   [
+    "2026-12-03",
+    "plan-in",
+    0,
+    600,
+    "Açılış (devir) · 1. taksit"
+   ]
+  ]
+ },
+ "ekstre30Kasim": {
+  "rows": [
+   [
+    "01.01.2026",
+    "Devir",
+    "Dönem başı bakiye",
+    "",
+    "",
+    "0,00 TL"
+   ],
+   [
+    "15.06.2026",
+    "Taksit Planı",
+    "Haziran Öğrencisi · 4 taksit",
+    "2.400,00 TL",
+    "",
+    "2.400,00 TL B"
+   ]
+  ],
+  "summary": [
+   [
+    "Devir",
+    "0,00 TL"
+   ],
+   [
+    "Dönem Borç",
+    "2.400,00 TL"
+   ],
+   [
+    "Dönem Alacak",
+    "0,00 TL"
+   ],
+   [
+    "Dönem Sonu",
+    "2.400,00 TL Borçlu"
+   ]
+  ]
+ },
+ "mutabakat": {
+  "ok": true,
+  "kirmizi": []
+ },
+ "pinnedOld": 1,
+ "snapshotRuns": [
+  {
+   "no": 1,
+   "kind": "freeze",
+   "state": "pending",
+   "from_date": "",
+   "through": "2026-11-30",
+   "rule_version": "2.4.9"
+  }
+ ]
+}
+== Europe/Istanbul oku yeni
+  "cariToplam": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "0,00 TL",
+    "2.400,00 TL",
+    "600,00 TL",
+    "1.800,00 TL",
+    "Borçlu"
+   ]
+  ],
+  "hesap120_127": [
+   [
+    "120",
+    "Alıcılar (Müşteri Carileri)",
+    "0,00 TL",
+    "2.400,00 TL",
+    "0,00 TL",
+    "2.400,00 TL",
+    "Borç"
+   ]
+  ]
+ },
+ "2026-12-31": {
+  "cariMizani": [
+   [
+    "1",
+    "Haziran Öğrencisi",
+    "Müşteri",
+    "0,00 TL",
+    "2.400,00 TL",
+    "600,00 TL",
+    "1.800,00 TL",
+    "Borçlu"
+   ]
+  ],
+  "cariToplam": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "0,00 TL",
+    "2.400,00 TL",
+    "600,00 TL",
+    "1.800,00 TL",
+    "Borçlu"
+   ]
+  ],
+  "hesap120_127": [
+   [
+    "120",
+    "Alıcılar (Müşteri Carileri)",
+    "0,00 TL",
+    "2.400,00 TL",
+    "600,00 TL",
+    "1.800,00 TL",
+    "Borç"
+   ]
+  ]
+ },
+ "kart": {
+  "bakiye": 1800,
+  "satirlar": [
+   [
+    "2026-06-15",
+    "plan",
+    2400,
+    0,
+    "Taksit Planı"
+   ],
+   [
+    "2026-06-15",
+    "plan-in",
+    0,
+    600,
+    "Açılış (devir) · 1. taksit"
+   ]
+  ]
+ },
+ "ekstre30Kasim": {
+  "rows": [
+   [
+    "01.01.2026",
+    "Devir",
+    "Dönem başı bakiye",
+    "",
+    "",
+    "0,00 TL"
+   ],
+   [
+    "15.06.2026",
+    "Taksit Planı",
+    "Haziran Öğrencisi · 4 taksit",
+    "2.400,00 TL",
+    "",
+    "2.400,00 TL B"
+   ],
+   [
+    "15.06.2026",
+    "Açılış (devir) · 1. taksit",
+    "Excel'de ödenmiş (açılış)",
+    "",
+    "600,00 TL",
+    "1.800,00 TL B"
+   ]
+  ],
+  "summary": [
+   [
+    "Devir",
+    "0,00 TL"
+   ],
+   [
+    "Dönem Borç",
+    "2.400,00 TL"
+   ],
+   [
+    "Dönem Alacak",
+    "600,00 TL"
+   ],
+   [
+    "Dönem Sonu",
+    "1.800,00 TL Borçlu"
+   ]
+  ]
+ },
+ "mutabakat": {
+  "ok": false,
+  "kirmizi": [
+   {
+    "code": "ledger:rule-diff",
+    "sample": [
+     "plan:plan-dd97443a-944f-4224-991a-d0a07615c973 (15.06.2026)"
+    ],
+    "difference": 2400
+   }
+  ]
+ },
+ "pinnedOld": 1,
+ "snapshotRuns": [
+  {
+   "no": 1,
+   "kind": "freeze",
+   "state": "done",
+   "from_date": "",
+   "through": "2026-11-30",
+   "rule_version": "2.4.9"
+  }
+ ]
+}

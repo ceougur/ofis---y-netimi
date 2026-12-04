@@ -1,0 +1,32 @@
+#### UTC
+anahtar: eski 294 yeni 294
+FARK account:Excel Öğrencisi: 2+ fark
+    .data.ledger[1].collectedOn | "<yok>" → "2026-12-20"
+    .data.ledger[1].date | "2026-12-20" → "2026-10-01"
+FARK rc:cari-ekstre:2026:Excel Öğrencisi: 1+ fark
+    .data.rows[2][0] | "20.12.2026" → "01.10.2026"
+FARK rc:cari-hareketleri:2026: 13+ fark
+    .data.rows[9][1] | "Taksitli Müşteri" → "Excel Öğrencisi"
+    .data.rows[9][2] | "Taksit Planı" → "Açılış (devir) · 1. taksit"
+    .data.rows[9][3] | "Taksitli Müşteri · 6 taksit" → "Excel'de ödenmiş (açılış)"
+    .data.rows[9][4] | "3.600,00 TL" → ""
+    .data.rows[9][5] | "" → "600,00 TL"
+    .data.rows[10][0] | "16.10.2026" → "01.10.2026"
+AYNI 291
+#### Europe-Istanbul
+anahtar: eski 294 yeni 294
+FARK account:Excel Öğrencisi: 2+ fark
+    .data.ledger[1].collectedOn | "<yok>" → "2026-12-20"
+    .data.ledger[1].date | "2026-12-20" → "2026-10-01"
+FARK integrity: 1+ fark
+    .data.durationMs | 10 → 27
+FARK rc:cari-ekstre:2026:Excel Öğrencisi: 1+ fark
+    .data.rows[2][0] | "20.12.2026" → "01.10.2026"
+FARK rc:cari-hareketleri:2026: 13+ fark
+    .data.rows[9][1] | "Taksitli Müşteri" → "Excel Öğrencisi"
+    .data.rows[9][2] | "Taksit Planı" → "Açılış (devir) · 1. taksit"
+    .data.rows[9][3] | "Taksitli Müşteri · 6 taksit" → "Excel'de ödenmiş (açılış)"
+    .data.rows[9][4] | "3.600,00 TL" → ""
+    .data.rows[9][5] | "" → "600,00 TL"
+    .data.rows[10][0] | "16.10.2026" → "01.10.2026"
+AYNI 290
