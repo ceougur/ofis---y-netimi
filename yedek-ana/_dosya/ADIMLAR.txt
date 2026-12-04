@@ -82,3 +82,8 @@
 00:29 PARÇA SN-U bitti
 00:29 YÜK YÜKSEK (5.78 3.79 2.86) — ERTELENDİ: SN-I
 00:29 SN-U OKUNDU: ön izleme done (DURDURUR yok), kuru koşu kırmızı değişmezleri devirli-devirsiz-bekleyen + mutabakat-yeni-yil, takas stopped 'Devir Denetimi Tutmadı'; 336.90 +38.675.590,36 / 519 −38.675.590,36 — D4a TUR 5 raporu §9 ('yeni 2') ve §11-1 ile AYNI (TUR 6 göçüne kalan sınıf). SN-I yük 5,78 nedeniyle ertelendi; BB bitince yük ≤ 4 ise başlatılır
+00:52 PARÇA SN-I başladı · yük 1.13 1.20 1.72
+00:57 d4a2345-sinif-SN-I çıkış 0 · çıktı /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-d4a2345/cikti/sinif-takas-Europe-Istanbul.json
+00:57 PARÇA SN-I bitti
+00:57 BITTI SN-I
+00:58 SN-I OKUNDU: UTC ile AYNI (ön izleme done DURDURUR yok; kuru koşu kırmızı değişmezleri devirli-devirsiz-bekleyen + mutabakat-yeni-yil; 38.675.590,36 336.90 / 519; takas stopped 'Devir Denetimi Tutmadı') — D4a TUR 5 raporu §9 ile AYNI. Sırada M5-U M5-I, sonra hız
