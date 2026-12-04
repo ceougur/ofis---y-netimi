@@ -32,8 +32,16 @@ import {
 import { kdvMahsupsuzIletisi } from "../server/lib/devir/preflight.mjs";
 import { PERMISSIONS } from "../server/lib/permissions.mjs";
 
-const SRC = readFileSync(new URL("../client/assets/hof-devir.js", import.meta.url), "utf8");
+// Dosya okunamazsa (eski kod) her saf test bu nedenle düşer; apiUrl bölümü kendi nedeniyle ayrıca koşar.
+let SRC = "";
+let YUK_HATASI = null;
+try {
+  SRC = readFileSync(new URL("../client/assets/hof-devir.js", import.meta.url), "utf8");
+} catch (error) {
+  YUK_HATASI = error;
+}
 function loadD5() {
+  if (YUK_HATASI) return new Proxy({}, { get: () => assert.fail(`hof-devir.js yüklenemedi: ${YUK_HATASI.code || YUK_HATASI.message}`) });
   const start = SRC.indexOf("/* D5-SAF-BASLA */");
   const end = SRC.indexOf("/* D5-SAF-BITIS */");
   assert.ok(start > 0 && end > start, "hof-devir.js saf blok işaretleri bulunamadı");
