@@ -68,6 +68,48 @@ export function problemIletisi(problem, { names = new Map(), K = "" } = {}) {
   }
 }
 
+// Yılın (rakamla) belirtme hâli eki: 2026'yı, 2027'yi, 2025'i, 2029'u, 2023'ü, 2030'u … (son okunan sözcüğün ünlüsüne ve sonuna göre).
+const YEAR_SUFFIX_ONES = ["", "'i", "'yi", "'ü", "'ü", "'i", "'yı", "'yi", "'i", "'u"];
+const YEAR_SUFFIX_TENS = ["", "'u", "'yi", "'u", "'ı", "'yi", "'ı", "'i", "'i", "'ı"];
+const yearAccusative = year => {
+  const n = Number(year);
+  if (!Number.isInteger(n)) return `${year}'ı`;
+  if (n % 10) return `${year}${YEAR_SUFFIX_ONES[n % 10]}`;
+  if (n % 100) return `${year}${YEAR_SUFFIX_TENS[(n % 100) / 10]}`;
+  return `${year}${n % 1000 ? "'ü" : "'i"}`;
+};
+const monthAccusative = ym => `${monthText(ym).replace(/ \d{4}$/, "")} ${yearAccusative(ym.slice(0, 4))}`;
+
+/**
+ * 2.5.2 D4a TUR 8 (İş 2 — S-D4A2-1 = A; DEVİR NEDEN DURDU): KDV mahsubu yapılmamış aylar. Cümle kararın (2)'si AYNEN: ne oldu "<Ay Yıl> KDV mahsubu yapılmamış (Hesaplanan KDV <tutar>,
+ * İndirilecek KDV <tutar>)"; neden — devredilen yılın günleri yeni yıl dosyasında kapalı, mahsup sonradan yazılamaz, devreden KDV yeni yıla geçmez; ne yapmalı "Devirden önce KDV Mahsubu'ndan
+ * <Ay Yıl>'ı mahsup edin, sonra devri yeniden başlatın"; birden çok ay birlikte. Adım gerçekten yürüsün diye (DEVİR NEDEN DURDU): ay Dönem Kilidi içindeyse ya da sonraki bir ay mahsup
+ * edilmişse (KDV Mahsup Fişi ekranı o durumda mahsubu reddeder) önce o engelin adımı yazılır.
+ */
+export function kdvMahsupsuzIletisi(rows = []) {
+  const list = [...rows].sort((a, b) => (a.ay < b.ay ? -1 : a.ay > b.ay ? 1 : 0));
+  const later = [...new Set(list.flatMap(row => row.sonrakiMahsuplar || []))].sort();
+  const locked = list.filter(row => row.kilitli);
+  const steps = [];
+  if (locked.length) {
+    const first = list[0].ay;
+    steps.push(`${listText(locked.map(row => monthText(row.ay)))} Dönem Kilidi içinde; önce Yönetim › Sistem › Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına ${dayText(dayBefore(`${first}-01`))} yazıp Kilitle'yi seçin (kilit geriye alınır)`);
+  }
+  if (later.length) steps.push(`Sonraki ay${later.length > 1 ? "ların" : "ın"} mahsubu yapılmış (${listText(later.map(monthText))}); önce ${later.length > 1 ? "bu mahsupları en yeniden başlayarak" : "bu mahsubu"} geri alın`);
+  steps.push(`Devirden önce KDV Mahsubu'ndan ${listText(list.map(row => monthAccusative(row.ay)))} ${list.length > 1 ? "sırayla " : ""}mahsup edin, sonra devri yeniden başlatın`);
+  return devirIletisi({
+    kod: "kdv-mahsup-yapilmamis",
+    seviye: "durdurur",
+    baslik: list.length > 1 ? "KDV Mahsubu Yapılmamış Aylar Var" : "KDV Mahsubu Yapılmamış Ay Var",
+    neOldu: list.map(row => `${monthText(row.ay)} KDV mahsubu yapılmamış (Hesaplanan KDV ${tlText(row.hesaplananMinor)}, İndirilecek KDV ${tlText(row.indirilecekMinor)})`).join("; "),
+    neden: "Devredilen yılın günleri yeni yıl dosyasında kapalıdır; mahsup fişi devirden sonra yazılamaz ve devreden KDV yeni yıla geçmez, bu yüzden devir duruyor",
+    neYapmali: steps,
+    nereye: DEVIR_TARGETS.kdvMahsup,
+    ayrinti: list,
+    guvence: "Verileriniz değişmedi",
+  });
+}
+
 /** Değişmezin kullanıcı cümlesi (plan.mjs degismezler[].kod). */
 function invariantText(row) {
   const a = tlText(row.beklenenMinor);
@@ -328,12 +370,16 @@ export function devirPreflight(facts = {}, plan = null, { isRoot = false, today 
   if (posPending.length) stop.push(devirTakasIletisi("pos-bekleyen", { kalemler: posPending, kesim: K, onIzleme: true }));
   // 2.5.2 D4a TUR 7 (İş 1 (d)): K'den sonra ters kaydedilmiş ≤K fiş — ön izlemede DURDURUR (cümle devri başlatan uçtakiyle AYNI: tersKayitKSonrasiIletisi).
   if (Number(facts.tersKayitKSonrasi?.adet) > 0) stop.push(tersKayitKSonrasiIletisi(facts.tersKayitKSonrasi, K));
+  // 2.5.2 D4a TUR 8 (İş 2 — S-D4A2-1 = A, kullanıcı 03.12.2026 06:35 UTC "ÖNERİNİ UYGULA"): K ve öncesinde KDV mahsubu yapılmamış ay devri DURDURUR (bütün aylar tek maddede).
+  const unoffset = facts.kdvMahsupsuz || [];
+  if (unoffset.length) stop.push(kdvMahsupsuzIletisi(unoffset));
   // Planın kendi sorunları (kapanış = açılış tutmuyor, sınıflandırılmamış tablo) ve değişmezleri.
   for (const problem of [...readProblems, ...(plan?.sorunlar || [])]) stop.push(problemIletisi(problem, { names, K }));
   for (const invariant of plan?.degismezler || []) if (!invariant.ok) stop.push(problemIletisi({ ...invariant, kod: "degismez", kod2: invariant.kod }, { names, K }));
   // ---- UYARIR (§5 + G4) ----
   const offset = facts.aralikMahsubu;
-  if (offset && !offset.yapildi) {
+  // 2.5.2 D4a TUR 8 (İş 2): Aralık mahsupsuz ve KDV'si varsa DURDURUR (yukarıda) aynı şeyi söyler — uyarı yalnız durdurma yokken.
+  if (offset && !offset.yapildi && !unoffset.some(row => row.ay === offset.ay)) {
     // B-11 (BAŞ MİMAR önerisi): Ocak başındaki devirlerin çoğu buna düşer — belirgin uyarı + bağlantı.
     notice({
       kod: "aralik-mahsubu", baslik: "Önce Aralık Mahsubunu Yapın",

@@ -524,6 +524,8 @@ function preflightFacts({ store, ledger, live, K, today, accountList, names = ne
   // okunuyordu; ön izleme "Devir Yapılabilir" deyip devir başlatılınca duruyordu (DEVİR NEDEN DURDU). Aynı salt okunur tek sorgu (preflight.mjs).
   facts.tersKayitKSonrasi = tersKayitKSonrasiOlgusu(store, K);
   facts.aralikMahsubu = { ay: month, yapildi: has(store, "vat_offsets") ? Boolean(store.get("SELECT 1 AS found FROM vat_offsets WHERE month = ? AND status = 'active'", month)) : false };
+  // 2.5.2 D4a TUR 8 (İş 2 — S-D4A2-1 = A, kullanıcı 03.12.2026 06:35 UTC): K ve öncesinde dönemi kapanmış, KDV mahsubu yapılmamış aylar (ön denetim DURDURUR — preflight.mjs).
+  facts.kdvMahsupsuz = kdvMahsupsuzAylar({ store, live, K });
   // ≤K içe aktarmalar (Geri Al'ı kapanacak) ve aktif tekrarlayan faturanın ≤K şablonu (G4 UYARIR).
   facts.iceAktarma = has(store, "plan_imports") ? { adet: Number(store.get(`SELECT COUNT(*) AS n FROM plan_imports WHERE ${PLAN_IMPORT_DAY} <= ? AND COALESCE(undone_at, '') = ''`, K).n) || 0 } : { adet: 0 };
   facts.gelenKutusu = has(store, "einvoice_inbox") && columns(store, "einvoice_inbox").has("state") ? { adet: Number(store.get("SELECT COUNT(*) AS n FROM einvoice_inbox WHERE state = 'new' AND issue_date <> '' AND issue_date <= ?", K).n) || 0 } : { adet: 0 };
@@ -547,6 +549,55 @@ function preflightFacts({ store, ledger, live, K, today, accountList, names = ne
   } else facts.whatsapp = { isSayisi: 0, suren: 0, duraklatilmis: 0, kisiSayisi: 0, sinirda: 0 };
   return facts;
 }
+
+/**
+ * 2.5.2 D4a TUR 8 (İş 2 — S-D4A2-1 = A; d4a8-tasarim.md): K ve öncesinde dönemi kapanmış (ay sonu ≤ K), devir tabanından sonraki, KDV hareketi olan ve etkin (geri alınmamış) KDV
+ * mahsubu OLMAYAN aylar. Ayın tutarları KDV Mahsup Fişi'nin kuralıyla (routes/tax.mjs figureTable + monthPosition — AYNI yevmiye, ikinci kural yok): Hesaplanan KDV = 391 (belgenin
+ * ayı), İndirilecek KDV = 191 ("KDV İndirim Dönemi" belge ayından farklı alış faturasında dönem ayı), mahsup maddeleri hariç; devrin vergi açılışı kendi dönemine (dönemi açılış ayından
+ * önce olan tutar kapanmış yıla aittir — sayılmaz). İndirilecek KDV, önceki mahsuplardan sonra girilen AZALTAN kayıtlarla (S4) mahsup ekranındaki gibi düşülür. Dönemi K'den sonra olan
+ * belge (Aralık tarihli Ocak dönemli alış) durdurma nedeni DEĞİL — o ayın mahsubu yeni yılda yapılır. Dönüş: [{ ay, hesaplananMinor, indirilecekMinor, kilitli, sonrakiMahsuplar }] (ay sırası).
+ * kilitli: ayın sonu Dönem Kilidi'nin içinde (mahsup fişi yazılamaz); sonrakiMahsuplar: bu aydan SONRAKİ etkin mahsupların ayları (sonraki ay mahsup edilmişken önceki ay mahsup edilemez).
+ */
+export function kdvMahsupsuzAylar({ store, live, K }) {
+  if (!K || !Array.isArray(live)) return [];
+  const base = devirYearsOfSetting(store.get("SELECT value FROM settings WHERE key = ?", DEVIR_YEARS_KEY)?.value || "").reduce((max, row) => (/^\d{4}-\d{2}-\d{2}$/.test(row.cutoff) && row.cutoff > max ? row.cutoff : max), "");
+  const periods = has(store, "invoices") && columns(store, "invoices").has("vat_period")
+    ? new Map(store.all("SELECT id, vat_period AS period FROM invoices WHERE kind = 'purchase' AND status = 'issued' AND vat_period <> '' AND vat_period <> substr(issue_date, 1, 7)").map(row => [`invoice:${row.id}`, row.period]))
+    : new Map();
+  const months = new Map();
+  for (const entry of live) {
+    if (String(entry.id).startsWith("vat-offset")) continue;
+    const month = String(entry.date).slice(0, 7);
+    const devirVat = String(entry.id).startsWith("voucher-open:devir-vat:") ? String(entry.id).slice("voucher-open:devir-vat:".length).split(":").at(-1) : null;
+    const period = devirVat !== null ? (devirVat === "-" ? "" : devirVat) : periods.get(entry.id) || month;
+    for (const line of entry.lines || []) {
+      if (line.account !== "391" && line.account !== "191") continue;
+      if (devirVat !== null && (!period || period < month)) continue;
+      const key = devirVat !== null ? period : line.account === "191" ? period : month;
+      const row = months.get(key) || { out: 0, input: 0 };
+      if (line.account === "391") row.out += (Number(line.credit) || 0) - (Number(line.debit) || 0);
+      else row.input += (Number(line.debit) || 0) - (Number(line.credit) || 0);
+      months.set(key, row);
+    }
+  }
+  const active = has(store, "vat_offsets") ? store.all("SELECT month, in_minor AS inMinor FROM vat_offsets WHERE status = 'active' ORDER BY month") : [];
+  const offsetMonths = new Set(active.map(row => row.month));
+  const lock = store.get("SELECT value FROM settings WHERE key = 'ledger.lockedUntil'")?.value || "";
+  const out = [];
+  for (const [ay, own] of [...months].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
+    if (!/^\d{4}-\d{2}$/.test(ay)) continue;
+    const end = monthEndOf(ay);
+    if (end > K || (base && end <= base) || offsetMonths.has(ay) || (!own.out && !own.input)) continue;
+    // S4 (routes/tax.mjs carriedBefore / monthPosition): önceki etkin mahsupların İ farkının AZALTAN kısmı bu ayın İ'sinden düşer.
+    const carried = Math.min(0, active.filter(item => item.month < ay).reduce((sum, item) => sum + ((months.get(item.month)?.input || 0) - Number(item.inMinor)), 0));
+    out.push({ ay, hesaplananMinor: own.out, indirilecekMinor: own.input + carried, kilitli: Boolean(lock) && end <= lock, sonrakiMahsuplar: active.filter(item => item.month > ay).map(item => item.month) });
+  }
+  return out;
+}
+const monthEndOf = ym => {
+  const at = new Date(Date.UTC(Number(ym.slice(0, 4)), Number(ym.slice(5, 7)), 0));
+  return at.toISOString().slice(0, 10);
+};
 
 /**
  * Devir planının olguları. ledger: routes/ledger.mjs servis nesnesi (iş parçacığında salt okunur bağlantıyla kurulmuş); accountList: cari listesi (beklenenler için; verilmezse ledger kendisi
