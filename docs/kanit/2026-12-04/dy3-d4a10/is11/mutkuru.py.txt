@@ -1,0 +1,152 @@
+# DY3 İş 11 — mutasyon araçlarının KURU denetimi (araçları ÇALIŞTIRMAZ / içe AKTARMAZ; yalnız metin çözümler).
+# Kullanım: python3 -I mutkuru.py <ağaç> <değişen-dosyalar.txt> <araç...>
+# Her araçta (dosya-ref, eski, yeni) üçlülerini bulur: dosya-ref = yolu 'server/' / 'client/' olan dize ya da böyle bir sabite bağlı ad;
+# 'file: X, from: S, to: S' nesne biçimi de. Eski metnin hedef dosyada kaç kez geçtiğini sayar (tam 1 = geçerli).
+import sys, re, os, json
+
+def tokens(src):
+    i, n, out = 0, len(src), []
+    prev = None
+    def sig(t):
+        return t
+    while i < n:
+        c = src[i]
+        if c in ' \t\r\n':
+            i += 1; continue
+        if src.startswith('//', i):
+            j = src.find('\n', i); i = n if j < 0 else j; continue
+        if src.startswith('/*', i):
+            j = src.find('*/', i + 2); i = n if j < 0 else j + 2; continue
+        if c in '"\'`':
+            q = c; j = i + 1; buf = []; dyn = False
+            while j < n and src[j] != q:
+                ch = src[j]
+                if ch == '\\':
+                    e = src[j + 1]
+                    if e == 'n': buf.append('\n')
+                    elif e == 't': buf.append('\t')
+                    elif e == 'r': buf.append('\r')
+                    elif e == 'u':
+                        if src[j + 2] == '{':
+                            k = src.index('}', j); buf.append(chr(int(src[j + 3:k], 16))); j = k - 1
+                        else:
+                            buf.append(chr(int(src[j + 2:j + 6], 16))); j += 4
+                    elif e == '\n': pass
+                    else: buf.append(e)
+                    j += 2; continue
+                if q == '`' and src.startswith('${', j):
+                    dyn = True
+                    depth = 0; k = j + 2; depth = 1
+                    while k < n and depth:
+                        if src[k] == '{': depth += 1
+                        elif src[k] == '}': depth -= 1
+                        k += 1
+                    buf.append('\x00DYN\x00'); j = k; continue
+                buf.append(ch); j += 1
+            t = ('S', ''.join(buf), dyn); out.append(t); prev = t; i = j + 1; continue
+        if c == '/' and (prev is None or (prev[0] == 'P' and prev[1] in '([,=:!&|?{};+-*%<>~^')):
+            # düzenli ifade
+            j = i + 1; cls = False
+            while j < n:
+                if src[j] == '\\': j += 2; continue
+                if src[j] == '[': cls = True
+                elif src[j] == ']': cls = False
+                elif src[j] == '/' and not cls: break
+                j += 1
+            j += 1
+            while j < n and src[j].isalpha(): j += 1
+            t = ('R', src[i:j], False); out.append(t); prev = t; i = j; continue
+        m = re.match(r'[A-Za-z_$][\w$]*', src[i:])
+        if m:
+            t = ('I', m.group(0), False); out.append(t); prev = t; i += len(m.group(0)); continue
+        m = re.match(r'\d+(\.\d+)?', src[i:])
+        if m:
+            t = ('N', m.group(0), False); out.append(t); prev = t; i += len(m.group(0)); continue
+        t = ('P', c, False); out.append(t); prev = t; i += 1
+    # dize birleştirme: S + S
+    res = []
+    for t in out:
+        if t[0] == 'S' and len(res) >= 2 and res[-1] == ('P', '+', False) and res[-2][0] == 'S':
+            res.pop(); a = res.pop(); res.append(('S', a[1] + t[1], a[2] or t[2]))
+        else:
+            res.append(t)
+    return res
+
+PATH = re.compile(r'^(server|client)/[\w./-]+\.(mjs|js|html|css)$')
+
+def analyse(tree, path, changed):
+    src = open(os.path.join(tree, path), encoding='utf-8').read()
+    tk = tokens(src)
+    consts = {}
+    for k in range(len(tk) - 3):
+        if tk[k] == ('I', 'const', False) and tk[k + 1][0] == 'I' and tk[k + 2] == ('P', '=', False):
+            # const X = "server/..."  ya da  const X = path.join(ROOT, "server/...")
+            for t in tk[k + 3:k + 12]:
+                if t[0] == 'S' and PATH.match(t[1]): consts[tk[k + 1][1]] = t[1]; break
+                if t == ('P', ';', False): break
+    strc = {}
+    for k in range(len(tk) - 4):
+        if tk[k] == ('I', 'const', False) and tk[k + 1][0] == 'I' and tk[k + 2] == ('P', '=', False) and tk[k + 3][0] == 'S' and tk[k + 4] == ('P', ';', False) and not PATH.match(tk[k + 3][1]):
+            strc[tk[k + 1][1]] = tk[k + 3]
+    def st(t):
+        if t[0] == 'S': return t
+        if t[0] == 'I' and t[1] in strc: return strc[t[1]]
+        return None
+    def fileof(t):
+        if t[0] == 'S' and PATH.match(t[1]): return t[1]
+        if t[0] == 'I' and t[1] in consts: return consts[t[1]]
+        return None
+    triples = []
+    for k in range(len(tk) - 4):
+        f = fileof(tk[k])
+        if not f: continue
+        # dizi biçimi: F , S , S
+        if tk[k + 1] == ('P', ',', False) and st(tk[k + 2]) and tk[k + 3] == ('P', ',', False) and st(tk[k + 4]):
+            triples.append((k, f, st(tk[k + 2]), st(tk[k + 4]))); continue
+        # nesne biçimi: file: F, from: S, to: S
+        if k >= 2 and tk[k - 1] == ('P', ':', False) and tk[k - 2][0] == 'I':
+            seg = tk[k:k + 14]
+            fr = to = None
+            for a in range(len(seg) - 2):
+                if seg[a][0] == 'I' and seg[a + 1] == ('P', ':', False) and seg[a + 2][0] == 'S':
+                    if seg[a][1] in ('from', 'eski', 'old', 'before') and fr is None: fr = seg[a + 2]
+                    if seg[a][1] in ('to', 'yeni', 'new', 'after') and to is None: to = seg[a + 2]
+            if fr is not None:
+                triples.append((k, f, fr, to or ('S', '', False)))
+    if not triples and len(set(consts.values())) == 1:
+        # tek hedefli araç: [no, ad, eski, yeni, ...]
+        f = list(consts.values())[0]
+        for k in range(len(tk) - 7):
+            if tk[k] == ('P', '[', False) and tk[k + 1][0] == 'N' and tk[k + 2] == ('P', ',', False) and tk[k + 3][0] == 'S' and tk[k + 4] == ('P', ',', False) and tk[k + 5][0] == 'S' and tk[k + 6] == ('P', ',', False) and tk[k + 7][0] == 'S':
+                triples.append((k + 4, f, tk[k + 5], tk[k + 7]))
+    rows = []
+    cache = {}
+    for (k, f, old, new) in triples:
+        # adı: üçlüden önceki en yakın, kaynakta geçmeyen ve yol olmayan dize
+        name = ''
+        for t in reversed(tk[max(0, k - 12):k]):
+            if t[0] == 'S' and not PATH.match(t[1]) and len(t[1]) > 3: name = t[1]; break
+        if f not in cache:
+            p = os.path.join(tree, f)
+            cache[f] = open(p, encoding='utf-8').read() if os.path.exists(p) else None
+        body = cache[f]
+        if old[2]:
+            cnt = 'DİNAMİK'
+        elif body is None:
+            cnt = 'DOSYA YOK'
+        else:
+            cnt = body.count(old[1])
+        rows.append({'arac': path, 'dosya': f, 'degisen': f in changed, 'ad': name[:90], 'eski': old[1][:70], 'kez': cnt})
+    return consts, rows
+
+if __name__ == '__main__':
+    tree = sys.argv[1]
+    changed = set(open(sys.argv[2]).read().split())
+    for tool in sys.argv[3:]:
+        consts, rows = analyse(tree, tool, changed)
+        kapsam = [r for r in rows if r['degisen']]
+        gec = [r for r in rows if r['kez'] == 1]
+        bad = [r for r in rows if r['kez'] != 1]
+        print(f"ARAC {tool} uclu={len(rows)} hedefi_degisen_uclu={len(kapsam)} gecerli={len(gec)} gecersiz={len(bad)}")
+        for r in bad:
+            print(f"  GECERSIZ kez={r['kez']} dosya={r['dosya']} degisen={r['degisen']} ad={r['ad']!r} eski={r['eski']!r}")

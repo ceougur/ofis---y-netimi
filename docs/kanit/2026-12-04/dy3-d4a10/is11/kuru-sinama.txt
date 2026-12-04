@@ -1,0 +1,73 @@
+ARAC test/acilis-519-250-mutasyon.mjs uclu=22 hedefi_degisen_uclu=21 gecerli=20 gecersiz=2
+  GECERSIZ kez=0 dosya=server/lib/general-ledger.mjs degisen=True ad='KG-5 tarihi kartın Kayıt Tarihi (yükleme günü değil; B5)' eski='post(`plan:${plan.id}`, localDayOf(plan.importedAt) || plan.date,'
+  GECERSIZ kez=0 dosya=server/lib/general-ledger.mjs degisen=True ad="katlamanın dişi: cari açılışı (Borç Yaz) 500'de kalır (eski sürüm verisinde)" eski='post(id, row.date, "Cari (borç yaz)", row.note, control, isOpening ? O'
+ARAC test/acilis-eslestirme-250-mutasyon.mjs uclu=10 hedefi_degisen_uclu=10 gecerli=10 gecersiz=0
+ARAC test/acilis-olabilir-250-mutasyon.mjs uclu=7 hedefi_degisen_uclu=6 gecerli=7 gecersiz=0
+ARAC test/b2-249/mutasyon.mjs uclu=6 hedefi_degisen_uclu=1 gecerli=5 gecersiz=1
+  GECERSIZ kez=0 dosya=server/routes/accounts.mjs degisen=True ad="M1 waFacts'ta plans: [] (taksit kartları alıcıya gelmez)" eski='return { ...account, plans: planList.map(planSummaryOf), ledger: ledge'
+ARAC test/bs234-250-mutasyon.mjs uclu=11 hedefi_degisen_uclu=1 gecerli=8 gecersiz=3
+  GECERSIZ kez=0 dosya=server/routes/stock.mjs degisen=False ad='BS-3 (d): stok düzeltmesi işlem içinde hareketi yeniden denetlemez' eski='        itemRow(item.id);\n        moveOf(item.id, previous.id);\n'
+  GECERSIZ kez=0 dosya=server/routes/plans.mjs degisen=False ad='BS-3 (f): tahsilat düzeltmesi işlem içinde tahsilatı yeniden denetlemez' eski='        entryOf(plan.id, previous.id);\n'
+  GECERSIZ kez=0 dosya=server/routes/plans.mjs degisen=False ad='BS-3 (g): taksit düzeltmesi işlem içinde taksiti yeniden denetlemez' eski='      itemOf(plan.id, previous.id);\n'
+ARAC test/c7a-banka-250-mutasyon.mjs uclu=24 hedefi_degisen_uclu=7 gecerli=23 gecersiz=1
+  GECERSIZ kez=0 dosya=server/lib/ledger-opening.mjs degisen=True ad='K-14: 519 ikinci yükleyicisi açılışta sayılmış satırları bilmez (Açılış Karşılığı yanlış a' eski='  const counterpart = parts.cash + parts.accounts + parts.plans + part'
+ARAC test/c7b-kabul-250-mutasyon.mjs uclu=16 hedefi_degisen_uclu=10 gecerli=15 gecersiz=1
+  GECERSIZ kez=0 dosya=server/routes/tax.mjs degisen=False ad="KDV İndirim Dönemi'ni yok say (KG-7 → hep belge ayı)" eski='const period = periods.get(entry.id) || month;'
+ARAC test/devir-d2-250-mutasyon.mjs uclu=49 hedefi_degisen_uclu=1 gecerli=48 gecersiz=1
+  GECERSIZ kez=0 dosya=server/lib/devir/devir-backups.mjs degisen=False ad='devir yedeğinin veri tabanı kopyası rutin klasöre (budama sınıfı)' eski='    const database = createBackup(db, partial, {'
+ARAC test/devir-d3-mutasyon.mjs uclu=66 hedefi_degisen_uclu=66 gecerli=65 gecersiz=1
+  GECERSIZ kez=2 dosya=server/routes/devir.mjs degisen=True ad='ön izleme e-Belge servisine istek gönderir' eski='    const target = appFor(company);\n'
+ARAC test/devir-d4on-251-mutasyon.mjs uclu=11 hedefi_degisen_uclu=0 gecerli=11 gecersiz=0
+ARAC test/devir-d4on-251-mutasyon-t2.mjs uclu=10 hedefi_degisen_uclu=0 gecerli=10 gecersiz=0
+ARAC test/donmus-defter-250-mutasyon.mjs uclu=78 hedefi_degisen_uclu=20 gecerli=76 gecersiz=2
+  GECERSIZ kez=2 dosya=server/lib/ledger-snapshots.mjs degisen=False ad='K4: denetim adı Yazım düzeni dışında' eski='ve Öncesi` : "Yok"}'
+  GECERSIZ kez=0 dosya=server/lib/ledger-snapshots.mjs degisen=False ad='§5: kural geçmişinden sürüm silinir' eski='export const RULE_HISTORY = Object.freeze(["2.4.9", "2.5.0"]);'
+ARAC test/fis-defteri-250-mutasyon.mjs uclu=55 hedefi_degisen_uclu=13 gecerli=54 gecersiz=1
+  GECERSIZ kez=0 dosya=server/lib/integrity.mjs degisen=True ad="integrity taban karşılaştırması sınırsız JSON'la (her açılışta yeni satır)" eski='if (last?.detail !== detailOf(result.failures))'
+ARAC test/hesap-plani-sinif-250-mutasyon.mjs uclu=21 hedefi_degisen_uclu=21 gecerli=21 gecersiz=0
+ARAC test/kasa-acilis-once-250-mutasyon.mjs uclu=20 hedefi_degisen_uclu=3 gecerli=17 gecersiz=3
+  GECERSIZ kez=0 dosya=server/routes/trash.mjs degisen=False ad="Z9 B: Silinenler'den geri yükleme de reddedilir (geri yükleme kapsamı yok)" eski='    return restoringCash(store, () => restoreItem(user, body, res));'
+  GECERSIZ kez=2 dosya=server/lib/cash-opening.mjs degisen=False ad='S20 sınır: uyarı açılış GÜNÜNÜ de sayar (açılışın kendisi ve aynı gün hareketi)' eski='lines.lines({ ways: ["cash"], before: opening, light: true })'
+  GECERSIZ kez=0 dosya=server/routes/accounts.mjs degisen=True ad='S56 B: Normal Cari sınırı aşan düzeltme kabul (assertNormalRoom kapalı)' eski='    if (!doubtfulSkipOf({ kind: "in", invoiceId: input.invoiceId, doub'
+ARAC test/kasa-acilis-tur2-250-mutasyon.mjs uclu=14 hedefi_degisen_uclu=4 gecerli=10 gecersiz=4
+  GECERSIZ kez=0 dosya=server/lib/integrity.mjs degisen=True ad='açılış tabanı / günlüğü uyarıyı sapma sayar' eski='    const drifts = result.failures.filter(item => !item.notice);\n    b'
+  GECERSIZ kez=0 dosya=server/lib/integrity.mjs degisen=True ad="tarama uyarıyı 'yeni sapma' sayar (günlük + zil)" eski='    const drifts = result.failures.filter(item => !item.notice);\n    c'
+  GECERSIZ kez=0 dosya=client/assets/admin.js degisen=False ad='Yönetim › Sistem uyarıyı sapma listesine katar (kırmızı)' eski='      const failures = (result.failures || []).filter(item => !item.no'
+  GECERSIZ kez=0 dosya=server/lib/db.mjs degisen=False ad="işlem kapsamı eklenen satırın önceki hâlini 'eklendiği hâl' diye işaretlemez (db.mjs born)" eski='          if (scope.inserted.get(table)?.has(row.__rowid)) setIn(scope'
+ARAC test/kilit-mutasyon-251.mjs uclu=42 hedefi_degisen_uclu=27 gecerli=39 gecersiz=3
+  GECERSIZ kez=0 dosya=server/lib/devir/preflight.mjs degisen=True ad="M10 devirin alt defter iletisinde 'önce Ters Kaydet' adımı düşsün" eski='  const reverseFirst = what => (activeVouchers.length\n'
+  GECERSIZ kez=0 dosya=server/lib/obligation-queue.mjs degisen=False ad='N2 POS iadesi yine ayrı kalem olsun (S-SUR-1 = B)' eski='  const input = withPosRefunds(withEditCuts(given));'
+  GECERSIZ kez=0 dosya=server/routes/ledger.mjs degisen=True ad='M11 etkin fiş ekran yanıtında görünmesin (Kilidi Kaldır etkin görünür)' eski='    const block = lockedUntil ? unlockBlock("", lockedUntil) : null;'
+ARAC test/kural-farki-alarm-250-mutasyon.mjs uclu=3 hedefi_degisen_uclu=3 gecerli=3 gecersiz=0
+ARAC test/kural-farki-duzeltme-250-mutasyon.mjs uclu=10 hedefi_degisen_uclu=7 gecerli=9 gecersiz=1
+  GECERSIZ kez=0 dosya=server/lib/ledger-snapshots.mjs degisen=False ad='fazla düzeltme görünmez' eski='const over = diff.count === 0 && remainderMinor > 0;'
+ARAC test/mobil-yazma-247-mutasyon.mjs uclu=22 hedefi_degisen_uclu=1 gecerli=22 gecersiz=0
+ARAC test/obligation-input-250-mutasyon.mjs uclu=26 hedefi_degisen_uclu=17 gecerli=25 gecersiz=1
+  GECERSIZ kez=2 dosya=server/lib/account-lines.mjs degisen=False ad='kart haritasında bir kart atlanır (ilk kart)' eski='    for (const plan of plans) {\n      const own = entries.get(plan.id)'
+ARAC test/supheli-kuyruk-defter-250-mutasyon.mjs uclu=20 hedefi_degisen_uclu=3 gecerli=19 gecersiz=1
+  GECERSIZ kez=0 dosya=server/lib/bank/doubtful.mjs degisen=False ad='export const doubtfulKeepOf = ({ kind, source = "", invoiceId = "", doubtfulSkip = 0 } = {' eski="WHERE (e.kind = 'in' AND e.doubtful_skip = 0 AND e.source <> 'invoice'"
+ARAC test/t3hiz-esdegerlik-250-mutasyon.mjs uclu=14 hedefi_degisen_uclu=4 gecerli=13 gecersiz=1
+  GECERSIZ kez=2 dosya=server/lib/obligation-input.mjs degisen=True ad='H2 tek cari Vade sorgusu yanlış satır türünü okur (elle satır yerine hiçbiri)' eski="WHERE account_id = ? AND +source = '' AND kind IN ('debt', 'credit')"
+ARAC test/tyk-mutasyon-250.mjs uclu=127 hedefi_degisen_uclu=21 gecerli=105 gecersiz=22
+  GECERSIZ kez=0 dosya=server/lib/obligation-input.mjs degisen=True ad='ORTA-1 geri — çek / senet bağının anı hiç okunmaz' eski='linkMoments: lockAt.active ? chequeLinkMoments(accountId) : new Map() '
+  GECERSIZ kez=0 dosya=server/lib/obligation-queue.mjs degisen=False ad='ORTA-1 — çek satırında kesin an yok (tutar düzeltmesinin yeni satırı bağın anını değiştiri' eski='    if (linkMoments.has(lineId)) return linkMoments.get(lineId);\n'
+  GECERSIZ kez=0 dosya=server/lib/obligation-queue.mjs degisen=False ad='S99 — G2 kilit ölçümünde taksitli faturanın kendi kartı istisnası geri (birleşim düzeltmes' eski='const closedByL = target ? target.freeClosures'
+  GECERSIZ kez=0 dosya=server/lib/obligation-queue.mjs degisen=False ad='S110 B — kart açık borç fazlayken de vade sırasıyla (S2) bütün borçları içine alır' eski='    if (openDebt > cap && card.source !== "transfer") {'
+  GECERSIZ kez=0 dosya=server/lib/obligation-queue.mjs degisen=False ad='S110 sınır — açık borç kart tutarına EŞİTKEN de tetiklenir' eski='    if (openDebt > cap && card.source !== "transfer") {'
+  GECERSIZ kez=0 dosya=server/lib/obligation-queue.mjs degisen=False ad='S110 sınır — 1 kuruş fazla tetiklemez' eski='    if (openDebt > cap && card.source !== "transfer") {'
+  GECERSIZ kez=0 dosya=server/lib/obligation-queue.mjs degisen=False ad='S110 — satışla açılan kart kendi satışını tanımaz (elle kol)' eski='      const own = ownSaleOf(card);'
+  GECERSIZ kez=0 dosya=server/lib/obligation-queue.mjs degisen=False ad='S110 / Tablodan Aktar — kararlar Excel / Tablodan Aktar kartına da uygulanır' eski='    if (openDebt > cap && card.source !== "transfer") {'
+  GECERSIZ kez=0 dosya=server/lib/obligation-queue.mjs degisen=False ad='S120 B — eşit tek elle borç yoksa bütün borçlar vade sırasıyla (faturalar da)' eski='        chosen = equal.length === 1 ? equal : [...elle, ...candidates.'
+  GECERSIZ kez=0 dosya=server/lib/obligation-queue.mjs degisen=False ad="S120 — 'TEK elle borç' istisnası yok (eşit elle borç olsa da eskiden yeniye)" eski='        const equal = elle.filter(target => target.left === cap);'
+  GECERSIZ kez=0 dosya=server/lib/obligation-queue.mjs degisen=False ad='S126 — açık borca eşit kartın içine alma sırası elle borçlar önce (S120 kolu gibi; fatura ' eski='    let chosen = candidates;\n'
+  GECERSIZ kez=0 dosya=server/lib/obligation-queue.mjs degisen=False ad='S98 × S99 B — fatura durumunda karşı tarafın avansı gelen paranın karşısında kalem değil (' eski='    if (mode !== "side" || !freeMoney(item)) return [own];'
+  GECERSIZ kez=0 dosya=server/lib/obligation-queue.mjs degisen=False ad='S110 satış kolu (kaynağı bilinmeyen kart) — en son kaydedilen stok satışı tutarı EŞİT olma' eski='(newest.amount === card.coverGross || (card.at && newest.recorded === '
+  GECERSIZ kez=0 dosya=server/lib/obligation-queue.mjs degisen=False ad="S110 satış kolu (kaynağı bilinmeyen kart) — stok iadesi / alış iadesi satırı da 'kartın sa" eski='return newest && newest.kind === "stock" && !newest.line?.stockReason '
+  GECERSIZ kez=0 dosya=server/lib/obligation-queue.mjs degisen=False ad='ORTA-1 geri — kaynağı bilinen kart da eski tanımaya düşer (tutar / kayıt anı eşitliği; tab' eski='    if (known) return known;\n'
+  GECERSIZ kez=0 dosya=server/lib/obligation-queue.mjs degisen=False ad='ORTA-1 — kartın satış kimliği stok İADESİ satırını da gösterir' eski='item.kind === "stock" && item.sign > 0 && !item.line?.stockReason && i'
+  GECERSIZ kez=2 dosya=server/lib/account-lines.mjs degisen=False ad='ORTA-1 — toplu yol (bütün cariler) kaynağı vermez (liste / Vade Takip ↔ kart ekranı ayrışı' eski='returnCuts: cutsOf.get(plan.id) || 0, saleMoveId: sales.get(plan.id) |'
+  GECERSIZ kez=0 dosya=server/lib/bank/doubtful.mjs degisen=False ad='S264 B — Değersiz sınırı gün sonu kalanı (o günün bağlı payı sınırdan düşer; taban davranı' eski='    const room = state.remaining + boundSameDayShare(record, date);'
+  GECERSIZ kez=0 dosya=server/lib/bank/doubtful.mjs degisen=False ad='S264 sınır kayması — aynı günün BAĞSIZ alacakları da sınıra eklenir (kâhin ve v2.4.9 redde' eski='if (credit.date !== date || !bound.has(credit.key)) continue;'
+  GECERSIZ kez=0 dosya=server/lib/bank/doubtful.mjs degisen=False ad="S264 komşu yol — Silinenler'den geri yüklemede sınır gün sonu kalanı (kabul edilmiş satır " eski='      const room = state.remaining + boundSameDayShare(record, payload'
+  GECERSIZ kez=0 dosya=server/routes/plans.mjs degisen=False ad="S129 — satırın Ödenen'i tutar − kuyruk kalanı (netleşme / kırpma da ödenmiş görünür)" eski='const paid = closed ? item.paid : roundMoney(Math.min(item.amount, row'
+  GECERSIZ kez=0 dosya=server/routes/plans.mjs degisen=False ad='S129 — kapatılmış kartın göstergesi de kuyruktan (kural yazılmadı; bugünkü gösterim bozulu' eski='const shown = closed ? { paid: ledger.totals.paid, remaining: ledger.t'
