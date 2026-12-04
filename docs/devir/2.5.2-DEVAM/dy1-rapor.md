@@ -76,3 +76,19 @@ değişen iki senaryonun fark.json'ları `surucu/UTC-fark/`, `surucu/IST-fark/`;
 
 Süreler: UTC 07:52–08:07 (yük kilidi 07:12–07:52 ölçümü bekledi), İstanbul 08:07–08:17 (her biri ≤ 30 dk; bölünmedi). Koşu sırasında 1 dk yük 5–10 (başka ajanların kâhin / sürücü koşuları da vardı) — sonuç sayılar / bayt, ölçüm DEĞİL.
 İŞ 4 SONUCU: 5 iddia AYNI; 1 rapor metni etiketi FARKLI (sayılar doğru, "TZ başına" yerine "iki TZ toplamı").
+
+## İŞ 6 — TAM `npm test` (TAM sınama ağacı `/dev/shm/dy1-sin`, seyrek DEĞİL; UTC; `--test-concurrency=1`; package.json "test" kümesi `test/**/*.test.mjs` = 786 dosya, LC_ALL=C sıralı, 197 / 197 / 197 / 195)
+
+Betik `betik/betik-tam-dy1.sh.txt` (TUR 8 betik-tam8 yöntemi; parça sınırı 3000 sn; TMPDIR=/dev/shm/dy1-tmp); liste `tam/tam-liste.txt`, parça listeleri `tam/tam-parca-<n>.txt`; kayıtlar `tam/dy1-tam-p<n>.json` + `.log.gz`.
+786 dosya = TUR 8'in 783'ü + çalışma dalının (844cd66eb) üç dosyası (`bkt2-canli-imlec-252`, `bkt2-grup-tahsilat-acilis-252`, `kilit4b1-tablo-252`). Parçalar koşarken ağaçta yalnız `docs/` commit'leri oldu (`git diff --stat f03e2e3fb HEAD -- server client test package.json` BOŞ).
+
+| Parça | Zaman (UTC) | Süre | Sonuç | Kayıt commit'i |
+|---|---|---|---|---|
+| 1 / 4 | 06:05–06:19 | 861 sn | GEÇTİ 1.863 / 1.863 | f03e2e3 |
+| 2 / 4 | 07:01–07:23 (06:31–07:01 ana oturumun ölçüm kilidini bekledi) | 1.342 sn | GEÇTİ 1.577 / 1.577 | ee8d0b6 |
+| 3 / 4 | 07:52–08:18 (07:23–07:52 ölçüm kilidi) | 1.772 sn (1 dk yük 5–10: başka ajanların kâhin / sürücü koşuları) | GEÇTİ 2.020 / 2.020 | 0498a4a |
+| 4 / 4 | 08:18–08:35 | 990 sn | GEÇTİ 1.643 / 1.643 | a4cf68f |
+| **TOPLAM** | | 4.965 sn | **7.103 / 7.103 GEÇTİ — 0 başarısız, 0 iptal, 0 atlanan** | |
+
+KIRMIZI YOK → (a) / (b) / (c) tablosu boş. Hiçbir parça 30 dk'yı aşmadı (en uzun 29,5 dk, yük altında). TUR 8 §14b'nin seyrek kopyadaki 43 kırmızı + 14 iptali TAM ağaçta YOK (raporun "hepsi eksik klasör" açıklaması DOĞRULANDI).
+Şema kapısı / geri yükleme komşuları bu kümede ve YEŞİL: `sema-kapisi-bs7.test.mjs`, `banka-210-gg-geri-yukle`, `geri-yukleme-uyari-244`, `isgecmisi-230-geri-yukleme-yetki`, `whatsapp-dk8-bekletti-geri-yukleme-248`, göç sabitleyen testler (`devir-d4a1-goc`, `devir-d4a2-goc`, `donmus-defter-*`, `kural-farki-kapi-disi-250`) ve `devir-d4a6-v251-zincir` (54 → 63).
