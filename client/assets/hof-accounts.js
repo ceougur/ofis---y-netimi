@@ -470,9 +470,11 @@
     const opening = collected.opening > 0.005 ? `<small class="hof-muted" data-collected-opening>${esc(OPENING_LABEL)} ${esc(money(collected.opening))}</small>` : "";
     return `${collected.total > 0.005 ? `<b class="hof-cash-in">${esc(money(collected.total))}</b>` : `<span class="hof-muted">${esc(money(0))}</span>`}${parts.length ? `<small>${esc(parts.join(" · "))}</small>` : ""}${opening}`;
   };
-  const collectedKpi = data => {
+  // 2.5.2 S-GRT-1 = A (kullanıcı 03.12.2026): Grup Özeti'nin Tahsilat'ı Excel'den gelen açılışı İÇERİR (sunucu groupSummary; kırılımda ayrı sütun); Liste'nin Tahsilat'ı
+  // bugünkü gibi açılış hariç (kararda Liste yok). İpucu hangisi olduğunu söyler.
+  const collectedKpi = (data, { withOpening = false } = {}) => {
     const c = data.totals.collected;
-    const tip = [...WAYS.filter(([way]) => way !== "other" || c.other > 0.005).map(([way, label]) => `${label} ${money(c[way])}`), ...(c.opening > 0.005 ? [`${OPENING_LABEL} ${money(c.opening)} (tahsilata dahil değil)`] : [])].join(" · ");
+    const tip = [...WAYS.filter(([way]) => way !== "other" || c.other > 0.005).map(([way, label]) => `${label} ${money(c[way])}`), ...(c.opening > 0.005 ? [`${OPENING_LABEL} ${money(c.opening)} (tahsilata ${withOpening ? "dahil" : "dahil değil"})`] : [])].join(" · ");
     return `<div class="hof-acc-collected" data-collected-kpi title="${esc(tip)}"><strong>${esc(money(c.total))}</strong><span>Tahsilat · ${esc(periodText(data.period))} · ${(data.totals.collectedCount ?? 0).toLocaleString("tr-TR")} cari</span></div>`;
   };
   // Grup Özeti'nin sütunları (sunucunun PDF / Excel'iyle aynı kural: Diğer ve Önceden Ödenen yalnız değer varsa).
@@ -511,10 +513,10 @@
       <div class="hof-cash-add">${manage ? `<button type="button" class="hof-button hof-button-small" data-act="new">+ Yeni Cari</button>` : ""}</div></div>
       <div class="hof-plans-filters hof-acc-filters"><input type="search" data-filter="q" value="${esc(view.q)}" placeholder="Ad, telefon, cari no, adres, ek alan ara…" aria-label="Ara"><select data-filter="type" aria-label="Tür"><option value="">Tüm Türler</option>${Object.entries(TYPES).map(([id, label]) => `<option value="${id}" ${id === view.type ? "selected" : ""}>${label}</option>`).join("")}</select><select data-filter="balance" aria-label="Bakiye">${BALANCES.map(([id, label]) => `<option value="${id}" ${id === view.balance ? "selected" : ""}>${label}</option>`).join("")}</select>${office().outputButtons ? office().outputButtons(groupPdfUrl(), "groups", "", "Cari Grup Özeti").replace(/<\/span>$/, `${HOF.outputButton({ kind: "xlsx", href: groupXlsxUrl(), what: "Cari Grup Özeti", tip: "Grup Özeti'ni Excel olarak indir", attrs: "data-xlsx" })}</span>`) : ""}</div>
       ${periodBar()}
-      ${data ? `<div class="hof-kpis hof-plans-kpis">${collectedKpi(data)}<div><strong>${esc((data.totals.count ?? 0).toLocaleString("tr-TR"))}</strong><span>Cari · ${data.groups.filter(row => row.kind === "group").length} grup</span></div></div>` : ""}
+      ${data ? `<div class="hof-kpis hof-plans-kpis">${collectedKpi(data, { withOpening: true })}<div><strong>${esc((data.totals.count ?? 0).toLocaleString("tr-TR"))}</strong><span>Cari · ${data.groups.filter(row => row.kind === "group").length} grup</span></div></div>` : ""}
       ${empty}
       <div class="hof-cash-list">${table}</div>
-      <p class="hof-edit-meta">Satıra tıklayın (ya da Enter): Liste o gruba süzülmüş açılır. ▸ alt grupları gösterir. Tahsilat seçilen dönemde carilerden alınan paradır (nakit, POS, havale / EFT, çek, senet); Excel'den gelen önceden ödenen ayrı sütunda, tahsilata dahil değil. Carinin eski tahsilatı bugünkü grubunda sayılır.</p>
+      <p class="hof-edit-meta">Satıra tıklayın (ya da Enter): Liste o gruba süzülmüş açılır. ▸ alt grupları gösterir. Tahsilat seçilen dönemde carilerden alınan paradır (nakit, POS, havale / EFT, çek, senet ve Excel'den gelen önceden ödenen); önceden ödenen kendi sütununda da görünür, tahsilata dahildir. Carinin eski tahsilatı bugünkü grubunda sayılır.</p>
       <div class="hof-actions"><button type="button" class="hof-button" data-close>Kapat</button></div>`);
   }
   // Grup Özeti satırından Liste'ye: o grup (ve alt grup) süzgeciyle; durum, tür, arama, bakiye, dönem ve "ödeme yapanlar" korunur.

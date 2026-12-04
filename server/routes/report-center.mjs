@@ -2025,7 +2025,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
       id: "grup-tahsilat-gecikme",
       group: "Cari",
       title: "Grup Bazında Tahsilat ve Gecikme",
-      description: "Her cari grubu bir satır (alt grupları altında, grubu olmayanlar Grupsuz): cari sayısı, bakiye, taksitlerden kalan, gecikmiş borç, geciken taksit ve dönemin tahsilatı (Nakit, POS, Havale / EFT, Çek, Senet). Cari ekranının Grup Özeti ile aynı hesap; carinin eski tahsilatı bugünkü grubunda sayılır.",
+      description: "Her cari grubu bir satır (alt grupları altında, grubu olmayanlar Grupsuz): cari sayısı, bakiye, taksitlerden kalan, gecikmiş borç, geciken taksit ve dönemin tahsilatı (Nakit, POS, Havale / EFT, Çek, Senet ve Excel'den yüklenen önceden ödenmiş tutar — açılış; Tahsilat hepsinin toplamı). Cari ekranının Grup Özeti ile aynı hesap; carinin eski tahsilatı bugünkü grubunda sayılır.",
       params: ["range", "type"],
       presets: "collection",
       preset: "thisYear",

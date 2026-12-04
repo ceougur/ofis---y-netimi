@@ -1,0 +1,53 @@
+{
+  "ad": "bkt2-eski-e2e-senaryo-bkt2-canli-252-v3-utc",
+  "komut": "node test/e2e/senaryo-bkt2-canli-252.mjs",
+  "commit": "3e9de8d404ceeacd7b67853317a0136c857b37be",
+  "dal": "HEAD",
+  "kirli": 4,
+  "izlenmeyen": 6,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T10:34:41.776Z",
+  "sure_sn": 71.9,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 13,
+    "gecen": 9,
+    "basarisiz": 4,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 4 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "(a0) eşitleme (live:resync) 2 (beklenen 0); her yenileme kaldığı yerden: false",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "(a0) yenilemeden doğan Anlık Durum / Takvim / ekran isteği 6 (beklenen 0): /api/workspace/overview ×2, /api/workspace/dues ×4",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "eşitleme (live:resync) 3 (beklenen 0); her yenileme kaldığı yerden: false",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "yenilemeden doğan Rapor Merkezi / Anlık Durum / Takvim isteği 14 (beklenen 0): /api/workspace/dues ×8, /api/workspace/overview ×3, /api/workspace/report-center/cari-tahsilat ×3",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/bkt2/kanit/2026-12-03/bkt2-eski-e2e-senaryo-bkt2-canli-252-v3-utc.log",
+  "klasor": "/dev/shm/bkt2-eski/eski",
+  "ham_cikti_sha256": "bb4e53a066710e87b5bbd43e8131a56bf5f00975bd4216df6c0e61a23dd60098",
+  "ham_cikti_bayt": 5661
+}

@@ -1,0 +1,43 @@
+{
+  "ad": "bkt2-eski-e2e-senaryo-grup-raporu-252-utc",
+  "komut": "node test/e2e/senaryo-grup-raporu-252.mjs",
+  "commit": "3e9de8d404ceeacd7b67853317a0136c857b37be",
+  "dal": "HEAD",
+  "kirli": 4,
+  "izlenmeyen": 6,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T09:40:28.423Z",
+  "sure_sn": 44.2,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 47,
+    "gecen": 45,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "M33: alt grubu olmayan grupta Alt Grup pasif ve nedeni görünür: {\"disabled\":true,\"text\":\"Tüm Alt Gruplar\",\"options\":[\"Tüm Alt Gruplar\"],\"title\":\"\"}",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "M33: grup seçilmeden Alt Grup pasif ve nedeni görünür: {\"disabled\":true,\"text\":\"Tüm Alt Gruplar\",\"options\":[\"Tüm Alt Gruplar\"],\"title\":\"\"}",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/bkt2/kanit/2026-12-03/bkt2-eski-e2e-senaryo-grup-raporu-252-utc.log",
+  "klasor": "/dev/shm/bkt2-eski/eski",
+  "ham_cikti_sha256": "dabfcc3adb61afb0b5f5b219ad35425b940671d5f36b260f6ce1651c6ec3186c",
+  "ham_cikti_bayt": 6625
+}

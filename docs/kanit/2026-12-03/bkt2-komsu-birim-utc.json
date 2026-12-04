@@ -1,0 +1,32 @@
+{
+  "ad": "bkt2-komsu-birim-utc",
+  "komut": "node --test --test-concurrency=2 test/acilis-519-250.test.mjs test/acilis-sinir-250.test.mjs test/banka-210-altin.test.mjs test/banka-210-ertelenen.test.mjs test/banka-210-fis.test.mjs test/banka-210-gg2-gosterge.test.mjs test/banka-210-hiz-esdegerlik.test.mjs test/banka-210-kabul-mizan.test.mjs test/banka-210-kapi.test.mjs test/banka-210-kurumsal-kart.test.mjs test/banka-210-rapor-bulgu.test.mjs test/banka-210-rapor-is-parcacigi-kapanis.test.mjs test/banka-210-rapor-is-parcacigi.test.mjs test/banka-210-raporlar.test.mjs test/banka-210-saat.test.mjs test/banka-220-pos-iz3.test.mjs test/banka-220-pos-kdv.test.mjs test/banka-220-senet-121.test.mjs test/banka-220-tahsile-ver-dogrulama.test.mjs test/banka-220-tahsile-ver-tur2.test.mjs test/banka-230-46-iade-iptal.test.mjs test/banka-230-supheli-ekran.test.mjs test/banka-alt-hesap-aciklama.test.mjs test/banka-bakiye-ileri-tarihli.test.mjs test/banka-onarim-kayit-250.test.mjs test/banka-rapor-243.test.mjs test/bkt2-canli-imlec-252.test.mjs test/bkt2-grup-tahsilat-acilis-252.test.mjs test/bs2-kart-iade-ekstre-250.test.mjs test/bulgu-223.test.mjs test/c7b-kdv-ozeti-donem-250.test.mjs test/cari-243.test.mjs test/cari-bilgi-222.test.mjs test/cari-vade-245.test.mjs test/chat.test.mjs test/cheques-overview.test.mjs test/defter-213.test.mjs test/defter-243-raporlar.test.mjs test/defter-243-stok-acilis.test.mjs test/defter-243-ux24-toplam.test.mjs test/defter-243-vergi.test.mjs test/devir-d4a1-modul.test.mjs test/devir-d4a1-uzman.test.mjs test/donmus-defter-250.test.mjs test/donmus-defter-kilit-ucu-250.test.mjs test/donmus-defter-tur1-250.test.mjs test/donmus-defter-tur3-250.test.mjs test/eksi-stok-217.test.mjs test/ekstre-ayrinti-245.test.mjs test/ekstre-ayrinti-247.test.mjs test/ertelenen-224.test.mjs test/events.test.mjs test/fis-defteri-250.test.mjs test/fis-defteri-kayit-250.test.mjs test/fis-defteri-koruma-250.test.mjs test/guvenilirlik-221-tatbikat.test.mjs test/hesapsiz-isaret-250.test.mjs test/hesapsiz-tumu-250.test.mjs test/iade-210-onarim.test.mjs test/iade-210.test.mjs test/iade-224.test.mjs test/iade-kapama-k1.test.mjs test/inceleme-222.test.mjs test/inceleme-226-2.test.mjs test/inceleme-226.test.mjs test/is-akisi.test.mjs test/iz1-excel-sirket.test.mjs test/izt3-stok-iade-canli-250.test.mjs test/izt4-s255-bagli-odeme-250.test.mjs test/kalan-metin-246.test.mjs test/kapali-kart-ekstre-tarihi-250.test.mjs test/kapama-ks7-245.test.mjs test/kapama-rastgele-223.test.mjs test/kasa-acilis-kimlik-b7-250.test.mjs test/kasa-acilis-mutant-b6-250.test.mjs test/kasa-acilis-uyari-250.test.mjs test/kasa-acilis-uyari-artis-250.test.mjs test/kayit-tahsilat-244.test.mjs test/kdv-ozeti-devreden-251.test.mjs test/kdv-ozeti-devreden-onarim-251.test.mjs test/kdv-ozeti-karma-251.test.mjs test/kdv-ozeti-kayitsiz-atlama-252.test.mjs test/kdv-ozeti-kayitsiz-ay-251.test.mjs test/kdv-ozeti-mahsup-sonrasi-251.test.mjs test/kdv-ozeti-rastgele-251.test.mjs test/kdv-ozeti-s4-guncel-degil-251.test.mjs test/kdv-ozeti-uyusmazlik-yonu-251.test.mjs test/kdv-ozeti-yalniz391-251.test.mjs test/kdv-ozeti-zincir-251.test.mjs test/kullanici-yetki-210.test.mjs test/mi2-grup-ozeti-251.test.mjs test/mi2-tek-numara-251.test.mjs test/mi2d-grup-raporu-252.test.mjs test/mobil-247.test.mjs test/mutabakat-213.test.mjs test/plan-transfer.test.mjs test/rapor-220.test.mjs test/rapor-230-iz5.test.mjs test/raporlar-209.test.mjs test/raporlar-210-banka.test.mjs test/raporlar-224.test.mjs test/raporlar-230-banka.test.mjs test/s229-acik-fatura-kart-payi-250.test.mjs test/s229-eski-surum-250.test.mjs test/sema-kapisi-bs7.test.mjs test/sirket-canli-olay-244.test.mjs test/stopaj-tevkifat-iade-244.test.mjs test/supervisor.test.mjs test/supheli-230-karar.test.mjs test/tabela-adi-245.test.mjs test/tyk-api-250.test.mjs test/tyk-birlesik8-ekranlar-250.test.mjs test/tyk-kapanis-250.test.mjs test/ui-tur-a-249.test.mjs test/ux18-cek-fatura-244.test.mjs test/whatsapp-t2-8-248.test.mjs test/whatsapp-w1a-belirtec-suresi-250.test.mjs test/yaslandirma-carisiz-evrak-250.test.mjs test/yetki-243-muhasebe-finans.test.mjs test/yevmiye-sira-244.test.mjs test/yazim-duzeni.test.mjs",
+  "commit": "d96e7e6ad8ae760f356e97410f087c894d544d69",
+  "dal": "worktree-agent-ad016ea18add50435",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T07:53:28.179Z",
+  "sure_sn": 1026,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 1388,
+    "gecen": 1388,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/bkt2/kanit/2026-12-03/bkt2-komsu-birim-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ad016ea18add50435",
+  "ham_cikti_sha256": "7cd51c9c2b428cf3041353e5d8f38e4e24590262fb2d3abf0c16f24cee4bf2be",
+  "ham_cikti_bayt": 624814
+}

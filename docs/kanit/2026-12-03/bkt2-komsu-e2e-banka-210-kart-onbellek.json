@@ -1,0 +1,32 @@
+{
+  "ad": "bkt2-komsu-e2e-banka-210-kart-onbellek",
+  "komut": "npm run --silent test:banka-210-kart-onbellek",
+  "commit": "9aafd02771f5c71d87e0f2545f48dc52095b673a",
+  "dal": "worktree-agent-ad016ea18add50435",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T09:22:57.533Z",
+  "sure_sn": 74.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 49,
+    "gecen": 49,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/bkt2/kanit/2026-12-03/bkt2-komsu-e2e-banka-210-kart-onbellek.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ad016ea18add50435",
+  "ham_cikti_sha256": "bccf29dd96de7f9d908559a5b6f307a98b827136a7df1818eed31b46a4cb7824",
+  "ham_cikti_bayt": 5318
+}
