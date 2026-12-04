@@ -1,0 +1,15 @@
+#!/bin/bash
+# İş 1 (B4) — yeni testler: bu tur (iki TZ) ve taban kopyası (yeni test dosyaları kopyalanır; iki TZ).
+SP=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-aeb3a323275a772bb
+E=/dev/shm/d4a11-eski
+K=$SP/d4a11/betik/kos.sh
+cp $W/test/devir-d4a11-yaslandirma.test.mjs $E/test/devir-d4a11-yaslandirma.test.mjs
+cp $W/test/devir-d4a1-uzman.test.mjs $E/test/devir-d4a1-uzman.test.mjs
+for tz in UTC Europe/Istanbul; do t=${tz//\//_}
+  timeout -k 5 900 bash $K d4a11-1-yeni-$t $W $tz node --test --test-concurrency=1 test/devir-d4a11-yaslandirma.test.mjs test/devir-d4a1-uzman.test.mjs 2>&1 | grep -E "^# (tests|pass|fail)|\[kanit\] d4a11" | cut -c1-260
+  timeout -k 5 900 bash $K d4a11-1-eski-$t $E $tz node --test --test-concurrency=1 test/devir-d4a11-yaslandirma.test.mjs test/devir-d4a1-uzman.test.mjs 2>&1 | grep -E "^# (tests|pass|fail)|\[kanit\] d4a11" | cut -c1-260
+done
+cd $E && git checkout -- test/devir-d4a1-uzman.test.mjs && rm $E/test/devir-d4a11-yaslandirma.test.mjs
+cd $E && git status -s | head -3
+echo IS-1 BITTI

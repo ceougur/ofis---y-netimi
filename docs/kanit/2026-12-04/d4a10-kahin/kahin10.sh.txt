@@ -1,0 +1,23 @@
+#!/bin/bash
+# D4a TUR 10 — İş 9 kâhin karşılaştırması (TUR 9 kahin9.sh'ın eşi; CI adımlarıyla aynı komutlar). TABAN tarafı: TUR 9'un 'yeni' koşusu — kodu ad5035650 / 2e25ff905, ikisinin de
+# server/ ve test/bagimsiz/ yolu t252-d4a10-taban (e8d6fbd84) ile AYNI (git diff --stat boş, 04.12 okundu) → scratchpad/d4a9/kanit/2026-12-04/d4a9-kahin-*. YENİ tarafı: bu ağaç.
+# Kullanım: bash kahin10.sh <cari|defter|surucu>@<TZ> ...  (her biri ayrı kanit.mjs kaydı; sınır 1800 sn — TUR 9 cari 920 sn)
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-af7a8d8caebf7f60c
+D=$S/d4a10
+mkdir -p $D/kahin $D/kanit
+cd $W || exit 1
+export TMPDIR=/dev/shm/d4a10-tmp; mkdir -p $TMPDIR
+for item in "$@"; do
+  j=${item%@*}; tz=${item#*@}
+  TZA=$(echo $tz | tr '/' '-')
+  case $j in
+    cari) C=(npm run test:kahin-cari);;
+    defter) C=(npm run test:kahin-defter);;
+    surucu) rm -rf /dev/shm/d4a10-surucu; C=(node test/bagimsiz/muhasebe-surucu/kos.mjs --program $W --cikti /dev/shm/d4a10-surucu);;
+  esac
+  echo "=== $j $tz başla $(date -u +%H:%M:%S) yük $(cat /proc/loadavg)"
+  TZ=$tz HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=$D/kanit timeout -k 5 3600 bash $D/betik/yuk-bekle.sh timeout -k 5 1800 node $W/tools/kanit.mjs kos d4a10-kahin-$j-yeni-$TZA -- "${C[@]}" > $D/kahin/kahin-$j-yeni-$TZA.out 2>&1
+  echo "=== $j $tz çıkış $? bitiş $(date -u +%H:%M:%S)"
+  # sürücü çıktısı /dev/shm/d4a10-surucu'da kalır (kök disk 5 GB sınırına yakın)
+done

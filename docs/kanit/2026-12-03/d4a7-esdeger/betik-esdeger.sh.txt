@@ -1,0 +1,15 @@
+#!/bin/bash
+# D4a TUR 7 — İş 2 kabulü: devirsiz 100 bin veride Mutabakat yanıtı eski = yeni (zaman alanları hariç sha256 + bayt). Doğruluk denetimi — flock -s altında (süreler bilgi içindir, ölçüm değil).
+# Sıra: UTC'de eski önce, İstanbul'da yeni önce. Her koşu taze veri kopyasında; kopya sonra silinir.
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-a0a24a091783a92aa
+export HUKUK_LICENSE_URL=http://127.0.0.1:9
+for pair in UTC:eski UTC:yeni Europe/Istanbul:yeni Europe/Istanbul:eski; do
+  tz=${pair%%:*}; et=${pair##*:}; TZE=$(echo $tz | tr '/' '-')
+  if [ $et = eski ]; then KOD=/dev/shm/d4a7-eski/kod; else KOD=/dev/shm/d4a7-mut/kod; fi
+  V=/dev/shm/d4a7-veri/esdeger-$et-$TZE
+  rm -rf "$V" && mkdir -p "$V/backups" && cp -a $S/ana-kabul/temiz-100k/data "$V/data" || exit 1
+  echo "=== $et $tz $(date -u +%H:%M:%S) yük $(cat /proc/loadavg)"
+  TZ=$tz timeout -k 5 900 node --disable-warning=ExperimentalWarning $S/d4a7/betik/olc-esdeger7.mjs $KOD "$V" "2027-01-10T12:00:00+03:00" $S/d4a7/cikti/esdeger-$et-$TZE.json > $S/d4a7/cikti/esdeger-$et-$TZE.log 2>&1; echo "çıkış $?"
+  rm -rf "$V"
+done

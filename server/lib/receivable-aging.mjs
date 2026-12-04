@@ -32,8 +32,16 @@ export function reconcileReceivables(store, { accounts = [], items = [], day = "
   if (hasEntries) {
     // 2.5.2 D4a tur 1 — uzmanın ilk kabul testi ("Yaşlandırma raporu da faturanın orijinal vadesini göstermeli"; DEVİRLİ = DEVİRSİZ): yıl sonu devrinin açık kalemi (devir_run dolu,
     // K+1 tarihli) kendi ASIL vadesiyle (due_date; vadesizde belge günü — plan) yaşlanır, devrin K+1 günüyle değil. Devirsiz satırlar bugünkü gibi (hareket tarihi).
-    const devir = columnOf(store, "account_entries", "devir_run") ? "CASE WHEN devir_run <> '' AND due_date <> '' THEN due_date ELSE date END" : "date";
-    for (const row of store.all(`SELECT id, account_id AS accountId, ${devir} AS date, amount FROM account_entries WHERE kind IN ('debt', 'out') AND source <> 'invoice' AND amount > 0 ORDER BY ${devir} DESC, created_at DESC, rowid DESC`)) {
+    // 2.5.2 D4a TUR 11 (DK B4 — BM-D4A9-5 (2)): devrin VADESİZ satırları (Borç Toplamı / Alacak Toplamı / Devir Bakiyesi; devir_run dolu, due_date boş) yıl içinde KAPANMIŞ
+    // hareketlerin özetidir — kalan önce gerçek hareketlere ve açık kalemlere (asıl vadeleriyle), EN SON bunlara dağıtılır (önceden K+1 tarihleriyle en yeni sayılıp kalanı
+    // açık kalemden önce üstleniyor, 1–30 güne düşüyordu). Devirsiz dosyada ilk sıra anahtarı her satırda 0 → sıra ve çıktı aynı.
+    const hasDevir = columnOf(store, "account_entries", "devir_run");
+    const devir = hasDevir ? "CASE WHEN devir_run <> '' AND due_date <> '' THEN due_date ELSE date END" : "date";
+    // Dosyada devir satırı yoksa (devirsiz) ek sıra anahtarı hiç eklenmez — sorgu bugünkünün aynısı (İş 7 ölçümü: devirsiz 100 bin dosyada Alacak Yaşlandırma ~%4 yavaşlıyordu;
+    // yoklama kısmi dizinle (idx_account_entries_devir_run) tek satır).
+    const hasDevirRows = hasDevir && Boolean(store.get("SELECT 1 AS found FROM account_entries WHERE devir_run <> '' LIMIT 1"));
+    const summaryLast = hasDevirRows ? "CASE WHEN devir_run <> '' AND due_date = '' THEN 1 ELSE 0 END, " : "";
+    for (const row of store.all(`SELECT id, account_id AS accountId, ${devir} AS date, amount FROM account_entries WHERE kind IN ('debt', 'out') AND source <> 'invoice' AND amount > 0 ORDER BY ${summaryLast}${devir} DESC, created_at DESC, rowid DESC`)) {
       if (skip?.has(row.id)) continue;
       if (!moves.has(row.accountId)) moves.set(row.accountId, []);
       moves.get(row.accountId).push(row);

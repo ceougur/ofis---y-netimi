@@ -381,6 +381,11 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     // Birincil anahtar aralığıyla okunur (devirsiz dosyada boş; tarama yok).
     const devirOpenings = new Map();
     for (const entry of store.all("SELECT id, plan_id AS planId, amount, date, opening FROM plan_entries WHERE id >= 'devir-' AND id < 'devir.' AND opening = 1 AND kind = 'in'")) if (isDevirCardEntry(entry)) devirOpenings.set(entry.planId, entry);
+    // 2.5.2 D4a TUR 10 — İş 1 (7a; BM-D4A9-4 (3)): devir kartında kalan Excel açılışı (K'den SONRA yüklenmiş, Kayıt Tarihi ≤ K — yeni yılda yalnız Tahsilat okumaları için İZ) K'de ödenmiş
+    // sayılıp devrin net satırına girdi (devir/plan-reader.mjs cardsAt excelIzMinor) — accountLedger'daki gibi carinin bakiyesine ikinci kez alacak yazılmaz (lib/accounts.mjs izCredit). Yalnız devir
+    // kartı olan dosyada okunur (devirsiz dosyada sorgu yok).
+    const devirIz = new Map();
+    if (devirOpenings.size) for (const row of store.all("SELECT e.plan_id AS planId, SUM(e.amount) AS amount FROM plan_entries e JOIN plans p ON p.id = e.plan_id WHERE e.plan_id IN (SELECT value FROM json_each(?)) AND e.opening = 1 AND e.kind = 'in' AND NOT (e.id >= 'devir-' AND e.id < 'devir.') AND COALESCE(p.import_id, '') <> '' AND COALESCE(p.covers_balance, 0) = 0 GROUP BY e.plan_id", JSON.stringify([...devirOpenings.keys()]))) devirIz.set(row.planId, roundMoney(Number(row.amount) || 0));
     // 2.3.0 İz 1.6 (plan §3.11b/5): cari başına açık şüpheli alacak (TL) — listede "Şüpheli" rozeti, ANLIK DURUM alacak toplamında ayrı satır.
     // Şüpheli hiç kullanılmamışsa tek sorgu, boş (lib/bank/doubtful.mjs doubtfulOpenByAccount).
     // TEK ADAY HIZ (t3hiz): ids'li çağrıda (kartın bakiye / sınır okuması, yazım yanıtı) yalnız o carilerin şüphelisi — önceden her çağrıda bütün şirketin ayırıcısı koşuyordu.
@@ -409,7 +414,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         const devirOpening = devirOpenings.get(plan.id);
         planDebit += plan.coversBalance || devirOpening ? 0 : total;
         // 2.5.0 Ç7b tur 3b: kapalı kartın düşülen kalanı TEK yardımcıdan (eski kuralda paid + max(0, tutar − paid) = bugünkü max(tutar, paid); Borçta Kalsın'da 0).
-        planCredit += devirOpening ? paid - roundMoney(Number(devirOpening.amount) || 0) + (devirClosedAtK(plan, devirOpening) ? 0 : waivedOf(plan, paid)) : paid + waivedOf(plan, paid);
+        planCredit += devirOpening ? paid - roundMoney(Number(devirOpening.amount) || 0) - (devirIz.get(plan.id) || 0) + (devirClosedAtK(plan, devirOpening) ? 0 : waivedOf(plan, paid)) : paid + waivedOf(plan, paid);
         if (plan.status !== "closed") {
           // S129 = A: "Taksitten Kalan" (liste, PDF, Excel) kart penceresinin Kalan'ıyla aynı — kullanıcı isteğinde kuyruktan; iç çağıranlarda (kuyruk okunmaz) kartın kendi hesabı.
           const view = tykAll && plans()?.shownTotalsOf ? plans().shownTotalsOf(plan, tykAll.get(row.id)) : null;
@@ -857,11 +862,14 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       if (wantedRef && wantedRef !== previous.refNo && store.get("SELECT 1 AS found FROM accounts WHERE deleted_at IS NULL AND ref_no = ? AND id <> ?", wantedRef, previous.id)) throw new HttpError(409, `${wantedRef} numarası başka bir caride kullanılıyor.`);
       // Görünen grup adları birleştirilmez: grup boşaltılınca eski adla yeniden açılmasın.
       const input = accountInput({ ...previous, groupName: "", subgroupName: "", ...body }, user, previous);
-      // v2.0.26 (A3): kapanmış dönemde hareketi olan carinin türü değişmez (kilitli mizanda 120/320/336 sınıfı kayardı).
-      if (input.type !== previous.type) assertUnlocked(previous.id, "türü değiştirilemez");
       // 2.5.2 D4a tur 2 (S-D4A1-1 = A): devirle açılış bakiyesi gelmiş carinin türü değişmez — devrin satırı arşivdeki yılın kontrol hesabından (120 / 320 / 336) geldi; tür değişirse
       // yeni yılın açılışı başka hesaba kayar, arşivin kapanışıyla eşleşmez. DEVİR NEDEN DURDU düzeni (dört alan gövdede).
+      // 2.5.2 D4a TUR 9 (BULGU-1, BM-D4A2345-EKRAN): devir denetimi kilit denetiminden ÖNCE — devirli dosyada kilit K'de (devir tabanı) ve devirle gelen kartın Kayıt Tarihi ≤K olduğundan
+      // kilit iletisi ("… Gerekirse yönetici dönem kilidini açmalı.") önce çıkıyordu; kilit devir tabanının altına inemediği için kullanıcı çıkmaza düşüyordu. Devirsiz dosyada devir satırı
+      // yok → assertTypeFree hiçbir şey yapmaz, sıra ve ileti AYNEN.
       if (input.type !== previous.type) assertTypeFree(previous, input.type);
+      // v2.0.26 (A3): kapanmış dönemde hareketi olan carinin türü değişmez (kilitli mizanda 120/320/336 sınıfı kayardı).
+      if (input.type !== previous.type) assertUnlocked(previous.id, "türü değiştirilemez");
       // Yargıç 2.3.0 #5 (15.10.2026; kabul K2 yalnız müşteri): şüpheli alacak kaydı olan carinin türü değişmez (128 satırları 320/336'ya kayardı).
       if (input.type !== previous.type) doubtful()?.assertNone?.(previous.id, "türü değiştirilemez", "Şüpheli ticari alacak yalnız müşteri (120) carisinde izlenir; önce kayıtları silin.");
       // v2.0.22: bilgi kolonları ayrı yazılır; tür ve durum yalnız değiştiyse (bilgi düzeltmesi mutabakat kapısını

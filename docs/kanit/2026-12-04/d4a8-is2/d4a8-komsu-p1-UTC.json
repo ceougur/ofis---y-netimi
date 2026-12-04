@@ -1,0 +1,53 @@
+{
+  "ad": "d4a8-komsu-p1-UTC",
+  "komut": "node --test test/devir-arsiv-wal-250.test.mjs test/devir-d2-arsiv-250.test.mjs test/devir-d2-arsiv-goc-kesinti-250.test.mjs test/devir-d2-bakim-250.test.mjs test/devir-d2-yedek-250.test.mjs test/devir-d3-acik.test.mjs test/devir-d3-bag.test.mjs test/devir-d3-banka.test.mjs test/devir-d3-damga-kaynak.test.mjs test/devir-d3-damga.test.mjs test/devir-d3-esdeger.test.mjs test/devir-d3-eski-kapali-kart.test.mjs test/devir-d3-evrak-sinif.test.mjs test/devir-d3-evrak.test.mjs test/devir-d3-ikinci.test.mjs test/devir-d3-ileti-tum.test.mjs test/devir-d3-ileti.test.mjs test/devir-d3-kart-tarihi.test.mjs test/devir-d3-kilit-bag.test.mjs test/devir-d3-kural.test.mjs",
+  "commit": "ebeeda2be0125cce4a4cd5f6b1a5a7cf6e296315",
+  "dal": "worktree-agent-ab2eb449ad649730b",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T02:27:00.514Z",
+  "sure_sn": 27.2,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 124,
+    "gecen": 120,
+    "basarisiz": 4,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 4 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D3 tur 3 — (a)(b)(e) API verisiyle bütün durdurma nedenleri birlikte: dört alan, veriyle aynı değerler, kararlı sıra, Devir Raporu'nda iki başlık › (a) her DURDURUR nedeni dört alanlı; sayı / belge no / tarih veri tabanıyla aynı",
+      "konum": "test/devir-d3-ileti.test.mjs:96:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "D3 tur 3 — (a)(b)(e) API verisiyle bütün durdurma nedenleri birlikte: dört alan, veriyle aynı değerler, kararlı sıra, Devir Raporu'nda iki başlık › (a) UYARIR maddeleri de dört alanlı; uyarılar durdururla karışmaz",
+      "konum": "test/devir-d3-ileti.test.mjs:125:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "D3 tur 3 — (a)(b)(e) API verisiyle bütün durdurma nedenleri birlikte: dört alan, veriyle aynı değerler, kararlı sıra, Devir Raporu'nda iki başlık › (e) Devir Raporu: 'Devri Durduran Nedenler' ve 'Uyarılar' ayrı başlıklar; ekran = Excel = PDF aynı cümleler",
+      "konum": "test/devir-d3-ileti.test.mjs:141:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · ... Skipped lines"
+    },
+    {
+      "ad": "D3 tur 3 — (d) kaynak tarayan denetim: durdurma / uyarı / ret yolu ileti yardımcısını atlayamaz (satır bölme /\\\\r?\\\\n/ — ders 27) › preflight.mjs: stop / warn listesine yalnız devirIletisi ya da problemIletisi girer; ham 'metin:' yok",
+      "konum": "test/devir-d3-ileti.test.mjs:279:3",
+      "hata": "preflight.mjs:375 yardımcıyı atlıyor: if (unoffset.length) stop.push(kdvMahsupsuzIletisi(unoffset)); (beklenen , gelen   if (unoffset.length) stop.push(kdvMahsupsuzIletisi(unoffset));)"
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a8/kanit/2026-12-04/d4a8-komsu-p1-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ab2eb449ad649730b",
+  "ham_cikti_sha256": "a734997ceba05a4b36bf603fc321649f28b32edbe24b888107ed2c752b4a9531",
+  "ham_cikti_bayt": 85112
+}

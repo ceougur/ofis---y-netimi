@@ -1,0 +1,42 @@
+{
+ "devirsiz": {
+  "liste": {
+   "metin": "Bankada Tahsilde · Ziraat Bankası · 15.12.2026",
+   "stil": {
+    "aile": "\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+    "punto": "11px",
+    "agirlik": "800",
+    "renk": "rgb(42, 79, 143)",
+    "yukseklik": 20
+   }
+  },
+  "kartBasligi": "Alınan Çek No P-1 Bankada Tahsilde · Ziraat Bankası · 15.12.2026",
+  "kartBankadaTahsilde": "Bankada Tahsilde · Ziraat Bankası · 15",
+  "apiEtiketi": "Bankada Tahsilde · Ziraat Bankası · 15.12.2026",
+  "apiVerilme": "2026-12-15",
+  "hatalar": []
+ },
+ "devirli": {
+  "liste": {
+   "metin": "Bankada Tahsilde · Ziraat Bankası · 15.12.2026",
+   "stil": {
+    "aile": "\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+    "punto": "11px",
+    "agirlik": "800",
+    "renk": "rgb(42, 79, 143)",
+    "yukseklik": 20
+   }
+  },
+  "kartBasligi": "Alınan Çek No P-1 Bankada Tahsilde · Ziraat Bankası · 15.12.2026",
+  "kartBankadaTahsilde": "Bankada Tahsilde · Ziraat Bankası · 15",
+  "apiEtiketi": "Bankada Tahsilde · Ziraat Bankası · 15.12.2026",
+  "apiVerilme": "2026-12-15",
+  "hatalar": []
+ },
+ "karsilastirma": {
+  "listeMetniAyni": true,
+  "listeStiliAyni": true,
+  "kartBasligiAyni": true,
+  "apiEtiketiAyni": true
+ }
+}

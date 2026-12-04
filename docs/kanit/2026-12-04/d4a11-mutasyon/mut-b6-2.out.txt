@@ -1,0 +1,19 @@
+  B6A UTC çıkış 1 · [kanit] d4a11-mut-B6A-0-UTC: BAŞARISIZ (çıkış 1; 6 başarısız, 0 iptal) · çıkış 1 · 1/7 geçti, 6 başarısız, 0 iptal, 0 atlanan · commit 55155d3 +1 değişmiş dosya +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+    ilk kırmızı: not ok 1 - D4a TUR 11 — Alt Hesap Mizanı ↔ Hesap Mizanı devirli dosyada (evrak sınıfları, iki yıl, iki seçenek)
+  B6A Europe/Istanbul çıkış 1 · [kanit] d4a11-mut-B6A-0-Europe_Istanbul: BAŞARISIZ (çıkış 1; 6 başarısız, 0 iptal) · çıkış 1 · 1/7 geçti, 6 başarısız, 0 iptal, 0 atlanan · commit 55155d3 +1 değişmiş dosya +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.
+    ilk kırmızı: not ok 1 - D4a TUR 11 — Alt Hesap Mizanı ↔ Hesap Mizanı devirli dosyada (evrak sınıfları, iki yıl, iki seçenek)
+SONUC B6A · B6: alt mizan devir olayını yine tanımaz (devirOn yanlış) · UTC YAKALANDI · İstanbul YAKALANDI
+  B6B UTC çıkış 0 · [kanit] d4a11-mut-B6B-0-UTC: GEÇTİ · çıkış 0 · 7/7 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 55155d3 +1 değişmiş dosya +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+  B6B Europe/Istanbul çıkış 0 · [kanit] d4a11-mut-B6B-0-Europe_Istanbul: GEÇTİ · çıkış 0 · 7/7 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 55155d3 +1 değişmiş dosya +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+SONUC B6B · B6: bankaya verme günü devrin gününe taşınmaz · UTC YAŞADI · İstanbul YAŞADI
+  B6C UTC çıkış 1 · [kanit] d4a11-mut-B6C-0-UTC: BAŞARISIZ (çıkış 1; 4 başarısız, 0 iptal) · çıkış 1 · 3/7 geçti, 4 başarısız, 0 iptal, 0 atlanan · commit 55155d3 +1 değişmiş dosya +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+    ilk kırmızı: not ok 1 - D4a TUR 11 — Alt Hesap Mizanı ↔ Hesap Mizanı devirli dosyada (evrak sınıfları, iki yıl, iki seçenek)
+  B6C Europe/Istanbul çıkış 1 · [kanit] d4a11-mut-B6C-0-Europe_Istanbul: BAŞARISIZ (çıkış 1; 4 başarısız, 0 iptal) · çıkış 1 · 3/7 geçti, 4 başarısız, 0 iptal, 0 atlanan · commit 55155d3 +1 değişmiş dosya +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.
+    ilk kırmızı: not ok 1 - D4a TUR 11 — Alt Hesap Mizanı ↔ Hesap Mizanı devirli dosyada (evrak sınıfları, iki yıl, iki seçenek)
+SONUC B6C · B6: bankada tahsilde olan devir evrakının açılışı yazılmaz · UTC YAKALANDI · İstanbul YAKALANDI
+  B6D UTC çıkış 1 · [kanit] d4a11-mut-B6D-0-UTC: BAŞARISIZ (çıkış 1; 6 başarısız, 0 iptal) · çıkış 1 · 1/7 geçti, 6 başarısız, 0 iptal, 0 atlanan · commit 55155d3 +1 değişmiş dosya +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+    ilk kırmızı: not ok 1 - D4a TUR 11 — Alt Hesap Mizanı ↔ Hesap Mizanı devirli dosyada (evrak sınıfları, iki yıl, iki seçenek)
+  B6D Europe/Istanbul çıkış 1 · [kanit] d4a11-mut-B6D-0-Europe_Istanbul: BAŞARISIZ (çıkış 1; 6 başarısız, 0 iptal) · çıkış 1 · 1/7 geçti, 6 başarısız, 0 iptal, 0 atlanan · commit 55155d3 +1 değişmiş dosya +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.
+    ilk kırmızı: not ok 1 - D4a TUR 11 — Alt Hesap Mizanı ↔ Hesap Mizanı devirli dosyada (evrak sınıfları, iki yıl, iki seçenek)
+SONUC B6D · B6: evrakın devir günü araması boş döner (≤K carisiz giriş yine yazılır) · UTC YAKALANDI · İstanbul YAKALANDI
+MUT11 BITTI

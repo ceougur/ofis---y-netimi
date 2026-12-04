@@ -77,7 +77,13 @@ export function openingCounterpart(store) {
     if (devirPlans && hasColumn(store, "plans", "devir_open_minor")) parts.plans -= sum("SELECT COALESCE(SUM(p.devir_open_minor), 0) AS n FROM plans p WHERE p.deleted_at IS NULL AND p.devir_run <> '' AND COALESCE(p.account_id, '') = ''");
   }
   if (has(store, "stock_moves") && hasColumn(store, "stock_moves", "is_opening")) {
-    for (const row of store.all("SELECT qty, unit_price AS price FROM stock_moves WHERE is_opening = 1 AND kind = 'in' AND pay = 'none'")) {
+    // 2.5.2 D4a TUR 6 (S-D4A4-1 = A): devir izli açılışın değeri hareketin tutarı (general-ledger.mjs stockOpeningValue ile aynı kural); öbürleri AYNEN miktar × birim fiyat.
+    const devirRun = hasColumn(store, "stock_moves", "devir_run") ? "devir_run" : "''";
+    for (const row of store.all(`SELECT qty, unit_price AS price, amount, ${devirRun} AS devirRun FROM stock_moves WHERE is_opening = 1 AND kind = 'in' AND pay = 'none'`)) {
+      if (row.devirRun) {
+        parts.stock -= Math.round((Number(row.amount) || 0) * 100);
+        continue;
+      }
       const units = BigInt(Math.round((Number(row.qty) || 0) * 1000)) * BigInt(Math.round((Number(row.price) || 0) * 10000));
       parts.stock -= Number((units + 50_000n) / 100_000n);
     }
@@ -122,11 +128,17 @@ export function openingCounterpart(store) {
     if (doubtful) parts.doubtful = doubtful;
   }
   if (has(store, "vat_openings")) parts.vat = -sum("SELECT COALESCE(SUM(minor), 0) AS n FROM vat_openings");
+  // 2.5.2 D4a TUR 6 (göç 60): kayıt tahsilatı alt defterinin devir açılışı (336.90) — karşısı 519 (routes/ledger.mjs rows). Alan yalnız devirli açılış varken yanıta girer (devirsiz dosyada
+  // Mutabakat yanıtı önceki koduyla bayt bayt aynı — devirsiz eşdeğerlik).
+  if (has(store, "payment_openings")) {
+    const opened = sum("SELECT COALESCE(SUM(minor), 0) AS n FROM payment_openings");
+    if (opened) parts.payments = -opened;
+  }
   if (has(store, "ledger_voucher_lines")) {
     parts.vouchers519 = sum("SELECT COALESCE(SUM(debit_minor - credit_minor), 0) AS n FROM ledger_voucher_lines WHERE account = '519'");
     parts.vouchers500 = sum("SELECT COALESCE(SUM(debit_minor - credit_minor), 0) AS n FROM ledger_voucher_lines WHERE account = '500'");
   }
-  const counterpart = parts.cash + parts.accounts + parts.plans + parts.stock + parts.bank + parts.unassigned + parts.cheques + parts.devirCheques + (parts.doubtful || 0) + parts.vat + parts.vouchers519;
+  const counterpart = parts.cash + parts.accounts + parts.plans + parts.stock + parts.bank + parts.unassigned + parts.cheques + parts.devirCheques + (parts.doubtful || 0) + parts.vat + (parts.payments || 0) + parts.vouchers519;
   return { 519: counterpart, 500: parts.vouchers500, parts };
 }
 

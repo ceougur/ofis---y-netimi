@@ -1,0 +1,48 @@
+(node:32190) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32190) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ D4a TUR 6 — İş 5: v2.5.1'in GERÇEK verisinde zincirleme göç (54 → 63) ve devir: devirli = devirsiz
+  ✔ göç: şema 63; göç öncesi yedek alındı; satır sayıları aynen; yeni tablolar boş; Mutabakat yeşil (devirsiz dosya) (30.207309ms)
+  ✔ devir: kuru koşu ve takaslı devir 'done' (ölçüm şartı atlanmadan); bütün değişmezler tutar (0.35541ms)
+  ✖ devirli dosya: yeni yılın Mutabakat'ı yeşil; okumalar devirsiz dosyayla AYNI (203.460179ms)
+✖ D4a TUR 6 — İş 5: v2.5.1'in GERÇEK verisinde zincirleme göç (54 → 63) ve devir: devirli = devirsiz (3086.302826ms)
+ℹ tests 3
+ℹ suites 1
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3558.647008
+
+✖ failing tests:
+
+test at test/devir-d4a6-v251-zincir.test.mjs:100:3
+✖ devirli dosya: yeni yılın Mutabakat'ı yeşil; okumalar devirsiz dosyayla AYNI (203.460179ms)
+  AssertionError [ERR_ASSERTION]: Vade Takip
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      'Avans Tedarikçisi|2026-11-10|1000|overdue',
+      'Excel Öğrencisi|2026-11-15|600|overdue',
+      'Excel Öğrencisi|2026-12-15|600|overdue',
+      'Mal Tedarikçisi|2026-08-01|1800|overdue',
+  ...
+      'Yıl Müşterisi|2027-01-02|333|overdue',
+  +   'Şüpheli Müşteri|2027-01-01|500|overdue'
+  -   'Şüpheli Müşteri|2026-09-01|500|overdue'
+    ]
+  
+      at TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a5ef2261ea6bdb5e8/test/devir-d4a6-v251-zincir.test.mjs:108:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'Avans Tedarikçisi|2026-11-10|1000|overdue', 'Excel Öğrencisi|2026-11-15|600|overdue', 'Excel Öğrencisi|2026-12-15|600|overdue', 'Mal Tedarikçisi|2026-08-01|1800|overdue', 'Mal Tedarikçisi|2026-12-28|1200|overdue', 'POS Müşterisi|2026-06-01|1756|overdue', 'POS Müşterisi|2026-12-31|111|overdue', 'Yıl Müşterisi|2026-04-10|2200|overdue', 'Yıl Müşterisi|2026-12-10|700|overdue', 'Yıl Müşterisi|2027-01-02|333|overdue', 'Şüpheli Müşteri|2027-01-01|500|overdue' ],
+    expected: [ 'Avans Tedarikçisi|2026-11-10|1000|overdue', 'Excel Öğrencisi|2026-11-15|600|overdue', 'Excel Öğrencisi|2026-12-15|600|overdue', 'Mal Tedarikçisi|2026-08-01|1800|overdue', 'Mal Tedarikçisi|2026-12-28|1200|overdue', 'POS Müşterisi|2026-06-01|1756|overdue', 'POS Müşterisi|2026-12-31|111|overdue', 'Yıl Müşterisi|2026-04-10|2200|overdue', 'Yıl Müşterisi|2026-12-10|700|overdue', 'Yıl Müşterisi|2027-01-02|333|overdue', 'Şüpheli Müşteri|2026-09-01|500|overdue' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

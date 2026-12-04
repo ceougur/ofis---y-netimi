@@ -1,0 +1,49 @@
+diff --git a/server/lib/accounts.mjs b/server/lib/accounts.mjs
+index 1925796e3..6126c48c1 100644
+--- a/server/lib/accounts.mjs
++++ b/server/lib/accounts.mjs
+@@ -149,6 +149,10 @@ export function accountLedger(entries = [], plans = []) {
+       const amount = roundMoney(Number(entry.amount) || 0);
+       const incoming = entry.kind === "in";
+       const devirOpening = devirCard && entry === devirEntry;
++      // 2.5.2 D4a TUR 9 — S-SUR7-2 = A (BM-SORU-3 (1); S-SUR7-1 = A): Excel / Sheets'ten yüklenen kartın "Excel'de ödenmiş" kısmı (açılış, devirle gelen değil) cari defterde
++      // (Cari Ekstre, Cari Mizanı, tarihli bakiye, tek borç sırası / Vade Takip) kartın KAYIT TARİHİ'nde — genel defter zaten o günde (S-KD-3 = B). Tahsilat raporları için
++      // yükleme günü `collectedOn`da (03.10.2026 kararı: Tahsilat raporlarında tarihi yükleme günüdür); plan_entries.date DEĞİŞMEZ.
++      const excelPaid = incoming && entry.opening && !isDevirCardEntry(entry) && opened && opened < String(entry.date || "");
+       lines.push({
+         id: `plan-entry:${entry.id}`,
+         origin: "plan",
+@@ -160,7 +164,8 @@ export function accountLedger(entries = [], plans = []) {
+         itemId: entry.itemId || "",
+         // Çek/senetle alınan taksit (v2.0.7): rapor "çekle tahsilat" olarak ayırır (v2.0.9, cari bazında tahsilat).
+         cheque: Boolean(entry.chequeId),
+-        date: entry.date,
++        date: excelPaid ? opened : entry.date,
++        ...(excelPaid ? { collectedOn: entry.date } : {}),
+         at: entry.createdAt || "",
+         // Açılış (devir, v2.0.8): Excel'de programa girmeden önce ödenmiş kısım; alacak tarafına yazılır, Kasa'da yoktur.
+         // Çekli ters kayıt (doğrulama T11): taksite sayılmış evrak karşılıksız döndü — iade değil, tahsilatın geri alınması.
+diff --git a/server/routes/report-center.mjs b/server/routes/report-center.mjs
+index bb7dca62a..bf2677f95 100644
+--- a/server/routes/report-center.mjs
++++ b/server/routes/report-center.mjs
+@@ -1992,7 +1992,9 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax
+           if (filter && !filter.keep(account.id)) continue;
+           const row = { account, cash: 0, plan: 0, cheque: 0, opening: 0, count: 0, last: "" };
+           for (const line of ledgers.lines.get(account.id) || []) {
+-            if (!inRange(line.date, range) || !(line.credit > 0) || devirLines.has(line.id)) continue;
++            // 2.5.2 D4a TUR 9 — S-SUR7-2 = A: Excel'de ödenmiş kısım cari defterde Kayıt Tarihi'nde; bu Tahsilat raporunda bugünkü gibi YÜKLEME GÜNÜNDE (collectedOn).
++            const day = line.collectedOn || line.date;
++            if (!inRange(day, range) || !(line.credit > 0) || devirLines.has(line.id)) continue;
+             // Açılış (devir): Excel'den yüklenen taksit kartının "Ödenen" kısmı (programa girmeden önce alınmış, Kasa dışı).
+             // v2.0.20 (kullanıcı: "hepsini toplasın"): kendi kolonunda görünür ve Toplam'a dahildir; tarihi yükleme günüdür.
+             let key = "";
+@@ -2002,7 +2004,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax
+             if (!key) continue;
+             row[key] = roundMoney(row[key] + line.credit);
+             row.count += 1;
+-            if (line.date > row.last) row.last = line.date;
++            if (day > row.last) row.last = day;
+           }
+           const sum = roundMoney(row.cash + row.plan + row.cheque + row.opening);
+           if (!(sum > 0)) continue;

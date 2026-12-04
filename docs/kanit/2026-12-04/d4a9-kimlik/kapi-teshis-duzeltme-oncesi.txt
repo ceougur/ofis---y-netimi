@@ -1,0 +1,60 @@
+TAP version 13
+# (node:7333) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:7333) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# SUZGECLI yalnız cariler [
+#  "{\\"id\\":\\"account:devir-2026-cari-account-17f8f4ea-c3e7-4273-a77d-63a3c5ac3fbb-alacak-toplami\\",\\"date\\":\\"2027-01-01\\",\\"source\\":\\"Cari (devir açılışı)\\",\\"text\\":\\"Devir Açılışı (Net)\\",\\"lines\\":[[\\"519\\",\\"\\",\\"\\",466700,0],[\\"120\\",\\"\\",\\"account-17f8f4ea-c3e7-4273-a77d-63a3c5ac3fbb\\",0,466700]]}",
+#  "{\\"id\\":\\"account:devir-2026-kalem-line:aentry-71fd4233-19f2-40b0-b687-390ad3e35637\\",\\"date\\":\\"2027-01-01\\",\\"source\\":\\"Cari (devir açılışı)\\",\\"text\\":\\"Devir Açılışı (Net)\\",\\"lines\\":[[\\"320\\",\\"\\",\\"account-7bcccd47-e04d-4588-b0d3-175f23ed40a8\\",310000,0],[\\"519\\",\\"\\",\\"\\",0,310000]]}",
+#  "{\\"id\\":\\"account:devir-2026-cari-account-d23b0f50-52b3-4de9-ad60-0599107681fd-alacak-toplami\\",\\"date\\":\\"2027-01-01\\",\\"source\\":\\"Cari (devir açılışı)\\",\\"text\\":\\"Devir Açılışı (Net)\\",\\"lines\\":[[\\"120\\",\\"\\",\\"account-d23b0f50-52b3-4de9-ad60-0599107681fd\\",600000,0],[\\"519\\",\\"\\",\\"\\",0,600000]]}"
+# ]
+# SUZGECSIZ [
+#  "{\\"id\\":\\"account:devir-2026-cari-account-17f8f4ea-c3e7-4273-a77d-63a3c5ac3fbb-borc-toplami\\",\\"date\\":\\"2027-01-01\\",\\"source\\":\\"Cari (devir açılışı)\\",\\"text\\":\\"Devir Açılışı (Net)\\",\\"lines\\":[[\\"519\\",\\"\\",\\"\\",466700,0],[\\"120\\",\\"\\",\\"account-17f8f4ea-c3e7-4273-a77d-63a3c5ac3fbb\\",0,466700]]}",
+#  "{\\"id\\":\\"account:devir-2026-kalem-line:aentry-9fa4e3c1-5869-4f4b-9c1f-a1e9abee3afa\\",\\"date\\":\\"2027-01-01\\",\\"source\\":\\"Cari (devir açılışı)\\",\\"text\\":\\"Devir Açılışı (Net)\\",\\"lines\\":[[\\"320\\",\\"\\",\\"account-7bcccd47-e04d-4588-b0d3-175f23ed40a8\\",310000,0],[\\"519\\",\\"\\",\\"\\",0,310000]]}",
+#  "{\\"id\\":\\"account:devir-2026-cari-account-d23b0f50-52b3-4de9-ad60-0599107681fd-borc-toplami\\",\\"date\\":\\"2027-01-01\\",\\"source\\":\\"Cari (devir açılışı)\\",\\"text\\":\\"Devir Açılışı (Net)\\",\\"lines\\":[[\\"120\\",\\"\\",\\"account-d23b0f50-52b3-4de9-ad60-0599107681fd\\",600000,0],[\\"519\\",\\"\\",\\"\\",0,600000]]}"
+# ]
+# Subtest: D4a TUR 4 — kapı (süzgeçli) türetme devirli dosyada süzgeçsizle aynı
+    # Subtest: ön koşul (veri tabanı): devir satırları var — devir kartı, devir evrak olayı, devir cari satırı
+    ok 1 - ön koşul (veri tabanı): devir satırları var — devir kartı, devir evrak olayı, devir cari satırı
+      ---
+      duration_ms: 3.044413
+      type: 'test'
+      ...
+    # Subtest: her süzgeçte: süzgeçli maddelerin her biri süzgeçsiz türetmedeki aynı kimlikli maddeyle birebir; devir maddeleri süzgeçte görünür
+    not ok 2 - her süzgeçte: süzgeçli maddelerin her biri süzgeçsiz türetmedeki aynı kimlikli maddeyle birebir; devir maddeleri süzgeçte görünür
+      ---
+      duration_ms: 17.975399
+      type: 'test'
+      location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a74ff2fd90565c298/test/zz-d4a9-kapi-debug.test.mjs:79:3'
+      failureType: 'testCodeFailure'
+      error: 'yalnız cariler: account:devir-2026-cari-account-17f8f4ea-c3e7-4273-a77d-63a3c5ac3fbb-alacak-toplami süzgeçsizde yok'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a74ff2fd90565c298/test/zz-d4a9-kapi-debug.test.mjs:97:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 1 - D4a TUR 4 — kapı (süzgeçli) türetme devirli dosyada süzgeçsizle aynı
+  ---
+  duration_ms: 3441.675988
+  type: 'suite'
+  location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a74ff2fd90565c298/test/zz-d4a9-kapi-debug.test.mjs:19:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 2
+# suites 1
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3911.735407

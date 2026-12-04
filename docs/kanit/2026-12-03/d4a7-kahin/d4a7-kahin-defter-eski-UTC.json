@@ -1,0 +1,32 @@
+{
+  "ad": "d4a7-kahin-defter-eski-UTC",
+  "komut": "npm run test:kahin-defter",
+  "commit": "d30be786e87ef015c22db519ec3a28976afaf037",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 8,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T23:14:57.502Z",
+  "sure_sn": 4.1,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "kahin-defter",
+    "toplam": 187,
+    "gecen": 187,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a7/kanit-kahin/2026-12-03/d4a7-kahin-defter-eski-UTC.log",
+  "klasor": "/dev/shm/d4a7-eski/kod",
+  "ham_cikti_sha256": "772b7ec54e3bdb4ebb24ae4d757d83567ee94d15a3d00fd41756967836c88ff4",
+  "ham_cikti_bayt": 2825
+}

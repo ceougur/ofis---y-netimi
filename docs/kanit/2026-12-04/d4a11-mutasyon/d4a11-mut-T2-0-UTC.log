@@ -1,0 +1,325 @@
+TAP version 13
+# Subtest: platform taşınabilirliği: Windows'ta kırılan kalıplar kaynakta yok
+    # Subtest: taranan dosya var
+    ok 1 - taranan dosya var
+      ---
+      duration_ms: 0.548317
+      type: 'test'
+      ...
+    # Subtest: import(path.join/resolve(…)) yerine import(pathToFileURL(…).href)
+    ok 2 - import(path.join/resolve(…)) yerine import(pathToFileURL(…).href)
+      ---
+      duration_ms: 179.806551
+      type: 'test'
+      ...
+    # Subtest: new URL(…, import.meta.url).pathname yerine fileURLToPath(…)
+    ok 3 - new URL(…, import.meta.url).pathname yerine fileURLToPath(…)
+      ---
+      duration_ms: 233.291027
+      type: 'test'
+      ...
+    # Subtest: signal === "SIGKILL" iddiası Windows kolu olmadan (process.platform === "win32")
+    ok 4 - signal === "SIGKILL" iddiası Windows kolu olmadan (process.platform === "win32")
+      ---
+      duration_ms: 256.872662
+      type: 'test'
+      ...
+    # Subtest: path.relative(…) bir alana ayırıcısı çevrilmeden atanmaz (.split(path.sep).join("/"))
+    ok 5 - path.relative(…) bir alana ayırıcısı çevrilmeden atanmaz (.split(path.sep).join("/"))
+      ---
+      duration_ms: 393.72711
+      type: 'test'
+      ...
+    1..5
+ok 1 - platform taşınabilirliği: Windows'ta kırılan kalıplar kaynakta yok
+  ---
+  duration_ms: 1065.346812
+  type: 'suite'
+  ...
+# Subtest: platform taşınabilirliği: depodaki dosya adları Windows'ta açılır
+    # Subtest: dosya adlarında < > : " | ? * yok, ad boşluk ya da noktayla bitmiyor
+    ok 1 - dosya adlarında < > : " | ? * yok, ad boşluk ya da noktayla bitmiyor
+      ---
+      duration_ms: 69.060669
+      type: 'test'
+      ...
+    1..1
+ok 2 - platform taşınabilirliği: depodaki dosya adları Windows'ta açılır
+  ---
+  duration_ms: 69.197037
+  type: 'suite'
+  ...
+# Subtest: platform taşınabilirliği: aynı klasörde yalnız harf büyüklüğüyle ayrışan iki ad yok (ders 33)
+    # Subtest: sentetik listeler: dosya çifti ve klasör çifti çakışır, farklı klasörde aynı ad çakışmaz
+    not ok 1 - sentetik listeler: dosya çifti ve klasör çifti çakışır, farklı klasörde aynı ad çakışmaz
+      ---
+      duration_ms: 1.494478
+      type: 'test'
+      location: '/dev/shm/d4a11-mut/test/platform-tasinabilirlik.test.mjs:136:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        farklı klasörde aynı ad çakışma değil
+        + actual - expected
+        
+        + [
+        +   'b/X.txt ↔ b/x.txt'
+        + ]
+        - []
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+        0: 'b/X.txt ↔ b/x.txt'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a11-mut/test/platform-tasinabilirlik.test.mjs:139:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: depodaki (izlenen) adlarda harf büyüklüğü çakışması yok
+    not ok 2 - depodaki (izlenen) adlarda harf büyüklüğü çakışması yok
+      ---
+      duration_ms: 109.272691
+      type: 'test'
+      location: '/dev/shm/d4a11-mut/test/platform-tasinabilirlik.test.mjs:143:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Windows'ta biri ötekinin üstüne yazılır — aynı klasörde yalnız harf büyüklüğüyle ayrışan adlar:
+        docs/kanit/2026-10-11/hiz-inceleme-duzeltme/KOMUTLAR.txt ↔ docs/kanit/2026-10-11/hiz-inceleme-duzeltme/komutlar.txt
+        docs/kanit/2026-10-17/cekirdek-243-ara/OZET.txt ↔ docs/kanit/2026-10-17/cekirdek-243-ara/ozet.txt
+        docs/kanit/2026-10-18/cekirdek-243/son-e2e-f4b0782-yarim/OZET.txt ↔ docs/kanit/2026-10-18/cekirdek-243/son-e2e-f4b0782-yarim/ozet.txt
+        docs/kanit/2026-10-18/duzeltme2-243/OZET.txt ↔ docs/kanit/2026-10-18/duzeltme2-243/ozet.txt
+        docs/kanit/2026-10-18/duzeltme2-243/ek-ab/OZET.txt ↔ docs/kanit/2026-10-18/duzeltme2-243/ek-ab/ozet.txt
+        docs/kanit/2026-10-18/duzeltme2-243/ek/OZET.txt ↔ docs/kanit/2026-10-18/duzeltme2-243/ek/ozet.txt
+        docs/kanit/2026-10-18/duzeltme2-243/ek/mutasyon2/OZET.txt ↔ docs/kanit/2026-10-18/duzeltme2-243/ek/mutasyon2/ozet.txt
+        docs/kanit/2026-10-18/duzeltme2-243/mutasyon/OZET.txt ↔ docs/kanit/2026-10-18/duzeltme2-243/mutasyon/ozet.txt
+        docs/kanit/2026-10-18/uiux-b-243/komsu-e2e/SONUC.txt ↔ docs/kanit/2026-10-18/uiux-b-243/komsu-e2e/sonuc.txt
+        docs/kanit/2026-10-18/uiux-b-243/son-9ccf168/SONUC.txt ↔ docs/kanit/2026-10-18/uiux-b-243/son-9ccf168/sonuc.txt
+        docs/kanit/2026-10-22/244-e67/mutasyon-mm8/OZET.json ↔ docs/kanit/2026-10-22/244-e67/mutasyon-mm8/ozet.json
+        docs/kanit/2026-10-22/244-e67/mutasyon/M1.log ↔ docs/kanit/2026-10-22/244-e67/mutasyon/m1.log
+        docs/kanit/2026-10-22/244-e67/mutasyon/M10.log ↔ docs/kanit/2026-10-22/244-e67/mutasyon/m10.log
+        docs/kanit/2026-10-22/244-e67/mutasyon/M2.log ↔ docs/kanit/2026-10-22/244-e67/mutasyon/m2.log
+        docs/kanit/2026-10-22/244-e67/mutasyon/M3.log ↔ docs/kanit/2026-10-22/244-e67/mutasyon/m3.log
+        docs/kanit/2026-10-22/244-e67/mutasyon/M4.log ↔ docs/kanit/2026-10-22/244-e67/mutasyon/m4.log
+        docs/kanit/2026-10-22/244-e67/mutasyon/M5.log ↔ docs/kanit/2026-10-22/244-e67/mutasyon/m5.log
+        docs/kanit/2026-10-22/244-e67/mutasyon/M6.log ↔ docs/kanit/2026-10-22/244-e67/mutasyon/m6.log
+        docs/kanit/2026-10-22/244-e67/mutasyon/M7.log ↔ docs/kanit/2026-10-22/244-e67/mutasyon/m7.log
+        docs/kanit/2026-10-22/244-e67/mutasyon/M8.log ↔ docs/kanit/2026-10-22/244-e67/mutasyon/m8.log
+        docs/kanit/2026-10-22/244-e67/mutasyon/M9.log ↔ docs/kanit/2026-10-22/244-e67/mutasyon/m9.log
+        docs/kanit/2026-10-22/244-e67/mutasyon/OZET.json ↔ docs/kanit/2026-10-22/244-e67/mutasyon/ozet.json
+        docs/kanit/2026-10-22/244-f1-rapor/kahin/OZET.txt ↔ docs/kanit/2026-10-22/244-f1-rapor/kahin/ozet.txt
+        docs/kanit/2026-10-22/244-m30/esc-gunluk/OZET.txt ↔ docs/kanit/2026-10-22/244-m30/esc-gunluk/ozet.txt
+        docs/kanit/2026-10-22/244-u1/NASIL-BOZULUR.md ↔ docs/kanit/2026-10-22/244-u1/nasil-bozulur.md
+        docs/kanit/2026-10-23/244-efatura-iptal/mutasyon/OZET.json ↔ docs/kanit/2026-10-23/244-efatura-iptal/mutasyon/ozet.json
+        docs/kanit/2026-10-24/245-dar/BULGULAR.md ↔ docs/kanit/2026-10-24/245-dar/bulgular.md
+        docs/kanit/2026-10-24/245-dar2/BULGULAR.md ↔ docs/kanit/2026-10-24/245-dar2/bulgular.md
+        docs/kanit/2026-10-24/245-kapi-uyari/NASIL-BOZULUR.md ↔ docs/kanit/2026-10-24/245-kapi-uyari/nasil-bozulur.md
+        docs/kanit/2026-11-03/b3/mutasyon-M1.json ↔ docs/kanit/2026-11-03/b3/mutasyon-m1.json
+        docs/kanit/2026-11-03/b3/mutasyon-M1.log ↔ docs/kanit/2026-11-03/b3/mutasyon-m1.log
+        docs/kanit/2026-11-03/b3/mutasyon-M2.json ↔ docs/kanit/2026-11-03/b3/mutasyon-m2.json
+        docs/kanit/2026-11-03/b3/mutasyon-M2.log ↔ docs/kanit/2026-11-03/b3/mutasyon-m2.log
+        docs/kanit/2026-11-03/b3/mutasyon-M3.json ↔ docs/kanit/2026-11-03/b3/mutasyon-m3.json
+        docs/kanit/2026-11-03/b3/mutasyon-M3.log ↔ docs/kanit/2026-11-03/b3/mutasyon-m3.log
+        docs/kanit/2026-11-03/b3/mutasyon-M4.json ↔ docs/kanit/2026-11-03/b3/mutasyon-m4.json
+        docs/kanit/2026-11-03/b3/mutasyon-M4.log ↔ docs/kanit/2026-11-03/b3/mutasyon-m4.log
+        docs/kanit/2026-11-03/b3/mutasyon-M5.json ↔ docs/kanit/2026-11-03/b3/mutasyon-m5.json
+        docs/kanit/2026-11-03/b3/mutasyon-M5.log ↔ docs/kanit/2026-11-03/b3/mutasyon-m5.log
+        docs/kanit/2026-11-03/p1-tur2/yeni-kart-iade-musteri-249-Istanbul.json ↔ docs/kanit/2026-11-03/p1-tur2/yeni-kart-iade-musteri-249-istanbul.json
+        docs/kanit/2026-11-03/p1-tur2/yeni-kart-iade-musteri-249-Istanbul.log ↔ docs/kanit/2026-11-03/p1-tur2/yeni-kart-iade-musteri-249-istanbul.log
+        docs/kanit/2026-11-19/t3c7a-ana/surucu3/kos-UTC.out ↔ docs/kanit/2026-11-19/t3c7a-ana/surucu3/kos-utc.out
+        docs/kanit/2026-11-21/ana-e2e-c7b/ADIMLAR.txt ↔ docs/kanit/2026-11-21/ana-e2e-c7b/adimlar.txt
+        docs/kanit/2026-11-21/ana-kc24/program-UTC.out ↔ docs/kanit/2026-11-21/ana-kc24/program-utc.out
+        docs/kanit/2026-11-21/izt-kos/eski-UTC.out ↔ docs/kanit/2026-11-21/izt-kos/eski-utc.out
+        docs/kanit/2026-11-21/izt-kos/yeni-UTC.out ↔ docs/kanit/2026-11-21/izt-kos/yeni-utc.out
+        docs/kanit/2026-11-26/kahin-cari29-kanit/YAPIM-ASAMASI-yeniden-uretilen-utc.json ↔ docs/kanit/2026-11-26/kahin-cari29-kanit/yapim-asamasi-yeniden-uretilen-utc.json
+        docs/kanit/2026-11-27/ana-dkm1/OZET.txt ↔ docs/kanit/2026-11-27/ana-dkm1/ozet.txt
+        docs/kanit/2026-11-27/ana-kc30/OZET.txt ↔ docs/kanit/2026-11-27/ana-kc30/ozet.txt
+        docs/kanit/2026-11-27/ana-kd/OZET.txt ↔ docs/kanit/2026-11-27/ana-kd/ozet.txt
+        docs/kanit/2026-11-27/ana-sinama1/OZET.txt ↔ docs/kanit/2026-11-27/ana-sinama1/ozet.txt
+        docs/kanit/2026-11-27/ana-wkrk/OZET.txt ↔ docs/kanit/2026-11-27/ana-wkrk/ozet.txt
+        docs/kanit/2026-11-27/m1k4-ham/mutant-UTC.out ↔ docs/kanit/2026-11-27/m1k4-ham/mutant-utc.out
+        docs/kanit/2026-11-27/m2-onceki-kosu/m2-kahin-cari-UTC.json ↔ docs/kanit/2026-11-27/m2-onceki-kosu/m2-kahin-cari-utc.json
+        docs/kanit/2026-11-27/m2-onceki-kosu/m2-kahin-cari-UTC.log ↔ docs/kanit/2026-11-27/m2-onceki-kosu/m2-kahin-cari-utc.log
+        docs/kanit/2026-11-28/m1k5-ham/yeni-UTC.log ↔ docs/kanit/2026-11-28/m1k5-ham/yeni-utc.log
+        docs/kanit/2026-12-02/ana-dv/mutasyon/d4b1-M5/mutant-UTC.json ↔ docs/kanit/2026-12-02/ana-dv/mutasyon/d4b1-M5/mutant-utc.json
+        docs/kanit/2026-12-02/ana-dv/mutasyon/d4b1/mutant-UTC.json ↔ docs/kanit/2026-12-02/ana-dv/mutasyon/d4b1/mutant-utc.json
+        docs/kanit/2026-12-02/d4b1-mutant-UTC/mutant-UTC.json ↔ docs/kanit/2026-12-02/d4b1-mutant-UTC/mutant-utc.json
+        docs/kanit/2026-12-02/d4b1-mutant2-UTC/mutant-UTC.json ↔ docs/kanit/2026-12-02/d4b1-mutant2-UTC/mutant-utc.json
+        docs/kanit/2026-12-03/d4a5d-mutasyon/mutasyon-UTC.json ↔ docs/kanit/2026-12-03/d4a5d-mutasyon/mutasyon-utc.json
+        docs/kanit/2026-12-03/d4a5d-mutasyon/mutasyon-UTC.txt ↔ docs/kanit/2026-12-03/d4a5d-mutasyon/mutasyon-utc.txt
+        docs/kanit/2026-12-03/d4a6-kahin/KARSILASTIRMA.txt ↔ docs/kanit/2026-12-03/d4a6-kahin/karsilastirma.txt
+        + actual - expected
+        
+        + [
+        +   'docs/kanit/2026-10-11/hiz-inceleme-duzeltme/KOMUTLAR.txt ↔ docs/kanit/2026-10-11/hiz-inceleme-duzeltme/komutlar.txt',
+        +   'docs/kanit/2026-10-17/cekirdek-243-ara/OZET.txt ↔ docs/kanit/2026-10-17/cekirdek-243-ara/ozet.txt',
+        +   'docs/kanit/2026-10-18/cekirdek-243/son-e2e-f4b0782-yarim/OZET.txt ↔ docs/kanit/2026-10-18/cekirdek-243/son-e2e-f4b0782-yarim/ozet.txt',
+        +   'docs/kanit/2026-10-18/duzeltme2-243/OZET.txt ↔ docs/kanit/2026-10-18/duzeltme2-243/ozet.txt',
+        +   'docs/kanit/2026-10-18/duzeltme2-243/ek-ab/OZET.txt ↔ docs/kanit/2026-10-18/duzeltme2-243/ek-ab/ozet.txt',
+        +   'docs/kanit/2026-10-18/duzeltme2-243/ek/OZET.txt ↔ docs/kanit/2026-10-18/duzeltme2-243/ek/ozet.txt',
+        +   'docs/kanit/2026-10-18/duzeltme2-243/ek/mutasyon2/OZET.txt ↔ docs/kanit/2026-10-18/duzeltme2-243/ek/mutasyon2/ozet.txt',
+        +   'docs/kanit/2026-10-18/duzeltme2-243/mutasyon/OZET.txt ↔ docs/kanit/2026-10-18/duzeltme2-243/mutasyon/ozet.txt',
+        +   'docs/kanit/2026-10-18/uiux-b-243/komsu-e2e/SONUC.txt ↔ docs/kanit/2026-10-18/uiux-b-243/komsu-e2e/sonuc.txt',
+        +   'docs/kanit/2026-10-18/uiux-b-243/son-9ccf168/SONUC.txt ↔ docs/kanit/2026-10-18/uiux-b-243/son-9ccf168/sonuc.txt',
+        +   'docs/kanit/2026-10-22/244-e67/mutasyon-mm8/OZET.json ↔ docs/kanit/2026-10-22/244-e67/mutasyon-mm8/ozet.json',
+        +   'docs/kanit/2026-10-22/244-e67/mutasyon/M1.log ↔ docs/kanit/2026-10-22/244-e67/mutasyon/m1.log',
+        +   'docs/kanit/2026-10-22/244-e67/mutasyon/M10.log ↔ docs/kanit/2026-10-22/244-e67/mutasyon/m10.log',
+        +   'docs/kanit/2026-10-22/244-e67/mutasyon/M2.log ↔ docs/kanit/2026-10-22/244-e67/mutasyon/m2.log',
+        +   'docs/kanit/2026-10-22/244-e67/mutasyon/M3.log ↔ docs/kanit/2026-10-22/244-e67/mutasyon/m3.log',
+        +   'docs/kanit/2026-10-22/244-e67/mutasyon/M4.log ↔ docs/kanit/2026-10-22/244-e67/mutasyon/m4.log',
+        +   'docs/kanit/2026-10-22/244-e67/mutasyon/M5.log ↔ docs/kanit/2026-10-22/244-e67/mutasyon/m5.log',
+        +   'docs/kanit/2026-10-22/244-e67/mutasyon/M6.log ↔ docs/kanit/2026-10-22/244-e67/mutasyon/m6.log',
+        +   'docs/kanit/2026-10-22/244-e67/mutasyon/M7.log ↔ docs/kanit/2026-10-22/244-e67/mutasyon/m7.log',
+        +   'docs/kanit/2026-10-22/244-e67/mutasyon/M8.log ↔ docs/kanit/2026-10-22/244-e67/mutasyon/m8.log',
+        +   'docs/kanit/2026-10-22/244-e67/mutasyon/M9.log ↔ docs/kanit/2026-10-22/244-e67/mutasyon/m9.log',
+        +   'docs/kanit/2026-10-22/244-e67/mutasyon/OZET.json ↔ docs/kanit/2026-10-22/244-e67/mutasyon/ozet.json',
+        +   'docs/kanit/2026-10-22/244-f1-rapor/kahin/OZET.txt ↔ docs/kanit/2026-10-22/244-f1-rapor/kahin/ozet.txt',
+        +   'docs/kanit/2026-10-22/244-m30/esc-gunluk/OZET.txt ↔ docs/kanit/2026-10-22/244-m30/esc-gunluk/ozet.txt',
+        +   'docs/kanit/2026-10-22/244-u1/NASIL-BOZULUR.md ↔ docs/kanit/2026-10-22/244-u1/nasil-bozulur.md',
+        +   'docs/kanit/2026-10-23/244-efatura-iptal/mutasyon/OZET.json ↔ docs/kanit/2026-10-23/244-efatura-iptal/mutasyon/ozet.json',
+        +   'docs/kanit/2026-10-24/245-dar/BULGULAR.md ↔ docs/kanit/2026-10-24/245-dar/bulgular.md',
+        +   'docs/kanit/2026-10-24/245-dar2/BULGULAR.md ↔ docs/kanit/2026-10-24/245-dar2/bulgular.md',
+        +   'docs/kanit/2026-10-24/245-kapi-uyari/NASIL-BOZULUR.md ↔ docs/kanit/2026-10-24/245-kapi-uyari/nasil-bozulur.md',
+        +   'docs/kanit/2026-11-03/b3/mutasyon-M1.json ↔ docs/kanit/2026-11-03/b3/mutasyon-m1.json',
+        +   'docs/kanit/2026-11-03/b3/mutasyon-M1.log ↔ docs/kanit/2026-11-03/b3/mutasyon-m1.log',
+        +   'docs/kanit/2026-11-03/b3/mutasyon-M2.json ↔ docs/kanit/2026-11-03/b3/mutasyon-m2.json',
+        +   'docs/kanit/2026-11-03/b3/mutasyon-M2.log ↔ docs/kanit/2026-11-03/b3/mutasyon-m2.log',
+        +   'docs/kanit/2026-11-03/b3/mutasyon-M3.json ↔ docs/kanit/2026-11-03/b3/mutasyon-m3.json',
+        +   'docs/kanit/2026-11-03/b3/mutasyon-M3.log ↔ docs/kanit/2026-11-03/b3/mutasyon-m3.log',
+        +   'docs/kanit/2026-11-03/b3/mutasyon-M4.json ↔ docs/kanit/2026-11-03/b3/mutasyon-m4.json',
+        +   'docs/kanit/2026-11-03/b3/mutasyon-M4.log ↔ docs/kanit/2026-11-03/b3/mutasyon-m4.log',
+        +   'docs/kanit/2026-11-03/b3/mutasyon-M5.json ↔ docs/kanit/2026-11-03/b3/mutasyon-m5.json',
+        +   'docs/kanit/2026-11-03/b3/mutasyon-M5.log ↔ docs/kanit/2026-11-03/b3/mutasyon-m5.log',
+        +   'docs/kanit/2026-11-03/p1-tur2/yeni-kart-iade-musteri-249-Istanbul.json ↔ docs/kanit/2026-11-03/p1-tur2/yeni-kart-iade-musteri-249-istanbul.json',
+        +   'docs/kanit/2026-11-03/p1-tur2/yeni-kart-iade-musteri-249-Istanbul.log ↔ docs/kanit/2026-11-03/p1-tur2/yeni-kart-iade-musteri-249-istanbul.log',
+        +   'docs/kanit/2026-11-19/t3c7a-ana/surucu3/kos-UTC.out ↔ docs/kanit/2026-11-19/t3c7a-ana/surucu3/kos-utc.out',
+        +   'docs/kanit/2026-11-21/ana-e2e-c7b/ADIMLAR.txt ↔ docs/kanit/2026-11-21/ana-e2e-c7b/adimlar.txt',
+        +   'docs/kanit/2026-11-21/ana-kc24/program-UTC.out ↔ docs/kanit/2026-11-21/ana-kc24/program-utc.out',
+        +   'docs/kanit/2026-11-21/izt-kos/eski-UTC.out ↔ docs/kanit/2026-11-21/izt-kos/eski-utc.out',
+        +   'docs/kanit/2026-11-21/izt-kos/yeni-UTC.out ↔ docs/kanit/2026-11-21/izt-kos/yeni-utc.out',
+        +   'docs/kanit/2026-11-26/kahin-cari29-kanit/YAPIM-ASAMASI-yeniden-uretilen-utc.json ↔ docs/kanit/2026-11-26/kahin-cari29-kanit/yapim-asamasi-yeniden-uretilen-utc.json',
+        +   'docs/kanit/2026-11-27/ana-dkm1/OZET.txt ↔ docs/kanit/2026-11-27/ana-dkm1/ozet.txt',
+        +   'docs/kanit/2026-11-27/ana-kc30/OZET.txt ↔ docs/kanit/2026-11-27/ana-kc30/ozet.txt',
+        +   'docs/kanit/2026-11-27/ana-kd/OZET.txt ↔ docs/kanit/2026-11-27/ana-kd/ozet.txt',
+        +   'docs/kanit/2026-11-27/ana-sinama1/OZET.txt ↔ docs/kanit/2026-11-27/ana-sinama1/ozet.txt',
+        +   'docs/kanit/2026-11-27/ana-wkrk/OZET.txt ↔ docs/kanit/2026-11-27/ana-wkrk/ozet.txt',
+        +   'docs/kanit/2026-11-27/m1k4-ham/mutant-UTC.out ↔ docs/kanit/2026-11-27/m1k4-ham/mutant-utc.out',
+        +   'docs/kanit/2026-11-27/m2-onceki-kosu/m2-kahin-cari-UTC.json ↔ docs/kanit/2026-11-27/m2-onceki-kosu/m2-kahin-cari-utc.json',
+        +   'docs/kanit/2026-11-27/m2-onceki-kosu/m2-kahin-cari-UTC.log ↔ docs/kanit/2026-11-27/m2-onceki-kosu/m2-kahin-cari-utc.log',
+        +   'docs/kanit/2026-11-28/m1k5-ham/yeni-UTC.log ↔ docs/kanit/2026-11-28/m1k5-ham/yeni-utc.log',
+        +   'docs/kanit/2026-12-02/ana-dv/mutasyon/d4b1-M5/mutant-UTC.json ↔ docs/kanit/2026-12-02/ana-dv/mutasyon/d4b1-M5/mutant-utc.json',
+        +   'docs/kanit/2026-12-02/ana-dv/mutasyon/d4b1/mutant-UTC.json ↔ docs/kanit/2026-12-02/ana-dv/mutasyon/d4b1/mutant-utc.json',
+        +   'docs/kanit/2026-12-02/d4b1-mutant-UTC/mutant-UTC.json ↔ docs/kanit/2026-12-02/d4b1-mutant-UTC/mutant-utc.json',
+        +   'docs/kanit/2026-12-02/d4b1-mutant2-UTC/mutant-UTC.json ↔ docs/kanit/2026-12-02/d4b1-mutant2-UTC/mutant-utc.json',
+        +   'docs/kanit/2026-12-03/d4a5d-mutasyon/mutasyon-UTC.json ↔ docs/kanit/2026-12-03/d4a5d-mutasyon/mutasyon-utc.json',
+        +   'docs/kanit/2026-12-03/d4a5d-mutasyon/mutasyon-UTC.txt ↔ docs/kanit/2026-12-03/d4a5d-mutasyon/mutasyon-utc.txt',
+        +   'docs/kanit/2026-12-03/d4a6-kahin/KARSILASTIRMA.txt ↔ docs/kanit/2026-12-03/d4a6-kahin/karsilastirma.txt'
+        + ]
+        - []
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+        0: 'docs/kanit/2026-10-11/hiz-inceleme-duzeltme/KOMUTLAR.txt ↔ docs/kanit/2026-10-11/hiz-inceleme-duzeltme/komutlar.txt'
+        1: 'docs/kanit/2026-10-17/cekirdek-243-ara/OZET.txt ↔ docs/kanit/2026-10-17/cekirdek-243-ara/ozet.txt'
+        2: 'docs/kanit/2026-10-18/cekirdek-243/son-e2e-f4b0782-yarim/OZET.txt ↔ docs/kanit/2026-10-18/cekirdek-243/son-e2e-f4b0782-yarim/ozet.txt'
+        3: 'docs/kanit/2026-10-18/duzeltme2-243/OZET.txt ↔ docs/kanit/2026-10-18/duzeltme2-243/ozet.txt'
+        4: 'docs/kanit/2026-10-18/duzeltme2-243/ek-ab/OZET.txt ↔ docs/kanit/2026-10-18/duzeltme2-243/ek-ab/ozet.txt'
+        5: 'docs/kanit/2026-10-18/duzeltme2-243/ek/OZET.txt ↔ docs/kanit/2026-10-18/duzeltme2-243/ek/ozet.txt'
+        6: 'docs/kanit/2026-10-18/duzeltme2-243/ek/mutasyon2/OZET.txt ↔ docs/kanit/2026-10-18/duzeltme2-243/ek/mutasyon2/ozet.txt'
+        7: 'docs/kanit/2026-10-18/duzeltme2-243/mutasyon/OZET.txt ↔ docs/kanit/2026-10-18/duzeltme2-243/mutasyon/ozet.txt'
+        8: 'docs/kanit/2026-10-18/uiux-b-243/komsu-e2e/SONUC.txt ↔ docs/kanit/2026-10-18/uiux-b-243/komsu-e2e/sonuc.txt'
+        9: 'docs/kanit/2026-10-18/uiux-b-243/son-9ccf168/SONUC.txt ↔ docs/kanit/2026-10-18/uiux-b-243/son-9ccf168/sonuc.txt'
+        10: 'docs/kanit/2026-10-22/244-e67/mutasyon-mm8/OZET.json ↔ docs/kanit/2026-10-22/244-e67/mutasyon-mm8/ozet.json'
+        11: 'docs/kanit/2026-10-22/244-e67/mutasyon/M1.log ↔ docs/kanit/2026-10-22/244-e67/mutasyon/m1.log'
+        12: 'docs/kanit/2026-10-22/244-e67/mutasyon/M10.log ↔ docs/kanit/2026-10-22/244-e67/mutasyon/m10.log'
+        13: 'docs/kanit/2026-10-22/244-e67/mutasyon/M2.log ↔ docs/kanit/2026-10-22/244-e67/mutasyon/m2.log'
+        14: 'docs/kanit/2026-10-22/244-e67/mutasyon/M3.log ↔ docs/kanit/2026-10-22/244-e67/mutasyon/m3.log'
+        15: 'docs/kanit/2026-10-22/244-e67/mutasyon/M4.log ↔ docs/kanit/2026-10-22/244-e67/mutasyon/m4.log'
+        16: 'docs/kanit/2026-10-22/244-e67/mutasyon/M5.log ↔ docs/kanit/2026-10-22/244-e67/mutasyon/m5.log'
+        17: 'docs/kanit/2026-10-22/244-e67/mutasyon/M6.log ↔ docs/kanit/2026-10-22/244-e67/mutasyon/m6.log'
+        18: 'docs/kanit/2026-10-22/244-e67/mutasyon/M7.log ↔ docs/kanit/2026-10-22/244-e67/mutasyon/m7.log'
+        19: 'docs/kanit/2026-10-22/244-e67/mutasyon/M8.log ↔ docs/kanit/2026-10-22/244-e67/mutasyon/m8.log'
+        20: 'docs/kanit/2026-10-22/244-e67/mutasyon/M9.log ↔ docs/kanit/2026-10-22/244-e67/mutasyon/m9.log'
+        21: 'docs/kanit/2026-10-22/244-e67/mutasyon/OZET.json ↔ docs/kanit/2026-10-22/244-e67/mutasyon/ozet.json'
+        22: 'docs/kanit/2026-10-22/244-f1-rapor/kahin/OZET.txt ↔ docs/kanit/2026-10-22/244-f1-rapor/kahin/ozet.txt'
+        23: 'docs/kanit/2026-10-22/244-m30/esc-gunluk/OZET.txt ↔ docs/kanit/2026-10-22/244-m30/esc-gunluk/ozet.txt'
+        24: 'docs/kanit/2026-10-22/244-u1/NASIL-BOZULUR.md ↔ docs/kanit/2026-10-22/244-u1/nasil-bozulur.md'
+        25: 'docs/kanit/2026-10-23/244-efatura-iptal/mutasyon/OZET.json ↔ docs/kanit/2026-10-23/244-efatura-iptal/mutasyon/ozet.json'
+        26: 'docs/kanit/2026-10-24/245-dar/BULGULAR.md ↔ docs/kanit/2026-10-24/245-dar/bulgular.md'
+        27: 'docs/kanit/2026-10-24/245-dar2/BULGULAR.md ↔ docs/kanit/2026-10-24/245-dar2/bulgular.md'
+        28: 'docs/kanit/2026-10-24/245-kapi-uyari/NASIL-BOZULUR.md ↔ docs/kanit/2026-10-24/245-kapi-uyari/nasil-bozulur.md'
+        29: 'docs/kanit/2026-11-03/b3/mutasyon-M1.json ↔ docs/kanit/2026-11-03/b3/mutasyon-m1.json'
+        30: 'docs/kanit/2026-11-03/b3/mutasyon-M1.log ↔ docs/kanit/2026-11-03/b3/mutasyon-m1.log'
+        31: 'docs/kanit/2026-11-03/b3/mutasyon-M2.json ↔ docs/kanit/2026-11-03/b3/mutasyon-m2.json'
+        32: 'docs/kanit/2026-11-03/b3/mutasyon-M2.log ↔ docs/kanit/2026-11-03/b3/mutasyon-m2.log'
+        33: 'docs/kanit/2026-11-03/b3/mutasyon-M3.json ↔ docs/kanit/2026-11-03/b3/mutasyon-m3.json'
+        34: 'docs/kanit/2026-11-03/b3/mutasyon-M3.log ↔ docs/kanit/2026-11-03/b3/mutasyon-m3.log'
+        35: 'docs/kanit/2026-11-03/b3/mutasyon-M4.json ↔ docs/kanit/2026-11-03/b3/mutasyon-m4.json'
+        36: 'docs/kanit/2026-11-03/b3/mutasyon-M4.log ↔ docs/kanit/2026-11-03/b3/mutasyon-m4.log'
+        37: 'docs/kanit/2026-11-03/b3/mutasyon-M5.json ↔ docs/kanit/2026-11-03/b3/mutasyon-m5.json'
+        38: 'docs/kanit/2026-11-03/b3/mutasyon-M5.log ↔ docs/kanit/2026-11-03/b3/mutasyon-m5.log'
+        39: 'docs/kanit/2026-11-03/p1-tur2/yeni-kart-iade-musteri-249-Istanbul.json ↔ docs/kanit/2026-11-03/p1-tur2/yeni-kart-iade-musteri-249-istanbul.json'
+        40: 'docs/kanit/2026-11-03/p1-tur2/yeni-kart-iade-musteri-249-Istanbul.log ↔ docs/kanit/2026-11-03/p1-tur2/yeni-kart-iade-musteri-249-istanbul.log'
+        41: 'docs/kanit/2026-11-19/t3c7a-ana/surucu3/kos-UTC.out ↔ docs/kanit/2026-11-19/t3c7a-ana/surucu3/kos-utc.out'
+        42: 'docs/kanit/2026-11-21/ana-e2e-c7b/ADIMLAR.txt ↔ docs/kanit/2026-11-21/ana-e2e-c7b/adimlar.txt'
+        43: 'docs/kanit/2026-11-21/ana-kc24/program-UTC.out ↔ docs/kanit/2026-11-21/ana-kc24/program-utc.out'
+        44: 'docs/kanit/2026-11-21/izt-kos/eski-UTC.out ↔ docs/kanit/2026-11-21/izt-kos/eski-utc.out'
+        45: 'docs/kanit/2026-11-21/izt-kos/yeni-UTC.out ↔ docs/kanit/2026-11-21/izt-kos/yeni-utc.out'
+        46: 'docs/kanit/2026-11-26/kahin-cari29-kanit/YAPIM-ASAMASI-yeniden-uretilen-utc.json ↔ docs/kanit/2026-11-26/kahin-cari29-kanit/yapim-asamasi-yeniden-uretilen-utc.json'
+        47: 'docs/kanit/2026-11-27/ana-dkm1/OZET.txt ↔ docs/kanit/2026-11-27/ana-dkm1/ozet.txt'
+        48: 'docs/kanit/2026-11-27/ana-kc30/OZET.txt ↔ docs/kanit/2026-11-27/ana-kc30/ozet.txt'
+        49: 'docs/kanit/2026-11-27/ana-kd/OZET.txt ↔ docs/kanit/2026-11-27/ana-kd/ozet.txt'
+        50: 'docs/kanit/2026-11-27/ana-sinama1/OZET.txt ↔ docs/kanit/2026-11-27/ana-sinama1/ozet.txt'
+        51: 'docs/kanit/2026-11-27/ana-wkrk/OZET.txt ↔ docs/kanit/2026-11-27/ana-wkrk/ozet.txt'
+        52: 'docs/kanit/2026-11-27/m1k4-ham/mutant-UTC.out ↔ docs/kanit/2026-11-27/m1k4-ham/mutant-utc.out'
+        53: 'docs/kanit/2026-11-27/m2-onceki-kosu/m2-kahin-cari-UTC.json ↔ docs/kanit/2026-11-27/m2-onceki-kosu/m2-kahin-cari-utc.json'
+        54: 'docs/kanit/2026-11-27/m2-onceki-kosu/m2-kahin-cari-UTC.log ↔ docs/kanit/2026-11-27/m2-onceki-kosu/m2-kahin-cari-utc.log'
+        55: 'docs/kanit/2026-11-28/m1k5-ham/yeni-UTC.log ↔ docs/kanit/2026-11-28/m1k5-ham/yeni-utc.log'
+        56: 'docs/kanit/2026-12-02/ana-dv/mutasyon/d4b1-M5/mutant-UTC.json ↔ docs/kanit/2026-12-02/ana-dv/mutasyon/d4b1-M5/mutant-utc.json'
+        57: 'docs/kanit/2026-12-02/ana-dv/mutasyon/d4b1/mutant-UTC.json ↔ docs/kanit/2026-12-02/ana-dv/mutasyon/d4b1/mutant-utc.json'
+        58: 'docs/kanit/2026-12-02/d4b1-mutant-UTC/mutant-UTC.json ↔ docs/kanit/2026-12-02/d4b1-mutant-UTC/mutant-utc.json'
+        59: 'docs/kanit/2026-12-02/d4b1-mutant2-UTC/mutant-UTC.json ↔ docs/kanit/2026-12-02/d4b1-mutant2-UTC/mutant-utc.json'
+        60: 'docs/kanit/2026-12-03/d4a5d-mutasyon/mutasyon-UTC.json ↔ docs/kanit/2026-12-03/d4a5d-mutasyon/mutasyon-utc.json'
+        61: 'docs/kanit/2026-12-03/d4a5d-mutasyon/mutasyon-UTC.txt ↔ docs/kanit/2026-12-03/d4a5d-mutasyon/mutasyon-utc.txt'
+        62: 'docs/kanit/2026-12-03/d4a6-kahin/KARSILASTIRMA.txt ↔ docs/kanit/2026-12-03/d4a6-kahin/karsilastirma.txt'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a11-mut/test/platform-tasinabilirlik.test.mjs:147:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 3 - platform taşınabilirliği: aynı klasörde yalnız harf büyüklüğüyle ayrışan iki ad yok (ders 33)
+  ---
+  duration_ms: 111.07893
+  type: 'suite'
+  location: '/dev/shm/d4a11-mut/test/platform-tasinabilirlik.test.mjs:135:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..3
+# tests 8
+# suites 3
+# pass 6
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1385.642785

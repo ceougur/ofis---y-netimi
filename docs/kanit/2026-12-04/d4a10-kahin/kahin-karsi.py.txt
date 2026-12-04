@@ -1,0 +1,22 @@
+import sys, collections
+def farks(p):
+    L = open(p, encoding='utf-8').read().split('\n')
+    i = [k for k, l in enumerate(L) if l.startswith('FARKLAR (')][0]
+    out = []
+    for l in L[i + 1:]:
+        if not l.startswith('  '):
+            break
+        out.append(l.strip())
+    son = [l for l in L if l.startswith('[kanit] ') and ': ' in l and 'çıkış' in l][-1]
+    return L[i], out, son
+ha, a, ta = farks(sys.argv[1]); hb, b, tb = farks(sys.argv[2])
+print('D4a TUR 10 — kâhin sürücüsü (UTC) taban ↔ yeni FARKLAR listesi karşılaştırması')
+print('TABAN: D4a TUR 9 koşusu scratchpad/d4a9/kahin/kahin-surucu-yeni-UTC.out (server/ ve test/bagimsiz/ t252-d4a10-taban e8d6fbd84 ile AYNI — git diff --stat boş, 04.12 okundu)')
+print('  ', ha, '·', ta)
+print('YENİ: bu tur (d4a10-kahin/kahin-surucu-yeni-UTC.out)')
+print('  ', hb, '·', tb)
+ca = collections.Counter(a); cb = collections.Counter(b)
+print('YALNIZ TABANDA OLAN FARKLAR (yeni kodda kapandı):', sum((ca - cb).values()))
+for x in (ca - cb).elements(): print('  ', x)
+print('YALNIZ YENİDE OLAN FARKLAR (gerileme):', sum((cb - ca).values()))
+for x in (cb - ca).elements(): print('  ', x)

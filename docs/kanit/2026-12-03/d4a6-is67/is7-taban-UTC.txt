@@ -1,0 +1,69 @@
+(node:4656) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:4656) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ D4a TUR 5 — İş 3 / 4: evrağın fatura bağı ve K'de bankada tahsildeki evrak yeni yılda
+  ✔ ön koşul (devirsiz): evrak kilitleri (faturalı evrak silinemez); Mutabakat yeşil (56.706168ms)
+  ✔ kuru koşunun bütün değişmezleri yeşil (tabanda: mutabakat-yeni-yil — invoice:cheque, cheque:collections) (0.218329ms)
+  ✔ takas başlatılır ve ölçüm kancası OLMADAN biter (0.110465ms)
+  ✔ İş 3: açık faturanın evrağı devir kalemine, kapanmış faturanınki '' + arşiv başvurusu (künye: yıl, fatura no) (4.956941ms)
+  ✔ İş 3: evrak kartı — faturaya bağlı kilit AYNEN (Sil yok, ana alanlar kapalı), 'Arşiv 2026 · Fatura No …', kilidin nedeni açık Türkçe; Sil / tutar değişikliği 409 açık cümle (34.701133ms)
+  ✔ İş 4: K'de bankada tahsildeki evrağın verilme kaydı K+1'e, başlığı devir izli 'Bankaya Tahsile Ver'; tutar aynı (2.630384ms)
+  ✖ devirli = devirsiz (devirden hemen sonra): 101 / 101.01 / 101.02 / 102 / 120, carinin kartı, evrak durumları; Mutabakat yeşil (71.02946ms)
+  ✔ Ocak'ta P Tahsil Edildi (bankaya), R Bankadan Geri Al: iki dosyada aynı sayılar; Mutabakat yeşil (292.898731ms)
+✖ D4a TUR 5 — İş 3 / 4: evrağın fatura bağı ve K'de bankada tahsildeki evrak yeni yılda (3821.623947ms)
+ℹ tests 8
+ℹ suites 1
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4276.537881
+
+✖ failing tests:
+
+test at test/devir-d4a5-evrak.test.mjs:156:3
+✖ devirli = devirsiz (devirden hemen sonra): 101 / 101.01 / 101.02 / 102 / 120, carinin kartı, evrak durumları; Mutabakat yeşil (71.02946ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    {
+      'M-1': {
+        amount: 600,
+        canDelete: false,
+        canEditCore: false,
+  ...
+        deposited: true,
+  +     givenDate: '2027-01-01',
+  -     givenDate: '2026-12-15',
+        status: 'portfolio',
+  +     statusLabel: 'Bankada Tahsilde · Ziraat Bankası · 01.01.2027'
+  -     statusLabel: 'Bankada Tahsilde · Ziraat Bankası · 15.12.2026'
+      },
+      'R-1': {
+        amount: 200,
+        canDelete: false,
+        canEditCore: false,
+        deposited: true,
+  +     givenDate: '2027-01-01',
+  -     givenDate: '2026-12-16',
+        status: 'portfolio',
+  +     statusLabel: 'Bankada Tahsilde · Ziraat Bankası · 01.01.2027'
+  -     statusLabel: 'Bankada Tahsilde · Ziraat Bankası · 16.12.2026'
+      }
+    }
+  
+      at TestContext.<anonymous> (file:///dev/shm/d4a6-eski/eski/test/devir-d4a5-evrak.test.mjs:164:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { 'M-1': { status: 'portfolio', statusLabel: 'Portföyde', deposited: false, amount: 600, canDelete: false, canEditCore: false, givenDate: '' }, 'N-1': { status: 'portfolio', statusLabel: 'Portföyde', deposited: false, amount: 500, canDelete: false, canEditCore: false, givenDate: '' }, 'P-1': { status: 'portfolio', statusLabel: 'Bankada Tahsilde · Ziraat Bankası · 01.01.2027', deposited: true, amount: 300, canDelete: false, canEditCore: false, givenDate: '2027-01-01' }, 'R-1': { status: 'portfolio', statusLabel: 'Bankada Tahsilde · Ziraat Bankası · 01.01.2027', deposited: true, amount: 200, canDelete: false, canEditCore: false, givenDate: '2027-01-01' } },
+    expected: { 'M-1': { status: 'portfolio', statusLabel: 'Portföyde', deposited: false, amount: 600, canDelete: false, canEditCore: false, givenDate: '' }, 'N-1': { status: 'portfolio', statusLabel: 'Portföyde', deposited: false, amount: 500, canDelete: false, canEditCore: false, givenDate: '' }, 'P-1': { status: 'portfolio', statusLabel: 'Bankada Tahsilde · Ziraat Bankası · 15.12.2026', deposited: true, amount: 300, canDelete: false, canEditCore: false, givenDate: '2026-12-15' }, 'R-1': { status: 'portfolio', statusLabel: 'Bankada Tahsilde · Ziraat Bankası · 16.12.2026', deposited: true, amount: 200, canDelete: false, canEditCore: false, givenDate: '2026-12-16' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+çıkış 1

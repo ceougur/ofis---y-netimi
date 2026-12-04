@@ -1,0 +1,45 @@
+#!/bin/bash
+# D4a TUR 8 — İş 2 koşu kuyruğu. Her adım ayrı yük kilidiyle (ölçüm araya girebilir); süre sınırı yalnız koşuya.
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-ab2eb449ad649730b
+E=/dev/shm/d4a8-eski/kod
+D=$S/d4a8
+mkdir -p $D/kanit $D/cikti
+export HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=$D/kanit
+kos() { # kos <ad> <tz> <dizin> <sn> <komut...>
+  local ad=$1 tz=$2 dir=$3 sn=$4; shift 4
+  ( cd "$dir" && TZ=$tz bash $S/yuk-kilit.sh timeout -k 5 "$sn" node "$W/tools/kanit.mjs" kos "$ad" -- "$@" ) > "$D/cikti/$ad.txt" 2>&1
+  echo "$ad çıkış $? $(date -u +%H:%M:%S)"
+}
+case "$1" in
+  kdv)
+    kos d4a8-kdv-yeni-UTC UTC "$W" 1500 node --test test/devir-d4a8-kdv-mahsup.test.mjs
+    kos d4a8-kdv-yeni-IST Europe/Istanbul "$W" 1500 node --test test/devir-d4a8-kdv-mahsup.test.mjs
+    cp "$W/test/devir-d4a8-kdv-mahsup.test.mjs" "$E/test/devir-d4a8-kdv-mahsup.test.mjs"
+    kos d4a8-kdv-eski-UTC UTC "$E" 1500 node --test test/devir-d4a8-kdv-mahsup.test.mjs
+    ;;
+  komsu)
+    cd "$W" || exit 1
+    mapfile -t L < <(ls test/devir-*.test.mjs | LC_ALL=C sort)
+    n=${#L[@]}; q=$(( (n + 3) / 4 ))
+    for p in 0 1 2 3; do
+      part=("${L[@]:$((p*q)):$q}")
+      [ ${#part[@]} -eq 0 ] && continue
+      printf '%s\n' "${part[@]}" > "$D/cikti/komsu-p$((p+1))-liste.txt"
+      kos d4a8-komsu-p$((p+1))-UTC UTC "$W" 1800 node --test "${part[@]}"
+    done
+    ;;
+  tekrar)
+    cd "$W" || exit 1
+    T=(test/devir-d4a8-kdv-mahsup.test.mjs test/devir-d3-ileti.test.mjs test/devir-d3-olgu.test.mjs test/devir-d3-ileti-tum.test.mjs test/kilit-bm-t5-3-251.test.mjs test/kilit2-devir-sonradan-kilit-251.test.mjs test/kilit2-ileti-adimlari-251.test.mjs)
+    kos d4a8-tekrar-UTC UTC "$W" 1500 node --test "${T[@]}"
+    kos d4a8-tekrar-IST Europe/Istanbul "$W" 1500 node --test "${T[@]}"
+    kos d4a8-kdv-eski-IST Europe/Istanbul "$E" 1500 node --test test/devir-d4a8-kdv-mahsup.test.mjs
+    ;;
+  pos)
+    for v in temel iade-ocak iki-pos sifir taksit kdv k-oncesi k-gunu; do
+      ( cd $D && TZ=UTC bash $S/yuk-kilit.sh timeout -k 5 900 node --disable-warning=ExperimentalWarning betik/uret8.mjs /dev/shm/d4a8-deney/kod pos-$v ) > $D/cikti/deney-pos-$v-UTC.txt 2>&1
+      echo "pos-$v çıkış $? $(date -u +%H:%M:%S)"
+    done
+    ;;
+esac

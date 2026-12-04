@@ -578,7 +578,6 @@
       const preview = await HOF.api(`/api/workspace/report-center/${encodeURIComponent(report.id)}?${queryString()}`);
       if (!center || ticket !== center.ticket) return;
       center.preview = preview;
-      center.failed = false;
       center.holdHeight = 0;
       renderMain({ background: quiet });
     } catch (error) {
@@ -586,10 +585,6 @@
       HOF.toastError(error);
       // Eski sonuç yeni süzgecin sonucu sanılmasın: yer tutucuda hata yazılır.
       center.preview = null;
-      // 2.5.2 BKT-3 (ORTA-1): yüklenemeyen ön izleme sonraki yenilemede (değişiklik olayı, ağ gelince eşitleme) yeniden denenir — önceden ön izleme boşaldığı için
-      // yenileme atlanıyor, ekran kullanıcı bir şeye tıklayana kadar hata yazısında kalıyordu. Yalnız ağ / sunucu hatası (durum 0 ya da 5xx); süzgeç reddi (4xx) her
-      // değişiklikte yeniden denenip hata bildirimi yinelenmesin.
-      center.failed = !(error?.status > 0 && error.status < 500);
       center.holdHeight = 0;
       renderMain();
       setBusy(false);
@@ -662,7 +657,7 @@
   // Para/stok/cari/taksit/çek değişince açık ön izleme yenilenir (işlem bu ekranda ya da başka bilgisayarda).
   // v2.0.22: başka bilgisayardaki değişikliklerde birleştirilerek (en sık 2 sn'de bir; HOF.refresher).
   HOF.whenReady(() => {
-    const previewSoon = HOF.refresher(() => (center?.host?.isConnected && (center.preview || center.failed) ? run({ quiet: true }) : null), { delay: 400, gap: 2000 });
+    const previewSoon = HOF.refresher(() => (center?.host?.isConnected && center.preview ? run({ quiet: true }) : null), { delay: 400, gap: 2000 });
     HOF.onLedger(["cash", "accounts", "plans", "stock", "cheques", "bank", "invoices"], detail => (detail?.local ? previewSoon.now() : previewSoon()), 400);
   });
   HOF.reportCenter = { open, mount };

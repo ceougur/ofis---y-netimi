@@ -50,10 +50,12 @@ const MUTANTS = [
   // (2.5.2 kilit tur 4b-1): adımlar artık yapısal planda (lockGuide plan; metin stepText'ten 1:1) — anlam AYNEN, yeri değişti.
   { ad: "M9 ret iletisinde 'Ters Kaydet' adımı düşsün", file: R, from: "        steps.push({ tur: \"ters\", fisler:", to: "        if (false) steps.push({ tur: \"ters\", fisler:", tests: KD },
   // M10 (tur 2): 'önce Ters Kaydet' adımı iki iletinin ortak işlevinde (reverseFirst) — anlam AYNEN.
-  { ad: "M10 devirin alt defter iletisinde 'önce Ters Kaydet' adımı düşsün", file: P, from: "  const reverseFirst = what => (activeVouchers.length\n", to: "  const reverseFirst = what => (false\n", tests: BM },
+  // M10 (2.5.2 D4a TUR 11 İş K): reverseFirst D4a TUR 7'den beri engelleyen fişleri süzüyor (lockTo) — anlam AYNEN (adım düşer).
+  { ad: "M10 devirin alt defter iletisinde 'önce Ters Kaydet' adımı düşsün", file: P, from: "    return blocking.length\n", to: "    return false\n", tests: BM },
   // ---- TUR 2 mutantları ----
   { ad: "N1 bağın kilidi yazım anına dönsün (S-T4-1-K = A)", file: Q, from: '      const lock = link.lockable ? bondLock(link.from.date) : "";', to: '      const lock = link.lockable ? lockAt(link.from.at) : "";', tests: T41K },
-  { ad: "N2 POS iadesi yine ayrı kalem olsun (S-SUR-1 = B)", file: Q, from: "  const input = withPosRefunds(withEditCuts(given));", to: "  const input = withEditCuts(given);", tests: SUR },
+  // N2 (2.5.2 D4a TUR 11 İş K): girdi D4a TUR 3'ten beri withDevir ile sarılı — anlam AYNEN (POS iadesi yine ayrı kalem).
+  { ad: "N2 POS iadesi yine ayrı kalem olsun (S-SUR-1 = B)", file: Q, from: "  const input = withDevir(withPosRefunds(withEditCuts(given)));", to: "  const input = withDevir(withEditCuts(given));", tests: SUR },
   { ad: "N3 ileti eski düğme adını söylesin ('Kilidi Aç')", file: P, from: "\"Yönetim › Sistem › Dönem Kilidi'nde Kilidi Kaldır'ı seçin\"", to: "\"Yönetim › Sistem › Dönem Kilidi'nde Kilidi Aç'ı seçin\"", tests: ILETI },
   { ad: "N4 kilitli dönemdeki tahsilatın kilitten sonraki POS iadesi de tahsilattan düşsün (S-KD3-1 = a bozulur)", file: Q, from: "    if (lock && origin.date <= lock) continue;", to: "", tests: KD31 },
   // N5 (tur 3): bondLockOf artık zincirden okur (güncel kilitle kırpma zincirin içinde) — anlam AYNEN.
@@ -61,8 +63,9 @@ const MUTANTS = [
   { ad: "N6 kesilen bağın izi faturada / harekette yazılmasın (BM (d))", file: Q, from: "        (target.lockCuts ||= []).push({ payer: link.from, amount: cutAmount });", to: "", tests: IZ },
   // N7 (2.5.2 kilit tur 4a): son adım artık tek metin ("…; o dönemde fark hâlâ varsa …") — anlam AYNEN.
   { ad: "N7 kilit ucunun geriye alma iletisi eski adımı söylesin ('kilidi yeni güne alın')", file: R, from: "`Sonra Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına ${devirDay(target)} yazıp Kilitle'yi seçin; o dönemde", to: "`Sonra kilidi yeni güne alın; o dönemde", tests: ILETI },
-  { ad: "N8 S-KD-2 iletisinde etkin fişte 'önce Ters Kaydet' adımı düşsün (BM (c))", file: P, from: "        neYapmali: [...reverseFirst(\"geriye alınamaz\"), ...lockSteps(dayBefore(K))],", to: "        neYapmali: lockSteps(dayBefore(K)),", tests: ILETI },
-  { ad: "M11 etkin fiş ekran yanıtında görünmesin (Kilidi Kaldır etkin görünür)", file: R, from: "    const block = lockedUntil ? unlockBlock(\"\", lockedUntil) : null;", to: "    const block = null;", tests: KD },
+  { ad: "N8 S-KD-2 iletisinde etkin fişte 'önce Ters Kaydet' adımı düşsün (BM (c))", file: P, from: "        neYapmali: [...reverseFirst(`${dayText(dayBefore(K))} gününe alınamaz`, dayBefore(K)), ...lockSteps(dayBefore(K))],", to: "        neYapmali: lockSteps(dayBefore(K)),", tests: ILETI },
+  // M11 (2.5.2 D4a TUR 11 İş K): ekran yanıtında D4a TUR 2'den beri devir engeli önce gelir (devir ||) — anlam AYNEN (etkin fiş engeli düşer).
+  { ad: "M11 etkin fiş ekran yanıtında görünmesin (Kilidi Kaldır etkin görünür)", file: R, from: "    const block = devir || (lockedUntil ? unlockBlock(\"\", lockedUntil) : null);", to: "    const block = devir || null;", tests: KD },
   // ---- TUR 3 mutantları (2.5.2) ----
   { ad: "P1 kilit zinciri yerine izdeki BÜTÜN günler (SK-65 = A bozulur — tur 2'nin okuması)", file: Q, from: "  return chain;\n}", to: "  return [...new Set(days.filter(Boolean).map(String))].sort();\n}", tests: [...SK65, ...ZINCIR] },
   { ad: "P2 kaldırma zinciri boşaltmasın (SK-65 = A'nın kaldırma kolu)", file: Q, from: "      chain.length = 0;\n", to: "", tests: SK65 },

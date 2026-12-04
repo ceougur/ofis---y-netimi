@@ -1,0 +1,23 @@
+#!/bin/bash
+# D4a TUR 7 — Kanıt 5 kâhin karşılaştırması (CI adımlarıyla aynı komutlar; TUR 6 kahin6.sh'tan — docs/kanit/2026-12-03/d4a6-kahin/betik-kahin6.sh.txt).
+# Kullanım: bash kahin7.sh <eski|yeni> <cari|defter|surucu>@<TZ> ... — her biri ayrı kanit.mjs kaydı (her parça ≤ ~25 dk; sürücü iki TZ'yi kendi içinde koşar).
+# Eski: t252-d4a7-taban (/dev/shm/d4a7-eski/kod) · Yeni: bu turun çalışma ağacı (ürün kodu = uç; tam test ayrı kopyada /dev/shm/d4a7-mut/kod koşarken).
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-a0a24a091783a92aa
+kod=$1; shift
+if [ "$kod" = eski ]; then R=/dev/shm/d4a7-eski/kod; else R=/home/user/ofis---y-netimi/.claude/worktrees/agent-a0a24a091783a92aa; fi
+mkdir -p $S/d4a7/kahin $S/d4a7/kanit-kahin
+cd $R || exit 1
+echo "kod $(git -C $R rev-parse --short HEAD) · değişmiş izlenen dosya: $(git -C $R status -s --untracked-files=no | wc -l)"
+for item in "$@"; do
+  j=${item%@*}; tz=${item#*@}
+  TZA=$(echo $tz | tr '/' '-')
+  case $j in
+    cari) C=(npm run test:kahin-cari);;
+    defter) C=(npm run test:kahin-defter);;
+    surucu) rm -rf $S/d4a7/kahin/surucu-$kod; C=(node test/bagimsiz/muhasebe-surucu/kos.mjs --program $R --cikti $S/d4a7/kahin/surucu-$kod);;
+  esac
+  echo "=== $j $kod $tz başla $(date -u +%H:%M:%S) yük $(cat /proc/loadavg)"
+  TZ=$tz HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=$S/d4a7/kanit-kahin timeout -k 5 2400 flock -s -w 3600 $S/olcum.lock node $W/tools/kanit.mjs kos d4a7-kahin-$j-$kod-$TZA -- "${C[@]}" > $S/d4a7/kahin/kahin-$j-$kod-$TZA.out 2>&1
+  echo "=== $j $kod $tz çıkış $? bitiş $(date -u +%H:%M:%S)"
+done

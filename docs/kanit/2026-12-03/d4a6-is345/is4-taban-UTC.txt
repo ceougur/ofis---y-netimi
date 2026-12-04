@@ -1,0 +1,128 @@
+(node:30068) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ D4a TUR 6 — İş 4 (a): 'Hesabı Atanmamış Banka Bakiyesi Var' yalnız tanımı bulunamayan alt hesabın gerçeğini söyler
+  ✖ NE OLDU: kesim günü, alt hesaplar, yönlü tutar; 'POS' / 'Eski Hareketler' yok (1.48265ms)
+  ✖ NEDEN ve NE YAPMALI: tanım bulunamıyor; yeniden tanımlayıp bakiyeyi aktarın ya da kapatın; gidilecek yer Banka › Hesaplar (0.360876ms)
+  ✖ tek alt hesapta tekil cümle (0.381944ms)
+✖ D4a TUR 6 — İş 4 (a): 'Hesabı Atanmamış Banka Bakiyesi Var' yalnız tanımı bulunamayan alt hesabın gerçeğini söyler (3.094566ms)
+✖ D4a TUR 6 — İş 4 (b): 'Devir Denetimi Tutmadı' — ilk 3 fark (hesap, beklenen, bulunan); Mutabakat adımı yalnız canlıda kırmızı varsa (0.069548ms)
+(node:30068) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ D4a TUR 6 — İş 4 (b): programın KENDİ takası değişmez tutmayınca (kopyada kasa açılışı bozuk; canlı yeşil) ileti farkı ve canlının yeşilini söyler
+  ✖ NE OLDU: 100 Kasa beklenen 50,00 / bulunan 51,00; Mutabakat Testi adımı yok; canlının Mutabakat'ı ölçüldü (kırmızısız) (1220.617143ms)
+✖ D4a TUR 6 — İş 4 (b): programın KENDİ takası değişmez tutmayınca (kopyada kasa açılışı bozuk; canlı yeşil) ileti farkı ve canlının yeşilini söyler (1245.643421ms)
+ℹ tests 4
+ℹ suites 3
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1666.597993
+
+✖ failing tests:
+
+test at test/devir-d4a6-iletiler.test.mjs:21:3
+✖ NE OLDU: kesim günü, alt hesaplar, yönlü tutar; 'POS' / 'Eski Hareketler' yok (1.48265ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Devir için son işlem tarihinde (31.12.2026) hesabı atanmamış banka / POS bakiyesi var: 309.04 Kurumsal Kart (Silinmiş) alacak yönünde 12.345,50 TL ve 300.02 Hesabı Atanmamış Eski Hareketler alacak yönünde 50.000,00 TL.'
+  - 'Devir için son işlem tarihinde (31.12.2026) tanımı bulunamayan banka alt hesaplarında bakiye var: 309.04 Kurumsal Kart (Silinmiş) alacak yönünde 12.345,50 TL ve 300.02 alacak yönünde 50.000,00 TL.'
+  
+      at TestContext.<anonymous> (file:///dev/shm/d4a6-eski/eski/test/devir-d4a6-iletiler.test.mjs:22:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.start (node:internal/test_runner/test:944:17)
+      at node:internal/test_runner/test:1440:71
+      at node:internal/per_context/primordials:466:82
+      at new Promise (<anonymous>)
+      at new SafePromise (node:internal/per_context/primordials:435:3)
+      at node:internal/per_context/primordials:466:9
+      at Array.map (<anonymous>) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Devir için son işlem tarihinde (31.12.2026) hesabı atanmamış banka / POS bakiyesi var: 309.04 Kurumsal Kart (Silinmiş) alacak yönünde 12.345,50 TL ve 300.02 Hesabı Atanmamış Eski Hareketler alacak yönünde 50.000,00 TL.',
+    expected: 'Devir için son işlem tarihinde (31.12.2026) tanımı bulunamayan banka alt hesaplarında bakiye var: 309.04 Kurumsal Kart (Silinmiş) alacak yönünde 12.345,50 TL ve 300.02 alacak yönünde 50.000,00 TL.',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/devir-d4a6-iletiler.test.mjs:26:3
+✖ NEDEN ve NE YAPMALI: tanım bulunamıyor; yeniden tanımlayıp bakiyeyi aktarın ya da kapatın; gidilecek yer Banka › Hesaplar (0.360876ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /tanımı programda bulunamıyor/. Input:
+  
+  'Hesabı atanmamış eski banka ve POS hareketlerinin bakiyesi programın bu sürümünde yeni yıla açılış olarak taşınamıyor; devredilirse yeni yılda kaybolur, bu yüzden devir başlatılmadı.'
+  
+      at TestContext.<anonymous> (file:///dev/shm/d4a6-eski/eski/test/devir-d4a6-iletiler.test.mjs:27:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Hesabı atanmamış eski banka ve POS hareketlerinin bakiyesi programın bu sürümünde yeni yıla açılış olarak taşınamıyor; devredilirse yeni yılda kaybolur, bu yüzden devir başlatılmadı.',
+    expected: /tanımı programda bulunamıyor/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/devir-d4a6-iletiler.test.mjs:34:3
+✖ tek alt hesapta tekil cümle (0.381944ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /tanımı bulunamayan bir banka alt hesabında bakiye var: 309\.04/. Input:
+  
+  'Devir için son işlem tarihinde (31.12.2026) hesabı atanmamış banka / POS bakiyesi var: 309.04 Kurumsal Kart (Silinmiş) alacak yönünde 12.345,50 TL.'
+  
+      at TestContext.<anonymous> (file:///dev/shm/d4a6-eski/eski/test/devir-d4a6-iletiler.test.mjs:35:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Devir için son işlem tarihinde (31.12.2026) hesabı atanmamış banka / POS bakiyesi var: 309.04 Kurumsal Kart (Silinmiş) alacak yönünde 12.345,50 TL.',
+    expected: /tanımı bulunamayan bir banka alt hesabında bakiye var: 309\.04/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/devir-d4a6-iletiler.test.mjs:39:1
+✖ D4a TUR 6 — İş 4 (b): 'Devir Denetimi Tutmadı' — ilk 3 fark (hesap, beklenen, bulunan); Mutabakat adımı yalnız canlıda kırmızı varsa (0.069548ms)
+  TypeError: iletiler.degismezFarklari is not a function
+      at SuiteContext.<anonymous> (file:///dev/shm/d4a6-eski/eski/test/devir-d4a6-iletiler.test.mjs:46:28)
+      at Suite.runInAsyncScope (node:async_hooks:214:14)
+      at Suite.createBuild (node:internal/test_runner/test:1402:13)
+      at new Suite (node:internal/test_runner/test:1393:28)
+      at Test.createSubtest (node:internal/test_runner/test:808:18)
+      at run (node:internal/test_runner/harness:302:28)
+      at test (node:internal/test_runner/harness:316:12)
+      at file:///dev/shm/d4a6-eski/eski/test/devir-d4a6-iletiler.test.mjs:39:1
+      at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+      at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+
+test at test/devir-d4a6-iletiler.test.mjs:87:3
+✖ NE OLDU: 100 Kasa beklenen 50,00 / bulunan 51,00; Mutabakat Testi adımı yok; canlının Mutabakat'ı ölçüldü (kırmızısız) (1220.617143ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /100 Kasa[^:]*: beklenen borç yönünde 50,00 TL, bulunan borç yönünde 51,00 TL/. Input:
+  
+  'Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Tek Borç Sırasına Bağlı Olmayan Hesaplar).'
+  
+      at TestContext.<anonymous> (file:///dev/shm/d4a6-eski/eski/test/devir-d4a6-iletiler.test.mjs:105:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Tek Borç Sırasına Bağlı Olmayan Hesaplar).',
+    expected: /100 Kasa[^:]*: beklenen borç yönünde 50,00 TL, bulunan borç yönünde 51,00 TL/,
+    operator: 'match',
+    diff: 'simple'
+  }
+çıkış 1

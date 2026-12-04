@@ -1,0 +1,38 @@
+{
+  "ad": "d4a6-is2-komsu-UTC",
+  "komut": "node --test --test-concurrency=2 test/devir-d4a6-stok-degeri.test.mjs test/devir-d4a6-kayit-tahsilati.test.mjs test/defter-kaynak-iz-250.test.mjs test/devir-d3-damga-kaynak.test.mjs test/devir-d3-plan.test.mjs test/devir-d3-stok.test.mjs test/devir-d4a1-modul.test.mjs test/devir-d4a2-goc.test.mjs test/devir-d4a1-goc.test.mjs test/devir-d4a4-kilit-istisna.test.mjs test/devir-d4b1-sinif.test.mjs test/donmus-defter-250.test.mjs test/donmus-defter-yasam-250.test.mjs test/sema-kapisi-bs7.test.mjs test/backup.test.mjs test/banka-210-goc-zinciri.test.mjs test/banka-210-goc.test.mjs test/devir-d2-arsiv-goc-kesinti-250.test.mjs test/yedek-220.test.mjs test/banka-210-gg-geri-yukle.test.mjs test/accounts-stock.test.mjs",
+  "commit": "91d5dbd1ab1bed2a94643f36fd3ab59e77c40708",
+  "dal": "worktree-agent-a5ef2261ea6bdb5e8",
+  "kirli": 13,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T18:46:40.942Z",
+  "sure_sn": 171.9,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 225,
+    "gecen": 224,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "Ç5-A tur 1f — Ana Defter türetmesinin okuduğu her sütun kilit izinde ya da gerekçeli açık istisnada (kalıcı kaynak tarama; §16) › türetmenin okuduğu her sütun: kilitli satırda değişince iz değişir ya da açık istisnada; istisnalar güncel (hepsi türetmede okunuyor)",
+      "konum": "test/defter-kaynak-iz-250.test.mjs:338:3",
+      "hata": "kilit izinde OLMAYAN ve istisna listesinde de olmayan türetme sütunları (LOCK_SQL'e ekleyin ya da gerekçeyle istisnaya yazın): stock_moves.devir_run · + actual - expected · + [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a6/kanit/2026-12-03/d4a6-is2-komsu-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a5ef2261ea6bdb5e8",
+  "ham_cikti_sha256": "858402e0734cb45694b56778d5494975a4e83f04efac4b3bf9a5ce529953e206",
+  "ham_cikti_bayt": 101273
+}

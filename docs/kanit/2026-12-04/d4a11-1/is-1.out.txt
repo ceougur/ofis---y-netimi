@@ -1,0 +1,20 @@
+# tests 14
+# pass 14
+# fail 0
+[kanit] d4a11-1-yeni-UTC: GEÇTİ · çıkış 0 · 14/14 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 7cc7d95 +2 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+# tests 14
+# pass 12
+# fail 2
+[kanit] d4a11-1-eski-UTC: BAŞARISIZ (çıkış 1; 2 başarısız, 0 iptal) · çıkış 1 · 12/14 geçti, 2 başarısız, 0 iptal, 0 atlanan · commit 7bb56d4 +2 değişmiş dosya +3 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+# tests 14
+# pass 14
+# fail 0
+[kanit] d4a11-1-yeni-Europe_Istanbul: GEÇTİ · çıkış 0 · 14/14 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 87bf226 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+# tests 14
+# pass 12
+# fail 2
+[kanit] d4a11-1-eski-Europe_Istanbul: BAŞARISIZ (çıkış 1; 2 başarısız, 0 iptal) · çıkış 1 · 12/14 geçti, 2 başarısız, 0 iptal, 0 atlanan · commit 7bb56d4 +2 değişmiş dosya +3 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+ M test/platform-tasinabilirlik.test.mjs
+?? node_modules
+?? test/e2e/senaryo-d4a11-rapor-merkezi-252.mjs
+IS-1 BITTI

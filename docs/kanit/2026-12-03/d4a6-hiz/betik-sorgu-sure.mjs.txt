@@ -1,0 +1,23 @@
+// D4a TUR 6 — obligation-input'a eklenen iki okumanın (BM-6 devir_role, İş 5 şüpheli günü) süresi; salt okunur açılır.
+import { DatabaseSync } from "node:sqlite";
+const db = new DatabaseSync(process.argv[2], { readOnly: true });
+const n = db.prepare("SELECT COUNT(*) AS n FROM account_entries").get().n;
+const q = {
+  pragma: () => db.prepare("PRAGMA table_info(account_entries)").all(),
+  rol: () => db.prepare("SELECT id FROM account_entries WHERE devir_role <> ''").all(),
+  supheli: () => db.prepare(`SELECT e.id, d.date FROM account_entries e JOIN doubtful_receivables d ON d.id = substr(e.id, instr(e.id, '-supheli-') + 9)
+        WHERE e.id >= 'devir-' AND e.id < 'devir.' AND instr(e.id, '-supheli-') > 0 AND e.devir_run <> ''`).all(),
+};
+const out = { dosya: process.argv[2], account_entries: n };
+for (const [k, f] of Object.entries(q)) {
+  const times = [];
+  let rows = 0;
+  for (let i = 0; i < 21; i += 1) {
+    const t = process.hrtime.bigint();
+    rows = f().length;
+    times.push(Number(process.hrtime.bigint() - t) / 1e6);
+  }
+  times.sort((a, b) => a - b);
+  out[k] = { satir: rows, medyanMs: +times[10].toFixed(3), enCokMs: +times[20].toFixed(3) };
+}
+console.log(JSON.stringify(out));

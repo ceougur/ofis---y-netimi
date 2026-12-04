@@ -1,0 +1,13 @@
+#!/bin/bash
+# İş T — yeni tarayıcı: çakışmalı ağaç (t252-d4a10-uc), taban (t252-d4a11-taban) ve yeni kod; iki TZ.
+SP=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-aeb3a323275a772bb
+K=$SP/d4a11/betik/kos.sh
+F=${F:-test/platform-tasinabilirlik.test.mjs}
+cp $W/$F /dev/shm/d4a11-harf/$F || exit 1
+cp $W/$F /dev/shm/d4a11-eski/$F || exit 1
+for tz in UTC Europe/Istanbul; do t=${tz//\//_}
+  bash $K d4a11-t-cakismali-$t /dev/shm/d4a11-harf $tz node --test $F 2>&1 | grep -E "ayrışan adlar|↔|\[kanit\] d4a11" | head -6
+  bash $K d4a11-t-taban-$t /dev/shm/d4a11-eski $tz node --test $F 2>&1 | grep "\[kanit\] d4a11"
+  bash $K d4a11-t-yeni-$t $W $tz node --test $F 2>&1 | grep "\[kanit\] d4a11"
+done

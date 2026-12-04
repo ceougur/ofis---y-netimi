@@ -1,0 +1,18 @@
+D4a TUR 10 — İş 5 (v2.5.1 zinciri) — komutlar, tohum, kod
+
+Üretim (v2.5.1'in GERÇEK kodu; etiket v2.5.1 = 2525b2f988fd6ddb843091416a5be85736a15dd5):
+  git worktree add --detach /dev/shm/d4a10-v251 v2.5.1   (+ node_modules bağı ana ağaca)
+  cp test/fixtures/d4a10-v251/uret.mjs.txt <not defteri>/v251/uret.mjs
+  ROOT=/dev/shm/d4a10-v251 OUT=/dev/shm/d4a10-v251-veri TOHUM=2510 HUKUK_LICENSE_URL=http://127.0.0.1:9 TZ=UTC \
+    timeout -k 5 1200 bash <scratchpad>/yuk-kilit.sh node <not defteri>/v251/uret.mjs
+  Sonuç: uret-cikti.txt + v251.json (3.782 istek, 103 sn; iki şirket; şema 54; her şirkette Mutabakat yeşil).
+
+Zincir (bu turun kodu; dal claude/ajan-252-d4a10, koşu commit'i 915d95f5e'nin ürün kodu = 90d765d08 / cb0e8daf7 sonrası, ürün dosyası değişmedi):
+  cp test/fixtures/d4a10-v251/zincir.mjs.txt <not defteri>/v251/zincir.mjs
+  bash zincir.sh.txt   (UTC, sonra Europe/Istanbul; her biri ayrı /dev/shm kopyasında; timeout 1500 sn)
+  Sonuç: zincir-UTC.txt / zincir-Europe-Istanbul.txt (çıkış 0, SONUC AYNI farklar=0) + zincir-sonuc-*.json.
+
+Bilinen fark (sayılmaz, ayrı listelenir — S-D4A8-2 = B, BM-SORU-4 'BİLİNEN FARK (kullanıcı kabul etti)'):
+  001'in 2027 KDV Özeti'nde devirsiz dosyadaki 'Mahsup Edilmemiş Ay: Temmuz–Aralık 2025' satırı devirli dosyada yok; 191 / 391 / 190 / 360 bakiyeleri iki dosyada aynı.
+
+Kâhin (ders 5): beklenen = aynı v2.5.1 verisinden açılmış, devri YAPILMAMIŞ kopyanın programın kendi okumaları (devirli = devirsiz); 153 için girdiden 20,00 (Ocak faturasız girişi 5 × 4,00).

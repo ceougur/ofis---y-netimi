@@ -17,7 +17,6 @@ import { runMigrations } from "../server/lib/migrations.mjs";
 import { createPeriod } from "../server/lib/period.mjs";
 import { createRouter } from "../server/lib/router.mjs";
 import { registerLedgerRoutes } from "../server/routes/ledger.mjs";
-import { __devirUygulamaTest } from "../server/routes/devir.mjs";
 import { K, NOW, applyDry, dbPathOf, readDb, scenario } from "./fixtures/devir-d4b1-ortak.mjs";
 import { must, restart, takas } from "./fixtures/devir-d4b2-ortak.mjs";
 import { unpackFixture } from "./guvenilirlik/fikstur.mjs";
@@ -143,13 +142,8 @@ describe("D4a TUR 4 (c) — devirli dosya (gerçek devir, takas): K sonrası kil
   before(async () => {
     ctx = await scenario({});
     await applyDry(ctx.api, { option: "borc-alacak" });
-    __devirUygulamaTest.olcumSartAtla = true;
-    try {
-      const done = await takas(ctx.api);
-      assert.equal(done.job.state, "done", JSON.stringify(done.job.nedenler || done.job.error || {}).slice(0, 600));
-    } finally {
-      __devirUygulamaTest.olcumSartAtla = false;
-    }
+    const done = await takas(ctx.api);
+    assert.equal(done.job.state, "done", JSON.stringify(done.job.nedenler || done.job.error || {}).slice(0, 600));
     next = await restart(ctx.side);
     file = next.server.app.config.dbPath;
   });

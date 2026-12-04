@@ -1,0 +1,553 @@
+{
+ "load": "0.93 2.00 3.69",
+ "drafts": 424,
+ "failed": 0,
+ "olcum": {
+  "devirsiz-alacakYaslandirma": {
+   "status": 200,
+   "ms": [
+    12102,
+    1873,
+    2054
+   ],
+   "medyan": 2054,
+   "donguEnCok": 2053,
+   "ozet": "ae71810e75ff5eb5",
+   "satir": 200,
+   "url": "/api/workspace/report-center/alacak-yaslandirma"
+  },
+  "devirsiz-nakitAkisi": {
+   "status": 200,
+   "ms": [
+    4009,
+    4100,
+    4072
+   ],
+   "medyan": 4072,
+   "donguEnCok": 3968,
+   "ozet": "a1e0422d659d157d",
+   "satir": 513,
+   "url": "/api/workspace/overview/nakit-akisi?overdue=1&from=2026-01-01&to=2027-12-31"
+  },
+  "devirsiz-altHesapMizani": {
+   "status": 200,
+   "ms": [
+    602,
+    249,
+    248
+   ],
+   "medyan": 249,
+   "donguEnCok": 601,
+   "ozet": "3873722c006b2b19",
+   "satir": 9,
+   "url": "/api/workspace/bank/sub-trial?from=2026-01-01&to=2026-12-31"
+  },
+  "devirsiz-hesapMizani": {
+   "status": 200,
+   "ms": [
+    3605,
+    3205,
+    3062
+   ],
+   "medyan": 3205,
+   "donguEnCok": 0,
+   "ozet": "90f4eef994bbba8e",
+   "satir": 34,
+   "url": "/api/workspace/ledger?from=2026-01-01&to=2026-12-31"
+  },
+  "devirsiz-vadeTakip": {
+   "status": 200,
+   "ms": [
+    636,
+    622,
+    657
+   ],
+   "medyan": 636,
+   "donguEnCok": 643,
+   "ozet": "fc8ea67caa789fee",
+   "satir": 5000,
+   "url": "/api/workspace/overview/vade-takip?preset=open&sources=plan"
+  },
+  "devirli-alacakYaslandirma": {
+   "status": 200,
+   "ms": [
+    1094,
+    1331,
+    1213
+   ],
+   "medyan": 1213,
+   "donguEnCok": 1094,
+   "ozet": "27136fa3e5c21084",
+   "satir": 200,
+   "url": "/api/workspace/report-center/alacak-yaslandirma"
+  },
+  "devirli-nakitAkisi": {
+   "status": 200,
+   "ms": [
+    2570,
+    2787,
+    2572
+   ],
+   "medyan": 2572,
+   "donguEnCok": 2485,
+   "ozet": "ddefc98e093bc205",
+   "satir": 513,
+   "url": "/api/workspace/overview/nakit-akisi?overdue=1&from=2027-01-01&to=2028-12-31"
+  },
+  "devirli-altHesapMizani": {
+   "status": 200,
+   "ms": [
+    42,
+    7,
+    6
+   ],
+   "medyan": 7,
+   "donguEnCok": 41,
+   "ozet": "6cc5e695f5dc42c7",
+   "satir": 8,
+   "url": "/api/workspace/bank/sub-trial?from=2027-01-01&to=2027-12-31"
+  },
+  "devirli-hesapMizani": {
+   "status": 200,
+   "ms": [
+    1411,
+    1092,
+    1296
+   ],
+   "medyan": 1296,
+   "donguEnCok": 0,
+   "ozet": "98b07878b94d9c7f",
+   "satir": 19,
+   "url": "/api/workspace/ledger?from=2027-01-01&to=2027-12-31"
+  },
+  "devirli-vadeTakip": {
+   "status": 200,
+   "ms": [
+    547,
+    610,
+    568
+   ],
+   "medyan": 568,
+   "donguEnCok": 591,
+   "ozet": "6e6d985cf93ca849",
+   "satir": 5000,
+   "url": "/api/workspace/overview/vade-takip?preset=open&sources=plan"
+  },
+  "devirli-altHesapMizani2026": {
+   "status": 200,
+   "ms": [
+    37,
+    5,
+    4
+   ],
+   "medyan": 5,
+   "donguEnCok": 36,
+   "ozet": "b95847716df2bf98",
+   "satir": 2,
+   "url": "/api/workspace/bank/sub-trial?from=2026-01-01&to=2026-12-31"
+  },
+  "devirli-hesapMizani2026": {
+   "status": 200,
+   "ms": [
+    986,
+    995,
+    1162
+   ],
+   "medyan": 995,
+   "donguEnCok": 985,
+   "ozet": "54a8db83f2311a94",
+   "satir": 0,
+   "url": "/api/workspace/ledger?from=2026-01-01&to=2026-12-31"
+  }
+ },
+ "mahsup": [
+  {
+   "month": "2021-01",
+   "status": 409
+  },
+  {
+   "month": "2021-02",
+   "status": 409
+  },
+  {
+   "month": "2021-03",
+   "status": 409
+  },
+  {
+   "month": "2021-04",
+   "status": 409
+  },
+  {
+   "month": "2021-05",
+   "status": 409
+  },
+  {
+   "month": "2021-06",
+   "status": 409
+  },
+  {
+   "month": "2021-07",
+   "status": 409
+  },
+  {
+   "month": "2021-08",
+   "status": 409
+  },
+  {
+   "month": "2021-09",
+   "status": 409
+  },
+  {
+   "month": "2021-10",
+   "status": 409
+  },
+  {
+   "month": "2021-11",
+   "status": 409
+  },
+  {
+   "month": "2021-12",
+   "status": 409
+  },
+  {
+   "month": "2022-01",
+   "status": 409
+  },
+  {
+   "month": "2022-02",
+   "status": 409
+  },
+  {
+   "month": "2022-03",
+   "status": 409
+  },
+  {
+   "month": "2022-04",
+   "status": 409
+  },
+  {
+   "month": "2022-05",
+   "status": 409
+  },
+  {
+   "month": "2022-06",
+   "status": 409
+  },
+  {
+   "month": "2022-07",
+   "status": 409
+  },
+  {
+   "month": "2022-08",
+   "status": 409
+  },
+  {
+   "month": "2022-09",
+   "status": 409
+  },
+  {
+   "month": "2022-10",
+   "status": 200
+  },
+  {
+   "month": "2022-11",
+   "status": 200
+  },
+  {
+   "month": "2022-12",
+   "status": 200
+  },
+  {
+   "month": "2023-01",
+   "status": 200
+  },
+  {
+   "month": "2023-02",
+   "status": 200
+  },
+  {
+   "month": "2023-03",
+   "status": 200
+  },
+  {
+   "month": "2023-04",
+   "status": 200
+  },
+  {
+   "month": "2023-05",
+   "status": 200
+  },
+  {
+   "month": "2023-06",
+   "status": 200
+  },
+  {
+   "month": "2023-07",
+   "status": 200
+  },
+  {
+   "month": "2023-08",
+   "status": 200
+  },
+  {
+   "month": "2023-09",
+   "status": 200
+  },
+  {
+   "month": "2023-10",
+   "status": 200
+  },
+  {
+   "month": "2023-11",
+   "status": 200
+  },
+  {
+   "month": "2023-12",
+   "status": 200
+  },
+  {
+   "month": "2024-01",
+   "status": 200
+  },
+  {
+   "month": "2024-02",
+   "status": 200
+  },
+  {
+   "month": "2024-03",
+   "status": 200
+  },
+  {
+   "month": "2024-04",
+   "status": 200
+  },
+  {
+   "month": "2024-05",
+   "status": 200
+  },
+  {
+   "month": "2024-06",
+   "status": 200
+  },
+  {
+   "month": "2024-07",
+   "status": 200
+  },
+  {
+   "month": "2024-08",
+   "status": 200
+  },
+  {
+   "month": "2024-09",
+   "status": 200
+  },
+  {
+   "month": "2024-10",
+   "status": 200
+  },
+  {
+   "month": "2024-11",
+   "status": 200
+  },
+  {
+   "month": "2024-12",
+   "status": 200
+  },
+  {
+   "month": "2025-01",
+   "status": 200
+  },
+  {
+   "month": "2025-02",
+   "status": 200
+  },
+  {
+   "month": "2025-03",
+   "status": 200
+  },
+  {
+   "month": "2025-04",
+   "status": 200
+  },
+  {
+   "month": "2025-05",
+   "status": 200
+  },
+  {
+   "month": "2025-06",
+   "status": 200
+  },
+  {
+   "month": "2025-07",
+   "status": 200
+  },
+  {
+   "month": "2025-08",
+   "status": 200
+  },
+  {
+   "month": "2025-09",
+   "status": 200
+  },
+  {
+   "month": "2025-10",
+   "status": 200
+  },
+  {
+   "month": "2025-11",
+   "status": 200
+  },
+  {
+   "month": "2025-12",
+   "status": 200
+  },
+  {
+   "month": "2026-01",
+   "status": 200
+  },
+  {
+   "month": "2026-02",
+   "status": 200
+  },
+  {
+   "month": "2026-03",
+   "status": 200
+  },
+  {
+   "month": "2026-04",
+   "status": 200
+  },
+  {
+   "month": "2026-05",
+   "status": 200
+  },
+  {
+   "month": "2026-06",
+   "status": 200
+  },
+  {
+   "month": "2026-07",
+   "status": 200
+  },
+  {
+   "month": "2026-08",
+   "status": 200
+  },
+  {
+   "month": "2026-09",
+   "status": 200
+  },
+  {
+   "month": "2026-10",
+   "status": 200
+  },
+  {
+   "month": "2026-11",
+   "status": 200
+  },
+  {
+   "month": "2026-12",
+   "status": 200
+  }
+ ],
+ "onIzleme2Ms": 16141,
+ "onIzleme2State": "done",
+ "onIzleme2Durdurur": [],
+ "dryMs": 49963,
+ "dryState": "done",
+ "dryKirmizi": [],
+ "onIzleme3Ms": 16505,
+ "onIzleme3State": "done",
+ "onIzleme3Durdurur": [],
+ "takasMs": 50119,
+ "takasState": "done",
+ "takasNedenler": null,
+ "yeniYilMutabakatMs": 2445,
+ "yeniYilMutabakat": {
+  "toplam": 92,
+  "yesil": 92,
+  "kirmizi": []
+ },
+ "altAna": {
+  "2026": {
+   "alt": {
+    "101": [
+     6079787.18,
+     1144869.66,
+     0,
+     7224656.84
+    ],
+    "121": [
+     2728136.19,
+     928940.13,
+     0,
+     3657076.32
+    ]
+   },
+   "ana": {},
+   "esit": false
+  },
+  "2027": {
+   "alt": {
+    "101": [
+     7224656.84,
+     6424.27,
+     6424.27,
+     7224656.84
+    ],
+    "102": [
+     0,
+     4190643.47,
+     0,
+     4190643.47
+    ],
+    "108": [
+     0,
+     55832433.27,
+     0,
+     55832433.27
+    ],
+    "121": [
+     3657076.32,
+     0,
+     0,
+     3657076.32
+    ],
+    "309": [
+     0,
+     0,
+     334766.14,
+     -334766.14
+    ]
+   },
+   "ana": {
+    "101": [
+     0,
+     1298680.87,
+     6424.27,
+     1292256.6
+    ],
+    "102": [
+     0,
+     4190643.47,
+     0,
+     4190643.47
+    ],
+    "108": [
+     0,
+     55832433.27,
+     0,
+     55832433.27
+    ],
+    "309": [
+     0,
+     0,
+     334766.14,
+     -334766.14
+    ]
+   },
+   "esit": false
+  }
+ },
+ "loadEnd": "1.10 1.43 2.77"
+}

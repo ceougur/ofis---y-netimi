@@ -1,0 +1,35 @@
+# D4a TUR 9 — kâhin karşılaştırmasının eki: (1) ozet.json 'durdurur' / 'sonuclar' farkının yaprak yolları; (2) sürücü konsolu SIRALI (iki TZ paralel koştuğu için satır sırası değişir).
+import json, re
+S = "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad"
+E, Y = S + "/d4a8/kahin/surucu-yeni/ozet.json", S + "/d4a9/kahin/surucu-yeni/ozet.json"
+ZAMAN = re.compile(r"(sure|süre|ms$|Ms$|_ms|duration|zaman|basla|bitis|at$|At$)", re.I)
+def flat(x, p=""):
+    if isinstance(x, dict):
+        for k, v in x.items():
+            if k == "program" or ZAMAN.search(k):
+                continue
+            yield from flat(v, p + "/" + str(k))
+    elif isinstance(x, list):
+        for i, v in enumerate(x):
+            yield from flat(v, p + "[" + str(i) + "]")
+    else:
+        yield p, x
+a, b = dict(flat(json.load(open(E)))), dict(flat(json.load(open(Y))))
+d = [k for k in sorted(set(a) | set(b)) if a.get(k) != b.get(k)]
+print(f"ozet.json yaprak farkı {len(d)}")
+for k in d[:40]:
+    print(" ", k, "|", str(a.get(k))[:110], "=>", str(b.get(k))[:110])
+TEMIZ = [(re.compile(r"[0-9]+(\.[0-9]+)? ?(ms|sn|s)\b"), "Xms"), (re.compile(r"/dev/shm/[^ ]*|/home/user/[^ ]*|/tmp/[^ ]*"), "YOL"), (re.compile(r"commit [0-9a-f]{7}"), "commit X"),
+         (re.compile(r"d4a[89]-kahin"), "dKAHIN"), (re.compile(r"duration_ms [0-9.]+"), "duration_ms X")]
+def lines(f):
+    out = []
+    for x in open(f, encoding="utf-8", errors="replace").read().splitlines():
+        for r, t in TEMIZ:
+            x = r.sub(t, x)
+        out.append(x)
+    return sorted(out)
+la, lb = lines(S + "/d4a8/kahin/kahin-surucu-yeni-UTC.out"), lines(S + "/d4a9/kahin/kahin-surucu-yeni-UTC.out")
+fark = [x for x in set(la) ^ set(lb)]
+print(f"sürücü konsolu sıralı: eski {len(la)} yeni {len(lb)} · simetrik fark {len(fark)}")
+for x in sorted(fark)[:20]:
+    print("  ", ("eski: " if x in la else "yeni: ") + x[:240])

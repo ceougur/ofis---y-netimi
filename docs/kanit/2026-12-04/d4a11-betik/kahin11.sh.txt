@@ -1,0 +1,26 @@
+#!/bin/bash
+# D4a TUR 11 — İş 6 kâhin karşılaştırması (TUR 10 kahin10.sh'ın eşi; CI adımlarıyla aynı komutlar). Kâhin DEĞİŞMEZ.
+# Kullanım: bash kahin11.sh <yeni|taban> <cari|defter|surucu>@<TZ> ...  (her biri ayrı kanit.mjs kaydı; sınır 1800 sn — TUR 10 cari 823 sn, sürücü 732 sn)
+# yeni = bu ağaç (worktree); taban = seyrek taban kopyası /dev/shm/d4a11-eski (t252-d4a11-taban = 7bb56d471).
+SP=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-aeb3a323275a772bb
+TARAF=$1; shift
+case $TARAF in yeni) R=$W;; taban) R=/dev/shm/d4a11-eski;; *) echo "taraf?"; exit 2;; esac
+D=$SP/d4a11
+mkdir -p $D/kahin $D/kanit /dev/shm/d4a11-tmp
+cd $R || exit 1
+for item in "$@"; do
+  j=${item%@*}; tz=${item#*@}
+  TZA=$(echo $tz | tr '/' '-')
+  O=/dev/shm/d4a11-surucu-$TARAF-$TZA
+  case $j in
+    cari) C=(npm run test:kahin-cari);;
+    defter) C=(npm run test:kahin-defter);;
+    surucu) rm -rf $O; C=(node test/bagimsiz/muhasebe-surucu/kos.mjs --program $R --cikti $O);;
+  esac
+  echo "=== $TARAF $j $tz başla $(date -u +%H:%M:%S) yük $(cat /proc/loadavg)"
+  TZ=$tz HUKUK_LICENSE_URL=http://127.0.0.1:9 TMPDIR=/dev/shm/d4a11-tmp KANIT_DIR=$D/kanit timeout -k 5 3600 bash $SP/yuk-kilit.sh timeout -k 5 1800 node $W/tools/kanit.mjs kos d4a11-kahin-$j-$TARAF-$TZA -- "${C[@]}" > $D/kahin/kahin-$j-$TARAF-$TZA.out 2>&1
+  echo "=== $TARAF $j $tz çıkış $? bitiş $(date -u +%H:%M:%S)"
+  [ "$j" = surucu ] && rm -rf $O
+done
+echo "KAHIN11 $TARAF BITTI"

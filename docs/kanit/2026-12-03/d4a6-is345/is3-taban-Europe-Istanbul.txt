@@ -1,0 +1,270 @@
+(node:27928) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27928) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ D4a TUR 6 — İş 3 / KDV Özeti detayı: K'den önce tarihli, KDV dönemi K'den sonraki alış faturası devirli dosyada devirsizle AYNI satırda
+  ✔ ön koşul (devirsiz, girdilerden elle): Ocak alış %20 1 belge 300 / 60; Şubat alış %10 100 / 10 ve %20 200 / 40 (28.9703ms)
+  ✔ kuru koşu ve takaslı devir biter ('done'; ölçüm şartı atlanmadan) (0.200885ms)
+  ✖ yeni yıl dosyası: iki alış faturasının KDV satırları devir izli (A-12 bir oran, A-13 iki oran); devirsiz dosyada tablo boş (0.220111ms)
+  ✖ KDV Özeti (Ocak): satırlar, TOPLAM satırları ve özet devirli = devirsiz (47.758659ms)
+  ✖ KDV Özeti (Şubat): satırlar, TOPLAM satırları ve özet devirli = devirsiz (60.249888ms)
+  ✖ KDV Özeti (Yıl): satırlar, TOPLAM satırları ve özet devirli = devirsiz (63.793974ms)
+  ✖ KDV Özeti (ay ortası): satırlar, TOPLAM satırları ve özet devirli = devirsiz (69.441886ms)
+  ✔ yeni yıl Mutabakat Testi yeşil (14.011446ms)
+✖ D4a TUR 6 — İş 3 / KDV Özeti detayı: K'den önce tarihli, KDV dönemi K'den sonraki alış faturası devirli dosyada devirsizle AYNI satırda (6736.04237ms)
+(node:27929) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27929) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ D4a TUR 6 — İş 3 / BM-6: ödeme rolündeki açık kalem işaretle (devir_role) tek borç sırasına ÖDEME olarak girer; devirli = devirsiz
+  ✔ kuru koşu biter ('done') (0.908788ms)
+  ✔ takaslı devir biter ('done'; ölçüm şartı atlanmadan) (0.207684ms)
+  ✖ yeni yıl dosyası: T1 / T2'nin açık kalemi borç satırı + devir_role 'odeme'; M'ninki ve öbür bütün satırlar işaretsiz ('') (0.349729ms)
+  ✖ faturalar (Ödenen / Açık / durum), Cari Listesi, cari kartı, Vade Takip, Ocak Tahsilat raporu ve Kasa Hareketleri: devirli = devirsiz (123.191498ms)
+  ✔ yeni yıl Mutabakat Testi yeşil (19.185126ms)
+✖ D4a TUR 6 — İş 3 / BM-6: ödeme rolündeki açık kalem işaretle (devir_role) tek borç sırasına ÖDEME olarak girer; devirli = devirsiz (7323.907413ms)
+ℹ tests 13
+ℹ suites 2
+ℹ pass 6
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7947.37724
+
+✖ failing tests:
+
+test at test/devir-d4a6-kdv-ozeti.test.mjs:86:3
+✖ yeni yıl dosyası: iki alış faturasının KDV satırları devir izli (A-12 bir oran, A-13 iki oran); devirsiz dosyada tablo boş (0.220111ms)
+  Error: no such table: vat_invoice_openings
+      at prepare (file:///dev/shm/d4a6-eski/eski/server/lib/db.mjs:79:22)
+      at query (file:///dev/shm/d4a6-eski/eski/server/lib/db.mjs:378:14)
+      at Object.all (file:///dev/shm/d4a6-eski/eski/server/lib/db.mjs:396:28)
+      at TestContext.<anonymous> (file:///dev/shm/d4a6-eski/eski/test/devir-d4a6-kdv-ozeti.test.mjs:87:36)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    code: 'ERR_SQLITE_ERROR',
+    errcode: 1,
+    errstr: 'SQL logic error'
+  }
+
+test at test/devir-d4a6-kdv-ozeti.test.mjs:93:5
+✖ KDV Özeti (Ocak): satırlar, TOPLAM satırları ve özet devirli = devirsiz (47.758659ms)
+  AssertionError [ERR_ASSERTION]: satırlar
+  + actual - expected
+  
+    [
+      [
+        'Ocak 2027',
+  -     'Alış',
+  -     '%20',
+  -     '1',
+  -     '300,00 TL',
+  -     '60,00 TL',
+  -     '0,00 TL'
+  -   ],
+  -   [
+  -     'Ocak 2027',
+        'Satış',
+        '%20',
+        '1',
+        '700,00 TL',
+        '140,00 TL',
+  
+      at TestContext.<anonymous> (file:///dev/shm/d4a6-eski/eski/test/devir-d4a6-kdv-ozeti.test.mjs:96:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'Ocak 2027', 'Satış', '%20', '1', '700,00 TL', '140,00 TL', '0,00 TL' ] ],
+    expected: [ [ 'Ocak 2027', 'Alış', '%20', '1', '300,00 TL', '60,00 TL', '0,00 TL' ], [ 'Ocak 2027', 'Satış', '%20', '1', '700,00 TL', '140,00 TL', '0,00 TL' ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/devir-d4a6-kdv-ozeti.test.mjs:93:5
+✖ KDV Özeti (Şubat): satırlar, TOPLAM satırları ve özet devirli = devirsiz (60.249888ms)
+  AssertionError [ERR_ASSERTION]: satırlar
+  + actual - expected
+  
+  + []
+  - [
+  -   [
+  -     'Şubat 2027',
+  -     'Alış',
+  -     '%10',
+  -     '1',
+  -     '100,00 TL',
+  -     '10,00 TL',
+  -     '0,00 TL'
+  -   ],
+  -   [
+  -     'Şubat 2027',
+  -     'Alış',
+  -     '%20',
+  -     '1',
+  -     '200,00 TL',
+  -     '40,00 TL',
+  -     '0,00 TL'
+  -   ]
+  - ]
+  
+      at TestContext.<anonymous> (file:///dev/shm/d4a6-eski/eski/test/devir-d4a6-kdv-ozeti.test.mjs:96:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ [ 'Şubat 2027', 'Alış', '%10', '1', '100,00 TL', '10,00 TL', '0,00 TL' ], [ 'Şubat 2027', 'Alış', '%20', '1', '200,00 TL', '40,00 TL', '0,00 TL' ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/devir-d4a6-kdv-ozeti.test.mjs:93:5
+✖ KDV Özeti (Yıl): satırlar, TOPLAM satırları ve özet devirli = devirsiz (63.793974ms)
+  AssertionError [ERR_ASSERTION]: satırlar
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      [
+        'Ocak 2027',
+  -     'Alış',
+  -     '%20',
+  -     '1',
+  -     '300,00 TL',
+  -     '60,00 TL',
+  -     '0,00 TL'
+  -   ],
+  -   [
+  -     'Ocak 2027',
+        'Satış',
+        '%20',
+        '1',
+        '700,00 TL',
+        '140,00 TL',
+  ...
+        'Şubat 2027',
+  -     'Alış',
+  -     '%10',
+  -     '1',
+  -     '100,00 TL',
+  -     '10,00 TL',
+  -     '0,00 TL'
+  -   ],
+  -   [
+  -     'Şubat 2027',
+  -     'Alış',
+  -     '%20',
+  -     '1',
+  -     '200,00 TL',
+  -     '40,00 TL',
+  -     '0,00 TL'
+  -   ],
+  -   [
+  -     'Şubat 2027',
+        'Sonraki Döneme Devreden KDV',
+        '',
+        '',
+        '',
+        '50,00 TL',
+  
+      at TestContext.<anonymous> (file:///dev/shm/d4a6-eski/eski/test/devir-d4a6-kdv-ozeti.test.mjs:96:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'Ocak 2027', 'Satış', '%20', '1', '700,00 TL', '140,00 TL', '0,00 TL' ], [ 'Ocak 2027', 'Ödenecek KDV', '', '', '', '80,00 TL', '' ], [ 'Şubat 2027', 'Sonraki Döneme Devreden KDV', '', '', '', '50,00 TL', '' ] ],
+    expected: [ [ 'Ocak 2027', 'Alış', '%20', '1', '300,00 TL', '60,00 TL', '0,00 TL' ], [ 'Ocak 2027', 'Satış', '%20', '1', '700,00 TL', '140,00 TL', '0,00 TL' ], [ 'Ocak 2027', 'Ödenecek KDV', '', '', '', '80,00 TL', '' ], [ 'Şubat 2027', 'Alış', '%10', '1', '100,00 TL', '10,00 TL', '0,00 TL' ], [ 'Şubat 2027', 'Alış', '%20', '1', '200,00 TL', '40,00 TL', '0,00 TL' ], [ 'Şubat 2027', 'Sonraki Döneme Devreden KDV', '', '', '', '50,00 TL', '' ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/devir-d4a6-kdv-ozeti.test.mjs:93:5
+✖ KDV Özeti (ay ortası): satırlar, TOPLAM satırları ve özet devirli = devirsiz (69.441886ms)
+  AssertionError [ERR_ASSERTION]: satırlar
+  + actual - expected
+  
+  + []
+  - [
+  -   [
+  -     'Şubat 2027',
+  -     'Alış',
+  -     '%10',
+  -     '1',
+  -     '100,00 TL',
+  -     '10,00 TL',
+  -     '0,00 TL'
+  -   ],
+  -   [
+  -     'Şubat 2027',
+  -     'Alış',
+  -     '%20',
+  -     '1',
+  -     '200,00 TL',
+  -     '40,00 TL',
+  -     '0,00 TL'
+  -   ]
+  - ]
+  
+      at TestContext.<anonymous> (file:///dev/shm/d4a6-eski/eski/test/devir-d4a6-kdv-ozeti.test.mjs:96:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ [ 'Şubat 2027', 'Alış', '%10', '1', '100,00 TL', '10,00 TL', '0,00 TL' ], [ 'Şubat 2027', 'Alış', '%20', '1', '200,00 TL', '40,00 TL', '0,00 TL' ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/devir-d4a6-odeme-rolu.test.mjs:96:3
+✖ yeni yıl dosyası: T1 / T2'nin açık kalemi borç satırı + devir_role 'odeme'; M'ninki ve öbür bütün satırlar işaretsiz ('') (0.349729ms)
+  Error: no such column: devir_role
+      at prepare (file:///dev/shm/d4a6-eski/eski/server/lib/db.mjs:79:22)
+      at query (file:///dev/shm/d4a6-eski/eski/server/lib/db.mjs:378:14)
+      at Object.all (file:///dev/shm/d4a6-eski/eski/server/lib/db.mjs:396:28)
+      at TestContext.<anonymous> (file:///dev/shm/d4a6-eski/eski/test/devir-d4a6-odeme-rolu.test.mjs:98:24)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    code: 'ERR_SQLITE_ERROR',
+    errcode: 1,
+    errstr: 'SQL logic error'
+  }
+
+test at test/devir-d4a6-odeme-rolu.test.mjs:105:3
+✖ faturalar (Ödenen / Açık / durum), Cari Listesi, cari kartı, Vade Takip, Ocak Tahsilat raporu ve Kasa Hareketleri: devirli = devirsiz (123.191498ms)
+  AssertionError [ERR_ASSERTION]: T1 faturası
+  + actual - expected
+  
+    [
+      [
+        'AL-1',
+        'overdue',
+  +     0,
+  +     1500
+  -     1000,
+  -     500
+      ]
+    ]
+  
+      at TestContext.<anonymous> (file:///dev/shm/d4a6-eski/eski/test/devir-d4a6-odeme-rolu.test.mjs:112:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'AL-1', 'overdue', 0, 1500 ] ],
+    expected: [ [ 'AL-1', 'overdue', 1000, 500 ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+Europe/Istanbul çıkış 1

@@ -1,0 +1,17 @@
+# D4a TUR 11 — nakit-hiz çıktılarının birleşik medyanı (yalnız GEÇERLİ turlar): python3 -I nakit-ozet.py <çıktı...>
+import re, sys, statistics
+for f in sys.argv[1:]:
+    data = {}; et = None; ok = False
+    for line in open(f, encoding="utf-8"):
+        m = re.match(r"=== tur \d+ · (eski|yeni) · \S+ · (GEÇERLİ|GEÇERSİZ)", line)
+        if m:
+            et, ok = m.group(1), m.group(2) == "GEÇERLİ"; continue
+        m = re.match(r"(nakitAkisi|alacakYaslandirma): ms ([\d / ]+) ·", line)
+        if m and et and ok:
+            data.setdefault((m.group(1), et), []).extend(int(x) for x in m.group(2).split(" / "))
+    print(f.rsplit("/", 1)[-1])
+    for yol in ("nakitAkisi", "alacakYaslandirma"):
+        a, b = data.get((yol, "eski"), []), data.get((yol, "yeni"), [])
+        if a and b:
+            ma, mb = statistics.median(a), statistics.median(b)
+            print(f"  {yol}: taban medyan {ma:.0f} ms (n {len(a)}, en az {min(a)}) · bu tur medyan {mb:.0f} ms (n {len(b)}, en az {min(b)}) · fark {100 * (mb - ma) / ma:+.1f}%")

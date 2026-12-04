@@ -1,0 +1,20 @@
+# D4a TUR 11 — İş 7 hız tablosu: python3 -I hiz-tablo.py <ek> ...  (ek: UTC-ilk, UTC, Europe-Istanbul) — hiz11-<eski|yeni>-<ek>.json okunur.
+import json, sys, os
+D = "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a11/hiz"
+for ek in sys.argv[1:]:
+    p = {t: f"{D}/hiz11-{t}-{ek}.json" for t in ("eski", "yeni")}
+    if not all(os.path.exists(x) for x in p.values()):
+        print(f"=== {ek}: EKSİK"); continue
+    E, Y = (json.load(open(p[t])) for t in ("eski", "yeni"))
+    print(f"=== {ek} · yük başta eski {E['load']} / yeni {Y['load']} · sonda eski {E.get('loadEnd')} / yeni {Y.get('loadEnd')}")
+    print("| yol | taban ms (3 çağrı) · medyan · döngü en çok | bu tur ms · medyan · döngü en çok | özet aynı mı |")
+    for k in Y["olcum"]:
+        a, b = E["olcum"].get(k, {}), Y["olcum"][k]
+        same = "AYNI" if a.get("ozet") == b.get("ozet") else f"FARKLI ({a.get('ozet')} ↔ {b.get('ozet')})"
+        print(f"| {k} | {a.get('ms')} · {a.get('medyan')} · {a.get('donguEnCok')} | {b.get('ms')} · {b.get('medyan')} · {b.get('donguEnCok')} | {same} |")
+    for k in ("onIzleme2Ms", "dryMs", "onIzleme3Ms", "takasMs", "yeniYilMutabakatMs"):
+        print(f"| {k} | {E.get(k)} | {Y.get(k)} | |")
+    print(f"durum: eski ön izleme {E.get('onIzleme2State')} / dry {E.get('dryState')} / takas {E.get('takasState')} · yeni {Y.get('onIzleme2State')} / {Y.get('dryState')} / {Y.get('takasState')}")
+    print(f"yeni yıl Mutabakat: eski {E.get('yeniYilMutabakat')} · yeni {Y.get('yeniYilMutabakat')}")
+    print("alt ↔ ana eşit mi: eski", {y: v["esit"] for y, v in E.get("altAna", {}).items()}, "· yeni", {y: v["esit"] for y, v in Y.get("altAna", {}).items()})
+    print(f"mahsup: eski {sum(1 for m in E.get('mahsup', []) if m['status'] == 200)}/{len(E.get('mahsup', []))} 200 · yeni {sum(1 for m in Y.get('mahsup', []) if m['status'] == 200)}/{len(Y.get('mahsup', []))} 200; taslak {E.get('drafts')} / {Y.get('drafts')}; hata {E.get('failed')} / {Y.get('failed')}")

@@ -1,0 +1,30 @@
+surucu UTC: fark.json eski 171 yeni 171 · yalnız eskide [] · yalnız yenide [] · bayt farkı olan 2 ['s04-gider-yansitma-stopaj-devir.fark.json', 's130-kd-esmm-defter-turu-devir.fark.json']
+surucu Europe-Istanbul: fark.json eski 171 yeni 171 · yalnız eskide [] · yalnız yenide [] · bayt farkı olan 2 ['s04-gider-yansitma-stopaj-devir.fark.json', 's130-kd-esmm-defter-turu-devir.fark.json']
+ozet.json (program yolu ve süre alanları hariç): farklı üst anahtar ['bekleyen', 'bekleyenOlay', 'durdurur', 'etiketSay', 'redFark', 'say', 'sonuclar', 'uygulanamayan']
+ozet.say eski {'AYNI': 18764, 'U': 466, 'P': 24, 'K': 90, 'R': 24, 'SINIFLANMADI': 8, 'OLCULEMEDI': 422, 'SUSMA': 22} · yeni {'AYNI': 18836, 'U': 474, 'P': 24, 'K': 90, 'R': 24, 'SINIFLANMADI': 8, 'OLCULEMEDI': 422, 'SUSMA': 22}
+konsol cari UTC: satır eski 670 yeni 0 · farklı satır 670
+konsol cari Europe-Istanbul: yeni YOK (sürücü iki TZ'yi tek koşuda yazar — UTC dosyasında)
+konsol defter UTC: satır eski 32 yeni 32 · farklı satır 1
+    [31] eski: [kanit] d4a7-kahin-defter-KOD-UTC: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit X +N izlenmeyen · linux X x64 · Node v22.23.4
+    [31] yeni: [kanit] d4a8-kahin-defter-KOD-UTC: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit X +N izlenmeyen · linux X x64 · Node v22.23.4
+konsol defter Europe-Istanbul: satır eski 32 yeni 32 · farklı satır 1
+    [31] eski: [kanit] d4a7-kahin-defter-KOD-Europe-Istanbul: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit X +N izlenmeyen · linux X x64 · Node v2
+    [31] yeni: [kanit] d4a8-kahin-defter-KOD-Europe-Istanbul: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit X +N izlenmeyen · linux X x64 · Node v2
+konsol surucu UTC: satır eski 949 yeni 957 · farklı satır 325
+    [14] eski: s01-satis-tahsilat-nakit [TZ=UTC]: 9 olay · yapıldı 6 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok Xms
+    [14] yeni: rastgele-7 [TZ=UTC]: 1068 olay · yapıldı 1056 · red 1 · api_yok 0 · uygulanmadı 1 · sürücü hatası 0 · olay döngüsü en çok Xms
+    [15] eski:     s01-satis-tahsilat-nakit [UTC] öz denetim TAMAM · AYNI 12 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · 
+    [15] yeni:     rastgele-7 [UTC] öz denetim TAMAM · AYNI 488 · U 10 · P 3 · K 0 · R 0 · SINIFLANMADI 2 · ÖLÇÜLEMEDİ 55 · SUSMA 0 (adım 0, ara 0) · red farkı 1 · adım farkı 
+    [16] eski: rastgele-7 [TZ=UTC]: 1068 olay · yapıldı 1056 · red 1 · api_yok 0 · uygulanmadı 1 · sürücü hatası 0 · olay döngüsü en çok Xms
+    [16] yeni: s01-satis-tahsilat-nakit [TZ=UTC]: 9 olay · yapıldı 6 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok Xms
+    [17] eski:     rastgele-7 [UTC] öz denetim TAMAM · AYNI 488 · U 10 · P 3 · K 0 · R 0 · SINIFLANMADI 2 · ÖLÇÜLEMEDİ 55 · SUSMA 0 (adım 0, ara 0) · red farkı 1 · adım farkı 
+    [17] yeni:     s01-satis-tahsilat-nakit [UTC] öz denetim TAMAM · AYNI 12 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · 
+    [28] eski: s04-gider-yansitma-stopaj-devir [TZ=UTC]: 21 olay · yapıldı 13 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok Xms
+    [28] yeni: s04-gider-yansitma-stopaj-devir [TZ=UTC]: 22 olay · yapıldı 14 · red 2 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok Xms
+    [29] eski:     s04-gider-yansitma-stopaj-devir [UTC] öz denetim TAMAM · AYNI 146 · U 4 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red fa
+    [29] yeni:     s04-gider-yansitma-stopaj-devir [UTC] öz denetim TAMAM · AYNI 164 · U 8 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red fa
+    [30] eski: s04-gider-yansitma-stopaj-devir [TZ=Europe/Istanbul]: 21 olay · yapıldı 13 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok Xms
+    [30] yeni: s04-gider-yansitma-stopaj-devir [TZ=Europe/Istanbul]: 22 olay · yapıldı 14 · red 2 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok Xms
+    [31] eski:     s04-gider-yansitma-stopaj-devir [Europe/Istanbul] öz denetim TAMAM · AYNI 146 · U 4 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara
+    [31] yeni:     s04-gider-yansitma-stopaj-devir [Europe/Istanbul] öz denetim TAMAM · AYNI 164 · U 8 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara
+konsol surucu Europe-Istanbul: eski YOK (sürücü iki TZ'yi tek koşuda yazar — UTC dosyasında)

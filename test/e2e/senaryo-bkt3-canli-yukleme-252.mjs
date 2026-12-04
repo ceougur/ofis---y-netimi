@@ -9,7 +9,8 @@
 //   Q) Sessiz ofis (≥ 3 planlı yenileme) → eşitleme 0, yenileme kaynaklı istek 0 (BKT-2 F2 kazancı; mutant: işaretsizken de yükleme).
 //   T) Kayıtlar tablosu: tablonun yenilemesi (arayüz paketinin kendi fetch'i) düşer → ağ gelince tablo yeniden istenir (taban 0).
 //   L) Cari Listesi (Tahsilat Dönemi Bugün) açık: liste yenilemesi düşer → ağ gelince liste tazelenir (Ali 650, kart).
-//   R) Rapor Merkezi (Cari Bazında Tahsilat, Bugün) açık: ön izleme yenilemesi düşer → ağ gelince tazelenir (Toplam 675).
+//   R) Rapor Merkezi (Cari Bazında Tahsilat, Bugün) açık: ön izleme yenilemesi düşer → ağ gelince KENDİLİĞİNDEN yenilenmez, yazı kalır; Ön İzle ile Toplam 675
+//      (2.5.2 D4a TUR 11 İş R — S-DKBKT3-1 = B: BKT-3'ün Rapor Merkezi kısmı geri alındı; önceki beklenti 'ağ gelince tazelenir').
 // Lisans servisi yok (ders 30); "bugün" bir kez okunur (ders 22); pencere seçicisi en üstteki görünür pencere (ders 39).
 // Çalıştırma: LANG=tr_TR.UTF-8 node test/e2e/senaryo-bkt3-canli-yukleme-252.mjs   (eski kod: DEPO=<eski kök> node <bu dosya>)
 import "../fixtures/surec-saati-sabah.mjs";
@@ -280,7 +281,7 @@ try {
   await escClose(page);
 
   // ---------- R) Rapor Merkezi ----------
-  console.log("\n■ R) Rapor Merkezi → Cari Bazında Tahsilat (Bugün): ön izleme yenilemesi kopuklukta düşer → ağ gelince tazelenir");
+  console.log("\n■ R) Rapor Merkezi → Cari Bazında Tahsilat (Bugün): ön izleme yenilemesi kopuklukta düşer → ağ gelince kendiliğinden yenilenmez, Ön İzle ile tazelenir");
   await page.click('.hof-side-item[data-action="analytics"]');
   await page.waitForSelector(`${MODAL} .hof-rep .hof-rep-tabs`, { timeout: 10000 });
   await page.click(`${MODAL} .hof-rep [data-tab="all"]`);
@@ -312,7 +313,13 @@ try {
   await nextHellos(1);
   await pause(3000);
   const reqR = finishedSince(markR2, /report-center\/cari-tahsilat/);
-  ok(reqR >= 1 && money(await footTotal()) === 675, `ağ gelince ön izleme tazelendi: istek ${reqR}, Toplam ${await footTotal() || "(tablo yok)"} (beklenen 675; taban: istek 0)`);
+  // 2.5.2 D4a TUR 11 İş R (S-DKBKT3-1 = B): Rapor Merkezi'nde BKT-3'ün yeniden deneme kısmı geri alındı — düşen ön izleme ağ gelince KENDİLİĞİNDEN yenilenmez,
+  // 'Sunucuya ulaşılamadı' yazısı kalır, kullanıcı Ön İzle'ye basar (2.5.1 davranışı). Önceki beklenti: istek ≥ 1, Toplam 675.
+  const failText = await page.$eval(`${RC} [data-rc-main]`, node => node.textContent.replace(/\s+/g, " "));
+  ok(reqR === 0 && /Sunucuya ulaşılamadı/.test(failText), `ağ gelince ön izleme kendiliğinden yenilenmez (S-DKBKT3-1 = B): istek ${reqR} (beklenen 0), 'Sunucuya ulaşılamadı' yazısı ${/Sunucuya ulaşılamadı/.test(failText) ? "kalır" : "YOK"}`);
+  await page.click(`${RC} [data-rc-run]`);
+  await settle();
+  ok(money(await footTotal()) === 675, `Ön İzle ile ön izleme tazelendi: Toplam ${await footTotal() || "(tablo yok)"} (beklenen 675)`);
   table.push(["Rapor Merkezi (Cari Bazında Tahsilat)", reqR, await footTotal()]);
   await shot("R-rapor-merkezi-kopukluktan-sonra");
   await escClose(page);

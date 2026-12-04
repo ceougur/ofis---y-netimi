@@ -3,6 +3,7 @@
 // Ocak tahsilatı 1.000 TL, güncel açık bakiye 5.000 TL görünmeli. Yaşlandırma raporu da faturanın orijinal vadesini göstermeli."
 // Devirli dosyayı TEST YARDIMCISI kurar (test/fixtures/devir-d4a-yeni-yil.mjs — D4b'nin yerine geçmez). Ölçüt: DEVİRLİ = DEVİRSİZ; raporlar ekran = PDF = Excel.
 // Devir açılış satırları (devir_run) satış / tahsilat / ödeme raporlarına GİRMEZ; 03.10 kuralı (Excel'den gelen açılış tahsilat toplamına dahil) devir_run'sız açılışta AYNEN.
+// DERS 59 (D4a TUR 11): vade 20.12.2026 verisi yaşlandırmada doğru ile yanlışı ayırmaz (ikisi de 1–30) — ayırt edici ikinci veri (vade 30.11.2026, iki seçenek) dosyanın sonunda.
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import { iletiDenetimi } from "../server/lib/devir/iletiler.mjs";
@@ -142,4 +143,41 @@ describe("D4a tur 1 — uzmanın ilk kabul testi (ekran / rapor) + S-UZ-1 + devi
     assert.equal(again.status, 200, JSON.stringify(again.data).slice(0, 300));
     assert.equal(devirli.store.get("SELECT opening_date AS d FROM bank_accounts WHERE id = ?", fresh.id).d, "2027-01-03", "kendi açılış günü korunur");
   });
+});
+
+// 2.5.2 D4a TUR 11 İş 1 (DK B4 — BM-D4A9-5 (2); DERS 59): yukarıdaki veri (vade 20.12.2026) doğruyu yanlıştan AYIRMIYORDU — doğru (asıl vade, 16 gün) da yanlış (devrin
+// Borç Toplamı satırı kalanı önce üstlenir, 01.01 → 4 gün) da 1–30 güne düşer. AYIRT EDİCİ İKİNCİ VERİ: vade 30.11.2026 → doğru dilim 31–60 (36 gün); yanlış yollar:
+// toplam satırı önce → 1–30: 4.000 + 31–60: 1.000; açık kalem devir gününden → 1–30: 5.000 (gecikme 4); belge gününden (10.11) → 31–60 ama gecikme 56. İki devir seçeneğinde.
+describe("D4a TUR 11 — uzman verisi vade 30.11.2026: yaşlandırma asıl vadeyle 31–60 gün, iki devir seçeneğinde devirli = devirsiz", () => {
+  let devirsiz;
+  const devirli = {};
+  let accountId;
+  before(async () => {
+    devirsiz = await boot({ now: NOW });
+    const api = devirsiz.api;
+    accountId = (await must("cari", api.post("/api/workspace/accounts", { name: "Uzman Müşterisi", type: "customer" }))).id;
+    await must("kasa açılışı", api.post("/api/workspace/cash/opening", { amount: "10000", date: "2026-01-01" }));
+    await must("Kasım faturası", api.post("/api/workspace/invoices", { kind: "sale", accountId, issueDate: "2026-11-10", lines: [{ name: "Hizmet", qty: 1, unitPrice: 10000, discountRate: 0, vatRate: 0 }], payment: { ...pay, dueDate: "2026-11-30" }, force: true }));
+    await must("Aralık tahsilatı", api.post(`/api/workspace/accounts/${accountId}/entries`, { kind: "in", amount: "4000", date: "2026-12-15", note: "Aralık", method: "cash", cashForce: true }));
+    await must("2 Ocak tahsilatı", api.post(`/api/workspace/accounts/${accountId}/entries`, { kind: "in", amount: "1000", date: "2027-01-02", note: "Ocak", method: "cash", cashForce: true }));
+    for (const option of ["borc-alacak", "sadece-bakiye"]) devirli[option] = await devirliKur(devirsiz, { K, option, now: NOW });
+  });
+  after(async () => {
+    for (const side of Object.values(devirli)) await side?.server.close();
+    await devirsiz?.server.close();
+  });
+
+  for (const option of ["borc-alacak", "sadece-bakiye"]) {
+    it(`${option}: Vade Gecikme 36, 1–30 gün 0, 31–60 gün 5.000; satır ('Faturasız' dışında) devirli = devirsiz`, async () => {
+      const rows = [];
+      for (const side of [devirsiz, devirli[option]]) {
+        const report = await must("alacak-yaslandirma", side.api.get("/api/workspace/report-center/alacak-yaslandirma"));
+        const row = report.rows.find(cells => cells[0] === "Uzman Müşterisi");
+        assert.ok(row, JSON.stringify(report.rows).slice(0, 400));
+        assert.deepEqual([row[1], money(row[3]), money(row[4])], ["36", 0, 5000], `${side === devirsiz ? "devirsiz" : "devirli"}: ${JSON.stringify(row)}`);
+        rows.push(row.filter((_, index) => index !== 7));
+      }
+      assert.deepEqual(rows[1], rows[0]);
+    });
+  }
 });

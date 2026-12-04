@@ -288,8 +288,10 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
     // MM4 (2.4.3, göç 29): açılış stoku — işaretli (is_opening) yalnız miktar girişi; değeri miktar × hareketin birim fiyatı (kuruşa yuvarlanır). Ürün
     // sonradan silinse de açılış deftere girer (aralıklı envanter: 153 = dönem başı + alışlar; peşin alım gibi). v28 ve öncesi dosyada kolon yok: satır yok.
     if (has("stock_moves") && store.all("PRAGMA table_info(stock_moves)").some(column => column.name === "is_opening")) {
+      // 2.5.2 D4a TUR 6 (S-D4A4-1 = A): devir izli açılışın değeri hareketin tutarı (general-ledger.mjs stockOpeningValue); eski dosyada sütun yok: ''.
+      const stockDevir = hasColumn("stock_moves", "devir_run") ? "m.devir_run" : "''";
       out.stockOpenings = all(
-        `SELECT m.id, m.rowid AS seq, m.qty, m.unit_price AS unitPrice, m.date, m.note, COALESCE(i.name, '') AS itemName, COALESCE(i.unit, '') AS unit FROM stock_moves m LEFT JOIN stock_items i ON i.id = m.item_id
+        `SELECT m.id, m.rowid AS seq, m.qty, m.unit_price AS unitPrice, m.amount, ${stockDevir} AS devirRun, m.date, m.note, COALESCE(i.name, '') AS itemName, COALESCE(i.unit, '') AS unit FROM stock_moves m LEFT JOIN stock_items i ON i.id = m.item_id
          WHERE ${X}m.is_opening = 1 AND m.kind = 'in' AND m.pay = 'none'${where("m", [[set?.moves, own("m_moves")]], "AND")}`,
         wanted(set?.moves),
       );
@@ -427,6 +429,23 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
       }
       if (groups.size) out.vouchers = [...(out.vouchers || []), ...groups.values()];
     }
+    // 2.5.2 D4a TUR 6 (göç 60; BM-D4A4-1 (3)): kayıt tahsilatı alt defterinin devir açılışı (336.90 — devrin gününde, açılış sınıfı, karşı 519). Kayıt tahsilatı satırı değildir (Tahsilat
+    // raporları, Kasa / Banka okuyucuları görmez). Fiş defterine YAZILMAZ (alt defter hesabı — K6); süzgeçli kurulumda yok (KDV açılışı gibi: yazımı yalnız devir uygulayıcısı yapar).
+    if (!filter && has("payment_openings")) {
+      const opened = [];
+      for (const row of store.all("SELECT id, rowid AS seq, account, sub, minor, date FROM payment_openings ORDER BY date, rowid")) {
+        const minor = Number(row.minor) || 0;
+        if (!minor) continue;
+        opened.push({
+          id: `devir-payment:${row.id}`, seq: FREE_SEQ + Number(row.seq), date: row.date, cls: "opening", label: "Devir Açılışı", text: "Devir · Kayıt Tahsilatı Açılışı",
+          lines: [
+            { account: String(row.account), sub: String(row.sub || ""), party: "", debit: minor > 0 ? minor : 0, credit: minor < 0 ? -minor : 0 },
+            { account: "519", sub: "", party: "", debit: minor < 0 ? -minor : 0, credit: minor > 0 ? minor : 0 },
+          ],
+        });
+      }
+      if (opened.length) out.vouchers = [...(out.vouchers || []), ...opened];
+    }
     // 2.5.0 Ç7b tur 2c (KURAL GEÇİŞ GÜNÜ; lib/ledger-rule-shift.mjs): KG-3 / KG-8 / F-08'in eski ↔ yeni yönü — süzgeçli kurulumda da aynı (tek tanım; iki küçük sorgu).
     out.ruleShift = ruleShiftOf(store);
     return out;
@@ -474,6 +493,11 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
     // Tur 2c (KURAL GEÇİŞ GÜNÜ; lib/ledger-rule-shift.mjs): geçiş gününde / öncesinde tarihli tahsilat eski yönde (602) — 336'ya katılmaz.
     const shift = ruleShiftOf(store);
     if (has("payments")) out[336] = roundMoney(out[336] - Number(store.get(`SELECT COALESCE(SUM(CAST(ROUND(amount * 100) AS INTEGER)), 0) AS n FROM payments WHERE NOT ${oldCollectionSql(shift, "date")}`).n) / 100);
+    // 2.5.2 D4a TUR 6 (göç 60): kayıt tahsilatı alt defterinin devir açılışı (336.90) alt defterin parçasıdır (≤K kayıt tahsilatları budandı) — 336'nın beklenenine katılır. Devirsiz dosyada satır yok.
+    if (has("payment_openings")) {
+      const opened = Number(store.get("SELECT COALESCE(SUM(minor), 0) AS n FROM payment_openings WHERE account = '336'").n) || 0;
+      if (opened) out[336] = roundMoney(out[336] + opened / 100);
+    }
     // Çek/senet alt defteri (2.2.0 İz 4.2, plan §3.11a): portföydeki alınan çek 101, senet 121; ödenecek verilen çek 103, senet 321. 121/321
     // satırı yalnız senet girilmişse (silinmiş olsa da) açılır: senet kullanmayan kurulumun Defter Mutabakatı ve Mutabakat Testi'nin denetim
     // listesi 2.1.0 ile aynı kalır (300/309 kuralı gibi). Senedi olmayan veride yevmiye 121/321'e satır yazmaz.

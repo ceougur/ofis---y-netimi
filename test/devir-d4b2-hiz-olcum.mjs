@@ -1,8 +1,7 @@
 // 2.5.2 D4b TUR 2 — HIZ VE OLAY DÖNGÜSÜ ÖLÇÜMÜ (kalıcı test DEĞİL; npm test'e girmez — .test.mjs değil). Ders 47, 52, 53; görev maddeleri 5–6.
 // TAM AKIŞ uçlardan (ön izleme → takaslı devir: kip → devir yedeği → alan → iş parçacığı (kopya, plan, arşiv, yeni yıl, değişmezler) → takas → [002: yeniden açılış]) ana oturumun temiz
 // 100 bin verisinin KOPYASINDA. Ana iş parçacığının olay döngüsü gecikmesi AŞAMA AŞAMA (her aşama geçişinde histogram okunur ve sıfırlanır — __devirUygulamaTest.izle).
-// 100 bin eğitim verisi takas şartında (bekleyen değişmez: açık kalem — D4a TUR 2; hesabı atanmamış 102.00 / 108.00) durduğundan ölçümde şart ATLANIR (olcumSartAtla — YALNIZ ÖLÇÜM;
-// takasın süresi dosya boyuna bağlı, değişmezlere değil) — raporda yazılır. Kullanım (ölçüm kilidiyle):
+// 2.5.2 D4a TUR 6 (İş 6; BM-D4A3-1 (4)): ölçüm şartı atlama kancası KALDIRILDI — 100 bin eğitim verisinde takaslı devir şartla biter (D4a TUR 6 İş 1–2). Kullanım (ölçüm kilidiyle):
 //   flock -x <not defteri>/olcum.lock node test/devir-d4b2-hiz-olcum.mjs <veri kopyası (data/)> <K> <bugün> <şirket: 001 | 002>
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -53,7 +52,6 @@ for (;;) {
 }
 close("baslat");
 routes.__devirUygulamaTest.izle = asama => close(asama);
-routes.__devirUygulamaTest.olcumSartAtla = true;
 const total0 = performance.now();
 let job;
 try {
@@ -66,7 +64,6 @@ try {
   }
 } finally {
   routes.__devirUygulamaTest.izle = null;
-  routes.__devirUygulamaTest.olcumSartAtla = false;
 }
 close("yeniden-acilis");
 // 002: yeni yıl dosyasıyla şirketin yeniden açılışı (ilk istek) — ana iş parçacığında.

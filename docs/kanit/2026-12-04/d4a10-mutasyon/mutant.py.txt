@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+# D4a TUR 10 — İş 11 mutasyon: her kural için bir mutant, ayrı kopyada (/dev/shm/d4a10-mut), iki TZ. Her mutant: dosyada TEK yerde değişiklik → ilgili test(ler) → geri al (git checkout).
+# Kullanım: python3 -I mutant.py <TZ> [mutant adları...]
+import subprocess, sys, os, re
+ROOT = '/dev/shm/d4a10-mut'
+S = '/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad'
+OUT = S + '/d4a10/mutasyon'
+os.makedirs(OUT, exist_ok=True)
+TZ = sys.argv[1]
+M = [
+  ('M1-kapi-regex', 'server/lib/integrity.mjs', '|devir-cheque):(.+)$/', '):(.+)$/', ['test/devir-d4a10-kapi.test.mjs']),
+  ('M2-mizan-devir-sutunu', 'server/lib/finance-report.mjs', '|| (DEVIR_LINE.test(String(line.id || "")) && (!to || line.date <= to))', '', ['test/devir-d4a10-cari-mizani.test.mjs']),
+  ('M3-kdv-yil-suzgeci', 'server/lib/devir/preflight.mjs', 'const unoffset = unoffsetAll.filter(row => String(row.ay).slice(0, 4) === kdvYear);', 'const unoffset = unoffsetAll;', ['test/devir-d4a10-kdv-kapsam.test.mjs']),
+  ('M4-kdv-uyari-yok', 'server/lib/devir/preflight.mjs', 'if (unoffsetOld.length) warn.push(oncekiYilKdvIletisi(unoffsetOld));', '', ['test/devir-d4a10-kdv-kapsam.test.mjs']),
+  ('M5-ekstre-kayit-tarihi', 'server/lib/accounts.mjs', 'date: excelPaid ? opened : entry.date,', 'date: entry.date,', ['test/devir-d4a10-sur7.test.mjs']),
+  ('M6-tahsilat-yukleme-gunu', 'server/routes/report-center.mjs', 'const day = line.collectedOn || line.date;', 'const day = line.date;', ['test/devir-d4a10-sur7.test.mjs']),
+  ('M7-devir-acilisi-iz-dusmez', 'server/lib/devir/apply.mjs', '(row.odenenMinor - (row.excelIzMinor || 0)) / 100', 'row.odenenMinor / 100', ['test/devir-d4a10-sur7.test.mjs']),
+  ('M8-liste-iz-dusmez', 'server/routes/accounts.mjs', ' - (devirIz.get(plan.id) || 0)', '', ['test/devir-d4a10-sur7.test.mjs']),
+  ('M9-izi-ledger-alacak', 'server/lib/accounts.mjs', 'credit: incoming && !devirOpening && !iz ? amount : 0,', 'credit: incoming && !devirOpening ? amount : 0,', ['test/devir-d4a10-sur7.test.mjs']),
+  ('M10-arsiv-izi-budar', 'server/lib/devir/apply.mjs', 'AND NOT ${excelLateSql("plan_entries", "?1")}', '', ['test/devir-d4a10-sur7.test.mjs']),
+]
+want = set(sys.argv[2:])
+rows = []
+for name, rel, old, new, tests in M:
+    if want and name not in want: continue
+    p = os.path.join(ROOT, rel)
+    s = open(p, encoding='utf-8').read()
+    n = s.count(old)
+    if n != 1:
+        rows.append((name, f'YER BULUNAMADI ({n})', '')); print(name, 'YER BULUNAMADI', n, flush=True); continue
+    open(p, 'w', encoding='utf-8').write(s.replace(old, new))
+    log = f'{OUT}/{name}-{TZ.replace("/", "-")}.txt'
+    env = dict(os.environ, TZ=TZ, HUKUK_LICENSE_URL='http://127.0.0.1:9', TMPDIR='/dev/shm/d4a10-tmp')
+    r = subprocess.run(['timeout', '-k', '5', '900', 'node', '--disable-warning=ExperimentalWarning', '--test', '--test-concurrency=1', *tests], cwd=ROOT, env=env, capture_output=True, text=True)
+    open(log, 'w', encoding='utf-8').write(r.stdout + r.stderr)
+    subprocess.run(['git', 'checkout', '--', rel], cwd=ROOT, check=True)
+    summ = ' '.join(l for l in r.stdout.splitlines() if re.match(r'^# (tests|pass|fail|cancelled)', l))
+    first = next((l.strip() for l in r.stdout.splitlines() if re.match(r'^\s*not ok', l)), '')
+    verdict = 'YAKALANDI' if r.returncode != 0 else 'YAŞADI'
+    rows.append((name, verdict, f'çıkış {r.returncode} · {summ} · ilk kırmızı: {first[:160]}'))
+    print(name, verdict, rows[-1][2], flush=True)
+st = subprocess.run(['git', 'status', '-s', '--untracked-files=no'], cwd=ROOT, capture_output=True, text=True).stdout
+print('KOPYA TEMİZ' if not st.strip() else 'KOPYA KİRLİ: ' + st)

@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+# D4a TUR 10 — hız tablosu: eski ↔ yeni (bir TZ). Kullanım: python3 -I hiz-karsilastir.py <TZE>
+import json, sys
+H = '/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a10/hiz'
+tz = sys.argv[1]
+e = json.load(open(f'{H}/hiz10-eski-{tz}.json'))
+y = json.load(open(f'{H}/hiz10-yeni-{tz}.json'))
+print(f'## {tz} — yük eski {e["load"]} / yeni {y["load"]}; sonda {e["loadEnd"]} / {y["loadEnd"]}')
+print('| yol | eski ms | yeni ms | yanıt özeti eski = yeni |')
+print('|---|---|---|---|')
+for k in e['devirsiz']:
+    a, b = e['devirsiz'][k], y['devirsiz'].get(k, {})
+    print(f'| devirsiz {k} | {a.get("ms")} | {b.get("ms")} | {"AYNI" if a.get("ozet") == b.get("ozet") else "FARK " + str(a.get("ozet")) + " / " + str(b.get("ozet"))} (satır {a.get("satir")} / {b.get("satir")}) |')
+for k in ['onIzleme1Ms', 'onIzleme2Ms', 'dryMs', 'onIzleme3Ms', 'takasMs', 'yeniYilMutabakatMs']:
+    print(f'| {k} | {e.get(k)} | {y.get(k)} | — |')
+ey, yy = e.get('yeni', {}), y.get('yeni', {})
+for k in sorted(set(ey) | set(yy)):
+    if k.endswith('Ms'):
+        print(f'| yeni yıl {k} | {ey.get(k)} | {yy.get(k)} | — |')
+print()
+print('DÖNGÜ (olay döngüsü en çok, ms):')
+for k in sorted(set(e.get('dongu', {})) | set(y.get('dongu', {}))):
+    print(f'  {k}: {e.get("dongu", {}).get(k)} / {y.get("dongu", {}).get(k)}')
+print()
+print('ön izleme 1 durdurur kodları eski / yeni:', [r['kod'] for r in e['onIzleme1Durdurur']], [r['kod'] for r in y['onIzleme1Durdurur']])
+print('ön izleme 1 uyarır kodları eski / yeni:', [r['kod'] for r in e['onIzleme1Uyarir']], [r['kod'] for r in y['onIzleme1Uyarir']])
+for r in y['onIzleme1Durdurur']:
+    if r['kod'] == 'kdv-mahsup-yapilmamis': print('YENİ KDV DURDURUR ne oldu:', r['neOldu']); print('  ne yapmalı:', r.get('neYapmali'))
+for r in y['onIzleme1Uyarir']:
+    if r['kod'] == 'onceki-yil-kdv-mahsubu':
+        for f in ['baslik', 'neOldu', 'neden', 'neYapmali', 'nereye']: print(f'YENİ UYARI {f}:', r.get(f))
+for r in e['onIzleme1Durdurur']:
+    if r['kod'] == 'kdv-mahsup-yapilmamis': print('ESKİ KDV DURDURUR ne oldu:', r['neOldu'][:600])
+print('kuru koşu kırmızı eski / yeni:', e.get('dryKirmizi'), y.get('dryKirmizi'))
+print('yeni yıl Mutabakat eski / yeni:', e.get('yeniYilMutabakat'), y.get('yeniYilMutabakat'))
+print('yeni yıl Cari Mizanı toplamı eski / yeni:', json.dumps(ey.get('cariMizaniToplam'), ensure_ascii=False), '/', json.dumps(yy.get('cariMizaniToplam'), ensure_ascii=False))
+print('evrak yazımları eski:', json.dumps(ey.get('evrak'), ensure_ascii=False))
+print('evrak yazımları yeni:', json.dumps(yy.get('evrak'), ensure_ascii=False))
+hk = [k for k in sorted(set(ey.get('hesap', {})) | set(yy.get('hesap', {}))) if ey.get('hesap', {}).get(k) != yy.get('hesap', {}).get(k)]
+print('yeni yıl Hesap Mizanı farklı hesaplar:', hk)
+for k in hk: print('  ', k, ey['hesap'].get(k), '/', yy['hesap'].get(k))

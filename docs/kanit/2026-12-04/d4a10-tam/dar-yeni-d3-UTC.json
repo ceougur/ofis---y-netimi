@@ -1,0 +1,38 @@
+{
+  "ad": "d4a10-yeni-d3-UTC",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/devir-d3-ileti-tum.test.mjs test/devir-d3-ileti.test.mjs test/devir-d4a4-kapi.test.mjs",
+  "commit": "54f8bf902c54401c72b9ee32178d5cc0e48cdf0a",
+  "dal": "worktree-agent-af7a8d8caebf7f60c",
+  "kirli": 2,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T10:21:04.743Z",
+  "sure_sn": 6.1,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 18,
+    "gecen": 17,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4a TUR 4 — kapı (süzgeçli) türetme devirli dosyada süzgeçsizle aynı › her süzgeçte: süzgeçli maddelerin her biri süzgeçsiz türetmedeki aynı kimlikli maddeyle birebir; devir maddeleri süzgeçte görünür",
+      "konum": "test/devir-d4a4-kapi.test.mjs:79:3",
+      "hata": "yalnız cariler: account:devir-2026-cari-account-39fa84f9-3ad8-4920-a67c-9e90f168321b-alacak-toplami süzgeçsizde yok"
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a10/dar/kanit/2026-12-04/d4a10-yeni-d3-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-af7a8d8caebf7f60c",
+  "ham_cikti_sha256": "35cf03d1e1ae145d22bdfe8b7220e662b43b9b900bcea8786f4cbb1fbae29db8",
+  "ham_cikti_bayt": 8959
+}
