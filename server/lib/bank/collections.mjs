@@ -478,6 +478,9 @@ function computeChequeSubTrial(store, { from = "", to = "" } = {}) {
     ? `devir AS (SELECT ev.cheque_id AS id, ev.date, ev.amount, ev.to_status AS toStatus FROM cheque_events ev
         WHERE ev.devir_run <> '' AND ev.kind = 'devir' AND ev.rowid = (SELECT MAX(x.rowid) FROM cheque_events x WHERE x.cheque_id = ev.cheque_id AND x.devir_run <> '' AND x.kind = 'devir'))`
     : "devir AS (SELECT '' AS id, '' AS date, 0 AS amount, '' AS toStatus WHERE 0)";
+  // Evrakın devir günü (yoksa NULL) — evrak başına dizinli arama (idx_cheque_events_cheque; `devir` CTE'sinin seçtiği olayla aynı: en son devir olayı). CTE'yi evrak başına
+  // yeniden okumak 100 bin veride devirli dosyada ~5,6 sn sürüyordu (ders 47; İş 7 ölçümü).
+  const devirDate = col => (devirOn ? `(SELECT ev.date FROM cheque_events ev WHERE ev.cheque_id = ${col} AND ev.kind = 'devir' AND ev.devir_run <> '' ORDER BY ev.rowid DESC LIMIT 1)` : "NULL");
   const lines = [
     `SELECT ${bank(`e.kind = 'debt' AND c.direction = 'in' AND e.account_id = c.account_id AND ${returned("c.id")}`, "c.instrument")} AS sub, e.date AS date,
             CASE WHEN e.kind = 'debt' THEN 0 ELSE ${cents("e.amount")} END AS dr, CASE WHEN e.kind = 'debt' THEN ${cents("e.amount")} ELSE 0 END AS cr
@@ -514,7 +517,7 @@ function computeChequeSubTrial(store, { from = "", to = "" } = {}) {
   const free = `free AS (
     SELECT c.id, c.instrument, c.amount, c.issue_date, c.status, c.account_id,
            (SELECT ev.date FROM cheque_events ev WHERE ev.cheque_id = c.id AND ev.kind = 'bounce' ORDER BY ev.created_at DESC LIMIT 1) AS bounced,
-           (SELECT dv.date FROM devir dv WHERE dv.id = c.id) AS devir_date
+           ${devirDate("c.id")} AS devir_date
     FROM cheques c
     WHERE c.deleted_at IS NULL AND c.direction = 'in'
       AND NOT EXISTS (SELECT 1 FROM plan_entries pe JOIN plans p ON p.id = pe.plan_id AND p.deleted_at IS NULL WHERE pe.cheque_id = c.id)
@@ -523,9 +526,9 @@ function computeChequeSubTrial(store, { from = "", to = "" } = {}) {
   // Bankaya verme kayıtları; devirle gelen evrakta verme günü devrin gününe taşınır, devirden önce kapanmış kayıt maddesiz (Ana Defter'in kuralı).
   const coll = collections
     ? ` coll AS (SELECT k.id, k.cheque_id, k.event_id, k.status, k.close_event_id, k.closed_date,
-          CASE WHEN dv.date IS NOT NULL AND k.given_date < dv.date THEN dv.date ELSE k.given_date END AS given_date
-        FROM cheque_collections k LEFT JOIN devir dv ON dv.id = k.cheque_id
-        WHERE NOT (dv.date IS NOT NULL AND k.status <> 'pending' AND k.closed_date <> '' AND k.closed_date < dv.date)),`
+          CASE WHEN k.dv IS NOT NULL AND k.given_date < k.dv THEN k.dv ELSE k.given_date END AS given_date
+        FROM (SELECT x.*, ${devirDate("x.cheque_id")} AS dv FROM cheque_collections x) k
+        WHERE NOT (k.dv IS NOT NULL AND k.status <> 'pending' AND k.closed_date <> '' AND k.closed_date < k.dv)),`
     : "";
   const rows = store.all(
     `WITH ${devirCte}, ${free},${coll} lines(sub, date, dr, cr) AS (${lines.join("\nUNION ALL\n")})

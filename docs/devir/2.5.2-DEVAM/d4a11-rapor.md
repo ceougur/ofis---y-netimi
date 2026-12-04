@@ -1,18 +1,42 @@
-# 2.5.2 D4a TUR 11 — rapor TASLAĞI (adım adım; son ileti bu dosyanın son hâlidir)
+# 2.5.2 D4a TUR 11 — RAPOR (taslak adım adım; son ileti bu dosyanın son hâlidir)
 
-SÜREN KOŞU (13:4x UTC): İş 6 kâhin — `scratchpad/d4a11/betik/kahin11.sh` iki zincir (yeni / taban; cari, defter, sürücü × iki TZ; çıktı `scratchpad/d4a11/kahin/`);
-`is-4.sh` (BKT-3 taban UTC, B4 komşu nakit akışı, B6 sondaları) sürüyor. Kesilirse yalnız yarım kalan madde yeniden koşulur.
+SÜREN KOŞU (12:16 UTC): İş 6 kâhin (`scratchpad/d4a11/betik/kahin11.sh`, iki zincir yeni / taban; cari, defter, sürücü × iki TZ); İş 7 hız UTC (`hiz11.sh`, özel kilit
+bekleniyor). Sonra: hız İstanbul, R mutantları (e2e), tam `npm test` dört parça, kuru birleşim. Kesilirse yalnız yarım kalan madde yeniden koşulur.
 
-## Biten adımlar
-- İş R (adcd0ccc9 + 55fca0bdb): Rapor Merkezi yenileyicisi yalnız ön izleme varken çalışır (BKT-3'ün 3 satırı geri alındı; dosya 1be55d8c7 ile aynı). Yeni e2e
-  `test/e2e/senaryo-d4a11-rapor-merkezi-252.mjs` 22/22 iki TZ; tabanda 7/22 beklenen nedenlerle. BKT-3 e2e'sinin R adımı S-DKBKT3-1 = B'ye uyarlandı (ders 28);
-  BKT-3 e2e bu turda UTC 19/19 (İstanbul 19/19 önceden).
-- İş T (ccc3c67f7): `test/platform-tasinabilirlik.test.mjs` harf büyüklüğü çakışması — taban 8/8, bu tur 8/8, çakışmalı ağaç (t252-d4a10-uc) 7/8 beklenen iletiyle; iki TZ.
-- İş K (579b58b3a): N2 / M10 / M11 kaynak metni uyarlandı; kuru denetim taban 39/42 → 42/42; üçü YAKALANDI iki TZ.
-- İş 0: tasarım notu `d4a11-tasarim.md` (a)–(g) (b / c / d: 2b2... commit'i; (c) İş 4 kodundan sonra yazıldı — not içinde).
-- İş 1 (87bf22649): yaşlandırmada devrin toplam satırları kalanı EN SON alır, açık kalem vadesiyle; yeni sınıf testi + uzman testine ikinci veri; 14/14 iki TZ, taban 12/14
-  beklenen nedenle. S10 (vadeli Borç Yaz) BAŞ MİMAR KARARI GEREKİYOR.
-- İş 2 (X): DUR — X.2 (2) ölçümle tutmadı (banka POS'unda komisyon satışta; 108 K'de net) → BAŞ MİMAR KARARI GEREKİYOR; KOD YOK.
-- İş 3: KULLANICIYA SORULMALI — 'devredilen yıl' ekranda tek anlamlı değil; KOD YOK.
-- İş 4 (c66bf3fa9): Alt Hesap Mizanı devir olayını Ana Defter'in kuralıyla okur; yeni test 6/6 iki TZ, taban 0/6 beklenen nedenle (2026 alt 101.01 3.050 ↔ boş).
-- İş 5: SONRAKİ DEVİR TURUNA (zaman; YÜKSEK madde yok — BM-D4A10-1 (4)).
+## 1. ÖNCE → SONRA DAVRANIŞLAR (ekran adıyla)
+1. Raporlar › Rapor Merkezi (İş R): ön izleme ağ / sunucu hatasıyla düştükten sonra para olayı, bağlanışta eşitleme ve planlı yenileme ekranı KENDİLİĞİNDEN yenilemez.
+   ÖNCE (taban, BKT-3 hâli): T1'de para olayından sonra Başlangıç kutusu yazılan 25.10.2026'dan bugünün ayına (2026-12-04) dönüyor, odak düşüyor (BODY), ana alan 2 kez
+   yeniden kuruluyor, 1 ön izleme isteği; T2'de cari aramasına yazılan 'Al' siliniyor, ana alan 3 kez kuruluyor; kalıcı 500'de her para olayında yeni istek (4–6) ve
+   "Sunucu işlemi tamamlayamadı." bildirimi 4–5 kez. SONRA: kutu 2026-10-25 / 'Al' kalır, odak yerinde, kurulum 0, istek 0, yeni bildirim 0, "Sunucuya ulaşılamadı" yazısı
+   kalır; ön izleme VARKEN para olayında canlı yenileme AYNEN (istek 1, tutar 100,00 → 105,00). Ön İzle'ye basınca yazılan dönemle istek (from 2026-10-25).
+2. Raporlar › Alacak Yaşlandırma (İş 1) — devirli dosyada ('Borç ve Alacakları Aktar'): devrin Borç / Alacak Toplamı satırları artık kalanı EN SON alır; açık kalemler asıl
+   vadeleriyle yaşlanır. Örnekler (bugün 05.01.2027): kısmen ödenmiş fatura (10.000, 5.000 ödenmiş, vade 30.11.2026) ÖNCE 1–30 gün 4.000 + 31–60 gün 1.000 → SONRA 31–60 gün
+   5.000 (devirsizle aynı); açılış borcu 2.000 (01.08.2026) ÖNCE 1–30 gün 500 + 90+ 1.500 → SONRA 90+ 2.000; evraklı carinin Vade Gecikme'si ÖNCE 4 → SONRA 26 gün; fatura +
+   Borç Yaz carisi ÖNCE 1–30 1.500 / 31–60 800 → SONRA 900 / 1.400. 'Sadece Bakiyeyi Aktar' seçeneğinde bu sınıflar zaten aynıydı. Devirsiz dosyada değişiklik YOK.
+   BİLİNEN FARK (BAŞ MİMAR KARARI GEREKİYOR, §12): vadeli Borç Yaz (28.12.2026, vade 10.02.2027, 700) devirli dosyada vadesine göre 'Vadesi Gelmemiş', devirsizde hareket
+   gününe göre 1–30 gün; Toplam Gecikmiş devirli 19.100 ↔ devirsiz 19.800 (Toplam 24.100 aynı).
+3. Banka › Raporlar › Alt Hesap Mizanı (İş 4) — devirli dosyada: 2026 aralığında devirle gelen evrak artık "cariye işlenmemiş evrak" sayılmaz (ÖNCE 101.01 3.050 / 121.01 450
+   borç; Hesap Mizanı boş — SONRA boş); 2027'de evrakın açılışı Devir sütununda değil 01.01.2027 hareketi (ÖNCE 101.01 Devir 3.050, 121.01 Devir 450 — SONRA Devir 0, Borç
+   3.050 / 450), Hesap Mizanı ile aynı. Devirsiz dosyada değişiklik YOK.
+4. Değişmeyenler: İş 2 (K'de bekleyen POS satışında devir yine DURUR — cümle AYNEN, §DEVİR NEDEN DURDU), İş 3 ('Sırayla Mahsup Et' düğmesi YOK), İş 5 (TUR 10'un kalanları
+   yapılmadı — sonraki devir turuna).
+
+## 2. DEĞİŞEN DOSYALAR
+- `client/assets/hof-report-center.js` (İş R; BKT-3'ün 3 satırı geri alındı — dosya 1be55d8c7 ile aynı)
+- `server/lib/receivable-aging.mjs` (İş 1; sıra anahtarı + açık kalemin vadesi)
+- `server/lib/bank/collections.mjs` (İş 4; computeChequeSubTrial devir olayı)
+- testler: `test/e2e/senaryo-d4a11-rapor-merkezi-252.mjs` (yeni), `test/e2e/senaryo-bkt3-canli-yukleme-252.mjs` (R adımının beklentisi), `test/platform-tasinabilirlik.test.mjs`
+  (İş T), `test/kilit-mutasyon-251.mjs` (İş K; yalnız N2 / M10 / M11), `test/devir-d4a11-yaslandirma.test.mjs` (yeni), `test/devir-d4a1-uzman.test.mjs` (ikinci veri),
+  `test/devir-d4a11-alt-mizan.test.mjs` (yeni)
+- belgeler: `docs/devir/2.5.2-DEVAM/d4a11-tasarim.md`, bu rapor; kanıt `docs/kanit/2026-12-04/d4a11-*`
+- DOKUNULMAYAN (bekçi): `pos.mjs`, `integrity.mjs`, `bank/repair.mjs`, `financial-statements.mjs`, kilit uçları / kilit iletisi, `ledger-snapshots.mjs`, `account-collections.mjs`,
+  `report-center.mjs`, `finance-report.mjs`, `hof-core.js` / `hof-live.js`, kılavuz, göç (64 kullanılmadı), `.github/**`, `package.json`, `tools/**`.
+
+## 3. TARAMA (komşular — `git grep`, tahminle değil)
+- `reconcileReceivables` çağıranları: `server/routes/report-center.mjs` (Alacak Yaşlandırma) ve `server/routes/overview.mjs` unbilledFlows (Nakit Akış Projeksiyonu,
+  `skip` ile). Vade Takip / Açık Faturalar / Ödeme Hatırlatma / cari kartı bu işlevi ÇAĞIRMIYOR (değişmedi). Nakit Akış Projeksiyonu sınıf verisinde taban = bu tur, dört
+  liste, iki TZ (bu veride 'Faturasız Cari Alacağı' satırı iki tarafta da yok — ayırt edici veri DENENMEDİ, §16).
+- `computeChequeSubTrial` çağıranı: `server/routes/bank.mjs` /bank/sub-trial (Alt Hesap Mizanı; PDF / Excel aynı işlev).
+- Rapor Merkezi yenileyicisi: yalnız `hof-report-center.js`; komşu e2e'ler (BKT-2 canlı, BKT-2 Rapor Merkezi, BKT-3, grup raporu, süzgeç çubuğu yarışı, raporlar) iki TZ yeşil.
+
+⟨SONRAKİ BÖLÜMLER YAZILIYOR⟩
