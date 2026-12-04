@@ -1,0 +1,9 @@
+kilit isteği 00:30:12
+zincir · kilit alındı 00:47:28 · yük 1.07 1.31 1.97
+tur 5 · başladı 00:47:28 · yük 1.07 1.31 1.97 · yeni 717c331b0 · taban 04cd95816
+tur 5 bitti 00:50:46 · yük 1.19 1.26 1.82
+tur 5 çıkış 0
+tur 6 · başladı 00:50:46 · yük 1.19 1.26 1.82 · yeni 717c331b0 · taban 04cd95816
+tur 6 bitti 00:54:02 · yük 1.13 1.19 1.68
+tur 6 çıkış 0
+zincir bitti 00:54:02

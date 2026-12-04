@@ -1,0 +1,8 @@
+=== tur 6 · taban · bulgu1 · başta yük 1.11 1.20 1.74 · GEÇERLİ · 00:52:26
+kod /dev/shm/c6ond-taban/eski · durum bulgu1 · kilit 2025-12-31 · kapsam 2025-12-31 · yük (başta) 1.14 1.20 1.72 · TZ UTC
+  bulgu1 Bilanço 2026-10-08: ilk 4589.6 · en iyi 4108.1 · ortanca 4206.1 · en kötü 4736.1 ms · olay döngüsü en çok 11.4 ms (n=5) · özet 0fbef9f21fde2449 · {"kesinDegil":["tamamlanmamis-acilis","smm-tahmini","kural-farki","kapanmamis-yil","bilgi-amacli"],"bilgi":null,"dnk":4776835620}
+  bulgu1 GT yıl 2026: ilk 2548 · en iyi 2180.7 · ortanca 2627.2 · en kötü 2654.4 ms · olay döngüsü en çok 10.2 ms (n=5) · özet e40dbde9da1f5425 · {"kesinDegil":["smm-tahmini","bilgi-amacli"],"bilgi":null,"dnk":4776835620}
+  bulgu1 GT ikinci yarı 2026: ilk 2340.9 · en iyi 2156.7 · ortanca 2374.8 · en kötü 2536.7 ms · olay döngüsü en çok 10.8 ms (n=5) · özet 2a286a0bc81e752a · {"kesinDegil":["smm-tahmini","bilgi-amacli"],"bilgi":null,"dnk":1965170586}
+  bulgu1 GT ilk yarı 2026: ilk 2371.2 · en iyi 2267.5 · ortanca 2315.8 · en kötü 2449.6 ms · olay döngüsü en çok 11.1 ms (n=5) · özet e9cb30adee9559f2 · {"kesinDegil":["smm-tahmini","bilgi-amacli"],"bilgi":null,"dnk":2811665034}
+  bellek (rss) 1861 MB · yük (sonda) 1.13 1.19 1.68
+çıkış 0 · sonda yük 1.13 1.19 1.68 · 00:54:02
