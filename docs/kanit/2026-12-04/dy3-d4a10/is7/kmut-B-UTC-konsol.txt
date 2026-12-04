@@ -1,0 +1,22 @@
+[kos] 15:07:02 kmut-B-UTC TZ=UTC loadavg=3.07 1.76 2.91
+ok 1 - N1 bağın kilidi yazım anına dönsün (S-T4-1-K = A) — YAKALANDI (kırmızı test 3)
+not ok 2 - N2 POS iadesi yine ayrı kalem olsun (S-SUR-1 = B) — GEÇERSİZ (kaynakta 0 kez bulundu)
+ok 3 - N3 ileti eski düğme adını söylesin ('Kilidi Aç') — YAKALANDI (kırmızı test 3)
+ok 4 - N4 kilitli dönemdeki tahsilatın kilitten sonraki POS iadesi de tahsilattan düşsün (S-KD3-1 = a bozulur) — YAKALANDI (kırmızı test 3)
+ok 5 - N5 kilit ileri alınınca güncel kilit esas alınsın (literal okuma) — YAKALANDI (kırmızı test 1)
+ok 6 - N6 kesilen bağın izi faturada / harekette yazılmasın (BM (d)) — YAKALANDI (kırmızı test 5)
+ok 7 - N7 kilit ucunun geriye alma iletisi eski adımı söylesin ('kilidi yeni güne alın') — YAKALANDI (kırmızı test 1)
+ok 8 - N8 S-KD-2 iletisinde etkin fişte 'önce Ters Kaydet' adımı düşsün (BM (c)) — YAKALANDI (kırmızı test 1)
+ok 9 - P1 kilit zinciri yerine izdeki BÜTÜN günler (SK-65 = A bozulur — tur 2'nin okuması) — YAKALANDI (kırmızı test 9)
+ok 10 - P2 kaldırma zinciri boşaltmasın (SK-65 = A'nın kaldırma kolu) — YAKALANDI (kırmızı test 3)
+ok 11 - P3 bağın kilit sınırı kartın tuttuğu kısmı düşmesin (G3 — 28 = A + S255 = A) — YAKALANDI (kırmızı test 3)
+ok 12 - P4 önbellek anahtarlarında Dönem Kilidi olmasın (G1 — takvim / Anlık Durum / bütün cariler) — YAKALANDI (kırmızı test 1)
+# tests 12
+# pass 11
+# fail 1
+
+[kanit] başarısız testler (1):
+  ✖ N2 POS iadesi yine ayrı kalem olsun (S-SUR-1 = B) — GEÇERSİZ (kaynakta 0 kez bulundu)
+
+[kanit] dy3-kmut-B-UTC: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 11/12 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit 195f575 +1 değişmiş dosya +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+[kos] 15:08:09 kmut-B-UTC cikis=1
