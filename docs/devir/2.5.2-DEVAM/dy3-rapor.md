@@ -2,7 +2,7 @@
 
 SONUÇ (taslak; her iş bitince güncellenir): bkz. §0.
 
-SÜREN KOŞU: (yok)
+SÜREN KOŞU: tam test parça 00 (UTC, 81 dosya; başlangıç 11:49 UTC; kanıt scratchpad/dy3/kanit/2026-12-04/dy3-tam-p00.*)
 
 ## Hazırlık
 | kopya | kurulum | denetim |
