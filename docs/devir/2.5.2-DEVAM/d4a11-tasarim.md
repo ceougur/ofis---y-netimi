@@ -62,6 +62,54 @@ NASIL BOZULUR (B4): iki devir seçeneği; vade K'den önce / K günü / K'den so
 vadeli ve vadesiz); alacaklı (karşı yönlü) cari; kartlı / evraklı cari; Devri Geri Al → yeniden devir; v2.5.1'den gelen veri; gece yarısı İstanbul ↔ UTC; ay / yıl sonu;
 Nakit Akış Projeksiyonu (overview.mjs, `skip` ile aynı işlev).
 
+## (b) X — TUR 8 §7 deneyinin sekiz alt durumu + iki KDV senaryosu, TABANDA (iki TZ; `scratchpad/d4a11/betik/x-olc.sh` + `uret8.mjs`, çıktı kanıtta `d4a11-x/taban/`)
+
+Devirsiz Ocak sonrası sayılar X.3 tablosuyla iki TZ'de AYNI (temel 102 1.170 / 108 0; iade-ocak 780 / 0; iki-pos 1.657,50 / 0; sifir 1.200 / 0; taksit 390 / 108 1.158 (bekleyen
+115.800); kdv 1.164 / 0; k-oncesi / k-gunu 1.170); Mutabakat hepsinde yeşil. Devir ön denetiminin cümlesi (temel, AYNEN):
+- başlık "Bankaya Geçmemiş POS Tahsilatı Var"
+- ne oldu "Devir için son işlem tarihinde (31.12.2026) bankaya geçmemiş POS tahsilatı var: Ziraat POS 780,00 TL."
+- neden "Bekleyen POS tahsilatının yeni yıla açılışı programın bu sürümünde henüz yazılamıyor; devredilirse bankaya geçiş yeni yılda yanlış bakiye üretir, bu yüzden devir duruyor."
+- ne yapmalı "Banka › POS'ta valörü 31.12.2026 ya da öncesi olan bütün POS tahsilatlarının bankaya geçişini işleyin."
+k-oncesi ve k-gunu'nda durdurma YOK (bugünkü gibi).
+
+X.2 (2)'NİN DOĞRULANMADI'SI — İLK ÖLÇÜM: devirsiz dosyada K'de (aktarımdan önce) temel alt durumda 108 = 780, 653 (komisyon) = 30.12'de 20 → BANKA tipi POS'ta
+komisyon SATIŞTA yazılıyor, 108 NET tutarı tutuyor. kdv alt durumunda (ödeme kuruluşu, KDV'li komisyon) 108 = 800, 653 = 0 → komisyon AKTARIMDA. Yani X.2 (2)'nin
+"108.T açılışı = brüt" varsayımı banka POS'unda TUTMUYOR: devirli 108.T 800 açılırsa Ocak aktarımının gün fişi 108'den 780 düşer (devirsizdeki gibi), 108'de 20 kalır
+(devirsiz 0) → X.3'ün 108.NN = 0 kabulü sağlanamaz.
+SONUÇ: X.2'nin tasarımı TUTMADI → İş 2 DUR — 'BAŞ MİMAR KARARI GEREKİYOR' (görev metni İş 2'nin DUR koşulu). KOD YAZILMADI. Öneri (rapora): devir izli POS kaynak satırı
+yeni yılda B 108.T BRÜT / A 519, ayrıca ≤K'de satışta yazılmış komisyon için açılış satırı A 108.T / B 519 (bekleyen kalemlerin ≤K komisyonu) — 108.T açılışı = K'deki defter
+bakiyesi (net), `pos:terminal` para satırlarında (brüt) aynen; ödeme kuruluşu POS'unda (komisyon aktarımda) ikinci satır 0. Alternatif: kaynak satır NET tutarla madde.
+İkisi de ders 43 sınırında (POS açılışının defter kuralı) — karar ana oturumda / kullanıcıda.
+
+## (c) B6 — Alt Hesap Mizanı ↔ Hesap Mizanı devirli dosyada, TABANDA (iki TZ; `betik/b6-alt.mjs`, çıktı `d4a11-b6/taban-*`)
+
+SIRA NOTU: bu bölüm İş 4'ün kodundan (c66bf3fa9) SONRA yazıldı; yeniden üretim (taban çıktısı) koddan önce alınmıştı, kodla aynı turda.
+Örnek (DK B6 sınıfları): iki banka (çek kullanır), cariden alınan dört çek (biri Ocak'ta kasaya tahsil, ikisi K'den önce iki bankaya tahsile verildi), bir senet, bir carisiz çek.
+Taban devirli: 2026 alt mizan 101.01 [0; 3.050; 0; 3.050], 121.01 [0; 450; 0; 450] ↔ Hesap Mizanı boş (devirli dosyada ≤K hareket yok); 2027 alt 101.01 Devir 3.050, 121.01
+Devir 450 ↔ Hesap Mizanı Devir 0 (açılış 01.01'de HAREKET — Ana Defter'in kuralı). Devirsiz dosyada alt = ana (iki yıl). ALT ≠ ANA: taban 4, bu tur 0.
+KÖK NEDEN (koddan): `server/lib/bank/collections.mjs` computeChequeSubTrial — evrakın satırları `cheques.issue_date` (≤K carisiz giriş) ve `cheque_collections.given_date`
+(≤K bankaya verme) üzerinden kuruluyor; devrin yazdığı `cheque_events` (kind 'devir', `devir_run`) okunmuyor. Ana Defter (`server/routes/ledger.mjs` ~324–345, ~383–400)
+devir olaylı alınan evrakı yeni yılda K+1'de B 101.01 / 121.01 açılışıyla tanıyor, ≤K serbest satır üretmiyor, verme gününü devrin gününe taşıyor, devirden önce kapanmış
+vermeyi düşürüyor. Düzeltme: alt mizan aynı dört kuralı devir olayından okur (sütun yoksa boş CTE — devirsiz sorgu çıktısı aynı).
+
+## (d) KDV Mahsup Fişi + devir ön denetimi, TABANDA (`server/routes/tax.mjs`, `server/lib/devir/preflight.mjs`)
+
+Akış: ekran ay seçer → ön izleme `preview(month)` (blocks / warnings / tutarlar; `monthPosition` TEK formül) → kaydet (aynı `preview` engelleri `store.tx` içinde
+yeniden denetlenir) → fiş. Engel cümleleri AYNEN (tax.mjs 275–280):
+- "<Ay Yıl> zaten mahsup edildi. Yeniden yapmak için önce o mahsubu geri alın."
+- "Sonraki ay(lar) mahsup edilmiş (<aylar>); önceki aya mahsup yapılamaz. Önce sonraki mahsupları (en yeniden başlayarak) geri alın."
+- "<Ay Yıl> henüz bitmedi; mahsup ay sonundan (<gün>) sonra yapılır."
+- "<Ay Yıl> kapanmış dönemde (<gün> ve öncesi); mahsup fişi yazılamaz."
+- "<Ay Yıl> ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok."
+Uyarı (284): "<önceki ay> mahsup edilmedi; devreden KDV o ayın mahsubundan gelir. Önce <önceki ay> ayını mahsup etmeniz önerilir."
+Devir ön denetimi (taban, kdv-mahsupsuz): başlık "KDV Mahsubu Yapılmamış Ay Var"; ne oldu "Aralık 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 400,00 TL, İndirilecek KDV 800,00 TL).";
+ne yapmalı "Devirden önce Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Aralık 2026'yı mahsup edin, sonra devri yeniden başlatın."
+'DEVREDİLEN YIL' KODDA: preflight.mjs 425 `kdvYear = String(K).slice(0, 4)` — K devir isteğinin parametresi (sihirbazda kullanıcı seçer; `checkCutoff` K'nin geçmiş bir yılın
+31.12'si ve son devirden sonra olmasını ister — 'devir-sonraki-yil-devredilmis'). KDV Mahsup Fişi ekranında K YOK (yalnız son 18 ayın açılır listesi). Bu yüzden ekrandaki
+'Sırayla Mahsup Et' için 'devredilen yıl' koddan TEK ANLAMLI ÇIKMIYOR (bugünün yılı − 1 mi, son devirden sonraki yıl mı, seçili ayın yılı mı — iki yıldan uzun süre devir
+yapılmamış dosyada üçü farklı yıl verir).
+SONUÇ: görev metni İş 3 "Tanım koddan tek anlamlı çıkmıyorsa KODLAMA — 'KULLANICIYA SORULMALI'" → İş 3 KODLANMADI; soru rapora (üç seçenek + öneri).
+
 ## (e) NASIL BOZULUR — öbür işler
 
 'Sırayla Mahsup Et': iki kez basma; iki kullanıcı aynı anda; yarıda engel (kapanmış dönem, sonraki ay zaten mahsuplu, ay bitmemiş); mahsupsuz ay yokken; yalnız önceki
@@ -73,6 +121,6 @@ X: TUR 9 tasarımı X.4 AYNEN. B6: iki banka, çek alt hesapları, devirsiz dosy
 | test | beklenen sayı | ayırt ettiği yanlış yollar | ayırt edemediği |
 |---|---|---|---|
 | uzman testi ikinci veri (vade 30.11.2026, iki seçenek) | 31–60 gün 5.000,00, Vade Gecikme 36 | toplam satırı kalanı önce alırsa → 1–30: 4.000; açık kalem vade yerine devir gününü (01.01) alırsa → 1–30: 5.000 / gecikme 4; vade yerine belge gününü (10.11) alırsa → 31–60 yine 5.000 ama gecikme 56 (gecikme ayrıca denetlenir) | — |
-| B4 sınıf tablosu (dokuz cari × iki seçenek × iki TZ) | her carinin bütün sütunları ('Faturasız' hariç) devirli = devirsiz | yukarıdakiler + S8'de dilim aynı kalsa da Vade Gecikme (26 ↔ 4) toplam satırının tarihini yakalar; S9 kısmi Borç Yaz + fatura karışımı dağıtım sırasını | S5 (vadeli Borç Yaz) BAŞ MİMAR KARARI'na kadar 'bilinen fark' olarak yazılır |
+| B4 sınıf tablosu (dokuz cari × iki seçenek × iki TZ) | her carinin bütün sütunları ('Faturasız' hariç) devirli = devirsiz | yukarıdakiler + S8'de dilim aynı kalsa da Vade Gecikme (26 ↔ 4) toplam satırının tarihini yakalar; S9 kısmi Borç Yaz + fatura karışımı dağıtım sırasını | S10 (vadeli Borç Yaz) BAŞ MİMAR KARARI'na kadar 'bilinen fark' olarak yazılır |
 | Rapor Merkezi e2e (T1 / T2 / R) | kutu 2026-10-25, istek 0, kurulum 0, bildirim 0 | yenileyici düşen ön izlemede çalışırsa → kutu bugünün ayına döner, istek ≥ 1; ön izleme varken yenilemezse → N0'da istek 0 / tutar 100,00 | iki sekme |
 | harf büyüklüğü tarayıcısı | çakışmalı ağaçta iki çift, sentetikte klasör çifti | yalnız tam yol karşılaştıran (klasör çiftini kaçırır); farklı klasördeki aynı adı çakışma sayan | — |
