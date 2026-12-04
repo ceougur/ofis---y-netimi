@@ -1,0 +1,10 @@
+kahin-surucu-taban-Europe-Istanbul.out.txt · senaryo×TZ 183 · AYNI 9645 · U 1018 · P 9 · K 87 · R 23 · SINIFLANMADI 4 · ÖLÇÜLEMEDİ 417 · SUSMA 22 · red farkı 14 · adım farkı 12 · 'RED #' satırı 17 · '→ OLCULEMEDI' satırı 5
+    [kanit] d4a13-kahin-surucu-taban-Europe-Istanbul: BAŞARISIZ (çıkış 1; 80 başarısız, 0 iptal) · çıkış 1 · 10154/10456 geçti, 80 başarısız, 0 iptal, 222 atlanan · commit 7a2b6ad +5 izlenmeyen · linux 6.18.44-fc-v1252 x64 ·
+kahin-surucu-taban-UTC.out.txt · senaryo×TZ 183 · AYNI 9645 · U 1018 · P 9 · K 87 · R 23 · SINIFLANMADI 4 · ÖLÇÜLEMEDİ 417 · SUSMA 22 · red farkı 14 · adım farkı 12 · 'RED #' satırı 17 · '→ OLCULEMEDI' satırı 5
+    [kanit] d4a13-kahin-surucu-taban-UTC: BAŞARISIZ (çıkış 1; 80 başarısız, 0 iptal) · çıkış 1 · 10154/10456 geçti, 80 başarısız, 0 iptal, 222 atlanan · commit 7a2b6ad +5 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23
+kahin-surucu-yeni-Europe-Istanbul.out.txt · senaryo×TZ 183 · AYNI 9645 · U 1018 · P 9 · K 87 · R 23 · SINIFLANMADI 4 · ÖLÇÜLEMEDİ 417 · SUSMA 22 · red farkı 14 · adım farkı 12 · 'RED #' satırı 17 · '→ OLCULEMEDI' satırı 5
+    [kanit] d4a13-kahin-surucu-yeni-Europe-Istanbul: BAŞARISIZ (çıkış 1; 80 başarısız, 0 iptal) · çıkış 1 · 10154/10456 geçti, 80 başarısız, 0 iptal, 222 atlanan · commit 9c8ecb9 +7 izlenmeyen · linux 6.18.44-fc-v1252 x64 · 
+kahin-surucu-yeni-UTC.out.txt · senaryo×TZ 183 · AYNI 9645 · U 1018 · P 9 · K 87 · R 23 · SINIFLANMADI 4 · ÖLÇÜLEMEDİ 417 · SUSMA 22 · red farkı 14 · adım farkı 12 · 'RED #' satırı 17 · '→ OLCULEMEDI' satırı 5
+    [kanit] d4a13-kahin-surucu-yeni-UTC: BAŞARISIZ (çıkış 1; 80 başarısız, 0 iptal) · çıkış 1 · 10154/10456 geçti, 80 başarısız, 0 iptal, 222 atlanan · commit 86d45c3 +3 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.
+UTC senaryo farkı (taban ↔ yeni): 0
+Europe-Istanbul senaryo farkı (taban ↔ yeni): 0
