@@ -190,3 +190,7 @@ YOK — yeni testlerin hepsi `test/**/*.test.mjs` (npm test kümesi; CI'de kendi
 - 'kural-farki-kilit' maddesinin "önce Ters Kaydet" adımı artık koşullu (yalnız kilidi K − 1'e inmekten alıkoyan fiş).
 - Evrak künyesi: arşiv başvurusunda `no` (tahsil fişi numarası, ör. `BNK-2026-000002`), `tarih` (asıl verilme günü), `yil` — kartın "Bankada Tahsilde" etiketinde numara gösterimi D5'te.
 - Plan JSON'unda evrak satırı `tahsilFisi: { kayit, no, tarih }` (yalnız banka durumu) — Devir Raporu'nda gösterilebilir.
+
+## SÜREN KOŞU (taslak)
+
+04.12 00:05 UTC: tam test parça 3 / 4 (1b8cedd14, ayrı kopya `/dev/shm/d4a7-mut/kod`) ve kâhin yeni kodda (çalışma ağacı) — başka bir işin `flock -x` ölçümünü bekliyor; çıktı `scratchpad/d4a7/cikti/tam-34.txt`, `kahin-yeni.txt`. Bitince §14 / §15 doldurulur.
