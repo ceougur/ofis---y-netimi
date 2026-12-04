@@ -1,0 +1,38 @@
+{
+  "ad": "bkt3-kilavuz-bkt3-cari-listesi-tahsilat-acilis-252-yeni-Europe_Istanbul",
+  "komut": "node --test test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs",
+  "commit": "c9c04339f493248ee1de1f7ec3e2e938252ae909",
+  "dal": "worktree-agent-a4ad9071ed93bd098",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T02:27:46.892Z",
+  "sure_sn": 1.8,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 12,
+    "gecen": 11,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "Kılavuz: Cari Listesi'nin Grup Özeti ve Tahsilat Dönemi maddeleri — Tahsilat Excel'den gelen önceden ödeneni içerir (HTML = PDF) › HTML (Grup Özeti ve Tahsilat Dönemi maddeleri) ve client/kilavuz PDF'i iki cümleyi de taşır",
+      "konum": "test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs:271:3",
+      "hata": "`PDF'te: \"Tahsilat, Excel'den gelen önceden ödenen tutarı da içerir; yalnız önceden ödemesi olan cari de Bu Dönemde Ödeme Yapanlar'da görünür.\"` (beklenen true, gelen false)"
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/bkt3/kanit/2026-12-04/bkt3-kilavuz-bkt3-cari-listesi-tahsilat-acilis-252-yeni-Europe_Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a4ad9071ed93bd098",
+  "ham_cikti_sha256": "f156a5f50c7dd40ab84c33ee7a378561bf10800a9bbb5f72e1e61c03002605fe",
+  "ham_cikti_bayt": 7326
+}

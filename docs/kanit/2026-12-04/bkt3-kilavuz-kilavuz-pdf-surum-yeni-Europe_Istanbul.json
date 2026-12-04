@@ -1,0 +1,32 @@
+{
+  "ad": "bkt3-kilavuz-kilavuz-pdf-surum-yeni-Europe_Istanbul",
+  "komut": "node --test test/kilavuz-pdf-surum.test.mjs",
+  "commit": "c9c04339f493248ee1de1f7ec3e2e938252ae909",
+  "dal": "worktree-agent-a4ad9071ed93bd098",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T02:27:42.572Z",
+  "sure_sn": 0.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 2,
+    "gecen": 2,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/bkt3/kanit/2026-12-04/bkt3-kilavuz-kilavuz-pdf-surum-yeni-Europe_Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a4ad9071ed93bd098",
+  "ham_cikti_sha256": "ac18a95f8e0dc28f5db963c2481fb50c804f9db21c555745f6b9ef7e230c61e4",
+  "ham_cikti_bayt": 698
+}
