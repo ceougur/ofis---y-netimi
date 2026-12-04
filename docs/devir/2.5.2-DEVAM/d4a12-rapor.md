@@ -149,7 +149,17 @@ hatasını ayırt etmiyordu → test K durumunu 'Tüm Hareketleri Sil' ile yapac
 M8 YAŞAYAN: pruneThrough'suz kilit bu küçük veride gözlenebilir bir fark üretmiyor (sıfırlamadan sonra ≤ K'de satır kalmadığı için donmuş defterin boş koşusu Mutabakat'ı
 etkilemiyor). Devrin aynı yolu izlemesi kuralı (BM-D4A10-1 (3)(c): 'kilit, devrin kilidi K'ye koyduğu AYNI yolla') kod okumasıyla sağlanıyor; davranış farkı gösteren veri
 bulunamadı — DOĞRULANMADI (§17); 2.5.1'E BIRAK kuralı gereği (yaşayan mutantın gösterdiği eksik test) bu turda kovalanmadı.
-## 9. TAM TEST — SÜREN
+## 9. TAM TEST (İş 9 — `npm test`'in dosya kümesi `test/**/*.test.mjs` = 799 dosya, `--test-concurrency=1`, TZ=UTC, DÖRT PARÇA; TAM worktree kopyası /dev/shm/d4a12-mut =
+0c981b8e3 (kirli 0); her parça ayrı `tools/kanit.mjs kos` kaydı, sınır 2400 sn; betik `docs/kanit/2026-12-04/d4a12-tam/tam12.sh.txt`)
+| parça | dosya | başla–bitiş (UTC) | başta yük | sonuç |
+|---|---|---|---|---|
+| 1 | 1–199 (accounts-stock … devir-d2-yedek-250) | 18:56–19:11 | 1,26 | GEÇTİ 1.880 / 1.880, 0 başarısız / iptal / atlanan |
+| 2 | 200–399 (devir-d3-acik … hakem-k3-kasa-istek-kimligi) | 19:11–19:32 | 5,88 | GEÇTİ 1.586 / 1.586 |
+| 3 | 400–599 (hakem-k4-yineleme-sirasi … schema-map) | 19:32–19:52 | 4,36 | GEÇTİ 2.024 / 2.024 |
+| 4 | 600–799 (sections … zip) | 19:52–20:07 | 4,73 | GEÇTİ 1.691 / 1.691 |
+TOPLAM 7.181 / 7.181 (TUR 11: 7.175 — fark +6 = bu turun yeni İş 5 testi (5) + kilit-istisna diş testi (1)). Parça 2–4 başında yük 4'ün üstündeydi (aynı anda bu turun kâhin
+koşusu + başka oturumların e2e'leri) — tam test ölçüm değil, sonuç etkilenmedi; yine de ortam kuralı (yük > 4) aşıldı: taban kâhin koşusunu yük yüzünden DURDURUP sonra yeniden
+başlattım (§6). Ham çıktı `docs/kanit/2026-12-04/d4a12-tam/`.
 
 ## 10. DERS 59 TABLOSU / 100 BİN SINIF / DEVİRSİZ EŞDEĞERLİK / GÖÇ / SÜRÜCÜ
 ### DERS 59 — hangi yanlış kod bu testi geçerdi? (testin başında da yazılı)
