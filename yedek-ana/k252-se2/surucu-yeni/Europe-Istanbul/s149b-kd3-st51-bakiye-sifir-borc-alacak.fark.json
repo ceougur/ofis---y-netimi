@@ -1,0 +1,787 @@
+{
+ "adim_farklari": [],
+ "bekleyen_olay": 4,
+ "bugun_dal": "A",
+ "dal": "A",
+ "degismezler": {
+  "kahin_mizan_toplam_sifir": true,
+  "program_her_adimda_dengeli": true,
+  "program_her_adimda_mutabakat": true,
+  "program_mizan_toplam_sifir": true,
+  "program_mutabakat_testi": true
+ },
+ "etiketler": {
+  "F06-FINANSMAN-251": {
+   "dayanak": "kitap F-06 / M14 'finansman türü 780'; Ç7b tasarım notu §9 B-1 (BAŞ MİMAR KARARI 19.11 04:03) B-1 = B: '780 türü ve tanınmayan türün 770.90'ı 2.5.1' — programın gider türü listesinde finansman yok, 770'e düşer",
+   "is": "2.5.1 (Ç7b B-1; iş listesi B)"
+  },
+  "SURUCU-CARI-ACILIS-YOLU": {
+   "dayanak": "SÜRÜCÜ YOLU (karar değil): programda cari açılışı yalnız cari açılırken (routes/accounts.mjs POST openingBalance); sürücü cariyi açılış olayından ÖNCE başka olayla açmak zorunda kaldıysa açılış Borç / Alacak Yaz satırıdır (602.90 / 770.90)",
+   "is": "sürücü sınırı (eşleme)"
+  }
+ },
+ "olay_durumlari": {
+  "bekleyen": 4,
+  "devir": 1,
+  "red": 1,
+  "yapildi": 7
+ },
+ "oz_denetim": {
+  "raporlar_ayni": true,
+  "redler_ayni": true
+ },
+ "ozet": {
+  "AYNI": 44,
+  "K": 16,
+  "OLCULEMEDI": 0,
+  "P": 0,
+  "R": 0,
+  "SINIFLANMADI": 0,
+  "SUSMA": 0,
+  "U": 0,
+  "adim_sinifsiz": 0,
+  "adim_susma": 0,
+  "ara_susma": 0
+ },
+ "raporlar": {
+  "devir": {
+   "dosya": "canli",
+   "kahin_kaynak": "beklenen dosyası",
+   "on_denetim": {
+    "durdurur": [],
+    "uyarir": [
+     "aralik-mahsubu",
+     "yeniden-baslatma",
+     "erken-devir"
+    ]
+   },
+   "ozet": {
+    "AYNI": 19,
+    "K": 8,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0
+   },
+   "plan_gecici_hesap": {
+    "ad": "Yeni Yıl 519 = Arşiv 519",
+    "beklenenMinor": 0,
+    "bulunanMinor": 0,
+    "kod": "gecici-hesap",
+    "ok": true
+   },
+   "program_degismezleri_tutmayan": [],
+   "program_sorunlari": [],
+   "satirlar": [
+    {
+     "alan": "secenek",
+     "anahtar": "meta",
+     "bugun": "—",
+     "kahin": "borc-alacak",
+     "program": "borc-alacak",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "arsiv",
+     "anahtar": "102.B1",
+     "bugun": "—",
+     "kahin": 40000,
+     "program": 40000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "arsiv",
+     "anahtar": "590",
+     "bugun": "—",
+     "kahin": -40000,
+     "program": -40000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "arsiv_ana",
+     "anahtar": "102",
+     "bugun": "—",
+     "kahin": 40000,
+     "program": 40000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "arsiv_ana",
+     "anahtar": "590",
+     "bugun": "—",
+     "kahin": -40000,
+     "program": -40000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "yeni",
+     "anahtar": "102.B1",
+     "bugun": "—",
+     "kahin": 40000,
+     "program": 40000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "yeni",
+     "anahtar": "590",
+     "bugun": "—",
+     "kahin": -40000,
+     "program": -40000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "yeni_ana",
+     "anahtar": "102",
+     "bugun": "—",
+     "kahin": 40000,
+     "program": 40000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "yeni_ana",
+     "anahtar": "590",
+     "bugun": "—",
+     "kahin": -40000,
+     "program": -40000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "N01",
+     "bugun": "—",
+     "kahin": 0,
+     "program": 0,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "R (Ç6 dönem sonucu)",
+     "bugun": "—",
+     "kahin": 40000,
+     "program": 40000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "sonuc (N-07 590 − 591)",
+     "bugun": "—",
+     "kahin": 40000,
+     "program": 40000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "DSS",
+     "bugun": "—",
+     "kahin": 0,
+     "program": 0,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "fiş sırası",
+     "bugun": "—",
+     "kahin": [
+      "N-04",
+      "N-06",
+      "N-07"
+     ],
+     "program": [
+      "N-04",
+      "N-06",
+      "N-07"
+     ],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "fişler dengede ve K tarihli",
+     "bugun": "—",
+     "kahin": [],
+     "program": [],
+     "sinif": "AYNI"
+    },
+    {
+     "aciklama": "K (kâhin şüphesi — ÖNERİ): kâhinin satış yönü S-T2-1 senaryosu (K-D 2 / K-D 3, 27.11) bağsız tahsilatla KAPANMIŞ satış faturasına sonradan alışla Mahsup Et yapılabildiğini varsayıyor. Sonraki kullanıcı kararı S-KSEML-1 = A (28.11 03:52, 'önerilerini uygula' yetkisiyle) AYNEN: 'Mahsup Et yalnız faturanın bağsız tahsilattan sonra kalan açığına yapılır — ... kâhin bu sınıfta susar'; program 409 'Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.' (karar gereği). Mahsup Et çıkarılınca senaryonun bütün kalanı programla AYNI (devir_uretim7.py u138a / u149a / u149b -mahsupsuz, iki TZ, 94aef13c'de de). Muhasebe kâhini bu kararı bilmiyor → kâhin bakımına girdi (ret ya da susma). NOT: S-T5-1 = A'nın örneği (bakiyesi 0 caride yeni yıl Mahsup Et'i) S-KSEML-1 = A ile programda kurulamaz (ret).",
+     "alan": "acik_kalem",
+     "anahtar": "C3",
+     "bugun": "—",
+     "kahin": [
+      "2026-11-05>2026-11-30:15000"
+     ],
+     "kimlik": [
+      "KÂHİN BAKIMI (S-KSEML-1 = A)"
+     ],
+     "program": [],
+     "sinif": "K"
+    },
+    {
+     "aciklama": "K (kâhin şüphesi — ÖNERİ): kâhinin satış yönü S-T2-1 senaryosu (K-D 2 / K-D 3, 27.11) bağsız tahsilatla KAPANMIŞ satış faturasına sonradan alışla Mahsup Et yapılabildiğini varsayıyor. Sonraki kullanıcı kararı S-KSEML-1 = A (28.11 03:52, 'önerilerini uygula' yetkisiyle) AYNEN: 'Mahsup Et yalnız faturanın bağsız tahsilattan sonra kalan açığına yapılır — ... kâhin bu sınıfta susar'; program 409 'Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.' (karar gereği). Mahsup Et çıkarılınca senaryonun bütün kalanı programla AYNI (devir_uretim7.py u138a / u149a / u149b -mahsupsuz, iki TZ, 94aef13c'de de). Muhasebe kâhini bu kararı bilmiyor → kâhin bakımına girdi (ret ya da susma). NOT: S-T5-1 = A'nın örneği (bakiyesi 0 caride yeni yıl Mahsup Et'i) S-KSEML-1 = A ile programda kurulamaz (ret).",
+     "alan": "acik_kalem_turu",
+     "anahtar": "C3",
+     "bugun": "—",
+     "kahin": {
+      "fatura": 1
+     },
+     "kimlik": [
+      "KÂHİN BAKIMI (S-KSEML-1 = A)"
+     ],
+     "program": {},
+     "sinif": "K"
+    },
+    {
+     "alan": "cari_bakiye",
+     "anahtar": "C3",
+     "bugun": "—",
+     "kahin": 0,
+     "program": 0,
+     "sinif": "AYNI"
+    },
+    {
+     "aciklama": "K (kâhin şüphesi — ÖNERİ): kâhinin satış yönü S-T2-1 senaryosu (K-D 2 / K-D 3, 27.11) bağsız tahsilatla KAPANMIŞ satış faturasına sonradan alışla Mahsup Et yapılabildiğini varsayıyor. Sonraki kullanıcı kararı S-KSEML-1 = A (28.11 03:52, 'önerilerini uygula' yetkisiyle) AYNEN: 'Mahsup Et yalnız faturanın bağsız tahsilattan sonra kalan açığına yapılır — ... kâhin bu sınıfta susar'; program 409 'Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.' (karar gereği). Mahsup Et çıkarılınca senaryonun bütün kalanı programla AYNI (devir_uretim7.py u138a / u149a / u149b -mahsupsuz, iki TZ, 94aef13c'de de). Muhasebe kâhini bu kararı bilmiyor → kâhin bakımına girdi (ret ya da susma). NOT: S-T5-1 = A'nın örneği (bakiyesi 0 caride yeni yıl Mahsup Et'i) S-KSEML-1 = A ile programda kurulamaz (ret).",
+     "alan": "cari_net",
+     "anahtar": "C3",
+     "bugun": "—",
+     "kahin": -15000,
+     "kimlik": [
+      "KÂHİN BAKIMI (S-KSEML-1 = A)"
+     ],
+     "program": 0,
+     "sinif": "K"
+    },
+    {
+     "aciklama": "K (kâhin şüphesi — ÖNERİ): kâhinin satış yönü S-T2-1 senaryosu (K-D 2 / K-D 3, 27.11) bağsız tahsilatla KAPANMIŞ satış faturasına sonradan alışla Mahsup Et yapılabildiğini varsayıyor. Sonraki kullanıcı kararı S-KSEML-1 = A (28.11 03:52, 'önerilerini uygula' yetkisiyle) AYNEN: 'Mahsup Et yalnız faturanın bağsız tahsilattan sonra kalan açığına yapılır — ... kâhin bu sınıfta susar'; program 409 'Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.' (karar gereği). Mahsup Et çıkarılınca senaryonun bütün kalanı programla AYNI (devir_uretim7.py u138a / u149a / u149b -mahsupsuz, iki TZ, 94aef13c'de de). Muhasebe kâhini bu kararı bilmiyor → kâhin bakımına girdi (ret ya da susma). NOT: S-T5-1 = A'nın örneği (bakiyesi 0 caride yeni yıl Mahsup Et'i) S-KSEML-1 = A ile programda kurulamaz (ret).",
+     "alan": "ekstre_cariler",
+     "anahtar": "küme",
+     "bugun": "—",
+     "kahin": [
+      "C3"
+     ],
+     "kimlik": [
+      "KÂHİN BAKIMI (S-KSEML-1 = A)"
+     ],
+     "program": [],
+     "sinif": "K"
+    },
+    {
+     "aciklama": "K (kâhin şüphesi — ÖNERİ): kâhinin satış yönü S-T2-1 senaryosu (K-D 2 / K-D 3, 27.11) bağsız tahsilatla KAPANMIŞ satış faturasına sonradan alışla Mahsup Et yapılabildiğini varsayıyor. Sonraki kullanıcı kararı S-KSEML-1 = A (28.11 03:52, 'önerilerini uygula' yetkisiyle) AYNEN: 'Mahsup Et yalnız faturanın bağsız tahsilattan sonra kalan açığına yapılır — ... kâhin bu sınıfta susar'; program 409 'Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.' (karar gereği). Mahsup Et çıkarılınca senaryonun bütün kalanı programla AYNI (devir_uretim7.py u138a / u149a / u149b -mahsupsuz, iki TZ, 94aef13c'de de). Muhasebe kâhini bu kararı bilmiyor → kâhin bakımına girdi (ret ya da susma). NOT: S-T5-1 = A'nın örneği (bakiyesi 0 caride yeni yıl Mahsup Et'i) S-KSEML-1 = A ile programda kurulamaz (ret).",
+     "alan": "ekstre_toplam",
+     "anahtar": "C3",
+     "bugun": "—",
+     "kahin": {
+      "Alacak Toplamı": 40000,
+      "Borç Toplamı": 25000
+     },
+     "kimlik": [
+      "KÂHİN BAKIMI (S-KSEML-1 = A)"
+     ],
+     "program": {},
+     "sinif": "K"
+    },
+    {
+     "aciklama": "K (kâhin şüphesi — ÖNERİ): kâhinin satış yönü S-T2-1 senaryosu (K-D 2 / K-D 3, 27.11) bağsız tahsilatla KAPANMIŞ satış faturasına sonradan alışla Mahsup Et yapılabildiğini varsayıyor. Sonraki kullanıcı kararı S-KSEML-1 = A (28.11 03:52, 'önerilerini uygula' yetkisiyle) AYNEN: 'Mahsup Et yalnız faturanın bağsız tahsilattan sonra kalan açığına yapılır — ... kâhin bu sınıfta susar'; program 409 'Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.' (karar gereği). Mahsup Et çıkarılınca senaryonun bütün kalanı programla AYNI (devir_uretim7.py u138a / u149a / u149b -mahsupsuz, iki TZ, 94aef13c'de de). Muhasebe kâhini bu kararı bilmiyor → kâhin bakımına girdi (ret ya da susma). NOT: S-T5-1 = A'nın örneği (bakiyesi 0 caride yeni yıl Mahsup Et'i) S-KSEML-1 = A ile programda kurulamaz (ret).",
+     "alan": "ekstre_acik_kalem_sayisi",
+     "anahtar": "C3",
+     "bugun": "—",
+     "kahin": 1,
+     "kimlik": [
+      "KÂHİN BAKIMI (S-KSEML-1 = A)"
+     ],
+     "program": 0,
+     "sinif": "K"
+    },
+    {
+     "aciklama": "K (kâhin şüphesi — ÖNERİ): kâhinin satış yönü S-T2-1 senaryosu (K-D 2 / K-D 3, 27.11) bağsız tahsilatla KAPANMIŞ satış faturasına sonradan alışla Mahsup Et yapılabildiğini varsayıyor. Sonraki kullanıcı kararı S-KSEML-1 = A (28.11 03:52, 'önerilerini uygula' yetkisiyle) AYNEN: 'Mahsup Et yalnız faturanın bağsız tahsilattan sonra kalan açığına yapılır — ... kâhin bu sınıfta susar'; program 409 'Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.' (karar gereği). Mahsup Et çıkarılınca senaryonun bütün kalanı programla AYNI (devir_uretim7.py u138a / u149a / u149b -mahsupsuz, iki TZ, 94aef13c'de de). Muhasebe kâhini bu kararı bilmiyor → kâhin bakımına girdi (ret ya da susma). NOT: S-T5-1 = A'nın örneği (bakiyesi 0 caride yeni yıl Mahsup Et'i) S-KSEML-1 = A ile programda kurulamaz (ret).",
+     "alan": "ekstre_satirlar",
+     "anahtar": "C3",
+     "bugun": "—",
+     "kahin": [
+      [
+       "2027-01-01",
+       25000,
+       0,
+       null,
+       25000
+      ],
+      [
+       "2027-01-01",
+       0,
+       40000,
+       null,
+       -15000
+      ],
+      [
+       "2027-01-01",
+       15000,
+       0,
+       "2026-11-30",
+       0
+      ]
+     ],
+     "kimlik": [
+      "KÂHİN BAKIMI (S-KSEML-1 = A)"
+     ],
+     "program": [],
+     "sinif": "K"
+    },
+    {
+     "aciklama": "K (kâhin şüphesi — ÖNERİ): kâhinin satış yönü S-T2-1 senaryosu (K-D 2 / K-D 3, 27.11) bağsız tahsilatla KAPANMIŞ satış faturasına sonradan alışla Mahsup Et yapılabildiğini varsayıyor. Sonraki kullanıcı kararı S-KSEML-1 = A (28.11 03:52, 'önerilerini uygula' yetkisiyle) AYNEN: 'Mahsup Et yalnız faturanın bağsız tahsilattan sonra kalan açığına yapılır — ... kâhin bu sınıfta susar'; program 409 'Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.' (karar gereği). Mahsup Et çıkarılınca senaryonun bütün kalanı programla AYNI (devir_uretim7.py u138a / u149a / u149b -mahsupsuz, iki TZ, 94aef13c'de de). Muhasebe kâhini bu kararı bilmiyor → kâhin bakımına girdi (ret ya da susma). NOT: S-T5-1 = A'nın örneği (bakiyesi 0 caride yeni yıl Mahsup Et'i) S-KSEML-1 = A ile programda kurulamaz (ret).",
+     "alan": "ekstre_aciklama",
+     "anahtar": "C3",
+     "bugun": "—",
+     "kahin": [
+      "Devir — Borç Toplamı",
+      "Devir — Alacak Toplamı",
+      "Devir: S1 (2026-11-05)"
+     ],
+     "kimlik": [
+      "KÂHİN BAKIMI (S-KSEML-1 = A)"
+     ],
+     "program": [],
+     "sinif": "K"
+    },
+    {
+     "alan": "eksi_stok",
+     "anahtar": "küme",
+     "bugun": "—",
+     "kahin": [],
+     "program": [],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "N13",
+     "anahtar": "590",
+     "bugun": "—",
+     "kahin": -40000,
+     "program": -40000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "N13",
+     "anahtar": "519 (fiş − Σ vergi)",
+     "bugun": "—",
+     "kahin": 40000,
+     "program": 40000,
+     "sinif": "AYNI"
+    }
+   ],
+   "secenek": "borc_alacak",
+   "tur": "devir"
+  },
+  "devir@sadece_bakiye": {
+   "dosya": "canli",
+   "kahin_kaynak": "kâhin modeli (bellekte, seçenek değişik kopya)",
+   "on_denetim": {
+    "durdurur": [],
+    "uyarir": [
+     "aralik-mahsubu",
+     "yeniden-baslatma",
+     "erken-devir"
+    ]
+   },
+   "ozet": {
+    "AYNI": 19,
+    "K": 8,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0
+   },
+   "plan_gecici_hesap": {
+    "ad": "Yeni Yıl 519 = Arşiv 519",
+    "beklenenMinor": 0,
+    "bulunanMinor": 0,
+    "kod": "gecici-hesap",
+    "ok": true
+   },
+   "program_degismezleri_tutmayan": [],
+   "program_sorunlari": [],
+   "satirlar": [
+    {
+     "alan": "secenek",
+     "anahtar": "meta",
+     "bugun": "—",
+     "kahin": "sadece-bakiye",
+     "program": "sadece-bakiye",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "arsiv",
+     "anahtar": "102.B1",
+     "bugun": "—",
+     "kahin": 40000,
+     "program": 40000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "arsiv",
+     "anahtar": "590",
+     "bugun": "—",
+     "kahin": -40000,
+     "program": -40000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "arsiv_ana",
+     "anahtar": "102",
+     "bugun": "—",
+     "kahin": 40000,
+     "program": 40000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "arsiv_ana",
+     "anahtar": "590",
+     "bugun": "—",
+     "kahin": -40000,
+     "program": -40000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "yeni",
+     "anahtar": "102.B1",
+     "bugun": "—",
+     "kahin": 40000,
+     "program": 40000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "yeni",
+     "anahtar": "590",
+     "bugun": "—",
+     "kahin": -40000,
+     "program": -40000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "yeni_ana",
+     "anahtar": "102",
+     "bugun": "—",
+     "kahin": 40000,
+     "program": 40000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "yeni_ana",
+     "anahtar": "590",
+     "bugun": "—",
+     "kahin": -40000,
+     "program": -40000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "N01",
+     "bugun": "—",
+     "kahin": 0,
+     "program": 0,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "R (Ç6 dönem sonucu)",
+     "bugun": "—",
+     "kahin": 40000,
+     "program": 40000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "sonuc (N-07 590 − 591)",
+     "bugun": "—",
+     "kahin": 40000,
+     "program": 40000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "DSS",
+     "bugun": "—",
+     "kahin": 0,
+     "program": 0,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "fiş sırası",
+     "bugun": "—",
+     "kahin": [
+      "N-04",
+      "N-06",
+      "N-07"
+     ],
+     "program": [
+      "N-04",
+      "N-06",
+      "N-07"
+     ],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "fişler dengede ve K tarihli",
+     "bugun": "—",
+     "kahin": [],
+     "program": [],
+     "sinif": "AYNI"
+    },
+    {
+     "aciklama": "K (kâhin şüphesi — ÖNERİ): kâhinin satış yönü S-T2-1 senaryosu (K-D 2 / K-D 3, 27.11) bağsız tahsilatla KAPANMIŞ satış faturasına sonradan alışla Mahsup Et yapılabildiğini varsayıyor. Sonraki kullanıcı kararı S-KSEML-1 = A (28.11 03:52, 'önerilerini uygula' yetkisiyle) AYNEN: 'Mahsup Et yalnız faturanın bağsız tahsilattan sonra kalan açığına yapılır — ... kâhin bu sınıfta susar'; program 409 'Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.' (karar gereği). Mahsup Et çıkarılınca senaryonun bütün kalanı programla AYNI (devir_uretim7.py u138a / u149a / u149b -mahsupsuz, iki TZ, 94aef13c'de de). Muhasebe kâhini bu kararı bilmiyor → kâhin bakımına girdi (ret ya da susma). NOT: S-T5-1 = A'nın örneği (bakiyesi 0 caride yeni yıl Mahsup Et'i) S-KSEML-1 = A ile programda kurulamaz (ret).",
+     "alan": "acik_kalem",
+     "anahtar": "C3",
+     "bugun": "—",
+     "kahin": [
+      "2026-11-05>2026-11-30:15000"
+     ],
+     "kimlik": [
+      "KÂHİN BAKIMI (S-KSEML-1 = A)"
+     ],
+     "program": [],
+     "sinif": "K"
+    },
+    {
+     "aciklama": "K (kâhin şüphesi — ÖNERİ): kâhinin satış yönü S-T2-1 senaryosu (K-D 2 / K-D 3, 27.11) bağsız tahsilatla KAPANMIŞ satış faturasına sonradan alışla Mahsup Et yapılabildiğini varsayıyor. Sonraki kullanıcı kararı S-KSEML-1 = A (28.11 03:52, 'önerilerini uygula' yetkisiyle) AYNEN: 'Mahsup Et yalnız faturanın bağsız tahsilattan sonra kalan açığına yapılır — ... kâhin bu sınıfta susar'; program 409 'Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.' (karar gereği). Mahsup Et çıkarılınca senaryonun bütün kalanı programla AYNI (devir_uretim7.py u138a / u149a / u149b -mahsupsuz, iki TZ, 94aef13c'de de). Muhasebe kâhini bu kararı bilmiyor → kâhin bakımına girdi (ret ya da susma). NOT: S-T5-1 = A'nın örneği (bakiyesi 0 caride yeni yıl Mahsup Et'i) S-KSEML-1 = A ile programda kurulamaz (ret).",
+     "alan": "acik_kalem_turu",
+     "anahtar": "C3",
+     "bugun": "—",
+     "kahin": {
+      "fatura": 1
+     },
+     "kimlik": [
+      "KÂHİN BAKIMI (S-KSEML-1 = A)"
+     ],
+     "program": {},
+     "sinif": "K"
+    },
+    {
+     "alan": "cari_bakiye",
+     "anahtar": "C3",
+     "bugun": "—",
+     "kahin": 0,
+     "program": 0,
+     "sinif": "AYNI"
+    },
+    {
+     "aciklama": "K (kâhin şüphesi — ÖNERİ): kâhinin satış yönü S-T2-1 senaryosu (K-D 2 / K-D 3, 27.11) bağsız tahsilatla KAPANMIŞ satış faturasına sonradan alışla Mahsup Et yapılabildiğini varsayıyor. Sonraki kullanıcı kararı S-KSEML-1 = A (28.11 03:52, 'önerilerini uygula' yetkisiyle) AYNEN: 'Mahsup Et yalnız faturanın bağsız tahsilattan sonra kalan açığına yapılır — ... kâhin bu sınıfta susar'; program 409 'Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.' (karar gereği). Mahsup Et çıkarılınca senaryonun bütün kalanı programla AYNI (devir_uretim7.py u138a / u149a / u149b -mahsupsuz, iki TZ, 94aef13c'de de). Muhasebe kâhini bu kararı bilmiyor → kâhin bakımına girdi (ret ya da susma). NOT: S-T5-1 = A'nın örneği (bakiyesi 0 caride yeni yıl Mahsup Et'i) S-KSEML-1 = A ile programda kurulamaz (ret).",
+     "alan": "cari_net",
+     "anahtar": "C3",
+     "bugun": "—",
+     "kahin": -15000,
+     "kimlik": [
+      "KÂHİN BAKIMI (S-KSEML-1 = A)"
+     ],
+     "program": 0,
+     "sinif": "K"
+    },
+    {
+     "aciklama": "K (kâhin şüphesi — ÖNERİ): kâhinin satış yönü S-T2-1 senaryosu (K-D 2 / K-D 3, 27.11) bağsız tahsilatla KAPANMIŞ satış faturasına sonradan alışla Mahsup Et yapılabildiğini varsayıyor. Sonraki kullanıcı kararı S-KSEML-1 = A (28.11 03:52, 'önerilerini uygula' yetkisiyle) AYNEN: 'Mahsup Et yalnız faturanın bağsız tahsilattan sonra kalan açığına yapılır — ... kâhin bu sınıfta susar'; program 409 'Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.' (karar gereği). Mahsup Et çıkarılınca senaryonun bütün kalanı programla AYNI (devir_uretim7.py u138a / u149a / u149b -mahsupsuz, iki TZ, 94aef13c'de de). Muhasebe kâhini bu kararı bilmiyor → kâhin bakımına girdi (ret ya da susma). NOT: S-T5-1 = A'nın örneği (bakiyesi 0 caride yeni yıl Mahsup Et'i) S-KSEML-1 = A ile programda kurulamaz (ret).",
+     "alan": "ekstre_cariler",
+     "anahtar": "küme",
+     "bugun": "—",
+     "kahin": [
+      "C3"
+     ],
+     "kimlik": [
+      "KÂHİN BAKIMI (S-KSEML-1 = A)"
+     ],
+     "program": [],
+     "sinif": "K"
+    },
+    {
+     "aciklama": "K (kâhin şüphesi — ÖNERİ): kâhinin satış yönü S-T2-1 senaryosu (K-D 2 / K-D 3, 27.11) bağsız tahsilatla KAPANMIŞ satış faturasına sonradan alışla Mahsup Et yapılabildiğini varsayıyor. Sonraki kullanıcı kararı S-KSEML-1 = A (28.11 03:52, 'önerilerini uygula' yetkisiyle) AYNEN: 'Mahsup Et yalnız faturanın bağsız tahsilattan sonra kalan açığına yapılır — ... kâhin bu sınıfta susar'; program 409 'Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.' (karar gereği). Mahsup Et çıkarılınca senaryonun bütün kalanı programla AYNI (devir_uretim7.py u138a / u149a / u149b -mahsupsuz, iki TZ, 94aef13c'de de). Muhasebe kâhini bu kararı bilmiyor → kâhin bakımına girdi (ret ya da susma). NOT: S-T5-1 = A'nın örneği (bakiyesi 0 caride yeni yıl Mahsup Et'i) S-KSEML-1 = A ile programda kurulamaz (ret).",
+     "alan": "ekstre_toplam",
+     "anahtar": "C3",
+     "bugun": "—",
+     "kahin": {
+      "Devir Bakiyesi": -15000
+     },
+     "kimlik": [
+      "KÂHİN BAKIMI (S-KSEML-1 = A)"
+     ],
+     "program": {},
+     "sinif": "K"
+    },
+    {
+     "aciklama": "K (kâhin şüphesi — ÖNERİ): kâhinin satış yönü S-T2-1 senaryosu (K-D 2 / K-D 3, 27.11) bağsız tahsilatla KAPANMIŞ satış faturasına sonradan alışla Mahsup Et yapılabildiğini varsayıyor. Sonraki kullanıcı kararı S-KSEML-1 = A (28.11 03:52, 'önerilerini uygula' yetkisiyle) AYNEN: 'Mahsup Et yalnız faturanın bağsız tahsilattan sonra kalan açığına yapılır — ... kâhin bu sınıfta susar'; program 409 'Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.' (karar gereği). Mahsup Et çıkarılınca senaryonun bütün kalanı programla AYNI (devir_uretim7.py u138a / u149a / u149b -mahsupsuz, iki TZ, 94aef13c'de de). Muhasebe kâhini bu kararı bilmiyor → kâhin bakımına girdi (ret ya da susma). NOT: S-T5-1 = A'nın örneği (bakiyesi 0 caride yeni yıl Mahsup Et'i) S-KSEML-1 = A ile programda kurulamaz (ret).",
+     "alan": "ekstre_acik_kalem_sayisi",
+     "anahtar": "C3",
+     "bugun": "—",
+     "kahin": 1,
+     "kimlik": [
+      "KÂHİN BAKIMI (S-KSEML-1 = A)"
+     ],
+     "program": 0,
+     "sinif": "K"
+    },
+    {
+     "aciklama": "K (kâhin şüphesi — ÖNERİ): kâhinin satış yönü S-T2-1 senaryosu (K-D 2 / K-D 3, 27.11) bağsız tahsilatla KAPANMIŞ satış faturasına sonradan alışla Mahsup Et yapılabildiğini varsayıyor. Sonraki kullanıcı kararı S-KSEML-1 = A (28.11 03:52, 'önerilerini uygula' yetkisiyle) AYNEN: 'Mahsup Et yalnız faturanın bağsız tahsilattan sonra kalan açığına yapılır — ... kâhin bu sınıfta susar'; program 409 'Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.' (karar gereği). Mahsup Et çıkarılınca senaryonun bütün kalanı programla AYNI (devir_uretim7.py u138a / u149a / u149b -mahsupsuz, iki TZ, 94aef13c'de de). Muhasebe kâhini bu kararı bilmiyor → kâhin bakımına girdi (ret ya da susma). NOT: S-T5-1 = A'nın örneği (bakiyesi 0 caride yeni yıl Mahsup Et'i) S-KSEML-1 = A ile programda kurulamaz (ret).",
+     "alan": "ekstre_satirlar",
+     "anahtar": "C3",
+     "bugun": "—",
+     "kahin": [
+      [
+       "2027-01-01",
+       0,
+       15000,
+       null,
+       -15000
+      ],
+      [
+       "2027-01-01",
+       15000,
+       0,
+       "2026-11-30",
+       0
+      ]
+     ],
+     "kimlik": [
+      "KÂHİN BAKIMI (S-KSEML-1 = A)"
+     ],
+     "program": [],
+     "sinif": "K"
+    },
+    {
+     "aciklama": "K (kâhin şüphesi — ÖNERİ): kâhinin satış yönü S-T2-1 senaryosu (K-D 2 / K-D 3, 27.11) bağsız tahsilatla KAPANMIŞ satış faturasına sonradan alışla Mahsup Et yapılabildiğini varsayıyor. Sonraki kullanıcı kararı S-KSEML-1 = A (28.11 03:52, 'önerilerini uygula' yetkisiyle) AYNEN: 'Mahsup Et yalnız faturanın bağsız tahsilattan sonra kalan açığına yapılır — ... kâhin bu sınıfta susar'; program 409 'Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.' (karar gereği). Mahsup Et çıkarılınca senaryonun bütün kalanı programla AYNI (devir_uretim7.py u138a / u149a / u149b -mahsupsuz, iki TZ, 94aef13c'de de). Muhasebe kâhini bu kararı bilmiyor → kâhin bakımına girdi (ret ya da susma). NOT: S-T5-1 = A'nın örneği (bakiyesi 0 caride yeni yıl Mahsup Et'i) S-KSEML-1 = A ile programda kurulamaz (ret).",
+     "alan": "ekstre_aciklama",
+     "anahtar": "C3",
+     "bugun": "—",
+     "kahin": [
+      "Devir Bakiyesi",
+      "Devir: S1 (2026-11-05)"
+     ],
+     "kimlik": [
+      "KÂHİN BAKIMI (S-KSEML-1 = A)"
+     ],
+     "program": [],
+     "sinif": "K"
+    },
+    {
+     "alan": "eksi_stok",
+     "anahtar": "küme",
+     "bugun": "—",
+     "kahin": [],
+     "program": [],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "N13",
+     "anahtar": "590",
+     "bugun": "—",
+     "kahin": -40000,
+     "program": -40000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "N13",
+     "anahtar": "519 (fiş − Σ vergi)",
+     "bugun": "—",
+     "kahin": 40000,
+     "program": 40000,
+     "sinif": "AYNI"
+    }
+   ],
+   "secenek": "sadece_bakiye",
+   "tur": "devir"
+  }
+ },
+ "redler": [
+  {
+   "aciklama": "K (kâhin şüphesi — ÖNERİ): kâhinin satış yönü S-T2-1 senaryosu (K-D 2 / K-D 3, 27.11) bağsız tahsilatla KAPANMIŞ satış faturasına sonradan alışla Mahsup Et yapılabildiğini varsayıyor. Sonraki kullanıcı kararı S-KSEML-1 = A (28.11 03:52, 'önerilerini uygula' yetkisiyle) AYNEN: 'Mahsup Et yalnız faturanın bağsız tahsilattan sonra kalan açığına yapılır — ... kâhin bu sınıfta susar'; program 409 'Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.' (karar gereği). Mahsup Et çıkarılınca senaryonun bütün kalanı programla AYNI (devir_uretim7.py u138a / u149a / u149b -mahsupsuz, iki TZ, 94aef13c'de de). Muhasebe kâhini bu kararı bilmiyor → kâhin bakımına girdi (ret ya da susma). NOT: S-T5-1 = A'nın örneği (bakiyesi 0 caride yeni yıl Mahsup Et'i) S-KSEML-1 = A ile programda kurulamaz (ret).",
+   "id": "",
+   "kahin": null,
+   "kimlik": [
+    "KÂHİN BAKIMI (S-KSEML-1 = A)"
+   ],
+   "no": 4,
+   "program": {
+    "ileti": "Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.",
+    "kod": "",
+    "status": 409
+   },
+   "sinif": "K",
+   "sonuc": "PROGRAM_REDDETTI",
+   "tur": "mahsup"
+  }
+ ],
+ "senaryo": "s149b-kd3-st51-bakiye-sifir-borc-alacak",
+ "son": [
+  {
+   "alan": "ana",
+   "anahtar": "102",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "ana",
+   "anahtar": "120",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "ana",
+   "anahtar": "600",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "ana",
+   "anahtar": "770",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "alt",
+   "anahtar": "102.B1",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "cari",
+   "anahtar": "C3",
+   "sinif": "AYNI"
+  }
+ ],
+ "tz": "Europe/Istanbul",
+ "uyarilar": [],
+ "uygulanamayan": [
+  {
+   "durum": "bekleyen",
+   "id": "",
+   "is": null,
+   "kimlik": "D4-YENI-YIL-RAPOR (yeni yıl dosyası)",
+   "neden": "devirden sonra (olay 5 'devir'): program devri uygulamıyor — D4",
+   "no": 6,
+   "sinif": "U",
+   "tur": "rapor"
+  },
+  {
+   "durum": "bekleyen",
+   "id": "",
+   "is": null,
+   "kimlik": "D4-YENI-YIL-RAPOR (yeni yıl dosyası)",
+   "neden": "devirden sonra (olay 5 'devir'): program devri uygulamıyor — D4",
+   "no": 7,
+   "sinif": "U",
+   "tur": "rapor"
+  },
+  {
+   "durum": "bekleyen",
+   "id": "",
+   "is": null,
+   "kimlik": "D4-YENI-YIL-RAPOR (yeni yıl dosyası)",
+   "neden": "devirden sonra (olay 5 'devir'): program devri uygulamıyor — D4",
+   "no": 8,
+   "sinif": "U",
+   "tur": "rapor"
+  },
+  {
+   "durum": "bekleyen",
+   "id": "",
+   "is": null,
+   "kimlik": "D4-YENI-YIL-RAPOR (yeni yıl dosyası)",
+   "neden": "devirden sonra (olay 5 'devir'): program devri uygulamıyor — D4",
+   "no": 9,
+   "sinif": "U",
+   "tur": "rapor"
+  }
+ ]
+}

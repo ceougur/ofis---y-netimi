@@ -1,0 +1,929 @@
+{
+ "senaryo": "s157-b15-kldk1-kilidi-ac-duzelttigi-gun",
+ "tz": "UTC",
+ "program": "bu-depo",
+ "ilk_tarih": "2026-01-01",
+ "olaylar": [
+  {
+   "no": 1,
+   "tur": "evrak_acilis",
+   "tarih": "2026-01-01",
+   "durum": "yapildi",
+   "status": 200,
+   "yol": "Excel açılış (carilere dokunmadan)",
+   "rapor": {
+    "created": 1,
+    "skipped": [],
+    "skippedTotal": 0,
+    "linked": 0,
+    "posted": 0,
+    "closed": 0,
+    "truncated": 0
+   },
+   "ms": 15,
+   "saat": "2026-01-01",
+   "surum": "v2.4.9",
+   "delta": {
+    "ana": {
+     "101": 300000,
+     "602": -300000
+    },
+    "alt": {
+     "101.01": 300000
+    },
+    "cari": {}
+   },
+   "dengeli": true,
+   "mutabakat": true
+  },
+  {
+   "no": "2g",
+   "tur": "gun",
+   "tarih": "2026-03-31",
+   "onceki": "2026-01-01",
+   "durum": "yapildi",
+   "settled": 0,
+   "delta": {
+    "ana": {},
+    "alt": {},
+    "cari": {}
+   },
+   "surum": "v2.4.9"
+  },
+  {
+   "no": 2,
+   "tur": "donem_kilitle",
+   "tarih": "2026-03-31",
+   "durum": "yapildi",
+   "status": 200,
+   "not": "kâhin: 2.4.9 kuralıyla donmuş kilit — sürücü kilidi ESKİ sürümde koyar, göç kilitli dönemi 2.4.9 kopyasıyla dondurur",
+   "kilit": {
+    "frozenThrough": null,
+    "freeze": null
+   },
+   "ms": 13,
+   "saat": "2026-03-31",
+   "surum": "v2.4.9",
+   "delta": {
+    "ana": {},
+    "alt": {},
+    "cari": {}
+   },
+   "dengeli": true,
+   "mutabakat": true
+  },
+  {
+   "no": "2g",
+   "tur": "gun",
+   "tarih": "2026-03-31",
+   "onceki": "2026-03-31",
+   "durum": "yapildi",
+   "gecis": "v2.4.9",
+   "donma": {
+    "ms": 215,
+    "frozenThrough": "2026-03-31"
+   },
+   "delta": {
+    "ana": {},
+    "alt": {},
+    "cari": {}
+   }
+  },
+  {
+   "no": "3g",
+   "tur": "gun",
+   "tarih": "2026-04-01",
+   "onceki": "2026-03-31",
+   "durum": "yapildi",
+   "settled": 0,
+   "delta": {
+    "ana": {},
+    "alt": {},
+    "cari": {}
+   }
+  },
+  {
+   "no": 3,
+   "tur": "kural_farki_duzelt",
+   "id": "KF1",
+   "durum": "yapildi",
+   "status": 200,
+   "onizleme": {
+    "tarih": "2026-04-01",
+    "satirlar": [
+     "519 B 0 A 300000",
+     "602 B 300000 A 0"
+    ],
+    "disari": [],
+    "fisler": []
+   },
+   "fis": "Fiş 2026-000001",
+   "ms": 60,
+   "saat": "2026-04-01",
+   "delta": {
+    "ana": {
+     "519": -300000,
+     "602": 300000
+    },
+    "alt": {},
+    "cari": {}
+   },
+   "dengeli": true,
+   "mutabakat": true
+  },
+  {
+   "no": 4,
+   "tur": "rapor",
+   "durum": "rapor"
+  },
+  {
+   "no": "5g",
+   "tur": "gun",
+   "tarih": "2026-06-30",
+   "onceki": "2026-04-01",
+   "durum": "yapildi",
+   "settled": 0,
+   "delta": {
+    "ana": {},
+    "alt": {},
+    "cari": {}
+   }
+  },
+  {
+   "no": 5,
+   "tur": "donem_kilitle",
+   "tarih": "2026-06-30",
+   "durum": "yapildi",
+   "status": 200,
+   "kilit": {
+    "frozenThrough": "2026-06-30",
+    "freeze": {
+     "state": "",
+     "running": false,
+     "done": 2,
+     "run": 2,
+     "error": ""
+    }
+   },
+   "donma": {
+    "ms": 3,
+    "frozenThrough": "2026-06-30"
+   },
+   "ms": 621,
+   "saat": "2026-06-30",
+   "delta": {
+    "ana": {},
+    "alt": {},
+    "cari": {}
+   },
+   "dengeli": true,
+   "mutabakat": true
+  },
+  {
+   "no": 6,
+   "tur": "donem_kilidi_ac",
+   "tarih": "2026-04-30",
+   "durum": "yapildi",
+   "status": 200,
+   "yol": "Dönem Kilidi: Son Kapalı Gün 2026-04-30 → Kilitle (geriye alma)",
+   "donma": {
+    "ms": 20,
+    "frozenThrough": "2026-04-30"
+   },
+   "ms": 209,
+   "saat": "2026-06-30",
+   "delta": {
+    "ana": {},
+    "alt": {},
+    "cari": {}
+   },
+   "dengeli": true,
+   "mutabakat": true
+  },
+  {
+   "no": 7,
+   "tur": "rapor",
+   "durum": "rapor"
+  },
+  {
+   "no": 8,
+   "tur": "donem_kilidi_ac",
+   "tarih": "2026-02-28",
+   "durum": "red",
+   "status": 409,
+   "kod": "rule-diff-correction-active",
+   "ileti": "Fiş 2026-000001 (01.04.2026, 3.000,00 TL) numaralı Kural Farkı Düzeltme Fişi kilitli dönemin (31.03.2026 ve öncesi) Kural Değişikliği Farkını düzeltiyor. Kilit 28.02.2026 gününe alınırsa fişin düzelttiği dönem yeniden donar ve aynı fark ikinci bir fişle yeniden düzeltilebilir; fark iki kez sayılır, defter tutmaz. Kilit, fiş yerinde kalarak en erken 31.03.2026 gününe geri alınabilir. Yapılacaklar: ",
+   "yol": "Dönem Kilidi: Son Kapalı Gün 2026-02-28 → Kilitle (geriye alma)",
+   "ms": 7,
+   "saat": "2026-06-30",
+   "delta": {
+    "ana": {},
+    "alt": {},
+    "cari": {}
+   },
+   "dengeli": true,
+   "mutabakat": true
+  },
+  {
+   "no": 9,
+   "tur": "donem_kilidi_ac",
+   "durum": "red",
+   "status": "ekran",
+   "kod": "rule-diff-correction-active",
+   "ileti": "Kilidi Kaldır düğmesi pasif: Fiş 2026-000001 (01.04.2026, 3.000,00 TL) numaralı Kural Farkı Düzeltme Fişi kilitli dönemin (31.03.2026 ve öncesi) Kural Değişikliği Farkını düzeltiyor. Kilit kaldırılırsa fişin düzelttiği dönem yeniden donar ve aynı fark ikinci bir fişle yeniden düzeltilebilir; fark iki kez sayılır, defter tutmaz. (istek gönderilmedi)",
+   "yol": "ekran ön koşulu",
+   "ms": 1,
+   "saat": "2026-06-30",
+   "delta": {
+    "ana": {},
+    "alt": {},
+    "cari": {}
+   },
+   "dengeli": true,
+   "mutabakat": true
+  },
+  {
+   "no": 10,
+   "tur": "donem_kilidi_ac",
+   "tarih": "2026-03-31",
+   "durum": "yapildi",
+   "status": 200,
+   "yol": "Dönem Kilidi: Son Kapalı Gün 2026-03-31 → Kilitle (geriye alma)",
+   "donma": {
+    "ms": 11,
+    "frozenThrough": "2026-03-31"
+   },
+   "ms": 155,
+   "saat": "2026-06-30",
+   "delta": {
+    "ana": {},
+    "alt": {},
+    "cari": {}
+   },
+   "dengeli": true,
+   "mutabakat": true
+  },
+  {
+   "no": 11,
+   "tur": "fis_ters",
+   "tarih": "2026-04-01",
+   "durum": "yapildi",
+   "status": 200,
+   "yol": "Ters Kaydet Fiş 2026-000001 (kâhin KF1; tarih 2026-04-01 API date alanıyla)",
+   "ms": 10,
+   "saat": "2026-06-30",
+   "delta": {
+    "ana": {
+     "519": 300000,
+     "602": -300000
+    },
+    "alt": {},
+    "cari": {}
+   },
+   "dengeli": true,
+   "mutabakat": true
+  },
+  {
+   "no": 12,
+   "tur": "rapor",
+   "durum": "rapor"
+  },
+  {
+   "no": 13,
+   "tur": "donem_kilidi_ac",
+   "tarih": "2026-02-28",
+   "durum": "yapildi",
+   "status": 200,
+   "yol": "Dönem Kilidi: Son Kapalı Gün 2026-02-28 → Kilitle (geriye alma)",
+   "donma": {
+    "ms": 1,
+    "frozenThrough": "2026-02-28"
+   },
+   "ms": 174,
+   "saat": "2026-06-30",
+   "delta": {
+    "ana": {},
+    "alt": {},
+    "cari": {}
+   },
+   "dengeli": true,
+   "mutabakat": true
+  },
+  {
+   "no": 14,
+   "tur": "rapor",
+   "durum": "rapor"
+  },
+  {
+   "no": 15,
+   "tur": "kural_farki_duzelt",
+   "id": "KF2",
+   "durum": "yapildi",
+   "status": 200,
+   "onizleme": {
+    "tarih": "2026-03-01",
+    "satirlar": [
+     "519 B 0 A 300000",
+     "602 B 300000 A 0"
+    ],
+    "disari": [],
+    "fisler": []
+   },
+   "fis": "Fiş 2026-000003",
+   "ms": 13,
+   "saat": "2026-06-30",
+   "delta": {
+    "ana": {
+     "519": -300000,
+     "602": 300000
+    },
+    "alt": {},
+    "cari": {}
+   },
+   "dengeli": true,
+   "mutabakat": true
+  },
+  {
+   "no": 16,
+   "tur": "rapor",
+   "durum": "rapor"
+  }
+ ],
+ "raporlar": {
+  "kf0": {
+   "no": 4,
+   "tur": "kural_farki",
+   "ad": "kf0",
+   "saat": "2026-04-01",
+   "denetimler": [
+    {
+     "code": "ledger:rule-diff",
+     "ok": true,
+     "count": 1,
+     "breakdown": [
+      {
+       "account": "519",
+       "frozenMinor": 0,
+       "liveMinor": -300000,
+       "differenceMinor": -300000
+      },
+      {
+       "account": "602",
+       "frozenMinor": -300000,
+       "liveMinor": 0,
+       "differenceMinor": 300000
+      }
+     ]
+    },
+    {
+     "code": "ledger:vouchers",
+     "ok": true,
+     "count": 0,
+     "breakdown": []
+    }
+   ],
+   "duzeltme": {
+    "lines": [],
+    "excluded": [],
+    "code": "rule-diff-nothing",
+    "disabled": true,
+    "vouchers": [
+     "Fiş 2026-000001"
+    ]
+   },
+   "dosya": "canli"
+  },
+  "kf1": {
+   "no": 7,
+   "tur": "kural_farki",
+   "ad": "kf1",
+   "saat": "2026-06-30",
+   "denetimler": [
+    {
+     "code": "ledger:rule-diff",
+     "ok": true,
+     "count": 1,
+     "breakdown": [
+      {
+       "account": "519",
+       "frozenMinor": 0,
+       "liveMinor": -300000,
+       "differenceMinor": -300000
+      },
+      {
+       "account": "602",
+       "frozenMinor": -300000,
+       "liveMinor": 0,
+       "differenceMinor": 300000
+      }
+     ]
+    },
+    {
+     "code": "ledger:vouchers",
+     "ok": true,
+     "count": 0,
+     "breakdown": []
+    }
+   ],
+   "duzeltme": {
+    "lines": [],
+    "excluded": [],
+    "code": "rule-diff-nothing",
+    "disabled": true,
+    "vouchers": [
+     "Fiş 2026-000001"
+    ]
+   },
+   "dosya": "canli"
+  },
+  "kf2": {
+   "no": 12,
+   "tur": "kural_farki",
+   "ad": "kf2",
+   "saat": "2026-06-30",
+   "denetimler": [
+    {
+     "code": "ledger:rule-diff",
+     "ok": false,
+     "count": 1,
+     "breakdown": [
+      {
+       "account": "519",
+       "frozenMinor": 0,
+       "liveMinor": -300000,
+       "differenceMinor": -300000
+      },
+      {
+       "account": "602",
+       "frozenMinor": -300000,
+       "liveMinor": 0,
+       "differenceMinor": 300000
+      }
+     ]
+    },
+    {
+     "code": "ledger:vouchers",
+     "ok": true,
+     "count": 0,
+     "breakdown": []
+    }
+   ],
+   "duzeltme": {
+    "lines": [
+     {
+      "account": "519",
+      "sub": "",
+      "debit": 0,
+      "credit": 300000
+     },
+     {
+      "account": "602",
+      "sub": "",
+      "debit": 300000,
+      "credit": 0
+     }
+    ],
+    "excluded": [],
+    "code": "",
+    "disabled": false,
+    "vouchers": []
+   },
+   "dosya": "canli"
+  },
+  "kf3": {
+   "no": 14,
+   "tur": "kural_farki",
+   "ad": "kf3",
+   "saat": "2026-06-30",
+   "denetimler": [
+    {
+     "code": "ledger:rule-diff",
+     "ok": false,
+     "count": 1,
+     "breakdown": [
+      {
+       "account": "519",
+       "frozenMinor": 0,
+       "liveMinor": -300000,
+       "differenceMinor": -300000
+      },
+      {
+       "account": "602",
+       "frozenMinor": -300000,
+       "liveMinor": 0,
+       "differenceMinor": 300000
+      }
+     ]
+    },
+    {
+     "code": "ledger:vouchers",
+     "ok": true,
+     "count": 0,
+     "breakdown": []
+    }
+   ],
+   "duzeltme": {
+    "lines": [
+     {
+      "account": "519",
+      "sub": "",
+      "debit": 0,
+      "credit": 300000
+     },
+     {
+      "account": "602",
+      "sub": "",
+      "debit": 300000,
+      "credit": 0
+     }
+    ],
+    "excluded": [],
+    "code": "",
+    "disabled": false,
+    "vouchers": []
+   },
+   "dosya": "canli"
+  },
+  "kf4": {
+   "no": 16,
+   "tur": "kural_farki",
+   "ad": "kf4",
+   "saat": "2026-06-30",
+   "denetimler": [
+    {
+     "code": "ledger:rule-diff",
+     "ok": true,
+     "count": 1,
+     "breakdown": [
+      {
+       "account": "519",
+       "frozenMinor": 0,
+       "liveMinor": -300000,
+       "differenceMinor": -300000
+      },
+      {
+       "account": "602",
+       "frozenMinor": -300000,
+       "liveMinor": 0,
+       "differenceMinor": 300000
+      }
+     ]
+    },
+    {
+     "code": "ledger:vouchers",
+     "ok": true,
+     "count": 0,
+     "breakdown": []
+    }
+   ],
+   "duzeltme": {
+    "lines": [],
+    "excluded": [],
+    "code": "rule-diff-nothing",
+    "disabled": true,
+    "vouchers": [
+     "Fiş 2026-000003"
+    ]
+   },
+   "dosya": "canli"
+  }
+ },
+ "kurulum": [
+  {
+   "ad": "banka-kurulum-gec",
+   "status": 200
+  },
+  {
+   "ad": "eksi-politika",
+   "status": 200
+  },
+  {
+   "ad": "benzer-uyari-kapali",
+   "status": 200
+  },
+  {
+   "ad": "cari:C1",
+   "status": 200
+  },
+  {
+   "ad": "cari:C2",
+   "status": 200
+  },
+  {
+   "ad": "cari:C3",
+   "status": 200
+  },
+  {
+   "ad": "cari:D1",
+   "status": 200
+  },
+  {
+   "ad": "cari:T1",
+   "status": 200
+  },
+  {
+   "ad": "cari:T2",
+   "status": 200
+  },
+  {
+   "ad": "urun:U1",
+   "status": 200
+  },
+  {
+   "ad": "urun:U2",
+   "status": 200
+  },
+  {
+   "ad": "urun:U3",
+   "status": 200
+  }
+ ],
+ "alt_hesap": {},
+ "cari_kimlik": {
+  "account-45559238-95a6-44ba-88fe-27062a99915e": "C1",
+  "account-1e684d55-22b0-43a5-94a4-811e942ddc78": "C2",
+  "account-a104d5b7-c6bd-4e37-a0cb-a4f27e0c309b": "C3",
+  "account-eb9250db-3de4-40ad-a7b3-05d1a5226d8c": "D1",
+  "account-60eab394-6da8-4566-bed5-3eb5621c3bf9": "T1",
+  "account-8a21bf7b-5c01-441a-bb68-b788811c6a1d": "T2"
+ },
+ "cari_no": {
+  "1": "C1",
+  "2": "C2",
+  "3": "C3",
+  "4": "D1",
+  "5": "T1",
+  "6": "T2"
+ },
+ "adim": true,
+ "saat": "2026-06-30",
+ "ufuk": "2026-06-30",
+ "baslangic": {
+  "ana": {},
+  "alt": {},
+  "cari": {},
+  "ok": true,
+  "dengeli": true,
+  "mutabakat": true
+ },
+ "olayNo": 15,
+ "olayTarihi": "2026-06-30",
+ "kilit": "2026-02-28",
+ "gecis": {
+  "no": 2,
+  "eski": "v2.4.9"
+ },
+ "son": {
+  "ana": {
+   "101": 300000,
+   "519": -300000
+  },
+  "alt": {
+   "101.01": 300000
+  },
+  "cari": {},
+  "ok": true,
+  "dengeli": true,
+  "mutabakat": true
+ },
+ "son_tum": {
+  "ana": {
+   "101": 300000,
+   "519": -300000
+  },
+  "alt": {
+   "101.01": 300000
+  },
+  "cari": {},
+  "ok": false,
+  "dengeli": true,
+  "mutabakat": true
+ },
+ "mutabakat_testi": true,
+ "mutabakat_testi_uyarilari": [],
+ "mutabakat_denetimleri": [
+  {
+   "code": "ledger:rule-diff",
+   "name": "Kural Değişikliği Farkı (Kilitli Dönem: 28.02.2026 ve Öncesi) — Düzeltildi (Fiş 2026-000003)",
+   "ok": true,
+   "count": 1,
+   "breakdown": [
+    {
+     "account": "519",
+     "frozenMinor": 0,
+     "liveMinor": -300000,
+     "differenceMinor": -300000
+    },
+    {
+     "account": "602",
+     "frozenMinor": -300000,
+     "liveMinor": 0,
+     "differenceMinor": 300000
+    }
+   ],
+   "sample": [
+    "account:free-in:cheque-1a65cf25-c15a-4a75-9b6f-ec8a8ab7ad3c (01.01.2026)"
+   ]
+  },
+  {
+   "code": "ledger:vouchers",
+   "name": "Fiş Defteri (her fiş dengeli, satırları tam, hesapları planda, ters kaydı asıl fişin aynası)",
+   "ok": true,
+   "count": 0,
+   "sample": []
+  }
+ ],
+ "mutabakat_kodlari": [
+  "balance:1",
+  "gl:100:1",
+  "gl:101:1",
+  "gl:102:1",
+  "gl:103:1",
+  "gl:108:1",
+  "gl:120:1",
+  "gl:127:1",
+  "gl:191:1",
+  "gl:193:1",
+  "gl:320:1",
+  "gl:336:1",
+  "gl:360:1",
+  "gl:391:1",
+  "party:accounts:1",
+  "party:plans:1",
+  "ledger:rule-diff:1",
+  "ledger:vouchers:1",
+  "plans:totals:1",
+  "stock:qty:1",
+  "opening:519:1",
+  "opening:500:1",
+  "cents:payments:1",
+  "cents:cash_entries:1",
+  "cents:account_entries:1",
+  "cents:plans:1",
+  "cents:plan_items:1",
+  "cents:plan_entries:1",
+  "cents:stock_moves:1",
+  "cents:cheques:1",
+  "cents:cheque_events:1",
+  "cents:invoices:1",
+  "cents:invoices:1",
+  "cents:invoices:1",
+  "cents:invoices:1",
+  "cents:invoices:1",
+  "cents:invoices:1",
+  "cents:invoice_lines:1",
+  "cents:invoice_lines:1",
+  "stock:account:1",
+  "stock:orphan:1",
+  "stock:qty:1",
+  "cheque:account:1",
+  "invoice:lines:1",
+  "invoice:try:1",
+  "invoice:account:1",
+  "invoice:orphan:1",
+  "invoice:offset:1",
+  "invoice:stock:1",
+  "invoice:cheque:1",
+  "invoice:plan:1",
+  "invoice:returns:1",
+  "dates:format:payments:1",
+  "dates:future:payments:1",
+  "dates:format:cash_entries:1",
+  "dates:future:cash_entries:1",
+  "dates:format:account_entries:1",
+  "dates:future:account_entries:1",
+  "dates:format:stock_moves:1",
+  "dates:future:stock_moves:1",
+  "dates:format:plan_entries:1",
+  "dates:future:plan_entries:1",
+  "dates:format:cheque_events:1",
+  "dates:future:cheque_events:1",
+  "money:method:1",
+  "dates:due-before-start:1"
+ ],
+ "kilit_son": {
+  "lockedUntil": "2026-02-28",
+  "frozenThrough": "2026-02-28"
+ },
+ "olcum": {
+  "olay_dongusu_en_cok_ms": 261,
+  "olay_dongusu_p99_ms": 47,
+  "istek_sayisi": 104,
+  "istekler": [
+   {
+    "istek": "PUT /api/admin/period-lock",
+    "sayi": 6,
+    "toplam_ms": 1141,
+    "en_cok_ms": 618
+   },
+   {
+    "istek": "GET /api/workspace/ledger",
+    "sayi": 18,
+    "toplam_ms": 200,
+    "en_cok_ms": 32
+   },
+   {
+    "istek": "GET /api/workspace/ledger/integrity",
+    "sayi": 6,
+    "toplam_ms": 125,
+    "en_cok_ms": 46
+   },
+   {
+    "istek": "POST /api/workspace/accounts",
+    "sayi": 6,
+    "toplam_ms": 65,
+    "en_cok_ms": 18
+   },
+   {
+    "istek": "POST /api/admin/ledger/rule-diff-correction",
+    "sayi": 2,
+    "toplam_ms": 53,
+    "en_cok_ms": 44
+   },
+   {
+    "istek": "GET /api/workspace/bank/sub-trial",
+    "sayi": 18,
+    "toplam_ms": 52,
+    "en_cok_ms": 16
+   },
+   {
+    "istek": "GET /api/workspace/ledger/lock",
+    "sayi": 8,
+    "toplam_ms": 48,
+    "en_cok_ms": 20
+   },
+   {
+    "istek": "GET /api/admin/ledger/rule-diff-correction",
+    "sayi": 7,
+    "toplam_ms": 43,
+    "en_cok_ms": 16
+   },
+   {
+    "istek": "GET /api/workspace/report-center/mizan",
+    "sayi": 18,
+    "toplam_ms": 42,
+    "en_cok_ms": 8
+   },
+   {
+    "istek": "POST /api/workspace/stock",
+    "sayi": 3,
+    "toplam_ms": 21,
+    "en_cok_ms": 14
+   },
+   {
+    "istek": "POST /api/workspace/bank/settle",
+    "sayi": 4,
+    "toplam_ms": 19,
+    "en_cok_ms": 14
+   },
+   {
+    "istek": "PUT /api/workspace/bank/settings",
+    "sayi": 1,
+    "toplam_ms": 10,
+    "en_cok_ms": 10
+   },
+   {
+    "istek": "POST /api/admin/ledger/vouchers/:id/reverse",
+    "sayi": 1,
+    "toplam_ms": 10,
+    "en_cok_ms": 10
+   },
+   {
+    "istek": "POST /api/workspace/bank/setup/dismiss",
+    "sayi": 1,
+    "toplam_ms": 9,
+    "en_cok_ms": 9
+   },
+   {
+    "istek": "PUT /api/admin/negative-policy",
+    "sayi": 1,
+    "toplam_ms": 8,
+    "en_cok_ms": 8
+   },
+   {
+    "istek": "POST /api/workspace/cheques/import",
+    "sayi": 1,
+    "toplam_ms": 8,
+    "en_cok_ms": 8
+   },
+   {
+    "istek": "GET /api/workspace/bank/accounts",
+    "sayi": 1,
+    "toplam_ms": 3,
+    "en_cok_ms": 3
+   },
+   {
+    "istek": "GET /api/workspace/cheques",
+    "sayi": 1,
+    "toplam_ms": 2,
+    "en_cok_ms": 2
+   },
+   {
+    "istek": "GET /api/workspace/bank/pos",
+    "sayi": 1,
+    "toplam_ms": 1,
+    "en_cok_ms": 1
+   }
+  ]
+ }
+}

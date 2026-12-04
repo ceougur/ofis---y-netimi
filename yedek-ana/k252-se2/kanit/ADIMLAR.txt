@@ -33,3 +33,8 @@
 08:08 kcse-kahin-defter-U çıkış 0 · [kanit] kcse-kahin-defter-U: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan
 08:08 KM PARÇA KM-U bitti
 08:08 YÜK YÜKSEK (9.97 9.97 7.73) — KM ERTELENDİ: KM-I ve sonrası
+08:15 se2a-surucu-yeni çıkış 1 · [kanit] se2a-surucu-yeni: BAŞARISIZ (çıkış 1; 120 başarısız, 0 iptal) · çıkış 1 · 14696/15140 geçti, 120 başarısız, 0 iptal, 324 atlanan
+08:15 se2a-devir-oz-denetim çıkış 0 · [kanit] se2a-devir-oz-denetim: GEÇTİ · çıkış 0 · 26/26 geçti, 0 başarısız, 0 iptal, 0 atlanan
+08:15 PARÇA SY bitti
+08:15 YÜK YÜKSEK (7.32 8.31 7.73) — ERTELENDİ: MU-1 MU-2
+08:16 ANA OTURUM: se2a-surucu-yeni ham çıktısı ajanın kanıtıyla (986f07940 docs/kanit/2026-12-03/se2-surucu-muhasebe-son.log) KARŞILAŞTIRILDI — özet aynı (15140 / 14696 / 120 / 324), 120 kırmızı kalemin çoklu kümesi BİREBİR (yalnız ana 0, yalnız ajan 0): rastgele-7 P 6, s137d R 22, s138a K 22, s141 R 2, s149a K 34, s149b K 34

@@ -1,0 +1,199 @@
+{
+ "adim_farklari": [],
+ "bekleyen_olay": 0,
+ "bugun_dal": "A",
+ "dal": "A",
+ "degismezler": {
+  "kahin_mizan_toplam_sifir": true,
+  "program_her_adimda_dengeli": true,
+  "program_her_adimda_mutabakat": true,
+  "program_mizan_toplam_sifir": true,
+  "program_mutabakat_testi": true
+ },
+ "etiketler": {
+  "F06-FINANSMAN-251": {
+   "dayanak": "kitap F-06 / M14 'finansman türü 780'; Ç7b tasarım notu §9 B-1 (BAŞ MİMAR KARARI 19.11 04:03) B-1 = B: '780 türü ve tanınmayan türün 770.90'ı 2.5.1' — programın gider türü listesinde finansman yok, 770'e düşer",
+   "is": "2.5.1 (Ç7b B-1; iş listesi B)"
+  },
+  "SURUCU-CARI-ACILIS-YOLU": {
+   "dayanak": "SÜRÜCÜ YOLU (karar değil): programda cari açılışı yalnız cari açılırken (routes/accounts.mjs POST openingBalance); sürücü cariyi açılış olayından ÖNCE başka olayla açmak zorunda kaldıysa açılış Borç / Alacak Yaz satırıdır (602.90 / 770.90)",
+   "is": "sürücü sınırı (eşleme)"
+  }
+ },
+ "olay_durumlari": {
+  "rapor": 3,
+  "yapildi": 13
+ },
+ "oz_denetim": {
+  "raporlar_ayni": true,
+  "redler_ayni": true
+ },
+ "ozet": {
+  "AYNI": 12,
+  "K": 0,
+  "OLCULEMEDI": 0,
+  "P": 0,
+  "R": 0,
+  "SINIFLANMADI": 0,
+  "SUSMA": 0,
+  "U": 2,
+  "adim_sinifsiz": 0,
+  "adim_susma": 0,
+  "ara_susma": 0
+ },
+ "raporlar": {
+  "g": {
+   "dosya": "canli",
+   "kahin_oz": true,
+   "ozet": {
+    "AYNI": 0,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 1
+   },
+   "satirlar": [
+    {
+     "aciklama": "U (program = BUGÜNKÜ kural; plan işi KİLİT TUR 4b-2): kâhin bakımı 15 İ15-6 — kullanıcı kararı S-KLDK-2 = A (kilitten SONRA yazılmış, kilitli faturaya bağlı kartlı iade kartı KÜÇÜLTMEZ; bağ karar (2)/(3)). Program bu kararı henüz uygulamıyor (kilit turu 4b-2'nin planlı maddesi; cari koşucuda d71 aynı paket): iade kartı küçültüyor → gecikmiş C1 300,00 / kart KS ilk taksit kalkmış. Sayılar iki TZ'de aynı (SE2 koşusu muh-yeni). 4b-2 birleşince bu kural KALKAR (program = kâhin olmalı).",
+     "alan": "gecikmis",
+     "anahtar": "C1",
+     "bugun": "—",
+     "kahin": 0,
+     "kimlik": [
+      "KİLİT TUR 4b-2: S-KLDK-2"
+     ],
+     "program": 30000,
+     "sinif": "U"
+    }
+   ],
+   "tur": "gecikmis"
+  },
+  "kt": {
+   "dosya": "canli",
+   "kahin_oz": true,
+   "ozet": {
+    "AYNI": 0,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 1
+   },
+   "satirlar": [
+    {
+     "aciklama": "bkz. U-KLDK2/s158/gecikmis.",
+     "alan": "kart",
+     "anahtar": "KS",
+     "bugun": "—",
+     "kahin": "Açık 2027-02-01 20000/20000; 2027-03-01 20000/20000; 2027-04-01 20000/20000",
+     "kimlik": [
+      "KİLİT TUR 4b-2: S-KLDK-2"
+     ],
+     "program": "Açık 2027-03-01 20000/10000; 2027-04-01 20000/20000",
+     "sinif": "U"
+    }
+   ],
+   "tur": "kartlar"
+  },
+  "mz": {
+   "brut": {
+    "kahin": {
+     "alacak": 180000,
+     "borc": 180000
+    },
+    "program": {
+     "alacak": 180000,
+     "borc": 180000
+    }
+   },
+   "dosya": "canli",
+   "ozet": {
+    "AYNI": 6,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0
+   },
+   "program_dengeli": true,
+   "program_mutabakat": true,
+   "satirlar": [
+    {
+     "alan": "ana",
+     "anahtar": "102",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ana",
+     "anahtar": "120",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ana",
+     "anahtar": "600",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ana",
+     "anahtar": "610",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "alt",
+     "anahtar": "102.B1",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "cari",
+     "anahtar": "C1",
+     "sinif": "AYNI"
+    }
+   ],
+   "tur": "mizan"
+  }
+ },
+ "redler": [],
+ "senaryo": "s158-b15-kldk2-kilitten-sonra-bagli-iade",
+ "son": [
+  {
+   "alan": "ana",
+   "anahtar": "102",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "ana",
+   "anahtar": "120",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "ana",
+   "anahtar": "600",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "ana",
+   "anahtar": "610",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "alt",
+   "anahtar": "102.B1",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "cari",
+   "anahtar": "C1",
+   "sinif": "AYNI"
+  }
+ ],
+ "tz": "UTC",
+ "uyarilar": [],
+ "uygulanamayan": []
+}

@@ -1,0 +1,776 @@
+{
+ "adim_farklari": [],
+ "bekleyen_olay": 3,
+ "bugun_dal": "A",
+ "dal": "A",
+ "degismezler": {
+  "kahin_mizan_toplam_sifir": true,
+  "program_her_adimda_dengeli": true,
+  "program_her_adimda_mutabakat": true,
+  "program_mizan_toplam_sifir": true,
+  "program_mutabakat_testi": true
+ },
+ "etiketler": {
+  "F06-FINANSMAN-251": {
+   "dayanak": "kitap F-06 / M14 'finansman türü 780'; Ç7b tasarım notu §9 B-1 (BAŞ MİMAR KARARI 19.11 04:03) B-1 = B: '780 türü ve tanınmayan türün 770.90'ı 2.5.1' — programın gider türü listesinde finansman yok, 770'e düşer",
+   "is": "2.5.1 (Ç7b B-1; iş listesi B)"
+  },
+  "SURUCU-CARI-ACILIS-YOLU": {
+   "dayanak": "SÜRÜCÜ YOLU (karar değil): programda cari açılışı yalnız cari açılırken (routes/accounts.mjs POST openingBalance); sürücü cariyi açılış olayından ÖNCE başka olayla açmak zorunda kaldıysa açılış Borç / Alacak Yaz satırıdır (602.90 / 770.90)",
+   "is": "sürücü sınırı (eşleme)"
+  }
+ },
+ "olay_durumlari": {
+  "bekleyen": 3,
+  "devir": 1,
+  "yapildi": 9
+ },
+ "oz_denetim": {
+  "raporlar_ayni": true,
+  "redler_ayni": true
+ },
+ "ozet": {
+  "AYNI": 47,
+  "K": 0,
+  "OLCULEMEDI": 0,
+  "P": 0,
+  "R": 11,
+  "SINIFLANMADI": 0,
+  "SUSMA": 0,
+  "U": 0,
+  "adim_sinifsiz": 0,
+  "adim_susma": 0,
+  "ara_susma": 0
+ },
+ "raporlar": {
+  "devir": {
+   "dosya": "canli",
+   "kahin_kaynak": "beklenen dosyası",
+   "on_denetim": {
+    "durdurur": [],
+    "uyarir": [
+     "aralik-mahsubu",
+     "yeniden-baslatma",
+     "erken-devir"
+    ]
+   },
+   "ozet": {
+    "AYNI": 21,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 6,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0
+   },
+   "plan_gecici_hesap": {
+    "ad": "Yeni Yıl 519 = Arşiv 519",
+    "beklenenMinor": 0,
+    "bulunanMinor": 0,
+    "kod": "gecici-hesap",
+    "ok": true
+   },
+   "program_degismezleri_tutmayan": [],
+   "program_sorunlari": [],
+   "satirlar": [
+    {
+     "alan": "secenek",
+     "anahtar": "meta",
+     "bugun": "—",
+     "kahin": "borc-alacak",
+     "program": "borc-alacak",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "arsiv",
+     "anahtar": "120|C1",
+     "bugun": "—",
+     "kahin": 25000,
+     "program": 25000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "arsiv",
+     "anahtar": "590",
+     "bugun": "—",
+     "kahin": -25000,
+     "program": -25000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "arsiv_ana",
+     "anahtar": "120",
+     "bugun": "—",
+     "kahin": 25000,
+     "program": 25000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "arsiv_ana",
+     "anahtar": "590",
+     "bugun": "—",
+     "kahin": -25000,
+     "program": -25000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "yeni",
+     "anahtar": "120|C1",
+     "bugun": "—",
+     "kahin": 25000,
+     "program": 25000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "yeni",
+     "anahtar": "590",
+     "bugun": "—",
+     "kahin": -25000,
+     "program": -25000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "yeni_ana",
+     "anahtar": "120",
+     "bugun": "—",
+     "kahin": 25000,
+     "program": 25000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "yeni_ana",
+     "anahtar": "590",
+     "bugun": "—",
+     "kahin": -25000,
+     "program": -25000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "N01",
+     "bugun": "—",
+     "kahin": 0,
+     "program": 0,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "R (Ç6 dönem sonucu)",
+     "bugun": "—",
+     "kahin": 25000,
+     "program": 25000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "sonuc (N-07 590 − 591)",
+     "bugun": "—",
+     "kahin": 25000,
+     "program": 25000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "DSS",
+     "bugun": "—",
+     "kahin": 0,
+     "program": 0,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "fiş sırası",
+     "bugun": "—",
+     "kahin": [
+      "N-02",
+      "N-03",
+      "N-04",
+      "N-06",
+      "N-07"
+     ],
+     "program": [
+      "N-02",
+      "N-03",
+      "N-04",
+      "N-06",
+      "N-07"
+     ],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "fişler dengede ve K tarihli",
+     "bugun": "—",
+     "kahin": [],
+     "program": [],
+     "sinif": "AYNI"
+    },
+    {
+     "aciklama": "R (AÇIK SORU S-K3-1 ile örtüşür — YENİ soru açılmadı; KODLANMADI, ders 43): kilit = K (31.12.2026) iken 17.01.2027'de yazılmış Mahsup Et S2 ↔ A1; A1 (alış, 10.12.2026) kilit anında kâhinin kuyruğunda S1 ile bağsız netleşmiş. Kâhin (KD2-1 (iv), S-T4-1 = A denetimi KD3-14): kilitten sonra kurulan bağ kilit anındaki bağsız kapanışı KAYDIRMAZ → K'de S1 25.000 açık, A1 yok; program: karar (5) 'karşı yönlü iki fatura birbirini yalnız Mahsup Et ile kapatır' → K'de S1 40.000 + A1 −15.000 ayrı (devir planı A1'i mahsuba ayırır). Fark DEVİRDE DEĞİL, kuyruğun kuralında: devirsiz eşte de (devir_uretim7.py u137d-devirsiz) 20.01 gecikmiş program 40.000 · kâhin 25.000; çalışma dalı 94aef13c'de de aynı. Program ve kâhin kendi içinde devirli = devirsiz. Kilit paketi tur 3 raporu §9 G2'nin ('Mahsup Et kilit sınırında') aynası: S-K3-1'in yanıtı (A → program; B / C → kâhin) bu satırları da kapatır.",
+     "alan": "acik_kalem",
+     "anahtar": "C1",
+     "bugun": "—",
+     "kahin": [
+      "2026-12-05>2026-12-20:25000"
+     ],
+     "kimlik": [
+      "SORU S-K3-1 (açık — kilit paketi tur 3)"
+     ],
+     "program": [
+      "2026-12-05>2026-12-20:40000",
+      "2026-12-10>2027-03-31:-15000"
+     ],
+     "sinif": "R"
+    },
+    {
+     "aciklama": "R (AÇIK SORU S-K3-1 ile örtüşür — YENİ soru açılmadı; KODLANMADI, ders 43): kilit = K (31.12.2026) iken 17.01.2027'de yazılmış Mahsup Et S2 ↔ A1; A1 (alış, 10.12.2026) kilit anında kâhinin kuyruğunda S1 ile bağsız netleşmiş. Kâhin (KD2-1 (iv), S-T4-1 = A denetimi KD3-14): kilitten sonra kurulan bağ kilit anındaki bağsız kapanışı KAYDIRMAZ → K'de S1 25.000 açık, A1 yok; program: karar (5) 'karşı yönlü iki fatura birbirini yalnız Mahsup Et ile kapatır' → K'de S1 40.000 + A1 −15.000 ayrı (devir planı A1'i mahsuba ayırır). Fark DEVİRDE DEĞİL, kuyruğun kuralında: devirsiz eşte de (devir_uretim7.py u137d-devirsiz) 20.01 gecikmiş program 40.000 · kâhin 25.000; çalışma dalı 94aef13c'de de aynı. Program ve kâhin kendi içinde devirli = devirsiz. Kilit paketi tur 3 raporu §9 G2'nin ('Mahsup Et kilit sınırında') aynası: S-K3-1'in yanıtı (A → program; B / C → kâhin) bu satırları da kapatır.",
+     "alan": "acik_kalem_turu",
+     "anahtar": "C1",
+     "bugun": "—",
+     "kahin": {
+      "fatura": 1
+     },
+     "kimlik": [
+      "SORU S-K3-1 (açık — kilit paketi tur 3)"
+     ],
+     "program": {
+      "fatura": 2
+     },
+     "sinif": "R"
+    },
+    {
+     "alan": "cari_bakiye",
+     "anahtar": "C1",
+     "bugun": "—",
+     "kahin": 25000,
+     "program": 25000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "cari_net",
+     "anahtar": "C1",
+     "bugun": "—",
+     "kahin": 0,
+     "program": 0,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ekstre_cariler",
+     "anahtar": "küme",
+     "bugun": "—",
+     "kahin": [
+      "C1"
+     ],
+     "program": [
+      "C1"
+     ],
+     "sinif": "AYNI"
+    },
+    {
+     "aciklama": "R (AÇIK SORU S-K3-1 ile örtüşür — YENİ soru açılmadı; KODLANMADI, ders 43): kilit = K (31.12.2026) iken 17.01.2027'de yazılmış Mahsup Et S2 ↔ A1; A1 (alış, 10.12.2026) kilit anında kâhinin kuyruğunda S1 ile bağsız netleşmiş. Kâhin (KD2-1 (iv), S-T4-1 = A denetimi KD3-14): kilitten sonra kurulan bağ kilit anındaki bağsız kapanışı KAYDIRMAZ → K'de S1 25.000 açık, A1 yok; program: karar (5) 'karşı yönlü iki fatura birbirini yalnız Mahsup Et ile kapatır' → K'de S1 40.000 + A1 −15.000 ayrı (devir planı A1'i mahsuba ayırır). Fark DEVİRDE DEĞİL, kuyruğun kuralında: devirsiz eşte de (devir_uretim7.py u137d-devirsiz) 20.01 gecikmiş program 40.000 · kâhin 25.000; çalışma dalı 94aef13c'de de aynı. Program ve kâhin kendi içinde devirli = devirsiz. Kilit paketi tur 3 raporu §9 G2'nin ('Mahsup Et kilit sınırında') aynası: S-K3-1'in yanıtı (A → program; B / C → kâhin) bu satırları da kapatır.",
+     "alan": "ekstre_toplam",
+     "anahtar": "C1",
+     "bugun": "—",
+     "kahin": {
+      "Alacak Toplamı": 15000,
+      "Borç Toplamı": 15000
+     },
+     "kimlik": [
+      "SORU S-K3-1 (açık — kilit paketi tur 3)"
+     ],
+     "program": {},
+     "sinif": "R"
+    },
+    {
+     "aciklama": "R (AÇIK SORU S-K3-1 ile örtüşür — YENİ soru açılmadı; KODLANMADI, ders 43): kilit = K (31.12.2026) iken 17.01.2027'de yazılmış Mahsup Et S2 ↔ A1; A1 (alış, 10.12.2026) kilit anında kâhinin kuyruğunda S1 ile bağsız netleşmiş. Kâhin (KD2-1 (iv), S-T4-1 = A denetimi KD3-14): kilitten sonra kurulan bağ kilit anındaki bağsız kapanışı KAYDIRMAZ → K'de S1 25.000 açık, A1 yok; program: karar (5) 'karşı yönlü iki fatura birbirini yalnız Mahsup Et ile kapatır' → K'de S1 40.000 + A1 −15.000 ayrı (devir planı A1'i mahsuba ayırır). Fark DEVİRDE DEĞİL, kuyruğun kuralında: devirsiz eşte de (devir_uretim7.py u137d-devirsiz) 20.01 gecikmiş program 40.000 · kâhin 25.000; çalışma dalı 94aef13c'de de aynı. Program ve kâhin kendi içinde devirli = devirsiz. Kilit paketi tur 3 raporu §9 G2'nin ('Mahsup Et kilit sınırında') aynası: S-K3-1'in yanıtı (A → program; B / C → kâhin) bu satırları da kapatır.",
+     "alan": "ekstre_acik_kalem_sayisi",
+     "anahtar": "C1",
+     "bugun": "—",
+     "kahin": 1,
+     "kimlik": [
+      "SORU S-K3-1 (açık — kilit paketi tur 3)"
+     ],
+     "program": 2,
+     "sinif": "R"
+    },
+    {
+     "aciklama": "R (AÇIK SORU S-K3-1 ile örtüşür — YENİ soru açılmadı; KODLANMADI, ders 43): kilit = K (31.12.2026) iken 17.01.2027'de yazılmış Mahsup Et S2 ↔ A1; A1 (alış, 10.12.2026) kilit anında kâhinin kuyruğunda S1 ile bağsız netleşmiş. Kâhin (KD2-1 (iv), S-T4-1 = A denetimi KD3-14): kilitten sonra kurulan bağ kilit anındaki bağsız kapanışı KAYDIRMAZ → K'de S1 25.000 açık, A1 yok; program: karar (5) 'karşı yönlü iki fatura birbirini yalnız Mahsup Et ile kapatır' → K'de S1 40.000 + A1 −15.000 ayrı (devir planı A1'i mahsuba ayırır). Fark DEVİRDE DEĞİL, kuyruğun kuralında: devirsiz eşte de (devir_uretim7.py u137d-devirsiz) 20.01 gecikmiş program 40.000 · kâhin 25.000; çalışma dalı 94aef13c'de de aynı. Program ve kâhin kendi içinde devirli = devirsiz. Kilit paketi tur 3 raporu §9 G2'nin ('Mahsup Et kilit sınırında') aynası: S-K3-1'in yanıtı (A → program; B / C → kâhin) bu satırları da kapatır.",
+     "alan": "ekstre_satirlar",
+     "anahtar": "C1",
+     "bugun": "—",
+     "kahin": [
+      [
+       "2027-01-01",
+       15000,
+       0,
+       null,
+       15000
+      ],
+      [
+       "2027-01-01",
+       0,
+       15000,
+       null,
+       0
+      ],
+      [
+       "2027-01-01",
+       25000,
+       0,
+       "2026-12-20",
+       25000
+      ]
+     ],
+     "kimlik": [
+      "SORU S-K3-1 (açık — kilit paketi tur 3)"
+     ],
+     "program": [
+      [
+       "2027-01-01",
+       40000,
+       0,
+       "2026-12-20",
+       40000
+      ],
+      [
+       "2027-01-01",
+       0,
+       15000,
+       "2027-03-31",
+       25000
+      ]
+     ],
+     "sinif": "R"
+    },
+    {
+     "aciklama": "R (AÇIK SORU S-K3-1 ile örtüşür — YENİ soru açılmadı; KODLANMADI, ders 43): kilit = K (31.12.2026) iken 17.01.2027'de yazılmış Mahsup Et S2 ↔ A1; A1 (alış, 10.12.2026) kilit anında kâhinin kuyruğunda S1 ile bağsız netleşmiş. Kâhin (KD2-1 (iv), S-T4-1 = A denetimi KD3-14): kilitten sonra kurulan bağ kilit anındaki bağsız kapanışı KAYDIRMAZ → K'de S1 25.000 açık, A1 yok; program: karar (5) 'karşı yönlü iki fatura birbirini yalnız Mahsup Et ile kapatır' → K'de S1 40.000 + A1 −15.000 ayrı (devir planı A1'i mahsuba ayırır). Fark DEVİRDE DEĞİL, kuyruğun kuralında: devirsiz eşte de (devir_uretim7.py u137d-devirsiz) 20.01 gecikmiş program 40.000 · kâhin 25.000; çalışma dalı 94aef13c'de de aynı. Program ve kâhin kendi içinde devirli = devirsiz. Kilit paketi tur 3 raporu §9 G2'nin ('Mahsup Et kilit sınırında') aynası: S-K3-1'in yanıtı (A → program; B / C → kâhin) bu satırları da kapatır.",
+     "alan": "ekstre_aciklama",
+     "anahtar": "C1",
+     "bugun": "—",
+     "kahin": [
+      "Devir — Borç Toplamı",
+      "Devir — Alacak Toplamı",
+      "Devir: S1 (2026-12-05)"
+     ],
+     "kimlik": [
+      "SORU S-K3-1 (açık — kilit paketi tur 3)"
+     ],
+     "program": [
+      "Devir: S1 (2026-12-05)",
+      "Devir: A1 (2026-12-10)"
+     ],
+     "sinif": "R"
+    },
+    {
+     "alan": "eksi_stok",
+     "anahtar": "küme",
+     "bugun": "—",
+     "kahin": [],
+     "program": [],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "N13",
+     "anahtar": "590",
+     "bugun": "—",
+     "kahin": -25000,
+     "program": -25000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "N13",
+     "anahtar": "519 (fiş − Σ vergi)",
+     "bugun": "—",
+     "kahin": 25000,
+     "program": 25000,
+     "sinif": "AYNI"
+    }
+   ],
+   "secenek": "borc_alacak",
+   "tur": "devir"
+  },
+  "devir@sadece_bakiye": {
+   "dosya": "canli",
+   "kahin_kaynak": "kâhin modeli (bellekte, seçenek değişik kopya)",
+   "on_denetim": {
+    "durdurur": [],
+    "uyarir": [
+     "aralik-mahsubu",
+     "yeniden-baslatma",
+     "erken-devir"
+    ]
+   },
+   "ozet": {
+    "AYNI": 22,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 5,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0
+   },
+   "plan_gecici_hesap": {
+    "ad": "Yeni Yıl 519 = Arşiv 519",
+    "beklenenMinor": 0,
+    "bulunanMinor": 0,
+    "kod": "gecici-hesap",
+    "ok": true
+   },
+   "program_degismezleri_tutmayan": [],
+   "program_sorunlari": [],
+   "satirlar": [
+    {
+     "alan": "secenek",
+     "anahtar": "meta",
+     "bugun": "—",
+     "kahin": "sadece-bakiye",
+     "program": "sadece-bakiye",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "arsiv",
+     "anahtar": "120|C1",
+     "bugun": "—",
+     "kahin": 25000,
+     "program": 25000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "arsiv",
+     "anahtar": "590",
+     "bugun": "—",
+     "kahin": -25000,
+     "program": -25000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "arsiv_ana",
+     "anahtar": "120",
+     "bugun": "—",
+     "kahin": 25000,
+     "program": 25000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "arsiv_ana",
+     "anahtar": "590",
+     "bugun": "—",
+     "kahin": -25000,
+     "program": -25000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "yeni",
+     "anahtar": "120|C1",
+     "bugun": "—",
+     "kahin": 25000,
+     "program": 25000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "yeni",
+     "anahtar": "590",
+     "bugun": "—",
+     "kahin": -25000,
+     "program": -25000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "yeni_ana",
+     "anahtar": "120",
+     "bugun": "—",
+     "kahin": 25000,
+     "program": 25000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "yeni_ana",
+     "anahtar": "590",
+     "bugun": "—",
+     "kahin": -25000,
+     "program": -25000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "N01",
+     "bugun": "—",
+     "kahin": 0,
+     "program": 0,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "R (Ç6 dönem sonucu)",
+     "bugun": "—",
+     "kahin": 25000,
+     "program": 25000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "sonuc (N-07 590 − 591)",
+     "bugun": "—",
+     "kahin": 25000,
+     "program": 25000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "DSS",
+     "bugun": "—",
+     "kahin": 0,
+     "program": 0,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "fiş sırası",
+     "bugun": "—",
+     "kahin": [
+      "N-02",
+      "N-03",
+      "N-04",
+      "N-06",
+      "N-07"
+     ],
+     "program": [
+      "N-02",
+      "N-03",
+      "N-04",
+      "N-06",
+      "N-07"
+     ],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "fişler dengede ve K tarihli",
+     "bugun": "—",
+     "kahin": [],
+     "program": [],
+     "sinif": "AYNI"
+    },
+    {
+     "aciklama": "R (AÇIK SORU S-K3-1 ile örtüşür — YENİ soru açılmadı; KODLANMADI, ders 43): kilit = K (31.12.2026) iken 17.01.2027'de yazılmış Mahsup Et S2 ↔ A1; A1 (alış, 10.12.2026) kilit anında kâhinin kuyruğunda S1 ile bağsız netleşmiş. Kâhin (KD2-1 (iv), S-T4-1 = A denetimi KD3-14): kilitten sonra kurulan bağ kilit anındaki bağsız kapanışı KAYDIRMAZ → K'de S1 25.000 açık, A1 yok; program: karar (5) 'karşı yönlü iki fatura birbirini yalnız Mahsup Et ile kapatır' → K'de S1 40.000 + A1 −15.000 ayrı (devir planı A1'i mahsuba ayırır). Fark DEVİRDE DEĞİL, kuyruğun kuralında: devirsiz eşte de (devir_uretim7.py u137d-devirsiz) 20.01 gecikmiş program 40.000 · kâhin 25.000; çalışma dalı 94aef13c'de de aynı. Program ve kâhin kendi içinde devirli = devirsiz. Kilit paketi tur 3 raporu §9 G2'nin ('Mahsup Et kilit sınırında') aynası: S-K3-1'in yanıtı (A → program; B / C → kâhin) bu satırları da kapatır.",
+     "alan": "acik_kalem",
+     "anahtar": "C1",
+     "bugun": "—",
+     "kahin": [
+      "2026-12-05>2026-12-20:25000"
+     ],
+     "kimlik": [
+      "SORU S-K3-1 (açık — kilit paketi tur 3)"
+     ],
+     "program": [
+      "2026-12-05>2026-12-20:40000",
+      "2026-12-10>2027-03-31:-15000"
+     ],
+     "sinif": "R"
+    },
+    {
+     "aciklama": "R (AÇIK SORU S-K3-1 ile örtüşür — YENİ soru açılmadı; KODLANMADI, ders 43): kilit = K (31.12.2026) iken 17.01.2027'de yazılmış Mahsup Et S2 ↔ A1; A1 (alış, 10.12.2026) kilit anında kâhinin kuyruğunda S1 ile bağsız netleşmiş. Kâhin (KD2-1 (iv), S-T4-1 = A denetimi KD3-14): kilitten sonra kurulan bağ kilit anındaki bağsız kapanışı KAYDIRMAZ → K'de S1 25.000 açık, A1 yok; program: karar (5) 'karşı yönlü iki fatura birbirini yalnız Mahsup Et ile kapatır' → K'de S1 40.000 + A1 −15.000 ayrı (devir planı A1'i mahsuba ayırır). Fark DEVİRDE DEĞİL, kuyruğun kuralında: devirsiz eşte de (devir_uretim7.py u137d-devirsiz) 20.01 gecikmiş program 40.000 · kâhin 25.000; çalışma dalı 94aef13c'de de aynı. Program ve kâhin kendi içinde devirli = devirsiz. Kilit paketi tur 3 raporu §9 G2'nin ('Mahsup Et kilit sınırında') aynası: S-K3-1'in yanıtı (A → program; B / C → kâhin) bu satırları da kapatır.",
+     "alan": "acik_kalem_turu",
+     "anahtar": "C1",
+     "bugun": "—",
+     "kahin": {
+      "fatura": 1
+     },
+     "kimlik": [
+      "SORU S-K3-1 (açık — kilit paketi tur 3)"
+     ],
+     "program": {
+      "fatura": 2
+     },
+     "sinif": "R"
+    },
+    {
+     "alan": "cari_bakiye",
+     "anahtar": "C1",
+     "bugun": "—",
+     "kahin": 25000,
+     "program": 25000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "cari_net",
+     "anahtar": "C1",
+     "bugun": "—",
+     "kahin": 0,
+     "program": 0,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ekstre_cariler",
+     "anahtar": "küme",
+     "bugun": "—",
+     "kahin": [
+      "C1"
+     ],
+     "program": [
+      "C1"
+     ],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ekstre_toplam",
+     "anahtar": "C1",
+     "bugun": "—",
+     "kahin": {},
+     "program": {},
+     "sinif": "AYNI"
+    },
+    {
+     "aciklama": "R (AÇIK SORU S-K3-1 ile örtüşür — YENİ soru açılmadı; KODLANMADI, ders 43): kilit = K (31.12.2026) iken 17.01.2027'de yazılmış Mahsup Et S2 ↔ A1; A1 (alış, 10.12.2026) kilit anında kâhinin kuyruğunda S1 ile bağsız netleşmiş. Kâhin (KD2-1 (iv), S-T4-1 = A denetimi KD3-14): kilitten sonra kurulan bağ kilit anındaki bağsız kapanışı KAYDIRMAZ → K'de S1 25.000 açık, A1 yok; program: karar (5) 'karşı yönlü iki fatura birbirini yalnız Mahsup Et ile kapatır' → K'de S1 40.000 + A1 −15.000 ayrı (devir planı A1'i mahsuba ayırır). Fark DEVİRDE DEĞİL, kuyruğun kuralında: devirsiz eşte de (devir_uretim7.py u137d-devirsiz) 20.01 gecikmiş program 40.000 · kâhin 25.000; çalışma dalı 94aef13c'de de aynı. Program ve kâhin kendi içinde devirli = devirsiz. Kilit paketi tur 3 raporu §9 G2'nin ('Mahsup Et kilit sınırında') aynası: S-K3-1'in yanıtı (A → program; B / C → kâhin) bu satırları da kapatır.",
+     "alan": "ekstre_acik_kalem_sayisi",
+     "anahtar": "C1",
+     "bugun": "—",
+     "kahin": 1,
+     "kimlik": [
+      "SORU S-K3-1 (açık — kilit paketi tur 3)"
+     ],
+     "program": 2,
+     "sinif": "R"
+    },
+    {
+     "aciklama": "R (AÇIK SORU S-K3-1 ile örtüşür — YENİ soru açılmadı; KODLANMADI, ders 43): kilit = K (31.12.2026) iken 17.01.2027'de yazılmış Mahsup Et S2 ↔ A1; A1 (alış, 10.12.2026) kilit anında kâhinin kuyruğunda S1 ile bağsız netleşmiş. Kâhin (KD2-1 (iv), S-T4-1 = A denetimi KD3-14): kilitten sonra kurulan bağ kilit anındaki bağsız kapanışı KAYDIRMAZ → K'de S1 25.000 açık, A1 yok; program: karar (5) 'karşı yönlü iki fatura birbirini yalnız Mahsup Et ile kapatır' → K'de S1 40.000 + A1 −15.000 ayrı (devir planı A1'i mahsuba ayırır). Fark DEVİRDE DEĞİL, kuyruğun kuralında: devirsiz eşte de (devir_uretim7.py u137d-devirsiz) 20.01 gecikmiş program 40.000 · kâhin 25.000; çalışma dalı 94aef13c'de de aynı. Program ve kâhin kendi içinde devirli = devirsiz. Kilit paketi tur 3 raporu §9 G2'nin ('Mahsup Et kilit sınırında') aynası: S-K3-1'in yanıtı (A → program; B / C → kâhin) bu satırları da kapatır.",
+     "alan": "ekstre_satirlar",
+     "anahtar": "C1",
+     "bugun": "—",
+     "kahin": [
+      [
+       "2027-01-01",
+       25000,
+       0,
+       "2026-12-20",
+       25000
+      ]
+     ],
+     "kimlik": [
+      "SORU S-K3-1 (açık — kilit paketi tur 3)"
+     ],
+     "program": [
+      [
+       "2027-01-01",
+       40000,
+       0,
+       "2026-12-20",
+       40000
+      ],
+      [
+       "2027-01-01",
+       0,
+       15000,
+       "2027-03-31",
+       25000
+      ]
+     ],
+     "sinif": "R"
+    },
+    {
+     "aciklama": "R (AÇIK SORU S-K3-1 ile örtüşür — YENİ soru açılmadı; KODLANMADI, ders 43): kilit = K (31.12.2026) iken 17.01.2027'de yazılmış Mahsup Et S2 ↔ A1; A1 (alış, 10.12.2026) kilit anında kâhinin kuyruğunda S1 ile bağsız netleşmiş. Kâhin (KD2-1 (iv), S-T4-1 = A denetimi KD3-14): kilitten sonra kurulan bağ kilit anındaki bağsız kapanışı KAYDIRMAZ → K'de S1 25.000 açık, A1 yok; program: karar (5) 'karşı yönlü iki fatura birbirini yalnız Mahsup Et ile kapatır' → K'de S1 40.000 + A1 −15.000 ayrı (devir planı A1'i mahsuba ayırır). Fark DEVİRDE DEĞİL, kuyruğun kuralında: devirsiz eşte de (devir_uretim7.py u137d-devirsiz) 20.01 gecikmiş program 40.000 · kâhin 25.000; çalışma dalı 94aef13c'de de aynı. Program ve kâhin kendi içinde devirli = devirsiz. Kilit paketi tur 3 raporu §9 G2'nin ('Mahsup Et kilit sınırında') aynası: S-K3-1'in yanıtı (A → program; B / C → kâhin) bu satırları da kapatır.",
+     "alan": "ekstre_aciklama",
+     "anahtar": "C1",
+     "bugun": "—",
+     "kahin": [
+      "Devir: S1 (2026-12-05)"
+     ],
+     "kimlik": [
+      "SORU S-K3-1 (açık — kilit paketi tur 3)"
+     ],
+     "program": [
+      "Devir: S1 (2026-12-05)",
+      "Devir: A1 (2026-12-10)"
+     ],
+     "sinif": "R"
+    },
+    {
+     "alan": "eksi_stok",
+     "anahtar": "küme",
+     "bugun": "—",
+     "kahin": [],
+     "program": [],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "N13",
+     "anahtar": "590",
+     "bugun": "—",
+     "kahin": -25000,
+     "program": -25000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "N13",
+     "anahtar": "519 (fiş − Σ vergi)",
+     "bugun": "—",
+     "kahin": 25000,
+     "program": 25000,
+     "sinif": "AYNI"
+    }
+   ],
+   "secenek": "sadece_bakiye",
+   "tur": "devir"
+  }
+ },
+ "redler": [],
+ "senaryo": "s137d-kd2-mahsup-kilit-K-iken-yazildi",
+ "son": [
+  {
+   "alan": "ana",
+   "anahtar": "120",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "ana",
+   "anahtar": "600",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "ana",
+   "anahtar": "770",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "cari",
+   "anahtar": "C1",
+   "sinif": "AYNI"
+  }
+ ],
+ "tz": "UTC",
+ "uyarilar": [],
+ "uygulanamayan": [
+  {
+   "durum": "bekleyen",
+   "id": "",
+   "is": null,
+   "kimlik": "D4-YENI-YIL-RAPOR (yeni yıl dosyası)",
+   "neden": "devirden sonra (olay 6 'devir'): program devri uygulamıyor — D4",
+   "no": 7,
+   "sinif": "U",
+   "tur": "rapor"
+  },
+  {
+   "durum": "bekleyen",
+   "id": "",
+   "is": null,
+   "kimlik": "D4-YENI-YIL-RAPOR (yeni yıl dosyası)",
+   "neden": "devirden sonra (olay 6 'devir'): program devri uygulamıyor — D4",
+   "no": 8,
+   "sinif": "U",
+   "tur": "rapor"
+  },
+  {
+   "durum": "bekleyen",
+   "id": "",
+   "is": null,
+   "kimlik": "D4-YENI-YIL-RAPOR (yeni yıl dosyası)",
+   "neden": "devirden sonra (olay 6 'devir'): program devri uygulamıyor — D4",
+   "no": 9,
+   "sinif": "U",
+   "tur": "rapor"
+  }
+ ]
+}
