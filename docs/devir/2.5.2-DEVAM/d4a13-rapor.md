@@ -69,3 +69,63 @@ banka satırı) yok; `balance`, `gl:*` ve `party:*` yeşil kalır (tabanda yenid
 düşer) Mutabakat'la değil KAYNAK denetimiyle yakalanır → bu turda eklendi: `test/devir-d4a13-sifirla-kapsam.test.mjs` — plan sınıfı B olan her tablo (plan-reader DEVIR_TABLE_CLASSES)
 sıfırlama listelerinde ya da kendi silme işlevi olan beş defter tablosunda (ledger_vouchers / lines — clearVouchers; ledger_snapshots / ledger_snapshot_runs / ledger_valuation_cards — clearSnapshots).
 Tabanda kırmızı (payment_openings, vat_invoice_openings), bende yeşil (iki TZ — tablo aşağıda). Sonraki göçte eklenen B tablosu da yakalanır.
+
+## O1 TABLOSU (Kart: Kayıt Tarihi 15.06.2026, Toplam 2.400, Excel'de Ödenen 600, yükleme 03.12.2026; kilit 30.11.2026)
+Hücre: Cari Mizanı (Alacak · Bakiye) / Hesap 120 (Alacak · Bakiye). İki TZ (UTC, Europe/Istanbul) her satırda AYNI. Kaynak: v2.5.1 ve taban d4a13-is0/p3-*.json; sen d4a13-o1/okuma/p3-*-yeni.json + kalıcı test.
+
+| sınıf | kod | 30.06 | 30.11 | 31.12 | kilitli dönem Cari Ekstre 'Açılış' satırı | cari kartında açılış günü | Mutabakat |
+|---|---|---|---|---|---|---|---|
+| (a) v2.4.9'da kilit → v2.5.1 zincir | v2.5.1 | 0 · 2.400 / 0 · 2.400 | 0 · 2.400 / 0 · 2.400 | 600 · 1.800 / 600 · 1.800 | YOK | 03.12 | ok |
+| (a) | taban | **600 · 1.800** / 0 · 2.400 | **600 · 1.800** / 0 · 2.400 | 600 · 1.800 / 600 · 1.800 | **VAR (15.06, 600)** | 15.06 | ok (tarihsiz — aşağıda) |
+| (a) | SEN | 0 · 2.400 / 0 · 2.400 | 0 · 2.400 / 0 · 2.400 | 600 · 1.800 / 600 · 1.800 | YOK | 03.12 | ok |
+| (b) doğrudan v2.5.1 | v2.5.1 | **0 · 2.400** / 0 · 1.800 | **0 · 2.400** / 0 · 1.800 | 600 · 1.800 / 0 · 1.800 | YOK | 03.12 | ok |
+| (b) | taban | 600 · 1.800 / 0 · 1.800 | 600 · 1.800 / 0 · 1.800 | 600 · 1.800 / 0 · 1.800 | VAR (15.06, 600) | 15.06 | ok |
+| (b) | SEN | 600 · 1.800 / 0 · 1.800 | 600 · 1.800 / 0 · 1.800 | 600 · 1.800 / 0 · 1.800 | VAR (15.06, 600) | 15.06 | ok |
+
+Devirli (programın KENDİ takaslı devri, K = 31.12.2026): sınıf (b) SEN — cari bakiyesi 1.800, cari kartı 1.800, 2027 Cari Mizanı bakiye 1.800, Mutabakat ok = devirsiz (kalıcı test 3. alt test).
+Sınıf (a) devirli: KOŞULAMADI — devir 2.4.9 kuralıyla donmuş dönemin 'Kural Değişikliği Farkı' ile duruyor (S-3 = A, doğru); Kural Farkı Düzeltme Fişi'nden sonra kuru koşu 'Devir
+Denetimi Tutmadı' (519 beklenen 1.800 ↔ bulunan 4.200) — TABANDA AYNI (YENİ BULGU, aşağıda; bu turun değişikliğinden bağımsız). Yeni / taban 30.11'de: sınıf (a) Cari Mizanı = Hesap 120 (ikisi de
+2.400) yalnız SENDE; sınıf (b) her tarihte Cari Mizanı bakiye = 120 bakiye (1.800) — v2.5.1'deki (b) ayrışması (2.400 ↔ 1.800) S-SUR7-2 = A ile zaten kapanmıştı, AYNEN sürer.
+
+## O2 TABLOSU (devirli dosya: programın takaslı devri, K = 31.12.2026, taban veri d4a13-is0 p1; iki TZ AYNI)
+
+| kip | kod | payment_openings | vat_invoice_openings | 2027 Hesap Mizanı 191 / 336 / 360 / 519 | Ocak yevmiyesi | Ocak KDV Özeti | Mutabakat | kilit | geri yükleme |
+|---|---|---|---|---|---|---|---|---|---|
+| Tüm Hareketleri Sil | taban | **1** | **1** | — / **336** / — / **519** | **2 satır** | **1 satır** | ok | 31.12.2026 | — |
+| Tüm Hareketleri Sil | SEN | 0 | 0 | yok | 0 | 0 | ok | 31.12.2026 (devir tabanı) | zorunlu yedekten: iki tablo AYNEN (1 + 1) |
+| Tümünü Sıfırla | taban | **1** | **1** | — / **336** / — / **519** | **2 satır** | **1 satır** | ok | 31.12.2026 | — |
+| Tümünü Sıfırla | SEN | 0 | 0 | yok | 0 | 0 | ok | 31.12.2026 | zorunlu yedekten: iki tablo AYNEN |
+| devirsiz | taban = SEN | 0 | 0 | yok | 0 | 0 | ok | '' | — (yanıtın sayılarında iki tablo YOK — silinen satır yok) |
+| KESİNTİ (sıfırlama işlemi bitti, kilit işlemi başlamadan süreç düştü — test yardımcısıyla, ürün kodunda kanca YOK) | SEN | 0 | 0 | — | — | — | ok (yeniden açılışta) | **'' (BİLİNEN SINIR, TUR 12 §3.1)** | — |
+| KESİNTİ | taban | **1 + 1 (+ payments 0)** → kırmızı 'expected 0 actual 2' | | | | | | '' | — |
+
+KESİNTİ ayrıntısı (SEN, iki TZ): sıfırlama isteği 200 DÖNMEDİ (süreç düştü — test 'notEqual 200' ile okur); yeniden açılışta kilit '' , devir tabanı 31.12.2026 (period.devirBase), ≤ K tarihli
+yazma (Cari › Tahsilat 30.12.2026) **409** — gövdede `code: "devir-closed"`, ileti 'Gidilecek yer: Ayarlar › Yıl Sonu Devri' cümlesini içerir (TUR 12'nin devir tabanı yasağı; DEĞİŞMEDİ);
+Mutabakat ok. İki şirket: DOĞRULANMADI (aşağıda DENENMEYEN).
+Sayılar: bu tabloda 191 / 360 YOK — ana oturumun ölçümü TUR 12 öncesi koddaydı (KDV açılışı 191 +60 / 360 −200 ve 6 satır yevmiye vat_openings'ten geliyordu; TUR 12 onu sildi).
+
+## DERS 59 TABLOSU
+| test | beklenen sayı | ayırt ettiği yanlış yollar | ayırt edemediği / neden |
+|---|---|---|---|
+| test/devir-d4a13-o1.test.mjs sınıf (a) | 30.06 / 30.11 Cari Mizanı A 0 · B 2.400 = Hesap 120; ekstrede açılış satırı YOK; kart açılışı 03.12 | ayrım yapmayan kod (her kart Kayıt Tarihi'nde — taban) → A 600 / 1.800; Cari Mizanı yükleyicisini işaretlemeyen kod (M3) | ledgerPlansOf'u işaretlemeyen kod (M4 — şüpheli alacak yolu; aşağıda: iki sondada da gözlenebilir fark YOK) |
+| aynı test sınıf (b) | her tarihte Cari Mizanı A 600 · 1.800 = 120 1.800; açılış 15.06 | her kartı eski yerde tutan kod (2.5.1 — M2) → 30.11 A 0 / 2.400 | — |
+| aynı test devirli (b) | devirli = devirsiz (1.800) | devir dalında pinnedOld'u yanlış okuyan kod | sınıf (a)'nın devirlisi YENİ BULGU yüzünden koşulamadı |
+| test/devir-d4a13-o2.test.mjs (iki kip) | iki tablo 0; 336 / 519 yok; yevmiye 0; KDV Özeti 0 | yalnız payment_openings'i silen (M7) ya da yalnız vat_invoice_openings'i silen (M6) kod — iki tablo da DOLU veri; kilidi K'den başka yere koyan kod | — |
+| aynı test kesinti | kilit '', ≤K yazımı 409, Mutabakat ok | kilit yokken devir tabanı yasağını kaldıran kod | — |
+| test/devir-d4a13-sifirla-kapsam.test.mjs | B sınıfı her tablo sıfırlama listesinde ya da kendi silme işlevinde | sonraki göçte eklenip listeye girmeyen B tablosu | listede olup DELETE'i olmayan kod → o2 testi (veri tabanından) yakalar |
+
+## MUTANT TABLOSU (ayrı kopya /dev/shm/d4a13-mut; iki TZ; kanıt docs/kanit/2026-12-04/d4a13-mutasyon/{UTC kökü, Europe-Istanbul}/)
+| kod | mutant | UTC | Europe/Istanbul | kırmızı test |
+|---|---|---|---|---|
+| M1 | O1 ayrımsız (bütün kartlar yeni kural = taban) | ÖLDÜ 2/3 | ÖLDÜ 2/3 | o1 sınıf (a) |
+| M2 | O1 bütün kartlar eski kural | ÖLDÜ 2/3 | ÖLDÜ 2/3 | o1 sınıf (b) |
+| M3 | ledgerPlansByAccount işaretlemez (Cari Mizanı / Ekstre) | ÖLDÜ 2/3 | ÖLDÜ 2/3 | o1 sınıf (a) |
+| M4 | ledgerPlansOf işaretlemez (şüpheli alacak yolu) | **YAŞADI 3/3** | **YAŞADI 3/3** | — (aşağıda) |
+| M5 | routes/plans forAccount işaretlemez (cari kartı) | ÖLDÜ 2/3 | ÖLDÜ 2/3 | o1 sınıf (a) |
+| M6 | payment_openings sıfırlama listesinde yok | ÖLDÜ 9/13 | ÖLDÜ 9/13 | o2 (iki kip + kesinti) + kapsam |
+| M7 | vat_invoice_openings sıfırlama listesinde yok | ÖLDÜ 9/13 | ÖLDÜ 9/13 | o2 + kapsam |
+M4 (eksik test arandı — iki sonda, kanıt d4a13-mutasyon/m4-sonda/): sınıf (a) dosyasında Haziran Öğrencisi için kilitten sonra Şüpheli Alacak (1.500; 02.12 ve 03.12 = yükleme günü — aynı gün
+kuralı) → şüpheli kaydı (tahsil 600 / kalan 900), Değersiz Alacak sınırı (01.12 / 02.12 / 04.12), Hesap Mizanı 120 / 128 (02.12 ve 04.12) ve Mutabakat SEN ↔ M4 BİREBİR. Neden: ledgerPlansOf'un
+iki tüketicisinden `ledgerBalanceMinor` tarihsiz toplamdır; `baseOf` kesiti şüpheli tarihindeki aynı gün satırlarını ayırır, kayıt tutarı / tahsil ise başka kaynaktan (defter satırları) okunur;
+Excel'de ödenmiş satırın 15.06 ↔ 03.12 yeri kilitli dönemde (≤ 30.11) yeni şüpheli yazılamadığı için bu yolda gözlenmiyor. YAŞAMAYA DEVAM ETTİ → SONRAKİ SÜRÜME (20.11 kuralı: yaşayan
+mutantın gösterdiği eksik test; program davranışı farkı bulunamadı). İşaret yine de tutarlılık için konur (iki yükleyici aynı alanları taşır — dosyanın kendi yorumu).
