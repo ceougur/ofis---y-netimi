@@ -3,6 +3,38 @@
 Yazan: D4a TUR 7 ajanı, 03.12.2026. Tasarım ve yeniden üretim: `docs/devir/2.5.2-DEVAM/d4a7-tasarim.md` (İş 0, koddan önce commit edildi). Kanıtlar `docs/kanit/2026-12-03/d4a7-*`.
 Yedek dalı `claude/ajan-252-d4a7` (her commit'ten sonra gönderildi). TASLAK — bölümler tamamlandıkça commit edilir; 'SÜREN KOŞU' satırı en altta.
 
+## 0. KESİNTİDEN SONRA (devam ajanı, 04.12.2026 ~00:30 UTC)
+
+İlk ajan 04.12.2026 ~00:13 UTC'de kapsayıcı yenilenince kesildi; dal ucu `d3d5a0762` (`claude/ajan-252-d4a7` = `t252-d4a7-kesik`). Devam ajanı ağacını bu uca kurdu (`git log -1` = d3d5a0762 doğrulandı). `git diff --stat 1b8cedd14 d3d5a0762 -- server client test` BOŞ (sonraki commit'ler yalnız kanıt / rapor). Durumlar koddan, git günlüğünden ve kanıt dosyalarından okundu:
+
+| İş / Kabul | Durum | Commit / kanıt | Not |
+|---|---|---|---|
+| İş 0 (a) 100 bin sınıf tabanda | BİTTİ | 30a5834e6 (tasarım), ce27689b8 (`d4a7-sinif/sinif-taban-*`) | iki TZ; TUR 6 §12 ile aynı |
+| İş 0 (b) 'bekleyen' çelişkisi | BİTTİ | 30a5834e6 (`d4a7-tasarim.md` 0 (b)) | kalan yol: ÇEKLE Kapatılacak Fatura |
+| İş 0 (c) altı alt madde yeniden üretim | BİTTİ | 30a5834e6 | (a) zaten doğru; (b)–(f) kök neden |
+| İş 0 (d) evrak numarası | BİTTİ | 30a5834e6 | |
+| İş 0 (e) nasıl bozulur | BİTTİ | 30a5834e6 | |
+| İş 1 (a) Ödeme Sözü | BİTTİ (kod YOK — taban doğru; koruma testi) | 30a5834e6, ed5f30c92 | |
+| İş 1 (b) POS 108.NN açılışı | YARIM — ön izlemede DURDURUR (f2bd2f3b3); asıl açılış dosya sınırı dışı | f2bd2f3b3, edc409a80 | BM-D4A7-1 (§12) — SONRAKİ DEVİR TURUNA |
+| İş 1 (c) BM-K2-1 | BİTTİ | f2bd2f3b3 | |
+| İş 1 (d) ters kayıt ön izlemede | BİTTİ | f2bd2f3b3 | |
+| İş 1 (e) bankaya geçmemiş POS | YARIM — (b) ile aynı (neden ön izlemede; açılış BM-D4A7-1) | f2bd2f3b3 | |
+| İş 1 (f) Yenile iki dosyalı okuyucu | BİTTİ | e54741455, c619836d4 (taban kırmızı) | |
+| İş 2 'bekleyen' sınıfı kaldırıldı | BİTTİ | f2bd2f3b3, 7ad41dd7b; devirsiz eşdeğerlik e453ec2f1 | |
+| İş 3 evrak künyesi verisi | BİTTİ | f2bd2f3b3 | görünüm D5 |
+| İş 4 v2.5.1 zinciri hacmi | YAPILMADI — SONRAKİ DEVİR TURUNA | — | görev metni izin veriyor; bu devamda da yapılmaz (FARK 3-4) |
+| İş 5 kâhin — taban tarafı | BİTTİ | 2ef131997 (`d4a7-kahin/*-eski-*`) | cari / defter iki TZ; sürücü (iki TZ'yi içinde koşar) |
+| İş 5 kâhin — yeni kod tarafı | YARIM (hiç koşmadı — kesildi) | — | bu devamda koşulur (§14) |
+| İş 6 HIZ | YAPILMADI (DOĞRULANMADI — kilit dolu, yük > 2) | §11 | ana oturum ölçer (FARK 3-3) |
+| İş 7 mutasyon | BİTTİ (19 / 19, iki TZ) | 98445dccb, 4438f33fa | 7ad41dd7b'de; 1b8cedd14'ün test kancası değişikliğinden sonra `bekleyen-sinifi` bu devamda yeniden koşulur |
+| İş 8 tam test parça 1 / 2 | BİTTİ (birer kırmızı — test kancası) | 2ef131997 (`d4a7-tam/*-7ad41dd*`) | düzeltme aea12545d / 1b8cedd14; son kodda yeniden koşu bu devamda |
+| İş 8 tam test parça 3 / 4 | YAPILMADI (kilit beklerken kesildi) | — | bu devamda (§15) |
+| Kabul: yeni testler tabanda kırmızı | BİTTİ | ed5f30c92, c619836d4, 4438f33fa | iki TZ |
+| Kabul: yeni kodda yeşil iki TZ | BİTTİ (7ad41dd7b) | ffe7acd83, 4438f33fa | |
+| Kabul: devirsiz Mutabakat bayt bayt | BİTTİ | e453ec2f1 | |
+| Kabul: 100 bin takas kancasız done, Mutabakat yeşil | BİTTİ | ce27689b8 | iki TZ |
+| Kuru birleşim | BİTTİ 7ad41dd7b'de | §8 | son uçta yeniden (§16) |
+
 ## 1. Değişen gözlenebilir davranış (önce → sonra)
 
 1. **Yıl Sonu Devri › Ön İzleme — bankaya geçmemiş POS tahsilatı** (ör. 30.12'de 800 TL POS satışı, valör 04.01.2027; 108.01'de 780,00 TL bekliyor):
@@ -193,4 +225,5 @@ YOK — yeni testlerin hepsi `test/**/*.test.mjs` (npm test kümesi; CI'de kendi
 
 ## SÜREN KOŞU (taslak)
 
-04.12 00:05 UTC: tam test parça 3 / 4 (1b8cedd14, ayrı kopya `/dev/shm/d4a7-mut/kod`) ve kâhin yeni kodda (çalışma ağacı) — başka bir işin `flock -x` ölçümünü bekliyor; çıktı `scratchpad/d4a7/cikti/tam-34.txt`, `kahin-yeni.txt`. Bitince §14 / §15 doldurulur.
+04.12 00:05 UTC (ilk ajan): tam test parça 3 / 4 ve kâhin yeni kodda — kesintide YARIM kaldı (sonuç yok, kanıt sayılmaz).
+04.12 ~00:35 UTC (devam ajanı): tam test parça 3 / 4 başlıyor (kod d3d5a0762 = 1b8cedd14 içeriği, çalışma ağacı; çıktı `scratchpad/d4a7/cikti/tam-3.txt`, kanıt `scratchpad/d4a7/kanit-tam/`).
