@@ -64,6 +64,8 @@
 .hof-devir-tablo table { min-width: 720px; }
 .hof-devir-tablo td { vertical-align: top; overflow-wrap: anywhere; }
 .hof-devir-tablo td:nth-child(3) { min-width: 260px; }
+/* Sayı sütunlarının başlığı sayıyla aynı hizada (sağda) — programın öbür tablolarındaki gibi (hof-rep-table / hof-cash-table th.num). */
+.hof-devir .hof-table th.num, table[data-devir-sonraki] th.num { text-align: right; }
 
 /* Devri Geri Al */
 .hof-devir-geri-al-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 14px; margin-top: 8px; }

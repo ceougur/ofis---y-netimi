@@ -315,6 +315,8 @@ try {
   await Promise.all([arsiv.waitForEvent("load"), arsiv.click("#hof-archive-bar [data-working-year]")]);
   await arsiv.waitForSelector("#hof-sidecard", { timeout: 60000 });
   ok(!(await arsiv.$("#hof-archive-bar")) && !new URL(arsiv.url()).searchParams.get("arsiv"), "Çalışma Yılına Dön: şerit yok, adres arşivsiz");
+  await arsiv.waitForTimeout(800);
+  await arsiv.screenshot({ path: path.join(OUT, "11b-calisma-yili.png") });
 
   // ---------- Çalışma yılında 'bu dönem arşivde' notu (Rapor Merkezi; tarayıcı saati 05.01.2027) ----------
   const RC = `${TOP} .hof-rc`;

@@ -20,6 +20,9 @@ const imp = rel => import(pathToFileURL(path.join(ROOT, rel)).href);
 const { createApp } = await imp("server/app.mjs");
 const { buildXlsx } = await imp("server/lib/xlsx-write.mjs");
 const OUT_FILE = process.env.D5_DOM_OUT || "";
+// Ekran görüntüleri (önce / sonra gözle karşılaştırma): EKRAN_DIR (yoksa test/e2e/artifacts/senaryo-d5-devirsiz-dom-252).
+const SHOTS = process.env.EKRAN_DIR || path.join(HERE, "artifacts", "senaryo-d5-devirsiz-dom-252");
+fs.mkdirSync(SHOTS, { recursive: true });
 const PASS = "Prova-Admin-2026!";
 const NOW_ISO = "2027-01-05T10:00:00+03:00";
 const root = mkdtempSync(path.join(process.env.TMPDIR || tmpdir(), "destekofis-d5-dom-"));
@@ -93,6 +96,7 @@ try {
     await page.click(`${RC} .hof-rc-range [data-preset="${preset}"]`);
     await page.waitForTimeout(1800);
     snaps[`rapor-merkezi:${preset}`] = normal(await page.$eval(`${RC} [data-rc-main]`, node => node.innerHTML));
+    await page.screenshot({ path: path.join(SHOTS, `0${["lastMonth", "thisYear", "all"].indexOf(preset) + 1}-rapor-merkezi-${preset}.png`) });
     ok(!(await page.$(`${RC} [data-devir-arsiv-not]`)), `Rapor Merkezi ${preset}: devirsiz dosyada not yok`);
   }
   // Genel Bakış › Cari Mizanı
@@ -100,6 +104,7 @@ try {
   await page.waitForSelector(`${MODAL} .hof-rep .hof-rep-table`);
   await page.waitForTimeout(1200);
   snaps["genel-bakis:mizan"] = normal(await page.$eval(`${MODAL} .hof-rep`, node => node.innerHTML));
+  await page.screenshot({ path: path.join(SHOTS, "04-genel-bakis-mizan.png") });
   ok(!(await page.$(`${MODAL} [data-devir-arsiv-not]`)), "Cari Mizanı: devirsiz dosyada not yok");
   await page.keyboard.press("Escape");
   await page.waitForTimeout(500);
@@ -108,6 +113,7 @@ try {
   await page.waitForSelector(`${TOP} .hof-plans-entries`);
   await page.waitForTimeout(1200);
   snaps["cari-karti"] = normal(await page.$eval(`${TOP} .hof-plans-entries`, node => node.parentElement.innerHTML));
+  await page.screenshot({ path: path.join(SHOTS, "05-cari-karti.png") });
   ok(!(await page.$(`${TOP} [data-devir-arsiv-not]`)), "Cari kartı: devirsiz dosyada not yok");
   ok(!(await page.$("#hof-archive-bar")), "arşiv şeridi yok");
   if (OUT_FILE) writeFileSync(OUT_FILE, `${JSON.stringify(snaps, null, 2)}\n`);
