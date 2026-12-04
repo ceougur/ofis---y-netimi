@@ -1,0 +1,8 @@
+saf UTC 0
+devir e2e UTC 0
+v251 e2e UTC 0
+dom yeni UTC 0
+dom eski UTC 0
+dom eşit UTC
+ESKİ saf UTC 1
+ESKİ devir e2e UTC 1
