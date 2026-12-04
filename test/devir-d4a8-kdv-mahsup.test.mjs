@@ -85,6 +85,25 @@ describe("D4a TUR 8 — İş 2: KDV mahsubu yapılmamış ay devri DURDURUR (S-D
     assert.deepEqual(kdvItems(clean), [], clean.result.onDenetim.durdurur.map(row => `${row.kod}: ${row.neOldu}`).join(" | "));
   });
 
+  it("ay Dönem Kilidi içinde ya da sonraki ay mahsup edilmişse önce o engelin adımı (KDV Mahsup Fişi o durumda mahsubu reddeder); yılın belirtme eki", async () => {
+    // Dinamik içe aktarma: tabanda işlev yok → bu madde BEKLENEN nedenle ("işlev yok") kırmızı, dosyanın öbür maddeleri kendi nedenleriyle koşar.
+    const { kdvMahsupsuzIletisi } = await import("../server/lib/devir/preflight.mjs");
+    assert.equal(typeof kdvMahsupsuzIletisi, "function", "kdvMahsupsuzIletisi yok (taban)");
+    const item = kdvMahsupsuzIletisi([
+      { ay: "2026-12", hesaplananMinor: 40000, indirilecekMinor: 80000, kilitli: false, sonrakiMahsuplar: [] },
+      { ay: "2026-10", hesaplananMinor: 10000, indirilecekMinor: 0, kilitli: true, sonrakiMahsuplar: ["2026-11"] },
+    ]);
+    assert.equal(item.neOldu, "Ekim 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 100,00 TL, İndirilecek KDV 0,00 TL); Aralık 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 400,00 TL, İndirilecek KDV 800,00 TL).");
+    assert.deepEqual(item.neYapmali, [
+      "Ekim 2026 Dönem Kilidi içinde; önce Yönetim › Sistem › Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.09.2026 yazıp Kilitle'yi seçin (kilit geriye alınır).",
+      "Sonraki ayın mahsubu yapılmış (Kasım 2026); önce bu mahsubu geri alın.",
+      "Devirden önce KDV Mahsubu'ndan Ekim 2026'yı ve Aralık 2026'yı sırayla mahsup edin, sonra devri yeniden başlatın.",
+    ]);
+    assert.deepEqual(iletiDenetimi(item), []);
+    const ek = ay => kdvMahsupsuzIletisi([{ ay, hesaplananMinor: 1, indirilecekMinor: 0, kilitli: false, sonrakiMahsuplar: [] }]).neYapmali[0].match(/Mahsubu'ndan (.+?) mahsup/)[1];
+    assert.deepEqual(["2025-12", "2027-12", "2029-12", "2030-12", "2040-12"].map(ek), ["Aralık 2025'i", "Aralık 2027'yi", "Aralık 2029'u", "Aralık 2030'u", "Aralık 2040'ı"]);
+  });
+
   it("Aralık mahsubundan sonra devir sürer (kuru koşu + takas 'done'); devirli = devirsiz KDV Özeti Ocak (önceki dönemden devreden 400,00, sonraki döneme devreden 320,00)", { timeout: 600_000 }, async () => {
     const twin = track(await boot({ now: NOW }));
     await world(twin.api, { aralikMahsup: true });
