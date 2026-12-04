@@ -1,0 +1,4 @@
+durum 200 · /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-d4a2345/hiz/HMG-once.json
+durum 200 · /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-d4a2345/hiz/HMG-sonra.json
+YENİ .body.data.checks[25].parts.devirCheques 0
+YENİ .body.data.checks[25].parts.vat 0

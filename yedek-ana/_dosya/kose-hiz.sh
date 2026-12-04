@@ -25,6 +25,8 @@ OLCUM_PAROLA=$(python3 -I -c "import re,sys;print(re.search(r'const PASS = \"([^
 export OLCUM_PAROLA HUKUK_LICENSE_URL=http://127.0.0.1:9 TMPDIR=/dev/shm/d4a2345-tmp
 yuk() { echo "yük $(cut -d' ' -f1-3 /proc/loadavg)$(awk '{if ($1 > 2.0) print " · GEÇERSİZ (yük > 2)"}' /proc/loadavg)"; }
 taze() { rm -rf "$K" && mkdir -p "$K/backups" && cp -a "$1/data" "$K/data" || { echo "$(date -u +%H:%M:%S) kopya kurulamadı ($1)" >> $O/ADIMLAR.txt; exit 1; }; sync; }
+dinlen() { # 04.12: kopyanın (taze) disk yükü sonraki ölçümün başlangıç yükünü 2'nin üstüne çıkarıyordu — kopyadan sonra TEK seferlik 75 sn dinlenme (döngü yok — ders 50; 1 dk ortalaması ~e^-1'e iner); yük yine > 2 ise satır GEÇERSİZ yazılır
+  sleep 75; }
 seyrek() { # hedef commit
   [ -e $1 ] && return 0
   git -C $ANA worktree add -q --detach --no-checkout $1 $2 || return 1
@@ -79,11 +81,11 @@ HD)
   [ -e $DEVIRLI/data ] || { echo "$(date -u +%H:%M:%S) devirli veri yok — önce HV" >> $O/ADIMLAR.txt; exit 5; }
   seyrek $T4 $(git -C $ANA rev-parse t252-d4a4-taban) || exit 5
   kilit HD
-  n=0; for yan in t4 sonra sonra t4 sonra t4 t4 sonra; do n=$((n+1)); R=$(kok $yan); taze $DEVIRLI
+  n=0; for yan in t4 sonra sonra t4 sonra t4 t4 sonra; do n=$((n+1)); R=$(kok $yan); taze $DEVIRLI; dinlen
     echo "=== $n · $yan ($(git -C $R rev-parse --short HEAD)) · devirli · UTC · $(date -u +%H:%M:%S) · $(yuk)" >> $O/HD-mutabakat.txt
     ( cd /tmp && TZ=UTC timeout -k 5 1200 node --disable-warning=ExperimentalWarning $SP/d4a4/betik/olc-mutabakat-hiz.mjs $R $K 2027-01-10T12:00:00+03:00 $O/HD-$n-$yan.json >> $O/HD-mutabakat.txt 2>&1 ); echo "çıkış $? · sonda $(cat /proc/loadavg)" >> $O/HD-mutabakat.txt
   done
-  n=0; for yan in t4 sonra sonra t4; do n=$((n+1)); R=$(kok $yan); taze $DEVIRLI
+  n=0; for yan in t4 sonra sonra t4; do n=$((n+1)); R=$(kok $yan); taze $DEVIRLI; dinlen
     echo "=== $n · $yan ($(git -C $R rev-parse --short HEAD)) · devirli · UTC · $(date -u +%H:%M:%S) · $(yuk)" >> $O/HD-kapi.txt
     ( cd /tmp && TZ=UTC timeout -k 5 900 node --disable-warning=ExperimentalWarning $SP/d4a4/betik/olc-kapi4.mjs $R $K 2027-01-10T12:00:00+03:00 2027-01-09 5 >> $O/HD-kapi.txt 2>&1 ); echo "çıkış $? · sonda $(cat /proc/loadavg)" >> $O/HD-kapi.txt
   done ;;

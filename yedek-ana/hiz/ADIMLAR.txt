@@ -1,0 +1,53 @@
+23:48:18 ZİNCİR HA HM: özel kilit bekleniyor (en çok 2400 sn) · yük 0.96 0.96 1.75
+01:15:32 ZİNCİR HA HM: özel kilit bekleniyor (en çok 2400 sn) · yük 1.65 1.99 2.77
+01:17:02 ZİNCİR HA HM başladı (özel kilit tek sefer) · yük 0.74 1.60 2.56
+01:17:03 kopya /dev/shm/d4a2345-once = b07465f08
+01:17:03 HA başladı · yük 0.74 1.60 2.56
+01:17:03 HA: özel kilit DIŞ SARICIDA tutuluyor · yük 0.74 1.60 2.56 2/129 24757 — 90 sn dinlenme
+01:18:33 HA 1 once · yük 0.30 1.21 2.33
+01:19:35 HA 2 sonra · yük 1.06 1.28 2.28
+01:20:37 HA 3 sonra · yük 1.24 1.29 2.22
+01:21:38 HA 4 once · yük 1.18 1.26 2.15
+01:22:39 HA bitti · yük 1.46 1.35 2.12
+01:22:39 HM başladı · yük 1.46 1.35 2.12
+01:22:39 HM: özel kilit DIŞ SARICIDA tutuluyor · yük 1.46 1.35 2.12 1/128 25500 — 90 sn dinlenme
+01:28:49 HM bitti · yük 1.34 1.18 1.76
+01:28:49 ZİNCİR HA HM bitti
+01:30:21 HAK: özel kilit bekleniyor · yük 0.93 1.09 1.66
+01:32:24 HAK 1 once (b07465f08) · yük 0.36 0.89 1.52
+01:32:47 HAK 2 sonra (f4cc65fa4) · yük 0.71 0.93 1.52
+01:33:12 HAK 3 sonra (f4cc65fa4) · yük 0.93 0.97 1.52
+01:33:33 HAK 4 once (b07465f08) · yük 0.95 0.97 1.51
+01:33:55 HAK bitti · yük 0.97 0.98 1.49
+01:34:18 HAK DEĞERLENDİRME (ana oturum): n=30 / taraf, ABBA, yük ≤ 1 — Kasa Giriş toplam ortanca önce 9,4 / sonra 8,4 ms (p90 14,6 / 14,4), kapı 3,90 / 3,60; nakit tahsilat önce 177,9 / sonra 156,3 ms (p90 194,4 / 188,3), kapı 8,55 / 7,80 — KÖTÜLEŞME YOK; HA'nın tek ölçümdeki +2–3 ms'i gürültü (HA-3 bütün yollarda yavaş). Olay döngüsü 5 ms çözünürlükte ikili (yakalarsa ~istek süresi, kaçırırsa 0) — toplam süre esas.
+01:34:22 ZİNCİR HK HB: özel kilit bekleniyor (en çok 2400 sn) · yük 1.24 1.03 1.49
+01:35:23 HMG (ana oturum): devirsiz 100 bin veride Mutabakat yanıtı önce ↔ sonra TEK fark: opening:519 satırının parts nesnesine iki YENİ alt kalem (devirCheques 0, vat 0 — server/lib/ledger-opening.mjs:46; devir evrak açılışı ve KDV açılışı, D4a TUR 2–5); ok / count / difference / ledger / subledger ve bütün öbür satırlar AYNI → BEKLENEN (devirsiz dosyada sayı değişmez). HM hızı: Mutabakat ortanca önce 6071,8 / 6007,3 — sonra 5744,8 / 5459,8 ms; Ana Defter önce 2466,3 / 2473,3 — sonra 2498,1 / 2637,5 ms (yanıt aynı a0ddc028; oran 1,04 — tek koşu oynaklığı bandında, HA-3 ile aynı saatte yavaşlık) → KÖTÜLEŞME YOK.
+01:36:30 ZİNCİR HK HB başladı (özel kilit tek sefer) · yük 0.37 0.86 1.38
+01:36:30 HK başladı · yük 0.37 0.86 1.38
+01:36:30 HK: özel kilit DIŞ SARICIDA tutuluyor · yük 0.37 0.86 1.38 1/124 28283 — 90 sn dinlenme
+01:40:02 HK bitti · yük 1.47 0.95 1.28
+01:40:02 HB başladı · yük 1.47 0.95 1.28
+01:40:02 HB: özel kilit DIŞ SARICIDA tutuluyor · yük 1.47 0.95 1.28 1/127 28791 — 90 sn dinlenme
+01:46:09 HB bitti · yük 1.85 1.27 1.28
+01:46:09 ZİNCİR HK HB bitti
+01:46:39 HK + HB DEĞERLENDİRME (ana oturum): HK iki TZ dört yazım yolu (Borç Yaz, banka hesabı, Banka Fişi, Bankaya Tahsile Ver) toplam ve kapı ortancaları gürültü bandında (en büyük fark Bankaya Tahsile Ver İstanbul 13,7 → 14,6 ms, kapı 10,3 → 10,7; UTC 13,9 → 14,1 / 10,0 → 9,9) — KÖTÜLEŞME YOK; HB devir 001 (100 bin, takaslı, 'done' dört koşuda) toplam önce 38,3 / 37,3 — sonra 38,1 / 38,9 sn (×1,02); ön izleme 12,6 / 12,8 → 12,4 / 12,4 sn (iyileşme); 'degismez' aşaması 0,94 / 0,87 → 1,03 / 1,24 sn (+~0,23 sn — D4a TUR 4–5'in yeni devir değişmezleri, kabul koşulu; olay döngüsü en çok 37 / 24 → 35 / 61 ms) → KABUL (toplam gürültü bandında; ön izleme bütçe aşımı madde 20'de zaten açık).
+01:46:49 HV başladı · yük 1.52 1.26 1.27
+01:49:26 HV olc-sinif zorla çıkış 0
+01:49:26 devirli veri /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-d4a2345/veri/devirli-100k (1.6G)
+01:49:26 HV bitti · yük 1.99 1.80 1.49
+01:50:11 devirli veri disk 5 GB sınırı için /dev/shm/k252-d4a2345-veri/devirli-100k'ye taşındı (bağ eski yolda; yeniden üretilebilir — HV)
+01:50:15 ZİNCİR HD: özel kilit bekleniyor (en çok 2400 sn) · yük 1.15 1.60 1.44
+01:51:45 ZİNCİR HD başladı (özel kilit tek sefer) · yük 0.25 1.18 1.30
+01:51:45 HD başladı · yük 0.25 1.18 1.30
+01:51:45 kopya /dev/shm/d4a2345-t4 = 8e7532ee8
+01:51:45 HD: özel kilit DIŞ SARICIDA tutuluyor · yük 0.25 1.18 1.30 1/126 31096 — 90 sn dinlenme
+02:00:04 HD bitti · yük 5.06 2.84 1.93 · GEÇERSİZ (yük > 2)
+02:00:04 ZİNCİR HD bitti
+02:01:31 HD ilk koşusu GEÇERSİZ (12 koşunun 7'sinde başlangıç yükü > 2 — neden: her koşudan önceki 1,6 GB veri kopyası; çıktılar gecersiz1-HD-* adıyla saklandı); kose-hiz.sh'e kopyadan sonra 'dinlen' (1 dk yük <= 2, en çok 180 sn) eklendi, HD yeniden
+02:01:43 ZİNCİR HD: özel kilit bekleniyor (en çok 2400 sn) · yük 1.86 2.55 1.93
+02:03:13 ZİNCİR HD başladı (özel kilit tek sefer) · yük 0.41 1.89 1.75
+02:03:13 HD başladı · yük 0.41 1.89 1.75
+02:03:13 HD: özel kilit DIŞ SARICIDA tutuluyor · yük 0.41 1.89 1.75 1/130 959 — 90 sn dinlenme
+02:26:37 HD bitti · yük 0.89 0.59 0.76
+02:26:37 ZİNCİR HD bitti
+02:35:45 HD DEĞERLENDİRME (ana oturum): 12 / 12 geçerli; Mutabakat ortanca t4 1817,4 → sonra 2003 ms (~+%7,5; t4 üç sahte başarısızlık), Ana Defter ~×1,02, kapı t4 ile aynı bantta → BAŞ MİMAR KARARI KABUL (D BM-D4A2345-HIZ); YENİ BULGU devirli kapı 'full' ~2 sn (t4'te de) → TUR 6 + 7 şartı

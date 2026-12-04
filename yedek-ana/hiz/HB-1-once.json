@@ -1,0 +1,139 @@
+{
+ "K": "2025-12-31",
+ "today": "2026-10-10",
+ "sirket": "001",
+ "yukBasta": "0.48 0.76 1.18 1/135 28876",
+ "yukSonda": "0.93 0.84 1.18 1/143 28934",
+ "acilisMs": 18182,
+ "toplamDevirMs": 38303,
+ "durum": "done",
+ "nedenler": [],
+ "uyarilar": [
+  "Program Yeniden Başlatılacak"
+ ],
+ "takas": {
+  "yontem": "yeniden-baslatma",
+  "adimlar": [
+   {
+    "ad": "arsiv",
+    "deneme": 1
+   }
+  ],
+  "canliKopyaIleAyni": null
+ },
+ "isParcacigiSureleri": {
+  "kopya": 397,
+  "plan": 13834,
+  "arsiv": 5704,
+  "yeni-yil": 2026,
+  "degismez": 13556
+ },
+ "asamalar": [
+  {
+   "asama": "on-izleme",
+   "ms": 12614,
+   "olayDongusuEnCokMs": 125,
+   "p99Ms": 12
+  },
+  {
+   "asama": "baslat",
+   "ms": 474,
+   "olayDongusuEnCokMs": 94,
+   "p99Ms": 94
+  },
+  {
+   "asama": "kip",
+   "ms": 668,
+   "olayDongusuEnCokMs": 12,
+   "p99Ms": 12
+  },
+  {
+   "asama": "yedek",
+   "ms": 1,
+   "olayDongusuEnCokMs": 0,
+   "p99Ms": 0
+  },
+  {
+   "asama": "alan",
+   "ms": 581,
+   "olayDongusuEnCokMs": 11,
+   "p99Ms": 10
+  },
+  {
+   "asama": "kopya",
+   "ms": 13833,
+   "olayDongusuEnCokMs": 16,
+   "p99Ms": 11
+  },
+  {
+   "asama": "plan",
+   "ms": 5704,
+   "olayDongusuEnCokMs": 14,
+   "p99Ms": 11
+  },
+  {
+   "asama": "arsiv",
+   "ms": 2026,
+   "olayDongusuEnCokMs": 11,
+   "p99Ms": 10
+  },
+  {
+   "asama": "yeni-yil",
+   "ms": 13556,
+   "olayDongusuEnCokMs": 116,
+   "p99Ms": 11
+  },
+  {
+   "asama": "degismez",
+   "ms": 940,
+   "olayDongusuEnCokMs": 37,
+   "p99Ms": 22
+  },
+  {
+   "asama": "takas-kapat",
+   "ms": 2,
+   "olayDongusuEnCokMs": 0,
+   "p99Ms": 0
+  },
+  {
+   "asama": "takas-hazirlik",
+   "ms": 0,
+   "olayDongusuEnCokMs": 0,
+   "p99Ms": 0
+  },
+  {
+   "asama": "takas-sahipsiz",
+   "ms": 0,
+   "olayDongusuEnCokMs": 0,
+   "p99Ms": 0
+  },
+  {
+   "asama": "takas-arsiv",
+   "ms": 4,
+   "olayDongusuEnCokMs": 0,
+   "p99Ms": 0
+  },
+  {
+   "asama": "takas-kayit",
+   "ms": 6,
+   "olayDongusuEnCokMs": 0,
+   "p99Ms": 0
+  },
+  {
+   "asama": "takas-rapor",
+   "ms": 508,
+   "olayDongusuEnCokMs": 15,
+   "p99Ms": 15
+  },
+  {
+   "asama": "yeniden-acilis",
+   "ms": 0,
+   "olayDongusuEnCokMs": 0,
+   "p99Ms": 0
+  }
+ ],
+ "dosyaBoylari": {
+  "arsiv": 272904192,
+  "yeniYil": 257916928
+ }
+}
