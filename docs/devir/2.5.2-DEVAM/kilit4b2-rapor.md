@@ -1,6 +1,6 @@
 # KİLİT TUR 4b-2 — rapor taslağı (adım adım yazılır)
 
-SÜREN KOŞU (21:58 UTC): zincir 5 — S229 yürüyüşü yeni / taban, yeni ekran senaryosunun son hâli yeni / taban, sonra yapım aşaması yeniden üretimi + kâhin cari / defter iki TZ + muhasebe sürücüsü iki parça (scratchpad/kilit4b2/zincir5.out); sırada: hız (ölçüm kilidi), eski 41 mutant.
+SÜREN KOŞU (22:45 UTC): eski mutantlar e / f / g parçaları (scratchpad/kilit4b2/mutasyon-efg.out); sırada: etiketli listeyle cari kâhini yeniden koşusu, hız (ölçüm kilidi, yük ≤ 2).
 
 ## 0. DEĞİŞEN GÖZLENEBİLİR DAVRANIŞ (önce → sonra)
 
@@ -95,3 +95,119 @@ Ham çıktı: docs/kanit/2026-12-04/kilit4b2-taban-*.txt, kilit4b2-komsu-{utc,is
 | V12 | tam fazla kısmi sayılsın (ikinci fiş önerilir — taban) | YAKALANDI (3 / 111) |
 YAŞAYAN 0, BELİRSİZ 0 (15 / 15). UYGULANAMAYAN (kod bu turda yok): "taksitli kartı küçült" (S-KS35-2 — yazma yolu dosya sınırı dışında, BM 2), "devirli dalda K'yi kilit sayma" (devir planı okuyucusu dosya sınırı dışında, BM 1).
 Kuru denetim: aracın 56 mutantının hepsi bugünkü kaynakta TAM bir kez bulunuyor (GEÇERSİZ 0); eski 41 mutantın yeniden koşusu §DENENMEYEN'de.
+
+## 4. KABUL A–H
+| | Ölçüt | Sonuç | Kanıt |
+|---|---|---|---|
+| A | taban beklenen nedenle kırmızı, yeni yeşil, iki TZ | KARŞILANDI — §3 tablosu (yeni test 9 / 18 → 18 / 18; tablo 2 / 101 → 101 / 101; kural-farki-yil 1 / 10 → geçti; devir-d3-sifir-pay 1 / 3 → 3 / 3; e2e 5 kırmızı → 63 / 63 (e2e yalnız UTC)) | kilit4b2-taban-*.txt, kilit4b2-komsu-*.txt, kilit4b2-e2e-senaryo-kilit4b2-252-{yeni,taban}.txt |
+| B | 2.5.1'in gerçek koduyla yazılmış veri eski ↔ yeni | KARŞILANDI — §0.1 (v2.5.1 = 2525b2f98 ile yazılan veri; UTC = İstanbul birebir); S-KLDK-2 / S-KS35-2 2.5.1 verisinde DEĞİŞMEZ (kayıt verisi — SORU 3) | kilit4b2-sonda251-*.txt |
+| C | mutant tablosu | yeni 15 / 15 YAKALANDI (§6); eski 41: §6b | kilit4b2-mutasyon-{a,b,c,d,e,f,g}.txt |
+| D | kâhin ↔ program iki TZ; 'KİLİT TUR 4b-2' / 'Kilit paketi' sınıfı 0; S-K3-1'in U kuralı yok; d75 AYNI; s159 K | KARŞILANDI — cari kâhini iki TZ 29806 / 29806, 0 fark, 0 yakalanmayan mutasyon (ÖZET satırı iki TZ'de aynı); defter kâhini 187 / 187 iki TZ; yapım listesinde 'KİLİT TUR 4b-2' ve 'Kilit paketi' paketli kayıt 0, 'eşleme' 0, AYRIŞTIRILMADI 0 (§8); d75'in 12 kaydı KAPANDI (program = kâhin); s159 = K, s158 farksız, S-K3-1'in U kuralı yok (§9). NOT: kâhin koşusu elle etiketten ÖNCEKİ listeyle yapıldı (d71'in 6 kaydı o an 'KİLİT TUR 4b-2: S-KLDK-2'); etiketli listeyle yeniden koşu §8'de | kilit4b2-kahin-{cari,defter}-{utc,ist}.txt, kilit4b2-yapim-fark.txt, kilit4b2-surucu-*.txt |
+| E | devirli = devirsiz | KARŞILANMADI — BAŞ MİMAR KARARI GEREKİYOR 1 (devir planı okuyucusu dosya sınırı dışında) + KULLANICIYA SORULMALI 4 (S-T2-1 = B örneği ↔ S-KS35-6 = A). Bu turun kodunda üç devir eşdeğerlik testi KIRMIZI (6 test, iki TZ), tabanda YEŞİL (19 / 19, iki TZ) | kilit4b2-komsu-{utc,ist}-p1 / -p2 / -p4(b).txt, kilit4b2-taban-devir3-{utc,ist}.txt, kilit4b2-bm1-oneri-yamasi.txt |
+| F | 4a / 4b-1 / tablo testleri iki TZ yeşil | KARŞILANDI — komşu taraması p1–p6 içinde (kilit4a, kilit4b1, kilit4b1-tablo 101 / 101) | kilit4b2-komsu-*.txt |
+| G | ekran görüntüleri okundu | KARŞILANDI — §5 | kilit4b2-ekran/*.png |
+| H | hız tablosu | §7 | kilit4b2-hiz.txt |
+
+## 6b. ESKİ MUTANTLAR (2.5.1 kilit paketi + tur 2 / 3 / 4a / 4b-1) bu turun kodunda
+(SÜRÜYOR — tablo koşu bitince yazılır)
+
+## 7. HIZ (ders 47, 53 (a))
+(SÜRÜYOR — ölçüm kilidi + yük ≤ 2 bekleniyor)
+
+## 8. YAPIM AŞAMASI LİSTESİ (İş 7)
+Üretim: `node test/bagimsiz/cari/kos.mjs --yapim-asamasi-yaz` (TZ=UTC, kod cbf8fe2bf; 648 sn). Kâhin koşusunun son iki özet satırı ("YAPIM-ASAMASI.json YAZILDI …" / "ESKİ LİSTEYLE FARK …") günlükte YOK
+(süreç `process.exit(0)` ile borudan çıkarken çıktının sonu kesildi — kanit aracı "BELİRSİZ (özet satırı tanınmadı) · çıkış 0" dedi); dosya yazıldı (git farkı), fark ayrı dökümle okundu
+(kilit4b2-yapim-fark.txt). Eski liste 640 kayıt → yeni 611.
+| Fark | Adet | Kayıtlar |
+|---|---|---|
+| yeni | 0 | — |
+| kapanan | 29 | eşleme 6 (d71 mm, d74 n1m / n3m / n4m1 / n5m1 / n7m — Mahsup Et ret kodu: program 'kod:yok' → kod okunuyor); KİLİT TUR 4b-2: S-K3-1 12 (d75 MHA / MHF3 açık / gösterilen / liste × k1 / k2 — program = kâhin 0); KİLİT TUR 4b-2: S-KLDK-2 11 (d79 S gecikmiş, SKF2 / SKF açık, kart KS kalan / ödenen / taksit, takvim SKF2 — program = kâhin) |
+| değeri değişen | 0 | — |
+| paketi değişen (üretici) | 2 | d64 SA / SD gecikmiş: üretici kural metnindeki S92 / S93 yüzünden 'Ç5-B tur 2' verdi ve SE2'nin elle notunu sildi → ELLE GERİ KONDU (aşağıda) |
+ELLE ETİKETLER (her biri):
+1. d71-c5c-mahsup-kilit-komsular k1 / k3 × kart:KIK:taksit1 / taksit2 / taksit3:odenen (6 kayıt): 'KİLİT TUR 4b-2: S-KLDK-2' → 'K1–K5 birleşik tur', not "İKİ PAKET …" (BM-DKKCSE-1 DÜŞÜK-6):
+   S-KLDK-2'nin tek borç sırası kısmı bu turda yazıldı (d79 kapandı); kalan fark kartın iade kaydında küçülmesi — S-KS35-2'nin yazma yolu (BM 2) + K1 (kartın gösterdiği Toplam / Ödenen).
+   Değerler aynı (taksit1 0 ↔ 30000; taksit2 / taksit3 'okunamadı' ↔ 0).
+2. d64-c5c-s260-yeni-kart-siniri k1:cari:SA:gecikmis ve k1:cari:SD:gecikmis: 'Ç5-B tur 2' → 'Ç5-C' + SE2'nin elle notu AYNEN geri (değer aynı: 70000 ↔ 40000, 60000 ↔ 30000).
+SONUÇ: paketler — Gider Ödemesi (GÖ) 245, Ç5-C 353, K1–K5 birleşik tur 11, Cari kâhini 36 2; 'KİLİT TUR 4b-2' 0, 'Kilit paketi' 0, 'eşleme' 0, AYRIŞTIRILMADI 0. d75'in yanlış notu (DÜŞÜK-1) kayıtlar
+kapandığı için listede kalmadı. Yapım listesindeki kâhin farkları (BULGU satırları: GÖ Y35-7 takvim etiketi, km14 / M14) taban listesinde de AYNEN var (yeni 0).
+
+## 9. MUHASEBE SÜRÜCÜSÜ (İş 6, 10)
+İki parça × iki TZ (`--senaryo s1` 144 sn; `--senaryo s0,s2,…,s9,gp0,ras,bek` 498 sn): parça 1 8332 denetim / 140 başarısız; parça 2 12582 / 24. Başarısızların HEPSİ sınıflı ve TABANDA da var:
+aynı 15 senaryo bu ağacın sürücüsü + sınıflamasıyla, PROGRAM = taban (`--program`) koşuldu → 156 ↔ 156 satır; tek fark Mahsup Et reddine eklenen kod (taban "program 409 " → yeni
+"program 409 offset-exceeds-open"; s138a / s138b / s149a / s149b / s149c / s159 × 2 TZ). Sınıflar (yeni = taban): s137d R 22, s138a K 22, s149a K 34, s149b K 34, s159 K 4, s141 R 2,
+s82 P 2, s87 OLCULEMEDI 4, s92 OLCULEMEDI 6; SINIFLANMADI: s130 (devir ret kdv-mahsup-yapilmamis), s138b + s149c (devirsiz Mahsup Et reddi offset-exceeds-open — bağsız tahsilatla
+önceden kapanmış faturaya mahsup, S-KSEML-1 sınıfı; kilit yok), s144 (POS iadesi alt hesap), s04 (devir kdv), s23 / s72 / rastgele-7 (devir pos-bekleyen), s67 (kilit ilerletme
+gecikmiş C2 0 ↔ 10000). Bu SINIFLANMADI'ların hiçbiri bu turda açılmadı (tabanla aynı) — sınıflaması bu turun dosya sınırı dışında (yalnız s159 / d75 / 'KİLİT TUR 4b-2' kuralları).
+D ölçütleri: s159 = K ('KÂHİN BAKIMI (S-KSEML-1 = A)'); s158 farksız (U kuralları kaldırıldı, AYNI); S-K3-1'in U kuralı yok; s137d R ('SORU S-K3-1 (açık)' kimlikli eski R kuralları —
+BM 1, aşağıda).
+
+## 10. KULLANICIYA SORULMALI (para / kapama — kod yazılmadı ya da bugünkü davranış korundu; ders 43)
+1. **S-KS35-6 — Gecikmiş Borç 550 mı 400 mü?** (kc35-rapor örneği: S1 400 / A1 alış 150 / kilit / S2 300 / Ocak'ta S2 ↔ A1 Mahsup Et; 01.02'de bakılınca). Kararın örnek metni gecikmiş 400 diyor;
+   bugün (2.5.1 ve bu tur) 550: mahsuptan kesilen 150 (A1 kilit anında S1'le netleşmiş olduğu için kilitli tarafa yazılamayan kısım) 'Verilen Avans' gibi bağsız ödeme kalemi olur ve
+   S96 = A gereği ödeme gününden sonra gecikmiş sayılır. Bakiye 550 her iki seçenekte aynı.
+   A (öneri): 550 kalır — kesilen kısım bağsız ödeme gibi (S96 = A ile tutarlı; kalemler toplamı = bakiye). B: kesilen kısım gecikmişe girmez (400) — kalemler toplamı bakiyeden 150 az
+   görünür. Yaygın programlarda: mahsup fişi iki cariyi aynı tutarla kapatır, açıkta kalan avans ayrı kalem olarak yaşlanır (doğrulanmış belge okunmadı — hafızadan dayanak YAZILMAZ).
+2. **İki taraf da kilitli dönemdeyse (devir-d3-mahsup B4 sınıfı)** kararlar söylemiyor — bugünkü davranış AYNEN (yalnız mahsubun girildiği taraf ölçülür). A (öneri): böyle kalsın
+   (kilitli dönemin iki belgesi zaten kilit anındaki hâlinde). B: tek taraflı kuralın aynısı her iki tarafa. C: Uç durum böyle kalsın (BİLİNEN SINIR olarak yazılır).
+3. **2.5.1'in yazdığı iade verisi** — 2.5.1 kilitten sonra yazılan iadede taksitli / Mevcut Borç kartını kayıtta KÜÇÜLTMÜŞ (kayıt verisi). S-KLDK-2 / S-KS35-2 = A yalnız 2.5.2'de
+   yazılan iadede geçerli (bu tur yazma yoluna dokunmadı); BM 2'nin yaması girerse ilk kart yeniden hesabında (ör. sonraki tahsilat düzenlemesi) 2.5.1'in küçülttüğü kart GERİ BÜYÜR.
+   A (öneri): 2.5.1 verisi olduğu gibi kalır (yama yalnız 2.5.2'de yazılan iadeye; 2.5.1'den gelen küçülmüş kart geri büyütülmez — eski kayıtta sessiz para hareketi yok).
+   B: yama 2.5.1 verisine de uygulanır (kart geri büyür, taksit tutarları değişir — kullanıcıya bildirimle). C: Uç durum böyle kalsın (BİLİNEN SINIR).
+4. **S-T2-1 = B örneği ↔ S-KS35-6 = A (devirli dosya)** — devir-d3-mahsup testi S-T2-1 = B'nin örneğini taşıyor: "M1 01.01 = 400, 01.02 = 550" (devirli = devirsiz). S-KS35-6 = A ile
+   devirsiz M1 01.01 = 250 oldu; ikisi birlikte tutamaz (komşu testlerde 6 kırmızı — tabanda yeşil). A (öneri): S-KS35-6 = A geçer; devirde de ≤K belgenin K'deki netleşmesi yerinde kalır,
+   S-T2-1 = B'nin örneği 01.01 = 250 olur (01.02 = 550 aynı) — kodu BM 1'in yaması. B: S-T2-1 = B'nin örneği geçer; S-KS35-6 = A devirsiz dosyada da geri alınır (bu turun Mahsup Et
+   kuralı kalkar; M1 01.01 = 400). (Uç durum değil: Aralık alışına Ocak'ta Mahsup Et sık bir iş.)
+
+## 11. BAŞ MİMAR KARARI GEREKİYOR
+**BM 1 — devirli dosyada S-K3-1 / S-KS35-6 (dosya sınırı dışında: server/lib/devir/plan-reader.mjs).** Devir planı okuyucusu (offsetReservations, S-T2-1 = B) ≤K belgeye ayrılan payı
+mahsubun GİRİLDİĞİ faturanın kapatanlarından okuyor; bu turun kuralında iki taraf farklı tutar alabildiği için devirli ≠ devirsiz. SONUÇ: üç kalıcı test KIRMIZI (devir-d3-bag 2,
+devir-d3-tarih 3, devir-d3-mahsup 1 — iki TZ; tabanda 19 / 19 yeşil). Bu dal bu hâliyle birleşirse CI kırmızı olur. En küçük öneri: plan-reader'da her ≤K belgenin payı KENDİ kapatanından
++ tek borç sırasında arşivdeki karşı belge için tek taraflı kural (yama ve öneri testi: docs/kanit/2026-12-04/kilit4b2-bm1-oneri-yamasi.txt). Seçenekler: (a) BM 1 yaması devir zinciri
+ajanına (KULLANICIYA SORULMALI 4'ün yanıtıyla); (b) bu turun Mahsup Et kuralı devirli dosyalarda da çalışana kadar birleşmez. Ayrıca sürücü sınıflamasında s137d'nin R kuralları
+'SORU S-K3-1 (açık)' kimliğini taşıyor (S-K3-1 artık yanıtlı) — kimlik metni sürücü bakımında güncellenir (bu turun izni yalnız s159 / d75 / 'KİLİT TUR 4b-2' kuralları).
+**BM 2 — S-KS35-2 = A yazma yolu (dosya sınırı dışında: server/routes/invoices.mjs ownTarget / ownCard / retarget).** Kartın küçülmesi iade KAYDEDİLİRKEN veri tabanına yazılıyor; tek borç
+sırası küçülmüş kartı görür. Aynı yol iade düzenleme / iptal ve kart tahsilatı değişince (~5529) de çalışır — yalnız iade kaydında atlamak yetmez. En küçük öneri: ownTarget kilit duyarlı
+(kilitten sonra yazılmış, kilitli faturaya bağlı iadenin mahsubu hedeften düşülmez) — yama + öneri testi (kart 90000 / ödenen 60000 / taksit 3 30000 açık; tahsilat düzenlemesi ayırt edici
+adım): docs/kanit/2026-12-04/kilit4b2-bm2-oneri-yamasi.txt. 2.5.1 verisine etkisi KULLANICIYA SORULMALI 3. d71'in 6 KIK yapım kaydı bu yüzden açık (§8).
+
+## 12. SONRAKİ SÜRÜME (programı / kullanıcıyı etkilemeyen ya da bu turda kovalanmayan)
+- Kural Farkı Düzeltme penceresinde neden metni iki kez görünüyor (üstte turuncu, altta gri) — 4b-1'den beri aynı düzen; sayılar doğru (görünüm ayrıntısı).
+- Fişe yazılacak satır yokken 'Fişi Kaydet' pasif ama yanındaki onay kutusu görünür kalıyor (görünüm ayrıntısı).
+- Cari kâhin koşucusu `--yapim-asamasi-yaz` kipinde `process.exit(0)` borudan çıkarken son özet satırlarını kesiyor (kanit 'BELİRSİZ') — test aracı; liste dosyası doğru yazılıyor.
+- Yapım listesi üreticisi elle etiketi yalnız otomatik etiket AYRIŞTIRILMADI iken koruyor; d64'te otomatik etiket kural metninden üretildiği için SE2'nin elle etiketini sessizce değiştirdi (bu turda elle geri kondu) — test aracı.
+- Muhasebe sürücüsünde tabandan gelen SINIFLANMADI satırları (s130, s138b, s149c, s144, s04, s23, s72, rastgele-7, s67) — sınıflaması bu turun izni dışında; hiçbiri bu turda açılmadı.
+- Görev metni s159'un "dört" elle U kuralını söylüyordu; sınıflamada iki tane vardı (fatura + adım 7) — ikisi K oldu.
+
+## 13. DOĞRULANMADI
+- Windows (CI) — bu ajan CI'ye göndermez; Windows koşusu yok.
+- e2e yalnız UTC (senaryo ve 9 komşusu + S229 yürüyüşü).
+- Cari kâhininin ELLE ETİKETLİ listeyle yeniden koşusu: §8 sonu (koşulduysa sonucu orada; koşulmadıysa 'koşulmadı').
+- BM 1 / BM 2 öneri yamaları UYGULANMADI ve koşulmadı (yalnız öneri).
+
+## 14. DENENMEYEN
+- Tam `npm test` (görev: yok — ana oturumda).
+- Uzun koşular (mutabakat 5.000+, güvenilirlik) — son aday.
+- Devirli dosyada iki yön × iki TZ eşdeğerlik (E) — BM 1 olmadan kırmızı (ölçüldü, kırmızı; yeşil denemesi yok).
+- 2.5.1 verisinde S-KS35-2 / S-KLDK-2 kartının yeniden büyümesi — yazma yolu değişmediği için olmuyor (SORU 3).
+
+## 15. CI LİSTESİNE EKLENECEK
+- `test/e2e/senaryo-kilit4b2-252.mjs` (ci.yml e2e listesi; ci-kapi-listesi denetimi yeni e2e'yi işaretlemedi — liste ana oturumda elle).
+- `test/kilit4b2-iade-mahsup-252.test.mjs` `npm test` kapsamında (test/*.test.mjs) — ek iş yok.
+
+## 16. KILAVUZ METNİ ÖNERİSİ (kılavuza dokunulmadı)
+"Kural Farkı Düzeltme penceresi, daha önce yazılmış bir düzeltme fişi artık fazla geliyorsa yeni fiş önermez; fazla fişi adıyla gösterir. Fazla fişi 'Yazılmış Düzeltme Fişleri'
+listesinden 'Ters Kaydet' ile ters kaydedin."
+"Kilitli döneme ait bir faturaya kilitten sonra iade ya da mahsup yazarsanız, kilitli dönemde kapanmış tutar yerinde kalır; artan kısım carinin en eski açık borcuna düşer, yoksa avans olarak görünür."
+
+## 17. DERS 59 TABLOSU (hangi yanlış kod bu testi geçerdi?)
+| Test / hücre | Ayırt edici veri | Geçemeyen yanlış kodlar |
+|---|---|---|
+| kilit4b2-iade-mahsup — S-KLDK-2 | SKF2'nin günü (05.01) kartın ilk taksitinden (01.02) ÖNCE | "iade faturayı yine kapatır" → SKF2 300; "iade kartın taksitine gider" → kart ödenen 300; "kartın tuttuğunu düşmeyen sınır" (taban) → bağsız 300 karta kayar |
+| — S-K3-1 (iki giriş sayfası) | MHF3 vade 05.01 ↔ Borç Yaz 31.03 | "kesilen kısım yazım sırasıyla Borç Yaz'a" → MHF3 10.000; "iki belgeden kırpılır" (taban) → MHA 10.000; "kural yalnız girildiği faturada" (taban) → alış sayfasından MHF3 10.000 |
+| — S-KS35-6 | A1 kilit anında S1'le netleşmiş | "kesilen kalem kilitli netleşmeyi geri alır" → S1 400; "netleşme kilit anındaki kapanışa sayılmaz" (taban) → S1 400; "kesilen kısım yok sayılır" → gecikmiş 400 |
+| — KISMİ (ikinci veri) | mahsuptan SONRA geriye tarihli bağsız, en son kilit | "kilitli taraf hiç almaz" → A1 50, A0 150; "kilitsiz taraf da kilitli açığıyla sınırlı" (taban) → S2 250, A0 300 (alış sayfasından ayırt ediyor; satış sayfasından tabanda rastlantıyla yeşil — §3) |
+| kilit4b1-tablo — S-SONDA-K1 (dört kilit yeri + kısmi) | kısmi: kilit 31.10.2025 (fark 1.100,00) | taban → 31.12.2025'te 22.300,00 TL'lik ikinci fiş; "fiş var = fazla" → kısmi hücre; Mutabakat ipucunu eski bırakan → 'aynı yol'; kilitsizde ad söylemeyen → kilitsiz ad denetimi |
+| — ipucuBirebir | iki fiş, kilit 31.03.2026 / 01.01.2026 | yalnız ilk adımı yazan ipucu → 3 adım beklenir (T11 yakaladı) |
+| — aynı günü düzelten iki fiş | iki fiş aynı gün | "daha geç" ≥ → öteki fişi engelleyen sayar (T10 yakaladı); gün başına ayrı grup yazan kart iletisi |
+| e2e senaryo-kilit4b2-252 | 2.5.1'de kilidi kaldırılmış fiş, kilit ekrandan dört yerde | taban → ekran fazla fişi adıyla söylemiyor + 31.12.2025'te ikinci fiş önerisi |
