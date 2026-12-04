@@ -1,4 +1,4 @@
-(node:30111) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(node:7052) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
   ✓ ön koşul: cari bakiyesi 1.000 (1.200 − 500 + 300) — 1000
   ✓ Yönetim'de 'Yıl Sonu Devri' sekmesi var
@@ -30,6 +30,8 @@
   ✓ Ön İzleme: Devir Raporu satırları ekranda = API (76 / 76)
   ✓ PDF / Excel bağlantıları bu ön izlemenin
   ✓ PDF iner (application/pdf)
+  ✓ ekrandaki 76 satırın Kod ve Ad'ı PDF'te (eksik 0: —)
+  ✓ ekrandaki 76 satırın Kod ve Ad'ı Excel'de (eksik 0: —; Excel 98 satır)
   ✓ Denetle: 'Denetim Tamam'
   ✓ Denetle şirketin verisini değiştirmedi (veri özeti aynı)
   ✓ Onay: kutu şirket koduyla (001) dolu gelir
@@ -55,11 +57,12 @@
   ✓ Bu Yıl (2027): not yok (“”)
   ✓ Tüm Zamanlar: kısmi not (“Bu dönemin 31.12.2026 ve öncesine düşen hareketleri 2026 arşivinde: 2026 yılı 31.12.2026 t”)
   ✓ tek not (çift eklenmez)
+  ✓ notun Arşivi Aç'ı: /?arsiv=2026
+  ✓ arşivde aynı rapor aynı dönemle, arşivin verisiyle (“Cari Cari Bazında Tahsilat Aralıkta her cariden alınan para: nakit / havale tahsilat, taksit tahsilatı, alınan çek / senet ve Excel'den yüklenen önceden ödenmiş”)
+  ✓ arşivde not yok
   ✓ durum: 2026 arşivi satırı
   ✓ durum: devredilecek yıl yok → Başlat pasif
   ✓ pasif Başlat'ın nedeni görünür
-(node:30111) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-(Use `node --trace-warnings ...` to show where the warning was created)
   ✓ Geri Al: devirden sonra girilen kayıtlar bölümü
   ✓ Geri Al düğmesi boş formda pasif
   ✓ Geri Al: şirket kodu kutusu 001 ile dolu gelir
@@ -68,9 +71,7 @@
   ✓ kayıt varken ikinci onaysız Geri Al pasif
   ✓ nedeni görünür
   ✓ form dolu → Geri Al açık
-(node:30111) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-(Use `node --trace-warnings ...` to show where the warning was created)
-2026-12-04T03:00:30.898Z [WARN] Yarıda kalan devri geri alma (2026) açılışta tamamlandı: arşiv kaydı kaldırıldı, arşiv klasörü /dev/shm/d5-tmp/destekofis-d5-devir-amC4Ll/data/arsiv/silinen/2027-01-05T07-00-00-000Z/2026 yerine taşındı.
+2026-12-04T03:00:32.974Z [WARN] Yarıda kalan devri geri alma (2026) açılışta tamamlandı: arşiv kaydı kaldırıldı, arşiv klasörü /dev/shm/d5-tmp/destekofis-d5-devir-xpMOoe/data/arsiv/silinen/2027-01-05T07-00-00-000Z/2026 yerine taşındı.
   ✓ Geri Al'da program yeniden başladı (2)
   ✓ Geri Al: şirketin verisi devir öncesiyle AYNI (veri özeti)
   ✓ 2026 arşivi listeden kalktı
@@ -82,4 +83,4 @@
   ✓ yetkisiz: sihirbaz çizilmez
   ✓ sayfa hatası yok ()
 
-senaryo-d5-devir-252: 71 denetim geçti, 0 başarısız
+senaryo-d5-devir-252: 76 denetim geçti, 0 başarısız
