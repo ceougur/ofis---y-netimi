@@ -20,3 +20,16 @@
 22:51 se2a-birlesik-kahin-defter-U çıkış 0 · [kanit] se2a-birlesik-kahin-defter-U: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan
 22:51 PARÇA KB-U bitti
 22:51 PARÇA KB-I başladı · yük 3.80 3.19 2.30
+23:03 se2a-birlesik-kahin-cari-I çıkış 0 · [kanit] se2a-birlesik-kahin-cari-I: GEÇTİ · çıkış 0 · 29777/29777 geçti, 0 başarısız, 0 iptal, 0 atlanan
+23:03 se2a-birlesik-kahin-defter-I çıkış 0 · [kanit] se2a-birlesik-kahin-defter-I: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan
+23:03 PARÇA KB-I bitti
+23:03 BITTI CK-I KB-U KB-I
+07:28 ZİNCİR 1 (ana oturum, 04.12): SY MU-1 MU-2 — KC-35 + SE2 AKIŞ'ının kalanı (BM-SE2-1 (1)); DY kuyruğundan çıkarıldı
+07:28 kopya /dev/shm/se2-ana-uc = 986f07940
+07:28 PARÇA SY başladı · yük 1.37 1.57 2.69
+07:38 KM ZİNCİRİ (ana oturum): t252-kcse-sinama1 = fe09d95d2 (ağaç e94d7bbae5) üzerinde KM-U KM-I TR — kâhin cari + defter iki TZ + kaynak tarayıcılar (ders 58)
+07:38 KM PARÇA KM-U başladı · yük 1.26 1.27 2.01
+08:08 kcse-kahin-cari-U çıkış 0 · [kanit] kcse-kahin-cari-U: GEÇTİ · çıkış 0 · 29777/29777 geçti, 0 başarısız, 0 iptal, 0 atlanan
+08:08 kcse-kahin-defter-U çıkış 0 · [kanit] kcse-kahin-defter-U: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan
+08:08 KM PARÇA KM-U bitti
+08:08 YÜK YÜKSEK (9.97 9.97 7.73) — KM ERTELENDİ: KM-I ve sonrası

@@ -1,0 +1,1141 @@
+{
+ "senaryo": "gp02-b15-gider-odemesi-duzelt-sil-kilit",
+ "tz": "UTC",
+ "program": "bu-depo",
+ "ilk_tarih": "2026-10-01",
+ "olaylar": [
+  {
+   "no": 1,
+   "tur": "alacak_yaz",
+   "id": "AY1",
+   "tarih": "2026-10-01",
+   "durum": "yapildi",
+   "status": 200,
+   "ms": 92,
+   "saat": "2026-10-01",
+   "delta": {
+    "ana": {
+     "320": -300000,
+     "770": 300000
+    },
+    "alt": {},
+    "cari": {
+     "T2": -300000
+    }
+   },
+   "dengeli": true,
+   "mutabakat": true
+  },
+  {
+   "no": "2g",
+   "tur": "gun",
+   "tarih": "2026-10-16",
+   "onceki": "2026-10-01",
+   "durum": "yapildi",
+   "settled": 0,
+   "delta": {
+    "ana": {},
+    "alt": {},
+    "cari": {}
+   }
+  },
+  {
+   "no": 2,
+   "tur": "odeme",
+   "id": "O1",
+   "tarih": "2026-10-16",
+   "durum": "uygulanmadi",
+   "is": "Gider Ödemesi (GÖ)",
+   "neden": "program özelliği yok — Gider Ödemesi (GÖ): Gider Ödemesi işaretli ödeme",
+   "ms": 0,
+   "saat": "2026-10-16"
+  },
+  {
+   "no": 3,
+   "tur": "alis_faturasi",
+   "id": "A2",
+   "tarih": "2026-10-10",
+   "durum": "yapildi",
+   "status": 200,
+   "ms": 128,
+   "saat": "2026-10-16",
+   "delta": {
+    "ana": {
+     "336": -150000,
+     "770": 150000
+    },
+    "alt": {},
+    "cari": {
+     "D1": -150000
+    }
+   },
+   "dengeli": true,
+   "mutabakat": true
+  },
+  {
+   "no": 4,
+   "tur": "odeme",
+   "id": "O2",
+   "tarih": "2026-10-16",
+   "durum": "uygulanmadi",
+   "is": "Gider Ödemesi (GÖ)",
+   "neden": "program özelliği yok — Gider Ödemesi (GÖ): Gider Ödemesi işaretli ödeme",
+   "ms": 0,
+   "saat": "2026-10-16"
+  },
+  {
+   "no": 5,
+   "tur": "duzenle",
+   "durum": "uygulanmadi",
+   "is": "Gider Ödemesi (GÖ)",
+   "neden": "program özelliği yok — Gider Ödemesi (GÖ): Gider Ödemesi O2 üstünde duzenle",
+   "ms": 0,
+   "saat": "2026-10-16"
+  },
+  {
+   "no": 6,
+   "tur": "odeme",
+   "id": "O3",
+   "tarih": "2026-10-16",
+   "durum": "uygulanmadi",
+   "is": "Gider Ödemesi (GÖ)",
+   "neden": "program özelliği yok — Gider Ödemesi (GÖ): Gider Ödemesi işaretli ödeme",
+   "ms": 0,
+   "saat": "2026-10-16"
+  },
+  {
+   "no": "7g",
+   "tur": "gun",
+   "tarih": "2026-12-31",
+   "onceki": "2026-10-16",
+   "durum": "yapildi",
+   "settled": 0,
+   "delta": {
+    "ana": {},
+    "alt": {},
+    "cari": {}
+   }
+  },
+  {
+   "no": 7,
+   "tur": "rapor",
+   "durum": "rapor"
+  },
+  {
+   "no": 8,
+   "tur": "sil",
+   "durum": "uygulanmadi",
+   "is": "Gider Ödemesi (GÖ)",
+   "neden": "program özelliği yok — Gider Ödemesi (GÖ): Gider Ödemesi O3 üstünde sil",
+   "ms": 0,
+   "saat": "2026-12-31"
+  },
+  {
+   "no": 9,
+   "tur": "rapor",
+   "durum": "rapor"
+  },
+  {
+   "no": 10,
+   "tur": "geri_yukle",
+   "durum": "uygulanmadi",
+   "is": "Gider Ödemesi (GÖ)",
+   "neden": "program özelliği yok — Gider Ödemesi (GÖ): Gider Ödemesi O3 üstünde geri_yukle",
+   "ms": 0,
+   "saat": "2026-12-31"
+  },
+  {
+   "no": 11,
+   "tur": "duzenle",
+   "durum": "uygulanmadi",
+   "is": "Gider Ödemesi (GÖ)",
+   "neden": "program özelliği yok — Gider Ödemesi (GÖ): Gider Ödemesi O3 üstünde duzenle",
+   "ms": 0,
+   "saat": "2026-12-31"
+  },
+  {
+   "no": 12,
+   "tur": "donem_kilitle",
+   "tarih": "2026-10-31",
+   "durum": "yapildi",
+   "status": 200,
+   "kilit": {
+    "frozenThrough": "2026-10-31",
+    "freeze": {
+     "state": "",
+     "running": false,
+     "done": 4,
+     "run": 1,
+     "error": ""
+    }
+   },
+   "donma": {
+    "ms": 93,
+    "frozenThrough": "2026-10-31"
+   },
+   "ms": 1219,
+   "saat": "2026-12-31",
+   "delta": {
+    "ana": {},
+    "alt": {},
+    "cari": {}
+   },
+   "dengeli": true,
+   "mutabakat": true
+  },
+  {
+   "no": 13,
+   "tur": "sil",
+   "durum": "uygulanmadi",
+   "is": "Gider Ödemesi (GÖ)",
+   "neden": "program özelliği yok — Gider Ödemesi (GÖ): Gider Ödemesi O2 üstünde sil",
+   "ms": 0,
+   "saat": "2026-12-31"
+  },
+  {
+   "no": 14,
+   "tur": "duzenle",
+   "durum": "uygulanmadi",
+   "is": "Gider Ödemesi (GÖ)",
+   "neden": "program özelliği yok — Gider Ödemesi (GÖ): Gider Ödemesi O2 üstünde duzenle",
+   "ms": 0,
+   "saat": "2026-12-31"
+  },
+  {
+   "no": 15,
+   "tur": "odeme",
+   "id": "O4",
+   "tarih": "2026-10-25",
+   "durum": "uygulanmadi",
+   "is": "Gider Ödemesi (GÖ)",
+   "neden": "program özelliği yok — Gider Ödemesi (GÖ): Gider Ödemesi işaretli ödeme",
+   "ms": 0,
+   "saat": "2026-12-31"
+  },
+  {
+   "no": 16,
+   "tur": "rapor",
+   "durum": "rapor"
+  }
+ ],
+ "raporlar": {
+  "mz0": {
+   "no": 7,
+   "tur": "mizan",
+   "ad": "mz0",
+   "saat": "2026-12-31",
+   "mizan": [
+    {
+     "hesap": "320",
+     "devir": 0,
+     "borc": 0,
+     "alacak": 300000,
+     "bakiye": -300000
+    },
+    {
+     "hesap": "336",
+     "devir": 0,
+     "borc": 0,
+     "alacak": 150000,
+     "bakiye": -150000
+    },
+    {
+     "hesap": "770",
+     "devir": 0,
+     "borc": 450000,
+     "alacak": 0,
+     "bakiye": 450000
+    }
+   ],
+   "mizan_toplam": {
+    "borc": 450000,
+    "alacak": 450000
+   },
+   "dengeli": true,
+   "mutabakat": {
+    "ok": true,
+    "balanced": true,
+    "checks": [
+     {
+      "code": "100",
+      "name": "Kasa (Nakit)",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "101",
+      "name": "Alınan Çekler",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "102",
+      "name": "Bankalar (Havale / EFT)",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "103",
+      "name": "Verilen Çekler ve Ödeme Emirleri (−)",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "108",
+      "name": "Kredi Kartı Tahsilatları (POS)",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "120",
+      "name": "Alıcılar (Müşteri Carileri)",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "127",
+      "name": "Carisiz Taksit Kartları",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "191",
+      "name": "İndirilecek KDV",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "193",
+      "name": "Peşin Ödenen Vergiler (Stopaj)",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "320",
+      "name": "Satıcılar (Tedarikçi Carileri)",
+      "ledger": -3000,
+      "subledger": -3000,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "336",
+      "name": "Diğer Cariler (Personel vb.)",
+      "ledger": -1500,
+      "subledger": -1500,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "360",
+      "name": "Ödenecek Vergi ve Fonlar (Tevkifat, Stopaj)",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "391",
+      "name": "Hesaplanan KDV",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     }
+    ]
+   },
+   "alt": [],
+   "cari_mizani": {
+    "headers": [
+     "Cari No",
+     "Cari",
+     "Tür",
+     "Devir",
+     "Borç",
+     "Alacak",
+     "Bakiye",
+     "Durum"
+    ],
+    "rows": [
+     [
+      "4",
+      "Ali Veli",
+      "Diğer",
+      "0,00 TL",
+      "0,00 TL",
+      "1.500,00 TL",
+      "1.500,00 TL",
+      "Alacaklı"
+     ],
+     [
+      "6",
+      "Ofis Kira",
+      "Tedarikçi",
+      "0,00 TL",
+      "0,00 TL",
+      "3.000,00 TL",
+      "3.000,00 TL",
+      "Alacaklı"
+     ]
+    ],
+    "footer": [
+     "TOPLAM",
+     "",
+     "",
+     "0,00 TL",
+     "0,00 TL",
+     "4.500,00 TL",
+     "4.500,00 TL",
+     "Alacaklı"
+    ],
+    "summary": [
+     [
+      "Cari Sayısı",
+      "2"
+     ],
+     [
+      "Dönem Borç",
+      "0,00 TL"
+     ],
+     [
+      "Dönem Alacak",
+      "4.500,00 TL"
+     ],
+     [
+      "Borçlular Toplamı",
+      "0,00 TL"
+     ],
+     [
+      "Alacaklılar Toplamı",
+      "4.500,00 TL"
+     ]
+    ]
+   },
+   "dosya": "canli"
+  },
+  "mz1": {
+   "no": 9,
+   "tur": "mizan",
+   "ad": "mz1",
+   "saat": "2026-12-31",
+   "mizan": [
+    {
+     "hesap": "320",
+     "devir": 0,
+     "borc": 0,
+     "alacak": 300000,
+     "bakiye": -300000
+    },
+    {
+     "hesap": "336",
+     "devir": 0,
+     "borc": 0,
+     "alacak": 150000,
+     "bakiye": -150000
+    },
+    {
+     "hesap": "770",
+     "devir": 0,
+     "borc": 450000,
+     "alacak": 0,
+     "bakiye": 450000
+    }
+   ],
+   "mizan_toplam": {
+    "borc": 450000,
+    "alacak": 450000
+   },
+   "dengeli": true,
+   "mutabakat": {
+    "ok": true,
+    "balanced": true,
+    "checks": [
+     {
+      "code": "100",
+      "name": "Kasa (Nakit)",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "101",
+      "name": "Alınan Çekler",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "102",
+      "name": "Bankalar (Havale / EFT)",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "103",
+      "name": "Verilen Çekler ve Ödeme Emirleri (−)",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "108",
+      "name": "Kredi Kartı Tahsilatları (POS)",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "120",
+      "name": "Alıcılar (Müşteri Carileri)",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "127",
+      "name": "Carisiz Taksit Kartları",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "191",
+      "name": "İndirilecek KDV",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "193",
+      "name": "Peşin Ödenen Vergiler (Stopaj)",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "320",
+      "name": "Satıcılar (Tedarikçi Carileri)",
+      "ledger": -3000,
+      "subledger": -3000,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "336",
+      "name": "Diğer Cariler (Personel vb.)",
+      "ledger": -1500,
+      "subledger": -1500,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "360",
+      "name": "Ödenecek Vergi ve Fonlar (Tevkifat, Stopaj)",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "391",
+      "name": "Hesaplanan KDV",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     }
+    ]
+   },
+   "alt": [],
+   "cari_mizani": {
+    "headers": [
+     "Cari No",
+     "Cari",
+     "Tür",
+     "Devir",
+     "Borç",
+     "Alacak",
+     "Bakiye",
+     "Durum"
+    ],
+    "rows": [
+     [
+      "4",
+      "Ali Veli",
+      "Diğer",
+      "0,00 TL",
+      "0,00 TL",
+      "1.500,00 TL",
+      "1.500,00 TL",
+      "Alacaklı"
+     ],
+     [
+      "6",
+      "Ofis Kira",
+      "Tedarikçi",
+      "0,00 TL",
+      "0,00 TL",
+      "3.000,00 TL",
+      "3.000,00 TL",
+      "Alacaklı"
+     ]
+    ],
+    "footer": [
+     "TOPLAM",
+     "",
+     "",
+     "0,00 TL",
+     "0,00 TL",
+     "4.500,00 TL",
+     "4.500,00 TL",
+     "Alacaklı"
+    ],
+    "summary": [
+     [
+      "Cari Sayısı",
+      "2"
+     ],
+     [
+      "Dönem Borç",
+      "0,00 TL"
+     ],
+     [
+      "Dönem Alacak",
+      "4.500,00 TL"
+     ],
+     [
+      "Borçlular Toplamı",
+      "0,00 TL"
+     ],
+     [
+      "Alacaklılar Toplamı",
+      "4.500,00 TL"
+     ]
+    ]
+   },
+   "dosya": "canli"
+  },
+  "mz": {
+   "no": 16,
+   "tur": "mizan",
+   "ad": "mz",
+   "saat": "2026-12-31",
+   "mizan": [
+    {
+     "hesap": "320",
+     "devir": 0,
+     "borc": 0,
+     "alacak": 300000,
+     "bakiye": -300000
+    },
+    {
+     "hesap": "336",
+     "devir": 0,
+     "borc": 0,
+     "alacak": 150000,
+     "bakiye": -150000
+    },
+    {
+     "hesap": "770",
+     "devir": 0,
+     "borc": 450000,
+     "alacak": 0,
+     "bakiye": 450000
+    }
+   ],
+   "mizan_toplam": {
+    "borc": 450000,
+    "alacak": 450000
+   },
+   "dengeli": true,
+   "mutabakat": {
+    "ok": true,
+    "balanced": true,
+    "checks": [
+     {
+      "code": "100",
+      "name": "Kasa (Nakit)",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "101",
+      "name": "Alınan Çekler",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "102",
+      "name": "Bankalar (Havale / EFT)",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "103",
+      "name": "Verilen Çekler ve Ödeme Emirleri (−)",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "108",
+      "name": "Kredi Kartı Tahsilatları (POS)",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "120",
+      "name": "Alıcılar (Müşteri Carileri)",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "127",
+      "name": "Carisiz Taksit Kartları",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "191",
+      "name": "İndirilecek KDV",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "193",
+      "name": "Peşin Ödenen Vergiler (Stopaj)",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "320",
+      "name": "Satıcılar (Tedarikçi Carileri)",
+      "ledger": -3000,
+      "subledger": -3000,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "336",
+      "name": "Diğer Cariler (Personel vb.)",
+      "ledger": -1500,
+      "subledger": -1500,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "360",
+      "name": "Ödenecek Vergi ve Fonlar (Tevkifat, Stopaj)",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     },
+     {
+      "code": "391",
+      "name": "Hesaplanan KDV",
+      "ledger": 0,
+      "subledger": 0,
+      "difference": 0,
+      "ok": true
+     }
+    ]
+   },
+   "alt": [],
+   "cari_mizani": {
+    "headers": [
+     "Cari No",
+     "Cari",
+     "Tür",
+     "Devir",
+     "Borç",
+     "Alacak",
+     "Bakiye",
+     "Durum"
+    ],
+    "rows": [
+     [
+      "4",
+      "Ali Veli",
+      "Diğer",
+      "0,00 TL",
+      "0,00 TL",
+      "1.500,00 TL",
+      "1.500,00 TL",
+      "Alacaklı"
+     ],
+     [
+      "6",
+      "Ofis Kira",
+      "Tedarikçi",
+      "0,00 TL",
+      "0,00 TL",
+      "3.000,00 TL",
+      "3.000,00 TL",
+      "Alacaklı"
+     ]
+    ],
+    "footer": [
+     "TOPLAM",
+     "",
+     "",
+     "0,00 TL",
+     "0,00 TL",
+     "4.500,00 TL",
+     "4.500,00 TL",
+     "Alacaklı"
+    ],
+    "summary": [
+     [
+      "Cari Sayısı",
+      "2"
+     ],
+     [
+      "Dönem Borç",
+      "0,00 TL"
+     ],
+     [
+      "Dönem Alacak",
+      "4.500,00 TL"
+     ],
+     [
+      "Borçlular Toplamı",
+      "0,00 TL"
+     ],
+     [
+      "Alacaklılar Toplamı",
+      "4.500,00 TL"
+     ]
+    ]
+   },
+   "dosya": "canli"
+  }
+ },
+ "kurulum": [
+  {
+   "ad": "banka-kurulum-gec",
+   "status": 200
+  },
+  {
+   "ad": "eksi-politika",
+   "status": 200
+  },
+  {
+   "ad": "benzer-uyari-kapali",
+   "status": 200
+  },
+  {
+   "ad": "cari:C1",
+   "status": 200
+  },
+  {
+   "ad": "cari:C2",
+   "status": 200
+  },
+  {
+   "ad": "cari:C3",
+   "status": 200
+  },
+  {
+   "ad": "cari:D1",
+   "status": 200
+  },
+  {
+   "ad": "cari:T1",
+   "status": 200
+  },
+  {
+   "ad": "cari:T2",
+   "status": 200
+  },
+  {
+   "ad": "urun:U1",
+   "status": 200
+  },
+  {
+   "ad": "urun:U2",
+   "status": 200
+  },
+  {
+   "ad": "urun:U3",
+   "status": 200
+  }
+ ],
+ "alt_hesap": {},
+ "cari_kimlik": {
+  "account-041edb01-1707-4bd1-8b82-5c2dac4e4f51": "C1",
+  "account-e399e61c-1728-4b13-89f2-ce658bb80ae6": "C2",
+  "account-d2eb82be-ca22-4ef7-beed-788adcf50865": "C3",
+  "account-acc3d90d-5d0d-4cad-9beb-94cd76cb7e6a": "D1",
+  "account-f283aff6-1628-4b1c-9cb6-9ae9b9f9ede1": "T1",
+  "account-eb51cf82-03fa-4a1e-95f3-a8bc7d81be5b": "T2"
+ },
+ "cari_no": {
+  "1": "C1",
+  "2": "C2",
+  "3": "C3",
+  "4": "D1",
+  "5": "T1",
+  "6": "T2"
+ },
+ "adim": true,
+ "saat": "2026-12-31",
+ "ufuk": "2026-12-31",
+ "baslangic": {
+  "ana": {},
+  "alt": {},
+  "cari": {},
+  "ok": true,
+  "dengeli": true,
+  "mutabakat": true
+ },
+ "olayNo": 15,
+ "olayTarihi": "2026-10-25",
+ "kilit": "2026-10-31",
+ "son": {
+  "ana": {
+   "320": -300000,
+   "336": -150000,
+   "770": 450000
+  },
+  "alt": {},
+  "cari": {
+   "D1": -150000,
+   "T2": -300000
+  },
+  "ok": true,
+  "dengeli": true,
+  "mutabakat": true
+ },
+ "son_tum": {
+  "ana": {
+   "320": -300000,
+   "336": -150000,
+   "770": 450000
+  },
+  "alt": {},
+  "cari": {},
+  "ok": false,
+  "dengeli": true,
+  "mutabakat": true
+ },
+ "mutabakat_testi": true,
+ "mutabakat_testi_uyarilari": [],
+ "mutabakat_denetimleri": [],
+ "mutabakat_kodlari": [
+  "balance:1",
+  "gl:100:1",
+  "gl:101:1",
+  "gl:102:1",
+  "gl:103:1",
+  "gl:108:1",
+  "gl:120:1",
+  "gl:127:1",
+  "gl:191:1",
+  "gl:193:1",
+  "gl:320:1",
+  "gl:336:1",
+  "gl:360:1",
+  "gl:391:1",
+  "party:accounts:1",
+  "party:plans:1",
+  "plans:totals:1",
+  "stock:qty:1",
+  "cents:payments:1",
+  "cents:cash_entries:1",
+  "cents:account_entries:1",
+  "cents:plans:1",
+  "cents:plan_items:1",
+  "cents:plan_entries:1",
+  "cents:stock_moves:1",
+  "cents:cheques:1",
+  "cents:cheque_events:1",
+  "cents:invoices:1",
+  "cents:invoices:1",
+  "cents:invoices:1",
+  "cents:invoices:1",
+  "cents:invoices:1",
+  "cents:invoices:1",
+  "cents:invoice_lines:1",
+  "cents:invoice_lines:1",
+  "stock:account:1",
+  "stock:orphan:1",
+  "stock:qty:1",
+  "cheque:account:1",
+  "invoice:lines:1",
+  "invoice:try:1",
+  "invoice:account:1",
+  "invoice:orphan:1",
+  "invoice:offset:1",
+  "invoice:stock:1",
+  "invoice:cheque:1",
+  "invoice:plan:1",
+  "invoice:returns:1",
+  "dates:format:payments:1",
+  "dates:future:payments:1",
+  "dates:format:cash_entries:1",
+  "dates:future:cash_entries:1",
+  "dates:format:account_entries:1",
+  "dates:future:account_entries:1",
+  "dates:format:stock_moves:1",
+  "dates:future:stock_moves:1",
+  "dates:format:plan_entries:1",
+  "dates:future:plan_entries:1",
+  "dates:format:cheque_events:1",
+  "dates:future:cheque_events:1",
+  "money:method:1",
+  "dates:due-before-start:1"
+ ],
+ "kilit_son": {
+  "lockedUntil": "2026-10-31",
+  "frozenThrough": "2026-10-31"
+ },
+ "olcum": {
+  "olay_dongusu_en_cok_ms": 185,
+  "olay_dongusu_p99_ms": 104,
+  "istek_sayisi": 56,
+  "istekler": [
+   {
+    "istek": "PUT /api/admin/period-lock",
+    "sayi": 1,
+    "toplam_ms": 1125,
+    "en_cok_ms": 1125
+   },
+   {
+    "istek": "POST /api/workspace/accounts",
+    "sayi": 6,
+    "toplam_ms": 548,
+    "en_cok_ms": 236
+   },
+   {
+    "istek": "GET /api/workspace/ledger",
+    "sayi": 11,
+    "toplam_ms": 343,
+    "en_cok_ms": 87
+   },
+   {
+    "istek": "GET /api/workspace/bank/sub-trial",
+    "sayi": 11,
+    "toplam_ms": 192,
+    "en_cok_ms": 44
+   },
+   {
+    "istek": "GET /api/workspace/ledger/integrity",
+    "sayi": 1,
+    "toplam_ms": 184,
+    "en_cok_ms": 184
+   },
+   {
+    "istek": "GET /api/workspace/report-center/mizan",
+    "sayi": 11,
+    "toplam_ms": 169,
+    "en_cok_ms": 50
+   },
+   {
+    "istek": "POST /api/workspace/stock",
+    "sayi": 3,
+    "toplam_ms": 151,
+    "en_cok_ms": 76
+   },
+   {
+    "istek": "POST /api/workspace/invoices",
+    "sayi": 1,
+    "toplam_ms": 127,
+    "en_cok_ms": 127
+   },
+   {
+    "istek": "GET /api/workspace/ledger/lock",
+    "sayi": 2,
+    "toplam_ms": 112,
+    "en_cok_ms": 93
+   },
+   {
+    "istek": "POST /api/workspace/accounts/:id/entries",
+    "sayi": 1,
+    "toplam_ms": 89,
+    "en_cok_ms": 89
+   },
+   {
+    "istek": "POST /api/workspace/bank/setup/dismiss",
+    "sayi": 1,
+    "toplam_ms": 76,
+    "en_cok_ms": 76
+   },
+   {
+    "istek": "PUT /api/workspace/bank/settings",
+    "sayi": 1,
+    "toplam_ms": 59,
+    "en_cok_ms": 59
+   },
+   {
+    "istek": "PUT /api/admin/negative-policy",
+    "sayi": 1,
+    "toplam_ms": 57,
+    "en_cok_ms": 57
+   },
+   {
+    "istek": "POST /api/workspace/bank/settle",
+    "sayi": 3,
+    "toplam_ms": 55,
+    "en_cok_ms": 34
+   },
+   {
+    "istek": "GET /api/workspace/bank/accounts",
+    "sayi": 1,
+    "toplam_ms": 25,
+    "en_cok_ms": 25
+   },
+   {
+    "istek": "GET /api/workspace/bank/pos",
+    "sayi": 1,
+    "toplam_ms": 10,
+    "en_cok_ms": 10
+   }
+  ]
+ }
+}

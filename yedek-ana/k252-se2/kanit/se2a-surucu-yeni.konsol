@@ -1,0 +1,82 @@
+gp01-b15-gider-odemesi-temel [TZ=UTC]: 22 olay · yapıldı 10 · red 0 · api_yok 0 · uygulanmadı 7 · sürücü hatası 0 · olay döngüsü en çok 94 ms
+    gp01-b15-gider-odemesi-temel [UTC] öz denetim TAMAM · AYNI 17 · U 1 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (4 sn + 0 sn)
+gp01-b15-gider-odemesi-temel [TZ=Europe/Istanbul]: 22 olay · yapıldı 10 · red 0 · api_yok 0 · uygulanmadı 7 · sürücü hatası 0 · olay döngüsü en çok 117 ms
+    gp01-b15-gider-odemesi-temel [Europe/Istanbul] öz denetim TAMAM · AYNI 17 · U 1 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (4 sn + 1 sn)
+gp02-b15-gider-odemesi-duzelt-sil-kilit [TZ=UTC]: 18 olay · yapıldı 5 · red 0 · api_yok 0 · uygulanmadı 10 · sürücü hatası 0 · olay döngüsü en çok 185 ms
+    gp02-b15-gider-odemesi-duzelt-sil-kilit [UTC] öz denetim TAMAM · AYNI 20 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (6 sn + 1 sn)
+gp02-b15-gider-odemesi-duzelt-sil-kilit [TZ=Europe/Istanbul]: 18 olay · yapıldı 5 · red 0 · api_yok 0 · uygulanmadı 10 · sürücü hatası 0 · olay döngüsü en çok 137 ms
+    gp02-b15-gider-odemesi-duzelt-sil-kilit [Europe/Istanbul] öz denetim TAMAM · AYNI 20 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (7 sn + 1 sn)
+gp03-b15-karsiligini-yaz [TZ=UTC]: 15 olay · yapıldı 10 · red 0 · api_yok 0 · uygulanmadı 3 · sürücü hatası 0 · olay döngüsü en çok 192 ms
+    gp03-b15-karsiligini-yaz [UTC] öz denetim TAMAM · AYNI 18 · U 1 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (8 sn + 1 sn)
+gp03-b15-karsiligini-yaz [TZ=Europe/Istanbul]: 15 olay · yapıldı 10 · red 0 · api_yok 0 · uygulanmadı 3 · sürücü hatası 0 · olay döngüsü en çok 85 ms
+    gp03-b15-karsiligini-yaz [Europe/Istanbul] öz denetim TAMAM · AYNI 18 · U 1 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (7 sn + 1 sn)
+gp04-b15-devir-bilgi [TZ=UTC]: 5 olay · yapıldı 2 · red 0 · api_yok 0 · uygulanmadı 1 · sürücü hatası 0 · olay döngüsü en çok 162 ms
+    gp04-b15-devir-bilgi [UTC] öz denetim TAMAM · AYNI 42 · U 26 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (6 sn + 1 sn)
+gp04-b15-devir-bilgi [TZ=Europe/Istanbul]: 5 olay · yapıldı 2 · red 0 · api_yok 0 · uygulanmadı 1 · sürücü hatası 0 · olay döngüsü en çok 102 ms
+    gp04-b15-devir-bilgi [Europe/Istanbul] öz denetim TAMAM · AYNI 42 · U 26 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (7 sn + 1 sn)
+gp05-b15-gider-odemesi-komsular [TZ=UTC]: 20 olay · yapıldı 15 · red 0 · api_yok 0 · uygulanmadı 2 · sürücü hatası 0 · olay döngüsü en çok 195 ms
+    gp05-b15-gider-odemesi-komsular [UTC] öz denetim TAMAM · AYNI 116 · U 43 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (9 sn + 0 sn)
+gp05-b15-gider-odemesi-komsular [TZ=Europe/Istanbul]: 20 olay · yapıldı 15 · red 0 · api_yok 0 · uygulanmadı 2 · sürücü hatası 0 · olay döngüsü en çok 114 ms
+    gp05-b15-gider-odemesi-komsular [Europe/Istanbul] öz denetim TAMAM · AYNI 116 · U 43 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (7 sn + 1 sn)
+rastgele-1 [TZ=UTC]: 1199 olay · yapıldı 1130 · red 0 · api_yok 0 · uygulanmadı 11 · sürücü hatası 0 · olay döngüsü en çok 547 ms
+    rastgele-1 [UTC] öz denetim TAMAM · AYNI 352 · U 50 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 34 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (183 sn + 177 sn)
+rastgele-1 [TZ=Europe/Istanbul]: 1199 olay · yapıldı 1130 · red 0 · api_yok 0 · uygulanmadı 11 · sürücü hatası 0 · olay döngüsü en çok 505 ms
+    rastgele-1 [Europe/Istanbul] öz denetim TAMAM · AYNI 352 · U 50 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 34 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (178 sn + 181 sn)
+rastgele-2 [TZ=UTC]: 1158 olay · yapıldı 1083 · red 0 · api_yok 0 · uygulanmadı 13 · sürücü hatası 0 · olay döngüsü en çok 590 ms
+    rastgele-2 [UTC] öz denetim TAMAM · AYNI 329 · U 65 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 34 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (161 sn + 154 sn)
+rastgele-2 [TZ=Europe/Istanbul]: 1158 olay · yapıldı 1083 · red 0 · api_yok 0 · uygulanmadı 13 · sürücü hatası 0 · olay döngüsü en çok 722 ms
+    rastgele-2 [Europe/Istanbul] öz denetim TAMAM · AYNI 329 · U 65 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 34 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (162 sn + 156 sn)
+rastgele-3 [TZ=Europe/Istanbul]: 1123 olay · yapıldı 1050 · red 0 · api_yok 0 · uygulanmadı 17 · sürücü hatası 0 · olay döngüsü en çok 517 ms
+    rastgele-3 [Europe/Istanbul] öz denetim TAMAM · AYNI 371 · U 41 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 34 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (151 sn + 43 sn)
+rastgele-3 [TZ=UTC]: 1123 olay · yapıldı 1050 · red 0 · api_yok 0 · uygulanmadı 17 · sürücü hatası 0 · olay döngüsü en çok 506 ms
+    rastgele-3 [UTC] öz denetim TAMAM · AYNI 371 · U 41 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 34 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (158 sn + 45 sn)
+rastgele-7 [TZ=UTC]: 1063 olay · yapıldı 989 · red 0 · api_yok 0 · uygulanmadı 15 · sürücü hatası 0 · olay döngüsü en çok 654 ms
+    rastgele-7 [UTC] öz denetim TAMAM · AYNI 310 · U 56 · P 3 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 50 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 2 (sınıfsız 0)  (158 sn + 238 sn)
+rastgele-7 [TZ=Europe/Istanbul]: 1063 olay · yapıldı 989 · red 0 · api_yok 0 · uygulanmadı 15 · sürücü hatası 0 · olay döngüsü en çok 531 ms
+    rastgele-7 [Europe/Istanbul] öz denetim TAMAM · AYNI 310 · U 56 · P 3 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 50 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 2 (sınıfsız 0)  (156 sn + 238 sn)
+s04-gider-yansitma-stopaj-devir [TZ=UTC]: 21 olay · yapıldı 13 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 38 ms
+    s04-gider-yansitma-stopaj-devir [UTC] öz denetim TAMAM · AYNI 146 · U 4 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (4 sn + 0 sn)
+s04-gider-yansitma-stopaj-devir [TZ=Europe/Istanbul]: 21 olay · yapıldı 13 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 126 ms
+    s04-gider-yansitma-stopaj-devir [Europe/Istanbul] öz denetim TAMAM · AYNI 146 · U 4 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (4 sn + 0 sn)
+s122-kd-kredi-devri [TZ=UTC]: 13 olay · yapıldı 7 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 56 ms
+    s122-kd-kredi-devri [UTC] öz denetim TAMAM · AYNI 60 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (3 sn + 0 sn)
+s122-kd-kredi-devri [TZ=Europe/Istanbul]: 13 olay · yapıldı 7 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 62 ms
+    s122-kd-kredi-devri [Europe/Istanbul] öz denetim TAMAM · AYNI 60 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (3 sn + 0 sn)
+s123-kd-hesapsiz-acilis-oncesi-devir [TZ=UTC]: 9 olay · yapıldı 6 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 120 ms
+    s123-kd-hesapsiz-acilis-oncesi-devir [UTC] öz denetim TAMAM · AYNI 76 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 2) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (3 sn + 1 sn)
+s123-kd-hesapsiz-acilis-oncesi-devir [TZ=Europe/Istanbul]: 9 olay · yapıldı 6 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 62 ms
+    s123-kd-hesapsiz-acilis-oncesi-devir [Europe/Istanbul] öz denetim TAMAM · AYNI 76 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 2) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (3 sn + 0 sn)
+s124a-kd-acilis-olabilir-onay-devir [TZ=UTC]: 10 olay · yapıldı 6 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 380 ms
+    s124a-kd-acilis-olabilir-onay-devir [UTC] öz denetim TAMAM · AYNI 87 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (5 sn + 0 sn)
+s124a-kd-acilis-olabilir-onay-devir [TZ=Europe/Istanbul]: 10 olay · yapıldı 6 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 230 ms
+    s124a-kd-acilis-olabilir-onay-devir [Europe/Istanbul] öz denetim TAMAM · AYNI 87 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (3 sn + 0 sn)
+s124b-kd-acilis-olabilir-ret-devir [TZ=UTC]: 10 olay · yapıldı 6 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 204 ms
+    s124b-kd-acilis-olabilir-ret-devir [UTC] öz denetim TAMAM · AYNI 79 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (5 sn + 0 sn)
+s124b-kd-acilis-olabilir-ret-devir [TZ=Europe/Istanbul]: 10 olay · yapıldı 6 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 259 ms
+    s124b-kd-acilis-olabilir-ret-devir [Europe/Istanbul] öz denetim TAMAM · AYNI 79 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (4 sn + 0 sn)
+s125-kd-kural-farki-devir [TZ=UTC]: 13 olay · yapıldı 8 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 186 ms
+    s125-kd-kural-farki-devir [UTC] öz denetim TAMAM · AYNI 76 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (5 sn + 0 sn)
+s125-kd-kural-farki-devir [TZ=Europe/Istanbul]: 13 olay · yapıldı 8 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 369 ms
+    s125-kd-kural-farki-devir [Europe/Istanbul] öz denetim TAMAM · AYNI 76 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (6 sn + 0 sn)
+s126-kd-excel-karti-devir [TZ=UTC]: 11 olay · yapıldı 4 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 120 ms
+    s126-kd-excel-karti-devir [UTC] öz denetim TAMAM · AYNI 62 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 2 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (3 sn + 0 sn)
+s126-kd-excel-karti-devir [TZ=Europe/Istanbul]: 11 olay · yapıldı 4 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 142 ms
+    s126-kd-excel-karti-devir [Europe/Istanbul] öz denetim TAMAM · AYNI 62 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 2 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (3 sn + 0 sn)
+s127-kd-kapali-odenmis-kart-devir [TZ=UTC]: 24 olay · yapıldı 15 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 85 ms
+    s127-kd-kapali-odenmis-kart-devir [UTC] öz denetim TAMAM · AYNI 101 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (4 sn + 0 sn)
+s127-kd-kapali-odenmis-kart-devir [TZ=Europe/Istanbul]: 24 olay · yapıldı 15 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 81 ms
+    s127-kd-kapali-odenmis-kart-devir [Europe/Istanbul] öz denetim TAMAM · AYNI 101 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (5 sn + 0 sn)
+s128-kd-degersiz-alacak-devir [TZ=UTC]: 15 olay · yapıldı 10 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 37 ms
+    s128-kd-degersiz-alacak-devir [UTC] öz denetim TAMAM · AYNI 59 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (3 sn + 0 sn)
+s128-kd-degersiz-alacak-devir [TZ=Europe/Istanbul]: 15 olay · yapıldı 10 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 55 ms
+    s128-kd-degersiz-alacak-devir [Europe/Istanbul] öz denetim TAMAM · AYNI 59 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (3 sn + 0 sn)
+s129-kd-k-oncesi-kayit-devir-tabani [TZ=UTC]: 22 olay · yapıldı 13 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 60 ms
+    s129-kd-k-oncesi-kayit-devir-tabani [UTC] öz denetim TAMAM · AYNI 97 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (3 sn + 0 sn)
+s129-kd-k-oncesi-kayit-devir-tabani [TZ=Europe/Istanbul]: 22 olay · yapıldı 13 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 76 ms
+    s129-kd-k-oncesi-kayit-devir-tabani [Europe/Istanbul] öz denetim TAMAM · AYNI 97 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (4 sn + 0 sn)
+s130-kd-esmm-defter-turu-devir [TZ=UTC]: 10 olay · yapıldı 4 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 68 ms
+    s130-kd-esmm-defter-turu-devir [UTC] öz denetim TAMAM · AYNI 128 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (3 sn + 0 sn)
+s130-kd-esmm-defter-turu-devir [TZ=Europe/Istanbul]: 10 olay · yapıldı 4 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 87 ms
+    s130-kd-esmm-defter-turu-devir [Europe/Istanbul] öz denetim TAMAM · AYNI 128 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (3 sn + 0 sn)
+s131-kd-cari-turu-devir [TZ=UTC]: 8 olay · yapıldı 2 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 50 ms
+    s131-kd-cari-turu-devir [UTC] öz denetim TAMAM · AYNI 57 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0 (sınıfsız 0)  (3 sn + 0 sn)

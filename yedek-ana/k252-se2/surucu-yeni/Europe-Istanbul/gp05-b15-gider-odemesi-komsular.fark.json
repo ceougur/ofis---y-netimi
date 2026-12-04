@@ -1,0 +1,2011 @@
+{
+ "adim_farklari": [],
+ "bekleyen_olay": 0,
+ "bugun_dal": "A",
+ "dal": "A",
+ "degismezler": {
+  "kahin_mizan_toplam_sifir": true,
+  "program_her_adimda_dengeli": true,
+  "program_her_adimda_mutabakat": true,
+  "program_mizan_toplam_sifir": true,
+  "program_mutabakat_testi": true
+ },
+ "etiketler": {
+  "F06-FINANSMAN-251": {
+   "dayanak": "kitap F-06 / M14 'finansman türü 780'; Ç7b tasarım notu §9 B-1 (BAŞ MİMAR KARARI 19.11 04:03) B-1 = B: '780 türü ve tanınmayan türün 770.90'ı 2.5.1' — programın gider türü listesinde finansman yok, 770'e düşer",
+   "is": "2.5.1 (Ç7b B-1; iş listesi B)"
+  },
+  "SURUCU-CARI-ACILIS-YOLU": {
+   "dayanak": "SÜRÜCÜ YOLU (karar değil): programda cari açılışı yalnız cari açılırken (routes/accounts.mjs POST openingBalance); sürücü cariyi açılış olayından ÖNCE başka olayla açmak zorunda kaldıysa açılış Borç / Alacak Yaz satırıdır (602.90 / 770.90)",
+   "is": "sürücü sınırı (eşleme)"
+  }
+ },
+ "olay_durumlari": {
+  "devir": 1,
+  "rapor": 2,
+  "uygulanmadi": 2,
+  "yapildi": 15
+ },
+ "oz_denetim": {
+  "raporlar_ayni": true,
+  "redler_ayni": true
+ },
+ "ozet": {
+  "AYNI": 116,
+  "K": 0,
+  "OLCULEMEDI": 0,
+  "P": 0,
+  "R": 0,
+  "SINIFLANMADI": 0,
+  "SUSMA": 0,
+  "U": 43,
+  "adim_sinifsiz": 0,
+  "adim_susma": 0,
+  "ara_susma": 0
+ },
+ "raporlar": {
+  "ak1": {
+   "dosya": "canli",
+   "gecmis_gunlu": "2026-12-10",
+   "kahin_oz": true,
+   "ozet": {
+    "AYNI": 0,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 1
+   },
+   "satirlar": [
+    {
+     "aciklama": "programda bu görünüm yok (planlı iş)",
+     "alan": "acik_kalem",
+     "anahtar": "T1",
+     "bugun": null,
+     "kahin": "[{\"k\": \"odeme:O0\", \"kalan\": 100000, \"tarih\": \"2026-11-01\", \"tur\": \"odeme\", \"vade\": \"2026-11-01\"}]",
+     "kimlik": [
+      "GÖRÜNÜM-YOK (açık kalemler: programda okunacak uç yok)"
+     ],
+     "program": null,
+     "sinif": "U"
+    }
+   ],
+   "tur": "acik_kalemler"
+  },
+  "devir": {
+   "dosya": "canli",
+   "kahin_kaynak": "beklenen dosyası",
+   "on_denetim": {
+    "durdurur": [],
+    "uyarir": [
+     "aralik-mahsubu",
+     "yeniden-baslatma",
+     "erken-devir"
+    ]
+   },
+   "ozet": {
+    "AYNI": 45,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 24
+   },
+   "plan_gecici_hesap": {
+    "ad": "Yeni Yıl 519 = Arşiv 519",
+    "beklenenMinor": 0,
+    "bulunanMinor": 0,
+    "kod": "gecici-hesap",
+    "ok": true
+   },
+   "program_degismezleri_tutmayan": [],
+   "program_sorunlari": [],
+   "satirlar": [
+    {
+     "alan": "secenek",
+     "anahtar": "meta",
+     "bugun": "borc-alacak",
+     "kahin": "borc-alacak",
+     "program": "borc-alacak",
+     "sinif": "AYNI"
+    },
+    {
+     "aciklama": "programda bu görünüm yok (planlı iş)",
+     "alan": "bilgi",
+     "anahtar": "KARSILIGI_GIRILMEMIS_AVANS",
+     "bugun": "—",
+     "kahin": [
+      {
+       "cari": "T1",
+       "kalan": 100000,
+       "kod": "KARSILIGI_GIRILMEMIS_AVANS",
+       "odeme": "O0"
+      }
+     ],
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": null,
+     "sinif": "U"
+    },
+    {
+     "alan": "arsiv",
+     "anahtar": "102.B1",
+     "bugun": 20000,
+     "kahin": -980000,
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": 20000,
+     "sinif": "U"
+    },
+    {
+     "alan": "arsiv",
+     "anahtar": "120|C2",
+     "bugun": 30000,
+     "kahin": 30000,
+     "program": 30000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "arsiv",
+     "anahtar": "120|C3",
+     "bugun": 100000,
+     "kahin": 100000,
+     "program": 100000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "arsiv",
+     "anahtar": "320|T1",
+     "bugun": 100000,
+     "kahin": 100000,
+     "program": 100000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "arsiv",
+     "anahtar": "336|D1",
+     "bugun": -200000,
+     "kahin": -200000,
+     "program": -200000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "arsiv",
+     "anahtar": "590",
+     "bugun": -50000,
+     "kahin": 0,
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": -50000,
+     "sinif": "U"
+    },
+    {
+     "alan": "arsiv",
+     "anahtar": "591",
+     "bugun": 0,
+     "kahin": 950000,
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": 0,
+     "sinif": "U"
+    },
+    {
+     "alan": "arsiv_ana",
+     "anahtar": "102",
+     "bugun": 20000,
+     "kahin": -980000,
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": 20000,
+     "sinif": "U"
+    },
+    {
+     "alan": "arsiv_ana",
+     "anahtar": "120",
+     "bugun": 130000,
+     "kahin": 130000,
+     "program": 130000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "arsiv_ana",
+     "anahtar": "320",
+     "bugun": 100000,
+     "kahin": 100000,
+     "program": 100000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "arsiv_ana",
+     "anahtar": "336",
+     "bugun": -200000,
+     "kahin": -200000,
+     "program": -200000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "arsiv_ana",
+     "anahtar": "590",
+     "bugun": -50000,
+     "kahin": 0,
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": -50000,
+     "sinif": "U"
+    },
+    {
+     "alan": "arsiv_ana",
+     "anahtar": "591",
+     "bugun": 0,
+     "kahin": 950000,
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": 0,
+     "sinif": "U"
+    },
+    {
+     "alan": "yeni",
+     "anahtar": "102.B1",
+     "bugun": 20000,
+     "kahin": -980000,
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": 20000,
+     "sinif": "U"
+    },
+    {
+     "alan": "yeni",
+     "anahtar": "120|C2",
+     "bugun": 30000,
+     "kahin": 30000,
+     "program": 30000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "yeni",
+     "anahtar": "120|C3",
+     "bugun": 100000,
+     "kahin": 100000,
+     "program": 100000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "yeni",
+     "anahtar": "320|T1",
+     "bugun": 100000,
+     "kahin": 100000,
+     "program": 100000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "yeni",
+     "anahtar": "336|D1",
+     "bugun": -200000,
+     "kahin": -200000,
+     "program": -200000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "yeni",
+     "anahtar": "590",
+     "bugun": -50000,
+     "kahin": 0,
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": -50000,
+     "sinif": "U"
+    },
+    {
+     "alan": "yeni",
+     "anahtar": "591",
+     "bugun": 0,
+     "kahin": 950000,
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": 0,
+     "sinif": "U"
+    },
+    {
+     "alan": "yeni_ana",
+     "anahtar": "102",
+     "bugun": 20000,
+     "kahin": -980000,
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": 20000,
+     "sinif": "U"
+    },
+    {
+     "alan": "yeni_ana",
+     "anahtar": "120",
+     "bugun": 130000,
+     "kahin": 130000,
+     "program": 130000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "yeni_ana",
+     "anahtar": "320",
+     "bugun": 100000,
+     "kahin": 100000,
+     "program": 100000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "yeni_ana",
+     "anahtar": "336",
+     "bugun": -200000,
+     "kahin": -200000,
+     "program": -200000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "yeni_ana",
+     "anahtar": "590",
+     "bugun": -50000,
+     "kahin": 0,
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": -50000,
+     "sinif": "U"
+    },
+    {
+     "alan": "yeni_ana",
+     "anahtar": "591",
+     "bugun": 0,
+     "kahin": 950000,
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": 0,
+     "sinif": "U"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "N01",
+     "bugun": 0,
+     "kahin": 0,
+     "program": 0,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "R (Ç6 dönem sonucu)",
+     "bugun": 50000,
+     "kahin": -950000,
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": 50000,
+     "sinif": "U"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "sonuc (N-07 590 − 591)",
+     "bugun": 50000,
+     "kahin": -950000,
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": 50000,
+     "sinif": "U"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "DSS",
+     "bugun": 0,
+     "kahin": 0,
+     "program": 0,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "fiş sırası",
+     "bugun": [
+      "N-04",
+      "N-06",
+      "N-07"
+     ],
+     "kahin": [
+      "N-04",
+      "N-06",
+      "N-07"
+     ],
+     "program": [
+      "N-04",
+      "N-06",
+      "N-07"
+     ],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "fişler dengede ve K tarihli",
+     "bugun": [],
+     "kahin": [],
+     "program": [],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "acik_kalem",
+     "anahtar": "C2",
+     "bugun": [
+      "2026-10-01>2026-10-01:30000"
+     ],
+     "kahin": [
+      "2026-10-01>2026-10-01:30000"
+     ],
+     "program": [
+      "2026-10-01>2026-10-01:30000"
+     ],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "acik_kalem_turu",
+     "anahtar": "C2",
+     "bugun": {
+      "fatura": 1
+     },
+     "kahin": {
+      "fatura": 1
+     },
+     "program": {
+      "fatura": 1
+     },
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "acik_kalem",
+     "anahtar": "C3",
+     "bugun": [
+      "2026-12-10>2026-12-10:100000"
+     ],
+     "kahin": [
+      "2026-12-10>2026-12-10:100000"
+     ],
+     "program": [
+      "2026-12-10>2026-12-10:100000"
+     ],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "acik_kalem_turu",
+     "anahtar": "C3",
+     "bugun": {
+      "odeme": 1
+     },
+     "kahin": {
+      "odeme": 1
+     },
+     "program": {
+      "odeme": 1
+     },
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "acik_kalem",
+     "anahtar": "T1",
+     "bugun": [
+      "2026-11-01>2026-11-01:100000"
+     ],
+     "kahin": [
+      "2026-11-01>2026-11-01:100000"
+     ],
+     "program": [
+      "2026-11-01>2026-11-01:100000"
+     ],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "acik_kalem_turu",
+     "anahtar": "T1",
+     "bugun": {
+      "odeme": 1
+     },
+     "kahin": {
+      "odeme": 1
+     },
+     "program": {
+      "odeme": 1
+     },
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "cari_bakiye",
+     "anahtar": "C2",
+     "bugun": 30000,
+     "kahin": 30000,
+     "program": 30000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "cari_net",
+     "anahtar": "C2",
+     "bugun": 0,
+     "kahin": 0,
+     "program": 0,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "cari_bakiye",
+     "anahtar": "C3",
+     "bugun": 100000,
+     "kahin": 100000,
+     "program": 100000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "cari_net",
+     "anahtar": "C3",
+     "bugun": 0,
+     "kahin": 0,
+     "program": 0,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "cari_bakiye",
+     "anahtar": "D1",
+     "bugun": -200000,
+     "kahin": -200000,
+     "program": -200000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "cari_net",
+     "anahtar": "D1",
+     "bugun": -200000,
+     "kahin": -200000,
+     "program": -200000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "cari_bakiye",
+     "anahtar": "T1",
+     "bugun": 100000,
+     "kahin": 100000,
+     "program": 100000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "cari_net",
+     "anahtar": "T1",
+     "bugun": 0,
+     "kahin": 0,
+     "program": 0,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ekstre_cariler",
+     "anahtar": "küme",
+     "bugun": [
+      "C2",
+      "C3",
+      "D1",
+      "T1"
+     ],
+     "kahin": [
+      "C2",
+      "C3",
+      "D1",
+      "T1"
+     ],
+     "program": [
+      "C2",
+      "C3",
+      "D1",
+      "T1"
+     ],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ekstre_toplam",
+     "anahtar": "C2",
+     "bugun": {
+      "Alacak Toplamı": 50000,
+      "Borç Toplamı": 50000
+     },
+     "kahin": {
+      "Alacak Toplamı": 50000,
+      "Borç Toplamı": 50000
+     },
+     "program": {
+      "Alacak Toplamı": 50000,
+      "Borç Toplamı": 50000
+     },
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ekstre_acik_kalem_sayisi",
+     "anahtar": "C2",
+     "bugun": 1,
+     "kahin": 1,
+     "program": 1,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ekstre_satirlar",
+     "anahtar": "C2",
+     "bugun": [
+      [
+       "2027-01-01",
+       50000,
+       0,
+       null,
+       50000
+      ],
+      [
+       "2027-01-01",
+       0,
+       50000,
+       null,
+       0
+      ],
+      [
+       "2027-01-01",
+       30000,
+       0,
+       "2026-10-01",
+       30000
+      ]
+     ],
+     "kahin": [
+      [
+       "2027-01-01",
+       50000,
+       0,
+       null,
+       50000
+      ],
+      [
+       "2027-01-01",
+       0,
+       50000,
+       null,
+       0
+      ],
+      [
+       "2027-01-01",
+       30000,
+       0,
+       "2026-10-01",
+       30000
+      ]
+     ],
+     "program": [
+      [
+       "2027-01-01",
+       50000,
+       0,
+       null,
+       50000
+      ],
+      [
+       "2027-01-01",
+       0,
+       50000,
+       null,
+       0
+      ],
+      [
+       "2027-01-01",
+       30000,
+       0,
+       "2026-10-01",
+       30000
+      ]
+     ],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ekstre_aciklama",
+     "anahtar": "C2",
+     "bugun": [
+      "Devir — Borç Toplamı",
+      "Devir — Alacak Toplamı",
+      "Devir: F2 (2026-10-01)"
+     ],
+     "kahin": [
+      "Devir — Borç Toplamı",
+      "Devir — Alacak Toplamı",
+      "Devir: F2 (2026-10-01)"
+     ],
+     "program": [
+      "Devir — Borç Toplamı",
+      "Devir — Alacak Toplamı",
+      "Devir: F2 (2026-10-01)"
+     ],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ekstre_toplam",
+     "anahtar": "C3",
+     "bugun": {},
+     "kahin": {},
+     "program": {},
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ekstre_acik_kalem_sayisi",
+     "anahtar": "C3",
+     "bugun": 1,
+     "kahin": 1,
+     "program": 1,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ekstre_satirlar",
+     "anahtar": "C3",
+     "bugun": [
+      [
+       "2027-01-01",
+       100000,
+       0,
+       "2026-12-10",
+       100000
+      ]
+     ],
+     "kahin": [
+      [
+       "2027-01-01",
+       100000,
+       0,
+       "2026-12-10",
+       100000
+      ]
+     ],
+     "program": [
+      [
+       "2027-01-01",
+       100000,
+       0,
+       "2026-12-10",
+       100000
+      ]
+     ],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ekstre_aciklama",
+     "anahtar": "C3",
+     "bugun": [
+      "Devir: <kayıt> (2026-12-10)"
+     ],
+     "kahin": [
+      "Devir: <kayıt> (2026-12-10)"
+     ],
+     "program": [
+      "Devir: <kayıt> (2026-12-10)"
+     ],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ekstre_toplam",
+     "anahtar": "D1",
+     "bugun": {
+      "Alacak Toplamı": 200000
+     },
+     "kahin": {
+      "Alacak Toplamı": 700000,
+      "Borç Toplamı": 500000
+     },
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": {
+      "Alacak Toplamı": 200000
+     },
+     "sinif": "U"
+    },
+    {
+     "alan": "ekstre_acik_kalem_sayisi",
+     "anahtar": "D1",
+     "bugun": 0,
+     "kahin": 0,
+     "program": 0,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ekstre_satirlar",
+     "anahtar": "D1",
+     "bugun": [
+      [
+       "2027-01-01",
+       0,
+       200000,
+       null,
+       -200000
+      ]
+     ],
+     "kahin": [
+      [
+       "2027-01-01",
+       500000,
+       0,
+       null,
+       500000
+      ],
+      [
+       "2027-01-01",
+       0,
+       700000,
+       null,
+       -200000
+      ]
+     ],
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": [
+      [
+       "2027-01-01",
+       0,
+       200000,
+       null,
+       -200000
+      ]
+     ],
+     "sinif": "U"
+    },
+    {
+     "alan": "ekstre_aciklama",
+     "anahtar": "D1",
+     "bugun": [
+      "Devir — Alacak Toplamı"
+     ],
+     "kahin": [
+      "Devir — Borç Toplamı",
+      "Devir — Alacak Toplamı"
+     ],
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": [
+      "Devir — Alacak Toplamı"
+     ],
+     "sinif": "U"
+    },
+    {
+     "alan": "ekstre_toplam",
+     "anahtar": "T1",
+     "bugun": {},
+     "kahin": {
+      "Alacak Toplamı": 500000,
+      "Borç Toplamı": 500000
+     },
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": {},
+     "sinif": "U"
+    },
+    {
+     "alan": "ekstre_acik_kalem_sayisi",
+     "anahtar": "T1",
+     "bugun": 1,
+     "kahin": 1,
+     "program": 1,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ekstre_satirlar",
+     "anahtar": "T1",
+     "bugun": [
+      [
+       "2027-01-01",
+       100000,
+       0,
+       "2026-11-01",
+       100000
+      ]
+     ],
+     "kahin": [
+      [
+       "2027-01-01",
+       500000,
+       0,
+       null,
+       500000
+      ],
+      [
+       "2027-01-01",
+       0,
+       500000,
+       null,
+       0
+      ],
+      [
+       "2027-01-01",
+       100000,
+       0,
+       "2026-11-01",
+       100000
+      ]
+     ],
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": [
+      [
+       "2027-01-01",
+       100000,
+       0,
+       "2026-11-01",
+       100000
+      ]
+     ],
+     "sinif": "U"
+    },
+    {
+     "alan": "ekstre_aciklama",
+     "anahtar": "T1",
+     "bugun": [
+      "Devir: <kayıt> (2026-11-01)"
+     ],
+     "kahin": [
+      "Devir — Borç Toplamı",
+      "Devir — Alacak Toplamı",
+      "Devir: <kayıt> (2026-11-01)"
+     ],
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": [
+      "Devir: <kayıt> (2026-11-01)"
+     ],
+     "sinif": "U"
+    },
+    {
+     "alan": "eksi_stok",
+     "anahtar": "küme",
+     "bugun": [],
+     "kahin": [],
+     "program": [],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "N13",
+     "anahtar": "590",
+     "bugun": -50000,
+     "kahin": 0,
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": -50000,
+     "sinif": "U"
+    },
+    {
+     "alan": "N13",
+     "anahtar": "591",
+     "bugun": 0,
+     "kahin": 950000,
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": 0,
+     "sinif": "U"
+    },
+    {
+     "alan": "N13",
+     "anahtar": "519 (fiş − Σ vergi)",
+     "bugun": 50000,
+     "kahin": -950000,
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": 50000,
+     "sinif": "U"
+    }
+   ],
+   "secenek": "borc_alacak",
+   "tur": "devir"
+  },
+  "devir@sadece_bakiye": {
+   "dosya": "canli",
+   "kahin_kaynak": "kâhin modeli (bellekte, seçenek değişik kopya)",
+   "on_denetim": {
+    "durdurur": [],
+    "uyarir": [
+     "aralik-mahsubu",
+     "yeniden-baslatma",
+     "erken-devir"
+    ]
+   },
+   "ozet": {
+    "AYNI": 51,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 18
+   },
+   "plan_gecici_hesap": {
+    "ad": "Yeni Yıl 519 = Arşiv 519",
+    "beklenenMinor": 0,
+    "bulunanMinor": 0,
+    "kod": "gecici-hesap",
+    "ok": true
+   },
+   "program_degismezleri_tutmayan": [],
+   "program_sorunlari": [],
+   "satirlar": [
+    {
+     "alan": "secenek",
+     "anahtar": "meta",
+     "bugun": "sadece-bakiye",
+     "kahin": "sadece-bakiye",
+     "program": "sadece-bakiye",
+     "sinif": "AYNI"
+    },
+    {
+     "aciklama": "programda bu görünüm yok (planlı iş)",
+     "alan": "bilgi",
+     "anahtar": "KARSILIGI_GIRILMEMIS_AVANS",
+     "bugun": "—",
+     "kahin": [
+      {
+       "cari": "T1",
+       "kalan": 100000,
+       "kod": "KARSILIGI_GIRILMEMIS_AVANS",
+       "odeme": "O0"
+      }
+     ],
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": null,
+     "sinif": "U"
+    },
+    {
+     "alan": "arsiv",
+     "anahtar": "102.B1",
+     "bugun": 20000,
+     "kahin": -980000,
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": 20000,
+     "sinif": "U"
+    },
+    {
+     "alan": "arsiv",
+     "anahtar": "120|C2",
+     "bugun": 30000,
+     "kahin": 30000,
+     "program": 30000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "arsiv",
+     "anahtar": "120|C3",
+     "bugun": 100000,
+     "kahin": 100000,
+     "program": 100000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "arsiv",
+     "anahtar": "320|T1",
+     "bugun": 100000,
+     "kahin": 100000,
+     "program": 100000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "arsiv",
+     "anahtar": "336|D1",
+     "bugun": -200000,
+     "kahin": -200000,
+     "program": -200000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "arsiv",
+     "anahtar": "590",
+     "bugun": -50000,
+     "kahin": 0,
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": -50000,
+     "sinif": "U"
+    },
+    {
+     "alan": "arsiv",
+     "anahtar": "591",
+     "bugun": 0,
+     "kahin": 950000,
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": 0,
+     "sinif": "U"
+    },
+    {
+     "alan": "arsiv_ana",
+     "anahtar": "102",
+     "bugun": 20000,
+     "kahin": -980000,
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": 20000,
+     "sinif": "U"
+    },
+    {
+     "alan": "arsiv_ana",
+     "anahtar": "120",
+     "bugun": 130000,
+     "kahin": 130000,
+     "program": 130000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "arsiv_ana",
+     "anahtar": "320",
+     "bugun": 100000,
+     "kahin": 100000,
+     "program": 100000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "arsiv_ana",
+     "anahtar": "336",
+     "bugun": -200000,
+     "kahin": -200000,
+     "program": -200000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "arsiv_ana",
+     "anahtar": "590",
+     "bugun": -50000,
+     "kahin": 0,
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": -50000,
+     "sinif": "U"
+    },
+    {
+     "alan": "arsiv_ana",
+     "anahtar": "591",
+     "bugun": 0,
+     "kahin": 950000,
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": 0,
+     "sinif": "U"
+    },
+    {
+     "alan": "yeni",
+     "anahtar": "102.B1",
+     "bugun": 20000,
+     "kahin": -980000,
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": 20000,
+     "sinif": "U"
+    },
+    {
+     "alan": "yeni",
+     "anahtar": "120|C2",
+     "bugun": 30000,
+     "kahin": 30000,
+     "program": 30000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "yeni",
+     "anahtar": "120|C3",
+     "bugun": 100000,
+     "kahin": 100000,
+     "program": 100000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "yeni",
+     "anahtar": "320|T1",
+     "bugun": 100000,
+     "kahin": 100000,
+     "program": 100000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "yeni",
+     "anahtar": "336|D1",
+     "bugun": -200000,
+     "kahin": -200000,
+     "program": -200000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "yeni",
+     "anahtar": "590",
+     "bugun": -50000,
+     "kahin": 0,
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": -50000,
+     "sinif": "U"
+    },
+    {
+     "alan": "yeni",
+     "anahtar": "591",
+     "bugun": 0,
+     "kahin": 950000,
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": 0,
+     "sinif": "U"
+    },
+    {
+     "alan": "yeni_ana",
+     "anahtar": "102",
+     "bugun": 20000,
+     "kahin": -980000,
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": 20000,
+     "sinif": "U"
+    },
+    {
+     "alan": "yeni_ana",
+     "anahtar": "120",
+     "bugun": 130000,
+     "kahin": 130000,
+     "program": 130000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "yeni_ana",
+     "anahtar": "320",
+     "bugun": 100000,
+     "kahin": 100000,
+     "program": 100000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "yeni_ana",
+     "anahtar": "336",
+     "bugun": -200000,
+     "kahin": -200000,
+     "program": -200000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "yeni_ana",
+     "anahtar": "590",
+     "bugun": -50000,
+     "kahin": 0,
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": -50000,
+     "sinif": "U"
+    },
+    {
+     "alan": "yeni_ana",
+     "anahtar": "591",
+     "bugun": 0,
+     "kahin": 950000,
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": 0,
+     "sinif": "U"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "N01",
+     "bugun": 0,
+     "kahin": 0,
+     "program": 0,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "R (Ç6 dönem sonucu)",
+     "bugun": 50000,
+     "kahin": -950000,
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": 50000,
+     "sinif": "U"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "sonuc (N-07 590 − 591)",
+     "bugun": 50000,
+     "kahin": -950000,
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": 50000,
+     "sinif": "U"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "DSS",
+     "bugun": 0,
+     "kahin": 0,
+     "program": 0,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "fiş sırası",
+     "bugun": [
+      "N-04",
+      "N-06",
+      "N-07"
+     ],
+     "kahin": [
+      "N-04",
+      "N-06",
+      "N-07"
+     ],
+     "program": [
+      "N-04",
+      "N-06",
+      "N-07"
+     ],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "fişler dengede ve K tarihli",
+     "bugun": [],
+     "kahin": [],
+     "program": [],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "acik_kalem",
+     "anahtar": "C2",
+     "bugun": [
+      "2026-10-01>2026-10-01:30000"
+     ],
+     "kahin": [
+      "2026-10-01>2026-10-01:30000"
+     ],
+     "program": [
+      "2026-10-01>2026-10-01:30000"
+     ],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "acik_kalem_turu",
+     "anahtar": "C2",
+     "bugun": {
+      "fatura": 1
+     },
+     "kahin": {
+      "fatura": 1
+     },
+     "program": {
+      "fatura": 1
+     },
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "acik_kalem",
+     "anahtar": "C3",
+     "bugun": [
+      "2026-12-10>2026-12-10:100000"
+     ],
+     "kahin": [
+      "2026-12-10>2026-12-10:100000"
+     ],
+     "program": [
+      "2026-12-10>2026-12-10:100000"
+     ],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "acik_kalem_turu",
+     "anahtar": "C3",
+     "bugun": {
+      "odeme": 1
+     },
+     "kahin": {
+      "odeme": 1
+     },
+     "program": {
+      "odeme": 1
+     },
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "acik_kalem",
+     "anahtar": "T1",
+     "bugun": [
+      "2026-11-01>2026-11-01:100000"
+     ],
+     "kahin": [
+      "2026-11-01>2026-11-01:100000"
+     ],
+     "program": [
+      "2026-11-01>2026-11-01:100000"
+     ],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "acik_kalem_turu",
+     "anahtar": "T1",
+     "bugun": {
+      "odeme": 1
+     },
+     "kahin": {
+      "odeme": 1
+     },
+     "program": {
+      "odeme": 1
+     },
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "cari_bakiye",
+     "anahtar": "C2",
+     "bugun": 30000,
+     "kahin": 30000,
+     "program": 30000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "cari_net",
+     "anahtar": "C2",
+     "bugun": 0,
+     "kahin": 0,
+     "program": 0,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "cari_bakiye",
+     "anahtar": "C3",
+     "bugun": 100000,
+     "kahin": 100000,
+     "program": 100000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "cari_net",
+     "anahtar": "C3",
+     "bugun": 0,
+     "kahin": 0,
+     "program": 0,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "cari_bakiye",
+     "anahtar": "D1",
+     "bugun": -200000,
+     "kahin": -200000,
+     "program": -200000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "cari_net",
+     "anahtar": "D1",
+     "bugun": -200000,
+     "kahin": -200000,
+     "program": -200000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "cari_bakiye",
+     "anahtar": "T1",
+     "bugun": 100000,
+     "kahin": 100000,
+     "program": 100000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "cari_net",
+     "anahtar": "T1",
+     "bugun": 0,
+     "kahin": 0,
+     "program": 0,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ekstre_cariler",
+     "anahtar": "küme",
+     "bugun": [
+      "C2",
+      "C3",
+      "D1",
+      "T1"
+     ],
+     "kahin": [
+      "C2",
+      "C3",
+      "D1",
+      "T1"
+     ],
+     "program": [
+      "C2",
+      "C3",
+      "D1",
+      "T1"
+     ],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ekstre_toplam",
+     "anahtar": "C2",
+     "bugun": {},
+     "kahin": {},
+     "program": {},
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ekstre_acik_kalem_sayisi",
+     "anahtar": "C2",
+     "bugun": 1,
+     "kahin": 1,
+     "program": 1,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ekstre_satirlar",
+     "anahtar": "C2",
+     "bugun": [
+      [
+       "2027-01-01",
+       30000,
+       0,
+       "2026-10-01",
+       30000
+      ]
+     ],
+     "kahin": [
+      [
+       "2027-01-01",
+       30000,
+       0,
+       "2026-10-01",
+       30000
+      ]
+     ],
+     "program": [
+      [
+       "2027-01-01",
+       30000,
+       0,
+       "2026-10-01",
+       30000
+      ]
+     ],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ekstre_aciklama",
+     "anahtar": "C2",
+     "bugun": [
+      "Devir: F2 (2026-10-01)"
+     ],
+     "kahin": [
+      "Devir: F2 (2026-10-01)"
+     ],
+     "program": [
+      "Devir: F2 (2026-10-01)"
+     ],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ekstre_toplam",
+     "anahtar": "C3",
+     "bugun": {},
+     "kahin": {},
+     "program": {},
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ekstre_acik_kalem_sayisi",
+     "anahtar": "C3",
+     "bugun": 1,
+     "kahin": 1,
+     "program": 1,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ekstre_satirlar",
+     "anahtar": "C3",
+     "bugun": [
+      [
+       "2027-01-01",
+       100000,
+       0,
+       "2026-12-10",
+       100000
+      ]
+     ],
+     "kahin": [
+      [
+       "2027-01-01",
+       100000,
+       0,
+       "2026-12-10",
+       100000
+      ]
+     ],
+     "program": [
+      [
+       "2027-01-01",
+       100000,
+       0,
+       "2026-12-10",
+       100000
+      ]
+     ],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ekstre_aciklama",
+     "anahtar": "C3",
+     "bugun": [
+      "Devir: <kayıt> (2026-12-10)"
+     ],
+     "kahin": [
+      "Devir: <kayıt> (2026-12-10)"
+     ],
+     "program": [
+      "Devir: <kayıt> (2026-12-10)"
+     ],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ekstre_toplam",
+     "anahtar": "D1",
+     "bugun": {
+      "Devir Bakiyesi": -200000
+     },
+     "kahin": {
+      "Devir Bakiyesi": -200000
+     },
+     "program": {
+      "Devir Bakiyesi": -200000
+     },
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ekstre_acik_kalem_sayisi",
+     "anahtar": "D1",
+     "bugun": 0,
+     "kahin": 0,
+     "program": 0,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ekstre_satirlar",
+     "anahtar": "D1",
+     "bugun": [
+      [
+       "2027-01-01",
+       0,
+       200000,
+       null,
+       -200000
+      ]
+     ],
+     "kahin": [
+      [
+       "2027-01-01",
+       0,
+       200000,
+       null,
+       -200000
+      ]
+     ],
+     "program": [
+      [
+       "2027-01-01",
+       0,
+       200000,
+       null,
+       -200000
+      ]
+     ],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ekstre_aciklama",
+     "anahtar": "D1",
+     "bugun": [
+      "Devir Bakiyesi"
+     ],
+     "kahin": [
+      "Devir Bakiyesi"
+     ],
+     "program": [
+      "Devir Bakiyesi"
+     ],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ekstre_toplam",
+     "anahtar": "T1",
+     "bugun": {},
+     "kahin": {},
+     "program": {},
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ekstre_acik_kalem_sayisi",
+     "anahtar": "T1",
+     "bugun": 1,
+     "kahin": 1,
+     "program": 1,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ekstre_satirlar",
+     "anahtar": "T1",
+     "bugun": [
+      [
+       "2027-01-01",
+       100000,
+       0,
+       "2026-11-01",
+       100000
+      ]
+     ],
+     "kahin": [
+      [
+       "2027-01-01",
+       100000,
+       0,
+       "2026-11-01",
+       100000
+      ]
+     ],
+     "program": [
+      [
+       "2027-01-01",
+       100000,
+       0,
+       "2026-11-01",
+       100000
+      ]
+     ],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ekstre_aciklama",
+     "anahtar": "T1",
+     "bugun": [
+      "Devir: <kayıt> (2026-11-01)"
+     ],
+     "kahin": [
+      "Devir: <kayıt> (2026-11-01)"
+     ],
+     "program": [
+      "Devir: <kayıt> (2026-11-01)"
+     ],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "eksi_stok",
+     "anahtar": "küme",
+     "bugun": [],
+     "kahin": [],
+     "program": [],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "N13",
+     "anahtar": "590",
+     "bugun": -50000,
+     "kahin": 0,
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": -50000,
+     "sinif": "U"
+    },
+    {
+     "alan": "N13",
+     "anahtar": "591",
+     "bugun": 0,
+     "kahin": 950000,
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": 0,
+     "sinif": "U"
+    },
+    {
+     "alan": "N13",
+     "anahtar": "519 (fiş − Σ vergi)",
+     "bugun": 50000,
+     "kahin": -950000,
+     "kimlik": [
+      "Gider Ödemesi (GÖ)"
+     ],
+     "program": 50000,
+     "sinif": "U"
+    }
+   ],
+   "secenek": "sadece_bakiye",
+   "tur": "devir"
+  },
+  "mz": {
+   "brut": {
+    "kahin": {
+     "alacak": 550000,
+     "borc": 550000
+    },
+    "program": {
+     "alacak": 550000,
+     "borc": 550000
+    }
+   },
+   "dosya": "canli",
+   "ozet": {
+    "AYNI": 10,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0
+   },
+   "program_dengeli": true,
+   "program_mutabakat": true,
+   "satirlar": [
+    {
+     "alan": "ana",
+     "anahtar": "102",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ana",
+     "anahtar": "120",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ana",
+     "anahtar": "320",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ana",
+     "anahtar": "336",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ana",
+     "anahtar": "600",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "alt",
+     "anahtar": "102.B1",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "cari",
+     "anahtar": "C2",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "cari",
+     "anahtar": "C3",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "cari",
+     "anahtar": "D1",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "cari",
+     "anahtar": "T1",
+     "sinif": "AYNI"
+    }
+   ],
+   "tur": "mizan"
+  }
+ },
+ "redler": [],
+ "senaryo": "gp05-b15-gider-odemesi-komsular",
+ "son": [
+  {
+   "alan": "ana",
+   "anahtar": "102",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "ana",
+   "anahtar": "120",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "ana",
+   "anahtar": "320",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "ana",
+   "anahtar": "336",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "ana",
+   "anahtar": "600",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "alt",
+   "anahtar": "102.B1",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "cari",
+   "anahtar": "C2",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "cari",
+   "anahtar": "C3",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "cari",
+   "anahtar": "D1",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "cari",
+   "anahtar": "T1",
+   "sinif": "AYNI"
+  }
+ ],
+ "tz": "Europe/Istanbul",
+ "uyarilar": [],
+ "uygulanamayan": [
+  {
+   "durum": "uygulanmadi",
+   "id": "O1",
+   "is": "Gider Ödemesi (GÖ)",
+   "neden": "program özelliği yok — Gider Ödemesi (GÖ): Gider Ödemesi işaretli ödeme",
+   "no": 2,
+   "sinif": "U",
+   "tur": "odeme"
+  },
+  {
+   "durum": "uygulanmadi",
+   "id": "O2",
+   "is": "Gider Ödemesi (GÖ)",
+   "neden": "program özelliği yok — Gider Ödemesi (GÖ): Gider Ödemesi işaretli ödeme",
+   "no": 4,
+   "sinif": "U",
+   "tur": "odeme"
+  }
+ ]
+}

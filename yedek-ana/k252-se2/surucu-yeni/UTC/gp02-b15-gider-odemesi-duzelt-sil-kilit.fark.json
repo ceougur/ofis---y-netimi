@@ -1,0 +1,329 @@
+{
+ "adim_farklari": [],
+ "bekleyen_olay": 0,
+ "bugun_dal": "A",
+ "dal": "A",
+ "degismezler": {
+  "kahin_mizan_toplam_sifir": true,
+  "program_her_adimda_dengeli": true,
+  "program_her_adimda_mutabakat": true,
+  "program_mizan_toplam_sifir": true,
+  "program_mutabakat_testi": true
+ },
+ "etiketler": {
+  "F06-FINANSMAN-251": {
+   "dayanak": "kitap F-06 / M14 'finansman türü 780'; Ç7b tasarım notu §9 B-1 (BAŞ MİMAR KARARI 19.11 04:03) B-1 = B: '780 türü ve tanınmayan türün 770.90'ı 2.5.1' — programın gider türü listesinde finansman yok, 770'e düşer",
+   "is": "2.5.1 (Ç7b B-1; iş listesi B)"
+  },
+  "SURUCU-CARI-ACILIS-YOLU": {
+   "dayanak": "SÜRÜCÜ YOLU (karar değil): programda cari açılışı yalnız cari açılırken (routes/accounts.mjs POST openingBalance); sürücü cariyi açılış olayından ÖNCE başka olayla açmak zorunda kaldıysa açılış Borç / Alacak Yaz satırıdır (602.90 / 770.90)",
+   "is": "sürücü sınırı (eşleme)"
+  }
+ },
+ "olay_durumlari": {
+  "rapor": 3,
+  "uygulanmadi": 10,
+  "yapildi": 5
+ },
+ "oz_denetim": {
+  "raporlar_ayni": true,
+  "redler_ayni": true
+ },
+ "ozet": {
+  "AYNI": 20,
+  "K": 0,
+  "OLCULEMEDI": 0,
+  "P": 0,
+  "R": 0,
+  "SINIFLANMADI": 0,
+  "SUSMA": 0,
+  "U": 0,
+  "adim_sinifsiz": 0,
+  "adim_susma": 0,
+  "ara_susma": 0
+ },
+ "raporlar": {
+  "mz": {
+   "brut": {
+    "kahin": {
+     "alacak": 450000,
+     "borc": 450000
+    },
+    "program": {
+     "alacak": 450000,
+     "borc": 450000
+    }
+   },
+   "dosya": "canli",
+   "ozet": {
+    "AYNI": 5,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0
+   },
+   "program_dengeli": true,
+   "program_mutabakat": true,
+   "satirlar": [
+    {
+     "alan": "ana",
+     "anahtar": "320",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ana",
+     "anahtar": "336",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ana",
+     "anahtar": "770",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "cari",
+     "anahtar": "D1",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "cari",
+     "anahtar": "T2",
+     "sinif": "AYNI"
+    }
+   ],
+   "tur": "mizan"
+  },
+  "mz0": {
+   "brut": {
+    "kahin": {
+     "alacak": 450000,
+     "borc": 450000
+    },
+    "program": {
+     "alacak": 450000,
+     "borc": 450000
+    }
+   },
+   "dosya": "canli",
+   "ozet": {
+    "AYNI": 5,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0
+   },
+   "program_dengeli": true,
+   "program_mutabakat": true,
+   "satirlar": [
+    {
+     "alan": "ana",
+     "anahtar": "320",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ana",
+     "anahtar": "336",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ana",
+     "anahtar": "770",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "cari",
+     "anahtar": "D1",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "cari",
+     "anahtar": "T2",
+     "sinif": "AYNI"
+    }
+   ],
+   "tur": "mizan"
+  },
+  "mz1": {
+   "brut": {
+    "kahin": {
+     "alacak": 450000,
+     "borc": 450000
+    },
+    "program": {
+     "alacak": 450000,
+     "borc": 450000
+    }
+   },
+   "dosya": "canli",
+   "ozet": {
+    "AYNI": 5,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0
+   },
+   "program_dengeli": true,
+   "program_mutabakat": true,
+   "satirlar": [
+    {
+     "alan": "ana",
+     "anahtar": "320",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ana",
+     "anahtar": "336",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ana",
+     "anahtar": "770",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "cari",
+     "anahtar": "D1",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "cari",
+     "anahtar": "T2",
+     "sinif": "AYNI"
+    }
+   ],
+   "tur": "mizan"
+  }
+ },
+ "redler": [],
+ "senaryo": "gp02-b15-gider-odemesi-duzelt-sil-kilit",
+ "son": [
+  {
+   "alan": "ana",
+   "anahtar": "320",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "ana",
+   "anahtar": "336",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "ana",
+   "anahtar": "770",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "cari",
+   "anahtar": "D1",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "cari",
+   "anahtar": "T2",
+   "sinif": "AYNI"
+  }
+ ],
+ "tz": "UTC",
+ "uyarilar": [],
+ "uygulanamayan": [
+  {
+   "durum": "uygulanmadi",
+   "id": "O1",
+   "is": "Gider Ödemesi (GÖ)",
+   "neden": "program özelliği yok — Gider Ödemesi (GÖ): Gider Ödemesi işaretli ödeme",
+   "no": 2,
+   "sinif": "U",
+   "tur": "odeme"
+  },
+  {
+   "durum": "uygulanmadi",
+   "id": "O2",
+   "is": "Gider Ödemesi (GÖ)",
+   "neden": "program özelliği yok — Gider Ödemesi (GÖ): Gider Ödemesi işaretli ödeme",
+   "no": 4,
+   "sinif": "U",
+   "tur": "odeme"
+  },
+  {
+   "durum": "uygulanmadi",
+   "id": "",
+   "is": "Gider Ödemesi (GÖ)",
+   "neden": "program özelliği yok — Gider Ödemesi (GÖ): Gider Ödemesi O2 üstünde duzenle",
+   "no": 5,
+   "sinif": "U",
+   "tur": "duzenle"
+  },
+  {
+   "durum": "uygulanmadi",
+   "id": "O3",
+   "is": "Gider Ödemesi (GÖ)",
+   "neden": "program özelliği yok — Gider Ödemesi (GÖ): Gider Ödemesi işaretli ödeme",
+   "no": 6,
+   "sinif": "U",
+   "tur": "odeme"
+  },
+  {
+   "durum": "uygulanmadi",
+   "id": "",
+   "is": "Gider Ödemesi (GÖ)",
+   "neden": "program özelliği yok — Gider Ödemesi (GÖ): Gider Ödemesi O3 üstünde sil",
+   "no": 8,
+   "sinif": "U",
+   "tur": "sil"
+  },
+  {
+   "durum": "uygulanmadi",
+   "id": "",
+   "is": "Gider Ödemesi (GÖ)",
+   "neden": "program özelliği yok — Gider Ödemesi (GÖ): Gider Ödemesi O3 üstünde geri_yukle",
+   "no": 10,
+   "sinif": "U",
+   "tur": "geri_yukle"
+  },
+  {
+   "durum": "uygulanmadi",
+   "id": "",
+   "is": "Gider Ödemesi (GÖ)",
+   "neden": "program özelliği yok — Gider Ödemesi (GÖ): Gider Ödemesi O3 üstünde duzenle",
+   "no": 11,
+   "sinif": "U",
+   "tur": "duzenle"
+  },
+  {
+   "durum": "uygulanmadi",
+   "id": "",
+   "is": "Gider Ödemesi (GÖ)",
+   "neden": "program özelliği yok — Gider Ödemesi (GÖ): Gider Ödemesi O2 üstünde sil",
+   "no": 13,
+   "sinif": "U",
+   "tur": "sil"
+  },
+  {
+   "durum": "uygulanmadi",
+   "id": "",
+   "is": "Gider Ödemesi (GÖ)",
+   "neden": "program özelliği yok — Gider Ödemesi (GÖ): Gider Ödemesi O2 üstünde duzenle",
+   "no": 14,
+   "sinif": "U",
+   "tur": "duzenle"
+  },
+  {
+   "durum": "uygulanmadi",
+   "id": "O4",
+   "is": "Gider Ödemesi (GÖ)",
+   "neden": "program özelliği yok — Gider Ödemesi (GÖ): Gider Ödemesi işaretli ödeme",
+   "no": 15,
+   "sinif": "U",
+   "tur": "odeme"
+  }
+ ]
+}

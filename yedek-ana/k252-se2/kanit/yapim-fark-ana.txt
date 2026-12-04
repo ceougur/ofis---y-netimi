@@ -1,0 +1,309 @@
+ESKİ 385 kayıt · YENİ 640 kayıt
+eski paketler: {'Cari kâhini 35': 3, 'K1–K5 birleşik tur': 6, 'Kilit paketi': 12, 'eşleme': 11, 'Ç5-C': 353}
+yeni paketler: {'Cari kâhini 36': 2, 'Gider Ödemesi (GÖ)': 245, 'K1–K5 birleşik tur': 5, 'KİLİT TUR 4b-2: S-K3-1': 12, 'KİLİT TUR 4b-2: S-KLDK-2': 17, 'eşleme': 6, 'Ç5-C': 353}
+FARK: yeni 264 · kapanan 9 · değeri değişen 9 · paketi değişen 12 · sınıfı değişen 3 · aynen 351 · AYRIŞTIRILMADI (yeni listede) 0
+yeni kayıtların paketleri: {'Gider Ödemesi (GÖ)': 245, 'KİLİT TUR 4b-2: S-KLDK-2': 17, 'Cari kâhini 36': 2}
+kapananların paketleri: {'eşleme': 5, 'K1–K5 birleşik tur': 1, 'Cari kâhini 35': 3}
+yeni kayıtların senaryo önekleri: {'c14a': 3, 'c14e': 3, 'd17': 5, 'd18': 5, 'd22': 2, 'd23': 2, 'd26': 1, 'd33': 2, 'd63': 2, 'd71': 6, 'd77': 2, 'd79': 11, 'gp01': 32, 'gp02': 106, 'gp03': 82}
+
+== KAPANAN (hepsi)
+  − d69-c5c-dkm2-2-degersiz-iptal-iade | adim:b12e:neden | kâhin "S-DKM2-2" / program "okunamadı" | paket eşleme
+  − d71-c5c-mahsup-kilit-komsular | k2:kart:KIK:odenen | kâhin 30000 / program 0 | paket K1–K5 birleşik tur
+  − d72-c5c-sk63-tablodan-aktar-karti | adim:xta:atlanan | kâhin 0 / program 1 | paket Cari kâhini 35
+  − d72-c5c-sk63-tablodan-aktar-karti | adim:xta:kapsanan | kâhin 2 / program 1 | paket Cari kâhini 35
+  − d72-c5c-sk63-tablodan-aktar-karti | adim:xta:olusan | kâhin 2 / program 1 | paket Cari kâhini 35
+  − d73-c5c-m2t2-degersiz-eksi-degisiklik | adim:e2e:neden | kâhin "S-DKM2-2" / program "okunamadı" | paket eşleme
+  − d73-c5c-m2t2-degersiz-eksi-degisiklik | adim:e3s:neden | kâhin "S-DKM2-2" / program "okunamadı" | paket eşleme
+  − d73-c5c-m2t2-degersiz-eksi-degisiklik | adim:e4e:neden | kâhin "S-DKM2-2" / program "okunamadı" | paket eşleme
+  − d73-c5c-m2t2-degersiz-eksi-degisiklik | adim:e7s:neden | kâhin "S-DKM2-2" / program "okunamadı" | paket eşleme
+
+== DEĞERİ DEĞİŞEN (hepsi)
+  ~ d71-c5c-mahsup-kilit-komsular | adim:mm:neden | ÖNCE kâhin "S-KSEML-1" / program "okunamadı" → SONRA kâhin "S-KSEML-1" / program "kod:yok" | paket eşleme → eşleme
+  ~ d71-c5c-mahsup-kilit-komsular | k1:kart:KIK:toplam | ÖNCE kâhin 60000 / program 30000 → SONRA kâhin 90000 / program 30000 | paket K1–K5 birleşik tur → K1–K5 birleşik tur
+  ~ d71-c5c-mahsup-kilit-komsular | k2:kart:KIK:toplam | ÖNCE kâhin 60000 / program 30000 → SONRA kâhin 90000 / program 30000 | paket K1–K5 birleşik tur → K1–K5 birleşik tur
+  ~ d71-c5c-mahsup-kilit-komsular | k3:kart:KIK:toplam | ÖNCE kâhin 60000 / program 30000 → SONRA kâhin 90000 / program 30000 | paket K1–K5 birleşik tur → K1–K5 birleşik tur
+  ~ d74-c5c-kseml-mahsup-acik-siniri | adim:n1m:neden | ÖNCE kâhin "S-KSEML-1" / program "okunamadı" → SONRA kâhin "S-KSEML-1" / program "kod:yok" | paket eşleme → eşleme
+  ~ d74-c5c-kseml-mahsup-acik-siniri | adim:n3m:neden | ÖNCE kâhin "S-KSEML-1" / program "okunamadı" → SONRA kâhin "S-KSEML-1" / program "kod:yok" | paket eşleme → eşleme
+  ~ d74-c5c-kseml-mahsup-acik-siniri | adim:n4m1:neden | ÖNCE kâhin "S-KSEML-1" / program "okunamadı" → SONRA kâhin "S-KSEML-1" / program "kod:yok" | paket eşleme → eşleme
+  ~ d74-c5c-kseml-mahsup-acik-siniri | adim:n5m1:neden | ÖNCE kâhin "S-KSEML-1" / program "okunamadı" → SONRA kâhin "S-KSEML-1" / program "kod:yok" | paket eşleme → eşleme
+  ~ d74-c5c-kseml-mahsup-acik-siniri | adim:n7m:neden | ÖNCE kâhin "S-KSEML-1" / program "okunamadı" → SONRA kâhin "S-KSEML-1" / program "kod:yok" | paket eşleme → eşleme
+
+== PAKETİ DEĞİŞEN (değeri aynı)
+  ≠ d75-c5c-kilit-ileri-zincir | k1:fatura:MHA:acik | Kilit paketi → KİLİT TUR 4b-2: S-K3-1
+  ≠ d75-c5c-kilit-ileri-zincir | k1:fatura:MHA:gosterilen | Kilit paketi → KİLİT TUR 4b-2: S-K3-1
+  ≠ d75-c5c-kilit-ileri-zincir | k1:fatura:MHA:liste:gosterilen | Kilit paketi → KİLİT TUR 4b-2: S-K3-1
+  ≠ d75-c5c-kilit-ileri-zincir | k1:fatura:MHF3:acik | Kilit paketi → KİLİT TUR 4b-2: S-K3-1
+  ≠ d75-c5c-kilit-ileri-zincir | k1:fatura:MHF3:gosterilen | Kilit paketi → KİLİT TUR 4b-2: S-K3-1
+  ≠ d75-c5c-kilit-ileri-zincir | k1:fatura:MHF3:liste:gosterilen | Kilit paketi → KİLİT TUR 4b-2: S-K3-1
+  ≠ d75-c5c-kilit-ileri-zincir | k2:fatura:MHA:acik | Kilit paketi → KİLİT TUR 4b-2: S-K3-1
+  ≠ d75-c5c-kilit-ileri-zincir | k2:fatura:MHA:gosterilen | Kilit paketi → KİLİT TUR 4b-2: S-K3-1
+  ≠ d75-c5c-kilit-ileri-zincir | k2:fatura:MHA:liste:gosterilen | Kilit paketi → KİLİT TUR 4b-2: S-K3-1
+  ≠ d75-c5c-kilit-ileri-zincir | k2:fatura:MHF3:acik | Kilit paketi → KİLİT TUR 4b-2: S-K3-1
+  ≠ d75-c5c-kilit-ileri-zincir | k2:fatura:MHF3:gosterilen | Kilit paketi → KİLİT TUR 4b-2: S-K3-1
+  ≠ d75-c5c-kilit-ileri-zincir | k2:fatura:MHF3:liste:gosterilen | Kilit paketi → KİLİT TUR 4b-2: S-K3-1
+
+== YENİ (hepsi; paket + sınıf)
+  + c14a-c1-hareket-turleri | k1:takvim:hareket:o-ho | kâhin {"amount": 25000, "cari": "HO", "days": -10, "direction": "in", "dueDa / program {"amount": 25000, "cari": "HO", "days": -10, "direction": "in", "dueDa | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + c14a-c1-hareket-turleri | k2:takvim:hareket:o-ho | kâhin {"amount": 25000, "cari": "HO", "days": -10, "direction": "in", "dueDa / program {"amount": 25000, "cari": "HO", "days": -10, "direction": "in", "dueDa | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + c14a-c1-hareket-turleri | k3:takvim:hareket:o-ho | kâhin {"amount": 25000, "cari": "HO", "days": -10, "direction": "in", "dueDa / program {"amount": 25000, "cari": "HO", "days": -10, "direction": "in", "dueDa | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + c14e-c1-pasife-al | k1:takvim:hareket:o-p3 | kâhin {"amount": 30000, "cari": "P3", "days": -9, "direction": "in", "dueDat / program {"amount": 30000, "cari": "P3", "days": -9, "direction": "in", "dueDat | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + c14e-c1-pasife-al | k2:takvim:hareket:o-p3 | kâhin {"amount": 30000, "cari": "P3", "days": -9, "direction": "in", "dueDat / program {"amount": 30000, "cari": "P3", "days": -9, "direction": "in", "dueDat | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + c14e-c1-pasife-al | k3:takvim:hareket:o-p3 | kâhin {"amount": 30000, "cari": "P3", "days": -9, "direction": "in", "dueDat / program {"amount": 30000, "cari": "P3", "days": -9, "direction": "in", "dueDat | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + d17-c5-s93-verilen-avans | k1:takvim:hareket:o1 | kâhin {"amount": 20000, "cari": "T", "days": -5, "direction": "in", "dueDate / program {"amount": 20000, "cari": "T", "days": -5, "direction": "in", "dueDate | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + d17-c5-s93-verilen-avans | k1:takvim:hareket:oa | kâhin {"amount": 60000, "cari": "TA1", "days": -10, "direction": "in", "dueD / program {"amount": 60000, "cari": "TA1", "days": -10, "direction": "in", "dueD | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + d17-c5-s93-verilen-avans | k1:takvim:hareket:ob | kâhin {"amount": 40000, "cari": "TB", "days": 0, "direction": "in", "dueDate / program {"amount": 40000, "cari": "TB", "days": 0, "direction": "in", "dueDate | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + d17-c5-s93-verilen-avans | k1:takvim:hareket:og | kâhin {"amount": 15000, "cari": "TG", "days": -7, "direction": "in", "dueDat / program {"amount": 15000, "cari": "TG", "days": -7, "direction": "in", "dueDat | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + d17-c5-s93-verilen-avans | k1:takvim:hareket:os | kâhin {"amount": 10000, "cari": "TS", "days": -14, "direction": "in", "dueDa / program {"amount": 10000, "cari": "TS", "days": -14, "direction": "in", "dueDa | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + d18-c5-s93-avans-ertesi-gun | k1:takvim:hareket:o1 | kâhin {"amount": 20000, "cari": "T", "days": -6, "direction": "in", "dueDate / program {"amount": 20000, "cari": "T", "days": -6, "direction": "in", "dueDate | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + d18-c5-s93-avans-ertesi-gun | k1:takvim:hareket:oa | kâhin {"amount": 60000, "cari": "TA1", "days": -11, "direction": "in", "dueD / program {"amount": 60000, "cari": "TA1", "days": -11, "direction": "in", "dueD | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + d18-c5-s93-avans-ertesi-gun | k1:takvim:hareket:ob | kâhin {"amount": 40000, "cari": "TB", "days": -1, "direction": "in", "dueDat / program {"amount": 40000, "cari": "TB", "days": -1, "direction": "in", "dueDat | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + d18-c5-s93-avans-ertesi-gun | k1:takvim:hareket:og | kâhin {"amount": 15000, "cari": "TG", "days": -8, "direction": "in", "dueDat / program {"amount": 15000, "cari": "TG", "days": -8, "direction": "in", "dueDat | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + d18-c5-s93-avans-ertesi-gun | k1:takvim:hareket:os | kâhin {"amount": 10000, "cari": "TS", "days": -15, "direction": "in", "dueDa / program {"amount": 10000, "cari": "TS", "days": -15, "direction": "in", "dueDa | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + d22-c5-s96-avans-kalemi | k1:takvim:hareket:v1o | kâhin {"amount": 20000, "cari": "V1", "days": -5, "direction": "in", "dueDat / program {"amount": 20000, "cari": "V1", "days": -5, "direction": "in", "dueDat | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + d22-c5-s96-avans-kalemi | k1:takvim:hareket:v3o | kâhin {"amount": 15000, "cari": "V3", "days": -7, "direction": "in", "dueDat / program {"amount": 15000, "cari": "V3", "days": -7, "direction": "in", "dueDat | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + d23-c5-s96-avans-ertesi-gun | k1:takvim:hareket:v1o | kâhin {"amount": 20000, "cari": "V1", "days": -6, "direction": "in", "dueDat / program {"amount": 20000, "cari": "V1", "days": -6, "direction": "in", "dueDat | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + d23-c5-s96-avans-ertesi-gun | k1:takvim:hareket:v3o | kâhin {"amount": 15000, "cari": "V3", "days": -8, "direction": "in", "dueDat / program {"amount": 15000, "cari": "V3", "days": -8, "direction": "in", "dueDat | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + d26-c5-bakim5-susan | k1:takvim:hareket:s12o | kâhin {"amount": 25000, "cari": "S12", "days": -106, "direction": "in", "due / program {"amount": 25000, "cari": "S12", "days": -106, "direction": "in", "due | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + d33-c5-s102-s105-sinirlar | k1:takvim:hareket:t12bo | kâhin {"amount": 30000, "cari": "T12b", "days": -106, "direction": "in", "du / program {"amount": 30000, "cari": "T12b", "days": -106, "direction": "in", "du | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + d33-c5-s102-s105-sinirlar | k1:takvim:hareket:t12co | kâhin {"amount": 25000, "cari": "T12c", "days": -102, "direction": "in", "du / program {"amount": 25000, "cari": "T12c", "days": -102, "direction": "in", "du | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + d63-c5c-hatirlatma-kime | k1:takvim:hareket:e1 | kâhin {"amount": 100000, "cari": "E", "days": -37, "direction": "in", "dueDa / program {"amount": 100000, "cari": "E", "days": -37, "direction": "in", "dueDa | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + d63-c5c-hatirlatma-kime | k1:takvim:hareket:w3 | kâhin {"amount": 10000, "cari": "W3", "days": -37, "direction": "in", "dueDa / program {"amount": 10000, "cari": "W3", "days": -37, "direction": "in", "dueDa | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + d71-c5c-mahsup-kilit-komsular | k1:kart:KIK:taksit1:odenen | kâhin 30000 / program 0 | paket KİLİT TUR 4b-2: S-KLDK-2 | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + d71-c5c-mahsup-kilit-komsular | k1:kart:KIK:taksit2:odenen | kâhin 0 / program "okunamadı" | paket KİLİT TUR 4b-2: S-KLDK-2 | sınıf BULGU KULLANICI · SINIF DIŞI
+  + d71-c5c-mahsup-kilit-komsular | k1:kart:KIK:taksit3:odenen | kâhin 0 / program "okunamadı" | paket KİLİT TUR 4b-2: S-KLDK-2 | sınıf BULGU KULLANICI · SINIF DIŞI
+  + d71-c5c-mahsup-kilit-komsular | k3:kart:KIK:taksit1:odenen | kâhin 30000 / program 0 | paket KİLİT TUR 4b-2: S-KLDK-2 | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + d71-c5c-mahsup-kilit-komsular | k3:kart:KIK:taksit2:odenen | kâhin 0 / program "okunamadı" | paket KİLİT TUR 4b-2: S-KLDK-2 | sınıf BULGU KULLANICI · SINIF DIŞI
+  + d71-c5c-mahsup-kilit-komsular | k3:kart:KIK:taksit3:odenen | kâhin 0 / program "okunamadı" | paket KİLİT TUR 4b-2: S-KLDK-2 | sınıf BULGU KULLANICI · SINIF DIŞI
+  + d77-c5c-pos-iadesi-sus | k1:projeksiyon:cari | kâhin 0 / program 1 | paket Cari kâhini 36 | sınıf BULGU BAŞ MİMAR · SINIF DIŞI
+  + d77-c5c-pos-iadesi-sus | k1:takvim:cariKalemSayisi | kâhin 0 / program 1 | paket Cari kâhini 36 | sınıf BULGU BAŞ MİMAR · SINIF DIŞI
+  + d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade | k1:cari:S:gecikmis | kâhin 0 / program 30000 | paket KİLİT TUR 4b-2: S-KLDK-2 | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade | k1:fatura:SKF2:acik | kâhin 0 / program 30000 | paket KİLİT TUR 4b-2: S-KLDK-2 | sınıf İNCELE AJAN · 2.5.0 kararıyla değişen
+  + d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade | k1:fatura:SKF2:gosterilen | kâhin 0 / program 30000 | paket KİLİT TUR 4b-2: S-KLDK-2 | sınıf İNCELE AJAN · 2.5.0 kararıyla değişen
+  + d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade | k1:fatura:SKF2:liste:gosterilen | kâhin 0 / program 30000 | paket KİLİT TUR 4b-2: S-KLDK-2 | sınıf İNCELE AJAN · 2.5.0 kararıyla değişen
+  + d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade | k1:fatura:SKF:acik | kâhin 60000 / program 30000 | paket KİLİT TUR 4b-2: S-KLDK-2 | sınıf İNCELE AJAN · 2.5.0 kararıyla değişen
+  + d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade | k1:fatura:SKF:kartta | kâhin 60000 / program 30000 | paket KİLİT TUR 4b-2: S-KLDK-2 | sınıf BULGU BAŞ MİMAR · 2.5.0 kararıyla değişen
+  + d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade | k1:kart:KS:kalan | kâhin 60000 / program 30000 | paket KİLİT TUR 4b-2: S-KLDK-2 | sınıf İNCELE YAYGIN · SINIF DIŞI
+  + d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade | k1:kart:KS:odenen | kâhin 0 / program 30000 | paket KİLİT TUR 4b-2: S-KLDK-2 | sınıf İNCELE YAYGIN · SINIF DIŞI
+  + d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade | k1:kart:KS:taksit1:odenen | kâhin 0 / program 20000 | paket KİLİT TUR 4b-2: S-KLDK-2 | sınıf İNCELE YAYGIN · SINIF DIŞI
+  + d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade | k1:kart:KS:taksit2:odenen | kâhin 0 / program 10000 | paket KİLİT TUR 4b-2: S-KLDK-2 | sınıf İNCELE YAYGIN · SINIF DIŞI
+  + d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade | k1:takvim:fatura:SKF2 | kâhin "yok" / program {"amount": 30000, "direction": "in"} | paket KİLİT TUR 4b-2: S-KLDK-2 | sınıf İNCELE YAYGIN · 2.5.0 kararıyla değişen
+  + gp01-c5c-gider-odemesi-temel | adim:bo:durum | kâhin "ok" / program "program özelliği yok — Gider Ödemesi (GÖ)" | paket Gider Ödemesi (GÖ) | sınıf BULGU PLAN · SINIF DIŞI
+  + gp01-c5c-gider-odemesi-temel | adim:dm:durum | kâhin "ret" / program "program özelliği yok — Gider Ödemesi (GÖ)" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · SINIF DIŞI
+  + gp01-c5c-gider-odemesi-temel | adim:dm:neden | kâhin "S-PG-1" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · SINIF DIŞI
+  + gp01-c5c-gider-odemesi-temel | adim:eo:durum | kâhin "ok" / program "program özelliği yok — Gider Ödemesi (GÖ)" | paket Gider Ödemesi (GÖ) | sınıf BULGU PLAN · SINIF DIŞI
+  + gp01-c5c-gider-odemesi-temel | adim:go:durum | kâhin "ok" / program "program özelliği yok — Gider Ödemesi (GÖ)" | paket Gider Ödemesi (GÖ) | sınıf BULGU PLAN · SINIF DIŞI
+  + gp01-c5c-gider-odemesi-temel | adim:mo:durum | kâhin "ret" / program "program özelliği yok — Gider Ödemesi (GÖ)" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · SINIF DIŞI
+  + gp01-c5c-gider-odemesi-temel | adim:mo:neden | kâhin "G9" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · SINIF DIŞI
+  + gp01-c5c-gider-odemesi-temel | adim:po:durum | kâhin "ok" / program "program özelliği yok — Gider Ödemesi (GÖ)" | paket Gider Ödemesi (GÖ) | sınıf BULGU PLAN · SINIF DIŞI
+  + gp01-c5c-gider-odemesi-temel | adim:to:durum | kâhin "ret" / program "program özelliği yok — Gider Ödemesi (GÖ)" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · SINIF DIŞI
+  + gp01-c5c-gider-odemesi-temel | adim:to:neden | kâhin "G9" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · SINIF DIŞI
+  + gp01-c5c-gider-odemesi-temel | k1:cari:P:bakiye | kâhin 0 / program -300000 | paket Gider Ödemesi (GÖ) | sınıf BULGU PLAN · 2.5.0 kararıyla değişen
+  + gp01-c5c-gider-odemesi-temel | k1:hareket:pa:kalan | kâhin 0 / program 300000 | paket Gider Ödemesi (GÖ) | sınıf BULGU BAŞ MİMAR · 2.5.0 kararıyla değişen
+  + gp01-c5c-gider-odemesi-temel | k1:kasa | kâhin -3000000 / program 0 | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · SINIF DIŞI
+  + gp01-c5c-gider-odemesi-temel | k1:kasaRapor:cikis | kâhin 3000000 / program 0 | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · SINIF DIŞI
+  + gp01-c5c-gider-odemesi-temel | k1:projeksiyon:cari | kâhin 1 / program 2 | paket Gider Ödemesi (GÖ) | sınıf İNCELE YAYGIN · 2.5.0 kararıyla değişen
+  + gp01-c5c-gider-odemesi-temel | k1:projeksiyon:cariToplam:P | kâhin 0 / program -300000 | paket Gider Ödemesi (GÖ) | sınıf İNCELE YAYGIN · 2.5.0 kararıyla değişen
+  + gp01-c5c-gider-odemesi-temel | k1:projeksiyon:hareket:bo | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp01-c5c-gider-odemesi-temel | k1:projeksiyon:hareket:eo | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp01-c5c-gider-odemesi-temel | k1:projeksiyon:hareket:go | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp01-c5c-gider-odemesi-temel | k1:projeksiyon:hareket:pa | kâhin "yok" / program {"amount": 300000, "date": "2026-10-01", "direction": "out"} | paket Gider Ödemesi (GÖ) | sınıf BULGU BAŞ MİMAR · SINIF DIŞI
+  + gp01-c5c-gider-odemesi-temel | k1:projeksiyon:hareket:po | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp01-c5c-gider-odemesi-temel | k1:takvim:cariKalemSayisi | kâhin 1 / program 2 | paket Gider Ödemesi (GÖ) | sınıf BULGU BAŞ MİMAR · 2.5.0 kararıyla değişen
+  + gp01-c5c-gider-odemesi-temel | k1:takvim:hareket:bo | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp01-c5c-gider-odemesi-temel | k1:takvim:hareket:eo | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp01-c5c-gider-odemesi-temel | k1:takvim:hareket:go | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp01-c5c-gider-odemesi-temel | k1:takvim:hareket:pa | kâhin "yok" / program {"amount": 300000, "cari": "P", "days": -62, "direction": "out", "dueD | paket Gider Ödemesi (GÖ) | sınıf BULGU BAŞ MİMAR · SINIF DIŞI
+  + gp01-c5c-gider-odemesi-temel | k1:takvim:hareket:po | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp01-c5c-gider-odemesi-temel | k1:vadeTakip:hareket:bo | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp01-c5c-gider-odemesi-temel | k1:vadeTakip:hareket:eo | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp01-c5c-gider-odemesi-temel | k1:vadeTakip:hareket:go | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp01-c5c-gider-odemesi-temel | k1:vadeTakip:hareket:pa | kâhin "yok" / program {"amount": 300000, "date": "2026-10-01", "direction": "out"} | paket Gider Ödemesi (GÖ) | sınıf BULGU BAŞ MİMAR · SINIF DIŞI
+  + gp01-c5c-gider-odemesi-temel | k1:vadeTakip:hareket:po | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | adim:ct:durum | kâhin "ok" / program "program özelliği yok — Gider Ödemesi (GÖ)" | paket Gider Ödemesi (GÖ) | sınıf BULGU PLAN · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | adim:ctd:durum | kâhin "ok" / program "program özelliği yok — Gider Ödemesi (GÖ)" | paket Gider Ödemesi (GÖ) | sınıf BULGU PLAN · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | adim:dt2:durum | kâhin "ret" / program "program özelliği yok — Gider Ödemesi (GÖ)" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | adim:dt2:neden | kâhin "G11" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | adim:dt:durum | kâhin "ok" / program "program özelliği yok — Gider Ödemesi (GÖ)" | paket Gider Ödemesi (GÖ) | sınıf BULGU PLAN · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | adim:dtd:durum | kâhin "ok" / program "program özelliği yok — Gider Ödemesi (GÖ)" | paket Gider Ödemesi (GÖ) | sınıf BULGU PLAN · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | adim:g5a:durum | kâhin "ret" / program "program özelliği yok — Gider Ödemesi (GÖ)" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | adim:g5a:neden | kâhin "G5" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | adim:g5b:durum | kâhin "ret" / program "program özelliği yok — Gider Ödemesi (GÖ)" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | adim:g5b:neden | kâhin "G5" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | adim:ik:durum | kâhin "ok" / program "program özelliği yok — Gider Ödemesi (GÖ)" | paket Gider Ödemesi (GÖ) | sınıf BULGU PLAN · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | adim:ikd:durum | kâhin "ok" / program "program özelliği yok — Gider Ödemesi (GÖ)" | paket Gider Ödemesi (GÖ) | sınıf BULGU PLAN · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | adim:kk:durum | kâhin "ok" / program "program özelliği yok — Gider Ödemesi (GÖ)" | paket Gider Ödemesi (GÖ) | sınıf BULGU PLAN · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | adim:kkd:durum | kâhin "ret" / program "program özelliği yok — Gider Ödemesi (GÖ)" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | adim:kkd:neden | kâhin "G11" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | adim:kks:durum | kâhin "ret" / program "program özelliği yok — Gider Ödemesi (GÖ)" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | adim:kks:neden | kâhin "G11" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | adim:kky:durum | kâhin "ret" / program "program özelliği yok — Gider Ödemesi (GÖ)" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | adim:kky:neden | kâhin "G11" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | adim:pd:durum | kâhin "ok" / program "program özelliği yok — Gider Ödemesi (GÖ)" | paket Gider Ödemesi (GÖ) | sınıf BULGU PLAN · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | adim:pdd:durum | kâhin "ok" / program "program özelliği yok — Gider Ödemesi (GÖ)" | paket Gider Ödemesi (GÖ) | sınıf BULGU PLAN · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | adim:s2g:durum | kâhin "ret" / program "program özelliği yok — Gider Ödemesi (GÖ)" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | adim:s2g:neden | kâhin "G11" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | adim:s2o:durum | kâhin "ok" / program "program özelliği yok — Gider Ödemesi (GÖ)" | paket Gider Ödemesi (GÖ) | sınıf BULGU PLAN · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | adim:s2sil:durum | kâhin "ok" / program "program özelliği yok — Gider Ödemesi (GÖ)" | paket Gider Ödemesi (GÖ) | sınıf BULGU PLAN · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | adim:sgy:durum | kâhin "ok" / program "program özelliği yok — Gider Ödemesi (GÖ)" | paket Gider Ödemesi (GÖ) | sınıf BULGU PLAN · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | adim:ss:durum | kâhin "ok" / program "program özelliği yok — Gider Ödemesi (GÖ)" | paket Gider Ödemesi (GÖ) | sınıf BULGU PLAN · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | adim:ssil:durum | kâhin "ok" / program "program özelliği yok — Gider Ödemesi (GÖ)" | paket Gider Ödemesi (GÖ) | sınıf BULGU PLAN · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k1:cari:D:bakiye | kâhin 0 / program -300000 | paket Gider Ödemesi (GÖ) | sınıf BULGU PLAN · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k1:cari:I:bakiye | kâhin 900000 / program 0 | paket Gider Ödemesi (GÖ) | sınıf BULGU PLAN · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k1:cari:I:gecikmis | kâhin 900000 / program 0 | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k1:cari:P2:bakiye | kâhin 0 / program -300000 | paket Gider Ödemesi (GÖ) | sınıf BULGU PLAN · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k1:hareket:da:kalan | kâhin 0 / program 300000 | paket Gider Ödemesi (GÖ) | sınıf BULGU BAŞ MİMAR · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k1:hareket:p2a:kalan | kâhin 0 / program 300000 | paket Gider Ödemesi (GÖ) | sınıf BULGU BAŞ MİMAR · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k1:kasa | kâhin -4900000 / program 0 | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k1:kasaRapor:cikis | kâhin 4900000 / program 0 | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k1:projeksiyon:cari | kâhin 1 / program 2 | paket Gider Ödemesi (GÖ) | sınıf İNCELE YAYGIN · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k1:projeksiyon:cariToplam:D | kâhin 0 / program -300000 | paket Gider Ödemesi (GÖ) | sınıf İNCELE YAYGIN · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k1:projeksiyon:cariToplam:P2 | kâhin 0 / program -300000 | paket Gider Ödemesi (GÖ) | sınıf İNCELE YAYGIN · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k1:projeksiyon:hareket:ct | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k1:projeksiyon:hareket:da | kâhin "yok" / program {"amount": 300000, "date": "2026-10-01", "direction": "out"} | paket Gider Ödemesi (GÖ) | sınıf BULGU BAŞ MİMAR · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k1:projeksiyon:hareket:dt | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k1:projeksiyon:hareket:ik | kâhin {"amount": 900000, "date": "2026-10-16", "direction": "in"} / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf İNCELE YAYGIN · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k1:projeksiyon:hareket:kk | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k1:projeksiyon:hareket:p2a | kâhin "yok" / program {"amount": 300000, "date": "2026-10-01", "direction": "out"} | paket Gider Ödemesi (GÖ) | sınıf BULGU BAŞ MİMAR · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k1:projeksiyon:hareket:pd | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k1:projeksiyon:hareket:s2o | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k1:projeksiyon:hareket:ss | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k1:takvim:cariKalemSayisi | kâhin 1 / program 2 | paket Gider Ödemesi (GÖ) | sınıf BULGU BAŞ MİMAR · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k1:takvim:hareket:ct | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k1:takvim:hareket:da | kâhin "yok" / program {"amount": 300000, "cari": "D", "days": -62, "direction": "out", "dueD | paket Gider Ödemesi (GÖ) | sınıf BULGU BAŞ MİMAR · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k1:takvim:hareket:dt | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k1:takvim:hareket:ik | kâhin {"amount": 900000, "cari": "I", "days": -47, "direction": "in", "dueDa / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k1:takvim:hareket:kk | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k1:takvim:hareket:p2a | kâhin "yok" / program {"amount": 300000, "cari": "P2", "days": -62, "direction": "out", "due | paket Gider Ödemesi (GÖ) | sınıf BULGU BAŞ MİMAR · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k1:takvim:hareket:pd | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k1:takvim:hareket:s2o | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k1:takvim:hareket:ss | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k1:vadeTakip:hareket:ct | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k1:vadeTakip:hareket:da | kâhin "yok" / program {"amount": 300000, "date": "2026-10-01", "direction": "out"} | paket Gider Ödemesi (GÖ) | sınıf BULGU BAŞ MİMAR · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k1:vadeTakip:hareket:dt | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k1:vadeTakip:hareket:ik | kâhin {"amount": 900000, "date": "2026-10-16", "direction": "in"} / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k1:vadeTakip:hareket:kk | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k1:vadeTakip:hareket:p2a | kâhin "yok" / program {"amount": 300000, "date": "2026-10-01", "direction": "out"} | paket Gider Ödemesi (GÖ) | sınıf BULGU BAŞ MİMAR · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k1:vadeTakip:hareket:pd | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k1:vadeTakip:hareket:s2o | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k1:vadeTakip:hareket:ss | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k2:cari:D:bakiye | kâhin 0 / program -300000 | paket Gider Ödemesi (GÖ) | sınıf BULGU PLAN · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k2:cari:I:bakiye | kâhin 900000 / program 0 | paket Gider Ödemesi (GÖ) | sınıf BULGU PLAN · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k2:cari:I:gecikmis | kâhin 900000 / program 0 | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k2:cari:P2:bakiye | kâhin 0 / program -300000 | paket Gider Ödemesi (GÖ) | sınıf BULGU PLAN · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k2:hareket:da:kalan | kâhin 0 / program 300000 | paket Gider Ödemesi (GÖ) | sınıf BULGU BAŞ MİMAR · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k2:hareket:p2a:kalan | kâhin 0 / program 300000 | paket Gider Ödemesi (GÖ) | sınıf BULGU BAŞ MİMAR · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k2:kasa | kâhin -5800000 / program 0 | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k2:kasaRapor:cikis | kâhin 5800000 / program 0 | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k2:projeksiyon:cari | kâhin 1 / program 2 | paket Gider Ödemesi (GÖ) | sınıf İNCELE YAYGIN · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k2:projeksiyon:cariToplam:D | kâhin 0 / program -300000 | paket Gider Ödemesi (GÖ) | sınıf İNCELE YAYGIN · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k2:projeksiyon:cariToplam:P2 | kâhin 0 / program -300000 | paket Gider Ödemesi (GÖ) | sınıf İNCELE YAYGIN · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k2:projeksiyon:hareket:ct | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k2:projeksiyon:hareket:da | kâhin "yok" / program {"amount": 300000, "date": "2026-10-01", "direction": "out"} | paket Gider Ödemesi (GÖ) | sınıf BULGU BAŞ MİMAR · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k2:projeksiyon:hareket:dt | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k2:projeksiyon:hareket:ik | kâhin {"amount": 900000, "date": "2026-10-16", "direction": "in"} / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf İNCELE YAYGIN · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k2:projeksiyon:hareket:kk | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k2:projeksiyon:hareket:p2a | kâhin "yok" / program {"amount": 300000, "date": "2026-10-01", "direction": "out"} | paket Gider Ödemesi (GÖ) | sınıf BULGU BAŞ MİMAR · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k2:projeksiyon:hareket:pd | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k2:projeksiyon:hareket:s2o | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k2:projeksiyon:hareket:ss | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k2:takvim:cariKalemSayisi | kâhin 1 / program 2 | paket Gider Ödemesi (GÖ) | sınıf BULGU BAŞ MİMAR · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k2:takvim:hareket:ct | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k2:takvim:hareket:da | kâhin "yok" / program {"amount": 300000, "cari": "D", "days": -62, "direction": "out", "dueD | paket Gider Ödemesi (GÖ) | sınıf BULGU BAŞ MİMAR · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k2:takvim:hareket:dt | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k2:takvim:hareket:ik | kâhin {"amount": 900000, "cari": "I", "days": -47, "direction": "in", "dueDa / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k2:takvim:hareket:kk | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k2:takvim:hareket:p2a | kâhin "yok" / program {"amount": 300000, "cari": "P2", "days": -62, "direction": "out", "due | paket Gider Ödemesi (GÖ) | sınıf BULGU BAŞ MİMAR · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k2:takvim:hareket:pd | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k2:takvim:hareket:s2o | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k2:takvim:hareket:ss | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k2:vadeTakip:hareket:ct | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k2:vadeTakip:hareket:da | kâhin "yok" / program {"amount": 300000, "date": "2026-10-01", "direction": "out"} | paket Gider Ödemesi (GÖ) | sınıf BULGU BAŞ MİMAR · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k2:vadeTakip:hareket:dt | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k2:vadeTakip:hareket:ik | kâhin {"amount": 900000, "date": "2026-10-16", "direction": "in"} / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k2:vadeTakip:hareket:kk | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k2:vadeTakip:hareket:p2a | kâhin "yok" / program {"amount": 300000, "date": "2026-10-01", "direction": "out"} | paket Gider Ödemesi (GÖ) | sınıf BULGU BAŞ MİMAR · SINIF DIŞI
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k2:vadeTakip:hareket:pd | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k2:vadeTakip:hareket:s2o | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp02-c5c-gider-odemesi-duzelt-sil-kilit | k2:vadeTakip:hareket:ss | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | adim:ky1:durum | kâhin "ok" / program "program özelliği yok — Gider Ödemesi (GÖ)" | paket Gider Ödemesi (GÖ) | sınıf BULGU PLAN · SINIF DIŞI
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | adim:ky1:yazilamayan:l1o | kâhin "kilit" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · SINIF DIŞI
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | adim:ky1:yazilan | kâhin [] / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · SINIF DIŞI
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | adim:ky2:durum | kâhin "ok" / program "program özelliği yok — Gider Ödemesi (GÖ)" | paket Gider Ödemesi (GÖ) | sınıf BULGU PLAN · SINIF DIŞI
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | adim:ky2:yazilamayan:l1o | kâhin "kilit" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · SINIF DIŞI
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | adim:ky2:yazilan | kâhin ["a1o", "a2o", "a3o"] / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · SINIF DIŞI
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | adim:ky3:durum | kâhin "ok" / program "program özelliği yok — Gider Ödemesi (GÖ)" | paket Gider Ödemesi (GÖ) | sınıf BULGU PLAN · SINIF DIŞI
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | adim:ky3:yazilan | kâhin ["l1o"] / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · SINIF DIŞI
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | adim:xo:durum | kâhin "ok" / program "program özelliği yok — Gider Ödemesi (GÖ)" | paket Gider Ödemesi (GÖ) | sınıf BULGU PLAN · SINIF DIŞI
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k0:cari:X1:bakiye | kâhin 0 / program -300000 | paket Gider Ödemesi (GÖ) | sınıf BULGU PLAN · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k0:hareket:xa:kalan | kâhin 0 / program 300000 | paket Gider Ödemesi (GÖ) | sınıf BULGU BAŞ MİMAR · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k0:kasa | kâhin -4150000 / program -2950000 | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · SINIF DIŞI
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k0:kasaRapor:cikis | kâhin 4150000 / program 2950000 | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · SINIF DIŞI
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k0:projeksiyon:cari | kâhin 5 / program 6 | paket Gider Ödemesi (GÖ) | sınıf İNCELE YAYGIN · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k0:projeksiyon:cariToplam:X1 | kâhin 0 / program -300000 | paket Gider Ödemesi (GÖ) | sınıf İNCELE YAYGIN · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k0:projeksiyon:hareket:xa | kâhin "yok" / program {"amount": 300000, "date": "2026-10-01", "direction": "out"} | paket Gider Ödemesi (GÖ) | sınıf BULGU BAŞ MİMAR · SINIF DIŞI
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k0:projeksiyon:hareket:xo | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k0:takvim:cariKalemSayisi | kâhin 5 / program 6 | paket Gider Ödemesi (GÖ) | sınıf BULGU BAŞ MİMAR · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k0:takvim:hareket:a1o | kâhin {"amount": 900000, "cari": "A1", "days": -22, "direction": "in", "dueD / program {"amount": 900000, "cari": "A1", "days": -22, "direction": "in", "dueD | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k0:takvim:hareket:a2o | kâhin {"amount": 500000, "cari": "A2", "days": -22, "direction": "in", "dueD / program {"amount": 500000, "cari": "A2", "days": -22, "direction": "in", "dueD | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k0:takvim:hareket:a3o | kâhin {"amount": 200000, "cari": "A3", "days": -27, "direction": "in", "dueD / program {"amount": 200000, "cari": "A3", "days": -27, "direction": "in", "dueD | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k0:takvim:hareket:l1o | kâhin {"amount": 900000, "cari": "L1", "days": -47, "direction": "in", "dueD / program {"amount": 900000, "cari": "L1", "days": -47, "direction": "in", "dueD | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k0:takvim:hareket:xa | kâhin "yok" / program {"amount": 300000, "cari": "X1", "days": -62, "direction": "out", "due | paket Gider Ödemesi (GÖ) | sınıf BULGU BAŞ MİMAR · SINIF DIŞI
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k0:takvim:hareket:xo | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k0:vadeTakip:hareket:xa | kâhin "yok" / program {"amount": 300000, "date": "2026-10-01", "direction": "out"} | paket Gider Ödemesi (GÖ) | sınıf BULGU BAŞ MİMAR · SINIF DIŞI
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k0:vadeTakip:hareket:xo | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k1:cari:A1:bakiye | kâhin 0 / program 900000 | paket Gider Ödemesi (GÖ) | sınıf BULGU PLAN · SINIF DIŞI
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k1:cari:A1:gecikmis | kâhin 0 / program 900000 | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k1:cari:A2:bakiye | kâhin 0 / program 500000 | paket Gider Ödemesi (GÖ) | sınıf BULGU PLAN · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k1:cari:A2:gecikmis | kâhin 0 / program 500000 | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k1:cari:A3:bakiye | kâhin 0 / program 200000 | paket Gider Ödemesi (GÖ) | sınıf BULGU PLAN · SINIF DIŞI
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k1:cari:A3:gecikmis | kâhin 0 / program 200000 | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k1:cari:X1:bakiye | kâhin 0 / program -300000 | paket Gider Ödemesi (GÖ) | sınıf BULGU PLAN · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k1:hareket:xa:kalan | kâhin 0 / program 300000 | paket Gider Ödemesi (GÖ) | sınıf BULGU BAŞ MİMAR · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k1:kasa | kâhin -4150000 / program -2950000 | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · SINIF DIŞI
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k1:kasaRapor:cikis | kâhin 4150000 / program 2950000 | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · SINIF DIŞI
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k1:projeksiyon:cari | kâhin 2 / program 6 | paket Gider Ödemesi (GÖ) | sınıf İNCELE YAYGIN · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k1:projeksiyon:cariToplam:A1 | kâhin 0 / program 900000 | paket Gider Ödemesi (GÖ) | sınıf İNCELE YAYGIN · SINIF DIŞI
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k1:projeksiyon:cariToplam:A3 | kâhin 0 / program 200000 | paket Gider Ödemesi (GÖ) | sınıf İNCELE YAYGIN · SINIF DIŞI
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k1:projeksiyon:cariToplam:X1 | kâhin 0 / program -300000 | paket Gider Ödemesi (GÖ) | sınıf İNCELE YAYGIN · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k1:projeksiyon:hareket:a1o | kâhin "yok" / program {"amount": 900000, "date": "2026-11-10", "direction": "in"} | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k1:projeksiyon:hareket:a2o | kâhin "yok" / program {"amount": 500000, "date": "2026-11-10", "direction": "in"} | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k1:projeksiyon:hareket:a3o | kâhin "yok" / program {"amount": 200000, "date": "2026-11-05", "direction": "in"} | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k1:projeksiyon:hareket:xa | kâhin "yok" / program {"amount": 300000, "date": "2026-10-01", "direction": "out"} | paket Gider Ödemesi (GÖ) | sınıf BULGU BAŞ MİMAR · SINIF DIŞI
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k1:projeksiyon:hareket:xo | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k1:takvim:cariKalemSayisi | kâhin 2 / program 6 | paket Gider Ödemesi (GÖ) | sınıf BULGU BAŞ MİMAR · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k1:takvim:hareket:a1o | kâhin "yok" / program {"amount": 900000, "cari": "A1", "days": -22, "direction": "in", "dueD | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k1:takvim:hareket:a2o | kâhin "yok" / program {"amount": 500000, "cari": "A2", "days": -22, "direction": "in", "dueD | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k1:takvim:hareket:a3o | kâhin "yok" / program {"amount": 200000, "cari": "A3", "days": -27, "direction": "in", "dueD | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k1:takvim:hareket:l1o | kâhin {"amount": 900000, "cari": "L1", "days": -47, "direction": "in", "dueD / program {"amount": 900000, "cari": "L1", "days": -47, "direction": "in", "dueD | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k1:takvim:hareket:xa | kâhin "yok" / program {"amount": 300000, "cari": "X1", "days": -62, "direction": "out", "due | paket Gider Ödemesi (GÖ) | sınıf BULGU BAŞ MİMAR · SINIF DIŞI
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k1:takvim:hareket:xo | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k1:vadeTakip:hareket:a1o | kâhin "yok" / program {"amount": 900000, "date": "2026-11-10", "direction": "in"} | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k1:vadeTakip:hareket:a2o | kâhin "yok" / program {"amount": 500000, "date": "2026-11-10", "direction": "in"} | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k1:vadeTakip:hareket:a3o | kâhin "yok" / program {"amount": 200000, "date": "2026-11-05", "direction": "in"} | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k1:vadeTakip:hareket:xa | kâhin "yok" / program {"amount": 300000, "date": "2026-10-01", "direction": "out"} | paket Gider Ödemesi (GÖ) | sınıf BULGU BAŞ MİMAR · SINIF DIŞI
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k1:vadeTakip:hareket:xo | kâhin "yok" / program "okunamadı" | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k2:cari:A1:bakiye | kâhin 0 / program 900000 | paket Gider Ödemesi (GÖ) | sınıf BULGU PLAN · SINIF DIŞI
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k2:cari:A1:gecikmis | kâhin 0 / program 900000 | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k2:cari:A2:bakiye | kâhin 0 / program 500000 | paket Gider Ödemesi (GÖ) | sınıf BULGU PLAN · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k2:cari:A2:gecikmis | kâhin 0 / program 500000 | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k2:cari:A3:bakiye | kâhin 0 / program 200000 | paket Gider Ödemesi (GÖ) | sınıf BULGU PLAN · SINIF DIŞI
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k2:cari:A3:gecikmis | kâhin 0 / program 200000 | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k2:cari:L1:bakiye | kâhin 0 / program 900000 | paket Gider Ödemesi (GÖ) | sınıf BULGU PLAN · SINIF DIŞI
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k2:cari:L1:gecikmis | kâhin 0 / program 900000 | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k2:kasa | kâhin -4150000 / program -2950000 | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · SINIF DIŞI
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k2:kasaRapor:cikis | kâhin 4150000 / program 2950000 | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · SINIF DIŞI
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k2:projeksiyon:cariToplam:A1 | kâhin 0 / program 900000 | paket Gider Ödemesi (GÖ) | sınıf İNCELE YAYGIN · SINIF DIŞI
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k2:projeksiyon:cariToplam:A3 | kâhin 0 / program 200000 | paket Gider Ödemesi (GÖ) | sınıf İNCELE YAYGIN · SINIF DIŞI
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k2:projeksiyon:cariToplam:L1 | kâhin 0 / program 900000 | paket Gider Ödemesi (GÖ) | sınıf İNCELE YAYGIN · SINIF DIŞI
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k2:projeksiyon:hareket:a1o | kâhin "yok" / program {"amount": 900000, "date": "2026-11-10", "direction": "in"} | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k2:projeksiyon:hareket:a2o | kâhin "yok" / program {"amount": 500000, "date": "2026-11-10", "direction": "in"} | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k2:projeksiyon:hareket:a3o | kâhin "yok" / program {"amount": 200000, "date": "2026-11-05", "direction": "in"} | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k2:projeksiyon:hareket:l1o | kâhin "yok" / program {"amount": 900000, "date": "2026-10-16", "direction": "in"} | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k2:takvim:hareket:a1o | kâhin "yok" / program {"amount": 900000, "cari": "A1", "days": -22, "direction": "in", "dueD | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k2:takvim:hareket:a2o | kâhin "yok" / program {"amount": 500000, "cari": "A2", "days": -22, "direction": "in", "dueD | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k2:takvim:hareket:a3o | kâhin "yok" / program {"amount": 200000, "cari": "A3", "days": -27, "direction": "in", "dueD | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k2:takvim:hareket:l1o | kâhin "yok" / program {"amount": 900000, "cari": "L1", "days": -47, "direction": "in", "dueD | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k2:vadeTakip:hareket:a1o | kâhin "yok" / program {"amount": 900000, "date": "2026-11-10", "direction": "in"} | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k2:vadeTakip:hareket:a2o | kâhin "yok" / program {"amount": 500000, "date": "2026-11-10", "direction": "in"} | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k2:vadeTakip:hareket:a3o | kâhin "yok" / program {"amount": 200000, "date": "2026-11-05", "direction": "in"} | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
+  + gp03-c5c-gider-odemesi-karsiligini-yaz | k2:vadeTakip:hareket:l1o | kâhin "yok" / program {"amount": 900000, "date": "2026-10-16", "direction": "in"} | paket Gider Ödemesi (GÖ) | sınıf BULGU KULLANICI · 2.5.0 kararıyla değişen
