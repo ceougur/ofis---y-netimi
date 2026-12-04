@@ -121,6 +121,42 @@ export function kdvMahsupsuzIletisi(rows = []) {
   });
 }
 
+/**
+ * 2.5.2 D4a TUR 10 — İş 4 (S-D4A8-2 = B): devredilen yıldan ÖNCEKİ yılların KDV mahsubu yapılmamış ayları — UYARI (devri durdurmaz). Ne oldu: hangi yıllar, yıl başına ay sayısı ve Hesaplanan /
+ * İndirilecek KDV toplamı (uzun listede ilk üç ay + "ve N ay daha", tam liste Devir Raporu'nun ayrıntısında); ne olur: bakiyeler bugünkü gibi dönemleriyle açılışla devreder, yeni yılın KDV
+ * Özeti'nde 'Önceki Dönemden Devreden' devirsiz dosyadakinden farklı görünebilir (BİLİNEN FARK — kullanıcı kabul etti).
+ */
+export function oncekiYilKdvIletisi(rows = []) {
+  const list = [...rows].sort((a, b) => (a.ay < b.ay ? -1 : a.ay > b.ay ? 1 : 0));
+  const years = new Map();
+  for (const row of list) {
+    const y = String(row.ay).slice(0, 4);
+    const sum = years.get(y) || { ay: 0, out: 0, input: 0 };
+    sum.ay += 1;
+    sum.out += row.hesaplananMinor || 0;
+    sum.input += row.indirilecekMinor || 0;
+    years.set(y, sum);
+  }
+  const yearLine = ([y, sum]) => `${y}: ${sum.ay} ay (Hesaplanan KDV ${tlText(sum.out)}, İndirilecek KDV ${tlText(sum.input)})`;
+  const line = row => `${monthText(row.ay)} (Hesaplanan KDV ${tlText(row.hesaplananMinor)}, İndirilecek KDV ${tlText(row.indirilecekMinor)})`;
+  const long = list.length > KDV_AY_KISA;
+  const yearList = listText([...years.keys()]);
+  return devirIletisi({
+    kod: "onceki-yil-kdv-mahsubu",
+    seviye: "uyarir",
+    baslik: "Önceki Yıl KDV Mahsubu Yapılmamış",
+    neOldu: `${yearList} ${years.size > 1 ? "yıllarında" : "yılında"} KDV mahsubu yapılmamış ${list.length} ay var — ${[...years].map(yearLine).join("; ")}. Aylar: ${long ? `${list.slice(0, KDV_AY_KISA).map(line).join("; ")}; ve ${list.length - KDV_AY_KISA} ay daha (tam liste Devir Raporu'nun ayrıntısında)` : list.map(line).join("; ")}`,
+    neden: "Önceki yılların mahsupsuz ayları devri durdurmaz: 191 / 391 / 190 / 360 bakiyeleri bugünkü gibi dönemleriyle birlikte açılış olarak yeni yıla devreder; yeni yılın KDV Özeti'nde 'Önceki Dönemden Devreden' satırı devir yapılmamış dosyadakinden farklı görünebilir (hesap bakiyeleri aynıdır)",
+    neYapmali: [
+      "Bu ayların vergisi program dışında ödendiyse bir şey yapmanız gerekmez; devir sürer",
+      `Mahsup etmek isterseniz devirden önce ${DEVIR_TARGETS.kdvMahsup.ekran} ile en eski aydan başlayarak sırayla mahsup edin`,
+    ],
+    nereye: DEVIR_TARGETS.kdvMahsup,
+    ayrinti: list,
+    ...(long ? { tamListe: `${list.map(line).join("; ")}.` } : {}),
+  });
+}
+
 /** Değişmezin kullanıcı cümlesi (plan.mjs degismezler[].kod). */
 function invariantText(row) {
   const a = tlText(row.beklenenMinor);
@@ -382,8 +418,15 @@ export function devirPreflight(facts = {}, plan = null, { isRoot = false, today 
   // 2.5.2 D4a TUR 7 (İş 1 (d)): K'den sonra ters kaydedilmiş ≤K fiş — ön izlemede DURDURUR (cümle devri başlatan uçtakiyle AYNI: tersKayitKSonrasiIletisi).
   if (Number(facts.tersKayitKSonrasi?.adet) > 0) stop.push(tersKayitKSonrasiIletisi(facts.tersKayitKSonrasi, K));
   // 2.5.2 D4a TUR 8 (İş 2 — S-D4A2-1 = A, kullanıcı 03.12.2026 06:35 UTC "ÖNERİNİ UYGULA"): K ve öncesinde KDV mahsubu yapılmamış ay devri DURDURUR (bütün aylar tek maddede).
-  const unoffset = facts.kdvMahsupsuz || [];
+  // 2.5.2 D4a TUR 10 — İş 4 (S-D4A8-2 = B — kullanıcı 04.12.2026 05:56 UTC, BM-SORU-4 (1) AYNEN): yalnız DEVREDİLEN yılın (K'nin yılı, Ocak–Aralık) mahsupsuz ayları DURDURUR (cümle ve
+  // kısaltma S-D4A2-1 = A'nınki AYNEN); ÖNCEKİ yılların mahsupsuz ayları devri durdurmaz — ön izleme UYARIR (kural kitabının 'Önceki Yıl KDV Mahsubu Yapılmamış' adıyla) ve 191 / 391 / 190 / 360
+  // bakiyeleri bugünkü gibi dönem boyutlu açılışla devreder.
+  const unoffsetAll = facts.kdvMahsupsuz || [];
+  const kdvYear = String(K || "").slice(0, 4);
+  const unoffset = unoffsetAll.filter(row => String(row.ay).slice(0, 4) === kdvYear);
+  const unoffsetOld = unoffsetAll.filter(row => String(row.ay).slice(0, 4) < kdvYear);
   if (unoffset.length) stop.push(kdvMahsupsuzIletisi(unoffset));
+  if (unoffsetOld.length) warn.push(oncekiYilKdvIletisi(unoffsetOld));
   // Planın kendi sorunları (kapanış = açılış tutmuyor, sınıflandırılmamış tablo) ve değişmezleri.
   for (const problem of [...readProblems, ...(plan?.sorunlar || [])]) stop.push(problemIletisi(problem, { names, K }));
   for (const invariant of plan?.degismezler || []) if (!invariant.ok) stop.push(problemIletisi({ ...invariant, kod: "degismez", kod2: invariant.kod }, { names, K }));
