@@ -1,0 +1,241 @@
+TAP version 13
+# (node:23228) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a tur 1 — uzmanın ilk kabul testi (ekran / rapor) + S-UZ-1 + devir satırı koruması
+    # Subtest: ön koşul (veri tabanı, ders 3): devirli dosyada ≤K satır yok; açılış satırları devir_run ile; 02.01 tahsilat aynen; taban 31.12.2026
+    ok 1 - ön koşul (veri tabanı, ders 3): devirli dosyada ≤K satır yok; açılış satırları devir_run ile; 02.01 tahsilat aynen; taban 31.12.2026
+      ---
+      duration_ms: 2.350638
+      type: 'test'
+      ...
+    # Subtest: uzman: güncel açık bakiye 5.000 (cari kartı) — devirli = devirsiz
+    ok 2 - uzman: güncel açık bakiye 5.000 (cari kartı) — devirli = devirsiz
+      ---
+      duration_ms: 12.284399
+      type: 'test'
+      ...
+    # Subtest: uzman: Ocak tahsilatı 1.000 — Cari Bazında Tahsilat (ekran = PDF = Excel), açılış dahil DEĞİL; devirli = devirsiz
+    ok 3 - uzman: Ocak tahsilatı 1.000 — Cari Bazında Tahsilat (ekran = PDF = Excel), açılış dahil DEĞİL; devirli = devirsiz
+      ---
+      duration_ms: 52.105472
+      type: 'test'
+      ...
+    # Subtest: uzman: Cari Listesi'nin Tahsilat Dönemi (Bu Ay) 1.000 — açılış dahil DEĞİL; devirli = devirsiz
+    ok 4 - uzman: Cari Listesi'nin Tahsilat Dönemi (Bu Ay) 1.000 — açılış dahil DEĞİL; devirli = devirsiz
+      ---
+      duration_ms: 5.812655
+      type: 'test'
+      ...
+    # Subtest: uzman: yaşlandırma raporunda faturanın ASIL vadesi — Vade Gecikme 16 gün (20.12.2026 → 05.01.2027), 1–30 gün 5.000; devirli = devirsiz (ekran = PDF = Excel)
+    ok 5 - uzman: yaşlandırma raporunda faturanın ASIL vadesi — Vade Gecikme 16 gün (20.12.2026 → 05.01.2027), 1–30 gün 5.000; devirli = devirsiz (ekran = PDF = Excel)
+      ---
+      duration_ms: 30.081397
+      type: 'test'
+      ...
+    # Subtest: DEVİRLİ = DEVİRSİZ (Ocak): satış / tahsilat / ödeme ve Kasa / banka raporlarının özeti
+    ok 6 - DEVİRLİ = DEVİRSİZ (Ocak): satış / tahsilat / ödeme ve Kasa / banka raporlarının özeti
+      ---
+      duration_ms: 70.395904
+      type: 'test'
+      ...
+    # Subtest: devir satırı korunur (409 devir-row, DEVİR NEDEN DURDU iletisi): cari açılış satırı düzeltilemez / silinemez; veri tabanı aynen
+    ok 7 - devir satırı korunur (409 devir-row, DEVİR NEDEN DURDU iletisi): cari açılış satırı düzeltilemez / silinemez; veri tabanı aynen
+      ---
+      duration_ms: 6.828929
+      type: 'test'
+      ...
+    # Subtest: banka: açılış günü K+1 (01.01.2027), devir açılışı Açılışı Düzelt ile değişmez; devirden SONRA açılan hesabın kendi açılışı düzeltilir
+    ok 8 - banka: açılış günü K+1 (01.01.2027), devir açılışı Açılışı Düzelt ile değişmez; devirden SONRA açılan hesabın kendi açılışı düzeltilir
+      ---
+      duration_ms: 46.332746
+      type: 'test'
+      ...
+    1..8
+ok 1 - D4a tur 1 — uzmanın ilk kabul testi (ekran / rapor) + S-UZ-1 + devir satırı koruması
+  ---
+  duration_ms: 2615.459873
+  type: 'suite'
+  ...
+# (node:23228) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 11 — uzman verisi vade 30.11.2026: yaşlandırma asıl vadeyle 31–60 gün, iki devir seçeneğinde devirli = devirsiz
+    # Subtest: borc-alacak: Vade Gecikme 36, 1–30 gün 0, 31–60 gün 5.000; satır ('Faturasız' dışında) devirli = devirsiz
+    ok 1 - borc-alacak: Vade Gecikme 36, 1–30 gün 0, 31–60 gün 5.000; satır ('Faturasız' dışında) devirli = devirsiz
+      ---
+      duration_ms: 15.002608
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: Vade Gecikme 36, 1–30 gün 0, 31–60 gün 5.000; satır ('Faturasız' dışında) devirli = devirsiz
+    ok 2 - sadece-bakiye: Vade Gecikme 36, 1–30 gün 0, 31–60 gün 5.000; satır ('Faturasız' dışında) devirli = devirsiz
+      ---
+      duration_ms: 7.962321
+      type: 'test'
+      ...
+    1..2
+ok 2 - D4a TUR 11 — uzman verisi vade 30.11.2026: yaşlandırma asıl vadeyle 31–60 gün, iki devir seçeneğinde devirli = devirsiz
+  ---
+  duration_ms: 4162.935945
+  type: 'suite'
+  ...
+# (node:23259) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 11 — Alt Hesap Mizanı ↔ Hesap Mizanı devirli dosyada (evrak sınıfları, iki yıl, iki seçenek)
+    # Subtest: borc-alacak · 2026: alt hesapların toplamı = Hesap Mizanı (Devir / Borç / Alacak / Bakiye); devirsiz dosyada da
+    ok 1 - borc-alacak · 2026: alt hesapların toplamı = Hesap Mizanı (Devir / Borç / Alacak / Bakiye); devirsiz dosyada da
+      ---
+      duration_ms: 24.294849
+      type: 'test'
+      ...
+    # Subtest: borc-alacak · 2027: alt hesapların toplamı = Hesap Mizanı (Devir / Borç / Alacak / Bakiye); devirsiz dosyada da
+    ok 2 - borc-alacak · 2027: alt hesapların toplamı = Hesap Mizanı (Devir / Borç / Alacak / Bakiye); devirsiz dosyada da
+      ---
+      duration_ms: 11.683806
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: ayırt edici sayılar (ders 59) — 2026 devirli alt mizan boş; 2027 devirli 101.01 [0; 3.050; 2.000; 1.050], 101.02 [0; 800; 0; 800], 121.01 [0; 450; 0; 450]; Mutabakat yeşil
+    ok 3 - borc-alacak: ayırt edici sayılar (ders 59) — 2026 devirli alt mizan boş; 2027 devirli 101.01 [0; 3.050; 2.000; 1.050], 101.02 [0; 800; 0; 800], 121.01 [0; 450; 0; 450]; Mutabakat yeşil
+      ---
+      duration_ms: 17.575351
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye · 2026: alt hesapların toplamı = Hesap Mizanı (Devir / Borç / Alacak / Bakiye); devirsiz dosyada da
+    ok 4 - sadece-bakiye · 2026: alt hesapların toplamı = Hesap Mizanı (Devir / Borç / Alacak / Bakiye); devirsiz dosyada da
+      ---
+      duration_ms: 13.140413
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye · 2027: alt hesapların toplamı = Hesap Mizanı (Devir / Borç / Alacak / Bakiye); devirsiz dosyada da
+    ok 5 - sadece-bakiye · 2027: alt hesapların toplamı = Hesap Mizanı (Devir / Borç / Alacak / Bakiye); devirsiz dosyada da
+      ---
+      duration_ms: 10.875329
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: ayırt edici sayılar (ders 59) — 2026 devirli alt mizan boş; 2027 devirli 101.01 [0; 3.050; 2.000; 1.050], 101.02 [0; 800; 0; 800], 121.01 [0; 450; 0; 450]; Mutabakat yeşil
+    ok 6 - sadece-bakiye: ayırt edici sayılar (ders 59) — 2026 devirli alt mizan boş; 2027 devirli 101.01 [0; 3.050; 2.000; 1.050], 101.02 [0; 800; 0; 800], 121.01 [0; 450; 0; 450]; Mutabakat yeşil
+      ---
+      duration_ms: 13.735466
+      type: 'test'
+      ...
+    # Subtest: ön koşul: devirli dosyada bankada tahsildeki evrakın verme kaydı devrin gününde (01.01.2027) — ≤K günlü verme kaydı yok
+    ok 7 - ön koşul: devirli dosyada bankada tahsildeki evrakın verme kaydı devrin gününde (01.01.2027) — ≤K günlü verme kaydı yok
+      ---
+      duration_ms: 0.432982
+      type: 'test'
+      ...
+    1..7
+ok 3 - D4a TUR 11 — Alt Hesap Mizanı ↔ Hesap Mizanı devirli dosyada (evrak sınıfları, iki yıl, iki seçenek)
+  ---
+  duration_ms: 4488.487427
+  type: 'suite'
+  ...
+# (node:23284) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 11 — devirden sonra Alacak Yaşlandırma devirli = devirsiz (sınıf tablosu, iki seçenek)
+    # Subtest: ön koşul (veri tabanı, ders 3): 'Borç ve Alacakları Aktar' vadesiz Borç Toplamı satırı yazdı, açık kalem asıl vadesiyle; bakiyeler devirli = devirsiz
+    ok 1 - ön koşul (veri tabanı, ders 3): 'Borç ve Alacakları Aktar' vadesiz Borç Toplamı satırı yazdı, açık kalem asıl vadesiyle; bakiyeler devirli = devirsiz
+      ---
+      duration_ms: 25.117762
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: S1–S9 her carinin yaşlandırma satırı ('Faturasız' dışında) devirli = devirsiz; S10 bilinen fark aynen
+    ok 2 - borc-alacak: S1–S9 her carinin yaşlandırma satırı ('Faturasız' dışında) devirli = devirsiz; S10 bilinen fark aynen
+      ---
+      duration_ms: 25.060723
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: S1–S9 her carinin yaşlandırma satırı ('Faturasız' dışında) devirli = devirsiz; S10 bilinen fark aynen
+    ok 3 - sadece-bakiye: S1–S9 her carinin yaşlandırma satırı ('Faturasız' dışında) devirli = devirsiz; S10 bilinen fark aynen
+      ---
+      duration_ms: 19.453573
+      type: 'test'
+      ...
+    # Subtest: özet: Toplam devirli = devirsiz (Toplam Gecikmiş S10'un bilinen farkı kadar ayrışır: 700)
+    ok 4 - özet: Toplam devirli = devirsiz (Toplam Gecikmiş S10'un bilinen farkı kadar ayrışır: 700)
+      ---
+      duration_ms: 18.391565
+      type: 'test'
+      ...
+    1..4
+ok 4 - D4a TUR 11 — devirden sonra Alacak Yaşlandırma devirli = devirsiz (sınıf tablosu, iki seçenek)
+  ---
+  duration_ms: 4917.746196
+  type: 'suite'
+  ...
+# Subtest: platform taşınabilirliği: Windows'ta kırılan kalıplar kaynakta yok
+    # Subtest: taranan dosya var
+    ok 1 - taranan dosya var
+      ---
+      duration_ms: 0.608279
+      type: 'test'
+      ...
+    # Subtest: import(path.join/resolve(…)) yerine import(pathToFileURL(…).href)
+    ok 2 - import(path.join/resolve(…)) yerine import(pathToFileURL(…).href)
+      ---
+      duration_ms: 203.41871
+      type: 'test'
+      ...
+    # Subtest: new URL(…, import.meta.url).pathname yerine fileURLToPath(…)
+    ok 3 - new URL(…, import.meta.url).pathname yerine fileURLToPath(…)
+      ---
+      duration_ms: 198.893461
+      type: 'test'
+      ...
+    # Subtest: signal === "SIGKILL" iddiası Windows kolu olmadan (process.platform === "win32")
+    ok 4 - signal === "SIGKILL" iddiası Windows kolu olmadan (process.platform === "win32")
+      ---
+      duration_ms: 153.823537
+      type: 'test'
+      ...
+    # Subtest: path.relative(…) bir alana ayırıcısı çevrilmeden atanmaz (.split(path.sep).join("/"))
+    ok 5 - path.relative(…) bir alana ayırıcısı çevrilmeden atanmaz (.split(path.sep).join("/"))
+      ---
+      duration_ms: 303.658584
+      type: 'test'
+      ...
+    1..5
+ok 5 - platform taşınabilirliği: Windows'ta kırılan kalıplar kaynakta yok
+  ---
+  duration_ms: 861.388418
+  type: 'suite'
+  ...
+# Subtest: platform taşınabilirliği: depodaki dosya adları Windows'ta açılır
+    # Subtest: dosya adlarında < > : " | ? * yok, ad boşluk ya da noktayla bitmiyor
+    ok 1 - dosya adlarında < > : " | ? * yok, ad boşluk ya da noktayla bitmiyor
+      ---
+      duration_ms: 69.538455
+      type: 'test'
+      ...
+    1..1
+ok 6 - platform taşınabilirliği: depodaki dosya adları Windows'ta açılır
+  ---
+  duration_ms: 69.646294
+  type: 'suite'
+  ...
+# Subtest: platform taşınabilirliği: aynı klasörde yalnız harf büyüklüğüyle ayrışan iki ad yok (ders 33)
+    # Subtest: sentetik listeler: dosya çifti ve klasör çifti çakışır, farklı klasörde aynı ad çakışmaz
+    ok 1 - sentetik listeler: dosya çifti ve klasör çifti çakışır, farklı klasörde aynı ad çakışmaz
+      ---
+      duration_ms: 0.605524
+      type: 'test'
+      ...
+    # Subtest: depodaki (izlenen) adlarda harf büyüklüğü çakışması yok
+    ok 2 - depodaki (izlenen) adlarda harf büyüklüğü çakışması yok
+      ---
+      duration_ms: 156.225229
+      type: 'test'
+      ...
+    1..2
+ok 7 - platform taşınabilirliği: aynı klasörde yalnız harf büyüklüğüyle ayrışan iki ad yok (ders 33)
+  ---
+  duration_ms: 157.113774
+  type: 'suite'
+  ...
+1..7
+# tests 29
+# suites 7
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18512.242071

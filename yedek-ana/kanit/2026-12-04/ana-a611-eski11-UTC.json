@@ -1,0 +1,73 @@
+{
+  "ad": "ana-a611-eski11-UTC",
+  "komut": "node --test --test-concurrency=1 test/devir-d4a11-yaslandirma.test.mjs test/devir-d4a1-uzman.test.mjs test/devir-d4a11-alt-mizan.test.mjs",
+  "commit": "7bb56d471db214fe2e228470c93ae7c8428a30c9",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 3,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T16:46:38.201Z",
+  "sure_sn": 16.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 21,
+    "gecen": 13,
+    "basarisiz": 8,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 8 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4a TUR 11 — uzman verisi vade 30.11.2026: yaşlandırma asıl vadeyle 31–60 gün, iki devir seçeneğinde devirli = devirsiz › borc-alacak: Vade Gecikme 36, 1–30 gün 0, 31–60 gün 5.000; satır ('Faturasız' dışında) devirli = devirsiz",
+      "konum": "test/devir-d4a1-uzman.test.mjs:171:5",
+      "hata": "devirli: [\"Uzman Müşterisi\",\"36\",\"0,00 TL\",\"4.000,00 TL\",\"1.000,00 TL\",\"0,00 TL\",\"0,00 TL\",\"5.000,00 TL\",\"\",\"5.000,00 TL\",\"5.000,00 TL\"] · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "D4a TUR 11 — Alt Hesap Mizanı ↔ Hesap Mizanı devirli dosyada (evrak sınıfları, iki yıl, iki seçenek) › borc-alacak · 2026: alt hesapların toplamı = Hesap Mizanı (Devir / Borç / Alacak / Bakiye); devirsiz dosyada da",
+      "konum": "test/devir-d4a11-alt-mizan.test.mjs:63:7",
+      "hata": "devirli 2026: alt {\"101.01\":[0,3050,0,3050],\"121.01\":[0,450,0,450]} · + actual - expected · + { (beklenen , gelen )"
+    },
+    {
+      "ad": "D4a TUR 11 — Alt Hesap Mizanı ↔ Hesap Mizanı devirli dosyada (evrak sınıfları, iki yıl, iki seçenek) › borc-alacak · 2027: alt hesapların toplamı = Hesap Mizanı (Devir / Borç / Alacak / Bakiye); devirsiz dosyada da",
+      "konum": "test/devir-d4a11-alt-mizan.test.mjs:63:7",
+      "hata": "devirli 2027: alt {\"101.01\":[3050,0,2000,1050],\"101.02\":[0,800,0,800],\"121.01\":[450,0,0,450]} · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "D4a TUR 11 — Alt Hesap Mizanı ↔ Hesap Mizanı devirli dosyada (evrak sınıfları, iki yıl, iki seçenek) › borc-alacak: ayırt edici sayılar (ders 59) — 2026 devirli alt mizan boş; 2027 devirli 101.01 [0; 3.050; 2.000; 1.050], 101.02 [0; 800; 0; 800], 121.01 [0; 450; 0; 450]; Mutabakat yeşil",
+      "konum": "test/devir-d4a11-alt-mizan.test.mjs:70:5",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + { (beklenen , gelen )"
+    },
+    {
+      "ad": "D4a TUR 11 — Alt Hesap Mizanı ↔ Hesap Mizanı devirli dosyada (evrak sınıfları, iki yıl, iki seçenek) › sadece-bakiye · 2026: alt hesapların toplamı = Hesap Mizanı (Devir / Borç / Alacak / Bakiye); devirsiz dosyada da",
+      "konum": "test/devir-d4a11-alt-mizan.test.mjs:63:7",
+      "hata": "devirli 2026: alt {\"101.01\":[0,3050,0,3050],\"121.01\":[0,450,0,450]} · + actual - expected · + { (beklenen , gelen )"
+    },
+    {
+      "ad": "D4a TUR 11 — Alt Hesap Mizanı ↔ Hesap Mizanı devirli dosyada (evrak sınıfları, iki yıl, iki seçenek) › sadece-bakiye · 2027: alt hesapların toplamı = Hesap Mizanı (Devir / Borç / Alacak / Bakiye); devirsiz dosyada da",
+      "konum": "test/devir-d4a11-alt-mizan.test.mjs:63:7",
+      "hata": "devirli 2027: alt {\"101.01\":[3050,0,2000,1050],\"101.02\":[0,800,0,800],\"121.01\":[450,0,0,450]} · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "D4a TUR 11 — Alt Hesap Mizanı ↔ Hesap Mizanı devirli dosyada (evrak sınıfları, iki yıl, iki seçenek) › sadece-bakiye: ayırt edici sayılar (ders 59) — 2026 devirli alt mizan boş; 2027 devirli 101.01 [0; 3.050; 2.000; 1.050], 101.02 [0; 800; 0; 800], 121.01 [0; 450; 0; 450]; Mutabakat yeşil",
+      "konum": "test/devir-d4a11-alt-mizan.test.mjs:70:5",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + { (beklenen , gelen )"
+    },
+    {
+      "ad": "D4a TUR 11 — devirden sonra Alacak Yaşlandırma devirli = devirsiz (sınıf tablosu, iki seçenek) › borc-alacak: S1–S9 her carinin yaşlandırma satırı ('Faturasız' dışında) devirli = devirsiz; S10 bilinen fark aynen",
+      "konum": "test/devir-d4a11-yaslandirma.test.mjs:101:5",
+      "hata": "[ · { · \"sinif\": \"S2 Kısmen Ödenmiş Fatura\", (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/ana-a611/kanit/2026-12-04/ana-a611-eski11-UTC.log",
+  "klasor": "/dev/shm/ana-a611-eski",
+  "ham_cikti_sha256": "3d518eebbe14815caa3448dae6d3db2fdce71e981126a41a8d30f5286da9f323",
+  "ham_cikti_bayt": 28898
+}

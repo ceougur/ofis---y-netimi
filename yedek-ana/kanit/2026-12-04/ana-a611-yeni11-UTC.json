@@ -1,0 +1,32 @@
+{
+  "ad": "ana-a611-yeni11-UTC",
+  "komut": "node --test --test-concurrency=1 test/devir-d4a11-yaslandirma.test.mjs test/devir-d4a1-uzman.test.mjs test/devir-d4a11-alt-mizan.test.mjs test/platform-tasinabilirlik.test.mjs",
+  "commit": "4c27bbf25ec4be91abcc94d4741cea01de2e067f",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T16:45:48.170Z",
+  "sure_sn": 19,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 29,
+    "gecen": 29,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/ana-a611/kanit/2026-12-04/ana-a611-yeni11-UTC.log",
+  "klasor": "/dev/shm/ana-a611",
+  "ham_cikti_sha256": "04b35669063be0a6e30b725a84c12b7f3d38ba309577e352a6f8d1abf6b27627",
+  "ham_cikti_bayt": 12110
+}
