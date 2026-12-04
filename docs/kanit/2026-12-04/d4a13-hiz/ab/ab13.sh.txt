@@ -1,0 +1,33 @@
+#!/bin/bash
+# D4a TUR 13 — kanıt 7 ek (sıra etkisi): bir devirli kopya (yeni kodun takaslı devri, UTC) → aynı kopyada eski / yeni dönüşümlü okuma (ABBAAB), iki TZ.
+# Çağrı: flock -x -w 3600 <scratchpad>/olcum.lock bash ab13.sh
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+B=$S/d4a13/betik
+ESKI=/dev/shm/d4a13-eski
+YENI=/home/user/ofis---y-netimi/.claude/worktrees/agent-a507ce995fd66ff2e
+export HUKUK_LICENSE_URL=http://127.0.0.1:9
+OLCUM_PAROLA=$(openssl rand -hex 16) || exit 1
+export OLCUM_PAROLA
+H=$S/d4a13/hiz/ab
+mkdir -p $H /dev/shm/d4a13-tmp
+V=/dev/shm/d4a13-veri/ab
+rm -rf "$V" && mkdir -p "$V/backups" && cp -a $S/ana-kabul/temiz-100k/data "$V/data" || exit 1
+echo "kilit alındı $(date -u +%H:%M:%S) · yük $(cut -d' ' -f1-3 /proc/loadavg)"
+OLC_DUR=1 OLC_KIP=devirli TZ=UTC TMPDIR=/dev/shm/d4a13-tmp timeout -k 5 1700 node --disable-warning=ExperimentalWarning $B/olc13-ab.mjs $YENI "$V" $H/devir.json > $H/devir.log 2>&1; echo "devir çıkış $?"
+grep -E "takas|Mutabakat|kuru" $H/devir.log | cut -c1-300
+sleep 30
+for TZV in UTC Europe/Istanbul; do
+  TZE=$(echo $TZV | tr '/' '-')
+  n=0
+  for et in eski yeni yeni eski eski yeni; do
+    n=$((n+1))
+    if [ $et = eski ]; then KOD=$ESKI; else KOD=$YENI; fi
+    L=$(cut -d' ' -f1 /proc/loadavg)
+    echo "=== $TZE $n $et · $(date -u +%H:%M:%S) · yük $(cut -d' ' -f1-3 /proc/loadavg) · $(awk -v l="$L" 'BEGIN{ print (l > 2 ? "GEÇERSİZ (yük > 2)" : "GEÇERLİ") }')"
+    TZ=$TZV TMPDIR=/dev/shm/d4a13-tmp timeout -k 5 900 node --disable-warning=ExperimentalWarning $B/ab-oku13.mjs $KOD "$V" "$et-$n" $H/ab-$TZE-$n-$et.json > $H/ab-$TZE-$n-$et.log 2>&1; echo "çıkış $?"
+    cut -c1-200 $H/ab-$TZE-$n-$et.log
+  done
+done
+rm -rf "$V"
+rmdir /dev/shm/d4a13-veri 2>/dev/null
+echo "=== bitti $(date -u +%H:%M:%S) · $(cat /proc/loadavg)"
