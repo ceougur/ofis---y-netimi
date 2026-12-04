@@ -3,6 +3,18 @@
 SÜREN KOŞU: YOK (04.12 00:54 UTC). Hız tur 5 + tur 6 bitti (çıkış 0); /dev/shm/c6ond-* kopyaları silindi. Bütün kanıt commit'te ve yedek dalında.
 Biten: İşler 0–9 ve Kabul A–F BİTTİ; G KOŞULLU (§6-4); H — KÖTÜLEŞEN YOL VAR: (iii) BULGU-1 durumunda Gelir Tablosu ×1,22–1,52 (§5) → DURDUM, karar ana oturumda (§6-5).
 
+## EN BAŞTA — değişen gözlenebilir davranış, değişen dosyalar, hüküm
+DEĞİŞEN DAVRANIŞ (tek): Gelir Tablosu (sunucu ucu income-statement; ekranı yok — Ç6-EKRAN) — YALNIZ 2.5.1'den gelen veride oluşabilen durumda: etkin Kural Farkı Düzeltme Fişi varken
+Dönem Kilidi fişin yılının başından önceye geri çekilmiş ve okunan dönem fişin tarihini içeriyor. Önce: "Kural Değişikliği Farkı" nedeni YOK. Sonra: neden KALAN tutarla, aynı t'deki
+Bilanço ve Yönetim planıyla aynı hesaplar (kasa: '770: 300,00 TL', '770 (770.90): −300,00 TL'; pos '602: −1.000,00 TL' / '602 (602.90): 1.000,00 TL'; stok ±400 / ±100; elle borç-alacak
+±700 — §3.1). Tutarlar, Bilanço, fişin dönemi dışı ve bütün öbür durumlar 2.5.1 / taban ile AYNEN (eşdeğerlik 513 hücre, fark yalnız 12 beklenen neden hücresi).
+DEĞİŞEN DOSYALAR: server/lib/financial-statements.mjs (+13 / −1); test/bagimsiz/muhasebe-surucu/{program.mjs, karsilastir.py, mali_karsilastir.py (yeni), siniflama.json, gerileme.py};
+test/c6on-bulgu1.test.mjs, test/c6on-surum-sinif.test.mjs, test/fixtures/c6on-veri251.mjs (yeni); docs/devir/2.5.2-DEVAM/{c6on-tasarim.md, c6on-rapor.md, c6on-oneri-c6h-tek-okuma.patch};
+docs/kanit/2026-12-03/c6on-*. client / göç / kâhin dizinleri DEĞİŞMEDİ (Kabul F).
+HÜKÜM: Kabul A–F BİTTİ; G KOŞULLU (c6h-tek-okuma beklentisi — §6-4); H: (i) ve (ii) KÖTÜLEŞMEDİ, (iii) BULGU-1 durumunda Gelir Tablosu ×1,22–1,52 → KÖTÜLEŞEN YOL, DURDUM (§5, §6-5).
+YENİ GÖZLEM (§6-5): BULGU-1'in alt defter farkı alt durumunda (`exact: false`) Gelir Tablosu düzeltmeden sonra da nedensiz — 100 bin hız verisinde görüldü; kalıcı testte yok.
+Ekran görüntüsü YOK (ekran yok — Ç6-EKRAN).
+
 ## 0. KESİNTİDEN SONRA (devam ajanı, 04.12.2026; ilk ajan 04.12 ~00:13 UTC'de kesildi — dal ucu 1d89e70b6 = t252-c6on-kesik; ağaçta commit'siz KOD yoktu)
 Her satır koddan / kanıttan / rapordan DOĞRULANDI (kanıt dosyalarının `hukum` alanı okundu; `git diff t252-c6on-taban` ile dosya sınırı denetlendi).
 | Madde | Durum | Commit / kanıt (doğrulama) |
@@ -364,3 +376,19 @@ Doğrulama Kapısı atlananı kabul etmediği için CI'de etiket bulunmalı (kom
 P'ler program düzeltmesine, K'lar kâhin bakımına bağlanana kadar ana oturumun kararı.
 KILAVUZ (öneri, Ç6-EKRAN ile): "Kilitli dönemin farkı Kural Farkı Düzeltme Fişi ile düzeltildiyse Gelir Tablosu ve Bilanço 'Kesin Değil' kutusunda fişle kapanmamış kısmı gösterir;
 fark tamamen kapandıysa kutu yerine 'Kural Farkı Düzeltildi' satırı görünür."
+
+## 12. COMMIT LİSTESİ / DAL UCU / ANA OTURUMUN YENİDEN KOŞACAĞI KOMUTLAR
+Taban t252-c6on-taban = 04cd95816. İlk ajan (03.12 19:45 – 04.12 00:13 UTC): 93eaba7cb, 487c48160, 22e00a4da, ef0d73203, 692c9dd48, 43265b481, 424bf2b2f, 004dd2dbe, b8c4064fa, e2435c48c,
+9baf4f28b, 814e87289, d6ed07134, 87cccdfbb, fc04ac83a, 1c5f6e625, f386a137a, f8679c0ee, e414ada8f, 0c2af3153, 1d89e70b6. Devam ajanı (04.12): f77a4270c (KESİNTİDEN SONRA tablosu), 7b086a4bc
+(kesintiden önceki commit'siz hız günlükleri — tur 2 kalanı, tur 3, tur 4), 717c331b0 (SÜREN KOŞU), 2db656c10 (hız tur 5 + 6, tur 1–6 özeti), 2dd41b991 (§5, §6-5, §10) ve bu rapor commit'i.
+Ürün kodu ilk ajanın 692c9dd48'inden beri DEĞİŞMEDİ (devam ajanı ürün koduna dokunmadı → biten koşuların hiçbiri yinelenmedi).
+Yedek dalı: claude/ajan-252-c6on (ucu raporun son satırında / ls-remote ile).
+KOMUTLAR (kök = bu dal; `bash scratchpad/yuk-kilit.sh` sarıcısıyla; HUKUK_LICENSE_URL=http://127.0.0.1:9; iki TZ: TZ=UTC ve TZ=Europe/Istanbul):
+- `node --test test/c6on-bulgu1.test.mjs` (beklenen 13 / 13; tabanda 5 / 13, ileti "gt26: fişi içeren Gelir Tablosu'nda Kural Değişikliği Farkı nedeni yok (BULGU-1)")
+- `node --test test/c6on-surum-sinif.test.mjs` (5 / 5; tabanda 1 / 5) — v2.5.1 etiketi gerekir
+- `npm run test:kahin-defter` (187 / 187)
+- komşular: docs/kanit/2026-12-03/c6on-komsu-{A,B,C}-liste.txt (A 97 / 98 — kırmızı c6h-tek-okuma, §6-4; B 150 / 150; C 226 / 226)
+- muhasebe sürücüsü: docs/kanit/2026-12-03/c6on-betik/surucu.sh <kök> <etiket> <TZ> <çıktı> (81 senaryo, senaryolar81.txt; beklenen 7737 / 8004, 17 başarısız = tabanın 4'ü + P 9 + K 4, SINIFLANMADI 0)
+- eşdeğerlik: c6on-betik/esdeger.mjs <yeni kök> <taban kökü> <çıktı.json> (513 hücre, AYNI 501, FARK 12)
+- HIZ: durum hazırlama `node docs/kanit/2026-12-03/c6on-betik/hiz-hazirla.mjs <kök> scratchpad/ana-kabul/temiz-100k /dev/shm/<ad>/hazir`; ölçüm `flock -x -w 7200 scratchpad/olcum.lock
+  timeout -k 5 1800 bash c6on-betik/hiz2.sh <tur> <çıktı> 5 bulgu1` (hiz2.sh içindeki YENI / TABAN / P yolları uyarlanır); özet `python3 -I c6on-betik/hiz_ozet2.py <günlük klasörü>`.
