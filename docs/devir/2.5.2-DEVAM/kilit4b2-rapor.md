@@ -1,6 +1,6 @@
 # KİLİT TUR 4b-2 — rapor taslağı (adım adım yazılır)
 
-SÜREN KOŞU (21:30 UTC): zincir 2 — e2e yeni + taban (düzeltilmiş yardımcı), komşular İstanbul p1–p6 + UTC p4b / p5 / p6 / sıfır pay (scratchpad/kilit4b2/zincir2.out); sırada: taban kırmızısı iki TZ (zincir-taban.sh), kâhin + yapım + sürücü (zincir3.sh), e2e komşuları, hız.
+SÜREN KOŞU (21:58 UTC): zincir 5 — S229 yürüyüşü yeni / taban, yeni ekran senaryosunun son hâli yeni / taban, sonra yapım aşaması yeniden üretimi + kâhin cari / defter iki TZ + muhasebe sürücüsü iki parça (scratchpad/kilit4b2/zincir5.out); sırada: hız (ölçüm kilidi), eski 41 mutant.
 
 ## 0. DEĞİŞEN GÖZLENEBİLİR DAVRANIŞ (önce → sonra)
 
@@ -53,6 +53,27 @@ SÜREN KOŞU (21:30 UTC): zincir 2 — e2e yeni + taban (düzeltilmiş yardımc�
 | ders 58 | lisans-servisi-izolasyonu, platform-tasinabilirlik, yazim-duzeni, ci-kapi-listesi, kanit-araci | 5 | p6 |
 | yeni | test/kilit4b2-iade-mahsup-252.test.mjs | 1 | p5 |
 | e2e | Kural Farkı ekranı (kilit-kural-farki-251, kilit4a-252, kilit4b1-252, acilis-duzeni-250, acilis-olabilir-250, c7b-kabul-250), Mahsup Et (217, yuruyus-s229-250), kilitli dönemde iade (kart-iade-gecmis-250, iade-246) + yeni kilit4b2-252 | 11 | e2e-komsu |
+
+## 3. YENİ / DEĞİŞEN TESTLER — TABAN KIRMIZISI (nedeni okundu, ders 38) + YENİDE YEŞİL (iki TZ)
+Taban = t252-k4b2-taban (2ba45eee1), ayrı kopya /dev/shm/kilit4b2-eski/eski (git worktree); yeni testler + fikstür kopyaya kopyalandı, kod tabanın.
+| Test | Taban UTC | Taban İstanbul | Kırmızının NEDENİ (taban) | Yeni UTC | Yeni İstanbul |
+|---|---|---|---|---|---|
+| test/kilit4b2-iade-mahsup-252.test.mjs (YENİ) | 9 / 18 kırmızı | 9 / 18 kırmızı | S-KLDK-2: `cardPaid 30000, skf2 30000, overdue 30000` (beklenen 0 / 0 / 0, kart kalan 60000); S-K3-1: `mhf3 1000000, mha 1000000` (beklenen 0); S-KS35-6: takvim `invoice 2026-12-20 40000` (beklenen 25000); alış sayfasından KISMİ: kilitsiz taraf da kilitli tarafın açığıyla sınırlı. DEĞİŞMEZ hücreleri (kilitsiz eşdeğer, kilitten önce iade, silme) tabanda da YEŞİL; satış sayfasından KISMİ tabanda rastlantıyla yeşil (mahsup bağsız ödemeden önce işleniyor) — alış sayfasından KISMİ ayırt ediyor | 18 / 18 | 18 / 18 |
+| test/kilit4b1-tablo-252.test.mjs (genişledi) | 2 / 101 kırmızı | 2 / 101 kırmızı | kilitsiz: ekran fazla fişi adıyla söylemiyor + 3 satırlık öneri; 31.12.2025: `view.disabled` false (22.300,00 TL'lik İKİNCİ fiş öneriyor). Aynı gün iki fiş + `ipucuBirebir` hücreleri tabanda YEŞİL (4b-1 metni zaten doğru — dişi mutantla: T10, T11 yakalandı) | 101 / 101 (p4b içinde) | 101 / 101 (p4 içinde) |
+| test/kural-farki-yil-250.test.mjs (BİLEREK) | 1 / 10 kırmızı | — | [y7] fiş kilitli dönemdeyken Mutabakat 'ters kaydı yazılamaz — ön izlemedeki fişi kaydedin; fazla ilk açık güne alınır' (yeni: 'yeni düzeltme fişi önerilmez … fişin yanındaki adımları izleyip ters kaydedin') | geçti (p4b) | geçti (p4) |
+| test/devir-d3-sifir-pay.test.mjs (BİLEREK) | 1 / 3 kırmızı | — | devirsiz Z1 kapatanları `[["offset",40000]]` (yeni `[["offset",30000],["linked",10000]]` — tek taraflı kilitli mahsup kilitli tarafın kilit anındaki açığını alır) | 3 / 3 | 3 / 3 (p3) |
+| test/e2e/senaryo-kilit4b2-252.mjs (YENİ) | 3 kırmızı (UTC) | — | kilitsiz: sunucu `rule-diff-no-lock, satır 3, toplam 2230000`, ekran yalnız 'Dönem kilidi yok …' (fazla fiş adı yok); 31.12.2025: neden yazısı YOK, ikinci fiş önerisi (aşağıda son koşu) | 63 / 63 (UTC) | — (e2e tek TZ) |
+Ham çıktı: docs/kanit/2026-12-04/kilit4b2-taban-*.txt, kilit4b2-komsu-{utc,ist}-*.txt, kilit4b2-e2e-*.txt.
+
+## 5. EKRAN (G) — yeni senaryo + e2e komşuları
+- senaryo-kilit4b2-252 (UTC, gerçek tıklama + insan hızı; 2.5.1 verisi; kilit ekrandan): 63 / 63. Ekran görüntüleri (okundu): scratchpad/kilit4b2/e2e-yeni/01…08 → kanıt klasörüne kopyalandı
+  (docs/kanit/2026-12-04/kilit4b2-ekran/). OKUNAN: 01 kilitsiz — turuncu neden 'Dönem kilidi yok; … Kural Farkı Düzeltme Fişi (Fiş 2026-000001) artık fazla; yeni düzeltme fişi önerilmez. Fişi aşağıdaki
+  Yazılmış Düzeltme Fişleri'nden Ters Kaydet ile ters kaydedin.', 'Fişe yazılacak satır yok.', Fişi Kaydet soluk (pasif), fişin yanında Ters Kaydet; 07 kilit 31.12.2025 — aynı yol, üstte kilit
+  bilgisi; 08 ters kayıttan sonra 'Düzeltilecek kural farkı yok.', Yazılmış Düzeltme Fişleri listesi boş. 03 / 05 (30.09 / 30.12) 'kendi yılında ters kaydedin' (değişmedi).
+  Ders 57: yeni denetim YOK; neden yazısı mevcut öğe (`[data-rule-diff-reason]`) — hesaplanmış stil DM Sans 14px 400, çerçeve yok (dört yerde aynı). Not: neden metni pencerede iki kez
+  görünür (üstte turuncu, altta gri — 4b-1'den beri aynı düzen; bu turda dokunulmadı).
+- e2e komşuları (UTC; GEÇTİ): kilit-kural-farki-251 12 / 12, kilit4a-252 35 / 35, kilit4b1-252 51 / 51, acilis-duzeni-250 27 / 27, acilis-olabilir-250 45 / 45, c7b-kabul-250 39 / 39,
+  217 65 / 65, kart-iade-gecmis-250 8 / 8, iade-246 26 / 26; yuruyus-s229-250 (ROOT / OUT ile; yeni ↔ taban çıktı satırları) aşağıda.
 
 ## 6. MUTASYON (İş 8; kopya `--kur` = `git worktree add --detach`; ham çıktı docs/kanit/2026-12-04/kilit4b2-mutasyon-{a,b,c}.txt)
 | Mutant | Değişiklik | Sonuç |
