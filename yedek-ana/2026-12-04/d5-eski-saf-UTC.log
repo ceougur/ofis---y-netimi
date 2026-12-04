@@ -1,0 +1,1778 @@
+TAP version 13
+# (node:13886) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D5 saf — sunucunun ileti kataloğu ekranda dört alanla
+    # Subtest: katalog boş değil (gerçek kurucular)
+    ok 1 - katalog boş değil (gerçek kurucular)
+      ---
+      duration_ms: 1.013307
+      type: 'test'
+      ...
+    # Subtest: Hesabı Atanmamış Banka Bakiyesi Var: dört alan, iç kod yok, Nereye bağlantı
+    not ok 2 - Hesabı Atanmamış Banka Bakiyesi Var: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.536209
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: Bankaya Geçmemiş POS Tahsilatı Var: dört alan, iç kod yok, Nereye bağlantı
+    not ok 3 - Bankaya Geçmemiş POS Tahsilatı Var: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.31116
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Bekleyen Geri Yükleme Var: dört alan, iç kod yok, Nereye bağlantı
+    not ok 4 - Bekleyen Geri Yükleme Var: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.090819
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Açılışı Henüz Yazılamayan Kalem Var: dört alan, iç kod yok, Nereye bağlantı
+    not ok 5 - Açılışı Henüz Yazılamayan Kalem Var: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.075585
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Devir Dosyası Kullanımda: dört alan, iç kod yok, Nereye bağlantı
+    not ok 6 - Devir Dosyası Kullanımda: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.076079
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Devir Yerine Konurken Kesildi: dört alan, iç kod yok, Nereye bağlantı
+    not ok 7 - Devir Yerine Konurken Kesildi: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.076488
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Program Yeniden Başlatılacak: dört alan, iç kod yok, Nereye bağlantı
+    not ok 8 - Program Yeniden Başlatılacak: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.123503
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Arşiv Kaydı Diskten Tanındı: dört alan, iç kod yok, Nereye bağlantı
+    not ok 9 - Arşiv Kaydı Diskten Tanındı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.232677
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Devir Raporu Kaydedilemedi: dört alan, iç kod yok, Nereye bağlantı
+    not ok 10 - Devir Raporu Kaydedilemedi: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.34272
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Devir Program Açılırken Uygulanamadı: dört alan, iç kod yok, Nereye bağlantı
+    not ok 11 - Devir Program Açılırken Uygulanamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.098109
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Geri Alınacak Devir Yok: dört alan, iç kod yok, Nereye bağlantı
+    not ok 12 - Geri Alınacak Devir Yok: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.064006
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Yalnız Son Devir Geri Alınır: dört alan, iç kod yok, Nereye bağlantı
+    not ok 13 - Yalnız Son Devir Geri Alınır: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.055732
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Devir Kaydı Tutarsız: dört alan, iç kod yok, Nereye bağlantı
+    not ok 14 - Devir Kaydı Tutarsız: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.053867
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Devir Öncesi Yedek Bulunamadı: dört alan, iç kod yok, Nereye bağlantı
+    not ok 15 - Devir Öncesi Yedek Bulunamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.048914
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Devir Öncesi Yedek Bozuk: dört alan, iç kod yok, Nereye bağlantı
+    not ok 16 - Devir Öncesi Yedek Bozuk: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.053045
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Yedek Bu Devrin Değil: dört alan, iç kod yok, Nereye bağlantı
+    not ok 17 - Yedek Bu Devrin Değil: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.093468
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Onay Eksik: dört alan, iç kod yok, Nereye bağlantı
+    not ok 18 - Onay Eksik: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.05922
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Gerekçe Yazılmadı: dört alan, iç kod yok, Nereye bağlantı
+    not ok 19 - Gerekçe Yazılmadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.053471
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Parola Doğrulanamadı: dört alan, iç kod yok, Nereye bağlantı
+    not ok 20 - Parola Doğrulanamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.074832
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Devirden Sonra Kayıt Girilmiş: dört alan, iç kod yok, Nereye bağlantı
+    not ok 21 - Devirden Sonra Kayıt Girilmiş: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.080502
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Başka Bir Devir İşlemi Sürüyor: dört alan, iç kod yok, Nereye bağlantı
+    not ok 22 - Başka Bir Devir İşlemi Sürüyor: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.08086
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Bekleyen Geri Yükleme Var: dört alan, iç kod yok, Nereye bağlantı
+    not ok 23 - Bekleyen Geri Yükleme Var: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.055733
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Geri Al Öncesi Yedek Alınamadı: dört alan, iç kod yok, Nereye bağlantı
+    not ok 24 - Geri Al Öncesi Yedek Alınamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.051657
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Diskte Yer Yok: dört alan, iç kod yok, Nereye bağlantı
+    not ok 25 - Diskte Yer Yok: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.050382
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Onaydan Sonra Kayıt Girildi: dört alan, iç kod yok, Nereye bağlantı
+    not ok 26 - Onaydan Sonra Kayıt Girildi: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.049501
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Dosya Kullanımda: dört alan, iç kod yok, Nereye bağlantı
+    not ok 27 - Dosya Kullanımda: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.07553
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Devri Geri Alma Yarıda Kesildi: dört alan, iç kod yok, Nereye bağlantı
+    not ok 28 - Devri Geri Alma Yarıda Kesildi: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.056543
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Devri Geri Alma Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+    not ok 29 - Devri Geri Alma Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.080736
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Devri Geri Alma Program Açılırken Uygulanamadı: dört alan, iç kod yok, Nereye bağlantı
+    not ok 30 - Devri Geri Alma Program Açılırken Uygulanamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.058773
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Program Yeniden Başlatılacak: dört alan, iç kod yok, Nereye bağlantı
+    not ok 31 - Program Yeniden Başlatılacak: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.049199
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Arşiv Klasörü Taşınamadı: dört alan, iç kod yok, Nereye bağlantı
+    not ok 32 - Arşiv Klasörü Taşınamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.051439
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Bazı Belgeler Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+    not ok 33 - Bazı Belgeler Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.047866
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Geri Alma Program Açılırken Tamamlanacak: dört alan, iç kod yok, Nereye bağlantı
+    not ok 34 - Geri Alma Program Açılırken Tamamlanacak: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.048586
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Önce Ön İzleme Gerekli: dört alan, iç kod yok, Nereye bağlantı
+    not ok 35 - Önce Ön İzleme Gerekli: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.113932
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Ön Denetim Devri Durdurdu: dört alan, iç kod yok, Nereye bağlantı
+    not ok 36 - Ön Denetim Devri Durdurdu: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.062708
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Başka Bir Devir Sürüyor: dört alan, iç kod yok, Nereye bağlantı
+    not ok 37 - Başka Bir Devir Sürüyor: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.050133
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Şirket Bakımda: dört alan, iç kod yok, Nereye bağlantı
+    not ok 38 - Şirket Bakımda: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.04582
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Diskte Yer Yok: dört alan, iç kod yok, Nereye bağlantı
+    not ok 39 - Diskte Yer Yok: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.046436
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Devir Denetimi Tutmadı: dört alan, iç kod yok, Nereye bağlantı
+    not ok 40 - Devir Denetimi Tutmadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.0458
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Devir Yarıda Kesildi: dört alan, iç kod yok, Nereye bağlantı
+    not ok 41 - Devir Yarıda Kesildi: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.046045
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Açılış Kayıtları Yazılamadı: dört alan, iç kod yok, Nereye bağlantı
+    not ok 42 - Açılış Kayıtları Yazılamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.047704
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Devir Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+    not ok 43 - Devir Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.046299
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Şirket Bakımda: dört alan, iç kod yok, Nereye bağlantı
+    not ok 44 - Şirket Bakımda: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.107152
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Program Yeniden Başlatılmayı Bekliyor: dört alan, iç kod yok, Nereye bağlantı
+    not ok 45 - Program Yeniden Başlatılmayı Bekliyor: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.076132
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Son İşlem Tarihi Yıl Sonu Değil: dört alan, iç kod yok, Nereye bağlantı
+    not ok 46 - Son İşlem Tarihi Yıl Sonu Değil: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.052761
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Yıl Henüz Bitmedi: dört alan, iç kod yok, Nereye bağlantı
+    not ok 47 - Yıl Henüz Bitmedi: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.049766
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Cari Bakiye Tipi Seçilmedi: dört alan, iç kod yok, Nereye bağlantı
+    not ok 48 - Cari Bakiye Tipi Seçilmedi: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.051604
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Hesap Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+    not ok 49 - Hesap Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.049572
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Hesap Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+    not ok 50 - Hesap Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.049558
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Ön İzlemeden Sonra Kayıt Girildi: dört alan, iç kod yok, Nereye bağlantı
+    not ok 51 - Ön İzlemeden Sonra Kayıt Girildi: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.047798
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: KDV Mahsubu Yapılmamış Ay Var: dört alan, iç kod yok, Nereye bağlantı
+    not ok 52 - KDV Mahsubu Yapılmamış Ay Var: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.046205
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:76:5'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:77:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: DEVIR_TARGETS'in her hedefi istemcide eşlenmiş (bağlantısız Nereye kalmaz)
+    not ok 53 - DEVIR_TARGETS'in her hedefi istemcide eşlenmiş (bağlantısız Nereye kalmaz)
+      ---
+      duration_ms: 0.143307
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:94:3'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:95:82
+        Array.filter (<anonymous>)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:95:66)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: ana ekran hedefinin adresi /?devirGit, yönetim hedefi /admin.html\#sekme, sihirbaz adressiz
+    not ok 54 - ana ekran hedefinin adresi /?devirGit, yönetim hedefi /admin.html\#sekme, sihirbaz adressiz
+      ---
+      duration_ms: 0.076757
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:98:3'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:99:21)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: bilinmeyen hedef bağlantısız ekran adı; dört alansız ileti sunucunun cümlesi; boşsa Türkçe genel cümle
+    not ok 55 - bilinmeyen hedef bağlantısız ekran adı; dört alansız ileti sunucunun cümlesi; boşsa Türkçe genel cümle
+      ---
+      duration_ms: 0.076084
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:106:3'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:107:21)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: nedenler ve uyarılar iki ayrı başlık, sayılarıyla; hepsi birlikte
+    not ok 56 - nedenler ve uyarılar iki ayrı başlık, sayılarıyla; hepsi birlikte
+      ---
+      duration_ms: 0.27486
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:111:3'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:114:21)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: hata yanıtından nedenler: ileti.nedenler > nedenler > tek ileti > ileti metni
+    not ok 57 - hata yanıtından nedenler: ileti.nedenler > nedenler > tek ileti > ileti metni
+      ---
+      duration_ms: 0.137434
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:120:3'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:122:21)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..57
+not ok 1 - D5 saf — sunucunun ileti kataloğu ekranda dört alanla
+  ---
+  duration_ms: 7.877884
+  type: 'suite'
+  location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:70:1'
+  failureType: 'subtestsFailed'
+  error: '56 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: D5 saf — adımlar ve İleri düğmesi
+    # Subtest: Başlangıç: yıl seçilmeden kapalı
+    not ok 1 - Başlangıç: yıl seçilmeden kapalı
+      ---
+      duration_ms: 0.188538
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:131:3'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:132:31)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+      ...
+    # Subtest: Ön Denetim: sürerken / hatalıyken / 1 neden varken kapalı, nedeni ayrı cümle; neden yoksa açık
+    not ok 2 - Ön Denetim: sürerken / hatalıyken / 1 neden varken kapalı, nedeni ayrı cümle; neden yoksa açık
+      ---
+      duration_ms: 0.091526
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:135:3'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:136:21)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Seçenekler: Cari Bakiye Tipi seçilmeden kapalı; Ön İzleme: Denetle sürerken kapalı
+    not ok 3 - Seçenekler: Cari Bakiye Tipi seçilmeden kapalı; Ön İzleme: Denetle sürerken kapalı
+      ---
+      duration_ms: 0.067472
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:141:3'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:142:21)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Onay: kutudaki kod şirket koduyla aynı değilse kapalı; aynıysa ön denetim koşulu yine geçerli
+    not ok 4 - Onay: kutudaki kod şirket koduyla aynı değilse kapalı; aynıysa ön denetim koşulu yine geçerli
+      ---
+      duration_ms: 0.117882
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:146:3'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:147:21)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: devredilecek yıllar: son arşivden sonraki geçmiş yıl sonları, en çok üç, en yenisi önce
+    not ok 5 - devredilecek yıllar: son arşivden sonraki geçmiş yıl sonları, en çok üç, en yenisi önce
+      ---
+      duration_ms: 0.092803
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:151:3'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:152:31)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: adım adları yazım düzeninde ve beş adım
+    not ok 6 - adım adları yazım düzeninde ve beş adım
+      ---
+      duration_ms: 0.064374
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:157:3'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:158:31)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: aşama adları: bilinen aşama Türkçe, bilinmeyen genel cümle (iç ad ekrana çıkmaz); oran artan
+    not ok 7 - aşama adları: bilinen aşama Türkçe, bilinmeyen genel cümle (iç ad ekrana çıkmaz); oran artan
+      ---
+      duration_ms: 0.086846
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:160:3'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:161:21)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: yoklama: görünür sekmede 1 sn, gizli sekmede 5 sn
+    not ok 8 - yoklama: görünür sekmede 1 sn, gizli sekmede 5 sn
+      ---
+      duration_ms: 3.928005
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:167:3'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:168:21)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..8
+not ok 2 - D5 saf — adımlar ve İleri düğmesi
+  ---
+  duration_ms: 4.818187
+  type: 'suite'
+  location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:129:1'
+  failureType: 'subtestsFailed'
+  error: '8 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: D5 saf — 'bu dönem arşivde' notu (K = 31.12.2026)
+    # Subtest: devirsiz dosyada ve arşiv kipinde hiç not yok
+    not ok 1 - devirsiz dosyada ve arşiv kipinde hiç not yok
+      ---
+      duration_ms: 0.177612
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:175:3'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:176:21)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+      ...
+    # Subtest: dönemin başı K'den sonra → not yok; K'nin kendisi → not var (K dahil)
+    not ok 2 - dönemin başı K'den sonra → not yok; K'nin kendisi → not var (K dahil)
+      ---
+      duration_ms: 0.087994
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:179:3'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:180:21)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: dönemin tamamı K ve öncesi → 'hareketleri arşivde' cümlesi
+    not ok 3 - dönemin tamamı K ve öncesi → 'hareketleri arşivde' cümlesi
+      ---
+      duration_ms: 0.066045
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:183:3'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:184:31)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: K'yi aşan dönem → kısmi cümle (yalnız devir açılışı görünür)
+    not ok 4 - K'yi aşan dönem → kısmi cümle (yalnız devir açılışı görünür)
+      ---
+      duration_ms: 0.065465
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:189:3'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:191:10)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: iki arşiv varken dönemin yılının arşivi (2025 dönemi → 2025 arşivi), Tümü → son arşiv
+    not ok 5 - iki arşiv varken dönemin yılının arşivi (2025 dönemi → 2025 arşivi), Tümü → son arşiv
+      ---
+      duration_ms: 0.062679
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:196:3'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:197:21)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..5
+not ok 3 - D5 saf — 'bu dönem arşivde' notu (K = 31.12.2026)
+  ---
+  duration_ms: 0.558896
+  type: 'suite'
+  location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:173:1'
+  failureType: 'subtestsFailed'
+  error: '5 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: D5 saf — Devri Geri Al düğmesi
+    # Subtest: nedenler varken kapalı
+    not ok 1 - nedenler varken kapalı
+      ---
+      duration_ms: 0.163809
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:206:3'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:207:21)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+      ...
+    # Subtest: kod, GERİ AL (Türkçe büyük harf), parola, gerekçe sırayla istenir
+    not ok 2 - kod, GERİ AL (Türkçe büyük harf), parola, gerekçe sırayla istenir
+      ---
+      duration_ms: 0.10452
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:209:3'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:210:21)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: devirden sonra kayıt varsa ikinci onay (sayısıyla); yoksa istenmez
+    not ok 3 - devirden sonra kayıt varsa ikinci onay (sayısıyla); yoksa istenmez
+      ---
+      duration_ms: 0.063756
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:216:3'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:217:21)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 4 - D5 saf — Devri Geri Al düğmesi
+  ---
+  duration_ms: 0.441003
+  type: 'suite'
+  location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:203:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: D5 saf — Devir Raporu tablosu (ekran = PDF = Excel satırları)
+    # Subtest: her satır ve hücre ekranda, sıra aynı; uzun hücre kendi kaydırılabilir kutusunda; TOPLAM satırı işaretli
+    not ok 1 - her satır ve hücre ekranda, sıra aynı; uzun hücre kendi kaydırılabilir kutusunda; TOPLAM satırı işaretli
+      ---
+      duration_ms: 0.09466
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:233:3'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:234:21)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+      ...
+    # Subtest: rapor yoksa Türkçe cümle
+    not ok 2 - rapor yoksa Türkçe cümle
+      ---
+      duration_ms: 0.058246
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:241:3'
+      failureType: 'testCodeFailure'
+      error: 'hof-devir.js yüklenemedi: ENOENT'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      operator: 'fail'
+      stack: |-
+        Object.get (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:44:60)
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:242:21)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 5 - D5 saf — Devir Raporu tablosu (ekran = PDF = Excel satırları)
+  ---
+  duration_ms: 0.20051
+  type: 'suite'
+  location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:222:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: D5 — arşiv kipinin istek adresi (hof-core.js HOF.apiUrl)
+    # Subtest: arşivsiz pencerede adres eskisi gibi (şirket parametresi yoksa dokunulmaz)
+    not ok 1 - arşivsiz pencerede adres eskisi gibi (şirket parametresi yoksa dokunulmaz)
+      ---
+      duration_ms: 1.495303
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:258:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        undefined !== ''
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: ''
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:260:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: /?arsiv=2026 → her şirket isteğine hofArchive=2026; ortak yollara değil; yetki okuma listesine iner
+    not ok 2 - /?arsiv=2026 → her şirket isteğine hofArchive=2026; ortak yollara değil; yetki okuma listesine iner
+      ---
+      duration_ms: 0.869591
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:265:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + undefined
+        - '2026'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: '2026'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:267:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: geçersiz yıl ya da Yönetim sayfası → arşiv kipi yok
+    not ok 3 - geçersiz yıl ya da Yönetim sayfası → arşiv kipi yok
+      ---
+      duration_ms: 0.568093
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:274:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        undefined !== ''
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: ''
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:275:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: arşivde arşive giden yanıtların yazma bayrakları false (okuma bayrağı ve ortak yol yanıtı aynen); arşivsiz pencerede yanıt hiç değişmez
+    not ok 4 - arşivde arşive giden yanıtların yazma bayrakları false (okuma bayrağı ve ortak yol yanıtı aynen); arşivsiz pencerede yanıt hiç değişmez
+      ---
+      duration_ms: 0.611368
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:280:3'
+      failureType: 'testCodeFailure'
+      error: 'HOF.archiveReadOnly is not a function'
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:282:22)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: arşivin okuma yetkileri sunucunun yetki listesinde var ve hiçbiri yazma yetkisi değil
+    not ok 5 - arşivin okuma yetkileri sunucunun yetki listesinde var ve hiçbiri yazma yetkisi değil
+      ---
+      duration_ms: 0.526091
+      type: 'test'
+      location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:290:3'
+      failureType: 'testCodeFailure'
+      error: 'HOF.ARCHIVE_READ_PERMISSIONS is not iterable'
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:292:34)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..5
+not ok 6 - D5 — arşiv kipinin istek adresi (hof-core.js HOF.apiUrl)
+  ---
+  duration_ms: 4.212303
+  type: 'suite'
+  location: '/dev/shm/ana-d5-eski/test/devir-d5-saf.test.mjs:246:1'
+  failureType: 'subtestsFailed'
+  error: '5 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..6
+# tests 80
+# suites 6
+# pass 1
+# fail 79
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 331.099528

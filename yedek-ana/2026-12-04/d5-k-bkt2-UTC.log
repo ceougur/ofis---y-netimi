@@ -1,0 +1,93 @@
+
+■ Kurulum: yönetici girer, başlangıç tablosu; A Grubu, Ali Veli (60 gün önce 100, 10 gün önce 250 nakit tahsilat)
+  ✓ veri tabanı: Ali'nin 19.11.2026 – 29.11.2026 tahsilatı 250 (beklenen 250)
+  katalog: 64 rapor, tarih aralıklı 51, aralıkla birlikte başka süzgeci olan 26 (yalnız aralık / kategori: 25)
+
+■ 1. Raporlar → Tüm Raporlar
+
+■ 2. Cari Bazında Tahsilat: aralık yazılır (Ön İzle'ye basılmaz) → Grup: A Grubu → istek ve TOPLAM yazılan dönemle
+  ✓ istek dönemi 2026-11-19 – 2026-11-29 (beklenen yazılan 2026-11-19 – 2026-11-29; önceki dönem 2026-01-01 – 2026-12-31); yazım sırasında istek 0
+  ✓ kutular korundu: 2026-11-19 – 2026-11-29, seçili dönem düğmesi "", not ""
+  ✓ TOPLAM 250 = satırlar 250 = veri tabanı 250 (Ali; Bu Yıl olsaydı 350)
+  ✓ rapor başlığı dönemi: 19.11.2026 – 29.11.2026 · Tüm cariler · Grup: A Grubu
+
+■ 3. Geçersiz aralık: yarım tarih → Grup değişir → önceki dönem + neden kutuların altında; bitiş < başlangıç; Ön İzle istek göndermez; dönem düğmesi notu siler
+  ✓ yarım tarih: istek önceki dönemle 2026-11-19 – 2026-11-29
+  ✓ neden görünür: "Tarih eksik ya da hatalı yazıldı; rapor önceki dönemle (19.11.2026 – 29.11.2026) gösteriliyor."
+  ✓ kutular rapordaki dönemi gösterir: 2026-11-19 – 2026-11-29
+  ✓ ders 57: not varken denetimlerin stili aynı: [["from","12.5px","32px"],["to","12.5px","32px"],["type","12.5px","32px"],["group","12.5px","32px"],["subgroup","12.5px","32px"]]
+  ✓ 390 px: yatay taşma yok (belge 390 / pencere 390), not sağ kenarı 340
+  ✓ bitiş < başlangıç: istek önceki dönemle 2026-11-19 – 2026-11-29, grup uygulandı (19.11.2026 – 29.11.2026 · Tüm cariler · Grup: A Grubu)
+  ✓ neden: "Başlangıç tarihi bitiş tarihinden sonra olamaz; rapor önceki dönemle (19.11.2026 – 29.11.2026) gösteriliyor."
+  ✓ Ön İzle (bitiş < başlangıç): istek 0, not "Başlangıç tarihi bitiş tarihinden sonra olamaz; rapor önceki", bildirim "Başlangıç tarihi bitiş tarihinden sonra olamaz.Kopyala×"
+  ✓ Ön İzle (yarım tarih): istek 0 (önceden boş tarih sayılıp gidiyordu), not "Tarih eksik ya da hatalı yazıldı; rapor önceki dönemle (19.1"
+  ✓ dönem düğmesi (Bu Ay) notu sildi: not "", düğme thisMonth
+  ✓ Ön İzle (geçerli): istek 2026-11-19 – 2026-11-29, düğme ""
+
+■ 4. Canlı yenileme yazım sürerken: kutular korunur (arka plan yenilemesi yazılanı UYGULAMAZ), sonra süzgeç değişince yazılan alınır
+  ✓ canlı yenileme: 1 sessiz istek, dönemi 2026-01-01 – 2026-12-31 (uygulanmış dönem 2026-01-01 – 2026-12-31)
+  ✓ yazılan kutularda kaldı: 2026-11-19 – 2026-11-29
+  ✓ sonra Cari Türü değişti: istek 2026-11-19 – 2026-11-29
+
+■ 5. Cari seçici ve Sütunlar yolları (onPick, sütun kaydı)
+  ✓ Satış Faturaları: cari seçilince istek 2026-11-19 – 2026-11-29 (?from=2026-11-19&to=2026-11-29&account=account-dce8c29d-458a-41d5-804b-65eba84bf1b7&hofCompany=sirke)
+  ✓ Cari Ekstre · Sütunlar (Tarih gizlendi): istek 2026-11-19 – 2026-11-29, kutular 2026-11-19 – 2026-11-29
+
+■ 6. Bütün tarih aralıklı ve başka süzgeçli raporlar (26): aralık klavyeyle yazılır → başka süzgeç değişir → istek dönemi = yazılan
+  ✓ Cari Mizanı · Cari Türü: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+  ✓ Cari Ekstre · Fatura Kalemlerini Göster: istek 2026-11-19 – 2026-11-29 (önce 2026-11-19 – 2026-11-29); kutular 2026-11-19 – 2026-11-29
+  ✓ Tüm Cari Hareketleri · Cari Türü: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+  ✓ Cari Bazında Tahsilat · Cari Türü: istek 2026-11-19 – 2026-11-29 (önce 2026-11-19 – 2026-11-29); kutular 2026-11-19 – 2026-11-29
+  ✓ Grup Bazında Tahsilat ve Gecikme · Cari Türü: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+  ✓ Şüpheli Alacaklar · Durum: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+  ✓ Satış Faturaları · Cari: istek 2026-11-19 – 2026-11-29 (önce 2026-11-19 – 2026-11-29); kutular 2026-11-19 – 2026-11-29
+  ✓ Alış Faturaları · Cari: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+  ✓ İade Faturaları · Cari: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+  ✓ Çek / Senet Portföyü · Yön: istek 2026-11-19 – 2026-11-29 (önce  – 2026-12-04); kutular 2026-11-19 – 2026-11-29
+  ✓ Taksit Tahsilatları · Grup: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+  ✓ Banka Bakiye Raporu · Hesap Grubu: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+  ✓ Banka Hareket Raporu · Banka Hesabı: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+  ✓ Banka Masraf Raporu · Banka Hesabı: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+  ✓ POS Ödeme Takvimi · POS: istek 2026-11-19 – 2026-11-29 (önce  – 2026-12-04); kutular 2026-11-19 – 2026-11-29
+  ✓ Faturası Beklenen Komisyonlar · POS: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+  ✓ POS Satış Raporu · POS: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+  ✓ POS Komisyon Raporu · POS: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+  ✓ Günlük Banka Raporu · Banka Hesabı: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+  ✓ Aylık Banka Raporu · Banka Hesabı: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+  ✓ Bankalar Arası Transfer Raporu · Banka Hesabı: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+  ✓ Kasa ve Banka Transfer Raporu · Banka Hesabı: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+  ✓ Cari ve Banka Hareketleri · Hesap: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+  ✓ Fatura ve Banka Hareketleri · Hesap: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+  ✓ Taksit ve Banka Hareketleri · Hesap: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+  ✓ Banka ve POS Hareketleri · Yol: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+
+  F1 TABLOSU (rapor | değişen süzgeç | önceki dönem | istek dönemi):
+    Cari Mizanı | Cari Türü (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Cari Ekstre | Fatura Kalemlerini Göster (check) | 2026-11-19 – 2026-11-29 | 2026-11-19 – 2026-11-29
+    Tüm Cari Hareketleri | Cari Türü (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Cari Bazında Tahsilat | Cari Türü (select) | 2026-11-19 – 2026-11-29 | 2026-11-19 – 2026-11-29
+    Grup Bazında Tahsilat ve Gecikme | Cari Türü (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Şüpheli Alacaklar | Durum (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Satış Faturaları | Cari (account) | 2026-11-19 – 2026-11-29 | 2026-11-19 – 2026-11-29
+    Alış Faturaları | Cari (account) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    İade Faturaları | Cari (account) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Çek / Senet Portföyü | Yön (select) |  – 2026-12-04 | 2026-11-19 – 2026-11-29
+    Taksit Tahsilatları | Grup (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Banka Bakiye Raporu | Hesap Grubu (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Banka Hareket Raporu | Banka Hesabı (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Banka Masraf Raporu | Banka Hesabı (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    POS Ödeme Takvimi | POS (select) |  – 2026-12-04 | 2026-11-19 – 2026-11-29
+    Faturası Beklenen Komisyonlar | POS (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    POS Satış Raporu | POS (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    POS Komisyon Raporu | POS (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Günlük Banka Raporu | Banka Hesabı (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Aylık Banka Raporu | Banka Hesabı (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Bankalar Arası Transfer Raporu | Banka Hesabı (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Kasa ve Banka Transfer Raporu | Banka Hesabı (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Cari ve Banka Hareketleri | Hesap (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Fatura ve Banka Hareketleri | Hesap (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Taksit ve Banka Hareketleri | Hesap (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Banka ve POS Hareketleri | Yol (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+  ✓ sayfada JavaScript hatası yok
+
+Senaryo BKT-2 F1 (Rapor Merkezi yazılan tarih aralığı): 48 geçti, 0 kaldı. Ekranlar: test/e2e/artifacts/senaryo-bkt2-rapor-merkezi-252
