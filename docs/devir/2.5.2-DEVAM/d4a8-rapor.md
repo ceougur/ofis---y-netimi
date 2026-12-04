@@ -2,8 +2,8 @@
 
 Taban `t252-d4a8-taban` = 5eb8ca81b. Yedek dalı `claude/ajan-252-d4a8`. İş 0 (yeniden üretim, nasıl bozulur, kısa tasarım): `d4a8-tasarim.md`.
 
-SÜREN KOŞU: (1) `kahin8.sh` defter / sürücü / cari + `kuyruk1.sh pos` (başlangıç 04.12 02:39 UTC; kanıt `docs/kanit/2026-12-04/d4a8-kahin/`, `d4a8-is1-oneri/`); (2) `hiz8.sh` UTC eski-once +
-İstanbul yeni-once (özel kilit bekleniyor 02:41 UTC; kanıt `docs/kanit/2026-12-04/d4a8-hiz/`).
+SÜREN KOŞU (04.12 03:45 UTC): (1) `kahin8.sh` cari UTC / İstanbul + `kuyruk1.sh pos` (defter + sürücü BİTTİ §6; kanıt `docs/kanit/2026-12-04/d4a8-kahin/`, `d4a8-is1-oneri/`); (2) `hiz8z.sh`
+ön izleme bileşen zamanlaması UTC eski-once + İstanbul yeni-once (hız ana ölçümü BİTTİ §6b; kanıt `docs/kanit/2026-12-04/d4a8-hiz/`); (3) sırada İş 7 tam npm test dört parça.
 
 ## 1. Değişen gözlenebilir davranış (önce → sonra)
 
@@ -102,6 +102,44 @@ Değişen senaryolar (her ikisi iki TZ, iki cari seçeneği — `devir` ve `devi
 - POS senaryoları (s23, s72, rastgele-7): DEĞİŞMEDİ — 'pos-bekleyen' durması sürüyor (BM-D4A8-1).
 KÂHİNİN SONRAKİ BAKIMINA GİRDİ (kâhin değişmez — ders 5, 40): (1) S-D4A2-1 = A — K ve öncesinde KDV mahsubu yapılmamış ay devri durdurur (s04, s130: kâhin devri bekliyor); (2) TUR 7'den süren:
 POS bekleyen beklentisi (BM-D4A8-1 kararına bağlı) ve devir durduğunda arşiv satırları için sürücü etiketi.
+
+## 6b. HIZ (İş 5) ve 100 BİN SINIF TABLOSU (ölçüm kopyası `temiz-100k`; eski = taban 5eb8ca81b `/dev/shm/d4a8-eski/kod`, yeni = b17219ee4 `/dev/shm/d4a8-mut/kod` değişmemiş)
+Betikler `docs/kanit/2026-12-04/d4a8-hiz/betik-hiz8.sh.txt` + `betik-olc8.mjs.txt`; ham çıktı `hiz8-<eski|yeni>-<TZ>.json|log`, `kosu-hiz8.txt`. Her koşu `flock -x -w 3600 …/olcum.lock` içinde, kilitten sonra
+90 sn bekleme; sıra UTC'de eski önce, İstanbul'da yeni önce; her kod kendi taze veri kopyasında (`/dev/shm`), taslaklar (424) API ile silinir, admin parolası koşuya özgü geçici parola
+(bellekte; hiçbir dosyada yok). Akış her iki kodda AYNI: ön izleme 1 (ham) → KDV Mahsup Fişi 2021-01 … 2026-12 sırayla (programın kendi ucu) → ön izleme 2 → kuru koşu → ön izleme 3 → takaslı devir →
+yeniden aç → yeni yıl Defter Mutabakatı. Başlangıç yükü (1 dk) her koşuda ≤ 2 → GEÇERLİ.
+
+| adım (ms; olay döngüsü en çok ms) | eski UTC | yeni UTC | eski İstanbul | yeni İstanbul |
+|---|---|---|---|---|
+| başlangıç yükü (1 dk) | 0,63 | 1,07 | 1,36 | 0,61 |
+| ön izleme 1 (ham veri) | 15.316 (155) | 15.435 (144) | 16.042 (120) | 14.033 (152) |
+| ön izleme 2 (mahsuplu) | 15.183 (121) | 14.885 (193) | 14.796 (125) | 14.607 (149) |
+| kuru koşu | 46.443 (304) | 45.280 (286) | 46.345 (312) | 46.780 (331) |
+| ön izleme 3 | 15.372 (166) | 15.603 (166) | 14.302 (140) | 16.164 (179) |
+| takaslı devir | 42.509 (293) | 46.127 (321) | 44.574 (302) | 46.460 (327) |
+| yeni yıl Defter Mutabakatı | 2.571 · 92 / 92 | 2.541 · 92 / 92 | 2.323 · 92 / 92 | 2.388 · 92 / 92 |
+
+Okuma: ön izleme ve kuru koşu farkları iki yönde ve ±%8 içinde (sıra etkisi: her TZ'de ilk koşan kod ön izleme 1'de yavaş). Takaslı devir iki TZ'de de yenide yavaş (+3.618 ms %8,5 UTC — eski
+önce; +1.886 ms %4,2 İstanbul — yeni önce); bu turun takas yoluna eklediği tek iş ön denetimin KDV olgusu (yevmiye zaten kurulu, yalnız bir geçiş + iki sorgu). Bileşen payını programın kendi
+`zamanlama.onDenetim` alanıyla ayırmak için ek ölçüm (§6b-ek) koşuluyor. Olay döngüsü en çoğu en yüksek 331 ms (kuru koşu) — tabanda 312.
+
+100 BİN SINIF TABLOSU (DEVİR NEDEN DURDU; programın KENDİ ön izlemesi):
+| durum | eski kod | yeni kod |
+|---|---|---|
+| ham veri (hiç mahsup yok; KDV hareketleri Ekim 2022'de başlar) | DURDURUR yok; UYARIR aralik-mahsubu, yeniden-baslatma, erken-devir | DURDURUR `kdv-mahsup-yapilmamis` "KDV Mahsubu Yapılmamış Aylar Var" — 49 ay (Ekim 2022 … Ekim 2026); UYARIR aynı üçü |
+| KDV Mahsup Fişi 51 ay (2022-10 … 2026-12; 2021-01 … 2022-09 her biri 409 "Ocak 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.") | DURDURUR yok; UYARIR yeniden-baslatma, erken-devir | AYNI |
+| kuru koşu / takas / yeni yıl Mutabakatı | done, kırmızı değişmez yok / done / 92 / 92 | AYNI |
+
+Durma cümlesi (veriye dokunmadan, ön izleme 1, iki TZ aynı) AYNEN — başlık "KDV Mahsubu Yapılmamış Aylar Var"; ne oldu (4.775 karakter) ilk ve son parça: "Ekim 2022 KDV mahsubu yapılmamış (Hesaplanan
+KDV 26.961,74 TL, İndirilecek KDV 178.216,22 TL); Kasım 2022 KDV mahsubu yapılmamış (Hesaplanan KDV 1.191.320,26 TL, İndirilecek KDV 530.774,14 TL); … ; Ekim 2026 KDV mahsubu yapılmamış (Hesaplanan
+KDV 54.693,63 TL, İndirilecek KDV 62.671,86 TL)."; neden "Devredilen yılın günleri yeni yıl dosyasında kapalıdır; mahsup fişi devirden sonra yazılamaz ve devreden KDV yeni yıla geçmez, bu yüzden
+devir duruyor."; ne yapmalı (tek adım) "Devirden önce KDV Mahsubu'ndan Ekim 2022'yi, Kasım 2022'yi, Aralık 2022'yi, Ocak 2023'ü, … , Eylül 2026'yı ve Ekim 2026'yı sırayla mahsup edin, sonra devri
+yeniden başlatın."; nereye "Vergi › KDV Mahsup Fişi" (BM-D4A8-2); tam metin `hiz8-yeni-UTC.json` → `onIzleme1Durdurur`. Sonra kopyada mahsup yapıldı ve devir sürdü (tablo). İlk ölçüm (yalnız
+2026 mahsubu; `ilk-hiz8-*`) 39 ay (Ekim 2022 … Aralık 2025) için yine durdu — S-D4A8-2'nin kaynağı.
+Not: ham veride Kasım / Aralık 2026'nın kendi KDV hareketi yok (listede değil); 'aralik-mahsubu' UYARISI eski koddaki gibi sürer (Aralık listede değilse). Kendi hareketi olmayıp yalnız
+önceki aydan DEVREDEN KDV taşıyan ay (burada Kasım / Aralık 2026: mahsup ucu ikisini de 200 ile yazdı) kuralda durdurma nedeni DEĞİL (S4 yalnız AZALTAN kaydı taşır). Ekim 2026'ya kadar mahsup
+edilip Kasım / Aralık mahsup edilmeden devredilen dosyada Ocak 2027 KDV Özeti'nin devirli = devirsiz olup olmadığı ÖLÇÜLMEDİ (DOĞRULANMADI → SONRAKİ DEVİR TURUNA; küçük senaryoda
+"yalnız devreden KDV'li Aralık" maddesi).
 
 ## 7. POS TABLOSU (İş 1) — SÜRÜYOR (deney kopyası)
 
