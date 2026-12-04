@@ -1,0 +1,38 @@
+kilit alındı 17:20:29 · yük 1.65 1.48 1.29
+=== tur 1 · eski · 17:21:29 · GEÇERLİ
+kod /home/user/ofis---y-netimi · TZ UTC · yük 0.97 1.27 1.23 · devir satırı yoklaması planı: SCAN account_entries USING COVERING INDEX idx_account_entries_devir_run
+nakitAkisi: ms 3786 / 3341 / 3479 / 3312 / 4077 / 3637 · medyan 3558 · en az 3312 · özet 627ab46e492993a9
+alacakYaslandirma: ms 1719 / 1558 / 1613 / 1639 / 1610 / 1638 · medyan 1625.5 · en az 1558 · özet 257fbb2d28ffbc60
+yük (sonda) 1.40 1.34 1.25
+çıkış 0
+=== tur 1 · yeni · 17:22:28 · GEÇERLİ
+kod /dev/shm/ana-a611 · TZ UTC · yük 1.60 1.39 1.27 · devir satırı yoklaması planı: SCAN account_entries USING COVERING INDEX idx_account_entries_devir_run
+nakitAkisi: ms 3700 / 3519 / 3896 / 3547 / 3161 / 3649 · medyan 3598 · en az 3161 · özet 627ab46e492993a9
+alacakYaslandirma: ms 1498 / 1609 / 1758 / 1732 / 1740 / 1915 · medyan 1736 · en az 1498 · özet 257fbb2d28ffbc60
+yük (sonda) 1.35 1.36 1.27
+çıkış 0
+=== tur 2 · eski · 17:23:24 · GEÇERLİ
+kod /home/user/ofis---y-netimi · TZ UTC · yük 1.27 1.34 1.26 · devir satırı yoklaması planı: SCAN account_entries USING COVERING INDEX idx_account_entries_devir_run
+nakitAkisi: ms 3878 / 3995 / 4200 / 3503 / 3830 / 3608 · medyan 3854 · en az 3503 · özet 627ab46e492993a9
+alacakYaslandirma: ms 1694 / 1665 / 1527 / 1670 / 1623 / 1780 · medyan 1667.5 · en az 1527 · özet 257fbb2d28ffbc60
+yük (sonda) 1.62 1.41 1.29
+çıkış 0
+=== tur 2 · yeni · 17:24:21 · GEÇERLİ
+kod /dev/shm/ana-a611 · TZ UTC · yük 1.53 1.40 1.29 · devir satırı yoklaması planı: SCAN account_entries USING COVERING INDEX idx_account_entries_devir_run
+nakitAkisi: ms 3508 / 3365 / 3243 / 3293 / 3392 / 3571 · medyan 3378.5 · en az 3243 · özet 627ab46e492993a9
+alacakYaslandirma: ms 1600 / 1555 / 1719 / 1992 / 1820 / 1661 · medyan 1690 · en az 1555 · özet 257fbb2d28ffbc60
+yük (sonda) 1.52 1.42 1.30
+çıkış 0
+=== tur 3 · eski · 17:25:17 · GEÇERLİ
+kod /home/user/ofis---y-netimi · TZ UTC · yük 1.41 1.40 1.29 · devir satırı yoklaması planı: SCAN account_entries USING COVERING INDEX idx_account_entries_devir_run
+nakitAkisi: ms 3387 / 3148 / 3238 / 3361 / 3334 / 3338 · medyan 3336 · en az 3148 · özet 627ab46e492993a9
+alacakYaslandirma: ms 1736 / 1904 / 1892 / 1897 / 2140 / 1724 · medyan 1894.5 · en az 1724 · özet 257fbb2d28ffbc60
+yük (sonda) 1.23 1.36 1.28
+çıkış 0
+=== tur 3 · yeni · 17:26:11 · GEÇERLİ
+kod /dev/shm/ana-a611 · TZ UTC · yük 1.15 1.33 1.27 · devir satırı yoklaması planı: SCAN account_entries USING COVERING INDEX idx_account_entries_devir_run
+nakitAkisi: ms 3368 / 3636 / 3462 / 3503 / 3360 / 3129 · medyan 3415 · en az 3129 · özet 627ab46e492993a9
+alacakYaslandirma: ms 1595 / 1914 / 1604 / 1776 / 1591 / 1755 · medyan 1679.5 · en az 1591 · özet 257fbb2d28ffbc60
+yük (sonda) 1.35 1.35 1.28
+çıkış 0
+=== bitti 17:27:10 · 1.35 1.35 1.28 1/135 27920

@@ -1,0 +1,401 @@
+{
+ "load": "0.65 0.71 1.06",
+ "drafts": 424,
+ "failed": 0,
+ "olcum": {
+  "devirsiz-alacakYaslandirma": {
+   "status": 200,
+   "ms": [
+    13432,
+    2105,
+    1855
+   ],
+   "medyan": 2105,
+   "donguEnCok": 2101,
+   "ozet": "ae71810e75ff5eb5",
+   "satir": 200,
+   "url": "/api/workspace/report-center/alacak-yaslandirma"
+  },
+  "devirsiz-nakitAkisi": {
+   "status": 200,
+   "ms": [
+    4704,
+    4155,
+    3652
+   ],
+   "medyan": 4155,
+   "donguEnCok": 4008,
+   "ozet": "a1e0422d659d157d",
+   "satir": 513,
+   "url": "/api/workspace/overview/nakit-akisi?overdue=1&from=2026-01-01&to=2027-12-31"
+  },
+  "devirsiz-altHesapMizani": {
+   "status": 200,
+   "ms": [
+    451,
+    231,
+    237
+   ],
+   "medyan": 237,
+   "donguEnCok": 450,
+   "ozet": "3873722c006b2b19",
+   "satir": 9,
+   "url": "/api/workspace/bank/sub-trial?from=2026-01-01&to=2026-12-31"
+  },
+  "devirsiz-hesapMizani": {
+   "status": 200,
+   "ms": [
+    3366,
+    2654,
+    2928
+   ],
+   "medyan": 2928,
+   "donguEnCok": 0,
+   "ozet": "90f4eef994bbba8e",
+   "satir": 34,
+   "url": "/api/workspace/ledger?from=2026-01-01&to=2026-12-31"
+  },
+  "devirsiz-vadeTakip": {
+   "status": 200,
+   "ms": [
+    599,
+    592,
+    523
+   ],
+   "medyan": 592,
+   "donguEnCok": 581,
+   "ozet": "fc8ea67caa789fee",
+   "satir": 5000,
+   "url": "/api/workspace/overview/vade-takip?preset=open&sources=plan"
+  }
+ },
+ "mahsup": [
+  {
+   "month": "2021-01",
+   "status": 409
+  },
+  {
+   "month": "2021-02",
+   "status": 409
+  },
+  {
+   "month": "2021-03",
+   "status": 409
+  },
+  {
+   "month": "2021-04",
+   "status": 409
+  },
+  {
+   "month": "2021-05",
+   "status": 409
+  },
+  {
+   "month": "2021-06",
+   "status": 409
+  },
+  {
+   "month": "2021-07",
+   "status": 409
+  },
+  {
+   "month": "2021-08",
+   "status": 409
+  },
+  {
+   "month": "2021-09",
+   "status": 409
+  },
+  {
+   "month": "2021-10",
+   "status": 409
+  },
+  {
+   "month": "2021-11",
+   "status": 409
+  },
+  {
+   "month": "2021-12",
+   "status": 409
+  },
+  {
+   "month": "2022-01",
+   "status": 409
+  },
+  {
+   "month": "2022-02",
+   "status": 409
+  },
+  {
+   "month": "2022-03",
+   "status": 409
+  },
+  {
+   "month": "2022-04",
+   "status": 409
+  },
+  {
+   "month": "2022-05",
+   "status": 409
+  },
+  {
+   "month": "2022-06",
+   "status": 409
+  },
+  {
+   "month": "2022-07",
+   "status": 409
+  },
+  {
+   "month": "2022-08",
+   "status": 409
+  },
+  {
+   "month": "2022-09",
+   "status": 409
+  },
+  {
+   "month": "2022-10",
+   "status": 200
+  },
+  {
+   "month": "2022-11",
+   "status": 200
+  },
+  {
+   "month": "2022-12",
+   "status": 200
+  },
+  {
+   "month": "2023-01",
+   "status": 200
+  },
+  {
+   "month": "2023-02",
+   "status": 200
+  },
+  {
+   "month": "2023-03",
+   "status": 200
+  },
+  {
+   "month": "2023-04",
+   "status": 200
+  },
+  {
+   "month": "2023-05",
+   "status": 200
+  },
+  {
+   "month": "2023-06",
+   "status": 200
+  },
+  {
+   "month": "2023-07",
+   "status": 200
+  },
+  {
+   "month": "2023-08",
+   "status": 200
+  },
+  {
+   "month": "2023-09",
+   "status": 200
+  },
+  {
+   "month": "2023-10",
+   "status": 200
+  },
+  {
+   "month": "2023-11",
+   "status": 200
+  },
+  {
+   "month": "2023-12",
+   "status": 200
+  },
+  {
+   "month": "2024-01",
+   "status": 200
+  },
+  {
+   "month": "2024-02",
+   "status": 200
+  },
+  {
+   "month": "2024-03",
+   "status": 200
+  },
+  {
+   "month": "2024-04",
+   "status": 200
+  },
+  {
+   "month": "2024-05",
+   "status": 200
+  },
+  {
+   "month": "2024-06",
+   "status": 200
+  },
+  {
+   "month": "2024-07",
+   "status": 200
+  },
+  {
+   "month": "2024-08",
+   "status": 200
+  },
+  {
+   "month": "2024-09",
+   "status": 200
+  },
+  {
+   "month": "2024-10",
+   "status": 200
+  },
+  {
+   "month": "2024-11",
+   "status": 200
+  },
+  {
+   "month": "2024-12",
+   "status": 200
+  },
+  {
+   "month": "2025-01",
+   "status": 200
+  },
+  {
+   "month": "2025-02",
+   "status": 200
+  },
+  {
+   "month": "2025-03",
+   "status": 200
+  },
+  {
+   "month": "2025-04",
+   "status": 200
+  },
+  {
+   "month": "2025-05",
+   "status": 200
+  },
+  {
+   "month": "2025-06",
+   "status": 200
+  },
+  {
+   "month": "2025-07",
+   "status": 200
+  },
+  {
+   "month": "2025-08",
+   "status": 200
+  },
+  {
+   "month": "2025-09",
+   "status": 200
+  },
+  {
+   "month": "2025-10",
+   "status": 200
+  },
+  {
+   "month": "2025-11",
+   "status": 200
+  },
+  {
+   "month": "2025-12",
+   "status": 200
+  },
+  {
+   "month": "2026-01",
+   "status": 200
+  },
+  {
+   "month": "2026-02",
+   "status": 200
+  },
+  {
+   "month": "2026-03",
+   "status": 200
+  },
+  {
+   "month": "2026-04",
+   "status": 200
+  },
+  {
+   "month": "2026-05",
+   "status": 200
+  },
+  {
+   "month": "2026-06",
+   "status": 200
+  },
+  {
+   "month": "2026-07",
+   "status": 200
+  },
+  {
+   "month": "2026-08",
+   "status": 200
+  },
+  {
+   "month": "2026-09",
+   "status": 200
+  },
+  {
+   "month": "2026-10",
+   "status": 200
+  },
+  {
+   "month": "2026-11",
+   "status": 200
+  },
+  {
+   "month": "2026-12",
+   "status": 200
+  }
+ ],
+ "onIzleme2Ms": 17890,
+ "onIzleme2State": "done",
+ "onIzleme2Durdurur": [],
+ "dryMs": 49934,
+ "dryState": "done",
+ "dryKirmizi": [
+  "devirli-devirsiz-bekleyen",
+  "mutabakat-yeni-yil"
+ ],
+ "onIzleme3Ms": 15200,
+ "onIzleme3State": "done",
+ "onIzleme3Durdurur": [],
+ "takasMs": 46970,
+ "takasState": "stopped",
+ "takasNedenler": [
+  {
+   "kod": "degismez",
+   "seviye": "durdurur",
+   "baslik": "Devir Denetimi Tutmadı",
+   "neOldu": "Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı) ve Mutabakat Testi (Yeni Yıl).",
+   "neden": "Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı.",
+   "neYapmali": [
+    "Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın.",
+    "Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin.",
+    "Sorun sürerse Devir Raporu'nu destek ekibine iletin."
+   ],
+   "nereye": {
+    "ekran": "Yönetim › Sistem › Mutabakat Testi",
+    "hedef": "admin:integrity"
+   },
+   "git": {
+    "ekran": "Yönetim › Sistem › Mutabakat Testi",
+    "hedef": "admin:integrity"
+   },
+   "metin": "Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı) ve Mutabakat Testi (Yeni Yıl). Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı. Yapılacaklar: (1) Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın. (2) Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin. (3) Sorun sürerse Devir Raporu'nu destek ekibine iletin. Gidilecek yer: Yönetim › Sistem › Mutabakat Testi. Verileriniz değişmedi; hazırlanan kopyalar silindi.",
+   "guvence": "Verileriniz değişmedi; hazırlanan kopyalar silindi."
+  }
+ ],
+ "loadEnd": "1.05 1.01 1.08"
+}

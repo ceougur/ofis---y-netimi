@@ -1,0 +1,13 @@
+kod /home/user/ofis---y-netimi · TZ UTC · yük 0.09 0.63 1.05
+taslak silme: 424 taslak, 0 başarısız (hazırlık)
+devirsiz-alacakYaslandirma: 200 · ms 13432 / 2105 / 1855 (medyan 2105) · döngü en çok 2101 · özet ae71810e75ff5eb5 · satır 200
+devirsiz-nakitAkisi: 200 · ms 4704 / 4155 / 3652 (medyan 4155) · döngü en çok 4008 · özet a1e0422d659d157d · satır 513
+devirsiz-altHesapMizani: 200 · ms 451 / 231 / 237 (medyan 237) · döngü en çok 450 · özet 3873722c006b2b19 · satır 9
+devirsiz-hesapMizani: 200 · ms 3366 / 2654 / 2928 (medyan 2928) · döngü en çok 0 · özet 90f4eef994bbba8e · satır 34
+devirsiz-vadeTakip: 200 · ms 599 / 592 / 523 (medyan 592) · döngü en çok 581 · özet fc8ea67caa789fee · satır 5000
+mahsup: 51 ay yazıldı
+onIzleme2 done 17890 ms · DURDURUR []
+kuru koşu done 49934 ms · kırmızı değişmez devirli-devirsiz-bekleyen, mutabakat-yeni-yil
+onIzleme3 done 15200 ms · DURDURUR []
+takas stopped 46970 ms · [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı) ve Mutabakat Testi (Yeni Yıl).","neden":"Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı.","neYapmali":["Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın.","Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin.","Sorun sürerse Devir Raporu'nu destek ekibine iletin."],"nereye":{"ekran":"Yönetim › Sistem › Mutabakat Testi","hedef":"admin:integrity"},"git":{"ekran":"Yönetim › Sistem › Mutabakat Testi","hedef":"admin:integrity"},"metin":"Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı) ve Mutabakat Testi (Yeni Yıl). Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı. Yapılacaklar: (1) Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın. (2) Ön İzleme'yi yeniden
+yük (sonda) 1.05 1.01 1.08

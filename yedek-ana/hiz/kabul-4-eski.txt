@@ -1,0 +1,48 @@
+HIZ KABUL · kod /home/user/ofis---y-netimi (76e20afe7) · nproc 4 · başta 1.40 1.18 1.42 1/122 24979 · 16:55:29
+=== olc-yazim.mjs · başta 1.40 1.18 1.42 1/122 24986 
+kod /home/user/ofis---y-netimi · veri /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/ana-kabul/kopya · yük (başta) 1.40 1.18 1.42
+açılış 20724 ms
+veri: 1484 cari, 102295 cari satırı, 34026 fatura, 13992 kart, 11554 Kasa satırı, 3710 kayıt tahsilatı; en kalabalık cari 129 satır
+dönem kilidi: ''
+açılış sonrası kapı sayacı: {} · son run bölümleri (en büyük 8): [["plans",11210],["ledger",2439],["links",934],["bank",625],["accounts",581],["cents",516],["stock",342],["cheques",298]]
+Borç Yaz #1 (cari account-c76d48dd-a0bb-4137-9a77-3805e2d9ac66~1): durum 200 · toplam 170.5 ms · olay döngüsü en çok 163.8 ms · lastTx {"marksMs":0.1,"guardMs":9.5,"moneyMs":0.5} · kapı yolu scoped · kapı 9.1 ms (run 0, kilit 0) · tablolar ["account_entries"]
+    bölümler (en büyük 10): scoped=7.8 s.party=6.6 s.bank=0.4 s.rows=0.3 s.scope=0.2 s.lock=0.1 s.links=0.1
+    kapsam: {"parties":1,"plans":0,"cheques":0,"invoices":0,"items":0,"money":0,"events":0,"heavyParties":0,"built":116}
+nakit tahsilat #1 (en kalabalık cari account-d002cfb7-3833-49e3-bf65-2efc30940e4f): durum 200 · toplam 160.7 ms · olay döngüsü en çok 157.5 ms · lastTx {"marksMs":0.1,"guardMs":14,"moneyMs":0.1} · kapı yolu scoped · kapı 11.2 ms (run 0, kilit 0) · tablolar ["fin_events","account_entries"]
+    bölümler (en büyük 10): scoped=10.8 s.party=4.3 s.bank=3.3 s.money=2.7 s.rows=0.3 s.scope=0.2 s.links=0 s.lock=0
+    kapsam: {"parties":1,"plans":0,"cheques":0,"invoices":0,"items":0,"money":1,"events":1,"heavyParties":0,"built":131}
+Borç Yaz #2 (cari account-c76d48dd-a0bb-4137-9a77-3805e2d9ac66~1): durum 200 · toplam 130.9 ms · olay döngüsü en çok 0 ms · lastTx {"marksMs":0.1,"guardMs":6.4,"moneyMs":0.1} · kapı yolu scoped · kapı 6.4 ms (run 0, kilit 0) · tablolar ["account_entries"]
+    bölümler (en büyük 10): scoped=6.3 s.party=5.2 s.rows=0.7 s.bank=0.3 s.links=0 s.lock=0 s.scope=0
+    kapsam: {"parties":1,"plans":0,"cheques":0,"invoices":0,"items":0,"money":0,"events":0,"heavyParties":0,"built":117}
+nakit tahsilat #2 (en kalabalık cari account-d002cfb7-3833-49e3-bf65-2efc30940e4f): durum 200 · toplam 148.1 ms · olay döngüsü en çok 0 ms · lastTx {"marksMs":0,"guardMs":8.5,"moneyMs":0.1} · kapı yolu scoped · kapı 8.3 ms (run 0, kilit 0) · tablolar ["fin_events","account_entries"]
+    bölümler (en büyük 10): scoped=8.1 s.party=4.2 s.bank=2 s.money=1.6 s.rows=0.2 s.scope=0.1 s.links=0 s.lock=0
+    kapsam: {"parties":1,"plans":0,"cheques":0,"invoices":0,"items":0,"money":1,"events":1,"heavyParties":0,"built":132}
+Kasa Giriş: durum 200 · toplam 9.6 ms · olay döngüsü en çok 0 ms · lastTx {"marksMs":0.1,"guardMs":4.6,"moneyMs":0.1} · kapı yolu scoped · kapı 4.4 ms (run 0, kilit 0) · tablolar ["fin_events","cash_entries"]
+    bölümler (en büyük 10): scoped=4.2 s.money=2 s.bank=1.7 s.rows=0.2 s.scope=0.2 s.lock=0
+    kapsam: {"parties":0,"plans":0,"cheques":0,"invoices":0,"items":0,"money":1,"events":1,"heavyParties":0,"built":1}
+kapı sayacı (sonda): {"temiz":5}
+yük (sonda) 1.26 1.16 1.41
+çıkış 0 · sonda 1.26 1.16 1.41 1/123 25000
+=== olc-kart.mjs · başta 1.26 1.16 1.41 1/123 25006 
+kod /home/user/ofis---y-netimi · veri /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/ana-kabul/kopya · yük (başta) 1.26 1.16 1.41
+açılış 18521 ms
+veri: 1484 cari, 102295 cari satırı, 34026 fatura, 13992 kart; ölçülen kart plan-aa6e56f8-791a-4203-b94c-c119ff3f32de (2 taksit; carisinin satırı 100)
+tur 1 · yük 1.24 1.16 1.40
+  YAZIM kart tahsilatı: 200 · 883.8 ms · olay döngüsü en çok 879.8 ms · kapı yolu scoped · kapı 18.7 ms
+  kart GET (yazımdan hemen sonra): 200 · 3.2 ms · olay döngüsü en çok 0 ms
+  zil / takvim (yazımdan sonra ilk): 200 · 1770.8 ms · olay döngüsü en çok 7 ms
+  Vade Takip (yazımdan sonra ilk): 200 · 1378.1 ms · olay döngüsü en çok 1366.3 ms
+  zil / takvim (ılık): 200 · 214.9 ms · olay döngüsü en çok 80.5 ms
+  Vade Takip (ılık): 200 · 1287.8 ms · olay döngüsü en çok 1276.1 ms
+  nakit akışı (ılık): 200 · 3466.7 ms · olay döngüsü en çok 3340.8 ms
+tur 2 · yük 1.22 1.16 1.40
+  YAZIM kart tahsilatı: 200 · 825.9 ms · olay döngüsü en çok 824.2 ms · kapı yolu scoped · kapı 47.1 ms
+  kart GET (yazımdan hemen sonra): 200 · 2 ms · olay döngüsü en çok 0 ms
+  zil / takvim (yazımdan sonra ilk): 200 · 1692.3 ms · olay döngüsü en çok 6.5 ms
+  Vade Takip (yazımdan sonra ilk): 200 · 1442.1 ms · olay döngüsü en çok 1426.1 ms
+  zil / takvim (ılık): 200 · 217.5 ms · olay döngüsü en çok 83.2 ms
+  Vade Takip (ılık): 200 · 1299.4 ms · olay döngüsü en çok 1287.7 ms
+  nakit akışı (ılık): 200 · 4094.6 ms · olay döngüsü en çok 3944.7 ms
+yük (sonda) 1.51 1.22 1.42
+çıkış 0 · sonda 1.51 1.22 1.42 1/117 25021
+bitti 16:56:35
