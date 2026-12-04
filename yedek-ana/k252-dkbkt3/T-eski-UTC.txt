@@ -1,0 +1,6 @@
+(node:21309) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+DEPO=/dev/shm/ana-dkbkt3-eski PROB=T TZ=UTC başlangıç işaret=null
+  SONUÇ T1 (düşen ön izleme + yazılan tarih): Başlangıç kutusu önce '2026-01-15' → para olayından sonra '2026-01-15', odak to, ana alan yeniden kuruldu 0, ön izleme isteği 0
+  SONUÇ T2 (düşen ön izleme → Cari Ekstre, cari arama 'Al'): arama kutusu önce 'Al' → 3 para olayından sonra 'Al', odak cari arama, ana alan yeniden kuruldu 0
+  sayfa hataları: yok
