@@ -1,0 +1,64 @@
+# D4a TUR 11 — rapor taslağına hız / sürücü / R mutantı / a8e147c23 bölümlerini yazar (bir kez). python3 -I rapor-doldur-1.py <rapor>
+import sys
+p = sys.argv[1]
+s = open(p, encoding="utf-8").read()
+HIZ = """Ölçüm düzeni: `hiz11.sh` (temiz-100k kopyası → taslak silme → devirsiz okumalar ×3 → 72 ay KDV mahsubu → ön izleme → kuru koşu → ön izleme → takas → yeni yıl Mutabakat → devirli
+okumalar ×3 + alt ↔ ana), özel kilit, başta 90 sn bekleme, yük 1 dk ≤ 2 (GEÇERLİ). Kod: taban 7bb56d471 (`/dev/shm/d4a11-eski`), bu tur 5ab6a874c. UTC 'yeni-önce', İstanbul 'eski-önce'.
+Değerler ms; "3 çağrı" = ilk (soğuk) / ikinci / üçüncü; tam tablo `docs/kanit/2026-12-04/d4a11-hiz/hiz-tablo.txt`.
+
+| yol | UTC taban medyan (soğuk) | UTC bu tur | İstanbul taban | İstanbul bu tur | özet |
+|---|---|---|---|---|---|
+| devirsiz Alacak Yaşlandırma | 1.791 (10.072) | 1.804 (11.030) | 1.920 (11.199) | 1.975 (11.633) | AYNI |
+| devirsiz Nakit Akış Projeksiyonu | 3.852 | 4.148 | 3.745 | 4.229 | AYNI |
+| devirsiz Alt Hesap Mizanı | 299 | 214 | 231 | 218 | AYNI |
+| devirsiz Hesap Mizanı | 2.852 | 2.799 | 2.840 | 3.205 | AYNI |
+| devirsiz Vade Takip | 544 | 591 | 587 | 636 | AYNI |
+| devirli Alacak Yaşlandırma | 1.126 | 1.190 | 1.278 | 1.188 | FARKLI (beklenen, İş 1) |
+| devirli Nakit Akış Projeksiyonu | 2.204 | 2.035 | 2.361 | 2.384 | AYNI |
+| devirli Alt Hesap Mizanı 2027 | 6 (soğuk 40) | 7 (soğuk 51) | 8 (45) | 8 (60) | FARKLI (beklenen, İş 4) |
+| devirli Alt Hesap Mizanı 2026 | 4 (35) | 6 (57) | 5 (37) | 5 (43) | FARKLI (beklenen) |
+| devirli Hesap Mizanı 2027 / 2026 | 944 / 1.063 | 1.144 / 1.003 | 1.167 / 1.042 | 1.069 / 1.207 | AYNI |
+| devirli Vade Takip | 469 | 481 | 581 | 632 | AYNI |
+| devir ön izleme (2. / 3.) | 15.823 / 15.146 | 15.315 / 15.676 | 16.693 / 17.928 | 17.522 / 17.035 | — |
+| kuru koşu | 46.104 | 47.587 | 51.077 | 50.718 | — |
+| takas | 45.867 | 45.931 | 49.383 | 51.179 | — |
+| yeni yıl Mutabakat | 2.462 (92/92) | 2.849 (92/92) | 3.075 (92/92) | 2.568 (92/92) | — |
+
+Yorum: devir işlemleri ve devirli okumalar iki TZ'de karşılıklı (biri hızlı, öbürü yavaş) — gürültü sınırında; Hesap Mizanı'na bu tur DOKUNMADI. İlk UTC koşusundaki (55155d30e öncesi)
+devirli Alt Hesap Mizanı soğuk çağrısı 5.639 / 5.600 ms idi (§8) — bu turda 51 / 57 ms (taban 40 / 35; fark ~10–20 ms, yalnız ilk çağrıda, devir olayı aramasının kendisi).
+DEVİRSİZ Nakit Akış Projeksiyonu iki TZ'de de bu turda yüksek göründüğü (+%8 / +%13) için ODAK ÖLÇÜMÜ yapıldı (`nakit-hiz.sh`: aynı veri kopyası, taban / bu tur sırayla üç tur, her
+yol 1 ısınma + 6 çağrı; birleşik medyan, yalnız GEÇERLİ turlar — `d4a11-hiz/nakit-ozet.txt`):
+| kod | Nakit Akış Projeksiyonu taban → bu tur | Alacak Yaşlandırma taban → bu tur |
+|---|---|---|
+| 5ab6a874c, UTC | 3.522 → 3.670 (+%4,2; en az 3.298 → 3.150) | 1.714 → 1.772 (+%3,4) |
+| a8e147c23, UTC | 3.736 → 4.014 (+%7,5; taban 1. tur GEÇERSİZ, n 12 ↔ 18; en az 3.544 → 3.443) | 1.873 → 1.902 (+%1,5) |
+| a8e147c23, İstanbul | 3.836 → 3.683 (−%4,0) | 1.754 → 1.791 (+%2,1) |
+a8e147c23 ile devirsiz dosyada yaşlandırma sorgusu tabanla BAYT BAYT aynı (ek sıra anahtarı yalnız devir satırı varken; yoklama planı "SCAN account_entries USING COVERING INDEX
+idx_account_entries_devir_run" — devirsiz dosyada boş kısmi dizin). Bu iki yolun sunucu tarafında başka değişen kod yok (çağıranlar §3). Kalan farklar yönü değişen gürültü
+(tur içi dağılım ±%10). SONUÇ: ölçülebilir kötüleşme YOK; devirli 100 bin dosyada a8e147c23 yalnız tek satırlık yoklama ekler (ayrıca tam ölçülmedi — DENENMEYEN)."""
+SUR = """| koşu | kod | senaryo × TZ | AYNI | U | P | K | R | SINIFLANMADI | ÖLÇÜLEMEDİ | SUSMA | red farkı | adım farkı | düğüm sayısı (geçti / başarısız / atlanan) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| taban UTC | 7bb56d471 | 365 | 19.290 | 2.036 | 18 | 174 | 46 | 8 | 834 | 44 | 28 | 24 | 20.308 / 160 / 444 |
+| bu tur UTC | 55155d30e ağacı | 365 | AYNI | | | | | | | | | | 20.308 / 160 / 444 |
+| taban İstanbul | 7bb56d471 | 365 | AYNI | | | | | | | | | | 20.308 / 160 / 444 |
+| bu tur İstanbul | 9c8c3415f ağacı (koşu sırasında a8e147c23 yazıldı — §16) | 365 | AYNI | | | | | | | | | | 20.308 / 160 / 444 |
+Normalleştirilmiş satır karşılaştırması (`kahin-karsi.py`): taban ↔ bu tur yalnız 'Ölçüm (olay döngüsü en çok)' satırında farklı (süre). Kâhin cari: 129 senaryo, 30.417 denetim,
+0 fark, 7 bilinen sınır, 640 yapım aşaması — taban = bu tur, iki TZ, satır farkı 0; kâhin defter: 187 denetim, 0 fark, 0 yakalanmayan mutasyon — taban = bu tur, iki TZ.
+Sürücünün 160 başarısız düğümü tabanda da AYNI (bu turun eklediği yok). Not: ilk zincirdeki sürücü İstanbul koşuları zincirin süre sınırında kesildi; ayrı yeniden koşuldu
+(`kahin-*-2.out`)."""
+reps = [
+ ("Mutantlar R1 / R2: ⟨R1R2⟩.", "Mutantlar R1 / R2 YAKALANDI (iki TZ; §7)."),
+ ("bu tur UTC (ilk koşu, 55155d30e öncesi kod) — İstanbul ve 5ab6a874c ile UTC: ⟨HIZ2⟩)", "taban ↔ bu tur 5ab6a874c, UTC ve İstanbul; ilk UTC koşusu 55155d30e öncesi kodla `hiz11-*-UTC-ilk`)"),
+ ("(UTC ilk koşu; ikinci koşular ⟨HIZ2⟩)", "(UTC ilk koşu + 5ab6a874c ile UTC ve İstanbul — beşi de AYNI)"),
+ ("### MUHASEBE SÜRÜCÜSÜ (red / ölçülemedi, taban ↔ bu tur): ⟨SURUCU⟩", "### MUHASEBE SÜRÜCÜSÜ (red / ölçülemedi, taban ↔ bu tur)\n" + SUR),
+ ("⟨HIZ⟩", HIZ),
+ ("| R1 | yenileyici düşen ön izlemede de çalışır | ⟨R1⟩ | | |", "| R1 | yenileyici düşen ön izlemede de çalışır | YAKALANDI (8/22) | YAKALANDI (8/22) | \"✗ T1 para olayı: Başlangıç kutusu '2026-10-25' kalır (kutu '2026-12-04')\" — taban nedeniyle aynı |"),
+ ("| R2 | ön izleme varken para olayında yenilemez | ⟨R2⟩ | | |", "| R2 | ön izleme varken para olayında yenilemez | YAKALANDI (20/22) | YAKALANDI (20/22) | \"✗ N0 ağ hatasız: para olayından sonra ön izleme yenilendi (istek 0)\" + \"ön izleme yeni tutarı gösterir (105,00)\" |"),
+ ("birlikte); sonuç özetleri değişmedi (0a5e31f9…, 4f53cda1…). Geçerli ölçüm ⟨HIZ2⟩.", "birlikte); sonuç özetleri değişmedi (0a5e31f9…, 4f53cda1…). Geçerli ölçüm (§6 HIZ): soğuk 51 / 57 ms UTC, 60 / 43 ms İstanbul (taban 40 / 35, 45 / 37)."),
+ ("  İstanbul ⟨SURUCU-COMMIT⟩.", "  İstanbul 9c8c3415f ağacıyla başladı; a8e147c23 (devirsiz yaşlandırma sorgusu) koşu sürerken yazıldı — senaryolar ayrı süreçte yüklendiği için bir kısmı yeni dosyayı\n  okumuş olabilir; iki sürüm de devirsizde aynı SQL'i, devirlide aynı sırayı üretir, sayılar taban ile birebir aynı çıktı."),
+]
+for a, b in reps:
+    assert s.count(a) == 1, a[:50]
+    s = s.replace(a, b)
+open(p, "w", encoding="utf-8").write(s)
+print("tamam")

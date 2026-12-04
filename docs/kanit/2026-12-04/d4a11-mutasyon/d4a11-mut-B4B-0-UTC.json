@@ -1,16 +1,16 @@
 {
   "ad": "d4a11-mut-B4B-0-UTC",
   "komut": "node --test --test-concurrency=1 test/devir-d4a11-yaslandirma.test.mjs test/devir-d4a1-uzman.test.mjs",
-  "commit": "b24c894097a748b988c6125cffc30df14790ae40",
+  "commit": "55155d30e829109f9958623b109fa7230a7619e8",
   "dal": "HEAD",
-  "kirli": 1,
+  "kirli": 2,
   "izlenmeyen": 1,
   "platform": "linux 6.18.44-fc-v1252 x64",
   "node": "v22.23.4",
   "cpu": 4,
   "bellek_gb": 16,
-  "basladi": "2026-12-04T12:11:49.456Z",
-  "sure_sn": 24.1,
+  "basladi": "2026-12-04T15:07:03.130Z",
+  "sure_sn": 16.6,
   "cikis_kodu": 1,
   "sinyal": null,
   "zaman_asimi": false,
@@ -58,6 +58,6 @@
   ],
   "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a11/kanit/2026-12-04/d4a11-mut-B4B-0-UTC.log",
   "klasor": "/dev/shm/d4a11-mut",
-  "ham_cikti_sha256": "ef35b05e2c7464f667ebda70d751af292c98bb021cd0e94c9148287cb904eac8",
-  "ham_cikti_bayt": 39796
+  "ham_cikti_sha256": "71c38715b78cc519b9a1f01272be2494f45ea599657a3dfdf935d599576d2c80",
+  "ham_cikti_bayt": 39098
 }

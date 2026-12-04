@@ -1,72 +1,68 @@
 TAP version 13
-# (node:28867) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (node:16615) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 # (Use `node --trace-warnings ...` to show where the warning was created)
 # Subtest: D4a tur 1 — uzmanın ilk kabul testi (ekran / rapor) + S-UZ-1 + devir satırı koruması
     # Subtest: ön koşul (veri tabanı, ders 3): devirli dosyada ≤K satır yok; açılış satırları devir_run ile; 02.01 tahsilat aynen; taban 31.12.2026
     ok 1 - ön koşul (veri tabanı, ders 3): devirli dosyada ≤K satır yok; açılış satırları devir_run ile; 02.01 tahsilat aynen; taban 31.12.2026
       ---
-      duration_ms: 1.952298
+      duration_ms: 3.19996
       type: 'test'
       ...
     # Subtest: uzman: güncel açık bakiye 5.000 (cari kartı) — devirli = devirsiz
     ok 2 - uzman: güncel açık bakiye 5.000 (cari kartı) — devirli = devirsiz
       ---
-      duration_ms: 11.564122
+      duration_ms: 19.693148
       type: 'test'
       ...
     # Subtest: uzman: Ocak tahsilatı 1.000 — Cari Bazında Tahsilat (ekran = PDF = Excel), açılış dahil DEĞİL; devirli = devirsiz
     ok 3 - uzman: Ocak tahsilatı 1.000 — Cari Bazında Tahsilat (ekran = PDF = Excel), açılış dahil DEĞİL; devirli = devirsiz
       ---
-      duration_ms: 182.698115
+      duration_ms: 97.305565
       type: 'test'
       ...
     # Subtest: uzman: Cari Listesi'nin Tahsilat Dönemi (Bu Ay) 1.000 — açılış dahil DEĞİL; devirli = devirsiz
     ok 4 - uzman: Cari Listesi'nin Tahsilat Dönemi (Bu Ay) 1.000 — açılış dahil DEĞİL; devirli = devirsiz
       ---
-      duration_ms: 12.728464
+      duration_ms: 16.691832
       type: 'test'
       ...
     # Subtest: uzman: yaşlandırma raporunda faturanın ASIL vadesi — Vade Gecikme 16 gün (20.12.2026 → 05.01.2027), 1–30 gün 5.000; devirli = devirsiz (ekran = PDF = Excel)
     ok 5 - uzman: yaşlandırma raporunda faturanın ASIL vadesi — Vade Gecikme 16 gün (20.12.2026 → 05.01.2027), 1–30 gün 5.000; devirli = devirsiz (ekran = PDF = Excel)
       ---
-      duration_ms: 58.106073
+      duration_ms: 63.078538
       type: 'test'
       ...
     # Subtest: DEVİRLİ = DEVİRSİZ (Ocak): satış / tahsilat / ödeme ve Kasa / banka raporlarının özeti
     ok 6 - DEVİRLİ = DEVİRSİZ (Ocak): satış / tahsilat / ödeme ve Kasa / banka raporlarının özeti
       ---
-      duration_ms: 121.438391
+      duration_ms: 71.174078
       type: 'test'
       ...
     # Subtest: devir satırı korunur (409 devir-row, DEVİR NEDEN DURDU iletisi): cari açılış satırı düzeltilemez / silinemez; veri tabanı aynen
     ok 7 - devir satırı korunur (409 devir-row, DEVİR NEDEN DURDU iletisi): cari açılış satırı düzeltilemez / silinemez; veri tabanı aynen
       ---
-      duration_ms: 11.864143
+      duration_ms: 9.452493
       type: 'test'
       ...
     # Subtest: banka: açılış günü K+1 (01.01.2027), devir açılışı Açılışı Düzelt ile değişmez; devirden SONRA açılan hesabın kendi açılışı düzeltilir
     ok 8 - banka: açılış günü K+1 (01.01.2027), devir açılışı Açılışı Düzelt ile değişmez; devirden SONRA açılan hesabın kendi açılışı düzeltilir
       ---
-      duration_ms: 86.5564
+      duration_ms: 57.594522
       type: 'test'
       ...
     1..8
 ok 1 - D4a tur 1 — uzmanın ilk kabul testi (ekran / rapor) + S-UZ-1 + devir satırı koruması
   ---
-  duration_ms: 5817.44009
+  duration_ms: 3277.794679
   type: 'suite'
   ...
-# (node:28867) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-# (Use `node --trace-warnings ...` to show where the warning was created)
-# (node:28867) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-# (Use `node --trace-warnings ...` to show where the warning was created)
-# (node:28867) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (node:16615) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 # (Use `node --trace-warnings ...` to show where the warning was created)
 # Subtest: D4a TUR 11 — uzman verisi vade 30.11.2026: yaşlandırma asıl vadeyle 31–60 gün, iki devir seçeneğinde devirli = devirsiz
     # Subtest: borc-alacak: Vade Gecikme 36, 1–30 gün 0, 31–60 gün 5.000; satır ('Faturasız' dışında) devirli = devirsiz
     not ok 1 - borc-alacak: Vade Gecikme 36, 1–30 gün 0, 31–60 gün 5.000; satır ('Faturasız' dışında) devirli = devirsiz
       ---
-      duration_ms: 10.771623
+      duration_ms: 9.814329
       type: 'test'
       location: '/dev/shm/d4a11-mut/test/devir-d4a1-uzman.test.mjs:171:5'
       failureType: 'testCodeFailure'
@@ -104,34 +100,36 @@ ok 1 - D4a tur 1 — uzmanın ilk kabul testi (ekran / rapor) + S-UZ-1 + devir s
     # Subtest: sadece-bakiye: Vade Gecikme 36, 1–30 gün 0, 31–60 gün 5.000; satır ('Faturasız' dışında) devirli = devirsiz
     ok 2 - sadece-bakiye: Vade Gecikme 36, 1–30 gün 0, 31–60 gün 5.000; satır ('Faturasız' dışında) devirli = devirsiz
       ---
-      duration_ms: 7.969923
+      duration_ms: 9.414335
       type: 'test'
       ...
     1..2
 not ok 2 - D4a TUR 11 — uzman verisi vade 30.11.2026: yaşlandırma asıl vadeyle 31–60 gün, iki devir seçeneğinde devirli = devirsiz
   ---
-  duration_ms: 7195.284672
+  duration_ms: 5722.050975
   type: 'suite'
   location: '/dev/shm/d4a11-mut/test/devir-d4a1-uzman.test.mjs:151:1'
   failureType: 'subtestsFailed'
   error: '1 subtest failed'
   code: 'ERR_TEST_FAILURE'
   ...
-# (node:28975) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (node:16747) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 # (Use `node --trace-warnings ...` to show where the warning was created)
-# (node:28975) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (node:16747) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:16747) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 # (Use `node --trace-warnings ...` to show where the warning was created)
 # Subtest: D4a TUR 11 — devirden sonra Alacak Yaşlandırma devirli = devirsiz (sınıf tablosu, iki seçenek)
     # Subtest: ön koşul (veri tabanı, ders 3): 'Borç ve Alacakları Aktar' vadesiz Borç Toplamı satırı yazdı, açık kalem asıl vadesiyle; bakiyeler devirli = devirsiz
     ok 1 - ön koşul (veri tabanı, ders 3): 'Borç ve Alacakları Aktar' vadesiz Borç Toplamı satırı yazdı, açık kalem asıl vadesiyle; bakiyeler devirli = devirsiz
       ---
-      duration_ms: 19.175186
+      duration_ms: 17.749356
       type: 'test'
       ...
     # Subtest: borc-alacak: S1–S9 her carinin yaşlandırma satırı ('Faturasız' dışında) devirli = devirsiz; S10 bilinen fark aynen
     not ok 2 - borc-alacak: S1–S9 her carinin yaşlandırma satırı ('Faturasız' dışında) devirli = devirsiz; S10 bilinen fark aynen
       ---
-      duration_ms: 29.227422
+      duration_ms: 18.729465
       type: 'test'
       location: '/dev/shm/d4a11-mut/test/devir-d4a11-yaslandirma.test.mjs:101:5'
       failureType: 'testCodeFailure'
@@ -548,19 +546,19 @@ not ok 2 - D4a TUR 11 — uzman verisi vade 30.11.2026: yaşlandırma asıl vade
     # Subtest: sadece-bakiye: S1–S9 her carinin yaşlandırma satırı ('Faturasız' dışında) devirli = devirsiz; S10 bilinen fark aynen
     ok 3 - sadece-bakiye: S1–S9 her carinin yaşlandırma satırı ('Faturasız' dışında) devirli = devirsiz; S10 bilinen fark aynen
       ---
-      duration_ms: 21.519696
+      duration_ms: 16.511594
       type: 'test'
       ...
     # Subtest: özet: Toplam devirli = devirsiz (Toplam Gecikmiş S10'un bilinen farkı kadar ayrışır: 700)
     ok 4 - özet: Toplam devirli = devirsiz (Toplam Gecikmiş S10'un bilinen farkı kadar ayrışır: 700)
       ---
-      duration_ms: 17.449824
+      duration_ms: 13.936242
       type: 'test'
       ...
     1..4
 not ok 3 - D4a TUR 11 — devirden sonra Alacak Yaşlandırma devirli = devirsiz (sınıf tablosu, iki seçenek)
   ---
-  duration_ms: 10203.723185
+  duration_ms: 5338.654177
   type: 'suite'
   location: '/dev/shm/d4a11-mut/test/devir-d4a11-yaslandirma.test.mjs:19:1'
   failureType: 'subtestsFailed'
@@ -575,4 +573,4 @@ not ok 3 - D4a TUR 11 — devirden sonra Alacak Yaşlandırma devirli = devirsiz
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 24766.56716
+# duration_ms 15463.596786
