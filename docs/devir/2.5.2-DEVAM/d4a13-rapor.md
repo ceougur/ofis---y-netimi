@@ -12,8 +12,13 @@ Taban t252-d4a13-taban = 7a2b6adc8. Yedek dalı claude/ajan-252-d4a13.
 - İş 2 (X): DUR — BAŞ MİMAR KARARI GEREKİYOR (dosya sınırı; aşağıda). KOD YAZILMADI.
 - İş 3, İş S, İş V: YAPILMADI → SONRAKİ DEVİR TURUNA (D4a TUR 14) — görev metninin 'zaman yetmezse' kuralı (X'in DUR'u + zorunlu kanıt 6–9 önce).
 - Kuru birleşim (21:0x UTC): çalışma dalı c1ae77592 ve KİLİT 4b-2 de524e421 ile `git merge-tree --write-tree` ÇAKIŞMASIZ (801b49de4 / b2af73111); KİLİT 4b-2 ile ortak dosya YOK.
-- SÜREN KOŞU: kâhin (yeni) 20:53 UTC başladı (ölçüm kilidi bekleniyor) → docs/kanit/2026-12-04/d4a13-kahin/; mutasyon UTC (kilit bekleniyor) → docs/kanit/2026-12-04/d4a13-mutasyon/;
-  kapsam testi (yeni + taban, iki TZ; kilit bekleniyor) → docs/kanit/2026-12-04/d4a13-o2/kapsam*/.
+- Kapsam testi: yeni iki TZ 1 / 1; taban iki TZ 0 / 1 (neden: "sıfırlamada silinmeyen B tabloları: payment_openings, vat_invoice_openings") — 86d45c3d6.
+- Kâhin defter (yeni) iki TZ 187 / 187, 0 fark (21:16 UTC). İlk kâhin zinciri 21:23 UTC'de arka plan süre sınırına takıldı (sürücü UTC yarıda — BELİRSİZ, ders 55; yalnız o adımdan
+  yeniden başlatıldı).
+- Mutasyon UTC: 7 mutantın 6'sı ÖLDÜ; M4 (ledgerPlansOf işaretlemez — şüpheli alacak yolu) YAŞADI → iki sonda (sınıf (a), şüpheli 02.12 ve 03.12): yeni ↔ mutant şüpheli kaydı,
+  Değersiz Alacak sınırı (01.12 / 02.12 / 04.12), Hesap Mizanı 120 / 128 ve Mutabakat BİREBİR (kanıt d4a13-mutasyon/m4-sonda/) → gözlenebilir fark bulunamadı; SONRAKİ SÜRÜME (aşağıda).
+- SÜREN KOŞU (21:30 UTC): kâhin yeni sürücü UTC → sürücü İst → cari UTC → cari İst (arka plan, docs/kanit/2026-12-04/d4a13-kahin/); mutasyon İstanbul (docs/kanit/2026-12-04/d4a13-mutasyon/Europe-Istanbul/).
+  Sırada: kâhin taban, komşu (iki TZ), hız (ölçüm kilidi), tam npm test (4 parça).
 
 ## X — İŞ 2: DUR (BAŞ MİMAR KARARI GEREKİYOR — dosya sınırı; KOD YAZILMADI)
 Görev metninin kuralı: "X.6 dosya sınırının DIŞINA çıkmak gerekirse DUR". Tasarım (TUR 9 §X.2 (1c) + (3)) POS satışının MODÜL SATIRINI (carinin tahsilat satırı
