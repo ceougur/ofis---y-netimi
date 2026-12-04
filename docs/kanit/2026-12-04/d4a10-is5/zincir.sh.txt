@@ -1,0 +1,16 @@
+#!/bin/bash
+# D4a TUR 10 — İş 5: v2.5.1 verisinden zincir, iki TZ (sırayla). Veri: /dev/shm/d4a10-v251-veri (uret.mjs, tohum 2510).
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+V=$S/d4a10/v251
+R=/home/user/ofis---y-netimi/.claude/worktrees/agent-af7a8d8caebf7f60c
+export HUKUK_LICENSE_URL=http://127.0.0.1:9
+for TZV in UTC Europe/Istanbul; do
+  TZE=$(echo $TZV | tr '/' '-')
+  IS=/dev/shm/d4a10-zincir/$TZE
+  rm -rf "$IS" && mkdir -p "$IS" || exit 1
+  TZ=$TZV TMPDIR=/dev/shm/d4a10-tmp ROOT=$R VERI=/dev/shm/d4a10-v251-veri IS=$IS timeout -k 5 1500 bash $S/yuk-kilit.sh node --disable-warning=ExperimentalWarning $V/zincir.mjs > $V/zincir-$TZE.txt 2>&1
+  echo "zincir $TZV cikis $?"
+  cp "$IS/zincir-sonuc.json" $V/zincir-sonuc-$TZE.json 2>/dev/null
+  grep -E "^SONUC|^FARK|^BILINEN" $V/zincir-$TZE.txt | head -20
+  rm -rf "$IS"
+done
