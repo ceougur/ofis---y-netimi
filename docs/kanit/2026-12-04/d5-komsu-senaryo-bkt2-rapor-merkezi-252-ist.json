@@ -1,0 +1,32 @@
+{
+  "ad": "d5-komsu-senaryo-bkt2-rapor-merkezi-252-ist",
+  "komut": "npm run test:senaryo-bkt2-rapor-merkezi-252",
+  "commit": "660b0960ab05a6b181e63044602aef8072ae98a6",
+  "dal": "worktree-agent-a56c8e16f02901553",
+  "kirli": 20,
+  "izlenmeyen": 7,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T19:49:03.213Z",
+  "sure_sn": 144.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 48,
+    "gecen": 48,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-04/d5-komsu-senaryo-bkt2-rapor-merkezi-252-ist.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a56c8e16f02901553",
+  "ham_cikti_sha256": "7597039aa43aea39d5fb205728db362804b7abac08e3f5169c538d2d4bdf7e52",
+  "ham_cikti_bayt": 10069
+}

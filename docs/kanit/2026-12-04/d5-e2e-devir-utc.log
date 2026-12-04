@@ -1,4 +1,4 @@
-(node:22786) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(node:29524) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
   ✓ ön koşul: cari bakiyesi 1.000 (1.200 − 500 + 300) — 1000
   ✓ Yönetim'de 'Yıl Sonu Devri' sekmesi var
@@ -15,12 +15,17 @@
   ✓ iç kod ekranda yok
   ✓ İleri pasif
   ✓ pasif İleri'nin nedeni görünür: “Devri durduran 1 neden var. Hepsini giderip Yeniden Denetle'ye basın; ondan sonra devam edebilirsiniz.”
+  [ekrandaki neden] KDV Mahsubu Yapılmamış Ay Var | Ne Oldu | Aralık 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 200,00 TL, İndirilecek KDV 0,00 TL). | Neden Duruyor | Devredilen yılın günleri yeni yıl dosyasında kapalıdır; mahsup fişi devirden sonra yazılamaz ve devreden KDV yeni yıla geçmez, bu yüzden devir duruyor. Verileriniz değişmedi. | Ne Yapmalı | Devirden önce Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Aralık 2026'yı mahsup edin, sonra devri yeniden başlatın. | Nereye | Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur
+  [ekrandaki neden] Program Yeniden Başlatılacak | Ne Oldu | İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir. | Neden Önemli | Devir sırasında öbür kullanıcıların bağlantısı kesilir. | Ne Yapmalı | Devirden önce öbür kullanıcılara haber verin. | Nereye | Ayarlar › Yıl Sonu Devri
+  [ekrandaki neden] Aralık Belgeleri Tamamlandı mı? | Ne Oldu | Son işlem tarihinin üzerinden 5 gün geçti. | Neden Önemli | Geç gelen Aralık belgesi devirden sonra yalnız Devri Yenile ile girilebilir. | Ne Yapmalı | Aralık faturalarının geldiğini ve Aralık beyannamesinin verildiğini denetleyin. | Nereye | Faturalar
   ✓ DURDURUR varken form gönderimi (Enter) adımı geçirmez
   ✓ Nereye: yeni sekmede KDV Mahsup Fişi, Aralık 2026 seçili
   ✓ Nereye: adres çubuğunda yönlendirme parametresi kalmaz
   ✓ veri tabanında Aralık 2026 mahsubu var
   ✓ Yeniden Denetle → durduran neden yok, İleri açık
   ✓ neden yazısı kalktı
+  [ekrandaki neden] Program Yeniden Başlatılacak | Ne Oldu | İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir. | Neden Önemli | Devir sırasında öbür kullanıcıların bağlantısı kesilir. | Ne Yapmalı | Devirden önce öbür kullanıcılara haber verin. | Nereye | Ayarlar › Yıl Sonu Devri
+  [ekrandaki neden] Aralık Belgeleri Tamamlandı mı? | Ne Oldu | Son işlem tarihinin üzerinden 5 gün geçti. | Neden Önemli | Geç gelen Aralık belgesi devirden sonra yalnız Devri Yenile ile girilebilir. | Ne Yapmalı | Aralık faturalarının geldiğini ve Aralık beyannamesinin verildiğini denetleyin. | Nereye | Faturalar
   ✓ Seçenekler: Borç ve Alacakları Aktar seçili gelir
   ✓ Ön İzleme: Devir Raporu satırları ekranda = API (76 / 76)
   ✓ PDF / Excel bağlantıları bu ön izlemenin
@@ -44,6 +49,7 @@
   ✓ arşive yazma 403 ({"status":403,"code":"archive-read-only"})
   ✓ 'Arşiv Yalnız Görüntülenir' penceresi sunucunun cümlesiyle
   ✓ arşiv sekmesinin istekleri arşive gider (kasa 50475)
+  ✓ arşivde üst başlık görünür ve şeridin altında ({"text":"5 OCAK 2027 SALI baslangic 1","top":49,"height":92,"visibility":"visible","opacity":"1","color":"rgb(28, 42, 49)","children":3,"html":"<button data-loc=\"client/src/pages/Home.tsx:84\" class=\"mobile-menu\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-menu\" data-loc=\"client/src/pag"})
   ✓ Çalışma Yılına Dön: şerit yok, adres arşivsiz
   ✓ Geçen Ay (Aralık 2026): not “Bu dönemin hareketleri 2026 arşivinde: 2026 yılı 31.12.2026 tarihinde devredildi. [Arşivi Aç]”
   ✓ Bu Yıl (2027): not yok (“”)
@@ -60,7 +66,7 @@
   ✓ kayıt varken ikinci onaysız Geri Al pasif
   ✓ nedeni görünür
   ✓ form dolu → Geri Al açık
-2026-12-04T06:00:32.306Z [WARN] Yarıda kalan devri geri alma (2026) açılışta tamamlandı: arşiv kaydı kaldırıldı, arşiv klasörü /dev/shm/d5-tmp/destekofis-d5-devir-icgffX/data/arsiv/silinen/2027-01-05T07-00-00-000Z/2026 yerine taşındı.
+2026-12-04T06:00:30.057Z [WARN] Yarıda kalan devri geri alma (2026) açılışta tamamlandı: arşiv kaydı kaldırıldı, arşiv klasörü /dev/shm/d5-tmp/destekofis-d5-devir-0bdPRr/data/arsiv/silinen/2027-01-05T07-00-00-000Z/2026 yerine taşındı.
   ✓ Geri Al'da program yeniden başladı (2)
   ✓ Geri Al: şirketin verisi devir öncesiyle AYNI (veri özeti)
   ✓ 2026 arşivi listeden kalktı
@@ -72,4 +78,4 @@
   ✓ yetkisiz: sihirbaz çizilmez
   ✓ sayfa hatası yok ()
 
-senaryo-d5-devir-252: 70 denetim geçti, 0 başarısız
+senaryo-d5-devir-252: 71 denetim geçti, 0 başarısız

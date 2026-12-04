@@ -1,4 +1,4 @@
-(node:18170) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(node:31249) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
   ✓ ön koşul: cari bakiyesi 1.000 (1.200 − 500 + 300) — 1000
   ✗ beklenmeyen: page.waitForSelector: Timeout 20000ms exceeded.

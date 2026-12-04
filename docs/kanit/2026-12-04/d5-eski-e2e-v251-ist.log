@@ -1,4 +1,4 @@
-(node:18882) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(node:31982) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
   ✓ veri üreten program v2.5.1
   ✓ 2.5.1'de sayılar: müşteri 1850, tedarikçi -600, kasa 21350, stok 8

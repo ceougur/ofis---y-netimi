@@ -1,4 +1,4 @@
-(node:17912) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(node:30894) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
   ✓ veri üreten program v2.5.1
   ✓ 2.5.1'de sayılar: müşteri 1850, tedarikçi -600, kasa 21350, stok 8
@@ -6,6 +6,8 @@
   ✓ 2.5.1 verisi Ön Denetim: ekran = API (durdurur 0/0, uyarı 2/2: Program Yeniden Başlatılacak, Aralık Belgeleri Tamamlandı mı?)
   ✓ “Program Yeniden Başlatılacak”: başlık ekranda, iç kod yok
   ✓ “Aralık Belgeleri Tamamlandı mı?”: başlık ekranda, iç kod yok
+  [ekrandaki neden] Program Yeniden Başlatılacak | Ne Oldu | İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir. | Neden Önemli | Devir sırasında öbür kullanıcıların bağlantısı kesilir. | Ne Yapmalı | Devirden önce öbür kullanıcılara haber verin. | Nereye | Ayarlar › Yıl Sonu Devri
+  [ekrandaki neden] Aralık Belgeleri Tamamlandı mı? | Ne Oldu | Son işlem tarihinin üzerinden 5 gün geçti. | Neden Önemli | Geç gelen Aralık belgesi devirden sonra yalnız Devri Yenile ile girilebilir. | Ne Yapmalı | Aralık faturalarının geldiğini ve Aralık beyannamesinin verildiğini denetleyin. | Nereye | Faturalar
   ✓ İleri durumu nedenlere uygun (0 durduran)
   ✓ program yeniden başladı (1)
   ✓ müşteri: arşiv 1.600 / çalışma yılı 1.850 — 1600 / 1850
