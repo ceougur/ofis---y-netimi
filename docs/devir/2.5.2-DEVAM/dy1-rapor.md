@@ -32,3 +32,18 @@ Kırmızı nedenleri iki TZ'de AYNI (sayılar ayıklanınca kırmızı listesi m
 | 8 · `devir-d4a8-kdv-mahsup` | 1 / 5; (1)(2)(4) "expected 1, actual 0"; (3) "kdvMahsupsuzIletisi yok (taban)"; (5) yeşil (§4) | 1 / 5 · 1 / 5 | (1)(2)(4) `0 !== 1`; (3) `kdvMahsupsuzIletisi yok (taban)` `'undefined'` ≠ `'function'`; (5) yeşil | AYNI |
 
 İŞ 1 SONUCU: 16 iddia, 16 AYNI, 0 FARKLI. Hiçbir kırmızı "dosya bulunamadı / modül yüklenmedi / sözdizimi" nedenli değil. Yeni kodda (sınama ağacı) iki TZ yeşilleri: tam test (İş 6) + İş 2 komşu koşusu.
+
+## İŞ 5 — MUTASYON (her tur KENDİ ucunda; seyrek kopyalar `/dev/shm/dy1-m6` = t252-d4a6-uc d30be786e, `/dev/shm/dy1-m7` = t252-d4a7-uc 5eb8ca81b, `/dev/shm/dy1-m8` = t252-d4a8-uc 634d859e5)
+
+Betikler turların kendi betikleri; YALNIZ kopya / çıktı yolu değişti (`dy1-d4a678/betik/mutasyon{6,7,8}-dy1.py.txt`; TUR 8 betiğindeki iç `yuk-kilit.sh` sarması çıkarıldı — dış koşu zaten
+yuk-kilit altında, iç içe kilit ölçüm beklerken kilitlenirdi). Her betik `kanit.mjs kos` ile koştu; kayıt hükmü "BELİRSİZ (özet satırı tanınmadı)" — betiğin çıktısı TAP değil; sonuç
+betiğin JSON'unda (`dy1-d4a678/mut/m6-mutasyon-<TZ>.json`, `m7-mutasyon.json`, `m8-mutasyon-<TZ>.json`) ve kaydın `.log`'unda. Bütün kopyalar koşudan sonra temiz (izlenen dosya farkı 0).
+
+| Tur · betik | Raporda söylenen | Benim koşum UTC | Benim koşum İstanbul | Yaşayan | Sonuç |
+|---|---|---|---|---|---|
+| 6 · `betik-mutasyon6` (27 mutant) | 25 öldü, M06 + M24 EŞDEĞER (§10) | 25 / 27 öldü | 25 / 27 öldü | M06, M24 (ikisi de raporda gerekçeli EŞDEĞER) | AYNI |
+| 7 · `betik-mutasyon` (19 mutant; betik iki TZ'yi kendi koşar) | tur 2: 19 / 19 iki TZ (§7) | 19 / 19 ("ÖLDÜ (iki TZ)") | (aynı koşu) | yok | AYNI |
+| 8 · `betik-mutasyon8` (8 mutant: K1–K7 + M02) | tur 2: 8 / 8 iki TZ (§5) | 8 / 8 | SÜRÜYOR (ölçüm kilidini bekliyor) | yok (UTC) | AYNI (UTC) |
+
+Yaşayan mutantlar (eksik test adayı): M06 (`general-ledger.mjs` stockOpeningValue devirRun dalı) ve M24 (`devir-worker.mjs` ön denetim DURDURUR denetimi) — TUR 6 §10'un EŞDEĞER gerekçesi
+(M06: değer ÷ miktar × miktar kuruş farkı 0; M24: rota aynı listeyle 409 verir, işçi ikinci savunma) bu turda YENİDEN ÜRETİLMEDİ → DOĞRULANMADI (gerekçe), mutantların yaşaması DOĞRULANDI.
