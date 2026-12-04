@@ -104,3 +104,77 @@ dosyasında `plan_entries` satırı (03.01.2027) Taksit Tahsilatları / Cari Baz
 | 12 | net bakiyesi sıfır cari (açık kalem + avans eşit) | net 0 → madde YOK; ekstrede satırlar durur | Z (satırsız); açık kalem + avans DENENMEDİ |
 | 13 | bakiyesi tamamı şüpheliye ayrılmış cari | 120 maddesi yok; B 128 / A 519 | S'nin 400'ü kontrol hesabında — tamamı ayrılmış DENENMEDİ |
 | 14 | süzgeçli (kapı) yükleme — carinin yalnız bazı devir satırları | grup yalnız yüklenen satırlarla; cari süzgeci bütün satırları yükler | kapı testleri (komşu) |
+
+## §X POS TAŞIMA TASARIMI (İş 7 — BM-D4A8-1 = X, BM-D4A8-3 (1) AYNEN; KOD YOK)
+
+Kaynak: TUR 8 §7 deney tablosu (8 alt durum) ve §8 (BM-D4A8-1), `docs/kanit/2026-12-04/d4a8-is1-oneri/` (pos-acilis.patch, repair-oneri.patch, deney çıktıları). Bu bölüm koddan
+okunarak yazıldı (pos.mjs, pos-commission.mjs, integrity.mjs, bank/repair.mjs, bank/event-copy.mjs, devir/apply.mjs); deney YAPILMADI (D4a TUR 10'un işi).
+
+### X.1 Kök neden (koddan, TUR 8 deneyiyle tutarlı)
+POS'un bütün yolları satışı KAYNAK SATIRI ve OLAYIYLA tanır: `pos_sales.event_id` → `fin_events` (pos.mjs 549 / 640 / 687 / 811 / 1128 / 1218 `JOIN fin_events`; "Asıl POS İşlemi"
+listesi `origins()` 640, iade `originOf` 687), Mutabakat `pos:source` (pos.mjs 1417–1440: etkin satışın, olayına bağlı, POS'lu etkin MODÜL SATIRI olmalı — `POS_ROW_SQL` 1369:
+payments / account_entries / plan_entries / stock_moves `method = 'card'`, `fin_ref` = POS; tutar = brüt, tarih = satış günü, yön), `pos:terminal` (1397–1415: 108.T defter bakiyesi
+`money.refTotal({ ref: pos })` = Σ BEKLEYEN kalem BRÜTÜ), açılış onarımı (bank/repair.mjs ~163: olayın satırı yoksa — `eventRows` — bekleyen satışı 'void' yapar). Devir yeni yıl
+dosyasında ≤K `fin_events` ve ≤K modül satırlarını (account_entries / payments …) BUDUYOR (apply.mjs pruneNewYear, "budanir"), satışı ve bekleyen kalemleri ise TUTUYOR ("acik-kalir")
+→ satış kaynaksız kalıyor. TUR 8'in 108.NN açılışı (pos-acilis.patch) NET tutarla (780) yazıldığı için `pos:terminal` komisyon kadar (−20) kırmızı; kaynak satır olmadığı için
+`pos:source` kırmızı; Ocak aktarımı kaynak olayı arayınca hata veriyor.
+
+### X.2 Tasarım — "kaynak satır yeni yılda KALIR, devir izli; POS tarafı 108 açılışı, cari tarafı devrin net maddesinde"
+1. NE TAŞINIR (yeni yıl dosyası, apply.mjs pruneNewYear istisnası): K'de bankaya geçmemiş (en az bir kalemi `pending` ya da `settled_on > K`) her POS satışı / iadesi için
+   (a) `pos_sales` + `pos_items` (bugün de kalıyor), (b) satışın olayı `fin_events` (budanmaz; `devir_run` = bu devir — Devri Geri Al / Yenile bulur), (c) olayın POS'lu modül
+   satırı (account_entries / payments / plan_entries / stock_moves — `POS_ROW_SQL`'in bulduğu satır; budanmaz; `devir_run` = bu devir), (d) komisyon: ≤K satışın komisyon maddesi
+   arşivde; yeni yılda yeniden türetilmez (pos-acilis.patch'in `pos-commission.mjs` devir tabanı — POS modülünde 1 sorgu kümesi; bu yamanın parçası AYNEN).
+   Taşınmayan: ≤K'de tamamen bankaya geçmiş satış (bugünkü gibi budanır — TUR 8 'k-oncesi' / 'k-gunu' EVET satırları değişmez).
+2. DEFTERDE (general-ledger.mjs journal + routes/ledger.mjs rows()): devir izli POS kaynak satırı yeni yılda K+1'de B 108.T / A 519 (TUTAR = satırın brütü — `pos:terminal`'ın
+   formülüyle aynı: Σ bekleyen kalem brütü; iade satırı ters yön) üretir; carinin kontrol hesabına (120 / 320 / 336) HİÇBİR ŞEY yazmaz — carinin K bakiyesi devrin NET maddesinde
+   (KG-17 A; bu turda kodlandı). Böylece TUR 8'in ayrı "108.NN açılışı" Banka Fişi GEREKMEZ (pos-acilis.patch'in apply.mjs kısmı YAZILMAZ — çift sayım olurdu); `money.refTotal`
+   satırı 108.T'ye zaten bağlıyor (fin_ref = POS) → `pos:terminal` = brüt = bekleyen. Banka geçişinde (Ocak aktarımı) gün fişi 108.T'yi kapatır, komisyonu bugünkü gibi yazar
+   (devirsizde de komisyon Aralık'ta değil aktarımda mı yazılıyor — DOĞRULANMADI; TUR 8 tablosunda devirsiz Ocak sonrası 108 = 0, 102 = 1.170 → TUR 10'un ilk ölçümü).
+3. CARİ DEFTERDE (lib/accounts.mjs accountLedger / routes/accounts.mjs entriesOf): devir izli kaynak satır carinin ekstresinde İZ (tutar 0; devir kartı açılışı gibi — `devirOpening`
+   düzeni) ya da hiç görünmez — bakiye devrin net satırından. Böylece KG-17 A'nın net maddesiyle ÇİFT SAYIM YOK (carinin K bakiyesi bir kez: devrin net satırı).
+4. NEDEN POS MODÜLÜ VE MUTABAKAT DEĞİŞMEZ: satış → olay → POS'lu modül satırı zinciri devirsiz dosyadakiyle AYNI yapıda (aynı kimlikler); §X.1'deki sorguların her biri:
+   `origins()` / `originOf` (JOIN fin_events) olayı bulur → "Asıl POS İşlemi" listesi ≤K satışı gösterir (S-D4A8-1 kendiliğinden çözülür); `POS_ROW_SQL` satırı bulur → `pos:source`
+   yeşil; `money.refTotal` 108.T = brüt → `pos:terminal` yeşil; aktarım (gün grubu / kalem) olayı ve kalemi bulur → hata yok; iade `originOf` → olayın `party_id`'si = cari
+   (iade carinin Ocak hareketi — devirsizle aynı); `bank/repair.mjs` `eventRows` satırı bulur → 'void' YAPMAZ (repair-oneri.patch GEREKMEZ — yalnız bekçi testi).
+   DEĞİŞEN yalnız: devir (apply.mjs budama istisnası + izleme), plan-reader (planın newYear.pos listesi + değişmez: 108.T açılışı = Σ bekleyen brüt), general-ledger.mjs /
+   routes/ledger.mjs (devir izli POS kaynak satırının madde kuralı), lib/accounts.mjs (cari iz), pos-commission.mjs devir tabanı (TUR 8 yamasındaki gibi).
+5. DEVRİ GERİ AL / YENİLE (D4c TUR 2): taşınan olay ve satırlar `devir_run`'la bulunur; Geri Al yeni yıl dosyasını bütünüyle bıraktığı için (dosya takası) ek iş yok; Yenile
+   aynı kuralla yeniden taşır. Arşivde satış / olay / satır AYNEN (bugünkü "pos" sınıfı).
+6. ÖN DENETİM: bugünkü 'pos-bekleyen' durdurması (BM-D4A7-1 = A kabul; Z yürürlükte) X kodu girdiği turda kaldırılır.
+
+### X.3 Beklenen sayılar (devirsiz eş — TUR 8 §7 deney kopyasından AYNEN; X'in kabulü devirli = bu sütun)
+| alt durum | Ocak POS aktarımı (aktarılan / hata) | 102.NN | 108.NN | Banka › POS bekleyen net | Mutabakat |
+|---|---|---|---|---|---|
+| temel (30.12 satış 800, komisyon 20) | 1 / 0 | 1.170 | 0 | 0 | yeşil |
+| iade-ocak (K'de satış, Ocak'ta kısmi iade) — S-D4A8-1 | 1 / 0 | 780 | 0 | 0 | yeşil (+ "Asıl POS İşlemi" listesinde 30.12 satışı) |
+| iki-pos | 2 / 0 | 1.170 + 487,5 | 0 | 0 | yeşil |
+| sifir (komisyonsuz) | 1 / 0 | 1.200 | 0 | 0 | yeşil |
+| taksit (valörü Ocak'tan sonra) | 0 / 0 | 390 | 1.158 | 1.158,00 | yeşil |
+| kdv (komisyon KDV'li) | 1 / 0 | 1.164 | 0 | 0 | yeşil |
+| k-oncesi / k-gunu | 0 / 0 | 1.170 | 0 | 0 | yeşil (bugün de EVET) |
+Ek kabul: devirli dosyada K+1 Hesap Planı Mizanı 108.T = Σ bekleyen brüt; carinin bakiyesi = devirsiz; yeni yıl Mutabakat yeşil; devir kancasız 'done'.
+
+### X.4 Nasıl bozulur (X için)
+| # | bozma | beklenen |
+|---|---|---|
+| 1 | satış K'de, kalemlerin bir kısmı K'de bankaya geçmiş (taksitli) | yalnız bekleyen kalemlerin brütü 108.T açılışında; geçmiş kalemin gün fişi arşivde (TUR 8 SETTLED_EXPECTED_SCOPE) |
+| 2 | K'de satış + K'de iade (ikisi de bekleyen) | iki kaynak satır taşınır; 108.T = net brüt |
+| 3 | K'de satış, Ocak'ta İptal İadesi (`pos_cancel_refund`) | asıl satışın olayı yeni yılda olduğu için İptal İadesi çalışır; satır budanmadığı için "İptal İadesi yapılmış satışın etkin modül satırı" denetimi bugünkü gibi |
+| 4 | aynı cari: K'de POS satışı + açık kalem (KG-17 net) | carinin net maddesi bir kez; kaynak satır cari defterde iz |
+| 5 | taşınan satışın carisi devirden sonra silinmek / türü değişmek istenir | BULGU-1 ile aynı: devir iletisi (devirli cari) |
+| 6 | Devri Yenile (K'de POS sonradan Ocak'ta aktarılmış) | Yenile ön denetimi aktarımı görür — D4c TUR 2 |
+| 7 | eski sürümden (v2.5.1) gelen POS satışı (fin_events eski düzende) | v2.5.1 zincirinde (İş 6) — TUR 10 |
+| 8 | iki şirket | her şirketin kendi dosyası; taşıma şirket dosyasına bağlı |
+| 9 | gece yarısı İstanbul ↔ UTC | tarihler gün dizisi; iki TZ |
+| 10 | POS tanımı devirden sonra silinir / alt hesabı değişir | `fin_ref` bağlı; POS tanımı silinemez (POS modülü kuralı) — DENENECEK |
+
+### X.5 Kâhin girdisi (kâhinin SONRAKİ bakımına — kâhin bu turda DEĞİŞMEDİ)
+K'de bankaya geçmemiş POS satışı olan dosyada devir DURMAZ (X kodu girince); devirli dosyada Ocak aktarımı, 102 / 108, bekleyen net ve Mutabakat devirsiz eşle aynı (X.3 tablosu);
+carinin bakiyesi devrin net satırında, POS satışı carinin yeni yıl hareketi DEĞİL; K'de satılıp Ocak'ta iade edilen satış "Asıl POS İşlemi" listesinde görünür.
+
+### X.6 D4a TUR 10 DOSYA SINIRI ÖNERİSİ (X kodu için)
+YAZAR: `server/lib/devir/apply.mjs` (budama istisnası + devir izi), `server/lib/devir/plan-reader.mjs` / `plan.mjs` (newYear.pos + değişmez), `server/lib/general-ledger.mjs` ve
+`server/routes/ledger.mjs` rows() (YALNIZ devir izli POS kaynak satırının madde kuralı — B 108.T / A 519), `server/lib/accounts.mjs` (cari iz), `server/lib/bank/pos-commission.mjs`
+(YALNIZ TUR 8 yamasındaki devir tabanı), `server/lib/devir/preflight.mjs` ('pos-bekleyen' durdurmasının kaldırılması), testler. YAZILMAZ: `server/lib/bank/pos.mjs`,
+`server/lib/integrity.mjs`, `server/lib/bank/repair.mjs` (bekçi testiyle değişmediği gösterilir — değişmesi gerekirse DUR, BAŞ MİMAR KARARI). Ön koşul: bu turun KG-17 A'sı (net madde)
+birleşmiş olmalı.
