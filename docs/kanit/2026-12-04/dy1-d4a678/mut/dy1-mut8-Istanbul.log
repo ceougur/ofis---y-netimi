@@ -1,0 +1,9 @@
+K1 KDV durdurması kaldırıldı [Europe/Istanbul] → ÖLDÜ {'tests': '5', 'pass': '2', 'fail': '3', 'cancelled': '0'} 10 sn
+K2 Aralık tarihli Ocak dönemli belge Aralık'a sayılıyor (durdurur) [Europe/Istanbul] → ÖLDÜ {'tests': '5', 'pass': '2', 'fail': '3', 'cancelled': '0'} 10 sn
+K3 mahsubu yapılmış ay da durdurur [Europe/Istanbul] → ÖLDÜ {'tests': '5', 'pass': '2', 'fail': '3', 'cancelled': '0'} 8 sn
+K4 dönemi K'den sonra olan ay da durdurur [Europe/Istanbul] → ÖLDÜ {'tests': '5', 'pass': '1', 'fail': '4', 'cancelled': '0'} 8 sn
+K5 kilitli ayın adımı yok [Europe/Istanbul] → ÖLDÜ {'tests': '5', 'pass': '4', 'fail': '1', 'cancelled': '0'} 11 sn
+K6 S4 azaltan kayıt İndirilecek'ten düşülmüyor [Europe/Istanbul] → ÖLDÜ {'tests': '5', 'pass': '4', 'fail': '1', 'cancelled': '0'} 11 sn
+K7 Aralık uyarısı durdurmayla birlikte yine çıkar [Europe/Istanbul] → ÖLDÜ {'tests': '5', 'pass': '4', 'fail': '1', 'cancelled': '0'} 8 sn
+M02 G-3 dönem boyutu yok sayılıyor (yazım) [Europe/Istanbul] → ÖLDÜ {'tests': '5', 'pass': '4', 'fail': '1', 'cancelled': '0'} 6 sn
+kopya temiz
