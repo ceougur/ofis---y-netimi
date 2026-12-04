@@ -189,7 +189,8 @@ try {
     await step(`${yer}: Kural Farkı Düzeltme ikinci fiş ÖNERMEZ; fazla fişi adıyla söyler ve Ters Kaydet'e yönlendirir (ekran = Mutabakat Testi)`, async () => {
       await openRuleDiff();
       const view = (await api.get("/api/admin/ledger/rule-diff-correction")).data;
-      const reason = norm(await top().locator("[data-rule-diff-reason]").textContent());
+      // Taban 31.12.2025'te neden yazısı YOK (ikinci fiş önerir) — kısa bekleme; yokluk denetimde görünür (ders 38: kırmızının nedeni okunur).
+      const reason = norm(await top().locator("[data-rule-diff-reason]").textContent({ timeout: 5000 }).catch(() => "(neden yazısı yok)"));
       console.log(`  ekran: ${reason}`);
       ok(view.disabled === true && view.lines.length === 0 && view.totalMinor === 0, `sunucu: yeni fiş önerilmez (kod ${view.code}, satır ${view.lines.length}, toplam ${view.totalMinor})`);
       ok(reason.startsWith(norm(view.reason)), "ekrandaki neden sunucunun alanı (istemci hesabı yok)");
@@ -213,7 +214,8 @@ try {
       ok(!(await integrityHint(api)), "Mutabakat Testi'nde kural farkı uyarısı yok");
       await openRuleDiff();
       const after = (await api.get("/api/admin/ledger/rule-diff-correction")).data;
-      const reason = norm(await top().locator("[data-rule-diff-reason]").textContent());
+      // Taban 31.12.2025'te neden yazısı YOK (ikinci fiş önerir) — kısa bekleme; yokluk denetimde görünür (ders 38: kırmızının nedeni okunur).
+      const reason = norm(await top().locator("[data-rule-diff-reason]").textContent({ timeout: 5000 }).catch(() => "(neden yazısı yok)"));
       console.log(`  ters kayıttan sonra ekran: ${reason}`);
       ok(after.disabled === true && after.totalMinor === 0 && after.code === (L ? "rule-diff-nothing" : "rule-diff-no-lock"), `ters kayıttan sonra öneri yok (${after.code})`);
       await shotOf(top().locator(".hof-modal").last(), `${slug}-ters-kayittan-sonra`);
