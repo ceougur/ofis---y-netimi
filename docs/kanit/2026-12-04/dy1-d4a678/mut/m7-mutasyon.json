@@ -1,0 +1,733 @@
+[
+ {
+  "mutant": "M01-integrity-devir-dali-kapali",
+  "dosya": "server/lib/integrity.mjs",
+  "sonuc": "ÖLDÜ (iki TZ)",
+  "kosular": [
+   {
+    "test": "devir-d4a7-bekleyen-sinifi",
+    "tz": "UTC",
+    "cikis": 1,
+    "tests": 9,
+    "pass": 3,
+    "fail": 6,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "kuru koşu 'done' ve BÜTÜN değişmezler yeşil (tabanda: mutabakat-yeni-yil › invoice:offset 'evrak bağı …')",
+     "takas ölçüm kancası OLMADAN 'done' (tabanda: Devir Denetimi Tutmadı — Mutabakat Testi (Yeni Yıl))",
+     "yeni yılın Mutabakat'ı yeşil; çekin bağı aynı carinin devir kalemine, K'de kapanmış faturaya bağlanan çek '' + arşiv başvurusu"
+    ],
+    "sn": 6
+   },
+   {
+    "test": "devir-d4a7-bekleyen-sinifi",
+    "tz": "Europe/Istanbul",
+    "cikis": 1,
+    "tests": 9,
+    "pass": 3,
+    "fail": 6,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "kuru koşu 'done' ve BÜTÜN değişmezler yeşil (tabanda: mutabakat-yeni-yil › invoice:offset 'evrak bağı …')",
+     "takas ölçüm kancası OLMADAN 'done' (tabanda: Devir Denetimi Tutmadı — Mutabakat Testi (Yeni Yıl))",
+     "yeni yılın Mutabakat'ı yeşil; çekin bağı aynı carinin devir kalemine, K'de kapanmış faturaya bağlanan çek '' + arşiv başvurusu"
+    ],
+    "sn": 6
+   }
+  ]
+ },
+ {
+  "mutant": "M02-integrity-yon-ters",
+  "dosya": "server/lib/integrity.mjs",
+  "sonuc": "ÖLDÜ (iki TZ)",
+  "kosular": [
+   {
+    "test": "devir-d4a7-bekleyen-sinifi",
+    "tz": "UTC",
+    "cikis": 1,
+    "tests": 9,
+    "pass": 3,
+    "fail": 6,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "kuru koşu 'done' ve BÜTÜN değişmezler yeşil (tabanda: mutabakat-yeni-yil › invoice:offset 'evrak bağı …')",
+     "takas ölçüm kancası OLMADAN 'done' (tabanda: Devir Denetimi Tutmadı — Mutabakat Testi (Yeni Yıl))",
+     "yeni yılın Mutabakat'ı yeşil; çekin bağı aynı carinin devir kalemine, K'de kapanmış faturaya bağlanan çek '' + arşiv başvurusu"
+    ],
+    "sn": 6
+   },
+   {
+    "test": "devir-d4a7-bekleyen-sinifi",
+    "tz": "Europe/Istanbul",
+    "cikis": 1,
+    "tests": 9,
+    "pass": 3,
+    "fail": 6,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "kuru koşu 'done' ve BÜTÜN değişmezler yeşil (tabanda: mutabakat-yeni-yil › invoice:offset 'evrak bağı …')",
+     "takas ölçüm kancası OLMADAN 'done' (tabanda: Devir Denetimi Tutmadı — Mutabakat Testi (Yeni Yıl))",
+     "yeni yılın Mutabakat'ı yeşil; çekin bağı aynı carinin devir kalemine, K'de kapanmış faturaya bağlanan çek '' + arşiv başvurusu"
+    ],
+    "sn": 6
+   }
+  ]
+ },
+ {
+  "mutant": "M03-apply-mutabakat-yeni-yil-kabul-disi",
+  "dosya": "server/lib/devir/apply.mjs",
+  "sonuc": "ÖLDÜ (iki TZ)",
+  "kosular": [
+   {
+    "test": "devir-d4b1-uygula",
+    "tz": "UTC",
+    "cikis": 1,
+    "tests": 7,
+    "pass": 6,
+    "fail": 1,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "bütün değişmezler kabul koşulu ('bekleyen' sınıfı yok) ve iki kopyada yeşil; eski bekleyen üç değişmez de ölçülmüş",
+     "D4b tur 1 — kuru koşu (Borç ve Alacakları Aktar, kilitsiz): iki çalışma dosyası, değişmezler, canlı dosya aynen"
+    ],
+    "sn": 8
+   },
+   {
+    "test": "devir-d4a7-bekleyen-sinifi",
+    "tz": "UTC",
+    "cikis": 1,
+    "tests": 9,
+    "pass": 8,
+    "fail": 1,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "'bekleyen' sınıfı YOK: kuru koşunun her değişmezi kabul koşulu (tabanda üçü kabul false: yeni-k-oncesi-madde, devirli-devirsiz-bekleyen, mutabakat-yeni-yil)",
+     "D4a TUR 7 — İş 2: 'bekleyen' sınıfı kalktı; Ocak'ta eski yıl faturasına çek / nakit / havale ile Kapatılacak Fatura ve Mahsup Et olan şirkette takas DURMAZ"
+    ],
+    "sn": 6
+   },
+   {
+    "test": "devir-d4b1-uygula",
+    "tz": "Europe/Istanbul",
+    "cikis": 1,
+    "tests": 7,
+    "pass": 6,
+    "fail": 1,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "bütün değişmezler kabul koşulu ('bekleyen' sınıfı yok) ve iki kopyada yeşil; eski bekleyen üç değişmez de ölçülmüş",
+     "D4b tur 1 — kuru koşu (Borç ve Alacakları Aktar, kilitsiz): iki çalışma dosyası, değişmezler, canlı dosya aynen"
+    ],
+    "sn": 7
+   },
+   {
+    "test": "devir-d4a7-bekleyen-sinifi",
+    "tz": "Europe/Istanbul",
+    "cikis": 1,
+    "tests": 9,
+    "pass": 8,
+    "fail": 1,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "'bekleyen' sınıfı YOK: kuru koşunun her değişmezi kabul koşulu (tabanda üçü kabul false: yeni-k-oncesi-madde, devirli-devirsiz-bekleyen, mutabakat-yeni-yil)",
+     "D4a TUR 7 — İş 2: 'bekleyen' sınıfı kalktı; Ocak'ta eski yıl faturasına çek / nakit / havale ile Kapatılacak Fatura ve Mahsup Et olan şirkette takas DURMAZ"
+    ],
+    "sn": 6
+   }
+  ]
+ },
+ {
+  "mutant": "M04-apply-yeni-k-oncesi-madde-kabul-disi",
+  "dosya": "server/lib/devir/apply.mjs",
+  "sonuc": "ÖLDÜ (iki TZ)",
+  "kosular": [
+   {
+    "test": "devir-d4b1-uygula",
+    "tz": "UTC",
+    "cikis": 1,
+    "tests": 7,
+    "pass": 6,
+    "fail": 1,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "bütün değişmezler kabul koşulu ('bekleyen' sınıfı yok) ve iki kopyada yeşil; eski bekleyen üç değişmez de ölçülmüş",
+     "D4b tur 1 — kuru koşu (Borç ve Alacakları Aktar, kilitsiz): iki çalışma dosyası, değişmezler, canlı dosya aynen"
+    ],
+    "sn": 7
+   },
+   {
+    "test": "devir-d4b1-uygula",
+    "tz": "Europe/Istanbul",
+    "cikis": 1,
+    "tests": 7,
+    "pass": 6,
+    "fail": 1,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "bütün değişmezler kabul koşulu ('bekleyen' sınıfı yok) ve iki kopyada yeşil; eski bekleyen üç değişmez de ölçülmüş",
+     "D4b tur 1 — kuru koşu (Borç ve Alacakları Aktar, kilitsiz): iki çalışma dosyası, değişmezler, canlı dosya aynen"
+    ],
+    "sn": 6
+   }
+  ]
+ },
+ {
+  "mutant": "M05-apply-devirli-devirsiz-bekleyen-kabul-disi",
+  "dosya": "server/lib/devir/apply.mjs",
+  "sonuc": "ÖLDÜ (iki TZ)",
+  "kosular": [
+   {
+    "test": "devir-d4b1-uygula",
+    "tz": "UTC",
+    "cikis": 1,
+    "tests": 7,
+    "pass": 6,
+    "fail": 1,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "bütün değişmezler kabul koşulu ('bekleyen' sınıfı yok) ve iki kopyada yeşil; eski bekleyen üç değişmez de ölçülmüş",
+     "D4b tur 1 — kuru koşu (Borç ve Alacakları Aktar, kilitsiz): iki çalışma dosyası, değişmezler, canlı dosya aynen"
+    ],
+    "sn": 6
+   },
+   {
+    "test": "devir-d4b1-uygula",
+    "tz": "Europe/Istanbul",
+    "cikis": 1,
+    "tests": 7,
+    "pass": 6,
+    "fail": 1,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "bütün değişmezler kabul koşulu ('bekleyen' sınıfı yok) ve iki kopyada yeşil; eski bekleyen üç değişmez de ölçülmüş",
+     "D4b tur 1 — kuru koşu (Borç ve Alacakları Aktar, kilitsiz): iki çalışma dosyası, değişmezler, canlı dosya aynen"
+    ],
+    "sn": 7
+   }
+  ]
+ },
+ {
+  "mutant": "M06-worker-mutabakat-yeni-yil-sayilmaz",
+  "dosya": "server/lib/devir/devir-worker.mjs",
+  "sonuc": "ÖLDÜ (iki TZ)",
+  "kosular": [
+   {
+    "test": "devir-d4a7-bekleyen-sinifi",
+    "tz": "UTC",
+    "cikis": 1,
+    "tests": 9,
+    "pass": 8,
+    "fail": 1,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "kuru koşu 'stopped'; tek kırmızı değişmez mutabakat-yeni-yil (invoice:offset 'evrak bağı …'); ileti 'Devir Denetimi Tutmuyor' dört alanla",
+     "D4a TUR 7 — İş 2: yalnız yeni yılın Mutabakat'ı tutmayınca kuru koşu da DURUR ('done' değil)"
+    ],
+    "sn": 6
+   },
+   {
+    "test": "devir-d4a7-bekleyen-sinifi",
+    "tz": "Europe/Istanbul",
+    "cikis": 1,
+    "tests": 9,
+    "pass": 8,
+    "fail": 1,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "kuru koşu 'stopped'; tek kırmızı değişmez mutabakat-yeni-yil (invoice:offset 'evrak bağı …'); ileti 'Devir Denetimi Tutmuyor' dört alanla",
+     "D4a TUR 7 — İş 2: yalnız yeni yılın Mutabakat'ı tutmayınca kuru koşu da DURUR ('done' değil)"
+    ],
+    "sn": 5
+   }
+  ]
+ },
+ {
+  "mutant": "M07-preflight-ters-kaydet-suzgeci-yok",
+  "dosya": "server/lib/devir/preflight.mjs",
+  "sonuc": "ÖLDÜ (iki TZ)",
+  "kosular": [
+   {
+    "test": "devir-d4a7-kural-farki-etkin-fis",
+    "tz": "UTC",
+    "cikis": 1,
+    "tests": 2,
+    "pass": 1,
+    "fail": 1,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "1) etkin fiş eski yılda (31.12.2026; düzelttiği gün 30.12): kilit 30.12'ye fiş yerinde kalarak alınabilir — ileti Ters Kaydet İSTEMEZ, adımlar sırayla yürür",
+     "D4a TUR 7 — İş 1 (c) BM-K2-1: saf S-KD-2'de etkin düzeltme fişi varken iletinin adımları sunucunun kilit kuralıyla yürür"
+    ],
+    "sn": 2
+   },
+   {
+    "test": "kilit2-ileti-adimlari-251",
+    "tz": "UTC",
+    "cikis": 1,
+    "tests": 8,
+    "pass": 6,
+    "fail": 2,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "etkin fiş eski yılda (01.12.2026 — 30.11'i düzeltir): kilit 30.12'ye fiş yerinde kalarak alınır; Ters Kaydet adımı YOK, kilit adımları AYNEN",
+     "etkin fiş yeni yılda (01.01.2027 — 31.12'yi düzeltir): 1. adım YALNIZ o fişin Ters Kaydet'i (eski yıldaki fiş listelenmez); sonra kilidi geriye alma adımları AYNEN",
+     "BM (c) — S-KD-2 iletisi: etkin düzeltme fişi varken ÖNCE Ters Kaydet (BM-T5-3 ile aynı düzen)"
+    ],
+    "sn": 0
+   },
+   {
+    "test": "devir-d4a7-kural-farki-etkin-fis",
+    "tz": "Europe/Istanbul",
+    "cikis": 1,
+    "tests": 2,
+    "pass": 1,
+    "fail": 1,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "1) etkin fiş eski yılda (31.12.2026; düzelttiği gün 30.12): kilit 30.12'ye fiş yerinde kalarak alınabilir — ileti Ters Kaydet İSTEMEZ, adımlar sırayla yürür",
+     "D4a TUR 7 — İş 1 (c) BM-K2-1: saf S-KD-2'de etkin düzeltme fişi varken iletinin adımları sunucunun kilit kuralıyla yürür"
+    ],
+    "sn": 2
+   },
+   {
+    "test": "kilit2-ileti-adimlari-251",
+    "tz": "Europe/Istanbul",
+    "cikis": 1,
+    "tests": 8,
+    "pass": 6,
+    "fail": 2,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "etkin fiş eski yılda (01.12.2026 — 30.11'i düzeltir): kilit 30.12'ye fiş yerinde kalarak alınır; Ters Kaydet adımı YOK, kilit adımları AYNEN",
+     "etkin fiş yeni yılda (01.01.2027 — 31.12'yi düzeltir): 1. adım YALNIZ o fişin Ters Kaydet'i (eski yıldaki fiş listelenmez); sonra kilidi geriye alma adımları AYNEN",
+     "BM (c) — S-KD-2 iletisi: etkin düzeltme fişi varken ÖNCE Ters Kaydet (BM-T5-3 ile aynı düzen)"
+    ],
+    "sn": 0
+   }
+  ]
+ },
+ {
+  "mutant": "M08-preflight-ters-kayit-k-sonrasi-yok",
+  "dosya": "server/lib/devir/preflight.mjs",
+  "sonuc": "ÖLDÜ (iki TZ)",
+  "kosular": [
+   {
+    "test": "devir-d4a7-on-izleme-nedenleri",
+    "tz": "UTC",
+    "cikis": 1,
+    "tests": 3,
+    "pass": 2,
+    "fail": 1,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "ön izleme 'ters-kayit-k-sonrasi' maddesini dört alanla verir (tabanda DURDURUR boş); kuru koşu ve takas 409, ilk neden aynı; Aralık içinde ters kaydedilen fiş durdurmaz",
+     "D4a TUR 7 — İş 1 (d): K'den sonra ters kaydedilmiş ≤K fiş ön izlemede DURDURUR"
+    ],
+    "sn": 2
+   },
+   {
+    "test": "devir-d4a7-on-izleme-nedenleri",
+    "tz": "Europe/Istanbul",
+    "cikis": 1,
+    "tests": 3,
+    "pass": 2,
+    "fail": 1,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "ön izleme 'ters-kayit-k-sonrasi' maddesini dört alanla verir (tabanda DURDURUR boş); kuru koşu ve takas 409, ilk neden aynı; Aralık içinde ters kaydedilen fiş durdurmaz",
+     "D4a TUR 7 — İş 1 (d): K'den sonra ters kaydedilmiş ≤K fiş ön izlemede DURDURUR"
+    ],
+    "sn": 2
+   }
+  ]
+ },
+ {
+  "mutant": "M09-preflight-pos-bekleyen-yok",
+  "dosya": "server/lib/devir/preflight.mjs",
+  "sonuc": "ÖLDÜ (iki TZ)",
+  "kosular": [
+   {
+    "test": "devir-d4a7-on-izleme-nedenleri",
+    "tz": "UTC",
+    "cikis": 1,
+    "tests": 3,
+    "pass": 2,
+    "fail": 1,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "30.12'de POS satışı (valör 2 iş günü → 04.01.2027): ön izleme 'pos-bekleyen' (tutar 780,00 TL — planın 108.NN satırı); kuru koşu ve takas aynı nedenle 409",
+     "D4a TUR 7 — İş 1 (b) / (e): bankaya geçmemiş POS tahsilatı ön izlemede DURDURUR (gerçek neden; 'Devir Denetimi Tutmadı' değil)"
+    ],
+    "sn": 2
+   },
+   {
+    "test": "devir-d4a7-on-izleme-nedenleri",
+    "tz": "Europe/Istanbul",
+    "cikis": 1,
+    "tests": 3,
+    "pass": 2,
+    "fail": 1,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "30.12'de POS satışı (valör 2 iş günü → 04.01.2027): ön izleme 'pos-bekleyen' (tutar 780,00 TL — planın 108.NN satırı); kuru koşu ve takas aynı nedenle 409",
+     "D4a TUR 7 — İş 1 (b) / (e): bankaya geçmemiş POS tahsilatı ön izlemede DURDURUR (gerçek neden; 'Devir Denetimi Tutmadı' değil)"
+    ],
+    "sn": 2
+   }
+  ]
+ },
+ {
+  "mutant": "M10-preflight-atanmamis-banka-yok",
+  "dosya": "server/lib/devir/preflight.mjs",
+  "sonuc": "ÖLDÜ (iki TZ)",
+  "kosular": [
+   {
+    "test": "devir-d4a7-on-izleme-nedenleri",
+    "tz": "UTC",
+    "cikis": 1,
+    "tests": 3,
+    "pass": 2,
+    "fail": 1,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "309.04 alt hesabında bakiye → 'atanmamis-banka' dört alanla ('bu yüzden devir duruyor'); yalnız 102.00 / 108.00 → durdurmaz",
+     "D4a TUR 7 — İş 1 (b): tanımı bulunamayan banka alt hesabındaki bakiye ön izlemede DURDURUR"
+    ],
+    "sn": 2
+   },
+   {
+    "test": "devir-d4a7-on-izleme-nedenleri",
+    "tz": "Europe/Istanbul",
+    "cikis": 1,
+    "tests": 3,
+    "pass": 2,
+    "fail": 1,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "309.04 alt hesabında bakiye → 'atanmamis-banka' dört alanla ('bu yüzden devir duruyor'); yalnız 102.00 / 108.00 → durdurmaz",
+     "D4a TUR 7 — İş 1 (b): tanımı bulunamayan banka alt hesabındaki bakiye ön izlemede DURDURUR"
+    ],
+    "sn": 2
+   }
+  ]
+ },
+ {
+  "mutant": "M11-preflight-atanmamis-00-dahil",
+  "dosya": "server/lib/devir/preflight.mjs",
+  "sonuc": "ÖLDÜ (iki TZ)",
+  "kosular": [
+   {
+    "test": "devir-d4a7-on-izleme-nedenleri",
+    "tz": "UTC",
+    "cikis": 1,
+    "tests": 3,
+    "pass": 2,
+    "fail": 1,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "309.04 alt hesabında bakiye → 'atanmamis-banka' dört alanla ('bu yüzden devir duruyor'); yalnız 102.00 / 108.00 → durdurmaz",
+     "D4a TUR 7 — İş 1 (b): tanımı bulunamayan banka alt hesabındaki bakiye ön izlemede DURDURUR"
+    ],
+    "sn": 2
+   },
+   {
+    "test": "devir-d4a7-on-izleme-nedenleri",
+    "tz": "Europe/Istanbul",
+    "cikis": 1,
+    "tests": 3,
+    "pass": 2,
+    "fail": 1,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "309.04 alt hesabında bakiye → 'atanmamis-banka' dört alanla ('bu yüzden devir duruyor'); yalnız 102.00 / 108.00 → durdurmaz",
+     "D4a TUR 7 — İş 1 (b): tanımı bulunamayan banka alt hesabındaki bakiye ön izlemede DURDURUR"
+    ],
+    "sn": 2
+   }
+  ]
+ },
+ {
+  "mutant": "M12-iletiler-on-izleme-cumlesi",
+  "dosya": "server/lib/devir/iletiler.mjs",
+  "sonuc": "ÖLDÜ (iki TZ)",
+  "kosular": [
+   {
+    "test": "devir-d4a7-on-izleme-nedenleri",
+    "tz": "UTC",
+    "cikis": 1,
+    "tests": 3,
+    "pass": 2,
+    "fail": 1,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "309.04 alt hesabında bakiye → 'atanmamis-banka' dört alanla ('bu yüzden devir duruyor'); yalnız 102.00 / 108.00 → durdurmaz",
+     "D4a TUR 7 — İş 1 (b): tanımı bulunamayan banka alt hesabındaki bakiye ön izlemede DURDURUR"
+    ],
+    "sn": 2
+   },
+   {
+    "test": "devir-d4a7-on-izleme-nedenleri",
+    "tz": "Europe/Istanbul",
+    "cikis": 1,
+    "tests": 3,
+    "pass": 2,
+    "fail": 1,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "309.04 alt hesabında bakiye → 'atanmamis-banka' dört alanla ('bu yüzden devir duruyor'); yalnız 102.00 / 108.00 → durdurmaz",
+     "D4a TUR 7 — İş 1 (b): tanımı bulunamayan banka alt hesabındaki bakiye ön izlemede DURDURUR"
+    ],
+    "sn": 2
+   }
+  ]
+ },
+ {
+  "mutant": "M13-apply-evrak-no-bos",
+  "dosya": "server/lib/devir/apply.mjs",
+  "sonuc": "ÖLDÜ (iki TZ)",
+  "kosular": [
+   {
+    "test": "devir-d4a7-evrak-kunye",
+    "tz": "UTC",
+    "cikis": 1,
+    "tests": 4,
+    "pass": 3,
+    "fail": 1,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "takaslı devir 'done'; yeni yılda arşiv başvurusunun numara alanı = devirsiz tahsil fişinin numarası (tarih asıl verilme günü)",
+     "D4a TUR 7 — İş 3: K'de bankada tahsildeki evrağın arşiv başvurusu devirsiz tahsil fişinin numarasını taşır"
+    ],
+    "sn": 2
+   },
+   {
+    "test": "devir-d4a7-evrak-kunye",
+    "tz": "Europe/Istanbul",
+    "cikis": 1,
+    "tests": 4,
+    "pass": 3,
+    "fail": 1,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "takaslı devir 'done'; yeni yılda arşiv başvurusunun numara alanı = devirsiz tahsil fişinin numarası (tarih asıl verilme günü)",
+     "D4a TUR 7 — İş 3: K'de bankada tahsildeki evrağın arşiv başvurusu devirsiz tahsil fişinin numarasını taşır"
+    ],
+    "sn": 2
+   }
+  ]
+ },
+ {
+  "mutant": "M14-plan-tahsil-fisi-yok",
+  "dosya": "server/lib/devir/plan.mjs",
+  "sonuc": "ÖLDÜ (iki TZ)",
+  "kosular": [
+   {
+    "test": "devir-d4a7-evrak-kunye",
+    "tz": "UTC",
+    "cikis": 1,
+    "tests": 4,
+    "pass": 2,
+    "fail": 2,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "plan: bankada tahsildeki evrağın satırı tahsil fişini (kayıt, numara, verilme günü) taşır; portföydeki / tahsil fişsiz evrakta alan yok",
+     "takaslı devir 'done'; yeni yılda arşiv başvurusunun numara alanı = devirsiz tahsil fişinin numarası (tarih asıl verilme günü)",
+     "D4a TUR 7 — İş 3: K'de bankada tahsildeki evrağın arşiv başvurusu devirsiz tahsil fişinin numarasını taşır"
+    ],
+    "sn": 3
+   },
+   {
+    "test": "devir-d4a7-evrak-kunye",
+    "tz": "Europe/Istanbul",
+    "cikis": 1,
+    "tests": 4,
+    "pass": 2,
+    "fail": 2,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "plan: bankada tahsildeki evrağın satırı tahsil fişini (kayıt, numara, verilme günü) taşır; portföydeki / tahsil fişsiz evrakta alan yok",
+     "takaslı devir 'done'; yeni yılda arşiv başvurusunun numara alanı = devirsiz tahsil fişinin numarası (tarih asıl verilme günü)",
+     "D4a TUR 7 — İş 3: K'de bankada tahsildeki evrağın arşiv başvurusu devirsiz tahsil fişinin numarasını taşır"
+    ],
+    "sn": 2
+   }
+  ]
+ },
+ {
+  "mutant": "M15-okuyucu-devir-kalemi-tanimaz",
+  "dosya": "server/lib/devir/plan-reader.mjs",
+  "sonuc": "ÖLDÜ (iki TZ)",
+  "kosular": [
+   {
+    "test": "devir-d4a7-yenile-okuyucu",
+    "tz": "UTC",
+    "cikis": 1,
+    "tests": 2,
+    "pass": 1,
+    "fail": 1,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "takaslı devir 'done'; iki dosyalı okuyucu devirsiz okuyucuyla aynı satırları verir (çek, nakit, havale bağı; K'de kapanmış faturaya bağ; mahsubun iki tarafı; iade → asıl)",
+     "D4a TUR 7 — İş 1 (f): Devri Yenile'nin iki dosyalı okuyucusu — K sonrası bağlar arşiv + yeni yıldan okunur, devirsiz tek dosya okuyucusuyla AYNI"
+    ],
+    "sn": 2
+   },
+   {
+    "test": "devir-d4a7-yenile-okuyucu",
+    "tz": "Europe/Istanbul",
+    "cikis": 1,
+    "tests": 2,
+    "pass": 1,
+    "fail": 1,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "takaslı devir 'done'; iki dosyalı okuyucu devirsiz okuyucuyla aynı satırları verir (çek, nakit, havale bağı; K'de kapanmış faturaya bağ; mahsubun iki tarafı; iade → asıl)",
+     "D4a TUR 7 — İş 1 (f): Devri Yenile'nin iki dosyalı okuyucusu — K sonrası bağlar arşiv + yeni yıldan okunur, devirsiz tek dosya okuyucusuyla AYNI"
+    ],
+    "sn": 2
+   }
+  ]
+ },
+ {
+  "mutant": "M16-okuyucu-arsiv-basvurusu-yok",
+  "dosya": "server/lib/devir/plan-reader.mjs",
+  "sonuc": "ÖLDÜ (iki TZ)",
+  "kosular": [
+   {
+    "test": "devir-d4a7-yenile-okuyucu",
+    "tz": "UTC",
+    "cikis": 1,
+    "tests": 2,
+    "pass": 1,
+    "fail": 1,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "takaslı devir 'done'; iki dosyalı okuyucu devirsiz okuyucuyla aynı satırları verir (çek, nakit, havale bağı; K'de kapanmış faturaya bağ; mahsubun iki tarafı; iade → asıl)",
+     "D4a TUR 7 — İş 1 (f): Devri Yenile'nin iki dosyalı okuyucusu — K sonrası bağlar arşiv + yeni yıldan okunur, devirsiz tek dosya okuyucusuyla AYNI"
+    ],
+    "sn": 2
+   },
+   {
+    "test": "devir-d4a7-yenile-okuyucu",
+    "tz": "Europe/Istanbul",
+    "cikis": 1,
+    "tests": 2,
+    "pass": 1,
+    "fail": 1,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "takaslı devir 'done'; iki dosyalı okuyucu devirsiz okuyucuyla aynı satırları verir (çek, nakit, havale bağı; K'de kapanmış faturaya bağ; mahsubun iki tarafı; iade → asıl)",
+     "D4a TUR 7 — İş 1 (f): Devri Yenile'nin iki dosyalı okuyucusu — K sonrası bağlar arşiv + yeni yıldan okunur, devirsiz tek dosya okuyucusuyla AYNI"
+    ],
+    "sn": 3
+   }
+  ]
+ },
+ {
+  "mutant": "M17-okuyucu-mahsup-karsi-satir-yok",
+  "dosya": "server/lib/devir/plan-reader.mjs",
+  "sonuc": "ÖLDÜ (iki TZ)",
+  "kosular": [
+   {
+    "test": "devir-d4a7-yenile-okuyucu",
+    "tz": "UTC",
+    "cikis": 1,
+    "tests": 2,
+    "pass": 1,
+    "fail": 1,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "takaslı devir 'done'; iki dosyalı okuyucu devirsiz okuyucuyla aynı satırları verir (çek, nakit, havale bağı; K'de kapanmış faturaya bağ; mahsubun iki tarafı; iade → asıl)",
+     "D4a TUR 7 — İş 1 (f): Devri Yenile'nin iki dosyalı okuyucusu — K sonrası bağlar arşiv + yeni yıldan okunur, devirsiz tek dosya okuyucusuyla AYNI"
+    ],
+    "sn": 3
+   },
+   {
+    "test": "devir-d4a7-yenile-okuyucu",
+    "tz": "Europe/Istanbul",
+    "cikis": 1,
+    "tests": 2,
+    "pass": 1,
+    "fail": 1,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "takaslı devir 'done'; iki dosyalı okuyucu devirsiz okuyucuyla aynı satırları verir (çek, nakit, havale bağı; K'de kapanmış faturaya bağ; mahsubun iki tarafı; iade → asıl)",
+     "D4a TUR 7 — İş 1 (f): Devri Yenile'nin iki dosyalı okuyucusu — K sonrası bağlar arşiv + yeni yıldan okunur, devirsiz tek dosya okuyucusuyla AYNI"
+    ],
+    "sn": 3
+   }
+  ]
+ },
+ {
+  "mutant": "M18-odeme-sozu-tasinmaz",
+  "dosya": "server/lib/devir/apply.mjs",
+  "sonuc": "ÖLDÜ (iki TZ)",
+  "kosular": [
+   {
+    "test": "devir-d4a7-odeme-sozu",
+    "tz": "UTC",
+    "cikis": 1,
+    "tests": 3,
+    "pass": 1,
+    "fail": 2,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "takaslı devir 'done'; yeni yıl kalemi expected_date = 2027-01-15 (sözsüz kalemde boş)",
+     "Vade Takip, Cari Listesi ve cari kartı devirli = devirsiz (sözlü kalem söz tarihiyle)",
+     "D4a TUR 7 — İş 1 (a): Ödeme Sözü (Beklenen Ödeme Tarihi) devirde planın açık kalem satırıyla taşınır; devirli = devirsiz"
+    ],
+    "sn": 3
+   },
+   {
+    "test": "devir-d4a7-odeme-sozu",
+    "tz": "Europe/Istanbul",
+    "cikis": 1,
+    "tests": 3,
+    "pass": 1,
+    "fail": 2,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "takaslı devir 'done'; yeni yıl kalemi expected_date = 2027-01-15 (sözsüz kalemde boş)",
+     "Vade Takip, Cari Listesi ve cari kartı devirli = devirsiz (sözlü kalem söz tarihiyle)",
+     "D4a TUR 7 — İş 1 (a): Ödeme Sözü (Beklenen Ödeme Tarihi) devirde planın açık kalem satırıyla taşınır; devirli = devirsiz"
+    ],
+    "sn": 4
+   }
+  ]
+ },
+ {
+  "mutant": "M19-takas-iletisi-ham-nesne",
+  "dosya": "server/lib/devir/iletiler.mjs",
+  "sonuc": "ÖLDÜ (iki TZ)",
+  "kosular": [
+   {
+    "test": "devir-d3-ileti",
+    "tz": "UTC",
+    "cikis": 1,
+    "tests": 13,
+    "pass": 12,
+    "fail": 1,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "preflight.mjs: stop / warn listesine yalnız devirIletisi ya da problemIletisi girer; ham 'metin:' yok",
+     "D3 tur 3 — (d) kaynak tarayan denetim: durdurma / uyarı / ret yolu ileti yardımcısını atlayamaz (satır bölme /\\\\r?\\\\n/ — ders 27)"
+    ],
+    "sn": 3
+   },
+   {
+    "test": "devir-d3-ileti",
+    "tz": "Europe/Istanbul",
+    "cikis": 1,
+    "tests": 13,
+    "pass": 12,
+    "fail": 1,
+    "cancelled": 0,
+    "ilkKirmizi": [
+     "preflight.mjs: stop / warn listesine yalnız devirIletisi ya da problemIletisi girer; ham 'metin:' yok",
+     "D3 tur 3 — (d) kaynak tarayan denetim: durdurma / uyarı / ret yolu ileti yardımcısını atlayamaz (satır bölme /\\\\r?\\\\n/ — ders 27)"
+    ],
+    "sn": 3
+   }
+  ]
+ }
+]
