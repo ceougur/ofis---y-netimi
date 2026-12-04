@@ -55,3 +55,45 @@ export async function cariMizani(api, from, to) {
   return { rows: Object.fromEntries(data.rows.map(row => [row.name, { opening: row.opening, debit: row.debit, credit: row.credit, closing: row.closing }])), totals: data.totals };
 }
 
+// 2.5.2 D4a TUR 9 — İş 3 (S-SUR7-2): Excel'de ödenmiş kısmın yedi okumadaki tarihi (test/devir-d4a9-sur7.test.mjs; öneri testi docs/kanit/2026-12-04/d4a9-is3/).
+export const num = cell => {
+  const raw = String(cell ?? "").replace(/−/g, "-");
+  const value = Number(raw.replace(/[^\d,]/g, "").replace(",", ".")) || 0;
+  return raw.trim().startsWith("-") ? -value : value;
+};
+const summaryOf = (data, label) => num((data.summary || []).find(row => row[0] === label)?.[1]);
+
+/** Yedi okuma (dönem iki: Haziran — Kayıt Tarihi'nin ayı; Aralık — yükleme ayı; tarihli bakiye 30.11.2026). */
+export async function yediOkuma(api, accountId, name) {
+  const out = {};
+  const ekstre = await must("ekstre", api.get(`/api/workspace/report-center/cari-ekstre?account=${accountId}&from=2026-01-01&to=2026-12-31`));
+  const opening = ekstre.rows.find(row => /Açılış/.test(String(row[1])) && num(row[4]) > 0);
+  out.ekstreAcilisGunu = opening ? opening[0] : "";
+  const until = await must("tarihli bakiye", api.get(`/api/workspace/report-center/cari-ekstre?account=${accountId}&from=2026-01-01&to=2026-11-30`));
+  out.bakiye3011 = summaryOf(until, "Dönem Sonu");
+  const mizan = async (from, to) => (await must("Cari Mizanı", api.get(`/api/workspace/overview/mizan?from=${from}&to=${to}&idle=1`))).rows.find(row => row.name === name) || null;
+  const m = await mizan("2026-01-01", "2026-11-30");
+  out.mizan3011 = m ? { debit: m.debit, credit: m.credit, closing: m.closing } : null;
+  const ar = await mizan("2026-12-01", "2026-12-31");
+  out.mizanAralik = ar ? { opening: ar.opening, debit: ar.debit, credit: ar.credit } : null;
+  const vade = await must("Vade Takip", api.get("/api/workspace/overview/vade-takip?preset=open&sources=plan"));
+  out.vadeTakip = (vade.rows || []).filter(row => row.accountId === accountId || row.accountName === name || String(row.label || "").includes(name)).map(row => [row.date, row.remaining ?? row.amount]);
+  const tahsilat = async (from, to) => {
+    const data = await must("Cari Bazında Tahsilat", api.get(`/api/workspace/report-center/cari-tahsilat?from=${from}&to=${to}`));
+    const row = data.rows.find(cells => cells[1] === name);
+    return row ? { acilis: num(row[5]), toplam: num(row[6]) } : null;
+  };
+  out.cariTahsilatHaziran = await tahsilat("2026-06-01", "2026-06-30");
+  out.cariTahsilatAralik = await tahsilat("2026-12-01", "2026-12-31");
+  const taksit = async (from, to) => summaryOf(await must("Taksit Tahsilatları", api.get(`/api/workspace/report-center/taksit-tahsilatlari?from=${from}&to=${to}`)), "Önceden Ödenen (Açılış)");
+  out.taksitTahsilatHaziran = await taksit("2026-06-01", "2026-06-30");
+  out.taksitTahsilatAralik = await taksit("2026-12-01", "2026-12-31");
+  const liste = async (from, to) => {
+    const data = await must("Cari ekranı", api.get(`/api/workspace/accounts?period=range&from=${from}&to=${to}&status=all`));
+    const row = (data.accounts || []).find(item => item.id === accountId);
+    return row?.collected ? { acilis: row.collected.opening, toplam: row.collected.total } : null;
+  };
+  out.cariEkraniHaziran = await liste("2026-06-01", "2026-06-30");
+  out.cariEkraniAralik = await liste("2026-12-01", "2026-12-31");
+  return out;
+}

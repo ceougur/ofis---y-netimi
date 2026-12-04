@@ -52,7 +52,40 @@ Kod bu turda GİRMEDİ (görev metni: dosya sınırı dışında kalırsa kodlam
 
 ## §2 BULGU-1 (İş 0 (b), İş 2) — bkz. rapor BULGU-1 TABLOSU
 
-## §3 S-SUR7-2 (İş 0 (c), İş 3) — bkz. rapor S-SUR7-2 TABLOSU
+## §3 S-SUR7-2 (İş 0 (c), İş 3)
+
+Örnek (d4a6-rapor §6 ile aynı): Excel'den yüklenen kart, Kayıt Tarihi 15.06.2026, 12.000,00 (3 taksit, ilk vade 15.07.2026), Excel'de ödenmiş 4.000,00, yükleme 03.12.2026. Ölçüm
+`test/devir-d4a9-sur7.test.mjs` (iki TZ aynı; ham `docs/kanit/2026-12-04/d4a9-is3/`).
+
+| okuma | hangi tarihi okuyor (koddan) | taban (ölçüldü) | A'dan sonra (öneri yamasıyla ölçüldü) |
+|---|---|---|---|
+| Cari Ekstre | `lib/accounts.mjs` accountLedger satırı `date: entry.date` (detail) | ödenmiş satırı 03.12.2026 | 15.06.2026 |
+| tarihli bakiye (ekstre 01.01–30.11) | aynı satır | Dönem Sonu 12.000,00 | 8.000,00 |
+| Cari Mizanı | `routes/overview.mjs` mizan → `allLedgers()` → aynı satır → `finance-report.mjs` trialBalance | 01.01–30.11: 12.000 / 0 / 12.000; Aralık Devir 12.000, Alacak 4.000 | 12.000 / 4.000 / 8.000; Aralık Devir 8.000, Alacak 0 |
+| Vade Takip | `lib/obligation-input.mjs` → aynı satırlar → tek borç sırası | açık 15.08 4.000, 15.09 4.000 | AYNI (başka borç yok; arada borç olan carinin olay sırası DENENMEDİ) |
+| Cari Bazında Tahsilat | `routes/report-center.mjs` cari-tahsilat → `allLedgers()` → AYNI satır `line.date` | Aralık Açılış 4.000, Haziran yok | yama olmadan Haziran'a KAYARDI; yamayla (`line.collectedOn`) Aralık 4.000 AYNI |
+| Taksit Tahsilatları | kendi sorgusu `plan_entries.date` | Aralık 4.000 | AYNI (satır değişmez) |
+| Cari ekranının Tahsilat'ı | `lib/account-collections.mjs` `plan_entries.date` (BKT-3 `t252-bkt3-sinama1` de `e.date` — yükleme günü; açılışı Tahsilat'a katar) | Aralık Önceden Ödenen 4.000 | AYNI — BKT-3 ile AYRIŞMA YOK |
+
+SONUÇ — BAŞ MİMAR KARARI GEREKİYOR (dosya sınırı): Cari Mizanı ve Cari Bazında Tahsilat aynı `accounts().allLedgers()` çağrısını, aynı satırı, aynı `line.date` alanını okuyor; satırın tarihi
+izinli dosyada (`lib/accounts.mjs`) Kayıt Tarihi'ne alınınca Cari Bazında Tahsilat da Haziran'a kayar (A'ya aykırı). En küçük değişiklik `routes/report-center.mjs` cari-tahsilat'ta 2 satır
+(`const day = line.collectedOn || line.date` — dönem süzgeci ve Son Tahsilat) — YAZILMAZ listesinde. Yama `docs/kanit/2026-12-04/d4a9-is3/sur7-oneri.patch` (lib/accounts.mjs: Excel açılışı
+(devirle gelen değil) Kayıt Tarihi'nde + `collectedOn` = yükleme günü; `plan_entries.date` değişmez). Öneri testi devirsiz bölümde 5 / 5 yeşil, iki TZ; tabanda 2 BEKLENEN NEDENLE kırmızı
+(ekstre 03.12 ≠ 15.06; Cari Mizanı 0 ≠ 4.000). Kod bu turda GİRMEDİ (yarım kodlama Cari Bazında Tahsilat'ı Haziran'a kaydırırdı).
+
+Kilitli döneme düşen Kayıt Tarihi (kilit 30.06.2026, Kayıt Tarihi 15.06.2026): yükleme bugün de kartı AÇMIYOR — satır atlanır, ileti AYNEN: "Kartın Kayıt Tarihi (15.06.2026; ilk vade ya da
+kayıt günü) kapatılmış (kilitli) dönemde (30.06.2026 ve öncesi); kart açılmadı. Yönetici dönem kilidini açarsa yeniden aktarın." → A kilitli dönemi değiştirmez; alt durum yok.
+
+YENİ BULGU (tabanda, A'dan BAĞIMSIZ — YÜKSEK önerisi): devirsiz dosyada K'den SONRA (03.01.2027) yüklenen, Kayıt Tarihi K'den ÖNCE (15.06.2026), ödenmiş kısmı olan Excel kartı varken
+devir DURUYOR (kuru koşu): genel defter ödenmiş kısmı Kayıt Tarihi'nde (S-KD-3 = B), cari defter yükleme gününde okuyor → K'deki 120 / cari / 519 bakiyeleri ayrışıyor. Programın cümlesi AYNEN:
+başlık "Devir Denetimi Tutmadı"; ne oldu "Hazırlanan kopyalarda devrin denetimi tutmadı: … İlk 3 fark: 120 Alıcılar (Müşteri Carileri) (cari): beklenen borç yönünde 8.000,00 TL, bulunan
+borç yönünde 12.000,00 TL; 519 Eşleştirilecek Açılış Bakiyeleri: beklenen alacak yönünde 8.000,00 TL, bulunan alacak yönünde 12.000,00 TL; …"; neden "Denetimi tutmayan devir arşivin ve
+yeni yılın bakiyelerini bozar; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil; fark devrin hesabında."; ne yapmalı "Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin." /
+"Devir Raporu'nu (PDF) destek ekibine iletin; verilerinizde düzeltilecek kayıt görünmüyor." Ocak'ta geçen yılın kartlarını Excel'den yükleyen müşteride (1 Şubat devri) olası. Öneri
+yamasıyla da duruyor (cari defter artık Kayıt Tarihi'nde, ama devrin bölmesi `plan_entries.date`'e bakıyor — satır yeni yılda kalıyor). TASARIM ÖNERİSİ (A yaması kabul edilirse, sonraki
+devir turu, `lib/devir/*` izinli): devrin tarih bölmesi Excel açılışını (opening = 1, devir_run boş) kartın Kayıt Tarihi'yle sınıflar — tutar devrin cari NET satırına girer; yeni yıl
+dosyasında `plan_entries` satırı (03.01.2027) Taksit Tahsilatları / Cari Bazında Tahsilat / Cari ekranı için KALIR ama cari defterde tutarsız iz olur (devir kartının açılışı gibi —
+`devirOpening`); böylece devirli = devirsiz her okumada (Tahsilat Ocak 4.000, bakiye 8.000). Öneri testinin devirli bölümü bunu sınar (bugün iptal — devir duruyor).
 
 ## §4 NASIL BOZULUR (İş 0 (d))
 | # | bozma | beklenen (KG-17 sonrası) | test |
