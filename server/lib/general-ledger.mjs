@@ -503,11 +503,33 @@ export function journal(rows) {
     else if (row.kind === "in") post(`cash:${row.id}`, row.date, "Kasa", row.description || "Kasaya giriş", moneyOf(row), UNCLASSIFIED_GL.cashIn, row.amount);
     else post(`cash:${row.id}`, row.date, "Kasa", row.description || "Kasadan ödeme", UNCLASSIFIED_GL.cashOut, moneyOf(row), row.amount);
   }
+  // 2.5.2 D4a TUR 9 — KG-17 A (DEVIR-PLANI G14 'Borç ve Alacakları Aktar': ekstrede iki satır, DEFTERDE cari başına NET tek açılış maddesi; yeni yıl mizanında önceki yılın cirosu
+  // taşınmaz; BM-D4A2345-EKRAN BULGU-2; d4a9-tasarim.md §1): yıl sonu devrinin yazdığı cari satırları (routes/ledger.mjs işaretler: row.devir — Borç / Alacak Toplamı, Devir Bakiyesi, açık
+  // kalemler, ödeme rolündeki kalem) tek tek madde OLMAZ; cari (ve kontrol hesabı) başına yön işaretli toplanır, döngüden sonra TEK açılış maddesi (B CH / A 519 ya da B 519 / A CH; sıfırsa
+  // madde yok). Kimlik carinin ilk devir satırınınki (`account:devir-<yıl>-…` — sınıf 'account'; şüpheli ayırıcısı devir- kimlikli alacağı tahsilat saymaz, DEVIR_CREDIT_REF). Şüpheli
+  // payının devir satırı (`devir-<yıl>-supheli-<kayıt>`) nete girmez: kaydın devir açılışı (doubtful-gl "Şüpheli Alacak Devir Açılışı") aşağıda B 128 / A 519 olur — kontrol hesabından
+  // geçmez (ikisinin neti bugünkü gibi B 128 / A 519). Satırlar, ekstre ve tek borç sırası DEĞİŞMEZ (yalnız yevmiye maddesi). Devirsiz dosyada devir satırı yok → yevmiye bayt bayt aynı.
+  const devirNet = new Map();
+  const devirDoubtful = new Set();
   for (const row of rows.accountEntries || []) {
     party = row.party || "";
     at = row.seq;
     const control = CONTROL[row.accountType] || CONTROL.customer;
     const id = `account:${row.id}`;
+    if (row.devir === 1 && row.source !== "cheque" && (row.kind === "debt" || row.kind === "credit")) {
+      const doubtfulOf = /^devir-\d{4}-supheli-(.+)$/.exec(String(row.id));
+      if (doubtfulOf) {
+        devirDoubtful.add(doubtfulOf[1]);
+        continue;
+      }
+      const key = `${party}\u0000${control}`;
+      const group = devirNet.get(key) || { id, party, control, date: row.date, seq: row.seq, minor: 0 };
+      group.minor += row.kind === "debt" ? cents(row.amount) : -cents(row.amount);
+      if (Number.isFinite(row.seq) && !(group.seq <= row.seq)) group.seq = row.seq;
+      if (String(row.date) < String(group.date)) group.date = row.date;
+      devirNet.set(key, group);
+      continue;
+    }
     if (row.source === "cheque") {
       // Alınan evrak portföyde (101 çek, 121 senet), verilen evrak ödenecekte (103 çek, 321 senet) izlenir; cariye yazılan etki karşı taraftır.
       // Bankada tahsildeki evrak karşılıksız dönünce (plan §3.14 "Yevmiye mevcut bounce maddesinde A 101.02"): karşılıksız maddesinin alacağı
@@ -558,6 +580,15 @@ export function journal(rows) {
       post(id, row.date, "Cari tahsilat", row.note, moneyOf(row), control, row.amount);
       if (out.length > n && doubtfulKeepOf(row)) out[out.length - 1].doubtful = { skip: true };
     } else if (row.kind === "out") post(id, row.date, "Cari ödeme", row.note, control, moneyOf(row), row.amount);
+  }
+  for (const group of devirNet.values()) {
+    if (!group.minor) continue;
+    party = group.party;
+    at = group.seq;
+    const n = out.length;
+    if (group.minor > 0) post(group.id, group.date, "Cari (devir açılışı)", "Devir Açılışı (Net)", group.control, OPENING_GL, group.minor / 100);
+    else post(group.id, group.date, "Cari (devir açılışı)", "Devir Açılışı (Net)", OPENING_GL, group.control, -group.minor / 100);
+    opened(n);
   }
   for (const plan of rows.plans || []) {
     party = plan.party || (plan.accountType ? "" : `plan:${plan.id}`);
@@ -801,6 +832,14 @@ export function journal(rows) {
   // 2.3.0 İz 1 (plan §3.11b; lib/doubtful-gl.mjs): şüpheli alacak kayıtları varsa carinin alacak satırları önce 128'den düşer (A 120 → A 128),
   // al / karşılık / 644 / çıkar maddeleri eklenir. Kayıt yoksa (ya da süzgeç yüklemediyse) yevmiye 2.2.0'dakiyle aynıdır.
   if (rows.doubtful?.records?.length) applyDoubtfulToJournal(out, rows.doubtful);
+  // KG-17 A (yukarıda): devrin şüpheli payı kontrol hesabından geçmez — kaydın devir açılışının kontrol hesabı alacağı 519 olur (B 128 / A 519; cari 128 satırında). Yalnız şüpheli devir
+  // satırı bu yüklemede görülen kayıtlar (süzgeçli yüklemede satır yoksa madde bugünkü gibi kalır).
+  if (devirDoubtful.size) {
+    for (const entry of out) {
+      if (!entry.id.startsWith("doubtful-take:") || entry.source !== "Şüpheli Alacak Devir Açılışı" || !devirDoubtful.has(entry.id.slice("doubtful-take:".length))) continue;
+      entry.lines = entry.lines.map(line => (line.account !== DOUBTFUL_GL.doubtful && line.credit > 0 ? { account: OPENING_GL, debit: 0, credit: line.credit } : line));
+    }
+  }
   // 2.5.0 Ç2 (lib/ledger-vouchers.mjs; docs/erp/C2-FIS-DEFTERI-TASARIM.md): saklanan fişler — satırlar yazım anındaki hesap, alt hesap ve cariyle AYNEN (Banka Fişi gibi; kuruş
   // doğrudan). Şüpheli alacak ayırmasından SONRA eklenir: saklanan satır yeniden sınıflanmaz. Maddenin kimlik öneki fişin yevmiye sınıfıdır (aynı gün sırası,
   // JOURNAL_CLASS: açılış günün başında, kapanış günün sonunda). Fiş yoksa (rows.vouchers boş) yevmiye 2.4.9'dakiyle aynıdır.

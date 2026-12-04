@@ -1,0 +1,40 @@
+// 2.5.2 D4a TUR 9 — İş 1'in Cari Mizanı kısmı (S-D4A2345-1 = A) — ÖNERİ TESTİ (BAŞ MİMAR KARARI GEREKİYOR: hesap server/lib/finance-report.mjs trialBalance'ta, D4a TUR 9'un
+// dosya sınırı DIŞINDA; yama docs/kanit/2026-12-04/d4a9-is1/cari-mizani-oneri.patch). Kabul edilirse bu dosya test/ altına taşınır.
+import assert from "node:assert/strict";
+import { after, before, describe, it } from "node:test";
+import { boot, must } from "./banka-210-ortak.mjs";
+import { NOW, K } from "./fixtures/devir-d4b1-ortak.mjs";
+import { devirliKur } from "./fixtures/devir-d4a-yeni-yil.mjs";
+import { NAMES, cariMizani, kg17Senaryo } from "./devir-d4a9-kg17.test.mjs";
+
+describe("D4a TUR 9 — S-D4A2345-1 = A: Cari Mizanı'nda devir cari başına NET Devir sütununda", () => {
+  let devirsiz;
+  let devirli;
+  let ids;
+  before(async () => {
+    devirsiz = await boot({ now: NOW });
+    ids = await kg17Senaryo(devirsiz);
+    devirli = await devirliKur(devirsiz, { K, now: NOW });
+  });
+  after(async () => {
+    await devirli?.server.close().catch(() => {});
+    await devirsiz?.server.close().catch(() => {});
+  });
+  it("Cari Mizanı (01.01–31.12.2027): devir NET Devir sütununda, Dönem Borç / Alacak 0 (S-D4A2345-1 = A)", async () => {
+    const { rows } = await cariMizani(devirli.api, "2027-01-01", "2027-12-31");
+    assert.deepEqual(rows[NAMES.a], { opening: 2500, debit: 0, credit: 0, closing: 2500 });
+    assert.deepEqual(rows[NAMES.b], { opening: -200, debit: 0, credit: 0, closing: -200 });
+    assert.deepEqual(rows[NAMES.t], { opening: -900, debit: 0, credit: 0, closing: -900 });
+    assert.deepEqual(rows[NAMES.s], { opening: 1000, debit: 0, credit: 0, closing: 1000 });
+  });
+
+  it("01.01'den sonra başlayan dönemde Devir sütunu = devir + aradaki hareketler; devirsiz dosyada aynı dönem aynı", async () => {
+    for (const side of [devirli, devirsiz]) await must("A Ocak borç", side.api.post(`/api/workspace/accounts/${ids.a}/entries`, { kind: "debt", amount: "100", date: "2027-01-03", note: "Ocak borcu" }));
+    const after4 = await cariMizani(devirli.api, "2027-01-04", "2027-12-31");
+    assert.deepEqual(after4.rows[NAMES.a], { opening: 2600, debit: 0, credit: 0, closing: 2600 });
+    const from1 = await cariMizani(devirli.api, "2027-01-01", "2027-12-31");
+    assert.deepEqual(from1.rows[NAMES.a], { opening: 2500, debit: 100, credit: 0, closing: 2600 });
+    const base4 = await cariMizani(devirsiz.api, "2027-01-04", "2027-12-31");
+    assert.deepEqual(base4.rows[NAMES.a], after4.rows[NAMES.a]);
+  });
+});

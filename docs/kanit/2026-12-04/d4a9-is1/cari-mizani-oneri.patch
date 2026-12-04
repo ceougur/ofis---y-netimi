@@ -1,0 +1,15 @@
+diff --git a/server/lib/finance-report.mjs b/server/lib/finance-report.mjs
+index 27b79528c..62e3394dd 100644
+--- a/server/lib/finance-report.mjs
++++ b/server/lib/finance-report.mjs
+@@ -34,7 +34,9 @@ export function trialBalance(accounts, linesByAccount, { from = "", to = "", inc
+     let credit = 0;
+     let moves = 0;
+     for (const line of linesByAccount.get(account.id) || []) {
+-      if (from && line.date < from) {
++      // 2.5.2 D4a TUR 9 — S-D4A2345-1 = A (KG-17 A; ÖNERİ — BAŞ MİMAR KARARI GEREKİYOR, dosya sınırı dışı): yıl sonu devrinin yazdığı cari satırları (kimlik `devir-<yıl>-…`) dönemin
++      // başlangıcı ne olursa olsun Devir sütununa (cari başına net — satırların yön işaretli toplamı); Dönem Borç / Alacak yalnız yeni yılın hareketleri. Devirsiz dosyada böyle satır yok.
++      if ((from && line.date < from) || (/^devir-\d{4}-/.test(String(line.id || "")) && (!to || line.date <= to))) {
+         opening += (Number(line.debit) || 0) - (Number(line.credit) || 0);
+         continue;
+       }
