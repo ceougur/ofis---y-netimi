@@ -113,7 +113,11 @@ const tabTo = async sel => {
 };
 // Kutunun gün bölümüne kullanıcı gibi tıklanır (tr-TR: gg.aa.yyyy).
 const clickDay = async sel => {
-  const box = await page.locator(sel).first().boundingBox();
+  // 2.5.2 BM-CI-3: kutu görünür ve yerinde durana kadar beklenir (ders 39) — CI #1156'da kutu bir an görünmezken yeri okunup senaryo düşmüştü.
+  const node = page.locator(sel).first();
+  await node.scrollIntoViewIfNeeded();
+  const box = await node.boundingBox();
+  if (!box) throw new Error(`tarih kutusu görünmüyor: ${sel}`);
   await page.mouse.click(box.x + 14, box.y + box.height / 2);
 };
 const state = () =>
