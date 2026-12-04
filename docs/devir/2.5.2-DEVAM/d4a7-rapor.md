@@ -126,6 +126,7 @@ Komşu koşusu (devir-*, kilit*, c6h-*, *integrity*, *mutabakat*; UTC, geliştir
 ## 8. Kuru birleşim
 
 `git merge-tree --write-tree HEAD t252-k4b1-uc` → ağaç `6ad11337b…`, çakışma YOK; `git merge-tree --write-tree HEAD t252-bkt2-uc` → ağaç `5fc6905d4…`, çakışma YOK (HEAD 7ad41dd7b'de; sonraki commit'ler yalnız kanıt / rapor — son uçta yeniden §16'da).
+SON UÇTA (devam ajanı, HEAD 704ddaec4 — ürün kodu 1b8cedd14 içeriği): `git merge-tree --write-tree HEAD t252-k4b1-uc` (273454fe4) → ağaç `5a2adcf1f…`, çıkış 0, çakışma YOK; `git merge-tree --write-tree HEAD t252-bkt2-uc` (3acada96d) → ağaç `8039c3fac…`, çıkış 0, çakışma YOK.
 
 ## 9. 100 bin sınıf tablosu (ana oturumun `temiz-100k` verisinin kopyası; betik `docs/kanit/2026-12-03/d4a7-sinif/betik-*.txt`; `flock -s`)
 
@@ -246,4 +247,4 @@ YOK — yeni testlerin hepsi `test/**/*.test.mjs` (npm test kümesi; CI'de kendi
 ## SÜREN KOŞU (taslak)
 
 04.12 00:05 UTC (ilk ajan): tam test parça 3 / 4 ve kâhin yeni kodda — kesintide YARIM kaldı (sonuç yok, kanıt sayılmaz).
-04.12 ~00:35 UTC (devam ajanı): tam test parça 3 / 4 başlıyor (kod d3d5a0762 = 1b8cedd14 içeriği, çalışma ağacı; çıktı `scratchpad/d4a7/cikti/tam-3.txt`, kanıt `scratchpad/d4a7/kanit-tam/`).
+04.12 (devam ajanı): parça 1 / 2 kırmızılarının son kodda yeniden koşusu BİTTİ (00:27, iki TZ 22/22); tam test parça 3 / 4 BİTTİ (00:27–00:47, 1931/1931). SÜREN: parça 4 / 4 (kod `/dev/shm/d4a7d-tam/kod` 46a4f6d48; çıktı `scratchpad/d4a7/cikti/tam-4.txt`, kanıt `scratchpad/d4a7/kanit-tam/2026-12-04/`) ve kâhin yeni kodda defter UTC (sonra sürücü, cari / defter İstanbul; çıktı `scratchpad/d4a7/kahin/kahin-*-yeni-*.out`) — ikisi de başka işin özel ölçüm kilidini bekliyor (00:47 UTC).
