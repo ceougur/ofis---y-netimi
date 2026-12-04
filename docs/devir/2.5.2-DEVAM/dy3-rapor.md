@@ -1,8 +1,9 @@
-# DY3 — D4a TUR 10 doğrulama koşuları + TUR 6–10 birleşim ağacının tam testi (rapor taslağı)
+# DY3 — D4a TUR 10 doğrulama koşuları + TUR 6–10 birleşim ağacının tam testi
 
-SONUÇ (taslak; her iş bitince güncellenir): bkz. §0.
+## 0. SONUÇ
+TUR 10 raporunun bu görevde denetlenen her iddiası yeniden koşuyla AYNI çıktı: eski kod kırmızıları (12 / 10 / 3 iptal, nedenler birebir) ve yeni testler (25 / 25), kâhin (cari 29.777 / 29.777, defter 187 / 187, iki TZ), muhasebe sürücüsünde yalnız tabanda kalan 10 fark (sınama ağacına özgü fark 0), TUR 10 mutantları 20 / 20, kilit mutasyonu 39 yakalandı + bilinen 3 geçersiz, v2.5.1 zinciri 'SONUC AYNI' (iki TZ) ve 100 bin veride fark yalnız BİLEREK satırlarında (21 alan, iki TZ'de birebir). TUR 6–10 birleşim ağacının tam testi 796 dosya, **7.160 / 7.160 GEÇTİ** (UTC, 10 parça); TUR 10'un 7.045'inden farkı 4 yeni test dosyasıyla TAM açıklandı; komşu listesi (269 dosya) İstanbul saatinde 2.781 / 2.781. YÜKSEK ya da ORTA bulgu YOK. DÜŞÜK (test aracı): `kilit-mutasyon-251` `git archive` kopyasında T1–T9'u 'YAŞIYOR' gösteriyor — kopyada `.git` olmadığı için testleri atlanıyor (`.git`'li kopyada dokuzu iki TZ'de YAKALANDI); ve İş 5'in t9 sürücü koşusu yük altında 30 dk sınırını ~2 dk aştı (bölünmedi). DOĞRULANMADI: TUR 10 §10'un 'ÖLÇÜLEMEDİ 10 = 10' sayımının yöntemi (sürücü çıktısında karşılığı bulunamadı; TUR 10'un etkisi −4 ÖLÇÜLEMEDİ iki koşuda aynı).
 
-SÜREN KOŞU: komşu (İstanbul) zinciri + İş 9 eşdeğerlik UTC (başlangıç 15:32 UTC; kanıt scratchpad/dy3/esd/)
+SÜREN KOŞU: YOK (bütün koşular bitti; 04.12.2026 ~16:10 UTC).
 
 ## Hazırlık
 | kopya | kurulum | denetim |
@@ -215,3 +216,55 @@ Kanıt `docs/kanit/2026-12-04/dy3-d4a10/is8/` (`uret-cikti.txt`, `zincir-<TZ>.tx
 | zincirin 15 ADIM satırı + BILINEN + SONUC (göç 54 → 63; Mutabakat açılış; 001 ön izleme yalnız `kdv-mahsup-yapilmamis` [2026-12] + uyarı [2025-07…12]; kuru koşu / takaslı devir 'done' iki şirket; öbür şirket değişmedi; devirli = devirsiz; Vade Takip 280 / 275; Geç Yüklenen Öğrenci 8.000, Ocak 'Önceden Ödenen (Açılış)' 4.000; KDV 191 4.512 · 391 −14.973,60 · 360 −30.012 / 002 360 −40.219,20; 153 37.484 = 37.504 − 20; özkaynak −3.457.374 / −3.460.654) | `d4a10-is5/zincir-<TZ>.txt` | şirket kimliği (`sirket-<uuid>` → `sirket-002`) eşlenince 17 satırın 17'si BİREBİR (UTC ve İstanbul ayrı `diff`) | AYNI |
 | 'SONUC AYNI farklar=0'; tek izinli fark S-D4A8-2 = B BİLİNEN FARKI (001 KDV Özeti Ocak 2027 'Mahsup Edilmemiş Ay: Temmuz 2025 … Aralık 2025' devirsizde var, devirlide yok) | iki TZ | iki TZ: 'SONUC AYNI farklar=0' + aynı BILINEN satırı | AYNI |
 Zincirin süresi (bilgi): UTC 14 sn, İstanbul 17 sn (kanit.mjs `sure_sn`). v2.5.1 kopyası `/dev/shm/dy3-v251` ve üretilen veri (not defteri `dy3/v251/veri`, 9,5 MB) TAM yoluyla silindi.
+
+## DENENMEYEN (adıyla, nedeniyle)
+- İş 10 (b) çalışma dalında aynı dosya / (c) iki kez yeniden koşu: kırmızı OLMADIĞI için gerekmedi; `/dev/shm/dy3-cal` kurulmadı.
+- İş 6'da TUR 10 ucunda (`/dev/shm/dy3-mut10`) ek mutant koşusu: geçersiz ya da yaşayan mutant OLMADIĞI için gerekmedi.
+- İş 2'nin UTC koşusu ayrıca yapılmadı — görev metni gereği UTC'yi İş 10'un tam testi kapsıyor (269 dosyanın hepsi tam test kümesinde, hepsi geçti).
+- İş 5 iki tarafta `--senaryo` ile bölünmedi (tek parça); t9 koşusu 30 dk'yı ~2 dk aştı (yukarıda §5).
+- İş 7 A–C parçaları `.git`'li kopyada ayrıca koşulmadı: arşiv kopyasında mutantsız sağlama 77 / 77 (atlanan 0) gösterdi, kırmızılar mutanttan.
+- İş 11'deki araçlar ÇALIŞTIRILMADI (görev: kuru denetim); okuma not defterindeki çözümleyiciyle.
+- Uçtan uca (Playwright) senaryolar, CI, Windows, hız ölçümü: bu görevin kapsamında değil (İş 9 bilerek hız ölçümü değil; süreler yorumlanmadı).
+- Bağımsız (kodu görmeyen) gözden geçirme ve dar kontrol: bu görev kod yazmayan doğrulama yardımcısı; ana oturuma ait.
+
+## DOĞRULANMADI
+- TUR 10 §10'un 'ÖLÇÜLEMEDİ 10 = 10' sayısının yöntemi (sürücü çıktısında aynı sayıyı bulamadım; bulduğum karşılık 'ÖN DENETİM DURDURUR' listesi 10 = 10 satır — tahmin). TUR 10'un etkisi (−4 ÖLÇÜLEMEDİ, +14 AYNI) iki koşuda aynı.
+- İş 11 çözümleyicisinin eski / geçersiz okumaları (46 okuma, hepsi fb6c9295e'de de var) aracın kendi koşusuyla karşılaştırılmadı — bir kısmı aracın çok adımlı ya da tümünü değiştir yönteminden kaynaklanıyor olabilir.
+- İş 8'de ikinci şirketin klasör adı TUR 10'un kanıtında `sirket-<uuid>`; karşılaştırma bu ad `sirket-002`'ye eşlenerek `diff` ile yapıldı (eşleme dışında 17 satır birebir) — eşlemenin kendisi bir yorumdur.
+- İş 2 parça 2 sırasında öldürülen chrome-headless sürecinin (pid 3376) sahibi bilinmiyor; benim koşularımın hiçbiri tarayıcı açmadı ve hepsi tam sayıyla bitti.
+
+## KULLANICIYA SORULMALI
+YOK (para / defter kuralı yorumu gerektiren bir ayrışma çıkmadı).
+
+## BULGULAR (önem sırasıyla)
+| önem | bulgu | yeniden üretim | öneri (düzeltme YAPILMADI) |
+|---|---|---|---|
+| DÜŞÜK (test aracı) | `kilit-mutasyon-251.mjs` görev metnindeki `git archive` kopyasında T1–T9'u 'YAŞIYOR' gösteriyor; nedeni kopyada `.git` olmaması → `kilit4b1-tablo-252` `v2.5.1` etiketini bulamayıp atlanıyor (`# tests 0`) | iki TZ; `.git`'li kopyada (`worktree add --detach`) dokuzu iki TZ'de YAKALANDI | araç `tests 0` / atlanmış koşuyu 'BELİRSİZ (test atlandı)' yazsın; aracın başlık yorumu ve görev metni kopyayı `git worktree add --detach` ile kursun (D4a TUR 11 İş K'ya — ana oturum kararı) |
+| DÜŞÜK (süreç) | İş 5'in t9 sürücü koşusu 1.906 sn (30 dk sınırı ~2 dk aşıldı; yük altında) | kayıt `is5/dy3-surucu-t9.json` | bir dahaki koşuda `--senaryo` ile iki parça |
+| bilgi | İş 11: TUR 6–10'un yeni getirdiği tek geçersiz mutasyon `kilit-mutasyon-251` M10 (bilinen; D4a TUR 11 İş K) | `is11/` | — |
+
+## KOPYALAR (hepsi kendi oluşturduklarım; silinenler TAM yoluyla)
+| kopya | ne için | durum |
+|---|---|---|
+| `/dev/shm/dy3-sin` (git worktree, dal `dy3-sinama`) | sınama ağacı | KALDI (görev gereği; ana oturum buradan okur) — `node_modules` bağlantısı izlenmeyen dosya olarak duruyor |
+| `/dev/shm/dy3-t9` (worktree, seyrek) | TUR 10'suz taban (İş 5, İş 9) | SİLİNDİ — `git -C /home/user/ofis---y-netimi worktree remove --force /dev/shm/dy3-t9` |
+| `/dev/shm/dy3-e10` (worktree, seyrek) | TUR 10'un kendi tabanı (İş 1) | SİLİNDİ (worktree remove --force) |
+| `/dev/shm/dy3-u10` (worktree, seyrek, `t252-d4a10-uc`) | İş 10 test sayımı (`tam/sayim/`) | SİLİNDİ (worktree remove --force) |
+| `/dev/shm/dy3-mut` (worktree, seyrek) | İş 6 TUR 10 mutantları | SİLİNDİ (worktree remove --force) |
+| `/dev/shm/dy3-kmut` (`git archive` kopyası) | İş 7 A–C | SİLİNDİ (`rm -rf /dev/shm/dy3-kmut`) |
+| `/dev/shm/dy3-kmutg` (worktree) | İş 7 D (T1–T9, `.git`'li) | SİLİNDİ (worktree remove --force) |
+| `/dev/shm/dy3-v251` (worktree, seyrek, `v2.5.1`) | İş 8 veri üretimi | SİLİNDİ (worktree remove --force) |
+| `/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/dy3/v251/veri` | İş 8 üretilen veri (9,5 MB) | SİLİNDİ |
+| `/dev/shm/dy3-cal-kuru` (`git archive fb6c9295e`) | İş 11 çalışma dalı karşılaştırması | SİLİNDİ |
+| `/dev/shm/dy3-surucu-t9`, `/dev/shm/dy3-surucu-sin` | İş 5 sürücü çıktıları | SİLİNDİ |
+| `/dev/shm/dy3-veri-t9-UTC`, `/dev/shm/dy3-veri-sin-UTC`, `/dev/shm/dy3-veri-t9-Europe-Istanbul`, `/dev/shm/dy3-veri-sin-Europe-Istanbul` | İş 9 veri kopyaları | SİLİNDİ (her biri koşusundan hemen sonra) |
+| `/dev/shm/dy3-tmp` | TMPDIR | SİLİNDİ (bütün koşular bittikten sonra; 478 MB) |
+`git worktree prune --dry-run` boş (dy3 artığı yok); `/dev/shm`'de yalnız `dy3-sin` kaldı. Not defterindeki `scratchpad/dy3/` (betikler, ham konsol çıktıları, kanit.mjs kayıtları) duruyor; depoya giden kopyaları `docs/kanit/2026-12-04/dy3-d4a10/`'da.
+
+## YEDEK DALI
+`git ls-remote origin claude/ajan-252-dy3` (bu bölüm yazılmadan hemen önce): `3280cb9239ea762d43899861c306bb1994f0bf9a` (İş 9 kanıtı). Bu rapor commit'i onun üstüne gönderilir; son karma devir iletisinde. Bütün gönderimler zorlamasız kabul edildi; çalışma dalına / master'a / etiketlere gönderim YOK.
+
+## ANA OTURUMUN YENİDEN KOŞMASI İÇİN EN KISA PARÇA
+İş 1'in dört yeni testi, sınama ağacında (kayıt `is1/dy3-is1-yeni-<TZ>.json`, ~20 sn / TZ; BEKLENEN 25 / 25):
+`cd /dev/shm/dy3-sin && TZ=Europe/Istanbul LANG=C.UTF-8 HUKUK_LICENSE_URL=http://127.0.0.1:9 node /home/user/ofis---y-netimi/tools/kanit.mjs kos ana-dy3-is1 -- node --test --test-concurrency=1 test/devir-d4a10-sur7.test.mjs test/devir-d4a10-kapi.test.mjs test/devir-d4a10-cari-mizani.test.mjs test/devir-d4a10-kdv-kapsam.test.mjs`
+İkinci seçenek (kilit çekirdeği, ~40 sn): İş 7 parça C — `node test/kilit-mutasyon-251.mjs --kopya <git archive kopyası> --secim R1,R2,R3,R4,R5,R6,R7,R8,R9` → BEKLENEN 9 / 9 YAKALANDI (kayıt `is7/`).
