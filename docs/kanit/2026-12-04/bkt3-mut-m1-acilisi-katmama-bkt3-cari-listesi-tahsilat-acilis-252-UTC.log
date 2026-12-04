@@ -1,0 +1,328 @@
+TAP version 13
+# (node:11960) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: S-BKT2-1 = A — Cari Listesi'nin Tahsilat'ı (satır, kart, TOPLAM, N cari, 'Bu Dönemde Ödeme Yapanlar', PDF, Excel) Excel açılışını İÇERİR
+    # Subtest: ön koşul (veri tabanı): açılışlar yükleme gününde (bugün) — Veli 300, Ayşe 150; karttan 200, Naci 100 + dün 50
+    ok 1 - ön koşul (veri tabanı): açılışlar yükleme gününde (bugün) — Veli 300, Ayşe 150; karttan 200, Naci 100 + dün 50
+      ---
+      duration_ms: 1.86035
+      type: 'test'
+      ...
+    # Subtest: KARARIN ÖRNEĞİ (A Grubu, Bugün): Liste kartı 600 (önce 300) = Grup Özeti A 600 = grup raporu 600 = Cari Bazında Tahsilat 600; Taksit Tahsilatları 500 DEĞİŞMEZ
+    not ok 2 - KARARIN ÖRNEĞİ (A Grubu, Bugün): Liste kartı 600 (önce 300) = Grup Özeti A 600 = grup raporu 600 = Cari Bazında Tahsilat 600; Taksit Tahsilatları 500 DEĞİŞMEZ
+      ---
+      duration_ms: 7.236099
+      type: 'test'
+      location: '/dev/shm/bkt3-k/mut/m1-acilisi-katmama/test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs:88:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Liste A Grubu kartı: Tahsilat 600 = Nakit 300 + Önceden Ödenen 300 · 2 cari (taban: 300)
+        + actual - expected
+        
+          [
+        -   600,
+            300,
+            300,
+        +   300,
+            2
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 600
+        1: 300
+        2: 300
+        3: 2
+      actual:
+        0: 300
+        1: 300
+        2: 300
+        3: 2
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/bkt3-k/mut/m1-acilisi-katmama/test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs:91:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Tümü, Bugün: kart 750 · 3 cari (taban 300 · 2); Ayşe (yalnız açılış) satırı 150; kırılımların toplamı = Tahsilat (satır ve kart)
+    not ok 3 - Tümü, Bugün: kart 750 · 3 cari (taban 300 · 2); Ayşe (yalnız açılış) satırı 150; kırılımların toplamı = Tahsilat (satır ve kart)
+      ---
+      duration_ms: 3.844607
+      type: 'test'
+      location: '/dev/shm/bkt3-k/mut/m1-acilisi-katmama/test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs:105:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        -   750,
+            300,
+        +   300,
+            0,
+            0,
+            0,
+            0,
+            0,
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 750
+        1: 300
+        2: 0
+        3: 0
+        4: 0
+        5: 0
+        6: 0
+        7: 450
+      actual:
+        0: 300
+        1: 300
+        2: 0
+        3: 0
+        4: 0
+        5: 0
+        6: 0
+        7: 450
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/bkt3-k/mut/m1-acilisi-katmama/test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs:107:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 'Bu Dönemde Ödeme Yapanlar': yalnız açılışı olan Ayşe GÖRÜNÜR; kart / N cari süzgeçsizle AYNI (taban: Ayşe yok)
+    not ok 4 - 'Bu Dönemde Ödeme Yapanlar': yalnız açılışı olan Ayşe GÖRÜNÜR; kart / N cari süzgeçsizle AYNI (taban: Ayşe yok)
+      ---
+      duration_ms: 5.190563
+      type: 'test'
+      location: '/dev/shm/bkt3-k/mut/m1-acilisi-katmama/test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs:121:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        -   'Açılış Ayşe',
+            'Excel Veli',
+            'Nakit Naci'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'Açılış Ayşe'
+        1: 'Excel Veli'
+        2: 'Nakit Naci'
+      actual:
+        0: 'Excel Veli'
+        1: 'Nakit Naci'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/bkt3-k/mut/m1-acilisi-katmama/test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs:124:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: dönem: Dün 50 (açılış dönem dışı); Bu Hafta / Bu Ay / Tarih Aralığı 800; yükleme gününden önceki aralık 50; boş dönem 0 / 0 cari
+    not ok 5 - dönem: Dün 50 (açılış dönem dışı); Bu Hafta / Bu Ay / Tarih Aralığı 800; yükleme gününden önceki aralık 50; boş dönem 0 / 0 cari
+      ---
+      duration_ms: 10.542645
+      type: 'test'
+      location: '/dev/shm/bkt3-k/mut/m1-acilisi-katmama/test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs:131:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Bu Hafta: Liste kartı
+        + actual - expected
+        
+          [
+        +   350,
+        +   2
+        -   800,
+        -   3
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 800
+        1: 3
+      actual:
+        0: 350
+        1: 2
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/bkt3-k/mut/m1-acilisi-katmama/test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs:135:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Grup Özeti satırı = o gruba süzülmüş Liste kartı (Tahsilat ve N cari) — her grup / alt grup / Alt Grupsuz / Grupsuz × işaretli / işaretsiz × dönem
+    ok 6 - Grup Özeti satırı = o gruba süzülmüş Liste kartı (Tahsilat ve N cari) — her grup / alt grup / Alt Grupsuz / Grupsuz × işaretli / işaretsiz × dönem
+      ---
+      duration_ms: 87.772674
+      type: 'test'
+      ...
+    # Subtest: çıktılar: Liste PDF (Yazdır aynı PDF) ve Excel = ekran — satır Tahsilat, TOPLAM, özet 'Tahsilat · 3 cari'; Excel'de kırılım sütunlarının toplamı = Tahsilat; Ödeme Yapanlar'da Ayşe
+    not ok 7 - çıktılar: Liste PDF (Yazdır aynı PDF) ve Excel = ekran — satır Tahsilat, TOPLAM, özet 'Tahsilat · 3 cari'; Excel'de kırılım sütunlarının toplamı = Tahsilat; Ödeme Yapanlar'da Ayşe
+      ---
+      duration_ms: 22.547508
+      type: 'test'
+      location: '/dev/shm/bkt3-k/mut/m1-acilisi-katmama/test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs:157:3'
+      failureType: 'testCodeFailure'
+      error: "PDF'te yalnız açılışı olan Ayşe var"
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/bkt3-k/mut/m1-acilisi-katmama/test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs:160:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..7
+not ok 1 - S-BKT2-1 = A — Cari Listesi'nin Tahsilat'ı (satır, kart, TOPLAM, N cari, 'Bu Dönemde Ödeme Yapanlar', PDF, Excel) Excel açılışını İÇERİR
+  ---
+  duration_ms: 782.147059
+  type: 'suite'
+  location: '/dev/shm/bkt3-k/mut/m1-acilisi-katmama/test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs:63:1'
+  failureType: 'subtestsFailed'
+  error: '5 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: ORTA-2 — Grup Özeti 'Bu Dönemde Ödeme Yapanlar' işaretli TOPLAM = işaretsiz TOPLAM (dar kontrolün örneği: Tümü 1.255 / 7 cari)
+    # Subtest: ön koşul (veri tabanı + yanıt kodları): canlı açılışlar 300 + 150 + 250 + 100 + 60 + 95 = 955; silinen kart / açılış / cari sayılmaz
+    ok 1 - ön koşul (veri tabanı + yanıt kodları): canlı açılışlar 300 + 150 + 250 + 100 + 60 + 95 = 955; silinen kart / açılış / cari sayılmaz
+      ---
+      duration_ms: 0.466485
+      type: 'test'
+      ...
+    # Subtest: API (Bugün ve Bu Yıl): Grup Özeti işaretli TOPLAM = işaretsiz TOPLAM, N cari aynı — Tümü 1.255 / 7, Aktif 1.005 / 6 (taban: işaretli 600 / 2)
+    not ok 2 - API (Bugün ve Bu Yıl): Grup Özeti işaretli TOPLAM = işaretsiz TOPLAM, N cari aynı — Tümü 1.255 / 7, Aktif 1.005 / 6 (taban: işaretli 600 / 2)
+      ---
+      duration_ms: 6.550762
+      type: 'test'
+      location: '/dev/shm/bkt3-k/mut/m1-acilisi-katmama/test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs:221:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        all period=range&from=2026-10-20&to=2026-10-20: işaretsiz
+        + actual - expected
+        
+          [
+        +   300,
+        +   2
+        -   1255,
+        -   7
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 1255
+        1: 7
+      actual:
+        0: 300
+        1: 2
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/bkt3-k/mut/m1-acilisi-katmama/test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs:226:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Liste: Tümü kartı 1.255 · 7 cari (9 cari listede); Ödeme Yapanlar 7 satır — aynı adlı iki cari AYRI satır (100 / 60), pasif Pelin yalnız Tümü'nde; B Grubu Liste = Grup Özeti = grup raporu = Cari Bazında Tahsilat 410
+    not ok 3 - Liste: Tümü kartı 1.255 · 7 cari (9 cari listede); Ödeme Yapanlar 7 satır — aynı adlı iki cari AYRI satır (100 / 60), pasif Pelin yalnız Tümü'nde; B Grubu Liste = Grup Özeti = grup raporu = Cari Bazında Tahsilat 410
+      ---
+      duration_ms: 2.907028
+      type: 'test'
+      location: '/dev/shm/bkt3-k/mut/m1-acilisi-katmama/test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs:233:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   300,
+        +   2,
+        -   1255,
+        -   7,
+            9
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 1255
+        1: 7
+        2: 9
+      actual:
+        0: 300
+        1: 2
+        2: 9
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/bkt3-k/mut/m1-acilisi-katmama/test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs:235:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Grup Özeti Excel / PDF: işaretli ve işaretsiz TOPLAM satırı aynı (1.255,00)
+    not ok 4 - Grup Özeti Excel / PDF: işaretli ve işaretsiz TOPLAM satırı aynı (1.255,00)
+      ---
+      duration_ms: 10.588873
+      type: 'test'
+      location: '/dev/shm/bkt3-k/mut/m1-acilisi-katmama/test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs:252:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Excel
+        
+        300 !== 1255
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 1255
+      actual: 300
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/bkt3-k/mut/m1-acilisi-katmama/test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs:256:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..4
+not ok 2 - ORTA-2 — Grup Özeti 'Bu Dönemde Ödeme Yapanlar' işaretli TOPLAM = işaretsiz TOPLAM (dar kontrolün örneği: Tümü 1.255 / 7 cari)
+  ---
+  duration_ms: 645.271321
+  type: 'suite'
+  location: '/dev/shm/bkt3-k/mut/m1-acilisi-katmama/test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs:176:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: Kılavuz: Cari Listesi'nin Grup Özeti ve Tahsilat Dönemi maddeleri — Tahsilat Excel'den gelen önceden ödeneni içerir (HTML = PDF)
+    # Subtest: HTML (Grup Özeti ve Tahsilat Dönemi maddeleri) ve client/kilavuz PDF'i iki cümleyi de taşır
+    ok 1 - HTML (Grup Özeti ve Tahsilat Dönemi maddeleri) ve client/kilavuz PDF'i iki cümleyi de taşır
+      ---
+      duration_ms: 128.576787
+      type: 'test'
+      ...
+    1..1
+ok 3 - Kılavuz: Cari Listesi'nin Grup Özeti ve Tahsilat Dönemi maddeleri — Tahsilat Excel'den gelen önceden ödeneni içerir (HTML = PDF)
+  ---
+  duration_ms: 128.706819
+  type: 'suite'
+  ...
+1..3
+# tests 12
+# suites 3
+# pass 4
+# fail 8
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2012.410168

@@ -5,7 +5,9 @@
  * Sayfa bir dakikadan uzun arka planda kalırsa bağlantı kapatılır (tarayıcının sunucu başına bağlantı sınırı
  * dolmasın), sayfaya dönülünce yeniden açılır. Sunucu bağlantıyı belirli aralıklarla kendisi yeniler; her yeniden
  * bağlanışta son alınan olayın kimliği gönderilir ve arada kaçanlar sunucudan gelir ("resumed"). Kaçanlar artık
- * sunucuda yoksa (uzun kopukluk, sunucu güncellendi) tek seferlik eşitleme yapılır (live:resync). */
+ * sunucuda yoksa (uzun kopukluk, sunucu güncellendi) tek seferlik eşitleme yapılır (live:resync).
+ * 2.5.2 BKT-3: bir ekranın okuması (GET) ağ hatası / 5xx ile düştüyse (hof-core.js sendApi → loadFailed; başarılı okuma loadOk ile siler) kaldığı yerden süren
+ * yeniden bağlanmada da TEK eşitleme yapılır — olay alınmış ama ekran yüklenememişti, kaçırılan olay gelmez. */
 (() => {
   "use strict";
   const HOF = window.HOF;
@@ -19,6 +21,9 @@
   let everConnected = false;
   let lastId = "";
   let online = new Set();
+  // 2.5.2 BKT-3 (BKT-2 dar kontrolü ORTA-1; BM-DKBKT2-1 (1)): yüklemesi başarısız olan yollar (anahtar: yolun "?" öncesi). Bağlanışta doluysa boşaltılır ve eşitlenir.
+  const stale = new Set();
+  const keyOf = path => String(path || "").split("?")[0];
 
   const parse = event => {
     try {
@@ -43,10 +48,14 @@
       connected = true;
       clearTimeout(downTimer);
       online = new Set(data.online || []);
+      // Kopuklukta düşen yükleme (olay alınmış, ekran yüklenememiş) varsa kaldığı yerden süren bağlanışta da eşitlenir (BKT-3); işaretler eşitlemeyle silinir (kapanmış
+      // pencerenin yolu kalıp her planlı yenilemede eşitleme açmasın). Yoksa bugünkü gibi: resumed → hiçbir şey (sessiz ofiste istek 0).
+      const failed = stale.size > 0;
+      stale.clear();
       HOF.emit("live:hello", data);
       HOF.emit("live:presence", [...online]);
       // Yeniden bağlanıldıysa (ağ kopması, sunucu güncellemesi, arka plan) ve sunucu kaçırılanları gönderemediyse eşitle.
-      if (everConnected && !data.resumed) HOF.emit("live:resync");
+      if ((everConnected && !data.resumed) || failed) HOF.emit("live:resync");
       everConnected = true;
     });
     // 2.5.2 BKT-2 F2: sunucunun imleci (her bağlanışta, hello ve kaçırılanlardan sonra) — sessiz ofiste de "son alınan olay" bilinir; planlı yenileme
@@ -127,6 +136,10 @@
     isOnline: userId => online.has(userId),
     online: () => [...online],
     connected: () => connected,
+    // hof-core.js sendApi: okumanın sonucu (yalnız GET; 403 / 4xx ve çağıranın iptali bildirilmez).
+    loadFailed: path => stale.add(keyOf(path)),
+    loadOk: path => stale.delete(keyOf(path)),
+    stale: () => [...stale],
     reconnect: () => {
       disconnect();
       retry = 0;

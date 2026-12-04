@@ -129,14 +129,16 @@ describe("S-GRT-1 = A — grup raporu ve Grup Özeti'nin Tahsilat'ı Excel açı
     assert.deepEqual([num(footerOf(bos)[col(bos, "Tahsilat")]), col(bos, "Önceden Ödenen (Açılış)")], [0, -1]);
   });
 
-  it("Grup Özeti (ekran yanıtı + PDF + Excel): Tahsilat açılış dahil; 'Tahsilat · N cari' yalnız açılışı olan cariyi de sayar; Liste'nin Tahsilat'ı DEĞİŞMEDİ (açılış hariç)", async () => {
+  it("Grup Özeti (ekran yanıtı + PDF + Excel): Tahsilat açılış dahil; 'Tahsilat · N cari' yalnız açılışı olan cariyi de sayar; Liste'nin Tahsilat'ı da açılış dahil (S-BKT2-1 = A)", async () => {
     const s = await summary(`period=range&from=${TODAY}&to=${TODAY}`);
     const byName = Object.fromEntries(s.groups.map(row => [row.name, row]));
     assert.deepEqual(byName["A Grubu"].subgroups.map(sub => [sub.name, sub.collected.total, sub.collected.opening]), [["1. Sınıf", 500, 300], ["Alt Grupsuz", 100, 0]]);
     assert.deepEqual([byName.Grupsuz.collected.total, byName.Grupsuz.collected.opening], [150, 150]);
     assert.deepEqual([s.totals.collected.total, s.totals.collected.opening, s.totals.collectedCount], [750, 450, 3]);
     const list = await listOf(`period=range&from=${TODAY}&to=${TODAY}`);
-    assert.deepEqual([list.totals.collected.total, list.totals.collected.opening, list.totals.collectedCount], [300, 450, 2], "Liste: Tahsilat açılış hariç (kararda Liste yok — KULLANICIYA SORULMALI)");
+    // 2.5.2 S-BKT2-1 = A (kullanıcı 03.12.2026 11:15 UTC; BEKLENTİ BİLEREK DEĞİŞTİ — ders 28): Liste'nin Tahsilat'ı da açılışı içerir → Grup Özeti ile aynı
+    // (önce [300, 450, 2] — açılış hariç; BKT-2'de "KULLANICIYA SORULMALI" idi).
+    assert.deepEqual([list.totals.collected.total, list.totals.collected.opening, list.totals.collectedCount], [750, 450, 3], "Liste: Tahsilat açılış dahil = Grup Özeti (S-BKT2-1 = A)");
     const { pdfText, xlsxRows } = await import("./fixtures/rapor-dosya-oku.mjs");
     const rows = xlsxRows((await h.client.raw("GET", `/api/workspace/accounts/group-summary.xlsx?status=all&period=range&from=${TODAY}&to=${TODAY}&title=Cari`)).buffer);
     const head = rows.findIndex(row => row[0] === "Grup");

@@ -1,0 +1,30 @@
+HIZ BKT-3 · nproc 4 · başta 2.01 2.09 1.51 2/154 12977 · 02:34:31
+=== taban · başta 2.01 2.09 1.51 1/154 12989 · GEÇERSİZ (yük > 2)
+ÖLÇÜM taban · 1484 cari, 102295 cari satırı, 8162 kart satırı (0 açılış) · yük 1.61 1.98 1.50
+  taban | Liste Bu Yıl | ortanca 563.7 ms | en çok 661 ms | olay döngüsü en çok 0 ms | toplam undefined · undefined cari · 1484
+  taban | Liste Bu Yıl + Ödeme Yapanlar | ortanca 568.5 ms | en çok 609 ms | olay döngüsü en çok 0 ms | toplam undefined · undefined cari · 1484
+  taban | Grup Özeti Bu Yıl | ortanca 621.4 ms | en çok 742 ms | olay döngüsü en çok 640 ms | toplam 104499.45 · 81 cari · 1484
+  taban | Grup Özeti Bu Yıl + Ödeme Yapanlar | ortanca 631.8 ms | en çok 693 ms | olay döngüsü en çok 0 ms | toplam 104499.45 · 81 cari · 81
+çıkış 0 · sonda 1.61 1.98 1.50 2/154 13204
+=== yeni · başta 1.61 1.98 1.50 1/154 13210 
+ÖLÇÜM yeni · 1484 cari, 102295 cari satırı, 8162 kart satırı (0 açılış) · yük 1.55 1.92 1.50
+  yeni | Liste Bu Yıl | ortanca 692 ms | en çok 783 ms | olay döngüsü en çok 0 ms | toplam undefined · undefined cari · 1484
+  yeni | Liste Bu Yıl + Ödeme Yapanlar | ortanca 655.4 ms | en çok 681 ms | olay döngüsü en çok 667 ms | toplam undefined · undefined cari · 1484
+  yeni | Grup Özeti Bu Yıl | ortanca 688.6 ms | en çok 794 ms | olay döngüsü en çok 751 ms | toplam 104499.45 · 81 cari · 1484
+  yeni | Grup Özeti Bu Yıl + Ödeme Yapanlar | ortanca 685 ms | en çok 739 ms | olay döngüsü en çok 0 ms | toplam 104499.45 · 81 cari · 81
+çıkış 0 · sonda 1.55 1.92 1.50 1/159 13663
+=== yeni · başta 1.55 1.92 1.50 2/163 13673 
+ÖLÇÜM yeni · 1484 cari, 102295 cari satırı, 8162 kart satırı (0 açılış) · yük 1.34 1.82 1.48
+  yeni | Liste Bu Yıl | ortanca 707.8 ms | en çok 738 ms | olay döngüsü en çok 5 ms | toplam undefined · undefined cari · 1484
+  yeni | Liste Bu Yıl + Ödeme Yapanlar | ortanca 636.6 ms | en çok 717 ms | olay döngüsü en çok 675 ms | toplam undefined · undefined cari · 1484
+  yeni | Grup Özeti Bu Yıl | ortanca 670.7 ms | en çok 759 ms | olay döngüsü en çok 758 ms | toplam 104499.45 · 81 cari · 1484
+  yeni | Grup Özeti Bu Yıl + Ödeme Yapanlar | ortanca 649 ms | en çok 818 ms | olay döngüsü en çok 0 ms | toplam 104499.45 · 81 cari · 81
+çıkış 0 · sonda 1.34 1.82 1.48 1/145 13835
+=== taban · başta 1.34 1.82 1.48 1/145 13841 
+ÖLÇÜM taban · 1484 cari, 102295 cari satırı, 8162 kart satırı (0 açılış) · yük 1.37 1.78 1.48
+  taban | Liste Bu Yıl | ortanca 605.4 ms | en çok 779 ms | olay döngüsü en çok 5 ms | toplam undefined · undefined cari · 1484
+  taban | Liste Bu Yıl + Ödeme Yapanlar | ortanca 628.1 ms | en çok 718 ms | olay döngüsü en çok 0 ms | toplam undefined · undefined cari · 1484
+  taban | Grup Özeti Bu Yıl | ortanca 650 ms | en çok 793 ms | olay döngüsü en çok 725 ms | toplam 104499.45 · 81 cari · 1484
+  taban | Grup Özeti Bu Yıl + Ödeme Yapanlar | ortanca 593.2 ms | en çok 691 ms | olay döngüsü en çok 0 ms | toplam 104499.45 · 81 cari · 81
+çıkış 0 · sonda 1.37 1.78 1.48 1/148 14076
+bitti 02:37:14

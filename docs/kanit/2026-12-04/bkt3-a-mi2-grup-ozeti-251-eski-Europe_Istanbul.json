@@ -1,0 +1,68 @@
+{
+  "ad": "bkt3-a-mi2-grup-ozeti-251-eski-Europe_Istanbul",
+  "komut": "node --test test/mi2-grup-ozeti-251.test.mjs",
+  "commit": null,
+  "dal": null,
+  "kirli": null,
+  "izlenmeyen": null,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T02:28:46.902Z",
+  "sure_sn": 1.8,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 14,
+    "gecen": 7,
+    "basarisiz": 7,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 7 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "Mİ-2 — dönemlik tahsilat ve Grup Özeti › (b) ELLE: Bugün — her yol ayrı; tedarikçi ödemesi, silinen tahsilat, dünkü tahsilat sayılmaz; açılış Tahsilat'a dahil, kırılımda ayrı (S-BKT2-1 = A)",
+      "konum": "test/mi2-grup-ozeti-251.test.mjs:104:3",
+      "hata": "önceden ödenen 300 Tahsilat'a dahil, kırılımda ayrı · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "Mİ-2 — dönemlik tahsilat ve Grup Özeti › (b) ELLE: Dün, Bu Hafta, Bu Ay, Tarih Aralığı; Tümü durumunda pasif dahil",
+      "konum": "test/mi2-grup-ozeti-251.test.mjs:122:3",
+      "hata": "Expected values to be strictly equal: · 1680 !== 1980 (beklenen 1980, gelen 1680)"
+    },
+    {
+      "ad": "Mİ-2 — dönemlik tahsilat ve Grup Özeti › (b) 'Bu Dönemde Ödeme Yapanlar' grup / tür / bakiye / gecikme süzgeçleriyle BİRLİKTE; kartlar süzgeçten SONRA",
+      "konum": "test/mi2-grup-ozeti-251.test.mjs:137:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "Mİ-2 — dönemlik tahsilat ve Grup Özeti › (c) Grup Özeti: her grup bir satır (boş grup dahil), alt grup kırılımı, Grupsuz; satırlar = TOPLAM = süzgeçsiz Liste kartları — HER süzgeç seçeneğiyle",
+      "konum": "test/mi2-grup-ozeti-251.test.mjs:158:3",
+      "hata": "period=today: Tahsilat kartı = Liste kartı (S-GRT-1 = A + S-BKT2-1 = A) · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "Mİ-2 — dönemlik tahsilat ve Grup Özeti › (a) EŞDEĞERLİK: cari başına Tahsilat (açılış dahil — S-BKT2-1 = A) = 'Cari Bazında Tahsilat' raporunun Toplam'ı; açılış = raporun açılış sütunu (Bugün, Bu Ay, tüm yıl)",
+      "konum": "test/mi2-grup-ozeti-251.test.mjs:217:3",
+      "hata": "period=today: Excel Velisi Tahsilat = rapor Toplam · 0 !== 300 (beklenen 300, gelen 0)"
+    },
+    {
+      "ad": "Mİ-2 — dönemlik tahsilat ve Grup Özeti › (d) Liste PDF / Excel: dönem seçiliyse Tahsilat sütunu; Excel'in 'Gecikmiş Borç' sütunu dolu (önceden 'Geciken' başlığı hep boştu)",
+      "konum": "test/mi2-grup-ozeti-251.test.mjs:308:3",
+      "hata": "2.5.2 S-BKT2-1 = A (kullanıcı 03.12.2026 11:15 UTC; BEKLENTİ BİLEREK DEĞİŞTİ — ders 28): Excel TOPLAM 1.630 + açılış 300 · 1630 !== 1930 (beklenen 1930, gelen 1630)"
+    },
+    {
+      "ad": "Mİ-2 — dönemlik tahsilat ve Grup Özeti › (d) 'Diğer': Kredi Kartına İade Diğer sütununda (POS'a karışmaz) — Liste, Grup Özeti, TOPLAM, PDF, Excel ve 'Cari Bazında Tahsilat' raporuyla aynı",
+      "konum": "test/mi2-grup-ozeti-251.test.mjs:349:3",
+      "hata": "kart: Tahsilat 1.975 = 1.630 + Diğer 45 + açılış 300; POS 200 değişmedi · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/bkt3/kanit/2026-12-04/bkt3-a-mi2-grup-ozeti-251-eski-Europe_Istanbul.log",
+  "klasor": "/dev/shm/bkt3-k/eski",
+  "ham_cikti_sha256": "ca2bd106bd8cf4580eca7a6a1e07b100cf45ec45f188df6946b0f1fc307f6d5e",
+  "ham_cikti_bayt": 12261
+}

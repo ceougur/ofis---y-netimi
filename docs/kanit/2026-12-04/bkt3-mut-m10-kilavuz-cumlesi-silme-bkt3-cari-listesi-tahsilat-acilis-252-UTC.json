@@ -1,0 +1,38 @@
+{
+  "ad": "bkt3-mut-m10-kilavuz-cumlesi-silme-bkt3-cari-listesi-tahsilat-acilis-252-UTC",
+  "komut": "node --test test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs",
+  "commit": null,
+  "dal": null,
+  "kirli": null,
+  "izlenmeyen": null,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T04:51:19.291Z",
+  "sure_sn": 2.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 12,
+    "gecen": 11,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "Kılavuz: Cari Listesi'nin Grup Özeti ve Tahsilat Dönemi maddeleri — Tahsilat Excel'den gelen önceden ödeneni içerir (HTML = PDF) › HTML (Grup Özeti ve Tahsilat Dönemi maddeleri) ve client/kilavuz PDF'i iki cümleyi de taşır",
+      "konum": "test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs:272:3",
+      "hata": "Tahsilat Dönemi maddesi:  Tahsilat Dönemi: listenin üstündeki seçiciden Bugün, Dün, Bu Hafta, Bu Ay ya da Tarih Aralığı'nı seçin; Tahsilat sütunu ve kartı o dönemi gösterir (Yok seçilince tahsilat sütunu gizlenir). Bugün kimin ödediğini görmek için Bugün'ü seçip Bu Dönemde Ödeme Yapanlar'ı işaretleyin; grup süzgeciyle birli (beklenen true, gelen false)"
+    }
+  ],
+  "ham_cikti": "../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/bkt3/kanit/2026-12-04/bkt3-mut-m10-kilavuz-cumlesi-silme-bkt3-cari-listesi-tahsilat-acilis-252-UTC.log",
+  "klasor": "/dev/shm/bkt3-k/mut/m10-kilavuz-cumlesi-silme",
+  "ham_cikti_sha256": "c8f5d0d59b89ae7304cb0ef46d730ace8cc4dbcfa766abf8ee2397a098f855de",
+  "ham_cikti_bayt": 7456
+}

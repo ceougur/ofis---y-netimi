@@ -1,0 +1,32 @@
+{
+  "ad": "bkt3-b-tyk-kapanis-dis-250-yeni-Europe_Istanbul",
+  "komut": "node --test test/tyk-kapanis-dis-250.test.mjs",
+  "commit": "4b17f1a5b9f46a99d2d4a3902320c3e5ae4eefc6",
+  "dal": "worktree-agent-a4ad9071ed93bd098",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T02:32:24.189Z",
+  "sure_sn": 1.5,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 5,
+    "gecen": 5,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/bkt3/kanit/2026-12-04/bkt3-b-tyk-kapanis-dis-250-yeni-Europe_Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a4ad9071ed93bd098",
+  "ham_cikti_sha256": "cf0fbf4b450688c77746463d6fecbf70e95fa3737a1985a765d529e541cc17dd",
+  "ham_cikti_bayt": 3498
+}

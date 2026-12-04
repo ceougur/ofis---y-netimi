@@ -1,0 +1,38 @@
+{
+  "ad": "bkt3-mut-m5-devir-acilisi-katma-devir-d4a1-modul-UTC",
+  "komut": "node --test test/devir-d4a1-modul.test.mjs",
+  "commit": null,
+  "dal": null,
+  "kirli": null,
+  "izlenmeyen": null,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T04:51:11.270Z",
+  "sure_sn": 1.8,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 9,
+    "gecen": 8,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4a tur 1 — devirli dosyada çek / senet, stok, taksit kartı; DEVİRLİ = DEVİRSİZ › taksit kartı: kalan devirli = devirsiz; tek açılış Taksit Tahsilatları (Ocak) raporuna girmez; açılış düzeltilemez / silinemez",
+      "konum": "test/devir-d4a1-modul.test.mjs:141:3",
+      "hata": "Cari Listesi Tahsilat Dönemi (Bu Ay) · + actual - expected · { (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/bkt3/kanit/2026-12-04/bkt3-mut-m5-devir-acilisi-katma-devir-d4a1-modul-UTC.log",
+  "klasor": "/dev/shm/bkt3-k/mut/m5-devir-acilisi-katma",
+  "ham_cikti_sha256": "971784d4ed2375b8659abc51125bd085607b710415f0defec16157cede418119",
+  "ham_cikti_bayt": 5289
+}
