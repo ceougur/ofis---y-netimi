@@ -1,0 +1,32 @@
+{
+  "ad": "d5-komsu-sirket-canli-yetki-244-utc",
+  "komut": "npm run test:sirket-canli-yetki-244",
+  "commit": "779d746a788770ecc7a49c97bd8c312978fc2b3f",
+  "dal": "worktree-agent-a56c8e16f02901553",
+  "kirli": 12,
+  "izlenmeyen": 15,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T19:41:26.270Z",
+  "sure_sn": 2.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 8,
+    "gecen": 8,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-04/d5-komsu-sirket-canli-yetki-244-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a56c8e16f02901553",
+  "ham_cikti_sha256": "88b7e25285facd35a4dbb73161d183cac019a771746fe60a77a6bd8dc4e9e205",
+  "ham_cikti_bayt": 723
+}

@@ -1,0 +1,32 @@
+{
+  "ad": "d5-komsu-senaryo-221-utc",
+  "komut": "npm run test:senaryo-221",
+  "commit": "779d746a788770ecc7a49c97bd8c312978fc2b3f",
+  "dal": "worktree-agent-a56c8e16f02901553",
+  "kirli": 12,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T19:34:48.731Z",
+  "sure_sn": 6.4,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 28,
+    "gecen": 28,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-04/d5-komsu-senaryo-221-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a56c8e16f02901553",
+  "ham_cikti_sha256": "140e3830673b9d3cfb90cf99aed327b7ca31cc679e5cac9a90a3f73b6a7d2137",
+  "ham_cikti_bayt": 2354
+}

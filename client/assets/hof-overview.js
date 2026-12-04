@@ -474,6 +474,8 @@
     // Kullanıcının kendi değişikliğinde yalnız odak kutulardayken korunur (HOF.swapKeeping; birleşik tur 6'nın POS kalıbı).
     HOF.swapKeeping(node, tabBar + content, "[data-rep-dates]", { pending: background });
     if (report.tab === "flow" && s.data) wireChart(node.querySelector("[data-chart]"), s.data);
+    // 2.5.2 D5 TUR 1 (BM-D4A9-5): Cari Mizanı / Ekstre'nin dönemi devredilmiş yıla düşüyorsa 'bu dönem arşivde' notu (ortak yardımcı hof-devir.js; devirsiz dosyada hiçbir şey eklemez).
+    if (report.tab === "mizan" && s.data) HOF.devirArsiv?.not(node.querySelector(".hof-rep-table"), { from: s.preset === "all" ? "" : s.from, to: s.to, rapor: { tur: "genel-bakis" } });
   }
 
   // --- Mizan ve ekstre ---

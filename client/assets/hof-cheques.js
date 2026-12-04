@@ -204,6 +204,8 @@
     // 2.3.0 İz 1.6 (plan §3.11b/2 K11): karşılıksız dönen ALINAN evrakın kartında kısayol — neden ve tutar evraktan (sunucu chequeId). Yetkisizde gizli.
     const doubtfulButton = cheque.direction === "in" && cheque.status === "bounced" && cheque.accountId && HOF.can("accounts.manage") && HOF.can("accounts.doubtful") && HOF.accounts?.doubtfulFromCheque ? '<button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="doubtful" title="Evrakın tutarı şüpheli alacağa alınır (B 128 / A 120); neden evraktan">Şüpheli Alacağa Al</button>' : "";
     // Tahsildeki evrak: Ciro Et ve Sil pasif; nedeni düğmelerin yanında görünür yazı (yalnız ipucu değil). Düzenle'de yalnız no, banka, açıklama.
+    // 2.5.2 D5 TUR 1 (BM-D4A6-1 evrak künyesi): tahsile verilişi devredilmiş yılda kalan evrakta arşiv künyesi ("Arşiv 2026 · <fiş no>") — alan sunucudan gelirse
+    // (collection.archive.label; bugün sunucu vermiyor → D4c TUR 2). Alan yoksa satır eskisi gibi.
     const held = cheque.deposited && cheque.collection ? cheque.collection : null;
     const why = held && cheque.canManage ? `Ciro Et ve Sil kapalı: evrak ${held.bankLabel} hesabında tahsilde (${HOF.formatDate(held.givenDate)}). Tutar, cari, tarih ve vade değişmez; Düzenle'de yalnız no, banka ve açıklama düzeltilir. Önce Bankadan Geri Al'ın.` : "";
     const off = label => `<button type="button" class="hof-button hof-button-small hof-button-ghost" disabled aria-disabled="true" aria-describedby="hof-chq-why" data-off="${esc(label)}" title="${esc(why)}">${esc(label)}</button>`;
@@ -232,7 +234,7 @@
         ${fact(cheque.instrument === "note" ? "Ödeme Hesabı (Öneri)" : "Çek Hesabı", cheque.direction === "out" && cheque.bankAccountLabel ? esc(cheque.bankAccountLabel) : "")}
         ${fact("Taksit kartı", cheque.planName ? `<a href="#" data-open-plan="${esc(cheque.planId)}">${esc(cheque.planName)}</a>` : "")}
         ${fact("Ciro edilen", accountLink(cheque.endorseAccountId, cheque.endorseAccountName))}
-        ${fact("Bankada Tahsilde", held ? `${esc(held.bankLabel)} · ${esc(HOF.formatDate(held.givenDate))}${held.eventNo ? ` · ${esc(held.eventNo)}` : ""}` : "")}
+        ${fact("Bankada Tahsilde", held ? `${esc(held.bankLabel)} · ${esc(HOF.formatDate(held.givenDate))}${held.eventNo ? ` · ${esc(held.eventNo)}` : ""}${held.archive?.label ? ` · <span data-chq-collection-archive title="Tahsile veriliş devredilmiş yılda; kaydı o yılın arşivinde">${esc(held.archive.label)}</span>` : ""}` : "")}
         ${fact("Son durum tarihi", cheque.status === "portfolio" || cheque.status === "pending" ? "" : esc(HOF.formatDate(cheque.statusDate)))}
         ${fact("Fatura", cheque.invoiceArchive ? `<span data-chq-invoice-archive title="Bu evrağın faturası devredilmiş yılda (arşivde); evrak faturanın parçası olduğu için silinemez">${esc(cheque.invoiceArchive.label)}</span>` : cheque.invoiceId && HOF.can("invoices.view") ? `<a href="#" data-open-invoice="${esc(cheque.invoiceId)}" title="Bu evrak faturanın ödemesidir; faturayı iptal etmeden silinmez">${esc(cheque.invoiceNumber || "Faturayı Aç")}</a>` : "")}
         ${fact("Kapatılacak Fatura", bondHtml(cheque))}

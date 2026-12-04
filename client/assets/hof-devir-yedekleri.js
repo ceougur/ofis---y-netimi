@@ -71,8 +71,20 @@
     }
   });
 
+  // 2.5.2 D5 TUR 1: bölümden Yıl Sonu Devri'ne bağlantı (Devri Geri Al ve arşivler o sekmededir).
+  const addLink = () => {
+    const section = $("#adm-devir-backups");
+    if (!section || section.querySelector("[data-devir-sekme]")) return;
+    const link = HOF.el("p", { class: "adm-muted" }, 'Devri geri almak ve arşivleri görmek için <a href="#devir" data-devir-sekme>Yıl Sonu Devri</a> sekmesine gidin.');
+    link.querySelector("a").addEventListener("click", event => {
+      event.preventDefault();
+      document.querySelector('.adm-tabs [data-tab="devir"]')?.click();
+    });
+    section.querySelector("h2")?.after(link);
+  };
   // Yedekler sekmesi görünür olunca (admin.js loaders.backups ile aynı anda) liste tazelenir.
   const start = () => {
+    addLink();
     const panel = document.querySelector('[data-panel="backups"]');
     if (!panel) return;
     let shown = !panel.hidden;

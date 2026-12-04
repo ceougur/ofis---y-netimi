@@ -19,8 +19,24 @@
   const limitReason = () => (state?.limit && !state.limit.canCreate ? state.limit.reason : "");
   // Bu sayfanın şirketi (v2.0.21): sunucudaki seçim başka pencereden değişmiş olabilir; kutu ve "Açık" işareti her zaman
   // bu pencerenin çalıştığı şirketi gösterir (istekler de oraya gider).
-  const isPage = item => (HOF.companyId ? item.id === HOF.companyId : item.current);
-  const current = () => state?.companies.find(isPage) || state?.companies.find(item => item.current) || state?.companies[0] || null;
+  // 2.5.2 D5 TUR 1 (arşiv kipi): pencere bir arşivi gösteriyorsa (/?arsiv=<yıl>) "Açık" işareti şirketin değil o arşiv satırınındır.
+  const isOwn = item => (HOF.companyId ? item.id === HOF.companyId : item.current);
+  const isPage = item => !HOF.archiveYear && isOwn(item);
+  const current = () => state?.companies.find(isOwn) || state?.companies.find(item => item.current) || state?.companies[0] || null;
+  // Arşiv satırları (yalnız Yönetim yetkisiyle — arşiv listesi sunucuda yönetici ucudur; öbür kullanıcıların satırı sunucu alanını bekler).
+  let archives = [];
+  const archiveLabel = (company, year) => `${company.label} · ${year} (Arşiv)`;
+  const shownLabel = company => (HOF.archiveYear ? archiveLabel(company, HOF.archiveYear) : company.label);
+  async function loadArchives() {
+    const can = (HOF.permissionsFull || HOF.user?.permissions || []).includes("system.manage");
+    if (!can) return;
+    try {
+      archives = (await HOF.api("/api/admin/devir/archives")).archives || [];
+    } catch {
+      archives = [];
+    }
+    if (node) render();
+  }
 
   async function load() {
     if (!HOF.user) return null;
@@ -30,6 +46,7 @@
           state = data;
           HOF.company = current();
           render();
+          loadArchives();
           return data;
         })
         .finally(() => {
@@ -44,13 +61,19 @@
     const target = state?.companies.find(item => item.id === id);
     if (!target) return;
     if (isPage(target)) return closeMenu();
+    // Arşivden aynı şirketin çalışma yılına dönüş: seçim değişmez, adres arşivsiz açılır.
+    if (HOF.archiveYear && isOwn(target)) {
+      window.location.href = "/";
+      return;
+    }
     const row = node?.querySelector(`[data-pick="${CSS.escape(id)}"]`);
     row?.classList.add("is-busy");
     node?.querySelectorAll("button").forEach(button => (button.disabled = true));
     try {
       await HOF.api("/api/companies/select", { method: "POST", body: { id } });
       sessionStorage.setItem("hof-flash", `“${target.label}” şirketine geçtiniz. Bu seçim yalnızca sizin ekranınızı değiştirir.`);
-      location.reload();
+      if (HOF.archiveYear) window.location.href = "/";
+      else location.reload();
     } catch (error) {
       node?.querySelectorAll("button").forEach(button => (button.disabled = false));
       row?.classList.remove("is-busy");
@@ -81,6 +104,32 @@
   }
 
   // ---------- Seçici ----------
+  // 2.5.2 D5 TUR 1: şirketin arşivleri kendi satırının altında ("001 · Firma · 2026 (Arşiv)"); arşiv şirket sayılmaz (yalnız görüntülenir).
+  function archiveRows(company) {
+    return archives
+      .filter(entry => entry.companyId === company.id)
+      .sort((a, b) => Number(b.year) - Number(a.year))
+      .map(entry => {
+        const on = HOF.archiveYear === String(entry.year) && isOwn(company);
+        return `<li class="hof-session-row hof-archive-row${on ? " is-current" : ""}">
+          <button type="button" class="hof-session-pick" role="menuitemradio" aria-checked="${on}" data-pick-archive="${esc(company.id)}" data-archive-year="${esc(entry.year)}">
+            <span class="hof-session-dot" aria-hidden="true"></span>
+            <span class="hof-session-info"><b title="${esc(archiveLabel(company, entry.year))}">${esc(archiveLabel(company, entry.year))}</b><small>Arşiv · Yalnız Görüntüleme</small></span>
+            ${on ? '<span class="hof-session-now">Açık</span>' : ""}
+          </button>
+        </li>`;
+      })
+      .join("");
+  }
+  async function selectArchive(id, year) {
+    if (HOF.archiveYear === String(year) && HOF.companyId === id) return closeMenu();
+    try {
+      if (HOF.devirArsiv?.ac) await HOF.devirArsiv.ac(year, { companyId: id });
+      else window.location.href = `/?arsiv=${encodeURIComponent(year)}`;
+    } catch (error) {
+      HOF.toastError(error);
+    }
+  }
   function menuHtml() {
     const rows = state.companies
       .map(
@@ -90,7 +139,7 @@
             <span class="hof-session-info"><b title="${esc(item.label)}">${esc(item.label)}</b><small>${item.root ? "İlk Şirket" : "Şirket"}</small></span>
             ${isPage(item) ? '<span class="hof-session-now">Açık</span>' : ""}
           </button>
-        </li>`,
+        </li>${archiveRows(item)}`,
       )
       .join("");
     return `<p class="hof-session-menu-title">Şirketler</p>
@@ -120,7 +169,7 @@
       line = HOF.el("p", { class: "hof-company-line" });
       card.prepend(line);
     }
-    if (line.textContent !== company.label) line.textContent = company.label;
+    if (line.textContent !== shownLabel(company)) line.textContent = shownLabel(company);
   }
 
   function render() {
@@ -135,7 +184,7 @@
     // v2.0.20 (kullanıcı: "kaç şirket var yazan yeşil sayı kafa karıştırıyor"): şirket sayısı rozeti yok; şirketler açılır listede.
     node.innerHTML = `<button type="button" class="hof-session-current" data-toggle aria-haspopup="menu" aria-expanded="${open}" aria-controls="hof-company-menu" title="Şirket değiştir">
         <span class="hof-session-icon">${BUILDING}</span>
-        <span class="hof-session-text"><small>Şirket</small><strong title="${esc(company.label)}">${esc(company.label)}</strong></span>
+        <span class="hof-session-text"><small>${HOF.archiveYear ? "Arşiv" : "Şirket"}</small><strong title="${esc(shownLabel(company))}">${esc(shownLabel(company))}</strong></span>
         <span class="hof-session-chevron">${CHEVRON}</span>
       </button>
       <div class="hof-session-menu" id="hof-company-menu" ${open ? "" : "hidden"}>${menuHtml()}</div>`;
@@ -198,7 +247,8 @@
     if (target.hasAttribute("data-toggle")) {
       if (node.classList.contains("is-open")) closeMenu();
       else openMenu();
-    } else if (target.dataset.pick) select(target.dataset.pick);
+    } else if (target.dataset.pickArchive) selectArchive(target.dataset.pickArchive, target.dataset.archiveYear);
+    else if (target.dataset.pick) select(target.dataset.pick);
     else if (target.hasAttribute("data-new")) openNew();
   }
   function onKey(event) {
