@@ -1,0 +1,46 @@
+#!/usr/bin/env python3
+# D4a TUR 9 — İş 10 mutasyon: her kural için en az bir mutant, iki TZ. Kopya /dev/shm/d4a9-mut/kod (bu turun kodu; cp ile — git yok). Her mutant: dosyaya uygula → ilgili testi iki TZ'de
+# koş → dosyayı geri yaz. "Yakalandı" = test çıkışı ≠ 0 VE başarısız sayı > 0 (ders 2). Çıktı: mutasyon-<ad>-<TZ>.txt + ozet.json.
+import json, os, subprocess, sys
+ROOT = "/dev/shm/d4a9-mut/kod"
+OUT = sys.argv[1]
+S = "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad"
+os.makedirs(OUT, exist_ok=True)
+M = [
+  ("M1-kg17-gruplama-yok", "server/lib/general-ledger.mjs", 'if (row.devir === 1 && row.source !== "cheque" && (row.kind === "debt" || row.kind === "credit")) {', 'if (false && row.devir === 1 && row.source !== "cheque" && (row.kind === "debt" || row.kind === "credit")) {', "test/devir-d4a9-kg17.test.mjs"),
+  ("M2-kg17-net-isaret", "server/lib/general-ledger.mjs", 'group.minor += row.kind === "debt" ? cents(row.amount) : -cents(row.amount);', 'group.minor += cents(row.amount);', "test/devir-d4a9-kg17.test.mjs"),
+  ("M3-kg17-supheli-519-yok", "server/lib/general-ledger.mjs", "  if (devirDoubtful.size) {\n    for (const entry of out) {", "  if (false && devirDoubtful.size) {\n    for (const entry of out) {", "test/devir-d4a9-kg17.test.mjs"),
+  ("M4-bulgu1-sira-eski", "server/routes/accounts.mjs", '      if (input.type !== previous.type) assertTypeFree(previous, input.type);\n', '      if (input.type !== previous.type) assertUnlocked(previous.id, "türü değiştirilemez");\n      if (input.type !== previous.type) assertTypeFree(previous, input.type);\n', "test/devir-d4a9-ileti.test.mjs"),
+  ("M5-kdv-kisaltma-yok", "server/lib/devir/preflight.mjs", "export const KDV_AY_KISA = 3;", "export const KDV_AY_KISA = 1000;", "test/devir-d4a9-kdv-ileti.test.mjs"),
+  ("M6-kdv-rapor-ayrinti-yok", "server/lib/devir/report.mjs", "      if (item.tamListe) textRow(", "      if (false && item.tamListe) textRow(", "test/devir-d4a9-kdv-ileti.test.mjs"),
+  ("M7-kdv-yer-eski", "server/lib/devir/iletiler.mjs", 'kdvMahsup: { ekran: "Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur"', 'kdvMahsup: { ekran: "Vergi › KDV Mahsup Fişi"', "test/devir-d4a9-kdv-ileti.test.mjs"),
+  ("M8-sur7-yarim-kod", "server/lib/accounts.mjs", "        date: entry.date,\n        at: entry.createdAt || \"\",\n        // Açılış (devir, v2.0.8)", "        date: incoming && entry.opening && opened ? opened : entry.date,\n        at: entry.createdAt || \"\",\n        // Açılış (devir, v2.0.8)", "test/devir-d4a9-sur7.test.mjs"),
+]
+only = set(sys.argv[2:])
+summary = []
+for name, rel, old, new, test in M:
+    if only and name not in only:
+        continue
+    path = os.path.join(ROOT, rel)
+    orig = open(path).read()
+    assert orig.count(old) == 1, (name, orig.count(old))
+    open(path, "w").write(orig.replace(old, new))
+    try:
+        row = {"mutant": name, "dosya": rel, "test": test}
+        for tz in ["UTC", "Europe/Istanbul"]:
+            env = dict(os.environ, TZ=tz, HUKUK_LICENSE_URL="http://127.0.0.1:9")
+            p = subprocess.run(["bash", f"{S}/yuk-kilit.sh", "timeout", "-k", "5", "600", "node", "--test", "--test-reporter=spec", test], cwd=ROOT, env=env, capture_output=True, text=True)
+            text = p.stdout + p.stderr
+            open(os.path.join(OUT, f"mutasyon-{name}-{tz.replace('/', '-')}.txt"), "w").write(text)
+            def num(k):
+                for line in text.splitlines():
+                    if line.startswith(f"ℹ {k} "):
+                        return int(line.split()[-1])
+                return None
+            fails = [l.strip() for l in text.splitlines() if l.startswith("  ✖")][:4]
+            row[tz] = {"cikis": p.returncode, "tests": num("tests"), "fail": num("fail"), "cancelled": num("cancelled"), "kirmizi": fails, "yakalandi": p.returncode != 0 and (num("fail") or 0) > 0}
+        summary.append(row)
+        print(json.dumps(row, ensure_ascii=False), flush=True)
+    finally:
+        open(path, "w").write(orig)
+json.dump(summary, open(os.path.join(OUT, "ozet.json"), "w"), ensure_ascii=False, indent=1)

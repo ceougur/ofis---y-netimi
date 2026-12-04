@@ -1,0 +1,43 @@
+(node:4839) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ D4a TUR 9 — İş 4: KDV mahsubu yapılmamış ay iletisi (yer + uzun liste)
+  ✔ gidilecek yer: Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur (DEVIR_TARGETS ve ileti) (2.803593ms)
+  ✔ 1 ay (3.549658ms)
+  ✔ 2 ve 3 ay: bütün aylar (kısaltma yok) (0.929695ms)
+  ✔ 4 ay: ilk üç ay + 've 1 ay daha'; ne yapmalı ilk ve son ay; tam liste ayrıntıda (0.715134ms)
+  ✔ 49 ay (Aralık 2022 – Aralık 2026): kısa cümle; kilit ve sonraki mahsup adımları da ilk – son ay + sayı (1.20557ms)
+  ℹ UZUNLUK neOldu 317 · metin 990 · tamListe 4275
+  ✔ sonraki aylar mahsuplu (5 ay): 'Sonraki ayların mahsubu yapılmış (… ile … arasındaki 5 ay)' (0.206761ms)
+  ✖ Devir Raporu: uzun listede 'Ayrıntı' satırı tam listeyle; kısa listede satır yok (2.696917ms)
+✖ D4a TUR 9 — İş 4: KDV mahsubu yapılmamış ay iletisi (yer + uzun liste) (13.52634ms)
+ℹ tests 7
+ℹ suites 1
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 462.994823
+
+✖ failing tests:
+
+test at test/devir-d4a9-kdv-ileti.test.mjs:76:3
+✖ Devir Raporu: uzun listede 'Ayrıntı' satırı tam listeyle; kısa listede satır yok (2.696917ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///dev/shm/d4a9-mut/kod/test/devir-d4a9-kdv-ileti.test.mjs:90:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
