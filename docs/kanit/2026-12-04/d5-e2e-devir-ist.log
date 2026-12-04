@@ -1,0 +1,75 @@
+(node:6898) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ ön koşul: cari bakiyesi 1.000 (1.200 − 500 + 300) — 1000
+  ✓ Yönetim'de 'Yıl Sonu Devri' sekmesi var
+  ✓ durum kutusu: henüz devir yok
+  ✓ uzun Ayrıntı (12290 harf) sayfayı taşırmaz, kendi kutusunda kayar ({"page":true,"len":12290,"scrolls":true,"inside":true})
+  ✓ Başlangıç: son işlem tarihi 31.12.2026 seçili gelir
+  ✓ Başlangıç: oluşturulacak çalışma yılı 2027
+  ✓ ders 57: İleri ↔ Vazgeç aynı görünüm ({"font":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","size":"13px","height":40,"weight":"700","radius":"10px"} / {"font":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","size":"13px","height":40,"weight":"700","radius":"10px"})
+  ✓ ders 57: tarih seçici ↔ yıl kutusu aynı ({"font":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","size":"14px","height":44,"weight":"500","radius":"10px"} / {"font":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","size":"14px","height":44,"weight":"500","radius":"10px"})
+  ✓ Ön Denetim: ekrandaki durduran neden sayısı = API (1 / 1)
+  ✓ durduran nedenlerden biri KDV mahsubu (KDV Mahsubu Yapılmamış Ay Var)
+  ✓ neden kartı dört alanlı (Ne Oldu / Neden Duruyor / Ne Yapmalı / Nereye)
+  ✓ kartta sunucunun cümlesi AYNEN: “Aralık 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 200,00 TL, İndirilecek KDV 0,00 TL).”
+  ✓ iç kod ekranda yok
+  ✓ İleri pasif
+  ✓ pasif İleri'nin nedeni görünür: “Devri durduran 1 neden var. Hepsini giderip Yeniden Denetle'ye basın; ondan sonra devam edebilirsiniz.”
+  ✓ DURDURUR varken form gönderimi (Enter) adımı geçirmez
+  ✓ Nereye: yeni sekmede KDV Mahsup Fişi, Aralık 2026 seçili
+  ✓ Nereye: adres çubuğunda yönlendirme parametresi kalmaz
+  ✓ veri tabanında Aralık 2026 mahsubu var
+  ✓ Yeniden Denetle → durduran neden yok, İleri açık
+  ✓ neden yazısı kalktı
+  ✓ Seçenekler: Borç ve Alacakları Aktar seçili gelir
+  ✓ Ön İzleme: Devir Raporu satırları ekranda = API (76 / 76)
+  ✓ PDF / Excel bağlantıları bu ön izlemenin
+  ✓ PDF iner (application/pdf)
+  ✓ Denetle: 'Denetim Tamam'
+  ✓ Denetle şirketin verisini değiştirmedi (veri özeti aynı)
+  ✓ Onay: kutu şirket koduyla (001) dolu gelir
+  ✓ Onay: kaynak ve hedef dönem yazılı
+  ✓ kod boşken Devri Başlat pasif
+  ✓ nedeni görünür
+  ✓ kod yazılınca Devri Başlat açık
+  ✓ program bir kez yeniden başladı (1)
+  ✓ Sonuç: Devir Tamamlandı
+  ✓ veri tabanı: 2026 arşivi kayıtlı
+  ✓ cari bakiyesi: arşiv 700 (K'ye kadar), çalışma yılı 1.000 (açılış 700 + Ocak 300) — 700 / 1000
+  ✓ kasa: arşiv ve çalışma yılı 50.475 (K günü gideri dahil) — 50475 / 50475
+  ✓ arşiv sekmesi /?arsiv=2026
+  ✓ şerit: “2026 Arşivi — Yalnız Görüntüleme001 · Şirket 1Son İşlem Tarihi 31.12.2026Çalışma Yılına Dön”
+  ✓ şerit üstte sabit, kenar çubuğu ve sayfa altından başlar ({"barTop":0,"barBottom":49,"sideTop":49,"pad":"49px"})
+  ✓ arşivde yalnız okuma yetkileri (16)
+  ✓ arşive yazma 403 ({"status":403,"code":"archive-read-only"})
+  ✓ 'Arşiv Yalnız Görüntülenir' penceresi sunucunun cümlesiyle
+  ✓ arşiv sekmesinin istekleri arşive gider (kasa 50475)
+  ✓ Çalışma Yılına Dön: şerit yok, adres arşivsiz
+  ✓ Geçen Ay (Aralık 2026): not “Bu dönemin hareketleri 2026 arşivinde: 2026 yılı 31.12.2026 tarihinde devredildi. [Arşivi Aç]”
+  ✓ Bu Yıl (2027): not yok (“”)
+  ✓ Tüm Zamanlar: kısmi not (“Bu dönemin 31.12.2026 ve öncesine düşen hareketleri 2026 arşivinde: 2026 yılı 31.12.2026 t”)
+  ✓ tek not (çift eklenmez)
+  ✓ durum: 2026 arşivi satırı
+  ✓ durum: devredilecek yıl yok → Başlat pasif
+  ✓ pasif Başlat'ın nedeni görünür
+  ✓ Geri Al: devirden sonra girilen kayıtlar bölümü
+  ✓ Geri Al düğmesi boş formda pasif
+  ✓ Geri Al: şirket kodu kutusu 001 ile dolu gelir
+  ✓ kayıt varken ikinci onaysız Geri Al pasif
+  ✓ nedeni görünür
+  ✓ form dolu → Geri Al açık
+(node:6898) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-04T03:00:28.250Z [WARN] Yarıda kalan devri geri alma (2026) açılışta tamamlandı: arşiv kaydı kaldırıldı, arşiv klasörü /dev/shm/d5-tmp/destekofis-d5-devir-7T40c2/data/arsiv/silinen/2027-01-05T07-00-00-000Z/2026 yerine taşındı.
+  ✓ Geri Al'da program yeniden başladı (2)
+  ✓ Geri Al: şirketin verisi devir öncesiyle AYNI (veri özeti)
+  ✓ 2026 arşivi listeden kalktı
+  ✓ devirsiz hâl: cari 1.000, kasa 50.475 (devirden sonraki 10 TL gider yok) — 1000 / 50475
+  ✓ yetkisiz: GET /api/admin/devir/archives → 403
+  ✓ yetkisiz: POST /api/admin/devir/preview → 403
+  ✓ yetkisiz: POST /api/admin/devir/geri-al → 403
+  ✓ yetkisiz: Yıl Sonu Devri sekmesi görünmez
+  ✓ yetkisiz: sihirbaz çizilmez
+  ✓ sayfa hatası yok ()
+
+senaryo-d5-devir-252: 68 denetim geçti, 0 başarısız
