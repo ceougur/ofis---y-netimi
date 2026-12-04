@@ -14,7 +14,7 @@ Arka planda süren işim yok.
    5.000 (devirsizle aynı); açılış borcu 2.000 (01.08.2026) ÖNCE 1–30 gün 500 + 90+ 1.500 → SONRA 90+ 2.000; evraklı carinin Vade Gecikme'si ÖNCE 4 → SONRA 26 gün; fatura +
    Borç Yaz carisi ÖNCE 1–30 1.500 / 31–60 800 → SONRA 900 / 1.400. 'Sadece Bakiyeyi Aktar' seçeneğinde bu sınıflar zaten aynıydı. Devirsiz dosyada değişiklik YOK (a8e147c23'ten beri devirsiz
    dosyada sorgu tabanla bayt bayt aynı).
-   BİLİNEN FARK (BAŞ MİMAR KARARI GEREKİYOR, §12): vadeli Borç Yaz (28.12.2026, vade 10.02.2027, 700) devirli dosyada vadesine göre 'Vadesi Gelmemiş', devirsizde hareket
+   BİLİNEN FARK (BAŞ MİMAR KARARI GEREKİYOR, §11 madde 2): vadeli Borç Yaz (28.12.2026, vade 10.02.2027, 700) devirli dosyada vadesine göre 'Vadesi Gelmemiş', devirsizde hareket
    gününe göre 1–30 gün; Toplam Gecikmiş devirli 19.100 ↔ devirsiz 19.800 (Toplam 24.100 aynı).
 3. Banka › Raporlar › Alt Hesap Mizanı (İş 4) — devirli dosyada: 2026 aralığında devirle gelen evrak artık "cariye işlenmemiş evrak" sayılmaz (ÖNCE 101.01 3.050 / 121.01 450
    borç; Hesap Mizanı boş — SONRA boş); 2027'de evrakın açılışı Devir sütununda değil 01.01.2027 hareketi (ÖNCE 101.01 Devir 3.050, 121.01 Devir 450 — SONRA Devir 0, Borç
@@ -100,7 +100,7 @@ satırları geri alındı (dosya 1be55d8c7 ile aynı). Mutantlar R1 / R2 YAKALAN
 | S4 açılış borcu | B ve A Aktar | 157 · 0 · 0 · 0 · 0 · 2.000 | 1–30 500 + 90+ 1.500 | = devirsiz |
 | S8 evraklı | B ve A Aktar | gecikme 26, 1–30 400 | gecikme 4, 1–30 400 | = devirsiz |
 | S9 fatura + Borç Yaz | B ve A Aktar | 41 · 0 · 900 · 1.400 · 0 · 0 | 1–30 1.500, 31–60 800 | = devirsiz |
-| S10 (`b4-sinif` adıyla S5) vadeli Borç Yaz | iki seçenek | 96 · 0 · 700 · 0 · 0 · 1.400 | gelmemiş 700 + 1–30 300 + 90+ 1.100 | 96 · 700 · 0 · 0 · 0 · 1.400 — BİLİNEN FARK (§12) |
+| S10 (`b4-sinif` adıyla S5) vadeli Borç Yaz | iki seçenek | 96 · 0 · 700 · 0 · 0 · 1.400 | gelmemiş 700 + 1–30 300 + 90+ 1.100 | 96 · 700 · 0 · 0 · 0 · 1.400 — BİLİNEN FARK (§11 madde 2) |
 | S1, S3, S6, S7 | iki seçenek | — | AYNI | AYNI |
 | S2 / S4 / S8 / S9 | Sadece Bakiyeyi Aktar | — | AYNI (tabanda da) | AYNI |
 'Faturasız' sütunu: devirsiz boş, devirli = carinin toplamı (B5 kökü; dokunulmadı). Özet: Toplam 24.100 iki tarafta; Toplam Gecikmiş devirsiz 19.800 ↔ devirli 19.100 (fark = S10'un 700'ü).
@@ -197,7 +197,7 @@ a8e147c23 ile devirsiz dosyada yaşlandırma sorgusu tabanla BAYT BAYT aynı (ek
 idx_account_entries_devir_run" — devirsiz dosyada boş kısmi dizin). Bu iki yolun sunucu tarafında başka değişen kod yok (çağıranlar §3). Kalan farklar yönü değişen gürültü
 (tur içi dağılım ±%10). SONUÇ: ölçülebilir kötüleşme YOK; devirli 100 bin dosyada a8e147c23 yalnız tek satırlık yoklama ekler (ayrıca tam ölçülmedi — DENENMEYEN).
 
-### TAM TEST PARÇA TABLOSU (TAM ağaç `/dev/shm/d4a11-tam`, 5ab6a874c, UTC, `--test-concurrency=1`, dört parça)
+### TAM TEST PARÇA TABLOSU (TAM ağaç `/dev/shm/d4a11-tam`, a8e147c23, UTC, `--test-concurrency=1`, dört parça)
 | parça | dosyalar (LC_ALL=C sıralı `find test -name '*.test.mjs'`, 798) | süre | tests | pass | fail | cancelled | skipped | todo | kanıt |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | 1–199 (test/accounts-stock … test/devir-d2-yedek-250) | 15:12:51–15:29:06 | 1.880 | 1.880 | 0 | 0 | 0 | 0 | `d4a11-tam-p1` GEÇTİ |
