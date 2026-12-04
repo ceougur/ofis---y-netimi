@@ -1,11 +1,17 @@
-# DY2 — D4a TUR 9 doğrulama koşuları (rapor taslağı; adım adım yazılır)
+# DY2 — D4a TUR 9 doğrulama koşuları (rapor)
+
+## SONUÇ
+- Sekiz işin hepsi koşuldu (DENENMEYEN iş yok). TUR 9 raporunun yeniden koşulan 31 iddiasının 31'i AYNI çıktı; sayıyla FARKLI iddia YOK, YÜKSEK bulgu YOK.
+- Eski kod kırmızıları (5 test, iki TZ) raporun söylediği nedenlerle (10 / 20; sur7 ve kdv-devreden eskide de yeşil); sınama ağacında 20 / 20 iki TZ. Kâhin cari 29.333 / 29.333 ve defter 187 / 187 iki TZ; sürücü `ozet.say` tabanla birebir, 171 fark.json'un 169'u bayt aynı, 2'si yalnız KDV iletisinin yeni yeri; mutasyon 9 / 9 yakalandı iki TZ (yaşayan YOK); tarayıcılar 71 / 71 iki TZ; devirsiz eşdeğerlik 5 / 5 özet aynı iki TZ ve 100 bin kabul sayıları raporla aynı.
+- TAM `npm test` (TAM ağaç, UTC, dört parça): 7.135 / 7.135, kırmızı YOK — TUR 9'un koşulmamış parça 4'ü ve düzeltilmiş koddaki parça 1'i kapandı; sayı DY1'in 7.103'ü + 12 (bkt3) + 20 (TUR 9) ile birebir açıklandı.
+- Küçük farklar / eklemeler (yeniden üretildi, sayı değiştirmiyor): (1) komşu taraması doğrudan değil GEÇİŞLİ yapılmalı — `devir-d4a4-kapi` general-ledger'a `routes/ledger.mjs` üzerinden bağlı (uzaklık 2); uzaklık 1–2'deki 122 dosya iki TZ 1.173 / 1.173; (2) M9'un İstanbul'daki örnek kimlik türü raporla farklı (DY2: 6 koşuda hep `-alacak-toplami`; rapor: `kalem-line`) — yakalanma ve neden sınıfı aynı; (3) M2'de devir denetim iletisinin "İlk 3 fark" SIRASI TZ'ye göre değişiyor (DÜŞÜK gözlem); (4) "Yevmiye Aralık 2026 0 satır": veride Ekim 2026'dan sonra hareket yok (veriyle tutarlı; eşdeğerlik için Ekim 2026 eklendi — aynı); (5) çalışma dalı 0bac24b4c tek başına 100 bin veride devri "Devir Denetimi Tutmadı" ile durduruyor (TUR 6–8'in kapsamı; TUR 6–9 tek birleşimle girmeli).
 
 Sınama ağacı `/dev/shm/dy2-sin` = 0bac24b4c + `t252-d4a9-uc` (82d0fe5df) birleşimi; `HEAD^{tree}` = f50c34d8bad5e64f9f3c3d94d41ad22baf4f33bb (görev metniyle AYNI).
 Eski kopya `/dev/shm/dy2-e9` = `t252-d4a9-taban` (634d859e5), seyrek (server, client, test, tools, docs/kilavuz, .claude, package*.json); yalnız TUR 9'un beş yeni testi + `test/fixtures/devir-d4a9-ortak.mjs` kopyalandı (`devir-d4a8-kdv-mahsup`, `devir-d3-plan` ESKİ hâlleriyle — ders 51).
 Koşu sarıcısı: `docs/kanit/2026-12-04/dy2-d4a9/betik-kos.sh.txt` (TZ, `LANG=C.UTF-8`, `HUKUK_LICENSE_URL=http://127.0.0.1:9`, `TMPDIR=/dev/shm/dy2-tmp`, `KANIT_DIR`, `yuk-kilit.sh`, `timeout`, `tools/kanit.mjs kos`).
 Ham kanıt: `docs/kanit/2026-12-04/dy2-d4a9/` (kanit.mjs `.json` + `.log` kayıtları; `kosu-gunluk.txt` başla / bitti saatleri ve yük).
 
-SÜREN KOŞU (11:20 UTC): (1) TAM `npm test` zinciri `dy2-tam-p1` → `p4` (p1 11:00:39'da başladı; betik `betik-tam.sh.txt`, parça listesi `dy2-d4a9/tam/`; her parça bitince commit); (2) `dy2-kahin-cari-europe-istanbul` (11:12; UTC'si bitti); (3) eşdeğerlik `dy2-esd-cal-UTC` (11:18; `dy2-esd-sin-UTC` bitti) → `dy2-esd-*-Europe-Istanbul`. Biten: sürücü taban + yeni, mutasyon, tarayıcılar, kâhin defter, kâhin cari UTC.
+SÜREN KOŞU: YOK (son koşu `dy2-tam-p4` 12:16 UTC'de bitti; hepsi commit + yedek dalında). Bölümler iş sırasıyla değil bitiş sırasıyla yazıldı (§6 en sonda).
 
 ## 1. ESKİ KOD KIRMIZILARI (iş 1)
 Komut (her kopya, her TZ): `node --test --test-concurrency=1 test/devir-d4a9-kg17.test.mjs test/devir-d4a9-ileti.test.mjs test/devir-d4a9-sur7.test.mjs test/devir-d4a9-kdv-ileti.test.mjs test/devir-d4a9-kdv-devreden.test.mjs`
@@ -129,3 +135,41 @@ DY1 ile karşılaştırma (DY1 TAM testi 7.103 / 7.103, 786 dosya; DY1 yedek dal
 | + TUR 9'un beş yeni testi (5 + 4 + 3 + 7 + 1) | +5 | +20 |
 | **beklenen** | **792** | **7.135** |
 | **DY2 ölçülen** | **792** | **7.135** — AYNI |
+
+## 9. DENENMEYEN / DOĞRULANMADI / SINIRLAR
+DENENMEYEN (görev metni gereği ana oturumda — DY2 YAPMADI): yeni testlerin ana oturum yeniden koşusu, HIZ ölçümü (DY2 hiçbir koşuda ölçüm kilidini özel almadı; süreler kanıt değil), ekran yürüyüşü, birleştirme, dar kontrol, BM-D4A9-1 / -2 / -3 ve bulgu 7a'nın değerlendirmesi; raporun öneri yamaları (`*-oneri.patch`) UYGULANMADI, KOŞULMADI.
+DENENMEYEN (DY2 kapsamında, nedeniyle):
+- Tam `npm test` yalnız UTC (görev metni böyle); İstanbul'da tam test yok — değişen alanın İstanbul kapsamı: uzaklık 1–2 komşu kümesi (122 dosya, 1.173 test) + beş yeni test + 67'lik komşu + tarayıcılar.
+- Komşu uzaklığı 3+ olan 586 dosya yalnız tam testte (UTC).
+- `test/` altındaki npm test DIŞI araçlar (general-ledger'ı içe aktaran 14 araç: `*-mutasyon.mjs`, `defter-esdegerlik-250.mjs`, `donmus-defter-*`, `devir-d3-hacim.mjs`, e2e `senaryo-ui251-gorunum.mjs` …) koşulmadı (görevde yok; raporun §3a'sı da koşmamış).
+- Eşdeğerlik ek okuması (Yevmiye / Hesap Planı Mizanı Ekim 2026) yalnız UTC.
+DOĞRULANMADI:
+- Raporun M9 için "okuma sırası TZ'ye göre de değişiyor" yorumu (DY2'nin 6 koşusunda örnek kimlik hep `-alacak-toplami`).
+- Yevmiye yanıtı 200 satırlık sayfa döndüğü için Ekim 2026 eşdeğerliği ilk sayfa + `total` (7.121) kapsar; bütün satırların bayt eşitliği DEĞİL (Hesap Planı Mizanı Ekim 2026 ve 2026 tümü aynı — dolaylı kanıt).
+- KG-17'nin devir kâhini (D0) beklentisi koşulmadı (raporun §14a / §16'sıyla aynı açık).
+SINIR: koşular başka ajanların yükü altında (1 dk yük 2–7) yapıldı; sonuç sayılarını etkilemez, süreler kanıt değil.
+
+## 10. ANA OTURUMA
+- KULLANICIYA SORULMALI: YOK (para / defter kuralı yorumu gerekmedi).
+- BAŞ MİMAR KARARI GEREKİYOR: YOK (öneri, karar değil): dar test / komşu taraması düzeni ders 10 için GEÇİŞLİ yapılabilir — `betik-komsu.py.txt` (değişen modül yolları verilir; uzaklıkla test listesi döker). TUR 9'un ilk tam test kırmızısı (`devir-d4a4-kapi`) uzaklık 2'deydi; doğrudan tarama bulamıyordu.
+- DÜŞÜK gözlem (M2 mutantında): devir denetim iletisinin "İlk 3 fark" sırası TZ'ye bağlı — kullanıcıya giden iletinin sırası belirli olmalı mı, devir yerinin sonraki turuna bilgi.
+- Bilgi: 0bac24b4c (TUR 6–9'suz çalışma dalı) 100 bin veride devri durduruyor (336.90 / 519 farkı, §8); sınama ağacında yok → TUR 6–9 tek birleşim.
+
+## 11. KOPYALAR, SİLİNENLER, YEDEK DALI
+| kopya | ne | durum |
+|---|---|---|
+| `/dev/shm/dy2-sin` | sınama ağacı (TAM; dal `dy2-sinama`; birleşim cc2b1bd31 + yalnız `docs/` commit'leri) | KALDI (ana oturum için) |
+| `/dev/shm/dy2-e9` | eski kopya, `t252-d4a9-taban` seyrek | SİLİNDİ (`worktree remove --force`) |
+| `/dev/shm/dy2-t8` | sürücü tabanı, 0bac24b4c + `t252-d4a8-uc` seyrek | SİLİNDİ |
+| `/dev/shm/dy2-mut` | mutasyon, `t252-d4a9-uc` seyrek | SİLİNDİ |
+| `/dev/shm/dy2-m9` | M9, 483e628e0^ seyrek | SİLİNDİ |
+| `/dev/shm/dy2-cal` | 0bac24b4c seyrek (eşdeğerlik ve test sayımı; geçici iki eski test dosyası TAM yoluyla silindi) | SİLİNDİ |
+| `/dev/shm/dy2-veri-*` | 100 bin veri kopyaları (her koşu) | her koşu sonunda SİLİNDİ |
+| `/dev/shm/dy2-tmp` | testlerin geçici klasörü (iş sonunda 792 MB, 1.234 klasör) | SİLİNDİ |
+Sonra `git worktree prune`. Not defteri: `scratchpad/dy2/` (79 MB; betikler, sürücü çıktıları `surucu-taban` / `surucu-yeni`, ham koşu çıktıları) — kanıt olanlar depoda.
+Ana ağaç (`/home/user/ofis---y-netimi`) salt okunur kaldı; çalışma dalına / master'a / etiketlere PUSH YOK.
+
+## 12. ANA OTURUMUN YENİDEN KOŞMASI İÇİN EN KISA PARÇA
+1. (~10 sn / TZ) Eski kod kırmızısı + yeni yeşil: eski kopyayı yeniden kur (`git worktree add --detach --no-checkout <yer> t252-d4a9-taban`, seyrek checkout, `node_modules` bağlantısı, beş yeni test + `test/fixtures/devir-d4a9-ortak.mjs` kopyası) → `node --test --test-concurrency=1 test/devir-d4a9-kg17.test.mjs test/devir-d4a9-ileti.test.mjs test/devir-d4a9-sur7.test.mjs test/devir-d4a9-kdv-ileti.test.mjs test/devir-d4a9-kdv-devreden.test.mjs` → eski 10 / 20 (kayıt `dy2-eski-yeni5-utc`), `/dev/shm/dy2-sin`'de 20 / 20 (`dy2-sin-yeni5-utc`).
+2. (~10 sn / TZ) `cd /dev/shm/dy2-sin && npm run test:kahin-defter` → "ÖZET: 187 denetim, 0 fark, …, 0 yakalanmayan mutasyon" (`dy2-kahin-defter-utc`).
+3. (~14 dk) Tam test en kısa parça: `bash docs/kanit/2026-12-04/dy2-d4a9/betik-tam.sh.txt 1` (liste not defterinde `dy2/tam-liste.txt`, depoda `dy2-d4a9/tam-liste.txt`) → 1.875 / 1.875 (`dy2-tam-p1.json`).

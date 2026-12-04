@@ -1,0 +1,4 @@
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/dy2
+for z in UTC Europe/Istanbul; do n=$(echo $z | tr / - | tr A-Z a-z)
+bash $S/betik/kos.sh /dev/shm/dy2-sin $z dy2-sin-komsu122-$n 2700 node --test --test-concurrency=1 $(cat $S/komsu-s12.txt) > $S/k122-$n.log 2>&1
+done
