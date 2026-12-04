@@ -40,7 +40,7 @@ let port = 0;
 let restarts = 0;
 async function open(rootDir) {
   const { createApp } = await import(pathToFileURL(path.join(rootDir, "server/app.mjs")).href);
-  app = createApp(options);
+  app = createApp({ ...options });
   app.onRestartRequest?.(async () => {
     restarts += 1;
     await app.close();
