@@ -120,8 +120,25 @@ yeniden aç → yeni yıl Defter Mutabakatı. Başlangıç yükü (1 dk) her ko�
 | yeni yıl Defter Mutabakatı | 2.571 · 92 / 92 | 2.541 · 92 / 92 | 2.323 · 92 / 92 | 2.388 · 92 / 92 |
 
 Okuma: ön izleme ve kuru koşu farkları iki yönde ve ±%8 içinde (sıra etkisi: her TZ'de ilk koşan kod ön izleme 1'de yavaş). Takaslı devir iki TZ'de de yenide yavaş (+3.618 ms %8,5 UTC — eski
-önce; +1.886 ms %4,2 İstanbul — yeni önce); bu turun takas yoluna eklediği tek iş ön denetimin KDV olgusu (yevmiye zaten kurulu, yalnız bir geçiş + iki sorgu). Bileşen payını programın kendi
-`zamanlama.onDenetim` alanıyla ayırmak için ek ölçüm (§6b-ek) koşuluyor. Olay döngüsü en çoğu en yüksek 331 ms (kuru koşu) — tabanda 312.
+önce; +1.886 ms %4,2 İstanbul — yeni önce); bu turun takas yoluna eklediği tek iş ön denetimin KDV olgusu (yevmiye zaten kurulu, yalnız bir geçiş + iki sorgu). Bileşen payı ve takas tekrarı
+aşağıdaki iki ek ölçümle ayrıldı (§6b-ek). Olay döngüsü en çoğu en yüksek 331 ms (kuru koşu) — tabanda 312.
+
+§6b-ek (1) ÖN İZLEMENİN BİLEŞEN ZAMANLAMASI — programın kendi `zamanlama` alanı (plan-worker.mjs), her kodda 3 ön izleme ham + 3 mahsuplu, taze kopya, özel kilit + 90 sn (betik
+`betik-olc8z.mjs.txt`, `betik-hiz8z.sh.txt`; ham `hiz8z-*.json`). Medyan ms:
+
+| | eski UTC | yeni UTC | eski İstanbul | yeni İstanbul |
+|---|---|---|---|---|
+| `onDenetim` ham veri | 1.133 | 1.312 | 1.142 | 1.283 |
+| `onDenetim` mahsuplu | 1.112 | 1.123 | 1.025 | 1.291 |
+| `toplam` ham | 13.162 | 12.414 | 12.261 | 12.979 |
+| `toplam` mahsuplu | 12.612 | 12.186 | 12.759 | 12.881 |
+
+Başlangıç yükleri (1 dk) 0,56 / 1,44 / 1,22 / 0,58 — hepsi ≤ 2 (GEÇERLİ); İstanbul'da yeni önce.
+Ön denetimin KDV olgusunun payı ≈ +0,01 … +0,27 sn (medyanlar) (ön izleme toplamının ≤ %2,1'i; ön izleme toplamları gürültü içinde, iki yönde).
+
+§6b-ek (2) TAKASLI DEVİR ABBA (UTC; eski, yeni, yeni, eski; her biri taze kopya, mahsup → ön izleme → takas; kuru koşu yok; betik `betik-olc8t.mjs.txt`, `betik-hiz8t.sh.txt`; ham `hiz8t-*.json`):
+eski 43.680 · yeni 44.996 · yeni 45.578 · eski 45.580 ms → ortalama eski 44.630, yeni 45.287 (+657 ms, %1,5); her koşu takas 'done'. Ana ölçümdeki +3,6 / +1,9 sn bu tekrarla
+GÖRÜLMEDİ (sıra / gürültü); kötüleşme yok diye okunur, kabul ana oturumun ölçümüyle (ders 53).
 
 100 BİN SINIF TABLOSU (DEVİR NEDEN DURDU; programın KENDİ ön izlemesi):
 | durum | eski kod | yeni kod |
