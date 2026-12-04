@@ -1,3 +1,4 @@
 komşu parça 0: # tests 715 # pass 715 # fail 0 # cancelled 0 # skipped 0  [kos] 15:25:33 komsu-p0-Europe-Istanbul cikis=0
 komşu parça 1: # tests 441 # pass 441 # fail 0 # cancelled 0 # skipped 0  [kos] 15:29:21 komsu-p1-Europe-Istanbul cikis=0
 komşu parça 2: # tests 702 # pass 702 # fail 0 # cancelled 0 # skipped 0  [kos] 15:45:17 komsu-p2-Europe-Istanbul cikis=0
+komşu parça 3: # tests 923 # pass 923 # fail 0 # cancelled 0 # skipped 0  [kos] 15:50:51 komsu-p3-Europe-Istanbul cikis=0

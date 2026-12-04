@@ -1,0 +1,32 @@
+{
+  "ad": "dy3-komsu-p3-Europe-Istanbul",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/kdv-ozeti-yalniz391-251.test.mjs test/kdv-ozeti-zincir-251.test.mjs test/kilit-bm-t5-3-251.test.mjs test/kilit-izi-alanlar-250.test.mjs test/kilit-s-kd2-3-251.test.mjs test/kilit2-devir-sonradan-kilit-251.test.mjs test/kilit2-ileti-adimlari-251.test.mjs test/kilit3-sk65-252.test.mjs test/kilit3-zincir-252.test.mjs test/kilit4a-s-kldk-1-252.test.mjs test/kilit4b1-tablo-252.test.mjs test/koruma-taban-ailesi-250.test.mjs test/maliyet-bagsizlik.test.mjs test/mi1-taksit-no-251.test.mjs test/mi2-grup-ozeti-251.test.mjs test/mi2-tek-numara-251.test.mjs test/mi2d-grup-raporu-252.test.mjs test/mobil-247.test.mjs test/mutabakat-213.test.mjs test/nakit-akis-ileri-tarihli-yol.test.mjs test/obligation-input-250.test.mjs test/plan-transfer.test.mjs test/plans.test.mjs test/pos-komisyon-satis-gunu-250.test.mjs test/projeksiyon-vade-246.test.mjs test/rapor-220.test.mjs test/rapor-tablodaki-kisiler-244.test.mjs test/rapor-tablodaki-kisiler-f1.test.mjs test/raporlar-209.test.mjs test/raporlar-210-banka.test.mjs test/raporlar-224.test.mjs test/raporlar-230-banka.test.mjs test/reports.test.mjs test/schema-flex.test.mjs test/sema-kapisi-bs7.test.mjs test/sirketler-217.test.mjs test/supheli-230-karar.test.mjs test/supheli-230-kontrol2.test.mjs test/supheli-230-yargic.test.mjs test/supheli-degersiz-iptal-iade-m2t2-251.test.mjs test/supheli-degersiz-m2t4-251.test.mjs test/supheli-degersiz-m2t5-251.test.mjs test/supheli-degersiz-m2t6-251.test.mjs test/supheli-degersiz-siniri-m2-251.test.mjs test/supheli-ileti-b8-250.test.mjs test/tabela-adi-245.test.mjs test/tablo-borc-dosya-u2.test.mjs test/tablo-borc-e1-e2.test.mjs test/tablo-borc-r31e.test.mjs test/tablo-raporlari-u3-244.test.mjs test/takvim-pil-kaynak.test.mjs test/tyk-birlesik8-ekranlar-250.test.mjs test/tyk-kapanis-250.test.mjs test/tyk-kapanis-dis-250.test.mjs test/tyk-tur2b1-250.test.mjs test/tyk-tur2b2-250.test.mjs test/ui-tur-a-249.test.mjs test/uyari-ufku-225.test.mjs test/vade-takip-gecikmis-b8-250.test.mjs test/vade-takip-gecikmis-b8b-250.test.mjs test/vade-takip-kaynak-yetki-210.test.mjs test/vade-takip-soz-b7-250.test.mjs test/whatsapp-w1a-belirtec-suresi-250.test.mjs test/yaslandirma-carisiz-evrak-250.test.mjs test/yazim-duzeni.test.mjs test/yevmiye-sira-244.test.mjs",
+  "commit": "c599e6d5a4fa404a95195766d33aa5c163483770",
+  "dal": "dy3-sinama",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T15:45:21.846Z",
+  "sure_sn": 330.1,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 923,
+    "gecen": 923,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/dy3/kanit/2026-12-04/dy3-komsu-p3-Europe-Istanbul.log",
+  "klasor": "/dev/shm/dy3-sin",
+  "ham_cikti_sha256": "5b90d676741c6b00291e2f7de9026772915ddfbe88c79bc0b562fca23d6714d7",
+  "ham_cikti_bayt": 392957
+}
