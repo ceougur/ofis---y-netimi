@@ -1,0 +1,21 @@
+#!/bin/bash
+# D4a TUR 8 — İş 5 ek: ön izleme bileşen zamanlaması (olc8z.mjs), eski ↔ yeni; çağrı: flock -x -w 3600 <scratchpad>/olcum.lock bash hiz8z.sh <TZ> <eski-once|yeni-once>
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+B=$S/d4a8/betik
+TZV=$1; SIRA=$2
+TZE=$(echo $TZV | tr '/' '-')
+export HUKUK_LICENSE_URL=http://127.0.0.1:9
+OLCUM_PAROLA=$(openssl rand -hex 16) || exit 1
+export OLCUM_PAROLA
+if [ "$SIRA" = "eski-once" ]; then ORDER="eski yeni"; else ORDER="yeni eski"; fi
+sleep 90
+for et in $ORDER; do
+  if [ $et = eski ]; then KOD=/dev/shm/d4a8-eski/kod; else KOD=/dev/shm/d4a8-mut/kod; fi
+  V=/dev/shm/d4a8-veri/z-$et-$TZE
+  rm -rf "$V" && mkdir -p "$V/backups" && cp -a $S/ana-kabul/temiz-100k/data "$V/data" || exit 1
+  echo "=== $et · $(date -u +%H:%M:%S) · yük $(cut -d' ' -f1-3 /proc/loadavg)"
+  TZ=$TZV timeout -k 5 1500 node --disable-warning=ExperimentalWarning $B/olc8z.mjs $KOD "$V" $S/d4a8/hiz/hiz8z-$et-$TZE.json; echo "çıkış $?"
+  rm -rf "$V"
+done
+rmdir /dev/shm/d4a8-veri 2>/dev/null
+echo "=== bitti $(date -u +%H:%M:%S) · $(cat /proc/loadavg)"

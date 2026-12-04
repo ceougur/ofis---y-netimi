@@ -1,0 +1,3 @@
+M23 ÖLDÜ {'tests': 15, 'pass': 14, 'fail': 1, 'cancelled': 0} 1
+M25 ÖLDÜ {'tests': 11, 'pass': 10, 'fail': 1, 'cancelled': 0} 1
+bitti 2 / 2

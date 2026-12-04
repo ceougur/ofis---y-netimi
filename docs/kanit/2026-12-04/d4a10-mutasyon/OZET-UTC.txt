@@ -1,0 +1,12 @@
+yuk-bekle: başladı 08:31:16 · yük 3.90 4.38 5.60 · bellek boş 6 GB
+M1-kapi-regex YAKALANDI çıkış 1 · # tests 3 # pass 2 # fail 1 # cancelled 0 · ilk kırmızı: not ok 1 - devirli dosyada dört evrak yazımı süzgeçli (sayaç 'temiz'); 'evrak bazında eski sapma' sayacı yok
+M2-mizan-devir-sutunu YAKALANDI çıkış 1 · # tests 5 # pass 2 # fail 3 # cancelled 0 · ilk kırmızı: not ok 1 - Cari Mizanı (01.01–31.12.2027): devir NET Devir sütununda, Dönem Borç / Alacak 0
+M3-kdv-yil-suzgeci YAKALANDI çıkış 1 · # tests 4 # pass 2 # fail 2 # cancelled 0 · ilk kırmızı: not ok 1 - yalnız ÖNCEKİ yılda mahsupsuz ay (Kasım 2025): devir durmaz, uyarı AYNEN; devir 'done'; 191 / 391 / 190 / 360 devirli = devirsiz
+M4-kdv-uyari-yok YAKALANDI çıkış 1 · # tests 4 # pass 2 # fail 2 # cancelled 0 · ilk kırmızı: not ok 1 - yalnız ÖNCEKİ yılda mahsupsuz ay (Kasım 2025): devir durmaz, uyarı AYNEN; devir 'done'; 191 / 391 / 190 / 360 devirli = devirsiz
+M5-ekstre-kayit-tarihi YAKALANDI çıkış 1 · # tests 13 # pass 10 # fail 3 # cancelled 0 · ilk kırmızı: not ok 1 - Cari Ekstre: ödenmiş satırı 15.06.2026'da; tarihli bakiye (30.11.2026) 8.000,00
+M6-tahsilat-yukleme-gunu YAKALANDI çıkış 1 · # tests 13 # pass 11 # fail 2 # cancelled 0 · ilk kırmızı: not ok 4 - Tahsilat raporları YÜKLEME GÜNÜNDE (Aralık 4.000, Haziran yok)
+M7-devir-acilisi-iz-dusmez YAKALANDI çıkış 1 · # tests 13 # pass 12 # fail 1 # cancelled 0 · ilk kırmızı: not ok 1 - devirli = devirsiz (bakiye, Cari Mizanı 2027, ekstre dönem sonu, Vade Takip, üç Tahsilat okuması)
+M8-liste-iz-dusmez YAKALANDI çıkış 1 · # tests 13 # pass 10 # fail 0 # cancelled 3 · ilk kırmızı: not ok 1 - devirli = devirsiz (bakiye, Cari Mizanı 2027, ekstre dönem sonu, Vade Takip, üç Tahsilat okuması)
+M9-izi-ledger-alacak YAKALANDI çıkış 1 · # tests 13 # pass 12 # fail 1 # cancelled 0 · ilk kırmızı: not ok 1 - devirli = devirsiz (bakiye, Cari Mizanı 2027, ekstre dönem sonu, Vade Takip, üç Tahsilat okuması)
+M10-arsiv-izi-budar YAKALANDI çıkış 1 · # tests 13 # pass 10 # fail 0 # cancelled 3 · ilk kırmızı: not ok 1 - devirli = devirsiz (bakiye, Cari Mizanı 2027, ekstre dönem sonu, Vade Takip, üç Tahsilat okuması)
+KOPYA TEMİZ

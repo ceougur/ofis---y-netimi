@@ -108,7 +108,11 @@ describe("D3 tur 2 — e-Belge, taslak ve tekrarlayan fatura olguları gerçek v
     server.clock.set("2027-02-10T12:00:00+03:00");
     const job = await waitPreview(api, { company: "sirket-001", cutoff: K, option: "borc-alacak" });
     assert.equal(job.state, "done", JSON.stringify(job.error));
-    const stop = Object.fromEntries(job.result.onDenetim.durdurur.map(row => [row.kod, row.adet]));
+    // 2.5.2 D4a TUR 8 (İş 2 — S-D4A2-1 = A; beklenti BİLEREK): bu dünyada K'den önceki KDV'li aylar mahsup edilmemiş → 'kdv-mahsup-yapilmamis' de DURDURUR (adet alanı yok — ay listesi;
+    // tutarları test/devir-d4a8-kdv-mahsup.test.mjs elle denetler). Bu madde e-Belge sayımının konusu değil — ayrı okunur.
+    const kdv = job.result.onDenetim.durdurur.find(row => row.kod === "kdv-mahsup-yapilmamis");
+    assert.match(kdv?.neOldu || "", /^(\S+ 2026 KDV mahsubu yapılmamış \(Hesaplanan KDV [0-9.,]+ TL, İndirilecek KDV [0-9.,]+ TL\)(; |\.$))+/);
+    const stop = Object.fromEntries(job.result.onDenetim.durdurur.filter(row => row.kod !== "kdv-mahsup-yapilmamis").map(row => [row.kod, row.adet]));
     assert.deepEqual(stop, { "e-belge-bekleyen": 2, "e-belge-listeden-silinen": 1, "e-belge-belirsiz": 1, "taslak-fatura": 1 });
     const warn = job.result.onDenetim.uyarir.map(row => row.kod);
     assert.ok(warn.includes("tekrarlayan-sablon") && !warn.includes("iptal-suresi"), warn.join(", "));
@@ -150,6 +154,8 @@ describe("D3 tur 2 — Dönem Kilidi: kilit yok / K'den önce / K / K'yi aşan �
     await must("satış 2", api.post("/api/workspace/invoices", { kind: "sale", accountId: ids.c, issueDate: "2026-11-20", lines: line(700), payment: { ...pay, dueDate: "2026-12-20" }, force: true }));
     await must("ödeme", api.post(`/api/workspace/accounts/${ids.s}/entries`, { kind: "out", amount: "200", date: "2026-12-05", note: "Ödeme", cashForce: true }));
     await must("ocak tahsilatı", api.post(`/api/workspace/accounts/${ids.c}/entries`, { kind: "in", amount: "300", date: "2027-01-10", note: "Ocak" }));
+    // 2.5.2 D4a TUR 8 (İş 2 — S-D4A2-1 = A): KDV mahsubu yapılmamış ay devri DURDURUR — bu testin konusu kilit, devredilebilir dünya: KDV'li aylar sırayla mahsup edilir.
+    for (const month of ["2026-03", "2026-05", "2026-11"]) await must(`KDV mahsubu ${month}`, api.post("/api/workspace/tax/vat-offset", { month }));
   });
   after(() => ctx?.server.close());
 

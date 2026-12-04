@@ -1,0 +1,95 @@
+// D4a TUR 6 İş 7 — ekran görüntüsü: K'de bankada tahsildeki evrağın kartı ve listedeki durum etiketi, DEVİRSİZ ve DEVİRLİ dosyada (aynı senaryo — test/devir-d4a5-evrak.test.mjs build()).
+// Etiket metni ve hesaplanmış yazı stili (ders 57: aile, punto, ağırlık, renk) iki dosyada karşılaştırılır. Kullanım: node ekran-is7.mjs <kod kökü> <çıktı klasörü>
+import fs from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+
+process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+const [root, OUT] = process.argv.slice(2);
+fs.mkdirSync(OUT, { recursive: true });
+const imp = rel => import(pathToFileURL(path.join(root, rel)).href);
+const { chromium } = await import(pathToFileURL(path.join(root, "node_modules", "playwright", "index.mjs")).href);
+const { boot, must } = await imp("test/banka-210-ortak.mjs");
+const { TAHSILE_FLAGS } = await imp("test/banka-210-hesap-ortak.mjs");
+const { applyDry, NOW } = await imp("test/fixtures/devir-d4b1-ortak.mjs");
+const { restart, startTakas, waitJob } = await imp("test/fixtures/devir-d4b2-ortak.mjs");
+const { ADMIN_PASSWORD, installPageClock } = await imp("test/helpers.mjs");
+
+const ACC = "/api/workspace/accounts";
+const CHEQUES = "/api/workspace/cheques";
+const BANK = "/api/workspace/bank";
+const act = (api, id, body) => api.post(`${CHEQUES}/${id}/actions`, body);
+async function build(side) {
+  const api = side.api;
+  const clock = side.server.clock;
+  clock.set("2026-09-01T10:00:00+03:00");
+  await api.post(`${BANK}/setup/dismiss`, {});
+  const p = (await must("P", api.post(ACC, { name: "Tahsile Verilen Çekin Sahibi", type: "customer", registeredOn: "2026-09-01" }))).id;
+  const bank = (await must("hesap", api.post(`${BANK}/accounts`, { bankName: "Ziraat Bankası", name: "Ana TL Hesabı", kind: "demand", currency: "TRY", ...TAHSILE_FLAGS, opening: { date: "2026-09-01", amount: "0", confirm: true } }))).id;
+  clock.set("2026-12-20T10:00:00+03:00");
+  await must("P borç", api.post(`${ACC}/${p}/entries`, { kind: "debt", amount: "300", date: "2026-10-01", note: "Satış" }));
+  const cheque = await must("P çeki", api.post(CHEQUES, { direction: "in", instrument: "cheque", issueDate: "2026-11-01", dueDate: "2027-01-20", bank: "Akbank", accountId: p, amount: "300", serialNo: "P-1" }));
+  await must("P tahsile ver", act(api, cheque.id, { action: "bank-deposit", date: "2026-12-15", bankAccountId: bank }));
+  clock.set(NOW.time);
+  return cheque.id;
+}
+
+const devirsiz = await boot({ now: NOW });
+const idDevirsiz = await build(devirsiz);
+const kaynak = await boot({ now: NOW });
+const idKaynak = await build(kaynak);
+await applyDry(kaynak.api, { option: "borc-alacak" });
+const { started } = await startTakas(kaynak.api);
+if (started.status !== 200) throw new Error(`takas başlatma ${started.status} ${JSON.stringify(started.data).slice(0, 400)}`);
+const job = await waitJob(kaynak.api, started.data.id);
+if (job.state !== "done") throw new Error(`takas ${job.state} ${JSON.stringify(job.error || job.nedenler || {}).slice(0, 600)}`);
+const devirli = await restart(kaynak);
+
+const browser = await chromium.launch();
+const out = {};
+for (const [ad, side, id] of [["devirsiz", devirsiz, idDevirsiz], ["devirli", devirli, idKaynak]]) {
+  const base = side.server.base;
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: "tr-TR" });
+  await context.addInitScript(() => document.addEventListener("DOMContentLoaded", () => document.head.appendChild(Object.assign(document.createElement("style"), { textContent: "#hof-license-bar,.hof-license-notice{display:none!important}" }))));
+  const page = await context.newPage();
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await installPageClock(page, side.server.app.config.now);
+  await page.goto(`${base}/`);
+  await page.fill("#hof-auth input[name=username]", "admin");
+  await page.fill("#hof-auth input[name=password]", ADMIN_PASSWORD);
+  await Promise.all([page.waitForEvent("load"), page.click('#hof-auth button[type="submit"]')]);
+  await page.waitForSelector("#hof-sidecard", { timeout: 60000 });
+  await page.waitForTimeout(800);
+  await page.click("#hof-sidecard [data-action=cheques]");
+  const CHQ = ".hof-cheques-modal";
+  await page.waitForSelector(`${CHQ} tr[data-cheque="${id}"]`, { timeout: 20000 });
+  await page.waitForTimeout(600);
+  const row = await page.$eval(`${CHQ} tr[data-cheque="${id}"] .hof-chq-status`, node => {
+    const s = getComputedStyle(node);
+    return { metin: node.textContent.trim(), stil: { aile: s.fontFamily, punto: s.fontSize, agirlik: s.fontWeight, renk: s.color, yukseklik: Math.round(node.getBoundingClientRect().height) } };
+  });
+  await page.screenshot({ path: path.join(OUT, `is7-${ad}-liste.png`) });
+  await page.click(`${CHQ} tr[data-cheque="${id}"]`);
+  await page.waitForSelector(`${CHQ} .hof-chq-actions`, { timeout: 15000 });
+  await page.waitForTimeout(500);
+  const title = await page.$eval(`${CHQ} .hof-plan-title h3`, node => node.innerText.replace(/\s+/g, " ").trim()).catch(() => "");
+  const card = await page.$eval(CHQ, node => node.innerText.replace(/\s+/g, " ").trim()).catch(() => "");
+  await page.screenshot({ path: path.join(OUT, `is7-${ad}-kart.png`) });
+  const api = await must("evrak", side.api.get(`${CHEQUES}/${id}`));
+  out[ad] = { liste: row, kartBasligi: title, kartBankadaTahsilde: (card.match(/Bankada Tahsilde[^.]{0,120}/) || [""])[0], apiEtiketi: api.statusLabel, apiVerilme: api.collection?.givenDate || "", hatalar: errors };
+  await context.close();
+}
+await browser.close();
+const same = JSON.stringify(out.devirsiz.liste.stil) === JSON.stringify(out.devirli.liste.stil);
+out.karsilastirma = {
+  listeMetniAyni: out.devirsiz.liste.metin === out.devirli.liste.metin,
+  listeStiliAyni: same,
+  kartBasligiAyni: out.devirsiz.kartBasligi === out.devirli.kartBasligi,
+  apiEtiketiAyni: out.devirsiz.apiEtiketi === out.devirli.apiEtiketi,
+};
+fs.writeFileSync(path.join(OUT, "is7-ekran.json"), JSON.stringify(out, null, 1));
+console.log(JSON.stringify(out, null, 1));
+await devirsiz.server.close();
+await devirli.server.close();
+process.exit(Object.values(out.karsilastirma).every(Boolean) ? 0 : 1);

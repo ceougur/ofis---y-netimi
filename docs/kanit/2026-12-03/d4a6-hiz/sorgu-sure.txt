@@ -1,0 +1,2 @@
+{"dosya":"/dev/shm/d4a6-veri/hiz-devirli-yeni/data/arsiv/2026/destekofis.sqlite","account_entries":102295,"pragma":{"satir":30,"medyanMs":0.04,"enCokMs":0.162},"rol":{"satir":0,"medyanMs":0.008,"enCokMs":0.059},"supheli":{"satir":0,"medyanMs":0.02,"enCokMs":0.089}}
+{"dosya":"/dev/shm/d4a6-veri/hiz-devirli-yeni/data/destekofis.sqlite","account_entries":21513,"pragma":{"satir":30,"medyanMs":0.038,"enCokMs":0.109},"rol":{"satir":848,"medyanMs":0.468,"enCokMs":1.61},"supheli":{"satir":2,"medyanMs":3.163,"enCokMs":5.025}}

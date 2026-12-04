@@ -1,0 +1,28 @@
+UTC eski load 0.59 1.41 2.27 end 1.14 1.20 1.87
+  devirsiz {'hesapMizani': (2596, '90f4eef994bbba8e'), 'yevmiyeAralik': (1816, 'e0e14bd566730cc4'), 'cariMizani': (1488, '585ba9911cb78056'), 'cariEkstre': (206, 'b7d4f5a906b556da'), 'mutabakat': (14850, '05b85993a5fdcb75')}
+  onIzleme1 14511 onIzleme2 14638 dry 45665 done onIzleme3 15829 takas 45459 done mutabakat 2383 92 / 92
+  kdv [4775] nereye ['Vergi › KDV Mahsup Fişi']
+  yeni hm 972 yev 605 85 36 cm 467 None closingDebtor 165539711.57 tur 3 409 devir-account-type
+  120 [{'debit': 424511977.21, 'credit': 258973956.34, 'balance': 165538020.87}] 128 [{'debit': 1690.7, 'credit': 0, 'balance': 1690.7}] ozet 08663b662215eb95 yevOzet 85c67bd6796d1b38
+  dongu {'devirsiz-hesapMizani': 2594, 'devirsiz-yevmiyeAralik': 0, 'devirsiz-cariMizani': 1485, 'devirsiz-cariEkstre': 200, 'devirsiz-mutabakat': 14848, 'onIzleme1': 132, 'onIzleme2': 163, 'kuruKosu': 325, 'onIzleme3': 168, 'takas': 316, 'yeniYilMutabakat': 0, 'yeniHesapMizani': 972, 'yeniYevmiye': 0, 'yeniCariMizani': 5, 'yeniTurDegistir': 0}
+UTC yeni load 1.26 1.23 1.86 end 1.01 1.11 1.59
+  devirsiz {'hesapMizani': (2619, '90f4eef994bbba8e'), 'yevmiyeAralik': (1700, 'e0e14bd566730cc4'), 'cariMizani': (1334, '585ba9911cb78056'), 'cariEkstre': (156, 'b7d4f5a906b556da'), 'mutabakat': (15491, '05b85993a5fdcb75')}
+  onIzleme1 15152 onIzleme2 15863 dry 47538 done onIzleme3 15343 takas 46318 done mutabakat 2949 92 / 92
+  kdv [348] nereye ['Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur']
+  yeni hm 1346 yev 652 25 13 cm 588 None closingDebtor 165539711.57 tur 4 409 devir-account-type
+  120 [{'debit': 165538020.87, 'credit': 0, 'balance': 165538020.87}] 128 [{'debit': 1690.7, 'credit': 0, 'balance': 1690.7}] ozet 98b07878b94d9c7f yevOzet 954de10bb5cdf911
+  dongu {'devirsiz-hesapMizani': 2619, 'devirsiz-yevmiyeAralik': 0, 'devirsiz-cariMizani': 1331, 'devirsiz-cariEkstre': 155, 'devirsiz-mutabakat': 0, 'onIzleme1': 149, 'onIzleme2': 146, 'kuruKosu': 312, 'onIzleme3': 194, 'takas': 301, 'yeniYilMutabakat': 0, 'yeniHesapMizani': 1345, 'yeniYevmiye': 0, 'yeniCariMizani': 585, 'yeniTurDegistir': 0}
+Europe-Istanbul eski load 1.13 1.10 1.33 end 1.22 1.18 1.27
+  devirsiz {'hesapMizani': (3181, '90f4eef994bbba8e'), 'yevmiyeAralik': (1821, 'e0e14bd566730cc4'), 'cariMizani': (1501, '585ba9911cb78056'), 'cariEkstre': (193, 'b7d4f5a906b556da'), 'mutabakat': (18984, '05b85993a5fdcb75')}
+  onIzleme1 16669 onIzleme2 15843 dry 50684 done onIzleme3 16516 takas 46858 done mutabakat 2632 92 / 92
+  kdv [4775] nereye ['Vergi › KDV Mahsup Fişi']
+  yeni hm 1122 yev 641 85 36 cm 505 {'sayi': 1060, 'toplam': 165539711.57, 'borcluHepsi': 1060} closingDebtor 165539711.57 tur 3 409 devir-account-type
+  120 [{'debit': 424511977.21, 'credit': 258973956.34, 'balance': 165538020.87}] 128 [{'debit': 1690.7, 'credit': 0, 'balance': 1690.7}] ozet 08663b662215eb95 yevOzet 85c67bd6796d1b38
+  dongu {'devirsiz-hesapMizani': 3179, 'devirsiz-yevmiyeAralik': 0, 'devirsiz-cariMizani': 0, 'devirsiz-cariEkstre': 192, 'devirsiz-mutabakat': 0, 'onIzleme1': 133, 'onIzleme2': 136, 'kuruKosu': 380, 'onIzleme3': 189, 'takas': 347, 'yeniYilMutabakat': 0, 'yeniHesapMizani': 1121, 'yeniYevmiye': 0, 'yeniCariMizani': 6, 'yeniTurDegistir': 0}
+Europe-Istanbul yeni load 0.78 0.91 1.44 end 1.17 1.10 1.34
+  devirsiz {'hesapMizani': (2669, '90f4eef994bbba8e'), 'yevmiyeAralik': (1646, 'e0e14bd566730cc4'), 'cariMizani': (1423, '585ba9911cb78056'), 'cariEkstre': (201, 'b7d4f5a906b556da'), 'mutabakat': (18687, '05b85993a5fdcb75')}
+  onIzleme1 16063 onIzleme2 15905 dry 47228 done onIzleme3 16936 takas 50205 done mutabakat 2803 92 / 92
+  kdv [348] nereye ['Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur']
+  yeni hm 1161 yev 579 25 13 cm 552 {'sayi': 1060, 'toplam': 165539711.57, 'borcluHepsi': 1060} closingDebtor 165539711.57 tur 3 409 devir-account-type
+  120 [{'debit': 165538020.87, 'credit': 0, 'balance': 165538020.87}] 128 [{'debit': 1690.7, 'credit': 0, 'balance': 1690.7}] ozet 98b07878b94d9c7f yevOzet 954de10bb5cdf911
+  dongu {'devirsiz-hesapMizani': 2668, 'devirsiz-yevmiyeAralik': 0, 'devirsiz-cariMizani': 0, 'devirsiz-cariEkstre': 200, 'devirsiz-mutabakat': 0, 'onIzleme1': 130, 'onIzleme2': 167, 'kuruKosu': 337, 'onIzleme3': 278, 'takas': 357, 'yeniYilMutabakat': 0, 'yeniHesapMizani': 1160, 'yeniYevmiye': 0, 'yeniCariMizani': 548, 'yeniTurDegistir': 0}

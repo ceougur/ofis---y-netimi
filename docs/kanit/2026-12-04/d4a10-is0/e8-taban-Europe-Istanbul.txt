@@ -1,0 +1,19 @@
+(node:21970) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+takas undefined
+ÖNCE vat_openings [] · archive_refs 0 · devir.years 
+SIFIRLA movements: 200 
+  SONRA vat_openings [] · account_entries 0 · cash_entries 0 · devir.years "" · kilit ""
+  Hesap Mizanı 2027: []
+  KDV Özeti 2027 özet: [["Hesaplanan KDV (391) (İadeler Düşülmüş)","0,00 TL"],["İndirilecek KDV (191) (İadeler Düşülmüş)","0,00 TL"],["Alıcı Olarak Kesilen Tevkifat (2 No.lu)","0,00 TL"],["Önceki Dönemden Devreden KDV","0,00 TL"],["Ödenecek KDV","0,00 TL"],["Sonraki Döneme Devreden KDV","0,00 TL"]]
+  Mutabakat: ok=true kırmızı []
+  kilit görünümü: devirBase="" unlock={"allowed":true}
+  2026 tarihli kasa gideri: 409 "Nakit kasada 0,00 TL var; 5,00 TL çıkış bakiyeyi -5,00 TL eksiye düşürür."
+SIFIRLA all: 200 
+  SONRA vat_openings [] · account_entries 0 · cash_entries 0 · devir.years "" · kilit ""
+  Hesap Mizanı 2027: []
+  KDV Özeti 2027 özet: [["Hesaplanan KDV (391) (İadeler Düşülmüş)","0,00 TL"],["İndirilecek KDV (191) (İadeler Düşülmüş)","0,00 TL"],["Alıcı Olarak Kesilen Tevkifat (2 No.lu)","0,00 TL"],["Önceki Dönemden Devreden KDV","0,00 TL"],["Ödenecek KDV","0,00 TL"],["Sonraki Döneme Devreden KDV","0,00 TL"]]
+  Mutabakat: ok=true kırmızı []
+  kilit görünümü: devirBase="" unlock={"allowed":true}
+  2026 tarihli kasa gideri: 409 "Nakit kasada 0,00 TL var; 5,00 TL çıkış bakiyeyi -5,00 TL eksiye düşürür."
+bitti

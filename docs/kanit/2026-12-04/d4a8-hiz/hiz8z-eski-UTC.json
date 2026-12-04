@@ -1,0 +1,94 @@
+{
+ "kod": "/dev/shm/d4a8-eski/kod",
+ "tz": "UTC",
+ "load": "0.56 1.24 1.38",
+ "ham": [
+  {
+   "state": "done",
+   "zamanlama": {
+    "okuma": 1097.4,
+    "yevmiye": 1785.3,
+    "tekBorcSirasi": 7445.4,
+    "degerleme": 352.7,
+    "onDenetim": 1133.2,
+    "plan": 1164.3,
+    "rapor": 181.9,
+    "toplam": 13162.4
+   },
+   "durdurur": []
+  },
+  {
+   "state": "done",
+   "zamanlama": {
+    "okuma": 898.3,
+    "yevmiye": 1514.4,
+    "tekBorcSirasi": 7430.1,
+    "degerleme": 335.6,
+    "onDenetim": 1080,
+    "plan": 1005.7,
+    "rapor": 175.8,
+    "toplam": 12441.9
+   },
+   "durdurur": []
+  },
+  {
+   "state": "done",
+   "zamanlama": {
+    "okuma": 898.4,
+    "yevmiye": 1590.6,
+    "tekBorcSirasi": 7763.6,
+    "degerleme": 412.3,
+    "onDenetim": 1270,
+    "plan": 1155.1,
+    "rapor": 181.7,
+    "toplam": 13273.8
+   },
+   "durdurur": []
+  }
+ ],
+ "mahsuplu": [
+  {
+   "state": "done",
+   "zamanlama": {
+    "okuma": 836.4,
+    "yevmiye": 1685.4,
+    "tekBorcSirasi": 6661.7,
+    "degerleme": 303.4,
+    "onDenetim": 1079.9,
+    "plan": 1154.5,
+    "rapor": 172.9,
+    "toplam": 11896
+   },
+   "durdurur": []
+  },
+  {
+   "state": "done",
+   "zamanlama": {
+    "okuma": 932.5,
+    "yevmiye": 1582,
+    "tekBorcSirasi": 7537.7,
+    "degerleme": 349.4,
+    "onDenetim": 1190.8,
+    "plan": 939.4,
+    "rapor": 172.6,
+    "toplam": 12706.4
+   },
+   "durdurur": []
+  },
+  {
+   "state": "done",
+   "zamanlama": {
+    "okuma": 926.4,
+    "yevmiye": 1718.7,
+    "tekBorcSirasi": 7163.9,
+    "degerleme": 335.8,
+    "onDenetim": 1111.7,
+    "plan": 1165.5,
+    "rapor": 187.6,
+    "toplam": 12611.9
+   },
+   "durdurur": []
+  }
+ ],
+ "loadEnd": "1.53 1.28 1.35"
+}

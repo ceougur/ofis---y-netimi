@@ -1,0 +1,12 @@
+=== hazırla · yeni (takas) · Europe/Istanbul · yük 3.89 3.59 4.02 7/200 17038
+çıkış 0 · yük (sonda) 2.92 3.55 3.95 4/187 17879
+=== hazırla · eski (zorla) · Europe/Istanbul · yük 2.92 3.55 3.95 5/187 17888
+çıkış 0 · yük (sonda) 3.49 3.54 3.87 8/186 18358
+=== devirsiz · yeni · Europe/Istanbul · yük 3.49 3.54 3.87 4/185 18369
+çıkış 0 · yük (sonda) 4.57 3.84 3.92 3/189 19362
+=== devirsiz · eski · Europe/Istanbul · yük 4.57 3.84 3.92 7/192 19373
+çıkış 0 · yük (sonda) 2.89 3.65 3.86 3/162 20242
+=== devirli · yeni · Europe/Istanbul · yük 2.89 3.65 3.86 2/162 20249
+çıkış 0 · yük (sonda) 2.56 3.48 3.80 2/170 20701
+=== devirli · eski · Europe/Istanbul · yük 2.56 3.48 3.80 2/170 20708
+çıkış 0 · yük (sonda) 3.30 3.54 3.80 7/185 21050

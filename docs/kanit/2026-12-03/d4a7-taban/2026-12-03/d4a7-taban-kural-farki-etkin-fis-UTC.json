@@ -1,0 +1,38 @@
+{
+  "ad": "d4a7-taban-kural-farki-etkin-fis-UTC",
+  "komut": "node --test --test-concurrency=1 test/devir-d4a7-kural-farki-etkin-fis.test.mjs",
+  "commit": "d30be786e87ef015c22db519ec3a28976afaf037",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 6,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T22:39:22.520Z",
+  "sure_sn": 2.5,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 2,
+    "gecen": 1,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4a TUR 7 — İş 1 (c) BM-K2-1: saf S-KD-2'de etkin düzeltme fişi varken iletinin adımları sunucunun kilit kuralıyla yürür › 2) etkin fiş YENİ YILDA (01.01.2027; düzelttiği gün 31.12): ilk adım o fişin Ters Kaydet'i; adımsız kilit 30.12 sunucuda 409; adımlar sırayla uygulanınca devir geçer",
+      "konum": "test/devir-d4a7-kural-farki-etkin-fis.test.mjs:81:3",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + \"Yönetim › Sistem › Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.12.2026 yazıp Kilitle'yi seçin (kilit geriye alınır).\" (beklenen Önce Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş 2027-000001 (01.01.2027) fişini Ters Kaydet ile geri alın; fiş etkinken kilit 30.12.2026 gününe alınamaz., gelen Yönetim › Sistem › Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.12.2026 yazıp Kilitle'yi seçin (kilit geriye alınır).)"
+    }
+  ],
+  "ham_cikti": "../../../../home/user/ofis---y-netimi/.claude/worktrees/agent-a0a24a091783a92aa/docs/kanit/2026-12-03/d4a7-taban/2026-12-03/d4a7-taban-kural-farki-etkin-fis-UTC.log",
+  "klasor": "/dev/shm/d4a7-eski/kod",
+  "ham_cikti_sha256": "7702aa8d792a9b7ae25a86110cbc4cf23fb5976784586b71499a7b05b6bf96de",
+  "ham_cikti_bayt": 4030
+}

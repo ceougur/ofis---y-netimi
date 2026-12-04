@@ -1,0 +1,65 @@
+(node:6973) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:6973) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ D4a TUR 9 — İş 1: KG-17 A — yeni yıl defterinde cari başına NET tek devir maddesi
+  ✔ ölçüm dökümü (İş 0 (a) tablosu; her zaman geçer) (26.692826ms)
+  ℹ DOKUM {"hesap":{"120":{"debit":7900,"credit":5200,"balance":2700,"opening":0},"128":{"debit":600,"credit":0,"balance":600,"opening":0},"320":{"debit":600,"credit":1500,"balance":-900,"opening":0},"336":{"debit":400,"credit":100,"balance":300,"opening":0},"519":{"debit":12900,"credit":62900,"balance":-50000,"opening":0}},"cariMizani":{"Çok Satırlı Müşteri":{"opening":0,"debit":6000,"credit":3500,"closing":2500},"Alacaklı Müşteri":{"opening":0,"debit":300,"credit":500,"closing":-200},"Devir Tedarikçisi":{"opening":0,"debit":600,"credit":1500,"closing":-900},"Ortak Carisi":{"opening":0,"debit":400,"credit":100,"closing":300},"Şüpheli Müşteri":{"opening":0,"debit":1600,"credit":600,"closing":1000},"Kapanmış Müşteri":{"opening":0,"debit":0,"credit":0,"closing":0}},"cariMizaniToplam":{"opening":0,"debit":8900,"credit":6200,"closing":2700,"openingDebtor":0,"openingCreditor":0,"closingDebtor":3800,"closingCreditor":1100,"count":6},"yevmiyeOzet":[["Madde","18"],["Satır","36"]],"yevmiye":[["01.01.2027","Açılış Fişi","Fiş 2027-000001 · Devir Açılış Fişi","590","","6.700,00 TL"],["01.01.2027","Açılış Fişi","Fiş 2027-000001 · Devir Açılış Fişi","519","6.700,00 TL",""],["01.01.2027","Cari (borç yaz)","Devir — Borç Toplamı","120","300,00 TL",""],["01.01.2027","Cari (borç yaz)","Devir — Borç Toplamı","519","","300,00 TL"],["01.01.2027","Kasa açılışı","Açılış Bakiyesi","100","54.000,00 TL",""],["01.01.2027","Kasa açılışı","Açılış Bakiyesi","519","","54.000,00 TL"],["01.01.2027","Şüpheli Alacak Devir Açılışı","Dava · Dava","128","600,00 TL",""],["01.01.2027","Şüpheli Alacak Devir Açılışı","Dava · Dava","120","","600,00 TL"],["01.01.2027","Cari (alacak yaz)","Devir — Alacak Toplamı","519","500,00 TL",""],["01.01.2027","Cari (alacak yaz)","Devir — Alacak Toplamı","120","","500,00 TL"],["01.01.2027","Cari (borç yaz)","Devir — Borç Toplamı","120","600,00 TL",""],["01.01.2027","Cari (borç yaz)","Devir — Borç Toplamı","519","","600,00 TL"],["01.01.2027","Cari (alacak yaz)","Devir — Alacak Toplamı","519","600,00 TL",""],["01.01.2027","Cari (alacak yaz)","Devir — Alacak Toplamı","120","","600,00 TL"],["01.01.2027","Cari (borç yaz)","Devir: Borç Yaz (01.04.2026)","120","400,00 TL",""],["01.01.2027","Cari (borç yaz)","Devir: Borç Yaz (01.04.2026)","519","","400,00 TL"],["01.01.2027","Cari (borç yaz)","Devir — Borç Toplamı","320","600,00 TL",""],["01.01.2027","Cari (borç yaz)","Devir — Borç Toplamı","519","","600,00 TL"],["01.01.2027","Cari (alacak yaz)","Devir — Alacak Toplamı","519","600,00 TL",""],["01.01.2027","Cari (alacak yaz)","Devir — Alacak Toplamı","320","","600,00 TL"],["01.01.2027","Cari (alacak yaz)","Devir: Alacak Yaz (01.05.2026)","519","900,00 TL",""],["01.01.2027","Cari (alacak yaz)","Devir: Alacak Yaz (01.05.2026)","320","","900,00 TL"],["01.01.2027","Cari (borç yaz)","Devir — Borç Toplamı","336","100,00 TL",""],["01.01.2027","Cari (borç yaz)","Devir — Borç Toplamı","519","","100,00 TL"],["01.01.2027","Cari (alacak yaz)","Devir — Alacak Toplamı","519","100,00 TL",""],["01.01.2027","Cari (alacak yaz)","Devir — Alacak Toplamı","336","","100,00 TL"],["01.01.2027","Cari (borç yaz)","Devir: Borç Yaz (10.06.2026)","336","300,00 TL",""],["01.01.2027","Cari (borç yaz)","Devir: Borç Yaz (10.06.2026)","519","","300,00 TL"],["01.01.2027","Cari (borç yaz)","Devir — Borç Toplamı","120","3.500,00 TL",""],["01.01.2027","Cari (borç yaz)","Devir — Borç Toplamı","519","","3.500,00 TL"],["01.01.2027","Cari (alacak yaz)","Devir — Alacak Toplamı","519","3.500,00 TL",""],["01.01.2027","Cari (alacak yaz)","Devir — Alacak Toplamı","120","","3.500,00 TL"],["01.01.2027","Cari (borç yaz)","Devir: Borç Yaz (01.09.2026)","120","2.500,00 TL",""],["01.01.2027","Cari (borç yaz)","Devir: Borç Yaz (01.09.2026)","519","","2.500,00 TL"],["01.01.2027","Cari (borç yaz)","Devir: Şüpheli Alacak (Kayıt 15.09.2026)","120","600,00 TL",""],["01.01.2027","Cari (borç yaz)","Devir: Şüpheli Alacak (Kayıt 15.09.2026)","519","","600,00 TL"]],"ekstreA":[["2027-01-01","Borç","Devir — Borç Toplamı",3500,0],["2027-01-01","Alacak","Devir — Alacak Toplamı",0,3500],["2027-01-01","Borç","Devir: Borç Yaz (01.09.2026)",2500,0]]}
+  ✖ yeni yıl Hesap Planı Mizanı: 120 / 320 / 336 cari başına net (borçlu borçta, alacaklı alacakta), 128 şüpheli payı, 519 karşısı (8.701795ms)
+  ✖ devir gününün Yevmiye Defteri: cari başına TEK madde (A, B, T, O, S — Z yok); şüpheli açılışı B 128 / A 519 (6.747014ms)
+  ✔ cari ekstresi iki satır (Borç Toplamı / Alacak Toplamı) AYNEN; bakiye devirsizle aynı (8.375882ms)
+  ✔ yeni yıl Mutabakat yeşil; Gelir Tablosu hesaplarında (6xx) devirden gelen tutar yok (27.828117ms)
+✖ D4a TUR 9 — İş 1: KG-17 A — yeni yıl defterinde cari başına NET tek devir maddesi (2903.404047ms)
+ℹ tests 5
+ℹ suites 1
+ℹ pass 3
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3290.793825
+
+✖ failing tests:
+
+test at test/devir-d4a9-kg17.test.mjs:88:3
+✖ yeni yıl Hesap Planı Mizanı: 120 / 320 / 336 cari başına net (borçlu borçta, alacaklı alacakta), 128 şüpheli payı, 519 karşısı (8.701795ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      balance: 2700,
+  +   credit: 5200,
+  +   debit: 7900
+  -   credit: 200,
+  -   debit: 2900
+    }
+  
+      at TestContext.<anonymous> (file:///dev/shm/d4a9-eski/kod/test/devir-d4a9-kg17.test.mjs:92:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { debit: 7900, credit: 5200, balance: 2700 },
+    expected: { debit: 2900, credit: 200, balance: 2700 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/devir-d4a9-kg17.test.mjs:98:3
+✖ devir gününün Yevmiye Defteri: cari başına TEK madde (A, B, T, O, S — Z yok); şüpheli açılışı B 128 / A 519 (6.747014ms)
+  AssertionError [ERR_ASSERTION]: cari devir maddesi satırları: [["01.01.2027","Cari (borç yaz)","Devir — Borç Toplamı","120","300,00 TL",""],["01.01.2027","Cari (borç yaz)","Devir — Borç Toplamı","519","","300,00 TL"],["01.01.2027","Cari (alacak yaz)","Devir — Alacak Toplamı","519","500,00 TL",""],["01.01.2027","Cari (alacak yaz)","Devir — Alacak Toplamı","120","","500,00 TL"],["01.01.2027","Cari (borç yaz)","Devir — Borç Toplamı","120","600,00 TL",""],["01.01.2027","Cari (borç yaz)","Devir — Borç Toplamı","519","","600,00 TL"],["01.01.2027","Cari (alacak yaz)","Devir — Alacak Toplamı","519","600,00 TL",""],["01.01.2027","Cari (alacak yaz)","Devir — Alacak Toplamı","120","","600,00 TL"],["01.01.2027","Cari (borç yaz)","Devir: Borç Yaz (01.04.2026)","120","400,00 TL",""],["01.01.2027","Cari (borç yaz)","Devir: Borç Yaz (01.04.2026)","519","","400,00 TL"],["01.01.2027","Cari (borç yaz)","Devir — Borç Toplamı","320","600,00 TL",""],["01.01.2027","Cari (borç yaz)","Devir — Borç Toplamı","519","","600,00 TL"],["01.01.2027","Cari (alacak yaz)","Devir — Alacak Toplamı","519","600,00 TL",""],["01.01.2027","Cari (alacak yaz)","Devir — Alacak Toplamı","320","","600,00 TL"],["01.01.2027","Cari (alacak yaz)","Devir: Alacak Yaz (01.05.2026)","519","900,00 TL",""],["01.01.2027","Cari (alacak yaz)","Devir: Alacak Yaz (01.05.2026)","320","","900,00 TL"],["01.01.2027","Cari (borç yaz)","Devir — Borç Toplamı","336","100,00 TL",""],["01.01.2027","Cari (borç yaz)","Devir — Borç Toplamı","519","","100,00 TL"],["01.01.2027","Cari (alacak yaz)","Devir — Alacak Toplamı","519","100,00 TL",""],["01.01.2027","Cari (alacak yaz)","Devir — Alacak Toplamı","336","","100,00 TL"],["01.01.2027","Cari (borç yaz)","Devir: Borç Yaz (10.06.2026)","336","300,00 TL",""],["01.01.2027","Cari (borç yaz)","Devir: Borç Yaz (10.06.2026)","519","","300,00 TL"],["01.01.2027","Cari (borç yaz)","Devir — Borç Toplamı","120","3.500,00 TL",""],["01.01.2027","Cari (borç yaz)","Devir — Borç Toplamı","519","","3.500,00 TL"],["01.01.2027","Cari (alacak yaz)","Devir — Alacak Toplamı","519","3.500,00 TL",""],["01.01.2027","Cari (alacak yaz)","Devir — Alacak Toplamı","120","","3.500,00 TL"],["01.01.2027","Cari (borç yaz)","Devir: Borç Yaz (01.09.2026)","120","2.500,00 TL",""],["01.01.2027","Cari (borç yaz)","Devir: Borç Yaz (01.09.2026)","519","","2.500,00 TL"],["01.01.2027","Cari (borç yaz)","Devir: Şüpheli Alacak (Kayıt 15.09.2026)","120","600,00 TL",""],["01.01.2027","Cari (borç yaz)","Devir: Şüpheli Alacak (Kayıt 15.09.2026)","519","","600,00 TL"]]
+  
+  30 !== 10
+  
+      at TestContext.<anonymous> (file:///dev/shm/d4a9-eski/kod/test/devir-d4a9-kg17.test.mjs:107:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 30,
+    expected: 10,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

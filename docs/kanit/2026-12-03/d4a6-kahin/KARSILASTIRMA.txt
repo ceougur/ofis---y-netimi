@@ -1,0 +1,18 @@
+D4a TUR 6 — kâhin karşılaştırması (kâhin DEĞİŞMEDİ; test/bagimsiz/** yazılmadı)
+Eski: t252-d4a6-taban (85ca5a7b9) /dev/shm/d4a6-eski/eski · Yeni: c0ceb26ab (ürün kodu bu turun ucuyla aynı; 465403cd2 yalnız kanıt) /dev/shm/d4a6-yeni/k2
+Komutlar (kahin6.sh): npm run test:kahin-cari · npm run test:kahin-defter · node test/bagimsiz/muhasebe-surucu/kos.mjs --program <kod> --cikti <klasör> (sürücü iki TZ'yi kendi içinde koşar)
+Her biri tools/kanit.mjs kos ile; TZ=UTC; flock -s olcum.lock.
+
+| Koşu | Eski | Yeni |
+| test:kahin-cari | GEÇTİ 29333 / 29333 (0 fark, 7 bilinen sınır, 385 yapım aşaması) | GEÇTİ 29333 / 29333 (aynı) |
+| test:kahin-defter | GEÇTİ 187 / 187 (0 fark, 0 yakalanmayan mutasyon) | GEÇTİ 187 / 187 (aynı) |
+| muhasebe sürücüsü (UTC + İstanbul) | 18878 / 19466 · 154 başarısız · 434 atlanan | 18878 / 19466 · 154 başarısız · 434 atlanan |
+
+Sürücü satır satır (betik-kahin-fark.py, betik-out-fark.py):
+- 171 senaryo × 2 TZ: her senaryonun .fark.json'u eski ↔ yeni BAYT BAYT AYNI (farklı 0).
+- ozet.json 'sonuclar': süre (ms) ve olcum (olay döngüsü / istek süreleri) DIŞINDA bütün alanlar aynı (farklı 0); senaryo sırası aynı.
+- Konsol çıktısı (süreler ve sıra ayıklanınca): fark satırı 0.
+- 154 başarısız = K 90 + P 24 + R 24 + SINIFLANMADI 4 + red farkı 4 + sınıfsız adım farkı 8 — ikisinde aynı sınıflar, aynı satırlar (tabanda da var; bu turun değil).
+- DEVİR satırı: karşılaştırılan 12372 (ikisinde aynı); sürücü devirli senaryolarda programın devrini UYGULAMIYOR (U — bekleyen olay 982, ikisinde aynı). Bu yüzden bu turun
+  devirli dosyada değiştirdiği sayılar (336.90 açılışı, stok değeri, BM-6, KDV Özeti detayı, şüpheli günü, evrak etiketi) sürücüde GÖZLENMEDİ — kâhinin sonraki bakımına girdi (rapor §14).
+Değişen satır: YOK.

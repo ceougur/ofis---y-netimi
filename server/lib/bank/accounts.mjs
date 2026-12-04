@@ -15,7 +15,7 @@
 // Sihirbazı (§10.3): Devir Kapanışı (açılış gününden önceki 102.00/108.00 bakiyesi 500'e kapanır) + açılıştan sonraki eski havale satırlarını
 // hesaba bağlama; tek dış işlem, istek kimlikli, GERİ ALINABİLİR. "Bankaya Geçmiş Say" / "Kart Borcuna Aktar": 108.00 bakiyesinin hesaba
 // aktarımı (aynı geri alma yoluyla). Çalışmalar bank_jobs'ta ("setup" kaydı) ve işlem başlığında (legacy_assign) izlenir.
-import { assertNotDevirRow, devirRunOf } from "../devir/kurallar.mjs";
+import { assertNotDevirRow, devirCarriedAccountRun, devirRunOf } from "../devir/kurallar.mjs";
 import { randomUUID } from "node:crypto";
 import { HttpError, limited, text } from "../http.mjs";
 import { systemClock } from "../clock.mjs";
@@ -706,6 +706,8 @@ export function createBankAccounts({ store, bank, period, money, ledger, now = s
         return { account: view(rowOf(row.id)), reversed: null };
       }
     }
+    // 2.5.2 D4a TUR 6: devirle gelmiş, K'de bakiyesi 0 olan hesabın (açılış fişi yok) yeni yılda açılışı yazılamaz — açılışı devrin 0 bakiyesidir (kurallar.mjs devirCarriedAccountRun).
+    if (!existing) assertNotDevirRow({ devirRun: devirCarriedAccountRun(store, row) }, { what: "Bu hesabın açılış bakiyesi (yıl sonu devrinde 0,00 TL olarak devredildi)", date: row.opening_date, action: "girilemez" });
     // Yargıç B3 (plan §3.5 "Pasif hesap → 400"): Açılış Bakiyesi Gir / Açılışı Düzelt pasif hesabın bakiyesini değiştirir (yalnız "Bakiye
     // Doğrulandı" işareti — para değişmeden — yukarıda serbest).
     assertActive(row);

@@ -1,0 +1,32 @@
+{
+  "ad": "d4a6-is2-komsu-IST",
+  "komut": "node --test --test-concurrency=2 test/devir-d4a6-stok-degeri.test.mjs test/devir-d4a6-kayit-tahsilati.test.mjs test/defter-kaynak-iz-250.test.mjs test/devir-d3-damga-kaynak.test.mjs test/devir-d3-plan.test.mjs test/devir-d3-stok.test.mjs test/devir-d4a1-modul.test.mjs test/devir-d4a2-goc.test.mjs test/devir-d4a1-goc.test.mjs test/devir-d4a4-kilit-istisna.test.mjs test/devir-d4b1-sinif.test.mjs test/donmus-defter-250.test.mjs test/donmus-defter-yasam-250.test.mjs test/sema-kapisi-bs7.test.mjs test/backup.test.mjs test/banka-210-goc-zinciri.test.mjs test/banka-210-goc.test.mjs test/devir-d2-arsiv-goc-kesinti-250.test.mjs test/yedek-220.test.mjs test/banka-210-gg-geri-yukle.test.mjs test/accounts-stock.test.mjs",
+  "commit": "91d5dbd1ab1bed2a94643f36fd3ab59e77c40708",
+  "dal": "worktree-agent-a5ef2261ea6bdb5e8",
+  "kirli": 14,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T18:50:16.947Z",
+  "sure_sn": 84.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 225,
+    "gecen": 225,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a6/kanit/2026-12-03/d4a6-is2-komsu-IST.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a5ef2261ea6bdb5e8",
+  "ham_cikti_sha256": "72801ecbc41774bd411cd9c0c7166d418458c8c193a9d94fbba9362917782451",
+  "ham_cikti_bayt": 98531
+}

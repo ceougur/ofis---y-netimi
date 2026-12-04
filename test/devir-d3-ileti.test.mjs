@@ -97,7 +97,8 @@ describe("D3 tur 3 — (a)(b)(e) API verisiyle bütün durdurma nedenleri birlik
     const job = jobs[0];
     assert.equal(job.state, "done", JSON.stringify(job.error));
     const stop = job.result.onDenetim.durdurur;
-    assert.deepEqual(stop.map(row => row.kod), ["e-belge-bekleyen", "e-belge-listeden-silinen", "e-belge-belirsiz", "taslak-fatura", "banka-isi", "acilis-olabilir", "plan-siniflandirilmamis-tablo"]);
+    // 2.5.2 D4a TUR 8 (İş 2 — S-D4A2-1 = A; beklenti BİLEREK): Aralık'ın KDV'si mahsup edilmemiş (W1 / W2 / W3 kesilmiş satış — Listeden Sil etkileri geri almaz) → DURDURUR.
+    assert.deepEqual(stop.map(row => row.kod), ["e-belge-bekleyen", "e-belge-listeden-silinen", "e-belge-belirsiz", "taslak-fatura", "banka-isi", "acilis-olabilir", "kdv-mahsup-yapilmamis", "plan-siniflandirilmamis-tablo"]);
     for (const row of stop) {
       fourFields(row, row.kod);
       katalogaYaz("devir-d3-ileti", "(a) API verisi: W1 / W2 / W3 / T1 + ham banka işi, Açılış Olabilir, tanımsız tablo; K 31.12.2026, bugün 20.01.2027", row, ["banka-isi", "acilis-olabilir", "plan-siniflandirilmamis-tablo"].includes(row.kod) ? "ham veri (eski sürüm / göç benzetimi)" : "API");
@@ -114,6 +115,8 @@ describe("D3 tur 3 — (a)(b)(e) API verisiyle bütün durdurma nedenleri birlik
     assert.match(by["banka-isi"].neOldu, /^1 banka \/ POS işi bekliyor/);
     assert.equal(db.get("SELECT COUNT(*) AS n FROM account_entries WHERE opening_review = 'candidate'").n, 1);
     assert.match(by["acilis-olabilir"].neOldu, /^31\.12\.2026 ve öncesi tarihli 1 kayıt "Açılış Olabilir" listesinde onay bekliyor\.$/);
+    // Hesaplanan KDV elle: üç kesilmiş satış × 1.000 × %20 = 600,00 TL (T1 taslak — sayılmaz); alış yok.
+    assert.equal(by["kdv-mahsup-yapilmamis"].neOldu, "Aralık 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 600,00 TL, İndirilecek KDV 0,00 TL).");
     // Adımlar ve gidilecek yer
     assert.deepEqual(by["e-belge-belirsiz"].neYapmali.slice(0, 2), ["Faturalar'da belgeyi açın.", "Durum Sorgula ile sonucunu öğrenin."]);
     assert.equal(by["e-belge-bekleyen"].nereye.ekran, "Faturalar › Gönderilecekler");
@@ -124,13 +127,14 @@ describe("D3 tur 3 — (a)(b)(e) API verisiyle bütün durdurma nedenleri birlik
 
   it("(a) UYARIR maddeleri de dört alanlı; uyarılar durdururla karışmaz", () => {
     const warn = jobs[0].result.onDenetim.uyarir;
-    assert.deepEqual(warn.map(row => row.kod), ["aralik-mahsubu", "yeniden-baslatma", "erken-devir"]);
+    // 2.5.2 D4a TUR 8 (İş 2; beklenti BİLEREK): Aralık mahsupsuz ve KDV'li → aynı şeyi DURDURUR maddesi söyler, 'aralik-mahsubu' uyarısı ikinci kez çıkmaz.
+    assert.deepEqual(warn.map(row => row.kod), ["yeniden-baslatma", "erken-devir"]);
     for (const row of warn) {
       fourFields(row, row.kod);
       assert.equal(row.seviye, "uyarir");
       katalogaYaz("devir-d3-ileti", "(a) uyarılar: Aralık mahsubu yok, 001, bugün 20.01.2027", row);
     }
-    assert.match(warn[2].neOldu, /^Son işlem tarihinin üzerinden 20 gün geçti\.$/);
+    assert.match(warn[1].neOldu, /^Son işlem tarihinin üzerinden 20 gün geçti\.$/);
     for (const row of jobs[0].result.onDenetim.durdurur) assert.equal(row.seviye, "durdurur");
   });
 
@@ -141,7 +145,7 @@ describe("D3 tur 3 — (a)(b)(e) API verisiyle bütün durdurma nedenleri birlik
   it("(e) Devir Raporu: 'Devri Durduran Nedenler' ve 'Uyarılar' ayrı başlıklar; ekran = Excel = PDF aynı cümleler", async () => {
     const job = jobs[0];
     const rapor = job.result.rapor;
-    const expect = (list, levelWord) => list.flatMap(row => [[row.baslik, `Ne Oldu: ${row.neOldu}`], [row.baslik, `${levelWord}: ${row.neden}`], [row.baslik, `Ne Yapmalı: ${row.neYapmali.map((step, index) => `(${index + 1}) ${step}`).join(" ")}`], [row.baslik, `Nereye: ${row.nereye.ekran}`]]);
+    const expect = (list, levelWord) => list.flatMap(row => [[row.baslik, `Ne Oldu: ${row.neOldu}`], [row.baslik, `${levelWord}: ${row.neden}${row.guvence ? ` ${row.guvence}` : ""}`], [row.baslik, `Ne Yapmalı: ${row.neYapmali.map((step, index) => `(${index + 1}) ${step}`).join(" ")}`], [row.baslik, `Nereye: ${row.nereye.ekran}`]]);
     const section = name => rapor.rows.filter(row => row[0] === name).map(row => [row[1], row[2]]);
     assert.deepEqual(section("Devri Durduran Nedenler"), expect(job.result.onDenetim.durdurur, "Neden Duruyor"));
     assert.deepEqual(section("Uyarılar"), expect(job.result.onDenetim.uyarir, "Neden Önemli"));
@@ -281,7 +285,20 @@ describe("D3 tur 3 — (d) kaynak tarayan denetim: durdurma / uyarı / ret yolu 
     const lines = read("server/lib/devir/preflight.mjs");
     const pushes = lines.map((line, index) => [index + 1, line]).filter(([, line]) => /\b(stop|warn)\.push\(/.test(line));
     assert.ok(pushes.length >= 3, "denetim noktası bulunamadı");
-    for (const [no, line] of pushes) assert.match(line, /(devirIletisi|problemIletisi)\(/, `preflight.mjs:${no} yardımcıyı atlıyor: ${line.trim()}`);
+    // 2.5.2 D4a TUR 7: ön izlemede devri başlatan uçla AYNI cümle — devirTakasIletisi (iletiler.mjs) ve tersKayitKSonrasiIletisi (preflight.mjs); ikisi de dört alanı devirIletisi'nden alır (aşağıda denetlenir).
+    // 2.5.2 D4a TUR 8: kdvMahsupsuzIletisi (preflight.mjs; KDV mahsubu yapılmamış aylar) — o da devirIletisi'nden geçer (aşağıda denetlenir).
+    // 2.5.2 D4a TUR 10 (İş 4 — S-D4A8-2 = B): oncekiYilKdvIletisi (preflight.mjs; önceki yılların mahsupsuz ayları — uyarı) — o da devirIletisi'nden geçer (aşağıda denetlenir).
+    for (const [no, line] of pushes) assert.match(line, /(devirIletisi|problemIletisi|devirTakasIletisi|tersKayitKSonrasiIletisi|kdvMahsupsuzIletisi|oncekiYilKdvIletisi)\(/, `preflight.mjs:${no} yardımcıyı atlıyor: ${line.trim()}`);
+    const bodyOf = (fileLines, name) => {
+      const from = fileLines.findIndex(line => line.startsWith(`export function ${name}(`));
+      assert.ok(from >= 0, `${name} bulunamadı`);
+      const to = fileLines.findIndex((line, index) => index > from && line === "}");
+      return fileLines.slice(from, to + 1).join("\n");
+    };
+    assert.match(bodyOf(read("server/lib/devir/iletiler.mjs"), "devirTakasIletisi"), /return devirIletisi\(/, "devirTakasIletisi devirIletisi'nden geçmiyor");
+    assert.match(bodyOf(lines, "tersKayitKSonrasiIletisi"), /return devirIletisi\(/, "tersKayitKSonrasiIletisi devirIletisi'nden geçmiyor");
+    assert.match(bodyOf(lines, "kdvMahsupsuzIletisi"), /return devirIletisi\(/, "kdvMahsupsuzIletisi devirIletisi'nden geçmiyor");
+    if (lines.some(line => line.startsWith("export function oncekiYilKdvIletisi("))) assert.match(bodyOf(lines, "oncekiYilKdvIletisi"), /return devirIletisi\(/, "oncekiYilKdvIletisi devirIletisi'nden geçmiyor");
     for (const [no, line] of lines.map((line, index) => [index + 1, line.replace(/\/\/.*$/, "")])) assert.doesNotMatch(line, /\bmetin\s*:/, `preflight.mjs:${no} ham metin alanı: ${line.trim()}`);
   });
   it("routes/devir.mjs ön izleme bölümü: HttpError yalnız refuse() ile; başarısız işin iletisi ham hata iletisi değil", () => {

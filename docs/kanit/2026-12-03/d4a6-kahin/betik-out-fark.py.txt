@@ -1,0 +1,21 @@
+import re, sys, difflib
+
+
+def norm(p):
+    out = []
+    for line in open(p, encoding="utf-8", errors="replace"):
+        line = re.sub(r"\(\d+ sn \+ \d+ sn\)", "", line)
+        line = re.sub(r"olay döngüsü en çok.*", "", line)
+        line = re.sub(r"\d+(\.\d+)? ?ms", "", line)
+        line = re.sub(r"commit [0-9a-f]+.*", "", line)
+        line = re.sub(r"surucu-(eski|yeni)-UTC", "surucu-X", line)
+        line = re.sub(r"/tmp/\S*", "", line)
+        out.append(line.rstrip())
+    return sorted(out)
+
+
+a, b = norm(sys.argv[1]), norm(sys.argv[2])
+d = [x for x in difflib.unified_diff(a, b, lineterm="", n=0) if not x.startswith(("---", "+++", "@@"))]
+print("fark satırı", len(d))
+for x in d[:30]:
+    print(x[:250])

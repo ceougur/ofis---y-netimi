@@ -1,0 +1,15 @@
+import sys
+src, dst = sys.argv[1], sys.argv[2]
+s = open(src, encoding='utf-8').read()
+old = '''      for (const entry of part) {
+        const twins = byId.get(entry.id);'''
+new = '''      if (label === "yalnız cariler" || label === "hepsi") {
+        const pick = list => list.filter(e => e.source === "Cari (devir açılışı)").map(e => canon(e));
+        console.log("SUZGECLI " + label, JSON.stringify(pick(part), null, 1));
+        console.log("SUZGECSIZ", JSON.stringify(pick(full), null, 1));
+      }
+      for (const entry of part) {
+        const twins = byId.get(entry.id);'''
+assert s.count(old) == 1
+open(dst, 'w', encoding='utf-8').write(s.replace(old, new))
+print("tamam")

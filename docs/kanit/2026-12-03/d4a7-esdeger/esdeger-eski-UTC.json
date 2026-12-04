@@ -1,0 +1,16 @@
+{
+ "load": "2.90 2.31 2.19 6/197 13968",
+ "yollar": {
+  "Mutabakat": {
+   "status": 200,
+   "sha": "97297290df0a9245",
+   "bytes": 11160,
+   "ok": true,
+   "kirmizi": [],
+   "soguk": 8050,
+   "sicakMedyan": 6933,
+   "donguEnCokMs": 8045
+  }
+ },
+ "loadSonda": "3.00 2.38 2.22 3/193 14293"
+}

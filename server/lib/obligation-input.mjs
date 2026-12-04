@@ -184,7 +184,35 @@ export function createObligationInput({ store }) {
       if (row.expectedDate) promises.set(row.id, row.expectedDate);
     }
     const lockAt = lockResolver();
-    return { schedules, dueDates, promises, doubtful: doubtful || doubtfulRecordsOf(accountId ? [accountId] : null), lockAt, linkTimes: lockAt.active ? linkTimesOf(accountId) : new Map(), linkMoments: lockAt.active ? chequeLinkMoments(accountId) : new Map(), lockNow: lockNowOf(), posRefunds: posRefundsOf(accountId) };
+    return { schedules, dueDates, promises, doubtful: doubtful || doubtfulRecordsOf(accountId ? [accountId] : null), lockAt, linkTimes: lockAt.active ? linkTimesOf(accountId) : new Map(), linkMoments: lockAt.active ? chequeLinkMoments(accountId) : new Map(), lockNow: lockNowOf(), posRefunds: posRefundsOf(accountId), devirPayments: devirPaymentsOf(accountId), devirDoubtful: devirDoubtfulOf(accountId) };
+  }
+  // 2.5.2 D4a TUR 6 — BM-6 (göç 62; BAŞ MİMAR KARARI BM-D4A3-1 (2) = B): devrin ÖDEME rolündeki açık kalemleri (account_entries.devir_role = 'odeme'; yalnız devir uygulayıcısı yazar).
+  // Devirsiz dosyada küme boş (kısmi dizin; tek satırlık okuma). Sütun yoksa (göç öncesi kopya) boş küme.
+  let devirRoleColumn = false;
+  function devirPaymentsOf(accountId = null) {
+    if (!devirRoleColumn) {
+      if (!store.all("PRAGMA table_info(account_entries)").some(column => column.name === "devir_role")) return new Set();
+      devirRoleColumn = true;
+    }
+    const rows = accountId
+      ? store.all("SELECT id FROM account_entries WHERE devir_role <> '' AND account_id = ?", accountId)
+      : store.all("SELECT id FROM account_entries WHERE devir_role <> ''");
+    return new Set(rows.map(row => row.id));
+  }
+  // 2.5.2 D4a TUR 6 — İş 5 (v2.5.1 zincirinde bulundu): devrin ŞÜPHELİ açılış satırı (apply.mjs 7. adım; kimlik `devir-<yıl>-supheli-<kayıt>`, tarih K+1) kuyrukta şüpheli kaydın
+  // GÜNÜNDE doğmuş sayılır (M13 holdDoubtful 'kayıt gününe kadar doğmuş kalemler önce'): yoksa kayıt, aynı gün (K+1) yazılmış devir kalemlerinden S2 sırasıyla (vadesi eski olan önce)
+  // tutuyor, carinin şüpheli DIŞI kalanı K'deki asıl vadesi yerine şüpheli satırın K+1 gününde görünüyordu (Vade Takip, gecikme günü) — devirsizde şüpheli payı kaydın gününe kadar doğmuş
+  // asıl borçtan tutulur. Dönüş: satır kimliği → kaydın günü. Devirsiz dosyada boş (birincil anahtar aralığı 'devir-'…; satır yok).
+  function devirDoubtfulOf(accountId = null) {
+    const out = new Map();
+    try {
+      const sql = `SELECT e.id, d.date FROM account_entries e JOIN doubtful_receivables d ON d.id = substr(e.id, instr(e.id, '-supheli-') + 9)
+        WHERE e.id >= 'devir-' AND e.id < 'devir.' AND instr(e.id, '-supheli-') > 0 AND e.devir_run <> ''${accountId ? " AND e.account_id = ?" : ""}`;
+      for (const row of store.all(sql, ...(accountId ? [accountId] : []))) out.set(row.id, row.date);
+    } catch {
+      return out; // şüpheli tablosu / devir sütunu yoksa (göç öncesi kopya)
+    }
+    return out;
   }
   // 2.5.1 KİLİT PAKETİ TUR 2 — S-T4-1-K = A (lib/obligation-queue.mjs bondLockOf): GÜNCEL Dönem Kilidi günü ayarın kendisinden (lib/period.mjs LOCK_KEY — denetim izi kaybolmuş eski veride de);
   // geçersiz / boş → "". Tek satırlık okuma (önbellek yok: kilit yazımı bu satırı değiştirir).
@@ -282,7 +310,21 @@ export function createObligationInput({ store }) {
     }
     return out;
   }
-  const withExtras = (input, extras, accountId) => ({ ...input, schedules: extras.schedules, dueDates: extras.dueDates, promises: extras.promises, doubtfulRecords: extras.doubtful.get(accountId) || [], lockAt: extras.lockAt, linkTimes: extras.linkTimes, linkMoments: extras.linkMoments, lockNow: extras.lockNow, posRefunds: extras.posRefunds });
+  // BM-6: devrin ödeme rolündeki açık kalemi (borç / alacak satırı olarak yazılı) kuyruk girdisinde ÖDEME satırıdır — borç tarafında Ödeme (çıkış), alacak tarafında Tahsilat (giriş);
+  // lib/invoice-settle.mjs classifyLine onu bağsız ödeme sayar (devirsiz dosyada K'de netleşmemiş ödeme neyse o). Ödemenin günü ASIL tarihi (satırın Vade Tarihi — plan.mjs açık kalem
+  // 'vade': ödemede asıl belge günü): devirsiz dosyada artan ödeme o günden gecikmiş sayılır (Vade Takip, gecikme günü). İşaretli satır yoksa girdinin satır dizisi AYNEN (aynı nesne).
+  const devirPaymentLines = (lines, ids, dueDates, doubtfulDays) => {
+    const payments = ids?.size ? ids : null;
+    const doubtful = doubtfulDays?.size ? doubtfulDays : null;
+    if ((!payments && !doubtful) || !Array.isArray(lines) || !lines.some(line => payments?.has(line.id) || doubtful?.has(line.id))) return lines;
+    return lines.map(line => {
+      if (payments?.has(line.id)) return { ...line, kind: Number(line.debit) > 0 ? "out" : "in", date: dueDates?.get(line.id) || line.date };
+      // İş 5: devrin şüpheli açılış satırı kaydın gününde doğmuş (devirDoubtfulOf).
+      if (doubtful?.has(line.id)) return { ...line, date: doubtful.get(line.id) || line.date };
+      return line;
+    });
+  };
+  const withExtras = (input, extras, accountId) => ({ ...input, lines: devirPaymentLines(input.lines, extras.devirPayments, extras.dueDates, extras.devirDoubtful), schedules: extras.schedules, dueDates: extras.dueDates, promises: extras.promises, doubtfulRecords: extras.doubtful.get(accountId) || [], lockAt: extras.lockAt, linkTimes: extras.linkTimes, linkMoments: extras.linkMoments, lockNow: extras.lockNow, posRefunds: extras.posRefunds });
   // Bir carinin kapama girdisi (tek carili yol): carinin defteri + faturaları + bağlar (paymentStates ve entryStates aynı kuralla).
   // withDue (2.5.0 İzleyen tur 2, §20.2): kapama defterinin kapsam seçimi (lib/cover-scope.mjs) elle borcun Vade Tarihi'ni de okur — kuyruk girdisi dueDates'i ekten (withExtras) alır;
   // kapama defteri tek başına kurulurken (routes/invoices.mjs settledFor) carinin vadeli elle satırları burada okunur (obligationExtras'ın tek cari sorgusunun vade kısmı).

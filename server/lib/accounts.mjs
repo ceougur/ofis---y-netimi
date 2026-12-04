@@ -133,6 +133,15 @@ export function accountLedger(entries = [], plans = []) {
     // 2.5.2 D4a TUR 2: devirle gelen kart (açılış izi var) — satırı tutarsız (iz), açılışı tutarsız; kart sonrası tahsilatlar AYNEN (devrin net satırından düşer).
     const devirEntry = (plan.entries || []).find(entry => isDevirCardEntry(entry) && entry.kind === "in");
     const devirCard = Boolean(devirEntry);
+    // 2.5.2 D4a TUR 10 — İş 1 (S-SUR7-2 = A, BM-SORU-3 (1); S-SUR7-1 = A — modül = defter): yüklenen (Excel / tablo) kartın "Excel'de ödenmiş" kısmı (açılış satırı; devirle gelen değil)
+    // cari defterde kartın KAYIT TARİHİ'nde — genel defter onu kartın Kayıt Tarihi'ndeki tek maddesinin içinde (T − P) tutar (S-KD-3 = B; lib/general-ledger.mjs). Tahsilat raporları için
+    // yükleme günü `collectedOn`da (03.10.2026 kararı: Tahsilat raporlarında tarihi yükleme günüdür); plan_entries.date DEĞİŞMEZ. Mevcut Borcu Taksitlendir kartının açılışı genel defterde kendi
+    // gününde ayrı maddedir → cari defterde de kendi gününde (değişmez).
+    const excelCard = Boolean(plan.importId) && !plan.coversBalance;
+    const excelOpening = entry => excelCard && entry.kind === "in" && Boolean(entry.opening) && !isDevirCardEntry(entry);
+    // 7a (BM-D4A9-4 (3)): devir kartında kalan Excel açılışı K'den SONRA yüklenmiştir (≤K yüklenenler yeni yılda budanır) ve tutarı K'de ödenmiş sayılıp devrin net satırına girmiştir
+    // (devir/plan-reader.mjs cardsAt excelIzMinor) — yeni yılda yalnız Tahsilat okumaları için İZ: cari defterde tutarsız (izCredit), tek borç sırasında devrin ödenmişine eklenir.
+    const excelIz = devirCard ? roundMoney((plan.entries || []).filter(excelOpening).reduce((sum, entry) => sum + (Number(entry.amount) || 0), 0)) : 0;
     // coverTotal (v2.0.23): mevcut borcu taksitlendiren kartın kapsadığı tutar (fatura kapaması, lib/invoice-settle.mjs).
     // Birleşik listelerde kart taksitleriyle görünür: taksitlere bölünmemiş kısım ("Şimdilik yok", elle eksik taksit) kapsanmaz,
     // borcun o kısmı faturada görünmeye devam eder (2. gözden geçirme: taksitsiz kartta borç listelerden düşüyordu).
@@ -144,11 +153,13 @@ export function accountLedger(entries = [], plans = []) {
     // coverSale (Ç5-B kapanış düzeltmesi, ORTA-1): satışla açılan kartın satışı — stok hareketinin kimliği (kalıcı; routes/plans.mjs saleSources). Kart o satışı tutar
     // eşitliğine bakmadan tanır; boşsa (elle kart, izi olmayan eski kart) tanıma coverGross ile eskisi gibi (S133 = C).
     const coverGross = covers ? roundMoney(total + Math.max(0, Number(plan.returnCuts) || 0)) : 0;
-    lines.push({ id: `plan:${plan.id}`, origin: "plan", planId: plan.id, kind: "plan", covers, coverTotal, coverGross, coverSource: covers && plan.importId ? "transfer" : "", coverSale: covers ? plan.saleMoveId || "" : "", date: opened, at: plan.createdAt || "", label: covers ? "Taksit Planı (mevcut borç)" : devirCard ? "Taksit Planı (devir)" : "Taksit Planı", note: `${plan.name}${plan.itemCount ? ` · ${plan.itemCount} taksit` : ""}${covers ? ` · ${tlText(total)} borç taksitlendirildi` : ""}`, debit: covers || devirCard ? 0 : total, credit: 0, ...(devirCard ? { devirCard: true, devirTotal: total, devirPaid: roundMoney(Number(devirEntry.amount) || 0), devirDate: devirEntry.date, devirClosed: devirClosedAtK(plan, devirEntry) } : {}) });
+    lines.push({ id: `plan:${plan.id}`, origin: "plan", planId: plan.id, kind: "plan", covers, coverTotal, coverGross, coverSource: covers && plan.importId ? "transfer" : "", coverSale: covers ? plan.saleMoveId || "" : "", date: opened, at: plan.createdAt || "", label: covers ? "Taksit Planı (mevcut borç)" : devirCard ? "Taksit Planı (devir)" : "Taksit Planı", note: `${plan.name}${plan.itemCount ? ` · ${plan.itemCount} taksit` : ""}${covers ? ` · ${tlText(total)} borç taksitlendirildi` : ""}`, debit: covers || devirCard ? 0 : total, credit: 0, ...(devirCard ? { devirCard: true, devirTotal: total, devirPaid: roundMoney((Number(devirEntry.amount) || 0) + excelIz), devirDate: devirEntry.date, devirClosed: devirClosedAtK(plan, devirEntry) } : {}) });
     for (const entry of plan.entries || []) {
       const amount = roundMoney(Number(entry.amount) || 0);
       const incoming = entry.kind === "in";
       const devirOpening = devirCard && entry === devirEntry;
+      const excelPaid = excelOpening(entry) && opened < String(entry.date || "");
+      const iz = devirCard && excelOpening(entry);
       lines.push({
         id: `plan-entry:${entry.id}`,
         origin: "plan",
@@ -160,7 +171,8 @@ export function accountLedger(entries = [], plans = []) {
         itemId: entry.itemId || "",
         // Çek/senetle alınan taksit (v2.0.7): rapor "çekle tahsilat" olarak ayırır (v2.0.9, cari bazında tahsilat).
         cheque: Boolean(entry.chequeId),
-        date: entry.date,
+        date: excelPaid ? opened : entry.date,
+        ...(excelPaid ? { collectedOn: entry.date } : {}),
         at: entry.createdAt || "",
         // Açılış (devir, v2.0.8): Excel'de programa girmeden önce ödenmiş kısım; alacak tarafına yazılır, Kasa'da yoktur.
         // Çekli ters kayıt (doğrulama T11): taksite sayılmış evrak karşılıksız döndü — iade değil, tahsilatın geri alınması.
@@ -170,8 +182,9 @@ export function accountLedger(entries = [], plans = []) {
         note: entry.note || "",
         receiptNo: entry.receiptNo || null,
         debit: incoming ? 0 : amount,
-        credit: incoming && !devirOpening ? amount : 0,
+        credit: incoming && !devirOpening && !iz ? amount : 0,
         ...(devirOpening ? { devirOpening: true, devirAmount: amount } : {}),
+        ...(iz ? { izCredit: amount } : {}),
       });
     }
     const paid = roundMoney(Number(plan.totals?.paid) || 0);

@@ -1,0 +1,48 @@
+ozet.json yaprak farkı 1871
+  /durdurur/kdv-mahsup-yapilmamis · KDV Mahsubu Yapılmamış Ay Var · Kasım 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 2.000,00 TL, İndirilecek KDV 600,00 TL). Devredilen yılın günleri yeni yıl dosyasında kapalıdır; mahsup fişi devirden sonra yazılamaz ve devreden KDV yeni yıla geçmez, bu yüzden devir duruyor. Yapılacak: Devirden önce KDV Mahsubu'ndan Kasım 2026'yı mahsup edin, sonra devri yeniden başlatın. Gidilecek yer: Vergi › KDV Mahsup Fişi. Verileriniz değişmedi. → Vergi › KDV Mahsup Fişi[0] | s130-kd-esmm-defter-turu-devir:devir => None
+  /durdurur/kdv-mahsup-yapilmamis · KDV Mahsubu Yapılmamış Ay Var · Kasım 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 2.000,00 TL, İndirilecek KDV 600,00 TL). Devredilen yılın günleri yeni yıl dosyasında kapalıdır; mahsup fişi devirden sonra yazılamaz ve devreden KDV yeni yıla geçmez, bu yüzden devir duruyor. Yapılacak: Devirden önce KDV Mahsubu'ndan Kasım 2026'yı mahsup edin, sonra devri yeniden başlatın. Gidilecek yer: Vergi › KDV Mahsup Fişi. Verileriniz değişmedi. → Vergi › KDV Mahsup Fişi[1] | s130-kd-esmm-defter-turu-devir:devir@sadece_bakiye => None
+  /durdurur/kdv-mahsup-yapilmamis · KDV Mahsubu Yapılmamış Ay Var · Kasım 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 2.000,00 TL, İndirilecek KDV 600,00 TL). Devredilen yılın günleri yeni yıl dosyasında kapalıdır; mahsup fişi devirden sonra yazılamaz ve devreden KDV yeni yıla geçmez, bu yüzden devir duruyor. Yapılacak: Devirden önce Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Kasım 2026'yı mahsup edin, sonra devri yeniden başlatın. Gidilecek yer: Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur. Verileriniz değişmedi. → Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur[0] | None => s130-kd-esmm-defter-turu-devir:devir
+  /durdurur/kdv-mahsup-yapilmamis · KDV Mahsubu Yapılmamış Ay Var · Kasım 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 2.000,00 TL, İndirilecek KDV 600,00 TL). Devredilen yılın günleri yeni yıl dosyasında kapalıdır; mahsup fişi devirden sonra yazılamaz ve devreden KDV yeni yıla geçmez, bu yüzden devir duruyor. Yapılacak: Devirden önce Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Kasım 2026'yı mahsup edin, sonra devri yeniden başlatın. Gidilecek yer: Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur. Verileriniz değişmedi. → Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur[1] | None => s130-kd-esmm-defter-turu-devir:devir@sadece_bakiye
+  /durdurur/kdv-mahsup-yapilmamis · KDV Mahsubu Yapılmamış Ay Var · Mayıs 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 0,00 TL, İndirilecek KDV 800,00 TL). Devredilen yılın günleri yeni yıl dosyasında kapalıdır; mahsup fişi devirden sonra yazılamaz ve devreden KDV yeni yıla geçmez, bu yüzden devir duruyor. Yapılacak: Devirden önce KDV Mahsubu'ndan Mayıs 2026'yı mahsup edin, sonra devri yeniden başlatın. Gidilecek yer: Vergi › KDV Mahsup Fişi. Verileriniz değişmedi. → Vergi › KDV Mahsup Fişi[0] | s04-gider-yansitma-stopaj-devir:devir => None
+  /durdurur/kdv-mahsup-yapilmamis · KDV Mahsubu Yapılmamış Ay Var · Mayıs 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 0,00 TL, İndirilecek KDV 800,00 TL). Devredilen yılın günleri yeni yıl dosyasında kapalıdır; mahsup fişi devirden sonra yazılamaz ve devreden KDV yeni yıla geçmez, bu yüzden devir duruyor. Yapılacak: Devirden önce KDV Mahsubu'ndan Mayıs 2026'yı mahsup edin, sonra devri yeniden başlatın. Gidilecek yer: Vergi › KDV Mahsup Fişi. Verileriniz değişmedi. → Vergi › KDV Mahsup Fişi[1] | s04-gider-yansitma-stopaj-devir:devir@sadece_bakiye => None
+  /durdurur/kdv-mahsup-yapilmamis · KDV Mahsubu Yapılmamış Ay Var · Mayıs 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 0,00 TL, İndirilecek KDV 800,00 TL). Devredilen yılın günleri yeni yıl dosyasında kapalıdır; mahsup fişi devirden sonra yazılamaz ve devreden KDV yeni yıla geçmez, bu yüzden devir duruyor. Yapılacak: Devirden önce Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Mayıs 2026'yı mahsup edin, sonra devri yeniden başlatın. Gidilecek yer: Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur. Verileriniz değişmedi. → Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur[0] | None => s04-gider-yansitma-stopaj-devir:devir
+  /durdurur/kdv-mahsup-yapilmamis · KDV Mahsubu Yapılmamış Ay Var · Mayıs 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 0,00 TL, İndirilecek KDV 800,00 TL). Devredilen yılın günleri yeni yıl dosyasında kapalıdır; mahsup fişi devirden sonra yazılamaz ve devreden KDV yeni yıla geçmez, bu yüzden devir duruyor. Yapılacak: Devirden önce Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Mayıs 2026'yı mahsup edin, sonra devri yeniden başlatın. Gidilecek yer: Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur. Verileriniz değişmedi. → Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur[1] | None => s04-gider-yansitma-stopaj-devir:devir@sadece_bakiye
+  /sonuclar[0]/olcum/en_agir[0]/istek | GET /api/workspace/ledger => POST /api/workspace/invoices
+  /sonuclar[0]/olcum/en_agir[0]/sayi | 1134 => 309
+  /sonuclar[0]/olcum/en_agir[1]/istek | POST /api/workspace/invoices => GET /api/workspace/ledger
+  /sonuclar[0]/olcum/en_agir[1]/sayi | 309 => 1134
+  /sonuclar[0]/olcum/en_agir[3]/istek | GET /api/workspace/report-center/mizan => POST /api/workspace/cheques/:id/actions
+  /sonuclar[0]/olcum/en_agir[3]/sayi | 1134 => 64
+  /sonuclar[0]/olcum/en_agir[4]/istek | GET /api/workspace/bank/sub-trial => POST /api/workspace/stock/:id/moves
+  /sonuclar[0]/olcum/en_agir[4]/sayi | 1134 => 56
+  /sonuclar[0]/olcum/en_agir[5]/istek | POST /api/workspace/cheques/:id/actions => POST /api/workspace/cheques
+  /sonuclar[0]/olcum/en_agir[5]/sayi | 64 => 59
+  /sonuclar[0]/olcum/istek_sayisi | 4630 => 4638
+  /sonuclar[100]/olcum/en_agir[3]/istek | POST /api/workspace/invoices => GET /api/admin/devir/preview/:id
+  /sonuclar[100]/olcum/en_agir[3]/sayi | 1 => 15
+  /sonuclar[100]/olcum/en_agir[4]/istek | GET /api/workspace/report-center/mizan => GET /api/workspace/ledger/integrity
+  /sonuclar[100]/olcum/en_agir[4]/sayi | 7 => 1
+  /sonuclar[100]/olcum/en_agir[5]/istek | GET /api/admin/devir/preview/:id => POST /api/workspace/invoices
+  /sonuclar[100]/olcum/en_agir[5]/sayi | 12 => 1
+  /sonuclar[100]/olcum/istek_sayisi | 59 => 62
+  /sonuclar[101]/olcum/en_agir[2]/sayi | 12 => 20
+  /sonuclar[101]/olcum/en_agir[3]/istek | GET /api/workspace/ledger => POST /api/workspace/invoices
+  /sonuclar[101]/olcum/en_agir[3]/sayi | 7 => 1
+  /sonuclar[101]/olcum/en_agir[4]/istek | POST /api/workspace/invoices => GET /api/workspace/ledger
+  /sonuclar[101]/olcum/en_agir[4]/sayi | 1 => 7
+  /sonuclar[101]/olcum/istek_sayisi | 59 => 67
+  /sonuclar[102]/olcum/en_agir[1]/istek | POST /api/workspace/invoices => POST /api/workspace/stock
+  /sonuclar[102]/olcum/en_agir[1]/sayi | 2 => 3
+  /sonuclar[102]/olcum/en_agir[2]/istek | GET /api/workspace/ledger => POST /api/workspace/cash/opening
+  /sonuclar[102]/olcum/en_agir[2]/sayi | 8 => 1
+  /sonuclar[102]/olcum/en_agir[3]/istek | GET /api/admin/devir/preview/:id => GET /api/workspace/ledger
+  /sonuclar[102]/olcum/en_agir[3]/sayi | 14 => 8
+  /sonuclar[102]/olcum/en_agir[4]/istek | POST /api/workspace/stock => POST /api/workspace/invoices
+  /sonuclar[102]/olcum/en_agir[4]/sayi | 3 => 2
+sürücü konsolu sıralı: eski 957 yeni 957 · simetrik fark 6
+   eski:   kdv-mahsup-yapilmamis · KDV Mahsubu Yapılmamış Ay Var · Kasım 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 2.000,00 TL, İndirilecek KDV 600,00 TL). Devredilen yılın günleri yeni yıl dosyasında kapalıdır; mahsup fişi devirden sonra yazılama
+   yeni:   kdv-mahsup-yapilmamis · KDV Mahsubu Yapılmamış Ay Var · Kasım 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 2.000,00 TL, İndirilecek KDV 600,00 TL). Devredilen yılın günleri yeni yıl dosyasında kapalıdır; mahsup fişi devirden sonra yazılama
+   eski:   kdv-mahsup-yapilmamis · KDV Mahsubu Yapılmamış Ay Var · Mayıs 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 0,00 TL, İndirilecek KDV 800,00 TL). Devredilen yılın günleri yeni yıl dosyasında kapalıdır; mahsup fişi devirden sonra yazılamaz ve
+   yeni:   kdv-mahsup-yapilmamis · KDV Mahsubu Yapılmamış Ay Var · Mayıs 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 0,00 TL, İndirilecek KDV 800,00 TL). Devredilen yılın günleri yeni yıl dosyasında kapalıdır; mahsup fişi devirden sonra yazılamaz ve
+   yeni: Ölçüm (olay döngüsü en çok, ms): rastgele-1 [Europe/Istanbul] 6166 (koşu Xms; GET ledger ort 25 / en çok Xms) · rastgele-1 [UTC] 6040 (koşu Xms; GET ledger ort 24 / en çok Xms) · s139b-kd2-kilit-tamamen-acilir [Europe/Istanbul] 378 (koşu Xm
+   eski: Ölçüm (olay döngüsü en çok, ms): s109-s85-geri-yuklenmis-cari-tutar [UTC] 368 (koşu Xms; GET ledger ort 4 / en çok Xms) · s141-kd2-ret-nedenleri-kumesi [UTC] 294 (koşu Xms; GET ledger ort 4 / en çok Xms) · s94-s54-ayni-duzeltmede-bag-cari [

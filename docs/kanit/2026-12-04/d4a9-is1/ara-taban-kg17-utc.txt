@@ -1,0 +1,91 @@
+(node:5668) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ D4a TUR 9 — İş 1: KG-17 A — yeni yıl defterinde cari başına NET tek devir maddesi
+  ✖ yeni yıl Hesap Planı Mizanı: 120 / 320 / 336 cari başına net (borçlu borçta, alacaklı alacakta), 128 şüpheli payı, 519 karşısı (11.384498ms)
+  ✖ devir gününün yevmiyesi: cari başına TEK madde (A, B, T, O, S — Z yok) + şüpheli açılışı (7.482034ms)
+  ✖ Cari Mizanı (01.01–31.12.2027): devir NET Devir sütununda, Dönem Borç / Alacak 0 (S-D4A2345-1 = A) (5.361917ms)
+  ✔ cari ekstresi iki satır (Borç Toplamı / Alacak Toplamı) AYNEN; bakiye devirsizle aynı (8.765911ms)
+  ✔ yeni yıl Mutabakat yeşil; Gelir Tablosu hesaplarında (6xx) devirden gelen tutar yok (21.27751ms)
+✖ D4a TUR 9 — İş 1: KG-17 A — yeni yıl defterinde cari başına NET tek devir maddesi (2852.507671ms)
+ℹ tests 5
+ℹ suites 1
+ℹ pass 2
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3272.097735
+
+✖ failing tests:
+
+test at test/devir-d4a9-kg17.test.mjs:80:3
+✖ yeni yıl Hesap Planı Mizanı: 120 / 320 / 336 cari başına net (borçlu borçta, alacaklı alacakta), 128 şüpheli payı, 519 karşısı (11.384498ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      balance: 2700,
+  +   credit: 5200,
+  +   debit: 7900
+  -   credit: 200,
+  -   debit: 2900
+    }
+  
+      at TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a74ff2fd90565c298/test/devir-d4a9-kg17.test.mjs:84:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { debit: 7900, credit: 5200, balance: 2700 },
+    expected: { debit: 2900, credit: 200, balance: 2700 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/devir-d4a9-kg17.test.mjs:90:3
+✖ devir gününün yevmiyesi: cari başına TEK madde (A, B, T, O, S — Z yok) + şüpheli açılışı (7.482034ms)
+  AssertionError [ERR_ASSERTION]: devir günü madde sayısı 18
+  
+  18 !== 7
+  
+      at TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a74ff2fd90565c298/test/devir-d4a9-kg17.test.mjs:99:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 18,
+    expected: 7,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/devir-d4a9-kg17.test.mjs:102:3
+✖ Cari Mizanı (01.01–31.12.2027): devir NET Devir sütununda, Dönem Borç / Alacak 0 (S-D4A2345-1 = A) (5.361917ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      closing: 2500,
+  +   credit: 3500,
+  +   debit: 6000,
+  +   opening: 0
+  -   credit: 0,
+  -   debit: 0,
+  -   opening: 2500
+    }
+  
+      at TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a74ff2fd90565c298/test/devir-d4a9-kg17.test.mjs:104:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { opening: 0, debit: 6000, credit: 3500, closing: 2500 },
+    expected: { opening: 2500, debit: 0, credit: 0, closing: 2500 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

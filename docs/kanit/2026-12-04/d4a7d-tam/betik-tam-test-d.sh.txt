@@ -1,0 +1,26 @@
+#!/bin/bash
+# D4a TUR 7 DEVAM — Kanıt 8 tam npm test parça 3 / 4 ve 4 / 4 (ilk ajanın tam-test.sh'ı ile AYNI küme ve bölme: test/**/*.test.mjs, LC_ALL=C sıralı,
+# dörde bölünür; parça 1 / 2 listeleri docs/kanit/2026-12-03/d4a7-tam/tam-parca-{1,2}.txt ile cmp ile aynı bulundu). Kod: AYRI kopya /dev/shm/d4a7d-tam/kod
+# (46a4f6d48; server/client/test içeriği 1b8cedd14 ile aynı). Kilit: yuk-kilit.sh sarıcısı (düz flock -s DEĞİL). Ek: 'k' = parça 1 / 2'de kırmızı olan iki
+# dosya + bekleyen-sinifi (test kancası 1b8cedd14'te değişti) SON kodda iki TZ.
+# Kullanım: bash tam-test-d.sh 3 4 k — parça timeout 3000 sn (TUR 6 parça 3 / 4 süreleri 1567 / 1289 sn; ders 55: ≥ 1,5 ×).
+R=/dev/shm/d4a7d-tam/kod
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+cd $R || exit 1
+echo "kod $(git -C $R rev-parse --short HEAD) · değişmiş izlenen dosya $(git -C $R status -s --untracked-files=no | wc -l)"
+mkdir -p $S/d4a7/kanit-tam
+for k in "$@"; do
+  if [ "$k" = k ]; then
+    for tz in UTC Europe/Istanbul; do
+      TZA=$(echo $tz | tr '/' '-')
+      echo "=== kirmizi-yeniden $tz başla $(date -u +%H:%M:%S) yük $(cat /proc/loadavg)"
+      TZ=$tz HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=$S/d4a7/kanit-tam bash $S/yuk-kilit.sh timeout -k 5 1200 node $R/tools/kanit.mjs kos d4a7d-kirmizi-yeniden-$TZA -- node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/banka-210-post-statik.test.mjs test/devir-d4a4-kilit-istisna.test.mjs test/devir-d4a7-bekleyen-sinifi.test.mjs > $S/d4a7/cikti/kirmizi-yeniden-$TZA.txt 2>&1
+      echo "=== kirmizi-yeniden $tz çıkış $? bitiş $(date -u +%H:%M:%S)"
+    done
+    continue
+  fi
+  mapfile -t F < $S/d4a7/cikti/tam-parca-$k.txt
+  echo "=== parça $k (${#F[@]} dosya) başla $(date -u +%H:%M:%S) yük $(cat /proc/loadavg)"
+  TZ=UTC HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=$S/d4a7/kanit-tam bash $S/yuk-kilit.sh timeout -k 5 3000 node $R/tools/kanit.mjs kos d4a7d-tam-p$k -- node --disable-warning=ExperimentalWarning --test --test-concurrency=1 "${F[@]}" > $S/d4a7/cikti/tam-$k.txt 2>&1
+  echo "=== parça $k çıkış $? bitiş $(date -u +%H:%M:%S)"
+done

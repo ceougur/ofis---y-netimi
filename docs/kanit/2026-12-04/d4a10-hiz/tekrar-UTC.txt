@@ -1,0 +1,18 @@
+kilit alındı 09:48:39 · yük 1.08 1.89 3.19 · bellek boş 6 GB
+=== eski · 09:49:39 · yük 0.43 1.56 2.99 · GEÇERLİ
+cariTahsilat medyan 1435 ms · en az 1154 · en çok 1705
+cariMizani medyan 1489 ms · en az 1241 · en çok 1900
+taksitTahsilat medyan 171 ms · en az 132 · en çok 181
+vadeTakip medyan 574 ms · en az 528 · en çok 591
+cariListesi medyan 707 ms · en az 638 · en çok 854
+cariEkstre medyan 149 ms · en az 143 · en çok 157
+yük 0.69 1.53 2.94 → 1.16 1.53 2.87
+=== yeni · 09:50:47 · yük 1.16 1.53 2.87 · GEÇERLİ
+cariTahsilat medyan 1360 ms · en az 1199 · en çok 1556
+cariMizani medyan 1315 ms · en az 1181 · en çok 1719
+taksitTahsilat medyan 163 ms · en az 151 · en çok 189
+vadeTakip medyan 634 ms · en az 516 · en çok 644
+cariListesi medyan 670 ms · en az 588 · en çok 737
+cariEkstre medyan 164 ms · en az 151 · en çok 211
+yük 1.11 1.50 2.83 → 1.05 1.42 2.75
+=== bitti 09:51:52 · 1.05 1.42 2.75 1/167 3768
