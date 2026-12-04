@@ -1,0 +1,30 @@
+surucu UTC: fark.json eski 171 yeni 171 · yalnız eskide [] · yalnız yenide [] · bayt farkı olan 3 ['rastgele-7.fark.json', 's23-devir-pos-valor-kg6.fark.json', 's72-s21-pos-valor-resmi-tatil.fark.json']
+surucu Europe-Istanbul: fark.json eski 171 yeni 171 · yalnız eskide [] · yalnız yenide [] · bayt farkı olan 3 ['rastgele-7.fark.json', 's23-devir-pos-valor-kg6.fark.json', 's72-s21-pos-valor-resmi-tatil.fark.json']
+ozet.json (program yolu ve süre alanları hariç): farklı üst anahtar ['bekleyen', 'bekleyenOlay', 'durdurur', 'etiketSay', 'olculemedi', 'redFark', 'say', 'sonuclar']
+ozet.say eski {'AYNI': 18424, 'U': 454, 'P': 24, 'K': 90, 'R': 24, 'SINIFLANMADI': 4, 'OLCULEMEDI': 412, 'SUSMA': 22} · yeni {'AYNI': 18764, 'U': 466, 'P': 24, 'K': 90, 'R': 24, 'SINIFLANMADI': 8, 'OLCULEMEDI': 422, 'SUSMA': 22}
+konsol cari UTC: satır eski 665 yeni 670 · farklı satır 7
+    [663] eski: 
+    [663] yeni: npm notice
+    [664] eski: [kanit] d4a7-kahin-cari-KOD-UTC: GEÇTİ · çıkış 0 · 29333/29333 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit X +N izlenmeyen · linux X x64 · Node v22.23.4
+    [664] yeni: npm notice New major version of npm available! 10.9.9 -> 12.2.3
+konsol cari Europe-Istanbul: satır eski 665 yeni 665 · farklı satır 0
+konsol defter UTC: satır eski 32 yeni 32 · farklı satır 0
+konsol defter Europe-Istanbul: satır eski 32 yeni 32 · farklı satır 0
+konsol surucu UTC: satır eski 936 yeni 949 · farklı satır 320
+    [0] eski: rastgele-1 [TZ=UTC]: 1186 olay · yapıldı 1129 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok Xms
+    [0] yeni: rastgele-1 [TZ=Europe/Istanbul]: 1186 olay · yapıldı 1129 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok Xms
+    [1] eski:     rastgele-1 [UTC] öz denetim TAMAM · AYNI 376 · U 4 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 34 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0
+    [1] yeni:     rastgele-1 [Europe/Istanbul] öz denetim TAMAM · AYNI 376 · U 4 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 34 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · 
+    [2] eski: rastgele-1 [TZ=Europe/Istanbul]: 1186 olay · yapıldı 1129 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok Xms
+    [2] yeni: rastgele-1 [TZ=UTC]: 1186 olay · yapıldı 1129 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok Xms
+    [3] eski:     rastgele-1 [Europe/Istanbul] öz denetim TAMAM · AYNI 376 · U 4 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 34 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · 
+    [3] yeni:     rastgele-1 [UTC] öz denetim TAMAM · AYNI 376 · U 4 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 34 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 0
+    [12] eski: rastgele-7 [TZ=UTC]: 1047 olay · yapıldı 987 · red 0 · api_yok 0 · uygulanmadı 1 · sürücü hatası 0 · olay döngüsü en çok Xms
+    [12] yeni: rastgele-7 [TZ=Europe/Istanbul]: 1068 olay · yapıldı 1056 · red 1 · api_yok 0 · uygulanmadı 1 · sürücü hatası 0 · olay döngüsü en çok Xms
+    [13] eski:     rastgele-7 [UTC] öz denetim TAMAM · AYNI 320 · U 4 · P 3 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 50 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 2
+    [13] yeni:     rastgele-7 [Europe/Istanbul] öz denetim TAMAM · AYNI 488 · U 10 · P 3 · K 0 · R 0 · SINIFLANMADI 2 · ÖLÇÜLEMEDİ 55 · SUSMA 0 (adım 0, ara 0) · red farkı 1 ·
+    [14] eski: rastgele-7 [TZ=Europe/Istanbul]: 1047 olay · yapıldı 987 · red 0 · api_yok 0 · uygulanmadı 1 · sürücü hatası 0 · olay döngüsü en çok Xms
+    [14] yeni: s01-satis-tahsilat-nakit [TZ=UTC]: 9 olay · yapıldı 6 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok Xms
+    [15] eski:     rastgele-7 [Europe/Istanbul] öz denetim TAMAM · AYNI 320 · U 4 · P 3 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 50 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · 
+    [15] yeni:     s01-satis-tahsilat-nakit [UTC] öz denetim TAMAM · AYNI 12 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 0 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · 
+konsol surucu Europe-Istanbul: eski YOK (sürücü iki TZ'yi tek koşuda yazar — UTC dosyasında)
