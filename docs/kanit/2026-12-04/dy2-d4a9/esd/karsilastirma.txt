@@ -1,0 +1,74 @@
+== UTC
+  devirsiz cariEkstre: sin durum 200 özet b7d4f5a906b556da satır 97 · cal durum 200 özet b7d4f5a906b556da satır 97 · AYNI
+  devirsiz cariMizani: sin durum 200 özet 585ba9911cb78056 satır 1484 · cal durum 200 özet 585ba9911cb78056 satır 1484 · AYNI
+  devirsiz hesapMizani: sin durum 200 özet 90f4eef994bbba8e satır 34 · cal durum 200 özet 90f4eef994bbba8e satır 34 · AYNI
+  devirsiz mutabakat: sin durum 200 özet 05b85993a5fdcb75 satır None · cal durum 200 özet 05b85993a5fdcb75 satır None · AYNI
+  devirsiz yevmiyeAralik: sin durum 200 özet e0e14bd566730cc4 satır 0 · cal durum 200 özet e0e14bd566730cc4 satır 0 · AYNI
+  dongu: FARKLI · sin {"devirsiz-hesapMizani": 3215, "devirsiz-yevmiyeAralik": 1965, "devirsiz-cariMizani": 0, "devirsiz-cariEkstre": 219, "devirsiz-mutabakat": 17264, "onIzleme1": 142, "onIzleme2": 179, "kuruKosu": 372, " · cal {"devirsiz-hesapMizani": 3213, "devirsiz-yevmiyeAralik": 2265, "devirsiz-cariMizani": 0, "devirsiz-cariEkstre": 171, "devirsiz-mutabakat": 17683, "onIzleme1": 180, "onIzleme2": 151, "kuruKosu": 383, "
+  drafts: AYNI · sin 424
+  dryKirmizi: FARKLI · sin [] · cal [{"kod": "devirli-devirsiz-bekleyen", "ad": "Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı)", "dosya": "yeni-yil", "kabul": false, "ok": false, "ayrinti": {"farklar": [{"anahtar": "33
+  dryMs: FARKLI · sin 54061 · cal 48178
+  dryNedenler: AYNI · sin null
+  dryState: AYNI · sin "done"
+  failed: AYNI · sin 0
+  kdvCumlesi: FARKLI · sin [{"neOlduUzunluk": 348, "neYapmali": ["Devirden önce Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile mahsubu yapılmamış 49 ayı, ilki Ekim 2022 ve sonuncusu Ekim 2026 olmak üzere en eskiden başlayar · cal []
+  load: FARKLI · sin "4.14 3.68 3.81" · cal "4.76 4.83 4.33"
+  loadEnd: FARKLI · sin "5.35 4.91 4.34" · cal "3.05 4.20 4.30"
+  mahsup: AYNI · sin [{"month": "2021-01", "status": 409, "ileti": "{\"ok\":false,\"error\":\"Ocak 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\",\"code\":\"vat-offset-blocked\",\"b
+  onIzleme1Durdurur: FARKLI · sin [{"kod": "kdv-mahsup-yapilmamis", "baslik": "KDV Mahsubu Yapılmamış Aylar Var", "neOldu": "Ekim 2022 KDV mahsubu yapılmamış (Hesaplanan KDV 26.961,74 TL, İndirilecek KDV 178.216,22 TL); Kasım 2022 KDV · cal []
+  onIzleme1Load: FARKLI · sin "4.40 3.77 3.84" · cal "4.76 4.82 4.35"
+  onIzleme1Ms: FARKLI · sin 17627 · cal 19538
+  onIzleme1State: AYNI · sin "done"
+  onIzleme1Uyarir: AYNI · sin [{"kod": "aralik-mahsubu", "neOldu": "Aralık 2026 KDV Mahsup Fişi yapılmamış."}, {"kod": "yeniden-baslatma", "neOldu": "İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir."}, {"kod":
+  onIzleme2Durdurur: AYNI · sin []
+  onIzleme2Load: FARKLI · sin "5.63 4.54 4.12" · cal "4.44 4.85 4.49"
+  onIzleme2Ms: FARKLI · sin 18522 · cal 16296
+  onIzleme2State: AYNI · sin "done"
+  onIzleme2Uyarir: AYNI · sin [{"kod": "yeniden-baslatma", "neOldu": "İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir."}, {"kod": "erken-devir", "neOldu": "Son işlem tarihinin üzerinden 10 gün geçti."}]
+  onIzleme3Durdurur: AYNI · sin []
+  onIzleme3Load: FARKLI · sin "5.83 4.82 4.25" · cal "3.46 4.51 4.40"
+  onIzleme3Ms: FARKLI · sin 19125 · cal 15838
+  onIzleme3State: AYNI · sin "done"
+  onIzleme3Uyarir: AYNI · sin [{"kod": "yeniden-baslatma", "neOldu": "İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir."}, {"kod": "erken-devir", "neOldu": "Son işlem tarihinin üzerinden 10 gün geçti."}]
+  takasMs: FARKLI · sin 56911 · cal 46689
+  takasNedenler: FARKLI · sin null · cal [{"kod": "degismez", "seviye": "durdurur", "baslik": "Devir Denetimi Tutmadı", "neOldu": "Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı)
+  takasState: FARKLI · sin "done" · cal "stopped"
+  yeniYilMutabakat: FARKLI · sin {"toplam": 92, "yesil": 92, "kirmizi": []} · cal null
+  yeniYilMutabakatMs: FARKLI · sin 3261 · cal null
+== Europe-Istanbul
+  devirsiz cariEkstre: sin durum 200 özet b7d4f5a906b556da satır 97 · cal durum 200 özet b7d4f5a906b556da satır 97 · AYNI
+  devirsiz cariMizani: sin durum 200 özet 585ba9911cb78056 satır 1484 · cal durum 200 özet 585ba9911cb78056 satır 1484 · AYNI
+  devirsiz hesapMizani: sin durum 200 özet 90f4eef994bbba8e satır 34 · cal durum 200 özet 90f4eef994bbba8e satır 34 · AYNI
+  devirsiz mutabakat: sin durum 200 özet 05b85993a5fdcb75 satır None · cal durum 200 özet 05b85993a5fdcb75 satır None · AYNI
+  devirsiz yevmiyeAralik: sin durum 200 özet e0e14bd566730cc4 satır 0 · cal durum 200 özet e0e14bd566730cc4 satır 0 · AYNI
+  dongu: FARKLI · sin {"devirsiz-hesapMizani": 3506, "devirsiz-yevmiyeAralik": 0, "devirsiz-cariMizani": 0, "devirsiz-cariEkstre": 156, "devirsiz-mutabakat": 0, "onIzleme1": 162, "onIzleme2": 207, "kuruKosu": 363, "onIzlem · cal {"devirsiz-hesapMizani": 2768, "devirsiz-yevmiyeAralik": 0, "devirsiz-cariMizani": 0, "devirsiz-cariEkstre": 142, "devirsiz-mutabakat": 0, "onIzleme1": 145, "onIzleme2": 440, "kuruKosu": 299, "onIzlem
+  drafts: AYNI · sin 424
+  dryKirmizi: FARKLI · sin [] · cal [{"kod": "devirli-devirsiz-bekleyen", "ad": "Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı)", "dosya": "yeni-yil", "kabul": false, "ok": false, "ayrinti": {"farklar": [{"anahtar": "33
+  dryMs: FARKLI · sin 57871 · cal 51523
+  dryNedenler: AYNI · sin null
+  dryState: AYNI · sin "done"
+  failed: AYNI · sin 0
+  kdvCumlesi: FARKLI · sin [{"neOlduUzunluk": 348, "neYapmali": ["Devirden önce Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile mahsubu yapılmamış 49 ayı, ilki Ekim 2022 ve sonuncusu Ekim 2026 olmak üzere en eskiden başlayar · cal []
+  load: FARKLI · sin "4.53 3.66 3.84" · cal "2.81 4.01 4.23"
+  loadEnd: FARKLI · sin "3.67 3.83 3.83" · cal "5.22 3.64 3.84"
+  mahsup: AYNI · sin [{"month": "2021-01", "status": 409, "ileti": "{\"ok\":false,\"error\":\"Ocak 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\",\"code\":\"vat-offset-blocked\",\"b
+  onIzleme1Durdurur: FARKLI · sin [{"kod": "kdv-mahsup-yapilmamis", "baslik": "KDV Mahsubu Yapılmamış Aylar Var", "neOldu": "Ekim 2022 KDV mahsubu yapılmamış (Hesaplanan KDV 26.961,74 TL, İndirilecek KDV 178.216,22 TL); Kasım 2022 KDV · cal []
+  onIzleme1Load: FARKLI · sin "4.04 3.62 3.82" · cal "2.97 3.95 4.20"
+  onIzleme1Ms: FARKLI · sin 16815 · cal 15782
+  onIzleme1State: AYNI · sin "done"
+  onIzleme1Uyarir: AYNI · sin [{"kod": "aralik-mahsubu", "neOldu": "Aralık 2026 KDV Mahsup Fişi yapılmamış."}, {"kod": "yeniden-baslatma", "neOldu": "İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir."}, {"kod":
+  onIzleme2Durdurur: AYNI · sin []
+  onIzleme2Load: FARKLI · sin "3.40 3.57 3.75" · cal "2.36 2.99 3.73"
+  onIzleme2Ms: FARKLI · sin 20311 · cal 18770
+  onIzleme2State: AYNI · sin "done"
+  onIzleme2Uyarir: AYNI · sin [{"kod": "yeniden-baslatma", "neOldu": "İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir."}, {"kod": "erken-devir", "neOldu": "Son işlem tarihinin üzerinden 10 gün geçti."}]
+  onIzleme3Durdurur: AYNI · sin []
+  onIzleme3Load: FARKLI · sin "4.85 3.98 3.88" · cal "3.44 3.08 3.70"
+  onIzleme3Ms: FARKLI · sin 19997 · cal 19779
+  onIzleme3State: AYNI · sin "done"
+  onIzleme3Uyarir: AYNI · sin [{"kod": "yeniden-baslatma", "neOldu": "İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir."}, {"kod": "erken-devir", "neOldu": "Son işlem tarihinin üzerinden 10 gün geçti."}]
+  takasMs: FARKLI · sin 56728 · cal 52447
+  takasNedenler: FARKLI · sin null · cal [{"kod": "degismez", "seviye": "durdurur", "baslik": "Devir Denetimi Tutmadı", "neOldu": "Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı)
+  takasState: FARKLI · sin "done" · cal "stopped"
+  yeniYilMutabakat: FARKLI · sin {"toplam": 92, "yesil": 92, "kirmizi": []} · cal null
+  yeniYilMutabakatMs: FARKLI · sin 2913 · cal null

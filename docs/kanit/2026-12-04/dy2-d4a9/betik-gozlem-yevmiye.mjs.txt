@@ -1,0 +1,68 @@
+// DY2 — iş 8 gözlem (ürün kodu OKUNMADAN, yalnız API yanıtları): 100 bin veride Aralık 2026 Yevmiye isteği neden 0 satır? Aynı veride Aralık hareketi var mı?
+// Kullanım: OLCUM_PAROLA=<geçici> node gozlem-yevmiye.mjs <kod kökü> <veri kopyası>   (veri kopyası /dev/shm'de; temiz-100k'ya dokunulmaz)
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { DatabaseSync } from "node:sqlite";
+process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+const [root, dir] = process.argv.slice(2);
+const PASS = process.env.OLCUM_PAROLA;
+{
+  const { hashPassword } = await import(pathToFileURL(path.join(root, "server", "lib", "passwords.mjs")).href);
+  const db = new DatabaseSync(path.join(dir, "data", "destekofis.sqlite"));
+  db.prepare("UPDATE users SET password_hash = ? WHERE username = 'admin'").run(hashPassword(PASS));
+  db.close();
+}
+const { createApp } = await import(pathToFileURL(path.join(root, "server", "app.mjs")).href);
+const { createClient } = await import(pathToFileURL(path.join(root, "test", "helpers.mjs")).href);
+const app = createApp({
+  dataDir: path.join(dir, "data"), backupDir: path.join(dir, "backups"), logLevel: "silent", scheduleBackups: false,
+  env: { HUKUK_ADMIN_PASSWORD: PASS, HUKUK_DATASET_AUTOSYNC: "0" }, license: { enforce: false, machineId: "0123456789abcdef0123456789abcdef" },
+  startLicenseTimers: false, integrityScan: false, analysisWorker: false, now: "2027-01-10T12:00:00+03:00", moneyStrict: false,
+});
+const { port } = await app.listen(0, "127.0.0.1");
+const client = createClient(`http://127.0.0.1:${port}`);
+if ((await client.login("admin", PASS)).status !== 200) throw new Error("giriş");
+const body = res => (res.data && typeof res.data === "object" && res.data.ok === true ? res.data.data : res.data);
+const shape = (x, d = 0) => (Array.isArray(x) ? `[${x.length}]` : x && typeof x === "object" && d < 2 ? `{${Object.keys(x).map(k => `${k}:${shape(x[k], d + 1)}`).join(", ")}}` : typeof x);
+for (const [ad, url] of [
+  ["yevmiye 2026-12", "/api/workspace/report-center/yevmiye?from=2026-12-01&to=2026-12-31"],
+  ["yevmiye 2026-11", "/api/workspace/report-center/yevmiye?from=2026-11-01&to=2026-11-30"],
+  ["yevmiye 2026-01..12", "/api/workspace/report-center/yevmiye?from=2026-01-01&to=2026-12-31"],
+  ["yevmiye 2025-12", "/api/workspace/report-center/yevmiye?from=2025-12-01&to=2025-12-31"],
+]) {
+  const res = await client.get(url);
+  const d = body(res);
+  console.log(`${ad}: durum ${res.status} · biçim ${shape(d).slice(0, 600)}`);
+}
+for (const [ad, url] of [["Hesap Planı Mizanı 2026-12", "/api/workspace/ledger?from=2026-12-01&to=2026-12-31"], ["Hesap Planı Mizanı 2026-11", "/api/workspace/ledger?from=2026-11-01&to=2026-11-30"]]) {
+  const res = await client.get(url);
+  const d = body(res);
+  const acc = d?.trial?.accounts || [];
+  const num = v => Number(v) || 0;
+  const keys = acc[0] ? Object.keys(acc[0]).join(",") : "-";
+  const sum = k => Math.round(acc.reduce((a, r) => a + num(r[k]) * 100, 0)) / 100;
+  console.log(`${ad}: durum ${res.status} · hesap ${acc.length} · alanlar ${keys} · toplam debit ${sum("debit")} credit ${sum("credit")} periodDebit ${sum("periodDebit")} periodCredit ${sum("periodCredit")}`);
+}
+// Ek (DY2): veride hareketli son ay Ekim 2026 — Yevmiye özeti (olc9.mjs'in strip + sha256 ilk 16 yöntemi), iki kodda karşılaştırılmak için
+{
+  const { createHash } = await import("node:crypto");
+  const strip = value => (Array.isArray(value) ? value.map(strip) : value && typeof value === "object" ? Object.fromEntries(Object.entries(value).filter(([key]) => !/(^at$|At$|Ms$|^ms$|duration|elapsed|checkedAt|generatedAt|took)/i.test(key)).map(([k, v]) => [k, strip(v)])) : value);
+  const sha = value => createHash("sha256").update(JSON.stringify(strip(value))).digest("hex").slice(0, 16);
+  for (const [ad, url] of [["yevmiye 2026-10", "/api/workspace/report-center/yevmiye?from=2026-10-01&to=2026-10-31"], ["yevmiye 2026-10-01..08", "/api/workspace/report-center/yevmiye?from=2026-10-01&to=2026-10-08"], ["Hesap Planı Mizanı 2026-10", "/api/workspace/ledger?from=2026-10-01&to=2026-10-31"]]) {
+    const res = await client.get(url);
+    const d = body(res);
+    console.log(`ÖZET ${ad}: durum ${res.status} · satır ${Array.isArray(d?.rows) ? d.rows.length : d?.trial?.accounts?.length} · total ${d?.total ?? "-"} · özet ${sha(d)}`);
+  }
+}
+// Ham veri tabanında Aralık 2026 tarihli kayıt sayıları (yalnız sayım; hangi tablo hangi okumaya girer yorumu YAPILMAZ)
+const db = new DatabaseSync(path.join(dir, "data", "destekofis.sqlite"), { readOnly: true });
+for (const t of ["invoices:issue_date", "fin_events:date", "plan_entries:date", "vouchers:date", "account_moves:date"]) {
+  const [tab, col] = t.split(":");
+  try {
+    const r = db.prepare(`SELECT COUNT(*) AS n, MIN(${col}) AS mn, MAX(${col}) AS mx, SUM(CASE WHEN substr(${col},1,7)='2026-12' THEN 1 ELSE 0 END) AS aralik FROM ${tab}`).get();
+    console.log(`tablo ${tab}.${col}: toplam ${r.n} · en eski ${r.mn} · en yeni ${r.mx} · 2026-12 satırı ${r.aralik}`);
+  } catch (e) { console.log(`tablo ${tab}.${col}: okunamadı (${e.message})`); }
+}
+db.close();
+await app.close?.();
+process.exit(0);

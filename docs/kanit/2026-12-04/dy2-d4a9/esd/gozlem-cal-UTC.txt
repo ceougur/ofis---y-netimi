@@ -1,0 +1,14 @@
+yevmiye 2026-12: durum 200 · biçim {id:string, group:string, title:string, subtitle:string, headers:[6], types:[6], rows:[0], total:number, footer:object, footers:[0], summary:[2], tabs:object, query:{from:string, to:string}}
+yevmiye 2026-11: durum 200 · biçim {id:string, group:string, title:string, subtitle:string, headers:[6], types:[6], rows:[0], total:number, footer:object, footers:[0], summary:[2], tabs:object, query:{from:string, to:string}}
+yevmiye 2026-01..12: durum 200 · biçim {id:string, group:string, title:string, subtitle:string, headers:[6], types:[6], rows:[200], total:number, footer:[6], footers:[1], summary:[2], tabs:object, query:{from:string, to:string}}
+yevmiye 2025-12: durum 200 · biçim {id:string, group:string, title:string, subtitle:string, headers:[6], types:[6], rows:[200], total:number, footer:[6], footers:[1], summary:[2], tabs:object, query:{from:string, to:string}}
+Hesap Planı Mizanı 2026-12: durum 200 · hesap 34 · alanlar code,name,opening,debit,credit,balance · toplam debit 0 credit 0 periodDebit 0 periodCredit 0
+Hesap Planı Mizanı 2026-11: durum 200 · hesap 34 · alanlar code,name,opening,debit,credit,balance · toplam debit 0 credit 0 periodDebit 0 periodCredit 0
+ÖZET yevmiye 2026-10: durum 200 · satır 200 · total 7121 · özet 8e9ecbdeb5bf17f8
+ÖZET yevmiye 2026-10-01..08: durum 200 · satır 200 · total 7121 · özet e6b64d89491526a8
+ÖZET Hesap Planı Mizanı 2026-10: durum 200 · satır 34 · total - · özet f9861fb5526b194e
+tablo invoices.issue_date: toplam 34026 · en eski 2022-10-14 · en yeni 2026-10-08 · 2026-12 satırı 0
+tablo fin_events.date: toplam 1091 · en eski 2025-10-08 · en yeni 2026-10-08 · 2026-12 satırı 0
+tablo plan_entries.date: toplam 8162 · en eski 2022-10-16 · en yeni 2026-10-06 · 2026-12 satırı 0
+tablo vouchers.date: okunamadı (no such table: vouchers)
+tablo account_moves.date: okunamadı (no such table: account_moves)

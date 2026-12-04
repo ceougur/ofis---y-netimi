@@ -1,0 +1,547 @@
+{
+ "load": "2.81 4.01 4.23",
+ "drafts": 424,
+ "failed": 0,
+ "dongu": {
+  "devirsiz-hesapMizani": 2768,
+  "devirsiz-yevmiyeAralik": 0,
+  "devirsiz-cariMizani": 0,
+  "devirsiz-cariEkstre": 142,
+  "devirsiz-mutabakat": 0,
+  "onIzleme1": 145,
+  "onIzleme2": 440,
+  "kuruKosu": 299,
+  "onIzleme3": 194,
+  "takas": 420
+ },
+ "devirsiz": {
+  "hesapMizani": {
+   "status": 200,
+   "ms": 2768,
+   "ozet": "90f4eef994bbba8e",
+   "satir": 34
+  },
+  "yevmiyeAralik": {
+   "status": 200,
+   "ms": 1759,
+   "ozet": "e0e14bd566730cc4",
+   "satir": 0
+  },
+  "cariMizani": {
+   "status": 200,
+   "ms": 1545,
+   "ozet": "585ba9911cb78056",
+   "satir": 1484
+  },
+  "cariEkstre": {
+   "status": 200,
+   "ms": 143,
+   "ozet": "b7d4f5a906b556da",
+   "satir": 97
+  },
+  "mutabakat": {
+   "status": 200,
+   "ms": 20228,
+   "ozet": "05b85993a5fdcb75",
+   "satir": null
+  }
+ },
+ "onIzleme1Load": "2.97 3.95 4.20",
+ "onIzleme1Ms": 15782,
+ "onIzleme1State": "done",
+ "onIzleme1Durdurur": [],
+ "onIzleme1Uyarir": [
+  {
+   "kod": "aralik-mahsubu",
+   "neOldu": "Aralık 2026 KDV Mahsup Fişi yapılmamış."
+  },
+  {
+   "kod": "yeniden-baslatma",
+   "neOldu": "İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir."
+  },
+  {
+   "kod": "erken-devir",
+   "neOldu": "Son işlem tarihinin üzerinden 10 gün geçti."
+  }
+ ],
+ "kdvCumlesi": [],
+ "mahsup": [
+  {
+   "month": "2021-01",
+   "status": 409,
+   "ileti": "{\"ok\":false,\"error\":\"Ocak 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\",\"code\":\"vat-offset-blocked\",\"blocks\":[\"Ocak 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\"]}"
+  },
+  {
+   "month": "2021-02",
+   "status": 409,
+   "ileti": "{\"ok\":false,\"error\":\"Şubat 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\",\"code\":\"vat-offset-blocked\",\"blocks\":[\"Şubat 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\"]}"
+  },
+  {
+   "month": "2021-03",
+   "status": 409,
+   "ileti": "{\"ok\":false,\"error\":\"Mart 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\",\"code\":\"vat-offset-blocked\",\"blocks\":[\"Mart 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\"]}"
+  },
+  {
+   "month": "2021-04",
+   "status": 409,
+   "ileti": "{\"ok\":false,\"error\":\"Nisan 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\",\"code\":\"vat-offset-blocked\",\"blocks\":[\"Nisan 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\"]}"
+  },
+  {
+   "month": "2021-05",
+   "status": 409,
+   "ileti": "{\"ok\":false,\"error\":\"Mayıs 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\",\"code\":\"vat-offset-blocked\",\"blocks\":[\"Mayıs 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\"]}"
+  },
+  {
+   "month": "2021-06",
+   "status": 409,
+   "ileti": "{\"ok\":false,\"error\":\"Haziran 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\",\"code\":\"vat-offset-blocked\",\"blocks\":[\"Haziran 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\"]}"
+  },
+  {
+   "month": "2021-07",
+   "status": 409,
+   "ileti": "{\"ok\":false,\"error\":\"Temmuz 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\",\"code\":\"vat-offset-blocked\",\"blocks\":[\"Temmuz 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\"]}"
+  },
+  {
+   "month": "2021-08",
+   "status": 409,
+   "ileti": "{\"ok\":false,\"error\":\"Ağustos 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\",\"code\":\"vat-offset-blocked\",\"blocks\":[\"Ağustos 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\"]}"
+  },
+  {
+   "month": "2021-09",
+   "status": 409,
+   "ileti": "{\"ok\":false,\"error\":\"Eylül 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\",\"code\":\"vat-offset-blocked\",\"blocks\":[\"Eylül 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\"]}"
+  },
+  {
+   "month": "2021-10",
+   "status": 409,
+   "ileti": "{\"ok\":false,\"error\":\"Ekim 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\",\"code\":\"vat-offset-blocked\",\"blocks\":[\"Ekim 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\"]}"
+  },
+  {
+   "month": "2021-11",
+   "status": 409,
+   "ileti": "{\"ok\":false,\"error\":\"Kasım 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\",\"code\":\"vat-offset-blocked\",\"blocks\":[\"Kasım 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\"]}"
+  },
+  {
+   "month": "2021-12",
+   "status": 409,
+   "ileti": "{\"ok\":false,\"error\":\"Aralık 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\",\"code\":\"vat-offset-blocked\",\"blocks\":[\"Aralık 2021 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\"]}"
+  },
+  {
+   "month": "2022-01",
+   "status": 409,
+   "ileti": "{\"ok\":false,\"error\":\"Ocak 2022 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\",\"code\":\"vat-offset-blocked\",\"blocks\":[\"Ocak 2022 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\"]}"
+  },
+  {
+   "month": "2022-02",
+   "status": 409,
+   "ileti": "{\"ok\":false,\"error\":\"Şubat 2022 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\",\"code\":\"vat-offset-blocked\",\"blocks\":[\"Şubat 2022 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\"]}"
+  },
+  {
+   "month": "2022-03",
+   "status": 409,
+   "ileti": "{\"ok\":false,\"error\":\"Mart 2022 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\",\"code\":\"vat-offset-blocked\",\"blocks\":[\"Mart 2022 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\"]}"
+  },
+  {
+   "month": "2022-04",
+   "status": 409,
+   "ileti": "{\"ok\":false,\"error\":\"Nisan 2022 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\",\"code\":\"vat-offset-blocked\",\"blocks\":[\"Nisan 2022 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\"]}"
+  },
+  {
+   "month": "2022-05",
+   "status": 409,
+   "ileti": "{\"ok\":false,\"error\":\"Mayıs 2022 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\",\"code\":\"vat-offset-blocked\",\"blocks\":[\"Mayıs 2022 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\"]}"
+  },
+  {
+   "month": "2022-06",
+   "status": 409,
+   "ileti": "{\"ok\":false,\"error\":\"Haziran 2022 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\",\"code\":\"vat-offset-blocked\",\"blocks\":[\"Haziran 2022 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\"]}"
+  },
+  {
+   "month": "2022-07",
+   "status": 409,
+   "ileti": "{\"ok\":false,\"error\":\"Temmuz 2022 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\",\"code\":\"vat-offset-blocked\",\"blocks\":[\"Temmuz 2022 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\"]}"
+  },
+  {
+   "month": "2022-08",
+   "status": 409,
+   "ileti": "{\"ok\":false,\"error\":\"Ağustos 2022 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\",\"code\":\"vat-offset-blocked\",\"blocks\":[\"Ağustos 2022 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\"]}"
+  },
+  {
+   "month": "2022-09",
+   "status": 409,
+   "ileti": "{\"ok\":false,\"error\":\"Eylül 2022 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\",\"code\":\"vat-offset-blocked\",\"blocks\":[\"Eylül 2022 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.\"]}"
+  },
+  {
+   "month": "2022-10",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2022-11",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2022-12",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2023-01",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2023-02",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2023-03",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2023-04",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2023-05",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2023-06",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2023-07",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2023-08",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2023-09",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2023-10",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2023-11",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2023-12",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2024-01",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2024-02",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2024-03",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2024-04",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2024-05",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2024-06",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2024-07",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2024-08",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2024-09",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2024-10",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2024-11",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2024-12",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2025-01",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2025-02",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2025-03",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2025-04",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2025-05",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2025-06",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2025-07",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2025-08",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2025-09",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2025-10",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2025-11",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2025-12",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2026-01",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2026-02",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2026-03",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2026-04",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2026-05",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2026-06",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2026-07",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2026-08",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2026-09",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2026-10",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2026-11",
+   "status": 200,
+   "ileti": ""
+  },
+  {
+   "month": "2026-12",
+   "status": 200,
+   "ileti": ""
+  }
+ ],
+ "onIzleme2Load": "2.36 2.99 3.73",
+ "onIzleme2Ms": 18770,
+ "onIzleme2State": "done",
+ "onIzleme2Durdurur": [],
+ "onIzleme2Uyarir": [
+  {
+   "kod": "yeniden-baslatma",
+   "neOldu": "İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir."
+  },
+  {
+   "kod": "erken-devir",
+   "neOldu": "Son işlem tarihinin üzerinden 10 gün geçti."
+  }
+ ],
+ "dryMs": 51523,
+ "dryState": "done",
+ "dryKirmizi": [
+  {
+   "kod": "devirli-devirsiz-bekleyen",
+   "ad": "Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı)",
+   "dosya": "yeni-yil",
+   "kabul": false,
+   "ok": false,
+   "ayrinti": {
+    "farklar": [
+     {
+      "anahtar": "336|336.90|",
+      "hesap": "336",
+      "beklenenMinor": -3867559036,
+      "bulunanMinor": 0,
+      "farkMinor": 3867559036
+     },
+     {
+      "anahtar": "519||",
+      "hesap": "519",
+      "beklenenMinor": -3831547116,
+      "bulunanMinor": -7699106152,
+      "farkMinor": -3867559036
+     }
+    ],
+    "adet": 2
+   }
+  },
+  {
+   "kod": "mutabakat-yeni-yil",
+   "ad": "Mutabakat Testi (Yeni Yıl)",
+   "dosya": "yeni-yil",
+   "kabul": false,
+   "ok": false,
+   "ayrinti": {
+    "kirmizi": [
+     {
+      "kod": "stock:opening",
+      "ad": "Açılış Stoku ↔ Ana Defter (B 153 / A 519)",
+      "adet": 903,
+      "ornek": [
+       "stock-open:devir-2026-stok-stock-26ff6061-a748-499a-abec-0c19f9cb724e: defter 153 679934.81 / 519 679934.81 · hareket 679934.83",
+       "stock-open:devir-2026-stok-stock-26ff6061-a748-499a-abec-0c19f9cb724e~1: defter 153 679955.64 / 519 679955.64 · hareket 679955.62",
+       "stock-open:devir-2026-stok-stock-26ff6061-a748-499a-abec-0c19f9cb724e~10: defter 153 679955.64 / 519 679955.64 · hareket 679955.62",
+       "stock-open:devir-2026-stok-stock-26ff6061-a748-499a-abec-0c19f9cb724e~100: defter 153 679934.81 / 519 679934.81 · hareket 679934.83",
+       "stock-open:devir-2026-stok-stock-26ff6061-a748-499a-abec-0c19f9cb724e~101: defter 153 679955.64 / 519 679955.64 · hareket 679955.62"
+      ]
+     },
+     {
+      "kod": "opening:519",
+      "ad": "Açılış Karşılığı (519 Eşleştirilecek Açılış Bakiyeleri = Kasa, cari, banka, stok, taksit ve evrak açılışları + fişler)",
+      "adet": 1,
+      "fark": -7.97,
+      "defter": -76991061.52,
+      "beklenen": -76991053.55
+     }
+    ]
+   }
+  }
+ ],
+ "dryNedenler": null,
+ "onIzleme3Load": "3.44 3.08 3.70",
+ "onIzleme3Ms": 19779,
+ "onIzleme3State": "done",
+ "onIzleme3Durdurur": [],
+ "onIzleme3Uyarir": [
+  {
+   "kod": "yeniden-baslatma",
+   "neOldu": "İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir."
+  },
+  {
+   "kod": "erken-devir",
+   "neOldu": "Son işlem tarihinin üzerinden 10 gün geçti."
+  }
+ ],
+ "takasMs": 52447,
+ "takasState": "stopped",
+ "takasNedenler": [
+  {
+   "kod": "degismez",
+   "seviye": "durdurur",
+   "baslik": "Devir Denetimi Tutmadı",
+   "neOldu": "Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı) ve Mutabakat Testi (Yeni Yıl).",
+   "neden": "Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı.",
+   "neYapmali": [
+    "Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın.",
+    "Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin.",
+    "Sorun sürerse Devir Raporu'nu destek ekibine iletin."
+   ],
+   "nereye": {
+    "ekran": "Yönetim › Sistem › Mutabakat Testi",
+    "hedef": "admin:integrity"
+   },
+   "git": {
+    "ekran": "Yönetim › Sistem › Mutabakat Testi",
+    "hedef": "admin:integrity"
+   },
+   "metin": "Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı) ve Mutabakat Testi (Yeni Yıl). Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı. Yapılacaklar: (1) Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın. (2) Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin. (3) Sorun sürerse Devir Raporu'nu destek ekibine iletin. Gidilecek yer: Yönetim › Sistem › Mutabakat Testi. Verileriniz değişmedi; hazırlanan kopyalar silindi.",
+   "guvence": "Verileriniz değişmedi; hazırlanan kopyalar silindi."
+  }
+ ],
+ "loadEnd": "5.22 3.64 3.84"
+}

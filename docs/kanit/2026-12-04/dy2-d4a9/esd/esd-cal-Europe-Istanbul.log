@@ -1,0 +1,13 @@
+kod /dev/shm/dy2-cal · TZ Europe/Istanbul · yük 3.05 4.20 4.30
+taslak silme: 424 taslak, 0 başarısız (hazırlık)
+devirsiz: {"hesapMizani":{"status":200,"ms":2768,"ozet":"90f4eef994bbba8e","satir":34},"yevmiyeAralik":{"status":200,"ms":1759,"ozet":"e0e14bd566730cc4","satir":0},"cariMizani":{"status":200,"ms":1545,"ozet":"585ba9911cb78056","satir":1484},"cariEkstre":{"status":200,"ms":143,"ozet":"b7d4f5a906b556da","satir":97},"mutabakat":{"status":200,"ms":20228,"ozet":"05b85993a5fdcb75","satir":null}}
+onIzleme1 done 15782 ms · DURDURUR []
+KDV cümlesi: []
+mahsup: 51 ay yazıldı · reddedilen 2021-01:409 2021-02:409 2021-03:409 2021-04:409 2021-05:409 2021-06:409 2021-07:409 2021-08:409 2021-09:409 2021-10:409 2021-11:409 2021-12:409 2022-01:409 2022-02:409 2022-03:409 2022-04:409 2022-05:409 2022-06:409 2022-07:409 2022-08:409 2022-09:409
+onIzleme2 done 18770 ms · DURDURUR []
+kuru koşu done 51523 ms · kırmızı değişmez devirli-devirsiz-bekleyen, mutabakat-yeni-yil
+onIzleme3 done 19779 ms · DURDURUR []
+takas stopped 52447 ms · [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı) ve Mutabakat Testi (Yeni Yıl).","neden":"Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı.","neYapmali":["Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın.","Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin.","Sorun sürerse Devir Raporu'nu destek ekibine iletin."],"nereye":{"ekran":"Yönetim › Sistem › Mutabakat Testi","hedef":"admin:integrity"},"git":{"ekran":"Yönetim › Sistem › Mutabakat Testi","hedef":"admin:integrity"},"metin":"Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı) ve Mutabakat Testi (Yeni Yıl). Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı. Yapılacaklar: (1) Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın. (2) Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin. (3) Sorun sürerse Devir Raporu'nu destek ekibine iletin. Gidilecek yer: Yönetim › Sistem › Mutabakat Testi. Verileriniz değişmedi; hazırlanan kopyalar silindi.","guvence":"Verileriniz değişmedi; hazırlanan kopyalar silindi."}]
+yük (sonda) 5.22 3.64 3.84
+
+[kanit] dy2-esd-cal-Europe-Istanbul: BELİRSİZ (özet satırı tanınmadı) · çıkış 0 · özet yok · commit 0bac24b +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4

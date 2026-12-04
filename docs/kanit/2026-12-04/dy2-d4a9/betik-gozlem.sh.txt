@@ -1,0 +1,14 @@
+#!/bin/bash
+# DY2 — iş 8 gözlem: Yevmiye Aralık 2026 neden 0 satır (yalnız API yanıtı + veri tabanı sayımı; ürün kodu okunmaz). Kullanım: gozlem.sh <TZ>
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+D=$S/dy2
+TZV=$1; TZE=$(echo $TZV | tr '/' '-')
+ET=${2:-sin}; KOD=/dev/shm/dy2-$ET
+OLCUM_PAROLA=$(openssl rand -hex 16) || exit 1
+export OLCUM_PAROLA
+V=/dev/shm/dy2-veri-gozlem-$ET-$TZE
+[ -e "$V" ] && rm -rf "$V"
+mkdir -p "$V/backups" && cp -a $S/ana-kabul/temiz-100k/data "$V/data" || exit 1
+cd $KOD && TZ=$TZV LANG=C.UTF-8 HUKUK_LICENSE_URL=http://127.0.0.1:9 TMPDIR=/dev/shm/dy2-tmp bash $S/yuk-kilit.sh timeout -k 5 900 node --disable-warning=ExperimentalWarning $D/betik/gozlem-yevmiye.mjs $KOD "$V" > $D/esd/gozlem-$ET-$TZE.txt 2>&1
+echo "çıkış $?"
+rm -rf "$V"

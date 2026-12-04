@@ -1,0 +1,36 @@
+# DY2 — iş 8 karşılaştırma: olc9.mjs çıktıları (sınama ağacı 'sin' ↔ çalışma dalı 0bac24b4c 'cal'), iki TZ. Yalnız özet / sayı alanları (ms alanları gösterilmez).
+# Kullanım: python3 -I esd-cmp.py <esd klasörü>
+import json, os, sys
+D = sys.argv[1]
+def oku(et, tz):
+    p = os.path.join(D, f"esd-{et}-{tz}.json")
+    return json.load(open(p)) if os.path.exists(p) else None
+def temiz(x):
+    if isinstance(x, dict):
+        return {k: temiz(v) for k, v in x.items() if not (k == "ms" or k.endswith("Ms") or k.endswith("ms") or k in ("load", "dongu", "yuk"))}
+    if isinstance(x, list):
+        return [temiz(v) for v in x]
+    return x
+for tz in ("UTC", "Europe-Istanbul"):
+    s, c = oku("sin", tz), oku("cal", tz)
+    if not (s and c):
+        print(f"{tz}: eksik (sin {bool(s)}, cal {bool(c)})"); continue
+    print(f"== {tz}")
+    for k in sorted(s.get("devirsiz", {})):
+        a, b = s["devirsiz"][k], c["devirsiz"].get(k, {})
+        print(f"  devirsiz {k}: sin durum {a.get('status')} özet {a.get('ozet')} satır {a.get('satir')} · cal durum {b.get('status')} özet {b.get('ozet')} satır {b.get('satir')} · {'AYNI' if (a.get('ozet'), a.get('satir'), a.get('status')) == (b.get('ozet'), b.get('satir'), b.get('status')) else 'FARKLI'}")
+    for k in ("yeni",):
+        a, b = temiz(s.get(k)), temiz(c.get(k))
+        if isinstance(a, dict) and isinstance(b, dict):
+            for kk in sorted(set(a) | set(b)):
+                va, vb = a.get(kk), b.get(kk)
+                if isinstance(va, dict) and "ozet" in va or isinstance(vb, dict) and "ozet" in (vb or {}):
+                    print(f"  yeni.{kk}: sin özet {va.get('ozet') if va else None} · cal özet {vb.get('ozet') if vb else None} · {'AYNI' if va == vb else 'FARKLI'}")
+                elif kk == "ozet":
+                    print(f"  yeni.ozet (Hesap Planı Mizanı 2027): sin {va} · cal {vb} · {'AYNI' if va == vb else 'FARKLI'}")
+                else:
+                    print(f"  yeni.{kk}: {'AYNI' if va == vb else 'FARKLI'} · sin {json.dumps(va, ensure_ascii=False)[:260]}" + ("" if va == vb else f" · cal {json.dumps(vb, ensure_ascii=False)[:260]}"))
+    ust = sorted(k for k in set(s) | set(c) if k not in ("devirsiz", "yeni"))
+    for k in ust:
+        va, vb = temiz(s.get(k)), temiz(c.get(k))
+        print(f"  {k}: {'AYNI' if va == vb else 'FARKLI'} · sin {json.dumps(va, ensure_ascii=False)[:200]}" + ("" if va == vb else f" · cal {json.dumps(vb, ensure_ascii=False)[:200]}"))

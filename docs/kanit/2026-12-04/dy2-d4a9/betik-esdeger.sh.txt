@@ -1,0 +1,21 @@
+#!/bin/bash
+# DY2 — iş 8 DEVİRSİZ EŞDEĞERLİK (HIZ ÖLÇÜMÜ DEĞİL; yalnız sayıların / özetlerin aynılığı). TUR 9'un betik-olc9.mjs'i AYNEN (İstanbul sürümü = tam hâli) koşulur:
+# kod = /dev/shm/dy2-sin (sınama ağacı) ve /dev/shm/dy2-cal (0bac24b4c); veri = ana-kabul/temiz-100k/data'nın /dev/shm KOPYASI (aslına yazılmaz; her koşuda taze, sonunda TAM yoluyla silinir).
+# Kullanım: esdeger.sh <TZ> <sin|cal> ...
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+D=$S/dy2
+TZV=$1; shift
+TZE=$(echo $TZV | tr '/' '-')
+OLCUM_PAROLA=$(openssl rand -hex 16) || exit 1
+export OLCUM_PAROLA
+mkdir -p $D/esd
+for et in "$@"; do
+  case $et in sin) KOD=/dev/shm/dy2-sin;; cal) KOD=/dev/shm/dy2-cal;; *) exit 2;; esac
+  V=/dev/shm/dy2-veri-$et-$TZE
+  [ -e "$V" ] && rm -rf "$V"
+  mkdir -p "$V/backups" && cp -a $S/ana-kabul/temiz-100k/data "$V/data" || exit 1
+  echo "=== $et $TZV başla $(date -u +%H:%M:%S) yük $(cut -d' ' -f1-3 /proc/loadavg)"
+  bash $D/betik/kos.sh $KOD $TZV dy2-esd-$et-$TZE 1700 node --disable-warning=ExperimentalWarning $D/betik/olc9.mjs $KOD "$V" $D/esd/esd-$et-$TZE.json > $D/esd/esd-$et-$TZE.log 2>&1
+  echo "=== $et $TZV çıkış $? bitiş $(date -u +%H:%M:%S)"
+  rm -rf "$V"
+done

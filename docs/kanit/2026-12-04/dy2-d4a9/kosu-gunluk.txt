@@ -58,3 +58,4 @@
 [11:33:04] basla dy2-esd-sin-Europe-Istanbul TZ=Europe/Istanbul kopya=/dev/shm/dy2-sin yuk=5.22 3.64 3.84 bellek=8G
 [11:35:30] bitti dy2-tam-p2 cikis=0
 [11:35:32] basla dy2-tam-p3 TZ=UTC kopya=/dev/shm/dy2-sin yuk=3.72 3.61 3.80 bellek=6G
+[11:41:34] bitti dy2-esd-sin-Europe-Istanbul cikis=1
