@@ -644,9 +644,10 @@
       host.innerHTML = sonucHtml();
       return;
     }
+    // Gövde ÖNCE çizilir: Başlangıç adımı varsayılan yılı (S.cutoff) gövdede seçer; İleri'nin durumu ondan sonra hesaplanır (yoksa ilk açılışta İleri yanlışlıkla pasif kalır).
+    const govde = { 1: adim1Html, 2: adim2Html, 3: adim3Html, 4: adim4Html, 5: adim5Html }[S.adim]();
     const ctx = { cutoff: S.cutoff, option: S.option, preview: S.preview, dene: S.dene?.state, yazilanKod: S.yazilanKod, kod: companyCode(), yilYokNedeni: "Devredilecek yıl yok: geçen yılın devri yapıldı." };
     const ileri = D5.ileriDurumu(S.adim, ctx);
-    const govde = { 1: adim1Html, 2: adim2Html, 3: adim3Html, 4: adim4Html, 5: adim5Html }[S.adim]();
     const son = S.adim === 5;
     const focusName = document.activeElement?.closest?.("#adm-devir") ? document.activeElement.getAttribute("data-devir-onay-kod") !== null : false;
     host.innerHTML = `<form class="adm-card hof-devir-sihirbaz" data-devir-sihirbaz data-adim="${S.adim}" novalidate>

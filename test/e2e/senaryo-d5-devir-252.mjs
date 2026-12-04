@@ -290,10 +290,16 @@ try {
   const noteAfter = async preset => {
     await arsiv.click(`${RC} .hof-rc-range [data-preset="${preset}"]`);
     await arsiv.waitForTimeout(1800);
-    return text(arsiv, `${RC} [data-devir-arsiv-not]`);
+    // Notun cümlesi (düğme hariç) ve düğmenin adı ayrı okunur.
+    return arsiv.$eval(`${RC} [data-devir-arsiv-not]`, node => {
+      const button = node.querySelector("[data-devir-arsiv-ac]");
+      const clone = node.cloneNode(true);
+      clone.querySelector("[data-devir-arsiv-ac]")?.remove();
+      return `${clone.textContent.replace(/\s+/g, " ").trim()}${button ? ` [${button.textContent.trim()}]` : ""}`;
+    }).catch(() => "");
   };
   const nLast = await noteAfter("lastMonth");
-  ok(nLast === "Bu dönemin hareketleri 2026 arşivinde: 2026 yılı 31.12.2026 tarihinde devredildi. Arşivi Aç", `Geçen Ay (Aralık 2026): not “${nLast}”`);
+  ok(nLast === "Bu dönemin hareketleri 2026 arşivinde: 2026 yılı 31.12.2026 tarihinde devredildi. [Arşivi Aç]", `Geçen Ay (Aralık 2026): not “${nLast}”`);
   await arsiv.screenshot({ path: path.join(OUT, "12-arsiv-notu.png") });
   const nThis = await noteAfter("thisYear");
   ok(nThis === "", `Bu Yıl (2027): not yok (“${nThis}”)`);
@@ -304,7 +310,7 @@ try {
 
   // ---------- Devirden sonra bir kayıt → Devri Geri Al ----------
   await must("devirden sonra gider", api("POST", "/api/workspace/cash", { kind: "out", amount: "10", date: "2027-01-05", description: "Devirden sonra gider" }));
-  await page.goto(`${BASE}/admin.html#devir`);
+  await page.click("#adm-devir [data-devir-durum-don]");
   await page.waitForSelector("#adm-devir [data-devir-durum]");
   ok((await page.$$("#adm-devir [data-devir-arsiv]")).length === 1, "durum: 2026 arşivi satırı");
   ok(await page.isDisabled("#adm-devir [data-devir-basla]"), "durum: devredilecek yıl yok → Başlat pasif");
@@ -313,7 +319,9 @@ try {
   await page.waitForSelector(`${TOP} [data-devir-geri-al-form]`);
   ok(/Devirden Sonra Girilen Kayıtlar/.test(await text(page, TOP)), "Geri Al: devirden sonra girilen kayıtlar bölümü");
   ok(await page.isDisabled(`${TOP} [data-devir-geri-al-onay]`), "Geri Al düğmesi boş formda pasif");
-  await typeHuman(page, `${TOP} [name="kod"]`, "001");
+  // Şirket kodu kutusu kodla dolu gelir (Devir Onay ve Şirket Verisini Sıfırla ile aynı düzen); GERİ AL, parola ve gerekçe klavyeyle (Tab ile).
+  ok((await page.$eval(`${TOP} [name="kod"]`, node => node.value)) === "001", "Geri Al: şirket kodu kutusu 001 ile dolu gelir");
+  await page.focus(`${TOP} [name="kod"]`);
   await page.keyboard.press("Tab");
   await page.keyboard.type("geri al", { delay: 60 });
   await page.keyboard.press("Tab");
