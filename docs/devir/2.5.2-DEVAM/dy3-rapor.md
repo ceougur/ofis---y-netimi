@@ -2,7 +2,7 @@
 
 SONUÇ (taslak; her iş bitince güncellenir): bkz. §0.
 
-SÜREN KOŞU: tam test zinciri (parça 07…) + İş 6 TUR 10 mutasyonu (başlangıç 14:16 UTC; kanıt scratchpad/dy3/mut/)
+SÜREN KOŞU: tam test parça 08–09 + komşu (İstanbul) 0–3 zinciri; kilit mutasyonu A–D × iki TZ zinciri (başlangıç 15:03 UTC; kanıt scratchpad/dy3/{tam-*,is2,kmut})
 
 ## Hazırlık
 | kopya | kurulum | denetim |

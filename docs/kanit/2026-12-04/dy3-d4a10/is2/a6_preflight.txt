@@ -1,0 +1,12 @@
+test/devir-d3-ileti-tum.test.mjs
+test/devir-d3-ileti.test.mjs
+test/devir-d3-olgu.test.mjs
+test/devir-d3-plan.test.mjs
+test/devir-d3-stok.test.mjs
+test/devir-d3-zaman.test.mjs
+test/devir-d4a10-kdv-kapsam.test.mjs
+test/devir-d4a7-kural-farki-etkin-fis.test.mjs
+test/devir-d4a7-on-izleme-nedenleri.test.mjs
+test/devir-d4a8-kdv-mahsup.test.mjs
+test/devir-d4a9-kdv-ileti.test.mjs
+test/kilit2-ileti-adimlari-251.test.mjs
