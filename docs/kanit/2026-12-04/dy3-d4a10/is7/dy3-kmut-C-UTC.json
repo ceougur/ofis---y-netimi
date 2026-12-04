@@ -1,0 +1,32 @@
+{
+  "ad": "dy3-kmut-C-UTC",
+  "komut": "node test/kilit-mutasyon-251.mjs --kopya /dev/shm/dy3-kmut --secim R1,R2,R3,R4,R5,R6,R7,R8,R9",
+  "commit": "c39cd6a47f00f03e0c0dd8cb27c1851599446060",
+  "dal": "dy3-sinama",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T15:08:12.623Z",
+  "sure_sn": 37.9,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 9,
+    "gecen": 9,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/dy3/kanit/2026-12-04/dy3-kmut-C-UTC.log",
+  "klasor": "/dev/shm/dy3-sin",
+  "ham_cikti_sha256": "ab27d55d43c970d317001062807b6ce6cbb76a789cccb4999d5212aa78663d57",
+  "ham_cikti_bayt": 894
+}
