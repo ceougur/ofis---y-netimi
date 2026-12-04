@@ -158,7 +158,27 @@ Not: ham veride Kasım / Aralık 2026'nın kendi KDV hareketi yok (listede deği
 edilip Kasım / Aralık mahsup edilmeden devredilen dosyada Ocak 2027 KDV Özeti'nin devirli = devirsiz olup olmadığı ÖLÇÜLMEDİ (DOĞRULANMADI → SONRAKİ DEVİR TURUNA; küçük senaryoda
 "yalnız devreden KDV'li Aralık" maddesi).
 
-## 7. POS TABLOSU (İş 1) — SÜRÜYOR (deney kopyası)
+## 7. POS TABLOSU (İş 1 — DENEY KOPYASI; ürün koduna GİRMEDİ)
+Deney kopyası `/dev/shm/d4a8-deney/kod` = taban + `pos-acilis.patch` (pos-commission devir tabanı, apply.mjs K+1 108.NN açılışı, 'pos-bekleyen' reddinin kaldırılması) + SINIR DIŞI
+`repair-oneri.patch` (açılış onarımı ≤K POS satışını 'void' yapmasın); `pos.mjs` ve `integrity.mjs` tabanla AYNI (cmp). Betik `docs/kanit/2026-12-04/d4a8-is1-oneri/betik-uret8.mjs.txt`
+(veri programın kendi API'siyle; saat 05.01.2027; devirsiz eş aynı veriyle yeniden üretilir, devir yapılmaz, aynı gün Ocak aktarımı); ham `deney-pos-<alt durum>-UTC.txt`, koşu `kosu-pos.txt`
+(04.12 04:39 UTC, sekizi çıkış 0). Yalnız UTC (deney; kod girmediği için İstanbul koşusu yapılmadı — DENENMEYEN).
+
+| alt durum | ön izleme / kuru koşu / takas | devirli: Ocak POS aktarımı (aktarılan / hata) → 102.NN · 108.NN · Banka › POS bekleyen net · Mutabakat | devirsiz eş: aynı | devirli = devirsiz? |
+|---|---|---|---|---|
+| temel (30.12 satış 800, komisyon 20) | done / done / done | 0 / 1 → 390 · 780 · 780,00 · KIRMIZI `pos:terminal:108.01` −20, `pos:source` | 1 / 0 → 1.170 · 0 · 0 · yeşil | HAYIR |
+| iade-ocak (K'de satış, Ocak'ta kısmi iade) | done / done / done | 0 / 1 → 390 · 390 · 390,00 · KIRMIZI −20 + `pos:source` | 1 / 0 → 780 · 0 · 0 · yeşil | HAYIR |
+| iki-pos | done / done / done | 0 / 2 → 390 · 780 + 487,5 · 1.267,50 · KIRMIZI −20, −12,5 + `pos:source` | 2 / 0 → 1.170 + 487,5 · 0 · 0 · yeşil | HAYIR |
+| sifir (komisyonsuz) | done / done / done | 0 / 1 → 400 · 800 · 800,00 · KIRMIZI `pos:source` | 1 / 0 → 1.200 · 0 · 0 · yeşil | HAYIR |
+| taksit (valörü Ocak'tan sonra) | done / done / done | 0 / 0 → 390 · 1.158 · 1.158,00 · KIRMIZI −42 + `pos:source` | 0 / 0 → 390 · 1.158 · 1.158,00 · yeşil | HAYIR (Mutabakat) |
+| kdv (komisyon KDV'li) | done / done / done | 0 / 1 → 388 · 800 · 776,00 · KIRMIZI `pos:source` | 1 / 0 → 1.164 · 0 · 0 · yeşil | HAYIR |
+| k-oncesi (K'den önce bankaya geçmiş) | done / done / done | 0 / 0 → 1.170 · — · 0 · yeşil | 0 / 0 → 1.170 · 0 · 0 · yeşil | EVET |
+| k-gunu (K günü bankaya geçmiş) | done / done / done | 0 / 0 → 1.170 · — · 0 · yeşil | 0 / 0 → 1.170 · 0 · 0 · yeşil | EVET |
+
+(653 devirli dosyada yeni yılda yalnız Ocak hareketi — gelir tablosu hesabı yıl sonunda kapanır; karşılaştırma bilanço hesaplarında.)
+SONUÇ: onarım düzeltmesi satışı 'void'den kurtarıyor ama K'de BANKAYA GEÇMEMİŞ her alt durumda devirli ≠ devirsiz: Ocak aktarımı hata veriyor (bekleyen kalıyor, 102'ye geçmiyor) ve
+Defter Mutabakatı kırmızı (`pos:source` — satışın kaynak olayı yok; `pos:terminal` farkı = satışın komisyonu, komisyonsuzda fark yok). Kök neden: `pos.mjs`'in aktarım / iade / liste
+yolları ve Mutabakat'ın POS denetimleri satışın kaynak cari olayına (fin_events) bağlı — devirde ≤K olay budanıyor (pos.mjs'te ~15 sorgu; §8). → BM-D4A8-1 GENİŞLEDİ.
 
 ## 8. BAŞ MİMAR KARARI GEREKİYOR
 
@@ -174,6 +194,14 @@ UPDATE'i) — kullanıcı nedenini göremez.
 EN KÜÇÜK ÖNERİ: (1) `repair.mjs` (c + d) sorgusuna devir tabanı koşulu — tek satır + içe aktarma (`docs/kanit/2026-12-04/d4a8-is1-oneri/repair-oneri.patch`); devirsiz dosyada taban NULL,
 sonuç aynen. (2) pos.mjs'in iki sorgusu `LEFT JOIN` + devir tabanı (≤K satışta olay yoksa da listele) — iade akışının carisi ≤K olayda tutulduğundan ayrıca KULLANICIYA SORULMALI (§10).
 (3) Bu ikisi kabul edilince `pos-acilis.patch` aynen uygulanır. Kod bu turda GERİ ALINDI; öneri yaması ve deney çıktıları `docs/kanit/2026-12-04/d4a8-is1-oneri/`.
+DENEY SONUCU (§7, 04.12 04:39 UTC): (1) + (3) birlikte YETMEDİ — K'de bankaya geçmemiş POS'un Ocak aktarımı hata veriyor, Mutabakat `pos:source` / `pos:terminal` kırmızı
+(6 / 8 alt durum). Satışın kaynak olayına bağlı yollar: `pos.mjs` aktarım (gün grubu / kalem), iade, "Asıl POS İşlemi" listesi, POS kartı ayrıntısı, komisyon kaydı; `integrity.mjs`
+`pos:source` / `pos:terminal` (2.2.0 §3.11). SEÇENEKLER (baş mimar):
+- X: devir, K'de bankaya geçmemiş POS satışının kaynak olayını (ve kalemlerini) yeni yıl dosyasına "devir POS açılışı" olayı olarak TAŞIR (cari tarafı açılışla; çek portföyünün taşınmasına
+  benzer) — POS modülü ve Mutabakat değişmez; devir yazıcısında (apply.mjs) iş; tasarım + kâhin bakımı gerekir.
+- Y: POS modülünün ~15 sorgusu + iki Mutabakat denetimi "kaynağı devirde budanmış ≤K satış" sınıfını tanır (LEFT JOIN + devir tabanı) — geniş, para çekirdeği (POS / Mutabakat) değişir.
+- Z: bugünkü durdurma KALIR (BM-D4A7-1 = A'nın geri alınması kullanıcı kararı ister): POS valörü birkaç gün; kullanıcı Ocak aktarımından sonra devreder — ileti zaten bunu söylüyor.
+ÖNERİ: X (POS ve Mutabakat koduna dokunmaz, devirli dosya devirsiz dosyayla aynı olay yapısını taşır); X tasarlanana kadar Z (durdurma) yürürlükte kalır — bugünkü kod zaten öyle.
 
 ## 9. DEVİR NEDEN DURDU
 

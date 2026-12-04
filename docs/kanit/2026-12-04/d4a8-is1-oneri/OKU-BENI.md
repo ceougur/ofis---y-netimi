@@ -8,4 +8,5 @@
 | `preflight-ve-d3-karma.patch` | `lib/devir/preflight.mjs` ve `test/devir-d3-ileti-tum.test.mjs`'in o anki farkı — POS parçası ('pos-bekleyen' DURDURUR'un kaldırılması) ile İş 2 (KDV) parçası BİRLİKTE; uygulanırken yalnız POS parçası alınır |
 | `repair-oneri.patch` | SINIR DIŞI (yalnız deney kopyasında denendi): `lib/bank/repair.mjs` açılış onarımının (c + d) adımı ≤K (devir tabanı ve öncesi) POS satışını "kaynak satırı silinmiş" saymasın |
 | `yeni-pos-temel-UTC-repair-oncesi.txt` | Onarım düzeltmesi OLMADAN yeni kod: ön izleme / kuru koşu / takas 'done', ama yeniden başlatmadan sonra 30.12 satışı 'void' (Ocak aktarımı 0; Mutabakat `pos:terminal:108.01` fark 780) |
-| `deney-pos-*-UTC.txt` | Onarım düzeltmesiyle deney kopyasının sekiz POS alt durumu (koşulduysa) |
+| `deney-pos-*-UTC.txt` | Onarım düzeltmesiyle deney kopyasının sekiz POS alt durumu (04.12 04:39 UTC, UTC; sonuç rapor §7: K'de bankaya geçmemiş 6 alt durumda Ocak aktarımı hata + Mutabakat kırmızı — onarım düzeltmesi YETMEZ) |
+| `betik-uret8.mjs.txt`, `kosu-pos.txt` | Deney betiği ve koşu çıktısı |
