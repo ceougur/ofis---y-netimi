@@ -3,7 +3,7 @@
 Taban t252-d4a12-taban = 4c27bbf25. Yedek dalı `claude/ajan-252-d4a12`. Kod son hâli **0c981b8e3** (sunucu kodu a6e9a963e ile aynı: İş 5 ilk hâli 24bc4ae43 + 5a düzeltmesi a6e9a963e; 0c981b8e3 yalnız İş 5 testinin kilit-K durumu). Tasarım notu
 `docs/devir/2.5.2-DEVAM/d4a12-tasarim.md` (İş 0). Bu rapor AJANIN bildirimidir — ana oturumun AKIŞ'ına (yeniden koşu, hız, dar kontrol) kadar KANIT DEĞİL (ders 16).
 
-SÜREN KOŞU: (taslak — §6–§9 koşular bittikçe doldurulur)
+SÜREN KOŞU: YOK (bütün koşular bitti; rapor son hâli).
 
 ## 0. ÖZET — YAPILAN / YAPILMAYAN
 - YAPILDI: İş 0 (yeniden üretim + nasıl bozulur + tasarım), İş 5 (5a, 5b, 5c, 5d) + kanıt 6–9 (aşağıda; durumları tek tek).
@@ -172,6 +172,16 @@ TOPLAM 7.181 / 7.181 (TUR 11: 7.175 — fark +6 = bu turun yeni İş 5 testi (5)
 koşusu + başka oturumların e2e'leri) — tam test ölçüm değil, sonuç etkilenmedi; yine de ortam kuralı (yük > 4) aşıldı: taban kâhin koşusunu yük yüzünden DURDURUP sonra yeniden
 başlattım (§6). Ham çıktı `docs/kanit/2026-12-04/d4a12-tam/`.
 
+### 9.1 KOMŞU TESTLERİ (G2 / ders 10, 58 — 154 dosya: devir-*, kilit / dönem, sıfırlama / geri yükleme, şema kapısı, banka özeti, cari detayı, çek, kaynak tarayıcıları
+`lisans-servisi-izolasyonu`, `platform-tasinabilirlik`, `yazim-duzeni`, `ci-kapi-listesi`, `kanit-araci`; liste `docs/kanit/2026-12-04/d4a12-komsu/komsu-liste-komsu-utc.txt`)
+| koşu | kod | TZ | sonuç |
+|---|---|---|---|
+| komsu-utc (tek parça) | b950a0326 + kirli ağaç (ARA kod — 5a düzeltmesinden ÖNCE) | UTC | BAŞARISIZ 1.407 / 1.409 — düşen iki test beklentisi bu turda DEĞİŞEN iki komşu (`devir-d4a1-taban` 'sıfırlama tabanı korur' — eski beklenti kilit ''; `devir-d4a4-kilit-istisna` kaynak taraması — sıfırlama listesindeki vat_openings); ikisi a6e9a963e'de güncellendi |
+| komsu-ist-p1 (77 dosya) | 0c981b8e3 (son kod; commit damgası b10f9eb = yalnız belge) | Europe/Istanbul | GEÇTİ 659 / 659, 0 başarısız / iptal / atlanan |
+| komsu-ist-p2 (77 dosya) | 0c981b8e3 (damga 1d55bde = yalnız belge / kanıt) | Europe/Istanbul | GEÇTİ 751 / 751 |
+UTC'de son kodun komşu kanıtı §9'un tam testidir (799 dosya, 154 komşuyu kapsar, 7.181 / 7.181 — iki güncellenen komşu dahil). İstanbul toplamı 1.410 (UTC ara koşu 1.409 —
+fark +1; kaynağının sonradan eklenen kilit-istisna diş testi olduğunu sanıyorum, test adı tek tek karşılaştırılmadı — DOĞRULANMADI). Ham çıktı `docs/kanit/2026-12-04/d4a12-komsu/`.
+
 ## 10. DERS 59 TABLOSU / 100 BİN SINIF / DEVİRSİZ EŞDEĞERLİK / GÖÇ / SÜRÜCÜ
 ### DERS 59 — hangi yanlış kod bu testi geçerdi? (testin başında da yazılı)
 | test | ayırt edici veri | ayırt ettiği yanlış yol | ayırt EDEMEDİĞİ |
@@ -243,7 +253,9 @@ BAŞ MİMAR KARARI GEREKİYOR (§17): X'in ayrı bir devir turuna (yalnız X —
 ## 12. KURU BİRLEŞİM / CI LİSTESİ
 - `git merge-tree --write-tree HEAD origin/claude/epic-thompson-w0lc2l` (fetch sonrası 0c8606f76) → çıkış 0, ağaç ed1c78229…, ÇAKIŞMA YOK.
 - `git merge-tree --write-tree HEAD t252-c6on-uc` (575ebee66) → çıkış 0, ağaç f6aab193d…, ÇAKIŞMA YOK.
-  (HEAD o anda 677a55898 — kod a6e9a963e; sonraki commit'ler yalnız test / belge / kanıt — son uçla yeniden: §18.)
+  (HEAD o anda 677a55898 — kod a6e9a963e.)
+- SON UÇLA YENİDEN (HEAD fd1058664, kod 0c981b8e3; 20:16 UTC): `git merge-tree --write-tree HEAD origin/claude/epic-thompson-w0lc2l` (fetch sonrası **3215a38c0**) → çıkış 0,
+  ağaç 72ab05d15…, ÇAKIŞMA YOK; `git merge-tree --write-tree HEAD t252-c6on-uc` (575ebee66) → ağaç bc1d3360f…, ÇAKIŞMA YOK.
 - CI LİSTESİ: yeni e2e YOK. Yeni / değişen birim testleri `test/devir-d4a12-is5.test.mjs` (yeni), `test/devir-d4a1-taban.test.mjs`, `test/devir-d4a4-kilit-istisna.test.mjs` —
   `npm test`'in `test/**/*.test.mjs` kümesinde; ci.yml'ye EKLENMEDİ (gerekmiyor).
 
@@ -268,3 +280,29 @@ DENENMEYEN: İş 2, 3, S, V (kod yok); 5a iki şirket (öbürü değişmez — k
 v2.5.1'in GERÇEK koduyla üretilmiş veride İş 5 (d4a6-v251 fikstürü bu turda koşulmadı); ekran yürüyüşü ve ekran görüntüsü (ana oturumda); e2e'lerin Windows'u (CI'de); 5c'nin
 istemcide çizimi (yalnız API'nin editable alanı denendi; istemci kodu okundu).
 BİLİNEN SINIRLAR: §3.1 (iki işlem); DERS 59'un 'ayırt EDEMEDİĞİ' satırları (§10).
+
+## 18. COMMIT LİSTESİ / DAL UCU / YENİDEN KOŞU KOMUTLARI
+Commit'ler (taban 4c27bbf25'ten; hepsi `claude/ajan-252-d4a12`'ye gönderildi):
+| commit | içerik |
+|---|---|
+| 24bc4ae43 | İş 5 (5a–5d) kod + test (ilk hâl; 100 bin devirli veride kilit K iken 409 — §3.1) |
+| b950a0326 | Kanıt İş 0 + İş 5 taban kırmızısı / yeni yeşili; tasarım notu |
+| a6e9a963e | 5a düzeltmesi (kilit devir tabanına AYRI işlemde) + beklentisi değişen iki komşu (`devir-d4a1-taban`, `devir-d4a4-kilit-istisna`) |
+| 677a55898 | Kanıt 5a düzeltmesi (yeni yeşil, ara kod 409 kırmızısı); rapor taslağı |
+| 25d32a155, 78e3860f3 | rapor taslağı §0–§5, §10, §11, §13 |
+| 0c981b8e3 | İş 5 testi: kilit-K durumu 'Tüm Hareketleri Sil' ile (M7 yaşayan mutantı) + mutasyon kanıtı — **KOD SON HÂLİ** |
+| caadb1915, b10f9ebe6 | rapor §8, §12, §14–§17 |
+| d1f731b13 | Kanıt İş 7 hız; rapor §7 |
+| 1d55bde77 | Kanıt İş 9 tam test; rapor §9 |
+| fd1058664 | Kanıt İş 6 kâhin; rapor §6 |
+| (bu commit) | Kanıt komşu (§9.1), §12 son uç kuru birleşim, §18; rapor son hâli |
+Dal ucu: `git rev-parse origin/claude/ajan-252-d4a12` (bu commit). Sunucu / test kodu 0c981b8e3'ten sonra DEĞİŞMEDİ (`git diff --stat 0c981b8e3 HEAD -- server client test` boş).
+
+Yeniden koşu (ana oturum; kendi ayrı kopyasında, `HUKUK_LICENSE_URL=http://127.0.0.1:9`, TMPDIR kendi klasörü):
+- İş 5 + iki komşu, iki TZ: `for tz in UTC Europe/Istanbul; do TZ=$tz node tools/kanit.mjs kos d4a12-is5-$tz -- node --test --test-concurrency=1 test/devir-d4a12-is5.test.mjs test/devir-d4a1-taban.test.mjs test/devir-d4a4-kilit-istisna.test.mjs; done` (beklenen 21 / 21 her TZ; ad Windows'ta açılır olsun diye `/` yerine `-`).
+- Eski kod kırmızısı: `git worktree add --detach <klasör> 4c27bbf25` + yalnız `test/devir-d4a12-is5.test.mjs`'i (0c981b8e3'teki hâli) kopyala → beklenen 4 / 5 testi kırmızı (5a, 5b, 5c, 5d alt durumları; nedenler §3–§5). Ara kod 24bc4ae43 + aynı test → yalnız 5a kırmızı, ileti `409 … ledger-integrity` (period-lock).
+- Mutasyon: `python3 -I docs/kanit/2026-12-04/d4a12-mutasyon/mutasyon.py.txt <a6e9a963e kopyası + son test> <çıktı klasörü>` (M1–M7 yakalanır, M8 yaşar).
+- Komşu: `bash docs/kanit/2026-12-04/d4a12-komsu/komsu-parca.sh.txt <kök> <TZ> <ad> 1|2` (liste aynı klasörde; betikteki scratchpad yolunu kendi klasörünle değiştir).
+- Kâhin: `npm run test:kahin-cari`, `npm run test:kahin-defter` (iki TZ) + muhasebe sürücüsü — betik `docs/kanit/2026-12-04/d4a12-kahin/` (taban ↔ yeni karşılaştırma `kahin-karsi.py.txt`).
+- Hız: `docs/kanit/2026-12-04/d4a12-hiz/` betikleri (`flock -x olcum.lock`; temiz-100k kopyası; devirli sıra programın kendi devriyle).
+- Tam test: `docs/kanit/2026-12-04/d4a12-tam/tam12.sh.txt` (dört parça, her biri ≤ 2400 sn).

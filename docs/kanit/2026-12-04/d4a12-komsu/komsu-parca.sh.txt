@@ -1,0 +1,14 @@
+#!/bin/bash
+# D4a TUR 12 — komşu testleri (komsu.sh'ın listesi AYNEN: komsu-liste-komsu-utc.txt, 154 dosya) İKİ PARÇADA (TEST BÖLME, her parça ≤ ~20 dk). Kullanım: komsu-parca.sh <kök> <TZ> <ad> <1|2>
+ROOT="$1"; TZV="$2"; AD="$3"; K="$4"
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a12
+L=$S/komsu-liste-komsu-utc.txt
+N=$(wc -l < $L); H=$(( N / 2 ))
+if [ "$K" = 1 ]; then mapfile -t F < <(sed -n "1,${H}p" $L); else mapfile -t F < <(sed -n "$((H + 1)),${N}p" $L); fi
+cd "$ROOT" || exit 1
+mkdir -p /dev/shm/d4a12-tmp "$S/kanit"
+export TZ="$TZV" TMPDIR=/dev/shm/d4a12-tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR="$S/kanit"
+echo "=== $AD parça $K: ${#F[@]} dosya · başla $(date -u +%H:%M:%S) · yük $(cut -d' ' -f1-3 /proc/loadavg)"
+bash /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/yuk-kilit.sh timeout -k 5 1800 node tools/kanit.mjs kos "d4a12-$AD-p$K" -- node --test --test-concurrency=1 "${F[@]}" > "$S/komsu-$AD-p$K.out" 2>&1
+echo "=== çıkış $? bitiş $(date -u +%H:%M:%S)"
+grep -E "^# (tests|pass|fail|cancelled|skipped|todo)|^\[kanit\]|^not ok" "$S/komsu-$AD-p$K.out" | cut -c1-250
