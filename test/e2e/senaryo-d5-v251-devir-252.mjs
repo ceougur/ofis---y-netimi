@@ -155,6 +155,8 @@ try {
     ok(!html.includes(`>${item.kod}<`) && html.includes(item.baslik.replace(/&/g, "&amp;")), `“${item.baslik}”: başlık ekranda, iç kod yok`);
   }
   await page.screenshot({ path: path.join(OUT, "01-v251-on-denetim.png") });
+  // NEDEN TABLOSU için: ekranda görünen her neden kartının metni AYNEN günlüğe (ana oturum okur).
+  for (const line of await page.$$eval("#adm-devir [data-devir-neden]", nodes => nodes.map(node => node.innerText.replace(/\s*\n\s*/g, " | ").trim()))) console.log(`  [ekrandaki neden] ${line}`);
   ok(stopApi.length === 0 ? !(await page.isDisabled("#adm-devir [data-devir-ileri]")) : await page.isDisabled("#adm-devir [data-devir-ileri]"), `İleri durumu nedenlere uygun (${stopApi.length} durduran)`);
   if (stopApi.length) throw new Error(`2.5.1 verisinde beklenmeyen durduran neden: ${stopApi.map(item => item.metin).join(" | ")}`);
   await page.click("#adm-devir [data-devir-ileri]");

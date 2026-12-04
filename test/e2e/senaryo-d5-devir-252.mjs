@@ -189,6 +189,8 @@ try {
   const ileriNeden = await text(page, "#adm-devir [data-devir-ileri-neden]");
   ok(ileriNeden === `Devri durduran ${stopApi.length} neden var. Hepsini giderip Yeniden Denetle'ye basın; ondan sonra devam edebilirsiniz.`, `pasif İleri'nin nedeni görünür: “${ileriNeden}”`);
   await shot("03-on-denetim-durdurur");
+  // NEDEN TABLOSU için: ekranda görünen her neden kartının metni AYNEN günlüğe (ana oturum okur).
+  for (const line of await page.$$eval("#adm-devir [data-devir-neden]", nodes => nodes.map(node => node.innerText.replace(/\s*\n\s*/g, " | ").trim()))) console.log(`  [ekrandaki neden] ${line}`);
   // NASIL BOZULUR 5: DURDURUR varken formu Enter'la göndermek adımı geçirmez.
   await page.$eval("#adm-devir [data-devir-sihirbaz]", form => form.requestSubmit());
   await page.waitForTimeout(400);
@@ -214,6 +216,8 @@ try {
   ok(!(await page.isDisabled("#adm-devir [data-devir-ileri]")), "Yeniden Denetle → durduran neden yok, İleri açık");
   ok(!(await page.$("#adm-devir [data-devir-ileri-neden]")), "neden yazısı kalktı");
   await shot("05-on-denetim-temiz");
+  // NEDEN TABLOSU için: ekranda görünen her neden kartının metni AYNEN günlüğe (ana oturum okur).
+  for (const line of await page.$$eval("#adm-devir [data-devir-neden]", nodes => nodes.map(node => node.innerText.replace(/\s*\n\s*/g, " | ").trim()))) console.log(`  [ekrandaki neden] ${line}`);
 
   // ---------- Seçenekler (klavyeyle) → Ön İzleme ----------
   await page.click("#adm-devir [data-devir-ileri]");
@@ -312,6 +316,15 @@ try {
   await arsiv.waitForFunction(() => !document.querySelector("[data-archive-refusal]"), null, { timeout: 10000 });
   await arsiv.evaluate(() => window.scrollTo(0, 0));
   await arsiv.screenshot({ path: path.join(OUT, "11-arsiv.png") });
+  // Üst başlık (tarih + sayfa adı + bildirim zili) arşivde de görünür; şeridin altında kalmaz.
+  const ust = await arsiv.evaluate(() => {
+    const top = document.querySelector(".topbar");
+    if (!top) return null;
+    const box = top.getBoundingClientRect();
+    const style = getComputedStyle(top);
+    return { text: top.innerText.replace(/\s+/g, " ").trim().slice(0, 120), top: Math.round(box.top), height: Math.round(box.height), visibility: style.visibility, opacity: style.opacity, color: style.color, children: top.children.length, html: top.innerHTML.slice(0, 300) };
+  });
+  ok(Boolean(ust) && /baslangic/.test(ust.text) && ust.top >= 40, `arşivde üst başlık görünür ve şeridin altında (${JSON.stringify(ust)})`);
   await Promise.all([arsiv.waitForEvent("load"), arsiv.click("#hof-archive-bar [data-working-year]")]);
   await arsiv.waitForSelector("#hof-sidecard", { timeout: 60000 });
   ok(!(await arsiv.$("#hof-archive-bar")) && !new URL(arsiv.url()).searchParams.get("arsiv"), "Çalışma Yılına Dön: şerit yok, adres arşivsiz");
