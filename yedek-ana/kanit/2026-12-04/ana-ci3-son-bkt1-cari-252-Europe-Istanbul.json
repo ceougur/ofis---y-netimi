@@ -1,0 +1,32 @@
+{
+  "ad": "ana-ci3-son-bkt1-cari-252-Europe-Istanbul",
+  "komut": "node test/e2e/senaryo-bkt1-cari-252.mjs",
+  "commit": "e88afd215bac99ea95da7dd510e5daeb24774457",
+  "dal": "claude/epic-thompson-w0lc2l",
+  "kirli": 2,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T16:50:15.970Z",
+  "sure_sn": 58,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 43,
+    "gecen": 43,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/ana-ci3/kanit/2026-12-04/ana-ci3-son-bkt1-cari-252-Europe-Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi",
+  "ham_cikti_sha256": "9c49e578ea1afa06fd49afd4c784fe9357d957862a0fc48e5534d5b0756dd7df",
+  "ham_cikti_bayt": 4530
+}

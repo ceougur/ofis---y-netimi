@@ -1,0 +1,359 @@
+
+■ Kurulum: yönetici girer, başlangıç tablosu; A Grubu, Ali Veli (60 gün önce 100, 10 gün önce 250 nakit tahsilat)
+  ✓ veri tabanı: Ali'nin 19.11.2026 – 29.11.2026 tahsilatı 250 (beklenen 250)
+  katalog: 64 rapor, tarih aralıklı 51, aralıkla birlikte başka süzgeci olan 26 (yalnız aralık / kategori: 25)
+
+■ 1. Raporlar → Tüm Raporlar
+    [sayfa 1796353222435] RC-RENDER {"background":false,"preview":false} at select (http://127.0.0.1:34719/assets/hof-report-center.js:275:5) | at Object.mount (http://127.0.0.1:34719/assets/hof-report-center.js:169:7)
+    [sayfa 1796353222435] RC-RENDER {"background":false,"preview":false} at run (http://127.0.0.1:34719/assets/hof-report-center.js:576:7) | at select (http://127.0.0.1:34719/assets/hof-report-center.js:276:32) | at Object.mount (http://127.0.0.1:34719/assets/hof-report-center.js:169:7)
+    [sayfa 1796353222445] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+
+■ 2. Cari Bazında Tahsilat: aralık yazılır (Ön İzle'ye basılmaz) → Grup: A Grubu → istek ve TOPLAM yazılan dönemle
+    [sayfa 1796353222600] RC-RENDER {"background":false,"preview":false} at select (http://127.0.0.1:34719/assets/hof-report-center.js:275:5) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353222601] RC-RENDER {"background":false,"preview":false} at run (http://127.0.0.1:34719/assets/hof-report-center.js:576:7) | at select (http://127.0.0.1:34719/assets/hof-report-center.js:276:32) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353222661] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+    [test 1796353222920] clickDay  [data-param="from"]
+    [sayfa 1796353222954] RC-RENDER {"background":true,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7) | at async run (http://127.0.0.1:34719/assets/hof-core.js:762:9)
+    [test 1796353223291] clickDay tamam
+    [test 1796353224284] clickDay rc [data-param="to"]
+    [test 1796353224441] clickDay tamam
+    [sayfa 1796353225450] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+  ✓ istek dönemi 2026-11-19 – 2026-11-29 (beklenen yazılan 2026-11-19 – 2026-11-29; önceki dönem 2026-01-01 – 2026-12-31); yazım sırasında istek 0
+  ✓ kutular korundu: 2026-11-19 – 2026-11-29, seçili dönem düğmesi "", not ""
+  ✓ TOPLAM 250 = satırlar 250 = veri tabanı 250 (Ali; Bu Yıl olsaydı 350)
+  ✓ rapor başlığı dönemi: 19.11.2026 – 29.11.2026 · Tüm cariler · Grup: A Grubu
+
+■ 3. Geçersiz aralık: yarım tarih → Grup değişir → önceki dönem + neden kutuların altında; bitiş < başlangıç; Ön İzle istek göndermez; dönem düğmesi notu siler
+    [test 1796353226151] clickDay  [data-param="from"]
+    [test 1796353226308] clickDay tamam
+    [sayfa 1796353226859] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+  ✓ yarım tarih: istek önceki dönemle 2026-11-19 – 2026-11-29
+  ✓ neden görünür: "Tarih eksik ya da hatalı yazıldı; rapor önceki dönemle (19.11.2026 – 29.11.2026) gösteriliyor."
+  ✓ kutular rapordaki dönemi gösterir: 2026-11-19 – 2026-11-29
+  ✓ ders 57: not varken denetimlerin stili aynı: [["from","12.5px","32px"],["to","12.5px","32px"],["type","12.5px","32px"],["group","12.5px","32px"],["subgroup","12.5px","32px"]]
+  ✓ 390 px: yatay taşma yok (belge 390 / pencere 390), not sağ kenarı 340
+    [test 1796353228634] clickDay  [data-param="from"]
+    [test 1796353228732] clickDay tamam
+    [test 1796353229730] clickDay rc [data-param="to"]
+    [test 1796353229847] clickDay tamam
+    [sayfa 1796353230852] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+  ✓ bitiş < başlangıç: istek önceki dönemle 2026-11-19 – 2026-11-29, grup uygulandı (19.11.2026 – 29.11.2026 · Tüm cariler · Grup: A Grubu)
+  ✓ neden: "Başlangıç tarihi bitiş tarihinden sonra olamaz; rapor önceki dönemle (19.11.2026 – 29.11.2026) gösteriliyor."
+    [test 1796353231165] clickDay  [data-param="from"]
+    [test 1796353231310] clickDay tamam
+    [test 1796353232312] clickDay rc [data-param="to"]
+    [test 1796353232459] clickDay tamam
+  ✓ Ön İzle (bitiş < başlangıç): istek 0, not "Başlangıç tarihi bitiş tarihinden sonra olamaz; rapor önceki", bildirim "Başlangıç tarihi bitiş tarihinden sonra olamaz.Kopyala×"
+    [test 1796353234387] clickDay  [data-param="from"]
+    [test 1796353234525] clickDay tamam
+  ✓ Ön İzle (yarım tarih): istek 0 (önceden boş tarih sayılıp gidiyordu), not "Tarih eksik ya da hatalı yazıldı; rapor önceki dönemle (19.1"
+    [sayfa 1796353236110] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+  ✓ dönem düğmesi (Bu Ay) notu sildi: not "", düğme thisMonth
+    [test 1796353236427] clickDay  [data-param="from"]
+    [test 1796353236571] clickDay tamam
+    [test 1796353237560] clickDay rc [data-param="to"]
+    [test 1796353237705] clickDay tamam
+    [sayfa 1796353238862] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+  ✓ Ön İzle (geçerli): istek 2026-11-19 – 2026-11-29, düğme ""
+
+■ 4. Canlı yenileme yazım sürerken: kutular korunur (arka plan yenilemesi yazılanı UYGULAMAZ), sonra süzgeç değişince yazılan alınır
+    [sayfa 1796353239335] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+    [test 1796353239597] clickDay  [data-param="from"]
+    [test 1796353239687] clickDay tamam
+    [test 1796353240674] clickDay rc [data-param="to"]
+    [test 1796353240817] clickDay tamam
+    [sayfa 1796353242890] RC-RENDER {"background":true,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7) | at async run (http://127.0.0.1:34719/assets/hof-core.js:762:9)
+  ✓ canlı yenileme: 1 sessiz istek, dönemi 2026-01-01 – 2026-12-31 (uygulanmış dönem 2026-01-01 – 2026-12-31)
+  ✓ yazılan kutularda kaldı: 2026-11-19 – 2026-11-29
+    [sayfa 1796353244845] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+  ✓ sonra Cari Türü değişti: istek 2026-11-19 – 2026-11-29
+
+■ 5. Cari seçici ve Sütunlar yolları (onPick, sütun kaydı)
+    [sayfa 1796353245310] RC-RENDER {"background":false,"preview":false} at select (http://127.0.0.1:34719/assets/hof-report-center.js:275:5) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353245310] RC-RENDER {"background":false,"preview":false} at run (http://127.0.0.1:34719/assets/hof-report-center.js:576:7) | at select (http://127.0.0.1:34719/assets/hof-report-center.js:276:32) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353245368] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+    [test 1796353245631] clickDay  [data-param="from"]
+    [test 1796353245772] clickDay tamam
+    [test 1796353246766] clickDay rc [data-param="to"]
+    [test 1796353246889] clickDay tamam
+    [sayfa 1796353248554] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+  ✓ Satış Faturaları: cari seçilince istek 2026-11-19 – 2026-11-29 (?from=2026-11-19&to=2026-11-29&account=account-a8d4a45e-b0bf-4cc9-ad8f-1fe90aacf974&hofCompany=sirke)
+    [sayfa 1796353249305] RC-RENDER {"background":false,"preview":false} at select (http://127.0.0.1:34719/assets/hof-report-center.js:275:5) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353250226] RC-RENDER {"background":false,"preview":false} at run (http://127.0.0.1:34719/assets/hof-report-center.js:576:7) | at onPick (http://127.0.0.1:34719/assets/hof-report-center.js:473:36) | at HTMLUListElement.<anonymous> (http://127.0.0.1:34719/assets/hof-accounts.js:732:15) | at HTMLInputElement.<anonymous> (http://127.0.0.1:34719/assets/hof-accounts.js:720:44)
+    [sayfa 1796353250263] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+    [sayfa 1796353250866] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+    [sayfa 1796353251397] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+    [test 1796353251680] clickDay  [data-param="from"]
+    [test 1796353251788] clickDay tamam
+    [test 1796353252776] clickDay rc [data-param="to"]
+    [test 1796353252924] clickDay tamam
+    [sayfa 1796353254316] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+  ✓ Cari Ekstre · Sütunlar (Tarih gizlendi): istek 2026-11-19 – 2026-11-29, kutular 2026-11-19 – 2026-11-29
+    [sayfa 1796353254706] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+
+■ 6. Bütün tarih aralıklı ve başka süzgeçli raporlar (26): aralık klavyeyle yazılır → başka süzgeç değişir → istek dönemi = yazılan
+    [sayfa 1796353255215] RC-RENDER {"background":false,"preview":false} at select (http://127.0.0.1:34719/assets/hof-report-center.js:275:5) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353255217] RC-RENDER {"background":false,"preview":false} at run (http://127.0.0.1:34719/assets/hof-report-center.js:576:7) | at select (http://127.0.0.1:34719/assets/hof-report-center.js:276:32) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353255275] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+    [test 1796353255552] clickDay  [data-param="from"]
+    [test 1796353255676] clickDay tamam
+    [test 1796353256663] clickDay rc [data-param="to"]
+    [test 1796353256827] clickDay tamam
+    [sayfa 1796353257834] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+  ✓ Cari Mizanı · Cari Türü: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+    [sayfa 1796353258225] RC-RENDER {"background":false,"preview":false} at select (http://127.0.0.1:34719/assets/hof-report-center.js:275:5) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353259085] RC-RENDER {"background":false,"preview":false} at run (http://127.0.0.1:34719/assets/hof-report-center.js:576:7) | at onPick (http://127.0.0.1:34719/assets/hof-report-center.js:473:36) | at HTMLUListElement.<anonymous> (http://127.0.0.1:34719/assets/hof-accounts.js:732:15) | at HTMLInputElement.<anonymous> (http://127.0.0.1:34719/assets/hof-accounts.js:720:44)
+    [sayfa 1796353259155] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+    [test 1796353259469] clickDay  [data-param="from"]
+    [test 1796353259564] clickDay tamam
+    [test 1796353260565] clickDay rc [data-param="to"]
+    [test 1796353260792] clickDay tamam
+    [sayfa 1796353262003] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+  ✓ Cari Ekstre · Fatura Kalemlerini Göster: istek 2026-11-19 – 2026-11-29 (önce 2026-11-19 – 2026-11-29); kutular 2026-11-19 – 2026-11-29
+    [sayfa 1796353262434] RC-RENDER {"background":false,"preview":false} at select (http://127.0.0.1:34719/assets/hof-report-center.js:275:5) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353262435] RC-RENDER {"background":false,"preview":false} at run (http://127.0.0.1:34719/assets/hof-report-center.js:576:7) | at select (http://127.0.0.1:34719/assets/hof-report-center.js:276:32) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353262498] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+    [test 1796353262769] clickDay  [data-param="from"]
+    [test 1796353262892] clickDay tamam
+    [test 1796353263881] clickDay rc [data-param="to"]
+    [test 1796353264044] clickDay tamam
+    [sayfa 1796353265054] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+  ✓ Tüm Cari Hareketleri · Cari Türü: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+    [sayfa 1796353265414] RC-RENDER {"background":false,"preview":false} at select (http://127.0.0.1:34719/assets/hof-report-center.js:275:5) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353265414] RC-RENDER {"background":false,"preview":false} at run (http://127.0.0.1:34719/assets/hof-report-center.js:576:7) | at select (http://127.0.0.1:34719/assets/hof-report-center.js:276:32) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353265473] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+    [test 1796353265735] clickDay  [data-param="from"]
+    [test 1796353265854] clickDay tamam
+    [test 1796353266846] clickDay rc [data-param="to"]
+    [test 1796353266957] clickDay tamam
+    [sayfa 1796353267971] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+  ✓ Cari Bazında Tahsilat · Cari Türü: istek 2026-11-19 – 2026-11-29 (önce 2026-11-19 – 2026-11-29); kutular 2026-11-19 – 2026-11-29
+    [sayfa 1796353268426] RC-RENDER {"background":false,"preview":false} at select (http://127.0.0.1:34719/assets/hof-report-center.js:275:5) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353268427] RC-RENDER {"background":false,"preview":false} at run (http://127.0.0.1:34719/assets/hof-report-center.js:576:7) | at select (http://127.0.0.1:34719/assets/hof-report-center.js:276:32) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353268490] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+    [test 1796353268763] clickDay  [data-param="from"]
+    [test 1796353268933] clickDay tamam
+    [test 1796353269921] clickDay rc [data-param="to"]
+    [test 1796353270028] clickDay tamam
+    [sayfa 1796353271038] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+  ✓ Grup Bazında Tahsilat ve Gecikme · Cari Türü: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+    [sayfa 1796353271459] RC-RENDER {"background":false,"preview":false} at select (http://127.0.0.1:34719/assets/hof-report-center.js:275:5) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353271460] RC-RENDER {"background":false,"preview":false} at run (http://127.0.0.1:34719/assets/hof-report-center.js:576:7) | at select (http://127.0.0.1:34719/assets/hof-report-center.js:276:32) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353271524] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+    [test 1796353271844] clickDay  [data-param="from"]
+    [test 1796353271981] clickDay tamam
+    [test 1796353272975] clickDay rc [data-param="to"]
+    [test 1796353273085] clickDay tamam
+    [sayfa 1796353274101] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+  ✓ Şüpheli Alacaklar · Durum: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+    [sayfa 1796353274493] RC-RENDER {"background":false,"preview":false} at select (http://127.0.0.1:34719/assets/hof-report-center.js:275:5) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353274494] RC-RENDER {"background":false,"preview":false} at run (http://127.0.0.1:34719/assets/hof-report-center.js:576:7) | at select (http://127.0.0.1:34719/assets/hof-report-center.js:276:32) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353274551] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+    [test 1796353274818] clickDay  [data-param="from"]
+    [test 1796353274915] clickDay tamam
+    [test 1796353275917] clickDay rc [data-param="to"]
+    [test 1796353276038] clickDay tamam
+    [sayfa 1796353277742] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+  ✓ Satış Faturaları · Cari: istek 2026-11-19 – 2026-11-29 (önce 2026-11-19 – 2026-11-29); kutular 2026-11-19 – 2026-11-29
+    [sayfa 1796353278244] RC-RENDER {"background":false,"preview":false} at select (http://127.0.0.1:34719/assets/hof-report-center.js:275:5) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353278244] RC-RENDER {"background":false,"preview":false} at run (http://127.0.0.1:34719/assets/hof-report-center.js:576:7) | at select (http://127.0.0.1:34719/assets/hof-report-center.js:276:32) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353278306] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+    [test 1796353278633] clickDay  [data-param="from"]
+    [test 1796353278836] clickDay tamam
+    [test 1796353279828] clickDay rc [data-param="to"]
+    [test 1796353279939] clickDay tamam
+    [sayfa 1796353281529] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+  ✓ Alış Faturaları · Cari: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+    [sayfa 1796353281958] RC-RENDER {"background":false,"preview":false} at select (http://127.0.0.1:34719/assets/hof-report-center.js:275:5) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353281959] RC-RENDER {"background":false,"preview":false} at run (http://127.0.0.1:34719/assets/hof-report-center.js:576:7) | at select (http://127.0.0.1:34719/assets/hof-report-center.js:276:32) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353282028] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+    [test 1796353282342] clickDay  [data-param="from"]
+    [test 1796353282487] clickDay tamam
+    [test 1796353283474] clickDay rc [data-param="to"]
+    [test 1796353283581] clickDay tamam
+    [sayfa 1796353285222] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+  ✓ İade Faturaları · Cari: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+    [sayfa 1796353285769] RC-RENDER {"background":false,"preview":false} at select (http://127.0.0.1:34719/assets/hof-report-center.js:275:5) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353285770] RC-RENDER {"background":false,"preview":false} at run (http://127.0.0.1:34719/assets/hof-report-center.js:576:7) | at select (http://127.0.0.1:34719/assets/hof-report-center.js:276:32) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353285829] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+    [test 1796353286095] clickDay  [data-param="from"]
+    [test 1796353286249] clickDay tamam
+    [test 1796353287238] clickDay rc [data-param="to"]
+    [test 1796353287329] clickDay tamam
+    [sayfa 1796353288333] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+  ✓ Çek / Senet Portföyü · Yön: istek 2026-11-19 – 2026-11-29 (önce  – 2026-12-04); kutular 2026-11-19 – 2026-11-29
+    [sayfa 1796353288765] RC-RENDER {"background":false,"preview":false} at select (http://127.0.0.1:34719/assets/hof-report-center.js:275:5) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353288766] RC-RENDER {"background":false,"preview":false} at run (http://127.0.0.1:34719/assets/hof-report-center.js:576:7) | at select (http://127.0.0.1:34719/assets/hof-report-center.js:276:32) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353288830] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+    [test 1796353289148] clickDay  [data-param="from"]
+    [test 1796353289298] clickDay tamam
+    [test 1796353290285] clickDay rc [data-param="to"]
+    [test 1796353290423] clickDay tamam
+    [sayfa 1796353291430] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+  ✓ Taksit Tahsilatları · Grup: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+    [sayfa 1796353291783] RC-RENDER {"background":false,"preview":false} at select (http://127.0.0.1:34719/assets/hof-report-center.js:275:5) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353291784] RC-RENDER {"background":false,"preview":false} at run (http://127.0.0.1:34719/assets/hof-report-center.js:576:7) | at select (http://127.0.0.1:34719/assets/hof-report-center.js:276:32) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353291873] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+    [test 1796353292186] clickDay  [data-param="from"]
+    [test 1796353292315] clickDay tamam
+    [test 1796353293308] clickDay rc [data-param="to"]
+    [test 1796353293473] clickDay tamam
+    [sayfa 1796353294610] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+  ✓ Banka Bakiye Raporu · Hesap Grubu: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+    [sayfa 1796353294966] RC-RENDER {"background":false,"preview":false} at select (http://127.0.0.1:34719/assets/hof-report-center.js:275:5) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353294970] RC-RENDER {"background":false,"preview":false} at run (http://127.0.0.1:34719/assets/hof-report-center.js:576:7) | at select (http://127.0.0.1:34719/assets/hof-report-center.js:276:32) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353295062] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+    [test 1796353295401] clickDay  [data-param="from"]
+    [test 1796353295533] clickDay tamam
+    [test 1796353296524] clickDay rc [data-param="to"]
+    [test 1796353296667] clickDay tamam
+    [sayfa 1796353297811] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+  ✓ Banka Hareket Raporu · Banka Hesabı: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+    [sayfa 1796353298237] RC-RENDER {"background":false,"preview":false} at select (http://127.0.0.1:34719/assets/hof-report-center.js:275:5) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353298237] RC-RENDER {"background":false,"preview":false} at run (http://127.0.0.1:34719/assets/hof-report-center.js:576:7) | at select (http://127.0.0.1:34719/assets/hof-report-center.js:276:32) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353298359] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+    [test 1796353298623] clickDay  [data-param="from"]
+    [test 1796353298782] clickDay tamam
+    [test 1796353299766] clickDay rc [data-param="to"]
+    [test 1796353299887] clickDay tamam
+    [sayfa 1796353300972] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+  ✓ Banka Masraf Raporu · Banka Hesabı: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+    [sayfa 1796353301436] RC-RENDER {"background":false,"preview":false} at select (http://127.0.0.1:34719/assets/hof-report-center.js:275:5) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353301437] RC-RENDER {"background":false,"preview":false} at run (http://127.0.0.1:34719/assets/hof-report-center.js:576:7) | at select (http://127.0.0.1:34719/assets/hof-report-center.js:276:32) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353301505] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+    [test 1796353301814] clickDay  [data-param="from"]
+    [test 1796353301913] clickDay tamam
+    [test 1796353302904] clickDay rc [data-param="to"]
+    [test 1796353303020] clickDay tamam
+    [sayfa 1796353304027] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+  ✓ POS Ödeme Takvimi · POS: istek 2026-11-19 – 2026-11-29 (önce  – 2026-12-04); kutular 2026-11-19 – 2026-11-29
+    [sayfa 1796353304531] RC-RENDER {"background":false,"preview":false} at select (http://127.0.0.1:34719/assets/hof-report-center.js:275:5) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353304533] RC-RENDER {"background":false,"preview":false} at run (http://127.0.0.1:34719/assets/hof-report-center.js:576:7) | at select (http://127.0.0.1:34719/assets/hof-report-center.js:276:32) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353304597] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+    [test 1796353304901] clickDay  [data-param="from"]
+    [test 1796353305036] clickDay tamam
+    [test 1796353306027] clickDay rc [data-param="to"]
+    [test 1796353306221] clickDay tamam
+    [sayfa 1796353307221] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+  ✓ Faturası Beklenen Komisyonlar · POS: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+    [sayfa 1796353307601] RC-RENDER {"background":false,"preview":false} at select (http://127.0.0.1:34719/assets/hof-report-center.js:275:5) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353307602] RC-RENDER {"background":false,"preview":false} at run (http://127.0.0.1:34719/assets/hof-report-center.js:576:7) | at select (http://127.0.0.1:34719/assets/hof-report-center.js:276:32) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353307701] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+    [test 1796353307994] clickDay  [data-param="from"]
+    [test 1796353308127] clickDay tamam
+    [test 1796353309119] clickDay rc [data-param="to"]
+    [test 1796353309309] clickDay tamam
+    [sayfa 1796353310428] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+  ✓ POS Satış Raporu · POS: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+    [sayfa 1796353310772] RC-RENDER {"background":false,"preview":false} at select (http://127.0.0.1:34719/assets/hof-report-center.js:275:5) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353310772] RC-RENDER {"background":false,"preview":false} at run (http://127.0.0.1:34719/assets/hof-report-center.js:576:7) | at select (http://127.0.0.1:34719/assets/hof-report-center.js:276:32) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353310881] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+    [test 1796353311156] clickDay  [data-param="from"]
+    [test 1796353311315] clickDay tamam
+    [test 1796353312307] clickDay rc [data-param="to"]
+    [test 1796353312447] clickDay tamam
+    [sayfa 1796353313526] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+  ✓ POS Komisyon Raporu · POS: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+    [sayfa 1796353313940] RC-RENDER {"background":false,"preview":false} at select (http://127.0.0.1:34719/assets/hof-report-center.js:275:5) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353313940] RC-RENDER {"background":false,"preview":false} at run (http://127.0.0.1:34719/assets/hof-report-center.js:576:7) | at select (http://127.0.0.1:34719/assets/hof-report-center.js:276:32) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353314061] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+    [test 1796353314352] clickDay  [data-param="from"]
+    [test 1796353314452] clickDay tamam
+    [test 1796353315445] clickDay rc [data-param="to"]
+    [test 1796353315610] clickDay tamam
+    [sayfa 1796353316726] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+  ✓ Günlük Banka Raporu · Banka Hesabı: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+    [sayfa 1796353317101] RC-RENDER {"background":false,"preview":false} at select (http://127.0.0.1:34719/assets/hof-report-center.js:275:5) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353317102] RC-RENDER {"background":false,"preview":false} at run (http://127.0.0.1:34719/assets/hof-report-center.js:576:7) | at select (http://127.0.0.1:34719/assets/hof-report-center.js:276:32) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353317193] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+    [test 1796353317501] clickDay  [data-param="from"]
+    [test 1796353317658] clickDay tamam
+    [test 1796353318648] clickDay rc [data-param="to"]
+    [test 1796353318754] clickDay tamam
+    [sayfa 1796353319852] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+  ✓ Aylık Banka Raporu · Banka Hesabı: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+    [sayfa 1796353320288] RC-RENDER {"background":false,"preview":false} at select (http://127.0.0.1:34719/assets/hof-report-center.js:275:5) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353320289] RC-RENDER {"background":false,"preview":false} at run (http://127.0.0.1:34719/assets/hof-report-center.js:576:7) | at select (http://127.0.0.1:34719/assets/hof-report-center.js:276:32) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353320404] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+    [test 1796353320702] clickDay  [data-param="from"]
+    [test 1796353320883] clickDay tamam
+    [test 1796353321878] clickDay rc [data-param="to"]
+    [test 1796353322000] clickDay tamam
+    [sayfa 1796353323167] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+  ✓ Bankalar Arası Transfer Raporu · Banka Hesabı: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+    [sayfa 1796353323579] RC-RENDER {"background":false,"preview":false} at select (http://127.0.0.1:34719/assets/hof-report-center.js:275:5) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353323580] RC-RENDER {"background":false,"preview":false} at run (http://127.0.0.1:34719/assets/hof-report-center.js:576:7) | at select (http://127.0.0.1:34719/assets/hof-report-center.js:276:32) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353323664] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+    [test 1796353323971] clickDay  [data-param="from"]
+    [test 1796353324063] clickDay tamam
+    [test 1796353325052] clickDay rc [data-param="to"]
+    [test 1796353325186] clickDay tamam
+    [sayfa 1796353326274] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+  ✓ Kasa ve Banka Transfer Raporu · Banka Hesabı: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+    [sayfa 1796353326745] RC-RENDER {"background":false,"preview":false} at select (http://127.0.0.1:34719/assets/hof-report-center.js:275:5) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353326745] RC-RENDER {"background":false,"preview":false} at run (http://127.0.0.1:34719/assets/hof-report-center.js:576:7) | at select (http://127.0.0.1:34719/assets/hof-report-center.js:276:32) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353326858] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+    [test 1796353327175] clickDay  [data-param="from"]
+    [test 1796353327391] clickDay tamam
+    [test 1796353328388] clickDay rc [data-param="to"]
+    [test 1796353328567] clickDay tamam
+    [sayfa 1796353329658] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+  ✓ Cari ve Banka Hareketleri · Hesap: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+    [sayfa 1796353330087] RC-RENDER {"background":false,"preview":false} at select (http://127.0.0.1:34719/assets/hof-report-center.js:275:5) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353330088] RC-RENDER {"background":false,"preview":false} at run (http://127.0.0.1:34719/assets/hof-report-center.js:576:7) | at select (http://127.0.0.1:34719/assets/hof-report-center.js:276:32) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353330207] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+    [test 1796353330492] clickDay  [data-param="from"]
+    [test 1796353330648] clickDay tamam
+    [test 1796353331639] clickDay rc [data-param="to"]
+    [test 1796353331781] clickDay tamam
+    [sayfa 1796353332910] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+  ✓ Fatura ve Banka Hareketleri · Hesap: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+    [sayfa 1796353333331] RC-RENDER {"background":false,"preview":false} at select (http://127.0.0.1:34719/assets/hof-report-center.js:275:5) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353333332] RC-RENDER {"background":false,"preview":false} at run (http://127.0.0.1:34719/assets/hof-report-center.js:576:7) | at select (http://127.0.0.1:34719/assets/hof-report-center.js:276:32) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353333441] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+    [test 1796353333763] clickDay  [data-param="from"]
+    [test 1796353333929] clickDay tamam
+    [test 1796353334929] clickDay rc [data-param="to"]
+    [test 1796353335094] clickDay tamam
+    [sayfa 1796353336201] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+  ✓ Taksit ve Banka Hareketleri · Hesap: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+    [sayfa 1796353336656] RC-RENDER {"background":false,"preview":false} at select (http://127.0.0.1:34719/assets/hof-report-center.js:275:5) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353336657] RC-RENDER {"background":false,"preview":false} at run (http://127.0.0.1:34719/assets/hof-report-center.js:576:7) | at select (http://127.0.0.1:34719/assets/hof-report-center.js:276:32) | at HTMLDivElement.onClick (http://127.0.0.1:34719/assets/hof-report-center.js:610:39)
+    [sayfa 1796353336721] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+    [test 1796353336981] clickDay  [data-param="from"]
+    [test 1796353337102] clickDay tamam
+    [test 1796353338092] clickDay rc [data-param="to"]
+    [test 1796353338253] clickDay tamam
+    [sayfa 1796353339270] RC-RENDER {"background":false,"preview":true} at run (http://127.0.0.1:34719/assets/hof-report-center.js:584:7)
+  ✓ Banka ve POS Hareketleri · Yol: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+
+  F1 TABLOSU (rapor | değişen süzgeç | önceki dönem | istek dönemi):
+    Cari Mizanı | Cari Türü (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Cari Ekstre | Fatura Kalemlerini Göster (check) | 2026-11-19 – 2026-11-29 | 2026-11-19 – 2026-11-29
+    Tüm Cari Hareketleri | Cari Türü (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Cari Bazında Tahsilat | Cari Türü (select) | 2026-11-19 – 2026-11-29 | 2026-11-19 – 2026-11-29
+    Grup Bazında Tahsilat ve Gecikme | Cari Türü (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Şüpheli Alacaklar | Durum (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Satış Faturaları | Cari (account) | 2026-11-19 – 2026-11-29 | 2026-11-19 – 2026-11-29
+    Alış Faturaları | Cari (account) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    İade Faturaları | Cari (account) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Çek / Senet Portföyü | Yön (select) |  – 2026-12-04 | 2026-11-19 – 2026-11-29
+    Taksit Tahsilatları | Grup (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Banka Bakiye Raporu | Hesap Grubu (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Banka Hareket Raporu | Banka Hesabı (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Banka Masraf Raporu | Banka Hesabı (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    POS Ödeme Takvimi | POS (select) |  – 2026-12-04 | 2026-11-19 – 2026-11-29
+    Faturası Beklenen Komisyonlar | POS (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    POS Satış Raporu | POS (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    POS Komisyon Raporu | POS (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Günlük Banka Raporu | Banka Hesabı (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Aylık Banka Raporu | Banka Hesabı (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Bankalar Arası Transfer Raporu | Banka Hesabı (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Kasa ve Banka Transfer Raporu | Banka Hesabı (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Cari ve Banka Hareketleri | Hesap (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Fatura ve Banka Hareketleri | Hesap (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Taksit ve Banka Hareketleri | Hesap (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Banka ve POS Hareketleri | Yol (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+  ✓ sayfada JavaScript hatası yok
+
+Senaryo BKT-2 F1 (Rapor Merkezi yazılan tarih aralığı): 48 geçti, 0 kaldı. Ekranlar: test/e2e/artifacts/senaryo-bkt2-rapor-merkezi-252

@@ -1,0 +1,25 @@
+
+> destekofis@2.5.1 test:senaryo-bkt2-rapor-merkezi-252
+> node --disable-warning=ExperimentalWarning test/e2e/senaryo-bkt2-rapor-merkezi-252.mjs
+
+
+■ Kurulum: yönetici girer, başlangıç tablosu; A Grubu, Ali Veli (60 gün önce 100, 10 gün önce 250 nakit tahsilat)
+  ✓ veri tabanı: Ali'nin 19.11.2026 – 29.11.2026 tahsilatı 250 (beklenen 250)
+  katalog: 64 rapor, tarih aralıklı 51, aralıkla birlikte başka süzgeci olan 26 (yalnız aralık / kategori: 25)
+
+■ 1. Raporlar → Tüm Raporlar
+
+■ 2. Cari Bazında Tahsilat: aralık yazılır (Ön İzle'ye basılmaz) → Grup: A Grubu → istek ve TOPLAM yazılan dönemle
+  ✗ beklenmeyen hata: locator.scrollIntoViewIfNeeded: Element is not attached to the DOM
+Call log:
+[2m  - attempting scroll into view action[22m
+[2m    - waiting for element to be stable[22m
+[2m    - element is not stable[22m
+[2m  - retrying scroll into view action[22m
+[2m    - waiting for element to be stable[22m
+
+    at clickDay (/home/user/ofis---y-netimi/test/e2e/senaryo-bkt2-rapor-merkezi-252.mjs:94:14)
+    at typeDate (/home/user/ofis---y-netimi/test/e2e/senaryo-bkt2-rapor-merkezi-252.mjs:100:9)
+    at /home/user/ofis---y-netimi/test/e2e/senaryo-bkt2-rapor-merkezi-252.mjs:196:9
+
+Senaryo BKT-2 F1 (Rapor Merkezi yazılan tarih aralığı): 1 geçti, 1 kaldı. Ekranlar: test/e2e/artifacts/senaryo-bkt2-rapor-merkezi-252

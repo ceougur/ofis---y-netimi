@@ -1,0 +1,32 @@
+{
+  "ad": "ana-ci3-bkt2-utc",
+  "komut": "npm run test:senaryo-bkt2-rapor-merkezi-252",
+  "commit": "fa6745e6636d40c490c428611a780c02d1042cdd",
+  "dal": "claude/epic-thompson-w0lc2l",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T15:52:34.233Z",
+  "sure_sn": 142.5,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 48,
+    "gecen": 48,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/ana-ci3/kanit/2026-12-04/ana-ci3-bkt2-utc.log",
+  "klasor": "/home/user/ofis---y-netimi",
+  "ham_cikti_sha256": "43d46cbb80abded1fffc2ce63875c36d91a62e324057118643baa59a25c49232",
+  "ham_cikti_bayt": 10069
+}
