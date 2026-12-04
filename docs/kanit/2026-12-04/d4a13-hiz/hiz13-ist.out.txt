@@ -1,0 +1,92 @@
+kilit alındı 23:21:58 · yük 1.25 1.30 1.51 · bellek boş 11 GB
+=== sifirla-devirsiz yeni · 23:22:58 · yük 0.49 1.07 1.42 · GEÇERLİ
+çıkış 0
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-a507ce995fd66ff2e · TZ Europe/Istanbul · yük 0.49 1.07 1.42
+taslak silme: 424 taslak, 0 başarısız (hazırlık)
+devirsiz-genelBakis: 200 · ms 9185 / 106 / 97 (medyan 106) · döngü en çok 9186 · özet 8ab25614a7a78741 · satır null
+devirsiz-cariListesi: 200 · ms 589 / 581 / 622 (medyan 589) · döngü en çok 619 · özet ae7426c2411a9e9d · satır null
+devirsiz-cariDetay: 200 · ms 176 / 164 / 172 (medyan 172) · döngü en çok 174 · özet 45e6c163a4b37ca5 · satır null
+devirsiz-cariMizani2026: 200 · ms 1434 / 1197 / 1045 (medyan 1197) · döngü en çok 1432 · özet 744e33fe649ac4d8 · satır 200
+devirsiz-cariMizani2027: 200 · ms 1149 / 1301 / 1150 (medyan 1150) · döngü en çok 1300 · özet 1d6fa9947dcaceb8 · satır 200
+devirsiz-cariEkstre: 200 · ms 185 / 167 / 166 (medyan 167) · döngü en çok 166 · özet d2fbf4b4ed54b680 · satır 97
+devirsiz-hesapMizani: 200 · ms 2477 / 2492 / 2309 (medyan 2477) · döngü en çok 0 · özet ce789f2f77ee4019 · satır 34
+devirsiz-evrakKarti: 200 · ms 3 / 1 / 1 (medyan 1) · döngü en çok 0 · özet 4df2685c06984dbf · satır null
+devirsiz-cariTuru: 200  · ms 77 · döngü en çok 76
+devirsiz-sifirla: 200 · ms 3960 · döngü en çok 0 · kilit  · vat 0 · göç60 0 · göç63 0 · 
+--- sonda yük 1.43 1.19 1.43
+=== sifirla-devirsiz eski · 23:23:57 · yük 1.43 1.19 1.43 · GEÇERLİ
+çıkış 0
+kod /dev/shm/d4a13-eski · TZ Europe/Istanbul · yük 1.43 1.19 1.43
+taslak silme: 424 taslak, 0 başarısız (hazırlık)
+devirsiz-genelBakis: 200 · ms 9396 / 144 / 136 (medyan 144) · döngü en çok 9395 · özet 8ab25614a7a78741 · satır null
+devirsiz-cariListesi: 200 · ms 655 / 582 / 594 (medyan 594) · döngü en çok 591 · özet ae7426c2411a9e9d · satır null
+devirsiz-cariDetay: 200 · ms 193 / 184 / 169 (medyan 184) · döngü en çok 191 · özet 45e6c163a4b37ca5 · satır null
+devirsiz-cariMizani2026: 200 · ms 1402 / 1352 / 1236 (medyan 1352) · döngü en çok 0 · özet 744e33fe649ac4d8 · satır 200
+devirsiz-cariMizani2027: 200 · ms 1227 / 1471 / 1401 (medyan 1401) · döngü en çok 1470 · özet 1d6fa9947dcaceb8 · satır 200
+devirsiz-cariEkstre: 200 · ms 178 / 174 / 171 (medyan 174) · döngü en çok 176 · özet d2fbf4b4ed54b680 · satır 97
+devirsiz-hesapMizani: 200 · ms 2368 / 2135 / 2091 (medyan 2135) · döngü en çok 0 · özet ce789f2f77ee4019 · satır 34
+devirsiz-evrakKarti: 200 · ms 3 / 1 / 1 (medyan 1) · döngü en çok 0 · özet 4df2685c06984dbf · satır null
+devirsiz-cariTuru: 200  · ms 76 · döngü en çok 75
+devirsiz-sifirla: 200 · ms 4045 · döngü en çok 0 · kilit  · vat 0 · göç60 0 · göç63 0 · 
+--- sonda yük 1.37 1.22 1.43
+=== devirli yeni · 23:24:58 · yük 1.37 1.22 1.43 · GEÇERLİ
+çıkış 0
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-a507ce995fd66ff2e · TZ Europe/Istanbul · yük 1.37 1.22 1.43
+taslak silme: 424 taslak, 0 başarısız (hazırlık)
+devirsiz-genelBakis: 200 · ms 9561 / 111 / 120 (medyan 120) · döngü en çok 9563 · özet 8ab25614a7a78741 · satır null
+devirsiz-cariListesi: 200 · ms 740 / 714 / 633 (medyan 714) · döngü en çok 710 · özet ae7426c2411a9e9d · satır null
+devirsiz-cariDetay: 200 · ms 132 / 129 / 133 (medyan 132) · döngü en çok 130 · özet 45e6c163a4b37ca5 · satır null
+devirsiz-cariMizani2026: 200 · ms 1127 / 1000 / 1175 (medyan 1127) · döngü en çok 1174 · özet 744e33fe649ac4d8 · satır 200
+devirsiz-cariMizani2027: 200 · ms 1091 / 1087 / 1032 (medyan 1087) · döngü en çok 0 · özet 1d6fa9947dcaceb8 · satır 200
+devirsiz-cariEkstre: 200 · ms 159 / 131 / 124 (medyan 131) · döngü en çok 158 · özet d2fbf4b4ed54b680 · satır 97
+devirsiz-hesapMizani: 200 · ms 2374 / 2654 / 2673 (medyan 2654) · döngü en çok 0 · özet ce789f2f77ee4019 · satır 34
+devirsiz-evrakKarti: 200 · ms 4 / 2 / 2 (medyan 2) · döngü en çok 0 · özet 4df2685c06984dbf · satır null
+mahsup: 51 ay yazıldı
+onIzleme2 done 16443 ms · DURDURUR []
+kuru koşu done 43379 ms · kırmızı değişmez YOK
+onIzleme3 done 14676 ms · DURDURUR []
+takas done 47096 ms · ""
+yeni yıl Mutabakat 2660 ms: 92 / 92
+devirli-genelBakis: 200 · ms 675 / 42 / 39 (medyan 42) · döngü en çok 674 · özet 94a91ae92f7102a1 · satır null
+devirli-cariListesi: 200 · ms 573 / 568 / 626 (medyan 573) · döngü en çok 622 · özet 45a00f05c2249a50 · satır null
+devirli-cariDetay: 200 · ms 18 / 14 / 13 (medyan 14) · döngü en çok 17 · özet 06d036da4f5e9c47 · satır null
+devirli-cariMizani2026: 200 · ms 536 / 476 / 465 (medyan 476) · döngü en çok 475 · özet 87acb1932d786566 · satır 200
+devirli-cariMizani2027: 200 · ms 590 / 454 / 431 (medyan 454) · döngü en çok 0 · özet 1d6fa9947dcaceb8 · satır 200
+devirli-cariEkstre: 200 · ms 13 / 12 / 11 (medyan 12) · döngü en çok 0 · özet f644dc5e960ed204 · satır 40
+devirli-hesapMizani: 200 · ms 974 / 998 / 1040 (medyan 998) · döngü en çok 0 · özet af400710265aca63 · satır 19
+devirli-evrakKarti: 200 · ms 3 / 1 / 1 (medyan 1) · döngü en çok 0 · özet 427e83302763fe24 · satır null
+devirli-cariTuru: 409 devir-account-type · ms 3 · döngü en çok 0
+devirli-sifirla: 200 · ms 671 · döngü en çok 0 · kilit 2026-12-31 · vat 0 · göç60 0 · göç63 0 · 
+yük (sonda) 1.14 1.19 1.33
+--- sonda yük 1.14 1.19 1.33
+=== devirli eski · 23:31:40 · yük 1.14 1.19 1.33 · GEÇERLİ
+çıkış 0
+kod /dev/shm/d4a13-eski · TZ Europe/Istanbul · yük 1.14 1.19 1.33
+taslak silme: 424 taslak, 0 başarısız (hazırlık)
+devirsiz-genelBakis: 200 · ms 9725 / 117 / 106 (medyan 117) · döngü en çok 9731 · özet 8ab25614a7a78741 · satır null
+devirsiz-cariListesi: 200 · ms 573 / 617 / 559 (medyan 573) · döngü en çok 612 · özet ae7426c2411a9e9d · satır null
+devirsiz-cariDetay: 200 · ms 146 / 158 / 142 (medyan 146) · döngü en çok 144 · özet 45e6c163a4b37ca5 · satır null
+devirsiz-cariMizani2026: 200 · ms 1288 / 1348 / 1282 (medyan 1288) · döngü en çok 1277 · özet 744e33fe649ac4d8 · satır 200
+devirsiz-cariMizani2027: 200 · ms 1407 / 1187 / 1149 (medyan 1187) · döngü en çok 1405 · özet 1d6fa9947dcaceb8 · satır 200
+devirsiz-cariEkstre: 200 · ms 158 / 178 / 143 (medyan 158) · döngü en çok 177 · özet d2fbf4b4ed54b680 · satır 97
+devirsiz-hesapMizani: 200 · ms 2623 / 2909 / 2747 (medyan 2747) · döngü en çok 0 · özet ce789f2f77ee4019 · satır 34
+devirsiz-evrakKarti: 200 · ms 4 / 2 / 2 (medyan 2) · döngü en çok 0 · özet 4df2685c06984dbf · satır null
+mahsup: 51 ay yazıldı
+onIzleme2 done 14935 ms · DURDURUR []
+kuru koşu done 45608 ms · kırmızı değişmez YOK
+onIzleme3 done 15614 ms · DURDURUR []
+takas done 44365 ms · ""
+yeni yıl Mutabakat 2347 ms: 92 / 92
+devirli-genelBakis: 200 · ms 608 / 37 / 35 (medyan 37) · döngü en çok 607 · özet 94a91ae92f7102a1 · satır null
+devirli-cariListesi: 200 · ms 537 / 564 / 577 (medyan 564) · döngü en çok 575 · özet 45a00f05c2249a50 · satır null
+devirli-cariDetay: 200 · ms 19 / 11 / 10 (medyan 11) · döngü en çok 18 · özet 06d036da4f5e9c47 · satır null
+devirli-cariMizani2026: 200 · ms 478 / 463 / 461 (medyan 463) · döngü en çok 0 · özet 87acb1932d786566 · satır 200
+devirli-cariMizani2027: 200 · ms 475 / 492 / 538 (medyan 492) · döngü en çok 537 · özet 1d6fa9947dcaceb8 · satır 200
+devirli-cariEkstre: 200 · ms 15 / 12 / 12 (medyan 12) · döngü en çok 0 · özet f644dc5e960ed204 · satır 40
+devirli-hesapMizani: 200 · ms 987 / 963 / 918 (medyan 963) · döngü en çok 0 · özet af400710265aca63 · satır 19
+devirli-evrakKarti: 200 · ms 3 / 1 / 1 (medyan 1) · döngü en çok 0 · özet 427e83302763fe24 · satır null
+devirli-cariTuru: 409 devir-account-type · ms 3 · döngü en çok 0
+devirli-sifirla: 200 · ms 599 · döngü en çok 0 · kilit 2026-12-31 · vat 0 · göç60 1 · göç63 0 · 
+yük (sonda) 1.33 1.21 1.28
+--- sonda yük 1.33 1.21 1.28
+=== bitti 23:38:31 · 1.33 1.21 1.28 1/135 14095

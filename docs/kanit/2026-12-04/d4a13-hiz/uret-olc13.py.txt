@@ -1,0 +1,27 @@
+import sys
+p = sys.argv[1]
+s = open(p, encoding="utf-8").read()
+def rep(old, new):
+    global s
+    assert s.count(old) == 1, old[:80]
+    s = s.replace(old, new)
+rep("// D4a TUR 12 — İş 7 hız", "// D4a TUR 13 — kanıt 7 hız (olc12'den: uret-olc13.py; değişen yollar O1: cari kartı / Cari Mizanı / Cari Ekstre / Cari Listesi / Genel Bakış — kartların eski kural ayrımı; O2: Şirket Verisini Sıfırla). Eski TUR 12 başlığı: İş 7 hız")
+rep('''const READS = () => [
+  ["genelBakis", "/api/workspace/overview"],
+  ["cariDetay", `/api/workspace/accounts/${bigAccount()}`],
+  ["evrakKarti", `/api/workspace/cheques/${anyCheque()}`],
+];''', '''const READS = () => [
+  ["genelBakis", "/api/workspace/overview"],
+  ["cariListesi", "/api/workspace/accounts?status=all"],
+  ["cariDetay", `/api/workspace/accounts/${bigAccount()}`],
+  ["cariMizani2026", "/api/workspace/report-center/mizan?from=2026-01-01&to=2026-12-31"],
+  ["cariMizani2027", "/api/workspace/report-center/mizan?from=2027-01-01&to=2027-12-31"],
+  ["cariEkstre", `/api/workspace/report-center/cari-ekstre?from=2026-01-01&to=2027-12-31&account=${bigAccount()}`],
+  ["hesapMizani", "/api/workspace/report-center/hesap-mizani?from=2026-01-01&to=2027-12-31"],
+  ["evrakKarti", `/api/workspace/cheques/${anyCheque()}`],
+];''')
+rep('''kilit: app.store.setting("ledger.lockedUntil", ""), vat: app.store.get("SELECT COUNT(*) AS n FROM vat_openings").n };''',
+    '''kilit: app.store.setting("ledger.lockedUntil", ""), vat: app.store.get("SELECT COUNT(*) AS n FROM vat_openings").n, ...Object.fromEntries(["payment_openings", "vat_invoice_openings"].map(t => [t, app.store.get("SELECT 1 AS f FROM sqlite_master WHERE type = 'table' AND name = ?", t) ? app.store.get(`SELECT COUNT(*) AS n FROM ${t}`).n : null])) };''')
+rep('''· vat ${out.olcum[tag].vat} · ''', '''· vat ${out.olcum[tag].vat} · göç60 ${out.olcum[tag].payment_openings} · göç63 ${out.olcum[tag].vat_invoice_openings} · ''')
+open(p, "w", encoding="utf-8").write(s)
+print("ok")
