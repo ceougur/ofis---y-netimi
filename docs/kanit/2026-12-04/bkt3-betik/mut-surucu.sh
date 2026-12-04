@@ -5,6 +5,7 @@ Y="$S/yuk-kilit.sh"
 B=$S/bkt3
 T=test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs
 export YUK_KILIT_BEKLE=2700
+timeout -k 5 3600 bash "$Y" bash "$B/run-e2e.sh" e2e1b "UTC Europe/Istanbul" yeni test/e2e/senaryo-bkt3-canli-yukleme-252.mjs > "$B/e2e1b.log" 2>&1; echo "e2e1b bitti $?" >> "$B/surucu.log"
 timeout -k 5 3000 bash "$Y" bash -c "
   bash $B/mut.sh m1-acilisi-katmama birim $T
   bash $B/mut.sh m2-iki-kez-katma birim $T
@@ -21,4 +22,5 @@ timeout -k 5 3600 bash "$Y" bash -c "
   bash $B/mut.sh m8-403-isaretleme e2e test/e2e/senaryo-bkt3-canli-yukleme-252.mjs
   bash $B/mut.sh m9-isaretsiz-de-yukleme e2e test/e2e/senaryo-bkt3-canli-yukleme-252.mjs
   bash $B/mut.sh m11-tablo-isaret-koymama e2e test/e2e/senaryo-bkt3-canli-yukleme-252.mjs
+  bash $B/mut.sh m12-rapor-merkezi-yeniden-denememe e2e test/e2e/senaryo-bkt3-canli-yukleme-252.mjs
 " > "$B/mut3.log" 2>&1; echo "mut3 bitti $?" >> "$B/surucu.log"

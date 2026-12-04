@@ -1,0 +1,252 @@
+(node:4498) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+■ Kurulum: yönetici girer, başlangıç tablosu yüklenir
+
+■ 1. Gruplar, cariler, taksit, her yoldan tahsilat (programın kendi uçları)
+  ✓ veri tabanı bugün: A 1500, B 70, Grupsuz 0 (beklenen 1.500 / 70 / 0)
+
+■ 2. Raporlar → Tüm Raporlar → 'Grup Bazında Tahsilat ve Gecikme' (Enter ile) → Bugün
+  ✓ dönem düğmeleri: Bugün, Dün, Bu Hafta, Bu Ay, Geçen Ay, Son 30 Gün, Bu Yıl, Tüm Zamanlar
+  ✓ ilk açılış Bu Yıl (kalıcı ürün kararı)
+  ✓ sütunlar: Grup, Cari, Net Bakiye, Taksitlerden Kalan, Gecikmiş Borç, Geciken Taksit, Geciken Taksit Tutarı, Tahsilat, Nakit, POS, Havale / EFT, Çek, Senet
+  ✓ satırlar: A Grubu, › 1. Sınıf, › 2. Sınıf, B Grubu, Grupsuz
+  ✓ A Grubu: ["A Grubu","3","₺1.500,00","₺2.700,00","₺700,00","1","₺700,00","₺1.500,00","₺100,00","₺200,00","₺300,00","₺400,00","₺500,00"] (veri tabanı 1500)
+  ✓ alt gruplar 600 + 900 = A Grubu
+  ✓ B Grubu ₺70,00, Grupsuz 1 cari
+  ✓ A Grubu geciken: 1 / ₺700,00 (beklenen 1 / 700)
+  ✓ TOPLAM: ["TOPLAM","5","₺1.430,00","₺2.700,00","₺700,00","1","₺700,00","₺1.570,00","₺170,00","₺200,00","₺300,00","₺400,00","₺500,00"] (Tahsilat 1.570, Cari 5)
+  ✓ alt grup satırları girintili: 18px, 18px
+
+■ 3. Grup raporu PDF ve Excel: satır sayısı ve TOPLAM ekranla aynı
+  ✓ PDF: TOPLAM ve 1.570,00 (200)
+  ✓ Excel: 5 satır (ekran 5), TOPLAM Tahsilat 1570
+
+■ 4. Cari Bazında Tahsilat: Grup (klavye: Tab + ok tuşu) → A Grubu; Alt Grup → 1. Sınıf; ders 57 stil
+  ✓ Tüm Gruplar: Toplam ₺1.570,00 (= grup raporu TOPLAM 1.570)
+  ✓ süzgeç adları: Cari Türü, Grup, Alt Grup
+  ✓ grup seçilmeden Alt Grup pasif
+  ✓ Tab ile Cari Türü'nden Grup'a geçildi (group)
+  ✓ A Grubu: Ece Öğrenci, Ela Öğrenci, Elif Öğrenci · Toplam ₺1.500,00 · 04.12.2026 – 04.12.2026 · Tüm cariler · Grup: A Grubu
+  ✓ Alt Grup seçenekleri A'nınkiler: Tüm Alt Gruplar, 1. Sınıf, 2. Sınıf, Alt Grupsuz
+  ✓ A › 1. Sınıf: [["2","Ela Öğrenci","₺300,00","","","","₺300,00","2","04.12.2026"],["1","Elif Öğrenci","","₺300,00","","","₺300,00","1","04.12.2026"]] · 04.12.2026 – 04.12.2026 · Tüm cariler · Grup: A Grubu › 1. Sınıf
+  ✓ ders 57: aynı satırdaki kutular aynı (yazı ailesi / punto / yükseklik / çerçeve): [["from","12.5px","32px","1px"],["to","12.5px","32px","1px"],["type","12.5px","32px","1px"],["group","12.5px","32px","1px"],["subgroup","12.5px","32px","1px"]]
+  ✓ Excel bağı seçili grubu taşır: /api/workspace/report-center/cari-tahsilat/xlsx?from=2026-12-04&to=2026-12-04&group=group-9182c374-f3d3-4028-9625-93fe267dc599&subgroup=group-55eaffb0-874d-43ae-b16c-bc6d069c3626
+
+■ 5. Geciken Taksitler: Grup B → boş; Grup A → Elif'in 1. taksiti; Grupsuz → boş
+  ✓ B Grubu: geciken yok ([]) · 04.12.2026 itibarıyla · Grup: B Grubu
+  ✓ A Grubu: [["14.11.2026","Elif Öğrenci","Elif Öğrenci","","1. taksit","₺1.000,00","₺300,00","₺700,00","20 gün gecikti"]]
+
+■ 6. Taksit Tahsilatları (Bugün): Grupsuz → boş; A Grubu → Elif 300. Hatırlanan seçim: Cari Bazında Tahsilat'a dönünce A › 1. Sınıf seçili
+  ✓ Grupsuz: taksit tahsilatı yok (0) · 04.12.2026 – 04.12.2026 · Grup: Grupsuz
+  ✓ A Grubu: [["04.12.2026","1","Elif Öğrenci","Elif Öğrenci","","Tahsilat","Nakit / havale","₺300,00","","Ofis yöneticisi"]]
+  ✓ hatırlandı: A Grubu › 1. Sınıf · 04.12.2026 – 04.12.2026 · Tüm cariler · Grup: A Grubu › 1. Sınıf
+
+■ 6b. M09 / M33: A › 1. Sınıf seçiliyken Grup → B Grubu: alt grup sıfırlanır (istek alt grupsuz), pasif seçici nedenini yazar
+  ✓ M33 (istek sürerken): B Grubu seçilir seçilmez Alt Grup pasif ve nedeni görünür: {"disabled":true,"text":"Alt Grubu Yok","options":["Alt Grubu Yok"],"title":"Seçilen grubun alt grubu yok.","busy":"true"}
+  ✓ M09: B Grubu → [["4","Can Öğrenci","₺70,00","","","","₺70,00","1","04.12.2026"]] · Toplam ₺70,00 · 04.12.2026 – 04.12.2026 · Tüm cariler · Grup: B Grubu (beklenen Can 70, alt grup yok)
+  ✓ M09: Excel bağında eski alt grup yok: /api/workspace/report-center/cari-tahsilat/xlsx?from=2026-12-04&to=2026-12-04&group=group-fa5a2b6d-cc75-47c2-ba78-7e7756065cc2
+  ✓ M33: alt grubu olmayan grupta Alt Grup pasif ve nedeni görünür: {"disabled":true,"text":"Alt Grubu Yok","options":["Alt Grubu Yok"],"title":"Seçilen grubun alt grubu yok."}
+  ✓ M33 (istek sürerken): Tüm Gruplar seçilir seçilmez Alt Grup pasif ve nedeni görünür: {"disabled":true,"text":"Önce Grup Seçin","options":["Önce Grup Seçin"],"title":"Alt grup seçmek için önce grubu seçin.","busy":"true"}
+  ✓ M33: grup seçilmeden Alt Grup pasif ve nedeni görünür: {"disabled":true,"text":"Önce Grup Seçin","options":["Önce Grup Seçin"],"title":"Alt grup seçmek için önce grubu seçin."}
+  ✓ M33 (istek sürerken): A Grubu seçilir seçilmez Alt Grup etkin: {"disabled":false,"text":"Tüm Alt Gruplar","options":["Tüm Alt Gruplar","1. Sınıf","2. Sınıf","Alt Grupsuz"],"title":"","busy":"true"}
+  ✓ M33: alt gruplu grupta Alt Grup etkin: {"disabled":false,"text":"Tüm Alt Gruplar","options":["Tüm Alt Gruplar","1. Sınıf","2. Sınıf","Alt Grupsuz"],"title":""}
+  ✓ ders 57: pasif / etkin Alt Grup komşularıyla aynı stil: [["from","12.5px","32px","1px"],["to","12.5px","32px","1px"],["type","12.5px","32px","1px"],["group","12.5px","32px","1px"],["subgroup","12.5px","32px","1px"]]
+
+■ 6c. M32: hatırlanan grup silinince rapor Tüm Gruplar'la açılır
+  ✓ C Grubu hatırlandı: {"group":"group-e2eb1f68-0254-4875-9bea-e33380828bbb","subgroup":""}
+  ✓ M32: silinmiş grup yerine Tüm Gruplar: seçici ["","Tüm Gruplar"] · /api/workspace/report-center/cari-tahsilat/xlsx?from=2026-12-04&to=2026-12-04 · 04.12.2026 – 04.12.2026 · Tüm cariler
+  ✓ M32: Tüm Gruplar bugün Toplam ₺1.570,00 (beklenen 1.570)
+
+■ 6d. M10: Bu Hafta = pazartesi–pazar (bugün; hafta başı, ay sonu, yıl sonu, pazar — tarayıcı saati sabitlenerek)
+  ✓ bugün (2026-12-04) Bu Hafta: 2026-11-30 – 2026-12-06 (beklenen 2026-11-30 – 2026-12-06)
+  ✓ M10 hafta başı (pazartesi), yıl dönümünü aşar: 2026-12-28 → 2026-12-28 – 2027-01-03 (beklenen 2026-12-28 – 2027-01-03)
+  ✓ M10 yıl sonu (perşembe): 2026-12-31 → 2026-12-28 – 2027-01-03 (beklenen 2026-12-28 – 2027-01-03)
+  ✓ M10 ay sonu (pazartesi): 2026-11-30 → 2026-11-30 – 2026-12-06 (beklenen 2026-11-30 – 2026-12-06)
+  ✓ M10 pazar (yıl başı): 2027-01-03 → 2026-12-28 – 2027-01-03 (beklenen 2026-12-28 – 2027-01-03)
+  ✓ M10 ay başı pazar (şubat sonu): 2026-03-01 → 2026-02-23 – 2026-03-01 (beklenen 2026-02-23 – 2026-03-01)
+
+■ 7. Telefon genişliği (390 px): sayfa yatay taşmaz; süzgeçler sığar
+  ✓ yatay taşma yok: belge 390 px, pencere 390 px
+  ✓ seçiciler ekranda: sağ kenarlar 162, 289, 194
+  ✓ alt grup adı tek satırda (yükseklik 20, 20 px; satır 19.5 px)
+  ✓ Mutabakat Testi tutarlı
+  ✓ sayfada JavaScript hatası yok
+
+Senaryo Mİ-2 (d) (Rapor Merkezi gruba göre rapor): 50 geçti, 0 kaldı. Ekranlar: ../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/bkt3/ekran/senaryo-grup-raporu-252-yeni-Europe_Istanbul
+
+[kanit] bkt3-e2e3-senaryo-grup-raporu-252-yeni-Europe_Istanbul: GEÇTİ · çıkış 0 · 50/50 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 20139d8 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+senaryo-grup-raporu-252 yeni Europe/Istanbul çıkış 0
+(node:4905) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+■ Kurulum: yönetici girer, başlangıç tablosu; A Grubu, Ali Veli (60 gün önce 100, 10 gün önce 250 nakit tahsilat)
+  ✓ veri tabanı: Ali'nin 19.11.2026 – 29.11.2026 tahsilatı 250 (beklenen 250)
+  katalog: 64 rapor, tarih aralıklı 51, aralıkla birlikte başka süzgeci olan 26 (yalnız aralık / kategori: 25)
+
+■ 1. Raporlar → Tüm Raporlar
+
+■ 2. Cari Bazında Tahsilat: aralık yazılır (Ön İzle'ye basılmaz) → Grup: A Grubu → istek ve TOPLAM yazılan dönemle
+  ✓ istek dönemi 2026-11-19 – 2026-11-29 (beklenen yazılan 2026-11-19 – 2026-11-29; önceki dönem 2026-01-01 – 2026-12-31); yazım sırasında istek 0
+  ✓ kutular korundu: 2026-11-19 – 2026-11-29, seçili dönem düğmesi "", not ""
+  ✓ TOPLAM 250 = satırlar 250 = veri tabanı 250 (Ali; Bu Yıl olsaydı 350)
+  ✓ rapor başlığı dönemi: 19.11.2026 – 29.11.2026 · Tüm cariler · Grup: A Grubu
+
+■ 3. Geçersiz aralık: yarım tarih → Grup değişir → önceki dönem + neden kutuların altında; bitiş < başlangıç; Ön İzle istek göndermez; dönem düğmesi notu siler
+  ✓ yarım tarih: istek önceki dönemle 2026-11-19 – 2026-11-29
+  ✓ neden görünür: "Tarih eksik ya da hatalı yazıldı; rapor önceki dönemle (19.11.2026 – 29.11.2026) gösteriliyor."
+  ✓ kutular rapordaki dönemi gösterir: 2026-11-19 – 2026-11-29
+  ✓ ders 57: not varken denetimlerin stili aynı: [["from","12.5px","32px"],["to","12.5px","32px"],["type","12.5px","32px"],["group","12.5px","32px"],["subgroup","12.5px","32px"]]
+  ✓ 390 px: yatay taşma yok (belge 390 / pencere 390), not sağ kenarı 340
+  ✓ bitiş < başlangıç: istek önceki dönemle 2026-11-19 – 2026-11-29, grup uygulandı (19.11.2026 – 29.11.2026 · Tüm cariler · Grup: A Grubu)
+  ✓ neden: "Başlangıç tarihi bitiş tarihinden sonra olamaz; rapor önceki dönemle (19.11.2026 – 29.11.2026) gösteriliyor."
+  ✓ Ön İzle (bitiş < başlangıç): istek 0, not "Başlangıç tarihi bitiş tarihinden sonra olamaz; rapor önceki", bildirim "Başlangıç tarihi bitiş tarihinden sonra olamaz.Kopyala×"
+  ✓ Ön İzle (yarım tarih): istek 0 (önceden boş tarih sayılıp gidiyordu), not "Tarih eksik ya da hatalı yazıldı; rapor önceki dönemle (19.1"
+  ✓ dönem düğmesi (Bu Ay) notu sildi: not "", düğme thisMonth
+  ✓ Ön İzle (geçerli): istek 2026-11-19 – 2026-11-29, düğme ""
+
+■ 4. Canlı yenileme yazım sürerken: kutular korunur (arka plan yenilemesi yazılanı UYGULAMAZ), sonra süzgeç değişince yazılan alınır
+  ✓ canlı yenileme: 1 sessiz istek, dönemi 2026-01-01 – 2026-12-31 (uygulanmış dönem 2026-01-01 – 2026-12-31)
+  ✓ yazılan kutularda kaldı: 2026-11-19 – 2026-11-29
+  ✓ sonra Cari Türü değişti: istek 2026-11-19 – 2026-11-29
+
+■ 5. Cari seçici ve Sütunlar yolları (onPick, sütun kaydı)
+  ✓ Satış Faturaları: cari seçilince istek 2026-11-19 – 2026-11-29 (?from=2026-11-19&to=2026-11-29&account=account-d99d36ec-06bd-4fca-81d5-a6696acce95f&hofCompany=sirke)
+  ✓ Cari Ekstre · Sütunlar (Tarih gizlendi): istek 2026-11-19 – 2026-11-29, kutular 2026-11-19 – 2026-11-29
+
+■ 6. Bütün tarih aralıklı ve başka süzgeçli raporlar (26): aralık klavyeyle yazılır → başka süzgeç değişir → istek dönemi = yazılan
+  ✓ Cari Mizanı · Cari Türü: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+  ✓ Cari Ekstre · Fatura Kalemlerini Göster: istek 2026-11-19 – 2026-11-29 (önce 2026-11-19 – 2026-11-29); kutular 2026-11-19 – 2026-11-29
+  ✓ Tüm Cari Hareketleri · Cari Türü: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+  ✓ Cari Bazında Tahsilat · Cari Türü: istek 2026-11-19 – 2026-11-29 (önce 2026-11-19 – 2026-11-29); kutular 2026-11-19 – 2026-11-29
+  ✓ Grup Bazında Tahsilat ve Gecikme · Cari Türü: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+  ✓ Şüpheli Alacaklar · Durum: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+  ✓ Satış Faturaları · Cari: istek 2026-11-19 – 2026-11-29 (önce 2026-11-19 – 2026-11-29); kutular 2026-11-19 – 2026-11-29
+  ✓ Alış Faturaları · Cari: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+  ✓ İade Faturaları · Cari: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+  ✓ Çek / Senet Portföyü · Yön: istek 2026-11-19 – 2026-11-29 (önce  – 2026-12-04); kutular 2026-11-19 – 2026-11-29
+  ✓ Taksit Tahsilatları · Grup: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+  ✓ Banka Bakiye Raporu · Hesap Grubu: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+  ✓ Banka Hareket Raporu · Banka Hesabı: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+(node:4905) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ Banka Masraf Raporu · Banka Hesabı: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+  ✓ POS Ödeme Takvimi · POS: istek 2026-11-19 – 2026-11-29 (önce  – 2026-12-04); kutular 2026-11-19 – 2026-11-29
+  ✓ Faturası Beklenen Komisyonlar · POS: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+  ✓ POS Satış Raporu · POS: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+  ✓ POS Komisyon Raporu · POS: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+  ✓ Günlük Banka Raporu · Banka Hesabı: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+(node:4905) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ Aylık Banka Raporu · Banka Hesabı: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+  ✓ Bankalar Arası Transfer Raporu · Banka Hesabı: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+  ✓ Kasa ve Banka Transfer Raporu · Banka Hesabı: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+  ✓ Cari ve Banka Hareketleri · Hesap: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+(node:4905) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ Fatura ve Banka Hareketleri · Hesap: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+(node:4905) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ Taksit ve Banka Hareketleri · Hesap: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+  ✓ Banka ve POS Hareketleri · Yol: istek 2026-11-19 – 2026-11-29 (önce 2026-01-01 – 2026-12-31); kutular 2026-11-19 – 2026-11-29
+
+  F1 TABLOSU (rapor | değişen süzgeç | önceki dönem | istek dönemi):
+    Cari Mizanı | Cari Türü (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Cari Ekstre | Fatura Kalemlerini Göster (check) | 2026-11-19 – 2026-11-29 | 2026-11-19 – 2026-11-29
+    Tüm Cari Hareketleri | Cari Türü (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Cari Bazında Tahsilat | Cari Türü (select) | 2026-11-19 – 2026-11-29 | 2026-11-19 – 2026-11-29
+    Grup Bazında Tahsilat ve Gecikme | Cari Türü (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Şüpheli Alacaklar | Durum (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Satış Faturaları | Cari (account) | 2026-11-19 – 2026-11-29 | 2026-11-19 – 2026-11-29
+    Alış Faturaları | Cari (account) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    İade Faturaları | Cari (account) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Çek / Senet Portföyü | Yön (select) |  – 2026-12-04 | 2026-11-19 – 2026-11-29
+    Taksit Tahsilatları | Grup (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Banka Bakiye Raporu | Hesap Grubu (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Banka Hareket Raporu | Banka Hesabı (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Banka Masraf Raporu | Banka Hesabı (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    POS Ödeme Takvimi | POS (select) |  – 2026-12-04 | 2026-11-19 – 2026-11-29
+    Faturası Beklenen Komisyonlar | POS (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    POS Satış Raporu | POS (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    POS Komisyon Raporu | POS (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Günlük Banka Raporu | Banka Hesabı (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Aylık Banka Raporu | Banka Hesabı (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Bankalar Arası Transfer Raporu | Banka Hesabı (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Kasa ve Banka Transfer Raporu | Banka Hesabı (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Cari ve Banka Hareketleri | Hesap (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Fatura ve Banka Hareketleri | Hesap (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Taksit ve Banka Hareketleri | Hesap (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+    Banka ve POS Hareketleri | Yol (select) | 2026-01-01 – 2026-12-31 | 2026-11-19 – 2026-11-29
+  ✓ sayfada JavaScript hatası yok
+
+Senaryo BKT-2 F1 (Rapor Merkezi yazılan tarih aralığı): 48 geçti, 0 kaldı. Ekranlar: ../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/bkt3/ekran/senaryo-bkt2-rapor-merkezi-252-yeni-Europe_Istanbul
+
+[kanit] bkt3-e2e3-senaryo-bkt2-rapor-merkezi-252-yeni-Europe_Istanbul: GEÇTİ · çıkış 0 · 48/48 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 20139d8 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+senaryo-bkt2-rapor-merkezi-252 yeni Europe/Istanbul çıkış 0
+(node:6441) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+■ Kurulum: yönetici girer, başlangıç tablosu yüklenir
+
+■ 1. Grup aç + cari (ekrandan, + Yeni Cari formunda '+ Yeni Grup Yaz…')
+  ✓ Elif: grup "A Grubu" › "1. Sınıf" (veri tabanı)
+  ✓ Can: grup "B Grubu"
+  ✓ Deniz: grupsuz
+
+■ 2. Taksit (programın kendi ucu) + her yoldan tahsilat (Elif: ekrandan Nakit / POS / Havale; Can: çek + senet)
+  ✓ veri tabanı Elif bugün: nakit 100 (taksite 100), POS 200, havale 300 (beklenen 100 taksite / 200 / 300)
+  ✓ veri tabanı Can bugün: çek 400, senet 500 (beklenen 400 / 500)
+
+■ 3. Grup Özeti (gerçek tıklama): dönem kendiliğinden Bugün; satırlar ve TOPLAM
+  ✓ dönem "today" (beklenen today = Bugün)
+  ✓ Grup Özeti'nde (dönem Bugün) etiket görünür: {"text":"Tahsilat Dönemi:","visible":true,"selected":"Bugün"}
+  ✓ A Grubu: {"Grup":"A Grubu","Cari":"1","Bakiye":"₺2.400,00Borçlu","Taksitlerden Kalan":"₺2.400,00","Gecikmiş Borç":"₺1.400,00","Geciken Taksit":"2","Tahsilat":"₺600,00","Nakit":"₺100,00","POS":"₺200,00","Havale / EFT":"₺300,00","Çek":"₺0,00","Senet":"₺0,00"} (beklenen Cari 1, Tahsilat 600 = 100 + 200 + 300)
+  ✓ B Grubu: {"Grup":"B Grubu","Cari":"1","Bakiye":"₺900,00Alacaklı","Taksitlerden Kalan":"₺0,00","Gecikmiş Borç":"₺0,00","Geciken Taksit":"0","Tahsilat":"₺900,00","Nakit":"₺0,00","POS":"₺0,00","Havale / EFT":"₺0,00","Çek":"₺400,00","Senet":"₺500,00"} (beklenen 900 = çek 400 + senet 500)
+  ✓ Grupsuz: {"Grup":"Grupsuz","Cari":"1","Bakiye":"₺0,00","Taksitlerden Kalan":"₺0,00","Gecikmiş Borç":"₺0,00","Geciken Taksit":"0","Tahsilat":"₺0,00","Nakit":"₺0,00","POS":"₺0,00","Havale / EFT":"₺0,00","Çek":"₺0,00","Senet":"₺0,00"} (beklenen 1 cari, 0)
+  ✓ TOPLAM Tahsilat ₺1.500,00 = veri tabanı 1500 = 1.500
+  ✓ TOPLAM Gecikmiş Borç ₺1.400,00, Geciken Taksit 2 (Elif'in taksiti gecikti)
+  ✓ Tahsilat kartı: "₺1.500,00Tahsilat · Bugün · 04.12.2026 · 2 cari"
+
+■ 4. ▸ alt grupları aç; B Grubu satırına odaklan + Enter → Liste B Grubu'na süzülür
+  ✓ alt grup "1. Sınıf" görünür: {"Grup":"› 1. Sınıf","Cari":"1","Bakiye":"₺2.400,00Borçlu","Taksitlerden Kalan":"₺2.400,00","Gecikmiş Borç":"₺1.400,00","Geciken Taksit":"2","Tahsilat":"₺600,00","Nakit":"₺100,00","POS":"₺200,00","Havale / EFT":"₺300,00","Çek":"₺0,00","Senet":"₺0,00"}
+  ✓ Liste yalnız B Grubu: ["Can Öğrenci"]
+  ✓ grup süzgeci "B Grubu (1)"
+  ✓ Liste Tahsilat kartı: "₺900,00Tahsilat · Bugün · 04.12.2026 · 1 cari" (beklenen 900)
+  ✓ Can'ın Tahsilat hücresi: "₺900,00Çek ₺400,00 · Senet ₺500,00"
+
+■ 5. Tüm Gruplar + 'Bu Dönemde Ödeme Yapanlar' (tıklama): Deniz düşer
+  ✓ ödeme yapanlar: ["Can Öğrenci","Elif Öğrenci"]
+  ✓ Liste'de dönem seçiliyken etiket görünür: {"text":"Tahsilat Dönemi:","visible":true,"selected":"Bugün"}
+  ✓ bu süzgeçte 'Tümüne WhatsApp' düğmesi yok (yalnız işaretlenenlere)
+
+■ 5b. 'Ödeme Yapanlar' açıkken dönem 'Tarih Aralığı' (günler seçilmeden): ekran = PDF = Excel, 'Tümüne WhatsApp' yok
+  ✓ veri tabanı: aktif cari 3, bugün ödeme yapan ["Can Öğrenci","Elif Öğrenci"] (beklenen 3 / Can + Elif)
+  ✓ ekran (günler seçilmeden) son uygulanan dönemin ödeyenleri: ["Can Öğrenci","Elif Öğrenci"] (beklenen veri tabanı ["Can Öğrenci","Elif Öğrenci"])
+  ✓ Tahsilat kartı ekranın dönemini yazar: "₺1.500,00Tahsilat · Bugün · 04.12.2026 · 2 cari" (beklenen Bugün · 2 cari)
+  ✓ bekleyen seçim açıkça yazılı: "Başlangıç ve bitiş günlerini seçin. Seçim tamamlanana kadar ekran, PDF ve Excel: Bugün · 04.12.2026 · Bu Dönemde Ödeme Yapanlar."
+  ✓ 'Tümüne WhatsApp' düğmesi yok (önce VAR idi: "—")
+  ✓ PDF bağlantısı ekranın dönemiyle: period=today paid=1 (beklenen today / 1)
+  ✓ Excel bağlantısı ekranın dönemiyle: period=today paid=1 (beklenen today / 1)
+  ✓ PDF'in satırları = ekran: ["Can Öğrenci","Elif Öğrenci"]
+  ✓ Excel'in satırları = ekran: ["Can Öğrenci","Elif Öğrenci"]
+  ✓ toplu ekstre isteği yalnız ekrandakiler: ["Can Öğrenci","Elif Öğrenci"] (all: false)
+  ✓ gönderim penceresi 2 cari, ödemesi olmayan yok: "× 2 Cari WhatsApp ile Ekstre Gönder 2Cari2Geçerli Numara0Numarası Yok / Hatalı2Gönderilecek Ekstre DönemiBu AyGeçen AySo"
+  ✓ Grup Özeti (bekleyen seçim): kart "₺1.500,00Tahsilat · Bugün · 04.12.2026 · 2 cari", Excel today, PDF today
+  ✓ başlangıç > bitiş: "Başlangıç tarihi bitiş tarihinden sonra olamaz. Seçim tamamlanana kadar ekran, PDF ve Excel: Bugün · 04.12.2026 · Bu Dönemde Ödeme Yapanlar." · ekran ["Can Öğrenci","Elif Öğrenci"] · Tümüne WhatsApp yok
+  ✓ geçerli aralık uygulandı: ekran ["Can Öğrenci","Elif Öğrenci"], Excel range 2026-12-04–2026-12-04 paid=1
+  ✓ 'Bu Dönemde Ödeme Yapanlar' açık kaldı (Bugün)
+
+■ 6. Grup Özeti → Excel (indirilen dosya): satırlar ve TOPLAM ekranla aynı
+  ✓ Excel TOPLAM Tahsilat 1500 (beklenen 1.500)
+  ✓ Excel A Grubu: ["A Grubu",1,2400,2400,1400,2,600,100,200,300,0,0]
+
+■ 7. Liste'de dönem 'Tarih Aralığı' ve 'Yok' (klavye): etiket her durumda görünür
+  ✓ Tarih Aralığı seçiliyken etiket görünür: {"text":"Tahsilat Dönemi:","visible":true,"selected":"Tarih Aralığı"}
+  ✓ dönem Yok iken etiket görünür, seçenek "Yok": {"text":"Tahsilat Dönemi:","visible":true,"selected":"Yok"}
+  ✓ Mutabakat Testi tutarlı
+  ✓ sayfada JavaScript hatası yok
+
+Senaryo Mİ-2 (cari grubuna göre görünümler): 42 geçti, 0 kaldı. Ekranlar: ../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/bkt3/ekran/senaryo-mi2-251-yeni-Europe_Istanbul
+
+[kanit] bkt3-e2e3-senaryo-mi2-251-yeni-Europe_Istanbul: GEÇTİ · çıkış 0 · 42/42 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 20139d8 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+senaryo-mi2-251 yeni Europe/Istanbul çıkış 0
