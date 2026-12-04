@@ -1,0 +1,32 @@
+{
+  "ad": "a611-kahin-cari-utc",
+  "komut": "npm run -s test:kahin-cari",
+  "commit": "0dab4a0555c10e67c626fca46d27162c52fd0090",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T18:03:16.285Z",
+  "sure_sn": 672.9,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 29777,
+    "gecen": 29777,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/ana-a611/kanit/2026-12-04/a611-kahin-cari-utc.log",
+  "klasor": "/dev/shm/ana-a611",
+  "ham_cikti_sha256": "9d5949c1e51a7fe4290cb3de8899ec66167e9f995158d9d2289ccc4348b1d8c5",
+  "ham_cikti_bayt": 105153
+}
