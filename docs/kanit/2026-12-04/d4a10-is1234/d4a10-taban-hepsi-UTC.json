@@ -1,0 +1,103 @@
+{
+  "ad": "d4a10-taban-hepsi-UTC",
+  "komut": "node --test --test-concurrency=1 test/devir-d4a10-sur7.test.mjs test/devir-d4a10-kapi.test.mjs test/devir-d4a10-kdv-kapsam.test.mjs test/devir-d4a10-cari-mizani.test.mjs",
+  "commit": "e8d6fbd84a8ed121d113074aa4cd9e70c15e2d9f",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 5,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T08:19:31.398Z",
+  "sure_sn": 16.2,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 25,
+    "gecen": 12,
+    "basarisiz": 10,
+    "iptal": 3,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 10 başarısız, 3 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4a TUR 10 — İş 3: Cari Mizanı'nda devir cari başına NET Devir sütununda (S-D4A2345-1 = A) › Cari Mizanı (01.01–31.12.2027): devir NET Devir sütununda, Dönem Borç / Alacak 0",
+      "konum": "test/devir-d4a10-cari-mizani.test.mjs:24:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "D4a TUR 10 — İş 3: Cari Mizanı'nda devir cari başına NET Devir sütununda (S-D4A2345-1 = A) › devirli = devirsiz: 01.01–31.12.2027 Bakiye sütunu ve Devir toplamı aynı (devirsiz dosyada 2026 hareketi Devir'de)",
+      "konum": "test/devir-d4a10-cari-mizani.test.mjs:36:3",
+      "hata": "Çok Satırlı Müşteri · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "D4a TUR 10 — İş 3: Cari Mizanı'nda devir cari başına NET Devir sütununda (S-D4A2345-1 = A) › 01.01'den sonra başlayan dönemde Devir sütunu = devir + aradaki hareketler; devirsiz dosyada aynı dönem aynı",
+      "konum": "test/devir-d4a10-cari-mizani.test.mjs:48:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "D4a TUR 10 — İş 2: devir evrakına dokunan yazım kapıda süzgeçli yoldan geçer › devirli dosyada dört evrak yazımı süzgeçli (sayaç 'temiz'); 'evrak bazında eski sapma' sayacı yok",
+      "konum": "test/devir-d4a10-kapi.test.mjs:65:3",
+      "hata": "evrak vade: evrak bazında eski sapma · + actual - expected · + 'evrak bazında eski sapma' (beklenen temiz, gelen evrak bazında eski sapma)"
+    },
+    {
+      "ad": "D4a TUR 10 — İş 4: S-D4A8-2 = B — yalnız devredilen yılın mahsupsuz ayları durdurur › yalnız ÖNCEKİ yılda mahsupsuz ay (Kasım 2025): devir durmaz, uyarı AYNEN; devir 'done'; 191 / 391 / 190 / 360 devirli = devirsiz",
+      "konum": "test/devir-d4a10-kdv-kapsam.test.mjs:38:3",
+      "hata": "kdv-mahsup-yapilmamis (beklenen true, gelen false)"
+    },
+    {
+      "ad": "D4a TUR 10 — İş 4: S-D4A8-2 = B — yalnız devredilen yılın mahsupsuz ayları durdurur › İKİSİNDE (Kasım 2025 + Aralık 2026): durur yalnız Aralık 2026 ile; Kasım 2025 uyarıda listelenir",
+      "konum": "test/devir-d4a10-kdv-kapsam.test.mjs:71:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "D4a TUR 10 — İş 4: S-D4A8-2 = B — yalnız devredilen yılın mahsupsuz ayları durdurur › 49 ay (Aralık 2022 – Aralık 2026) bölünmesi: 12 ay (2026) durdurur, 37 ay (2022–2025) uyarır; uzun listede kısaltma ve tam liste",
+      "konum": "test/devir-d4a10-kdv-kapsam.test.mjs:83:3",
+      "hata": "oncekiYilKdvIletisi is not a function"
+    },
+    {
+      "ad": "D4a TUR 10 — İş 1: S-SUR7-2 = A — devirsiz dosyada defter Kayıt Tarihi'nde, Tahsilat raporları yükleme gününde › Cari Ekstre: ödenmiş satırı 15.06.2026'da; tarihli bakiye (30.11.2026) 8.000,00",
+      "konum": "test/devir-d4a10-sur7.test.mjs:52:3",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + '03.12.2026' (beklenen 15.06.2026, gelen 03.12.2026)"
+    },
+    {
+      "ad": "D4a TUR 10 — İş 1: S-SUR7-2 = A — devirsiz dosyada defter Kayıt Tarihi'nde, Tahsilat raporları yükleme gününde › Cari Mizanı: 01.01–30.11 Borç 12.000 / Alacak 4.000 / Bakiye 8.000; Aralık Devir 8.000, Alacak 0",
+      "konum": "test/devir-d4a10-sur7.test.mjs:57:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "D4a TUR 10 — İş 1: Vade Takip — Kayıt Tarihi ile yükleme günü arasında başka borcu olan cari (TUR 9 §15 DENENMEDİ) › kartın ödenmiş kısmı kartın kendi taksitlerini kapatır; araya giren borç açık kalır (bakiye 9.000)",
+      "konum": "test/devir-d4a10-sur7.test.mjs:90:3",
+      "hata": "Expected values to be strictly equal: · 13000 !== 9000 (beklenen 9000, gelen 13000)"
+    },
+    {
+      "ad": "D4a TUR 10 — İş 1: 7a — yükleme K'den SONRA (03.01.2027): devir 'done', devirli = devirsiz › devirli = devirsiz (bakiye, Cari Mizanı 2027, ekstre dönem sonu, Vade Takip, üç Tahsilat okuması)",
+      "konum": "test/devir-d4a10-sur7.test.mjs:122:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "D4a TUR 10 — İş 1: 7a — yükleme K'den SONRA (03.01.2027): devir 'done', devirli = devirsiz › sayılar elle: bakiye 8.000; Vade Takip 15.08 / 15.09 4.000'er; Tahsilat Ocak yükleme ayında",
+      "konum": "test/devir-d4a10-sur7.test.mjs:126:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "D4a TUR 10 — İş 1: 7a — yükleme K'den SONRA (03.01.2027): devir 'done', devirli = devirsiz › yeni yıl Mutabakat yeşil (iki dosya)",
+      "konum": "test/devir-d4a10-sur7.test.mjs:134:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "D4a TUR 10 — İş 1: 7a — yükleme K'den SONRA (03.01.2027): devir 'done', devirli = devirsiz",
+      "konum": "test/devir-d4a10-sur7.test.mjs:105:3",
+      "hata": "`devirliKur: kuru koşu bitmedi: [{\"kod\":\"degismez\",\"seviye\":\"durdurur\",\"baslik\":\"Devir Denetimi Tutmadı\",\"neOldu\":\"Hazırlanan kopyalarda devrin denetimi tutmadı: Arşiv Hesap Bakiyeleri = Planın Kapanış Bakiyeleri (Hesap, Alt Hesap, Cari), Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı) ve Mutabakat Testi (Yeni Yıl). İlk 3 fark: 120 Alıcılar (Müşteri Carileri) (cari): beklenen borç yönünde 8.000,00 TL, bulunan borç yönünde 12.000,00 TL; 519 Eşleştirilecek Açılış Bakiyeleri: beklenen alacak yönünde 8.000,00 TL, bulunan alacak yönünde 12.000,00 TL; 120 Alıcılar (Müşteri Carileri) (cari): beklenen borç yönünde 12.000,00 TL, bulunan borç yönünde 8.000,00 TL (ve 2 fark daha).\",\"neden\":\"Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil; fark devrin hesabında.\",\"neYapmali\":[\"Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin.\",\"Devir Raporu'nu (PDF) destek ekibine iletin; verilerinizde düzeltilecek kayıt görünmüyor.\"],\"nereye\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"git\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"metin\":\"Hazırlanan kopyalarda devrin denetimi tutmadı: Arşiv Hesap Bakiyeleri = Planın Kapanış Bakiye`"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a10/2026-12-04/d4a10-taban-hepsi-UTC.log",
+  "klasor": "/dev/shm/d4a10-eski",
+  "ham_cikti_sha256": "d7a4f2126d737f0a6e40139889104169fab5ca38d3349cbd2ac7518647e902dd",
+  "ham_cikti_bayt": 25621
+}
