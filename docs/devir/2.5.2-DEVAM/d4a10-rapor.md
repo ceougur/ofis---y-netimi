@@ -1,26 +1,246 @@
-# D4a TUR 10 — rapor (TASLAK; adım adım güncellenir)
+# D4a TUR 10 — rapor
 
-Taban: `t252-d4a10-taban` = e8d6fbd84. Dal: `claude/ajan-252-d4a10`.
+Taban: `t252-d4a10-taban` = e8d6fbd84 (D4a TUR 9'un ürün kodunun son hâli). Dal (yedek): `claude/ajan-252-d4a10`. Tasarım notu: `docs/devir/2.5.2-DEVAM/d4a10-tasarim.md`.
+Kanıt: `docs/kanit/2026-12-04/d4a10-*`. Bütün koşular `HUKUK_LICENSE_URL=http://127.0.0.1:9`, `TMPDIR=/dev/shm/d4a10-tmp`, yük kilidi (`yuk-kilit.sh`) ile.
 
-SÜREN KOŞU: İş 5 zincirinin son koşusu (iki TZ, `scratchpad/d4a10/betik/zincir.sh`; çıktı `scratchpad/d4a10/v251/zincir-*.txt`) — kopma olursa yalnız bu koşu yeniden.
+SÜREN KOŞU: İş 10 hız (UTC eski önce → İstanbul yeni önce), sonra İş 9 kâhin (yalnız yeni taraf), sonra İş 12 tam test (dört parça) — kopma olursa yalnız yarım parça yeniden.
 
-## Durum (taslak)
-| iş | durum |
+## 0. ÖZET
+| iş | sonuç |
 |---|---|
-| 0 tasarım + yeniden üretim | tasarım notu commit'li; 7a tabanda AYNEN kırmızı; DK B1 / B2 / B7 tabanda iki TZ'de yeniden üretildi (kanıt `d4a10-is0/`) |
-| 1 S-SUR7-2 = A defter yarısı + 7a | kodlandı; yeni kodda UTC yeşil (devirsiz + 7a + olağan + araya borç); Cari Listesi için `routes/accounts.mjs` gerekti → BAŞ MİMAR KARARI GEREKİYOR (ayrı commit cb0e8daf7) |
-| 2 DK B1 kapı | kodlandı; iki TZ yeşil, tabanda beklenen nedenle kırmızı ('evrak bazında eski sapma') |
-| 3 Cari Mizanı Devir sütunu | kodlandı; UTC yeşil (5/5) |
-| 4 S-D4A8-2 = B | kodlandı; UTC yeşil (4/4) |
-| 5 v2.5.1 zinciri | v2.5.1'in gerçek koduyla üretim (tohum 2510, 3.782 istek, iki şirket × 24 ay); zincir iki TZ'de SONUC AYNI (yalnız S-D4A8-2 = B'nin BİLİNEN FARKI) — son koşu (ilk erişim göçü satırı eklendi) sürüyor |
+| 0 yeniden üretim + tasarım | 7a tabanda AYNEN kırmızı; DK B1 / B2 / B7 tabanda iki TZ'de yeniden üretildi (`d4a10-is0/`); tasarım notu commit'li |
+| 1 S-SUR7-2 = A defter yarısı + 7a [YÜKSEK] | YAPILDI; kuru + takaslı devir 'done', devirli = devirsiz, Tahsilat Ocak 2027'de 4.000, olağan durum değişmedi, araya borç senaryosu yeşil; iki TZ; tabanda beklenen nedenle kırmızı. `routes/accounts.mjs`'e dokunmak gerekti → §12 BAŞ MİMAR KARARI GEREKİYOR |
+| 2 DK B1 kapı [YÜKSEK] | YAPILDI; e6'nın dört yazımı süzgeçli (sayaç 'temiz'); tabanda 'evrak bazında eski sapma'; 100 bin süre §9 |
+| 3 Cari Mizanı Devir sütunu | YAPILDI; 2027'de Devir net, Dönem Borç / Alacak 0; Cari Mizanı ↔ Hesap Mizanı aynı netlik; PDF / Excel 200; devirsiz 100 bin bayt bayt §9 |
+| 4 S-D4A8-2 = B | YAPILDI; yalnız devredilen yılın ayları durdurur, önceki yıllar 'Önceki Yıl KDV Mahsubu Yapılmamış' uyarısı; 191 / 391 / 190 / 360 devirli = devirsiz; (C) düğmesi YOK |
+| 5 v2.5.1 zinciri | YAPILDI; v2.5.1'in gerçek koduyla iki şirket × 24 ay; göç 54 → 63; her şirkette kuru + takaslı devir done; öbür şirket değişmedi; devirli = devirsiz iki TZ (yalnız S-D4A8-2 = B'nin BİLİNEN FARKI) |
+| 6 DK B2 + B2 eki | YAPILMADI → TUR 11 (§12 BM gerekçesi: B2 eki belirsiz) |
+| 7 DK B7 devir yanı | YAPILMADI → TUR 11 (zaman; tabandaki cümleler §8'de AYNEN) |
+| 8 D1 + D2 | YAPILMADI → TUR 11 |
+| 9 kâhin | §10 |
+| 10 hız | §9 |
+| 11 mutasyon | 10 mutant × iki TZ = 20 / 20 YAKALANDI (§11) |
+| 12 tam test | §13 |
 
-## 7a — tabanda yeniden üretim (AYNEN)
-Tabanda (`/dev/shm/d4a10-eski`, e8d6fbd84, UTC) `test/devir-d4a10-sur7.test.mjs` 7a bölümü kuru koşuda durdu:
-"Devir Denetimi Tutmadı" — "Hazırlanan kopyalarda devrin denetimi tutmadı: Arşiv Hesap Bakiyeleri = Planın Kapanış Bakiyeleri (Hesap, Alt Hesap, Cari), Hesap Bazında Devirli = Devirsiz
-(Cari, 519, KDV, 6 / 7 Sınıfı) ve Mutabakat Testi (Yeni Yıl). İlk 3 fark: 120 Alıcılar (Müşteri Carileri) (cari): beklenen borç yönünde 8.000,00 TL, bulunan borç yönünde 12.000,00 TL;
-519 Eşleştirilecek Açılış Bakiyeleri: beklenen alacak yönünde 8.000,00 TL, bulunan alacak yönünde 12.000,00 TL; 120 Alıcılar (Müşteri Carileri) (cari): beklenen borç yönünde 12.000,00 TL,
-bulunan borç yönünde 8.000,00 TL (ve 2 fark daha)."
+## 1. ÖNCE → SONRA DAVRANIŞLAR
+| konu | önce (taban) | sonra |
+|---|---|---|
+| Excel / Sheets'ten yüklenen kartın 'Excel'de ödenmiş' kısmı — Cari Ekstre, tarihli bakiye, Cari Mizanı, Vade Takip | yükleme gününde (örnek 03.12.2026) | kartın Kayıt Tarihi'nde (15.06.2026); 30.11 bakiyesi 12.000 → 8.000 |
+| aynı tutar — Cari Bazında Tahsilat, Taksit Tahsilatları, Cari ekranının Tahsilat'ı | yükleme gününde | AYNI (yükleme gününde; S-SUR7-2 = A) |
+| K'den SONRA yüklenmiş, Kayıt Tarihi ≤K, ödenmiş kısmı olan Excel kartı varken devir (7a) | kuru koşu "Devir Denetimi Tutmadı" ile DURUR | 'done'; arşivde K bakiyesi (T − P), yeni yılda açılış satırı Tahsilat okumaları için iz (para toplamına girmez) |
+| Vade Takip — Kayıt Tarihi ile yükleme günü arasında başka borcu olan cari | 30.11 bakiyesi 13.000 (ödenmiş kısım yükleme gününde) | 9.000; kartın ödenmişi kartın taksitlerini kapatır, araya giren borç açık |
+| devirli dosyada devir evrakına dokunan yazım (vade / tahsil / ciro / karşılıksız) | 'evrak bazında eski sapma' → tam doğrulama | süzgeçli yol ('temiz'); devirsiz dosyada AYNEN |
+| 2027 Cari Mizanı (01.01–31.12) | Devir 0, Borç 6.000, Alacak 3.500 (devir satırları dönem içinde) | Devir 2.500, Borç 0, Alacak 0 (cari başına net) |
+| devirden önce KDV mahsubu yapılmamış ÖNCEKİ yıl ayı (ör. Kasım 2025) | devri DURDURUR (`kdv-mahsup-yapilmamis`) | UYARIR (`onceki-yil-kdv-mahsubu`); devir sürer |
+| devirsiz dosya — öbür bütün okumalar | — | AYNI (bu turun testleri + v2.5.1 zinciri; 100 bin bayt bayt §9) |
 
-Ara bulgu (yeni kod, ilk koşu): devrin bölmesi düzeltildikten sonra kuru koşu "Mutabakat Testi'nde 120 Alıcılar (alt defter ↔ Ana Defter): beklenen borç yönünde 4.000,00 TL, bulunan borç
-yönünde 8.000,00 TL" ile durdu — Cari Listesi (routes/accounts.mjs list) devir kartında yalnız devrin açılışını düşüyor, Excel izini (K'den sonra yüklenmiş açılış) ikinci kez alacak
-sayıyordu. Düzeltme cb0e8daf7 (dosya sınırı dışı — aşağıda BAŞ MİMAR KARARI GEREKİYOR).
+## 2. DEĞİŞEN DOSYALAR (ürün)
+| dosya | iş | değişiklik |
+|---|---|---|
+| `server/lib/accounts.mjs` | 1 | accountLedger: yüklenen kartın Excel açılışı Kayıt Tarihi'nde + `collectedOn` (yükleme günü); devir kartında kalan Excel açılışı iz (`izCredit`, tutarsız) |
+| `server/routes/report-center.mjs` | 1 | Cari Bazında Tahsilat: gün `collectedOn || date`, tutar `credit` ya da `izCredit` (3 satır; BKT-2 / BKT-3 satırlarına dokunulmadı) |
+| `server/lib/devir/plan-reader.mjs` | 1 (7a) | `excelLateSql`; cardsAt ödenmişine K sonrası yüklenmiş Excel açılışı + `excelIzMinor` |
+| `server/lib/devir/plan.mjs` | 1 (7a) | kart satırına `excelIzMinor` |
+| `server/lib/devir/apply.mjs` | 1 (7a) | arşiv budaması bu satırı tutar; devir kart açılışı = ödenen − iz; tablo sayısı değişmezleri bu satırı bilir |
+| `server/routes/accounts.mjs` | 1 (7a) | Cari Listesi bakiyesi devir kartındaki izi ikinci kez alacak yazmaz (`devirIz`) — DOSYA SINIRI İş 7'nindi → §12 |
+| `server/lib/integrity.mjs` | 2 | chequeDriftOf düzenli ifadesine `devir-cheque` |
+| `server/lib/finance-report.mjs` | 3 | trialBalance: `devir-<yıl>-` kimlikli satır `date <= to` ise Devir sütununa |
+| `server/lib/devir/preflight.mjs` | 4 | KDV maddesi devredilen yılla sınırlı; `oncekiYilKdvIletisi` (uyarı) |
+GÖÇ: YOK — 64 KULLANILMADI (saklı veri biçimi değişmedi; iz satırı mevcut `plan_entries` satırıdır).
+
+Testler (yeni): `test/devir-d4a10-sur7.test.mjs` (13), `test/devir-d4a10-kapi.test.mjs` (3), `test/devir-d4a10-cari-mizani.test.mjs` (5), `test/devir-d4a10-kdv-kapsam.test.mjs` (4);
+fikstür `test/fixtures/d4a10-v251/uret.mjs.txt`, `zincir.mjs.txt` (`.txt` — `npm test` kalıbına girmez, kaynak tarayıcılarından geçer).
+
+## 3. TARAMA (değişen kodun komşuları — ders 10)
+| değişen yer | okuyan yollar (test/ taramasıyla) | nasıl denendi |
+|---|---|---|
+| accountLedger açılış tarihi + `collectedOn` | Cari Ekstre, tarihli bakiye, Cari Mizanı, Vade Takip, Alacak Yaşlandırma, Cari Bazında Tahsilat, ödeme hatırlatma okumaları (`allLedgers`) | d4a10-sur7 (devirsiz bölüm 5 + araya borç 2); tam test (§13); v2.5.1 zinciri (Excel kartı K öncesi + K sonrası, iki şirket) |
+| devrin tarih bölmesi (`excelLateSql`) | devir planı, uygulayıcı, değişmezler, Devri Geri Al / Yenile (dosya kopyası — mantık değişmedi) | d4a10-sur7 7a + olağan; v2.5.1 zinciri; mutant M7 / M10 |
+| Cari Listesi `devirIz` | Cari Listesi, Mutabakat 120 alt defter, Cari ekranı | d4a10-sur7 7a (Mutabakat yeşil); mutant M8 |
+| kapı düzenli ifadesi | bütün evrak yazımları (kapı süzgeci) | d4a10-kapi (devirli + devirsiz); hız §9; tam test |
+| trialBalance Devir sütunu | Cari Mizanı ekran / PDF / Excel, Genel Bakış'ın mizan okumaları | d4a10-cari-mizani; 100 bin devirsiz bayt bayt §9 |
+| preflight KDV kapsamı | ön izleme, kuru koşu, takaslı devir, Devir Raporu | d4a10-kdv-kapsam (4); komşu d4a8 / d4a9 KDV testleri (tam test); v2.5.1 zinciri (001: 2025 uyarır, 2026-12 durdurur) |
+
+## 4. KABUL TABLOLARI
+
+### 4.1 7a (İş 1 — BM-D4A9-4 (3)); test `test/devir-d4a10-sur7.test.mjs`, iki TZ
+Senaryo: Excel kartı Kayıt Tarihi 15.06.2026, 12.000,00 (3 taksit, ilk vade 15.07.2026), Excel'de ödenmiş 4.000,00, yükleme 03.01.2027 (K'den sonra).
+| ölçü | taban | bu tur |
+|---|---|---|
+| kuru koşu | DURDU: "Devir Denetimi Tutmadı" (120 beklenen 8.000 / bulunan 12.000; 519 aynı) — AYNEN aşağıda | done |
+| takaslı devir | — | done |
+| devirli = devirsiz (bakiye, Cari Mizanı 2027, ekstre dönem sonu, Vade Takip, üç Tahsilat okuması) | — | AYNI |
+| bakiye / Vade Takip | — | 8.000; açık 15.08 ve 15.09 4.000'er |
+| Tahsilat raporları | — | Ocak 2027'de (yükleme ayı) 4.000 |
+| yeni yıl Mutabakat | — | yeşil (iki dosya) |
+| olağan (yükleme 03.12.2026, K'den önce) | done | done, devirli = devirsiz (değişmedi) |
+Tabandaki cümle AYNEN (DEVİR NEDEN DURDU): "Devir Denetimi Tutmadı" — "Hazırlanan kopyalarda devrin denetimi tutmadı: Arşiv Hesap Bakiyeleri = Planın Kapanış Bakiyeleri (Hesap,
+Alt Hesap, Cari), Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı) ve Mutabakat Testi (Yeni Yıl). İlk 3 fark: 120 Alıcılar (Müşteri Carileri) (cari): beklenen borç yönünde
+8.000,00 TL, bulunan borç yönünde 12.000,00 TL; 519 Eşleştirilecek Açılış Bakiyeleri: beklenen alacak yönünde 8.000,00 TL, bulunan alacak yönünde 12.000,00 TL; 120 Alıcılar (Müşteri
+Carileri) (cari): beklenen borç yönünde 12.000,00 TL, bulunan borç yönünde 8.000,00 TL (ve 2 fark daha)." Bu turdan sonra o senaryoda devir durmuyor → cümle kullanıcıya çıkmıyor.
+Ara bulgu (yeni kod, ilk koşu — düzeltildi): Cari Listesi izi ikinci kez alacak sayıyordu → kuru koşu "Mutabakat Testi'nde 120 Alıcılar (alt defter ↔ Ana Defter): beklenen borç yönünde
+4.000,00 TL, bulunan borç yönünde 8.000,00 TL" ile durdu; `devirIz` (cb0e8daf7).
+
+### 4.2 S-SUR7-2 = A (İş 1 — devirsiz dosya); aynı test, iki TZ
+| okuma | taban | bu tur |
+|---|---|---|
+| Cari Ekstre — ödenmiş satırı | 03.12.2026 | 15.06.2026 |
+| tarihli bakiye (30.11.2026) | 12.000,00 | 8.000,00 |
+| Cari Mizanı 01.01–30.11 (Borç / Alacak / Bakiye) | 12.000 / 0 / 12.000 | 12.000 / 4.000 / 8.000 |
+| Cari Mizanı Aralık (Devir / Alacak) | 12.000 / 4.000 | 8.000 / 0 |
+| Vade Takip | açık 15.08, 15.09 4.000'er | AYNI |
+| Cari Bazında Tahsilat, Taksit Tahsilatları, Cari ekranının Tahsilat'ı | Aralık 4.000 | AYNI (Aralık 4.000, Haziran yok) |
+| araya borç (Kayıt Tarihi ile yükleme günü arasında 1.000 borç) — 30.11 bakiyesi | 13.000 | 9.000; araya giren borç açık |
+| Kilitli Kayıt Tarihi | yükleme satırı açmaz | AYNI (komşu `test/devir-d4a9-sur7.test.mjs` tam testte) |
+
+### 4.3 KAPI (İş 2 — DK B1); test `test/devir-d4a10-kapi.test.mjs`, iki TZ
+| yazım (devirli dosya) | taban sayaç | bu tur sayaç |
+|---|---|---|
+| evrak vade | evrak bazında eski sapma | temiz |
+| evrak tahsil | evrak bazında eski sapma | temiz |
+| evrak ciro | (taban: ilk iki yazım kırmızıyı verdi) | temiz |
+| evrak karşılıksız | — | temiz |
+| devirsiz dosya, aynı dört yazım | temiz | temiz (AYNEN) |
+Mutabakat yeşil (iki dosya). 100 bin devirli veride yazım başına süre: §9.
+
+### 4.4 CARİ MİZANI (İş 3); test `test/devir-d4a10-cari-mizani.test.mjs`, iki TZ
+| Cari Mizanı 2027 (Devir / Borç / Alacak / Bakiye) | taban | bu tur | devirsiz |
+|---|---|---|---|
+| Çok Satırlı Müşteri, 01.01–31.12 | 0 / 6.000 / 3.500 / 2.500 | 2.500 / 0 / 0 / 2.500 | AYNI |
+| Alacaklı Müşteri | — | −200 / 0 / 0 / −200 | AYNI |
+| Devir Tedarikçisi | — | −900 / 0 / 0 / −900 | AYNI |
+| Şüpheli Müşteri | — | 1.000 / 0 / 0 / 1.000 | AYNI |
+| 03.01 100 borç sonrası 04.01–31.12 | — | 2.600 / 0 / 0 / 2.600 | AYNI |
+| 03.01 100 borç sonrası 01.01–31.12 | — | 2.500 / 100 / 0 / 2.600 | — |
+| Cari Mizanı net ↔ Hesap Planı Mizanı 120 + 320 + 336 + 128 | — | AYNI | — |
+| PDF / Excel | — | 200 / 200 (aynı işlev) | — |
+
+### 4.5 KDV KAPSAM (İş 4 — S-D4A8-2 = B); test `test/devir-d4a10-kdv-kapsam.test.mjs`, iki TZ
+| durum | taban | bu tur |
+|---|---|---|
+| yalnız ÖNCEKİ yıl (Kasım 2025) mahsupsuz | DURUR (`kdv-mahsup-yapilmamis`) | devir done + uyarı; 191 / 391 / 190 / 360 devirli = devirsiz (|391| = 200) |
+| yalnız DEVREDİLEN yıl (Aralık 2026) | durur | durur (cümle S-D4A2-1 = A AYNEN), uyarı yok |
+| ikisi birden | durur (iki ay) | durur [2026-12] + uyarı [2025-11] |
+| 49 ay (Aralık 2022 – Aralık 2026) | durur (49 ay) | 12 ay (2026) durdurur, 37 ay (2022–2025) uyarır; uzun listede ilk üç ay + "ve 34 ay daha" + tam liste |
+Uyarı cümlesi AYNEN (DEVİR NEDEN DURDU dili; durdurmaz, bilgi):
+- başlık "Önceki Yıl KDV Mahsubu Yapılmamış"
+- ne oldu (tek ay) "2025 yılında KDV mahsubu yapılmamış 1 ay var — 2025: 1 ay (Hesaplanan KDV 200,00 TL, İndirilecek KDV 0,00 TL). Aylar: Kasım 2025 (Hesaplanan KDV 200,00 TL, İndirilecek KDV 0,00 TL)."
+- ne oldu (v2.5.1 zinciri, 6 ay) "2025 yılında KDV mahsubu yapılmamış 6 ay var — 2025: 6 ay (Hesaplanan KDV 14.973,60 TL, İndirilecek KDV 4.512,00 TL). Aylar: Temmuz 2025 (Hesaplanan KDV 2.133,80 TL, İndirilecek KDV 638,00 TL); Ağustos 2025 (Hesaplanan KDV 2.332,60 TL, İndirilecek KDV 843,60 TL); Eylül 2025 (Hesaplanan KDV 2.606,60 TL, İndirilecek KDV 866,80 TL); ve 3 ay daha (tam liste Devir Raporu'nun ayrıntısında)."
+- neden "Önceki yılların mahsupsuz ayları devri durdurmaz: 191 / 391 / 190 / 360 bakiyeleri bugünkü gibi dönemleriyle birlikte açılış olarak yeni yıla devreder; yeni yılın KDV Özeti'nde 'Önceki Dönemden Devreden' satırı devir yapılmamış dosyadakinden farklı görünebilir (hesap bakiyeleri aynıdır)."
+- ne yapmalı "Bu ayların vergisi program dışında ödendiyse bir şey yapmanız gerekmez; devir sürer." / "Mahsup etmek isterseniz devirden önce Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile en eski aydan başlayarak sırayla mahsup edin."
+- nereye `DEVIR_TARGETS.kdvMahsup` (hedef "tax:vat-offset" — AYNEN). (C) 'Sırayla Mahsup Et' düğmesi bu turda YOK (TUR 11).
+
+### 4.6 v2.5.1 ZİNCİRİ (İş 5); kanıt `docs/kanit/2026-12-04/d4a10-is5/` (KOMUTLAR.txt)
+Üretim: v2.5.1'in gerçek kodu (etiket v2.5.1 = 2525b2f98, `git worktree add --detach`), tohum 2510, 3.782 istek, 103 sn; iki şirket (001 + 002 "Zincir İkinci Şirket") × 24 ay
+(Ocak 2025 – Aralık 2026 + Ocak 2027 satırları); her şirkette 38 cari, 1.739 cari hareketi, 48 fatura, 49 stok hareketi, 4 evrak, 52 banka satırı, 3 kart (cariden + Excel K öncesi + Excel K
+sonrası — 7a), şüpheli alacak + karşılık + tahsilat, POS (aylık geçiş), KDV mahsubu (001: 17, 002: 24). KDV: 001'de 2025 Temmuz–Aralık + 2026 Aralık mahsupsuz; 002'de hepsi mahsuplu.
+| adım | UTC | İstanbul |
+|---|---|---|
+| göç (açılış / ilk erişimden sonra) | 001 54 → 63; 002 54 (açılışta) → 63 (ilk erişimde) | AYNI |
+| Mutabakat açılış (iki kopya, iki şirket) | yeşil | yeşil |
+| 001 ön izleme (mahsupsuz Aralık 2026) | durdurur yalnız `kdv-mahsup-yapilmamis` [2026-12]: "Aralık 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 2.180,60 TL, İndirilecek KDV 626,00 TL)."; uyarır `onceki-yil-kdv-mahsubu` [2025-07…12] | AYNI |
+| Aralık 2026 mahsubu (iki kopyada) → 001 kuru koşu | done (uyarır: onceki-yil-kdv-mahsubu, ice-aktarma, yeniden-baslatma, erken-devir) | AYNI |
+| 001 takaslı devir → yeniden başlatma | done; 002'nin dosyası (veri özeti) AYNI | AYNI |
+| 002 kuru koşu / takaslı devir → yeniden başlatma | done / done (uyarır: ice-aktarma, erken-devir); 001'in dosyası AYNI | AYNI |
+| devirli = devirsiz (38 cari × kart + liste; Ocak cari ekranı; Vade Takip takvimi 280 / 275; Cari Bazında Tahsilat, Taksit Tahsilatları, Kasa Hareketleri, KDV Özeti (Ocak 2027); Cari Mizanı 2027; stok) | AYNI (fark 0) | AYNI |
+| Hesap Planı Mizanı bakiye denklemleri (sonuç dışı hesaplar aynı; 6xx / 7xx = yeni yıl hareketi; 153 = K stok değeri; özkaynak dengesi) | 001: 19 hesap AYNI, 153 37.484 = 37.504 − 20 (Ocak faturasız girişi), özkaynak −3.457.374 = −3.457.374; 002: 17 hesap AYNI, 153 30.832, özkaynak −3.460.654 = −3.460.654 | AYNI |
+| KDV hesapları (devirli / devirsiz) | 001: 191 4.512 / 4.512, 391 −14.973,60 / aynı, 360 −30.012 / aynı, 190 0; 002: 360 −40.219,20 / aynı | AYNI |
+| Geç Yüklenen Öğrenci (7a kartı, K sonrası yükleme) | bakiye 8.000 (kart + liste); Taksit Tahsilatları Ocak: Önceden Ödenen (Açılış) 4.000 | AYNI |
+| yeni yıl Mutabakat (iki şirket, iki dosya) | yeşil | yeşil |
+| BİLİNEN FARK (S-D4A8-2 = B, BM-SORU-4 — kullanıcı kabul etti) | 001 KDV Özeti (Ocak 2027) devirsiz: "Mahsup Edilmemiş Ay: Temmuz 2025, …, Aralık 2025 (…)"; devirli: satır yok (hesap bakiyeleri aynı) | AYNI |
+Zincirin kendi bulguları (ürün hatası DEĞİL; betik düzeltildi): (a) bir şirketin devri hazırlanınca program yeniden başlatılmayı bekler ve bütün şirketlerde kayıt kapanır (503
+'maintenance': "“001 · Şirket 1” şirketinde yıl sonu devri hazırlandı, program yeniden başlatılmayı bekliyor; bu sırada kayıt girilemez. …") — sıradaki şirketin ön izlemesinden önce yeniden
+başlatılır; (b) Hesap Mizanı'nın DÖNEM borç / alacağı devirli dosyada açılış fişini içerir, 6xx / 7xx yıl sonunda 590'a kapanır — dönem hareketi değil bakiye denklemleri karşılaştırılır;
+(c) valörü K'den SONRA olan bekleyen POS tahsilatı devri `pos-bekleyen` ile durdurur (ilk üretimde 30.12 satışıyla görüldü — BİLİNEN SINIR, D4a TUR 7; X TUR 11) — üretici aylık POS
+geçişi + 24.12 satışıyla kuruldu.
+
+## 5. SIFIRLA (DK B2 — İş 6, yapılmadı) — tabandaki yeniden üretim (iki TZ, `d4a10-is0/e8b-*`)
+| ölçü | önce (sıfırla öncesi) | sıfırla sonrası (iki kip) |
+|---|---|---|
+| vat_openings | [{account 190, period '', 800,00}] | AYNI kalıyor |
+| devir.years | [{2026, K 31.12.2026}] | AYNI kalıyor |
+| dönem kilidi | 31.12.2026 | '' |
+| Hesap Mizanı 2027 | — | 190 800 Borç / 519 800 Alacak; Mutabakat ok = true (sessiz) |
+e8 (dar kontrolün betiği AYNEN, Aralık mahsupsuz): tabanda devir YAPILMADI (S-D4A2-1 = A durdurdu) → e8b (+ Aralık mahsubu) ile üretildi.
+
+## 6. B7 (İş 7, yapılmadı) — tabandaki cümleler AYNEN (`d4a10-is0/e2b-taban-*`, iki TZ aynı)
+| yol (devirli dosya) | kod | ileti |
+|---|---|---|
+| cari türü — açık kalemli / kartlı / tedarikçi | 409 `devir-account-type` | "… carisinin 2026 yılından devreden açılış bakiyesi var (yıl sonu devri); türü … olarak devredildi. …" (TUR 9'da düzeldi) |
+| cari türü — KAPALI kartlı cari | 409 `period-locked` | "Bu carinin 31.12.2026 ve öncesinde (kapatılmış dönem) hareketi var; cari türü değiştirilemez. Kapanmış dönemin mizanı değişirdi. Gerekirse yönetici dönem kilidini açmalı." |
+| evrak kartı notu — Ocak'ta işlem görmüş devir evrakı | `coreNote` | "İşlem görmüş evrakta yalnız vade, no, banka ve açıklama değiştirilebilir. Tutar, cari ve tarih için önce son işlemi geri alın. Evrak kapatılmış (kilitli) dönemde alındı (05.12.2026); işlem geri alınsa da tutar, cari ve tarih için yönetici dönem kilidini açmalı." |
+| evrak kartı notu — işlem görmemiş / geri alınmış devir evrakı | `coreNote` | "Bu evrak devredilmiş yılda alındı (…; 2026 yılı 31.12.2026 tarihinde devredildi); … düzeltme gerekiyorsa yönetici Yıl Sonu Devri'nden devri geri almalı." (doğru) |
+| kilit kaldırma | 409 `devir-base-lock` | "2026 yılı 31.12.2026 kesim günüyle devredildi; …" |
+Kalan iki yer (kapalı kartlı carinin türü, işlem görmüş devir evrakının notu) 'yönetici dönem kilidini açmalı' diyor; kilit devir tabanının altına inemediği için ÇIKMAZ → TUR 11.
+
+## 7. D1 / D2 (İş 8, yapılmadı)
+D1 (devir satırı cari detayında düzenlenebilir görünüyor; sunucu 409 `devir-row` veriyor — tabanda `e2b` satır 30–32 AYNEN) ve D2 (Genel Bakış kasa 'Bu ay giriş' devir açılışını sayıyor)
+TUR 11'e. D2 istemci değişikliği gerektirmez görünüyor (`money-lines.mjs` toplamı) — DOĞRULANMADI.
+
+## 8. KİLİT 4b-2 NOTU (görev metnine AYNEN önerilir)
+Devirli dosyada iki yer hâlâ kilit iletisini veriyor (tabanda ve bu turda — İş 7 yapılmadı): (1) KAPALI kartlı carinin türü (`PUT` cari → `period-locked`; kapalı kart devirde açılış izi
+almadığı için `assertTypeFree` devir iletisini vermiyor, ≤K Kayıt Tarihi `lockedSince`'i tetikliyor); (2) Ocak'ta işlem görmüş devir evrakının kart notu (`coreNote`). Kilit iletisinin tek
+yerden hesaplanması (S-DKK4A-1 = A) bu iki yerde de devir iletisini kilit iletisinden ÖNCE vermeli; cümleler §6'da AYNEN. Silinenler'den HAREKETLİ cari geri getirme yolu (TUR 9 §15) açık.
+
+## 9. HIZ (İş 10) — 100 bin veri (`ana-kabul/temiz-100k`), eski = taban e8d6fbd84, yeni = bu tur
+(ölçüm sürüyor — `scratchpad/d4a10/hiz/`)
+
+## 10. KÂHİN (İş 9)
+(koşu sırada — taban tarafı TUR 9'un 'yeni' koşusu: kodu ad5035650 / 2e25ff905, server/ ve test/bagimsiz/ yolları e8d6fbd84 ile AYNI (git diff --stat boş))
+
+## 11. MUTASYON (İş 11) — ayrı kopya `/dev/shm/d4a10-mut` (66a4434f5), iki TZ; kanıt `d4a10-mutasyon/`
+| mutant | yer | UTC | İstanbul | ilk kırmızı |
+|---|---|---|---|---|
+| M1 kapı düzenli ifadesi `devir-cheque` silinir | integrity.mjs | YAKALANDI (1 / 3) | YAKALANDI | kapı: dört yazım süzgeçli |
+| M2 Cari Mizanı Devir koşulu silinir | finance-report.mjs | YAKALANDI (3 / 5) | YAKALANDI | Devir NET, Borç / Alacak 0 |
+| M3 KDV yıl süzgeci kalkar (bütün aylar durdurur) | preflight.mjs | YAKALANDI (2 / 4) | YAKALANDI | yalnız önceki yıl: devir durmaz |
+| M4 önceki yıl uyarısı yazılmaz | preflight.mjs | YAKALANDI (2 / 4) | YAKALANDI | aynı |
+| M5 ekstre Kayıt Tarihi kalkar | accounts.mjs | YAKALANDI (3 / 13) | YAKALANDI | ekstre 15.06 |
+| M6 Tahsilat yükleme günü kalkar | report-center.mjs | YAKALANDI (2 / 13) | YAKALANDI | Tahsilat yükleme gününde |
+| M7 devir açılışı izi düşmez | apply.mjs | YAKALANDI (1 / 13) | YAKALANDI | 7a devirli = devirsiz |
+| M8 Cari Listesi izi düşmez | routes/accounts.mjs | YAKALANDI (3 iptal) | YAKALANDI | kuru koşu "Devir Denetimi Tutmadı" — Mutabakat 120 beklenen 4.000 / bulunan 8.000 (nedeni okundu) |
+| M9 iz ledger'da alacak | accounts.mjs | YAKALANDI (1 / 13) | YAKALANDI | 7a devirli = devirsiz |
+| M10 arşiv izi budanır | apply.mjs | YAKALANDI (3 iptal) | YAKALANDI | kuru koşu "Devir Denetimi Tutmadı" — 120 8.000 (nedeni okundu) |
+20 / 20 yakalandı; kopya her mutanttan sonra temiz (`git checkout`).
+
+## 12. BAŞ MİMAR KARARI GEREKİYOR
+| no | konu | neden | öneri |
+|---|---|---|---|
+| BM-D4A10-1 | `server/routes/accounts.mjs` İş 1 için değişti (dosya sınırı yalnız İş 7'ye izin veriyordu) | 7a'nın yeni kodunda Cari Listesi (list) devir kartında yalnız devrin açılışını düşüyor, Excel izini ikinci kez alacak sayıyordu → kuru koşu Mutabakat 120 (4.000 ↔ 8.000) ile duruyordu; İş 1'in kabulü (7a 'done') bu satır olmadan sağlanamıyor | ayrı commit cb0e8daf7 (5 satır; devirsiz dosyada sorgu yok — `devirOpenings.size` 0); kabul et ya da İş 1'i TUR 11'e geri çek. Mutant M8 yakalıyor |
+| BM-D4A10-2 | İş 6 B2 eki — "devir yılı kaydı kipin anlamına göre" | Şirket Verisini Sıfırla'dan sonra `devir.years` silinirse arşiv kaydı ile `assertDevirConsistent` / `reconcileArchives` tutarsızlaşır; aynı K ile yeniden devir mevcut 2026 arşiviyle çatışır; tutulursa yeni (boş) veride devir tabanı kilidi kalır. İki kipin (yalnız hareketler / her şey) hangisinde ne olacağı kararlarda yok | B2'nin KDV açılışı / arşiv başvurusu kısmı açık (sıfırlanan tablo listesine `vat_openings`, `archive_refs`); devir yılı kaydı için seçenek: (a) iki kipte de silinir + arşiv dosyası 'kopuk arşiv' olarak listelenir, (b) 'her şey' kipinde silinir, 'yalnız hareketler'de kalır. Kod TUR 11'de, kararla |
+
+## 13. TAM TEST (İş 12) — dört parça, UTC, `--test-concurrency=1`, tam worktree `/dev/shm/d4a10-mut` (node_modules bağı)
+(koşu sırada)
+
+## 14. KULLANICIYA SORULMALI
+YOK. (S-D4A8-2 = B'nin KDV Özeti farkı kararın 'BİLİNEN FARK'ı — soru değil; teslim notunun BİLİNEN SINIRLAR'ına ve Devir Raporu'na.)
+
+## 15. SONRAKİ SÜRÜME (20.11 kuralı)
+- Zincir betiği `.txt` fikstürü; kalıcı teste çevrilmesi (ağır: 4 dk / TZ) — sonraki sürümde değerlendirilir.
+
+## 16. DOĞRULANMADI / DENENMEYEN
+- İş 6 / 7 / 8 YAPILMADI (TUR 11).
+- Ekran görüntüsü: bu tur `client/**`'a dokunmadı; ekran yürüyüşü yapılmadı (sayılar API / rapor yanıtından) — ana oturumun yürüyüşüne.
+- v2.5.1 zincirinde Devri Geri Al / Devri Yenile ve devirden sonra yedek → geri yükleme denenmedi (D4c TUR 2).
+- Valörü K'den sonra olan bekleyen POS tahsilatı (devir durur — BİLİNEN SINIR; X TUR 11).
+- Aynı carinin iki Excel kartı (biri K öncesi, biri K sonrası yüklenmiş) zincirde AYRI carilerde (Excel Öğrencisi / Geç Yüklenen Öğrenci) — aynı caride denenmedi (nasıl bozulur §6 madde 8).
+
+## 17. SONRAKİ DEVİR TURUNA (TUR 11)
+X (POS taşıma kodu); S-D4A8-2 (C) 'Sırayla Mahsup Et' düğmesi (sunucu ucu + KDV Mahsup Fişi ekranı); DK B6 (Alt Hesap Mizanı); İş 6 (DK B2 + B2 eki — BM-D4A10-2 kararıyla); İş 7 (DK B7
+devir yanı — §6 / §8); İş 8 (D1 + D2); DK B4 (dağıtım sırası kalırsa KULLANICIYA SORULUR); BM-D4A10-1 geri çekilirse İş 1'in Cari Listesi satırı.
+
+## 18. D4c TUR 2 / D5 GİRDİLERİ
+- D4c TUR 2: 7a izi (K sonrası yüklenmiş Excel açılışı arşivde ve yeni yılda) Devri Geri Al → yeniden devir / geri yükleme sonrası AYNI mı (iz satırı `devir_run` boş, arşivde kalır).
+- D5: yeni uyarı `onceki-yil-kdv-mahsubu` (seviye uyarır; `tamListe` uzun metin — Devir Raporu'nda sarma / kaydırma); KDV Özeti'nde devirli dosyada önceki yılın mahsupsuz ay satırının
+  yokluğu Devir Raporu'nda uyarı cümlesiyle (BİLİNEN FARK).
+
+## 19. CI LİSTESİ / KILAVUZ
+- CI listesine eklenecek: YOK — dört yeni test `test/**/*.test.mjs` kalıbıyla `npm test`'e girer.
+- Kılavuz metni önerisi (kılavuza dokunulmadı): "Yıl Sonu Devri, devredilen yılın KDV mahsubu yapılmamış aylarında durur; önceki yılların mahsupsuz ayları devri durdurmaz, ön izlemede
+  uyarı olarak görünür. Devirden önce Aralık dahil devredilen yılın bütün aylarının KDV mahsubunu Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile en eski aydan başlayarak yapın."
+
+## 20. KURU BİRLEŞİM (beş hedef)
+(bitişte yeniden)
+
+## 21. COMMIT LİSTESİ / DAL UCU / YENİDEN KOŞU KOMUTLARI
+(bitişte)
