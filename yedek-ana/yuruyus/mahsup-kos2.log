@@ -1,0 +1,64 @@
+(node:14520) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:14520) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ön izleme: done
+kuru koşu 409
+{
+ "ok": false,
+ "error": "Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı). Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı. Yapılacaklar: (1) Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın. (2) Ön İzleme'yi yeniden başlatın. (3) Durduran neden kalmayınca devri yeniden onaylayın. Gidilecek yer: Ayarlar › Yıl Sonu Devri. Verileriniz değişmedi.",
+ "code": "on-denetim",
+ "ileti": {
+  "kod": "on-denetim",
+  "seviye": "durdurur",
+  "baslik": "Ön Denetim Devri Durdurdu",
+  "neOldu": "Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı).",
+  "neden": "Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı.",
+  "neYapmali": [
+   "Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın.",
+   "Ön İzleme'yi yeniden başlatın.",
+   "Durduran neden kalmayınca devri yeniden onaylayın."
+  ],
+  "nereye": {
+   "ekran": "Ayarlar › Yıl Sonu Devri",
+   "hedef": "devir:wizard"
+  },
+  "git": {
+   "ekran": "Ayarlar › Yıl Sonu Devri",
+   "hedef": "devir:wizard"
+  },
+  "metin": "Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı). Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı. Yapılacaklar: (1) Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın. (2) Ön İzleme'yi yeniden başlatın. (3) Durduran neden kalmayınca devri yeniden onaylayın. Gidilecek yer: Ayarlar › Yıl Sonu Devri. Verileriniz değişmedi.",
+  "guvence": "Verileriniz değişmedi.",
+  "nedenler": [
+   {
+    "kod": "kdv-mahsup-yapilmamis",
+    "seviye": "durdurur",
+    "baslik": "KDV Mahsubu Yapılmamış Ay Var",
+    "neOldu": "Aralık 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 1.000,00 TL, İndirilecek KDV 400,00 TL).",
+    "neden": "Devredilen yılın günleri yeni yıl dosyasında kapalıdır; mahsup fişi devirden sonra yazılamaz ve devreden KDV yeni yıla geçmez, bu yüzden devir duruyor.",
+    "neYapmali": [
+     "Devirden önce Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Aralık 2026'yı mahsup edin, sonra devri yeniden başlatın."
+    ],
+    "nereye": {
+     "ekran": "Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur",
+     "hedef": "tax:vat-offset"
+    },
+    "git": {
+     "ekran": "Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur",
+     "hedef": "tax:vat-offset"
+    },
+    "metin": "Aralık 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 1.000,00 TL, İndirilecek KDV 400,00 TL). Devredilen yılın günleri yeni yıl dosyasında kapalıdır; mahsup fişi devirden sonra yazılamaz ve devreden KDV yeni yıla geçmez, bu yüzden devir duruyor. Yapılacak: Devirden önce Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Aralık 2026'yı mahsup edin, sonra devri yeniden başlatın. Gidilecek yer: Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur. Verileriniz değişmedi.",
+    "guvence": "Verileriniz değişmedi.",
+    "ayrinti": [
+     {
+      "ay": "2026-12",
+      "hesaplananMinor": 100000,
+      "indirilecekMinor": 40000,
+      "kilitli": false,
+      "sonrakiMahsuplar": []
+     }
+    ]
+   }
+  ]
+ }
+}
