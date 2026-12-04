@@ -2,7 +2,7 @@
 
 SONUÇ (taslak; her iş bitince güncellenir): bkz. §0.
 
-SÜREN KOŞU: tam test parça 08–09 + komşu (İstanbul) 0–3 zinciri; kilit mutasyonu A–D × iki TZ zinciri (başlangıç 15:03 UTC; kanıt scratchpad/dy3/{tam-*,is2,kmut})
+SÜREN KOŞU: tam test parça 08 (UTC, 74 dosya; başlangıç 15:03 UTC; kanıt scratchpad/dy3/kanit/2026-12-04/dy3-tam-p08.*)
 
 ## Hazırlık
 | kopya | kurulum | denetim |
@@ -103,3 +103,17 @@ Kanıt `docs/kanit/2026-12-04/dy3-d4a10/is6/` (her mutant × TZ ham çıktı `M*
 | M9 iz ledger'da alacak | YAKALANDI (13 / 12 / 1 / 0) | YAKALANDI | AYNI | AYNI |
 | M10 arşiv izi budanır | YAKALANDI (13 / 10 / 0 / 3 iptal) | YAKALANDI (3 iptal) | AYNI; "Devir Denetimi Tutmadı" — "İlk 3 fark: 120 Alıcılar (Müşteri Carileri) (cari): beklenen borç yönünde 8.000,00 TL, bulunan borç yönünde 12.000,00 TL; 519 … beklenen alacak yönünde 8.000,00 TL …" (iki TZ; `neOldu` TUR 10'unkiyle birebir) | AYNI |
 (sayılar: tests / pass / fail / cancelled; İstanbul sayıları UTC ile aynı.) Toplam 20 / 20 YAKALANDI; geçersiz (kaynak metni bulunamadı) YOK; yaşayan YOK → TUR 10 ucunda (`dy3-mut10`) ek koşu GEREKMEDİ. Her mutanttan sonra kopya temiz ('KOPYA TEMİZ', iki TZ). Kopya `/dev/shm/dy3-mut` TAM yoluyla kaldırıldı.
+
+## 7. KİLİT MUTASYONU — 42 mutant, iki TZ (İş 7) [taslak — git kopyası koşusu sürüyor]
+Kanıt `docs/kanit/2026-12-04/dy3-d4a10/is7/` (`kmut-<parça>-<TZ>.*` kanit.mjs kayıtları + konsol; `kmut-ozet.txt`). Komut (sınama ağacından): `node test/kilit-mutasyon-251.mjs --kopya /dev/shm/dy3-kmut --secim <adlar>`; `/dev/shm/dy3-kmut` = görev metnindeki gibi `git archive HEAD server client test package.json` + node_modules bağı. Her parçadan önce kopyanın `server/`'ı sınama ağacıyla `diff -rq` → aynı.
+| parça | adlar | UTC (tests / pass / fail; süre) | İstanbul |
+|---|---|---|---|
+| A | M1–M12 | 12 / 10 / 2 (182 sn, kilit beklemesi dahil) | 12 / 10 / 2 (35 sn) |
+| B | N1–N8, P1–P4 | 12 / 11 / 1 (67 sn) | 12 / 11 / 1 (60 sn) |
+| C | R1–R9 | 9 / 9 / 0 (38 sn) | 9 / 9 / 0 (35 sn) |
+| D | T1–T9 | 9 / 0 / 9 (7 sn) | 9 / 0 / 9 (5 sn) |
+Parçalar birlikte 42 mutantı TAM BİR KEZ kapsar (12 + 12 + 9 + 9).
+- GEÇERSİZ (kaynakta 0 kez): M10, M11 (A), N2 (B) — iki TZ — BEKLENEN (bilinen; D4a TUR 11 İş K).
+- A / B / C'nin kalan 30 mutantı iki TZ'de YAKALANDI.
+- **D: T1–T9 iki TZ'de 'YAŞIYOR (çıkış 0, kırmızı 0)'** — BEKLENENDEN FARKLI. KÖK NEDEN (yeniden üretildi): T1–T9'un tek testi `test/kilit4b1-tablo-252.test.mjs` 2.5.1'in gerçek koduyla veri üretir; etiketi `test/guvenilirlik/surumler.mjs` `tagCommit` → `git -C <kopya kökü> rev-parse v2.5.1^{commit}` ile arar. `git archive` kopyasında `.git` YOK → etiket bulunamaz → test `# SKIP v2.5.1 etiketi yok` ile atlanır (kopyada mutantsız elle koşu: `# tests 0 · skipped` — suite 'ok … # SKIP') → araç `status 0 && fail 0`'ı 'YAŞIYOR' sayar. Yani T1–T9'un 'yaşaması' TEST ORTAMI'ndan (görev metnindeki arşiv kopyası yöntemi), ürün kodundan değil; sınama ağacının tam testinde (parça 06) aynı test SKIP'siz koştu ve yeşil. DOĞRULAMA: aynı dokuz mutant `.git`'li seyrek worktree kopyasında (`/dev/shm/dy3-kmutg`, sınama HEAD'i; `server/` sınama ağacıyla aynı; `v2.5.1` görünür) iki TZ'de koşuluyor — sonuç aşağıda.
+- ARAÇ ZAYIFLIĞI (DÜŞÜK — test aracı bakımı, D4a TUR 11 İş K'ya ana oturum kararıyla): `kilit-mutasyon-251.mjs` 'tests 0' / atlanmış koşuyu 'YAŞIYOR' diye raporluyor (doğru) ama NEDENİNİ ('test atlandı') yazmıyor; görev metnindeki `git archive` yöntemi T1–T9 için GEÇERSİZ bir kopya kuruyor (aracın başlık yorumu da `git archive` diyor). Öneri: araç `# tests 0` görünce 'BELİRSİZ (test atlandı)' yazsın; kopya `git worktree add --detach` ile kurulsun ya da `kilit4b1` için ayrı not. DÜZELTME YAPILMADI.
