@@ -1,0 +1,12 @@
+#!/bin/bash
+# DY3 koşu sarıcısı: kos.sh <kopya> <TZ> <sn> <ad> <komut...>
+K=$1; Z=$2; SN=$3; AD=$4; shift 4
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+cd "$K" || exit 2
+mkdir -p /dev/shm/dy3-tmp
+echo "[kos] $(date -u +%H:%M:%S) $AD TZ=$Z loadavg=$(cut -d' ' -f1-3 /proc/loadavg)"
+TZ=$Z LANG=C.UTF-8 HUKUK_LICENSE_URL=http://127.0.0.1:9 TMPDIR=/dev/shm/dy3-tmp KANIT_DIR=$S/dy3/kanit \
+  bash $S/yuk-kilit.sh timeout -k 5 $SN node /home/user/ofis---y-netimi/tools/kanit.mjs kos "dy3-$AD" -- "$@"
+rc=$?
+echo "[kos] $(date -u +%H:%M:%S) $AD cikis=$rc"
+exit $rc

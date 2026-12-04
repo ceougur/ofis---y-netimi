@@ -1,0 +1,19 @@
+Cari Mizanı (01.01–31.12.2027): devir NET Devir sütununda, Dönem Borç / Alacak 0 | 'testCodeFailure' | Expected values to be strictly deep-equal:
+devirli = devirsiz: 01.01–31.12.2027 Bakiye sütunu ve Devir toplamı aynı (devirsiz dosyada | 'testCodeFailure' | Çok Satırlı Müşteri
+01.01'den sonra başlayan dönemde Devir sütunu = devir + aradaki hareketler; devirsiz dosya | 'testCodeFailure' | Expected values to be strictly deep-equal:
+D4a TUR 10 — İş 3: Cari Mizanı'nda devir cari başına NET Devir sütununda (S-D4A2345-1 = A) | 'subtestsFailed' | 3 subtests failed
+devirli dosyada dört evrak yazımı süzgeçli (sayaç 'temiz'); 'evrak bazında eski sapma' say | 'testCodeFailure' | evrak vade: evrak bazında eski sapma
+D4a TUR 10 — İş 2: devir evrakına dokunan yazım kapıda süzgeçli yoldan geçer | 'subtestsFailed' | 1 subtest failed
+yalnız ÖNCEKİ yılda mahsupsuz ay (Kasım 2025): devir durmaz, uyarı AYNEN; devir 'done'; 19 | 'testCodeFailure' | kdv-mahsup-yapilmamis
+İKİSİNDE (Kasım 2025 + Aralık 2026): durur yalnız Aralık 2026 ile; Kasım 2025 uyarıda list | 'testCodeFailure' | Expected values to be strictly deep-equal:
+49 ay (Aralık 2022 – Aralık 2026) bölünmesi: 12 ay (2026) durdurur, 37 ay (2022–2025) uyar | 'testCodeFailure' | oncekiYilKdvIletisi is not a function
+D4a TUR 10 — İş 4: S-D4A8-2 = B — yalnız devredilen yılın mahsupsuz ayları durdurur | 'subtestsFailed' | 3 subtests failed
+Cari Ekstre: ödenmiş satırı 15.06.2026'da; tarihli bakiye (30.11.2026) 8.000,00 | 'testCodeFailure' | Expected values to be strictly equal:
+Cari Mizanı: 01.01–30.11 Borç 12.000 / Alacak 4.000 / Bakiye 8.000; Aralık Devir 8.000, Al | 'testCodeFailure' | Expected values to be strictly deep-equal:
+D4a TUR 10 — İş 1: S-SUR7-2 = A — devirsiz dosyada defter Kayıt Tarihi'nde, Tahsilat rapor | 'subtestsFailed' | 2 subtests failed
+kartın ödenmiş kısmı kartın kendi taksitlerini kapatır; araya giren borç açık kalır (bakiy | 'testCodeFailure' | Expected values to be strictly equal:
+D4a TUR 10 — İş 1: Vade Takip — Kayıt Tarihi ile yükleme günü arasında başka borcu olan ca | 'subtestsFailed' | 1 subtest failed
+devirli = devirsiz (bakiye, Cari Mizanı 2027, ekstre dönem sonu, Vade Takip, üç Tahsilat o | 'cancelledByParent' | test did not finish before its parent and was cancelled
+sayılar elle: bakiye 8.000; Vade Takip 15.08 / 15.09 4.000'er; Tahsilat Ocak yükleme ayınd | 'cancelledByParent' | test did not finish before its parent and was cancelled
+yeni yıl Mutabakat yeşil (iki dosya) | 'cancelledByParent' | test did not finish before its parent and was cancelled
+D4a TUR 10 — İş 1: 7a — yükleme K'den SONRA (03.01.2027): devir 'done', devirli = devirsiz | 'hookFailed' | `devirliKur: kuru koşu bitmedi: [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Hazırlanan kopyalarda devrin denetimi tutmadı

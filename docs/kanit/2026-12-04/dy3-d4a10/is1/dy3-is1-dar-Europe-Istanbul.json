@@ -1,0 +1,32 @@
+{
+  "ad": "dy3-is1-dar-Europe-Istanbul",
+  "komut": "node --test --test-concurrency=1 test/devir-d3-ileti-tum.test.mjs test/devir-d3-ileti.test.mjs test/devir-d4a4-kapi.test.mjs",
+  "commit": "40d9783e28ff3720736cf994157e0234b9fbbd8c",
+  "dal": "dy3-sinama",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T11:48:51.620Z",
+  "sure_sn": 10.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 18,
+    "gecen": 18,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/dy3/kanit/2026-12-04/dy3-is1-dar-Europe-Istanbul.log",
+  "klasor": "/dev/shm/dy3-sin",
+  "ham_cikti_sha256": "317130da91735d24cf797d0ebab8d7b96bd0a93fe3454cc53f90127fc383bb41",
+  "ham_cikti_bayt": 8955
+}
