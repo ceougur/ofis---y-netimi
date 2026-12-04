@@ -1,0 +1,6 @@
+=== defter UTC başla 06:18:54 yük 4.43 4.48 3.18 7/261 26243
+=== defter UTC çıkış 0 bitiş 07:00:52
+=== defter Europe/Istanbul başla 07:00:52 yük 2.96 1.56 1.39 17/348 3694
+=== defter Europe/Istanbul çıkış 0 bitiş 07:01:02
+=== surucu UTC başla 07:01:03 yük 4.14 1.86 1.49 8/333 4028
+=== surucu UTC çıkış 1 bitiş 07:17:59

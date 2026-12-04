@@ -1,0 +1,14 @@
+import json
+D = "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a9/hiz/"
+for tz in ["UTC", "Europe-Istanbul"]:
+    for et in ["eski", "yeni"]:
+        d = json.load(open(f"{D}hiz9-{et}-{tz}.json"))
+        dv = d["devirsiz"]; y = d.get("yeni", {})
+        print(tz, et, "load", d["load"], "end", d.get("loadEnd"))
+        print("  devirsiz", {k: (v["ms"], v["ozet"]) for k, v in dv.items()})
+        print("  onIzleme1", d["onIzleme1Ms"], "onIzleme2", d["onIzleme2Ms"], "dry", d["dryMs"], d["dryState"], "onIzleme3", d["onIzleme3Ms"], "takas", d["takasMs"], d["takasState"], "mutabakat", d["yeniYilMutabakatMs"], d["yeniYilMutabakat"].get("yesil"), "/", d["yeniYilMutabakat"].get("toplam"))
+        print("  kdv", [k["neOlduUzunluk"] for k in d["kdvCumlesi"]], "nereye", [k["nereye"] for k in d["kdvCumlesi"]])
+        cm = y.get("cariMizani", {})
+        print("  yeni hm", y.get("hesapMizaniMs"), "yev", y.get("yevmiye", {}).get("ms"), y.get("yevmiye", {}).get("cariSatir"), y.get("yevmiye", {}).get("satir120Borc"), "cm", cm.get("ms"), cm.get("borcluMusteri"), "closingDebtor", (cm.get("toplam") or {}).get("closingDebtor"), "tur", y.get("tur", {}).get("ms"), y.get("tur", {}).get("status"), y.get("tur", {}).get("kod"))
+        print("  120", y.get("hesap", {}).get("120"), "128", y.get("hesap", {}).get("128"), "ozet", y.get("ozet"), "yevOzet", y.get("yevmiye", {}).get("ozet"))
+        print("  dongu", d["dongu"])

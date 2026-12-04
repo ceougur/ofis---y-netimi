@@ -1,0 +1,72 @@
+(node:15511) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15511) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ D4a TUR 9 — İş 3: Excel'de ödenmiş kısmın yedi okumadaki tarihi (S-SUR7-2 = A — Tahsilat raporları YÜKLEME GÜNÜNDE)
+  ✔ ölçüm dökümü (S-SUR7-2 TABLOSU; her zaman geçer) (0.66562ms)
+  ℹ TABLO {"ekstreAcilisGunu":"15.06.2026","bakiye3011":8000,"mizan3011":{"debit":12000,"credit":4000,"closing":8000},"mizanAralik":{"opening":8000,"debit":0,"credit":0},"vadeTakip":[["2026-08-15",4000],["2026-09-15",4000]],"cariTahsilatHaziran":null,"cariTahsilatAralik":{"acilis":4000,"toplam":4000},"taksitTahsilatHaziran":0,"taksitTahsilatAralik":4000,"cariEkraniHaziran":{"acilis":0,"toplam":0},"cariEkraniAralik":{"acilis":4000,"toplam":0}}
+  ℹ KILITLI {"durum":200,"created":0,"skipped":[{"row":2,"reason":"Kartın Kayıt Tarihi (15.06.2026; ilk vade ya da kayıt günü) kapatılmış (kilitli) dönemde (30.06.2026 ve öncesi); kart açılmadı. Yönetici dönem kilidini açarsa yeniden aktarın."}],"metin":"","kart":0}
+  ✔ veri tabanı: ödenmiş satırı açılış (opening = 1), tarihi YÜKLEME GÜNÜ; kartın Kayıt Tarihi 15.06.2026 (1.331539ms)
+  ✔ Tahsilat raporları YÜKLEME GÜNÜNDE (A — değişmez): Cari Bazında Tahsilat, Taksit Tahsilatları, Cari ekranının Tahsilat'ı Aralık 4.000,00, Haziran yok (0.16384ms)
+✔ D4a TUR 9 — İş 3: Excel'de ödenmiş kısmın yedi okumadaki tarihi (S-SUR7-2 = A — Tahsilat raporları YÜKLEME GÜNÜNDE) (1272.080981ms)
+▶ D4a TUR 9 — İş 3 ÖNERİ: S-SUR7-2 = A — defter Kayıt Tarihi'nde, Tahsilat raporları yükleme gününde
+  ✔ Cari Ekstre: ödenmiş satırı 15.06.2026'da; tarihli bakiye (30.11.2026) 8.000,00 (0.400929ms)
+  ℹ TABLO {"ekstreAcilisGunu":"15.06.2026","bakiye3011":8000,"mizan3011":{"debit":12000,"credit":4000,"closing":8000},"mizanAralik":{"opening":8000,"debit":0,"credit":0},"vadeTakip":[["2026-08-15",4000],["2026-09-15",4000]],"cariTahsilatHaziran":null,"cariTahsilatAralik":{"acilis":4000,"toplam":4000},"taksitTahsilatHaziran":0,"taksitTahsilatAralik":4000,"cariEkraniHaziran":{"acilis":0,"toplam":0},"cariEkraniAralik":{"acilis":4000,"toplam":0}}
+  ✔ Cari Mizanı: 01.01–30.11 Borç 12.000 / Alacak 4.000 / Bakiye 8.000; Aralık Devir 8.000, Alacak 0 (0.164885ms)
+  ✔ Vade Takip: açık kalemler bugünkü gibi (15.08 ve 15.09, 4.000'er) (0.203082ms)
+  ✔ Tahsilat raporları YÜKLEME GÜNÜNDE (değişmez) (0.184769ms)
+  ✔ Mutabakat yeşil (12.611836ms)
+✔ D4a TUR 9 — İş 3 ÖNERİ: S-SUR7-2 = A — defter Kayıt Tarihi'nde, Tahsilat raporları yükleme gününde (465.391798ms)
+(node:15511) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ D4a TUR 9 — İş 3 ÖNERİ: devirli dosyada (Kayıt Tarihi K öncesi, yükleme K sonrası) devirli = devirsiz
+  ✖ ölçüm dökümü + devirli = devirsiz (bakiye, 2027 Cari Mizanı kapanışı, ekstre dönem sonu)
+  ✖ yeni yılda: Tahsilat raporu Ocak'ta 4.000 (yükleme günü) devirsiz dosyada
+  ✖ yeni yıl Mutabakat yeşil (iki dosya)
+✖ D4a TUR 9 — İş 3 ÖNERİ: devirli dosyada (Kayıt Tarihi K öncesi, yükleme K sonrası) devirli = devirsiz (1427.32866ms)
+(node:15512) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15512) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15512) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ D4a TUR 9 — İş 3: Excel'de ödenmiş kısmın yedi okumadaki tarihi (S-SUR7-2 = A — Tahsilat raporları YÜKLEME GÜNÜNDE)
+  ✔ ölçüm dökümü (S-SUR7-2 TABLOSU; her zaman geçer) (0.709809ms)
+  ℹ TABLO {"ekstreAcilisGunu":"15.06.2026","bakiye3011":8000,"mizan3011":{"debit":12000,"credit":4000,"closing":8000},"mizanAralik":{"opening":8000,"debit":0,"credit":0},"vadeTakip":[["2026-08-15",4000],["2026-09-15",4000]],"cariTahsilatHaziran":null,"cariTahsilatAralik":{"acilis":4000,"toplam":4000},"taksitTahsilatHaziran":0,"taksitTahsilatAralik":4000,"cariEkraniHaziran":{"acilis":0,"toplam":0},"cariEkraniAralik":{"acilis":4000,"toplam":0}}
+  ℹ KILITLI {"durum":200,"created":0,"skipped":[{"row":2,"reason":"Kartın Kayıt Tarihi (15.06.2026; ilk vade ya da kayıt günü) kapatılmış (kilitli) dönemde (30.06.2026 ve öncesi); kart açılmadı. Yönetici dönem kilidini açarsa yeniden aktarın."}],"metin":"","kart":0}
+  ✔ veri tabanı: ödenmiş satırı açılış (opening = 1), tarihi YÜKLEME GÜNÜ; kartın Kayıt Tarihi 15.06.2026 (1.334124ms)
+  ✔ Tahsilat raporları YÜKLEME GÜNÜNDE (A — değişmez): Cari Bazında Tahsilat, Taksit Tahsilatları, Cari ekranının Tahsilat'ı Aralık 4.000,00, Haziran yok (0.14776ms)
+✔ D4a TUR 9 — İş 3: Excel'de ödenmiş kısmın yedi okumadaki tarihi (S-SUR7-2 = A — Tahsilat raporları YÜKLEME GÜNÜNDE) (1202.11269ms)
+ℹ tests 14
+ℹ suites 4
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 3
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3666.425731
+
+✖ failing tests:
+
+test at test/devir-d4a9-sur7-oneri.test.mjs:77:3
+✖ ölçüm dökümü + devirli = devirsiz (bakiye, 2027 Cari Mizanı kapanışı, ekstre dönem sonu)
+  'test did not finish before its parent and was cancelled'
+
+test at test/devir-d4a9-sur7-oneri.test.mjs:83:3
+✖ yeni yılda: Tahsilat raporu Ocak'ta 4.000 (yükleme günü) devirsiz dosyada
+  'test did not finish before its parent and was cancelled'
+
+test at test/devir-d4a9-sur7-oneri.test.mjs:86:3
+✖ yeni yıl Mutabakat yeşil (iki dosya)
+  'test did not finish before its parent and was cancelled'
+
+test at test/devir-d4a9-sur7-oneri.test.mjs:53:1
+✖ D4a TUR 9 — İş 3 ÖNERİ: devirli dosyada (Kayıt Tarihi K öncesi, yükleme K sonrası) devirli = devirsiz (1427.32866ms)
+  Error: devirliKur: kuru koşu bitmedi: [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Hazırlanan kopyalarda devrin denetimi tutmadı: Arşiv Hesap Bakiyeleri = Planın Kapanış Bakiyeleri (Hesap, Alt Hesap, Cari), Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı) ve Mutabakat Testi (Yeni Yıl). İlk 3 fark: 120 Alıcılar (Müşteri Carileri) (cari): beklenen borç yönünde 8.000,00 TL, bulunan borç yönünde 12.000,00 TL; 519 Eşleştirilecek Açılış Bakiyeleri: beklenen alacak yönünde 8.000,00 TL, bulunan alacak yönünde 12.000,00 TL; 120 Alıcılar (Müşteri Carileri) (cari): beklenen borç yönünde 12.000,00 TL, bulunan borç yönünde 8.000,00 TL (ve 2 fark daha).","neden":"Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil; fark devrin hesabında.","neYapmali":["Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin.","Devir Raporu'nu (PDF) destek ekibine iletin; verilerinizde düzeltilecek kayıt görünmüyor."],"nereye":{"ekran":"Devir Raporu","hedef":"devir:report"},"git":{"ekran":"Devir Raporu","hedef":"devir:report"},"metin":"Hazırlanan kopyalarda devrin denetimi tutmadı: Arşiv Hesap Bakiyeleri = Planın Kapanış Bakiye
+      at devirliKur (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a74ff2fd90565c298/test/fixtures/devir-d4a-yeni-yil.mjs:59:41)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async SuiteContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a74ff2fd90565c298/test/devir-d4a9-sur7-oneri.test.mjs:63:15)
+      at async TestHook.run (node:internal/test_runner/test:1054:7)
+      at async Suite.runHook (node:internal/test_runner/test:965:9)
+      at async Suite.run (node:internal/test_runner/test:1436:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)

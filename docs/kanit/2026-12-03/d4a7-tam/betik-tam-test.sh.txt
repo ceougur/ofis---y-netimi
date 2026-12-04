@@ -1,0 +1,20 @@
+#!/bin/bash
+# D4a TUR 7 — Kanıt 8 tam npm test (package.json "test" ile AYNI dosya kümesi: test/**/*.test.mjs), sıralı liste dörde bölünür, her parça --test-concurrency=1, UTC (TUR 6 tam-test.sh'ından —
+# docs/kanit/2026-12-03/d4a6-tam/betik-tam-test.sh.txt). Kod: bu turun ucunun AYRI kopyası /dev/shm/d4a7-mut/kod (çalışma ağacında belge yazılırken koşu etkilenmesin; kopya temiz denetlenir).
+# Kullanım: bash tam-test.sh [parça no...] — TUR 6 parça süreleri 1209 / 1857 / 1567 / 1289 sn → her parça timeout 3000 (ders 55: ≥ 1,5 ×).
+R=/dev/shm/d4a7-mut/kod
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+cd $R || exit 1
+echo "kod $(git -C $R rev-parse --short HEAD) · değişmiş izlenen dosya $(git -C $R status -s --untracked-files=no | wc -l)"
+mapfile -t ALL < <(find test -name '*.test.mjs' -not -path '*/node_modules/*' | LC_ALL=C sort)
+N=${#ALL[@]}
+Q=$(( (N + 3) / 4 ))
+echo "toplam dosya $N · parça başı $Q"
+mkdir -p $S/d4a7/kanit-tam
+for k in ${@:-1 2 3 4}; do
+  F=("${ALL[@]:$(( (k - 1) * Q )):$Q}")
+  printf '%s\n' "${F[@]}" > $S/d4a7/cikti/tam-parca-$k.txt
+  echo "=== parça $k başla $(date -u +%H:%M:%S) yük $(cat /proc/loadavg)"
+  TZ=UTC HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=$S/d4a7/kanit-tam timeout -k 5 3000 flock -s -w 3600 $S/olcum.lock node $R/tools/kanit.mjs kos d4a7-tam-p$k -- node --disable-warning=ExperimentalWarning --test --test-concurrency=1 "${F[@]}" > $S/d4a7/cikti/tam-$k.txt 2>&1
+  echo "=== parça $k çıkış $? bitiş $(date -u +%H:%M:%S)"
+done

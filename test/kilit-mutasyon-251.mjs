@@ -61,7 +61,7 @@ const MUTANTS = [
   { ad: "N6 kesilen bağın izi faturada / harekette yazılmasın (BM (d))", file: Q, from: "        (target.lockCuts ||= []).push({ payer: link.from, amount: cutAmount });", to: "", tests: IZ },
   // N7 (2.5.2 kilit tur 4a): son adım artık tek metin ("…; o dönemde fark hâlâ varsa …") — anlam AYNEN.
   { ad: "N7 kilit ucunun geriye alma iletisi eski adımı söylesin ('kilidi yeni güne alın')", file: R, from: "`Sonra Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına ${devirDay(target)} yazıp Kilitle'yi seçin; o dönemde", to: "`Sonra kilidi yeni güne alın; o dönemde", tests: ILETI },
-  { ad: "N8 S-KD-2 iletisinde etkin fişte 'önce Ters Kaydet' adımı düşsün (BM (c))", file: P, from: "        neYapmali: [...reverseFirst(\"geriye alınamaz\"), ...lockSteps(dayBefore(K))],", to: "        neYapmali: lockSteps(dayBefore(K)),", tests: ILETI },
+  { ad: "N8 S-KD-2 iletisinde etkin fişte 'önce Ters Kaydet' adımı düşsün (BM (c))", file: P, from: "        neYapmali: [...reverseFirst(`${dayText(dayBefore(K))} gününe alınamaz`, dayBefore(K)), ...lockSteps(dayBefore(K))],", to: "        neYapmali: lockSteps(dayBefore(K)),", tests: ILETI },
   { ad: "M11 etkin fiş ekran yanıtında görünmesin (Kilidi Kaldır etkin görünür)", file: R, from: "    const block = lockedUntil ? unlockBlock(\"\", lockedUntil) : null;", to: "    const block = null;", tests: KD },
   // ---- TUR 3 mutantları (2.5.2) ----
   { ad: "P1 kilit zinciri yerine izdeki BÜTÜN günler (SK-65 = A bozulur — tur 2'nin okuması)", file: Q, from: "  return chain;\n}", to: "  return [...new Set(days.filter(Boolean).map(String))].sort();\n}", tests: [...SK65, ...ZINCIR] },

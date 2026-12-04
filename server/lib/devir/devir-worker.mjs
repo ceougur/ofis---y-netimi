@@ -101,9 +101,8 @@ export function runApplyDry({ livePath, workDir, job, time, previewStamp = "", r
     mark("plan");
     const plan = preview.plan;
     if (previewStamp && plan.meta.veriSurumu !== previewStamp) throw stop("on-izleme-bayat", { onceki: previewStamp, simdiki: plan.meta.veriSurumu });
-    // test.olcumOnDenetimAtla / olcumDegismezAtla: YALNIZ HIZ ÖLÇÜMÜ (ana oturumun 100 bin satırlık eğitim verisi ön denetimde / değişmezde durabilir). Uçlar bu alanları HTTP gövdesinden HİÇ
-    // almaz; routes/devir.mjs yalnız aynı süreçteki ölçüm betiğinin yazdığı __devirUygulamaTest.olcumSartAtla ile verir (test/devir-d4b2-hiz-olcum.mjs).
-    if (preview.onDenetim?.durdurur?.length && !test?.olcumOnDenetimAtla) throw stop("on-denetim", { iletiler: preview.onDenetim.durdurur });
+    // 2.5.2 D4a TUR 6 (İş 6): ölçüm için ön denetim / değişmez atlama alanları KALDIRILDI (BM-D4A3-1 (4)).
+    if (preview.onDenetim?.durdurur?.length) throw stop("on-denetim", { iletiler: preview.onDenetim.durdurur });
     step("plan");
     const at = new Date(time).toISOString();
     // 5. Arşiv kopyası.
@@ -120,7 +119,7 @@ export function runApplyDry({ livePath, workDir, job, time, previewStamp = "", r
     ys.floorRows = live.floorRows;
     const yeniSonuc = yeniStore.tx(() =>
       yeniStore.raw("devir.apply.yeni-yil", () => {
-        const budama = pruneNewYear(yeniStore, job.K, plan);
+        const budama = pruneNewYear(yeniStore, job.K, plan, { runId, at });
         if (test?.diskDolu === "budama") throw diskFull("budama");
         const yazim = writeOpenings(yeniStore, ys, { K: job.K, plan, runId, user, at, liveLock: live.lock });
         return { budama, ...yazim };
@@ -131,9 +130,15 @@ export function runApplyDry({ livePath, workDir, job, time, previewStamp = "", r
     // YALNIZ TEST: değişmez denetiminin dişi (kopyada bir açılış satırı bozulur).
     if (test?.boz === "kasa") yeniStore.raw("test.boz", () => yeniStore.run("UPDATE cash_entries SET amount = amount + 1 WHERE devir_run <> ''"));
     if (test?.boz === "arsiv") arsivStore.raw("test.boz", () => arsivStore.run("UPDATE cash_entries SET amount = amount + 1 WHERE rowid = (SELECT MAX(rowid) FROM cash_entries)"));
+    // 2.5.2 D4a TUR 7 (mutasyon M06'da bulundu): YALNIZ yeni yılın Mutabakat'ını kırmızıya çeviren bozma — K sonrası son evrak bağı var olmayan devir kalemine yönelir (bakiyeler değişmez).
+    // (Hedef satır önce ayrı okunur: evrak olayının devir sütunlarına dokunan UPDATE yoktur — devir-d4a4-kilit-istisna kaynak taraması.)
+    if (test?.boz === "bag") {
+      const target = yeniStore.get("SELECT MAX(rowid) AS r FROM cheque_events WHERE invoice_id <> '' AND devir_run = ''")?.r;
+      if (target) yeniStore.raw("test.boz", () => yeniStore.run("UPDATE cheque_events SET invoice_id = 'devir-0000-kalem-inv:yok' WHERE rowid = ?", target));
+    }
     // 7. Değişmezler (iki kopyada).
     const writtenRows = {};
-    for (const table of ["account_entries", "cash_entries", "stock_moves", "plan_entries", "fin_events", "cheque_events", "vat_openings"]) writtenRows[table] = Number(yeniStore.get(`SELECT COUNT(*) AS n FROM ${table} WHERE devir_run = ?`, runId).n) || 0;
+    for (const table of ["account_entries", "cash_entries", "stock_moves", "plan_entries", "fin_events", "cheque_events", "vat_openings", "payment_openings", "vat_invoice_openings"]) writtenRows[table] = Number(yeniStore.get(`SELECT COUNT(*) AS n FROM ${table} WHERE devir_run = ?`, runId).n) || 0;
     writtenRows.bank_lines = Number(yeniStore.get("SELECT COUNT(*) AS n FROM bank_lines WHERE event_id IN (SELECT id FROM fin_events WHERE devir_run = ?)", runId).n) || 0;
     const measure = (store, services) => {
       store.db.exec("BEGIN");
@@ -162,7 +167,28 @@ export function runApplyDry({ livePath, workDir, job, time, previewStamp = "", r
     // Arşivin günlük kipi DELETE (tek dosya; tasarım §4.1 adım 5). Yeni yıl dosyasının günlüğü ana dosyaya işlenir (takasta yanında -wal kalmasın — tur 2, ders 48).
     arsivDb.exec("PRAGMA journal_mode = DELETE");
     yeniDb.exec("PRAGMA wal_checkpoint(TRUNCATE)");
-    const bozuk = degismezler.filter(row => row.kabul && !row.ok);
+    // 2.5.2 D4a TUR 7 (İş 2): 'bekleyen' sınıfı kalktı — HER değişmez tam denetimdir (kabul alanı rapor biçimi için kalır, hep true).
+    const bozuk = degismezler.filter(row => !row.ok);
+    // 2.5.2 D4a TUR 6 (İş 4 (b)): bir değişmez tutmadıysa CANLI dosyanın Mutabakat Testi de ölçülür (salt okunur; yalnız bu durumda — tutan devirde ek süre yok). İleti "Mutabakat Testi'ni
+    // çalıştırın" adımını yalnız canlıda da kırmızı varsa yazar. Ölçülemezse null (ileti eski adımı yazar).
+    let canliMutabakat = null;
+    if (degismezler.some(row => !row.ok)) {
+      try {
+        const liveDb = open(livePath, true);
+        const liveStore = createStore(liveDb);
+        const ls = servicesFor(liveStore, time);
+        liveDb.exec("BEGIN");
+        try {
+          const checks = ls.integrity.run()?.checks || [];
+          canliMutabakat = { kirmizi: checks.filter(check => check.ok === false).map(check => String(check.name || check.title || check.code || "").slice(0, 160)) };
+        } finally {
+          liveDb.exec("COMMIT");
+          close(liveDb);
+        }
+      } catch {
+        canliMutabakat = null;
+      }
+    }
     const sonuc = {
       calisma: runId,
       plan: { veriSurumu: plan.meta.veriSurumu, K: plan.meta.K, acilisGunu: plan.meta.acilisGunu, secenek: plan.meta.secenek },
@@ -170,9 +196,10 @@ export function runApplyDry({ livePath, workDir, job, time, previewStamp = "", r
       yeniYil: yeniSonuc,
       tablolar: { canli: live.counts },
       degismezler,
+      ...(canliMutabakat ? { canliMutabakat } : {}),
       sureler: timings,
     };
-    if (bozuk.length && !test?.olcumDegismezAtla) throw stop("degismez", { degismezler: bozuk, sonuc });
+    if (bozuk.length) throw stop("degismez", { degismezler: bozuk, sonuc });
     report?.(raporJson);
     return sonuc;
   } finally {

@@ -1,0 +1,22 @@
+#!/bin/bash
+# D4a TUR 7 DEVAM — Kanıt 5 kâhin karşılaştırmasının YENİ kod tarafı (ilk ajanın kahin7.sh'ı ile AYNI komutlar; yalnız yol ve kilit sarıcısı değişti).
+# Kod: devam ajanının çalışma ağacı (ürün kodu = 1b8cedd14 içeriği; doğrulandı). Kilit: yuk-kilit.sh (düz flock -s DEĞİL).
+# Kullanım: bash kahin7d.sh <cari|defter|surucu>@<TZ> ... — her biri ayrı kanit.mjs kaydı; sürücü iki TZ'yi kendi içinde koşar (eski tarafla aynı).
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+R=/home/user/ofis---y-netimi/.claude/worktrees/agent-ad28dc1b9271b9d2e
+kod=yeni
+mkdir -p $S/d4a7/kahin $S/d4a7/kanit-kahin
+cd $R || exit 1
+echo "kod $(git -C $R rev-parse --short HEAD) · değişmiş izlenen dosya: $(git -C $R status -s --untracked-files=no | wc -l)"
+for item in "$@"; do
+  j=${item%@*}; tz=${item#*@}
+  TZA=$(echo $tz | tr '/' '-')
+  case $j in
+    cari) C=(npm run test:kahin-cari);;
+    defter) C=(npm run test:kahin-defter);;
+    surucu) rm -rf $S/d4a7/kahin/surucu-$kod; C=(node test/bagimsiz/muhasebe-surucu/kos.mjs --program $R --cikti $S/d4a7/kahin/surucu-$kod);;
+  esac
+  echo "=== $j $kod $tz başla $(date -u +%H:%M:%S) yük $(cat /proc/loadavg)"
+  TZ=$tz HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=$S/d4a7/kanit-kahin bash $S/yuk-kilit.sh timeout -k 5 2400 node $R/tools/kanit.mjs kos d4a7-kahin-$j-$kod-$TZA -- "${C[@]}" > $S/d4a7/kahin/kahin-$j-$kod-$TZA.out 2>&1
+  echo "=== $j $kod $tz çıkış $? bitiş $(date -u +%H:%M:%S)"
+done

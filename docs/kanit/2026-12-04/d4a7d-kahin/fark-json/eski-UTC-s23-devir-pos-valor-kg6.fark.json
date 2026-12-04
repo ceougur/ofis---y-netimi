@@ -1,0 +1,495 @@
+{
+ "adim_farklari": [],
+ "bekleyen_olay": 3,
+ "bugun_dal": "A",
+ "dal": "A",
+ "degismezler": {
+  "kahin_mizan_toplam_sifir": true,
+  "program_her_adimda_dengeli": true,
+  "program_her_adimda_mutabakat": true,
+  "program_mizan_toplam_sifir": true,
+  "program_mutabakat_testi": true
+ },
+ "etiketler": {
+  "F06-FINANSMAN-251": {
+   "dayanak": "kitap F-06 / M14 'finansman türü 780'; Ç7b tasarım notu §9 B-1 (BAŞ MİMAR KARARI 19.11 04:03) B-1 = B: '780 türü ve tanınmayan türün 770.90'ı 2.5.1' — programın gider türü listesinde finansman yok, 770'e düşer",
+   "is": "2.5.1 (Ç7b B-1; iş listesi B)"
+  },
+  "SURUCU-CARI-ACILIS-YOLU": {
+   "dayanak": "SÜRÜCÜ YOLU (karar değil): programda cari açılışı yalnız cari açılırken (routes/accounts.mjs POST openingBalance); sürücü cariyi açılış olayından ÖNCE başka olayla açmak zorunda kaldıysa açılış Borç / Alacak Yaz satırıdır (602.90 / 770.90)",
+   "is": "sürücü sınırı (eşleme)"
+  }
+ },
+ "olay_durumlari": {
+  "bekleyen": 3,
+  "devir": 1,
+  "yapildi": 3
+ },
+ "oz_denetim": {
+  "raporlar_ayni": true,
+  "redler_ayni": true
+ },
+ "ozet": {
+  "AYNI": 42,
+  "K": 0,
+  "OLCULEMEDI": 0,
+  "P": 0,
+  "R": 0,
+  "SINIFLANMADI": 0,
+  "SUSMA": 0,
+  "U": 0,
+  "adim_sinifsiz": 0,
+  "adim_susma": 0,
+  "ara_susma": 0
+ },
+ "raporlar": {
+  "devir": {
+   "dosya": "canli",
+   "kahin_kaynak": "beklenen dosyası",
+   "on_denetim": {
+    "durdurur": [],
+    "uyarir": [
+     "aralik-mahsubu",
+     "yeniden-baslatma",
+     "erken-devir"
+    ]
+   },
+   "ozet": {
+    "AYNI": 19,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0
+   },
+   "plan_gecici_hesap": {
+    "ad": "Yeni Yıl 519 = Arşiv 519",
+    "beklenenMinor": 0,
+    "bulunanMinor": 0,
+    "kod": "gecici-hesap",
+    "ok": true
+   },
+   "program_degismezleri_tutmayan": [],
+   "program_sorunlari": [],
+   "satirlar": [
+    {
+     "alan": "secenek",
+     "anahtar": "meta",
+     "bugun": "—",
+     "kahin": "borc-alacak",
+     "program": "borc-alacak",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "arsiv",
+     "anahtar": "108.POS1",
+     "bugun": "—",
+     "kahin": 97000,
+     "program": 97000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "arsiv",
+     "anahtar": "590",
+     "bugun": "—",
+     "kahin": -97000,
+     "program": -97000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "arsiv_ana",
+     "anahtar": "108",
+     "bugun": "—",
+     "kahin": 97000,
+     "program": 97000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "arsiv_ana",
+     "anahtar": "590",
+     "bugun": "—",
+     "kahin": -97000,
+     "program": -97000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "yeni",
+     "anahtar": "108.POS1",
+     "bugun": "—",
+     "kahin": 97000,
+     "program": 97000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "yeni",
+     "anahtar": "590",
+     "bugun": "—",
+     "kahin": -97000,
+     "program": -97000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "yeni_ana",
+     "anahtar": "108",
+     "bugun": "—",
+     "kahin": 97000,
+     "program": 97000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "yeni_ana",
+     "anahtar": "590",
+     "bugun": "—",
+     "kahin": -97000,
+     "program": -97000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "N01",
+     "bugun": "—",
+     "kahin": 0,
+     "program": 0,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "R (Ç6 dönem sonucu)",
+     "bugun": "—",
+     "kahin": 97000,
+     "program": 97000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "sonuc (N-07 590 − 591)",
+     "bugun": "—",
+     "kahin": 97000,
+     "program": 97000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "DSS",
+     "bugun": "—",
+     "kahin": 0,
+     "program": 0,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "fiş sırası",
+     "bugun": "—",
+     "kahin": [
+      "N-04",
+      "N-06",
+      "N-07"
+     ],
+     "program": [
+      "N-04",
+      "N-06",
+      "N-07"
+     ],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "fişler dengede ve K tarihli",
+     "bugun": "—",
+     "kahin": [],
+     "program": [],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ekstre_cariler",
+     "anahtar": "küme",
+     "bugun": "—",
+     "kahin": [],
+     "program": [],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "eksi_stok",
+     "anahtar": "küme",
+     "bugun": "—",
+     "kahin": [],
+     "program": [],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "N13",
+     "anahtar": "590",
+     "bugun": "—",
+     "kahin": -97000,
+     "program": -97000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "N13",
+     "anahtar": "519 (fiş − Σ vergi)",
+     "bugun": "—",
+     "kahin": 97000,
+     "program": 97000,
+     "sinif": "AYNI"
+    }
+   ],
+   "secenek": "borc_alacak",
+   "tur": "devir"
+  },
+  "devir@sadece_bakiye": {
+   "dosya": "canli",
+   "kahin_kaynak": "kâhin modeli (bellekte, seçenek değişik kopya)",
+   "on_denetim": {
+    "durdurur": [],
+    "uyarir": [
+     "aralik-mahsubu",
+     "yeniden-baslatma",
+     "erken-devir"
+    ]
+   },
+   "ozet": {
+    "AYNI": 19,
+    "K": 0,
+    "OLCULEMEDI": 0,
+    "P": 0,
+    "R": 0,
+    "SINIFLANMADI": 0,
+    "SUSMA": 0,
+    "U": 0
+   },
+   "plan_gecici_hesap": {
+    "ad": "Yeni Yıl 519 = Arşiv 519",
+    "beklenenMinor": 0,
+    "bulunanMinor": 0,
+    "kod": "gecici-hesap",
+    "ok": true
+   },
+   "program_degismezleri_tutmayan": [],
+   "program_sorunlari": [],
+   "satirlar": [
+    {
+     "alan": "secenek",
+     "anahtar": "meta",
+     "bugun": "—",
+     "kahin": "sadece-bakiye",
+     "program": "sadece-bakiye",
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "arsiv",
+     "anahtar": "108.POS1",
+     "bugun": "—",
+     "kahin": 97000,
+     "program": 97000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "arsiv",
+     "anahtar": "590",
+     "bugun": "—",
+     "kahin": -97000,
+     "program": -97000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "arsiv_ana",
+     "anahtar": "108",
+     "bugun": "—",
+     "kahin": 97000,
+     "program": 97000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "arsiv_ana",
+     "anahtar": "590",
+     "bugun": "—",
+     "kahin": -97000,
+     "program": -97000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "yeni",
+     "anahtar": "108.POS1",
+     "bugun": "—",
+     "kahin": 97000,
+     "program": 97000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "yeni",
+     "anahtar": "590",
+     "bugun": "—",
+     "kahin": -97000,
+     "program": -97000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "yeni_ana",
+     "anahtar": "108",
+     "bugun": "—",
+     "kahin": 97000,
+     "program": 97000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "yeni_ana",
+     "anahtar": "590",
+     "bugun": "—",
+     "kahin": -97000,
+     "program": -97000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "N01",
+     "bugun": "—",
+     "kahin": 0,
+     "program": 0,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "R (Ç6 dönem sonucu)",
+     "bugun": "—",
+     "kahin": 97000,
+     "program": 97000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "sonuc (N-07 590 − 591)",
+     "bugun": "—",
+     "kahin": 97000,
+     "program": 97000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "DSS",
+     "bugun": "—",
+     "kahin": 0,
+     "program": 0,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "fiş sırası",
+     "bugun": "—",
+     "kahin": [
+      "N-04",
+      "N-06",
+      "N-07"
+     ],
+     "program": [
+      "N-04",
+      "N-06",
+      "N-07"
+     ],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "kapanis",
+     "anahtar": "fişler dengede ve K tarihli",
+     "bugun": "—",
+     "kahin": [],
+     "program": [],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "ekstre_cariler",
+     "anahtar": "küme",
+     "bugun": "—",
+     "kahin": [],
+     "program": [],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "eksi_stok",
+     "anahtar": "küme",
+     "bugun": "—",
+     "kahin": [],
+     "program": [],
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "N13",
+     "anahtar": "590",
+     "bugun": "—",
+     "kahin": -97000,
+     "program": -97000,
+     "sinif": "AYNI"
+    },
+    {
+     "alan": "N13",
+     "anahtar": "519 (fiş − Σ vergi)",
+     "bugun": "—",
+     "kahin": 97000,
+     "program": 97000,
+     "sinif": "AYNI"
+    }
+   ],
+   "secenek": "sadece_bakiye",
+   "tur": "devir"
+  }
+ },
+ "redler": [],
+ "senaryo": "s23-devir-pos-valor-kg6",
+ "son": [
+  {
+   "alan": "ana",
+   "anahtar": "108",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "ana",
+   "anahtar": "600",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "ana",
+   "anahtar": "653",
+   "sinif": "AYNI"
+  },
+  {
+   "alan": "alt",
+   "anahtar": "108.POS1",
+   "sinif": "AYNI"
+  }
+ ],
+ "tz": "UTC",
+ "uyarilar": [],
+ "uygulanamayan": [
+  {
+   "durum": "bekleyen",
+   "id": "",
+   "is": null,
+   "kimlik": "D4-YENI-YIL-BILANCO (KD1 / S-1 gösterimi)",
+   "neden": "devirden sonra (olay 3 'devir'): program devri uygulamıyor — D4",
+   "no": 4,
+   "sinif": "U",
+   "tur": "rapor"
+  },
+  {
+   "durum": "bekleyen",
+   "id": "",
+   "is": null,
+   "kimlik": "D4-YENI-YIL-RAPOR (yeni yıl dosyası)",
+   "neden": "devirden sonra (olay 3 'devir'): program devri uygulamıyor — D4",
+   "no": 5,
+   "sinif": "U",
+   "tur": "rapor"
+  },
+  {
+   "durum": "bekleyen",
+   "id": "",
+   "is": null,
+   "kimlik": "D4-ARSIV (arşiv dosyası raporu)",
+   "neden": "devirden sonra (olay 3 'devir'): program devri uygulamıyor — D4",
+   "no": 6,
+   "sinif": "U",
+   "tur": "rapor"
+  }
+ ]
+}

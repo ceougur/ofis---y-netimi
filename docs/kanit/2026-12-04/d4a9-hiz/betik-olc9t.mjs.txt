@@ -1,0 +1,192 @@
+// D4a TUR 9 — İş 9 hız EK ÖLÇÜMÜ (olc9t: olc9 + yeni yıl Hesap Planı Mizanı / Yevmiye 5 tur soğuk + sıcak)
+// D4a TUR 9 — İş 9 hız + devirsiz eşdeğerlik + 100 bin sınıf tablosu (TUR 8 betik-olc8.mjs'ten; eklenenler: DEVİRSİZ okumaların özeti + süresi (eski = yeni bayt bayt),
+// yeni yılda Hesap Planı Mizanı / Yevmiye (01.01.2027) / Cari Mizanı / devirli carinin tür değiştirme yanıtı; KDV durdurma cümlesinin uzunluğu).
+// Akış (eski ve yeni kodda AYNI): taslaklar API ile silinir → ÖN İZLEME 1 (ham veri; süre + olay döngüsü; DURDURUR maddeleri AYNEN) → KDV Mahsup Fişi 2026-01 … 2026-12 sırayla
+// (programın kendi ucu; hareketsiz / reddedilen ay yanıtıyla yazılır) → ÖN İZLEME 2 → kuru koşu → ÖN İZLEME 3 + takaslı devir (kancasız) → yeniden aç → yeni yıl Mutabakat.
+// Giriş: ölçüm kopyasında admin parolası bu betiğe ortam değişkeniyle verilen GEÇİCİ parolayla değiştirilir (yalnız /dev/shm kopyasında; dosyaya yazılmaz; temiz-100k'ya dokunulmaz).
+// Kullanım: OLCUM_PAROLA=<geçici> node olc8.mjs <kod kökü> <veri kopyası> <çıktı.json>
+import { readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { monitorEventLoopDelay } from "node:perf_hooks";
+import { DatabaseSync } from "node:sqlite";
+import { createHash } from "node:crypto";
+
+process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+const [root, dir, outFile] = process.argv.slice(2);
+const PASS = process.env.OLCUM_PAROLA;
+if (!PASS) throw new Error("OLCUM_PAROLA yok");
+const load = () => readFileSync("/proc/loadavg", "utf8").trim().split(" ").slice(0, 3).join(" ");
+{
+  const { hashPassword } = await import(pathToFileURL(path.join(root, "server", "lib", "passwords.mjs")).href);
+  const db = new DatabaseSync(path.join(dir, "data", "destekofis.sqlite"));
+  const changed = db.prepare("UPDATE users SET password_hash = ? WHERE username = 'admin'").run(hashPassword(PASS)).changes;
+  db.close();
+  if (changed !== 1) throw new Error(`admin satırı ${changed}`);
+}
+console.log(`kod ${root} · TZ ${process.env.TZ} · yük ${load()}`);
+const { createApp } = await import(pathToFileURL(path.join(root, "server", "app.mjs")).href);
+const { createClient } = await import(pathToFileURL(path.join(root, "test", "helpers.mjs")).href);
+const open = async () => {
+  const app = createApp({
+    dataDir: path.join(dir, "data"), backupDir: path.join(dir, "backups"), logLevel: "silent", scheduleBackups: false,
+    env: { HUKUK_ADMIN_PASSWORD: PASS, HUKUK_DATASET_AUTOSYNC: "0" }, license: { enforce: false, machineId: "0123456789abcdef0123456789abcdef" },
+    startLicenseTimers: false, integrityScan: false, analysisWorker: false, now: "2027-01-10T12:00:00+03:00", moneyStrict: false,
+  });
+  const { port } = await app.listen(0, "127.0.0.1");
+  const client = createClient(`http://127.0.0.1:${port}`);
+  if ((await client.login("admin", PASS)).status !== 200) throw new Error("giriş");
+  return { app, client };
+};
+let { app, client } = await open();
+const body = res => (res.data && typeof res.data === "object" && res.data.ok === true ? res.data.data : res.data);
+const K = "2026-12-31";
+const drafts = app.store.all("SELECT id FROM invoices WHERE status = 'draft' AND issue_date <= ?", K).map(row => row.id);
+let failed = 0;
+for (const id of drafts) if ((await client.del(`/api/workspace/invoices/${id}`)).status !== 200) failed += 1;
+console.log(`taslak silme: ${drafts.length} taslak, ${failed} başarısız (hazırlık)`);
+const poll = async (url, limitMs) => {
+  const deadline = Date.now() + limitMs;
+  let last;
+  while (Date.now() < deadline) {
+    last = body(await client.get(url));
+    if (last?.state && last.state !== "running") return last;
+    await new Promise(res => setTimeout(res, 300));
+  }
+  return { ...last, state: "zaman-asimi" };
+};
+const start = async (url, payload) => body(await client.post(url, payload));
+const base = { company: "sirket-001", cutoff: K, option: "borc-alacak" };
+const out = { load: load(), drafts: drafts.length, failed, dongu: {} };
+const strip = value => (Array.isArray(value) ? value.map(strip) : value && typeof value === "object" ? Object.fromEntries(Object.entries(value).filter(([key]) => !/(^at$|At$|Ms$|^ms$|duration|elapsed|checkedAt|generatedAt|took)/i.test(key)).map(([key, item]) => [key, strip(item)])) : value);
+const sha = value => createHash("sha256").update(JSON.stringify(strip(value))).digest("hex").slice(0, 16);
+const timed = async (tag, url, method = "get", payload) => {
+  loop.reset();
+  const s0 = performance.now();
+  const res = method === "get" ? await client.get(url) : await client[method](url, payload);
+  const ms = Math.round(performance.now() - s0);
+  out.dongu[tag] = loopMax();
+  return { res, data: body(res), ms };
+};
+const loop = monitorEventLoopDelay({ resolution: 5 });
+loop.enable();
+const loopMax = () => { const v = Math.round(loop.max / 1e6); loop.reset(); return v; };
+const previewRun = async tag => {
+  out[`${tag}Load`] = load();
+  const s = performance.now();
+  loop.reset();
+  const st = await start("/api/admin/devir/preview", base);
+  const p = st?.id ? { ...(await poll(`/api/admin/devir/preview/${st.id}`, 900_000)), id: st.id } : { state: `başlamadı ${JSON.stringify(st)}` };
+  out[`${tag}Ms`] = Math.round(performance.now() - s);
+  out.dongu[tag] = loopMax();
+  out[`${tag}State`] = p.state;
+  out[`${tag}Durdurur`] = (p?.result?.onDenetim?.durdurur || []).map(item => ({ kod: item.kod, baslik: item.baslik, neOldu: item.neOldu, neden: item.neden, neYapmali: item.neYapmali, nereye: item.nereye?.ekran }));
+  out[`${tag}Uyarir`] = (p?.result?.onDenetim?.uyarir || []).map(item => ({ kod: item.kod, neOldu: item.neOldu }));
+  console.log(`${tag} ${p.state} ${out[`${tag}Ms`]} ms · DURDURUR ${JSON.stringify(out[`${tag}Durdurur`].map(item => item.kod))}`);
+  return p;
+};
+// DEVİRSİZ okumalar (ön izlemeden önce; eski = yeni bayt bayt — strip: süre / zaman alanları).
+{
+  const big = app.store.get("SELECT account_id AS id, COUNT(*) AS n FROM account_entries GROUP BY account_id ORDER BY n DESC, account_id LIMIT 1");
+  out.devirsiz = {};
+  for (const [tag, url] of [
+    ["hesapMizani", "/api/workspace/ledger?from=2026-01-01&to=2026-12-31"],
+    ["yevmiyeAralik", "/api/workspace/report-center/yevmiye?from=2026-12-01&to=2026-12-31"],
+    ["cariMizani", "/api/workspace/overview/mizan?from=2026-01-01&to=2026-12-31&idle=1&limit=5000"],
+    ["cariEkstre", `/api/workspace/report-center/cari-ekstre?account=${big.id}&from=2026-01-01&to=2026-12-31`],
+    ["mutabakat", "/api/workspace/ledger/integrity"],
+  ]) {
+    const r = await timed(`devirsiz-${tag}`, url);
+    out.devirsiz[tag] = { status: r.res.status, ms: r.ms, ozet: sha(r.data), satir: Array.isArray(r.data?.rows) ? r.data.rows.length : Array.isArray(r.data?.trial?.accounts) ? r.data.trial.accounts.length : null };
+  }
+  console.log(`devirsiz: ${JSON.stringify(out.devirsiz)}`);
+}
+await previewRun("onIzleme1");
+out.kdvCumlesi = (out.onIzleme1Durdurur || []).filter(item => item.kod === "kdv-mahsup-yapilmamis").map(item => ({ neOlduUzunluk: item.neOldu.length, neYapmali: item.neYapmali, nereye: item.nereye, neOlduBas: item.neOldu.slice(0, 400), neOlduSon: item.neOldu.slice(-200) }));
+console.log(`KDV cümlesi: ${JSON.stringify(out.kdvCumlesi).slice(0, 1500)}`);
+// KDV Mahsup Fişi — programın kendi ucuyla, ay sırasıyla (eski ve yeni kodda aynı).
+out.mahsup = [];
+// 100 bin verinin hareketleri 2022'den başlar (ilk ölçüm: yeni kod 2022-10 … 2025-12 aylarında da durdurdu) — 2021-01'den K'ye kadar BÜTÜN aylar ay sırasıyla
+// (sonraki ay mahsup edilmişse önceki yapılamaz); hareketsiz ayın reddi yanıtıyla yazılır.
+for (let i = 0; i < 72; i += 1) {
+  const month = `${2021 + Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, "0")}`;
+  const res = await client.post("/api/workspace/tax/vat-offset", { month });
+  out.mahsup.push({ month, status: res.status, ileti: res.status === 200 ? "" : JSON.stringify(res.data).slice(0, 300) });
+}
+console.log(`mahsup: ${out.mahsup.filter(row => row.status === 200).length} ay yazıldı · reddedilen ${out.mahsup.filter(row => row.status !== 200).map(row => `${row.month}:${row.status}`).join(" ")}`);
+const p2 = await previewRun("onIzleme2");
+if (p2.state === "done" && !out.onIzleme2Durdurur.length) {
+  let s = performance.now();
+  loop.reset();
+  const dst = await start("/api/admin/devir/uygula-dene", { ...base, previewId: p2.id });
+  const dry = dst?.id ? await poll(`/api/admin/devir/uygula-dene/${dst.id}`, 1_800_000) : { state: `başlamadı ${JSON.stringify(dst)}` };
+  out.dryMs = Math.round(performance.now() - s);
+  out.dongu.kuruKosu = loopMax();
+  out.dryState = dry.state;
+  out.dryKirmizi = (dry?.sonuc?.degismezler || []).filter(row => !row.ok);
+  out.dryNedenler = dry?.error || dry?.nedenler || null;
+  console.log(`kuru koşu ${dry.state} ${out.dryMs} ms · kırmızı değişmez ${out.dryKirmizi.map(row => row.kod).join(", ") || "YOK"}`);
+  const p3 = await previewRun("onIzleme3");
+  s = performance.now();
+  loop.reset();
+  const tst = await start("/api/admin/devir/uygula", { ...base, previewId: p3.id });
+  const job = tst?.id ? await poll(`/api/admin/devir/uygula/${tst.id}`, 1_800_000) : { state: `başlamadı ${JSON.stringify(tst)}` };
+  out.takasMs = Math.round(performance.now() - s);
+  out.dongu.takas = loopMax();
+  out.takasState = job.state;
+  out.takasNedenler = job.nedenler || job.error || null;
+  console.log(`takas ${job.state} ${out.takasMs} ms · ${JSON.stringify(job.nedenler || job.error || "").slice(0, 2000)}`);
+  if (job.state === "done") {
+    await app.close();
+    ({ app, client } = await open());
+    s = performance.now();
+    loop.reset();
+    const mut = body(await client.get("/api/workspace/ledger/integrity"));
+    out.yeniYilMutabakatMs = Math.round(performance.now() - s);
+    out.dongu.yeniYilMutabakat = loopMax();
+    const checks = Array.isArray(mut?.checks) ? mut.checks : [];
+    out.yeniYilMutabakat = { toplam: checks.length, yesil: checks.filter(check => check.ok !== false).length, kirmizi: checks.filter(check => check.ok === false) };
+    console.log(`yeni yıl Mutabakat ${out.yeniYilMutabakatMs} ms: ${out.yeniYilMutabakat.yesil} / ${out.yeniYilMutabakat.toplam}`);
+    // Yeni yıl (devirli): Hesap Planı Mizanı, Yevmiye 01.01.2027, Cari Mizanı, devirli carinin tür değiştirme yanıtı.
+    const hm = await timed("yeniHesapMizani", "/api/workspace/ledger?from=2027-01-01&to=2027-12-31");
+    const pick = code => (hm.data?.trial?.accounts || []).filter(row => String(row.code) === code).map(row => ({ debit: row.debit, credit: row.credit, balance: row.balance }));
+    out.yeni = { hesapMizaniMs: hm.ms, hesap: Object.fromEntries(["120", "320", "336", "128", "519", "191", "391", "190"].map(code => [code, pick(code)])), ozet: sha(hm.data) };
+    const yv = await timed("yeniYevmiye", "/api/workspace/report-center/yevmiye?from=2027-01-01&to=2027-01-01");
+    const rows = Array.isArray(yv.data?.rows) ? yv.data.rows : [];
+    const cariRows = rows.filter(row => /Cari \((devir açılışı|borç yaz|alacak yaz)\)/.test(String(row[1])));
+    const n120 = rows.filter(row => /^120/.test(String(row[3])) && String(row[4]).trim() !== "" && /Cari \((devir açılışı|borç yaz)\)/.test(String(row[1])));
+    out.yeni.yevmiye = { ms: yv.ms, satir: rows.length, cariSatir: cariRows.length, satir120Borc: n120.length, islemler: [...new Set(rows.map(row => String(row[1])))].slice(0, 40), ozet: sha(yv.data) };
+    const cm = await timed("yeniCariMizani", "/api/workspace/overview/mizan?from=2027-01-01&to=2027-12-31&idle=1&limit=5000");
+    out.yeni.cariMizani = { ms: cm.ms, satir: Array.isArray(cm.data?.rows) ? cm.data.rows.length : null, toplam: cm.data?.totals || null };
+    { const rows = Array.isArray(cm.data?.rows) ? cm.data.rows : []; const debtor = rows.filter(row => row.type === "customer" && Number(row.closing) > 0.005); out.yeni.cariMizani.borcluMusteri = { sayi: debtor.length, toplam: Math.round(debtor.reduce((a, row) => a + Number(row.closing) * 100, 0)) / 100, borcluHepsi: rows.filter(row => Number(row.closing) > 0.005).length }; } // İstanbul koşusunda eklendi (06:44 UTC) — yalnız okuma
+    const devirAcc = app.store.get("SELECT e.account_id AS id FROM account_entries e JOIN accounts a ON a.id = e.account_id AND a.type = 'customer' WHERE COALESCE(e.devir_run, '') <> '' ORDER BY e.account_id LIMIT 1");
+    if (devirAcc) {
+      const acc = body(await client.get(`/api/workspace/accounts/${devirAcc.id}`));
+      const tr = await timed("yeniTurDegistir", `/api/workspace/accounts/${devirAcc.id}`, "put", { name: acc.name, type: "supplier" });
+      out.yeni.tur = { ms: tr.ms, status: tr.res.status, kod: tr.data?.code || "", baslik: tr.data?.ileti?.baslik || "", metin: String(tr.data?.error || "").slice(0, 400) };
+    }
+    console.log(`yeni yıl: ${JSON.stringify(out.yeni).slice(0, 3000)}`);
+    // TEKRAR (İş 9 ek ölçüm, 07:0x UTC): ilk koşularda yeni yılın Hesap Planı Mizanı UTC'de 972 → 1.346 ms, İstanbul'da 1.122 → 1.161 ms — sıra etkisi mi? Her turda sunucu
+    // yeniden açılır (soğuk), sonra aynı istek bir kez daha (sıcak) ve Yevmiye 01.01.2027. 5 tur.
+    out.tekrar = { hesapMizaniSoguk: [], hesapMizaniSicak: [], yevmiye: [], donguSoguk: [], ozet: [] };
+    for (let round = 0; round < 5; round += 1) {
+      await app.close();
+      ({ app, client } = await open());
+      const cold = await timed("tekrarSoguk", "/api/workspace/ledger?from=2027-01-01&to=2027-12-31");
+      out.tekrar.donguSoguk.push(out.dongu.tekrarSoguk);
+      const warm = await timed("tekrarSicak", "/api/workspace/ledger?from=2027-01-01&to=2027-12-31");
+      const yv2 = await timed("tekrarYevmiye", "/api/workspace/report-center/yevmiye?from=2027-01-01&to=2027-01-01");
+      out.tekrar.hesapMizaniSoguk.push(cold.ms); out.tekrar.hesapMizaniSicak.push(warm.ms); out.tekrar.yevmiye.push(yv2.ms); out.tekrar.ozet.push(sha(cold.data));
+      // Cari Mizanı (yeni yıl) da soğuk: ilk koşularda olay döngüsü en çok eski 5 / 6 ms, yeni 585 / 548 ms — sunucu yeniden açılıp tek başına.
+      await app.close();
+      ({ app, client } = await open());
+      const cmc = await timed("tekrarCariMizani", "/api/workspace/overview/mizan?from=2027-01-01&to=2027-12-31&idle=1&limit=5000");
+      (out.tekrar.cariMizaniSoguk ||= []).push(cmc.ms); (out.tekrar.cariMizaniDongu ||= []).push(out.dongu.tekrarCariMizani); (out.tekrar.cariMizaniOzet ||= []).push(sha(cmc.data));
+    }
+    console.log(`tekrar: ${JSON.stringify(out.tekrar)}`);
+  }
+}
+out.loadEnd = load();
+writeFileSync(outFile, JSON.stringify(out, null, 1));
+console.log(`yük (sonda) ${load()}`);
+await app.close();

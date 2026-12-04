@@ -41,7 +41,8 @@ describe("D4b tur 2 — takasın iletileri ve bakım kapısı (DEVİR NEDEN DURD
         assert.match(ileti.metin, /Verileriniz değişmedi|Şirketin verisi devirden önceki hâlinde/, `${kod}: güvence`);
       }
     }
-    assert.match(iletiler.devirTakasIletisi("atanmamis-banka", SAMPLES["atanmamis-banka"]).neOldu, /\(31\.12\.2026\) hesabı atanmamış banka \/ POS bakiyesi var: 102\.00 Hesabı Atanmamış Eski Hareketler borç yönünde 1\.086\.409,65 TL/);
+    // 2.5.2 D4a TUR 6 (İş 4 (a); BM-D4A5-1 (3)) — BEKLENTİ BİLEREK DEĞİŞTİ: ileti yalnız tanımı bulunamayan alt hesabın gerçeğini söyler (eski "hesabı atanmamış banka / POS bakiyesi").
+    assert.match(iletiler.devirTakasIletisi("atanmamis-banka", SAMPLES["atanmamis-banka"]).neOldu, /\(31\.12\.2026\) tanımı bulunamayan bir banka alt hesabında bakiye var: 102\.00 Hesabı Atanmamış Eski Hareketler borç yönünde 1\.086\.409,65 TL/);
     assert.match(iletiler.devirTakasIletisi("bekleyen-geri-yukleme", SAMPLES["bekleyen-geri-yukleme"]).neOldu, /\(hazırlayan Ofis Yöneticisi, 05\.01\.2027 saat \d{2}:15\)/);
     assert.match(iletiler.devirTakasIletisi("yazilamayan-kalem", SAMPLES["yazilamayan-kalem"]).neOldu, /KDV ve Vergi Açılışı \(3 kalem, 1\.234,00 TL\)/);
     assert.match(iletiler.devirTakasIletisi("yeniden-baslatma", { ...SAMPLES["yeniden-baslatma"], istendi: false }).metin, /Programı kapatıp yeniden açın/);

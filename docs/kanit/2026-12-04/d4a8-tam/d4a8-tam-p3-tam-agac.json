@@ -1,0 +1,32 @@
+{
+  "ad": "d4a8-tam-p3-tam-agac",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/kanit-araci.test.mjs test/kapi-247.test.mjs test/kapi-donen-ofis-247.test.mjs test/kapi-gg247-b1.test.mjs test/kapi-gg247-b3.test.mjs test/kapi-gg247-b4.test.mjs test/kapi-l1-kahin-f2-248.test.mjs test/kapi-l1-kahin-f3-248.test.mjs test/kapi-l1a-tanimayan-248.test.mjs test/kapi-lisans-hosgoru-248.test.mjs test/kapi-son-dar-d1-248.test.mjs test/kapi-son-dar-d4b-248.test.mjs test/kapi-temizlik-gg-248.test.mjs test/kapi-temizlik-yarisi-248.test.mjs test/kapi-tunel-247.test.mjs test/kapi-tunel-uctan-uca-247.test.mjs test/launcher.test.mjs test/lisans-servisi-izolasyonu.test.mjs test/mobil-gg247-b2.test.mjs test/mobil-gg247-b2b.test.mjs test/mobil-gg247-b5.test.mjs test/mobil-kapi-lisans-yineleme-248.test.mjs test/mobil-l1-kahin-f1-248.test.mjs test/mobil-l1-kahin-f6-248.test.mjs test/mobil-lisans-hosgoru-248.test.mjs test/mobil-ozet-247.test.mjs test/mobil-ozet-olcek-247.test.mjs test/packaging.test.mjs",
+  "commit": "a042e396643189ed87e62798d6140c271979db3b",
+  "dal": "worktree-agent-ab2eb449ad649730b",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T05:28:38.538Z",
+  "sure_sn": 69.8,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 219,
+    "gecen": 219,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a8/kanit-tam/2026-12-04/d4a8-tam-p3-tam-agac.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ab2eb449ad649730b",
+  "ham_cikti_sha256": "35d570964ff5ad3d85e57b4a69bb02863bc773baf1c211844632e8a516150e9f",
+  "ham_cikti_bayt": 84452
+}

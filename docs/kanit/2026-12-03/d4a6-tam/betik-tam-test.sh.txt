@@ -1,0 +1,17 @@
+#!/bin/bash
+# D4a TUR 6 — tam npm test (package.json "test" ile AYNI dosya kümesi: test/**/*.test.mjs), sıralı liste dörde bölünür, her parça --test-concurrency=1, UTC (TUR 5'in tam-test.sh'ından).
+# Kod: bu turun çalışma ağacı (worktree; koşu sırasında izlenen dosyaya dokunulmaz). Kullanım: bash tam-test.sh [parça no...]
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-a5ef2261ea6bdb5e8
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+cd $W || exit 1
+mapfile -t ALL < <(find test -name '*.test.mjs' -not -path '*/node_modules/*' | LC_ALL=C sort)
+N=${#ALL[@]}
+Q=$(( (N + 3) / 4 ))
+echo "toplam dosya $N · parça başı $Q · $(git -C $W rev-parse --short HEAD)"
+for k in ${@:-1 2 3 4}; do
+  F=("${ALL[@]:$(( (k - 1) * Q )):$Q}")
+  printf '%s\n' "${F[@]}" > $S/d4a6/cikti/tam-parca-$k.txt
+  echo "=== parça $k başla $(date -u +%H:%M:%S) yük $(cat /proc/loadavg)"
+  TZ=UTC HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=$S/d4a6/kanit timeout -k 5 2400 flock -s -w 3600 $S/olcum.lock node $W/tools/kanit.mjs kos d4a6-tam-$k -- node --disable-warning=ExperimentalWarning --test --test-concurrency=1 "${F[@]}" > $S/d4a6/cikti/tam-$k.txt 2>&1
+  echo "=== parça $k çıkış $? bitiş $(date -u +%H:%M:%S)"
+done

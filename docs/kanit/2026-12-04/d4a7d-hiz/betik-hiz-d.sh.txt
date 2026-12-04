@@ -1,0 +1,47 @@
+#!/bin/bash
+# D4a TUR 7 DEVAM — Kanıt 6 HIZ, ANA OTURUM İÇİN (ilk ajanın hiz.sh'ından: yollar parametre oldu, iki dosyalı okuyucu eklendi; ajan bu betiği ÖLÇMEK için KOŞMADI — FARK 3-3).
+# Çağrı (özel kilidi GÖRÜNÜR bekleyerek; yük koşuları yuk-kilit.sh ile yol verir):
+#   OLCUM_PAROLA=… flock -x -w 3600 <scratchpad>/olcum.lock bash hiz-d.sh UTC eski-once <ESKİ kod> <YENİ kod>
+#   OLCUM_PAROLA=… flock -x -w 3600 <scratchpad>/olcum.lock bash hiz-d.sh Europe/Istanbul yeni-once <ESKİ kod> <YENİ kod>
+# ESKİ kod = t252-d4a7-taban (d30be786e) ayrı seyrek kopya; YENİ kod = bu turun ucu (ürün kodu 1b8cedd14 içeriği). Veri: ana-kabul/temiz-100k (OKUNUR; her ölçüm taze kopyada
+# /dev/shm/d4a7d-veri/…, sonra TAM yolla silinir — ~0,3 GB / kopya, aynı anda en çok iki kopya). Ölçümden hemen önce /proc/loadavg; 1 dk yük > 2 ise satır GEÇERSİZ.
+# Çıktı: <scratchpad>/d4a7/cikti/hiz-d-*.{json,log}.
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+B=$S/d4a7/betik
+TZV=$1; SIRA=$2; ESKI=$3; YENI=$4
+[ -n "$ESKI" ] && [ -n "$YENI" ] && [ -f "$ESKI/server/app.mjs" ] && [ -f "$YENI/server/app.mjs" ] || { echo "kullanım: hiz-d.sh <TZ> <eski-once|yeni-once> <ESKİ kod> <YENİ kod>"; exit 2; }
+TZE=$(echo $TZV | tr '/' '-')
+export HUKUK_LICENSE_URL=http://127.0.0.1:9
+if [ "$SIRA" = "eski-once" ]; then ORDER="eski yeni"; else ORDER="yeni eski"; fi
+yuk() { L=$(cut -d' ' -f1 /proc/loadavg); echo "yük $L"; awk -v l="$L" 'BEGIN{ if (l > 2) print "GEÇERSİZ (yük > 2)"; else print "GEÇERLİ" }'; }
+kopya() { rm -rf "$1" && mkdir -p "$1/backups" && cp -a $S/ana-kabul/temiz-100k/data "$1/data"; }
+# 1) Ön izleme / kuru koşu / takaslı devir / yeni yıl Mutabakat (+ her aşamanın olay döngüsü en çoğu) — olc-sinif.mjs 'takas' kipi.
+#    Yeni kodda takastan sonra 2) iki dosyalı okuyucu (olc-okuyucu.mjs) aynı devirli kopyada, devirsiz taze kopyayla.
+for et in $ORDER; do
+  if [ $et = eski ]; then KOD=$ESKI; else KOD=$YENI; fi
+  V=/dev/shm/d4a7d-veri/hiz-$et-takas-$TZE
+  kopya "$V" || exit 1
+  O=$S/d4a7/cikti/hiz-d-$et-takas-$TZE
+  echo "=== takas · $et · $(date -u +%H:%M:%S) · $(cat /proc/loadavg)"; yuk
+  TZ=$TZV timeout -k 5 1700 node --disable-warning=ExperimentalWarning $B/olc-sinif.mjs $KOD "$V" $O.json takas > $O.log 2>&1; echo "çıkış $?"
+  if [ $et = yeni ]; then
+    D=/dev/shm/d4a7d-veri/hiz-okuyucu-devirsiz-$TZE
+    kopya "$D" || exit 1
+    O2=$S/d4a7/cikti/hiz-d-okuyucu-$TZE
+    echo "=== iki dosyalı okuyucu · yeni · $(date -u +%H:%M:%S) · $(cat /proc/loadavg)"; yuk
+    TZ=$TZV timeout -k 5 900 node --expose-gc --disable-warning=ExperimentalWarning $B/olc-okuyucu.mjs $KOD "$D/data" "$V/data" 2026-12-31 $O2.json > $O2.log 2>&1; echo "çıkış $?"
+    rm -rf "$D"
+  fi
+  rm -rf "$V"
+done
+# 3) Devirsiz Mutabakat (GET /api/workspace/ledger/integrity; 1 soğuk + 3 sıcak; yanıt sha256 — eşdeğerlik de) — olc-esdeger7.mjs.
+for et in $ORDER; do
+  if [ $et = eski ]; then KOD=$ESKI; else KOD=$YENI; fi
+  V=/dev/shm/d4a7d-veri/hiz-$et-esdeger-$TZE
+  kopya "$V" || exit 1
+  O=$S/d4a7/cikti/hiz-d-esdeger-$et-$TZE
+  echo "=== Mutabakat devirsiz · $et · $(date -u +%H:%M:%S) · $(cat /proc/loadavg)"; yuk
+  TZ=$TZV timeout -k 5 900 node --disable-warning=ExperimentalWarning $B/olc-esdeger7.mjs $KOD "$V" "2027-01-10T12:00:00+03:00" $O.json > $O.log 2>&1; echo "çıkış $?"
+  rm -rf "$V"
+done
+echo "=== bitti $(date -u +%H:%M:%S) · $(cat /proc/loadavg)"

@@ -1,0 +1,32 @@
+{
+  "ad": "d4a6-komsu7-Europe-Istanbul",
+  "komut": "node --test --test-concurrency=2 test/banka-210-ertelenen.test.mjs test/banka-210-goc.test.mjs test/banka-210-kapi-plan.test.mjs test/banka-210-onarim.test.mjs test/banka-210-post-statik.test.mjs test/banka-220-senet-121.test.mjs test/banka-220-tahsile-ver-dogrulama.test.mjs test/banka-220-tahsile-ver-isaret.test.mjs test/banka-220-tahsile-ver-tur2.test.mjs test/banka-220-tahsile-ver.test.mjs test/defter-kaynak-iz-250.test.mjs test/devir-d3-damga-kaynak.test.mjs test/devir-d3-evrak-sinif.test.mjs test/devir-d3-evrak.test.mjs test/devir-d4a4-evrak-tahsil.test.mjs test/devir-d4a4-kapi.test.mjs test/devir-d4a5-evrak.test.mjs test/devir-d4b1-sinif.test.mjs test/donmus-defter-bellek-250.test.mjs test/donmus-defter-yasam-250.test.mjs test/kilit-izi-alanlar-250.test.mjs test/mi2-grup-ozeti-251.test.mjs test/banka-220-cek-hesabi.test.mjs test/banka-230-k8-cek.test.mjs test/cek-ciro-217.test.mjs test/cek-istek-kimligi-247.test.mjs test/cheques-overview.test.mjs test/s231-cek-hiz-esdegerlik-250.test.mjs test/s231-cek-pencere-metni-250.test.mjs test/ux18-cek-fatura-244.test.mjs test/yaslandirma-carisiz-evrak-250.test.mjs test/banka-210-yargic.test.mjs test/banka-210-raporlar.test.mjs",
+  "commit": "cd4e7b08ed5177aed5be4e8581f57939d9857524",
+  "dal": "worktree-agent-a5ef2261ea6bdb5e8",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T19:41:34.828Z",
+  "sure_sn": 121.4,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 347,
+    "gecen": 347,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a6/kanit/2026-12-03/d4a6-komsu7-Europe-Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a5ef2261ea6bdb5e8",
+  "ham_cikti_sha256": "b7b3637a35af6522ed4f4b54403c81b3a81f1e2f4d32ec93be8cc39057abd4dd",
+  "ham_cikti_bayt": 163075
+}

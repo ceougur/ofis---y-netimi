@@ -1,0 +1,43 @@
+{
+ "tz": "UTC",
+ "sonuc": [
+  {
+   "mutant": "M23",
+   "ad": "devirle gelen 0 bakiyeli banka hesabına açılış yazılır",
+   "dosya": "server/lib/devir/kurallar.mjs",
+   "testler": [
+    "test/devir-d4a4-kilit-istisna.test.mjs",
+    "test/devir-d4a1-uzman.test.mjs"
+   ],
+   "cikis": 1,
+   "tests": 15,
+   "pass": 14,
+   "fail": 1,
+   "cancelled": 0,
+   "olduruldu": true,
+   "kirmizi": [
+    "banka: açılış günü K+1 (01.01.2027), devir açılışı Açılışı Düzelt ile değişmez; devirden SONRA açılan hesabın kendi açılışı düzeltilir"
+   ],
+   "sn": 3.9
+  },
+  {
+   "mutant": "M25",
+   "ad": "işçi tutmayan değişmezde durmaz",
+   "dosya": "server/lib/devir/devir-worker.mjs",
+   "testler": [
+    "test/devir-d4a6-iletiler.test.mjs",
+    "test/devir-d4a4-kapi.test.mjs"
+   ],
+   "cikis": 1,
+   "tests": 11,
+   "pass": 10,
+   "fail": 1,
+   "cancelled": 0,
+   "olduruldu": true,
+   "kirmizi": [
+    "KURU KOŞU da aynı nedenle durur ('stopped', 'degismez'; 'done' DEĞİL)"
+   ],
+   "sn": 7.0
+  }
+ ]
+}

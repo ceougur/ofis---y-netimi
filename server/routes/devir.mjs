@@ -32,7 +32,8 @@ import { resolveDbPath } from "../lib/db-path.mjs";
 import { checkCutoff, DEVIR_OPTIONS } from "../lib/devir/plan.mjs";
 import { devirReportPdf, devirReportXlsx } from "../lib/devir/report.mjs";
 import { runPreview } from "../lib/devir/plan-worker.mjs";
-import { bakimKapisiIletisi, beklenmeyenHataIletisi, devirIletisi, devirTakasIletisi, devirUygulamaIletisi, DEVIR_TARGETS, onIzlemeBayatIletisi, onIzlemeReddiIletisi } from "../lib/devir/iletiler.mjs";
+import { bakimKapisiIletisi, beklenmeyenHataIletisi, degismezFarklari, devirIletisi, devirTakasIletisi, devirUygulamaIletisi, DEVIR_TARGETS, onIzlemeBayatIletisi, onIzlemeReddiIletisi } from "../lib/devir/iletiler.mjs";
+import { CHART } from "../lib/general-ledger.mjs";
 import { devirVeriSurumu } from "../lib/devir/plan-reader.mjs";
 import { tersKayitKSonrasiIletisi, tersKayitKSonrasiOlgusu } from "../lib/devir/preflight.mjs";
 import { cleanStaleWork, dataFileBytes, checkFreeSpace, isRunId, newRunId, ROOT_SWAP_SPACE_FACTOR, SPACE_FACTOR, workDirOf } from "../lib/devir/apply.mjs";
@@ -59,16 +60,16 @@ const APPLY_ENTRY = new URL("../lib/devir/devir-worker.mjs", import.meta.url);
 const APPLY_TIMEOUT_MS = 90 * 60_000;
 /**
  * YALNIZ TEST (2.5.2 D4b tur 1; tasarım notu §5): kesme noktaları ve disk dolu benzetimi. kes: aşama (kip | yedek | alan | kopya | plan | arsiv | yeni-yil | degismez) — o noktada iş
- * durur (iş parçacığında süreç ölümü benzetimi); diskDolu: aşama (kopya | plan | arsiv | budama | yeni-yil) — SQLITE_FULL; bosBayt: boş alan denetiminin gördüğü bayt; boz: "kasa" | "arsiv"
+ * durur (iş parçacığında süreç ölümü benzetimi); diskDolu: aşama (kopya | plan | arsiv | budama | yeni-yil) — SQLITE_FULL; bosBayt: boş alan denetiminin gördüğü bayt; boz: "kasa" | "arsiv" | "bag"
  * (değişmez denetiminin dişi). Üretimde boş; testler aynı süreçteki sunucu için yazar ve sonra temizler.
  */
-export const __devirUygulamaTest = { kes: "", diskDolu: "", bosBayt: null, boz: "", takasKes: "", takasOl: "", kilitli: null, izle: null, olcumSartAtla: false, geriAlKes: "", geriAlOl: "" };
+export const __devirUygulamaTest = { kes: "", diskDolu: "", bosBayt: null, boz: "", takasKes: "", takasOl: "", kilitli: null, izle: null, geriAlKes: "", geriAlOl: "" };
 // 2.5.2 D4c tur 1 YALNIZ TEST: geriAlKes — Devri Geri Al'ın adımında (lib/devir/undo.mjs UNDO_STEPS) hata (aynı süreç); geriAlOl — o adımda iş DURUR, temizlik çalışmaz (süreç ölümü benzetimi);
 // kilitli ve bosBayt Geri Al'da da kullanılır (kilitli: islem "canli-takas" | "sahipsiz-arsiv" | "hazirlik-tasi").
 // 2.5.2 D4b tur 2 YALNIZ TEST: takasKes — takasın adımında (lib/devir/swap.mjs SWAP_STEPS) hata (aynı süreç); takasOl — o adımda iş DURUR, temizlik çalışmaz (süreç ölümü benzetimi);
-// kilitli — { islem (taşımanın etiketi), kez } zorla EPERM; izle — (aşama) aşama geçişlerini bildirir (hız ölçümü); olcumSartAtla — YALNIZ HIZ ÖLÇÜMÜ (test/devir-d4b2-hiz-olcum.mjs):
-// takas şartı, ön izlemenin DURDURUR maddeleri ve başlatma redleri atlanır (ana oturumun 100 bin eğitim verisi ön denetimde / bekleyen değişmezde / hesabı atanmamış bakiyede durur; takasın süresi verinin
-// boyuna bağlıdır, değişmezlere değil). Uçlar bu alanı HİÇ vermez (yalnız aynı süreçteki ölçüm betiği yazar).
+// kilitli — { islem (taşımanın etiketi), kez } zorla EPERM; izle — (aşama) aşama geçişlerini bildirir (hız ölçümü).
+// 2.5.2 D4a TUR 6 (İş 6; BM-D4A3-1 (4)): ölçüm şartı atlama kancası (olcumSartAtla) KALDIRILDI — 100 bin eğitim verisinde takaslı devir şartla biter; takas şartı, ön denetimin DURDURUR
+// maddeleri ve başlatma redleri hiçbir yoldan atlanmaz.
 /** Devir Raporu'nun kalıcı yeri: arsiv/<yıl>/devir-raporu.json (tasarım §4.1 adım 9). */
 export const DEVIR_REPORT_FILE = "devir-raporu.json";
 // Takas şartı (tasarım notu §2): açılışı bu sürümde yazılamayan PARA kalemleri (apply.mjs writeOpenings "yazilmadi"). Şablon taslağı ve arşiv başvurusu para değildir.
@@ -455,7 +456,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       if (!space.ok) throw Object.assign(new Error("boş alan yetersiz"), { devirNeden: "disk-dolu", ayrinti: { gerekBayt: need, bosBayt: space.free } });
       hook("alan");
       const json = await runApplyWorker(
-        { livePath, workDir: entry.workDir, job, time: clockNow().toISOString(), previewStamp: stamp, runId: entry.runId, user, companyId: company.id, test: { kes: hooks.kes, diskDolu: hooks.diskDolu, boz: hooks.boz, olcumOnDenetimAtla: Boolean(hooks.olcumSartAtla), olcumDegismezAtla: Boolean(hooks.olcumSartAtla) } },
+        { livePath, workDir: entry.workDir, job, time: clockNow().toISOString(), previewStamp: stamp, runId: entry.runId, user, companyId: company.id, test: { kes: hooks.kes, diskDolu: hooks.diskDolu, boz: hooks.boz, } },
         {
           onProgress: asama => {
             entry.asama = asama;
@@ -472,9 +473,9 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       }
       if (entry.mode === "takas") {
         // TAKAS ŞARTI (tasarım notu §2): bütün değişmezler (kabul + bekleyen) yeşil; açılışı yazılamayan para kalemi yok.
-        const bekleyen = hooks.olcumSartAtla ? [] : (entry.sonuc.degismezler || []).filter(row => !row.ok);
+        const bekleyen = (entry.sonuc.degismezler || []).filter(row => !row.ok);
         if (bekleyen.length) throw Object.assign(new Error("takas şartı: değişmez"), { devirNeden: "degismez", ayrinti: { degismezler: bekleyen, sonuc: entry.sonuc } });
-        const yazilamayan = hooks.olcumSartAtla ? [] : unwrittenMoney(entry.sonuc.yeniYil?.yazilmadi || []);
+        const yazilamayan = unwrittenMoney(entry.sonuc.yeniYil?.yazilmadi || []);
         if (yazilamayan.length) throw takasStop("yazilamayan-kalem", { kalemler: yazilamayan });
         await swapPhase({ entry, company, admin, dataDir, livePath, year, isRoot, hooks, raporJson, setKeep: () => (keepMaintenance = true) });
       }
@@ -491,7 +492,9 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       else if (kod === "on-denetim") entry.nedenler.push(devirUygulamaIletisi(kod, { adet: (ayrinti.iletiler || []).length }), ...(ayrinti.iletiler || []));
       else if (kod === "on-izleme-bayat") entry.nedenler.push(onIzlemeBayatIletisi({ onIzlemeAni: entry.onIzlemeAni }));
       else if (kod === "degismez") {
-        entry.nedenler.push(devirUygulamaIletisi(kod, { adlar: (ayrinti.degismezler || []).map(row => row.ad) }));
+        // 2.5.2 D4a TUR 6 (İş 4 (b)): ilk farklar (hesap, beklenen, bulunan) ve canlı dosyanın Mutabakat Testi (devir-worker ölçer; yoksa null — adım eskisi gibi).
+        const live = ayrinti.sonuc?.canliMutabakat;
+        entry.nedenler.push(devirUygulamaIletisi(kod, { adlar: (ayrinti.degismezler || []).map(row => row.ad), farklar: degismezFarklari(ayrinti.degismezler || [], CHART), canliKirmizi: live ? live.kirmizi : null }));
         entry.sonuc = ayrinti.sonuc || { degismezler: ayrinti.degismezler || [] };
       } else entry.nedenler.push(devirUygulamaIletisi(kod, ayrinti));
       // Kopyalar silinir (yalnız kendi tam yolu); canlı dosya aynen (özet yeniden okunur).
@@ -656,8 +659,8 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     const previewData = JSON.parse(preview.resultJson);
     const durdurur = previewData.onDenetim?.durdurur || [];
     // Ön denetimin DURDURUR maddesi varsa uygulayıcı BAŞLAMAZ (bakım kipi açılmaz, yedek alınmaz).
-    if (durdurur.length && !__devirUygulamaTest.olcumSartAtla) throw refuse(409, { ...devirUygulamaIletisi("on-denetim", { adet: durdurur.length }), nedenler: durdurur });
-    if (mode === "takas" && !__devirUygulamaTest.olcumSartAtla) {
+    if (durdurur.length) throw refuse(409, { ...devirUygulamaIletisi("on-denetim", { adet: durdurur.length }), nedenler: durdurur });
+    if (mode === "takas") {
       // TUR 2 başlatma redleri (tasarım notu §1): açılışı bu sürümde yazılamayan banka / POS bakiyesi; 001'de bekleyen geri yükleme.
       const banka = previewData.plan?.newYear?.banka || [];
       // 2.5.2 D4a TUR 5 (2a; S-D4B2-1 = A): hesabı atanmamış 102.00 / 108.00 bakiyesi yeni yılda AYNI alt hesaba K+1 açılışıyla yazılır (lib/devir/apply.mjs writeOpenings) — artık

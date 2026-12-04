@@ -513,7 +513,9 @@ export function buildDevirPlan(facts, { option = "borc-alacak" } = {}) {
   for (const item of [...(facts.cheques || [])].sort((a, b) => cmp(a.id, b.id))) {
     const gl = item.instrument === "note" ? { portfolio: "121.01", bank: "121.02", given: "321" } : { portfolio: "101.01", bank: "101.02", given: "103" };
     const place = item.direction === "in" ? (item.stateK === "portfolio" ? gl.portfolio : item.stateK === "bank" ? gl.bank : "") : item.stateK === "pending" ? gl.given : "";
-    cheques.push({ kimlik: `devir-${year}-evrak-${item.id}`, evrak: item.id, yon: item.direction, tur: item.instrument === "note" ? "senet" : "cek", durum: item.stateK, cari: item.party || "", tarih: nextDay, minor: item.amountMinor, hesap: place ? place.split(".")[0] : "", alt: place.includes(".") ? place : "", seriNo: item.serial || "", vade: item.due || "" });
+    // 2.5.2 D4a TUR 7 (İş 3): bankada tahsildeki evrağın tahsil fişi (kayıt, numara, asıl verilme günü) — yeni yılın arşiv başvurusu numarayı buradan yazar (apply.mjs 6b; Devri Yenile aynı planı okur).
+    const slip = item.stateK === "bank" && item.collection ? { tahsilFisi: { kayit: item.collection.kayit, no: item.collection.no || "", tarih: item.collection.tarih || "" } } : {};
+    cheques.push({ kimlik: `devir-${year}-evrak-${item.id}`, evrak: item.id, yon: item.direction, tur: item.instrument === "note" ? "senet" : "cek", durum: item.stateK, cari: item.party || "", tarih: nextDay, minor: item.amountMinor, hesap: place ? place.split(".")[0] : "", alt: place.includes(".") ? place : "", seriNo: item.serial || "", vade: item.due || "", ...slip });
     if (place) cover(place.split(".")[0], place.includes(".") ? place : "", "", item.direction === "in" ? item.amountMinor : -item.amountMinor);
   }
   // Stok (KG-9 / KG-10, M5, S207): ürün bazında yearEnd(K); miktar eksi dahil, eksi / silinmiş üründe değer 0; silinmiş ürüne açılış YAZILMAZ.

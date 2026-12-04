@@ -2175,12 +2175,26 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
         const vatDay = store.all("PRAGMA table_info(invoices)").some(column => column.name === "vat_period")
           ? "(CASE WHEN i.kind = 'purchase' AND i.vat_period <> '' AND i.vat_period <> substr(i.issue_date, 1, 7) THEN i.vat_period || '-01' ELSE i.issue_date END)"
           : "i.issue_date";
-        const list = store.all(
-          `SELECT substr(${vatDay}, 1, 7) AS month, i.kind, l.vat_rate AS rate, SUM(l.net * i.rate) AS net, SUM(l.vat * i.rate) AS vat, SUM(l.withheld * i.rate) AS withheld, COUNT(DISTINCT i.id) AS count
-           FROM invoice_lines l JOIN invoices i ON i.id = l.invoice_id AND i.status = 'issued'
-           WHERE (? = '' OR ${vatDay} >= ?) AND (? = '' OR ${vatDay} <= ?) GROUP BY month, i.kind, l.vat_rate ORDER BY month, i.kind, l.vat_rate`,
-          range.from, range.from, range.to, range.to,
-        );
+        // 2.5.2 D4a TUR 6 (göç 63; BAŞ MİMAR KARARI BM-D4A3-1 (3)): devirli dosyada K'den önce tarihli, KDV günü K'den sonraki faturanın satırları devir açılışında
+        // (vat_invoice_openings — fatura × oran; başlık KDV'si en düşük oranlı satırda). Tablo DOLUYSA belge satırlarıyla birlikte okunur (fatura iki yerde olamaz: devirde budandı);
+        // boşsa (devirsiz dosya) sorgular AYNEN.
+        const opened = store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'vat_invoice_openings'") && store.get("SELECT 1 AS found FROM vat_invoice_openings LIMIT 1");
+        const list = opened
+          ? store.all(
+              `SELECT month, kind, rate, SUM(net) AS net, SUM(vat) AS vat, SUM(withheld) AS withheld, COUNT(DISTINCT doc) AS count FROM (
+                 SELECT substr(${vatDay}, 1, 7) AS month, ${vatDay} AS day, i.kind AS kind, l.vat_rate AS rate, l.net * i.rate AS net, l.vat * i.rate AS vat, l.withheld * i.rate AS withheld, i.id AS doc
+                 FROM invoice_lines l JOIN invoices i ON i.id = l.invoice_id AND i.status = 'issued'
+                 UNION ALL
+                 SELECT substr(o.date, 1, 7), o.date, o.kind, o.rate, o.net, o.vat, o.withheld, o.invoice_id FROM vat_invoice_openings o
+               ) WHERE (? = '' OR day >= ?) AND (? = '' OR day <= ?) GROUP BY month, kind, rate ORDER BY month, kind, rate`,
+              range.from, range.from, range.to, range.to,
+            )
+          : store.all(
+              `SELECT substr(${vatDay}, 1, 7) AS month, i.kind, l.vat_rate AS rate, SUM(l.net * i.rate) AS net, SUM(l.vat * i.rate) AS vat, SUM(l.withheld * i.rate) AS withheld, COUNT(DISTINCT i.id) AS count
+               FROM invoice_lines l JOIN invoices i ON i.id = l.invoice_id AND i.status = 'issued'
+               WHERE (? = '' OR ${vatDay} >= ?) AND (? = '' OR ${vatDay} <= ?) GROUP BY month, i.kind, l.vat_rate ORDER BY month, i.kind, l.vat_rate`,
+              range.from, range.from, range.to, range.to,
+            );
         const KIND = { sale: "Satış", smm: "Serbest Meslek Makbuzu", sale_return: "Satıştan İade", purchase: "Alış", purchase_return: "Alıştan İade" };
         // Hesaplanan (391) ve indirilecek (191) KDV — Ana Defter'deki tutarların aynısı (faturanın TL başlığından).
         const heads = store.get(
@@ -2190,6 +2204,19 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
            FROM invoices i WHERE i.status = 'issued' AND (? = '' OR ${vatDay} >= ?) AND (? = '' OR ${vatDay} <= ?)`,
           range.from, range.from, range.to, range.to,
         );
+        if (opened) {
+          // Devir açılışındaki faturaların TL başlık KDV'si / tevkifatı (faturanın tablosundaki tutarlar; aynı işaret kuralı).
+          const extra = store.get(
+            `SELECT COALESCE(SUM(CASE WHEN kind IN ('sale', 'smm') THEN head_vat - head_withheld WHEN kind = 'sale_return' THEN -(head_vat - head_withheld) ELSE 0 END), 0) AS output,
+                    COALESCE(SUM(CASE WHEN kind = 'purchase' THEN head_vat WHEN kind = 'purchase_return' THEN -head_vat ELSE 0 END), 0) AS input,
+                    COALESCE(SUM(CASE WHEN kind = 'purchase' THEN head_withheld WHEN kind = 'purchase_return' THEN -head_withheld ELSE 0 END), 0) AS withheld2
+             FROM vat_invoice_openings WHERE (? = '' OR date >= ?) AND (? = '' OR date <= ?)`,
+            range.from, range.from, range.to, range.to,
+          );
+          heads.output += extra.output;
+          heads.input += extra.input;
+          heads.withheld2 += extra.withheld2;
+        }
         // 2.5.1 M1 (S261 — mali müşavir ara kabulü ORTA-1; kullanıcı 22.11 19:47 "orta bulguyu 2.5.1 de düzeltelim"): ödenecek / devreden KDV, KDV Mahsup Fişi ön izlemesinin
         // AYNI hesabıyla (routes/tax.mjs vatView → monthPosition; rapora ikinci formül yazılmaz). Ay ay: kullanılan devreden = ay başına kadar defterdeki 190 (mahsup fişlerinden),
         // fark = 391 − 191 − devreden; artıysa Ödenecek KDV, eksiyse Sonraki Döneme Devreden KDV. Aralıkta (BAŞ MİMAR KARARI 3): Önceki Dönemden Devreden = aralığın İLK ayından önce
@@ -2310,7 +2337,19 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
                 range.from,
                 range.to,
                 range.to,
-              ).n > 0
+              ).n > 0 ||
+              Boolean(
+                opened &&
+                  store.get(
+                    "SELECT 1 AS found FROM vat_invoice_openings WHERE substr(date, 1, 7) IN (?, ?) AND ((? <> '' AND date < ?) OR (? <> '' AND date > ?)) LIMIT 1",
+                    firstMonth,
+                    lastMonth,
+                    range.from,
+                    range.from,
+                    range.to,
+                    range.to,
+                  ),
+              )
             : false;
         return {
           subtitle: rangeText(range),
@@ -2883,8 +2922,10 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
         // MM4 (2.4.3): açılış stoku (işaretli, yalnız miktar) "Açılış Stoku" adıyla ve değeriyle (miktar × birim fiyat; Ana Defter B 153 / A 500 ile aynı
         // kural) görünür; Para kolonu "Açılış Bakiyesi". Giriş Tutarı açılışı da kapsar; açılış ayrıca özetlenir (yevmiyedeki 153 açılışıyla aynı).
         const opening = store.all("PRAGMA table_info(stock_moves)").some(column => column.name === "is_opening") ? "m.is_opening" : "0";
+        // 2.5.2 D4a TUR 6 (S-D4A4-1 = A): devir izli açılışın değeri hareketin tutarı (stockOpeningValue — defterle aynı); eski dosyada sütun yok: ''.
+        const devirRun = store.all("PRAGMA table_info(stock_moves)").some(column => column.name === "devir_run") ? "m.devir_run" : "''";
         const list = store.all(
-          `SELECT m.date, m.kind, m.reason, m.qty, m.unit_price AS unitPrice, m.amount, m.pay, m.note, ${opening} AS isOpening, i.name, i.code, i.unit, COALESCE(a.name, '') AS accountName, COALESCE(u.display_name, '') AS actorName
+          `SELECT m.date, m.kind, m.reason, m.qty, m.unit_price AS unitPrice, m.amount, m.pay, m.note, ${opening} AS isOpening, ${devirRun} AS devirRun, i.name, i.code, i.unit, COALESCE(a.name, '') AS accountName, COALESCE(u.display_name, '') AS actorName
            FROM stock_moves m JOIN stock_items i ON i.id = m.item_id LEFT JOIN accounts a ON a.id = m.account_id LEFT JOIN users u ON u.id = m.created_by
            WHERE (? = '' OR m.date >= ?) AND (? = '' OR m.date <= ?) ORDER BY m.date, m.created_at`,
           range.from, range.from, range.to, range.to,
