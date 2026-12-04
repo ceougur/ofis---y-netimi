@@ -574,6 +574,9 @@ def uret_c5c(tohum, islem):
 
     n_c = n_f = 0
     olaylar = []
+    # bakım 35 (§47; ders 17): düşük oranlı Gider Ödemesi / Karşılığını Yaz / POS iadesi adımları — AYRI tohumlu üreteçle (eski adımların dizisi değişmez; adım sayısına katılmaz)
+    rnd2 = random.Random(tohum * 3535 + 35)
+    ekler, kyaz, piade = [], [], []
     while sayac[0] + len(olaylar) < islem:
         n_c += 1
         c = "C%d" % n_c
@@ -626,8 +629,31 @@ def uret_c5c(tohum, islem):
                 if rnd.random() < 0.5:
                     olaylar.append((t2, {"islem": "kart_tahsilat", "kayit": k, "tutar": tl(tut // n), "tarih": t2}))
                 kartlar.append((k, c, rnd.random() < 0.3))
-    for _t, x in sorted(olaylar, key=lambda o: o[0]):
+        if tur != "musteri" and rnd2.random() < 0.15:
+            t = (bugun + timedelta(days=rnd2.randint(-60, 0))).isoformat()
+            y = {"islem": "odeme", "cari": c, "tutar": tl(rnd2.randint(1, 20) * 1000), "tarih": t, "gider": True}
+            if rnd2.random() < 0.85:
+                y["giderTuru"] = rnd2.choice(M.Model.GIDER_TURLERI)
+            ekler.append((t, y))
+        if tur != "musteri" and rnd2.random() < 0.08:
+            t = (bugun + timedelta(days=rnd2.randint(-60, 0))).isoformat()
+            y = {"islem": "odeme", "cari": c, "tutar": tl(rnd2.randint(1, 20) * 1000), "tarih": t}
+            ekler.append((t, y))
+            kyaz.append(y)
+        if tur == "musteri" and rnd2.random() < 0.10:
+            t = (bugun + timedelta(days=rnd2.randint(-60, -5))).isoformat()
+            tut = rnd2.randint(2, 20) * 1000
+            y = {"islem": "tahsilat", "cari": c, "tutar": tl(tut), "tarih": t, "yol": "pos"}
+            ekler.append((t, y))
+            if rnd2.random() < 0.7:
+                piade.append((y, tl(rnd2.randint(1, tut // 1000 + (1 if rnd2.random() < 0.15 else 0)) * 1000),
+                              (date.fromisoformat(t) + timedelta(days=rnd2.randint(0, 5))).isoformat()))
+    for _t, x in sorted(olaylar + ekler, key=lambda o: o[0]):
         ekle(x)
+    for y in kyaz:
+        ekle({"islem": "karsiligini_yaz", "odemeler": [y["id"]]})
+    for y, tut, t in piade:
+        ekle({"islem": "tahsilat_iade", "tahsilat": y["id"], "tutar": tut, "tarih": t})
     for k, _c, kapat in kartlar:
         if kapat:
             ekle({"islem": "kart_kapat", "kart": k})
@@ -667,6 +693,9 @@ def uret_m28(tohum, islem):
 
     once, sonra, cariler = [], [], []
     n_c = n_f = 0
+    # bakım 35 (§47; ders 17): düşük oranlı Gider Ödemesi (kilitli dönemde / kilitten sonra) + Düzenle, POS tahsilatı + iadesi — AYRI tohumlu üreteç (eski adımların dizisi değişmez)
+    rnd2 = random.Random(tohum * 4747 + 47)
+    once2, sonra2, duzen = [], [], []
     while sayac[0] + len(once) + len(sonra) + len(cariler) < islem:
         n_c += 1
         c = "M%d" % n_c
@@ -736,12 +765,33 @@ def uret_m28(tohum, islem):
                     sonra.append((t, {"islem": "iade", "ad": "MI%d" % n_f, "fatura": ik[0][0], "adet": 1, "tarih": t}))
             elif op == "kart_tahsilat" and kart:
                 sonra.append((t, {"islem": "kart_tahsilat", "kayit": kart, "tutar": tl(rnd.randint(1, 4) * 2500), "tarih": t, "fazlasiniAvansYaz": True}))
-    for _t, x in sorted(once, key=lambda o: o[0]):
+        if ted and rnd2.random() < 0.2:
+            kilitli = rnd2.random() < 0.35
+            t = g(0, 60) if kilitli else (date(2027, 1, 1) + timedelta(days=rnd2.randint(0, 20))).isoformat()
+            y = {"islem": "odeme", "cari": c, "tutar": tl(rnd2.randint(1, 20) * 5000), "tarih": t, "gider": True, "giderTuru": rnd2.choice(M.Model.GIDER_TURLERI)}
+            (once2 if kilitli else sonra2).append((t, y))
+            if rnd2.random() < 0.5:
+                duzen.append((y, {"islem": "odeme_duzenle", "tutar": tl(rnd2.randint(1, 20) * 5000)}))
+        if not ted and rnd2.random() < 0.12:
+            kilitli = rnd2.random() < 0.5
+            t = g(0, 60) if kilitli else (date(2027, 1, 1) + timedelta(days=rnd2.randint(0, 10))).isoformat()
+            tut = rnd2.randint(1, 10) * 5000
+            y = {"islem": "tahsilat", "cari": c, "tutar": tl(tut), "tarih": t, "yol": "pos"}
+            hf_ = [x_ for x_ in fat if x_[1] <= t]
+            if hf_ and rnd2.random() < 0.5:
+                y["fatura"] = rnd2.choice(hf_)[0]
+            (once2 if kilitli else sonra2).append((t, y))
+            if rnd2.random() < 0.7:
+                duzen.append((y, {"islem": "tahsilat_iade", "tutar": tl(rnd2.randint(1, tut // 5000) * 5000),
+                                  "tarih": (date(2027, 1, 1) + timedelta(days=rnd2.randint(11, 20))).isoformat()}))
+    for _t, x in sorted(once + once2, key=lambda o: o[0]):
         ekle(x)
     ekle({"islem": "donem_kilitle", "tarih": L})
     adimlar.append({"id": "kkilit", "islem": "kontrol", "gecikmis": True})
-    for _t, x in sorted(sonra, key=lambda o: o[0]):
+    for _t, x in sorted(sonra + sonra2, key=lambda o: o[0]):
         ekle(x)
+    for y, z in duzen:
+        ekle(dict(z, **({"odeme": y["id"]} if z["islem"] == "odeme_duzenle" else {"tahsilat": y["id"]})))
     adimlar.append({"id": "k1", "islem": "kontrol", "gecikmis": True, "hatirlatma": {"secim": cariler, "elle": [], "dis": {}}})
     ekle({"islem": "donem_kilitle", "tarih": ""})
     adimlar.append({"id": "k2", "islem": "kontrol", "gecikmis": True})

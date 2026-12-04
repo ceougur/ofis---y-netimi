@@ -1,0 +1,6 @@
+temel (bozulmamış model): 304 test, 0 kırmızı
+aralık 367:368: 1 / 412 mutant
+KD3-01c S-SUR-1: iade toplamı tahsilatı aşınca susma yok                       ÖLDÜ       (1/106 test kırmızı: test_SSUR1_supheliden_dusmus_tahsilatin_iadesi_ch_kalemini_asarsa_susar)
+# tests 1
+# pass 1
+# fail 0

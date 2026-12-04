@@ -1,0 +1,307 @@
+b2-ux18-karsiliksiz: 226/226 tuttu
+  2.5.0 kararıyla değişen beklenti: 117 denetim · farkların 0/0'i bu sınıfta
+b2-ux18-retler: 139/139 tuttu
+  2.5.0 kararıyla değişen beklenti: 51 denetim · farkların 0/0'i bu sınıfta
+b2-ux18-sira: 201/201 tuttu
+  2.5.0 kararıyla değişen beklenti: 110 denetim · farkların 0/0'i bu sınıfta
+b2-ux18-temel: 422/422 tuttu
+  2.5.0 kararıyla değişen beklenti: 233 denetim · farkların 0/0'i bu sınıfta
+b3b-k1-k4-donem-raporlar: 47/47 tuttu
+  2.5.0 kararıyla değişen beklenti: 2 denetim · farkların 0/0'i bu sınıfta
+b3c-k2-donem-ayni-no: 36/36 tuttu
+  2.5.0 kararıyla değişen beklenti: 2 denetim · farkların 0/0'i bu sınıfta
+b3d-c3-kisi-gruplama: 70/70 tuttu
+  2.5.0 kararıyla değişen beklenti: 2 denetim · farkların 0/0'i bu sınıfta
+b3e-vergi-sutunu: 31/31 tuttu
+  2.5.0 kararıyla değişen beklenti: 2 denetim · farkların 0/0'i bu sınıfta
+b3k-vergi-tek-kolon: 31/31 tuttu
+  2.5.0 kararıyla değişen beklenti: 2 denetim · farkların 0/0'i bu sınıfta
+b3n-borc-kolonu-kisi-ozniteligi: 33/33 tuttu
+  2.5.0 kararıyla değişen beklenti: 2 denetim · farkların 0/0'i bu sınıfta
+b3o-seyrek-kalan: 36/36 tuttu
+  2.5.0 kararıyla değişen beklenti: 2 denetim · farkların 0/0'i bu sınıfta
+b3q-takvim-kalemi: 40/40 tuttu
+  2.5.0 kararıyla değişen beklenti: 2 denetim · farkların 0/0'i bu sınıfta
+b3r-kalan-sifir-eksi: 32/32 tuttu
+  2.5.0 kararıyla değişen beklenti: 2 denetim · farkların 0/0'i bu sınıfta
+b3s-soz-tutari-kalemi: 30/30 tuttu
+  2.5.0 kararıyla değişen beklenti: 2 denetim · farkların 0/0'i bu sınıfta
+b3t-sozlesme-tutari: 36/36 tuttu
+  2.5.0 kararıyla değişen beklenti: 2 denetim · farkların 0/0'i bu sınıfta
+b3u-sozlesme-tarihi-soz-basliklari: 36/36 tuttu
+  2.5.0 kararıyla değişen beklenti: 2 denetim · farkların 0/0'i bu sınıfta
+b3v-taahhut-soz-miktari: 38/38 tuttu
+  2.5.0 kararıyla değişen beklenti: 2 denetim · farkların 0/0'i bu sınıfta
+b3w-yalniz-soz-tutari: 36/36 tuttu
+  2.5.0 kararıyla değişen beklenti: 2 denetim · farkların 0/0'i bu sınıfta
+b3x-yalin-soz-ve-tutar: 40/40 tuttu
+  2.5.0 kararıyla değişen beklenti: 2 denetim · farkların 0/0'i bu sınıfta
+b3y-taahhut-alacak-bakiye: 27/34 tuttu · BİLİNEN 7
+  ≈ [BİLİNEN] k1:k4:akis: program 920000 · kâhin 850000 (DONDURMA 23.10.2026 (kullanıcı), 2.5.0 adayı 2: ek biçim 'Bakiyesi' (Kalan tanınması) — 'Taahhüt Bakiyesi' Kalan sayılmıyor (ürün v2.4.3 ve aday 22'de de tanımıyor); kâhin beklentisi DOĞRU kalır)
+  ≈ [BİLİNEN] k1:k4:kisiler: program 720000 · kâhin 1150000 (DONDURMA 23.10.2026 (kullanıcı), 2.5.0 adayı 2: ek biçim 'Bakiyesi' (Kalan tanınması) — 'Taahhüt Bakiyesi' Kalan sayılmıyor (ürün v2.4.3 ve aday 22'de de tanımıyor); kâhin beklentisi DOĞRU kalır)
+  ≈ [BİLİNEN] k1:k4:vade: program 920000 · kâhin 850000 (DONDURMA 23.10.2026 (kullanıcı), 2.5.0 adayı 2: ek biçim 'Bakiyesi' (Kalan tanınması) — 'Taahhüt Bakiyesi' Kalan sayılmıyor (ürün v2.4.3 ve aday 22'de de tanımıyor); kâhin beklentisi DOĞRU kalır)
+  ≈ [BİLİNEN] k1:rapor:2026/1012:borc: program 0 · kâhin 400000 (DONDURMA 23.10.2026 (kullanıcı), 2.5.0 adayı 2: ek biçim 'Bakiyesi' (Kalan tanınması) — 'Taahhüt Bakiyesi' Kalan sayılmıyor (ürün v2.4.3 ve aday 22'de de tanımıyor); kâhin beklentisi DOĞRU kalır)
+  ≈ [BİLİNEN] k1:rapor:2026/1012:grup: program [] · kâhin ["2026/1012"] (DONDURMA 23.10.2026 (kullanıcı), 2.5.0 adayı 2: ek biçim 'Bakiyesi' (Kalan tanınması) — 'Taahhüt Bakiyesi' Kalan sayılmıyor (ürün v2.4.3 ve aday 22'de de tanımıyor); kâhin beklentisi DOĞRU kalır)
+  ≈ [BİLİNEN] k1:rapor:2026/1013:borc: program 0 · kâhin 30000 (DONDURMA 23.10.2026 (kullanıcı), 2.5.0 adayı 2: ek biçim 'Bakiyesi' (Kalan tanınması) — 'Taahhüt Bakiyesi' Kalan sayılmıyor (ürün v2.4.3 ve aday 22'de de tanımıyor); kâhin beklentisi DOĞRU kalır)
+  ≈ [BİLİNEN] k1:rapor:2026/1013:grup: program [] · kâhin ["2026/1013"] (DONDURMA 23.10.2026 (kullanıcı), 2.5.0 adayı 2: ek biçim 'Bakiyesi' (Kalan tanınması) — 'Taahhüt Bakiyesi' Kalan sayılmıyor (ürün v2.4.3 ve aday 22'de de tanımıyor); kâhin beklentisi DOĞRU kalır)
+  2.5.0 kararıyla değişen beklenti: 2 denetim · farkların 0/0'i bu sınıfta
+b5-u1-nihai-tuketici: 36/36 tuttu
+  2.5.0 kararıyla değişen beklenti: 2 denetim · farkların 0/0'i bu sınıfta
+c1-kayit-tahsilat-kapisi: 170/170 tuttu
+  2.5.0 kararıyla değişen beklenti: 15 denetim · farkların 0/0'i bu sınıfta
+c10-ks10-projeksiyon-cari-vade: 479/479 tuttu
+  2.5.0 kararıyla değişen beklenti: 95 denetim · farkların 0/0'i bu sınıfta
+c11-ks81-sa-mevcut-borc-karti: 81/81 tuttu
+  2.5.0 kararıyla değişen beklenti: 21 denetim · farkların 0/0'i bu sınıfta
+c12-ks81-sb-kalan-dagilimi: 210/210 tuttu
+  2.5.0 kararıyla değişen beklenti: 61 denetim · farkların 0/0'i bu sınıfta
+c13-ks83-ayni-gun-sira: 160/160 tuttu
+  2.5.0 kararıyla değişen beklenti: 53 denetim · farkların 0/0'i bu sınıfta
+c14a-c1-hareket-turleri: 454/457 tuttu · YAPIM AŞAMASI 3 (Gider Ödemesi (GÖ) 3)
+  2.5.0 kararıyla değişen beklenti: 66 denetim · farkların 0/0'i bu sınıfta
+c14b-c1-silinenler-ve-geri-yukleme: 258/258 tuttu
+  2.5.0 kararıyla değişen beklenti: 6 denetim · farkların 0/0'i bu sınıfta
+c14c-c1-silinmis-cariye-yazim: 99/99 tuttu
+  2.5.0 kararıyla değişen beklenti: 8 denetim · farkların 0/0'i bu sınıfta
+c14d-c1-ayni-ad: 110/110 tuttu
+  2.5.0 kararıyla değişen beklenti: 18 denetim · farkların 0/0'i bu sınıfta
+c14e-c1-pasife-al: 96/99 tuttu · YAPIM AŞAMASI 3 (Gider Ödemesi (GÖ) 3)
+  2.5.0 kararıyla değişen beklenti: 27 denetim · farkların 0/0'i bu sınıfta
+c14f-c1-geri-al-y2: 273/273 tuttu
+  2.5.0 kararıyla değişen beklenti: 24 denetim · farkların 0/0'i bu sınıfta
+c14g-c1-kayit-tahsilati: 78/78 tuttu
+  2.5.0 kararıyla değişen beklenti: 6 denetim · farkların 0/0'i bu sınıfta
+c2-tablodan-aktar-kapisi: 157/157 tuttu
+  2.5.0 kararıyla değişen beklenti: 32 denetim · farkların 0/0'i bu sınıfta
+c4-uyari-kapisi: 64/64 tuttu
+  2.5.0 kararıyla değişen beklenti: 12 denetim · farkların 0/0'i bu sınıfta
+c6-cari-vade-fifo: 1161/1161 tuttu
+  2.5.0 kararıyla değişen beklenti: 295 denetim · farkların 0/0'i bu sınıfta
+c6b-cari-vade-dogrulama: 158/158 tuttu
+  2.5.0 kararıyla değişen beklenti: 20 denetim · farkların 0/0'i bu sınıfta
+c6c-mevcut-borc-karti: 128/128 tuttu
+  2.5.0 kararıyla değişen beklenti: 24 denetim · farkların 0/0'i bu sınıfta
+c7-ks7-bagsiz-kapaticilar: 269/269 tuttu
+  2.5.0 kararıyla değişen beklenti: 85 denetim · farkların 0/0'i bu sınıfta
+c7b-supheli-kalan: 58/58 tuttu
+  2.5.0 kararıyla değişen beklenti: 20 denetim · farkların 0/0'i bu sınıfta
+c8-ks8-iade-geri-odemesi: 942/942 tuttu
+  2.5.0 kararıyla değişen beklenti: 431 denetim · farkların 0/0'i bu sınıfta
+c8b-ks8-bagli-iade-odemesi: 106/106 tuttu
+  2.5.0 kararıyla değişen beklenti: 43 denetim · farkların 0/0'i bu sınıfta
+d1-c5-acilis-519: 65/65 tuttu
+  2.5.0 kararıyla değişen beklenti: 30 denetim · farkların 0/0'i bu sınıfta
+d10-c5-s67-soz-takvim: 137/137 tuttu
+  2.5.0 kararıyla değişen beklenti: 19 denetim · farkların 0/0'i bu sınıfta
+d11-c5-s66-carisiz-karsiliksiz: 72/72 tuttu
+  2.5.0 kararıyla değişen beklenti: 27 denetim · farkların 0/0'i bu sınıfta
+d12-c5-s69-soz-gunu-ve-gecmis: 196/196 tuttu
+  2.5.0 kararıyla değişen beklenti: 25 denetim · farkların 0/0'i bu sınıfta
+d13-c5-s69-soz-ertesi-gun: 198/198 tuttu
+  2.5.0 kararıyla değişen beklenti: 27 denetim · farkların 0/0'i bu sınıfta
+d14-c5-s91-vadesiz-kayit-gunu: 161/161 tuttu
+  2.5.0 kararıyla değişen beklenti: 68 denetim · farkların 0/0'i bu sınıfta
+d15-c5-s91-vadesiz-ertesi-gun: 161/161 tuttu
+  2.5.0 kararıyla değişen beklenti: 68 denetim · farkların 0/0'i bu sınıfta
+d16-c5-s92-net-gorunum: 313/313 tuttu
+  2.5.0 kararıyla değişen beklenti: 112 denetim · farkların 0/0'i bu sınıfta
+d17-c5-s93-verilen-avans: 169/174 tuttu · YAPIM AŞAMASI 5 (Gider Ödemesi (GÖ) 5)
+  2.5.0 kararıyla değişen beklenti: 85 denetim · farkların 0/0'i bu sınıfta
+d18-c5-s93-avans-ertesi-gun: 169/174 tuttu · YAPIM AŞAMASI 5 (Gider Ödemesi (GÖ) 5)
+  2.5.0 kararıyla değişen beklenti: 85 denetim · farkların 0/0'i bu sınıfta
+d19-c5-s92-okuma-ayrisan: 144/144 tuttu
+  2.5.0 kararıyla değişen beklenti: 50 denetim · farkların 0/0'i bu sınıfta
+d2-c5-kg5-excel-kart: 92/92 tuttu
+  2.5.0 kararıyla değişen beklenti: 26 denetim · farkların 0/0'i bu sınıfta
+d20-c5-s95-netlesme-sonrasi-odeme: 180/180 tuttu
+  2.5.0 kararıyla değişen beklenti: 51 denetim · farkların 0/0'i bu sınıfta
+d21-c5-s95-ertesi-ay: 183/183 tuttu
+  2.5.0 kararıyla değişen beklenti: 51 denetim · farkların 0/0'i bu sınıfta
+d22-c5-s96-avans-kalemi: 134/136 tuttu · YAPIM AŞAMASI 2 (Gider Ödemesi (GÖ) 2)
+  2.5.0 kararıyla değişen beklenti: 67 denetim · farkların 0/0'i bu sınıfta
+d23-c5-s96-avans-ertesi-gun: 134/136 tuttu · YAPIM AŞAMASI 2 (Gider Ödemesi (GÖ) 2)
+  2.5.0 kararıyla değişen beklenti: 67 denetim · farkların 0/0'i bu sınıfta
+d24-c5-s97-ayni-gun: 134/134 tuttu
+  2.5.0 kararıyla değişen beklenti: 39 denetim · farkların 0/0'i bu sınıfta
+d25-c5-s98-avans-sirasi: 92/92 tuttu
+  2.5.0 kararıyla değişen beklenti: 50 denetim · farkların 0/0'i bu sınıfta
+d26-c5-bakim5-susan: 146/147 tuttu · YAPIM AŞAMASI 1 (Gider Ödemesi (GÖ) 1)
+  2.5.0 kararıyla değişen beklenti: 66 denetim · farkların 0/0'i bu sınıfta
+d27-c5-s99-taksitli-avans: 81/81 tuttu
+  2.5.0 kararıyla değişen beklenti: 32 denetim · farkların 0/0'i bu sınıfta
+d28-c5-s99-taksit-vade-gunu: 51/51 tuttu
+  2.5.0 kararıyla değişen beklenti: 22 denetim · farkların 0/0'i bu sınıfta
+d29-c5-s99-taksit-ertesi-gun: 51/51 tuttu
+  2.5.0 kararıyla değişen beklenti: 22 denetim · farkların 0/0'i bu sınıfta
+d3-c5-carisiz-evrak: 37/37 tuttu
+  2.5.0 kararıyla değişen beklenti: 8 denetim · farkların 0/0'i bu sınıfta
+d30-c5-s101-bitti-kart: 224/224 tuttu
+  2.5.0 kararıyla değişen beklenti: 65 denetim · farkların 0/0'i bu sınıfta
+d31-c5-s101-taksit-vade-gunu: 39/39 tuttu
+  2.5.0 kararıyla değişen beklenti: 16 denetim · farkların 0/0'i bu sınıfta
+d32-c5-s101-taksit-ertesi-gun: 39/39 tuttu
+  2.5.0 kararıyla değişen beklenti: 16 denetim · farkların 0/0'i bu sınıfta
+d33-c5-s102-s105-sinirlar: 242/244 tuttu · YAPIM AŞAMASI 2 (Gider Ödemesi (GÖ) 2)
+  2.5.0 kararıyla değişen beklenti: 113 denetim · farkların 0/0'i bu sınıfta
+d34-c5-s110-kendi-borcu: 416/416 tuttu
+  2.5.0 kararıyla değişen beklenti: 166 denetim · farkların 0/0'i bu sınıfta
+d35-c5-s120-elle-borclar: 641/641 tuttu
+  2.5.0 kararıyla değişen beklenti: 304 denetim · farkların 0/0'i bu sınıfta
+d36-c5-s122-kart-odemesi: 637/637 tuttu
+  2.5.0 kararıyla değişen beklenti: 308 denetim · farkların 0/0'i bu sınıfta
+d37-c5-s126-faturali-kart: 620/620 tuttu
+  2.5.0 kararıyla değişen beklenti: 290 denetim · farkların 0/0'i bu sınıfta
+d38-c5-s128-ozge-kalemli-kart: 463/468 tuttu · YAPIM AŞAMASI 5 (Ç5-C 5)
+  2.5.0 kararıyla değişen beklenti: 110 denetim · farkların 0/0'i bu sınıfta
+d39-c5-s130-supheli-kalemleri: 408/408 tuttu
+  2.5.0 kararıyla değişen beklenti: 195 denetim · farkların 0/0'i bu sınıfta
+d4-c5-s50-tek-kuyruk: 54/54 tuttu
+  2.5.0 kararıyla değişen beklenti: 8 denetim · farkların 0/0'i bu sınıfta
+d40-c5-s130-sus-bilinen-sinir: 190/193 tuttu · YAPIM AŞAMASI 3 (Ç5-C 3)
+  2.5.0 kararıyla değişen beklenti: 57 denetim · farkların 0/0'i bu sınıfta
+d41-c5-s136-s139-s145-s148: 302/302 tuttu
+  2.5.0 kararıyla değişen beklenti: 98 denetim · farkların 0/0'i bu sınıfta
+d42-c5-s140-s151-satis-karti-iade: 106/106 tuttu
+  2.5.0 kararıyla değişen beklenti: 22 denetim · farkların 0/0'i bu sınıfta
+d43-c5-bilinen-sinir-sus15: 124/124 tuttu
+  2.5.0 kararıyla değişen beklenti: 19 denetim · farkların 0/0'i bu sınıfta
+d44-c5-s155-s158: 286/286 tuttu
+  2.5.0 kararıyla değişen beklenti: 105 denetim · farkların 0/0'i bu sınıfta
+d45-c5-s159-s154-s162-s163: 445/445 tuttu
+  2.5.0 kararıyla değişen beklenti: 121 denetim · farkların 0/0'i bu sınıfta
+d46-c5-s165-s118-sinir: 226/226 tuttu
+  2.5.0 kararıyla değişen beklenti: 99 denetim · farkların 0/0'i bu sınıfta
+d47-c5-s168-s181-bagli-tahsilat: 185/185 tuttu
+  2.5.0 kararıyla değişen beklenti: 131 denetim · farkların 0/0'i bu sınıfta
+d48-c5-kg3-kayit-tahsilati-336: 164/164 tuttu
+  2.5.0 kararıyla değişen beklenti: 15 denetim · farkların 0/0'i bu sınıfta
+d49-c5-s15-s25-iptal-ve-fazla: 110/110 tuttu
+  2.5.0 kararıyla değişen beklenti: 58 denetim · farkların 0/0'i bu sınıfta
+d5-c5-s2-vade-sirasi: 50/50 tuttu
+  2.5.0 kararıyla değişen beklenti: 22 denetim · farkların 0/0'i bu sınıfta
+d50-c5-s206-s25c-b1-iptal-havale: 160/160 tuttu
+  2.5.0 kararıyla değişen beklenti: 87 denetim · farkların 0/0'i bu sınıfta
+d51-c5-s210-s211-kart-kapanir: 61/61 tuttu
+  2.5.0 kararıyla değişen beklenti: 22 denetim · farkların 0/0'i bu sınıfta
+d52-c5-s229-s230-gosterilen-acik: 243/243 tuttu
+  2.5.0 kararıyla değişen beklenti: 94 denetim · farkların 0/0'i bu sınıfta
+d53-c5-s234-kapali-kart-iade: 635/635 tuttu
+  2.5.0 kararıyla değişen beklenti: 368 denetim · farkların 0/0'i bu sınıfta
+d54-c5-s234-acik-kart-iade: 347/347 tuttu
+  2.5.0 kararıyla değişen beklenti: 184 denetim · farkların 0/0'i bu sınıfta
+d55-c5-s234-iade-iptal-gecikmis: 169/169 tuttu
+  2.5.0 kararıyla değişen beklenti: 79 denetim · farkların 0/0'i bu sınıfta
+d56-c5-s238-s240-iade-ve-secilmeyen: 1060/1060 tuttu
+  2.5.0 kararıyla değişen beklenti: 548 denetim · farkların 0/0'i bu sınıfta
+d57-c5-s241-s242-duzenle: 258/258 tuttu
+  2.5.0 kararıyla değişen beklenti: 99 denetim · farkların 0/0'i bu sınıfta
+d58-c5-s246-s243-kendi-kart-duzenle: 240/240 tuttu
+  2.5.0 kararıyla değişen beklenti: 129 denetim · farkların 0/0'i bu sınıfta
+d59-c5-s249-s251-kendi-kart-azaltma-iadeli-duzenle: 223/223 tuttu
+  2.5.0 kararıyla değişen beklenti: 132 denetim · farkların 0/0'i bu sınıfta
+d6-c5-aninda: 112/112 tuttu
+  2.5.0 kararıyla değişen beklenti: 20 denetim · farkların 0/0'i bu sınıfta
+d60-c5-s255-s254-bagli-odeme-kartli-fatura: 551/551 tuttu
+  2.5.0 kararıyla değişen beklenti: 240 denetim · farkların 0/0'i bu sınıfta
+d61-c5-s266-s265-yalin-olmayan: 134/134 tuttu
+  2.5.0 kararıyla değişen beklenti: 48 denetim · farkların 0/0'i bu sınıfta
+d62-c5-m2-degersiz-siniri: 659/659 tuttu
+  2.5.0 kararıyla değişen beklenti: 267 denetim · farkların 0/0'i bu sınıfta
+d63-c5c-hatirlatma-kime: 503/683 tuttu · YAPIM AŞAMASI 180 (Gider Ödemesi (GÖ) 2, Ç5-C 178)
+  2.5.0 kararıyla değişen beklenti: 291 denetim · farkların 0/0'i bu sınıfta
+d64-c5c-s260-yeni-kart-siniri: 86/151 tuttu · YAPIM AŞAMASI 65 (Ç5-C 65)
+  2.5.0 kararıyla değişen beklenti: 88 denetim · farkların 0/0'i bu sınıfta
+d65-c5c-sus-sk56-sk57: 78/113 tuttu · YAPIM AŞAMASI 35 (Ç5-C 35)
+  2.5.0 kararıyla değişen beklenti: 55 denetim · farkların 0/0'i bu sınıfta
+d66-c5c-m28-kilit-siniri-bag: 829/893 tuttu · YAPIM AŞAMASI 64 (Ç5-C 64)
+  2.5.0 kararıyla değişen beklenti: 519 denetim · farkların 0/0'i bu sınıfta
+d67-c5c-m28-sk60-netlesmis-hedef: 32/32 tuttu
+  2.5.0 kararıyla değişen beklenti: 11 denetim · farkların 0/0'i bu sınıfta
+d68-c5c-sk59-taksitli-fatura-kart: 186/189 tuttu · YAPIM AŞAMASI 3 (Ç5-C 3)
+  2.5.0 kararıyla değişen beklenti: 93 denetim · farkların 0/0'i bu sınıfta
+d69-c5c-dkm2-2-degersiz-iptal-iade: 308/308 tuttu
+  2.5.0 kararıyla değişen beklenti: 122 denetim · farkların 0/0'i bu sınıfta
+d7-c5-s52-gecikmis: 80/80 tuttu
+  2.5.0 kararıyla değişen beklenti: 17 denetim · farkların 0/0'i bu sınıfta
+d70-c5c-dkm2-3-supheli-sil: 42/42 tuttu
+  2.5.0 kararıyla değişen beklenti: 8 denetim · farkların 0/0'i bu sınıfta
+d71-c5c-mahsup-kilit-komsular: 336/348 tuttu · YAPIM AŞAMASI 12 (K1–K5 birleşik tur 5, KİLİT TUR 4b-2: S-KLDK-2 6, eşleme 1)
+  2.5.0 kararıyla değişen beklenti: 185 denetim · farkların 0/0'i bu sınıfta
+d72-c5c-sk63-tablodan-aktar-karti: 46/46 tuttu
+  2.5.0 kararıyla değişen beklenti: 1 denetim · farkların 0/0'i bu sınıfta
+d73-c5c-m2t2-degersiz-eksi-degisiklik: 312/312 tuttu
+  2.5.0 kararıyla değişen beklenti: 121 denetim · farkların 0/0'i bu sınıfta
+d74-c5c-kseml-mahsup-acik-siniri: 153/158 tuttu · YAPIM AŞAMASI 5 (eşleme 5)
+  2.5.0 kararıyla değişen beklenti: 96 denetim · farkların 0/0'i bu sınıfta
+d75-c5c-kilit-ileri-zincir: 419/431 tuttu · YAPIM AŞAMASI 12 (KİLİT TUR 4b-2: S-K3-1 12)
+  2.5.0 kararıyla değişen beklenti: 226 denetim · farkların 0/0'i bu sınıfta
+d76-c5c-pos-iadesi: 50/59 tuttu
+  2.5.0 kararıyla değişen beklenti: 24 denetim · farkların 3/9'i bu sınıfta — SINIF DIŞI 6
+  ✗ [BULGU KULLANICI · SINIF DIŞI] adim:i3:durum: program "ok" · kâhin "ret" (§47 Y35-10 (b) S-SUR-1 = B: POS iadelerinin toplamı (19000) tahsilatın tutarını (18900) aşıyor — ret)
+  ✗ [BULGU KULLANICI · SINIF DIŞI] adim:i3:neden: program "yok" · kâhin "S-SUR-1" (§47 Y35-10 (b) S-SUR-1 = B: POS iadelerinin toplamı (19000) tahsilatın tutarını (18900) aşıyor — ret)
+  ✗ [BULGU PLAN · SINIF DIŞI] k1:cari:C1:bakiye: program 61763 · kâhin 62763 (B1.1/B2.7 bakiye = borçlar − alacaklar)
+  ✗ [BULGU KULLANICI] k1:cari:C1:gecikmis: program 61763 · kâhin 62763 (C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A))
+  ✗ [BULGU PLAN · SINIF DIŞI] k1:cari:C3:bakiye: program -5000 · kâhin -2000 (B1.1/B2.7 bakiye = borçlar − alacaklar)
+  ✗ [BULGU KULLANICI · SINIF DIŞI] k1:fatura:F1:acik: program 61763 · kâhin 62763 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta))
+  ✗ [BULGU KULLANICI] k1:fatura:F1:gosterilen: program 61763 · kâhin 62763 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+  ✗ [BULGU KULLANICI] k1:fatura:F1:liste:gosterilen: program 61763 · kâhin 62763 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+  ✗ [İNCELE YAYGIN · SINIF DIŞI] k1:takvim:fatura:F1: program {"amount":61763,"direction":"in"} · kâhin {"amount":62763,"direction":"in"} (madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık))
+d77-c5c-pos-iadesi-sus: 33/41 tuttu
+  2.5.0 kararıyla değişen beklenti: 17 denetim · farkların 3/8'i bu sınıfta — SINIF DIŞI 5
+  ✗ [BULGU PLAN · SINIF DIŞI] k1:cari:C6:bakiye: program 0 · kâhin 10000 (B1.1/B2.7 bakiye = borçlar − alacaklar)
+  ✗ [BULGU KULLANICI] k1:cari:C6:gecikmis: program 0 · kâhin 10000 (C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A))
+  ✗ [BULGU KULLANICI · SINIF DIŞI] k1:fatura:F6:acik: program 0 · kâhin 10000 (C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta))
+  ✗ [BULGU KULLANICI] k1:fatura:F6:gosterilen: program 0 · kâhin 10000 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+  ✗ [BULGU KULLANICI] k1:fatura:F6:liste:gosterilen: program 0 · kâhin 10000 (§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı)
+  ✗ [İNCELE YAYGIN · SINIF DIŞI] k1:takvim:fatura:F6: program "yok" · kâhin {"amount":10000,"direction":"in"} (madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık))
+  ✗ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:projeksiyon:cari: program "tuttu" · kâhin 0 (YAPIM AŞAMASI KAPANDI — listeden silin (Cari kâhini 36; liste program 1))
+  ✗ [YAPIM AŞAMASI KAPANDI YAPIM AŞAMASI] k1:takvim:cariKalemSayisi: program "tuttu" · kâhin 0 (YAPIM AŞAMASI KAPANDI — listeden silin (Cari kâhini 36; liste program 1))
+d78-c5c-s-k3-2-geri-alinmamis-kilit-gunu: 112/112 tuttu
+  2.5.0 kararıyla değişen beklenti: 57 denetim · farkların 0/0'i bu sınıfta
+d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade: 41/52 tuttu · YAPIM AŞAMASI 11 (KİLİT TUR 4b-2: S-KLDK-2 11)
+  2.5.0 kararıyla değişen beklenti: 22 denetim · farkların 0/0'i bu sınıfta
+d8-c5-tanimsiz: 42/42 tuttu
+  2.5.0 kararıyla değişen beklenti: 21 denetim · farkların 0/0'i bu sınıfta
+d80-c5c-s-kldk-2-kilit-kalkinca-sus: 27/27 tuttu
+  2.5.0 kararıyla değişen beklenti: 2 denetim · farkların 0/0'i bu sınıfta
+d9-c5-s68-borc-tarafi-vade: 172/172 tuttu
+  2.5.0 kararıyla değişen beklenti: 78 denetim · farkların 0/0'i bu sınıfta
+gp01-c5c-gider-odemesi-temel: 50/82 tuttu · YAPIM AŞAMASI 32 (Gider Ödemesi (GÖ) 32)
+  2.5.0 kararıyla değişen beklenti: 37 denetim · farkların 0/0'i bu sınıfta
+  ⊘ program özelliği yok — Gider Ödemesi (GÖ): 7 adım programa gönderilmedi (eo odeme, po odeme, bo odeme, go odeme, mo odeme, to odeme, dm odeme) — sonraki farklar "Gider Ödemesi (GÖ)" paketinde
+gp02-c5c-gider-odemesi-duzelt-sil-kilit: 61/167 tuttu · YAPIM AŞAMASI 106 (Gider Ödemesi (GÖ) 106)
+  2.5.0 kararıyla değişen beklenti: 74 denetim · farkların 0/0'i bu sınıfta
+  ⊘ program özelliği yok — Gider Ödemesi (GÖ): 21 adım programa gönderilmedi (pd odeme, ss odeme, ik odeme, dt odeme, ct odeme, kk odeme, s2o odeme, pdd odeme_duzenle, ssil hareket_sil, g5a hareket_sil, g5b hareket_duzenle, ikd odeme_duzenle, dtd odeme_duzenle, ctd odeme_duzenle, s2sil hareket_sil, sgy hareket_geri_yukle, kks hareket_sil, kkd odeme_duzenle, kky odeme, s2g hareket_geri_yukle, dt2 odeme_duzenle) — sonraki farklar "Gider Ödemesi (GÖ)" paketinde
+gp03-c5c-gider-odemesi-karsiligini-yaz: 91/173 tuttu · YAPIM AŞAMASI 82 (Gider Ödemesi (GÖ) 82)
+  2.5.0 kararıyla değişen beklenti: 98 denetim · farkların 0/0'i bu sınıfta
+  ⊘ program özelliği yok — Gider Ödemesi (GÖ): 6 adım programa gönderilmedi (xo odeme, ky1 karsiligini_yaz, ky2 karsiligini_yaz, ky3 karsiligini_yaz, kym karsiligini_yaz, xd odeme_duzenle) — sonraki farklar "Gider Ödemesi (GÖ)" paketinde
+rastgele-ux18-1: 1341/1341 tuttu
+  2.5.0 kararıyla değişen beklenti: 584 denetim · farkların 0/0'i bu sınıfta
+rastgele-s1-1: 880/880 tuttu
+  2.5.0 kararıyla değişen beklenti: 399 denetim · farkların 0/0'i bu sınıfta
+rastgele-ux18-2: 1392/1392 tuttu
+  2.5.0 kararıyla değişen beklenti: 589 denetim · farkların 0/0'i bu sınıfta
+rastgele-s1-2: 996/996 tuttu
+  2.5.0 kararıyla değişen beklenti: 382 denetim · farkların 0/0'i bu sınıfta
+  liste mutasyonu 1 (senaryo adı yok sayılır): YAKALANDI
+  liste mutasyonu 2 (alt dizgi (joker) eşleşmesi): YAKALANDI
+  liste mutasyonu 3 (program değeri karşılaştırılmaz): YAKALANDI
+  liste mutasyonu 4 (kapanan kayıt denetlenmez): YAKALANDI
+  liste mutasyonu 5 (kâhin beklentisi karşılaştırılmaz): YAKALANDI
+  yapım aşaması listesi mutasyonu 1 (senaryo adı yok sayılır): YAKALANDI
+  yapım aşaması listesi mutasyonu 2 (alt dizgi (joker) eşleşmesi): YAKALANDI
+  yapım aşaması listesi mutasyonu 3 (program değeri karşılaştırılmaz): YAKALANDI
+  yapım aşaması listesi mutasyonu 4 (kapanan kayıt denetlenmez): YAKALANDI
+  yapım aşaması listesi mutasyonu 5 (kâhin beklentisi karşılaştırılmaz): YAKALANDI
+
+GEÇERSİZ DENETİM (2.4.5 kararıyla; --legacy'de koşar — KARARLAR.md §8 C0): 276 denetim, 23 senaryo — b2-ux18-karsiliksiz 12, b2-ux18-retler 6, b2-ux18-sira 10, b2-ux18-temel 18, b3b-k1-k4-donem-raporlar 18, b3c-k2-donem-ayni-no 6, b3d-c3-kisi-gruplama 2, b3e-vergi-sutunu 2, b3k-vergi-tek-kolon 10, b3n-borc-kolonu-kisi-ozniteligi 14, b3o-seyrek-kalan 14, b3q-takvim-kalemi 16, b3r-kalan-sifir-eksi 11, b3s-soz-tutari-kalemi 9, b3t-sozlesme-tutari 13, b3u-sozlesme-tarihi-soz-basliklari 13, b3v-taahhut-soz-miktari 16, b3w-yalniz-soz-tutari 22, b3x-yalin-soz-ve-tutar 19, b3y-taahhut-alacak-bakiye 15, b5-u1-nihai-tuketici 2, rastgele-ux18-1 14, rastgele-ux18-2 14
+
+ATLANAN (2.4.5 kararıyla geçersiz — --legacy ile koşar): 12 — b1-5a-bayat-ve-yeniden, b1-5a-tasima, b1-5b-borc, b1-5c-rapor, b3-u2-tablo-borcu, b3f-kayit-anahtari, b3g-tablo-bag-surekliligi, b3h-dosya-no-ve-devam, b3i-devam-ayni-icerik, b3j-ayni-ad-takas, b3m-dosya-no-degisimi, b3p-ayni-ad-telefon
+
+2.5.0 KARARIYLA DEĞİŞEN BEKLENTİ (KARARLAR.md §13; 2.4.9 kâhinine göre): 11876 denetim, 129 senaryo · programla farkların 6'i bu sınıfta, 11'i SINIF DIŞI
+
+program özelliği yok — Gider Ödemesi (GÖ) (se2-rapor.md §1): 34 adım, 3 senaryo — gp01-c5c-gider-odemesi-temel (eo, po, bo, go, mo, to, dm); gp02-c5c-gider-odemesi-duzelt-sil-kilit (pd, ss, ik, dt, ct, kk, s2o, pdd, ssil, g5a, g5b, ikd, dtd, ctd, s2sil, sgy, kks, kkd, kky, s2g, dt2); gp03-c5c-gider-odemesi-karsiligini-yaz (xo, ky1, ky2, ky3, kym, xd)
+
+ÖZET [2.5.0]: 129 senaryo, 30417 denetim, 17 fark (BULGU 13), 7 bilinen sınır (BILINEN.json; başarısız sayılmaz), 638 yapım aşaması (YAPIM-ASAMASI.json; paketlere göre: Gider Ödemesi (GÖ) 245, K1–K5 birleşik tur 5, KİLİT TUR 4b-2: S-K3-1 12, KİLİT TUR 4b-2: S-KLDK-2 17, eşleme 6, Ç5-C 353; 638 denetim + 0 okuma hatası; geçti de başarısız da sayılmaz — yayın adayında liste BOŞ olmalı), 0 okuma hatası, 0 yakalanmayan mutasyon, 12 atlanan senaryo. Ham çıktı: /dev/shm/se2-tmp/mut1
+BİLİNEN SINIRLAR (7): b3y-taahhut-alacak-bakiye k1:k4:akis; b3y-taahhut-alacak-bakiye k1:k4:kisiler; b3y-taahhut-alacak-bakiye k1:k4:vade; b3y-taahhut-alacak-bakiye k1:rapor:2026/1012:borc; b3y-taahhut-alacak-bakiye k1:rapor:2026/1012:grup; b3y-taahhut-alacak-bakiye k1:rapor:2026/1013:borc; b3y-taahhut-alacak-bakiye k1:rapor:2026/1013:grup
+29762/29779 denetim geçti (7 bilinen sınır dahil) (638 yapım aşaması ayrı sayıldı — 638 denetim + 0 okuma hatası; geçti sayılmadı)

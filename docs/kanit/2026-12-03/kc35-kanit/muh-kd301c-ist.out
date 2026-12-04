@@ -1,0 +1,8 @@
+temel (bozulmamış model): 304 test, 0 kırmızı
+aralık 367:368: 1 / 412 mutant
+KD3-01c S-SUR-1: iade toplamı tahsilatı aşınca susma yok                       ÖLDÜ       (1/106 test kırmızı: test_SSUR1_supheliden_dusmus_tahsilatin_iadesi_ch_kalemini_asarsa_susar)
+# tests 1
+# pass 1
+# fail 0
+
+[kanit] kc35-muh-kd301c-ist: GEÇTİ · çıkış 0 · 1/1 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit a7970dc +1 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4

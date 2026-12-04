@@ -1,0 +1,32 @@
+{
+  "ad": "kc35-kahin-defter-program-U",
+  "komut": "npm run test:kahin-defter",
+  "commit": "d207d1d20a8caa945188e9dae7f03123787c09c0",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T16:12:32.874Z",
+  "sure_sn": 4.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "kahin-defter",
+    "toplam": 187,
+    "gecen": 187,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-kc35/kanit/2026-12-03/kc35-kahin-defter-program-U.log",
+  "klasor": "/dev/shm/sa-kc35",
+  "ham_cikti_sha256": "9e918e53d623a034b5cb86ecb0310705e3c44f15ef3da12a245708b3a1d2c378",
+  "ham_cikti_bayt": 2838
+}

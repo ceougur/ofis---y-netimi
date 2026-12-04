@@ -1,0 +1,210 @@
+...FEEEFFFFF.FF
+======================================================================
+ERROR: test_gp02_b15_gider_odemesi_duzelt_sil_kilit (__main__.ElleSenaryolar.test_gp02_b15_gider_odemesi_duzelt_sil_kilit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/dev/shm/kc35-tmp/eski-kir-muh-I/test_model.py", line 1849, in test
+    gercek = yol_al(r, yol, bek)
+  File "/dev/shm/kc35-tmp/eski-kir-muh-I/test_model.py", line 37, in yol_al
+    raise KeyError(f"{yol}: '{seg}' yok")
+KeyError: "mz0/satirlar/760/bakiye: '760' yok"
+
+======================================================================
+ERROR: test_gp03_b15_karsiligini_yaz (__main__.ElleSenaryolar.test_gp03_b15_karsiligini_yaz)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/dev/shm/kc35-tmp/eski-kir-muh-I/test_model.py", line 1847, in test
+    r = M.kos(x, M.Kurallar.etiketten(et))
+  File "/dev/shm/kc35-tmp/eski-kir-muh-I/model.py", line 4647, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/dev/shm/kc35-tmp/eski-kir-muh-I/model.py", line 2995, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/dev/shm/kc35-tmp/eski-kir-muh-I/model.py", line 3022, in uygula
+    return getattr(self, "_o_" + tur)(o, d)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Model' object has no attribute '_o_karsiligini_yaz'
+
+======================================================================
+ERROR: test_gp04_b15_devir_bilgi (__main__.ElleSenaryolar.test_gp04_b15_devir_bilgi)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/dev/shm/kc35-tmp/eski-kir-muh-I/test_model.py", line 1847, in test
+    r = M.kos(x, M.Kurallar.etiketten(et))
+  File "/dev/shm/kc35-tmp/eski-kir-muh-I/model.py", line 4647, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/dev/shm/kc35-tmp/eski-kir-muh-I/model.py", line 2995, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/dev/shm/kc35-tmp/eski-kir-muh-I/model.py", line 3022, in uygula
+    return getattr(self, "_o_" + tur)(o, d)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Model' object has no attribute '_o_karsiligini_yaz'
+
+======================================================================
+FAIL: test_gp01_b15_gider_odemesi_temel (__main__.ElleSenaryolar.test_gp01_b15_gider_odemesi_temel)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/dev/shm/kc35-tmp/eski-kir-muh-I/test_model.py", line 1850, in test
+    self.assertEqual(gercek, bek, f"{s['ad']} [{et}] {yol}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 950000 != 0 : gp01-b15-gider-odemesi-temel [A] mz/satirlar/336|D1/bakiye
+
+======================================================================
+FAIL: test_gp05_b15_gider_odemesi_komsular (__main__.ElleSenaryolar.test_gp05_b15_gider_odemesi_komsular)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/dev/shm/kc35-tmp/eski-kir-muh-I/test_model.py", line 1850, in test
+    self.assertEqual(gercek, bek, f"{s['ad']} [{et}] {yol}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'k'[86 chars]-01'}, {'k': 'odeme:O1', 'tur': 'odeme', 'kala[52 chars]05'}] != [{'k'[86 chars]-01'}]
+
+First list contains 1 additional elements.
+First extra element 1:
+{'k': 'odeme:O1', 'tur': 'odeme', 'kalan': 500000, 'vade': '2026-11-05', 'tarih': '2026-11-05'}
+
+  [{'k': 'odeme:O0',
+    'kalan': 100000,
+    'tarih': '2026-11-01',
+    'tur': 'odeme',
+-   'vade': '2026-11-01'},
+?                        ^
+
++   'vade': '2026-11-01'}]
+?                        ^
+
+-  {'k': 'odeme:O1',
+-   'kalan': 500000,
+-   'tarih': '2026-11-05',
+-   'tur': 'odeme',
+-   'vade': '2026-11-05'}] : gp05-b15-gider-odemesi-komsular [A] ak1
+
+======================================================================
+FAIL: test_s157_b15_kldk1_kilidi_ac_duzelttigi_gun (__main__.ElleSenaryolar.test_s157_b15_kldk1_kilidi_ac_duzelttigi_gun)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/dev/shm/kc35-tmp/eski-kir-muh-I/test_model.py", line 1850, in test
+    self.assertEqual(gercek, bek, f"{s['ad']} [{et}] {yol}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['KIL[43 chars]FISI', 'KILIDI_AC_DUZELTME_FISI', 'KILIDI_AC_D[72 chars]YOK'] != ['KIL[43 chars]FISI']
+
+First list contains 5 additional elements.
+First extra element 2:
+'KILIDI_AC_DUZELTME_FISI'
+
++ ['KILIDI_AC_DUZELTME_FISI', 'KILIDI_AC_DUZELTME_FISI']
+- ['KILIDI_AC_DUZELTME_FISI',
+-  'KILIDI_AC_DUZELTME_FISI',
+-  'KILIDI_AC_DUZELTME_FISI',
+-  'KILIDI_AC_DUZELTME_FISI',
+-  'KILITLI_DONEM',
+-  'KILIDI_AC_DUZELTME_FISI',
+-  'KURAL_FARKI_YOK'] : s157-b15-kldk1-kilidi-ac-duzelttigi-gun [A] redler
+
+======================================================================
+FAIL: test_s158_b15_kldk2_kilitten_sonra_bagli_iade (__main__.ElleSenaryolar.test_s158_b15_kldk2_kilitten_sonra_bagli_iade)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/dev/shm/kc35-tmp/eski-kir-muh-I/test_model.py", line 1850, in test
+    self.assertEqual(gercek, bek, f"{s['ad']} [{et}] {yol}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 30000 != 0 : s158-b15-kldk2-kilitten-sonra-bagli-iade [A] g/gecikmis
+
+======================================================================
+FAIL: test_s162_b15_kldk2_kilit_sonra_kalkar (__main__.ElleSenaryolar.test_s162_b15_kldk2_kilit_sonra_kalkar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/dev/shm/kc35-tmp/eski-kir-muh-I/test_model.py", line 1850, in test
+    self.assertEqual(gercek, bek, f"{s['ad']} [{et}] {yol}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 30000 != 0 : s162-b15-kldk2-kilit-sonra-kalkar [A] g1/gecikmis
+
+======================================================================
+FAIL: test_s159_b15_sk31_mahsup_kilitten_sonra (__main__.ElleSenaryolar.test_s159_b15_sk31_mahsup_kilitten_sonra)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/dev/shm/kc35-tmp/eski-kir-muh-I/test_model.py", line 1850, in test
+    self.assertEqual(gercek, bek, f"{s['ad']} [{et}] {yol}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'fatura': 'MHF3', 'kalan': 1000000, 'vad[36 chars]05'}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'fatura': 'MHF3', 'kalan': 1000000, 'vade': '2027-01-05', 'tarih': '2027-01-05'}
+
++ []
+- [{'fatura': 'MHF3',
+-   'kalan': 1000000,
+-   'tarih': '2027-01-05',
+-   'vade': '2027-01-05'}] : s159-b15-sk31-mahsup-kilitten-sonra [A] af
+
+======================================================================
+FAIL: test_s161_b15_pos_iade_asimi (__main__.ElleSenaryolar.test_s161_b15_pos_iade_asimi)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/dev/shm/kc35-tmp/eski-kir-muh-I/test_model.py", line 1847, in test
+    r = M.kos(x, M.Kurallar.etiketten(et))
+  File "/dev/shm/kc35-tmp/eski-kir-muh-I/model.py", line 4647, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/dev/shm/kc35-tmp/eski-kir-muh-I/model.py", line 2995, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/dev/shm/kc35-tmp/eski-kir-muh-I/model.py", line 3013, in uygula
+    return self.rapor(o)
+           ~~~~~~~~~~^^^
+  File "/dev/shm/kc35-tmp/eski-kir-muh-I/model.py", line 3658, in rapor
+    x = d.gecikmis(o["cari"], o["tarih"])
+  File "/dev/shm/kc35-tmp/eski-kir-muh-I/model.py", line 2799, in gecikmis
+    q = self.kuyruk(c, t)
+  File "/dev/shm/kc35-tmp/eski-kir-muh-I/model.py", line 2754, in kuyruk
+    olaylar, susulan = self._kuyruk_olaylari(c, t)
+                       ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/dev/shm/kc35-tmp/eski-kir-muh-I/model.py", line 2547, in _kuyruk_olaylari
+    raise AssertionError(f"senaryo hatası: S-SUR-1 — POS iadeleri ({azalt[(mm.id, ii)]}) tahsilatın {pk} CH kalemini ({ss['a']}) aşıyor; kâhin susar "
+                         "(README KD3-1 (b))")
+AssertionError: senaryo hatası: S-SUR-1 — POS iadeleri (19000) tahsilatın P1 CH kalemini (18900) aşıyor; kâhin susar (README KD3-1 (b))
+
+======================================================================
+FAIL: test_SSUR1_iade_tahsilati_asarsa_susar_ve_coklu_iade_toplanir (__main__.BakimKD3.test_SSUR1_iade_tahsilati_asarsa_susar_ve_coklu_iade_toplanir)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/dev/shm/kc35-tmp/eski-kir-muh-I/test_model.py", line 1708, in test_SSUR1_iade_tahsilati_asarsa_susar_ve_coklu_iade_toplanir
+    _, r = self.model(self.POS + [o("pos_iade", "2026-12-29", tahsilat="P1", cari="C1", tutar=30000), o("pos_iade", "2026-12-30", tahsilat="P1", cari="C1", tutar=30000),
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                  E.R("ak", "acik_kalemler", cari="C1", tarih="2026-12-31")])
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/kc35-tmp/eski-kir-muh-I/test_model.py", line 1687, in model
+    r = m.kos()
+  File "/dev/shm/kc35-tmp/eski-kir-muh-I/model.py", line 2995, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/dev/shm/kc35-tmp/eski-kir-muh-I/model.py", line 3013, in uygula
+    return self.rapor(o)
+           ~~~~~~~~~~^^^
+  File "/dev/shm/kc35-tmp/eski-kir-muh-I/model.py", line 3665, in rapor
+    "tarih": a["tarih"]} for a in d.acik_kalemler(o["cari"], o["tarih"])]
+                                  ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/kc35-tmp/eski-kir-muh-I/model.py", line 2770, in acik_kalemler
+    return self.kuyruk(c, t).acik_ogeler()
+           ~~~~~~~~~~~^^^^^^
+  File "/dev/shm/kc35-tmp/eski-kir-muh-I/model.py", line 2754, in kuyruk
+    olaylar, susulan = self._kuyruk_olaylari(c, t)
+                       ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/dev/shm/kc35-tmp/eski-kir-muh-I/model.py", line 2547, in _kuyruk_olaylari
+    raise AssertionError(f"senaryo hatası: S-SUR-1 — POS iadeleri ({azalt[(mm.id, ii)]}) tahsilatın {pk} CH kalemini ({ss['a']}) aşıyor; kâhin susar "
+                         "(README KD3-1 (b))")
+AssertionError: senaryo hatası: S-SUR-1 — POS iadeleri (60000) tahsilatın P1 CH kalemini (50000) aşıyor; kâhin susar (README KD3-1 (b))
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.034s
+
+FAILED (failures=8, errors=3)
+# tests 15
+# pass 4
+# fail 11
+# skipped 0
+
+[kanit] kc35-eski-kirmizi-muh-I: BAŞARISIZ (çıkış 1; 11 başarısız, 0 iptal) · çıkış 1 · 4/15 geçti, 11 başarısız, 0 iptal, 0 atlanan · commit bea8475 · linux 6.18.44-fc-v1157 x64 · Node v22.23.4

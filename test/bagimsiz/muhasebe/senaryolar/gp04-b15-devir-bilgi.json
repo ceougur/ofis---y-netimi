@@ -1,0 +1,139 @@
+{
+ "aciklama": "Bakım 15 İ15-2 (Gider Ödemesi — YAPIM AŞAMASI): S-PG-9 = B — devir bilgi satırı (durmaz); devirden sonra arşiv yılı kalemine Karşılığını Yaz yok.",
+ "ad": "gp04-b15-devir-bilgi",
+ "bankalar": {
+  "B1": {
+   "ad": "Ziraat Vadesiz"
+  },
+  "B2": {
+   "ad": "İş Bankası Ticari"
+  }
+ },
+ "cariler": {
+  "C1": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C2": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C3": {
+   "ad": "Kaya Market",
+   "tur": "musteri"
+  },
+  "D1": {
+   "ad": "Ali Veli",
+   "tur": "diger"
+  },
+  "T1": {
+   "ad": "Demir Ltd",
+   "tur": "tedarikci"
+  },
+  "T2": {
+   "ad": "Ofis Kira",
+   "tur": "tedarikci"
+  }
+ },
+ "dallar": [],
+ "defter_turu": "bilanco",
+ "dil": "muhasebe-kahin/1",
+ "elle": {
+  "A": {
+   "devir/bilgi": [
+    {
+     "cari": "D1",
+     "kalan": 900000,
+     "kod": "KARSILIGI_GIRILMEMIS_AVANS",
+     "odeme": "O1"
+    }
+   ],
+   "devir/yeni_acilis/336|D1": 900000,
+   "ky": {
+    "yazilamayan": [
+     {
+      "kod": "DEVIR_ONCESI",
+      "odeme": "O1"
+     }
+    ],
+    "yazilan": []
+   },
+   "redler": []
+  }
+ },
+ "kapsam": [
+  "S-PG-9",
+  "G10",
+  "M5",
+  "M2 (devir)"
+ ],
+ "kartlar": {
+  "KK1": {
+   "ad": "Şirket Kartı"
+  }
+ },
+ "krediler": {
+  "KR1": {
+   "ad": "Ticari Kredi",
+   "banka": "B1"
+  }
+ },
+ "olaylar": [
+  {
+   "banka": "B1",
+   "cari": "D1",
+   "id": "O1",
+   "tarih": "2026-10-16",
+   "tur": "odeme",
+   "tutar": 900000,
+   "yol": "havale"
+  },
+  {
+   "banka": "B1",
+   "cari": "T2",
+   "gider_adi": "Kira",
+   "gider_odemesi": true,
+   "id": "O2",
+   "tarih": "2026-10-16",
+   "tur": "odeme",
+   "tutar": 900000,
+   "yol": "havale"
+  },
+  {
+   "K": "2026-12-31",
+   "ad": "devir",
+   "tur": "devir"
+  },
+  {
+   "ad": "ky",
+   "odemeler": [
+    "O1"
+   ],
+   "tur": "karsiligini_yaz"
+  }
+ ],
+ "poslar": {
+  "POS1": {
+   "ad": "Ziraat POS",
+   "banka": "B1"
+  }
+ },
+ "urunler": {
+  "U1": {
+   "ad": "Kalem",
+   "alis_fiyati": 1000,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U2": {
+   "ad": "Defter",
+   "alis_fiyati": 2500,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U3": {
+   "ad": "Silgi",
+   "birim": "Adet"
+  }
+ }
+}

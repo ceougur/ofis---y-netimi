@@ -37,6 +37,9 @@ BOZMALAR = [
     ("olayatla_kilit", ["s139b-kd2-kilit-tamamen-acilir", "s148a-kd3-kilidi-ac-etkin-fis-kilit-K-oncesi"]),
     ("olayatla_kapanis", ["s143b-kd2-hesapsiz-pos-devir-kapanisli"]),
     ("kayitgunu", ["s140-kd2-excel-kayit-tarihi-devir"]),
+    # SÜRÜCÜ BAKIMI 8 (2.5.2 SE2 — görev metni İş 7): POS_IADE_ASIMI kod eşlemesi bozulur · Gider Ödemesi olayı sessizce atlanır.
+    ("poskod", ["s161-b15-pos-iade-asimi", "gp05-b15-gider-odemesi-komsular"]),
+    ("olayatla_go", ["gp01-b15-gider-odemesi-temel", "gp02-b15-gider-odemesi-duzelt-sil-kilit"]),
 ]
 
 

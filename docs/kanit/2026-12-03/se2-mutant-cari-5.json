@@ -1,0 +1,148 @@
+{
+  "ad": "se2-mutant-cari-5",
+  "komut": "node --disable-warning=ExperimentalWarning test/bagimsiz/cari/kos.mjs --mutasyonsuz --cikti /dev/shm/se2-tmp/mut5",
+  "commit": "824bb2d521111f8dc01a4f25648219058c6ae64d",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T18:11:19.393Z",
+  "sure_sn": 195.1,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 29783,
+    "gecen": 29760,
+    "basarisiz": 23,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 23 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "[BULGU KULLANICI] adim:b12e:neden: program \"kod:Fatura düzenlenemez: bu caride 17.09.2026 tarihli 3.000,00 TL Değersiz Alacak satırı var; düzenlemeden sonra cari 1.026,45 TL alacaklı (eksi bakiye) olurdu. Değersiz Alacak yazımı cariyi alacaklıya düşüremez — bu düzenlemeyle o kayda en çok 1.973,55 TL",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] adim:b14i1:neden: program \"kod:Fatura iptal edilemez: bu caride 17.09.2026 tarihli 1.000,00 TL Değersiz Alacak satırı var (carinin 2 Değersiz Alacak satırı, toplam 3.000,00 TL); iptalden sonra cari 2.476,45 TL alacaklı (eksi bakiye) olurdu. Değersiz Alacak yazımı cariyi alacaklıya ",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] adim:b14i2:neden: program \"kod:Fatura iptal edilemez: bu caride 17.09.2026 tarihli 2.000,00 TL Değersiz Alacak satırı var; iptalden sonra cari 1.476,45 TL alacaklı (eksi bakiye) olurdu. Değersiz Alacak yazımı cariyi alacaklıya düşüremez — bu fatura olmasaydı o kayda en çok 123,55 T",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] adim:b15i:neden: program \"kod:Fatura iptal edilemez: bu caride 17.09.2026 tarihli 3.000,00 TL Değersiz Alacak satırı var; iptalden sonra cari 2.476,45 TL alacaklı (eksi bakiye) olurdu. Değersiz Alacak yazımı cariyi alacaklıya düşüremez — bu fatura olmasaydı o kayda en çok 123,55 TL",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] adim:b1i:neden: program \"kod:Fatura iptal edilemez: bu caride 17.09.2026 tarihli 3.000,00 TL Değersiz Alacak satırı var; iptalden sonra cari 2.476,45 TL alacaklı (eksi bakiye) olurdu. Değersiz Alacak yazımı cariyi alacaklıya düşüremez — bu fatura olmasaydı o kayda en çok 123,55 TL ",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] adim:b2i:neden: program \"kod:İade faturası kaydedilemez: bu caride 17.09.2026 tarihli 3.000,00 TL Değersiz Alacak satırı var; iadeden sonra cari 2.476,45 TL alacaklı (eksi bakiye) olurdu. Değersiz Alacak yazımı cariyi alacaklıya düşüremez — bu iadeyle o kayda en çok 100,00 TL Değer",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] adim:b6i:neden: program \"kod:Fatura iptal edilemez: bu caride 17.09.2026 tarihli 523,56 TL Değersiz Alacak satırı var; iptalden sonra cari 0,01 TL alacaklı (eksi bakiye) olurdu. Değersiz Alacak yazımı cariyi alacaklıya düşüremez — bu fatura olmasaydı o kayda en çok 123,55 TL Değers",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] adim:b7i:neden: program \"kod:İade faturası kaydedilemez: bu caride 17.09.2026 tarihli 3.000,00 TL Değersiz Alacak satırı var; iadeden sonra cari 1.026,45 TL alacaklı (eksi bakiye) olurdu. Değersiz Alacak yazımı cariyi alacaklıya düşüremez — bu iadeyle o kayda en çok 1.550,00 TL Değ",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] adim:b8i:neden: program \"kod:Fatura iptal edilemez: bu caride 17.09.2026 tarihli 3.000,00 TL Değersiz Alacak satırı var; iptalden sonra cari 3.476,45 TL alacaklı (eksi bakiye) olurdu. Değersiz Alacak satırı olan caride iptal cariyi alacaklıya (eksi bakiyeye) götüremez; Değersiz Ala",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI DEĞİŞTİ KULLANICI] adim:mm:neden: program \"kod:Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.\" · kâhin \"S-KSEML-1\" (§46 Y34-4 S-KSEML-1 = A: Mahsup Et faturanın bağsız tahsilattan / ödemeden SONRA kalan açığını aşamaz (ret kümesi: tür + neden kodu) · değer değişti: liste prog",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] adim:e11i:neden: program \"kod:İade faturası kaydedilemez: bu caride 17.09.2026 tarihli 3.000,00 TL Değersiz Alacak satırı var; iadeden sonra cari 3.476,45 TL alacaklı (eksi bakiye) olurdu. Değersiz Alacak satırı olan caride iade cariyi alacaklıya (eksi bakiyeye) götüremez; Değersiz",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] adim:e1bi:neden: program \"kod:İade faturası kaydedilemez: bu caride 17.09.2026 tarihli 3.000,00 TL Değersiz Alacak satırı var; iadeden sonra cari 5.476,45 TL alacaklı (eksi bakiye) olurdu. Değersiz Alacak satırı olan caride iade cariyi alacaklıya (eksi bakiyeye) götüremez; Değersiz",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] adim:e1i:neden: program \"kod:Fatura iptal edilemez: bu caride 17.09.2026 tarihli 3.000,00 TL Değersiz Alacak satırı var; iptalden sonra cari 5.476,45 TL alacaklı (eksi bakiye) olurdu. Değersiz Alacak satırı olan caride iptal cariyi alacaklıya (eksi bakiyeye) götüremez; Değersiz Ala",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] adim:e2e:neden: program \"kod:Fatura düzenlenemez: bu caride 17.09.2026 tarihli 3.000,00 TL Değersiz Alacak satırı var; düzenlemeden sonra cari 2.376,45 TL alacaklı (eksi bakiye) olurdu. Değersiz Alacak yazımı cariyi alacaklıya düşüremez — bu düzenlemeyle o kayda Değersiz Alacak yaz",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] adim:e3s:neden: program \"kod:Borç hareketi silinemez: bu caride 17.09.2026 tarihli 3.000,00 TL Değersiz Alacak satırı var; silmeden sonra cari 2.976,45 TL alacaklı (eksi bakiye) olurdu. Değersiz Alacak yazımı cariyi alacaklıya düşüremez — bu silmeyle o kayda Değersiz Alacak yazılam",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] adim:e4e:neden: program \"kod:Borç hareketi düzeltilemez: bu caride 17.09.2026 tarihli 3.000,00 TL Değersiz Alacak satırı var; düzeltmeden sonra cari 2.876,45 TL alacaklı (eksi bakiye) olurdu. Değersiz Alacak yazımı cariyi alacaklıya düşüremez — bu düzeltmeyle o kayda en çok 123,55 ",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI] adim:e7s:neden: program \"kod:Taksit kartı silinemez: bu caride 17.09.2026 tarihli 3.000,00 TL Değersiz Alacak satırı var; silmeden sonra cari 3.000,00 TL alacaklı (eksi bakiye) olurdu. Değersiz Alacak yazımı cariyi alacaklıya düşüremez — bu silmeyle o kayda Değersiz Alacak yazılama",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI DEĞİŞTİ KULLANICI] adim:n1m:neden: program \"kod:Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.\" · kâhin \"S-KSEML-1\" (§46 Y34-4 S-KSEML-1 = A: Mahsup Et faturanın bağsız tahsilattan / ödemeden SONRA kalan açığını aşamaz (ret kümesi: tür + neden kodu) · değer değişti: liste pro",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI DEĞİŞTİ KULLANICI] adim:n3m:neden: program \"kod:Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.\" · kâhin \"S-KSEML-1\" (§46 Y34-4 S-KSEML-1 = A: Mahsup Et faturanın bağsız tahsilattan / ödemeden SONRA kalan açığını aşamaz (ret kümesi: tür + neden kodu) · değer değişti: liste pro",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI DEĞİŞTİ KULLANICI] adim:n4m1:neden: program \"kod:Mahsup tutarı faturanın açık tutarını (300,00 TL) aşamaz.\" · kâhin \"S-KSEML-1\" (§46 Y34-4 S-KSEML-1 = A: Mahsup Et faturanın bağsız tahsilattan / ödemeden SONRA kalan açığını aşamaz (ret kümesi: tür + neden kodu) · değer değişti: liste ",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI DEĞİŞTİ KULLANICI] adim:n5m1:neden: program \"kod:Mahsup tutarı karşı belgenin kalanını (200,00 TL) aşamaz.\" · kâhin \"S-KSEML-1\" (§46 Y34-4 S-KSEML-1 = A: Mahsup Et faturanın bağsız tahsilattan / ödemeden SONRA kalan açığını aşamaz (ret kümesi: tür + neden kodu) · değer değişti: liste ",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[YAPIM AŞAMASI DEĞİŞTİ KULLANICI] adim:n7m:neden: program \"kod:Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.\" · kâhin \"S-KSEML-1\" (§46 Y34-4 S-KSEML-1 = A: Mahsup Et faturanın bağsız tahsilattan / ödemeden SONRA kalan açığını aşamaz (ret kümesi: tür + neden kodu) · değer değişti: liste pro",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI · SINIF DIŞI] adim:i3:neden: program \"kod:İade toplamı satışı aşıyor: satış 189,00 TL, önceki iadeler 10,00 TL, bu iade 180,00 TL.\" · kâhin \"S-SUR-1\" (§47 Y35-10 (b) S-SUR-1 = B: POS iadelerinin toplamı (19000) tahsilatın tutarını (18900) aşıyor — ret)",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/se2/kanit/2026-12-03/se2-mutant-cari-5.log",
+  "klasor": "/dev/shm/se2-mut/w",
+  "ham_cikti_sha256": "2abfc9838b9cea11b13cad5b42e9855345d55d2307fe6b5b68b87b669fab9c89",
+  "ham_cikti_bayt": 42697
+}

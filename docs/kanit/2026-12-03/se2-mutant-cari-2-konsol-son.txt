@@ -1,0 +1,47 @@
+tuttu
+  2.5.0 kararıyla değişen beklenti: 78 denetim · farkların 0/0'i bu sınıfta
+gp01-c5c-gider-odemesi-temel: 50/82 tuttu · YAPIM AŞAMASI 32 (Gider Ödemesi (GÖ) 32)
+  2.5.0 kararıyla değişen beklenti: 37 denetim · farkların 0/0'i bu sınıfta
+  ⊘ program özelliği yok — Gider Ödemesi (GÖ): 7 adım programa gönderilmedi (eo odeme, po odeme, bo odeme, go odeme, mo odeme, to odeme, dm odeme) — sonraki farklar "Gider Ödemesi (GÖ)" paketinde
+gp02-c5c-gider-odemesi-duzelt-sil-kilit: 61/167 tuttu · YAPIM AŞAMASI 106 (Gider Ödemesi (GÖ) 106)
+  2.5.0 kararıyla değişen beklenti: 74 denetim · farkların 0/0'i bu sınıfta
+  ⊘ program özelliği yok — Gider Ödemesi (GÖ): 21 adım programa gönderilmedi (pd odeme, ss odeme, ik odeme, dt odeme, ct odeme, kk odeme, s2o odeme, pdd odeme_duzenle, ssil hareket_sil, g5a hareket_sil, g5b hareket_duzenle, ikd odeme_duzenle, dtd odeme_duzenle, ctd odeme_duzenle, s2sil hareket_sil, sgy hareket_geri_yukle, kks hareket_sil, kkd odeme_duzenle, kky odeme, s2g hareket_geri_yukle, dt2 odeme_duzenle) — sonraki farklar "Gider Ödemesi (GÖ)" paketinde
+gp03-c5c-gider-odemesi-karsiligini-yaz: 91/173 tuttu · YAPIM AŞAMASI 82 (Gider Ödemesi (GÖ) 82)
+  2.5.0 kararıyla değişen beklenti: 98 denetim · farkların 0/0'i bu sınıfta
+  ⊘ program özelliği yok — Gider Ödemesi (GÖ): 6 adım programa gönderilmedi (xo odeme, ky1 karsiligini_yaz, ky2 karsiligini_yaz, ky3 karsiligini_yaz, kym karsiligini_yaz, xd odeme_duzenle) — sonraki farklar "Gider Ödemesi (GÖ)" paketinde
+rastgele-ux18-1: 1341/1341 tuttu
+  2.5.0 kararıyla değişen beklenti: 584 denetim · farkların 0/0'i bu sınıfta
+rastgele-s1-1: 880/880 tuttu
+  2.5.0 kararıyla değişen beklenti: 399 denetim · farkların 0/0'i bu sınıfta
+rastgele-ux18-2: 1392/1392 tuttu
+  2.5.0 kararıyla değişen beklenti: 589 denetim · farkların 0/0'i bu sınıfta
+rastgele-s1-2: 996/996 tuttu
+  2.5.0 kararıyla değişen beklenti: 382 denetim · farkların 0/0'i bu sınıfta
+  liste mutasyonu 1 (senaryo adı yok sayılır): YAKALANDI
+  liste mutasyonu 2 (alt dizgi (joker) eşleşmesi): YAKALANDI
+  liste mutasyonu 3 (program değeri karşılaştırılmaz): YAKALANDI
+  liste mutasyonu 4 (kapanan kayıt denetlenmez): YAKALANDI
+  liste mutasyonu 5 (kâhin beklentisi karşılaştırılmaz): YAKALANDI
+  yapım aşaması listesi mutasyonu 1 (senaryo adı yok sayılır): YAKALANDI
+  yapım aşaması listesi mutasyonu 2 (alt dizgi (joker) eşleşmesi): YAKALANDI
+  yapım aşaması listesi mutasyonu 3 (program değeri karşılaştırılmaz): YAKALANDI
+  yapım aşaması listesi mutasyonu 4 (kapanan kayıt denetlenmez): YAKALANDI
+  yapım aşaması listesi mutasyonu 5 (kâhin beklentisi karşılaştırılmaz): YAKALANDI
+
+GEÇERSİZ DENETİM (2.4.5 kararıyla; --legacy'de koşar — KARARLAR.md §8 C0): 276 denetim, 23 senaryo — b2-ux18-karsiliksiz 12, b2-ux18-retler 6, b2-ux18-sira 10, b2-ux18-temel 18, b3b-k1-k4-donem-raporlar 18, b3c-k2-donem-ayni-no 6, b3d-c3-kisi-gruplama 2, b3e-vergi-sutunu 2, b3k-vergi-tek-kolon 10, b3n-borc-kolonu-kisi-ozniteligi 14, b3o-seyrek-kalan 14, b3q-takvim-kalemi 16, b3r-kalan-sifir-eksi 11, b3s-soz-tutari-kalemi 9, b3t-sozlesme-tutari 13, b3u-sozlesme-tarihi-soz-basliklari 13, b3v-taahhut-soz-miktari 16, b3w-yalniz-soz-tutari 22, b3x-yalin-soz-ve-tutar 19, b3y-taahhut-alacak-bakiye 15, b5-u1-nihai-tuketici 2, rastgele-ux18-1 14, rastgele-ux18-2 14
+
+ATLANAN (2.4.5 kararıyla geçersiz — --legacy ile koşar): 12 — b1-5a-bayat-ve-yeniden, b1-5a-tasima, b1-5b-borc, b1-5c-rapor, b3-u2-tablo-borcu, b3f-kayit-anahtari, b3g-tablo-bag-surekliligi, b3h-dosya-no-ve-devam, b3i-devam-ayni-icerik, b3j-ayni-ad-takas, b3m-dosya-no-degisimi, b3p-ayni-ad-telefon
+
+2.5.0 KARARIYLA DEĞİŞEN BEKLENTİ (KARARLAR.md §13; 2.4.9 kâhinine göre): 11876 denetim, 129 senaryo · programla farkların 0'i bu sınıfta, 2'i SINIF DIŞI
+
+program özelliği yok — Gider Ödemesi (GÖ) (se2-rapor.md §1): 34 adım, 3 senaryo — gp01-c5c-gider-odemesi-temel (eo, po, bo, go, mo, to, dm); gp02-c5c-gider-odemesi-duzelt-sil-kilit (pd, ss, ik, dt, ct, kk, s2o, pdd, ssil, g5a, g5b, ikd, dtd, ctd, s2sil, sgy, kks, kkd, kky, s2g, dt2); gp03-c5c-gider-odemesi-karsiligini-yaz (xo, ky1, ky2, ky3, kym, xd)
+
+ÖZET [2.5.0]: 129 senaryo, 30417 denetim, 2 fark (BULGU 2), 7 bilinen sınır (BILINEN.json; başarısız sayılmaz), 640 yapım aşaması (YAPIM-ASAMASI.json; paketlere göre: Cari kâhini 36 2, Gider Ödemesi (GÖ) 245, K1–K5 birleşik tur 5, KİLİT TUR 4b-2: S-K3-1 12, KİLİT TUR 4b-2: S-KLDK-2 17, eşleme 6, Ç5-C 353; 640 denetim + 0 okuma hatası; geçti de başarısız da sayılmaz — yayın adayında liste BOŞ olmalı), 0 okuma hatası, 0 yakalanmayan mutasyon, 12 atlanan senaryo. Ham çıktı: /dev/shm/se2-tmp/mut2
+BİLİNEN SINIRLAR (7): b3y-taahhut-alacak-bakiye k1:k4:akis; b3y-taahhut-alacak-bakiye k1:k4:kisiler; b3y-taahhut-alacak-bakiye k1:k4:vade; b3y-taahhut-alacak-bakiye k1:rapor:2026/1012:borc; b3y-taahhut-alacak-bakiye k1:rapor:2026/1012:grup; b3y-taahhut-alacak-bakiye k1:rapor:2026/1013:borc; b3y-taahhut-alacak-bakiye k1:rapor:2026/1013:grup
+29775/29777 denetim geçti (7 bilinen sınır dahil) (640 yapım aşaması ayrı sayıldı — 640 denetim + 0 okuma hatası; geçti sayılmadı)
+
+[kanit] başarısız testler (2):
+  ✖ [BULGU KULLANICI · SINIF DIŞI] adim:i3:durum: program "ok" · kâhin "ret" (§47 Y35-10 (b) S-SUR-1 = B: POS iadelerinin toplamı (19000) tahsilatın tutarını (18900) aşıyor — ret)
+  ✖ [BULGU KULLANICI · SINIF DIŞI] adim:i3:neden: program "yok" · kâhin "S-SUR-1" (§47 Y35-10 (b) S-SUR-1 = B: POS iadelerinin toplamı (19000) tahsilatın tutarını (18900) aşıyor — ret)
+
+[kanit] se2-mutant-cari-2: BAŞARISIZ (çıkış 1; 2 başarısız, 0 iptal) · çıkış 1 · 29775/29777 geçti, 2 başarısız, 0 iptal, 0 atlanan · commit 824bb2d +1 değişmiş dosya +1 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4

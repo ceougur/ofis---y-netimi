@@ -613,6 +613,9 @@ for r_ in OZ.get("kahin_redler") or []:
         kred[int(r_["olay"])] = {"kod": r_["kod"], "neden": r_.get("neden", ""), "nedenler": sorted(set(r_.get("nedenler") or [r_["kod"]]))}
 
 
+RED_KOD_ESLEME = {"POS_IADE_ASIMI": ["pos-refund-exceeds"]}   # SÜRÜCÜ BAKIMI 8: kâhin red kodu → programın 409 `code`'u (server/lib/bank/pos.mjs writeRefund)
+
+
 def devir_kodlari(x):
     return sorted({k2 for k in str(x.get("kod") or "").split(",") if k for k2 in DEVIR_KOD.get(k, [k])})
 
@@ -632,8 +635,11 @@ for i, o in enumerate(olaylar, start=1):
                            "sonuc": "AYNI" if ayni else ("KOD_FARKLI" if pr and kr else "PROGRAM_REDDETTI" if pr else "KAHIN_REDDETTI")})
         continue
     if pr or kr:
+        # SÜRÜCÜ BAKIMI 8 (2.5.2 SE2; kâhin bakımı 15 İ15-9): eşlenmiş red kodlarında (RED_KOD_ESLEME) ikisi de reddettiğinde programın KODU da kâhinin koduna eşlenmeli —
+        # aşan POS iadesi başka bir 409'la (kilit, satış yok …) "AYNI" sayılmasın; eşleşmezse KOD_FARKLI (sınıfsız → kırmızı).
+        kod_farkli = pr and kr and kred[i].get("kod") in RED_KOD_ESLEME and x.get("kod") not in RED_KOD_ESLEME[kred[i]["kod"]]
         redler.append({"no": i, "tur": o["tur"], "id": o.get("id", ""), "kahin": kred.get(i), "program": {"status": x.get("status"), "kod": x.get("kod"), "ileti": (x.get("ileti") or "")[:240]} if pr else None,
-                       "sonuc": "AYNI" if pr and kr else ("PROGRAM_REDDETTI" if pr else "KAHIN_REDDETTI"),
+                       "sonuc": ("KOD_FARKLI" if kod_farkli else "AYNI") if pr and kr else ("PROGRAM_REDDETTI" if pr else "KAHIN_REDDETTI"),
                        **({"sinif": "U", "kimlik": RED_DAL_KIMLIK, "aciklama": f"BUGÜN dalında ({BUGUN.etiket()}) de {'red' if i in bred else 'kabul'}: programla aynı"} if pr != kr and pr == (i in bred) else {})})
 
 # ------------------------------------------------------------------------------------------------ 5. raporlar (rapor anındaki kâhin durumu: anlık kopya)

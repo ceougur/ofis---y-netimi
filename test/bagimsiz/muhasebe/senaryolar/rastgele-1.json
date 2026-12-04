@@ -334,6 +334,17 @@
   },
   {
    "banka": "B1",
+   "cari": "D2",
+   "gider_adi": "Yakıt ve Ulaşım",
+   "gider_odemesi": true,
+   "id": "GO1",
+   "tarih": "2026-01-08",
+   "tur": "odeme",
+   "tutar": 1653900,
+   "yol": "havale"
+  },
+  {
+   "banka": "B1",
    "cari": "T1",
    "tarih": "2026-01-08",
    "tur": "odeme",
@@ -1391,6 +1402,17 @@
    "id": "F85",
    "tarih": "2026-02-24",
    "tur": "satis_faturasi"
+  },
+  {
+   "banka": "B1",
+   "cari": "T2",
+   "gider_adi": "Maaş ve Personel",
+   "gider_odemesi": true,
+   "id": "GO2",
+   "tarih": "2026-02-25",
+   "tur": "odeme",
+   "tutar": 102000,
+   "yol": "havale"
   },
   {
    "cari": "C2",
@@ -2714,6 +2736,17 @@
    "yol": "nakit"
   },
   {
+   "banka": "B1",
+   "cari": "D2",
+   "gider_adi": "Sigorta",
+   "gider_odemesi": true,
+   "id": "GO3",
+   "tarih": "2026-04-26",
+   "tur": "odeme",
+   "tutar": 802800,
+   "yol": "havale"
+  },
+  {
    "tarih": "2026-04-26",
    "tur": "kasa_giris",
    "tutar": 42800
@@ -3575,6 +3608,17 @@
    "yol": "havale"
   },
   {
+   "banka": "B1",
+   "cari": "T3",
+   "gider_adi": "Kira",
+   "gider_odemesi": true,
+   "id": "GO4",
+   "tarih": "2026-06-05",
+   "tur": "odeme",
+   "tutar": 622900,
+   "yol": "havale"
+  },
+  {
    "cari": "C3",
    "taksit_karti": "TK181",
    "tarih": "2026-06-05",
@@ -4039,6 +4083,17 @@
    "tur": "tahsilat",
    "tutar": 242200,
    "yol": "nakit"
+  },
+  {
+   "banka": "B1",
+   "cari": "T1",
+   "gider_adi": "Elektrik Su ve Doğalgaz",
+   "gider_odemesi": true,
+   "id": "GO5",
+   "tarih": "2026-06-30",
+   "tur": "odeme",
+   "tutar": 504700,
+   "yol": "havale"
   },
   {
    "K": 0,
@@ -4870,6 +4925,17 @@
   },
   {
    "banka": "B1",
+   "cari": "T2",
+   "gider_adi": "Nakliye ve Kargo",
+   "gider_odemesi": true,
+   "id": "GO6",
+   "tarih": "2026-08-11",
+   "tur": "odeme",
+   "tutar": 310400,
+   "yol": "havale"
+  },
+  {
+   "banka": "B1",
    "evrak": "E239",
    "tarih": "2026-08-12",
    "tur": "evrak_tahsile_ver"
@@ -5179,6 +5245,17 @@
    "yol": "senet"
   },
   {
+   "banka": "B1",
+   "cari": "T1",
+   "gider_adi": "Reklam ve Pazarlama",
+   "gider_odemesi": true,
+   "id": "GO7",
+   "tarih": "2026-08-26",
+   "tur": "odeme",
+   "tutar": 943000,
+   "yol": "havale"
+  },
+  {
    "K": 0,
    "M": 30940,
    "cari": "T2",
@@ -5246,6 +5323,17 @@
    ],
    "tarih": "2026-08-27",
    "tur": "alis_faturasi"
+  },
+  {
+   "banka": "B1",
+   "cari": "D2",
+   "gider_adi": "Yazılım ve Abonelik",
+   "gider_odemesi": true,
+   "id": "GO8",
+   "tarih": "2026-08-28",
+   "tur": "odeme",
+   "tutar": 497300,
+   "yol": "havale"
   },
   {
    "cari": "C4",
@@ -5316,6 +5404,17 @@
    "id": "F360",
    "tarih": "2026-09-02",
    "tur": "satis_faturasi"
+  },
+  {
+   "banka": "B1",
+   "cari": "T1",
+   "gider_adi": "Yemek ve İkram",
+   "gider_odemesi": true,
+   "id": "GO9",
+   "tarih": "2026-09-03",
+   "tur": "odeme",
+   "tutar": 930300,
+   "yol": "havale"
   },
   {
    "kart": "KK1",
@@ -6394,6 +6493,17 @@
    "yol": "havale"
   },
   {
+   "banka": "B1",
+   "cari": "T2",
+   "gider_adi": "Danışmanlık Muhasebe ve Hukuk",
+   "gider_odemesi": true,
+   "id": "GO10",
+   "tarih": "2026-11-02",
+   "tur": "odeme",
+   "tutar": 1112200,
+   "yol": "havale"
+  },
+  {
    "K": 15680,
    "M": 156800,
    "S": 31360,
@@ -6803,6 +6913,17 @@
    "id": "A462",
    "tarih": "2026-11-25",
    "tur": "alis_faturasi"
+  },
+  {
+   "banka": "B1",
+   "cari": "D2",
+   "gider_adi": "Yakıt ve Ulaşım",
+   "gider_odemesi": true,
+   "id": "GO11",
+   "tarih": "2026-11-26",
+   "tur": "odeme",
+   "tutar": 840300,
+   "yol": "havale"
   },
   {
    "aciklama": "İndirim",
@@ -8041,6 +8162,17 @@
    "tarih": "2027-01-27",
    "toplam": 109000,
    "tur": "taksit_karti"
+  },
+  {
+   "banka": "B1",
+   "cari": "D2",
+   "gider_adi": "Reklam ve Pazarlama",
+   "gider_odemesi": true,
+   "id": "GO12",
+   "tarih": "2027-01-28",
+   "tur": "odeme",
+   "tutar": 1481100,
+   "yol": "havale"
   },
   {
    "K": 14964,
