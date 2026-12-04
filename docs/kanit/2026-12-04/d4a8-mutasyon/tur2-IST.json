@@ -1,0 +1,147 @@
+[
+ {
+  "mutant": "K1 KDV durdurması kaldırıldı",
+  "tz": "Europe/Istanbul",
+  "cikis": 1,
+  "sayilar": {
+   "tests": "5",
+   "pass": "2",
+   "fail": "3",
+   "cancelled": "0"
+  },
+  "kirmizilar": [
+   "not ok 1 - mahsupsuz Aralık: ön izleme 'kdv-mahsup-yapilmamis' (cümle kararın (2)'si AYNEN, dört alan temiz); Ocak dönemli Aralık belgesi tutara girmez; kuru koşu ve takas 409 aynı nedenle",
+   "not ok 2 - birden çok ay birlikte (Ekim ve Kasım mahsupsuz, Aralık mahsupsuz) tek maddede ay sırasıyla; yalnız Ocak dönemli Aralık belgesi olan ay durdurmaz",
+   "not ok 4 - S4: Kasım mahsubundan SONRA Kasım alışı İptal Et (İndirilecek KDV'yi azaltan kayıt) → Aralık'ın İndirilecek KDV'si mahsup ekranındaki gibi 800,00 − 100,00 = 700,00",
+   "not ok 1 - D4a TUR 8 — İş 2: KDV mahsubu yapılmamış ay devri DURDURUR (S-D4A2-1 = A)"
+  ],
+  "sure_sn": 4.9,
+  "sonuc": "ÖLDÜ"
+ },
+ {
+  "mutant": "K2 Aralık tarihli Ocak dönemli belge Aralık'a sayılıyor (durdurur)",
+  "tz": "Europe/Istanbul",
+  "cikis": 1,
+  "sayilar": {
+   "tests": "5",
+   "pass": "2",
+   "fail": "3",
+   "cancelled": "0"
+  },
+  "kirmizilar": [
+   "not ok 1 - mahsupsuz Aralık: ön izleme 'kdv-mahsup-yapilmamis' (cümle kararın (2)'si AYNEN, dört alan temiz); Ocak dönemli Aralık belgesi tutara girmez; kuru koşu ve takas 409 aynı nedenle",
+   "not ok 2 - birden çok ay birlikte (Ekim ve Kasım mahsupsuz, Aralık mahsupsuz) tek maddede ay sırasıyla; yalnız Ocak dönemli Aralık belgesi olan ay durdurmaz",
+   "not ok 4 - S4: Kasım mahsubundan SONRA Kasım alışı İptal Et (İndirilecek KDV'yi azaltan kayıt) → Aralık'ın İndirilecek KDV'si mahsup ekranındaki gibi 800,00 − 100,00 = 700,00",
+   "not ok 1 - D4a TUR 8 — İş 2: KDV mahsubu yapılmamış ay devri DURDURUR (S-D4A2-1 = A)"
+  ],
+  "sure_sn": 5.5,
+  "sonuc": "ÖLDÜ"
+ },
+ {
+  "mutant": "K3 mahsubu yapılmış ay da durdurur",
+  "tz": "Europe/Istanbul",
+  "cikis": 1,
+  "sayilar": {
+   "tests": "5",
+   "pass": "2",
+   "fail": "3",
+   "cancelled": "0"
+  },
+  "kirmizilar": [
+   "not ok 1 - mahsupsuz Aralık: ön izleme 'kdv-mahsup-yapilmamis' (cümle kararın (2)'si AYNEN, dört alan temiz); Ocak dönemli Aralık belgesi tutara girmez; kuru koşu ve takas 409 aynı nedenle",
+   "not ok 4 - S4: Kasım mahsubundan SONRA Kasım alışı İptal Et (İndirilecek KDV'yi azaltan kayıt) → Aralık'ın İndirilecek KDV'si mahsup ekranındaki gibi 800,00 − 100,00 = 700,00",
+   "not ok 5 - Aralık mahsubundan sonra devir sürer (kuru koşu + takas 'done'); devirli = devirsiz KDV Özeti Ocak (önceki dönemden devreden 400,00, sonraki döneme devreden 320,00)",
+   "not ok 1 - D4a TUR 8 — İş 2: KDV mahsubu yapılmamış ay devri DURDURUR (S-D4A2-1 = A)"
+  ],
+  "sure_sn": 4.6,
+  "sonuc": "ÖLDÜ"
+ },
+ {
+  "mutant": "K4 dönemi K'den sonra olan ay da durdurur",
+  "tz": "Europe/Istanbul",
+  "cikis": 1,
+  "sayilar": {
+   "tests": "5",
+   "pass": "1",
+   "fail": "4",
+   "cancelled": "0"
+  },
+  "kirmizilar": [
+   "not ok 1 - mahsupsuz Aralık: ön izleme 'kdv-mahsup-yapilmamis' (cümle kararın (2)'si AYNEN, dört alan temiz); Ocak dönemli Aralık belgesi tutara girmez; kuru koşu ve takas 409 aynı nedenle",
+   "not ok 2 - birden çok ay birlikte (Ekim ve Kasım mahsupsuz, Aralık mahsupsuz) tek maddede ay sırasıyla; yalnız Ocak dönemli Aralık belgesi olan ay durdurmaz",
+   "not ok 4 - S4: Kasım mahsubundan SONRA Kasım alışı İptal Et (İndirilecek KDV'yi azaltan kayıt) → Aralık'ın İndirilecek KDV'si mahsup ekranındaki gibi 800,00 − 100,00 = 700,00",
+   "not ok 5 - Aralık mahsubundan sonra devir sürer (kuru koşu + takas 'done'); devirli = devirsiz KDV Özeti Ocak (önceki dönemden devreden 400,00, sonraki döneme devreden 320,00)",
+   "not ok 1 - D4a TUR 8 — İş 2: KDV mahsubu yapılmamış ay devri DURDURUR (S-D4A2-1 = A)"
+  ],
+  "sure_sn": 3.7,
+  "sonuc": "ÖLDÜ"
+ },
+ {
+  "mutant": "K5 kilitli ayın adımı yok",
+  "tz": "Europe/Istanbul",
+  "cikis": 1,
+  "sayilar": {
+   "tests": "5",
+   "pass": "4",
+   "fail": "1",
+   "cancelled": "0"
+  },
+  "kirmizilar": [
+   "not ok 3 - ay Dönem Kilidi içinde ya da sonraki ay mahsup edilmişse önce o engelin adımı (KDV Mahsup Fişi o durumda mahsubu reddeder); yılın belirtme eki",
+   "not ok 1 - D4a TUR 8 — İş 2: KDV mahsubu yapılmamış ay devri DURDURUR (S-D4A2-1 = A)"
+  ],
+  "sure_sn": 5.4,
+  "sonuc": "ÖLDÜ"
+ },
+ {
+  "mutant": "K6 S4 azaltan kayıt İndirilecek'ten düşülmüyor",
+  "tz": "Europe/Istanbul",
+  "cikis": 1,
+  "sayilar": {
+   "tests": "5",
+   "pass": "4",
+   "fail": "1",
+   "cancelled": "0"
+  },
+  "kirmizilar": [
+   "not ok 4 - S4: Kasım mahsubundan SONRA Kasım alışı İptal Et (İndirilecek KDV'yi azaltan kayıt) → Aralık'ın İndirilecek KDV'si mahsup ekranındaki gibi 800,00 − 100,00 = 700,00",
+   "not ok 1 - D4a TUR 8 — İş 2: KDV mahsubu yapılmamış ay devri DURDURUR (S-D4A2-1 = A)"
+  ],
+  "sure_sn": 5.5,
+  "sonuc": "ÖLDÜ"
+ },
+ {
+  "mutant": "K7 Aralık uyarısı durdurmayla birlikte yine çıkar",
+  "tz": "Europe/Istanbul",
+  "cikis": 1,
+  "sayilar": {
+   "tests": "5",
+   "pass": "4",
+   "fail": "1",
+   "cancelled": "0"
+  },
+  "kirmizilar": [
+   "not ok 1 - mahsupsuz Aralık: ön izleme 'kdv-mahsup-yapilmamis' (cümle kararın (2)'si AYNEN, dört alan temiz); Ocak dönemli Aralık belgesi tutara girmez; kuru koşu ve takas 409 aynı nedenle",
+   "not ok 1 - D4a TUR 8 — İş 2: KDV mahsubu yapılmamış ay devri DURDURUR (S-D4A2-1 = A)"
+  ],
+  "sure_sn": 5.5,
+  "sonuc": "ÖLDÜ"
+ },
+ {
+  "mutant": "M02 G-3 dönem boyutu yok sayılıyor (yazım)",
+  "tz": "Europe/Istanbul",
+  "cikis": 1,
+  "sayilar": {
+   "tests": "5",
+   "pass": "4",
+   "fail": "1",
+   "cancelled": "0"
+  },
+  "kirmizilar": [
+   "not ok 5 - Aralık mahsubundan sonra devir sürer (kuru koşu + takas 'done'); devirli = devirsiz KDV Özeti Ocak (önceki dönemden devreden 400,00, sonraki döneme devreden 320,00)",
+   "not ok 1 - D4a TUR 8 — İş 2: KDV mahsubu yapılmamış ay devri DURDURUR (S-D4A2-1 = A)"
+  ],
+  "sure_sn": 5.4,
+  "sonuc": "ÖLDÜ"
+ }
+]

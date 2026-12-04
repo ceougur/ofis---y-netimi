@@ -1,0 +1,45 @@
+# D4a TUR 8 — İş 6 mutasyon (ayrı kopya /dev/shm/d4a8-mut/kod; her mutant uygulanır → test(ler) → dosya geri yazılır).
+# Kullanım: python3 -I mutasyon8.py <TZ> <çıktı json> [mutant adı önekleri...]
+import json, os, subprocess, sys, time
+R = "/dev/shm/d4a8-mut/kod"
+S = "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad"
+KDV = ["test/devir-d4a8-kdv-mahsup.test.mjs"]
+M = [
+    ("K1 KDV durdurması kaldırıldı", "server/lib/devir/preflight.mjs", "if (unoffset.length) stop.push(kdvMahsupsuzIletisi(unoffset));", "if (false) stop.push(kdvMahsupsuzIletisi(unoffset));", KDV),
+    ("K2 Aralık tarihli Ocak dönemli belge Aralık'a sayılıyor (durdurur)", "server/lib/devir/plan-reader.mjs", 'const key = devirVat !== null ? period : line.account === "191" ? period : month;', "const key = devirVat !== null ? period : month;", KDV),
+    ("K3 mahsubu yapılmış ay da durdurur", "server/lib/devir/plan-reader.mjs", "offsetMonths.has(ay) ||", "false ||", KDV),
+    ("K4 dönemi K'den sonra olan ay da durdurur", "server/lib/devir/plan-reader.mjs", "if (end > K ||", 'if (end > "9999-12-31" ||', KDV),
+    ("K5 kilitli ayın adımı yok", "server/lib/devir/preflight.mjs", "  if (locked.length) {\n", "  if (false) {\n", KDV),
+    ("K6 S4 azaltan kayıt İndirilecek'ten düşülmüyor", "server/lib/devir/plan-reader.mjs", "indirilecekMinor: own.input + carried", "indirilecekMinor: own.input", KDV),
+    ("K7 Aralık uyarısı durdurmayla birlikte yine çıkar", "server/lib/devir/preflight.mjs", "if (offset && !offset.yapildi && !unoffset.some(row => row.ay === offset.ay)) {", "if (offset && !offset.yapildi) {", KDV),
+    ("M02 G-3 dönem boyutu yok sayılıyor (yazım)", "server/lib/devir/apply.mjs", 'String(row.donem || "")', '""', KDV),
+]
+tz, out = sys.argv[1], sys.argv[2]
+only = sys.argv[3:]
+env = dict(os.environ, TZ=tz, HUKUK_LICENSE_URL="http://127.0.0.1:9")
+res = []
+for name, rel, a, b, tests in M:
+    if only and not any(name.startswith(o) for o in only):
+        continue
+    p = os.path.join(R, rel)
+    orig = open(p, encoding="utf-8").read()
+    n = orig.count(a)
+    if n != 1:
+        res.append({"mutant": name, "tz": tz, "sonuc": f"UYGULANAMADI (eşleşme {n})"})
+        continue
+    open(p, "w", encoding="utf-8").write(orig.replace(a, b))
+    t0 = time.time()
+    try:
+        r = subprocess.run(["bash", f"{S}/yuk-kilit.sh", "timeout", "-k", "5", "900", "node", "--test", *tests], cwd=R, env=env, capture_output=True, text=True)
+        txt = r.stdout + r.stderr
+    finally:
+        open(p, "w", encoding="utf-8").write(orig)
+    say = {k: next((ln.split()[-1] for ln in txt.splitlines() if ln.startswith(f"# {k} ")), "?") for k in ("tests", "pass", "fail", "cancelled")}
+    fails = [ln.strip()[:220] for ln in txt.splitlines() if ln.lstrip().startswith("not ok")]
+    sonuc = "ÖLDÜ" if r.returncode != 0 and say["fail"] not in ("0", "?") else ("YAŞADI" if r.returncode == 0 else f"BELİRSİZ (çıkış {r.returncode})")
+    res.append({"mutant": name, "tz": tz, "cikis": r.returncode, "sayilar": say, "kirmizilar": fails, "sure_sn": round(time.time() - t0, 1), "sonuc": sonuc})
+    print(f"{name} [{tz}] → {sonuc} {say} {round(time.time() - t0)} sn", flush=True)
+    json.dump(res, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+json.dump(res, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+# Kopyanın temizliği: bütün mutant dosyaları özgün içerikte mi?
+print("kopya temiz" if subprocess.run(["git", "status", "-s", "--untracked-files=no"], cwd=R, capture_output=True, text=True).stdout.strip() == "" else "KOPYA KİRLİ")
