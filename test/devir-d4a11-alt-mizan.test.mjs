@@ -2,8 +2,9 @@
 // açılışı 01.01'de hareket; Devir sütunu iki mizanda da 0). Evrak sınıfları: portföyde çek (K'den sonra vadeli), Ocak'ta tahsil edilen çek, K'den önce iki bankaya tahsile verilmiş çek,
 // portföyde senet (121), carisiz çek. Devirli dosyayı programın KENDİ devri kurar (test/fixtures/devir-d4a-yeni-yil.mjs), iki devir seçeneğinde.
 // DERS 59 — hangi yanlış kod bu testi geçerdi? Devir olayını tanımayan alt mizan (taban) 2026'da 101.01 3.050 / 121.01 450 ve 2027'de Devir 3.050 gösterir (Hesap Mizanı 0 / boş);
-// devir açılışını tanıyıp bankaya verme gününü devrin gününe TAŞIMAYAN kod 2027'de 101.02'yi Devir sütununda 800 (101.01 −800) gösterir — alt toplam (Borç 3.050, Alacak 1.200) Hesap
-// Mizanı'ndan (Borç 3.850, Alacak 2.000) ayrışır. Ayırt EDEMEDİĞİ: devirli ↔ devirsiz Hesap Mizanı farkı (açılış devirlide hareket) — bu testin konusu değil (alt ↔ ana).
+// devir açılışını bankada tahsildeki evrak için yazmayan kod 2027'de 101.01 Borç 2.250 verir (Hesap Mizanı 3.050 — mutasyon B6C). Ayırt EDEMEDİĞİ: (1) verme kaydını devrin
+// gününe taşımayan alt mizan — bugünkü devir verme gününü kendisi taşıdığı için bu veride etkisiz (en alttaki ön koşul sınaması; mutasyon B6B EŞDEĞER); (2) devirli ↔ devirsiz
+// Hesap Mizanı farkı (açılış devirlide hareket) — bu testin konusu değil (alt ↔ ana).
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import { boot, integrityOk, must } from "./banka-210-ortak.mjs";
@@ -72,4 +73,14 @@ describe("D4a TUR 11 — Alt Hesap Mizanı ↔ Hesap Mizanı devirli dosyada (ev
       await integrityOk(devirli[option].api, `devirli ${option}`);
     });
   }
+  // DERS 59 — AYIRT EDEMEDİĞİ (İş 8 mutasyonunda B6B yaşadı): alt mizanın 'verme kaydını devrin gününe taşıma' kuralı (Ana Defter'in D4a TUR 2 kuralının eşi) bugünkü
+  // devrin dosyasında ETKİSİZ — devir K'de bankada tahsilde olan evrakın verme kaydını yeni yıl dosyasında devrin gününe kendisi yazar (devir/apply.mjs 6b, D4a TUR 5),
+  // ≤K günlü verme kaydı yeni yıl dosyasında kalmaz; elle ≤K'ye geri yazmayı Mutabakat kapısı reddediyor ("kayıt defterler arasında sapma oluşturacaktı (Tahsildeki Çek ve
+  // Senetler …)" — 04.12 denendi). Bu sınama o ÖN KOŞULU tutar: devir verme günlerini taşımayı bırakırsa burada kırılır (ve alt mizanın kuralı o zaman etkili olur).
+  it("ön koşul: devirli dosyada bankada tahsildeki evrakın verme kaydı devrin gününde (01.01.2027) — ≤K günlü verme kaydı yok", async () => {
+    for (const option of OPTIONS) {
+      const rows = devirli[option].store.all("SELECT given_date AS given FROM cheque_collections WHERE status = 'pending' ORDER BY given_date");
+      assert.deepEqual(rows.map(row => row.given), ["2027-01-01", "2027-01-01"], option);
+    }
+  });
 });
