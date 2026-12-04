@@ -3,10 +3,15 @@
 Sınama ağacı `/dev/shm/dy1-sin` (dal `dy1-sinama`): `844cd66eb` + `git merge --no-ff t252-d4a8-uc` (634d859e5) → ağaç `eb3c2c7cc7b5840c7b60556d0e92ac34601c7698` (görev metninin beklediğiyle AYNI). Birleşim commit'i f03e2e3fb (ürün kodu değişmez).
 Yedek dalı `claude/ajan-252-dy1`. Ham kanıt `docs/kanit/2026-12-04/dy1-d4a678/`.
 
-## SÜREN KOŞU (06:31 UTC; ana oturumun hız ölçümü — özel kilit — bitene kadar hepsi yuk-kilit'te bekliyor)
-- tam npm test p1 BİTTİ (1863 / 1863); p2 → p3 → p4 sırayla (`seritB.sh`; kayıt `dy1-tam-p<n>`), sonra kaynak tarayıcılar (`dy1-kaynak-tarayici-<TZ>`) ve `sema-kapisi-bs7` e2e (`dy1-sema-kapisi-bs7-<TZ>`).
-- kâhin cari UTC BİTTİ; kâhin cari İstanbul → sürücü UTC → sürücü İstanbul (`kahin-zincir.sh`; `dy1-kahin-cari-Istanbul`, `dy1-surucu-<TZ>`), sonra komşular İstanbul iki parça (`seritA.sh`; `dy1-komsu-Istanbul-p00/p01`).
-- mutasyon TUR 8 İstanbul (`dy1-mut8-Istanbul`).
+## SONUÇ (önce bunu okuyun)
+D4a TUR 6 + 7 + 8 raporlarının 32 doğrulanabilir iddiası kendi kopyalarımda yeniden koşuldu: **31 AYNI, 1 FARKLI** — FARKLI olan yalnız TUR 8 §16'daki bir RAPOR METNİ etiketi
+("red farkı 10 → 14 TZ başına" — sayı doğru ama iki TZ'nin TOPLAMI; TZ başına 5 → 7; DÜŞÜK, belge). **YÜKSEK / ORTA bulgu YOK**; para / defter sayısı, göç ya da veri kaybı farkı YOK.
+Eski kod kırmızıları (16 test, iki TZ) raporların söylediği NEDENLERLE kırmızı; tam `npm test` TAM ağaçta 7.103 / 7.103 (0 başarısız / iptal / atlanan; TUR 8 §14b'nin 43 + 14'ü seyrek kopyadandı — doğrulandı);
+kâhin cari 29.333 / 29.333 ve defter 187 / 187 iki TZ; muhasebe sürücüsü iki TZ'de tabanla 169 / 171 bayt bayt aynı (değişen yalnız s04, s130 — KDV mahsubu ön denetimiyle duruyor), TUR 8'in kendi koşusuyla 171 / 171;
+mutasyon 25 / 27 (M06, M24 raporda EŞDEĞER), 19 / 19, 8 / 8 iki TZ; 354 komşu dosya iki TZ yeşil (raporlardan 208 FAZLA); kaynak tarayıcılar 71 / 71 ve şema kapısı e2e 12 / 12 iki TZ; devirsiz eşdeğerlik 31 / 31 iki TZ.
+
+## SÜREN KOŞU
+YOK (10:12 UTC — bütün koşular bitti; eski / mutasyon kopyaları ve /dev/shm/dy1-tmp silindi; sınama ağacı /dev/shm/dy1-sin KALDI).
 
 ## İŞ 1 — ESKİ KOD KIRMIZILARI (her turun KENDİ tabanı; seyrek ayrı kopya; yeni testler `t252-d4a8-uc`'den — içerikleri tur uçlarıyla bayt bayt aynı, `git diff --stat` boş)
 
@@ -147,3 +152,33 @@ Stok Durumu / Hareketleri / Özet, Cari Bazında / Taksit Tahsilatları, Cari Li
 
 İŞ 8 SONUCU: devirsiz 100 bin veride 31 / 31 okuma yolu iki TZ'de eski (844cd66eb) = yeni (sınama ağacı) — üç turun ürün kodu devirsiz dosyanın hiçbir okunan sayısını değiştirmiyor (TUR 6 §9, TUR 7 §10, TUR 8 §15 iddialarıyla AYNI).
 Devirli eşdeğerlik (TUR 8 §6b: mahsuptan sonra devir + yeni yıl Mutabakatı 92 / 92) bu işte YAPILMADI (ölçüm düzeneği; ana oturumda).
+
+## DENENMEYEN
+- Yeni testlerin sınama ağacında AYRI iki TZ yeniden koşusu (görev metni: ana oturumun işi) — yeni testler UTC'de tam testte, İstanbul'da komşu koşusunda (354 dosya; yeni 14 test dosyasının hepsi listede) YEŞİL.
+- HIZ ölçümü, ekran yürüyüşü, devirli 100 bin eşdeğerlik / sınıf tablosu (TUR 8 §6b) — ölçüm düzeneği ana oturumda.
+- `test/kilit-mutasyon-251.mjs` (TUR 7 §16a / §21: npm test kümesinde değil, elle koşulan betik) — koşulmadı (TUR 7'de de DOĞRULANMADI).
+- Eski kod kırmızısı, raporların "—" yazdığı BİLEREK değişen beklentiler için (TUR 7: `devir-d4b1-uygula`, `kilit2-ileti-adimlari-251`, `devir-d3-ileti`; TUR 8: `devir-d3-ileti`, `devir-d3-olgu`, `devir-d3-ileti-tum`) — raporlarda kırmızı iddiası yok.
+
+## DOĞRULANMADI
+- M06 ve M24'ün EŞDEĞER gerekçesi (TUR 6 §10) — mutantların yaşaması iki TZ'de yeniden görüldü; "gözlenemez" gerekçesi ayrıca üretilmedi.
+- Koşu sırasında 1 dk yük zaman zaman 4'ün üstündeydi (07:01'de ve 07:52–08:17 arası 5–10; ölçüm kilidi bırakılınca bekleyen kuyrukların — benim ve başka ajanların — birlikte başlaması). Bu koşular SAYI / BAYT doğrulamasıdır,
+  ölçüm değildir; sonuçları etkilemez ama "yük > 4'te yeni yük başlatma" kuralına bu anlarda tam uyulamadı (koşular kilitte zaten sıradaydı).
+
+## BİLİNEN SINIRLAR / NOTLAR
+- `kanit.mjs kos` kayıtlarının `commit` alanı sınama ağacının o anki ucudur; aradaki commit'lerim yalnız `docs/` (`git diff --stat f03e2e3fb HEAD -- server client test package.json` BOŞ).
+- Mutasyon ve eşdeğerlik betiklerinin kanıt kaydı hükmü "BELİRSİZ (özet satırı tanınmadı)" — çıktı TAP değil; sonuç betik JSON'unda (çıkış kodu 0).
+- e7 kancalı koşu: TUR 7'nin eski kopyaya koyduğu YALNIZ `boz:"bag"` test kancası hunk'ı (`betik/d4a7-kanca-yalniz.patch.txt`); kabul süzgeci hunk'ı (ürün düzeltmesi) eski kopyaya girmedi. Kancasız ve kancalı sonuç aynı (1 / 9).
+- e6: TUR 6 §24'e uygun olarak yeni testlerle birlikte değişmiş yardımcı `test/fixtures/devir-d4a-yeni-yil.mjs` de eski kopyaya kondu (yeni testler onu içe aktarıyor).
+
+## KOPYALAR
+Kurulan: `/dev/shm/dy1-sin` (TAM sınama ağacı, dal `dy1-sinama` — KALDI), `/dev/shm/dy1-e6`, `/dev/shm/dy1-e7`, `/dev/shm/dy1-e8`, `/dev/shm/dy1-m6`, `/dev/shm/dy1-m7`, `/dev/shm/dy1-m8`, `/dev/shm/dy1-cal` (844cd66eb seyrek),
+`/dev/shm/dy1-veri/k` (veri kopyası), `/dev/shm/dy1-tmp`. Silinen (TAM yolla; `git worktree remove --force` + `git worktree prune`): `/dev/shm/dy1-e6`, `/dev/shm/dy1-e7`, `/dev/shm/dy1-e8`, `/dev/shm/dy1-m6`,
+`/dev/shm/dy1-m7`, `/dev/shm/dy1-m8`, `/dev/shm/dy1-cal`, `/dev/shm/dy1-tmp` (`rm -rf`), `/dev/shm/dy1-veri` (betiğin kendisi: `rm -rf /dev/shm/dy1-veri/k` + `rmdir`). Ham çıktılar not defterinde
+`/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/dy1/` (kanit kayıtları `dy1/kanit/2026-12-04/`, konsol `dy1/cikti/`, sürücü çıktıları `dy1/surucu-<TZ>/`).
+
+## ANA OTURUMUN YENİDEN KOŞMASI İÇİN EN KISA PARÇALAR
+1. (5 sn) Eski kod kırmızısı TUR 8: `git -C /home/user/ofis---y-netimi worktree add --detach <yeni yol> t252-d4a8-taban`, `git show t252-d4a8-uc:test/devir-d4a8-kdv-mahsup.test.mjs > <yeni yol>/test/devir-d4a8-kdv-mahsup.test.mjs`,
+   node_modules bağlantısı, `TZ=UTC HUKUK_LICENSE_URL=http://127.0.0.1:9 node --test --test-concurrency=1 test/devir-d4a8-kdv-mahsup.test.mjs` → beklenen 1 / 5 (`0 !== 1` × 3, `kdvMahsupsuzIletisi yok (taban)`); kaydım `eski/dy1-e8-yeni-UTC.json`.
+2. (8 sn) Kaynak tarayıcılar: `cd /dev/shm/dy1-sin && TZ=Europe/Istanbul HUKUK_LICENSE_URL=http://127.0.0.1:9 node --test --test-concurrency=1 test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/yazim-duzeni.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs` → 71 / 71 (`kaynak/dy1-kaynak-tarayici-Istanbul.json`).
+3. (~7 sn) `cd /dev/shm/dy1-sin && TZ=UTC npm run test:kahin-defter` → 187 / 187.
+4. (TAM test parçası; en kısa p4 ~17 dk) `bash docs/kanit/2026-12-04/dy1-d4a678/betik/betik-tam-dy1.sh.txt /dev/shm/dy1-sin yeniden 4` (liste not defterinde `dy1/tam-liste.txt`; depoda `tam/tam-liste.txt`) → 1.643 / 1.643 (`tam/dy1-tam-p4.json`).
