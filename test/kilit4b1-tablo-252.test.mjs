@@ -300,3 +300,80 @@ describe("KİLİT TUR 4b-1 — tek tablo: kilit yerleri × fiş kümeleri × hed
     }
   }
 });
+
+// 2.5.2 KİLİT TUR 4b-2 — S-SONDA-K1 = A HÜCRELERİ (KULLANICI 04.12.2026 ~10:43 UTC; BM-SONDA-K1, BM-K4B2-0 (2)): 2.5.1'de etkin Kural Farkı Düzeltme Fişi (Fiş 2026-000001, 01.01.2026,
+// 22.300,00 TL) varken kilit KALDIRILMIŞ veri (2.5.1'in gerçek koduyla — 2.5.1 buna izin veriyordu). 2.5.2'de kilitsiz, 30.09.2025, 30.12.2025, 31.12.2025 kilitlerinde fişin TAMAMI fazla:
+// Kural Farkı Düzeltme yeni fiş ÖNERMEZ, fazla fişi adıyla söyleyip Ters Kaydet'e yönlendirir; Mutabakat Testi aynı yolu söyler; Ters Kaydet'ten sonra fark kapanır, Mutabakat temiz.
+// KISMI fazla hücresi (ders 59 — ayırt edici ikinci veri): 2.5.1'de fiş yazılıp kilit 31.10.2025'e GERİ alınmış (fark var, fiş farkı aşıyor): bugünkü fark fişi önerisi SÜRER.
+// Hangi yanlış kod bu hücreleri geçerdi (ders 59): (a) taban — 31.12.2025'te 22.300,00 TL'lik ikinci ters fişi öneriyor (lines dolu) → kırmızı; (b) ölçüyü 'fiş var' diye alıp kısmi
+// fazlada da öneriyi gizleyen kod → kısmi hücre kırmızı; (c) ekranı değiştirip Mutabakat ipucunu "ön izlemedeki fişi kaydedin"de bırakan kod → 'aynı yol' denetimi kırmızı;
+// (d) kilitsizde fazla fişi adıyla söylemeyen kod → kilitsiz hücrenin ad denetimi kırmızı.
+const RULE_DIFF = "ledger:rule-diff";
+const KILITLER_SONDA = [["kilitsiz", ""], ["kilit 30.09.2025", "2025-09-30"], ["kilit 30.12.2025", "2025-12-30"], ["kilit 31.12.2025", "2025-12-31"]];
+const mutabakat = async api => ((await api.get("/api/workspace/ledger/integrity")).data?.checks || []).find(check => check.code === RULE_DIFF) || null;
+
+describe("KİLİT TUR 4b-2 — S-SONDA-K1: fişin TAMAMI fazlayken ikinci fiş önerilmez (2.5.1'de kilidi kaldırılmış veri)", { skip }, () => {
+  let durum = null;
+  before(async () => {
+    durum = await kur251({ fisSayisi: 1, kilit: "" });
+    assert.deepEqual(durum.fisler.map(row => [row.no, row.date, row.totalMinor]), [["Fiş 2026-000001", "2026-01-01", 2_230_000]], "2.5.1 fişi");
+  }, { timeout: 120_000 });
+  after(() => durum?.cleanup());
+
+  for (const [yer, L] of KILITLER_SONDA) {
+    it(`${yer}: ekran ile Mutabakat aynı yol (Ters Kaydet), yeni fiş yok; Ters Kaydet'ten sonra temiz`, { timeout: 300_000 }, async () => {
+      const t = await ac(durum);
+      try {
+        assert.equal(t.lockOf(), "", "2.5.1'de kilit kaldırıldı");
+        if (L) assert.equal((await t.lock(L)).status, 200, `kilit ${dd(L)}`);
+        const fark = gap(t.app);
+        const view = (await t.api.get(URL)).data;
+        const item = await mutabakat(t.api);
+        // Mutabakat: fiş artık fazla, adıyla, ters kaydettirir; ikinci fiş yolunu söylemez.
+        assert.equal(item?.correction?.over, true, `Mutabakat: fiş fazla ${JSON.stringify(item)}`);
+        assert.match(item.hint, /Fiş 2026-000001/, "Mutabakat fişi adıyla söyler");
+        assert.match(item.hint, /ters kaydedin/, "Mutabakat Ters Kaydet'e yönlendirir");
+        assert.doesNotMatch(item.hint, /ön izlemedeki fişi kaydedin/, "Mutabakat ikinci fiş yolunu söylemez");
+        // Ekran: satır yok (yeni fiş önerilmez), pasif, fazla fiş adıyla, Ters Kaydet'e yönlendirir.
+        assert.equal(view.disabled, true, `ekran pasif: ${view.code} ${view.reason}`);
+        assert.deepEqual(view.lines, [], `ekran yeni fiş ÖNERMEZ (${view.code}; ${view.totalMinor / 100} TL): ${view.reason}`);
+        assert.equal(view.totalMinor, 0);
+        assert.match(view.reason, /Kural Farkı Düzeltme Fişi \(Fiş 2026-000001\)/, `ekran fazla fişi adıyla söyler: ${view.reason}`);
+        assert.match(view.reason, /ters kaydedin/i, `ekran Ters Kaydet'e yönlendirir: ${view.reason}`);
+        assert.ok(["rule-diff-over", "rule-diff-own-year"].includes(view.code), view.code);
+        const post = await t.api.post(URL, { requestId: rid(), digest: view.digest, confirm: true });
+        assert.equal(post.status, 409, "önerilmeyen fiş yazılmaz");
+        assert.equal(t.fisCount(), 1, "ikinci fiş yok");
+        const voucher = view.vouchers.find(row => row.noText === "Fiş 2026-000001");
+        assert.equal(voucher?.tersKayit?.serbest, true, "fiş kilitli dönemde değil — Ters Kaydet serbest");
+        const rev = await t.api.post(`/api/admin/ledger/vouchers/${voucher.id}/reverse`, { requestId: rid() });
+        assert.equal(rev.status, 200, `Ters Kaydet ${JSON.stringify(rev.data).slice(0, 300)}`);
+        assert.equal(rev.data.voucher.date, "2026-01-01", "ters kayıt fişin kendi tarihiyle");
+        assert.deepEqual(gap(t.app), {}, "Ters Kaydet'ten sonra fark kapanır");
+        assert.equal(await mutabakat(t.api), null, "Mutabakat temiz");
+        const after = (await t.api.get(URL)).data;
+        assert.deepEqual([after.lines.length, after.code], [0, L ? "rule-diff-nothing" : "rule-diff-no-lock"], after.reason);
+        ozet.push(`S-SONDA-K1 · ${yer} · fark ${JSON.stringify(fark)} · ekran ${view.code} (satır 0) · Mutabakat 'artık fazla' · Ters Kaydet 200 → fark yok, Mutabakat temiz, ekran ${after.code}`);
+      } finally {
+        await t.close();
+      }
+    });
+  }
+
+  it("KISMI fazla (2.5.1'de kilit 31.10.2025'e geri alınmış): fark var — bugünkü fark fişi önerisi SÜRER", { timeout: 300_000 }, async () => {
+    const kismi = await kur251({ fisSayisi: 1, kilit: "2025-10-31" });
+    const t = await ac(kismi);
+    try {
+      assert.equal(t.lockOf(), "2025-10-31");
+      const view = (await t.api.get(URL)).data;
+      const item = await mutabakat(t.api);
+      assert.notEqual(item?.correction?.over, true, `Mutabakat: kısmi — 'artık fazla' DEĞİL: ${JSON.stringify(item)}`);
+      assert.notEqual(view.code, "rule-diff-over", `ekran kısmi fazlada öneriyi gizlemez: ${view.reason}`);
+      assert.equal(item?.correction?.remainderMinor ?? 0, view.totalMinor, "Mutabakat kalanı = ön izleme toplamı (iki ekran aynı ölçü)");
+      ozet.push(`S-SONDA-K1 · kısmi (kilit 31.10.2025) · ekran ${view.code} ${view.lines.length} satır ${view.totalMinor / 100} TL · Mutabakat kalan ${(item?.correction?.remainderMinor ?? 0) / 100} TL`);
+    } finally {
+      await t.close();
+      kismi.cleanup();
+    }
+  });
+});
