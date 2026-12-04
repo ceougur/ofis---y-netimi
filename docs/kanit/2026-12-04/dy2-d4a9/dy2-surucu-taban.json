@@ -1,0 +1,32 @@
+{
+  "ad": "dy2-surucu-taban",
+  "komut": "node test/bagimsiz/muhasebe-surucu/kos.mjs --program /dev/shm/dy2-t8 --cikti /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/dy2/surucu-taban",
+  "commit": "f6592d25f9545f7720551338c5d623e0f171adb4",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T10:27:20.809Z",
+  "sure_sn": 763.3,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 19924,
+    "gecen": 19310,
+    "basarisiz": 170,
+    "iptal": 0,
+    "atlanan": 444
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 170 başarısız, 0 iptal",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/dy2/kanit/2026-12-04/dy2-surucu-taban.log",
+  "klasor": "/dev/shm/dy2-t8",
+  "ham_cikti_sha256": "06923066d4f35d9a3074ef2a0bd723a1702985063ce97ccece1fd0721c4e39e7",
+  "ham_cikti_bayt": 196468
+}
