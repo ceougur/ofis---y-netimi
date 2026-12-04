@@ -92,3 +92,15 @@ Betik `betik/betik-tam-dy1.sh.txt` (TUR 8 betik-tam8 yöntemi; parça sınırı 
 
 KIRMIZI YOK → (a) / (b) / (c) tablosu boş. Hiçbir parça 30 dk'yı aşmadı (en uzun 29,5 dk, yük altında). TUR 8 §14b'nin seyrek kopyadaki 43 kırmızı + 14 iptali TAM ağaçta YOK (raporun "hepsi eksik klasör" açıklaması DOĞRULANDI).
 Şema kapısı / geri yükleme komşuları bu kümede ve YEŞİL: `sema-kapisi-bs7.test.mjs`, `banka-210-gg-geri-yukle`, `geri-yukleme-uyari-244`, `isgecmisi-230-geri-yukleme-yetki`, `whatsapp-dk8-bekletti-geri-yukleme-248`, göç sabitleyen testler (`devir-d4a1-goc`, `devir-d4a2-goc`, `donmus-defter-*`, `kural-farki-kapi-disi-250`) ve `devir-d4a6-v251-zincir` (54 → 63).
+
+## İŞ 7 — KAYNAK TARAYICILAR (ders 58) ve CI LİSTESİ
+
+Komut: `node --test --test-concurrency=1 test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/yazim-duzeni.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs` (sınama ağacı; kayıtlar `kaynak/`).
+
+| Koşu | UTC | İstanbul | Sonuç |
+|---|---|---|---|
+| beş kaynak tarayıcı (ayrı kayıt) | GEÇTİ 71 / 71 | GEÇTİ 71 / 71 | yeşil (tam testte de UTC'de yeşil) |
+| şema kapısı e2e `npm run test:sema-kapisi-bs7` (göç 60–63 komşusu; PLAYWRIGHT_BROWSERS_PATH=…/pw-1194) | GEÇTİ 12 / 12 | GEÇTİ 12 / 12 | yeşil (`sema/`) |
+
+'CI LİSTESİNE EKLENECEK' bölümleri: TUR 6 §23 "YENİ e2e YOK", TUR 7 §24 "YOK", TUR 8 §21 "Yok" — üç turun yeni testlerinin hepsi `test/**/*.test.mjs` (npm test kümesi; CI'de kendiliğinden koşar; tam testte 786 dosya içinde koştu).
+`ci-kapi-listesi` testi ("Doğrulama Kapısı — beklenen liste ↔ CI adımları", "Bağımsız kâhinler iş akışında koşar", "Uzun Doğrulama Kapısı — beklenen liste ↔ matris") iki TZ'de YEŞİL: eklenmesi gereken / eksik adım YOK. Ekleme yapılmadı.
