@@ -131,3 +131,19 @@ Raporların listeleri (`komsu/raporlar.txt` = 146 dosya: TUR 6 `d4a6-is*/` kayı
 Raporların komşu iddiaları (TUR 6 §3: 129 / 129 · 130 / 130, 10 / 10 · 225 / 225, 453 / 454 → 92 / 92, 361 / 361, 347 / 347; TUR 7 §6 802 / 803 → düzeltildi; TUR 8 §4 548 / 554 → beklenti güncellendi): bu ağaçta
 iki TZ'de komşuların HEPSİ yeşil → raporların "son hâl yeşil" iddiaları AYNI. (Ara kırmızılar — `devir-d4b2-ileti`, `devir-d3-ileti`, `devir-d3-olgu` beklentileri — raporlarda düzeltilmiş olarak anlatılıyor; son kodda yeşiller.)
 İŞ 2 SONUCU: komşu listesi raporlarınkinden GENİŞ (208 FAZLA, 26 EKSİK — ikisi de birleşimde koştu); 0 kırmızı, iki TZ.
+
+## İŞ 8 — DEVİRSİZ EŞDEĞERLİK (zaman kaldı; sınama ağacı ↔ 844cd66eb; HIZ ÖLÇÜMÜ DEĞİL)
+
+Yöntem: TUR 8 §15 kendi betik vermiyor (kâhin / sürücü / §6b'ye dayanıyor); en geniş devirsiz okuma kümesi TUR 6 §9'un `betik-olc-esdeger6.mjs`'i (31 okuma yolu: Ana Defter, Mutabakat, Şüpheli Alacaklar, Evrak, KDV Özeti,
+Stok Durumu / Hareketleri / Özet, Cari Bazında / Taksit Tahsilatları, Cari Listesi, Vade Takip, 40 cari / evrak kartı, Banka, tek borç sırası türetmesi, 519 beklenen) — AYNEN kullanıldı. Veri: ana oturumun
+`ana-kabul/temiz-100k` verisinin KOPYASI (`/dev/shm/dy1-veri/k`, her koşuda taze, sonra silindi; aslına yazılmadı), now 2026-10-08T12:00:00+03:00; her kod kendi kopyasında göçle açılır; admin parolası koşuya
+özgü geçici parola (openssl rand, yalnız bellekte; `betik/parola.mjs.txt` yalnız kopyanın admin satırına yazar — TUR 8 olc8'in adımı). Eski = 844cd66eb (`/dev/shm/dy1-cal`, seyrek), yeni = sınama ağacı. Sıra UTC eski önce,
+İstanbul yeni önce. yuk-kilit altında (ölçüm kilidine yol verdi; 09:42–09:55 bekledi). Betik `betik/esdeger-dy1.sh.txt`, karşılaştırma `betik/esdeger-cmp.py.txt` → `esdeger/karsilastirma.txt`.
+
+| TZ | Yol | AYNI (sha + bayt, zaman alanları hariç) | FARKLI / HATA |
+|---|---|---|---|
+| UTC | 31 | 31 | 0 |
+| Europe/Istanbul | 31 | 31 | 0 |
+
+İŞ 8 SONUCU: devirsiz 100 bin veride 31 / 31 okuma yolu iki TZ'de eski (844cd66eb) = yeni (sınama ağacı) — üç turun ürün kodu devirsiz dosyanın hiçbir okunan sayısını değiştirmiyor (TUR 6 §9, TUR 7 §10, TUR 8 §15 iddialarıyla AYNI).
+Devirli eşdeğerlik (TUR 8 §6b: mahsuptan sonra devir + yeni yıl Mutabakatı 92 / 92) bu işte YAPILMADI (ölçüm düzeneği; ana oturumda).

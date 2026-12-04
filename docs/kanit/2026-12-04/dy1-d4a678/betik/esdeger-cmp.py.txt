@@ -1,0 +1,12 @@
+# DY1 — İş 8: esdeger-<eski|yeni>-<TZ>.json yollarının sha / bayt karşılaştırması (TUR 6 §9 tablosu biçimi)
+import json, sys, os
+D = sys.argv[1]
+for tz in ("UTC", "Europe-Istanbul"):
+    try:
+        e = json.load(open(os.path.join(D, f"esdeger-eski-{tz}.json")))["yollar"]; y = json.load(open(os.path.join(D, f"esdeger-yeni-{tz}.json")))["yollar"]
+    except Exception as x:
+        print(tz, "OKUNAMADI", x); continue
+    ayni = [k for k in e if k in y and e[k].get("sha") == y[k].get("sha") and e[k].get("bytes") == y[k].get("bytes") and "hata" not in e[k]]
+    farkli = [k for k in sorted(set(e) | set(y)) if k not in ayni]
+    print(f"{tz}: yol eski {len(e)} yeni {len(y)} · AYNI {len(ayni)} · FARKLI/HATA {len(farkli)}")
+    for k in farkli: print("   ", k, "eski", {a: e.get(k, {}).get(a) for a in ("sha", "bytes", "hata")}, "yeni", {a: y.get(k, {}).get(a) for a in ("sha", "bytes", "hata")})
