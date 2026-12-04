@@ -468,7 +468,9 @@ export function createIntegrity({ store, ledger, accounts = () => null, stock = 
     if (has("plan_entries")) for (const row of store.all("SELECT id, cheque_id AS c FROM plan_entries WHERE cheque_id <> ''")) owner.set(`plan-entry:${row.id}`, row.c);
     const got = new Map();
     for (const entry of entries) {
-      const cheque = owner.get(entry.id) || /^account:free-(?:in|out|bounce):(.+)$/.exec(entry.id)?.[1];
+      // 2.5.2 D4a TUR 10 — İş 2 (DK-D4a2345 B1): devir evrakının açılış satırı (routes/ledger.mjs `account:devir-cheque:<evrak>`, yeni yıl dosyası) da sahibine bağlanır — bağlanmazsa
+      // her devir evrakı kalıcı "evrak bazında eski sapma" sayılır, ona dokunan yazım tam doğrulamaya düşer (100 bin veride yazım başına ~8 sn). Devirsiz dosyada böyle satır yok.
+      const cheque = owner.get(entry.id) || /^account:(?:free-(?:in|out|bounce)|devir-cheque):(.+)$/.exec(entry.id)?.[1];
       if (!cheque) continue;
       // 2.2.0 İz 4.2: evrak hesapları 101 / 103 (çek) ve 121 / 321 (senet); evrakın türüne ait OLMAYAN hesaptaki satır da sapmadır.
       for (const line of entry.lines) {

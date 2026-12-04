@@ -30,6 +30,14 @@ import { tersKayitKSonrasiOlgusu } from "./preflight.mjs";
 // (substr) sınıflanıyordu: yeni yılın ilk saatlerindeki yükleme arşiv yılına sayılıyor, yeni yıl dosyasından budanıyordu (kartın Kayıt Tarihi yeni yıldayken Geri Al kaydı kayboluyordu).
 // SQLite 'localtime' sürecin saat dilimiyle (programın günü — lib/clock.mjs today — aynı süreç). Uygulayıcı (apply.mjs) aynı ifadeyi kullanır.
 export const PLAN_IMPORT_DAY = "date(created_at, 'localtime')";
+/**
+ * 2.5.2 D4a TUR 10 — İş 1 / 7a (BM-D4A9-4 (3); S-KD-3 = B, S-SUR7-2 = A): K'den SONRA yüklenmiş (açılış satırının günü > K), kartın Kayıt Tarihi K ve öncesinde olan yüklenen kartın (Excel /
+ * tablo; Mevcut Borcu Taksitlendir değil) "Excel'de ödenmiş" açılış satırı. Genel defter ve cari defter bu tutarı kartın Kayıt Tarihi'nde sayar → devrin tarih bölmesi onu K'de ödenmiş sayar:
+ * arşivde KALIR (K bakiyesi), yeni yılda yükleme günlü İZ olarak kalır (Tahsilat okumaları; lib/accounts.mjs izCredit), tutarı devrin kart açılışına girmez (çift sayılmasın).
+ * `e`: plan_entries takma adı; `k`: K'nin SQL yer tutucusu. Devirsiz / bu satırı olmayan dosyada boş küme.
+ */
+export const excelLateSql = (e, k = "?") =>
+  `(${e}.opening = 1 AND ${e}.kind = 'in' AND COALESCE(${e}.devir_run, '') = '' AND ${e}.date > ${k} AND ${e}.plan_id IN (SELECT x.id FROM plans x WHERE COALESCE(x.import_id, '') <> '' AND COALESCE(x.covers_balance, 0) = 0 AND COALESCE(NULLIF(x.registered_on, ''), substr(x.created_at, 1, 10)) <= ${k}))`;
 export const DEVIR_TABLE_CLASSES = Object.freeze({
   users: { sinif: "O" }, roles: { sinif: "O" }, sessions: { sinif: "O" }, mobile_access: { sinif: "O" }, mobile_codes: { sinif: "O" }, mobile_devices: { sinif: "O" }, mobile_sessions: { sinif: "O" },
   settings: { sinif: "D" }, records: { sinif: "D" }, overrides: { sinif: "D" }, deleted_records: { sinif: "D" }, notes: { sinif: "D" }, phones: { sinif: "D" }, liens: { sinif: "D" },
@@ -238,10 +246,12 @@ function cardsAt(store, K) {
   // Sütunu eksik depo (2.0.13 öncesi şema; göçten geçmiş dosyada olmaz): aynı tanımın yedek kolu.
   const closedAt = cols.has("closed_at") && cols.has("registered_on") ? closeDaySql("p") : `MAX(${cols.has("closed_at") ? "COALESCE(p.closed_at, substr(p.updated_at, 1, 10))" : "substr(p.updated_at, 1, 10)"}, ${opened})`;
   const paid = has(store, "plan_entries") ? "COALESCE((SELECT SUM(CAST(ROUND((CASE WHEN e.kind = 'in' THEN e.amount ELSE -e.amount END) * 100) AS INTEGER)) FROM plan_entries e WHERE e.plan_id = p.id AND e.date <= ?1), 0)" : "0";
+  // 7a: K'den sonra yüklenmiş, Kayıt Tarihi ≤K kartın Excel açılışı K'de ödenmiştir (excelLateSql).
+  const lateExcel = has(store, "plan_entries") && cols.has("import_id") && columns(store, "plan_entries").has("devir_run") ? `COALESCE((SELECT SUM(CAST(ROUND(e.amount * 100) AS INTEGER)) FROM plan_entries e WHERE e.plan_id = p.id AND ${excelLateSql("e", "?1")}), 0)` : "0";
   return store
     .all(
       `SELECT p.id, COALESCE(p.account_id, '') AS party, p.total, p.status, ${closeRule} AS closeRule, ${closedAt} AS closedAt, ${opened} AS opened,
-              ${cols.has("covers_balance") ? "p.covers_balance" : "0"} AS coversBalance, ${cols.has("invoice_id") ? "p.invoice_id" : "''"} AS invoiceId, ${paid} AS paidMinor
+              ${cols.has("covers_balance") ? "p.covers_balance" : "0"} AS coversBalance, ${cols.has("invoice_id") ? "p.invoice_id" : "''"} AS invoiceId, ${paid} AS paidMinor, ${lateExcel} AS lateExcelMinor
        FROM plans p WHERE p.deleted_at IS NULL ORDER BY p.id`,
       K,
     )
@@ -250,7 +260,8 @@ function cardsAt(store, K) {
       id: row.id,
       party: row.party,
       totalMinor: minor(row.total),
-      paidMinor: Number(row.paidMinor) || 0,
+      paidMinor: (Number(row.paidMinor) || 0) + (Number(row.lateExcelMinor) || 0),
+      ...(Number(row.lateExcelMinor) ? { excelIzMinor: Number(row.lateExcelMinor) } : {}),
       closedAtK: row.status === "closed" && Boolean(row.closedAt) && String(row.closedAt).slice(0, 10) <= K,
       closeRule: row.closeRule === CLOSE_RULE_WAIVE ? "waive" : "keep",
       coversBalance: Number(row.coversBalance) === 1,

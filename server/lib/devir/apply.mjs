@@ -6,7 +6,7 @@
 import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, statfsSync } from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
-import { DEVIR_TABLE_CLASSES, PLAN_IMPORT_DAY, cutPricesOf } from "./plan-reader.mjs";
+import { DEVIR_TABLE_CLASSES, PLAN_IMPORT_DAY, cutPricesOf, excelLateSql } from "./plan-reader.mjs";
 import { ARCHIVE_MARK_KEY, DEVIR_YEARS_KEY, devirYearsOfSetting } from "./archives.mjs";
 import { pruneVouchersThrough } from "../ledger-vouchers.mjs";
 import { pruneThrough } from "../ledger-snapshots.mjs";
@@ -189,6 +189,11 @@ export function tableCountsOf(store, K) {
     if (spec?.date) {
       const before = Number(store.get(`SELECT COUNT(*) AS n FROM ${name} t WHERE COALESCE(${spec.date}, '') <= ?`, K).n) || 0;
       out[name] = { toplam: total, kOncesi: before, kSonrasi: total - before };
+      // 2.5.2 D4a TUR 10 (7a): K'den sonra yüklenmiş Excel açılışı (>K tarihli) arşivde de KALIR — arşiv beklentisine eklenir (devirsiz / bu satırı olmayan dosyada alan yok).
+      if (name === "plan_entries" && hasColumn(store, "plan_entries", "devir_run") && hasColumn(store, "plans", "import_id")) {
+        const late = Number(store.get(`SELECT COUNT(*) AS n FROM plan_entries t WHERE ${excelLateSql("t", "?1")}`, K).n) || 0;
+        if (late) out[name].excelIz = late;
+      }
     } else out[name] = { toplam: total };
   }
   return out;
@@ -216,7 +221,12 @@ export function pruneArchive(store, K) {
       K, K,
     ));
   }
-  for (const table of ["payments", "cash_entries", "account_entries", "stock_moves", "plan_entries", "fin_events", "vat_offsets", "invoice_offsets", "vat_openings", "payment_openings", "vat_invoice_openings"]) del(table, `DELETE FROM ${table} WHERE date > ?`, K);
+  for (const table of ["payments", "cash_entries", "account_entries", "stock_moves", "fin_events", "vat_offsets", "invoice_offsets", "vat_openings", "payment_openings", "vat_invoice_openings"]) del(table, `DELETE FROM ${table} WHERE date > ?`, K);
+  // 2.5.2 D4a TUR 10 (7a; BM-D4A9-4 (3)): K'den sonra yüklenmiş, Kayıt Tarihi ≤K kartın Excel açılışı K'de ödenmiştir (genel defter ve cari defter Kayıt Tarihi'nde sayar) → arşivde KALIR.
+  if (has(store, "plan_entries")) {
+    const late = hasColumn(store, "plan_entries", "devir_run") && hasColumn(store, "plans", "import_id") ? ` AND NOT ${excelLateSql("plan_entries", "?1")}` : "";
+    del("plan_entries", `DELETE FROM plan_entries WHERE date > ?1${late}`, K);
+  }
   del("plan_imports", `DELETE FROM plan_imports WHERE ${PLAN_IMPORT_DAY} > ?`, K);
   if (has(store, "ledger_vouchers")) {
     const pruned = pruneVouchersThrough(store, K, { keep: "through" });
@@ -518,7 +528,8 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
   const markPlan = store.db.prepare("UPDATE plans SET devir_run = ?, devir_open_minor = ? WHERE id = ?");
   for (const row of ny.kartlar || []) {
     // 2.5.2 D4a TUR 2 (kart → net pay): açılış HER kartta yazılır (ödenen 0 da olsa) — carinin defteri (lib/accounts.mjs isDevirCardEntry) devir kartını bu izden tanır.
-    insertPlanEntry.run(row.kimlik, row.kart, row.odenenMinor / 100, row.tarih || next, by, dayStart, runId);
+    // 2.5.2 D4a TUR 10 (7a): K'den sonra yüklenmiş Excel açılışı yeni yılda kendi satırıyla (iz) durur — açılışa girmez (kartın ödenmişi iki kez sayılmasın).
+    insertPlanEntry.run(row.kimlik, row.kart, (row.odenenMinor - (row.excelIzMinor || 0)) / 100, row.tarih || next, by, dayStart, runId);
     markPlan.run(runId, row.kalanMinor || 0, row.kart);
     written.kart += 1;
   }
@@ -743,7 +754,9 @@ export function measureInvariants({ K, plan, live, arsiv, yeniYil, writtenRows =
     for (const [table, spec] of Object.entries(DEVIR_TABLE_CLASSES)) {
       if (spec.sinif !== "B" || !has(store, table) || table.startsWith("ledger_snapshot") || table === "ledger_valuation_cards") continue;
       const op = side === "arsiv" ? ">" : "<=";
-      const n = Number(store.get(`SELECT COUNT(*) AS n FROM ${table} t WHERE COALESCE(${spec.date}, '') ${op} ?`, K).n) || 0;
+      // 2.5.2 D4a TUR 10 (7a): arşivde kalan K sonrası yüklenmiş Excel açılışı (Kayıt Tarihi ≤K — K'de ödenmiş) K sonrası satır sayılmaz.
+      const keep = side === "arsiv" && table === "plan_entries" && hasColumn(store, "plan_entries", "devir_run") && hasColumn(store, "plans", "import_id") ? ` AND NOT ${excelLateSql("t", "?1")}` : "";
+      const n = Number(store.get(`SELECT COUNT(*) AS n FROM ${table} t WHERE COALESCE(${spec.date}, '') ${op} ?1${keep}`, K).n) || 0;
       if (n) bad.push({ tablo: table, satir: n });
     }
     return bad;
@@ -796,7 +809,7 @@ export function measureInvariants({ K, plan, live, arsiv, yeniYil, writtenRows =
     const written = writtenRows[table] || 0;
     if (rule.arsiv === "aynen" && table !== "audit_events" && a?.toplam !== was.toplam) countProblems.push({ tablo: table, dosya: "arsiv", beklenen: was.toplam, bulunan: a?.toplam });
     if (rule.arsiv === "bosaltilir" && a?.toplam !== 0) countProblems.push({ tablo: table, dosya: "arsiv", beklenen: 0, bulunan: a?.toplam });
-    if (rule.arsiv === "budanir" && !table.startsWith("ledger_vouchers") && table !== "ledger_voucher_lines" && a?.toplam !== was.kOncesi) countProblems.push({ tablo: table, dosya: "arsiv", beklenen: was.kOncesi, bulunan: a?.toplam });
+    if (rule.arsiv === "budanir" && !table.startsWith("ledger_vouchers") && table !== "ledger_voucher_lines" && a?.toplam !== was.kOncesi + (was.excelIz || 0)) countProblems.push({ tablo: table, dosya: "arsiv", beklenen: was.kOncesi + (was.excelIz || 0), bulunan: a?.toplam });
     if (rule.yeniYil === "aynen" && !["audit_events", "settings", "archive_refs"].includes(table) && y?.toplam !== was.toplam) countProblems.push({ tablo: table, dosya: "yeni-yil", beklenen: was.toplam, bulunan: y?.toplam });
     if (rule.yeniYil === "budanir" && y?.toplam !== was.kSonrasi + written) countProblems.push({ tablo: table, dosya: "yeni-yil", beklenen: was.kSonrasi + written, bulunan: y?.toplam });
   }

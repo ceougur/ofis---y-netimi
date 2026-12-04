@@ -25,6 +25,7 @@ const side = value => (value > EPS ? "debtor" : value < -EPS ? "creditor" : "zer
  * @param {Map<string, Array<{ date, debit, credit }>>} linesByAccount  carinin defter satırları
  * @param {{ from?: string, to?: string, includeIdle?: boolean }} range
  */
+const DEVIR_LINE = /^devir-\d{4}-/;
 export function trialBalance(accounts, linesByAccount, { from = "", to = "", includeIdle = false } = {}) {
   const rows = [];
   const totals = { opening: 0, debit: 0, credit: 0, closing: 0, openingDebtor: 0, openingCreditor: 0, closingDebtor: 0, closingCreditor: 0, count: 0 };
@@ -34,7 +35,9 @@ export function trialBalance(accounts, linesByAccount, { from = "", to = "", inc
     let credit = 0;
     let moves = 0;
     for (const line of linesByAccount.get(account.id) || []) {
-      if (from && line.date < from) {
+      // 2.5.2 D4a TUR 10 — İş 3 (S-D4A2345-1 = A, BM-SORU-3 (4); BM-D4A9-4 (1)): yıl sonu devrinin yazdığı cari satırları (kimlik `devir-<yıl>-…`) seçilen dönemin başlangıcı ne olursa
+      // olsun Devir sütununa (cari başına net — satırların yön işaretli toplamı); Dönem Borç / Alacak yalnız yeni yılın hareketleri (KG-17 A ile aynı netlik). Devirsiz dosyada böyle satır yok.
+      if ((from && line.date < from) || (DEVIR_LINE.test(String(line.id || "")) && (!to || line.date <= to))) {
         opening += (Number(line.debit) || 0) - (Number(line.credit) || 0);
         continue;
       }

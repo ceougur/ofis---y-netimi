@@ -499,6 +499,8 @@ export function buildDevirPlan(facts, { option = "borc-alacak" } = {}) {
       tarih: nextDay,
       toplamMinor: card.totalMinor,
       odenenMinor: card.paidMinor,
+      // 2.5.2 D4a TUR 10 (7a): ödenenin K'den sonra yüklenmiş Excel açılışı kısmı — yeni yılda o satır iz olarak kalır, kartın devir açılışına girmez (devir/apply.mjs).
+      ...(card.excelIzMinor ? { excelIzMinor: card.excelIzMinor } : {}),
       kalanMinor: card.closedAtK ? 0 : Math.max(0, card.totalMinor - card.paidMinor),
       durum: card.closedAtK ? "kapali" : "acik",
       kapanisKurali: card.closeRule || "",

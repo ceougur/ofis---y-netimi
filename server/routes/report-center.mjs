@@ -1992,7 +1992,11 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
           if (filter && !filter.keep(account.id)) continue;
           const row = { account, cash: 0, plan: 0, cheque: 0, opening: 0, count: 0, last: "" };
           for (const line of ledgers.lines.get(account.id) || []) {
-            if (!inRange(line.date, range) || !(line.credit > 0) || devirLines.has(line.id)) continue;
+            // 2.5.2 D4a TUR 10 — İş 1 (S-SUR7-2 = A): Excel'de ödenmiş kısım cari defterde Kayıt Tarihi'nde; bu raporda bugünkü gibi YÜKLEME GÜNÜNDE (collectedOn). Devirli dosyada K'den sonra
+            // yüklenmiş kartın açılışı cari defterde tutarsız izdir (izCredit — tutarı devrin net satırında); bu rapor onu yükleme gününde devirsiz dosyadaki gibi sayar.
+            const day = line.collectedOn || line.date;
+            const credit = line.credit > 0 ? line.credit : line.izCredit || 0;
+            if (!inRange(day, range) || !(credit > 0) || devirLines.has(line.id)) continue;
             // Açılış (devir): Excel'den yüklenen taksit kartının "Ödenen" kısmı (programa girmeden önce alınmış, Kasa dışı).
             // v2.0.20 (kullanıcı: "hepsini toplasın"): kendi kolonunda görünür ve Toplam'a dahildir; tarihi yükleme günüdür.
             let key = "";
@@ -2000,9 +2004,9 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
             else if (line.kind === "plan-in") key = line.opening ? "opening" : line.cheque ? "cheque" : "plan";
             else if (line.origin === "cheque" && line.kind === "credit") key = "cheque";
             if (!key) continue;
-            row[key] = roundMoney(row[key] + line.credit);
+            row[key] = roundMoney(row[key] + credit);
             row.count += 1;
-            if (line.date > row.last) row.last = line.date;
+            if (day > row.last) row.last = day;
           }
           const sum = roundMoney(row.cash + row.plan + row.cheque + row.opening);
           if (!(sum > 0)) continue;
