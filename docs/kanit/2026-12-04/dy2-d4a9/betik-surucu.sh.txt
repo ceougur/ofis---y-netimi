@@ -1,0 +1,9 @@
+#!/bin/bash
+# DY2 — muhasebe sürücüsü (devir senaryoları dahil; iki TZ'yi kendi içinde koşar). Kullanım: surucu.sh <taban|yeni>
+# taban = /dev/shm/dy2-t8 (0bac24b4c + t252-d4a8-uc), yeni = /dev/shm/dy2-sin (0bac24b4c + t252-d4a9-uc). Komut TUR 9 betik-kahin9.sh 'surucu' ile aynı.
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/dy2
+case $1 in taban) W=/dev/shm/dy2-t8;; yeni) W=/dev/shm/dy2-sin;; *) exit 2;; esac
+O=$S/surucu-$1
+[ -d "$O" ] && rm -rf "$O"
+bash $S/betik/kos.sh $W UTC dy2-surucu-$1 2400 node test/bagimsiz/muhasebe-surucu/kos.mjs --program $W --cikti $O > $S/surucu-$1.out 2>&1
+echo "cikis $?"

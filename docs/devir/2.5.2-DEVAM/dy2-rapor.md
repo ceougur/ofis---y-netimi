@@ -5,7 +5,7 @@ Eski kopya `/dev/shm/dy2-e9` = `t252-d4a9-taban` (634d859e5), seyrek (server, cl
 Koşu sarıcısı: `docs/kanit/2026-12-04/dy2-d4a9/betik-kos.sh.txt` (TZ, `LANG=C.UTF-8`, `HUKUK_LICENSE_URL=http://127.0.0.1:9`, `TMPDIR=/dev/shm/dy2-tmp`, `KANIT_DIR`, `yuk-kilit.sh`, `timeout`, `tools/kanit.mjs kos`).
 Ham kanıt: `docs/kanit/2026-12-04/dy2-d4a9/` (kanit.mjs `.json` + `.log` kayıtları; `kosu-gunluk.txt` başla / bitti saatleri ve yük).
 
-SÜREN KOŞU: —
+SÜREN KOŞU: (1) `dy2-sin-komsu122-utc` → `-europe-istanbul` (10:26 UTC başladı; komşu seviye 1–2, 122 dosya; kanıt `dy2-d4a9/dy2-sin-komsu122-*`); (2) `dy2-surucu-taban` (10:27 UTC; /dev/shm/dy2-t8; çıktı not defteri `dy2/surucu-taban`).
 
 ## 1. ESKİ KOD KIRMIZILARI (iş 1)
 Komut (her kopya, her TZ): `node --test --test-concurrency=1 test/devir-d4a9-kg17.test.mjs test/devir-d4a9-ileti.test.mjs test/devir-d4a9-sur7.test.mjs test/devir-d4a9-kdv-ileti.test.mjs test/devir-d4a9-kdv-devreden.test.mjs`

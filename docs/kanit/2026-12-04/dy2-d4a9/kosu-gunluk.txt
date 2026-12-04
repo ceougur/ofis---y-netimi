@@ -6,3 +6,9 @@
 [10:24:37] bitti dy2-sin-yeni5-utc cikis=0
 [10:24:37] basla dy2-sin-yeni5-europe-istanbul TZ=Europe/Istanbul kopya=/dev/shm/dy2-sin yuk=1.94 3.30 4.16 bellek=7G
 [10:24:47] bitti dy2-sin-yeni5-europe-istanbul cikis=0
+[10:26:12] basla dy2-sin-komsu67-utc TZ=UTC kopya=/dev/shm/dy2-sin yuk=1.33 2.72 3.87 bellek=7G
+[10:26:27] bitti dy2-sin-komsu67-utc cikis=0
+[10:26:27] basla dy2-sin-komsu67-europe-istanbul TZ=Europe/Istanbul kopya=/dev/shm/dy2-sin yuk=1.55 2.70 3.84 bellek=7G
+[10:26:43] bitti dy2-sin-komsu67-europe-istanbul cikis=0
+[10:26:49] basla dy2-sin-komsu122-utc TZ=UTC kopya=/dev/shm/dy2-sin yuk=1.68 2.66 3.80 bellek=7G
+[10:27:20] basla dy2-surucu-taban TZ=UTC kopya=/dev/shm/dy2-t8 yuk=2.28 2.71 3.78 bellek=6G
