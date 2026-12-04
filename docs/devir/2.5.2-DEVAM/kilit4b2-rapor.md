@@ -1,6 +1,6 @@
 # KİLİT TUR 4b-2 — rapor taslağı (adım adım yazılır)
 
-SÜREN KOŞU: komşu test parça 3 (UTC) arka planda — scratchpad/kilit4b2/komsu-utc-p3.log; sonra parça 4 ve İstanbul TZ.
+SÜREN KOŞU (21:30 UTC): zincir 2 — e2e yeni + taban (düzeltilmiş yardımcı), komşular İstanbul p1–p6 + UTC p4b / p5 / p6 / sıfır pay (scratchpad/kilit4b2/zincir2.out); sırada: taban kırmızısı iki TZ (zincir-taban.sh), kâhin + yapım + sürücü (zincir3.sh), e2e komşuları, hız.
 
 ## 0. DEĞİŞEN GÖZLENEBİLİR DAVRANIŞ (önce → sonra)
 
@@ -26,4 +26,51 @@ SÜREN KOŞU: komşu test parça 3 (UTC) arka planda — scratchpad/kilit4b2/kom
 - Mutabakat Testi: fiş kilitli dönemdeyken "ön izlemedeki fişi kaydedin" → "fişin yanındaki adımları izleyip ters kaydedin".
 - Mahsup Et reddi: yanıta `code` (offset-exceeds-open, offset-exceeds-counter, …); ileti metni aynı.
 
-(sonraki bölümler yazılacak)
+## 1. DEĞİŞEN DOSYALAR (taban t252-k4b2-taban = 2ba45eee1 → dal ucu)
+| Dosya | Ne değişti |
+|---|---|
+| server/lib/obligation-queue.mjs | S-KLDK-2: iade (sıra 4, `ret:`) kilit sınırına kartın tuttuğu kısım düşülür (sıra 3 ile aynı `linkHolds` ölçüsü). S-K3-1 / S-KS35-6: Mahsup Et'te kilit İKİ taraf için ölçülür (`lockedA` / `lockedB`); yalnız biri kilitli dönemdeyse kilitsiz taraf tamamını, kilitli taraf kilit anındaki açığını alır; kesilen kısım `offset-cut:<id>` bağsız para kalemi (mahsup günü). `lockClosedBy`: kilit anındaki kapanış NET görünümde netleşmeyi de sayar. `unnet` kesilen kalemin kilitli dönemdeki netleşmesini geri almaz. İki taraf kilitli → bugünkü davranış. |
+| server/lib/ledger-snapshots.mjs | `ruleDiffOverState` — Kural Farkı fazlası tek yerden (Mutabakat Testi + ön izleme). |
+| server/routes/ledger.mjs (yalnız Kural Farkı Düzeltme ön izlemesi bloğu) | tam fazlada kod `rule-diff-over`, satır yok, neden fazla fişi adıyla + Ters Kaydet yönlendirmesi; kısmi fazlada bugünkü öneri. |
+| server/routes/invoices.mjs (yalnız Mahsup Et ret yanıtları) | her ret yanıtına `code` (ileti metni AYNEN). |
+| test/bagimsiz/cari/kos.mjs (yalnız ret nedeni okuma) | ret nedenini `code`'dan okur (`NEDEN_KODU`). |
+| test/bagimsiz/muhasebe-surucu/siniflama.json | s159'un iki elle U kuralı → K 'KÂHİN BAKIMI (S-KSEML-1 = A)'; s158'in iki U kuralı (S-KLDK-2) kaldırıldı. |
+| test/bagimsiz/cari/YAPIM-ASAMASI.json | `--yapim-asamasi-yaz` çıktısı (+ elle etiketler §8'de tek tek). |
+| test/kilit4b2-iade-mahsup-252.test.mjs (YENİ) | iade + Mahsup Et iki yön × iki giriş sayfası, kısmi ikinci veri, kilit günü sınırı, silme, kilitsiz eşdeğer — 18 test. |
+| test/kilit4b1-tablo-252.test.mjs | S-SONDA-K1 hücreleri (dört kilit yeri + kısmi), ipucu metni yapısal adımlarla 1:1 (`ipucuBirebir`), aynı günü düzelten iki fiş. |
+| test/fixtures/kilit4b1-veri251.mjs | `ayniGun` seçeneği (2.5.1'in gerçek koduyla iki fiş aynı güne). |
+| test/kural-farki-yil-250.test.mjs | tam fazla beklentisi `rule-diff-over` (BİLEREK — S-SONDA-K1 = A). |
+| test/devir-d3-sifir-pay.test.mjs | devirsiz Z1 kapatanları `[["offset",30000],["linked",10000]]` (BİLEREK — S-K3-1 / S-KS35-6 = A; tek taraflı kilitli mahsup kilitli tarafın kilit anındaki açığını alır). |
+| test/e2e/senaryo-kilit4b2-252.mjs (YENİ) | S-SONDA-K1 ekranı, 2.5.1 verisi, dört kilit yeri, Ters Kaydet ekrandan. CI listesine eklenecek. |
+| test/kilit-mutasyon-251.mjs | 'tests 0' / iptal / özet yok → BELİRSİZ; `--kur` → `git worktree add --detach` (.git'li), sonda `git worktree remove --force`; mutantlar V1–V12, T10, T11; P3 metni sıra 4'le. |
+| client/assets/hof-kural-farki.js | DEĞİŞMEDİ — neden yazısı sunucunun alanı (`[data-rule-diff-reason]`, mevcut öğe; yeni denetim yok). |
+
+## 2. TARAMA TABLOSU (komşular — ders 10; `git grep` taraması, betik scratchpad/kilit4b2/komsu.py + komsu2.py)
+| Tarama | Desen | Dosya | Parça |
+|---|---|---|---|
+| 1 | `offsets`, `Mahsup Et`, `sale_return`, `period-lock`, `obligation-queue`, `buildObligations` + `test/kilit*`, `test/tyk*`, `test/devir-d3-*`, `test/devir-d4a3-*` | 210 | p1–p4 (UTC: 597 / 527 / 564 / 739 test) |
+| 2 | `rule-diff`, `ruleDiff`, `Kural Farkı`, `kural-farki`, `hof-kural-farki`, `correctionView`, `lockGuide`, `ledger-snapshots`, `offset-exceeds`, `ledger:rule-diff` (1'de olmayanlar) | 17 | p6 |
+| ders 58 | lisans-servisi-izolasyonu, platform-tasinabilirlik, yazim-duzeni, ci-kapi-listesi, kanit-araci | 5 | p6 |
+| yeni | test/kilit4b2-iade-mahsup-252.test.mjs | 1 | p5 |
+| e2e | Kural Farkı ekranı (kilit-kural-farki-251, kilit4a-252, kilit4b1-252, acilis-duzeni-250, acilis-olabilir-250, c7b-kabul-250), Mahsup Et (217, yuruyus-s229-250), kilitli dönemde iade (kart-iade-gecmis-250, iade-246) + yeni kilit4b2-252 | 11 | e2e-komsu |
+
+## 6. MUTASYON (İş 8; kopya `--kur` = `git worktree add --detach`; ham çıktı docs/kanit/2026-12-04/kilit4b2-mutasyon-{a,b,c}.txt)
+| Mutant | Değişiklik | Sonuç |
+|---|---|---|
+| P3 | bağın kilit sınırı kartın tuttuğunu düşmesin (sıra 3 + 4) | YAKALANDI (3 / 5) |
+| V1 | iade kilitten önce sayılsın (sıra 4'te kilit sınırı yok) | YAKALANDI (2 / 18) |
+| V2 | iadenin kilit sınırı kartın tuttuğunu düşmesin (taban) | YAKALANDI (2 / 18) |
+| V3 | kesilen kısım kilitsiz tarafta da kesilsin | YAKALANDI (8 / 18) |
+| V4 | kesilen kısım bağsız kalem olmasın (kaybolur) | YAKALANDI (8 / 18) |
+| V5 | alış yönü atlansın | YAKALANDI (5 / 18) |
+| V6 | kural yalnız mahsubun girildiği faturada (taban) | YAKALANDI (3 / 18) |
+| V7 | kilit günü (girilen taraf) kilitsiz (≤ → <) | YAKALANDI (1 / 18) |
+| V8 | kilit günü (karşı taraf) kilitsiz (≤ → <) | YAKALANDI (1 / 18) |
+| V9 | kilit anındaki kapanış netleşmeyi saymasın | YAKALANDI (4 / 18) |
+| V10 | kesilen kalem kilitli dönemdeki netleşmeyi geri alsın | YAKALANDI (4 / 18) |
+| T10 | aynı günü düzelten öteki fiş 'daha geç' (> → ≥) — 4b-1'in yaşayanı | YAKALANDI (4 / 101) |
+| T11 | ipucu yalnız ilk adım — 4b-1'in yaşayanı | YAKALANDI (5 / 101) |
+| V11 | kısmi fazla tam sayılsın | YAKALANDI (14 / 101) |
+| V12 | tam fazla kısmi sayılsın (ikinci fiş önerilir — taban) | YAKALANDI (3 / 111) |
+YAŞAYAN 0, BELİRSİZ 0 (15 / 15). UYGULANAMAYAN (kod bu turda yok): "taksitli kartı küçült" (S-KS35-2 — yazma yolu dosya sınırı dışında, BM 2), "devirli dalda K'yi kilit sayma" (devir planı okuyucusu dosya sınırı dışında, BM 1).
+Kuru denetim: aracın 56 mutantının hepsi bugünkü kaynakta TAM bir kez bulunuyor (GEÇERSİZ 0); eski 41 mutantın yeniden koşusu §DENENMEYEN'de.
