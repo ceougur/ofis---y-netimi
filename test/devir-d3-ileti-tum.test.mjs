@@ -39,7 +39,8 @@ const FACTS = {
   gelenKutusu: { adet: 1 },
   iptalSuresi: { adet: 1 },
   // 2.5.2 D4a TUR 8 (İş 2 — S-D4A2-1 = A): KDV mahsubu yapılmamış ay (Dönem Kilidi içinde, sonraki ay mahsup edilmiş — bütün adımlar üretilsin).
-  kdvMahsupsuz: [{ ay: "2026-10", hesaplananMinor: 40000, indirilecekMinor: 80000, kilitli: true, sonrakiMahsuplar: ["2026-11"] }],
+  // 2.5.2 D4a TUR 10 (İş 4 — S-D4A8-2 = B): önceki yılın (2025) mahsupsuz ayı — 'Önceki Yıl KDV Mahsubu Yapılmamış' uyarısı da üretilsin (K'nin yılındaki ay durdurur).
+  kdvMahsupsuz: [{ ay: "2025-11", hesaplananMinor: 20000, indirilecekMinor: 0, kilitli: true, sonrakiMahsuplar: [] }, { ay: "2026-10", hesaplananMinor: 40000, indirilecekMinor: 80000, kilitli: true, sonrakiMahsuplar: ["2026-11"] }],
   whatsapp: { isSayisi: 2, suren: 1, duraklatilmis: 1, kisiSayisi: 3, sinirda: 1 },
 };
 // 2.5.2 D4b tur 2: uygulayıcının nedenlerinin örnek ayrıntısı (gerçek değerlerle; boş ayrıntı da ayrıca üretilir).
