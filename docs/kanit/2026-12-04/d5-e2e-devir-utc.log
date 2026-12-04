@@ -1,4 +1,4 @@
-(node:16682) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(node:22786) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
   ✓ ön koşul: cari bakiyesi 1.000 (1.200 − 500 + 300) — 1000
   ✓ Yönetim'de 'Yıl Sonu Devri' sekmesi var
@@ -32,8 +32,6 @@
   ✓ kod boşken Devri Başlat pasif
   ✓ nedeni görünür
   ✓ kod yazılınca Devri Başlat açık
-(node:16682) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-(Use `node --trace-warnings ...` to show where the warning was created)
   ✓ program bir kez yeniden başladı (1)
   ✓ Sonuç: Devir Tamamlandı
   ✓ veri tabanı: 2026 arşivi kayıtlı
@@ -54,8 +52,6 @@
   ✓ durum: 2026 arşivi satırı
   ✓ durum: devredilecek yıl yok → Başlat pasif
   ✓ pasif Başlat'ın nedeni görünür
-(node:16682) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-(Use `node --trace-warnings ...` to show where the warning was created)
   ✓ Geri Al: devirden sonra girilen kayıtlar bölümü
   ✓ Geri Al düğmesi boş formda pasif
   ✓ Geri Al: şirket kodu kutusu 001 ile dolu gelir
@@ -64,7 +60,7 @@
   ✓ kayıt varken ikinci onaysız Geri Al pasif
   ✓ nedeni görünür
   ✓ form dolu → Geri Al açık
-2026-12-04T06:00:29.610Z [WARN] Yarıda kalan devri geri alma (2026) açılışta tamamlandı: arşiv kaydı kaldırıldı, arşiv klasörü /dev/shm/d5-tmp/destekofis-d5-devir-K3UKfM/data/arsiv/silinen/2027-01-05T07-00-00-000Z/2026 yerine taşındı.
+2026-12-04T06:00:32.306Z [WARN] Yarıda kalan devri geri alma (2026) açılışta tamamlandı: arşiv kaydı kaldırıldı, arşiv klasörü /dev/shm/d5-tmp/destekofis-d5-devir-icgffX/data/arsiv/silinen/2027-01-05T07-00-00-000Z/2026 yerine taşındı.
   ✓ Geri Al'da program yeniden başladı (2)
   ✓ Geri Al: şirketin verisi devir öncesiyle AYNI (veri özeti)
   ✓ 2026 arşivi listeden kalktı
