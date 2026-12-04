@@ -1,0 +1,37 @@
+== grup takas done
+  KIRMIZI mutabakat-yeni-yil {"kirmizi":[{"kod":"gl:120","ad":"120 Alıcılar (Müşteri Carileri)","adet":null,"fark":-3200,"defter":2990,"beklenen":6190},{"kod":"party:accounts","ad":"Cari bazında mutabakat (her cari ayrı)","adet":4,"fark":-3200,"ornek":["1 Aslı A1: defter 1189 / kart 1989","2 Ali A Altsız: defter 578 / kart 1378","3 Bora B: defter 467 / kart 1267","4 Nur Grupsuz: defter 756 / kart 1556"]},{"kod":"opening:519","ad":"Açılış Karşılığı (519 Eşleştirilecek Açılış Bakiyeleri = Kasa, cari, banka, stok, taksit ve ev
+ -- devirsiz
+   Aslı A1            liste bak=1189 kalan=689 gec=789/2 gecTaksit=1 | kart bak=1189 kalan=689 gecBorc=789/2 gecTaks=289
+   Ali A Altsız       liste bak=578 kalan=578 gec=178/1 gecTaksit=1 | kart bak=578 kalan=578 gecBorc=178/1 gecTaks=178
+   Bora B             liste bak=467 kalan=467 gec=67/1 gecTaksit=1 | kart bak=467 kalan=467 gecBorc=67/1 gecTaks=67
+   Nur Grupsuz        liste bak=756 kalan=756 gec=356/1 gecTaksit=1 | kart bak=756 kalan=756 gecBorc=356/1 gecTaks=356
+   grupToplam {'bakiye': 2990, 'taksittenKalan': 2490, 'gecikmis': 1390, 'gecikenTaksit': 4}
+   geciken rapor 4 [["Taksit", "4"], ["Tutar", "1.600,00 TL"], ["Ödenen", "710,00 TL"], ["Kalan", "890,00 TL"]]
+ -- programinDevri
+   Aslı A1            liste bak=1989 kalan=1200 gec=1189/2 gecTaksit=0 | kart bak=1189 kalan=1200 gecBorc=1189/2 gecTaks=289
+   Ali A Altsız       liste bak=1378 kalan=1200 gec=578/1 gecTaksit=0 | kart bak=578 kalan=1200 gecBorc=578/1 gecTaks=178
+   Bora B             liste bak=1267 kalan=1200 gec=467/1 gecTaksit=0 | kart bak=467 kalan=1200 gecBorc=467/1 gecTaks=67
+   Nur Grupsuz        liste bak=1556 kalan=1200 gec=756/1 gecTaksit=0 | kart bak=756 kalan=1200 gecBorc=756/1 gecTaks=356
+   grupToplam {'bakiye': 6190, 'taksittenKalan': 4800, 'gecikmis': 2990, 'gecikenTaksit': 0}
+   geciken rapor 0 [["Taksit", "0"], ["Tutar", "0,00 TL"], ["Ödenen", "0,00 TL"], ["Kalan", "0,00 TL"]]
+ -- yardimci
+   Aslı A1            liste bak=1989 kalan=1200 gec=1189/2 gecTaksit=0 | kart bak=1189 kalan=1200 gecBorc=1189/2 gecTaks=289
+   Ali A Altsız       liste bak=1378 kalan=1200 gec=578/1 gecTaksit=0 | kart bak=578 kalan=1200 gecBorc=578/1 gecTaks=178
+   Bora B             liste bak=1267 kalan=1200 gec=467/1 gecTaksit=0 | kart bak=467 kalan=1200 gecBorc=467/1 gecTaks=67
+   Nur Grupsuz        liste bak=1556 kalan=1200 gec=756/1 gecTaksit=0 | kart bak=756 kalan=1200 gecBorc=756/1 gecTaks=356
+   grupToplam {'bakiye': 6190, 'taksittenKalan': 4800, 'gecikmis': 2990, 'gecikenTaksit': 0}
+   geciken rapor 0 [["Taksit", "0"], ["Tutar", "0,00 TL"], ["Ödenen", "0,00 TL"], ["Kalan", "0,00 TL"]]
+== ortak takas done
+  KIRMIZI mutabakat-yeni-yil {"kirmizi":[{"kod":"gl:120","ad":"120 Alıcılar (Müşteri Carileri)","adet":null,"fark":-800,"defter":1522,"beklenen":2322},{"kod":"party:accounts","ad":"Cari bazında mutabakat (her cari ayrı)","adet":1,"fark":-800,"ornek":["1 Evrak Müşterisi: defter -3478 / kart -2678"]},{"kod":"opening:519","ad":"Açılış Karşılığı (519 Eşleştirilecek Açılış Bakiyeleri = Kasa, cari, banka, stok, taksit ve evrak açılışları + fişler)","adet":1,"fark":-11500,"defter":-50000,"beklenen":-38500}]}
+ -- devirsiz
+   Evrak Müşterisi    liste bak=-3478 kalan=0 gec=0/0 gecTaksit=0 | kart bak=-3478 kalan=0 gecBorc=0/0 gecTaks=400
+   Evrak Tedarikçisi  liste bak=3100 kalan=0 gec=3100/3 gecTaksit=0 | kart bak=3100 kalan=0 gecBorc=3100/3 gecTaks=0
+   Uzman Müşterisi    liste bak=5000 kalan=0 gec=5000/1 gecTaksit=0 | kart bak=5000 kalan=0 gecBorc=5000/1 gecTaks=0
+   grupToplam {'bakiye': 4622, 'taksittenKalan': 0, 'gecikmis': 8100, 'gecikenTaksit': 0}
+   geciken rapor 0 [["Taksit", "0"], ["Tutar", "0,00 TL"], ["Ödenen", "0,00 TL"], ["Kalan", "0,00 TL"]]
+ -- programinDevri
+   Evrak Müşterisi    liste bak=-2678 kalan=1200 gec=0/0 gecTaksit=0 | kart bak=-3478 kalan=1200 gecBorc=0/0 gecTaks=400
+   Evrak Tedarikçisi  liste bak=3100 kalan=0 gec=3100/3 gecTaksit=0 | kart bak=3100 kalan=0 gecBorc=3100/3 gecTaks=0
+   Uzman Müşterisi    liste bak=5000 kalan=0 gec=5000/1 gecTaksit=0 | kart bak=5000 kalan=0 gecBorc=5000/1 gecTaks=0
+   grupToplam {'bakiye': 5422, 'taksittenKalan': 1200, 'gecikmis': 8100, 'gecikenTaksit': 0}
+   geciken rapor 0 [["Taksit", "0"], ["Tutar", "0,00 TL"], ["Ödenen", "0,00 TL"], ["Kalan", "0,00 TL"]]

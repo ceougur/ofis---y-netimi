@@ -1,0 +1,10 @@
+#!/bin/bash
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+V=/dev/shm/d4a5-veri/dok
+export HUKUK_LICENSE_URL=http://127.0.0.1:9
+for kod in ${KODLAR:-eski yeni}; do
+  if [ $kod = eski ]; then R=/dev/shm/d4a5-eski/eski; else R=/home/user/ofis---y-netimi/.claude/worktrees/agent-a137e4a8cc207a12e; fi
+  rm -rf $V && mkdir -p $V/backups && cp -a $S/ana-kabul/temiz-100k/data $V/data || exit 1
+  TZ=UTC timeout -k 5 600 node --disable-warning=ExperimentalWarning $S/d4a5/betik/dok-mutabakat.mjs $R $V 2026-10-08T12:00:00+03:00 $S/d4a5/cikti/hiz/dok-$kod.json; echo "$kod çıkış $?"
+done
+rm -rf $V

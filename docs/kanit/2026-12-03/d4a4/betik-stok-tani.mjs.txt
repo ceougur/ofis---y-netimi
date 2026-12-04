@@ -1,0 +1,29 @@
+// D4a TUR 4 tanı: devir açılış stok hareketlerinde birim fiyatın 4 basamaklı karşılığı var mı (salt okunur).
+import { DatabaseSync } from "node:sqlite";
+const db = new DatabaseSync(process.argv[2], { readOnly: true });
+const rows = db.prepare("SELECT id, qty, unit_price AS price, amount, kind FROM stock_moves WHERE is_opening = 1 AND devir_run <> ''").all();
+let n = 0, inRows = 0, mismatch = 0, sumDiff = 0, notRepresentable = 0, big = 0, outRows = 0, fixable = 0;
+const qtyDec = new Map();
+for (const r of rows) {
+  n++;
+  if (r.kind !== "in") { outRows++; continue; }
+  inRows++;
+  const V = Math.round(r.amount * 100);
+  const units = BigInt(Math.round(r.qty * 1000)) * BigInt(Math.round(r.price * 10000));
+  const check = Number((units + 50_000n) / 100_000n);
+  const dec = (String(r.qty).split(".")[1] || "").length;
+  qtyDec.set(dec, (qtyDec.get(dec) || 0) + 1);
+  if (check !== V) { mismatch++; sumDiff += check - V; }
+  // 4 basamaklı p: round(qty*p*100) = V ve BigInt formülü = V
+  const p0 = Math.round((V / 100 / r.qty) * 10000);
+  let ok = false;
+  for (let k = -3; k <= 3 && !ok; k++) {
+    const p = (p0 + k) / 10000;
+    const a = Math.round(r.qty * p * 100);
+    const b = Number((BigInt(Math.round(r.qty * 1000)) * BigInt(p0 + k) + 50_000n) / 100_000n);
+    if (a === V && b === V) ok = true;
+  }
+  if (ok) fixable++; else notRepresentable++;
+  if (r.qty > 100) big++;
+}
+console.log(JSON.stringify({ n, inRows, outRows, mismatch, sumDiffTL: sumDiff / 100, fixable4dp: fixable, notRepresentable, qtyOver100: big, qtyDecimals: Object.fromEntries(qtyDec) }));

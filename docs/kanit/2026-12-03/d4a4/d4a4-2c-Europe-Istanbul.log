@@ -1,0 +1,139 @@
+TAP version 13
+# (node:3572) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 3 — ön geçiş saf işlevi: devir izi olmayan girdi AYNEN döner (devirsiz dosyada kuyruk değişmez)
+    # Subtest: devir izi yok → aynı nesne; netleşme + kart → net pay toplamı korur
+    ok 1 - devir izi yok → aynı nesne; netleşme + kart → net pay toplamı korur
+      ---
+      duration_ms: 3.778495
+      type: 'test'
+      ...
+    1..1
+ok 1 - D4a TUR 3 — ön geçiş saf işlevi: devir izi olmayan girdi AYNEN döner (devirsiz dosyada kuyruk değişmez)
+  ---
+  duration_ms: 4.949417
+  type: 'suite'
+  ...
+# (node:3572) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3572) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 3 — İş 0 / §15.1 / §15.2: kartlı cariler, gruplar (Cari Listesi, Grup Özeti, Geciken Taksit, taksitler, takvim) devirli = devirsiz
+    # Subtest: kuru koşunun BÜTÜN değişmezleri yeşil ('bekleyen' sınıfı dahil) ve takas geçti
+    ok 1 - kuru koşunun BÜTÜN değişmezleri yeşil ('bekleyen' sınıfı dahil) ve takas geçti
+      ---
+      duration_ms: 0.416293
+      type: 'test'
+      ...
+    # Subtest: sayılar (İş 0 tablosu, d4a3-tasarim §0): devirsiz 2.990 / 2.490 / 1.390 / 4 — devirli AYNI
+    ok 2 - sayılar (İş 0 tablosu, d4a3-tasarim §0): devirsiz 2.990 / 2.490 / 1.390 / 4 — devirli AYNI
+      ---
+      duration_ms: 100.47663
+      type: 'test'
+      ...
+    1..2
+ok 2 - D4a TUR 3 — İş 0 / §15.1 / §15.2: kartlı cariler, gruplar (Cari Listesi, Grup Özeti, Geciken Taksit, taksitler, takvim) devirli = devirsiz
+  ---
+  duration_ms: 4432.809222
+  type: 'suite'
+  ...
+# (node:3572) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 3 — §7 B2–B6 + B9: sıra, bağsız tahsilat kartı kapatmış, alacaklı cari, K'de kapanmış kart, aynı vadeli iki kalem, aynı caride iki kart
+    # Subtest: kuru koşunun BÜTÜN değişmezleri yeşil ve takas geçti
+    ok 1 - kuru koşunun BÜTÜN değişmezleri yeşil ve takas geçti
+      ---
+      duration_ms: 0.562357
+      type: 'test'
+      ...
+    # Subtest: devirli = devirsiz (her cari, her kart, takvim)
+    ok 2 - devirli = devirsiz (her cari, her kart, takvim)
+      ---
+      duration_ms: 98.298993
+      type: 'test'
+      ...
+    1..2
+ok 3 - D4a TUR 3 — §7 B2–B6 + B9: sıra, bağsız tahsilat kartı kapatmış, alacaklı cari, K'de kapanmış kart, aynı vadeli iki kalem, aynı caride iki kart
+  ---
+  duration_ms: 4335.301309
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 3 — §7 B7 / B8: Ocak'ta eski faturaya Kapatılacak Fatura, kapanmış faturaya bağ, iki tarafı ≤K mahsup, yeni yıl faturasıyla mahsup (BM-T2-1 = (b), BM-T4-1)
+    # Subtest: kuru koşunun bütün değişmezleri yeşil (D4a TUR 4: fatura kapama bağı ve mahsup fişleri devir kalemini tanır); takas kancasız geçti
+    ok 1 - kuru koşunun bütün değişmezleri yeşil (D4a TUR 4: fatura kapama bağı ve mahsup fişleri devir kalemini tanır); takas kancasız geçti
+      ---
+      duration_ms: 0.388322
+      type: 'test'
+      ...
+    # Subtest: devirli = devirsiz (cariler, takvim) ve yeni yıl faturası FB3'ün durumu / kalanı aynı
+    ok 2 - devirli = devirsiz (cariler, takvim) ve yeni yıl faturası FB3'ün durumu / kalanı aynı
+      ---
+      duration_ms: 55.7569
+      type: 'test'
+      ...
+    1..2
+ok 4 - D4a TUR 3 — §7 B7 / B8: Ocak'ta eski faturaya Kapatılacak Fatura, kapanmış faturaya bağ, iki tarafı ≤K mahsup, yeni yıl faturasıyla mahsup (BM-T2-1 = (b), BM-T4-1)
+  ---
+  duration_ms: 3677.349766
+  type: 'suite'
+  ...
+# (node:3736) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 4 — 2c: Ocak'ta eski faturaya bağ / mahsup olan şirkette takaslı devir KANCASIZ geçer
+    # Subtest: kuru koşunun bütün değişmezleri yeşil (tabanda: mutabakat-yeni-yil › invoice:offset bağ 1 + mahsup 2)
+    ok 1 - kuru koşunun bütün değişmezleri yeşil (tabanda: mutabakat-yeni-yil › invoice:offset bağ 1 + mahsup 2)
+      ---
+      duration_ms: 2.152531
+      type: 'test'
+      ...
+    # Subtest: takas ölçüm kancası OLMADAN geçer (tabanda: Devir Denetimi Tutmadı)
+    ok 2 - takas ölçüm kancası OLMADAN geçer (tabanda: Devir Denetimi Tutmadı)
+      ---
+      duration_ms: 0.190436
+      type: 'test'
+      ...
+    # Subtest: yeni yılın Mutabakat'ı: Fatura kapama bağı ve mahsup fişleri YEŞİL; cari bakiyeleri devirli = devirsiz
+    ok 3 - yeni yılın Mutabakat'ı: Fatura kapama bağı ve mahsup fişleri YEŞİL; cari bakiyeleri devirli = devirsiz
+      ---
+      duration_ms: 38.644861
+      type: 'test'
+      ...
+    # Subtest: yeni yılda o carilere yazım kapıdan geçer (Borç Yaz 200; bağlı devir kalemi olan cari dahil)
+    ok 4 - yeni yılda o carilere yazım kapıdan geçer (Borç Yaz 200; bağlı devir kalemi olan cari dahil)
+      ---
+      duration_ms: 105.476148
+      type: 'test'
+      ...
+    # Subtest: DİŞ (devirli): var olmayan devir kalemine ve başka carinin devir kalemine bağ KIRMIZI
+    ok 5 - DİŞ (devirli): var olmayan devir kalemine ve başka carinin devir kalemine bağ KIRMIZI
+      ---
+      duration_ms: 392.641118
+      type: 'test'
+      ...
+    # Subtest: DİŞ (devirsiz): iki tarafı boş mahsup ve devir kalemi kalıbındaki bağ devirsiz dosyada KIRMIZI (denetim öncekiyle aynı)
+    ok 6 - DİŞ (devirsiz): iki tarafı boş mahsup ve devir kalemi kalıbındaki bağ devirsiz dosyada KIRMIZI (denetim öncekiyle aynı)
+      ---
+      duration_ms: 262.833537
+      type: 'test'
+      ...
+    # Subtest: BİLİNEN (sınır dışı — routes/accounts.mjs hareket düzeltmesi; rapor BAŞ MİMAR KARARI GEREKİYOR): yeni yılda devir kalemine bağlı tahsilat düzeltilince bağ SESSİZCE boşalır (200, bağ '')
+    ok 7 - BİLİNEN (sınır dışı — routes/accounts.mjs hareket düzeltmesi; rapor BAŞ MİMAR KARARI GEREKİYOR): yeni yılda devir kalemine bağlı tahsilat düzeltilince bağ SESSİZCE boşalır (200, bağ '')
+      ---
+      duration_ms: 71.009561
+      type: 'test'
+      ...
+    1..7
+ok 5 - D4a TUR 4 — 2c: Ocak'ta eski faturaya bağ / mahsup olan şirkette takaslı devir KANCASIZ geçer
+  ---
+  duration_ms: 4984.163436
+  type: 'suite'
+  ...
+1..5
+# tests 14
+# suites 5
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18451.191476

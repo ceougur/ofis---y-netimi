@@ -1,0 +1,7 @@
+=== takas · /dev/shm/d4a5-eski/eski · 3.57 3.18 3.10 4/150 11107
+çıkış 0
+=== zorla · /dev/shm/d4a5-eski/eski · 4.34 3.51 3.22 9/236 11899
+Terminated
+çıkış 143
+=== zorla · /dev/shm/d4a5-eski/eski · 5.97 5.00 3.90 6/242 12705
+çıkış 0

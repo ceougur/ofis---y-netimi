@@ -1,0 +1,141 @@
+HIZ · parça devir · ESKİ · TZ Europe/Istanbul · kod /dev/shm/d4a2d-eski @ f8427f47e · nproc 4 · başta 1.14 1.76 1.87 1/145 4519  · 04:56:29
+{
+ "K": "2025-12-31",
+ "today": "2026-10-10",
+ "sirket": "001",
+ "yukBasta": "1.14 1.76 1.87 1/152 4529",
+ "yukSonda": "1.19 1.60 1.80 1/156 4593",
+ "acilisMs": 23322,
+ "toplamDevirMs": 52270,
+ "durum": "done",
+ "nedenler": [],
+ "uyarilar": [
+  "Program Yeniden Başlatılacak"
+ ],
+ "takas": {
+  "yontem": "yeniden-baslatma",
+  "adimlar": [
+   {
+    "ad": "arsiv",
+    "deneme": 1
+   }
+  ],
+  "canliKopyaIleAyni": null
+ },
+ "isParcacigiSureleri": {
+  "kopya": 834,
+  "plan": 18010,
+  "arsiv": 8333,
+  "yeni-yil": 3892,
+  "degismez": 17403
+ },
+ "asamalar": [
+  {
+   "asama": "on-izleme",
+   "ms": 15650,
+   "olayDongusuEnCokMs": 163,
+   "p99Ms": 12
+  },
+  {
+   "asama": "baslat",
+   "ms": 540,
+   "olayDongusuEnCokMs": 141,
+   "p99Ms": 141
+  },
+  {
+   "asama": "kip",
+   "ms": 1204,
+   "olayDongusuEnCokMs": 22,
+   "p99Ms": 22
+  },
+  {
+   "asama": "yedek",
+   "ms": 0,
+   "olayDongusuEnCokMs": 0,
+   "p99Ms": 0
+  },
+  {
+   "asama": "alan",
+   "ms": 1039,
+   "olayDongusuEnCokMs": 11,
+   "p99Ms": 11
+  },
+  {
+   "asama": "kopya",
+   "ms": 18009,
+   "olayDongusuEnCokMs": 90,
+   "p99Ms": 12
+  },
+  {
+   "asama": "plan",
+   "ms": 8333,
+   "olayDongusuEnCokMs": 18,
+   "p99Ms": 12
+  },
+  {
+   "asama": "arsiv",
+   "ms": 3892,
+   "olayDongusuEnCokMs": 17,
+   "p99Ms": 11
+  },
+  {
+   "asama": "yeni-yil",
+   "ms": 17403,
+   "olayDongusuEnCokMs": 33,
+   "p99Ms": 11
+  },
+  {
+   "asama": "degismez",
+   "ms": 1325,
+   "olayDongusuEnCokMs": 79,
+   "p99Ms": 24
+  },
+  {
+   "asama": "takas-kapat",
+   "ms": 2,
+   "olayDongusuEnCokMs": 0,
+   "p99Ms": 0
+  },
+  {
+   "asama": "takas-hazirlik",
+   "ms": 0,
+   "olayDongusuEnCokMs": 0,
+   "p99Ms": 0
+  },
+  {
+   "asama": "takas-sahipsiz",
+   "ms": 0,
+   "olayDongusuEnCokMs": 0,
+   "p99Ms": 0
+  },
+  {
+   "asama": "takas-arsiv",
+   "ms": 5,
+   "olayDongusuEnCokMs": 0,
+   "p99Ms": 0
+  },
+  {
+   "asama": "takas-kayit",
+   "ms": 6,
+   "olayDongusuEnCokMs": 0,
+   "p99Ms": 0
+  },
+  {
+   "asama": "takas-rapor",
+   "ms": 511,
+   "olayDongusuEnCokMs": 15,
+   "p99Ms": 15
+  },
+  {
+   "asama": "yeniden-acilis",
+   "ms": 0,
+   "olayDongusuEnCokMs": 0,
+   "p99Ms": 0
+  }
+ ],
+ "dosyaBoylari": {
+  "arsiv": 272908288,
+  "yeniYil": 257916928
+ }
+}
+çıkış 0 · sonda 1.17 1.59 1.80 1/145 4594 · bitti 04:58:00

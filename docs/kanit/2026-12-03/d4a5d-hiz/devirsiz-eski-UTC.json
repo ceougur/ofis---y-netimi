@@ -1,0 +1,129 @@
+{
+ "load": "1.67 2.61 4.18 3/143 27023",
+ "yollar": {
+  "Ana Defter (tam)": {
+   "status": 200,
+   "sha": "a0ddc02862ecdc9f",
+   "bytes": 6277,
+   "soguk": 3839,
+   "sicakMedyan": 3758,
+   "donguEnCokMs": 3831
+  },
+  "Ana Defter (2026)": {
+   "status": 200,
+   "sha": "2ecc0979962f4762",
+   "bytes": 6477,
+   "soguk": 3920,
+   "sicakMedyan": 3632,
+   "donguEnCokMs": 3632
+  },
+  "Mutabakat": {
+   "status": 200,
+   "sha": "ce0461118c451b29",
+   "bytes": 11141,
+   "soguk": 10157,
+   "sicakMedyan": 8132,
+   "donguEnCokMs": 8133
+  },
+  "Şüpheli Alacaklar Raporu (tümü)": {
+   "status": 200,
+   "sha": "02443c0221239ea6",
+   "bytes": 17065,
+   "soguk": 5,
+   "sicakMedyan": 3,
+   "donguEnCokMs": 5
+  },
+  "Şüpheli Alacaklar Raporu (açık)": {
+   "status": 200,
+   "sha": "b000d26b06b7743a",
+   "bytes": 1927,
+   "soguk": 2,
+   "sicakMedyan": 2,
+   "donguEnCokMs": 0
+  },
+  "şüpheli carilerin kartı": {
+   "adet": 2,
+   "sha": "90876d47ec5e5f40",
+   "bytes": 56040,
+   "soguk": 146,
+   "sicakMedyan": 135,
+   "donguEnCokMs": 69
+  },
+  "şüpheli carilerin şüpheli listesi": {
+   "adet": 2,
+   "sha": "f8927e1256f1cfa7",
+   "bytes": 20782,
+   "soguk": 10,
+   "sicakMedyan": 6,
+   "donguEnCokMs": 5
+  },
+  "Evrak Listesi": {
+   "status": 200,
+   "sha": "f36a73ef0cbbd9e2",
+   "bytes": 302576,
+   "soguk": 384,
+   "sicakMedyan": 313,
+   "donguEnCokMs": 359
+  },
+  "40 evrak kartı (faturalı önce)": {
+   "adet": 40,
+   "sha": "b35bc4f19c21dfc1",
+   "bytes": 102991,
+   "soguk": 76,
+   "sicakMedyan": 66,
+   "donguEnCokMs": 8
+  },
+  "Banka Genel Bakış": {
+   "status": 200,
+   "sha": "cb4acfafdfd0fdce",
+   "bytes": 1106,
+   "soguk": 291,
+   "sicakMedyan": 61,
+   "donguEnCokMs": 63
+  },
+  "Hesabı Atanmamış Eski Hareketler": {
+   "status": 200,
+   "sha": "65448cb28354734a",
+   "bytes": 433241,
+   "soguk": 1002,
+   "sicakMedyan": 1153,
+   "donguEnCokMs": 1151
+  },
+  "türetme (süzgeçsiz)": {
+   "sha": "7de26a4794289bc3",
+   "bytes": 48983008,
+   "soguk": 3788,
+   "sicakMedyan": 3639,
+   "donguEnCokMs": 0
+  },
+  "türetme (süzgeç: 40 cari)": {
+   "sha": "a4418fde3783130b",
+   "bytes": 1090893,
+   "soguk": 122,
+   "sicakMedyan": 87,
+   "donguEnCokMs": 0
+  },
+  "türetme (süzgeç: 40 evrak)": {
+   "sha": "0b89a1167ad2a5bd",
+   "bytes": 29690,
+   "soguk": 5,
+   "sicakMedyan": 3,
+   "donguEnCokMs": 0
+  },
+  "türetme (süzgeç: şüpheli carileri)": {
+   "sha": "68da9dba945e742c",
+   "bytes": 32947,
+   "soguk": 3,
+   "sicakMedyan": 3,
+   "donguEnCokMs": 0
+  },
+  "519 beklenen (ledger-opening)": {
+   "sha": "ed54f285d7e92015",
+   "bytes": 190,
+   "soguk": 184,
+   "sicakMedyan": 222,
+   "donguEnCokMs": 0
+  }
+ },
+ "loadEnd": "1.37 2.33 3.97 1/139 27117"
+}

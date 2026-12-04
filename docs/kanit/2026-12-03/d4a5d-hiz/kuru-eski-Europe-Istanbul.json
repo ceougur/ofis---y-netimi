@@ -1,0 +1,359 @@
+{
+ "load": "1.30 1.52 2.35",
+ "drafts": 424,
+ "failed": 0,
+ "previewMs": 18345,
+ "previewState": "done",
+ "onDenetim": {
+  "durdurur": [],
+  "uyarir": [
+   {
+    "kod": "aralik-mahsubu",
+    "seviye": "uyarir",
+    "baslik": "Önce Aralık Mahsubunu Yapın",
+    "neOldu": "Aralık 2026 KDV Mahsup Fişi yapılmamış.",
+    "neden": "Devirden sonra yalnız Devri Yenile ile yapılabilir; Aralık 2026 indirilecek ve hesaplanan KDV'si yeni yılın hiçbir mahsubuna girmez.",
+    "neYapmali": [
+     "Vergi › KDV Mahsup Fişi'nde Aralık mahsubunu yapın.",
+     "Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın."
+    ],
+    "nereye": {
+     "ekran": "Vergi › KDV Mahsup Fişi",
+     "hedef": "tax:vat-offset"
+    },
+    "git": {
+     "ekran": "Vergi › KDV Mahsup Fişi",
+     "hedef": "tax:vat-offset"
+    },
+    "metin": "Aralık 2026 KDV Mahsup Fişi yapılmamış. Devirden sonra yalnız Devri Yenile ile yapılabilir; Aralık 2026 indirilecek ve hesaplanan KDV'si yeni yılın hiçbir mahsubuna girmez. Yapılacaklar: (1) Vergi › KDV Mahsup Fişi'nde Aralık mahsubunu yapın. (2) Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın. Gidilecek yer: Vergi › KDV Mahsup Fişi.",
+    "belirgin": true
+   },
+   {
+    "kod": "yeniden-baslatma",
+    "seviye": "uyarir",
+    "baslik": "Program Yeniden Başlatılacak",
+    "neOldu": "İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir.",
+    "neden": "Devir sırasında öbür kullanıcıların bağlantısı kesilir.",
+    "neYapmali": [
+     "Devirden önce öbür kullanıcılara haber verin."
+    ],
+    "nereye": {
+     "ekran": "Ayarlar › Yıl Sonu Devri",
+     "hedef": "devir:wizard"
+    },
+    "git": {
+     "ekran": "Ayarlar › Yıl Sonu Devri",
+     "hedef": "devir:wizard"
+    },
+    "metin": "İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir. Devir sırasında öbür kullanıcıların bağlantısı kesilir. Yapılacak: Devirden önce öbür kullanıcılara haber verin. Gidilecek yer: Ayarlar › Yıl Sonu Devri."
+   },
+   {
+    "kod": "erken-devir",
+    "seviye": "uyarir",
+    "baslik": "Aralık Belgeleri Tamamlandı mı?",
+    "neOldu": "Son işlem tarihinin üzerinden 10 gün geçti.",
+    "neden": "Geç gelen Aralık belgesi devirden sonra yalnız Devri Yenile ile girilebilir.",
+    "neYapmali": [
+     "Aralık faturalarının geldiğini ve Aralık beyannamesinin verildiğini denetleyin."
+    ],
+    "nereye": {
+     "ekran": "Faturalar",
+     "hedef": "invoices"
+    },
+    "git": {
+     "ekran": "Faturalar",
+     "hedef": "invoices"
+    },
+    "metin": "Son işlem tarihinin üzerinden 10 gün geçti. Geç gelen Aralık belgesi devirden sonra yalnız Devri Yenile ile girilebilir. Yapılacak: Aralık faturalarının geldiğini ve Aralık beyannamesinin verildiğini denetleyin. Gidilecek yer: Faturalar."
+   }
+  ],
+  "gecebilir": true
+ },
+ "dryMs": 52138,
+ "dryState": "stopped",
+ "dryDegismezler": [
+  {
+   "kod": "arsiv-k-sonrasi-satir",
+   "ad": "Arşivde Kesim Gününden Sonra Satır Yok",
+   "dosya": "arsiv",
+   "kabul": true,
+   "ok": true
+  },
+  {
+   "kod": "arsiv-k-sonrasi-madde",
+   "ad": "Arşivde Kesim Gününden Sonra Ana Defter Maddesi Yok",
+   "dosya": "arsiv",
+   "kabul": true,
+   "ok": true
+  },
+  {
+   "kod": "yeni-k-oncesi-satir",
+   "ad": "Yeni Yılda Kesim Günü ve Öncesi Satır Yok (Budanan Tablolar)",
+   "dosya": "yeni-yil",
+   "kabul": true,
+   "ok": true
+  },
+  {
+   "kod": "yeni-k-oncesi-madde",
+   "ad": "Yeni Yılda Kesim Günü ve Öncesi Tarihli Ana Defter Maddesi Yok",
+   "dosya": "yeni-yil",
+   "kabul": false,
+   "ok": false,
+   "ayrinti": {
+    "madde": 2,
+    "ornek": [
+     {
+      "id": "doubtful-take:dbt-3e9c5034-0401-4824-805b-b2699b4e2550",
+      "tarih": "2026-09-15"
+     },
+     {
+      "id": "doubtful-take:dbt-850fe438-48b3-4419-bec8-7783375ea976",
+      "tarih": "2026-10-03"
+     }
+    ]
+   }
+  },
+  {
+   "kod": "arsiv-sonuc-sifir",
+   "ad": "Arşiv Kapanıştan Sonra 6 / 7 Sınıfı Sıfır",
+   "dosya": "arsiv",
+   "kabul": true,
+   "ok": true
+  },
+  {
+   "kod": "arsiv-donem-sonucu",
+   "ad": "Arşiv 590 / 591 = Planın Dönem Sonucu",
+   "dosya": "arsiv",
+   "kabul": true,
+   "ok": true
+  },
+  {
+   "kod": "arsiv-kapanis-bakiyeleri",
+   "ad": "Arşiv Hesap Bakiyeleri = Planın Kapanış Bakiyeleri (Hesap, Alt Hesap, Cari)",
+   "dosya": "arsiv",
+   "kabul": true,
+   "ok": true
+  },
+  {
+   "kod": "arsiv-kilit",
+   "ad": "Arşiv Kilidi ve Donmuş Defter Kapsamı = Kesim Günü",
+   "dosya": "arsiv",
+   "kabul": true,
+   "ok": true,
+   "ayrinti": {
+    "kilit": "2026-12-31",
+    "kapsam": "2026-12-31"
+   }
+  },
+  {
+   "kod": "yeni-kilit",
+   "ad": "Yeni Yıl Kilidi, Kapsamı ve Devir Tabanı",
+   "dosya": "yeni-yil",
+   "kabul": true,
+   "ok": true,
+   "ayrinti": {
+    "kilit": "2026-12-31",
+    "kapsam": "2026-12-31",
+    "taban": "2026-12-31",
+    "beklenenKilit": "2026-12-31"
+   }
+  },
+  {
+   "kod": "tablo-kurali",
+   "ad": "Şemadaki Her Tablonun Devir Kuralı Var",
+   "dosya": "iki-dosya",
+   "kabul": true,
+   "ok": true
+  },
+  {
+   "kod": "tablo-sayilari",
+   "ad": "Tablo Sayıları (Arşiv ≤K + Yeni Yıl >K = Devir Öncesi; Dokunulmazlar Aynı)",
+   "dosya": "iki-dosya",
+   "kabul": true,
+   "ok": true
+  },
+  {
+   "kod": "stok-urun",
+   "ad": "Stok Ürün Ürün: Arşiv Kesim Günü Miktarı = Yeni Yıl Açılışı (Miktar ve Değer)",
+   "dosya": "iki-dosya",
+   "kabul": true,
+   "ok": true
+  },
+  {
+   "kod": "devirli-devirsiz",
+   "ad": "Hesap Bazında Devirli = Devirsiz (Tek Borç Sırasına Bağlı Olmayan Hesaplar)",
+   "dosya": "yeni-yil",
+   "kabul": true,
+   "ok": false,
+   "ayrinti": {
+    "farklar": [
+     {
+      "anahtar": "102|102.00|",
+      "hesap": "102",
+      "beklenenMinor": 398961341,
+      "bulunanMinor": 0,
+      "farkMinor": -398961341
+     },
+     {
+      "anahtar": "108|108.00|",
+      "hesap": "108",
+      "beklenenMinor": 5583243327,
+      "bulunanMinor": 0,
+      "farkMinor": -5583243327
+     }
+    ],
+    "adet": 2
+   }
+  },
+  {
+   "kod": "devirli-devirsiz-bekleyen",
+   "ad": "Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı — D4a TUR 2 ve G-3 Bekleniyor)",
+   "dosya": "yeni-yil",
+   "kabul": false,
+   "ok": false,
+   "ayrinti": {
+    "farklar": [
+     {
+      "anahtar": "120||account-2242338a-e304-479c-860e-559607894371",
+      "hesap": "120",
+      "beklenenMinor": 0,
+      "bulunanMinor": -169070,
+      "farkMinor": -169070
+     },
+     {
+      "anahtar": "336|336.90|",
+      "hesap": "336",
+      "beklenenMinor": -3867559036,
+      "bulunanMinor": 0,
+      "farkMinor": 3867559036
+     },
+     {
+      "anahtar": "519||",
+      "hesap": "519",
+      "beklenenMinor": -3831547116,
+      "bulunanMinor": -1716732414,
+      "farkMinor": 2114814702
+     }
+    ],
+    "adet": 3
+   }
+  },
+  {
+   "kod": "mutabakat-arsiv",
+   "ad": "Mutabakat Testi (Arşiv)",
+   "dosya": "arsiv",
+   "kabul": true,
+   "ok": true
+  },
+  {
+   "kod": "mutabakat-yeni-yil",
+   "ad": "Mutabakat Testi (Yeni Yıl)",
+   "dosya": "yeni-yil",
+   "kabul": false,
+   "ok": false,
+   "ayrinti": {
+    "kirmizi": [
+     {
+      "kod": "doubtful:balance",
+      "ad": "Şüpheli Alacak — Carinin Normal Alacağı Eksi Değil (120 = kart − açık şüpheli ≥ 0)",
+      "adet": 1,
+      "ornek": [
+       "Şüpheli Müşteri B T11: 120 = -1690.70 (açık şüpheli 1690.70; geriye tarihli tahsilat/alacak kaydın tarihinden önce)"
+      ]
+     },
+     {
+      "kod": "doubtful:records",
+      "ad": "Şüpheli Alacak Kayıtları (kayıt = başlık = karşılık = değersiz satırı)",
+      "adet": 2,
+      "ornek": [
+       "dbt-3e9c5034-0401-4824-805b-b2699b4e2550 (Şüpheli Müşteri B T11): Şüpheli Alacağa Al başlığı yok, etkin değil ya da kayıtla uyuşmuyor",
+       "dbt-850fe438-48b3-4419-bec8-7783375ea976 (Şüpheli Müşteri B T11): Şüpheli Alacağa Al başlığı yok, etkin değil ya da kayıtla uyuşmuyor"
+      ]
+     },
+     {
+      "kod": "ledger:rule-diff",
+      "ad": "Kural Değişikliği Farkı (Kilitli Dönem: 31.12.2026 ve Öncesi)",
+      "adet": 2,
+      "fark": 1690.7,
+      "ornek": [
+       "doubtful-take:dbt-3e9c5034-0401-4824-805b-b2699b4e2550 (15.09.2026) · donmuş defterde yok",
+       "doubtful-take:dbt-850fe438-48b3-4419-bec8-7783375ea976 (03.10.2026) · donmuş defterde yok"
+      ]
+     },
+     {
+      "kod": "stock:opening",
+      "ad": "Açılış Stoku ↔ Ana Defter (B 153 / A 519)",
+      "adet": 903,
+      "ornek": [
+       "stock-open:devir-2026-stok-stock-26ff6061-a748-499a-abec-0c19f9cb724e: defter 153 679934.81 / 519 679934.81 · hareket 679934.83",
+       "stock-open:devir-2026-stok-stock-26ff6061-a748-499a-abec-0c19f9cb724e~1: defter 153 679955.64 / 519 679955.64 · hareket 679955.62",
+       "stock-open:devir-2026-stok-stock-26ff6061-a748-499a-abec-0c19f9cb724e~10: defter 153 679955.64 / 519 679955.64 · hareket 679955.62",
+       "stock-open:devir-2026-stok-stock-26ff6061-a748-499a-abec-0c19f9cb724e~100: defter 153 679934.81 / 519 679934.81 · hareket 679934.83",
+       "stock-open:devir-2026-stok-stock-26ff6061-a748-499a-abec-0c19f9cb724e~101: defter 153 679955.64 / 519 679955.64 · hareket 679955.62"
+      ]
+     },
+     {
+      "kod": "opening:519",
+      "ad": "Açılış Karşılığı (519 Eşleştirilecek Açılış Bakiyeleri = Kasa, cari, banka, stok, taksit ve evrak açılışları + fişler)",
+      "adet": 1,
+      "fark": -7.97,
+      "defter": -17167324.14,
+      "beklenen": -17167316.17
+     },
+     {
+      "kod": "invoice:cheque",
+      "ad": "Fatura ↔ çek/senet bağı",
+      "adet": 5,
+      "ornek": [
+       "cheque-180808c2-856d-4a3b-8d79-fa05b663ffbf~3",
+       "cheque-180808c2-856d-4a3b-8d79-fa05b663ffbf~7",
+       "cheque-180808c2-856d-4a3b-8d79-fa05b663ffbf~11",
+       "cheque-180808c2-856d-4a3b-8d79-fa05b663ffbf~15",
+       "cheque-180808c2-856d-4a3b-8d79-fa05b663ffbf~19"
+      ]
+     },
+     {
+      "kod": "cheque:collections",
+      "ad": "Tahsildeki Çek ve Senetler (101.02 + 121.02 = bankaya tahsile verilen evrak)",
+      "adet": 8,
+      "fark": 0,
+      "defter": 6424.27,
+      "beklenen": 6424.27,
+      "ornek": [
+       "chqcol-0mwbi7u9f0000-bd31208d-2d6c-48ca (pending): verilme başlığı yok ya da kayıtla uyuşmuyor",
+       "chqcol-0mwbi7u9f0000-bd31208d-2d6c-48ca (pending): verilme tarihi (21.08.2026) hesabın açılışından (01.01.2027) önce; hesabın açılışını Banka → Hesap Detayı → Açılışı Düzelt ile veriliş gününe ya da öncesine alın",
+       "chqcol-0mwbi7u9f0000-bd31208d-2d6c-48ca (pending): verilme başlığı etkin değil",
+       "chqcol-0mwbi7u9f0000-bd31208d-2d6c-48ca (pending): evrak tutarı 4327.14 / verilme 0",
+       "chqcol-0mwbi7wcq0000-5fbaf284-56fa-429b (pending): verilme başlığı yok ya da kayıtla uyuşmuyor"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "dryError": [
+  {
+   "kod": "degismez",
+   "seviye": "durdurur",
+   "baslik": "Devir Denetimi Tutmadı",
+   "neOldu": "Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Tek Borç Sırasına Bağlı Olmayan Hesaplar).",
+   "neden": "Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı.",
+   "neYapmali": [
+    "Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın.",
+    "Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin.",
+    "Sorun sürerse Devir Raporu'nu destek ekibine iletin."
+   ],
+   "nereye": {
+    "ekran": "Yönetim › Sistem › Mutabakat Testi",
+    "hedef": "admin:integrity"
+   },
+   "git": {
+    "ekran": "Yönetim › Sistem › Mutabakat Testi",
+    "hedef": "admin:integrity"
+   },
+   "metin": "Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Tek Borç Sırasına Bağlı Olmayan Hesaplar). Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı. Yapılacaklar: (1) Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın. (2) Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin. (3) Sorun sürerse Devir Raporu'nu destek ekibine iletin. Gidilecek yer: Yönetim › Sistem › Mutabakat Testi. Verileriniz değişmedi; hazırlanan kopyalar silindi.",
+   "guvence": "Verileriniz değişmedi; hazırlanan kopyalar silindi."
+  }
+ ],
+ "loadEnd": "1.84 1.61 2.32"
+}

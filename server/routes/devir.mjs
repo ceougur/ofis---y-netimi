@@ -660,7 +660,9 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     if (mode === "takas" && !__devirUygulamaTest.olcumSartAtla) {
       // TUR 2 başlatma redleri (tasarım notu §1): açılışı bu sürümde yazılamayan banka / POS bakiyesi; 001'de bekleyen geri yükleme.
       const banka = previewData.plan?.newYear?.banka || [];
-      const atanmamis = banka.filter(row => row.atanmamis && row.minor).map(row => ({ hesap: row.hesap, alt: row.alt, ad: row.ad, minor: row.minor }));
+      // 2.5.2 D4a TUR 5 (2a; S-D4B2-1 = A): hesabı atanmamış 102.00 / 108.00 bakiyesi yeni yılda AYNI alt hesaba K+1 açılışıyla yazılır (lib/devir/apply.mjs writeOpenings) — artık
+      // başlatma reddi değil. Sahibi bulunamayan başka alt hesap (ör. silinmiş kart / kredi hesabının 309 / 300 bakiyesi) açılışı yazılamadığından ret AYNEN.
+      const atanmamis = banka.filter(row => row.atanmamis && row.minor && !((row.hesap === "102" && row.alt === "102.00") || (row.hesap === "108" && row.alt === "108.00"))).map(row => ({ hesap: row.hesap, alt: row.alt, ad: row.ad, minor: row.minor }));
       if (atanmamis.length) throw refuse(409, devirTakasIletisi("atanmamis-banka", { kalemler: atanmamis, kesim: cutoff }));
       const pos = banka.filter(row => row.posTerminali && !row.bankaHesabi && row.minor).map(row => ({ alt: row.alt, ad: row.ad, minor: row.minor }));
       if (pos.length) throw refuse(409, devirTakasIletisi("pos-bekleyen", { kalemler: pos, kesim: cutoff }));

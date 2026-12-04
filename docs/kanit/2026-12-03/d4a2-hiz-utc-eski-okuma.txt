@@ -1,0 +1,51 @@
+HIZ · parça okuma · ESKİ · TZ UTC · kod /dev/shm/d4a2d-eski @ f8427f47e · nproc 4 · başta 1.36 1.38 1.54 1/142 15468  · 05:34:48
+kod /dev/shm/d4a2d-eski · veri /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a2d/hiz-kopya · yük (başta) 1.36 1.38 1.54 · TZ UTC
+açılış 22281 ms
+veri: {"a":1484,"e":102295,"i":34026,"p":13992,"c":11660}; ölçülen cari account-d002cfb7-3833-49e3-bf65-2efc30940e4f (129 satır)
+tur 1 · yük 1.25 1.36 1.53
+  Ana Defter (yıl): 200 · 3518.5 ms · olay döngüsü en çok 3506.4 ms
+  Mutabakat Testi: 200 · 9322.5 ms · olay döngüsü en çok 9319.7 ms
+  Cari kartı (en çok satırlı): 200 · 211.4 ms · olay döngüsü en çok 0 ms
+  KDV mahsup ön izlemesi (2026-09): 200 · 5552.7 ms · olay döngüsü en çok 5553.3 ms
+  KDV Özeti (yıl): 200 · 2551.9 ms · olay döngüsü en çok 0 ms
+  Alacak Yaşlandırma: 200 · 2141.2 ms · olay döngüsü en çok 0 ms
+  Dönem Kilidi görünümü: 200 · 4.1 ms · olay döngüsü en çok 0 ms
+  Mizan (rapor, bu yıl): 200 · 1543.4 ms · olay döngüsü en çok 0 ms
+  Yevmiye (rapor, bu yıl): 200 · 2201.9 ms · olay döngüsü en çok 0 ms
+  Cari Ekstre (en çok satırlı, bu yıl): 200 · 161.1 ms · olay döngüsü en çok 0 ms
+  Cari Listesi: 200 · 779.8 ms · olay döngüsü en çok 0 ms
+  Takvim (dues): 200 · 2045.8 ms · olay döngüsü en çok 10.5 ms
+  Anlık Durum: 200 · 2536.4 ms · olay döngüsü en çok 2535.5 ms
+  Açık Faturalar: 200 · 707.1 ms · olay döngüsü en çok 0 ms
+tur 2 · yük 1.14 1.32 1.51
+  Ana Defter (yıl): 200 · 3584.5 ms · olay döngüsü en çok 0 ms
+  Mutabakat Testi: 200 · 7287.9 ms · olay döngüsü en çok 0 ms
+  Cari kartı (en çok satırlı): 200 · 175.4 ms · olay döngüsü en çok 0 ms
+  KDV mahsup ön izlemesi (2026-09): 200 · 4353.6 ms · olay döngüsü en çok 0 ms
+  KDV Özeti (yıl): 200 · 2214.5 ms · olay döngüsü en çok 0 ms
+  Alacak Yaşlandırma: 200 · 1910.2 ms · olay döngüsü en çok 1909.5 ms
+  Dönem Kilidi görünümü: 200 · 2.6 ms · olay döngüsü en çok 0 ms
+  Mizan (rapor, bu yıl): 200 · 1675.2 ms · olay döngüsü en çok 0 ms
+  Yevmiye (rapor, bu yıl): 200 · 2254.1 ms · olay döngüsü en çok 0 ms
+  Cari Ekstre (en çok satırlı, bu yıl): 200 · 184.3 ms · olay döngüsü en çok 183 ms
+  Cari Listesi: 200 · 769.5 ms · olay döngüsü en çok 0 ms
+  Takvim (dues): 200 · 272.1 ms · olay döngüsü en çok 8 ms
+  Anlık Durum: 200 · 142.2 ms · olay döngüsü en çok 132.6 ms
+  Açık Faturalar: 200 · 676.2 ms · olay döngüsü en çok 670.6 ms
+tur 3 · yük 1.25 1.32 1.51
+  Ana Defter (yıl): 200 · 3075.4 ms · olay döngüsü en çok 3074.4 ms
+  Mutabakat Testi: 200 · 7277.4 ms · olay döngüsü en çok 0 ms
+  Cari kartı (en çok satırlı): 200 · 164.3 ms · olay döngüsü en çok 0 ms
+  KDV mahsup ön izlemesi (2026-09): 200 · 4313.6 ms · olay döngüsü en çok 0 ms
+  KDV Özeti (yıl): 200 · 2273.3 ms · olay döngüsü en çok 2271.2 ms
+  Alacak Yaşlandırma: 200 · 2058.1 ms · olay döngüsü en çok 0 ms
+  Dönem Kilidi görünümü: 200 · 2.3 ms · olay döngüsü en çok 0 ms
+  Mizan (rapor, bu yıl): 200 · 1642.9 ms · olay döngüsü en çok 0 ms
+  Yevmiye (rapor, bu yıl): 200 · 2112.4 ms · olay döngüsü en çok 2111.8 ms
+  Cari Ekstre (en çok satırlı, bu yıl): 200 · 161.1 ms · olay döngüsü en çok 0 ms
+  Cari Listesi: 200 · 684.4 ms · olay döngüsü en çok 0 ms
+  Takvim (dues): 200 · 253 ms · olay döngüsü en çok 6.9 ms
+  Anlık Durum: 200 · 136.9 ms · olay döngüsü en çok 130.3 ms
+  Açık Faturalar: 200 · 868.2 ms · olay döngüsü en çok 867.2 ms
+yük (sonda) 1.16 1.30 1.49
+çıkış 0 · sonda 1.16 1.30 1.49 1/139 15832 · bitti 05:36:35

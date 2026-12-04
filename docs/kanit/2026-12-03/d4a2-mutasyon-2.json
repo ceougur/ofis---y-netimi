@@ -1,0 +1,75 @@
+[
+ {
+  "mutant": "M15 beklenen 190'a KDV açılışı eklenmiyor",
+  "dosya": "server/routes/ledger.mjs",
+  "UTC": {
+   "cikis": "SURE-SINIRI",
+   "tests": -1,
+   "pass": -1,
+   "fail": -1,
+   "cancelled": -1,
+   "sn": 180,
+   "kirmizi": [
+    "D4a tur 2 — KDV açılışı (G-3): Ocak mahsubu ve KDV Özeti devirli = devirsiz"
+   ]
+  },
+  "Europe/Istanbul": {
+   "cikis": "SURE-SINIRI",
+   "tests": -1,
+   "pass": -1,
+   "fail": -1,
+   "cancelled": -1,
+   "sn": 180,
+   "kirmizi": [
+    "D4a tur 2 — KDV açılışı (G-3): Ocak mahsubu ve KDV Özeti devirli = devirsiz"
+   ]
+  },
+  "durum": "BELİRSİZ (süre sınırı)"
+ },
+ {
+  "mutant": "M16 devir kartı silme / tutar korumasının kimliği boş",
+  "dosya": "server/routes/plans.mjs",
+  "UTC": {
+   "cikis": 0,
+   "tests": 24,
+   "pass": 24,
+   "fail": 0,
+   "cancelled": 0,
+   "sn": 6,
+   "kirmizi": []
+  },
+  "Europe/Istanbul": {
+   "cikis": 0,
+   "tests": 24,
+   "pass": 24,
+   "fail": 0,
+   "cancelled": 0,
+   "sn": 6,
+   "kirmizi": []
+  },
+  "durum": "YAŞADI"
+ },
+ {
+  "mutant": "M17 beklenen tutarda KDV açılışı okunmuyor",
+  "dosya": "server/routes/ledger.mjs",
+  "UTC": {
+   "cikis": 0,
+   "tests": 24,
+   "pass": 24,
+   "fail": 0,
+   "cancelled": 0,
+   "sn": 6,
+   "kirmizi": []
+  },
+  "Europe/Istanbul": {
+   "cikis": 0,
+   "tests": 24,
+   "pass": 24,
+   "fail": 0,
+   "cancelled": 0,
+   "sn": 7,
+   "kirmizi": []
+  },
+  "durum": "YAŞADI"
+ }
+]

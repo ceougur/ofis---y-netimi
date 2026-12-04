@@ -1,0 +1,380 @@
+[
+ {
+  "mutant": "M01 G-3 yazılmıyor",
+  "dosya": "server/lib/devir/apply.mjs",
+  "UTC": {
+   "cikis": 1,
+   "tests": 24,
+   "pass": 21,
+   "fail": 3,
+   "cancelled": 0,
+   "sn": 7,
+   "kirmizi": [
+    "D4a tur 2 — KDV açılışı (G-3): Ocak mahsubu ve KDV Özeti devirli = devirsiz"
+   ]
+  },
+  "Europe/Istanbul": {
+   "cikis": 1,
+   "tests": 24,
+   "pass": 21,
+   "fail": 3,
+   "cancelled": 0,
+   "sn": 8,
+   "kirmizi": [
+    "D4a tur 2 — KDV açılışı (G-3): Ocak mahsubu ve KDV Özeti devirli = devirsiz"
+   ]
+  },
+  "durum": "YAKALANDI"
+ },
+ {
+  "mutant": "M02 G-3 dönem boyutu yok sayılıyor (yazım)",
+  "dosya": "server/lib/devir/apply.mjs",
+  "UTC": {
+   "cikis": 0,
+   "tests": 24,
+   "pass": 24,
+   "fail": 0,
+   "cancelled": 0,
+   "sn": 7,
+   "kirmizi": []
+  },
+  "Europe/Istanbul": {
+   "cikis": 0,
+   "tests": 24,
+   "pass": 24,
+   "fail": 0,
+   "cancelled": 0,
+   "sn": 8,
+   "kirmizi": []
+  },
+  "durum": "YAŞADI"
+ },
+ {
+  "mutant": "M03 G-3 190 devri önceki güne değil açılış gününe (KDV Özeti)",
+  "dosya": "server/routes/tax.mjs",
+  "UTC": {
+   "cikis": 1,
+   "tests": 24,
+   "pass": 23,
+   "fail": 1,
+   "cancelled": 0,
+   "sn": 10,
+   "kirmizi": [
+    "D4a tur 2 — KDV açılışı (G-3): Ocak mahsubu ve KDV Özeti devirli = devirsiz"
+   ]
+  },
+  "Europe/Istanbul": {
+   "cikis": 1,
+   "tests": 24,
+   "pass": 23,
+   "fail": 1,
+   "cancelled": 0,
+   "sn": 9,
+   "kirmizi": [
+    "D4a tur 2 — KDV açılışı (G-3): Ocak mahsubu ve KDV Özeti devirli = devirsiz"
+   ]
+  },
+  "durum": "YAKALANDI"
+ },
+ {
+  "mutant": "M04 G-4 yazılmıyor",
+  "dosya": "server/lib/devir/apply.mjs",
+  "UTC": {
+   "cikis": 1,
+   "tests": 24,
+   "pass": 23,
+   "fail": 1,
+   "cancelled": 0,
+   "sn": 8,
+   "kirmizi": [
+    "D4a tur 2 — KDV açılışı (G-3): Ocak mahsubu ve KDV Özeti devirli = devirsiz"
+   ]
+  },
+  "Europe/Istanbul": {
+   "cikis": 1,
+   "tests": 24,
+   "pass": 23,
+   "fail": 1,
+   "cancelled": 0,
+   "sn": 7,
+   "kirmizi": [
+    "D4a tur 2 — KDV açılışı (G-3): Ocak mahsubu ve KDV Özeti devirli = devirsiz"
+   ]
+  },
+  "durum": "YAKALANDI"
+ },
+ {
+  "mutant": "M05 ≤K bastırma kaldırıldı (devir evrakı)",
+  "dosya": "server/routes/ledger.mjs",
+  "UTC": {
+   "cikis": 1,
+   "tests": 24,
+   "pass": 21,
+   "fail": 3,
+   "cancelled": 0,
+   "sn": 7,
+   "kirmizi": [
+    "D4a tur 2 — defter rotası: ortak senaryo kuru koşu"
+   ]
+  },
+  "Europe/Istanbul": {
+   "cikis": 1,
+   "tests": 24,
+   "pass": 21,
+   "fail": 3,
+   "cancelled": 0,
+   "sn": 7,
+   "kirmizi": [
+    "D4a tur 2 — defter rotası: ortak senaryo kuru koşu"
+   ]
+  },
+  "durum": "YAKALANDI"
+ },
+ {
+  "mutant": "M06 açık kalem 519 değil 600.90 / 602.90",
+  "dosya": "server/routes/ledger.mjs",
+  "UTC": {
+   "cikis": 1,
+   "tests": 24,
+   "pass": 21,
+   "fail": 3,
+   "cancelled": 0,
+   "sn": 7,
+   "kirmizi": [
+    "D4a tur 2 — defter rotası: ortak senaryo kuru koşu",
+    "D4a tur 2 — KDV açılışı (G-3): Ocak mahsubu ve KDV Özeti devirli = devirsiz"
+   ]
+  },
+  "Europe/Istanbul": {
+   "cikis": 1,
+   "tests": 24,
+   "pass": 21,
+   "fail": 3,
+   "cancelled": 0,
+   "sn": 7,
+   "kirmizi": [
+    "D4a tur 2 — defter rotası: ortak senaryo kuru koşu",
+    "D4a tur 2 — KDV açılışı (G-3): Ocak mahsubu ve KDV Özeti devirli = devirsiz"
+   ]
+  },
+  "durum": "YAKALANDI"
+ },
+ {
+  "mutant": "M07 kart → net pay geri alındı",
+  "dosya": "server/routes/ledger.mjs",
+  "UTC": {
+   "cikis": 1,
+   "tests": 24,
+   "pass": 21,
+   "fail": 3,
+   "cancelled": 0,
+   "sn": 8,
+   "kirmizi": [
+    "D4a tur 2 — defter rotası: ortak senaryo kuru koşu"
+   ]
+  },
+  "Europe/Istanbul": {
+   "cikis": 1,
+   "tests": 24,
+   "pass": 21,
+   "fail": 3,
+   "cancelled": 0,
+   "sn": 8,
+   "kirmizi": [
+    "D4a tur 2 — defter rotası: ortak senaryo kuru koşu"
+   ]
+  },
+  "durum": "YAKALANDI"
+ },
+ {
+  "mutant": "M08 Kilidi Aç devir tabanının altına iniyor",
+  "dosya": "server/routes/ledger.mjs",
+  "UTC": {
+   "cikis": 1,
+   "tests": 24,
+   "pass": 22,
+   "fail": 2,
+   "cancelled": 0,
+   "sn": 8,
+   "kirmizi": [
+    "D4a tur 2 — gerçek devir (takas): devir kartı ve Dönem Kilidi korunur",
+    "D4a tur 2 — eksik yollar: devir satırı ve devir tabanı her yoldan korunur"
+   ]
+  },
+  "Europe/Istanbul": {
+   "cikis": 1,
+   "tests": 24,
+   "pass": 22,
+   "fail": 2,
+   "cancelled": 0,
+   "sn": 9,
+   "kirmizi": [
+    "D4a tur 2 — gerçek devir (takas): devir kartı ve Dönem Kilidi korunur",
+    "D4a tur 2 — eksik yollar: devir satırı ve devir tabanı her yoldan korunur"
+   ]
+  },
+  "durum": "YAKALANDI"
+ },
+ {
+  "mutant": "M09 Açılış Eşleştirme / elle fiş tabanı görmüyor",
+  "dosya": "server/routes/ledger.mjs",
+  "UTC": {
+   "cikis": 1,
+   "tests": 24,
+   "pass": 23,
+   "fail": 1,
+   "cancelled": 0,
+   "sn": 9,
+   "kirmizi": [
+    "D4a tur 2 — eksik yollar: devir satırı ve devir tabanı her yoldan korunur"
+   ]
+  },
+  "Europe/Istanbul": {
+   "cikis": 1,
+   "tests": 24,
+   "pass": 23,
+   "fail": 1,
+   "cancelled": 0,
+   "sn": 7,
+   "kirmizi": [
+    "D4a tur 2 — eksik yollar: devir satırı ve devir tabanı her yoldan korunur"
+   ]
+  },
+  "durum": "YAKALANDI"
+ },
+ {
+  "mutant": "M10 cari türü değişimine izin",
+  "dosya": "server/routes/accounts.mjs",
+  "UTC": {
+   "cikis": 1,
+   "tests": 24,
+   "pass": 23,
+   "fail": 1,
+   "cancelled": 0,
+   "sn": 7,
+   "kirmizi": [
+    "D4a tur 2 — eksik yollar: devir satırı ve devir tabanı her yoldan korunur"
+   ]
+  },
+  "Europe/Istanbul": {
+   "cikis": 1,
+   "tests": 24,
+   "pass": 23,
+   "fail": 1,
+   "cancelled": 0,
+   "sn": 7,
+   "kirmizi": [
+    "D4a tur 2 — eksik yollar: devir satırı ve devir tabanı her yoldan korunur"
+   ]
+  },
+  "durum": "YAKALANDI"
+ },
+ {
+  "mutant": "M11 Kasa Açılışı devir satırını değiştiriyor",
+  "dosya": "server/routes/cash.mjs",
+  "UTC": {
+   "cikis": 1,
+   "tests": 24,
+   "pass": 23,
+   "fail": 1,
+   "cancelled": 0,
+   "sn": 7,
+   "kirmizi": [
+    "D4a tur 2 — eksik yollar: devir satırı ve devir tabanı her yoldan korunur"
+   ]
+  },
+  "Europe/Istanbul": {
+   "cikis": 1,
+   "tests": 24,
+   "pass": 23,
+   "fail": 1,
+   "cancelled": 0,
+   "sn": 7,
+   "kirmizi": [
+    "D4a tur 2 — eksik yollar: devir satırı ve devir tabanı her yoldan korunur"
+   ]
+  },
+  "durum": "YAKALANDI"
+ },
+ {
+  "mutant": "M12 Excel çek yüklemesi tabanı tanımıyor",
+  "dosya": "server/routes/cheques.mjs",
+  "UTC": {
+   "cikis": 1,
+   "tests": 24,
+   "pass": 23,
+   "fail": 1,
+   "cancelled": 0,
+   "sn": 7,
+   "kirmizi": [
+    "D4a tur 2 — eksik yollar: devir satırı ve devir tabanı her yoldan korunur"
+   ]
+  },
+  "Europe/Istanbul": {
+   "cikis": 1,
+   "tests": 24,
+   "pass": 23,
+   "fail": 1,
+   "cancelled": 0,
+   "sn": 7,
+   "kirmizi": [
+    "D4a tur 2 — eksik yollar: devir satırı ve devir tabanı her yoldan korunur"
+   ]
+  },
+  "durum": "YAKALANDI"
+ },
+ {
+  "mutant": "M13 Excel taksit yüklemesi tabanı tanımıyor",
+  "dosya": "server/routes/plans.mjs",
+  "UTC": {
+   "cikis": 1,
+   "tests": 24,
+   "pass": 23,
+   "fail": 1,
+   "cancelled": 0,
+   "sn": 7,
+   "kirmizi": [
+    "D4a tur 2 — eksik yollar: devir satırı ve devir tabanı her yoldan korunur"
+   ]
+  },
+  "Europe/Istanbul": {
+   "cikis": 1,
+   "tests": 24,
+   "pass": 23,
+   "fail": 1,
+   "cancelled": 0,
+   "sn": 7,
+   "kirmizi": [
+    "D4a tur 2 — eksik yollar: devir satırı ve devir tabanı her yoldan korunur"
+   ]
+  },
+  "durum": "YAKALANDI"
+ },
+ {
+  "mutant": "M14 açılış vadesi devir satırını değiştiriyor",
+  "dosya": "server/routes/accounts.mjs",
+  "UTC": {
+   "cikis": 1,
+   "tests": 24,
+   "pass": 23,
+   "fail": 1,
+   "cancelled": 0,
+   "sn": 7,
+   "kirmizi": [
+    "D4a tur 2 — eksik yollar: devir satırı ve devir tabanı her yoldan korunur"
+   ]
+  },
+  "Europe/Istanbul": {
+   "cikis": 1,
+   "tests": 24,
+   "pass": 23,
+   "fail": 1,
+   "cancelled": 0,
+   "sn": 6,
+   "kirmizi": [
+    "D4a tur 2 — eksik yollar: devir satırı ve devir tabanı her yoldan korunur"
+   ]
+  },
+  "durum": "YAKALANDI"
+ }
+]

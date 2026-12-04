@@ -1,0 +1,42 @@
+# D4a TUR 4 mutasyon koşucusu: ayrı kopyada (/dev/shm/d4a4-eski/mut, HEAD ile eş) her mutantı uygular, testini iki TZ'de koşar, dosyayı geri yazar.
+# Kullanım: python3 -I mutant.py <çıktı.json> [mutant adı...]
+import json, os, subprocess, sys, time
+ROOT = "/dev/shm/d4a4-eski/mut"
+S = "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad"
+M = [
+    ("M1-ledger-devir-satiri-suzgecsiz", "server/routes/ledger.mjs", 'WHERE ${X}e.devir_run <> \'\'${where("e", entryKeys, "AND")}`', "WHERE ${X}e.devir_run <> ''`", "test/banka-210-kapi-plan.test.mjs"),
+    ("M2-ledger-devir-satiri-suzgecte-bos", "server/routes/ledger.mjs", 'WHERE ${X}e.devir_run <> \'\'${where("e", entryKeys, "AND")}`', 'WHERE ${X}e.devir_run <> \'\' AND ${filter ? 0 : 1}${where("e", entryKeys, "AND")}`', "test/devir-d4a4-kapi.test.mjs"),
+    ("M3-ledger-devir-karti-suzgecte-bos", "server/routes/ledger.mjs", 'p.devir_run <> \'\'${scope ? " AND p.id IN (SELECT value FROM json_each(?))"', 'p.devir_run <> \'\'${scope ? " AND p.id IN (SELECT value FROM json_each(?)) AND 0"', "test/devir-d4a4-kapi.test.mjs"),
+    ("M4-ledger-devir-tahsil-suzgecte-bos", "server/routes/ledger.mjs", ' AND ev.cheque_id IN (SELECT value FROM json_each(?))" : ""}`', ' AND ev.cheque_id IN (SELECT value FROM json_each(?)) AND 0" : ""}`', "test/devir-d4a4-kapi.test.mjs"),
+    ("M5-integrity-devir-kalemi-cari-denetimi-yok", "server/lib/integrity.mjs", "AND (d.id IS NULL OR d.account_id <> e.account_id) LIMIT 5", "AND (d.id IS NULL) LIMIT 5", "test/devir-d4a4-bekleyen.test.mjs"),
+    ("M6-integrity-devirli-dosya-taninmaz", "server/lib/integrity.mjs", "const devirFile = store.all(", "const devirFile = false && store.all(", "test/devir-d4a4-bekleyen.test.mjs"),
+    ("M7-integrity-bos-taraf-basvurusuz", "server/lib/integrity.mjs", '${has("archive_refs") ? ` AND EXISTS', '${false ? ` AND EXISTS', "test/devir-d4a4-bekleyen.test.mjs"),
+    ("M8-integrity-tutar-denetimi-devirde-yok", "server/lib/integrity.mjs", "WHERE o.amount <= 0 OR (NOT (", "WHERE 0 OR (NOT (", "test/devir-d4a4-bekleyen.test.mjs"),
+    ("M9-apply-mahsup-ayirimi-yazilamayan", "server/lib/devir/apply.mjs", '["sablon", ny.sablonlar]]) {', '["sablon", ny.sablonlar], ["mahsup-ayirimi", ny.mahsupAyirmalari]]) {', "test/devir-d4a4-bekleyen.test.mjs test/devir-d4a3-kuyruk.test.mjs"),
+    ("M11-apply-kapanmis-tahsil-kaydi-kalir", "server/lib/devir/apply.mjs", 'del("cheque_collections", "DELETE FROM cheque_collections WHERE closed_date <> \'\' AND closed_date <= ?", K);', 'void 0;', "test/devir-d4a4-evrak-tahsil.test.mjs"),
+    ("M12-apply-tahsil-budamasi-fazla", "server/lib/devir/apply.mjs", 'WHERE closed_date <> \'\' AND closed_date <= ?", K);', 'WHERE closed_date <> \'\' OR closed_date <= ?", K);', "test/devir-d4a4-evrak-tahsil.test.mjs"),
+    ("M10-devir-sutunu-devir-disinda-yazilir", "server/routes/ledger.mjs", "export function registerLedgerRoutes(", "export const __mutant = \"UPDATE plans SET devir_run = ''\";\nexport function registerLedgerRoutes(", "test/devir-d4a4-kilit-istisna.test.mjs"),
+]
+out_path = sys.argv[1]
+want = set(sys.argv[2:])
+results = json.load(open(out_path)) if os.path.exists(out_path) else []
+for name, rel, old, new, tests in M:
+    if want and name not in want:
+        continue
+    path = os.path.join(ROOT, rel)
+    orig = open(path, encoding="utf-8").read()
+    assert orig.count(old) == 1, f"{name}: eski metin {orig.count(old)} kez"
+    try:
+        open(path, "w", encoding="utf-8").write(orig.replace(old, new))
+        for tz in ("UTC", "Europe/Istanbul"):
+            ad = f"d4a4-mut-{name}-{tz.replace('/', '-')}"
+            env = dict(os.environ, TZ=tz, HUKUK_LICENSE_URL="http://127.0.0.1:9", KANIT_DIR=f"{S}/d4a4/kanit")
+            t0 = time.time()
+            p = subprocess.run(["timeout", "-k", "5", "1500", "flock", "-s", "-w", "3600", f"{S}/olcum.lock", "node", "tools/kanit.mjs", "kos", ad, "--", "node", "--test", "--test-concurrency=1", *tests.split()], cwd=ROOT, env=env, capture_output=True, text=True)
+            line = [l for l in p.stdout.splitlines() if l.startswith(f"[kanit] {ad}:")]
+            fails = [l for l in p.stdout.splitlines() if l.lstrip().startswith("not ok")]
+            results.append({"mutant": name, "tz": tz, "cikis": p.returncode, "ozet": line[-1] if line else "okunamadı", "kirmizi": fails[:6], "sure_sn": round(time.time() - t0, 1)})
+            print(name, tz, p.returncode, line[-1][:160] if line else "okunamadı", flush=True)
+            json.dump(results, open(out_path, "w"), ensure_ascii=False, indent=1)
+    finally:
+        open(path, "w", encoding="utf-8").write(orig)

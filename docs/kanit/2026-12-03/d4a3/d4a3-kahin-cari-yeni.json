@@ -1,0 +1,32 @@
+{
+  "ad": "d4a3-kahin-cari-yeni",
+  "komut": "npm run test:kahin-cari",
+  "commit": "de7634f6db784bb29d1a436bc87941129cb234ea",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T08:02:25.383Z",
+  "sure_sn": 827.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 29333,
+    "gecen": 29333,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a3/kanit/2026-12-03/d4a3-kahin-cari-yeni.log",
+  "klasor": "/dev/shm/d4a3-mut",
+  "ham_cikti_sha256": "09d97a25aa2bdf67af42ff425351a42b32a524811da89eff7edc3aa600ab06a0",
+  "ham_cikti_bayt": 98193
+}

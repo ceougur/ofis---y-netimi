@@ -1,0 +1,24 @@
+p = '/home/user/ofis---y-netimi/.claude/worktrees/agent-a5fbefeee124cef9b/test/devir-d4b2-takas.test.mjs'
+s = open(p, encoding='utf-8').read()
+old_c = '''  // Testi'nde 'Fatura kapama bağı ve mahsup fişleri' kırmızısı (lib/integrity.mjs — bu turun sınırı dışı) → örnek o veri.
+  it("bekleyen değişmez kırmızıyken (K sonrası eski yıl faturasına bağ — D4a TUR 3) takas YAPILMAZ: Devir Denetimi Tutmadı, kopyalar silindi, arşiv / kayıt / hazırlık yok", async () => {'''
+new_c = '''  // Testi'nde 'Fatura kapama bağı ve mahsup fişleri' kırmızısı (lib/integrity.mjs — bu turun sınırı dışı) → örnek o veri.
+  // BEKLENTİ BİLEREK DEĞİŞTİ (2.5.2 D4a TUR 4 — İş 2c, d4a4-rapor): o kırmızı kapandı (denetim devir kalemini tanır; test/devir-d4a4-bekleyen.test.mjs — aynı veriyle takas KANCASIZ geçer).
+  // Açık kalan 'bekleyen' sınıfı: K'de BANKADA tahsilde olan evrak (≤K Bankaya Tahsile Ver) — yeni yılın Mutabakat Testi'nde 'Tahsildeki Çek ve Senetler' kırmızısı (verilme başlığı ≤K
+  // budandı; tasarım kararı — d4a4-rapor 'D4a TUR 5'E') → örnek o veri. Takasın durma yolu (ileti, kopyaların silinmesi, canlı aynen) değişmedi.
+  it("bekleyen değişmez kırmızıyken (K'de bankada tahsilde evrak — D4a TUR 4) takas YAPILMAZ: Devir Denetimi Tutmadı, kopyalar silindi, arşiv / kayıt / hazırlık yok", async () => {'''
+old_d = '''    const u = (await must("uzman", api.post("/api/workspace/accounts", { name: "Uzman Müşterisi", type: "customer" }))).id;
+    const invoice = await must("Aralık faturası", api.post("/api/workspace/invoices", { kind: "sale", accountId: u, issueDate: "2026-12-05", lines: [{ name: "Hizmet", qty: 1, unitPrice: 1000, discountRate: 0, vatRate: 0 }], payment: { cash: [], cheques: [], endorse: [], rest: "open", dueDate: "2026-12-20" }, force: true }));
+    await must("Ocak bağlı tahsilat", api.post(`/api/workspace/accounts/${u}/entries`, { kind: "in", amount: "400", date: "2027-01-02", note: "Ocak", method: "cash", cashForce: true, invoiceId: invoice.id }));
+'''
+new_d = '''    const u = (await must("uzman", api.post("/api/workspace/accounts", { name: "Uzman Müşterisi", type: "customer" }))).id;
+    await api.post("/api/workspace/bank/setup/dismiss", {});
+    const bank = (await must("banka", api.post("/api/workspace/bank/accounts", { bankName: "Ziraat Bankası", name: "Tahsil Hesabı", kind: "demand", currency: "TRY", useCheque: true, useNote: true, opening: { date: "2026-01-01", amount: "0", confirmed: true } }))).id;
+    const cheque = await must("alınan çek", api.post("/api/workspace/cheques", { direction: "in", instrument: "cheque", accountId: u, amount: "400", issueDate: "2026-11-10", dueDate: "2027-01-25", serialNo: "TKS-1", bank: "Ziraat" }));
+    await must("Aralık'ta bankaya tahsile", api.post(`/api/workspace/cheques/${cheque.id}/actions`, { action: "bank-deposit", date: "2026-12-10", bankAccountId: bank, method: "cash", cashForce: true }));
+'''
+for o, n in [(old_c, new_c), (old_d, new_d)]:
+    assert s.count(o) == 1, o[:60]
+    s = s.replace(o, n)
+open(p, 'w', encoding='utf-8').write(s)
+print('ok')

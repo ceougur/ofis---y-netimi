@@ -7,6 +7,8 @@
 // geri alınır. Etkiler effects_json'da tutulur; "Geri al" bunları birebir tersine çevirir (silinen satır aynı kimlikle
 // geri eklenir). İki kişi aynı çeki aynı anda işlerse ikincisi "bu arada değişti" (409) alır (beklenen durum denetimi).
 import { assertNotDevirRow, devirRunOf } from "../lib/devir/kurallar.mjs";
+// 2.5.2 D4a tur 2: devir tabanının ertesi günü (YYYY-MM-DD; UTC takvim aritmetiği).
+const nextDayOfBase = iso => new Date(Date.parse(`${iso}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
 import { methodInput } from "../lib/pay-method.mjs";
 import { randomUUID } from "node:crypto";
 import { ACTIONS, DIRECTIONS, EVENT_LABELS, INSTRUMENTS, STATUSES, dueState, initialEvent, initialStatus, mapChequeHeaders, parseDirection, parseInstrument, parseStatus, plannedEffects, portfolioSummary, transition } from "../lib/cheques.mjs";
@@ -97,6 +99,15 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
       collection: collection ? { id: collection.id, bankAccountId: collection.bankAccountId, bankName: collection.bankName, accountName: collection.accountName, bankLabel: collection.bankLabel, givenDate: collection.givenDate, eventNo: collection.eventNo, label: collection.label } : null,
     };
   };
+  // 2.5.2 D4a TUR 5 (İş 3; BM-D4A4-1 (1)): yeni yıl dosyasında faturayla kaydedilen evrağın faturası devredilmiş yılda (arşivde) — bağ devir kalemine yönelir ya da '' olur, künyesi arşiv
+  // başvurusunda (archive_refs; lib/devir/apply.mjs 9b). Evrağın "faturaya bağlı" kilidi AYNEN sürer; ekran metni "Arşiv <yıl> · Fatura No …"; kilidin nedeni açık Türkçe cümle. Faturası bu
+  // dosyada olan (numarası okunan) evrakta okunmaz — devirsiz dosyada yanıt ÖNCEKİYLE AYNI.
+  const invoiceArchiveOf = cheque => {
+    if (cheque.invoiceNumber) return null;
+    const ref = store.get("SELECT year, doc_no AS no, doc_date AS date FROM archive_refs WHERE src_table = 'cheques' AND src_id = ? AND field = 'invoice_id' ORDER BY created_at DESC LIMIT 1", cheque.id);
+    return ref ? { year: String(ref.year || ""), no: String(ref.no || ""), date: String(ref.date || ""), label: `Arşiv ${ref.year}${ref.no ? ` · Fatura No ${ref.no}` : " · Fatura"}` } : null;
+  };
+  const archiveLockText = (archive, what) => `Bu evrak ${archive.label} ile kaydedildi; fatura devredilmiş yılda (arşivde) olduğu için ${what}. Düzeltme gerekiyorsa yönetici Yıl Sonu Devri'nden devri geri almalı.`;
   const chequeRow = id => {
     const row = store.get(`${CHEQUE_SQL} WHERE c.id = ? AND c.deleted_at IS NULL`, limited(id, 120, "Çek"));
     if (!row) throw new HttpError(404, "Çek/senet bulunamadı. Silinmiş olabilir.");
@@ -131,8 +142,12 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
     const bondId = bondOf(cheque, history[0]);
     const bondRow = bondId ? store.get("SELECT id, number, kind, status FROM invoices WHERE id = ?", bondId) : null;
     const lock = period?.lockedUntil?.() || "";
-    const coreLocked = Boolean(lock && cheque.issueDate && cheque.issueDate <= lock);
-    const canEditCore = manage && history.length === 1 && !cheque.invoiceId && !coreLocked && !cheque.deposited;
+    // 2.5.2 D4a tur 2: devredilmiş yıldaki (≤ devir tabanı) evrakın ana alanları da düzenlenemez (sunucu PUT'u period.assertOpen ile zaten reddeder; form bunu önceden gösterir).
+    const devirBase = period?.devirBase?.() || "";
+    const coreLocked = Boolean(lock && cheque.issueDate && cheque.issueDate <= lock) || Boolean(devirBase && cheque.issueDate && cheque.issueDate <= devirBase);
+    const invoiceArchive = invoiceArchiveOf(cheque);
+    const invoiceLinked = Boolean(cheque.invoiceId || invoiceArchive);
+    const canEditCore = manage && history.length === 1 && !invoiceLinked && !coreLocked && !cheque.deposited;
     // v2.0.26 (2. gözden geçirme İ3): formun giriş metni ve kartın kilit notu sunucuda, sunucunun gerçek kuralıyla (PUT/DELETE/undo)
     // aynı sırada seçilir: faturadan gelen → faturayı iptal; işlem görmüş → önce son işlemi geri al (son işlem ya da evrak kilitli
     // dönemdeyse bunun için önce kilit açılmalı); yalnız ilk olaylı ve kilitli → kilit. Önceden istemci kilit metnini öne alıyordu:
@@ -143,22 +158,26 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
     const depositNote = cheque.deposited ? `Bu evrak ${cheque.collection.bankLabel} hesabında tahsilde (${dayText(cheque.collection.givenDate)}); tutar, cari, tarih ve vade değiştirilemez, ciro edilemez, silinemez. Yalnız no, banka ve açıklama düzeltilir; önce Bankadan Geri Al'ın.` : "";
     if (manage && !canEditCore) {
       if (cheque.deposited) coreNote = depositNote;
+      else if (invoiceArchive) coreNote = archiveLockText(invoiceArchive, "yalnız vade, no, banka ve açıklama değiştirilebilir; tutar, cari ve tarih faturadan gelir, evrak silinemez");
       else if (cheque.invoiceId) coreNote = `Bu evrak ${cheque.invoiceNumber || "bir fatura"} ile kaydedildi; yalnız vade, no, banka ve açıklama değiştirilebilir. Tutar, cari ve tarih faturadan gelir; değiştirmek için faturayı iptal edin.`;
       else if (history.length > 1)
         coreNote = `İşlem görmüş evrakta yalnız vade, no, banka ve açıklama değiştirilebilir. Tutar, cari ve tarih için önce son işlemi geri alın.${
           undoLocked ? ` Son işlem (${EVENT_LABELS[last.kind] || last.kind}, ${dayText(last.date)}) kapatılmış (kilitli) dönemde (${dayText(lock)} ve öncesi); geri almak için önce yönetici dönem kilidini açmalı.`
           : coreLocked ? ` Evrak kapatılmış (kilitli) dönemde ${received} (${dayText(cheque.issueDate)}); işlem geri alınsa da tutar, cari ve tarih için yönetici dönem kilidini açmalı.`
           : ""}`;
+      else if (devirBase && cheque.issueDate && cheque.issueDate <= devirBase) coreNote = `Bu evrak devredilmiş yılda ${received} (${dayText(cheque.issueDate)}; ${devirBase.slice(0, 4)} yılı ${dayText(devirBase)} tarihinde devredildi); yalnız vade, no, banka ve açıklama değiştirilebilir. Tutar, cari ve tarih devrin açılışına girdi; düzeltme gerekiyorsa yönetici Yıl Sonu Devri'nden devri geri almalı.`;
       else if (coreLocked) coreNote = `Bu evrak kapatılmış (kilitli) dönemde ${received}; yalnız vade, no, banka ve açıklama değiştirilebilir. Tutar, cari ve tarih için yönetici dönem kilidini açmalı.`;
     }
     // Kartta, işlem düğmelerinin altında görünür neden (pasif/eksik düğmenin nedeni yalnız düğme ipucunda kalmasın).
     const lockNote = !manage ? ""
       : cheque.deposited ? depositNote
+      : invoiceArchive ? archiveLockText(invoiceArchive, "evrak silinemez; tutarı, carisi ve tarihi değişmez. Vade, no, banka ve açıklama Düzenle ile düzeltilir")
       : history.length === 1 && !cheque.invoiceId && coreLocked ? `Bu evrak kapatılmış (kilitli) dönemde (${dayText(lock)} ve öncesi) ${received}; silinemez, tutarı, carisi ve tarihi değişmez. Vade, no, banka ve açıklama Düzenle ile düzeltilir.`
       : undoLocked ? `Son işlem (${EVENT_LABELS[last.kind] || last.kind}, ${dayText(last.date)}) kapatılmış (kilitli) dönemde (${dayText(lock)} ve öncesi); geri alınamaz.`
       : "";
     return {
       ...cheque,
+      ...(invoiceArchive ? { invoiceArchive } : {}),
       closesInvoice: bondRow ? { id: bondRow.id, number: bondRow.number || "", kind: bondRow.kind, status: bondRow.status } : null,
       events: history.map(({ effectsJson, ...event }) => ({ ...event, label: EVENT_LABELS[event.kind] || event.kind, fromLabel: STATUSES[event.fromStatus]?.label || "", toLabel: STATUSES[event.toStatus]?.label || "", ledger: effectsOf({ effectsJson }).length })),
       actions,
@@ -172,7 +191,7 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
       coreNote,
       lockNote,
       // İ3: kapanmış dönemdeki evrak silinmez (DELETE 409 period-locked); düğme sunulmaz, nedeni lockNote'ta.
-      canDelete: manage && history.length === 1 && !cheque.invoiceId && !coreLocked && !cheque.deposited,
+      canDelete: manage && history.length === 1 && !invoiceLinked && !coreLocked && !cheque.deposited,
       canManage: manage,
       bankActions,
       // Bankaya Tahsile Ver seçicisi: yalnız uygun hesaplar (lib/bank/collections.mjs depositEligibility). Bakiye dönmez.
@@ -562,6 +581,8 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
       const coreChange = coreChanged(body, previous);
       // v2.2.0 (plan §3.14): tahsildeki evrakın tutarı, carisi, tarihi ve vadesi değişmez (409 cheque-deposited); no, banka, açıklama serbest.
       if (coreChange || (body.dueDate !== undefined && text(body.dueDate) !== previous.dueDate)) collections.assertNotDeposited(previous, "tutarı, carisi, tarihi ve vadesi değiştirilemez");
+      const previousArchive = invoiceArchiveOf(previous);
+      if (coreChange && previousArchive) throw new HttpError(409, archiveLockText(previousArchive, "tutarı, carisi ve tarihi değiştirilemez"), { code: "invoice-linked", invoiceId: previous.invoiceId, archive: previousArchive });
       if (coreChange && previous.invoiceId) throw new HttpError(409, `Bu evrak ${previous.invoiceNumber || "bir fatura"} ile kaydedildi; tutarı, carisi ve tarihi faturadan gelir. Değiştirmek için faturayı iptal edin.`, { code: "invoice-linked", invoiceId: previous.invoiceId });
       if (coreChange && history.length > 1) throw new HttpError(409, "Tahsil, ciro ya da ödeme yapılmış evrakın tutarı, carisi ve tarihi değiştirilemez. Önce son işlemi geri alın.");
       // v2.0.26 (A6): kapanmış dönemdeki evrakın tutarı, carisi, kartı ve tarihi değişmez; yeni tarih de kilitli/ileri olamaz.
@@ -576,6 +597,7 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
       const given = body.invoiceId !== undefined && body.invoiceId !== null;
       // 31a F6: faturayla kaydedilen evrak faturanın parçasıdır (bağı faturanın kendisi; fatura iptalinde evrak geri alınır) — bağı kaldırma ya da
       // değiştirme isteği nedenli reddedilir (önceden 200 dönüp hiçbir şey yapmıyordu); aynı değer serbest.
+      if (previousArchive && given && text(body.invoiceId) !== previous.invoiceId) throw new HttpError(409, archiveLockText(previousArchive, "faturanın parçasıdır; bağı kaldırılmaz ya da değişmez"), { code: "invoice-linked", invoiceId: previous.invoiceId, field: "invoiceId", archive: previousArchive });
       if (previous.invoiceId && given && text(body.invoiceId) !== previous.invoiceId) throw new HttpError(409, `Bu evrak ${previous.invoiceNumber || "bir fatura"} ile kaydedildi; faturanın parçasıdır, kapatacağı fatura kaldırılmaz ya da değişmez. Değiştirmek için faturayı iptal edin.`, { code: "invoice-linked", invoiceId: previous.invoiceId, field: "invoiceId" });
       const asked = previous.invoiceId || !given ? bond : text(body.invoiceId);
       if (asked !== bond) {
@@ -743,6 +765,8 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
       collections.assertNotDeposited(cheque, "silinemez");
       const history = eventsOf(cheque.id);
       if (history.length > 1) throw new HttpError(409, `Tahsil, ciro ya da ödeme yapılmış ${kindName(cheque).toLocaleLowerCase("tr-TR")} silinemez. Önce işlemleri geri alın.`);
+      const archive = invoiceArchiveOf(cheque);
+      if (archive) throw new HttpError(409, archiveLockText(archive, "silinemez"), { code: "invoice-linked", invoiceId: cheque.invoiceId, archive });
       if (cheque.invoiceId) throw new HttpError(409, `Bu evrak ${cheque.invoiceNumber || "bir fatura"} ile kaydedildi; silmek için faturayı iptal edin.`, { code: "invoice-linked", invoiceId: cheque.invoiceId });
       // v2.0.26 (A6): kapanmış dönemde alınan/verilen evrak silinmez (portföy ve cari etkisi kilitli mizandadır).
       period?.assertOpen(cheque.issueDate, "Bu çek/senet");
@@ -900,6 +924,9 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
         // girişteki kuralın aynısı; bütün aktarım kapıda geri alınmasın).
         const issueLabel = direction === "in" ? "Alış Tarihi" : "Veriliş Tarihi";
         if (issue > today()) return skip(index, `${issueLabel} ileri tarihli (${dayText(issue)}); ileri tarihli hareket girilmez`);
+        // 2.5.2 D4a tur 2 (BM-DKDV (3); eksik yol — Excel / Sheets çek yüklemesi): devredilmiş yıla (≤ devir tabanı) düşen satır nedeniyle atlanır (aktarımın kalanı yazılır).
+        const devirBase = period?.devirBase?.() || "";
+        if (devirBase && issue <= devirBase) return skip(index, `${issueLabel} (${dayText(issue)}) devredilmiş yılda; ${devirBase.slice(0, 4)} yılı ${dayText(devirBase)} tarihinde devredildi, o günler bu dosyada kapalıdır (hareketleri arşivde). Devirden önce alınan evrak devirle gelir; tarih ${dayText(nextDayOfBase(devirBase))} ya da sonrası olmalı`);
         const lock = period?.lockedUntil?.() || "";
         if (lock && issue <= lock) return skip(index, `${issueLabel} (${dayText(issue)}) kapatılmış (kilitli) dönemde; ${dayText(lock)} ve öncesine evrak girilmez`);
         const input = { direction, instrument, amount: roundMoney(amount), issueDate: issue, dueDate: due, accountId, planId: "", itemId: "", drawer, serialNo, bank, note: cell(row, col.note).slice(0, 500) };
