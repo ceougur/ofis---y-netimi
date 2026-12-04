@@ -113,12 +113,12 @@ const tabTo = async sel => {
 };
 // Kutunun gün bölümüne kullanıcı gibi tıklanır (tr-TR: gg.aa.yyyy).
 const clickDay = async sel => {
-  // 2.5.2 BM-CI-3: kutu görünür ve yerinde durana kadar beklenir (ders 39) — CI #1156'da kutu bir an görünmezken yeri okunup senaryo düşmüştü.
+  // 2.5.2 BM-CI-3: rapor açılır açılmaz gelen arka plan yenilemesi odaksız süzgeç çubuğunu yeniden çizebilir (CI #1156); yeri bir kez okuyup
+  // fareyle tıklamak eski kutuya düşüyordu. Locator tıklaması kutu değişirse yeniden bulup dener (ders 39); gün bölümüne tıklanır.
   const node = page.locator(sel).first();
-  await node.scrollIntoViewIfNeeded();
-  const box = await node.boundingBox();
-  if (!box) throw new Error(`tarih kutusu görünmüyor: ${sel}`);
-  await page.mouse.click(box.x + 14, box.y + box.height / 2);
+  await node.waitFor({ state: "visible" });
+  const height = await node.evaluate(el => el.getBoundingClientRect().height);
+  await node.click({ position: { x: 14, y: height / 2 } });
 };
 const state = () =>
   page.evaluate(([from, to]) => ({ from: document.querySelector(from)?.value ?? null, to: document.querySelector(to)?.value ?? null, active: document.activeElement?.matches?.(from) ? "başlangıç" : document.activeElement?.matches?.(to) ? "bitiş" : document.activeElement?.tagName || "yok", hint: document.querySelector("[data-period-pending]")?.textContent.trim() || "" }), [FROM, TO]);
