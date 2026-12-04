@@ -1,0 +1,32 @@
+{
+  "ad": "d5-komsu-e2e-ist",
+  "komut": "npm run test:e2e",
+  "commit": "660b0960ab05a6b181e63044602aef8072ae98a6",
+  "dal": "worktree-agent-a56c8e16f02901553",
+  "kirli": 20,
+  "izlenmeyen": 17,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T19:54:23.951Z",
+  "sure_sn": 164.6,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "e2e-run",
+    "toplam": 50,
+    "gecen": 50,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-04/d5-komsu-e2e-ist.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a56c8e16f02901553",
+  "ham_cikti_sha256": "3da6c4fa9b37b3528f19947e50a1d8359c453b73d4fc4bf3b6d7cbdcd278b0b0",
+  "ham_cikti_bayt": 5697
+}

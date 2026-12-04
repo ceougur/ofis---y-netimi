@@ -16,9 +16,41 @@
   // isteğe eklenir (?hofPage=). Sayfa seçimi kullanıcı başınadır; aynı hesabın öbür penceresinde yeni sayfa açılınca bu pencerenin istekleri
   // de yeni sayfaya gidiyor, sayfa listesi "current" başka geldiği için bu pencere "sayfanız silindi" deyip yeniden yükleniyordu.
   HOF.datasetKey = HOF.datasetKey || "";
+  // 2.5.2 D5 TUR 1 — arşiv kipi (docs/devir/2.5.2-DEVAM/d5-tasarim.md §4): ana sayfa "/?arsiv=<yıl>" ile açılırsa bu pencerenin şirket istekleri o yılın arşivine gider
+  // (?hofArchive=<yıl>; sunucu salt okunur örnek açar, ortak katman yolları arşive gitmez). Adres parametresizse boş: hiçbir davranış değişmez.
+  HOF.archiveYear = (() => {
+    try {
+      const year = new URLSearchParams(window.location.search).get("arsiv") || "";
+      return /^\d{4}$/.test(year) && window.location.pathname !== "/admin.html" ? year : "";
+    } catch {
+      return "";
+    }
+  })();
+  // Arşivde yalnız okuma yetkileri kalır (yazma düğmeleri hof-can-* sınıflarıyla gizlenir; sunucu yine her yazmayı 403 ile reddeder). Liste server/lib/permissions.mjs'in okuma yetkileri.
+  HOF.ARCHIVE_READ_PERMISSIONS = Object.freeze(["accounts.view", "audit.view", "bank.view", "bank.reports", "bank.statement", "cash.view", "cheques.view", "invoices.view", "maliyet.view", "overview.view", "overview.card", "plans.view", "records.export", "reports.view", "staff.view", "stock.view"]);
+  HOF.archivePermissions = list => (HOF.archiveYear ? (list || []).filter(permission => HOF.ARCHIVE_READ_PERMISSIONS.includes(permission)) : list);
+  // Ekranların bir kısmı yazma düğmesini sunucunun kayıt başına verdiği bayraklarla çizer (canManage, canCollect, editable …; sunucu kişinin yetkisinden hesaplar, arşiv örneği bunları
+  // düşürmez — D4c TUR 2). Arşiv kipinde ARŞİVE giden yanıtlarda bu yazma bayrakları false yapılır (düğme görünmez; sunucu yazmayı yine 403 ile reddeder). Arşivsiz pencerede çağrılmaz.
+  const ARCHIVE_WRITE_FLAGS = new Set(["canManage", "canWrite", "canCollect", "canDelete", "canUndo", "canMove", "canDismiss", "canDefine", "canWriteInBackground", "canWithdraw", "canSettings", "canSend", "canSell", "canReturn", "canRepeat", "canPlans", "canPlan", "canOfficial", "canModify", "canLocalCancel", "canIssue", "canEdit", "canEditCore", "canDraft", "canDoubtful", "canCreate", "canCheques", "canCancel", "editable", "deletable"]);
+  HOF.archiveReadOnly = (path, value) => {
+    if (!HOF.archiveYear || typeof path !== "string" || !String(HOF.apiUrl(path)).includes("hofArchive=")) return value;
+    const walk = (node, depth) => {
+      if (!node || typeof node !== "object" || depth > 8) return;
+      if (Array.isArray(node)) {
+        for (const item of node) walk(item, depth + 1);
+        return;
+      }
+      for (const key of Object.keys(node)) {
+        if (ARCHIVE_WRITE_FLAGS.has(key) && node[key] === true) node[key] = false;
+        else if (node[key] && typeof node[key] === "object") walk(node[key], depth + 1);
+      }
+    };
+    walk(value, 0);
+    return value;
+  };
   const COMPANY_FREE = /^\/api\/(auth|public|health|license|companies)(\/|$)/;
   HOF.apiUrl = value => {
-    if ((!HOF.companyId && !HOF.datasetKey) || typeof value !== "string") return value;
+    if ((!HOF.companyId && !HOF.datasetKey && !HOF.archiveYear) || typeof value !== "string") return value;
     let url;
     try {
       url = new URL(value, window.location.href);
@@ -33,6 +65,10 @@
     }
     if (HOF.datasetKey && !url.searchParams.has("hofPage")) {
       url.searchParams.set("hofPage", HOF.datasetKey);
+      changed = true;
+    }
+    if (HOF.archiveYear && !url.searchParams.has("hofArchive")) {
+      url.searchParams.set("hofArchive", HOF.archiveYear);
       changed = true;
     }
     return changed ? `${url.pathname}${url.search}${url.hash}` : value;
@@ -572,6 +608,9 @@
       else if (response.status === 403 && payload.code === "LICENSE_READ_ONLY") HOF.emit("license-read-only", payload);
       // 2.5.0 BS-7: şirketin verisi programın daha yeni bir sürümüyle açılmış — yazma reddedildi; uyarı şeridi (hof-license.js).
       else if (response.status === 409 && payload.code === "SCHEMA_AHEAD") HOF.emit("schema-ahead", payload.schemaGate || payload);
+      // 2.5.2 D5 TUR 1: arşivde yazma reddi (sunucunun cümlesi; şerit hof-devir.js) ve devir / Devri Geri Al bakım kapısı (dört alanlı ileti; küçük harfli kod — güncelleme bakımı MAINTENANCE aynen).
+      else if (response.status === 403 && payload.code === "archive-read-only") HOF.emit("archive-read-only", payload);
+      else if (response.status === 503 && payload.code === "maintenance") HOF.emit("devir-maintenance", payload);
       // Banka m1 (10.10.2026): sunucu "hesap/kart seçin" dediyse ekranın hesap listesi eskidir (başka oturum hesap açtı, olay henüz gelmedi);
       // açık formların seçicileri taze listeyle yeniden kurulur (hof-bank.js refreshPickers, hof-invoices.js peşin satır hücreleri).
       else if (payload.code === "bank-account-required") HOF.emit("bank-choices-stale", payload);
@@ -581,7 +620,8 @@
       noteLedgerChange(path);
       if (origin) noteWrite(origin, path);
     } else noteLoad(method, path, false);
-    return payload.data === undefined ? payload : payload.data;
+    const result = payload.data === undefined ? payload : payload.data;
+    return HOF.archiveYear ? HOF.archiveReadOnly(path, result) : result;
   };
 
   // ---------- Arama katlaması (31f; hof-chips.js zaten HOF.fold'u arar) ----------

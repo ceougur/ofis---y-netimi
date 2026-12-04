@@ -1328,7 +1328,8 @@
     if (change?.kind !== "permissions") return;
     try {
       const me = await HOF.api("/api/auth/me");
-      HOF.user = { ...HOF.user, ...me, permissions: me.permissions };
+      // 2.5.2 D5 TUR 1: arşiv kipinde yenilenen yetkiler de yalnız okumaya iner (hof-core.js HOF.archivePermissions; arşivsiz sayfada aynen).
+      HOF.user = { ...HOF.user, ...me, permissions: HOF.archivePermissions ? HOF.archivePermissions(me.permissions) : me.permissions };
       HOF.applyPermissions?.(HOF.user);
       renderUser();
       HOF.emit("user-changed", HOF.user);

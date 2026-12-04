@@ -1856,7 +1856,8 @@
 
   // 2.4.7 M2: Mobil Cihazlar (hof-mobile-devices.js).
   // 2.4.8 W1: WhatsApp (hof-whatsapp-ayar.js).
-  const loaders = { users: loadUsers, backups: loadBackups, audit: loadAudit, trash: loadTrash, companies: loadCompanies, system: loadSystem, license: loadLicense, mobile: () => HOF.mobileDevices?.load(), whatsapp: () => HOF.whatsappSettings?.load() };
+  // 2.5.2 D5 TUR 1: Yıl Sonu Devri (hof-devir.js).
+  const loaders = { users: loadUsers, backups: loadBackups, audit: loadAudit, trash: loadTrash, companies: loadCompanies, system: loadSystem, license: loadLicense, mobile: () => HOF.mobileDevices?.load(), whatsapp: () => HOF.whatsappSettings?.load(), devir: () => HOF.devirEkrani?.yukle() };
   function selectTab(name) {
     document.querySelectorAll(".adm-tabs [data-tab]").forEach(button => button.setAttribute("aria-selected", String(button.dataset.tab === name)));
     document.querySelectorAll(".adm-panel").forEach(panel => {

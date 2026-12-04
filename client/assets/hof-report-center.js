@@ -460,6 +460,8 @@
       <div class="hof-rc-result" data-rc-result>${table}</div>`;
     if (background) HOF.swapKeeping(main, html, ".hof-rc-params");
     else main.innerHTML = html;
+    // 2.5.2 D5 TUR 1 (BM-D4A9-5): dönemi devredilmiş yıla düşen raporda 'bu dönem arşivde' notu (ortak yardımcı hof-devir.js; devirsiz dosyada hiçbir şey eklemez). KDV Özeti D5 TUR 2'de.
+    if (!kdv && report.params.includes("range")) HOF.devirArsiv?.not(main.querySelector("[data-rc-result]"), { from: center.params.preset === "all" ? "" : center.params.from || "", to: center.params.to || "", rapor: { tur: "rapor-merkezi", id: report.id, params: { ...center.params }, account: center.account } });
     // Sonuç gelene kadar meşgul (aria-busy): ekran okuyucu ve testler eski sonucu yeni sanmaz.
     setBusy(Boolean(ready && !preview));
     const slot = main.querySelector("[data-account-slot]");
