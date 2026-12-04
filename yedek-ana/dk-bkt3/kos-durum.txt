@@ -1,0 +1,10 @@
+başla 09:55:16 yük 2.04 1.50 2.48 5/250 5352
+api yeni UTC 2026-11-01 çıkış 0 09:55:19
+api eski UTC 2026-11-01 çıkış 1 09:55:21
+api yeni UTC 2027-01-01 çıkış 0 09:55:23
+api eski UTC 2027-01-01 çıkış 1 09:55:25
+api yeni Europe-Istanbul 2026-11-01 çıkış 0 09:55:27
+api eski Europe-Istanbul 2026-11-01 çıkış 1 09:55:29
+api yeni Europe-Istanbul 2027-01-01 çıkış 0 09:55:31
+api eski Europe-Istanbul 2027-01-01 çıkış 1 09:55:33
+bitti 09:55:33

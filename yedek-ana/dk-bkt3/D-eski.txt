@@ -1,0 +1,8 @@
+(node:27432) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+DEPO=/dev/shm/dk-bkt3-eski PROB=D TZ=(sistem) başlangıç işaret=null
+HATA page.evaluate: TypeError: window.HOF.live.stale is not a function
+    at eval (eval at evaluate (:290:30), <anonymous>:1:23)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/dk-bkt3/prob-canli.mjs:276:28

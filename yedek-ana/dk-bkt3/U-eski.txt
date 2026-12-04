@@ -1,0 +1,7 @@
+(node:26424) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+DEPO=/dev/shm/dk-bkt3-eski PROB=U TZ=(sistem) başlangıç işaret=null
+  kart isteği düştü: 1, işaret null
+  ağ kopukken hello: eşitleme 0, işaret null (eşitlemenin kart isteği de düştüyse işaret yeniden dolmalı)
+  SONUÇ U: ağ geldikten sonraki hello: eşitleme 0, kart isteği 0, Nakit Kasa ₺100,00 (veri tabanı 600)
+  sayfa hataları: yok

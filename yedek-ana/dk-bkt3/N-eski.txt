@@ -1,0 +1,9 @@
+(node:22908) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+DEPO=/dev/shm/dk-bkt3-eski PROB=N TZ=(sistem) başlangıç işaret=null
+  açılan ekranlar: accounts, cash, bank, cheques, invoices, plans, stock, tasks, analytics, reports, liens:yok, messages
+  4xx/5xx yanıtlar: ["/api/auth/me 401"]
+  düşen istekler: ["/api/events net::ERR_ABORTED"]
+  ekranlar kapandıktan sonra sessiz ofis (3 planlı yenileme): planlı yenileme 3 (resumed [true,true,true]), eşitleme 0, istek 2 [/api/workspace/client-state ×1, /api/workspace/case-notes ×1], işaret null, yeni bildirim 0
+  Rapor Merkezi açıkken sessiz ofis (3 planlı yenileme): planlı yenileme 3 (resumed [true,true,true]), eşitleme 0, istek 0 [—], işaret null, yeni bildirim 0
+  sayfa hataları: yok

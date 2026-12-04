@@ -1,0 +1,7 @@
+(node:23999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+DEPO=/home/user/ofis---y-netimi/.claude/worktrees/agent-ab54f91c9920c2fb0 PROB=P TZ=(sistem) başlangıç işaret=[]
+  kart isteği 500 aldıktan sonra işaret: ["/api/workspace/overview"]
+  kalıcı 500 sürerken sessiz ofis (4 planlı yenileme): planlı yenileme 4 (resumed [true,true,true,true]), eşitleme 4, istek 127 [/api/workspace/cases/satir%3A47ac4883d9462692/activity ×16, /api/chat ×4, /api/workspace/dataset ×4, /api/companies ×4, /api/workspace/sessions ×4, /api/workspace/profile ×4, /api/workspace/cases/satir%3A47ac4883d9462692/documents ×4, /api/license ×4, /api/maliyet/durum ×12, /api/workspace/overview ×4, /api/workspace/insight ×8, /api/workspace/client-state ×4, /api/workspace/case-notes ×4, /api/workspace/tasks ×4, /api/workspace/liens ×4, /api/workspace/plans ×4, /api/workspace/cheques ×4, /api/workspace/invoices ×4, /api/workspace/bank/badge ×4, /api/workspace/cases/satir%3A47ac4883d9462692/checks ×11, /api/trpc/sheets.getRows ×4, /api/workspace/dues ×8, /api/workspace/stock/alerts ×4], işaret ["/api/workspace/overview"], yeni bildirim 0
+  SONUÇ P: eşitleme 4, istek 127
+  sayfa hataları: yok

@@ -1,0 +1,61 @@
+(node:5546) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+DEPO=/dev/shm/dk-bkt3-eski NOW=2027-01-01T09:30:00+03:00 TZ=UTC sunucu bugünü=2027-01-01
+  açılışın tarihini düne taşıma: 200 ; veri tabanında tarih 2026-12-31
+  açılışlı kartı olan cariyi silme: 409 {"ok":false,"error":"Bu carinin 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).","code":"account-has-move
+  açılış hareketini silme: 200
+  ✗ kuruş: Kâmil Tahsilat 0.2 (açılış 0.1, nakit 0.2) = 0.3 tam
+■ Bugün (period=today)
+  Liste kartı 50.2 · 2 cari (açılış 290.1); işaretli 50.2 · 2 (2 satır); Grup Özeti 340.3 · 3 / işaretli 250.3 · 2; grup raporu TOPLAM 340,30 TL; Cari Bazında Tahsilat Toplam 340,30 TL
+    satır Sınır Ahmet: 50 (nakit 50, açılış 200)
+    satır Kuruş Kâmil: 0.2 (nakit 0.2, açılış 0.1)
+  ✓ Liste işaretli = işaretsiz (Tahsilat, N cari)
+  ✗ Grup Özeti (işaretli / işaretsiz) TOPLAM = Liste kartı
+  ✗ Cari Bazında Tahsilat Toplam 340.3 = Liste 50.2
+  ✗ G Grubu: Grup Özeti 340.3 = Liste 50.2 = işaretli 50.2 = grup raporu 340.3
+■ Dün (period=yesterday)
+  Liste kartı 0 · 0 cari (açılış 120); işaretli 0 · 0 (0 satır); Grup Özeti 120 · 1 / işaretli 0 · 0; grup raporu TOPLAM 120,00 TL; Cari Bazında Tahsilat Toplam 120,00 TL
+  ✓ Liste işaretli = işaretsiz (Tahsilat, N cari)
+  ✗ Grup Özeti (işaretli / işaretsiz) TOPLAM = Liste kartı
+  ✗ Cari Bazında Tahsilat Toplam 120 = Liste 0
+  ✗ G Grubu: Grup Özeti 120 = Liste 0 = işaretli 0 = grup raporu 120
+■ Bu Hafta (period=week)
+  Liste kartı 50.2 · 2 cari (açılış 410.1); işaretli 50.2 · 2 (2 satır); Grup Özeti 460.3 · 4 / işaretli 250.3 · 2; grup raporu TOPLAM 460,30 TL; Cari Bazında Tahsilat Toplam 460,30 TL
+    satır Sınır Ahmet: 50 (nakit 50, açılış 200)
+    satır Kuruş Kâmil: 0.2 (nakit 0.2, açılış 0.1)
+  ✓ Liste işaretli = işaretsiz (Tahsilat, N cari)
+  ✗ Grup Özeti (işaretli / işaretsiz) TOPLAM = Liste kartı
+  ✗ Cari Bazında Tahsilat Toplam 460.3 = Liste 50.2
+  ✗ G Grubu: Grup Özeti 460.3 = Liste 50.2 = işaretli 50.2 = grup raporu 460.3
+■ Bu Ay (period=month)
+  Liste kartı 50.2 · 2 cari (açılış 290.1); işaretli 50.2 · 2 (2 satır); Grup Özeti 340.3 · 3 / işaretli 250.3 · 2; grup raporu TOPLAM 340,30 TL; Cari Bazında Tahsilat Toplam 340,30 TL
+    satır Sınır Ahmet: 50 (nakit 50, açılış 200)
+    satır Kuruş Kâmil: 0.2 (nakit 0.2, açılış 0.1)
+  ✓ Liste işaretli = işaretsiz (Tahsilat, N cari)
+  ✗ Grup Özeti (işaretli / işaretsiz) TOPLAM = Liste kartı
+  ✗ Cari Bazında Tahsilat Toplam 340.3 = Liste 50.2
+  ✗ G Grubu: Grup Özeti 340.3 = Liste 50.2 = işaretli 50.2 = grup raporu 340.3
+■ Bu Yıl (period=range&from=2027-01-01&to=2027-12-31)
+  Liste kartı 50.2 · 2 cari (açılış 290.1); işaretli 50.2 · 2 (2 satır); Grup Özeti 340.3 · 3 / işaretli 250.3 · 2; grup raporu TOPLAM 340,30 TL; Cari Bazında Tahsilat Toplam 340,30 TL
+    satır Sınır Ahmet: 50 (nakit 50, açılış 200)
+    satır Kuruş Kâmil: 0.2 (nakit 0.2, açılış 0.1)
+  ✓ Liste işaretli = işaretsiz (Tahsilat, N cari)
+  ✗ Grup Özeti (işaretli / işaretsiz) TOPLAM = Liste kartı
+  ✗ Cari Bazında Tahsilat Toplam 340.3 = Liste 50.2
+  ✗ G Grubu: Grup Özeti 340.3 = Liste 50.2 = işaretli 50.2 = grup raporu 340.3
+  dönem sınırları: Bu Hafta 2026-12-28–2027-01-03, Bu Ay 2027-01-01–2027-01-31, Dün 2026-12-31
+  ✗ Dün: tarihi düne taşınan açılış Dün'de 120
+  Silinenler: ["plan-entry:Açılışı Geri Gelen Duru"]
+  plan-entry geri getirme: 200
+  veri tabanı: Cem silinmiş mi false; Cem kartı {"d":null}; Duru açılışı {"amount":40,"date":"2027-01-01"}
+■ Bugün (geri getirmeden sonra) (period=today)
+  Liste kartı 50.2 · 2 cari (açılış 330.1); işaretli 50.2 · 2 (2 satır); Grup Özeti 380.3 · 4 / işaretli 250.3 · 2; grup raporu TOPLAM 380,30 TL; Cari Bazında Tahsilat Toplam 380,30 TL
+    satır Sınır Ahmet: 50 (nakit 50, açılış 200)
+    satır Kuruş Kâmil: 0.2 (nakit 0.2, açılış 0.1)
+  ✓ Liste işaretli = işaretsiz (Tahsilat, N cari)
+  ✗ Grup Özeti (işaretli / işaretsiz) TOPLAM = Liste kartı
+  ✗ Cari Bazında Tahsilat Toplam 380.3 = Liste 50.2
+  ✗ G Grubu: Grup Özeti 380.3 = Liste 50.2 = işaretli 50.2 = grup raporu 380.3
+  Kasa (cash_entries) net 0 — beklenen yalnız karttan nakit 50 (açılışlar Kasa'ya girmez)
+  taksit tahsilatı (açılış hariç) 50.2
+SONUÇ: 20 uyuşmazlık

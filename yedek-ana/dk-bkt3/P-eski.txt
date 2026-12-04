@@ -1,0 +1,7 @@
+(node:24452) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+DEPO=/dev/shm/dk-bkt3-eski PROB=P TZ=(sistem) başlangıç işaret=null
+  kart isteği 500 aldıktan sonra işaret: null
+  kalıcı 500 sürerken sessiz ofis (4 planlı yenileme): planlı yenileme 4 (resumed [true,true,true,true]), eşitleme 0, istek 0 [—], işaret null, yeni bildirim 0
+  SONUÇ P: eşitleme 0, istek 0
+  sayfa hataları: yok
