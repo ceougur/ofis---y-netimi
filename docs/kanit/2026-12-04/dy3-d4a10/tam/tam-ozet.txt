@@ -1,2 +1,3 @@
 parça 00: # tests 792 # pass 792 # fail 0 # cancelled 0 # skipped 0  [kos] 11:57:17 tam-p00 cikis=0
 parça 01: # tests 747 # pass 747 # fail 0 # cancelled 0 # skipped 0  [kos] 12:03:39 tam-p01 cikis=0
+parça 02: # tests 637 # pass 637 # fail 0 # cancelled 0 # skipped 0  [kos] 12:09:57 tam-p02 cikis=0
