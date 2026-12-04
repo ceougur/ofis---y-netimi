@@ -1,6 +1,6 @@
 # Ç6-ÖN — rapor taslağı (2.5.2, iş listesi A madde 18; taban `t252-c6on-taban` = 04cd95816; yedek dalı `claude/ajan-252-c6on`)
 
-SÜREN KOŞU (04.12 devam ajanı): YOK — hız durumları yeniden kurulacak (§5; BULGU-1 durumu için tur 5 + tur 6). İlk ajanın hız turları (03.12 21:55 – 04.12 00:11 UTC) kapsayıcı yenilenince kesildi; tur 4 · bulgu1 YARIM.
+SÜREN KOŞU (04.12 ~00:45 UTC başladı): hız durumlarının yeniden kurulması (docs/kanit/2026-12-03/c6on-betik/hiz-hazirla.mjs → /dev/shm/c6ond-hiz/hazir; günlük scratchpad/c6on/hiz-d/hazirla.log), ardından BULGU-1 durumu tur 5 + tur 6 (hiz2.sh; günlükler hiz-tur<n>-*.log, scratchpad/c6on/hiz-d/). Kesilirse yalnız yarım tur yeniden. İlk ajanın hız turları (03.12 21:55 – 04.12 00:11 UTC) kapsayıcı yenilenince kesildi; tur 4 · bulgu1 YARIM.
 Biten: taban sürücü iki TZ (4 başarısız — tabanın bilinen P'leri); yeni sürücü iki TZ (§2); BULGU-1 testi ve sınıf tablosu testi iki TZ, eski kod kırmızısı iki TZ; düzeltme mutantları M1–M3 (§3).
 
 ## 0. KESİNTİDEN SONRA (devam ajanı, 04.12.2026; ilk ajan 04.12 ~00:13 UTC'de kesildi — dal ucu 1d89e70b6 = t252-c6on-kesik; ağaçta commit'siz KOD yoktu)
