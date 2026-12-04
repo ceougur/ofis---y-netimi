@@ -25,6 +25,39 @@ Kanıt `docs/kanit/2026-12-04/dy3-d4a10/is1/`.
 Eski koddaki kırmızı nedenleri (iki TZ aynı): Cari Mizanı 'strictly deep-equal' (Devir 0, Borç / Alacak dolu); kapı 'evrak vade: evrak bazında eski sapma'; KDV 'kdv-mahsup-yapilmamis (beklenen true, gelen false)' + deep-equal; ekstre / tarihli bakiye / Vade Takip 'strictly equal'; 7a kancası 'devirliKur: kuru koşu bitmedi … Devir Denetimi Tutmadı' → üç alt test 'cancelledByParent'. Hepsi DAVRANIŞ nedeni; dosya / modül / sözdizimi nedeni YOK.
 NOT (DÜŞÜK, raporla AYNI — bulgu değil): on kırmızıdan biri ('49 ay … bölünmesi') yeni yardımcıyı doğrudan çağıran birim testi; tabanda nedeni 'oncekiYilKdvIletisi is not a function' (yardımcı tabanda yok). Davranış dişi aynı dosyanın API bölümlerinde (üç DAVRANIŞ kırmızısı).
 
+## 2. KOMŞULAR — `git grep` listesi, TZ=Europe/Istanbul (İş 2)
+Değişen ürün dosyaları (`git diff --name-only t252-d4a10-taban t252-d4a10-uc -- server client`, 9): server/lib/accounts.mjs, server/lib/devir/{apply,plan-reader,plan,preflight}.mjs, server/lib/finance-report.mjs, server/lib/integrity.mjs, server/routes/accounts.mjs, server/routes/report-center.mjs.
+
+Yöntem: önce §3'ün altı değişen yeri için geniş desenler (a1–a6; birleşimi 612 dosya — a3 `/api/workspace/accounts` ve a4 `kapı/kapi` deseni neredeyse bütün testleri yakaladığı için ayırt edici değil), sonra daraltılmış komşu kümesi (n1–n5). Geniş kümenin dar kümede olmayan 346 dosyası İş 10'un tam testinde (UTC) koştu, hepsi geçti. Desenler (sınama ağacında, `test/*.test.mjs` + `test/**/*.test.mjs`):
+| küme | desen (özet) | dosya |
+|---|---|---|
+| n1 Excel ∩ cari defteri | a1 (`accountLedger`, `allLedgers`, `lib/accounts.mjs`, ekstre, Vade Takip, Yaşlandırma, Cari Bazında / Taksit Tahsilat, Hatırlatma) ∩ Excel (`import_id`, xlsx, Sheets, Excel, Tablodan, `paidBefore`, Önceden Ödenen) | 75 |
+| n2 devir | `devir/`, `/api/workspace/devir`, `devirPreflight`, `buildDevirPlan` | 108 |
+| n2b devir (ek) | adında `devir` olan testler + `fixtures/devir`, `devir-d4`, Yıl Sonu Devri + a6 ön denetim (`preflight`, `kdvMahsupsuz`, `onceki-yil`, `kdv-mahsup`, `oncekiYilKdv`; 12) | 94 |
+| n3 kapı | `chequeDrift`, `eski sapma`, `integrity-scope`, `lib/integrity.mjs` | 33 |
+| n4 mizan | `finance-report`, `trialBalance`, Cari Mizan, `cari-mizan`, `cariMizan` | 67 |
+| n5 cari tahsilat | `cari-tahsilat`, Cari Bazında Tahsilat | 16 |
+| **birleşim (tekil)** | | **269** |
+Listeler: `docs/kanit/2026-12-04/dy3-d4a10/is2/` (n*.txt, a1_ledger.txt, a6_preflight.txt, excel.txt, komsu.txt, komsu-parca-0…3.txt).
+
+§3 tablosuyla karşılaştırma (TUR 10 §3, komşu olarak adıyla andığı test dosyaları):
+| §3'te adı geçen | benim listemde |
+|---|---|
+| devir-d4a10-sur7, devir-d4a10-kapi, devir-d4a10-cari-mizani, devir-d4a10-kdv-kapsam | VAR (dördü) |
+| "komşu d4a8 / d4a9 KDV testleri" | VAR: devir-d4a8-kdv-mahsup, devir-d4a9-kdv-devreden, devir-d4a9-kdv-ileti |
+| devir-d4a9-sur7 (Kilitli Kayıt Tarihi) | VAR |
+EKSİK (§3'te olup listemde olmayan): YOK. FAZLA: §3 komşuları dosya dosya saymıyor, "tam test (§13)" diyor — benim listemin §3'te adı geçmeyen 261 dosyası (269 − 8) FAZLA sayılır (Cari Ekstre / Vade Takip / Yaşlandırma / Tahsilat okumaları, kapı, mizan, devir sürücüleri); hepsi aşağıda geçti. §3'ün "v2.5.1 zinciri" ve "100 bin devirsiz bayt bayt" satırları test dosyası değil, İş 8 / İş 9'da.
+
+Koşu (sınama ağacı, TZ=Europe/Istanbul, `--test-concurrency=1`, 4 parça; `sure_sn` kilit beklemesi hariç):
+| parça | dosya | tests | pass | fail | cancelled | skipped | çıkış | süre sn |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 67 | 715 | 715 | 0 | 0 | 0 | 0 | 351,7 |
+| 1 | 69 | 441 | 441 | 0 | 0 | 0 | 0 | 225,3 |
+| 2 | 67 | 702 | 702 | 0 | 0 | 0 | 0 | 952,8 |
+| 3 | 66 | 923 | 923 | 0 | 0 | 0 | 0 | 330,1 |
+| **toplam** | **269** | **2.781** | **2.781** | 0 | 0 | 0 | | |
+Kayıtlar: `is2/dy3-komsu-p<n>-Europe-Istanbul.{json,log}` (hüküm GEÇTİ), konsol `is2/komsu-p<n>-konsol.txt`, özet `is2/komsu-ozet.txt`. Parça 2 sırasında sahibi bilinmeyen bir chrome-headless süreci (pid 3376) bellek yetmezliğinden öldürüldü (benim sürecim değil); parça 2 yine 702 / 702 geçti.
+
 ## 3. KAYNAK TARAYICILAR + HARF BÜYÜKLÜĞÜ (İş 3)
 Kanıt `docs/kanit/2026-12-04/dy3-d4a10/is3/`.
 | iddia | komut | UTC | İstanbul | çıkış | sonuç |
@@ -75,7 +108,7 @@ Kanıt `docs/kanit/2026-12-04/dy3-d4a10/is4/` (kanit.mjs kayıtları + konsol). 
 Cari kâhininin özet satırı (iki TZ): 129 senaryo, 30.417 denetim, 0 fark (BULGU 0), 7 bilinen sınır, 640 yapım aşaması (TUR 10 ucunda 121 senaryo / 385 yapım aşaması — fark KC-35 + SE2 birleşiminin Gider Ödemesi (GÖ) 245 yapım aşaması kaydı vb.; geçti sayılmaz, kâhin aracının kendi kuralı).
 
 ## 5. MUHASEBE SÜRÜCÜSÜ — TUR 10'suz taban ↔ birleşim ağacı (İş 5)
-Kanıt `docs/kanit/2026-12-04/dy3-d4a10/is5/` (kanit.mjs kayıtları `dy3-surucu-t9.*` / `dy3-surucu-sin.*` — `.log` ham çıktı; `t9-ozet.json` / `sin-ozet.json`; `surucu-karsi.txt` = TUR 10'un `kahin-karsi.py.txt` betiği AYNEN). Komut (sınama ağacından, AYNI sürücü iki programa): `node test/bagimsiz/muhasebe-surucu/kos.mjs --program /dev/shm/dy3-<t9|sin> --cikti /dev/shm/dy3-surucu-<t9|sin>`, dış TZ=UTC, `--tz` VERİLMEDİ → sürücü her senaryoyu İÇERİDE iki saat diliminde (UTC + Europe/Istanbul) ayrı süreçte koşar (çıktıda `[TZ=UTC]` / `[TZ=Europe/Istanbul]` satırları; FARKLAR satırları iki TZ'yi ayrı listeler). Tek parça (30 dk'nın altında; kanit.mjs süresi kayıtlarda) — `--senaryo` bölmesi gerekmedi.
+Kanıt `docs/kanit/2026-12-04/dy3-d4a10/is5/` (kanit.mjs kayıtları `dy3-surucu-t9.*` / `dy3-surucu-sin.*` — `.log` ham çıktı; `t9-ozet.json` / `sin-ozet.json`; `surucu-karsi.txt` = TUR 10'un `kahin-karsi.py.txt` betiği AYNEN). Komut (sınama ağacından, AYNI sürücü iki programa): `node test/bagimsiz/muhasebe-surucu/kos.mjs --program /dev/shm/dy3-<t9|sin> --cikti /dev/shm/dy3-surucu-<t9|sin>`, dış TZ=UTC, `--tz` VERİLMEDİ → sürücü her senaryoyu İÇERİDE iki saat diliminde (UTC + Europe/Istanbul) ayrı süreçte koşar (çıktıda `[TZ=UTC]` / `[TZ=Europe/Istanbul]` satırları; FARKLAR satırları iki TZ'yi ayrı listeler). Tek parça, `--senaryo` bölmesi yapılmadı: sin 1.232 sn; t9 1.906 sn (~32 dk — yük altında 30 dk sınırını ~2 dk AŞTI; koşu yarıda kalmadı, sınır 3.600 sn idi; kanit.mjs `sure_sn`, kilit beklemesi hariç). Kural ihlali olarak yazıyorum: t9 koşusu parçalanmalıydı.
 | iddia (rapor §10) | t9 (TUR 10'suz) | sin (birleşim) | sonuç |
 |---|---|---|---|
 | YALNIZ TABANDA olan farklar = TUR 10'un kapattığı 10 fark (hepsi `rastgele-7` C4 / EXD1, iki TZ) | — | — | AYNI: 10 satır — `bil_arsiv` / `bil_canli_K` / `mz_arsiv` cari:C4 program 1.186.069 · kâhin 1.176.069 (×2 TZ = 6) ve `devir` / `devir@sadece_bakiye` kart_acik_taksitler:EXD1 program 2026-12-15 30.000 · kâhin 20.000 (×2 TZ = 4) |
