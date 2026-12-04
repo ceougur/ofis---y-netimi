@@ -49,3 +49,12 @@ betiğin JSON'unda (`dy1-d4a678/mut/m6-mutasyon-<TZ>.json`, `m7-mutasyon.json`, 
 
 Yaşayan mutantlar (eksik test adayı): M06 (`general-ledger.mjs` stockOpeningValue devirRun dalı) ve M24 (`devir-worker.mjs` ön denetim DURDURUR denetimi) — TUR 6 §10'un EŞDEĞER gerekçesi
 (M06: değer ÷ miktar × miktar kuruş farkı 0; M24: rota aynı listeyle 409 verir, işçi ikinci savunma) bu turda YENİDEN ÜRETİLMEDİ → DOĞRULANMADI (gerekçe), mutantların yaşaması DOĞRULANDI.
+
+## İŞ 3 — KÂHİN (sınama ağacı, iki TZ; `npm run test:kahin-cari` / `test:kahin-defter`; kayıtlar `dy1-d4a678/kahin/`)
+
+| Koşu | Raporda söylenen (TUR 8 §6; TUR 6 §14, TUR 7 §14 aynı) | Benim koşum UTC | Benim koşum İstanbul | Süre | Sonuç |
+|---|---|---|---|---|---|
+| kâhin cari | 29.333 / 29.333 iki TZ; 7 bilinen sınır, 385 yapım aşaması | GEÇTİ 29.333 / 29.333 (7 bilinen sınır, 385 yapım aşaması; 0 fark, BULGU 0) | GEÇTİ 29.333 / 29.333 (aynı) | UTC 665 sn (≤ 30 dk, bölünmedi) | AYNI |
+| kâhin defter | 187 / 187 iki TZ (0 yakalanmayan mutasyon) | GEÇTİ 187 / 187 (0 fark, 0 yakalanmayan mutasyon) | GEÇTİ 187 / 187 | ~7 sn | AYNI |
+
+İŞ 3 SONUCU: 2 iddia, 2 AYNI. Not: kâhin cari UTC ve İstanbul kayıtlarının `commit` alanı (23c2ae9 / ee8d0b6) sınama ağacının o anki ucudur; aradaki commit'ler yalnız `docs/` (ürün kodu ve `test/` f03e2e3fb ile aynı).
