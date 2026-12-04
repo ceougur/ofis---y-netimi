@@ -1,0 +1,21 @@
+# DY1 — sürücü karşılaştırması (TUR 7 §14 / TUR 8 §6 yöntemi): her TZ'de <senaryo>.fark.json bayt bayt; ozet.json say/redFark (yalnız aynı TZ).
+# Kullanım: python3 -I surucu-cmp.py <benim kök (surucu-<TZ> klasörleri)>
+import os, sys, json, filecmp
+S = "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad"
+M = sys.argv[1]
+TABAN = S + "/d4a7/kahin/surucu-yeni"   # TUR 7 devamının 'yeni' koşusu = t252-d4a8-taban kodu (TUR 8 §6)
+TUR8 = S + "/d4a8/kahin/surucu-yeni"    # TUR 8'in kendi koşusu (b17219ee4)
+for tz, kl in (("UTC", "UTC"), ("Europe-Istanbul", "Istanbul")):
+    mine = os.path.join(M, "surucu-" + kl, tz)
+    if not os.path.isdir(mine):
+        print(tz, "BENİM ÇIKTI YOK", mine); continue
+    fm = sorted(f for f in os.listdir(mine) if f.endswith(".fark.json"))
+    for ad, ref in (("taban", TABAN), ("tur8", TUR8)):
+        rd = os.path.join(ref, tz)
+        if not os.path.isdir(rd):
+            print(tz, ad, "REFERANS OKUNAMADI", rd); continue
+        fr = sorted(f for f in os.listdir(rd) if f.endswith(".fark.json"))
+        farkli = [f for f in fm if f in fr and not filecmp.cmp(os.path.join(mine, f), os.path.join(rd, f), shallow=False)]
+        print(f"{tz} ↔ {ad}: benim {len(fm)} · ref {len(fr)} · yalnız bende {sorted(set(fm)-set(fr))} · yalnız refte {sorted(set(fr)-set(fm))} · AYNI {len([f for f in fm if f in fr]) - len(farkli)} · FARKLI {len(farkli)} {farkli}")
+    oz = json.load(open(os.path.join(M, "surucu-" + kl, "ozet.json")))
+    print(f"{tz} ozet.say {oz.get('say')} · redFark {len(oz.get('redFark') or []) if isinstance(oz.get('redFark'), list) else oz.get('redFark')} · durdurur {list((oz.get('durdurur') or {}).keys())}")
