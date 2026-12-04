@@ -1,0 +1,32 @@
+{
+  "ad": "dy3-surucu-sin",
+  "komut": "node test/bagimsiz/muhasebe-surucu/kos.mjs --program /dev/shm/dy3-sin --cikti /dev/shm/dy3-surucu-sin",
+  "commit": "b54cc7443fc772805811e86d4c40bba2229e9233",
+  "dal": "dy3-sinama",
+  "kirli": 1,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T13:54:41.603Z",
+  "sure_sn": 1232.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 20912,
+    "gecen": 20308,
+    "basarisiz": 160,
+    "iptal": 0,
+    "atlanan": 444
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 160 başarısız, 0 iptal",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/dy3/kanit/2026-12-04/dy3-surucu-sin.log",
+  "klasor": "/dev/shm/dy3-sin",
+  "ham_cikti_sha256": "98090659b6bd7189f7cd5600b50a5d71256a53ba8dfb22b660588f83da631e56",
+  "ham_cikti_bayt": 204316
+}

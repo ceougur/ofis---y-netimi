@@ -2,7 +2,7 @@
 
 SONUÇ (taslak; her iş bitince güncellenir): bkz. §0.
 
-SÜREN KOŞU: tam test parça 06 (UTC, 83 dosya; başlangıç 13:09 UTC; kanıt scratchpad/dy3/kanit/2026-12-04/dy3-tam-p06.*)
+SÜREN KOŞU: tam test parça 07 (UTC, 79 dosya; başlangıç 14:06 UTC; kanıt scratchpad/dy3/kanit/2026-12-04/dy3-tam-p07.*)
 
 ## Hazırlık
 | kopya | kurulum | denetim |
@@ -73,3 +73,17 @@ Kanıt `docs/kanit/2026-12-04/dy3-d4a10/is4/` (kanit.mjs kayıtları + konsol). 
 | cari kâhini: geçen = toplam; toplam çalışma dalınınkiyle AYNI = 29.777 (BM-SE2-2; TUR 10 §10'un 29.333'ü KC-35 + SE2 öncesi tabandaydı) | `npm run test:kahin-cari` | 29.777 / 29.777 (773 sn) | 29.777 / 29.777 (853 sn) | 0 / 0 | AYNI (beklenen 29.777) |
 | defter kâhini 187 / 187 | `npm run test:kahin-defter` | 187 / 187 (5,6 sn) | 187 / 187 (7,4 sn) | 0 / 0 | AYNI |
 Cari kâhininin özet satırı (iki TZ): 129 senaryo, 30.417 denetim, 0 fark (BULGU 0), 7 bilinen sınır, 640 yapım aşaması (TUR 10 ucunda 121 senaryo / 385 yapım aşaması — fark KC-35 + SE2 birleşiminin Gider Ödemesi (GÖ) 245 yapım aşaması kaydı vb.; geçti sayılmaz, kâhin aracının kendi kuralı).
+
+## 5. MUHASEBE SÜRÜCÜSÜ — TUR 10'suz taban ↔ birleşim ağacı (İş 5)
+Kanıt `docs/kanit/2026-12-04/dy3-d4a10/is5/` (kanit.mjs kayıtları `dy3-surucu-t9.*` / `dy3-surucu-sin.*` — `.log` ham çıktı; `t9-ozet.json` / `sin-ozet.json`; `surucu-karsi.txt` = TUR 10'un `kahin-karsi.py.txt` betiği AYNEN). Komut (sınama ağacından, AYNI sürücü iki programa): `node test/bagimsiz/muhasebe-surucu/kos.mjs --program /dev/shm/dy3-<t9|sin> --cikti /dev/shm/dy3-surucu-<t9|sin>`, dış TZ=UTC, `--tz` VERİLMEDİ → sürücü her senaryoyu İÇERİDE iki saat diliminde (UTC + Europe/Istanbul) ayrı süreçte koşar (çıktıda `[TZ=UTC]` / `[TZ=Europe/Istanbul]` satırları; FARKLAR satırları iki TZ'yi ayrı listeler). Tek parça (30 dk'nın altında; kanit.mjs süresi kayıtlarda) — `--senaryo` bölmesi gerekmedi.
+| iddia (rapor §10) | t9 (TUR 10'suz) | sin (birleşim) | sonuç |
+|---|---|---|---|
+| YALNIZ TABANDA olan farklar = TUR 10'un kapattığı 10 fark (hepsi `rastgele-7` C4 / EXD1, iki TZ) | — | — | AYNI: 10 satır — `bil_arsiv` / `bil_canli_K` / `mz_arsiv` cari:C4 program 1.186.069 · kâhin 1.176.069 (×2 TZ = 6) ve `devir` / `devir@sadece_bakiye` kart_acik_taksitler:EXD1 program 2026-12-15 30.000 · kâhin 20.000 (×2 TZ = 4) |
+| YALNIZ SINAMA AĞACINDA olan fark: YOK | — | — | AYNI: 0 (gerileme yok) |
+| FARKLAR sayısı (TUR 10: 180 → 170) | 180 | 170 | AYNI (fark −10) |
+| RED satırları aynı (TUR 10: 34 = 34) | 34 ('RED' geçen satır) · 'red farkı 14' | 34 · 'red farkı 14' | AYNI |
+| ÖLÇÜLEMEDİ aynı (TUR 10: '10 = 10') | özet satırı 426; liste başlığı 416; listelenen ilk 40 satır | 422; 412; ilk 40 satır t9 ile BİREBİR | FARKLI SAYIM — aşağıda açıklama |
+| kanit.mjs özeti | çıkış 1 · 20.294 / 20.912 geçti · 170 başarısız · 448 atlanan | çıkış 1 · 20.308 / 20.912 · 160 · 444 | — |
+ÖLÇÜLEMEDİ AÇIKLAMASI (bulgu DEĞİL): TUR 10'un kendi koşusunda da taban → yeni 'atlanan' 444 → 440 (−4) ve 'ÖLÇÜLEMEDİ' özet satırı 418'di; benim t9 → sin 448 → 444 (−4), ÖLÇÜLEMEDİ 426 → 422: TUR 10'un etkisi İKİ koşuda da AYNI (−4 ÖLÇÜLEMEDİ → AYNI'ya; özet satırı t9 'AYNI 19.276 · P 24 · SINIFLANMADI 8' → sin 'AYNI 19.290 · P 18 · SINIFLANMADI 4': +14 AYNI = 10 kapanan fark + 4 ölçülebilir olan). Raporun '10 = 10' sayısı bu sürücü çıktısında karşılığını bulamadım (ÖN DENETİM DURDURUR listesi iki tarafta 10 = 10 satır — muhtemelen o) — DOĞRULANMADI (sayım yöntemi raporda yazılı değil).
+MUTLAK SAYILAR: toplam denetim 20.912 (TUR 10: 19.924; +988), U 1.018 (TUR 10: 474), ÖLÇÜLEMEDİ +4 — taban artık çalışma dalının KC-35 + SE2 birleşimini içeriyor (Gider Ödemesi senaryoları kâhinde 'program özelliği yok' / bekleyen; cari kâhini de 121 → 129 senaryo). İki taraf AYNI sürücüyle, AYNI tabanla koşulduğu için fark yalnız TUR 10'un ürün kodudur.
+Sürücü çıktı klasörleri (`/dev/shm/dy3-surucu-t9`, `/dev/shm/dy3-surucu-sin`, 34 MB'şar) karşılaştırmadan sonra TAM yoluyla silindi.

@@ -1,0 +1,17 @@
+D4a TUR 10 — kâhin sürücüsü (UTC) taban ↔ yeni FARKLAR listesi karşılaştırması
+TABAN: D4a TUR 9 koşusu scratchpad/d4a9/kahin/kahin-surucu-yeni-UTC.out (server/ ve test/bagimsiz/ t252-d4a10-taban e8d6fbd84 ile AYNI — git diff --stat boş, 04.12 okundu)
+   FARKLAR (180; ilk 200): · [kanit] dy3-surucu-t9: BAŞARISIZ (çıkış 1; 170 başarısız, 0 iptal) · çıkış 1 · 20294/20912 geçti, 170 başarısız, 0 iptal, 448 atlanan · commit fc1b55f +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+YENİ: bu tur (d4a10-kahin/kahin-surucu-yeni-UTC.out)
+   FARKLAR (170; ilk 200): · [kanit] dy3-surucu-sin: BAŞARISIZ (çıkış 1; 160 başarısız, 0 iptal) · çıkış 1 · 20308/20912 geçti, 160 başarısız, 0 iptal, 444 atlanan · commit b54cc74 +1 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+YALNIZ TABANDA OLAN FARKLAR (yeni kodda kapandı): 10
+   rastgele-7 [Europe/Istanbul] bil_arsiv cari:C4 program 1186069 · kâhin 1176069 · bugün 1176069 → SINIFLANMADI
+   rastgele-7 [Europe/Istanbul] bil_canli_K cari:C4 program 1186069 · kâhin 1176069 · bugün 1176069 → P
+   rastgele-7 [Europe/Istanbul] devir kart_acik_taksitler:EXD1 program 2026-12-15,30000,2027-01-15,30000,2027-02-15,30000 · kâhin 2026-12-15,20000,2027-01-15,30000,2027-02-15,30000 · bugün 2026-12-15,20000,2027-01-15,30000,2027-02-15,30000 → P
+   rastgele-7 [Europe/Istanbul] devir@sadece_bakiye kart_acik_taksitler:EXD1 program 2026-12-15,30000,2027-01-15,30000,2027-02-15,30000 · kâhin 2026-12-15,20000,2027-01-15,30000,2027-02-15,30000 · bugün 2026-12-15,20000,2027-01-15,30000,2027-02-15,30000 → P
+   rastgele-7 [Europe/Istanbul] mz_arsiv cari:C4 program 1186069 · kâhin 1176069 · bugün 1176069 → SINIFLANMADI
+   rastgele-7 [UTC] bil_arsiv cari:C4 program 1186069 · kâhin 1176069 · bugün 1176069 → SINIFLANMADI
+   rastgele-7 [UTC] bil_canli_K cari:C4 program 1186069 · kâhin 1176069 · bugün 1176069 → P
+   rastgele-7 [UTC] devir kart_acik_taksitler:EXD1 program 2026-12-15,30000,2027-01-15,30000,2027-02-15,30000 · kâhin 2026-12-15,20000,2027-01-15,30000,2027-02-15,30000 · bugün 2026-12-15,20000,2027-01-15,30000,2027-02-15,30000 → P
+   rastgele-7 [UTC] devir@sadece_bakiye kart_acik_taksitler:EXD1 program 2026-12-15,30000,2027-01-15,30000,2027-02-15,30000 · kâhin 2026-12-15,20000,2027-01-15,30000,2027-02-15,30000 · bugün 2026-12-15,20000,2027-01-15,30000,2027-02-15,30000 → P
+   rastgele-7 [UTC] mz_arsiv cari:C4 program 1186069 · kâhin 1176069 · bugün 1176069 → SINIFLANMADI
+YALNIZ YENİDE OLAN FARKLAR (gerileme): 0
