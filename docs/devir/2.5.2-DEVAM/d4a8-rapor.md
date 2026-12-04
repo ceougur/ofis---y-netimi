@@ -277,3 +277,77 @@ bağlı. Kalan adım AYNEN TUR 7 İş 4'ün tanımı (iki şirket, 12+ ay, binle
 | t252-bkt2-uc | ÇAKIŞMASIZ (ağaç 98482777d) |
 | t252-se2-sinama1 | ÇAKIŞMASIZ (ağaç dbf56eec2) |
 | t252-c6on-uc | ÇAKIŞMASIZ (ağaç c2d3651fc) |
+
+## 15. DEVİRSİZ EŞDEĞERLİK
+Bu turun ürün kodu YALNIZ devir ön izlemesinin olgusu ve ön denetimi (`plan-reader.mjs`, `preflight.mjs`; `git diff --stat t252-d4a8-taban..HEAD -- server` yalnız bu iki dosya). Devirsiz dosyanın
+hiçbir okuma yolu (Defter Mutabakatı, Banka › POS, Ana Defter, KDV Özeti, KDV Mahsup Fişi, raporlar) bu dosyaları çağırmaz → devirsiz dosyada davranış değişmez; kanıt: kâhin cari / defter
+taban ile satır satır aynı (§6), muhasebe sürücüsünün 169 / 171 senaryosu bayt bayt aynı, değişen iki senaryo yalnız devrin DURMASI (§6), 100 bin veride mahsuptan sonraki devir ve
+yeni yıl Mutabakatı eski ve yeni kodda 92 / 92 (§6b).
+
+| ölçü | devirsiz (eski = yeni kod) | devirli (bu tur) |
+|---|---|---|
+| KDV Özeti Ocak 2027, Aralık mahsuplu (§3) | Devreden 400,00 / Sonraki Döneme Devreden 320,00 | AYNI (testin 5. maddesi, iki TZ) |
+| KDV Özeti Ocak 2027, Aralık mahsupsuz | Devreden 400,00 / 320,00 | devir DURUR (önce "Ödenecek 80,00" çıkıyordu) |
+| 100 bin, 51 ay mahsuplu | yeni yıl Mutabakatı — | 92 / 92 (eski kod da 92 / 92) |
+| POS (K'de bekleyen) | §7 | devir DURUR (bugünkü 'pos-bekleyen'; değişmedi) |
+
+## 16. MUHASEBE SÜRÜCÜSÜ — red / ölçülemedi (TZ başına; iki seçenek toplamı)
+| | taban (TUR 7 devamı) | bu tur |
+|---|---|---|
+| geçti / denetim | 19.230 / 19.838 | 19.310 / 19.924 |
+| başarısız | 164 | 170 |
+| atlanan | 444 | 444 |
+| red farkı (devir reddedildi) | 10 | 14 (+ s04, s130 × 2 seçenek: KDV mahsubu yapılmamış ay) |
+| ÖLÇÜLEMEDİ | 422 | 422 |
+Başarısız +6 ve geçti +80: hepsi değişen iki senaryonun (s04, s130) satırları — devir durunca sürücü bu senaryolarda devirsiz dosyanın yıl sonu satırlarını değerlendirir (§6: AYNI +72,
+U +8, etiket F06-FINANSMAN-251 52 → 60; sürücü etiketi kâhinin sonraki bakımına). Başka senaryoda bayt farkı yok.
+
+## 17. SONRAKİ DEVİR TURUNA
+1. İş 1 (POS açılışı): BM-D4A8-1 kararı (X / Y / Z, §8) — X seçilirse tasarım notu + kâhin bakımı (POS bekleyen beklentisi) + bu turun `pos-acilis.patch`'i (komisyon devir tabanı,
+   K+1 108.NN açılışı) yeniden kullanılır; `repair-oneri.patch` X'te de gerekir (açılış onarımı budanmış olayı 'void' saymasın) — SINIR DIŞI dosya, karar ister.
+2. İş 3: v2.5.1 zinciri (TUR 7 İş 4 tanımı AYNEN; 2.5.1'in GERÇEK koduyla iki şirket, 12+ ay, binlerce satır, /dev/shm; KDV mahsubu yapılmış ve yapılmamış aylarla — S-D4A8-2 kararına göre).
+3. S-D4A8-2 / S-D4A8-3 kararlarına göre KDV kuralının kapsamı (eski yıllar) ve cümle kısaltması.
+4. BM-D4A8-2: gidilecek yerin ekran adı ("Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur").
+5. DOĞRULANMADI maddeleri (§18) — özellikle "yalnız devreden KDV'li Kasım / Aralık mahsupsuz devir" küçük senaryosu.
+6. BM-K4A-1 (1) (B) alt durumu — KİLİT 4b-2'nin tek işlevi gelince (§11).
+
+## 18. DOĞRULANMADI
+- Kendi KDV hareketi olmayıp yalnız önceki aydan DEVREDEN KDV taşıyan mahsupsuz ay (ör. Ekim'e kadar mahsup, Kasım / Aralık hareketsiz) durdurma nedeni sayılmıyor; bu durumda devirli Ocak
+  KDV Özeti = devirsiz mi ölçülmedi (§6b not).
+- POS deneyinin İstanbul saat dilimi koşusu (kod girmedi; §7 yalnız UTC).
+- 100 binde ön izleme yalnız iki noktada alındı (ham, 51 ay mahsuplu); ara durumlar (yalnız 2026 mahsuplu: 39 ay — ilk ölçüm `ilk-hiz8-*`) dışında ara nokta yok.
+
+## 19. DENENMEYEN
+- Ekran (client/** yazılamaz; Devir ekranı D5): durma cümlesinin ekranda görünüşü, gidilecek yer bağlantısı — ekran yürüyüşü ana oturumda / D5'te.
+- v2.5.1'in gerçek koduyla üretilmiş veride KDV durdurması (İş 3 sonraki tura).
+- e2e (bu turda arayüz değişmedi; yeni e2e yok).
+- Windows (CI'de).
+
+## 20. SONRAKİ SÜRÜME (yalnız test / belge / araç; programı etkilemeyen)
+- Kâhin bakımına girdiler §6 (S-D4A2-1 = A beklentisi; s04 / s130; sürücü etiketi F06-FINANSMAN-251'in devir durduğunda arşiv satırları) — kâhin bu turda değişmedi; bakım ana oturumun toplu bakımında.
+
+## 21. CI LİSTESİNE EKLENECEK
+Yok: yeni test `test/devir-d4a8-kdv-mahsup.test.mjs` `npm test` kümesinde (test/**/*.test.mjs) — ci.yml'ye ayrıca eklenmez; yeni e2e yok.
+
+## 22. KILAVUZ METNİ ÖNERİSİ (kılavuza DOKUNULMADI)
+"Yıl Sonu Devri" bölümüne: "Devirden önce devredilen yılın her ayı için KDV Mahsup Fişi'ni sırayla oluşturun (Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur). Mahsubu yapılmamış ay
+varsa devir başlamaz ve hangi ayların eksik olduğu yazılır."
+
+## 23. D4c TUR 2 VE D5 GİRDİLERİ
+- D4c TUR 2 (Devri Geri Al / Yenile): geri alınan devirden sonra KDV mahsubu iptal / yeniden yazılırsa ön denetim yeniden hesaplar (olgu her ön izlemede canlı okunur) — Geri Al bu turda
+  değişmedi; D4c kabul testine "devir → Geri Al → Aralık mahsubunu İptal Et → ön izleme 'kdv-mahsup-yapilmamis' DURDURUR" maddesi önerilir.
+- D5 (Devir ekranı): `nereye.hedef` = `tax:vat-offset` → KDV Mahsup Fişi penceresi; `nereye.ekran` metni BM-D4A8-2'ye göre; uzun ay listesi (49 ay, 4.775 karakter) S-D4A8-3'e göre
+  kısaltılmazsa ekranda kaydırmalı alan gerekir; S-D4A8-2 A + C seçilirse KDV Mahsup Fişi'ne toplu "Sırayla Mahsup Et" düğmesi (ekran işi).
+
+## 24. ANA OTURUMUN YENİDEN KOŞACAĞI KOMUTLAR (dal ucu, iki TZ)
+```
+cd <sınama ağacı>   # claude/ajan-252-d4a8 ucu
+for tz in UTC Europe/Istanbul; do
+  TZ=$tz HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=<not defteri> node tools/kanit.mjs kos d4a8-yeniden-$tz -- node --test --test-concurrency=1 \
+    test/devir-d4a8-kdv-mahsup.test.mjs test/devir-d3-ileti.test.mjs test/devir-d3-olgu.test.mjs test/devir-d3-ileti-tum.test.mjs \
+    test/kilit-bm-t5-3-251.test.mjs test/kilit2-devir-sonradan-kilit-251.test.mjs test/kilit2-ileti-adimlari-251.test.mjs
+done
+# eski kod kırmızısı: t252-d4a8-taban'ın ayrı kopyasına (git worktree add --detach) yalnız test/devir-d4a8-kdv-mahsup.test.mjs → 1/5 (nedenler §4)
+npm run test:kahin-cari; npm run test:kahin-defter; node test/bagimsiz/muhasebe-surucu/kos.mjs   # karşılaştırma §6 (taban sürücüsü: d4a7 'surucu-yeni')
+# hız: docs/kanit/2026-12-04/d4a8-hiz/betik-hiz8.sh.txt (flock -x … olcum.lock; OLCUM_PAROLA bellekte)
+```
