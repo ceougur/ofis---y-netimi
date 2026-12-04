@@ -1,0 +1,185 @@
+{
+ "2026-06-30": {
+  "cariMizani": [
+   [
+    "1",
+    "Haziran Öğrencisi",
+    "Müşteri",
+    "0,00 TL",
+    "2.400,00 TL",
+    "0,00 TL",
+    "2.400,00 TL",
+    "Borçlu"
+   ]
+  ],
+  "cariToplam": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "0,00 TL",
+    "2.400,00 TL",
+    "0,00 TL",
+    "2.400,00 TL",
+    "Borçlu"
+   ]
+  ],
+  "hesap120_127": [
+   [
+    "120",
+    "Alıcılar (Müşteri Carileri)",
+    "0,00 TL",
+    "2.400,00 TL",
+    "0,00 TL",
+    "2.400,00 TL",
+    "Borç"
+   ]
+  ]
+ },
+ "2026-11-30": {
+  "cariMizani": [
+   [
+    "1",
+    "Haziran Öğrencisi",
+    "Müşteri",
+    "0,00 TL",
+    "2.400,00 TL",
+    "0,00 TL",
+    "2.400,00 TL",
+    "Borçlu"
+   ]
+  ],
+  "cariToplam": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "0,00 TL",
+    "2.400,00 TL",
+    "0,00 TL",
+    "2.400,00 TL",
+    "Borçlu"
+   ]
+  ],
+  "hesap120_127": [
+   [
+    "120",
+    "Alıcılar (Müşteri Carileri)",
+    "0,00 TL",
+    "2.400,00 TL",
+    "0,00 TL",
+    "2.400,00 TL",
+    "Borç"
+   ]
+  ]
+ },
+ "2026-12-31": {
+  "cariMizani": [
+   [
+    "1",
+    "Haziran Öğrencisi",
+    "Müşteri",
+    "0,00 TL",
+    "2.400,00 TL",
+    "600,00 TL",
+    "1.800,00 TL",
+    "Borçlu"
+   ]
+  ],
+  "cariToplam": [
+   [
+    "TOPLAM",
+    "",
+    "",
+    "0,00 TL",
+    "2.400,00 TL",
+    "600,00 TL",
+    "1.800,00 TL",
+    "Borçlu"
+   ]
+  ],
+  "hesap120_127": [
+   [
+    "120",
+    "Alıcılar (Müşteri Carileri)",
+    "0,00 TL",
+    "2.400,00 TL",
+    "600,00 TL",
+    "1.800,00 TL",
+    "Borç"
+   ]
+  ]
+ },
+ "kart": {
+  "bakiye": 1800,
+  "satirlar": [
+   [
+    "2026-06-15",
+    "plan",
+    2400,
+    0,
+    "Taksit Planı"
+   ],
+   [
+    "2026-12-03",
+    "plan-in",
+    0,
+    600,
+    "Açılış (devir) · 1. taksit"
+   ]
+  ]
+ },
+ "ekstre30Kasim": {
+  "rows": [
+   [
+    "01.01.2026",
+    "Devir",
+    "Dönem başı bakiye",
+    "",
+    "",
+    "0,00 TL"
+   ],
+   [
+    "15.06.2026",
+    "Taksit Planı",
+    "Haziran Öğrencisi · 4 taksit",
+    "2.400,00 TL",
+    "",
+    "2.400,00 TL B"
+   ]
+  ],
+  "summary": [
+   [
+    "Devir",
+    "0,00 TL"
+   ],
+   [
+    "Dönem Borç",
+    "2.400,00 TL"
+   ],
+   [
+    "Dönem Alacak",
+    "0,00 TL"
+   ],
+   [
+    "Dönem Sonu",
+    "2.400,00 TL Borçlu"
+   ]
+  ]
+ },
+ "mutabakat": {
+  "ok": true,
+  "kirmizi": []
+ },
+ "pinnedOld": 1,
+ "snapshotRuns": [
+  {
+   "no": 1,
+   "kind": "freeze",
+   "state": "pending",
+   "from_date": "",
+   "through": "2026-11-30",
+   "rule_version": "2.4.9"
+  }
+ ]
+}
