@@ -274,8 +274,9 @@ Yaşlandırmanın dağıtım sırası değişti (`reconcileReceivables`): çağ�
 işlevi çağırmıyor — Ödeme Hatırlatma turu yaşlandırmaya bağlanırsa devirli dosyada vadesiz devir satırlarının EN SON kalanı aldığını bilmeli; Gider Ödemesi tedarikçi tarafı (borç
 yaşlandırma) bu işlevi kullanırsa aynı kural. Kilit: değişiklik kilit iletisine dokunmadı.
 
-## 15. KURU BİRLEŞİM (git merge-tree, 5ab6a874c)
-`origin/claude/epic-thompson-w0lc2l` (4acef7a56) çakışmasız; `t252-c6on-uc` çakışmasız; `t252-bkt3-sinama2` ve `t252-se2-sinama1` çakışmasız.
+## 15. KURU BİRLEŞİM (`git merge-tree --write-tree`, dal ucu 44f186edc; 5ab6a874c ile de aynı sonuç)
+`origin/claude/epic-thompson-w0lc2l` (9942039c8; önce 4acef7a56) çakışmasız; `t252-c6on-uc` çakışmasız; `t252-bkt3-sinama2` ve `t252-se2-sinama1` çakışmasız (aynı ağaç);
+`origin/claude/ajan-252-d4a9` (82d0fe5df) çakışmasız. Hepsinde çıkış 0.
 
 ## 16. DOĞRULANMADI / DENENMEYEN / BİLİNEN SINIRLAR
 - DOĞRULANMADI: Nakit Akış Projeksiyonu'nun 'Faturasız Cari Alacağı' satırında ayırt edici veri (iki veride de satır yok — taban = bu tur yalnız eşitlik); iki sekme (Rapor Merkezi
