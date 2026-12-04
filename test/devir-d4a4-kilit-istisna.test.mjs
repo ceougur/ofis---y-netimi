@@ -66,7 +66,9 @@ describe("D4a TUR 4 — devir sütunlarının kilit izi / veri damgası istisnas
   // 2.5.2 D4a TUR 12 — BİLEREK GENİŞLEDİ (DK B2 — BM-D4A10-1 (4)(5a)): Şirket Verisini Sıfırla (server/app.mjs resetData) KDV açılışını hareket tablosu olarak SİLER. Silme, devrin
   // yazdığı satırı değiştirmez, yalnız bütün tabloyu boşaltır (devir_run / devir_open_minor sütunlarının DELETE istisnasıyla aynı gerekçe). İstisna DAR: yalnız vat_openings, yalnız
   // app.mjs'in MOVEMENT_TABLES listesinin satırları ve yalnız app.mjs'in bütün dinamik yazımları DELETE iken (başka bir dinamik INSERT / UPDATE eklenirse istisna düşer, test kırılır).
-  const RESET_ALLOWED = new Set(["vat_openings"]);
+  // 2.5.2 D4a TUR 13 — BİLEREK GENİŞLEDİ (O2 — BM-DKA611 ORTA-2; BM-D4A12-1 (3)(b)): devrin yazdığı öbür iki açılış tablosu (göç 60 payment_openings, göç 63 vat_invoice_openings) da
+  // sıfırlamada silinir — aynı gerekçe, aynı dar istisna (yalnız app.mjs'in MOVEMENT_TABLES satırları, yalnız bütün dinamik yazımlar DELETE iken).
+  const RESET_ALLOWED = new Set(["vat_openings", "payment_openings", "vat_invoice_openings"]);
   function resetListLines(file, text, table) {
     const out = new Set();
     if (rel(file) !== "server/app.mjs" || !RESET_ALLOWED.has(table)) return out;
@@ -83,7 +85,9 @@ describe("D4a TUR 4 — devir sütunlarının kilit izi / veri damgası istisnas
   it("sıfırlama istisnası dar (diş): app.mjs'in listesi dışında, başka tabloda ya da dinamik INSERT varken istisna yok", () => {
     const sample = 'const MOVEMENT_TABLES = ["a",\r\n  "vat_openings"];\r\nstore.run(`DELETE FROM ${table}`);\r\n';
     assert.equal(resetListLines(path.join(SERVER, "app.mjs"), sample, "vat_openings").size, 2);
-    assert.equal(resetListLines(path.join(SERVER, "app.mjs"), sample, "payment_openings").size, 0);
+    assert.equal(resetListLines(path.join(SERVER, "app.mjs"), sample, "payment_openings").size, 2);
+    assert.equal(resetListLines(path.join(SERVER, "app.mjs"), sample, "vat_invoice_openings").size, 2);
+    assert.equal(resetListLines(path.join(SERVER, "app.mjs"), sample, "account_entries").size, 0, "istisna yalnız üç açılış tablosu");
     assert.equal(resetListLines(path.join(SERVER, "routes", "x.mjs"), sample, "vat_openings").size, 0);
     assert.equal(resetListLines(path.join(SERVER, "app.mjs"), `${sample}store.run(\`INSERT INTO \${table} VALUES (1)\`);`, "vat_openings").size, 0);
   });
