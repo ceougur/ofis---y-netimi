@@ -1,0 +1,40 @@
+(node:9615) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+veri: bugün 2026-12-03; veri tabanı Excel açılışı (bugün) 450 (beklenen 450)
+
+■ 1. Cari ekranı → Grup Özeti (S-GRT-1 = A)
+  kart: ₺550,00 Tahsilat · Bugün · 03.12.2026 · 3 cari
+  başlıklar: Grup | Cari | Bakiye | Taksitlerden Kalan | Gecikmiş Borç | Geciken Taksit | Tahsilat | Nakit | POS | Havale / EFT | Çek | Senet | Önceden Ödenen (Açılış)
+  A Grubu | 2 | ₺800,00Borçlu | ₺900,00 | ₺0,00 | 0 | ₺400,00 | ₺100,00 | ₺0,00 | ₺0,00 | ₺0,00 | ₺0,00 | ₺300,00
+  B Grubu | 1 | ₺800,00Alacaklı | ₺0,00 | ₺0,00 | 0 | ₺0,00 | ₺0,00 | ₺0,00 | ₺0,00 | ₺0,00 | ₺0,00 | ₺0,00
+  Grupsuz | 1 | ₺450,00Borçlu | ₺450,00 | ₺50,00 | 1 | ₺150,00 | ₺0,00 | ₺0,00 | ₺0,00 | ₺0,00 | ₺0,00 | ₺150,00
+  TOPLAM | 4 | ₺450,00Borçlu | ₺1.350,00 | ₺50,00 | 1 | ₺550,00 | ₺100,00 | ₺0,00 | ₺0,00 | ₺0,00 | ₺0,00 | ₺450,00
+
+■ 2. Rapor Merkezi → Grup Bazında Tahsilat ve Gecikme → Bugün
+  A Grubu · Tahsilat ₺400,00
+  B Grubu · Tahsilat ₺0,00
+  Grupsuz · Tahsilat ₺150,00
+  TOPLAM · Tahsilat ₺550,00
+  ✓ A Grubu Tahsilat 400 (Nakit 100 + Excel'den Önceden Ödenen 300) — ekranda ₺400,00
+  ✓ Grupsuz Tahsilat 150 (yalnız açılış) — ekranda ₺150,00
+  ✓ TOPLAM Tahsilat 550 = satırlar — ekranda ₺550,00
+
+■ 3. Cari Bazında Tahsilat: tarih ELLE yazılır, Ön İzle'ye basılmadan Grup süzgeci değişir (F1)
+  istek: {"id":"cari-tahsilat","from":"2026-10-01","to":"2026-10-31","group":"group-b4a37ce3-f4fe-4268-9e3b-048b0f983e81","t":1796309869627} · kutular 2026-10-01 – 2026-10-31 · TOPLAM undefined
+  ✓ grup değişince giden istek ELLE YAZILAN dönemle (01.10–31.10) ve B Grubu ile
+  ✓ kutular yazılanı koruyor
+  ✗ TOPLAM 400 (yalnız 10.10 tahsilatı) — ekranda undefined
+
+■ 4. Tarih yazılırken BAŞKA BİLGİSAYARDAN kayıt gelir (canlı yenileme; F1 + F2)
+  yazım ortası (gün.ay yazıldı): canlı yenilemede giden istek 1 · kutu 2026-09-01 · odak kutuda
+  ✓ yıl yazıldıktan sonra kutu 2026-09-01 ve odak kutuda — 2026-09-01 / true
+  ✗ Ön İzle: 01.09–31.10 B Grubu TOPLAM 650 (250 + 400) — ekranda undefined
+  ✗ 01.09–31.12 TOPLAM 875 (250 + 400 + 150 + başka bilgisayardan 75) — ekranda undefined
+  görünüm (ders 57): tarih {"font":"\"DM Sans\"","size":"12.5px","h":32,"border":"1px solid"} · grup {"font":"\"DM Sans\"","size":"12.5px","h":32,"border":"1px solid"}
+  ✓ tarih kutusu ile Grup süzgeci aynı yazı ailesi / punto / yükseklik
+
+■ 5. Cari tahsilat formu: tarih yazılırken başka bilgisayardan kayıt gelir (F3)
+  ✓ form tarih kutusu 2026-11-15, odak kutuda, form açık — 2026-11-15 / true / true
+  ✓ sayfa hatası yok (0) 
+
+SONUÇ: 9 geçti, 3 başarısız

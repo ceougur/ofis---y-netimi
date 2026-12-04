@@ -1,0 +1,1016 @@
+TAP version 13
+# Subtest: 2.5.2 BKT-2 F2: canlı kanal imleci
+    # Subtest: ilk bağlanışta hello'dan sonra kimlikli imleç gelir; sessiz ofiste imleçle yeniden bağlanma kaldığı yerden sürer (eşitleme yok)
+    not ok 1 - ilk bağlanışta hello'dan sonra kimlikli imleç gelir; sessiz ofiste imleçle yeniden bağlanma kaldığı yerden sürer (eşitleme yok)
+      ---
+      duration_ms: 2.358818
+      type: 'test'
+      location: '/dev/shm/bkt2-eski/test/bkt2-canli-imlec-252.test.mjs:44:3'
+      failureType: 'testCodeFailure'
+      error: 'imleç çerçevesi yok: ["hello"]'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: ~
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/bkt2-eski/test/bkt2-canli-imlec-252.test.mjs:49:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: başka kullanıcıya giden olaylar sırayı ilerletse de imleçle yeniden bağlanma kaldığı yerden sürer; bu kullanıcıya giden kaçırılmış olay yeniden gelir
+    not ok 2 - başka kullanıcıya giden olaylar sırayı ilerletse de imleçle yeniden bağlanma kaldığı yerden sürer; bu kullanıcıya giden kaçırılmış olay yeniden gelir
+      ---
+      duration_ms: 0.617438
+      type: 'test'
+      location: '/dev/shm/bkt2-eski/test/bkt2-canli-imlec-252.test.mjs:66:3'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of null (reading 'id')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/bkt2-eski/test/bkt2-canli-imlec-252.test.mjs:72:49)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: gerçekten kaçırılmış olabilecek durum eşitlenir: geçmiş bellekten düştü ya da sunucu yeniden başladı
+    ok 3 - gerçekten kaçırılmış olabilecek durum eşitlenir: geçmiş bellekten düştü ya da sunucu yeniden başladı
+      ---
+      duration_ms: 82.129186
+      type: 'test'
+      ...
+    1..3
+not ok 1 - 2.5.2 BKT-2 F2: canlı kanal imleci
+  ---
+  duration_ms: 86.140051
+  type: 'suite'
+  location: '/dev/shm/bkt2-eski/test/bkt2-canli-imlec-252.test.mjs:43:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: S-GRT-1 = A — grup raporu ve Grup Özeti'nin Tahsilat'ı Excel açılışını içerir
+    # Subtest: ön koşul (veri tabanı): açılışlar yükleme gününde (bugün) — Veli 300, Ayşe 150; karttan 200, Naci 100 + dün 50
+    ok 1 - ön koşul (veri tabanı): açılışlar yükleme gününde (bugün) — Veli 300, Ayşe 150; karttan 200, Naci 100 + dün 50
+      ---
+      duration_ms: 2.94721
+      type: 'test'
+      ...
+    # Subtest: KARARIN ÖRNEĞİ (A Grubu, Bugün): grup raporu Tahsilat 600 = Cari Bazında Tahsilat 600 = Grup Özeti 600; Taksit Tahsilatları 500 (DEĞİŞMEZ)
+    not ok 2 - KARARIN ÖRNEĞİ (A Grubu, Bugün): grup raporu Tahsilat 600 = Cari Bazında Tahsilat 600 = Grup Özeti 600; Taksit Tahsilatları 500 (DEĞİŞMEZ)
+      ---
+      duration_ms: 19.895259
+      type: 'test'
+      location: '/dev/shm/bkt2-eski/test/bkt2-grup-tahsilat-acilis-252.test.mjs:87:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        grup raporu A: Tahsilat 600 = Nakit 300 + Önceden Ödenen 300 (önce 300)
+        + actual - expected
+        
+          [
+        -   600,
+            300,
+            300,
+        +   300
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 600
+        1: 300
+        2: 300
+      actual:
+        0: 300
+        1: 300
+        2: 300
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/bkt2-eski/test/bkt2-grup-tahsilat-acilis-252.test.mjs:91:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: ELLE Bugün: alt grup, Alt Grupsuz, yalnız açılışlı Grupsuz, TOPLAM; kırılımlar = Tahsilat; alt gruplar = grup
+    not ok 3 - ELLE Bugün: alt grup, Alt Grupsuz, yalnız açılışlı Grupsuz, TOPLAM; kırılımlar = Tahsilat; alt gruplar = grup
+      ---
+      duration_ms: 8.803825
+      type: 'test'
+      location: '/dev/shm/bkt2-eski/test/bkt2-grup-tahsilat-acilis-252.test.mjs:101:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        ... Skipped lines
+        
+          [
+            [
+              'A Grubu',
+              2,
+        -     600,
+              300,
+              300,
+        +     300
+            ],
+            [
+              '   › 1. Sınıf',
+              1,
+        -     500,
+              200,
+        +     200,
+              300
+            ],
+            [
+              '   › Alt Grupsuz',
+              1,
+        ...
+              1,
+        -     150,
+              0,
+        +     0,
+              150
+            ],
+            [
+              'TOPLAM',
+              3,
+        -     750,
+              300,
+        +     300,
+              450
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'A Grubu'
+          1: 2
+          2: 600
+          3: 300
+          4: 300
+        1:
+          0: '   › 1. Sınıf'
+          1: 1
+          2: 500
+          3: 200
+          4: 300
+        2:
+          0: '   › Alt Grupsuz'
+          1: 1
+          2: 100
+          3: 100
+          4: 0
+        3:
+          0: 'B Grubu'
+          1: 0
+          2: 0
+          3: 0
+          4: 0
+        4:
+          0: 'Grupsuz'
+          1: 1
+          2: 150
+          3: 0
+          4: 150
+        5:
+          0: 'TOPLAM'
+          1: 3
+          2: 750
+          3: 300
+          4: 450
+      actual:
+        0:
+          0: 'A Grubu'
+          1: 2
+          2: 300
+          3: 300
+          4: 300
+        1:
+          0: '   › 1. Sınıf'
+          1: 1
+          2: 200
+          3: 200
+          4: 300
+        2:
+          0: '   › Alt Grupsuz'
+          1: 1
+          2: 100
+          3: 100
+          4: 0
+        3:
+          0: 'B Grubu'
+          1: 0
+          2: 0
+          3: 0
+          4: 0
+        4:
+          0: 'Grupsuz'
+          1: 1
+          2: 0
+          3: 0
+          4: 150
+        5:
+          0: 'TOPLAM'
+          1: 3
+          2: 300
+          3: 300
+          4: 450
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/bkt2-eski/test/bkt2-grup-tahsilat-acilis-252.test.mjs:107:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: dönem dışı açılış: Dün ve 01.01–19.10 açılışı içermez (yükleme günü bugün); boş dönem 0, açılış sütunu yok
+    not ok 4 - dönem dışı açılış: Dün ve 01.01–19.10 açılışı içermez (yükleme günü bugün); boş dönem 0, açılış sütunu yok
+      ---
+      duration_ms: 27.639623
+      type: 'test'
+      location: '/dev/shm/bkt2-eski/test/bkt2-grup-tahsilat-acilis-252.test.mjs:120:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Bu Yıl: grup raporu TOPLAM Tahsilat
+        
+        350 !== 800
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 800
+      actual: 350
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/bkt2-eski/test/bkt2-grup-tahsilat-acilis-252.test.mjs:124:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Grup Özeti (ekran yanıtı + PDF + Excel): Tahsilat açılış dahil; 'Tahsilat · N cari' yalnız açılışı olan cariyi de sayar; Liste'nin Tahsilat'ı DEĞİŞMEDİ (açılış hariç)
+    not ok 5 - Grup Özeti (ekran yanıtı + PDF + Excel): Tahsilat açılış dahil; 'Tahsilat · N cari' yalnız açılışı olan cariyi de sayar; Liste'nin Tahsilat'ı DEĞİŞMEDİ (açılış hariç)
+      ---
+      duration_ms: 4.811255
+      type: 'test'
+      location: '/dev/shm/bkt2-eski/test/bkt2-grup-tahsilat-acilis-252.test.mjs:132:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            [
+              '1. Sınıf',
+        +     200,
+        -     500,
+              300
+            ],
+            [
+              'Alt Grupsuz',
+              100,
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: '1. Sınıf'
+          1: 500
+          2: 300
+        1:
+          0: 'Alt Grupsuz'
+          1: 100
+          2: 0
+      actual:
+        0:
+          0: '1. Sınıf'
+          1: 200
+          2: 300
+        1:
+          0: 'Alt Grupsuz'
+          1: 100
+          2: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/bkt2-eski/test/bkt2-grup-tahsilat-acilis-252.test.mjs:135:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: ÇAPRAZ (her grup seçeneği × dönem): Cari Bazında Tahsilat Toplam = grup raporu satırının Tahsilat'ı = Grup Özeti satırı
+    not ok 6 - ÇAPRAZ (her grup seçeneği × dönem): Cari Bazında Tahsilat Toplam = grup raporu satırının Tahsilat'ı = Grup Özeti satırı
+      ---
+      duration_ms: 10.65126
+      type: 'test'
+      location: '/dev/shm/bkt2-eski/test/bkt2-grup-tahsilat-acilis-252.test.mjs:155:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        today/TOPLAM: Cari Bazında Tahsilat = grup raporu
+        
+        750 !== 300
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 300
+      actual: 750
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/bkt2-eski/test/bkt2-grup-tahsilat-acilis-252.test.mjs:165:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..6
+not ok 2 - S-GRT-1 = A — grup raporu ve Grup Özeti'nin Tahsilat'ı Excel açılışını içerir
+  ---
+  duration_ms: 802.425399
+  type: 'suite'
+  location: '/dev/shm/bkt2-eski/test/bkt2-grup-tahsilat-acilis-252.test.mjs:42:1'
+  failureType: 'subtestsFailed'
+  error: '5 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: M26 — grubu silinen carinin geciken taksitleri grup raporunda Grupsuz'da
+    # Subtest: veri tabanı: carinin bağı silinmiş gruba; 3 taksit gecikmiş (900)
+    ok 1 - veri tabanı: carinin bağı silinmiş gruba; 3 taksit gecikmiş (900)
+      ---
+      duration_ms: 0.741668
+      type: 'test'
+      ...
+    # Subtest: grup raporu Grupsuz: Geciken Taksit 3 / 900; TOPLAM 3 = Geciken Taksitler (Grupsuz) = Grup Özeti
+    ok 2 - grup raporu Grupsuz: Geciken Taksit 3 / 900; TOPLAM 3 = Geciken Taksitler (Grupsuz) = Grup Özeti
+      ---
+      duration_ms: 16.570963
+      type: 'test'
+      ...
+    1..2
+ok 3 - M26 — grubu silinen carinin geciken taksitleri grup raporunda Grupsuz'da
+  ---
+  duration_ms: 444.18892
+  type: 'suite'
+  ...
+# Subtest: Mİ-2 — dönemlik tahsilat ve Grup Özeti
+    # Subtest: ön koşul: Excel kartı cariye bağlandı ve açılışı bugün; silinen tahsilat veri tabanında yok
+    ok 1 - ön koşul: Excel kartı cariye bağlandı ve açılışı bugün; silinen tahsilat veri tabanında yok
+      ---
+      duration_ms: 1.996416
+      type: 'test'
+      ...
+    # Subtest: dönem yokken Liste'nin yanıtı bugünkü gibi: period / collected alanı YOK
+    ok 2 - dönem yokken Liste'nin yanıtı bugünkü gibi: period / collected alanı YOK
+      ---
+      duration_ms: 7.965624
+      type: 'test'
+      ...
+    # Subtest: (b) ELLE: Bugün — her yol ayrı; tedarikçi ödemesi, silinen tahsilat, dünkü tahsilat sayılmaz; açılış ayrı
+    ok 3 - (b) ELLE: Bugün — her yol ayrı; tedarikçi ödemesi, silinen tahsilat, dünkü tahsilat sayılmaz; açılış ayrı
+      ---
+      duration_ms: 4.887022
+      type: 'test'
+      ...
+    # Subtest: (b) ELLE: Dün, Bu Hafta, Bu Ay, Tarih Aralığı; Tümü durumunda pasif dahil
+    ok 4 - (b) ELLE: Dün, Bu Hafta, Bu Ay, Tarih Aralığı; Tümü durumunda pasif dahil
+      ---
+      duration_ms: 16.10144
+      type: 'test'
+      ...
+    # Subtest: (b) 'Bu Dönemde Ödeme Yapanlar' grup / tür / bakiye / gecikme süzgeçleriyle BİRLİKTE; kartlar süzgeçten SONRA
+    ok 5 - (b) 'Bu Dönemde Ödeme Yapanlar' grup / tür / bakiye / gecikme süzgeçleriyle BİRLİKTE; kartlar süzgeçten SONRA
+      ---
+      duration_ms: 13.176078
+      type: 'test'
+      ...
+    # Subtest: (c) Grup Özeti: her grup bir satır (boş grup dahil), alt grup kırılımı, Grupsuz; satırlar = TOPLAM = süzgeçsiz Liste kartları — HER süzgeç seçeneğiyle
+    not ok 6 - (c) Grup Özeti: her grup bir satır (boş grup dahil), alt grup kırılımı, Grupsuz; satırlar = TOPLAM = süzgeçsiz Liste kartları — HER süzgeç seçeneğiyle
+      ---
+      duration_ms: 4.797668
+      type: 'test'
+      location: '/dev/shm/bkt2-eski/test/mi2-grup-ozeti-251.test.mjs:154:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            3,
+        +   60,
+        -   360,
+            300
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 3
+        1: 360
+        2: 300
+      actual:
+        0: 3
+        1: 60
+        2: 300
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/bkt2-eski/test/mi2-grup-ozeti-251.test.mjs:164:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (a) EŞDEĞERLİK: cari başına Tahsilat + Önceden Ödenen = 'Cari Bazında Tahsilat' raporunun Toplam'ı; açılış = raporun açılış sütunu (Bugün, Bu Ay, tüm yıl)
+    ok 7 - (a) EŞDEĞERLİK: cari başına Tahsilat + Önceden Ödenen = 'Cari Bazında Tahsilat' raporunun Toplam'ı; açılış = raporun açılış sütunu (Bugün, Bu Ay, tüm yıl)
+      ---
+      duration_ms: 20.866621
+      type: 'test'
+      ...
+    # Subtest: (d) karşılıksız çıkan çek: raporun kuralıyla aynı (alınan çek tahsilattan düşmez; karşılıksız ayrı borç satırı) — eşdeğerlik korunur
+    ok 8 - (d) karşılıksız çıkan çek: raporun kuralıyla aynı (alınan çek tahsilattan düşmez; karşılıksız ayrı borç satırı) — eşdeğerlik korunur
+      ---
+      duration_ms: 21.393544
+      type: 'test'
+      ...
+    # Subtest: (d) dönem sınırları sahte saatle: gece yarısı, ay başı, yıl başı (pazartesi başlangıçlı hafta)
+    ok 9 - (d) dönem sınırları sahte saatle: gece yarısı, ay başı, yıl başı (pazartesi başlangıçlı hafta)
+      ---
+      duration_ms: 0.731167
+      type: 'test'
+      ...
+    # Subtest: (d) dönem sınırı: bitiş günü DAHİL, ertesi gün HARİÇ; başlangıçtan önceki gün HARİÇ — yardımcı, bellek içi küçük veri tabanıyla (program ileri tarihli hareketi zaten reddeder)
+    ok 10 - (d) dönem sınırı: bitiş günü DAHİL, ertesi gün HARİÇ; başlangıçtan önceki gün HARİÇ — yardımcı, bellek içi küçük veri tabanıyla (program ileri tarihli hareketi zaten reddeder)
+      ---
+      duration_ms: 1.709565
+      type: 'test'
+      ...
+    # Subtest: (d) Grup Özeti PDF ve Excel ekranla aynı: satırlar, sütunlar, TOPLAM
+    ok 11 - (d) Grup Özeti PDF ve Excel ekranla aynı: satırlar, sütunlar, TOPLAM
+      ---
+      duration_ms: 33.15071
+      type: 'test'
+      ...
+    # Subtest: (d) Liste PDF / Excel: dönem seçiliyse Tahsilat sütunu; Excel'in 'Gecikmiş Borç' sütunu dolu (önceden 'Geciken' başlığı hep boştu)
+    ok 12 - (d) Liste PDF / Excel: dönem seçiliyse Tahsilat sütunu; Excel'in 'Gecikmiş Borç' sütunu dolu (önceden 'Geciken' başlığı hep boştu)
+      ---
+      duration_ms: 21.95925
+      type: 'test'
+      ...
+    # Subtest: (e) yetki: Cari'yi görmeyen özel rol 403; personel (Carileri Görme) görür — cari kartının defterinde de her tahsilatı görüyor
+    not ok 13 - (e) yetki: Cari'yi görmeyen özel rol 403; personel (Carileri Görme) görür — cari kartının defterinde de her tahsilatı görüyor
+      ---
+      duration_ms: 224.011081
+      type: 'test'
+      location: '/dev/shm/bkt2-eski/test/mi2-grup-ozeti-251.test.mjs:323:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Grup Özeti Tahsilat 1.630 + açılış 300 (S-GRT-1 = A; önce 1.630)
+        
+        1630 !== 1930
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 1930
+      actual: 1630
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/bkt2-eski/test/mi2-grup-ozeti-251.test.mjs:337:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (d) 'Diğer': Kredi Kartına İade Diğer sütununda (POS'a karışmaz) — Liste, Grup Özeti, TOPLAM, PDF, Excel ve 'Cari Bazında Tahsilat' raporuyla aynı
+    not ok 14 - (d) 'Diğer': Kredi Kartına İade Diğer sütununda (POS'a karışmaz) — Liste, Grup Özeti, TOPLAM, PDF, Excel ve 'Cari Bazında Tahsilat' raporuyla aynı
+      ---
+      duration_ms: 147.271838
+      type: 'test'
+      location: '/dev/shm/bkt2-eski/test/mi2-grup-ozeti-251.test.mjs:344:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        TOPLAM: Diğer 45, POS 200; Tahsilat 1.675 + açılış 300 (S-GRT-1 = A; önce 1.675)
+        + actual - expected
+        
+          [
+        +   1675,
+        -   1975,
+            200,
+            45
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 1975
+        1: 200
+        2: 45
+      actual:
+        0: 1675
+        1: 200
+        2: 45
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/bkt2-eski/test/mi2-grup-ozeti-251.test.mjs:359:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..14
+not ok 4 - Mİ-2 — dönemlik tahsilat ve Grup Özeti
+  ---
+  duration_ms: 1999.570562
+  type: 'suite'
+  location: '/dev/shm/bkt2-eski/test/mi2-grup-ozeti-251.test.mjs:25:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor
+    # Subtest: ön koşul: ileri tarihli tahsilat reddedildi (veri tabanında yok); Ece'nin 1. taksiti silindi; carisiz kart bağsız; silinen cari silinmiş
+    ok 1 - ön koşul: ileri tarihli tahsilat reddedildi (veri tabanında yok); Ece'nin 1. taksiti silindi; carisiz kart bağsız; silinen cari silinmiş
+      ---
+      duration_ms: 2.984511
+      type: 'test'
+      ...
+    # Subtest: katalog: yeni rapor Cari bölümünde; üç rapora Grup / Alt Grup süzgeci; grup ağacı ve Bugün / Dün / Bu Hafta düğmeleri
+    ok 2 - katalog: yeni rapor Cari bölümünde; üç rapora Grup / Alt Grup süzgeci; grup ağacı ve Bugün / Dün / Bu Hafta düğmeleri
+      ---
+      duration_ms: 7.889051
+      type: 'test'
+      ...
+    # Subtest: mobil katalog değişmedi: Grup / Alt Grup süzgeci mobil sözleşmede yok — Geciken Taksitler süzgeçsiz kalır (telefonda kendiliğinden açılır)
+    ok 3 - mobil katalog değişmedi: Grup / Alt Grup süzgeci mobil sözleşmede yok — Geciken Taksitler süzgeçsiz kalır (telefonda kendiliğinden açılır)
+      ---
+      duration_ms: 4.790299
+      type: 'test'
+      ...
+    # Subtest: (a) ELLE Bugün: her grup / alt grup / Grupsuz / carisiz kart satırı ve TOPLAM; Diğer sütunu yok
+    not ok 4 - (a) ELLE Bugün: her grup / alt grup / Grupsuz / carisiz kart satırı ve TOPLAM; Diğer sütunu yok
+      ---
+      duration_ms: 11.281539
+      type: 'test'
+      location: '/dev/shm/bkt2-eski/test/mi2d-grup-raporu-252.test.mjs:176:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        ... Skipped lines
+        
+          [
+            [
+              'A Grubu',
+              7,
+              3,
+        ...
+              0,
+        +     80,
+        -     380,
+              20,
+              0,
+              60,
+              0,
+              0,
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'A Grubu'
+          1: 7
+          2: 3
+          3: 500
+          4: 1510
+          5: 110
+          6: 200
+          7: 300
+          8: 400
+          9: 500
+          10: 0
+        1:
+          0: '   › 1. Sınıf'
+          1: 4
+          2: 1
+          3: 300
+          4: 610
+          5: 110
+          6: 200
+          7: 300
+          8: 0
+          9: 0
+          10: 0
+        2:
+          0: '   › 2. Sınıf'
+          1: 2
+          2: 2
+          3: 200
+          4: 900
+          5: 0
+          6: 0
+          7: 0
+          8: 400
+          9: 500
+          10: 0
+        3:
+          0: '   › Alt Grupsuz'
+          1: 1
+          2: 0
+          3: 0
+          4: 0
+          5: 0
+          6: 0
+          7: 0
+          8: 0
+          9: 0
+          10: 0
+        4:
+          0: 'B Grubu'
+          1: 2
+          2: 2
+          3: 330
+          4: 70
+          5: 70
+          6: 0
+          7: 0
+          8: 0
+          9: 0
+          10: 0
+        5:
+          0: 'C Grubu (Boş)'
+          1: 0
+          2: 0
+          3: 0
+          4: 0
+          5: 0
+          6: 0
+          7: 0
+          8: 0
+          9: 0
+          10: 0
+        6:
+          0: 'Grupsuz'
+          1: 5
+          2: 0
+          3: 0
+          4: 380
+          5: 20
+          6: 0
+          7: 60
+          8: 0
+          9: 0
+          10: 300
+        7:
+          0: 'Carisiz Taksit Kartları'
+          1: 0
+          2: 4
+          3: 850
+          4: 0
+          5: 0
+          6: 0
+          7: 0
+          8: 0
+          9: 0
+          10: 0
+      actual:
+        0:
+          0: 'A Grubu'
+          1: 7
+          2: 3
+          3: 500
+          4: 1510
+          5: 110
+          6: 200
+          7: 300
+          8: 400
+          9: 500
+          10: 0
+        1:
+          0: '   › 1. Sınıf'
+          1: 4
+          2: 1
+          3: 300
+          4: 610
+          5: 110
+          6: 200
+          7: 300
+          8: 0
+          9: 0
+          10: 0
+        2:
+          0: '   › 2. Sınıf'
+          1: 2
+          2: 2
+          3: 200
+          4: 900
+          5: 0
+          6: 0
+          7: 0
+          8: 400
+          9: 500
+          10: 0
+        3:
+          0: '   › Alt Grupsuz'
+          1: 1
+          2: 0
+          3: 0
+          4: 0
+          5: 0
+          6: 0
+          7: 0
+          8: 0
+          9: 0
+          10: 0
+        4:
+          0: 'B Grubu'
+          1: 2
+          2: 2
+          3: 330
+          4: 70
+          5: 70
+          6: 0
+          7: 0
+          8: 0
+          9: 0
+          10: 0
+        5:
+          0: 'C Grubu (Boş)'
+          1: 0
+          2: 0
+          3: 0
+          4: 0
+          5: 0
+          6: 0
+          7: 0
+          8: 0
+          9: 0
+          10: 0
+        6:
+          0: 'Grupsuz'
+          1: 5
+          2: 0
+          3: 0
+          4: 80
+          5: 20
+          6: 0
+          7: 60
+          8: 0
+          9: 0
+          10: 300
+        7:
+          0: 'Carisiz Taksit Kartları'
+          1: 0
+          2: 4
+          3: 850
+          4: 0
+          5: 0
+          6: 0
+          7: 0
+          8: 0
+          9: 0
+          10: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/bkt2-eski/test/mi2d-grup-raporu-252.test.mjs:179:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (a) ELLE dönemler: Dün (yalnız Arda 50), Bu Hafta (+ Arda), Bu Ay (+ Deniz 40 → A › 1. Sınıf), boş dönem 0; Geciken sütunları dönemden bağımsız
+    not ok 5 - (a) ELLE dönemler: Dün (yalnız Arda 50), Bu Hafta (+ Arda), Bu Ay (+ Deniz 40 → A › 1. Sınıf), boş dönem 0; Geciken sütunları dönemden bağımsız
+      ---
+      duration_ms: 8.533463
+      type: 'test'
+      location: '/dev/shm/bkt2-eski/test/mi2d-grup-raporu-252.test.mjs:199:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            1560,
+            160,
+        +   1710
+        -   2010
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 1560
+        1: 160
+        2: 2010
+      actual:
+        0: 1560
+        1: 160
+        2: 1710
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/bkt2-eski/test/mi2d-grup-raporu-252.test.mjs:205:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (a) sunucunun dönem adları (adreste yalnız preset): Bugün, Dün, Bu Hafta (pazartesi–pazar) — ekranın düğmeleriyle aynı aralık
+    not ok 6 - (a) sunucunun dönem adları (adreste yalnız preset): Bugün, Dün, Bu Hafta (pazartesi–pazar) — ekranın düğmeleriyle aynı aralık
+      ---
+      duration_ms: 7.06621
+      type: 'test'
+      location: '/dev/shm/bkt2-eski/test/mi2d-grup-raporu-252.test.mjs:214:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        today: Tahsilat
+        
+        1660 !== 1960
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 1960
+      actual: 1660
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/bkt2-eski/test/mi2d-grup-raporu-252.test.mjs:218:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (a) Cari Türü süzgeci: Tedarikçiler → yalnız B'deki tedarikçi; carisiz kart satırı yok
+    ok 7 - (a) Cari Türü süzgeci: Tedarikçiler → yalnız B'deki tedarikçi; carisiz kart satırı yok
+      ---
+      duration_ms: 4.036537
+      type: 'test'
+      ...
+    # Subtest: (d) toplam = satırlar: her dönem × her Cari Türü; alt grup satırlarının toplamı = grup satırı (her sayı sütunu)
+    ok 8 - (d) toplam = satırlar: her dönem × her Cari Türü; alt grup satırlarının toplamı = grup satırı (her sayı sütunu)
+      ---
+      duration_ms: 124.775678
+      type: 'test'
+      ...
+    # Subtest: (c) ÇAPRAZ Grup Özeti (Cari ekranı, Durum: Tümü, aynı dönem): Cari, Bakiye, Taksitlerden Kalan, Gecikmiş Borç, Tahsilat ve kırılımı, Geciken Taksit — her satır, her dönem
+    ok 9 - (c) ÇAPRAZ Grup Özeti (Cari ekranı, Durum: Tümü, aynı dönem): Cari, Bakiye, Taksitlerden Kalan, Gecikmiş Borç, Tahsilat ve kırılımı, Geciken Taksit — her satır, her dönem
+      ---
+      duration_ms: 41.038843
+      type: 'test'
+      ...
+    # Subtest: (c) ÇAPRAZ Cari Bazında Tahsilat (her grup seçeneği × her dönem): Toplam = grubun Tahsilat'ı (açılış dahil); satırlar = toplam; alt başlıkta grup
+    not ok 10 - (c) ÇAPRAZ Cari Bazında Tahsilat (her grup seçeneği × her dönem): Toplam = grubun Tahsilat'ı (açılış dahil); satırlar = toplam; alt başlıkta grup
+      ---
+      duration_ms: 9.020403
+      type: 'test'
+      location: '/dev/shm/bkt2-eski/test/mi2d-grup-raporu-252.test.mjs:280:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        today/Tüm Gruplar: Cari Bazında Tahsilat Toplam = grup Tahsilat (açılış dahil)
+        
+        1960 !== 1660
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 1660
+      actual: 1960
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/bkt2-eski/test/mi2d-grup-raporu-252.test.mjs:289:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (b) BAĞIMSIZ SQL: grup başına dönem tahsilatı (cari girişleri + alınan evrak + taksit tahsilatı + Excel açılışı) = rapor satırı; açılış sütunu ayrıca
+    not ok 11 - (b) BAĞIMSIZ SQL: grup başına dönem tahsilatı (cari girişleri + alınan evrak + taksit tahsilatı + Excel açılışı) = rapor satırı; açılış sütunu ayrıca
+      ---
+      duration_ms: 5.221128
+      type: 'test'
+      location: '/dev/shm/bkt2-eski/test/mi2d-grup-raporu-252.test.mjs:300:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        today: Grupsuz veri tabanıyla aynı
+        + actual - expected
+        
+          [
+        +   80,
+        -   380,
+            300
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 380
+        1: 300
+      actual:
+        0: 80
+        1: 300
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/bkt2-eski/test/mi2d-grup-raporu-252.test.mjs:316:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (c) ÇAPRAZ Geciken Taksitler (her grup seçeneği): satır sayısı ve Kalan toplamı = grup raporunun Geciken Taksit / Tutarı; parçalar + carisiz kart = Tüm Gruplar
+    ok 12 - (c) ÇAPRAZ Geciken Taksitler (her grup seçeneği): satır sayısı ve Kalan toplamı = grup raporunun Geciken Taksit / Tutarı; parçalar + carisiz kart = Tüm Gruplar
+      ---
+      duration_ms: 23.686207
+      type: 'test'
+      ...
+    # Subtest: Mİ-1 tek numara: grup süzgecinde de Geciken Taksitler'in numarası kart penceresiyle aynı (Ece: 1. taksiti silinmiş kart → '1. taksit', '2. taksit')
+    ok 13 - Mİ-1 tek numara: grup süzgecinde de Geciken Taksitler'in numarası kart penceresiyle aynı (Ece: 1. taksiti silinmiş kart → '1. taksit', '2. taksit')
+      ---
+      duration_ms: 7.762365
+      type: 'test'
+      ...
+    # Subtest: (c) ÇAPRAZ Taksit Tahsilatları (her grup seçeneği × dönem): satırlar = süzgeçteki carilerin kart tahsilatları (veri tabanından); Tümü = parçaların toplamı
+    ok 14 - (c) ÇAPRAZ Taksit Tahsilatları (her grup seçeneği × dönem): satırlar = süzgeçteki carilerin kart tahsilatları (veri tabanından); Tümü = parçaların toplamı
+      ---
+      duration_ms: 108.17474
+      type: 'test'
+      ...
+    # Subtest: (e) süzgeç doğrulaması: bilinmeyen grup 404, başka grubun alt grubu 400, alt grup tek başına grubunu bulur; Grupsuz + alt grup yok sayılır
+    ok 15 - (e) süzgeç doğrulaması: bilinmeyen grup 404, başka grubun alt grubu 400, alt grup tek başına grubunu bulur; Grupsuz + alt grup yok sayılır
+      ---
+      duration_ms: 10.908949
+      type: 'test'
+      ...
+    # Subtest: (d) PDF ve Excel ekranla aynı: yeni rapor ve süzgeçli üç rapor — satır sayısı, TOPLAM, alt başlıkta grup
+    ok 16 - (d) PDF ve Excel ekranla aynı: yeni rapor ve süzgeçli üç rapor — satır sayısı, TOPLAM, alt başlıkta grup
+      ---
+      duration_ms: 116.826462
+      type: 'test'
+      ...
+    # Subtest: (e) silinen cari sayılmaz; Silinenler'den geri alınınca bugünkü grubunda (B) geri gelir
+    ok 17 - (e) silinen cari sayılmaz; Silinenler'den geri alınınca bugünkü grubunda (B) geri gelir
+      ---
+      duration_ms: 35.84177
+      type: 'test'
+      ...
+    # Subtest: (e) iki şirket: 002'nin grubu ve tahsilatı 001'e karışmaz; 001'in grup kimliği 002'de 404
+    not ok 18 - (e) iki şirket: 002'nin grubu ve tahsilatı 001'e karışmaz; 001'in grup kimliği 002'de 404
+      ---
+      duration_ms: 238.784614
+      type: 'test'
+      location: '/dev/shm/bkt2-eski/test/mi2d-grup-raporu-252.test.mjs:425:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        001 değişmedi (açılış dahil — S-GRT-1 = A)
+        
+        1660 !== 1960
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 1960
+      actual: 1660
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/bkt2-eski/test/mi2d-grup-raporu-252.test.mjs:434:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (e) yetkisiz: Finans Raporları yetkisi olmayan rol yeni raporu ve süzgeçli raporları göremez (403)
+    ok 19 - (e) yetkisiz: Finans Raporları yetkisi olmayan rol yeni raporu ve süzgeçli raporları göremez (403)
+      ---
+      duration_ms: 101.592357
+      type: 'test'
+      ...
+    1..19
+not ok 5 - Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor
+  ---
+  duration_ms: 2510.277915
+  type: 'suite'
+  location: '/dev/shm/bkt2-eski/test/mi2d-grup-raporu-252.test.mjs:42:1'
+  failureType: 'subtestsFailed'
+  error: '6 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..5
+# tests 44
+# suites 5
+# pass 28
+# fail 16
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7375.624116
+
+[kanit] başarısız testler (16):
+  ✖ 2.5.2 BKT-2 F2: canlı kanal imleci › ilk bağlanışta hello'dan sonra kimlikli imleç gelir; sessiz ofiste imleçle yeniden bağlanma kaldığı yerden sürer (eşitleme yok) [test/bkt2-canli-imlec-252.test.mjs:44:3] — imleç çerçevesi yok: ["hello"] (beklenen true, gelen ~)
+  ✖ 2.5.2 BKT-2 F2: canlı kanal imleci › başka kullanıcıya giden olaylar sırayı ilerletse de imleçle yeniden bağlanma kaldığı yerden sürer; bu kullanıcıya giden kaçırılmış olay yeniden gelir [test/bkt2-canli-imlec-252.test.mjs:66:3] — Cannot read properties of null (reading 'id')
+  ✖ S-GRT-1 = A — grup raporu ve Grup Özeti'nin Tahsilat'ı Excel açılışını içerir › KARARIN ÖRNEĞİ (A Grubu, Bugün): grup raporu Tahsilat 600 = Cari Bazında Tahsilat 600 = Grup Özeti 600; Taksit Tahsilatları 500 (DEĞİŞMEZ) [test/bkt2-grup-tahsilat-acilis-252.test.mjs:87:3] — grup raporu A: Tahsilat 600 = Nakit 300 + Önceden Ödenen 300 (önce 300) · + actual - expected · [ (beklenen , gelen )
+  ✖ S-GRT-1 = A — grup raporu ve Grup Özeti'nin Tahsilat'ı Excel açılışını içerir › ELLE Bugün: alt grup, Alt Grupsuz, yalnız açılışlı Grupsuz, TOPLAM; kırılımlar = Tahsilat; alt gruplar = grup [test/bkt2-grup-tahsilat-acilis-252.test.mjs:101:3] — Expected values to be strictly deep-equal: · + actual - expected · ... Skipped lines
+  ✖ S-GRT-1 = A — grup raporu ve Grup Özeti'nin Tahsilat'ı Excel açılışını içerir › dönem dışı açılış: Dün ve 01.01–19.10 açılışı içermez (yükleme günü bugün); boş dönem 0, açılış sütunu yok [test/bkt2-grup-tahsilat-acilis-252.test.mjs:120:3] — Bu Yıl: grup raporu TOPLAM Tahsilat · 350 !== 800 (beklenen 800, gelen 350)
+  ✖ S-GRT-1 = A — grup raporu ve Grup Özeti'nin Tahsilat'ı Excel açılışını içerir › Grup Özeti (ekran yanıtı + PDF + Excel): Tahsilat açılış dahil; 'Tahsilat · N cari' yalnız açılışı olan cariyi de sayar; Liste'nin Tahsilat'ı DEĞİŞMEDİ (açılış hariç) [test/bkt2-grup-tahsilat-acilis-252.test.mjs:132:3] — Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )
+  ✖ S-GRT-1 = A — grup raporu ve Grup Özeti'nin Tahsilat'ı Excel açılışını içerir › ÇAPRAZ (her grup seçeneği × dönem): Cari Bazında Tahsilat Toplam = grup raporu satırının Tahsilat'ı = Grup Özeti satırı [test/bkt2-grup-tahsilat-acilis-252.test.mjs:155:3] — today/TOPLAM: Cari Bazında Tahsilat = grup raporu · 750 !== 300 (beklenen 300, gelen 750)
+  ✖ Mİ-2 — dönemlik tahsilat ve Grup Özeti › (c) Grup Özeti: her grup bir satır (boş grup dahil), alt grup kırılımı, Grupsuz; satırlar = TOPLAM = süzgeçsiz Liste kartları — HER süzgeç seçeneğiyle [test/mi2-grup-ozeti-251.test.mjs:154:3] — Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )
+  ✖ Mİ-2 — dönemlik tahsilat ve Grup Özeti › (e) yetki: Cari'yi görmeyen özel rol 403; personel (Carileri Görme) görür — cari kartının defterinde de her tahsilatı görüyor [test/mi2-grup-ozeti-251.test.mjs:323:3] — Grup Özeti Tahsilat 1.630 + açılış 300 (S-GRT-1 = A; önce 1.630) · 1630 !== 1930 (beklenen 1930, gelen 1630)
+  ✖ Mİ-2 — dönemlik tahsilat ve Grup Özeti › (d) 'Diğer': Kredi Kartına İade Diğer sütununda (POS'a karışmaz) — Liste, Grup Özeti, TOPLAM, PDF, Excel ve 'Cari Bazında Tahsilat' raporuyla aynı [test/mi2-grup-ozeti-251.test.mjs:344:3] — TOPLAM: Diğer 45, POS 200; Tahsilat 1.675 + açılış 300 (S-GRT-1 = A; önce 1.675) · + actual - expected · [ (beklenen , gelen )
+  ✖ Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor › (a) ELLE Bugün: her grup / alt grup / Grupsuz / carisiz kart satırı ve TOPLAM; Diğer sütunu yok [test/mi2d-grup-raporu-252.test.mjs:176:3] — Expected values to be strictly deep-equal: · + actual - expected · ... Skipped lines
+  ✖ Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor › (a) ELLE dönemler: Dün (yalnız Arda 50), Bu Hafta (+ Arda), Bu Ay (+ Deniz 40 → A › 1. Sınıf), boş dönem 0; Geciken sütunları dönemden bağımsız [test/mi2d-grup-raporu-252.test.mjs:199:3] — Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )
+  ✖ Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor › (a) sunucunun dönem adları (adreste yalnız preset): Bugün, Dün, Bu Hafta (pazartesi–pazar) — ekranın düğmeleriyle aynı aralık [test/mi2d-grup-raporu-252.test.mjs:214:3] — today: Tahsilat · 1660 !== 1960 (beklenen 1960, gelen 1660)
+  ✖ Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor › (c) ÇAPRAZ Cari Bazında Tahsilat (her grup seçeneği × her dönem): Toplam = grubun Tahsilat'ı (açılış dahil); satırlar = toplam; alt başlıkta grup [test/mi2d-grup-raporu-252.test.mjs:280:3] — today/Tüm Gruplar: Cari Bazında Tahsilat Toplam = grup Tahsilat (açılış dahil) · 1960 !== 1660 (beklenen 1660, gelen 1960)
+  ✖ Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor › (b) BAĞIMSIZ SQL: grup başına dönem tahsilatı (cari girişleri + alınan evrak + taksit tahsilatı + Excel açılışı) = rapor satırı; açılış sütunu ayrıca [test/mi2d-grup-raporu-252.test.mjs:300:3] — today: Grupsuz veri tabanıyla aynı · + actual - expected · [ (beklenen , gelen )
+  ✖ Mİ-2 (d) — Rapor Merkezi'nde gruba göre rapor › (e) iki şirket: 002'nin grubu ve tahsilatı 001'e karışmaz; 001'in grup kimliği 002'de 404 [test/mi2d-grup-raporu-252.test.mjs:425:3] — 001 değişmedi (açılış dahil — S-GRT-1 = A) · 1660 !== 1960 (beklenen 1960, gelen 1660)
+
+[kanit] b2-eski-u-UTC: BAŞARISIZ (çıkış 1; 16 başarısız, 0 iptal) · çıkış 1 · 28/44 geçti, 16 başarısız, 0 iptal, 0 atlanan · commit 3e9de8d +4 değişmiş dosya +6 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4

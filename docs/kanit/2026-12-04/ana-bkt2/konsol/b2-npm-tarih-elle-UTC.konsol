@@ -1,0 +1,37 @@
+Tarih kutularına gerçek klavyeyle 15.06.2026 (tuş başı 120 ms):
+  ✓ cari-donem-baslangic (hof-accounts.js) .hof-modal-backdrop.is-visible [data-accounts] input[data-period-from]: değer 2026-06-15 · odak kutuda · 0 yıllı istek 0 · yeni hata bildirimi 0 · satır stili 3 denetim, farklı 0
+  ✓ cari-donem-bitis (hof-accounts.js) .hof-modal-backdrop.is-visible [data-accounts] input[data-period-to]: değer 2026-06-15 · odak kutuda · 0 yıllı istek 0 · yeni hata bildirimi 0 · satır stili 3 denetim, farklı 0
+  ✓ kasa-aralik-baslangic (hof-workspace.js) .hof-modal-backdrop.is-visible [data-range] input[data-from]: değer 2026-06-15 · odak kutuda · 0 yıllı istek 0 · yeni hata bildirimi 0 · satır stili 2 denetim, farklı 0
+  ✓ kasa-aralik-bitis (hof-workspace.js) .hof-modal-backdrop.is-visible [data-range] input[data-to]: değer 2026-06-15 · odak kutuda · 0 yıllı istek 0 · yeni hata bildirimi 0 · satır stili 2 denetim, farklı 0
+  ✓ cek-vade-basi (hof-cheques.js) .hof-modal-backdrop.is-visible input[type=date][data-filter="from"]: değer 2026-06-15 · odak kutuda · 0 yıllı istek 0 · yeni hata bildirimi 0 · satır stili 3 denetim, farklı 0
+  ✓ cek-vade-sonu (hof-cheques.js) .hof-modal-backdrop.is-visible input[type=date][data-filter="to"]: değer 2026-06-15 · odak kutuda · 0 yıllı istek 0 · yeni hata bildirimi 0 · satır stili 3 denetim, farklı 0
+  ✓ fatura-liste-baslangic (hof-invoices.js) .hof-modal-backdrop.is-visible [data-invoices] input[type=date][data-filter="from"]: değer 2026-06-15 · odak kutuda · 0 yıllı istek 0 · yeni hata bildirimi 0 · satır stili 5 denetim, farklı 0
+  ✓ fatura-liste-bitis (hof-invoices.js) .hof-modal-backdrop.is-visible [data-invoices] input[type=date][data-filter="to"]: değer 2026-06-15 · odak kutuda · 0 yıllı istek 0 · yeni hata bildirimi 0 · satır stili 5 denetim, farklı 0
+  ✓ fatura-form-tarih (hof-invoices.js) .hof-modal-backdrop.is-visible input[type=date][data-f="issueDate"]: değer 2026-06-15 · odak kutuda · 0 yıllı istek 0 · yeni hata bildirimi 0 · satır stili 4 denetim, farklı 1 [{"who":"input[type=time][data-f=issueTime]","differs":{"height":"45px (ilk denetim 44px)"}}]
+  ✓ fatura-form-siparis (hof-invoices.js) .hof-modal-backdrop.is-visible input[type=date][data-f="orderDate"]: değer 2026-06-15 · odak kutuda · 0 yıllı istek 0 · yeni hata bildirimi 0 · satır stili 5 denetim, farklı 0
+  ✓ fatura-form-irsaliye (hof-invoices.js) .hof-modal-backdrop.is-visible input[type=date][data-f="despatchDate"]: değer 2026-06-15 · odak kutuda · 0 yıllı istek 0 · yeni hata bildirimi 0 · satır stili 5 denetim, farklı 0
+  ✓ fatura-form-vade (hof-invoices.js) .hof-modal-backdrop.is-visible input[type=date][data-payf="dueDate"]: değer 2026-06-15 · odak kutuda · 0 yıllı istek 0 · yeni hata bildirimi 0 · satır stili 1 denetim, farklı 0
+  ✓ fatura-form-taksit-ilk-vade (hof-invoices.js) .hof-modal-backdrop.is-visible input[type=date][data-payf="installments.firstDue"]: değer 2026-06-15 · odak kutuda · 0 yıllı istek 0 · yeni hata bildirimi 0 · satır stili 3 denetim, farklı 0
+  ✓ fatura-form-cek-vade (hof-invoices.js) .hof-modal-backdrop.is-visible input[type=date][data-pay="cheques"][data-f="dueDate"]: değer 2026-06-15 · odak kutuda · 0 yıllı istek 0 · yeni hata bildirimi 0 · satır stili 4 denetim, farklı 0
+  ✓ gelen-efatura-baslangic (hof-invoices.js) .hof-modal-backdrop.is-visible input[type=date][data-inbox-from]: değer 2026-06-15 · odak kutuda · 0 yıllı istek 0 · yeni hata bildirimi 0 · satır stili 2 denetim, farklı 0
+  ✓ gelen-efatura-bitis (hof-invoices.js) .hof-modal-backdrop.is-visible input[type=date][data-inbox-to]: değer 2026-06-15 · odak kutuda · 0 yıllı istek 0 · yeni hata bildirimi 0 · satır stili 2 denetim, farklı 0
+  ✓ banka-hareket-baslangic (hof-bank.js) .hof-modal-backdrop.is-visible input[type=date][data-mv="from"]: değer 2026-06-15 · odak kutuda · 0 yıllı istek 0 · yeni hata bildirimi 0 · satır stili 4 denetim, farklı 0
+  ✓ banka-hareket-bitis (hof-bank.js) .hof-modal-backdrop.is-visible input[type=date][data-mv="to"]: değer 2026-06-15 · odak kutuda · 0 yıllı istek 0 · yeni hata bildirimi 0 · satır stili 4 denetim, farklı 0
+  ✓ pos-satis-baslangic (hof-bank-pos.js) .hof-modal-backdrop.is-visible input[type=date][data-pos-filter="from"]: değer 2026-06-15 · odak kutuda · 0 yıllı istek 0 · yeni hata bildirimi 0 · satır stili 5 denetim, farklı 0
+  ✓ pos-satis-bitis (hof-bank-pos.js) .hof-modal-backdrop.is-visible input[type=date][data-pos-filter="to"]: değer 2026-06-15 · odak kutuda · 0 yıllı istek 0 · yeni hata bildirimi 0 · satır stili 5 denetim, farklı 0
+  ✓ pos-oran-gecerlilik (hof-bank-pos.js) .hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) input[type=date][data-rate-from]: değer 2026-06-15 · odak kutuda · 0 yıllı istek 0 · yeni hata bildirimi 0 · satır stili 1 denetim, farklı 0
+  ✓ rapor-ozet-baslangic (hof-overview.js) .hof-modal-backdrop.is-visible input[type=date][data-range="from"]: değer 2026-06-15 · odak kutuda · 0 yıllı istek 0 · yeni hata bildirimi 0 · satır stili 2 denetim, farklı 0
+  ✓ rapor-ozet-bitis (hof-overview.js) .hof-modal-backdrop.is-visible input[type=date][data-range="to"]: değer 2026-06-15 · odak kutuda · 0 yıllı istek 0 · yeni hata bildirimi 0 · satır stili 2 denetim, farklı 0
+  ✓ rapor-cek-vade-basi (hof-overview.js) .hof-modal-backdrop.is-visible input[type=date][data-range="from"]: değer 2026-06-15 · odak kutuda · 0 yıllı istek 0 · yeni hata bildirimi 0 · satır stili 3 denetim, farklı 0
+  ✓ rapor-cek-vade-sonu (hof-overview.js) .hof-modal-backdrop.is-visible input[type=date][data-range="to"]: değer 2026-06-15 · odak kutuda · 0 yıllı istek 0 · yeni hata bildirimi 0 · satır stili 3 denetim, farklı 0
+  ✓ rapor-merkezi-baslangic (hof-report-center.js) .hof-modal-backdrop.is-visible input[type=date][data-param="from"]: değer 2026-06-15 · odak kutuda · 0 yıllı istek 0 · yeni hata bildirimi 0 · satır stili 3 denetim, farklı 0
+  ✓ rapor-merkezi-bitis (hof-report-center.js) .hof-modal-backdrop.is-visible input[type=date][data-param="to"]: değer 2026-06-15 · odak kutuda · 0 yıllı istek 0 · yeni hata bildirimi 0 · satır stili 3 denetim, farklı 0
+  ✓ tablo-rapor-baslangic (hof-reports.js) .hof-modal-backdrop.is-visible input[type=date][data-filter="from"]: değer 2026-06-15 · odak kutuda · 0 yıllı istek 0 · yeni hata bildirimi 0 · satır stili 6 denetim, farklı 2 [{"who":"select[data-filter=status data-ready=1]","differs":{"height":"33px (ilk denetim 34px)"}},{"who":"select[data-filter=tabs data-ready=1]","differs":{"height":"33px (ilk denetim 34px)"}}]
+  ✓ tablo-rapor-bitis (hof-reports.js) .hof-modal-backdrop.is-visible input[type=date][data-filter="to"]: değer 2026-06-15 · odak kutuda · 0 yıllı istek 0 · yeni hata bildirimi 0 · satır stili 6 denetim, farklı 2 [{"who":"select[data-filter=status data-ready=1]","differs":{"height":"33px (ilk denetim 34px)"}},{"who":"select[data-filter=tabs data-ready=1]","differs":{"height":"33px (ilk denetim 34px)"}}]
+  ✓ acilis-eslestirme-fis-tarihi (hof-acilis-eslestirme.js) input[type=date][data-match-date]: değer 2026-06-15 · odak kutuda · 0 yıllı istek 0 · yeni hata bildirimi 0 · satır stili 1 denetim, farklı 0
+
+ÖZET: 30 kutu · bozuk 0 · açılamadı 0 · sayfa hatası 0
+Satır stili (DERS 57; bilgi — kutunun ekrandaki satırı): farklı satır 3 (fatura-form-tarih, tablo-rapor-baslangic, tablo-rapor-bitis)
+30 geçti, 0 kaldı
+
+[kanit] b2-npm-tarih-elle-UTC: GEÇTİ · çıkış 0 · 30/30 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 3d48b8f +1 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4
