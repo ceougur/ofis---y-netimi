@@ -3,7 +3,7 @@
 Taban: `t252-d4a10-taban` = e8d6fbd84 (D4a TUR 9'un ürün kodunun son hâli). Dal (yedek): `claude/ajan-252-d4a10`. Tasarım notu: `docs/devir/2.5.2-DEVAM/d4a10-tasarim.md`.
 Kanıt: `docs/kanit/2026-12-04/d4a10-*`. Bütün koşular `HUKUK_LICENSE_URL=http://127.0.0.1:9`, `TMPDIR=/dev/shm/d4a10-tmp`, yük kilidi (`yuk-kilit.sh`) ile.
 
-SÜREN KOŞU: İş 10 hız (UTC eski önce → İstanbul yeni önce), sonra İş 9 kâhin (yalnız yeni taraf), sonra İş 12 tam test (dört parça) — kopma olursa yalnız yarım parça yeniden.
+SÜREN KOŞU: YOK (bütün koşular bitti, 04.12 10:55 UTC).
 
 ## 0. ÖZET
 | iş | sonuç |
@@ -17,10 +17,10 @@ SÜREN KOŞU: İş 10 hız (UTC eski önce → İstanbul yeni önce), sonra İş
 | 6 DK B2 + B2 eki | YAPILMADI → TUR 11 (§12 BM gerekçesi: B2 eki belirsiz) |
 | 7 DK B7 devir yanı | YAPILMADI → TUR 11 (zaman; tabandaki cümleler §8'de AYNEN) |
 | 8 D1 + D2 | YAPILMADI → TUR 11 |
-| 9 kâhin | §10 |
+| 9 kâhin | cari 29.333 / 29.333, defter 187 / 187 (iki TZ); sürücü FARKLAR 180 → 170, kapanan 10 fark 7a, yeni fark YOK (§10) |
 | 10 hız | §9 |
 | 11 mutasyon | 10 mutant × iki TZ = 20 / 20 YAKALANDI (§11) |
-| 12 tam test | §13 |
+| 12 tam test | 7.045 testten 7.042 geçti; 3 kırmızının ikisi İş 4'ün kaynak tarayıcıları (test uyarlandı, dar koşu iki TZ yeşil), biri TABAN kırmızısı (TUR 9'un 7ec22826a'sıyla birleşimde kapanır) (§13) |
 
 ## 1. ÖNCE → SONRA DAVRANIŞLAR
 | konu | önce (taban) | sonra |
@@ -255,7 +255,20 @@ FARKLAR karşılaştırması (satır satır, çoklu küme): yalnız tabanda olan
 | BM-D4A10-2 | İş 6 B2 eki — "devir yılı kaydı kipin anlamına göre" | Şirket Verisini Sıfırla'dan sonra `devir.years` silinirse arşiv kaydı ile `assertDevirConsistent` / `reconcileArchives` tutarsızlaşır; aynı K ile yeniden devir mevcut 2026 arşiviyle çatışır; tutulursa yeni (boş) veride devir tabanı kilidi kalır. İki kipin (yalnız hareketler / her şey) hangisinde ne olacağı kararlarda yok | B2'nin KDV açılışı / arşiv başvurusu kısmı açık (sıfırlanan tablo listesine `vat_openings`, `archive_refs`); devir yılı kaydı için seçenek: (a) iki kipte de silinir + arşiv dosyası 'kopuk arşiv' olarak listelenir, (b) 'her şey' kipinde silinir, 'yalnız hareketler'de kalır. Kod TUR 11'de, kararla |
 
 ## 13. TAM TEST (İş 12) — dört parça, UTC, `--test-concurrency=1`, tam worktree `/dev/shm/d4a10-mut` (node_modules bağı)
-(koşu sırada)
+Kod 2c2d3e6b5 (ürün kodu bu turun ucuyla AYNI; sonraki commit'ler yalnız test uyarlaması / kanıt / rapor). Liste `test/**/*.test.mjs` (find, LC_ALL=C) 792 dosya, parça başına 198; kanıt `docs/kanit/2026-12-04/d4a10-tam/` (json + log + parça listeleri + `tam10.sh`, `dar.sh`).
+| parça | süre (UTC) | tests | pass | fail | cancelled | skipped | çıkış |
+|---|---|---|---|---|---|---|---|
+| 1 | 09:22:19–09:40:27 | 1.866 | 1.866 | 0 | 0 | 0 | 0 |
+| 2 | 09:40:27–10:19:26 | 1.582 | 1.579 | 3 | 0 | 0 | 1 |
+| 3 | 10:19:26–10:40:26 | 1.932 | 1.932 | 0 | 0 | 0 | 0 |
+| 4 | 10:40:26–10:55 | 1.665 | 1.665 | 0 | 0 | 0 | 0 |
+| toplam | | 7.045 | 7.042 | 3 | 0 | 0 | |
+Parça 2'nin üç kırmızısı (nedenleri okundu):
+| test | neden | durum |
+|---|---|---|
+| `test/devir-d3-ileti-tum.test.mjs` "D3 tur 4 — her neden üretilir…" | "kaynakta olup üretilmeyen neden: onceki-yil-kdv-mahsubu" — İş 4'ün yeni uyarısını olgu üretmiyordu | test uyarlandı (0b1aeadfb, §2); dar koşu iki TZ YEŞİL (`dar-yeni-d3-*`: 18 test, yalnız aşağıdaki d4a4-kapi kırmızı) |
+| `test/devir-d3-ileti.test.mjs` "D3 tur 3 — (d) kaynak tarayan denetim…" | "preflight.mjs:429 yardımcıyı atlıyor" — izin listesinde `oncekiYilKdvIletisi` yoktu | test uyarlandı (0b1aeadfb); yardımcının `devirIletisi`'nden geçtiği ayrıca denetlenir; dar koşu iki TZ YEŞİL |
+| `test/devir-d4a4-kapi.test.mjs` "D4a TUR 4 — kapı (süzgeçli) türetme devirli dosyada süzgeçsizle aynı" | "yalnız cariler: account:devir-2026-cari-account-…-alacak-toplami süzgeçsizde yok" — TABANDA DA KIRMIZI (iki TZ, `dar-taban-d4a4kapi-*`, kod e8d6fbd84): tabandaki KG-17 kodunda cari başına net maddenin kimliği ilk okunan devir satırından alınıyor, süzgeçli türetme satırları başka sırayla okuyunca kimlik değişiyor (tutar aynı) | TUR 9'un 7ec22826a düzeltmesiyle kapanır — birleşimde gelir (ana oturum bildirdi; `server/lib/general-ledger.mjs` tek satır; 7ec22826a `claude/ajan-252-d4a9` ucunda — `merge-base --is-ancestor` 0). Bu turda düzeltilmedi, mutant / test eklenmedi (ana oturumun kapsam daraltan bildirimi) |
 
 ## 14. KULLANICIYA SORULMALI
 YOK. (S-D4A8-2 = B'nin KDV Özeti farkı kararın 'BİLİNEN FARK'ı — soru değil; teslim notunun BİLİNEN SINIRLAR'ına ve Devir Raporu'na.)
@@ -285,7 +298,45 @@ devir yanı — §6 / §8); İş 8 (D1 + D2); DK B4 (dağıtım sırası kalırs
   uyarı olarak görünür. Devirden önce Aralık dahil devredilen yılın bütün aylarının KDV mahsubunu Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile en eski aydan başlayarak yapın."
 
 ## 20. KURU BİRLEŞİM (beş hedef)
-(bitişte yeniden)
+`git merge-tree --write-tree HEAD <hedef>`, bitişte (04.12 ~11:00 UTC, HEAD 0c84a4ffa — ondan sonra yalnız rapor / kanıt betiği commit'i):
+| hedef | uç | çıkış |
+|---|---|---|
+| `claude/epic-thompson-w0lc2l` (fetch) | 0efbefa10 | 0 (çakışmasız) |
+| `t252-bkt3-sinama2` | 92fdac99e | 0 |
+| `t252-se2-sinama1` | 04cd95816 | 0 |
+| `t252-c6on-uc` | 575ebee66 | 0 |
+| `claude/ajan-252-d4a9` (fetch) | 82d0fe5df (7ec22826a'yı içerir) | 0 |
 
 ## 21. COMMIT LİSTESİ / DAL UCU / YENİDEN KOŞU KOMUTLARI
-(bitişte)
+Taban `t252-d4a10-taban` = e8d6fbd84. Commit'ler (eskiden yeniye):
+| commit | içerik |
+|---|---|
+| fcb3909b6 | İş 0–3: tasarım notu, S-SUR7-2 = A defter yarısı + 7a, DK B1 kapı, Cari Mizanı Devir sütunu; testler |
+| 90d765d08 | İş 4: S-D4A8-2 = B; test |
+| cb0e8daf7 | İş 1 (7a): Cari Listesi `devirIz` — routes/accounts.mjs (BM-D4A10-1, ayrı commit) |
+| 57da847df | testler: kapı sayaç kararı, araya borç; İş 5 üretici + zincir betiği |
+| 07a19126a | rapor taslağı (1) |
+| 3515884e5 | Kanıt: İş 1–4 testleri (yeni 25/25 iki TZ; taban kırmızı nedenleri) |
+| ac6943c52 | İş 5 üretici: POS geçişleri |
+| 66a4434f5 | Kanıt: İş 0 DK yeniden üretimi |
+| 915d95f5e | İş 5 zincir: yeniden başlatma, bakiye denklemleri, bilinen fark |
+| edcf015f6 | Kanıt: İş 5 v2.5.1 zinciri |
+| 37b5bc07b | Kanıt: İş 11 mutasyon 20 / 20 |
+| cd216b305 | rapor taslağı (3) |
+| 2c2d3e6b5 | tasarım notu §5 (tam testin kodu) |
+| b5b138995 | Kanıt: İş 10 hız |
+| 54f8bf902 | Kanıt: İş 10 tekrarlı ölçüm + rapor §9 |
+| 0b1aeadfb | tam test p2: iki kaynak tarayıcı `oncekiYilKdvIletisi`'ni tanır (test uyarlaması) |
+| e46c31c9b | Kanıt: İş 9 kâhin + taban karşılaştırması |
+| c98ed01b8 | rapor taslağı (4) |
+| 0c84a4ffa | Kanıt: İş 12 tam test + dar koşu |
+| (son) | rapor son hâli + kanıt betikleri (`kahin10.sh.txt`, `kahin-karsi.py.txt`, `mut-kos.sh.txt`) — dal ucu `git ls-remote origin claude/ajan-252-d4a10` |
+
+Yeniden koşu komutları (ana oturum; `HUKUK_LICENSE_URL=http://127.0.0.1:9`, yük kilidi, iki TZ; not defteri yolları betiklerde):
+- Yeni testler: `TZ=<UTC|Europe/Istanbul> node --test --test-concurrency=1 test/devir-d4a10-sur7.test.mjs test/devir-d4a10-kapi.test.mjs test/devir-d4a10-cari-mizani.test.mjs test/devir-d4a10-kdv-kapsam.test.mjs` (beklenen 25 / 25); eski kod kırmızısı: aynı dört dosya `git worktree add --detach <kopya> e8d6fbd84` kopyasında (beklenen 12 geçti / 10 kırmızı / 3 iptal — nedenler `d4a10-is1234/`).
+- Uyarlanan iki test + taban kırmızısı: `bash dar.sh <ad> <kök> test/devir-d3-ileti-tum.test.mjs test/devir-d3-ileti.test.mjs test/devir-d4a4-kapi.test.mjs` (`d4a10-tam/dar.sh`; yeni uçta 18 testten yalnız d4a4-kapi kırmızı — TUR 9'un 7ec22826a'sıyla birleşimde kapanır).
+- v2.5.1 zinciri: `d4a10-is5/KOMUTLAR.txt` (üretici `test/fixtures/d4a10-v251/uret.mjs.txt` tohum 2510, `zincir.mjs.txt`, `zincir.sh.txt`; beklenen 'SONUC AYNI', yalnız S-D4A8-2 = B'nin BİLİNEN FARKI).
+- Mutasyon: `d4a10-mutasyon/mutant.py.txt` + `mut-kos.sh.txt` (ayrı kopya; beklenen 20 / 20).
+- Hız: `flock -x <scratchpad>/olcum.lock bash hiz10.sh <TZ> <eski-once|yeni-once>` (`d4a10-hiz/hiz10.sh.txt`, `olc10.mjs.txt`; tekrarlı `hiz-tekrar.sh.txt`, `olc-tekrar.mjs.txt`; veri `ana-kabul/temiz-100k`).
+- Kâhin: `bash kahin10.sh cari@UTC cari@Europe/Istanbul defter@UTC defter@Europe/Istanbul surucu@UTC` (`d4a10-kahin/kahin10.sh.txt`); taban karşılaştırması `python3 -I kahin-karsi.py.txt <taban .out> <yeni .out>`.
+- Tam test: `bash tam10.sh 1 2 3 4` (`d4a10-tam/tam10.sh`; kod kopyası tam worktree; beklenen §13).
