@@ -1,7 +1,7 @@
 // 2.5.2 D4a TUR 10 — İş 5 (v2.5.1 ZİNCİRİ; BM-K4A-2 — kullanıcı 03.12.2026: "BİZ ŞUAN 2.5.1 SÜRÜMÜNÜ KULLANIYORUZ"): v2.5.1'in GERÇEK koduyla (git worktree add --detach … v2.5.1;
 // ders 17, 23, 54 — GIT_DIR / GIT_WORK_TREE verilmez) İKİ ŞİRKETLİ, 25 aylık (Ocak 2025 – Ocak 2027), binlerce satırlık veri üretir — programın KENDİ API'siyle (elle kayıt yok).
 // Her şirkette: cariler (aylık Borç Yaz + nakit / havale / POS tahsilatı; tedarikçi alacak / ödeme / avans), aylık KDV'li satış ve alış faturaları, KDV mahsupları, cariden taksit kartı
-// (+ tahsilatı), Excel'den yüklenmiş taksit kartları (K ÖNCESİ yüklenen ve K SONRASI — 03.01.2027 — yüklenen, Kayıt Tarihi ≤ K: 7a), Aralık POS tahsilatı (valörü Ocak'ta),
+// (+ tahsilatı), Excel'den yüklenmiş taksit kartları (K ÖNCESİ yüklenen ve K SONRASI — 03.01.2027 — yüklenen, Kayıt Tarihi ≤ K: 7a), Aralık POS tahsilatı (valörü K'den önce; POS geçişleri her ay),
 // şüpheli alacak (+ karşılık), stok (giriş / çıkış, Aralık çıkışı, K sonrası giriş), tablodaki kayıttan kayıt tahsilatı (Aralık + Ocak), çek / senet, K günü ve K sonrası satırlar.
 // KDV DURUMU (İş 4 — S-D4A8-2 = B): 001'de 2025'in Temmuz–Aralık ayları MAHSUPSUZ (önceki yıl → uyarı), 2026'nın Ocak–Kasım ayları mahsuplu, ARALIK 2026 MAHSUPSUZ (devredilen yıl →
 // ön izleme DURDURUR; zincir betiği bu turun koduyla mahsup edip devri sürdürür). 002'de bütün aylar mahsuplu.
@@ -97,6 +97,8 @@ for (const co of COMPANIES) {
     const item = co.items[MONTHS.indexOf(ym) % co.items.length];
     ev(`${ym}-03`, () => post(co, "stok giriş", `/api/workspace/stock/${item}/moves`, { pay: "none", note: "giriş", kind: "in", qty: String(20 + rand(30)), unitPrice: String(50 + rand(50)), date: `${ym}-03` }));
     ev(`${ym}-22`, () => post(co, "stok çıkış", `/api/workspace/stock/${item}/moves`, { pay: "none", note: "çıkış", kind: "out", qty: String(5 + rand(10)), date: `${ym}-22` }));
+    // POS'un bankaya geçişi (Banka › POS; valörü gelmiş tahsilatlar) — her ayın 28'inde.
+    ev(`${ym}-28`, () => post(co, "POS geçişi", "/api/workspace/bank/settle", { posId: co.pos }));
     // KDV mahsubu (ayın bitişinden sonra, sonraki ayın 6'sında).
     if (!co.offsetSkip(ym)) ev(`${nextMonth(ym)}-06`, () => post(co, `KDV mahsubu ${ym}`, "/api/workspace/tax/vat-offset", { month: ym }));
   }
@@ -122,8 +124,10 @@ for (const co of COMPANIES) {
     });
     co.excelSonra = r.importId || r.report?.importId || "";
   });
-  // Aralık POS tahsilatı (valörü Ocak'ta).
-  ev("2026-12-30", () => post(co, "Aralık POS", `${ACC}/${co.customers[2]}/entries`, { similarOk: true, kind: "in", amount: "2500", date: "2026-12-30", method: "card", posId: co.pos, posInstallments: 1, note: "Aralık POS" }));
+  // Aralık POS tahsilatı (24.12; valörü 28.12) + K günü POS geçişi. Valörü K'den SONRA olan POS tahsilatı bu sürümde devri durdurur ('Bankaya Geçmemiş POS Tahsilatı Var' — BİLİNEN
+  // SINIR, D4a TUR 7; zincirin ilk koşusunda 30.12 satışıyla görüldü) — o durum zincirde ayrıca denenmez.
+  ev("2026-12-24", () => post(co, "Aralık POS", `${ACC}/${co.customers[2]}/entries`, { similarOk: true, kind: "in", amount: "2500", date: "2026-12-24", method: "card", posId: co.pos, posInstallments: 1, note: "Aralık POS" }));
+  ev("2026-12-31", () => post(co, "K günü POS geçişi", "/api/workspace/bank/settle", { posId: co.pos }));
   // Şüpheli alacak (+ karşılık + tahsilat; TUR 6 fikstürüyle aynı sıra: kayıtlar Aralık'ta geriye dönük tarihle).
   ev("2026-09-01", () => post(co, "şüpheli borç", `${ACC}/${co.doubtfulParty}/entries`, { similarOk: true, kind: "debt", amount: "2000", date: "2026-09-01", note: "Satış" }));
   ev("2026-12-20", async () => {
