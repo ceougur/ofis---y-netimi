@@ -183,7 +183,45 @@ almadığı için `assertTypeFree` devir iletisini vermiyor, ≤K Kayıt Tarihi 
 yerden hesaplanması (S-DKK4A-1 = A) bu iki yerde de devir iletisini kilit iletisinden ÖNCE vermeli; cümleler §6'da AYNEN. Silinenler'den HAREKETLİ cari geri getirme yolu (TUR 9 §15) açık.
 
 ## 9. HIZ (İş 10) — 100 bin veri (`ana-kabul/temiz-100k`), eski = taban e8d6fbd84, yeni = bu tur
-(ölçüm sürüyor — `scratchpad/d4a10/hiz/`)
+Betik `olc10.mjs` (TUR 9 olc9'dan; kanıt `docs/kanit/2026-12-04/d4a10-hiz/`, tablolar `tablo-*.md`). Özel ölçüm kilidi; her tarafın başında 1 dk yük ≤ 1,31 → GEÇERLİ (eşik 2).
+Sıra: UTC eski önce, İstanbul yeni önce. Süreler ms (eski / yeni).
+| yol (değişen) | UTC | İstanbul | yanıt eski = yeni |
+|---|---|---|---|
+| devirsiz Hesap Planı Mizanı 2026 | 2.940 / 2.879 | 2.549 / 2.749 | AYNI (34 satır) |
+| devirsiz Yevmiye Aralık | 1.719 / 2.000 | 1.656 / 1.643 | AYNI |
+| devirsiz Cari Mizanı 2026 (İş 3) | 1.457 / 1.472 | 1.229 / 1.504 | AYNI — 1.484 satır bayt bayt |
+| devirsiz Cari Mizanı 01.01–30.11 (İş 1 + 3) | 1.523 / 1.349 | 1.279 / 1.197 | AYNI |
+| devirsiz Cari Ekstre (en çok satırlı cari) (İş 1) | 173 / 178 | 159 / 164 | AYNI (97 satır) |
+| devirsiz Cari Listesi (İş 1 `devirIz`) | 840 / 722 | 715 / 759 | AYNI |
+| devirsiz Cari Bazında Tahsilat (İş 1) | 1.801 / 1.540 | 1.225 / 1.669 | AYNI (200 satır) |
+| devirsiz Taksit Tahsilatları | 203 / 213 | 149 / 206 | AYNI (200 satır) |
+| devirsiz Vade Takip | 878 / 707 | 579 / 628 | AYNI (5.000 satır) |
+| devirsiz Mutabakat (İş 2 kapı) | 16.208 / 16.810 | 14.744 / 15.792 | AYNI |
+| ön izleme 1 (İş 4 KDV kapsamı) | 16.861 / 16.505 | 16.501 / 16.110 | durdurur: eski 49 ay → yeni 10 ay (2026) + uyarı 39 ay (2022–2025) — BİLEREK |
+| ön izleme 2 / 3 | 16.753 / 16.221 · 17.002 / 18.303 | 17.888 / 16.754 · 15.798 / 16.811 | — |
+| kuru koşu (İş 1 bölme) | 49.892 / 48.184 | 50.868 / 47.487 | kırmızı değişmez yok (ikisi) |
+| takaslı devir | 51.454 / 49.625 | 49.748 / 51.484 | done (ikisi) |
+| yeni yıl Mutabakat | 2.466 / 2.697 | 2.472 / 2.486 | 92 / 92 (ikisi) |
+| yeni yıl Hesap Planı Mizanı | 1.150 / 1.143 | 1.094 / 1.182 | AYNI (bütün hesaplar) |
+| yeni yıl Cari Mizanı toplamı (İş 3) | — | — | eski Devir 0 · Borç 637.499.115,99 · Alacak 752.063.741,92 → yeni Devir −114.564.625,93 · Borç 0 · Alacak 0 (Bakiye −114.564.625,93 AYNI, 1.484 cari) — BİLEREK |
+| DEVİR EVRAKI yazımları (İş 2): vade / tahsil / ciro / karşılıksız | 2.159 / 2.139 / 2.147 / 2.602 → 42 / 50 / 38 / 34 | 2.270 / 2.357 / 1.928 / 2.266 → 78 / 75 / 71 / 63 | kapı sayacı eski 'evrak bazında eski sapma' ×4 → yeni 'temiz' ×4 |
+Olay döngüsü en çok (ms): eski 'evrak tahsil' 2.138 / 2.357 → yeni 0; öbür yollar aynı düzeyde (tablo dosyalarında).
+DK B1 kabulü (yazım başına 7,8–8,2 sn önce): bu ölçümde ESKİ kod 1,9–2,6 sn (dar kontrolün 8 sn'si başka veri / yükte; aynı 100 bin kopyası, aynı betik) → yeni 34–78 ms.
+Tek ölçümde Cari Bazında Tahsilat ve Cari Mizanı iki TZ'de TERS yönde oynadı (UTC yeni hızlı, İstanbul yeni yavaş, %±15–36) → TEKRARLI ek ölçüm (`olc-tekrar.mjs`: 1 ısınma +
+9 tekrar, medyan; özel kilit; yük ≤ 1,37 GEÇERLİ; UTC eski önce, İstanbul yeni önce). Medyan ms (eski / yeni; parantezde en az–en çok):
+| yol | UTC (eski önce) | İstanbul (yeni önce) |
+|---|---|---|
+| Cari Bazında Tahsilat | 1.435 (1.154–1.705) / 1.360 (1.199–1.556) | 1.259 (1.203–1.552) / 1.488 (1.358–2.316) |
+| Cari Mizanı 2026 | 1.489 (1.241–1.900) / 1.315 (1.181–1.719) | 1.404 (1.147–1.691) / 1.642 (1.407–1.875) |
+| Taksit Tahsilatları | 171 / 163 | 148 / 148 |
+| Vade Takip | 574 (528–591) / 634 (516–644) | 584 (536–692) / 620 (528–770) |
+| Cari Listesi | 707 / 670 | 625 / 651 |
+| Cari Ekstre | 149 (143–157) / 164 (151–211) | 202 (187–228) / 163 (160–172) |
+OKUMA: Cari Bazında Tahsilat ve Cari Mizanı'nda fark SIRAYI izliyor (önce koşan taraf yavaş — iki TZ'de iki koda ayrı ayrı); aralıklar örtüşüyor; Cari Ekstre'de iki TZ ters yönde; Vade
+Takip'te yeni iki TZ'de de medyanda %6–10 yavaş ama aralıklar örtüşüyor (en az 516 / 528 ≤ eski). Kodda bu yollara eklenen iş satır başına iki karşılaştırma (100 binde bu sınıf
+boş — Excel kartı yok). SONUÇ: kötüleşme ölçülemedi; KESİN değil (sıra etkisi) → ana oturumun hız kabul ölçümü (ders 53 (a)) Vade Takip ve Cari Bazında Tahsilat'ı ayrıca ölçmeli.
+100 BİN SINIF: 100 bin veride Excel / tablodan yüklenmiş kart YOK (`plans.import_id` 001'de 0 / 13.992, 002'de 0 / 1.653) → İş 1'in bilerek değişen sınıfı (Excel açılışı Kayıt
+Tarihi'nde) 100 binde boş; devirsiz eşdeğerlik bu yüzden bayt bayt. Sınıf testlerde (d4a10-sur7) ve v2.5.1 zincirinde (her şirkette iki Excel kartı) denendi. Devir evrakı 4 (portföyde gelen).
 
 ## 10. KÂHİN (İş 9)
 (koşu sırada — taban tarafı TUR 9'un 'yeni' koşusu: kodu ad5035650 / 2e25ff905, server/ ve test/bagimsiz/ yolları e8d6fbd84 ile AYNI (git diff --stat boş))

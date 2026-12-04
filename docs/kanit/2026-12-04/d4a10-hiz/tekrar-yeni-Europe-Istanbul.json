@@ -1,0 +1,104 @@
+{
+  "kod": "/home/user/ofis---y-netimi/.claude/worktrees/agent-af7a8d8caebf7f60c",
+  "tz": "Europe/Istanbul",
+  "yukBas": "0.69 1.18 2.55",
+  "yollar": {
+    "cariTahsilat": {
+      "medyan": 1488,
+      "enAz": 1358,
+      "enCok": 2316,
+      "hepsi": [
+        1469,
+        1358,
+        1390,
+        2316,
+        1569,
+        1505,
+        1481,
+        1515,
+        1488
+      ]
+    },
+    "cariMizani": {
+      "medyan": 1642,
+      "enAz": 1407,
+      "enCok": 1875,
+      "hepsi": [
+        1423,
+        1450,
+        1627,
+        1740,
+        1642,
+        1660,
+        1875,
+        1733,
+        1407
+      ]
+    },
+    "taksitTahsilat": {
+      "medyan": 148,
+      "enAz": 131,
+      "enCok": 198,
+      "hepsi": [
+        198,
+        179,
+        144,
+        148,
+        185,
+        131,
+        131,
+        132,
+        162
+      ]
+    },
+    "vadeTakip": {
+      "medyan": 620,
+      "enAz": 528,
+      "enCok": 770,
+      "hepsi": [
+        606,
+        620,
+        713,
+        678,
+        613,
+        770,
+        553,
+        687,
+        528
+      ]
+    },
+    "cariListesi": {
+      "medyan": 651,
+      "enAz": 610,
+      "enCok": 786,
+      "hepsi": [
+        610,
+        615,
+        710,
+        704,
+        620,
+        651,
+        650,
+        786,
+        711
+      ]
+    },
+    "cariEkstre": {
+      "medyan": 163,
+      "enAz": 160,
+      "enCok": 172,
+      "hepsi": [
+        161,
+        166,
+        163,
+        162,
+        170,
+        164,
+        160,
+        163,
+        172
+      ]
+    }
+  },
+  "yukSon": "1.37 1.28 2.51"
+}
