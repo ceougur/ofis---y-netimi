@@ -2,8 +2,10 @@
 // kodu kilit turunda): Kural Farkı Düzeltme ön izlemesi fişin TAMAMI fazlayken (kilitli dönemde düzeltilecek fark 0, etkin fiş var — BM-K4B2-0 (2)) kilit hangi günde olursa olsun yeni fiş
 // ÖNERMEZ; fazla fişi adıyla ('Fiş 2026-000001') gösterip Ters Kaydet'e yönlendirir; kilitsizken de adıyla söyler. Ekran ile Mutabakat Testi AYNI yolu gösterir.
 // Veri (BM-SONDA-K1): programın ürettiği v2.4.9 fikstürü → 2.5.1'in GERÇEK koduyla (etiket v2.5.1 — test/fixtures/kilit4b1-veri251.mjs) Fiş 2026-000001 (01.01.2026, 22.300,00 TL) → 2.5.1'de
-// kilit kaldırılır (2.5.1 reddetmiyordu) → dört kilit yeri: kilitsiz, 30.09.2025, 30.12.2025, 31.12.2025 (2.5.1'de konmuş). Her yerde: ekranın nedeni = sunucunun alanı, Fişi Kaydet pasif,
-// Mutabakat Testi aynı yol; Ters Kaydet ekrandan → fark kapanır, Mutabakat temiz, ikinci fiş yazılmaz. Ekran görüntüleri: kanıt klasörü (CIKTI=...).
+// kilit kaldırılır (2.5.1 reddetmiyordu) → 2.5.2'de dört yer: kilitsiz, YENİDEN KİLİT 30.09.2025, 30.12.2025, 31.12.2025 (kilit EKRANDAN — Dönem Kilidi). Her yerde: ekranın nedeni = sunucunun
+// alanı, fazla fiş adıyla + ters kaydettirir, Fişi Kaydet pasif, Mutabakat Testi aynı yol; 30.09 / 30.12'de (kilit fişin yılından geriye — S185 = A) neden 'kendi yılında ters kaydedin' (BM-SONDA-K1 (3),
+// değişmez); kilitsiz ve 31.12'de 'artık fazla; yeni düzeltme fişi önerilmez … Ters Kaydet ile ters kaydedin' (S-SONDA-K1 = A). Ters Kaydet ekrandan → fark kapanır, Mutabakat temiz, ikinci fiş
+// yazılmaz. Ekran görüntüleri: kanıt klasörü (CIKTI=...).
 // TABAN (t252-k4b2-taban) BEKLENEN NEDENLE KIRMIZI: 31.12.2025'te ekran 22.300,00 TL'lik İKİNCİ fiş öneriyor (Fişi Kaydet onayla etkin; neden yok); kilitsiz / 30.09 / 30.12'de neden fazla
 // fişi adıyla söylemiyor ("Dönem kilidi yok" / "Kilitli dönemde düzeltilecek fark yok").
 // Gerçek tıklama ve insan hızı (ders 12); her adımda veri tabanı (ders 3); yeni denetim YOK (neden yazısı mevcut öğede — ders 57: hesaplanmış stil yazdırılır). Saat sahte ve sabit
@@ -171,13 +173,19 @@ const YERLER = [["kilitsiz", ""], ["kilit 30.09.2025", "2025-09-30"], ["kilit 30
 let durum = null;
 try {
   for (const [yer, L] of YERLER) {
-    durum = await kur251({ fisSayisi: 1, kilit: L });
+    durum = await kur251({ fisSayisi: 1, kilit: "" });
     const [F1] = durum.fisler;
-    console.log(`\n2.5.1 verisi (${yer}): ${F1.no} ${F1.date} ${F1.totalMinor / 100} TL; 2.5.1'de kilit kaldırılıp ${L ? `${L.split("-").reverse().join(".")} gününe konmuş` : "kaldırılmış"}`);
+    console.log(`\n2.5.1 verisi (${yer}): ${F1.no} ${F1.date} ${F1.totalMinor / 100} TL; 2.5.1'de kilit kaldırılmış${L ? `; 2.5.2'de ekrandan ${L.split("-").reverse().join(".")} gününe kilitlenir` : ""}`);
     const api = await open(durum);
     const slug = yer.replace(/[^0-9a-zçğıöşü]+/gi, "-").toLowerCase();
-    ok(lockOf() === L && fisCount() === 1, `ön koşul: kilit ${lockOf() || "yok"}, ${fisCount()} düzeltme fişi`);
+    ok(lockOf() === "" && fisCount() === 1, `ön koşul (2.5.1 verisi): kilit ${lockOf() || "yok"}, ${fisCount()} düzeltme fişi`);
     await openSystem();
+    if (L) {
+      const kilit = await lockFromScreen(L);
+      console.log(`  Kilitle bildirimi: ${kilit.text}`);
+      ok(!kilit.error && lockOf() === L, `ekrandan kilit ${L.split("-").reverse().join(".")} (veri tabanı: ${lockOf()})`);
+    }
+    const ownYear = ["2025-09-30", "2025-12-30"].includes(L);
     await step(`${yer}: Kural Farkı Düzeltme ikinci fiş ÖNERMEZ; fazla fişi adıyla söyler ve Ters Kaydet'e yönlendirir (ekran = Mutabakat Testi)`, async () => {
       await openRuleDiff();
       const view = (await api.get("/api/admin/ledger/rule-diff-correction")).data;
@@ -185,7 +193,10 @@ try {
       console.log(`  ekran: ${reason}`);
       ok(view.disabled === true && view.lines.length === 0 && view.totalMinor === 0, `sunucu: yeni fiş önerilmez (kod ${view.code}, satır ${view.lines.length}, toplam ${view.totalMinor})`);
       ok(reason.startsWith(norm(view.reason)), "ekrandaki neden sunucunun alanı (istemci hesabı yok)");
-      ok(reason.includes(`${F1.no}) artık fazla; yeni düzeltme fişi önerilmez`) && reason.includes("Ters Kaydet ile ters kaydedin"), `neden fazla fişi adıyla söyler ve Ters Kaydet'e yönlendirir (${F1.no})`);
+      ok(ownYear
+        ? reason.includes(`(${F1.no}) kilitli dönemin farkından fazla`) && reason.includes("kendi yılında ters kaydedin") && view.code === "rule-diff-own-year"
+        : reason.includes(`${F1.no}) artık fazla; yeni düzeltme fişi önerilmez`) && reason.includes("Ters Kaydet ile ters kaydedin") && view.code === "rule-diff-over",
+        `neden fazla fişi adıyla söyler ve ters kaydettirir (${F1.no}; ${view.code}${ownYear ? " — kilit fişin yılından geriye, değişmez" : " — S-SONDA-K1 = A"})`);
       ok(await top().locator("[data-rule-diff-save]").isDisabled(), "Fişi Kaydet pasif");
       ok(!(await top().locator(`[data-rule-diff-reverse="${F1.id}"]`).isDisabled()), `${F1.no}: Ters Kaydet etkin (fiş kilitli dönemde değil — ${F1.date})`);
       const mutabakat = await integrityHint(api);
