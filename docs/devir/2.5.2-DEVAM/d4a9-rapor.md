@@ -2,14 +2,15 @@
 
 Taban `t252-d4a9-taban` = 634d859e5 (D4a TUR 8 ucu). Yedek dalı `claude/ajan-252-d4a9`. Tasarım notu `docs/devir/2.5.2-DEVAM/d4a9-tasarim.md`.
 
-SÜREN KOŞU: (taslak — her bölüm yazıldıkça commit; bu satır son commit'te kaldırılır)
-
 ## 0. ÖZET
 - İş 0 YAPILDI (tasarım §1–§4). İş 1 (KG-17 A) YAPILDI — yevmiye / Hesap Planı Mizanı; Cari Mizanı'nın Devir sütunu dosya sınırı dışında → BAŞ MİMAR KARARI GEREKİYOR (öneri yaması + testi kanıtta).
 - İş 2 (BULGU-1) YAPILDI — dört yolun ölçümünde yalnız tür değiştirme kilit iletisini veriyordu; düzeltildi.
 - İş 3 (S-SUR7-2 = A) tablo + bekçi test YAPILDI; defter yarısının kodu dosya sınırı yüzünden GİRMEDİ → BAŞ MİMAR KARARI GEREKİYOR (öneri yaması + testi kanıtta). YENİ BULGU (YÜKSEK önerisi, tabanda):
   K'den sonra yüklenen K öncesi Kayıt Tarihli ödenmiş Excel kartı devri durduruyor.
-- İş 4 (KDV iletisi) YAPILDI. İş 5 (§18 küçük senaryo) YAPILDI — devirli = devirsiz, test olarak kilitlendi.
+- İş 4 (KDV iletisi) YAPILDI. İş 5 (TUR 8 §18 küçük senaryo) YAPILDI — devirli = devirsiz, test olarak kilitlendi.
+- TAM TEST BU TURUN HATASINI BULDU (§18): KG-17 net maddesinin KİMLİĞİ okuma sırasına bağlıydı → kapının süzgeçli türetmesi (devir-d4a4-kapi) farklı kimlik görüyordu (tutar aynı).
+  Düzeltildi (kimlik = carinin en küçük kimlikli devir satırı), mutant M9 iki TZ'de yakalandı. Tam test düzeltilmiş kodda parça 2 ve 3 YEŞİL; parça 1 yalnız düzeltmeden ÖNCE
+  yeşil; parça 4 hiç koşulmadı — 4 ve 1'i DY2 birleşim ağacında koşacak (ana oturum kararı, kapsam daraltma).
 - İş 6 (v2.5.1 zinciri) ve İş 7 (X tasarımı): bkz. §11.
 
 ## 1. ÖNCE → SONRA DAVRANIŞLAR
@@ -26,7 +27,7 @@ SÜREN KOŞU: (taslak — her bölüm yazıldıkça commit; bu satır son commit
 ## 2. DEĞİŞEN DOSYALAR (ürün kodu)
 | dosya | iş | değişiklik |
 |---|---|---|
-| `server/lib/general-ledger.mjs` | 1 | journal(): devir satırları (`row.devir === 1`, evrak hariç) cari + kontrol hesabı başına NET tek madde (net > 0 B CH / A 519; < 0 ters; 0 → madde yok; açılış sınıfı); şüpheli payı satırı nete girmez, kaydın "Şüpheli Alacak Devir Açılışı" maddesinin kontrol hesabı alacağı 519 olur. LEDGER_RULE_VERSION artırılmadı (gerekçe tasarım §1 madde 5). |
+| `server/lib/general-ledger.mjs` | 1 | journal(): devir satırları (`row.devir === 1`, evrak hariç) cari + kontrol hesabı başına NET tek madde (net > 0 B CH / A 519; < 0 ters; 0 → madde yok; açılış sınıfı); şüpheli payı satırı nete girmez, kaydın "Şüpheli Alacak Devir Açılışı" maddesinin kontrol hesabı alacağı 519 olur. LEDGER_RULE_VERSION artırılmadı (gerekçe tasarım §1 madde 5). Net maddenin kimliği carinin EN KÜÇÜK kimlikli devir satırınınki (süzgeçten / okuma sırasından bağımsız — §18). |
 | `server/routes/accounts.mjs` | 2 | PUT cari: `assertTypeFree` (devir) `assertUnlocked`'tan (kilit) ÖNCE. BKT-2 / BKT-3 satırlarına dokunulmadı. |
 | `server/lib/devir/iletiler.mjs` | 4 | `DEVIR_TARGETS.kdvMahsup.ekran` = "Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur" (`hedef` "tax:vat-offset" AYNEN — D5 yönlendirme anahtarı). |
 | `server/lib/devir/preflight.mjs` | 4 | `kdvMahsupsuzIletisi`: 3'ten çok ayda kısaltma (`KDV_AY_KISA`), `tamListe`; 'degismez-vergi' ve 'aralik-mahsubu' adımlarında yeni yol. |
@@ -44,6 +45,15 @@ Göç YOK (64 kullanılmadı). İş 3'ün kodu girmedi (öneri yaması kanıtta)
 | `test/devir-d4a8-kdv-mahsup.test.mjs`, `test/devir-d3-plan.test.mjs` (beklenti BİLEREK güncellendi: yeni yol / cümle) | — | komşu koşusunda yeşil (aşağıda) | — |
 Komşu koşusu (İş 4; yeni kod, iki TZ): `devir-d4a9-kdv-ileti`, `devir-d4a8-kdv-mahsup`, `devir-d3-plan`, `devir-d3-ileti`, `devir-d3-ileti-tum`, `devir-d3-uc`, `devir-d3-uzman` → 67 / 67 · 67 / 67
 (`docs/kanit/2026-12-04/d4a9-is4/yeni-kdv-*.txt`). Ham: `docs/kanit/2026-12-04/d4a9-is1/`, `-is2/`, `-is3/`, `-is4/`, `-is5/` (eski-* / yeni-* / taban-*; `ara-*` = geliştirme sırasındaki ara ölçüm).
+
+### 3a. TARAMA (komşular — ders 10; `grep -rl` ile, tahminle değil)
+| değişen öğe | onu kullanan üretim yolları | onu kullanan testler / araçlar | nasıl koşuldu |
+|---|---|---|---|
+| `general-ledger.mjs` journal() (devir net maddesi) | 23 sunucu dosyası (bank/accounts, doubtful, movements, vouchers; devir/plan, plan-reader, preflight, report; financial-statements; integrity, integrity-scope; ledger-freeze-worker, ledger-opening, ledger-rule-249/*, ledger-snapshots, ledger-vouchers; stock-valuation; routes bank / devir / ledger / report-center / tax) | 39 test dosyası doğrudan içe aktarıyor | ortak katman → TAM `npm test` (§18, dört parça, TAM ağaç) + kâhin defter 187 / 187 + sürücü (§14a) + 100 bin devirsiz eşdeğerlik (§9) |
+| `assertTypeFree` sırası (PUT cari) | `routes/accounts.mjs` | `devir-d4a1-modul`, `devir-d4a9-ileti` | tam test + yeni test iki TZ |
+| `DEVIR_TARGETS.kdvMahsup.ekran` | iletiler, kurallar, preflight, routes accounts / devir / ledger | `devir-d3-ileti`, `devir-d4a9-kdv-ileti`; araç `devir-d3-mutasyon.mjs`, `kilit-mutasyon-251.mjs` (npm test DIŞI; KDV hedefini / ekran metnini OKUMUYOR — grep boş) | komşu koşusu 67 / 67 iki TZ + tam test |
+| `kdvMahsupsuzIletisi` / `tamListe` / "Ayrıntı:" satırı | preflight, report | `devir-d3-ileti`, `devir-d3-uc`, `devir-d4a8-kdv-mahsup`, `devir-d4a9-kdv-ileti`; katalog `devir-d3-ileti-katalog.mjs` | komşu koşusu + tam test |
+Kaynak tarayıcılar (ders 58: lisans-servisi-izolasyonu, platform-tasinabilirlik, yazim-duzeni, ci-kapi-listesi, kanit-araci) beş yeni test dosyası için TAM `npm test` parçalarında koşar (§18).
 
 ## 4. KG-17 TABLOSU (İş 1; küçük senaryo — tasarım §1; iki TZ aynı)
 | | taban | bu tur |
@@ -159,6 +169,10 @@ YOK. (Para / defter kuralı değişmedi: KG-17 = A, S-SUR7-2 = A, S-D4A2345-1 = 
 - §18 eşitliğinin mutantı yok (kilit testi; tabanda da yeşil).
 - Ekran görüntüsü: bu tur `client/**`'a dokunmadı; ekran yürüyüşü yapılmadı (ileti metinleri API / rapor satırından okundu) — ana oturumun yürüyüşüne.
 - v2.5.1 zinciri (İş 6) YAPILMADI.
+- TAM TEST parça 4 (hiç) ve parça 1 (düzeltilmiş kodda) — DENENMEYEN: DY2 birleşim ağacında koşacak (ana oturum kararı). Parça 4'te general-ledger'ı içe aktaran testler de var →
+  KG-17 kimlik düzeltmesinin o parçadaki komşuları bu ajanca koşulmadı.
+- KG-17 kimlik düzeltmesinden SONRA yeniden koşulmayanlar (gerekçe §18: yalnız madde kimliği değişti, tutar değişmedi): hız (100 bin), 100 bin kabul sayıları ve devirsiz
+  eşdeğerlik, kâhin (cari / defter / sürücü), mutant M1–M8 (değiştirilen satırlar düzeltmeden etkilenmedi; M9 düzeltmeden sonra koşuldu).
 
 ## 16. SONRAKİ DEVİR TURUNA / KİLİT 4b-2 / D4c TUR 2 / D5
 - SONRAKİ DEVİR TURUNA: İş 6 (v2.5.1 zinciri); X kodu (§X.6 dosya sınırıyla); BM-D4A9-1 / -2 / -3 kararı çıkarsa kodları; S-D4A8-2 = B + C (KDV durdurur / uyarır ayrımı + toplu mahsup düğmesi).
@@ -173,3 +187,151 @@ YOK. (Para / defter kuralı değişmedi: KG-17 = A, S-SUR7-2 = A, S-D4A2345-1 = 
 - Kılavuz metni önerisi (kılavuza dokunulmadı): "Yıl Sonu Devri durursa: KDV mahsubu yapılmamış ay varsa Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile en eski aydan başlayarak mahsup edin;
   ay listesi uzunsa tamamı Devir Raporu'nun 'Ayrıntı' satırındadır."
 - GÖÇ: YOK (64 kullanılmadı; KG-17 türetme kuralı — saklı veri değişmedi).
+
+## 8. 100 BİN — SINIF TABLOSU, KABUL SAYILARI ve HIZ (İş 9; veri `scratchpad/ana-kabul/temiz-100k`, her koşuda taze kopya /dev/shm; ham `docs/kanit/2026-12-04/d4a9-hiz/`)
+Ölçüm düzeni: `flock -x -w 3600/5400 olcum.lock` (UTC bekleme 06:18:47 → 06:28:41 = 9 dk 54 sn; İstanbul 06:25:52 → 06:44:06 = 18 dk 14 sn — UTC'nin arkasında sırada; ek ölçüm 07:02:00 →
+07:23:03 = 21 dk 3 sn); kilitten sonra 90 sn sönme; her koşudan hemen önce `/proc/loadavg` — dört ana ölçüm ve iki ek ölçümün hepsinde 1 dk yük ≤ 2 → GEÇERLİ (0,23 / 1,14 / 0,26 / 1,17;
+ek 0,25 / 1,18). Sıra: UTC eski önce, İstanbul yeni önce, ek ölçüm UTC yeni önce. Akış: taslak sil → devirsiz okumalar → ön izleme (KDV durdurur) → 51 ay mahsup → ön izleme → kuru koşu →
+ön izleme → takaslı devir (kancasız) → yeni yıl Mutabakat → yeni yıl okumaları.
+
+### 8a. Kabul sayıları (iki TZ aynı)
+| ölçü | eski (taban) | bu tur | kabul |
+|---|---|---|---|
+| takaslı devir (kancasız) | done | done (UTC + İstanbul + ek) | ✔ |
+| yeni yıl Mutabakat | 92 / 92 | 92 / 92 | ✔ yeşil |
+| kuru koşu kırmızı değişmez | YOK | YOK | ✔ |
+| 120 (Hesap Planı Mizanı 2027) borç / alacak / bakiye | 424.511.977,21 / 258.973.956,34 / 165.538.020,87 | 165.538.020,87 / 0 / 165.538.020,87 | ✔ net (bakiye aynı) |
+| 128 | 1.690,70 / 0 | AYNI | ✔ |
+| 120 + 128 = borçlu müşteriler toplamı | 165.539.711,57 | 165.539.711,57 | ✔ = ana oturum ölçümü |
+| Cari Mizanı 2027 "Borçlular Toplamı" (closingDebtor) | 165.539.711,57 | 165.539.711,57 | ✔ |
+| borçlu müşteri sayısı (Cari Mizanı 2027, tür Müşteri, bakiye > 0) | — (UTC koşusunda ölçülmedi) | 1.060 (İstanbul, eski ve yeni) | ✔ = 1.060 |
+| 320 borç / alacak / bakiye | 196.961.686,72 / 473.296.441,62 / −276.334.754,90 | 0 / 276.334.754,90 / −276.334.754,90 | ✔ net |
+| 336 | 16.025.452,06 / 58.470.625,02 / −42.445.172,96 | 0 / 42.445.172,96 / −42.445.172,96 | ✔ net |
+| 519 | 1.040.733.970,81 / 1.079.049.441,97 / −38.315.471,16 | 568.774.566,39 / 607.090.037,55 / −38.315.471,16 | ✔ bakiye aynı |
+| 190 | 12.095.185,98 / 0 | AYNI | ✔ |
+| Yevmiye 01.01.2027 cari maddeleri (ilk 200 satırda) | 85 satır ("Cari (borç yaz)" / "Cari (alacak yaz)") | 25 satır ("Cari (devir açılışı)") | ✔ |
+| KDV durdurma cümlesi 'ne oldu' uzunluğu (49 ay) | 4.775 karakter | 348 karakter | ✔ |
+| KDV 'nereye' | Vergi › KDV Mahsup Fişi | Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur | ✔ |
+| devirli müşterinin türünü Tedarikçi yapma | 409 `devir-account-type` | 409 `devir-account-type` | ✔ (bu carinin ≤ K Kayıt Tarihli kartı yok — sıra farkını küçük senaryo sınar, §6) |
+NOT (100 bin, iki kodda AYNI): ilk ön izleme KDV mahsubu yapılmamış 49 ayla DURDURUYOR (Ekim 2022 – Ekim 2026); 2021-01 … 2022-09 ayları mahsup isteği 409 ile reddediliyor (kilitli /
+mahsupsuz önceki ay — 51 ay yazıldı). S-D4A8-2 = B + C sonraki turda bu durumu değiştirecek (önceki yıllar uyarı).
+
+### 8b. Hız (ms; eski → bu tur)
+| yol | UTC (eski önce) | İstanbul (yeni önce) | olay döngüsü en çok (UTC / İst; eski → yeni) |
+|---|---|---|---|
+| DEVİRSİZ Hesap Planı Mizanı 2026 | 2.596 → 2.619 | 3.181 → 2.669 | 2.594 → 2.619 / 3.179 → 2.668 |
+| DEVİRSİZ Yevmiye Aralık 2026 | 1.816 → 1.700 | 1.821 → 1.646 | 0 / 0 |
+| DEVİRSİZ Cari Mizanı 2026 | 1.488 → 1.334 | 1.501 → 1.423 | 1.485 → 1.331 / 0 → 0 |
+| DEVİRSİZ Cari Ekstre (en çok hareketli cari) | 206 → 156 | 193 → 201 | 200 → 155 / 192 → 200 |
+| DEVİRSİZ Mutabakat | 14.850 → 15.491 | 18.984 → 18.687 | — |
+| ön izleme 1 (KDV durdurur) | 14.511 → 15.152 | 16.669 → 16.063 | 132 → 149 / 133 → 130 |
+| ön izleme 2 | 14.638 → 15.863 | 15.843 → 15.905 | 163 → 146 / 136 → 167 |
+| kuru koşu | 45.665 → 47.538 | 50.684 → 47.228 | 325 → 312 / 380 → 337 |
+| ön izleme 3 | 15.829 → 15.343 | 16.516 → 16.936 | 168 → 194 / 189 → 278 |
+| takaslı devir | 45.459 → 46.318 | 46.858 → 50.205 | 316 → 301 / 347 → 357 |
+| yeni yıl Mutabakat | 2.383 → 2.949 | 2.632 → 2.803 | 0 / 0 |
+| yeni yıl Hesap Planı Mizanı (ilk istek) | 972 → 1.346 | 1.122 → 1.161 | 972 → 1.345 / 1.121 → 1.160 |
+| yeni yıl Yevmiye 01.01.2027 | 605 → 652 | 641 → 579 | 0 / 0 |
+| yeni yıl Cari Mizanı | 467 → 588 | 505 → 552 | 5 → 585 / 6 → 548 |
+| devirli carinin tür değiştirme | 3 → 4 | 3 → 3 | 0 |
+EK ÖLÇÜM (ilk UTC koşusunda yeni yıl Hesap Planı Mizanı +374 ms ve Cari Mizanı döngüsü 5 → 585 ms görüldü — ders 53; aynı veri, UTC, YENİ ÖNCE, her turda sunucu yeniden açılıp soğuk, 5 tur;
+`hiz9t-*`): Hesap Planı Mizanı soğuk medyan eski 1.146 ↔ yeni 1.183 ms (987–1.322 ↔ 1.020–1.259), sıcak 1.112 ↔ 1.046; Yevmiye 01.01 659 ↔ 628; Cari Mizanı soğuk 456 ↔ 495 (439–594 ↔
+471–550; kodu DEĞİŞMEDİ — özet iki kodda aynı `22f8eb9f39bdee9e`); olay döngüsü en çok soğuk turlarda 0–6 ms (iki kod). SONUÇ: ilk koşudaki fark sıra / gürültü — kötüleşme YOK; KG-17
+madde sayısını azaltıyor (Yevmiye 01.01 85 → 25 cari satırı), türetme bir Map toplamı (öğe başına sabit iş — ders 47).
+
+## 9. DEVİRSİZ EŞDEĞERLİK (100 bin; değişen her okuma eski ↔ yeni BAYT BAYT — yanıtın süre / zaman alanları ayıklanmış sha256 ilk 16)
+| okuma | UTC eski / yeni | İstanbul eski / yeni |
+|---|---|---|
+| Hesap Planı Mizanı 2026 | 90f4eef994bbba8e / 90f4eef994bbba8e | AYNI / AYNI |
+| Yevmiye Aralık 2026 | e0e14bd566730cc4 / e0e14bd566730cc4 | AYNI |
+| Cari Mizanı 2026 (1.484 satır) | 585ba9911cb78056 / 585ba9911cb78056 | AYNI |
+| Cari Ekstre (97 satır) | b7d4f5a906b556da / b7d4f5a906b556da | AYNI |
+| Mutabakat | 05b85993a5fdcb75 / 05b85993a5fdcb75 | AYNI |
+Dört koşunun (2 TZ × 2 kod) beşi de aynı özet → devirsiz dosyada KG-17 ve diğer değişiklikler hiçbir okumayı değiştirmiyor ✔. (Yevmiye Aralık 2026 isteği iki kodda da 0 satır döndü — bu
+veride Aralık maddesi görünmüyor; DOĞRULANMADI: neden boş. Devirsiz yevmiye türetmesinin asıl eşdeğerlik kanıtı bütün yılın maddelerinden türeyen Hesap Planı Mizanı 2026 + Mutabakat.) Devirli yeni yılda değişen: Hesap Planı Mizanı (08663b662215eb95 → 98b07878b94d9c7f) ve Yevmiye
+01.01 (85c67bd6796d1b38 → 954de10bb5cdf911) — KG-17'nin amacı; Cari Mizanı 2027 iki kodda aynı (BM-D4A9-1 kodlanmadı).
+
+## 14. MUTANT TABLOSU (İş 10; kopya /dev/shm/d4a9-mut/kod = bu turun kodu, her mutant iki TZ; ham `docs/kanit/2026-12-04/d4a9-mutasyon/`)
+"Yakalandı" = çıkış ≠ 0 ve başarısız > 0; iptal (cancelled) ders 2 gereği BAŞARISIZ sayılır, NEDENİ okundu.
+| mutant | kural | dosya | test | UTC | İstanbul | kırmızı nedeni (iletiden) |
+|---|---|---|---|---|---|---|
+| M1 gruplama yok | KG-17 net madde | general-ledger.mjs | devir-d4a9-kg17 | 2 / 5 başarısız | 2 / 5 | "yeni yıl Hesap Planı Mizanı: 120 / 320 / 336 cari başına net …", "devir gününün Yevmiye Defteri: cari başına TEK madde …" |
+| M2 net işareti yok (alacak da +) | KG-17 yön | general-ledger.mjs | devir-d4a9-kg17 | 5 iptal (0 başarısız) | 5 iptal | kurulum düştü: devrin KENDİ denetimi kuru koşuda "Devir Denetimi Tutmadı" — "120 … (cari): beklenen borç yönünde 400,00 TL, bulunan borç yönünde 1.600,00 TL; … beklenen alacak yönünde 200,00 TL, bulunan borç yönünde 800,00 TL (ve 7 fark daha)" |
+| M3 şüpheli 519'a çevrilmez | KG-17 şüpheli | general-ledger.mjs | devir-d4a9-kg17 | 5 iptal | 5 iptal | aynı denetim: "120 … beklenen borç 400,00, bulunan alacak 200,00; 519 … beklenen alacak 50.000,00, bulunan alacak 49.400,00; Mutabakat Testi'nde 120 (alt defter ↔ Ana Defter) beklenen 2.700,00, bulunan 2.100,00" |
+| M4 eski sıra (kilit önce) | BULGU-1 | routes/accounts.mjs | devir-d4a9-ileti | 1 / 4 | 1 / 4 | "devirli dosyada tür değiştirme: 'Devirli Carinin Türü Değiştirilemez' (kilit iletisi DEĞİL)" |
+| M5 kısaltma yok (sınır 1000) | KDV uzun liste | devir/preflight.mjs | devir-d4a9-kdv-ileti | 4 / 7 | 4 / 7 | "4 ay: ilk üç ay + 've 1 ay daha' …", "49 ay … kısa cümle …" |
+| M6 rapor ayrıntısı yok | Devir Raporu "Ayrıntı:" | devir/report.mjs | devir-d4a9-kdv-ileti | 1 / 7 | 1 / 7 | "Devir Raporu: uzun listede 'Ayrıntı' satırı tam listeyle …" |
+| M7 eski yer | KDV gidilecek yer | devir/iletiler.mjs | devir-d4a9-kdv-ileti | 5 / 7 | 5 / 7 | "gidilecek yer: Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur …", "1 ay" |
+| M8 Excel açılışı Kayıt Tarihi'nde (yarım A) | S-SUR7-2 bekçisi | lib/accounts.mjs | devir-d4a9-sur7 | 1 / 3 | 1 / 3 | "Tahsilat raporları YÜKLEME GÜNÜNDE (A — değişmez): … Aralık 4.000,00, Haziran yok" |
+| M9 net madde kimliği ilk okunan satırdan (= kimlik düzeltmesinden ÖNCEKİ kod; ayrı kopya /dev/shm/d4a9-m9, silindi) | KG-17 kimliği süzgeçten bağımsız | general-ledger.mjs | devir-d4a4-kapi (mevcut komşu) | 1 / 2 | 1 / 2 | "yalnız cariler: account:devir-2026-cari-account-…-alacak-toplami süzgeçsizde yok" (İstanbul'da `…-kalem-line:…` — okuma sırası TZ'ye göre de değişiyor) |
+Sonuç: 9 / 9 yakalandı, iki TZ (M9 tam test parça 2'de bulunan hatanın kendisi — §18). M2 / M3'ün dişi KG-17 testinin kendi denetimi DEĞİL, devrin değişmez denetimi (kurulum aşamasında) — test yeşil yola ancak devir tutarsa
+giriyor; yine de M2 / M3 bozulmuş KG-17'yle devir uygulanamıyor (program bozuk defteri yeni yıla yazmıyor). Sayı doğrulaması (M1) testin kendi denetiminden.
+
+## 14a. KÂHİN (İş 8; kâhin DEĞİŞMEDİ, model dosyaları okunmadı; ham `docs/kanit/2026-12-04/d4a9-kahin/`)
+Taban = TUR 8'in 'yeni' koşusu (ürün kodu = t252-d4a9-taban'ın server/ + test/bagimsiz'i). Komutlar CI adımlarıyla aynı (`betik-kahin9.sh.txt`); karşılaştırma `betik-cmp-kahin9.py.txt` +
+`betik-cmp-kahin9-ek.py.txt` (sıralı konsol, ozet.json yaprak farkı).
+| koşu | taban (TUR 8) | bu tur | fark |
+|---|---|---|---|
+| `npm run test:kahin-cari` UTC | 29.333 / 29.333 | 29.333 / 29.333 GEÇTİ | konsol yalnız kanıt adı satırı |
+| `npm run test:kahin-cari` İstanbul | 29.333 / 29.333 | 29.333 / 29.333 GEÇTİ | aynı |
+| `npm run test:kahin-defter` UTC / İstanbul | 187 / 187 | 187 / 187 GEÇTİ (0 fark, 0 yakalanmayan mutasyon) | aynı |
+| muhasebe sürücüsü (iki TZ tek koşu) | 19.310 / 19.924 · 170 başarısız · 444 atlanan | 19.310 / 19.924 · 170 başarısız · 444 atlanan (çıkış 1 — taban gibi) | `ozet.say` BİREBİR (AYNI 18.836 · U 474 · P 24 · K 90 · R 24 · SINIFLANMADI 8 · ÖLÇÜLEMEDİ 422 · SUSMA 22) |
+Sürücünün 171 fark.json'undan (her TZ) 169'u bayt bayt aynı; 2'si (`s04-gider-yansitma-stopaj-devir`, `s130-kd-esmm-defter-turu-devir` — iki TZ) yalnız KDV durdurma iletisinin İş 4 metni:
+`git/ekran` "Vergi › KDV Mahsup Fişi" → "Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur" ve 'ne yapmalı' cümlesi (BEKLENEN). Konsol sıralı karşılaştırmada fark: bu iki ileti + ölçüm satırı.
+MUHASEBE SÜRÜCÜSÜ RED / ÖLÇÜLEMEDİ: yeni red YOK, ÖLÇÜLEMEDİ 422 = taban (yeni ölçülemeyen YOK). ozet.json'un `sonuclar[*].olcum` alanları (istek sayısı ±1–18, en ağır istekler, olay döngüsü)
+farklı: sürücü 07:01–07:17 UTC'de 1 dk yük 4–7 iken koştu (başka ajanların yükü) — bütün istekler 2–6 kat yavaş (POST invoices toplam 8.770 → 51.973 ms, GET ledger 11.509 → 28.055 ms);
+istek sayısı farkı iş durumu yoklaması (taban da TZ'ler arasında 4.630 / 4.629 gibi oynuyor). Hız kanıtı bu değil, §8 (kilitli, yük ≤ 2).
+DİKKAT: sürücünün iki devir senaryosu ön denetimde (KDV) durduğu için sürücü KG-17'nin yeni yıl yevmiyesini GÖRMÜYOR — KG-17'nin bağımsız kanıtı yalnız elle yazılmış küçük senaryo
+(test, §4) + 100 bin (Mutabakat 92 / 92, §8). Devir kâhininin (D0) KG-17 beklentisi bu turda koşulmadı → kâhinin sonraki bakımına (§16).
+
+## 18. TAM `npm test` (İş 11; TAM ağaç — seyrek değil, UTC, `--test-concurrency=1`, 788 dosya / 4 parça × 197; ham `docs/kanit/2026-12-04/d4a9-tam/`)
+İLK KOŞU (ürün kodu 1efc3759a'daki hâl = KG-17 kimlik düzeltmesinden ÖNCE):
+| parça | başla → bitiş (UTC) | süre | sonuç | kırmızı |
+|---|---|---|---|---|
+| 1 | 07:49 → 08:11 | 1.348 sn | 1.860 / 1.860 GEÇTİ | — |
+| 2 | 08:11 → 08:34 | 1.360 sn | 1.572 / 1.573 — fail 1, cancelled 0 | `test/devir-d4a4-kapi.test.mjs` "her süzgeçte …": `yalnız cariler: account:devir-2026-cari-account-…-alacak-toplami süzgeçsizde yok` |
+KIRMIZININ NEDENİ (okundu — teşhis çıktısı `d4a9-kimlik/kapi-teshis-duzeltme-oncesi.txt`): KG-17'nin cari başına net maddesinin KİMLİĞİ carinin İLK okunan devir satırından alınıyordu; kapının süzgeçli
+türetmesi (Ana Defter'in dokunulan varlıklar yolu, D4a TUR 4) satırları farklı sırayla okuyor → aynı cari için süzgeçsizde `…-borc-toplami`, süzgeçlide `…-alacak-toplami` kimliği; TUTAR ve
+satırlar AYNI (ör. B 519 4.667,00 / A 120). BU TURUN HATASI (KG-17 kodu) — komşu koşusu (§3) kapı testini içermiyordu; TARAMA tablosu (§3a) general-ledger'ı içe aktaran 39 testi
+yalnız tam teste bırakmıştı. DÜZELTME (`server/lib/general-ledger.mjs`, 1 satır + yorum): kimlik = carinin devir satırlarının EN KÜÇÜK kimliği (okuma sırasından ve süzgeçten bağımsız).
+Düzeltmeden sonra kapı + beş yeni test 22 / 22 · 22 / 22 (iki TZ; `d4a9-kimlik/`). Dişi: düzeltmeden önceki kod = mutant M9 (§14; tam test parça 2 kırmızısı + M9 koşusu).
+Etkisi olmayanlar (gerekçe): hız ölçümü (madde başına bir dize karşılaştırması), kâhin (kimlik karşılaştırmıyor; sürücünün iki devir senaryosu KDV ön denetiminde duruyor), 100 bin kabul
+sayıları (tutarlar aynı) — bunlar YENİDEN KOŞULMADI (DENENMEYEN §15'e eklendi).
+YENİDEN KOŞU (düzeltilmiş kod — ürün kodu 7ec22826a'dan beri aynı; `betik-tam9b.sh.txt`; adlar `d4a9-tamb-p<k>`; sonuçlar ham çıktının `# tests / pass / fail / cancelled` satırlarından):
+| parça | başla → bitiş (UTC, duvar) | test süresi (kanıt kaydı) | sonuç | kırmızı |
+|---|---|---|---|---|
+| 2 | 08:36:41 → 09:46:19 | 1.459 sn | 1.573 / 1.573 GEÇTİ — fail 0, cancelled 0, skipped 0, todo 0 | — (ilk koşunun kırmızısı devir-d4a4-kapi YEŞİL) |
+| 3 | 09:46:19 → 10:18:46 | 1.406 sn | 1.929 / 1.929 GEÇTİ — fail 0, cancelled 0, skipped 0, todo 0 | — |
+| 4 | — | — | DENENMEYEN — DY2 birleşim ağacında koşacak (ana oturum kararı) | — |
+| 1 | — | — | DENENMEYEN (düzeltilmiş kodda) — DY2 birleşim ağacında koşacak (ana oturum kararı); düzeltmeden ÖNCEKİ kodda 1.860 / 1.860 | — |
+NOT (30 dk kuralı): parça 2'nin duvar süresi ~70 dk — test süresi 1.459 sn (~24 dk); kalanı başka ajanın hız ölçümünün tuttuğu ölçüm kilidinde bekleme (yuk-kilit.sh, flock -x bekleyen
+yazar) ve yük altında koşu (başlangıçta yük 2,45; ilk koşunun parça 2'si yük 7–9'da). İlk koşunun parçaları da 30 dk sınırının altında (1.348 / 1.360 sn).
+Parça 4 + 1 için hazırlanan bekleme (yük 4,49 > 4 → tek seferlik bekleme) ana oturumun bildirimiyle durduruldu; hiçbir test başlamadı (`kosu-tamb-41.txt` yalnız bekleme satırı).
+
+## 21. ANA OTURUMUN YENİDEN KOŞACAĞI KOMUTLAR
+Betiklerin hepsi kanıtta `betik-*.txt` olarak duruyor; içlerindeki `W` / `R` / `YENI` = bu ajanın ağacı, `ESKI` = `/dev/shm/d4a9-eski/kod` (silindi — `git worktree add --detach <yer> t252-d4a9-taban`
+ya da `git archive t252-d4a9-taban | tar -x` ile yeniden kurulur, ders 23) — ana oturum kendi yollarını verir. Her koşu `HUKUK_LICENSE_URL=http://127.0.0.1:9` ile (ders 30).
+1. Beş yeni test, iki TZ (yeni kodda yeşil; eski kopyada §3'teki kırmızılar BEKLENEN NEDENLE):
+   `for tz in UTC Europe/Istanbul; do TZ=$tz HUKUK_LICENSE_URL=http://127.0.0.1:9 node tools/kanit.mjs kos d4a9-yeni-$(echo $tz | tr / -) -- node --test --test-concurrency=1 test/devir-d4a9-kg17.test.mjs test/devir-d4a9-ileti.test.mjs test/devir-d4a9-sur7.test.mjs test/devir-d4a9-kdv-ileti.test.mjs test/devir-d4a9-kdv-devreden.test.mjs; done`
+   Komşular (İş 4): aynı komutla `devir-d4a8-kdv-mahsup`, `devir-d3-plan`, `devir-d3-ileti`, `devir-d3-ileti-tum`, `devir-d3-uc`, `devir-d3-uzman` (67 / 67 bekleniyor).
+2. Kâhin (CI adımlarıyla aynı): `bash d4a9-kahin/betik-kahin9.sh.txt cari@UTC cari@Europe/Istanbul defter@UTC defter@Europe/Istanbul surucu@UTC`; karşılaştırma
+   `python3 -I d4a9-kahin/betik-cmp-kahin9.py.txt` (+ `-ek`). Ya da doğrudan `npm run test:kahin-cari` / `npm run test:kahin-defter` (cari 29.333 / 29.333, defter 187 / 187).
+3. Hız (100 bin; ölçüm kilidiyle, ders 52): `flock -x -w 3600 <scratchpad>/olcum.lock bash d4a9-hiz/betik-hiz9.sh.txt UTC eski-once` ve `... Europe/Istanbul yeni-once`;
+   ek ölçüm `... betik-hiz9t.sh.txt UTC yeni-once`; okuma `python3 -I d4a9-hiz/betik-hizoku.py.txt`. Veri `scratchpad/ana-kabul/temiz-100k` (her koşuda taze /dev/shm kopyası).
+4. Mutasyon: kopya `/dev/shm/<ad>/kod` = bu turun kodu (cp), `python3 -I d4a9-mutasyon/betik-mutasyon.py.txt <çıktı klasörü>` (8 mutant × iki TZ; hepsi yakalanmalı — M2 / M3 kuru koşu 'Devir Denetimi Tutmadı' ile).
+5. Tam `npm test` (dört parça, UTC, `--test-concurrency=1`, TAM ağaç): `bash d4a9-tam/betik-tam9.sh.txt 1 2 3 4` (liste `d4a9-tam/tam-liste.txt`, 788 dosya, parça başına 197).
+6. Kuru birleşim (§19): `git fetch origin claude/epic-thompson-w0lc2l` sonra her hedef için `git merge-tree --write-tree HEAD <hedef>`.
+
+## 19. KURU BİRLEŞİM (bitişte, `git merge-tree --write-tree HEAD <hedef>`; HEAD a53393fd3 — ürün kodu son hâli)
+| hedef | uç | çıkış | ağaç | çakışma |
+|---|---|---|---|---|
+| `claude/epic-thompson-w0lc2l` (`git fetch` → FETCH_HEAD) | 0bac24b4c | 0 | 40dd94acfc45… | YOK |
+| `t252-bkt3-sinama1` (BKT-3 — `routes/accounts.mjs` aynı dosya) | 73e58fec0 | 0 | 07054f5f441e… | YOK |
+| `t252-se2-sinama1` (KC-35 + SE2) | 04cd95816 | 0 | 44bf0e533a9f… | YOK |
+| `t252-c6on-uc` (Ç6-ÖN) | 575ebee66 | 0 | 3df046d198ca… | YOK |
+(Önceki kuru birleşim HEAD 2e25ff905'te — kimlik düzeltmesinden önce — dördü de çakışmasızdı; FETCH_HEAD o an ad38775fb idi.) Birleşmiş ağaçlar SINANMADI (yalnız çakışma denetimi).
+
+## 20. COMMIT LİSTESİ / DAL UCU / YEDEK DALI
+`git log --oneline t252-d4a9-taban..HEAD` (taban 634d859e5) — ürün kodu commit'leri: 975e2733e (İş 1 KG-17), b6be5e1ba (İş 2 BULGU-1), 90eaa8440 (İş 3 tablo + bekçi),
+18aeba5cd (İş 4 KDV iletisi), 2fbaa2e03 (İş 5), 002794783 (İş 7 tasarım), 7ec22826a (KG-17 kimlik düzeltmesi); kalanı 'Kanıt:' ve rapor commit'leri. Dal ucu ve yedek dalı
+(`claude/ajan-252-d4a9`) bu raporun son commit'i — `git ls-remote origin claude/ajan-252-d4a9` sonucu ajanın son iletisinde (rapor commit'inden sonra okunur).
