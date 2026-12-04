@@ -426,5 +426,5 @@ try {
   await app.close().catch(() => {});
   fs.rmSync(root, { recursive: true, force: true });
 }
-console.log(`\nsenaryo-d5-devir-252: ${passed} geçti, ${failed} başarısız`);
+console.log(`\nsenaryo-d5-devir-252: ${passed} denetim geçti, ${failed} başarısız`);
 process.exit(failed ? 1 : 0);
