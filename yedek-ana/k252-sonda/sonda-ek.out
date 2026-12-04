@@ -1,0 +1,84 @@
+ESKİ 2525b2f98 · YENİ 7e04a5256 · yük 3.29 4.83 4.51
+(node:32099) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32099) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+T7-eski-ikinci-UTC [kilit:2025-12-31 kf fis mut kf] TZ=UTC
+  başlangıç kilit (yok) · etkin 2026-1@2026-01-01 · bütün fiş/ters 1 · fark {"500":-1190000,"519":2230000}
+  kilit:2025-12-31: 200
+     kilit 2025-12-31 · etkin 2026-1@2026-01-01 · bütün fiş/ters 1 · fark {"500":-1190000,"519":2230000}
+  kf: 200 · ÖNERİYOR
+     kilit 2025-12-31 · etkin 2026-1@2026-01-01 · bütün fiş/ters 1 · fark {"500":-1190000,"519":2230000}
+     Ekran: {"code":"","reason":"","date":"2026-01-01","total":2230000,"lines":["500 0/1190000","519 2230000/0","681 0/1040000"]}
+  fis: 200 Fiş 2026-000002 2026-01-01 22300 TL
+     kilit 2025-12-31 · etkin 2026-1@2026-01-01,2026-2@2026-01-01 · bütün fiş/ters 2 · fark {}
+  mut: 200 · sapma yok
+     kilit 2025-12-31 · etkin 2026-1@2026-01-01,2026-2@2026-01-01 · bütün fiş/ters 2 · fark {}
+     Kural Farkı: []
+  kf: 200 · KAPALI (rule-diff-nothing) Fişle düzeltilebilen fark kalmadı.
+     kilit 2025-12-31 · etkin 2026-1@2026-01-01,2026-2@2026-01-01 · bütün fiş/ters 2 · fark {}
+     Ekran: {"code":"rule-diff-nothing","reason":"Fişle düzeltilebilen fark kalmadı.","date":"2026-01-01","total":0,"lines":[]}
+JSON {"name":"T7-eski-ikinci-UTC","root":"/dev/shm/k252-sonda-v251","base":"T7-UTC","tz":"UTC","ops":["kilit:2025-12-31","kf","fis","mut","kf"],"adimlar":[{"op":"kilit:2025-12-31","sonuc":"200","durum":"kilit 2025-12-31 · etkin 2026-1@2026-01-01 · bütün fiş/ters 1 · fark {\"500\":-1190000,\"519\":2230000}"},{"op":"kf","sonuc":"200 · ÖNERİYOR","ekran":{"code":"","reason":"","date":"2026-01-01","total":2230000,"lines":["500 0/1190000","519 2230000/0","681 0/1040000"]},"durum":"kilit 2025-12-31 · etkin 2026-1@2026-01-01 · bütün fiş/ters 1 · fark {\"500\":-1190000,\"519\":2230000}"},{"op":"fis","sonuc":"200 Fiş 2026-000002 2026-01-01 22300 TL","durum":"kilit 2025-12-31 · etkin 2026-1@2026-01-01,2026-2@2026-01-01 · bütün fiş/ters 2 · fark {}"},{"op":"mut","sonuc":"200 · sapma yok","kuralFarki":[],"durum":"kilit 2025-12-31 · etkin 2026-1@2026-01-01,2026-2@2026-01-01 · bütün fiş/ters 2 · fark {}"},{"op":"kf","sonuc":"200 · KAPALI (rule-diff-nothing) Fişle düzeltilebilen fark kalmadı.","ekran":{"code":"rule-diff-nothing","reason":"Fişle düzeltilebilen fark kalmadı.","date":"2026-01-01","total":0,"lines":[]},"durum":"kilit 2025-12-31 · etkin 2026-1@2026-01-01,2026-2@2026-01-01 · bütün fiş/ters 2 · fark {}"}]}
+(node:32140) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32140) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+T7-yeni-ikinci-UTC [kilit:2025-12-31 kf fis mut kf] TZ=UTC
+  başlangıç kilit (yok) · etkin 2026-1@2026-01-01 · bütün fiş/ters 1 · fark {"500":-1190000,"519":2230000}
+  kilit:2025-12-31: 200
+     kilit 2025-12-31 · etkin 2026-1@2026-01-01 · bütün fiş/ters 1 · fark {"500":-1190000,"519":2230000}
+  kf: 200 · ÖNERİYOR
+     kilit 2025-12-31 · etkin 2026-1@2026-01-01 · bütün fiş/ters 1 · fark {"500":-1190000,"519":2230000}
+     Ekran: {"code":"","reason":"","date":"2026-01-01","total":2230000,"lines":["500 0/1190000","519 2230000/0","681 0/1040000"]}
+  fis: 200 Fiş 2026-000002 2026-01-01 22300 TL
+     kilit 2025-12-31 · etkin 2026-1@2026-01-01,2026-2@2026-01-01 · bütün fiş/ters 2 · fark {}
+  mut: 200 · sapma yok
+     kilit 2025-12-31 · etkin 2026-1@2026-01-01,2026-2@2026-01-01 · bütün fiş/ters 2 · fark {}
+     Kural Farkı: []
+  kf: 200 · KAPALI (rule-diff-nothing) Fişle düzeltilebilen fark kalmadı.
+     kilit 2025-12-31 · etkin 2026-1@2026-01-01,2026-2@2026-01-01 · bütün fiş/ters 2 · fark {}
+     Ekran: {"code":"rule-diff-nothing","reason":"Fişle düzeltilebilen fark kalmadı.","date":"2026-01-01","total":0,"lines":[]}
+JSON {"name":"T7-yeni-ikinci-UTC","root":"/dev/shm/k252-sonda-yeni","base":"T7-UTC","tz":"UTC","ops":["kilit:2025-12-31","kf","fis","mut","kf"],"adimlar":[{"op":"kilit:2025-12-31","sonuc":"200","durum":"kilit 2025-12-31 · etkin 2026-1@2026-01-01 · bütün fiş/ters 1 · fark {\"500\":-1190000,\"519\":2230000}"},{"op":"kf","sonuc":"200 · ÖNERİYOR","ekran":{"code":"","reason":"","date":"2026-01-01","total":2230000,"lines":["500 0/1190000","519 2230000/0","681 0/1040000"]},"durum":"kilit 2025-12-31 · etkin 2026-1@2026-01-01 · bütün fiş/ters 1 · fark {\"500\":-1190000,\"519\":2230000}"},{"op":"fis","sonuc":"200 Fiş 2026-000002 2026-01-01 22300 TL","durum":"kilit 2025-12-31 · etkin 2026-1@2026-01-01,2026-2@2026-01-01 · bütün fiş/ters 2 · fark {}"},{"op":"mut","sonuc":"200 · sapma yok","kuralFarki":[],"durum":"kilit 2025-12-31 · etkin 2026-1@2026-01-01,2026-2@2026-01-01 · bütün fiş/ters 2 · fark {}"},{"op":"kf","sonuc":"200 · KAPALI (rule-diff-nothing) Fişle düzeltilebilen fark kalmadı.","ekran":{"code":"rule-diff-nothing","reason":"Fişle düzeltilebilen fark kalmadı.","date":"2026-01-01","total":0,"lines":[]},"durum":"kilit 2025-12-31 · etkin 2026-1@2026-01-01,2026-2@2026-01-01 · bütün fiş/ters 2 · fark {}"}]}
+(node:32160) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32160) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32160) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+T7-eski-ikinci-Europe-Istanbul [kilit:2025-12-31 kf fis mut kf] TZ=Europe/Istanbul
+  başlangıç kilit (yok) · etkin 2026-1@2026-01-01 · bütün fiş/ters 1 · fark {"500":-1190000,"519":2230000}
+  kilit:2025-12-31: 200
+     kilit 2025-12-31 · etkin 2026-1@2026-01-01 · bütün fiş/ters 1 · fark {"500":-1190000,"519":2230000}
+  kf: 200 · ÖNERİYOR
+     kilit 2025-12-31 · etkin 2026-1@2026-01-01 · bütün fiş/ters 1 · fark {"500":-1190000,"519":2230000}
+     Ekran: {"code":"","reason":"","date":"2026-01-01","total":2230000,"lines":["500 0/1190000","519 2230000/0","681 0/1040000"]}
+  fis: 200 Fiş 2026-000002 2026-01-01 22300 TL
+     kilit 2025-12-31 · etkin 2026-1@2026-01-01,2026-2@2026-01-01 · bütün fiş/ters 2 · fark {}
+  mut: 200 · sapma yok
+     kilit 2025-12-31 · etkin 2026-1@2026-01-01,2026-2@2026-01-01 · bütün fiş/ters 2 · fark {}
+     Kural Farkı: []
+  kf: 200 · KAPALI (rule-diff-nothing) Fişle düzeltilebilen fark kalmadı.
+     kilit 2025-12-31 · etkin 2026-1@2026-01-01,2026-2@2026-01-01 · bütün fiş/ters 2 · fark {}
+     Ekran: {"code":"rule-diff-nothing","reason":"Fişle düzeltilebilen fark kalmadı.","date":"2026-01-01","total":0,"lines":[]}
+JSON {"name":"T7-eski-ikinci-Europe-Istanbul","root":"/dev/shm/k252-sonda-v251","base":"T7-Europe-Istanbul","tz":"Europe/Istanbul","ops":["kilit:2025-12-31","kf","fis","mut","kf"],"adimlar":[{"op":"kilit:2025-12-31","sonuc":"200","durum":"kilit 2025-12-31 · etkin 2026-1@2026-01-01 · bütün fiş/ters 1 · fark {\"500\":-1190000,\"519\":2230000}"},{"op":"kf","sonuc":"200 · ÖNERİYOR","ekran":{"code":"","reason":"","date":"2026-01-01","total":2230000,"lines":["500 0/1190000","519 2230000/0","681 0/1040000"]},"durum":"kilit 2025-12-31 · etkin 2026-1@2026-01-01 · bütün fiş/ters 1 · fark {\"500\":-1190000,\"519\":2230000}"},{"op":"fis","sonuc":"200 Fiş 2026-000002 2026-01-01 22300 TL","durum":"kilit 2025-12-31 · etkin 2026-1@2026-01-01,2026-2@2026-01-01 · bütün fiş/ters 2 · fark {}"},{"op":"mut","sonuc":"200 · sapma yok","kuralFarki":[],"durum":"kilit 2025-12-31 · etkin 2026-1@2026-01-01,2026-2@2026-01-01 · bütün fiş/ters 2 · fark {}"},{"op":"kf","sonuc":"200 · KAPALI (rule-diff-nothing) Fişle düzeltilebilen fark kalmadı.","ekran":{"code":"rule-diff-nothing","reason":"Fişle düzeltilebilen fark kalmadı.","date":"2026-01-01","total":0,"lines":[]},"durum":"kilit 2025-12-31 · etkin 2026-1@2026-01-01,2026-2@2026-01-01 · bütün fiş/ters 2 · fark {}"}]}
+(node:32170) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32170) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+T7-yeni-ikinci-Europe-Istanbul [kilit:2025-12-31 kf fis mut kf] TZ=Europe/Istanbul
+  başlangıç kilit (yok) · etkin 2026-1@2026-01-01 · bütün fiş/ters 1 · fark {"500":-1190000,"519":2230000}
+  kilit:2025-12-31: 200
+     kilit 2025-12-31 · etkin 2026-1@2026-01-01 · bütün fiş/ters 1 · fark {"500":-1190000,"519":2230000}
+  kf: 200 · ÖNERİYOR
+     kilit 2025-12-31 · etkin 2026-1@2026-01-01 · bütün fiş/ters 1 · fark {"500":-1190000,"519":2230000}
+     Ekran: {"code":"","reason":"","date":"2026-01-01","total":2230000,"lines":["500 0/1190000","519 2230000/0","681 0/1040000"]}
+  fis: 200 Fiş 2026-000002 2026-01-01 22300 TL
+     kilit 2025-12-31 · etkin 2026-1@2026-01-01,2026-2@2026-01-01 · bütün fiş/ters 2 · fark {}
+  mut: 200 · sapma yok
+     kilit 2025-12-31 · etkin 2026-1@2026-01-01,2026-2@2026-01-01 · bütün fiş/ters 2 · fark {}
+     Kural Farkı: []
+  kf: 200 · KAPALI (rule-diff-nothing) Fişle düzeltilebilen fark kalmadı.
+     kilit 2025-12-31 · etkin 2026-1@2026-01-01,2026-2@2026-01-01 · bütün fiş/ters 2 · fark {}
+     Ekran: {"code":"rule-diff-nothing","reason":"Fişle düzeltilebilen fark kalmadı.","date":"2026-01-01","total":0,"lines":[]}
+JSON {"name":"T7-yeni-ikinci-Europe-Istanbul","root":"/dev/shm/k252-sonda-yeni","base":"T7-Europe-Istanbul","tz":"Europe/Istanbul","ops":["kilit:2025-12-31","kf","fis","mut","kf"],"adimlar":[{"op":"kilit:2025-12-31","sonuc":"200","durum":"kilit 2025-12-31 · etkin 2026-1@2026-01-01 · bütün fiş/ters 1 · fark {\"500\":-1190000,\"519\":2230000}"},{"op":"kf","sonuc":"200 · ÖNERİYOR","ekran":{"code":"","reason":"","date":"2026-01-01","total":2230000,"lines":["500 0/1190000","519 2230000/0","681 0/1040000"]},"durum":"kilit 2025-12-31 · etkin 2026-1@2026-01-01 · bütün fiş/ters 1 · fark {\"500\":-1190000,\"519\":2230000}"},{"op":"fis","sonuc":"200 Fiş 2026-000002 2026-01-01 22300 TL","durum":"kilit 2025-12-31 · etkin 2026-1@2026-01-01,2026-2@2026-01-01 · bütün fiş/ters 2 · fark {}"},{"op":"mut","sonuc":"200 · sapma yok","kuralFarki":[],"durum":"kilit 2025-12-31 · etkin 2026-1@2026-01-01,2026-2@2026-01-01 · bütün fiş/ters 2 · fark {}"},{"op":"kf","sonuc":"200 · KAPALI (rule-diff-nothing) Fişle düzeltilebilen fark kalmadı.","ekran":{"code":"rule-diff-nothing","reason":"Fişle düzeltilebilen fark kalmadı.","date":"2026-01-01","total":0,"lines":[]},"durum":"kilit 2025-12-31 · etkin 2026-1@2026-01-01,2026-2@2026-01-01 · bütün fiş/ters 2 · fark {}"}]}
+SONDA EK BITTI

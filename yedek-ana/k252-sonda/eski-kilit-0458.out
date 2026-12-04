@@ -1,0 +1,65 @@
+T7-yeni-kilit-Europe-Istanbul [kilit:2025-09-30 kf kilit:2025-12-30 kf kilit:2025-12-31 kf mut] TZ=Europe/Istanbul
+  başlangıç kilit (yok) · etkin 2026-1@2026-01-01 · bütün fiş/ters 1 · fark {"500":-1190000,"519":2230000}
+  kilit:2025-09-30: 200
+     kilit 2025-09-30 · etkin 2026-1@2026-01-01 · bütün fiş/ters 1 · fark {"500":-1190000,"519":2230000}
+  kf: 200 · KAPALI (rule-diff-own-year) Kural Farkı Düzeltme Fişi (Fiş 2026-000001) kilitli dönemin farkından fazla (kilit, fişin yılından geriye alındı); bu döneme fiş önerilmez. Fişi aşağıdaki Yazılmış Düzeltme Fişleri'nden kendi yılında ters kaydedin; kalan fark varsa sonra burada görünür.
+     kilit 2025-09-30 · etkin 2026-1@2026-01-01 · bütün fiş/ters 1 · fark {"500":-1190000,"519":2230000}
+     Ekran: {"code":"rule-diff-own-year","reason":"Kural Farkı Düzeltme Fişi (Fiş 2026-000001) kilitli dönemin farkından fazla (kilit, fişin yılından geriye alındı); bu döneme fiş önerilmez. Fişi aşağıdaki Yazılmış Düzeltme Fişleri'nden kendi yılında ters kaydedin; kalan fark varsa sonra burada görünür.","date":"2025-10-01","total":0,"lines":[]}
+  kilit:2025-12-30: 200
+     kilit 2025-12-30 · etkin 2026-1@2026-01-01 · bütün fiş/ters 1 · fark {"500":-1190000,"519":2230000}
+  kf: 200 · KAPALI (rule-diff-own-year) Kural Farkı Düzeltme Fişi (Fiş 2026-000001) kilitli dönemin farkından fazla (kilit, fişin yılından geriye alındı); bu döneme fiş önerilmez. Fişi aşağıdaki Yazılmış Düzeltme Fişleri'nden kendi yılında ters kaydedin; kalan fark varsa sonra burada görünür.
+     kilit 2025-12-30 · etkin 2026-1@2026-01-01 · bütün fiş/ters 1 · fark {"500":-1190000,"519":2230000}
+     Ekran: {"code":"rule-diff-own-year","reason":"Kural Farkı Düzeltme Fişi (Fiş 2026-000001) kilitli dönemin farkından fazla (kilit, fişin yılından geriye alındı); bu döneme fiş önerilmez. Fişi aşağıdaki Yazılmış Düzeltme Fişleri'nden kendi yılında ters kaydedin; kalan fark varsa sonra burada görünür.","date":"2025-12-31","total":0,"lines":[]}
+  kilit:2025-12-31: 200
+     kilit 2025-12-31 · etkin 2026-1@2026-01-01 · bütün fiş/ters 1 · fark {"500":-1190000,"519":2230000}
+  kf: 200 · ÖNERİYOR
+     kilit 2025-12-31 · etkin 2026-1@2026-01-01 · bütün fiş/ters 1 · fark {"500":-1190000,"519":2230000}
+     Ekran: {"code":"","reason":"","date":"2026-01-01","total":2230000,"lines":["500 0/1190000","519 2230000/0","681 0/1040000"]}
+  mut: 200 · sapma yok
+     kilit 2025-12-31 · etkin 2026-1@2026-01-01 · bütün fiş/ters 1 · fark {"500":-1190000,"519":2230000}
+     Kural Farkı: [{"ok":false,"name":"Kural Değişikliği Farkı (Kilitli Dönem: 31.12.2025 ve Öncesi)","count":1,"difference":0,"hint":"Kilitli dönemde düzeltilecek kural farkı kalmadı (kilit kaldırıldı ya da dönem güncel kuralla yeniden dondu); Kural Farkı Düzeltme Fişi (Fiş 2026-000001) artık fazla — Yönetim › Sistem › Kural Farkı Düzeltme'den ters kaydedin.","correction":{"vouchers":["
+T7-yeni-ters-kilit-Europe-Istanbul [kilit:2025-12-31 kf fis mut] TZ=Europe/Istanbul
+  başlangıç kilit (yok) · etkin - · bütün fiş/ters 2 · fark {}
+  kilit:2025-12-31: 200
+     kilit 2025-12-31 · etkin - · bütün fiş/ters 2 · fark {}
+  kf: 200 · KAPALI (rule-diff-nothing) Düzeltilecek kural farkı yok.
+     kilit 2025-12-31 · etkin - · bütün fiş/ters 2 · fark {}
+     Ekran: {"code":"rule-diff-nothing","reason":"Düzeltilecek kural farkı yok.","date":"2026-01-01","total":0,"lines":[]}
+  fis: ÖNERİLMEDİ (rule-diff-nothing — Düzeltilecek kural farkı yok.)
+     kilit 2025-12-31 · etkin - · bütün fiş/ters 2 · fark {}
+  mut: 200 · sapma yok
+     kilit 2025-12-31 · etkin - · bütün fiş/ters 2 · fark {}
+     Kural Farkı: []
+SONDA BITTI
+T7-eski-kilit-UTC [kilit:2025-09-30 kf kilit:2025-12-31 kf mut] TZ=UTC
+  başlangıç kilit (yok) · etkin 2026-1@2026-01-01 · bütün fiş/ters 1 · fark {"500":-1190000,"519":2230000}
+  kilit:2025-09-30: 200
+     kilit 2025-09-30 · etkin 2026-1@2026-01-01 · bütün fiş/ters 1 · fark {"500":-1190000,"519":2230000}
+  kf: 200 · KAPALI (rule-diff-own-year) Kural Farkı Düzeltme Fişi (Fiş 2026-000001) kilitli dönemin farkından fazla (kilit, fişin yılından geriye alındı); bu döneme fiş önerilmez. Fişi aşağıdaki Yazılmış Düzeltme Fişleri'nden kendi yılında ters kaydedin; kalan fark varsa sonra burada görünür.
+     kilit 2025-09-30 · etkin 2026-1@2026-01-01 · bütün fiş/ters 1 · fark {"500":-1190000,"519":2230000}
+     Ekran: {"code":"rule-diff-own-year","reason":"Kural Farkı Düzeltme Fişi (Fiş 2026-000001) kilitli dönemin farkından fazla (kilit, fişin yılından geriye alındı); bu döneme fiş önerilmez. Fişi aşağıdaki Yazılmış Düzeltme Fişleri'nden kendi yılında ters kaydedin; kalan fark varsa sonra burada görünür.","date":"2025-10-01","total":0,"lines":[]}
+  kilit:2025-12-31: 200
+     kilit 2025-12-31 · etkin 2026-1@2026-01-01 · bütün fiş/ters 1 · fark {"500":-1190000,"519":2230000}
+  kf: 200 · ÖNERİYOR
+     kilit 2025-12-31 · etkin 2026-1@2026-01-01 · bütün fiş/ters 1 · fark {"500":-1190000,"519":2230000}
+     Ekran: {"code":"","reason":"","date":"2026-01-01","total":2230000,"lines":["500 0/1190000","519 2230000/0","681 0/1040000"]}
+  mut: 200 · sapma yok
+     kilit 2025-12-31 · etkin 2026-1@2026-01-01 · bütün fiş/ters 1 · fark {"500":-1190000,"519":2230000}
+     Kural Farkı: [{"ok":false,"name":"Kural Değişikliği Farkı (Kilitli Dönem: 31.12.2025 ve Öncesi)","count":1,"difference":0,"hint":"Kilitli dönemde düzeltilecek kural farkı kalmadı (kilit kaldırıldı ya da dönem güncel kuralla yeniden dondu); Kural Farkı Düzeltme Fişi (Fiş 2026-000001) artık fazla — Yönetim › Sistem › Kural Farkı Düzeltme'den ters kaydedin.","correction":{"vouchers":["
+T7-eski-kilit-Europe-Istanbul [kilit:2025-09-30 kf kilit:2025-12-31 kf mut] TZ=Europe/Istanbul
+  başlangıç kilit (yok) · etkin 2026-1@2026-01-01 · bütün fiş/ters 1 · fark {"500":-1190000,"519":2230000}
+  kilit:2025-09-30: 200
+     kilit 2025-09-30 · etkin 2026-1@2026-01-01 · bütün fiş/ters 1 · fark {"500":-1190000,"519":2230000}
+  kf: 200 · KAPALI (rule-diff-own-year) Kural Farkı Düzeltme Fişi (Fiş 2026-000001) kilitli dönemin farkından fazla (kilit, fişin yılından geriye alındı); bu döneme fiş önerilmez. Fişi aşağıdaki Yazılmış Düzeltme Fişleri'nden kendi yılında ters kaydedin; kalan fark varsa sonra burada görünür.
+     kilit 2025-09-30 · etkin 2026-1@2026-01-01 · bütün fiş/ters 1 · fark {"500":-1190000,"519":2230000}
+     Ekran: {"code":"rule-diff-own-year","reason":"Kural Farkı Düzeltme Fişi (Fiş 2026-000001) kilitli dönemin farkından fazla (kilit, fişin yılından geriye alındı); bu döneme fiş önerilmez. Fişi aşağıdaki Yazılmış Düzeltme Fişleri'nden kendi yılında ters kaydedin; kalan fark varsa sonra burada görünür.","date":"2025-10-01","total":0,"lines":[]}
+  kilit:2025-12-31: 200
+     kilit 2025-12-31 · etkin 2026-1@2026-01-01 · bütün fiş/ters 1 · fark {"500":-1190000,"519":2230000}
+  kf: 200 · ÖNERİYOR
+     kilit 2025-12-31 · etkin 2026-1@2026-01-01 · bütün fiş/ters 1 · fark {"500":-1190000,"519":2230000}
+     Ekran: {"code":"","reason":"","date":"2026-01-01","total":2230000,"lines":["500 0/1190000","519 2230000/0","681 0/1040000"]}
+  mut: 200 · sapma yok
+     kilit 2025-12-31 · etkin 2026-1@2026-01-01 · bütün fiş/ters 1 · fark {"500":-1190000,"519":2230000}
+     Kural Farkı: [{"ok":false,"name":"Kural Değişikliği Farkı (Kilitli Dönem: 31.12.2025 ve Öncesi)","count":1,"difference":0,"hint":"Kilitli dönemde düzeltilecek kural farkı kalmadı (kilit kaldırıldı ya da dönem güncel kuralla yeniden dondu); Kural Farkı Düzeltme Fişi (Fiş 2026-000001) artık fazla — Yönetim › Sistem › Kural Farkı Düzeltme'den ters kaydedin.","correction":{"vouchers":["
+
+[exited with code 0]
