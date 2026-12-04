@@ -148,11 +148,16 @@ describe("D4a TUR 12 İş 5 — sıfırlama, devir cümleleri, devir satırı ve
     assert.equal(devirli.store.get("SELECT COUNT(*) AS n FROM vat_openings").n, vatBefore, "KDV açılışı geri geldi");
     assert.equal(devirli.store.get("SELECT COUNT(*) AS n FROM archive_refs").n, 1, "arşiv başvurusu geri geldi");
     assert.equal(devirli.store.setting("ledger.lockedUntil", ""), "2027-01-03", "kilit yedekteki yerinde");
-    // Yeniden sıfırlama (Tümünü Sıfırla) — iki kez sıfırlamanın ikincisi, bu kez kilit TAM devir tabanındayken (devirden hemen sonraki hâl; kilit işlem boyunca K'de kalsaydı
-    // mutabakat kapısı kapanmış dönemin satırlarının silinmesini 409 period-lock ile geri alıyordu — 100 bin devirli veride görüldü): kilit yine devir tabanında, tablolar boş.
+    // Yeniden sıfırlama — iki kez sıfırlamanın ikincisi, bu kez kilit TAM devir tabanındayken (devirden hemen sonraki hâl) 'Tüm Hareketleri Sil': kilit işlem boyunca K'de kalsaydı
+    // mutabakat kapısı kapanmış dönemin (≤ K) satırlarının silinmesini 409 period-lock ile geri alıyordu (100 bin devirli veride görüldü). DERS 59: 'Tümünü Sıfırla' bunu AYIRT
+    // ETMEZ — o kip 'ledger.' ayarlarını (kilit dahil) zaten işlem içinde siler; bu yüzden K durumu 'Tüm Hareketleri Sil' ile, 'Tümünü Sıfırla' ardından üçüncü sıfırlama olarak.
     await must("kilit devir tabanına (K)", devirli.api.put("/api/admin/period-lock", { lockedUntil: K }));
     assert.equal(devirli.store.setting("ledger.lockedUntil", ""), K);
     assert.ok(devirli.store.get("SELECT COUNT(*) AS n FROM cheques WHERE issue_date <= ?", K).n > 0, "K ve öncesinde silinecek satır var (devirle gelen evrak, alış günü ≤ K)");
+    await must("Tüm Hareketleri Sil (kilit K)", devirli.api.post("/api/companies/sirket-001/reset", { mode: "movements", confirm: "001", password: ADMIN_PASSWORD }));
+    assert.equal(devirli.store.get("SELECT COUNT(*) AS n FROM vat_openings").n, 0);
+    assert.equal(devirli.store.get("SELECT COUNT(*) AS n FROM cheques WHERE issue_date <= ?", K).n, 0, "≤ K evrak silindi");
+    assert.equal(devirli.store.setting("ledger.lockedUntil", ""), K, "kilit K'deyken sıfırlamadan sonra da devir tabanında");
     await must("Tümünü Sıfırla", devirli.api.post("/api/companies/sirket-001/reset", { mode: "all", confirm: "001", password: ADMIN_PASSWORD }));
     assert.equal(devirli.store.get("SELECT COUNT(*) AS n FROM vat_openings").n, 0);
     assert.equal(devirli.store.get("SELECT COUNT(*) AS n FROM archive_refs").n, 0);
