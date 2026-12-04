@@ -1,0 +1,19 @@
+import os, sys
+T = os.environ['T']
+p = 'docs/2.5.2-IS-LISTESI.md'
+L = open(p, encoding='utf-8').read().split('\n')
+i = [k for k, l in enumerate(L) if '— BM-D4A2-AK-2 (' in l and l.startswith('- BAŞ MİMAR KARARI')]
+if len(i) != 1:
+    print('satır bulunamadı', len(i)); sys.exit(1)
+ek = (" — EK " + T + " UTC (kalan parçalar bitti): tam test P8c 1.845 / 1.845 ve P8d 1.591 / 1.591 GEÇTİ (UTC); "
+      "D4a2 tam testi TOPLAM 6.840 / 6.848 — 8 kırmızının hepsi yukarıdaki (a)–(e); sürücü p4 2.474 / 2.482 (8 atlanan, 0 başarısız) — "
+      "sürücü S1–S4 ajanın sayılarıyla aynı. Yeni bulgu yok; düzeltme listesi 8 kırmızıyla kesin.")
+L[i[0]] = L[i[0]].rstrip() + ek
+open(p, 'w', encoding='utf-8').write('\n'.join(L))
+k = 'docs/2.5.2-IS-LISTESI-KAYIT.md'
+ks = open(k, encoding='utf-8').read().rstrip('\n')
+ks += ("\n- 03.12.2026 " + T + " UTC — D4a2 TAM TEST BİTTİ: P8c 1.845 / 1.845, P8d 1.591 / 1.591, sürücü p4 2.474 / 2.482 (8 atlanan); "
+       "toplam 6.840 / 6.848, 8 kırmızı (P8a 5 + P8b 3) → düzeltme turuna (D BM-D4A2-AK-2). KİLİT 4a: mutasyon 14 / 14 iki TZ (07:55); "
+       "ekran senaryoları + eski kod ekranı + kabul B başladı.\n")
+open(k, 'w', encoding='utf-8').write(ks)
+print('tamam', T)

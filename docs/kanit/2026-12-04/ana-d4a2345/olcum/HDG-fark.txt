@@ -1,0 +1,234 @@
+durum 200 · /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-d4a2345/hiz/HDG-t4.json
+durum 200 · /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-d4a2345/hiz/HDG-sonra.json
+UZUNLUK .body.data.checks 92 → 91
+DEĞER .body.data.checks[22].count 2 → 0
+DEĞER .body.data.checks[22].ok False → True
+UZUNLUK .body.data.checks[22].sample 2 → 0
+GİTTİ .body.data.checks[23].breakdown [{"account": "120", "frozenMinor": 0, "liveMinor": -169070, "differenceMinor": -169070}, {"account": "128", "frozenMinor": 0, "liveMinor": 169070, "differenceMinor": 169070}]
+DEĞER .body.data.checks[23].code 'ledger:rule-diff' → 'ledger:vouchers'
+DEĞER .body.data.checks[23].count 2 → 0
+GİTTİ .body.data.checks[23].difference 1690.7
+GİTTİ .body.data.checks[23].hint "Kilitli dönemin donmuş defteri güncel türetmeden farklı: neden defter kuralının program sürümüyle değişmesi ya da kilitli dönemin kaynak verisinin kapının görmediği bir yolla değişmesi olabilir. Kilitli dönemin raporları donmuş defterden okunur, değişmez. Kural farkı Kural Farkı Düzeltme Fişi ile ilk açık güne alınır."
+DEĞER .body.data.checks[23].name 'Kural Değişikliği Farkı (Kilitli Dönem: 31.12.2026 ve Öncesi)' → 'Fiş Defteri (her fiş dengeli, satırları tam, hesapları planda, ters kaydı asıl fişin aynası)'
+DEĞER .body.data.checks[23].ok False → True
+UZUNLUK .body.data.checks[23].sample 2 → 0
+GİTTİ .body.data.checks[23].severity "warning"
+DEĞER .body.data.checks[24].code 'ledger:vouchers' → 'plans:totals'
+DEĞER .body.data.checks[24].name 'Fiş Defteri (her fiş dengeli, satırları tam, hesapları planda, ters kaydı asıl fişin aynası)' → 'Taksit kartları (tutar, tahsilat, kalan)'
+DEĞER .body.data.checks[25].code 'plans:totals' → 'stock:qty'
+DEĞER .body.data.checks[25].name 'Taksit kartları (tutar, tahsilat, kalan)' → 'Stok miktarı (girişler − çıkışlar)'
+DEĞER .body.data.checks[26].code 'stock:qty' → 'stock:opening'
+DEĞER .body.data.checks[26].count 0 → 903
+DEĞER .body.data.checks[26].name 'Stok miktarı (girişler − çıkışlar)' → 'Açılış Stoku ↔ Ana Defter (B 153 / A 519)'
+DEĞER .body.data.checks[26].ok True → False
+UZUNLUK .body.data.checks[26].sample 0 → 5
+DEĞER .body.data.checks[27].code 'stock:opening' → 'opening:519'
+DEĞER .body.data.checks[27].count 903 → 1
+YENİ .body.data.checks[27].difference -7.97
+YENİ .body.data.checks[27].ledger -76991061.52
+DEĞER .body.data.checks[27].name 'Açılış Stoku ↔ Ana Defter (B 153 / A 519)' → 'Açılış Karşılığı (519 Eşleştirilecek Açılış Bakiyeleri = Kasa, cari, banka, stok, taksit ve evrak açılışları + fişler)'
+YENİ .body.data.checks[27].parts {"cash": -2070739468, "accounts": 11456462593, "plans": 0, "stock": -34729165814, "bank": -5968831060, "unassigned": 0, "cheques": 0, "devirCheques": 1259781592, "vat": -1172664021, "vouchers519": 23526050823, "vouchers500": 0}
+GİTTİ .body.data.checks[27].sample ["stock-open:devir-2026-stok-stock-26ff6061-a748-499a-abec-0c19f9cb724e: defter 153 679934.81 / 519 679934.81 · hareket 679934.83", "stock-open:devir-2026-stok-stock-26ff6061-a748-499a-abec-0c19f9cb724e~1: defter 153 679955.64 / 519 679955.64 · hareket 679955.62", "stock-open:devir-2026-stok-stock-26ff6061-a748-499a-abec-0c19f9cb724e~10: defter 153 679955.64 / 519 679955.64 · hareket 679955.62", "
+YENİ .body.data.checks[27].subledger -76991053.55
+DEĞER .body.data.checks[28].code 'opening:519' → 'opening:500'
+DEĞER .body.data.checks[28].count 1 → 0
+TÜR .body.data.checks[28].difference -7.97 → 0
+TÜR .body.data.checks[28].ledger -76991061.52 → 0
+DEĞER .body.data.checks[28].name 'Açılış Karşılığı (519 Eşleştirilecek Açılış Bakiyeleri = Kasa, cari, banka, stok, taksit ve evrak açılışları + fişler)' → 'Açılış Karşılığı (500 Sermaye = fişler)'
+DEĞER .body.data.checks[28].ok False → True
+GİTTİ .body.data.checks[28].parts {"cash": -2070739468, "accounts": 11456462593, "plans": 0, "stock": -34729165814, "bank": -5968831060, "unassigned": 0, "cheques": 0, "devirCheques": 1259781592, "vat": -1172664021, "vouchers519": 23526050823, "vouchers500": 0}
+TÜR .body.data.checks[28].subledger -76991053.55 → 0
+DEĞER .body.data.checks[29].code 'opening:500' → 'cents:payments'
+GİTTİ .body.data.checks[29].difference 0
+GİTTİ .body.data.checks[29].ledger 0
+DEĞER .body.data.checks[29].name 'Açılış Karşılığı (500 Sermaye = fişler)' → 'Kuruş ve işaret (Kayıt Tahsilatları)'
+YENİ .body.data.checks[29].sample []
+GİTTİ .body.data.checks[29].subledger 0
+DEĞER .body.data.checks[30].code 'cents:payments' → 'cents:cash_entries'
+DEĞER .body.data.checks[30].name 'Kuruş ve işaret (Kayıt Tahsilatları)' → 'Kuruş ve işaret (Kasa Hareketleri)'
+DEĞER .body.data.checks[31].code 'cents:cash_entries' → 'cents:account_entries'
+DEĞER .body.data.checks[31].name 'Kuruş ve işaret (Kasa Hareketleri)' → 'Kuruş ve işaret (Cari Hareketleri)'
+DEĞER .body.data.checks[32].code 'cents:account_entries' → 'cents:plans'
+DEĞER .body.data.checks[32].name 'Kuruş ve işaret (Cari Hareketleri)' → 'Kuruş ve işaret (Taksit Kartları)'
+DEĞER .body.data.checks[33].code 'cents:plans' → 'cents:plan_items'
+DEĞER .body.data.checks[33].name 'Kuruş ve işaret (Taksit Kartları)' → 'Kuruş ve işaret (Taksitler)'
+DEĞER .body.data.checks[34].code 'cents:plan_items' → 'cents:plan_entries'
+DEĞER .body.data.checks[34].name 'Kuruş ve işaret (Taksitler)' → 'Kuruş ve işaret (Taksit Tahsilatları)'
+DEĞER .body.data.checks[35].code 'cents:plan_entries' → 'cents:stock_moves'
+DEĞER .body.data.checks[35].name 'Kuruş ve işaret (Taksit Tahsilatları)' → 'Kuruş ve işaret (Stok Hareketleri)'
+DEĞER .body.data.checks[36].code 'cents:stock_moves' → 'cents:cheques'
+DEĞER .body.data.checks[36].name 'Kuruş ve işaret (Stok Hareketleri)' → 'Kuruş ve işaret (Çek/Senet)'
+DEĞER .body.data.checks[37].code 'cents:cheques' → 'cents:cheque_events'
+DEĞER .body.data.checks[37].name 'Kuruş ve işaret (Çek/Senet)' → 'Kuruş ve işaret (Çek/Senet Hareketleri)'
+DEĞER .body.data.checks[38].code 'cents:cheque_events' → 'cents:invoices'
+DEĞER .body.data.checks[38].name 'Kuruş ve işaret (Çek/Senet Hareketleri)' → 'Kuruş ve işaret (Faturalar)'
+DEĞER .body.data.checks[44].code 'cents:invoices' → 'cents:invoice_lines'
+DEĞER .body.data.checks[44].name 'Kuruş ve işaret (Faturalar)' → 'Kuruş ve işaret (Fatura Kalemleri)'
+DEĞER .body.data.checks[46].code 'cents:invoice_lines' → 'stock:account'
+DEĞER .body.data.checks[46].name 'Kuruş ve işaret (Fatura Kalemleri)' → 'Stok ↔ cari bağı (açık hesap)'
+DEĞER .body.data.checks[47].code 'stock:account' → 'stock:orphan'
+DEĞER .body.data.checks[47].name 'Stok ↔ cari bağı (açık hesap)' → 'Stok hareketi silinmiş cari satırı'
+DEĞER .body.data.checks[48].code 'stock:orphan' → 'stock:qty'
+DEĞER .body.data.checks[48].name 'Stok hareketi silinmiş cari satırı' → 'Stok miktarı (sıfırdan büyük)'
+DEĞER .body.data.checks[49].code 'stock:qty' → 'cheque:account'
+DEĞER .body.data.checks[49].name 'Stok miktarı (sıfırdan büyük)' → 'Çek/senet ↔ cari bağı'
+DEĞER .body.data.checks[50].code 'cheque:account' → 'invoice:lines'
+DEĞER .body.data.checks[50].name 'Çek/senet ↔ cari bağı' → 'Fatura toplamı = kalemlerin toplamı'
+DEĞER .body.data.checks[51].code 'invoice:lines' → 'invoice:try'
+DEĞER .body.data.checks[51].name 'Fatura toplamı = kalemlerin toplamı' → 'Fatura TL karşılığı (matrah + KDV − tevkifat − stopaj)'
+DEĞER .body.data.checks[52].code 'invoice:try' → 'invoice:account'
+DEĞER .body.data.checks[52].name 'Fatura TL karşılığı (matrah + KDV − tevkifat − stopaj)' → 'Fatura ↔ cari bağı'
+DEĞER .body.data.checks[53].code 'invoice:account' → 'invoice:orphan'
+DEĞER .body.data.checks[53].name 'Fatura ↔ cari bağı' → 'Faturası olmayan cari satırı'
+DEĞER .body.data.checks[54].code 'invoice:orphan' → 'invoice:offset'
+DEĞER .body.data.checks[54].name 'Faturası olmayan cari satırı' → 'Fatura kapama bağı ve mahsup fişleri'
+DEĞER .body.data.checks[55].code 'invoice:offset' → 'invoice:stock'
+DEĞER .body.data.checks[55].name 'Fatura kapama bağı ve mahsup fişleri' → 'Fatura ↔ stok bağı'
+DEĞER .body.data.checks[56].code 'invoice:stock' → 'invoice:cheque'
+DEĞER .body.data.checks[56].name 'Fatura ↔ stok bağı' → 'Fatura ↔ çek/senet bağı'
+DEĞER .body.data.checks[57].code 'invoice:cheque' → 'invoice:plan'
+DEĞER .body.data.checks[57].count 5 → 0
+DEĞER .body.data.checks[57].name 'Fatura ↔ çek/senet bağı' → 'Fatura ↔ taksit kartı bağı'
+DEĞER .body.data.checks[57].ok False → True
+UZUNLUK .body.data.checks[57].sample 5 → 0
+DEĞER .body.data.checks[58].code 'invoice:plan' → 'invoice:returns'
+DEĞER .body.data.checks[58].name 'Fatura ↔ taksit kartı bağı' → 'İade miktarı ≤ faturadaki miktar'
+DEĞER .body.data.checks[59].code 'invoice:returns' → 'dates:format:payments'
+DEĞER .body.data.checks[59].name 'İade miktarı ≤ faturadaki miktar' → 'Tarihsiz ya da geçersiz tarihli hareket (Kayıt Tahsilatları)'
+DEĞER .body.data.checks[60].code 'dates:format:payments' → 'dates:future:payments'
+YENİ .body.data.checks[60].gateCount 0
+DEĞER .body.data.checks[60].name 'Tarihsiz ya da geçersiz tarihli hareket (Kayıt Tahsilatları)' → 'İleri tarihli hareket (Kayıt Tahsilatları)'
+GİTTİ .body.data.checks[60].sample []
+DEĞER .body.data.checks[61].code 'dates:future:payments' → 'dates:format:cash_entries'
+GİTTİ .body.data.checks[61].gateCount 0
+DEĞER .body.data.checks[61].name 'İleri tarihli hareket (Kayıt Tahsilatları)' → 'Tarihsiz ya da geçersiz tarihli hareket (Kasa Hareketleri)'
+YENİ .body.data.checks[61].sample []
+DEĞER .body.data.checks[62].code 'dates:format:cash_entries' → 'dates:future:cash_entries'
+YENİ .body.data.checks[62].gateCount 0
+DEĞER .body.data.checks[62].name 'Tarihsiz ya da geçersiz tarihli hareket (Kasa Hareketleri)' → 'İleri tarihli hareket (Kasa Hareketleri)'
+GİTTİ .body.data.checks[62].sample []
+DEĞER .body.data.checks[63].code 'dates:future:cash_entries' → 'dates:format:account_entries'
+GİTTİ .body.data.checks[63].gateCount 0
+DEĞER .body.data.checks[63].name 'İleri tarihli hareket (Kasa Hareketleri)' → 'Tarihsiz ya da geçersiz tarihli hareket (Cari Hareketleri)'
+YENİ .body.data.checks[63].sample []
+DEĞER .body.data.checks[64].code 'dates:format:account_entries' → 'dates:future:account_entries'
+YENİ .body.data.checks[64].gateCount 0
+DEĞER .body.data.checks[64].name 'Tarihsiz ya da geçersiz tarihli hareket (Cari Hareketleri)' → 'İleri tarihli hareket (Cari Hareketleri)'
+GİTTİ .body.data.checks[64].sample []
+DEĞER .body.data.checks[65].code 'dates:future:account_entries' → 'dates:format:stock_moves'
+GİTTİ .body.data.checks[65].gateCount 0
+DEĞER .body.data.checks[65].name 'İleri tarihli hareket (Cari Hareketleri)' → 'Tarihsiz ya da geçersiz tarihli hareket (Stok Hareketleri)'
+YENİ .body.data.checks[65].sample []
+DEĞER .body.data.checks[66].code 'dates:format:stock_moves' → 'dates:future:stock_moves'
+YENİ .body.data.checks[66].gateCount 0
+DEĞER .body.data.checks[66].name 'Tarihsiz ya da geçersiz tarihli hareket (Stok Hareketleri)' → 'İleri tarihli hareket (Stok Hareketleri)'
+GİTTİ .body.data.checks[66].sample []
+DEĞER .body.data.checks[67].code 'dates:future:stock_moves' → 'dates:format:plan_entries'
+GİTTİ .body.data.checks[67].gateCount 0
+DEĞER .body.data.checks[67].name 'İleri tarihli hareket (Stok Hareketleri)' → 'Tarihsiz ya da geçersiz tarihli hareket (Taksit Tahsilatları)'
+YENİ .body.data.checks[67].sample []
+DEĞER .body.data.checks[68].code 'dates:format:plan_entries' → 'dates:future:plan_entries'
+YENİ .body.data.checks[68].gateCount 0
+DEĞER .body.data.checks[68].name 'Tarihsiz ya da geçersiz tarihli hareket (Taksit Tahsilatları)' → 'İleri tarihli hareket (Taksit Tahsilatları)'
+GİTTİ .body.data.checks[68].sample []
+DEĞER .body.data.checks[69].code 'dates:future:plan_entries' → 'dates:format:cheque_events'
+GİTTİ .body.data.checks[69].gateCount 0
+DEĞER .body.data.checks[69].name 'İleri tarihli hareket (Taksit Tahsilatları)' → 'Tarihsiz ya da geçersiz tarihli hareket (Çek/Senet Hareketleri)'
+YENİ .body.data.checks[69].sample []
+DEĞER .body.data.checks[70].code 'dates:format:cheque_events' → 'dates:future:cheque_events'
+YENİ .body.data.checks[70].gateCount 0
+DEĞER .body.data.checks[70].name 'Tarihsiz ya da geçersiz tarihli hareket (Çek/Senet Hareketleri)' → 'İleri tarihli hareket (Çek/Senet Hareketleri)'
+GİTTİ .body.data.checks[70].sample []
+DEĞER .body.data.checks[71].code 'dates:future:cheque_events' → 'dates:format:fin_events'
+GİTTİ .body.data.checks[71].gateCount 0
+DEĞER .body.data.checks[71].name 'İleri tarihli hareket (Çek/Senet Hareketleri)' → 'Tarihsiz ya da geçersiz tarihli hareket (Finansal İşlemler)'
+YENİ .body.data.checks[71].sample []
+DEĞER .body.data.checks[72].code 'dates:format:fin_events' → 'dates:future:fin_events'
+YENİ .body.data.checks[72].gateCount 0
+DEĞER .body.data.checks[72].name 'Tarihsiz ya da geçersiz tarihli hareket (Finansal İşlemler)' → 'İleri tarihli hareket (Finansal İşlemler)'
+GİTTİ .body.data.checks[72].sample []
+DEĞER .body.data.checks[73].code 'dates:future:fin_events' → 'money:method'
+DEĞER .body.data.checks[73].name 'İleri tarihli hareket (Finansal İşlemler)' → 'Tanınmayan ödeme yolu (nakit, havale/EFT, POS/kredi kartı dışında)'
+YENİ .body.data.checks[73].sample []
+DEĞER .body.data.checks[74].code 'money:method' → 'dates:due-before-start'
+GİTTİ .body.data.checks[74].gateCount 0
+DEĞER .body.data.checks[74].name 'Tanınmayan ödeme yolu (nakit, havale/EFT, POS/kredi kartı dışında)' → "Kayıt Tarihi'nden önceki taksit vadesi"
+DEĞER .body.data.checks[75].code 'dates:due-before-start' → 'bank:sub:102.00'
+GİTTİ .body.data.checks[75].count 0
+YENİ .body.data.checks[75].difference 0
+YENİ .body.data.checks[75].ledger 3989613.41
+DEĞER .body.data.checks[75].name "Kayıt Tarihi'nden önceki taksit vadesi" → 'Alt Hesap Mutabakatı (102.00 Hesabı Atanmamış Eski Hareketler)'
+GİTTİ .body.data.checks[75].sample []
+YENİ .body.data.checks[75].subledger 3989613.41
+DEĞER .body.data.checks[76].code 'bank:sub:102.00' → 'bank:sub:102.01'
+DEĞER .body.data.checks[76].ledger 3989613.41 → 136246.05
+DEĞER .body.data.checks[76].name 'Alt Hesap Mutabakatı (102.00 Hesabı Atanmamış Eski Hareketler)' → 'Alt Hesap Mutabakatı (102.01 ZIR-TL · Ana TL Hesabı T11)'
+DEĞER .body.data.checks[76].subledger 3989613.41 → 136246.05
+DEĞER .body.data.checks[77].code 'bank:sub:102.01' → 'bank:sub:102.02'
+DEĞER .body.data.checks[77].ledger 136246.05 → 64784.01
+DEĞER .body.data.checks[77].name 'Alt Hesap Mutabakatı (102.01 ZIR-TL · Ana TL Hesabı T11)' → 'Alt Hesap Mutabakatı (102.02 GAR-TL · Ana TL Hesabı T11)'
+DEĞER .body.data.checks[77].subledger 136246.05 → 64784.01
+DEĞER .body.data.checks[78].code 'bank:sub:102.02' → 'bank:sub:108.00'
+DEĞER .body.data.checks[78].ledger 64784.01 → 55832433.27
+DEĞER .body.data.checks[78].name 'Alt Hesap Mutabakatı (102.02 GAR-TL · Ana TL Hesabı T11)' → 'Alt Hesap Mutabakatı (108.00 Hesabı Atanmamış Eski Hareketler)'
+DEĞER .body.data.checks[78].subledger 64784.01 → 55832433.27
+DEĞER .body.data.checks[79].code 'bank:sub:108.00' → 'bank:sub:309.01'
+DEĞER .body.data.checks[79].ledger 55832433.27 → -334766.14
+DEĞER .body.data.checks[79].name 'Alt Hesap Mutabakatı (108.00 Hesabı Atanmamış Eski Hareketler)' → 'Alt Hesap Mutabakatı (309.01 GAR-KART · Kurumsal Kart T11)'
+DEĞER .body.data.checks[79].subledger 55832433.27 → -334766.14
+DEĞER .body.data.checks[80].code 'bank:sub:309.01' → 'bank:sub'
+YENİ .body.data.checks[80].count 0
+GİTTİ .body.data.checks[80].ledger -334766.14
+DEĞER .body.data.checks[80].name 'Alt Hesap Mutabakatı (309.01 GAR-KART · Kurumsal Kart T11)' → 'Alt Hesap Toplamı (102, 108, 300, 309 = Σ alt hesaplar)'
+YENİ .body.data.checks[80].sample []
+GİTTİ .body.data.checks[80].subledger -334766.14
+DEĞER .body.data.checks[81].code 'bank:sub' → 'bank:event'
+GİTTİ .body.data.checks[81].difference 0
+DEĞER .body.data.checks[81].name 'Alt Hesap Toplamı (102, 108, 300, 309 = Σ alt hesaplar)' → 'İşlem Başlığı (kopya = satır)'
+GİTTİ .body.data.checks[81].sample []
+DEĞER .body.data.checks[82].code 'bank:event' → 'bank:opening'
+DEĞER .body.data.checks[82].name 'İşlem Başlığı (kopya = satır)' → 'Açılış Kuralı'
+DEĞER .body.data.checks[83].code 'bank:opening' → 'bank:voucher'
+DEĞER .body.data.checks[83].name 'Açılış Kuralı' → 'Banka Fişi Dengesi'
+DEĞER .body.data.checks[84].code 'bank:voucher' → 'bank:transfer'
+DEĞER .body.data.checks[84].name 'Banka Fişi Dengesi' → 'Transfer ve Kasa ile Banka İkizi'
+DEĞER .body.data.checks[85].code 'bank:transfer' → 'bank:carry'
+DEĞER .body.data.checks[85].name 'Transfer ve Kasa ile Banka İkizi' → 'Devir Kapanışı Sırası'
+YENİ .body.data.checks[85].sample []
+DEĞER .body.data.checks[86].code 'bank:carry' → 'bank:ref'
+DEĞER .body.data.checks[86].name 'Devir Kapanışı Sırası' → 'Hesap Bağı ve Yol'
+GİTTİ .body.data.checks[86].sample []
+DEĞER .body.data.checks[87].code 'bank:ref' → 'cheque:collections'
+YENİ .body.data.checks[87].difference 0
+YENİ .body.data.checks[87].ledger 6424.27
+DEĞER .body.data.checks[87].name 'Hesap Bağı ve Yol' → 'Tahsildeki Çek ve Senetler (101.02 + 121.02 = bankaya tahsile verilen evrak)'
+YENİ .body.data.checks[87].sample []
+YENİ .body.data.checks[87].subledger 6424.27
+DEĞER .body.data.checks[88].code 'cheque:collections' → 'money:report'
+GİTTİ .body.data.checks[88].difference 0
+GİTTİ .body.data.checks[88].ledger 6424.27
+DEĞER .body.data.checks[88].name 'Tahsildeki Çek ve Senetler (101.02 + 121.02 = bankaya tahsile verilen evrak)' → 'Rapor = Özet (satır toplamı = özet, yol ve hesap bazında)'
+GİTTİ .body.data.checks[88].subledger 6424.27
+DEĞER .body.data.checks[89].code 'money:report' → 'bank:pool'
+DEĞER .body.data.checks[89].name 'Rapor = Özet (satır toplamı = özet, yol ve hesap bazında)' → 'Devir Kapanışı ve Eski Bakiye Aktarımı (fiş = eski hareketler)'
+DEĞER .body.data.checks[90].code 'bank:pool' → 'money:event'
+YENİ .body.data.checks[90].gateCount 0
+DEĞER .body.data.checks[90].name 'Devir Kapanışı ve Eski Bakiye Aktarımı (fiş = eski hareketler)' → "İşlem Başlığı Olmayan Para Satırı (v20'den sonra)"
+UZUNLUK .body.data.failures 5 → 2
+DEĞER .body.data.failures[0].code 'doubtful:records' → 'stock:opening'
+DEĞER .body.data.failures[0].count 2 → 903
+DEĞER .body.data.failures[0].name 'Şüpheli Alacak Kayıtları (kayıt = başlık = karşılık = değersiz satırı)' → 'Açılış Stoku ↔ Ana Defter (B 153 / A 519)'
+UZUNLUK .body.data.failures[0].sample 2 → 5
+DEĞER .body.data.failures[0].sample[0] 'dbt-3e9c5034-0401-4824-805b-b2699b4e2550 (Şüpheli Müşteri B T11): Şüpheli Alacağa Al başlığı yok, etkin değil ya da kayıtla uyuşmuyor' → 'stock-open:devir-2026-stok-stock-26ff6061-a748-499a-abec-0c19f9cb724e: defter 153 679934.81 / 519 679934.81 · hareket 679934.83'
+DEĞER .body.data.failures[0].sample[1] 'dbt-850fe438-48b3-4419-bec8-7783375ea976 (Şüpheli Müşteri B T11): Şüpheli Alacağa Al başlığı yok, etkin değil ya da kayıtla uyuşmuyor' → 'stock-open:devir-2026-stok-stock-26ff6061-a748-499a-abec-0c19f9cb724e~1: defter 153 679955.64 / 519 679955.64 · hareket 679955.62'
+GİTTİ .body.data.failures[1].breakdown [{"account": "120", "frozenMinor": 0, "liveMinor": -169070, "differenceMinor": -169070}, {"account": "128", "frozenMinor": 0, "liveMinor": 169070, "differenceMinor": 169070}]
+DEĞER .body.data.failures[1].code 'ledger:rule-diff' → 'opening:519'
+DEĞER .body.data.failures[1].count 2 → 1
+DEĞER .body.data.failures[1].difference 1690.7 → -7.97
+GİTTİ .body.data.failures[1].hint "Kilitli dönemin donmuş defteri güncel türetmeden farklı: neden defter kuralının program sürümüyle değişmesi ya da kilitli dönemin kaynak verisinin kapının görmediği bir yolla değişmesi olabilir. Kilitli dönemin raporları donmuş defterden okunur, değişmez. Kural farkı Kural Farkı Düzeltme Fişi ile ilk açık güne alınır."
+YENİ .body.data.failures[1].ledger -76991061.52
+DEĞER .body.data.failures[1].name 'Kural Değişikliği Farkı (Kilitli Dönem: 31.12.2026 ve Öncesi)' → 'Açılış Karşılığı (519 Eşleştirilecek Açılış Bakiyeleri = Kasa, cari, banka, stok, taksit ve evrak açılışları + fişler)'
+YENİ .body.data.failures[1].parts {"cash": -2070739468, "accounts": 11456462593, "plans": 0, "stock": -34729165814, "bank": -5968831060, "unassigned": 0, "cheques": 0, "devirCheques": 1259781592, "vat": -1172664021, "vouchers519": 23526050823, "vouchers500": 0}
+GİTTİ .body.data.failures[1].sample ["doubtful-take:dbt-3e9c5034-0401-4824-805b-b2699b4e2550 (15.09.2026) · donmuş defterde yok", "doubtful-take:dbt-850fe438-48b3-4419-bec8-7783375ea976 (03.10.2026) · donmuş defterde yok"]
+GİTTİ .body.data.failures[1].severity "warning"
+YENİ .body.data.failures[1].subledger -76991053.55

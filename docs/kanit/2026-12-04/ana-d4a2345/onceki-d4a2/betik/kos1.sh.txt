@@ -1,0 +1,10 @@
+#!/bin/bash
+# D4a2 yeniden koşu (§26) — ana oturum, ağaç /dev/shm/sa-d4a2 (601615818 = t252-f-sinama2 + t252-d4a2-uc), iki TZ.
+SP=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad; K=$SP/k252-d4a2/kanit
+cd /dev/shm/sa-d4a2 || exit 1
+T="test/devir-d4a2-goc.test.mjs test/devir-d4a2-defter.test.mjs test/devir-d4a2-eksik-yol.test.mjs test/devir-d4a2-ice-aktarma.test.mjs test/devir-d4a1-modul.test.mjs test/devir-d4a1-goc.test.mjs test/devir-d4b2-takas.test.mjs"
+for tz in UTC Europe/Istanbul; do
+  n=d4a2-yeni-$(echo $tz | tr '/' '-')
+  HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=$K TMPDIR=/dev/shm/d4a2r-tmp timeout -k 5 1500 flock -s $SP/olcum.lock node /home/user/ofis---y-netimi/tools/kanit.mjs kos $n -- env TZ=$tz node --disable-warning=ExperimentalWarning --test $T > $K/$n.konsol 2>&1
+  echo "$n çıkış $? $(grep -E '^# (tests|pass|fail|cancelled|skipped)' $K/$n.konsol | tr '\n' ' ')" >> $K/ADIMLAR.txt
+done

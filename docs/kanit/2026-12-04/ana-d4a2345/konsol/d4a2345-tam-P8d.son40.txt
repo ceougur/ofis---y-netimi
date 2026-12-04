@@ -1,0 +1,40 @@
+    ok 1 - yazdığını aynen okur (UTF-8 adlar, boş ve ikili dosyalar)
+      ---
+      duration_ms: 3.598464
+      type: 'test'
+      ...
+    # Subtest: sistem unzip aracıyla uyumludur
+    ok 2 - sistem unzip aracıyla uyumludur
+      ---
+      duration_ms: 8.303563
+      type: 'test'
+      ...
+    # Subtest: zip-slip girişlerini reddeder
+    ok 3 - zip-slip girişlerini reddeder
+      ---
+      duration_ms: 0.769754
+      type: 'test'
+      ...
+    # Subtest: bozulmuş içeriği CRC ile yakalar
+    ok 4 - bozulmuş içeriği CRC ile yakalar
+      ---
+      duration_ms: 0.967527
+      type: 'test'
+      ...
+    1..4
+ok 409 - ZIP yazma/okuma
+  ---
+  duration_ms: 14.862541
+  type: 'suite'
+  ...
+1..409
+# tests 1616
+# suites 397
+# pass 1616
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 890478.525188
+
+[kanit] d4a2345-tam-P8d: GEÇTİ · çıkış 0 · 1616/1616 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit f4cc65f +1 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4

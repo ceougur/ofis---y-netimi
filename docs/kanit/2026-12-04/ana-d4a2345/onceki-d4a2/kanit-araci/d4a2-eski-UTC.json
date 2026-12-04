@@ -1,0 +1,138 @@
+{
+  "ad": "d4a2-eski-UTC",
+  "komut": "env TZ=UTC node --disable-warning=ExperimentalWarning --test test/devir-d4a2-goc.test.mjs test/devir-d4a2-defter.test.mjs test/devir-d4a2-eksik-yol.test.mjs test/devir-d4a2-ice-aktarma.test.mjs",
+  "commit": "2bf6bdbd6d8921a5b803d120160ffce97f89f31d",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 5,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T06:30:29.783Z",
+  "sure_sn": 7.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 27,
+    "gecen": 6,
+    "basarisiz": 21,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 21 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4a tur 2 — defter rotası: ortak senaryo kuru koşu › yeni-k-oncesi-madde YEŞİL: yeni yıl dosyasında ≤K tarihli defter maddesi yok (devir evrakı K+1 açılışı)",
+      "konum": "test/devir-d4a2-defter.test.mjs:29:3",
+      "hata": "{\"madde\":7,\"ornek\":[{\"id\":\"account:free-in:cheque-ae82c2a5-be14-4f7b-a417-8f4d3f9d5d99\",\"tarih\":\"2026-10-01\"},{\"id\":\"account:free-in:cheque-ab17024a-8860-4088-8a4d-588023ce9774\",\"tarih\":\"2026-10-01\"},{\"id\":\"account:free-in:cheque-7205bffb-52f1-4285-8b28-9e974a7b4e34\",\"tarih\":\"2026-10-01\"},{\"id\":\"account:free-out:cheque-59e6365b-7ebe-4b6c-a50b-a191f26f061d\",\"tarih\":\"2026-10-01\"},{\"id\":\"account:free-in:cheque-013de7f2-bd20-41f1-be3b-68cadeb0a153\",\"tarih\":\"2026-10-01\"}]} · false !== true (beklenen true, gelen false)"
+    },
+    {
+      "ad": "D4a tur 2 — defter rotası: ortak senaryo kuru koşu › devirli-devirsiz-bekleyen YEŞİL: hesap bazında devirli = devirsiz (101 / 120 / 519 / 600.90 / 602.90 / 649.90 / 770.90 dahil)",
+      "konum": "test/devir-d4a2-defter.test.mjs:35:3",
+      "hata": "{\"farklar\":[{\"anahtar\":\"101|101.01|\",\"hesap\":\"101\",\"beklenenMinor\":100000,\"bulunanMinor\":600000,\"farkMinor\":500000},{\"anahtar\":\"120||account-0b5b55f8-8624-4811-9b12-dd3c84d87cc9\",\"hesap\":\"120\",\"beklenenMinor\":-347800,\"bulunanMinor\":-267800,\"farkMinor\":80000},{\"anahtar\":\"519||\",\"hesap\":\"519\",\"beklenenMinor\":-5000000,\"bulunanMinor\":-3850000,\"farkMinor\":1150000},{\"anahtar\":\"600|600.90|\",\"hesap\":\"600\",\"beklenenMinor\":0,\"bulunanMinor\":-120000,\"farkMinor\":-120000},{\"anahtar\":\"602|602.90|\",\"hesap\":\"602\",\"beklenenMinor\":-33300,\"bulunanMinor\":-943300,\"farkMinor\":-910000},{\"anahtar\":\"649|649.90|\",\"hesap\":\"649\",\"beklenenMinor\":0,\"bulunanMinor\":-750000,\"farkMinor\":-750000},{\"anahtar\":\"770|770.90|\",\"hesap\":\"770\",\"beklenenMinor\":7500,\"bulunanMinor\":57500,\"farkMinor\":50000}],\"adet\":7} · false !== true (beklenen true, gelen false)"
+    },
+    {
+      "ad": "D4a tur 2 — defter rotası: ortak senaryo kuru koşu › BİLİNEN (D4a TUR 3'E): mutabakat-yeni-yil'in kalan kırmızıları yalnız sınır dışı yüklemelerde, sayılarıyla",
+      "konum": "test/devir-d4a2-defter.test.mjs:41:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "D4a tur 2 — gerçek devir (takas): devir kartı ve Dönem Kilidi korunur › Dönem Kilidi K altına alınamaz / kaldırılamaz (409 devir-base-lock)",
+      "konum": "test/devir-d4a2-defter.test.mjs:86:3",
+      "hata": "{\"lockedUntil\":\"\",\"frozenThrough\":\"\",\"freeze\":{\"running\":false,\"phase\":\"\",\"done\":0,\"total\":0,\"run\":0,\"error\":\"\",\"coverage\":\"\",\"cleanup\":{\"running\":false,\"removed\":0},\"pending\":null,\"active\":false}} · 200 !== 409 (beklenen 409, gelen 200)"
+    },
+    {
+      "ad": "D4a tur 2 — KDV açılışı (G-3): Ocak mahsubu ve KDV Özeti devirli = devirsiz › kuru koşu: devirli-devirsiz-bekleyen YEŞİL (190 / 191 / 391 / 360 dahil)",
+      "konum": "test/devir-d4a2-defter.test.mjs:140:3",
+      "hata": "{\"farklar\":[{\"anahtar\":\"190||\",\"hesap\":\"190\",\"beklenenMinor\":40000,\"bulunanMinor\":0,\"farkMinor\":-40000},{\"anahtar\":\"360||\",\"hesap\":\"360\",\"beklenenMinor\":-12000,\"bulunanMinor\":0,\"farkMinor\":12000},{\"anahtar\":\"519||\",\"hesap\":\"519\",\"beklenenMinor\":0,\"bulunanMinor\":-152000,\"farkMinor\":-152000},{\"anahtar\":\"602|602.90|\",\"hesap\":\"602\",\"beklenenMinor\":0,\"bulunanMinor\":-360000,\"farkMinor\":-360000},{\"anahtar\":\"770|770.90|\",\"hesap\":\"770\",\"beklenenMinor\":0,\"bulunanMinor\":540000,\"farkMinor\":540000}],\"adet\":5} · false !== true (beklenen true, gelen false)"
+    },
+    {
+      "ad": "D4a tur 2 — KDV açılışı (G-3): Ocak mahsubu ve KDV Özeti devirli = devirsiz › kuru koşu: yeni yılın Mutabakat'ında 190 / 360 YEŞİL (KDV açılışı beklenen tutarlarda); kalan tek kırmızı opening:519 (BİLİNEN — lib/ledger-opening.mjs, D4a TUR 3'E)",
+      "konum": "test/devir-d4a2-defter.test.mjs:145:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [] (beklenen , gelen )"
+    },
+    {
+      "ad": "D4a tur 2 — KDV açılışı (G-3): Ocak mahsubu ve KDV Özeti devirli = devirsiz › yeni yıl dosyası (veri tabanı): KDV açılışı vat_openings'te, devir_run dolu; devreden 190 = 400,00 TL",
+      "konum": "test/devir-d4a2-defter.test.mjs:151:3",
+      "hata": "no such table: vat_openings"
+    },
+    {
+      "ad": "D4a tur 2 — KDV açılışı (G-3): Ocak mahsubu ve KDV Özeti devirli = devirsiz › G-4 (veri tabanı): Ocak iadesinin ≤K asıl faturası (K'de kapalı) archive_refs'te — yıl, belge no, tarih, eski hedef",
+      "konum": "test/devir-d4a2-defter.test.mjs:160:3",
+      "hata": "no such table: archive_refs"
+    },
+    {
+      "ad": "D4a tur 2 — KDV açılışı (G-3): Ocak mahsubu ve KDV Özeti devirli = devirsiz › Ocak mahsup ön izlemesi ve KDV Özeti'nin devreden satırları devirli = devirsiz",
+      "konum": "test/devir-d4a2-defter.test.mjs:166:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "D4a tur 2 — eksik yollar: devir satırı ve devir tabanı her yoldan korunur › Kilidi Aç / Kilidi Kaldır: kilit K'nin altına alınamaz, kaldırılamaz (409 devir-base-lock); K ve sonrası serbest; ekran nedeni görür",
+      "konum": "test/devir-d4a2-eksik-yol.test.mjs:62:3",
+      "hata": "kilidi kaldır: 200 {\"ok\":true,\"data\":{\"lockedUntil\":\"\",\"frozenThrough\":\"\",\"freeze\":{\"running\":false,\"phase\":\"\",\"done\":0,\"total\":0,\"run\":0,\"error\":\"\",\"coverage\":\"\",\"cleanup\":{\"running\":false,\"removed\":0},\"pending\":null,\"active\":false}}} · 200 !== 409 (beklenen 409, gelen 200)"
+    },
+    {
+      "ad": "D4a tur 2 — eksik yollar: devir satırı ve devir tabanı her yoldan korunur › Açılış Eşleştirme: fiş tarihi K ve öncesi olamaz (409 devir-closed)",
+      "konum": "test/devir-d4a2-eksik-yol.test.mjs:81:3",
+      "hata": "açılış eşleştirme K: 400 {\"ok\":false,\"error\":\"Eşleştirilecek hedef hesap satırı girin.\",\"code\":\"opening-match-line\"} · 400 !== 409 (beklenen 409, gelen 400)"
+    },
+    {
+      "ad": "D4a tur 2 — eksik yollar: devir satırı ve devir tabanı her yoldan korunur › cari türü (S-D4A1-1 = A): devirli carinin türü değişmez (409 devir-account-type); ileti DEVİR NEDEN DURDU düzeninde",
+      "konum": "test/devir-d4a2-eksik-yol.test.mjs:87:3",
+      "hata": "tür değişimi: 200 {\"ok\":true,\"data\":{\"id\":\"account-36baa921-76da-47e5-9c87-b2f5c07ecb8f\",\"refNo\":\"1\",\"type\":\"supplier\",\"name\":\"Devirli Müşteri\",\"phone\":\"\",\"email\":\"\",\"address\":\"\",\"registeredOn\":\"2027-01-05\",\"groupId\":null,\"subgroupId\":null,\"note\":\"\",\"caseKey\":\"\",\"caseSource\":\"\",\"caseTitle\":\"\",\"status\":\"active\",\"taxNo\":\"\",\"taxOffice\":\"\",\"mersisNo\":\"\",\"tradeRegistry\":\"\",\"partyKind\":\"\",\"firstName\":\"\",\"familyName\":\"\",\" · 200 !== 409 (beklenen 409, gelen 200)"
+    },
+    {
+      "ad": "D4a tur 2 — eksik yollar: devir satırı ve devir tabanı her yoldan korunur › Cari Düzenle 'Açılış Bakiyesi Vade': devir açılış satırının vadesi değişmez (409 devir-row)",
+      "konum": "test/devir-d4a2-eksik-yol.test.mjs:97:3",
+      "hata": "açılış vadesi: 200 {\"ok\":true,\"data\":{\"id\":\"account-36baa921-76da-47e5-9c87-b2f5c07ecb8f\",\"refNo\":\"1\",\"type\":\"customer\",\"name\":\"Devirli Müşteri\",\"phone\":\"\",\"email\":\"\",\"address\":\"\",\"registeredOn\":\"2027-01-05\",\"groupId\":null,\"subgroupId\":null,\"note\":\"\",\"caseKey\":\"\",\"caseSource\":\"\",\"caseTitle\":\"\",\"status\":\"active\",\"taxNo\":\"\",\"taxOffice\":\"\",\"mersisNo\":\"\",\"tradeRegistry\":\"\",\"partyKind\":\"\",\"firstName\":\"\",\"familyName\":\"\",\" · 200 !== 409 (beklenen 409, gelen 200)"
+    },
+    {
+      "ad": "D4a tur 2 — eksik yollar: devir satırı ve devir tabanı her yoldan korunur › Kasa Açılışı formu: devrin kasa açılış satırı değişmez (409 devir-row)",
+      "konum": "test/devir-d4a2-eksik-yol.test.mjs:103:3",
+      "hata": "kasa açılışı: 200 {\"ok\":true,\"data\":{\"id\":\"cash-786e2332-4364-4943-a652-8c7c0b5d893d\",\"created\":false,\"opening\":{\"kind\":\"in\",\"amount\":600,\"date\":\"2027-01-01\",\"description\":\"Açılış Bakiyesi\",\"method\":\"cash\",\"id\":\"cash-786e2332-4364-4943-a652-8c7c0b5d893d\"}}} · 200 !== 409 (beklenen 409, gelen 200)"
+    },
+    {
+      "ad": "D4a tur 2 — eksik yollar: devir satırı ve devir tabanı her yoldan korunur › Excel / Sheets çek yüklemesi: ≤K satır nedeniyle atlanır, K+1 satır yazılır",
+      "konum": "test/devir-d4a2-eksik-yol.test.mjs:108:3",
+      "hata": "Expected values to be strictly equal: · 2 !== 1 (beklenen 1, gelen 2)"
+    },
+    {
+      "ad": "D4a tur 2 — eksik yollar: devir satırı ve devir tabanı her yoldan korunur › Excel / Sheets taksit yüklemesi: Kayıt Tarihi ≤K satır nedeniyle atlanır",
+      "konum": "test/devir-d4a2-eksik-yol.test.mjs:118:3",
+      "hata": "{\"created\":1,\"skipped\":[],\"groups\":0,\"linked\":0,\"records\":0,\"opening\":0,\"shape\":\"summary\",\"importId\":\"import-e3c81004-2579-4bbe-ae08-6d365bedc7ad\"} · 0 !== 1 (beklenen 1, gelen 0)"
+    },
+    {
+      "ad": "D4a tur 2 — göç 58 / 59 (yeni dosya) › son göç 59; 58 / 59 adları ve sırası",
+      "konum": "test/devir-d4a2-goc.test.mjs:31:3",
+      "hata": "Expected values to be strictly equal: · 57 !== 59 (beklenen 59, gelen 57)"
+    },
+    {
+      "ad": "D4a tur 2 — göç 58 / 59 (yeni dosya) › G-3 vat_openings ve G-4 archive_refs: sütunlar, dizinler; boş",
+      "konum": "test/devir-d4a2-goc.test.mjs:39:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [] (beklenen , gelen )"
+    },
+    {
+      "ad": "D4a tur 2 — göç 58 / 59 (yeni dosya) › devir sınıflaması: plan B / D, uygulayıcı budanır / aynen; şemanın HER tablosu iki listede (sınıfsız / kuralsız yok)",
+      "konum": "test/devir-d4a2-goc.test.mjs:49:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + undefined"
+    },
+    {
+      "ad": "D4a tur 2 — v2.5.0'ın GERÇEK verisinde zincirleme göç (54 → 59) › şema 59; göç öncesi yedek alındı; iki yeni tablo boş; çek olayları aynen",
+      "konum": "test/devir-d4a2-goc.test.mjs:86:3",
+      "hata": "Expected values to be strictly equal: · 57 !== 59 (beklenen 59, gelen 57)"
+    },
+    {
+      "ad": "D4a tur 2 — içe aktarma kaydının devir günü yerel gün (01.01 00:30 İstanbul) › sınıflama ifadesi tek yerde: plan okuyucu ve uygulayıcı PLAN_IMPORT_DAY",
+      "konum": "test/devir-d4a2-ice-aktarma.test.mjs:32:3",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + 'substr(created_at, 1, 10)' (beklenen date(created_at, 'localtime'), gelen substr(created_at, 1, 10))"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-d4a2/kanit/2026-12-03/d4a2-eski-UTC.log",
+  "klasor": "/dev/shm/sa-d4a2-eski",
+  "ham_cikti_sha256": "dcbb304be946081c0063e15f04b6f5df423b8ed3e0b6498bb1d927426ba31e7f",
+  "ham_cikti_bayt": 32036
+}

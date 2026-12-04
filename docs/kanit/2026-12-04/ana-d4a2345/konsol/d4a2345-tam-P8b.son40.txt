@@ -1,0 +1,40 @@
+    ok 11 - G1: Mevcut Borç kartının kapsadığı faturadan paralı iade kartı küçültmez
+      ---
+      duration_ms: 86.698442
+      type: 'test'
+      ...
+    # Subtest: G2: kartın DIŞINDAKİ yeni faturadan iade — kart değişmez; yaşlandırma = bakiye (aynı borç iki kez sayılmaz)
+    ok 12 - G2: kartın DIŞINDAKİ yeni faturadan iade — kart değişmez; yaşlandırma = bakiye (aynı borç iki kez sayılmaz)
+      ---
+      duration_ms: 176.73318
+      type: 'test'
+      ...
+    # Subtest: G3: faturanın açığını aşan iade (avans) başka faturayı kapsayan kartı da küçültür — 2.0.23'teki gibi
+    ok 13 - G3: faturanın açığını aşan iade (avans) başka faturayı kapsayan kartı da küçültür — 2.0.23'teki gibi
+      ---
+      duration_ms: 162.568593
+      type: 'test'
+      ...
+    # Subtest: G4: karta sayılan çek karşılıksız / silinir / tutarı düzeltilir → kart = fatura açığı
+    ok 14 - G4: karta sayılan çek karşılıksız / silinir / tutarı düzeltilir → kart = fatura açığı
+      ---
+      duration_ms: 138.157721
+      type: 'test'
+      ...
+    1..14
+ok 392 - 2.0.24 iade → doğru taksit kartı
+  ---
+  duration_ms: 2167.457382
+  type: 'suite'
+  ...
+1..392
+# tests 1569
+# suites 377
+# pass 1569
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1325548.286014
+
+[kanit] d4a2345-tam-P8b: GEÇTİ · çıkış 0 · 1569/1569 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit f4cc65f +1 izlenmeyen · linux 6.18.44-fc-v1157 x64 · Node v22.23.4

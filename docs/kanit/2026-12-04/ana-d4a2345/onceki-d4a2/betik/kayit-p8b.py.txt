@@ -1,0 +1,25 @@
+import os, sys
+T = os.environ['T']
+p = 'docs/2.5.2-IS-LISTESI.md'
+L = open(p, encoding='utf-8').read().split('\n')
+i = [k for k, l in enumerate(L) if '— BM-D4A2-AK-2 (' in l and l.startswith('- BAŞ MİMAR KARARI')]
+if len(i) != 1:
+    print('satır bulunamadı', len(i)); sys.exit(1)
+ek = (" — EK " + T + " UTC (P8b parçası, UTC: 1.597 / 1.600 — 3 KIRMIZI daha, nedenleri okundu): "
+      "(c) ÖNEMLİ (para / defter doğruluğu): Dönem Kilidi'nin donmuş defteri İŞ PARÇACIĞI kipinde (büyük veri yolu) canlı türetmeyle AYNI DEĞİL — "
+      "2.4.9 verisinde (devirsiz) donmuş satırlarda açılışların karşı hesabı 500, canlıda 519; donmuşta fazladan bir Kasa satırı (100 / 649) — "
+      "kilitli dönemde yazılan donmuş defter yanlış hesaba düşer; (f) ucunda aynı test yeşildi → D4a2 gerilemesi (kök neden düzeltme turunda bulunur); "
+      "(d) Ana Defter türetmesinin üç yeni kaynak sorgusu (devirli cari satırları, taksit kartları, taksit satırları) belleğe toptan okuma yolundan geçiyor "
+      "(Ç3 kuralı: satır satır okuma) — (a) ile aynı sorgular; "
+      "(e) devir damgası taraması: yeni KDV devir açılışı tablosu devirde budanan / kalan tablolar arasında ama damgada sayılmıyor ve gerekçesi yok. "
+      "Toplam 8 kırmızı, hepsi düzeltme turuna (kabul: her biri D4a2 ucunda kırmızı, düzeltmede yeşil; (c) için ayrıca 2.4.9 + 2.5.1 verisinde "
+      "iş parçacığı ↔ canlı birebir, iki TZ). Kalan P8c / P8d / sürücü p4 yük düşünce.")
+L[i[0]] = L[i[0]].rstrip() + ek
+open(p, 'w', encoding='utf-8').write('\n'.join(L))
+k = 'docs/2.5.2-IS-LISTESI-KAYIT.md'
+ks = open(k, encoding='utf-8').read().rstrip('\n')
+ks += ("\n- 03.12.2026 " + T + " UTC — D4a2 TAM TEST P8b: 1.597 / 1.600, 3 kırmızı (devir-d3-damga-kaynak: vat_openings damgada yok; "
+       "donmus-defter-bellek-250 B3: üç devir_run sorgusu store.all'a düşüyor; B4: iş parçacığı kipinde donmuş ≠ canlı — açılış karşı hesabı "
+       "500 / 519 + fazladan Kasa satırı) → D BM-D4A2-AK-2 EK. P8c / P8d / S4 yük 6'da ertelendi.\n")
+open(k, 'w', encoding='utf-8').write(ks)
+print('tamam', T)
