@@ -469,6 +469,15 @@ function computeChequeSubTrial(store, { from = "", to = "" } = {}) {
   // 2.2.0 İz 4.2 (plan §3.11a; lib/cheque-gl.mjs): alt hesap evrak türüne göre — çek 101.01 / 101.02, senet 121.01 / 121.02 (Ana Defter'in kuralı).
   const bank = (flag, instrument) => `CASE WHEN ${flag} THEN ${documentGlSql(instrument, "bank")} ELSE ${documentGlSql(instrument, "portfolio")} END`;
   const planInstrument = "(SELECT x.instrument FROM cheques x WHERE x.id = e.cheque_id)";
+  // 2.5.2 D4a TUR 11 (DK B6 — BM-DKD4A2345): devirle gelen evrak Ana Defter'in kuralıyla (routes/ledger.mjs — D4a TUR 2 ≤K bastırma): açılışı TEK 'devir' olayından (K+1; portföyde ya da
+  // bankada tahsilde olan ALINAN evrak B 101.01 / 121.01), ≤K carisiz giriş / karşılıksız maddesi ÜRETİLMEZ (devirden sonra karşılıksız dönen carisiz evrakınki AYNEN), bankaya verme
+  // kaydı devrin gününe taşınır, devirden önce kapanmış kayıt maddesiz. Önceden devirli dosyada evrak ≤K günüyle "cariye işlenmemiş" sayılıyordu (2026: 101.01 ↔ 101 farkı; 2027: Devir
+  // sütunu). Devir olayı yoksa (devirsiz dosya, göç öncesi şema) bütün satırlar AYNEN.
+  const devirOn = Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'cheque_events'")) && store.all("PRAGMA table_info(cheque_events)").some(column => column.name === "devir_run");
+  const devirCte = devirOn
+    ? `devir AS (SELECT ev.cheque_id AS id, ev.date, ev.amount, ev.to_status AS toStatus FROM cheque_events ev
+        WHERE ev.devir_run <> '' AND ev.kind = 'devir' AND ev.rowid = (SELECT MAX(x.rowid) FROM cheque_events x WHERE x.cheque_id = ev.cheque_id AND x.devir_run <> '' AND x.kind = 'devir'))`
+    : "devir AS (SELECT '' AS id, '' AS date, 0 AS amount, '' AS toStatus WHERE 0)";
   const lines = [
     `SELECT ${bank(`e.kind = 'debt' AND c.direction = 'in' AND e.account_id = c.account_id AND ${returned("c.id")}`, "c.instrument")} AS sub, e.date AS date,
             CASE WHEN e.kind = 'debt' THEN 0 ELSE ${cents("e.amount")} END AS dr, CASE WHEN e.kind = 'debt' THEN ${cents("e.amount")} ELSE 0 END AS cr
@@ -478,12 +487,15 @@ function computeChequeSubTrial(store, { from = "", to = "" } = {}) {
      FROM plan_entries e JOIN plans p ON p.id = e.plan_id AND p.deleted_at IS NULL WHERE e.cheque_id <> '' AND (e.kind = 'out' OR e.opening = 0)`,
     `SELECT ${bank(collections ? "ev.event_id <> '' AND EXISTS (SELECT 1 FROM cheque_collections k WHERE k.cheque_id = ev.cheque_id AND k.status = 'collected' AND k.close_event_id = ev.event_id)" : "0", "c.instrument")}, ev.date, 0, ${cents("ev.amount")}
      FROM cheque_events ev JOIN cheques c ON c.id = ev.cheque_id AND c.deleted_at IS NULL WHERE ev.kind = 'collect'`,
-    `SELECT ${documentGlSql("f.instrument", "portfolio")}, f.issue_date, ${cents("f.amount")}, 0 FROM free f
+    `SELECT ${documentGlSql("f.instrument", "portfolio")}, f.issue_date, ${cents("f.amount")}, 0 FROM free f WHERE f.devir_date IS NULL
      UNION ALL
      SELECT ${bank(returned("f.id"), "f.instrument")}, f.bounced, 0, ${cents("f.amount")} FROM free f
-     WHERE f.status = 'bounced' AND f.bounced IS NOT NULL AND f.bounced <> ''
+     WHERE f.status = 'bounced' AND f.bounced IS NOT NULL AND f.bounced <> '' AND (f.devir_date IS NULL OR f.bounced >= f.devir_date)
        AND NOT EXISTS (SELECT 1 FROM account_entries e JOIN accounts a ON a.id = e.account_id AND a.deleted_at IS NULL
                        WHERE e.source = 'cheque' AND e.source_id = f.id AND e.account_id = f.account_id AND e.kind = 'debt')`,
+    // Devir açılışı (alınan evrak portföyde ya da bankada tahsilde): B 101.01 / 121.01 devrin gününde (Ana Defter: `devir-cheque:<evrak>`).
+    `SELECT ${documentGlSql("c.instrument", "portfolio")}, d.date, ${cents("d.amount")}, 0 FROM devir d JOIN cheques c ON c.id = d.id AND c.deleted_at IS NULL
+     WHERE c.direction = 'in' AND d.toStatus IN ('portfolio', 'bank')`,
   ];
   if (collections) {
     const amount = `COALESCE(NULLIF((SELECT d.try_minor FROM fin_events d WHERE d.id = k.event_id), 0), ${cents("c.amount")})`;
@@ -492,23 +504,31 @@ function computeChequeSubTrial(store, { from = "", to = "" } = {}) {
     const atBank = documentGlSql("c.instrument", "bank");
     const portfolio = documentGlSql("c.instrument", "portfolio");
     lines.push(
-      `SELECT ${atBank}, k.given_date, ${amount}, 0 FROM cheque_collections k JOIN cheques c ON c.id = k.cheque_id AND c.deleted_at IS NULL
-       UNION ALL SELECT ${portfolio}, k.given_date, 0, ${amount} FROM cheque_collections k JOIN cheques c ON c.id = k.cheque_id AND c.deleted_at IS NULL
-       UNION ALL SELECT ${portfolio}, k.closed_date, ${amount}, 0 FROM cheque_collections k JOIN cheques c ON c.id = k.cheque_id AND c.deleted_at IS NULL WHERE ${closes}
-       UNION ALL SELECT ${atBank}, k.closed_date, 0, ${amount} FROM cheque_collections k JOIN cheques c ON c.id = k.cheque_id AND c.deleted_at IS NULL WHERE ${closes}`,
+      `SELECT ${atBank}, k.given_date, ${amount}, 0 FROM coll k JOIN cheques c ON c.id = k.cheque_id AND c.deleted_at IS NULL
+       UNION ALL SELECT ${portfolio}, k.given_date, 0, ${amount} FROM coll k JOIN cheques c ON c.id = k.cheque_id AND c.deleted_at IS NULL
+       UNION ALL SELECT ${portfolio}, k.closed_date, ${amount}, 0 FROM coll k JOIN cheques c ON c.id = k.cheque_id AND c.deleted_at IS NULL WHERE ${closes}
+       UNION ALL SELECT ${atBank}, k.closed_date, 0, ${amount} FROM coll k JOIN cheques c ON c.id = k.cheque_id AND c.deleted_at IS NULL WHERE ${closes}`,
     );
   }
-  // Cariye işlenmemiş alınan evrak (routes/ledger.mjs "free" sorgusunun alınan yönü): kartı ve kendi carisine alacak satırı yok.
+  // Cariye işlenmemiş alınan evrak (routes/ledger.mjs "free" sorgusunun alınan yönü): kartı ve kendi carisine alacak satırı yok. devir_date: devirle gelen evrakın devir günü (yoksa NULL).
   const free = `free AS (
     SELECT c.id, c.instrument, c.amount, c.issue_date, c.status, c.account_id,
-           (SELECT ev.date FROM cheque_events ev WHERE ev.cheque_id = c.id AND ev.kind = 'bounce' ORDER BY ev.created_at DESC LIMIT 1) AS bounced
+           (SELECT ev.date FROM cheque_events ev WHERE ev.cheque_id = c.id AND ev.kind = 'bounce' ORDER BY ev.created_at DESC LIMIT 1) AS bounced,
+           (SELECT dv.date FROM devir dv WHERE dv.id = c.id) AS devir_date
     FROM cheques c
     WHERE c.deleted_at IS NULL AND c.direction = 'in'
       AND NOT EXISTS (SELECT 1 FROM plan_entries pe JOIN plans p ON p.id = pe.plan_id AND p.deleted_at IS NULL WHERE pe.cheque_id = c.id)
       AND NOT EXISTS (SELECT 1 FROM account_entries e JOIN accounts a ON a.id = e.account_id AND a.deleted_at IS NULL
                       WHERE e.source = 'cheque' AND e.source_id = c.id AND e.account_id = c.account_id AND e.kind = 'credit'))`;
+  // Bankaya verme kayıtları; devirle gelen evrakta verme günü devrin gününe taşınır, devirden önce kapanmış kayıt maddesiz (Ana Defter'in kuralı).
+  const coll = collections
+    ? ` coll AS (SELECT k.id, k.cheque_id, k.event_id, k.status, k.close_event_id, k.closed_date,
+          CASE WHEN dv.date IS NOT NULL AND k.given_date < dv.date THEN dv.date ELSE k.given_date END AS given_date
+        FROM cheque_collections k LEFT JOIN devir dv ON dv.id = k.cheque_id
+        WHERE NOT (dv.date IS NOT NULL AND k.status <> 'pending' AND k.closed_date <> '' AND k.closed_date < dv.date)),`
+    : "";
   const rows = store.all(
-    `WITH ${free}, lines(sub, date, dr, cr) AS (${lines.join("\nUNION ALL\n")})
+    `WITH ${devirCte}, ${free},${coll} lines(sub, date, dr, cr) AS (${lines.join("\nUNION ALL\n")})
      SELECT sub,
             SUM(CASE WHEN ?1 <> '' AND date < ?1 THEN dr - cr ELSE 0 END) AS opening,
             SUM(CASE WHEN NOT (?1 <> '' AND date < ?1) AND (?2 = '' OR date <= ?2) THEN dr ELSE 0 END) AS debit,
