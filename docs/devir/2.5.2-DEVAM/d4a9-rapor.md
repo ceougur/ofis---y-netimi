@@ -173,3 +173,81 @@ YOK. (Para / defter kuralı değişmedi: KG-17 = A, S-SUR7-2 = A, S-D4A2345-1 = 
 - Kılavuz metni önerisi (kılavuza dokunulmadı): "Yıl Sonu Devri durursa: KDV mahsubu yapılmamış ay varsa Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile en eski aydan başlayarak mahsup edin;
   ay listesi uzunsa tamamı Devir Raporu'nun 'Ayrıntı' satırındadır."
 - GÖÇ: YOK (64 kullanılmadı; KG-17 türetme kuralı — saklı veri değişmedi).
+
+## 8. 100 BİN — SINIF TABLOSU, KABUL SAYILARI ve HIZ (İş 9; veri `scratchpad/ana-kabul/temiz-100k`, her koşuda taze kopya /dev/shm; ham `docs/kanit/2026-12-04/d4a9-hiz/`)
+Ölçüm düzeni: `flock -x -w 3600/5400 olcum.lock` (UTC bekleme 06:18:47 → 06:28:41 = 9 dk 54 sn; İstanbul 06:25:52 → 06:44:06 = 18 dk 14 sn — UTC'nin arkasında sırada; ek ölçüm 07:02:00 →
+07:23:03 = 21 dk 3 sn); kilitten sonra 90 sn sönme; her koşudan hemen önce `/proc/loadavg` — dört ana ölçüm ve iki ek ölçümün hepsinde 1 dk yük ≤ 2 → GEÇERLİ (0,23 / 1,14 / 0,26 / 1,17;
+ek 0,25 / 1,18). Sıra: UTC eski önce, İstanbul yeni önce, ek ölçüm UTC yeni önce. Akış: taslak sil → devirsiz okumalar → ön izleme (KDV durdurur) → 51 ay mahsup → ön izleme → kuru koşu →
+ön izleme → takaslı devir (kancasız) → yeni yıl Mutabakat → yeni yıl okumaları.
+
+### 8a. Kabul sayıları (iki TZ aynı)
+| ölçü | eski (taban) | bu tur | kabul |
+|---|---|---|---|
+| takaslı devir (kancasız) | done | done (UTC + İstanbul + ek) | ✔ |
+| yeni yıl Mutabakat | 92 / 92 | 92 / 92 | ✔ yeşil |
+| kuru koşu kırmızı değişmez | YOK | YOK | ✔ |
+| 120 (Hesap Planı Mizanı 2027) borç / alacak / bakiye | 424.511.977,21 / 258.973.956,34 / 165.538.020,87 | 165.538.020,87 / 0 / 165.538.020,87 | ✔ net (bakiye aynı) |
+| 128 | 1.690,70 / 0 | AYNI | ✔ |
+| 120 + 128 = borçlu müşteriler toplamı | 165.539.711,57 | 165.539.711,57 | ✔ = ana oturum ölçümü |
+| Cari Mizanı 2027 "Borçlular Toplamı" (closingDebtor) | 165.539.711,57 | 165.539.711,57 | ✔ |
+| borçlu müşteri sayısı (Cari Mizanı 2027, tür Müşteri, bakiye > 0) | — (UTC koşusunda ölçülmedi) | 1.060 (İstanbul, eski ve yeni) | ✔ = 1.060 |
+| 320 borç / alacak / bakiye | 196.961.686,72 / 473.296.441,62 / −276.334.754,90 | 0 / 276.334.754,90 / −276.334.754,90 | ✔ net |
+| 336 | 16.025.452,06 / 58.470.625,02 / −42.445.172,96 | 0 / 42.445.172,96 / −42.445.172,96 | ✔ net |
+| 519 | 1.040.733.970,81 / 1.079.049.441,97 / −38.315.471,16 | 568.774.566,39 / 607.090.037,55 / −38.315.471,16 | ✔ bakiye aynı |
+| 190 | 12.095.185,98 / 0 | AYNI | ✔ |
+| Yevmiye 01.01.2027 cari maddeleri (ilk 200 satırda) | 85 satır ("Cari (borç yaz)" / "Cari (alacak yaz)") | 25 satır ("Cari (devir açılışı)") | ✔ |
+| KDV durdurma cümlesi 'ne oldu' uzunluğu (49 ay) | 4.775 karakter | 348 karakter | ✔ |
+| KDV 'nereye' | Vergi › KDV Mahsup Fişi | Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur | ✔ |
+| devirli müşterinin türünü Tedarikçi yapma | 409 `devir-account-type` | 409 `devir-account-type` | ✔ (bu carinin ≤ K Kayıt Tarihli kartı yok — sıra farkını küçük senaryo sınar, §6) |
+NOT (100 bin, iki kodda AYNI): ilk ön izleme KDV mahsubu yapılmamış 49 ayla DURDURUYOR (Ekim 2022 – Ekim 2026); 2021-01 … 2022-09 ayları mahsup isteği 409 ile reddediliyor (kilitli /
+mahsupsuz önceki ay — 51 ay yazıldı). S-D4A8-2 = B + C sonraki turda bu durumu değiştirecek (önceki yıllar uyarı).
+
+### 8b. Hız (ms; eski → bu tur)
+| yol | UTC (eski önce) | İstanbul (yeni önce) | olay döngüsü en çok (UTC / İst; eski → yeni) |
+|---|---|---|---|
+| DEVİRSİZ Hesap Planı Mizanı 2026 | 2.596 → 2.619 | 3.181 → 2.669 | 2.594 → 2.619 / 3.179 → 2.668 |
+| DEVİRSİZ Yevmiye Aralık 2026 | 1.816 → 1.700 | 1.821 → 1.646 | 0 / 0 |
+| DEVİRSİZ Cari Mizanı 2026 | 1.488 → 1.334 | 1.501 → 1.423 | 1.485 → 1.331 / 0 → 0 |
+| DEVİRSİZ Cari Ekstre (en çok hareketli cari) | 206 → 156 | 193 → 201 | 200 → 155 / 192 → 200 |
+| DEVİRSİZ Mutabakat | 14.850 → 15.491 | 18.984 → 18.687 | — |
+| ön izleme 1 (KDV durdurur) | 14.511 → 15.152 | 16.669 → 16.063 | 132 → 149 / 133 → 130 |
+| ön izleme 2 | 14.638 → 15.863 | 15.843 → 15.905 | 163 → 146 / 136 → 167 |
+| kuru koşu | 45.665 → 47.538 | 50.684 → 47.228 | 325 → 312 / 380 → 337 |
+| ön izleme 3 | 15.829 → 15.343 | 16.516 → 16.936 | 168 → 194 / 189 → 278 |
+| takaslı devir | 45.459 → 46.318 | 46.858 → 50.205 | 316 → 301 / 347 → 357 |
+| yeni yıl Mutabakat | 2.383 → 2.949 | 2.632 → 2.803 | 0 / 0 |
+| yeni yıl Hesap Planı Mizanı (ilk istek) | 972 → 1.346 | 1.122 → 1.161 | 972 → 1.345 / 1.121 → 1.160 |
+| yeni yıl Yevmiye 01.01.2027 | 605 → 652 | 641 → 579 | 0 / 0 |
+| yeni yıl Cari Mizanı | 467 → 588 | 505 → 552 | 5 → 585 / 6 → 548 |
+| devirli carinin tür değiştirme | 3 → 4 | 3 → 3 | 0 |
+EK ÖLÇÜM (ilk UTC koşusunda yeni yıl Hesap Planı Mizanı +374 ms ve Cari Mizanı döngüsü 5 → 585 ms görüldü — ders 53; aynı veri, UTC, YENİ ÖNCE, her turda sunucu yeniden açılıp soğuk, 5 tur;
+`hiz9t-*`): Hesap Planı Mizanı soğuk medyan eski 1.146 ↔ yeni 1.183 ms (987–1.322 ↔ 1.020–1.259), sıcak 1.112 ↔ 1.046; Yevmiye 01.01 659 ↔ 628; Cari Mizanı soğuk 456 ↔ 495 (439–594 ↔
+471–550; kodu DEĞİŞMEDİ — özet iki kodda aynı `22f8eb9f39bdee9e`); olay döngüsü en çok soğuk turlarda 0–6 ms (iki kod). SONUÇ: ilk koşudaki fark sıra / gürültü — kötüleşme YOK; KG-17
+madde sayısını azaltıyor (Yevmiye 01.01 85 → 25 cari satırı), türetme bir Map toplamı (öğe başına sabit iş — ders 47).
+
+## 9. DEVİRSİZ EŞDEĞERLİK (100 bin; değişen her okuma eski ↔ yeni BAYT BAYT — yanıtın süre / zaman alanları ayıklanmış sha256 ilk 16)
+| okuma | UTC eski / yeni | İstanbul eski / yeni |
+|---|---|---|
+| Hesap Planı Mizanı 2026 | 90f4eef994bbba8e / 90f4eef994bbba8e | AYNI / AYNI |
+| Yevmiye Aralık 2026 | e0e14bd566730cc4 / e0e14bd566730cc4 | AYNI |
+| Cari Mizanı 2026 (1.484 satır) | 585ba9911cb78056 / 585ba9911cb78056 | AYNI |
+| Cari Ekstre (97 satır) | b7d4f5a906b556da / b7d4f5a906b556da | AYNI |
+| Mutabakat | 05b85993a5fdcb75 / 05b85993a5fdcb75 | AYNI |
+Dört koşunun (2 TZ × 2 kod) beşi de aynı özet → devirsiz dosyada KG-17 ve diğer değişiklikler hiçbir okumayı değiştirmiyor ✔. (Yevmiye Aralık 2026 isteği iki kodda da 0 satır döndü — bu
+veride Aralık maddesi görünmüyor; DOĞRULANMADI: neden boş. Devirsiz yevmiye türetmesinin asıl eşdeğerlik kanıtı bütün yılın maddelerinden türeyen Hesap Planı Mizanı 2026 + Mutabakat.) Devirli yeni yılda değişen: Hesap Planı Mizanı (08663b662215eb95 → 98b07878b94d9c7f) ve Yevmiye
+01.01 (85c67bd6796d1b38 → 954de10bb5cdf911) — KG-17'nin amacı; Cari Mizanı 2027 iki kodda aynı (BM-D4A9-1 kodlanmadı).
+
+## 14. MUTANT TABLOSU (İş 10; kopya /dev/shm/d4a9-mut/kod = bu turun kodu, her mutant iki TZ; ham `docs/kanit/2026-12-04/d4a9-mutasyon/`)
+"Yakalandı" = çıkış ≠ 0 ve başarısız > 0; iptal (cancelled) ders 2 gereği BAŞARISIZ sayılır, NEDENİ okundu.
+| mutant | kural | dosya | test | UTC | İstanbul | kırmızı nedeni (iletiden) |
+|---|---|---|---|---|---|---|
+| M1 gruplama yok | KG-17 net madde | general-ledger.mjs | devir-d4a9-kg17 | 2 / 5 başarısız | 2 / 5 | "yeni yıl Hesap Planı Mizanı: 120 / 320 / 336 cari başına net …", "devir gününün Yevmiye Defteri: cari başına TEK madde …" |
+| M2 net işareti yok (alacak da +) | KG-17 yön | general-ledger.mjs | devir-d4a9-kg17 | 5 iptal (0 başarısız) | 5 iptal | kurulum düştü: devrin KENDİ denetimi kuru koşuda "Devir Denetimi Tutmadı" — "120 … (cari): beklenen borç yönünde 400,00 TL, bulunan borç yönünde 1.600,00 TL; … beklenen alacak yönünde 200,00 TL, bulunan borç yönünde 800,00 TL (ve 7 fark daha)" |
+| M3 şüpheli 519'a çevrilmez | KG-17 şüpheli | general-ledger.mjs | devir-d4a9-kg17 | 5 iptal | 5 iptal | aynı denetim: "120 … beklenen borç 400,00, bulunan alacak 200,00; 519 … beklenen alacak 50.000,00, bulunan alacak 49.400,00; Mutabakat Testi'nde 120 (alt defter ↔ Ana Defter) beklenen 2.700,00, bulunan 2.100,00" |
+| M4 eski sıra (kilit önce) | BULGU-1 | routes/accounts.mjs | devir-d4a9-ileti | 1 / 4 | 1 / 4 | "devirli dosyada tür değiştirme: 'Devirli Carinin Türü Değiştirilemez' (kilit iletisi DEĞİL)" |
+| M5 kısaltma yok (sınır 1000) | KDV uzun liste | devir/preflight.mjs | devir-d4a9-kdv-ileti | 4 / 7 | 4 / 7 | "4 ay: ilk üç ay + 've 1 ay daha' …", "49 ay … kısa cümle …" |
+| M6 rapor ayrıntısı yok | Devir Raporu "Ayrıntı:" | devir/report.mjs | devir-d4a9-kdv-ileti | 1 / 7 | 1 / 7 | "Devir Raporu: uzun listede 'Ayrıntı' satırı tam listeyle …" |
+| M7 eski yer | KDV gidilecek yer | devir/iletiler.mjs | devir-d4a9-kdv-ileti | 5 / 7 | 5 / 7 | "gidilecek yer: Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur …", "1 ay" |
+| M8 Excel açılışı Kayıt Tarihi'nde (yarım A) | S-SUR7-2 bekçisi | lib/accounts.mjs | devir-d4a9-sur7 | 1 / 3 | 1 / 3 | "Tahsilat raporları YÜKLEME GÜNÜNDE (A — değişmez): … Aralık 4.000,00, Haziran yok" |
+Sonuç: 8 / 8 yakalandı, iki TZ. M2 / M3'ün dişi KG-17 testinin kendi denetimi DEĞİL, devrin değişmez denetimi (kurulum aşamasında) — test yeşil yola ancak devir tutarsa
+giriyor; yine de M2 / M3 bozulmuş KG-17'yle devir uygulanamıyor (program bozuk defteri yeni yıla yazmıyor). Sayı doğrulaması (M1) testin kendi denetiminden.
