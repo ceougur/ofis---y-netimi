@@ -1,0 +1,9 @@
+nakit-hiz-UTC-once.out
+  nakitAkisi: taban medyan 3522 ms (n 18, en az 3298) · bu tur medyan 3670 ms (n 18, en az 3150) · fark +4.2%
+  alacakYaslandirma: taban medyan 1714 ms (n 18, en az 1423) · bu tur medyan 1772 ms (n 18, en az 1565) · fark +3.4%
+nakit-hiz-UTC.out
+  nakitAkisi: taban medyan 3736 ms (n 12, en az 3544) · bu tur medyan 4014 ms (n 18, en az 3443) · fark +7.5%
+  alacakYaslandirma: taban medyan 1873 ms (n 12, en az 1634) · bu tur medyan 1902 ms (n 18, en az 1661) · fark +1.5%
+nakit-hiz-Istanbul.out
+  nakitAkisi: taban medyan 3836 ms (n 18, en az 3479) · bu tur medyan 3683 ms (n 18, en az 3290) · fark -4.0%
+  alacakYaslandirma: taban medyan 1754 ms (n 18, en az 1546) · bu tur medyan 1791 ms (n 18, en az 1601) · fark +2.1%

@@ -17,7 +17,7 @@ CO = "server/lib/bank/collections.mjs"
 RC = "client/assets/hof-report-center.js"
 MUT = [
   ("B4A", "B4: devrin toplam satırları yine kalanı önce/aynı sırada alır (summaryLast boş)", AG,
-   """const summaryLast = hasDevir ? "CASE WHEN devir_run <> '' AND due_date = '' THEN 1 ELSE 0 END, " : "";""",
+   """const summaryLast = hasDevirRows ? "CASE WHEN devir_run <> '' AND due_date = '' THEN 1 ELSE 0 END, " : "";""",
    """const summaryLast = "";""", [["node", "--test", "--test-concurrency=1", YAS, UZM]]),
   ("B4B", "B4: açık kalem vade yerine devir gününü (date) alır", AG,
    """const devir = hasDevir ? "CASE WHEN devir_run <> '' AND due_date <> '' THEN due_date ELSE date END" : "date";""",

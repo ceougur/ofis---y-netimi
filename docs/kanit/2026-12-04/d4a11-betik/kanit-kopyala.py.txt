@@ -49,7 +49,7 @@ for g in sys.argv[1:]:
         for f in glob.glob(K + "/d4a11-kahin-*"): out.append(cp(f, DST + "/d4a11-kahin"))
         for f in glob.glob(SP + "/kahin/*.out"): out.append(cp(f, DST + "/d4a11-kahin", os.path.basename(f) + ".txt"))
         for f in glob.glob(SP + "/kahin/*.txt"): out.append(cp(f, DST + "/d4a11-kahin"))
-        for f in ["kahin-yeni.out", "kahin-taban.out"]:
+        for f in ["kahin-yeni.out", "kahin-taban.out", "kahin-yeni-2.out", "kahin-taban-2.out"]:
             if os.path.exists(SP + "/" + f): out.append(cp(SP + "/" + f, DST + "/d4a11-kahin", f + ".txt"))
     elif g == "mut":
         for f in glob.glob(K + "/d4a11-mut-*"): out.append(cp(f, DST + "/d4a11-mutasyon"))

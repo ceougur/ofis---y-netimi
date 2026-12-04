@@ -1,0 +1,46 @@
+=== UTC · yük başta eski 1.26 1.79 3.95 / yeni 1.15 4.09 5.75 · sonda eski 1.27 1.42 2.99 / yeni 1.38 1.88 4.06
+| yol | taban ms (3 çağrı) · medyan · döngü en çok | bu tur ms · medyan · döngü en çok | özet aynı mı |
+| devirsiz-alacakYaslandirma | [10072, 1653, 1791] · 1791 · 1790 | [11030, 1804, 1613] · 1804 · 0 | AYNI |
+| devirsiz-nakitAkisi | [3876, 3852, 3821] · 3852 · 3737 | [4148, 3691, 4219] · 4148 · 4108 | AYNI |
+| devirsiz-altHesapMizani | [456, 256, 299] · 299 · 455 | [371, 214, 212] · 214 · 369 | AYNI |
+| devirsiz-hesapMizani | [3146, 2852, 2581] · 2852 · 0 | [2999, 2757, 2799] · 2799 · 0 | AYNI |
+| devirsiz-vadeTakip | [671, 533, 544] · 544 · 533 | [709, 591, 556] · 591 · 579 | AYNI |
+| devirli-alacakYaslandirma | [1126, 1070, 1129] · 1126 · 1122 | [1241, 1190, 1062] · 1190 · 1239 | FARKLI (27136fa3e5c21084 ↔ 734516bfb41ba62c) |
+| devirli-nakitAkisi | [2204, 2256, 2030] · 2204 · 2135 | [1999, 2386, 2035] · 2035 · 2246 | AYNI |
+| devirli-altHesapMizani | [40, 6, 6] · 6 · 39 | [51, 7, 7] · 7 · 50 | FARKLI (6cc5e695f5dc42c7 ↔ 9400b71ac4172e11) |
+| devirli-hesapMizani | [944, 927, 957] · 944 · 0 | [1144, 1081, 1185] · 1144 · 0 | AYNI |
+| devirli-vadeTakip | [469, 469, 468] · 469 · 457 | [498, 477, 481] · 481 · 466 | AYNI |
+| devirli-altHesapMizani2026 | [35, 4, 4] · 4 · 34 | [57, 6, 5] · 6 · 56 | FARKLI (b95847716df2bf98 ↔ 837ac0527d5475dd) |
+| devirli-hesapMizani2026 | [1063, 1245, 993] · 1063 · 0 | [987, 1003, 1059] · 1003 · 0 | AYNI |
+| onIzleme2Ms | 15823 | 15315 | |
+| dryMs | 46104 | 47587 | |
+| onIzleme3Ms | 15146 | 15676 | |
+| takasMs | 45867 | 45931 | |
+| yeniYilMutabakatMs | 2462 | 2849 | |
+durum: eski ön izleme done / dry done / takas done · yeni done / done / done
+yeni yıl Mutabakat: eski {'toplam': 92, 'yesil': 92, 'kirmizi': []} · yeni {'toplam': 92, 'yesil': 92, 'kirmizi': []}
+alt ↔ ana eşit mi: eski {'2026': False, '2027': False} · yeni {'2026': True, '2027': True}
+mahsup: eski 51/72 200 · yeni 51/72 200; taslak 424 / 424; hata 0 / 0
+=== Europe-Istanbul · yük başta eski 0.74 1.09 2.67 / yeni 1.26 1.23 2.09 · sonda eski 1.16 1.19 2.12 / yeni 1.64 1.32 1.78
+| yol | taban ms (3 çağrı) · medyan · döngü en çok | bu tur ms · medyan · döngü en çok | özet aynı mı |
+| devirsiz-alacakYaslandirma | [11199, 1920, 1743] · 1920 · 1907 | [11633, 1975, 1894] · 1975 · 1959 | AYNI |
+| devirsiz-nakitAkisi | [3908, 3745, 3501] · 3745 · 3609 | [4474, 3873, 4229] · 4229 · 4119 | AYNI |
+| devirsiz-altHesapMizani | [402, 229, 231] · 231 · 401 | [377, 216, 218] · 218 · 376 | AYNI |
+| devirsiz-hesapMizani | [2953, 2840, 2685] · 2840 · 0 | [3430, 3205, 2965] · 3205 · 0 | AYNI |
+| devirsiz-vadeTakip | [704, 587, 577] · 587 · 569 | [644, 636, 591] · 636 · 633 | AYNI |
+| devirli-alacakYaslandirma | [1349, 1273, 1278] · 1278 · 1347 | [1188, 1144, 1247] · 1188 · 1188 | FARKLI (27136fa3e5c21084 ↔ 734516bfb41ba62c) |
+| devirli-nakitAkisi | [2361, 2478, 2271] · 2361 · 2194 | [2384, 2495, 2308] · 2384 · 2355 | AYNI |
+| devirli-altHesapMizani | [45, 8, 8] · 8 · 44 | [60, 7, 8] · 8 · 58 | FARKLI (6cc5e695f5dc42c7 ↔ 9400b71ac4172e11) |
+| devirli-hesapMizani | [1167, 1116, 1269] · 1167 · 0 | [1333, 1069, 1039] · 1069 · 0 | AYNI |
+| devirli-vadeTakip | [581, 636, 572] · 581 · 614 | [632, 588, 636] · 632 · 623 | AYNI |
+| devirli-altHesapMizani2026 | [37, 5, 4] · 5 · 36 | [43, 5, 4] · 5 · 42 | FARKLI (b95847716df2bf98 ↔ 837ac0527d5475dd) |
+| devirli-hesapMizani2026 | [1015, 1042, 1043] · 1042 · 0 | [1135, 1264, 1207] · 1207 · 1135 | AYNI |
+| onIzleme2Ms | 16693 | 17522 | |
+| dryMs | 51077 | 50718 | |
+| onIzleme3Ms | 17928 | 17035 | |
+| takasMs | 49383 | 51179 | |
+| yeniYilMutabakatMs | 3075 | 2568 | |
+durum: eski ön izleme done / dry done / takas done · yeni done / done / done
+yeni yıl Mutabakat: eski {'toplam': 92, 'yesil': 92, 'kirmizi': []} · yeni {'toplam': 92, 'yesil': 92, 'kirmizi': []}
+alt ↔ ana eşit mi: eski {'2026': False, '2027': False} · yeni {'2026': True, '2027': True}
+mahsup: eski 51/72 200 · yeni 51/72 200; taslak 424 / 424; hata 0 / 0

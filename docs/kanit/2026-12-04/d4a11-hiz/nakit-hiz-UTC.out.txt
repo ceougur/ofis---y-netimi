@@ -1,0 +1,38 @@
+kilit alındı 14:51:43 · yük 5.54 5.73 5.70
+=== tur 1 · eski · 14:52:43 · GEÇERSİZ (yük > 2)
+kod /dev/shm/d4a11-eski · TZ UTC · yük 1.87 4.44 5.24 · devir satırı yoklaması planı: SCAN account_entries USING COVERING INDEX idx_account_entries_devir_run
+nakitAkisi: ms 4034 / 3826 / 4239 / 4336 / 3810 / 4533 · medyan 4136.5 · en az 3810 · özet 627ab46e492993a9
+alacakYaslandirma: ms 2015 / 2107 / 1916 / 2275 / 1839 / 1735 · medyan 1965.5 · en az 1735 · özet 257fbb2d28ffbc60
+yük (sonda) 1.41 3.95 5.03
+çıkış 0
+=== tur 1 · yeni · 14:53:50 · GEÇERLİ
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-aeb3a323275a772bb · TZ UTC · yük 1.29 3.76 4.95 · devir satırı yoklaması planı: SCAN account_entries USING COVERING INDEX idx_account_entries_devir_run
+nakitAkisi: ms 4168 / 4153 / 4454 / 4153 / 4351 / 3829 · medyan 4160.5 · en az 3829 · özet 627ab46e492993a9
+alacakYaslandirma: ms 1774 / 1861 / 1825 / 1758 / 1942 / 2233 · medyan 1843 · en az 1758 · özet 257fbb2d28ffbc60
+yük (sonda) 1.20 3.39 4.76
+çıkış 0
+=== tur 2 · eski · 14:54:55 · GEÇERLİ
+kod /dev/shm/d4a11-eski · TZ UTC · yük 1.31 3.31 4.71 · devir satırı yoklaması planı: SCAN account_entries USING COVERING INDEX idx_account_entries_devir_run
+nakitAkisi: ms 3733 / 3739 / 3798 / 4259 / 3578 / 4571 · medyan 3768.5 · en az 3578 · özet 627ab46e492993a9
+alacakYaslandirma: ms 1887 / 1859 / 1977 / 2411 / 2182 / 1898 · medyan 1937.5 · en az 1859 · özet 257fbb2d28ffbc60
+yük (sonda) 1.15 2.98 4.53
+çıkış 0
+=== tur 2 · yeni · 14:55:59 · GEÇERLİ
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-aeb3a323275a772bb · TZ UTC · yük 1.16 2.84 4.44 · devir satırı yoklaması planı: SCAN account_entries USING COVERING INDEX idx_account_entries_devir_run
+nakitAkisi: ms 3971 / 4491 / 4039 / 3635 / 4635 / 4239 · medyan 4139 · en az 3635 · özet 627ab46e492993a9
+alacakYaslandirma: ms 1742 / 2194 / 1661 / 1765 / 1769 / 2269 · medyan 1767 · en az 1661 · özet 257fbb2d28ffbc60
+yük (sonda) 1.14 2.59 4.29
+çıkış 0
+=== tur 3 · eski · 14:57:06 · GEÇERLİ
+kod /dev/shm/d4a11-eski · TZ UTC · yük 1.31 2.54 4.23 · devir satırı yoklaması planı: SCAN account_entries USING COVERING INDEX idx_account_entries_devir_run
+nakitAkisi: ms 3623 / 3827 / 3544 / 3637 / 3589 / 4000 · medyan 3630 · en az 3544 · özet 627ab46e492993a9
+alacakYaslandirma: ms 1636 / 1682 / 1634 / 1679 / 1890 / 1763 · medyan 1680.5 · en az 1634 · özet 257fbb2d28ffbc60
+yük (sonda) 1.20 2.36 4.10
+çıkış 0
+=== tur 3 · yeni · 14:58:08 · GEÇERLİ
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-aeb3a323275a772bb · TZ UTC · yük 1.39 2.33 4.05 · devir satırı yoklaması planı: SCAN account_entries USING COVERING INDEX idx_account_entries_devir_run
+nakitAkisi: ms 3990 / 3443 / 3977 / 3672 / 3878 / 3593 · medyan 3775 · en az 3443 · özet 627ab46e492993a9
+alacakYaslandirma: ms 1849 / 2222 / 2210 / 2043 / 2204 / 2331 · medyan 2207 · en az 1849 · özet 257fbb2d28ffbc60
+yük (sonda) 1.25 2.16 3.91
+çıkış 0
+=== bitti 14:59:10 · 1.25 2.16 3.91 1/135 15627

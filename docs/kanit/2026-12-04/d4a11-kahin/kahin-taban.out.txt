@@ -1,0 +1,11 @@
+=== taban defter UTC başla 12:05:45 yük 3.93 4.66 4.60 10/239 23417
+=== taban defter UTC çıkış 0 bitiş 12:05:50
+=== taban defter Europe/Istanbul başla 12:05:50 yük 4.33 4.73 4.63 7/260 23674
+=== taban defter Europe/Istanbul çıkış 0 bitiş 12:05:56
+=== taban cari UTC başla 12:05:56 yük 4.51 4.76 4.64 9/243 24032
+=== taban cari UTC çıkış 0 bitiş 12:20:13
+=== taban cari Europe/Istanbul başla 12:20:13 yük 3.08 4.48 4.98 3/197 1020
+=== taban cari Europe/Istanbul çıkış 0 bitiş 12:58:18
+=== taban surucu UTC başla 12:58:18 yük 6.32 6.93 5.38 5/224 11153
+=== taban surucu UTC çıkış 1 bitiş 13:20:32
+=== taban surucu Europe/Istanbul başla 13:20:32 yük 5.25 6.09 6.56 3/166 24383
