@@ -70,8 +70,11 @@
 .hof-devir-ikinci { display: flex; gap: 8px; align-items: center; font-weight: 600; }
 
 /* Ana sayfa: arşiv şeridi ve 'bu dönem arşivde' notu */
-.hof-devir-arsiv-serit { position: sticky; top: 0; z-index: 900; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 8px 16px; background: var(--do-gold-soft, #fff4d6); color: var(--do-ink, #1d2a24); border-bottom: 1px solid var(--do-gold, #c9a227); font-size: 0.92rem; }
+/* Şerit sayfanın üstünde sabit; sabit kenar çubuğu (.sidebar) ve sayfa şeridin altından başlar (yükseklik hof-devir.js'te --hof-arsiv-serit ile). Pencereler (z 99980) şeridin üstündedir. */
+.hof-devir-arsiv-serit { position: fixed; top: 0; left: 0; right: 0; z-index: 900; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 8px 16px; background: var(--do-gold-soft, #fff4d6); color: var(--do-ink, #1d2a24); border-bottom: 1px solid var(--do-gold, #c9a227); font-size: 0.92rem; }
 .hof-devir-arsiv-serit a { margin-left: auto; }
+html.hof-has-archive-bar body { padding-top: var(--hof-arsiv-serit, 44px); }
+html.hof-has-archive-bar .sidebar { top: var(--hof-arsiv-serit, 44px); }
 .hof-devir-arsiv-uyari { color: var(--do-danger, #b42318); font-weight: 600; }
 .hof-devir-arsiv-not { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 10px; padding: 8px 12px; border-radius: var(--do-radius-small, 8px); background: var(--do-gold-soft, #fff4d6); color: var(--do-ink, #1d2a24); font-size: 0.9rem; }
 .hof-devir-arsiv-not span { flex: 1 1 280px; }

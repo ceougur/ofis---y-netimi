@@ -29,6 +29,25 @@
   // Arşivde yalnız okuma yetkileri kalır (yazma düğmeleri hof-can-* sınıflarıyla gizlenir; sunucu yine her yazmayı 403 ile reddeder). Liste server/lib/permissions.mjs'in okuma yetkileri.
   HOF.ARCHIVE_READ_PERMISSIONS = Object.freeze(["accounts.view", "audit.view", "bank.view", "bank.reports", "bank.statement", "cash.view", "cheques.view", "invoices.view", "maliyet.view", "overview.view", "overview.card", "plans.view", "records.export", "reports.view", "staff.view", "stock.view"]);
   HOF.archivePermissions = list => (HOF.archiveYear ? (list || []).filter(permission => HOF.ARCHIVE_READ_PERMISSIONS.includes(permission)) : list);
+  // Ekranların bir kısmı yazma düğmesini sunucunun kayıt başına verdiği bayraklarla çizer (canManage, canCollect, editable …; sunucu kişinin yetkisinden hesaplar, arşiv örneği bunları
+  // düşürmez — D4c TUR 2). Arşiv kipinde ARŞİVE giden yanıtlarda bu yazma bayrakları false yapılır (düğme görünmez; sunucu yazmayı yine 403 ile reddeder). Arşivsiz pencerede çağrılmaz.
+  const ARCHIVE_WRITE_FLAGS = new Set(["canManage", "canWrite", "canCollect", "canDelete", "canUndo", "canMove", "canDismiss", "canDefine", "canWriteInBackground", "canWithdraw", "canSettings", "canSend", "canSell", "canReturn", "canRepeat", "canPlans", "canPlan", "canOfficial", "canModify", "canLocalCancel", "canIssue", "canEdit", "canEditCore", "canDraft", "canDoubtful", "canCreate", "canCheques", "canCancel", "editable", "deletable"]);
+  HOF.archiveReadOnly = (path, value) => {
+    if (!HOF.archiveYear || typeof path !== "string" || !String(HOF.apiUrl(path)).includes("hofArchive=")) return value;
+    const walk = (node, depth) => {
+      if (!node || typeof node !== "object" || depth > 8) return;
+      if (Array.isArray(node)) {
+        for (const item of node) walk(item, depth + 1);
+        return;
+      }
+      for (const key of Object.keys(node)) {
+        if (ARCHIVE_WRITE_FLAGS.has(key) && node[key] === true) node[key] = false;
+        else if (node[key] && typeof node[key] === "object") walk(node[key], depth + 1);
+      }
+    };
+    walk(value, 0);
+    return value;
+  };
   const COMPANY_FREE = /^\/api\/(auth|public|health|license|companies)(\/|$)/;
   HOF.apiUrl = value => {
     if ((!HOF.companyId && !HOF.datasetKey && !HOF.archiveYear) || typeof value !== "string") return value;
@@ -601,7 +620,8 @@
       noteLedgerChange(path);
       if (origin) noteWrite(origin, path);
     } else noteLoad(method, path, false);
-    return payload.data === undefined ? payload : payload.data;
+    const result = payload.data === undefined ? payload : payload.data;
+    return HOF.archiveYear ? HOF.archiveReadOnly(path, result) : result;
   };
 
   // ---------- Arama katlaması (31f; hof-chips.js zaten HOF.fold'u arar) ----------

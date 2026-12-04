@@ -277,6 +277,16 @@ describe("D5 — arşiv kipinin istek adresi (hof-core.js HOF.apiUrl)", () => {
     const HOF = load("?arsiv=abcd");
     assert.deepEqual(plain(HOF.archivePermissions(["accounts.manage"])), ["accounts.manage"]);
   });
+  it("arşivde arşive giden yanıtların yazma bayrakları false (okuma bayrağı ve ortak yol yanıtı aynen); arşivsiz pencerede yanıt hiç değişmez", () => {
+    const HOF = load("?arsiv=2026");
+    const card = HOF.archiveReadOnly("/api/workspace/accounts/a1", { canManage: true, canCollect: true, canReport: true, rows: [{ canDelete: true, name: "x" }], nested: { meta: { canPlans: true } } });
+    assert.deepEqual(plain(card), { canManage: false, canCollect: false, canReport: true, rows: [{ canDelete: false, name: "x" }], nested: { meta: { canPlans: false } } });
+    assert.deepEqual(plain(HOF.archiveReadOnly("/api/license", { canStartTrial: true, canManage: true })), { canStartTrial: true, canManage: true });
+    const plainHof = load("");
+    const same = { canManage: true };
+    assert.equal(plainHof.archiveReadOnly("/api/workspace/accounts/a1", same), same);
+    assert.equal(same.canManage, true);
+  });
   it("arşivin okuma yetkileri sunucunun yetki listesinde var ve hiçbiri yazma yetkisi değil", () => {
     const HOF = load("?arsiv=2026");
     for (const permission of HOF.ARCHIVE_READ_PERMISSIONS) {

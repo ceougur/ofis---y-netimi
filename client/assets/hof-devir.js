@@ -319,6 +319,10 @@
     );
     document.body.prepend(bar);
     document.documentElement.classList.add("hof-has-archive-bar");
+    // Şerit sabit (CSS); sayfa ve kenar çubuğu şeridin gerçek yüksekliği kadar aşağıdan başlar (dar ekranda şerit iki satıra iner).
+    const olc = () => document.documentElement.style.setProperty("--hof-arsiv-serit", `${Math.ceil(bar.getBoundingClientRect().height)}px`);
+    olc();
+    if (window.ResizeObserver) new ResizeObserver(olc).observe(bar);
     arsivListesi().then(list => {
       const entry = list.find(item => item.companyId === HOF.companyId && String(item.year) === HOF.archiveYear);
       if (!entry) return;

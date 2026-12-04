@@ -141,6 +141,18 @@ try {
   ok(await page.isVisible('.adm-tabs [data-tab="devir"]'), "Yönetim'de 'Yıl Sonu Devri' sekmesi var");
   ok(/Bu şirketin henüz devri yapılmadı\./.test(await text(page, "#adm-devir [data-devir-durum]")), "durum kutusu: henüz devir yok");
   await shot("01-durum");
+  // NASIL BOZULUR 3: çok uzun 'Ayrıntı' (tamListe ~4.800 harf) sayfayı yana taşırmaz — kendi kutusunda kayar (sayfanın bileşeniyle çizilir, sonra kaldırılır).
+  const tasma = await page.evaluate(() => {
+    const host = document.querySelector("#adm-devir");
+    const box = document.createElement("div");
+    box.innerHTML = window.HOF.devirSaf.nedenlerHtml([{ baslik: "Uzun Liste", neOldu: "Çok kayıt var.", neden: "Deneme.", neYapmali: ["Bakın."], tamListe: Array.from({ length: 400 }, (_, i) => `Kayıt ${i + 1} · Tutar 1.234,56 TL`).join("; ") }], []);
+    host.prepend(box);
+    const detail = box.querySelector(".hof-devir-ayrinti");
+    const out = { page: document.documentElement.scrollWidth <= document.documentElement.clientWidth, len: detail.textContent.length, scrolls: detail.scrollHeight > detail.clientHeight, inside: detail.getBoundingClientRect().right <= host.getBoundingClientRect().right + 1 };
+    box.remove();
+    return out;
+  });
+  ok(tasma.page && tasma.inside && tasma.scrolls && tasma.len > 4000, `uzun Ayrıntı (${tasma.len} harf) sayfayı taşırmaz, kendi kutusunda kayar (${JSON.stringify(tasma)})`);
   await page.click("#adm-devir [data-devir-basla]");
   await page.waitForSelector('#adm-devir [data-devir-sihirbaz][data-adim="1"]');
   ok((await page.$eval("#adm-devir [data-devir-kesim]", node => node.value)) === K, "Başlangıç: son işlem tarihi 31.12.2026 seçili gelir");
@@ -173,6 +185,10 @@ try {
   const ileriNeden = await text(page, "#adm-devir [data-devir-ileri-neden]");
   ok(ileriNeden === `Devri durduran ${stopApi.length} neden var. Hepsini giderip Yeniden Denetle'ye basın; ondan sonra devam edebilirsiniz.`, `pasif İleri'nin nedeni görünür: “${ileriNeden}”`);
   await shot("03-on-denetim-durdurur");
+  // NASIL BOZULUR 5: DURDURUR varken formu Enter'la göndermek adımı geçirmez.
+  await page.$eval("#adm-devir [data-devir-sihirbaz]", form => form.requestSubmit());
+  await page.waitForTimeout(400);
+  ok((await page.getAttribute("#adm-devir [data-devir-sihirbaz]", "data-adim")) === "2", "DURDURUR varken form gönderimi (Enter) adımı geçirmez");
 
   // Nereye → yeni sekmede KDV Mahsup Fişi → Aralık 2026 mahsubu (insan gibi).
   const [tab] = await Promise.all([context.waitForEvent("page"), page.click(`${kart} [data-devir-git="tax:vat-offset"]`)]);
@@ -238,6 +254,9 @@ try {
   await page.click("#adm-devir [data-devir-ileri]");
   await page.waitForSelector("#adm-devir [data-devir-islem]", { timeout: 20000 });
   await shot("08-islem");
+  // NASIL BOZULUR 7: devir sürerken sayfa yenilenir → yeni iş başlatılmaz, aynı iş izlenir (sonuç yine 'Devir Tamamlandı', tek arşiv, tek yeniden başlatma).
+  await page.reload();
+  await page.waitForSelector("#adm-devir [data-devir-islem], #adm-devir [data-devir-sonuc]", { timeout: 60000 });
   await page.waitForSelector('#adm-devir [data-devir-sonuc="tamam"]', { timeout: 240000 });
   ok(restarts === 1, `program bir kez yeniden başladı (${restarts})`);
   ok(/2026 yılı 31\.12\.2026 tarihinde devredildi/.test(await text(page, "#adm-devir [data-devir-sonuc]")), "Sonuç: Devir Tamamlandı");
@@ -259,6 +278,15 @@ try {
   ok(new URL(arsiv.url()).searchParams.get("arsiv") === "2026", "arşiv sekmesi /?arsiv=2026");
   const bar = await text(arsiv, "#hof-archive-bar");
   ok(/2026 Arşivi — Yalnız Görüntüleme/.test(bar) && /31\.12\.2026/.test(bar), `şerit: “${bar.slice(0, 120)}”`);
+  // Şerit kenar çubuğunu ve sayfanın üstünü örtmez; sayfa kaydırılınca da üstte kalır.
+  await arsiv.mouse.wheel(0, 600);
+  await arsiv.waitForTimeout(300);
+  const yer = await arsiv.evaluate(() => {
+    const bar = document.getElementById("hof-archive-bar").getBoundingClientRect();
+    const side = document.querySelector(".sidebar")?.getBoundingClientRect();
+    return { barTop: Math.round(bar.top), barBottom: Math.round(bar.bottom), sideTop: side ? Math.round(side.top) : null, pad: getComputedStyle(document.body).paddingTop };
+  });
+  ok(yer.barTop === 0 && (yer.sideTop === null || yer.sideTop >= yer.barBottom - 1) && parseInt(yer.pad, 10) >= yer.barBottom - 1, `şerit üstte sabit, kenar çubuğu ve sayfa altından başlar (${JSON.stringify(yer)})`);
   const perms = await arsiv.evaluate(() => [...document.documentElement.classList].filter(name => name.startsWith("hof-can-")));
   ok(!perms.some(name => /manage|create|collect|move|sell|write/.test(name)) && perms.includes("hof-can-accounts-view"), `arşivde yalnız okuma yetkileri (${perms.length})`);
   const refused = await arsiv.evaluate(async () => {

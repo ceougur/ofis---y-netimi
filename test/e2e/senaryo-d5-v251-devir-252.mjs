@@ -189,6 +189,12 @@ try {
   const cardText = await arsiv.$eval(TOP, node => node.textContent.replace(/\s+/g, " "));
   ok(/2\.100,00/.test(cardText), "arşivde cari kartı 2.100,00 bakiyeyle");
   ok(!(await arsiv.$(`${TOP} [data-devir-arsiv-not]`)), "arşiv kipinde 'bu dönem arşivde' notu yok");
+  // NASIL BOZULUR 9: arşivde cari kartında yazma düğmesi görünmez.
+  const buttons = await arsiv.$$eval(`${TOP} button`, nodes => nodes.filter(node => node.offsetParent !== null).map(node => node.textContent.replace(/\s+/g, " ").trim()).filter(Boolean));
+  // Yazma eylemleri (aynı kartın 2.5.1 / çalışma yılı hâlinde görünenler): + Tahsilat, Borç Yaz, Alacak Yaz, − Ödeme, Düzenle, Pasife Al, Sil, Şüpheli Alacağa Al, satırda Düzelt (✎) ve Sil.
+  // Süzgeç düğmeleri (Tümü / Borç / Alacak / Tahsilat / Ödeme / Taksit sayılı) ve 'Fatura' (faturayı açar) okumadır.
+  const yazma = await arsiv.$$eval(`${TOP} :is([data-entry], [data-act="edit"], [data-act="delete"], [data-act="passive"], [data-act="activate"], [data-act="doubtfulTake"], [data-act="newPlan"], [data-edit-entry], [data-delete-entry])`, nodes => nodes.filter(node => node.offsetParent !== null).map(node => node.textContent.trim() || node.getAttribute("aria-label")));
+  ok(yazma.length === 0, `arşivde cari kartında yazma düğmesi yok (yazma: ${yazma.join(", ") || "—"}; görünen düğmeler: ${buttons.join(", ")})`);
   await arsiv.screenshot({ path: path.join(OUT, "04-v251-arsiv-cari.png") });
   await arsiv.close();
   ok(errors.length === 0, `sayfa hatası yok (${errors.join(" | ").slice(0, 300)})`);
