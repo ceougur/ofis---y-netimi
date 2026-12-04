@@ -2,7 +2,7 @@
 
 SONUÇ (taslak; her iş bitince güncellenir): bkz. §0.
 
-SÜREN KOŞU: tam test parça 04 (UTC, 84 dosya; başlangıç 12:24 UTC; kanıt scratchpad/dy3/kanit/2026-12-04/dy3-tam-p04.*)
+SÜREN KOŞU: tam test zinciri (parça 04…) + muhasebe sürücüsü t9 → sin (UTC dış; başlangıç 12:43 UTC; kanıt scratchpad/dy3/surucu-*.out)
 
 ## Hazırlık
 | kopya | kurulum | denetim |
