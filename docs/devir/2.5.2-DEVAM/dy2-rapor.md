@@ -5,7 +5,7 @@ Eski kopya `/dev/shm/dy2-e9` = `t252-d4a9-taban` (634d859e5), seyrek (server, cl
 Koşu sarıcısı: `docs/kanit/2026-12-04/dy2-d4a9/betik-kos.sh.txt` (TZ, `LANG=C.UTF-8`, `HUKUK_LICENSE_URL=http://127.0.0.1:9`, `TMPDIR=/dev/shm/dy2-tmp`, `KANIT_DIR`, `yuk-kilit.sh`, `timeout`, `tools/kanit.mjs kos`).
 Ham kanıt: `docs/kanit/2026-12-04/dy2-d4a9/` (kanit.mjs `.json` + `.log` kayıtları; `kosu-gunluk.txt` başla / bitti saatleri ve yük).
 
-SÜREN KOŞU: `dy2-surucu-yeni` (10:49 UTC; /dev/shm/dy2-sin; çıktı not defteri `dy2/surucu-yeni`). `dy2-surucu-taban` BİTTİ (10:27 → 10:40).
+SÜREN KOŞU (11:20 UTC): (1) TAM `npm test` zinciri `dy2-tam-p1` → `p4` (p1 11:00:39'da başladı; betik `betik-tam.sh.txt`, parça listesi `dy2-d4a9/tam/`; her parça bitince commit); (2) `dy2-kahin-cari-europe-istanbul` (11:12; UTC'si bitti); (3) eşdeğerlik `dy2-esd-cal-UTC` (11:18; `dy2-esd-sin-UTC` bitti) → `dy2-esd-*-Europe-Istanbul`. Biten: sürücü taban + yeni, mutasyon, tarayıcılar, kâhin defter, kâhin cari UTC.
 
 ## 1. ESKİ KOD KIRMIZILARI (iş 1)
 Komut (her kopya, her TZ): `node --test --test-concurrency=1 test/devir-d4a9-kg17.test.mjs test/devir-d4a9-ileti.test.mjs test/devir-d4a9-sur7.test.mjs test/devir-d4a9-kdv-ileti.test.mjs test/devir-d4a9-kdv-devreden.test.mjs`
@@ -37,7 +37,7 @@ Tarama iki katlı:
 | koşu | raporda (§14a) | DY2 UTC | DY2 İstanbul | süre (kanit `sure_sn`) | sonuç |
 |---|---|---|---|---|---|
 | `npm run test:kahin-defter` — kayıt `dy2-kahin-defter-utc` / `-europe-istanbul` | 187 / 187 (0 fark, 0 yakalanmayan mutasyon) | 187 / 187, çıkış 0 — "ÖZET: 187 denetim, 0 fark, 0 atlanan olay, 0 reddedilen olay, 0 yakalanmayan mutasyon." | AYNI (aynı ÖZET satırı) | ~10 sn | AYNI |
-| `npm run test:kahin-cari` — kayıt `dy2-kahin-cari-utc` / `-europe-istanbul` | 29.333 / 29.333 | SÜRÜYOR | SÜRÜYOR | — | — |
+| `npm run test:kahin-cari` — kayıt `dy2-kahin-cari-utc` / `-europe-istanbul` | 29.333 / 29.333 (konsol taban ile yalnız kanıt adı satırında farklı) | 29.333 / 29.333, çıkış 0 — ÖZET satırı TUR 9'un UTC kaydındakiyle (gz) karakteri karakterine AYNI ("121 senaryo, 29718 denetim, 0 fark (BULGU 0), 7 bilinen sınır, 385 yapım aşaması (… Ç5-C 353 …), 0 okuma hatası, 0 yakalanmay…") | SÜRÜYOR | UTC 648 sn | UTC AYNI |
 
 ## 4. MUHASEBE SÜRÜCÜSÜ (iş 4) — devir senaryoları dahil; sürücü iki TZ'yi kendi içinde koşar
 TABAN = `/dev/shm/dy2-t8` = 0bac24b4c + `t252-d4a8-uc` (birleşim çakışmasız; seyrek: server, client, test, tools, docs/kilavuz, .claude, package*.json — bellek için; sürücü başka klasör okumadı, hata yok). Taban ↔ sınama ağacı ürün kodu farkı YALNIZ TUR 9'un beş dosyası (`server`, `client`, `test/bagimsiz`, `tools`, `package.json` ad farkı denetlendi). DY1'in ağacına dokunulmadı.
