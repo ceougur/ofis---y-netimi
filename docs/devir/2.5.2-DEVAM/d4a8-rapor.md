@@ -80,10 +80,28 @@ Komşu koşusu (`test/devir-*.test.mjs` bütünü, UTC, dört parça — beklent
 M02 (kararın (4)'ü): D4a TUR 2'de yaşıyordu (dönem yalnız mahsupsuz devirde anlam taşıyordu). Kural A ile ≤K dönemli mahsupsuz KDV artık devre GİRMEZ; dönem boyutu Aralık tarihli Ocak dönemli
 belgede (60,00) anlam taşır ve test (5) yakalar — mutantla 191 açılışı dönemsiz yazılıyor, KDV Özeti Ocak "Önceki Dönemden Devreden KDV" 460,00 (devirsiz 400,00).
 
-## 6. KÂHİN KARŞILAŞTIRMASI (İş 4) — SÜRÜYOR
+## 6. KÂHİN KARŞILAŞTIRMASI (İş 4; kâhin DEĞİŞMEDİ)
 
 Taban tarafı: TUR 7 devamının koşusu (commit 60ea48047; ürün kodu ve `test/bagimsiz` `t252-d4a8-taban` ile BAYT BAYT aynı — `git diff --stat 60ea48047 t252-d4a8-taban -- server
 test/bagimsiz package.json` boş) — `docs/kanit/2026-12-04/d4a7d-kahin/` (cari 29.333/29.333 iki TZ, defter 187/187 iki TZ, sürücü 19.230/19.838 · 164 başarısız · 444 atlanan).
+Bu tur: kod 1f4d1a1aa (ürün kodu b17219ee4 ile aynı); betik `docs/kanit/2026-12-04/d4a8-kahin/betik-kahin8.sh.txt`, karşılaştırma `betik-cmp-kahin8.py.txt` (TUR 7 §14 yöntemi: sürücünün her
+TZ'de `<senaryo>.fark.json` bayt bayt, ozet.json süre / yol alanları hariç, konsol satır satır).
+
+| koşu | taban (TUR 7 devamı) | bu tur | fark |
+|---|---|---|---|
+| kâhin defter UTC · İstanbul | 187/187 · 187/187 | 187/187 · 187/187 | yalnız kanıt adı satırı |
+| kâhin cari UTC · İstanbul | 29.333/29.333 · 29.333/29.333 | (§6a) | |
+| muhasebe sürücüsü (iki TZ tek koşuda) | 19.230/19.838 · 164 başarısız · 444 atlanan | 19.310/19.924 · 170 başarısız · 444 atlanan | 171 senaryonun 169'u her TZ'de bayt bayt AYNI; 2 senaryo × 2 TZ değişti (aşağıda) |
+
+Değişen senaryolar (her ikisi iki TZ, iki cari seçeneği — `devir` ve `devir@sadece_bakiye`):
+- `s04-gider-yansitma-stopaj-devir`: ön izleme yeni DURDURUR maddesiyle durdu — "Mayıs 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 0,00 TL, İndirilecek KDV 800,00 TL)." (cümlenin kalanı §3'teki
+  kalıp: "… Devirden önce KDV Mahsubu'ndan Mayıs 2026'yı mahsup edin, sonra devri yeniden başlatın."). Tabanda devir sürüyordu (kâhin devri bekliyor) → red farkı.
+- `s130-kd-esmm-defter-turu-devir`: "Kasım 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 2.000,00 TL, İndirilecek KDV 600,00 TL)." — aynı.
+- Devir durunca sürücü devirsiz dosyanın yıl sonu satırlarını değerlendirir: AYNI 18.764 → 18.836 (+72), U 466 → 474 (+8, etiket F06-FINANSMAN-251 52 → 60); P / K / R / SINIFLANMADI / ÖLÇÜLEMEDİ /
+  SUSMA DEĞİŞMEDİ (24 / 90 / 24 / 8 / 422 / 22). Red farkı 10 → 14 (+4 = 2 senaryo × 2 seçenek; TZ başına). Başka hiçbir senaryoda, hiçbir hesap / cari satırında sayı değişmedi.
+- POS senaryoları (s23, s72, rastgele-7): DEĞİŞMEDİ — 'pos-bekleyen' durması sürüyor (BM-D4A8-1).
+KÂHİNİN SONRAKİ BAKIMINA GİRDİ (kâhin değişmez — ders 5, 40): (1) S-D4A2-1 = A — K ve öncesinde KDV mahsubu yapılmamış ay devri durdurur (s04, s130: kâhin devri bekliyor); (2) TUR 7'den süren:
+POS bekleyen beklentisi (BM-D4A8-1 kararına bağlı) ve devir durduğunda arşiv satırları için sürücü etiketi.
 
 ## 7. POS TABLOSU (İş 1) — SÜRÜYOR (deney kopyası)
 
@@ -130,6 +148,29 @@ alacak) ≤K olaydan okunur.
   yapılamaz (sürücüde 4 rastgele senaryonun 1'i bu sınıra takılıyordu — TUR 7 §14).
 - C: Uç durum böyle kalsın (BİLİNEN SINIR olarak yazılır): iade, satış kimliğiyle (asıl işlem listesinden değil) yapılır; sayı aynı.
 Yaygın programlarda nasıl: doğrulanmadı (belgesi / ekranı okunmadı — REFERANS PROGRAMLAR kuralı).
+
+### S-D4A8-2 — Eski sürümlerden gelen (hiç KDV mahsubu yapılmamış) yıllar: kural A her ayı durdurur (para / defter kuralı — ders 43; KOD kararın metnine göre, AYNEN)
+Bulgu (100 bin veri, ana oturumun `temiz-100k`'sı, programın KENDİ ön izlemesi, UTC): verinin KDV hareketleri Ekim 2022'de başlıyor, hiçbir ay mahsup edilmemiş → ön izleme DURDURUR tek madde
+"KDV Mahsubu Yapılmamış Aylar Var", **49 ay** (Ekim 2022 … Ekim 2026; Kasım–Aralık 2026 hareketsiz), "ne oldu" 4.775 karakter (ilk ay "Ekim 2022 KDV mahsubu yapılmamış (Hesaplanan KDV 26.961,74 TL,
+İndirilecek KDV 178.216,22 TL)", son ay "Ekim 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 54.693,63 TL, İndirilecek KDV 62.671,86 TL)"); "ne yapmalı" 49 ayı tek cümlede sayıyor
+("Devirden önce KDV Mahsubu'ndan Ekim 2022'yi, Kasım 2022'yi, … ve Ekim 2026'yı sırayla mahsup edin, sonra devri yeniden başlatın."). Yalnız 2026'nın 12 ayı mahsup edilince ön izleme
+yine durdu (39 ay: Ekim 2022 … Aralık 2025). KDV Mahsup Fişi programa 2.4.3'te (Ekim 2026) girdi — ondan önceki sürümlerle çalışan HER müşteride bütün geçmiş aylar mahsupsuzdur. Kararın
+metni "K ve öncesindeki HERHANGİ bir ay" diyor; sayıları küçük senaryodan (yalnız Kasım / Aralık); eski yıllar konuşulmadı.
+Her okumada (devirsiz dosya): KDV Özeti mahsupsuz ayı "o an sırayla mahsup edilseydi" diye zincirler (routes/tax.mjs açıklaması) — devirsiz Ocak 2027'nin "Önceki Dönemden Devreden KDV"si bu
+zincirin sonucudur; devirli dosyada eski ayların 191 / 391'i yeni yıla dönem boyutlu açılış olur ve zincirde yer almaz (İş 0 (b): Aralık örneğinde devirli Ocak "Ödenecek 80,00" ↔ devirsiz
+"Devreden 400,00"). Yani kural A gevşetilirse devirli ≠ devirsiz farkı eski aylar için de çıkar.
+- A (bugünkü kod; kararın metni): bütün mahsupsuz aylar durdurur — 100 bin örnekte kullanıcı 49 ayı sırayla mahsup eder (her biri bir KDV Mahsup Fişi; o aylarda Vergi Ödemesi girilmediyse 360
+  Ödenecek Vergi ve Fonlar bakiyesi birikir — beyanname / ödeme programın dışında yapılmışsa defter gerçeği yansıtmaz). Devirli = devirsiz.
+- B: yalnız devredilen yılın (K'nin yılı: Ocak–Aralık 2026) mahsupsuz ayları durdurur; önceki yılların 191 / 391 bakiyesi bugünkü gibi dönem boyutlu açılışla devreder (kullanıcıya UYARIR
+  "Önceki yıllarda mahsup edilmemiş KDV var: <yıl> (<tutar>)"). KDV Özeti'nin yeni yıl zincirinde o aylar devirsiz dosyadan farklı görünür (devirli ≠ devirsiz yalnız KDV Özeti'nin
+  devreden satırında; 191 / 391 / 190 / 360 hesap bakiyeleri aynı).
+- C: kural A, ama "ne yapmalı" adımında tek tek ay yerine KDV Mahsup Fişi'ne toplu "Sırayla Mahsup Et" (ilk mahsupsuz aydan K'ye kadar) — ekran işi (D5 / KDV Mahsup Fişi; sınır dışı).
+ÖNERİ: A + C (kural kararın metni; yük toplu düğmeyle kalkar), ayrıca uzun cümle için §S-D4A8-3. 2.4.3 öncesi verinin geçmiş KDV'sini program defterinde 360'a taşımanın vergi ödemesi
+kaydıyla ilişkisi mali müşavir ajanının (S son aday) incelemesine girer. Yaygın programlarda nasıl: doğrulanmadı (belgesi / ekranı okunmadı).
+
+### S-D4A8-3 — Uzun ay listesinin cümlesi (metin; para kuralı değil)
+49 aylık listede "ne oldu" 4.775 karakter. ÖNERİ: ilk üç ay + "ve 46 ay daha" (diğer iletilerin "ve N fiş daha" düzeni), tam liste Devir Raporu'nun ayrıntısında; "ne yapmalı" ilk ve son
+ayı söyler ("Ekim 2022'den Ekim 2026'ya kadar 49 ayı sırayla mahsup edin"). Kararın (2)'si "birden çok ay birlikte" diyor — kısaltma bu yüzden KODLANMADI, sorulur.
 
 ## 11. BM-K4A-1 (1) YENİDEN ÜRETİM (KOD YOK — d4a8-tasarim.md (c); iki TZ aynı)
 
