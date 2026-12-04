@@ -218,3 +218,32 @@ BAŞ MİMAR KARARI GEREKİYOR (§17): X'in ayrı bir devir turuna (yalnız X —
 - **Gider Ödemesi / Ödeme Hatırlatma**: Genel Bakış 'Bu Ay' artık devir açılışını saymıyor (devirli dosyada) — 'Bu Ay' toplamını okuyan yeni ekran / bildirim aynı kuralı izlemeli.
 - **KILAVUZ önerisi (D5'e; kılavuza bu turda DOKUNULMADI)**: 'Yıl sonu devrinden sonra Şirket Verisini Sıfırla: devredilen yılın kilidi açılmaz, sıfırlama yeni yılın hareketlerini
   ve devrin açılışlarını siler; devredilen yıla dönmek için Yıl Sonu Devri › Devri Geri Al.' ve 'Devrin açılış satırları cari detayında düzeltilemez / silinemez.'
+
+## 12. KURU BİRLEŞİM / CI LİSTESİ
+- `git merge-tree --write-tree HEAD origin/claude/epic-thompson-w0lc2l` (fetch sonrası 0c8606f76) → çıkış 0, ağaç ed1c78229…, ÇAKIŞMA YOK.
+- `git merge-tree --write-tree HEAD t252-c6on-uc` (575ebee66) → çıkış 0, ağaç f6aab193d…, ÇAKIŞMA YOK.
+  (HEAD o anda 677a55898 — kod a6e9a963e; sonraki commit'ler yalnız test / belge / kanıt — son uçla yeniden: §18.)
+- CI LİSTESİ: yeni e2e YOK. Yeni / değişen birim testleri `test/devir-d4a12-is5.test.mjs` (yeni), `test/devir-d4a1-taban.test.mjs`, `test/devir-d4a4-kilit-istisna.test.mjs` —
+  `npm test`'in `test/**/*.test.mjs` kümesinde; ci.yml'ye EKLENMEDİ (gerekmiyor).
+
+## 16. TARAMA (dosya sınırı — `git diff --name-only t252-d4a12-taban HEAD`)
+YAZILMAZ listesindeki dosyalarda değişiklik: 0 (pos.mjs, integrity.mjs, bank/repair.mjs, client/**, financial-statements.mjs, routes/ledger.mjs, ledger-snapshots.mjs,
+account-collections.mjs, report-center.mjs, finance-report.mjs, migrations.mjs, test/bagimsiz/**, kilit-mutasyon-251, platform-tasinabilirlik, .github, package.json, tools).
+server/app.mjs değişikliği YALNIZ resetData içinde; accounts.mjs YALNIZ tür yolu (assertTypeDevirBase + lockedSince'in sorgusunun movedThrough'a ayrılması) ve detay satırının
+editable işareti; cheques.mjs YALNIZ işlem görmüş evrak notunun yeni dalı; money-lines.mjs YALNIZ summary()'nin Bu Ay giriş / çıkış sütunları. Kâhin MODEL dosyaları OKUNMADI.
+Kanıt dosya adları ders 33'e uygun (yalnız harf büyüklüğüyle ayrışan çift yok; platform-tasinabilirlik komşu koşusunda yeşil).
+
+## 17. KULLANICIYA SORULMALI / BAŞ MİMAR KARARI GEREKİYOR / SONRAKİ SÜRÜME / DOĞRULANMADI / DENENMEYEN
+KULLANICIYA SORULMALI: YOK (bu turda yeni para / defter kuralı ayrışması çıkmadı).
+BAŞ MİMAR KARARI GEREKİYOR:
+1. İş 2 (X) yapılmadı (§13) — ayrı bir devir turu (yalnız X) önerisi; X.6 dosya sınırı + S-D4A11-2 = A.
+2. 5a eki (§14 madde 5): sıfırlama `payment_openings` ve `vat_invoice_openings`'i silmiyor (koddan; davranış gözlenmedi). Öneri: bir sonraki devir turunda iki tabloyu da silme
+   listesine almak (vat_openings'in emsaliyle; tarayıcı testinin dar istisnası iki tabloya genişler) + ayırt edici veri (KDV'li fatura detaylı + kayıt tahsilatlı devir).
+3. 5a'nın iki işlemli yapısı (§3.1): kesintide kilit '' kalır (devir tabanının yazım yasağı sürer). Kabul edilebilir bulundu; istenirse kilit tek işlemde konabilir ama o zaman
+   Mutabakat kapısının period-lock denetimine 'devirli sıfırlama' istisnası gerekir (integrity.mjs bu turda YAZILMAZ).
+SONRAKİ SÜRÜME (20.11 kuralı — programı / kullanıcıyı etkilemeyen): M8 yaşayan mutantı (pruneThrough'suz kilit küçük veride ayırt edilemiyor) — test eksiği.
+DOĞRULANMADI: §14 madde 5 (iki açılış tablosu); M8'in davranış farkı; 5b evrak dalının 100 bin verideki hızı (veride örnek yok).
+DENENMEYEN: İş 2, 3, S, V (kod yok); 5a iki şirket (öbürü değişmez — kod şirketin tek dosyasında); 5a kesinti benzetimi; sıfırlamadan sonra Devri Geri Al GÖZLEMİ (§3.2);
+v2.5.1'in GERÇEK koduyla üretilmiş veride İş 5 (d4a6-v251 fikstürü bu turda koşulmadı); ekran yürüyüşü ve ekran görüntüsü (ana oturumda); e2e'lerin Windows'u (CI'de); 5c'nin
+istemcide çizimi (yalnız API'nin editable alanı denendi; istemci kodu okundu).
+BİLİNEN SINIRLAR: §3.1 (iki işlem); DERS 59'un 'ayırt EDEMEDİĞİ' satırları (§10).
