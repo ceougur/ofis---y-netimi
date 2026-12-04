@@ -157,6 +157,33 @@ function birebir(neYapmali, adimlar, what) {
   });
 }
 
+/**
+ * 2.5.2 KİLİT TUR 4b-2 (BM-DKK4B1-1 (1)): Kural Farkı ipucunun METNİNDEKİ adımlar yapısal adımlarla 1:1 — fişin kendi Ters Kaydet'inden önceki her yapısal adım metinde SIRAYLA yazılı.
+ * Ders 59 — hangi yanlış kod geçerdi: ipucu metni yalnız İLK adımı yazsaydı (ör. "Önce (1) …" ile kesilseydi) eski denetim (yalnız 'daha geç günü düzelten <fiş>' ve kilit günlerinin
+ * geri yönde olması) GEÇERDİ; bu denetimde iki fişte kilit 31.03.2026 / 01.01.2026 hücresinde Fiş 2025-000001'in ipucu 3 adım ister (kilit 31.12.2025, ters Fiş 2026-000001, kilit
+ * 31.10.2025) → kırmızı.
+ */
+function ipucuBirebir(neden, adimlar, what) {
+  const once = adimlar.slice(0, -1);
+  let parts;
+  if (/daha geç günü düzelten/.test(neden)) {
+    const numbered = [...neden.matchAll(/\((\d+)\) (.*?)\.(?= \(\d+\) | Sonra bu fiş)/g)];
+    assert.deepEqual(numbered.map(match => Number(match[1])), numbered.map((_, index) => index + 1), `${what}: numaralı adımlar 1'den sırayla`);
+    assert.match(neden, /Sonra bu fiş için Ters Kaydet'i seçin\.$/, `${what}: ipucu fişin kendi Ters Kaydet'iyle biter`);
+    parts = numbered.map(match => match[2]);
+  } else {
+    const match = neden.match(/ Önce (.*)\.$/);
+    parts = match ? [match[1]] : [];
+  }
+  assert.equal(parts.length, once.length, `${what}: ipucu metni ${parts.length} adım, yapısal ${once.length} (fişin kendi Ters Kaydet'inden önce) — ${neden}`);
+  once.forEach((step, index) => {
+    const text = parts[index];
+    if (step.tur === "kilit") assert.match(text, new RegExp(`alanına ${esc(dd(step.gun))} yazıp Kilitle'yi seçin`), `${what} ipucu adım ${index + 1}`);
+    else if (step.tur === "ters") for (const fis of step.fisler) assert.match(text, new RegExp(`${esc(fis.no)}.*Ters Kaydet'i seçin`), `${what} ipucu adım ${index + 1}`);
+    else assert.fail(`${what} ipucu adım ${index + 1}: beklenmeyen adım ${JSON.stringify(step)}`);
+  });
+}
+
 /** (iii) en erken cümlesi ve dönem günü. gunler: etkin fişlerin düzelttiği günleri; engelleyen: ret gövdesinin fişleri. */
 function enErkenVeDonem(metin, enErken, L, gunler, engelleyen, what) {
   const latest = gunler.reduce((max, day) => (day > max ? day : max), "");
@@ -227,6 +254,7 @@ describe("KİLİT TUR 4b-1 — tek tablo: kilit yerleri × fiş kümeleri × hed
                 const last = voucher.tersKayit.adimlar.at(-1);
                 assert.deepEqual([last.tur, last.fisler.map(row => row.id)], ["ters", [voucher.id]], `${voucher.noText}: ipucu fişin kendi Ters Kaydet'iyle biter`);
                 metinKilitleriGeri([voucher.tersKayit.neden], L, `${voucher.noText} ipucu`);
+                ipucuBirebir(voucher.tersKayit.neden, voucher.tersKayit.adimlar, `${voucher.noText}`);
                 hints.push(voucher);
               }
             }
@@ -376,4 +404,74 @@ describe("KİLİT TUR 4b-2 — S-SONDA-K1: fişin TAMAMI fazlayken ikinci fiş �
       kismi.cleanup();
     }
   });
+});
+
+// 2.5.2 KİLİT TUR 4b-2 (BM-DKK4B1-1 (1)) — AYNI GÜNÜ DÜZELTEN İKİ FİŞ: 2.5.1'de F1'den sonra kilit kaldırılıp 31.12.2025'e yeniden konmuş ve 2.5.1'in önerdiği ikinci fiş yazılmış
+// (ikisi de 01.01.2026, ikisi de 31.12.2025'i düzeltir). Kâhin KARAR METNİNDEN: ipucu "önce DAHA GEÇ günü düzelten fişler" der — aynı günü düzelten öteki fiş daha geç DEĞİLDİR (S-DKK4A-1
+// = A; kilit adımı yalnız kilit o günden sonraysa). Ders 59 — hangi yanlış kod geçerdi: "daha geç" karşılaştırması ≥ olsaydı ayrı günlü bütün tablo hücreleri (F1 31.12.2025, F2 31.10.2025)
+// AYNI sonucu verirdi (iki gün hiç eşit değil) → geçerdi; bu veride ≥ öteki fişi engelleyen sayar (ipucu 3 adım: kilit, ters öteki, ters kendisi) → kırmızı. Kart iletisi iki fişi TEK
+// dönemde ("Fişleri … 31.12.2025 ve öncesi") anlatmalı — gün başına ayrı grup yazan kod da kırmızı.
+const AYNI_GUN_KILITLER = [["L > D (31.03.2026)", "2026-03-31"], ["L = fiş tarihi (01.01.2026)", "2026-01-01"]];
+describe("KİLİT TUR 4b-2 — aynı günü düzelten iki fiş (2.5.1'de kilit kaldırılıp yeniden konmuş; 2.5.1'in önerdiği ikinci fiş yazılmış)", { skip }, () => {
+  for (const [yer, L] of AYNI_GUN_KILITLER) {
+    describe(`${yer}`, () => {
+      let durum = null;
+      before(async () => {
+        durum = await kur251({ fisSayisi: 1, kilit: L, ayniGun: true });
+        assert.equal(durum.fisler.length, 2, "2.5.1 iki fiş yazdı");
+        assert.deepEqual(durum.fisler.map(row => row.date), ["2026-01-01", "2026-01-01"], "iki fiş de 01.01.2026 (ikisi de 31.12.2025'i düzeltir)");
+      }, { timeout: 180_000 });
+      after(() => durum?.cleanup());
+
+      it("ipucu: öteki fiş 'daha geç' sayılmaz — adımlar [kilit 31.12.2025, ters kendisi], metin 1:1; kart iki fişi tek dönemde anlatır", { timeout: 120_000 }, async () => {
+        const t = await ac(durum);
+        try {
+          assert.equal(t.lockOf(), L, "kilit (2.5.1'den)");
+          assert.equal(t.active().length, 2, "iki etkin fiş");
+          const view = (await t.api.get(URL)).data;
+          const locked = view.vouchers.filter(voucher => voucher.tersKayit && voucher.tersKayit.serbest === false);
+          assert.equal(locked.length, 2, "iki fiş de kilitli dönemde");
+          for (const voucher of locked) {
+            assert.equal(voucher.duzelttigiGun, D1, `${voucher.noText}: düzelttiği gün`);
+            assert.doesNotMatch(voucher.tersKayit.neden, /daha geç günü düzelten/, `${voucher.noText}: aynı günü düzelten öteki fiş 'daha geç' sayılmaz`);
+            assert.deepEqual(voucher.tersKayit.adimlar.map(step => (step.tur === "kilit" ? `kilit ${step.gun}` : `ters ${step.fisler.map(row => row.id).join("+")}`)), [`kilit ${D1}`, `ters ${voucher.id}`], `${voucher.noText}: adımlar`);
+            ipucuBirebir(voucher.tersKayit.neden, voucher.tersKayit.adimlar, voucher.noText);
+            ozet.push(`aynı gün · ${yer} · ipucu ${voucher.noText} → ${voucher.tersKayit.adimlar.map(s => (s.tur === "kilit" ? `kilit ${dd(s.gun)}` : `ters ${s.fisler.map(f => f.no).join("+")}`)).join(" → ")}`);
+          }
+          const card = (await t.api.get("/api/workspace/ledger/lock")).data;
+          const clear = await t.lock("");
+          assert.equal(clear.status, 409, "Kilidi Kaldır reddedilir");
+          assert.equal(card.unlock.reason, metinOf(clear), "kart = ret iletisi");
+          assert.match(card.unlock.reason, new RegExp(`Fiş 2026-000001 .*ve Fiş 2026-000002 .*numaralı Kural Farkı Düzeltme Fişleri kilitli dönemin \\(${esc(dd(D1))} ve öncesi\\)`), "kart iki fişi tek dönemde anlatır");
+          const body = bodyOf(clear);
+          assert.deepEqual(body.adimlar.map(step => step.tur), ["kilit", "ters", "hedef"], "ret adımları: kilit 31.12.2025 → iki fiş tek adımda ters → hedef");
+          assert.equal(body.adimlar[1].fisler.length, 2, "iki fiş tek Ters Kaydet adımında");
+          birebir(body.ileti.neYapmali, body.adimlar, "ret");
+        } finally {
+          await t.close();
+        }
+      });
+
+      it("her fişin ipucu API'den yürür (kilit 31.12.2025 KABUL, Ters Kaydet 200); öteki fiş etkin kalır", { timeout: 300_000 }, async () => {
+        const probe = await ac(durum);
+        let ids;
+        try {
+          ids = (await probe.api.get(URL)).data.vouchers.map(voucher => voucher.id);
+        } finally {
+          await probe.close();
+        }
+        for (const id of ids) {
+          const t = await ac(durum);
+          try {
+            const voucher = (await t.api.get(URL)).data.vouchers.find(row => row.id === id);
+            const log = await yuru(t, voucher.tersKayit.adimlar, `${voucher.noText} ipucu`);
+            assert.deepEqual(t.active().map(row => row.id), ids.filter(other => other !== id), `${voucher.noText}: yalnız bu fiş ters kaydedildi, öteki etkin`);
+            ozet.push(`aynı gün · ${yer} · ipucu ${voucher.noText}: ${log}`);
+          } finally {
+            await t.close();
+          }
+        }
+      });
+    });
+  }
 });
