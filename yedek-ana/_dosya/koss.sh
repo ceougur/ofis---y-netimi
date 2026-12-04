@@ -37,7 +37,7 @@ go_den() { # ad tmp
   local oz; oz=$(ls -t $2/kahin-cari-*/ozet.json 2>/dev/null | head -1)
   if [ -z "$oz" ]; then echo "$(date -u +%H:%M) $1-go ozet.json BULUNAMADI ($2) — BİLİNMİYOR" >> "$K/ADIMLAR.txt"; return; fi
   python3 -I $SP/se2/go_denetim.py "$oz" $SU/test/bagimsiz/cari/senaryolar > "$K/$1-go.txt" 2>&1
-  echo "$(date -u +%H:%M) $1-go çıkış $? · $(tail -2 $K/$1-go.txt | tr '\n' ' ' | cut -c1-200)" >> "$K/ADIMLAR.txt"
+  rc=$?; echo "$(date -u +%H:%M) $1-go çıkış $rc · $(tail -2 $K/$1-go.txt | tr '\n' ' ' | cut -c1-200)" >> "$K/ADIMLAR.txt"
 }
 seyrek $SU $UC || exit 5
 [ "$(git -C $SU rev-parse HEAD)" = "$UC" ] || { echo "$(date -u +%H:%M) SU UÇTA DEĞİL — DURDU" >> "$K/ADIMLAR.txt"; exit 6; }

@@ -69,13 +69,13 @@ for parca in "$@"; do
   M5-U|M5-I)
     tz=UTC; [ ${parca: -1} = I ] && tz=Europe/Istanbul
     ( cd /tmp && TMPDIR=/dev/shm/d4a5-ana-tmp bash "$SP/yuk-kilit.sh" timeout -k 5 1800 python3 -I $D/betik/mut5.py $tz > $K/d4a5-mut-${parca}.konsol 2>&1 )
-    echo "$(date -u +%H:%M) d4a5-mut-$parca çıkış $? · $(grep -c ÖLDÜ $K/d4a5-mut-$parca.konsol) öldü · $(grep -c YAŞADI $K/d4a5-mut-$parca.konsol) yaşadı · $(grep -c EŞLEŞME $K/d4a5-mut-$parca.konsol) eşleşmedi" >> "$K/ADIMLAR.txt" ;;
+    rc=$?; echo "$(date -u +%H:%M) d4a5-mut-$parca çıkış $rc · $(grep -c ÖLDÜ $K/d4a5-mut-$parca.konsol) öldü · $(grep -c YAŞADI $K/d4a5-mut-$parca.konsol) yaşadı · $(grep -c EŞLEŞME $K/d4a5-mut-$parca.konsol) eşleşmedi" >> "$K/ADIMLAR.txt" ;;
   SN-U|SN-I)
     tz=UTC; [ ${parca: -1} = I ] && tz=Europe/Istanbul; tzd=$(echo $tz | tr '/' '-')
     V=/dev/shm/d4a5-ana-veri/sinif-$tzd; O=$D/cikti/sinif-takas-$tzd
     rm -rf "$V" && mkdir -p "$V/backups" && cp -a $SP/ana-kabul/temiz-100k/data "$V/data" || exit 1
     ( cd /tmp && TZ=$tz HUKUK_LICENSE_URL=http://127.0.0.1:9 OLCUM_PAROLA='Kapi-Olcum-2026!' TMPDIR=/dev/shm/d4a5-ana-tmp bash "$SP/yuk-kilit.sh" timeout -k 5 1700 node --disable-warning=ExperimentalWarning $D/betik/olc-sinif.mjs $AG "$V" $O.json takas > $O.log 2>&1 )
-    echo "$(date -u +%H:%M) d4a2345-sinif-$parca çıkış $? · çıktı $O.json" >> "$K/ADIMLAR.txt"
+    rc=$?; echo "$(date -u +%H:%M) d4a2345-sinif-$parca çıkış $rc · çıktı $O.json" >> "$K/ADIMLAR.txt"
     rm -rf "$V" ;;
   *) echo "$(date -u +%H:%M) bilinmeyen parça $parca" >> "$K/ADIMLAR.txt" ;;
   esac

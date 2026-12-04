@@ -28,7 +28,7 @@ for yan in taban yeni yeni taban; do
   rm -rf "$KOPYA" && cp -a "$SP/ana-kabul/temiz-100k" "$KOPYA" || { echo "$(date -u +%H:%M) H2: hız kopyası kurulamadı" >> "$K/ADIMLAR.txt"; exit 6; }
   echo "$(date -u +%H:%M) H2 hız $n $yan başladı · yük $(cut -d' ' -f1-3 /proc/loadavg)" >> "$K/ADIMLAR.txt"
   ( cd /tmp && TZ=UTC HUKUK_LICENSE_URL=http://127.0.0.1:9 TMPDIR=/dev/shm/bkt2-tmp timeout -k 5 900 node "$D/olc-bkt2.mjs" "$R" "$KOPYA" 5 > "$K/hiz2-$n-$yan.out" 2>&1 )
-  echo "$(date -u +%H:%M) H2 hız $n $yan çıkış $? · yük $(cut -d' ' -f1-3 /proc/loadavg)" >> "$K/ADIMLAR.txt"
+  rc=$?; echo "$(date -u +%H:%M) H2 hız $n $yan çıkış $rc · yük $(cut -d' ' -f1-3 /proc/loadavg)" >> "$K/ADIMLAR.txt"
   rm -rf "$KOPYA"
   [ $n -lt 4 ] && sleep 60
 done

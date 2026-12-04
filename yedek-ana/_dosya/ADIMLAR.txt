@@ -1,0 +1,97 @@
+12:08 PARÇA U başladı · yük 2.18 3.19 3.57
+12:08 b2-u-UTC çıkış 0 · [kanit] b2-u-UTC: GEÇTİ · çıkış 0 · 44/44 geçti, 0 başarısız, 0 iptal, 0 atlanan
+12:08 b2-u-Istanbul çıkış 0 · [kanit] b2-u-Istanbul: GEÇTİ · çıkış 0 · 44/44 geçti, 0 başarısız, 0 iptal, 0 atlanan
+12:08 PARÇA U bitti
+12:08 PARÇA E1 başladı · yük 2.44 3.20 3.57
+12:10 b2-senaryo-bkt2-rapor-merkezi-252-UTC çıkış 0 · [kanit] b2-senaryo-bkt2-rapor-merkezi-252-UTC: GEÇTİ · çıkış 0 · 48/48 geçti, 0 başarısız, 0 iptal, 0 atlanan
+12:11 b2-senaryo-bkt2-canli-252-UTC çıkış 1 · [kanit] b2-senaryo-bkt2-canli-252-UTC: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 12/13 geçti, 1 başarısız, 0 iptal, 0 atlanan
+12:14 b2-tarih-form-tarama-252-UTC çıkış 0 · [kanit] b2-tarih-form-tarama-252-UTC: GEÇTİ · çıkış 0 · 14/14 geçti, 0 başarısız, 0 iptal, 0 atlanan
+12:14 PARÇA E1 bitti
+12:14 YÜK YÜKSEK (4.50 3.93 3.77) — ERTELENDİ: E2 ve sonrası
+12:17 b2-zorla-z1-1 çıkış 0 · [kanit] b2-zorla-z1-1: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 12/13 geçti, 1 başarısız, 0 iptal, 0 atlanan ·   ✗ bağlantı koptu: ağsız 8 sn'de yeni bağlantı 1 (bağlıyken ≥ 2 olurdu)
+12:17 YÜK YÜKSEK — zorla z1-2 ertelendi
+12:17 NOT: b2-zorla-z1-1 satırındaki 'çıkış 0' yanlış (betikte $? date'ten sonra okundu); doğru sonuç kanit satırında: BAŞARISIZ çıkış 1
+12:19 b2-zorla-z1-2 çıkış 1 · [kanit] b2-zorla-z1-2: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 12/13 geçti, 1 başarısız, 0 iptal, 0 atlanan ·   ✗ bağlantı koptu: ağsız 8 sn'de yeni bağlantı 1 (bağlıyken ≥ 2 olurdu)
+12:20 b2-zorla-z2-1 çıkış 0 · [kanit] b2-zorla-z2-1: GEÇTİ · çıkış 0 · 13/13 geçti, 0 başarısız, 0 iptal, 0 atlanan ·   ✓ bağlantı koptu: ağsız 8 sn'de yeni bağlantı 0 (bağlıyken ≥ 2 olurdu)
+12:21 b2-zorla-z3-1 çıkış 0 · [kanit] b2-zorla-z3-1: GEÇTİ · çıkış 0 · 13/13 geçti, 0 başarısız, 0 iptal, 0 atlanan ·   ✓ bağlantı koptu: ağsız 8 sn'de yeni bağlantı 0 (bağlıyken ≥ 2 olurdu)
+12:21 YÜK YÜKSEK (4.06 3.70 3.69) — ERTELENDİ: E2 ve sonrası
+12:22 NOT: 12:08–12:14 U + E1 koşuları AJAN AĞACINDA (t252-bkt2-uc) — dosyalar ajan-agaci-1208/; bundan sonra bütün parçalar sınama ağacında (t252-bkt2-sinama1 = çalışma dalı + BKT-2 + test yarışı düzeltmesi + CI listesi) baştan
+12:22 PARÇA U başladı · yük 2.77 3.39 3.59
+12:22 b2-u-UTC çıkış 0 · [kanit] b2-u-UTC: GEÇTİ · çıkış 0 · 44/44 geçti, 0 başarısız, 0 iptal, 0 atlanan
+12:23 b2-u-Istanbul çıkış 0 · [kanit] b2-u-Istanbul: GEÇTİ · çıkış 0 · 44/44 geçti, 0 başarısız, 0 iptal, 0 atlanan
+12:23 PARÇA U bitti
+12:23 PARÇA E1 başladı · yük 2.82 3.37 3.58
+12:25 b2-senaryo-bkt2-rapor-merkezi-252-UTC çıkış 0 · [kanit] b2-senaryo-bkt2-rapor-merkezi-252-UTC: GEÇTİ · çıkış 0 · 48/48 geçti, 0 başarısız, 0 iptal, 0 atlanan
+12:26 b2-senaryo-bkt2-canli-252-UTC çıkış 0 · [kanit] b2-senaryo-bkt2-canli-252-UTC: GEÇTİ · çıkış 0 · 13/13 geçti, 0 başarısız, 0 iptal, 0 atlanan
+12:29 b2-tarih-form-tarama-252-UTC çıkış 0 · [kanit] b2-tarih-form-tarama-252-UTC: GEÇTİ · çıkış 0 · 14/14 geçti, 0 başarısız, 0 iptal, 0 atlanan
+12:29 PARÇA E1 bitti
+12:29 YÜK YÜKSEK (5.91 4.83 4.14) — ERTELENDİ: E2 ve sonrası
+12:52 PARÇA E2 başladı · yük 3.54 2.77 2.98
+12:55 b2-senaryo-bkt2-rapor-merkezi-252-Istanbul çıkış 0 · [kanit] b2-senaryo-bkt2-rapor-merkezi-252-Istanbul: GEÇTİ · çıkış 0 · 48/48 geçti, 0 başarısız, 0 iptal, 0 atlanan
+12:56 b2-senaryo-bkt2-canli-252-Istanbul çıkış 0 · [kanit] b2-senaryo-bkt2-canli-252-Istanbul: GEÇTİ · çıkış 0 · 13/13 geçti, 0 başarısız, 0 iptal, 0 atlanan
+12:58 b2-tarih-form-tarama-252-Istanbul çıkış 0 · [kanit] b2-tarih-form-tarama-252-Istanbul: GEÇTİ · çıkış 0 · 14/14 geçti, 0 başarısız, 0 iptal, 0 atlanan
+12:58 PARÇA E2 bitti
+12:58 PARÇA G başladı · yük 3.54 3.32 3.17
+12:59 b2-senaryo-grup-raporu-252-UTC çıkış 0 · [kanit] b2-senaryo-grup-raporu-252-UTC: GEÇTİ · çıkış 0 · 50/50 geçti, 0 başarısız, 0 iptal, 0 atlanan
+13:00 b2-senaryo-bkt1-cari-252-UTC çıkış 0 · [kanit] b2-senaryo-bkt1-cari-252-UTC: GEÇTİ · çıkış 0 · 43/43 geçti, 0 başarısız, 0 iptal, 0 atlanan
+13:01 b2-senaryo-grup-raporu-252-Istanbul çıkış 0 · [kanit] b2-senaryo-grup-raporu-252-Istanbul: GEÇTİ · çıkış 0 · 50/50 geçti, 0 başarısız, 0 iptal, 0 atlanan
+13:02 b2-senaryo-bkt1-cari-252-Istanbul çıkış 0 · [kanit] b2-senaryo-bkt1-cari-252-Istanbul: GEÇTİ · çıkış 0 · 43/43 geçti, 0 başarısız, 0 iptal, 0 atlanan
+13:02 PARÇA G bitti
+13:02 PARÇA N başladı · yük 2.13 2.85 3.02
+13:02 b2-npm-bkt1-bildirim-UTC çıkış 0 · [kanit] b2-npm-bkt1-bildirim-UTC: GEÇTİ · çıkış 0 · 23/23 geçti, 0 başarısız, 0 iptal, 0 atlanan
+13:07 b2-npm-tarih-elle-UTC çıkış 0 · [kanit] b2-npm-tarih-elle-UTC: GEÇTİ · çıkış 0 · 30/30 geçti, 0 başarısız, 0 iptal, 0 atlanan
+13:07 PARÇA N bitti
+13:07 YÜK YÜKSEK (4.58 3.40 3.16) — ERTELENDİ: ES ve sonrası
+13:11 YÜK YÜKSEK (4.07 3.15 3.08) — ERTELENDİ: ES ve sonrası
+13:13 PARÇA ES başladı · yük 3.32 3.21 3.11
+13:13 kopya /dev/shm/bkt2-eski = 3e9de8d40
+13:13 eski kopyaya yalnız yeni / değişen test dosyaları kondu (9; yardımcı / fikstür değişmedi)
+13:13 b2-eski-u-UTC çıkış 1 · [kanit] b2-eski-u-UTC: BAŞARISIZ (çıkış 1; 16 başarısız, 0 iptal) · çıkış 1 · 28/44 geçti, 16 başarısız, 0 iptal, 0 atlanan
+13:14 b2-eski-u-Istanbul çıkış 1 · [kanit] b2-eski-u-Istanbul: BAŞARISIZ (çıkış 1; 16 başarısız, 0 iptal) · çıkış 1 · 28/44 geçti, 16 başarısız, 0 iptal, 0 atlanan
+13:14 PARÇA ES bitti
+13:14 PARÇA EE başladı · yük 3.58 3.27 3.13
+13:16 b2-eski-senaryo-bkt2-rapor-merkezi-252-UTC çıkış 1 · [kanit] b2-eski-senaryo-bkt2-rapor-merkezi-252-UTC: BAŞARISIZ (çıkış 1; 41 başarısız, 0 iptal) · çıkış 1 · 7/48 geçti, 41 başarısız, 0 iptal, 0 atlanan
+13:17 b2-eski-senaryo-bkt2-canli-252-UTC çıkış 1 · [kanit] b2-eski-senaryo-bkt2-canli-252-UTC: BAŞARISIZ (çıkış 1; 5 başarısız, 0 iptal) · çıkış 1 · 4/9 geçti, 5 başarısız, 0 iptal, 0 atlanan
+13:19 b2-eski-tarih-form-tarama-252-UTC çıkış 0 · [kanit] b2-eski-tarih-form-tarama-252-UTC: GEÇTİ · çıkış 0 · 14/14 geçti, 0 başarısız, 0 iptal, 0 atlanan
+13:20 b2-eski-senaryo-grup-raporu-252-UTC çıkış 1 · [kanit] b2-eski-senaryo-grup-raporu-252-UTC: BAŞARISIZ (çıkış 1; 4 başarısız, 0 iptal) · çıkış 1 · 46/50 geçti, 4 başarısız, 0 iptal, 0 atlanan
+13:20 PARÇA EE bitti
+13:20 YÜK YÜKSEK (5.19 5.08 4.06) — ERTELENDİ: MUT ve sonrası
+13:23 PARÇA MUT başladı · yük 3.20 4.13 3.84
+13:23 kopya /dev/shm/bkt2-mut = 3d48b8f2a
+13:31 b2-mut-UTC çıkış 1 · [kanit] b2-mut-UTC: BELİRSİZ (özet satırı tanınmadı) · çıkış 0 · özet yok
+13:31 PARÇA MUT bitti
+13:31 BITTI MUT
+13:53 PARÇA H başladı · yük 1.36 2.78 3.27
+13:53 hız 1 taban başladı · yük 1.36 2.78 3.27
+13:54 hız 1 taban çıkış 0 · yük 1.15 2.30 3.04
+13:55 hız 2 yeni başladı · yük 4.06 2.89 3.20
+14:22 H DURDURULDU (ana oturum): 2. ölçüm 13:55'ten beri özel kilidi alamadı (ajanların paylaşılan kilitli koşuları); satır başı yükü 4.06 > 2 → GEÇERSİZ; ABBA ajanlar sakinken baştan (dinlenmeli kilitle)
+23:05 kopya /dev/shm/sa-bkt2 = 3d48b8f2a (yeniden kuruldu)
+23:05 kopya /dev/shm/bkt2-eski = 3e9de8d40 (yeniden kuruldu)
+23:29 H2: özel kilit bekleniyor (en çok 2400 sn) · yük 1.97 2.77 2.98
+23:40 H2: özel kilit alındı · yük 2.01 2.18 2.57 — 90 sn dinlenme
+23:41 H2 başladı (özel kilit tek sefer) · yük 0.47 1.62 2.33
+23:41 H2 hız 1 taban başladı · yük 0.47 1.62 2.33
+23:42 H2 hız 1 taban çıkış 0 · yük 0.89 1.58 2.28
+23:43 H2 hız 2 yeni başladı · yük 0.32 1.29 2.14
+23:44 H2 hız 2 yeni çıkış 0 · yük 0.91 1.31 2.10
+23:45 H2 hız 3 yeni başladı · yük 0.33 1.07 1.97
+23:45 H2 hız 3 yeni çıkış 0 · yük 0.80 1.09 1.93
+23:46 H2 hız 4 taban başladı · yük 0.29 0.89 1.81
+23:47 H2 hız 4 taban çıkış 0 · yük 0.79 0.94 1.78
+23:47 H2 BITTI
+23:49 BB: ağaç birleşim etiketinde değil
+23:49 BB: yerel etiket t252-bkt2-birlesim yanlış commit'teydi (ana ağaç ucu 4caab465d — git -C ana tag HEAD); aa7d9ac8c'ye düzeltildi (yerel, gönderilmemiş)
+23:49 BB PARÇA BL başladı · yük 1.73 1.17 1.76
+00:24 BB: kapsayıcı ~00:13 yenilendi, BL yarıda kaldı (sonuç yok); /dev/shm/sa-bkt2-b t252-bkt2-birlesim'den yeniden kuruldu; BL BU BK BE baştan
+00:24 BB PARÇA BL başladı · yük 2.22 2.60 2.37
+00:24 bb-liste-UTC çıkış 0 · [kanit] bb-liste-UTC: GEÇTİ · çıkış 0 · 54/54 geçti, 0 başarısız, 0 iptal, 0 atlanan
+00:24 BB PARÇA BL bitti
+00:24 BB PARÇA BU başladı · yük 2.22 2.60 2.37
+00:24 bb-u-UTC çıkış 0 · [kanit] bb-u-UTC: GEÇTİ · çıkış 0 · 44/44 geçti, 0 başarısız, 0 iptal, 0 atlanan
+00:24 bb-u-Istanbul çıkış 0 · [kanit] bb-u-Istanbul: GEÇTİ · çıkış 0 · 44/44 geçti, 0 başarısız, 0 iptal, 0 atlanan
+00:24 BB PARÇA BU bitti
+00:24 BB PARÇA BK başladı · yük 2.10 2.57 2.36
+00:26 bb-kilit4b1-UTC çıkış 0 · [kanit] bb-kilit4b1-UTC: GEÇTİ · çıkış 0 · 189/189 geçti, 0 başarısız, 0 iptal, 0 atlanan
+00:26 BB PARÇA BK bitti
+00:26 BB PARÇA BE başladı · yük 2.09 2.44 2.33
