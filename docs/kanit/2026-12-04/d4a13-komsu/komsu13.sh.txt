@@ -1,0 +1,27 @@
+#!/bin/bash
+# D4a TUR 13 — 9.1 komşu testleri (iki TZ, son kod). Liste: git grep taraması (O1: pinnedOld / S127 / oldRulePinned / ledgerPlans* / Excel'de ödenmiş / SUR7; O2: sıfırlama kapsamı +
+# şema kapısı + geri yükleme — ders 10) + kaynak tarayıcılar (ders 58) + bu turun üç yeni testi. Parça başına tek TZ (her parça < 30 dk beklenir).
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-a507ce995fd66ff2e
+FILES=(
+  test/devir-d4a13-o1.test.mjs test/devir-d4a13-o2.test.mjs test/devir-d4a13-sifirla-kapsam.test.mjs test/devir-d4a4-kilit-istisna.test.mjs
+  test/acilis-sinir-250.test.mjs test/defter-hiz-esdegerlik-250.test.mjs test/defter-hiz-esdegerlik-tur1d-250.test.mjs test/defter-kaynak-iz-250.test.mjs
+  test/devir-d4a10-sur7.test.mjs test/devir-d4a9-sur7.test.mjs test/iade-kesinti-tarama-249.test.mjs test/kapali-kart-ekstre-tarihi-250.test.mjs
+  test/kural-farki-duzeltme-250.test.mjs test/mi2-kuyruk-girdisi-251.test.mjs test/obligation-input-250.test.mjs test/rapor-220.test.mjs
+  test/s127-tek-kez-250.test.mjs test/supheli-kuyruk-defter-250.test.mjs test/tablodan-aktar-244.test.mjs test/tyk-kapanis-250.test.mjs
+  test/c7b-sifirla-kdv-mahsup-250.test.mjs test/devir-d4a12-is5.test.mjs test/devir-d2-yedek-250.test.mjs test/devir-d4a1-taban.test.mjs
+  test/sirketler-217.test.mjs test/sema-kapisi-bs7.test.mjs test/banka-210-gg-geri-yukle.test.mjs test/yedek-220.test.mjs
+  test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/yazim-duzeni.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs
+)
+D=$W/docs/kanit/2026-12-04/d4a13-komsu
+mkdir -p $D /dev/shm/d4a13-tmp
+cd $W || exit 1
+printf '%s\n' "${FILES[@]}" > $D/liste.txt
+for tz in "$@"; do
+  TZA=$(echo $tz | tr '/' '-')
+  echo "=== $tz başla $(date -u +%H:%M:%S) yük $(cut -d' ' -f1-3 /proc/loadavg)"
+  TZ=$tz HUKUK_LICENSE_URL=http://127.0.0.1:9 TMPDIR=/dev/shm/d4a13-tmp KANIT_DIR=$D bash /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/yuk-kilit.sh timeout -k 5 1700 node $W/tools/kanit.mjs kos d4a13-komsu-$TZA -- node --disable-warning=ExperimentalWarning --test --test-concurrency=1 --test-reporter=spec --test-reporter-destination=$D/komsu-$TZA.spec --test-reporter=tap --test-reporter-destination=stdout "${FILES[@]}" > $D/komsu-$TZA.konsol 2>&1
+  echo "=== $tz çıkış $? bitiş $(date -u +%H:%M:%S)"
+  grep -E "^# (tests|pass|fail|cancelled|skipped)" $D/komsu-$TZA.konsol | tr '\n' ' '; echo
+  grep -E "^not ok" $D/komsu-$TZA.konsol | head
+done
+echo "KOMSU13 BITTI"
