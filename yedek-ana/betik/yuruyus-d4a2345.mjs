@@ -23,6 +23,7 @@ const store = app.store;
 const browser = await chromium.launch({ env: { ...process.env, LANG: "tr_TR.UTF-8" } });
 const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: "tr-TR", deviceScaleFactor: 1 });
 await context.addInitScript(() => document.addEventListener("DOMContentLoaded", () => document.head.appendChild(Object.assign(document.createElement("style"), { textContent: "#hof-license-bar,.hof-license-notice{display:none!important}" }))));
+await context.clock.setFixedTime(new Date("2027-01-10T09:00:00.000Z")); // ikinci koşu (04.12): ilk koşuda tarayıcı gerçek tarihteydi → rapor "Bu Yıl" 2026 açıldı
 const page = await context.newPage();
 page.setDefaultTimeout(60000);
 const errors = [];
@@ -80,9 +81,20 @@ try {
     await pause(300);
     await page.click(`${TOP} button[type="submit"]`);
     await pause(2500);
-    const ekranIleti = await page.evaluate(() => [...document.querySelectorAll(".hof-modal-backdrop.is-visible, .hof-toast, [role=alert], .hof-form-error, .hof-error")].map(x => x.innerText.replace(/\n{2,}/g, "\n").trim()).filter(Boolean).slice(-3));
+    const ekranIleti = await page.evaluate(sel => [...document.querySelectorAll(`${sel} *`)].filter(x => x.children.length === 0 && /değiştirilemez|Değiştirilemez/.test(x.textContent || "")).map(x => x.textContent.trim()).slice(0, 4), TOP);
     const turSonra = store.get("SELECT type FROM accounts WHERE id = ?", devirCari.id)?.type;
     return { goruntu: await shot("tur-degistir-iletisi"), ekranIleti, turSonra };
+  });
+  await adim("kilit-ac-api", async () => {
+    const once = await api("/api/workspace/ledger/lock");
+    const r = await api("/api/admin/period-lock", { method: "PUT", body: { lockedUntil: "" } });
+    const sonra = await api("/api/workspace/ledger/lock");
+    return { onceKilit: once?.lockedUntil, devirBase: once?.devirBase, unlock: once?.unlock, yanit: { hata: r?.hata, status: r?.status, kod: r?.data?.code, ileti: r?.data?.ileti }, sonraKilit: sonra?.lockedUntil };
+  });
+  await adim("kilitli-tarihli-hareket-api", async () => {
+    const r = await api(`/api/workspace/accounts/${devirCari.id}/entries`, { method: "POST", body: { kind: "debt", amount: 10, date: "2026-12-15", note: "yürüyüş denemesi" } });
+    const sayi = store.get("SELECT COUNT(*) AS n FROM account_entries WHERE account_id = ? AND note = 'yürüyüş denemesi'", devirCari.id)?.n;
+    return { yanit: { hata: r?.hata, status: r?.status, kod: r?.data?.code, ileti: r?.data?.ileti }, yazilanSatir: sayi };
   });
   await adim("banka-genel-bakis", async () => {
     await page.evaluate(() => window.HOF.bank.open());
@@ -110,8 +122,18 @@ try {
     await rcSettle();
     const tablo = await rcTable();
     const f = await shot("mizan-yeni-yil");
-    const satir590 = (tablo?.rows || []).filter(r => r.some(c => /^59[01]\b/.test(c)));
-    return { goruntu: f, satir: tablo?.rows?.length ?? null, basliklar: tablo?.heads, satir590, toplam: tablo?.foot };
+    const donem = await page.evaluate(sel => document.querySelector(`${sel} .hof-rc`)?.innerText.match(/\d{2}\.\d{2}\.\d{4} – \d{2}\.\d{2}\.\d{4}/)?.[0] || "", TOP);
+    const ozet = await page.evaluate(sel => (document.querySelector(`${sel} .hof-rc`)?.innerText || "").split("\n").slice(0, 40).join(" | ").slice(0, 900), TOP);
+    return { goruntu: f, donem, satir: tablo?.rows?.length ?? null, basliklar: tablo?.heads, ilkSatirlar: tablo?.rows?.slice(0, 3), toplam: tablo?.foot, ozet };
+  });
+  await adim("hesap-mizani-yeni-yil", async () => {
+    await page.evaluate(() => window.HOF.reportCenter.open("hesap-mizani"));
+    await rcSettle();
+    const tablo = await rcTable();
+    const f = await shot("hesap-mizani-yeni-yil");
+    const satir59 = (tablo?.rows || []).filter(r => r.some(c => /^59\d\b|^5[0-9]{2}\b/.test(c)));
+    const donem = await page.evaluate(sel => document.querySelector(`${sel} .hof-rc`)?.innerText.match(/\d{2}\.\d{2}\.\d{4} – \d{2}\.\d{2}\.\d{4}/)?.[0] || "", TOP);
+    return { goruntu: f, donem, satir: tablo?.rows?.length ?? null, basliklar: tablo?.heads, satir5xx: satir59, toplam: tablo?.foot };
   });
   await adim("evrak-listesi-ve-devir-karti", async () => {
     await page.evaluate(() => window.HOF.cheques.open());
