@@ -24,16 +24,16 @@ Yedek dalı `claude/ajan-252-d4a7` (her commit'ten sonra gönderildi). TASLAK �
 | İş 3 evrak künyesi verisi | BİTTİ | f2bd2f3b3 | görünüm D5 |
 | İş 4 v2.5.1 zinciri hacmi | YAPILMADI — SONRAKİ DEVİR TURUNA | — | görev metni izin veriyor; bu devamda da yapılmaz (FARK 3-4) |
 | İş 5 kâhin — taban tarafı | BİTTİ | 2ef131997 (`d4a7-kahin/*-eski-*`) | cari / defter iki TZ; sürücü (iki TZ'yi içinde koşar) |
-| İş 5 kâhin — yeni kod tarafı | YARIM (hiç koşmadı — kesildi) | — | bu devamda koşulur (§14) |
+| İş 5 kâhin — yeni kod tarafı | YARIM (hiç koşmadı — kesildi) → devamda BİTTİ | 704ddaec4, 3f1bbb2ab, e7a9648f5 | cari / defter tabanla AYNI; sürücüde 3 senaryo değişti — neden `pos-bekleyen` (§14) |
 | İş 6 HIZ | YAPILMADI (DOĞRULANMADI — kilit dolu, yük > 2) | §11 | ana oturum ölçer (FARK 3-3) |
 | İş 7 mutasyon | BİTTİ (19 / 19, iki TZ) | 98445dccb, 4438f33fa | 7ad41dd7b'de; 1b8cedd14'ün test kancası değişikliğinden sonra `bekleyen-sinifi` bu devamda yeniden koşulur |
 | İş 8 tam test parça 1 / 2 | BİTTİ (birer kırmızı — test kancası) | 2ef131997 (`d4a7-tam/*-7ad41dd*`) | düzeltme aea12545d / 1b8cedd14; son kodda yeniden koşu bu devamda |
-| İş 8 tam test parça 3 / 4 | YAPILMADI (kilit beklerken kesildi) | — | bu devamda (§15) |
+| İş 8 tam test parça 3 / 4 | YAPILMADI (kilit beklerken kesildi) → devamda BİTTİ | 704ddaec4 (1931/1931), 24cf84f94 (1635/1635) | parça 1 / 2 kırmızıları son kodda iki TZ 22/22 (9c3656841) — §15 |
 | Kabul: yeni testler tabanda kırmızı | BİTTİ | ed5f30c92, c619836d4, 4438f33fa | iki TZ |
 | Kabul: yeni kodda yeşil iki TZ | BİTTİ (7ad41dd7b) | ffe7acd83, 4438f33fa | |
 | Kabul: devirsiz Mutabakat bayt bayt | BİTTİ | e453ec2f1 | |
 | Kabul: 100 bin takas kancasız done, Mutabakat yeşil | BİTTİ | ce27689b8 | iki TZ |
-| Kuru birleşim | BİTTİ 7ad41dd7b'de | §8 | son uçta yeniden (§16) |
+| Kuru birleşim | BİTTİ 7ad41dd7b'de; son uçta (704ddaec4) yeniden BİTTİ | §8, 60ea48047 | çakışma yok (§16) |
 
 ## 1. Değişen gözlenebilir davranış (önce → sonra)
 
@@ -188,13 +188,79 @@ ESKİ kod: `git worktree add --detach --no-checkout /dev/shm/<benzersiz>/eski t2
 
 YOK (bu turda kararların söylemediği para / kapama ayrışması çıkmadı). BM-D4A7-1 (POS 108.NN açılışı, §12) para / kapama kuralına dokunmuyor: K bakiyesi aynen devreder ve komisyon Aralık'ta kalır — iki seçenek yalnız yazım yeri / dosya sınırı ile 'devir yapılamaz' sınırının kalıp kalmayacağıdır; baş mimar para kuralı sayarsa §12'deki A / B ve örnek sayılarla sorulur (ders 43).
 
+## 14. KÂHİN KARŞILAŞTIRMASI (İş 5; TUR 6 §14 yöntemi — `docs/kanit/2026-12-04/d4a7d-kahin/`)
+
+Taban = `t252-d4a7-taban` (d30be786e; kanıt 2ef131997 `docs/kanit/2026-12-03/d4a7-kahin/*-eski-*`). Yeni = 46a4f6d48 (ürün kodu 1b8cedd14 içeriği; ağaç temiz). Karşılaştırma betiği `d4a7d-kahin/betik-cmp-kahin.py.txt`, çıktısı `karsilastirma-eski-yeni.txt`: (1) sürücünün her TZ'deki `<senaryo>.fark.json` dosyaları bayt bayt; (2) `ozet.json` program yolu ve süre alanları dışında; (3) konsol çıktısı süre / yol ayıklanarak satır satır.
+
+| Koşu | TZ | Taban | Yeni | Sonuç |
+|---|---|---|---|---|
+| `test:kahin-cari` | UTC | 29333/29333 | 29333/29333 | AYNI (konsolda yalnız npm sürüm bildirimi satırı fazla) |
+| `test:kahin-cari` | Europe/Istanbul | 29333/29333 | 29333/29333 | AYNI (konsol 0 farklı satır) |
+| `test:kahin-defter` | UTC | 187/187 | 187/187 | AYNI (konsol 0 farklı satır) |
+| `test:kahin-defter` | Europe/Istanbul | 187/187 | 187/187 | AYNI (konsol 0 farklı satır) |
+| muhasebe sürücüsü (iki TZ tek koşuda) | ikisi | 18878/19466 · 154 başarısız · 434 atlanan | 19230/19838 · 164 başarısız · 444 atlanan | 171 senaryonun 168'i bayt bayt AYNI; 3 senaryo × 2 TZ değişti (aşağıda) |
+
+Sürücünün konsolunda 320 satır farklı görünür: senaryolar paralel koştuğu için satır SIRASI koşudan koşuya değişiyor (ör. [0] eski `rastgele-1 [TZ=UTC]` ↔ yeni `rastgele-1 [TZ=Europe/Istanbul]`, sayılar aynı); karşılaştırmanın yetkili kısmı fark.json ve ozet.json'dur.
+
+`ozet.say` taban → yeni: AYNI 18424 → 18764 (+340), U 454 → 466 (+12), SINIFLANMADI 4 → 8 (+4), ÖLÇÜLEMEDİ 412 → 422 (+10), P 24 / K 90 / R 24 / SUSMA 22 aynen; redFark 4 → 10 (+6), bekleyenOlay 982 → 860, F06 etiketi 40 → 52.
+
+Değişen senaryolar (iki TZ'de aynı; eski / yeni fark.json `d4a7d-kahin/fark-json/`):
+- `s23-devir-pos-valor-kg6` ve `s72-s21-pos-valor-resmi-tatil`: K'de bankaya geçmemiş POS tahsilatı var. Tabanda ön izleme boştu ve devir sürüyordu; yeni kodda ön izlemenin yeni DURDURUR maddesi `pos-bekleyen` devri 409 ile reddediyor → sürücü satırı PROGRAM_REDDETTI (kâhin devri bekliyor, program reddetti; red farkı). POS tutarları 970,00 ve 196,00 TL. NEDEN: bu turun BİLEREK getirdiği bilinen sınır (§1 madde 1, §12 BM-D4A7-1, §23).
+- `rastgele-7`: aynı neden (POS 2.242,04 TL; red farkı). Devir durunca sürücü bu kez devirsiz dosyanın yıl sonu satırlarını (`bil_arsiv` / `mz_arsiv`) değerlendirir; orada C4 carisi program 1.186.069 ↔ kâhin 1.176.069 kuruş (+100,00 TL) → SINIFLANMADI (her TZ'de +2 = +4). Bu fark devir kodundan DEĞİL: S-SUR7-1 sınıfı (Excel'den gelen "ödenen" tutarın yükleme günü kaydı; kodu S-SUR7-2 kararını bekliyor) — tabanda devir sürdüğü için bu satırlar ölçülmüyordu (ÖLÇÜLEMEDİ'den görünür hâle geçti).
+- Başka hiçbir senaryoda, hiçbir hesap / cari satırında sayı değişmedi; 'bekleyen' sınıfının kalkması ve evrak bağı alt sorgusu sürücüde fark üretmedi.
+
+Yorum: program bu turda amaçlandığı gibi davranıyor (yeni durma nedeni, kâhinin devri beklediği yerde devri reddediyor). Ampirik not (§12 için): sürücünün 4 rastgele senaryosundan 1'i bu sınıra takılıyor — Aralık sonu POS satışı sıradan bir durum; Seçenek B (sınır kalsın) gerçek müşteride sık görülür.
+
+SONRAKİ KÂHİN BAKIMINA (ana oturum toplu bakıma alır; kâhin kodu bu turda okunmadı / değişmedi):
+1. BM-D4A7-1 kararından sonra 'K'de bankaya geçmemiş POS tahsilatı varken devir' beklentisi: A seçilirse kâhin devri bekler ve 108.NN açılışını hesaplar; B seçilirse kâhin bu durumda DURDURUR bekler (bugünkü red farkı +6 kalkar).
+2. Sürücüye etiket: devir durduğunda arşiv mizanı / bilanço satırındaki S-SUR7-1 farkı için P-D-EXCEL (ya da S-SUR7-2 kararının etiketi) — bugün SINIFLANMADI düşüyor.
+
+Not defterinde üzerine yazılan yarım dosyalar (kesintiden kalan; kanıt sayılmadı): `/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a7/cikti/kahin-yeni.txt` (yalnız başlık satırı vardı) ve `/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a7/kahin/kahin-cari-yeni-UTC.out` (0 bayt) — bu devamın koşuları üzerine yazdı.
+
+## 15. TAM TEST (İş 8; UTC, `--test-concurrency=1`, `test/**/*.test.mjs` 782 dosya, LC_ALL=C sıralı, 196 / 196 / 196 / 194; her parça ayrı `kanit.mjs kos` kaydı)
+
+| Parça | Commit (ürün kodu) | Zaman (UTC) | Süre | Sonuç | Kanıt |
+|---|---|---|---|---|---|
+| 1 / 4 | 7ad41dd7b | 03.12 23:02 | 940 sn | 1856/1857 — 1 kırmızı | `docs/kanit/2026-12-03/d4a7-tam/` (2ef131997) |
+| 2 / 4 | 7ad41dd7b | 03.12 23:18 | 1279 sn | 1571/1572 — 1 kırmızı | aynı |
+| 3 / 4 | 46a4f6d48 (= 1b8cedd14) | 04.12 00:27–00:47 | 1219 sn | 1931/1931 GEÇTİ | `docs/kanit/2026-12-04/d4a7d-tam/d4a7d-tam-p3.*` (704ddaec4) |
+| 4 / 4 | 46a4f6d48 (= 1b8cedd14) | 04.12 00:54–01:12 (00:47–00:54 başka işin özel ölçüm kilidini bekledi) | 1086 sn | 1635/1635 GEÇTİ | `d4a7d-tam-p4.*` (24cf84f94) |
+| Toplam | | | 4524 sn | 6993/6995; iptal 0, atlanan 0 | |
+
+Parça 1 / 2'nin iki kırmızısı: `test/banka-210-post-statik.test.mjs` ("K6 statik … gerçek kod": devir işçisinin bu turda eklenen YALNIZ TEST kancası `boz: "bag"` izin listesinde yoktu) ve `test/devir-d4a4-kilit-istisna.test.mjs` (kancanın UPDATE gövdesi `to_status` kaynak taramasına takılıyordu). İkisi de TABANDA kırmızı DEĞİL — bu turun kancasından; düzeltme aea12545d (izin listesine gerekçeli satır) ve 1b8cedd14 (kanca önce SELECT ile satırı bulur, UPDATE yalnız `WHERE rowid = ?`). SON kodda (46a4f6d48) bu iki dosya + `devir-d4a7-bekleyen-sinifi` yeniden: UTC 22/22, Europe/Istanbul 22/22 (`d4a7d-tam/d4a7d-kirmizi-yeniden-*`, 9c3656841). Parça 1 / 2'nin kalan dosyaları 7ad41dd7b'de koştu; 7ad41dd7b → 1b8cedd14 farkı yalnız test kancası ve izin listesi (§2), bu yüzden son kodda yinelenmedi.
+Şema kapısı ve geri yükleme komşuları (ders 10): `sema-kapisi-bs7`, `banka-210-gg-geri-yukle`, `geri-yukleme-uyari-244`, `isgecmisi-230-geri-yukleme-yetki`, `whatsapp-dk8-bekletti-geri-yukleme-248` parçalarda koştu, GEÇTİ.
+
+## 16. KURU BİRLEŞİM — SON UÇ
+
+§8'e bakın: son uçta (704ddaec4) KİLİT 4b-1 (273454fe4) ve BKT-2 (3acada96d) ile `git merge-tree` çıkış 0, çakışma yok. Ondan sonraki commit'ler yalnız kanıt / rapor (`server`, `client`, `test` farkı BOŞ).
+
+## 16a. TARAMA (değişen ortak yardımcıların komşuları; `grep -r` ile, tahminle değil)
+
+| Tanımlayıcı | Ürün dosyaları | Testler |
+|---|---|---|
+| evrak bağı alt sorgusu (`CHEQUE_BOND_SQL`) | yalnız `server/lib/integrity.mjs` | "evrak bağı" geçen testler: ux18-cek-fatura-244, s160-iptal-yollari-250, supheli-kuyruk-defter-250, takvim-govde-250, kilit-izi-alanlar-250, devir-d4a7-bekleyen-sinifi; `ledger/integrity` çağıran 180 test — hepsi tam testte (§15) GEÇTİ; devirsiz Mutabakat bayt bayt (§10) |
+| `linksAfterTwoFiles` / `linksAfter(` | `devir/plan-reader.mjs` | devir-d4a7-yenile-okuyucu |
+| `reverseFirst` | `plan-reader.mjs`, `preflight.mjs` | `test/kilit-mutasyon-251.mjs` (elle koşulan mutasyon betiği; N8 `from` metni değişti) |
+| `preflightFacts` | `plan-reader.mjs`, `preflight.mjs` | devir-d4a7-kural-farki-etkin-fis |
+| `devirPreflight` | `plan-worker.mjs`, `report.mjs`, `preflight.mjs` | devir-d3-ileti-tum, kilit2-ileti-adimlari-251, devir-d4a7-on-izleme-nedenleri, devir-d3-plan, devir-d3-stok |
+| `tersKayitKSonrasiOlgusu` | `plan-reader.mjs`, `preflight.mjs`, `routes/devir.mjs` | (dolaylı: devir-d4a7-on-izleme-nedenleri) |
+| `devirTakasIletisi` | `app.mjs`, `iletiler.mjs`, `preflight.mjs`, `routes/devir.mjs` | devir-d4a6-iletiler, devir-d3-ileti-tum, devir-d4b2-ileti, devir-d3-ileti |
+| `tahsilFisi` | `apply.mjs`, `plan.mjs` | devir-d4a7-evrak-kunye |
+| `etkinFisler` | `plan-reader.mjs`, `preflight.mjs` | kilit2-ileti-adimlari-251 |
+| `row.kabul` | `routes/devir.mjs` | devir-d4b1-hiz-olcum, devir-d4b1-uygula, devir-d4a7-bekleyen-sinifi, devir-d4b1-durma |
+| `pos-bekleyen` | apply, iletiler, preflight, routes/devir | devir-d3-ileti-tum, devir-d4a7-on-izleme-nedenleri, devir-d4b2-ileti, banka-210-ertelenen |
+| `atanmamis-banka` | iletiler, preflight, routes/devir | devir-d4a6-iletiler, devir-d4b2-takas, devir-d3-ileti-tum, devir-d4a7-on-izleme-nedenleri, devir-d4a5-atanmamis, devir-d4b2-ileti |
+| `ters-kayit-k-sonrasi` | preflight | devir-d4b2-takas, devir-d4a7-on-izleme-nedenleri |
+
+Listedeki `*.test.mjs` dosyalarının hepsi tam testte (§15) GEÇTİ. `test/kilit-mutasyon-251.mjs` npm test kümesinde değil (hiçbir test / iş akışı çağırmıyor); bu turda koşusu kayıtlı değil → DOĞRULANMADI (§21).
+
 ## 17. GÖÇ
 
 KULLANILMADI (göç 64 yazılmadı; evrak numarası mevcut `archive_refs` biçiminin `arsiv.no` alanına yazılır).
 
 ## 18. v2.5.1 ZİNCİRİ (İş 4)
 
-YAPILMADI — zaman, zorunlu işlere (0–3) ve kanıtlara (5–8) verildi; görev metni gereği SONRAKİ DEVİR TURUNA (§19). TUR 6'nın v2.5.1 zincir testi bu turun tam testinde koşuldu (§15).
+YAPILMADI — zaman, zorunlu işlere (0–3) ve kanıtlara (5–8) verildi; görev metni gereği SONRAKİ DEVİR TURUNA (§19). Kesintiden sonraki devamda da YAPILMADI (devam görev metni FARK 4). TUR 6'nın v2.5.1 zincir testi bu turun tam testinde koşuldu ve GEÇTİ (§15).
 
 ## 19. SONRAKİ DEVİR TURUNA
 
@@ -209,18 +275,24 @@ YAPILMADI — zaman, zorunlu işlere (0–3) ve kanıtlara (5–8) verildi; gör
 
 ## 21. DOĞRULANMADI
 
-- HIZ (§11) — kilit dolu; betik yolu yukarıda.
+- HIZ (§11; H1–H7) — ölçülmedi (devam görev metni FARK 3: ana oturum ölçer); betik ve komut §11'de.
+- `linksAfterTwoFiles`'ın 1 M satırda belleği (≤K madde kimliklerini bellekte küme olarak tutuyor) — ölçülmedi; okuyucu bugün hiçbir ürün yolunda çağrılmıyor (Devri Yenile D4c TUR 2'de bağlar).
+- Ön izlemenin üç yeni DURDURUR cümlesi ekranda OKUNMADI (ekran yürüyüşü yok; cümleler §5'te testten AYNEN).
+- `test/kilit-mutasyon-251.mjs` (elle koşulan kilit mutasyon betiği; N8 `from` metni değişti) bu turda koşulmadı.
+- Muhasebe sürücüsünün POS senaryolarında (s23, s72, rastgele-7) devir bu turdan sonra hiç uygulanmıyor → bu senaryolarda devirli dosyanın satırları artık ölçülmüyor (ÖLÇÜLEMEDİ +10; §14).
 - Windows: yeni testler dosya silmez / taşımaz / kilitlemez (ders 48 kapsamı dışı); Windows koşusu ana oturumda CI ile.
 
 ## 22. DENENMEYEN
 
 - İş 4 (v2.5.1 zinciri hacmi) — §18.
+- İş 6 HIZ — §11 (ana oturum).
+- Tam test yalnız UTC (iki TZ'de yalnız değişen / kırmızı dosyalar, yeni testler, kâhin); Windows CI.
 - Ekran yürüyüşü: bu tur ekrana dokunmadı (`client/**` yazılmadı); ön izleme maddeleri ekranda mevcut DURDURUR listesiyle gösterilir — ekran görüntüsü alınmadı (D5 / ana oturum yürüyüşü).
 - 30 / 20 eşzamanlı kullanıcı, 1 M satır (son aday).
 
 ## 23. BİLİNEN SINIRLAR
 
-- Bankaya geçmemiş POS tahsilatı olan şirkette devir YAPILAMAZ (ön izlemede açıkça durur) — BM-D4A7-1'e kadar.
+- Bankaya geçmemiş POS tahsilatı olan şirkette devir YAPILAMAZ (ön izlemede açıkça durur) — BM-D4A7-1'e kadar. Muhasebe sürücüsünde 4 rastgele senaryonun 1'i (rastgele-7) ve iki POS valör senaryosu bu sınıra takılıyor (§14: red farkı 4 → 10).
 - Tanımı silinmiş banka alt hesabında (102.00 / 108.00 dışı) bakiye olan şirkette devir yapılamaz (öncekiyle aynı; artık ön izlemede görünür).
 
 ## 24. CI listesine eklenecek
@@ -244,7 +316,6 @@ YOK — yeni testlerin hepsi `test/**/*.test.mjs` (npm test kümesi; CI'de kendi
 - Evrak künyesi: arşiv başvurusunda `no` (tahsil fişi numarası, ör. `BNK-2026-000002`), `tarih` (asıl verilme günü), `yil` — kartın "Bankada Tahsilde" etiketinde numara gösterimi D5'te.
 - Plan JSON'unda evrak satırı `tahsilFisi: { kayit, no, tarih }` (yalnız banka durumu) — Devir Raporu'nda gösterilebilir.
 
-## SÜREN KOŞU (taslak)
+## SÜREN KOŞU
 
-04.12 00:05 UTC (ilk ajan): tam test parça 3 / 4 ve kâhin yeni kodda — kesintide YARIM kaldı (sonuç yok, kanıt sayılmaz).
-04.12 (devam ajanı): parça 1 / 2 kırmızılarının son kodda yeniden koşusu BİTTİ (00:27, iki TZ 22/22); tam test parça 3 / 4 BİTTİ (00:27–00:47, 1931/1931). SÜREN: parça 4 / 4 (kod `/dev/shm/d4a7d-tam/kod` 46a4f6d48; çıktı `scratchpad/d4a7/cikti/tam-4.txt`, kanıt `scratchpad/d4a7/kanit-tam/2026-12-04/`) ve kâhin yeni kodda defter UTC (sonra sürücü, cari / defter İstanbul; çıktı `scratchpad/d4a7/kahin/kahin-*-yeni-*.out`) — ikisi de başka işin özel ölçüm kilidini bekliyor (00:47 UTC).
+HEPSİ BİTTİ (04.12.2026 01:12 UTC). Kesintideki yarım koşular (parça 3 / 4, kâhin yeni kod) bu devamda baştan koşuldu: parça 3 / 4 1931/1931, parça 4 / 4 1635/1635, kâhin yeni kod iki TZ (§14, §15). Arka planda iş yok; `/dev/shm/d4a7d-tam/kod` kopyası (bu devamın) kaldırıldı.
