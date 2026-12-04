@@ -99,7 +99,40 @@ Ekran görüntüsü ALINMADI (ekran yürüyüşü ana oturumda — §17 DENENMEY
 AYNI (8ab25614a7a78741, §7).
 
 ## 6. KÂHİN KARŞILAŞTIRMASI — SÜREN
-## 7. HIZ — SÜREN
+## 7. HIZ (İş 7; temiz-100k kopyası, devirli = programın kendi devri (mahsup 51 ay → ön izleme → kuru koşu → takas, yeni yıl Mutabakat 92 / 92); `flock -x -w 3600 olcum.lock`;
+UTC eski-önce 18:24–18:40, İstanbul yeni-önce 18:40–18:56; HER koşu başında / sonunda yük ≤ 2 → hepsi GEÇERLİ; olay döngüsü en çok ms; ilk çağrı soğuk)
+Değişen yollar: Genel Bakış (5d), cari detay (5c), evrak kartı (5b), cari türü (5b), Şirket Verisini Sıfırla (5a). Değerler ms; 3 çağrı = soğuk / 2. / 3.
+| TZ | yol | eski (taban) ms 3 çağrı · medyan · döngü en çok · özet / durum | yeni ms 3 çağrı · medyan · döngü en çok · özet / durum | medyan farkı |
+|---|---|---|---|---|
+| UTC | devirsiz-genelBakis | 13225 / 150 / 145 · 150 · 13220 · 200 8ab25614a7a78741 | 10759 / 130 / 130 · 130 · 10763 · 200 8ab25614a7a78741 | -13.3% |
+| UTC | devirsiz-cariDetay | 206 / 198 / 189 · 198 · 196 · 200 45e6c163a4b37ca5 | 170 / 161 / 170 · 170 · 167 · 200 45e6c163a4b37ca5 | -14.1% |
+| UTC | devirsiz-evrakKarti | 13 / 2 / 2 · 2 · 11 · 200 4df2685c06984dbf | 8 / 2 / 1 · 2 · 7 · 200 4df2685c06984dbf | +0.0% |
+| UTC | devirsiz-cariTuru | 91 ·  · 89 · 200 | 83 ·  · 82 · 200 | -8.8% |
+| UTC | devirsiz-sifirla | 4315 ·  · 0 · 200 0 | 4651 ·  · 0 · 200 0 | +7.8% |
+| UTC | sifirla-devirsiz:yük | 1.67 1.73 1.71 ·  ·  · | 1.43 1.65 1.68 ·  ·  · |  |
+| Europe-Istanbul | devirsiz-genelBakis | 14230 / 134 / 133 · 134 · 14235 · 200 8ab25614a7a78741 | 10429 / 145 / 134 · 145 · 10427 · 200 8ab25614a7a78741 | +8.2% |
+| Europe-Istanbul | devirsiz-cariDetay | 181 / 201 / 198 · 198 · 196 · 200 45e6c163a4b37ca5 | 181 / 171 / 172 · 172 · 169 · 200 45e6c163a4b37ca5 | -13.1% |
+| Europe-Istanbul | devirsiz-evrakKarti | 4 / 2 / 2 · 2 · 0 · 200 4df2685c06984dbf | 4 / 2 / 2 · 2 · 0 · 200 4df2685c06984dbf | +0.0% |
+| Europe-Istanbul | devirsiz-cariTuru | 106 ·  · 104 · 200 | 93 ·  · 91 · 200 | -12.3% |
+| Europe-Istanbul | devirsiz-sifirla | 4393 ·  · 0 · 200 0 | 4367 ·  · 0 · 200 0 | -0.6% |
+| Europe-Istanbul | sifirla-devirsiz:yük | 0.95 1.09 1.34 ·  ·  · | 0.74 1.09 1.36 ·  ·  · |  |
+| UTC | devirli-genelBakis | 709 / 49 / 50 · 50 · 708 · 200 7078d74b5ed53d73 | 697 / 42 / 39 · 42 · 696 · 200 94a91ae92f7102a1 | -16.0% |
+| UTC | devirli-cariDetay | 26 / 14 / 14 · 14 · 13 · 200 f47c7b3277e0f8cb | 15 / 11 / 11 · 11 · 0 · 200 06d036da4f5e9c47 | -21.4% |
+| UTC | devirli-evrakKarti | 4 / 2 / 2 · 2 · 0 · 200 427e83302763fe24 | 3 / 1 / 1 · 1 · 0 · 200 427e83302763fe24 | -50.0% |
+| UTC | devirli-cariTuru | 4 ·  · 0 · 409 devir-account-type | 3 ·  · 0 · 409 devir-account-type | -25.0% |
+| UTC | devirli-sifirla | 744 ·  · 0 · 200 3 | 717 ·  · 0 · 200 2026-12-31 0 | -3.6% |
+| UTC | devirli:yük | 1.78 1.73 1.71 · 1.25 1.43 1.57 ·  · | 1.24 1.41 1.56 · 1.56 1.35 1.46 ·  · |  |
+| Europe-Istanbul | devirli-genelBakis | 672 / 37 / 36 · 37 · 671 · 200 7078d74b5ed53d73 | 772 / 39 / 35 · 39 · 771 · 200 94a91ae92f7102a1 | +5.4% |
+| Europe-Istanbul | devirli-cariDetay | 13 / 17 / 13 · 13 · 0 · 200 f47c7b3277e0f8cb | 14 / 10 / 10 · 10 · 0 · 200 06d036da4f5e9c47 | -23.1% |
+| Europe-Istanbul | devirli-evrakKarti | 3 / 1 / 1 · 1 · 0 · 200 427e83302763fe24 | 5 / 1 / 1 · 1 · 0 · 200 427e83302763fe24 | +0.0% |
+| Europe-Istanbul | devirli-cariTuru | 3 ·  · 0 · 409 devir-account-type | 3 ·  · 0 · 409 devir-account-type | +0.0% |
+| Europe-Istanbul | devirli-sifirla | 832 ·  · 0 · 200 3 | 607 ·  · 0 · 200 2026-12-31 0 | -27.0% |
+| Europe-Istanbul | devirli:yük | 1.25 1.30 1.35 · 1.30 1.24 1.30 ·  · | 1.17 1.13 1.34 · 1.39 1.32 1.36 ·  · |  |
+SONUÇ: ölçülebilir kötüleşme YOK. Devirsiz özetler (Genel Bakış 8ab25614…, cari detay 45e6c163…, evrak 4df2685c…) taban = yeni (bayt bayt aynı yanıt); devirli Genel Bakış ve
+cari detay özetleri BEKLENEN biçimde farklı (Bu Ay devir açılışsız; devir satırı editable false); devirli evrak kartı özeti aynı (100 bin veride Ocak'ta işlem görmüş devir evrakı
+yok — 5b'nin evrak dalı bu veride çalışmıyor, DENENMEYEN). Sıfırlama devirsiz UTC +%7,8 / İstanbul −%0,6 (tek ölçüm, iki sırada ters yön — gürültü); devirli sıfırlama yeni
+yolda kilit + pruneThrough ikinci işlemi eklendi, yine de taban'dan kısa (vat 3 → 0, kilit '' → 31.12.2026). 'devirli-cariTuru' 100 bin veride TUR 9 dalına düşüyor (açık kalemli
+cari) — 5b'nin yeni dalı (kapalı kartlı cari) bu veride ÖLÇÜLMEDİ (küçük veride test var). Ham çıktı `docs/kanit/2026-12-04/d4a12-hiz/`.
 ## 8. MUTASYON (İş 5 testi; her mutant ayrı, iki TZ; kopya /dev/shm/d4a12-mut = a6e9a963e + son test; betik `docs/kanit/2026-12-04/d4a12-mutasyon/mutasyon.py.txt`)
 | mutant | ne | UTC | İstanbul |
 |---|---|---|---|

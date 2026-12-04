@@ -1,0 +1,411 @@
+{
+ "load": "1.24 1.41 1.56",
+ "drafts": 424,
+ "failed": 0,
+ "olcum": {
+  "devirsiz-genelBakis": {
+   "status": 200,
+   "ms": [
+    10759,
+    130,
+    130
+   ],
+   "medyan": 130,
+   "donguEnCok": 10763,
+   "ozet": "8ab25614a7a78741",
+   "satir": null,
+   "url": "/api/workspace/overview"
+  },
+  "devirsiz-cariDetay": {
+   "status": 200,
+   "ms": [
+    170,
+    161,
+    170
+   ],
+   "medyan": 170,
+   "donguEnCok": 167,
+   "ozet": "45e6c163a4b37ca5",
+   "satir": null,
+   "url": "/api/workspace/accounts/account-d002cfb7-3833-49e3-bf65-2efc30940e4f"
+  },
+  "devirsiz-evrakKarti": {
+   "status": 200,
+   "ms": [
+    8,
+    2,
+    1
+   ],
+   "medyan": 2,
+   "donguEnCok": 7,
+   "ozet": "4df2685c06984dbf",
+   "satir": null,
+   "url": "/api/workspace/cheques/cheque-dd57c1dd-844e-4351-ac53-d93b860b7352"
+  },
+  "devirli-genelBakis": {
+   "status": 200,
+   "ms": [
+    697,
+    42,
+    39
+   ],
+   "medyan": 42,
+   "donguEnCok": 696,
+   "ozet": "94a91ae92f7102a1",
+   "satir": null,
+   "url": "/api/workspace/overview"
+  },
+  "devirli-cariDetay": {
+   "status": 200,
+   "ms": [
+    15,
+    11,
+    11
+   ],
+   "medyan": 11,
+   "donguEnCok": 0,
+   "ozet": "06d036da4f5e9c47",
+   "satir": null,
+   "url": "/api/workspace/accounts/account-caf2ff1d-4d85-4508-a41f-248ddfae844d"
+  },
+  "devirli-evrakKarti": {
+   "status": 200,
+   "ms": [
+    3,
+    1,
+    1
+   ],
+   "medyan": 1,
+   "donguEnCok": 0,
+   "ozet": "427e83302763fe24",
+   "satir": null,
+   "url": "/api/workspace/cheques/cheque-dd57c1dd-844e-4351-ac53-d93b860b7352"
+  },
+  "devirli-cariTuru": {
+   "status": 409,
+   "ms": [
+    3
+   ],
+   "donguEnCok": 0,
+   "kod": "devir-account-type"
+  },
+  "devirli-sifirla": {
+   "status": 200,
+   "ms": [
+    717
+   ],
+   "donguEnCok": 0,
+   "kilit": "2026-12-31",
+   "vat": 0
+  }
+ },
+ "mahsup": [
+  {
+   "month": "2021-01",
+   "status": 409
+  },
+  {
+   "month": "2021-02",
+   "status": 409
+  },
+  {
+   "month": "2021-03",
+   "status": 409
+  },
+  {
+   "month": "2021-04",
+   "status": 409
+  },
+  {
+   "month": "2021-05",
+   "status": 409
+  },
+  {
+   "month": "2021-06",
+   "status": 409
+  },
+  {
+   "month": "2021-07",
+   "status": 409
+  },
+  {
+   "month": "2021-08",
+   "status": 409
+  },
+  {
+   "month": "2021-09",
+   "status": 409
+  },
+  {
+   "month": "2021-10",
+   "status": 409
+  },
+  {
+   "month": "2021-11",
+   "status": 409
+  },
+  {
+   "month": "2021-12",
+   "status": 409
+  },
+  {
+   "month": "2022-01",
+   "status": 409
+  },
+  {
+   "month": "2022-02",
+   "status": 409
+  },
+  {
+   "month": "2022-03",
+   "status": 409
+  },
+  {
+   "month": "2022-04",
+   "status": 409
+  },
+  {
+   "month": "2022-05",
+   "status": 409
+  },
+  {
+   "month": "2022-06",
+   "status": 409
+  },
+  {
+   "month": "2022-07",
+   "status": 409
+  },
+  {
+   "month": "2022-08",
+   "status": 409
+  },
+  {
+   "month": "2022-09",
+   "status": 409
+  },
+  {
+   "month": "2022-10",
+   "status": 200
+  },
+  {
+   "month": "2022-11",
+   "status": 200
+  },
+  {
+   "month": "2022-12",
+   "status": 200
+  },
+  {
+   "month": "2023-01",
+   "status": 200
+  },
+  {
+   "month": "2023-02",
+   "status": 200
+  },
+  {
+   "month": "2023-03",
+   "status": 200
+  },
+  {
+   "month": "2023-04",
+   "status": 200
+  },
+  {
+   "month": "2023-05",
+   "status": 200
+  },
+  {
+   "month": "2023-06",
+   "status": 200
+  },
+  {
+   "month": "2023-07",
+   "status": 200
+  },
+  {
+   "month": "2023-08",
+   "status": 200
+  },
+  {
+   "month": "2023-09",
+   "status": 200
+  },
+  {
+   "month": "2023-10",
+   "status": 200
+  },
+  {
+   "month": "2023-11",
+   "status": 200
+  },
+  {
+   "month": "2023-12",
+   "status": 200
+  },
+  {
+   "month": "2024-01",
+   "status": 200
+  },
+  {
+   "month": "2024-02",
+   "status": 200
+  },
+  {
+   "month": "2024-03",
+   "status": 200
+  },
+  {
+   "month": "2024-04",
+   "status": 200
+  },
+  {
+   "month": "2024-05",
+   "status": 200
+  },
+  {
+   "month": "2024-06",
+   "status": 200
+  },
+  {
+   "month": "2024-07",
+   "status": 200
+  },
+  {
+   "month": "2024-08",
+   "status": 200
+  },
+  {
+   "month": "2024-09",
+   "status": 200
+  },
+  {
+   "month": "2024-10",
+   "status": 200
+  },
+  {
+   "month": "2024-11",
+   "status": 200
+  },
+  {
+   "month": "2024-12",
+   "status": 200
+  },
+  {
+   "month": "2025-01",
+   "status": 200
+  },
+  {
+   "month": "2025-02",
+   "status": 200
+  },
+  {
+   "month": "2025-03",
+   "status": 200
+  },
+  {
+   "month": "2025-04",
+   "status": 200
+  },
+  {
+   "month": "2025-05",
+   "status": 200
+  },
+  {
+   "month": "2025-06",
+   "status": 200
+  },
+  {
+   "month": "2025-07",
+   "status": 200
+  },
+  {
+   "month": "2025-08",
+   "status": 200
+  },
+  {
+   "month": "2025-09",
+   "status": 200
+  },
+  {
+   "month": "2025-10",
+   "status": 200
+  },
+  {
+   "month": "2025-11",
+   "status": 200
+  },
+  {
+   "month": "2025-12",
+   "status": 200
+  },
+  {
+   "month": "2026-01",
+   "status": 200
+  },
+  {
+   "month": "2026-02",
+   "status": 200
+  },
+  {
+   "month": "2026-03",
+   "status": 200
+  },
+  {
+   "month": "2026-04",
+   "status": 200
+  },
+  {
+   "month": "2026-05",
+   "status": 200
+  },
+  {
+   "month": "2026-06",
+   "status": 200
+  },
+  {
+   "month": "2026-07",
+   "status": 200
+  },
+  {
+   "month": "2026-08",
+   "status": 200
+  },
+  {
+   "month": "2026-09",
+   "status": 200
+  },
+  {
+   "month": "2026-10",
+   "status": 200
+  },
+  {
+   "month": "2026-11",
+   "status": 200
+  },
+  {
+   "month": "2026-12",
+   "status": 200
+  }
+ ],
+ "onIzleme2Ms": 14816,
+ "onIzleme2State": "done",
+ "onIzleme2Durdurur": [],
+ "dryMs": 44154,
+ "dryState": "done",
+ "dryKirmizi": [],
+ "onIzleme3Ms": 15290,
+ "onIzleme3State": "done",
+ "onIzleme3Durdurur": [],
+ "takasMs": 45006,
+ "takasState": "done",
+ "takasNedenler": null,
+ "yeniYilMutabakatMs": 2649,
+ "yeniYilMutabakat": {
+  "toplam": 92,
+  "yesil": 92,
+  "kirmizi": []
+ },
+ "loadEnd": "1.56 1.35 1.46"
+}

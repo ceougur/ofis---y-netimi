@@ -1,0 +1,63 @@
+{
+ "load": "1.43 1.65 1.68",
+ "drafts": 424,
+ "failed": 0,
+ "olcum": {
+  "devirsiz-genelBakis": {
+   "status": 200,
+   "ms": [
+    11291,
+    116,
+    113
+   ],
+   "medyan": 116,
+   "donguEnCok": 11291,
+   "ozet": "8ab25614a7a78741",
+   "satir": null,
+   "url": "/api/workspace/overview"
+  },
+  "devirsiz-cariDetay": {
+   "status": 200,
+   "ms": [
+    141,
+    134,
+    139
+   ],
+   "medyan": 139,
+   "donguEnCok": 133,
+   "ozet": "45e6c163a4b37ca5",
+   "satir": null,
+   "url": "/api/workspace/accounts/account-d002cfb7-3833-49e3-bf65-2efc30940e4f"
+  },
+  "devirsiz-evrakKarti": {
+   "status": 200,
+   "ms": [
+    6,
+    1,
+    1
+   ],
+   "medyan": 1,
+   "donguEnCok": 0,
+   "ozet": "4df2685c06984dbf",
+   "satir": null,
+   "url": "/api/workspace/cheques/cheque-dd57c1dd-844e-4351-ac53-d93b860b7352"
+  },
+  "devirsiz-cariTuru": {
+   "status": 200,
+   "ms": [
+    83
+   ],
+   "donguEnCok": 82,
+   "kod": ""
+  },
+  "devirsiz-sifirla": {
+   "status": 200,
+   "ms": [
+    4651
+   ],
+   "donguEnCok": 0,
+   "kilit": "",
+   "vat": 0
+  }
+ }
+}
