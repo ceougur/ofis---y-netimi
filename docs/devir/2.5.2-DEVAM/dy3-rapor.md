@@ -255,6 +255,7 @@ YOK (para / defter kuralı yorumu gerektiren bir ayrışma çıkmadı).
 | `/dev/shm/dy3-kmutg` (worktree) | İş 7 D (T1–T9, `.git`'li) | SİLİNDİ (worktree remove --force) |
 | `/dev/shm/dy3-v251` (worktree, seyrek, `v2.5.1`) | İş 8 veri üretimi | SİLİNDİ (worktree remove --force) |
 | `/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/dy3/v251/veri` | İş 8 üretilen veri (9,5 MB) | SİLİNDİ |
+| `/dev/shm/dy3-zincir` (`UTC` / `Europe-Istanbul` alt klasörleri) | İş 8 zincirin çalışma kopyaları | SİLİNDİ |
 | `/dev/shm/dy3-cal-kuru` (`git archive fb6c9295e`) | İş 11 çalışma dalı karşılaştırması | SİLİNDİ |
 | `/dev/shm/dy3-surucu-t9`, `/dev/shm/dy3-surucu-sin` | İş 5 sürücü çıktıları | SİLİNDİ |
 | `/dev/shm/dy3-veri-t9-UTC`, `/dev/shm/dy3-veri-sin-UTC`, `/dev/shm/dy3-veri-t9-Europe-Istanbul`, `/dev/shm/dy3-veri-sin-Europe-Istanbul` | İş 9 veri kopyaları | SİLİNDİ (her biri koşusundan hemen sonra) |
@@ -262,7 +263,7 @@ YOK (para / defter kuralı yorumu gerektiren bir ayrışma çıkmadı).
 `git worktree prune --dry-run` boş (dy3 artığı yok); `/dev/shm`'de yalnız `dy3-sin` kaldı. Not defterindeki `scratchpad/dy3/` (betikler, ham konsol çıktıları, kanit.mjs kayıtları) duruyor; depoya giden kopyaları `docs/kanit/2026-12-04/dy3-d4a10/`'da.
 
 ## YEDEK DALI
-`git ls-remote origin claude/ajan-252-dy3` (bu bölüm yazılmadan hemen önce): `3280cb9239ea762d43899861c306bb1994f0bf9a` (İş 9 kanıtı). Bu rapor commit'i onun üstüne gönderilir; son karma devir iletisinde. Bütün gönderimler zorlamasız kabul edildi; çalışma dalına / master'a / etiketlere gönderim YOK.
+`git ls-remote origin claude/ajan-252-dy3` (bu bölüm yazılmadan hemen önce): `3280cb9239ea762d43899861c306bb1994f0bf9a` (İş 9 kanıtı). Rapor commit'i 69253bfd41a6c1cf0f6fbc14633c51d8c49d88e6 olarak gönderildi (`ls-remote` ile okundu); bu satırı düzelten commit onun üstünde — son karma devir iletisinde. Bütün gönderimler zorlamasız kabul edildi; çalışma dalına / master'a / etiketlere gönderim YOK.
 
 ## ANA OTURUMUN YENİDEN KOŞMASI İÇİN EN KISA PARÇA
 İş 1'in dört yeni testi, sınama ağacında (kayıt `is1/dy3-is1-yeni-<TZ>.json`, ~20 sn / TZ; BEKLENEN 25 / 25):
