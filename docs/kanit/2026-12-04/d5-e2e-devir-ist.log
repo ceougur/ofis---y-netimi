@@ -1,4 +1,4 @@
-(node:6898) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(node:17248) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
   ✓ ön koşul: cari bakiyesi 1.000 (1.200 − 500 + 300) — 1000
   ✓ Yönetim'de 'Yıl Sonu Devri' sekmesi var
@@ -55,12 +55,12 @@
   ✓ Geri Al: devirden sonra girilen kayıtlar bölümü
   ✓ Geri Al düğmesi boş formda pasif
   ✓ Geri Al: şirket kodu kutusu 001 ile dolu gelir
+  ✓ devirden sonra kayıt var → ikinci onay kutusu görünür
+  ✓ ikinci onay sayısıyla: “1 kaydın kaybolmasını kabul ediyorum”
   ✓ kayıt varken ikinci onaysız Geri Al pasif
   ✓ nedeni görünür
   ✓ form dolu → Geri Al açık
-(node:6898) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-(Use `node --trace-warnings ...` to show where the warning was created)
-2026-12-04T03:00:28.250Z [WARN] Yarıda kalan devri geri alma (2026) açılışta tamamlandı: arşiv kaydı kaldırıldı, arşiv klasörü /dev/shm/d5-tmp/destekofis-d5-devir-7T40c2/data/arsiv/silinen/2027-01-05T07-00-00-000Z/2026 yerine taşındı.
+2026-12-04T03:00:29.292Z [WARN] Yarıda kalan devri geri alma (2026) açılışta tamamlandı: arşiv kaydı kaldırıldı, arşiv klasörü /dev/shm/d5-tmp/destekofis-d5-devir-hAa7wJ/data/arsiv/silinen/2027-01-05T07-00-00-000Z/2026 yerine taşındı.
   ✓ Geri Al'da program yeniden başladı (2)
   ✓ Geri Al: şirketin verisi devir öncesiyle AYNI (veri özeti)
   ✓ 2026 arşivi listeden kalktı
@@ -72,4 +72,4 @@
   ✓ yetkisiz: sihirbaz çizilmez
   ✓ sayfa hatası yok ()
 
-senaryo-d5-devir-252: 68 denetim geçti, 0 başarısız
+senaryo-d5-devir-252: 70 denetim geçti, 0 başarısız

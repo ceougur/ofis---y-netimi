@@ -1,12 +1,12 @@
-(node:9372) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(node:18602) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
   ✓ veri üreten program v2.5.1
-  ✓ 2.5.1'de sayılar: müşteri 2350, tedarikçi -600, kasa 21350, stok 8
-  ✓ göçten sonra sayılar aynı (müşteri 2350, kasa 21350)
+  ✓ 2.5.1'de sayılar: müşteri 1850, tedarikçi -600, kasa 21350, stok 8
+  ✓ göçten sonra sayılar aynı (müşteri 1850, kasa 21350)
   ✗ beklenmeyen: page.waitForSelector: Timeout 20000ms exceeded.
 Call log:
 [2m  - waiting for locator('#adm-devir [data-devir-durum]') to be visible[22m
 
-    at /home/user/ofis---y-netimi/.claude/worktrees/agent-a56c8e16f02901553/test/e2e/senaryo-d5-v251-devir-252.mjs:138:14
+    at /home/user/ofis---y-netimi/.claude/worktrees/agent-a56c8e16f02901553/test/e2e/senaryo-d5-v251-devir-252.mjs:141:14
 
 senaryo-d5-v251-devir-252: 3 denetim geçti, 1 başarısız

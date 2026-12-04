@@ -1,20 +1,21 @@
-(node:7514) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(node:17707) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
   ✓ veri üreten program v2.5.1
-  ✓ 2.5.1'de sayılar: müşteri 2350, tedarikçi -600, kasa 21350, stok 8
-  ✓ göçten sonra sayılar aynı (müşteri 2350, kasa 21350)
+  ✓ 2.5.1'de sayılar: müşteri 1850, tedarikçi -600, kasa 21350, stok 8
+  ✓ göçten sonra sayılar aynı (müşteri 1850, kasa 21350)
   ✓ 2.5.1 verisi Ön Denetim: ekran = API (durdurur 0/0, uyarı 2/2: Program Yeniden Başlatılacak, Aralık Belgeleri Tamamlandı mı?)
   ✓ “Program Yeniden Başlatılacak”: başlık ekranda, iç kod yok
   ✓ “Aralık Belgeleri Tamamlandı mı?”: başlık ekranda, iç kod yok
   ✓ İleri durumu nedenlere uygun (0 durduran)
   ✓ program yeniden başladı (1)
-  ✓ müşteri: arşiv 2.100 / çalışma yılı 2.350 — 2100 / 2350
+  ✓ müşteri: arşiv 1.600 / çalışma yılı 1.850 — 1600 / 1850
+  ✓ çek EGE-1 (500,00, vade 15.02.2027) arşivde ve çalışma yılında aynı durumda — portfolio / portfolio
   ✓ tedarikçi: −600 / −600 — -600 / -600
   ✓ kasa: arşiv 21.400 / çalışma yılı 21.350 — 21400 / 21350
   ✓ stok: arşiv 6 / çalışma yılı 8 — 6 / 8
-  ✓ arşivde cari kartı 2.100,00 bakiyeyle
+  ✓ arşivde cari kartı 1.600,00 bakiyeyle
   ✓ arşiv kipinde 'bu dönem arşivde' notu yok
-  ✓ arşivde cari kartında yazma düğmesi yok (yazma: —; görünen düğmeler: ×, ← Liste, Yazdır, Ayrıntılı Ekstre, Tümünü Gör, Tümü 3, Borç 2, Alacak 1, Tahsilat / Ödeme 1, Taksit 0, Fatura, Fatura, Listeye Dön, Kapat)
+  ✓ arşivde cari kartında yazma düğmesi yok (yazma: —; görünen düğmeler: ×, ← Liste, Yazdır, Ayrıntılı Ekstre, Tümünü Gör, Tümü 4, Borç 2, Alacak 2, Tahsilat / Ödeme 1, Taksit 0, Fatura, Fatura, ↗, Listeye Dön, Kapat)
   ✓ sayfa hatası yok ()
 
-senaryo-d5-v251-devir-252: 16 denetim geçti, 0 başarısız
+senaryo-d5-v251-devir-252: 17 denetim geçti, 0 başarısız
