@@ -263,7 +263,8 @@ describe("ORTA-2 — Grup Özeti 'Bu Dönemde Ödeme Yapanlar' işaretli TOPLAM 
 // KILAVUZ (BM-DKBKT2-1 (4) — BAŞ MİMAR KARARI: kılavuzun Cari Listesi / Grup Özeti Tahsilat cümlesi bu turda; ders 42: PDF kaynakla birlikte). Kaynak (HTML) ve programın
 // içindeki PDF (client/kilavuz) aynı cümleyi taşır. Satırlar /\r?\n/ ile (ders 27); PDF metni bağımlılıksız okunur (test/pdf-metin.mjs — Windows'ta da koşar).
 describe("Kılavuz: Cari Listesi'nin Grup Özeti ve Tahsilat Dönemi maddeleri — Tahsilat Excel'den gelen önceden ödeneni içerir (HTML = PDF)", () => {
-  const flat = text => text.normalize("NFKC").replace(/[’‘]/g, "'").replace(/\s+/g, " ");
+  // PDF metninde kalın yazının (<b>…</b>) sonu ayrı parçadır: "Yapanlar 'da" — kesme işaretinden önceki boşluk yok sayılır.
+  const flat = text => text.normalize("NFKC").replace(/[’‘]/g, "'").replace(/\s+/g, " ").replace(/ '/g, "'");
   const CUMLELER = [
     "seçtiğiniz dönemdeki tahsilatı (nakit, POS, havale / EFT, çek, senet ve Excel'den gelen önceden ödenen) görünür",
     "Tahsilat, Excel'den gelen önceden ödenen tutarı da içerir; yalnız önceden ödemesi olan cari de Bu Dönemde Ödeme Yapanlar'da görünür.",
