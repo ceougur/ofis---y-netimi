@@ -119,3 +119,19 @@ Parçalar birlikte 42 mutantı TAM BİR KEZ kapsar (12 + 12 + 9 + 9).
 - SAĞLAMA (arşiv kopyasının A–C sonuçları gerçek mi): mutantsız arşiv kopyasında A–C'nin 13 test dosyası (kilit4b1 hariç) UTC `77 / 77 GEÇTİ, 0 atlanan` (`dy3-kmut-mutantsiz-arsiv-UTC.*`) → A–C'deki kırmızılar ortamdan değil mutanttan; `kilit4b1` arşiv kopyasında `tests 0` (`dy3-kmut-kilit4b1-atlanir-UTC.*` — kanit.mjs 'BELİRSİZ (hiç test koşmadı)').
 - SONUÇ (İş 7): 42 mutant × iki TZ → 39 YAKALANDI (A–C arşiv kopyasında 30 + D `.git`'li kopyada 9) + 3 GEÇERSİZ (M10, M11, N2 — bilinen). BEKLENENLE AYNI. Bilinen üçlü DIŞINDA geçersiz ya da gerçekten yaşayan mutant YOK → YÜKSEK YOK.
 - ARAÇ ZAYIFLIĞI (DÜŞÜK — test aracı bakımı, D4a TUR 11 İş K'ya ana oturum kararıyla): `kilit-mutasyon-251.mjs` 'tests 0' / atlanmış koşuyu 'YAŞIYOR' diye raporluyor (doğru) ama NEDENİNİ ('test atlandı') yazmıyor; görev metnindeki `git archive` yöntemi T1–T9 için GEÇERSİZ bir kopya kuruyor (aracın başlık yorumu da `git archive` diyor). Öneri: araç `# tests 0` görünce 'BELİRSİZ (test atlandı)' yazsın; kopya `git worktree add --detach` ile kurulsun ya da `kilit4b1` için ayrı not. DÜZELTME YAPILMADI.
+
+## 10. TAM `npm test` — TUR 6–10 birleşim ağacı (İş 10)
+Kanıt `docs/kanit/2026-12-04/dy3-d4a10/tam/` (kanit.mjs `dy3-tam-pNN.*`, parça listeleri `tam-parca-NN.txt`, tam liste `tam-liste.txt`, betikler `tam.sh.txt` / `tam-zincir.sh.txt`, `tam-ozet.txt`). Sınama ağacı `/dev/shm/dy3-sin` (TAM çıkış, node_modules bağı), UTC, `node --disable-warning=ExperimentalWarning --test --test-concurrency=1 <parça dosyaları>`; küme = `find test -name '*.test.mjs' | LC_ALL=C sort` = 796 dosya (package.json "test" kalıbı `test/**/*.test.mjs` ile aynı küme), `split -n l/10` → 10 parça. Süre = kanit.mjs `sure_sn` (yük kilidi beklemesi hariç; parça 06 / 08 ana oturum + D4a TUR 11 hız ölçümleri yüzünden kilitte uzun bekledi, parça 08'in ilk denemesi 2 saatlik arka plan sınırında kilit beklerken kesildi — hiç test koşmadan; ikinci denemede koşuldu).
+| parça | dosya | başladı (UTC) | süre sn | tests | pass | fail | cancelled | skipped | çıkış |
+|---|---|---|---|---|---|---|---|---|---|
+| 00 | 81 | 11:49:56 | 441 | 792 | 792 | 0 | 0 | 0 | 0 |
+| 01 | 78 | 11:57:41 | 359 | 747 | 747 | 0 | 0 | 0 | 0 |
+| 02 | 86 | 12:03:42 | 375 | 637 | 637 | 0 | 0 | 0 | 0 |
+| 03 | 77 | 12:10:01 | 844 | 719 | 719 | 0 | 0 | 0 | 0 |
+| 04 | 84 | 12:42:24 | 628 | 611 | 611 | 0 | 0 | 0 | 0 |
+| 05 | 80 | 12:53:25 | 952 | 854 | 854 | 0 | 0 | 0 | 0 |
+| 06 | 83 | 13:54:39 | 685 | 816 | 816 | 0 | 0 | 0 | 0 |
+| 07 | 79 | 14:29:43 | 547 | 818 | 818 | 0 | 0 | 0 | 0 |
+| 08 | 74 | 15:06:27 | 446 | 565 | 565 | 0 | 0 | 0 | 0 |
+| 09 | 74 | 15:13:56 | 341 | 601 | 601 | 0 | 0 | 0 | 0 |
+| TOPLAM | 796 | | | 7160 | 7160 | 0 | 0 | 0 | |
