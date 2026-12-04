@@ -1,0 +1,38 @@
+{
+  "ad": "dy3-kmut-B-Europe-Istanbul",
+  "komut": "node test/kilit-mutasyon-251.mjs --kopya /dev/shm/dy3-kmut --secim N1,N2,N3,N4,N5,N6,N7,N8,P1,P2,P3,P4",
+  "commit": "e46bc6ec0ebf6ced39625e784221ca4f35f2ce06",
+  "dal": "dy3-sinama",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T15:09:39.940Z",
+  "sure_sn": 59.2,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 12,
+    "gecen": 11,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "N2 POS iadesi yine ayrı kalem olsun (S-SUR-1 = B) — GEÇERSİZ (kaynakta 0 kez bulundu)",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/dy3/kanit/2026-12-04/dy3-kmut-B-Europe-Istanbul.log",
+  "klasor": "/dev/shm/dy3-sin",
+  "ham_cikti_sha256": "af8e9d179db013b758f164c4b74afa5eb85720fe373d7a13c11ddfbbecbb277a",
+  "ham_cikti_bayt": 1459
+}
