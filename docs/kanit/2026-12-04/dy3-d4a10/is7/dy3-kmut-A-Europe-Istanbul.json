@@ -1,0 +1,43 @@
+{
+  "ad": "dy3-kmut-A-Europe-Istanbul",
+  "komut": "node test/kilit-mutasyon-251.mjs --kopya /dev/shm/dy3-kmut --secim M1,M2,M3,M4,M5,M6,M7,M8,M9,M10,M11,M12",
+  "commit": "011de32ff5aab98726502e61fcd1b68fc3e78ca8",
+  "dal": "dy3-sinama",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T15:09:02.823Z",
+  "sure_sn": 33.6,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 12,
+    "gecen": 10,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "M10 devirin alt defter iletisinde 'önce Ters Kaydet' adımı düşsün — GEÇERSİZ (kaynakta 0 kez bulundu)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "M11 etkin fiş ekran yanıtında görünmesin (Kilidi Kaldır etkin görünür) — GEÇERSİZ (kaynakta 0 kez bulundu)",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/dy3/kanit/2026-12-04/dy3-kmut-A-Europe-Istanbul.log",
+  "klasor": "/dev/shm/dy3-sin",
+  "ham_cikti_sha256": "2936ee7ed41484da42a209a0078ee00efa7cc36894987a128200bb5501de1ed5",
+  "ham_cikti_bayt": 1311
+}
