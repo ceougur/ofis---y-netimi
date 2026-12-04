@@ -511,6 +511,15 @@
       throw error;
     }
   };
+  // 2.5.2 BKT-3 (BKT-2 dar kontrolü ORTA-1, BM-DKBKT2-1 (1)): okuma (GET) isteğinin sonucu canlı kanala bildirilir (hof-live.js loadFailed / loadOk). Ağ hatası, zaman
+  // aşımı, yarıda kesilen yanıt (durum 0) ya da 5xx "yükleme başarısız" sayılır; çağıranın kendi iptali (signal) ve 4xx (403 yetkisizlik, 401 oturum, 400 / 404 / 409)
+  // sayılmaz — yeniden yüklemek düzeltmez. Başarılı okuma aynı yolun işaretini siler. Kaldığı yerden süren yeniden bağlanmada işaret varsa ekranlar TEK eşitlemeyle
+  // tazelenir (yoksa sessiz ofiste istek 0 — BKT-2 F2 kazancı korunur).
+  const noteLoad = (method, path, failed) => {
+    if (method !== "GET") return;
+    if (failed) HOF.live?.loadFailed?.(path);
+    else HOF.live?.loadOk?.(path);
+  };
   const sendApi = async (path, { method = "GET", body, signal, timeoutMs = 30000, requestId = "", background = false } = {}) => {
     // 2.4.3: yazma isteğini başlatan pencere (odaktaki ya da son basılan öğenin penceresi); başarılı yazmadan sonra o pencerenin taslağı
     // "kaydedildi" sayılır (noteWrite). Arka plan isteği ve kullanıcı hareketi olmadan giden yazma hiçbir pencereye yazılmaz (writeOrigin).
@@ -535,6 +544,7 @@
     try {
       response = await nativeFetch(HOF.apiUrl(path), init);
     } catch (error) {
+      if (!signal?.aborted) noteLoad(method, path, true);
       throw new ApiError(error && error.name === "AbortError" ? "Sunucu zamanında yanıt vermedi." : "Sunucuya ulaşılamadı. Ağ bağlantısını kontrol edin.", 0, timedOut ? { code: "client-timeout" } : undefined);
     } finally {
       clearTimeout(timer);
@@ -547,10 +557,14 @@
     try {
       payload = await response.json();
     } catch (error) {
-      if (error?.name !== "SyntaxError") throw new ApiError("Sunucunun yanıtı yarıda kesildi. Ağ bağlantısını kontrol edip yeniden deneyin.", 0, { code: "response-cut" });
+      if (error?.name !== "SyntaxError") {
+        if (!signal?.aborted) noteLoad(method, path, true);
+        throw new ApiError("Sunucunun yanıtı yarıda kesildi. Ağ bağlantısını kontrol edip yeniden deneyin.", 0, { code: "response-cut" });
+      }
       payload = {};
     }
     if (!response.ok || payload.ok === false) {
+      if (response.status >= 500) noteLoad(method, path, true);
       const error = new ApiError(payload.error || "İşlem tamamlanamadı.", response.status, payload);
       if (response.status === 401) HOF.emit("unauthorized", error);
       else if (payload.code === "PASSWORD_CHANGE_REQUIRED") HOF.emit("password-required", error);
@@ -566,7 +580,7 @@
     if (method !== "GET") {
       noteLedgerChange(path);
       if (origin) noteWrite(origin, path);
-    }
+    } else noteLoad(method, path, false);
     return payload.data === undefined ? payload : payload.data;
   };
 

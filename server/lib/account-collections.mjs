@@ -116,6 +116,15 @@ export function collectionsByAccount(store, { from, to }) {
   return out;
 }
 
+// 2.5.2 S-GRT-1 = A (kullanıcı 03.12.2026 05:55 UTC) ve S-BKT2-1 = A (kullanıcı 03.12.2026 11:15 UTC): Cari ekranının Tahsilat'ı (Liste'nin cari başına Tahsilat sütunu,
+// Tahsilat kartı, TOPLAM, "Tahsilat · N cari", "Bu Dönemde Ödeme Yapanlar"; Grup Özeti ve onu okuyan grup raporu) Excel'den gelen açılışı (Önceden Ödenen) İÇERİR —
+// 03.10.2026 kuralı ("Tahsilat raporlarında toplam Excel'den gelen açılışı (önceden ödenen) DAHİL eder"). Kural TEK yerde: bu yardımcı. collectionsByAccount'un `total`'ı
+// açılış HARİÇ kalır (anlamı değişmez); 'Önceden Ödenen (Açılış)' kırılım olarak durur (kırılımların toplamı = Tahsilat). Devir açılışı zaten dışarıda (S-UZ-1 = A).
+export function withOpening(collected) {
+  if (!collected) return collected;
+  return { ...collected, total: roundMoney((Math.round((collected.total || 0) * 100) + Math.round((collected.opening || 0) * 100)) / 100) };
+}
+
 // Toplama (satırlar → grup / TOPLAM): kuruşla, yuvarlama farkı birikmesin.
 export function addCollected(target, source) {
   if (!source) return target;

@@ -14,7 +14,7 @@ import { doubtfulState, writeOffBalanceGuard } from "../lib/bank/doubtful.mjs";
 import { ACCOUNT_TYPES, TYPE_DEFAULT, accountLedger, accountTypeKey, balanceSide, classifyAccountType, closeDaySql, isAccountType, mapAccountHeaders, waivedOf, waivesSql } from "../lib/accounts.mjs";
 import { createAccountLines } from "../lib/account-lines.mjs";
 import { itemNumbers, numberedLines, numbersOfPlans, planItemNumbers, withNo } from "../lib/plan-item-no.mjs";
-import { COLLECTION_LABELS, COLLECTION_WAYS, PERIOD_LABELS, addCollected, collectionsByAccount, emptyCollected, periodOf } from "../lib/account-collections.mjs";
+import { COLLECTION_LABELS, COLLECTION_WAYS, PERIOD_LABELS, addCollected, collectionsByAccount, emptyCollected, periodOf, withOpening } from "../lib/account-collections.mjs";
 import { NO_GROUP, matchesGroup } from "../lib/account-groups.mjs";
 import { HttpError, limited, ok, readJson, sendBuffer, text } from "../lib/http.mjs";
 import { matrixText, parseAmount, roundMoney } from "../lib/money.mjs";
@@ -422,8 +422,10 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       const activePlans = accountPlans.filter(item => item.status !== "closed").length;
       if (plan === "none" && activePlans) continue;
       if (plan === "has" && !activePlans) continue;
-      const collected = collections ? collections.get(row.id) || emptyCollected() : null;
-      // "Bu Dönemde Ödeme Yapanlar": dönemde tahsilatı olan (beş yol + Diğer; Excel'den gelen önceden ödenen tek başına ödeme sayılmaz).
+      // 2.5.2 S-BKT2-1 = A (kullanıcı 03.12.2026 11:15 UTC): carinin Tahsilat'ı Excel'den gelen açılışı (Önceden Ödenen) İÇERİR (lib/account-collections.mjs withOpening —
+      // Grup Özeti ile TEK kural); satır, kart, TOPLAM, "Tahsilat · N cari", PDF / Excel / Yazdır bu sayıyı okur. 'Önceden Ödenen (Açılış)' kırılım olarak kalır.
+      const collected = collections ? withOpening(collections.get(row.id) || emptyCollected()) : null;
+      // "Bu Dönemde Ödeme Yapanlar": dönemde tahsilatı olan (beş yol + Diğer + Excel'den gelen önceden ödenen — yalnız açılışı olan cari de görünür; S-BKT2-1 = A).
       if (collections && paid && !(collected.total > 0.005)) continue;
       totals.count += 1;
       if (collected) {
@@ -577,16 +579,12 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       return { ...row, subgroups: real.length ? [...real, ...(rest ? [rest] : [])] : [] };
     });
     if (none.count) groups.push({ ...none, subgroups: [] });
-    // 2.5.2 S-GRT-1 = A (kullanıcı 03.12.2026 05:55 UTC): Grup Özeti'nin (ve onu okuyan 'Grup Bazında Tahsilat ve Gecikme' raporunun) Tahsilat'ı ve TOPLAM'ı Excel'den
-    // gelen açılışı (Önceden Ödenen) İÇERİR; 'Önceden Ödenen (Açılış)' Nakit / POS / Havale / EFT / Çek / Senet gibi kırılım sütunu (kırılımların toplamı = Tahsilat) —
-    // Cari Bazında Tahsilat ile aynı sayı (03.10.2026 kuralı). Açılış yükleme gününde, dönem içindeyse sayılır (Cari Bazında Tahsilat'ın satır tarihi kuralı). Cari
-    // Listesi'nin cari başına Tahsilat'ı kararda yok → DEĞİŞMEZ (list() aynı). "Tahsilat · N cari" açılışı olan cariyi de sayar.
-    const withOpening = row => ({ ...row, collected: { ...row.collected, total: roundMoney((Math.round(row.collected.total * 100) + Math.round(row.collected.opening * 100)) / 100) } });
-    const periodic = Boolean(data.totals.collected);
-    const collectedCount = periodic ? data.accounts.filter(item => item.collected && item.collected.total + item.collected.opening > 0.005).length : data.totals.collectedCount;
-    const totals = { count: data.totals.count, balance: data.totals.balance, planRemaining: data.totals.planRemaining, overdue: data.totals.overdue, overdueCount: data.totals.overdueCount, lateInstallments: lateInstallments.value, collected: data.totals.collected, collectedCount };
-    if (!periodic) return { groups, totals, period: data.period, canManage: data.canManage, today: data.today };
-    return { groups: groups.map(row => ({ ...withOpening(row), subgroups: row.subgroups.map(withOpening) })), totals: withOpening(totals), period: data.period, canManage: data.canManage, today: data.today };
+    // 2.5.2 S-GRT-1 = A (kullanıcı 03.12.2026 05:55 UTC) + S-BKT2-1 = A (kullanıcı 03.12.2026 11:15 UTC): Grup Özeti'nin (ve onu okuyan 'Grup Bazında Tahsilat ve Gecikme'
+    // raporunun) Tahsilat'ı ve TOPLAM'ı Excel'den gelen açılışı (Önceden Ödenen) İÇERİR; 'Önceden Ödenen (Açılış)' kırılım sütunu (kırılımların toplamı = Tahsilat). Açılış
+    // list()'te (cari başına, lib/account-collections.mjs withOpening — TEK kural) katılır; burada yalnız Liste'nin sayıları toplanır → Grup Özeti satırı = o gruba süzülmüş
+    // Liste kartı (Tahsilat ve "Tahsilat · N cari"), "Bu Dönemde Ödeme Yapanlar" işaretli / işaretsiz TOPLAM aynı (yalnız açılışı olan cari süzgeçte de var — BKT-2 dar kontrolü ORTA-2).
+    const totals = { count: data.totals.count, balance: data.totals.balance, planRemaining: data.totals.planRemaining, overdue: data.totals.overdue, overdueCount: data.totals.overdueCount, lateInstallments: lateInstallments.value, collected: data.totals.collected, collectedCount: data.totals.collectedCount };
+    return { groups, totals, period: data.period, canManage: data.canManage, today: data.today };
   }
   // Grup Özeti'nin sütunları (ekran = PDF = Excel): Diğer ve Önceden Ödenen yalnız değer varsa.
   function groupSummaryColumns(summary) {
