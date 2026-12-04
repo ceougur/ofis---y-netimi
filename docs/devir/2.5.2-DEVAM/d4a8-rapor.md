@@ -84,13 +84,13 @@ belgede (60,00) anlam taşır ve test (5) yakalar — mutantla 191 açılışı 
 
 Taban tarafı: TUR 7 devamının koşusu (commit 60ea48047; ürün kodu ve `test/bagimsiz` `t252-d4a8-taban` ile BAYT BAYT aynı — `git diff --stat 60ea48047 t252-d4a8-taban -- server
 test/bagimsiz package.json` boş) — `docs/kanit/2026-12-04/d4a7d-kahin/` (cari 29.333/29.333 iki TZ, defter 187/187 iki TZ, sürücü 19.230/19.838 · 164 başarısız · 444 atlanan).
-Bu tur: kod 1f4d1a1aa (ürün kodu b17219ee4 ile aynı); betik `docs/kanit/2026-12-04/d4a8-kahin/betik-kahin8.sh.txt`, karşılaştırma `betik-cmp-kahin8.py.txt` (TUR 7 §14 yöntemi: sürücünün her
+Bu tur: ürün kodu b17219ee4 (koşular süren commit'lerde — 1f4d1a1aa, 6a95930f1, 20618ef73 — yalnız belge / kanıt farkı); betik `docs/kanit/2026-12-04/d4a8-kahin/betik-kahin8.sh.txt`, karşılaştırma `betik-cmp-kahin8.py.txt` → `karsilastirma-taban-yeni-son.txt` (TUR 7 §14 yöntemi: sürücünün her
 TZ'de `<senaryo>.fark.json` bayt bayt, ozet.json süre / yol alanları hariç, konsol satır satır).
 
 | koşu | taban (TUR 7 devamı) | bu tur | fark |
 |---|---|---|---|
 | kâhin defter UTC · İstanbul | 187/187 · 187/187 | 187/187 · 187/187 | yalnız kanıt adı satırı |
-| kâhin cari UTC · İstanbul | 29.333/29.333 · 29.333/29.333 | (§6a) | |
+| kâhin cari UTC · İstanbul | 29.333/29.333 · 29.333/29.333 | 29.333/29.333 · 29.333/29.333 (7 bilinen sınır, 385 yapım aşaması — taban ile aynı) | konsol satır satır AYNI (yalnız kanıt adı satırı ve npm bildirimi); İstanbul'un ilk koşusu 04:38'de kuyruk işinin 2 saatlik sınırına takıldı (BELİRSİZ, sayılmadı), yalnız o adım yeniden koşuldu (04:39–04:50, çıkış 0) |
 | muhasebe sürücüsü (iki TZ tek koşuda) | 19.230/19.838 · 164 başarısız · 444 atlanan | 19.310/19.924 · 170 başarısız · 444 atlanan | 171 senaryonun 169'u her TZ'de bayt bayt AYNI; 2 senaryo × 2 TZ değişti (aşağıda) |
 
 Değişen senaryolar (her ikisi iki TZ, iki cari seçeneği — `devir` ve `devir@sadece_bakiye`):
