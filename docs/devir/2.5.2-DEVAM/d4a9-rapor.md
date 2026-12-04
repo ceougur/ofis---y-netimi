@@ -277,3 +277,17 @@ farklı: sürücü 07:01–07:17 UTC'de 1 dk yük 4–7 iken koştu (başka ajan
 istek sayısı farkı iş durumu yoklaması (taban da TZ'ler arasında 4.630 / 4.629 gibi oynuyor). Hız kanıtı bu değil, §8 (kilitli, yük ≤ 2).
 DİKKAT: sürücünün iki devir senaryosu ön denetimde (KDV) durduğu için sürücü KG-17'nin yeni yıl yevmiyesini GÖRMÜYOR — KG-17'nin bağımsız kanıtı yalnız elle yazılmış küçük senaryo
 (test, §4) + 100 bin (Mutabakat 92 / 92, §8). Devir kâhininin (D0) KG-17 beklentisi bu turda koşulmadı → kâhinin sonraki bakımına (§16).
+
+## 21. ANA OTURUMUN YENİDEN KOŞACAĞI KOMUTLAR
+Betiklerin hepsi kanıtta `betik-*.txt` olarak duruyor; içlerindeki `W` / `R` / `YENI` = bu ajanın ağacı, `ESKI` = `/dev/shm/d4a9-eski/kod` (silindi — `git worktree add --detach <yer> t252-d4a9-taban`
+ya da `git archive t252-d4a9-taban | tar -x` ile yeniden kurulur, ders 23) — ana oturum kendi yollarını verir. Her koşu `HUKUK_LICENSE_URL=http://127.0.0.1:9` ile (ders 30).
+1. Beş yeni test, iki TZ (yeni kodda yeşil; eski kopyada §3'teki kırmızılar BEKLENEN NEDENLE):
+   `for tz in UTC Europe/Istanbul; do TZ=$tz HUKUK_LICENSE_URL=http://127.0.0.1:9 node tools/kanit.mjs kos d4a9-yeni-$(echo $tz | tr / -) -- node --test --test-concurrency=1 test/devir-d4a9-kg17.test.mjs test/devir-d4a9-ileti.test.mjs test/devir-d4a9-sur7.test.mjs test/devir-d4a9-kdv-ileti.test.mjs test/devir-d4a9-kdv-devreden.test.mjs; done`
+   Komşular (İş 4): aynı komutla `devir-d4a8-kdv-mahsup`, `devir-d3-plan`, `devir-d3-ileti`, `devir-d3-ileti-tum`, `devir-d3-uc`, `devir-d3-uzman` (67 / 67 bekleniyor).
+2. Kâhin (CI adımlarıyla aynı): `bash d4a9-kahin/betik-kahin9.sh.txt cari@UTC cari@Europe/Istanbul defter@UTC defter@Europe/Istanbul surucu@UTC`; karşılaştırma
+   `python3 -I d4a9-kahin/betik-cmp-kahin9.py.txt` (+ `-ek`). Ya da doğrudan `npm run test:kahin-cari` / `npm run test:kahin-defter` (cari 29.333 / 29.333, defter 187 / 187).
+3. Hız (100 bin; ölçüm kilidiyle, ders 52): `flock -x -w 3600 <scratchpad>/olcum.lock bash d4a9-hiz/betik-hiz9.sh.txt UTC eski-once` ve `... Europe/Istanbul yeni-once`;
+   ek ölçüm `... betik-hiz9t.sh.txt UTC yeni-once`; okuma `python3 -I d4a9-hiz/betik-hizoku.py.txt`. Veri `scratchpad/ana-kabul/temiz-100k` (her koşuda taze /dev/shm kopyası).
+4. Mutasyon: kopya `/dev/shm/<ad>/kod` = bu turun kodu (cp), `python3 -I d4a9-mutasyon/betik-mutasyon.py.txt <çıktı klasörü>` (8 mutant × iki TZ; hepsi yakalanmalı — M2 / M3 kuru koşu 'Devir Denetimi Tutmadı' ile).
+5. Tam `npm test` (dört parça, UTC, `--test-concurrency=1`, TAM ağaç): `bash d4a9-tam/betik-tam9.sh.txt 1 2 3 4` (liste `d4a9-tam/tam-liste.txt`, 788 dosya, parça başına 197).
+6. Kuru birleşim (§19): `git fetch origin claude/epic-thompson-w0lc2l` sonra her hedef için `git merge-tree --write-tree HEAD <hedef>`.
