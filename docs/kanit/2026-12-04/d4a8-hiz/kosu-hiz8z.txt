@@ -1,0 +1,44 @@
+UTC bekleme 03:40:42
+=== eski · 03:51:01 · yük 0.28 1.27 1.40
+ham done onDenetim 1133.2 toplam 13162.4 durdurur 
+ham done onDenetim 1080 toplam 12441.9 durdurur 
+ham done onDenetim 1270 toplam 13273.8 durdurur 
+mahsuplu done onDenetim 1079.9 toplam 11896 durdurur 
+mahsuplu done onDenetim 1190.8 toplam 12706.4 durdurur 
+mahsuplu done onDenetim 1111.7 toplam 12611.9 durdurur 
+yük 0.56 1.24 1.38 → 1.53 1.28 1.35
+çıkış 0
+=== yeni · 03:56:15 · yük 1.53 1.28 1.35
+ham done onDenetim 1349.5 toplam 12414.3 durdurur kdv-mahsup-yapilmamis
+ham done onDenetim 1140.4 toplam 12158.1 durdurur kdv-mahsup-yapilmamis
+ham done onDenetim 1312.2 toplam 12608.5 durdurur kdv-mahsup-yapilmamis
+mahsuplu done onDenetim 1199.2 toplam 12185.7 durdurur 
+mahsuplu done onDenetim 1123.3 toplam 13117.1 durdurur 
+mahsuplu done onDenetim 1098.7 toplam 12161.8 durdurur 
+yük 1.44 1.28 1.35 → 1.28 1.21 1.29
+çıkış 0
+=== bitti 04:01:21 · 1.28 1.21 1.29 1/148 31459
+çıkış 0
+IST bekleme 04:01:21
+=== yeni · 04:02:52 · yük 0.30 0.90 1.17
+ham done onDenetim 1323.2 toplam 12979.3 durdurur kdv-mahsup-yapilmamis
+ham done onDenetim 1165.8 toplam 13096.8 durdurur kdv-mahsup-yapilmamis
+ham done onDenetim 1283.4 toplam 12053.1 durdurur kdv-mahsup-yapilmamis
+mahsuplu done onDenetim 1305 toplam 12726.1 durdurur 
+mahsuplu done onDenetim 1207.3 toplam 12880.5 durdurur 
+mahsuplu done onDenetim 1291.3 toplam 12946.7 durdurur 
+yük 0.58 0.91 1.16 → 1.18 1.11 1.18
+çıkış 0
+=== eski · 04:07:58 · yük 1.17 1.11 1.18
+ham done onDenetim 1142 toplam 12261.3 durdurur 
+ham done onDenetim 1068.3 toplam 11987.1 durdurur 
+ham done onDenetim 1232.3 toplam 12878 durdurur 
+mahsuplu done onDenetim 1004.7 toplam 12758.5 durdurur 
+mahsuplu done onDenetim 1129.5 toplam 12207.1 durdurur 
+mahsuplu done onDenetim 1024.9 toplam 12867.8 durdurur 
+yük 1.22 1.13 1.18 → 1.00 1.04 1.13
+çıkış 0
+=== bitti 04:13:13 · 1.00 1.04 1.13 2/152 32413
+çıkış 0
+
+[exited with code 0]

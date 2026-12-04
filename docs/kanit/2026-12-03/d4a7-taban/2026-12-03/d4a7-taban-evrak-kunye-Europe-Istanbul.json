@@ -1,0 +1,43 @@
+{
+  "ad": "d4a7-taban-evrak-kunye-Europe-Istanbul",
+  "komut": "node --test --test-concurrency=1 test/devir-d4a7-evrak-kunye.test.mjs",
+  "commit": "d30be786e87ef015c22db519ec3a28976afaf037",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 6,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T22:41:03.967Z",
+  "sure_sn": 2.8,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 4,
+    "gecen": 2,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4a TUR 7 — İş 3: K'de bankada tahsildeki evrağın arşiv başvurusu devirsiz tahsil fişinin numarasını taşır › plan: bankada tahsildeki evrağın satırı tahsil fişini (kayıt, numara, verilme günü) taşır; portföydeki / tahsil fişsiz evrakta alan yok",
+      "konum": "test/devir-d4a7-evrak-kunye.test.mjs:65:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "D4a TUR 7 — İş 3: K'de bankada tahsildeki evrağın arşiv başvurusu devirsiz tahsil fişinin numarasını taşır › takaslı devir 'done'; yeni yılda arşiv başvurusunun numara alanı = devirsiz tahsil fişinin numarası (tarih asıl verilme günü)",
+      "konum": "test/devir-d4a7-evrak-kunye.test.mjs:70:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../../home/user/ofis---y-netimi/.claude/worktrees/agent-a0a24a091783a92aa/docs/kanit/2026-12-03/d4a7-taban/2026-12-03/d4a7-taban-evrak-kunye-Europe-Istanbul.log",
+  "klasor": "/dev/shm/d4a7-eski/kod",
+  "ham_cikti_sha256": "ed57c6ab20e8ec8ecf7c63696d7d4ab87c9a2f9282ee08f492dc6542e1797e92",
+  "ham_cikti_bayt": 6948
+}

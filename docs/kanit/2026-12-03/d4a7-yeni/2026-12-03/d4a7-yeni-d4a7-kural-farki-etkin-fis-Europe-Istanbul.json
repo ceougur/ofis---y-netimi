@@ -1,0 +1,32 @@
+{
+  "ad": "d4a7-yeni-d4a7-kural-farki-etkin-fis-Europe-Istanbul",
+  "komut": "node --test --test-concurrency=1 test/devir-d4a7-kural-farki-etkin-fis.test.mjs",
+  "commit": "a236ef92e2436537ec2d6d46569aa19f8a803a2f",
+  "dal": "worktree-agent-a0a24a091783a92aa",
+  "kirli": 1,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T22:53:24.076Z",
+  "sure_sn": 2.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 2,
+    "gecen": 2,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-03/d4a7-yeni/2026-12-03/d4a7-yeni-d4a7-kural-farki-etkin-fis-Europe-Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a0a24a091783a92aa",
+  "ham_cikti_sha256": "fb3ef4fde6ac651d445980b2565b261ee4933a3a120f88bd7e825522adf0b7e9",
+  "ham_cikti_bayt": 2731
+}

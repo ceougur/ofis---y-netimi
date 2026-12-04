@@ -1,0 +1,43 @@
+import sys
+
+root = sys.argv[1]
+
+
+def edit(rel, pairs):
+    p = f"{root}/{rel}"
+    t = open(p, encoding="utf-8").read()
+    for a, b in pairs:
+        assert t.count(a) == 1, (rel, a[:90])
+        t = t.replace(a, b)
+    open(p, "w", encoding="utf-8").write(t)
+
+
+edit("server/lib/devir/kurallar.mjs", [(
+    """/** Satırın devir satırı olup olmadığı (tablo + kimlik; tek sorgu).""",
+    """/**
+ * 2.5.2 D4a TUR 6 (İş 6'da bulundu — devir test yardımcısı programın kendi devrine geçince): K'de bakiyesi 0 olan banka hesabına devir açılış FİŞİ yazmaz (yalnız açılış günü K+1;
+ * apply.mjs "bakiye 0 da olsa"), bu yüzden fiş üstündeki devir satırı koruması (devir_run) o hesapta çalışmıyordu — yeni yılda "Açılış Bakiyesi Gir" K+1 gününe arşivde olmayan bir
+ * açılış yazabiliyordu (yeni yılın açılışı ≠ arşivin kapanışı 0). Hesap devirle geldiyse (açılış günü tabanın ertesi günü VE hesap devirden ÖNCE açılmış) devrin çalışma kimliği döner,
+ * değilse "" (devirden SONRA açılan hesabın kendi açılışı serbest).
+ */
+export function devirCarriedAccountRun(store, row) {
+  const years = devirYearsOfSetting(store.setting(DEVIR_YEARS_KEY, ""));
+  if (!years.length || !row?.opening_date) return "";
+  const base = devirBaseOf(store.setting(DEVIR_YEARS_KEY, ""));
+  const entry = years.find(item => item.cutoff === base);
+  if (!entry || row.opening_date !== nextDay(base)) return "";
+  return String(row.created_at || "") <= String(entry.at || "") ? String(entry.runId || "devir") : "";
+}
+
+/** Satırın devir satırı olup olmadığı (tablo + kimlik; tek sorgu)."""),
+])
+edit("server/lib/bank/accounts.mjs", [
+    ('import { assertNotDevirRow, devirRunOf } from "../devir/kurallar.mjs";', 'import { assertNotDevirRow, devirCarriedAccountRun, devirRunOf } from "../devir/kurallar.mjs";'),
+    ("""      period?.assertOpen(existing.date, "Bu hesabın açılışı");
+      // GG2""", """      period?.assertOpen(existing.date, "Bu hesabın açılışı");
+      // GG2"""),
+    ("""    // Yargıç B3 (plan §3.5 "Pasif hesap → 400"): Açılış Bakiyesi Gir""", """    // 2.5.2 D4a TUR 6: devirle gelmiş, K'de bakiyesi 0 olan hesabın (açılış fişi yok) yeni yılda açılışı yazılamaz — açılışı devrin 0 bakiyesidir (kurallar.mjs devirCarriedAccountRun).
+    if (!existing) assertNotDevirRow({ devirRun: devirCarriedAccountRun(store, row) }, { what: "Bu hesabın açılış bakiyesi (yıl sonu devrinde 0,00 TL olarak devredildi)", date: row.opening_date, action: "girilemez" });
+    // Yargıç B3 (plan §3.5 "Pasif hesap → 400"): Açılış Bakiyesi Gir"""),
+])
+print("tamam")

@@ -38,6 +38,8 @@ const FACTS = {
   iceAktarma: { adet: 1 },
   gelenKutusu: { adet: 1 },
   iptalSuresi: { adet: 1 },
+  // 2.5.2 D4a TUR 8 (İş 2 — S-D4A2-1 = A): KDV mahsubu yapılmamış ay (Dönem Kilidi içinde, sonraki ay mahsup edilmiş — bütün adımlar üretilsin).
+  kdvMahsupsuz: [{ ay: "2026-10", hesaplananMinor: 40000, indirilecekMinor: 80000, kilitli: true, sonrakiMahsuplar: ["2026-11"] }],
   whatsapp: { isSayisi: 2, suren: 1, duraklatilmis: 1, kisiSayisi: 3, sinirda: 1 },
 };
 // 2.5.2 D4b tur 2: uygulayıcının nedenlerinin örnek ayrıntısı (gerçek değerlerle; boş ayrıntı da ayrıca üretilir).

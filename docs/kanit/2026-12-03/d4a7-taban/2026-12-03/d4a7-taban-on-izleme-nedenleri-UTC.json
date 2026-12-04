@@ -1,0 +1,43 @@
+{
+  "ad": "d4a7-taban-on-izleme-nedenleri-UTC",
+  "komut": "node --test --test-concurrency=1 test/devir-d4a7-on-izleme-nedenleri.test.mjs",
+  "commit": "d30be786e87ef015c22db519ec3a28976afaf037",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 6,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T22:39:20.215Z",
+  "sure_sn": 2.2,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 2,
+    "gecen": 0,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4a TUR 7 — İş 1 (d): K'den sonra ters kaydedilmiş ≤K fiş ön izlemede DURDURUR › ön izleme 'ters-kayit-k-sonrasi' maddesini dört alanla verir (tabanda DURDURUR boş); kuru koşu ve takas 409, ilk neden aynı; Aralık içinde ters kaydedilen fiş durdurmaz",
+      "konum": "test/devir-d4a7-on-izleme-nedenleri.test.mjs:27:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [] (beklenen , gelen )"
+    },
+    {
+      "ad": "D4a TUR 7 — İş 1 (b) / (e): bankaya geçmemiş POS tahsilatı ön izlemede DURDURUR (gerçek neden; 'Devir Denetimi Tutmadı' değil) › 30.12'de POS satışı (valör 2 iş günü → 04.01.2027): ön izleme 'pos-bekleyen' (tutar 780,00 TL — planın 108.NN satırı); kuru koşu ve takas aynı nedenle 409",
+      "konum": "test/devir-d4a7-on-izleme-nedenleri.test.mjs:61:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [] (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../../home/user/ofis---y-netimi/.claude/worktrees/agent-a0a24a091783a92aa/docs/kanit/2026-12-03/d4a7-taban/2026-12-03/d4a7-taban-on-izleme-nedenleri-UTC.log",
+  "klasor": "/dev/shm/d4a7-eski/kod",
+  "ham_cikti_sha256": "f5e9e437c772f8de5606b9c7026bf3c7a6ed9ba800f1590a0fb24c4e8712869e",
+  "ham_cikti_bayt": 3999
+}

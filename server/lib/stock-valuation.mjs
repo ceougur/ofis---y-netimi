@@ -77,8 +77,10 @@ export function loadValuationInput(store) {
   const opening = hasColumn(store, "stock_moves", "is_opening") ? "m.is_opening" : "0";
   const reason = hasColumn(store, "stock_moves", "reason") ? "m.reason" : "''";
   const invoiced = hasColumn(store, "stock_moves", "invoice_id") ? "CASE WHEN m.invoice_id <> '' THEN 1 ELSE 0 END" : "0";
+  // 2.5.2 D4a TUR 6 (S-D4A4-1 = A): devir izli açılışın değeri hareketin tutarı (general-ledger.mjs stockOpeningValue — defterle aynı kural); eski dosyada sütun yok: ''.
+  const devirRun = hasColumn(store, "stock_moves", "devir_run") ? "m.devir_run" : "''";
   const moves = [];
-  for (const row of store.all(`SELECT m.item_id AS itemId, m.kind, m.qty, m.unit_price AS unitPrice, m.amount, m.date, m.pay, ${reason} AS reason, ${invoiced} AS invoiced, ${opening} AS opening
+  for (const row of store.all(`SELECT m.item_id AS itemId, m.kind, m.qty, m.unit_price AS unitPrice, m.amount, m.date, m.pay, ${reason} AS reason, ${invoiced} AS invoiced, ${opening} AS opening, ${devirRun} AS devirRun
                                FROM stock_moves m ORDER BY m.date, m.rowid`)) {
     if (!known.has(row.itemId)) continue;
     const cls = classifyMove(row);

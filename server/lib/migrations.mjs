@@ -1834,6 +1834,113 @@ export const MIGRATIONS = [
       });
     },
   },
+  {
+    version: 60,
+    name: "v2.5.2 D4a TUR 6 kayıt tahsilatı alt defterinin devir açılışı (payment_openings; 336.90; yalnız ekleyici)",
+    up(store) {
+      // 2.5.2 D4a TUR 6 (BM-D4A4-1 (3); docs/devir/2.5.2-DEVAM/d4a6-tasarim.md §1): kayıt (dosya) tahsilatlarının (payments) Sınıflandırılmamış Tahsilatlar (336.90) bakiyesi devirde
+      // yeni yıla AÇILIŞ olarak geçer — kayıt tahsilatları ≤K budanır, bakiyenin yeni yılda yazılacak yeri yoktu. Ayrı tablo (BM-D4A3-1 (2) gerekçesiyle: kayıt tahsilatı satırı olsaydı
+      // Tahsilat raporları, Kasa / Banka okuyucuları onu Ocak hareketi sayardı — her okuyucuda dışlama gerekirdi). Tutar kuruş (borç artı; 336.90'ın alacak bakiyesi eksi). Satırı yalnız
+      // devir uygulayıcısı yazar (devir_run dolu); Ana Defter maddesi açılış sınıfı, karşı 519 (routes/ledger.mjs rows); bir sonraki devirde ≤K budanır. Var olan dosyada boş tablo. Eşgüçlü.
+      store.raw("migration.v60", () => {
+        store.exec(`
+          CREATE TABLE IF NOT EXISTS payment_openings (
+            id TEXT PRIMARY KEY,
+            account TEXT NOT NULL,
+            sub TEXT NOT NULL DEFAULT '',
+            minor INTEGER NOT NULL,
+            date TEXT NOT NULL,
+            devir_run TEXT NOT NULL DEFAULT '',
+            created_at TEXT NOT NULL
+          );
+          CREATE INDEX IF NOT EXISTS idx_payment_openings_date ON payment_openings(date);
+        `);
+      });
+    },
+  },
+  {
+    version: 61,
+    name: "v2.5.2 D4a TUR 6 ürün kartı fiyat geçmişi (stock_price_history + tetikleyici; S-D4B1-1; yalnız ekleyici)",
+    up(store) {
+      // 2.5.2 D4a TUR 6 (S-D4B1-1 = A — kullanıcı kararı 03.12.2026 03:57 UTC; tasarım docs/devir/2.5.2-DEVAM/d4a6-tasarim.md (b)): faturasız girişli ürünün kesim günü (K) değeri K'deki
+      // kart fiyatıyla hesaplanır — devir K'den sonra (Ocak'ta) yapıldığında kart fiyatı o arada değişmişse K'deki fiyat bilinmeliydi (kart fiyatının geçmişi saklanmıyordu). Ürün kartının
+      // birim fiyatı her değiştiğinde (kart düzenleme, alışla güncelleme, Excel'den ürün yükleme, faturadan alış — hepsi updated_at'i iş saatiyle yazar) eski / yeni fiyat ve değişikliğin
+      // anı (updated_at: sahte saatle de iş saati) tetikleyiciyle saklanır; yalnız ekleyici. Göçten ÖNCEKİ değişiklikler bilinmez (BİLİNEN SINIR: o ürünlerde bugünkü kart fiyatı).
+      // updated_at'i değiştirmeyen yazım (devrin arşiv kopyasında kart fiyatını K fiyatına çekmesi) geçmişe yazmaz. Eşgüçlü; stock_items yoksa (çok eski şema) atlanır.
+      store.raw("migration.v61", () => {
+        const items = store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'stock_items'");
+        const updatedAt = items && store.all("PRAGMA table_info(stock_items)").some(column => column.name === "updated_at");
+        store.exec(`
+          CREATE TABLE IF NOT EXISTS stock_price_history (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            item_id TEXT NOT NULL,
+            old_price REAL,
+            new_price REAL,
+            changed_at TEXT NOT NULL DEFAULT ''
+          );
+          CREATE INDEX IF NOT EXISTS idx_stock_price_history_item ON stock_price_history(item_id, changed_at);
+        `);
+        if (updatedAt) {
+          store.exec(`
+            CREATE TRIGGER IF NOT EXISTS trg_stock_price_history AFTER UPDATE OF unit_price ON stock_items
+            WHEN OLD.unit_price IS NOT NEW.unit_price AND NEW.updated_at IS NOT OLD.updated_at
+            BEGIN
+              INSERT INTO stock_price_history (item_id, old_price, new_price, changed_at) VALUES (NEW.id, OLD.unit_price, NEW.unit_price, COALESCE(NEW.updated_at, ''));
+            END;
+          `);
+        }
+      });
+    },
+  },
+  {
+    version: 62,
+    name: "v2.5.2 D4a TUR 6 devir açık kaleminin tek borç sırasındaki rolü (account_entries.devir_role; BM-6; yalnız ekleyici)",
+    up(store) {
+      // 2.5.2 D4a TUR 6 (BAŞ MİMAR KARARI 03.12.2026 09:04 UTC BM-D4A3-1 (2) = ÖNERİ B — ayrı işaret sütunu; tasarım docs/devir/2.5.2-DEVAM/d4a6-tasarim.md (b)): devrin ÖDEME rolündeki
+      // açık kalemi (K'de netleşmemiş borç yönlü bağsız ödeme — tedarikçiye avans, müşteriye para iadesi) yeni yıl dosyasında borç / alacak satırı olarak KALIR (Tahsilat / Ödeme raporları,
+      // kasa / banka okuyucuları onu hiç saymaz — giriş / çıkış türüyle yazılsaydı her okuyucuda dışlama gerekirdi); işaret ('odeme') yalnız tek borç sırasının girdisinde okunur
+      // (lib/obligation-input.mjs withExtras). Eski bütün satırlar '' (devirsiz dosyada hiçbir sayı değişmez). Satırı yalnız devir uygulayıcısı yazar. Eşgüçlü.
+      store.raw("migration.v62", () => {
+        if (!store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'account_entries'")) return;
+        addColumn(store, "account_entries", "devir_role", "TEXT NOT NULL DEFAULT ''");
+        store.exec("CREATE INDEX IF NOT EXISTS idx_account_entries_devir_role ON account_entries(devir_role) WHERE devir_role <> ''");
+      });
+    },
+  },
+  {
+    version: 63,
+    name: "v2.5.2 D4a TUR 6 KDV Özeti fatura detayının devir açılışı (vat_invoice_openings; yalnız ekleyici)",
+    up(store) {
+      // 2.5.2 D4a TUR 6 (BAŞ MİMAR KARARI 03.12.2026 09:04 UTC BM-D4A3-1 (3) — göçle saklama; arşivden okuma YOK): K'den önce tarihli ama KDV günü (alışta KDV İndirim Dönemi) K'den
+      // SONRA olan faturanın KDV Özeti satırı devirde yeni yıl dosyasında tutulur — fatura yeni yılda budanır (issue_date ≤ K), KDV tutarı vat_openings'le taşınıyordu ama belge satırı
+      // (numara, tarih, karşı taraf, oran, matrah, KDV) yoktu (devirli ≠ devirsiz KDV Özeti). Satır = fatura × KDV oranı (matrah / KDV / tevkifat TL, faturanın kuruyla — KDV Özeti'nin
+      // satır toplamı gibi); faturanın TL başlık KDV'si / tevkifatı (özetteki 391 / 191 — Ana Defter'in tutarı) faturanın EN DÜŞÜK oranlı satırında bir kez (head_vat / head_withheld; öbür
+      // satırlarında 0). Satırı yalnız devir uygulayıcısı yazar (devir_run dolu); KDV Özeti tablo DOLUYSA okur
+      // (boşsa eski sorgu AYNEN — devirsiz dosyada sayı değişmez). Bir sonraki devirde date (KDV günü) ≤ K budanır. Var olan dosyada boş tablo. Eşgüçlü.
+      store.raw("migration.v63", () => {
+        store.exec(`
+          CREATE TABLE IF NOT EXISTS vat_invoice_openings (
+            id TEXT PRIMARY KEY,
+            invoice_id TEXT NOT NULL,
+            invoice_no TEXT NOT NULL DEFAULT '',
+            invoice_date TEXT NOT NULL DEFAULT '',
+            party TEXT NOT NULL DEFAULT '',
+            kind TEXT NOT NULL,
+            date TEXT NOT NULL,
+            rate REAL NOT NULL DEFAULT 0,
+            net REAL NOT NULL DEFAULT 0,
+            vat REAL NOT NULL DEFAULT 0,
+            withheld REAL NOT NULL DEFAULT 0,
+            head_vat REAL NOT NULL DEFAULT 0,
+            head_withheld REAL NOT NULL DEFAULT 0,
+            devir_run TEXT NOT NULL DEFAULT '',
+            created_at TEXT NOT NULL
+          );
+          CREATE INDEX IF NOT EXISTS idx_vat_invoice_openings_date ON vat_invoice_openings(date);
+        `);
+      });
+    },
+  },
 ];
 /** Excel / Sheets "Açılış portföyü" evrakının ilk olay notu (routes/cheques.mjs OPENING_PORTFOLIO_NOTE ile AYNI metin; göç 49). */
 const OPENING_PORTFOLIO_NOTE = "Açılış portföyü (Excel/Sheets)";

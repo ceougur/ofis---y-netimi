@@ -334,7 +334,10 @@ export function vatOffsetLines(row) {
   return lines.filter(line => line.debit > 0 || line.credit > 0);
 }
 /** Açılış stoku hareketinin değeri (TL, kuruşa yuvarlı): miktar × birim fiyat (MM4; yevmiye ve Mutabakat Testi aynı kural). */
-export const stockOpeningValue = row => roundMoney((Number(row.qty) || 0) * (Number(row.unitPrice) || 0));
+// 2.5.2 D4a TUR 6 (S-D4A4-1 = A; tasarım docs/devir/2.5.2-DEVAM/d4a6-tasarim.md (c) 2): yıl sonu devrinin yazdığı açılış (devirRun dolu — satırı yalnız devir uygulayıcısı yazar,
+// kullanıcı yolu değiştiremez) değeri arşivin kapanış değeriyle kuruşu kuruşuna aynı taşır: değer hareketin TUTARIDIR, birim fiyat yalnız gösterim (değer ÷ miktar yuvarlanınca kuruş
+// kayıyordu). Öbür açılışlar (devirRun boş — devirsiz dosyada hepsi) AYNEN miktar × birim fiyat.
+export const stockOpeningValue = row => (row.devirRun ? roundMoney(Number(row.amount) || 0) : roundMoney((Number(row.qty) || 0) * (Number(row.unitPrice) || 0)));
 /** Hesabı atanmamış (fin_ref '') eski ve yeni banka/POS hareketlerinin alt hesapları (§3.11). */
 export const UNASSIGNED_SUBS = Object.freeze({ "102.00": "Hesabı Atanmamış Eski Hareketler", "108.00": "Hesabı Atanmamış Eski Hareketler" });
 

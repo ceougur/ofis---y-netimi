@@ -5,7 +5,7 @@
 // kesilmez — bütün nedenler birlikte, sıra kararlı (bu dosyadaki denetim sırası); uyarılar ayrı listede. S-KD-1 / S-KD-2 (kullanıcı 27.11, öneri A) kural farkı maddelerinde.
 import { CHART, PLAN_SUBS, UNASSIGNED_SUBS } from "../general-ledger.mjs";
 import { DEVIR_DECISIONS, MODULE_ACCOUNTS } from "./plan.mjs";
-import { DEVIR_TARGETS, countText, dayText, devirIletisi, listText, localStamp, monthText, sideText, tlText } from "./iletiler.mjs";
+import { DEVIR_TARGETS, countText, dayText, devirIletisi, devirTakasIletisi, listText, localStamp, monthText, sideText, tlText } from "./iletiler.mjs";
 
 /** Gidilecek yerler (D5 ekran yönlendirmesi bu anahtarlardan; ad yazım düzenine uygun) — iletiler.mjs DEVIR_TARGETS. */
 export const PREFLIGHT_TARGETS = DEVIR_TARGETS;
@@ -66,6 +66,48 @@ export function problemIletisi(problem, { names = new Map(), K = "" } = {}) {
     default:
       return devirIletisi({ ...base, baslik: "Devir Hesabı Tutmuyor", neOldu: "Devir hesabında beklenmeyen bir tutarsızlık bulundu", neden, neYapmali: ["Mutabakat Testi'ni çalıştırın", RESTART, support], nereye: DEVIR_TARGETS.mutabakatTesti });
   }
+}
+
+// Yılın (rakamla) belirtme hâli eki: 2026'yı, 2027'yi, 2025'i, 2029'u, 2023'ü, 2030'u … (son okunan sözcüğün ünlüsüne ve sonuna göre).
+const YEAR_SUFFIX_ONES = ["", "'i", "'yi", "'ü", "'ü", "'i", "'yı", "'yi", "'i", "'u"];
+const YEAR_SUFFIX_TENS = ["", "'u", "'yi", "'u", "'ı", "'yi", "'ı", "'i", "'i", "'ı"];
+const yearAccusative = year => {
+  const n = Number(year);
+  if (!Number.isInteger(n)) return `${year}'ı`;
+  if (n % 10) return `${year}${YEAR_SUFFIX_ONES[n % 10]}`;
+  if (n % 100) return `${year}${YEAR_SUFFIX_TENS[(n % 100) / 10]}`;
+  return `${year}${n % 1000 ? "'ü" : "'i"}`;
+};
+const monthAccusative = ym => `${monthText(ym).replace(/ \d{4}$/, "")} ${yearAccusative(ym.slice(0, 4))}`;
+
+/**
+ * 2.5.2 D4a TUR 8 (İş 2 — S-D4A2-1 = A; DEVİR NEDEN DURDU): KDV mahsubu yapılmamış aylar. Cümle kararın (2)'si AYNEN: ne oldu "<Ay Yıl> KDV mahsubu yapılmamış (Hesaplanan KDV <tutar>,
+ * İndirilecek KDV <tutar>)"; neden — devredilen yılın günleri yeni yıl dosyasında kapalı, mahsup sonradan yazılamaz, devreden KDV yeni yıla geçmez; ne yapmalı "Devirden önce KDV Mahsubu'ndan
+ * <Ay Yıl>'ı mahsup edin, sonra devri yeniden başlatın"; birden çok ay birlikte. Adım gerçekten yürüsün diye (DEVİR NEDEN DURDU): ay Dönem Kilidi içindeyse ya da sonraki bir ay mahsup
+ * edilmişse (KDV Mahsup Fişi ekranı o durumda mahsubu reddeder) önce o engelin adımı yazılır.
+ */
+export function kdvMahsupsuzIletisi(rows = []) {
+  const list = [...rows].sort((a, b) => (a.ay < b.ay ? -1 : a.ay > b.ay ? 1 : 0));
+  const later = [...new Set(list.flatMap(row => row.sonrakiMahsuplar || []))].sort();
+  const locked = list.filter(row => row.kilitli);
+  const steps = [];
+  if (locked.length) {
+    const first = list[0].ay;
+    steps.push(`${listText(locked.map(row => monthText(row.ay)))} Dönem Kilidi içinde; önce Yönetim › Sistem › Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına ${dayText(dayBefore(`${first}-01`))} yazıp Kilitle'yi seçin (kilit geriye alınır)`);
+  }
+  if (later.length) steps.push(`Sonraki ay${later.length > 1 ? "ların" : "ın"} mahsubu yapılmış (${listText(later.map(monthText))}); önce ${later.length > 1 ? "bu mahsupları en yeniden başlayarak" : "bu mahsubu"} geri alın`);
+  steps.push(`Devirden önce KDV Mahsubu'ndan ${listText(list.map(row => monthAccusative(row.ay)))} ${list.length > 1 ? "sırayla " : ""}mahsup edin, sonra devri yeniden başlatın`);
+  return devirIletisi({
+    kod: "kdv-mahsup-yapilmamis",
+    seviye: "durdurur",
+    baslik: list.length > 1 ? "KDV Mahsubu Yapılmamış Aylar Var" : "KDV Mahsubu Yapılmamış Ay Var",
+    neOldu: list.map(row => `${monthText(row.ay)} KDV mahsubu yapılmamış (Hesaplanan KDV ${tlText(row.hesaplananMinor)}, İndirilecek KDV ${tlText(row.indirilecekMinor)})`).join("; "),
+    neden: "Devredilen yılın günleri yeni yıl dosyasında kapalıdır; mahsup fişi devirden sonra yazılamaz ve devreden KDV yeni yıla geçmez, bu yüzden devir duruyor",
+    neYapmali: steps,
+    nereye: DEVIR_TARGETS.kdvMahsup,
+    ayrinti: list,
+    guvence: "Verileriniz değişmedi",
+  });
 }
 
 /** Değişmezin kullanıcı cümlesi (plan.mjs degismezler[].kod). */
@@ -254,9 +296,15 @@ export function devirPreflight(facts = {}, plan = null, { isRoot = false, today 
   // kilit geriye alınamaz / kaldırılamaz (sunucu reddeder) → önce fiş Ters Kaydet ile geri alınır. Etkin fişler ön denetimin olgusundan (rule.etkinFisler).
   const lockDay = day => `Son Kapalı Gün (Dahil) alanına ${dayText(day)} yazıp Kilitle'yi seçin`;
   const activeVouchers = rule.etkinFisler || [];
-  const reverseFirst = what => (activeVouchers.length
-    ? [`Önce ${DEVIR_TARGETS.kuralFarki.ekran}'nde Yazılmış Düzeltme Fişleri'nden ${listText(activeVouchers.map(row => `${row.no} (${dayText(row.tarih)})`))} ${activeVouchers.length > 1 ? "fişlerini" : "fişini"} Ters Kaydet ile geri alın; fiş etkinken kilit ${what}`]
-    : []);
+  // 2.5.2 D4a TUR 7 (İş 1 (c) BM-K2-1; d4a7-tasarim.md §0 (c)): adım SUNUCUNUN kilit kuralıyla (routes/ledger.mjs unlockBlock — KİLİT TUR 4a, S-KLDK-1 = A, kullanıcı 03.12.2026 03:57 UTC):
+  // kilit, etkin fişin DÜZELTTİĞİ günün (fiş tarihi − 1) ÖNCESİNE alınamaz; o güne ya da sonrasına alınabilir (fiş yerinde kalır). lockTo verilirse YALNIZ o güne inişi engelleyen fişler
+  // yazılır (engelleyen yoksa adım yok — kullanıcı gereksiz Ters Kaydet yapmaz); verilmezse (Kilidi Kaldır) bütün etkin fişler.
+  const reverseFirst = (what, lockTo = null) => {
+    const blocking = lockTo ? activeVouchers.filter(row => lockTo < dayBefore(row.tarih)) : activeVouchers;
+    return blocking.length
+      ? [`Önce ${DEVIR_TARGETS.kuralFarki.ekran}'nde Yazılmış Düzeltme Fişleri'nden ${listText(blocking.map(row => `${row.no} (${dayText(row.tarih)})`))} ${blocking.length > 1 ? "fişlerini" : "fişini"} Ters Kaydet ile geri alın; ${blocking.length > 1 ? "fişler" : "fiş"} etkinken kilit ${what}`]
+      : [];
+  };
   const lockSteps = (lockBack, fixSteps = []) => [
     `Yönetim › Sistem › Dönem Kilidi'nde ${lockDay(lockBack)} (kilit geriye alınır)`,
     ...(old && old.tutarMinor ? [`Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde ön izlemedeki fişi kaydedin (tarihi ${dayText(K)}, tutarı ${tlText(old.tutarMinor)})`] : []),
@@ -271,7 +319,7 @@ export function devirPreflight(facts = {}, plan = null, { isRoot = false, today 
         kod: "kural-farki-kilit", baslik: "Kural Farkı Eski Yılda Düzeltilmeli",
         neOldu: `Dönem Kilidi ${dayText(rule.kilit)} gününde; kilitli dönemde (${cover}) ${sourceText}Kural Değişikliği Farkı var ve Kural Farkı Düzeltme Fişi kilit yüzünden ${dayText(rule.fisTarihi)} tarihine, yani yeni yıla düşüyor${lineText.length ? ` (bugünkü fiş: ${listText(lineText)})` : ""}`,
         neden: `Fark ${year} ve öncesindeki kayıtlara ait; fiş yeni yılda yazılırsa ${year} yılının kârı yanlış devreder${profitText ? `. Fiş ${year} içinde yazılınca ${profitText}` : ""}`,
-        neYapmali: [...reverseFirst("geriye alınamaz"), ...lockSteps(dayBefore(K))],
+        neYapmali: [...reverseFirst(`${dayText(dayBefore(K))} gününe alınamaz`, dayBefore(K)), ...lockSteps(dayBefore(K))],
         nereye: DEVIR_TARGETS.donemKilidi, ayrinti: { fisTarihi: rule.fisTarihi, eskiYil: old },
       });
     } else {
@@ -312,12 +360,26 @@ export function devirPreflight(facts = {}, plan = null, { isRoot = false, today 
       nereye: DEVIR_TARGETS.kuralFarki, ayrinti: { fisler: vouchers, eskiYil: old },
     });
   }
+  // 2.5.2 D4a TUR 7 (İş 1 (b) / (e); d4a7-tasarim.md §0 (c)): açılışı bu sürümde yazılamayan banka bakiyesi — sahibi bulunamayan alt hesap ve bankaya geçmemiş POS tahsilatı (planın banka
+  // satırları; seçim devri başlatan uçtakiyle AYNI — routes/devir.mjs) ÖN İZLEMEDE de DURDURUR. Önceden ön izleme "Devir Yapılabilir" diyor, kuru koşu yanlış nedenle ("Devir Denetimi
+  // Tutmadı" — 108 farkı) duruyor, gerçek neden yalnız takas başlatılınca çıkıyordu (DEVİR NEDEN DURDU).
+  const bankRows = plan?.newYear?.banka || [];
+  const unassigned = bankRows.filter(row => row.atanmamis && row.minor && !((row.hesap === "102" && row.alt === "102.00") || (row.hesap === "108" && row.alt === "108.00"))).map(row => ({ hesap: row.hesap, alt: row.alt, ad: row.ad, minor: row.minor }));
+  if (unassigned.length) stop.push(devirTakasIletisi("atanmamis-banka", { kalemler: unassigned, kesim: K, onIzleme: true }));
+  const posPending = bankRows.filter(row => row.posTerminali && !row.bankaHesabi && row.minor).map(row => ({ alt: row.alt, ad: row.ad, minor: row.minor }));
+  if (posPending.length) stop.push(devirTakasIletisi("pos-bekleyen", { kalemler: posPending, kesim: K, onIzleme: true }));
+  // 2.5.2 D4a TUR 7 (İş 1 (d)): K'den sonra ters kaydedilmiş ≤K fiş — ön izlemede DURDURUR (cümle devri başlatan uçtakiyle AYNI: tersKayitKSonrasiIletisi).
+  if (Number(facts.tersKayitKSonrasi?.adet) > 0) stop.push(tersKayitKSonrasiIletisi(facts.tersKayitKSonrasi, K));
+  // 2.5.2 D4a TUR 8 (İş 2 — S-D4A2-1 = A, kullanıcı 03.12.2026 06:35 UTC "ÖNERİNİ UYGULA"): K ve öncesinde KDV mahsubu yapılmamış ay devri DURDURUR (bütün aylar tek maddede).
+  const unoffset = facts.kdvMahsupsuz || [];
+  if (unoffset.length) stop.push(kdvMahsupsuzIletisi(unoffset));
   // Planın kendi sorunları (kapanış = açılış tutmuyor, sınıflandırılmamış tablo) ve değişmezleri.
   for (const problem of [...readProblems, ...(plan?.sorunlar || [])]) stop.push(problemIletisi(problem, { names, K }));
   for (const invariant of plan?.degismezler || []) if (!invariant.ok) stop.push(problemIletisi({ ...invariant, kod: "degismez", kod2: invariant.kod }, { names, K }));
   // ---- UYARIR (§5 + G4) ----
   const offset = facts.aralikMahsubu;
-  if (offset && !offset.yapildi) {
+  // 2.5.2 D4a TUR 8 (İş 2): Aralık mahsupsuz ve KDV'si varsa DURDURUR (yukarıda) aynı şeyi söyler — uyarı yalnız durdurma yokken.
+  if (offset && !offset.yapildi && !unoffset.some(row => row.ay === offset.ay)) {
     // B-11 (BAŞ MİMAR önerisi): Ocak başındaki devirlerin çoğu buna düşer — belirgin uyarı + bağlantı.
     notice({
       kod: "aralik-mahsubu", baslik: "Önce Aralık Mahsubunu Yapın",

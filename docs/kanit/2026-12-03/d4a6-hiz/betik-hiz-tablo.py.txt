@@ -1,0 +1,35 @@
+"""Hız / eşdeğerlik tablosu: <klasör> <TZ-adı> — devirsiz ve devirli eski ↔ yeni; devir süreleri."""
+import json, os, sys
+d, tz = sys.argv[1], sys.argv[2]
+
+
+def load(n):
+    p = os.path.join(d, n)
+    return json.load(open(p)) if os.path.exists(p) else None
+
+
+for tur in ("devirsiz", "devirli"):
+    e, y = load(f"{tur}-eski-{tz}.json"), load(f"{tur}-yeni-{tz}.json")
+    if not e or not y:
+        print(tur, "EKSİK")
+        continue
+    print(f"## {tur} {tz} · açılış (göç dahil) eski {e['acilisMs']} ms · yeni {y['acilisMs']} ms · yük başta eski [{e['load']}] yeni [{y['load']}]")
+    ayni = farkli = 0
+    for k in e["yollar"]:
+        a, b = e["yollar"][k], y["yollar"].get(k)
+        if b is None:
+            print("  ", k, "YENİDE YOK")
+            continue
+        same = a.get("sha") == b.get("sha") and a.get("status") == b.get("status")
+        ayni += same
+        farkli += not same
+        print(f"   {k} | {a.get('status')}/{b.get('status')} | sha {'AYNI' if same else 'FARKLI'} {a.get('sha')} {b.get('sha')} | sıcak medyan {a.get('sicakMedyan')} → {b.get('sicakMedyan')} | döngü en çok {a.get('donguEnCokMs')} → {b.get('donguEnCokMs')}")
+    for k in y["yollar"]:
+        if k not in e["yollar"]:
+            print("  ", k, "ESKİDE YOK", y["yollar"][k].get("status"))
+    print(f"   sha aynı {ayni} · farklı {farkli}")
+for kod in ("eski", "yeni"):
+    j = load(f"devir-{kod}-{tz}.json")
+    if j:
+        t = j.get("takas") or {}
+        print(f"devir {kod} {tz}: yük [{j.get('load')}] ön izleme {j.get('previewMs')} ms {j.get('previewState')} · kuru {j.get('dryMs')} ms {j.get('dryState')} · takas {j.get('takasMs')} ms {t.get('state')} · yük sonda [{j.get('loadEnd')}]")

@@ -1,0 +1,43 @@
+{
+  "ad": "d4a6-is1-komsu-UTC",
+  "komut": "node --test --test-concurrency=2 test/devir-d4a6-kayit-tahsilati.test.mjs test/defter-kaynak-iz-250.test.mjs test/devir-d3-damga-kaynak.test.mjs test/devir-d3-ileti-tum.test.mjs test/devir-d3-plan.test.mjs test/devir-d4a2-defter.test.mjs test/devir-d4a2-goc.test.mjs test/devir-d4a2-ice-aktarma.test.mjs test/devir-d4a4-bekleyen.test.mjs test/devir-d4a4-kilit-istisna.test.mjs test/devir-d4a5-evrak.test.mjs test/devir-d4b1-sinif.test.mjs test/devir-d4b2-ileti.test.mjs test/devir-d4c1-ileti.test.mjs test/maliyet-bagsizlik.test.mjs test/devir-d4a1-goc.test.mjs test/donmus-defter-250.test.mjs test/donmus-defter-yasam-250.test.mjs",
+  "commit": "8424f93dfc79aa26a04f0456373e254d42d5701c",
+  "dal": "worktree-agent-a5ef2261ea6bdb5e8",
+  "kirli": 10,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1157 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-03T18:38:22.861Z",
+  "sure_sn": 50.2,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 129,
+    "gecen": 127,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "Ç5-A tur 1f — Ana Defter türetmesinin okuduğu her sütun kilit izinde ya da gerekçeli açık istisnada (kalıcı kaynak tarama; §16) › türetmenin okuduğu her sütun: kilitli satırda değişince iz değişir ya da açık istisnada; istisnalar güncel (hepsi türetmede okunuyor)",
+      "konum": "test/defter-kaynak-iz-250.test.mjs:331:3",
+      "hata": "kilit izinde OLMAYAN ve istisna listesinde de olmayan türetme sütunları (LOCK_SQL'e ekleyin ya da gerekçeyle istisnaya yazın): payment_openings.account, payment_openings.date, payment_openings.id, payment_openings.minor, payment_openings.sub · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "D3 tur 5 — veri damgasının iz türü listesi (kaynak taraması) › v-5: devirde budanan / kalan (B / A) her tablo ya damganın saydığı tablolarda ya yazımı iz türüyle / gerekçeyle karşılanmış",
+      "konum": "test/devir-d3-damga-kaynak.test.mjs:117:3",
+      "hata": "B / A tablosu damgada sayılmıyor ve gerekçesi yok · + actual - expected · + [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a6/kanit/2026-12-03/d4a6-is1-komsu-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a5ef2261ea6bdb5e8",
+  "ham_cikti_sha256": "ae7f86634807251a6913541733b496cf9ace800e23c1df5670e644523ea44dbd",
+  "ham_cikti_bayt": 64426
+}

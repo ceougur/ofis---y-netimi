@@ -96,7 +96,7 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
       days: due.days,
       dueStateKey: open ? due.state : "closed",
       deposited: Boolean(collection),
-      collection: collection ? { id: collection.id, bankAccountId: collection.bankAccountId, bankName: collection.bankName, accountName: collection.accountName, bankLabel: collection.bankLabel, givenDate: collection.givenDate, eventNo: collection.eventNo, label: collection.label } : null,
+      collection: collection ? { id: collection.id, bankAccountId: collection.bankAccountId, bankName: collection.bankName, accountName: collection.accountName, bankLabel: collection.bankLabel, givenDate: collection.shownDate || collection.givenDate, eventNo: collection.eventNo, label: collection.label } : null,
     };
   };
   // 2.5.2 D4a TUR 5 (İş 3; BM-D4A4-1 (1)): yeni yıl dosyasında faturayla kaydedilen evrağın faturası devredilmiş yılda (arşivde) — bağ devir kalemine yönelir ya da '' olur, künyesi arşiv
@@ -196,7 +196,7 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
       bankActions,
       // Bankaya Tahsile Ver seçicisi: yalnız uygun hesaplar (lib/bank/collections.mjs depositEligibility). Bakiye dönmez.
       depositAccounts: depositable ? collections.choices({ instrument: cheque.instrument }) : [],
-      collections: collections.historyOf(cheque.id).map(item => ({ id: item.id, status: item.status, statusLabel: item.statusLabel, bankAccountId: item.bankAccountId, bankLabel: item.bankLabel, givenDate: item.givenDate, closedDate: item.closedDate, eventNo: item.eventNo, closeEventNo: item.closeEventNo })),
+      collections: collections.historyOf(cheque.id).map(item => ({ id: item.id, status: item.status, statusLabel: item.statusLabel, bankAccountId: item.bankAccountId, bankLabel: item.bankLabel, givenDate: item.shownDate || item.givenDate, closedDate: item.closedDate, eventNo: item.eventNo, closeEventNo: item.closeEventNo })),
     };
   }
 
@@ -963,7 +963,9 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
     const shift = pending.size && bank?.businessDayOf ? bank.businessDayOf() : null;
     const of = row => (row.direction === "in" && row.status === "portfolio" ? pending.get(row.id) || null : null);
     const expectedOf = (row, deposit) => {
-      const base = deposit.givenDate > row.dueDate ? deposit.givenDate : row.dueDate;
+      // 2.5.2 D4a TUR 6 (İş 7): beklenen tahsil günü gösterilen verilme gününden (devirli = devirsiz).
+      const given = deposit.shownDate || deposit.givenDate;
+      const base = given > row.dueDate ? given : row.dueDate;
       return shift ? shift(base) : base;
     };
     return { of, expectedOf };

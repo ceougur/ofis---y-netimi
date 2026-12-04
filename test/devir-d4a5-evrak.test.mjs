@@ -159,12 +159,11 @@ describe("D4a TUR 5 — İş 3 / 4: evrağın fatura bağı ve K'de bankada tahs
     const b = await snapshot(devirli);
     assert.deepEqual(b.sheet, a.sheet);
     assert.deepEqual(b.cards, a.cards);
-    // BİLİNEN (BM-D4A4-1 (2) = (a) gereği): tahsildeki evrağın verilme günü yeni yılda devrin günü — kartın "Bankada Tahsilde · <banka> · <gün>" etiketi 01.01.2027 gösterir (devirsizde asıl
-    // verilme günü). Etiket ve gün dışında evrak aynı.
-    const strip = map => Object.fromEntries(Object.entries(map).map(([k, v]) => [k, { ...v, statusLabel: v.deposited ? "" : v.statusLabel, givenDate: "" }]));
-    assert.deepEqual(strip(b.cheques), strip(a.cheques));
-    assert.deepEqual([b.cheques["P-1"].statusLabel, b.cheques["R-1"].statusLabel], ["Bankada Tahsilde · Ziraat Bankası · 01.01.2027", "Bankada Tahsilde · Ziraat Bankası · 01.01.2027"]);
-    assert.deepEqual([a.cheques["P-1"].givenDate, a.cheques["R-1"].givenDate], ["2026-12-15", "2026-12-16"]);
+    // 2.5.2 D4a TUR 6 (İş 7; BM-D4A5-1 (5)) — BEKLENTİ BİLEREK DEĞİŞTİ: tahsildeki evrağın kartı (etiket "Bankada Tahsilde · <banka> · <gün>" ve gösterilen verilme günü) yeni yılda da
+    // ASIL verilme gününü gösterir (önceden devrin günü 01.01.2027 — BİLİNEN farktı); evrak bütünüyle devirli = devirsiz.
+    assert.deepEqual(b.cheques, a.cheques);
+    assert.deepEqual([b.cheques["P-1"].statusLabel, b.cheques["R-1"].statusLabel], ["Bankada Tahsilde · Ziraat Bankası · 15.12.2026", "Bankada Tahsilde · Ziraat Bankası · 16.12.2026"]);
+    assert.deepEqual([b.cheques["P-1"].givenDate, b.cheques["R-1"].givenDate], ["2026-12-15", "2026-12-16"]);
     assert.deepEqual(await integrity(devirli.api), { ok: true, red: [] });
   });
 

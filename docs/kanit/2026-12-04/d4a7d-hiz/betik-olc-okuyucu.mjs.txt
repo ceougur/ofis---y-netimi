@@ -1,0 +1,35 @@
+// D4a TUR 7 DEVAM — İş 1 (f) iki dosyalı okuyucunun (plan-reader.mjs linksAfterTwoFiles) 100 bin veride süresi ve belleği; karşılaştırma tabanı aynı kodun TEK dosya okuyucusu
+// (linksAfter — bugünkü planın kullandığı) devirsiz kopyada. Okuyucu bugün hiçbir ürün yolunda çağrılmıyor (Devri Yenile D4c TUR 2'de bağlayacak) — ölçüm D4c TUR 2'nin bütçesi içindir.
+// NOT: 100 bin veride ≤K evrak bulunduğundan iki okuyucunun satırları burada EŞİTLENMEZ (devirsiz okuyucuya planın keptCheques kümesi gerekir); eşdeğerlik kalıcı testte
+// (test/devir-d4a7-yenile-okuyucu.test.mjs). Burada yalnız satır sayıları bilgi olarak yazılır.
+// Kullanım: node olc-okuyucu.mjs <kod kökü (YENİ)> <devirsiz data klasörü> <devirli data klasörü (takas sonrası)> <K> <çıktı.json>
+import { readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { performance } from "node:perf_hooks";
+import { pathToFileURL } from "node:url";
+
+const [root, devirsizDir, devirliDir, K, out] = process.argv.slice(2);
+const imp = rel => import(pathToFileURL(path.join(root, rel)).href);
+const reader = await imp("server/lib/devir/plan-reader.mjs");
+const { readDb } = await imp("test/fixtures/devir-d4b1-ortak.mjs");
+const result = { yuk: readFileSync("/proc/loadavg", "utf8").trim(), K, olcumler: {} };
+const olc = (ad, fn) => {
+  const sureler = [];
+  let n = 0;
+  let heapEnCok = 0;
+  for (let i = 0; i < 4; i += 1) {
+    if (global.gc) global.gc();
+    const t0 = performance.now();
+    const rows = fn();
+    sureler.push(Math.round(performance.now() - t0));
+    heapEnCok = Math.max(heapEnCok, process.memoryUsage().heapUsed);
+    n = rows.length;
+  }
+  result.olcumler[ad] = { soguk_ms: sureler[0], sicak_ms: sureler.slice(1), satir: n, heap_en_cok_mb: Math.round(heapEnCok / 1048576) };
+  console.log(ad, JSON.stringify(result.olcumler[ad]));
+};
+olc("tek-dosya-linksAfter-devirsiz", () => readDb(path.join(devirsizDir, "destekofis.sqlite"), db => reader.linksAfter(db, K, new Set())));
+const archiveFile = path.join(devirliDir, "arsiv", K.slice(0, 4), "destekofis.sqlite");
+olc("iki-dosya-linksAfterTwoFiles-devirli", () => readDb(archiveFile, archive => readDb(path.join(devirliDir, "destekofis.sqlite"), newYear => reader.linksAfterTwoFiles({ archive, newYear, K }))));
+result.yuk_son = readFileSync("/proc/loadavg", "utf8").trim();
+writeFileSync(out, JSON.stringify(result, null, 2));
