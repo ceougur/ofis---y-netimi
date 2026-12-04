@@ -1,0 +1,32 @@
+{
+  "ad": "db-u-UTC",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/bkt2-grup-tahsilat-acilis-252.test.mjs test/mi2d-grup-raporu-252.test.mjs test/mi2-grup-ozeti-251.test.mjs test/bkt2-canli-imlec-252.test.mjs test/accounts-stock.test.mjs test/cari-243.test.mjs test/cari-bilgi-222.test.mjs test/cari-duzeltme-yaris-250.test.mjs test/cari-hareket-249.test.mjs test/cari-tur-222.test.mjs test/cari-vade-245.test.mjs",
+  "commit": "8da7b3abc7819d3bb3a42189177aae66c9dd724b",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T03:39:29.273Z",
+  "sure_sn": 33.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 131,
+    "gecen": 131,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-d4a2345/kanit-bir/2026-12-04/db-u-UTC.log",
+  "klasor": "/dev/shm/d4a2345-bir",
+  "ham_cikti_sha256": "d2f28ddafcaee28aa288745c96447a60c7450059e053358c90d20e22febb0cd6",
+  "ham_cikti_bayt": 48481
+}

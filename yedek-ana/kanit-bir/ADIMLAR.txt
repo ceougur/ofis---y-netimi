@@ -1,0 +1,14 @@
+02:50 DB PARÇA DU başladı · yük 3.41 3.53 2.72 · bellek boş 7 GB · disk boş 4.8G
+03:40 db-u-UTC çıkış 0 · [kanit] db-u-UTC: GEÇTİ · çıkış 0 · 131/131 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:40 db-u-Istanbul çıkış 0 · [kanit] db-u-Istanbul: GEÇTİ · çıkış 0 · 131/131 geçti, 0 başarısız, 0 iptal, 0 atlanan
+03:40 DB PARÇA DU bitti
+03:40 DB PARÇA DL başladı · yük 2.50 1.66 1.38 · bellek boş 6 GB · disk boş 4.7G
+03:40 db-liste-UTC çıkış 1 · [kanit] db-liste-UTC: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 53/54 geçti, 1 başarısız, 0 iptal, 0 atlanan
+03:40 DB PARÇA DL bitti
+03:40 DB BITTI DU DL
+03:40 DB PARÇA DL başladı · yük 2.07 1.61 1.37 · bellek boş 6 GB · disk boş 4.7G
+04:21 DB PARÇA DL başladı · yük 0.97 0.99 1.03 · bellek boş 5 GB · disk boş 4.8G
+04:35 db-liste-UTC çıkış 0 · [kanit] db-liste-UTC: GEÇTİ · çıkış 0 · 54/54 geçti, 0 başarısız, 0 iptal, 0 atlanan
+04:35 DB PARÇA DL bitti
+04:35 DB BITTI DL
+04:35 DB PARÇA DD1 başladı · yük 2.49 1.48 1.24 · bellek boş 6 GB · disk boş 4.8G
