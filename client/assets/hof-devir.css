@@ -1,0 +1,87 @@
+/* DestekOfis — Yıl Sonu Devri ekranları (2.5.2 D5 TUR 1; client/assets/hof-devir.js). Bu işin bütün stili burada (ortak hof-ui.css'e dokunulmaz).
+   Renkler programın değişkenlerinden (--do-*); punto ve düğmeler programın hof-button / hof-field sınıflarıyla — yeni düğme komşusuyla aynı görünür (ders 57). */
+.hof-devir { display: grid; gap: 14px; min-width: 0; }
+.hof-devir h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.hof-devir h4 { margin: 0 0 6px; font-size: 0.95rem; }
+.hof-devir-durum p { margin: 6px 0; }
+.hof-devir-durum-dugmeler { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.hof-devir-bakim { padding: 8px 10px; border-radius: var(--do-radius-small, 8px); background: var(--do-warn-soft, #fff6e0); color: var(--do-ink); }
+.hof-devir-neden-yazi { margin: 8px 0 0; color: var(--do-danger, #b42318); font-size: 0.9rem; text-align: right; }
+
+/* Adım şeridi */
+.hof-devir-adimlar { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; padding: 0; list-style: none; counter-reset: none; }
+.hof-devir-adimlar li { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 1px solid var(--do-border, #d8e1dc); border-radius: 99px; color: var(--do-muted); font-size: 0.88rem; }
+.hof-devir-adimlar li span { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--do-surface-soft, #f3f6f4); font-size: 0.78rem; font-weight: 700; }
+.hof-devir-adimlar li.is-on { border-color: var(--do-accent); color: var(--do-ink); font-weight: 600; }
+.hof-devir-adimlar li.is-on span { background: var(--do-accent); color: #fff; }
+.hof-devir-adimlar li.is-done span { background: var(--do-accent-soft, #e3f1ea); color: var(--do-accent); }
+
+.hof-devir-sihirbaz { display: block; min-width: 0; }
+.hof-devir-govde { display: grid; gap: 12px; min-width: 0; }
+.hof-devir-alt { display: flex; align-items: center; gap: 8px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--do-border, #d8e1dc); }
+.hof-devir-bosluk { flex: 1; }
+.hof-devir-alanlar { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.hof-devir-bilgi { margin: 0; padding: 8px 10px; border-radius: var(--do-radius-small, 8px); background: var(--do-surface-soft, #f3f6f4); }
+.hof-devir-iyi { margin: 0; padding: 8px 10px; border-radius: var(--do-radius-small, 8px); background: var(--do-accent-soft, #e3f1ea); }
+.hof-devir-surer { margin: 0; color: var(--do-ink-soft, var(--do-ink)); }
+.hof-devir-cubuk span { animation: none; transition: width 0.3s ease; }
+.hof-devir-ara { justify-content: flex-start; }
+.hof-devir-secenekler { margin: 0; padding: 10px 12px; border: 1px solid var(--do-border, #d8e1dc); border-radius: var(--do-radius-small, 8px); display: grid; gap: 8px; }
+.hof-devir-secenekler legend, .hof-devir-baslik-kucuk { padding: 0 4px; font-weight: 600; margin: 0; }
+.hof-devir-secenek { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.hof-devir-secenek input { margin-top: 3px; }
+.hof-devir-secenek span { display: grid; gap: 2px; }
+.hof-devir-secenek small { color: var(--do-muted); }
+.hof-devir-dene-bilgi { margin: 0; font-size: 0.88rem; }
+.hof-devir-onay { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 16px; margin: 0; }
+.hof-devir-onay div { display: grid; gap: 2px; min-width: 0; }
+.hof-devir-onay dt { color: var(--do-muted); font-size: 0.85rem; }
+.hof-devir-onay dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.hof-devir-onay dd small { display: block; font-weight: 400; color: var(--do-muted); }
+.hof-devir-kod { max-width: 280px; }
+
+/* Nedenler (dört alan) */
+.hof-devir-nedenler { display: grid; gap: 8px; min-width: 0; }
+.hof-devir-nedenler > h3 { display: flex; align-items: center; gap: 8px; font-size: 1rem; }
+.hof-devir-sayi { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px; background: var(--do-surface-soft, #f3f6f4); font-size: 0.8rem; }
+.hof-devir-nedenler.is-durdurur .hof-devir-sayi { background: var(--do-danger-soft, #fde8e6); color: var(--do-danger, #b42318); }
+.hof-devir-neden { min-width: 0; padding: 10px 12px; border: 1px solid var(--do-border, #d8e1dc); border-left: 4px solid var(--do-danger, #b42318); border-radius: var(--do-radius-small, 8px); background: var(--do-surface, #fff); }
+.hof-devir-neden.is-uyari { border-left-color: var(--do-warn, #b7791f); }
+.hof-devir-dort { display: grid; gap: 6px; margin: 0; }
+.hof-devir-dort > div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 8px; }
+.hof-devir-dort dt { color: var(--do-muted); font-size: 0.85rem; }
+.hof-devir-dort dd { margin: 0; overflow-wrap: anywhere; }
+.hof-devir-dort ol { margin: 0; padding-left: 1.2em; }
+.hof-devir-ayrinti, .hof-devir-uzun { max-height: 12em; overflow: auto; overflow-wrap: anywhere; white-space: normal; padding: 6px 8px; border-radius: 6px; background: var(--do-surface-soft, #f3f6f4); font-size: 0.88rem; }
+.hof-devir-metin { margin: 0; overflow-wrap: anywhere; }
+.hof-devir-git { font: inherit; }
+
+/* Devir Raporu */
+.hof-devir-rapor { display: grid; gap: 8px; min-width: 0; }
+.hof-devir-rapor header small { display: block; color: var(--do-muted); }
+.hof-devir-tablo { max-width: 100%; overflow-x: auto; }
+.hof-devir-tablo table { min-width: 720px; }
+.hof-devir-tablo td { vertical-align: top; overflow-wrap: anywhere; }
+.hof-devir-tablo td:nth-child(3) { min-width: 260px; }
+
+/* Devri Geri Al */
+.hof-devir-geri-al-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 14px; margin-top: 8px; }
+.hof-devir-geri-al-form .is-wide { grid-column: 1 / -1; }
+.hof-devir-ikinci { display: flex; gap: 8px; align-items: center; font-weight: 600; }
+
+/* Ana sayfa: arşiv şeridi ve 'bu dönem arşivde' notu */
+.hof-devir-arsiv-serit { position: sticky; top: 0; z-index: 900; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 8px 16px; background: var(--do-gold-soft, #fff4d6); color: var(--do-ink, #1d2a24); border-bottom: 1px solid var(--do-gold, #c9a227); font-size: 0.92rem; }
+.hof-devir-arsiv-serit a { margin-left: auto; }
+.hof-devir-arsiv-uyari { color: var(--do-danger, #b42318); font-weight: 600; }
+.hof-devir-arsiv-not { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 10px; padding: 8px 12px; border-radius: var(--do-radius-small, 8px); background: var(--do-gold-soft, #fff4d6); color: var(--do-ink, #1d2a24); font-size: 0.9rem; }
+.hof-devir-arsiv-not span { flex: 1 1 280px; }
+
+@media (max-width: 720px) {
+  .hof-devir-adimlar { flex-direction: column; }
+  .hof-devir-dort > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .hof-devir-alt { flex-wrap: wrap; }
+  .hof-devir-arsiv-serit a { margin-left: 0; }
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="dark"] .hof-devir-arsiv-serit, html[data-theme="dark"] .hof-devir-arsiv-not { color: var(--do-ink); }
+}

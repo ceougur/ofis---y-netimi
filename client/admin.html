@@ -9,6 +9,7 @@
   <link rel="icon" href="/assets/brand/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="stylesheet" href="/assets/hof-ui.css">
   <link rel="stylesheet" href="/assets/admin.css">
+  <link rel="stylesheet" href="/assets/hof-devir.css">
   <script defer src="/assets/hof-core.js"></script>
   <script defer src="/assets/hof-auth.js"></script>
   <script defer src="/assets/hof-mobile-devices.js"></script>
@@ -17,6 +18,7 @@
   <script defer src="/assets/hof-whatsapp-sablon.js"></script>
   <script defer src="/assets/hof-whatsapp-aydinlatma.js"></script>
   <script defer src="/assets/hof-devir-yedekleri.js"></script>
+  <script defer src="/assets/hof-devir.js"></script>
   <script defer src="/assets/hof-kural-farki.js"></script>
   <script defer src="/assets/hof-acilis-olabilir.js"></script>
   <script defer src="/assets/hof-acilis-eslestirme.js"></script>
@@ -46,6 +48,7 @@
       <button type="button" role="tab" data-tab="license" data-requires="license.manage" aria-selected="false">Lisans</button>
       <button type="button" role="tab" data-tab="mobile" data-requires="users.manage" aria-selected="false">Mobil Cihazlar</button>
       <button type="button" role="tab" data-tab="whatsapp" data-requires="system.manage" aria-selected="false">WhatsApp</button>
+      <button type="button" role="tab" data-tab="devir" data-requires="system.manage" aria-selected="false">Yıl Sonu Devri</button>
     </nav>
 
     <section class="adm-panel" data-panel="users" role="tabpanel">
@@ -230,6 +233,11 @@
           <p>WhatsApp ile ekstre ve ödeme hatırlatması gönderiyorsanız carilerinizi kişisel verileri hakkında bilgilendirmeniz gerekir. Program firma bilgilerinizle hazır bir metin oluşturur; kopyalayabilir ya da PDF olarak indirebilirsiniz.</p></div>
         <div class="adm-inline"><button type="button" class="hof-button hof-button-ghost" data-wa-notice-open>Aydınlatma Metni Hazırla</button></div>
       </section>
+    </section>
+
+    <section class="adm-panel" data-panel="devir" role="tabpanel" hidden>
+      <div class="adm-panel-head"><div><h1>Yıl Sonu Devri</h1><p>Biten yılın kayıtları o yılın arşivine ayrılır; bakiyeler yeni çalışma yılına açılış olarak geçer. Arşiv silinmez, istendiğinde yalnız görüntülenir.</p></div></div>
+      <div id="adm-devir"></div>
     </section>
 
     <section class="adm-panel" data-panel="license" role="tabpanel" hidden>

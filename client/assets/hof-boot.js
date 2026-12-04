@@ -267,10 +267,11 @@
         notified = true;
         HOF.emit("unauthorized");
       } else if (response.status === 503 && target.includes("/api/")) {
-        response.clone().json().then(payload => payload.code === "MAINTENANCE" && HOF.emit("maintenance", payload), () => {});
+        // 2.5.2 D5 TUR 1: devir / Devri Geri Al bakım kapısı (küçük harfli kod, dört alanlı ileti; hof-devir.js) — güncelleme bakımı (MAINTENANCE) aynen.
+        response.clone().json().then(payload => (payload.code === "MAINTENANCE" ? HOF.emit("maintenance", payload) : payload.code === "maintenance" && HOF.emit("devir-maintenance", payload)), () => {});
       } else if (response.status === 403 && target.includes("/api/")) {
-        // Lisans salt okunurken arayüz paketinin kendi yazma istekleri de açıklanır (hof-license.js).
-        response.clone().json().then(payload => payload.code === "LICENSE_READ_ONLY" && HOF.emit("license-read-only", payload), () => {});
+        // Lisans salt okunurken arayüz paketinin kendi yazma istekleri de açıklanır (hof-license.js). 2.5.2 D5 TUR 1: arşivde yazma reddi de (hof-devir.js).
+        response.clone().json().then(payload => (payload.code === "LICENSE_READ_ONLY" ? HOF.emit("license-read-only", payload) : payload.code === "archive-read-only" && HOF.emit("archive-read-only", payload)), () => {});
       }
       return response;
     };
@@ -336,6 +337,15 @@
     document.body.appendChild(node);
   }
 
+  function showArchiveFatal(error) {
+    hideSplash();
+    const ileti = error.data?.ileti;
+    const text = ileti?.neOldu ? [ileti.neOldu, ileti.neden, ...(ileti.neYapmali || [])].filter(Boolean).join(" ") : error.message;
+    const node = HOF.el("div", { class: "hof-auth", "data-archive-fatal": "" }, `<section class="hof-auth-card">${HOF.brandHtml}<h1>${HOF.esc(HOF.archiveYear)} Arşivi Açılamadı</h1><p class="hof-auth-help">${HOF.esc(text)}</p><div class="hof-actions"><button type="button" class="hof-button hof-button-ghost" data-retry>Tekrar Dene</button><a class="hof-button" href="/" data-working-year>Çalışma Yılına Dön</a></div></section>`);
+    node.querySelector("[data-retry]").onclick = () => location.reload();
+    document.body.appendChild(node);
+  }
+
   async function boot() {
     html.classList.add("hof-booting");
     let me;
@@ -349,6 +359,12 @@
         return HOF.showMaintenance(error.data);
       }
       return showFatal(error.status ? error.message : "Merkezi sunucuya ulaşılamadı. Sunucu bilgisayarın açık olduğundan emin olun.");
+    }
+    // 2.5.2 D5 TUR 1 (arşiv kipi, d5-tasarim.md §4): arşivde kişinin yetkileri yalnız okuma yetkilerine iner (yazma düğmeleri görünmez); tam liste Nereye ve şirket seçicinin arşiv satırları için.
+    if (HOF.archiveYear) {
+      HOF.permissionsFull = [...(me.permissions || [])];
+      me.permissions = HOF.archivePermissions(me.permissions);
+      html.classList.add("hof-archive");
     }
     HOF.user = me;
     HOF.companyId = me.company?.id || "";
@@ -378,6 +394,8 @@
     } catch (error) {
       if (leaving) return;
       console.error(error);
+      // 2.5.2 D5 TUR 1: arşiv açılamadı (bulunamadı / değişmiş / bakımda / şema) — sunucunun cümlesi ve "Çalışma Yılına Dön" (Tekrar Dene aynı arşivi açar; çıkmaz yok).
+      if (HOF.archiveYear && error.status) return showArchiveFatal(error);
       showFatal(error.message || "Uygulama başlatılamadı.");
     } finally {
       html.classList.remove("hof-booting");

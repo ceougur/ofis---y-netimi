@@ -16,9 +16,22 @@
   // isteğe eklenir (?hofPage=). Sayfa seçimi kullanıcı başınadır; aynı hesabın öbür penceresinde yeni sayfa açılınca bu pencerenin istekleri
   // de yeni sayfaya gidiyor, sayfa listesi "current" başka geldiği için bu pencere "sayfanız silindi" deyip yeniden yükleniyordu.
   HOF.datasetKey = HOF.datasetKey || "";
+  // 2.5.2 D5 TUR 1 — arşiv kipi (docs/devir/2.5.2-DEVAM/d5-tasarim.md §4): ana sayfa "/?arsiv=<yıl>" ile açılırsa bu pencerenin şirket istekleri o yılın arşivine gider
+  // (?hofArchive=<yıl>; sunucu salt okunur örnek açar, ortak katman yolları arşive gitmez). Adres parametresizse boş: hiçbir davranış değişmez.
+  HOF.archiveYear = (() => {
+    try {
+      const year = new URLSearchParams(window.location.search).get("arsiv") || "";
+      return /^\d{4}$/.test(year) && window.location.pathname !== "/admin.html" ? year : "";
+    } catch {
+      return "";
+    }
+  })();
+  // Arşivde yalnız okuma yetkileri kalır (yazma düğmeleri hof-can-* sınıflarıyla gizlenir; sunucu yine her yazmayı 403 ile reddeder). Liste server/lib/permissions.mjs'in okuma yetkileri.
+  HOF.ARCHIVE_READ_PERMISSIONS = Object.freeze(["accounts.view", "audit.view", "bank.view", "bank.reports", "bank.statement", "cash.view", "cheques.view", "invoices.view", "maliyet.view", "overview.view", "overview.card", "plans.view", "records.export", "reports.view", "staff.view", "stock.view"]);
+  HOF.archivePermissions = list => (HOF.archiveYear ? (list || []).filter(permission => HOF.ARCHIVE_READ_PERMISSIONS.includes(permission)) : list);
   const COMPANY_FREE = /^\/api\/(auth|public|health|license|companies)(\/|$)/;
   HOF.apiUrl = value => {
-    if ((!HOF.companyId && !HOF.datasetKey) || typeof value !== "string") return value;
+    if ((!HOF.companyId && !HOF.datasetKey && !HOF.archiveYear) || typeof value !== "string") return value;
     let url;
     try {
       url = new URL(value, window.location.href);
@@ -33,6 +46,10 @@
     }
     if (HOF.datasetKey && !url.searchParams.has("hofPage")) {
       url.searchParams.set("hofPage", HOF.datasetKey);
+      changed = true;
+    }
+    if (HOF.archiveYear && !url.searchParams.has("hofArchive")) {
+      url.searchParams.set("hofArchive", HOF.archiveYear);
       changed = true;
     }
     return changed ? `${url.pathname}${url.search}${url.hash}` : value;
@@ -572,6 +589,9 @@
       else if (response.status === 403 && payload.code === "LICENSE_READ_ONLY") HOF.emit("license-read-only", payload);
       // 2.5.0 BS-7: şirketin verisi programın daha yeni bir sürümüyle açılmış — yazma reddedildi; uyarı şeridi (hof-license.js).
       else if (response.status === 409 && payload.code === "SCHEMA_AHEAD") HOF.emit("schema-ahead", payload.schemaGate || payload);
+      // 2.5.2 D5 TUR 1: arşivde yazma reddi (sunucunun cümlesi; şerit hof-devir.js) ve devir / Devri Geri Al bakım kapısı (dört alanlı ileti; küçük harfli kod — güncelleme bakımı MAINTENANCE aynen).
+      else if (response.status === 403 && payload.code === "archive-read-only") HOF.emit("archive-read-only", payload);
+      else if (response.status === 503 && payload.code === "maintenance") HOF.emit("devir-maintenance", payload);
       // Banka m1 (10.10.2026): sunucu "hesap/kart seçin" dediyse ekranın hesap listesi eskidir (başka oturum hesap açtı, olay henüz gelmedi);
       // açık formların seçicileri taze listeyle yeniden kurulur (hof-bank.js refreshPickers, hof-invoices.js peşin satır hücreleri).
       else if (payload.code === "bank-account-required") HOF.emit("bank-choices-stale", payload);
