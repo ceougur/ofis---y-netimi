@@ -16,3 +16,4 @@
 [10:43:05] bitti dy2-sin-komsu122-utc cikis=0
 [10:43:05] basla dy2-sin-komsu122-europe-istanbul TZ=Europe/Istanbul kopya=/dev/shm/dy2-sin yuk=2.15 3.76 4.29 bellek=7G
 [10:48:39] basla dy2-surucu-yeni TZ=UTC kopya=/dev/shm/dy2-sin yuk=2.54 2.92 3.73 bellek=7G
+[10:58:47] bitti dy2-sin-komsu122-europe-istanbul cikis=0

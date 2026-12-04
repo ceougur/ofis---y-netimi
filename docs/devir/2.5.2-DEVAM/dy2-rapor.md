@@ -5,7 +5,7 @@ Eski kopya `/dev/shm/dy2-e9` = `t252-d4a9-taban` (634d859e5), seyrek (server, cl
 Koşu sarıcısı: `docs/kanit/2026-12-04/dy2-d4a9/betik-kos.sh.txt` (TZ, `LANG=C.UTF-8`, `HUKUK_LICENSE_URL=http://127.0.0.1:9`, `TMPDIR=/dev/shm/dy2-tmp`, `KANIT_DIR`, `yuk-kilit.sh`, `timeout`, `tools/kanit.mjs kos`).
 Ham kanıt: `docs/kanit/2026-12-04/dy2-d4a9/` (kanit.mjs `.json` + `.log` kayıtları; `kosu-gunluk.txt` başla / bitti saatleri ve yük).
 
-SÜREN KOŞU: (1) `dy2-sin-komsu122-europe-istanbul` (10:43 UTC; UTC'si bitti); (2) `dy2-surucu-yeni` (10:49 UTC; /dev/shm/dy2-sin; çıktı not defteri `dy2/surucu-yeni`). `dy2-surucu-taban` BİTTİ (10:27 → 10:40).
+SÜREN KOŞU: `dy2-surucu-yeni` (10:49 UTC; /dev/shm/dy2-sin; çıktı not defteri `dy2/surucu-yeni`). `dy2-surucu-taban` BİTTİ (10:27 → 10:40).
 
 ## 1. ESKİ KOD KIRMIZILARI (iş 1)
 Komut (her kopya, her TZ): `node --test --test-concurrency=1 test/devir-d4a9-kg17.test.mjs test/devir-d4a9-ileti.test.mjs test/devir-d4a9-sur7.test.mjs test/devir-d4a9-kdv-ileti.test.mjs test/devir-d4a9-kdv-devreden.test.mjs`
@@ -31,4 +31,4 @@ Tarama iki katlı:
 | koşu | raporda | DY2 UTC | DY2 İstanbul | sonuç |
 |---|---|---|---|---|
 | §3 komşu koşusu (7 dosya: `devir-d4a9-kdv-ileti`, `devir-d4a8-kdv-mahsup`, `devir-d3-plan`, `devir-d3-ileti`, `devir-d3-ileti-tum`, `devir-d3-uc`, `devir-d3-uzman`) — kayıt `dy2-sin-komsu67-*` | 67 / 67 · 67 / 67 | 67 / 67 (çıkış 0; 0 iptal, 0 atlanan) | 67 / 67 (çıkış 0) | AYNI |
-| uzaklık 1–2 (122 dosya, `komsu-s12.txt`; `devir-d4a4-kapi` ve general-ledger'ı doğrudan içe aktaran 25 test dahil) — kayıt `dy2-sin-komsu122-*` | (raporda bu küme yok) | 1.173 / 1.173 (çıkış 0; fail 0, cancelled 0, skipped 0, todo 0; 10:26 → 10:43) | SÜRÜYOR | — |
+| uzaklık 1–2 (122 dosya, `komsu-s12.txt`; `devir-d4a4-kapi` ve general-ledger'ı doğrudan içe aktaran 25 test dahil) — kayıt `dy2-sin-komsu122-*` | (raporda bu küme yok) | 1.173 / 1.173 (çıkış 0; fail 0, cancelled 0, skipped 0, todo 0; 10:26 → 10:43) | 1.173 / 1.173 (çıkış 0; fail 0, cancelled 0, skipped 0, todo 0; 10:43 → 10:58) | YEŞİL (raporda karşılığı yok; TUR 9'un iddiasıyla ÇELİŞEN sonuç YOK) |
