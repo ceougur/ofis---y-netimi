@@ -1,0 +1,5 @@
+#!/bin/bash
+# DY3 tam test parçası: tam.sh <nn> [sn]
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/dy3
+n=$1; sn=${2:-3600}
+$S/kos.sh /dev/shm/dy3-sin UTC $sn tam-p$n node --disable-warning=ExperimentalWarning --test --test-concurrency=1 $(cat $S/tam-parca-$n) > $S/tam-p$n.konsol 2>&1

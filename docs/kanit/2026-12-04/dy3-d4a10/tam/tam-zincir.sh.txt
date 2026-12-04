@@ -1,0 +1,12 @@
+#!/bin/bash
+# DY3 tam test zinciri: parçaları sırayla koşar; her parçadan sonra kanıtı commit + yedek dalı
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/dy3
+K=/dev/shm/dy3-sin/docs/kanit/2026-12-04/dy3-d4a10/tam
+for n in "$@"; do
+  ( exec 9>$S/commit.lock; flock -w 300 9; python3 -I $S/suren.py "tam test parça $n (UTC, $(wc -l < $S/tam-parca-$n) dosya; başlangıç $(date -u +%H:%M) UTC; kanıt scratchpad/dy3/kanit/2026-12-04/dy3-tam-p$n.*)" )
+  $S/tam.sh $n 2400
+  mkdir -p $K; cp $S/kanit/2026-12-04/dy3-tam-p$n.* $K/; cp $S/tam-parca-$n $K/tam-parca-$n.txt; cp $S/tam-p$n.konsol $K/tam-p$n-konsol.txt
+  echo "parça $n: $(grep -E '^# (tests|pass|fail|cancelled|skipped)' $S/tam-p$n.konsol | tr '\n' ' ') $(grep cikis $S/tam-p$n.konsol)" >> $S/tam-ozet.txt
+  cp $S/tam-ozet.txt $K/tam-ozet.txt
+  $S/kaydet.sh "Kanıt: DY3 İş 10 — tam test parça $n" docs/kanit/2026-12-04/dy3-d4a10/tam docs/devir/2.5.2-DEVAM/dy3-rapor.md
+done
