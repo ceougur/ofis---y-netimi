@@ -506,7 +506,8 @@ export function journal(rows) {
   // 2.5.2 D4a TUR 9 — KG-17 A (DEVIR-PLANI G14 'Borç ve Alacakları Aktar': ekstrede iki satır, DEFTERDE cari başına NET tek açılış maddesi; yeni yıl mizanında önceki yılın cirosu
   // taşınmaz; BM-D4A2345-EKRAN BULGU-2; d4a9-tasarim.md §1): yıl sonu devrinin yazdığı cari satırları (routes/ledger.mjs işaretler: row.devir — Borç / Alacak Toplamı, Devir Bakiyesi, açık
   // kalemler, ödeme rolündeki kalem) tek tek madde OLMAZ; cari (ve kontrol hesabı) başına yön işaretli toplanır, döngüden sonra TEK açılış maddesi (B CH / A 519 ya da B 519 / A CH; sıfırsa
-  // madde yok). Kimlik carinin ilk devir satırınınki (`account:devir-<yıl>-…` — sınıf 'account'; şüpheli ayırıcısı devir- kimlikli alacağı tahsilat saymaz, DEVIR_CREDIT_REF). Şüpheli
+  // madde yok). Kimlik carinin devir satırlarının EN KÜÇÜK kimlikli olanınki (`account:devir-<yıl>-…`; okuma sırasından ve kapının süzgecinden bağımsız — süzgeçli türetme
+  // farklı sırayla okur, ilk satırı almak kimliği süzgeçsizden ayırıyordu: test/devir-d4a4-kapi, D4a TUR 9 tam test parça 2 — sınıf 'account'; şüpheli ayırıcısı devir- kimlikli alacağı tahsilat saymaz, DEVIR_CREDIT_REF). Şüpheli
   // payının devir satırı (`devir-<yıl>-supheli-<kayıt>`) nete girmez: kaydın devir açılışı (doubtful-gl "Şüpheli Alacak Devir Açılışı") aşağıda B 128 / A 519 olur — kontrol hesabından
   // geçmez (ikisinin neti bugünkü gibi B 128 / A 519). Satırlar, ekstre ve tek borç sırası DEĞİŞMEZ (yalnız yevmiye maddesi). Devirsiz dosyada devir satırı yok → yevmiye bayt bayt aynı.
   const devirNet = new Map();
@@ -524,6 +525,7 @@ export function journal(rows) {
       }
       const key = `${party}\u0000${control}`;
       const group = devirNet.get(key) || { id, party, control, date: row.date, seq: row.seq, minor: 0 };
+      if (id < group.id) group.id = id;
       group.minor += row.kind === "debt" ? cents(row.amount) : -cents(row.amount);
       if (Number.isFinite(row.seq) && !(group.seq <= row.seq)) group.seq = row.seq;
       if (String(row.date) < String(group.date)) group.date = row.date;
