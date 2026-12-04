@@ -60,3 +60,5 @@
 [11:35:32] basla dy2-tam-p3 TZ=UTC kopya=/dev/shm/dy2-sin yuk=3.72 3.61 3.80 bellek=6G
 [11:41:34] bitti dy2-esd-sin-Europe-Istanbul cikis=1
 [11:58:14] bitti dy2-tam-p3 cikis=0
+[11:58:16] basla dy2-tam-p4 TZ=UTC kopya=/dev/shm/dy2-sin yuk=4.93 5.57 4.72 bellek=8G
+[12:16:02] bitti dy2-tam-p4 cikis=0
