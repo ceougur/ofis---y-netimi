@@ -2,7 +2,7 @@
 
 Taban `t252-d4a9-taban` = 634d859e5 (D4a TUR 8 ucu). Yedek dalı `claude/ajan-252-d4a9`. Tasarım notu `docs/devir/2.5.2-DEVAM/d4a9-tasarim.md`.
 
-SÜREN KOŞU: (taslak — her bölüm yazıldıkça commit; bu satır son commit'te kaldırılır)
+SÜREN KOŞU (07:35 UTC): kâhin cari İstanbul (UTC bitti, 29.333 / 29.333); hız ek ölçümü (UTC, yeni önce, yeni yıl Hesap Planı Mizanı / Cari Mizanı 5 tur soğuk); tam npm test parça 1–2 (sırada). Bitenler commit'li: hız (4 ölçüm), mutasyon (8 × 2), kâhin defter (iki TZ) + sürücü. (Bu satır son commit'te kaldırılır.)
 
 ## 0. ÖZET
 - İş 0 YAPILDI (tasarım §1–§4). İş 1 (KG-17 A) YAPILDI — yevmiye / Hesap Planı Mizanı; Cari Mizanı'nın Devir sütunu dosya sınırı dışında → BAŞ MİMAR KARARI GEREKİYOR (öneri yaması + testi kanıtta).
