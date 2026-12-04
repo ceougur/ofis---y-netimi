@@ -1,0 +1,4 @@
+kod e8d6fbd84 · değişmiş izlenen dosya 0 · disk 5.7G
+=== parça 1 (197 dosya) başla 07:33:04 yük 1.23 1.41 2.34 2/185 19347
+=== parça 1 çıkış 0 bitiş 08:11:48
+=== parça 2 (197 dosya) başla 08:11:48 yük 7.31 8.70 7.63 10/248 8178
