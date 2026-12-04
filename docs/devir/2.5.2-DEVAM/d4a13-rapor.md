@@ -17,8 +17,12 @@ Taban t252-d4a13-taban = 7a2b6adc8. Yedek dalı claude/ajan-252-d4a13.
   yeniden başlatıldı).
 - Mutasyon UTC: 7 mutantın 6'sı ÖLDÜ; M4 (ledgerPlansOf işaretlemez — şüpheli alacak yolu) YAŞADI → iki sonda (sınıf (a), şüpheli 02.12 ve 03.12): yeni ↔ mutant şüpheli kaydı,
   Değersiz Alacak sınırı (01.12 / 02.12 / 04.12), Hesap Mizanı 120 / 128 ve Mutabakat BİREBİR (kanıt d4a13-mutasyon/m4-sonda/) → gözlenebilir fark bulunamadı; SONRAKİ SÜRÜME (aşağıda).
-- SÜREN KOŞU (21:30 UTC): kâhin yeni sürücü UTC → sürücü İst → cari UTC → cari İst (arka plan, docs/kanit/2026-12-04/d4a13-kahin/); mutasyon İstanbul (docs/kanit/2026-12-04/d4a13-mutasyon/Europe-Istanbul/).
-  Sırada: kâhin taban, komşu (iki TZ), hız (ölçüm kilidi), tam npm test (4 parça).
+- Kâhin, komşu, mutasyon İstanbul ve tam npm test (4 parça) BİTTİ (aşağıdaki tablolar). Hız UTC (eski önce) BİTTİ 23:16:51 UTC.
+- Kuru birleşim YENİDEN (23:2x UTC, son uç 419b2221d): çalışma dalının GÜNCEL ucu f2024c0d7 → ÇAKIŞMASIZ (e63e70b55; çalışma dalının tabandan bu yana server / test farkı YOK); KİLİT 4b-2'nin GÜNCEL ucu
+  95dd034ec → ÇAKIŞMASIZ (1caaf53e7). Eski uçlar c1ae77592 / de524e421 de çakışmasız (9a4711f55 / 799201bc3). Ortak dosya: server/app.mjs ve test/devir-d4a4-kilit-istisna.test.mjs —
+  KİLİT 4b-2 dalı TUR 12'den ÖNCEKİ tabandan çıktığı için iki dosyada TUR 12 eklerini 'yok' gösteriyor (geri alma değil; birleşim tabanı merge-base); metin çakışması yok. Birleşimden sonra
+  ana oturum MOVEMENT_TABLES'ta TUR 12 (vat_openings, archive_refs) + TUR 13 (payment_openings, vat_invoice_openings) ve RESET_ALLOWED'ın birlikte durduğunu OKUMALI.
+- SÜREN KOŞU (23:17 UTC): hız Europe/Istanbul (yeni önce) — ölçüm kilidinde (betik scratchpad d4a13/betik/hiz13.sh; kanıt docs/kanit/2026-12-04/d4a13-hiz/ bitince).
 
 ## X — İŞ 2: DUR (BAŞ MİMAR KARARI GEREKİYOR — dosya sınırı; KOD YAZILMADI)
 Görev metninin kuralı: "X.6 dosya sınırının DIŞINA çıkmak gerekirse DUR". Tasarım (TUR 9 §X.2 (1c) + (3)) POS satışının MODÜL SATIRINI (carinin tahsilat satırı
