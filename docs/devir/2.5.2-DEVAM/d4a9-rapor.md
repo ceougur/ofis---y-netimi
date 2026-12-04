@@ -2,14 +2,15 @@
 
 Taban `t252-d4a9-taban` = 634d859e5 (D4a TUR 8 ucu). Yedek dalı `claude/ajan-252-d4a9`. Tasarım notu `docs/devir/2.5.2-DEVAM/d4a9-tasarim.md`.
 
-SÜREN KOŞU (08:45 UTC): tam npm test YENİDEN dört parça (KG-17 kimlik düzeltmesinden sonra; `tam9b.sh`, sırayla 2–3 sonra 4–1); mutant M9 iki TZ. Bitenler commit'li: hız, mutasyon M1–M8, kâhin, tam test ilk koşu p1 (yeşil) + p2 (1 kırmızı — §18). (Bu satır son commit'te kaldırılır.)
-
 ## 0. ÖZET
 - İş 0 YAPILDI (tasarım §1–§4). İş 1 (KG-17 A) YAPILDI — yevmiye / Hesap Planı Mizanı; Cari Mizanı'nın Devir sütunu dosya sınırı dışında → BAŞ MİMAR KARARI GEREKİYOR (öneri yaması + testi kanıtta).
 - İş 2 (BULGU-1) YAPILDI — dört yolun ölçümünde yalnız tür değiştirme kilit iletisini veriyordu; düzeltildi.
 - İş 3 (S-SUR7-2 = A) tablo + bekçi test YAPILDI; defter yarısının kodu dosya sınırı yüzünden GİRMEDİ → BAŞ MİMAR KARARI GEREKİYOR (öneri yaması + testi kanıtta). YENİ BULGU (YÜKSEK önerisi, tabanda):
   K'den sonra yüklenen K öncesi Kayıt Tarihli ödenmiş Excel kartı devri durduruyor.
-- İş 4 (KDV iletisi) YAPILDI. İş 5 (§18 küçük senaryo) YAPILDI — devirli = devirsiz, test olarak kilitlendi.
+- İş 4 (KDV iletisi) YAPILDI. İş 5 (TUR 8 §18 küçük senaryo) YAPILDI — devirli = devirsiz, test olarak kilitlendi.
+- TAM TEST BU TURUN HATASINI BULDU (§18): KG-17 net maddesinin KİMLİĞİ okuma sırasına bağlıydı → kapının süzgeçli türetmesi (devir-d4a4-kapi) farklı kimlik görüyordu (tutar aynı).
+  Düzeltildi (kimlik = carinin en küçük kimlikli devir satırı), mutant M9 iki TZ'de yakalandı. Tam test düzeltilmiş kodda parça 2 ve 3 YEŞİL; parça 1 yalnız düzeltmeden ÖNCE
+  yeşil; parça 4 hiç koşulmadı — 4 ve 1'i DY2 birleşim ağacında koşacak (ana oturum kararı, kapsam daraltma).
 - İş 6 (v2.5.1 zinciri) ve İş 7 (X tasarımı): bkz. §11.
 
 ## 1. ÖNCE → SONRA DAVRANIŞLAR
@@ -26,7 +27,7 @@ SÜREN KOŞU (08:45 UTC): tam npm test YENİDEN dört parça (KG-17 kimlik düze
 ## 2. DEĞİŞEN DOSYALAR (ürün kodu)
 | dosya | iş | değişiklik |
 |---|---|---|
-| `server/lib/general-ledger.mjs` | 1 | journal(): devir satırları (`row.devir === 1`, evrak hariç) cari + kontrol hesabı başına NET tek madde (net > 0 B CH / A 519; < 0 ters; 0 → madde yok; açılış sınıfı); şüpheli payı satırı nete girmez, kaydın "Şüpheli Alacak Devir Açılışı" maddesinin kontrol hesabı alacağı 519 olur. LEDGER_RULE_VERSION artırılmadı (gerekçe tasarım §1 madde 5). |
+| `server/lib/general-ledger.mjs` | 1 | journal(): devir satırları (`row.devir === 1`, evrak hariç) cari + kontrol hesabı başına NET tek madde (net > 0 B CH / A 519; < 0 ters; 0 → madde yok; açılış sınıfı); şüpheli payı satırı nete girmez, kaydın "Şüpheli Alacak Devir Açılışı" maddesinin kontrol hesabı alacağı 519 olur. LEDGER_RULE_VERSION artırılmadı (gerekçe tasarım §1 madde 5). Net maddenin kimliği carinin EN KÜÇÜK kimlikli devir satırınınki (süzgeçten / okuma sırasından bağımsız — §18). |
 | `server/routes/accounts.mjs` | 2 | PUT cari: `assertTypeFree` (devir) `assertUnlocked`'tan (kilit) ÖNCE. BKT-2 / BKT-3 satırlarına dokunulmadı. |
 | `server/lib/devir/iletiler.mjs` | 4 | `DEVIR_TARGETS.kdvMahsup.ekran` = "Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur" (`hedef` "tax:vat-offset" AYNEN — D5 yönlendirme anahtarı). |
 | `server/lib/devir/preflight.mjs` | 4 | `kdvMahsupsuzIletisi`: 3'ten çok ayda kısaltma (`KDV_AY_KISA`), `tamListe`; 'degismez-vergi' ve 'aralik-mahsubu' adımlarında yeni yol. |
@@ -168,6 +169,10 @@ YOK. (Para / defter kuralı değişmedi: KG-17 = A, S-SUR7-2 = A, S-D4A2345-1 = 
 - §18 eşitliğinin mutantı yok (kilit testi; tabanda da yeşil).
 - Ekran görüntüsü: bu tur `client/**`'a dokunmadı; ekran yürüyüşü yapılmadı (ileti metinleri API / rapor satırından okundu) — ana oturumun yürüyüşüne.
 - v2.5.1 zinciri (İş 6) YAPILMADI.
+- TAM TEST parça 4 (hiç) ve parça 1 (düzeltilmiş kodda) — DENENMEYEN: DY2 birleşim ağacında koşacak (ana oturum kararı). Parça 4'te general-ledger'ı içe aktaran testler de var →
+  KG-17 kimlik düzeltmesinin o parçadaki komşuları bu ajanca koşulmadı.
+- KG-17 kimlik düzeltmesinden SONRA yeniden koşulmayanlar (gerekçe §18: yalnız madde kimliği değişti, tutar değişmedi): hız (100 bin), 100 bin kabul sayıları ve devirsiz
+  eşdeğerlik, kâhin (cari / defter / sürücü), mutant M1–M8 (değiştirilen satırlar düzeltmeden etkilenmedi; M9 düzeltmeden sonra koşuldu).
 
 ## 16. SONRAKİ DEVİR TURUNA / KİLİT 4b-2 / D4c TUR 2 / D5
 - SONRAKİ DEVİR TURUNA: İş 6 (v2.5.1 zinciri); X kodu (§X.6 dosya sınırıyla); BM-D4A9-1 / -2 / -3 kararı çıkarsa kodları; S-D4A8-2 = B + C (KDV durdurur / uyarır ayrımı + toplu mahsup düğmesi).
@@ -292,9 +297,16 @@ yalnız tam teste bırakmıştı. DÜZELTME (`server/lib/general-ledger.mjs`, 1 
 Düzeltmeden sonra kapı + beş yeni test 22 / 22 · 22 / 22 (iki TZ; `d4a9-kimlik/`). Dişi: düzeltmeden önceki kod = mutant M9 (§14; tam test parça 2 kırmızısı + M9 koşusu).
 Etkisi olmayanlar (gerekçe): hız ölçümü (madde başına bir dize karşılaştırması), kâhin (kimlik karşılaştırmıyor; sürücünün iki devir senaryosu KDV ön denetiminde duruyor), 100 bin kabul
 sayıları (tutarlar aynı) — bunlar YENİDEN KOŞULMADI (DENENMEYEN §15'e eklendi).
-YENİDEN KOŞU (düzeltilmiş kod; `betik-tam9b.sh.txt`; adlar `d4a9-tamb-p<k>`): aşağıdaki tablo koşu bittikçe doldurulur.
-| parça | başla → bitiş (UTC) | süre | sonuç | kırmızı |
+YENİDEN KOŞU (düzeltilmiş kod — ürün kodu 7ec22826a'dan beri aynı; `betik-tam9b.sh.txt`; adlar `d4a9-tamb-p<k>`; sonuçlar ham çıktının `# tests / pass / fail / cancelled` satırlarından):
+| parça | başla → bitiş (UTC, duvar) | test süresi (kanıt kaydı) | sonuç | kırmızı |
 |---|---|---|---|---|
+| 2 | 08:36:41 → 09:46:19 | 1.459 sn | 1.573 / 1.573 GEÇTİ — fail 0, cancelled 0, skipped 0, todo 0 | — (ilk koşunun kırmızısı devir-d4a4-kapi YEŞİL) |
+| 3 | 09:46:19 → 10:18:46 | 1.406 sn | 1.929 / 1.929 GEÇTİ — fail 0, cancelled 0, skipped 0, todo 0 | — |
+| 4 | — | — | DENENMEYEN — DY2 birleşim ağacında koşacak (ana oturum kararı) | — |
+| 1 | — | — | DENENMEYEN (düzeltilmiş kodda) — DY2 birleşim ağacında koşacak (ana oturum kararı); düzeltmeden ÖNCEKİ kodda 1.860 / 1.860 | — |
+NOT (30 dk kuralı): parça 2'nin duvar süresi ~70 dk — test süresi 1.459 sn (~24 dk); kalanı başka ajanın hız ölçümünün tuttuğu ölçüm kilidinde bekleme (yuk-kilit.sh, flock -x bekleyen
+yazar) ve yük altında koşu (başlangıçta yük 2,45; ilk koşunun parça 2'si yük 7–9'da). İlk koşunun parçaları da 30 dk sınırının altında (1.348 / 1.360 sn).
+Parça 4 + 1 için hazırlanan bekleme (yük 4,49 > 4 → tek seferlik bekleme) ana oturumun bildirimiyle durduruldu; hiçbir test başlamadı (`kosu-tamb-41.txt` yalnız bekleme satırı).
 
 ## 21. ANA OTURUMUN YENİDEN KOŞACAĞI KOMUTLAR
 Betiklerin hepsi kanıtta `betik-*.txt` olarak duruyor; içlerindeki `W` / `R` / `YENI` = bu ajanın ağacı, `ESKI` = `/dev/shm/d4a9-eski/kod` (silindi — `git worktree add --detach <yer> t252-d4a9-taban`
@@ -309,3 +321,17 @@ ya da `git archive t252-d4a9-taban | tar -x` ile yeniden kurulur, ders 23) — a
 4. Mutasyon: kopya `/dev/shm/<ad>/kod` = bu turun kodu (cp), `python3 -I d4a9-mutasyon/betik-mutasyon.py.txt <çıktı klasörü>` (8 mutant × iki TZ; hepsi yakalanmalı — M2 / M3 kuru koşu 'Devir Denetimi Tutmadı' ile).
 5. Tam `npm test` (dört parça, UTC, `--test-concurrency=1`, TAM ağaç): `bash d4a9-tam/betik-tam9.sh.txt 1 2 3 4` (liste `d4a9-tam/tam-liste.txt`, 788 dosya, parça başına 197).
 6. Kuru birleşim (§19): `git fetch origin claude/epic-thompson-w0lc2l` sonra her hedef için `git merge-tree --write-tree HEAD <hedef>`.
+
+## 19. KURU BİRLEŞİM (bitişte, `git merge-tree --write-tree HEAD <hedef>`; HEAD a53393fd3 — ürün kodu son hâli)
+| hedef | uç | çıkış | ağaç | çakışma |
+|---|---|---|---|---|
+| `claude/epic-thompson-w0lc2l` (`git fetch` → FETCH_HEAD) | 0bac24b4c | 0 | 40dd94acfc45… | YOK |
+| `t252-bkt3-sinama1` (BKT-3 — `routes/accounts.mjs` aynı dosya) | 73e58fec0 | 0 | 07054f5f441e… | YOK |
+| `t252-se2-sinama1` (KC-35 + SE2) | 04cd95816 | 0 | 44bf0e533a9f… | YOK |
+| `t252-c6on-uc` (Ç6-ÖN) | 575ebee66 | 0 | 3df046d198ca… | YOK |
+(Önceki kuru birleşim HEAD 2e25ff905'te — kimlik düzeltmesinden önce — dördü de çakışmasızdı; FETCH_HEAD o an ad38775fb idi.) Birleşmiş ağaçlar SINANMADI (yalnız çakışma denetimi).
+
+## 20. COMMIT LİSTESİ / DAL UCU / YEDEK DALI
+`git log --oneline t252-d4a9-taban..HEAD` (taban 634d859e5) — ürün kodu commit'leri: 975e2733e (İş 1 KG-17), b6be5e1ba (İş 2 BULGU-1), 90eaa8440 (İş 3 tablo + bekçi),
+18aeba5cd (İş 4 KDV iletisi), 2fbaa2e03 (İş 5), 002794783 (İş 7 tasarım), 7ec22826a (KG-17 kimlik düzeltmesi); kalanı 'Kanıt:' ve rapor commit'leri. Dal ucu ve yedek dalı
+(`claude/ajan-252-d4a9`) bu raporun son commit'i — `git ls-remote origin claude/ajan-252-d4a9` sonucu ajanın son iletisinde (rapor commit'inden sonra okunur).
