@@ -1363,7 +1363,7 @@ function buildApp(overrides, opening) {
       // 2.5.0 Ç7b tur 2d (tur 2c kararı (3) — BAŞ MİMAR KARARI 19.11 06:39; docs/erp/C7B-FATURA-TASARIM.md §14.7): "Tüm Hareketleri Sil" kural geçiş gününü de siler — sıfırlanan dosyada eski
       // veri kalmaz, eski yön anlamsız (bundan sonraki her kayıt yeni kuralla). "Tümünü Sıfırla" "ledger." ayarlarını zaten siler (KEEP_SETTINGS'te yok).
       store.run("DELETE FROM settings WHERE key = ?", RULE_SHIFT_KEY);
-      if (unlocked && unlocked !== devirBase) {
+      if (unlocked) {
         store.run("DELETE FROM settings WHERE key = ?", LOCK_KEY);
         audit(user, "ledger.period.unlocked", "period", { previous: unlocked, lockedUntil: devirBase, reason: "company.reset", mode });
       }
@@ -1372,14 +1372,18 @@ function buildApp(overrides, opening) {
           if (!KEEP_SETTINGS.some(prefix => row.key.startsWith(prefix))) store.run("DELETE FROM settings WHERE key = ?", row.key);
         }
       }
-      if (devirBase) {
-        context.period.setLock(devirBase);
-        pruneThrough(store, devirBase, { user, now: () => new Date(config.now()) });
-      }
       // Eski satır işareti yenilenir: silinen para tablolarında rowid baştan başlar (v2.1.0; lib/bank/repair.mjs).
       if (has("fin_events")) markLegacyRows(store, { now: config.now });
       audit(user, "company.reset", companyId, { mode, resetNumbers, backup: backup?.name || "", counts, unlocked });
     }));
+    // Kilit devir tabanına AYRI işlemde konur: aynı işlemde kalsaydı mutabakat kapısı 'kilit aynı kalırken kapanmış dönemin satırları silindi' diye sıfırlamayı
+    // geri alıyordu (409 period-lock; 100 bin devirli veride görüldü). Devirdeki sıra da budur: önce satırlar, sonra period.setLock(K) + pruneThrough(K).
+    if (devirBase) {
+      store.raw("company.reset.lock", () => store.tx(() => {
+        context.period.setLock(devirBase);
+        pruneThrough(store, devirBase, { user, now: () => new Date(config.now()) });
+      }));
+    }
     try {
       whatsapp.ledger.stopCompany(companyId, "reset", new Date(config.now()).toISOString());
     } catch (error) {

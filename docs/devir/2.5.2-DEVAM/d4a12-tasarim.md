@@ -50,6 +50,7 @@ Tabanda Kasa 'Bu Ay' giriş devirli 59.100 ↔ devirsiz 3.200 (fark 55.900 = dev
 
 ## Kısa tasarım
 - 5a: `resetData` MOVEMENT_TABLES'a `vat_openings`, `archive_refs`; devir tabanı varsa kilit, devrin yolu `period.setLock(K)` + `pruneThrough(K)` ile tabana konur (iki kip; 'Tümünü Sıfırla'nın ayar silme döngüsünden SONRA). Devirsiz dosyada kod yolu bugünkü.
+  DÜZELTME (100 bin devirli veride görüldü, ilk sürüm 24bc4ae43): kilit sıfırlama işleminde K'de BIRAKILINCA (kilit == taban) mutabakat kapısı 'kapanmış dönemin satırları silindi' diye sıfırlamayı 409 `ledger-integrity` / `period-lock` ile geri alıyordu. Son hâl: sıfırlama işleminde kilit bugünkü gibi kalkar (işlem geçmişine `lockedUntil: <taban>`), kilit + `pruneThrough` sıfırlama işlemi bittikten sonra AYRI işlemde (devirdeki sıra: önce satırlar, sonra kilit). Testte 'kilit tam K'deyken Tümünü Sıfırla' durumu eklendi.
 - 5b: `accounts.mjs` tür yolunda `assertTypeFree`'den sonra yeni `assertTypeDevirBase` (tabanın ≤ gününde hareket / kart — `lockedSince`'in tanımı `movedThrough`'a ayrıldı, davranış aynen) → devir cümlesi (aynı kod `devir-account-type`); `cheques.mjs` işlem görmüş evrak dalında devir cümlesi kilit cümlesinden önce.
 - 5c: cari detayında devir tabanı varsa `devir_run`'lı satırlar `editable: false`.
 - 5d: `money-lines.mjs summary` — devir yılı kaydı varsa devrin işlem başlıklarının (`fin_events.devir_run`) satırları 'Bu Ay' giriş / çıkıştan (genel ve kasa) dışarıda; devirsizde SQL aynen.
