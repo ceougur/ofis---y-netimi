@@ -1,9 +1,8 @@
-# D4a TUR 8 — RAPOR (TASLAK — adım adım yazılıyor)
+# D4a TUR 8 — RAPOR
 
 Taban `t252-d4a8-taban` = 5eb8ca81b. Yedek dalı `claude/ajan-252-d4a8`. İş 0 (yeniden üretim, nasıl bozulur, kısa tasarım): `d4a8-tasarim.md`.
 
-SÜREN KOŞU (04.12 03:45 UTC): (1) `kahin8.sh` cari UTC / İstanbul + `kuyruk1.sh pos` (defter + sürücü BİTTİ §6; kanıt `docs/kanit/2026-12-04/d4a8-kahin/`, `d4a8-is1-oneri/`); (2) `hiz8z.sh`
-ön izleme bileşen zamanlaması UTC eski-once + İstanbul yeni-once (hız ana ölçümü BİTTİ §6b; kanıt `docs/kanit/2026-12-04/d4a8-hiz/`); (3) sırada İş 7 tam npm test dört parça.
+SÜREN KOŞU: YOK (04.12 05:45 UTC — bütün koşular bitti; kopyalar silindi).
 
 ## 1. Değişen gözlenebilir davranış (önce → sonra)
 
@@ -278,6 +277,24 @@ bağlı. Kalan adım AYNEN TUR 7 İş 4'ün tanımı (iki şirket, 12+ ay, binle
 | t252-se2-sinama1 | ÇAKIŞMASIZ (ağaç dbf56eec2) | ÇAKIŞMASIZ (ağaç caa7330ab) |
 | t252-c6on-uc | ÇAKIŞMASIZ (ağaç c2d3651fc) | ÇAKIŞMASIZ (ağaç 23f61ce6e) |
 
+## 14b. TAM `npm test` (İş 7) — dört parça, UTC, `--test-concurrency=1`
+Liste: `package.json` "test" kümesi (test/**/*.test.mjs, 783 dosya) LC_ALL=C sıralı, dörde bölünmüş (`docs/kanit/2026-12-04/d4a8-tam/tam-liste.txt`, `tam-parca-<n>.txt`; betik `betik-tam8.sh.txt`).
+Kod b17219ee4 (bu turun son ürün + test kodu) AYRI kopyada (`/dev/shm/d4a8-tam/kod`, değişmiş izlenen dosya 0); geçici dosyalar TMPDIR ile /dev/shm'de (kök disk 4,7–4,8 GB boştu — bu ajanın
+yükü değil; diske yazılmasın diye). HATA (bu ajanın): kopya SEYREK kurulmuştu — `bulut/`, `launcher/`, `packaging/`, `vendor/`, `.github/`, `.claude/` YOKTU; kırmızıların HEPSİ bu eksik
+klasörlerden ("Cannot find module 'bulut/kapi/kapi.mjs'", "ENOENT … .github/workflows/ci.yml", "… packaging/windows/setup.iss", "scandir 'bulut'"). Kırmızı her dosya TAM çalışma ağacında
+(aynı ürün kodu, HEAD a042e3966) yeniden koşuldu → hepsi yeşil. Tabanda karşılaştırma gerekmedi (kırmızı kalmadı).
+
+| parça | süre | sonuç (seyrek kopya) | kırmızı dosyalar | tam ağaçta yeniden koşu |
+|---|---|---|---|---|
+| p1 (196 dosya) | 04:35–04:49 (864 sn) | 1.853 / 1.854, 1 başarısız | ci-kapi-listesi (`.github` yok) | `d4a8-tam-p1-ci-kapi` 4 / 4 GEÇTİ |
+| p2 (196) | 04:49–05:08 (1.119 sn) | 1.570 / 1.572, 2 başarısız | gorunen-adres-247 (`packaging` yok) | `d4a8-tam-p2-adres` 2 / 2 GEÇTİ |
+| p3 (196) | 05:08–05:25 | 1.759 / 1.803, 30 başarısız, 14 iptal | 28 dosya: kanit-araci, kapi-* (15), launcher, lisans-servisi-izolasyonu, mobil-* (9), packaging (`bulut`, `.github`, `.claude`, `launcher` yok) | `d4a8-tam-p3-tam-agac` 219 / 219 GEÇTİ |
+| p4 (195) | 05:25–05:38 | 1.580 / 1.590, 10 başarısız | tunel-saat-247, whatsapp-* (9) (`bulut`, `.github` yok) | `d4a8-tam-p4-tam-agac` 77 / 77 GEÇTİ (ci-kapi ve gorunen-adres yeniden dahil) |
+| TOPLAM | | 6.762 / 6.819 (43 başarısız + 14 iptal, hepsi eksik klasör) | | 296 / 296 (kırmızı / iptalli 40 dosyanın tamamı; p3 219 + p4 77) |
+
+Ham: `docs/kanit/2026-12-04/d4a8-tam/d4a8-tam-p<n>*.json` + `.log.gz`. Hiçbir parça 30 dk'yı aşmadı. Kuyruk: yük kilidi; p2 başlarken 1 dk yük 4,51 (başka ajanların yükü + kâhin
+cari İstanbul; sınır aşıldı, koşu sürdü — kanıt sayılar ve çıkış kodu, ölçüm değil).
+
 ## 15. DEVİRSİZ EŞDEĞERLİK
 Bu turun ürün kodu YALNIZ devir ön izlemesinin olgusu ve ön denetimi (`plan-reader.mjs`, `preflight.mjs`; `git diff --stat t252-d4a8-taban..HEAD -- server` yalnız bu iki dosya). Devirsiz dosyanın
 hiçbir okuma yolu (Defter Mutabakatı, Banka › POS, Ana Defter, KDV Özeti, KDV Mahsup Fişi, raporlar) bu dosyaları çağırmaz → devirsiz dosyada davranış değişmez; kanıt: kâhin cari / defter
@@ -351,3 +368,24 @@ done
 npm run test:kahin-cari; npm run test:kahin-defter; node test/bagimsiz/muhasebe-surucu/kos.mjs   # karşılaştırma §6 (taban sürücüsü: d4a7 'surucu-yeni')
 # hız: docs/kanit/2026-12-04/d4a8-hiz/betik-hiz8.sh.txt (flock -x … olcum.lock; OLCUM_PAROLA bellekte)
 ```
+
+## 25. COMMIT LİSTESİ (taban `t252-d4a8-taban` 5eb8ca81b → dal `claude/ajan-252-d4a8`; ürün kodu son b17219ee4)
+- 9d9a26148 D4a TUR 8 — İş 0: yeniden üretim (POS alt durumları, S-D4A2-1 KDV, BM-K4A-1 (1)), nasıl bozulur listesi, kısa tasarım
+- a84b8eb82 D4a TUR 8 — İş 2 kodu (KDV mahsubu ön denetimi, S-D4A2-1 = A) + İş 1 öneri yaması (koşu bekliyor)
+- ebeeda2be D4a TUR 8 — rapor taslağı (BM-D4A8-1 POS), İş 1 öneri belgeleri, KDV testine kilit / sonraki mahsup cümleleri
+- 9d63cc534 D4a TUR 8 — İş 2: komşu testlerin beklentisi BİLEREK (d3-ileti, d3-olgu: KDV mahsubu yapılmamış ay DURDURUR); kanıt: yeni test iki TZ yeşil, tabanda beklenen nedenle kırmızı, devir-* komşu koşusu
+- b17219ee4 D4a TUR 8 — İş 2: K6 mutantı (S4 azaltan kayıt) yaşadı → test eklendi (Kasım mahsubundan sonra İptal Et: Aralık İndirilecek KDV 700,00)
+- 1f4d1a1aa Kanıt: D4a TUR 8 İş 2 — yeniden koşu iki TZ (42/42), KDV testi 5/5 iki TZ, tabanda 1/5 beklenen nedenle; mutasyon tur 1 (K6 yaşadı) ve tur 2 (8/8 öldü, iki TZ, M02 dahil)
+- df344d871 D4a TUR 8 — rapor taslağı: İş 2 KDV tablosu, testler, mutasyon 8/8, DEVİR NEDEN DURDU, BM-D4A8-1/2
+- f5d14141a D4a TUR 8 — rapor taslağı: S-D4A8-1, BM-K4A-1 (1), göç, v2.5.1 zinciri, kuru birleşim
+- 87a3815e4 Kanıt: D4a TUR 8 — kâhin defter iki TZ 187/187, muhasebe sürücüsü (171 senaryonun 169'u bayt bayt aynı; s04 ve s130 KDV mahsubu yapılmamış ay ile duruyor, red farkı 10 → 14); 100 bin veride ilk ölçüm (yeni kod 49 aylık KDV durdurması)
+- 6a95930f1 D4a TUR 8 — rapor: kâhin / sürücü karşılaştırması, S-D4A8-2 (eski yılların mahsupsuz ayları), S-D4A8-3 (uzun liste)
+- 20618ef73 Kanıt: D4a TUR 8 — 100 bin hız (eski ↔ yeni, iki TZ, iki sıra) ve 100 bin sınıf tablosu (49 aylık KDV durdurması, mahsuptan sonra devir 92 / 92)
+- 56c5998ae Kanıt: D4a TUR 8 — ön izleme bileşen zamanlaması (ön denetim +0,01…+0,27 sn) ve takaslı devir ABBA tekrarı (+657 ms, %1,5)
+- d1a01f9a7 Kanıt: D4a TUR 8 — POS deneyi (onarım düzeltmesiyle sekiz alt durum): K'de bekleyen POS'ta devirli ≠ devirsiz (aktarım hatası, Mutabakat pos:source) — BM-D4A8-1 genişledi
+- 82c33983a D4a TUR 8 — rapor: devirsiz eşdeğerlik, sürücü red / ölçülemedi, sonraki tur, DOĞRULANMADI, DENENMEYEN, D4c / D5 girdileri, yeniden koşu komutları
+- 8ec3fbb44 Kanıt: D4a TUR 8 — kâhin cari iki TZ 29.333/29.333 (taban ile aynı); son karşılaştırma
+- a042e3966 D4a TUR 8 — rapor: kuru birleşim son HEAD'de (dört etiket çakışmasız)
+- (bu commit) rapor: tam npm test parça tablosu, commit listesi, kopyalar silindi
+
+Dal ucu ve `git ls-remote origin claude/ajan-252-d4a8`: devir notunda (son ileti) — bu commit gönderildikten sonra okunur.
