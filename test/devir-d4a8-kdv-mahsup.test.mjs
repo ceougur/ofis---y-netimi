@@ -27,13 +27,14 @@ async function world(api, { kasimMahsup = true, aralikMahsup = false, ekim = fal
   const inv = (kind, accountId, number, issueDate, price, extra = {}) => must(`${kind} ${number}`, api.post("/api/workspace/invoices", { kind, accountId, number, issueDate, lines: [{ name: "Hizmet", qty: 1, unitPrice: price, discountRate: 0, vatRate: 20 }], payment: { rest: "open" }, force: true, ...extra }));
   if (ekim) await inv("sale", c, "S-10", "2026-10-10", 500);
   await inv("sale", c, "S-11", "2026-11-10", 1000);
-  await inv("purchase", s, "A-11", "2026-11-15", 500);
+  const a11 = (await inv("purchase", s, "A-11", "2026-11-15", 500)).id;
   if (kasimMahsup) await must("Kasım mahsup", api.post("/api/workspace/tax/vat-offset", { month: "2026-11" }));
   await inv("sale", c, "S-12", "2026-12-05", 2000);
   await inv("purchase", s, "A-12", "2026-12-20", 300, { vatPeriod: "2027-01" });
   await inv("purchase", s, "A-12b", "2026-12-22", 4000);
   if (aralikMahsup) await must("Aralık mahsup", api.post("/api/workspace/tax/vat-offset", { month: "2026-12" }));
   await inv("sale", c, "S-01", "2027-01-03", 700);
+  return { a11 };
 }
 const kdvItems = preview => preview.result.onDenetim.durdurur.filter(row => row.kod === "kdv-mahsup-yapilmamis");
 async function ocakOzeti(api) {
@@ -102,6 +103,20 @@ describe("D4a TUR 8 — İş 2: KDV mahsubu yapılmamış ay devri DURDURUR (S-D
     assert.deepEqual(iletiDenetimi(item), []);
     const ek = ay => kdvMahsupsuzIletisi([{ ay, hesaplananMinor: 1, indirilecekMinor: 0, kilitli: false, sonrakiMahsuplar: [] }]).neYapmali[0].match(/Mahsubu'ndan (.+?) mahsup/)[1];
     assert.deepEqual(["2025-12", "2027-12", "2029-12", "2030-12", "2040-12"].map(ek), ["Aralık 2025'i", "Aralık 2027'yi", "Aralık 2029'u", "Aralık 2030'u", "Aralık 2040'ı"]);
+  });
+
+  it("S4: Kasım mahsubundan SONRA Kasım alışı İptal Et (İndirilecek KDV'yi azaltan kayıt) → Aralık'ın İndirilecek KDV'si mahsup ekranındaki gibi 800,00 − 100,00 = 700,00", { timeout: 300_000 }, async () => {
+    const side = track(await boot({ now: NOW }));
+    const { a11 } = await world(side.api);
+    await must("A-11 İptal Et", side.api.post(`/api/workspace/invoices/${a11}/cancel`, { reason: "Hatalı fatura", payments: "drop", refund: "none" }));
+    const preview = await previewOf(side.api, {});
+    const items = kdvItems(preview);
+    assert.equal(items.length, 1, preview.result.onDenetim.durdurur.map(row => row.kod).join(", "));
+    // Elle: Kasım mahsubunun saklı İndirilecek KDV'si 100,00; iptalden sonra Kasım 0,00 → azaltan fark −100,00 Aralık'a taşınır (S4 = A): 800,00 − 100,00 = 700,00.
+    assert.equal(items[0].neOldu, "Aralık 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 400,00 TL, İndirilecek KDV 700,00 TL).");
+    // Aynı sayı programın KDV Mahsup Fişi ön izlemesinde (karşılaştırma — beklenen elle yukarıda).
+    const screen = (await must("Aralık mahsup ön izlemesi", side.api.get("/api/workspace/tax/vat-offset?month=2026-12"))).preview;
+    assert.deepEqual([screen.outMinor, screen.inMinor, screen.carriedInMinor], [40000, 70000, -10000], JSON.stringify(screen).slice(0, 300));
   });
 
   it("Aralık mahsubundan sonra devir sürer (kuru koşu + takas 'done'); devirli = devirsiz KDV Özeti Ocak (önceki dönemden devreden 400,00, sonraki döneme devreden 320,00)", { timeout: 600_000 }, async () => {
