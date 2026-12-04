@@ -1,0 +1,87 @@
+TAP version 13
+# (node:11508) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: moneyLines — tek kaynak (çalışıyor mu)
+    # Subtest: Kasa penceresi, Banka ve POS ve ANLIK DURUM aynı satırlardan: Σ satır (yol bazında) = özet
+    ok 1 - Kasa penceresi, Banka ve POS ve ANLIK DURUM aynı satırlardan: Σ satır (yol bazında) = özet
+      ---
+      duration_ms: 22.037987
+      type: 'test'
+      ...
+    # Subtest: moneyLines modülü: satır sorgusu Kasa'nın satırlarıyla birebir; özet Kasa özetiyle birebir; tek tanımdan 9 kaynak
+    ok 2 - moneyLines modülü: satır sorgusu Kasa'nın satırlarıyla birebir; özet Kasa özetiyle birebir; tek tanımdan 9 kaynak
+      ---
+      duration_ms: 6.094768
+      type: 'test'
+      ...
+    # Subtest: para satırı yüklemi (K6) ile okuma kaynakları aynı tanımdan: her kaynak satırı moneyWhere'i sağlar
+    ok 3 - para satırı yüklemi (K6) ile okuma kaynakları aynı tanımdan: her kaynak satırı moneyWhere'i sağlar
+      ---
+      duration_ms: 1.200629
+      type: 'test'
+      ...
+    1..3
+ok 1 - moneyLines — tek kaynak (çalışıyor mu)
+  ---
+  duration_ms: 707.004217
+  type: 'suite'
+  ...
+# Subtest: moneyLines — yol ve hesap (way, ref) SQL'de türetilir
+    # Subtest: havale → bank (102.01), POS → card (108.01), kurumsal kartla ödeme → ccard (309.01); Ana Defter alt hesapları ve 309 mutabakatı
+    ok 1 - havale → bank (102.01), POS → card (108.01), kurumsal kartla ödeme → ccard (309.01); Ana Defter alt hesapları ve 309 mutabakatı
+      ---
+      duration_ms: 61.751299
+      type: 'test'
+      ...
+    # Subtest: NASIL BOZARIM: havale yolu kurumsal kart hesabına bağlanırsa yol tanınmayan olur — banka bakiyesine girmez, money:method yakalar
+    ok 2 - NASIL BOZARIM: havale yolu kurumsal kart hesabına bağlanırsa yol tanınmayan olur — banka bakiyesine girmez, money:method yakalar
+      ---
+      duration_ms: 29.261541
+      type: 'test'
+      ...
+    # Subtest: Banka Fişi satırı (bank_lines) Kasa'ya girmez; banka özetine ve Ana Defter 102.01'e girer (mutabakat tutar)
+    ok 3 - Banka Fişi satırı (bank_lines) Kasa'ya girmez; banka özetine ve Ana Defter 102.01'e girer (mutabakat tutar)
+      ---
+      duration_ms: 39.397685
+      type: 'test'
+      ...
+    1..3
+ok 2 - moneyLines — yol ve hesap (way, ref) SQL'de türetilir
+  ---
+  duration_ms: 587.744593
+  type: 'suite'
+  ...
+# Subtest: moneyLines — nasıl bozarım
+    # Subtest: tanınmayan yollu eski satır: Kasa penceresi onu nakit SAYMAZ; pencere = özet = ANLIK DURUM (2.0.26'da pencere nakit sayıyordu)
+    ok 1 - tanınmayan yollu eski satır: Kasa penceresi onu nakit SAYMAZ; pencere = özet = ANLIK DURUM (2.0.26'da pencere nakit sayıyordu)
+      ---
+      duration_ms: 30.774456
+      type: 'test'
+      ...
+    # Subtest: silinen cari, taksit kartı, çek ve faturası olmayan peşin satırı Kasa penceresinden, özetten ve Ana Defter'den BİRLİKTE düşer
+    ok 2 - silinen cari, taksit kartı, çek ve faturası olmayan peşin satırı Kasa penceresinden, özetten ve Ana Defter'den BİRLİKTE düşer
+      ---
+      duration_ms: 65.398879
+      type: 'test'
+      ...
+    # Subtest: aynı işlemde yazılan satırlar (fatura peşininin üç satırı, transferin iki bacağı) yazım sırasıyla gelir
+    ok 3 - aynı işlemde yazılan satırlar (fatura peşininin üç satırı, transferin iki bacağı) yazım sırasıyla gelir
+      ---
+      duration_ms: 3.14576
+      type: 'test'
+      ...
+    1..3
+ok 3 - moneyLines — nasıl bozarım
+  ---
+  duration_ms: 698.883969
+  type: 'suite'
+  ...
+1..3
+# tests 9
+# suites 3
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2331.063523
