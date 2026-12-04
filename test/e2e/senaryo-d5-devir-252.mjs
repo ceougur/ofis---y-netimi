@@ -304,6 +304,9 @@ try {
   await arsiv.keyboard.press("Escape");
   const arcCash = await must("arşiv kasası (sayfadan)", apiOn(arsiv)("GET", "/api/workspace/cash"));
   ok(arcCash.totals.balance === 50475, `arşiv sekmesinin istekleri arşive gider (kasa ${arcCash.totals.balance})`);
+  // Ekran görüntüsü kapanan pencerenin geçişi bitince (pencere DOM'dan kalkar) ve sayfa başındayken alınır.
+  await arsiv.waitForFunction(() => !document.querySelector("[data-archive-refusal]"), null, { timeout: 10000 });
+  await arsiv.evaluate(() => window.scrollTo(0, 0));
   await arsiv.screenshot({ path: path.join(OUT, "11-arsiv.png") });
   await Promise.all([arsiv.waitForEvent("load"), arsiv.click("#hof-archive-bar [data-working-year]")]);
   await arsiv.waitForSelector("#hof-sidecard", { timeout: 60000 });

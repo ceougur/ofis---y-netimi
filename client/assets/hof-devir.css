@@ -42,6 +42,7 @@
 
 /* Nedenler (dört alan) */
 .hof-devir-nedenler { display: grid; gap: 8px; min-width: 0; }
+.hof-devir-nedenler + .hof-devir-nedenler { margin-top: 10px; }
 .hof-devir-nedenler > h3 { display: flex; align-items: center; gap: 8px; font-size: 1rem; }
 .hof-devir-sayi { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px; background: var(--do-surface-soft, #f3f6f4); font-size: 0.8rem; }
 .hof-devir-nedenler.is-durdurur .hof-devir-sayi { background: var(--do-danger-soft, #fde8e6); color: var(--do-danger, #b42318); }
