@@ -104,3 +104,30 @@ Komut: `node --test --test-concurrency=1 test/lisans-servisi-izolasyonu.test.mjs
 
 'CI LİSTESİNE EKLENECEK' bölümleri: TUR 6 §23 "YENİ e2e YOK", TUR 7 §24 "YOK", TUR 8 §21 "Yok" — üç turun yeni testlerinin hepsi `test/**/*.test.mjs` (npm test kümesi; CI'de kendiliğinden koşar; tam testte 786 dosya içinde koştu).
 `ci-kapi-listesi` testi ("Doğrulama Kapısı — beklenen liste ↔ CI adımları", "Bağımsız kâhinler iş akışında koşar", "Uzun Doğrulama Kapısı — beklenen liste ↔ matris") iki TZ'de YEŞİL: eklenmesi gereken / eksik adım YOK. Ekleme yapılmadı.
+
+## İŞ 2 — KOMŞULAR (ders 10 — `git grep` taraması; sınama ağacı)
+
+Değişen ürün dosyaları (`git diff --name-only 844cd66eb HEAD -- server client`, 19 dosya; `client/` YOK): `server/lib/bank/{accounts,collections}.mjs`, `server/lib/devir/{apply,devir-worker,iletiler,kurallar,plan-reader,plan,preflight}.mjs`,
+`server/lib/{general-ledger,integrity,ledger-opening,migrations,obligation-input,stock-valuation}.mjs`, `server/routes/{cheques,devir,ledger,report-center}.mjs`.
+Tarama anahtarları (`komsu/anahtar-say.txt`, her biri `git grep -l -F -- <anahtar> -- test`): 19 modül yolu (ör. `lib/integrity.mjs`, `devir/preflight.mjs`, `routes/report-center.mjs`), farktaki dışa açık adlar (`pruneNewYear`, `degismezFarklari`,
+`devirCarriedAccountRun`, `cardPricesAtCut`, `cutPricesOf`, `linksAfter`, `linksAfterTwoFiles`, `kdvMahsupsuzAylar`, `kdvMahsupsuzIletisi`, `stockOpeningValue`, `__devirUygulamaTest`), raporların adını verdiği iç adlar
+(`CHEQUE_BOND_SQL`, `reverseFirst`, `preflightFacts`, `devirPreflight`, `tersKayitKSonrasi`, `devirTakasIletisi`, `tahsilFisi`, `etkinFisler`), durma kodları (`pos-bekleyen`, `atanmamis-banka`, `ters-kayit-k-sonrasi`, `kdv-mahsup-yapilmamis`,
+`aralik-mahsubu`), göç 60–63'ün tablo / sütun adları (`payment_openings`, `stock_price_history`, `vat_invoice_openings`, `devir_role`), `/api/admin/devir`, `sema-kapisi`, ve "geri yükle / restore" geçen bütün testler (yedek komşusu);
+yardımcı / fikstür dosyalarından (ör. `fixtures/devir-d4a-yeni-yil.mjs`, `devir-d4b1-ortak.mjs`) onları içe aktaran testlere üç adım kapanış. Sonuç `komsu/komsu-test.txt` = 328 test dosyası.
+
+Raporların listeleri (`komsu/raporlar.txt` = 146 dosya: TUR 6 `d4a6-is*/` kayıtlarının komut satırları + `komsu-listesi*.txt`, TUR 7 §16a, TUR 8 §2 TARAMA [`test/devir-*.test.mjs` + üç kilit dosyası]) ile karşılaştırma:
+- RAPORLARDA OLUP TARAMAMDA OLMAYAN 26 dosya (raporlar API yolu / rapor adı üzerinden bulmuş: `banka-210-*` 11, `kdv-ozeti-*` 4, `mi2-*` 2, `cek-ciro-217`, `s160-iptal-yollari-250`, `s231-*` 2, `yaslandirma-carisiz-evrak-250`, `hakem-k8-kredi`,
+  `defter-243-ux24-toplam`, `banka-220-tahsile-ver-isaret`, `devir-d4a6-tablodan-aktar`) → birleşime EKLENDİ.
+- TARAMADA OLUP RAPORLARDA OLMAYAN 208 dosya (`komsu/benim-fazla.txt`; çoğu `banka-*` 28, `whatsapp-*` 21 (geri yükleme), `supheli-*` 10, `c6h-*` 10, `kasa-*` 8, `tyk-*` 7, `goc-*` 7, `defter-*` 6 …) — bunlar raporların
+  komşu koşularında YOKTU; UTC'de turların tam testlerinde koşmuşlardı, İSTANBUL'da ilk kez burada koştu.
+- BİRLEŞİM `komsu/komsu-son.txt` = 354 dosya (hepsi npm test kümesinde).
+
+| Koşu | Dosya | Sonuç | Süre | Kayıt |
+|---|---|---|---|---|
+| UTC | 354 | tam testin parçalarında (İş 6; aynı ağaç, aynı ürün / test kodu) — 0 kırmızı | — | `tam/dy1-tam-p<n>` |
+| İstanbul parça 00 | 181 | GEÇTİ 1.703 / 1.703 | 1.087 sn | `komsu/dy1-komsu-Istanbul-p00` |
+| İstanbul parça 01 | 173 | GEÇTİ 2.033 / 2.033 | 1.601 sn | `komsu/dy1-komsu-Istanbul-p01` |
+
+Raporların komşu iddiaları (TUR 6 §3: 129 / 129 · 130 / 130, 10 / 10 · 225 / 225, 453 / 454 → 92 / 92, 361 / 361, 347 / 347; TUR 7 §6 802 / 803 → düzeltildi; TUR 8 §4 548 / 554 → beklenti güncellendi): bu ağaçta
+iki TZ'de komşuların HEPSİ yeşil → raporların "son hâl yeşil" iddiaları AYNI. (Ara kırmızılar — `devir-d4b2-ileti`, `devir-d3-ileti`, `devir-d3-olgu` beklentileri — raporlarda düzeltilmiş olarak anlatılıyor; son kodda yeşiller.)
+İŞ 2 SONUCU: komşu listesi raporlarınkinden GENİŞ (208 FAZLA, 26 EKSİK — ikisi de birleşimde koştu); 0 kırmızı, iki TZ.

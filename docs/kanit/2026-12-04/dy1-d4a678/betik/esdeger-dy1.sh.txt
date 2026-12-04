@@ -1,0 +1,16 @@
+#!/bin/bash
+# DY1 — İş 8 devirsiz eşdeğerlik (TUR 6 §9 yöntemi, olc-esdeger6.mjs AYNEN): temiz-100k KOPYASI (/dev/shm/dy1-veri), now 2026-10-08, her kod kendi taze kopyasında göçle açılır;
+# yanıt gövdelerinin sha'sı (zaman alanları hariç). eski = 844cd66eb (/dev/shm/dy1-cal), yeni = sınama ağacı (/dev/shm/dy1-sin). HIZ ÖLÇÜMÜ DEĞİL (yuk-kilit altında; süreler bilgi).
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad; D=$S/dy1; V=/dev/shm/dy1-veri
+export HUKUK_LICENSE_URL=http://127.0.0.1:9
+OLCUM_PAROLA=$(openssl rand -hex 16) || exit 1; export OLCUM_PAROLA
+for pair in UTC:eski UTC:yeni Europe/Istanbul:yeni Europe/Istanbul:eski; do
+  tz=${pair%%:*}; et=${pair##*:}; TZE=$(echo $tz | tr '/' '-')
+  if [ $et = eski ]; then KOD=/dev/shm/dy1-cal; else KOD=/dev/shm/dy1-sin; fi
+  rm -rf $V/k && mkdir -p $V/k/backups && cp -a $S/ana-kabul/temiz-100k/data $V/k/data || exit 1
+  node $D/esdeger/parola.mjs $KOD $V/k || exit 1
+  echo "=== $et $tz $(date -u +%H:%M:%S) yük $(cut -d' ' -f1-3 /proc/loadavg)"
+  TZ=$tz timeout -k 5 900 node --disable-warning=ExperimentalWarning $D/esdeger/olc-esdeger6.mjs $KOD $V/k 2026-10-08T12:00:00+03:00 $D/esdeger/esdeger-$et-$TZE.json > $D/esdeger/esdeger-$et-$TZE.log 2>&1; echo "çıkış $?"
+  rm -rf $V/k
+done
+rmdir $V

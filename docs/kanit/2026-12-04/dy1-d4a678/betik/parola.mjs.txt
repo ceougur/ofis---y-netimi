@@ -1,0 +1,8 @@
+// DY1 — ölçüm kopyasında (yalnız /dev/shm) admin parolasını geçici parolaya çevirir (TUR 8 olc8.mjs'in aynı adımı). Kullanım: OLCUM_PAROLA=… node parola.mjs <kod kökü> <veri kopyası>
+import path from "node:path"; import { pathToFileURL } from "node:url"; import { DatabaseSync } from "node:sqlite";
+const [root, dir] = process.argv.slice(2);
+if (!dir.startsWith("/dev/shm/dy1-")) throw new Error("yalnız /dev/shm/dy1-* kopyası");
+const { hashPassword } = await import(pathToFileURL(path.join(root, "server", "lib", "passwords.mjs")).href);
+const db = new DatabaseSync(path.join(dir, "data", "destekofis.sqlite"));
+const n = db.prepare("UPDATE users SET password_hash = ? WHERE username = 'admin'").run(hashPassword(process.env.OLCUM_PAROLA)).changes;
+db.close(); if (n !== 1) throw new Error(`admin satırı ${n}`); console.log("parola kopyada değişti");
