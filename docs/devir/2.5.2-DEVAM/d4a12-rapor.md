@@ -96,3 +96,53 @@ Kilit iletisinin metnine ve TEK YER işlevine DOKUNULMADI (yeni dal kilit dalın
 | 5d Banka 'Bu Ay' (Ocak'ta açılan hesap 500) | aynı | aynı | aynı |
 Ekran görüntüsü ALINMADI (ekran yürüyüşü ana oturumda — §17 DENENMEYEN). 100 bin devirli Genel Bakış özeti taban ↔ yeni FARKLI (beklenen: Bu Ay devir açılışı çıktı), devirsiz özet
 AYNI (8ab25614a7a78741, §7).
+
+## 6. KÂHİN KARŞILAŞTIRMASI — SÜREN
+## 7. HIZ — SÜREN
+## 8. MUTASYON — SÜREN
+## 9. TAM TEST — SÜREN
+
+## 10. DERS 59 TABLOSU / 100 BİN SINIF / DEVİRSİZ EŞDEĞERLİK / GÖÇ / SÜRÜCÜ
+### DERS 59 — hangi yanlış kod bu testi geçerdi? (testin başında da yazılı)
+| test | ayırt edici veri | ayırt ettiği yanlış yol | ayırt EDEMEDİĞİ |
+|---|---|---|---|
+| (5a) | kilit önce 03.01.2027 (K'den ileride), sonra geri yüklemeden sonra TAM K; archive_refs elle bir satır; devirsiz eş | tabloları silip kilidi '' bırakan; kilidi önceki yerinde bırakan (03.01 → K beklenir); kilidi işlem İÇİNDE K'de tutan (409 — M7); yalnız vat_openings'i silen (archive_refs denetimi); devir yılı kaydını silen | kilidi pruneThrough OLMADAN koyan (M8 — §8'de sonucu) |
+| (5b) | KAPALI kartlı cari (devir açılış satırı yok ama 2026 hareketi var) + Ocak'ta tahsil edilmiş devir evrakı | kilit cümlesi veren; devir cümlesini yalnız işlem görmemiş evrak dalına koyan | açık kalemli carinin sırası (TUR 9 cümlesi önce) bu testte yalnız gözlem |
+| (5c) | devir satırı + Ocak tahsilatı aynı caride | bütün satırları düzenlenemez yapan; hiçbirini yapmayan | — |
+| (5d) | kasa açılışı devirden + Ocak'ta yeni açılan banka hesabı (500) | devir açılışını sayan (taban); banka açılışını da düşüren | devirli dosyada BÜTÜN kasa açılışlarını düşüren kod (yeni yılda ikinci Kasa Açılışı girilemiyor — veri kurulamaz) |
+
+### 100 BİN SINIF TABLOSU (temiz-100k + programın kendi devri; UTC; a6e9a963e)
+| sınıf | taban 4c27bbf25 | a6e9a963e |
+|---|---|---|
+| devirsiz Genel Bakış özeti | 8ab25614a7a78741 | 8ab25614a7a78741 (AYNI) |
+| devirsiz cari detay / evrak kartı özeti | 45e6c163… / 4df2685c… | AYNI |
+| devirli Genel Bakış | (Bu Ay devir açılışını sayıyor) | özet 94a91ae92f7102a1 (Bu Ay devir açılışsız) |
+| devirli Tüm Hareketleri Sil (kilit K) | 200, kilit '', vat 3 kalıyor (B2) | 200, kilit 31.12.2026, vat 0 |
+| devirsiz Tüm Hareketleri Sil | 200, kilit '' | 200, kilit '' |
+
+### GÖÇ: YOK (göç 64 yalnız İş S içindi — İş S yapılmadı).
+
+## 11. DEVİR NEDEN DURDU (eklenen / değişen / kaldırılan neden, uyarı ve ret iletisi — AYNEN)
+- EKLENEN ret iletisi (devirli dosyada cari türü, 5b): kod `devir-account-type` (TUR 9'daki kodla AYNI; yeni dal), başlık "Devirli Carinin Türü Değiştirilemez";
+  ne oldu "`<cari>` carisinin devredilmiş `<yıl>` yılında (`<taban>` ve öncesi) kaydı var; `<yıl>` yılı `<taban>` tarihinde yıl sonu devriyle arşive ayrıldı ve cari `<tür>` türüyle devredildi";
+  neden "Tür `<yeni tür>` olursa bu carinin `<yıl>` kayıtları ana defterde başka bir cari hesabına geçer ve arşivdeki `<yıl>` kapanışıyla eşleşmez";
+  ne yapmalı "Bu carinin türünü değiştirmeyin; farklı türde çalışacaksanız yeni bir cari açın" + "Türün `<yıl>` yılında da farklı olması gerekiyorsa yönetici Yıl Sonu Devri'nden devri
+  geri alıp türü düzelttikten sonra yeniden devretmeli"; nereye: Cariler (DEVIR_TARGETS.cari — TUR 9 iletisiyle aynı); güvence "Verileriniz değişmedi".
+- DEĞİŞEN not (evrak kartı, 5b): işlem görmüş, devredilmiş yılda alınmış / verilmiş evrak — "Evrak devredilmiş yılda `<alındı|verildi>` (`<gün>`; `<yıl>` yılı `<taban>` tarihinde
+  devredildi); işlem geri alınsa da tutar, cari ve tarih devrin açılışına girdi — düzeltme gerekiyorsa yönetici Yıl Sonu Devri'nden devri geri almalı." (kilit cümlesinin yerine;
+  kilit cümlesi devirsiz dosyada ve devir tabanından sonra alınmış evrakta AYNEN).
+- DEĞİŞMEYEN: 5c'nin 409 `devir-row` iletisi AYNEN; **'pos-bekleyen' durdurması KALKMADI** (İş 2 yapılmadı) — cümle AYNEN: başlık "Bankaya Geçmemiş POS Tahsilatı Var"; ne oldu
+  "Devir için son işlem tarihinde (`<K>`) bankaya geçmemiş POS tahsilatı var: `<POS tutar>` …"; neden "Bekleyen POS tahsilatının yeni yıla açılışı programın bu sürümünde henüz
+  yazılamıyor; devredilirse bankaya geçiş yeni yılda yanlış bakiye üretir, bu yüzden devir duruyor"; ne yapmalı (1) "Banka › POS'ta valörü `<K>` ya da öncesi olan bütün POS
+  tahsilatlarının bankaya geçişini işleyin" (2) "Valörü `<K>` tarihinden sonra olan (bankaya yeni yılda geçecek) tahsilat varsa bu sürümde devir yapılamaz; destek ekibine başvurun"
+  (3) "Bekleyen tahsilat kalmayınca Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın". Mahsupsuz ay cümlesi AYNEN (İş 3 yapılmadı).
+- Sıfırlama (5a) yeni bir ret iletisi EKLEMEDİ: devirli dosyada sıfırlama artık 409 vermiyor (ilk kodun 409'u Türkçe ama iç 'Mutabakat' cümlesiydi — düzeltmeyle ortadan kalktı).
+
+## 13. İŞ 2 (X) — YAPILMADI: GEREKÇE (DUR)
+Görev metni İş 2'yi 'MUTLAKA' sayıyordu. Yazmadım, çünkü:
+1. İş 5'in son adımında 100 bin veride 5a'nın sıfırlamayı reddettiği görüldü; düzeltme + yeniden kanıt (iki TZ, ara kod kırmızısı, 100 bin yeniden üretim, mutasyon, hız, kâhin,
+   tam test) bu turun kalan süresini aldı. X para çekirdeğidir (apply.mjs budama istisnası, general-ledger / ledger rows() madde kuralı, lib/accounts.mjs cari izi, pos-commission
+   devir tabanı, preflight) ve kabulü X.3'ün 8 alt durumu × iki POS türü × iki TZ + X.4'ün 10 satırı + 100 bin takaslı devir + v2.5.1 verisi + DERS 59 öbür seçenek kırmızısıdır.
+   Yarım X kodu (kabulü bitmemiş para kuralı) çalışma dalına girmemeli; 'pos-bekleyen' durdurması (Z) güvenli varsayılan olarak YERİNDE.
+2. Görev metninin kendi kuralı: 'X.6 dosya sınırının DIŞINA çıkmak gerekirse DUR' ve 'zaman yetmezse' sırası — X'e başlanıp yarıda bırakılmaktan, başlanmaması daha güvenli.
+BAŞ MİMAR KARARI GEREKİYOR (§17): X'in ayrı bir devir turuna (yalnız X — tasarım TUR 9 §X + S-D4A11-2 = A) verilmesi; TUR 11 X TABLOSU ve d4a11-x kanıtı girdidir.
