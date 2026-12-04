@@ -23,6 +23,7 @@ M = {
                             "      if (response.status >= 500 || response.status === 403) noteLoad(method, path, true);")],
   "m9-isaretsiz-de-yukleme": [(L, "if ((everConnected && !data.resumed) || failed) HOF.emit(\"live:resync\");",
                                   "if ((everConnected && !data.resumed) || failed || everConnected) HOF.emit(\"live:resync\");")],
+  "m11-tablo-isaret-koymama": [(H, "      error => error?.name !== \"AbortError\" && HOF.live?.loadFailed?.(ROWS_KEY),\n", "      () => {},\n")],
   "m10-kilavuz-cumlesi-silme": [(K, "Tahsilat, Excel'den gelen önceden ödenen tutarı da içerir; yalnız önceden ödemesi olan cari de <b>Bu Dönemde Ödeme Yapanlar</b>'da görünür. ", "")],
 }
 for path, old, new in M[ad]:
