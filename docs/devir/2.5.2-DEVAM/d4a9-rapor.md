@@ -45,6 +45,15 @@ Göç YOK (64 kullanılmadı). İş 3'ün kodu girmedi (öneri yaması kanıtta)
 Komşu koşusu (İş 4; yeni kod, iki TZ): `devir-d4a9-kdv-ileti`, `devir-d4a8-kdv-mahsup`, `devir-d3-plan`, `devir-d3-ileti`, `devir-d3-ileti-tum`, `devir-d3-uc`, `devir-d3-uzman` → 67 / 67 · 67 / 67
 (`docs/kanit/2026-12-04/d4a9-is4/yeni-kdv-*.txt`). Ham: `docs/kanit/2026-12-04/d4a9-is1/`, `-is2/`, `-is3/`, `-is4/`, `-is5/` (eski-* / yeni-* / taban-*; `ara-*` = geliştirme sırasındaki ara ölçüm).
 
+### 3a. TARAMA (komşular — ders 10; `grep -rl` ile, tahminle değil)
+| değişen öğe | onu kullanan üretim yolları | onu kullanan testler / araçlar | nasıl koşuldu |
+|---|---|---|---|
+| `general-ledger.mjs` journal() (devir net maddesi) | 23 sunucu dosyası (bank/accounts, doubtful, movements, vouchers; devir/plan, plan-reader, preflight, report; financial-statements; integrity, integrity-scope; ledger-freeze-worker, ledger-opening, ledger-rule-249/*, ledger-snapshots, ledger-vouchers; stock-valuation; routes bank / devir / ledger / report-center / tax) | 39 test dosyası doğrudan içe aktarıyor | ortak katman → TAM `npm test` (§18, dört parça, TAM ağaç) + kâhin defter 187 / 187 + sürücü (§14a) + 100 bin devirsiz eşdeğerlik (§9) |
+| `assertTypeFree` sırası (PUT cari) | `routes/accounts.mjs` | `devir-d4a1-modul`, `devir-d4a9-ileti` | tam test + yeni test iki TZ |
+| `DEVIR_TARGETS.kdvMahsup.ekran` | iletiler, kurallar, preflight, routes accounts / devir / ledger | `devir-d3-ileti`, `devir-d4a9-kdv-ileti`; araç `devir-d3-mutasyon.mjs`, `kilit-mutasyon-251.mjs` (npm test DIŞI; KDV hedefini / ekran metnini OKUMUYOR — grep boş) | komşu koşusu 67 / 67 iki TZ + tam test |
+| `kdvMahsupsuzIletisi` / `tamListe` / "Ayrıntı:" satırı | preflight, report | `devir-d3-ileti`, `devir-d3-uc`, `devir-d4a8-kdv-mahsup`, `devir-d4a9-kdv-ileti`; katalog `devir-d3-ileti-katalog.mjs` | komşu koşusu + tam test |
+Kaynak tarayıcılar (ders 58: lisans-servisi-izolasyonu, platform-tasinabilirlik, yazim-duzeni, ci-kapi-listesi, kanit-araci) beş yeni test dosyası için TAM `npm test` parçalarında koşar (§18).
+
 ## 4. KG-17 TABLOSU (İş 1; küçük senaryo — tasarım §1; iki TZ aynı)
 | | taban | bu tur |
 |---|---|---|
