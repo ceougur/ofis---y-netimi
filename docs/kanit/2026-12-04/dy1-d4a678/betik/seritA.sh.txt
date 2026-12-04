@@ -1,0 +1,7 @@
+#!/bin/bash
+D=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/dy1
+P=$(pgrep -f 'bash kahin-zincir.sh' | head -1); [ -n "$P" ] && tail --pid=$P -f /dev/null
+for k in 00 01; do
+  bash $D/kos.sh /dev/shm/dy1-sin Europe/Istanbul komsu-Istanbul-p$k 3000 -- node --disable-warning=ExperimentalWarning --test --test-concurrency=1 $(cat $D/komsu/komsu-parca-$k)
+done
+echo SERITA-BITTI

@@ -3,8 +3,10 @@
 Sınama ağacı `/dev/shm/dy1-sin` (dal `dy1-sinama`): `844cd66eb` + `git merge --no-ff t252-d4a8-uc` (634d859e5) → ağaç `eb3c2c7cc7b5840c7b60556d0e92ac34601c7698` (görev metninin beklediğiyle AYNI). Birleşim commit'i f03e2e3fb (ürün kodu değişmez).
 Yedek dalı `claude/ajan-252-dy1`. Ham kanıt `docs/kanit/2026-12-04/dy1-d4a678/`.
 
-## SÜREN KOŞU
-- tam npm test parça 1 / 4 — başlangıç 06:05 UTC — kanıt `dy1-tam-p1` (not defteri `dy1/kanit`, sonra `docs/kanit/2026-12-04/dy1-d4a678/`).
+## SÜREN KOŞU (06:31 UTC; ana oturumun hız ölçümü — özel kilit — bitene kadar hepsi yuk-kilit'te bekliyor)
+- tam npm test p1 BİTTİ (1863 / 1863); p2 → p3 → p4 sırayla (`seritB.sh`; kayıt `dy1-tam-p<n>`), sonra kaynak tarayıcılar (`dy1-kaynak-tarayici-<TZ>`) ve `sema-kapisi-bs7` e2e (`dy1-sema-kapisi-bs7-<TZ>`).
+- kâhin cari UTC BİTTİ; kâhin cari İstanbul → sürücü UTC → sürücü İstanbul (`kahin-zincir.sh`; `dy1-kahin-cari-Istanbul`, `dy1-surucu-<TZ>`), sonra komşular İstanbul iki parça (`seritA.sh`; `dy1-komsu-Istanbul-p00/p01`).
+- mutasyon TUR 8 İstanbul (`dy1-mut8-Istanbul`).
 
 ## İŞ 1 — ESKİ KOD KIRMIZILARI (her turun KENDİ tabanı; seyrek ayrı kopya; yeni testler `t252-d4a8-uc`'den — içerikleri tur uçlarıyla bayt bayt aynı, `git diff --stat` boş)
 

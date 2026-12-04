@@ -1,0 +1,7 @@
+#!/bin/bash
+D=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/dy1
+bash $D/betik-tam-dy1.sh /dev/shm/dy1-sin tam 2 3 4
+N="node --disable-warning=ExperimentalWarning --test --test-concurrency=1"
+for tz in UTC Europe/Istanbul; do n=${tz#*/}; bash $D/kos.sh /dev/shm/dy1-sin $tz kaynak-tarayici-$n 1800 -- $N test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/yazim-duzeni.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs; done
+for tz in UTC Europe/Istanbul; do n=${tz#*/}; PLAYWRIGHT_BROWSERS_PATH=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/pw-1194 bash $D/kos.sh /dev/shm/dy1-sin $tz sema-kapisi-bs7-$n 1200 -- npm run test:sema-kapisi-bs7; done
+echo SERITB-BITTI

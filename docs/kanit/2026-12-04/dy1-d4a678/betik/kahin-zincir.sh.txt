@@ -1,0 +1,5 @@
+#!/bin/bash
+D=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/dy1
+for tz in UTC Europe/Istanbul; do n=${tz#*/}; bash $D/kos.sh /dev/shm/dy1-sin $tz kahin-cari-$n 1500 -- npm run test:kahin-cari; done
+for tz in UTC Europe/Istanbul; do n=${tz#*/}; rm -rf $D/surucu-$n; bash $D/kos.sh /dev/shm/dy1-sin $tz surucu-$n 1800 -- node test/bagimsiz/muhasebe-surucu/kos.mjs --tz $tz --program /dev/shm/dy1-sin --cikti $D/surucu-$n; done
+echo KAHIN-BITTI
