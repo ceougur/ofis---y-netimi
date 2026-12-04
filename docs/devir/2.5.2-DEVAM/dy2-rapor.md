@@ -103,3 +103,29 @@ GÖZLEM (TUR 9'un iddiası DEĞİL; çalışma dalının durumu): 0bac24b4c (TUR
 - Veride Aralık (ve Kasım) 2026 HAREKETİ YOK: fatura `issue_date` en yeni 2026-10-08 (2026-12 satırı 0), `fin_events.date` en yeni 2026-10-08 (0), `plan_entries.date` en yeni 2026-10-06 (0).
 - Aynı veride başka okuma: Hesap Planı Mizanı 01.12–31.12.2026 → 34 hesap, dönem borç 0 / alacak 0 (Kasım 2026 da 0 / 0). Yevmiye Aralık 2026 → durum 200, `rows` 0; Kasım 2026 de 0. Bütün yıl (01.01–31.12.2026) ve Aralık 2025 → `rows` 200 (sayfa) + `total`.
 - SONUÇ: Aralık yevmiyesinin boş olması veriyle TUTARLI (Aralık'ta madde yok); hata belirtisi DEĞİL. Ama raporun §9 tablosundaki "Yevmiye Aralık 2026" satırı boş raporun özetini karşılaştırıyor — eşdeğerliğe katkısı yok. DY2 ek olarak veride hareketli son ayı karşılaştırdı (aynı strip + sha256 ilk 16 yöntemi): Yevmiye Ekim 2026 sin 8e9ecbdeb5bf17f8 = cal 8e9ecbdeb5bf17f8 (ilk 200 satır + `total` 7.121), Yevmiye 01–08.10.2026 e6b64d89491526a8 = e6b64d89491526a8, Hesap Planı Mizanı Ekim 2026 f9861fb5526b194e = f9861fb5526b194e → AYNI. SINIR: yevmiye yanıtı 200 satırlık sayfa; özet ilk sayfayı + toplam satır sayısını kapsar, 7.121 satırın tamamını değil (İstanbul'da bu ek okuma koşulmadı).
+
+## 6. TAM `npm test` (iş 6 — ders 41)
+Sınama ağacı `/dev/shm/dy2-sin` TAM (seyrek DEĞİL; 46.225 izlenen dosya), UTC, `--test-concurrency=1`, `--disable-warning=ExperimentalWarning`; küme package.json "test" ile aynı (`test/**/*.test.mjs` = 792 dosya; `find` listesi node `fs.globSync` sayısıyla aynı), LC_ALL=C sıralı `tam-liste.txt`, dört parça × 198 (`tam/tam-parca-<k>.txt`); betik `betik-tam.sh.txt` (yük-kilit sarıcısı, sınır 5.400 sn, her parça bitince commit + yedek dalı). Koşu boyunca ürün / test kodu = birleşim commit'i cc2b1bd31 (sonraki DY2 commit'leri yalnız `docs/` — `server client test tools package*.json .github .claude` farkı BOŞ, denetlendi).
+NOT: p1'in ilk başlatılışı 4 sn sonra DY2 tarafından durduruldu (arka plan aracının 2 saat sınırı zinciri kesebilirdi; ayrık süreçle yeniden başlatıldı) — kaydı silindi, `kosu-gunluk.txt`'te yazılı; sonuç sayılmadı.
+
+| parça | dosya | başla (UTC) | test süresi (`sure_sn`) | sonuç (kanit.mjs + `# tests/pass/fail/cancelled/skipped/todo`) | kırmızı |
+|---|---|---|---|---|---|
+| 1 | 198 | 11:00:40 | 834 sn | 1.875 / 1.875 GEÇTİ — fail 0, cancelled 0, skipped 0, todo 0 | — |
+| 2 | 198 | 11:14:36 | 1.254 sn | 1.578 / 1.578 GEÇTİ — 0 / 0 / 0 / 0 | — |
+| 3 | 198 | 11:35:33 | 1.361 sn | 2.017 / 2.017 GEÇTİ — 0 / 0 / 0 / 0 | — |
+| 4 | 198 | 11:58:16 | 1.066 sn | 1.665 / 1.665 GEÇTİ — 0 / 0 / 0 / 0 | — |
+| **TOPLAM** | 792 | 11:00 → 12:16 | 4.515 sn | **7.135 / 7.135 GEÇTİ — 0 başarısız, 0 iptal, 0 atlanan, 0 todo** | YOK |
+
+KIRMIZI YOK → (a) ileti / (b) çalışma dalında da kırmızı mı / (c) iki yeniden koşu tablosu BOŞ. Hiçbir parça 30 dk'yı aşmadı (en uzun 22,7 dk; yük 3–7 arasında).
+Raporun §18'inde DENENMEYEN kalan parça 4 ve düzeltilmiş koddaki parça 1: DY2'nin dört parçası TUR 9'un son kodunu (kimlik düzeltmesi dahil) içeren birleşimde koşuldu → TUR 9'un "parça 4 hiç, parça 1 yalnız düzeltmeden önce" açığı KAPANDI (parça sınırları DY2'de 198'lik; TUR 9'unkiler 197'lik — dosyalar aynı küme + 4 dosya).
+
+DY1 ile karşılaştırma (DY1 TAM testi 7.103 / 7.103, 786 dosya; DY1 yedek dalındaki `tam-liste.txt` ile ad farkı alındı):
+| fark kaynağı | dosya | test sayısı |
+|---|---|---|
+| DY1 toplamı (844cd66eb + TUR 6–8) | 786 | 7.103 |
+| + DY1'den sonra çalışma dalına giren YENİ test (`844cd66eb..0bac24b4c -- test`): `bkt3-cari-listesi-tahsilat-acilis-252` | +1 | +12 |
+| ± aynı aralıkta DEĞİŞEN testler: `bkt2-grup-tahsilat-acilis-252` (eski 8 → yeni 8), `mi2-grup-ozeti-251` (eski 14 → yeni 14) — eski sürümleri `git show 844cd66eb:` ile alınıp ayrı adla sayıldı, sonra TAM yoluyla silindi | 0 | 0 |
+| (aralıktaki 4. dosya `test/e2e/senaryo-bkt3-canli-yukleme-252.mjs` — `npm test` dışı) | 0 | 0 |
+| + TUR 9'un beş yeni testi (5 + 4 + 3 + 7 + 1) | +5 | +20 |
+| **beklenen** | **792** | **7.135** |
+| **DY2 ölçülen** | **792** | **7.135** — AYNI |
