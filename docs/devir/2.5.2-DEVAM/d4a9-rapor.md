@@ -258,7 +258,8 @@ veride Aralık maddesi görünmüyor; DOĞRULANMADI: neden boş. Devirsiz yevmiy
 | M6 rapor ayrıntısı yok | Devir Raporu "Ayrıntı:" | devir/report.mjs | devir-d4a9-kdv-ileti | 1 / 7 | 1 / 7 | "Devir Raporu: uzun listede 'Ayrıntı' satırı tam listeyle …" |
 | M7 eski yer | KDV gidilecek yer | devir/iletiler.mjs | devir-d4a9-kdv-ileti | 5 / 7 | 5 / 7 | "gidilecek yer: Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur …", "1 ay" |
 | M8 Excel açılışı Kayıt Tarihi'nde (yarım A) | S-SUR7-2 bekçisi | lib/accounts.mjs | devir-d4a9-sur7 | 1 / 3 | 1 / 3 | "Tahsilat raporları YÜKLEME GÜNÜNDE (A — değişmez): … Aralık 4.000,00, Haziran yok" |
-Sonuç: 8 / 8 yakalandı, iki TZ. M2 / M3'ün dişi KG-17 testinin kendi denetimi DEĞİL, devrin değişmez denetimi (kurulum aşamasında) — test yeşil yola ancak devir tutarsa
+| M9 net madde kimliği ilk okunan satırdan (= kimlik düzeltmesinden ÖNCEKİ kod; ayrı kopya /dev/shm/d4a9-m9, silindi) | KG-17 kimliği süzgeçten bağımsız | general-ledger.mjs | devir-d4a4-kapi (mevcut komşu) | 1 / 2 | 1 / 2 | "yalnız cariler: account:devir-2026-cari-account-…-alacak-toplami süzgeçsizde yok" (İstanbul'da `…-kalem-line:…` — okuma sırası TZ'ye göre de değişiyor) |
+Sonuç: 9 / 9 yakalandı, iki TZ (M9 tam test parça 2'de bulunan hatanın kendisi — §18). M2 / M3'ün dişi KG-17 testinin kendi denetimi DEĞİL, devrin değişmez denetimi (kurulum aşamasında) — test yeşil yola ancak devir tutarsa
 giriyor; yine de M2 / M3 bozulmuş KG-17'yle devir uygulanamıyor (program bozuk defteri yeni yıla yazmıyor). Sayı doğrulaması (M1) testin kendi denetiminden.
 
 ## 14a. KÂHİN (İş 8; kâhin DEĞİŞMEDİ, model dosyaları okunmadı; ham `docs/kanit/2026-12-04/d4a9-kahin/`)
