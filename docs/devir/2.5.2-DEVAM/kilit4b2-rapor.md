@@ -102,7 +102,7 @@ Kuru denetim: aracın 56 mutantının hepsi bugünkü kaynakta TAM bir kez bulun
 | A | taban beklenen nedenle kırmızı, yeni yeşil, iki TZ | KARŞILANDI — §3 tablosu (yeni test 9 / 18 → 18 / 18; tablo 2 / 101 → 101 / 101; kural-farki-yil 1 / 10 → geçti; devir-d3-sifir-pay 1 / 3 → 3 / 3; e2e 5 kırmızı → 63 / 63 (e2e yalnız UTC)) | kilit4b2-taban-*.txt, kilit4b2-komsu-*.txt, kilit4b2-e2e-senaryo-kilit4b2-252-{yeni,taban}.txt |
 | B | 2.5.1'in gerçek koduyla yazılmış veri eski ↔ yeni | KARŞILANDI — §0.1 (v2.5.1 = 2525b2f98 ile yazılan veri; UTC = İstanbul birebir); S-KLDK-2 / S-KS35-2 2.5.1 verisinde DEĞİŞMEZ (kayıt verisi — SORU 3) | kilit4b2-sonda251-*.txt |
 | C | mutant tablosu | KARŞILANDI — yeni 15 / 15 (§6), eski 41 / 41 (§6b) YAKALANDI; yaşayan 0 | kilit4b2-mutasyon-{a,b,c,d,e,f,g}.txt |
-| D | kâhin ↔ program iki TZ; 'KİLİT TUR 4b-2' / 'Kilit paketi' sınıfı 0; S-K3-1'in U kuralı yok; d75 AYNI; s159 K | KARŞILANDI — cari kâhini iki TZ 29806 / 29806, 0 fark, 0 yakalanmayan mutasyon (ÖZET satırı iki TZ'de aynı); defter kâhini 187 / 187 iki TZ; yapım listesinde 'KİLİT TUR 4b-2' ve 'Kilit paketi' paketli kayıt 0, 'eşleme' 0, AYRIŞTIRILMADI 0 (§8); d75'in 12 kaydı KAPANDI (program = kâhin); s159 = K, s158 farksız, S-K3-1'in U kuralı yok (§9). NOT: kâhin koşusu elle etiketten ÖNCEKİ listeyle yapıldı (d71'in 6 kaydı o an 'KİLİT TUR 4b-2: S-KLDK-2'); etiketli listeyle yeniden koşu §8'de | kilit4b2-kahin-{cari,defter}-{utc,ist}.txt, kilit4b2-yapim-fark.txt, kilit4b2-surucu-*.txt |
+| D | kâhin ↔ program iki TZ; 'KİLİT TUR 4b-2' / 'Kilit paketi' sınıfı 0; S-K3-1'in U kuralı yok; d75 AYNI; s159 K | KARŞILANDI — cari kâhini iki TZ 29806 / 29806, 0 fark, 0 yakalanmayan mutasyon (ÖZET satırı iki TZ'de aynı); defter kâhini 187 / 187 iki TZ; yapım listesinde 'KİLİT TUR 4b-2' ve 'Kilit paketi' paketli kayıt 0, 'eşleme' 0, AYRIŞTIRILMADI 0 (§8); d75'in 12 kaydı KAPANDI (program = kâhin); s159 = K, s158 farksız, S-K3-1'in U kuralı yok (§9). İki TZ koşusu elle etiketten ÖNCEKİ listeyle yapıldı (d71'in 6 kaydı o an 'KİLİT TUR 4b-2: S-KLDK-2'); ELLE ETİKETLİ son listeyle yeniden koşu (UTC, kod ef22d9805): 29806 / 29806, 0 fark, 0 yakalanmayan mutasyon, paketler 'Cari kâhini 36 2, Gider Ödemesi (GÖ) 245, K1–K5 birleşik tur 11, Ç5-C 353' — 'KİLİT TUR 4b-2' 0 (kilit4b2-kahin-cari-son-utc.txt) | kilit4b2-kahin-{cari,defter}-{utc,ist}.txt, kilit4b2-yapim-fark.txt, kilit4b2-surucu-*.txt |
 | E | devirli = devirsiz | KARŞILANMADI — BAŞ MİMAR KARARI GEREKİYOR 1 (devir planı okuyucusu dosya sınırı dışında) + KULLANICIYA SORULMALI 4 (S-T2-1 = B örneği ↔ S-KS35-6 = A). Bu turun kodunda üç devir eşdeğerlik testi KIRMIZI (6 test, iki TZ), tabanda YEŞİL (19 / 19, iki TZ) | kilit4b2-komsu-{utc,ist}-p1 / -p2 / -p4(b).txt, kilit4b2-taban-devir3-{utc,ist}.txt, kilit4b2-bm1-oneri-yamasi.txt |
 | F | 4a / 4b-1 / tablo testleri iki TZ yeşil | KARŞILANDI — komşu taraması p1–p6 içinde (kilit4a, kilit4b1, kilit4b1-tablo 101 / 101) | kilit4b2-komsu-*.txt |
 | G | ekran görüntüleri okundu | KARŞILANDI — §5 | kilit4b2-ekran/*.png |
@@ -137,7 +137,7 @@ ELLE ETİKETLER (her biri):
    Değerler aynı (taksit1 0 ↔ 30000; taksit2 / taksit3 'okunamadı' ↔ 0).
 2. d64-c5c-s260-yeni-kart-siniri k1:cari:SA:gecikmis ve k1:cari:SD:gecikmis: 'Ç5-B tur 2' → 'Ç5-C' + SE2'nin elle notu AYNEN geri (değer aynı: 70000 ↔ 40000, 60000 ↔ 30000).
 SONUÇ: paketler — Gider Ödemesi (GÖ) 245, Ç5-C 353, K1–K5 birleşik tur 11, Cari kâhini 36 2; 'KİLİT TUR 4b-2' 0, 'Kilit paketi' 0, 'eşleme' 0, AYRIŞTIRILMADI 0. d75'in yanlış notu (DÜŞÜK-1) kayıtlar
-kapandığı için listede kalmadı. Yapım listesindeki kâhin farkları (BULGU satırları: GÖ Y35-7 takvim etiketi, km14 / M14) taban listesinde de AYNEN var (yeni 0).
+kapandığı için listede kalmadı. Elle etiketli son listeyle cari kâhini (UTC): GEÇTİ 29806 / 29806, 'KİLİT TUR 4b-2' 0. Yapım listesindeki kâhin farkları (BULGU satırları: GÖ Y35-7 takvim etiketi, km14 / M14) taban listesinde de AYNEN var (yeni 0).
 
 ## 9. MUHASEBE SÜRÜCÜSÜ (İş 6, 10)
 İki parça × iki TZ (`--senaryo s1` 144 sn; `--senaryo s0,s2,…,s9,gp0,ras,bek` 498 sn): parça 1 8332 denetim / 140 başarısız; parça 2 12582 / 24. Başarısızların HEPSİ sınıflı ve TABANDA da var:
@@ -189,7 +189,7 @@ adım): docs/kanit/2026-12-04/kilit4b2-bm2-oneri-yamasi.txt. 2.5.1 verisine etki
 ## 13. DOĞRULANMADI
 - Windows (CI) — bu ajan CI'ye göndermez; Windows koşusu yok.
 - e2e yalnız UTC (senaryo ve 9 komşusu + S229 yürüyüşü).
-- Cari kâhininin ELLE ETİKETLİ listeyle yeniden koşusu: §8 sonu (koşulduysa sonucu orada; koşulmadıysa 'koşulmadı').
+- Cari kâhininin ELLE ETİKETLİ listeyle yeniden koşusu yalnız UTC'de (İstanbul koşusu etiketten önceki listeyle — etiket yalnız paket / not alanını değiştirdi, değerleri değil).
 - BM 1 / BM 2 öneri yamaları UYGULANMADI ve koşulmadı (yalnız öneri).
 
 ## 14. DENENMEYEN
