@@ -1,0 +1,38 @@
+{
+  "ad": "dy2-m9-kapi-europe-istanbul",
+  "komut": "node --test --test-concurrency=1 test/devir-d4a4-kapi.test.mjs",
+  "commit": "2e3f009b37303f2087457dda470218d2cb7d062e",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T11:03:01.900Z",
+  "sure_sn": 3,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 2,
+    "gecen": 1,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4a TUR 4 — kapı (süzgeçli) türetme devirli dosyada süzgeçsizle aynı › her süzgeçte: süzgeçli maddelerin her biri süzgeçsiz türetmedeki aynı kimlikli maddeyle birebir; devir maddeleri süzgeçte görünür",
+      "konum": "test/devir-d4a4-kapi.test.mjs:79:3",
+      "hata": "yalnız cariler: account:devir-2026-cari-account-11041340-22f1-44d2-b1c4-6b7dc69fd8e1-alacak-toplami süzgeçsizde yok"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/dy2/kanit/2026-12-04/dy2-m9-kapi-europe-istanbul.log",
+  "klasor": "/dev/shm/dy2-m9",
+  "ham_cikti_sha256": "0df23c7f90747fe60f9c982db6b24ccd4d45b5d4ee3b453aef810b2322e6d8be",
+  "ham_cikti_bayt": 2277
+}

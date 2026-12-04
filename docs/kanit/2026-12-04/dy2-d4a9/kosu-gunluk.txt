@@ -27,3 +27,16 @@
 [11:01:11] basla dy2-kahin-defter-europe-istanbul TZ=Europe/Istanbul kopya=/dev/shm/dy2-sin yuk=2.67 3.67 3.91 bellek=9G
 [11:01:15] bitti dy2-kahin-defter-europe-istanbul cikis=0
 [11:01:25] basla dy2-kahin-cari-utc TZ=UTC kopya=/dev/shm/dy2-sin yuk=2.59 3.61 3.88 bellek=9G
+[11:02:16] basla mutasyon M1-M8 (betik-mutasyon.py, /dev/shm/dy2-mut, iki TZ) yuk=3.41 3.68 3.89
+[11:02:58] basla dy2-m9-kapi-utc TZ=UTC kopya=/dev/shm/dy2-m9 yuk=3.79 3.75 3.91 bellek=8G
+[11:03:01] bitti dy2-m9-kapi-utc cikis=1
+[11:03:01] basla dy2-m9-kapi-europe-istanbul TZ=Europe/Istanbul kopya=/dev/shm/dy2-m9 yuk=3.81 3.76 3.91 bellek=8G
+[11:03:04] bitti dy2-m9-kapi-europe-istanbul cikis=1
+[11:03:13] basla dy2-m9-kapi-europe-istanbul-2 TZ=Europe/Istanbul kopya=/dev/shm/dy2-m9 yuk=3.76 3.75 3.90 bellek=8G
+[11:03:16] bitti dy2-m9-kapi-europe-istanbul-2 cikis=1
+[11:03:16] basla dy2-m9-kapi-utc-2 TZ=UTC kopya=/dev/shm/dy2-m9 yuk=3.86 3.77 3.91 bellek=8G
+[11:03:19] bitti dy2-m9-kapi-utc-2 cikis=1
+[11:03:19] basla dy2-m9-kapi-europe-istanbul-3 TZ=Europe/Istanbul kopya=/dev/shm/dy2-m9 yuk=3.87 3.77 3.91 bellek=8G
+[11:03:22] bitti dy2-m9-kapi-europe-istanbul-3 cikis=1
+[11:03:22] basla dy2-m9-kapi-utc-3 TZ=UTC kopya=/dev/shm/dy2-m9 yuk=3.87 3.77 3.91 bellek=8G
+[11:03:25] bitti dy2-m9-kapi-utc-3 cikis=1

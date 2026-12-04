@@ -1,0 +1,50 @@
+(node:17665) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ D4a TUR 9 — İş 1: KG-17 A — yeni yıl defterinde cari başına NET tek devir maddesi
+  ✖ ölçüm dökümü (İş 0 (a) tablosu; her zaman geçer)
+  ✖ yeni yıl Hesap Planı Mizanı: 120 / 320 / 336 cari başına net (borçlu borçta, alacaklı alacakta), 128 şüpheli payı, 519 karşısı
+  ✖ devir gününün Yevmiye Defteri: cari başına TEK madde (A, B, T, O, S — Z yok); şüpheli açılışı B 128 / A 519
+  ✖ cari ekstresi iki satır (Borç Toplamı / Alacak Toplamı) AYNEN; bakiye devirsizle aynı
+  ✖ yeni yıl Mutabakat yeşil; Gelir Tablosu hesaplarında (6xx) devirden gelen tutar yok
+✖ D4a TUR 9 — İş 1: KG-17 A — yeni yıl defterinde cari başına NET tek devir maddesi (1800.309298ms)
+ℹ tests 5
+ℹ suites 1
+ℹ pass 0
+ℹ fail 0
+ℹ cancelled 5
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2173.42804
+
+✖ failing tests:
+
+test at test/devir-d4a9-kg17.test.mjs:28:3
+✖ ölçüm dökümü (İş 0 (a) tablosu; her zaman geçer)
+  'test did not finish before its parent and was cancelled'
+
+test at test/devir-d4a9-kg17.test.mjs:36:3
+✖ yeni yıl Hesap Planı Mizanı: 120 / 320 / 336 cari başına net (borçlu borçta, alacaklı alacakta), 128 şüpheli payı, 519 karşısı
+  'test did not finish before its parent and was cancelled'
+
+test at test/devir-d4a9-kg17.test.mjs:46:3
+✖ devir gününün Yevmiye Defteri: cari başına TEK madde (A, B, T, O, S — Z yok); şüpheli açılışı B 128 / A 519
+  'test did not finish before its parent and was cancelled'
+
+test at test/devir-d4a9-kg17.test.mjs:61:3
+✖ cari ekstresi iki satır (Borç Toplamı / Alacak Toplamı) AYNEN; bakiye devirsizle aynı
+  'test did not finish before its parent and was cancelled'
+
+test at test/devir-d4a9-kg17.test.mjs:69:3
+✖ yeni yıl Mutabakat yeşil; Gelir Tablosu hesaplarında (6xx) devirden gelen tutar yok
+  'test did not finish before its parent and was cancelled'
+
+test at test/devir-d4a9-kg17.test.mjs:14:1
+✖ D4a TUR 9 — İş 1: KG-17 A — yeni yıl defterinde cari başına NET tek devir maddesi (1800.309298ms)
+  Error: devirliKur: kuru koşu bitmedi: [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı) ve Mutabakat Testi (Yeni Yıl). İlk 3 fark: 120 Alıcılar (Müşteri Carileri) (cari): beklenen borç yönünde 400,00 TL, bulunan alacak yönünde 200,00 TL; 519 Eşleştirilecek Açılış Bakiyeleri: beklenen alacak yönünde 50.000,00 TL, bulunan alacak yönünde 49.400,00 TL; Mutabakat Testi'nde 120 Alıcılar (Müşteri Carileri) (alt defter ↔ Ana Defter): beklenen borç yönünde 2.700,00 TL, bulunan borç yönünde 2.100,00 TL (ve 1 fark daha).","neden":"Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil; fark devrin hesabında.","neYapmali":["Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin.","Devir Raporu'nu (PDF) destek ekibine iletin; verilerinizde düzeltilecek kayıt görünmüyor."],"nereye":{"ekran":"Devir Raporu","hedef":"devir:report"},"git":{"ekran":"Devir Raporu","hedef":"devir:report"},"metin":"Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı) ve Mutabakat Testi (Yen
+      at devirliKur (file:///dev/shm/dy2-mut/test/fixtures/devir-d4a-yeni-yil.mjs:59:41)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async SuiteContext.<anonymous> (file:///dev/shm/dy2-mut/test/devir-d4a9-kg17.test.mjs:21:15)
+      at async TestHook.run (node:internal/test_runner/test:1054:7)
+      at async Suite.runHook (node:internal/test_runner/test:965:9)
+      at async Suite.run (node:internal/test_runner/test:1436:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
