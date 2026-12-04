@@ -1,0 +1,32 @@
+{
+  "ad": "d4a12-kahin-surucu-taban-UTC",
+  "komut": "node test/bagimsiz/muhasebe-surucu/kos.mjs --program /dev/shm/d4a12-eski --cikti /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a12/kahin/surucu-taban-UTC --tz UTC --veri /dev/shm/d4a12-tmp/surucu-veri-taban-UTC",
+  "commit": "4c27bbf25ec4be91abcc94d4741cea01de2e067f",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T18:56:42.380Z",
+  "sure_sn": 441,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 10456,
+    "gecen": 10154,
+    "basarisiz": 80,
+    "iptal": 0,
+    "atlanan": 222
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 80 başarısız, 0 iptal",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a12/kanit/2026-12-04/d4a12-kahin-surucu-taban-UTC.log",
+  "klasor": "/dev/shm/d4a12-eski",
+  "ham_cikti_sha256": "1f53b3b436077737ded9efff3c7c3f389e379325719c438df85b65e85abdf2a5",
+  "ham_cikti_bayt": 112898
+}

@@ -98,7 +98,18 @@ Kilit iletisinin metnine ve TEK YER işlevine DOKUNULMADI (yeni dal kilit dalın
 Ekran görüntüsü ALINMADI (ekran yürüyüşü ana oturumda — §17 DENENMEYEN). 100 bin devirli Genel Bakış özeti taban ↔ yeni FARKLI (beklenen: Bu Ay devir açılışı çıktı), devirsiz özet
 AYNI (8ab25614a7a78741, §7).
 
-## 6. KÂHİN KARŞILAŞTIRMASI — SÜREN
+## 6. KÂHİN KARŞILAŞTIRMASI (İş 6; taban = /dev/shm/d4a12-eski (4c27bbf25), yeni = bu ağaç (kod 0c981b8e3); iki TZ; sürücü parça başına tek TZ; kâhin DEĞİŞMEDİ)
+| iş | TZ | taban | yeni | normalleştirilmiş satır farkı |
+|---|---|---|---|---|
+| test:kahin-cari | UTC | 129 senaryo, 30.417 denetim, 0 fark; 29.777 / 29.777 (7 bilinen sınır dahil; 640 yapım aşaması ayrı) | AYNI | 0 |
+| test:kahin-cari | İstanbul | AYNI | AYNI | 0 |
+| test:kahin-defter | UTC | 187 denetim, 0 fark, 0 atlanan / reddedilen olay, 0 yakalanmayan mutasyon | AYNI | 0 |
+| test:kahin-defter | İstanbul | AYNI | AYNI | 0 |
+| muhasebe sürücüsü | UTC | 183 senaryo; AYNI 9.645 · U 1.018 · P 9 · K 87 · R 23 · SINIFLANMADI 4 · ÖLÇÜLEMEDİ 417 · SUSMA 22 · red farkı 14 · adım farkı 12; kanıt aracı 10.154 / 10.456, 80 başarısız, 222 atlanan (çıkış 1) | AYNI (bütün sayılar) | 2 (yalnız 'olay döngüsü en çok' ölçüm satırı) |
+| muhasebe sürücüsü | İstanbul | AYNI | AYNI | 2 (aynı ölçüm satırı) |
+Sürücünün 'BAŞARISIZ (çıkış 1; 80)'u tabanla bayt bayt aynı (TUR 11'in iki TZ birlikte 160'ı = 2 × 80) — bu turun kodu sürücünün kırmızısını DEĞİŞTİRMEDİ. Taban kâhin koşusu yük
+4'ü aşınca bir kez DURDURULDU (ilk sürücü İstanbul parçası yarıda), yük düşünce sürücü İstanbul + cari iki TZ yeniden koşuldu; yarım parça kanıt sayılmadı. Ham çıktı
+`docs/kanit/2026-12-04/d4a12-kahin/` (kahin-karsilastirma.txt, surucu-sayim.txt, betikler).
 ## 7. HIZ (İş 7; temiz-100k kopyası, devirli = programın kendi devri (mahsup 51 ay → ön izleme → kuru koşu → takas, yeni yıl Mutabakat 92 / 92); `flock -x -w 3600 olcum.lock`;
 UTC eski-önce 18:24–18:40, İstanbul yeni-önce 18:40–18:56; HER koşu başında / sonunda yük ≤ 2 → hepsi GEÇERLİ; olay döngüsü en çok ms; ilk çağrı soğuk)
 Değişen yollar: Genel Bakış (5d), cari detay (5c), evrak kartı (5b), cari türü (5b), Şirket Verisini Sıfırla (5a). Değerler ms; 3 çağrı = soğuk / 2. / 3.
