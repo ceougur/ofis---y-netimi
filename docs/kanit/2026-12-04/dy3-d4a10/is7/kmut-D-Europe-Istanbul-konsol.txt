@@ -1,0 +1,27 @@
+[kos] 15:11:18 kmut-D-Europe-Istanbul TZ=Europe/Istanbul loadavg=7.22 5.16 4.08
+not ok 1 - T1 kilit adımı koşulsuz yazılsın (ileri / aynı gün adım) — YAŞIYOR (çıkış 0, kırmızı 0)
+not ok 2 - T2 kilit grubun gününe taşınsın (KİLİT 4a'daki DÜŞÜK-1: ileri adım) — YAŞIYOR (çıkış 0, kırmızı 0)
+not ok 3 - T3 'en erken' cümlesi kilitten ileride / aynı günde de yazılsın (BM-K4A-2) — YAŞIYOR (çıkış 0, kırmızı 0)
+not ok 4 - T4 ipucu öteki etkin fişi saymasın (DÜŞÜK-2) — YAŞIYOR (çıkış 0, kırmızı 0)
+not ok 5 - T5 fiş sırası tersine (en erken düzelttiği günden başlasın) — YAŞIYOR (çıkış 0, kırmızı 0)
+not ok 6 - T6 sınır: kilit adımı kilit fişin gününde de yazılsın (> yerine ≥) — YAŞIYOR (çıkış 0, kırmızı 0)
+not ok 7 - T7 sınır: 'en erken' kilit gününe eşitken de yazılsın (< yerine ≤) — YAŞIYOR (çıkış 0, kırmızı 0)
+not ok 8 - T8 sınır: kilit fişin tarihindeyken Ters Kaydet serbest sayılsın (> yerine ≥) — YAŞIYOR (çıkış 0, kırmızı 0)
+not ok 9 - T9 dönem günü kilit fişin gününden önceyken de düzelttiği gün (BM-K4A-2) — YAŞIYOR (çıkış 0, kırmızı 0)
+# tests 9
+# pass 0
+# fail 9
+
+[kanit] başarısız testler (9):
+  ✖ T1 kilit adımı koşulsuz yazılsın (ileri / aynı gün adım) — YAŞIYOR (çıkış 0, kırmızı 0)
+  ✖ T2 kilit grubun gününe taşınsın (KİLİT 4a'daki DÜŞÜK-1: ileri adım) — YAŞIYOR (çıkış 0, kırmızı 0)
+  ✖ T3 'en erken' cümlesi kilitten ileride / aynı günde de yazılsın (BM-K4A-2) — YAŞIYOR (çıkış 0, kırmızı 0)
+  ✖ T4 ipucu öteki etkin fişi saymasın (DÜŞÜK-2) — YAŞIYOR (çıkış 0, kırmızı 0)
+  ✖ T5 fiş sırası tersine (en erken düzelttiği günden başlasın) — YAŞIYOR (çıkış 0, kırmızı 0)
+  ✖ T6 sınır: kilit adımı kilit fişin gününde de yazılsın (> yerine ≥) — YAŞIYOR (çıkış 0, kırmızı 0)
+  ✖ T7 sınır: 'en erken' kilit gününe eşitken de yazılsın (< yerine ≤) — YAŞIYOR (çıkış 0, kırmızı 0)
+  ✖ T8 sınır: kilit fişin tarihindeyken Ters Kaydet serbest sayılsın (> yerine ≥) — YAŞIYOR (çıkış 0, kırmızı 0)
+  ✖ T9 dönem günü kilit fişin gününden önceyken de düzelttiği gün (BM-K4A-2) — YAŞIYOR (çıkış 0, kırmızı 0)
+
+[kanit] dy3-kmut-D-Europe-Istanbul: BAŞARISIZ (çıkış 1; 9 başarısız, 0 iptal) · çıkış 1 · 0/9 geçti, 9 başarısız, 0 iptal, 0 atlanan · commit ac2e147 +1 değişmiş dosya +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+[kos] 15:11:23 kmut-D-Europe-Istanbul cikis=1

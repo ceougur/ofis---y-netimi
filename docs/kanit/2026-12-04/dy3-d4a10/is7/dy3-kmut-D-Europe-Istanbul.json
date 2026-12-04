@@ -1,0 +1,78 @@
+{
+  "ad": "dy3-kmut-D-Europe-Istanbul",
+  "komut": "node test/kilit-mutasyon-251.mjs --kopya /dev/shm/dy3-kmut --secim T1,T2,T3,T4,T5,T6,T7,T8,T9",
+  "commit": "ac2e147463b87129642f10c4f479a35340ffdf9e",
+  "dal": "dy3-sinama",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T15:11:19.129Z",
+  "sure_sn": 4.7,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 9,
+    "gecen": 0,
+    "basarisiz": 9,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 9 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "T1 kilit adımı koşulsuz yazılsın (ileri / aynı gün adım) — YAŞIYOR (çıkış 0, kırmızı 0)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "T2 kilit grubun gününe taşınsın (KİLİT 4a'daki DÜŞÜK-1: ileri adım) — YAŞIYOR (çıkış 0, kırmızı 0)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "T3 'en erken' cümlesi kilitten ileride / aynı günde de yazılsın (BM-K4A-2) — YAŞIYOR (çıkış 0, kırmızı 0)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "T4 ipucu öteki etkin fişi saymasın (DÜŞÜK-2) — YAŞIYOR (çıkış 0, kırmızı 0)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "T5 fiş sırası tersine (en erken düzelttiği günden başlasın) — YAŞIYOR (çıkış 0, kırmızı 0)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "T6 sınır: kilit adımı kilit fişin gününde de yazılsın (> yerine ≥) — YAŞIYOR (çıkış 0, kırmızı 0)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "T7 sınır: 'en erken' kilit gününe eşitken de yazılsın (< yerine ≤) — YAŞIYOR (çıkış 0, kırmızı 0)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "T8 sınır: kilit fişin tarihindeyken Ters Kaydet serbest sayılsın (> yerine ≥) — YAŞIYOR (çıkış 0, kırmızı 0)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "T9 dönem günü kilit fişin gününden önceyken de düzelttiği gün (BM-K4A-2) — YAŞIYOR (çıkış 0, kırmızı 0)",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/dy3/kanit/2026-12-04/dy3-kmut-D-Europe-Istanbul.log",
+  "klasor": "/dev/shm/dy3-sin",
+  "ham_cikti_sha256": "876dfb804cbbe9a56fcb1d1c5a598e446015cb73e9842c4d62f12a6824acb042",
+  "ham_cikti_bayt": 1161
+}
