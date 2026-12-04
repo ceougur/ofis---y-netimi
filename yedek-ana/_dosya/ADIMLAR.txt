@@ -1,99 +1,24 @@
-18:27 YÜK YÜKSEK (8.11 4.69 3.72) — ERTELENDİ: Y5-U YE5-U Y5-I YE5-I KB-U KB-I KC
-18:53 PARÇA Y5-U başladı · yük 2.04 5.55 6.64
-18:54 d4a2345-y5-UTC çıkış 0 · [kanit] d4a2345-y5-UTC: GEÇTİ · çıkış 0 · 62/62 geçti, 0 başarısız, 0 iptal, 0 atlanan
-18:54 PARÇA Y5-U bitti
-18:54 PARÇA YE5-U başladı · yük 2.19 5.15 6.46
-18:54 kopya /dev/shm/d4a5-ana-eski = 7da725066
-18:54 eski kopyaya yalnız TUR 5'in yeni dört test dosyası kondu
-18:54 d4a2345-ye5-UTC çıkış 1 · [kanit] d4a2345-ye5-UTC: BAŞARISIZ (çıkış 1; 35 başarısız, 0 iptal) · çıkış 1 · 7/42 geçti, 35 başarısız, 0 iptal, 0 atlanan
-18:54 PARÇA YE5-U bitti
-18:54 PARÇA Y5-I başladı · yük 2.14 4.99 6.38
-18:55 d4a2345-y5-Istanbul çıkış 0 · [kanit] d4a2345-y5-Istanbul: GEÇTİ · çıkış 0 · 62/62 geçti, 0 başarısız, 0 iptal, 0 atlanan
-18:55 PARÇA Y5-I bitti
-18:55 PARÇA YE5-I başladı · yük 2.64 4.75 6.24
-18:55 d4a2345-ye5-Istanbul çıkış 1 · [kanit] d4a2345-ye5-Istanbul: BAŞARISIZ (çıkış 1; 35 başarısız, 0 iptal) · çıkış 1 · 7/42 geçti, 35 başarısız, 0 iptal, 0 atlanan
-18:55 PARÇA YE5-I bitti
-18:55 PARÇA KB-U başladı · yük 2.50 4.61 6.17
-18:56 d4a2345-kilit4b1-UTC çıkış 0 · [kanit] d4a2345-kilit4b1-UTC: GEÇTİ · çıkış 0 · 189/189 geçti, 0 başarısız, 0 iptal, 0 atlanan
-18:56 PARÇA KB-U bitti
-18:56 PARÇA KB-I başladı · yük 3.87 4.66 6.05
-18:58 d4a2345-kilit4b1-Istanbul çıkış 0 · [kanit] d4a2345-kilit4b1-Istanbul: GEÇTİ · çıkış 0 · 189/189 geçti, 0 başarısız, 0 iptal, 0 atlanan
-18:58 PARÇA KB-I bitti
-18:58 YÜK YÜKSEK (4.97 4.82 5.97) — ERTELENDİ: KC
-19:30 PARÇA KC başladı · yük 0.21 0.89 2.02
-19:42 d4a2345-kahin-cari-UTC çıkış 0 · [kanit] d4a2345-kahin-cari-UTC: GEÇTİ · çıkış 0 · 29333/29333 geçti, 0 başarısız, 0 iptal, 0 atlanan
-19:42 d4a2345-kahin-defter-UTC çıkış 0 · [kanit] d4a2345-kahin-defter-UTC: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan
-19:42 PARÇA KC bitti
-19:42 YÜK YÜKSEK (5.03 4.08 3.22) — ERTELENDİ: S1 S2 S3 S4 SC1 SC2 SC3 SC4
-19:45 PARÇA S1 başladı · yük 2.69 3.43 3.15
-19:46 d4a2345-surucu-yeni-1 çıkış 0 · [kanit] d4a2345-surucu-yeni-1: GEÇTİ (4 atlanan/todo) · çıkış 0 · 2496/2500 geçti, 0 başarısız, 0 iptal, 4 atlanan
-19:46 PARÇA S1 bitti
-19:46 YÜK YÜKSEK (5.78 4.17 3.42) — ERTELENDİ: S2 S3 S4 SC1 SC2 SC3 SC4
-19:51 PARÇA S2 başladı · yük 3.33 3.95 3.56
-19:52 d4a2345-surucu-yeni-2 çıkış 1 · [kanit] d4a2345-surucu-yeni-2: BAŞARISIZ (çıkış 1; 50 başarısız, 0 iptal) · çıkış 1 · 1802/1856 geçti, 50 başarısız, 0 iptal, 4 atlanan
-19:52 PARÇA S2 bitti
-19:52 YÜK YÜKSEK (4.03 4.06 3.62) — ERTELENDİ: S3 S4 SC1 SC2 SC3 SC4
-19:53 PARÇA S3 başladı · yük 3.36 3.82 3.56
-19:54 d4a2345-surucu-yeni-3 çıkış 1 · [kanit] d4a2345-surucu-yeni-3: BAŞARISIZ (çıkış 1; 78 başarısız, 0 iptal) · çıkış 1 · 2056/2140 geçti, 78 başarısız, 0 iptal, 6 atlanan
-19:54 PARÇA S3 bitti
-19:54 YÜK YÜKSEK (7.14 4.86 3.94) — ERTELENDİ: S4 SC1 SC2 SC3 SC4
-20:30 PARÇA S4 başladı · yük 2.54 5.26 5.99
-20:30 d4a2345-surucu-yeni-4 çıkış 0 · [kanit] d4a2345-surucu-yeni-4: GEÇTİ (8 atlanan/todo) · çıkış 0 · 2474/2482 geçti, 0 başarısız, 0 iptal, 8 atlanan
-20:30 PARÇA S4 bitti
-20:30 PARÇA SC1 başladı · yük 3.56 5.26 5.97
-20:30 kopya /dev/shm/d4a5-ana-calisma = b07465f08
-20:31 d4a2345-surucu-calisma-1 çıkış 0 · [kanit] d4a2345-surucu-calisma-1: GEÇTİ (4 atlanan/todo) · çıkış 0 · 2496/2500 geçti, 0 başarısız, 0 iptal, 4 atlanan
-20:31 PARÇA SC1 bitti
-20:31 PARÇA SC2 başladı · yük 3.90 5.15 5.91
-20:31 d4a2345-surucu-calisma-2 çıkış 1 · [kanit] d4a2345-surucu-calisma-2: BAŞARISIZ (çıkış 1; 50 başarısız, 0 iptal) · çıkış 1 · 1802/1856 geçti, 50 başarısız, 0 iptal, 4 atlanan
-20:31 PARÇA SC2 bitti
-20:31 YÜK YÜKSEK (4.73 5.20 5.89) — ERTELENDİ: SC3 SC4
-20:34 PARÇA SC3 başladı · yük 2.00 3.81 5.25
-20:35 d4a2345-surucu-calisma-3 çıkış 1 · [kanit] d4a2345-surucu-calisma-3: BAŞARISIZ (çıkış 1; 78 başarısız, 0 iptal) · çıkış 1 · 2056/2140 geçti, 78 başarısız, 0 iptal, 6 atlanan
-20:35 PARÇA SC3 bitti
-20:35 PARÇA SC4 başladı · yük 2.62 3.77 5.18
-20:35 d4a2345-surucu-calisma-4 çıkış 0 · [kanit] d4a2345-surucu-calisma-4: GEÇTİ (8 atlanan/todo) · çıkış 0 · 2474/2482 geçti, 0 başarısız, 0 iptal, 8 atlanan
-20:35 PARÇA SC4 bitti
-20:35 BITTI SC3 SC4
-20:50 PARÇA P8a başladı · yük 2.52 4.07 4.71
-21:04 d4a2345-tam-P8a çıkış 0 · [kanit] d4a2345-tam-P8a: GEÇTİ · çıkış 0 · 1836/1836 geçti, 0 başarısız, 0 iptal, 0 atlanan
-21:04 PARÇA P8a bitti
-21:04 YÜK YÜKSEK (4.17 3.96 4.20) — ERTELENDİ: P8b
-21:05 PARÇA P8b başladı · yük 2.58 3.57 4.06
-21:27 d4a2345-tam-P8b çıkış 0 · [kanit] d4a2345-tam-P8b: GEÇTİ · çıkış 0 · 1569/1569 geçti, 0 başarısız, 0 iptal, 0 atlanan
-21:27 PARÇA P8b bitti
-21:27 BITTI P8b
-21:27 YÜK YÜKSEK (4.64 4.32 4.48) — ERTELENDİ: P8c
-21:34 PARÇA P8c başladı · yük 2.69 3.63 4.17
-21:55 d4a2345-tam-P8c çıkış 0 · [kanit] d4a2345-tam-P8c: GEÇTİ · çıkış 0 · 1998/1998 geçti, 0 başarısız, 0 iptal, 0 atlanan
-21:55 PARÇA P8c bitti
-21:55 PARÇA P8d başladı · yük 1.29 2.38 3.26
-22:20 d4a2345-tam-P8d çıkış 0 · [kanit] d4a2345-tam-P8d: GEÇTİ · çıkış 0 · 1616/1616 geçti, 0 başarısız, 0 iptal, 0 atlanan
-22:20 PARÇA P8d bitti
-22:20 BITTI P8c P8d
-23:11 ZİNCİR SN-U SN-I başlatıldı (kibar kilit; dış sınır 7200) · yük 3.58 3.40 2.80
-23:11 PARÇA SN-U başladı · yük 3.58 3.40 2.80
-00:11 d4a2345-sinif-SN-U çıkış 0 · çıktı /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-d4a2345/cikti/sinif-takas-UTC.json
-00:11 PARÇA SN-U bitti
-00:11 PARÇA SN-I başladı · yük 1.09 1.19 1.37
-00:26 DÜZELTME: 00:11'deki 'SN-U çıkış 0' YANLIŞ — betikte $? aynı satırdaki $(date)'ten sonra okunuyordu (hep 0); SN-U günlüğü 'yuk-kilit: 3600 sn içinde paylaşılan kilit alınamadı' — KOŞMADI. Betikler düzeltildi (rc önce yakalanır). Kapsayıcı ~00:13 yenilendi; /dev/shm/sa-d4a2345 t252-d4a2345-sinama1'den yeniden kuruldu; SN-U SN-I baştan
-00:26 PARÇA SN-U başladı · yük 2.00 2.41 2.32
-00:29 d4a2345-sinif-SN-U çıkış 0 · çıktı /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-d4a2345/cikti/sinif-takas-UTC.json
-00:29 PARÇA SN-U bitti
-00:29 YÜK YÜKSEK (5.78 3.79 2.86) — ERTELENDİ: SN-I
-00:29 SN-U OKUNDU: ön izleme done (DURDURUR yok), kuru koşu kırmızı değişmezleri devirli-devirsiz-bekleyen + mutabakat-yeni-yil, takas stopped 'Devir Denetimi Tutmadı'; 336.90 +38.675.590,36 / 519 −38.675.590,36 — D4a TUR 5 raporu §9 ('yeni 2') ve §11-1 ile AYNI (TUR 6 göçüne kalan sınıf). SN-I yük 5,78 nedeniyle ertelendi; BB bitince yük ≤ 4 ise başlatılır
-00:52 PARÇA SN-I başladı · yük 1.13 1.20 1.72
-00:57 d4a2345-sinif-SN-I çıkış 0 · çıktı /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-d4a2345/cikti/sinif-takas-Europe-Istanbul.json
-00:57 PARÇA SN-I bitti
-00:57 BITTI SN-I
-00:58 SN-I OKUNDU: UTC ile AYNI (ön izleme done DURDURUR yok; kuru koşu kırmızı değişmezleri devirli-devirsiz-bekleyen + mutabakat-yeni-yil; 38.675.590,36 336.90 / 519; takas stopped 'Devir Denetimi Tutmadı') — D4a TUR 5 raporu §9 ile AYNI. Sırada M5-U M5-I, sonra hız
-01:04 PARÇA M5-U başladı · yük 3.90 4.45 3.51
-01:06 d4a5-mut-M5-U çıkış 0 · 18 öldü · 2 yaşadı · 0 eşleşmedi
-01:06 PARÇA M5-U bitti
-01:06 YÜK YÜKSEK (6.34 4.99 3.79) — ERTELENDİ: M5-I
-01:06 M5-U OKUNDU: 18 öldü, 2 yaşadı (M04, M08) — D4a TUR 5 raporu §İş 8 tablosu ile AYNI (ikisi de ajanca 'YAŞADI — EŞDEĞER', gerekçe raporda satır 194/197); M5-I yük yüksek → ertelendi
-01:13 PARÇA M5-I başladı · yük 0.79 2.10 2.91
-01:15 d4a5-mut-M5-I çıkış 0 · 18 öldü · 2 yaşadı · 0 eşleşmedi
-01:15 PARÇA M5-I bitti
-01:15 BITTI M5-I
-01:15 M5-I OKUNDU: 18 öldü, 2 yaşadı (M04, M08) — UTC ile ve TUR 5 raporu ile AYNI
+23:48:18 ZİNCİR HA HM: özel kilit bekleniyor (en çok 2400 sn) · yük 0.96 0.96 1.75
+01:15:32 ZİNCİR HA HM: özel kilit bekleniyor (en çok 2400 sn) · yük 1.65 1.99 2.77
+01:17:02 ZİNCİR HA HM başladı (özel kilit tek sefer) · yük 0.74 1.60 2.56
+01:17:03 kopya /dev/shm/d4a2345-once = b07465f08
+01:17:03 HA başladı · yük 0.74 1.60 2.56
+01:17:03 HA: özel kilit DIŞ SARICIDA tutuluyor · yük 0.74 1.60 2.56 2/129 24757 — 90 sn dinlenme
+01:18:33 HA 1 once · yük 0.30 1.21 2.33
+01:19:35 HA 2 sonra · yük 1.06 1.28 2.28
+01:20:37 HA 3 sonra · yük 1.24 1.29 2.22
+01:21:38 HA 4 once · yük 1.18 1.26 2.15
+01:22:39 HA bitti · yük 1.46 1.35 2.12
+01:22:39 HM başladı · yük 1.46 1.35 2.12
+01:22:39 HM: özel kilit DIŞ SARICIDA tutuluyor · yük 1.46 1.35 2.12 1/128 25500 — 90 sn dinlenme
+01:28:49 HM bitti · yük 1.34 1.18 1.76
+01:28:49 ZİNCİR HA HM bitti
+01:30:21 HAK: özel kilit bekleniyor · yük 0.93 1.09 1.66
+01:32:24 HAK 1 once (b07465f08) · yük 0.36 0.89 1.52
+01:32:47 HAK 2 sonra (f4cc65fa4) · yük 0.71 0.93 1.52
+01:33:12 HAK 3 sonra (f4cc65fa4) · yük 0.93 0.97 1.52
+01:33:33 HAK 4 once (b07465f08) · yük 0.95 0.97 1.51
+01:33:55 HAK bitti · yük 0.97 0.98 1.49
+01:34:18 HAK DEĞERLENDİRME (ana oturum): n=30 / taraf, ABBA, yük ≤ 1 — Kasa Giriş toplam ortanca önce 9,4 / sonra 8,4 ms (p90 14,6 / 14,4), kapı 3,90 / 3,60; nakit tahsilat önce 177,9 / sonra 156,3 ms (p90 194,4 / 188,3), kapı 8,55 / 7,80 — KÖTÜLEŞME YOK; HA'nın tek ölçümdeki +2–3 ms'i gürültü (HA-3 bütün yollarda yavaş). Olay döngüsü 5 ms çözünürlükte ikili (yakalarsa ~istek süresi, kaçırırsa 0) — toplam süre esas.
+01:34:22 ZİNCİR HK HB: özel kilit bekleniyor (en çok 2400 sn) · yük 1.24 1.03 1.49
+01:35:23 HMG (ana oturum): devirsiz 100 bin veride Mutabakat yanıtı önce ↔ sonra TEK fark: opening:519 satırının parts nesnesine iki YENİ alt kalem (devirCheques 0, vat 0 — server/lib/ledger-opening.mjs:46; devir evrak açılışı ve KDV açılışı, D4a TUR 2–5); ok / count / difference / ledger / subledger ve bütün öbür satırlar AYNI → BEKLENEN (devirsiz dosyada sayı değişmez). HM hızı: Mutabakat ortanca önce 6071,8 / 6007,3 — sonra 5744,8 / 5459,8 ms; Ana Defter önce 2466,3 / 2473,3 — sonra 2498,1 / 2637,5 ms (yanıt aynı a0ddc028; oran 1,04 — tek koşu oynaklığı bandında, HA-3 ile aynı saatte yavaşlık) → KÖTÜLEŞME YOK.
