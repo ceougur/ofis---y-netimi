@@ -1,0 +1,14 @@
+#!/bin/bash
+# DY3 İş 9: 100 bin veride YANIT EŞDEĞERLİĞİ (hız ölçümü DEĞİL): eski = /dev/shm/dy3-t9, yeni = /dev/shm/dy3-sin; esd.sh <TZ>
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/dy3
+TZV=$1; TZE=$(echo $TZV | tr '/' '-')
+OLCUM_PAROLA=$(openssl rand -hex 16) || exit 1
+export OLCUM_PAROLA HUKUK_LICENSE_URL=http://127.0.0.1:9
+for et in t9 sin; do
+  V=/dev/shm/dy3-veri-$et-$TZE
+  rm -rf "$V" && mkdir -p "$V/backups" && cp -a /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/ana-kabul/temiz-100k/data "$V/data" || exit 1
+  ( cd /dev/shm/dy3-$et && TZ=$TZV LANG=C.UTF-8 TMPDIR=/dev/shm/dy3-tmp KANIT_DIR=$S/kanit bash /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/yuk-kilit.sh \
+    timeout -k 5 1700 node /home/user/ofis---y-netimi/tools/kanit.mjs kos dy3-esd-$et-$TZE -- node --disable-warning=ExperimentalWarning $S/esd/olc10.mjs /dev/shm/dy3-$et "$V" $S/esd/esd-$et-$TZE.json > $S/esd/esd-$et-$TZE.log 2>&1 )
+  echo "$et $TZV çıkış $?"
+  rm -rf "$V"
+done

@@ -1,0 +1,26 @@
+# DY3 İş 9: eski (t9) ↔ yeni (sin) yanıt karşılaştırması; süre / yük / olay döngüsü alanları DIŞARIDA.
+import json, sys, re
+S = '/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/dy3/esd'
+tz = sys.argv[1]
+a = json.load(open(f'{S}/esd-t9-{tz}.json')); b = json.load(open(f'{S}/esd-sin-{tz}.json'))
+SKIP = re.compile(r'(Ms|ms|Load|load|loadEnd|dongu|Dongu)$')
+diffs = []
+def walk(x, y, p):
+    if isinstance(x, dict) and isinstance(y, dict):
+        for k in sorted(set(x) | set(y)):
+            if SKIP.search(k): continue
+            walk(x.get(k, '<YOK>'), y.get(k, '<YOK>'), f'{p}.{k}')
+    elif isinstance(x, list) and isinstance(y, list) and len(x) == len(y):
+        for i, (u, v) in enumerate(zip(x, y)): walk(u, v, f'{p}[{i}]')
+    elif x != y:
+        diffs.append((p, x, y))
+walk(a, b, tz)
+same = []
+for k, v in a.get('devirsiz', {}).items():
+    w = b.get('devirsiz', {}).get(k, {})
+    same.append(f"devirsiz {k}: {'AYNI' if v.get('ozet') == w.get('ozet') and v.get('status') == w.get('status') else 'FARK'} (satır {v.get('satir')} / {w.get('satir')}, durum {v.get('status')} / {w.get('status')})")
+print('\n'.join(same))
+print(f'FARKLI ALAN SAYISI: {len(diffs)}')
+for p, x, y in diffs:
+    sx = json.dumps(x, ensure_ascii=False); sy = json.dumps(y, ensure_ascii=False)
+    print(f'FARK {p}\n   eski: {sx[:700]}\n   yeni: {sy[:700]}')

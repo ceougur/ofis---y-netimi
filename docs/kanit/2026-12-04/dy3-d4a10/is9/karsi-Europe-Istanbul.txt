@@ -1,0 +1,74 @@
+devirsiz hesapMizani: AYNI (satır 34 / 34, durum 200 / 200)
+devirsiz yevmiyeAralik: AYNI (satır 0 / 0, durum 200 / 200)
+devirsiz cariMizani: AYNI (satır 1484 / 1484, durum 200 / 200)
+devirsiz cariEkstre: AYNI (satır 97 / 97, durum 200 / 200)
+devirsiz mutabakat: AYNI (satır None / None, durum 200 / 200)
+devirsiz cariListesi: AYNI (satır None / None, durum 200 / 200)
+devirsiz cariTahsilat: AYNI (satır 200 / 200, durum 200 / 200)
+devirsiz taksitTahsilat: AYNI (satır 200 / 200, durum 200 / 200)
+devirsiz vadeTakip: AYNI (satır 5000 / 5000, durum 200 / 200)
+devirsiz cariMizaniKasim: AYNI (satır 1484 / 1484, durum 200 / 200)
+FARKLI ALAN SAYISI: 21
+FARK Europe-Istanbul.kdvCumlesi[0].neOlduBas
+   eski: "Ekim 2022 KDV mahsubu yapılmamış (Hesaplanan KDV 26.961,74 TL, İndirilecek KDV 178.216,22 TL); Kasım 2022 KDV mahsubu yapılmamış (Hesaplanan KDV 1.191.320,26 TL, İndirilecek KDV 530.774,14 TL); Aralık 2022 KDV mahsubu yapılmamış (Hesaplanan KDV 148.432,18 TL, İndirilecek KDV 342.369,56 TL); ve 46 ay daha (tam liste Devir Raporu'nun ayrıntısında)."
+   yeni: "Ocak 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 714.107,07 TL, İndirilecek KDV 729.322,92 TL); Şubat 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 282.562,29 TL, İndirilecek KDV 435.252,96 TL); Mart 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 264.338,10 TL, İndirilecek KDV 633.001,23 TL); ve 7 ay daha (tam liste Devir Raporu'nun ayrıntısında)."
+FARK Europe-Istanbul.kdvCumlesi[0].neOlduSon
+   eski: "91.320,26 TL, İndirilecek KDV 530.774,14 TL); Aralık 2022 KDV mahsubu yapılmamış (Hesaplanan KDV 148.432,18 TL, İndirilecek KDV 342.369,56 TL); ve 46 ay daha (tam liste Devir Raporu'nun ayrıntısında)."
+   yeni: "V 282.562,29 TL, İndirilecek KDV 435.252,96 TL); Mart 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 264.338,10 TL, İndirilecek KDV 633.001,23 TL); ve 7 ay daha (tam liste Devir Raporu'nun ayrıntısında)."
+FARK Europe-Istanbul.kdvCumlesi[0].neOlduUzunluk
+   eski: 348
+   yeni: 344
+FARK Europe-Istanbul.kdvCumlesi[0].neYapmali[0]
+   eski: "Devirden önce Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile mahsubu yapılmamış 49 ayı, ilki Ekim 2022 ve sonuncusu Ekim 2026 olmak üzere en eskiden başlayarak sırayla mahsup edin, sonra devri yeniden başlatın."
+   yeni: "Devirden önce Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile mahsubu yapılmamış 10 ayı, ilki Ocak 2026 ve sonuncusu Ekim 2026 olmak üzere en eskiden başlayarak sırayla mahsup edin, sonra devri yeniden başlatın."
+FARK Europe-Istanbul.onIzleme1Durdurur[0].neOldu
+   eski: "Ekim 2022 KDV mahsubu yapılmamış (Hesaplanan KDV 26.961,74 TL, İndirilecek KDV 178.216,22 TL); Kasım 2022 KDV mahsubu yapılmamış (Hesaplanan KDV 1.191.320,26 TL, İndirilecek KDV 530.774,14 TL); Aralık 2022 KDV mahsubu yapılmamış (Hesaplanan KDV 148.432,18 TL, İndirilecek KDV 342.369,56 TL); ve 46 ay daha (tam liste Devir Raporu'nun ayrıntısında)."
+   yeni: "Ocak 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 714.107,07 TL, İndirilecek KDV 729.322,92 TL); Şubat 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 282.562,29 TL, İndirilecek KDV 435.252,96 TL); Mart 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 264.338,10 TL, İndirilecek KDV 633.001,23 TL); ve 7 ay daha (tam liste Devir Raporu'nun ayrıntısında)."
+FARK Europe-Istanbul.onIzleme1Durdurur[0].neYapmali[0]
+   eski: "Devirden önce Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile mahsubu yapılmamış 49 ayı, ilki Ekim 2022 ve sonuncusu Ekim 2026 olmak üzere en eskiden başlayarak sırayla mahsup edin, sonra devri yeniden başlatın."
+   yeni: "Devirden önce Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile mahsubu yapılmamış 10 ayı, ilki Ocak 2026 ve sonuncusu Ekim 2026 olmak üzere en eskiden başlayarak sırayla mahsup edin, sonra devri yeniden başlatın."
+FARK Europe-Istanbul.onIzleme1Uyarir
+   eski: [{"kod": "aralik-mahsubu", "baslik": "Önce Aralık Mahsubunu Yapın", "neOldu": "Aralık 2026 KDV Mahsup Fişi yapılmamış.", "neden": "Devirden sonra yalnız Devri Yenile ile yapılabilir; Aralık 2026 indirilecek ve hesaplanan KDV'si yeni yılın hiçbir mahsubuna girmez.", "neYapmali": ["Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Aralık mahsubunu yapın.", "Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın."], "nereye": "Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur"}, {"kod": "yeniden-baslatma", "baslik": "Program Yeniden Başlatılacak", "neOldu": "İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir.", "neden": "Devir sırasında öbür kullanıcıların bağlantısı kesilir.", "
+   yeni: [{"kod": "onceki-yil-kdv-mahsubu", "baslik": "Önceki Yıl KDV Mahsubu Yapılmamış", "neOldu": "2022, 2023, 2024 ve 2025 yıllarında KDV mahsubu yapılmamış 39 ay var — 2022: 3 ay (Hesaplanan KDV 1.366.714,18 TL, İndirilecek KDV 1.051.359,92 TL); 2023: 12 ay (Hesaplanan KDV 3.862.676,48 TL, İndirilecek KDV 6.707.753,52 TL); 2024: 12 ay (Hesaplanan KDV 3.967.359,97 TL, İndirilecek KDV 6.765.074,36 TL); 2025: 12 ay (Hesaplanan KDV 4.013.688,78 TL, İndirilecek KDV 6.962.364,99 TL). Aylar: Ekim 2022 (Hesaplanan KDV 26.961,74 TL, İndirilecek KDV 178.216,22 TL); Kasım 2022 (Hesaplanan KDV 1.191.320,26 TL, İndirilecek KDV 530.774,14 TL); Aralık 2022 (Hesaplanan KDV 148.432,18 TL, İndirilecek KDV 342.369
+FARK Europe-Istanbul.yeni.cariMizani.toplam.credit
+   eski: 752063741.92
+   yeni: 0
+FARK Europe-Istanbul.yeni.cariMizani.toplam.debit
+   eski: 637499115.99
+   yeni: 0
+FARK Europe-Istanbul.yeni.cariMizani.toplam.opening
+   eski: 0
+   yeni: -114564625.93
+FARK Europe-Istanbul.yeni.cariMizani.toplam.openingCreditor
+   eski: 0
+   yeni: 280104337.5
+FARK Europe-Istanbul.yeni.cariMizani.toplam.openingDebtor
+   eski: 0
+   yeni: 165539711.57
+FARK Europe-Istanbul.yeni.cariMizaniToplam.credit
+   eski: 752063741.92
+   yeni: 0
+FARK Europe-Istanbul.yeni.cariMizaniToplam.debit
+   eski: 637499115.99
+   yeni: 0
+FARK Europe-Istanbul.yeni.cariMizaniToplam.opening
+   eski: 0
+   yeni: -114564625.93
+FARK Europe-Istanbul.yeni.cariMizaniToplam.openingCreditor
+   eski: 0
+   yeni: 280104337.5
+FARK Europe-Istanbul.yeni.cariMizaniToplam.openingDebtor
+   eski: 0
+   yeni: 165539711.57
+FARK Europe-Istanbul.yeni.evrak.yazimlar[0].kapi
+   eski: "evrak bazında eski sapma"
+   yeni: "temiz"
+FARK Europe-Istanbul.yeni.evrak.yazimlar[1].kapi
+   eski: "evrak bazında eski sapma"
+   yeni: "temiz"
+FARK Europe-Istanbul.yeni.evrak.yazimlar[2].kapi
+   eski: "evrak bazında eski sapma"
+   yeni: "temiz"
+FARK Europe-Istanbul.yeni.evrak.yazimlar[3].kapi
+   eski: "evrak bazında eski sapma"
+   yeni: "temiz"
