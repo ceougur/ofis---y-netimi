@@ -1,0 +1,133 @@
+// 2.5.2 D4a TUR 10 — İş 5 (v2.5.1 ZİNCİRİ): uret.mjs.txt'nin v2.5.1'in GERÇEK koduyla ürettiği İKİ ŞİRKETLİ veri BU TURUN koduyla açılır (göç zinciri koşar), her şirkette
+// kuru koşu ve takaslı devir yapılır; devirli = devirsiz (aynı veriden açılmış, devir yapılmamış kopya — kâhin programın devirsiz sayıları, ders 5); bir şirketin devri öbürünün
+// dosyasını değiştirmez. KDV (İş 4): 001'de ön izleme Aralık 2026 ile DURUR (devredilen yıl), 2025'in mahsupsuz ayları UYARIR; Aralık bu turun koduyla mahsup edilince devir sürer
+// (devirsiz kopyada da aynı mahsup — iki dosya aynı olaylarla).
+// Kullanım (bu dosyayı .mjs adıyla kopyalayıp): ROOT=<bu turun kökü> VERI=<uret çıktısı OUT> IS=<boş çalışma klasörü> HUKUK_LICENSE_URL=http://127.0.0.1:9 node zincir.mjs
+// Çıktı: IS/zincir-sonuc.json (tablolar) + stdout özet; çıkış kodu 0 = bütün karşılaştırmalar aynı.
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { DatabaseSync } from "node:sqlite";
+
+const { ROOT, VERI, IS } = process.env;
+const imp = rel => import(pathToFileURL(path.join(ROOT, rel)).href);
+const { boot, must } = await imp("test/banka-210-ortak.mjs");
+const { K, NOW, applyDry, previewOf } = await imp("test/fixtures/devir-d4b1-ortak.mjs");
+const { restart, takas, dataDigest, at } = await imp("test/fixtures/devir-d4b2-ortak.mjs");
+const OLD = JSON.parse(readFileSync(path.join(VERI, "v251.json"), "utf8"));
+const ENV = { HUKUK_LICENSE_URL: "http://127.0.0.1:9" };
+const COS = Object.keys(OLD.sirketler);
+const out = { tohum: OLD.tohum, v251: OLD.sirketler, adimlar: [], farklar: [], sirketler: {} };
+const step = (ad, veri) => {
+  out.adimlar.push({ ad, ...veri });
+  console.log(`ADIM ${ad} ${JSON.stringify(veri).slice(0, 600)}`);
+};
+
+async function open(name) {
+  const root = path.join(IS, name);
+  mkdirSync(root, { recursive: true });
+  cpSync(path.join(VERI, "uretim-data"), path.join(root, "data"), { recursive: true });
+  const side = await boot({ dataDir: path.join(root, "data"), backupDir: path.join(root, "backups"), now: NOW, env: ENV });
+  return { root, side };
+}
+const fileOf = (copy, co) => path.join(copy.root, "data", OLD.sirketler[co].dosya);
+const userVersion = file => {
+  const db = new DatabaseSync(file, { readOnly: true });
+  try {
+    return db.prepare("PRAGMA user_version").get().user_version;
+  } finally {
+    db.close();
+  }
+};
+const integrity = async (api, co) => {
+  const r = await must("Mutabakat", api.get(at("/api/workspace/ledger/integrity", co)));
+  return { ok: Boolean(r.ok), kirmizi: (r.checks || []).filter(check => !check.ok).map(check => check.code) };
+};
+
+/** Ada göre (kimliksiz) okumalar. */
+async function snapshot(api, co) {
+  const get = (label, u) => must(label, api.get(at(u, co)));
+  const list = await get("Cari Listesi", "/api/workspace/accounts?status=all&limit=5000");
+  const cari = {};
+  for (const a of list.accounts) {
+    const detail = await get("cari kartı", `/api/workspace/accounts/${a.id}`);
+    const t = detail.totals || {};
+    cari[a.name] = { bakiye: a.balance, gecikmis: a.overdue, gecikmisAdet: a.overdueCount, kartBakiye: t.balance, kartGecikmis: t.overdueDebt };
+  }
+  const ocakCari = Object.fromEntries((await get("Cari ekranı Ocak", "/api/workspace/accounts?period=range&from=2027-01-01&to=2027-01-31&status=all&limit=5000")).accounts.map(a => [a.name, [a.balance, a.collected ?? null, a.debt ?? null]]));
+  const dues = await get("Vade Takip", "/api/workspace/dues");
+  const takvim = (dues.items || []).filter(item => ["invoice", "account", "plan"].includes(item.source)).map(item => `${item.person}|${item.dueDate ?? item.date}|${item.amount ?? item.remaining}|${item.state ?? ""}`).sort();
+  const vade = await get("Vade Takip (kart)", "/api/workspace/overview/vade-takip?preset=open&sources=plan");
+  const report = async (id, q = "from=2027-01-01&to=2027-01-31") => {
+    const r = await get(id, `/api/workspace/report-center/${id}?${q}`);
+    return { satir: (r.rows || []).length, ozet: r.summary, rows: r.rows };
+  };
+  const hm = await get("Hesap Planı Mizanı", "/api/workspace/ledger?from=2027-01-01&to=2027-12-31");
+  const hesap = Object.fromEntries(hm.trial.accounts.map(row => [row.code, [row.debit, row.credit, row.balance]]));
+  const cm = await get("Cari Mizanı", "/api/workspace/overview/mizan?from=2027-01-01&to=2027-12-31&idle=1");
+  const cariMizani = Object.fromEntries(cm.rows.map(row => [row.name, [row.opening, row.debit, row.credit, row.closing]]));
+  const stok = (await get("stok", "/api/workspace/stock")).items?.map(item => [item.name, item.qty, item.value ?? item.stockValue ?? null]).sort((a, b) => String(a[0]).localeCompare(String(b[0])));
+  return {
+    cari, ocakCari, takvim, vade: (vade.rows || vade.items || []).length,
+    tahsilat: await report("cari-tahsilat"), taksit: await report("taksit-tahsilatlari"), kasa: await report("kasa-hareketleri"), kdv: await report("kdv-ozeti"),
+    hesap, cariMizani, stok,
+  };
+}
+function diff(prefix, a, b) {
+  if (JSON.stringify(a) === JSON.stringify(b)) return;
+  if (a && b && typeof a === "object" && typeof b === "object") {
+    for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) diff(`${prefix}.${key}`, a[key], b[key]);
+    return;
+  }
+  out.farklar.push({ yer: prefix, devirli: a, devirsiz: b });
+}
+
+const devirsiz = await open("devirsiz");
+const kaynak = await open("devirli");
+for (const co of COS) {
+  step(`göç ${co}`, { v251Surum: OLD.sirketler[co].surum, devirsiz: userVersion(fileOf(devirsiz, co)), devirli: userVersion(fileOf(kaynak, co)) });
+  step(`Mutabakat açılış ${co}`, { devirsiz: await integrity(devirsiz.side.api, co), devirli: await integrity(kaynak.side.api, co) });
+}
+// 001: KDV ön denetimi (İş 4) — Aralık 2026 durdurur, 2025 uyarır.
+const first = COS[0];
+const p1 = await previewOf(kaynak.side.api, { company: first });
+const kdvStop = (p1.result?.onDenetim?.durdurur || []).filter(row => row.kod === "kdv-mahsup-yapilmamis");
+const kdvWarn = (p1.result?.onDenetim?.uyarir || []).filter(row => row.kod === "onceki-yil-kdv-mahsubu");
+step(`ön izleme ${first} (mahsupsuz Aralık 2026)`, {
+  state: p1.state,
+  durdurur: (p1.result?.onDenetim?.durdurur || []).map(row => row.kod),
+  kdvDurAylar: kdvStop.flatMap(row => row.ayrinti.map(item => item.ay)), kdvDurNeOldu: kdvStop.map(row => row.neOldu),
+  kdvUyarAylar: kdvWarn.flatMap(row => row.ayrinti.map(item => item.ay)), kdvUyarNeOldu: kdvWarn.map(row => row.neOldu), kdvUyarNeden: kdvWarn.map(row => row.neden), kdvUyarNeYapmali: kdvWarn.map(row => row.neYapmali),
+});
+for (const copy of [devirsiz, kaynak]) await must("Aralık 2026 mahsubu", copy.side.api.post(at("/api/workspace/tax/vat-offset", first), { month: "2026-12" }));
+// Şirket sırası: önce 001, sonra 002 — 001'in devri 002'nin dosyasını değiştirmez.
+for (const co of COS) {
+  const others = COS.filter(x => x !== co).map(x => [x, dataDigest(fileOf(kaynak, x))]);
+  const dry = await applyDry(kaynak.side.api, { company: co, option: "borc-alacak" });
+  step(`kuru koşu ${co}`, { state: dry.job.state, uyarir: (dry.preview.result?.onDenetim?.uyarir || []).map(row => row.kod), hata: dry.job.error || dry.job.ileti || null });
+  const done = await takas(kaynak.side.api, { company: co });
+  step(`takaslı devir ${co}`, { state: done.job.state, hata: done.job.state === "done" ? null : JSON.stringify(done.job).slice(0, 1500) });
+  for (const [x, digest] of others) step(`${co} devri ${x}'i değiştirmedi`, { ayni: dataDigest(fileOf(kaynak, x)) === digest });
+}
+const devirli = await restart(kaynak.side);
+for (const co of COS) {
+  const a = await snapshot(devirli.api, co);
+  const b = await snapshot(devirsiz.side.api, co);
+  const before = out.farklar.length;
+  diff(co, a, b);
+  out.sirketler[co] = {
+    mutabakatDevirli: await integrity(devirli.api, co), mutabakatDevirsiz: await integrity(devirsiz.side.api, co),
+    fark: out.farklar.length - before, cariSayisi: Object.keys(a.cari).length, vadeTakvim: a.takvim.length,
+    gecYuklenen: { cari: a.cari["Geç Yüklenen Öğrenci"] || null, taksitOcak: a.taksit.ozet ?? null },
+    kdv: Object.fromEntries(["190", "191", "360", "391"].map(code => [code, a.hesap[code] || null])),
+  };
+  step(`devirli = devirsiz ${co}`, out.sirketler[co]);
+}
+await devirli.server.app.close().catch(() => {});
+await devirsiz.side.server.app.close().catch(() => {});
+writeFileSync(path.join(IS, "zincir-sonuc.json"), `${JSON.stringify(out, null, 2)}\n`);
+const bad = out.farklar.length > 0 || out.adimlar.some(row => row.state && row.state !== "done" && !/ön izleme/.test(row.ad)) || out.adimlar.some(row => row.ayni === false)
+  || Object.values(out.sirketler).some(row => !row.mutabakatDevirli.ok || !row.mutabakatDevirsiz.ok);
+console.log(`SONUC ${bad ? "FARK VAR" : "AYNI"} farklar=${out.farklar.length}`);
+for (const row of out.farklar.slice(0, 40)) console.log(`FARK ${JSON.stringify(row).slice(0, 400)}`);
+process.exit(bad ? 1 : 0);

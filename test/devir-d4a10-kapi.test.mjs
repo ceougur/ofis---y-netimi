@@ -10,7 +10,7 @@ import { devirliKur } from "./fixtures/devir-d4a-yeni-yil.mjs";
 async function kur(side) {
   const { api, server } = side;
   await api.post("/api/workspace/bank/setup/dismiss", {});
-  server.clock.set("2026-12-01T10:00:00+03:00");
+  server.clock.set("2026-12-06T10:00:00+03:00");
   const ids = {};
   ids.m = (await must("müşteri", api.post("/api/workspace/accounts", { name: "Evrak Müşterisi", type: "customer" }))).id;
   ids.t = (await must("tedarikçi", api.post("/api/workspace/accounts", { name: "Ciro Tedarikçisi", type: "supplier" }))).id;
@@ -21,16 +21,20 @@ async function kur(side) {
   return ids;
 }
 
-/** Dört evrak yazımı; her birinden sonra kapının yolu (integrity.stats().gate) ve sayaç. */
+/**
+ * Dört evrak yazımı; her birinin kapı kararı SAYAÇTAN (integrity.stats().tally — süzgeç temizse "temiz", değilse tam yolun nedeni: "evrak bazında eski sapma" …). Testlerde kapı
+ * doğrulama kipinde (gateVerify) temiz kararı da tam denetimle sınar — gate.path orada her zaman "full (doğrulama)" olur; süzgecin kararı sayaçtadır.
+ */
 async function yazimlar(side, ids) {
   const { api } = side;
-  const gate = () => side.server.app.integrity?.stats?.().gate || {};
+  const tally = () => ({ ...(side.server.app.integrity?.stats?.().tally || {}) });
   const out = {};
   const yaz = async (label, promise) => {
+    const before = tally();
     const r = await promise;
     assert.equal(r.status, 200, `${label}: ${r.status} ${JSON.stringify(r.data?.error || r.data).slice(0, 300)}`);
-    const g = gate();
-    out[label] = g.path === "full" ? `full (${g.reason})` : g.path;
+    const after = tally();
+    out[label] = Object.keys(after).filter(key => (after[key] || 0) > (before[key] || 0)).sort().join(", ");
   };
   const current = (await must("evrak", api.get(`/api/workspace/cheques/${ids.vade}`)));
   await yaz("evrak vade", api.put(`/api/workspace/cheques/${ids.vade}`, { ...(current.cheque || current), dueDate: "2027-03-05" }));
@@ -46,9 +50,9 @@ describe("D4a TUR 10 — İş 2: devir evrakına dokunan yazım kapıda süzgeç
   let devirli;
   let sonuc;
   before(async () => {
-    devirsiz = await boot({ now: { time: "2026-12-01T10:00:00+03:00", fixed: true } });
+    devirsiz = await boot({ now: { time: "2026-12-06T10:00:00+03:00", fixed: true } });
     const ids = await kur(devirsiz);
-    const kaynak = await boot({ now: { time: "2026-12-01T10:00:00+03:00", fixed: true } });
+    const kaynak = await boot({ now: { time: "2026-12-06T10:00:00+03:00", fixed: true } });
     const idsK = await kur(kaynak);
     devirli = await devirliKur(kaynak, { K, now: { time: NOW.time, fixed: true } });
     await kaynak.server.close().catch(() => {});
@@ -58,13 +62,13 @@ describe("D4a TUR 10 — İş 2: devir evrakına dokunan yazım kapıda süzgeç
     await devirli?.server.close().catch(() => {});
     await devirsiz?.server.close().catch(() => {});
   });
-  it("devirli dosyada dört evrak yazımı süzgeçli ('scoped'); 'evrak bazında eski sapma' sayacı yok", t => {
+  it("devirli dosyada dört evrak yazımı süzgeçli (sayaç 'temiz'); 'evrak bazında eski sapma' sayacı yok", t => {
     t.diagnostic(`KAPI ${JSON.stringify(sonuc)}`);
-    for (const label of ["evrak vade", "evrak tahsil", "evrak ciro", "evrak karşılıksız"]) assert.equal(sonuc.devirli[label], "scoped", `${label}: ${sonuc.devirli[label]}`);
+    for (const label of ["evrak vade", "evrak tahsil", "evrak ciro", "evrak karşılıksız"]) assert.equal(sonuc.devirli[label], "temiz", `${label}: ${sonuc.devirli[label]}`);
     assert.equal(sonuc.devirli.sayac["evrak bazında eski sapma"], undefined);
   });
   it("devirsiz dosyada aynı yazımlar AYNEN süzgeçli", () => {
-    for (const label of ["evrak vade", "evrak tahsil", "evrak ciro", "evrak karşılıksız"]) assert.equal(sonuc.devirsiz[label], "scoped", `${label}: ${sonuc.devirsiz[label]}`);
+    for (const label of ["evrak vade", "evrak tahsil", "evrak ciro", "evrak karşılıksız"]) assert.equal(sonuc.devirsiz[label], "temiz", `${label}: ${sonuc.devirsiz[label]}`);
     assert.equal(sonuc.devirsiz.sayac["evrak bazında eski sapma"], undefined);
   });
   it("Mutabakat yeşil (iki dosya)", async () => {

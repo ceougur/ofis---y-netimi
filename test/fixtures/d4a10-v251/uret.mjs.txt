@@ -1,0 +1,189 @@
+// 2.5.2 D4a TUR 10 — İş 5 (v2.5.1 ZİNCİRİ; BM-K4A-2 — kullanıcı 03.12.2026: "BİZ ŞUAN 2.5.1 SÜRÜMÜNÜ KULLANIYORUZ"): v2.5.1'in GERÇEK koduyla (git worktree add --detach … v2.5.1;
+// ders 17, 23, 54 — GIT_DIR / GIT_WORK_TREE verilmez) İKİ ŞİRKETLİ, 25 aylık (Ocak 2025 – Ocak 2027), binlerce satırlık veri üretir — programın KENDİ API'siyle (elle kayıt yok).
+// Her şirkette: cariler (aylık Borç Yaz + nakit / havale / POS tahsilatı; tedarikçi alacak / ödeme / avans), aylık KDV'li satış ve alış faturaları, KDV mahsupları, cariden taksit kartı
+// (+ tahsilatı), Excel'den yüklenmiş taksit kartları (K ÖNCESİ yüklenen ve K SONRASI — 03.01.2027 — yüklenen, Kayıt Tarihi ≤ K: 7a), Aralık POS tahsilatı (valörü Ocak'ta),
+// şüpheli alacak (+ karşılık), stok (giriş / çıkış, Aralık çıkışı, K sonrası giriş), tablodaki kayıttan kayıt tahsilatı (Aralık + Ocak), çek / senet, K günü ve K sonrası satırlar.
+// KDV DURUMU (İş 4 — S-D4A8-2 = B): 001'de 2025'in Temmuz–Aralık ayları MAHSUPSUZ (önceki yıl → uyarı), 2026'nın Ocak–Kasım ayları mahsuplu, ARALIK 2026 MAHSUPSUZ (devredilen yıl →
+// ön izleme DURDURUR; zincir betiği bu turun koduyla mahsup edip devri sürdürür). 002'de bütün aylar mahsuplu.
+// Kullanım (bu dosyayı .mjs adıyla kopyalayıp): ROOT=<v2.5.1 kökü> OUT=<boş klasör> TOHUM=<sayı> HUKUK_LICENSE_URL=http://127.0.0.1:9 node uret.mjs
+// Çıktı: OUT/uretim-data (iki şirketin veri klasörü) + OUT/v251.json (kimlikler, satır sayıları, Mutabakat).
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { DatabaseSync } from "node:sqlite";
+
+const { ROOT, OUT } = process.env;
+const SEED = Number(process.env.TOHUM || 2510);
+const MUSTERI = Number(process.env.MUSTERI || 30);
+const helpers = await import(pathToFileURL(path.join(ROOT, "test/helpers.mjs")).href);
+const dataDir = path.join(OUT, "uretim-data");
+mkdirSync(dataDir, { recursive: true });
+const srv = await helpers.startTestServer({ dataDir, now: { time: "2025-01-02T10:00:00+03:00", fixed: true }, env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9" } });
+const clock = srv.clock;
+const c = await helpers.loginAdmin(srv);
+let calls = 0;
+const must = async (label, p) => {
+  const r = await p;
+  calls += 1;
+  if (r.status !== 200) throw new Error(`${label}: ${r.status} ${JSON.stringify(r.data).slice(0, 400)}`);
+  return r.data.data ?? r.data;
+};
+let rnd = SEED >>> 0;
+const rand = n => {
+  rnd = (Math.imul(rnd, 1664525) + 1013904223) >>> 0;
+  return rnd % n;
+};
+let current = "2025-01-02";
+const at = day => {
+  if (day <= current) return;
+  current = day;
+  clock.set(`${day}T10:00:00+03:00`);
+};
+const pad = n => String(n).padStart(2, "0");
+const MONTHS = [];
+for (let y = 2025; y <= 2026; y += 1) for (let m = 1; m <= 12; m += 1) MONTHS.push(`${y}-${pad(m)}`);
+const nextMonth = ym => (ym.endsWith("-12") ? `${Number(ym.slice(0, 4)) + 1}-01` : `${ym.slice(0, 4)}-${pad(Number(ym.slice(5)) + 1)}`);
+
+await c.post("/api/workspace/bank/setup/dismiss", {});
+const second = (await must("002", c.post("/api/companies", { name: "Zincir İkinci Şirket", select: false }))).company;
+const COMPANIES = [
+  { id: "sirket-001", q: "", offsetSkip: m => (m >= "2025-07" && m <= "2025-12") || m === "2026-12" },
+  { id: second.id, q: `hofCompany=${second.id}`, offsetSkip: () => false },
+];
+const url = (co, u) => (co.q ? `${u}${u.includes("?") ? "&" : "?"}${co.q}` : u);
+const post = (co, label, u, body) => must(`${co.id} ${label}`, c.post(url(co, u), body));
+const ACC = "/api/workspace/accounts";
+
+// Kuruluş (her iki şirket).
+for (const co of COMPANIES) {
+  if (co.q) await c.post(url(co, "/api/workspace/bank/setup/dismiss"), {});
+  await post(co, "kasa açılışı", "/api/workspace/cash/opening", { amount: "500000", date: "2025-01-01" });
+  co.bank = (await post(co, "banka", "/api/workspace/bank/accounts", { bankName: "Ziraat Bankası", name: "Ana Hesap", kind: "demand", currency: "TRY", usePos: true, opening: { date: "2025-01-01", amount: "100.000", confirmed: true } })).id;
+  co.pos = (await post(co, "POS", "/api/workspace/bank/pos", { name: "Mağaza POS", bankAccountId: co.bank, kind: "physical", providerKind: "bank", tax: "bsmv_incl", valorRule: "business", valorDays: 2, installmentPayout: "monthly", provisionDays: 0, refundCommission: "none", validFrom: "2025-01-01", rates: [{ installments: 1, rate: "0" }] })).id;
+  co.customers = [];
+  for (let i = 1; i <= MUSTERI; i += 1) co.customers.push((await post(co, `müşteri ${i}`, ACC, { name: `Zincir Müşterisi ${pad(i)}`, type: "customer", registeredOn: "2025-01-02" })).id);
+  co.suppliers = [];
+  for (let i = 1; i <= 5; i += 1) co.suppliers.push((await post(co, `tedarikçi ${i}`, ACC, { name: `Zincir Tedarikçisi ${pad(i)}`, type: "supplier", registeredOn: "2025-01-02" })).id);
+  co.doubtfulParty = (await post(co, "şüpheli müşteri", ACC, { name: "Şüpheli Müşteri", type: "customer", registeredOn: "2025-01-02" })).id;
+  co.items = [];
+  for (let i = 1; i <= 4; i += 1) co.items.push((await post(co, `ürün ${i}`, "/api/workspace/stock", { name: `Zincir Ürünü ${pad(i)}`, unit: "Adet", minQty: "", unitPrice: "", openingQty: "", openingCash: false, openingDate: "" })).id);
+}
+
+// Olaylar gün sırasıyla (saat yalnız ileri alınır).
+const events = [];
+const ev = (day, fn) => events.push({ day, n: events.length, fn });
+for (const co of COMPANIES) {
+  for (const ym of MONTHS) {
+    co.customers.forEach((id, i) => {
+      const amount = 1000 + rand(9000);
+      ev(`${ym}-10`, () => post(co, "borç", `${ACC}/${id}/entries`, { similarOk: true, kind: "debt", amount: String(amount), date: `${ym}-10`, dueDate: `${ym}-25`, note: `${ym} satışı` }));
+      const paid = Math.round(amount * (0.5 + rand(50) / 100));
+      const method = ["cash", "bank", "card"][(i + rand(3)) % 3];
+      const body = { similarOk: true, kind: "in", amount: String(paid), date: `${ym}-20`, method, note: `${ym} tahsilatı` };
+      if (method === "cash") body.cashForce = true;
+      if (method === "bank") body.bankAccountId = co.bank;
+      if (method === "card") Object.assign(body, { posId: co.pos, posInstallments: 1 });
+      ev(`${ym}-20`, () => post(co, "tahsilat", `${ACC}/${id}/entries`, body));
+    });
+    co.suppliers.forEach((id, i) => {
+      const amount = 2000 + rand(8000);
+      ev(`${ym}-05`, () => post(co, "alacak", `${ACC}/${id}/entries`, { similarOk: true, kind: "credit", amount: String(amount), date: `${ym}-05`, dueDate: `${ym}-28`, note: `${ym} alışı` }));
+      ev(`${ym}-27`, () => post(co, "ödeme", `${ACC}/${id}/entries`, { similarOk: true, kind: "out", amount: String(Math.round(amount * 0.8)), date: `${ym}-27`, method: i % 2 ? "cash" : "bank", ...(i % 2 ? { cashForce: true } : { bankAccountId: co.bank }), note: `${ym} ödemesi` }));
+    });
+    // Aylık KDV'li faturalar (satış + alış) ve stok hareketi.
+    const saleN = `S-${ym}`;
+    ev(`${ym}-12`, () => post(co, `satış ${saleN}`, "/api/workspace/invoices", { kind: "sale", accountId: co.customers[0], number: saleN, issueDate: `${ym}-12`, lines: [{ name: "Hizmet", qty: 1, unitPrice: 10000 + rand(5000), discountRate: 0, vatRate: 20 }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true }));
+    ev(`${ym}-14`, () => post(co, `alış A-${ym}`, "/api/workspace/invoices", { kind: "purchase", accountId: co.suppliers[0], number: `A-${ym}`, issueDate: `${ym}-14`, lines: [{ name: "Mal", qty: 2, unitPrice: 1500 + rand(1000), discountRate: 0, vatRate: 20 }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true }));
+    const item = co.items[MONTHS.indexOf(ym) % co.items.length];
+    ev(`${ym}-03`, () => post(co, "stok giriş", `/api/workspace/stock/${item}/moves`, { pay: "none", note: "giriş", kind: "in", qty: String(20 + rand(30)), unitPrice: String(50 + rand(50)), date: `${ym}-03` }));
+    ev(`${ym}-22`, () => post(co, "stok çıkış", `/api/workspace/stock/${item}/moves`, { pay: "none", note: "çıkış", kind: "out", qty: String(5 + rand(10)), date: `${ym}-22` }));
+    // KDV mahsubu (ayın bitişinden sonra, sonraki ayın 6'sında).
+    if (!co.offsetSkip(ym)) ev(`${nextMonth(ym)}-06`, () => post(co, `KDV mahsubu ${ym}`, "/api/workspace/tax/vat-offset", { month: ym }));
+  }
+  // Cariden taksit kartı + tahsilatı.
+  ev("2026-09-01", async () => {
+    co.plan = (await post(co, "taksit kartı", "/api/workspace/plans", { accountId: co.customers[1], name: "Zincir Müşterisi 02", total: "3.600", mode: "auto", count: 6, firstDue: "2026-09-15", registeredOn: "2026-09-01" })).id;
+  });
+  ev("2026-10-16", () => post(co, "kart tahsilatı 1", `/api/workspace/plans/${co.plan}/entries`, { kind: "in", amount: "600", date: "2026-10-16", method: "cash" }));
+  ev("2026-11-16", () => post(co, "kart tahsilatı 2", `/api/workspace/plans/${co.plan}/entries`, { kind: "in", amount: "600", date: "2026-11-16", method: "bank", bankAccountId: co.bank }));
+  // Excel kartı — K ÖNCESİ yükleme (Excel'de ödenmiş açılışıyla).
+  ev("2026-10-05", async () => {
+    const r = await post(co, "taksit Excel'i (K öncesi)", "/api/workspace/plans/import", {
+      matrix: [["Ad Soyad", "Toplam", "Taksit Sayısı", "İlk Vade", "Ödenen", "Kayıt Tarihi"], ["Excel Öğrencisi", "2400", "4", "15.10.2026", "600", "01.10.2026"]],
+      headerAt: 0, roles: { 0: "name", 1: "total", 2: "count", 3: "firstDue", 4: "paid", 5: "registered" }, fileName: "kartlar.xlsx", linkRecords: false,
+    });
+    co.excelOnce = r.importId || r.report?.importId || "";
+  });
+  // Excel kartı — K SONRASI yükleme, Kayıt Tarihi ≤ K (7a): ödenmiş kısım (4.000) Excel açılışı.
+  ev("2027-01-03", async () => {
+    const r = await post(co, "taksit Excel'i (K sonrası)", "/api/workspace/plans/import", {
+      matrix: [["Ad Soyad", "Toplam", "Taksit Sayısı", "İlk Vade", "Ödenen", "Kayıt Tarihi"], ["Geç Yüklenen Öğrenci", "12000", "6", "15.11.2026", "4000", "01.11.2026"]],
+      headerAt: 0, roles: { 0: "name", 1: "total", 2: "count", 3: "firstDue", 4: "paid", 5: "registered" }, fileName: "gec-kartlar.xlsx", linkRecords: false,
+    });
+    co.excelSonra = r.importId || r.report?.importId || "";
+  });
+  // Aralık POS tahsilatı (valörü Ocak'ta).
+  ev("2026-12-30", () => post(co, "Aralık POS", `${ACC}/${co.customers[2]}/entries`, { similarOk: true, kind: "in", amount: "2500", date: "2026-12-30", method: "card", posId: co.pos, posInstallments: 1, note: "Aralık POS" }));
+  // Şüpheli alacak (+ karşılık + tahsilat; TUR 6 fikstürüyle aynı sıra: kayıtlar Aralık'ta geriye dönük tarihle).
+  ev("2026-09-01", () => post(co, "şüpheli borç", `${ACC}/${co.doubtfulParty}/entries`, { similarOk: true, kind: "debt", amount: "2000", date: "2026-09-01", note: "Satış" }));
+  ev("2026-12-20", async () => {
+    const rec = await post(co, "Şüpheliye Al", `${ACC}/${co.doubtfulParty}/doubtful`, { date: "2026-09-15", amount: "1500", reason: "lawsuit", note: "Dava" });
+    co.sRec = rec.id || rec.record?.id;
+    await post(co, "karşılık", `${ACC}/${co.doubtfulParty}/doubtful/${co.sRec}/provision`, { date: "2026-10-01", amount: "500" });
+    await post(co, "şüpheli tahsilat", `${ACC}/${co.doubtfulParty}/entries`, { similarOk: true, kind: "in", amount: "200", date: "2026-11-01", method: "cash", note: "Tahsilat", cashForce: true });
+  });
+  // Çek / senet.
+  ev("2026-11-20", async () => {
+    const cheque = body => post(co, `evrak ${body.serialNo}`, "/api/workspace/cheques", { instrument: "cheque", bank: "Test Bankası", issueDate: "2026-11-20", dueDate: "2027-02-15", ...body });
+    co.portfoy = (await cheque({ direction: "in", serialNo: "P-1", accountId: co.customers[4], amount: "1000" })).id;
+    co.ciro = (await cheque({ direction: "in", serialNo: "C-1", accountId: co.customers[4], amount: "800" })).id;
+    co.verilen = (await cheque({ direction: "out", serialNo: "V-1", accountId: co.suppliers[1], amount: "900" })).id;
+    co.senet = (await post(co, "senet", "/api/workspace/cheques", { instrument: "note", direction: "in", serialNo: "SN-1", accountId: co.customers[5], amount: "650", issueDate: "2026-11-20", dueDate: "2027-03-01" })).id;
+  });
+  ev("2026-11-25", () => post(co, "ciro", `/api/workspace/cheques/${co.ciro}/actions`, { action: "endorse", date: "2026-11-25", accountId: co.suppliers[1] }));
+  // Tablodaki kayıttan kayıt tahsilatı (Aralık + Ocak).
+  ev("2026-09-02", async () => {
+    const staged = await post(co, "tablo yükle", "/api/workspace/dataset/stage", { kind: "excel", fileName: "kayitlar.xlsx", sheets: [{ name: "Kayıtlar", matrix: [["Ad Soyad", "Telefon", "Ücret"], ["Kayıt Kişisi", "0532 000 11 22", "5.000"]] }] });
+    await post(co, "tablo onayla", "/api/workspace/dataset/commit", { stageId: staged.stageId, mode: "replace" });
+    const rows = (await c.get(url(co, `/api/trpc/sheets.getRows?input=${encodeURIComponent(JSON.stringify({ json: {} }))}`))).data.result.data.json.rows;
+    co.caseKey = rows.find(row => row["Ad Soyad"] === "Kayıt Kişisi").__hofKey;
+  });
+  ev("2026-12-15", () => post(co, "kayıt tahsilatı Aralık", `/api/workspace/cases/${encodeURIComponent(co.caseKey)}/payments`, { amount: "1000", date: "2026-12-15", method: "cash", note: "Aralık tahsilatı", caseTitle: "Kayıt Kişisi" }));
+  ev("2027-01-03", () => post(co, "kayıt tahsilatı Ocak", `/api/workspace/cases/${encodeURIComponent(co.caseKey)}/payments`, { amount: "200", date: "2027-01-03", method: "cash", note: "Ocak tahsilatı", caseTitle: "Kayıt Kişisi" }));
+  // K günü ve K sonrası.
+  ev("2026-12-31", () => post(co, "K günü borç", `${ACC}/${co.customers[6]}/entries`, { similarOk: true, kind: "debt", amount: "111", date: "2026-12-31", note: "K günü" }));
+  ev("2026-12-31", () => post(co, "K günü gider", "/api/workspace/cash", { kind: "out", amount: "25", date: "2026-12-31", description: "K günü gideri" }));
+  ev("2027-01-02", () => post(co, "Ocak borç", `${ACC}/${co.customers[7]}/entries`, { similarOk: true, kind: "debt", amount: "333", date: "2027-01-02", note: "Ocak satışı" }));
+  ev("2027-01-03", () => post(co, "Ocak tahsilat", `${ACC}/${co.customers[7]}/entries`, { similarOk: true, kind: "in", amount: "44", date: "2027-01-03", method: "cash", note: "Ocak tahsilatı", cashForce: true }));
+  ev("2027-01-03", () => post(co, "Ocak stok", `/api/workspace/stock/${co.items[0]}/moves`, { pay: "none", note: "Ocak", kind: "in", qty: "5", unitPrice: "4", date: "2027-01-03" }));
+  ev("2027-01-04", () => post(co, "Ocak gider", "/api/workspace/cash", { kind: "out", amount: "75", date: "2027-01-04", description: "Ocak gideri" }));
+}
+events.sort((a, b) => (a.day < b.day ? -1 : a.day > b.day ? 1 : a.n - b.n));
+const started = Date.now();
+for (const event of events) {
+  at(event.day);
+  await event.fn();
+}
+at("2027-01-05");
+const integrity = {};
+for (const co of COMPANIES) integrity[co.id] = await must(`${co.id} Mutabakat`, c.get(url(co, "/api/workspace/ledger/integrity")));
+await srv.close();
+const files = { "sirket-001": path.join(dataDir, "destekofis.sqlite"), [second.id]: path.join(dataDir, "sirketler", "002", "destekofis.sqlite") };
+const count = (db, table) => { try { return db.prepare(`SELECT COUNT(*) AS n FROM ${table}`).get().n; } catch { return null; } };
+const facts = { kod: "v2.5.1", tohum: SEED, musteri: MUSTERI, istek: calls, sureSn: Math.round((Date.now() - started) / 1000), sirketler: {} };
+for (const co of COMPANIES) {
+  const db = new DatabaseSync(files[co.id]);
+  db.exec("PRAGMA wal_checkpoint(TRUNCATE)");
+  facts.sirketler[co.id] = {
+    dosya: path.relative(dataDir, files[co.id]),
+    surum: db.prepare("PRAGMA user_version").get().user_version,
+    kimlikler: { bank: co.bank, pos: co.pos, plan: co.plan, excelOnce: co.excelOnce, excelSonra: co.excelSonra, sRec: co.sRec, caseKey: co.caseKey },
+    sayilar: Object.fromEntries(["accounts", "account_entries", "plans", "plan_entries", "invoices", "cheques", "stock_moves", "payments", "cash_entries", "doubtful_receivables", "vat_offsets", "bank_lines"].map(table => [table, count(db, table)])),
+    mutabakat: Boolean(integrity[co.id].ok),
+    kirmizi: (integrity[co.id].checks || []).filter(check => !check.ok).map(check => check.code),
+  };
+  db.close();
+}
+writeFileSync(path.join(OUT, "v251.json"), `${JSON.stringify(facts, null, 2)}\n`);
+console.log(JSON.stringify(facts));
+process.exit(0);

@@ -82,7 +82,7 @@ describe("D4a TUR 10 — İş 1: Vade Takip — Kayıt Tarihi ile yükleme gün�
     await yukle(side.api, "Araya Borçlu", "kart.xlsx");
     const id = idOf(side, "Araya Borçlu");
     // Kayıt Tarihi (15.06) ile yükleme günü (03.12) arasında 01.07.2026 vadesiz Borç Yaz 1.000 — en eski borç.
-    await must("Borç Yaz", side.api.post(`/api/workspace/accounts/${id}/entries`, { kind: "debit", amount: 1000, date: "2026-07-01", note: "araya borç" }));
+    await must("Borç Yaz", side.api.post(`/api/workspace/accounts/${id}/entries`, { kind: "debt", amount: 1000, date: "2026-07-01", note: "araya borç" }));
     tablo = await yediOkuma(side.api, id, "Araya Borçlu");
   });
   after(async () => side?.server.close());
