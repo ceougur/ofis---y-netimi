@@ -1,7 +1,30 @@
 # Ç6-ÖN — rapor taslağı (2.5.2, iş listesi A madde 18; taban `t252-c6on-taban` = 04cd95816; yedek dalı `claude/ajan-252-c6on`)
 
-SÜREN KOŞU: hız turları (§5; ABBA, scratchpad/c6on/hiz — her tur ayrı, kanıt docs/kanit/2026-12-03/c6on-hiz/ her turdan sonra commit). Kesilirse yalnız kesilen tur / durum yeniden (ders 55).
+SÜREN KOŞU (04.12 devam ajanı): YOK — hız durumları yeniden kurulacak (§5; BULGU-1 durumu için tur 5 + tur 6). İlk ajanın hız turları (03.12 21:55 – 04.12 00:11 UTC) kapsayıcı yenilenince kesildi; tur 4 · bulgu1 YARIM.
 Biten: taban sürücü iki TZ (4 başarısız — tabanın bilinen P'leri); yeni sürücü iki TZ (§2); BULGU-1 testi ve sınıf tablosu testi iki TZ, eski kod kırmızısı iki TZ; düzeltme mutantları M1–M3 (§3).
+
+## 0. KESİNTİDEN SONRA (devam ajanı, 04.12.2026; ilk ajan 04.12 ~00:13 UTC'de kesildi — dal ucu 1d89e70b6 = t252-c6on-kesik; ağaçta commit'siz KOD yoktu)
+Her satır koddan / kanıttan / rapordan DOĞRULANDI (kanıt dosyalarının `hukum` alanı okundu; `git diff t252-c6on-taban` ile dosya sınırı denetlendi).
+| Madde | Durum | Commit / kanıt (doğrulama) |
+|---|---|---|
+| İş 0 NASIL BOZULUR + tasarım | BİTTİ | 93eaba7cb (docs/devir/2.5.2-DEVAM/c6on-tasarim.md, 52 satır) |
+| İş 1 EŞLEME TABLOSU | BİTTİ | 487c48160 (koddan önce); düzeltmeleri 814e87289 (§1) |
+| İş 2 taban sürücü iki TZ + BULGU-1 yeniden üretimi + 409 | BİTTİ | 22e00a4da (c6on-taban-UTC / -Istanbul: hüküm BAŞARISIZ = tabanın 4 bilinen P'si, §2.1); BULGU-1 eski kodda üretildi b8c4064fa (c6on-bulgu1-taban-eski-kod-*); 409 gövdesi f386a137a (§3.6) |
+| İş 3 sürücü mali tablo eşlemesi | BİTTİ | 43265b481 (kod), 424bf2b2f (c6on-yeni2-UTC / -Istanbul: hüküm BAŞARISIZ = 9 P + 4 K + tabanın 4'ü; SINIFLANMADI 0 — c6on-yeni2-*-mali-siniflama.txt) |
+| İş 4 BULGU-1 testi (koddan önce) | BİTTİ | ef0d73203, 004dd2dbe (gt26c) |
+| İş 5 BULGU-1 düzeltmesi + eşdeğerlik | BİTTİ | 692c9dd48 (server/lib/financial-statements.mjs +13 / −1); eşdeğerlik d6ed07134 (UTC) + fc04ac83a (İstanbul) — kos hükmü 'BELİRSİZ' (betik, TAP özeti yok), çıkış 0; sonuç dosyaları c6on-esdeger-*-sonuc.json: 513 hücre, AYNI 501, FARK 12, kurulamayan 21 (iki TZ aynı) |
+| İş 6 eski sürüm sınıf tablosu (kalıcı test) | BİTTİ | e2435c48c, 9baf4f28b (c6on-surum-sinif-yeni2-*: GEÇTİ iki TZ; eski kod 1 / 5) |
+| İş 7 mutantlar | BİTTİ | b8c4064fa (M1–M3), d6ed07134 (S0 kontrol + S1–S6) |
+| İş 8 komşular | BİTTİ (1 beklenen kırmızı) | 1c5f6e625 (komşu A c6h-* 97 / 98 iki TZ — kırmızı c6h-tek-okuma BULGU-1'in eski davranışını sabitliyor, §6-4; kahin-defter iki TZ GEÇTİ), e414ada8f (B, C GEÇTİ iki TZ) |
+| İş 9 HIZ | YARIM → bu turda | 0c2af3153 (tur 1), 1d89e70b6 (tur 2 kilitsiz); 1d89e70b6'dan SONRA koşulmuş, commit'siz altı günlük not defterinde (§5'te okundu ve kanıta alındı) |
+| Kabul A | BİTTİ | yeni 13 / 13 iki TZ, eski 5 / 13 iki TZ (8 kırmızı, ileti "gt26: fişi içeren Gelir Tablosu'nda Kural Değişikliği Farkı nedeni yok (BULGU-1)") |
+| Kabul B | BİTTİ | yukarıdaki eşdeğerlik (fark 12'nin hepsi neden alanında, beklenen hücrelerde) |
+| Kabul C | BİTTİ | §3.3 |
+| Kabul D | BİTTİ | §2.2 SINIFLANMADI 0 iki TZ; §2.3 gerileme GERÇEK FARK 0 |
+| Kabul E | BİTTİ | düzeltme 3 / 3, sürücü 6 / 6 yakalandı |
+| Kabul F | BİTTİ (04.12 yeniden denetlendi) | `git diff t252-c6on-taban -- client` BOŞ; `-- server` yalnız server/lib/financial-statements.mjs; `-- test/bagimsiz/muhasebe test/bagimsiz/cari` BOŞ |
+| Kabul G | KOŞULLU | komşular 97 / 98 + 150 / 150 + 226 / 226, kahin-defter 187 / 187 iki TZ; tek kırmızı c6h-tek-okuma (beklenti eski davranışı bayt bayt sabitliyor) — önerilen yama c6on-oneri-c6h-tek-okuma.patch, dosya sınırı yüzünden uygulanmadı (§6-4 BAŞ MİMAR KARARI) |
+| Kabul H | YARIM → bu turda | §5 |
 
 ## 1. EŞLEME TABLOSU (koddan ÖNCE yazıldı)
 
