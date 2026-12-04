@@ -1,0 +1,158 @@
+{
+  "ad": "d5-eski-saf-Europe-Istanbul",
+  "komut": "node --test test/devir-d5-saf.test.mjs",
+  "commit": null,
+  "dal": null,
+  "kirli": null,
+  "izlenmeyen": null,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T20:13:29.516Z",
+  "sure_sn": 0.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 80,
+    "gecen": 1,
+    "basarisiz": 79,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 79 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D5 saf — sunucunun ileti kataloğu ekranda dört alanla › Hesabı Atanmamış Banka Bakiyesi Var: dört alan, iç kod yok, Nereye bağlantı",
+      "konum": "test/devir-d5-saf.test.mjs:76:5",
+      "hata": "hof-devir.js yüklenemedi: ENOENT"
+    },
+    {
+      "ad": "D5 saf — sunucunun ileti kataloğu ekranda dört alanla › Bankaya Geçmemiş POS Tahsilatı Var: dört alan, iç kod yok, Nereye bağlantı",
+      "konum": "test/devir-d5-saf.test.mjs:76:5",
+      "hata": "hof-devir.js yüklenemedi: ENOENT"
+    },
+    {
+      "ad": "D5 saf — sunucunun ileti kataloğu ekranda dört alanla › Bekleyen Geri Yükleme Var: dört alan, iç kod yok, Nereye bağlantı",
+      "konum": "test/devir-d5-saf.test.mjs:76:5",
+      "hata": "hof-devir.js yüklenemedi: ENOENT"
+    },
+    {
+      "ad": "D5 saf — sunucunun ileti kataloğu ekranda dört alanla › Açılışı Henüz Yazılamayan Kalem Var: dört alan, iç kod yok, Nereye bağlantı",
+      "konum": "test/devir-d5-saf.test.mjs:76:5",
+      "hata": "hof-devir.js yüklenemedi: ENOENT"
+    },
+    {
+      "ad": "D5 saf — sunucunun ileti kataloğu ekranda dört alanla › Devir Dosyası Kullanımda: dört alan, iç kod yok, Nereye bağlantı",
+      "konum": "test/devir-d5-saf.test.mjs:76:5",
+      "hata": "hof-devir.js yüklenemedi: ENOENT"
+    },
+    {
+      "ad": "D5 saf — sunucunun ileti kataloğu ekranda dört alanla › Devir Yerine Konurken Kesildi: dört alan, iç kod yok, Nereye bağlantı",
+      "konum": "test/devir-d5-saf.test.mjs:76:5",
+      "hata": "hof-devir.js yüklenemedi: ENOENT"
+    },
+    {
+      "ad": "D5 saf — sunucunun ileti kataloğu ekranda dört alanla › Program Yeniden Başlatılacak: dört alan, iç kod yok, Nereye bağlantı",
+      "konum": "test/devir-d5-saf.test.mjs:76:5",
+      "hata": "hof-devir.js yüklenemedi: ENOENT"
+    },
+    {
+      "ad": "D5 saf — sunucunun ileti kataloğu ekranda dört alanla › Arşiv Kaydı Diskten Tanındı: dört alan, iç kod yok, Nereye bağlantı",
+      "konum": "test/devir-d5-saf.test.mjs:76:5",
+      "hata": "hof-devir.js yüklenemedi: ENOENT"
+    },
+    {
+      "ad": "D5 saf — sunucunun ileti kataloğu ekranda dört alanla › Devir Raporu Kaydedilemedi: dört alan, iç kod yok, Nereye bağlantı",
+      "konum": "test/devir-d5-saf.test.mjs:76:5",
+      "hata": "hof-devir.js yüklenemedi: ENOENT"
+    },
+    {
+      "ad": "D5 saf — sunucunun ileti kataloğu ekranda dört alanla › Devir Program Açılırken Uygulanamadı: dört alan, iç kod yok, Nereye bağlantı",
+      "konum": "test/devir-d5-saf.test.mjs:76:5",
+      "hata": "hof-devir.js yüklenemedi: ENOENT"
+    },
+    {
+      "ad": "D5 saf — sunucunun ileti kataloğu ekranda dört alanla › Geri Alınacak Devir Yok: dört alan, iç kod yok, Nereye bağlantı",
+      "konum": "test/devir-d5-saf.test.mjs:76:5",
+      "hata": "hof-devir.js yüklenemedi: ENOENT"
+    },
+    {
+      "ad": "D5 saf — sunucunun ileti kataloğu ekranda dört alanla › Yalnız Son Devir Geri Alınır: dört alan, iç kod yok, Nereye bağlantı",
+      "konum": "test/devir-d5-saf.test.mjs:76:5",
+      "hata": "hof-devir.js yüklenemedi: ENOENT"
+    },
+    {
+      "ad": "D5 saf — sunucunun ileti kataloğu ekranda dört alanla › Devir Kaydı Tutarsız: dört alan, iç kod yok, Nereye bağlantı",
+      "konum": "test/devir-d5-saf.test.mjs:76:5",
+      "hata": "hof-devir.js yüklenemedi: ENOENT"
+    },
+    {
+      "ad": "D5 saf — sunucunun ileti kataloğu ekranda dört alanla › Devir Öncesi Yedek Bulunamadı: dört alan, iç kod yok, Nereye bağlantı",
+      "konum": "test/devir-d5-saf.test.mjs:76:5",
+      "hata": "hof-devir.js yüklenemedi: ENOENT"
+    },
+    {
+      "ad": "D5 saf — sunucunun ileti kataloğu ekranda dört alanla › Devir Öncesi Yedek Bozuk: dört alan, iç kod yok, Nereye bağlantı",
+      "konum": "test/devir-d5-saf.test.mjs:76:5",
+      "hata": "hof-devir.js yüklenemedi: ENOENT"
+    },
+    {
+      "ad": "D5 saf — sunucunun ileti kataloğu ekranda dört alanla › Yedek Bu Devrin Değil: dört alan, iç kod yok, Nereye bağlantı",
+      "konum": "test/devir-d5-saf.test.mjs:76:5",
+      "hata": "hof-devir.js yüklenemedi: ENOENT"
+    },
+    {
+      "ad": "D5 saf — sunucunun ileti kataloğu ekranda dört alanla › Onay Eksik: dört alan, iç kod yok, Nereye bağlantı",
+      "konum": "test/devir-d5-saf.test.mjs:76:5",
+      "hata": "hof-devir.js yüklenemedi: ENOENT"
+    },
+    {
+      "ad": "D5 saf — sunucunun ileti kataloğu ekranda dört alanla › Gerekçe Yazılmadı: dört alan, iç kod yok, Nereye bağlantı",
+      "konum": "test/devir-d5-saf.test.mjs:76:5",
+      "hata": "hof-devir.js yüklenemedi: ENOENT"
+    },
+    {
+      "ad": "D5 saf — sunucunun ileti kataloğu ekranda dört alanla › Parola Doğrulanamadı: dört alan, iç kod yok, Nereye bağlantı",
+      "konum": "test/devir-d5-saf.test.mjs:76:5",
+      "hata": "hof-devir.js yüklenemedi: ENOENT"
+    },
+    {
+      "ad": "D5 saf — sunucunun ileti kataloğu ekranda dört alanla › Devirden Sonra Kayıt Girilmiş: dört alan, iç kod yok, Nereye bağlantı",
+      "konum": "test/devir-d5-saf.test.mjs:76:5",
+      "hata": "hof-devir.js yüklenemedi: ENOENT"
+    },
+    {
+      "ad": "D5 saf — sunucunun ileti kataloğu ekranda dört alanla › Başka Bir Devir İşlemi Sürüyor: dört alan, iç kod yok, Nereye bağlantı",
+      "konum": "test/devir-d5-saf.test.mjs:76:5",
+      "hata": "hof-devir.js yüklenemedi: ENOENT"
+    },
+    {
+      "ad": "D5 saf — sunucunun ileti kataloğu ekranda dört alanla › Bekleyen Geri Yükleme Var: dört alan, iç kod yok, Nereye bağlantı",
+      "konum": "test/devir-d5-saf.test.mjs:76:5",
+      "hata": "hof-devir.js yüklenemedi: ENOENT"
+    },
+    {
+      "ad": "D5 saf — sunucunun ileti kataloğu ekranda dört alanla › Geri Al Öncesi Yedek Alınamadı: dört alan, iç kod yok, Nereye bağlantı",
+      "konum": "test/devir-d5-saf.test.mjs:76:5",
+      "hata": "hof-devir.js yüklenemedi: ENOENT"
+    },
+    {
+      "ad": "D5 saf — sunucunun ileti kataloğu ekranda dört alanla › Diskte Yer Yok: dört alan, iç kod yok, Nereye bağlantı",
+      "konum": "test/devir-d5-saf.test.mjs:76:5",
+      "hata": "hof-devir.js yüklenemedi: ENOENT"
+    },
+    {
+      "ad": "D5 saf — sunucunun ileti kataloğu ekranda dört alanla › Onaydan Sonra Kayıt Girildi: dört alan, iç kod yok, Nereye bağlantı",
+      "konum": "test/devir-d5-saf.test.mjs:76:5",
+      "hata": "hof-devir.js yüklenemedi: ENOENT"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-d5/kanit/2026-12-04/d5-eski-saf-Europe-Istanbul.log",
+  "klasor": "/dev/shm/ana-d5-eski",
+  "ham_cikti_sha256": "02eec02703c23efaca2de9a9af68beb5c7331c4ef68cafcb6cb0fc793acc2a3b",
+  "ham_cikti_bayt": 87847
+}
