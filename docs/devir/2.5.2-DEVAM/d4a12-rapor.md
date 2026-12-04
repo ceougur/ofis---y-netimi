@@ -1,6 +1,6 @@
 # D4a TUR 12 — RAPOR
 
-Taban t252-d4a12-taban = 4c27bbf25. Yedek dalı `claude/ajan-252-d4a12`. Kod son hâli **a6e9a963e** (İş 5 ilk hâli 24bc4ae43 + 5a düzeltmesi a6e9a963e). Tasarım notu
+Taban t252-d4a12-taban = 4c27bbf25. Yedek dalı `claude/ajan-252-d4a12`. Kod son hâli **0c981b8e3** (sunucu kodu a6e9a963e ile aynı: İş 5 ilk hâli 24bc4ae43 + 5a düzeltmesi a6e9a963e; 0c981b8e3 yalnız İş 5 testinin kilit-K durumu). Tasarım notu
 `docs/devir/2.5.2-DEVAM/d4a12-tasarim.md` (İş 0). Bu rapor AJANIN bildirimidir — ana oturumun AKIŞ'ına (yeniden koşu, hız, dar kontrol) kadar KANIT DEĞİL (ders 16).
 
 SÜREN KOŞU: (taslak — §6–§9 koşular bittikçe doldurulur)
@@ -54,7 +54,8 @@ finance-report.mjs, test/bagimsiz/**, kilit-mutasyon-251, platform-tasinabilirli
 |---|---|---|---|---|---|---|---|
 | Tüm Hareketleri Sil · kilit 03.01.2027 (K'den ileride) | 001 (devirli) | 1 / 1 → 0 / 0 | yok | yeşil | 31.12.2026 | aynen | KDV açılışı 1 kalır, kilit '' (kırmızı) |
 | → zorunlu yedekten Geri Yükle | 001 | 1 / 1 geri | — | — | 03.01.2027 (yedekteki) | aynen | — |
-| Tümünü Sıfırla · kilit 31.12.2026 (TAM K) | 001 | 0 / 0 | — | yeşil | 31.12.2026 | aynen | — (24bc4ae43'te **409 ledger-integrity / period-lock**, kırmızı) |
+| Tüm Hareketleri Sil · kilit 31.12.2026 (TAM K; ≤ K evrak var) | 001 | 0 / — | — | — | 31.12.2026 | aynen | — (24bc4ae43 / M7: **409 ledger-integrity / period-lock**, kırmızı) |
+| ardından Tümünü Sıfırla | 001 | 0 / 0 | — | yeşil | 31.12.2026 | aynen | — |
 | Kilidi Kaldır (sıfırlamadan sonra) | 001 | — | — | — | 409 (taban altına inmez) | — | aynı 409 |
 | Tüm Hareketleri Sil · kilit 31.12.2026 | devirsiz | — | — | — | '' (bugünkü) | '' | aynı |
 | 100 bin devirli (temiz-100k + programın devri, UTC) Tüm Hareketleri Sil, kilit K | 001 | vat 0 | — | — | 31.12.2026 | — | 24bc4ae43: 409 (gövde §3.1) · a6e9a963e: 200, 693 ms |
@@ -99,14 +100,29 @@ AYNI (8ab25614a7a78741, §7).
 
 ## 6. KÂHİN KARŞILAŞTIRMASI — SÜREN
 ## 7. HIZ — SÜREN
-## 8. MUTASYON — SÜREN
+## 8. MUTASYON (İş 5 testi; her mutant ayrı, iki TZ; kopya /dev/shm/d4a12-mut = a6e9a963e + son test; betik `docs/kanit/2026-12-04/d4a12-mutasyon/mutasyon.py.txt`)
+| mutant | ne | UTC | İstanbul |
+|---|---|---|---|
+| M1 | 5a: vat_openings / archive_refs silme listesinden çıkar | YAKALANDI (fail 1) | YAKALANDI |
+| M2 | 5a: kilit devir tabanına konmaz | YAKALANDI | YAKALANDI |
+| M7 | 5a: kilit işlem İÇİNDE K'de kalır (24bc4ae43'ün hatası) | YAKALANDI — 409 ledger-integrity / period-lock | YAKALANDI |
+| M8 | 5a: kilit konur ama pruneThrough yok (donmuş koşu yazılmaz) | **YAŞADI** | **YAŞADI** |
+| M3 | 5b: devir tabanı tür denetimi kapalı | YAKALANDI | YAKALANDI |
+| M4 | 5b: evrak notunun devir dalı kapalı | YAKALANDI | YAKALANDI |
+| M5 | 5c: devir satırı işareti kapalı | YAKALANDI | YAKALANDI |
+| M6 | 5d: Bu Ay devir dışlaması kapalı | YAKALANDI | YAKALANDI |
+İLK koşuda (test kilit-K durumunu 'Tümünü Sıfırla' ile deniyordu) M7 iki TZ'de YAŞADI: 'Tümünü Sıfırla' 'ledger.' ayarlarını (kilit dahil) işlem içinde zaten siler, bu yüzden 24bc4ae43'ün
+hatasını ayırt etmiyordu → test K durumunu 'Tüm Hareketleri Sil' ile yapacak biçimde değişti (0c981b8e3), ikinci koşuda M7 yakalandı (`d4a12-is5c/`, `d4a12-mutasyon/`).
+M8 YAŞAYAN: pruneThrough'suz kilit bu küçük veride gözlenebilir bir fark üretmiyor (sıfırlamadan sonra ≤ K'de satır kalmadığı için donmuş defterin boş koşusu Mutabakat'ı
+etkilemiyor). Devrin aynı yolu izlemesi kuralı (BM-D4A10-1 (3)(c): 'kilit, devrin kilidi K'ye koyduğu AYNI yolla') kod okumasıyla sağlanıyor; davranış farkı gösteren veri
+bulunamadı — DOĞRULANMADI (§17); 2.5.1'E BIRAK kuralı gereği (yaşayan mutantın gösterdiği eksik test) bu turda kovalanmadı.
 ## 9. TAM TEST — SÜREN
 
 ## 10. DERS 59 TABLOSU / 100 BİN SINIF / DEVİRSİZ EŞDEĞERLİK / GÖÇ / SÜRÜCÜ
 ### DERS 59 — hangi yanlış kod bu testi geçerdi? (testin başında da yazılı)
 | test | ayırt edici veri | ayırt ettiği yanlış yol | ayırt EDEMEDİĞİ |
 |---|---|---|---|
-| (5a) | kilit önce 03.01.2027 (K'den ileride), sonra geri yüklemeden sonra TAM K; archive_refs elle bir satır; devirsiz eş | tabloları silip kilidi '' bırakan; kilidi önceki yerinde bırakan (03.01 → K beklenir); kilidi işlem İÇİNDE K'de tutan (409 — M7); yalnız vat_openings'i silen (archive_refs denetimi); devir yılı kaydını silen | kilidi pruneThrough OLMADAN koyan (M8 — §8'de sonucu) |
+| (5a) | kilit önce 03.01.2027 (K'den ileride), geri yüklemeden sonra TAM K + 'Tüm Hareketleri Sil' (≤ K evrak var), sonra 'Tümünü Sıfırla'; archive_refs elle bir satır; devirsiz eş | tabloları silip kilidi '' bırakan; kilidi önceki yerinde bırakan (03.01 → K beklenir); kilidi işlem İÇİNDE K'de tutan (409 — M7; 'Tümünü Sıfırla' bunu ayırt ETMİYOR, bu yüzden K durumu 'Tüm Hareketleri Sil'); yalnız vat_openings'i silen (archive_refs denetimi); devir yılı kaydını silen | kilidi pruneThrough OLMADAN koyan (M8 YAŞADI — §8) |
 | (5b) | KAPALI kartlı cari (devir açılış satırı yok ama 2026 hareketi var) + Ocak'ta tahsil edilmiş devir evrakı | kilit cümlesi veren; devir cümlesini yalnız işlem görmemiş evrak dalına koyan | açık kalemli carinin sırası (TUR 9 cümlesi önce) bu testte yalnız gözlem |
 | (5c) | devir satırı + Ocak tahsilatı aynı caride | bütün satırları düzenlenemez yapan; hiçbirini yapmayan | — |
 | (5d) | kasa açılışı devirden + Ocak'ta yeni açılan banka hesabı (500) | devir açılışını sayan (taban); banka açılışını da düşüren | devirli dosyada BÜTÜN kasa açılışlarını düşüren kod (yeni yılda ikinci Kasa Açılışı girilemiyor — veri kurulamaz) |
@@ -146,3 +162,26 @@ Görev metni İş 2'yi 'MUTLAKA' sayıyordu. Yazmadım, çünkü:
    Yarım X kodu (kabulü bitmemiş para kuralı) çalışma dalına girmemeli; 'pos-bekleyen' durdurması (Z) güvenli varsayılan olarak YERİNDE.
 2. Görev metninin kendi kuralı: 'X.6 dosya sınırının DIŞINA çıkmak gerekirse DUR' ve 'zaman yetmezse' sırası — X'e başlanıp yarıda bırakılmaktan, başlanmaması daha güvenli.
 BAŞ MİMAR KARARI GEREKİYOR (§17): X'in ayrı bir devir turuna (yalnız X — tasarım TUR 9 §X + S-D4A11-2 = A) verilmesi; TUR 11 X TABLOSU ve d4a11-x kanıtı girdidir.
+
+## 14. SONRAKİ DEVİR TURUNA
+1. **İş 2 (X)** — S-D4A11-2 = A kodu (TUR 9 §X + X.2 (2) kararla değişmiş hâli; X.6 dosya sınırı); 'pos-bekleyen' durdurmasının kalkışı; X.3 / X.4 kabulü; 100 bin takaslı devir. §13.
+2. **İş 3** — S-D4A11-1 = A: KDV Mahsup Fişi ekranında geçen yılın 'Sırayla Mahsup Et' düğmesi (o yıl devredildiyse görünmez) + mahsupsuz ay cümlesinin yeni 'ne yapmalı' adımı.
+3. **İş S** — S-D4A11-3 = A: devir kalemine asıl hareket günü (göç 64), Alacak Yaşlandırma o günden; TUR 11 §B4 'vadeli Borç Yaz' farkı (Toplam Gecikmiş 19.100 ↔ 19.800) bu işle kapanır.
+4. **İş V** — v2.5.1'in GERÇEK koduyla üretilmiş veride İş 1 (yaşlandırma) ve Nakit Akış 'Faturasız Cari Alacağı' ayırt edici verisi.
+5. **5a eki — DOĞRULANMADI (koddan okundu)**: devrin yazdığı öbür açılış tabloları `payment_openings` (kayıt tahsilatı açılışı, göç 60) ve `vat_invoice_openings` (KDV Özeti
+   detayının açılışı, göç 63) sıfırlamanın silme listesinde YOK (`server/app.mjs` MOVEMENT_TABLES / CARD_TABLES'ta geçmiyor; tek yazıcısı lib/devir/apply.mjs). Bu turun küçük
+   verisinde ikisi de sıfırlamadan önce 0 satır — davranış GÖZLENMEDİ. Beklenen bozulma: sıfırlanan devirli dosyada KDV Özeti detayında / kayıt tahsilatında devrin açılışı kalır
+   (vat_openings'in B2'si gibi). Görev metni bu turda yalnız vat_openings + archive_refs'i kapsıyordu → kapsam genişletmesi BAŞ MİMAR KARARI (§17); eklenirse
+   `test/devir-d4a4-kilit-istisna.test.mjs`'in RESET_ALLOWED kümesi de genişler (dar istisna bilerek yalnız vat_openings).
+6. 5a'nın kesinti durumu (iki işlem arasında süreç kesilirse kilit '') — benzetimle dene (§3.1 BİLİNEN SINIR).
+
+## 15. GÖREV METİNLERİNE GİRMESİ GEREKENLER
+- **D4c TUR 2**: (a) sıfırlamadan sonra Devri Geri Al GÖZLEMİ (§3.2 — bu turda yapılmadı): devirli dosyada Şirket Verisini Sıfırla → Devri Geri Al'ın yanıtı ve geri alınan dosyada
+  kilit / KDV açılışı / arşiv başvurusu; (b) sıfırlama artık kilidi devir tabanına koyuyor — Devri Geri Al / Yenile'nin kilit beklentisi bununla tutarlı mı; (c) X.4 (6) Devri Yenile ×
+  bekleyen POS (X girince).
+- **D5**: kılavuz (aşağıda); 5c'de devir satırında Düzelt / Sil'in artık ÇIKMADIĞI ekran yürüyüşünde görülmeli.
+- **KİLİT 4b-2**: kilit kartı devirli dosyada sıfırlamadan sonra 31.12.2026 gösterir (önceden ''); kilit iletisinin TEK YER işlevine dokunulmadı — devir cümleleri (cari türü,
+  evrak notu) kilit dalından ÖNCE çalışıyor; KİLİT 4b-2'nin tek tablo testi devirli dosyada bu iki yolun DEVİR cümlesini verdiğini beklemeli (kilit cümlesini değil).
+- **Gider Ödemesi / Ödeme Hatırlatma**: Genel Bakış 'Bu Ay' artık devir açılışını saymıyor (devirli dosyada) — 'Bu Ay' toplamını okuyan yeni ekran / bildirim aynı kuralı izlemeli.
+- **KILAVUZ önerisi (D5'e; kılavuza bu turda DOKUNULMADI)**: 'Yıl sonu devrinden sonra Şirket Verisini Sıfırla: devredilen yılın kilidi açılmaz, sıfırlama yeni yılın hareketlerini
+  ve devrin açılışlarını siler; devredilen yıla dönmek için Yıl Sonu Devri › Devri Geri Al.' ve 'Devrin açılış satırları cari detayında düzeltilemez / silinemez.'
