@@ -17,45 +17,45 @@
     // İşlerin aşamaları (sunucunun asama alanı) → ekrandaki ad. Bilinmeyen aşama genel cümleyle gösterilir (iç ad ekrana çıkmaz).
     const ASAMALAR = {
       onizleme: [
-        ["basladi", "Ön izleme başladı"],
-        ["okuma", "Veri okunuyor"],
-        ["plan", "Devir planı hesaplanıyor"],
-        ["on-denetim", "Ön denetim yapılıyor"],
-        ["rapor", "Devir Raporu hazırlanıyor"],
+        ["basladi", "Ön İzleme Başladı"],
+        ["okuma", "Veri Okunuyor"],
+        ["plan", "Devir Planı Hesaplanıyor"],
+        ["on-denetim", "Ön Denetim Yapılıyor"],
+        ["rapor", "Devir Raporu Hazırlanıyor"],
       ],
       devir: [
-        ["basladi", "Devir başladı"],
-        ["kip", "Şirket bakım kipine alındı"],
-        ["yedek", "Devir öncesi yedek alındı"],
-        ["alan", "Boş alan denetlendi"],
-        ["kopya", "Verinin kopyası alınıyor"],
-        ["plan", "Devir planı hesaplanıyor"],
-        ["arsiv", "Arşiv dosyası hazırlanıyor"],
-        ["yeni-yil", "Yeni yılın dosyası hazırlanıyor"],
-        ["degismez", "Tutarlar karşılaştırılıyor"],
-        ["takas-kapat", "Şirket kapatılıyor"],
-        ["takas-hazirlik", "Yeni yıl açılışa hazırlanıyor"],
-        ["takas-sahipsiz", "Eski yarım dosyalar ayrılıyor"],
-        ["takas-arsiv", "Arşiv yerine taşınıyor"],
-        ["takas-canli", "Yeni yıl devreye alınıyor"],
-        ["takas-kayit", "Arşiv kaydı yazılıyor"],
-        ["takas-rapor", "Devir Raporu yazılıyor"],
+        ["basladi", "Devir Başladı"],
+        ["kip", "Şirket Bakım Kipine Alındı"],
+        ["yedek", "Devir Öncesi Yedek Alındı"],
+        ["alan", "Boş Alan Denetlendi"],
+        ["kopya", "Verinin Kopyası Alınıyor"],
+        ["plan", "Devir Planı Hesaplanıyor"],
+        ["arsiv", "Arşiv Dosyası Hazırlanıyor"],
+        ["yeni-yil", "Yeni Yılın Dosyası Hazırlanıyor"],
+        ["degismez", "Tutarlar Karşılaştırılıyor"],
+        ["takas-kapat", "Şirket Kapatılıyor"],
+        ["takas-hazirlik", "Yeni Yıl Açılışa Hazırlanıyor"],
+        ["takas-sahipsiz", "Eski Yarım Dosyalar Ayrılıyor"],
+        ["takas-arsiv", "Arşiv Yerine Taşınıyor"],
+        ["takas-canli", "Yeni Yıl Devreye Alınıyor"],
+        ["takas-kayit", "Arşiv Kaydı Yazılıyor"],
+        ["takas-rapor", "Devir Raporu Yazılıyor"],
       ],
       geriAl: [
-        ["basladi", "Geri alma başladı"],
-        ["kip", "Şirket bakım kipine alındı"],
-        ["yedek", "Şu anki hâlin yedeği alındı"],
-        ["alan", "Boş alan denetlendi"],
-        ["sayim", "Devirden sonraki kayıtlar sayıldı"],
-        ["gunluk", "İşlem günlüğü yazıldı"],
-        ["geri-yukle", "Devir öncesi yedeğe dönülüyor"],
-        ["kayit", "Arşiv kaydı kaldırılıyor"],
-        ["arsiv", "Arşiv dosyası ayrılıyor"],
-        ["belgeler", "Belgeler denetleniyor"],
-        ["iz", "Denetim izi yazılıyor"],
+        ["basladi", "Geri Alma Başladı"],
+        ["kip", "Şirket Bakım Kipine Alındı"],
+        ["yedek", "Şu Anki Hâlin Yedeği Alındı"],
+        ["alan", "Boş Alan Denetlendi"],
+        ["sayim", "Devirden Sonraki Kayıtlar Sayıldı"],
+        ["gunluk", "İşlem Günlüğü Yazıldı"],
+        ["geri-yukle", "Devir Öncesi Yedeğe Dönülüyor"],
+        ["kayit", "Arşiv Kaydı Kaldırılıyor"],
+        ["arsiv", "Arşiv Dosyası Ayrılıyor"],
+        ["belgeler", "Belgeler Denetleniyor"],
+        ["iz", "Denetim İzi Yazılıyor"],
       ],
     };
-    const GENEL = { onizleme: "Ön izleme sürüyor", devir: "Devir sürüyor", geriAl: "Geri alma sürüyor" };
+    const GENEL = { onizleme: "Ön İzleme Sürüyor", devir: "Devir Sürüyor", geriAl: "Geri Alma Sürüyor" };
     const asamaAdi = (tur, asama) => (ASAMALAR[tur] || []).find(([kod]) => kod === asama)?.[1] || GENEL[tur] || "Sürüyor";
     const asamaOrani = (tur, asama) => {
       const list = ASAMALAR[tur] || [];
@@ -571,7 +571,7 @@
       ? d.state === "running"
         ? `<p class="hof-devir-surer" role="status" aria-busy="true" data-devir-dene-surer>${esc(D5.asamaAdi("devir", d.asama))}…</p>`
         : d.state === "done"
-          ? `<div data-devir-dene-sonuc><p class="hof-devir-iyi"><b>Denetim tamam:</b> devir bu veriyle yapılabilir. Şirketin verisi değişmedi.</p>${(d.uyarilar || []).length ? D5.nedenlerHtml([], d.uyarilar) : ""}</div>`
+          ? `<div data-devir-dene-sonuc><p class="hof-devir-iyi"><b>Denetim Tamam:</b> devir bu veriyle yapılabilir. Şirketin verisi değişmedi.</p>${(d.uyarilar || []).length ? D5.nedenlerHtml([], d.uyarilar) : ""}</div>`
           : `<div data-devir-dene-sonuc>${D5.nedenlerHtml(d.nedenler || [], d.uyarilar || [])}</div>`
       : "";
     return `<h3>Ön İzleme</h3>
