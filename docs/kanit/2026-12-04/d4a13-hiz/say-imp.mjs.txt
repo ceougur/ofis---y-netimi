@@ -1,0 +1,12 @@
+// D4a TUR 13 — temiz-100k verisinde içe aktarılmış (import_id) kart sayısı (salt okunur).
+import { DatabaseSync } from "node:sqlite";
+import { readdirSync } from "node:fs";
+const root = process.argv[2];
+const walk = d => readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(`${d}/${e.name}`) : (/\.(sqlite|db)$/.test(e.name) ? [`${d}/${e.name}`] : []));
+for (const f of walk(root)) {
+  const db = new DatabaseSync(f, { readOnly: true });
+  try {
+    const p = db.prepare("SELECT COUNT(*) AS n, SUM(import_id <> '') AS imp, SUM(import_id <> '' AND NOT covers_balance) AS imp2 FROM plans").get();
+    console.log(f, JSON.stringify(p));
+  } catch (e) { console.log(f, "yok", e.message); }
+}

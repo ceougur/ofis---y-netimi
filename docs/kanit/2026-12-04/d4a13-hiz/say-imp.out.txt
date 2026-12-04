@@ -1,0 +1,4 @@
+/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/ana-kabul/temiz-100k/data/destekofis.sqlite {"n":13992,"imp":0,"imp2":0}
+/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/ana-kabul/temiz-100k/data/e-belge-kullanim.sqlite yok no such table: plans
+/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/ana-kabul/temiz-100k/data/sirketler/002/destekofis.sqlite {"n":1653,"imp":0,"imp2":0}
+/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/ana-kabul/temiz-100k/data/whatsapp-gonderim.sqlite yok no such table: plans
