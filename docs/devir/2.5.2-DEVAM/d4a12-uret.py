@@ -16,7 +16,7 @@ assert _onek.count(_eski_anahtar) == 1
 exec(_onek.replace(_eski_anahtar, "satir('BM-D4A10-1 (D4a TUR 10 RAPORUNUN', IS2)"))  # d4a10 / d4a9 / … çekimleri + BM_D4A10_1, BM_SORU4, S_D4A8_2, BM_D4A8_3, X_TASARIM, KARARLAR_D4A2, ZINCIR …
 assert not TASLAK, 'TUR 12 metni TASLAK kipinde üretilmez'
 
-BM_D4A11_1 = satir('BM-D4A11-1 (', IS2)
+BM_D4A11_1 = satir('BM-D4A11-1 (D4a TUR 11 RAPORU', IS2)
 assert 'TUR 12' in BM_D4A11_1 and 'B6B' in BM_D4A11_1, 'BM-D4A11-1 beklenmedik'
 S11 = {k: satir(f'S-D4A11-{k} (SORULACAK', IS2) for k in (1, 2, 3)}
 
@@ -48,8 +48,8 @@ R11['B4'] = _bolum11('B4 TABLOSU', '### ')
 BASLATMA12 = {
     'goc': "64 BOŞ (TUR 6–11 kullanmadı — tabanda en büyük göç 63) — yalnız S-D4A11-3 = A'nın işi için SENİN; birden fazla göç gerekirse KODLAMA, 'BAŞ MİMAR KARARI GEREKİYOR' (65 ve sonrası Gider Ödemesi'nin)",
     'kuru_hedefler': "`claude/epic-thompson-w0lc2l` (bitişte `git fetch origin claude/epic-thompson-w0lc2l` — o anki uç; arada ana oturumun TUR 6–11 birleşimi, BM-CI-3 test düzeltmesi ve kâhin bakımı gelmiş olabilir) ve `t252-c6on-uc` (Ç6-ÖN — sonraki sürümün işi; yalnız çakışma bilgisi)",
-    'calisan': "ana oturum (`/dev/shm/ana-ci3`, `/dev/shm/ana-ci3-tmp`, `/dev/shm/dy3-sin`; not defterinde `ana-kabul/`, `ana-ci3/`, `ana-dy3/`, `k252-*/`) — TUR 6–11'in AKIŞ'ını (yeniden koşu, hız ölçümü — ölçüm kilidini alır, ekran yürüyüşü, birleşim) paralel yürütüyor; eski ajan ağaçları `.claude/worktrees/agent-*` (TUR 11'in ağacı `agent-aeb3a323275a772bb` DAHİL — yalnız OKU), `/dev/shm/rclone-vfscache`, `/tmp/kahin-*` — DOKUNMA.",
-    'disk': "ORTAM (ana oturum, başlatma anı 16:35 UTC): disk boş 7.8G, bellek 8 GB boş, 10 GB kullanılabilir, yük 1.07 1.39 2.16 / 4 çekirdek — disk 5 GB'ın altına düşürülmez (büyük kopya / ham çıktı biter bitmez TAM yolla silinir); bellek kullanılabilir 2 GB'ın, yük 4'ün üstündeyken yeni ağır koşu başlatma, bekle.",
+    'calisan': "ana oturum (`/dev/shm/ana-a611`, `/dev/shm/ana-a611-eski`, `/dev/shm/ana-a611-veri`, `/dev/shm/ana-a611-tmp`, `/dev/shm/ana-ci3`, `/dev/shm/ana-ci3-tmp`, `/dev/shm/dy3-sin`; not defterinde `ana-kabul/`, `ana-a611/`, `ana-ci3/`, `ana-dy3/`, `k252-*/`) — TUR 6–11'in AKIŞ'ını (yeniden koşu, hız ölçümü — ölçüm kilidini alır, ekran yürüyüşü, birleşim) paralel yürütüyor; eski ajan ağaçları `.claude/worktrees/agent-*` (TUR 11'in ağacı `agent-aeb3a323275a772bb` DAHİL — yalnız OKU), `/dev/shm/rclone-vfscache`, `/tmp/kahin-*` — DOKUNMA.",
+    'disk': "ORTAM (ana oturum, başlatma anı 17:17 UTC): disk boş 7.8G, bellek 4 GB boş, 6 GB kullanılabilir, yük 1.16 1.05 1.08 / 4 çekirdek; ana oturumun devirli 100 bin hız ölçümü şu an ölçüm kilidini TEK BAŞINA tutuyor (bitince bırakır) — senin yük koşuların paylaşılan kilitle onu bekler — disk 5 GB'ın altına düşürülmez (büyük kopya / ham çıktı biter bitmez TAM yolla silinir); bellek kullanılabilir 2 GB'ın, yük 4'ün üstündeyken yeni ağır koşu başlatma, bekle.",
 }
 
 def _is_x():
