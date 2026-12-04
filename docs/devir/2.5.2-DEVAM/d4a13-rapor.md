@@ -138,3 +138,53 @@ mutantın gösterdiği eksik test; program davranışı farkı bulunamadı). İ�
 | routes/plans.mjs `forAccount` — `pinnedOld: 1` | routes/accounts.mjs 211 / 279 / 1063 | cari kartı, Cari Ekstre (kart satırları), WhatsApp çekirdeği | o1 testi (kart açılış günü), M5 |
 | app.mjs resetData MOVEMENT_TABLES + payment_openings, vat_invoice_openings (O2) | resetData (iki kip) | Ayarlar › Şirket Verisini Sıfırla; zorunlu yedek / geri yükleme | o2 testi, kapsam testi, c7b-sifirla, devir-d4a12-is5, d2-yedek, d4a1-taban, sirketler-217, sema-kapisi-bs7, gg-geri-yukle, yedek-220, kilit-istisna |
 Kilit kesişimi: obligation-input.mjs (KİLİT 4b-2 dosyası) `own.ledgerPlansByAccount()` üzerinden `pinnedOld` alanını ALIR (dosyaya yazılmadı); TYK satırları sınıf (a) kartında kilitli dönemde Ana Defter'le aynı yerde.
+
+## KOMŞU TABLOSU (9.1; son kod; liste `git grep` taramasıyla — TARAMA tablosu; 33 dosya; kanıt docs/kanit/2026-12-04/d4a13-komsu/)
+Toplam: UTC 292 / 292, Europe/Istanbul 292 / 292 (kanit.mjs GEÇTİ, iki TZ). Sayım dosya başına (sayim.txt; TAP üst blok adı → dosya; şablonlu iki blok adı 'D4a TUR 10 — İş 1' devir-d4a10-sur7'ye ait — elle değil, kaynakta tek dosyada geçtiği görüldü).
+| dosya | UTC geçti / başarısız | Europe/Istanbul geçti / başarısız | neden komşu |
+|---|---|---|---|
+| test/devir-d4a13-o1.test.mjs | 3 / 0 | 3 / 0 | yeni (O1) |
+| test/devir-d4a13-o2.test.mjs | 4 / 0 | 4 / 0 | yeni (O2) |
+| test/devir-d4a13-sifirla-kapsam.test.mjs | 1 / 0 | 1 / 0 | yeni (O2 kaynak denetimi) |
+| test/devir-d4a4-kilit-istisna.test.mjs | 8 / 0 | 8 / 0 | değişti (RESET_ALLOWED) |
+| test/acilis-sinir-250.test.mjs | 4 / 0 | 4 / 0 | O1 — kart / Excel açılışı / pinnedOld / S127 / TYK / şüpheli okuyucusu |
+| test/defter-hiz-esdegerlik-250.test.mjs | 4 / 0 | 4 / 0 | O1 — kart / Excel açılışı / pinnedOld / S127 / TYK / şüpheli okuyucusu |
+| test/defter-hiz-esdegerlik-tur1d-250.test.mjs | 4 / 0 | 4 / 0 | O1 — kart / Excel açılışı / pinnedOld / S127 / TYK / şüpheli okuyucusu |
+| test/defter-kaynak-iz-250.test.mjs | 2 / 0 | 2 / 0 | O1 — kart / Excel açılışı / pinnedOld / S127 / TYK / şüpheli okuyucusu |
+| test/devir-d4a10-sur7.test.mjs | 13 / 0 | 13 / 0 | O1 — kart / Excel açılışı / pinnedOld / S127 / TYK / şüpheli okuyucusu |
+| test/devir-d4a9-sur7.test.mjs | 3 / 0 | 3 / 0 | O1 — kart / Excel açılışı / pinnedOld / S127 / TYK / şüpheli okuyucusu |
+| test/iade-kesinti-tarama-249.test.mjs | 4 / 0 | 4 / 0 | O1 — kart / Excel açılışı / pinnedOld / S127 / TYK / şüpheli okuyucusu |
+| test/kapali-kart-ekstre-tarihi-250.test.mjs | 4 / 0 | 4 / 0 | O1 — kart / Excel açılışı / pinnedOld / S127 / TYK / şüpheli okuyucusu |
+| test/kural-farki-duzeltme-250.test.mjs | 8 / 0 | 8 / 0 | O1 — kart / Excel açılışı / pinnedOld / S127 / TYK / şüpheli okuyucusu |
+| test/mi2-kuyruk-girdisi-251.test.mjs | 4 / 0 | 4 / 0 | O1 — kart / Excel açılışı / pinnedOld / S127 / TYK / şüpheli okuyucusu |
+| test/obligation-input-250.test.mjs | 2 / 0 | 2 / 0 | O1 — kart / Excel açılışı / pinnedOld / S127 / TYK / şüpheli okuyucusu |
+| test/rapor-220.test.mjs | 9 / 0 | 9 / 0 | O1 — kart / Excel açılışı / pinnedOld / S127 / TYK / şüpheli okuyucusu |
+| test/s127-tek-kez-250.test.mjs | 9 / 0 | 9 / 0 | O1 — kart / Excel açılışı / pinnedOld / S127 / TYK / şüpheli okuyucusu |
+| test/supheli-kuyruk-defter-250.test.mjs | 32 / 0 | 32 / 0 | O1 — kart / Excel açılışı / pinnedOld / S127 / TYK / şüpheli okuyucusu |
+| test/tablodan-aktar-244.test.mjs | 9 / 0 | 9 / 0 | O1 — kart / Excel açılışı / pinnedOld / S127 / TYK / şüpheli okuyucusu |
+| test/tyk-kapanis-250.test.mjs | 35 / 0 | 35 / 0 | O1 — kart / Excel açılışı / pinnedOld / S127 / TYK / şüpheli okuyucusu |
+| test/c7b-sifirla-kdv-mahsup-250.test.mjs | 2 / 0 | 2 / 0 | sıfırlama |
+| test/devir-d4a12-is5.test.mjs | 5 / 0 | 5 / 0 | sıfırlama (TUR 12 5a) |
+| test/devir-d2-yedek-250.test.mjs | 5 / 0 | 5 / 0 | devir yedeği / sıfırlama |
+| test/devir-d4a1-taban.test.mjs | 8 / 0 | 8 / 0 | devir tabanı / sıfırlama |
+| test/sirketler-217.test.mjs | 9 / 0 | 9 / 0 | sıfırlama / şirket |
+| test/sema-kapisi-bs7.test.mjs | 4 / 0 | 4 / 0 | ortak katman / yedek (ders 10) |
+| test/banka-210-gg-geri-yukle.test.mjs | 2 / 0 | 2 / 0 | geri yükleme (ders 10) |
+| test/yedek-220.test.mjs | 22 / 0 | 22 / 0 | yedek / geri yükleme (ders 10) |
+| test/lisans-servisi-izolasyonu.test.mjs | 5 / 0 | 5 / 0 | kaynak tarayıcı (ders 58) |
+| test/platform-tasinabilirlik.test.mjs | 8 / 0 | 8 / 0 | kaynak tarayıcı (ders 58, 33) |
+| test/yazim-duzeni.test.mjs | 6 / 0 | 6 / 0 | kaynak tarayıcı (ders 58) |
+| test/ci-kapi-listesi.test.mjs | 4 / 0 | 4 / 0 | kaynak tarayıcı (ders 58) |
+| test/kanit-araci.test.mjs | 50 / 0 | 50 / 0 | kaynak tarayıcı (ders 58) |
+| TOPLAM (33 dosya) | 292 / 0 | 292 / 0 | |
+
+## KÂHİN KARŞILAŞTIRMASI (6; kâhin DEĞİŞMEDİ; kanıt docs/kanit/2026-12-04/d4a13-kahin/)
+| koşu | taban (7a2b6adc8) UTC / İst | SEN UTC / İst | fark |
+|---|---|---|---|
+| test:kahin-cari | 29.777 / 29.777 GEÇTİ · 29.777 / 29.777 GEÇTİ | 29.777 / 29.777 GEÇTİ · aynı | normalleştirilmiş çıktı 0 satır (karsilastirma.txt) |
+| test:kahin-defter | 187 / 187 · 187 / 187 | 187 / 187 · 187 / 187 | 0 satır |
+| muhasebe sürücüsü (183 senaryo × TZ) | 10.154 / 10.456 (80 başarısız, 222 atlanan) iki TZ | aynı | senaryo senaryo öz denetim satırı 0 fark (surucu-sayim.txt); red farkı 14, ÖLÇÜLEMEDİ 417, SUSMA 22 — TUR 12 ile AYNI (yapım aşaması) |
+İlk kâhin zinciri arka plan süre sınırına takıldı (sürücü UTC yarıda — BELİRSİZ, ders 55); o adımdan itibaren yeniden koşuldu, tablo yeniden koşudan.
+KÂHİNİN SONRAKİ BAKIMINA GİRDİ: O1 sınıf (a) — kâhin senaryolarında 2.5.0 öncesi (2.4.9) kuralla dondurulmuş dönem + kilitten sonra yüklenmiş Kayıt Tarihli Excel kartı YOK (bu yüzden fark 0);
+S-DKA611-1 = A kuralı (Cari Mizanı / Ekstre kilitli dönemde Ana Defter'le aynı yerde) kâhin cümlesi olarak eklenmeli. O2 — kâhin senaryolarında devirli dosyada Şirket Verisini Sıfırla YOK.
+X'in Ocak POS satırları — X yapılmadı (girdi yok).
