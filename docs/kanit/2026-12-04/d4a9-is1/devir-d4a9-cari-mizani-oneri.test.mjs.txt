@@ -5,7 +5,7 @@ import { after, before, describe, it } from "node:test";
 import { boot, must } from "./banka-210-ortak.mjs";
 import { NOW, K } from "./fixtures/devir-d4b1-ortak.mjs";
 import { devirliKur } from "./fixtures/devir-d4a-yeni-yil.mjs";
-import { NAMES, cariMizani, kg17Senaryo } from "./devir-d4a9-kg17.test.mjs";
+import { NAMES, cariMizani, kg17Senaryo } from "./fixtures/devir-d4a9-ortak.mjs";
 
 describe("D4a TUR 9 — S-D4A2345-1 = A: Cari Mizanı'nda devir cari başına NET Devir sütununda", () => {
   let devirsiz;

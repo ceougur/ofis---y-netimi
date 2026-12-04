@@ -851,11 +851,14 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       if (wantedRef && wantedRef !== previous.refNo && store.get("SELECT 1 AS found FROM accounts WHERE deleted_at IS NULL AND ref_no = ? AND id <> ?", wantedRef, previous.id)) throw new HttpError(409, `${wantedRef} numarası başka bir caride kullanılıyor.`);
       // Görünen grup adları birleştirilmez: grup boşaltılınca eski adla yeniden açılmasın.
       const input = accountInput({ ...previous, groupName: "", subgroupName: "", ...body }, user, previous);
-      // v2.0.26 (A3): kapanmış dönemde hareketi olan carinin türü değişmez (kilitli mizanda 120/320/336 sınıfı kayardı).
-      if (input.type !== previous.type) assertUnlocked(previous.id, "türü değiştirilemez");
       // 2.5.2 D4a tur 2 (S-D4A1-1 = A): devirle açılış bakiyesi gelmiş carinin türü değişmez — devrin satırı arşivdeki yılın kontrol hesabından (120 / 320 / 336) geldi; tür değişirse
       // yeni yılın açılışı başka hesaba kayar, arşivin kapanışıyla eşleşmez. DEVİR NEDEN DURDU düzeni (dört alan gövdede).
+      // 2.5.2 D4a TUR 9 (BULGU-1, BM-D4A2345-EKRAN): devir denetimi kilit denetiminden ÖNCE — devirli dosyada kilit K'de (devir tabanı) ve devirle gelen kartın Kayıt Tarihi ≤K olduğundan
+      // kilit iletisi ("… Gerekirse yönetici dönem kilidini açmalı.") önce çıkıyordu; kilit devir tabanının altına inemediği için kullanıcı çıkmaza düşüyordu. Devirsiz dosyada devir satırı
+      // yok → assertTypeFree hiçbir şey yapmaz, sıra ve ileti AYNEN.
       if (input.type !== previous.type) assertTypeFree(previous, input.type);
+      // v2.0.26 (A3): kapanmış dönemde hareketi olan carinin türü değişmez (kilitli mizanda 120/320/336 sınıfı kayardı).
+      if (input.type !== previous.type) assertUnlocked(previous.id, "türü değiştirilemez");
       // Yargıç 2.3.0 #5 (15.10.2026; kabul K2 yalnız müşteri): şüpheli alacak kaydı olan carinin türü değişmez (128 satırları 320/336'ya kayardı).
       if (input.type !== previous.type) doubtful()?.assertNone?.(previous.id, "türü değiştirilemez", "Şüpheli ticari alacak yalnız müşteri (120) carisinde izlenir; önce kayıtları silin.");
       // v2.0.22: bilgi kolonları ayrı yazılır; tür ve durum yalnız değiştiyse (bilgi düzeltmesi mutabakat kapısını
