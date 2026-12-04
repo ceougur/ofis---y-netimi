@@ -270,7 +270,7 @@ try {
   await nextHellos(1);
   await pause(2500);
   const reqL = countSince(markL2, /^\/api\/workspace\/accounts$/);
-  ok(reqL >= 1 && money(await aliCell()) === 650, `ağ gelince liste tazelendi: istek ${reqL}, Ali ${await aliCell()} (beklenen 650; taban: istek 0, 600)`);
+  ok(reqL >= 1 && money(await aliCell()) === 650, `ağ gelince liste tazelendi: istek ${reqL}, Ali ${await aliCell()} (beklenen 650; tabanda da yeşil — Cari Listesi bu yolda eski kalmıyordu, kapsam satırı)`);
   table.push(["Cari Listesi (Tahsilat Dönemi Bugün)", reqL, await aliCell()]);
   await shot("L-cari-listesi-kopukluktan-sonra");
   await escClose(page);
