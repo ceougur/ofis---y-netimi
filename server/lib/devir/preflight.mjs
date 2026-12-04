@@ -60,7 +60,7 @@ export function problemIletisi(problem, { names = new Map(), K = "" } = {}) {
       return devirIletisi({ ...base, baslik: "Program Güncellemesi Gerekiyor", neOldu: "Veri dosyasında devirde ne olacağı bu sürümde tanımlı olmayan bir tablo var", neden: "Tanımsız tablonun kayıtları devirde kaybolabilir ya da iki yılda birden kalabilir", neYapmali: ["Programı en son sürüme güncelleyin", RESTART, support], nereye: DEVIR_TARGETS.yilSonuDevri });
     case "degismez": {
       const where = INVARIANT_TARGETS[problem.kod2] || (/^vergi-/.test(problem.kod2 || "") ? "kdvMahsup" : "defterMutabakati");
-      const first = where === "stok" ? "Stok'ta bu ürünlerin kesim günü ve öncesindeki hareketlerini denetleyin" : where === "kdvMahsup" ? "Vergi › KDV Mahsup Fişi'nde bu hesabın dönemlerini denetleyin" : "Defter Mutabakatı'nı açıp farkı gösteren hesabı bulun";
+      const first = where === "stok" ? "Stok'ta bu ürünlerin kesim günü ve öncesindeki hareketlerini denetleyin" : where === "kdvMahsup" ? "Raporlar › KDV Özeti'nde bu hesabın dönemlerini denetleyin" : "Defter Mutabakatı'nı açıp farkı gösteren hesabı bulun";
       return devirIletisi({ ...base, kod: `degismez-${problem.kod2 || "denetim"}`, baslik: "Devir Denetimi Tutmuyor", neOldu: invariantText(problem), neden, neYapmali: steps(first, "Mutabakat Testi'ni çalıştırın"), nereye: DEVIR_TARGETS[where] });
     }
     default:
@@ -86,6 +86,10 @@ const monthAccusative = ym => `${monthText(ym).replace(/ \d{4}$/, "")} ${yearAcc
  * <Ay Yıl>'ı mahsup edin, sonra devri yeniden başlatın"; birden çok ay birlikte. Adım gerçekten yürüsün diye (DEVİR NEDEN DURDU): ay Dönem Kilidi içindeyse ya da sonraki bir ay mahsup
  * edilmişse (KDV Mahsup Fişi ekranı o durumda mahsubu reddeder) önce o engelin adımı yazılır.
  */
+// 2.5.2 D4a TUR 9 (BM-D4A8-3 (3) — BAŞ MİMAR KARARI, metin): uzun ay listesinde (3'ten çok ay) 'ne oldu' ilk üç ay + "ve N ay daha", tam liste Devir Raporu'nun ayrıntısında
+// (iletinin `tamListe` alanı → report.mjs "Ayrıntı" satırı); 'ne yapmalı' ilk ve son ayı söyler; kilit / sonraki mahsup adımlarındaki ay listeleri de aynı kısaltmayla (ilk – son ay + sayı).
+export const KDV_AY_KISA = 3;
+const monthSpan = months => (months.length > KDV_AY_KISA ? `${monthText(months[0])} ile ${monthText(months.at(-1))} arasındaki ${months.length} ay` : listText(months.map(monthText)));
 export function kdvMahsupsuzIletisi(rows = []) {
   const list = [...rows].sort((a, b) => (a.ay < b.ay ? -1 : a.ay > b.ay ? 1 : 0));
   const later = [...new Set(list.flatMap(row => row.sonrakiMahsuplar || []))].sort();
@@ -93,19 +97,26 @@ export function kdvMahsupsuzIletisi(rows = []) {
   const steps = [];
   if (locked.length) {
     const first = list[0].ay;
-    steps.push(`${listText(locked.map(row => monthText(row.ay)))} Dönem Kilidi içinde; önce Yönetim › Sistem › Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına ${dayText(dayBefore(`${first}-01`))} yazıp Kilitle'yi seçin (kilit geriye alınır)`);
+    steps.push(`${monthSpan(locked.map(row => row.ay))} Dönem Kilidi içinde; önce Yönetim › Sistem › Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına ${dayText(dayBefore(`${first}-01`))} yazıp Kilitle'yi seçin (kilit geriye alınır)`);
   }
-  if (later.length) steps.push(`Sonraki ay${later.length > 1 ? "ların" : "ın"} mahsubu yapılmış (${listText(later.map(monthText))}); önce ${later.length > 1 ? "bu mahsupları en yeniden başlayarak" : "bu mahsubu"} geri alın`);
-  steps.push(`Devirden önce KDV Mahsubu'ndan ${listText(list.map(row => monthAccusative(row.ay)))} ${list.length > 1 ? "sırayla " : ""}mahsup edin, sonra devri yeniden başlatın`);
+  if (later.length) steps.push(`Sonraki ay${later.length > 1 ? "ların" : "ın"} mahsubu yapılmış (${monthSpan(later)}); önce ${later.length > 1 ? "bu mahsupları en yeniden başlayarak" : "bu mahsubu"} geri alın`);
+  const where = DEVIR_TARGETS.kdvMahsup.ekran;
+  steps.push(list.length > KDV_AY_KISA
+    ? `Devirden önce ${where} ile mahsubu yapılmamış ${list.length} ayı, ilki ${monthText(list[0].ay)} ve sonuncusu ${monthText(list.at(-1).ay)} olmak üzere en eskiden başlayarak sırayla mahsup edin, sonra devri yeniden başlatın`
+    : `Devirden önce ${where} ile ${listText(list.map(row => monthAccusative(row.ay)))} ${list.length > 1 ? "sırayla " : ""}mahsup edin, sonra devri yeniden başlatın`);
+  const line = row => `${monthText(row.ay)} KDV mahsubu yapılmamış (Hesaplanan KDV ${tlText(row.hesaplananMinor)}, İndirilecek KDV ${tlText(row.indirilecekMinor)})`;
+  const long = list.length > KDV_AY_KISA;
   return devirIletisi({
     kod: "kdv-mahsup-yapilmamis",
     seviye: "durdurur",
     baslik: list.length > 1 ? "KDV Mahsubu Yapılmamış Aylar Var" : "KDV Mahsubu Yapılmamış Ay Var",
-    neOldu: list.map(row => `${monthText(row.ay)} KDV mahsubu yapılmamış (Hesaplanan KDV ${tlText(row.hesaplananMinor)}, İndirilecek KDV ${tlText(row.indirilecekMinor)})`).join("; "),
+    neOldu: long ? `${list.slice(0, KDV_AY_KISA).map(line).join("; ")}; ve ${list.length - KDV_AY_KISA} ay daha (tam liste Devir Raporu'nun ayrıntısında)` : list.map(line).join("; "),
     neden: "Devredilen yılın günleri yeni yıl dosyasında kapalıdır; mahsup fişi devirden sonra yazılamaz ve devreden KDV yeni yıla geçmez, bu yüzden devir duruyor",
     neYapmali: steps,
     nereye: DEVIR_TARGETS.kdvMahsup,
     ayrinti: list,
+    // Tam liste (yalnız uzun listede): Devir Raporu'nun "Ayrıntı" satırı (report.mjs). Ekrandaki madde kısa kalır.
+    ...(long ? { tamListe: `${list.map(line).join("; ")}.` } : {}),
     guvence: "Verileriniz değişmedi",
   });
 }
@@ -385,7 +396,7 @@ export function devirPreflight(facts = {}, plan = null, { isRoot = false, today 
       kod: "aralik-mahsubu", baslik: "Önce Aralık Mahsubunu Yapın",
       neOldu: `${monthText(offset.ay)} KDV Mahsup Fişi yapılmamış`,
       neden: `Devirden sonra yalnız Devri Yenile ile yapılabilir; ${monthText(offset.ay)} indirilecek ve hesaplanan KDV'si yeni yılın hiçbir mahsubuna girmez`,
-      neYapmali: ["Vergi › KDV Mahsup Fişi'nde Aralık mahsubunu yapın", RESTART],
+      neYapmali: ["Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Aralık mahsubunu yapın", RESTART],
       nereye: DEVIR_TARGETS.kdvMahsup, belirgin: true,
     });
   }

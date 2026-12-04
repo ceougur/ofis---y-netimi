@@ -1,7 +1,7 @@
 // 2.5.2 D4a TUR 8 — İş 2: KDV MAHSUBU ÖN DENETİMİ (S-D4A2-1 = A — KULLANICI KARARI 03.12.2026 06:35 UTC, AYNEN: "ÖNERİNİ UYGULA"; d4a8-tasarim.md §(b)).
 // KURAL (kararın (1)'i): K ve öncesinde dönemi kapanmış, KDV mahsubu yapılmamış her ay devri ön denetimde DURDURUR; Aralık tarihli ama dönemi K'den sonra (Ocak) olan belge durdurma
 // nedeni DEĞİL. CÜMLE (kararın (2)'si, DEVİR NEDEN DURDU): ne oldu "<Ay Yıl> KDV mahsubu yapılmamış (Hesaplanan KDV <tutar>, İndirilecek KDV <tutar>)"; neden — devredilen yılın günleri
-// yeni yıl dosyasında kapalı, mahsup sonradan yazılamaz, devreden KDV yeni yıla geçmez; ne yapmalı "Devirden önce KDV Mahsubu'ndan <Ay Yıl>'ı mahsup edin, sonra devri yeniden başlatın".
+// yeni yıl dosyasında kapalı, mahsup sonradan yazılamaz, devreden KDV yeni yıla geçmez; ne yapmalı "Devirden önce KDV Mahsubu'ndan <Ay Yıl>'ı mahsup edin, sonra devri yeniden başlatın" (D4a TUR 9 — BM-D4A8-2: "KDV Mahsubu'ndan" → "Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile").
 // KABUL (kararın (3)'ü; sayılar ana oturumun ölçüm senaryosundan — Aralık satış KDV 400 / alış KDV 800, Aralık tarihli Ocak dönemli alış KDV 60, Ocak satış KDV 140): mahsupsuzken DURUR;
 // Aralık mahsubundan sonra devir sürer, devirli = devirsiz (KDV Özeti Ocak: önceki dönemden devreden 400,00 TL, sonraki döneme devreden 320,00 TL).
 // Veri programın API'sinden (ders 17); saat sahte (ders 13); sayılar yanıt gövdesinden (ders 3). Beklenen tutarlar ELLE (belgelerin KDV'si %20).
@@ -55,7 +55,7 @@ describe("D4a TUR 8 — İş 2: KDV mahsubu yapılmamış ay devri DURDURUR (S-D
     // Hesaplanan 2.000 × %20 = 400,00; İndirilecek 4.000 × %20 = 800,00 (A-12'nin 60,00'ı Ocak döneminde — Aralık'a girmez).
     assert.equal(item.neOldu, "Aralık 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 400,00 TL, İndirilecek KDV 800,00 TL).");
     assert.equal(item.neden, "Devredilen yılın günleri yeni yıl dosyasında kapalıdır; mahsup fişi devirden sonra yazılamaz ve devreden KDV yeni yıla geçmez, bu yüzden devir duruyor.");
-    assert.deepEqual(item.neYapmali, ["Devirden önce KDV Mahsubu'ndan Aralık 2026'yı mahsup edin, sonra devri yeniden başlatın."]);
+    assert.deepEqual(item.neYapmali, ["Devirden önce Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Aralık 2026'yı mahsup edin, sonra devri yeniden başlatın."]);
     assert.ok(item.nereye?.ekran, "gidilecek yer");
     assert.deepEqual(iletiDenetimi(item), []);
     assert.equal(preview.result.onDenetim.uyarir.some(row => row.kod === "aralik-mahsubu"), false, "aynı şey uyarı olarak ikinci kez söylenmez");
@@ -75,7 +75,7 @@ describe("D4a TUR 8 — İş 2: KDV mahsubu yapılmamış ay devri DURDURUR (S-D
     assert.equal(items.length, 1);
     assert.equal(items[0].baslik, "KDV Mahsubu Yapılmamış Aylar Var");
     assert.equal(items[0].neOldu, "Ekim 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 100,00 TL, İndirilecek KDV 0,00 TL); Kasım 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 200,00 TL, İndirilecek KDV 100,00 TL); Aralık 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 400,00 TL, İndirilecek KDV 800,00 TL).");
-    assert.deepEqual(items[0].neYapmali, ["Devirden önce KDV Mahsubu'ndan Ekim 2026'yı, Kasım 2026'yı ve Aralık 2026'yı sırayla mahsup edin, sonra devri yeniden başlatın."]);
+    assert.deepEqual(items[0].neYapmali, ["Devirden önce Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Ekim 2026'yı, Kasım 2026'yı ve Aralık 2026'yı sırayla mahsup edin, sonra devri yeniden başlatın."]);
     assert.deepEqual(iletiDenetimi(items[0]), []);
 
     // Yalnız "KDV İndirim Dönemi" Ocak olan Aralık belgesi: Aralık'ın kendi KDV'si yok → durdurmaz.
@@ -98,10 +98,10 @@ describe("D4a TUR 8 — İş 2: KDV mahsubu yapılmamış ay devri DURDURUR (S-D
     assert.deepEqual(item.neYapmali, [
       "Ekim 2026 Dönem Kilidi içinde; önce Yönetim › Sistem › Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.09.2026 yazıp Kilitle'yi seçin (kilit geriye alınır).",
       "Sonraki ayın mahsubu yapılmış (Kasım 2026); önce bu mahsubu geri alın.",
-      "Devirden önce KDV Mahsubu'ndan Ekim 2026'yı ve Aralık 2026'yı sırayla mahsup edin, sonra devri yeniden başlatın.",
+      "Devirden önce Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Ekim 2026'yı ve Aralık 2026'yı sırayla mahsup edin, sonra devri yeniden başlatın.",
     ]);
     assert.deepEqual(iletiDenetimi(item), []);
-    const ek = ay => kdvMahsupsuzIletisi([{ ay, hesaplananMinor: 1, indirilecekMinor: 0, kilitli: false, sonrakiMahsuplar: [] }]).neYapmali[0].match(/Mahsubu'ndan (.+?) mahsup/)[1];
+    const ek = ay => kdvMahsupsuzIletisi([{ ay, hesaplananMinor: 1, indirilecekMinor: 0, kilitli: false, sonrakiMahsuplar: [] }]).neYapmali[0].match(/Oluştur ile (.+?) mahsup/)[1];
     assert.deepEqual(["2025-12", "2027-12", "2029-12", "2030-12", "2040-12"].map(ek), ["Aralık 2025'i", "Aralık 2027'yi", "Aralık 2029'u", "Aralık 2030'u", "Aralık 2040'ı"]);
   });
 

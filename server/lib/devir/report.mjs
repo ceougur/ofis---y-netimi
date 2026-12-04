@@ -91,6 +91,8 @@ export function devirReport(plan, preflight = null, { companyLabel = "", measure
       textRow(item.baslik, `${item.seviye === "uyarir" ? "Neden Önemli" : "Neden Duruyor"}: ${item.neden}${item.guvence ? ` ${item.guvence}` : ""}`);
       textRow(item.baslik, `Ne Yapmalı: ${(item.neYapmali || []).map((step, index) => `(${index + 1}) ${step}`).join(" ")}`);
       textRow(item.baslik, `Nereye: ${item.nereye?.ekran || "Yıl Sonu Devri"}`);
+      // 2.5.2 D4a TUR 9 (BM-D4A8-3 (3)): kısaltılmış listenin tamamı (ör. KDV mahsubu yapılmamış 49 ay) — ekranda madde kısa, raporda eksiksiz.
+      if (item.tamListe) textRow(item.baslik, `Ayrıntı: ${item.tamListe}`);
     }
   };
   // D3 tur 4 — uzman görüşü (6) → BAŞ MİMAR KARARI 27.11: raporun BAŞINDA ön izlemeyi hazırlayan, aktarılan kalem sayıları ve uyarılar / istisnalar. Ekran = PDF = Excel: "Özet" bölümünün
