@@ -1,0 +1,1 @@
+komşu parça 0: # tests 715 # pass 715 # fail 0 # cancelled 0 # skipped 0  [kos] 15:25:33 komsu-p0-Europe-Istanbul cikis=0
