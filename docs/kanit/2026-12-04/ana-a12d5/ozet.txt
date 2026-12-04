@@ -1,0 +1,23 @@
+parça 1 başla 20:28:26 yük 2.12 1.66 2.34
+is5 UTC 0
+tarayici UTC 1
+is5 Europe-Istanbul 0
+tarayici Europe-Istanbul 1
+parça 1 bitti 20:28:53 yük 4.21 2.20 2.51
+parça 2 başla 20:28:53 yük 4.21 2.20 2.51
+ESKİ is5 UTC 1
+ESKİ is5 Europe-Istanbul 1
+parça 2 bitti 20:29:02 yük 4.33 2.30 2.53
+tarayici2 UTC 0
+tarayici2 Europe-Istanbul 0
+parça 3 başla 20:29:38 yük 3.86 2.39 2.56
+komsu UTC p1 (77 dosya) 0
+parça 3 bitti 20:34:24 yük 4.85 3.82 3.12
+parça 4 başla 20:34:24 yük 4.85 3.82 3.12
+komsu UTC p2 (77 dosya) 0
+parça 4 bitti 20:43:15 yük 3.77 3.95 3.39
+parça 5 başla 20:43:15 yük 3.77 3.95 3.39
+d5 devir e2e 0
+d5 v251 e2e 0
+d5 dom 0
+parça 5 bitti 20:44:21 yük 5.14 4.23 3.52

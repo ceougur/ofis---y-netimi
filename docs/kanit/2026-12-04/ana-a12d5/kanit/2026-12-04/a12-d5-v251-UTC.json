@@ -1,0 +1,32 @@
+{
+  "ad": "a12-d5-v251-UTC",
+  "komut": "node test/e2e/senaryo-d5-v251-devir-252.mjs",
+  "commit": "7a2b6adc825ae3165b8f7c1ead05e8b1bb12b90c",
+  "dal": "sinama-a12d5",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T20:43:53.874Z",
+  "sure_sn": 11.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 17,
+    "gecen": 17,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-a12/kanit/2026-12-04/a12-d5-v251-UTC.log",
+  "klasor": "/dev/shm/ana-a12",
+  "ham_cikti_sha256": "fb15c1f7d5f767e1f84ee10ded41f860779d86a211215c7f0ed55bb8ad5d7b4f",
+  "ham_cikti_bayt": 2181
+}

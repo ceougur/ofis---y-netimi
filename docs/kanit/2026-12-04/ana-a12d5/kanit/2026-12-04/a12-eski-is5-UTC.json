@@ -1,0 +1,53 @@
+{
+  "ad": "a12-eski-is5-UTC",
+  "komut": "node --test --test-concurrency=1 test/devir-d4a12-is5.test.mjs",
+  "commit": "4c27bbf25ec4be91abcc94d4741cea01de2e067f",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T20:28:54.195Z",
+  "sure_sn": 4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 5,
+    "gecen": 1,
+    "basarisiz": 4,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 4 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4a TUR 12 İş 5 — sıfırlama, devir cümleleri, devir satırı ve Bu Ay toplamları (devirli dosya) › (5d) Genel Bakış 'Bu Ay' giriş / çıkış devir açılışını saymaz; yeni yılda açılan hesabın açılışı sayılır; bakiye devirsiz ile aynı",
+      "konum": "test/devir-d4a12-is5.test.mjs:77:3",
+      "hata": "devirli Bu Ay giriş / çıkış ve bakiye = devirsiz · + actual - expected · ... Skipped lines"
+    },
+    {
+      "ad": "D4a TUR 12 İş 5 — sıfırlama, devir cümleleri, devir satırı ve Bu Ay toplamları (devirli dosya) › (5c) devrin açılış satırı cari detayında düzenlenemez; Ocak tahsilatı düzenlenebilir; doğrudan istek 409 devir-row",
+      "konum": "test/devir-d4a12-is5.test.mjs:88:3",
+      "hata": "devir satırı düzenlenemez: devir-2026-cari-account-525cbbcf-9e28-4733-9743-c856a775de1f-borc-toplami · true !== false (beklenen false, gelen true)"
+    },
+    {
+      "ad": "D4a TUR 12 İş 5 — sıfırlama, devir cümleleri, devir satırı ve Bu Ay toplamları (devirli dosya) › (5b) kapalı kartlı carinin türü ve Ocak'ta işlem görmüş devir evrakının notu devir cümlesini verir (kilit cümlesi değil)",
+      "konum": "test/devir-d4a12-is5.test.mjs:107:3",
+      "hata": "{\"ok\":false,\"error\":\"Bu carinin 31.12.2026 ve öncesinde (kapatılmış dönem) hareketi var; cari türü değiştirilemez. Kapanmış dönemin mizanı değişirdi. Gerekirse yönetici dönem kilidini açmalı.\",\"code\":\"period-locked\",\"lockedUntil\":\"2026-12-31\"} (beklenen , gelen {\"ok\":false,\"error\":\"Bu carinin 31.12.2026 ve öncesinde (kapatılmış dönem) hareketi var; cari türü değiştirilemez. Kapanmış dönemin mizanı değişirdi. Gerekirse yönetici dönem kilidini açmalı.\",\"code\":\"period-locked\",\"lockedUntil\":\"2026-12-31\"})"
+    },
+    {
+      "ad": "D4a TUR 12 İş 5 — sıfırlama, devir cümleleri, devir satırı ve Bu Ay toplamları (devirli dosya) › (5a) Tüm Hareketleri Sil: KDV açılışı ve arşiv başvurusu silinir, kilit devir tabanında (kilit K'den ilerideyken de), devir yılı kaydı aynen; geri yükleme devirli hâli getirir",
+      "konum": "test/devir-d4a12-is5.test.mjs:123:3",
+      "hata": "KDV açılışı silindi · 1 !== 0 (beklenen 0, gelen 1)"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/k252-a12/kanit/2026-12-04/a12-eski-is5-UTC.log",
+  "klasor": "/dev/shm/ana-a12-eski",
+  "ham_cikti_sha256": "922457e52864aed3bd8c6684c45403d8d00516498e0138f69bc7c99ec745ca38",
+  "ham_cikti_bayt": 6959
+}
