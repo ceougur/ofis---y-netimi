@@ -808,21 +808,32 @@
     }
     bitir();
   }
+  // Program yeniden başladı mı: (1) sağlık yanıtının çalışma süresi küçüldü (süreç yeniden açıldı; yanıt { ok, data } sarılı), ya da (2) sunucu yanıt veriyor ve bu şirketin bakım
+  // kaydı kalktı (bakım, yeniden başlatma bekleyişinde sürer — yeni açılışta yoktur; servis yöneticisi uygulamayı aynı süreçte yeniden açtığında çalışma süresi küçülmez).
+  // Üst sınır 2 dk: sonra sonuç arşiv listesinden okunur (orada da yoksa 'durdu' değil, sunucunun cümlesi).
+  const calismaSuresi = async () => {
+    const body = await (await HOF.nativeFetch("/api/health", { cache: "no-store" })).json();
+    const value = Number((body && typeof body === "object" && "data" in body ? body.data : body)?.uptimeSeconds);
+    return Number.isFinite(value) ? value : null;
+  };
   async function yenidenBaslamaBekle(sonra) {
     let before = null;
     try {
-      before = (await (await HOF.nativeFetch("/api/health", { cache: "no-store" })).json()).uptimeSeconds;
+      before = await calismaSuresi();
     } catch {
       before = null;
     }
     const started = Date.now();
     for (;;) {
       await sleep(D5.yoklamaAraligi(document.hidden) * 2);
+      if (Date.now() - started > 120_000) break;
       try {
-        const health = await (await HOF.nativeFetch("/api/health", { cache: "no-store" })).json();
-        if (before === null || Number(health.uptimeSeconds) < Number(before) || Date.now() - started > 120_000) break;
+        const now = await calismaSuresi();
+        if (before !== null && now !== null && now < before) break;
+        const bakim = await HOF.api("/api/admin/maintenance");
+        if (!(bakim?.active || []).some(item => item.companyId === HOF.companyId)) break;
       } catch {
-        before = null; // sunucu kapandı; açılınca biter
+        // sunucu kapalı / açılıyor: bir sonraki turda yeniden bakılır
       }
     }
     return sonra();
