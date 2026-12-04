@@ -24,3 +24,11 @@ Kanıt `docs/kanit/2026-12-04/dy3-d4a10/is1/`.
 
 Eski koddaki kırmızı nedenleri (iki TZ aynı): Cari Mizanı 'strictly deep-equal' (Devir 0, Borç / Alacak dolu); kapı 'evrak vade: evrak bazında eski sapma'; KDV 'kdv-mahsup-yapilmamis (beklenen true, gelen false)' + deep-equal; ekstre / tarihli bakiye / Vade Takip 'strictly equal'; 7a kancası 'devirliKur: kuru koşu bitmedi … Devir Denetimi Tutmadı' → üç alt test 'cancelledByParent'. Hepsi DAVRANIŞ nedeni; dosya / modül / sözdizimi nedeni YOK.
 NOT (DÜŞÜK, raporla AYNI — bulgu değil): on kırmızıdan biri ('49 ay … bölünmesi') yeni yardımcıyı doğrudan çağıran birim testi; tabanda nedeni 'oncekiYilKdvIletisi is not a function' (yardımcı tabanda yok). Davranış dişi aynı dosyanın API bölümlerinde (üç DAVRANIŞ kırmızısı).
+
+## 3. KAYNAK TARAYICILAR + HARF BÜYÜKLÜĞÜ (İş 3)
+Kanıt `docs/kanit/2026-12-04/dy3-d4a10/is3/`.
+| iddia | komut | UTC | İstanbul | çıkış | sonuç |
+|---|---|---|---|---|---|
+| ders 58 tarayıcıları yeşil (rapor §2: fikstürler `.txt`, tarayıcılardan geçer) | `lisans-servisi-izolasyonu`, `platform-tasinabilirlik`, `yazim-duzeni`, `ci-kapi-listesi`, `kanit-araci` (sınama ağacı) | 71 / 71 / 0 / 0 | 71 / 71 / 0 / 0 | 0 / 0 | AYNI |
+| §19 'CI listesine eklenecek: YOK' | `ci-kapi-listesi` | yeşil: testi ci.yml kanıt kayıtları ↔ kapının `--beklenen` listesi, yayın iş akışının e2e senaryoları, `test:kahin-*` betiklerinin CI'de koşması ve Uzun Doğrulama matrisini denetler; tek tek birim test dosyası listesi TUTMAZ — dört yeni test `test/**/*.test.mjs` kalıbıyla `npm test`'e girer | aynı | 0 | AYNI (ekleme yapılmadı) |
+| harf büyüklüğü (ders 33) | `git ls-files \| sort -f \| uniq -di` (sınama ağacı, kanıt commit'lerimle birlikte) | BOŞ | — | — | AYNI (TUR 10 ucundaki `d4a2-ice-UTC.*` / `d4a2-ice-utc.*` çifti birleşimde YOK) |
