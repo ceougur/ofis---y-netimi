@@ -1,0 +1,63 @@
+{
+  "ad": "bkt3-mut-m4-ncari-acilis-saymama-bkt3-cari-listesi-tahsilat-acilis-252-UTC",
+  "komut": "node --test test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs",
+  "commit": null,
+  "dal": null,
+  "kirli": null,
+  "izlenmeyen": null,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T04:51:06.698Z",
+  "sure_sn": 2.2,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 12,
+    "gecen": 6,
+    "basarisiz": 6,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 6 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "S-BKT2-1 = A — Cari Listesi'nin Tahsilat'ı (satır, kart, TOPLAM, N cari, 'Bu Dönemde Ödeme Yapanlar', PDF, Excel) Excel açılışını İÇERİR › Tümü, Bugün: kart 750 · 3 cari (taban 300 · 2); Ayşe (yalnız açılış) satırı 150; kırılımların toplamı = Tahsilat (satır ve kart)",
+      "konum": "test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs:105:3",
+      "hata": "Tahsilat · 3 cari (yalnız açılışı olan Ayşe sayılır) · 2 !== 3 (beklenen 3, gelen 2)"
+    },
+    {
+      "ad": "S-BKT2-1 = A — Cari Listesi'nin Tahsilat'ı (satır, kart, TOPLAM, N cari, 'Bu Dönemde Ödeme Yapanlar', PDF, Excel) Excel açılışını İÇERİR › 'Bu Dönemde Ödeme Yapanlar': yalnız açılışı olan Ayşe GÖRÜNÜR; kart / N cari süzgeçsizle AYNI (taban: Ayşe yok)",
+      "konum": "test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs:121:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "S-BKT2-1 = A — Cari Listesi'nin Tahsilat'ı (satır, kart, TOPLAM, N cari, 'Bu Dönemde Ödeme Yapanlar', PDF, Excel) Excel açılışını İÇERİR › dönem: Dün 50 (açılış dönem dışı); Bu Hafta / Bu Ay / Tarih Aralığı 800; yükleme gününden önceki aralık 50; boş dönem 0 / 0 cari",
+      "konum": "test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs:131:3",
+      "hata": "Bu Hafta: Liste kartı · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "S-BKT2-1 = A — Cari Listesi'nin Tahsilat'ı (satır, kart, TOPLAM, N cari, 'Bu Dönemde Ödeme Yapanlar', PDF, Excel) Excel açılışını İÇERİR › çıktılar: Liste PDF (Yazdır aynı PDF) ve Excel = ekran — satır Tahsilat, TOPLAM, özet 'Tahsilat · 3 cari'; Excel'de kırılım sütunlarının toplamı = Tahsilat; Ödeme Yapanlar'da Ayşe",
+      "konum": "test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs:157:3",
+      "hata": "PDF özeti 'Tahsilat 750,00 TL · 3 cari': Tahsilat · 750,00 TL · 2 cari · Nakit (beklenen true, gelen false)"
+    },
+    {
+      "ad": "ORTA-2 — Grup Özeti 'Bu Dönemde Ödeme Yapanlar' işaretli TOPLAM = işaretsiz TOPLAM (dar kontrolün örneği: Tümü 1.255 / 7 cari) › API (Bugün ve Bu Yıl): Grup Özeti işaretli TOPLAM = işaretsiz TOPLAM, N cari aynı — Tümü 1.255 / 7, Aktif 1.005 / 6 (taban: işaretli 600 / 2)",
+      "konum": "test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs:221:3",
+      "hata": "all period=range&from=2026-10-20&to=2026-10-20: işaretsiz · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "ORTA-2 — Grup Özeti 'Bu Dönemde Ödeme Yapanlar' işaretli TOPLAM = işaretsiz TOPLAM (dar kontrolün örneği: Tümü 1.255 / 7 cari) › Liste: Tümü kartı 1.255 · 7 cari (9 cari listede); Ödeme Yapanlar 7 satır — aynı adlı iki cari AYRI satır (100 / 60), pasif Pelin yalnız Tümü'nde; B Grubu Liste = Grup Özeti = grup raporu = Cari Bazında Tahsilat 410",
+      "konum": "test/bkt3-cari-listesi-tahsilat-acilis-252.test.mjs:233:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/bkt3/kanit/2026-12-04/bkt3-mut-m4-ncari-acilis-saymama-bkt3-cari-listesi-tahsilat-acilis-252-UTC.log",
+  "klasor": "/dev/shm/bkt3-k/mut/m4-ncari-acilis-saymama",
+  "ham_cikti_sha256": "b9b390fa8fbeb351ac4bcbe04d0cf5f8c2439960e427b3713811eed661babac6",
+  "ham_cikti_bayt": 11917
+}

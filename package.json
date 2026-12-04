@@ -109,6 +109,7 @@
     "test:tarih-elle-tarama-252": "node --disable-warning=ExperimentalWarning test/e2e/tarih-elle-tarama-252.mjs",
     "test:senaryo-bkt2-rapor-merkezi-252": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-bkt2-rapor-merkezi-252.mjs",
     "test:senaryo-bkt2-canli-252": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-bkt2-canli-252.mjs",
+    "test:senaryo-bkt3-canli-yukleme-252": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-bkt3-canli-yukleme-252.mjs",
     "test:tarih-form-tarama-252": "node --disable-warning=ExperimentalWarning test/e2e/tarih-form-tarama-252.mjs",
     "test:senaryo-kilit-kural-farki-251": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-kilit-kural-farki-251.mjs",
     "test:senaryo-kilit2-bag-izi-251": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-kilit2-bag-izi-251.mjs",

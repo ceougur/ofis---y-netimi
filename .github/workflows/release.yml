@@ -115,6 +115,7 @@ jobs:
       - run: npm run test:tarih-elle-tarama-252
       - run: npm run test:senaryo-bkt2-rapor-merkezi-252
       - run: npm run test:senaryo-bkt2-canli-252
+      - run: npm run test:senaryo-bkt3-canli-yukleme-252
       - run: npm run test:tarih-form-tarama-252
       - run: npm run test:senaryo-kilit-kural-farki-251
       - run: npm run test:senaryo-kilit2-bag-izi-251

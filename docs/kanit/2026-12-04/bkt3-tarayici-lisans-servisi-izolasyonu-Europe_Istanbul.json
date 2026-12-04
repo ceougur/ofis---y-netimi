@@ -1,0 +1,38 @@
+{
+  "ad": "bkt3-tarayici-lisans-servisi-izolasyonu-Europe_Istanbul",
+  "komut": "node --test test/lisans-servisi-izolasyonu.test.mjs",
+  "commit": "994837f507f7b64745708da579553a642798b6ed",
+  "dal": "worktree-agent-a4ad9071ed93bd098",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T05:30:04.963Z",
+  "sure_sn": 0.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 5,
+    "gecen": 4,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "aynı süreçte gerçek programı açan her createApp çağrısı (test/ + tools/) lisans servisine deneme atamaz",
+      "konum": "test/lisans-servisi-izolasyonu.test.mjs:72:1",
+      "hata": "lisans uygulaması açık, zamanlayıcısı açık createApp çağrıları (startLicenseTimers: false ya da license: { enforce: false } verin) · + actual - expected · + [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/bkt3/kanit/2026-12-04/bkt3-tarayici-lisans-servisi-izolasyonu-Europe_Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a4ad9071ed93bd098",
+  "ham_cikti_sha256": "3c1aac670265615af41f9147670b61555b5531e41ea05eb0d40855dd0d7d55d6",
+  "ham_cikti_bayt": 2785
+}
