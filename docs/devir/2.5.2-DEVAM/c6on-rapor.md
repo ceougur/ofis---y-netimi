@@ -1,7 +1,7 @@
 # Ç6-ÖN — rapor taslağı (2.5.2, iş listesi A madde 18; taban `t252-c6on-taban` = 04cd95816; yedek dalı `claude/ajan-252-c6on`)
 
-SÜREN KOŞU (04.12 ~00:45 UTC başladı): hız durumlarının yeniden kurulması (docs/kanit/2026-12-03/c6on-betik/hiz-hazirla.mjs → /dev/shm/c6ond-hiz/hazir; günlük scratchpad/c6on/hiz-d/hazirla.log), ardından BULGU-1 durumu tur 5 + tur 6 (hiz2.sh; günlükler hiz-tur<n>-*.log, scratchpad/c6on/hiz-d/). Kesilirse yalnız yarım tur yeniden. İlk ajanın hız turları (03.12 21:55 – 04.12 00:11 UTC) kapsayıcı yenilenince kesildi; tur 4 · bulgu1 YARIM.
-Biten: taban sürücü iki TZ (4 başarısız — tabanın bilinen P'leri); yeni sürücü iki TZ (§2); BULGU-1 testi ve sınıf tablosu testi iki TZ, eski kod kırmızısı iki TZ; düzeltme mutantları M1–M3 (§3).
+SÜREN KOŞU: YOK (04.12 00:54 UTC). Hız tur 5 + tur 6 bitti (çıkış 0); /dev/shm/c6ond-* kopyaları silindi. Bütün kanıt commit'te ve yedek dalında.
+Biten: İşler 0–9 ve Kabul A–F BİTTİ; G KOŞULLU (§6-4); H — KÖTÜLEŞEN YOL VAR: (iii) BULGU-1 durumunda Gelir Tablosu ×1,22–1,52 (§5) → DURDUM, karar ana oturumda (§6-5).
 
 ## 0. KESİNTİDEN SONRA (devam ajanı, 04.12.2026; ilk ajan 04.12 ~00:13 UTC'de kesildi — dal ucu 1d89e70b6 = t252-c6on-kesik; ağaçta commit'siz KOD yoktu)
 Her satır koddan / kanıttan / rapordan DOĞRULANDI (kanıt dosyalarının `hukum` alanı okundu; `git diff t252-c6on-taban` ile dosya sınırı denetlendi).
@@ -236,9 +236,53 @@ kasa (2.5.1 verisi: kilit 30.06.2026, Fiş 2026-000001 01.07.2026), PUT /api/adm
 | Kâhin ↔ program | `npm run test:kahin-defter` | iki TZ 187 / 187 (0 fark, 0 yakalanmayan mutasyon) |
 | Muhasebe sürücüsü (81 senaryo; devir senaryoları dahil) | §2 | var olan satırlar 81 / 81 birebir; devir karşılaştırması (kapanış / açılış satırları) bu satırların içinde → sürücü bakımı 7 / SE2 satırları değişmedi (özet sayıları yalnız eklenen mali satırlar kadar arttı) |
 
-## 5. HIZ (temiz-100k, kendi kopyası; flock -x; yük ≤ 2; ABBA)
-SÜREN KOŞU — §5 doldurulacak. Durumlar 2.5.1'in koduyla kuruldu (docs/kanit/2026-12-03/c6on-betik/hiz-hazirla.mjs): kilit eski sürüm benzetimiyle 30.06.2026 (Ç6-HESAP tur 4 / 5 ölçümünün
-yolu; 2.5.1'in kendi ucuyla konan kilit güncel kuralla donuyor, fark çıkmıyor — 'rule-diff-nothing'), Fiş 2026-000001 (01.07.2026, 14 satır; 2.5.1 ucu), BULGU-1: kilit 31.12.2025'e geri (2.5.1 ucu, 200).
+## 5. HIZ (temiz-100k, kendi kopyası; flock -x; her ölçümden hemen önce 1 dk yük ≤ 2; ABBA; n = 5 + ısınma; TZ UTC)
+Durumlar 2.5.1'in GERÇEK koduyla kuruldu (docs/kanit/2026-12-03/c6on-betik/hiz-hazirla.mjs; v2.5.1 bootVersion): kilit eski sürüm benzetimiyle 30.06.2026 (Ç6-HESAP tur 4 / 5 ölçümünün
+yolu; 2.5.1'in kendi ucuyla konan kilit güncel kuralla donuyor, fark çıkmıyor — 'rule-diff-nothing'), Fiş 2026-000001 (01.07.2026, 14 satır; 2.5.1 ucu, 200), BULGU-1: kilit 31.12.2025'e geri
+(2.5.1 ucu, 200). Tur 5–6 için durumlar devam ajanınca YENİDEN kuruldu: aynı çıktı (Fiş 2026-000001, 14 satır, 200 / 200; hiz-hazirla-d.txt). Okumalar: Bilanço 08.10.2026; Gelir Tablosu
+01.01–08.10.2026 ('yıl'), 01.07–08.10.2026 ('ikinci yarı', fiş dönemin içinde), 01.01–30.06.2026 ('ilk yarı', fiş dönemin dışında). Taban 04cd95816 (ayrı kopya), yeni = Ç6-ÖN ürün kodu
+(tur 1–4: ilk ajanın ağacı, 1d89e70b6 ile aynı ürün kodu; tur 5–6: 717c331b0 — ürün kodu aynı, aradaki commit'ler yalnız belge / kanıt).
+
+TUR ve GEÇERLİLİK (hiz_ozet2.py: kayıt 'çıkış 0' ile kapanmalı; kabuğun VE ölçüm betiğinin başta okuduğu 1 dk yük ≤ 2):
+| Tur | Sıra | Saat (UTC) | Kilitsiz | Fiş | BULGU-1 | Commit |
+|---|---|---|---|---|---|---|
+| 1 | taban → yeni | 03.12 21:55–22:06 | GEÇERLİ | GEÇERLİ | GEÇERLİ | 0c2af3153 |
+| 2 | yeni → taban | 22:33–22:35 (kilitsiz); fiş + BULGU-1 23:47–23:55 (ilk denemenin taban · fiş kaydı 22:37 YARIM — 30 dk sınırı) | GEÇERLİ | GEÇERLİ | GEÇERLİ | 1d89e70b6 (kilitsiz), 7b086a4bc (kalanı; kesintiden önce commit'siz kalmıştı) |
+| 3 | taban → yeni | 23:54–00:04 | GEÇERLİ | GEÇERLİ | GEÇERSİZ (taban: betiğin başta okuduğu yük 2,14) | 7b086a4bc |
+| 4 | yeni → taban | 04.12 00:04–00:11 | GEÇERLİ | GEÇERLİ | YARIM (yeni kaydı 'çıkış' satırsız, 'ilk yarı' yazılmamış; taban başlamadı — kesinti ~00:13) | 7b086a4bc |
+| 5 | taban → yeni | 00:47–00:50 | — | — | GEÇERLİ | 2db656c10 |
+| 6 | yeni → taban | 00:50–00:54 | — | — | GEÇERLİ | 2db656c10 |
+Özel kilit (tur 5–6): istek 00:30:12, alındı 00:47:28 — bekleme 17 dk 16 sn (başka ajanın paylaşılan kilitli test parçası; bekleme ölçümün 30 dk sınırından AYRI: `flock -x -w 7200` dışta, her tur
+`timeout -k 5 1800` içte). Her ölçümün yükü günlükte (başta / sonda); geçerli ölçümlerin başta 1 dk yükü 0,95–1,90.
+
+SONUÇ (ortanca ms, taban / yeni; oran = yeni / taban, yalnız iki yanı GEÇERLİ turlar; 'özet' = yanıtın sha256'sı):
+| Durum | Okuma | geçerli tur | taban (en az – en çok ortanca) | yeni | oran ortancası | oran aralığı | yanıt taban = yeni | Hüküm |
+|---|---|---|---|---|---|---|---|---|
+| (i) kilitsiz | Bilanço | 4 | 3775–4219 | 3766–4252 | 0,997 | 0,982–1,038 | EVET | kötüleşme yok |
+| (i) kilitsiz | GT yıl | 4 | 2510–2635 | 2509–2821 | 1,017 | 1,000–1,071 | EVET | kötüleşme yok (kod yolu değişmedi — kapsam yok → eski dal) |
+| (i) kilitsiz | GT ikinci yarı | 4 | 2440–2606 | 2466–2766 | 1,024 | 1,001–1,062 | EVET | kötüleşme yok (aynı) |
+| (ii) fiş dönem içinde | Bilanço | 4 | 4520–4989 | 4587–4929 | 1,000 | 0,982–1,018 | EVET | KÖTÜLEŞMEDİ |
+| (ii) fiş dönem içinde | GT yıl | 4 | 3122–3424 | 3201–3357 | 1,017 | 0,950–1,028 | EVET | KÖTÜLEŞMEDİ (BİLİNEN SINIR ×1,12–1,20 aynen) |
+| (ii) fiş dönem içinde | GT ikinci yarı | 4 | 3146–3529 | 3194–3414 | 0,996 | 0,967–1,015 | EVET | KÖTÜLEŞMEDİ |
+| (ii) fiş dönem dışında | GT ilk yarı | 4 | 2508–2750 | 2558–2687 | 0,995 | 0,965–1,020 | EVET | kötüleşme yok |
+| (iii) BULGU-1 | Bilanço | 4 | 4206–5060 | 4305–4877 | 0,977 | 0,938–1,023 | EVET | kötüleşme yok |
+| (iii) BULGU-1 | **GT yıl (fiş içinde)** | 4 | 2350–2768 | 3140–3850 | **1,364** | **1,219–1,483** | EVET | **KÖTÜLEŞTİ** (+0,6–1,1 sn) |
+| (iii) BULGU-1 | **GT ikinci yarı (fiş içinde)** | 4 | 2152–2743 | 3171–3828 | **1,421** | **1,335–1,517** | EVET | **KÖTÜLEŞTİ** (+0,8–1,1 sn) |
+| (iii) BULGU-1 | GT ilk yarı (fiş dışında) | 4 | 2217–2803 | 2138–2776 | 0,999 | 0,923–1,114 | EVET | kötüleşme yok |
+Olay döngüsü en çok: (iii) GT yeni 10–15 ms (taban 9–15 ms) — istek boyunca döngü tıkanmıyor. Tam tablo: docs/kanit/2026-12-03/c6on-hiz/hiz-ozet-tur1-6.md.
+
+HÜKÜM — KÖTÜLEŞEN YOL VAR → DURDUM (görev metni: "kötüleşen yol varsa DUR ve raporla"; ürün koduna dokunmadım):
+- (iii) BULGU-1 durumunda (yalnız 2.5.1'den gelen veride oluşabilir: etkin fiş + kilit fişin yılının başından önce) fişi içeren Gelir Tablosu ×1,22–1,52 yavaş (100 bin veride ~2,4 sn → ~3,2–3,8 sn).
+  Neden: düzeltilen dal bu durumda güncel türetmeyi (`ledger.build`), karma yevmiyeyi ve kapsamın tamamının donmuş toplamını (`frozenSums("" → kapsam)`) okuyup KALAN'ı hesaplıyor (tasarım
+  notunda öngörülen 'seyrek durumun maliyeti'). Mutlak süre (ii)'nin BİLİNEN SINIR bandıyla aynı mertebede (fiş durumunda GT yıl yeni 3,2–3,4 sn; BULGU-1'de 3,1–3,9 sn).
+- AMA bu 100 bin veride yanıt taban ile BAYT BAYT AYNI (özet e40dbde9…, 2a286a0b… iki yanda): KALAN hesabı `exact: false` dönüyor (alt defter farkı; ÇIKARIM: aynı t'deki Bilanço 'Kural Değişikliği Farkı'nı KALAN
+  biçiminde değil, yıl satırlı HAM biçimde yazıyor — `exact: true` olsaydı KALAN satırları ya da 'Kural Farkı Düzeltildi' bilgi satırı çıkardı; ham ayrıntıda alt defter hesapları 102 / 108 var —; Bilanço 'Kural Değişikliği Farkı'nı HAM farkla, yıl satırlarıyla yazıyor: "2022 · 102 (102.00): −605.352,80 TL" …; hiz-neden-yeni.txt) ve `ruleFacts` ham farkı yazıyor — Gelir
+  Tablosu'nun bu dönemde donmuş kısmı yok → ham fark BOŞ → neden YOK. Yani bu veride ek süre kullanıcıya görünür bir şey kazandırmıyor ve BULGU-1'in görünen belirtisi (Gelir Tablosu'nda neden
+  yok, Bilanço'da var) alt defter farkı alt durumunda SÜRÜYOR. Karar §6-5.
+- (i) ve (ii) KÖTÜLEŞMEDİ (dört geçerli turun hepsinde oran ≤ 1,071; (ii)'nin BİLİNEN SINIR'ı aynen).
+- Kural sapması (açıkça): tur 5–6'nın DURUM HAZIRLAMASI (ölçüm değil) 1 dk yük 5,57 ve `free -g` boş 1 GB iken başlatıldı (ortak kural: yük > 4'te tek seferlik bekle, boş < 2 GB'ta 100 bin
+  kopyası açma) — hazırlama 00:2x'te ~30 sn sürdü, çıkış 0; ölçümler ayrı ve yük ≤ 2'de. Başka ajanın koşusunu etkilemiş olabilir; ölçüm sonuçlarını etkilemez.
+
 
 ## 6. BAŞ MİMAR KARARI GEREKİYOR
 1. KALAN = 0 iken ham neden de yoksa bilgi satırı (iki etkin fiş, kilit dönem başından önce; t = 20.10.2026): bugünkü tek işlev (`ruleFacts`) "ham neden yoksa bilgi satırı da yok"
@@ -260,6 +304,19 @@ yolu; 2.5.1'in kendi ucuyla konan kilit güncel kuralla donuyor, fark çıkmıyo
    bayt sürer + kasa testine "Gelir Tablosu'nun nedeni KALAN ile (Bilanço ile aynı)" denetimi. Denendi (ayrı kopya): düzeltilmiş kodda 17 / 17 iki TZ; eski kodda 16 / 17 iki TZ, kırmızı
    "BULGU-1: Gelir Tablosu'nun nedeni KALAN ile (Bilanço ile aynı)". Bu yama birleşmeden dal CI'de KIRMIZI olur (beklenti bilerek değişiyor — ders 28: beklentisi değişen test koşulup
    yeşili görülmeli).
+5. HIZ — KÖTÜLEŞEN YOL (§5; devam ajanı DURDU): BULGU-1 durumunda fişi içeren Gelir Tablosu ×1,22–1,52 (100 bin veride ~2,4 → ~3,2–3,8 sn; Bilanço ve fiş dışındaki dönem
+   etkilenmiyor; (i) / (ii) kötüleşmedi). Aynı veride yanıt taban ile bayt bayt aynı: KALAN `exact: false` (alt defter farkı) → tasarım §11.2 "neden BUGÜNKÜ gibi ham farkla yazılır" →
+   Gelir Tablosu'nun bu dönemde ham farkı boş → neden YOK; aynı t'de Bilanço neden gösteriyor (ham, yıl satırlı). Yani BULGU-1'in görünen belirtisi ALT DEFTER FARKI alt durumunda
+   düzeltmeden sonra da sürüyor ve ek süre bu alt durumda görünür bir sonuç üretmiyor. Bu alt durum kalıcı testte YOK (BULGU-1 testinin dört sınıfı `exact: true`; ilk ajanın DOĞRULANMADI
+   satırı) — 100 bin veride ölçüm sırasında görüldü (hiz-neden-yeni.txt; 2.5.1'in koduyla kurulmuş veri).
+   Seçenekler (görünüm + hız; para / tutar DEĞİŞMİYOR — tablo tutarları iki yolda aynı):
+   (a) Böyle kalsın: durum yalnız 2.5.1'den gelen veride oluşur (2.5.2 409 ile reddediyor), mutlak süre (ii)'nin BİLİNEN SINIR bandında (GT yıl: (ii) yeni 3,2–3,4 sn, (iii) yeni
+       3,1–3,9 sn) → hız BİLİNEN SINIR'a; alt defter alt durumunda Gelir Tablosu nedensiz → BİLİNEN SINIR.
+   (b) Alt defter alt durumunda (`exact: false`, kapsam < dönem yılı başı, fiş dönemin içinde) Gelir Tablosu da neden yazsın: kapsamın tamamının ham farkının 6 / 7 ve 153 satırları
+       (Bilanço'nun yazdığı ham satırların tablo hesaplarına düşen kısmı) — süre (a) ile aynı, görünür sonuç var; `ruleFacts` / §11.2 metni değişir (yeni temiz tur + dar kontrol).
+   (c) Hız için: alt defter farkının varlığını tam türetmeden önce ucuz bir yoldan (ör. kilidin / Mutabakat Testi'nin saklanan sonucu) bilip `exact: false`'ta okumayı atlamak — tasarım
+       ister, DOĞRULANMADI (böyle bir saklanan sonucun varlığı bu turda okunmadı).
+   ÖNERİ: (b) + hızda (a) (seyrek, yalnız 2.5.1 verisi, (ii) bandında) — karar ana oturumun / baş mimarın; ürün kodu bu turda DEĞİŞMEDİ.
 
 ## 7. KULLANICIYA SORULMALI
 S-C6ON-1 — Kilit kaldırılmış + etkin Kural Farkı Düzeltme Fişi (yalnız 2.5.1'den gelen veride oluşabilir; 2.5.2 kilidin kaldırılmasını 409 ile reddediyor). Bugün: Gelir Tablosu ve
@@ -293,9 +350,10 @@ Kâhine YAZILMADI (ders 40); karar metinleri §2.4'te.
 ## 10. SONRAKİ SÜRÜME (20.11 kuralı) / DOĞRULANMADI / DENENMEYEN / BİLİNEN SINIRLAR
 SONRAKİ SÜRÜME: Defter Türü ayarının senaryo başına alınması (§6-3 b); devir planı carilerin `ORDER BY id` (rastgele kimlik) sırası — sürücüde gürültü (çoklu küme ile karşılaştırıldı),
 program davranışı değil; kâhinin `hesaplanmadi` alanının program karşılığı yok (81 senaryoda hep false).
-DOĞRULANMADI: yaygın programların kilitsiz düzeltme fişi davranışı (S-C6ON-1); alt defter farkı (`exact: false`) + kilit dönem başından önce kurgusu kurulmadı.
+DOĞRULANMADI: yaygın programların kilitsiz düzeltme fişi davranışı (S-C6ON-1); §6-5 (c)'deki 'ucuz yol' (saklanan sonuç) var mı — okunmadı. Alt defter farkı (`exact: false`) + kilit dönem başından önce: kalıcı testte KURULMADI; 100 bin hız verisinde GÖRÜLDÜ (Gelir Tablosu nedensiz, Bilanço ham nedenli; taban = yeni bayt bayt) → §6-5.
 DENENMEYEN: Gelir Tablosu ekranı yok (Ç6-EKRAN) — ekran yürüyüşü / ekran görüntüsü YOK; Windows (CI'de görülecek); e2e senaryo-kilit-kural-farki-251 (CI e2e listesinde);
 eşdeğerlikte kurulamayan 21 durum (fiş yazılacak fark yok / Açılış Olabilir onayı bekliyor) — kilitsiz / fişsiz durumları karşılaştırıldı.
+BİLİNEN SINIRLAR (§6-5 (a) seçilirse ek): BULGU-1 durumunda fişi içeren Gelir Tablosu 100 bin veride ×1,22–1,52 (~3,2–3,8 sn); alt defter farkı alt durumunda Gelir Tablosu nedensiz.
 BİLİNEN SINIRLAR: kalemsiz iade (rastgele 1/2/3/7) stok değerine bağlı mali satırlar ÖLÇÜLEMEDİ (devirdeki sınırın aynısı); s87 519 ÖLÇÜLEMEDİ (var olan OLC-S87).
 
 ## 11. CI LİSTESİNE EKLENECEK / KILAVUZ
