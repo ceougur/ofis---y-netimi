@@ -1,0 +1,1 @@
+kilit parça A UTC (M1,M2,M3,M4,M5,M6,M7,M8,M9,M10,M11,M12): # tests 12 # pass 10 # fail 2  [kos] 15:06:59 kmut-A-UTC cikis=1 toplam_sn=182
