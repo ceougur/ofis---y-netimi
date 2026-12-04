@@ -1,0 +1,32 @@
+{
+  "ad": "dy1-sema-kapisi-bs7-UTC",
+  "komut": "npm run test:sema-kapisi-bs7",
+  "commit": "8f054bae89ebfac9858ac6cd9152f137afc1a394",
+  "dal": "dy1-sinama",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T09:22:15.754Z",
+  "sure_sn": 10.8,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 12,
+    "gecen": 12,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/dy1/kanit/2026-12-04/dy1-sema-kapisi-bs7-UTC.log",
+  "klasor": "/dev/shm/dy1-sin",
+  "ham_cikti_sha256": "8ef8494e51bfab797d0bbd1d388e4ef875ea25e3647ab71a366e9ad163344781",
+  "ham_cikti_bayt": 1271
+}
