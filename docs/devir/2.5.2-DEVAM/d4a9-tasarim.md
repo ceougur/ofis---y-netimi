@@ -9,7 +9,7 @@ Taban `t252-d4a9-taban` = 634d859e5 (D4a TUR 8 ucu). Yedek dalı `claude/ajan-25
 - DEVIR-PLANI G14 (3): ekstre: "Borç Toplamı" / "Alacak Toplamı" (açık kalemler düşülmüş) + açık kalemler …
 - D3-D4-TASARIM G2 satırı: "G2 cari net açılış (iki satır / tek satır), defterde tek net madde (KG-17 / M3) | … | Satır türü HAZIR; "devir satırları defterde cari başına tek net madde" kuralı YOK → D4 (defter kuralı, `routes/ledger.mjs:313` build)".
 
-### Yeniden üretim (tabanda; küçük senaryo `test/devir-d4a9-kg17.test.mjs` — iki TZ aynı; ham `docs/kanit/2026-12-04/d4a9-is1/taban-kg17-utc.txt`)
+### Yeniden üretim (tabanda; küçük senaryo `test/devir-d4a9-kg17.test.mjs` — iki TZ aynı; ham `docs/kanit/2026-12-04/d4a9-is1/ara-taban-kg17-utc.txt (geliştirme sırasındaki ilk ölçüm; kesin kırmızı eski-kg17-*.txt)`)
 Senaryo (K = 31.12.2026): A çok satırlı borçlu müşteri (borç 1.000 + 2.000 + 3.000, tahsilat 800 + 1.700 + 1.000 → 2.500 borçlu; açık kalem Borç Yaz 01.09 2.500), B alacaklı müşteri
 (borç 300, tahsilat 500 → 200 alacaklı), T tedarikçi (Alacak Yaz 1.500, ödeme 600 → 900 alacaklı; açık kalem 900), O Diğer / 336 (borç 400, tahsilat 100 → 300; açık kalem 300),
 S şüpheli müşteri (borç 1.000, 600'ü Şüpheliye Al → 128; kalan açık kalem 400), Z kapanmış (borç 500, tahsilat 500 → satır yok). Kasa açılışı 50.000.
