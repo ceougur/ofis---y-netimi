@@ -1,0 +1,411 @@
+{
+ "load": "1.27 2.64 3.05",
+ "drafts": 424,
+ "failed": 0,
+ "olcum": {
+  "devirsiz-genelBakis": {
+   "status": 200,
+   "ms": [
+    10570,
+    135,
+    133
+   ],
+   "medyan": 135,
+   "donguEnCok": 10570,
+   "ozet": "8ab25614a7a78741",
+   "satir": null,
+   "url": "/api/workspace/overview"
+  },
+  "devirsiz-cariDetay": {
+   "status": 200,
+   "ms": [
+    182,
+    176,
+    171
+   ],
+   "medyan": 176,
+   "donguEnCok": 174,
+   "ozet": "45e6c163a4b37ca5",
+   "satir": null,
+   "url": "/api/workspace/accounts/account-d002cfb7-3833-49e3-bf65-2efc30940e4f"
+  },
+  "devirsiz-evrakKarti": {
+   "status": 200,
+   "ms": [
+    4,
+    2,
+    1
+   ],
+   "medyan": 2,
+   "donguEnCok": 0,
+   "ozet": "4df2685c06984dbf",
+   "satir": null,
+   "url": "/api/workspace/cheques/cheque-dd57c1dd-844e-4351-ac53-d93b860b7352"
+  },
+  "devirli-genelBakis": {
+   "status": 200,
+   "ms": [
+    625,
+    37,
+    35
+   ],
+   "medyan": 37,
+   "donguEnCok": 624,
+   "ozet": "7078d74b5ed53d73",
+   "satir": null,
+   "url": "/api/workspace/overview"
+  },
+  "devirli-cariDetay": {
+   "status": 200,
+   "ms": [
+    13,
+    12,
+    9
+   ],
+   "medyan": 12,
+   "donguEnCok": 0,
+   "ozet": "f47c7b3277e0f8cb",
+   "satir": null,
+   "url": "/api/workspace/accounts/account-caf2ff1d-4d85-4508-a41f-248ddfae844d"
+  },
+  "devirli-evrakKarti": {
+   "status": 200,
+   "ms": [
+    2,
+    1,
+    1
+   ],
+   "medyan": 1,
+   "donguEnCok": 0,
+   "ozet": "427e83302763fe24",
+   "satir": null,
+   "url": "/api/workspace/cheques/cheque-dd57c1dd-844e-4351-ac53-d93b860b7352"
+  },
+  "devirli-cariTuru": {
+   "status": 409,
+   "ms": [
+    3
+   ],
+   "donguEnCok": 0,
+   "kod": "devir-account-type"
+  },
+  "devirli-sifirla": {
+   "status": 200,
+   "ms": [
+    650
+   ],
+   "donguEnCok": 0,
+   "kilit": "",
+   "vat": 3
+  }
+ },
+ "mahsup": [
+  {
+   "month": "2021-01",
+   "status": 409
+  },
+  {
+   "month": "2021-02",
+   "status": 409
+  },
+  {
+   "month": "2021-03",
+   "status": 409
+  },
+  {
+   "month": "2021-04",
+   "status": 409
+  },
+  {
+   "month": "2021-05",
+   "status": 409
+  },
+  {
+   "month": "2021-06",
+   "status": 409
+  },
+  {
+   "month": "2021-07",
+   "status": 409
+  },
+  {
+   "month": "2021-08",
+   "status": 409
+  },
+  {
+   "month": "2021-09",
+   "status": 409
+  },
+  {
+   "month": "2021-10",
+   "status": 409
+  },
+  {
+   "month": "2021-11",
+   "status": 409
+  },
+  {
+   "month": "2021-12",
+   "status": 409
+  },
+  {
+   "month": "2022-01",
+   "status": 409
+  },
+  {
+   "month": "2022-02",
+   "status": 409
+  },
+  {
+   "month": "2022-03",
+   "status": 409
+  },
+  {
+   "month": "2022-04",
+   "status": 409
+  },
+  {
+   "month": "2022-05",
+   "status": 409
+  },
+  {
+   "month": "2022-06",
+   "status": 409
+  },
+  {
+   "month": "2022-07",
+   "status": 409
+  },
+  {
+   "month": "2022-08",
+   "status": 409
+  },
+  {
+   "month": "2022-09",
+   "status": 409
+  },
+  {
+   "month": "2022-10",
+   "status": 200
+  },
+  {
+   "month": "2022-11",
+   "status": 200
+  },
+  {
+   "month": "2022-12",
+   "status": 200
+  },
+  {
+   "month": "2023-01",
+   "status": 200
+  },
+  {
+   "month": "2023-02",
+   "status": 200
+  },
+  {
+   "month": "2023-03",
+   "status": 200
+  },
+  {
+   "month": "2023-04",
+   "status": 200
+  },
+  {
+   "month": "2023-05",
+   "status": 200
+  },
+  {
+   "month": "2023-06",
+   "status": 200
+  },
+  {
+   "month": "2023-07",
+   "status": 200
+  },
+  {
+   "month": "2023-08",
+   "status": 200
+  },
+  {
+   "month": "2023-09",
+   "status": 200
+  },
+  {
+   "month": "2023-10",
+   "status": 200
+  },
+  {
+   "month": "2023-11",
+   "status": 200
+  },
+  {
+   "month": "2023-12",
+   "status": 200
+  },
+  {
+   "month": "2024-01",
+   "status": 200
+  },
+  {
+   "month": "2024-02",
+   "status": 200
+  },
+  {
+   "month": "2024-03",
+   "status": 200
+  },
+  {
+   "month": "2024-04",
+   "status": 200
+  },
+  {
+   "month": "2024-05",
+   "status": 200
+  },
+  {
+   "month": "2024-06",
+   "status": 200
+  },
+  {
+   "month": "2024-07",
+   "status": 200
+  },
+  {
+   "month": "2024-08",
+   "status": 200
+  },
+  {
+   "month": "2024-09",
+   "status": 200
+  },
+  {
+   "month": "2024-10",
+   "status": 200
+  },
+  {
+   "month": "2024-11",
+   "status": 200
+  },
+  {
+   "month": "2024-12",
+   "status": 200
+  },
+  {
+   "month": "2025-01",
+   "status": 200
+  },
+  {
+   "month": "2025-02",
+   "status": 200
+  },
+  {
+   "month": "2025-03",
+   "status": 200
+  },
+  {
+   "month": "2025-04",
+   "status": 200
+  },
+  {
+   "month": "2025-05",
+   "status": 200
+  },
+  {
+   "month": "2025-06",
+   "status": 200
+  },
+  {
+   "month": "2025-07",
+   "status": 200
+  },
+  {
+   "month": "2025-08",
+   "status": 200
+  },
+  {
+   "month": "2025-09",
+   "status": 200
+  },
+  {
+   "month": "2025-10",
+   "status": 200
+  },
+  {
+   "month": "2025-11",
+   "status": 200
+  },
+  {
+   "month": "2025-12",
+   "status": 200
+  },
+  {
+   "month": "2026-01",
+   "status": 200
+  },
+  {
+   "month": "2026-02",
+   "status": 200
+  },
+  {
+   "month": "2026-03",
+   "status": 200
+  },
+  {
+   "month": "2026-04",
+   "status": 200
+  },
+  {
+   "month": "2026-05",
+   "status": 200
+  },
+  {
+   "month": "2026-06",
+   "status": 200
+  },
+  {
+   "month": "2026-07",
+   "status": 200
+  },
+  {
+   "month": "2026-08",
+   "status": 200
+  },
+  {
+   "month": "2026-09",
+   "status": 200
+  },
+  {
+   "month": "2026-10",
+   "status": 200
+  },
+  {
+   "month": "2026-11",
+   "status": 200
+  },
+  {
+   "month": "2026-12",
+   "status": 200
+  }
+ ],
+ "onIzleme2Ms": 16126,
+ "onIzleme2State": "done",
+ "onIzleme2Durdurur": [],
+ "dryMs": 46672,
+ "dryState": "done",
+ "dryKirmizi": [],
+ "onIzleme3Ms": 13400,
+ "onIzleme3State": "done",
+ "onIzleme3Durdurur": [],
+ "takasMs": 43823,
+ "takasState": "done",
+ "takasNedenler": null,
+ "yeniYilMutabakatMs": 2232,
+ "yeniYilMutabakat": {
+  "toplam": 92,
+  "yesil": 92,
+  "kirmizi": []
+ },
+ "loadEnd": "1.55 1.89 2.55"
+}
