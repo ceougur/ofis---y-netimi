@@ -381,6 +381,11 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     // Birincil anahtar aralığıyla okunur (devirsiz dosyada boş; tarama yok).
     const devirOpenings = new Map();
     for (const entry of store.all("SELECT id, plan_id AS planId, amount, date, opening FROM plan_entries WHERE id >= 'devir-' AND id < 'devir.' AND opening = 1 AND kind = 'in'")) if (isDevirCardEntry(entry)) devirOpenings.set(entry.planId, entry);
+    // 2.5.2 D4a TUR 10 — İş 1 (7a; BM-D4A9-4 (3)): devir kartında kalan Excel açılışı (K'den SONRA yüklenmiş, Kayıt Tarihi ≤ K — yeni yılda yalnız Tahsilat okumaları için İZ) K'de ödenmiş
+    // sayılıp devrin net satırına girdi (devir/plan-reader.mjs cardsAt excelIzMinor) — accountLedger'daki gibi carinin bakiyesine ikinci kez alacak yazılmaz (lib/accounts.mjs izCredit). Yalnız devir
+    // kartı olan dosyada okunur (devirsiz dosyada sorgu yok).
+    const devirIz = new Map();
+    if (devirOpenings.size) for (const row of store.all("SELECT e.plan_id AS planId, SUM(e.amount) AS amount FROM plan_entries e JOIN plans p ON p.id = e.plan_id WHERE e.plan_id IN (SELECT value FROM json_each(?)) AND e.opening = 1 AND e.kind = 'in' AND NOT (e.id >= 'devir-' AND e.id < 'devir.') AND COALESCE(p.import_id, '') <> '' AND COALESCE(p.covers_balance, 0) = 0 GROUP BY e.plan_id", JSON.stringify([...devirOpenings.keys()]))) devirIz.set(row.planId, roundMoney(Number(row.amount) || 0));
     // 2.3.0 İz 1.6 (plan §3.11b/5): cari başına açık şüpheli alacak (TL) — listede "Şüpheli" rozeti, ANLIK DURUM alacak toplamında ayrı satır.
     // Şüpheli hiç kullanılmamışsa tek sorgu, boş (lib/bank/doubtful.mjs doubtfulOpenByAccount).
     // TEK ADAY HIZ (t3hiz): ids'li çağrıda (kartın bakiye / sınır okuması, yazım yanıtı) yalnız o carilerin şüphelisi — önceden her çağrıda bütün şirketin ayırıcısı koşuyordu.
@@ -409,7 +414,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         const devirOpening = devirOpenings.get(plan.id);
         planDebit += plan.coversBalance || devirOpening ? 0 : total;
         // 2.5.0 Ç7b tur 3b: kapalı kartın düşülen kalanı TEK yardımcıdan (eski kuralda paid + max(0, tutar − paid) = bugünkü max(tutar, paid); Borçta Kalsın'da 0).
-        planCredit += devirOpening ? paid - roundMoney(Number(devirOpening.amount) || 0) + (devirClosedAtK(plan, devirOpening) ? 0 : waivedOf(plan, paid)) : paid + waivedOf(plan, paid);
+        planCredit += devirOpening ? paid - roundMoney(Number(devirOpening.amount) || 0) - (devirIz.get(plan.id) || 0) + (devirClosedAtK(plan, devirOpening) ? 0 : waivedOf(plan, paid)) : paid + waivedOf(plan, paid);
         if (plan.status !== "closed") {
           // S129 = A: "Taksitten Kalan" (liste, PDF, Excel) kart penceresinin Kalan'ıyla aynı — kullanıcı isteğinde kuyruktan; iç çağıranlarda (kuyruk okunmaz) kartın kendi hesabı.
           const view = tykAll && plans()?.shownTotalsOf ? plans().shownTotalsOf(plan, tykAll.get(row.id)) : null;
