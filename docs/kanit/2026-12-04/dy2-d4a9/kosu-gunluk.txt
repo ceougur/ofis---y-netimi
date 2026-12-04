@@ -40,3 +40,7 @@
 [11:03:22] bitti dy2-m9-kapi-europe-istanbul-3 cikis=1
 [11:03:22] basla dy2-m9-kapi-utc-3 TZ=UTC kopya=/dev/shm/dy2-m9 yuk=3.87 3.77 3.91 bellek=8G
 [11:03:25] bitti dy2-m9-kapi-utc-3 cikis=1
+[11:04:09] basla dy2-tarayici-utc TZ=UTC kopya=/dev/shm/dy2-sin yuk=4.34 3.92 3.95 bellek=7G
+[11:04:14] bitti dy2-tarayici-utc cikis=0
+[11:04:14] basla dy2-tarayici-europe-istanbul TZ=Europe/Istanbul kopya=/dev/shm/dy2-sin yuk=4.71 4.00 3.98 bellek=7G
+[11:04:20] bitti dy2-tarayici-europe-istanbul cikis=0

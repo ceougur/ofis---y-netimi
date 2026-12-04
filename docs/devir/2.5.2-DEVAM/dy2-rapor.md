@@ -72,3 +72,11 @@ M9: ayrı kopya `/dev/shm/dy2-m9` = 483e628e0^ (2e3f009b3; kimlik düzeltmesinde
 
 Sonuç: 9 / 9 yakalandı, iki TZ — raporla AYNI. Yaşayan mutant YOK.
 GÖZLEM (DÜŞÜK; yalnız mutant kodunda görüldü, karar ana oturumda): M2'de devrin "Devir Denetimi Tutmadı" iletisindeki "İlk 3 fark" listesinin SIRASI TZ'ye göre değişiyor (aynı üç fark, farklı sıra). Kullanıcıya giden iletinin sırası bozuk defterde bile belirli olmalı mı — bu turun kapsamı dışında; ürün kodu okunmadı.
+
+## 7. KAYNAK TARAYICILAR (iş 7 — ders 58)
+Komut: `node --test --test-concurrency=1 test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/yazim-duzeni.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs`, sınama ağacı; kayıt `dy2-tarayici-utc` / `-europe-istanbul`.
+| koşu | raporda | DY2 UTC | DY2 İstanbul | sonuç |
+|---|---|---|---|---|
+| beş tarayıcı | "TAM `npm test` parçalarında koşar" (§3a; ayrı kayıt yok) | 71 / 71, çıkış 0 (fail 0, iptal 0, atlanan 0) | 71 / 71, çıkış 0 | YEŞİL (rapor iddiasıyla çelişmez) |
+| CI LİSTESİ (§17: "eklenecek YOK — beş yeni test `test/**/*.test.mjs` kalıbıyla `npm test`'e girer") | — | `ci-kapi-listesi` YEŞİL: denetimleri ci.yml'deki kanıt kayıtları ↔ kapının `--beklenen` listesi, arayüz senaryoları (e2e) ve `test:kahin-*` betikleri üzerine; `.test.mjs` birim dosyası için ayrı ad İSTEMİYOR. TUR 9'un beş yeni dosyası `.test.mjs` (e2e değil) → listeye ekleme gerekmiyor | aynı | AYNI |
+| harf büyüklüğü çakışması (`git ls-files` → `sort -f` → `uniq -di`; iş listesi D BM-CI-2) | — | BOŞ (0 satır) | — | TEMİZ |
