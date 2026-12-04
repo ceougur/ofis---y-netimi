@@ -117,3 +117,39 @@ ekranı D5'te). Kararın (2)'si nereyi "Vergi › KDV Mahsubu" yazıyor. Hedef b
 ### BM-D4A8-2 — KDV mahsubunun gidilecek yeri
 ÖNERİ: `DEVIR_TARGETS.kdvMahsup.ekran` = "Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur" (gerçek yol; 'aralik-mahsubu' uyarısı da düzelir); D5 ekranı `tax:vat-offset` hedefini KDV Mahsup Fişi
 penceresine bağlar. Kararın cümlesindeki "KDV Mahsubu'ndan" (ne yapmalı) AYNEN kalır.
+
+## 10. KULLANICIYA SORULMALI
+
+### S-D4A8-1 — K'de POS'la satılıp Ocak'ta iade edilen tahsilat (BM-D4A8-1 kabul edilirse açılır; uç durum)
+Durum (İş 0 alt durum "iade-ocak"): 30.12 800 TL POS satışı (komisyon 20, valör 04.01), 03.01.2027'de 400 TL'si POS İadesi (oransal komisyon iadesi 10). Devirsiz dosyada: Ocak 108 B 10 /
+A 790, 653 Ocak A 10, 102 780. Devirli dosyada ≤K satışın cari olayı arşivde — iade formunun "Asıl POS İşlemi" listesi satışı göstermez (pos.mjs JOIN), iadenin cari tarafı (müşteriye
+alacak) ≤K olaydan okunur.
+- A (ÖNERİ): devirli dosyada da iade asıl satışa bağlanabilsin — liste devir tabanı öncesi satışı olay olmadan da gösterir, cari kaynağı satışın kendi carisi (pos_sales'te) okunur; sayılar
+  devirsizle aynı (Ocak 108 B 10 / A 790, 653 A 10). Kod pos.mjs'te (sınır dışı — BM-D4A8-1 (2)).
+- B: Ocak'ta iade edilen ≤K POS satışı varsa (ya da bekleyen POS tahsilatı varsa) devir yine durur ('pos-bekleyen' aynen) — Aralık sonunda POS'la satış yapan şirkette devir Ocak başında
+  yapılamaz (sürücüde 4 rastgele senaryonun 1'i bu sınıra takılıyordu — TUR 7 §14).
+- C: Uç durum böyle kalsın (BİLİNEN SINIR olarak yazılır): iade, satış kimliğiyle (asıl işlem listesinden değil) yapılır; sayı aynı.
+Yaygın programlarda nasıl: doğrulanmadı (belgesi / ekranı okunmadı — REFERANS PROGRAMLAR kuralı).
+
+## 11. BM-K4A-1 (1) YENİDEN ÜRETİM (KOD YOK — d4a8-tasarim.md (c); iki TZ aynı)
+
+| alt durum | bugün | cümle (AYNEN) | KİLİT 4b-2'den sonra gereken |
+|---|---|---|---|
+| (A) etkin fiş K−1'i ya da öncesini düzeltiyor (kilit 30.06 → fiş 01.07.2026 → kilit K) | yeni fark yokken ön izleme DURDURUR boş — gereksiz durma YOK; yeni fark 2.000,00 iken yalnız 'Kural Farkı Eski Yılda Düzeltilmeli', adımlarda Ters Kaydet YOK, adımlar sırayla yürüyor | — (TUR 7 BM-K2-1 ile KAPANDI) | — |
+| (B) etkin fiş YENİ YILDA (kilit K → fiş 01.01.2027), kilit fişin tarihinden ileride (31.01.2027); yeni fark | ileti ÇIKIŞSIZ (bulgu SÜRÜYOR) | ilk adım "Önce Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş 2027-000001 (01.01.2027) fişini Ters Kaydet ile geri alın; fiş etkinken kilit 30.12.2026 gününe alınamaz." → Ters Kaydet 409 "Ters Kayıt Fişi 01.01.2027 tarihli; 31.01.2027 ve öncesi kapatılmış (kilitli) dönemdir." | ileti / ipucu kilidin ŞİMDİKİ yerine göre (S-DKK4A-1 = A): önce "kilit 31.12.2026" adımı, sonra Ters Kaydet, sonra kilit 30.12 → fiş 31.12 → kilit 31.01.2027 (sunucunun kendi kilit iletisinin yürüyen sırası) — devir ön denetimi KİLİT 4b-2'nin tek işlevini kullanır |
+
+## 12. GÖÇ
+Göç 64 KULLANILMADI (İş 2 yeni tablo / sütun istemedi — `vat_offsets`, `invoices.vat_period`, `settings` okunur).
+
+## 13. v2.5.1 ZİNCİRİ (İş 3) — SONRAKİ DEVİR TURUNA
+Yapılmadı: İş 1'in BM-D4A8-1'e takılması ve İş 2'nin komşu / mutasyon / kâhin / hız / tam test kanıtı zamanı aldı; v2.5.1 zincirinin İş 1 (Aralık sonu POS satışı) parçası BM-D4A8-1 kararına
+bağlı. Kalan adım AYNEN TUR 7 İş 4'ün tanımı (iki şirket, 12+ ay, binlerce satır, /dev/shm'de üretim, tohum + komut; İş 2'nin KDV mahsubu yapılmış ayları dahil) → §SONRAKİ DEVİR TURUNA.
+
+## 14. KURU BİRLEŞİM (`git merge-tree --write-tree HEAD <etiket>`, 04.12 ~02:10 UTC, HEAD a84b8eb82 — ürün kodu sonraki commit'lerde değişmedi)
+
+| etiket | sonuç |
+|---|---|
+| t252-k4b1-uc | ÇAKIŞMASIZ (ağaç cb7915780) |
+| t252-bkt2-uc | ÇAKIŞMASIZ (ağaç 98482777d) |
+| t252-se2-sinama1 | ÇAKIŞMASIZ (ağaç dbf56eec2) |
+| t252-c6on-uc | ÇAKIŞMASIZ (ağaç c2d3651fc) |
