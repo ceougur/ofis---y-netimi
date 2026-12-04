@@ -74,6 +74,11 @@ page.on("request", request => {
 });
 const failedRequests = [];
 page.on("requestfailed", request => failedRequests.push({ path: new URL(request.url()).pathname, at: Date.now() }));
+// Ağ gelince yapılan istek BAŞARIYLA biten istekten sayılır ve işaret unroute'tan ÖNCE konur: unroute ile işaret arasındaki boşlukta gelen
+// yeniden bağlanmanın isteği de sayılsın (04.12 mutasyon koşusunda T adımı bu boşluk yüzünden bir kez 0 saydı — ürün değil, test yarışı).
+const finishedRequests = [];
+page.on("requestfinished", request => finishedRequests.push({ path: new URL(request.url()).pathname, at: Date.now() }));
+const finishedSince = (mark, re) => finishedRequests.filter(item => item.at >= mark && re.test(item.path)).length;
 let passed = 0;
 let failed = 0;
 const ok = (cond, what) => {
@@ -167,15 +172,15 @@ try {
   while (!failedRequests.some(item => item.at >= markK && OVERVIEW.test(item.path)) && Date.now() < deadline) await pause(100);
   const failedK = failedRequests.filter(item => item.at >= markK && OVERVIEW.test(item.path)).length;
   ok(failedK >= 1, `kopuklukta A'nın kart isteği düştü: ${failedK} (zorla üretim ön koşulu — ders 20)`);
-  await page.unroute("**/api/workspace/overview*");
   const beforeK = await counters();
   const markK2 = Date.now();
+  await page.unroute("**/api/workspace/overview*");
   await nextHellos(1);
   await pause(2500);
   const afterK = await counters();
   const textK = await pulseText();
   const helloK = afterK.hello.slice(beforeK.hello.length);
-  const reqK = countSince(markK2, OVERVIEW);
+  const reqK = finishedSince(markK2, OVERVIEW);
   console.log(`    yeniden bağlanma (resumed): ${JSON.stringify(helloK)} · eşitleme ${afterK.resync - beforeK.resync} · istekler ${byPath(requests.filter(item => item.at >= markK2))}`);
   ok(helloK.length >= 1 && helloK.every(Boolean), `yeniden bağlanma kaldığı yerden sürdü (resumed): ${JSON.stringify(helloK)}`);
   ok(reqK >= 1, `ağ gelince kart yeniden istendi: ${reqK} (taban 0)`);
@@ -241,12 +246,11 @@ try {
   const failedT = failedRequests.filter(item => item.at >= markT && ROWS.test(item.path)).length;
   ok(failedT >= 1, `kopuklukta tablo yenilemesi düştü: ${failedT} (ön koşul)`);
   await pause(Math.max(0, markT + 10000 - Date.now()));
-  await page.unroute(rowsUrl);
-  await pause(300);
   const markT2 = Date.now();
+  await page.unroute(rowsUrl);
   await nextHellos(1);
   await pause(2500);
-  const reqT = requests.filter(item => item.at >= markT2 && ROWS.test(item.path)).length;
+  const reqT = finishedSince(markT2, ROWS);
   ok(reqT >= 1, `ağ gelince tablo yeniden istendi: ${reqT} (taban 0; kopuklukta düşen ${failedRequests.filter(item => item.at >= markT && ROWS.test(item.path)).length})`);
   table.push(["Kayıtlar tablosu", reqT, "—"]);
 
@@ -265,11 +269,11 @@ try {
   const deadlineL = Date.now() + 8000;
   while (!failedRequests.some(item => item.at >= markL && item.path === "/api/workspace/accounts") && Date.now() < deadlineL) await pause(100);
   ok(failedRequests.some(item => item.at >= markL && item.path === "/api/workspace/accounts"), "kopuklukta liste yenilemesi düştü (ön koşul)");
-  await page.unroute(/\/api\/workspace\/accounts\?/);
   const markL2 = Date.now();
+  await page.unroute(/\/api\/workspace\/accounts\?/);
   await nextHellos(1);
   await pause(2500);
-  const reqL = countSince(markL2, /^\/api\/workspace\/accounts$/);
+  const reqL = finishedSince(markL2, /^\/api\/workspace\/accounts$/);
   ok(reqL >= 1 && money(await aliCell()) === 650, `ağ gelince liste tazelendi: istek ${reqL}, Ali ${await aliCell()} (beklenen 650; tabanda da yeşil — Cari Listesi bu yolda eski kalmıyordu, kapsam satırı)`);
   table.push(["Cari Listesi (Tahsilat Dönemi Bugün)", reqL, await aliCell()]);
   await shot("L-cari-listesi-kopukluktan-sonra");
@@ -303,11 +307,11 @@ try {
   const deadlineR = Date.now() + 8000;
   while (!failedRequests.some(item => item.at >= markR && /report-center\/cari-tahsilat/.test(item.path)) && Date.now() < deadlineR) await pause(100);
   ok(failedRequests.some(item => item.at >= markR && /report-center\/cari-tahsilat/.test(item.path)), "kopuklukta ön izleme yenilemesi düştü (ön koşul)");
-  await page.unroute("**/api/workspace/report-center/cari-tahsilat*");
   const markR2 = Date.now();
+  await page.unroute("**/api/workspace/report-center/cari-tahsilat*");
   await nextHellos(1);
   await pause(3000);
-  const reqR = countSince(markR2, /report-center\/cari-tahsilat/);
+  const reqR = finishedSince(markR2, /report-center\/cari-tahsilat/);
   ok(reqR >= 1 && money(await footTotal()) === 675, `ağ gelince ön izleme tazelendi: istek ${reqR}, Toplam ${await footTotal() || "(tablo yok)"} (beklenen 675; taban: istek 0)`);
   table.push(["Rapor Merkezi (Cari Bazında Tahsilat)", reqR, await footTotal()]);
   await shot("R-rapor-merkezi-kopukluktan-sonra");
