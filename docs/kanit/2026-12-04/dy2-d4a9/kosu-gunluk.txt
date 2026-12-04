@@ -52,3 +52,8 @@
 [11:17:58] bitti dy2-esd-sin-UTC cikis=1
 [11:17:58] basla dy2-esd-cal-UTC TZ=UTC kopya=/dev/shm/dy2-cal yuk=5.35 4.91 4.34 bellek=7G
 [11:23:17] bitti dy2-kahin-cari-europe-istanbul cikis=0
+[11:25:25] bitti dy2-esd-cal-UTC cikis=1
+[11:25:25] basla dy2-esd-cal-Europe-Istanbul TZ=Europe/Istanbul kopya=/dev/shm/dy2-cal yuk=3.05 4.20 4.30 bellek=8G
+[11:33:04] bitti dy2-esd-cal-Europe-Istanbul cikis=1
+[11:33:04] basla dy2-esd-sin-Europe-Istanbul TZ=Europe/Istanbul kopya=/dev/shm/dy2-sin yuk=5.22 3.64 3.84 bellek=8G
+[11:35:30] bitti dy2-tam-p2 cikis=0
