@@ -11,7 +11,8 @@
 //   "iade kartın SON taksitini öder" → taksit 3 ödenmiş, taksit 2 açık (kırmızı: açık taksitin vadesi 01.04 değil 01.03);
 //   "kilit duyarlılığı yok — her iade kartı korur" → 'kilitten ÖNCE iade' satırında kart 900 (kırmızı; doğrusu bugünkü 600);
 //   "işaret yok sayılır (2.5.1 iadesi de korunur)" → son blokta tahsilat düzenlemesinden sonra kart 900'e BÜYÜR (kırmızı; doğrusu 600 kalır);
-//   "Düzenle'de kural atlanır" → 'iade Düzenle' satırında kart küçülür (kırmızı); "< ↔ ≤ (kilit günü)" → 'iade KİLİT GÜNÜNDE' satırında kart 900 (kırmızı; kilitli dönemdeki iade bugünkü gibi).
+//   "Düzenle'de kural atlanır" → 'iade Düzenle' satırında kart küçülür (kırmızı); "iadenin gününde < ↔ ≤ (kilit günü)" → 'iade KİLİT GÜNÜNDE' satırında kart 900 (kırmızı; kilitli dönemdeki iade bugünkü gibi);
+//   "faturanın gününde ≤ yerine <" (kilit GÜNÜNDEKİ fatura kural dışı) → 'fatura KİLİT GÜNÜNDE' satırında kart 600 (kırmızı; doğrusu 900 — fatura ≤ L).
 // Lisans servisi yok (ders 30). Sayılar API yanıtından ve veri tabanından (ders 3).
 import assert from "node:assert/strict";
 import { cpSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
@@ -33,19 +34,19 @@ const okOf = async (label, promise) => {
   return res.data;
 };
 
-// Veriyi kurar (api: { get, post, put } — banka-210-ortak ya da surumler.mjs apiOf). iadeDate: iadenin günü; lockFirst: kilit iadeden ÖNCE konur.
-async function kur(api, { iadeDate = "2027-01-10", lockFirst = true } = {}) {
+// Veriyi kurar (api: { get, post, put } — banka-210-ortak ya da surumler.mjs apiOf). iadeDate: iadenin günü; lockFirst: kilit iadeden ÖNCE konur; fDate / tDate: faturanın ve kart tahsilatının günü.
+async function kur(api, { iadeDate = "2027-01-10", lockFirst = true, fDate = "2026-12-01", tDate = "2026-12-10" } = {}) {
   const ids = {};
   ids.C = (await okOf("cari", api.post("/api/workspace/accounts", { name: "Kart İade Kilit", type: "customer", registeredOn: "2026-10-01" }))).id;
   const f = await okOf("taksitli fatura", api.post("/api/workspace/invoices", {
-    kind: "sale", accountId: ids.C, issueDate: "2026-12-01", lines: [{ name: "Hizmet", qty: 3, unitPrice: 300, discountRate: 0, vatRate: 0 }],
+    kind: "sale", accountId: ids.C, issueDate: fDate, lines: [{ name: "Hizmet", qty: 3, unitPrice: 300, discountRate: 0, vatRate: 0 }],
     payment: { ...pay, rest: "installments", installments: { count: 3, firstDue: "2027-02-01" } }, force: true, cashForce: true,
   }));
   ids.F = f.id;
   ids.P = f.planId || f.plan?.id;
   assert.ok(ids.P, "faturanın kendi kartı açıldı");
   ids.line = f.lines?.[0]?.id || (await okOf("fatura", api.get(`/api/workspace/invoices/${ids.F}`))).lines[0].id;
-  ids.T = (await okOf("kart tahsilatı", api.post(`/api/workspace/plans/${ids.P}/entries`, { kind: "in", amount: "300", method: "cash", date: "2026-12-10", cashForce: true }))).entryId;
+  ids.T = (await okOf("kart tahsilatı", api.post(`/api/workspace/plans/${ids.P}/entries`, { kind: "in", amount: "300", method: "cash", date: tDate, cashForce: true }))).entryId;
   assert.ok(ids.T, "kart tahsilatının kimliği");
   if (lockFirst) await okOf("kilit", api.put("/api/admin/period-lock", { lockedUntil: "2026-12-31", force: true }));
   ids.R = (await okOf("iade", api.post("/api/workspace/invoices", { kind: "sale_return", accountId: ids.C, originalId: ids.F, issueDate: iadeDate, lines: [{ originLineId: ids.line, qty: 1 }], payment: {}, force: true }))).id;
@@ -108,6 +109,11 @@ describe("KİLİT TUR 4b-3 — BM 2 (S-KS35-2 = A): kilitten sonraki iade kilitl
     const out = await oku(ctx.api, ctx.store, ids);
     assert.deepEqual([out.dbTotal, out.dbItems, out.balance, out.remaining], [90000, [30000, 30000, 30000], 0, 0], JSON.stringify(out));
     assert.equal(ctx.store.get("SELECT json_extract(payment_json, '$.lockAwareReturn') AS v FROM invoices WHERE id = ?", ids.R).v, 1, "Düzenle'den sonra işaret yerinde");
+  });
+  cell("fatura KİLİT GÜNÜNDE (31.12; tahsilat 31.12) → 10.01 iade: kart 900, bakiye 300 (fatura ≤ L — kural içinde)", async ctx => {
+    const ids = await kur(ctx.api, { fDate: "2026-12-31", tDate: "2026-12-31" });
+    const out = await oku(ctx.api, ctx.store, ids);
+    assert.deepEqual([out.dbTotal, out.dbItems, out.balance, out.remaining], [A.dbTotal, A.dbItems, A.balance, 30000], JSON.stringify(out));
   });
   cell("iade iptal: kart 900, bakiye 600", async ctx => {
     const ids = await kur(ctx.api);
