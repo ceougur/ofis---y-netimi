@@ -1,0 +1,129 @@
+TAP version 13
+# (node:28378) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28378) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: mutabakat motoru yıl dönümü (2.4.8 MZ; sahte saat 22.01.2027, çizelge 15.12.2026 → 22.01.2027)
+    # Subtest: tohum 39: geçen yıl tarihli, geçen yılın serisinde daha geç belgesi olmayan kronoloji denemesi ret beklemez; her işlem ve iki yılın numara sırası tutarlı
+    not ok 1 - tohum 39: geçen yıl tarihli, geçen yılın serisinde daha geç belgesi olmayan kronoloji denemesi ret beklemez; her işlem ve iki yılın numara sırası tutarlı
+      ---
+      duration_ms: 8008.771405
+      type: 'test'
+      location: '/dev/shm/ana-k4b3-taban/test/mutabakat-yil-donumu.test.mjs:48:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        [
+         {
+          "at": "işlem 320 (satis, 2027-01-04)",
+          "problems": [
+           "  fatura FIS2026000000001 2026-12-17: ödenecek undefined açık 0 ödenen 8884.68 · kapatanlar 2026-12-21:7482.18:linked:Fatura | 2027-01-04:734.2:linked:Fatura | 2026-12-25:668.3:auto:Tahsilat",
+           "Taksit kartı Müşteri 6 T39 (plan-ba544a70-56b5-4fb6-b55c-d8ba7c942a1e, fatura invoice-7377dbff-f0a7-4a8d-9bf6-2bba8dcab9b0, durum closed): program 668.3/0 · model 1402,50/0,00 · taksitler [2027-01-22:668.3/668.3] · tahsilatlar []"
+          ]
+         }
+        ]
+        + actual - expected
+        
+        + [
+        +   {
+        +     at: 'işlem 320 (satis, 2027-01-04)',
+        +     problems: [
+        +       '  fatura FIS2026000000001 2026-12-17: ödenecek undefined açık 0 ödenen 8884.68 · kapatanlar 2026-12-21:7482.18:linked:Fatura | 2027-01-04:734.2:linked:Fatura | 2026-12-25:668.3:auto:Tahsilat',
+        +       'Taksit kartı Müşteri 6 T39 (plan-ba544a70-56b5-4fb6-b55c-d8ba7c942a1e, fatura invoice-7377dbff-f0a7-4a8d-9bf6-2bba8dcab9b0, durum closed): program 668.3/0 · model 1402,50/0,00 · taksitler [2027-01-22:668.3/668.3] · tahsilatlar []'
+        +     ]
+        +   }
+        + ]
+        - []
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+        0:
+          at: 'işlem 320 (satis, 2027-01-04)'
+          problems:
+            0: '  fatura FIS2026000000001 2026-12-17: ödenecek undefined açık 0 ödenen 8884.68 · kapatanlar 2026-12-21:7482.18:linked:Fatura | 2027-01-04:734.2:linked:Fatura | 2026-12-25:668.3:auto:Tahsilat'
+            1: 'Taksit kartı Müşteri 6 T39 (plan-ba544a70-56b5-4fb6-b55c-d8ba7c942a1e, fatura invoice-7377dbff-f0a7-4a8d-9bf6-2bba8dcab9b0, durum closed): program 668.3/0 · model 1402,50/0,00 · taksitler [2027-01-22:668.3/668.3] · tahsilatlar []'
+      operator: 'deepStrictEqual'
+      stack: |-
+        yilDonumuKosusu (file:///dev/shm/ana-k4b3-taban/test/mutabakat-yil-donumu.test.mjs:31:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///dev/shm/ana-k4b3-taban/test/mutabakat-yil-donumu.test.mjs:49:20)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+# (node:28378) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: tohum 29: geçen yılın serisinde daha geç belge varken geçen yıl tarihli belge yine 400 chronology ile reddedilir; her işlem tutarlı
+    not ok 2 - tohum 29: geçen yılın serisinde daha geç belge varken geçen yıl tarihli belge yine 400 chronology ile reddedilir; her işlem tutarlı
+      ---
+      duration_ms: 5116.388309
+      type: 'test'
+      location: '/dev/shm/ana-k4b3-taban/test/mutabakat-yil-donumu.test.mjs:52:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        [
+         {
+          "at": "işlem 265 (banka-fis, 2026-12-31)",
+          "problems": [
+           "  fatura FIS2026000000004 2026-12-20: ödenecek undefined açık 0 ödenen 956.51 · kapatanlar 2026-12-31:478.26:linked:Fatura | 2026-12-25:478.25:auto:Taksit kartından artan ödeme",
+           "Taksit kartı Müşteri 6 T29 (plan-037b0b6f-0035-4260-b337-a9544da6fb27, fatura invoice-f896f97c-769f-41c9-bf8d-6a5b37b2b95b, durum closed): program 478.25/0 · model 956,51/0,00 · taksitler [2027-01-22:478.25/478.25] · tahsilatlar []"
+          ]
+         }
+        ]
+        + actual - expected
+        
+        + [
+        +   {
+        +     at: 'işlem 265 (banka-fis, 2026-12-31)',
+        +     problems: [
+        +       '  fatura FIS2026000000004 2026-12-20: ödenecek undefined açık 0 ödenen 956.51 · kapatanlar 2026-12-31:478.26:linked:Fatura | 2026-12-25:478.25:auto:Taksit kartından artan ödeme',
+        +       'Taksit kartı Müşteri 6 T29 (plan-037b0b6f-0035-4260-b337-a9544da6fb27, fatura invoice-f896f97c-769f-41c9-bf8d-6a5b37b2b95b, durum closed): program 478.25/0 · model 956,51/0,00 · taksitler [2027-01-22:478.25/478.25] · tahsilatlar []'
+        +     ]
+        +   }
+        + ]
+        - []
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+        0:
+          at: 'işlem 265 (banka-fis, 2026-12-31)'
+          problems:
+            0: '  fatura FIS2026000000004 2026-12-20: ödenecek undefined açık 0 ödenen 956.51 · kapatanlar 2026-12-31:478.26:linked:Fatura | 2026-12-25:478.25:auto:Taksit kartından artan ödeme'
+            1: 'Taksit kartı Müşteri 6 T29 (plan-037b0b6f-0035-4260-b337-a9544da6fb27, fatura invoice-f896f97c-769f-41c9-bf8d-6a5b37b2b95b, durum closed): program 478.25/0 · model 956,51/0,00 · taksitler [2027-01-22:478.25/478.25] · tahsilatlar []'
+      operator: 'deepStrictEqual'
+      stack: |-
+        yilDonumuKosusu (file:///dev/shm/ana-k4b3-taban/test/mutabakat-yil-donumu.test.mjs:31:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///dev/shm/ana-k4b3-taban/test/mutabakat-yil-donumu.test.mjs:53:20)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 1 - mutabakat motoru yıl dönümü (2.4.8 MZ; sahte saat 22.01.2027, çizelge 15.12.2026 → 22.01.2027)
+  ---
+  duration_ms: 13126.445695
+  type: 'suite'
+  location: '/dev/shm/ana-k4b3-taban/test/mutabakat-yil-donumu.test.mjs:47:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 2
+# suites 1
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13570.489856
+
+[kanit] başarısız testler (2):
+  ✖ mutabakat motoru yıl dönümü (2.4.8 MZ; sahte saat 22.01.2027, çizelge 15.12.2026 → 22.01.2027) › tohum 39: geçen yıl tarihli, geçen yılın serisinde daha geç belgesi olmayan kronoloji denemesi ret beklemez; her işlem ve iki yılın numara sırası tutarlı [test/mutabakat-yil-donumu.test.mjs:48:3] — [ · { · "at": "işlem 320 (satis, 2027-01-04)", (beklenen , gelen )
+  ✖ mutabakat motoru yıl dönümü (2.4.8 MZ; sahte saat 22.01.2027, çizelge 15.12.2026 → 22.01.2027) › tohum 29: geçen yılın serisinde daha geç belge varken geçen yıl tarihli belge yine 400 chronology ile reddedilir; her işlem tutarlı [test/mutabakat-yil-donumu.test.mjs:52:3] — [ · { · "at": "işlem 265 (banka-fis, 2026-12-31)", (beklenen , gelen )
+
+[kanit] snm7-k4b3taban-yil-donumu-Europe-Istanbul: BAŞARISIZ (çıkış 1; 2 başarısız, 0 iptal) · çıkış 1 · 0/2 geçti, 2 başarısız, 0 iptal, 0 atlanan · commit 3905bf9 +1 değişmiş dosya +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4

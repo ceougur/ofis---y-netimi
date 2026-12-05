@@ -1,0 +1,17 @@
+ok 1 - W1 devir planı ≤K belgeye mahsubun TAMAMINI ayırsın (kendi payı değil — taban okuması) — YAKALANDI (kırmızı test 14 / 24)
+ok 2 - W3 devirli dosyada ≤K taraf (devir kalemi) mahsubun tamamını alsın (K'deki açığıyla sınırlanmasın) — YAKALANDI (kırmızı test 1 / 24)
+ok 3 - W4 devirli tek taraflı kural yalnız iki taraf da kuyrukta iken (arşivdeki karşı belge atlansın) — YAKALANDI (kırmızı test 6 / 24)
+ok 4 - W5 devirli tek taraflı kural alış yönünde atlansın (kilitsiz taraf satış iken) — YAKALANDI (kırmızı test 6 / 24)
+ok 5 - W12 devirli dosyada kesilen kısım bağsız para kalemi olmasın (kaybolur) — YAKALANDI (kırmızı test 8 / 24)
+ok 6 - W13 devirli dosyada kesilen kalem ≤K tarafın yönünde değil kilitsiz tarafın yönünde olsun — YAKALANDI (kırmızı test 1 / 24)
+ok 7 - Z1 MODEL: kural kalksın (BM-MZ4B3-1 öncesi model — kilit varken yazılan iade de kartı küçültür) — YAKALANDI (kırmızı test 2 / 2)
+ok 8 - Z2 MODEL: ölçü yazım anı yerine güncel kilit (karar dışı dal — kilitsiz yazılan iade de kartı korur) — YAKALANDI (kırmızı test 2 / 2)
+not ok 9 - Z3 MODEL: sınır — kilit GÜNÜNDEKİ fatura kural dışı (≤ yerine <) — YAŞIYOR (çıkış 0, kırmızı 0 / 2)
+# tests 9
+# pass 8
+# fail 1
+
+[kanit] başarısız testler (1):
+  ✖ Z3 MODEL: sınır — kilit GÜNÜNDEKİ fatura kural dışı (≤ yerine <) — YAŞIYOR (çıkış 0, kırmızı 0 / 2)
+
+[kanit] snm7-mut-B: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 8/9 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit 5ac280c +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4

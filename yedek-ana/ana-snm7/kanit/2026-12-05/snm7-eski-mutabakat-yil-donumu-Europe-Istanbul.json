@@ -1,0 +1,32 @@
+{
+  "ad": "snm7-eski-mutabakat-yil-donumu-Europe-Istanbul",
+  "komut": "node --test --test-concurrency=1 test/mutabakat-yil-donumu.test.mjs",
+  "commit": "fddd92c56f409d048f374d23ae3628d01a1443df",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T10:40:43.940Z",
+  "sure_sn": 41.6,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 2,
+    "gecen": 2,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/ana-snm7/kanit/2026-12-05/snm7-eski-mutabakat-yil-donumu-Europe-Istanbul.log",
+  "klasor": "/dev/shm/ana-snm",
+  "ham_cikti_sha256": "e5db7d24a9fb1c8d74a0bd921882930b0070e7f4a0b54a9c2df6a9656ea1f425",
+  "ham_cikti_bayt": 2251
+}

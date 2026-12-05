@@ -1,0 +1,50 @@
+TZ Europe/Istanbul · kod /dev/shm/ana-snm7
+  ✓ veri tabanı (kilitsiz yazılan iade): kart 600, taksitler 01.02 300 · 01.04 300 ([["2027-02-01",300],["2027-04-01",300]])
+  ✓ veri tabanı: kilitsiz yazılan iadenin işareti false
+  ✓ veri tabanı: kart 900, üç taksit 300 (900 · [["2027-02-01",300],["2027-03-01",300],["2027-04-01",300]])
+  ✓ veri tabanı: iade 2.5.2 işaretli
+
+■ 1 Taksit kartı (fatura F'nin kendi kartı)
+  satırlar: [["1.","01.02.2027","₺300,00","₺300,00","₺0,00","Ödendi","✎×"],["2.","01.03.2027","₺300,00","₺300,00","₺0,00","Ödendi","₺✎×"],["3.","01.04.202776 gün kaldı","₺300,00","","₺300,00","Bekliyor","₺✎×"]]
+  ✓ ekranda üç taksit (3)
+  ✓ her taksitin tutarı 300,00 (₺300,00 · ₺300,00 · ₺300,00)
+  ✓ taksit 3 (01.04.2027) kalan 300,00 (01.04.202776 gün kaldı · kalan ₺300,00)
+  ✓ kart penceresinde 900,00 (kart toplamı) görünür
+
+■ 2 Fatura kartı
+  ✓ fatura kartında 900,00
+  API: açık 300 · kendi açığı -
+  ✓ fatura kalanı 300,00 (API 300)
+
+■ 3 Faturalar (liste — Açık Faturalar)
+  satırlar: ["01.12.202610:00 FIS2026000000001Satış Faturası Kart İade Kilit EkranHizmet Satışı Taksitte ₺900,00 ₺300,00"]
+  API pay=open: [{"number":"FIS2026000000001","open":300}]
+  ✓ fatura F Açık Faturalar'da (pay=open)
+
+■ 4 Cari kartı
+  API: bakiye 300 · gecikmiş 0
+  ✓ cari bakiyesi 300,00, gecikmiş 0
+  ✓ cari kartında 300,00 görünür
+
+■ 5 Vade Takip
+  ekranda cari: e)₺450,00 VadeKimden / KimeKaynakAçıklamaTahsil EdilecekÖdenecek01.04.202776 günKart İade Kilit EkranTaksit3. taksitKart 1₺300,0001.04.202776 günKart İade Kilitsiz EkranTaksit2. taksit (kalan)Kart 2₺150,00 Satıra tıklayın: kaynağı açılır (t
+  ✓ Vade Takip ekranında cari ve 300,00
+  API preset=open: [["2027-04-01",300]]
+  ✓ Vade Takip (açık): 300,00 (300)
+
+■ 6 Taksit kartı — iade KİLİTSİZKEN yazıldı, kilit sonra, tahsilat düzenlendi (S-K4B3-2 = B)
+  satırlar: [["1.","01.02.2027","₺300,00","₺300,00","₺0,00","Ödendi","✎×"],["2.","01.04.202776 gün kaldı","₺300,00","₺150,00","₺150,00","Kısmen · Bekliyor","₺✎×"]]
+  ✓ ekranda iki taksit (2)
+  ✓ her taksitin tutarı 300,00 (₺300,00 · ₺300,00)
+  ✓ 01.03.2027 taksiti YOK (iade kesti, geri gelmedi)
+  ✓ taksit 2 (01.04.2027) kalan 150,00 (01.04.202776 gün kaldı · kalan ₺150,00)
+  ✓ kart penceresinde 600,00 görünür, 900,00 görünmez
+  ✓ cari 2 bakiyesi 150,00 (150)
+  ✓ sayfa hatası yok
+
+# tests 22
+# pass 22
+# fail 0
+SONUÇ: 22 geçti, 0 kaldı · ekran görüntüleri /dev/shm/ana-snm7/test/e2e/artifacts/senaryo-kilit4b3-252
+
+[kanit] snm7-e2e-k4b3-Europe-Istanbul: GEÇTİ · çıkış 0 · 22/22 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 5ac280c +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4

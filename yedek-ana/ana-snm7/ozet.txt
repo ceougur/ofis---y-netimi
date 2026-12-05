@@ -1,0 +1,30 @@
+parça 1 başla 10:37:26 yük 2.29 1.74 1.54
+yeni-kilit4b4-iade-kart-252-UTC çıkış 0 :: # tests 10 # pass 10 # fail 0 # cancelled 0 # skipped 0  [kanit] snm7-yeni-kilit4b4-iade-kart-252-UTC: GEÇTİ · çıkış 0 · 10/10 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 5ac280c +
+yeni-mutabakat-yil-donumu-UTC çıkış 0 :: # tests 2 # pass 2 # fail 0 # cancelled 0 # skipped 0  [kanit] snm7-yeni-mutabakat-yil-donumu-UTC: GEÇTİ · çıkış 0 · 2/2 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 5ac280c +1 iz
+e2e-k4b3-UTC çıkış 0 :: # tests 22 # pass 22 # fail 0  [kanit] snm7-e2e-k4b3-UTC: GEÇTİ · çıkış 0 · 22/22 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 5ac280c +1 izlenmeyen · lin
+yeni-kilit4b4-iade-kart-252-Europe-Istanbul çıkış 0 :: # tests 10 # pass 10 # fail 0 # cancelled 0 # skipped 0  [kanit] snm7-yeni-kilit4b4-iade-kart-252-Europe-Istanbul: GEÇTİ · çıkış 0 · 10/10 geçti, 0 başarısız, 0 iptal, 0 atlanan · comm
+yeni-mutabakat-yil-donumu-Europe-Istanbul çıkış 0 :: # tests 2 # pass 2 # fail 0 # cancelled 0 # skipped 0  [kanit] snm7-yeni-mutabakat-yil-donumu-Europe-Istanbul: GEÇTİ · çıkış 0 · 2/2 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 5
+e2e-k4b3-Europe-Istanbul çıkış 0 :: # tests 22 # pass 22 # fail 0  [kanit] snm7-e2e-k4b3-Europe-Istanbul: GEÇTİ · çıkış 0 · 22/22 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 5ac280c +1 izlen
+parça 1 bitti 10:39:43 yük 3.38 2.33 1.79
+parça 2 başla 10:39:43 yük 3.38 2.33 1.79
+eski-kilit4b4-iade-kart-252-UTC çıkış 1 :: # tests 10 # pass 7 # fail 3 # cancelled 0 # skipped 0  [kanit] başarısız testler (3):
+eski-mutabakat-yil-donumu-UTC çıkış 0 :: # tests 2 # pass 2 # fail 0 # cancelled 0 # skipped 0  [kanit] snm7-eski-mutabakat-yil-donumu-UTC: GEÇTİ · çıkış 0 · 2/2 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit fddd92c +1 de
+eski-kilit4b4-iade-kart-252-Europe-Istanbul çıkış 1 :: # tests 10 # pass 7 # fail 3 # cancelled 0 # skipped 0  [kanit] başarısız testler (3):
+eski-mutabakat-yil-donumu-Europe-Istanbul çıkış 0 :: # tests 2 # pass 2 # fail 0 # cancelled 0 # skipped 0  [kanit] snm7-eski-mutabakat-yil-donumu-Europe-Istanbul: GEÇTİ · çıkış 0 · 2/2 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit f
+parça 2 bitti 10:41:25 yük 3.10 2.53 1.92
+parça 3 başla 10:41:25 yük 3.10 2.53 1.92
+mut-A çıkış 0 :: # tests 12 # pass 12 # fail 0  [kanit] snm7-mut-A: GEÇTİ · çıkış 0 · 12/12 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 5ac280c +1 izlenmeyen · linux 6.18
+parça 3 bitti 10:43:40 yük 4.58 3.40 2.33
+parça 4 başla 10:43:40 yük 4.58 3.40 2.33
+mut-B çıkış 1 :: # tests 9 # pass 8 # fail 1  [kanit] başarısız testler (1):
+parça 4 bitti 10:46:12 yük 4.19 3.79 2.65
+parça 5 başla 10:46:12 yük 4.19 3.79 2.65
+kahin-cari-UTC çıkış 0 ::  [kanit] snm7-kahin-cari-UTC: GEÇTİ · çıkış 0 · 29806/29806 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 5ac280c +1 izlenmeye
+kahin-defter-UTC çıkış 0 ::  [kanit] snm7-kahin-defter-UTC: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 5ac280c +1 izlenmeyen 
+parça 5 bitti 10:58:08 yük 3.40 4.32 3.72
+parça 6 başla 10:58:08 yük 3.40 4.32 3.72
+parça 7 başla 11:01:35 yük 2.27 3.29 3.42
+k4b3taban-yil-donumu-UTC çıkış 1 :: # tests 2 # pass 0 # fail 2 # cancelled 0 # skipped 0  [kanit] başarısız testler (2):
+k4b3taban-yil-donumu-Europe-Istanbul çıkış 1 :: # tests 2 # pass 0 # fail 2 # cancelled 0 # skipped 0  [kanit] başarısız testler (2):
+parça 7 bitti 11:02:11 yük 2.89 3.32 3.43
+parça t00 başla 11:02:11 yük 2.89 3.32 3.43

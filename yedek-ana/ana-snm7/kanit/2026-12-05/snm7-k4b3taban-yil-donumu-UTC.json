@@ -1,0 +1,43 @@
+{
+  "ad": "snm7-k4b3taban-yil-donumu-UTC",
+  "komut": "node --test --test-concurrency=1 test/mutabakat-yil-donumu.test.mjs",
+  "commit": "3905bf94bba784cb9745dae3e3b21939cf1198f6",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T11:01:41.102Z",
+  "sure_sn": 16.2,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 2,
+    "gecen": 0,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "mutabakat motoru yıl dönümü (2.4.8 MZ; sahte saat 22.01.2027, çizelge 15.12.2026 → 22.01.2027) › tohum 39: geçen yıl tarihli, geçen yılın serisinde daha geç belgesi olmayan kronoloji denemesi ret beklemez; her işlem ve iki yılın numara sırası tutarlı",
+      "konum": "test/mutabakat-yil-donumu.test.mjs:48:3",
+      "hata": "[ · { · \"at\": \"işlem 320 (satis, 2027-01-04)\", (beklenen , gelen )"
+    },
+    {
+      "ad": "mutabakat motoru yıl dönümü (2.4.8 MZ; sahte saat 22.01.2027, çizelge 15.12.2026 → 22.01.2027) › tohum 29: geçen yılın serisinde daha geç belge varken geçen yıl tarihli belge yine 400 chronology ile reddedilir; her işlem tutarlı",
+      "konum": "test/mutabakat-yil-donumu.test.mjs:52:3",
+      "hata": "[ · { · \"at\": \"işlem 265 (banka-fis, 2026-12-31)\", (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/ana-snm7/kanit/2026-12-05/snm7-k4b3taban-yil-donumu-UTC.log",
+  "klasor": "/dev/shm/ana-k4b3-taban",
+  "ham_cikti_sha256": "886b988e69f1bf8e116bd519ce49f5b6743927f341f795a92d5704339c3bd9b3",
+  "ham_cikti_bayt": 7197
+}

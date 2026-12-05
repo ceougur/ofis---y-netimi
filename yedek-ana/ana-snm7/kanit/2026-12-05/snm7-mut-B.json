@@ -1,0 +1,38 @@
+{
+  "ad": "snm7-mut-B",
+  "komut": "node test/kilit-mutasyon-251.mjs --kopya /dev/shm/ana-mut7b --kur --secim W1,W3,W4,W5,W12,W13,Z1,Z2,Z3",
+  "commit": "5ac280c874466963e91d209e12c52030c70b7c6d",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T10:43:40.699Z",
+  "sure_sn": 152.2,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 9,
+    "gecen": 8,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "Z3 MODEL: sınır — kilit GÜNÜNDEKİ fatura kural dışı (≤ yerine <) — YAŞIYOR (çıkış 0, kırmızı 0 / 2)",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/ana-snm7/kanit/2026-12-05/snm7-mut-B.log",
+  "klasor": "/dev/shm/ana-snm7",
+  "ham_cikti_sha256": "0fc36d1135c8d3a262509b5479fba80f1bda678e75b5078dea3ed127372d6ca8",
+  "ham_cikti_bayt": 1321
+}
