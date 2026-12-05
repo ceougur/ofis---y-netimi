@@ -23,6 +23,7 @@ SÜREN KOŞU: yok (sıradaki: W8 hücresi + mutasyon)
   UTC 16/33 (17 başarısız), İstanbul 16/33 (17 başarısız) — docs/kanit/2026-12-05/kilit4b3-taban-utc.*, -ist.*.
   Nedenler (günlükten okundu): devir-d3-bag / -mahsup / -tarih: devirli 01.01 400 ≠ 250, açık kalemde ≤K alış payı ayrılıyor, ayırım listesinde M1 / M3 / M5 / M7 var,
   bağ açık kaleme gidiyor (arşiv başvurusu değil), tarih (b) K satırı + 150 ayırım; kilit4b3-devir-mahsup: S-K4B2-4 01.01 400, KISMI ayırım 10000 ≠ 5000 ayrı kalem,
-  satış yönü fatura durumu MHA / MHF3 1.000.000 açık; kilit4b3-iade-kart: kilitli iade kartı 900 → 600'e küçülüyor (bakiye 0), tahsilat düzenlemesi ve iade Düzenle'de aynı.
+  satış yönü fatura durumu MHA / MHF3 1.000.000 açık; kilit4b3-iade-kart: tabanda kilitli iade kartı 900 → 600'e küçültüyor (taksit 300 · 300; bakiye 300 her ikisinde aynı), tahsilat düzenlemesinde de 600,
+  iade Düzenle (1 → 2) kartı 300'e (tek taksit) indiriyor.
   Tabanda YEŞİL kalanlar (beklenen): kilitten önce / kilit gününde iade, kilit kaldırılınca, 2.5.1 fark bloğu, S-K4B2-1 550, S-K4B2-2.
 - Yeni (bd3368d): UTC 14/14, İstanbul 14/14 — docs/kanit/2026-12-05/kilit4b3-yeni-utc.*, -ist.*.

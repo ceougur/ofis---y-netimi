@@ -126,8 +126,8 @@ const MUTANTS = [
   // ---- KİLİT TUR 4b-2 mutantları (2.5.2; S-KLDK-2 = A, S-K3-1 = A, S-KS35-6 = A, S-SONDA-K1 = A) ----
   { ad: "V1 iade kilitten önce yazılmış sayılsın (sıra 4'te kilit sınırı yok)", file: Q, from: "      if (lock && target.date <= lock) {\n        // 2.5.2 KİLİT TUR 4b-2 — S-KLDK-2", to: "      if (lock && target.date <= lock && order !== 4) {\n        // 2.5.2 KİLİT TUR 4b-2 — S-KLDK-2", tests: K4B2 },
   { ad: "V2 iadenin kilit sınırı kartın tuttuğunu düşmesin (taban — S-KLDK-2 öncesi)", file: Q, from: "order === 3 ? held : linkHolds.get(target.key) || 0)", to: "order === 3 ? held : 0)", tests: K4B2 },
-  { ad: "V3 Mahsup Et'in kesilen kısmı karşı (kilitsiz) belgede de kesilsin (karşı belgede açık kalır)", file: Q, from: "      if (full > 0) close(free, payer, full, \"offset\");", to: "      if (take > 0) close(free, payer, take, \"offset\");", tests: K4B2 },
-  { ad: "V4 Mahsup Et'in kesilen kısmı bağsız para kalemi olmasın (kaybolur)", file: Q, from: "      const cut = full - Math.max(0, take);", to: "      const cut = 0;", tests: K4B2 },
+  { ad: "V3 Mahsup Et'in kesilen kısmı karşı (kilitsiz) belgede de kesilsin (karşı belgede açık kalır)", file: Q, from: "      if (full > 0) close(free, payer, full, \"offset\");\n      if (take > 0) {", to: "      if (take > 0) close(free, payer, take, \"offset\");\n      if (take > 0) {", tests: K4B2 },
+  { ad: "V4 Mahsup Et'in kesilen kısmı bağsız para kalemi olmasın (kaybolur)", file: Q, from: "      const cut = full - Math.max(0, take);\n      // Kesilen kısım:", to: "      const cut = 0;\n      // Kesilen kısım:", tests: K4B2 },
   { ad: "V5 alış yönü atlansın (kilitli taraf alış / Alacak Yaz iken tek taraflı kural yok)", file: Q, from: "    if (lockedA !== lockedB) {", to: "    if (lockedA !== lockedB && (lockedA ? a : b).side === \"r\") {", tests: K4B2 },
   { ad: "V6 kural yalnız mahsubun girildiği faturada (taban: karşı belgenin sayfasından girilince kural yok)", file: Q, from: "    if (lockedA !== lockedB) {", to: "    if (lockedA && !lockedB) {", tests: K4B2 },
   { ad: "V7 sınır: kilit günündeki belge (mahsubun girildiği) kilitsiz sayılsın (≤ yerine <)", file: Q, from: "    const lockedA = Boolean(lock) && a.date <= lock;", to: "    const lockedA = Boolean(lock) && a.date < lock;", tests: K4B2 },
@@ -137,7 +137,6 @@ const MUTANTS = [
   { ad: "V11 fazla fiş ölçüsü: kısmi fazla tam sayılsın (fark varken de 'artık fazla')", file: R, from: "const wholeOver = overState.over && posted.active.length > 0", to: "const wholeOver = posted.active.length > 0", tests: K4B1 },
   { ad: "V12 fazla fiş ölçüsü: tam fazla kısmi sayılsın (ikinci fiş önerilir — S-SONDA-K1 öncesi)", file: S, from: "over: (diff.count === 0 && remainderMinor > 0) || ownYearMinor > 0 };", to: "over: ownYearMinor > 0 };", tests: [...K4B1, ...KFY] },
   { ad: "W1 devir planı ≤K belgeye mahsubun TAMAMINI ayırsın (kendi payı değil — taban okuması)", file: PR, from: "const takeOf = key => Math.max(0, Math.round(own.get(key) || 0));", to: "const takeOf = key => Math.max(0, ...[...own.values()].map(value => Math.round(value || 0)));", tests: K4B3D },
-  { ad: "W2 devir planı payı olmayan ≤K belgeye de ayırsın (iki tarafa aynı tutar)", file: PR, from: "for (const key of old) if (takeOf(key) > 0) cut.set(key, (cut.get(key) || 0) + takeOf(key));", to: "for (const key of old) cut.set(key, (cut.get(key) || 0) + take);", tests: K4B3D },
   { ad: "W3 devirli dosyada ≤K taraf (devir kalemi) mahsubun tamamını alsın (K'deki açığıyla sınırlanmasın)", file: Q, from: "const take = old ? Math.min(full, Math.max(0, old.left)) : 0;", to: "const take = old ? full : 0;", tests: K4B3D },
   { ad: "W4 devirli tek taraflı kural yalnız iki taraf da kuyrukta iken (arşivdeki karşı belge atlansın)", file: Q, from: "if ((a && devirB && !devirA) || (b && devirA && !devirB)) {", to: "if (a && b && ((devirB && !devirA) || (devirA && !devirB))) {", tests: K4B3D },
   { ad: "W5 devirli tek taraflı kural alış yönünde atlansın (kilitsiz taraf satış iken)", file: Q, from: "if ((a && devirB && !devirA) || (b && devirA && !devirB)) {", to: "if (((a && devirB && !devirA) || (b && devirA && !devirB)) && (devirA ? b : a).side !== \"r\") {", tests: K4B3D },
@@ -147,9 +146,14 @@ const MUTANTS = [
   { ad: "W9 iade Düzenle'de işaret düşsün (Düzenle kartı küçültür)", file: INV, from: "{ lockAware: edit ? lockAwareOf(edit.paymentJson) : true }", to: "{ lockAware: !edit }", tests: K4B3 },
   { ad: "W10 kapsayan Mevcut Borç kartı kesilsin (S-KLDK-2 öncesi)", file: INV, from: "for (const planId of keptReturn ? [] : Object.keys(pre.coveredBy)) {", to: "for (const planId of Object.keys(pre.coveredBy)) {", tests: K4B3 },
   { ad: "W11 faturanın kendi kartının hedefi iadenin kapattığını geri eklemesin (yeniden hesapta küçülür)", file: INV, from: "(state?.open ?? 0) + lockKeptAmount(state) - ", to: "(state?.open ?? 0) - ", tests: K4B3 },
+  { ad: "W12 devirli dosyada kesilen kısım bağsız para kalemi olmasın (kaybolur)", file: Q, from: "      const cut = full - Math.max(0, take);\n      if (cut > 0) {\n        const side = free.side", to: "      const cut = 0;\n      if (cut > 0) {\n        const side = free.side", tests: K4B3D },
+  { ad: "W13 devirli dosyada kesilen kalem ≤K tarafın yönünde değil kilitsiz tarafın yönünde olsun", file: Q, from: "const side = free.side === \"r\" ? \"p\" : \"r\";", to: "const side = free.side;", tests: K4B3D },
 ];
 // 4b-2'de UYGULANAMAYAN iki mutant ("taksitli faturanın kendi kartını küçült" — S-KS35-2 = A; "devirli dalda K'yi kilit sayma" — S-K4B2-4 = A) KİLİT TUR 4b-3'te kodlandı:
 // W6–W11 (iade ↔ kart) ve W1–W5 (devirli Mahsup Et) bu kodun mutantlarıdır.
+// EŞDEĞER (koşulmaz): "devir planı payı olmayan ≤K belgeye de ayırsın (iki tarafa aynı tutar)" — iki belgesi ≤K mahsupta ('k-de-kapandi') tek borç sırası iki tarafa HEP aynı
+// tutarı yazar (iki taraf kilitliyken 0. adımın iki taraflı yolu: close(a, take) + close(b, take)); tek ≤K belgede take = o belgenin payı. Gözlenebilir fark üretecek geçerli veri yok
+// (KİLİT TUR 4b-3 koşusunda YAŞADI — 0 / 24; raporda nedeniyle).
 
 // 2.5.2 (TEST BÖLME — kullanıcı 02.12: 30 dakikayı aşacak koşu parçalara bölünür): --secim M1,N5,P1 yalnız adı bu öneklerle başlayan mutantları koşar (parçalar birlikte tam koşunun yerini tutar).
 const pick = argv.includes("--secim") ? new Set(String(argv[argv.indexOf("--secim") + 1] || "").split(",").filter(Boolean)) : null;
