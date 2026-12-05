@@ -778,16 +778,10 @@ function buildApp(overrides, opening) {
     return bakimKapisiIletisi(entry, { yenidenBaslatma: pending });
   }
   // 2.5.2 D4c TUR 2 (D (5); BM-D5-1 (4); d5-rapor §11-5): arşiv örneğinin JSON yanıtlarında yazma bayrakları (can… / editable) KAPALI — ekran yazma düğmesi göstermez; sunucu yazmayı
-  // ayrıca reddeder (archiveGate), istemci süzgeci ikinci kat. Okuma bayrakları (canReport, canRefresh) aynen. Bayrağı açık olmayan yanıt ayrıştırılmaz (gövde aynen gider).
-  const ARCHIVE_READ_FLAGS = new Set(["canReport", "canRefresh"]);
-  const ARCHIVE_WRITE_FLAG = /"(?:can[A-Z][A-Za-z]*|editable)":true/;
-  const flagsOff = value => {
-    if (Array.isArray(value)) return value.map(flagsOff);
-    if (!value || typeof value !== "object") return value;
-    const out = {};
-    for (const [key, item] of Object.entries(value)) out[key] = item === true && (key === "editable" || (/^can[A-Z]/.test(key) && !ARCHIVE_READ_FLAGS.has(key))) ? false : flagsOff(item);
-    return out;
-  };
+  // ayrıca reddeder (archiveGate), istemci süzgeci ikinci kat. Okuma bayrakları (canReport, canRefresh) aynen. Gövde AYRIŞTIRILMAZ: JSON.stringify çıktısında tek geçişli
+  // değiştirme (100 bin veride ayrıştır + yeniden yaz arşiv fatura listesini / Genel Bakış'ı %10–40 yavaşlatıyordu). Güvenli: JSON dizgesinin içindeki tırnak kaçışlıdır (\"),
+  // kaçışsız `"ad":true` dizisi yalnız bir nesne anahtarında oluşur — kullanıcının yazdığı metin değişmez.
+  const ARCHIVE_WRITE_FLAGS = /"(can(?!Report"|Refresh")[A-Z][A-Za-z]*|editable)":true/g;
   function archiveFlagsOff(res) {
     // Başlıklar writeHead'e nesneyle verilir (lib/http.mjs sendBody) — gövde değişeceği için yazımı end'e kadar ertelenir.
     let head = null;
@@ -815,14 +809,7 @@ function buildApp(overrides, opening) {
         return end(body, ...rest);
       }
       const textBody = Buffer.isBuffer(body) ? body.toString("utf8") : String(body);
-      let next = textBody;
-      if (ARCHIVE_WRITE_FLAG.test(textBody)) {
-        try {
-          next = JSON.stringify(flagsOff(JSON.parse(textBody)));
-        } catch {
-          next = textBody;
-        }
-      }
+      const next = textBody.replace(ARCHIVE_WRITE_FLAGS, '"$1":false');
       if (next !== textBody && headers["content-length"] !== undefined) headers["content-length"] = Buffer.byteLength(next);
       flush();
       return end(next === textBody ? body : next, ...rest);
