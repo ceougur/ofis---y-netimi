@@ -1,0 +1,130 @@
+{
+ "load": "0.89 1.37 2.20",
+ "drafts": 424,
+ "failed": 0,
+ "olcum": {
+  "devirsiz-genelBakis": {
+   "status": 200,
+   "ms": [
+    9540,
+    131,
+    114
+   ],
+   "medyan": 131,
+   "donguEnCok": 9538,
+   "ozet": "8ab25614a7a78741",
+   "satir": null,
+   "url": "/api/workspace/overview"
+  },
+  "devirsiz-cariListesi": {
+   "status": 200,
+   "ms": [
+    590,
+    568,
+    518
+   ],
+   "medyan": 568,
+   "donguEnCok": 565,
+   "ozet": "ae7426c2411a9e9d",
+   "satir": null,
+   "url": "/api/workspace/accounts?status=all"
+  },
+  "devirsiz-cariDetay": {
+   "status": 200,
+   "ms": [
+    128,
+    116,
+    116
+   ],
+   "medyan": 116,
+   "donguEnCok": 125,
+   "ozet": "45e6c163a4b37ca5",
+   "satir": null,
+   "url": "/api/workspace/accounts/account-d002cfb7-3833-49e3-bf65-2efc30940e4f"
+  },
+  "devirsiz-cariMizani2026": {
+   "status": 200,
+   "ms": [
+    1104,
+    1117,
+    1087
+   ],
+   "medyan": 1104,
+   "donguEnCok": 0,
+   "ozet": "744e33fe649ac4d8",
+   "satir": 200,
+   "url": "/api/workspace/report-center/mizan?from=2026-01-01&to=2026-12-31"
+  },
+  "devirsiz-cariMizani2027": {
+   "status": 200,
+   "ms": [
+    1175,
+    1245,
+    1235
+   ],
+   "medyan": 1235,
+   "donguEnCok": 0,
+   "ozet": "1d6fa9947dcaceb8",
+   "satir": 200,
+   "url": "/api/workspace/report-center/mizan?from=2027-01-01&to=2027-12-31"
+  },
+  "devirsiz-cariEkstre": {
+   "status": 200,
+   "ms": [
+    138,
+    127,
+    126
+   ],
+   "medyan": 127,
+   "donguEnCok": 0,
+   "ozet": "d2fbf4b4ed54b680",
+   "satir": 97,
+   "url": "/api/workspace/report-center/cari-ekstre?from=2026-01-01&to=2027-12-31&account=account-d002cfb7-3833-49e3-bf65-2efc30940e4f"
+  },
+  "devirsiz-hesapMizani": {
+   "status": 200,
+   "ms": [
+    2388,
+    2479,
+    2428
+   ],
+   "medyan": 2428,
+   "donguEnCok": 0,
+   "ozet": "ce789f2f77ee4019",
+   "satir": 34,
+   "url": "/api/workspace/report-center/hesap-mizani?from=2026-01-01&to=2027-12-31"
+  },
+  "devirsiz-evrakKarti": {
+   "status": 200,
+   "ms": [
+    4,
+    2,
+    2
+   ],
+   "medyan": 2,
+   "donguEnCok": 0,
+   "ozet": "4df2685c06984dbf",
+   "satir": null,
+   "url": "/api/workspace/cheques/cheque-dd57c1dd-844e-4351-ac53-d93b860b7352"
+  },
+  "devirsiz-cariTuru": {
+   "status": 200,
+   "ms": [
+    114
+   ],
+   "donguEnCok": 112,
+   "kod": ""
+  },
+  "devirsiz-sifirla": {
+   "status": 200,
+   "ms": [
+    4084
+   ],
+   "donguEnCok": 0,
+   "kilit": "",
+   "vat": 0,
+   "payment_openings": 0,
+   "vat_invoice_openings": 0
+  }
+ }
+}

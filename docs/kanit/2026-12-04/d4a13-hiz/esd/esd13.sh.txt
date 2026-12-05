@@ -1,0 +1,25 @@
+#!/bin/bash
+# D4a TUR 13 — devirsiz eşdeğerlik 100 bin (eski ↔ yeni, iki TZ; her kod kendi temiz kopyasında). Çağrı: bash yuk-kilit.sh bash esd13.sh
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+B=$S/d4a13/betik
+ESKI=/dev/shm/d4a13-eski
+YENI=/home/user/ofis---y-netimi/.claude/worktrees/agent-a507ce995fd66ff2e
+export HUKUK_LICENSE_URL=http://127.0.0.1:9
+OLCUM_PAROLA=$(openssl rand -hex 16) || exit 1
+export OLCUM_PAROLA
+H=$S/d4a13/hiz/esd
+mkdir -p $H /dev/shm/d4a13-tmp
+for TZV in UTC Europe/Istanbul; do
+  TZE=$(echo $TZV | tr '/' '-')
+  for et in eski yeni; do
+    if [ $et = eski ]; then KOD=$ESKI; else KOD=$YENI; fi
+    V=/dev/shm/d4a13-veri/esd-$et
+    rm -rf "$V" && mkdir -p "$V/backups" && cp -a $S/ana-kabul/temiz-100k/data "$V/data" || exit 1
+    echo "=== $TZE $et · $(date -u +%H:%M:%S) · yük $(cut -d' ' -f1-3 /proc/loadavg)"
+    TZ=$TZV TMPDIR=/dev/shm/d4a13-tmp timeout -k 5 1500 node --disable-warning=ExperimentalWarning $B/esd13.mjs $KOD "$V" $H/esd-$TZE-$et.json > $H/esd-$TZE-$et.log 2>&1; echo "çıkış $?"
+    cut -c1-300 $H/esd-$TZE-$et.log | tail -5
+    rm -rf "$V"
+  done
+done
+rmdir /dev/shm/d4a13-veri 2>/dev/null
+echo "=== bitti $(date -u +%H:%M:%S)"

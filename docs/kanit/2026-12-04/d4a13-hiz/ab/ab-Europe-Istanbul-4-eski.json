@@ -1,0 +1,100 @@
+{
+ "label": "eski-4",
+ "root": "/dev/shm/d4a13-eski",
+ "tz": "Europe/Istanbul",
+ "load": "1.16 1.19 1.27",
+ "olcum": {
+  "genelBakis": {
+   "status": 200,
+   "ms": [
+    919,
+    50,
+    44,
+    44,
+    43
+   ],
+   "medyanIlkHaric": 44,
+   "donguEnCok": 916,
+   "ozet": "94a91ae92f7102a1"
+  },
+  "cariListesi": {
+   "status": 200,
+   "ms": [
+    581,
+    629,
+    529,
+    553,
+    495
+   ],
+   "medyanIlkHaric": 553,
+   "donguEnCok": 624,
+   "ozet": "45a00f05c2249a50"
+  },
+  "cariDetay": {
+   "status": 200,
+   "ms": [
+    16,
+    12,
+    11,
+    11,
+    11
+   ],
+   "medyanIlkHaric": 11,
+   "donguEnCok": 14,
+   "ozet": "06d036da4f5e9c47"
+  },
+  "cariMizani2026": {
+   "status": 200,
+   "ms": [
+    426,
+    456,
+    506,
+    429,
+    399
+   ],
+   "medyanIlkHaric": 456,
+   "donguEnCok": 398,
+   "ozet": "87acb1932d786566"
+  },
+  "cariMizani2027": {
+   "status": 200,
+   "ms": [
+    463,
+    512,
+    394,
+    383,
+    420
+   ],
+   "medyanIlkHaric": 420,
+   "donguEnCok": 511,
+   "ozet": "1d6fa9947dcaceb8"
+  },
+  "cariEkstre": {
+   "status": 200,
+   "ms": [
+    13,
+    12,
+    11,
+    10,
+    10
+   ],
+   "medyanIlkHaric": 11,
+   "donguEnCok": 0,
+   "ozet": "f644dc5e960ed204"
+  },
+  "hesapMizani": {
+   "status": 200,
+   "ms": [
+    960,
+    938,
+    913,
+    981,
+    936
+   ],
+   "medyanIlkHaric": 938,
+   "donguEnCok": 0,
+   "ozet": "af400710265aca63"
+  }
+ },
+ "loadEnd": "1.52 1.26 1.29"
+}

@@ -1,0 +1,6 @@
+D4a TUR 13 kâhin karşılaştırması (taban 7a2b6adc8 ↔ yeni; normalleştirme: süre, /dev/shm yolu, commit, koşu adı, saat):
+cari UTC: farklı satır 0
+cari Europe-Istanbul: farklı satır 0
+defter UTC: farklı satır 0
+defter Europe-Istanbul: farklı satır 0
+sürücü: surucu-sayim.txt (senaryo farkı UTC 0, Europe/Istanbul 0)

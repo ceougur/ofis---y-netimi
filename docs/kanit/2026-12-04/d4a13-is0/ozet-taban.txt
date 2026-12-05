@@ -1,0 +1,40 @@
+## p3-Europe-Istanbul-v249-251-taban.json pinned 1 mut True
+   2026-06-30 Cari ['600,00 TL', '1.800,00 TL', 'Borçlu'] |120 [['0,00 TL', '2.400,00 TL', 'Borç']]
+   2026-11-30 Cari ['600,00 TL', '1.800,00 TL', 'Borçlu'] |120 [['0,00 TL', '2.400,00 TL', 'Borç']]
+   2026-12-31 Cari ['600,00 TL', '1.800,00 TL', 'Borçlu'] |120 [['600,00 TL', '1.800,00 TL', 'Borç']]
+   ekstre [['01.01.2026', 'Devir', 'Dönem başı bakiye', '', ''], ['15.06.2026', 'Taksit Planı', 'Haziran Öğrencisi · 4 taksit', '2.400,00 TL', ''], ['15.06.2026', 'Açılış (devir) · 1. taksit', "Excel'de ödenmiş (açılış)", '', '600,00 TL']]
+## p3-Europe-Istanbul-v249-251-v251.json pinned 1 mut True
+   2026-06-30 Cari ['0,00 TL', '2.400,00 TL', 'Borçlu'] |120 [['0,00 TL', '2.400,00 TL', 'Borç']]
+   2026-11-30 Cari ['0,00 TL', '2.400,00 TL', 'Borçlu'] |120 [['0,00 TL', '2.400,00 TL', 'Borç']]
+   2026-12-31 Cari ['600,00 TL', '1.800,00 TL', 'Borçlu'] |120 [['600,00 TL', '1.800,00 TL', 'Borç']]
+   ekstre [['01.01.2026', 'Devir', 'Dönem başı bakiye', '', ''], ['15.06.2026', 'Taksit Planı', 'Haziran Öğrencisi · 4 taksit', '2.400,00 TL', '']]
+## p3-Europe-Istanbul-v251-taban.json pinned 0 mut True
+   2026-06-30 Cari ['600,00 TL', '1.800,00 TL', 'Borçlu'] |120 [['0,00 TL', '1.800,00 TL', 'Borç']]
+   2026-11-30 Cari ['600,00 TL', '1.800,00 TL', 'Borçlu'] |120 [['0,00 TL', '1.800,00 TL', 'Borç']]
+   2026-12-31 Cari ['600,00 TL', '1.800,00 TL', 'Borçlu'] |120 [['0,00 TL', '1.800,00 TL', 'Borç']]
+   ekstre [['01.01.2026', 'Devir', 'Dönem başı bakiye', '', ''], ['15.06.2026', 'Taksit Planı', 'Haziran Öğrencisi · 4 taksit', '2.400,00 TL', ''], ['15.06.2026', 'Açılış (devir) · 1. taksit', "Excel'de ödenmiş (açılış)", '', '600,00 TL']]
+## p3-Europe-Istanbul-v251-v251.json pinned 0 mut True
+   2026-06-30 Cari ['0,00 TL', '2.400,00 TL', 'Borçlu'] |120 [['0,00 TL', '1.800,00 TL', 'Borç']]
+   2026-11-30 Cari ['0,00 TL', '2.400,00 TL', 'Borçlu'] |120 [['0,00 TL', '1.800,00 TL', 'Borç']]
+   2026-12-31 Cari ['600,00 TL', '1.800,00 TL', 'Borçlu'] |120 [['0,00 TL', '1.800,00 TL', 'Borç']]
+   ekstre [['01.01.2026', 'Devir', 'Dönem başı bakiye', '', ''], ['15.06.2026', 'Taksit Planı', 'Haziran Öğrencisi · 4 taksit', '2.400,00 TL', '']]
+## p3-UTC-v249-251-taban.json pinned 1 mut True
+   2026-06-30 Cari ['600,00 TL', '1.800,00 TL', 'Borçlu'] |120 [['0,00 TL', '2.400,00 TL', 'Borç']]
+   2026-11-30 Cari ['600,00 TL', '1.800,00 TL', 'Borçlu'] |120 [['0,00 TL', '2.400,00 TL', 'Borç']]
+   2026-12-31 Cari ['600,00 TL', '1.800,00 TL', 'Borçlu'] |120 [['600,00 TL', '1.800,00 TL', 'Borç']]
+   ekstre [['01.01.2026', 'Devir', 'Dönem başı bakiye', '', ''], ['15.06.2026', 'Taksit Planı', 'Haziran Öğrencisi · 4 taksit', '2.400,00 TL', ''], ['15.06.2026', 'Açılış (devir) · 1. taksit', "Excel'de ödenmiş (açılış)", '', '600,00 TL']]
+## p3-UTC-v249-251-v251.json pinned 1 mut True
+   2026-06-30 Cari ['0,00 TL', '2.400,00 TL', 'Borçlu'] |120 [['0,00 TL', '2.400,00 TL', 'Borç']]
+   2026-11-30 Cari ['0,00 TL', '2.400,00 TL', 'Borçlu'] |120 [['0,00 TL', '2.400,00 TL', 'Borç']]
+   2026-12-31 Cari ['600,00 TL', '1.800,00 TL', 'Borçlu'] |120 [['600,00 TL', '1.800,00 TL', 'Borç']]
+   ekstre [['01.01.2026', 'Devir', 'Dönem başı bakiye', '', ''], ['15.06.2026', 'Taksit Planı', 'Haziran Öğrencisi · 4 taksit', '2.400,00 TL', '']]
+## p3-UTC-v251-taban.json pinned 0 mut True
+   2026-06-30 Cari ['600,00 TL', '1.800,00 TL', 'Borçlu'] |120 [['0,00 TL', '1.800,00 TL', 'Borç']]
+   2026-11-30 Cari ['600,00 TL', '1.800,00 TL', 'Borçlu'] |120 [['0,00 TL', '1.800,00 TL', 'Borç']]
+   2026-12-31 Cari ['600,00 TL', '1.800,00 TL', 'Borçlu'] |120 [['0,00 TL', '1.800,00 TL', 'Borç']]
+   ekstre [['01.01.2026', 'Devir', 'Dönem başı bakiye', '', ''], ['15.06.2026', 'Taksit Planı', 'Haziran Öğrencisi · 4 taksit', '2.400,00 TL', ''], ['15.06.2026', 'Açılış (devir) · 1. taksit', "Excel'de ödenmiş (açılış)", '', '600,00 TL']]
+## p3-UTC-v251-v251.json pinned 0 mut True
+   2026-06-30 Cari ['0,00 TL', '2.400,00 TL', 'Borçlu'] |120 [['0,00 TL', '1.800,00 TL', 'Borç']]
+   2026-11-30 Cari ['0,00 TL', '2.400,00 TL', 'Borçlu'] |120 [['0,00 TL', '1.800,00 TL', 'Borç']]
+   2026-12-31 Cari ['600,00 TL', '1.800,00 TL', 'Borçlu'] |120 [['0,00 TL', '1.800,00 TL', 'Borç']]
+   ekstre [['01.01.2026', 'Devir', 'Dönem başı bakiye', '', ''], ['15.06.2026', 'Taksit Planı', 'Haziran Öğrencisi · 4 taksit', '2.400,00 TL', '']]

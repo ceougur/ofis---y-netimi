@@ -1,0 +1,19 @@
+{
+  "aciklama": "D4a TUR 13 O1 (S-DKA611-1 = A): programın GERÇEK eski koduyla, kendi API'siyle üretilmiş iki veri dosyası (ana oturumun k252-dka611 betikleri AYNEN — p3-uret.mjs.txt, p3-zincir.mjs.txt).",
+  "v249-251.sqlite.gz": {
+    "sinif": "a",
+    "uretim": "TZ=UTC ROOT=<v2.4.9 kodu> OUT=v249.sqlite node p3-uret.mjs  →  TZ=UTC ROOT=<v2.5.1 kodu> SRC=v249.sqlite OUT=v249-251.sqlite node p3-zincir.mjs",
+    "kod": { "v2.4.9": "ccf0b0cab9721f6d8ef737ca51809c960d32ba5f", "v2.5.1": "2525b2f988fd6ddb843091416a5be85736a15dd5" },
+    "sha256": "ef74dd5c36e4311178949ec7369e7ff485855a81713f589d47fe8f6a39b19e27",
+    "kilit": "2026-11-30 (2.4.9 kuralıyla dondu)",
+    "kart": "Haziran Öğrencisi — Kayıt Tarihi 15.06.2026, Toplam 2.400, Excel'de Ödenen 600, yükleme 03.12.2026"
+  },
+  "v251.sqlite.gz": {
+    "sinif": "b",
+    "uretim": "TZ=UTC ROOT=<v2.5.1 kodu> OUT=v251.sqlite node p3-uret.mjs",
+    "kod": { "v2.5.1": "2525b2f988fd6ddb843091416a5be85736a15dd5" },
+    "sha256": "c0bf0df2297396d66acfe8c8065bd082d9343edbbac0ba79c7a5b0d6bc89879e",
+    "kilit": "2026-11-30 (2.5.0-defter kuralıyla dondu)",
+    "kart": "aynı kart"
+  }
+}

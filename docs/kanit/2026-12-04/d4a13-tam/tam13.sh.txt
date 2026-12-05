@@ -1,0 +1,29 @@
+#!/bin/bash
+# D4a TUR 13 — kanıt 9 (TUR 12 tam12.sh'tan): tam `npm test` dosya kümesi (test/**/*.test.mjs, --test-concurrency=1) DÖRT PARÇADA, TAM worktree kopyasında (/dev/shm/d4a13-tam),
+# TZ=UTC; her parça ayrı kanit.mjs kaydı, sınır 2400 sn; parçadan önce yük ≤ 4 denetimi (değilse parça BAŞLAMAZ, 'ertelendi' yazılır).
+# Kullanım: bash tam13.sh [parça numaraları...]  (varsayılan 1 2 3 4)
+SP=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-a507ce995fd66ff2e
+T=/dev/shm/d4a13-tam
+D=$W/docs/kanit/2026-12-04/d4a13-tam
+L=$SP/d4a13/tam-liste.txt
+mkdir -p /dev/shm/d4a13-tmp $D
+cd $T || exit 1
+echo "kopya: $(git log --oneline -1 | cut -c1-12) · kirli: $(git status -s --untracked-files=no | wc -l)"
+find test -name "*.test.mjs" | LC_ALL=C sort > $L || exit 1
+N=$(wc -l < $L)
+PARTS=${*:-1 2 3 4}
+for k in $PARTS; do
+  bas=$(( (k - 1) * N / 4 + 1 )); son=$(( k * N / 4 ))
+  mapfile -t FILES < <(sed -n "${bas},${son}p" $L)
+  Y=$(cut -d' ' -f1 /proc/loadavg)
+  if awk -v l="$Y" 'BEGIN{ exit !(l > 4) }'; then echo "=== parça $k ERTELENDİ: yük $Y > 4"; continue; fi
+  echo "=== parça $k: dosya $bas–$son (${#FILES[@]}) · başla $(date -u +%H:%M:%S) · yük $(cut -d' ' -f1-3 /proc/loadavg) · ilk ${FILES[0]} · son ${FILES[-1]}"
+  TZ=UTC HUKUK_LICENSE_URL=http://127.0.0.1:9 TMPDIR=/dev/shm/d4a13-tmp KANIT_DIR=$D LANG=tr_TR.UTF-8 PLAYWRIGHT_BROWSERS_PATH=$SP/pw-1194 \
+    flock -n $SP/tam-npm-test.lock bash $SP/yuk-kilit.sh timeout -k 5 2400 node $T/tools/kanit.mjs kos d4a13-tam-p$k -- \
+    node --disable-warning=ExperimentalWarning --test --test-concurrency=1 "${FILES[@]}" > $SP/d4a13/tam-p$k.out 2>&1
+  echo "=== parça $k çıkış $? bitiş $(date -u +%H:%M:%S)"
+  grep -E "^# (tests|pass|fail|cancelled|skipped|todo)|^\[kanit\]" $SP/d4a13/tam-p$k.out
+  grep -E "^not ok" $SP/d4a13/tam-p$k.out | head -n 20
+done
+echo "TAM13 BITTI"

@@ -1,0 +1,13 @@
+{"fis":200,"no":"Fiş 2026-000001","tutar":null}
+{"mutabakat":true,"kirmizi":[]}
+{"onIzleme":"done"}
+{"kuruKosuBaslat":200}
+{
+ "kuruKosu": "stopped",
+ "nedenler": [
+  {
+   "baslik": "Devir Denetimi Tutmadı",
+   "neOldu": "Hazırlanan kopyalarda devrin denetimi tutmadı: Arşiv Kapanıştan Sonra 6 / 7 Sınıfı Sıfır, Arşiv Hesap Bakiyeleri = Planın Kapanış Bakiyeleri (Hesap, Alt Hesap, Cari) ve Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı). İlk 2 fark: 519 Eşleştirilecek Açılış Bakiyeleri: beklenen alacak yönünde 1.800,00 TL, bulunan alacak yönünde 4.200,00 TL; 519 Eşleştirilecek Açılış Bakiyeleri: beklenen alacak yönünde 4.200,00 TL, bulunan alacak yönünde 1.800,00 TL."
+  }
+ ]
+}
