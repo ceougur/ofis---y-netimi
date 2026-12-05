@@ -122,6 +122,15 @@
 +}
 --- a/server/routes/devir.mjs
 +++ b/server/routes/devir.mjs
+@@ -24,7 +24,7 @@
+ import path from "node:path";
+ import { Worker } from "node:worker_threads";
+ import { randomUUID } from "node:crypto";
+-import { HttpError, ok, readJson, sendBody, sendBuffer, text } from "../lib/http.mjs";
++import { HttpError, ok, readJson, SECURITY_HEADERS, sendBody, sendBuffer, text } from "../lib/http.mjs";
+ import { createReportHeader } from "../lib/report-header.mjs";
+ import { reportFileBase } from "../lib/report-files.mjs";
+ import { ROOT_COMPANY_ID } from "../lib/companies.mjs";
 @@ -129,7 +129,8 @@
    let worker = null;
    const promise = new Promise((resolve, reject) => {
@@ -141,16 +150,26 @@
        if (message && message.status && message.status < 500) return finish(new HttpError(message.status, message.message, { code: message.code }));
        return finish(Object.assign(new Error(message?.message || "devir ön izlemesi başarısız"), { stack: message?.stack || "" }));
      });
-@@ -228,6 +229,8 @@
+@@ -228,6 +229,18 @@
    // Sonuç önceden JSON'a çevrilmiş metindir (iş parçacığında): gövdeye metin olarak eklenir — büyük sonuç her yoklamada yeniden çevrilmez (lib/http.mjs sendBody deseni).
    const sendJob = (res, job) => {
      const head = JSON.stringify({ ok: true, data: publicJob(job) });
 +    // 2.5.2 A 20 (H1 öneri yaması): iş parçacığından bayt olarak gelen sonuç yeniden kodlanmadan eklenir (gövde baytları metin yolundakiyle AYNI).
-+    if (job.resultBytes) return sendBody(res, 200, Buffer.concat([Buffer.from(`${head.slice(0, -2)},"result":`), job.resultBytes, Buffer.from("}}")]));
++    // Birleştirilmiş kopya yapılmaz (28 MB'lık yeni ayırma ana iş parçacığında çöp toplamayı tetikliyordu — ölçüldü): üç parça sırayla yazılır.
++    if (job.resultBytes) {
++      if (res.headersSent) return;
++      const prefix = Buffer.from(`${head.slice(0, -2)},"result":`);
++      const suffix = Buffer.from("}}");
++      res.writeHead(200, { ...SECURITY_HEADERS, "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "content-length": prefix.length + job.resultBytes.length + suffix.length });
++      res.write(prefix);
++      res.write(job.resultBytes);
++      res.end(suffix);
++      return;
++    }
      sendBody(res, 200, job.resultJson ? `${head.slice(0, -2)},"result":${job.resultJson}}}` : head);
    };
    const keepRecent = () => {
-@@ -273,7 +276,10 @@
+@@ -273,7 +286,10 @@
          entry.error = { status: error.status || 500, code: ileti.kod, message: ileti.metin, ileti };
        } else {
          entry.state = "done";
@@ -162,7 +181,7 @@
          // Rapor satırları ayrı metin: PDF / Excel istenince çözülür (ana iş parçacığına iletide yalnız metin gelir — nesne ağacı kopyalanmaz).
          entry.raporJson = result.raporJson;
        }
-@@ -653,10 +659,11 @@
+@@ -653,10 +669,11 @@
      if (applyRunning || undoRunning) throw refuse(409, devirUygulamaIletisi("devir-suruyor", { sirket: (applyRunning || undoRunning).label }));
      if (maintenance?.has?.(company.id)) throw refuse(409, devirUygulamaIletisi("bakimda", { sirket: label }));
      const preview = previews.get(text(body.previewId));
