@@ -1,0 +1,234 @@
+{
+ "K": "2026-12-31",
+ "today": "2027-01-10",
+ "sirket": "001",
+ "kip": "devir",
+ "uretim": false,
+ "yukBasta": "1.30 1.72 1.77 1/148 19457",
+ "yukSonda": "1.14 1.57 1.71 1/154 19518",
+ "sunucuAcilisMs": 18828,
+ "sirketAcilisMs": 1068,
+ "toplamMs": 59582,
+ "enCokMs": 263,
+ "is": {
+  "state": "done",
+  "nedenler": [],
+  "uyarilar": [
+   "Program Yeniden Başlatılacak"
+  ],
+  "takas": {
+   "yontem": "yeniden-baslatma",
+   "canliKopyaIleAyni": null
+  },
+  "sureler": {
+   "kopya": 387,
+   "plan": 16115,
+   "arsiv": 6769,
+   "yeni-yil": 3171,
+   "degismez": 15129
+  },
+  "dosyalar": {
+   "arsiv": {
+    "boy": 323059712,
+    "sha256": "556111758034c6cb451ce05c4498e6a13a8489d0d9a42c41b499f306afdd5532"
+   },
+   "yeniYil": {
+    "boy": 259616768,
+    "sha256": "e64a721b5a14afb85cf078ad0d797fefe4af4f0b74a964bc08dc75a940e3a2af"
+   }
+  }
+ },
+ "asamalar": [
+  {
+   "asama": "on-izleme",
+   "basMs": 0,
+   "ms": 15335,
+   "olayDongusuEnCokMs": 121,
+   "p99Ms": 11,
+   "durmaEnCokMs": 111,
+   "enCokMs": 121
+  },
+  {
+   "asama": "ana:baslat",
+   "basMs": 15335,
+   "ms": 454,
+   "olayDongusuEnCokMs": 16,
+   "p99Ms": 16,
+   "durmaEnCokMs": 110,
+   "enCokMs": 110
+  },
+  {
+   "asama": "ana:yedek",
+   "basMs": 15789,
+   "ms": 536,
+   "olayDongusuEnCokMs": 11,
+   "p99Ms": 11,
+   "durmaEnCokMs": 263,
+   "enCokMs": 263
+  },
+  {
+   "asama": "ana:alan-denetimi",
+   "basMs": 16324,
+   "ms": 0,
+   "olayDongusuEnCokMs": 0,
+   "p99Ms": 0,
+   "enCokMs": 0
+  },
+  {
+   "asama": "isParcacigi:kopya",
+   "basMs": 16325,
+   "ms": 583,
+   "olayDongusuEnCokMs": 13,
+   "p99Ms": 11,
+   "enCokMs": 13
+  },
+  {
+   "asama": "isParcacigi:plan",
+   "basMs": 16908,
+   "ms": 16115,
+   "olayDongusuEnCokMs": 18,
+   "p99Ms": 11,
+   "enCokMs": 18
+  },
+  {
+   "asama": "isParcacigi:arsiv",
+   "basMs": 33023,
+   "ms": 6769,
+   "olayDongusuEnCokMs": 12,
+   "p99Ms": 11,
+   "enCokMs": 12
+  },
+  {
+   "asama": "isParcacigi:yeni-yil",
+   "basMs": 39792,
+   "ms": 3171,
+   "olayDongusuEnCokMs": 11,
+   "p99Ms": 11,
+   "enCokMs": 11
+  },
+  {
+   "asama": "isParcacigi:degismez+rapor",
+   "basMs": 42963,
+   "ms": 15129,
+   "olayDongusuEnCokMs": 14,
+   "p99Ms": 11,
+   "enCokMs": 14
+  },
+  {
+   "asama": "ana:sonuc+ozet",
+   "basMs": 58092,
+   "ms": 998,
+   "olayDongusuEnCokMs": 27,
+   "p99Ms": 27,
+   "enCokMs": 27
+  },
+  {
+   "asama": "ana:takas-kapat->",
+   "basMs": 59090,
+   "ms": 2,
+   "olayDongusuEnCokMs": 0,
+   "p99Ms": 0,
+   "enCokMs": 0
+  },
+  {
+   "asama": "ana:takas-hazirlik->",
+   "basMs": 59092,
+   "ms": 0,
+   "olayDongusuEnCokMs": 0,
+   "p99Ms": 0,
+   "enCokMs": 0
+  },
+  {
+   "asama": "ana:takas-sahipsiz->",
+   "basMs": 59092,
+   "ms": 0,
+   "olayDongusuEnCokMs": 0,
+   "p99Ms": 0,
+   "enCokMs": 0
+  },
+  {
+   "asama": "ana:takas-arsiv->",
+   "basMs": 59092,
+   "ms": 4,
+   "olayDongusuEnCokMs": 0,
+   "p99Ms": 0,
+   "enCokMs": 0
+  },
+  {
+   "asama": "ana:takas-kayit->",
+   "basMs": 59096,
+   "ms": 8,
+   "olayDongusuEnCokMs": 0,
+   "p99Ms": 0,
+   "enCokMs": 0
+  },
+  {
+   "asama": "ana:takas-rapor->",
+   "basMs": 59105,
+   "ms": 466,
+   "olayDongusuEnCokMs": 27,
+   "p99Ms": 27,
+   "enCokMs": 27
+  }
+ ],
+ "durmalar": [
+  {
+   "asama": "on-izleme",
+   "anMs": 366,
+   "gecikmeMs": 30
+  },
+  {
+   "asama": "on-izleme",
+   "anMs": 14748,
+   "gecikmeMs": 94
+  },
+  {
+   "asama": "on-izleme",
+   "anMs": 14852,
+   "gecikmeMs": 111
+  },
+  {
+   "asama": "ana:baslat",
+   "anMs": 15343,
+   "gecikmeMs": 110
+  },
+  {
+   "asama": "ana:yedek",
+   "anMs": 15796,
+   "gecikmeMs": 263
+  }
+ ],
+ "olaylar": [
+  {
+   "ad": "giris",
+   "anMs": 400
+  },
+  {
+   "ad": "onizleme-bitti",
+   "anMs": 15335,
+   "bilgi": {
+    "state": "done",
+    "sonucBoyu": 28255753,
+    "durdurur": [],
+    "zamanlama": {
+     "okuma": 900.2,
+     "yevmiye": 1634.9,
+     "tekBorcSirasi": 8381.4,
+     "degerleme": 392.9,
+     "onDenetim": 1253.8,
+     "plan": 1091.7,
+     "rapor": 190.5,
+     "toplam": 13847.6
+    }
+   }
+  },
+  {
+   "ad": "baslatildi",
+   "anMs": 15457
+  },
+  {
+   "ad": "son",
+   "anMs": 59571
+  }
+ ]
+}
