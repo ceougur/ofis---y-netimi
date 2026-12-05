@@ -2165,6 +2165,19 @@ class BakimB16(unittest.TestCase):
                            o("devri_yenile", ad="yenile", bugun="2027-02-10", duzeltmeler=[
                                o("satis_iade_faturasi", "2026-12-20", id="I1", cari="C1", M=20000, K=0, asil_fatura="F1")])]))
 
+    def test_B16_onceki_yil_mahsupsuz_ay_yeni_yil_bilancosunda_kesin_degil(self):
+        # M8-4 / EK-2 34 (R15) + İ16-2: devri DURDURMAYAN önceki yılın mahsupsuz ayı (2025-03, 391 20.000 dönem etiketli) yeni yılın bilançosunda "Kesin Değil" — ay listesiyle.
+        # ELLE (model koşulmadan): 2026 ayları mahsuplu, 2025-03 mahsupsuz → bil_yeni (2027-01-01) kesin_degil "ONCEKI_YIL_KDV_MAHSUBU_YAPILMAMIS:2025-03" içerir, 2026 ayı içermez.
+        # Kod sırasında (tam mutasyon UTC p1 / p2): İ16-1 ile s04 / s130'un mahsupsuz ayı devirden önce mahsup edildiği için bu kuralı bekleyen başka senaryo kalmadı → N11 / B19 YAŞADI;
+        # bu test kapatır (kural eski — eski kâhinde de yeşil; yalnız testin dişi)
+        r = M.kos(senaryo([o("satis_faturasi", "2025-03-10", id="S25", cari="C1", M=100000, K=20000),
+                           o("satis_faturasi", "2026-06-10", id="S26", cari="C1", M=50000, K=10000), o("kdv_mahsup", ay="2026-06"),
+                           o("devir", K="2026-12-31", ad="devir"), E.BIL("bil_yeni", "2027-01-01")]))
+        self.assertEqual([x["kod"] for x in r["redler"]], [])
+        kd = r["raporlar"]["bil_yeni"]["kesin_degil"]
+        self.assertIn("ONCEKI_YIL_KDV_MAHSUBU_YAPILMAMIS:2025-03", kd)
+        self.assertFalse([x for x in kd if x.startswith("ONCEKI_YIL_KDV_MAHSUBU_YAPILMAMIS:2026")], kd)
+
     def test_B16_kural_farki_onerisi_kismi_fark_fisi(self):
         # İ16-9: etkin fiş varken fark fişle TUTMUYORSA (kısmen) öneri "fark_fisi" — tutarı programın; s169'un kısmi eşi: fişten sonra kilitli döneme yeni açılış farkı (kilidi aç
         # yedekten, 2025 içine ikinci açılış, 2.4.9 kuralıyla yeniden kilitle)
