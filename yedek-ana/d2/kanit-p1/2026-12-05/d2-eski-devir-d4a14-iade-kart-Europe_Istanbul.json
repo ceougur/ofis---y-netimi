@@ -1,0 +1,43 @@
+{
+  "ad": "d2-eski-devir-d4a14-iade-kart-Europe_Istanbul",
+  "komut": "node --test test/devir-d4a14-iade-kart.test.mjs",
+  "commit": "5f07e01dfbd40f64886f6044b21cb535f98f3e36",
+  "dal": "HEAD",
+  "kirli": 7,
+  "izlenmeyen": 11,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T17:58:17.660Z",
+  "sure_sn": 3.5,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 2,
+    "gecen": 0,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4a TUR 14 — K'den sonra iadesi olan taksitli fatura: programın kendi verisi (sondanın üç verisi) › devir 'done', Mutabakat yeşil; düzenlemeden sonra kart ve bakiye devirli = devirsiz",
+      "konum": "test/devir-d4a14-iade-kart.test.mjs:135:5",
+      "hata": "devir durmamalı (K'den sonra yazılmış iade) — tutmayan: [{\"kod\":\"mutabakat-yeni-yil\",\"ad\":\"Mutabakat Testi (Yeni Yıl)\",\"ayrinti\":{\"kirmizi\":[{\"kod\":\"invoice:plan\",\"ad\":\"Fatura ↔ taksit kartı bağı\",\"adet\":1,\"ornek\":[\"plan-0cff4cbb-8dc8-4a1b-ae84-79b822b9bb25\"]}]}}] · 'stopped' !== 'done' (beklenen done, gelen stopped)"
+    },
+    {
+      "ad": "D4a TUR 14 — K'den sonra iadesi olan taksitli fatura: v2.5.1'in gerçek koduyla üretilmiş veri › devir 'done', Mutabakat yeşil; düzenlemeden sonra kart ve bakiye devirli = devirsiz",
+      "konum": "test/devir-d4a14-iade-kart.test.mjs:135:5",
+      "hata": "devir durmamalı (K'den sonra yazılmış iade) — tutmayan: [{\"kod\":\"mutabakat-yeni-yil\",\"ad\":\"Mutabakat Testi (Yeni Yıl)\",\"ayrinti\":{\"kirmizi\":[{\"kod\":\"invoice:plan\",\"ad\":\"Fatura ↔ taksit kartı bağı\",\"adet\":1,\"ornek\":[\"plan-2470ea53-a31e-4e65-8203-04baa01c7c95\"]}]}}] · 'stopped' !== 'done' (beklenen done, gelen stopped)"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/s/464153500745/scratchpad/d2/kanit/2026-12-05/d2-eski-devir-d4a14-iade-kart-Europe_Istanbul.log",
+  "klasor": "/dev/shm/d2-eski",
+  "ham_cikti_sha256": "1dcc49f1f7c9963c0f4f84e7b24a264df3459774bcc3cc4f4d5fd2a4368670c9",
+  "ham_cikti_bayt": 4343
+}

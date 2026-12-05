@@ -1,0 +1,32 @@
+{
+  "ad": "d2-yeni-UTC",
+  "komut": "node --test test/devir-d3-kural.test.mjs test/devir-d4a11-yaslandirma.test.mjs test/devir-d4a14-iade-kart.test.mjs test/devir-d4a14-is-s.test.mjs test/devir-d4a7-kural-farki-etkin-fis.test.mjs test/devir-d4c2-yenile-kesinti.test.mjs test/devir-d4c3-001-yenile-kesinti.test.mjs test/devir-d4c3-b5.test.mjs test/devir-d4c4-b1.test.mjs test/devir-d4c4-cakisma.test.mjs test/devir-d4c4-k1-ozet.test.mjs test/devir-d4c4-kdv.test.mjs test/devir-d4c4-kilit-tek-yer.test.mjs test/devir-d4c4-neden.test.mjs test/devir-d4c4-sifirla-kilit.test.mjs test/kilit-bm-t5-3-251.test.mjs",
+  "commit": "09aa28ecab2f38c1c1a0856af0080b65570cd226",
+  "dal": "dalga2-sinama",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T17:56:40.829Z",
+  "sure_sn": 33.5,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 61,
+    "gecen": 61,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/s/464153500745/scratchpad/d2/kanit/2026-12-05/d2-yeni-UTC.log",
+  "klasor": "/dev/shm/ana-snm8",
+  "ham_cikti_sha256": "c90a76de433f543fbcc45fdcf39e371394979ec326a677a81c0267044afcceb6",
+  "ham_cikti_bayt": 39325
+}

@@ -1,0 +1,38 @@
+{
+  "ad": "d2-eski-devir-d4a14-is-s-UTC",
+  "komut": "node --test test/devir-d4a14-is-s.test.mjs",
+  "commit": "5f07e01dfbd40f64886f6044b21cb535f98f3e36",
+  "dal": "HEAD",
+  "kirli": 7,
+  "izlenmeyen": 11,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T17:58:21.296Z",
+  "sure_sn": 1.9,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 1,
+    "gecen": 0,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4a TUR 14 İş S — devir kaleminin Alacak Yaşlandırma dilimi asıl hareket gününden (devirli = devirsiz) › Borç Yaz kalemleri hareket gününden, fatura kalemi vadesinden; satırlar ve özet devirsizle aynı",
+      "konum": "test/devir-d4a14-is-s.test.mjs:35:3",
+      "hata": "özet devirli = devirsiz · + actual - expected · ... Skipped lines"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/s/464153500745/scratchpad/d2/kanit/2026-12-05/d2-eski-devir-d4a14-is-s-UTC.log",
+  "klasor": "/dev/shm/d2-eski",
+  "ham_cikti_sha256": "275e26a2b22f6456e24e1123d08d4acc0df1e36014f4335466c9e52528ced191",
+  "ham_cikti_bayt": 3683
+}

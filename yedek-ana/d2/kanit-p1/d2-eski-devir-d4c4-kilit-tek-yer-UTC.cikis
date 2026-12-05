@@ -1,0 +1,97 @@
+TAP version 13
+# (node:6336) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6336) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6336) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4c TUR 4 — K: ön denetimin kilit adımları = Dönem Kilidi'nin ret iletisi (tek tablo)
+    # Subtest: bir fiş (01.01.2027; düzelttiği gün 31.12.2026) ve iki fiş (+ 04.01.2027; düzelttiği gün 03.01.2027) × kilit yerleri
+    not ok 1 - bir fiş (01.01.2027; düzelttiği gün 31.12.2026) ve iki fiş (+ 04.01.2027; düzelttiği gün 03.01.2027) × kilit yerleri
+      ---
+      duration_ms: 670.054299
+      type: 'test'
+      location: '/dev/shm/d2-eski/test/devir-d4c4-kilit-tek-yer.test.mjs:88:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        kural-farki-kilit (kilit 2026-12-31)
+        + actual - expected
+        
+          [
+        +   "Önce Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş 2027-000001 (01.01.2027) fişini Ters Kaydet ile geri alın; fiş etkinken kilit 30.12.2026 gününe alınamaz",
+        +   "Yönetim › Sistem › Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.12.2026 yazıp Kilitle'yi seçin (kilit geriye alınır)"
+        -   "Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş 2027-000001 için Ters Kaydet'i seçin (ters kayıt fişin kendi tarihiyle yazılır: 01.01.2027)",
+        -   "Sonra Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.12.2026 yazıp Kilitle'yi seçin; o dönemde fark hâlâ varsa program yeni düzeltme fişini önerir"
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: "Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş 2027-000001 için Ters Kaydet'i seçin (ters kayıt fişin kendi tarihiyle yazılır: 01.01.2027)"
+        1: "Sonra Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.12.2026 yazıp Kilitle'yi seçin; o dönemde fark hâlâ varsa program yeni düzeltme fişini önerir"
+      actual:
+        0: "Önce Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş 2027-000001 (01.01.2027) fişini Ters Kaydet ile geri alın; fiş etkinken kilit 30.12.2026 gününe alınamaz"
+        1: "Yönetim › Sistem › Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.12.2026 yazıp Kilitle'yi seçin (kilit geriye alınır)"
+      operator: 'deepStrictEqual'
+      stack: |-
+        row (file:///dev/shm/d2-eski/test/devir-d4c4-kilit-tek-yer.test.mjs:79:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///dev/shm/d2-eski/test/devir-d4c4-kilit-tek-yer.test.mjs:96:15)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+# (node:6336) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6336) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 2.5.1 verisi (v2.4.9 kilidi + Kural Farkı Düzeltme Fişi 01.12.2026; kilit 02.01.2027): Kilidi Kaldır yolu — alt defter iletisinin adımları = sunucunun Kilidi Kaldır reddi
+    not ok 2 - 2.5.1 verisi (v2.4.9 kilidi + Kural Farkı Düzeltme Fişi 01.12.2026; kilit 02.01.2027): Kilidi Kaldır yolu — alt defter iletisinin adımları = sunucunun Kilidi Kaldır reddi
+      ---
+      duration_ms: 782.79884
+      type: 'test'
+      location: '/dev/shm/d2-eski/test/devir-d4c4-kilit-tek-yer.test.mjs:112:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        30.12'ye iniş engelsiz
+        + actual - expected
+        
+        + undefined
+        - null
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: ~
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d2-eski/test/devir-d4c4-kilit-tek-yer.test.mjs:137:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 1 - D4c TUR 4 — K: ön denetimin kilit adımları = Dönem Kilidi'nin ret iletisi (tek tablo)
+  ---
+  duration_ms: 1453.749001
+  type: 'suite'
+  location: '/dev/shm/d2-eski/test/devir-d4c4-kilit-tek-yer.test.mjs:87:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 2
+# suites 1
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1763.03857
+
+[kanit] başarısız testler (2):
+  ✖ D4c TUR 4 — K: ön denetimin kilit adımları = Dönem Kilidi'nin ret iletisi (tek tablo) › bir fiş (01.01.2027; düzelttiği gün 31.12.2026) ve iki fiş (+ 04.01.2027; düzelttiği gün 03.01.2027) × kilit yerleri [test/devir-d4c4-kilit-tek-yer.test.mjs:88:3] — kural-farki-kilit (kilit 2026-12-31) · + actual - expected · [ (beklenen , gelen )
+  ✖ D4c TUR 4 — K: ön denetimin kilit adımları = Dönem Kilidi'nin ret iletisi (tek tablo) › 2.5.1 verisi (v2.4.9 kilidi + Kural Farkı Düzeltme Fişi 01.12.2026; kilit 02.01.2027): Kilidi Kaldır yolu — alt defter iletisinin adımları = sunucunun Kilidi Kaldır reddi [test/devir-d4c4-kilit-tek-yer.test.mjs:112:3] — 30.12'ye iniş engelsiz · + actual - expected · + undefined
+
+[kanit] d2-eski-devir-d4c4-kilit-tek-yer-UTC: BAŞARISIZ (çıkış 1; 2 başarısız, 0 iptal) · çıkış 1 · 0/2 geçti, 2 başarısız, 0 iptal, 0 atlanan · commit 5f07e01 +7 değişmiş dosya +11 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.5

@@ -1,0 +1,115 @@
+TAP version 13
+# (node:6522) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6522) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4c TUR 4 — Devri Yenile'nin takas kesilmesi doğru nedenle
+    # Subtest: 002 — takas kesildi (eski arşiv taşınırken; dosya kullanımı DEĞİL) → yenile:takas-kesildi
+    not ok 1 - 002 — takas kesildi (eski arşiv taşınırken; dosya kullanımı DEĞİL) → yenile:takas-kesildi
+      ---
+      duration_ms: 1987.309762
+      type: 'test'
+      location: '/dev/shm/d2-eski/test/devir-d4c4-neden.test.mjs:80:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        [{"kod":"yenile:kilitli-dosya","seviye":"durdurur","baslik":"Devir Dosyası Kullanımda","neOldu":"Yenilemenin son adımında şirketin dosyası ya da arşiv klasörü başka bir program tarafından kullanıldığı için taşınamadı.","neden":"Dosya kullanımdayken arşiv ve yeni yıl birlikte değiştirilemez.","neYapmali":["Şirketin klasörünü açık tutan programları (yedekleme, eşitleme, virüs tarayıcı) kapatın.","Devri Yenile'yi yeniden başlatın."],"nereye":{"ekran":"Yönetim › Yıl Sonu Devri","hedef":"devir:wizard"},"git":{"ekran":"Yönetim › Yıl Sonu Devri","hedef":"devir:wizard"},"metin":"Yenilemenin son adımın
+        + actual - expected
+        
+        + 'yenile:kilitli-dosya'
+        - 'yenile:takas-kesildi'
+                  ^
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'yenile:takas-kesildi'
+      actual: 'yenile:kilitli-dosya'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d2-eski/test/devir-d4c4-neden.test.mjs:84:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: 002 — dosya gerçekten kullanımda (EPERM; yeniden denemeden sonra) → yenile:kilitli-dosya
+    ok 2 - 002 — dosya gerçekten kullanımda (EPERM; yeniden denemeden sonra) → yenile:kilitli-dosya
+      ---
+      duration_ms: 3228.334365
+      type: 'test'
+      ...
+    # Subtest: 001 — bekleyen başka bir 001 hazırlığı varken → yenile:bekleyen-hazirlik
+    not ok 3 - 001 — bekleyen başka bir 001 hazırlığı varken → yenile:bekleyen-hazirlik
+      ---
+      duration_ms: 1566.857914
+      type: 'test'
+      location: '/dev/shm/d2-eski/test/devir-d4c4-neden.test.mjs:91:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        [{"kod":"yenile:kilitli-dosya","seviye":"durdurur","baslik":"Devir Dosyası Kullanımda","neOldu":"Yenilemenin son adımında şirketin dosyası ya da arşiv klasörü başka bir program tarafından kullanıldığı için taşınamadı.","neden":"Dosya kullanımdayken arşiv ve yeni yıl birlikte değiştirilemez.","neYapmali":["Şirketin klasörünü açık tutan programları (yedekleme, eşitleme, virüs tarayıcı) kapatın.","Devri Yenile'yi yeniden başlatın."],"nereye":{"ekran":"Yönetim › Yıl Sonu Devri","hedef":"devir:wizard"},"git":{"ekran":"Yönetim › Yıl Sonu Devri","hedef":"devir:wizard"},"metin":"Yenilemenin son adımın
+        + actual - expected
+        
+        + 'yenile:kilitli-dosya'
+        - 'yenile:bekleyen-hazirlik'
+                  ^
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'yenile:bekleyen-hazirlik'
+      actual: 'yenile:kilitli-dosya'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d2-eski/test/devir-d4c4-neden.test.mjs:105:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 001 — DONMUŞ saatte iki ardışık Devri Yenile: ikisi de biter (çöp klasörü benzersiz)
+    not ok 4 - 001 — DONMUŞ saatte iki ardışık Devri Yenile: ikisi de biter (çöp klasörü benzersiz)
+      ---
+      duration_ms: 2154.913561
+      type: 'test'
+      location: '/dev/shm/d2-eski/test/devir-d4c4-neden.test.mjs:109:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        1100: [{"kod":"yenile:kilitli-dosya","seviye":"durdurur","baslik":"Devir Dosyası Kullanımda","neOldu":"Yenilemenin son adımında şirketin dosyası ya da arşiv klasörü başka bir program tarafından kullanıldığı için taşınamadı.","neden":"Dosya kullanımdayken arşiv ve yeni yıl birlikte değiştirilemez.","neYapmali":["Şirketin klasörünü açık tutan programları (yedekleme, eşitleme, virüs tarayıcı) kapatın.","Devri Yenile'yi yeniden başlatın."],"nereye":{"ekran":"Yönetim › Yıl Sonu Devri","hedef":"devir:wizard"},"git":{"ekran":"Yönetim › Yıl Sonu Devri","hedef":"devir:wizard"},"metin":"Yenilemenin son adımın
+        
+        'stopped' !== 'done'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'done'
+      actual: 'stopped'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d2-eski/test/devir-d4c4-neden.test.mjs:120:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..4
+not ok 1 - D4c TUR 4 — Devri Yenile'nin takas kesilmesi doğru nedenle
+  ---
+  duration_ms: 8938.731031
+  type: 'suite'
+  location: '/dev/shm/d2-eski/test/devir-d4c4-neden.test.mjs:75:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 4
+# suites 1
+# pass 1
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9301.412311
+
+[kanit] başarısız testler (3):
+  ✖ D4c TUR 4 — Devri Yenile'nin takas kesilmesi doğru nedenle › 002 — takas kesildi (eski arşiv taşınırken; dosya kullanımı DEĞİL) → yenile:takas-kesildi [test/devir-d4c4-neden.test.mjs:80:5] — [{"kod":"yenile:kilitli-dosya","seviye":"durdurur","baslik":"Devir Dosyası Kullanımda","neOldu":"Yenilemenin son adımında şirketin dosyası ya da arşiv klasörü başka bir program tarafından kullanıldığı için taşınamadı.","neden":"Dosya kullanımdayken arşiv ve yeni yıl birlikte değiştirilemez.","neYapmali":["Şirketin klasörünü açık tutan programları (yedekleme, eşitleme, virüs tarayıcı) kapatın.","Devri Yenile'yi yeniden başlatın."],"nereye":{"ekran":"Yönetim › Yıl Sonu Devri","hedef":"devir:wizard"},"git":{"ekran":"Yönetim › Yıl Sonu Devri","hedef":"devir:wizard"},"metin":"Yenilemenin son adımın · + actual - expected · + 'yenile:kilitli-dosya' (beklenen yenile:takas-kesildi, gelen yenile:kilitli-dosya)
+  ✖ D4c TUR 4 — Devri Yenile'nin takas kesilmesi doğru nedenle › 001 — bekleyen başka bir 001 hazırlığı varken → yenile:bekleyen-hazirlik [test/devir-d4c4-neden.test.mjs:91:3] — [{"kod":"yenile:kilitli-dosya","seviye":"durdurur","baslik":"Devir Dosyası Kullanımda","neOldu":"Yenilemenin son adımında şirketin dosyası ya da arşiv klasörü başka bir program tarafından kullanıldığı için taşınamadı.","neden":"Dosya kullanımdayken arşiv ve yeni yıl birlikte değiştirilemez.","neYapmali":["Şirketin klasörünü açık tutan programları (yedekleme, eşitleme, virüs tarayıcı) kapatın.","Devri Yenile'yi yeniden başlatın."],"nereye":{"ekran":"Yönetim › Yıl Sonu Devri","hedef":"devir:wizard"},"git":{"ekran":"Yönetim › Yıl Sonu Devri","hedef":"devir:wizard"},"metin":"Yenilemenin son adımın · + actual - expected · + 'yenile:kilitli-dosya' (beklenen yenile:bekleyen-hazirlik, gelen yenile:kilitli-dosya)
+  ✖ D4c TUR 4 — Devri Yenile'nin takas kesilmesi doğru nedenle › 001 — DONMUŞ saatte iki ardışık Devri Yenile: ikisi de biter (çöp klasörü benzersiz) [test/devir-d4c4-neden.test.mjs:109:3] — 1100: [{"kod":"yenile:kilitli-dosya","seviye":"durdurur","baslik":"Devir Dosyası Kullanımda","neOldu":"Yenilemenin son adımında şirketin dosyası ya da arşiv klasörü başka bir program tarafından kullanıldığı için taşınamadı.","neden":"Dosya kullanımdayken arşiv ve yeni yıl birlikte değiştirilemez.","neYapmali":["Şirketin klasörünü açık tutan programları (yedekleme, eşitleme, virüs tarayıcı) kapatın.","Devri Yenile'yi yeniden başlatın."],"nereye":{"ekran":"Yönetim › Yıl Sonu Devri","hedef":"devir:wizard"},"git":{"ekran":"Yönetim › Yıl Sonu Devri","hedef":"devir:wizard"},"metin":"Yenilemenin son adımın · 'stopped' !== 'done' (beklenen done, gelen stopped)
+
+[kanit] d2-eski-devir-d4c4-neden-Europe_Istanbul: BAŞARISIZ (çıkış 1; 3 başarısız, 0 iptal) · çıkış 1 · 1/4 geçti, 3 başarısız, 0 iptal, 0 atlanan · commit 5f07e01 +7 değişmiş dosya +11 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.5

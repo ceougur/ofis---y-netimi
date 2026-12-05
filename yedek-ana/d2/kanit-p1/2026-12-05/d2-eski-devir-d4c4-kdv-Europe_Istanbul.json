@@ -1,0 +1,43 @@
+{
+  "ad": "d2-eski-devir-d4c4-kdv-Europe_Istanbul",
+  "komut": "node --test test/devir-d4c4-kdv.test.mjs",
+  "commit": "5f07e01dfbd40f64886f6044b21cb535f98f3e36",
+  "dal": "HEAD",
+  "kirli": 7,
+  "izlenmeyen": 11,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T18:00:05.150Z",
+  "sure_sn": 3,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 3,
+    "gecen": 1,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4c TUR 4 — İş 6: KDV — önceki yıl mahsupsuz ay koşulu ve arşiv döneminde mahsup reddi › (a) devirli + Kasım 2025 mahsupsuz → var / ['2025-11']; aynı veri devirsiz → var yok; (b) devirli Aralık 2026 → 409 devrin cümlesi, fiş yazılmaz",
+      "konum": "test/devir-d4c4-kdv.test.mjs:35:3",
+      "hata": "devirsiz dosyada koşul yok (Kasım 2025 mahsupsuz olsa da) · + actual - expected · + undefined"
+    },
+    {
+      "ad": "D4c TUR 4 — İş 6: KDV — önceki yıl mahsupsuz ay koşulu ve arşiv döneminde mahsup reddi › (a) devirli, önceki yılda mahsupsuz ay YOK → var yok (koşulsuz gösterilmez)",
+      "konum": "test/devir-d4c4-kdv.test.mjs:64:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + undefined"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/s/464153500745/scratchpad/d2/kanit/2026-12-05/d2-eski-devir-d4c4-kdv-Europe_Istanbul.log",
+  "klasor": "/dev/shm/d2-eski",
+  "ham_cikti_sha256": "ba64d7c0164dabee15105a889f80b2b005a0dd0e686679164fbacd137ada0cf3",
+  "ham_cikti_bayt": 3342
+}

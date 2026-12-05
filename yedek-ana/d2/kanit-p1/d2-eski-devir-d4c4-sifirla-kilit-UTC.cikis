@@ -1,0 +1,225 @@
+TAP version 13
+# (node:6594) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6594) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4c TUR 4 — F: Şirket Verisini Sıfırla'nın kilit yanıtı ve denetim kaydı
+    # Subtest: movements: devirli, kilit 03.01.2027 → yanıt önceki 03.01.2027 / sonraki 31.12.2026, olay 'locked' (indirildi), 'unlocked' yok
+    not ok 1 - movements: devirli, kilit 03.01.2027 → yanıt önceki 03.01.2027 / sonraki 31.12.2026, olay 'locked' (indirildi), 'unlocked' yok
+      ---
+      duration_ms: 2221.521948
+      type: 'test'
+      location: '/dev/shm/d2-eski/test/devir-d4c4-sifirla-kilit.test.mjs:41:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + undefined
+        - {
+        -   devirTabani: '2026-12-31',
+        -   onceki: '2027-01-03',
+        -   sonraki: '2026-12-31'
+        - }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        onceki: '2027-01-03'
+        sonraki: '2026-12-31'
+        devirTabani: '2026-12-31'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d2-eski/test/devir-d4c4-sifirla-kilit.test.mjs:48:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: movements: devirli, kilit = devir tabanı (31.12.2026) → yanıt önceki = sonraki, kilit olayı YOK
+    not ok 2 - movements: devirli, kilit = devir tabanı (31.12.2026) → yanıt önceki = sonraki, kilit olayı YOK
+      ---
+      duration_ms: 1852.155151
+      type: 'test'
+      location: '/dev/shm/d2-eski/test/devir-d4c4-sifirla-kilit.test.mjs:53:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + undefined
+        - {
+        -   devirTabani: '2026-12-31',
+        -   onceki: '2026-12-31',
+        -   sonraki: '2026-12-31'
+        - }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        onceki: '2026-12-31'
+        sonraki: '2026-12-31'
+        devirTabani: '2026-12-31'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d2-eski/test/devir-d4c4-sifirla-kilit.test.mjs:59:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: movements: devirsiz, kilit 30.06.2026 → bugünkü yanıt ('unlocked' 30.06.2026) + yeni alan, olay 'unlocked' AYNEN, kilit kalktı
+    not ok 3 - movements: devirsiz, kilit 30.06.2026 → bugünkü yanıt ('unlocked' 30.06.2026) + yeni alan, olay 'unlocked' AYNEN, kilit kalktı
+      ---
+      duration_ms: 473.487838
+      type: 'test'
+      location: '/dev/shm/d2-eski/test/devir-d4c4-sifirla-kilit.test.mjs:64:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + undefined
+        - {
+        -   devirTabani: '',
+        -   onceki: '2026-06-30',
+        -   sonraki: ''
+        - }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        onceki: '2026-06-30'
+        sonraki: ''
+        devirTabani: ''
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d2-eski/test/devir-d4c4-sifirla-kilit.test.mjs:71:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:6594) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: all: devirli, kilit 03.01.2027 → yanıt önceki 03.01.2027 / sonraki 31.12.2026, olay 'locked' (indirildi), 'unlocked' yok
+    not ok 4 - all: devirli, kilit 03.01.2027 → yanıt önceki 03.01.2027 / sonraki 31.12.2026, olay 'locked' (indirildi), 'unlocked' yok
+      ---
+      duration_ms: 1986.341991
+      type: 'test'
+      location: '/dev/shm/d2-eski/test/devir-d4c4-sifirla-kilit.test.mjs:41:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + undefined
+        - {
+        -   devirTabani: '2026-12-31',
+        -   onceki: '2027-01-03',
+        -   sonraki: '2026-12-31'
+        - }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        onceki: '2027-01-03'
+        sonraki: '2026-12-31'
+        devirTabani: '2026-12-31'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d2-eski/test/devir-d4c4-sifirla-kilit.test.mjs:48:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: all: devirli, kilit = devir tabanı (31.12.2026) → yanıt önceki = sonraki, kilit olayı YOK
+    not ok 5 - all: devirli, kilit = devir tabanı (31.12.2026) → yanıt önceki = sonraki, kilit olayı YOK
+      ---
+      duration_ms: 1819.125118
+      type: 'test'
+      location: '/dev/shm/d2-eski/test/devir-d4c4-sifirla-kilit.test.mjs:53:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + undefined
+        - {
+        -   devirTabani: '2026-12-31',
+        -   onceki: '2026-12-31',
+        -   sonraki: '2026-12-31'
+        - }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        onceki: '2026-12-31'
+        sonraki: '2026-12-31'
+        devirTabani: '2026-12-31'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d2-eski/test/devir-d4c4-sifirla-kilit.test.mjs:59:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: all: devirsiz, kilit 30.06.2026 → bugünkü yanıt ('unlocked' 30.06.2026) + yeni alan, olay 'unlocked' AYNEN, kilit kalktı
+    not ok 6 - all: devirsiz, kilit 30.06.2026 → bugünkü yanıt ('unlocked' 30.06.2026) + yeni alan, olay 'unlocked' AYNEN, kilit kalktı
+      ---
+      duration_ms: 422.950725
+      type: 'test'
+      location: '/dev/shm/d2-eski/test/devir-d4c4-sifirla-kilit.test.mjs:64:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + undefined
+        - {
+        -   devirTabani: '',
+        -   onceki: '2026-06-30',
+        -   sonraki: ''
+        - }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        onceki: '2026-06-30'
+        sonraki: ''
+        devirTabani: ''
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d2-eski/test/devir-d4c4-sifirla-kilit.test.mjs:71:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..6
+not ok 1 - D4c TUR 4 — F: Şirket Verisini Sıfırla'nın kilit yanıtı ve denetim kaydı
+  ---
+  duration_ms: 8776.729015
+  type: 'suite'
+  location: '/dev/shm/d2-eski/test/devir-d4c4-sifirla-kilit.test.mjs:39:1'
+  failureType: 'subtestsFailed'
+  error: '6 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 6
+# suites 1
+# pass 0
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9123.209077
+
+[kanit] başarısız testler (6):
+  ✖ D4c TUR 4 — F: Şirket Verisini Sıfırla'nın kilit yanıtı ve denetim kaydı › movements: devirli, kilit 03.01.2027 → yanıt önceki 03.01.2027 / sonraki 31.12.2026, olay 'locked' (indirildi), 'unlocked' yok [test/devir-d4c4-sifirla-kilit.test.mjs:41:5] — Expected values to be strictly deep-equal: · + actual - expected · + undefined
+  ✖ D4c TUR 4 — F: Şirket Verisini Sıfırla'nın kilit yanıtı ve denetim kaydı › movements: devirli, kilit = devir tabanı (31.12.2026) → yanıt önceki = sonraki, kilit olayı YOK [test/devir-d4c4-sifirla-kilit.test.mjs:53:5] — Expected values to be strictly deep-equal: · + actual - expected · + undefined
+  ✖ D4c TUR 4 — F: Şirket Verisini Sıfırla'nın kilit yanıtı ve denetim kaydı › movements: devirsiz, kilit 30.06.2026 → bugünkü yanıt ('unlocked' 30.06.2026) + yeni alan, olay 'unlocked' AYNEN, kilit kalktı [test/devir-d4c4-sifirla-kilit.test.mjs:64:5] — Expected values to be strictly deep-equal: · + actual - expected · + undefined
+  ✖ D4c TUR 4 — F: Şirket Verisini Sıfırla'nın kilit yanıtı ve denetim kaydı › all: devirli, kilit 03.01.2027 → yanıt önceki 03.01.2027 / sonraki 31.12.2026, olay 'locked' (indirildi), 'unlocked' yok [test/devir-d4c4-sifirla-kilit.test.mjs:41:5] — Expected values to be strictly deep-equal: · + actual - expected · + undefined
+  ✖ D4c TUR 4 — F: Şirket Verisini Sıfırla'nın kilit yanıtı ve denetim kaydı › all: devirli, kilit = devir tabanı (31.12.2026) → yanıt önceki = sonraki, kilit olayı YOK [test/devir-d4c4-sifirla-kilit.test.mjs:53:5] — Expected values to be strictly deep-equal: · + actual - expected · + undefined
+  ✖ D4c TUR 4 — F: Şirket Verisini Sıfırla'nın kilit yanıtı ve denetim kaydı › all: devirsiz, kilit 30.06.2026 → bugünkü yanıt ('unlocked' 30.06.2026) + yeni alan, olay 'unlocked' AYNEN, kilit kalktı [test/devir-d4c4-sifirla-kilit.test.mjs:64:5] — Expected values to be strictly deep-equal: · + actual - expected · + undefined
+
+[kanit] d2-eski-devir-d4c4-sifirla-kilit-UTC: BAŞARISIZ (çıkış 1; 6 başarısız, 0 iptal) · çıkış 1 · 0/6 geçti, 6 başarısız, 0 iptal, 0 atlanan · commit 5f07e01 +7 değişmiş dosya +11 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.5

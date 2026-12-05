@@ -1,0 +1,68 @@
+TAP version 13
+# (node:6774) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: BM-T5-3 — etkin Kural Farkı Düzeltme Fişi varken devirin alt defter iletisi önce Ters Kaydet der
+    # Subtest: alt defter farkı + etkin fiş: 1. adım Ters Kaydet (fiş no + tarih); Kilidi Aç 409; adımlar uygulanınca alt defter farkı kalkar
+    not ok 1 - alt defter farkı + etkin fiş: 1. adım Ters Kaydet (fiş no + tarih); Kilidi Aç 409; adımlar uygulanınca alt defter farkı kalkar
+      ---
+      duration_ms: 430.478232
+      type: 'test'
+      location: '/dev/shm/d2-eski/test/kilit-bm-t5-3-251.test.mjs:31:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   "Önce Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş 2026-000001 (01.12.2026) fişini Ters Kaydet ile geri alın; fiş etkinken kilit kaldırılamaz.",
+        -   "Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş 2026-000001 için Ters Kaydet'i seçin (ters kayıt fişin kendi tarihiyle yazılır: 01.12.2026).",
+            "Yönetim › Sistem › Dönem Kilidi'nde Kilidi Kaldır'ı seçin.",
+            "Sonra Son Kapalı Gün (Dahil) alanına 30.11.2026 yazıp Kilitle'yi seçin; kilitli dönem güncel kuralla yeniden donar.",
+            "Dondurma bitince Ön İzleme'yi yeniden başlatın."
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: "Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş 2026-000001 için Ters Kaydet'i seçin (ters kayıt fişin kendi tarihiyle yazılır: 01.12.2026)."
+        1: "Yönetim › Sistem › Dönem Kilidi'nde Kilidi Kaldır'ı seçin."
+        2: "Sonra Son Kapalı Gün (Dahil) alanına 30.11.2026 yazıp Kilitle'yi seçin; kilitli dönem güncel kuralla yeniden donar."
+        3: "Dondurma bitince Ön İzleme'yi yeniden başlatın."
+      actual:
+        0: "Önce Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş 2026-000001 (01.12.2026) fişini Ters Kaydet ile geri alın; fiş etkinken kilit kaldırılamaz."
+        1: "Yönetim › Sistem › Dönem Kilidi'nde Kilidi Kaldır'ı seçin."
+        2: "Sonra Son Kapalı Gün (Dahil) alanına 30.11.2026 yazıp Kilitle'yi seçin; kilitli dönem güncel kuralla yeniden donar."
+        3: "Dondurma bitince Ön İzleme'yi yeniden başlatın."
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d2-eski/test/kilit-bm-t5-3-251.test.mjs:70:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..1
+not ok 1 - BM-T5-3 — etkin Kural Farkı Düzeltme Fişi varken devirin alt defter iletisi önce Ters Kaydet der
+  ---
+  duration_ms: 431.537481
+  type: 'suite'
+  location: '/dev/shm/d2-eski/test/kilit-bm-t5-3-251.test.mjs:30:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 1
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 695.594785
+
+[kanit] başarısız testler (1):
+  ✖ BM-T5-3 — etkin Kural Farkı Düzeltme Fişi varken devirin alt defter iletisi önce Ters Kaydet der › alt defter farkı + etkin fiş: 1. adım Ters Kaydet (fiş no + tarih); Kilidi Aç 409; adımlar uygulanınca alt defter farkı kalkar [test/kilit-bm-t5-3-251.test.mjs:31:3] — Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )
+
+[kanit] d2-eski-kilit-bm-t5-3-251-UTC: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 0/1 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit 5f07e01 +7 değişmiş dosya +11 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.5
