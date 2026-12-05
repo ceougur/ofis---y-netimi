@@ -1,0 +1,38 @@
+{
+  "ad": "d4c3-mut-G2-degisen-sayilmaz-utc",
+  "komut": "node --test test/devir-d4c3-g.test.mjs",
+  "commit": "c868bda75f7d9188d91d027ebd29f6f31d3d8335",
+  "dal": "HEAD",
+  "kirli": 2,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T08:28:45.593Z",
+  "sure_sn": 5.5,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 6,
+    "gecen": 5,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4c TUR 3 — G kalanı (Geri Al / Yenile düzeltmeleri) › G1 (d4a6 §21-2) + G2 (d4a6 §21-4): Geri Al sayımı — iki açılış tablosu sayımda, devrin satırları sayılmaz; kart fiyatı değişikliği Ürünler 'değişen' olarak sayılır",
+      "konum": "test/devir-d4c3-g.test.mjs:110:3",
+      "hata": "Ürünler değişen: {\"toplam\":0,\"eklenen\":0,\"degisen\":0,\"silinen\":0,\"tablolar\":[]} · undefined !== 1"
+    }
+  ],
+  "ham_cikti": "../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4c3/kanit/2026-12-05/d4c3-mut-G2-degisen-sayilmaz-utc.log",
+  "klasor": "/dev/shm/d4c3-mut/kod",
+  "ham_cikti_sha256": "2d07e46bc8ff1774e9e806cdc60c84b1e03c36049d19e80190629cad8210d2c4",
+  "ham_cikti_bayt": 5204
+}

@@ -1,0 +1,38 @@
+{
+  "ad": "d4c3-mut-G6-katalogda-olmayan-neden-utc",
+  "komut": "node --test test/devir-d4c3-g.test.mjs",
+  "commit": "c868bda75f7d9188d91d027ebd29f6f31d3d8335",
+  "dal": "HEAD",
+  "kirli": 2,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T08:29:21.626Z",
+  "sure_sn": 5.7,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 6,
+    "gecen": 5,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4c TUR 3 — G kalanı (Geri Al / Yenile düzeltmeleri) › G6 (d4a6 §21-7): Yenile'nin kodunda kullanılan her ret nedeni katalogda (dört alanlı ileti — kataloğun denetimi devir-d4c2-yenile)",
+      "konum": "test/devir-d4c3-g.test.mjs:148:3",
+      "hata": "kodda kullanılan ama katalogda olmayan Yenile nedeni: bekleyen-hazirlik-x (beklenen true, gelen false)"
+    }
+  ],
+  "ham_cikti": "../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4c3/kanit/2026-12-05/d4c3-mut-G6-katalogda-olmayan-neden-utc.log",
+  "klasor": "/dev/shm/d4c3-mut/kod",
+  "ham_cikti_sha256": "482d1336a5e2132c2b1dacff64814e6006c82c5f94e0108e6df7f3aa6d6aa4eb",
+  "ham_cikti_bayt": 5635
+}

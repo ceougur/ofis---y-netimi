@@ -1,0 +1,38 @@
+{
+  "ad": "d4c3-mut-M6d-yaslandirma-faturasiz-utc",
+  "komut": "node --test test/devir-d4c3-b5.test.mjs",
+  "commit": "c868bda75f7d9188d91d027ebd29f6f31d3d8335",
+  "dal": "HEAD",
+  "kirli": 2,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T08:28:14.556Z",
+  "sure_sn": 2.9,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 2,
+    "gecen": 1,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4c TUR 3 — B5: devirli dosyada açık fatura özetleri devirsiz eşdeğeriyle aynı › Açık Faturalar, Genel Bakış, Şirketler Özeti ve Alacak Yaşlandırma: devirsiz = devirli = elle beklenen",
+      "konum": "test/devir-d4c3-b5.test.mjs:42:3",
+      "hata": "devirli Alacak Yaşlandırma (Faturasız 200, fatura kalemi Vadesi Gelmemiş) · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4c3/kanit/2026-12-05/d4c3-mut-M6d-yaslandirma-faturasiz-utc.log",
+  "klasor": "/dev/shm/d4c3-mut/kod",
+  "ham_cikti_sha256": "f016792c3a31e9524f9c22af7edbd1379d900d906c76bd1f29aa0cbc1eee6ae4",
+  "ham_cikti_bayt": 5610
+}

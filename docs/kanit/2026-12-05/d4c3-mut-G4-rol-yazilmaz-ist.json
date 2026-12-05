@@ -1,0 +1,43 @@
+{
+  "ad": "d4c3-mut-G4-rol-yazilmaz-ist",
+  "komut": "node --test test/devir-d4c3-g.test.mjs",
+  "commit": "c868bda75f7d9188d91d027ebd29f6f31d3d8335",
+  "dal": "HEAD",
+  "kirli": 2,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T08:29:03.691Z",
+  "sure_sn": 5.9,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 6,
+    "gecen": 4,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4c TUR 3 — G kalanı (Geri Al / Yenile düzeltmeleri) › ön koşul (ders 3, 59): devirli dosyada arşiv başvurusu (numaralı), devir rolleri, KDV fatura detayı açılışı ve 7a izi var",
+      "konum": "test/devir-d4c3-g.test.mjs:98:3",
+      "hata": "rol: [{\"rol\":\"\",\"n\":6,\"tutar\":11050}] (beklenen true, gelen false)"
+    },
+    {
+      "ad": "D4c TUR 3 — G kalanı (Geri Al / Yenile düzeltmeleri) › G4 (d4a6 §21-3) + G5 (d4a6 §21-5, d4a7 §26): Devri Yenile devir rollerini ve arşiv başvurusunu (aynı numara) yeni çalışmayla yeniden yazar",
+      "konum": "test/devir-d4c3-g.test.mjs:134:3",
+      "hata": "roller yeni çalışmayla · + actual - expected · + [] (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4c3/kanit/2026-12-05/d4c3-mut-G4-rol-yazilmaz-ist.log",
+  "klasor": "/dev/shm/d4c3-mut/kod",
+  "ham_cikti_sha256": "0f26f91f45f373f8610f01fd3ef1b6918da9bba984281e163041b5b9c2e1328f",
+  "ham_cikti_bayt": 6627
+}

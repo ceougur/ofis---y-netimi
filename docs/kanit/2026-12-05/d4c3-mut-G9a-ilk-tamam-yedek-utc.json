@@ -1,0 +1,43 @@
+{
+  "ad": "d4c3-mut-G9a-ilk-tamam-yedek-utc",
+  "komut": "node --test test/devir-d4c3-g.test.mjs",
+  "commit": "c868bda75f7d9188d91d027ebd29f6f31d3d8335",
+  "dal": "HEAD",
+  "kirli": 2,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T08:30:03.162Z",
+  "sure_sn": 3.6,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 6,
+    "gecen": 4,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4c TUR 3 — G kalanı (Geri Al / Yenile düzeltmeleri) › G3 (d4a6 §21-1) + G7 (d4a9 §16) + G8 (d4a10 §18, §A a4): Geri Al → şema güncel; yeniden devir → KG-17 net fiş, 7a izi, arşiv başvurusu ilk devirle AYNI; geri yükleme sonrası da AYNI",
+      "konum": "test/devir-d4c3-g.test.mjs:162:3",
+      "hata": "ön bilgi durduran neden: [{\"kod\":\"geri-al:yedek-baska\",\"seviye\":\"durdurur\",\"baslik\":\"Yedek Bu Devrin Değil\",\"neOldu\":\"Devir öncesi yedek olarak bulunan dosya 2026 devrinden sonra alınmış.\",\"neden\":\"Yanlış yedeğe dönülürse yılın kayıtları hiçbir dosyada görünmeyebilir ya da iki kez sayılır; geri alma yapılmadı.\",\"neYapmali\":[\"Yönetim › Yedekler › Devir Yedekleri'nde bu devirden hemen önce alınan “Devir Öncesi” yedeği kontrol edin.\",\"Sorun sürerse bu iletiyi destek ekibine iletin.\"],\"nereye\":{\"ekran\":\"Yönetim › Yedekler › Devir Yedekleri\",\"hedef\":\"admin:backups:devir\"},\"git\":{\"ekran\":\"Yönetim › Yedekler › Devir Yedekleri\",\"hedef\":\"admin:backups:devir\"},\"metin\":\"Devir öncesi yedek olarak bulunan dosya 2026 devrinden sonra alınmış. Yanlış yedeğe dönülürse yılın kayıtları hiçbir dosyada görünmeyebilir ya da iki kez say · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "D4c TUR 3 — G kalanı (Geri Al / Yenile düzeltmeleri) › G9 (d4a12 §15 (a), §A a3): Şirket Verisini Sıfırla'dan sonra Devri Geri Al → devir öncesi hâl (kilit, KDV açılışı, arşiv başvurusu, veri) AYNEN",
+      "konum": "test/devir-d4c3-g.test.mjs:191:3",
+      "hata": "ön bilgi durduran neden: [{\"kod\":\"geri-al:yedek-baska\",\"seviye\":\"durdurur\",\"baslik\":\"Yedek Bu Devrin Değil\",\"neOldu\":\"Devir öncesi yedek olarak bulunan dosya 2026 devrinden sonra alınmış.\",\"neden\":\"Yanlış yedeğe dönülürse yılın kayıtları hiçbir dosyada görünmeyebilir ya da iki kez sayılır; geri alma yapılmadı.\",\"neYapmali\":[\"Yönetim › Yedekler › Devir Yedekleri'nde bu devirden hemen önce alınan “Devir Öncesi” yedeği kontrol edin.\",\"Sorun sürerse bu iletiyi destek ekibine iletin.\"],\"nereye\":{\"ekran\":\"Yönetim › Yedekler › Devir Yedekleri\",\"hedef\":\"admin:backups:devir\"},\"git\":{\"ekran\":\"Yönetim › Yedekler › Devir Yedekleri\",\"hedef\":\"admin:backups:devir\"},\"metin\":\"Devir öncesi yedek olarak bulunan dosya 2026 devrinden sonra alınmış. Yanlış yedeğe dönülürse yılın kayıtları hiçbir dosyada görünmeyebilir ya da iki kez say · + actual - expected · + [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4c3/kanit/2026-12-05/d4c3-mut-G9a-ilk-tamam-yedek-utc.log",
+  "klasor": "/dev/shm/d4c3-mut/kod",
+  "ham_cikti_sha256": "1a0b0229a93223f2487a907d9d49691246fa70f7cf7dac666bb45637facbad64",
+  "ham_cikti_bayt": 12424
+}
