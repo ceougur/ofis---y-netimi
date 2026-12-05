@@ -280,7 +280,9 @@ export function applyStagedRestore({ dataDir, backupRoot, dbPath, keep = 30, log
   const stageDir = path.join(dataDir, RESTORE_STAGE_DIR);
   // 2.5.2 D4b tur 2: devrin 001 takası (lib/devir/swap.mjs stageRootSwap) — hazırlanan dosya yeni yıl dosyasıdır; devir denetimi AÇIK (kayıt defterinde bu yılın arşivi AYNI devir
   // çalışmasıyla yoksa — hazırlık yazılıp arşiv / kayıt yerleşmeden süreç öldüyse — UYGULANMAZ: canlı eski hâlinde kalır, çağıran kaydı geri alır).
-  const devir = job?.devir && typeof job.devir === "object" && /^\d{4}$/.test(String(job.devir.year || "")) ? { runId: String(job.devir.runId || ""), year: String(job.devir.year), cutoff: String(job.devir.cutoff || "") } : null;
+  // 2.5.2 D4c TUR 3: Devri Yenile'nin 001 hazırlığı (routes/devir.mjs renewSwap) aynı alanı + yenile (iş kimliği) taşır — uygulanamazsa çağıran kaydı SİLMEZ (önceki devrin kaydı), yarım yenilemeyi
+  // lib/devir/renew.mjs resolveRenewJournalSync önceki çifte döndürür.
+  const devir = job?.devir && typeof job.devir === "object" && /^\d{4}$/.test(String(job.devir.year || "")) ? { runId: String(job.devir.runId || ""), year: String(job.devir.year), cutoff: String(job.devir.cutoff || ""), ...(job.devir.yenile ? { yenile: String(job.devir.yenile) } : {}) } : null;
   // 2.5.2 D4c tur 1: Devri Geri Al'ın 001 hazırlığı (stageRootUndo) — sonuçta aynen döner; arşiv kaydını açılışta lib/devir/undo.mjs resolveUndoJournalSync kaldırır (uygulandıysa).
   const geriAl = job?.geriAl && typeof job.geriAl === "object" && /^\d{4}$/.test(String(job.geriAl.yil || "")) ? { id: String(job.geriAl.id || ""), devirRunId: String(job.geriAl.devirRunId || ""), yil: String(job.geriAl.yil) } : null;
   // Sunucu başka klasörlerle açıldıysa (taşınmış kurulum) hazırlanan kopya kendi veri klasöründe aranır.
@@ -692,7 +694,7 @@ export function createCompanyBackups({ registry, dataDir, keep = 30, log = null,
     const name = `destekofis-001-${at.replace(/[:.]/g, "-")}-devir-${devir.year}.sqlite`;
     const copy = path.join(dir, name);
     await moveWithRetry(file, copy, { guard, ops, sleep, label: "hazirlik-tasi" });
-    const job = { source: copy, name, from: file, companyId: ROOT_COMPANY_ID, by: user?.id || "", byName: user?.display_name || user?.username || "", at, devir: { runId: String(devir.runId || ""), year: String(devir.year), cutoff: String(devir.cutoff || "") } };
+    const job = { source: copy, name, from: file, companyId: ROOT_COMPANY_ID, by: user?.id || "", byName: user?.display_name || user?.username || "", at, devir: { runId: String(devir.runId || ""), year: String(devir.year), cutoff: String(devir.cutoff || ""), ...(devir.yenile ? { yenile: String(devir.yenile) } : {}) } };
     const tmp = `${markerPath()}.tmp`;
     writeFileSync(tmp, JSON.stringify(job, null, 2));
     await moveWithRetry(tmp, markerPath(), { guard, ops, sleep, label: "hazirlik-isaret" });

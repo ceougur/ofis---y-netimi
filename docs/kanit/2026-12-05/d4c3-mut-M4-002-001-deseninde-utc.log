@@ -1,0 +1,302 @@
+TAP version 13
+# (node:1319) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1319) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4c TUR 2 — Devri Yenile: açılışlar devirsiz devirle aynı (kâhin)
+    # Subtest: ön koşul (ders 59): yenilemeden önceki açılışlar kâhinden FARKLI (cari, stok, KDV)
+    ok 1 - ön koşul (ders 59): yenilemeden önceki açılışlar kâhinden FARKLI (cari, stok, KDV)
+      ---
+      duration_ms: 1.580187
+      type: 'test'
+      ...
+    # Subtest: oturum: düzeltme ekranları oturum kopyasına yazar; canlı ve arşiv oturum boyunca DEĞİŞMEZ; izinsiz uç 403
+    ok 2 - oturum: düzeltme ekranları oturum kopyasına yazar; canlı ve arşiv oturum boyunca DEĞİŞMEZ; izinsiz uç 403
+      ---
+      duration_ms: 115.513595
+      type: 'test'
+      ...
+# (node:1319) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: Bitir: yeni yılın açılışları kâhinle AYNI; Ocak tahsilatının bağı korunur; yeni çalışma; önceki rapor saklı
+    not ok 3 - Bitir: yeni yılın açılışları kâhinle AYNI; Ocak tahsilatının bağı korunur; yeni çalışma; önceki rapor saklı
+      ---
+      duration_ms: 628.593199
+      type: 'test'
+      location: '/dev/shm/d4c3-mut/kod/test/devir-d4c2-yenile.test.mjs:76:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        cari açılışları
+        + actual - expected
+        ... Skipped lines
+        
+          [
+            {
+              acilis: 0,
+              cari: 'Düzeltilecek Cari',
+              date: '2027-01-01',
+        ...
+              tur: 'kalem',
+        +     tutar: 700
+        -     tutar: 900
+            },
+            {
+              acilis: 0,
+              cari: 'Faturalı Cari',
+              date: '2027-01-01',
+        ...
+              tur: 'kalem',
+        -     tutar: 600
+        -   },
+        -   {
+        -     acilis: 0,
+        -     cari: 'Faturalı Cari',
+        -     date: '2027-01-01',
+        -     kind: 'debt',
+        -     rol: '',
+        -     tur: 'kalem',
+              tutar: 1200
+            }
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          cari: 'Düzeltilecek Cari'
+          kind: 'debt'
+          tutar: 900
+          date: '2027-01-01'
+          acilis: 0
+          rol: ''
+          tur: 'kalem'
+        1:
+          cari: 'Faturalı Cari'
+          kind: 'debt'
+          tutar: 600
+          date: '2027-01-01'
+          acilis: 0
+          rol: ''
+          tur: 'kalem'
+        2:
+          cari: 'Faturalı Cari'
+          kind: 'debt'
+          tutar: 1200
+          date: '2027-01-01'
+          acilis: 0
+          rol: ''
+          tur: 'kalem'
+      actual:
+        0:
+          cari: 'Düzeltilecek Cari'
+          kind: 'debt'
+          tutar: 700
+          date: '2027-01-01'
+          acilis: 0
+          rol: ''
+          tur: 'kalem'
+        1:
+          cari: 'Faturalı Cari'
+          kind: 'debt'
+          tutar: 1200
+          date: '2027-01-01'
+          acilis: 0
+          rol: ''
+          tur: 'kalem'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4c3-mut/kod/test/devir-d4c2-yenile.test.mjs:81:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: arşiv: düzeltilmiş Aralık arşivde (yeni fatura ve 900,00 borç), Ocak kaydı arşivde yok
+    ok 4 - arşiv: düzeltilmiş Aralık arşivde (yeni fatura ve 900,00 borç), Ocak kaydı arşivde yok
+      ---
+      duration_ms: 5.811958
+      type: 'test'
+      ...
+    # Subtest: Yenile → Geri Al: İLK devrin öncesine döner (düzeltmeler gider, devir yok)
+    not ok 5 - Yenile → Geri Al: İLK devrin öncesine döner (düzeltmeler gider, devir yok)
+      ---
+      duration_ms: 46.324246
+      type: 'test'
+      location: '/dev/shm/d4c3-mut/kod/test/devir-d4c2-yenile.test.mjs:107:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        ön bilgi durduran neden: [{"kod":"geri-al:devir-tutarsiz","seviye":"durdurur","baslik":"Devir Kaydı Tutarsız","neOldu":"2026 arşivinin kaydı ile şirketin çalışma dosyasındaki devir bilgisi birbirini tutmuyor.","neden":"Hangi devrin geri alınacağı kesin bilinmeden geri alma yapılırsa yılın kayıtları iki dosyada birden ya da hiçbirinde görünebilir.","neYapmali":["Yönetim › Yedekler › Devir Yedekleri'nde arşivi “Doğrula” ile denetleyin.","Sorun sürerse bu iletiyi destek ekibine iletin."],"nereye":{"ekran":"Yönetim › Yedekler › Devir Yedekleri","hedef":"admin:backups:devir"},"git":{"ekran":"Yönetim › Yedekler › Devir Yedekleri","hedef":"admin:backups:devir"},"metin":"2026 arşivinin kaydı ile şirketin çalışma dosyasındaki devir bilgisi birbirini tutmuyor. Hangi devrin geri alınacağı kesin bilinmeden geri alma yapılırsa
+        + actual - expected
+        
+        + [
+        +   {
+        +     baslik: 'Devir Kaydı Tutarsız',
+        +     git: {
+        +       ekran: 'Yönetim › Yedekler › Devir Yedekleri',
+        +       hedef: 'admin:backups:devir'
+        +     },
+        +     guvence: 'Verileriniz değişmedi.',
+        +     kod: 'geri-al:devir-tutarsiz',
+        +     metin: "2026 arşivinin kaydı ile şirketin çalışma dosyasındaki devir bilgisi birbirini tutmuyor. Hangi devrin geri alınacağı kesin bilinmeden geri alma yapılırsa yılın kayıtları iki dosyada birden ya da hiçbirinde görünebilir. Yapılacaklar: (1) Yönetim › Yedekler › Devir Yedekleri'nde arşivi “Doğrula” ile denetleyin. (2) Sorun sürerse bu iletiyi destek ekibine iletin. Gidilecek yer: Yönetim › Yedekler › Devir Yedekleri. Verileriniz değişmedi.",
+        +     neOldu: '2026 arşivinin kaydı ile şirketin çalışma dosyasındaki devir bilgisi birbirini tutmuyor.',
+        +     neYapmali: [
+        +       "Yönetim › Yedekler › Devir Yedekleri'nde arşivi “Doğrula” ile denetleyin.",
+        +       'Sorun sürerse bu iletiyi destek ekibine iletin.'
+        +     ],
+        +     neden: 'Hangi devrin geri alınacağı kesin bilinmeden geri alma yapılırsa yılın kayıtları iki dosyada birden ya da hiçbirinde görünebilir.',
+        +     nereye: {
+        +       ekran: 'Yönetim › Yedekler › Devir Yedekleri',
+        +       hedef: 'admin:backups:devir'
+        +     },
+        +     seviye: 'durdurur'
+        +   },
+        +   {
+        +     baslik: 'Şirket Bakımda',
+        +     git: {
+        +       ekran: 'Yönetim › Yıl Sonu Devri',
+        +       hedef: 'devir:wizard'
+        +     },
+        +     guvence: 'Verileriniz değişmedi.',
+        +     kod: 'bakimda',
+        +     metin: "“002 · Yenile Şirketi” şirketi şu anda bakımda (devir, devri yenileme ya da devri geri alma sürüyor). Bakımdaki şirkette yeni devir başlatılmaz. Yapılacaklar: (1) Süren işlemin bitmesini bekleyin. (2) Yönetim › Sistem'de bakımın bittiğini görünce devri yeniden başlatın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.",
+        +     neOldu: '“002 · Yenile Şirketi” şirketi şu anda bakımda (devir, devri yenileme ya da devri geri alma sürüyor).',
+        +     neYapmali: [
+        +       'Süren işlemin bitmesini bekleyin.',
+        +       "Yönetim › Sistem'de bakımın bittiğini görünce devri yeniden başlatın."
+        +     ],
+        +     neden: 'Bakımdaki şirkette yeni devir başlatılmaz.',
+        +     nereye: {
+        +       ekran: 'Yönetim › Yıl Sonu Devri',
+        +       hedef: 'devir:wizard'
+        +     },
+        +     seviye: 'durdurur'
+        +   }
+        + ]
+        - []
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+        0:
+          kod: 'geri-al:devir-tutarsiz'
+          seviye: 'durdurur'
+          baslik: 'Devir Kaydı Tutarsız'
+          neOldu: '2026 arşivinin kaydı ile şirketin çalışma dosyasındaki devir bilgisi birbirini tutmuyor.'
+          neden: 'Hangi devrin geri alınacağı kesin bilinmeden geri alma yapılırsa yılın kayıtları iki dosyada birden ya da hiçbirinde görünebilir.'
+          neYapmali:
+            0: "Yönetim › Yedekler › Devir Yedekleri'nde arşivi “Doğrula” ile denetleyin."
+            1: 'Sorun sürerse bu iletiyi destek ekibine iletin.'
+          nereye:
+            ekran: 'Yönetim › Yedekler › Devir Yedekleri'
+            hedef: 'admin:backups:devir'
+          git:
+            ekran: 'Yönetim › Yedekler › Devir Yedekleri'
+            hedef: 'admin:backups:devir'
+          metin: "2026 arşivinin kaydı ile şirketin çalışma dosyasındaki devir bilgisi birbirini tutmuyor. Hangi devrin geri alınacağı kesin bilinmeden geri alma yapılırsa yılın kayıtları iki dosyada birden ya da hiçbirinde görünebilir. Yapılacaklar: (1) Yönetim › Yedekler › Devir Yedekleri'nde arşivi “Doğrula” ile denetleyin. (2) Sorun sürerse bu iletiyi destek ekibine iletin. Gidilecek yer: Yönetim › Yedekler › Devir Yedekleri. Verileriniz değişmedi."
+          guvence: 'Verileriniz değişmedi.'
+        1:
+          kod: 'bakimda'
+          seviye: 'durdurur'
+          baslik: 'Şirket Bakımda'
+          neOldu: '“002 · Yenile Şirketi” şirketi şu anda bakımda (devir, devri yenileme ya da devri geri alma sürüyor).'
+          neden: 'Bakımdaki şirkette yeni devir başlatılmaz.'
+          neYapmali:
+            0: 'Süren işlemin bitmesini bekleyin.'
+            1: "Yönetim › Sistem'de bakımın bittiğini görünce devri yeniden başlatın."
+          nereye:
+            ekran: 'Yönetim › Yıl Sonu Devri'
+            hedef: 'devir:wizard'
+          git:
+            ekran: 'Yönetim › Yıl Sonu Devri'
+            hedef: 'devir:wizard'
+          metin: "“002 · Yenile Şirketi” şirketi şu anda bakımda (devir, devri yenileme ya da devri geri alma sürüyor). Bakımdaki şirkette yeni devir başlatılmaz. Yapılacaklar: (1) Süren işlemin bitmesini bekleyin. (2) Yönetim › Sistem'de bakımın bittiğini görünce devri yeniden başlatın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi."
+          guvence: 'Verileriniz değişmedi.'
+      operator: 'deepStrictEqual'
+      stack: |-
+        geriAl (file:///dev/shm/d4c3-mut/kod/test/fixtures/devir-d4c1-ortak.mjs:33:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///dev/shm/d4c3-mut/kod/test/devir-d4c2-yenile.test.mjs:108:33)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..5
+not ok 1 - D4c TUR 2 — Devri Yenile: açılışlar devirsiz devirle aynı (kâhin)
+  ---
+  duration_ms: 3508.290621
+  type: 'suite'
+  location: '/dev/shm/d4c3-mut/kod/test/devir-d4c2-yenile.test.mjs:31:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: D4c TUR 2 — Devri Yenile iletileri (DEVİR NEDEN DURDU: dört alan, Türkçe, iç kod / ISO tarih / dosya adı yok)
+    # Subtest: her neden ayrıntılı ve ayrıntısız üretilir, iletiDenetimi temiz; tablo adı ve İngilizce yok
+    ok 1 - her neden ayrıntılı ve ayrıntısız üretilir, iletiDenetimi temiz; tablo adı ve İngilizce yok
+      ---
+      duration_ms: 6.902258
+      type: 'test'
+      ...
+    1..1
+ok 2 - D4c TUR 2 — Devri Yenile iletileri (DEVİR NEDEN DURDU: dört alan, Türkçe, iç kod / ISO tarih / dosya adı yok)
+  ---
+  duration_ms: 7.081697
+  type: 'suite'
+  ...
+# Subtest: D4c TUR 2 — Devri Yenile: durdurma ve vazgeçme (hiçbir sayı değişmez)
+    # Subtest: S-YEN-1: kalem bağlı tutarın altına inerse DURUR, liste cümleyle; canlı ve arşiv bayt bayt aynı
+    ok 1 - S-YEN-1: kalem bağlı tutarın altına inerse DURUR, liste cümleyle; canlı ve arşiv bayt bayt aynı
+      ---
+      duration_ms: 658.784203
+      type: 'test'
+      ...
+    # Subtest: K sonrası değişiklik oturumda DURDURUR (yeni yılın kaydı oturumda düzeltilmez)
+    ok 2 - K sonrası değişiklik oturumda DURDURUR (yeni yılın kaydı oturumda düzeltilmez)
+      ---
+      duration_ms: 351.783896
+      type: 'test'
+      ...
+    # Subtest: Vazgeç: oturum kapanır, canlı ve arşiv bayt bayt aynı, bakım kipi kalkar; ikinci Vazgeç reddedilir
+    ok 3 - Vazgeç: oturum kapanır, canlı ve arşiv bayt bayt aynı, bakım kipi kalkar; ikinci Vazgeç reddedilir
+      ---
+      duration_ms: 138.717233
+      type: 'test'
+      ...
+    # Subtest: süre aşımı: oturum kendiliğinden kapanır (Vazgeç gibi)
+    ok 4 - süre aşımı: oturum kendiliğinden kapanır (Vazgeç gibi)
+      ---
+      duration_ms: 413.234726
+      type: 'test'
+      ...
+    # Subtest: başlatma redleri: 001, gerekçe, uyarı; tek kilit (oturum açıkken devir / Geri Al / ikinci Yenile 409)
+    ok 5 - başlatma redleri: 001, gerekçe, uyarı; tek kilit (oturum açıkken devir / Geri Al / ikinci Yenile 409)
+      ---
+      duration_ms: 304.518926
+      type: 'test'
+      ...
+    # Subtest: tek kilit şirketler arası: Yenile işi bakım kipini açmayı beklerken 001'in devri ve Geri Al'ı 409 (devir sürüyor)
+    ok 6 - tek kilit şirketler arası: Yenile işi bakım kipini açmayı beklerken 001'in devri ve Geri Al'ı 409 (devir sürüyor)
+      ---
+      duration_ms: 103.551539
+      type: 'test'
+      ...
+    # Subtest: ikinci onay: 30.04.2027'de onaysız başlar; 01.05.2027'de ikinci onaysız durur, onayla başlar
+    ok 7 - ikinci onay: 30.04.2027'de onaysız başlar; 01.05.2027'de ikinci onaysız durur, onayla başlar
+      ---
+      duration_ms: 435.977474
+      type: 'test'
+      ...
+    1..7
+ok 3 - D4c TUR 2 — Devri Yenile: durdurma ve vazgeçme (hiçbir sayı değişmez)
+  ---
+  duration_ms: 3712.153527
+  type: 'suite'
+  ...
+1..3
+# tests 13
+# suites 3
+# pass 11
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7751.342998

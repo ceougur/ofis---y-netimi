@@ -1,0 +1,466 @@
+TAP version 13
+# (node:31883) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4c TUR 3 — 001 Devri Yenile kesme noktaları: YA önceki çift YA yenilenmiş çift (yeniden başlatmadan sonra)
+    # Subtest: hata @ kapat → onceki
+    not ok 1 - hata @ kapat → onceki
+      ---
+      duration_ms: 1404.513815
+      type: 'test'
+      location: '/dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile-kesinti.test.mjs:80:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        yenile: 409 {"ok":false,"error":"İlk şirketin (001) devri yenilenmek istendi. İlk şirketin dosyası programın ortak dosyasıdır; devri yenilemek iki dosyanın programı yeniden başlatırken birlikte değişmesini ister, bu sürümde yalnız ikinci şirket ve sonrası yenilenir. Yapılacaklar: (1) Düzeltme çok gerekliyse Devri Geri Al ile devri geri alıp Aralık'ı düzeltin ve devri yeniden yapın. (2) Ya da düzeltmeyi yeni yılda düzeltme kaydıyla girin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.","code":"yenile:yenile-001","ileti":{"kod":"yenile:yenile-001","seviye":"durdurur","baslik":"İlk Şirketin 
+        
+        409 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 409
+      operator: 'strictEqual'
+      stack: |-
+        yenileBaslat (file:///dev/shm/d4c3-taban/kod/test/fixtures/d4c2-yenile-ortak.mjs:78:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async cutAt (file:///dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile-kesinti.test.mjs:35:15)
+        async TestContext.<anonymous> (file:///dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile-kesinti.test.mjs:81:19)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: hata @ hazirlik → onceki
+    not ok 2 - hata @ hazirlik → onceki
+      ---
+      duration_ms: 1321.428033
+      type: 'test'
+      location: '/dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile-kesinti.test.mjs:80:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        yenile: 409 {"ok":false,"error":"İlk şirketin (001) devri yenilenmek istendi. İlk şirketin dosyası programın ortak dosyasıdır; devri yenilemek iki dosyanın programı yeniden başlatırken birlikte değişmesini ister, bu sürümde yalnız ikinci şirket ve sonrası yenilenir. Yapılacaklar: (1) Düzeltme çok gerekliyse Devri Geri Al ile devri geri alıp Aralık'ı düzeltin ve devri yeniden yapın. (2) Ya da düzeltmeyi yeni yılda düzeltme kaydıyla girin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.","code":"yenile:yenile-001","ileti":{"kod":"yenile:yenile-001","seviye":"durdurur","baslik":"İlk Şirketin 
+        
+        409 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 409
+      operator: 'strictEqual'
+      stack: |-
+        yenileBaslat (file:///dev/shm/d4c3-taban/kod/test/fixtures/d4c2-yenile-ortak.mjs:78:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async cutAt (file:///dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile-kesinti.test.mjs:35:15)
+        async TestContext.<anonymous> (file:///dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile-kesinti.test.mjs:81:19)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: hata @ eski-arsiv → onceki
+    not ok 3 - hata @ eski-arsiv → onceki
+      ---
+      duration_ms: 1233.807451
+      type: 'test'
+      location: '/dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile-kesinti.test.mjs:80:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        yenile: 409 {"ok":false,"error":"İlk şirketin (001) devri yenilenmek istendi. İlk şirketin dosyası programın ortak dosyasıdır; devri yenilemek iki dosyanın programı yeniden başlatırken birlikte değişmesini ister, bu sürümde yalnız ikinci şirket ve sonrası yenilenir. Yapılacaklar: (1) Düzeltme çok gerekliyse Devri Geri Al ile devri geri alıp Aralık'ı düzeltin ve devri yeniden yapın. (2) Ya da düzeltmeyi yeni yılda düzeltme kaydıyla girin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.","code":"yenile:yenile-001","ileti":{"kod":"yenile:yenile-001","seviye":"durdurur","baslik":"İlk Şirketin 
+        
+        409 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 409
+      operator: 'strictEqual'
+      stack: |-
+        yenileBaslat (file:///dev/shm/d4c3-taban/kod/test/fixtures/d4c2-yenile-ortak.mjs:78:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async cutAt (file:///dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile-kesinti.test.mjs:35:15)
+        async TestContext.<anonymous> (file:///dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile-kesinti.test.mjs:81:19)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:31883) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: hata @ arsiv → onceki
+    not ok 4 - hata @ arsiv → onceki
+      ---
+      duration_ms: 1147.274205
+      type: 'test'
+      location: '/dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile-kesinti.test.mjs:80:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        yenile: 409 {"ok":false,"error":"İlk şirketin (001) devri yenilenmek istendi. İlk şirketin dosyası programın ortak dosyasıdır; devri yenilemek iki dosyanın programı yeniden başlatırken birlikte değişmesini ister, bu sürümde yalnız ikinci şirket ve sonrası yenilenir. Yapılacaklar: (1) Düzeltme çok gerekliyse Devri Geri Al ile devri geri alıp Aralık'ı düzeltin ve devri yeniden yapın. (2) Ya da düzeltmeyi yeni yılda düzeltme kaydıyla girin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.","code":"yenile:yenile-001","ileti":{"kod":"yenile:yenile-001","seviye":"durdurur","baslik":"İlk Şirketin 
+        
+        409 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 409
+      operator: 'strictEqual'
+      stack: |-
+        yenileBaslat (file:///dev/shm/d4c3-taban/kod/test/fixtures/d4c2-yenile-ortak.mjs:78:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async cutAt (file:///dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile-kesinti.test.mjs:35:15)
+        async TestContext.<anonymous> (file:///dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile-kesinti.test.mjs:81:19)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: hata @ kayit → yeni
+    not ok 5 - hata @ kayit → yeni
+      ---
+      duration_ms: 1218.418314
+      type: 'test'
+      location: '/dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile-kesinti.test.mjs:80:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        yenile: 409 {"ok":false,"error":"İlk şirketin (001) devri yenilenmek istendi. İlk şirketin dosyası programın ortak dosyasıdır; devri yenilemek iki dosyanın programı yeniden başlatırken birlikte değişmesini ister, bu sürümde yalnız ikinci şirket ve sonrası yenilenir. Yapılacaklar: (1) Düzeltme çok gerekliyse Devri Geri Al ile devri geri alıp Aralık'ı düzeltin ve devri yeniden yapın. (2) Ya da düzeltmeyi yeni yılda düzeltme kaydıyla girin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.","code":"yenile:yenile-001","ileti":{"kod":"yenile:yenile-001","seviye":"durdurur","baslik":"İlk Şirketin 
+        
+        409 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 409
+      operator: 'strictEqual'
+      stack: |-
+        yenileBaslat (file:///dev/shm/d4c3-taban/kod/test/fixtures/d4c2-yenile-ortak.mjs:78:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async cutAt (file:///dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile-kesinti.test.mjs:35:15)
+        async TestContext.<anonymous> (file:///dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile-kesinti.test.mjs:81:19)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: ölüm @ kapat → onceki
+    not ok 6 - ölüm @ kapat → onceki
+      ---
+      duration_ms: 1137.16861
+      type: 'test'
+      location: '/dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile-kesinti.test.mjs:80:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        yenile: 409 {"ok":false,"error":"İlk şirketin (001) devri yenilenmek istendi. İlk şirketin dosyası programın ortak dosyasıdır; devri yenilemek iki dosyanın programı yeniden başlatırken birlikte değişmesini ister, bu sürümde yalnız ikinci şirket ve sonrası yenilenir. Yapılacaklar: (1) Düzeltme çok gerekliyse Devri Geri Al ile devri geri alıp Aralık'ı düzeltin ve devri yeniden yapın. (2) Ya da düzeltmeyi yeni yılda düzeltme kaydıyla girin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.","code":"yenile:yenile-001","ileti":{"kod":"yenile:yenile-001","seviye":"durdurur","baslik":"İlk Şirketin 
+        
+        409 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 409
+      operator: 'strictEqual'
+      stack: |-
+        yenileBaslat (file:///dev/shm/d4c3-taban/kod/test/fixtures/d4c2-yenile-ortak.mjs:78:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async cutAt (file:///dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile-kesinti.test.mjs:35:15)
+        async TestContext.<anonymous> (file:///dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile-kesinti.test.mjs:81:19)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: ölüm @ hazirlik → onceki
+    not ok 7 - ölüm @ hazirlik → onceki
+      ---
+      duration_ms: 1109.484725
+      type: 'test'
+      location: '/dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile-kesinti.test.mjs:80:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        yenile: 409 {"ok":false,"error":"İlk şirketin (001) devri yenilenmek istendi. İlk şirketin dosyası programın ortak dosyasıdır; devri yenilemek iki dosyanın programı yeniden başlatırken birlikte değişmesini ister, bu sürümde yalnız ikinci şirket ve sonrası yenilenir. Yapılacaklar: (1) Düzeltme çok gerekliyse Devri Geri Al ile devri geri alıp Aralık'ı düzeltin ve devri yeniden yapın. (2) Ya da düzeltmeyi yeni yılda düzeltme kaydıyla girin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.","code":"yenile:yenile-001","ileti":{"kod":"yenile:yenile-001","seviye":"durdurur","baslik":"İlk Şirketin 
+        
+        409 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 409
+      operator: 'strictEqual'
+      stack: |-
+        yenileBaslat (file:///dev/shm/d4c3-taban/kod/test/fixtures/d4c2-yenile-ortak.mjs:78:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async cutAt (file:///dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile-kesinti.test.mjs:35:15)
+        async TestContext.<anonymous> (file:///dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile-kesinti.test.mjs:81:19)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: ölüm @ eski-arsiv → onceki
+    not ok 8 - ölüm @ eski-arsiv → onceki
+      ---
+      duration_ms: 1070.570823
+      type: 'test'
+      location: '/dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile-kesinti.test.mjs:80:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        yenile: 409 {"ok":false,"error":"İlk şirketin (001) devri yenilenmek istendi. İlk şirketin dosyası programın ortak dosyasıdır; devri yenilemek iki dosyanın programı yeniden başlatırken birlikte değişmesini ister, bu sürümde yalnız ikinci şirket ve sonrası yenilenir. Yapılacaklar: (1) Düzeltme çok gerekliyse Devri Geri Al ile devri geri alıp Aralık'ı düzeltin ve devri yeniden yapın. (2) Ya da düzeltmeyi yeni yılda düzeltme kaydıyla girin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.","code":"yenile:yenile-001","ileti":{"kod":"yenile:yenile-001","seviye":"durdurur","baslik":"İlk Şirketin 
+        
+        409 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 409
+      operator: 'strictEqual'
+      stack: |-
+        yenileBaslat (file:///dev/shm/d4c3-taban/kod/test/fixtures/d4c2-yenile-ortak.mjs:78:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async cutAt (file:///dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile-kesinti.test.mjs:35:15)
+        async TestContext.<anonymous> (file:///dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile-kesinti.test.mjs:81:19)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: ölüm @ arsiv → onceki
+    not ok 9 - ölüm @ arsiv → onceki
+      ---
+      duration_ms: 1192.796562
+      type: 'test'
+      location: '/dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile-kesinti.test.mjs:80:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        yenile: 409 {"ok":false,"error":"İlk şirketin (001) devri yenilenmek istendi. İlk şirketin dosyası programın ortak dosyasıdır; devri yenilemek iki dosyanın programı yeniden başlatırken birlikte değişmesini ister, bu sürümde yalnız ikinci şirket ve sonrası yenilenir. Yapılacaklar: (1) Düzeltme çok gerekliyse Devri Geri Al ile devri geri alıp Aralık'ı düzeltin ve devri yeniden yapın. (2) Ya da düzeltmeyi yeni yılda düzeltme kaydıyla girin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.","code":"yenile:yenile-001","ileti":{"kod":"yenile:yenile-001","seviye":"durdurur","baslik":"İlk Şirketin 
+        
+        409 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 409
+      operator: 'strictEqual'
+      stack: |-
+        yenileBaslat (file:///dev/shm/d4c3-taban/kod/test/fixtures/d4c2-yenile-ortak.mjs:78:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async cutAt (file:///dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile-kesinti.test.mjs:35:15)
+        async TestContext.<anonymous> (file:///dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile-kesinti.test.mjs:81:19)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: ölüm @ kayit → yeni
+    not ok 10 - ölüm @ kayit → yeni
+      ---
+      duration_ms: 1109.62803
+      type: 'test'
+      location: '/dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile-kesinti.test.mjs:80:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        yenile: 409 {"ok":false,"error":"İlk şirketin (001) devri yenilenmek istendi. İlk şirketin dosyası programın ortak dosyasıdır; devri yenilemek iki dosyanın programı yeniden başlatırken birlikte değişmesini ister, bu sürümde yalnız ikinci şirket ve sonrası yenilenir. Yapılacaklar: (1) Düzeltme çok gerekliyse Devri Geri Al ile devri geri alıp Aralık'ı düzeltin ve devri yeniden yapın. (2) Ya da düzeltmeyi yeni yılda düzeltme kaydıyla girin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.","code":"yenile:yenile-001","ileti":{"kod":"yenile:yenile-001","seviye":"durdurur","baslik":"İlk Şirketin 
+        
+        409 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 409
+      operator: 'strictEqual'
+      stack: |-
+        yenileBaslat (file:///dev/shm/d4c3-taban/kod/test/fixtures/d4c2-yenile-ortak.mjs:78:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async cutAt (file:///dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile-kesinti.test.mjs:35:15)
+        async TestContext.<anonymous> (file:///dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile-kesinti.test.mjs:81:19)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: UYGULAMA SIRASINDA kesinti (hazırlık dosyası okunamıyor) → önceki çift, dört alanlı cümle, devir.renew_failed izi; ikinci açılış değiştirmez
+    not ok 11 - UYGULAMA SIRASINDA kesinti (hazırlık dosyası okunamıyor) → önceki çift, dört alanlı cümle, devir.renew_failed izi; ikinci açılış değiştirmez
+      ---
+      duration_ms: 1123.56702
+      type: 'test'
+      location: '/dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile-kesinti.test.mjs:109:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        yenile: 409 {"ok":false,"error":"İlk şirketin (001) devri yenilenmek istendi. İlk şirketin dosyası programın ortak dosyasıdır; devri yenilemek iki dosyanın programı yeniden başlatırken birlikte değişmesini ister, bu sürümde yalnız ikinci şirket ve sonrası yenilenir. Yapılacaklar: (1) Düzeltme çok gerekliyse Devri Geri Al ile devri geri alıp Aralık'ı düzeltin ve devri yeniden yapın. (2) Ya da düzeltmeyi yeni yılda düzeltme kaydıyla girin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.","code":"yenile:yenile-001","ileti":{"kod":"yenile:yenile-001","seviye":"durdurur","baslik":"İlk Şirketin 
+        
+        409 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 409
+      operator: 'strictEqual'
+      stack: |-
+        yenileBaslat (file:///dev/shm/d4c3-taban/kod/test/fixtures/d4c2-yenile-ortak.mjs:78:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async cutAt (file:///dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile-kesinti.test.mjs:35:15)
+        async TestContext.<anonymous> (file:///dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile-kesinti.test.mjs:110:17)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..11
+not ok 1 - D4c TUR 3 — 001 Devri Yenile kesme noktaları: YA önceki çift YA yenilenmiş çift (yeniden başlatmadan sonra)
+  ---
+  duration_ms: 13070.311337
+  type: 'suite'
+  location: '/dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile-kesinti.test.mjs:78:1'
+  failureType: 'subtestsFailed'
+  error: '11 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:31884) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4c TUR 3 — 001'in Devri Yenile'si: yeniden başlatmada uygulanır, açılışlar devirsiz eşdeğerle aynı (kâhin)
+    # Subtest: ön koşul (ders 59): yenilemeden önceki açılışlar ve cari bakiyeleri kâhinden FARKLI
+    ok 1 - ön koşul (ders 59): yenilemeden önceki açılışlar ve cari bakiyeleri kâhinden FARKLI
+      ---
+      duration_ms: 1.594246
+      type: 'test'
+      ...
+    # Subtest: durum yanıtı: 001 arşivi yenilenebilir (yenile.mumkun, neden yok); oturum sürerken 'suruyor' + iş kimliği
+    not ok 2 - durum yanıtı: 001 arşivi yenilenebilir (yenile.mumkun, neden yok); oturum sürerken 'suruyor' + iş kimliği
+      ---
+      duration_ms: 5.304495
+      type: 'test'
+      location: '/dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile.test.mjs:58:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + undefined
+        - {
+        -   durum: 'hazir',
+        -   mumkun: true,
+        -   neden: null
+        - }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        mumkun: true
+        durum: 'hazir'
+        neden: ~
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile.test.mjs:60:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: oturumda düzeltme canlıya ve arşive dokunmaz; Bitir → done + yeniden başlatma uyarısı; canlı yeniden başlatmaya kadar AYNEN, hazırlık yenile alanlı
+    not ok 3 - oturumda düzeltme canlıya ve arşive dokunmaz; Bitir → done + yeniden başlatma uyarısı; canlı yeniden başlatmaya kadar AYNEN, hazırlık yenile alanlı
+      ---
+      duration_ms: 4.174439
+      type: 'test'
+      location: '/dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile.test.mjs:70:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        yeni Aralık faturası: 409 {"ok":false,"error":"Fatura 20.12.2026 tarihli; bu şirketin 2026 yılı 31.12.2026 tarihinde yıl sonu devriyle arşive ayrıldı. 31.12.2026 ve öncesinin kayıtları arşivdedir ve değiştirilemez; yeni yılın açılış bakiyeleri bu kayıtlardan hesaplandı (dönem kilidi açılsa da bu kural sürer). Yapılacaklar: (1) Kaydı 01.01.2027 ya da sonraki bir tarihle girin. (2) 2026 yılında düzeltme gerekiyorsa yönetici Yıl Sonu Devri'nden Devri Yenile ile devri yeniden yapmalı. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.","code":"devir-closed","devirBase":"2026-12-31","ileti":{"kod":"devir-closed
+        
+        409 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 409
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///dev/shm/d4c3-taban/kod/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async duzeltmeler001 (file:///dev/shm/d4c3-taban/kod/test/fixtures/d4c3-ortak.mjs:21:3)
+        async TestContext.<anonymous> (file:///dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile.test.mjs:73:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: yeniden başlatma: yeni yılın açılışları, bağ ve cari bakiyeleri kâhinle BİREBİR; iz, sonuç, kip kalktı; ikinci açılış hiçbir şeyi değiştirmez
+    not ok 4 - yeniden başlatma: yeni yılın açılışları, bağ ve cari bakiyeleri kâhinle BİREBİR; iz, sonuç, kip kalktı; ikinci açılış hiçbir şeyi değiştirmez
+      ---
+      duration_ms: 68.439673
+      type: 'test'
+      location: '/dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile.test.mjs:100:3'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of null (reading 'ok')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile.test.mjs:103:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:31884) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:31884) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: Yenile → Geri Al: ilk devrin yedeğine döner (001: yeniden başlatmalı); arşiv kaydı kalkar, Aralık ilk hâlinde
+    ok 5 - Yenile → Geri Al: ilk devrin yedeğine döner (001: yeniden başlatmalı); arşiv kaydı kalkar, Aralık ilk hâlinde
+      ---
+      duration_ms: 830.660889
+      type: 'test'
+      ...
+    1..5
+not ok 2 - D4c TUR 3 — 001'in Devri Yenile'si: yeniden başlatmada uygulanır, açılışlar devirsiz eşdeğerle aynı (kâhin)
+  ---
+  duration_ms: 3619.214963
+  type: 'suite'
+  location: '/dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile.test.mjs:35:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: D4c TUR 3 — 001 Yenile: Vazgeç / başlatma redleri
+    # Subtest: Vazgeç: canlı ve arşiv BAYT BAYT aynı, hazırlık yok, kip kalktı
+    not ok 1 - Vazgeç: canlı ve arşiv BAYT BAYT aynı, hazırlık yok, kip kalktı
+      ---
+      duration_ms: 5.51264
+      type: 'test'
+      location: '/dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile.test.mjs:153:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        yenile: 409 {"ok":false,"error":"İlk şirketin (001) devri yenilenmek istendi. İlk şirketin dosyası programın ortak dosyasıdır; devri yenilemek iki dosyanın programı yeniden başlatırken birlikte değişmesini ister, bu sürümde yalnız ikinci şirket ve sonrası yenilenir. Yapılacaklar: (1) Düzeltme çok gerekliyse Devri Geri Al ile devri geri alıp Aralık'ı düzeltin ve devri yeniden yapın. (2) Ya da düzeltmeyi yeni yılda düzeltme kaydıyla girin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.","code":"yenile:yenile-001","ileti":{"kod":"yenile:yenile-001","seviye":"durdurur","baslik":"İlk Şirketin 
+        
+        409 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 409
+      operator: 'strictEqual'
+      stack: |-
+        yenileBaslat (file:///dev/shm/d4c3-taban/kod/test/fixtures/d4c2-yenile-ortak.mjs:78:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile.test.mjs:156:17)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: bekleyen başka 001 hazırlığı varken: 409 yenile:bekleyen-hazirlik (dört alan); durum yanıtı 'engel'
+    not ok 2 - bekleyen başka 001 hazırlığı varken: 409 yenile:bekleyen-hazirlik (dört alan); durum yanıtı 'engel'
+      ---
+      duration_ms: 63.492162
+      type: 'test'
+      location: '/dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile.test.mjs:167:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + 'yenile:yenile-001'
+        - 'yenile:bekleyen-hazirlik'
+                  ^
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'yenile:bekleyen-hazirlik'
+      actual: 'yenile:yenile-001'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile.test.mjs:177:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 3 - D4c TUR 3 — 001 Yenile: Vazgeç / başlatma redleri
+  ---
+  duration_ms: 1248.051055
+  type: 'suite'
+  location: '/dev/shm/d4c3-taban/kod/test/devir-d4c3-001-yenile.test.mjs:147:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..3
+# tests 18
+# suites 3
+# pass 2
+# fail 16
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13477.411816

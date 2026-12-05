@@ -1,0 +1,126 @@
+parça p1 · başta 1.89 1.72 1.99 5/243 32241 · 08:19:53
+uygulandı M1a-kayit-birlestir → server/lib/devir/renew.mjs
+M1a-kayit-birlestir utc :: [kanit] d4c3-mut-M1a-kayit-birlestir-utc: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 10/11 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit c868bda +2 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+geri alındı M1a-kayit-birlestir
+uygulandı M1a-kayit-birlestir → server/lib/devir/renew.mjs
+M1a-kayit-birlestir ist :: [kanit] d4c3-mut-M1a-kayit-birlestir-ist: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 10/11 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit c868bda +2 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+geri alındı M1a-kayit-birlestir
+uygulandı M1b-kayit-geri-yok → server/lib/devir/renew.mjs
+M1b-kayit-geri-yok utc :: [kanit] d4c3-mut-M1b-kayit-geri-yok-utc: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 10/11 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit c868bda +2 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+geri alındı M1b-kayit-geri-yok
+uygulandı M1b-kayit-geri-yok → server/lib/devir/renew.mjs
+M1b-kayit-geri-yok ist :: [kanit] d4c3-mut-M1b-kayit-geri-yok-ist: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 10/11 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit c868bda +2 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+geri alındı M1b-kayit-geri-yok
+uygulandı M2-vazgec-canliya-yazar → server/routes/devir.mjs
+M2-vazgec-canliya-yazar utc :: [kanit] d4c3-mut-M2-vazgec-canliya-yazar-utc: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 6/7 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit c868bda +2 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+geri alındı M2-vazgec-canliya-yazar
+uygulandı M2-vazgec-canliya-yazar → server/routes/devir.mjs
+M2-vazgec-canliya-yazar ist :: [kanit] d4c3-mut-M2-vazgec-canliya-yazar-ist: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 6/7 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit c868bda +2 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+geri alındı M2-vazgec-canliya-yazar
+uygulandı M3-hazirlik-iki-kez → server/lib/company-backups.mjs
+M3-hazirlik-iki-kez utc :: [kanit] d4c3-mut-M3-hazirlik-iki-kez-utc: BAŞARISIZ (çıkış 1; 2 başarısız, 0 iptal) · çıkış 1 · 5/7 geçti, 2 başarısız, 0 iptal, 0 atlanan · commit c868bda +2 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+geri alındı M3-hazirlik-iki-kez
+uygulandı M3-hazirlik-iki-kez → server/lib/company-backups.mjs
+M3-hazirlik-iki-kez ist :: [kanit] d4c3-mut-M3-hazirlik-iki-kez-ist: BAŞARISIZ (çıkış 1; 2 başarısız, 0 iptal) · çıkış 1 · 5/7 geçti, 2 başarısız, 0 iptal, 0 atlanan · commit c868bda +2 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+geri alındı M3-hazirlik-iki-kez
+uygulandı M4-002-001-deseninde → server/routes/devir.mjs
+M4-002-001-deseninde utc :: [kanit] d4c3-mut-M4-002-001-deseninde-utc: BAŞARISIZ (çıkış 1; 2 başarısız, 0 iptal) · çıkış 1 · 11/13 geçti, 2 başarısız, 0 iptal, 0 atlanan · commit c868bda +2 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+geri alındı M4-002-001-deseninde
+uygulandı M4-002-001-deseninde → server/routes/devir.mjs
+M4-002-001-deseninde ist :: [kanit] d4c3-mut-M4-002-001-deseninde-ist: BAŞARISIZ (çıkış 1; 2 başarısız, 0 iptal) · çıkış 1 · 11/13 geçti, 2 başarısız, 0 iptal, 0 atlanan · commit c868bda +2 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+geri alındı M4-002-001-deseninde
+uygulandı M5-neden-bos → server/routes/devir.mjs
+M5-neden-bos utc :: [kanit] d4c3-mut-M5-neden-bos-utc: BAŞARISIZ (çıkış 1; 3 başarısız, 0 iptal) · çıkış 1 · 4/7 geçti, 3 başarısız, 0 iptal, 0 atlanan · commit c868bda +2 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+geri alındı M5-neden-bos
+uygulandı M5-neden-bos → server/routes/devir.mjs
+M5-neden-bos ist :: [kanit] d4c3-mut-M5-neden-bos-ist: BAŞARISIZ (çıkış 1; 3 başarısız, 0 iptal) · çıkış 1 · 4/7 geçti, 3 başarısız, 0 iptal, 0 atlanan · commit c868bda +2 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+geri alındı M5-neden-bos
+bitti 08:22:32 · sonda 5.33 3.27 2.54 12/334 1949
+parça p2 · başta 1.94 2.99 2.68 5/208 4899 · 08:27:41
+uygulandı M2b-vazgec-kipten-sonra-yazar → server/routes/devir.mjs
+M2b-vazgec-kipten-sonra-yazar utc :: [kanit] d4c3-mut-M2b-vazgec-kipten-sonra-yazar-utc: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 6/7 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit c868bda +2 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+geri alındı M2b-vazgec-kipten-sonra-yazar
+uygulandı M2b-vazgec-kipten-sonra-yazar → server/routes/devir.mjs
+M2b-vazgec-kipten-sonra-yazar ist :: [kanit] d4c3-mut-M2b-vazgec-kipten-sonra-yazar-ist: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 6/7 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit c868bda +2 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+geri alındı M2b-vazgec-kipten-sonra-yazar
+uygulandı M6a-b5-iki-kez → server/routes/report-center.mjs
+M6a-b5-iki-kez utc :: [kanit] d4c3-mut-M6a-b5-iki-kez-utc: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 1/2 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit c868bda +2 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+geri alındı M6a-b5-iki-kez
+uygulandı M6a-b5-iki-kez → server/routes/report-center.mjs
+M6a-b5-iki-kez ist :: [kanit] d4c3-mut-M6a-b5-iki-kez-ist: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 1/2 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit c868bda +2 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+geri alındı M6a-b5-iki-kez
+uygulandı M6b-b5-hic → server/lib/devir/open-items.mjs
+M6b-b5-hic utc :: [kanit] d4c3-mut-M6b-b5-hic-utc: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 1/2 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit c868bda +2 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+geri alındı M6b-b5-hic
+uygulandı M6b-b5-hic → server/lib/devir/open-items.mjs
+M6b-b5-hic ist :: [kanit] d4c3-mut-M6b-b5-hic-ist: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 1/2 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit c868bda +2 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+geri alındı M6b-b5-hic
+uygulandı M6c-genel-bakis-iki-kez → server/routes/overview.mjs
+M6c-genel-bakis-iki-kez utc :: [kanit] d4c3-mut-M6c-genel-bakis-iki-kez-utc: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 1/2 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit c868bda +2 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+geri alındı M6c-genel-bakis-iki-kez
+uygulandı M6c-genel-bakis-iki-kez → server/routes/overview.mjs
+M6c-genel-bakis-iki-kez ist :: [kanit] d4c3-mut-M6c-genel-bakis-iki-kez-ist: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 1/2 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit c868bda +2 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+geri alındı M6c-genel-bakis-iki-kez
+uygulandı M6d-yaslandirma-faturasiz → server/routes/report-center.mjs
+M6d-yaslandirma-faturasiz utc :: [kanit] d4c3-mut-M6d-yaslandirma-faturasiz-utc: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 1/2 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit c868bda +2 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+geri alındı M6d-yaslandirma-faturasiz
+uygulandı M6d-yaslandirma-faturasiz → server/routes/report-center.mjs
+M6d-yaslandirma-faturasiz ist :: [kanit] d4c3-mut-M6d-yaslandirma-faturasiz-ist: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 1/2 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit c868bda +2 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+geri alındı M6d-yaslandirma-faturasiz
+uygulandı M7a-k1-acilis-bugunde → server/routes/overview.mjs
+M7a-k1-acilis-bugunde utc :: [kanit] d4c3-mut-M7a-k1-acilis-bugunde-utc: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 1/2 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit c868bda +2 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+geri alındı M7a-k1-acilis-bugunde
+uygulandı M7a-k1-acilis-bugunde → server/routes/overview.mjs
+M7a-k1-acilis-bugunde ist :: [kanit] d4c3-mut-M7a-k1-acilis-bugunde-ist: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 1/2 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit c868bda +2 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+geri alındı M7a-k1-acilis-bugunde
+uygulandı M7b-k1-bugun-yerine-ay → server/routes/overview.mjs
+M7b-k1-bugun-yerine-ay utc :: [kanit] d4c3-mut-M7b-k1-bugun-yerine-ay-utc: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 1/2 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit c868bda +2 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+geri alındı M7b-k1-bugun-yerine-ay
+uygulandı M7b-k1-bugun-yerine-ay → server/routes/overview.mjs
+M7b-k1-bugun-yerine-ay ist :: [kanit] d4c3-mut-M7b-k1-bugun-yerine-ay-ist: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 1/2 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit c868bda +2 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+geri alındı M7b-k1-bugun-yerine-ay
+uygulandı G1-devir-satiri-sayilir → server/lib/devir/undo.mjs
+G1-devir-satiri-sayilir utc :: [kanit] d4c3-mut-G1-devir-satiri-sayilir-utc: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 5/6 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit c868bda +2 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+geri alındı G1-devir-satiri-sayilir
+uygulandı G1-devir-satiri-sayilir → server/lib/devir/undo.mjs
+G1-devir-satiri-sayilir ist :: [kanit] d4c3-mut-G1-devir-satiri-sayilir-ist: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 5/6 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit c868bda +2 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+geri alındı G1-devir-satiri-sayilir
+uygulandı G2-degisen-sayilmaz → server/lib/devir/undo.mjs
+G2-degisen-sayilmaz utc :: [kanit] d4c3-mut-G2-degisen-sayilmaz-utc: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 5/6 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit c868bda +2 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+geri alındı G2-degisen-sayilmaz
+uygulandı G2-degisen-sayilmaz → server/lib/devir/undo.mjs
+G2-degisen-sayilmaz ist :: [kanit] d4c3-mut-G2-degisen-sayilmaz-ist: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 5/6 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit c868bda +2 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+geri alındı G2-degisen-sayilmaz
+uygulandı G4-rol-yazilmaz → server/lib/devir/apply.mjs
+G4-rol-yazilmaz utc :: [kanit] d4c3-mut-G4-rol-yazilmaz-utc: BAŞARISIZ (çıkış 1; 2 başarısız, 0 iptal) · çıkış 1 · 4/6 geçti, 2 başarısız, 0 iptal, 0 atlanan · commit c868bda +2 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+geri alındı G4-rol-yazilmaz
+uygulandı G4-rol-yazilmaz → server/lib/devir/apply.mjs
+G4-rol-yazilmaz ist :: [kanit] d4c3-mut-G4-rol-yazilmaz-ist: BAŞARISIZ (çıkış 1; 2 başarısız, 0 iptal) · çıkış 1 · 4/6 geçti, 2 başarısız, 0 iptal, 0 atlanan · commit c868bda +2 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+geri alındı G4-rol-yazilmaz
+uygulandı G5-basvuru-no-yok → server/lib/devir/apply.mjs
+G5-basvuru-no-yok utc :: [kanit] d4c3-mut-G5-basvuru-no-yok-utc: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 5/6 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit c868bda +2 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+geri alındı G5-basvuru-no-yok
+uygulandı G5-basvuru-no-yok → server/lib/devir/apply.mjs
+G5-basvuru-no-yok ist :: [kanit] d4c3-mut-G5-basvuru-no-yok-ist: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 5/6 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit c868bda +2 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+geri alındı G5-basvuru-no-yok
+uygulandı G6-katalogda-olmayan-neden → server/routes/devir.mjs
+G6-katalogda-olmayan-neden utc :: [kanit] d4c3-mut-G6-katalogda-olmayan-neden-utc: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 5/6 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit c868bda +2 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+geri alındı G6-katalogda-olmayan-neden
+uygulandı G6-katalogda-olmayan-neden → server/routes/devir.mjs
+G6-katalogda-olmayan-neden ist :: [kanit] d4c3-mut-G6-katalogda-olmayan-neden-ist: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 5/6 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit c868bda +2 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+geri alındı G6-katalogda-olmayan-neden
+uygulandı G9-yanlis-yedek → server/lib/devir/undo.mjs
+G9-yanlis-yedek utc :: [kanit] d4c3-mut-G9-yanlis-yedek-utc: GEÇTİ · çıkış 0 · 6/6 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit c868bda +2 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+geri alındı G9-yanlis-yedek
+uygulandı G9-yanlis-yedek → server/lib/devir/undo.mjs
+G9-yanlis-yedek ist :: [kanit] d4c3-mut-G9-yanlis-yedek-ist: GEÇTİ · çıkış 0 · 6/6 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit c868bda +2 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+geri alındı G9-yanlis-yedek
+bitti 08:29:45 · sonda 2.47 2.80 2.64 2/224 7584
+parça p3 · başta 2.21 2.72 2.62 5/205 7738 · 08:30:02
+uygulandı G9a-ilk-tamam-yedek → server/lib/devir/undo.mjs
+G9a-ilk-tamam-yedek utc :: [kanit] d4c3-mut-G9a-ilk-tamam-yedek-utc: BAŞARISIZ (çıkış 1; 2 başarısız, 0 iptal) · çıkış 1 · 4/6 geçti, 2 başarısız, 0 iptal, 0 atlanan · commit c868bda +2 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+geri alındı G9a-ilk-tamam-yedek
+uygulandı G9a-ilk-tamam-yedek → server/lib/devir/undo.mjs
+G9a-ilk-tamam-yedek ist :: [kanit] d4c3-mut-G9a-ilk-tamam-yedek-ist: BAŞARISIZ (çıkış 1; 2 başarısız, 0 iptal) · çıkış 1 · 4/6 geçti, 2 başarısız, 0 iptal, 0 atlanan · commit c868bda +2 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+geri alındı G9a-ilk-tamam-yedek
+bitti 08:30:10 · sonda 2.34 2.73 2.63 4/216 7897

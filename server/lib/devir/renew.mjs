@@ -380,7 +380,12 @@ export function resolveRenewJournalSync({ registry, companyId, companyDataDir, l
       renameSync(dir, path.join(parent, String(journal.yil)));
     }
     if (!existsSync(dir) && journal.eskiArsiv && existsSync(journal.eskiArsiv)) renameSync(journal.eskiArsiv, dir);
-    if (journal.eskiKayit && registry.archiveOf(companyId, journal.yil)?.runId !== journal.oldRunId) registry.updateArchive(companyId, journal.yil, journal.eskiKayit);
+    // 2.5.2 D4c TUR 3: 001'de kayıt hazırlıktan SONRA (yeniden başlatmadan önce) yenilenir; hazırlık açılışta uygulanamazsa kayıt yeni çalışmayı tutar → eski kayıt AYNEN geri konur
+    // (birleştirme değil değiştirme: yenilemenin eklediği alanlar — renewedFrom, sourceSha256 … — eski kayıtta yoksa kalmaz). 002+'da kayıt canlı takastan sonra yazıldığından bu dal yalnız 001'indir.
+    if (journal.eskiKayit && registry.archiveOf(companyId, journal.yil)?.runId !== journal.oldRunId) {
+      if (registry.archiveOf(companyId, journal.yil)) registry.removeArchive(companyId, journal.yil);
+      registry.addArchive(companyId, { ...journal.eskiKayit, year: journal.yil });
+    }
     removeRenewJournal(companyDataDir);
     log?.warn?.(`Devri yenileme (${journal.yil}) tamamlanmamıştı ve uygulanmadı; şirket önceki devrin hâlinde.`);
     return { durum: "onceki" };

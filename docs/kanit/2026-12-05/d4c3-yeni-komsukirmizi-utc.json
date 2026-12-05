@@ -1,0 +1,43 @@
+{
+  "ad": "d4c3-yeni-komsukirmizi-utc",
+  "komut": "node --test test/devir-d3-damga-kaynak.test.mjs test/devir-d4a1-uzman.test.mjs",
+  "commit": "d9b7acbd241970dee9023a08e92b9c11c67d1e3f",
+  "dal": "worktree-agent-afb3b8e275a90612e",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T08:51:21.399Z",
+  "sure_sn": 6.5,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 15,
+    "gecen": 13,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D3 tur 5 — veri damgasının iz türü listesi (kaynak taraması) › her iz türü sınıflandırılmış: ya veri damgasında ya gerekçeli VERİ DIŞI listede (yeni para yazıcısı listeye girmeden eklenemez)",
+      "konum": "test/devir-d3-damga-kaynak.test.mjs:98:3",
+      "hata": "sınıflandırılmamış iz türü: veri damgasına girecekse plan-reader.mjs DATA_AUDIT_TYPES'a, girmeyecekse bu testin VERİ DIŞI listesine gerekçesiyle ekleyin · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "D4a tur 1 — uzmanın ilk kabul testi (ekran / rapor) + S-UZ-1 + devir satırı koruması › uzman: yaşlandırma raporunda faturanın ASIL vadesi — Vade Gecikme 16 gün (20.12.2026 → 05.01.2027), 1–30 gün 5.000; devirli = devirsiz (ekran = PDF = Excel)",
+      "konum": "test/devir-d4a1-uzman.test.mjs:83:3",
+      "hata": "bilinen sınıf: Faturasız sütunu · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4c3/kanit/2026-12-05/d4c3-yeni-komsukirmizi-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-afb3b8e275a90612e",
+  "ham_cikti_sha256": "bcc995f5cd5127eab7b3a81ee16a15e74fb82263ec1c1da8a4bad2c940825d2d",
+  "ham_cikti_bayt": 9183
+}

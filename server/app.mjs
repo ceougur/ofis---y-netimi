@@ -82,7 +82,7 @@ import { RENEW_SEND_BLOCKED, RENEW_WRITE_ALLOWED } from "./lib/devir/renew.mjs";
 import { archiveStatus, prepareArchive } from "./lib/devir/archive-open.mjs";
 import { MAINTENANCE_CODE, applyWriteGuard, archiveMaintenanceMessage, createMaintenance, isMaintenanceAbort } from "./lib/devir/maintenance.mjs";
 import { registerDevirRoutes } from "./routes/devir.mjs";
-import { bakimKapisiIletisi, devirTakasIletisi } from "./lib/devir/iletiler.mjs";
+import { bakimKapisiIletisi, devirTakasIletisi, devirYenileIletisi } from "./lib/devir/iletiler.mjs";
 import { rollbackRootDevirSync } from "./lib/devir/swap.mjs";
 import { resolveDbPath } from "./lib/db-path.mjs";
 import { createReportRunner } from "./lib/report-runner.mjs";
@@ -189,7 +189,8 @@ function buildApp(overrides, opening) {
   // 2.5.2 D4b tur 2: 001'in devri yeniden başlatmada UYGULANDIYSA önceki çalışmanın bakım izi "yarıda kaldı" değildir (kip, hazırlıktan yeniden başlatmaya kadar BİLEREK açık tutuldu) —
   // iz yalnız bütün girdileri bu devir çalışmasınınsa silinir (bakım kipi aşağıda kurulurken okunmasın).
   // 2.5.2 D4c tur 1: Devri Geri Al'ın 001 hazırlığı da aynı (kip, hazırlıktan yeniden başlatmaya kadar BİLEREK açık).
-  const stagedRunId = stagedRestore?.ok ? stagedRestore.devir?.runId || stagedRestore.geriAl?.id || "" : "";
+  // 2.5.2 D4c TUR 3: Devri Yenile'nin 001 hazırlığı da (kip, Bitir'den yeniden başlatmaya kadar BİLEREK açık) — kipin izi yenile İŞİNİN kimliğiyle (routes/devir.mjs maintenance.enter runId: iş).
+  const stagedRunId = stagedRestore?.ok ? stagedRestore.devir?.yenile || stagedRestore.devir?.runId || stagedRestore.geriAl?.id || "" : "";
   if (stagedRunId) {
     const markerFile = path.join(config.dataDir, "bakim-kipi.json");
     try {
@@ -229,7 +230,9 @@ function buildApp(overrides, opening) {
   const companyId = overrides.companyId || ROOT_COMPANY_ID;
   // 2.5.2 D4b tur 2: 001'in devir hazırlığı açılışta UYGULANAMADIYSA (kesinti, güncellemenin deneme açılışı, bozuk hazırlık) bu çalışmanın arşiv kaydı geri alınır ve arşiv klasörü
   // kaldırılmış arşivlere taşınır — canlı eski hâlinde, K yılı tek dosyada (lib/devir/swap.mjs rollbackRootDevirSync); neden aşağıda denetim izinde ve devir.lastSwap'ta.
-  const devirRollback = !hub && stagedRestore?.devir && !stagedRestore.ok ? (() => {
+  // 2.5.2 D4c TUR 3: Devri Yenile'nin hazırlığında kayıt SİLİNMEZ (o yılın önceki devrinin kaydı); yarım yenilemeyi routes/devir.mjs açılış döngüsü (lib/devir/renew.mjs resolveRenewJournalSync)
+  // önceki çifte (eski arşiv + eski kayıt) döndürür.
+  const devirRollback = !hub && stagedRestore?.devir && !stagedRestore.devir.yenile && !stagedRestore.ok ? (() => {
     try {
       const result = rollbackRootDevirSync({ registry: companies, companyId: ROOT_COMPANY_ID, companyDataDir: config.dataDir, devir: stagedRestore.devir });
       companies.reconcileArchives();
@@ -537,7 +540,18 @@ function buildApp(overrides, opening) {
       counts: ({ from = "" } = {}) => usageLedger.counts({ from, companyId }),
     },
   };
-  if (stagedRestore?.devir) {
+  if (stagedRestore?.devir?.yenile) {
+    // 2.5.2 D4c TUR 3: Devri Yenile'nin 001 hazırlığının sonucu (devir.renewed izi yeni yıl dosyasında hazırlıktan önce yazıldı; burada uygulama izi) — devir.lastSwap'a yenile: true
+    // ile (routes/devir.mjs arşiv durumunun sonYenile alanı); uygulanamadıysa dört alanlı Yenile iletisi.
+    const actor = stagedRestore.by ? { id: stagedRestore.by, display_name: stagedRestore.byName } : null;
+    const { year, cutoff, runId, yenile } = stagedRestore.devir;
+    if (!schemaGate) audit(actor, stagedRestore.ok ? "devir.renew_applied" : "devir.renew_failed", runId, { year, cutoff, company: "001", job: yenile, safety: stagedRestore.safety || "", error: stagedRestore.error || "" });
+    try {
+      store.setSetting("devir.lastSwap", JSON.stringify({ ok: stagedRestore.ok, yenile: true, year, cutoff, runId, at: new Date().toISOString(), ...(stagedRestore.ok ? {} : { ileti: devirYenileIletisi("hazirlik-uygulanmadi", { yil: year }) }) }));
+    } catch (error) {
+      log.warn?.(`Devri yenilemenin sonucu kaydedilemedi: ${error.message}`);
+    }
+  } else if (stagedRestore?.devir) {
     // 2.5.2 D4b tur 2: devrin 001 takasının sonucu (denetim izi + devir.lastSwap — D5 Yıl Sonu Devri'nde gösterir; "devir." anahtarları Şirket Verisini Sıfırla'da kalır).
     const actor = stagedRestore.by ? { id: stagedRestore.by, display_name: stagedRestore.byName } : null;
     const { year, cutoff, runId } = stagedRestore.devir;

@@ -1,0 +1,218 @@
+{
+ "K": "2026-12-31",
+ "today": "2027-01-10",
+ "sirket": "001",
+ "kod": "/home/user/ofis---y-netimi/.claude/worktrees/agent-afb3b8e275a90612e",
+ "nproc": 4,
+ "yukBasta": "1.03 1.25 2.07",
+ "devirsiz": {
+  "durum": {
+   "status": 200,
+   "ms": [
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   "medyan": 1,
+   "olayDongusuEnCokMs": 0
+  },
+  "acikFaturalar": {
+   "status": 200,
+   "ms": [
+    708,
+    647,
+    841,
+    468,
+    514
+   ],
+   "medyan": 647,
+   "olayDongusuEnCokMs": 0
+  },
+  "genelBakis": {
+   "status": 200,
+   "ms": [
+    177,
+    176,
+    114,
+    108,
+    111
+   ],
+   "medyan": 114,
+   "olayDongusuEnCokMs": 0
+  },
+  "sirketlerOzeti": {
+   "status": 200,
+   "ms": [
+    109,
+    109,
+    111,
+    112,
+    111
+   ],
+   "medyan": 111,
+   "olayDongusuEnCokMs": 0
+  }
+ },
+ "onDenetim": {
+  "ms": 14985,
+  "olayDongusuEnCokMs": 175,
+  "durum": "done",
+  "nedenler": []
+ },
+ "devirli": {
+  "durum": {
+   "status": 200,
+   "ms": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "medyan": 2,
+   "olayDongusuEnCokMs": 0
+  },
+  "acikFaturalar": {
+   "status": 200,
+   "ms": [
+    46,
+    47,
+    44,
+    43,
+    41
+   ],
+   "medyan": 44,
+   "olayDongusuEnCokMs": 0
+  },
+  "genelBakis": {
+   "status": 200,
+   "ms": [
+    36,
+    35,
+    34,
+    33,
+    34
+   ],
+   "medyan": 34,
+   "olayDongusuEnCokMs": 0
+  },
+  "sirketlerOzeti": {
+   "status": 200,
+   "ms": [
+    34,
+    34,
+    34,
+    33,
+    37
+   ],
+   "medyan": 34,
+   "olayDongusuEnCokMs": 0
+  }
+ },
+ "yenile": {
+  "durum": "done",
+  "asama": "yeniden-baslatma-bekliyor",
+  "baslatMs": 2128,
+  "bitirMs": 63363,
+  "yenidenBaslatmaMs": 4707,
+  "toplamMs": 70198,
+  "yenileButce10dk": "içinde",
+  "nedenler": [],
+  "asamalar": [
+   {
+    "asama": "bitir-istek",
+    "ms": 62633,
+    "olayDongusuEnCokMs": 114
+   },
+   {
+    "asama": "yenile-takas-kapat",
+    "ms": 4,
+    "olayDongusuEnCokMs": 0
+   },
+   {
+    "asama": "yenile-takas-hazirlik",
+    "ms": 0,
+    "olayDongusuEnCokMs": 0
+   },
+   {
+    "asama": "yenile-takas-eski-arsiv",
+    "ms": 1,
+    "olayDongusuEnCokMs": 0
+   },
+   {
+    "asama": "yenile-takas-arsiv",
+    "ms": 1,
+    "olayDongusuEnCokMs": 0
+   },
+   {
+    "asama": "yenile-takas-kayit",
+    "ms": 725,
+    "olayDongusuEnCokMs": 48
+   }
+  ],
+  "olayDongusuEnCokMs": 114
+ },
+ "yenilenmis": {
+  "durum": {
+   "status": 200,
+   "ms": [
+    2,
+    2,
+    3,
+    3,
+    2
+   ],
+   "medyan": 2,
+   "olayDongusuEnCokMs": 0
+  },
+  "acikFaturalar": {
+   "status": 200,
+   "ms": [
+    48,
+    58,
+    51,
+    46,
+    42
+   ],
+   "medyan": 48,
+   "olayDongusuEnCokMs": 0
+  },
+  "genelBakis": {
+   "status": 200,
+   "ms": [
+    91,
+    37,
+    36,
+    37,
+    37
+   ],
+   "medyan": 37,
+   "olayDongusuEnCokMs": 0
+  },
+  "sirketlerOzeti": {
+   "status": 200,
+   "ms": [
+    39,
+    36,
+    36,
+    36,
+    36
+   ],
+   "medyan": 36,
+   "olayDongusuEnCokMs": 0
+  }
+ },
+ "geriAl": {
+  "onBilgiMs": 519,
+  "onBilgiOlayDongusuEnCokMs": 13,
+  "sonrakiKayit": 0,
+  "isMs": 2724,
+  "olayDongusuEnCokMs": 192,
+  "durum": "done",
+  "yenidenBaslatmaMs": 17095
+ },
+ "yukSonda": "1.72 1.35 1.95",
+ "gecerli": "evet"
+}

@@ -1,0 +1,162 @@
+"""D4c TUR 3 mutantları: python3 -I mutant.py <kök> <ad>  → mutasyonu uygular (her eski metin dosyada TAM BİR kez olmalı). 'liste' adı mutant adlarını ve testlerini yazar."""
+import sys
+
+M = {
+    "M1a-kayit-birlestir": {
+        "dosya": "server/lib/devir/renew.mjs",
+        "eski": "      if (registry.archiveOf(companyId, journal.yil)) registry.removeArchive(companyId, journal.yil);\n      registry.addArchive(companyId, { ...journal.eskiKayit, year: journal.yil });",
+        "yeni": "      registry.updateArchive(companyId, journal.yil, journal.eskiKayit);",
+        "test": ["test/devir-d4c3-001-yenile-kesinti.test.mjs"],
+    },
+    "M1b-kayit-geri-yok": {
+        "dosya": "server/lib/devir/renew.mjs",
+        "eski": "      if (registry.archiveOf(companyId, journal.yil)) registry.removeArchive(companyId, journal.yil);\n      registry.addArchive(companyId, { ...journal.eskiKayit, year: journal.yil });",
+        "yeni": "      void 0;",
+        "test": ["test/devir-d4c3-001-yenile-kesinti.test.mjs"],
+    },
+    "M2-vazgec-canliya-yazar": {
+        "dosya": "server/routes/devir.mjs",
+        "eski": "    try {\n      job.canli.sonra = await liveDigest(appFor(company).config.dbPath);",
+        "yeni": "    try {\n      appFor(company).store.run(\"UPDATE accounts SET name = name || ' '\");\n      job.canli.sonra = await liveDigest(appFor(company).config.dbPath);",
+        "test": ["test/devir-d4c3-001-yenile.test.mjs"],
+    },
+    "M2b-vazgec-kipten-sonra-yazar": {
+        "dosya": "server/routes/devir.mjs",
+        "eski": "    await maintenance.exit(job.companyId, { runId: job.id }).catch(error => log?.error?.(\"Bakım kipi kapatılamadı\", error));\n    job.nedenler.push(devirYenileIletisi(kod));",
+        "yeni": "    await maintenance.exit(job.companyId, { runId: job.id }).catch(error => log?.error?.(\"Bakım kipi kapatılamadı\", error));\n    appFor(company).store.run(\"UPDATE accounts SET name = name || ' '\");\n    job.nedenler.push(devirYenileIletisi(kod));",
+        "test": ["test/devir-d4c3-001-yenile.test.mjs"],
+    },
+    "M3-hazirlik-iki-kez": {
+        "dosya": "server/lib/company-backups.mjs",
+        "eski": "  try {\n    unlinkSync(marker);\n  } catch {",
+        "yeni": "  try {\n    if (!job?.devir?.yenile) unlinkSync(marker);\n  } catch {",
+        "eski2": "    if (job?.source && sameDir(path.dirname(String(job.source)), stageDir)) rmSync(stageDir, { recursive: true, force: true });",
+        "yeni2": "    if (!job?.devir?.yenile && job?.source && sameDir(path.dirname(String(job.source)), stageDir)) rmSync(stageDir, { recursive: true, force: true });",
+        "test": ["test/devir-d4c3-001-yenile.test.mjs"],
+    },
+    "M4-002-001-deseninde": {
+        "dosya": "server/routes/devir.mjs",
+        "eski": "    const isRoot = company.id === ROOT_COMPANY_ID;\n    try {\n      await closeRenewSession?.(job.id);",
+        "yeni": "    const isRoot = true;\n    try {\n      await closeRenewSession?.(job.id);",
+        "test": ["test/devir-d4c2-yenile.test.mjs"],
+    },
+    "M5-neden-bos": {
+        "dosya": "server/routes/devir.mjs",
+        "eski": "    const no = (durum, neden, extra = {}) => ({ mumkun: false, durum, neden, ...extra });",
+        "yeni": "    const no = (durum, neden, extra = {}) => ({ mumkun: false, durum, neden: null, ...extra });",
+        "test": ["test/devir-d4c3-001-yenile.test.mjs"],
+    },
+    "M6a-b5-iki-kez": {
+        "dosya": "server/routes/report-center.mjs",
+        "eski": "        const list = (devirItems.length ? [...own, ...devirItems] : own)",
+        "yeni": "        const list = (devirItems.length ? [...own, ...devirItems, ...devirItems] : own)",
+        "test": ["test/devir-d4c3-b5.test.mjs"],
+    },
+    "M6b-b5-hic": {
+        "dosya": "server/lib/devir/open-items.mjs",
+        "eski": "  if (!hasDevirInvoiceItems(store)) return [];",
+        "yeni": "  if (!hasDevirInvoiceItems(store) || true) return [];",
+        "test": ["test/devir-d4c3-b5.test.mjs"],
+    },
+    "M6c-genel-bakis-iki-kez": {
+        "dosya": "server/routes/overview.mjs",
+        "eski": "      const open = [...invoices().openItems(day), ...devirOpenInvoiceItems(store, day, { entryStates: () => invoices().allEntryStates?.() })];",
+        "yeni": "      const open = [...invoices().openItems(day), ...devirOpenInvoiceItems(store, day, { entryStates: () => invoices().allEntryStates?.() }), ...devirOpenInvoiceItems(store, day, { entryStates: () => invoices().allEntryStates?.() })];",
+        "test": ["test/devir-d4c3-b5.test.mjs"],
+    },
+    "M6d-yaslandirma-faturasiz": {
+        "dosya": "server/routes/report-center.mjs",
+        "eski": "        const skip = devirItems.length ? new Set(devirItems.map(item => item.id)) : null;",
+        "yeni": "        const skip = null;",
+        "test": ["test/devir-d4c3-b5.test.mjs"],
+    },
+    "M7a-k1-acilis-bugunde": {
+        "dosya": "server/routes/overview.mjs",
+        "eski": "    if (cashSummary.cashOnly && devirYears && devirYears !== \"[]\" && cash()?.summary) {",
+        "yeni": "    if (false && cashSummary.cashOnly && devirYears && devirYears !== \"[]\" && cash()?.summary) {",
+        "test": ["test/devir-d4c3-b5.test.mjs"],
+    },
+    "M7b-k1-bugun-yerine-ay": {
+        "dosya": "server/routes/overview.mjs",
+        "eski": "      const todayOnly = cash().summary(day, day).cashOnly;",
+        "yeni": "      const todayOnly = cash().summary(day).cashOnly;",
+        "test": ["test/devir-d4c3-b5.test.mjs"],
+    },
+    "G1-devir-satiri-sayilir": {
+        "dosya": "server/lib/devir/undo.mjs",
+        "eski": "cols.has(\"devir_run\") ? `${alias}.devir_run = ''` : \"\"",
+        "yeni": "cols.has(\"devir_run\") ? \"1 = 1\" : \"\"",
+        "test": ["test/devir-d4c3-g.test.mjs"],
+    },
+    "G2-degisen-sayilmaz": {
+        "dosya": "server/lib/devir/undo.mjs",
+        "eski": "WHERE a.updated_at > ? AND COALESCE(a.updated_at, '') <> COALESCE(b.updated_at, '')",
+        "yeni": "WHERE a.updated_at > '9999' AND ? <> '' AND COALESCE(a.updated_at, '') <> COALESCE(b.updated_at, '')",
+        "test": ["test/devir-d4c3-g.test.mjs"],
+    },
+    "G4-rol-yazilmaz": {
+        "dosya": "server/lib/devir/apply.mjs",
+        "eski": "line.tur === \"acik-kalem\" && line.rol === \"odeme\" ? \"odeme\" : \"\");",
+        "yeni": "\"\");",
+        "test": ["test/devir-d4c3-g.test.mjs"],
+    },
+    "G5-basvuru-no-yok": {
+        "dosya": "server/lib/devir/apply.mjs",
+        "eski": "String(ref.arsiv?.no || \"\"), String(ref.arsiv?.tarih || \"\")",
+        "yeni": "\"\", String(ref.arsiv?.tarih || \"\")",
+        "test": ["test/devir-d4c3-g.test.mjs"],
+    },
+    "G6-katalogda-olmayan-neden": {
+        "dosya": "server/routes/devir.mjs",
+        "eski": "    if (company.id === ROOT_COMPANY_ID && backups.pendingRestore?.()) throw renewRefuse(409, \"bekleyen-hazirlik\");",
+        "yeni": "    if (company.id === ROOT_COMPANY_ID && backups.pendingRestore?.()) throw renewRefuse(409, \"bekleyen-hazirlik-x\");",
+        "test": ["test/devir-d4c3-g.test.mjs"],
+    },
+    "G9-yanlis-yedek": {
+        "dosya": "server/lib/devir/undo.mjs",
+        "eski": "  const chosen = byName || byRun || null;",
+        "yeni": "  const chosen = [...list].reverse().find(item => item.state === \"tamam\") || byName || byRun || null;",
+        "eski2": "  if (chosen.label !== label || (chosen.runId && chain.length && !chain.includes(chosen.runId))) return",
+        "yeni2": "  if (false) return",
+        "test": ["test/devir-d4c3-g.test.mjs"],
+    },
+    "G9a-ilk-tamam-yedek": {
+        "dosya": "server/lib/devir/undo.mjs",
+        "eski": "  const chosen = byName || byRun || null;",
+        "yeni": "  const chosen = list.find(item => item.state === \"tamam\") || byName || byRun || null;",
+        "eski2": "  if (chosen.label !== label || (chosen.runId && chain.length && !chain.includes(chosen.runId))) return",
+        "yeni2": "  if (false) return",
+        "test": ["test/devir-d4c3-g.test.mjs"],
+    },
+}
+
+root, name = sys.argv[1], sys.argv[2]
+if name == "liste":
+    for key, spec in M.items():
+        print(key, " ".join(spec["test"]))
+    sys.exit(0)
+import os, shutil
+if name == "geri":
+    spec = M[sys.argv[3]]
+    path = f"{root}/{spec['dosya']}"
+    shutil.move(path + ".d4c3-orig", path)
+    print(f"geri alındı {sys.argv[3]}")
+    sys.exit(0)
+spec = M[name]
+path = f"{root}/{spec['dosya']}"
+if os.path.exists(path + ".d4c3-orig"):
+    print(f"HATA {name}: önceki mutantın yedeği duruyor", file=sys.stderr)
+    sys.exit(4)
+shutil.copy2(path, path + ".d4c3-orig")
+s = open(path, encoding="utf-8").read()
+for old_key, new_key in (("eski", "yeni"), ("eski2", "yeni2")):
+    if old_key not in spec:
+        continue
+    n = s.count(spec[old_key])
+    if n != 1:
+        print(f"HATA {name}: '{old_key}' {n} kez bulundu", file=sys.stderr)
+        shutil.move(path + ".d4c3-orig", path)
+        sys.exit(3)
+    s = s.replace(spec[old_key], spec[new_key])
+open(path, "w", encoding="utf-8").write(s)
+print(f"uygulandı {name} → {spec['dosya']}")

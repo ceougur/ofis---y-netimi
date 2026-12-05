@@ -218,8 +218,9 @@ describe("D4c TUR 2 — Devri Yenile: durdurma ve vazgeçme (hiçbir sayı deği
 
   it("başlatma redleri: 001, gerekçe, uyarı; tek kilit (oturum açıkken devir / Geri Al / ikinci Yenile 409)", async () => {
     const root = await side.api.post("/api/admin/devir/yenile", { company: "sirket-001", gerekce: "Aralık düzeltmesi", uyari: true });
+    // 2.5.2 D4c TUR 3: 001 artık yenilenir (yeniden başlatmalı — test/devir-d4c3-001-yenile.test.mjs); bu şirket kümesinde 001'in devri yok → arşiv yok reddi (genel 001 reddi kalktı).
     assert.equal(root.status, 409);
-    assert.equal(root.data.code, "yenile:yenile-001");
+    assert.equal(root.data.code, "yenile:arsiv-yok");
     const noReason = await side.api.post("/api/admin/devir/yenile", { company, gerekce: "a", uyari: true });
     assert.equal(noReason.data.code, "yenile:gerekce-eksik");
     const noWarn = await side.api.post("/api/admin/devir/yenile", { company, gerekce: "Aralık düzeltmesi" });
