@@ -7507,3 +7507,17 @@ Okuma kuralı (girdi): "bugün / program / ölçüldü" cümleleri ölçümdür;
 
 Yeni mutantlar (kod sırasında kesinleşir): 448 — Y36-1'in tersi (taksitli faturanın kendi kartında S234 küçülmesi: kart 600, açık taksit vade 01.03 — kararın B'si); 449 — Y36-2'nin tersi (Mahsup Et alış bağında belge okuması: A1 150 açık sayılır → S2 300 açık, avans yok — kararın B'si); 450 — Y36-2 SUS'unun geri gelmesi (SK-60 her bağda).
 Girmeyenler (girdi §3): Gider Ödemesi (bakım 35 senaryolarına dokunulmadı), Gelir Tablosu / Bilanço, Ödeme Hatırlatma / WhatsApp, yanıtsız sorular (KS35-1 AYNEN SUS).
+
+### Kod sırasında netleşen (bakım 36; yukarıdaki yorum tablosu DEĞİŞTİRİLMEDİ — ders 40)
+- **Cari kâhininin kodu bu bakımda DEĞİŞMEDİ** (model, senaryolar, mutantlar aynen; G3 farkı 0 olmalı). Y36-1 ve Y36-2 denendi, ikisi de geri alındı:
+  - **Y36-1 (S-KS35-2 = A):** Y35-13 (c) susması kaldırılınca kararın örneğini kuran elle senaryoda (taksitli fatura TF'nin kendi kartı, kilitten sonra bağlı iade) kâhin bir alt sınırda yine
+    susuyor: "taksitli faturanın iadesi ((4) / 2B-S3 Ç7b)" — taksitli faturanın iadesinin kendi kartı nasıl küçülttüğü / kapattığı kâhinin Ç7b sınırı; S-KS35-2 yalnız kilit sınırındaki BAĞ
+    kuralını söylüyor, Ç7b'nin iade dağıtımını değil. Kararın sayısı (kart 900, taksit 3 300 açık, bakiye 300) bu sınır açılmadan kurulamıyor → Y35-13 (c) SUS'u AYNEN; DENENMEYEN + BAŞ MİMAR
+    KARARI GEREKİYOR (Ç7b sınırının açılması ayrı bakım işi). Muhasebe kâhini aynı kuralı zaten uyguluyor (İ16-12; yeni elle senaryo orada).
+  - **Y36-2 (S-KS35-6 = A):** SK-60 susması Mahsup Et bağlarında kaldırılınca net kuyruk yine kurulamıyor ("gecikmiş tutarı tanımsız — C16.4: net kuyruk kurulamıyor"): kilitli dönemde
+    netleşmiş kalemin kilitten sonraki bağla yeniden açılması S134 = C (BİLİNEN SINIR) okumasına bağlı. SK-60 SUS'u AYNEN; DENENMEYEN + BAŞ MİMAR KARARI GEREKİYOR. Kuralın alış yönü ve devirli
+    hâli muhasebe kâhininde kuruldu (İ16-13).
+- **Y36-2 / Y36-3 dayanağı DÜZELTİLDİ:** tablo "S-K4B2-1 = A" (Verilen Avans gecikmişe girer, gecikmiş 550) ve "S-K4B2-4 / -2 = A" yazıyor; bu kodlar girdide YOK (kâhinin kaynak listesinde olmayan
+  bir metinden alınmıştı). Girdinin S-KS35-6 örneği gecikmiş **400** diyor; kural metni + gecikmiş kuralı 550 veriyor — İKİ OKUMA → KULLANICIYA SORULMALI KS36-1 (muhasebe README "Kod sırasında
+  netleşen" 2; muhasebe kâhini o raporu susar).
+- **Planlanan mutantlar 448 / 449 / 450 KULLANILMADI** (kural kodlanmadı; mutasyon listesi aynen).
