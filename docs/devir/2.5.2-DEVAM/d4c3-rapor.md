@@ -4,6 +4,10 @@ Taban `t252-d4c3-taban` = fddd92c56. Tasarım notu `docs/devir/2.5.2-DEVAM/d4c3-
 
 SÜREN KOŞU: komşu parçası UTC p1/3 (not defteri d4c3/komsu-kos.sh; 315 dosya üçe bölünmüş, --test-concurrency=1) — 08:33 UTC'de başladı. Hız (§7) ve mutantlar (§5) BİTTİ.
 
+**BİRLEŞİMDE UYGULANMALI (sınır dışı iki komşu test — KIRMIZI, BİLEREK DEĞİŞTİ; yama §10 'KOMŞU TEST YAMASI', ayrı kopyada iki TZ'de yeşil doğrulandı):**
+`test/devir-d3-damga-kaynak.test.mjs` (yeni iz türleri `devir.renew_applied` / `devir.renew_failed` VERİ DIŞI listesine) ve `test/devir-d4a1-uzman.test.mjs` (Faturasız sütunu devirli = devirsiz: `[0, 5000]` → `[0, 0]`).
+Bu dal o iki test dosyası yamanmadan `npm test`te 2 kırmızı verir (taban yeşil — `d4c3-taban-komsukirmizi-*` 15/15; yeni 13/15; yamalı 15/15 iki TZ).
+
 ## 0. Değişen gözlenebilir davranışlar (önce → sonra)
 
 1. **Yönetim › Yıl Sonu Devri › Devri Yenile — 001** (yayın kapısı): önce 001'de "Devri Yenile 001'de yapılamaz" iletisiyle reddediliyordu (409 `yenile:yenile-001`) → şimdi 002'deki gibi oturum açılır,
@@ -256,6 +260,17 @@ Yama:
 `… AND date = :day AND kind = 'in'${notDevir} THEN cents END … AS todayIn` (altısı için aynı). Etki: Kasa ekranı 'Bugün' ve bütün `summary()` çağıranları devir açılışını Bugün'de saymaz; sonra
 overview.mjs'teki K1 bloğu (`cash().summary(day, day)`) kaldırılabilir. Test: devir-d4c3-b5 K1 (Kasa ekranının Bugün'ü için bir assert eklenir).
 
+### KOMŞU TEST YAMASI (sınır dışı — `test/devir-*` yalnız `d4c3-*` YAZAR; birleşimde ana oturum uygular)
+Kaynak: komşu koşusu UTC p2 (`d4c3-komsu-utc-p2`), ders 6 yeniden üretimi taban 15/15 · yeni 13/15 (iki TZ), yamalı kopyada 15/15 (iki TZ) — `docs/kanit/2026-12-05/d4c3-{taban,yeni,yama}-komsukirmizi-*`.
+Yama betiği AYNEN `docs/kanit/2026-12-05/d4c3-komsu-yama.py.txt` (`python3 -I <dosya> <kök>`).
+1. `test/devir-d3-damga-kaynak.test.mjs` VERİ DIŞI listesine, `"devir.swap_failed"` satırının ardına:
+   `"devir.renew_applied": "001'in Devri Yenile hazırlığı açılışta uygulandı (takas; dosya değişti — damga yeni dosyadan; para / kayıt yazmaz)",`
+   `"devir.renew_failed": "001'in Devri Yenile hazırlığı açılışta uygulanamadı (şirket ve arşiv önceki çiftte; para / kayıt yazmaz)",`
+   Gerekçe: D4b TUR 2'nin `devir.completed` / `devir.swap_failed` izleriyle aynı sınıf (app.mjs açılışında, takastan sonra; para / kayıt yazmaz). Veri damgasına (plan-reader DATA_AUDIT_TYPES) GİRMEZ — girerse 001 yenilemesinden sonra damga yanlış değişir.
+2. `test/devir-d4a1-uzman.test.mjs` (satır ~101–104): `[0, 5000], "bilinen sınıf: Faturasız sütunu"` → `[0, 0], "Faturasız sütunu devirli = devirsiz (0)"`; ardından tam eşitlik:
+   `assert.deepEqual(out[1].row, out[0].row, "satır (Faturasız dahil) aynı"); assert.deepEqual(out[1].summary, out[0].summary, "özet (Faturasız satırı dahil) aynı");`
+   Gerekçe: B5 / S-D4A11-3 = A (devirli Alacak Yaşlandırma devirsiz gibi) — D4a TUR 1'in "bilinen sınıf"ı bu turda kapandı; test o sınıfı donduruyordu (ders 28: beklentisi değişen test koşulup yeşili görüldü).
+
 ## 11. D5 TUR 2 / D5 TUR 3'E (istemci girdileri)
 
 | Uç | Alan | Örnek yanıt | Cümle |
@@ -278,4 +293,24 @@ girilemez. Program kendiliğinden yeniden başlamazsa kapatıp yeniden açın."
 
 ## 14. Commit'ler, dal ucu, kuru birleşimler — (sonda doldurulur)
 
-## 15. Ana oturum için yeniden koşu komutları — (sonda doldurulur)
+## 15. Ana oturum için yeniden koşu komutları
+
+Her komut kod kökünde (yeni: dal ucu; taban: `git worktree add --detach <kopya> t252-d4c3-taban` + yeni testler ve `test/fixtures/d4c3-*.mjs` kopyalanır — ders 23 / 51). İki TZ: `TZ=UTC` ve `TZ=Europe/Istanbul`.
+
+```
+# yeni testler (kırmızı / yeşil)
+TZ=<tz> HUKUK_LICENSE_URL=http://127.0.0.1:9 node tools/kanit.mjs kos d4c3-<taban|yeni>-<ad>-<tz> -- node --test \
+  test/devir-d4c3-001-yenile.test.mjs test/devir-d4c3-001-yenile-kesinti.test.mjs        # <ad>=001  (taban 2/18, yeni 18/18)
+  test/devir-d4c3-b5.test.mjs                                                              # <ad>=b5k1 (taban 0/2, yeni 2/2)
+  test/devir-d4c3-g.test.mjs                                                               # <ad>=g    (taban 5/6 — G1, yeni 6/6)
+  test/devir-d4c3-yaris.test.mjs                                                           # <ad>=yaris (taban 0/1, yeni 1/1)
+  test/devir-d4c3-v251.test.mjs                                                            # <ad>=v251 (taban 3/4, yeni 4/4)
+# komşular (315 dosya; liste docs/kanit/2026-12-05/d4c3-komsu-*-liste.txt, üç parça, --test-concurrency=1)
+node --test --test-concurrency=1 $(cat docs/kanit/2026-12-05/d4c3-komsu-<tz>-p<n>-liste.txt)
+# hız (ölçüm kilidi ÖZEL; taze kopya; OLCUM_PAROLA ortamdan — depoya yazılmaz)
+node test/devir-hiz-hazirlik.mjs <kopya>/data 2026-12-31 2027-01-10                       # 001 hazırlığı
+node test/fixtures/d4c3-hiz-olcum.mjs <kök> <kopya> 2026-12-31 2027-01-10 002 hazirla      # 002 hazırlığı
+flock -x -w 3600 <not defteri>/olcum.lock node test/fixtures/d4c3-hiz-olcum.mjs <kök> <TAZE kopya> 2026-12-31 2027-01-10 <001|002> 5
+OLCUM_YALNIZ_DEVIRSIZ=1 … <002> 15                                                          # devirsiz A/B (sıra yeni → taban → yeni → taban)
+```
+Mutantlar: tanımlar `docs/kanit/2026-12-05/d4c3-mutant-tanim.py.txt` (`python3 -I <dosya> <kopya kökü> <ad>` uygular, `… geri <ad>` geri alır; ayrı kopyada).
