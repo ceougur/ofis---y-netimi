@@ -1,0 +1,15 @@
+file:///dev/shm/ana-snm7/test/devir-hiz-olcum.mjs:139
+      else if (message.ad === "hata") reject(new Error(message.message));
+                                             ^
+
+Error: Error: başlatılamadı: 409 {"ok":false,"error":"Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı). Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı. Yapılacaklar: (1) Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın. (2) Ön İzleme'yi yeniden başlatın. (3) Durduran neden kalmayınca devri yeniden onaylayın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.","code":"on-denetim","ileti":{"kod":"on-denetim","sev
+    at file:///dev/shm/ana-snm7/test/devir-hiz-olcum.mjs:50:37
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at Worker.<anonymous> (file:///dev/shm/ana-snm7/test/devir-hiz-olcum.mjs:139:46)
+    at Worker.emit (node:events:519:28)
+    at MessagePort.<anonymous> (node:internal/worker:270:53)
+    at [nodejs.internal.kHybridDispatch] (node:internal/event_target:843:20)
+    at MessagePort.<anonymous> (node:internal/per_context/messageport:23:28)
+    at MessagePort.callbackTrampoline (node:internal/async_hooks:130:17)
+
+Node.js v22.23.4

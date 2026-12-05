@@ -1,0 +1,397 @@
+HIZ DALGA 1 parça c · nproc 4 · 13:05:31 · taban a6261f7c4 · yeni 5ac280c87 · bellek boş 8 GB
+özel kilit bekleniyor 13:05:31
+özel kilit alındı 13:19:19 · yük 1.26 1.23 1.23
+yük beklemesi bitti 13:19:19 · yük 1.26 1.23 1.23
+=== 001 Devri Yenile 1 yeni · 13:19:19 · yük 1.26 1.23 1.23
+{
+ "K": "2026-12-31",
+ "today": "2027-01-10",
+ "sirket": "001",
+ "kod": "/dev/shm/ana-snm7",
+ "nproc": 4,
+ "yukBasta": "1.26 1.23 1.23",
+ "devirsiz": {
+  "durum": {
+   "status": 200,
+   "ms": [
+    2,
+    2,
+    2
+   ],
+   "medyan": 2,
+   "olayDongusuEnCokMs": 0
+  },
+  "acikFaturalar": {
+   "status": 200,
+   "ms": [
+    698,
+    645,
+    577
+   ],
+   "medyan": 645,
+   "olayDongusuEnCokMs": 0
+  },
+  "genelBakis": {
+   "status": 200,
+   "ms": [
+    116,
+    114,
+    117
+   ],
+   "medyan": 116,
+   "olayDongusuEnCokMs": 0
+  },
+  "sirketlerOzeti": {
+   "status": 200,
+   "ms": [
+    118,
+    116,
+    113
+   ],
+   "medyan": 116,
+   "olayDongusuEnCokMs": 0
+  }
+ },
+ "onDenetim": {
+  "ms": 14237,
+  "olayDongusuEnCokMs": 127,
+  "durum": "done",
+  "nedenler": []
+ },
+ "devirli": {
+  "durum": {
+   "status": 200,
+   "ms": [
+    2,
+    2,
+    2
+   ],
+   "medyan": 2,
+   "olayDongusuEnCokMs": 0
+  },
+  "acikFaturalar": {
+   "status": 200,
+   "ms": [
+    49,
+    53,
+    53
+   ],
+   "medyan": 53,
+   "olayDongusuEnCokMs": 0
+  },
+  "genelBakis": {
+   "status": 200,
+   "ms": [
+    39,
+    38,
+    43
+   ],
+   "medyan": 39,
+   "olayDongusuEnCokMs": 0
+  },
+  "sirketlerOzeti": {
+   "status": 200,
+   "ms": [
+    37,
+    41,
+    37
+   ],
+   "medyan": 37,
+   "olayDongusuEnCokMs": 0
+  }
+ },
+ "yenile": {
+  "durum": "done",
+  "asama": "yeniden-baslatma-bekliyor",
+  "baslatMs": 2053,
+  "bitirMs": 68677,
+  "yenidenBaslatmaMs": 4510,
+  "toplamMs": 75240,
+  "yenileButce10dk": "içinde",
+  "nedenler": [],
+  "asamalar": [
+   {
+    "asama": "bitir-istek",
+    "ms": 68232,
+    "olayDongusuEnCokMs": 115
+   },
+   {
+    "asama": "yenile-takas-kapat",
+    "ms": 4,
+    "olayDongusuEnCokMs": 0
+   },
+   {
+    "asama": "yenile-takas-hazirlik",
+    "ms": 0,
+    "olayDongusuEnCokMs": 0
+   },
+   {
+    "asama": "yenile-takas-eski-arsiv",
+    "ms": 1,
+    "olayDongusuEnCokMs": 0
+   },
+   {
+    "asama": "yenile-takas-arsiv",
+    "ms": 1,
+    "olayDongusuEnCokMs": 0
+   },
+   {
+    "asama": "yenile-takas-kayit",
+    "ms": 439,
+    "olayDongusuEnCokMs": 35
+   }
+  ],
+  "olayDongusuEnCokMs": 115
+ },
+ "yenilenmis": {
+  "durum": {
+   "status": 200,
+   "ms": [
+    2,
+    2,
+    2
+   ],
+   "medyan": 2,
+   "olayDongusuEnCokMs": 0
+  },
+  "acikFaturalar": {
+   "status": 200,
+   "ms": [
+    72,
+    68,
+    59
+   ],
+   "medyan": 68,
+   "olayDongusuEnCokMs": 0
+  },
+  "genelBakis": {
+   "status": 200,
+   "ms": [
+    39,
+    38,
+    38
+   ],
+   "medyan": 38,
+   "olayDongusuEnCokMs": 0
+  },
+  "sirketlerOzeti": {
+   "status": 200,
+   "ms": [
+    37,
+    45,
+    38
+   ],
+   "medyan": 38,
+   "olayDongusuEnCokMs": 0
+  }
+ },
+ "geriAl": {
+  "onBilgiMs": 524,
+  "onBilgiOlayDongusuEnCokMs": 14,
+  "sonrakiKayit": 0,
+  "isMs": 2817,
+  "olayDongusuEnCokMs": 219,
+  "durum": "done",
+  "yenidenBaslatmaMs": 18983
+ },
+ "yukSonda": "1.08 1.23 1.23",
+ "gecerli": "evet"
+}
+çıkış 0 · sonda yük 1.08 1.23 1.23
+=== 001 Devri Yenile 2 yeni · 13:22:33 · yük 1.08 1.23 1.23
+{
+ "K": "2026-12-31",
+ "today": "2027-01-10",
+ "sirket": "001",
+ "kod": "/dev/shm/ana-snm7",
+ "nproc": 4,
+ "yukBasta": "1.08 1.23 1.23",
+ "devirsiz": {
+  "durum": {
+   "status": 200,
+   "ms": [
+    2,
+    2,
+    2
+   ],
+   "medyan": 2,
+   "olayDongusuEnCokMs": 0
+  },
+  "acikFaturalar": {
+   "status": 200,
+   "ms": [
+    679,
+    699,
+    751
+   ],
+   "medyan": 699,
+   "olayDongusuEnCokMs": 0
+  },
+  "genelBakis": {
+   "status": 200,
+   "ms": [
+    133,
+    136,
+    137
+   ],
+   "medyan": 136,
+   "olayDongusuEnCokMs": 0
+  },
+  "sirketlerOzeti": {
+   "status": 200,
+   "ms": [
+    134,
+    133,
+    132
+   ],
+   "medyan": 133,
+   "olayDongusuEnCokMs": 0
+  }
+ },
+ "onDenetim": {
+  "ms": 16567,
+  "olayDongusuEnCokMs": 195,
+  "durum": "done",
+  "nedenler": []
+ },
+ "devirli": {
+  "durum": {
+   "status": 200,
+   "ms": [
+    2,
+    2,
+    2
+   ],
+   "medyan": 2,
+   "olayDongusuEnCokMs": 0
+  },
+  "acikFaturalar": {
+   "status": 200,
+   "ms": [
+    54,
+    54,
+    52
+   ],
+   "medyan": 54,
+   "olayDongusuEnCokMs": 0
+  },
+  "genelBakis": {
+   "status": 200,
+   "ms": [
+    45,
+    38,
+    38
+   ],
+   "medyan": 38,
+   "olayDongusuEnCokMs": 0
+  },
+  "sirketlerOzeti": {
+   "status": 200,
+   "ms": [
+    38,
+    44,
+    40
+   ],
+   "medyan": 40,
+   "olayDongusuEnCokMs": 0
+  }
+ },
+ "yenile": {
+  "durum": "done",
+  "asama": "yeniden-baslatma-bekliyor",
+  "baslatMs": 2293,
+  "bitirMs": 67223,
+  "yenidenBaslatmaMs": 4534,
+  "toplamMs": 74050,
+  "yenileButce10dk": "içinde",
+  "nedenler": [],
+  "asamalar": [
+   {
+    "asama": "bitir-istek",
+    "ms": 66738,
+    "olayDongusuEnCokMs": 119
+   },
+   {
+    "asama": "yenile-takas-kapat",
+    "ms": 4,
+    "olayDongusuEnCokMs": 0
+   },
+   {
+    "asama": "yenile-takas-hazirlik",
+    "ms": 0,
+    "olayDongusuEnCokMs": 0
+   },
+   {
+    "asama": "yenile-takas-eski-arsiv",
+    "ms": 1,
+    "olayDongusuEnCokMs": 0
+   },
+   {
+    "asama": "yenile-takas-arsiv",
+    "ms": 1,
+    "olayDongusuEnCokMs": 0
+   },
+   {
+    "asama": "yenile-takas-kayit",
+    "ms": 478,
+    "olayDongusuEnCokMs": 37
+   }
+  ],
+  "olayDongusuEnCokMs": 119
+ },
+ "yenilenmis": {
+  "durum": {
+   "status": 200,
+   "ms": [
+    2,
+    2,
+    2
+   ],
+   "medyan": 2,
+   "olayDongusuEnCokMs": 0
+  },
+  "acikFaturalar": {
+   "status": 200,
+   "ms": [
+    53,
+    50,
+    50
+   ],
+   "medyan": 50,
+   "olayDongusuEnCokMs": 0
+  },
+  "genelBakis": {
+   "status": 200,
+   "ms": [
+    42,
+    39,
+    51
+   ],
+   "medyan": 42,
+   "olayDongusuEnCokMs": 0
+  },
+  "sirketlerOzeti": {
+   "status": 200,
+   "ms": [
+    38,
+    37,
+    40
+   ],
+   "medyan": 38,
+   "olayDongusuEnCokMs": 0
+  }
+ },
+ "geriAl": {
+  "onBilgiMs": 541,
+  "onBilgiOlayDongusuEnCokMs": 14,
+  "sonrakiKayit": 0,
+  "isMs": 3263,
+  "olayDongusuEnCokMs": 252,
+  "durum": "done",
+  "yenidenBaslatmaMs": 18915
+ },
+ "yukSonda": "1.62 1.33 1.26",
+ "gecerli": "evet"
+}
+çıkış 0 · sonda yük 1.62 1.33 1.26
+bitti 13:25:50

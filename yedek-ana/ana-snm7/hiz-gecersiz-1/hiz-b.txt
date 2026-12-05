@@ -1,0 +1,109 @@
+HIZ DALGA 1 parça b · nproc 4 · 12:20:33 · taban a6261f7c4 · yeni 5ac280c87 · bellek boş 4 GB
+özel kilit bekleniyor 12:20:33
+özel kilit alındı 12:20:33 · yük 1.38 2.09 2.25
+yük beklemesi bitti 12:20:33 · yük 1.38 2.09 2.25
+=== devir (takaslı) 1 taban · 12:20:33 · yük 1.38 2.09 2.25
+devir çıkış 1 · Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json,sys;d=json.load(open(sys.argv[1]));print('toplam',d['toplamMs'],'enÇok',d['enCokMs'],'iş',(d.get('is') or {}).get('state'))
+                      ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=objec
+=== devirli 1 taban · 12:21:08 · yük 1.63 2.07 2.23
+kod /dev/shm/ana-d1-once · veri /dev/shm/ana-hiz-veri · kip devirli · yük (başta) 1.63 2.07 2.23
+açılış 16482 ms
+veri (devirli): 1484 cari, 102295 cari satırı (0 devir kalemi), 33602 fatura; ölçülen cari undefined (undefined devir kalemi)
+devirli tur 1 · yük 1.51 2.01 2.21
+  devirli Açık Faturalar (pay=open): 200 · 434.6 ms · olay döngüsü en çok 432.3 ms
+  devirli Vade Takip: 200 · 1295.6 ms · olay döngüsü en çok 5.9 ms
+  devirli takvim / zil: 200 · 1730.2 ms · olay döngüsü en çok 1495.3 ms
+devirli tur 2 · yük 1.51 2.01 2.21
+  devirli Açık Faturalar (pay=open): 200 · 427.1 ms · olay döngüsü en çok 424.7 ms
+  devirli Vade Takip: 200 · 1270.3 ms · olay döngüsü en çok 0 ms
+  devirli takvim / zil: 200 · 255.3 ms · olay döngüsü en çok 94.3 ms
+devirli tur 3 · yük 1.47 2.00 2.20
+  devirli Açık Faturalar (pay=open): 200 · 399.7 ms · olay döngüsü en çok 397.1 ms
+  devirli Vade Takip: 200 · 1305.1 ms · olay döngüsü en çok 0 ms
+  devirli takvim / zil: 200 · 231.2 ms · olay döngüsü en çok 93 ms
+yük (sonda) 1.47 2.00 2.20
+çıkış 0 · sonda yük 1.47 2.00 2.20
+=== devir (takaslı) 2 yeni · 12:21:34 · yük 1.47 2.00 2.20
+devir çıkış 1 · Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json,sys;d=json.load(open(sys.argv[1]));print('toplam',d['toplamMs'],'enÇok',d['enCokMs'],'iş',(d.get('is') or {}).get('state'))
+                      ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=objec
+=== devirli 2 yeni · 12:22:09 · yük 1.26 1.88 2.16
+kod /dev/shm/ana-snm7 · veri /dev/shm/ana-hiz-veri · kip devirli · yük (başta) 1.26 1.88 2.16
+açılış 17882 ms
+veri (devirli): 1484 cari, 102295 cari satırı (0 devir kalemi), 33602 fatura; ölçülen cari undefined (undefined devir kalemi)
+devirli tur 1 · yük 1.32 1.86 2.14
+  devirli Açık Faturalar (pay=open): 200 · 529.2 ms · olay döngüsü en çok 526.4 ms
+  devirli Vade Takip: 200 · 1459.3 ms · olay döngüsü en çok 7.6 ms
+  devirli takvim / zil: 200 · 1803.9 ms · olay döngüsü en çok 1479.5 ms
+devirli tur 2 · yük 1.38 1.86 2.14
+  devirli Açık Faturalar (pay=open): 200 · 436.1 ms · olay döngüsü en çok 433.8 ms
+  devirli Vade Takip: 200 · 1368.4 ms · olay döngüsü en çok 0 ms
+  devirli takvim / zil: 200 · 252.2 ms · olay döngüsü en çok 95 ms
+devirli tur 3 · yük 1.38 1.86 2.14
+  devirli Açık Faturalar (pay=open): 200 · 430.6 ms · olay döngüsü en çok 428.1 ms
+  devirli Vade Takip: 200 · 1475.4 ms · olay döngüsü en çok 0 ms
+  devirli takvim / zil: 200 · 385.1 ms · olay döngüsü en çok 98 ms
+yük (sonda) 1.35 1.85 2.14
+çıkış 0 · sonda yük 1.35 1.85 2.14
+=== devir (takaslı) 3 yeni · 12:22:37 · yük 1.35 1.85 2.14
+devir çıkış 1 · Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json,sys;d=json.load(open(sys.argv[1]));print('toplam',d['toplamMs'],'enÇok',d['enCokMs'],'iş',(d.get('is') or {}).get('state'))
+                      ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=objec
+=== devirli 3 yeni · 12:23:14 · yük 1.43 1.80 2.11
+kod /dev/shm/ana-snm7 · veri /dev/shm/ana-hiz-veri · kip devirli · yük (başta) 1.43 1.80 2.11
+açılış 18344 ms
+veri (devirli): 1484 cari, 102295 cari satırı (0 devir kalemi), 33602 fatura; ölçülen cari undefined (undefined devir kalemi)
+devirli tur 1 · yük 1.43 1.78 2.09
+  devirli Açık Faturalar (pay=open): 200 · 499.6 ms · olay döngüsü en çok 496.2 ms
+  devirli Vade Takip: 200 · 1326.7 ms · olay döngüsü en çok 6.9 ms
+  devirli takvim / zil: 200 · 1970.8 ms · olay döngüsü en çok 1652.6 ms
+devirli tur 2 · yük 1.40 1.77 2.09
+  devirli Açık Faturalar (pay=open): 200 · 434.2 ms · olay döngüsü en çok 427.3 ms
+  devirli Vade Takip: 200 · 1301.9 ms · olay döngüsü en çok 1288.7 ms
+  devirli takvim / zil: 200 · 264.3 ms · olay döngüsü en çok 112.2 ms
+devirli tur 3 · yük 1.40 1.77 2.09
+  devirli Açık Faturalar (pay=open): 200 · 384.4 ms · olay döngüsü en çok 375.9 ms
+  devirli Vade Takip: 200 · 1261.9 ms · olay döngüsü en çok 0 ms
+  devirli takvim / zil: 200 · 367.2 ms · olay döngüsü en çok 88 ms
+yük (sonda) 1.36 1.75 2.08
+çıkış 0 · sonda yük 1.36 1.75 2.08
+=== devir (takaslı) 4 taban · 12:23:42 · yük 1.36 1.75 2.08
+devir çıkış 1 · Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json,sys;d=json.load(open(sys.argv[1]));print('toplam',d['toplamMs'],'enÇok',d['enCokMs'],'iş',(d.get('is') or {}).get('state'))
+                      ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=objec
+=== devirli 4 taban · 12:24:14 · yük 1.28 1.70 2.05
+kod /dev/shm/ana-d1-once · veri /dev/shm/ana-hiz-veri · kip devirli · yük (başta) 1.28 1.70 2.05
+açılış 16095 ms
+veri (devirli): 1484 cari, 102295 cari satırı (0 devir kalemi), 33602 fatura; ölçülen cari undefined (undefined devir kalemi)
+devirli tur 1 · yük 1.20 1.65 2.03
+  devirli Açık Faturalar (pay=open): 200 · 432.7 ms · olay döngüsü en çok 430.2 ms
+  devirli Vade Takip: 200 · 1303.9 ms · olay döngüsü en çok 7.1 ms
+  devirli takvim / zil: 200 · 1715 ms · olay döngüsü en çok 1493.2 ms
+devirli tur 2 · yük 1.20 1.65 2.03
+  devirli Açık Faturalar (pay=open): 200 · 402.7 ms · olay döngüsü en çok 400 ms
+  devirli Vade Takip: 200 · 1175.2 ms · olay döngüsü en çok 0 ms
+  devirli takvim / zil: 200 · 241.3 ms · olay döngüsü en çok 89.7 ms
+devirli tur 3 · yük 1.18 1.64 2.02
+  devirli Açık Faturalar (pay=open): 200 · 361.5 ms · olay döngüsü en çok 358.9 ms
+  devirli Vade Takip: 200 · 1230.7 ms · olay döngüsü en çok 0 ms
+  devirli takvim / zil: 200 · 227.4 ms · olay döngüsü en çok 90.8 ms
+yük (sonda) 1.18 1.64 2.02
+çıkış 0 · sonda yük 1.18 1.64 2.02
+bitti 12:24:39

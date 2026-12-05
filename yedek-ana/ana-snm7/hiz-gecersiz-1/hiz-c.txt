@@ -1,0 +1,27 @@
+HIZ DALGA 1 parça c · nproc 4 · 12:24:39 · taban a6261f7c4 · yeni 5ac280c87 · bellek boş 4 GB
+özel kilit bekleniyor 12:24:39
+özel kilit alındı 12:24:39 · yük 1.18 1.64 2.02
+yük beklemesi bitti 12:24:39 · yük 1.18 1.64 2.02
+=== 001 Devri Yenile 1 yeni · 12:24:39 · yük 1.18 1.64 2.02
+file:///dev/shm/ana-snm7/test/fixtures/d4c3-hiz-olcum.mjs:141
+if (res.status !== 200) throw new Error(`devir başlatılamadı: ${res.status} ${JSON.stringify(res.data).slice(0, 500)}`);
+                              ^
+
+Error: devir başlatılamadı: 409 {"ok":false,"error":"Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı). Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı. Yapılacaklar: (1) Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın. (2) Ön İzleme'yi yeniden başlatın. (3) Durduran neden kalmayınca devri yeniden onaylayın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.","code":"on-denetim","ileti":{"kod":"on-denetim","sev
+    at file:///dev/shm/ana-snm7/test/fixtures/d4c3-hiz-olcum.mjs:141:31
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+Node.js v22.23.4
+çıkış 1 · sonda yük 1.16 1.57 1.98
+=== 001 Devri Yenile 2 yeni · 12:25:19 · yük 1.16 1.57 1.98
+file:///dev/shm/ana-snm7/test/fixtures/d4c3-hiz-olcum.mjs:141
+if (res.status !== 200) throw new Error(`devir başlatılamadı: ${res.status} ${JSON.stringify(res.data).slice(0, 500)}`);
+                              ^
+
+Error: devir başlatılamadı: 409 {"ok":false,"error":"Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı). Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı. Yapılacaklar: (1) Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın. (2) Ön İzleme'yi yeniden başlatın. (3) Durduran neden kalmayınca devri yeniden onaylayın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.","code":"on-denetim","ileti":{"kod":"on-denetim","sev
+    at file:///dev/shm/ana-snm7/test/fixtures/d4c3-hiz-olcum.mjs:141:31
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+Node.js v22.23.4
+çıkış 1 · sonda yük 1.28 1.55 1.96
+bitti 12:25:59
