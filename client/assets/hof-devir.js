@@ -686,19 +686,26 @@
     if (!isaret || HOF.archiveYear || HOF.renewSession || !yetkiliMi("system.manage")) return;
     const once = D5.acilisBildirimi(isaret, null, Date.now());
     if (once.tur === "sil") return isaretYaz(null);
-    HOF.api("/api/admin/devir/archives").then(
-      data => {
-        const karar = D5.acilisBildirimi(isaret, "sonYenile" in (data || {}) ? data.sonYenile : undefined, Date.now());
-        if (karar.tur === "bekle") return;
-        isaretYaz(null);
-        if (karar.tur === "tamam") HOF.toast(karar.cumle, { type: "success", timeout: 9000 });
-        else if (karar.tur === "uygulanamadi") {
-          const ileti = karar.ileti || {};
-          HOF.modal({ title: ileti.baslik || "Devri Yenileme Uygulanamadı", eyebrow: "YIL SONU DEVRİ", size: "small", body: `<div class="hof-devir" data-devir-acilis-bildirimi="uygulanamadi">${D5.iletiHtml({ ...ileti, seviye: "durdurur", baslik: "" })}</div>` });
-        }
-      },
-      () => {},
-    );
+    // Şirket seçicinin zaten yaptığı arşiv durumu isteğinin yanıtı kullanılır (hof-companies: HOF.devirArsivYaniti) — açılış bildirimi YENİ istek açmaz.
+    const kullan = yanit =>
+      Promise.resolve(yanit).then(
+        data => {
+          const karar = D5.acilisBildirimi(isaret, "sonYenile" in (data || {}) ? data.sonYenile : undefined, Date.now());
+          if (karar.tur === "bekle") return;
+          isaretYaz(null);
+          if (karar.tur === "tamam") HOF.toast(karar.cumle, { type: "success", timeout: 9000 });
+          else if (karar.tur === "uygulanamadi") {
+            const ileti = karar.ileti || {};
+            HOF.modal({ title: ileti.baslik || "Devri Yenileme Uygulanamadı", eyebrow: "YIL SONU DEVRİ", size: "small", body: `<div class="hof-devir" data-devir-acilis-bildirimi="uygulanamadi">${D5.iletiHtml({ ...ileti, seviye: "durdurur", baslik: "" })}</div>` });
+          }
+        },
+        () => {},
+      );
+    if (HOF.devirArsivYaniti) return void kullan(HOF.devirArsivYaniti);
+    const birak = HOF.on?.("devir:arsiv-yaniti", yanit => {
+      birak?.();
+      kullan(yanit);
+    });
   }
   function anaSayfaAcilisi() {
     acilisBildirimiAnaSayfa();
@@ -865,7 +872,7 @@
     return `<section class="adm-card hof-devir-durum" data-devir-durum aria-labelledby="hof-devir-durum-baslik">
         <h2 id="hof-devir-durum-baslik">Durum</h2>
         <p><b>Şirket:</b> ${esc(companyLabel())}</p>
-        ${bakim ? `<p class="hof-devir-bakim" data-devir-bakim-satiri><b>${esc(bakim.reason === "devri-geri-al" ? "Devri geri alma sürüyor" : bakim.reason === "devri-yenile" ? "Devir düzeltme oturumu açık ya da devir yenileniyor" : "Devir sürüyor")}</b>${bakim.by?.name ? ` · ${esc(bakim.by.name)}` : ""}${bakim.since ? ` · ${esc(HOF.formatDateTime(bakim.since))}` : ""}${bakim.reason === "devri-yenile" && bakim.runId && bakim.runId !== dugme.is ? ` <button type="button" class="hof-button hof-button-ghost hof-button-small" data-devir-yenile-izle="${esc(bakim.runId)}">Oturumu Göster</button>` : ""}</p>` : ""}${sonYenileHtml}
+        ${bakim ? `<p class="hof-devir-bakim" data-devir-bakim-satiri><b>${esc(bakim.reason === "devri-geri-al" ? "Devri geri alma sürüyor" : dugme.durum === "yeniden-baslatma-bekliyor" ? "Devir yenilemesi hazırlandı; program yeniden başlatılmayı bekliyor" : bakim.reason === "devri-yenile" ? "Devir düzeltme oturumu açık ya da devir yenileniyor" : "Devir sürüyor")}</b>${bakim.by?.name ? ` · ${esc(bakim.by.name)}` : ""}${bakim.since ? ` · ${esc(HOF.formatDateTime(bakim.since))}` : ""}${bakim.reason === "devri-yenile" && bakim.runId && bakim.runId !== dugme.is && dugme.durum !== "yeniden-baslatma-bekliyor" ? ` <button type="button" class="hof-button hof-button-ghost hof-button-small" data-devir-yenile-izle="${esc(bakim.runId)}">Oturumu Göster</button>` : ""}</p>` : ""}${sonYenileHtml}
         <div class="adm-table-wrap"><table class="hof-table"><thead><tr><th>Arşiv Yılı</th><th>Son İşlem Tarihi</th><th>Devir Anı</th><th>Yapan</th><th>Durum</th><th class="adm-right">İşlemler</th></tr></thead><tbody>${rows}</tbody></table></div>
         ${yenileNeden}
         <p class="adm-muted">Devir yedekleri Yedekler sekmesindeki Devir Yedekleri bölümündedir. Yalnız son yapılan devir geri alınır.</p>
@@ -1370,6 +1377,7 @@
           ${bekleme.istendi ? '<p class="hof-devir-surer" role="status" aria-busy="true">Program yeniden başlatılıyor…</p>' : ""}
           ${j.yedek ? `<p>Devri Yenile öncesi yedek: <code>${esc(j.yedek)}</code></p>` : ""}
           ${(j.uyarilar || []).length ? D5.nedenlerHtml([], j.uyarilar) : ""}
+          ${bekleme.istendi ? "" : '<div class="adm-actions"><button type="button" class="hof-button hof-button-ghost" data-devir-durum-don>Duruma Dön</button></div>'}
         </section>`;
     }
     if (j.state === "oturum") {
@@ -1378,7 +1386,7 @@
           <p>${esc(`${yil ? `${yil} arşivinin` : "Arşivin"} düzeltme oturumu açık. Oturumda yalnız ${gun(j.kesim) || "kesim günü"} ve öncesindeki kayıtları düzeltin; bitirince Bitir'e basın. Oturum açıkken bu şirkete kayıt girilemez.`)}</p>
           ${j.sonGun ? `<p data-devir-yenile-son>${esc(`Oturum ${D5.saatKadar(j.sonGun)} açık kalır; o ana kadar bitirilmezse kendiliğinden kapanır ve düzeltmeler uygulanmaz.`)}</p>` : ""}
           ${j.yedek ? `<p>Devri Yenile öncesi yedek: <code>${esc(j.yedek)}</code></p>` : ""}
-          <div class="adm-actions">${j.oturum?.adres ? `<a class="hof-button" href="${esc(j.oturum.adres)}" data-devir-yenile-git>Düzeltme Oturumuna Git</a>` : ""}<button type="button" class="hof-button hof-button-ghost" data-devir-yenile-bitir>Bitir</button><button type="button" class="hof-button hof-button-ghost" data-devir-yenile-vazgec>Vazgeç</button></div>
+          <div class="adm-actions">${j.oturum?.adres ? `<a class="hof-button" href="${esc(j.oturum.adres)}" data-devir-yenile-git>Düzeltme Oturumuna Git</a>` : ""}<button type="button" class="hof-button hof-button-ghost" data-devir-yenile-bitir>Bitir</button><button type="button" class="hof-button hof-button-ghost" data-devir-yenile-vazgec>Vazgeç</button><button type="button" class="hof-button hof-button-ghost" data-devir-durum-don>Duruma Dön</button></div>
         </section>`;
     }
     if (j.state === "running") {
