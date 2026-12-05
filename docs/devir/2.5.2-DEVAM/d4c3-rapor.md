@@ -2,7 +2,7 @@
 
 Taban `t252-d4c3-taban` = fddd92c56. Tasarım notu `docs/devir/2.5.2-DEVAM/d4c3-tasarim.md` (koddan önce yazıldı; 001 YENİLE TABLOSU ve NASIL BOZULUR listesi orada — testler o listeden).
 
-SÜREN KOŞU: komşu parçası UTC p1/3 (not defteri d4c3/komsu-kos.sh; 315 dosya üçe bölünmüş, --test-concurrency=1) — 08:33 UTC'de başladı. Hız (§7) ve mutantlar (§5) BİTTİ.
+SÜREN KOŞU: yok (05.12 ~09:30 UTC). Hız (§7), mutantlar (§5), komşular (§6: üç parça × iki TZ) BİTTİ.
 
 **BİRLEŞİMDE UYGULANMALI (sınır dışı iki komşu test — KIRMIZI, BİLEREK DEĞİŞTİ; yama §10 'KOMŞU TEST YAMASI', ayrı kopyada iki TZ'de yeşil doğrulandı):**
 `test/devir-d3-damga-kaynak.test.mjs` (yeni iz türleri `devir.renew_applied` / `devir.renew_failed` VERİ DIŞI listesine) ve `test/devir-d4a1-uzman.test.mjs` (Faturasız sütunu devirli = devirsiz: `[0, 5000]` → `[0, 0]`).
@@ -306,7 +306,28 @@ Yeni e2e YOK. Yeni sunucu testleri `test/devir-d4c3-*.test.mjs` desenle `npm tes
 "Yıl Sonu Devri › Devri Yenile — İlk şirkette (001) yenileme bitince program yeniden başlatılır; düzeltilmiş açılışlar yeniden başlatmadan sonra görünür. Yeniden başlatmaya kadar ilk şirkette kayıt
 girilemez. Program kendiliğinden yeniden başlamazsa kapatıp yeniden açın."
 
-## 14. Commit'ler, dal ucu, kuru birleşimler — (sonda doldurulur)
+## 14. Commit'ler, dal ucu, kuru birleşimler
+
+Yedek dalı `claude/ajan-252-d4c3` ucu: bu bölümün commit'i (`git ls-remote origin claude/ajan-252-d4c3`; bu bölümden önceki uç deb427e39). Taban fddd92c56 → uç: 23 commit + bu bölümün commit'i (kod / test 7, kanıt 12, rapor / belge 4):
+
+```
+bcdc71bf3 tasarım notu · 6b82b6ea0 İş 1 (001 Devri Yenile + durum yanıtı) · 042492b76 İş 2 (B5 + K1)
+fbf4e1abc Kanıt İş 1 + 2 · 0202df881 İş 4 (G1 kodu + G1–G9 testleri) · a5e27b747 Kanıt İş 4
+74d71a05e İş 5 (b) yarış · a7a33abb9 İş 5 (a) v2.5.1 zinciri · c868bda75 Kanıt İş 5 (a)
+66dd60d86 rapor 0–4, 8–13 + K1 ertesi gün + hız betiği · 09b61733c hız betiği 002 hazırlık / A/B kipi
+6597465b6 Kanıt hız · 1d316d43e rapor §7 · 6f37ad5f6 Kanıt mutantlar · c295b1b8a Kanıt B5 + K1 ertesi gün
+d403a9002 rapor §5 · d9b7acbd2 / ecc04a1da / 3a14e6047 Kanıt komşular UTC p1–p3 · abd884d99 rapor komşu yaması + §15
+dc8325765 / ec5478a16 / deb427e39 Kanıt komşular İstanbul p1–p3 (+ §6) · (bu commit) rapor §14
+```
+
+Kuru birleşimler (`git merge-tree --write-tree HEAD <hedef>`, 05.12 ~09:30 UTC, bu bölümden önceki uç deb427e39):
+
+| Hedef | Uç | Sonuç |
+|---|---|---|
+| çalışma dalı `claude/epic-thompson-w0lc2l` | f0aac14b9 | ÇAKIŞMASIZ (ağaç e6b50261e) |
+| D5 TUR 2 yedek dalı `claude/ajan-252-d5t2` | af59f2d39 | ÇAKIŞMASIZ (ağaç d817f1ff2) |
+
+Not: taban fddd92c56 çalışma dalının atası DEĞİL (sınama birleşimi; ortak ata 35c7f3236). Ortak atadan çalışma dalı ucuna kadarki 9 commit YALNIZ belge (`git diff --stat 35c7f3236 f0aac14b9 -- . ':!docs' ':!CLAUDE.md'` boş) → bu dalın kodu çalışma dalının kodunda sınandığı tabanla aynı zemine oturur; birleşimde taban birleşiminin (t252-* uçları) çalışma dalına girmiş olması gerekir (ana oturumun sırası). §6'daki iki komşu test yaması birleşimde uygulanır.
 
 ## 15. Ana oturum için yeniden koşu komutları
 
