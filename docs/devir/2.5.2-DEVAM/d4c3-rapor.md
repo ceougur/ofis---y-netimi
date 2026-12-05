@@ -2,7 +2,7 @@
 
 Taban `t252-d4c3-taban` = fddd92c56. Tasarım notu `docs/devir/2.5.2-DEVAM/d4c3-tasarim.md` (koddan önce yazıldı; 001 YENİLE TABLOSU ve NASIL BOZULUR listesi orada — testler o listeden).
 
-SÜREN KOŞU: mutant parça p1 (İş 1 mutantları M1a–M5, iki TZ; ayrı kopya /dev/shm/d4c3-mut/kod; betik not defteri d4c3/mutant-kos.sh) — 08:2x UTC'de başladı. Hız ölçümü BİTTİ (§7).
+SÜREN KOŞU: komşu parçası UTC p1/3 (not defteri d4c3/komsu-kos.sh; 315 dosya üçe bölünmüş, --test-concurrency=1) — 08:33 UTC'de başladı. Hız (§7) ve mutantlar (§5) BİTTİ.
 
 ## 0. Değişen gözlenebilir davranışlar (önce → sonra)
 
@@ -59,7 +59,7 @@ Komşu listesi betikle (not defteri `d4c3/komsu-liste.py`, desen + bütün devir
 | Test | Taban (fddd92c56) UTC / İstanbul | Kırmızının NEDENİ (iletiden okundu — ders 38) | Yeni UTC / İstanbul |
 |---|---|---|---|
 | devir-d4c3-001-yenile + -kesinti (`d4c3-*-001-*`) | 2/18 · 2/18 | `yenile: 409 … İlk şirketin (001) devri yenilenmek istendi … bu sürümde ya…` (eski `yenile-001` reddi) | 18/18 · 18/18 |
-| devir-d4c3-b5 | 0/2 · 0/2 | devirli Açık Faturalar `+ []` (beklenen iki satır); K1 `in: 50250` ≠ `250` | 2/2 · 2/2 (K1 ertesi gün eki §4 — yeniden koşu ayrı kanıt) |
+| devir-d4c3-b5 | 0/2 · 0/2 (K1 ertesi gün ekiyle yeniden: `d4c3-taban-b5k1-*` 0/2 · 0/2) | devirli Açık Faturalar `+ []` (beklenen iki satır); K1 `in: 50250` ≠ `250` (ertesi gün eki tabanda bu satırdan önce düşer — ertesi günün kırmızısı mutant M7b'de: 350 ≠ 100) | 2/2 · 2/2 (`d4c3-yeni-b5k1-*` 2/2 · 2/2; `K1-ERTESI` today 100 / month 350 / balance 50.350 iki TZ) |
 | devir-d4c3-g | 5/6 · 5/6 | G1 `'iki tablo Geri Al sayımında'` false (taban sayım listesinde yok) | 6/6 · 6/6 |
 | devir-d4c3-yaris | 0/1 · 0/1 | `+ 'yenile:yenile-001'  - 'yenile:devir-suruyor'` | 1/1 · 1/1 |
 | devir-d4c3-v251 | 3/4 · 3/4 | 001 Yenile `409 !== 200` (002 yolu tabanda da yeşil — beklenen) | 4/4 · 4/4 |
@@ -125,7 +125,55 @@ G2 / G3 / G4 / G5 / G6 / G7 / G8 / G9 tabanda da YEŞİL (karakterizasyon — bu
 | G10 Açık Faturalar devirli ↔ devirsiz | §A c | = B5 | evet | b5 |
 | G11 kural farkı fişi yeni yılda — ilk adım | §A d | = K → KODLANMADI (§10 yama) | hayır | — |
 
-## 5. Mutantlar (ayrı kopya `/dev/shm/d4c3-mut/kod`, iki TZ) — (koşu sonrası doldurulur)
+## 5. Mutantlar (ayrı kopya `/dev/shm/d4c3-mut/kod`, iki TZ; tanımlar `docs/kanit/2026-12-05/d4c3-mutant-tanim.py.txt`, özet `d4c3-mutant-ozet.txt`, ham `d4c3-mut-<ad>-<tz>.{json,log}`)
+
+Her mutant: dosya yedeklenir (`.d4c3-orig`) → değişiklik (eski metin dosyada TAM bir kez) → test `kanit kos` → geri alınır; koşu sonunda kopyada `.d4c3-orig` kalmadı.
+
+| Mutant | Ne bozar | Test | UTC | İstanbul | Öldüren (iletiden) |
+|---|---|---|---|---|---|
+| M1a-kayit-birlestir | 001 uygulama hatasında kayıt ESKİ kayıtla değiştirilmez, birleştirilir (yeni alanlar kalır — ara durum) | 001-yenile-kesinti | ÖLDÜ 10/11 | ÖLDÜ 10/11 | "UYGULAMA SIRASINDA kesinti" → `ARA DURUM {… kayitAyni:false …}` |
+| M1b-kayit-geri-yok | uygulama hatasında kayıt hiç geri alınmaz | 001-yenile-kesinti | ÖLDÜ | ÖLDÜ | aynı test, `ARA DURUM` (kayıt yeni çalışmada, dosya önceki) |
+| M2-vazgec-canliya-yazar | Vazgeç'te özet alınmadan canlıya yazar | 001-yenile | ÖLDÜ | ÖLDÜ | `canli.ayni` null (yazma bakım kipi kapısına takıldı — kip canlıyı koruyor) |
+| M2b-vazgec-kipten-sonra-yazar | Vazgeç kipi kapattıktan sonra canlıya yazar | 001-yenile | ÖLDÜ | ÖLDÜ | "canlı (WAL dahil değil; ana dosya) aynı" |
+| M3-hazirlik-iki-kez | yenile hazırlığının işareti / klasörü açılışta silinmez (ikinci açılışta yeniden uygulanır) | 001-yenile | ÖLDÜ 2 test | ÖLDÜ | "ikinci açılış hiçbir şeyi değiştirmez" `true !== false`; Geri Al testi |
+| M4-002-001-deseninde | 002'nin Bitir'i 001 yoluna (hazırlık + yeniden başlatma) düşer | devir-d4c2-yenile | ÖLDÜ 2 test | ÖLDÜ | "cari açılışları" (açılışlar kâhinden farklı — 002 yeniden başlatmadan değişmedi) |
+| M5-neden-bos | durum yanıtının `neden`i boş | 001-yenile | ÖLDÜ 3 test | ÖLDÜ | `Cannot read properties of null (reading 'kod')` (testte nedenin kodu okunuyor) |
+| M6a-b5-iki-kez | Açık Faturalar'da kalem iki kez | b5 | ÖLDÜ | ÖLDÜ | "devirli Açık Faturalar satırları" |
+| M6b-b5-hic | kalem hiç | b5 | ÖLDÜ | ÖLDÜ | aynı |
+| M6c-genel-bakis-iki-kez | Genel Bakış'ta kalem iki kez | b5 | ÖLDÜ | ÖLDÜ | "devirli Genel Bakış" |
+| M6d-yaslandirma-faturasiz | yaşlandırmada kalem faturasız dağılımdan çıkarılmaz (iki kez) | b5 | ÖLDÜ | ÖLDÜ | "devirli Alacak Yaşlandırma (Faturasız 200 …)" |
+| M7a-k1-acilis-bugunde | K1 bloğu kapalı (açılış Bugün'de) | b5 | ÖLDÜ | ÖLDÜ | "Bugün Giriş devir açılışını (50.000) saymaz" |
+| M7b-k1-bugun-yerine-ay | Bugün yerine Bu Ay (ders 59 ikinci verisi) | b5 | ÖLDÜ | ÖLDÜ | "02.01 Bugün yalnız o günün girişi" (350 ≠ 100) |
+| G1-devir-satiri-sayilir | sayımda devrin satırları da sayılır | g | ÖLDÜ | ÖLDÜ | "devrin açılış satırları sayılmamalı: {toplam 11 …}" |
+| G2-degisen-sayilmaz | değişen kart sayılmaz | g | ÖLDÜ | ÖLDÜ | "Ürünler değişen … undefined !== 1" |
+| G4-rol-yazilmaz | Yenile devir_role'ü boş yazar | g | ÖLDÜ 2 test | ÖLDÜ | `rol: [{"rol":"","n":6 …}]` |
+| G5-basvuru-no-yok | arşiv başvurusunun numarası boş | g | ÖLDÜ | ÖLDÜ | "evrak tahsil fişinin numarası … no: ''" |
+| G6-katalogda-olmayan-neden | kodda katalogda olmayan ret nedeni | g | ÖLDÜ | ÖLDÜ | "kodda kullanılan ama katalogda olmayan Yenile nedeni: bekleyen-hazirlik-x" |
+| G9-yanlis-yedek | yedek seçimi listenin SONUNDAKİ tamam yedek + etiket denetimi kapalı | g | **YAŞADI** 6/6 | **YAŞADI** 6/6 | — bu veride EŞDEĞER: listenin sonundaki tamam yedek devir öncesi yedeğin kendisi (Sıfırla'nın yedeği listenin başında) |
+| G9a-ilk-tamam-yedek | yedek seçimi listenin BAŞINDAKİ tamam yedek + etiket denetimi kapalı | g | ÖLDÜ 2 test | ÖLDÜ | ön bilgi "Yedek Bu Devrin Değil" (Sıfırla'nın yedeği seçildi) |
+| (K) ön denetim kilit hesabının kendi kopyası | — | — | UYGULANAMAZ | — | K KODLANMADI (§10) |
+
+G3 / G7 / G8: mutant YOK (§9 DENENMEYEN). G9'un yaşaması programı etkilemiyor (eşdeğer mutant; G9a aynı satırı öbür uçtan bozunca öldü) → 20.11 kuralı: SONRAKİ SÜRÜME (§9).
+
+DERS 59 TABLOSU (hangi yanlış kod hangi testi geçerdi → hangi sayı ayırır)
+
+| Test | Yanlış kod | Doğru sayı | Yanlış koddaki sayı |
+|---|---|---|---|
+| b5 | kalem hiç sayılmaz (taban) | Açık Alacak 800 / Açık Borç 720 | 0 / 0 |
+| b5 | kalem iki kez (fatura + kalem) | 800 / 720 | 1.600 / 1.440 |
+| b5 | bağlı 400 düşülmez | 800 | 1.200 |
+| b5 | bağsız 100 kalemden düşülür | fatura 800, Faturasız 200 | 700, Faturasız 300 |
+| b5 | kalem K+1 tarihiyle yaşlanır | overdueSale 0, Vadesi Gelmemiş | 800, '4 gün' |
+| b5 | kalem Faturasız sayılır | Faturasız 200 | 1.000, Vadesi Gelmemiş 0 |
+| b5 | alış kalemi satış sayılır | Açık Alacak 800 | 1.520 |
+| b5 K1 | açılış Bugün'de | Bugün 250 | 50.250 |
+| b5 K1 | Bugün = Bu Ay | 02.01 Bugün 100 | 350 |
+| 001-yenile / v251 | Yenile hiçbir şey yapmaz | Zincir Ürünü Bir 299 Adet / 1.196,00; POS 300,00 borç var | 300 / 1.200,00; yok |
+| 001-yenile / v251 | düzeltme iki kez | 299 | 298 + iki 300,00 satırı |
+| 001-yenile | 001 yeniden başlatmayı beklemeden uygular | yeniden başlatmadan ÖNCE canlı özeti AYNEN | özet değişir |
+| v251 Geri Al | Yenile öncesi yedeğe döner | düzeltmeler gider (özet = devir öncesi) | Aralık düzeltmeleri kalır |
+| g G1 | devrin satırı sayılır | sonrakiKayit 0 | 11 |
+| g G9 | yanlış yedek | devir öncesi hâl | "Yedek Bu Devrin Değil" (G9a) / bu veride ayrılmaz (G9 — eşdeğer) |
 
 ## 6. Komşular (İş 7) — (koşu sonrası doldurulur)
 
@@ -187,7 +235,7 @@ BİLİNEN SINIRLAR
 - Mobil özet (`/api/mobil/overview`) Genel Bakış'ı okur → B5 / K1 mobil özette de görünür (istenen; mobil özet ölçümü ana oturumun ölçüm listesinde).
 - K1 yalnız Genel Bakış'ta; Kasa ekranının 'Bugün'ü kök düzeltmeyi (§10 money-lines yaması) bekler.
 
-SONRAKİ SÜRÜME: yok (bu turda programı etkilemeyen iç husus çıkmadı).
+SONRAKİ SÜRÜME (20.11 kuralı — programı etkilemez): G9 mutantı (yedek seçimi listenin sonundaki tamam yedek) bu testin verisinde eşdeğer, yaşadı; ayırt eden veri (devir öncesi yedekten ÖNCE alınmış ikinci bir tamam yedek) testte yok. Aynı satırı öbür uçtan bozan G9a öldü.
 
 ## 10. BAŞ MİMAR KARARI GEREKİYOR — D4a TUR 14'E (yama metinleri; KODLANMADI — dosyalar bu turun YAZAR listesinde değil)
 
