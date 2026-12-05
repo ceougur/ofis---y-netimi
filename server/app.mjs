@@ -1458,6 +1458,9 @@ function buildApp(overrides, opening) {
     // yılı kaydı (devir.*) iki kipte de KALIR (2.5.0 D2). 'Kilit devir tabanının altına inemez' kuralı (Kilidi Kaldır 409 devir-base-lock) sıfırlamadan sonra da tutar. Kilit,
     // devrin kilidi K'ye koyduğu AYNI yolla konur (lib/devir/apply.mjs writeOpenings: period.setLock(K) + pruneThrough(K)). Devir yoksa bugünkü gibi ''.
     const devirBase = context.period?.devirBase?.() || "";
+    // 2.5.2 D4c TUR 4 (İş 3 — F, BM-DKA1213-1 + D5 TUR 2 §15): yanıtta kilidin önceki ve sonraki hâli + devir tabanı (istemci ileti için ayrı kilit okuması yapmasın). Devirli dosyada
+    // kilit kaldırılmadığı için 'unlocked' boş; devirsiz dosyada 'unlocked' bugünkü gibi önceki kilit (yeni alan yalnız eklenir).
+    const kilit = { onceki: unlocked, sonraki: devirBase, devirTabani: devirBase };
     context.ledger?.snapshots?.cancel?.();
     store.raw("company.reset", () => store.tx(() => {
       const tables = mode === "all" ? [...MOVEMENT_TABLES, ...CARD_TABLES] : MOVEMENT_TABLES;
@@ -1497,7 +1500,11 @@ function buildApp(overrides, opening) {
       store.run("DELETE FROM settings WHERE key = ?", RULE_SHIFT_KEY);
       if (unlocked) {
         store.run("DELETE FROM settings WHERE key = ?", LOCK_KEY);
-        audit(user, "ledger.period.unlocked", "period", { previous: unlocked, lockedUntil: devirBase, reason: "company.reset", mode });
+        // 2.5.2 D4c TUR 4 (İş 3 — F, BM-DKA1213-1): devirli dosyada kilit KALKMAZ, devir tabanına İNER (aşağıda ayrı işlemde) — iz Dönem Kilidi'nin kilidi indirirken yazdığı AYNI olay
+        // ('ledger.period.locked' { previous, lockedUntil }); kilit zaten devir tabanındaysa iz YOK. Önceden her durumda 'ledger.period.unlocked' yazılıyordu (kilit değişmese de; tek
+        // borç sırasının kilit geçmişi bu olayı 'kilit yok' okur). Devirsiz dosyada bugünkü olay AYNEN.
+        if (!devirBase) audit(user, "ledger.period.unlocked", "period", { previous: unlocked, lockedUntil: devirBase, reason: "company.reset", mode });
+        else if (unlocked !== devirBase) audit(user, "ledger.period.locked", "period", { previous: unlocked, lockedUntil: devirBase, reason: "company.reset", mode });
       }
       if (mode === "all") {
         for (const row of store.all("SELECT key FROM settings")) {
@@ -1506,7 +1513,7 @@ function buildApp(overrides, opening) {
       }
       // Eski satır işareti yenilenir: silinen para tablolarında rowid baştan başlar (v2.1.0; lib/bank/repair.mjs).
       if (has("fin_events")) markLegacyRows(store, { now: config.now });
-      audit(user, "company.reset", companyId, { mode, resetNumbers, backup: backup?.name || "", counts, unlocked });
+      audit(user, "company.reset", companyId, { mode, resetNumbers, backup: backup?.name || "", counts, unlocked: devirBase ? "" : unlocked, kilit });
     }));
     // Kilit devir tabanına AYRI işlemde konur: aynı işlemde kalsaydı mutabakat kapısı 'kilit aynı kalırken kapanmış dönemin satırları silindi' diye sıfırlamayı
     // geri alıyordu (409 period-lock; 100 bin devirli veride görüldü). Devirdeki sıra da budur: önce satırlar, sonra period.setLock(K) + pruneThrough(K).
@@ -1531,7 +1538,7 @@ function buildApp(overrides, opening) {
     }
     events?.publish("workspace.changed", { kind: "reset", actorId: user?.id, actorName: user?.display_name, mode });
     log.info(`Şirket verisi sıfırlandı (${company?.code || "001"}, ${mode}); yedek: ${backup?.name}`);
-    return { mode, backup: backup?.name || "", counts, unlocked };
+    return { mode, backup: backup?.name || "", counts, unlocked: devirBase ? "" : unlocked, kilit };
   }
 
   let closed = false;

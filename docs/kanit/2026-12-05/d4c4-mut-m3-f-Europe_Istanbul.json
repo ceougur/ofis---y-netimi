@@ -1,0 +1,43 @@
+{
+  "ad": "d4c4-mut-m3-f-Europe_Istanbul",
+  "komut": "node --test --test-reporter=tap test/devir-d4c4-sifirla-kilit.test.mjs",
+  "commit": "c05a838a675587d39d3297794d3f9e680527b19e",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T14:47:09.337Z",
+  "sure_sn": 14.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 6,
+    "gecen": 4,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4c TUR 4 — F: Şirket Verisini Sıfırla'nın kilit yanıtı ve denetim kaydı › movements: devirli, kilit = devir tabanı (31.12.2026) → yanıt önceki = sonraki, kilit olayı YOK",
+      "konum": "test/devir-d4c4-sifirla-kilit.test.mjs:53:5",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "D4c TUR 4 — F: Şirket Verisini Sıfırla'nın kilit yanıtı ve denetim kaydı › all: devirli, kilit = devir tabanı (31.12.2026) → yanıt önceki = sonraki, kilit olayı YOK",
+      "konum": "test/devir-d4c4-sifirla-kilit.test.mjs:53:5",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4c4/kanit/2026-12-05/d4c4-mut-m3-f-Europe_Istanbul.log",
+  "klasor": "/dev/shm/d4c4-mut",
+  "ham_cikti_sha256": "972ca5a829e78b85ff911352cce1fe0eb1d827301a3030ef69e2979d65dcc760",
+  "ham_cikti_bayt": 5150
+}

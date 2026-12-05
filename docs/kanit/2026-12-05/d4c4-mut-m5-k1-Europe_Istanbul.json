@@ -1,0 +1,38 @@
+{
+  "ad": "d4c4-mut-m5-k1-Europe_Istanbul",
+  "komut": "node --test --test-reporter=tap test/devir-d4c3-b5.test.mjs test/devir-d4c4-k1-ozet.test.mjs",
+  "commit": "c05a838a675587d39d3297794d3f9e680527b19e",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 3,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T14:50:02.142Z",
+  "sure_sn": 6.6,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 3,
+    "gecen": 2,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4c TUR 4 — İş 5: Kasa / Banka özetinin bütün 'Bugün' alanları devir açılışını saymaz › devirli 01.01.2027: today / cashOnly.today / noncash.today = 0; bakiye 50.000",
+      "konum": "test/devir-d4c4-k1-ozet.test.mjs:19:3",
+      "hata": "toplam 'Bugün' devir açılışını saymaz · + actual - expected · { (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4c4/kanit/2026-12-05/d4c4-mut-m5-k1-Europe_Istanbul.log",
+  "klasor": "/dev/shm/d4c4-mut",
+  "ham_cikti_sha256": "23034f3c17770a3a21c8e0f00c219182b69d91c4bb6296664a4f2327ceb09add",
+  "ham_cikti_bayt": 6399
+}

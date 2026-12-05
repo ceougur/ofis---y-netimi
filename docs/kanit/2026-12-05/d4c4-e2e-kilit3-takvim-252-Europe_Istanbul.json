@@ -1,0 +1,32 @@
+{
+  "ad": "d4c4-e2e-kilit3-takvim-252-Europe_Istanbul",
+  "komut": "node test/e2e/senaryo-kilit3-takvim-252.mjs",
+  "commit": "b23064d671f299a775c2a4c3732f37bdf0b4fd73",
+  "dal": "worktree-agent-a71ee77d96b35c092",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T17:29:18.100Z",
+  "sure_sn": 9.1,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 9,
+    "gecen": 9,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/s/464153500745/scratchpad/d4c4/kanit/2026-12-05/d4c4-e2e-kilit3-takvim-252-Europe_Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a71ee77d96b35c092",
+  "ham_cikti_sha256": "ed7fb6d39d902fed00dbcb0fb092bb33c156475a307d60509cde23c9457c9066",
+  "ham_cikti_bayt": 1771
+}

@@ -1,0 +1,9 @@
+#!/bin/bash
+# D4c TUR 4 kâhin zinciri (her adım kendi süre sınırıyla; yük kilidi paylaşılan, kibar). Sıra: defter (iki kök × iki TZ) → cari UTC (yeni, eski) → sürücü p1 / p2 (yeni, eski) → cari İstanbul (yeni).
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4c4
+for step in "yeni defter UTC" "eski defter UTC" "yeni defter Europe/Istanbul" "eski defter Europe/Istanbul" \
+            "yeni cari UTC" "eski cari UTC" "yeni surucu1" "eski surucu1" "yeni surucu2" "eski surucu2" "yeni cari Europe/Istanbul"; do
+  echo "başla $step $(date -u +%H:%M:%S) yük $(cut -d' ' -f1-3 /proc/loadavg)"
+  bash $S/kahin.sh $step 2>&1 | tail -1
+done
+echo "zincir bitti $(date -u +%H:%M:%S)"

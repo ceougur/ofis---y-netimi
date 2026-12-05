@@ -1,0 +1,32 @@
+{
+  "ad": "d4c4-k-kilit2-UTC",
+  "komut": "node --test --test-reporter=tap test/kilit-bm-t5-3-251.test.mjs test/kilit-izi-alanlar-250.test.mjs test/kilit-s-kd3-1-251.test.mjs test/kilit-s-t4-1-251.test.mjs test/kilit2-bag-izi-251.test.mjs test/kilit2-devir-sonradan-kilit-251.test.mjs test/kilit2-s-sur-1-251.test.mjs test/kilit2-s-t4-1-k-251.test.mjs test/kilit3-s255-kilit-252.test.mjs test/kilit3-sk65-252.test.mjs test/kilit3-zincir-252.test.mjs test/kural-farki-alarm-250.test.mjs test/kural-farki-kapi-disi-250.test.mjs test/kural-farki-yil-250.test.mjs",
+  "commit": "17f50d964738b9d11fdd9e38f8d8eada6aefdb52",
+  "dal": "worktree-agent-ae92490941711d91f",
+  "kirli": 6,
+  "izlenmeyen": 3,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T12:06:32.683Z",
+  "sure_sn": 56.9,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 146,
+    "gecen": 146,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4c4/kanit/2026-12-05/d4c4-k-kilit2-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ae92490941711d91f",
+  "ham_cikti_sha256": "65fa29853d524bbc88f56795945daea8a80afb0786719ad22caf8ac8d7d88e71",
+  "ham_cikti_bayt": 85669
+}

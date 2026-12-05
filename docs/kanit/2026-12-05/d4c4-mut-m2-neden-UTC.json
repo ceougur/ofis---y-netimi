@@ -1,0 +1,43 @@
+{
+  "ad": "d4c4-mut-m2-neden-UTC",
+  "komut": "node --test --test-reporter=tap test/devir-d4c4-neden.test.mjs",
+  "commit": "c05a838a675587d39d3297794d3f9e680527b19e",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T13:52:37.180Z",
+  "sure_sn": 13.7,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 4,
+    "gecen": 2,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4c TUR 4 — Devri Yenile'nin takas kesilmesi doğru nedenle › 002 — takas kesildi (eski arşiv taşınırken; dosya kullanımı DEĞİL) → yenile:takas-kesildi",
+      "konum": "test/devir-d4c4-neden.test.mjs:80:5",
+      "hata": "[{\"kod\":\"yenile:kilitli-dosya\",\"seviye\":\"durdurur\",\"baslik\":\"Devir Dosyası Kullanımda\",\"neOldu\":\"Yenilemenin son adımında şirketin dosyası ya da arşiv klasörü başka bir program tarafından kullanıldığı için taşınamadı.\",\"neden\":\"Dosya kullanımdayken arşiv ve yeni yıl birlikte değiştirilemez.\",\"neYapmali\":[\"Şirketin klasörünü açık tutan programları (yedekleme, eşitleme, virüs tarayıcı) kapatın.\",\"Devri Yenile'yi yeniden başlatın.\"],\"nereye\":{\"ekran\":\"Yönetim › Yıl Sonu Devri\",\"hedef\":\"devir:wizard\"},\"git\":{\"ekran\":\"Yönetim › Yıl Sonu Devri\",\"hedef\":\"devir:wizard\"},\"metin\":\"Yenilemenin son adımın · + actual - expected · + 'yenile:kilitli-dosya' (beklenen yenile:takas-kesildi, gelen yenile:kilitli-dosya)"
+    },
+    {
+      "ad": "D4c TUR 4 — Devri Yenile'nin takas kesilmesi doğru nedenle › 001 — bekleyen başka bir 001 hazırlığı varken → yenile:bekleyen-hazirlik",
+      "konum": "test/devir-d4c4-neden.test.mjs:91:3",
+      "hata": "[{\"kod\":\"yenile:kilitli-dosya\",\"seviye\":\"durdurur\",\"baslik\":\"Devir Dosyası Kullanımda\",\"neOldu\":\"Yenilemenin son adımında şirketin dosyası ya da arşiv klasörü başka bir program tarafından kullanıldığı için taşınamadı.\",\"neden\":\"Dosya kullanımdayken arşiv ve yeni yıl birlikte değiştirilemez.\",\"neYapmali\":[\"Şirketin klasörünü açık tutan programları (yedekleme, eşitleme, virüs tarayıcı) kapatın.\",\"Devri Yenile'yi yeniden başlatın.\"],\"nereye\":{\"ekran\":\"Yönetim › Yıl Sonu Devri\",\"hedef\":\"devir:wizard\"},\"git\":{\"ekran\":\"Yönetim › Yıl Sonu Devri\",\"hedef\":\"devir:wizard\"},\"metin\":\"Yenilemenin son adımın · + actual - expected · + 'yenile:kilitli-dosya' (beklenen yenile:bekleyen-hazirlik, gelen yenile:kilitli-dosya)"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4c4/kanit/2026-12-05/d4c4-mut-m2-neden-UTC.log",
+  "klasor": "/dev/shm/d4c4-mut",
+  "ham_cikti_sha256": "6a94ebc599893d03a6711b403753c185b0a07fb56e204f07cefe5c9a82790bcc",
+  "ham_cikti_bayt": 5611
+}

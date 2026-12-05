@@ -1,0 +1,6 @@
+#!/bin/bash
+# Kalan komşu parçaları sırayla (her parça kendi süre sınırıyla; kilit beklemesi süreye sayılmaz).
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4c4
+for pair in "2 UTC" "3 UTC" "4 UTC" "1 Europe/Istanbul" "2 Europe/Istanbul" "3 Europe/Istanbul" "4 Europe/Istanbul"; do
+  bash $S/komsu.sh $pair
+done

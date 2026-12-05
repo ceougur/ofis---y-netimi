@@ -1,0 +1,44 @@
+// SONDA (kalıcı değil): İş 9 — devirli ↔ devirsiz Mahsup Et (eski yılın açık satış faturası ↔ yeni yılın alış faturası).
+import assert from "node:assert/strict";
+import { after, describe, it } from "node:test";
+import { boot, must } from "./banka-210-ortak.mjs";
+import { K, NOW } from "./fixtures/devir-d4b1-ortak.mjs";
+import { devirliKur } from "./fixtures/devir-d4a-yeni-yil.mjs";
+import { hesapMizani } from "./fixtures/devir-d4a9-ortak.mjs";
+
+const sides = [];
+after(async () => {
+  for (const side of sides) await side.server.close().catch(() => {});
+});
+
+describe("sonda", () => {
+  it("mahsup", { timeout: 600_000 }, async () => {
+    const side = await boot({ now: NOW });
+    sides.push(side);
+    const api = side.api;
+    const c = (await must("cari", api.post("/api/workspace/accounts", { name: "Hem Müşteri Hem Tedarikçi", type: "customer" }))).id;
+    const sale = (await must("satış", api.post("/api/workspace/invoices", { kind: "sale", accountId: c, issueDate: "2026-12-10", lines: [{ name: "Hizmet", qty: 1, unitPrice: 1000, discountRate: 0, vatRate: 20 }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true }))).id;
+    await must("Aralık mahsup", api.post("/api/workspace/tax/vat-offset", { month: "2026-12" }));
+    const devirli = await devirliKur(side, { K, now: NOW });
+    sides.push(devirli);
+    const out = {};
+    for (const [ad, s] of [["devirsiz", side], ["devirli", devirli]]) {
+      const purchase = (await must(`${ad} alış`, s.api.post("/api/workspace/invoices", { kind: "purchase", accountId: c, number: `A-${ad}`, issueDate: "2027-01-05", lines: [{ name: "Malzeme", qty: 1, unitPrice: 500, discountRate: 0, vatRate: 20 }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true }))).id;
+      const cand = await must(`${ad} adaylar`, s.api.get(`/api/workspace/invoices/${purchase}/offsets`));
+      const counter = cand.invoices[0] ? { counterType: "invoice", counterId: cand.invoices[0].id } : cand.entries[0] ? { counterType: "entry", counterId: cand.entries[0].id } : null;
+      const posted = counter ? await s.api.post(`/api/workspace/invoices/${purchase}/offsets`, { ...counter, amount: "600", date: "2027-01-05" }) : null;
+      const acc = (await must("cari", s.api.get("/api/workspace/accounts?status=all"))).accounts.find(row => row.id === c);
+      const mizan = await hesapMizani(s.api, "2027-01-01", "2027-12-31");
+      out[ad] = {
+        adayFatura: cand.invoices.map(row => [row.displayNo || row.number, row.open]),
+        adaySatir: cand.entries.map(row => [row.label, row.left, row.note]),
+        mahsup: posted ? [posted.status, posted.data?.error || ""] : "aday yok",
+        bakiye: acc?.balance,
+        h120: mizan.rows["120"]?.balance ?? null,
+        h320: mizan.rows["320"]?.balance ?? null, h120ham: mizan.rows["120"] || null, h320ham: mizan.rows["320"] || null, acik: (await must("açık", s.api.get(`/api/workspace/invoices/${purchase}/offsets`))).open, sonra: await (async () => { const d = await must("detay", s.api.get(`/api/workspace/invoices/${purchase}`)); const inv = d.invoice || d; return { open: inv.open, paid: inv.paid, state: inv.paymentState || inv.state, offsets: (inv.offsets || d.offsets || []).length }; })(), iz: await (async () => { const d = await must("detay2", s.api.get(`/api/workspace/invoices/${purchase}`)); const inv = d.invoice || d; return { closers: (inv.closers || d.closers || []).map(x => [x.id, x.mode, x.amount]), entries: s.server.app.store.all("SELECT id, kind, amount, date, devir_role AS rol FROM account_entries WHERE account_id = ?", c), offs: s.server.app.store.all("SELECT invoice_id, counter_type, counter_id, amount, date FROM invoice_offsets") }; })(), kalemSonra: (await must("aday2", s.api.get(`/api/workspace/invoices/${purchase}/offsets`))).entries.map(row => row.left),
+      };
+    }
+    console.log(`SONDA ${JSON.stringify(out)}`);
+    assert.ok(true);
+  });
+});

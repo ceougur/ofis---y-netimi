@@ -1,0 +1,32 @@
+{
+  "ad": "d4c4-e2e-d5-v251-devir-252-UTC",
+  "komut": "node test/e2e/senaryo-d5-v251-devir-252.mjs",
+  "commit": "770e73422f4afa25167bdb4860c62ca3b64223ac",
+  "dal": "worktree-agent-a71ee77d96b35c092",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T16:56:19.913Z",
+  "sure_sn": 10.6,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 17,
+    "gecen": 17,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/s/464153500745/scratchpad/d4c4/kanit/2026-12-05/d4c4-e2e-d5-v251-devir-252-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a71ee77d96b35c092",
+  "ham_cikti_sha256": "d2ffd00e431ac7fde81b0128f128e9dd212da4e3c54b4ce7d1b38e48232a858e",
+  "ham_cikti_bayt": 2182
+}

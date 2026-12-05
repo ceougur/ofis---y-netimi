@@ -1,0 +1,28 @@
+TAP version 13
+# (node:8118) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:8118) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# SONDA {"devirsiz":{"adayFatura":[["FIS2026000000001",1200]],"adaySatir":[],"mahsup":[200,""],"bakiye":600,"h120":600,"h320":null,"h120ham":{"debit":0,"credit":600,"balance":600,"opening":1200},"h320ham":null,"acik":0,"sonra":{"open":0,"paid":600,"offsets":0},"iz":{"closers":[["offset:offset-e8ce6270-e571-499f-accc-2798a7f039ae","offset",600]],"entries":[{"id":"aentry-3032f672-d301-4740-a26c-89fb85845705","kind":"debt","amount":1200,"date":"2026-12-10","rol":""},{"id":"aentry-ae18f9ee-ba1f-4af2-87b4-cfda12324ceb","kind":"credit","amount":600,"date":"2027-01-05","rol":""}],"offs":[{"invoice_id":"invoice-b8a1830d-9905-487c-a7d6-7c7518dd2413","counter_type":"invoice","counter_id":"invoice-37694ac6-9002-4307-8c39-752101b49ce6","amount":600,"date":"2027-01-05"}]},"kalemSonra":[]},"devirli":{"adayFatura":[],"adaySatir":[["Borç Yaz",1200,"Devir: FIS2026000000001 (10.12.2026)"]],"mahsup":[200,""],"bakiye":600,"h120":600,"h320":null,"h120ham":{"debit":1200,"credit":600,"balance":600,"opening":0},"h320ham":null,"acik":600,"sonra":{"open":600,"paid":0,"offsets":0},"iz":{"closers":[],"entries":[{"id":"devir-2026-kalem-inv:invoice-37694ac6-9002-4307-8c39-752101b49ce6","kind":"debt","amount":1200,"date":"2027-01-01","rol":""},{"id":"aentry-e1c4e667-f5c5-4b04-83f7-d1576f53a574","kind":"credit","amount":600,"date":"2027-01-05","rol":""}],"offs":[{"invoice_id":"invoice-daa13aec-b89e-4cb7-b283-c4bee197b97e","counter_type":"entry","counter_id":"devir-2026-kalem-inv:invoice-37694ac6-9002-4307-8c39-752101b49ce6","amount":600,"date":"2027-01-05"}]},"kalemSonra":[600]}}
+# Subtest: sonda
+    # Subtest: mahsup
+    ok 1 - mahsup
+      ---
+      duration_ms: 2255.259206
+      type: 'test'
+      ...
+    1..1
+ok 1 - sonda
+  ---
+  duration_ms: 2256.061745
+  type: 'suite'
+  ...
+1..1
+# tests 1
+# suites 1
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2625.469988

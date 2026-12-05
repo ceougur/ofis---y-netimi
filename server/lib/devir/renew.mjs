@@ -161,7 +161,8 @@ export function renewConflicts({ bonds, oldItems, newItems }) {
 /** Planın açık kalemleri: Map(kalem → { cari, minor }). */
 export function planItemsOf(plan) {
   const out = new Map();
-  for (const account of plan?.newYear?.cariler || []) for (const line of account.satirlar || []) if (line.tur === "acik-kalem") out.set(line.kimlik, { cari: account.cari, minor: Math.abs(Number(line.tutarMinor) || 0) });
+  // 2.5.2 D4c TUR 4 — İş 7 (BM-D5T3-1 (4)): kalemin carisinin adı ve belgesinin numarası da (çakışma iletisi; aynı adlı iki cari belge no ile ayrışır). Karşılaştırma alanları AYNEN.
+  for (const account of plan?.newYear?.cariler || []) for (const line of account.satirlar || []) if (line.tur === "acik-kalem") out.set(line.kimlik, { cari: account.cari, minor: Math.abs(Number(line.tutarMinor) || 0), ad: account.ad || "", belgeNo: line.belge?.no || "" });
   return out;
 }
 
@@ -214,7 +215,14 @@ export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPla
   // 2. Çakışma (S-YEN-1 = A): kalem bağları.
   const bonds = bondsOfNewYear(store);
   const oldItems = new Map(store.all("SELECT id, account_id AS cari, amount FROM main.account_entries WHERE devir_run = ? AND id LIKE ?", oldRunId, KALEM).map(row => [row.id, { cari: row.cari, minor: Math.abs(minorOf(row.amount)) }]));
-  const conflicts = renewConflicts({ bonds, oldItems, newItems: planItemsOf(newPlan) });
+  const newPlanItems = planItemsOf(newPlan);
+  const oldPlanItems = planItemsOf(oldPlan);
+  // İş 7: çakışma satırına cari adı ve belge no (yeni planın kalemi; kalem kalmadıysa önceki planınki; ad yoksa yeni yıl dosyasındaki cari kartı).
+  const accountName = id => (id && has(store, "accounts") ? store.get("SELECT name FROM main.accounts WHERE id = ?", id)?.name || "" : "");
+  const conflicts = renewConflicts({ bonds, oldItems, newItems: newPlanItems }).map(row => {
+    const item = newPlanItems.get(row.kalem) || oldPlanItems.get(row.kalem) || {};
+    return { ...row, cariAd: item.ad || accountName(row.cari), belgeNo: item.belgeNo || "" };
+  });
   if (conflicts.length) throw stop("yenile-cakisma", { cakisma: conflicts });
   // Önceki devrin açılış fişi kullanıcı tarafından ters kaydedildiyse DURUR (fiş silinmeden önce sayılır).
   // 3. Sabit (D) ve hiç budanmayan (A: kart) kayıtların düzeltmesi: eklenen → yeni yıla eklenir; değişen → yeni yıldaki satır kaynaktaki (taban) gibiyse düzeltilir, değilse DURUR (iki yerde

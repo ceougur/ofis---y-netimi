@@ -1,0 +1,27 @@
+(node:31560) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ ana sayfa: DOM eskiyle aynı (3103 karakter)
+  ✓ ana sayfa: devir istekleri YENİ ["/api/admin/devir/archives"] ⊆ ESKİ ["/api/admin/devir/archives"]
+  ✓ Kasa: DOM eskiyle aynı (5166 karakter)
+  ✓ Kasa: devir istekleri YENİ [] ⊆ ESKİ []
+  ✓ Banka Hareketler: DOM eskiyle aynı (6372 karakter)
+  ✓ Banka Hareketler: devir istekleri YENİ [] ⊆ ESKİ []
+  ✓ KDV Özeti: DOM eskiyle aynı (14841 karakter)
+  ✓ KDV Özeti: devir istekleri YENİ [] ⊆ ESKİ []
+  ✓ Cari Tahsilat Seçici: DOM eskiyle aynı (267 karakter)
+  ✓ Cari Tahsilat Seçici: devir istekleri YENİ [] ⊆ ESKİ []
+  ✓ Çek Kartı: DOM eskiyle aynı (3914 karakter)
+  ✓ Çek Kartı: devir istekleri YENİ [] ⊆ ESKİ []
+  ✓ Yıl Sonu Devri: DOM eskiyle aynı (996 karakter)
+  ✓ Yıl Sonu Devri: devir istekleri YENİ ["/api/admin/devir/archives"] ⊆ ESKİ ["/api/admin/devir/archives"]
+  ✓ Verisini Sıfırla: DOM eskiyle aynı (2743 karakter)
+  ✓ Verisini Sıfırla: devir istekleri YENİ [] ⊆ ESKİ []
+  ✓ Devir Yedekleri: DOM eskiyle aynı (166 karakter)
+  ✓ Devir Yedekleri: devir istekleri YENİ ["/api/admin/devir/backups"] ⊆ ESKİ ["/api/admin/devir/backups"]
+  ✓ yetkisiz ana sayfa: DOM eskiyle aynı (786 karakter)
+  ✓ yetkisiz ana sayfa: devir istekleri YENİ ["/api/admin/devir/arsiv-bilgi"] ⊆ ESKİ ["/api/admin/devir/arsiv-bilgi"] + arsiv-bilgi
+  ✓ denetim dişli: devirsizde '+ Sayfa' var, arşiv şeridi yok
+  ✓ denetim dişli: her ekran okundu (boş karşılaştırma yok)
+  ✓ sayfa hatası yok ()
+
+senaryo-d5t2-devirsiz: 23 denetim geçti, 0 başarısız
