@@ -249,6 +249,50 @@ try {
   const kasaBugun = value => (value.match(/Bugün[^\n]*/g) || []).join(" / ");
   ok(kasaBugun(pulseSonra) === kasaBugun(pulseOnce) && /\+\s?₺?250|\+250/.test(kasaBugun(pulseSonra)) && !/50\.2|50\.250/.test(kasaBugun(pulseSonra)), `K1: 'Bugün' önce = sonra, +250 (önce ${kasaBugun(pulseOnce)} · sonra ${kasaBugun(pulseSonra)})`);
   ok(K.errors.length === 0, `K1 sayfa hatası yok (${K.errors.join(" | ").slice(0, 300)})`);
+
+  // ---------- (C) bugün 05.01.2027, AYRI dosya: PEŞİN ödenmiş alışın açık İADESİ (tedarikçiden iade alacağı) — D4c TUR 3 BİLİNEN SINIRI 2'nin ekrandaki hâli ----------
+  // Alış 2 × 100 + KDV = 240 peşin (06.12.2026), iadesi 1 × 100 + KDV = 120 açık (16.12.2026) → devirsiz Açık Faturalar'da 'Alacak (Alıştan İade)' Kalan 120.
+  // YALNIZ GÖZLEM: devirli hâli GOZLEM / BULGU satırına yazılır (sunucu işi — rapor 'D4a TUR 14'E'); denetlenen: devirsiz satır ve carinin bakiyesi (devirli = devirsiz).
+  const C = await kur("2027-01-05T10:00:00+03:00", "c");
+  const c = await girisVeSirket(C, "İade Şirketi");
+  const postC = (label, url, body) => must(label, c.api.post(at(url, c.co), body));
+  await postC("kasa açılışı", "/api/workspace/cash/opening", { amount: "5000", date: "2026-01-01" });
+  const ted = (await postC("peşin iade tedarikçisi", "/api/workspace/accounts", { name: "Peşin İade Tedarikçisi", type: "supplier" })).id;
+  const pesin = await postC("peşin alış", "/api/workspace/invoices", { kind: "purchase", number: "IAD2026000000008", accountId: ted, issueDate: "2026-12-06", lines: [{ name: "Parça", qty: 2, unitPrice: 100, discountRate: 0, vatRate: 20 }], payment: { cash: [{ amount: 240, method: "cash" }], cheques: [], endorse: [], rest: "none" }, force: true });
+  const pesinId = pesin.invoice?.id || pesin.id;
+  const pesinDetay = await must("peşin alış ayrıntısı", c.api.get(at(`/api/workspace/invoices/${pesinId}`, c.co)));
+  await postC("peşin alıştan iade", "/api/workspace/invoices", { kind: "purchase_return", originalId: pesinId, issueDate: "2026-12-16", lines: [{ originLineId: (pesinDetay.invoice || pesinDetay).lines?.[0]?.id, qty: 1 }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true });
+  await postC("Aralık mahsubu", "/api/workspace/tax/vat-offset", { month: "2026-12" });
+  // Carinin bakiyesi Açık Faturalar'ın Cari Bakiyesi sütunu değil — cari kartının yanıtından (sunucunun hesapladığı).
+  const bakiye = async () => {
+    const card = await must("cari kartı", c.api.get(at(`/api/workspace/accounts/${ted}`, c.co)));
+    const totals = (card.account || card).totals || {};
+    return JSON.stringify({ bakiye: totals.balance ?? null, borc: totals.debit ?? null, alacak: totals.credit ?? null });
+  };
+  await fresh(C.page, `${C.BASE}/`);
+  await C.page.waitForFunction(() => Boolean(window.HOF?.reportCenter?.open), null, { timeout: 60000 });
+  const cOnce = await rapor(C.page, "acik-faturalar");
+  await C.page.screenshot({ path: path.join(OUT, "c1-devirsiz-iade-alacagi.png") });
+  const cYasOnce = await rapor(C.page, "alacak-yaslandirma");
+  const bakiyeOnce = await bakiye();
+  const doneC = await takas(c.api, { company: c.co });
+  ok(doneC.job.state === "done", `C devri tamam (${doneC.job.state} ${JSON.stringify(doneC.job.nedenler || []).slice(0, 300)})`);
+  await fresh(C.page, `${C.BASE}/`);
+  await C.page.waitForFunction(() => Boolean(window.HOF?.reportCenter?.open), null, { timeout: 60000 });
+  const cSonra = await rapor(C.page, "acik-faturalar");
+  await C.page.screenshot({ path: path.join(OUT, "c2-devirli-iade-alacagi.png") });
+  const cYasSonra = await rapor(C.page, "alacak-yaslandirma");
+  await C.page.screenshot({ path: path.join(OUT, "c3-devirli-iade-yaslandirma.png") });
+  const bakiyeSonra = await bakiye();
+  const iadeC1 = satirIcerir(cOnce.satirlar, "Peşin İade Tedarikçisi");
+  const iadeC2 = satirIcerir(cSonra.satirlar, "Peşin İade Tedarikçisi");
+  gozlem("iade-alacagi-acik-faturalar", { once: { satirlar: cOnce.satirlar, toplam: cOnce.toplam, ozet: cOnce.ozet }, sonra: { satirlar: cSonra.satirlar, toplam: cSonra.toplam, ozet: cSonra.ozet } });
+  gozlem("iade-alacagi-yaslandirma", { basliklar: cYasOnce.basliklar, once: { satirlar: cYasOnce.satirlar, ozet: cYasOnce.ozet }, sonra: { satirlar: cYasSonra.satirlar, ozet: cYasSonra.ozet } });
+  gozlem("iade-alacagi-cari-bakiye", { once: bakiyeOnce, sonra: bakiyeSonra });
+  ok(Boolean(iadeC1) && sutun(cOnce, "Kalan", iadeC1) === "₺120,00" && iadeC1.join(" | ").includes("Alıştan İade"), `devirsiz: açık iade alacağı 'Alacak (Alıştan İade)' Kalan 120 (${JSON.stringify(iadeC1)})`);
+  ok(!bakiyeOnce.includes("null") && bakiyeOnce === bakiyeSonra, `C: carinin bakiyesi devirli = devirsiz (${bakiyeOnce} · ${bakiyeSonra})`);
+  if (!iadeC2 || sutun(cSonra, "Kalan", iadeC2) !== "₺120,00") console.log(`BULGU ${JSON.stringify({ tz: TZ, yer: "iade-alacagi", devirsiz: iadeC1, devirli: iadeC2, ozetOnce: cOnce.ozet, ozetSonra: cSonra.ozet })}`);
+  ok(C.errors.length === 0, `C sayfa hatası yok (${C.errors.join(" | ").slice(0, 300)})`);
 } catch (error) {
   failed += 1;
   console.log(`  ✗ beklenmeyen: ${error.stack || error.message}`);
