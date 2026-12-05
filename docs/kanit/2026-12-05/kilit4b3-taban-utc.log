@@ -1,0 +1,1332 @@
+TAP version 13
+# (node:21609) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21609) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D3 tur 2 — K sonrası bağlar (bağ yönlendirmesi) ve K / K+1 aynı tutarlı kayıtlar
+    # Subtest: bağ listesi (elle): K sonrası satırın ≤K belgeye HER bağı — Kapatılacak Fatura, çek olayı, banka havalesi, Mahsup Et'in iki tarafı, iade → asıl fatura; iki tarafı ≤K ya da >K olan bağ YOK
+    not ok 1 - bağ listesi (elle): K sonrası satırın ≤K belgeye HER bağı — Kapatılacak Fatura, çek olayı, banka havalesi, Mahsup Et'in iki tarafı, iade → asıl fatura; iki tarafı ≤K ya da >K olan bağ YOK
+      ---
+      duration_ms: 6.823228
+      type: 'test'
+      location: '/dev/shm/kilit4b3-eski/test/devir-d3-bag.test.mjs:110:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        ... Skipped lines
+        
+          [
+            [
+              'account_entries',
+              'invoice_id',
+              '2027-01-07',
+        ...
+              'fb4',
+        +     'acik-kalem',
+        +     'fb4',
+        -     'arsiv-basvurusu',
+              '',
+        -     '2026|2026-12-03'
+            ],
+            [
+              'invoice_offsets',
+              'invoice_id',
+              '2027-01-15',
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'account_entries'
+          1: 'invoice_id'
+          2: '2027-01-07'
+          3: 'f7'
+          4: 'acik-kalem'
+          5: 'f7'
+          6: ''
+        1:
+          0: 'account_entries'
+          1: 'invoice_id'
+          2: '2027-01-08'
+          3: 'f3'
+          4: 'acik-kalem'
+          5: 'f3'
+          6: ''
+        2:
+          0: 'account_entries'
+          1: 'invoice_id'
+          2: '2027-01-10'
+          3: 'f1'
+          4: 'acik-kalem'
+          5: 'f1'
+          6: ''
+        3:
+          0: 'account_entries'
+          1: 'invoice_id'
+          2: '2027-01-10'
+          3: 'f9'
+          4: 'acik-kalem'
+          5: 'f9'
+          6: ''
+        4:
+          0: 'account_entries'
+          1: 'invoice_id'
+          2: '2027-01-12'
+          3: 'f2'
+          4: 'arsiv-basvurusu'
+          5: ''
+          6: '2026|2026-11-05'
+        5:
+          0: 'cheque_events'
+          1: 'invoice_id'
+          2: '2027-01-05'
+          3: 'f6'
+          4: 'acik-kalem'
+          5: 'f6'
+          6: ''
+        6:
+          0: 'invoice_offsets'
+          1: 'counter_id'
+          2: '2027-01-15'
+          3: 'fb2'
+          4: 'arsiv-basvurusu'
+          5: ''
+          6: '2026|2026-12-02'
+        7:
+          0: 'invoice_offsets'
+          1: 'counter_id'
+          2: '2027-01-17'
+          3: 'fb4'
+          4: 'arsiv-basvurusu'
+          5: ''
+          6: '2026|2026-12-03'
+        8:
+          0: 'invoice_offsets'
+          1: 'invoice_id'
+          2: '2027-01-15'
+          3: 'fb1'
+          4: 'acik-kalem'
+          5: 'fb1'
+          6: ''
+        9:
+          0: 'invoices'
+          1: 'original_id'
+          2: '2027-01-18'
+          3: 'f5'
+          4: 'acik-kalem'
+          5: 'f5'
+          6: ''
+      actual:
+        0:
+          0: 'account_entries'
+          1: 'invoice_id'
+          2: '2027-01-07'
+          3: 'f7'
+          4: 'acik-kalem'
+          5: 'f7'
+          6: ''
+        1:
+          0: 'account_entries'
+          1: 'invoice_id'
+          2: '2027-01-08'
+          3: 'f3'
+          4: 'acik-kalem'
+          5: 'f3'
+          6: ''
+        2:
+          0: 'account_entries'
+          1: 'invoice_id'
+          2: '2027-01-10'
+          3: 'f1'
+          4: 'acik-kalem'
+          5: 'f1'
+          6: ''
+        3:
+          0: 'account_entries'
+          1: 'invoice_id'
+          2: '2027-01-10'
+          3: 'f9'
+          4: 'acik-kalem'
+          5: 'f9'
+          6: ''
+        4:
+          0: 'account_entries'
+          1: 'invoice_id'
+          2: '2027-01-12'
+          3: 'f2'
+          4: 'arsiv-basvurusu'
+          5: ''
+          6: '2026|2026-11-05'
+        5:
+          0: 'cheque_events'
+          1: 'invoice_id'
+          2: '2027-01-05'
+          3: 'f6'
+          4: 'acik-kalem'
+          5: 'f6'
+          6: ''
+        6:
+          0: 'invoice_offsets'
+          1: 'counter_id'
+          2: '2027-01-15'
+          3: 'fb2'
+          4: 'arsiv-basvurusu'
+          5: ''
+          6: '2026|2026-12-02'
+        7:
+          0: 'invoice_offsets'
+          1: 'counter_id'
+          2: '2027-01-17'
+          3: 'fb4'
+          4: 'acik-kalem'
+          5: 'fb4'
+          6: ''
+        8:
+          0: 'invoice_offsets'
+          1: 'invoice_id'
+          2: '2027-01-15'
+          3: 'fb1'
+          4: 'acik-kalem'
+          5: 'fb1'
+          6: ''
+        9:
+          0: 'invoices'
+          1: 'original_id'
+          2: '2027-01-18'
+          3: 'f5'
+          4: 'acik-kalem'
+          5: 'f5'
+          6: ''
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit4b3-eski/test/devir-d3-bag.test.mjs:126:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: açık kalemler (elle): K sonrası bağlı tahsilat K'deki kalanı DÜŞÜRMEZ; ≤K bağlı kısım düşer; kapanmış fatura açık kalem değil; iki tarafı >K olan cariye satır YOK
+    not ok 2 - açık kalemler (elle): K sonrası bağlı tahsilat K'deki kalanı DÜŞÜRMEZ; ≤K bağlı kısım düşer; kapanmış fatura açık kalem değil; iki tarafı >K olan cariye satır YOK
+      ---
+      duration_ms: 0.614546
+      type: 'test'
+      location: '/dev/shm/kilit4b3-eski/test/devir-d3-bag.test.mjs:131:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            [
+        +     'fb4',
+        +     'credit',
+        +     15000,
+        +     '2026-12-03'
+        +   ],
+        +   [
+              'fb5',
+              'debt',
+        +     40000,
+        -     25000,
+              '2026-12-20'
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'fb5'
+          1: 'debt'
+          2: 25000
+          3: '2026-12-20'
+      actual:
+        0:
+          0: 'fb4'
+          1: 'credit'
+          2: 15000
+          3: '2026-12-03'
+        1:
+          0: 'fb5'
+          1: 'debt'
+          2: 40000
+          3: '2026-12-20'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit4b3-eski/test/devir-d3-bag.test.mjs:141:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: DEVİRSİZ EŞDEĞER (aynı kilitle — S24 = A): bağı açık kaleme YÖNLENDİRİLMİŞ devirli kuyruk = devirsiz (gecikmiş, açık kalemler, en eski vade); elle: A1 02.01 = 600, A2 02.01 = 0, A8 11.01 = 900
+    not ok 3 - DEVİRSİZ EŞDEĞER (aynı kilitle — S24 = A): bağı açık kaleme YÖNLENDİRİLMİŞ devirli kuyruk = devirsiz (gecikmiş, açık kalemler, en eski vade); elle: A1 02.01 = 600, A2 02.01 = 0, A8 11.01 = 900
+      ---
+      duration_ms: 72.200034
+      type: 'test'
+      location: '/dev/shm/kilit4b3-eski/test/devir-d3-bag.test.mjs:147:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        b2 2027-01-01 gecikmiş
+        
+        40000 !== 25000
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 25000
+      actual: 40000
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit4b3-eski/test/devir-d3-bag.test.mjs:153:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: S-T2-1 = B + BM-SORU-15 (4) (KULLANICI 05.12.2026 — S-K4B2-4 = A; önce 400,00): K sonrası Mahsup Et'in KARŞI belgesi ≤K (B2) — gecikmiş 01.01 devirsiz 250,00 = devirli 250,00, 01.02 = 550,00
+    not ok 4 - S-T2-1 = B + BM-SORU-15 (4) (KULLANICI 05.12.2026 — S-K4B2-4 = A; önce 400,00): K sonrası Mahsup Et'in KARŞI belgesi ≤K (B2) — gecikmiş 01.01 devirsiz 250,00 = devirli 250,00, 01.02 = 550,00
+      ---
+      duration_ms: 10.009748
+      type: 'test'
+      location: '/dev/shm/kilit4b3-eski/test/devir-d3-bag.test.mjs:163:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+            '2027-01-01': [
+              25000,
+        +     40000
+        -     25000
+            ],
+            '2027-02-01': [
+              55000,
+              55000
+            ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        2027-01-01:
+          0: 25000
+          1: 25000
+        2027-02-01:
+          0: 55000
+          1: 55000
+      actual:
+        2027-01-01:
+          0: 25000
+          1: 40000
+        2027-02-01:
+          0: 55000
+          1: 55000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit4b3-eski/test/devir-d3-bag.test.mjs:167:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: DİŞ (D4a şartı): K sonrası bağ açık kaleme yönlendirilmezse (bağsız gibi dağılırsa) A8'de devirli ≠ devirsiz — planın `baglar` listesi gerekli
+    ok 5 - DİŞ (D4a şartı): K sonrası bağ açık kaleme yönlendirilmezse (bağsız gibi dağılırsa) A8'de devirli ≠ devirsiz — planın `baglar` listesi gerekli
+      ---
+      duration_ms: 1.560598
+      type: 'test'
+      ...
+    # Subtest: K günü / K+1 günü aynı tutarlı iki kayıt (h1): 31.12'ler K bakiyesinde (150,00), 01.01'ler yeni yılda; tablo sayımı ≤K 17 / >K 12 (elle: 13 fatura + 4 elle / 3 fatura + 8 elle + 1 çek)
+    ok 6 - K günü / K+1 günü aynı tutarlı iki kayıt (h1): 31.12'ler K bakiyesinde (150,00), 01.01'ler yeni yılda; tablo sayımı ≤K 17 / >K 12 (elle: 13 fatura + 4 elle / 3 fatura + 8 elle + 1 çek)
+      ---
+      duration_ms: 0.316491
+      type: 'test'
+      ...
+    1..6
+not ok 1 - D3 tur 2 — K sonrası bağlar (bağ yönlendirmesi) ve K / K+1 aynı tutarlı kayıtlar
+  ---
+  duration_ms: 2336.986999
+  type: 'suite'
+  location: '/dev/shm/kilit4b3-eski/test/devir-d3-bag.test.mjs:48:1'
+  failureType: 'subtestsFailed'
+  error: '4 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:21611) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21611) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21611) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D3 tur 4 — S-T2-1 = B: K sonrası Mahsup Et'in ≤K belgesi K kuyruğunda o mahsuba ayrılır (devirli = devirsiz)
+    # Subtest: veri tabanı (ders 3): mahsuplar — M4'ün mahsubu silindi, öbürleri yerinde; 002'nin mahsubu 002'nin dosyasında
+    ok 1 - veri tabanı (ders 3): mahsuplar — M4'ün mahsubu silindi, öbürleri yerinde; 002'nin mahsubu 002'nin dosyasında
+      ---
+      duration_ms: 1.75827
+      type: 'test'
+      ...
+    # Subtest: açık kalemler (elle): ayrılan pay ≤K belgenin açık kaleminde; K bakiyesi değişmez
+    not ok 2 - açık kalemler (elle): ayrılan pay ≤K belgenin açık kaleminde; K bakiyesi değişmez
+      ---
+      duration_ms: 1.275324
+      type: 'test'
+      location: '/dev/shm/kilit4b3-eski/test/devir-d3-mahsup.test.mjs:127:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            [
+        +     'm1a',
+        +     'credit',
+        +     15000,
+        +     '2026-12-03'
+        +   ],
+        +   [
+              'm1s',
+              'debt',
+        +     40000,
+        -     25000,
+              '2026-12-20'
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'm1s'
+          1: 'debt'
+          2: 25000
+          3: '2026-12-20'
+      actual:
+        0:
+          0: 'm1a'
+          1: 'credit'
+          2: 15000
+          3: '2026-12-03'
+        1:
+          0: 'm1s'
+          1: 'debt'
+          2: 40000
+          3: '2026-12-20'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit4b3-eski/test/devir-d3-mahsup.test.mjs:131:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: ayırım listesi (elle): yeni yıla ayrılan / K'de kapanan; tutar = devirsiz kuyruğun mahsuba verdiği pay; silinmiş mahsup ve ≤K mahsup YOK
+    not ok 3 - ayırım listesi (elle): yeni yıla ayrılan / K'de kapanan; tutar = devirsiz kuyruğun mahsuba verdiği pay; silinmiş mahsup ve ≤K mahsup YOK
+      ---
+      duration_ms: 4.987685
+      type: 'test'
+      location: '/dev/shm/kilit4b3-eski/test/devir-d3-mahsup.test.mjs:145:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        ... Skipped lines
+        
+          [
+            [
+        +     'm1',
+        +     'yeni-yila-ayrildi',
+        +     15000,
+        +     'm1a'
+        +   ],
+        +   [
+              'm10',
+              'yeni-yila-ayrildi',
+              10000,
+              'm10a'
+            ],
+        ...
+            [
+        +     'm3',
+        +     'yeni-yila-ayrildi',
+        +     15000,
+        +     'm3a'
+        +   ],
+        +   [
+        +     'm5',
+        +     'yeni-yila-ayrildi',
+        +     10000,
+        +     'm5a'
+        +   ],
+        +   [
+        +     'm5',
+        +     'yeni-yila-ayrildi',
+        +     5000,
+        +     'm5a'
+        +   ],
+        +   [
+              'm6',
+              'k-de-kapandi',
+              20000,
+              'm6a+m6s2'
+            ],
+        +   [
+        +     'm7',
+        +     'yeni-yila-ayrildi',
+        +     15000,
+        +     'm7e'
+        +   ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'm10'
+          1: 'yeni-yila-ayrildi'
+          2: 10000
+          3: 'm10a'
+        1:
+          0: 'm2'
+          1: 'yeni-yila-ayrildi'
+          2: 20000
+          3: 'm2s'
+        2:
+          0: 'm6'
+          1: 'k-de-kapandi'
+          2: 20000
+          3: 'm6a+m6s2'
+      actual:
+        0:
+          0: 'm1'
+          1: 'yeni-yila-ayrildi'
+          2: 15000
+          3: 'm1a'
+        1:
+          0: 'm10'
+          1: 'yeni-yila-ayrildi'
+          2: 10000
+          3: 'm10a'
+        2:
+          0: 'm2'
+          1: 'yeni-yila-ayrildi'
+          2: 20000
+          3: 'm2s'
+        3:
+          0: 'm3'
+          1: 'yeni-yila-ayrildi'
+          2: 15000
+          3: 'm3a'
+        4:
+          0: 'm5'
+          1: 'yeni-yila-ayrildi'
+          2: 10000
+          3: 'm5a'
+        5:
+          0: 'm5'
+          1: 'yeni-yila-ayrildi'
+          2: 5000
+          3: 'm5a'
+        6:
+          0: 'm6'
+          1: 'k-de-kapandi'
+          2: 20000
+          3: 'm6a+m6s2'
+        7:
+          0: 'm7'
+          1: 'yeni-yila-ayrildi'
+          2: 15000
+          3: 'm7e'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit4b3-eski/test/devir-d3-mahsup.test.mjs:150:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: bağ listesi (elle): ayrılan belgeye K sonrası mahsup → DEVİR KALEMİNE (Alacak Yaz satırı dahil); iki belgesi ≤K mahsup 'k-de-kapandi' işaretli
+    not ok 4 - bağ listesi (elle): ayrılan belgeye K sonrası mahsup → DEVİR KALEMİNE (Alacak Yaz satırı dahil); iki belgesi ≤K mahsup 'k-de-kapandi' işaretli
+      ---
+      duration_ms: 0.864833
+      type: 'test'
+      location: '/dev/shm/kilit4b3-eski/test/devir-d3-mahsup.test.mjs:157:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        ... Skipped lines
+        
+          [
+            [
+              'counter_id',
+              'm10a',
+              'acik-kalem',
+        ...
+              'm1a',
+        +     'acik-kalem',
+        +     'm1a',
+        +     'yeni-yila-ayrildi'
+        -     'arsiv-basvurusu',
+        -     '',
+        -     ''
+            ],
+            [
+              'counter_id',
+              'm3a',
+        +     'acik-kalem',
+        +     'm3a',
+        +     'yeni-yila-ayrildi'
+        -     'arsiv-basvurusu',
+        -     '',
+        -     ''
+            ],
+            [
+              'counter_id',
+              'm5a',
+        +     'acik-kalem',
+        +     'm5a',
+        +     'yeni-yila-ayrildi'
+        -     'arsiv-basvurusu',
+        -     '',
+        -     ''
+            ],
+            [
+              'counter_id',
+              'm5a',
+        +     'acik-kalem',
+        +     'm5a',
+        +     'yeni-yila-ayrildi'
+        -     'arsiv-basvurusu',
+        -     '',
+        -     ''
+            ],
+            [
+              'counter_id',
+              'm6a',
+              'arsiv-basvurusu',
+        ...
+              'm7e',
+        +     'acik-kalem',
+        +     'm7e',
+        +     'yeni-yila-ayrildi'
+        -     'arsiv-basvurusu',
+        -     '',
+        -     ''
+            ],
+            [
+              'invoice_id',
+              'm2s',
+              'acik-kalem',
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'counter_id'
+          1: 'm10a'
+          2: 'acik-kalem'
+          3: 'm10a'
+          4: 'yeni-yila-ayrildi'
+        1:
+          0: 'counter_id'
+          1: 'm1a'
+          2: 'arsiv-basvurusu'
+          3: ''
+          4: ''
+        2:
+          0: 'counter_id'
+          1: 'm3a'
+          2: 'arsiv-basvurusu'
+          3: ''
+          4: ''
+        3:
+          0: 'counter_id'
+          1: 'm5a'
+          2: 'arsiv-basvurusu'
+          3: ''
+          4: ''
+        4:
+          0: 'counter_id'
+          1: 'm5a'
+          2: 'arsiv-basvurusu'
+          3: ''
+          4: ''
+        5:
+          0: 'counter_id'
+          1: 'm6a'
+          2: 'arsiv-basvurusu'
+          3: ''
+          4: 'k-de-kapandi'
+        6:
+          0: 'counter_id'
+          1: 'm7e'
+          2: 'arsiv-basvurusu'
+          3: ''
+          4: ''
+        7:
+          0: 'invoice_id'
+          1: 'm2s'
+          2: 'acik-kalem'
+          3: 'm2s'
+          4: 'yeni-yila-ayrildi'
+        8:
+          0: 'invoice_id'
+          1: 'm6s2'
+          2: 'acik-kalem'
+          3: 'm6s2'
+          4: 'k-de-kapandi'
+      actual:
+        0:
+          0: 'counter_id'
+          1: 'm10a'
+          2: 'acik-kalem'
+          3: 'm10a'
+          4: 'yeni-yila-ayrildi'
+        1:
+          0: 'counter_id'
+          1: 'm1a'
+          2: 'acik-kalem'
+          3: 'm1a'
+          4: 'yeni-yila-ayrildi'
+        2:
+          0: 'counter_id'
+          1: 'm3a'
+          2: 'acik-kalem'
+          3: 'm3a'
+          4: 'yeni-yila-ayrildi'
+        3:
+          0: 'counter_id'
+          1: 'm5a'
+          2: 'acik-kalem'
+          3: 'm5a'
+          4: 'yeni-yila-ayrildi'
+        4:
+          0: 'counter_id'
+          1: 'm5a'
+          2: 'acik-kalem'
+          3: 'm5a'
+          4: 'yeni-yila-ayrildi'
+        5:
+          0: 'counter_id'
+          1: 'm6a'
+          2: 'arsiv-basvurusu'
+          3: ''
+          4: 'k-de-kapandi'
+        6:
+          0: 'counter_id'
+          1: 'm7e'
+          2: 'acik-kalem'
+          3: 'm7e'
+          4: 'yeni-yila-ayrildi'
+        7:
+          0: 'invoice_id'
+          1: 'm2s'
+          2: 'acik-kalem'
+          3: 'm2s'
+          4: 'yeni-yila-ayrildi'
+        8:
+          0: 'invoice_id'
+          1: 'm6s2'
+          2: 'acik-kalem'
+          3: 'm6s2'
+          4: 'k-de-kapandi'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit4b3-eski/test/devir-d3-mahsup.test.mjs:161:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: DEVİRSİZ EŞDEĞER (aynı kilitle): gecikmiş, açık kalemler, en eski vade — her senaryo, her gün; örnek (BM-SORU-15 (4) ile): M1 01.01 = 250, 29.01 = 400, 01.02 = 550
+    not ok 5 - DEVİRSİZ EŞDEĞER (aynı kilitle): gecikmiş, açık kalemler, en eski vade — her senaryo, her gün; örnek (BM-SORU-15 (4) ile): M1 01.01 = 250, 29.01 = 400, 01.02 = 550
+      ---
+      duration_ms: 18.597965
+      type: 'test'
+      location: '/dev/shm/kilit4b3-eski/test/devir-d3-mahsup.test.mjs:174:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        m1 2027-01-01 gecikmiş
+        
+        40000 !== 25000
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 25000
+      actual: 40000
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit4b3-eski/test/devir-d3-mahsup.test.mjs:180:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 002: kendi mahsubu kendi planında ayrılır; 001'in planı 002'nin carisini içermez
+    ok 6 - 002: kendi mahsubu kendi planında ayrılır; 001'in planı 002'nin carisini içermez
+      ---
+      duration_ms: 0.369296
+      type: 'test'
+      ...
+    # Subtest: iki seçenek eşdeğer (Sadece Bakiyeyi Aktar): açık kalemler ve ayırım AYNI
+    ok 7 - iki seçenek eşdeğer (Sadece Bakiyeyi Aktar): açık kalemler ve ayırım AYNI
+      ---
+      duration_ms: 329.172298
+      type: 'test'
+      ...
+    1..7
+not ok 2 - D3 tur 4 — S-T2-1 = B: K sonrası Mahsup Et'in ≤K belgesi K kuyruğunda o mahsuba ayrılır (devirli = devirsiz)
+  ---
+  duration_ms: 3566.78845
+  type: 'suite'
+  location: '/dev/shm/kilit4b3-eski/test/devir-d3-mahsup.test.mjs:47:1'
+  failureType: 'subtestsFailed'
+  error: '4 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:21616) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21616) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D3 tur 5 — kâhin okuması (a): K sonrası mahsup kendi gününden itibaren — tarih tarih devirli = devirsiz
+    # Subtest: devirsiz PROGRAM (cari kartının Gecikmiş Borç'u, o günün verisiyle) — elle (S-KS35-6 = A, BM-SORU-15 (1)): 250 · 250 · 250 · 400 · 550
+    ok 1 - devirsiz PROGRAM (cari kartının Gecikmiş Borç'u, o günün verisiyle) — elle (S-KS35-6 = A, BM-SORU-15 (1)): 250 · 250 · 250 · 400 · 550
+      ---
+      duration_ms: 1.636528
+      type: 'test'
+      ...
+    # Subtest: o gün hazırlanan ön izlemenin DEVİRLİ eşdeğeri = devirsiz program, TARİH TARİH; alış K'de satışı netler, mahsuptan sonra da AYRILMAZ (BM-SORU-15 (4))
+    not ok 2 - o gün hazırlanan ön izlemenin DEVİRLİ eşdeğeri = devirsiz program, TARİH TARİH; alış K'de satışı netler, mahsuptan sonra da AYRILMAZ (BM-SORU-15 (4))
+      ---
+      duration_ms: 0.738023
+      type: 'test'
+      location: '/dev/shm/kilit4b3-eski/test/devir-d3-tarih.test.mjs:76:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        2027-01-17 devirli = devirsiz program
+        
+        40000 !== 25000
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 25000
+      actual: 40000
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit4b3-eski/test/devir-d3-tarih.test.mjs:79:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: GERİYE DÖNÜK görünüm (bütün veriyle, geçmiş günün gecikmişi): devirsiz = devirli = 250 · 250 · 250 · 400 · 550 (kesilen 150'nin vadesi 17.01 — BM-SORU-15); programda ileri tarihli Mahsup Et girilemez
+    not ok 3 - GERİYE DÖNÜK görünüm (bütün veriyle, geçmiş günün gecikmişi): devirsiz = devirli = 250 · 250 · 250 · 400 · 550 (kesilen 150'nin vadesi 17.01 — BM-SORU-15); programda ileri tarihli Mahsup Et girilemez
+      ---
+      duration_ms: 3.281198
+      type: 'test'
+      location: '/dev/shm/kilit4b3-eski/test/devir-d3-tarih.test.mjs:91:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            [
+              25000,
+        +     40000
+        -     25000
+            ],
+            [
+              25000,
+        +     40000
+        -     25000
+            ],
+            [
+              25000,
+        +     40000
+        -     25000
+            ],
+            [
+              40000,
+              40000
+            ],
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 25000
+          1: 25000
+        1:
+          0: 25000
+          1: 25000
+        2:
+          0: 25000
+          1: 25000
+        3:
+          0: 40000
+          1: 40000
+        4:
+          0: 55000
+          1: 55000
+      actual:
+        0:
+          0: 25000
+          1: 40000
+        1:
+          0: 25000
+          1: 40000
+        2:
+          0: 25000
+          1: 40000
+        3:
+          0: 40000
+          1: 40000
+        4:
+          0: 55000
+          1: 55000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit4b3-eski/test/devir-d3-tarih.test.mjs:95:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 3 - D3 tur 5 — kâhin okuması (a): K sonrası mahsup kendi gününden itibaren — tarih tarih devirli = devirsiz
+  ---
+  duration_ms: 3029.261869
+  type: 'suite'
+  location: '/dev/shm/kilit4b3-eski/test/devir-d3-tarih.test.mjs:43:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:21616) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D3 tur 5 — kâhin okuması (b): bakiyesi 0 caride S-T2-1 ayırmasıyla iki yönlü kalem
+    # Subtest: doğal sırada program Mahsup Et'i REDDEDER (409, satışın açık tutarı 0,00 TL) — örnek yalnız geriye tarihli girişle oluşur
+    ok 1 - doğal sırada program Mahsup Et'i REDDEDER (409, satışın açık tutarı 0,00 TL) — örnek yalnız geriye tarihli girişle oluşur
+      ---
+      duration_ms: 0.490445
+      type: 'test'
+      ...
+    # Subtest: plan (elle; S-K3-1 = A + BM-SORU-15 (4)): K bakiyesi 0; Kasım satışı K'de kapanmış → ayrılmaz; açık kalem yok → iki seçenekte satır yok (M12)
+    not ok 2 - plan (elle; S-K3-1 = A + BM-SORU-15 (4)): K bakiyesi 0; Kasım satışı K'de kapanmış → ayrılmaz; açık kalem yok → iki seçenekte satır yok (M12)
+      ---
+      duration_ms: 0.575721
+      type: 'test'
+      location: '/dev/shm/kilit4b3-eski/test/devir-d3-tarih.test.mjs:136:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + [
+        +   [
+        +     'borc-toplami',
+        +     'debt',
+        +     25000,
+        +     ''
+        +   ],
+        +   [
+        +     'alacak-toplami',
+        +     'credit',
+        +     40000,
+        +     ''
+        +   ],
+        +   [
+        +     'acik-kalem',
+        +     'debt',
+        +     15000,
+        +     '2026-11-30'
+        +   ]
+        + ]
+        - []
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+        0:
+          0: 'borc-toplami'
+          1: 'debt'
+          2: 25000
+          3: ''
+        1:
+          0: 'alacak-toplami'
+          1: 'credit'
+          2: 40000
+          3: ''
+        2:
+          0: 'acik-kalem'
+          1: 'debt'
+          2: 15000
+          3: '2026-11-30'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit4b3-eski/test/devir-d3-tarih.test.mjs:143:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: devirli = devirsiz (iki seçenek, her gün): gecikmiş 0, açık kalem yok; cari kartı bakiyesi −150 (avans)
+    ok 3 - devirli = devirsiz (iki seçenek, her gün): gecikmiş 0, açık kalem yok; cari kartı bakiyesi −150 (avans)
+      ---
+      duration_ms: 13.391191
+      type: 'test'
+      ...
+    1..3
+not ok 4 - D3 tur 5 — kâhin okuması (b): bakiyesi 0 caride S-T2-1 ayırmasıyla iki yönlü kalem
+  ---
+  duration_ms: 1283.015437
+  type: 'suite'
+  location: '/dev/shm/kilit4b3-eski/test/devir-d3-tarih.test.mjs:101:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:21664) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21664) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21664) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KİLİT TUR 4b-3 — BM-SORU-15: S-K4B2-1 (550), S-K4B2-2 (iki belge kilitli), S-K4B2-4 (devirli = devirsiz, iki yön)
+    # Subtest: S-K4B2-1 = A (devirsiz program, 01.02): ALIS ve ALIS2 Gecikmiş Borç 550, bakiye 550; açık kalemler S1 250 · kesilen 150 (17.01) · S2 150
+    ok 1 - S-K4B2-1 = A (devirsiz program, 01.02): ALIS ve ALIS2 Gecikmiş Borç 550, bakiye 550; açık kalemler S1 250 · kesilen 150 (17.01) · S2 150
+      ---
+      duration_ms: 6.221221
+      type: 'test'
+      ...
+    # Subtest: S-K4B2-4 = A (devirli = devirsiz, alış yönü, iki giriş sayfası): her gün aynı; 01.01 = 250 (S-T2-1 = B'nin eski örneği 400 değil), 01.02 = 550; ayırım yok
+    not ok 2 - S-K4B2-4 = A (devirli = devirsiz, alış yönü, iki giriş sayfası): her gün aynı; 01.01 = 250 (S-T2-1 = B'nin eski örneği 400 değil), 01.02 = 550; ayırım yok
+      ---
+      duration_ms: 13.607229
+      type: 'test'
+      location: '/dev/shm/kilit4b3-eski/test/kilit4b3-devir-mahsup-252.test.mjs:94:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        alis 2027-01-01 gecikmiş
+        
+        40000 !== 25000
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 25000
+      actual: 40000
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit4b3-eski/test/kilit4b3-devir-mahsup-252.test.mjs:99:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: KISMI (ikinci veri): devirsiz bakiye 250, 01.02 gecikmiş 250 (S2 150 + kesilen 100); devirli = devirsiz; A1'in K'deki 50'si ayrılır
+    not ok 3 - KISMI (ikinci veri): devirsiz bakiye 250, 01.02 gecikmiş 250 (S2 150 + kesilen 100); devirli = devirsiz; A1'in K'deki 50'si ayrılır
+      ---
+      duration_ms: 3.933824
+      type: 'test'
+      location: '/dev/shm/kilit4b3-eski/test/kilit4b3-devir-mahsup-252.test.mjs:109:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        kismi 2027-01-01 gecikmiş
+        
+        10000 !== 0
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 0
+      actual: 10000
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit4b3-eski/test/kilit4b3-devir-mahsup-252.test.mjs:114:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: S-K3-1 = A (satış yönü): MHA 0, MHF3 0, Borç Yaz 10.000 açık; bakiye 10.000, gecikmiş 0; devirli = devirsiz; MHF1 ayrılmaz
+    not ok 4 - S-K3-1 = A (satış yönü): MHA 0, MHF3 0, Borç Yaz 10.000 açık; bakiye 10.000, gecikmiş 0; devirli = devirsiz; MHF1 ayrılmaz
+      ---
+      duration_ms: 4.313394
+      type: 'test'
+      location: '/dev/shm/kilit4b3-eski/test/kilit4b3-devir-mahsup-252.test.mjs:121:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   1000000,
+        +   1000000
+        -   0,
+        -   0
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 0
+        1: 0
+      actual:
+        0: 1000000
+        1: 1000000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit4b3-eski/test/kilit4b3-devir-mahsup-252.test.mjs:133:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: S-K4B2-2 = A (iki belge kilitli, mahsup kilitten sonra): bugünkü davranış — tabandaki (4b-2) sayılar AYNEN; devirli = devirsiz
+    ok 5 - S-K4B2-2 = A (iki belge kilitli, mahsup kilitten sonra): bugünkü davranış — tabandaki (4b-2) sayılar AYNEN; devirli = devirsiz
+      ---
+      duration_ms: 1.804027
+      type: 'test'
+      ...
+    1..5
+not ok 5 - KİLİT TUR 4b-3 — BM-SORU-15: S-K4B2-1 (550), S-K4B2-2 (iki belge kilitli), S-K4B2-4 (devirli = devirsiz, iki yön)
+  ---
+  duration_ms: 1499.881308
+  type: 'suite'
+  location: '/dev/shm/kilit4b3-eski/test/kilit4b3-devir-mahsup-252.test.mjs:36:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:21691) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21691) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KİLİT TUR 4b-3 — BM 2 (S-KS35-2 = A): kilitten sonraki iade kilitli faturanın KENDİ kartını küçültmez
+    # Subtest: kilitli 31.12 → 10.01 iade: kart 900 (taksitler 300 · 300 · 300), bakiye 300; ekranda taksit 3 (01.04) 300 açık
+    not ok 1 - kilitli 31.12 → 10.01 iade: kart 900 (taksitler 300 · 300 · 300), bakiye 300; ekranda taksit 3 (01.04) 300 açık
+      ---
+      duration_ms: 636.52631
+      type: 'test'
+      location: '/dev/shm/kilit4b3-eski/test/kilit4b3-iade-kart-252.test.mjs:82:30'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"dbTotal":60000,"dbItems":[30000,30000],"total":60000,"paid":30000,"remaining":30000,"items":[["2027-02-01",30000,30000],["2027-04-01",30000,0]],"fOpen":30000,"overdue":0,"balance":30000}
+        + actual - expected
+        
+          [
+        +   60000,
+        -   90000,
+            [
+              30000,
+              30000,
+        -     30000
+            ],
+            30000
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 90000
+        1:
+          0: 30000
+          1: 30000
+          2: 30000
+        2: 30000
+      actual:
+        0: 60000
+        1:
+          0: 30000
+          1: 30000
+        2: 30000
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///dev/shm/kilit4b3-eski/test/kilit4b3-iade-kart-252.test.mjs:93:12
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///dev/shm/kilit4b3-eski/test/kilit4b3-iade-kart-252.test.mjs:85:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+# (node:21691) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: ayırt edici adım: kart tahsilatı DÜZENLENİR (syncOwnCard) → kart 900 kalır
+    not ok 2 - ayırt edici adım: kart tahsilatı DÜZENLENİR (syncOwnCard) → kart 900 kalır
+      ---
+      duration_ms: 529.512522
+      type: 'test'
+      location: '/dev/shm/kilit4b3-eski/test/kilit4b3-iade-kart-252.test.mjs:82:30'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"dbTotal":60000,"dbItems":[30000,30000],"total":60000,"paid":45000,"remaining":15000,"items":[["2027-02-01",30000,30000],["2027-04-01",30000,15000]],"fOpen":15000,"overdue":0,"balance":15000}
+        + actual - expected
+        
+          [
+        +   60000,
+        -   90000,
+            [
+              30000,
+              30000,
+        -     30000
+            ],
+            15000,
+            15000
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 90000
+        1:
+          0: 30000
+          1: 30000
+          2: 30000
+        2: 15000
+        3: 15000
+      actual:
+        0: 60000
+        1:
+          0: 30000
+          1: 30000
+        2: 15000
+        3: 15000
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///dev/shm/kilit4b3-eski/test/kilit4b3-iade-kart-252.test.mjs:102:12
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///dev/shm/kilit4b3-eski/test/kilit4b3-iade-kart-252.test.mjs:85:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:21691) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: iade Düzenle (1 → 2 adet): kart 900 kalır; iade 600 taksit 2 ve 3'ü kapatır, bakiye 0
+    not ok 3 - iade Düzenle (1 → 2 adet): kart 900 kalır; iade 600 taksit 2 ve 3'ü kapatır, bakiye 0
+      ---
+      duration_ms: 511.515774
+      type: 'test'
+      location: '/dev/shm/kilit4b3-eski/test/kilit4b3-iade-kart-252.test.mjs:82:30'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"dbTotal":30000,"dbItems":[30000],"total":30000,"paid":30000,"remaining":0,"items":[["2027-02-01",30000,30000]],"fOpen":0,"overdue":0,"balance":0}
+        + actual - expected
+        
+          [
+        +   30000,
+        -   90000,
+            [
+              30000,
+        -     30000,
+        -     30000
+            ],
+            0,
+            0
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 90000
+        1:
+          0: 30000
+          1: 30000
+          2: 30000
+        2: 0
+        3: 0
+      actual:
+        0: 30000
+        1:
+          0: 30000
+        2: 0
+        3: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        file:///dev/shm/kilit4b3-eski/test/kilit4b3-iade-kart-252.test.mjs:109:12
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///dev/shm/kilit4b3-eski/test/kilit4b3-iade-kart-252.test.mjs:85:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:21691) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: iade iptal: kart 900, bakiye 600
+    ok 4 - iade iptal: kart 900, bakiye 600
+      ---
+      duration_ms: 485.222958
+      type: 'test'
+      ...
+# (node:21691) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21691) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: DEĞİŞMEZ — iade kilitten ÖNCE (20.12; kilit sonra), ardından kart tahsilatı düzenlenir: kart bugünkü gibi 600, bakiye 300
+    ok 5 - DEĞİŞMEZ — iade kilitten ÖNCE (20.12; kilit sonra), ardından kart tahsilatı düzenlenir: kart bugünkü gibi 600, bakiye 300
+      ---
+      duration_ms: 563.464592
+      type: 'test'
+      ...
+# (node:21691) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: DEĞİŞMEZ (< ↔ ≤) — iade KİLİT GÜNÜNDE (31.12; kilit sonra), ardından kart tahsilatı düzenlenir: kilitli dönemde, kart bugünkü gibi 600
+    ok 6 - DEĞİŞMEZ (< ↔ ≤) — iade KİLİT GÜNÜNDE (31.12; kilit sonra), ardından kart tahsilatı düzenlenir: kilitli dönemde, kart bugünkü gibi 600
+      ---
+      duration_ms: 529.172344
+      type: 'test'
+      ...
+# (node:21691) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: DEĞİŞMEZ — kilit kaldırılır, sonra kart tahsilatı düzenlenir: kural düşer (L yok), kart bugünkü gibi 600
+    ok 7 - DEĞİŞMEZ — kilit kaldırılır, sonra kart tahsilatı düzenlenir: kural düşer (L yok), kart bugünkü gibi 600
+      ---
+      duration_ms: 641.783703
+      type: 'test'
+      ...
+    1..7
+not ok 6 - KİLİT TUR 4b-3 — BM 2 (S-KS35-2 = A): kilitten sonraki iade kilitli faturanın KENDİ kartını küçültmez
+  ---
+  duration_ms: 3898.59035
+  type: 'suite'
+  location: '/dev/shm/kilit4b3-eski/test/kilit4b3-iade-kart-252.test.mjs:81:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:21691) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21691) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KİLİT TUR 4b-3 — S-K4B2-3 = A: 2.5.1'in yazdığı iadenin küçülttüğü kart 2.5.2'de geri BÜYÜMEZ (eski ↔ yeni)
+    # Subtest: 2.5.1'de kart 600'e küçülmüştü; kart tahsilatı (12.01) girilip düzenlenince eski ↔ yeni AYNI (kart 600)
+    ok 1 - 2.5.1'de kart 600'e küçülmüştü; kart tahsilatı (12.01) girilip düzenlenince eski ↔ yeni AYNI (kart 600)
+      ---
+      duration_ms: 1010.066752
+      type: 'test'
+      ...
+# (node:21691) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 2.5.1'in iadesi Düzenle'den geçer (1 → 2 adet): işaretsiz kalır; eski ↔ yeni AYNI
+    ok 2 - 2.5.1'in iadesi Düzenle'den geçer (1 → 2 adet): işaretsiz kalır; eski ↔ yeni AYNI
+      ---
+      duration_ms: 691.034067
+      type: 'test'
+      ...
+    1..2
+ok 7 - KİLİT TUR 4b-3 — S-K4B2-3 = A: 2.5.1'in yazdığı iadenin küçülttüğü kart 2.5.2'de geri BÜYÜMEZ (eski ↔ yeni)
+  ---
+  duration_ms: 1701.604912
+  type: 'suite'
+  ...
+1..7
+# tests 33
+# suites 7
+# pass 16
+# fail 17
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10280.968732

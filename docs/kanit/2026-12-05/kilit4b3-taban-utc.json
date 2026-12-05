@@ -1,0 +1,118 @@
+{
+  "ad": "kilit4b3-taban-utc",
+  "komut": "node --test test/kilit4b3-iade-kart-252.test.mjs test/kilit4b3-devir-mahsup-252.test.mjs test/devir-d3-bag.test.mjs test/devir-d3-tarih.test.mjs test/devir-d3-mahsup.test.mjs",
+  "commit": "3905bf94bba784cb9745dae3e3b21939cf1198f6",
+  "dal": "HEAD",
+  "kirli": 4,
+  "izlenmeyen": 3,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T04:23:03.214Z",
+  "sure_sn": 10.3,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 33,
+    "gecen": 16,
+    "basarisiz": 17,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 17 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D3 tur 2 — K sonrası bağlar (bağ yönlendirmesi) ve K / K+1 aynı tutarlı kayıtlar › bağ listesi (elle): K sonrası satırın ≤K belgeye HER bağı — Kapatılacak Fatura, çek olayı, banka havalesi, Mahsup Et'in iki tarafı, iade → asıl fatura; iki tarafı ≤K ya da >K olan bağ YOK",
+      "konum": "test/devir-d3-bag.test.mjs:110:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · ... Skipped lines"
+    },
+    {
+      "ad": "D3 tur 2 — K sonrası bağlar (bağ yönlendirmesi) ve K / K+1 aynı tutarlı kayıtlar › açık kalemler (elle): K sonrası bağlı tahsilat K'deki kalanı DÜŞÜRMEZ; ≤K bağlı kısım düşer; kapanmış fatura açık kalem değil; iki tarafı >K olan cariye satır YOK",
+      "konum": "test/devir-d3-bag.test.mjs:131:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "D3 tur 2 — K sonrası bağlar (bağ yönlendirmesi) ve K / K+1 aynı tutarlı kayıtlar › DEVİRSİZ EŞDEĞER (aynı kilitle — S24 = A): bağı açık kaleme YÖNLENDİRİLMİŞ devirli kuyruk = devirsiz (gecikmiş, açık kalemler, en eski vade); elle: A1 02.01 = 600, A2 02.01 = 0, A8 11.01 = 900",
+      "konum": "test/devir-d3-bag.test.mjs:147:3",
+      "hata": "b2 2027-01-01 gecikmiş · 40000 !== 25000 (beklenen 25000, gelen 40000)"
+    },
+    {
+      "ad": "D3 tur 2 — K sonrası bağlar (bağ yönlendirmesi) ve K / K+1 aynı tutarlı kayıtlar › S-T2-1 = B + BM-SORU-15 (4) (KULLANICI 05.12.2026 — S-K4B2-4 = A; önce 400,00): K sonrası Mahsup Et'in KARŞI belgesi ≤K (B2) — gecikmiş 01.01 devirsiz 250,00 = devirli 250,00, 01.02 = 550,00",
+      "konum": "test/devir-d3-bag.test.mjs:163:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "D3 tur 4 — S-T2-1 = B: K sonrası Mahsup Et'in ≤K belgesi K kuyruğunda o mahsuba ayrılır (devirli = devirsiz) › açık kalemler (elle): ayrılan pay ≤K belgenin açık kaleminde; K bakiyesi değişmez",
+      "konum": "test/devir-d3-mahsup.test.mjs:127:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "D3 tur 4 — S-T2-1 = B: K sonrası Mahsup Et'in ≤K belgesi K kuyruğunda o mahsuba ayrılır (devirli = devirsiz) › ayırım listesi (elle): yeni yıla ayrılan / K'de kapanan; tutar = devirsiz kuyruğun mahsuba verdiği pay; silinmiş mahsup ve ≤K mahsup YOK",
+      "konum": "test/devir-d3-mahsup.test.mjs:145:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · ... Skipped lines"
+    },
+    {
+      "ad": "D3 tur 4 — S-T2-1 = B: K sonrası Mahsup Et'in ≤K belgesi K kuyruğunda o mahsuba ayrılır (devirli = devirsiz) › bağ listesi (elle): ayrılan belgeye K sonrası mahsup → DEVİR KALEMİNE (Alacak Yaz satırı dahil); iki belgesi ≤K mahsup 'k-de-kapandi' işaretli",
+      "konum": "test/devir-d3-mahsup.test.mjs:157:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · ... Skipped lines"
+    },
+    {
+      "ad": "D3 tur 4 — S-T2-1 = B: K sonrası Mahsup Et'in ≤K belgesi K kuyruğunda o mahsuba ayrılır (devirli = devirsiz) › DEVİRSİZ EŞDEĞER (aynı kilitle): gecikmiş, açık kalemler, en eski vade — her senaryo, her gün; örnek (BM-SORU-15 (4) ile): M1 01.01 = 250, 29.01 = 400, 01.02 = 550",
+      "konum": "test/devir-d3-mahsup.test.mjs:174:3",
+      "hata": "m1 2027-01-01 gecikmiş · 40000 !== 25000 (beklenen 25000, gelen 40000)"
+    },
+    {
+      "ad": "D3 tur 5 — kâhin okuması (a): K sonrası mahsup kendi gününden itibaren — tarih tarih devirli = devirsiz › o gün hazırlanan ön izlemenin DEVİRLİ eşdeğeri = devirsiz program, TARİH TARİH; alış K'de satışı netler, mahsuptan sonra da AYRILMAZ (BM-SORU-15 (4))",
+      "konum": "test/devir-d3-tarih.test.mjs:76:3",
+      "hata": "2027-01-17 devirli = devirsiz program · 40000 !== 25000 (beklenen 25000, gelen 40000)"
+    },
+    {
+      "ad": "D3 tur 5 — kâhin okuması (a): K sonrası mahsup kendi gününden itibaren — tarih tarih devirli = devirsiz › GERİYE DÖNÜK görünüm (bütün veriyle, geçmiş günün gecikmişi): devirsiz = devirli = 250 · 250 · 250 · 400 · 550 (kesilen 150'nin vadesi 17.01 — BM-SORU-15); programda ileri tarihli Mahsup Et girilemez",
+      "konum": "test/devir-d3-tarih.test.mjs:91:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "D3 tur 5 — kâhin okuması (b): bakiyesi 0 caride S-T2-1 ayırmasıyla iki yönlü kalem › plan (elle; S-K3-1 = A + BM-SORU-15 (4)): K bakiyesi 0; Kasım satışı K'de kapanmış → ayrılmaz; açık kalem yok → iki seçenekte satır yok (M12)",
+      "konum": "test/devir-d3-tarih.test.mjs:136:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "KİLİT TUR 4b-3 — BM-SORU-15: S-K4B2-1 (550), S-K4B2-2 (iki belge kilitli), S-K4B2-4 (devirli = devirsiz, iki yön) › S-K4B2-4 = A (devirli = devirsiz, alış yönü, iki giriş sayfası): her gün aynı; 01.01 = 250 (S-T2-1 = B'nin eski örneği 400 değil), 01.02 = 550; ayırım yok",
+      "konum": "test/kilit4b3-devir-mahsup-252.test.mjs:94:3",
+      "hata": "alis 2027-01-01 gecikmiş · 40000 !== 25000 (beklenen 25000, gelen 40000)"
+    },
+    {
+      "ad": "KİLİT TUR 4b-3 — BM-SORU-15: S-K4B2-1 (550), S-K4B2-2 (iki belge kilitli), S-K4B2-4 (devirli = devirsiz, iki yön) › KISMI (ikinci veri): devirsiz bakiye 250, 01.02 gecikmiş 250 (S2 150 + kesilen 100); devirli = devirsiz; A1'in K'deki 50'si ayrılır",
+      "konum": "test/kilit4b3-devir-mahsup-252.test.mjs:109:3",
+      "hata": "kismi 2027-01-01 gecikmiş · 10000 !== 0 (beklenen 0, gelen 10000)"
+    },
+    {
+      "ad": "KİLİT TUR 4b-3 — BM-SORU-15: S-K4B2-1 (550), S-K4B2-2 (iki belge kilitli), S-K4B2-4 (devirli = devirsiz, iki yön) › S-K3-1 = A (satış yönü): MHA 0, MHF3 0, Borç Yaz 10.000 açık; bakiye 10.000, gecikmiş 0; devirli = devirsiz; MHF1 ayrılmaz",
+      "konum": "test/kilit4b3-devir-mahsup-252.test.mjs:121:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "KİLİT TUR 4b-3 — BM 2 (S-KS35-2 = A): kilitten sonraki iade kilitli faturanın KENDİ kartını küçültmez › kilitli 31.12 → 10.01 iade: kart 900 (taksitler 300 · 300 · 300), bakiye 300; ekranda taksit 3 (01.04) 300 açık",
+      "konum": "test/kilit4b3-iade-kart-252.test.mjs:82:30",
+      "hata": "{\"dbTotal\":60000,\"dbItems\":[30000,30000],\"total\":60000,\"paid\":30000,\"remaining\":30000,\"items\":[[\"2027-02-01\",30000,30000],[\"2027-04-01\",30000,0]],\"fOpen\":30000,\"overdue\":0,\"balance\":30000} · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "KİLİT TUR 4b-3 — BM 2 (S-KS35-2 = A): kilitten sonraki iade kilitli faturanın KENDİ kartını küçültmez › ayırt edici adım: kart tahsilatı DÜZENLENİR (syncOwnCard) → kart 900 kalır",
+      "konum": "test/kilit4b3-iade-kart-252.test.mjs:82:30",
+      "hata": "{\"dbTotal\":60000,\"dbItems\":[30000,30000],\"total\":60000,\"paid\":45000,\"remaining\":15000,\"items\":[[\"2027-02-01\",30000,30000],[\"2027-04-01\",30000,15000]],\"fOpen\":15000,\"overdue\":0,\"balance\":15000} · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "KİLİT TUR 4b-3 — BM 2 (S-KS35-2 = A): kilitten sonraki iade kilitli faturanın KENDİ kartını küçültmez › iade Düzenle (1 → 2 adet): kart 900 kalır; iade 600 taksit 2 ve 3'ü kapatır, bakiye 0",
+      "konum": "test/kilit4b3-iade-kart-252.test.mjs:82:30",
+      "hata": "{\"dbTotal\":30000,\"dbItems\":[30000],\"total\":30000,\"paid\":30000,\"remaining\":0,\"items\":[[\"2027-02-01\",30000,30000]],\"fOpen\":0,\"overdue\":0,\"balance\":0} · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kilit4b3/kanit/2026-12-05/kilit4b3-taban-utc.log",
+  "klasor": "/dev/shm/kilit4b3-eski",
+  "ham_cikti_sha256": "12400ecce62fdabbdbab0b6e46fb1e9f5671f0c644dcfdef23a52b4e28e910e7",
+  "ham_cikti_bayt": 47061
+}
