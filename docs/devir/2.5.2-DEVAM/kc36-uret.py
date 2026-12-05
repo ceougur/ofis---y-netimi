@@ -157,6 +157,11 @@ varsa (çakışma reddi var) bu sınıfı ekle; yoksa §4 dil eki yetkisiyle.
 KÂHİNE DÜŞEN: (a) S-KS35-2: kilit sınırında bağ kuralı (§46 / §47) taksitli faturanın KENDİ kartına da aynen — kart KÜÇÜLMEZ; örnekte kart 900, taksit 3 300 açık (vade 01.04), bakiye 300.
 (b) S-KS35-6: S-K3-1 = A'nın alış yönü simetrik — örnekte açık S1 250, S2 150, Verilen Avans 150, gecikmiş 400, bakiye 550 (01.02'de). Devirli dosyada (kilit yerine devir sınırı) aynı kural mı —
 kararın metni "devirli dosya için ayrı kural gerekir; kod iki yön birlikte, devir senaryosuyla" diyor: senaryonu kur; iki okuma çıkarsa KULLANICIYA SORULMALI (SUS).
+AÇIK SORULAR (05.12.2026 ~00:40 UTC — ana oturum kullanıcıya sordu, YANIT YOK; bu noktalarda kâhinde KESİNLEŞTİRME YOK — ders 43): (i) S-K4B2-1: yukarıdaki örnekte 01.02'deki GECİKMİŞ tutar 400 mü
+(kararın örneği) 550 mi (mahsuptan kesilen 150 bağsız ödeme kalemi gibi gecikmişe girer) — bu senaryoda bakiye 550 ve açık kalemler (S1 250, S2 150, Verilen Avans 150) KESİN; yalnız gecikmiş satırını
+'AÇIK SORU S-K4B2-1' diye işaretle (beklenen yazma, iki değeri de yorumda göster). (ii) S-K4B2-2: iki taraf da kilitli dönemdeyse Mahsup Et — yeni kural KURMA, senaryo açma. (iii) S-K4B2-4: devirli
+dosyada aynı mahsup (Aralık alışına Ocak'ta Mahsup Et) — M1'in 01.01 değeri (250 mü 400 mü) AÇIK; devirli senaryoda o satırı 'AÇIK SORU S-K4B2-4' diye işaretle, 01.02 değeri 550 iki okumada aynı.
+(iv) S-K4B2-3 (2.5.1'in yazdığı iade verisi) modeline girmez.
 
 ### 2.4 Cari Mizanı'nda devir sütunu (S-D4A2345-1 = A)
 {K['S-D4A2345-1']}
