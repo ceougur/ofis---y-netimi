@@ -1,0 +1,32 @@
+{
+  "ad": "d4c2-kahin-surucu-taban-Europe-Istanbul",
+  "komut": "node test/bagimsiz/muhasebe-surucu/kos.mjs --program /dev/shm/d4c2-eski/kod --cikti /dev/shm/d4c2-tmp/surucu-cikti-taban-Europe-Istanbul --tz Europe/Istanbul --veri /dev/shm/d4c2-tmp/surucu-veri-taban-Europe-Istanbul",
+  "commit": "361f50fd5fe913c45f28e83a3812d66768978b43",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 7,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T04:00:55.377Z",
+  "sure_sn": 388.1,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 10457,
+    "gecen": 10155,
+    "basarisiz": 82,
+    "iptal": 0,
+    "atlanan": 220
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 82 başarısız, 0 iptal",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4c2/kanit/2026-12-05/d4c2-kahin-surucu-taban-Europe-Istanbul.log",
+  "klasor": "/dev/shm/d4c2-eski/kod",
+  "ham_cikti_sha256": "68c57fbcf63167857a404467b2f2d4af5da2d0cafbce745cb6a90548f1775e22",
+  "ham_cikti_bayt": 119226
+}

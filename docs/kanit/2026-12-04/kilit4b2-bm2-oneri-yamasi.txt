@@ -1,0 +1,46 @@
+KİLİT TUR 4b-2 — BAŞ MİMAR KARARI GEREKİYOR 2 (S-KS35-2 = A: kilitten sonra yazılan iade, kilitli dönemdeki taksitli faturanın KENDİ kartını küçültmez) — ÖNERİ YAMASI
+(UYGULANMADI; dosya sınırı dışında: server/routes/invoices.mjs'te bu turun izni YALNIZ Mahsup Et ret kodu)
+
+NEDEN
+  Kartın küçülmesi iade KAYDEDİLİRKEN yazma yolunda olur ve veri tabanına yazılır (taksit tutarları kesilir):
+    server/routes/invoices.mjs  retarget(...) → ownCard(user, pre.row, touched, note, { log }) → ownTarget(original.id) = coverState(...).open (lib/invoice-settle.mjs settledFor) →
+    left > open ise plans().shrinkPlan(...).
+  Tek borç sırası (obligation-queue.mjs — bu turda yazılan S-KLDK-2 kuralı) küçülmüş kartı GÖRÜR; "kart 900" yalnız yazma yolu kilit kuralını tanırsa olur. Aynı yol iade düzenlemesinde,
+  iade iptalinde (undoReturnCuts / restore) ve kart tahsilatı değişince (satır ~5529: ownCard(..., "Taksit tahsilatı değişti")) de çalışır — yalnız iade kaydında atlamak YETMEZ
+  (sonraki bir tahsilat değişikliği ownTarget'ı yeniden okuyup kartı yine küçültür).
+  Örnek (tasarım notu §1, taban sondası docs/kanit/2026-12-04/kilit4b2-sonda-taban.txt): F 01.12 900, kendi kartı 3 × 300 (01.02 / 01.03 / 01.04) · 10.12 tahsilat 300 · kilit 31.12 ·
+  10.01 iade 300. Bugün (taban = yeni): kart 600'e iner (01.02 taksiti kesildi; 01.03 300 ödendi, 01.04 300 açık); F açık 300 (installment); bakiye 300. Karar A: kart 900, taksit 1–2 ödenmiş (iade 300 bağsız tahsilat gibi
+  en eski açık kaleme = taksit 2), taksit 3 (01.04) 300 açık; bakiye 300.
+  Cari kâhininde d71'in 6 'KIK taksit ödenen' yapım kaydı bu yüzden açık kalır (iki paket: S-KLDK-2 + K1 — §8).
+
+ÖNERİ (A; kesinleşmesi için invoice-settle.mjs'in kilit görünümü okunmalı — bu ajan okumadı, YAZAMAZ)
+(1) server/routes/invoices.mjs — ownTarget kilit duyarlı: kilitten SONRA yazılmış iadelerin (iadenin günü > L ve asıl fatura ≤ L; L = iadenin gününden önceki son kilit zinciri günü —
+    tek borç sırasının bondLockOf'u ile AYNI ölçü, S-T4-1-K = A) asıl faturaya mahsup edilen kısmı kartın hedefinden DÜŞÜLMEZ:
+--- a/server/routes/invoices.mjs
++++ b/server/routes/invoices.mjs
+@@ function ownTarget(originalId) {
+   const state = coverState(originalId);
+-  return roundMoney(Math.max(0, (state?.open ?? 0) - (state?.excess ?? 0) + (legacyClosing ? refundsFor(originalId) : 0)));
++  // 2.5.2 S-KS35-2 = A: kilitten sonra yazılmış, kilitli dönemdeki faturaya bağlı iadenin mahsubu kartı küçültmez (bağsız tahsilat gibi tek borç sırasında en eski açık kaleme).
++  const lockedReturns = lockedReturnsFor(state?.row);   // Σ (iade.issue_date > L(iade) ≥ fatura.issue_date) iadelerin faturaya mahsup edilen kısmı
++  return roundMoney(Math.max(0, (state?.open ?? 0) + lockedReturns - (state?.excess ?? 0) + (legacyClosing ? refundsFor(originalId) : 0)));
+ }
+    lockedReturnsFor: SELECT id, issue_date FROM invoices WHERE kind = 'sale_return' AND status = 'issued' AND original_id = ? → her biri için L = bondLock(issue_date) (ledger kilit
+    zinciri — obligation-queue.mjs'in bondLockOf'u dışa açılır ya da aynı tablo okunur); fatura.issue_date ≤ L ise iadenin faturaya mahsup edilen tutarı (settledFor'un iade kalemi).
+(2) Aynı ölçü retarget'taki Mevcut Borç kartı kesintisine (coveredBy farkı) — S-KLDK-2'nin "kartın tuttuğu kısım" verisi bugün kart küçülmeden sağlanıyor (kalıcı test yeşil), ama iade >
+    gösterilen açık olduğunda retarget → trimCovers kartı küçültebilir (tasarım notu §2.2) — aynı yamaya girer.
+(3) İade iptali / düzenlemesi: (1) ownTarget'tan türediği için kendiliğinden simetrik (kesilmemiş kart büyütülmez).
+(4) 2.5.1'den gelen veri: 2.5.1'in yazdığı iadeler kartı ZATEN küçültmüş (kayıt verisi) — (1) ilk ownCard çağrısında (ör. sonraki tahsilat değişikliği) kartı GERİ BÜYÜTÜR. Bu bir para
+    kuralıdır → KULLANICIYA SORULMALI 3 ile birlikte (seçenekler raporda).
+
+ÖNERİ TESTİ (yazıldı ama kalıcı teste KONMADI — bugün kırmızı; yama ile yeşil olmalı)
+  test/kilit4b2-iade-mahsup-252.test.mjs'e eklenecek hücre (aynı yardımcılar — boot / must / api):
+    F (satış) 01.12.2026 900, kendi taksit kartı 3 × 300 (01.02 / 01.03 / 01.04.2027) · 10.12 kart tahsilatı 300 · kilit 31.12 · 10.01.2027 F'ye bağlı iade 300 (kalem satırından) ·
+    bugün 15.01.2027 (sahte saat):
+      kart toplam 90000, ödenen 60000, kalan 30000; taksit 1 ödendi, taksit 2 ödendi, taksit 3 (01.04) 30000 açık; F açık 0 (fatura durumu); bakiye 30000; gecikmiş 0.
+    Kilit kaldırılınca (DEĞİŞMEZ, kilitsiz eşdeğer): kart 60000 (bugünkü küçülme), bakiye 30000.
+    İade kilitten ÖNCE (20.12) yazılınca (DEĞİŞMEZ): kart 60000.
+    Ardından kart tahsilatı düzenlenince (5529 yolu) kart 90000 kalır (yama (1) olmadan bugün yine küçülür — ders 59 ayırt edici adım).
+  Ders 59 — hangi yanlış kod geçerdi: "yalnız iade kaydında ownCard atlanır" → kart tahsilatı düzenlenince kart 60000'e iner (kırmızı); "iade kartın son taksitini öder" → taksit 3 ödenmiş,
+  taksit 2 açık (kırmızı — en eski açık kalem taksit 2).
+  Komut: HUKUK_LICENSE_URL=http://127.0.0.1:9 TZ=UTC node --test test/kilit4b2-iade-mahsup-252.test.mjs (ve TZ=Europe/Istanbul)

@@ -1,0 +1,12 @@
+2.00 2.82 2.33 2/136 1343
+=== yeni cari Europe/Istanbul başla 03:39:55 yük 2.00 2.82 2.33 3/140 1360
+=== taban cari Europe/Istanbul başla 03:39:55 yük 2.00 2.82 2.33 4/141 1362
+=== yeni cari Europe/Istanbul çıkış 0 bitiş 03:50:48
+=== taban cari Europe/Istanbul çıkış 0 bitiş 03:50:55
+=== yeni surucu UTC başla 03:50:55 yük 1.94 2.16 2.23 3/154 4529
+=== taban surucu UTC başla 03:50:55 yük 1.94 2.16 2.23 3/154 4531
+=== yeni surucu UTC çıkış 1 bitiş 03:59:08
+=== taban surucu UTC çıkış 1 bitiş 03:59:08
+KAHIN D4C2 BITTI 03:59:08 yük 4.91 4.30 3.20 2/136 10164
+
+[exited with code 0]

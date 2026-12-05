@@ -178,7 +178,7 @@ describe("D4a TUR 4 — 2c: Ocak'ta eski faturaya bağ / mahsup olan şirkette t
     assert.equal(check.ok, false);
     assert.ok(check.sample.includes("mahsup d4a4-bos-mahsup"), JSON.stringify(check.sample));
   });
-  it("BİLİNEN (sınır dışı — routes/accounts.mjs hareket düzeltmesi; rapor BAŞ MİMAR KARARI GEREKİYOR): yeni yılda devir kalemine bağlı tahsilat düzeltilince bağ SESSİZCE boşalır (200, bağ '')", async () => {
+  it("B1 (2.5.2 D4c TUR 2 — BEKLENTİ BİLEREK DEĞİŞTİ): yeni yılda devir kalemine bağlı tahsilat düzeltilince bağ KALIR (200, bağ = devir kalemi)", async () => {
     assert.ok(devirli, "devir yapıldı");
     const file = devirli.server.app.config.dbPath;
     const db = new DatabaseSync(file, { readOnly: true });
@@ -193,8 +193,9 @@ describe("D4a TUR 4 — 2c: Ocak'ta eski faturaya bağ / mahsup olan şirkette t
     assert.equal(res.status, 200, `${res.status} ${JSON.stringify(res.data).slice(0, 600)}`);
     const after = new DatabaseSync(file, { readOnly: true });
     try {
-      // Beklenen (B1 — bağ sessizce kopmaz): bağ yerinde. Bugün: '' (düzeltme yolu devir kalemini fatura olarak tanımaz). Düzeltilince bu satır bilerek değişir.
-      assert.equal(after.prepare("SELECT invoice_id AS target FROM account_entries WHERE id = ?").get(linked.id).target, "", "BİLİNEN: bağ boşaldı");
+      // 2.5.2 D4c TUR 2 (B1; BM-D4A4-1 (4) — KAYIT BAĞI B1: bağ sessizce kopmaz): düzeltme yolu devir kalemini geçerli bağ sayar → bağ yerinde (önceden '' — bu satır o zaman
+      // BİLİNEN olarak '' bekliyordu; düzeltilince bilerek değişeceği yazılıydı). Ayrıntılı kabul: test/devir-d4c2-b1-bag.test.mjs.
+      assert.equal(after.prepare("SELECT invoice_id AS target FROM account_entries WHERE id = ?").get(linked.id).target, linked.target, "B1: bağ devir kaleminde kalır");
     } finally {
       after.close();
     }

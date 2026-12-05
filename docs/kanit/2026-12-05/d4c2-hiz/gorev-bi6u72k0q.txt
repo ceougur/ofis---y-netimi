@@ -1,0 +1,74 @@
+kilit isteniyor 01:49:06
+kilit alındı 01:49:06 · yük 1.27 1.41 1.35 · bellek boş 9 GB · disk 5.2G
+=== yeni · 01:49:06 · yük 1.27 1.41 1.35 · GEÇERLİ
+çıkış 0
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-ae0fbd09519f579f8 (yeni) · TZ Europe/Istanbul · yük 1.27 1.41 1.35
+taslak silme: 424 taslak, 0 başarısız (hazırlık)
+mahsup: 51 ay yazıldı
+ön izleme done 15619 ms · DURDURUR []
+takas done 44197 ms 
+seçilen: {"bigCustomer":"account-3a242abd-c8f7-43a7-842c-efa084fc8841","depositCheque":"cheque-8a418bed-9e57-4c29-85fa-9656b7f1c968","bigAccount":"account-caf2ff1d-4d85-4508-a41f-248ddfae844d","kalem":7}
+cekKarti: 200 · ms 4482 / 4 / 1 (medyan 4) · döngü en çok 4467 · özet 4fe435289e04638d
+cekListesi: 200 · ms 99 / 97 / 95 (medyan 97) · döngü en çok 95 · özet 35c7caa3233c789e
+secici: 200 · ms 4 / 2 / 1 (medyan 2) · döngü en çok 0 · özet ecbac7db25f29d46
+faturaListesi: 200 · ms 1 / 1 / 1 (medyan 1) · döngü en çok 0 · özet 572dfbe7e2885ee3
+arsivCariDetay: 200 · ms 526 / 135 / 160 (medyan 160) · döngü en çok 152 · özet 7996df66a89141ee
+arsivFaturaListesi: 200 · ms 9916 / 570 / 550 (medyan 570) · döngü en çok 567 · özet 1d967651fc41ba93
+arsivGenelBakis: 200 · ms 2344 / 144 / 135 (medyan 144) · döngü en çok 2345 · özet 8ab25614a7a78741
+geriAlOnBilgi: 200 · ms 670 / 641 / 591 (medyan 641) · döngü en çok 9 · özet e1d47f6e0f827747
+devirYedekleri: 200 · ms 2 / 1 / 1 (medyan 1) · döngü en çok 0 · özet df62b43b57148b40
+arsivBilgi: 200 · ms 1 / 1 / 1 (medyan 1) · döngü en çok 0 · özet 36ec75f303cde17c
+devirRaporu: 200 · ms 85 / 68 / 75 (medyan 75) · döngü en çok 42 · özet f9bb86648ae2544f
+devir Mutabakat 92 / 92 
+yenile-duzeltmesiz: başlat 2422 ms (döngü 409) · oturum ilk okuma 8552 ms · Bitir 61879 ms (döngü 140) · done 
+Yenile 1 açılış farkı: [] · Mutabakat 92 / 92 
+yenile-kasa-10: başlat 2294 ms (döngü 321) · oturum ilk okuma 8077 ms · Bitir 64038 ms (döngü 89) · done 
+Yenile 2 açılış farkı: ["kasa","fis"] · kasa farkı 10 · Mutabakat 92 / 92 
+yeniden açılış Mutabakat 92 / 92
+Geri Al: ön bilgi 643 ms · 5295 ms (döngü 827) · done · yedek 2026-12-05T01-53-32-693Z-devir-oncesi-2026 · devir satırı [] · Mutabakat 91 / 91 
+yük (sonda) 1.23 1.29 1.32
+--- sonda yük 1.23 1.29 1.32
+=== eski · 01:58:13 · yük 1.23 1.29 1.32 · GEÇERLİ
+çıkış 0
+kod /dev/shm/d4c2-eski/kod (eski) · TZ Europe/Istanbul · yük 1.23 1.29 1.32
+taslak silme: 424 taslak, 0 başarısız (hazırlık)
+mahsup: 51 ay yazıldı
+ön izleme done 15321 ms · DURDURUR []
+takas done 44383 ms 
+seçilen: {"bigCustomer":"account-3a242abd-c8f7-43a7-842c-efa084fc8841","depositCheque":"cheque-8a418bed-9e57-4c29-85fa-9656b7f1c968","bigAccount":"account-caf2ff1d-4d85-4508-a41f-248ddfae844d","kalem":7}
+cekKarti: 200 · ms 3899 / 3 / 1 (medyan 3) · döngü en çok 3886 · özet 40dd3625f630c55e
+cekListesi: 200 · ms 99 / 96 / 95 (medyan 96) · döngü en çok 94 · özet 35c7caa3233c789e
+secici: 200 · ms 3 / 1 / 1 (medyan 1) · döngü en çok 0 · özet 572dfbe7e2885ee3
+faturaListesi: 200 · ms 1 / 1 / 1 (medyan 1) · döngü en çok 0 · özet 572dfbe7e2885ee3
+arsivCariDetay: 200 · ms 489 / 102 / 101 (medyan 102) · döngü en çok 131 · özet c67472d48aeeaea0
+arsivFaturaListesi: 200 · ms 7910 / 498 / 509 (medyan 509) · döngü en çok 506 · özet ae238725ad9d8372
+arsivGenelBakis: 200 · ms 2198 / 100 / 101 (medyan 101) · döngü en çok 2192 · özet 8ab25614a7a78741
+geriAlOnBilgi: 200 · ms 527 / 608 / 469 (medyan 527) · döngü en çok 9 · özet 45f646c9293bfbfb
+devirYedekleri: 200 · ms 2 / 1 / 1 (medyan 1) · döngü en çok 0 · özet 672084cb27ed3783
+yük (sonda) 1.21 1.24 1.27
+--- sonda yük 1.21 1.24 1.27
+=== bitti 02:03:53 · 1.21 1.24 1.27 1/149 13936
+kilit isteniyor 02:03:53
+kilit alındı 02:12:24 · yük 1.19 1.26 1.27 · bellek boş 9 GB · disk 5.2G
+=== eski · 02:12:24 · yük 1.19 1.26 1.27 · GEÇERLİ
+çıkış 0
+kod /dev/shm/d4c2-eski/kod (eski) · TZ UTC · yük 1.19 1.26 1.27
+taslak silme: 424 taslak, 0 başarısız (hazırlık)
+mahsup: 51 ay yazıldı
+ön izleme done 12661 ms · DURDURUR []
+takas done 41555 ms 
+seçilen: {"bigCustomer":"account-3a242abd-c8f7-43a7-842c-efa084fc8841","depositCheque":"cheque-8a418bed-9e57-4c29-85fa-9656b7f1c968","bigAccount":"account-caf2ff1d-4d85-4508-a41f-248ddfae844d","kalem":7}
+cekKarti: 200 · ms 3887 / 4 / 2 (medyan 4) · döngü en çok 3869 · özet 40dd3625f630c55e
+cekListesi: 200 · ms 104 / 95 / 91 (medyan 95) · döngü en çok 101 · özet 35c7caa3233c789e
+secici: 200 · ms 4 / 1 / 1 (medyan 1) · döngü en çok 0 · özet 572dfbe7e2885ee3
+faturaListesi: 200 · ms 2 / 1 / 1 (medyan 1) · döngü en çok 0 · özet 572dfbe7e2885ee3
+arsivCariDetay: 200 · ms 431 / 98 / 97 (medyan 98) · döngü en çok 128 · özet c67472d48aeeaea0
+arsivFaturaListesi: 200 · ms 8071 / 451 / 529 (medyan 529) · döngü en çok 526 · özet ae238725ad9d8372
+arsivGenelBakis: 200 · ms 2226 / 127 / 124 (medyan 127) · döngü en çok 2225 · özet 8ab25614a7a78741
+geriAlOnBilgi: 200 · ms 646 / 657 / 593 (medyan 646) · döngü en çok 10 · özet f5a97b209d32f30e
+devirYedekleri: 200 · ms 3 / 2 / 1 (medyan 2) · döngü en çok 0 · özet 57c1b1287aadcc40
+yük (sonda) 1.12 1.17 1.22
+--- sonda yük 1.12 1.17 1.22
+=== bitti 02:17:30 · 1.12 1.17 1.22 1/152 15946
+
+[exited with code 0]

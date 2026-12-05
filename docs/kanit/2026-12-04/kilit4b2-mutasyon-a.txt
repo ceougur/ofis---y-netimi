@@ -1,0 +1,10 @@
+ok 1 - P3 bağın kilit sınırı kartın tuttuğu kısmı düşmesin (G3 — 28 = A + S255 = A) — YAKALANDI (kırmızı test 3 / 5)
+ok 2 - V1 iade kilitten önce yazılmış sayılsın (sıra 4'te kilit sınırı yok) — YAKALANDI (kırmızı test 2 / 18)
+ok 3 - V2 iadenin kilit sınırı kartın tuttuğunu düşmesin (taban — S-KLDK-2 öncesi) — YAKALANDI (kırmızı test 2 / 18)
+ok 4 - V3 Mahsup Et'in kesilen kısmı karşı (kilitsiz) belgede de kesilsin (karşı belgede açık kalır) — YAKALANDI (kırmızı test 8 / 18)
+ok 5 - V4 Mahsup Et'in kesilen kısmı bağsız para kalemi olmasın (kaybolur) — YAKALANDI (kırmızı test 8 / 18)
+# tests 5
+# pass 5
+# fail 0
+
+[kanit] kilit4b2-mutasyon-a: GEÇTİ · çıkış 0 · 5/5 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 5ae4b99 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4

@@ -172,8 +172,11 @@ async function kos(senaryo) {
   // → "S-DKM2-2"; başka kodlu ret → "kod:<kod>"; kabul → "yok". Kâhin anahtarı yalnız S-DKM2-2 reddinde yazar (öbür adımlarda denetim yok).
   // 2.5.2 SE2 (KC-35 köprüsü; KARARLAR.md §47 Y35-10 (b), BM-252-YA-1 / -2): aynı yardımcı (YALNIZ `code` alanı — ileti metnine BAĞLANMAZ, KİLİT TUR 4b-1 metni değiştiriyor)
   // hareket silme / düzeltme, fatura düzenleme, taksit kartı silme, Mahsup Et ve POS iadesinde de yazılır; "pos-refund-exceeds" (POS İşlemleri › İade, iade toplamı satışı aşar —
-  // lib/bank/pos.mjs writeRefund) → "S-SUR-1". Kodsuz ret (Mahsup Et'in "açık tutarı aşamaz" iletisi) → "kod:yok" (ÖLÇÜLEMEDİ — se2-rapor.md BAŞ MİMAR KARARI GEREKİYOR).
-  const NEDEN_KODU = { "doubtful-writeoff-balance": "S-DKM2-2", "pos-refund-exceeds": "S-SUR-1" };
+  // lib/bank/pos.mjs writeRefund) → "S-SUR-1". (SE2'de Mahsup Et retleri kodsuzdu → "kod:yok"; KİLİT TUR 4b-2 kodu ekledi — aşağıda.)
+  // 2.5.2 KİLİT TUR 4b-2 (BM-SE2-1 (2), BM-DKKCSE-1 (3)): Mahsup Et'in retleri artık kodlu (routes/invoices.mjs addOffset): açığı aşan mahsup — mahsubun faturasının
+  // ("offset-exceeds-open") ya da karşı belgenin ("offset-exceeds-counter") adım anındaki açığı — S-KSEML-1 = A'nın reddidir (kâhin §46 Y34-4: iki fatura da adım anındaki açığına
+  // kadar). Öbür Mahsup Et kodları (offset-counter-not-open, offset-date-before, offset-planned …) "kod:<kod>" kalır (kâhin o retlerde neden yazmıyor).
+  const NEDEN_KODU = { "doubtful-writeoff-balance": "S-DKM2-2", "pos-refund-exceeds": "S-SUR-1", "offset-exceeds-open": "S-KSEML-1", "offset-exceeds-counter": "S-KSEML-1" };
   const nedenYaz = (adim, r) => {
     P[`adim:${adim.id}:neden`] = r.status === 200 ? "yok" : NEDEN_KODU[r.data?.code] ?? `kod:${r.data?.code ?? "yok"}`;
   };
@@ -606,7 +609,7 @@ async function kos(senaryo) {
           // yazar (kâhinin iki para dışı bağı); fişin yönü formun açıldığı fatura (`fatura`) → karşı belge (`karsi`). Yanıt kodu + gövde durum()'da (ders 3).
           const r = await api("POST", `/api/workspace/invoices/${ids.fatura[a.fatura]}/offsets`, { counterType: "invoice", counterId: ids.fatura[a.karsi], amount: tlMetin(kurusOf(a.tutar)), date: t, note: a.id });
           durum(a, r);
-          nedenYaz(a, r); // SE2: d71 mm, d74 n* — program kodsuz ret verir ("kod:yok"; ÖLÇÜLEMEDİ — BAŞ MİMAR KARARI GEREKİYOR)
+          nedenYaz(a, r); // SE2: d71 mm, d74 n* — 2.5.2 KİLİT TUR 4b-2'den beri program ret KODU veriyor (yukarıda NEDEN_KODU)
           if (r.status === 200) (ids.mahsup ||= {})[a.id] = r.data?.offsetId;
           ham[`mahsup:${a.id}`] = { http: r.status, offsetId: r.data?.offsetId, ...(r.status === 200 ? { satisAcik: r.data?.open } : { yanit: r.data }) };
           break;

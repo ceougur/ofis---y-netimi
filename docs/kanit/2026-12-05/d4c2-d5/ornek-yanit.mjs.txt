@@ -1,0 +1,66 @@
+// D4c TUR 2 — 'D5 TUR 2'YE' örnek yanıtları: testlerin senaryosu (yenileVerisi + Aralık'ta bankaya tahsile verilen çek + takas) programın KENDİ API'sinden; yanıtlar kısaltılarak yazılır.
+// Çağrı: TZ=UTC node ornek-yanit.mjs <kod kökü> <çıktı.json>
+import { writeFileSync } from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+const [root, out] = process.argv.slice(2);
+const imp = rel => import(pathToFileURL(path.join(root, rel)).href);
+const { NOW, at, boot, must, takas } = await imp("test/fixtures/devir-d4b2-ortak.mjs");
+const { YIL, yenileVerisi, yenileBaslat, yenileBekle } = await imp("test/fixtures/d4c2-yenile-ortak.mjs");
+const { createUser, removeTestDir } = await imp("test/helpers.mjs");
+const side = await boot({ now: NOW });
+const result = {};
+const t0 = Date.now();
+const log = msg => console.error(`[${((Date.now() - t0) / 1000).toFixed(1)} sn] ${msg}`);
+log("açıldı");
+const cut = (value, n = 1500) => {
+  const s = JSON.stringify(value);
+  return s.length > n ? `${s.slice(0, n)} …(${s.length} karakter)` : value;
+};
+try {
+  const api = side.api;
+  const company = (await must("002", api.post("/api/companies", { name: "Örnek Şirketi" }))).company.id;
+  const ids = await yenileVerisi(api, company);
+  const post = (label, url, body) => must(label, api.post(at(url, company), body));
+  await api.post(at("/api/workspace/bank/setup/dismiss", company), {});
+  const bank = (await post("banka", "/api/workspace/bank/accounts", { bankName: "Ziraat Bankası", name: "Tahsil Hesabı", kind: "demand", currency: "TRY", useCheque: true, useNote: true, opening: { date: "2026-01-01", amount: "0", confirmed: true } })).id;
+  const cheque = (await post("çek", "/api/workspace/cheques", { direction: "in", instrument: "cheque", accountId: ids.c3, amount: "300", issueDate: "2026-11-10", dueDate: "2027-01-25", serialNo: "GRD-1", bank: "Ziraat" })).id;
+  await post("tahsile", `/api/workspace/cheques/${cheque}/actions`, { action: "bank-deposit", date: "2026-12-10", bankAccountId: bank, method: "cash", cashForce: true });
+  const done = await takas(api, { company });
+  log('result.takas');
+  result.takas = done.job.state;
+  log('result.arsivBilgi_yonetici');
+  result.arsivBilgi_yonetici = await must("arşiv bilgisi", api.get("/api/admin/devir/arsiv-bilgi"));
+  const user = await createUser(side.server, api, { username: "ornek-muhasebe", role: "muhasebe", password: "Muhasebe-2026!" });
+  result.arsivBilgi_muhasebe = (await user.get("/api/admin/devir/arsiv-bilgi")).data;
+  const chq = await must("çek", api.get(at(`/api/workspace/cheques/${cheque}`, company)));
+  log('result.cek_collection');
+  result.cek_collection = chq.collection;
+  const rep = await must("rapor", api.get(`/api/admin/devir/rapor?company=${company}`));
+  log('result.devirRaporu');
+  result.devirRaporu = { ...rep, rapor: rep.rapor ? { title: rep.rapor.title, bolumler: Object.keys(rep.rapor) } : null };
+  const sel = await must("seçici", api.get(at(`/api/workspace/invoices?tab=all&status=issued&pay=open&side=sale&account=${ids.c3}&limit=200`, company)));
+  log('result.secici_devirKalemleri');
+  result.secici_devirKalemleri = sel.devirKalemleri;
+  const backups = await must("yedekler", api.get("/api/admin/devir/backups"));
+  result.devirYedekleri = cut(backups.backups.filter(item => (item.company?.id || item.companyId) === company), 1200);
+  const info = await must("geri al ön bilgi", api.get(`/api/admin/devir/geri-al/on-bilgi?company=${company}`));
+  log('result.geriAlOnBilgi');
+  result.geriAlOnBilgi = cut(info, 2500);
+  const inv = await must("arşiv fatura", api.get(`${at(`/api/workspace/invoices/${ids.inv}`, company)}&hofArchive=${YIL}`));
+  result.arsivFatura_bayraklar = Object.fromEntries(Object.entries(inv.invoice || inv).filter(([key]) => /^can[A-Z]|^editable$/.test(key)));
+  const job = await yenileBaslat(api, company);
+  log('result.yenileOturum');
+  result.yenileOturum = cut(job, 2500);
+  const second = await api.post("/api/admin/devir/yenile", { company, gerekce: "Aralık düzeltmesi", uyari: true });
+  result.yenileOturumdaIkinci = { status: second.status, data: cut(second.data, 1200) };
+  const stop = await api.post(`/api/admin/devir/yenile/${job.id}/vazgec`, {});
+  result.vazgec = { status: stop.status };
+  log('result.vazgecSonrasi');
+  result.vazgecSonrasi = cut(await yenileBekle(api, job.id, item => item.state !== "oturum" && item.state !== "running"), 2500);
+} finally {
+  writeFileSync(out, JSON.stringify(result, null, 2));
+  await side.server.app.close().catch(() => {});
+  removeTestDir(side.server.root);
+}
+console.log("tamam", Object.keys(result).join(", "));

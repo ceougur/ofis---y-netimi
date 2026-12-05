@@ -1,0 +1,16 @@
+kod /dev/shm/d4c2-eski/kod (eski) · TZ UTC · yük 1.73 1.40 1.31
+taslak silme: 424 taslak, 0 başarısız (hazırlık)
+mahsup: 51 ay yazıldı
+ön izleme done 13893 ms · DURDURUR []
+takas done 43274 ms 
+seçilen: {"bigCustomer":"account-3a242abd-c8f7-43a7-842c-efa084fc8841","depositCheque":"cheque-8a418bed-9e57-4c29-85fa-9656b7f1c968","bigAccount":"account-caf2ff1d-4d85-4508-a41f-248ddfae844d","kalem":7}
+cekKarti: 200 · ms 4429 / 3 / 1 / 1 / 1 / 1 / 1 / 1 / 1 / 1 / 1 / 1 / 1 / 1 / 1 (medyan 1) · döngü en çok 4425 · özet 40dd3625f630c55e
+cekListesi: 200 · ms 94 / 89 / 87 / 84 / 86 / 92 / 87 / 87 / 87 / 88 / 89 / 90 / 87 / 91 / 96 (medyan 88) · döngü en çok 92 · özet 35c7caa3233c789e
+secici: 200 · ms 3 / 1 / 1 / 1 / 1 / 1 / 1 / 1 / 1 / 1 / 1 / 1 / 1 / 1 / 1 (medyan 1) · döngü en çok 0 · özet 572dfbe7e2885ee3
+faturaListesi: 200 · ms 1 / 1 / 1 / 1 / 1 / 1 / 1 / 1 / 1 / 1 / 1 / 1 / 1 / 1 / 1 (medyan 1) · döngü en çok 0 · özet 572dfbe7e2885ee3
+arsivCariDetay: 200 · ms 456 / 97 / 97 / 99 / 96 / 96 / 96 / 98 / 97 / 96 / 96 / 96 / 101 / 95 / 97 (medyan 97) · döngü en çok 123 · özet c67472d48aeeaea0
+arsivFaturaListesi: 200 · ms 7954 / 421 / 437 / 434 / 429 / 485 / 499 / 526 / 523 / 516 / 528 / 465 / 439 / 467 / 507 (medyan 485) · döngü en çok 520 · özet ae238725ad9d8372
+arsivGenelBakis: 200 · ms 2292 / 108 / 107 / 106 / 105 / 102 / 101 / 99 / 102 / 101 / 100 / 117 / 114 / 115 / 115 (medyan 106) · döngü en çok 2290 · özet 8ab25614a7a78741
+geriAlOnBilgi: 200 · ms 624 / 689 / 663 / 629 / 613 / 574 / 603 / 597 / 612 / 591 / 534 / 591 / 539 / 532 / 597 (medyan 597) · döngü en çok 10 · özet 3187ec1066cac27c
+devirYedekleri: 200 · ms 2 / 1 / 1 / 1 / 1 / 1 / 3 / 1 / 1 / 1 / 1 / 1 / 1 / 3 / 1 (medyan 1) · döngü en çok 0 · özet 1f03d657cd2949d7
+yük (sonda) 1.51 1.38 1.30

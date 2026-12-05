@@ -27,8 +27,13 @@ export function fiksturGunu() {
 }
 export const saatOf = today => ({ time: `${today}T12:00:00+03:00`, fixed: true });
 
-/** 2.5.1'in gerçek koduyla durum kurar: fisSayisi 1 ya da 2; kilit = son kilit günü. */
-export async function kur251({ fisSayisi, kilit }) {
+/**
+ * 2.5.1'in gerçek koduyla durum kurar: fisSayisi 1 ya da 2; kilit = son kilit günü.
+ * 2.5.2 KİLİT TUR 4b-2 (BM-DKK4B1-1 (1) — "aynı günü düzelten iki fiş"): ayniGun = true → F1'den sonra 2.5.1'de kilit KALDIRILIR ve 31.12.2025'e yeniden konur; 2.5.1'in ön izlemesi
+ * (BM-SONDA-K1) 01.01.2026 tarihli İKİNCİ fişi önerir ve yazılır → iki etkin fiş AYNI günü (31.12.2025) düzeltir. 2.5.1 müşterisinin verisinde olabilir (2.5.1 kilit kaldırmayı
+ * reddetmiyordu).
+ */
+export async function kur251({ fisSayisi, kilit, ayniGun = false }) {
   const today = fiksturGunu();
   const fixture = unpackFixture(FIXTURE);
   const server = await bootVersion(ESKI, { dataDir: fixture.dataDir, backupDir: fixture.backupDir, maxCompanies: 10, now: saatOf(today), integrityScan: false });
@@ -54,6 +59,11 @@ export async function kur251({ fisSayisi, kilit }) {
     };
     assert.equal(lockOf(), "2025-12-31", "fikstür kilidi 31.12.2025");
     await post();
+    if (ayniGun) {
+      await lock("");
+      await lock("2025-12-31");
+      await post();
+    }
     if (fisSayisi === 2) {
       await lock("2025-10-31");
       await post();

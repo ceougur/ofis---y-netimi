@@ -1,0 +1,10 @@
+// D4c TUR 2 — Devri Yenile iletilerinin rapora girecek metni (ayrıntılı örnekle). Çağrı: node iletiler-uret.mjs <kod kökü>
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+const root = process.argv[2];
+const iletiler = await import(pathToFileURL(path.join(root, "server/lib/devir/iletiler.mjs")).href);
+const ayrinti = { sirket: "002 · Örnek", yil: "2026", kesim: "2026-12-31", adet: 2, tablolar: [{ tablo: "cash_entries", adet: 1 }], kirmizi: ["kasa"], kalemler: [{ tur: "evrak", yeni: 1, simdiki: 2 }], kayitlar: [{ tablo: "accounts", satir: "a", neden: "iki-yerde-degisti" }], cakisma: [{ satirlar: [{ tablo: "account_entries", tarih: "2027-01-10", tur: "in", minor: 80000 }], bagliMinor: 80000, yeniMinor: 60000, eskiMinor: 100000, kalem: "devir-2026-kalem-inv:x", neden: "tutar-dustu" }] };
+for (const kod of iletiler.DEVIR_YENILE_KODLARI) {
+  const ileti = iletiler.devirYenileIletisi(kod, ayrinti);
+  console.log(`- **${ileti.kod || `yenile:${kod}`}** (${ileti.baslik}) — ${ileti.metin}`);
+}

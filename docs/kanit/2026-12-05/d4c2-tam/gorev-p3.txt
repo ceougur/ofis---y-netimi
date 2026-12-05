@@ -1,0 +1,12 @@
+kopya: 8f38dc0b8 2. · kirli: 0 · başta yük 3.09 4.05 4.00
+=== parça 3: dosya 405–606 / 809 (202) · başla 04:55:13 · yük 3.09 4.05 4.00 · ilk test/guvenilirlik-221-goc.test.mjs · son test/s231-grup-adi-turkce-250.test.mjs
+=== parça 3 çıkış 0 bitiş 05:32:33 · sonda yük 7.28 7.23 5.09
+# tests 2060
+# pass 2060
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+[kanit] d4c2-tam-p3: GEÇTİ · çıkış 0 · 2060/2060 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 8f38dc0 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+
+[exited with code 0]

@@ -4260,16 +4260,6 @@
   },
   {
    "senaryo": "d71-c5c-mahsup-kilit-komsular",
-   "anahtar": "adim:mm:neden",
-   "beklenen": "S-KSEML-1",
-   "program": "kod:yok",
-   "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
-   "kural": "§46 Y34-4 S-KSEML-1 = A: Mahsup Et faturanın bağsız tahsilattan / ödemeden SONRA kalan açığını aşamaz (ret kümesi: tür + neden kodu)",
-   "paket": "eşleme",
-   "not": "2.5.2 ayrımı (BM-252-YA-2): S-KSEML-1 = A YANITLANDI; program 'Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.' 409 ile reddediyor (API günlüğü okundu); sürücü Mahsup Et'te ret nedenini okumuyor — KC-35 sürücü eşlemesi 2 · değer değişti: program \"okunamadı\" / kâhin \"S-KSEML-1\" → program \"kod:yok\" / kâhin \"S-KSEML-1\""
-  },
-  {
-   "senaryo": "d71-c5c-mahsup-kilit-komsular",
    "anahtar": "k1:kart:KIK:odenen",
    "beklenen": 30000,
    "program": 0,
@@ -4285,8 +4275,8 @@
    "program": 0,
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen)",
-   "paket": "KİLİT TUR 4b-2: S-KLDK-2",
-   "not": "2.5.2 SE2 elle: KC-35 §47 Y35-13 S-KLDK-2 = A (kilitten SONRA yazılmış, kilitli faturaya bağlı iade kartı KÜÇÜLTMEZ) kâhinde; program henüz küçültüyor — kodu KİLİT TUR 4b-2'de (muhasebe sürücüsünde s158 aynı paket)"
+   "paket": "K1–K5 birleşik tur",
+   "not": "İKİ PAKET (KİLİT TUR 4b-2, 04.12.2026, BM-DKKCSE-1 DÜŞÜK-6): S-KLDK-2'nin tek borç sırası kısmı bu turda yazıldı (d79 kapandı); bu senaryoda kalan fark kartın iade KAYDEDİLİRKEN küçülmesi (iadenin kesilen taksiti 'ödenen' sayılmıyor) — o yazma yolu S-KS35-2'nin (server/routes/invoices.mjs ownTarget / ownCard), 4b-2'nin dosya sınırı dışında → BAŞ MİMAR KARARI GEREKİYOR 2 (öneri yaması docs/kanit/2026-12-04/kilit4b2-bm2-oneri-yamasi.txt) + K1–K5 birleşik tur (kartın gösterdiği Toplam / Ödenen). Kayıt ikisi de girince kapanır; yalnız biri girerse değeri değişir (yeniden ayrıştırılır)."
   },
   {
    "senaryo": "d71-c5c-mahsup-kilit-komsular",
@@ -4295,8 +4285,8 @@
    "program": "okunamadı",
    "sinif": "BULGU KULLANICI · SINIF DIŞI",
    "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen)",
-   "paket": "KİLİT TUR 4b-2: S-KLDK-2",
-   "not": "2.5.2 SE2 elle: KC-35 §47 Y35-13 S-KLDK-2 = A (kilitten SONRA yazılmış, kilitli faturaya bağlı iade kartı KÜÇÜLTMEZ) kâhinde; program henüz küçültüyor — kodu KİLİT TUR 4b-2'de (muhasebe sürücüsünde s158 aynı paket)"
+   "paket": "K1–K5 birleşik tur",
+   "not": "İKİ PAKET (KİLİT TUR 4b-2, 04.12.2026, BM-DKKCSE-1 DÜŞÜK-6): S-KLDK-2'nin tek borç sırası kısmı bu turda yazıldı (d79 kapandı); bu senaryoda kalan fark kartın iade KAYDEDİLİRKEN küçülmesi (iadenin kesilen taksiti 'ödenen' sayılmıyor) — o yazma yolu S-KS35-2'nin (server/routes/invoices.mjs ownTarget / ownCard), 4b-2'nin dosya sınırı dışında → BAŞ MİMAR KARARI GEREKİYOR 2 (öneri yaması docs/kanit/2026-12-04/kilit4b2-bm2-oneri-yamasi.txt) + K1–K5 birleşik tur (kartın gösterdiği Toplam / Ödenen). Kayıt ikisi de girince kapanır; yalnız biri girerse değeri değişir (yeniden ayrıştırılır)."
   },
   {
    "senaryo": "d71-c5c-mahsup-kilit-komsular",
@@ -4305,8 +4295,8 @@
    "program": "okunamadı",
    "sinif": "BULGU KULLANICI · SINIF DIŞI",
    "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen)",
-   "paket": "KİLİT TUR 4b-2: S-KLDK-2",
-   "not": "2.5.2 SE2 elle: KC-35 §47 Y35-13 S-KLDK-2 = A (kilitten SONRA yazılmış, kilitli faturaya bağlı iade kartı KÜÇÜLTMEZ) kâhinde; program henüz küçültüyor — kodu KİLİT TUR 4b-2'de (muhasebe sürücüsünde s158 aynı paket)"
+   "paket": "K1–K5 birleşik tur",
+   "not": "İKİ PAKET (KİLİT TUR 4b-2, 04.12.2026, BM-DKKCSE-1 DÜŞÜK-6): S-KLDK-2'nin tek borç sırası kısmı bu turda yazıldı (d79 kapandı); bu senaryoda kalan fark kartın iade KAYDEDİLİRKEN küçülmesi (iadenin kesilen taksiti 'ödenen' sayılmıyor) — o yazma yolu S-KS35-2'nin (server/routes/invoices.mjs ownTarget / ownCard), 4b-2'nin dosya sınırı dışında → BAŞ MİMAR KARARI GEREKİYOR 2 (öneri yaması docs/kanit/2026-12-04/kilit4b2-bm2-oneri-yamasi.txt) + K1–K5 birleşik tur (kartın gösterdiği Toplam / Ödenen). Kayıt ikisi de girince kapanır; yalnız biri girerse değeri değişir (yeniden ayrıştırılır)."
   },
   {
    "senaryo": "d71-c5c-mahsup-kilit-komsular",
@@ -4345,8 +4335,8 @@
    "program": 0,
    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
    "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen)",
-   "paket": "KİLİT TUR 4b-2: S-KLDK-2",
-   "not": "2.5.2 SE2 elle: KC-35 §47 Y35-13 S-KLDK-2 = A (kilitten SONRA yazılmış, kilitli faturaya bağlı iade kartı KÜÇÜLTMEZ) kâhinde; program henüz küçültüyor — kodu KİLİT TUR 4b-2'de (muhasebe sürücüsünde s158 aynı paket)"
+   "paket": "K1–K5 birleşik tur",
+   "not": "İKİ PAKET (KİLİT TUR 4b-2, 04.12.2026, BM-DKKCSE-1 DÜŞÜK-6): S-KLDK-2'nin tek borç sırası kısmı bu turda yazıldı (d79 kapandı); bu senaryoda kalan fark kartın iade KAYDEDİLİRKEN küçülmesi (iadenin kesilen taksiti 'ödenen' sayılmıyor) — o yazma yolu S-KS35-2'nin (server/routes/invoices.mjs ownTarget / ownCard), 4b-2'nin dosya sınırı dışında → BAŞ MİMAR KARARI GEREKİYOR 2 (öneri yaması docs/kanit/2026-12-04/kilit4b2-bm2-oneri-yamasi.txt) + K1–K5 birleşik tur (kartın gösterdiği Toplam / Ödenen). Kayıt ikisi de girince kapanır; yalnız biri girerse değeri değişir (yeniden ayrıştırılır)."
   },
   {
    "senaryo": "d71-c5c-mahsup-kilit-komsular",
@@ -4355,8 +4345,8 @@
    "program": "okunamadı",
    "sinif": "BULGU KULLANICI · SINIF DIŞI",
    "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen)",
-   "paket": "KİLİT TUR 4b-2: S-KLDK-2",
-   "not": "2.5.2 SE2 elle: KC-35 §47 Y35-13 S-KLDK-2 = A (kilitten SONRA yazılmış, kilitli faturaya bağlı iade kartı KÜÇÜLTMEZ) kâhinde; program henüz küçültüyor — kodu KİLİT TUR 4b-2'de (muhasebe sürücüsünde s158 aynı paket)"
+   "paket": "K1–K5 birleşik tur",
+   "not": "İKİ PAKET (KİLİT TUR 4b-2, 04.12.2026, BM-DKKCSE-1 DÜŞÜK-6): S-KLDK-2'nin tek borç sırası kısmı bu turda yazıldı (d79 kapandı); bu senaryoda kalan fark kartın iade KAYDEDİLİRKEN küçülmesi (iadenin kesilen taksiti 'ödenen' sayılmıyor) — o yazma yolu S-KS35-2'nin (server/routes/invoices.mjs ownTarget / ownCard), 4b-2'nin dosya sınırı dışında → BAŞ MİMAR KARARI GEREKİYOR 2 (öneri yaması docs/kanit/2026-12-04/kilit4b2-bm2-oneri-yamasi.txt) + K1–K5 birleşik tur (kartın gösterdiği Toplam / Ödenen). Kayıt ikisi de girince kapanır; yalnız biri girerse değeri değişir (yeniden ayrıştırılır)."
   },
   {
    "senaryo": "d71-c5c-mahsup-kilit-komsular",
@@ -4365,8 +4355,8 @@
    "program": "okunamadı",
    "sinif": "BULGU KULLANICI · SINIF DIŞI",
    "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat · §27 Y16-8 S158 A: iade / Değersiz tahsilat değildir (her kartta) — kapattıkları kısım 'Tahsil Edilen' / 'Ödenen' sayılmaz (Kalan aynen)",
-   "paket": "KİLİT TUR 4b-2: S-KLDK-2",
-   "not": "2.5.2 SE2 elle: KC-35 §47 Y35-13 S-KLDK-2 = A (kilitten SONRA yazılmış, kilitli faturaya bağlı iade kartı KÜÇÜLTMEZ) kâhinde; program henüz küçültüyor — kodu KİLİT TUR 4b-2'de (muhasebe sürücüsünde s158 aynı paket)"
+   "paket": "K1–K5 birleşik tur",
+   "not": "İKİ PAKET (KİLİT TUR 4b-2, 04.12.2026, BM-DKKCSE-1 DÜŞÜK-6): S-KLDK-2'nin tek borç sırası kısmı bu turda yazıldı (d79 kapandı); bu senaryoda kalan fark kartın iade KAYDEDİLİRKEN küçülmesi (iadenin kesilen taksiti 'ödenen' sayılmıyor) — o yazma yolu S-KS35-2'nin (server/routes/invoices.mjs ownTarget / ownCard), 4b-2'nin dosya sınırı dışında → BAŞ MİMAR KARARI GEREKİYOR 2 (öneri yaması docs/kanit/2026-12-04/kilit4b2-bm2-oneri-yamasi.txt) + K1–K5 birleşik tur (kartın gösterdiği Toplam / Ödenen). Kayıt ikisi de girince kapanır; yalnız biri girerse değeri değişir (yeniden ayrıştırılır)."
   },
   {
    "senaryo": "d71-c5c-mahsup-kilit-komsular",
@@ -4377,176 +4367,6 @@
    "kural": "B1.3 kart tutarı = tablodaki kalan",
    "paket": "K1–K5 birleşik tur",
    "not": "İKİ PAKET (ana oturum 04.12.2026, BM-SE2-1 (4) fark dökümü): program 30000 ↔ kâhin 90000 farkının 30000 ↔ 60000 kısmı bu paketin (K1–K5 birleşik tur: kartın gösterdiği Toplam — S234 küçülmesi); 60000 → 90000 artışı KİLİT TUR 4b-2: S-KLDK-2'nin (KC-35 Y35-13 (a): kilitten sonra yazılan bağlı iade kartı küçültmez — aynı senaryonun KIK taksit ödenen kayıtları o pakette). Kayıt ikisi de kapanınca kapanır; yalnız biri kapanırsa değeri değişir. 2.5.2 ayrımı (2.5.1 BM-KS-2): kilit paketi tur 2 kodunda yeniden koşuldu (02.12, iki TZ bayt bayt aynı; kanıt docs/kanit/2026-12-02/ana-yk1/yk1-d71-kilit2-*) — fark SÜRÜYOR (kapanan 0, yeni 0); kartın gösterdiği Toplam / Ödenen (Kalan iki tarafta aynı) → K1–K5 birleşik tur; para kuralı gerekirse ders 43 sorusu o turda. Önceki not: kseml ayrımı: S234 kart küçülmesi (§36 Y24-); kilitsiz varyantta ve v2.5.0'da da aynı (kseml-v71, kseml-v71-v250) — BAŞ MİMAR · değer değişti: program 30000 / kâhin 60000 → program 30000 / kâhin 90000"
-  },
-  {
-   "senaryo": "d74-c5c-kseml-mahsup-acik-siniri",
-   "anahtar": "adim:n1m:neden",
-   "beklenen": "S-KSEML-1",
-   "program": "kod:yok",
-   "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
-   "kural": "§46 Y34-4 S-KSEML-1 = A: Mahsup Et faturanın bağsız tahsilattan / ödemeden SONRA kalan açığını aşamaz (ret kümesi: tür + neden kodu)",
-   "paket": "eşleme",
-   "not": "2.5.2 ayrımı (BM-252-YA-1): program bu adımı 409 ile kararlarla aynı nedenle reddediyor (API günlüğü okundu); sürücü ret nedenini bu adım türünde okumuyor — KC-35 sürücü eşlemesi 2 · değer değişti: program \"okunamadı\" / kâhin \"S-KSEML-1\" → program \"kod:yok\" / kâhin \"S-KSEML-1\""
-  },
-  {
-   "senaryo": "d74-c5c-kseml-mahsup-acik-siniri",
-   "anahtar": "adim:n3m:neden",
-   "beklenen": "S-KSEML-1",
-   "program": "kod:yok",
-   "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
-   "kural": "§46 Y34-4 S-KSEML-1 = A: Mahsup Et faturanın bağsız tahsilattan / ödemeden SONRA kalan açığını aşamaz (ret kümesi: tür + neden kodu)",
-   "paket": "eşleme",
-   "not": "2.5.2 ayrımı (BM-252-YA-1): program bu adımı 409 ile kararlarla aynı nedenle reddediyor (API günlüğü okundu); sürücü ret nedenini bu adım türünde okumuyor — KC-35 sürücü eşlemesi 2 · değer değişti: program \"okunamadı\" / kâhin \"S-KSEML-1\" → program \"kod:yok\" / kâhin \"S-KSEML-1\""
-  },
-  {
-   "senaryo": "d74-c5c-kseml-mahsup-acik-siniri",
-   "anahtar": "adim:n4m1:neden",
-   "beklenen": "S-KSEML-1",
-   "program": "kod:yok",
-   "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
-   "kural": "§46 Y34-4 S-KSEML-1 = A: Mahsup Et faturanın bağsız tahsilattan / ödemeden SONRA kalan açığını aşamaz (ret kümesi: tür + neden kodu)",
-   "paket": "eşleme",
-   "not": "2.5.2 ayrımı (BM-252-YA-1): program bu adımı 409 ile kararlarla aynı nedenle reddediyor (API günlüğü okundu); sürücü ret nedenini bu adım türünde okumuyor — KC-35 sürücü eşlemesi 2 · değer değişti: program \"okunamadı\" / kâhin \"S-KSEML-1\" → program \"kod:yok\" / kâhin \"S-KSEML-1\""
-  },
-  {
-   "senaryo": "d74-c5c-kseml-mahsup-acik-siniri",
-   "anahtar": "adim:n5m1:neden",
-   "beklenen": "S-KSEML-1",
-   "program": "kod:yok",
-   "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
-   "kural": "§46 Y34-4 S-KSEML-1 = A: Mahsup Et faturanın bağsız tahsilattan / ödemeden SONRA kalan açığını aşamaz (ret kümesi: tür + neden kodu)",
-   "paket": "eşleme",
-   "not": "2.5.2 ayrımı (BM-252-YA-1): program bu adımı 409 ile kararlarla aynı nedenle reddediyor (API günlüğü okundu); sürücü ret nedenini bu adım türünde okumuyor — KC-35 sürücü eşlemesi 2 · değer değişti: program \"okunamadı\" / kâhin \"S-KSEML-1\" → program \"kod:yok\" / kâhin \"S-KSEML-1\""
-  },
-  {
-   "senaryo": "d74-c5c-kseml-mahsup-acik-siniri",
-   "anahtar": "adim:n7m:neden",
-   "beklenen": "S-KSEML-1",
-   "program": "kod:yok",
-   "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
-   "kural": "§46 Y34-4 S-KSEML-1 = A: Mahsup Et faturanın bağsız tahsilattan / ödemeden SONRA kalan açığını aşamaz (ret kümesi: tür + neden kodu)",
-   "paket": "eşleme",
-   "not": "2.5.2 ayrımı (BM-252-YA-1): program bu adımı 409 ile kararlarla aynı nedenle reddediyor (API günlüğü okundu); sürücü ret nedenini bu adım türünde okumuyor — KC-35 sürücü eşlemesi 2 · değer değişti: program \"okunamadı\" / kâhin \"S-KSEML-1\" → program \"kod:yok\" / kâhin \"S-KSEML-1\""
-  },
-  {
-   "senaryo": "d75-c5c-kilit-ileri-zincir",
-   "anahtar": "k1:fatura:MHA:acik",
-   "beklenen": 0,
-   "program": 1000000,
-   "sinif": "BULGU PLAN · SINIF DIŞI",
-   "kural": "S1 borç tarafı: alış faturası açığı = tutar − bağlı ödeme − en eskiden dağıtılan bağsız ödeme (KS9: Alış İadesi bağsız ödeme; tedarikçinin bağsız Tahsilat'ı önce K-b FIFO'sunda (alacak tarafı + açık alış iadesi notu), artanı kapatıcı alış iadesinin geri tahsilatı — KS8.1 simetri, kapattığı açık yeniden açılır)",
-   "paket": "KİLİT TUR 4b-2: S-K3-1",
-   "not": "2.5.2 SE2 elle: S-K3-1 = A YANITLANDI (KC-35 Y35-12; muhasebe İ15-7 s159: MHA 0, MHF3 0) — Mahsup Et kilitten sonra; program 409 'Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.' (kodsuz) — kodu KİLİT TUR 4b-2'de (önceki etiket 'Kilit paketi') · önceki not: 2.5.2 kilit birleşimi (kilit paketi tur 3 raporu §9 G2 — Mahsup Et + kilit): kilit tur 2–3 kodunda MHA (alış faturası) açık 10.000 kalıyor, kâhin 0 — S-K3-1 (KAPAMA kuralı, ders 43) kullanıcıya SORULDU (02.12 18:24 UTC); A (öneri, kâhinin okuması) seçilirse kilit paketinin sonraki küçük turunda kod, B / C seçilirse kâhin bakımı / bilinen sınır. Yanıta kadar kod ve kâhin DEĞİŞMEZ (aynı kural ailesinin MHF3 satırları da bu pakette)."
-  },
-  {
-   "senaryo": "d75-c5c-kilit-ileri-zincir",
-   "anahtar": "k1:fatura:MHA:gosterilen",
-   "beklenen": 0,
-   "program": 1000000,
-   "sinif": "BULGU PLAN · 2.5.0 kararıyla değişen",
-   "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
-   "paket": "KİLİT TUR 4b-2: S-K3-1",
-   "not": "2.5.2 SE2 elle: S-K3-1 = A YANITLANDI (KC-35 Y35-12; muhasebe İ15-7 s159: MHA 0, MHF3 0) — Mahsup Et kilitten sonra; program 409 'Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.' (kodsuz) — kodu KİLİT TUR 4b-2'de (önceki etiket 'Kilit paketi') · önceki not: 2.5.2 kilit birleşimi (kilit paketi tur 3 raporu §9 G2 — Mahsup Et + kilit): kilit tur 2–3 kodunda MHA (alış faturası) açık 10.000 kalıyor, kâhin 0 — S-K3-1 (KAPAMA kuralı, ders 43) kullanıcıya SORULDU (02.12 18:24 UTC); A (öneri, kâhinin okuması) seçilirse kilit paketinin sonraki küçük turunda kod, B / C seçilirse kâhin bakımı / bilinen sınır. Yanıta kadar kod ve kâhin DEĞİŞMEZ (aynı kural ailesinin MHF3 satırları da bu pakette)."
-  },
-  {
-   "senaryo": "d75-c5c-kilit-ileri-zincir",
-   "anahtar": "k1:fatura:MHA:liste:gosterilen",
-   "beklenen": 0,
-   "program": 1000000,
-   "sinif": "BULGU PLAN · 2.5.0 kararıyla değişen",
-   "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
-   "paket": "KİLİT TUR 4b-2: S-K3-1",
-   "not": "2.5.2 SE2 elle: S-K3-1 = A YANITLANDI (KC-35 Y35-12; muhasebe İ15-7 s159: MHA 0, MHF3 0) — Mahsup Et kilitten sonra; program 409 'Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.' (kodsuz) — kodu KİLİT TUR 4b-2'de (önceki etiket 'Kilit paketi') · önceki not: 2.5.2 kilit birleşimi (kilit paketi tur 3 raporu §9 G2 — Mahsup Et + kilit): kilit tur 2–3 kodunda MHA (alış faturası) açık 10.000 kalıyor, kâhin 0 — S-K3-1 (KAPAMA kuralı, ders 43) kullanıcıya SORULDU (02.12 18:24 UTC); A (öneri, kâhinin okuması) seçilirse kilit paketinin sonraki küçük turunda kod, B / C seçilirse kâhin bakımı / bilinen sınır. Yanıta kadar kod ve kâhin DEĞİŞMEZ (aynı kural ailesinin MHF3 satırları da bu pakette)."
-  },
-  {
-   "senaryo": "d75-c5c-kilit-ileri-zincir",
-   "anahtar": "k1:fatura:MHF3:acik",
-   "beklenen": 0,
-   "program": 1000000,
-   "sinif": "BULGU BAŞ MİMAR · 2.5.0 kararıyla değişen",
-   "kural": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) · S1 elle kayıtla tek kuyruk",
-   "paket": "KİLİT TUR 4b-2: S-K3-1",
-   "not": "2.5.2 SE2 elle: S-K3-1 = A YANITLANDI (KC-35 Y35-12; muhasebe İ15-7 s159: MHA 0, MHF3 0) — Mahsup Et kilitten sonra; program 409 'Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.' (kodsuz) — kodu KİLİT TUR 4b-2'de (önceki etiket 'Kilit paketi') · önceki not: 2.5.2 ayrımı: kilit zinciri (S-T4-1-K / -İ = A, SK-65 = A, Y34-4); kilit paketi tur 2 kodunda da FARKLI — kilit paketinin birleşiminde kâhin karşılaştırmasıyla ele alınır (sonraki kilit turu ya da soru; ölçüm docs/kanit/2026-12-02/ana-yk1/d75-kilit2)"
-  },
-  {
-   "senaryo": "d75-c5c-kilit-ileri-zincir",
-   "anahtar": "k1:fatura:MHF3:gosterilen",
-   "beklenen": 0,
-   "program": 1000000,
-   "sinif": "BULGU BAŞ MİMAR · 2.5.0 kararıyla değişen",
-   "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
-   "paket": "KİLİT TUR 4b-2: S-K3-1",
-   "not": "2.5.2 SE2 elle: S-K3-1 = A YANITLANDI (KC-35 Y35-12; muhasebe İ15-7 s159: MHA 0, MHF3 0) — Mahsup Et kilitten sonra; program 409 'Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.' (kodsuz) — kodu KİLİT TUR 4b-2'de (önceki etiket 'Kilit paketi') · önceki not: 2.5.2 ayrımı: kilit zinciri (S-T4-1-K / -İ = A, SK-65 = A, Y34-4); kilit paketi tur 2 kodunda da FARKLI — kilit paketinin birleşiminde kâhin karşılaştırmasıyla ele alınır (sonraki kilit turu ya da soru; ölçüm docs/kanit/2026-12-02/ana-yk1/d75-kilit2)"
-  },
-  {
-   "senaryo": "d75-c5c-kilit-ileri-zincir",
-   "anahtar": "k1:fatura:MHF3:liste:gosterilen",
-   "beklenen": 0,
-   "program": 1000000,
-   "sinif": "BULGU BAŞ MİMAR · 2.5.0 kararıyla değişen",
-   "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
-   "paket": "KİLİT TUR 4b-2: S-K3-1",
-   "not": "2.5.2 SE2 elle: S-K3-1 = A YANITLANDI (KC-35 Y35-12; muhasebe İ15-7 s159: MHA 0, MHF3 0) — Mahsup Et kilitten sonra; program 409 'Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.' (kodsuz) — kodu KİLİT TUR 4b-2'de (önceki etiket 'Kilit paketi') · önceki not: 2.5.2 ayrımı: kilit zinciri (S-T4-1-K / -İ = A, SK-65 = A, Y34-4); kilit paketi tur 2 kodunda da FARKLI — kilit paketinin birleşiminde kâhin karşılaştırmasıyla ele alınır (sonraki kilit turu ya da soru; ölçüm docs/kanit/2026-12-02/ana-yk1/d75-kilit2)"
-  },
-  {
-   "senaryo": "d75-c5c-kilit-ileri-zincir",
-   "anahtar": "k2:fatura:MHA:acik",
-   "beklenen": 0,
-   "program": 1000000,
-   "sinif": "BULGU PLAN · SINIF DIŞI",
-   "kural": "S1 borç tarafı: alış faturası açığı = tutar − bağlı ödeme − en eskiden dağıtılan bağsız ödeme (KS9: Alış İadesi bağsız ödeme; tedarikçinin bağsız Tahsilat'ı önce K-b FIFO'sunda (alacak tarafı + açık alış iadesi notu), artanı kapatıcı alış iadesinin geri tahsilatı — KS8.1 simetri, kapattığı açık yeniden açılır)",
-   "paket": "KİLİT TUR 4b-2: S-K3-1",
-   "not": "2.5.2 SE2 elle: S-K3-1 = A YANITLANDI (KC-35 Y35-12; muhasebe İ15-7 s159: MHA 0, MHF3 0) — Mahsup Et kilitten sonra; program 409 'Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.' (kodsuz) — kodu KİLİT TUR 4b-2'de (önceki etiket 'Kilit paketi') · önceki not: 2.5.2 kilit birleşimi (kilit paketi tur 3 raporu §9 G2 — Mahsup Et + kilit): kilit tur 2–3 kodunda MHA (alış faturası) açık 10.000 kalıyor, kâhin 0 — S-K3-1 (KAPAMA kuralı, ders 43) kullanıcıya SORULDU (02.12 18:24 UTC); A (öneri, kâhinin okuması) seçilirse kilit paketinin sonraki küçük turunda kod, B / C seçilirse kâhin bakımı / bilinen sınır. Yanıta kadar kod ve kâhin DEĞİŞMEZ (aynı kural ailesinin MHF3 satırları da bu pakette)."
-  },
-  {
-   "senaryo": "d75-c5c-kilit-ileri-zincir",
-   "anahtar": "k2:fatura:MHA:gosterilen",
-   "beklenen": 0,
-   "program": 1000000,
-   "sinif": "BULGU PLAN · 2.5.0 kararıyla değişen",
-   "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
-   "paket": "KİLİT TUR 4b-2: S-K3-1",
-   "not": "2.5.2 SE2 elle: S-K3-1 = A YANITLANDI (KC-35 Y35-12; muhasebe İ15-7 s159: MHA 0, MHF3 0) — Mahsup Et kilitten sonra; program 409 'Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.' (kodsuz) — kodu KİLİT TUR 4b-2'de (önceki etiket 'Kilit paketi') · önceki not: 2.5.2 kilit birleşimi (kilit paketi tur 3 raporu §9 G2 — Mahsup Et + kilit): kilit tur 2–3 kodunda MHA (alış faturası) açık 10.000 kalıyor, kâhin 0 — S-K3-1 (KAPAMA kuralı, ders 43) kullanıcıya SORULDU (02.12 18:24 UTC); A (öneri, kâhinin okuması) seçilirse kilit paketinin sonraki küçük turunda kod, B / C seçilirse kâhin bakımı / bilinen sınır. Yanıta kadar kod ve kâhin DEĞİŞMEZ (aynı kural ailesinin MHF3 satırları da bu pakette)."
-  },
-  {
-   "senaryo": "d75-c5c-kilit-ileri-zincir",
-   "anahtar": "k2:fatura:MHA:liste:gosterilen",
-   "beklenen": 0,
-   "program": 1000000,
-   "sinif": "BULGU PLAN · 2.5.0 kararıyla değişen",
-   "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
-   "paket": "KİLİT TUR 4b-2: S-K3-1",
-   "not": "2.5.2 SE2 elle: S-K3-1 = A YANITLANDI (KC-35 Y35-12; muhasebe İ15-7 s159: MHA 0, MHF3 0) — Mahsup Et kilitten sonra; program 409 'Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.' (kodsuz) — kodu KİLİT TUR 4b-2'de (önceki etiket 'Kilit paketi') · önceki not: 2.5.2 kilit birleşimi (kilit paketi tur 3 raporu §9 G2 — Mahsup Et + kilit): kilit tur 2–3 kodunda MHA (alış faturası) açık 10.000 kalıyor, kâhin 0 — S-K3-1 (KAPAMA kuralı, ders 43) kullanıcıya SORULDU (02.12 18:24 UTC); A (öneri, kâhinin okuması) seçilirse kilit paketinin sonraki küçük turunda kod, B / C seçilirse kâhin bakımı / bilinen sınır. Yanıta kadar kod ve kâhin DEĞİŞMEZ (aynı kural ailesinin MHF3 satırları da bu pakette)."
-  },
-  {
-   "senaryo": "d75-c5c-kilit-ileri-zincir",
-   "anahtar": "k2:fatura:MHF3:acik",
-   "beklenen": 0,
-   "program": 1000000,
-   "sinif": "BULGU BAŞ MİMAR · 2.5.0 kararıyla değişen",
-   "kural": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) · S1 elle kayıtla tek kuyruk",
-   "paket": "KİLİT TUR 4b-2: S-K3-1",
-   "not": "2.5.2 SE2 elle: S-K3-1 = A YANITLANDI (KC-35 Y35-12; muhasebe İ15-7 s159: MHA 0, MHF3 0) — Mahsup Et kilitten sonra; program 409 'Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.' (kodsuz) — kodu KİLİT TUR 4b-2'de (önceki etiket 'Kilit paketi') · önceki not: 2.5.2 ayrımı: kilit zinciri (S-T4-1-K / -İ = A, SK-65 = A, Y34-4); kilit paketi tur 2 kodunda da FARKLI — kilit paketinin birleşiminde kâhin karşılaştırmasıyla ele alınır (sonraki kilit turu ya da soru; ölçüm docs/kanit/2026-12-02/ana-yk1/d75-kilit2)"
-  },
-  {
-   "senaryo": "d75-c5c-kilit-ileri-zincir",
-   "anahtar": "k2:fatura:MHF3:gosterilen",
-   "beklenen": 0,
-   "program": 1000000,
-   "sinif": "BULGU BAŞ MİMAR · 2.5.0 kararıyla değişen",
-   "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
-   "paket": "KİLİT TUR 4b-2: S-K3-1",
-   "not": "2.5.2 SE2 elle: S-K3-1 = A YANITLANDI (KC-35 Y35-12; muhasebe İ15-7 s159: MHA 0, MHF3 0) — Mahsup Et kilitten sonra; program 409 'Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.' (kodsuz) — kodu KİLİT TUR 4b-2'de (önceki etiket 'Kilit paketi') · önceki not: 2.5.2 ayrımı: kilit zinciri (S-T4-1-K / -İ = A, SK-65 = A, Y34-4); kilit paketi tur 2 kodunda da FARKLI — kilit paketinin birleşiminde kâhin karşılaştırmasıyla ele alınır (sonraki kilit turu ya da soru; ölçüm docs/kanit/2026-12-02/ana-yk1/d75-kilit2)"
-  },
-  {
-   "senaryo": "d75-c5c-kilit-ileri-zincir",
-   "anahtar": "k2:fatura:MHF3:liste:gosterilen",
-   "beklenen": 0,
-   "program": 1000000,
-   "sinif": "BULGU BAŞ MİMAR · 2.5.0 kararıyla değişen",
-   "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
-   "paket": "KİLİT TUR 4b-2: S-K3-1",
-   "not": "2.5.2 SE2 elle: S-K3-1 = A YANITLANDI (KC-35 Y35-12; muhasebe İ15-7 s159: MHA 0, MHF3 0) — Mahsup Et kilitten sonra; program 409 'Mahsup tutarı faturanın açık tutarını (0,00 TL) aşamaz.' (kodsuz) — kodu KİLİT TUR 4b-2'de (önceki etiket 'Kilit paketi') · önceki not: 2.5.2 ayrımı: kilit zinciri (S-T4-1-K / -İ = A, SK-65 = A, Y34-4); kilit paketi tur 2 kodunda da FARKLI — kilit paketinin birleşiminde kâhin karşılaştırmasıyla ele alınır (sonraki kilit turu ya da soru; ölçüm docs/kanit/2026-12-02/ana-yk1/d75-kilit2)"
   },
   {
    "senaryo": "d77-c5c-pos-iadesi-sus",
@@ -4567,119 +4387,6 @@
    "kural": "K6.3 takvimdeki cari kalemlerinin sayısı",
    "paket": "Cari kâhini 36",
    "not": "2.5.2 SE2 elle: KÂHİN SIZINTISI — §47 Y35-10 (c) kilitli tahsilatın kilitten sonraki POS iadesi kalemini (C4 'Cahit Kilitli POS', i4 100,00 TL) SUSTURUYOR ama genel sayaçları (takvim cari kalem sayısı, projeksiyon cari) 0 yazıyor; program S-KD3-1 = a ile AYRI kalem gösteriyor (1). Program kararla uyumlu — kâhin bakımına girdi (SUS'ta genel sayaç yazılmasın ya da S-KD3-1 = a kâhine yazılsın)"
-  },
-  {
-   "senaryo": "d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade",
-   "anahtar": "k1:cari:S:gecikmis",
-   "beklenen": 0,
-   "program": 30000,
-   "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
-   "kural": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)",
-   "paket": "KİLİT TUR 4b-2: S-KLDK-2",
-   "not": "2.5.2 SE2 elle: KC-35 §47 Y35-13 S-KLDK-2 = A (kilitten SONRA yazılmış, kilitli faturaya bağlı iade kartı KÜÇÜLTMEZ) kâhinde; program henüz küçültüyor — kodu KİLİT TUR 4b-2'de (muhasebe sürücüsünde s158 aynı paket) (d79 kararın kâhin örneği)"
-  },
-  {
-   "senaryo": "d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade",
-   "anahtar": "k1:fatura:SKF2:acik",
-   "beklenen": 0,
-   "program": 30000,
-   "sinif": "İNCELE AJAN · 2.5.0 kararıyla değişen",
-   "kural": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) (ajan ayrıntısı: iade)",
-   "paket": "KİLİT TUR 4b-2: S-KLDK-2",
-   "not": "2.5.2 SE2 elle: KC-35 §47 Y35-13 S-KLDK-2 = A (kilitten SONRA yazılmış, kilitli faturaya bağlı iade kartı KÜÇÜLTMEZ) kâhinde; program henüz küçültüyor — kodu KİLİT TUR 4b-2'de (muhasebe sürücüsünde s158 aynı paket) (d79 kararın kâhin örneği)"
-  },
-  {
-   "senaryo": "d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade",
-   "anahtar": "k1:fatura:SKF2:gosterilen",
-   "beklenen": 0,
-   "program": 30000,
-   "sinif": "İNCELE AJAN · 2.5.0 kararıyla değişen",
-   "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
-   "paket": "KİLİT TUR 4b-2: S-KLDK-2",
-   "not": "2.5.2 SE2 elle: KC-35 §47 Y35-13 S-KLDK-2 = A (kilitten SONRA yazılmış, kilitli faturaya bağlı iade kartı KÜÇÜLTMEZ) kâhinde; program henüz küçültüyor — kodu KİLİT TUR 4b-2'de (muhasebe sürücüsünde s158 aynı paket) (d79 kararın kâhin örneği)"
-  },
-  {
-   "senaryo": "d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade",
-   "anahtar": "k1:fatura:SKF2:liste:gosterilen",
-   "beklenen": 0,
-   "program": 30000,
-   "sinif": "İNCELE AJAN · 2.5.0 kararıyla değişen",
-   "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
-   "paket": "KİLİT TUR 4b-2: S-KLDK-2",
-   "not": "2.5.2 SE2 elle: KC-35 §47 Y35-13 S-KLDK-2 = A (kilitten SONRA yazılmış, kilitli faturaya bağlı iade kartı KÜÇÜLTMEZ) kâhinde; program henüz küçültüyor — kodu KİLİT TUR 4b-2'de (muhasebe sürücüsünde s158 aynı paket) (d79 kararın kâhin örneği)"
-  },
-  {
-   "senaryo": "d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade",
-   "anahtar": "k1:fatura:SKF:acik",
-   "beklenen": 60000,
-   "program": 30000,
-   "sinif": "İNCELE AJAN · 2.5.0 kararıyla değişen",
-   "kural": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) (ajan ayrıntısı: iade)",
-   "paket": "KİLİT TUR 4b-2: S-KLDK-2",
-   "not": "2.5.2 SE2 elle: KC-35 §47 Y35-13 S-KLDK-2 = A (kilitten SONRA yazılmış, kilitli faturaya bağlı iade kartı KÜÇÜLTMEZ) kâhinde; program henüz küçültüyor — kodu KİLİT TUR 4b-2'de (muhasebe sürücüsünde s158 aynı paket) (d79 kararın kâhin örneği)"
-  },
-  {
-   "senaryo": "d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade",
-   "anahtar": "k1:fatura:SKF:kartta",
-   "beklenen": 60000,
-   "program": 30000,
-   "sinif": "BULGU BAŞ MİMAR · 2.5.0 kararıyla değişen",
-   "kural": "§35 Y23-2 KAPSAM (b): gösterilen + kartların aldığı = kendi açık",
-   "paket": "KİLİT TUR 4b-2: S-KLDK-2",
-   "not": "2.5.2 SE2 elle: KC-35 §47 Y35-13 S-KLDK-2 = A (kilitten SONRA yazılmış, kilitli faturaya bağlı iade kartı KÜÇÜLTMEZ) kâhinde; program henüz küçültüyor — kodu KİLİT TUR 4b-2'de (muhasebe sürücüsünde s158 aynı paket) (d79 kararın kâhin örneği)"
-  },
-  {
-   "senaryo": "d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade",
-   "anahtar": "k1:kart:KS:kalan",
-   "beklenen": 60000,
-   "program": 30000,
-   "sinif": "İNCELE YAYGIN · SINIF DIŞI",
-   "kural": "C13.4",
-   "paket": "KİLİT TUR 4b-2: S-KLDK-2",
-   "not": "2.5.2 SE2 elle: KC-35 §47 Y35-13 S-KLDK-2 = A (kilitten SONRA yazılmış, kilitli faturaya bağlı iade kartı KÜÇÜLTMEZ) kâhinde; program henüz küçültüyor — kodu KİLİT TUR 4b-2'de (muhasebe sürücüsünde s158 aynı paket) (d79 kararın kâhin örneği)"
-  },
-  {
-   "senaryo": "d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade",
-   "anahtar": "k1:kart:KS:odenen",
-   "beklenen": 0,
-   "program": 30000,
-   "sinif": "İNCELE YAYGIN · SINIF DIŞI",
-   "kural": "C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50)",
-   "paket": "KİLİT TUR 4b-2: S-KLDK-2",
-   "not": "2.5.2 SE2 elle: KC-35 §47 Y35-13 S-KLDK-2 = A (kilitten SONRA yazılmış, kilitli faturaya bağlı iade kartı KÜÇÜLTMEZ) kâhinde; program henüz küçültüyor — kodu KİLİT TUR 4b-2'de (muhasebe sürücüsünde s158 aynı paket) (d79 kararın kâhin örneği)"
-  },
-  {
-   "senaryo": "d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade",
-   "anahtar": "k1:kart:KS:taksit1:odenen",
-   "beklenen": 0,
-   "program": 20000,
-   "sinif": "İNCELE YAYGIN · SINIF DIŞI",
-   "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat",
-   "paket": "KİLİT TUR 4b-2: S-KLDK-2",
-   "not": "2.5.2 SE2 elle: KC-35 §47 Y35-13 S-KLDK-2 = A (kilitten SONRA yazılmış, kilitli faturaya bağlı iade kartı KÜÇÜLTMEZ) kâhinde; program henüz küçültüyor — kodu KİLİT TUR 4b-2'de (muhasebe sürücüsünde s158 aynı paket) (d79 kararın kâhin örneği)"
-  },
-  {
-   "senaryo": "d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade",
-   "anahtar": "k1:kart:KS:taksit2:odenen",
-   "beklenen": 0,
-   "program": 10000,
-   "sinif": "İNCELE YAYGIN · SINIF DIŞI",
-   "kural": "C13.4 TYK: vadesi ilk gelen açık taksitten (kart tahsilatı) + S2 sırasıyla bağsız tahsilat",
-   "paket": "KİLİT TUR 4b-2: S-KLDK-2",
-   "not": "2.5.2 SE2 elle: KC-35 §47 Y35-13 S-KLDK-2 = A (kilitten SONRA yazılmış, kilitli faturaya bağlı iade kartı KÜÇÜLTMEZ) kâhinde; program henüz küçültüyor — kodu KİLİT TUR 4b-2'de (muhasebe sürücüsünde s158 aynı paket) (d79 kararın kâhin örneği)"
-  },
-  {
-   "senaryo": "d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade",
-   "anahtar": "k1:takvim:fatura:SKF2",
-   "beklenen": "yok",
-   "program": {
-    "amount": 30000,
-    "direction": "in"
-   },
-   "sinif": "İNCELE YAYGIN · 2.5.0 kararıyla değişen",
-   "kural": "madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık)",
-   "paket": "KİLİT TUR 4b-2: S-KLDK-2",
-   "not": "2.5.2 SE2 elle: KC-35 §47 Y35-13 S-KLDK-2 = A (kilitten SONRA yazılmış, kilitli faturaya bağlı iade kartı KÜÇÜLTMEZ) kâhinde; program henüz küçültüyor — kodu KİLİT TUR 4b-2'de (muhasebe sürücüsünde s158 aynı paket) (d79 kararın kâhin örneği)"
   },
   {
    "senaryo": "gp01-c5c-gider-odemesi-temel",

@@ -1,0 +1,50 @@
+KİLİT TUR 4b-2 — muhasebe sürücüsü: sınıflı fark satırları, PROGRAM = taban (2ba45eee1, --program /dev/shm/kilit4b2-eski/eski) ↔ PROGRAM = yeni (bu ağaç); sürücü + sınıflama ikisinde de bu ağacınki.
+Seçim: s130,s137d,s138,s141,s144,s149,s159,s04-,s23-,s67-,s72-,s82-,s87-,s92-,rastgele-7 (yeni koşuda K / R / P / SINIFLANMADI / OLCULEMEDI satırı veren bütün senaryolar). Üretici: scratchpad surucu-karsilastir.py.
+
+taban satır 156 · yeni satır (aynı senaryo seçimi) 156
+
+== YALNIZ TABANDA (yeni kodda KAPANAN) ==
+ - s138a-kd2-mahsup-k-oncesi-satis-devirli [Europe/Istanbul] RED #5 mahsup: kâhin kabul · program 409  K
+ - s138a-kd2-mahsup-k-oncesi-satis-devirli [UTC] RED #5 mahsup: kâhin kabul · program 409  K
+ - s138b-kd2-mahsup-k-oncesi-satis-devirsiz [Europe/Istanbul] RED #5 mahsup: kâhin kabul · program 409  SINIFLANMADI
+ - s138b-kd2-mahsup-k-oncesi-satis-devirsiz [UTC] RED #5 mahsup: kâhin kabul · program 409  SINIFLANMADI
+ - s149a-kd3-st51-bakiye-sifir-sadece-bakiye [Europe/Istanbul] RED #4 mahsup: kâhin kabul · program 409  K
+ - s149a-kd3-st51-bakiye-sifir-sadece-bakiye [UTC] RED #4 mahsup: kâhin kabul · program 409  K
+ - s149b-kd3-st51-bakiye-sifir-borc-alacak [Europe/Istanbul] RED #4 mahsup: kâhin kabul · program 409  K
+ - s149b-kd3-st51-bakiye-sifir-borc-alacak [UTC] RED #4 mahsup: kâhin kabul · program 409  K
+ - s149c-kd3-st51-bakiye-sifir-devirsiz [Europe/Istanbul] RED #4 mahsup: kâhin kabul · program 409  SINIFLANMADI
+ - s149c-kd3-st51-bakiye-sifir-devirsiz [UTC] RED #4 mahsup: kâhin kabul · program 409  SINIFLANMADI
+ - s159-b15-sk31-mahsup-kilitten-sonra [Europe/Istanbul] RED #7 mahsup: kâhin kabul · program 409  K
+ - s159-b15-sk31-mahsup-kilitten-sonra [UTC] RED #7 mahsup: kâhin kabul · program 409  K
+
+== YALNIZ YENİDE (yeni kodda AÇILAN) ==
+ + s138a-kd2-mahsup-k-oncesi-satis-devirli [Europe/Istanbul] RED #5 mahsup: kâhin kabul · program 409 offset-exceeds-open K
+ + s138a-kd2-mahsup-k-oncesi-satis-devirli [UTC] RED #5 mahsup: kâhin kabul · program 409 offset-exceeds-open K
+ + s138b-kd2-mahsup-k-oncesi-satis-devirsiz [Europe/Istanbul] RED #5 mahsup: kâhin kabul · program 409 offset-exceeds-open SINIFLANMADI
+ + s138b-kd2-mahsup-k-oncesi-satis-devirsiz [UTC] RED #5 mahsup: kâhin kabul · program 409 offset-exceeds-open SINIFLANMADI
+ + s149a-kd3-st51-bakiye-sifir-sadece-bakiye [Europe/Istanbul] RED #4 mahsup: kâhin kabul · program 409 offset-exceeds-open K
+ + s149a-kd3-st51-bakiye-sifir-sadece-bakiye [UTC] RED #4 mahsup: kâhin kabul · program 409 offset-exceeds-open K
+ + s149b-kd3-st51-bakiye-sifir-borc-alacak [Europe/Istanbul] RED #4 mahsup: kâhin kabul · program 409 offset-exceeds-open K
+ + s149b-kd3-st51-bakiye-sifir-borc-alacak [UTC] RED #4 mahsup: kâhin kabul · program 409 offset-exceeds-open K
+ + s149c-kd3-st51-bakiye-sifir-devirsiz [Europe/Istanbul] RED #4 mahsup: kâhin kabul · program 409 offset-exceeds-open SINIFLANMADI
+ + s149c-kd3-st51-bakiye-sifir-devirsiz [UTC] RED #4 mahsup: kâhin kabul · program 409 offset-exceeds-open SINIFLANMADI
+ + s159-b15-sk31-mahsup-kilitten-sonra [Europe/Istanbul] RED #7 mahsup: kâhin kabul · program 409 offset-exceeds-open K
+ + s159-b15-sk31-mahsup-kilitten-sonra [UTC] RED #7 mahsup: kâhin kabul · program 409 offset-exceeds-open K
+
+== İKİSİNDE AYNI: senaryo × sınıf sayımı ==
+  rastgele-7 SINIFLANMADI 2
+  s04-gider-yansitma-stopaj-devir SINIFLANMADI 2
+  s130-kd-esmm-defter-turu-devir SINIFLANMADI 2
+  s137d-kd2-mahsup-kilit-K-iken-yazildi R 22
+  s138a-kd2-mahsup-k-oncesi-satis-devirli K 20
+  s141-kd2-ret-nedenleri-kumesi R 2
+  s144-kd3-pos-iadesi-tahsilati-azaltir SINIFLANMADI 8
+  s149a-kd3-st51-bakiye-sifir-sadece-bakiye K 32
+  s149b-kd3-st51-bakiye-sifir-borc-alacak K 32
+  s159-b15-sk31-mahsup-kilitten-sonra K 2
+  s23-devir-pos-valor-kg6 SINIFLANMADI 2
+  s67-s19-kilit-ilerletme SINIFLANMADI 4
+  s72-s21-pos-valor-resmi-tatil SINIFLANMADI 2
+  s82-s45-bagli-geri-yuklenen-kayit-cari P 2
+  s87-s51-geri-alinan-acilis OLCULEMEDI 4
+  s92-b11-kasa-acilis-oncesi-duzeltme OLCULEMEDI 6

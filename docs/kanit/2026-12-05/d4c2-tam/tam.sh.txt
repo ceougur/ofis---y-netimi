@@ -1,0 +1,24 @@
+#!/bin/bash
+# D4c TUR 2 — İş 9 (D4a TUR 12 tam12.sh'tan): tam `npm test` dosya kümesi (test/**/*.test.mjs, --test-concurrency=1) DÖRT PARÇADA, TAM worktree kopyasında
+# (/dev/shm/d4c2-tam — son kod commit'inin tam worktree'si), TZ=UTC; her parça ayrı kanit.mjs kaydı, sınır 2700 sn (TUR 12'nin en uzun parçası 1273 sn × ~2).
+# Kullanım: bash tam.sh <parça numarası>   (her parça AYRI başlatılır; önce 1 dk yük okunur, 4'ün üstündeyse parça BAŞLAMAZ, çıkış 9)
+SP=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+T=/dev/shm/d4c2-tam
+L=$SP/d4c2/tam-liste.txt
+mkdir -p /dev/shm/d4c2-tmp $SP/d4c2/kanit
+cd $T || exit 1
+k=$1
+Y=$(cut -d' ' -f1 /proc/loadavg)
+echo "kopya: $(git log --oneline -1 | cut -c1-12) · kirli: $(git status -s --untracked-files=no | wc -l) · başta yük $(cut -d' ' -f1-3 /proc/loadavg)"
+if awk -v y="$Y" 'BEGIN{exit !(y > 4)}'; then echo "YÜK $Y > 4 — parça $k BAŞLATILMADI"; exit 9; fi
+find test -name "*.test.mjs" | LC_ALL=C sort > $L || exit 1
+N=$(wc -l < $L)
+bas=$(( (k - 1) * N / 4 + 1 )); son=$(( k * N / 4 ))
+mapfile -t FILES < <(sed -n "${bas},${son}p" $L)
+echo "=== parça $k: dosya $bas–$son / $N (${#FILES[@]}) · başla $(date -u +%H:%M:%S) · yük $(cut -d' ' -f1-3 /proc/loadavg) · ilk ${FILES[0]} · son ${FILES[-1]}"
+TZ=UTC HUKUK_LICENSE_URL=http://127.0.0.1:9 TMPDIR=/dev/shm/d4c2-tmp KANIT_DIR=$SP/d4c2/kanit LANG=tr_TR.UTF-8 PLAYWRIGHT_BROWSERS_PATH=$SP/pw-1194 \
+  flock -n $SP/tam-npm-test.lock bash $SP/yuk-kilit.sh timeout -k 5 2700 node $T/tools/kanit.mjs kos d4c2-tam-p$k -- \
+  node --disable-warning=ExperimentalWarning --test --test-concurrency=1 "${FILES[@]}" > $SP/d4c2/tam-p$k.out 2>&1
+echo "=== parça $k çıkış $? bitiş $(date -u +%H:%M:%S) · sonda yük $(cut -d' ' -f1-3 /proc/loadavg)"
+grep -E "^# (tests|pass|fail|cancelled|skipped|todo)|^\[kanit\]" $SP/d4c2/tam-p$k.out
+grep -E "^not ok" $SP/d4c2/tam-p$k.out | head -n 30
