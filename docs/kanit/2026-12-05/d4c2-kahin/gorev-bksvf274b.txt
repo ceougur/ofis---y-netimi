@@ -1,0 +1,7 @@
+=== yeni surucu Europe/Istanbul başla 04:00:55 yük 1.00 3.05 2.86 6/139 10491
+=== taban surucu Europe/Istanbul başla 04:00:55 yük 1.00 3.05 2.86 6/140 10493
+=== taban surucu Europe/Istanbul çıkış 1 bitiş 04:07:23
+=== yeni surucu Europe/Istanbul çıkış 1 bitiş 04:07:23
+KAHIN D4C2 BITTI 04:07:23 yük 5.14 4.59 3.65 1/134 15918
+
+[exited with code 0]

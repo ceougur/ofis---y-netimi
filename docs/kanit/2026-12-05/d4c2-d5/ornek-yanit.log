@@ -1,0 +1,10 @@
+[0.0 sn] açıldı
+[1.0 sn] result.takas
+[1.0 sn] result.arsivBilgi_yonetici
+[1.1 sn] result.cek_collection
+[1.1 sn] result.devirRaporu
+[1.1 sn] result.secici_devirKalemleri
+[1.3 sn] result.geriAlOnBilgi
+[1.4 sn] result.yenileOturum
+[1.4 sn] result.vazgecSonrasi
+tamam takas, arsivBilgi_yonetici, arsivBilgi_muhasebe, cek_collection, devirRaporu, secici_devirKalemleri, devirYedekleri, geriAlOnBilgi, arsivFatura_bayraklar, yenileOturum, yenileOturumdaIkinci, vazgec, vazgecSonrasi
