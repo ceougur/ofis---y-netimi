@@ -15,6 +15,14 @@ Kalıcı testler aynı zamanda yeniden üretimdir; her biri tabanda beklenen NED
 | c | Açık Faturalar / Genel Bakış / Şirketler Özeti devirli ↔ devirsiz | `test/devir-d4c2-b5.test.mjs` (zaman kalırsa) | — |
 | d | Kilit 31.12.2025 → fiş 01.01.2026 → kilit 31.03.2026 → ön izleme 'Kural Farkı Fişi Yeni Yılda' | `test/devir-d4c2-k.test.mjs` (zaman kalırsa) | ilk adım 'Ters Kaydet ile geri alın' kilitli döneme düşer |
 
+### A sonuç (05.12.2026; tabanda koşuldu — ham çıktı `docs/kanit/2026-12-05/d4c2-kirmizi/`)
+Taban t252-d4c2-taban (361f50fd5), seyrek ayrı kopya; iki test dosyası, UTC ve Europe/Istanbul: ikisinde de çıkış 1, tests 6 / pass 2 / fail 4 (kırmızılar aynı):
+- a1 (UTC + İstanbul): ön bilgi `{"toplam":2,"eklenen":0,"degisen":0,"silinen":2,"tablolar":[{"tablo":"account_entries","ad":"Cari Hareketleri",…,"silinen":2}]}` — Faturalar / Cariler / Çek ve Senetler hiç yok; silinen fatura ve çekin cari satırları "Cari Hareketleri 2" diye sayılıyor.
+- a2 (UTC + İstanbul): güvence AYNEN "Şirketin verisi devirden önceki hâlinde; yarım kalan arşiv dosyası silinmedi, bir sonraki devirde kaldırılmış arşivlere taşınır." (dosya o anda taşınmıştı).
+- b (UTC + İstanbul): 750,00 düzeltmesinde (gövdede bağ yok) bağ '' oldu (kalem kalanı 1.000,00); bağsız kaldığı için cari değişimi 409 yerine 200 ile geçti (zincirleme kırmızı).
+- a3 / a4 / c / d: bu turda koşulmadı (Y önceliği) — rapor 'SONRAKİ DEVİR TURUNA'.
+Yeni kodda (b2af959b3) iki saat diliminde 6 / 6 yeşil.
+
 ## B. Yenile tasarımı — `d4c-yenile-tasarim.md` §1 ↔ bugünkü kod ve GEREKÇELİ SAPMALAR
 D4a TUR 2–12'de değişenler: plan okuyucusu iki dosyalı okuyucuyu (`linksAfterTwoFiles`) taşır; arşiv hazırlığı (`prepareArchive`) kart fiyatını K gününe çeker, ters kayıt durumunu geri kurar,
 kapanış fişlerini kilitle aynı işlemde yazar; yeni yıl yazımı (`writeOpenings`) evrak tahsil olayını, banka hesabı açılış gününü, şüpheli / taksit işaretlerini, KDV / kayıt tahsilatı
