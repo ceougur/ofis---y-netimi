@@ -89,8 +89,9 @@ export function assertWorkFilesReady(workDir) {
 }
 
 /** Arşiv kaydı girdisi (D2 §2 alanları). */
-export function archiveEntryOf({ year, cutoff, runId, sha256, size, file, by = "", backup = "", at }) {
-  return { year: String(year), cutoff, runId, sha256, size, schemaVersion: readArchiveFacts(file)?.schemaVersion || 0, createdAt: at, createdBy: by, backup };
+export function archiveEntryOf({ year, cutoff, runId, sha256, size, file, by = "", backup = "", ledgerRule = "", at }) {
+  // 2.5.2 D4c TUR 2: arşivin donduğu defter kuralı ilk devirde de yazılır (Yenile kural farkında durur — d4c2-tasarim.md §B Y-7).
+  return { year: String(year), cutoff, runId, sha256, size, schemaVersion: readArchiveFacts(file)?.schemaVersion || 0, createdAt: at, createdBy: by, backup, ...(ledgerRule ? { ledgerRule } : {}) };
 }
 
 const run = async (fn, name) => (typeof fn === "function" ? fn(name) : undefined);

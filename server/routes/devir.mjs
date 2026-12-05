@@ -627,7 +627,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       // Süreç ölümü benzetimi: iş burada durur, hiçbir temizlik çalışmaz (test sunucuyu kapatıp aynı klasörlerle yeniden açar).
       if (hooks.takasOl === name) await new Promise(() => {});
     };
-    const entryFields = { cutoff: entry.cutoff, runId: entry.runId, sha256: entry.sonuc.dosyalar.arsiv.sha256, size: entry.sonuc.dosyalar.arsiv.boy, by: admin.display_name || admin.username || "", backup: entry.yedek || "" };
+    const entryFields = { cutoff: entry.cutoff, runId: entry.runId, sha256: entry.sonuc.dosyalar.arsiv.sha256, size: entry.sonuc.dosyalar.arsiv.boy, by: admin.display_name || admin.username || "", backup: entry.yedek || "", ledgerRule: LEDGER_RULE_VERSION };
     entry.takas = { yontem: isRoot ? "yeniden-baslatma" : "canli", adimlar: [] };
     await terminatePreviews(company.id);
     if (isRoot) {

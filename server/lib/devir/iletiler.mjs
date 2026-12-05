@@ -776,7 +776,7 @@ const DEVIR_YENILE_NEDENLERI = Object.freeze({
   }),
   "k-sonrasi": ({ tablolar = [], kesim = "" } = {}) => ({
     baslik: "Düzeltme Yeni Yıla Dokunuyor",
-    neOldu: `Düzeltme oturumunda ${dayText(kesim) || "kesim gününden"} sonra tarihli ${countText(tablolar.reduce((sum, row) => sum + (Number(row.adet) || 0), 0))} kayıt eklendi, değiştirildi ya da silindi`,
+    neOldu: `Düzeltme oturumunda ${dayText(kesim) ? `${dayText(kesim)} tarihinden` : "kesim gününden"} sonra tarihli ${countText(tablolar.reduce((sum, row) => sum + (Number(row.adet) || 0), 0))} kayıt eklendi, değiştirildi ya da silindi`,
     neden: "Devri Yenile yalnız devredilen yılı (kesim gününe kadar) düzeltir; yeni yılın kayıtları şirketin kendi ekranlarında düzeltilir",
     neYapmali: ["Oturumu Vazgeç ile kapatın", "Yeni yılın kayıtlarını şirketin olağan ekranlarında düzeltin", "Devredilen yılın düzeltmesi için Devri Yenile'yi yeniden başlatın"],
     nereye: DEVIR_TARGETS.yilSonuDevri,

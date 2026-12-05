@@ -209,7 +209,8 @@ export function adoptionOf({ companyId, item, liveYears, recovered = false }) {
   // 2.5.0 D2 tur 2: yarıda kalan göçün bekleyen özeti de kaydın kopyasından gelir (kayıt defteri kaybı + taşımadan sonra kesilen göç — dosya bekleyen özeti tutar).
   const pending = trusted && sidecar.pendingSha256 ? { pendingSha256: String(sidecar.pendingSha256), pendingFrom: sidecar.pendingFrom, pendingAt: sidecar.pendingAt } : {};
   // 2.5.2 D4c TUR 2: Yenile zinciri kaydın kopyasından (Geri Al ilk devrin yedeğine döner).
-  const renewed = trusted && Array.isArray(sidecar.renewedFrom) ? { renewedFrom: sidecar.renewedFrom.map(String), renewedAt: sidecar.renewedAt, ledgerRule: sidecar.ledgerRule, sourceSha256: sidecar.sourceSha256 } : {};
+  const renewed = trusted && Array.isArray(sidecar.renewedFrom) ? { renewedFrom: sidecar.renewedFrom.map(String), renewedAt: sidecar.renewedAt, sourceSha256: sidecar.sourceSha256 } : {};
+  if (trusted && sidecar.ledgerRule) renewed.ledgerRule = String(sidecar.ledgerRule);
   return {
     entry: cleanArchiveEntry({ year: item.year, cutoff: facts.mark.cutoff || live.cutoff, runId: facts.mark.runId, sha256: sha, size, schemaVersion: facts.schemaVersion, createdAt: facts.mark.createdAt, backup: sidecar?.backup, recovered: true, ...pending, ...renewed }),
   };

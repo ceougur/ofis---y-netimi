@@ -7,7 +7,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { after, before, describe, it } from "node:test";
 import { removeTestDir } from "./helpers.mjs";
-import { K, NOW, boot, dataDigest, devirYearsOf, takas } from "./fixtures/devir-d4b2-ortak.mjs";
+import { K, NOW, boot, dataDigest, devirYearsOf, restart, takas } from "./fixtures/devir-d4b2-ortak.mjs";
 import { dataDirOf, geriAl, liveOf, must } from "./fixtures/devir-d4c1-ortak.mjs";
 import { YIL, acilislar, bag, bitir, duzeltmeler, oturum, read, yenileBaslat, yenileBekle, yenileVerisi } from "./fixtures/d4c2-yenile-ortak.mjs";
 import { archiveFileOf } from "../server/lib/devir/archives.mjs";
@@ -115,6 +115,25 @@ describe("D4c TUR 2 — Devri Yenile: açılışlar devirsiz devirle aynı (kâh
   });
 });
 
+describe("D4c TUR 2 — Devri Yenile iletileri (DEVİR NEDEN DURDU: dört alan, Türkçe, iç kod / ISO tarih / dosya adı yok)", () => {
+  it("her neden ayrıntılı ve ayrıntısız üretilir, iletiDenetimi temiz; tablo adı ve İngilizce yok", async () => {
+    const iletiler = await import("../server/lib/devir/iletiler.mjs");
+    const ayrinti = { sirket: "002 · Örnek", yil: "2026", kesim: "2026-12-31", adet: 2, tablolar: [{ tablo: "cash_entries", adet: 1 }], kirmizi: ["kasa"], kalemler: [{ tur: "evrak", yeni: 1, simdiki: 2 }], kayitlar: [{ tablo: "accounts", satir: "a", neden: "iki-yerde-degisti" }], cakisma: [{ satirlar: [{ tablo: "account_entries", tarih: "2027-01-10", tur: "in", minor: 80000 }], bagliMinor: 80000, yeniMinor: 60000, eskiMinor: 100000, kalem: "devir-2026-kalem-inv:x", neden: "tutar-dustu" }] };
+    assert.ok(iletiler.DEVIR_YENILE_KODLARI.length >= 20);
+    for (const kod of iletiler.DEVIR_YENILE_KODLARI) {
+      for (const extra of [{}, ayrinti]) {
+        const ileti = iletiler.devirYenileIletisi(kod, extra);
+        assert.deepEqual(iletiler.iletiDenetimi(ileti), [], `${kod}: ${ileti.metin}`);
+        assert.doesNotMatch(ileti.metin, /cash_entries|account_entries|accounts|devir-2026-kalem|undefined|NaN|\d{4}-\d{2}-\d{2}/, `${kod}: ${ileti.metin}`);
+        assert.ok(ileti.nereye?.ekran && ileti.neYapmali.length >= 1 && ileti.guvence, kod);
+      }
+    }
+    const cakisma = iletiler.devirYenileIletisi("cakisma", ayrinti);
+    assert.match(cakisma.metin, /10\.01\.2027 tarihli tahsilat 800,00 TL, düzeltilen kalem 600,00 TL \(önceki 1\.000,00 TL\)/);
+    assert.match(iletiler.devirYenileIletisi("k-sonrasi", ayrinti).metin, /31\.12\.2026 tarihinden sonra tarihli 1 kayıt/);
+  });
+});
+
 describe("D4c TUR 2 — Devri Yenile: durdurma ve vazgeçme (hiçbir sayı değişmez)", () => {
   let side;
   let company;
@@ -190,7 +209,8 @@ describe("D4c TUR 2 — Devri Yenile: durdurma ve vazgeçme (hiçbir sayı deği
     } finally {
       routes.__devirUygulamaTest.yenileSure = 0;
     }
-    const closed = await yenileBekle(side.api, job.id, item => item.state !== "oturum", { limitMs: 30_000 });
+    // Kapanırken iş kısa süre "running" görünür (oturum örneği kapanır, kopya silinir) — bitmiş durumu beklenir (İstanbul koşusunda yarış görüldü).
+    const closed = await yenileBekle(side.api, job.id, item => item.state !== "oturum" && item.state !== "running", { limitMs: 30_000 });
     assert.equal(closed.state, "stopped");
     assert.equal(closed.nedenler[0].kod, "yenile:sure-doldu");
     assert.equal(dataDigest(live), liveBefore);
@@ -204,6 +224,23 @@ describe("D4c TUR 2 — Devri Yenile: durdurma ve vazgeçme (hiçbir sayı deği
     assert.equal(noReason.data.code, "yenile:gerekce-eksik");
     const noWarn = await side.api.post("/api/admin/devir/yenile", { company, gerekce: "Aralık düzeltmesi" });
     assert.equal(noWarn.data.code, "yenile:uyari-onayi");
+    // Kural farkı (Y-7): ilk devir arşivin donduğu defter kuralını kayıt defterine yazar; kural programınkinden farklıysa Yenile durur, hiçbir dosya değişmez.
+    const registry = side.server.app.companies;
+    const rule = registry.archiveOf(company, YIL).ledgerRule;
+    assert.ok(rule, "ilk devir defter kuralını yazar");
+    const liveBefore = dataDigest(liveOf(side, company));
+    const archiveBefore = archiveSha(side, company);
+    registry.updateArchive(company, YIL, { ledgerRule: "eski-kural" });
+    try {
+      const ruleRefused = await side.api.post("/api/admin/devir/yenile", { company, gerekce: "Aralık düzeltmesi", uyari: true });
+      assert.equal(ruleRefused.status, 409);
+      assert.equal(ruleRefused.data.code, "yenile:kural-farki");
+      assert.match(ruleRefused.data.error, /2026 arşivi programın şimdiki defter kuralından farklı/);
+    } finally {
+      registry.updateArchive(company, YIL, { ledgerRule: rule });
+    }
+    assert.equal(dataDigest(liveOf(side, company)), liveBefore);
+    assert.equal(archiveSha(side, company), archiveBefore);
     const job = await yenileBaslat(side.api, company);
     try {
       const second = await side.api.post("/api/admin/devir/yenile", { company, gerekce: "Aralık düzeltmesi", uyari: true });
@@ -218,5 +255,26 @@ describe("D4c TUR 2 — Devri Yenile: durdurma ve vazgeçme (hiçbir sayı deği
     } finally {
       await side.api.post(`/api/admin/devir/yenile/${job.id}/vazgec`, {});
     }
+  });
+
+  // Y-6 ikinci onay: yılın beyan dönemi (izleyen yılın 30 Nisan'ı) geçtiyse Yenile ikinci onaysız başlamaz. Sınır günü 30.04 onaysız başlar, 01.05 başlamaz
+  // (sınırı bir gün kaydıran ya da denetimi atlayan kod kırmızı). Bu bölümün SON testi: sunucu yeni saatle yeniden açılır.
+  it("ikinci onay: 30.04.2027'de onaysız başlar; 01.05.2027'de ikinci onaysız durur, onayla başlar", async () => {
+    side = track(await restart(side, { now: { time: "2027-04-30T23:30:00+03:00", fixed: true } }));
+    const border = await yenileBaslat(side.api, company);
+    await must("vazgeç", side.api.post(`/api/admin/devir/yenile/${border.id}/vazgec`, {}));
+    side = track(await restart(side, { now: { time: "2027-05-01T09:00:00+03:00", fixed: true } }));
+    const live = liveOf(side, company);
+    const liveBefore = dataDigest(live);
+    const archiveBefore = archiveSha(side, company);
+    const refused = await side.api.post("/api/admin/devir/yenile", { company, gerekce: "Aralık düzeltmesi", uyari: true });
+    assert.equal(refused.status, 409);
+    assert.equal(refused.data.code, "yenile:ikinci-onay");
+    assert.match(refused.data.error, /2026 yılının yıllık beyan dönemi geçti \(30\.04\.2027 sonrası\)/);
+    assert.equal(dataDigest(live), liveBefore);
+    assert.equal(archiveSha(side, company), archiveBefore);
+    const job = await yenileBaslat(side.api, company, { ikinciOnay: true });
+    await must("vazgeç", side.api.post(`/api/admin/devir/yenile/${job.id}/vazgec`, {}));
+    assert.equal(dataDigest(live), liveBefore);
   });
 });
