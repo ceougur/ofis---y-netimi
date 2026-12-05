@@ -7,8 +7,11 @@
 //   - Numara ve belge tarihi kalemin açıklamasından ("Devir: <no> (<gg.aa.yyyy>)" — plan.mjs itemText), vade kalemin asıl vadesi (due_date), yön kalemin yönünden
 //     (borç → satış / alacak tarafı, alacak → alış / borç tarafı).
 // Devirsiz dosyada (devir satırı yok) TEK satırlık yoklama (kısmi dizin idx_account_entries_devir_run) → boş dizi: çağıranların sonucu AYNEN.
-// BİLİNEN SINIR (rapor d4c3 'BİLİNEN SINIRLAR'): 'Fatura Tutarı' devredilen tutardır (K'den önce kısmen ödenmiş faturada asıl toplam arşivde); alıştan iade belgesi kalemi
-// (alacak tarafı yükümlülük) satış gibi görünür — iade türü yeni yıl dosyasında tutulmuyor.
+// BİLİNEN SINIR (rapor d4c3 'BİLİNEN SINIRLAR'): 'Fatura Tutarı' devredilen tutardır (K'den önce kısmen ödenmiş faturada asıl toplam arşivde).
+// 2.5.2 D4a TUR 14 düzeltmesi (d4c3'ün ikinci cümlesi yanlıştı — ölçüldü, docs/kanit/2026-12-05/d4a14-iade/): K'de açık İADE BELGESİ fatura kalemi DEĞİLDİR — devir onu
+// `devir-<yıl>-kalem-line:<iadenin cari satırı>` (ödeme rolü, "Devir: Cari Kalemi (<gün>)"; alıştan iade) olarak yazar ya da (satıştan iade) carinin net satırına katar; bu yardımcı
+// onu hiç vermez → devirli Açık Faturalar'da satır yok, Açık Alacak / Açık Borç 0 (devirsiz: 'Alacak (Alıştan İade)' / 'Borç (Satıştan İade)' Kalan 120). Cari bakiyesi iki dosyada
+// aynı. Düzeltme sonraki devir turunda (rapor d4a14 'SONRAKİ DEVİR TURUNA').
 
 const DEVIR_INVOICE_ITEM = "devir-____-kalem-inv:%";
 const NOTE = /^Devir: (.+) \((\d{2})\.(\d{2})\.(\d{4})\)$/;

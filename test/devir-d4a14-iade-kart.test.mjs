@@ -88,8 +88,15 @@ async function oku(side, ids) {
       toplam: store.get("SELECT total FROM plans WHERE id = ?", ids[key].P)?.total,
       kalemler: store.all("SELECT due_date AS d, amount AS a FROM plan_items WHERE plan_id = ? ORDER BY due_date, seq", ids[key].P).map(row => `${row.d}:${row.a}`),
       bakiye: (acc.data ?? acc).totals?.balance,
+      // Tek borç sırasının gördüğü (mutant M2b / M2c: iade ↔ asıl fatura bağı kaleme değil arşive giderse iade bağsız ödeme, kalem açık kalır — kart / bakiye aynı kalsa da bu
+      // alanlar ayrışır). debit / credit / collected devirde yapı gereği farklı (devrin net satırı; ≤K tahsilat arşivde) → karşılaştırılmaz.
+      sira: Object.fromEntries(["overdue", "overdueCount", "overdueInstallments", "overdueDebt", "overdueDebtCount", "overdueSince", "planTotal", "planRemaining"].map(field => [field, (acc.data ?? acc).totals?.[field]])),
     };
   }
+  const af = await must("Açık Faturalar", side.api.get("/api/workspace/report-center/acik-faturalar"));
+  const yas = await must("Alacak Yaşlandırma", side.api.get("/api/workspace/report-center/alacak-yaslandirma"));
+  out.acikFaturalar = { satir: (af.rows || []).length, ozet: af.summary };
+  out.yaslandirma = { satir: yas.rows, ozet: yas.summary };
   return out;
 }
 
