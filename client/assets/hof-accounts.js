@@ -1226,7 +1226,9 @@
         invoices = (data.invoices || [])
           // v2.0.23: taksitli fatura kendi taksit kartıyla kapanır; burada seçilemez (tahsilat kartın taksitine girilir).
           .filter(item => !item.kind.endsWith("_return") && !item.planId && item.open > 0.004)
-          .map(item => ({ value: item.id, label: `${item.kindLabel} ${item.displayNo} · ${HOF.formatDate(item.issueDate)} · açık ${money(item.open)}` }));
+          .map(item => ({ value: item.id, label: `${item.kindLabel} ${item.displayNo} · ${HOF.formatDate(item.issueDate)} · açık ${money(item.open)}` }))
+          // 2.5.2 D5 TUR 2: devirli dosyada devredilmiş yılın açık faturaları (devir kalemleri; satırları hof-invoices.js kurar — devirsiz dosyada boş).
+          .concat(HOF.invoices.devirKalemSecenekleri?.(data) || []);
       } catch {
         invoices = [];
       }

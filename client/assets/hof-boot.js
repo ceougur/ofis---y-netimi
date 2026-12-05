@@ -367,7 +367,8 @@
       html.classList.add("hof-archive");
     }
     HOF.user = me;
-    HOF.companyId = me.company?.id || "";
+    // 2.5.2 D5 TUR 2: arşiv / düzeltme oturumu adresi şirketi taşıyorsa pencere o şirkette çalışır (başka penceredeki seçim değişse de; sunucu erişimi yine denetler).
+    HOF.companyId = (HOF.archiveYear && HOF.archiveCompany) || me.company?.id || "";
     applyRoleClasses(me);
     if (me.mustChangePassword) {
       hideSplash();
