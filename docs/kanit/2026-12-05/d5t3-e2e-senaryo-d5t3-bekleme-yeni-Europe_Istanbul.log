@@ -1,0 +1,32 @@
+(node:20653) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ 001 devri: program yeniden başladı (1)
+  ✓ 002 devri tamam (done)
+  ✓ 002 hazır: Devri Yenile açık, neden yok
+  ✓ 002 Bitir başladı
+  ✓ 002 takasın ortasında durdu (running yenile-takas-kapat)
+  ✓ sunucu: 001 engel ({"durum":"engel","is":""})
+  ✓ 001 engel: Devri Yenile PASİF
+CUMLE {"tz":"Europe/Istanbul","yer":"engel-neden","metin":"Devri Yenile: Başka Bir Devir İşlemi Sürüyor."}
+  ✓ neden: Devri Yenile: Başka Bir Devir İşlemi Sürüyor.
+CUMLE {"tz":"Europe/Istanbul","yer":"engel-kart","metin":"Başka Bir Devir İşlemi Sürüyor Ne Oldu“002 · Yarış Şirketi” şirketinde bir devir, devri geri alma ya da devri yenileme işlemi sürüyor. Neden DuruyorAynı anda yalnız bir devir işlemi yapılır. Verileriniz değişmedi. Ne YapmalıSüren işlemin bitmesini bekleyin.Sonra Devri Yenile'yi yeniden başlatın. NereyeYönetim › Yıl Sonu Devri"}
+  ✓ dört alanlı neden: Başka Bir Devir İşlemi Sürüyor Ne Oldu“002 · Yarış Şirketi” şirketinde bir devir, devri geri alma ya da devri yenileme işlemi sürüyor. Neden DuruyorAynı anda yalnız bir devir işlem
+  ✓ engel: oturuma dönüş YOK (iş başka şirketin)
+CUMLE {"tz":"Europe/Istanbul","yer":"yedek-al-503-form","metin":"“002 · Yarış Şirketi” şirketinde devir yenileniyor; bu sırada kayıt girilemez. Devir şirketin verisini arşiv ve yeni yıl olarak ayırırken araya giren kayıt iki dosyadan birinde kaybolurdu. Yapılacaklar: (1) Birkaç dakika sonra yeniden deneyin. (2) Devrin durumunu Yıl Sonu Devri'nde izleyebilirsiniz. Gidilecek yer: Yönetim › Yıl Sonu Devri. Bu istekle hiçbir kayıt yazılmadı."}
+  ✓ Yedek Al formunda Türkçe bakım cümlesi: “002 · Yarış Şirketi” şirketinde devir yenileniyor; bu sırada kayıt girilemez. Devir şirketin verisini arşiv ve yeni yıl olarak ayırırken araya giren kayıt iki dosyadan birinde kaybolurdu. Yapılacaklar: (1) Birkaç dakika sonra yeniden deneyin. (2) Devrin durumunu Yıl Sonu Devri'nde izleyebilirsiniz. Gidilecek yer: Yönetim › Yıl Sonu Devri. Bu istekle hiçbir kayıt yazılmadı.
+  ✓ 503: yedek sayısı aynı (0)
+  ✓ istek 503 ve iletisi Türkçe (503: “002 · Yarış Şirketi” şirketinde devir yenileniyor; bu sırada kayıt girilemez. Devir şirketin verisini arşiv ve yeni yıl olarak ayırırken araya giren kayıt iki dosyadan birinde kaybolurdu. Yapılacaklar: (1) Birkaç dakika sonra yeniden deneyin. (2) Devrin durumunu Yıl Sonu Devri'nde izleyebilirsiniz. Gidilecek yer: Yönetim › Yıl Sonu Devri. Bu istekle hiçbir kayıt yazılmadı.)
+CUMLE {"tz":"Europe/Istanbul","yer":"bakim-penceresi","metin":"Şirket Bakımda | Devri Durduran Neden Ne Oldu“002 · Yarış Şirketi” şirketinde devir yenileniyor; bu sırada kayıt girilemez. Neden DuruyorDevir şirketin verisini arşiv ve yeni yıl olarak ayırırken araya giren kayıt iki dosyadan birinde kaybolurdu. Bu istekle hiçbir kayıt yazılmadı. Ne YapmalıBirkaç dakika sonra yeniden deneyin.Devrin durumunu Yıl Sonu Devri'nde izleyebilirsiniz. NereyeYönetim › Yıl Sonu Devri"}
+  ✓ bakım penceresi: Şirket Bakımda | Devri Durduran Neden Ne Oldu“002 · Yarış Şirketi” şirketinde devir yenileniyor; bu sırada kayıt girilemez. Neden DuruyorDevir şirketin verisini arşiv ve yeni yıl olarak ayırırken araya giren kayıt iki
+  ✓ ikinci 503: yedek sayısı yine aynı
+  ✓ takas sırasında 001'e cari açma 200 (200)
+  ✓ veri tabanında 1 kayıt
+2026-12-05T03:00:09.877Z [WARN] Önceki çalışmada bakım kipi yarıda kaldı (002 · Yarış Şirketi: devir yenileniyor); canlı veri değişmedi, kip kaldırıldı.
+2026-12-05T03:00:09.880Z [WARN] Yarıda kalan devir çalışma klasörleri silindi (002): devir-2026-3bfc6c3b; canlı veri değişmemişti.
+  ✓ yeniden açılış: 002 yeniden hazır (hazir)
+CUMLE {"tz":"Europe/Istanbul","yer":"yedek-al-basarili","metin":"Yedek alındı: destekofis-001-2026-12-05T03-00-10-604Z-manuel.sqlite×"}
+  ✓ takastan sonra yedek sayısı +1 (0 → 1)
+  ✓ takastan sonra 001: Devri Yenile yeniden açık
+  ✓ sayfa hatası yok ()
+
+senaryo-d5t3-bekleme: 21 denetim geçti, 0 başarısız

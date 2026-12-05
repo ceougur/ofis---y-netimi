@@ -1,0 +1,32 @@
+{
+  "ad": "d5t3-e2e-senaryo-d5t2-yenile-yeni-Europe_Istanbul",
+  "komut": "node test/e2e/senaryo-d5t2-yenile.mjs",
+  "commit": "216ebcba32b7c1f3a4c9be822cf69533073b9ec9",
+  "dal": "worktree-agent-a26d310fbc757d224",
+  "kirli": 0,
+  "izlenmeyen": 9,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T10:51:38.725Z",
+  "sure_sn": 54,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 73,
+    "gecen": 73,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-05/d5t3-e2e-senaryo-d5t2-yenile-yeni-Europe_Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a26d310fbc757d224",
+  "ham_cikti_sha256": "0cba222d5020e45e3fc1bef88fe0581c5d3394cb450a5b5df74856b9ea92ecd9",
+  "ham_cikti_bayt": 5840
+}
