@@ -228,7 +228,13 @@ Tam `npm test` KOŞULMADI (görev metni: ana oturum D4a TUR 14 + D4c TUR 4 birle
 - KALDIRILAN: yok. İç kod / İngilizce ileti gösterilmiyor (iletiDenetimi testte boş).
 
 ## 25. KURU BİRLEŞİM (bitişte; `git merge-tree --write-tree HEAD <hedef>`)
-⟨KURU⟩
+Okuma 05.12.2026 ~16:05 UTC (uzak uçlar `git ls-remote` ile; HEAD = 152118457, yalnız belge / kanıt commit'leri sonradan eklendi — sunucu / istemci farkı aynı):
+| Hedef | Uç | Ortak ata | Sonuç |
+|---|---|---|---|
+| Çalışma dalı claude/epic-thompson-w0lc2l | b6e2bdaab | 5ac280c87 (t252-snm7) | ÇAKIŞMASIZ (ağaç aafcb102f) |
+| D4a TUR 14 yedek dalı claude/ajan-252-d4a14 | a37b1274e (sürdürme ucu) | 5f07e01df (ortak taban) | ÇAKIŞMASIZ (ağaç 803941746) |
+| Üçlü (ben + D4a TUR 14, sonra çalışma dalı) | — | — | ÇAKIŞMASIZ (ağaç 1aa7857c1) |
+Ortak sunucu / istemci dosyası YOK: D4a TUR 14'ün o ana kadarki farkı server/lib/devir/open-items.mjs, server/lib/devir/plan.mjs, server/lib/receivable-aging.mjs (benimkilerle kesişim boş). D4a TUR 14 sürüyor — ucu ilerledikçe ana oturum birleşimde yeniden dener.
 
 ## 26. KULLANICIYA SORULMALI
 Yok (bu turda para / kapama / defter kuralı ayrışması çıkmadı; İş 9'un farkı S-K4B2-4 = A 'devirli = devirsiz' kararıyla zaten çözülü — bir anahtar uyuşmazlığı hatası).
