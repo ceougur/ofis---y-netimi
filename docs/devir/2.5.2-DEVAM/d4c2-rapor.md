@@ -26,8 +26,8 @@ gerekçeleriyle): `docs/devir/2.5.2-DEVAM/d4c2-tasarim.md`. Kanıt: `docs/kanit/
    `devri-yenile-oncesi-<yıl>` yedeğini alır, devir kaynağının (ilk devirde devir öncesi yedek) yazılabilir kopyasında DÜZELTME OTURUMU açar
    (`/?hofCompany=<şirket>&hofArchive=<yıl>&yenile=<oturum>`: yalnız fatura, cari, kasa, stok, çek / senet, taksit, banka ve KDV mahsup ekranları yazar; e-Belge gönderimi kapalı).
    **Bitir**: kaynak kopyası devrin KENDİ iş parçacığından geçer → yeni arşiv + yeni yılın devir satırları yeni çalışma kimliğiyle; Ocak (K sonrası) kullanıcı kayıtları AYNEN kalır, bağları
-   aynı kaleme yönelir; iki dosya günlükle takaslanır. **Vazgeç / 2 saatlik süre aşımı**: canlı ve arşiv bayt bayt aynı (oturumda hiç yazılmadılar). Örnek (kabul testi): Aralık faturası
-   1.000,00 → 1.250,00, Aralık kasa gideri 25,00 silindi, stok girişi 10 → 12 → yeni yılın açılışları devirsiz kâhinle AYNI (cari +250,00, kasa +25,00, stok +2 / +200,00, KDV aynı kural).
+   aynı kaleme yönelir; iki dosya günlükle takaslanır. **Vazgeç / 2 saatlik süre aşımı**: canlı ve arşiv bayt bayt aynı (oturumda hiç yazılmadılar). Örnek (kabul testi; kâhin =
+   aynı düzeltmeler devirden ÖNCE girilmiş kurulumun kendi devri): Aralık cari borcu 700,00 → 900,00, yeni Aralık faturası 500,00 + KDV (600,00 ayrı kalem), Aralık stok çıkışı 1, Aralık KDV mahsubu geri alınıp yeniden kuruldu → yeni yılın açılışları (cari, kasa, stok, KDV, açılış fişi) ve Ocak tahsilatının bağı devirsiz kâhinle AYNI (yenilemeden önce cari 700 / stok 7 / KDV 200, kâhinde 900 / 6 / 300).
    100 bin veride: düzeltmesiz Yenile → bütün açılış sınıfları aynı; oturumda 31.12 kasa girişi 10,00 → yalnız kasa açılışı +10,00 ve açılış fişinin iki satırı ±10,00 (§9).
 2. **S-YEN-1 çakışması** — Yenile'de devir kalemine bağlı Ocak kaydı varken kalem bağlı tutarın altına inerse / kalkarsa / cari değişirse Yenile DURUR, liste cümleyle (iletisi §15 AYNEN:
    "03.01.2027 tarihli tahsilat 1.000,00 TL, düzeltilen kalem 600,00 TL (önceki 1.200,00 TL)"), hiçbir dosya değişmez.
@@ -91,11 +91,16 @@ Ham: `docs/kanit/2026-12-05/d4c2-kirmizi/`, `d4c2-yenile/`, `d4c2-d/`, `d4c2-tes
   ilk devrin öncesine (devir.years boş, düzeltmeler gider).
 - 100 bin veri (temiz-100k; 72 ay mahsup; takas `done`), iki TZ: devirden sonra Mutabakat 92 / 92; Yenile 1 (düzeltmesiz) açılış farkı YOK, Mutabakat 92 / 92; Yenile 2 (kasa 10,00) yalnız
   kasa +10,00 ve fiş 519 / 590 ±10,00, Mutabakat 92 / 92; yeniden açılış 92 / 92. Yenile 2'den sonra Geri Al (İstanbul, iki koşu): `done`, `devir-oncesi` yedeğine, devir satırı 0,
-  Mutabakat 91 / 91. UTC'de Yenile'den sonra Geri Al: §5a (SÜREN KOŞU).
+  Mutabakat 91 / 91. UTC'de Yenile'den sonra Geri Al: §5a (`done`, 91 / 91).
 - v2.5.1'in gerçek koduyla üretilmiş veride devir → Yenile → Geri Al: **DOĞRULANMADI** (bu turda koşulmadı — §16).
 
 ### 5a. 100 bin UTC Yenile → Geri Al
-(SÜREN KOŞU — sonuç yazılacak)
+Koşu 04:07–04:17 UTC, yeni kod (8f38dc0b8 ağacı), `hiz-kabul.sh UTC yeni` (ölçüm kilidi alındı; başta 1 dk yük 3,12 → bu koşunun SÜRELERİ hız kanıtı DEĞİL, yalnız kabul):
+ön izleme `done` (DURDURUR yok) → takas `done` → devir Mutabakat 92 / 92 → Yenile 1 (düzeltmesiz) `done`, açılış farkı YOK, 92 / 92 → Yenile 2 (oturumda 31.12 kasa +10,00) `done`,
+yalnız kasa +10,00 ve fiş, 92 / 92 → yeniden açılış 92 / 92 → **Devri Geri Al `done`** (ön bilgi 591 ms, uygulama 4.945 ms, olay döngüsü en çok 700 ms), dönülen yedek
+`…-devir-oncesi-2026` (İLK devrin yedeği), devir satırı 0, Mutabakat 91 / 91 (devirsiz dosyanın kendi sayısı). Kancasız (test kancası yok). Ham:
+`docs/kanit/2026-12-05/d4c2-hiz/kabul-yeni-UTC.{log,json}`, `gorev-bmrcd7dly-kabul-UTC.txt`.
+Böylece 100 bin takaslı devir → Yenile → Geri Al iki TZ'de kancasız `done`, her adımdan sonra Mutabakat yeşil.
 
 ## 6. Kâhin karşılaştırması (kâhin DEĞİŞMEDİ; TUR 12 yöntemi: süre / yol / commit ayıklanır, satırlar birebir)
 | Koşu | Taban | Bu tur | Normalleştirilmiş satır farkı |
@@ -105,8 +110,8 @@ Ham: `docs/kanit/2026-12-05/d4c2-kirmizi/`, `d4c2-yenile/`, `d4c2-d/`, `d4c2-tes
 | `test:kahin-cari` UTC | 129 senaryo, 30.417 denetim, 0 fark; 29.806 / 29.806 geçti (7 bilinen sınır); 611 yapım aşaması | aynı | 0 |
 | `test:kahin-cari` İstanbul | aynı | aynı | 0 |
 | muhasebe sürücüsü UTC | 10.457 / 10.155 geçti, 82 başarısız, 220 atlanan (çıkış 1) | AYNI sayılar | 2 — yalnız "Ölçüm (olay döngüsü en çok, ms)" satırı (zamanlama) |
-| muhasebe sürücüsü İstanbul | (SÜREN KOŞU) | | |
-Sürücü kırmızıları / ölçülemedi satırları taban ↔ bu tur AYNI (yeni kırmızı yok, kapanan yok). Ham: `docs/kanit/2026-12-05/d4c2-kahin/`.
+| muhasebe sürücüsü İstanbul | 10.457 / 10.155 geçti, 82 başarısız, 220 atlanan (çıkış 1) | AYNI sayılar | 2 — yalnız "Ölçüm (olay döngüsü en çok, ms)" satırı |
+Sürücü kırmızıları / ölçülemedi satırları taban ↔ bu tur AYNI, iki TZ: "RED #" satırı 18 ↔ 18, "OLCULEMEDI" 5 ↔ 5, "OLAY #" (api_yok) 9 ↔ 9; başarısız denetim 82 ↔ 82 (yeni kırmızı yok, kapanan yok). Parçalar (TEST BÖLME): defter iki TZ + cari UTC (03:28–03:39), cari İstanbul + sürücü UTC (03:39–03:59), sürücü İstanbul (04:00–04:07); her parça taban ve bu tur aynı anda, her biri ≤ 12 dk. Ham: `docs/kanit/2026-12-05/d4c2-kahin/`.
 KÂHİNİN SONRAKİ BAKIMINA GİRDİ: (a) Devri Yenile olayları sürücü eşlemesinde yok (yenile başlat / oturumda düzelt / Bitir / Vazgeç — tasarım §8); (b) Yenile → Geri Al'ın ilk devrin öncesine
 dönmesi (kâhin cümlesi); (c) S-YEN-1 çakışma kuralı (kalem < bağlı tutar → durur) kâhin kurallarında yok; (d) B1 (düzeltmede devir kalemi bağı) sürücüde "api_yok" (s94 OLAY #13 — taksit kartı
 bağı ayrı) — bağ düzeltmesi olayı eşlenmeli.
@@ -170,6 +175,67 @@ Toplam 12 mutant: 11 öldü (Y5 eklenen testle), 1 eşdeğer (Y4b). B5 ve K muta
 | Mutabakat | 92 / 92 | 92 / 92 | 92 / 92 (yeniden açılışta da) |
 Banka açılışı bu ölçümde ayrı sınıf olarak okunmadı (küçük kabul testinde var) — §17.
 
+## 9a. YENİLE TABLOSU (küçük senaryo testleri iki TZ; 100 bin §5 / §9)
+| Senaryo | Yer | Son | Yeni yılın açılışları (cari / kasa / banka / stok / KDV) | Mutabakat | Devirli ↔ devirsiz | TZ |
+|---|---|---|---|---|---|---|
+| Aralık borcu 700 → 900, yeni Aralık faturası 500 + KDV, Aralık stok çıkışı 1, KDV mahsubu geri al + yeniden | 002, iki dosyalı (arşiv + yeni yıl, günlüklü takas) | Bitir | cari 700 → 900 + 600 ayrı kalem / kasa aynı / banka aynı / stok 7 → 6 / KDV 200 → 300 = kâhin | (küçük testte Mutabakat yok — 100 bin'de 92 / 92) | AYNI (kâhin: düzeltmeler devirden önce girilmiş kurulumun kendi devri) | UTC + İstanbul |
+| S-YEN-1: kalem 1.200 → 600, bağlı Ocak tahsilatı 1.000 | 002 | DURUR (Bitir) | hiçbiri değişmez; canlı + arşiv bayt bayt aynı | — | — | iki TZ |
+| Oturumda K sonrası tarihli değişiklik | 002 | DURUR (Bitir) | değişmez | — | — | iki TZ |
+| Vazgeç | 002 | Vazgeç | değişmez (bayt bayt); ikinci Vazgeç reddedilir | — | — | iki TZ |
+| Süre aşımı (test süresi kısaltılmış) | 002 | kendiliğinden kapanır | değişmez | — | — | iki TZ |
+| Kesme noktaları: kes @ kapat / eski-arşiv / arşiv → önceki çift; kes @ canlı / kayıt → yenilenmiş çift; ölüm (süreç durur, yeniden açılış) aynı beş nokta | 002 | — | YA önceki YA yenilenmiş çift (ara durum 0) | — | — | iki TZ (10 / 10) |
+| Yenile → Geri Al | 002 | Geri Al | İLK devrin öncesi (devir.years boş, düzeltmeler gider) | 100 bin: 91 / 91 | — | iki TZ (küçük); 100 bin İstanbul ×2 + UTC §5a |
+| 100 bin: düzeltmesiz / kasa +10,00 | 002, iki dosyalı | Bitir ×2 | §9 | 92 / 92 her adımda | — | iki TZ |
+| 001 | — | REDDEDİLİR | — | — | — | iki TZ |
+S-YEN-1 çakışma iletisi AYNEN (testin verisiyle): "03.01.2027 tarihli tahsilat 1.000,00 TL, düzeltilen kalem 600,00 TL (önceki 1.200,00 TL)" — tam ileti §15a "yenile:cakisma".
+
+## 9b. D TABLOSU (örnek yanıtlar `docs/kanit/2026-12-05/d4c2-d5/ornek-yanit.json`)
+| Uç | Yöntem | Örnek yanıt (kısa) | Yetki | Devirsizde |
+|---|---|---|---|---|
+| (1) `/api/admin/devir/arsiv-bilgi` | GET | `{ archives: [{ companyId, companyLabel: "002 · Örnek Şirketi", year: "2026", cutoff: "2026-12-31", createdAt, renewedAt: "", readOnly: true }] }` | oturum açmış her kullanıcı; yalnız erişebildiği şirketler (muhasebe kullanıcısı 002'ye yetkisizken `[]`) | arşiv yoksa `[]` |
+| (2) `/api/workspace/cheques/:id` ve liste | GET | `collection.archive = { yil: "2026", label: "Arşiv 2026", fisNo: "BNK-2026-000005", tarih: "2026-12-10" }`; `collection.eventNo` yeni yılın devir fişi `BNK-2027-000005` | aynı | alan YOK |
+| (3) `/api/admin/devir/rapor` (+ `.pdf`, `.xlsx`; `?year=`) | GET | `{ yil, kesim, runId, secenek, an, yapan, yedek, yenilenen: [], oncekiRaporlar: [], rapor: {title, headers, rows, footers, summary, sections…}, sonGeriAl: null }`; devirsiz 404 "devri uygulanmamış" | system.manage | 404 (Türkçe, dört alan) |
+| (4) ileti kataloğu | — | "Gidilecek yer: Yönetim › Yıl Sonu Devri" | — | — |
+| (5) arşiv örneği yanıtları | GET | `canEdit: false, canDelete: false, canSend: false …` (okuma bayrakları aynen); arşive POST 403 | — | canlıda bayraklar AYNEN açık |
+| (6) seçici `/api/workspace/invoices?…&pay=open&side=sale&account=` | GET | `devirKalemleri: [{ id: "devir-2026-kalem-inv:<fatura>", devirKalemi: true, number: "FIS2026000000001", issueDate: "2026-12-12", dueDate: "2027-01-31", openingDate: "2027-01-01", year: "2026", total: 900, remaining: 500, label: "Arşiv 2026 · FIS2026000000001" }]` (ilk sayfada; alış yönünde alan yok) | aynı | alan YOK |
+| (7) `/api/admin/devir/backups` | GET | `title: "Devir Öncesi Yedek · 2026 · 05.12.2026 03:52 · Ofis yöneticisi"`; Geri Al ön bilgisinde `yedek.baslik` aynı | system.manage | — |
+
+## 9c. B1 TABLOSU
+| Düzeltme | Bağ | Kalem / fatura kalanı | Devirli ↔ devirsiz | Taban ↔ bu tur |
+|---|---|---|---|---|
+| 800,00 → 750,00 (gövdede bağ yok) | devirli: kalem bağı KALIR | — | — | taban: bağ '' (sessiz) ↔ bu tur: kalır |
+| 750,00 → 700,00 (gövdede bağ = devir kalemi) | kalır | 300,00 | devirsiz fatura kalanı 300,00 = devirli kalem kalanı 300,00 | taban: kalan 1.000,00 ↔ 300,00 |
+| Carisi değişir | 409 "… carisini değiştirmeden önce bağı kaldırın" (code `entry-link-first`); bağ, cari, tutar aynen | — | devirsizde de AYNI ret | taban: 200 (bağ zaten boşalmış — zincirleme) |
+B5 TABLOSU / K TABLOSU: iş yapılmadı → D4c TUR 3 (§18). G TABLOSU:
+| Madde | Önce → sonra | Test |
+|---|---|---|
+| DÜŞÜK-2 (sayım silineni görür, fatura doğru adla) | silinen yalnız "Cari Hareketleri 2" → Faturalar 1 / Cariler 1 / Çek ve Senetler 1, fatura satırı Cari Hareketleri'ne girmez | devir-d4c2-geri-al-sayim (1) |
+| DÜŞÜK-3 (güvence olanı anlatır) | "… bir sonraki devirde kaldırılmış arşivlere taşınır" (taşınmışken) → "… kaldırılmış arşivlere taşındı" | devir-d4c2-geri-al-sayim (2) |
+| d4a6 §21, d4a7 §26, d4a9 §16, d4a10 §18, TUR 12 §15 (a), Sıfırla → Geri Al | YAPILMADI | → D4c TUR 3 |
+
+## 9d. DERS 59 TABLOSU
+| Test | Beklenen sayı | Ayırt ettiği yanlış yollar | Ayırt edemediği |
+|---|---|---|---|
+| Yenile açılışları = kâhin | cari 900 (yenilemeden önce 700), fatura kalemi 1.200 + 600 ayrı kalem, stok 6 (önce 7), KDV 300 (önce 200) | açılışı yeniden yazmayan; yalnız arşivi değiştiren; açılışları iki kez yazan (sayılar ikilenir) | — |
+| S-YEN-1 | kalem 600 < bağlı 1.000 → durur | yalnız "kalem yok olunca" duran (M9); çakışmada yine yazan (bayt bayt karşılaştırma) | eşik "≤" / "<" sınırı (bağlı = kalem) bu veride denenmedi → küçük eksik, D4c TUR 3 |
+| Vazgeç / süre aşımı | canlı ve arşiv özeti önceki çiftle aynı | kaynak kopyasını yine uygulayan | — |
+| Yenile → Geri Al | devir.years boş, ilk devir öncesi özet | `devri-yenile-oncesi` yedeğine dönen (Y4 mutantı öldü) | son çalışmanın yedeği (Y4b eşdeğer — tek `devir-oncesi` yedeği) |
+| Tek kilit şirketler arası | 001 devri 409 `devir-suruyor`, Geri Al 409 `geri-al:geri-al-suruyor` | kilidi Yenile işine yazmayan (Y5 öldü); yalnız bakım kapısına güvenen | — |
+| İkinci onay | 30.04.2027 onaysız başlar, 01.05.2027 durur | sınırı bir gün kaydıran (≥ / >), denetimi atlayan (Y6) | — |
+| B1 | bağ = kalem, tutar 700, kalan 300 | bağı '' yapan (taban); bağı koruyup tutarı yazmayan (800) | — |
+| Geri Al sayımı | Faturalar / Cariler / Çek ve Senetler silinen 1 | yalnız `date` sütunlu tabloyu sayan (taban); fatura satırını Cari Hareketleri sayan | — |
+| D (6) seçici | total 900, remaining 500 | bağsız çeki kaleme düşmeyen (1.200), Ocak tahsilatını düşmeyen (900) | — |
+
+## 9e. Devirsiz eşdeğerlik
+| Ekran / uç | Devirsiz dosyada | Kanıt |
+|---|---|---|
+| Çek kartı / listesi | `collection.archive` YOK, yanıt aynı | D (2); 100 bin çek listesi özeti eski = yeni (`35c7caa3…`) |
+| Kapatılacak Fatura seçicisi | `devirKalemleri` YOK | D (6); 100 bin fatura listesi özeti eski = yeni |
+| Canlı yanıtların yazma bayrakları | AYNEN açık | D (5) ön koşulu |
+| Cari hareket bağı (B1) | yol AYNEN (kalem kimliği yalnız devirli dosyada) | B1 devirsiz satırı |
+| Kâhin (cari, defter, sürücü) | satır farkı 0 (sürücüde yalnız ölçüm satırı) | §6 |
+GÖÇ: yok (şema değişmedi; yeni ayar anahtarı yok — kural sürümü kayıt defterine ve arşivin yan kaydına yazılır).
+
 ## 10. TAM `npm test` (dört parça, UTC, `--test-concurrency=1`, `/dev/shm/d4c2-tam` = son kod commit'inin TAM kopyası)
 (SÜREN KOŞU — parça tablosu yazılacak)
 
@@ -198,7 +264,46 @@ Banka açılışı bu ölçümde ayrı sınıf olarak okunmadı (küçük kabul 
 Bu turda yeni para / kapama kuralı sorusu ÇIKMADI (S-YEN-1 = A uygulandı; B1 devirsizdeki davranışla birebir).
 
 ## 15. DEVİR NEDEN DURDU — eklenen / değişen iletiler (AYNEN; üretici `iletiler-uret.mjs`, örnek ayrıntılarla)
-(§15a'da tam liste)
+### 15a. Devri Yenile iletileri (YENİ, 23; `devirYenileIletisi` — dört alan + güvence; ayrıntılar üreticinin örnek değerleri; `iletiDenetimi` temiz, iç kod / ISO tarih / dosya adı / İngilizce yok — testle)
+S-YEN-1'in kabul testindeki cümlesi: "03.01.2027 tarihli tahsilat 1.000,00 TL, düzeltilen kalem 600,00 TL (önceki 1.200,00 TL)" (aşağıdaki örnekte üreticinin değerleri).
+- **yenile:yenile-001** (İlk Şirketin Devri Bu Sürümde Yenilenemez) — İlk şirketin (001) devri yenilenmek istendi. İlk şirketin dosyası programın ortak dosyasıdır; devri yenilemek iki dosyanın programı yeniden başlatırken birlikte değişmesini ister, bu sürümde yalnız ikinci şirket ve sonrası yenilenir. Yapılacaklar: (1) Düzeltme çok gerekliyse Devri Geri Al ile devri geri alıp Aralık'ı düzeltin ve devri yeniden yapın. (2) Ya da düzeltmeyi yeni yılda düzeltme kaydıyla girin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.
+- **yenile:arsiv-yok** (Yenilenecek Devir Yok) — Bu şirkette 2026 yılına ait yenilenebilecek bir yıl sonu devri bulunamadı. Devri Yenile yalnız yapılmış bir devrin arşivi kayıtlıyken çalışır. Yapılacak: Yıl Sonu Devri'nde şirketin devir geçmişini ve arşivlerini kontrol edin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.
+- **yenile:son-devir-degil** (Yalnız Son Devir Yenilenir) — 2026 yılının devri yenilenmek istendi; şirketin son devri daha sonraki bir yıla ait. Sonraki yılın açılışları önceki devrin sonucuna dayanır; önceki bir devir yenilenirse sonraki yılın arşivi dayanaksız kalır. Yapılacak: Düzeltmeyi son devredilen yılda yapın ya da düzeltme kaydıyla girin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.
+- **yenile:devir-tutarsiz** (Devir Kaydı Tutarsız) — 2026 arşivinin kaydı ile şirketin çalışma dosyasındaki devir bilgisi birbirini tutmuyor. Hangi devrin yenileneceği kesin bilinmeden yenileme yapılırsa yılın kayıtları iki dosyada birden ya da hiçbirinde görünebilir. Yapılacaklar: (1) Yönetim › Yedekler › Devir Yedekleri'nde arşivi “Doğrula” ile denetleyin. (2) Sorun sürerse bu iletiyi destek ekibine iletin. Gidilecek yer: Yönetim › Yedekler › Devir Yedekleri. Verileriniz değişmedi.
+- **yenile:devir-suruyor** (Başka Bir Devir İşlemi Sürüyor) — “002 · Örnek” şirketinde bir devir, devri geri alma ya da devri yenileme işlemi sürüyor. Aynı anda yalnız bir devir işlemi yapılır. Yapılacaklar: (1) Süren işlemin bitmesini bekleyin. (2) Sonra Devri Yenile'yi yeniden başlatın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.
+- **yenile:uyari-onayi** (Uyarı Onaylanmadı) — Devri Yenile uyarısı onaylanmadan başlatılmak istendi. Bu yılın beyannamesi verildiyse ya da e-Defter beratı yüklendiyse burada yapacağınız düzeltme yasal defterinizi ve beyannamenizi değiştirmez; düzeltme beyannamesi gerekebilir. Yapılacaklar: (1) Uyarıyı okuyup onay kutusunu işaretleyin. (2) Mali müşavirinizle görüşün. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.
+- **yenile:ikinci-onay** (İkinci Onay Gerekli) — 2026 yılının yıllık beyan dönemi geçti (30.04.2027 sonrası). Beyan dönemi geçmiş bir yılın düzeltmesi verilmiş beyannameyi ve e-Defteri değiştirmez; ikinci kez onaylanmadan başlamaz. Yapılacaklar: (1) Mali müşavirinizle görüşün. (2) Düzeltmeye devam edecekseniz ikinci onay kutusunu da işaretleyin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.
+- **yenile:gerekce-eksik** (Gerekçe Eksik) — Devri Yenile gerekçe yazılmadan başlatılmak istendi. Devrin neden yenilendiği denetim izine ve Devir Raporu'na yazılır; en az üç harflik bir gerekçe gerekir. Yapılacak: Gerekçe kutusuna düzeltmenin nedenini yazın (ör. Aralık faturasının tutarı yanlış girilmiş). Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.
+- **yenile:kural-farki** (Arşivin Defter Kuralı Farklı) — 2026 arşivi programın şimdiki defter kuralından farklı bir kuralla dondurulmuş. Devri yenilemek arşivi şimdiki kuralla yeniden üretir; eski kuralla dondurulmuş defter sessizce değişirdi. Yapılacaklar: (1) Düzeltmeyi yeni yılda düzeltme kaydıyla girin. (2) Sorun sürerse bu iletiyi destek ekibine iletin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.
+- **yenile:sema-farki** (Devir Kaynağı Eski Sürümde) — Devrin kaynak dosyası programın daha eski bir sürümünde alınmış. Düzeltme oturumu kaynak dosyayı programın sürümüne taşımadan açılamaz; bu sürümde bu taşıma yapılmıyor. Yapılacaklar: (1) Düzeltmeyi yeni yılda düzeltme kaydıyla girin. (2) Sorun sürerse bu iletiyi destek ekibine iletin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.
+- **yenile:kaynak-yok** (Devrin Kaynağı Bulunamadı) — 2026 devrinden önce alınan kalıcı yedek ya da önceki yenilemenin kaynak dosyası bulunamadı veya denetimden geçmedi. Devri Yenile düzeltmeyi devrin okuduğu dosyanın kopyasında yapar; o dosya olmadan arşiv yeniden üretilemez. Yapılacaklar: (1) Yönetim › Yedekler › Devir Yedekleri'nde yedeği “Doğrula” ile denetleyin. (2) Yedek yoksa düzeltmeyi yeni yılda düzeltme kaydıyla girin. Gidilecek yer: Yönetim › Yedekler › Devir Yedekleri. Verileriniz değişmedi.
+- **yenile:oturum-yok** (Düzeltme Oturumu Bulunamadı) — İstenen devir düzeltme oturumu bulunamadı ya da kapanmış (süresi dolmuş, vazgeçilmiş ya da program yeniden başlatılmış olabilir). Düzeltme oturumu yalnız açıkken kullanılabilir. Yapılacak: Yıl Sonu Devri'nde Devri Yenile ile yeni bir oturum açın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Şirketin verisi ve arşivi değişmedi.
+- **yenile:oturum-durumu** (Oturum Şu Anda Bitirilemez) — Düzeltme oturumu zaten bitiriliyor ya da kapanmış. Aynı oturum iki kez bitirilemez. Yapılacak: Oturumun durumunu yenileyip izleyin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.
+- **yenile:k-sonrasi** (Düzeltme Yeni Yıla Dokunuyor) — Düzeltme oturumunda 31.12.2026 tarihinden sonra tarihli 1 kayıt eklendi, değiştirildi ya da silindi. Devri Yenile yalnız devredilen yılı (kesim gününe kadar) düzeltir; yeni yılın kayıtları şirketin kendi ekranlarında düzeltilir. Yapılacaklar: (1) Oturumu Vazgeç ile kapatın. (2) Yeni yılın kayıtlarını şirketin olağan ekranlarında düzeltin. (3) Devredilen yılın düzeltmesi için Devri Yenile'yi yeniden başlatın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Şirketin verisi ve arşivi değişmedi; düzeltme oturumunda yaptıklarınız uygulanmadı.
+- **yenile:cakisma** (Yeni Yıldaki Bağlı Kayıt Çakışıyor) — Düzeltme, yeni yılda ona bağlı kayıt bulunan 1 devir kalemini bağlı tutarın altına indiriyor ya da kaldırıyor: 10.01.2027 tarihli tahsilat 800,00 TL, düzeltilen kalem 600,00 TL (önceki 1.000,00 TL). Yeni yıldaki tahsilat / ödeme / mahsup bu kalemi kapatıyor; kalem küçülürse bu kayıtlar açıkta kalır ya da fazla kapatır. Yapılacaklar: (1) Yeni yılda bu kalemlere bağlı kayıtların tutarını ya da bağını önce düzeltin. (2) Ya da Aralık düzeltmesini bağlı tutarı karşılayacak biçimde yapın. (3) Sonra Devri Yenile'yi yeniden başlatın. Gidilecek yer: Cari. Şirketin verisi ve arşivi değişmedi; düzeltme oturumunda yaptıklarınız uygulanmadı.
+- **yenile:tasinan-kalem** (Düzeltme Yeni Yıla Taşınan Kalemi Değiştiriyor) — Düzeltme yeni yıla taşınan açık çek / senet kümesini değiştiriyor. Açık çek / senet, şüpheli alacak ve bekleyen POS satışı yeni yıl dosyasında da durur; bunların Aralık düzeltmesi bu sürümde Devri Yenile ile yapılamaz. Yapılacaklar: (1) Oturumu Vazgeç ile kapatın. (2) Bu düzeltmeyi yeni yılda ilgili ekrandan yapın ya da Devri Geri Al ile devri geri alıp Aralık'ı düzeltin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Şirketin verisi ve arşivi değişmedi; düzeltme oturumunda yaptıklarınız uygulanmadı.
+- **yenile:iki-yerde** (Aynı Kayıt İki Yerde Değişti) — 2 kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş. Hangi değişikliğin geçerli olacağı bilinmeden birleştirme yapılırsa biri sessizce kaybolurdu. Yapılacaklar: (1) Oturumda bu kartlara dokunmadan yalnız Aralık kayıtlarını düzeltin. (2) Kartın bilgisini yeni yılda düzeltin. Gidilecek yer: Cari. Şirketin verisi ve arşivi değişmedi; düzeltme oturumunda yaptıklarınız uygulanmadı.
+- **yenile:fis-ters** (Açılış Fişi Ters Kaydedilmiş) — Devrin yeni yıla yazdığı açılış fişi devirden sonra ters kaydedilmiş. Ters kaydı duran fiş kaldırılamaz; yenileme yeni açılış fişini yazamaz. Yapılacaklar: (1) Fişin ters kaydını Ana Defter'den kaldırın. (2) Sonra Devri Yenile'yi yeniden başlatın. Gidilecek yer: Raporlar › Ana Defter › Defter Mutabakatı. Şirketin verisi ve arşivi değişmedi; düzeltme oturumunda yaptıklarınız uygulanmadı.
+- **yenile:mutabakat** (Yenilemeden Sonra Mutabakat Tutmadı) — Yenilenmiş yeni yıl dosyasında Mutabakat Testi'nde yeni kırmızı çıktı (1 denetim). Yenileme ancak bütün denetimler yenilemeden önceki gibi tutarsa uygulanır. Yapılacaklar: (1) Yönetim › Sistem › Mutabakat Testi'ni çalıştırın. (2) Sorun sürerse bu iletiyi destek ekibine iletin. Gidilecek yer: Yönetim › Sistem › Mutabakat Testi. Şirketin verisi ve arşivi değişmedi; düzeltme oturumunda yaptıklarınız uygulanmadı.
+- **yenile:sure-doldu** (Düzeltme Oturumunun Süresi Doldu) — Düzeltme oturumu iki saat içinde bitirilmediği için kapatıldı. Oturum açıkken şirket bakımdadır; uzun süre açık kalmasın diye oturum iki saatle sınırlıdır. Yapılacak: Gerekirse Devri Yenile'yi yeniden başlatın ve düzeltmeyi iki saat içinde bitirin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Şirketin verisi ve arşivi değişmedi; düzeltme oturumunda yaptıklarınız uygulanmadı.
+- **yenile:vazgecildi** (Düzeltmeden Vazgeçildi) — Düzeltme oturumu Vazgeç ile kapatıldı. Oturumda yapılanlar yalnız oturumun kopyasındaydı. Yapılacak: Gerekirse Devri Yenile'yi yeniden başlatın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Şirketin verisi ve arşivi değişmedi; düzeltme oturumunda yaptıklarınız uygulanmadı.
+- **yenile:kilitli-dosya** (Devir Dosyası Kullanımda) — Yenilemenin son adımında şirketin dosyası ya da arşiv klasörü başka bir program tarafından kullanıldığı için taşınamadı. Dosya kullanımdayken arşiv ve yeni yıl birlikte değiştirilemez. Yapılacaklar: (1) Şirketin klasörünü açık tutan programları (yedekleme, eşitleme, virüs tarayıcı) kapatın. (2) Devri Yenile'yi yeniden başlatın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Şirketin verisi ve arşivi yenilemeden önceki hâlinde.
+- **yenile:beklenmeyen** (Beklenmeyen Hata) — Devri Yenile beklenmeyen bir hata yüzünden tamamlanamadı. Program bu durumu öngörmüyordu. Yapılacaklar: (1) Devri Yenile'yi yeniden deneyin. (2) Sorun sürerse bu iletiyi destek ekibine iletin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Veriniz değişmedi.
+
+### 15b. Değişen iletiler
+- DÜŞÜK-3 ("Devir Dosyası Kullanımda" güvencesi), yarım arşiv taşındıysa: "Şirketin verisi devirden önceki hâlinde; yarım kalan arşiv dosyası silinmedi, kaldırılmış arşivlere taşındı"
+  (taşınmadıysa AYNEN: "… bir sonraki devirde kaldırılmış arşivlere taşınır").
+- Bütün devir kataloğunda gidilecek yer "Ayarlar › Yıl Sonu Devri" → "Yönetim › Yıl Sonu Devri" (D (4)).
+- Tek kilit: takasın "devir-suruyor" ve Geri Al'ın "geri-al-suruyor" iletileri artık Yenile'yi de kapsar (metinleri AYNEN; Yenile'nin kendi "yenile:devir-suruyor"'u yukarıda).
+
+### 15c. Yeni ret iletileri (devir durdurma nedeni değil; uç / oturum)
+- Devir Raporu yok (404, dört alan): başlık "Devir Raporu Bulunamadı"; ne oldu "<yıl> devri uygulanmamış" / "Bu şirketin devri uygulanmamış"; neden "Devir Raporu yalnız uygulanmış devir için saklanır";
+  yapılacak "Yıl Sonu Devri'nden devri uygulayın ya da arşiv yılını seçin"; gidilecek yer Yönetim › Yıl Sonu Devri; "Verileriniz değişmedi".
+- Rapor dosyası eski devirde yok (404): "Devir Raporu bu devirde saklanmamış." (tek cümle — D5 TUR 2 ekranı bu durumda ekran raporunu göstermez; DÜŞÜK, dört alana çevrilebilir).
+- Düzeltme oturumunda izinsiz yazma (403): "<yıl> devir düzeltme oturumunda yalnız fatura, cari, kasa, stok, çek / senet, taksit, banka ve KDV mahsup kayıtları düzeltilir; bu işlem oturumda yapılamaz."
+- Kapanmış / bilinmeyen oturum (404): "Devir düzeltme oturumu bulunamadı ya da kapanmış; Yıl Sonu Devri'nde Devri Yenile ile yeni oturum açın."
+- B1 (devir kalemi bağı): yanlış cari 404 "Kapatılacak fatura bu caride bulunamadı."; yanlış yön 409 — faturanın mevcut iletileriyle AYNI metin.
+KALDIRILAN ileti YOK.
 
 ## 16. DOĞRULANMADI / DENENMEYEN
 - DOĞRULANMADI: v2.5.1'in gerçek koduyla üretilmiş veride devir → Yenile → Geri Al (koşulmadı); 1 M satırlı arşivde Yenile / iki dosyalı okuyucunun belleği; Geri Al uygulamasının +4 / +19 %'ü
@@ -221,7 +326,18 @@ geri yükleme sonrası AYNI; sıfırlamadan sonra Geri Al), TUR 12 §15 (a); tas
 Geri Al; 1 M bellek ölçümü.
 
 ## 19. D5 TUR 2'YE (uç · alan · örnek yanıt · ekranın göstermesi gereken cümleler)
-(§19a'da)
+Uçlar ve alanlar §9b'de (örnek yanıtların tamamı `docs/kanit/2026-12-05/d4c2-d5/ornek-yanit.json`, üretici `ornek-yanit.mjs.txt`). Ekranın göstermesi gereken cümleler (öneri):
+- Arşiv Görüntüleme şeridi (yönetici olmayan kullanıcı dahil, `arsiv-bilgi`): "Arşiv 2026 (31.12.2026'ya kadar) — yalnız görüntülenir." Yenilenmişse: "… · <gün> tarihinde yenilendi."
+- Çek / Senet kartında tahsile verme satırı (`collection.archive`): "Bankada Tahsilde · <banka> · 10.12.2026 — tahsile verme kaydı Arşiv 2026'da (fiş BNK-2026-000005)."
+- Yıl Sonu Devri › Sonuç (`rapor`): sayfa yenilense de Devir Raporu; PDF / Excel düğmeleri `rapor.pdf` / `rapor.xlsx`; `sonGeriAl` ({ ok, id, yil, an }) doluysa "Son Devri Geri Al: <gün saat> (<yıl> devri geri alındı)".
+- Arşivde yazma düğmeleri GİZLİ (sunucu bayrakları false); istemci süzgeci ikinci kat.
+- Kapatılacak Fatura / Mahsup Et seçicisi (`devirKalemleri`): satır "Arşiv 2026 · FIS2026000000001 · 12.12.2026 · Kalan 500,00" — seçilince bağ devir kalemine.
+- Devir yedekleri: satır başlığı `title` ("Devir Öncesi Yedek · 2026 · 05.12.2026 03:52 · Ofis yöneticisi"), ham klasör adı gösterilmez.
+- Devri Yenile (bu turun yeni uçları): `POST /api/admin/devir/yenile` { company, gerekce (≥ 3 harf), uyari: true, ikinciOnay? } → iş (`state` "oturum", `oturum.adres`, `sonGun`, `uyari`, `yedek`, `kaynak`);
+  `GET /api/admin/devir/yenile/:id` (durum; `nedenler`, `cakisma`, `rapor`, `canli.ayni`); `POST …/bitir`, `POST …/vazgec`. Ekran: uyarı kutusu `uyari` metniyle (onay kutusu), beyan dönemi geçtiyse
+  ikinci onay kutusu ("yenile:ikinci-onay" iletisinin cümlesiyle); oturum açıkken üstte "Devir düzeltme oturumu · <sonGun>'e kadar · Bitir · Vazgeç" şeridi; Bitir'den sonra Devir Raporu
+  (önceki rapor adıyla saklı — `oncekiRaporlar`); durdurulursa `nedenler` dört alanla (çakışmada `cakisma` listesi cümleleriyle).
+- 001 için Devri Yenile düğmesi pasif + nedeni görünür yazı ("yenile:yenile-001" iletisinin cümlesi).
 
 ## 20. D4a TUR 13 / 14 ile kesişen noktalar
 - `server/lib/receivable-aging.mjs` (D4a TUR 13'ün dosyası) — DOKUNULMADI (B5 yapılmadı).
