@@ -1,0 +1,3 @@
+HIZ-2 KİLİT TUR 4b-3 · nproc 4 · 05:13:34 · taban 3905bf94b · yeni 0010e1f33 + çalışma ağacı (tembel offsetShares)
+özel kilit bekleniyor 05:13:34
+durduruldu 05:25:26 — diğer ajanların paylaşılan kilitleri (d4c2 tam test p3, kc36 mutasyon) sürdüğü için; son.sh / komşu k önce

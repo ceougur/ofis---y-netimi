@@ -86,7 +86,26 @@ W2 ("payı olmayan ≤K belgeye de ayır — iki tarafa aynı tutar") EŞDEĞER:
 KAHIN-BOLUMU
 
 ## 7. Hız (İş 10) — temiz-100k (1.484 cari, 102.295 cari satırı, 33.602 fatura, 13.992 kart), K 31.12.2026, bugün 10.01.2027; ABBA, ÖZEL ölçüm kilidi
-HIZ-BOLUMU
+Ölçüm betiği docs/kanit/2026-12-05/kilit4b3-hiz-olc-k4b3.mjs.txt (taban kopyası ve yeni ağaç aynı hazır verinin TAZE kopyasında; hazırlık: hiz20'nin devir-hiz-hazirlik betiği — taslak sil + KDV mahsubu; ölçüm `flock -x` özel kilit; satırın 1 dk yükü > 2 ise GEÇERSİZ). Değişen yollar: Açık Faturalar (tek borç sırası), taksit / fatura / cari kartı (kart hedefi + kuyruk), kilitli YAZIM bağlı iade (retarget / ownTarget — yeni sorgular), kilitli YAZIM kart tahsilatı düzenle (syncOwnCard → ownTarget), devir ön izlemesi / Devri Uygula (plan okuyucusu), devirli okumalar (Vade Takip, takvim / zil, cari kartı).
+Üç ABBA ölçümü (ısınmış = tur 2+ ortancası, ms):
+| Yol | Ölçüm 1 (pay haritası HER kuyrukta; 05:01–05:11, 4 koşu geçerli) taban → yeni | Ölçüm 2 (tembel; 05:35–05:40, yalnız 3 ↔ 4 geçerli) taban → yeni | Ölçüm 3 (tembel, 8 tur; 05:55–06:00, 2–4 geçerli) taban(4) → yeni(2 · 3) |
+|---|---|---|---|
+| kilitsiz Açık Faturalar | 375 → 432 (+15 %) | 465 → 472 (+1 %) | 422 → 417 · 516 |
+| kilitsiz cari kartı | 134 → 152 (+14 %) | 181 → 177 (−2 %) | 158 → 139 · 180 |
+| kilitsiz taksit / fatura kartı | 1,7 / 13,6 → 2,0 / 15,6 | 2,3 / 17,5 → 2,3 / 16,9 | 2,2 / 16,6 → 1,8 · 2,4 / 13,0 · 17,1 |
+| kilitli Açık Faturalar (tur 1 — kilit sonrası ilk hesap) | 8.000 / 8.144 → 8.362 / 8.174 | 9.541 → 9.579 | 9.278 → 8.916 / 8.812 |
+| kilitli Açık Faturalar (ısınmış) | 445 → 466 (+5 %) | 406 → 449 (+11 %) | 432 → 392 · 380 |
+| kilitli cari kartı | 160 → 151 | 149 → 154 | 166 → 140 · 129 |
+| kilitli YAZIM bağlı iade | 180 → 182 (+1 %) | 160 → 181 (+13 %) | 173 → 161 · 150 |
+| kilitli YAZIM kart tahsilatı düzenle | 815 → 757 (−7 %) | 804 → 800 | 797 → 781 · 744 |
+| devir ön izleme (devirsiz veri, borç-alacak) | 12.682 / 14.482 → 13.463 / 13.243 | 14.861 → 14.959 | 14.586 → 15.882 / 16.218 (+10 %) |
+| Devri Uygula toplam (takaslı) | 57.246 / 54.552 → 57.142 / 55.358 | — | — |
+| devirli Vade Takip | 779 → 725 | — | — |
+| devirli takvim / zil (ısınmış) | 236 → 219 | — | — |
+| devirli Açık Faturalar / cari kartı | 3,1 / 15,6 → 2,5 / 12,4 | — | — |
+OKUMA: ölçüm 1'de kilitsiz Açık Faturalar ve cari kartı ~%15 yavaş → neden: pay haritası (offsetShares) her carinin kuyruğunda kuruluyordu → TEMBEL yapıldı (961214aba; yalnız devir planı okuyunca). Ölçüm 2–3'te bu iki yolun farkı aynı kodun iki koşusu arasındaki oynamanın içinde (ölçüm 3'te yeni 417 ↔ 516, aynı kod). Kilitli yollarda yeni çoğunlukla hızlı ya da eşit; işareti ölçümden ölçüme değişiyor. Olay döngüsü en çok: hiçbir yolda yeni ↔ taban farkı yok (ilk tur ısınması her iki kodda aynı).
+DİKKAT (ders 53): devir ön izlemesi ölçüm 3'te yeni iki koşuda +1,3–1,6 sn (ölçüm 1: −0,2 sn, ölçüm 2: +0,1 sn; aynı kodda koşudan koşuya ~1,8 sn oynama — ölçüm 1 taban 12,7 ↔ 14,5). Önizlemede yeni çalışan kod: ≤K belge başına pay haritası (her carinin kuyruğunda BİR kez — ölçüm 1'deki eager sürümle aynı iş) ve Mahsup Et başına bir düzenli ifade sınaması. Kalıcı bir yavaşlama GÖSTERİLEMEDİ ama dışlanamadı da: ölçüm ortamında başka ajanların kilitsiz yükü vardı (1 dk yükü 1,2–1,8; ölçümün kendisi ~1). Ana oturumun kabul ölçümü (aynı kopya, sessiz ortam) devir ön izlemesini ve Açık Faturalar'ı ayrıca ölçmeli → §13 DOĞRULANMADI.
+'devirli cari ekstre' 404 (ölçüm betiğinin yolu yanlış — ürün değil; §12). Kanıt: kilit4b3-hiz-1.txt (+ -devir-*.json), kilit4b3-hiz-2.txt (kilit beklerken durdurulan ilk deneme: -2-durdurulan.txt), kilit4b3-hiz-3.txt.
 
 ## 8. Ekran (İş 11) — TZ=Europe/Istanbul
 - test/e2e/senaryo-kilit4b3-252.mjs (yeni 14 / 14, taban 9 / 14 — beklenen nedenle). Görüntüler (bakıldı): docs/kanit/2026-12-05/kilit4b3-ekran-yeni-01-taksit-karti.png … -05-vade-takip.png ve kilit4b3-ekran-taban-01 … 05.
@@ -120,6 +139,7 @@ HIZ-BOLUMU
 - olc-k4b3.mjs'teki 'devirli cari ekstre' ölçümü 404 (ölçüm betiğinin yolu yanlış; ürün değil) — ölçüm betiği iç bakımı.
 
 ## 13. DOĞRULANMADI
+- HIZ: devir ön izlemesinde ölçüm 3'teki +%10 (§7) ne doğrulandı ne dışlandı — ana oturumun kabul ölçümü gerekli.
 - Windows / CI: koşulmadı (çalışma dalına gönderilmedi; ajan göndermez). Dosyaya dokunan yeni test yok (ders 48).
 - Komşu ve son koşuların bir kısmı başka ajanların yükü altında koştu (yük 4–10; d1 04:3x yük 4,71 beklemeden başladı; son koşular 05:25–05:30 yük 4–10): işlev testleri — sonuç etkilenmez, süre ölçümü sayılmaz.
 - Yaygın programların iade ↔ taksit kartı gösterimi (S-K4B3-1) belgesiyle doğrulanmadı.
