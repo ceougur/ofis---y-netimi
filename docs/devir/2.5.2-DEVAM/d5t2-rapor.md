@@ -199,3 +199,69 @@ Devirden sonra geçen yılda bir yanlış fark ettiyseniz (ör. Aralık faturas�
 Yeni yılda bir tahsilat ya da ödeme geçen yılın faturasına bağlıysa ve düzeltme o faturayı bağlı tutarın altına indiriyorsa yenileme durur; ekranda hangi kaydın engel olduğu ve ne yapmanız gerektiği yazar.
 İlk şirketin (001) devri yenilenemez; düzeltme için Devri Geri Al ya da yeni yılda düzeltme kaydı kullanılır.
 Yeni yılda tahsilat / ödeme girerken **Kapatılacak Fatura**'da geçen yılın açık faturaları "Arşiv 2026 · …" diye listelenir; kapatmak istediğinizi seçin.
+
+## 9. DEVİRSİZ DOM TABLOSU (`test/e2e/senaryo-d5t2-devirsiz.mjs`; AYNI veri, eski kod `t252-d5t2-taban` ↔ yeni kod; IST 23/23, NY 23/23)
+
+| Ekran | DOM (eski ↔ yeni) | Devir istekleri: YENİ ⊆ ESKİ |
+|---|---|---|
+| Ana sayfa | aynı (3103 karakter) | [archives] ⊆ [archives] |
+| Kasa | aynı (5166) | [] ⊆ [] |
+| Banka › Hareketler | aynı (6372) | [] ⊆ [] |
+| KDV Özeti | aynı (14841) | [] ⊆ [] |
+| Cari Tahsilat › Kapatılacak Fatura seçicisi | aynı (267) | [] ⊆ [archives] — **−1 istek** (yeni kod seçici için archives okumuyor; kalemler fatura listesinin `devirKalemleri` alanından) |
+| Çek kartı | aynı (3914) | [] ⊆ [] |
+| Yıl Sonu Devri | aynı (996) | [archives] ⊆ [archives] |
+| Şirket Verisini Sıfırla (onay penceresi) | aynı (2743) | [] ⊆ [] |
+| Devir Yedekleri | aynı (166) | [backups] ⊆ [backups] |
+| Yetkisiz kullanıcının ana sayfası | aynı (786) | [arsiv-bilgi] ⊆ [] + arsiv-bilgi — **+1 istek** (yönetici olmayanın arşiv satırları için; devirsizde boş yanıt, DOM değişmez) |
+| Denetimin dişi | devirsizde '+ Sayfa' var, arşiv şeridi yok; her ekran okundu (boş karşılaştırma yok); sayfa hatası yok | — |
+
+Kanıt: `docs/kanit/2026-12-05/d5t2/kayit/d5t2-e2e-devirsiz-{ist,ny}.{json,log}`.
+
+## 11. MUTANT TABLOSU (`mutasyon.py` + `mutkur.sh` + `mutkos.sh`; her mutant ayrı kopyada /dev/shm/d5t2-m-<M>; iki TZ)
+
+| Mutant | Bozulan | IST | NY | İlk kırmızı (iki TZ'de AYNI) |
+|---|---|---|---|---|
+| M1 | Oturum şeridi kurulmaz | ÖLDÜ | ÖLDÜ | şerit seçicisi 30 sn'de gelmedi (e2e yenile) |
+| M2 | Bitir'den sonra sekme önceki raporu gösterir (önbellek) | ÖLDÜ | ÖLDÜ | "önceki rapor saklı (1)" |
+| M3 | Çakışma listesi (S-YEN-1) ekrana yazılmaz | ÖLDÜ | ÖLDÜ | "çakışma listesi ekranda = iş ([]; bağlı 40000, yeni 20000)" |
+| M4a | Seçici devir kalemlerini listelemez | ÖLDÜ | ÖLDÜ | kalem seçeneği 30 sn'de gelmedi |
+| M4b | Seçici kalemin değil faturanın kimliğini gönderir | ÖLDÜ | ÖLDÜ | "seçicide iki devir kalemi: " (boş) |
+| M5 | KDV Özeti arşiv notu dönem koşulsuz / biçim bozuk | ÖLDÜ | ÖLDÜ | "KDV Özeti Geçen Ay (Aralık 2026): 'bu dönem arşivde' notu, tamamı biçimi" |
+| M6 | Sıfırlamada eski "kaldırıldı" cümlesi geri gelir | ÖLDÜ | ÖLDÜ | "F: ileti kilidin son hâli (… Dönem kilidi (04.01.2027) kaldırıldı.)" |
+| M7 | C1: Denetle durunca İleri açık kalır | ÖLDÜ | ÖLDÜ | saf test 90/92: "dene stopped / failed: 4. ve 5. adımda kapalı, nedeni görünür" |
+| M8 | '+ Sayfa' arşiv / oturum kipinde görünür | ÖLDÜ | ÖLDÜ | "oturumda sayfa şeridi var, '+ Sayfa' yok" |
+
+Yaşayan mutant YOK (9/9). Kanıt: `mutasyon-ist.txt`, `mutasyon-ny.txt`, `kayit/d5t2-mut-*`.
+
+## 12. HIZ TABLOSU (temiz-100k kopyası /dev/shm/d5t2-olc: 1.484 cari, 102.295 cari satırı, 34.026 fatura; `flock -x olcum.lock`; yük başta 1.08, sonda 1.27 / 4 çekirdek; 5 tur, ortanca)
+
+Sunucu bu turda değişmedi → fark ekranın istek SAYISINDA. Ekran başına ek süre = ek istek × tek istek süresi.
+
+| Uç | Değişen | Ortanca | En çok | Olay döngüsü en çok |
+|---|---|---|---|---|
+| `GET ledger/lock` | Sıfırla: +2 (önce + sonra) | 1,7 ms | 2,9 ms | 0 ms |
+| `GET devir/arsiv-bilgi` | yönetici olmayan ana sayfa: +1 | 1,1 ms | 1,6 ms | 0 ms |
+| `GET devir/archives` | Cari Tahsilat seçicisi: −1 | 1,0 ms | 2,5 ms | 0 ms |
+| `GET devir/rapor` | sonuç / Devir Raporu: +1 (devirsizde 404) | 1,1 ms | 1,8 ms | 0 ms |
+| `GET invoices … pay=open` (seçici) | sayı değişmedi; `devirKalemleri` zaten yanıtta | 22,7 ms | 23,9 ms | 0 ms |
+
+Kötüleşen yol yok (en büyük ek: Sıfırla'da +2 × 1,7 ms). 001 ön denetiminin +1 `POST devir/yenile {uyari:false}` isteği büyük veride ÖLÇÜLMEDİ → §23 DOĞRULANMADI. Ham: `hiz-olcum.txt`.
+
+## 13. ANA OTURUMUN YENİDEN KOŞACAĞI KOMUTLAR (dal ucunda; `LANG=tr_TR.UTF-8`, `HUKUK_LICENSE_URL=http://127.0.0.1:9`, `PLAYWRIGHT_BROWSERS_PATH=$S/pw-1194`; her biri `TZ=Europe/Istanbul` ve `TZ=America/New_York`)
+
+1. Saf: `node --test test/devir-d5t2-saf.test.mjs` (beklenen 92/92).
+2. Yenile e2e: `node test/e2e/senaryo-d5t2-yenile.mjs` (72/72).
+3. 2.5.1 verisi: `git archive v2.5.1 client server package.json | tar -x -C <kopya>` + `node_modules` bağı; `D5_V251=<kopya> node test/e2e/senaryo-d5t2-v251.mjs` (24/24).
+4. Devirsiz DOM: eski kod kopyası `git archive t252-d5t2-taban | tar -x -C <eski>` + `node_modules`; `ESKI=<eski> node test/e2e/senaryo-d5t2-devirsiz.mjs` (23/23).
+5. Eski kod kırmızısı: `node --test <eski>/test/devir-d5t2-saf.test.mjs` (yeni saf dosya eski kopyaya kopyalanır; beklenen 26 geçti / 62 kırmızı — neden: yeni işlevler yok, ör. `yonelmeEki`, aşama adları); `DEPO=<eski> node test/e2e/senaryo-d5t2-yenile.mjs` ve `DEPO=<eski> D5_V251=<v251> node test/e2e/senaryo-d5t2-v251.mjs` (kırmızı: `#adm-devir [data-devir-yenile="2026"]` 30 sn'de gelmez — eski kodda Devri Yenile düğmesi yok).
+6. Mutantlar: `bash docs/kanit/2026-12-05/d5t2/mutkur.sh` (kopyaları kurar), `bash docs/kanit/2026-12-05/d5t2/mutkos.sh <TZ> <kısa> M1 M2 M3 M4a M4b M5 M6 M7 M8` (betiklerdeki `$S` / ağaç yolu ana oturumun yoluna çevrilir).
+7. Hız: `flock -x -n $S/olcum.lock node docs/kanit/2026-12-05/d5t2/olc-d5t2.mjs <kod kökü> <temiz-100k kopyası> 5`.
+8. Komşular: §19'daki birim listesi (`node --test --test-concurrency=2 …`) + e2e listesi (`komsu-zincir.sh`).
+9. Tarayıcılar (ders 58): `node --test test/yazim-duzeni.test.mjs test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs` (73/73).
+
+## 17. KANIT YOLLARI
+
+- `docs/kanit/2026-12-05/d5t2/kayit/` — her koşunun kanit kaydı (json + log): e2e yenile / v251 / devirsiz (iki TZ), eski kod kırmızıları (saf, yenile, v251; iki TZ), saf (iki TZ), komşu birim (iki TZ), mutantlar M1–M8 (iki TZ), tarayıcılar, komşu e2e (`d5t2-k-*`, §19).
+- `docs/kanit/2026-12-05/d5t2/ekran-yenile-ist/`, `ekran-v251-ist/` — ekran görüntüleri (bakıldı); NY ve devirsiz görüntüleri yalnız `$S/d5t2/ekran-ny/`, `ekran-v251-ny/`, `ekran-devirsiz-ny/` (depoya alınmadı — boyut; §3'teki 'ekran/' yolu bu iki klasör demektir).
+- `mutasyon-ist.txt`, `mutasyon-ny.txt`, `hiz-olcum.txt`; betikler `kos.sh`, `mutasyon.py`, `mutkur.sh`, `mutkos.sh`, `nyzincir.sh`, `komsu-e2e.sh`, `komsu-zincir.sh`, `olc-d5t2.mjs`.
