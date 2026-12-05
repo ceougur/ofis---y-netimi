@@ -1,7 +1,7 @@
 # D4c TUR 4 — rapor
 
 Taban: t252-d4a14-taban = 5f07e01df. Yedek dalı: claude/ajan-252-d4c4 (son commit: ⟨UÇ⟩). Kanıt: docs/kanit/2026-12-05/d4c4-* (ham çıktı + `kanit.mjs` özetleri), betikler docs/kanit/2026-12-05/d4c4-betik/*.txt, hız docs/kanit/2026-12-05/d4c4-hiz/.
-SÜREN KOŞU: —
+SÜREN KOŞU: (sürdürme ajanı — kapsayıcı 05.12 ~15:30 UTC yenilendi; 16:10 UTC başladı) kâhin zinciri: defter (yeni / eski × iki TZ; önceki ajanın defter kanıtı commit'siz kaybolduğu için YENİDEN), cari UTC (yeni / eski), sürücü p1 / p2 (yeni / eski), cari İstanbul (yeni); ayrıca komşu İstanbul p1–p4, sonra e2e iki TZ. Ham çıktı /tmp/claude-0/s/464153500745/scratchpad/d4c4/kanit → docs/kanit/2026-12-05/d4c4-kahin-* / d4c4-surucu-* / d4c4-komsu-p*-Europe_Istanbul.* / d4c4-e2e-*.
 
 ## 1. DEĞİŞEN GÖZLENEBİLİR DAVRANIŞ (önce → sonra)
 
