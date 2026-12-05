@@ -1,7 +1,6 @@
 # 2.5.2 D5 TUR 3 — rapor
 
-SÜREN KOŞU: senaryo-d5t3-b5'in (C bölümü eklendi) yeniden koşusu (yeni kod + eski kopya, iki TZ) ve komşu e2e'ler Europe/Istanbul — 11:21 UTC'de başladı; betikler not defterinde
-`d5t3/b5-yeniden.sh`, `d5t3/komsu.sh e2e Europe/Istanbul Europe_Istanbul`; kanıt `docs/kanit/2026-12-05/d5t3-e2e-senaryo-d5t3-b5-*`, `d5t3-komsu-*-Europe_Istanbul.*`.
+SÜREN KOŞU: YOK — bütün koşular bitti (son: komşu e2e Europe/Istanbul 11:34 UTC); arka plan işi kalmadı.
 
 Taban `t252-d5t3-taban` = feae49fcc. Yalnız istemci + testler + kılavuzun Yıl Sonu Devri bölümü; `server/**` DEĞİŞMEDİ (fark: `git diff --stat feae49fcc HEAD -- server` boş).
 Tasarım notu: `docs/devir/2.5.2-DEVAM/d5t3-tasarim.md` (koddan önce, 18357d02f).
@@ -57,7 +56,7 @@ oturumun). `hof-companies.js` her ana sayfada yüklenir → `senaryo-211` (gezin
 | `senaryo-d5t3-001` | KIRMIZI 6/8 (iki TZ) | "açılışta Devri Yenile ucuna istek yok (1; GET archives, POST /api/admin/devir/yenile)" + `[data-devir-durum-don]` yok (eski ekranda Oturuma Dön / bekleme görünümü yok) | 72/72 | 72/72 |
 | `senaryo-d5t3-bekleme` | KIRMIZI 19/21 (iki TZ) | neden cümlesi eski bakım cümlesi ("Devri Yenile: “002 · Yarış Şirketi” şirketinde devir yenileniyor; …"), dört alanlı neden kartı YOK | 21/21 | 21/21 |
 | `senaryo-d5t3-v251` | KIRMIZI 9/11 (iki TZ) | "açılışta Yenile ucuna istek yok (["POST /api/admin/devir/yenile"])" + bekleme görünümü (`data-devir-yenile-durum="yeniden-baslatma"`) 180 sn'de gelmedi | 20/20 | 20/20 |
-| `senaryo-d5t3-b5` | YEŞİL (iki TZ) — BEKLENEN: bu turda kod yok, gözlem testi (B5'in sunucu düzeltmesi tabanda) | — | 25/25 (C bölümünden önceki sürüm 21/21) | (§SÜREN KOŞU) |
+| `senaryo-d5t3-b5` | YEŞİL 25/25 (iki TZ) — BEKLENEN: bu turda kod yok, gözlem testi (B5'in sunucu düzeltmesi tabanda); C bölümünün BULGU satırı tabanda da çıkıyor (bulgu bu turdan değil) | — | 25/25 | 25/25 |
 | `senaryo-d5t2-yenile` (BİLEREK DEĞİŞTİ) | ESKİ test tabanda KIRMIZI 70/72: "001: Devri Yenile pasif", "001: neden görünür" — eski beklenti tabanda (D4c TUR 3 sunucusu) zaten bozuktu | — | 73/73 | 73/73 |
 
 Kanıt: `docs/kanit/2026-12-05/d5t3-saf-*`, `d5t3-e2e-*-{yeni,eski}-{UTC,Europe_Istanbul}.*`.
@@ -126,10 +125,10 @@ e2e her senaryoda ekrandaki bütün cümleleri iç kod / İngilizce / 'undefined
 
 ## 9. DEVİRSİZ DOM ve İSTEK SAYISI
 
-DEVİRSİZ DOM (`senaryo-d5t2-devirsiz`, ESKI = taban kopyası, UTC; İstanbul §SÜREN KOŞU): 10 ekranın 10'u AYNI — ana sayfa, Kasa, Banka Hareketler, KDV Özeti, Cari Tahsilat Seçici, Çek
+DEVİRSİZ DOM (`senaryo-d5t2-devirsiz`, ESKI = taban kopyası, UTC ve Europe/Istanbul): 10 ekranın 10'u AYNI — ana sayfa, Kasa, Banka Hareketler, KDV Özeti, Cari Tahsilat Seçici, Çek
 Kartı, Yıl Sonu Devri, Verisini Sıfırla, Devir Yedekleri, yetkisiz ana sayfa; istek listeleri eski = yeni (ana sayfa `/api/admin/devir/archives` 1, Yıl Sonu Devri
 `/api/admin/devir/archives` 1, Devir Yedekleri `/api/admin/devir/backups` 1, yetkisiz `/api/admin/devir/arsiv-bilgi` 1); sayfa hatası 0. `senaryo-d5-devirsiz-dom-252`: eski ve yeni
-çıktı bayt bayt AYNI (33.091 bayt, UTC).
+çıktı bayt bayt AYNI (33.091 bayt, iki TZ).
 
 İSTEK SAYISI (İş 9):
 
@@ -293,16 +292,16 @@ bakıldı); `client/kilavuz` PDF sha256 `2861636b…36a` (docs PDF'i izlenmiyor,
 |---|---|---|
 | birim: kilavuz-metin-denetle, kilavuz-pdf-surum, kilavuz-surum, banka-220-kredi-karti-metin, bkt3-cari-listesi-tahsilat-acilis-252, gorunen-adres-247, mobil-karekod-248, kanit-araci, lisans-servisi-izolasyonu, platform-tasinabilirlik, yazim-duzeni, ci-kapi-listesi | 114/114 | 114/114 |
 | saf: devir-d5-saf, devir-d5t2-saf, devir-d5t3-saf | 187/187 | 187/187 |
-| senaryo-d5-devir-252 | 76/76 | (§SÜREN KOŞU) |
-| senaryo-d5-devirsiz-dom-252 (+ eski = yeni bayt bayt) | 7/7, AYNI | |
-| senaryo-d5-v251-devir-252 | 17/17 | |
-| senaryo-d5t2-devirsiz (ESKI = taban) | 23/23, 10 ekran AYNI | |
-| senaryo-d5t2-v251 | 24/24 | |
+| senaryo-d5-devir-252 | 76/76 | 76/76 |
+| senaryo-d5-devirsiz-dom-252 (+ eski = yeni bayt bayt) | 7/7, AYNI | 7/7, AYNI |
+| senaryo-d5-v251-devir-252 | 17/17 | 17/17 |
+| senaryo-d5t2-devirsiz (ESKI = taban) | 23/23, 10 ekran AYNI | 23/23, 10 ekran AYNI |
+| senaryo-d5t2-v251 | 24/24 | 24/24 |
 | senaryo-d5t2-yenile | 73/73 | 73/73 |
-| senaryo-220-yedek | 38/38 | |
-| senaryo-211 | 59/59 | |
+| senaryo-220-yedek | 38/38 | 38/38 |
+| senaryo-211 | 59/59 | 59/59 |
 
-Not: UTC komşu koşularının bir kısmında kanıt aracı '+1 değişmiş dosya' yazdı — koşu sırasında `senaryo-d5t3-b5.mjs`'e C bölümü ekleniyordu (komşuların hiçbiri o dosyayı yüklemez).
+Not: bazı komşu koşularında kanıt aracı 'değişmiş dosya' yazdı — UTC'de koşu sırasında `senaryo-d5t3-b5.mjs`'e C bölümü ekleniyordu, İstanbul'un ilk dördünde b5 kanıt dosyaları yeniden yazılıyordu (komşuların hiçbiri bu dosyaları yüklemez). Birim takımı kanıt ve ekran görüntüleri eklendikten SONRA iki TZ yeniden koşuldu (114/114).
 
 ## 18. CI LİSTESİ (ana oturum ekler; `ci-kapi-listesi` yeşil — liste yeni dosyayı zorunlu tutmuyor)
 
@@ -319,8 +318,30 @@ SONRAKİ SÜRÜME (20.11 kuralı): dar ekran (390 px) yürüyüşü; ikinci tara
 
 ## 20. KURU BİRLEŞİM (rapor; birleştirme YOK)
 
-(son adımda doldurulur)
+`git merge-tree --write-tree HEAD <hedef>` (HEAD = c3ce97ce0; rapor commit'i yalnız bu belgeyi ekler):
+
+| Hedef | Uç | Birleşim tabanı | Sonuç | Hedefin bu turun alanına dokunuşu (tabandan beri) |
+|---|---|---|---|---|
+| `origin/claude/epic-thompson-w0lc2l` | bca5575b7 | 35c7f3236 | ÇAKIŞMASIZ (ağaç ec17dd6df) | client / kılavuz / test/e2e / d5t2-saf: YOK |
+| `origin/claude/ajan-252-kilit4b4` | bcafbc1b9 | fddd92c56 | ÇAKIŞMASIZ (ağaç deba2332f) | yalnız `test/e2e/senaryo-kilit4b3-252.mjs` |
+
+Not: dalım tabanı feae49fcc (D5 TUR 2 + D4c TUR 3 uçları dahil) çalışma dalında henüz yok — birleşim sırası görev metnindeki gibi (KİLİT 4b-4 + D4c TUR 3 + D5 TUR 2 ile birlikte / sonra).
 
 ## 21. Commit'ler, dal ucu, yeniden koşu
 
-(son adımda doldurulur)
+Commit'ler (taban feae49fcc'den, eskiden yeniye): 18357d02f tasarım · 530d230ea kod (durum alanı, bekleme, açılış bildirimi, saf testler) · 248bba359 kılavuz + PDF · ab39b9ab6
+ekran düzeltmeleri + dört e2e · 0d1e9e4b0 b5 · 7edcf5e65 rapor taslağı · 10f69db11 / 216ebcba3 / c1b849ef2 / a59eca658 kanıt · 022e207ab b5 (C) · 461b7fe89 / b0fb14a00 / c3ce97ce0
+kanıt + ekran görüntüleri · (bu rapor commit'i). Yedek dalı `claude/ajan-252-d5t3` — ucu son iletide (`git ls-remote`). Zorla gönderme yok; her push ilk denemede geçti.
+
+Temizlik: `/dev/shm/d5t3-eski/k` (`git worktree remove --force`), `/dev/shm/d5t3-mut-*` (7), `/dev/shm/d5t3-ekran`, `/dev/shm/d5t3-tmp`, `/dev/shm/d5t3-v251` tam yollarıyla silindi.
+Not defterinde kalan (silinmedi; betik ve ham çıktı): `d5t3/*.sh`, `d5t3/*.py`, `d5t3/*.out|*.log|*.json`, `d5t3/iki-yenile*.{log,mjs}`.
+
+Yeniden koşu (ağaç kökünden; `S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad`, `PLAYWRIGHT_BROWSERS_PATH=$S/pw-1194`, `TMPDIR=/dev/shm/<klasör>`,
+`HUKUK_LICENSE_URL=http://127.0.0.1:9`, `LANG=tr_TR.UTF-8`, TZ=UTC ve TZ=Europe/Istanbul):
+- saf: `node --test test/devir-d5-saf.test.mjs test/devir-d5t2-saf.test.mjs test/devir-d5t3-saf.test.mjs`
+- e2e: `node test/e2e/senaryo-d5t3-001.mjs`, `node test/e2e/senaryo-d5t3-bekleme.mjs`, `node test/e2e/senaryo-d5t3-b5.mjs`,
+  `D5_V251=<v2.5.1 kopyası> node test/e2e/senaryo-d5t3-v251.mjs` (kopya: `git archive v2.5.1 client server package.json | tar -x -C <yer>` + `node_modules` bağı), `node test/e2e/senaryo-d5t2-yenile.mjs`
+- devirsiz DOM: `ESKI=<taban kopyası> CIKTI=<json> node test/e2e/senaryo-d5t2-devirsiz.mjs`; `D5_DOM_OUT=<yeni.json> node test/e2e/senaryo-d5-devirsiz-dom-252.mjs` +
+  `DEPO=<taban kopyası> D5_DOM_OUT=<eski.json> …` → `cmp`
+- mutantlar: `python3 -I $S/d5t3/mutant-kur.py <kopya> <m1-on-denetim|m2-dugme-acik|m3-neden-yok|m4-basari|m5-ok-false-yok|m6-503-ham|m7-bilinmeyen-durum>` (kopya: `git archive HEAD client
+  server test tools package.json` + `node_modules` bağı), sonra saf takım; M3 → senaryo-d5t3-001, M6 → senaryo-d5t3-bekleme / -001.
