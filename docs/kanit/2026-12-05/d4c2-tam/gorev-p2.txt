@@ -1,0 +1,16 @@
+kopya: 8f38dc0b8 2. · kirli: 0 · başta yük 3.10 2.84 2.68
+=== parça 2: dosya 203–404 / 809 (202) · başla 04:30:19 · yük 3.10 2.84 2.68 · ilk test/devir-d3-damga-kaynak.test.mjs · son test/guvenilirlik-221-bulgular.test.mjs
+=== parça 2 çıkış 1 bitiş 04:50:08 · sonda yük 6.03 5.00 4.13
+# tests 1676
+# pass 1671
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+[kanit] başarısız testler (5):
+[kanit] d4c2-tam-p2: BAŞARISIZ (çıkış 1; 5 başarısız, 0 iptal) · çıkış 1 · 1671/1676 geçti, 5 başarısız, 0 iptal, 0 atlanan · commit 8f38dc0 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+not ok 22 - D3 tur 4 — S-T2-1 = B: K sonrası Mahsup Et'in ≤K belgesi K kuyruğunda o mahsuba ayrılır (devirli = devirsiz)
+not ok 33 - D3 tur 5 — kâhin okuması (a): K sonrası mahsup kendi gününden itibaren — tarih tarih devirli = devirsiz
+not ok 71 - D4a TUR 4 — 2c: Ocak'ta eski faturaya bağ / mahsup olan şirkette takaslı devir KANCASIZ geçer
+
+[exited with code 0]

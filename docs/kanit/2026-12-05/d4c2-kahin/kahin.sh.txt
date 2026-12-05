@@ -1,0 +1,30 @@
+#!/bin/bash
+# D4c TUR 2 — İş 6 kâhin karşılaştırması (D4a TUR 12'nin kahin12.sh'ından; docs/kanit/2026-12-04/d4a12-kahin/). Kâhin DEĞİŞMEZ.
+# Kullanım: kahin.sh <iş@TZ>...  — her iş@TZ için TABAN ve YENİ AYNI ANDA (iki süreç) koşar. iş: cari | defter | surucu
+SP=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-ae0fbd09519f579f8
+D=$SP/d4c2
+mkdir -p $D/kahin $D/kanit /dev/shm/d4c2-tmp
+tek() {
+  TARAF=$1; j=$2; tz=$3
+  case $TARAF in yeni) R=$W;; taban) R=/dev/shm/d4c2-eski/kod;; esac
+  TZA=$(echo $tz | tr '/' '-')
+  O=/dev/shm/d4c2-tmp/surucu-cikti-$TARAF-$TZA
+  case $j in
+    cari) C=(npm run test:kahin-cari);;
+    defter) C=(npm run test:kahin-defter);;
+    surucu) rm -rf $O; C=(node test/bagimsiz/muhasebe-surucu/kos.mjs --program $R --cikti $O --tz $tz --veri /dev/shm/d4c2-tmp/surucu-veri-$TARAF-$TZA);;
+  esac
+  cd $R || return 1
+  echo "=== $TARAF $j $tz başla $(date -u +%H:%M:%S) yük $(cat /proc/loadavg)"
+  TZ=$tz HUKUK_LICENSE_URL=http://127.0.0.1:9 TMPDIR=/dev/shm/d4c2-tmp KANIT_DIR=$D/kanit timeout -k 5 3600 bash $SP/yuk-kilit.sh timeout -k 5 2400 node $W/tools/kanit.mjs kos d4c2-kahin-$j-$TARAF-$TZA -- "${C[@]}" > $D/kahin/kahin-$j-$TARAF-$TZA.out 2>&1
+  echo "=== $TARAF $j $tz çıkış $? bitiş $(date -u +%H:%M:%S)"
+  rm -rf /dev/shm/d4c2-tmp/surucu-veri-$TARAF-$TZA $O
+}
+for item in "$@"; do
+  j=${item%@*}; tz=${item#*@}
+  tek taban $j $tz &
+  tek yeni $j $tz &
+  wait
+done
+echo "KAHIN D4C2 BITTI $(date -u +%H:%M:%S) yük $(cat /proc/loadavg)"

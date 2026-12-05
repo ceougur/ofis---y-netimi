@@ -1,0 +1,12 @@
+kopya: 8f38dc0b8 2. · kirli: 0 · başta yük 2.02 4.87 4.78
+=== parça 4: dosya 607–809 / 809 (203) · başla 05:37:51 · yük 2.02 4.87 4.78 · ilk test/sayfa-225.test.mjs · son test/zip.test.mjs
+=== parça 4 çıkış 0 bitiş 05:54:53 · sonda yük 4.18 4.27 4.38
+# tests 1704
+# pass 1704
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+[kanit] d4c2-tam-p4: GEÇTİ · çıkış 0 · 1704/1704 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 8f38dc0 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+
+[exited with code 0]

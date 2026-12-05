@@ -1,0 +1,17 @@
+kod /dev/shm/d4c2-eski/kod (eski) · TZ UTC · yük 1.12 1.32 1.32
+taslak silme: 424 taslak, 0 başarısız (hazırlık)
+mahsup: 51 ay yazıldı
+ön izleme done 13597 ms · DURDURUR []
+takas done 43917 ms 
+seçilen: {"bigCustomer":"account-3a242abd-c8f7-43a7-842c-efa084fc8841","depositCheque":"cheque-8a418bed-9e57-4c29-85fa-9656b7f1c968","bigAccount":"account-caf2ff1d-4d85-4508-a41f-248ddfae844d","kalem":7}
+cekKarti: 200 · ms 4280 (medyan 4280) · döngü en çok 4261 · özet 40dd3625f630c55e
+cekListesi: 200 · ms 104 (medyan 104) · döngü en çok 98 · özet 35c7caa3233c789e
+secici: 200 · ms 4 (medyan 4) · döngü en çok 0 · özet 572dfbe7e2885ee3
+faturaListesi: 200 · ms 2 (medyan 2) · döngü en çok 0 · özet 572dfbe7e2885ee3
+arsivCariDetay: 200 · ms 496 (medyan 496) · döngü en çok 138 · özet c67472d48aeeaea0
+arsivFaturaListesi: 200 · ms 8704 (medyan 8704) · döngü en çok 0 · özet ae238725ad9d8372
+arsivGenelBakis: 200 · ms 2188 (medyan 2188) · döngü en çok 2187 · özet 8ab25614a7a78741
+geriAlOnBilgi: 200 · ms 532 (medyan 532) · döngü en çok 11 · özet 2134c9b421683310
+devirYedekleri: 200 · ms 2 (medyan 2) · döngü en çok 0 · özet 1ea6a537d1600fd3
+Geri Al: ön bilgi 568 ms · 3419 ms (döngü 787) · done · yedek 2026-12-05T02-52-07-894Z-devir-oncesi-2026 · devir satırı [] · Mutabakat 91 / 91 
+yük (sonda) 1.25 1.30 1.30

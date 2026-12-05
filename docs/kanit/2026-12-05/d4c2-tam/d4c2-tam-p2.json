@@ -1,0 +1,58 @@
+{
+  "ad": "d4c2-tam-p2",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/devir-d3-damga-kaynak.test.mjs test/devir-d3-damga.test.mjs test/devir-d3-esdeger.test.mjs test/devir-d3-eski-kapali-kart.test.mjs test/devir-d3-evrak-sinif.test.mjs test/devir-d3-evrak.test.mjs test/devir-d3-ikinci.test.mjs test/devir-d3-ileti-tum.test.mjs test/devir-d3-ileti.test.mjs test/devir-d3-kart-tarihi.test.mjs test/devir-d3-kilit-bag.test.mjs test/devir-d3-kural.test.mjs test/devir-d3-mahsup-borc.test.mjs test/devir-d3-mahsup.test.mjs test/devir-d3-olgu.test.mjs test/devir-d3-plan.test.mjs test/devir-d3-sifir-pay.test.mjs test/devir-d3-stok.test.mjs test/devir-d3-supheli.test.mjs test/devir-d3-tarih.test.mjs test/devir-d3-uc.test.mjs test/devir-d3-uzman.test.mjs test/devir-d3-wa.test.mjs test/devir-d3-zaman.test.mjs test/devir-d4a1-goc.test.mjs test/devir-d4a1-modul.test.mjs test/devir-d4a1-taban.test.mjs test/devir-d4a1-uzman.test.mjs test/devir-d4a10-cari-mizani.test.mjs test/devir-d4a10-kapi.test.mjs test/devir-d4a10-kdv-kapsam.test.mjs test/devir-d4a10-sur7.test.mjs test/devir-d4a11-alt-mizan.test.mjs test/devir-d4a11-yaslandirma.test.mjs test/devir-d4a12-is5.test.mjs test/devir-d4a13-o1.test.mjs test/devir-d4a13-o2.test.mjs test/devir-d4a13-sifirla-kapsam.test.mjs test/devir-d4a2-defter.test.mjs test/devir-d4a2-eksik-yol.test.mjs test/devir-d4a2-goc.test.mjs test/devir-d4a2-ice-aktarma.test.mjs test/devir-d4a3-kuyruk.test.mjs test/devir-d4a3-takas.test.mjs test/devir-d4a4-bekleyen.test.mjs test/devir-d4a4-evrak-tahsil.test.mjs test/devir-d4a4-is-parcacigi.test.mjs test/devir-d4a4-kapi.test.mjs test/devir-d4a4-kilit-istisna.test.mjs test/devir-d4a5-atanmamis.test.mjs test/devir-d4a5-donem-sonucu.test.mjs test/devir-d4a5-evrak.test.mjs test/devir-d4a5-supheli.test.mjs test/devir-d4a6-iletiler.test.mjs test/devir-d4a6-kayit-tahsilati.test.mjs test/devir-d4a6-kdv-ozeti.test.mjs test/devir-d4a6-odeme-rolu.test.mjs test/devir-d4a6-stok-degeri.test.mjs test/devir-d4a6-tablodan-aktar.test.mjs test/devir-d4a6-v251-zincir.test.mjs test/devir-d4a7-bekleyen-sinifi.test.mjs test/devir-d4a7-evrak-kunye.test.mjs test/devir-d4a7-kural-farki-etkin-fis.test.mjs test/devir-d4a7-odeme-sozu.test.mjs test/devir-d4a7-on-izleme-nedenleri.test.mjs test/devir-d4a7-yenile-okuyucu.test.mjs test/devir-d4a8-kdv-mahsup.test.mjs test/devir-d4a9-ileti.test.mjs test/devir-d4a9-kdv-devreden.test.mjs test/devir-d4a9-kdv-ileti.test.mjs test/devir-d4a9-kg17.test.mjs test/devir-d4a9-sur7.test.mjs test/devir-d4b1-durma.test.mjs test/devir-d4b1-sinif.test.mjs test/devir-d4b1-uygula.test.mjs test/devir-d4b2-dosya.test.mjs test/devir-d4b2-ileti.test.mjs test/devir-d4b2-kesinti.test.mjs test/devir-d4b2-takas.test.mjs test/devir-d4c1-geri-al-yollar.test.mjs test/devir-d4c1-geri-al.test.mjs test/devir-d4c1-ileti.test.mjs test/devir-d4c1-kesinti.test.mjs test/devir-d4c1-whatsapp.test.mjs test/devir-d4c2-b1-bag.test.mjs test/devir-d4c2-d5-girdileri.test.mjs test/devir-d4c2-geri-al-sayim.test.mjs test/devir-d4c2-yenile-kesinti.test.mjs test/devir-d4c2-yenile.test.mjs test/devir-d4on-belge-temizligi-251.test.mjs test/devir-d4on-yedek-tasima-251.test.mjs test/devir-d4on-yol-251.test.mjs test/devir-d5-saf.test.mjs test/disa-aktarim-dugmeleri.test.mjs test/discovery.test.mjs test/dkfix-s234-kapali-kart-250.test.mjs test/documents.test.mjs test/donem-213.test.mjs test/donmus-defter-250.test.mjs test/donmus-defter-bellek-250.test.mjs test/donmus-defter-kilit-ucu-250.test.mjs test/donmus-defter-tur1-250.test.mjs test/donmus-defter-tur3-250.test.mjs test/donmus-defter-tur4-250.test.mjs test/donmus-defter-yasam-250.test.mjs test/drive-kaldirildi.test.mjs test/dues.test.mjs test/duzeltmeler-211.test.mjs test/duzeltmeler-212.test.mjs test/ebelge-240-birim.test.mjs test/ebelge-240-bitis-turu.test.mjs test/ebelge-240-ek-secenekler.test.mjs test/ebelge-240-gorunum.test.mjs test/ebelge-240-kontrol3.test.mjs test/ebelge-242-test-seri.test.mjs test/ebelge-243-gonderim.test.mjs test/ebelge-243.test.mjs test/ebelge-244-efatura-belirsiz-iptal.test.mjs test/ebelge-244-gonderim-izi.test.mjs test/ebelge-244-iptal-suresi.test.mjs test/ebelge-244-secilenleri-gonder.test.mjs test/ebelge-244-yerel-iptal.test.mjs test/ebelge-uygunluk.test.mjs test/edm-gercek-duzenek.test.mjs test/edm-gercek-sozlesme.test.mjs test/edm-giris-241.test.mjs test/edm-tek-ucus-giris-244.test.mjs test/edm-uygulama-adi-247.test.mjs test/edoc-kullanim-247.test.mjs test/edoc-kullanim-birim-247.test.mjs test/edoc-kullanim-kesinti-247.test.mjs test/edoc-kullanim-yedek-247.test.mjs test/edoc-uretim.test.mjs test/efatura-portali-244.test.mjs test/einvoice-240-resmi-gorunum.test.mjs test/einvoice-240-taslak.test.mjs test/einvoice-edm.test.mjs test/eksi-stok-217.test.mjs test/ekstre-ayrinti-245.test.mjs test/ekstre-ayrinti-247.test.mjs test/elestirmen-220.test.mjs test/entegrator-kullanici-adi-244.test.mjs test/ertelenen-224.test.mjs test/esmm-acik-244.test.mjs test/esmm-edm.test.mjs test/esmm-gizli-241.test.mjs test/esmm-gonderim-244.test.mjs test/esmm-ubl.test.mjs test/events.test.mjs test/excel-format.test.mjs test/export.test.mjs test/fatura-215.test.mjs test/fatura-216.test.mjs test/fatura-217.test.mjs test/fatura-230-ayarlar-banka.test.mjs test/fatura-243-stok-kdv.test.mjs test/fatura-244-numara-tarih-onay.test.mjs test/fatura-buyuk-tutar-210.test.mjs test/fatura-durum-222.test.mjs test/fatura-liste-243-fark.test.mjs test/fatura-model.test.mjs test/fis-defteri-250.test.mjs test/fis-defteri-kayit-250.test.mjs test/fis-defteri-koruma-250.test.mjs test/fis-defteri-yasam-250.test.mjs test/fixes.test.mjs test/form-izolasyon.test.mjs test/formula.test.mjs test/free.test.mjs test/fuzz-sections.test.mjs test/g1-hiz-esdegerlik-250.test.mjs test/geri-yukleme-uyari-244.test.mjs test/gg243-cekirdek-kaynak.test.mjs test/gg243-dar-kontrol-ek.test.mjs test/gg243-dar-kontrol-gonderim.test.mjs test/gg243-dar-kontrol-stok.test.mjs test/gg243-dar2-edm.test.mjs test/gg243-dar2-gonderim.test.mjs test/gg243-dar2-iade-sira.test.mjs test/gg243-dar2-olcek.test.mjs test/gg243-dar3-stok.test.mjs test/gg243-dar3.test.mjs test/gg243-gonderim.test.mjs test/gg243-stok-excel.test.mjs test/goc-243-iade-ref.test.mjs test/goc-243-stok-acilis.test.mjs test/goc-243-stok-kdv.test.mjs test/goc-244-esmm-gonderim.test.mjs test/goc-244-iptal-suresi.test.mjs test/goc-244-numara-tabani.test.mjs test/goc-244-silinen-numara.test.mjs test/goc-245-cari-vade.test.mjs test/goc-246-iade-bagi.test.mjs test/goc48-bosluk-250.test.mjs test/gorunen-adres-247.test.mjs test/guncelleme-217.test.mjs test/guncelleme-230-baglanti-sifirlama.test.mjs test/guncelleme-gercek.test.mjs test/guncelleme-hazir-geri-cekilen.test.mjs test/guncelleme-hazir.test.mjs test/guvenilirlik-221-ariza.test.mjs test/guvenilirlik-221-bulgular.test.mjs",
+  "commit": "8f38dc0b8e81bacd3ec765443e6a836aa1f591df",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T04:30:19.828Z",
+  "sure_sn": 1188.8,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 1676,
+    "gecen": 1671,
+    "basarisiz": 5,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 5 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D3 tur 4 — S-T2-1 = B: K sonrası Mahsup Et'in ≤K belgesi K kuyruğunda o mahsuba ayrılır (devirli = devirsiz) › DEVİRSİZ EŞDEĞER (aynı kilitle): gecikmiş, açık kalemler, en eski vade — her senaryo, her gün; örnek AYNEN: M1 01.01 = 400, 01.02 = 550",
+      "konum": "test/devir-d3-mahsup.test.mjs:171:3",
+      "hata": "m1 2027-01-01 gecikmiş · 40000 !== 25000 (beklenen 25000, gelen 40000)"
+    },
+    {
+      "ad": "D3 tur 5 — kâhin okuması (a): K sonrası mahsup kendi gününden itibaren — tarih tarih devirli = devirsiz › devirsiz PROGRAM (cari kartının Gecikmiş Borç'u, o günün verisiyle) — elle: 250 · 250 · 400 · 400 · 550 (kâhinin (a) okumasıyla aynı)",
+      "konum": "test/devir-d3-tarih.test.mjs:65:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "D3 tur 5 — kâhin okuması (a): K sonrası mahsup kendi gününden itibaren — tarih tarih devirli = devirsiz › o gün hazırlanan ön izlemenin DEVİRLİ eşdeğeri = devirsiz program, TARİH TARİH; mahsuptan önce ayırım YOK (alış satışı netler), mahsuptan sonra alış 150 ayrılır",
+      "konum": "test/devir-d3-tarih.test.mjs:70:3",
+      "hata": "2027-01-17 devirli = devirsiz program · 40000 !== 25000 (beklenen 25000, gelen 40000)"
+    },
+    {
+      "ad": "D3 tur 5 — kâhin okuması (a): K sonrası mahsup kendi gününden itibaren — tarih tarih devirli = devirsiz › GERİYE DÖNÜK görünüm (bütün veriyle, geçmiş günün gecikmişi): Mahsup Et tarihten bağımsız 0. adım → devirsiz = devirli = 400 · 400 · 400 · 400 · 550; programda ileri tarihli Mahsup Et girilemez",
+      "konum": "test/devir-d3-tarih.test.mjs:84:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "D4a TUR 4 — 2c: Ocak'ta eski faturaya bağ / mahsup olan şirkette takaslı devir KANCASIZ geçer › BİLİNEN (sınır dışı — routes/accounts.mjs hareket düzeltmesi; rapor BAŞ MİMAR KARARI GEREKİYOR): yeni yılda devir kalemine bağlı tahsilat düzeltilince bağ SESSİZCE boşalır (200, bağ '')",
+      "konum": "test/devir-d4a4-bekleyen.test.mjs:181:3",
+      "hata": "BİLİNEN: bağ boşaldı · + actual - expected · + 'devir-2026-kalem-inv:invoice-53aefb9c-1a2d-4f4b-98bf-72cbebcb26b7' (beklenen , gelen devir-2026-kalem-inv:invoice-53aefb9c-1a2d-4f4b-98bf-72cbebcb26b7)"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4c2/kanit/2026-12-05/d4c2-tam-p2.log",
+  "klasor": "/dev/shm/d4c2-tam",
+  "ham_cikti_sha256": "17f2ddd026ce402042cde86394cbc037fa13001cc4863922df6448571677750a",
+  "ham_cikti_bayt": 653996
+}

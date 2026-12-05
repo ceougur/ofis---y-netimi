@@ -1,0 +1,24 @@
+[
+ {
+  "mutant": "Y5-iki-kilit",
+  "dosya": "server/routes/devir.mjs",
+  "testler": [
+   "test/devir-d4c2-yenile.test.mjs"
+  ],
+  "cikis": 1,
+  "sayilar": {
+   "tests": 13,
+   "pass": 12,
+   "fail": 1,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0
+  },
+  "durum": "ÖLDÜ",
+  "kirmizi": [
+   "6 - tek kilit şirketler arası: Yenile işi bakım kipini açmayı beklerken 001'in devri ve Geri Al'ı 409 (devir sürüyor)",
+   "3 - D4c TUR 2 — Devri Yenile: durdurma ve vazgeçme (hiçbir sayı değişmez)"
+  ],
+  "sn": 8
+ }
+]

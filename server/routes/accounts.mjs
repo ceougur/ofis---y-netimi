@@ -1110,6 +1110,17 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     if (!invoiceId) return "";
     if (kind !== "in" && kind !== "out") throw new HttpError(400, "Fatura bağı yalnız tahsilat ve ödemede seçilir.", extra);
     const invoice = store.get("SELECT id, kind, status, account_id AS accountId, plan_id AS planId FROM invoices WHERE id = ?", invoiceId);
+    // 2.5.2 D4c TUR 2 (B1; BM-D4A4-1 (4)): devirli dosyada ≤K açık faturanın bağı devrin yazdığı fatura KALEMİNE yönelir (`devir-<yıl>-kalem-inv:<fatura>` — aynı carinin devir satırı;
+    // lib/obligation-queue.mjs onu faturanın kalemi gibi okur). Düzeltmede bu bağ GEÇERLİDİR (önceden fatura tablosunda bulunamadığından sessizce '' oluyordu — KAYIT BAĞI B1: bağ sessizce
+    // kopmaz); yeni kayıtta da aynı caride ve yönde seçilebilir (Kapatılacak Fatura seçicisi kalemi listeler — routes/invoices.mjs). Devirsiz dosyada kalem yok → yol AYNEN.
+    if (!invoice && /^devir-\d{4}-kalem-inv:/.test(invoiceId)) {
+      const item = store.get("SELECT id, kind, account_id AS accountId FROM account_entries WHERE id = ? AND devir_run <> ''", invoiceId);
+      if (keep && invoiceId === keep && item && item.accountId === accountId) return item.id;
+      if (!item || item.accountId !== accountId) throw new HttpError(404, "Kapatılacak fatura bu caride bulunamadı.", extra);
+      const itemSide = item.kind === "debt" ? "in" : item.kind === "credit" ? "out" : "";
+      if (itemSide !== kind) throw new HttpError(409, kind === "in" ? "Tahsilat yalnız satış faturasını ya da alıştan iadeyi (tedarikçinin geri ödemesi) kapatır; alış faturası ve satıştan iade için Ödeme girin." : "Ödeme yalnız alış faturasını ya da satıştan iadeyi (müşteriye geri ödeme) kapatır; satış faturası ve alıştan iade için Tahsilat girin.", extra);
+      return item.id;
+    }
     if (keep && invoiceId === keep) return invoice && invoice.accountId === accountId ? invoice.id : "";
     if (!invoice || invoice.accountId !== accountId) throw new HttpError(404, "Kapatılacak fatura bu caride bulunamadı.", extra);
     if (invoice.status !== "issued") throw new HttpError(409, "Yalnız kaydedilmiş fatura kapatılır (taslak ya da iptal edilmiş fatura seçilemez).", extra);

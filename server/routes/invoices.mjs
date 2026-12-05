@@ -3160,9 +3160,37 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     safeRepeats();
     const limit = Math.min(5000, Math.max(1, Math.trunc(Number(url.searchParams.get("limit")) || 200)));
     const offset = Math.max(0, Math.trunc(Number(url.searchParams.get("offset")) || 0));
-    const data = list(user, listQuery(url.searchParams), { offset, limit });
-    ok(res, { ...data, offset, limit, hasMore: offset + limit < data.total, restoreNotice: restoreNotice(user) });
+    const query = listQuery(url.searchParams);
+    const data = list(user, query, { offset, limit });
+    const kalemler = query.pay === "open" && query.account && query.side && !offset ? devirItemsOf(query.account, query.side) : [];
+    ok(res, { ...data, offset, limit, hasMore: offset + limit < data.total, restoreNotice: restoreNotice(user), ...(kalemler.length ? { devirKalemleri: kalemler } : {}) });
   });
+  // 2.5.2 D4c TUR 2 (D (6); BM-D4A2-1 (2)): Kapatılacak Fatura / Mahsup Et seçicisinin listesine devrin yazdığı fatura KALEMLERİ (devirli dosyada ≤K açık faturanın yeni yıldaki karşılığı;
+  // eski faturanın numarası, tarihi, vadesi ve KALANI). Seçilince bağ kaleme kurulur (D4a TUR 3 / B1). Yalnız ayrı alan (devirKalemleri) — fatura listesi ve devirsiz dosyanın yanıtı AYNEN.
+  // Kalan = kalem tutarı − kaleme bağlı kullanıcı tahsilat / ödemeleri − mahsupları (tek dizinli toplu sorgu; cari başına birkaç satır).
+  const DEVIR_ITEM_NOTE = /^Devir: (.+) \((\d{2})\.(\d{2})\.(\d{4})\)$/;
+  function devirItemsOf(accountId, side) {
+    const kind = side === "sale" ? "debt" : "credit";
+    const rows = store.all(
+      `SELECT e.id, e.amount, e.note, e.due_date AS dueDate, e.date AS openingDate,
+         COALESCE((SELECT SUM(ABS(p.amount)) FROM account_entries p WHERE p.invoice_id = e.id AND p.devir_run = ''), 0)
+         + COALESCE((SELECT SUM(ABS(o.amount)) FROM invoice_offsets o WHERE o.counter_id = e.id OR o.invoice_id = e.id), 0) AS paid
+       FROM account_entries e WHERE e.account_id = ? AND e.kind = ? AND e.devir_run <> '' AND e.id LIKE 'devir-____-kalem-inv:%' ORDER BY e.due_date, e.id`,
+      accountId, kind,
+    );
+    const out = [];
+    for (const row of rows) {
+      const totalMinor = Math.round(Math.abs(Number(row.amount) || 0) * 100);
+      const remainingMinor = totalMinor - Math.round((Number(row.paid) || 0) * 100);
+      if (remainingMinor <= 0) continue;
+      const note = DEVIR_ITEM_NOTE.exec(String(row.note || ""));
+      out.push({
+        id: row.id, devirKalemi: true, number: note ? note[1] : "", issueDate: note ? `${note[4]}-${note[3]}-${note[2]}` : "", dueDate: row.dueDate || "", openingDate: row.openingDate,
+        year: row.id.slice(6, 10), total: totalMinor / 100, remaining: remainingMinor / 100, label: `Arşiv ${row.id.slice(6, 10)} · ${note ? note[1] : "Fatura"}`,
+      });
+    }
+    return out;
+  }
   // 2.4.4 (madde 30b, kullanıcı kararı 22.10.2026): yedek geri yüklendikten sonra Fatura'da TEK SEFERLİK uyarı (işaret geri yüklenen şirketin veri
   // tabanında; lib/company-backups.mjs RESTORE_NOTICE_KEY). Numaralama değişmez. Liste her yenilemede okur: başka oturum kapatınca uyarı gider.
   // edoc: şirket e-Belge kullanıyor mu (kullanmıyorsa uyarı yalnız kâğıt/fiş numaralarını söyler); canDismiss: sıradaki numarayı ileri alabilen
