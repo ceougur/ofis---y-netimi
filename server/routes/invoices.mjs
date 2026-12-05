@@ -29,7 +29,7 @@ import { invoicePdf } from "../lib/invoice-pdf.mjs";
 import { jpegInfo } from "../lib/pdf-write.mjs";
 import { CURRENCIES, EXEMPTIONS, EXPENSES, INVOICE_KINDS, InvoiceInputError, SCENARIOS, STOPPAGE_DEFAULT, VAT_RATES, WITHHOLDING, amountInWords, cents, computeInvoice, exclusiveParts, lineAccount, priceForNetFee, toTry, typeCode } from "../lib/invoice-math.mjs";
 import { PAY_STATES, settleInvoices } from "../lib/invoice-settle.mjs";
-import { CLOSER_MODES, buildObligations } from "../lib/obligation-queue.mjs";
+import { CLOSER_MODES, bondLockOf, buildObligations } from "../lib/obligation-queue.mjs";
 import { planInLabel, planItemNumbers } from "../lib/plan-item-no.mjs";
 import { createObligationInput, lockPrintOf } from "../lib/obligation-input.mjs";
 import { editCutsOf } from "../lib/cover-scope.mjs";
@@ -648,7 +648,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
 
   // Ödeme durumu (kapama): carinin defteri + faturaya bağlı ödemeler (lib/invoice-settle.mjs).
   // 2.5.0 Ç5-A tur 3a: kuyruğun / kapamanın girdi kurucusu lib/obligation-input.mjs'te (yalnız store ile kurulur; tasarım §18.9). Servis BİR örnek kurar; aşağıdaki adlar oradan.
-  const { offsetLabel, settleTables, batchSettleInput, settleKey, obligationExtras, withExtras, accountSettleInput } = createObligationInput({ store });
+  const { offsetLabel, settleTables, batchSettleInput, settleKey, obligationExtras, withExtras, accountSettleInput, lockResolver } = createObligationInput({ store });
   // v2.0.22 (Excel denetimi, yük ölçümü): liste ve sol menü rozeti her cari için ayrı ayrı cari ayrıntısı + 5–7 sorgu
   // çalıştırıyordu (2.948 faturada 1,1 sn; her açık pencere başkasının her kaydında yeniden istiyordu). Çok carili istekte
   // aynı girdiler birkaç toplu sorguyla okunur, kapama kuralı (settleInvoices) AYNIDIR; sonuç veri tabanına yazma olana
@@ -2205,7 +2205,46 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     if (!row || !plans()?.shrinkPlan) return null;
     // Ç5-B: kart / bağ defteri (lib/invoice-settle.mjs) — TYK görünümü değil (settledFor; kart tutarı bağsız dağılımdan etkilenmez).
     const state = settledFor(row);
-    return { row, open: Number(state.open) || 0, excess: Number(state.excess) || 0, coveredBy: { ...(state.coveredBy || {}) } };
+    return { row, open: Number(state.open) || 0, excess: Number(state.excess) || 0, coveredBy: { ...(state.coveredBy || {}) }, closers: state.closers || [] };
+  }
+  // 2.5.2 KİLİT TUR 4b-3 — BM 2: S-KS35-2 = A (KULLANICI 03.12.2026 14:12 UTC, AYNEN: "ÖNERİLERİNİ UYGULA" — "kilitten sonra yazılan bağlı iade kilitli dönemdeki taksitli faturanın KENDİ
+  // kartını da küçültmez; iade L itibarıyla açık kısmı en eski taksitten kapatır") + S-KLDK-2 = A (iade kilitten sonra bağlanan tahsilat gibi — kapsayan Mevcut Borç kartı da) + S-K4B2-3 = A
+  // (KULLANICI 05.12.2026 03:35 UTC, AYNEN: "önerini uygula" — "2.5.1'in kilitten sonra yazdığı iadede küçülttüğü kart OLDUĞU GİBİ kalır; yama YALNIZ 2.5.2'de yazılan iadeye").
+  // İŞARET: 2.5.2'nin yazdığı her satıştan iade belgesinin ödeme alanında `lockAwareReturn: true` (retarget yazar; Düzenle'de ESKİ belgeden taşınır, yeni eklenmez — şema değişmez). İşaretsiz
+  // iade (2.5.1 ve öncesi) bugünkü kuralla (kartı küçültmüş olabilir; geri büyütülmez). Kural (tek borç sırasıyla AYNI ölçü — lib/obligation-queue.mjs bondLockOf: bağın tarihi + güncel kilit
+  // zinciri): L = iadenin gününden önceki son kilit günü dolu ve asıl fatura ≤ L.
+  const LOCK_AWARE = "lockAwareReturn";
+  const lockAwareOf = json => parseJson(json, {})[LOCK_AWARE] === true;
+  const bondLockNow = () => {
+    let now = "";
+    try {
+      now = String(store.get("SELECT value FROM settings WHERE key = 'ledger.lockedUntil'")?.value || "");
+    } catch {
+      now = "";
+    }
+    return bondLockOf({ lockAt: lockResolver(), lockNow: /^\d{4}-\d{2}-\d{2}$/.test(now) ? now : "" });
+  };
+  // Asıl faturaya bağlı, kuralına giren (işaretli, kilitten sonra, fatura kilitli dönemde) etkin iadeler → iade kimliği kümesi. exceptId: sorulan tek iade (retarget) için.
+  function lockKeptReturns(originalId, only = "") {
+    const rows = store.all("SELECT id, issue_date AS date, payment_json AS j FROM invoices WHERE kind = 'sale_return' AND status = 'issued' AND original_id = ?" + (only ? " AND id = ?" : ""), ...(only ? [originalId, only] : [originalId])).filter(row => lockAwareOf(row.j));
+    if (!rows.length) return new Set();
+    const day = String(store.get("SELECT issue_date AS d FROM invoices WHERE id = ?", originalId)?.d || "");
+    const bond = bondLockNow();
+    const out = new Set();
+    for (const row of rows) {
+      const lock = bond(row.date);
+      if (lock && day && day <= lock) out.add(row.id);
+    }
+    return out;
+  }
+  // Kuralına giren iadelerin asıl faturaya mahsup edilen kısmı (kart / bağ defterinin kapatanları — iadenin cari satırı). Kart bu kadarını tutmaya devam eder.
+  function lockKeptAmount(state) {
+    if (!state?.row?.id) return 0;
+    const kept = lockKeptReturns(state.row.id);
+    if (!kept.size) return 0;
+    const lineIds = new Set();
+    for (const id of kept) for (const entry of store.all("SELECT id FROM account_entries WHERE source = 'invoice' AND source_id = ? AND kind <> 'out'", id)) lineIds.add(entry.id);
+    return roundMoney((state.closers || []).filter(closer => lineIds.has(closer.id)).reduce((sum, closer) => sum + (Number(closer.amount) || 0), 0));
   }
   // İade (kaydı, düzenlemesi, iptali) sonrası asıl faturayı taksitlendiren kart yeni duruma getirilir:
   //  - faturanın kendi kartının kalanı = faturanın açığı (küçülür; iade azaldıysa/iptal edildiyse fatura kalanına kadar büyür);
@@ -2223,7 +2262,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // geri ödemeyi geri ekliyordu (fatura 360 ↔ kart 600).
   function ownTarget(originalId) {
     const state = coverState(originalId);
-    return roundMoney(Math.max(0, (state?.open ?? 0) - (state?.excess ?? 0) + (legacyClosing ? refundsFor(originalId) : 0)));
+    // 2.5.2 KİLİT TUR 4b-3 — BM 2 (S-KS35-2 = A, S-K4B2-3 = A): kilitten sonra yazılmış işaretli iadenin mahsubu hedeften DÜŞÜLMEZ (yukarıda lockKeptAmount).
+    return roundMoney(Math.max(0, (state?.open ?? 0) + lockKeptAmount(state) - (state?.excess ?? 0) + (legacyClosing ? refundsFor(originalId) : 0)));
   }
   // 2.5.0 İzleyen küçük tur (S238 = A; tasarım §19.3): log — kesilen taksitler (iade belgesine ownCutItems olarak yazılır); restore — iade iptalinde o iadenin kestiği taksitler (aynı taksitlere geri).
   function ownCard(user, original, touched, note, { log = null, restore = null } = {}) {
@@ -2385,10 +2425,17 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     if (fixed.length || locked.length) log?.info?.("Açılış onarımı: iade geri ödemesiyle büyümüş taksit kartları", { fixed: fixed.length, locked: locked.length });
     return { fixed, locked };
   }
-  function retarget(user, pre, touched, note, returnId) {
+  function retarget(user, pre, touched, note, returnId, { lockAware = false } = {}) {
     if (!pre) return;
+    // 2.5.2 KİLİT TUR 4b-3 — BM 2: işaret kart hesabından ÖNCE yazılır (ownTarget işaretli iadeyi okur). lockAware: yeni iade ya da işaretli iadenin Düzenle'si (writeIssued verir).
+    if (returnId && lockAware) {
+      const payment = parseJson(store.get("SELECT payment_json AS j FROM invoices WHERE id = ?", returnId)?.j, {});
+      if (payment[LOCK_AWARE] !== true) store.run("UPDATE invoices SET payment_json = ? WHERE id = ?", JSON.stringify({ ...payment, [LOCK_AWARE]: true }), returnId);
+    }
     const post = coverState(pre.row.id);
     if (!post) return;
+    // S-KLDK-2 = A / S-KS35-2 = A: kuralına giren iade kapsayan Mevcut Borç kartını da KESMEZ (bağsız tahsilat gibi); trimCovers (carinin borcundan büyük kart) AYNEN.
+    const keptReturn = Boolean(returnId && lockAware && lockKeptReturns(pre.row.id, returnId).size);
     const ownLog = [];
     ownCard(user, pre.row, touched, note, { log: ownLog });
     const cuts = {};
@@ -2397,7 +2444,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     // Geri ödenen kısım borcu düşürmez (G1): K1'den beri kapama onu asıl faturaya hiç mahsup etmez, kartın payındaki azalış yalnız
     // mahsup edilen kısımdır (önceden — K1 öncesi kural, yalnız testlerde — azalıştan geri ödeme ayrıca düşülüyordu).
     let refund = legacyClosing && returnId ? refundOf(returnId) : 0;
-    for (const planId of Object.keys(pre.coveredBy)) {
+    for (const planId of keptReturn ? [] : Object.keys(pre.coveredBy)) {
       let delta = roundMoney((pre.coveredBy[planId] || 0) - (post.coveredBy[planId] || 0));
       const offset = Math.min(refund, Math.max(0, delta));
       delta = roundMoney(delta - offset);
@@ -2737,7 +2784,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       // v2.0.24: asıl faturayı taksitlendiren kart küçülür (kendi kartı / kapsayan Mevcut Borç kartı). Carinin bakiyesine
       // göre genel kırpma (trimCovers) faturada yapılmaz: müşterinin başka yerdeki avansı faturanın kartını küçültüyordu
       // (fatura açığı ≠ kartın kalanı). Asıl faturanın açığını aşan iade avans olur (kartlarla netleşmez; 2.0.23 kuralı).
-      if (doc.kind === "sale_return") retarget(user, before, touched, `İade ${number}`, invoiceId);
+      // 2.5.2 KİLİT TUR 4b-3 — BM 2 (S-K4B2-3 = A): yeni iade işaretlenir; Düzenle'de işaret ESKİ belgeden (2.5.1'in yazdığı iade işaretsiz kalır — kartı geri büyümez).
+      if (doc.kind === "sale_return") retarget(user, before, touched, `İade ${number}`, invoiceId, { lockAware: edit ? lockAwareOf(edit.paymentJson) : true });
       // 2.2.0 (plan §4.3/4): POS komisyon faturası taslağı kaydedilince o ayın KDV'li kesinti ve iade satırları bu faturaya bağlanır (aynı işlem).
       if (id && !edit) bankModule?.()?.pos?.invoiceIssued?.(user, invoiceId);
       if (!edit) audit(user, id ? "invoice.issued" : "invoice.created", invoiceId, { kind: doc.kind, number, accountId: doc.account.id, payable: c2(money.payable), currency: doc.currency, date: doc.date, originalId: doc.original?.id || "", payment: { cash: payment.cash.length, cheques: payment.cheques.length, endorse: payment.endorse.length, mode: payment.mode } });
