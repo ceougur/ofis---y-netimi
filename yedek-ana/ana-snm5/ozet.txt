@@ -1,0 +1,63 @@
+parça 1 başla 08:54:41 yük 3.64 3.81 3.76
+saf-UTC çıkış 0 :: # tests 92 # pass 92 # fail 0 # cancelled 0 # skipped 0  [kanit] snm5-saf-UTC: GEÇTİ · çıkış 0 · 92/92 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 461eb15 +1 izlenmeyen · linux 6.
+e2e-senaryo-d5t2-yenile-UTC çıkış 0 ::  [kanit] snm5-e2e-senaryo-d5t2-yenile-UTC: GEÇTİ · çıkış 0 · 72/72 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 461eb15 +1 iz
+e2e-senaryo-d5t2-v251-UTC çıkış 0 ::  [kanit] snm5-e2e-senaryo-d5t2-v251-UTC: GEÇTİ · çıkış 0 · 24/24 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 461eb15 +1 izle
+e2e-senaryo-d5t2-devirsiz-UTC çıkış 0 ::  [kanit] snm5-e2e-senaryo-d5t2-devirsiz-UTC: GEÇTİ · çıkış 0 · 23/23 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 461eb15 +1 
+saf-Europe-Istanbul çıkış 0 :: # tests 92 # pass 92 # fail 0 # cancelled 0 # skipped 0  [kanit] snm5-saf-Europe-Istanbul: GEÇTİ · çıkış 0 · 92/92 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 461eb15 +1 izlenmeyen
+e2e-senaryo-d5t2-yenile-Europe-Istanbul çıkış 0 ::  [kanit] snm5-e2e-senaryo-d5t2-yenile-Europe-Istanbul: GEÇTİ · çıkış 0 · 72/72 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 4
+e2e-senaryo-d5t2-v251-Europe-Istanbul çıkış 0 ::  [kanit] snm5-e2e-senaryo-d5t2-v251-Europe-Istanbul: GEÇTİ · çıkış 0 · 24/24 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 461
+e2e-senaryo-d5t2-devirsiz-Europe-Istanbul çıkış 0 ::  [kanit] snm5-e2e-senaryo-d5t2-devirsiz-Europe-Istanbul: GEÇTİ · çıkış 0 · 23/23 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit
+tarayici-UTC çıkış 0 :: # tests 73 # pass 73 # fail 0 # cancelled 0 # skipped 0  [kanit] snm5-tarayici-UTC: GEÇTİ · çıkış 0 · 73/73 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 461eb15 +1 izlenmeyen · lin
+parça 1 bitti 09:10:17 yük 3.62 3.38 3.65
+parça 2 başla 09:10:17 yük 3.62 3.38 3.65
+eski-saf-UTC çıkış 1 :: # tests 88 # pass 26 # fail 62 # cancelled 0 # skipped 0  [kanit] başarısız testler (25+):
+eski-yenile-UTC çıkış 1 ::  [kanit] başarısız testler (1):
+eski-v251-UTC çıkış 1 ::  [kanit] başarısız testler (1):
+eski-saf-Europe-Istanbul çıkış 1 :: # tests 88 # pass 26 # fail 62 # cancelled 0 # skipped 0  [kanit] başarısız testler (25+):
+eski-yenile-Europe-Istanbul çıkış 1 ::  [kanit] başarısız testler (1):
+eski-v251-Europe-Istanbul çıkış 1 ::  [kanit] başarısız testler (1):
+parça 2 bitti 09:12:52 yük 2.98 3.23 3.55
+parça 3 başla 09:12:52 yük 2.98 3.23 3.55
+komsu-birim-UTC çıkış 0 :: # tests 537 # pass 537 # fail 0 # cancelled 0 # skipped 0  [kanit] snm5-komsu-birim-UTC: GEÇTİ · çıkış 0 · 537/537 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 461eb15 +1 izlenmeyen �
+komsu-birim-Europe-Istanbul çıkış 0 :: # tests 537 # pass 537 # fail 0 # cancelled 0 # skipped 0  [kanit] snm5-komsu-birim-Europe-Istanbul: GEÇTİ · çıkış 0 · 537/537 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 461eb15 +1 
+parça 3 bitti 09:15:33 yük 3.96 3.62 3.65
+parça 4 başla 09:15:44 yük 3.66 3.56 3.63
+e2e-senaryo-d5-devir-252-IST çıkış 0 ::  [kanit] snm5-e2e-senaryo-d5-devir-252-IST: GEÇTİ · çıkış 0 · 76/76 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 461eb15 +1 i
+e2e-senaryo-d5-devirsiz-dom-252-IST çıkış 0 ::  [kanit] snm5-e2e-senaryo-d5-devirsiz-dom-252-IST: GEÇTİ · çıkış 0 · 7/7 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 461eb15
+e2e-senaryo-d5-v251-devir-252-IST çıkış 0 ::  [kanit] snm5-e2e-senaryo-d5-v251-devir-252-IST: GEÇTİ · çıkış 0 · 17/17 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 461eb15
+e2e-senaryo-220-yedek-IST çıkış 0 ::  [kanit] snm5-e2e-senaryo-220-yedek-IST: GEÇTİ · çıkış 0 · 38/38 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 461eb15 +1 izle
+e2e-senaryo-225-IST çıkış 0 ::  [kanit] snm5-e2e-senaryo-225-IST: GEÇTİ · çıkış 0 · 57/57 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 461eb15 +1 izlenmeyen
+e2e-senaryo-221-IST çıkış 0 ::  [kanit] snm5-e2e-senaryo-221-IST: GEÇTİ · çıkış 0 · 28/28 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 461eb15 +1 izlenmeyen
+e2e-sirket-canli-yetki-244-IST çıkış 0 ::  [kanit] snm5-e2e-sirket-canli-yetki-244-IST: GEÇTİ · çıkış 0 · 8/8 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 461eb15 +1 i
+e2e-senaryo-217-IST çıkış 0 ::  [kanit] snm5-e2e-senaryo-217-IST: GEÇTİ · çıkış 0 · 65/65 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 461eb15 +1 izlenmeyen
+e2e-senaryo-tahsile-ver-220-IST çıkış 0 ::  [kanit] snm5-e2e-senaryo-tahsile-ver-220-IST: GEÇTİ · çıkış 0 · 140/140 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 461eb15
+parça 4 bitti 09:20:14 yük 4.43 4.02 3.80
+parça 5 başla 09:20:14 yük 4.43 4.02 3.80
+e2e-senaryo-kdv-kayitsiz-atlama-252-IST çıkış 0 ::  [kanit] snm5-e2e-senaryo-kdv-kayitsiz-atlama-252-IST: GEÇTİ · çıkış 0 · 22/22 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 4
+e2e-senaryo-banka-210-IST çıkış 0 ::  [kanit] snm5-e2e-senaryo-banka-210-IST: GEÇTİ · çıkış 0 · 429/429 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 461eb15 +1 iz
+e2e-senaryo-ux18-244-IST çıkış 0 ::  [kanit] snm5-e2e-senaryo-ux18-244-IST: GEÇTİ · çıkış 0 · 27/27 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 461eb15 +1 izlen
+e2e-senaryo-supheli-230-IST çıkış 0 ::  [kanit] snm5-e2e-senaryo-supheli-230-IST: GEÇTİ · çıkış 0 · 67/67 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 461eb15 +1 iz
+e2e-senaryo-211-IST çıkış 0 ::  [kanit] snm5-e2e-senaryo-211-IST: GEÇTİ · çıkış 0 · 59/59 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 461eb15 +1 izlenmeyen
+e2e-senaryo-whatsapp-gonder-248-IST çıkış 0 ::  [kanit] snm5-e2e-senaryo-whatsapp-gonder-248-IST: GEÇTİ · çıkış 0 · 189/189 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 461
+e2e-senaryo-kdv-mahsup-sonrasi-251-IST çıkış 0 ::  [kanit] snm5-e2e-senaryo-kdv-mahsup-sonrasi-251-IST: GEÇTİ · çıkış 0 · 57/57 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 46
+parça 5 bitti 09:29:53 yük 3.21 3.74 3.80
+parça 6 başla 09:29:53 yük 3.21 3.74 3.80
+e2e-senaryo-d5-devir-252-UTC çıkış 0 ::  [kanit] snm5-e2e-senaryo-d5-devir-252-UTC: GEÇTİ · çıkış 0 · 76/76 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 461eb15 +1 i
+e2e-senaryo-d5-devirsiz-dom-252-UTC çıkış 0 ::  [kanit] snm5-e2e-senaryo-d5-devirsiz-dom-252-UTC: GEÇTİ · çıkış 0 · 7/7 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 461eb15
+e2e-senaryo-d5-v251-devir-252-UTC çıkış 0 ::  [kanit] snm5-e2e-senaryo-d5-v251-devir-252-UTC: GEÇTİ · çıkış 0 · 17/17 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 461eb15
+e2e-senaryo-220-yedek-UTC çıkış 0 ::  [kanit] snm5-e2e-senaryo-220-yedek-UTC: GEÇTİ · çıkış 0 · 38/38 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 461eb15 +1 izle
+e2e-senaryo-225-UTC çıkış 0 ::  [kanit] snm5-e2e-senaryo-225-UTC: GEÇTİ · çıkış 0 · 57/57 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 461eb15 +1 izlenmeyen
+e2e-senaryo-221-UTC çıkış 0 ::  [kanit] snm5-e2e-senaryo-221-UTC: GEÇTİ · çıkış 0 · 28/28 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 461eb15 +1 izlenmeyen
+e2e-sirket-canli-yetki-244-UTC çıkış 0 ::  [kanit] snm5-e2e-sirket-canli-yetki-244-UTC: GEÇTİ · çıkış 0 · 8/8 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 461eb15 +1 i
+e2e-senaryo-217-UTC çıkış 0 ::  [kanit] snm5-e2e-senaryo-217-UTC: GEÇTİ · çıkış 0 · 65/65 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 461eb15 +1 izlenmeyen
+e2e-senaryo-tahsile-ver-220-UTC çıkış 0 ::  [kanit] snm5-e2e-senaryo-tahsile-ver-220-UTC: GEÇTİ · çıkış 0 · 140/140 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 461eb15
+parça 6 bitti 09:34:13 yük 3.44 3.35 3.60
+parça 7 başla 09:34:13 yük 3.44 3.35 3.60
+e2e-senaryo-kdv-kayitsiz-atlama-252-UTC çıkış 0 ::  [kanit] snm5-e2e-senaryo-kdv-kayitsiz-atlama-252-UTC: GEÇTİ · çıkış 0 · 22/22 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 4
+e2e-senaryo-banka-210-UTC çıkış 0 ::  [kanit] snm5-e2e-senaryo-banka-210-UTC: GEÇTİ · çıkış 0 · 429/429 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 461eb15 +1 iz
+e2e-senaryo-ux18-244-UTC çıkış 0 ::  [kanit] snm5-e2e-senaryo-ux18-244-UTC: GEÇTİ · çıkış 0 · 27/27 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 461eb15 +1 izlen
+e2e-senaryo-supheli-230-UTC çıkış 0 ::  [kanit] snm5-e2e-senaryo-supheli-230-UTC: GEÇTİ · çıkış 0 · 67/67 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 461eb15 +1 iz
+e2e-senaryo-211-UTC çıkış 0 ::  [kanit] snm5-e2e-senaryo-211-UTC: GEÇTİ · çıkış 0 · 59/59 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 461eb15 +1 izlenmeyen
+e2e-senaryo-whatsapp-gonder-248-UTC çıkış 0 ::  [kanit] snm5-e2e-senaryo-whatsapp-gonder-248-UTC: GEÇTİ · çıkış 0 · 189/189 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 461
+e2e-senaryo-kdv-mahsup-sonrasi-251-UTC çıkış 0 ::  [kanit] snm5-e2e-senaryo-kdv-mahsup-sonrasi-251-UTC: GEÇTİ · çıkış 0 · 57/57 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 46
+parça 7 bitti 09:44:04 yük 3.98 4.02 3.88

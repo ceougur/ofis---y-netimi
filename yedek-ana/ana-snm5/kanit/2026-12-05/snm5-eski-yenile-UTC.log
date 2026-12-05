@@ -1,0 +1,11 @@
+  ✓ 001 devri: program yeniden başladı (1)
+  ✓ 001 devri yapıldı (arşiv kayıtlı)
+  ✓ 002 çalışma yılında '+ Sayfa' var (karşılaştırmanın dişi)
+  ✓ 002 devri tamam (done)
+  ✗ beklenmeyen: page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#adm-devir [data-devir-yenile="2026"]') to be visible[22m
+
+    at /dev/shm/ana-snm5/test/e2e/senaryo-d5t2-yenile.mjs:186:14
+
+senaryo-d5t2-yenile: 4 denetim geçti, 1 başarısız

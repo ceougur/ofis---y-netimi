@@ -1,0 +1,26 @@
+  ✓ veri üreten program v2.5.1
+  ✓ 2.5.1'de Ege 2.100 (2100)
+  ✓ göçten sonra Ege 2.100 (2100)
+  ✓ 002 devri (2.5.1 verisi) tamam (done)
+  ✓ 2.5.1 verisi: kalıcı Devir Raporu ekran 70 = API 70
+  ✓ 002 (2.5.1 verisi): Devri Yenile açık
+  ✓ gerekçe + onay (klavye): düğme açık
+  ✓ oturum şeridi
+  ✓ Bitir: ekrandaki rapor yenilemenin raporu
+  ✓ yeni yılın Ege açılışı 2.300, fatura kalemleri 1.200 / 600 ([["debt",500,"kalem"],["debt",600,"kalem"],["debt",1200,"kalem"]])
+  ✓ arşiv şeridinde 002 (002 · Eski Sürüm Şirketi)
+  ✓ arşivde Ege 2.300 (2300)
+  ✓ 2.5.1'de tahsile verilen çekin künyesi: Arşiv 2026 · BNK-2026-000002
+  ✓ seçicide 2.5.1 faturalarının iki kalemi: Arşiv 2026 · FIS2026000000001 · 10.11.2026 · Kalan ₺1.200,00 | Arşiv 2026 · FIS2026000000002 · 10.12.2026 · Kalan ₺600,00
+  ✓ S-12 kalemi 600 → 300, S-11 1.200 kalır ([1200,300])
+  ✓ veri tabanı: S-12 kalemine yalnız bu 300 bağlı ([{"tutar":300}])
+  ✓ Ege 2.300 − 300 = 2.000 (2000)
+  ✓ KDV Özeti Aralık 2026 (2.5.1'de mahsuplu): arşiv notu (Bu dönemin hareketleri 2026 arşivinde: 2026 yılı 31.12.2026 tarihinde devredildi)
+  ✓ Geri Al: ilk devrin yedeği başlığıyla (Devir Öncesi Yedek · 2026 · 05.12.2026 06:00 · Ofis yöneticisi)
+  ✓ Geri Al: yenilendiği söylenir
+  ✓ F: giriş metni devir tabanını söyler
+  ✓ F: ileti (“002 · Eski Sürüm Şirketi” verisi sıfırlandı. Yedek: destekofis-002-2026-12-05T06-00-22-299Z-sifirlama-oncesi-002.sqlite. Dönem kilidi 31.12.2026'ya (devir tabanı) indirildi.×)
+  ✓ arşiv dosyası yerinde
+  ✓ sayfa hatası yok ()
+
+senaryo-d5t2-v251: 24 denetim geçti, 0 başarısız

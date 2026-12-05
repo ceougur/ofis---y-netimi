@@ -1,0 +1,1999 @@
+TAP version 13
+# (node:5399) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D5 TUR 2 saf — Devri Yenile iletileri dört alanla
+    # Subtest: yenile:yenile-001 dört alan, kod gizli
+    ok 1 - yenile:yenile-001 dört alan, kod gizli
+      ---
+      duration_ms: 1.400451
+      type: 'test'
+      ...
+    # Subtest: yenile:arsiv-yok dört alan, kod gizli
+    ok 2 - yenile:arsiv-yok dört alan, kod gizli
+      ---
+      duration_ms: 0.295437
+      type: 'test'
+      ...
+    # Subtest: yenile:son-devir-degil dört alan, kod gizli
+    ok 3 - yenile:son-devir-degil dört alan, kod gizli
+      ---
+      duration_ms: 0.161034
+      type: 'test'
+      ...
+    # Subtest: yenile:devir-tutarsiz dört alan, kod gizli
+    ok 4 - yenile:devir-tutarsiz dört alan, kod gizli
+      ---
+      duration_ms: 0.398437
+      type: 'test'
+      ...
+    # Subtest: yenile:devir-suruyor dört alan, kod gizli
+    ok 5 - yenile:devir-suruyor dört alan, kod gizli
+      ---
+      duration_ms: 0.182966
+      type: 'test'
+      ...
+    # Subtest: yenile:uyari-onayi dört alan, kod gizli
+    ok 6 - yenile:uyari-onayi dört alan, kod gizli
+      ---
+      duration_ms: 0.13922
+      type: 'test'
+      ...
+    # Subtest: yenile:ikinci-onay dört alan, kod gizli
+    ok 7 - yenile:ikinci-onay dört alan, kod gizli
+      ---
+      duration_ms: 0.188443
+      type: 'test'
+      ...
+    # Subtest: yenile:gerekce-eksik dört alan, kod gizli
+    ok 8 - yenile:gerekce-eksik dört alan, kod gizli
+      ---
+      duration_ms: 0.260665
+      type: 'test'
+      ...
+    # Subtest: yenile:kural-farki dört alan, kod gizli
+    ok 9 - yenile:kural-farki dört alan, kod gizli
+      ---
+      duration_ms: 0.355005
+      type: 'test'
+      ...
+    # Subtest: yenile:sema-farki dört alan, kod gizli
+    ok 10 - yenile:sema-farki dört alan, kod gizli
+      ---
+      duration_ms: 0.333066
+      type: 'test'
+      ...
+    # Subtest: yenile:kaynak-yok dört alan, kod gizli
+    ok 11 - yenile:kaynak-yok dört alan, kod gizli
+      ---
+      duration_ms: 0.229365
+      type: 'test'
+      ...
+    # Subtest: yenile:oturum-yok dört alan, kod gizli
+    ok 12 - yenile:oturum-yok dört alan, kod gizli
+      ---
+      duration_ms: 0.126632
+      type: 'test'
+      ...
+    # Subtest: yenile:oturum-durumu dört alan, kod gizli
+    ok 13 - yenile:oturum-durumu dört alan, kod gizli
+      ---
+      duration_ms: 0.079292
+      type: 'test'
+      ...
+    # Subtest: yenile:k-sonrasi dört alan, kod gizli
+    ok 14 - yenile:k-sonrasi dört alan, kod gizli
+      ---
+      duration_ms: 0.360909
+      type: 'test'
+      ...
+    # Subtest: yenile:cakisma dört alan, kod gizli
+    ok 15 - yenile:cakisma dört alan, kod gizli
+      ---
+      duration_ms: 0.276669
+      type: 'test'
+      ...
+    # Subtest: yenile:tasinan-kalem dört alan, kod gizli
+    ok 16 - yenile:tasinan-kalem dört alan, kod gizli
+      ---
+      duration_ms: 0.139841
+      type: 'test'
+      ...
+    # Subtest: yenile:iki-yerde dört alan, kod gizli
+    ok 17 - yenile:iki-yerde dört alan, kod gizli
+      ---
+      duration_ms: 0.14918
+      type: 'test'
+      ...
+    # Subtest: yenile:fis-ters dört alan, kod gizli
+    ok 18 - yenile:fis-ters dört alan, kod gizli
+      ---
+      duration_ms: 0.091412
+      type: 'test'
+      ...
+    # Subtest: yenile:mutabakat dört alan, kod gizli
+    ok 19 - yenile:mutabakat dört alan, kod gizli
+      ---
+      duration_ms: 0.090949
+      type: 'test'
+      ...
+    # Subtest: yenile:sure-doldu dört alan, kod gizli
+    ok 20 - yenile:sure-doldu dört alan, kod gizli
+      ---
+      duration_ms: 0.078916
+      type: 'test'
+      ...
+    # Subtest: yenile:vazgecildi dört alan, kod gizli
+    ok 21 - yenile:vazgecildi dört alan, kod gizli
+      ---
+      duration_ms: 0.068066
+      type: 'test'
+      ...
+    # Subtest: yenile:kilitli-dosya dört alan, kod gizli
+    ok 22 - yenile:kilitli-dosya dört alan, kod gizli
+      ---
+      duration_ms: 0.0832
+      type: 'test'
+      ...
+    # Subtest: yenile:beklenmeyen dört alan, kod gizli
+    ok 23 - yenile:beklenmeyen dört alan, kod gizli
+      ---
+      duration_ms: 0.100857
+      type: 'test'
+      ...
+    1..23
+ok 1 - D5 TUR 2 saf — Devri Yenile iletileri dört alanla
+  ---
+  duration_ms: 6.712557
+  type: 'suite'
+  ...
+# Subtest: D5 TUR 2 saf — yenilemenin aşamaları adıyla
+    # Subtest: kaynaktan okunan aşama listesi dolu
+    ok 1 - kaynaktan okunan aşama listesi dolu
+      ---
+      duration_ms: 0.202047
+      type: 'test'
+      ...
+    # Subtest: aşama basladi genel cümleye düşmez
+    not ok 2 - aşama basladi genel cümleye düşmez
+      ---
+      duration_ms: 0.220366
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:68:5'
+      failureType: 'testCodeFailure'
+      error: 'basladi'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'Sürüyor'
+      actual: 'Sürüyor'
+      operator: 'notStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:71:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: aşama oturum genel cümleye düşmez
+    not ok 3 - aşama oturum genel cümleye düşmez
+      ---
+      duration_ms: 0.070563
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:68:5'
+      failureType: 'testCodeFailure'
+      error: 'oturum'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'Sürüyor'
+      actual: 'Sürüyor'
+      operator: 'notStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:71:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: aşama bitir genel cümleye düşmez
+    not ok 4 - aşama bitir genel cümleye düşmez
+      ---
+      duration_ms: 0.117689
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:68:5'
+      failureType: 'testCodeFailure'
+      error: 'bitir'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'Sürüyor'
+      actual: 'Sürüyor'
+      operator: 'notStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:71:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: aşama kopya genel cümleye düşmez
+    not ok 5 - aşama kopya genel cümleye düşmez
+      ---
+      duration_ms: 0.059174
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:68:5'
+      failureType: 'testCodeFailure'
+      error: 'kopya'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'Sürüyor'
+      actual: 'Sürüyor'
+      operator: 'notStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:71:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: aşama plan genel cümleye düşmez
+    not ok 6 - aşama plan genel cümleye düşmez
+      ---
+      duration_ms: 0.052423
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:68:5'
+      failureType: 'testCodeFailure'
+      error: 'plan'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'Sürüyor'
+      actual: 'Sürüyor'
+      operator: 'notStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:71:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: aşama arsiv genel cümleye düşmez
+    not ok 7 - aşama arsiv genel cümleye düşmez
+      ---
+      duration_ms: 0.050092
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:68:5'
+      failureType: 'testCodeFailure'
+      error: 'arsiv'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'Sürüyor'
+      actual: 'Sürüyor'
+      operator: 'notStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:71:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: aşama yeni-yil genel cümleye düşmez
+    not ok 8 - aşama yeni-yil genel cümleye düşmez
+      ---
+      duration_ms: 0.046808
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:68:5'
+      failureType: 'testCodeFailure'
+      error: 'yeni-yil'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'Sürüyor'
+      actual: 'Sürüyor'
+      operator: 'notStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:71:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: aşama degismez genel cümleye düşmez
+    not ok 9 - aşama degismez genel cümleye düşmez
+      ---
+      duration_ms: 0.14193
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:68:5'
+      failureType: 'testCodeFailure'
+      error: 'degismez'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'Sürüyor'
+      actual: 'Sürüyor'
+      operator: 'notStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:71:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: aşama yenile-fark genel cümleye düşmez
+    not ok 10 - aşama yenile-fark genel cümleye düşmez
+      ---
+      duration_ms: 0.112666
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:68:5'
+      failureType: 'testCodeFailure'
+      error: 'yenile-fark'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'Sürüyor'
+      actual: 'Sürüyor'
+      operator: 'notStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:71:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: aşama yenile-onceki-plan genel cümleye düşmez
+    not ok 11 - aşama yenile-onceki-plan genel cümleye düşmez
+      ---
+      duration_ms: 0.057526
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:68:5'
+      failureType: 'testCodeFailure'
+      error: 'yenile-onceki-plan'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'Sürüyor'
+      actual: 'Sürüyor'
+      operator: 'notStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:71:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: aşama yenile-yeni-yil genel cümleye düşmez
+    not ok 12 - aşama yenile-yeni-yil genel cümleye düşmez
+      ---
+      duration_ms: 0.085548
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:68:5'
+      failureType: 'testCodeFailure'
+      error: 'yenile-yeni-yil'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'Sürüyor'
+      actual: 'Sürüyor'
+      operator: 'notStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:71:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: aşama yenile-takas-kapat genel cümleye düşmez
+    not ok 13 - aşama yenile-takas-kapat genel cümleye düşmez
+      ---
+      duration_ms: 0.050827
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:68:5'
+      failureType: 'testCodeFailure'
+      error: 'yenile-takas-kapat'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'Sürüyor'
+      actual: 'Sürüyor'
+      operator: 'notStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:71:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: aşama yenile-takas-eski-arsiv genel cümleye düşmez
+    not ok 14 - aşama yenile-takas-eski-arsiv genel cümleye düşmez
+      ---
+      duration_ms: 0.044037
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:68:5'
+      failureType: 'testCodeFailure'
+      error: 'yenile-takas-eski-arsiv'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'Sürüyor'
+      actual: 'Sürüyor'
+      operator: 'notStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:71:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: aşama yenile-takas-arsiv genel cümleye düşmez
+    not ok 15 - aşama yenile-takas-arsiv genel cümleye düşmez
+      ---
+      duration_ms: 0.043276
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:68:5'
+      failureType: 'testCodeFailure'
+      error: 'yenile-takas-arsiv'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'Sürüyor'
+      actual: 'Sürüyor'
+      operator: 'notStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:71:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: aşama yenile-takas-canli genel cümleye düşmez
+    not ok 16 - aşama yenile-takas-canli genel cümleye düşmez
+      ---
+      duration_ms: 0.08234
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:68:5'
+      failureType: 'testCodeFailure'
+      error: 'yenile-takas-canli'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'Sürüyor'
+      actual: 'Sürüyor'
+      operator: 'notStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:71:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: bilinmeyen aşama iç adı göstermez
+    not ok 17 - bilinmeyen aşama iç adı göstermez
+      ---
+      duration_ms: 0.191646
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:75:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + 'Sürüyor'
+        - 'Devri Yenileme Sürüyor'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'Devri Yenileme Sürüyor'
+      actual: 'Sürüyor'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:75:56)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: yoklama: oturum 15 sn / gizli 60 sn; bitirme sürerken devrin aralığı
+    not ok 18 - yoklama: oturum 15 sn / gizli 60 sn; bitirme sürerken devrin aralığı
+      ---
+      duration_ms: 0.114323
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:76:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        hof-devir.js saf kısmında yenileYoklamaAraligi yok
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:42:10)
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:77:15)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..18
+not ok 2 - D5 TUR 2 saf — yenilemenin aşamaları adıyla
+  ---
+  duration_ms: 2.059141
+  type: 'suite'
+  location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:59:1'
+  failureType: 'subtestsFailed'
+  error: '17 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: D5 TUR 2 saf — Türkçe yönelme eki
+    # Subtest: 1'e
+    not ok 1 - 1'e
+      ---
+      duration_ms: 0.255313
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:32'
+      failureType: 'testCodeFailure'
+      error: |-
+        hof-devir.js saf kısmında yonelmeEki yok
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:42:10)
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:67)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+      ...
+    # Subtest: 2'ye
+    not ok 2 - 2'ye
+      ---
+      duration_ms: 0.06942
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:32'
+      failureType: 'testCodeFailure'
+      error: |-
+        hof-devir.js saf kısmında yonelmeEki yok
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:42:10)
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:67)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 3'e
+    not ok 3 - 3'e
+      ---
+      duration_ms: 0.060849
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:32'
+      failureType: 'testCodeFailure'
+      error: |-
+        hof-devir.js saf kısmında yonelmeEki yok
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:42:10)
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:67)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 4'e
+    not ok 4 - 4'e
+      ---
+      duration_ms: 0.099851
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:32'
+      failureType: 'testCodeFailure'
+      error: |-
+        hof-devir.js saf kısmında yonelmeEki yok
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:42:10)
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:67)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 5'e
+    not ok 5 - 5'e
+      ---
+      duration_ms: 0.11351
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:32'
+      failureType: 'testCodeFailure'
+      error: |-
+        hof-devir.js saf kısmında yonelmeEki yok
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:42:10)
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:67)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 6'ya
+    not ok 6 - 6'ya
+      ---
+      duration_ms: 0.099855
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:32'
+      failureType: 'testCodeFailure'
+      error: |-
+        hof-devir.js saf kısmında yonelmeEki yok
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:42:10)
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:67)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 7'ye
+    not ok 7 - 7'ye
+      ---
+      duration_ms: 0.059007
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:32'
+      failureType: 'testCodeFailure'
+      error: |-
+        hof-devir.js saf kısmında yonelmeEki yok
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:42:10)
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:67)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 8'e
+    not ok 8 - 8'e
+      ---
+      duration_ms: 0.105344
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:32'
+      failureType: 'testCodeFailure'
+      error: |-
+        hof-devir.js saf kısmında yonelmeEki yok
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:42:10)
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:67)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 9'a
+    not ok 9 - 9'a
+      ---
+      duration_ms: 0.060329
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:32'
+      failureType: 'testCodeFailure'
+      error: |-
+        hof-devir.js saf kısmında yonelmeEki yok
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:42:10)
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:67)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 10'a
+    not ok 10 - 10'a
+      ---
+      duration_ms: 0.051191
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:32'
+      failureType: 'testCodeFailure'
+      error: |-
+        hof-devir.js saf kısmında yonelmeEki yok
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:42:10)
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:67)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 20'ye
+    not ok 11 - 20'ye
+      ---
+      duration_ms: 0.047234
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:32'
+      failureType: 'testCodeFailure'
+      error: |-
+        hof-devir.js saf kısmında yonelmeEki yok
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:42:10)
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:67)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 30'a
+    not ok 12 - 30'a
+      ---
+      duration_ms: 0.046567
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:32'
+      failureType: 'testCodeFailure'
+      error: |-
+        hof-devir.js saf kısmında yonelmeEki yok
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:42:10)
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:67)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 40'a
+    not ok 13 - 40'a
+      ---
+      duration_ms: 0.04702
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:32'
+      failureType: 'testCodeFailure'
+      error: |-
+        hof-devir.js saf kısmında yonelmeEki yok
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:42:10)
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:67)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 50'ye
+    not ok 14 - 50'ye
+      ---
+      duration_ms: 0.047552
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:32'
+      failureType: 'testCodeFailure'
+      error: |-
+        hof-devir.js saf kısmında yonelmeEki yok
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:42:10)
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:67)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 60'a
+    not ok 15 - 60'a
+      ---
+      duration_ms: 0.045406
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:32'
+      failureType: 'testCodeFailure'
+      error: |-
+        hof-devir.js saf kısmında yonelmeEki yok
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:42:10)
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:67)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 70'e
+    not ok 16 - 70'e
+      ---
+      duration_ms: 0.04419
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:32'
+      failureType: 'testCodeFailure'
+      error: |-
+        hof-devir.js saf kısmında yonelmeEki yok
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:42:10)
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:67)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 80'e
+    not ok 17 - 80'e
+      ---
+      duration_ms: 0.044215
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:32'
+      failureType: 'testCodeFailure'
+      error: |-
+        hof-devir.js saf kısmında yonelmeEki yok
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:42:10)
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:67)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 90'a
+    not ok 18 - 90'a
+      ---
+      duration_ms: 0.04699
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:32'
+      failureType: 'testCodeFailure'
+      error: |-
+        hof-devir.js saf kısmında yonelmeEki yok
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:42:10)
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:67)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 100'e
+    not ok 19 - 100'e
+      ---
+      duration_ms: 0.072036
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:32'
+      failureType: 'testCodeFailure'
+      error: |-
+        hof-devir.js saf kısmında yonelmeEki yok
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:42:10)
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:67)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 2000'e
+    not ok 20 - 2000'e
+      ---
+      duration_ms: 0.057848
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:32'
+      failureType: 'testCodeFailure'
+      error: |-
+        hof-devir.js saf kısmında yonelmeEki yok
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:42:10)
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:67)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 2020'ye
+    not ok 21 - 2020'ye
+      ---
+      duration_ms: 0.047088
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:32'
+      failureType: 'testCodeFailure'
+      error: |-
+        hof-devir.js saf kısmında yonelmeEki yok
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:42:10)
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:67)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 2026'ya
+    not ok 22 - 2026'ya
+      ---
+      duration_ms: 0.089343
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:32'
+      failureType: 'testCodeFailure'
+      error: |-
+        hof-devir.js saf kısmında yonelmeEki yok
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:42:10)
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:67)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 2027'ye
+    not ok 23 - 2027'ye
+      ---
+      duration_ms: 0.082387
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:32'
+      failureType: 'testCodeFailure'
+      error: |-
+        hof-devir.js saf kısmında yonelmeEki yok
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:42:10)
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:67)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 2029'a
+    not ok 24 - 2029'a
+      ---
+      duration_ms: 0.049395
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:32'
+      failureType: 'testCodeFailure'
+      error: |-
+        hof-devir.js saf kısmında yonelmeEki yok
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:42:10)
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:67)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 2030'a
+    not ok 25 - 2030'a
+      ---
+      duration_ms: 0.048928
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:32'
+      failureType: 'testCodeFailure'
+      error: |-
+        hof-devir.js saf kısmında yonelmeEki yok
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:42:10)
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:67)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 0'a
+    not ok 26 - 0'a
+      ---
+      duration_ms: 0.049394
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:32'
+      failureType: 'testCodeFailure'
+      error: |-
+        hof-devir.js saf kısmında yonelmeEki yok
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:42:10)
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:88:67)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: gün eki yılın okunuşuna göre
+    not ok 27 - gün eki yılın okunuşuna göre
+      ---
+      duration_ms: 0.088518
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:89:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        hof-devir.js saf kısmında gunEki yok
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:42:10)
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:90:18)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: saat: dakika 00 değilse dakikanın, 00 ise saatin okunuşu (yerel saat)
+    not ok 28 - saat: dakika 00 değilse dakikanın, 00 ise saatin okunuşu (yerel saat)
+      ---
+      duration_ms: 0.088583
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:94:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        hof-devir.js saf kısmında saatKadar yok
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:42:10)
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:99:18)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..28
+not ok 3 - D5 TUR 2 saf — Türkçe yönelme eki
+  ---
+  duration_ms: 2.312018
+  type: 'suite'
+  location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:82:1'
+  failureType: 'subtestsFailed'
+  error: '28 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: D5 TUR 2 saf — C1: Denetle durunca İleri / Devri Başlat kapalı
+    # Subtest: dene stopped: 4. ve 5. adımda kapalı, nedeni görünür
+    not ok 1 - dene stopped: 4. ve 5. adımda kapalı, nedeni görünür
+      ---
+      duration_ms: 0.3079
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:112:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        true !== false
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: false
+      actual: true
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:115:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: dene failed: 4. ve 5. adımda kapalı, nedeni görünür
+    not ok 2 - dene failed: 4. ve 5. adımda kapalı, nedeni görünür
+      ---
+      duration_ms: 0.090736
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:112:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        true !== false
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: false
+      actual: true
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:115:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Denetle hiç yapılmadıysa ya da tamamsa açık (Denetle isteğe bağlı)
+    ok 3 - Denetle hiç yapılmadıysa ya da tamamsa açık (Denetle isteğe bağlı)
+      ---
+      duration_ms: 0.068098
+      type: 'test'
+      ...
+    # Subtest: Denetle sürerken eski cümle
+    ok 4 - Denetle sürerken eski cümle
+      ---
+      duration_ms: 0.05136
+      type: 'test'
+      ...
+    1..4
+not ok 4 - D5 TUR 2 saf — C1: Denetle durunca İleri / Devri Başlat kapalı
+  ---
+  duration_ms: 0.595874
+  type: 'suite'
+  location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:109:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: D5 TUR 2 saf — F: Şirket Verisini Sıfırla'nın kilit cümlesi kilidin SON hâlini söyler
+    # Subtest: devirli: kilit devir tabanına indi
+    not ok 1 - devirli: kilit devir tabanına indi
+      ---
+      duration_ms: 0.159455
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:131:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        hof-devir.js saf kısmında sifirlaKilitCumlesi yok
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:42:10)
+        f (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:130:41)
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:131:63)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+      ...
+    # Subtest: devirli: kilit zaten tabandaydı → hiçbir şey
+    not ok 2 - devirli: kilit zaten tabandaydı → hiçbir şey
+      ---
+      duration_ms: 0.069323
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:132:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        hof-devir.js saf kısmında sifirlaKilitCumlesi yok
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:42:10)
+        f (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:130:41)
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:132:73)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+      ...
+    # Subtest: devirsiz: kilit kalktı → kaldırıldı (eski cümle)
+    not ok 3 - devirsiz: kilit kalktı → kaldırıldı (eski cümle)
+      ---
+      duration_ms: 0.06348
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:133:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        hof-devir.js saf kısmında sifirlaKilitCumlesi yok
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:42:10)
+        f (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:130:41)
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:133:77)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: kilit yoktu, yok → hiçbir şey
+    not ok 4 - kilit yoktu, yok → hiçbir şey
+      ---
+      duration_ms: 0.056457
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:134:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        hof-devir.js saf kısmında sifirlaKilitCumlesi yok
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:42:10)
+        f (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:130:41)
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:134:58)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..4
+not ok 5 - D5 TUR 2 saf — F: Şirket Verisini Sıfırla'nın kilit cümlesi kilidin SON hâlini söyler
+  ---
+  duration_ms: 0.544896
+  type: 'suite'
+  location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:129:1'
+  failureType: 'subtestsFailed'
+  error: '4 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: D5 TUR 2 saf — Devri Yenile başlatma düğmesi
+    # Subtest: gerekçe kısa → kapalı
+    not ok 1 - gerekçe kısa → kapalı
+      ---
+      duration_ms: 0.175496
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:139:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        hof-devir.js saf kısmında yenileDurumu yok
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:42:10)
+        f (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:138:52)
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:139:50)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+      ...
+    # Subtest: uyarı onaysız → kapalı
+    not ok 2 - uyarı onaysız → kapalı
+      ---
+      duration_ms: 0.078753
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:140:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        hof-devir.js saf kısmında yenileDurumu yok
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:42:10)
+        f (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:138:52)
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:140:51)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+      ...
+    # Subtest: ikinci onay gerekirken yok → kapalı
+    not ok 3 - ikinci onay gerekirken yok → kapalı
+      ---
+      duration_ms: 0.061827
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:141:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        hof-devir.js saf kısmında yenileDurumu yok
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:42:10)
+        f (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:138:52)
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:141:64)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: hepsi tamam → açık
+    not ok 4 - hepsi tamam → açık
+      ---
+      duration_ms: 0.063189
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:142:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        hof-devir.js saf kısmında yenileDurumu yok
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:42:10)
+        f (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:138:52)
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:143:18)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..4
+not ok 6 - D5 TUR 2 saf — Devri Yenile başlatma düğmesi
+  ---
+  duration_ms: 0.445932
+  type: 'suite'
+  location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:137:1'
+  failureType: 'subtestsFailed'
+  error: '4 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: D5 TUR 2 saf — çakışma listesi (sunucunun renewConflicts çıktısı)
+not ok 7 - D5 TUR 2 saf — çakışma listesi (sunucunun renewConflicts çıktısı)
+  ---
+  duration_ms: 0.029174
+  type: 'suite'
+  location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:148:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    hof-devir.js saf kısmında cakismaHtml yok
+    + actual - expected
+    
+    + 'undefined'
+    - 'function'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'function'
+  actual: 'undefined'
+  operator: 'strictEqual'
+  stack: |-
+    fn (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:42:10)
+    SuiteContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:159:16)
+    Suite.runInAsyncScope (node:async_hooks:214:14)
+    Suite.createBuild (node:internal/test_runner/test:1402:13)
+    new Suite (node:internal/test_runner/test:1393:28)
+    Test.createSubtest (node:internal/test_runner/test:808:18)
+    run (node:internal/test_runner/harness:302:28)
+    test (node:internal/test_runner/harness:316:12)
+    file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:148:1
+    ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+  ...
+# Subtest: D5 TUR 2 saf — Nereye: Şüpheli Alacaklar cari kartının bölümüne iner
+    # Subtest: accounts:doubtful
+    not ok 1 - accounts:doubtful
+      ---
+      duration_ms: 1.343928
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:172:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+            ac: 'cari',
+        -   bolum: 'supheli',
+            yer: 'ana'
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        yer: 'ana'
+        ac: 'cari'
+        bolum: 'supheli'
+      actual:
+        yer: 'ana'
+        ac: 'cari'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:172:40)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    1..1
+not ok 8 - D5 TUR 2 saf — Nereye: Şüpheli Alacaklar cari kartının bölümüne iner
+  ---
+  duration_ms: 1.402386
+  type: 'suite'
+  location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:171:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: D5 TUR 2 — düzeltme oturumu kipi (hof-core.js)
+    # Subtest: oturum adresi tanınır; yıl ve şirket adresten
+    not ok 1 - oturum adresi tanınır; yıl ve şirket adresten
+      ---
+      duration_ms: 0.928135
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:188:3'
+      failureType: 'testCodeFailure'
+      error: '"undefined" is not valid JSON'
+      code: 'ERR_TEST_FAILURE'
+      name: 'SyntaxError'
+      stack: |-
+        JSON.parse (<anonymous>)
+        plain (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:39:29)
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:190:22)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+      ...
+    # Subtest: istekler oturuma gider; ortak yollar ve başka arşiv yılı değişmez
+    not ok 2 - istekler oturuma gider; ortak yollar ve başka arşiv yılı değişmez
+      ---
+      duration_ms: 0.854816
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:194:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + '/api/accounts?q=a&hofCompany=sirket-002'
+        - '/api/accounts?q=a&hofCompany=sirket-002&hofArchive=2026&yenile=yenile-2026-a411c124'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: '/api/accounts?q=a&hofCompany=sirket-002&hofArchive=2026&yenile=yenile-2026-a411c124'
+      actual: '/api/accounts?q=a&hofCompany=sirket-002'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:196:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: oturumda yazma yetkileri kalır (sunucu yine süzer); yazma bayrakları düşürülmez
+    not ok 3 - oturumda yazma yetkileri kalır (sunucu yine süzer); yazma bayrakları düşürülmez
+      ---
+      duration_ms: 0.848709
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:200:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            'accounts.view',
+            'accounts.manage',
+        +   'system.manage',
+        +   'invoices.send'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'accounts.view'
+        1: 'accounts.manage'
+      actual:
+        0: 'accounts.view'
+        1: 'accounts.manage'
+        2: 'system.manage'
+        3: 'invoices.send'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:202:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: salt okunur arşivde yazma yetkisi yok, yenile parametresi yok; şirket adresten (&sirket=)
+    not ok 4 - salt okunur arşivde yazma yetkisi yok, yenile parametresi yok; şirket adresten (&sirket=)
+      ---
+      duration_ms: 0.675874
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:207:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + undefined
+        - null
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: ~
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:209:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: geçersiz oturum kimliği, eksik şirket ya da Yönetim sayfası → oturum yok
+    not ok 5 - geçersiz oturum kimliği, eksik şirket ya da Yönetim sayfası → oturum yok
+      ---
+      duration_ms: 0.538911
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:214:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + undefined
+        - null
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: ~
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:215:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: arşivsiz pencerede adres BAYT BAYT eskisi gibi
+    not ok 6 - arşivsiz pencerede adres BAYT BAYT eskisi gibi
+      ---
+      duration_ms: 0.732399
+      type: 'test'
+      location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:219:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + undefined
+        - null
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: ~
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:221:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..6
+not ok 9 - D5 TUR 2 — düzeltme oturumu kipi (hof-core.js)
+  ---
+  duration_ms: 4.747587
+  type: 'suite'
+  location: '/dev/shm/ana-snm/test/devir-d5t2-saf.test.mjs:175:1'
+  failureType: 'subtestsFailed'
+  error: '6 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..9
+# tests 88
+# suites 9
+# pass 26
+# fail 62
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 305.049513

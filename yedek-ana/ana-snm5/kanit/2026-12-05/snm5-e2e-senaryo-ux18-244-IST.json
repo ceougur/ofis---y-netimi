@@ -1,0 +1,32 @@
+{
+  "ad": "snm5-e2e-senaryo-ux18-244-IST",
+  "komut": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-ux18-244.mjs",
+  "commit": "461eb15c34323c61990b17c1c98a78b8d0dfaf20",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T09:25:42.512Z",
+  "sure_sn": 12.5,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 27,
+    "gecen": 27,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/ana-snm5/kanit/2026-12-05/snm5-e2e-senaryo-ux18-244-IST.log",
+  "klasor": "/dev/shm/ana-snm5",
+  "ham_cikti_sha256": "0adab6940bc42a62565be973ea1b2beb8eec640c4e5f18eb72cb0c8542b1288e",
+  "ham_cikti_bayt": 3526
+}
