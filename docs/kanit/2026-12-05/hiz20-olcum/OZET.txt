@@ -52,3 +52,129 @@ json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
 === p3-sonra-t3-001-devir-u0-1 · /dev/shm/hiz20-oneri/kod · 01:46:34 · yük 1.32 1.39 1.33
 çıkış 0 · son yük 1.38 1.40 1.34 · toplam 58446 enÇok 52 [('on-izleme', 14271, 45), ('ana:baslat', 420, 18), ('ana:yedek', 697, 11), ('ana:alan-denetimi', 0, 0), ('isParcacigi:kopya', 651, 11), ('isParcacigi:plan', 14393, 13), ('isParcacigi:arsiv', 7056, 16), ('isParcacigi:yeni-yil', 2936, 11), ('isParcacigi:degismez+rapor', 16404, 13), ('ana:sonuc+ozet', 1199, 52), ('ana:takas-kapat->', 2, 0), ('ana:takas-hazirlik->', 0, 0), ('ana:takas-sahipsiz->', 0, 0), ('ana:takas-arsiv->', 3, 0), ('ana:takas-kayit->', 7, 0), ('ana:takas-rapor->', 397, 17)]
 01:47:49 p3 bitti · yük 1.38 1.40 1.34
+02:03:53 p4 başladı · yük 1.21 1.24 1.27 · bellek kullanılabilir 10 GB · disk boş 5.2G
+=== p4-once-t1-002-devir-u0-1 · /dev/shm/hiz20-eski/kod · 02:03:53 · yük 1.21 1.24 1.27
+çıkış 1 · son yük 1.31 1.26 1.28 · Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json,sys;d=json.load(open(sys.argv[1]));print('toplam',d['toplamMs'],'enÇok',d['enCokMs'],[(a['asama'],a['ms'],a.get('enCokMs',a['olayDongusuEnCokMs'])) for a in d['asamalar']])
+                      ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/usr/local/lib/python3.13/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+=== p4-sonra-t1-002-devir-u0-1 · /dev/shm/hiz20-oneri/kod · 02:04:14 · yük 1.31 1.26 1.28
+çıkış 1 · son yük 1.53 1.31 1.29 · Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json,sys;d=json.load(open(sys.argv[1]));print('toplam',d['toplamMs'],'enÇok',d['enCokMs'],[(a['asama'],a['ms'],a.get('enCokMs',a['olayDongusuEnCokMs'])) for a in d['asamalar']])
+                      ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/usr/local/lib/python3.13/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+=== p4-once-t2-002-devir-u0-1 · /dev/shm/hiz20-eski/kod · 02:04:34 · yük 1.53 1.31 1.29
+çıkış 1 · son yük 1.61 1.33 1.30 · Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json,sys;d=json.load(open(sys.argv[1]));print('toplam',d['toplamMs'],'enÇok',d['enCokMs'],[(a['asama'],a['ms'],a.get('enCokMs',a['olayDongusuEnCokMs'])) for a in d['asamalar']])
+                      ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/usr/local/lib/python3.13/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+=== p4-sonra-t2-002-devir-u0-1 · /dev/shm/hiz20-oneri/kod · 02:04:54 · yük 1.61 1.33 1.30
+çıkış 1 · son yük 1.57 1.34 1.30 · Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json,sys;d=json.load(open(sys.argv[1]));print('toplam',d['toplamMs'],'enÇok',d['enCokMs'],[(a['asama'],a['ms'],a.get('enCokMs',a['olayDongusuEnCokMs'])) for a in d['asamalar']])
+                      ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/usr/local/lib/python3.13/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+=== p4-once-t3-002-devir-u0-1 · /dev/shm/hiz20-eski/kod · 02:05:13 · yük 1.57 1.34 1.30
+çıkış 1 · son yük 1.47 1.34 1.30 · Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json,sys;d=json.load(open(sys.argv[1]));print('toplam',d['toplamMs'],'enÇok',d['enCokMs'],[(a['asama'],a['ms'],a.get('enCokMs',a['olayDongusuEnCokMs'])) for a in d['asamalar']])
+                      ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/usr/local/lib/python3.13/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+=== p4-sonra-t3-002-devir-u0-1 · /dev/shm/hiz20-oneri/kod · 02:05:33 · yük 1.47 1.34 1.30
+çıkış 1 · son yük 1.49 1.35 1.31 · Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json,sys;d=json.load(open(sys.argv[1]));print('toplam',d['toplamMs'],'enÇok',d['enCokMs'],[(a['asama'],a['ms'],a.get('enCokMs',a['olayDongusuEnCokMs'])) for a in d['asamalar']])
+                      ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/usr/local/lib/python3.13/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+02:05:52 p4 bitti · yük 1.49 1.35 1.31
+02:05:52 p5 başladı · yük 1.49 1.35 1.31 · bellek kullanılabilir 9 GB
+=== p5-once-t1-001-gerial · /dev/shm/hiz20-eski/kod · 02:05:52 · yük 1.49 1.35 1.31
+çıkış 0 · son yük 1.21 1.30 1.29 · {  "K": "2026-12-31",  "today": "2027-01-10",  "sirket": "001",  "yukBasta": "1.49 1.35 1.31 1/152 14356",  "yukSonda": "1.21 1.30 1.29 1/160 14487",  "toplamGeriAlMs": 22182,  "durum": "done",  "nedenler": [],  "uyarilar": [   "Program Yeniden Başlatılacak"  ],  "onBilgiNedenleri": [],  "sonrakiKayit": {   "toplam": 0,   "eklenen": 0,   "degisen": 0,   "silinen": 0  },  "asamalar": [   {    "asama": "on-bilgi",    "ms": 584,    "olayDongusuEnCokMs": 13,    "p99Ms": 13   },   {    "asama": "baslat",    "ms": 944,    "olayDongusuEnCokMs": 37,    "p99Ms": 14   },   {    "asama": "geri-al-kip",    "ms": 708,    "olayDongusuEnCokMs": 11,    "p99Ms": 11   },   {    "asama": "geri-al-yedek",    "ms": 0,    "olayDongusuEnCokMs": 0,    "p99Ms": 0   },   {    "asama": "geri-al-alan",    "ms": 249,    "olayDongusuEnCokMs": 10,    "p99Ms": 10   },   {    "asama": "geri-al-sayim",    "ms": 0,    "olayDongusuEnCokMs": 0,    "p99Ms": 0   },   {    "asama": "geri-al-gunluk",    "ms": 300,    "olayDongusuEnCokMs": 10,    "p99Ms": 10   },   {    "asama": "geri-al-geri-yukle",    "ms": 306,    "olayDongusuEnCokMs": 11,    "p99Ms": 11   },   {    "asama": "ilk-okuma",    "ms": 0,    "olayDongusuEnCokMs": 0,    "p99Ms": 0   }  ],  "acilisMs": 18034,  "acilisSonrasi": {   "stagedOk": true,   "geriAl": true,   "arsivKaydi": false  } } 
+=== p5-sonra-t1-001-gerial · /dev/shm/hiz20-oneri/kod · 02:07:29 · yük 1.21 1.30 1.29
+çıkış 0 · son yük 1.12 1.27 1.27 · {  "K": "2026-12-31",  "today": "2027-01-10",  "sirket": "001",  "yukBasta": "1.21 1.30 1.29 1/156 14513",  "yukSonda": "1.12 1.27 1.27 1/155 14654",  "toplamGeriAlMs": 19960,  "durum": "done",  "nedenler": [],  "uyarilar": [   "Program Yeniden Başlatılacak"  ],  "onBilgiNedenleri": [],  "sonrakiKayit": {   "toplam": 0,   "eklenen": 0,   "degisen": 0,   "silinen": 0  },  "asamalar": [   {    "asama": "on-bilgi",    "ms": 515,    "olayDongusuEnCokMs": 16,    "p99Ms": 16   },   {    "asama": "baslat",    "ms": 839,    "olayDongusuEnCokMs": 18,    "p99Ms": 12   },   {    "asama": "geri-al-kip",    "ms": 630,    "olayDongusuEnCokMs": 12,    "p99Ms": 12   },   {    "asama": "geri-al-yedek",    "ms": 0,    "olayDongusuEnCokMs": 0,    "p99Ms": 0   },   {    "asama": "geri-al-alan",    "ms": 213,    "olayDongusuEnCokMs": 13,    "p99Ms": 13   },   {    "asama": "geri-al-sayim",    "ms": 0,    "olayDongusuEnCokMs": 0,    "p99Ms": 0   },   {    "asama": "geri-al-gunluk",    "ms": 297,    "olayDongusuEnCokMs": 10,    "p99Ms": 10   },   {    "asama": "geri-al-geri-yukle",    "ms": 326,    "olayDongusuEnCokMs": 12,    "p99Ms": 12   },   {    "asama": "ilk-okuma",    "ms": 0,    "olayDongusuEnCokMs": 0,    "p99Ms": 0   }  ],  "acilisMs": 16241,  "acilisSonrasi": {   "stagedOk": true,   "geriAl": true,   "arsivKaydi": false  } } 
+=== p5-once-t2-001-gerial · /dev/shm/hiz20-eski/kod · 02:09:11 · yük 1.12 1.27 1.27
+çıkış 0 · son yük 1.22 1.28 1.27 · {  "K": "2026-12-31",  "today": "2027-01-10",  "sirket": "001",  "yukBasta": "1.12 1.27 1.27 1/155 14682",  "yukSonda": "1.22 1.28 1.27 1/176 14904",  "toplamGeriAlMs": 19105,  "durum": "done",  "nedenler": [],  "uyarilar": [   "Program Yeniden Başlatılacak"  ],  "onBilgiNedenleri": [],  "sonrakiKayit": {   "toplam": 0,   "eklenen": 0,   "degisen": 0,   "silinen": 0  },  "asamalar": [   {    "asama": "on-bilgi",    "ms": 461,    "olayDongusuEnCokMs": 11,    "p99Ms": 11   },   {    "asama": "baslat",    "ms": 753,    "olayDongusuEnCokMs": 19,    "p99Ms": 13   },   {    "asama": "geri-al-kip",    "ms": 566,    "olayDongusuEnCokMs": 12,    "p99Ms": 12   },   {    "asama": "geri-al-yedek",    "ms": 0,    "olayDongusuEnCokMs": 0,    "p99Ms": 0   },   {    "asama": "geri-al-alan",    "ms": 206,    "olayDongusuEnCokMs": 10,    "p99Ms": 10   },   {    "asama": "geri-al-sayim",    "ms": 0,    "olayDongusuEnCokMs": 0,    "p99Ms": 0   },   {    "asama": "geri-al-gunluk",    "ms": 284,    "olayDongusuEnCokMs": 10,    "p99Ms": 10   },   {    "asama": "geri-al-geri-yukle",    "ms": 329,    "olayDongusuEnCokMs": 11,    "p99Ms": 11   },   {    "asama": "ilk-okuma",    "ms": 0,    "olayDongusuEnCokMs": 0,    "p99Ms": 0   }  ],  "acilisMs": 15544,  "acilisSonrasi": {   "stagedOk": true,   "geriAl": true,   "arsivKaydi": false  } } 
+=== p5-sonra-t2-001-gerial · /dev/shm/hiz20-oneri/kod · 02:10:49 · yük 1.22 1.28 1.27
+çıkış 0 · son yük 1.19 1.26 1.27 · {  "K": "2026-12-31",  "today": "2027-01-10",  "sirket": "001",  "yukBasta": "1.22 1.28 1.27 1/172 14935",  "yukSonda": "1.19 1.26 1.27 1/166 15105",  "toplamGeriAlMs": 18712,  "durum": "done",  "nedenler": [],  "uyarilar": [   "Program Yeniden Başlatılacak"  ],  "onBilgiNedenleri": [],  "sonrakiKayit": {   "toplam": 0,   "eklenen": 0,   "degisen": 0,   "silinen": 0  },  "asamalar": [   {    "asama": "on-bilgi",    "ms": 450,    "olayDongusuEnCokMs": 11,    "p99Ms": 11   },   {    "asama": "baslat",    "ms": 791,    "olayDongusuEnCokMs": 17,    "p99Ms": 12   },   {    "asama": "geri-al-kip",    "ms": 591,    "olayDongusuEnCokMs": 11,    "p99Ms": 11   },   {    "asama": "geri-al-yedek",    "ms": 0,    "olayDongusuEnCokMs": 0,    "p99Ms": 0   },   {    "asama": "geri-al-alan",    "ms": 210,    "olayDongusuEnCokMs": 10,    "p99Ms": 10   },   {    "asama": "geri-al-sayim",    "ms": 0,    "olayDongusuEnCokMs": 0,    "p99Ms": 0   },   {    "asama": "geri-al-gunluk",    "ms": 300,    "olayDongusuEnCokMs": 10,    "p99Ms": 10   },   {    "asama": "geri-al-geri-yukle",    "ms": 307,    "olayDongusuEnCokMs": 11,    "p99Ms": 11   },   {    "asama": "ilk-okuma",    "ms": 0,    "olayDongusuEnCokMs": 0,    "p99Ms": 0   }  ],  "acilisMs": 15193,  "acilisSonrasi": {   "stagedOk": true,   "geriAl": true,   "arsivKaydi": false  } } 
+02:12:24 p5 bitti · yük 1.19 1.26 1.27

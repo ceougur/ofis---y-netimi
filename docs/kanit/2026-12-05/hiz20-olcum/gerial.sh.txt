@@ -1,0 +1,23 @@
+#!/bin/bash
+# hiz20 Devri Geri Al önce / sonra (komşu, kabul (d)): bash gerial.sh <parça> <şirket> <tekrar>   — ÖZEL ölçüm kilidi ÇAĞIRANDA.
+# test/devir-d4c1-hiz-olcum.mjs (D4c TUR 1'in kendi ölçüm betiği; tabandaki hâli iki kopyada da aynı) — takaslı devir + Devri Geri Al; Geri Al'ın devir yedeği
+# (devri-geri-al-oncesi) öneri yamasında iş parçacığında alınır.
+SP=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+P=$1; S=$2; N=${3:-2}
+O=$SP/hiz20/olcum; V=/dev/shm/hiz20-veri; SRC=/dev/shm/hiz20-hazir/data
+OLCUM_PAROLA=$(python3 -I -c "import re,sys;print(re.search(r'const PASS = \"([^\"]+)\"', open(sys.argv[1]).read()).group(1))" $SP/ana-kabul/betik/olc-kart.mjs) || exit 1
+export OLCUM_PAROLA HUKUK_LICENSE_URL=http://127.0.0.1:9 TZ=UTC TMPDIR=/dev/shm/hiz20-tmp
+yuk() { echo "yük $(cut -d' ' -f1-3 /proc/loadavg)$(awk '{if ($1 > 2.0) print " · GEÇERSİZ (yük > 2)"}' /proc/loadavg)"; }
+echo "$(date -u +%H:%M:%S) $P başladı · $(yuk) · bellek kullanılabilir $(free -g | awk '/Mem:/{print $7}') GB" >> $O/OZET.txt
+for i in $(seq 1 $N); do
+  for yan in once sonra; do
+    if [ $yan = once ]; then R=/dev/shm/hiz20-eski/kod; else R=/dev/shm/hiz20-oneri/kod; fi
+    rm -rf "$V" && mkdir -p "$V" && cp -a "$SRC" "$V/v" && sync || exit 1
+    ad=$P-$yan-t$i-$S-gerial
+    echo "=== $ad · $R · $(date -u +%H:%M:%S) · $(yuk)" >> $O/OZET.txt
+    ( cd $R && timeout -k 5 1500 node --disable-warning=ExperimentalWarning test/devir-d4c1-hiz-olcum.mjs $V/v 2026-12-31 2027-01-10 $S > $O/$ad.json 2> $O/$ad.log ); c=$?
+    echo "çıkış $c · son $(yuk) · $(head -c 1500 $O/$ad.json | tr '\n' ' ')" >> $O/OZET.txt
+  done
+done
+rm -rf "$V"
+echo "$(date -u +%H:%M:%S) $P bitti · $(yuk)" >> $O/OZET.txt

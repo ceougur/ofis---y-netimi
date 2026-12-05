@@ -65,8 +65,9 @@ async function fixture(ctx, withPos) {
   // K'den sonra kayıt (denetim noktasından SONRA — WAL'da).
   await must("K+ havale", api.post(`/api/workspace/accounts/${m}/entries`, { kind: "in", amount: "600", date: "2027-01-05", note: "Havale", method: "bank", bankAccountId: z }));
 }
+let CID = "";
 const previewOf = async api => {
-  const started = await must("ön izleme", api.post("/api/admin/devir/preview", { company: "sirket-001", cutoff: K, option: "borc-alacak" }));
+  const started = await must("ön izleme", api.post("/api/admin/devir/preview", { company: CID, cutoff: K, option: "borc-alacak" }));
   const job = await poll(api, `/api/admin/devir/preview/${started.id}`);
   return { job, id: started.id };
 };
@@ -86,33 +87,38 @@ const dumpDb = file => {
 // (1)(2) DURDURUR'lu veri
 {
   const ctx = await boot({ now: { time: "2027-02-10T12:00:00+03:00", fixed: true } });
+  CID = ctx.app.companies.list().find(item => item.code === "001").id;
   await fixture(ctx, true);
   const { job, id } = await previewOf(ctx.api);
   const raw = await ctx.api.raw("GET", `/api/admin/devir/preview/${id}`);
   out.durdururOnIzleme = norm(job);
-  out.durdururGovdeBoyu = raw.buffer.length - JSON.stringify(JSON.parse(raw.buffer.toString("utf8")).data.result.zamanlama).length;
-  const res = await ctx.api.post("/api/admin/devir/uygula", { company: "sirket-001", cutoff: K, option: "borc-alacak", previewId: id });
+  // Ham gövde (bayt kipiyle gönderilen yol): durum, içerik türü, uzunluk başlığı (varsa gövdeyle tutarlı), JSON geçerli, zamanlama hariç içerik; güvenlik başlıkları.
+  const body = JSON.parse(raw.buffer.toString("utf8"));
+  const len = raw.headers.get("content-length");
+  out.durdururHam = { status: raw.status, type: raw.headers.get("content-type"), cache: raw.headers.get("cache-control"), nosniff: raw.headers.get("x-content-type-options"), frame: raw.headers.get("x-frame-options"), uzunlukTutarli: len === null || Number(len) === raw.buffer.length, govde: norm(body) };
+  const res = await ctx.api.post("/api/admin/devir/uygula", { company: CID, cutoff: K, option: "borc-alacak", previewId: id });
   out.durdururBaslat = { status: res.status, body: norm(res.data) };
   // Bayat ön izleme: ön izlemeden sonra kayıt → 409.
   await must("bayat", ctx.api.post("/api/workspace/accounts", { name: "Sonradan Eklenen", type: "customer" }));
-  const stale = await ctx.api.post("/api/admin/devir/uygula-dene", { company: "sirket-001", cutoff: K, option: "borc-alacak", previewId: id });
+  const stale = await ctx.api.post("/api/admin/devir/uygula-dene", { company: CID, cutoff: K, option: "borc-alacak", previewId: id });
   out.bayatBaslat = { status: stale.status, body: norm(stale.data) };
   await ctx.server.close();
 }
 // (3)–(7) DURDURUR'suz veri: kuru koşu, yedek, takas, Geri Al ön bilgisi
 {
   const ctx = await boot({ now: { time: "2027-02-10T12:00:00+03:00", fixed: true } });
+  CID = ctx.app.companies.list().find(item => item.code === "001").id;
   await fixture(ctx, false);
   const p1 = await previewOf(ctx.api);
   out.onIzleme = norm(p1.job);
-  const dry = await must("kuru koşu", ctx.api.post("/api/admin/devir/uygula-dene", { company: "sirket-001", cutoff: K, option: "borc-alacak", previewId: p1.id }));
+  const dry = await must("kuru koşu", ctx.api.post("/api/admin/devir/uygula-dene", { company: CID, cutoff: K, option: "borc-alacak", previewId: p1.id }));
   out.kuruKosu = norm(await poll(ctx.api, `/api/admin/devir/uygula-dene/${dry.id}`));
   const list = await must("yedekler", ctx.api.get("/api/admin/devir/backups"));
   out.yedekler = norm(list.backups.map(item => ({ ...item, name: item.name?.replace(/^[0-9T\-Z]+-/, "<an>-") })));
   for (const item of list.backups) {
-    const verify = await must("yedek doğrula", ctx.api.post("/api/admin/devir/backups/verify", { company: item.companyId || "sirket-001", name: item.name }));
+    const verify = await must("yedek doğrula", ctx.api.post("/api/admin/devir/backups/verify", { company: CID, name: item.name }));
     out[`yedekDogrula:${item.label || "?"}`] = norm({ ...verify, name: "<ad>" });
-    const dir = path.join(ctx.app.backups?.folderOf?.(ctx.app.companies.get("sirket-001")) || "", "devir-yedekleri", item.name);
+    const dir = path.join(ctx.app.backups.folderOf(ctx.app.companies.get(CID)), "devir-yedekleri", item.name);
     try {
       const manifest = JSON.parse(readFileSync(path.join(dir, "devir-yedegi.json"), "utf8"));
       out[`yedekVt:${item.label || "?"}`] = dumpDb(path.join(dir, manifest.database));
@@ -121,9 +127,9 @@ const dumpDb = file => {
     }
   }
   const p2 = await previewOf(ctx.api);
-  const takas = await must("takas", ctx.api.post("/api/admin/devir/uygula", { company: "sirket-001", cutoff: K, option: "borc-alacak", previewId: p2.id }));
+  const takas = await must("takas", ctx.api.post("/api/admin/devir/uygula", { company: CID, cutoff: K, option: "borc-alacak", previewId: p2.id }));
   out.takas = norm(await poll(ctx.api, `/api/admin/devir/uygula/${takas.id}`));
-  const onBilgi = await ctx.api.get("/api/admin/devir/geri-al/on-bilgi?company=sirket-001&year=2026");
+  const onBilgi = await ctx.api.get(`/api/admin/devir/geri-al/on-bilgi?company=${encodeURIComponent(CID)}&year=2026`);
   out.geriAlOnBilgi = { status: onBilgi.status, body: norm(onBilgi.data) };
   await ctx.server.close();
 }
