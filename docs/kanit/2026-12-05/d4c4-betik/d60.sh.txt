@@ -1,0 +1,12 @@
+#!/bin/bash
+# ders 60 kısa koşuları (package.json): mutabakat 1000 × 1, güvenilirlik 1000 × 1 × hepsi
+S=/tmp/claude-0/s/464153500745/scratchpad/d4c4
+cd /home/user/ofis---y-netimi/.claude/worktrees/agent-a71ee77d96b35c092 || exit 1
+for Z in UTC; do
+TZ=$Z TMPDIR=/dev/shm/d4c4-tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=$S/kanit bash /tmp/claude-0/s/464153500745/scratchpad/yuk-kilit.sh timeout -k 5 3000 \
+  node tools/kanit.mjs kos d4c4-d60-mutabakat-1000x1-$Z -- npm run test:mutabakat -- --islem 1000 --tohumlar 1 > $S/d60-mutabakat-$Z.log 2>&1
+echo "mutabakat $Z çıkış $? $(date -u +%H:%M:%S)"
+TZ=$Z TMPDIR=/dev/shm/d4c4-tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=$S/kanit bash /tmp/claude-0/s/464153500745/scratchpad/yuk-kilit.sh timeout -k 5 3000 \
+  node tools/kanit.mjs kos d4c4-d60-guvenilirlik-1000x1-$Z -- npm run test:guvenilirlik -- --islem 1000 --tohumlar 1 --taban hepsi > $S/d60-guvenilirlik-$Z.log 2>&1
+echo "guvenilirlik $Z çıkış $? $(date -u +%H:%M:%S)"
+done
