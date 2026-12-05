@@ -106,7 +106,7 @@ Kuru denetim: aracın 56 mutantının hepsi bugünkü kaynakta TAM bir kez bulun
 | E | devirli = devirsiz | KARŞILANMADI — BAŞ MİMAR KARARI GEREKİYOR 1 (devir planı okuyucusu dosya sınırı dışında) + KULLANICIYA SORULMALI 4 (S-T2-1 = B örneği ↔ S-KS35-6 = A). Bu turun kodunda üç devir eşdeğerlik testi KIRMIZI (6 test, iki TZ), tabanda YEŞİL (19 / 19, iki TZ) | kilit4b2-komsu-{utc,ist}-p1 / -p2 / -p4(b).txt, kilit4b2-taban-devir3-{utc,ist}.txt, kilit4b2-bm1-oneri-yamasi.txt |
 | F | 4a / 4b-1 / tablo testleri iki TZ yeşil | KARŞILANDI — komşu taraması p1–p6 içinde (kilit4a, kilit4b1, kilit4b1-tablo 101 / 101) | kilit4b2-komsu-*.txt |
 | G | ekran görüntüleri okundu | KARŞILANDI — §5 | kilit4b2-ekran/*.png |
-| H | hız tablosu | §7 | kilit4b2-hiz.txt |
+| H | hız tablosu | KARŞILANDI (bir kuşkuyla) — §7: kilitli yollar −10…0 %; kilitsiz farklar gürültü (404 denetim ucu da +32 %); dondurma duvar saati +19 % ama süreç CPU −2 % — DOĞRULANMADI'da | kilit4b2-hiz-*.txt |
 
 ## 6b. ESKİ MUTANTLAR (2.5.1 kilit paketi + tur 2 / 3 / 4a / 4b-1) bu turun kodunda
 Dört parça, her biri kendi `--kur` kopyası (TZ=UTC; süre 27 / 45 / 27 / 344 sn); ham çıktı docs/kanit/2026-12-04/kilit4b2-mutasyon-{d,e,f,g}.txt.
@@ -118,8 +118,44 @@ Dört parça, her biri kendi `--kur` kopyası (TZ=UTC; süre 27 / 45 / 27 / 344 
 | g | T1–T9 (4a / 4b-1 tablo: kilit adımı, ileri adım, 'en erken' cümlesi, öteki fiş, fiş sırası, sınırlar) | 9 / 9 YAKALANDI |
 ESKİ 41 / 41 YAKALANDI, YAŞAYAN 0, BELİRSİZ 0. Yeni 15 ile birlikte 56 / 56 (aracın bütün mutantları).
 
-## 7. HIZ (ders 47, 53 (a))
-(SÜRÜYOR — ölçüm kilidi + yük ≤ 2 bekleniyor)
+## 7. HIZ (ders 47, 53 (a)) — temiz-100k (1484 cari, 102.295 cari satırı, 34.026 fatura, 13.992 kart), her koşu TAZE kopya, `flock -x olcum.lock`, ABBA (taban, yeni, yeni, taban) × 2; yük her koşu başında ≤ 1,66 (GEÇERSİZ satır YOK); nproc 4
+Değişen yollar: tek borç sırası kilitsiz / kilitli (Faturalar, Açık Faturalar, fatura kartı, cari kartı, Vade Takip, takvim / zil, Alacak Yaşlandırma), Mahsup Et adayları, Kural Farkı ön izleme,
+Dönem Kilidi dondurması, iki yazım (Mahsup Et ve bağlı iade — ikisi de ölçüm verisinde REDDEDİLDİ: 409 / 400, iki sürümde aynı; yazımın KABUL yolu ölçülmedi — aşağıda). "cari ekstre" ucu iki
+sürümde 404 (ölçüm betiğindeki yanlış yol) — değişmeyen bir uç olarak GÜRÜLTÜ DENETİMİ işe yaradı: ikinci ABBA'da 404 yanıtı bile +32 % "yavaşladı".
+| Yol | Yanıt | Taban ortanca ms (n) | Yeni ortanca ms (n) | Fark | Olay döngüsü en çok (taban / yeni) |
+|---|---|---|---|---|---|
+| kilitsiz Faturalar listesi | 200 | 423.9 (12) | 452.3 (12) | +7 % | 528 / 556 |
+| kilitsiz Açık Faturalar (pay=open) | 200 | 352.1 (12) | 380.1 (12) | +8 % | 0 / 428 |
+| kilitsiz fatura kartı | 200 | 14.1 (12) | 16.0 (12) | +13 % | 0 / 15 |
+| kilitsiz Mahsup Et adayları | 200 | 1.4 (12) | 2.0 (12) | +43 % | 0 / 0 |
+| kilitsiz cari kartı | 200 | 79.3 (12) | 85.2 (12) | +7 % | 77 / 0 |
+| kilitsiz cari ekstre (404 — gürültü denetimi) | 404 | 1.9 (12) | 2.5 (12) | +32 % | 0 / 0 |
+| kilitsiz Vade Takip | 200 | 1159.4 (12) | 1260.1 (12) | +9 % | 1251 / 1488 |
+| kilitsiz takvim / zil | 200 | 277.9 (12) | 320.5 (12) | +15 % | 1419 / 1789 |
+| kilitsiz Alacak Yaşlandırma | 200 | 1450.8 (12) | 1476.7 (12) | +2 % | 1650 / 1980 |
+| kilitsiz Kural Farkı ön izleme | 200 | 2.0 (12) | 2.4 (12) | +20 % | 0 / 0 |
+| kilitli Faturalar listesi | 200 | 1221.5 (12) | 1161.5 (12) | −5 % | 11509 / 8791 |
+| kilitli Açık Faturalar (pay=open) | 200 | 407.9 (12) | 382.1 (12) | −6 % | 451 / 438 |
+| kilitli fatura kartı | 200 | 14.1 (12) | 12.7 (12) | −10 % | 13 / 12 |
+| kilitli Mahsup Et adayları | 200 | 1.7 (12) | 1.4 (12) | −18 % | 0 / 0 |
+| kilitli cari kartı | 200 | 82.9 (12) | 74.5 (12) | −10 % | 0 / 0 |
+| kilitli Vade Takip | 200 | 1238.6 (12) | 1137.2 (12) | −8 % | 10 / 1346 |
+| kilitli takvim / zil | 200 | 1584.5 (12) | 1498.4 (12) | −5 % | 1725 / 1465 |
+| kilitli Alacak Yaşlandırma | 200 | 1537.5 (12) | 1534.2 (12) | 0 % | 1784 / 1858 |
+| kilitli Kural Farkı ön izleme | 200 | 3529.0 (12) | 3520.9 (12) | 0 % | 4251 / 0 |
+| kilitli YAZIM Mahsup Et (RET) | 409 | 3.0 (12) | 3.2 (12) | +7 % | 0 / 0 |
+| kilitli fatura kartı (mahsuptan sonra ilk) | 200 | 11.8 (12) | 11.5 (12) | −3 % | 10 / 15 |
+| kilitli YAZIM bağlı iade (RET) | 400 | 24.7 (12) | 24.3 (12) | −2 % | 0 / 0 |
+| kilitli cari kartı (iadeden sonra ilk) | 200 | 81.7 (12) | 76.3 (12) | −7 % | 0 / 0 |
+| Dönem Kilidi dondurması (PUT'tan sonra runPending, duvar saati) | 200 | 1642 (16) | 1957 (16) | +19 % | — |
+| Dönem Kilidi PUT + dondurma — SÜREÇ CPU (bütün iş parçacıkları) | 200 | 9683 (6) | 9453 (6) | −2 % | — |
+| kilitten hemen sonra Vade Takip (soğuk önbellek — bütün carilerin kilitli kuyruğu) | 200 | 9606 (6) | 9544 (6) | −1 % | — |
+OKUMA: kilitsiz satırlardaki +7…+43 % ikinci ABBA'nın yeni koşularının yüksek yüklü başlamasından (1,58 / 1,66 ↔ 1,33 / 1,36) — 404 denetim ucu da aynı oranda "yavaşladı"; kilitsiz yolda
+kod değişmedi (kilit yokken `lockedA` = `lockedB` = false → eski dal). Kilitli yollar −10…0 %. DONDURMA: duvar saati iki sürümde de İKİ KİPLİ (~1,2–1,8 sn ya da ~2,3–3,4 sn; tabanda da 2820 /
+2946 ms görüldü); yeni sürüm üç ayrı ölçümde yüksek kipe daha sık düştü (ortanca +19 %, n = 16 + 16) — aynı pencerenin SÜREÇ CPU'su −2 % (n = 6 + 6) ve kilitten hemen sonra bütün carilerin
+kilitli kuyruk hesabı −1 %: dondurma işi artmadı; fark iş parçacığı zamanlamasının gürültüsü olarak okunuyor. KESİN DEĞİL — ana oturumun hız kabul ölçümünde dondurma ayrıca bakılmalı
+(DOĞRULANMADI'da). Yazım yolları (Mahsup Et, bağlı iade) ölçüm verisinde reddedildi (409 / 400) — kabul edilen yazımın hızı ÖLÇÜLMEDİ (yazım yolunda bu tur yalnız ret yanıtına `code`
+ekledi). Ham çıktı: docs/kanit/2026-12-04/kilit4b2-hiz-{1,2}.txt, kilit4b2-hiz-dondurma-{1,2}.txt; betikler kilit4b2-hiz-betik-*.txt (scratchpad/kilit4b2/hiz.sh, olc-k4b2.mjs, hiz-dondurma.sh, olc-dondurma.mjs).
 
 ## 8. YAPIM AŞAMASI LİSTESİ (İş 7)
 Üretim: `node test/bagimsiz/cari/kos.mjs --yapim-asamasi-yaz` (TZ=UTC, kod cbf8fe2bf; 648 sn). Kâhin koşusunun son iki özet satırı ("YAPIM-ASAMASI.json YAZILDI …" / "ESKİ LİSTEYLE FARK …") günlükte YOK
@@ -191,6 +227,8 @@ adım): docs/kanit/2026-12-04/kilit4b2-bm2-oneri-yamasi.txt. 2.5.1 verisine etki
 - e2e yalnız UTC (senaryo ve 9 komşusu + S229 yürüyüşü).
 - Cari kâhininin ELLE ETİKETLİ listeyle yeniden koşusu yalnız UTC'de (İstanbul koşusu etiketten önceki listeyle — etiket yalnız paket / not alanını değiştirdi, değerleri değil).
 - BM 1 / BM 2 öneri yamaları UYGULANMADI ve koşulmadı (yalnız öneri).
+- Dönem Kilidi dondurmasının duvar saati (§7: ortanca +19 %, iki kipli; süreç CPU −2 %) — fark gürültü olarak okundu, kesin değil; ana oturumun hız kabulünde ayrıca ölçülmeli.
+- Kabul edilen Mahsup Et / bağlı iade yazımının hızı (ölçüm verisinde ikisi de reddedildi).
 
 ## 14. DENENMEYEN
 - Tam `npm test` (görev: yok — ana oturumda).
