@@ -257,6 +257,52 @@ describe("D4c TUR 2 — Devri Yenile: durdurma ve vazgeçme (hiçbir sayı deği
     }
   });
 
+  // Y-5 TEK devir işlemi kilidi ŞİRKETLER ARASI: bakım kapısı bir şirket bakımdayken bütün devir uçlarını tutar; kilit, kapının KURULMADIĞI aralıkta da (Yenile işi kilidi aldı,
+  // bakım kipi henüz açılmadı — güncelleme yöneticisi tutması beklenirken) başka şirketin devrini / Geri Al'ını durdurur. Aralık testte bakım kipinin açılışı bekletilerek kurulur
+  // (ders 20: ön koşul zorla). Kilidi Yenile işine yazmayan kod burada 409 'devir sürüyor' yerine önizleme / geri alma reddine düşer.
+  it("tek kilit şirketler arası: Yenile işi bakım kipini açmayı beklerken 001'in devri ve Geri Al'ı 409 (devir sürüyor)", async () => {
+    const registry = side.server.app.maintenance;
+    const realEnter = registry.enter;
+    let reached;
+    const waiting = new Promise(resolve => { reached = resolve; });
+    let release;
+    const gate = new Promise(resolve => { release = resolve; });
+    registry.enter = async (id, options) => {
+      if (options?.reason === "devri-yenile") {
+        reached();
+        await gate;
+      }
+      return realEnter(id, options);
+    };
+    let started;
+    try {
+      started = side.api.post("/api/admin/devir/yenile", { company, gerekce: "Aralık düzeltmesi", uyari: true });
+      await waiting;
+      assert.deepEqual(registry.list(), [], "ön koşul: bakım kipi henüz açılmadı (kapı tutmuyor)");
+      const otherTakas = await side.api.post("/api/admin/devir/uygula", { company: "sirket-001", cutoff: K, option: "borc-alacak" });
+      assert.equal(otherTakas.status, 409, JSON.stringify(otherTakas.data).slice(0, 300));
+      assert.equal(otherTakas.data.code, "devir-suruyor");
+      assert.match(otherTakas.data.error, /002/, "ileti süren işin şirketini adlandırır");
+      const otherInfo = await side.api.get("/api/admin/devir/geri-al/on-bilgi?company=sirket-001");
+      assert.equal(otherInfo.status, 200, JSON.stringify(otherInfo.data).slice(0, 300));
+      const nedenler = otherInfo.data.data?.nedenler || otherInfo.data.nedenler || [];
+      assert.ok(nedenler.some(item => item.kod === "geri-al:geri-al-suruyor"), JSON.stringify(nedenler).slice(0, 400));
+      const otherUndo = await side.api.post("/api/admin/devir/geri-al", { company: "sirket-001" });
+      assert.equal(otherUndo.status, 409, JSON.stringify(otherUndo.data).slice(0, 300));
+      assert.equal(otherUndo.data.code, "geri-al:geri-al-suruyor");
+    } finally {
+      release();
+      registry.enter = realEnter;
+    }
+    const res = await started;
+    assert.equal(res.status, 200, JSON.stringify(res.data).slice(0, 400));
+    const job = res.data.state === "oturum" ? res.data : await yenileBekle(side.api, res.data.id, item => item.state !== "running");
+    assert.equal(job.state, "oturum");
+    const closed = await side.api.post(`/api/admin/devir/yenile/${job.id}/vazgec`, {});
+    assert.equal(closed.status, 200, JSON.stringify(closed.data).slice(0, 300));
+    await yenileBekle(side.api, job.id, item => item.state !== "oturum" && item.state !== "running");
+  });
+
   // Y-6 ikinci onay: yılın beyan dönemi (izleyen yılın 30 Nisan'ı) geçtiyse Yenile ikinci onaysız başlamaz. Sınır günü 30.04 onaysız başlar, 01.05 başlamaz
   // (sınırı bir gün kaydıran ya da denetimi atlayan kod kırmızı). Bu bölümün SON testi: sunucu yeni saatle yeniden açılır.
   it("ikinci onay: 30.04.2027'de onaysız başlar; 01.05.2027'de ikinci onaysız durur, onayla başlar", async () => {

@@ -83,6 +83,11 @@ describe("D4c TUR 2 — D: D5 TUR 2'nin sunucu girdileri", () => {
     assert.equal(archive.tarih, "2026-12-10");
     assert.equal(archive.fisNo, devirsiz.cheque.collection.eventNo, "arşivdeki tahsil fişinin numarası (devirsizdeki fiş)");
     assert.notEqual(live.collection.eventNo, archive.fisNo, "yeni yılın devir fişi ayrı");
+    // Liste aynı künyeyi tek sorguyla verir (satır başına okuma yok); devirsiz listede alan yok.
+    const list = await must("çek listesi (devirli)", side.api.get(at("/api/workspace/cheques?limit=200", company)));
+    const row = (list.cheques || list.items || list.rows || []).find(item => item.id === cheque);
+    assert.ok(row, `liste satırı: ${JSON.stringify(list).slice(0, 300)}`);
+    assert.deepEqual(row.collection?.archive, archive);
   });
 
   it("(3) uygulanmış devrin Devir Raporu ucu (ekran / PDF / Excel) — program yeniden açılınca da; son Geri Al bilgisi", async () => {
