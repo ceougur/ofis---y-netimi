@@ -1,32 +1,165 @@
-# D4c TUR 4 — rapor (TASLAK; adım adım doldurulur)
+# D4c TUR 4 — rapor
 
-Taban: t252-d4a14-taban = 5f07e01df. Yedek dalı: claude/ajan-252-d4c4. Kanıt (ham): scratchpad/d4c4/kanit/2026-12-05/ → docs/kanit/2026-12-05/d4c4-*.
+Taban: t252-d4a14-taban = 5f07e01df. Yedek dalı: claude/ajan-252-d4c4 (son commit: ⟨UÇ⟩). Kanıt: docs/kanit/2026-12-05/d4c4-* (ham çıktı + `kanit.mjs` özetleri), betikler docs/kanit/2026-12-05/d4c4-betik/*.txt, hız docs/kanit/2026-12-05/d4c4-hiz/.
 SÜREN KOŞU: —
 
-## İLERLEME
-- İş 0 tasarım notu — 9cc3aa90f (d4c4-tasarim.md).
-- İş 1 B1 — d9ce48ee7: yeni UTC + İstanbul 1/1 GEÇTİ; eski kopya KIRMIZI (kuru koşu 'Devir Denetimi Tutmadı').
-- İş 2 yanlış neden — 3acd663d5: yeni 4/4 iki TZ; eski 1/5 (3 kırmızı beklenen nedenle 'yenile:kilitli-dosya'; donmuş saatte ikinci yenileme stopped).
-- İş 3 F — 17f50d964: yeni 6/6 iki TZ; eski 0/6 iki TZ.
-- İş 4 K — 552a9ce3b: yeni 2/2 iki TZ; eski 0/2 (satır 1: ön denetimin kendi cümlesi; satır 2: olgu yok); bilerek değişen komşu beklentileri 3 dosya (d3-kural, d4a7, kilit-bm-t5-3).
-- İş 5 K1 — 0a378458b: money-lines summary() 'Bugün' CASE'leri (todayIn/Out, cashTodayIn/Out, otherTodayIn/Out) notDevir süzgecinden geçer; Genel Bakış'ın geçici K1 bloğu kalktı (nakit = cashOnly). Yeni b5 + komşular (d4a12-is5, d4a10-sur7, banka-210-*) iki TZ 82/82; eski özet + blok kaldırılmış overview KIRMIZI 1/2 (d4c4-eski-k1-blok-yok — K1 satırı: Genel Bakış Bugün devir açılışını sayıyor).
-- İş 6 KDV — 2f2e98006: oncekiYilMahsupsuz { var, aylar } (vatView + GET vat-offset); devredilmiş yılın ayına mahsup 409 devrin cümlesiyle; pencerede koşullu bilinen fark cümlesi. Yeni 3/3 iki TZ; eski 1/3 (alan tanımsız; ileti kilit cümlesi); KDV komşuları UTC 122/122.
-- İş 7 çakışma — c05a838a6: cakisma[] satırında cariAd / belgeNo; 'Ne Oldu' cümlesinin başında '<cari adı>, <belge no> numaralı belge — '. Yeni + d4c2-yenile iki TZ 14/14; eski 0/1 (cümlede ad / no yok).
-- İş 8 'Sırayla Mahsup Et' — SONRAKİ DEVİR TURUNA (aşağıda gerekçe).
-- İş 9 Mahsup Et'te devir kalemi — DOĞRULANDI: FARK VAR; kök neden obligation-queue.mjs'te (YAZILMAZ dosya) → BAŞ MİMAR KARARI GEREKİYOR + öneri yaması (aşağıda İŞ 9 FARK TABLOSU). Kod yazılmadı.
+## 1. DEĞİŞEN GÖZLENEBİLİR DAVRANIŞ (önce → sonra)
 
-## İŞ 9 FARK TABLOSU (Mahsup Et'te devir kalemi; UTC; aynı veri devirsiz ↔ devirli)
-Veri: cari 'Hem Müşteri Hem Tedarikçi'; 10.12.2026 satış 1.000 + KDV %20 = 1.200,00 açık; Aralık KDV mahsubu; devir K = 31.12.2026 (devirliKur, NOW 05.01.2027); yeni yılda 05.01.2027 alış 500 + KDV = 600,00 açık; alış faturasında Mahsup Et 600,00, tarih 05.01.2027. Ham çıktı: docs/kanit/2026-12-05/d4c4-mahsup-sonda-UTC.log, d4c4-mahsup-sonda2-UTC.log (iz: kapatanlar, cari satırları, mahsup satırı). Sonda betiği commit'lenmedi (scratchpad/d4c4/is9/).
+| # | Ekran / uç | Önce (taban 5f07e01df) | Sonra (bu tur) |
+|---|---|---|---|
+| B1 | Yönetim › Yıl Sonu Devri — 2.4.9'da kilitlenmiş, kilitten sonra Excel kartı yüklenmiş, Kural Farkı Düzeltme Fişi yazılmış dosya | Kuru koşu 'stopped': 'Devir Denetimi Tutmadı' — 519 beklenen alacak 1.800,00 / bulunan 4.200,00 (ve ayna satırı) | Kuru koşu ve takaslı devir 'done'; yeni yılın Mutabakat'ı yeşil; 519 / 120 / Cari Mizanı devirli = devirsiz (519 açılışı 1.800,00) |
+| N | Devri Yenile — takas dosya kullanımı DIŞINDA bir nedenle kesildi | 'Devir Dosyası Kullanımda' + virüs / yedekleme programı önerisi | 'Yenileme Yerine Konurken Kesildi' (virüs önerisi YOK); dosya gerçekten kullanımdaysa (EPERM / EBUSY / EACCES, yeniden denemeden sonra) 'Devir Dosyası Kullanımda' AYNEN; bekleyen 001 hazırlığında 'Bekleyen Başka Bir İşlem Var' |
+| N2 | Devri Yenile — 001'de donmuş (sabit) saatte iki ardışık yenileme | İkincisi 'stopped' ('Devir Dosyası Kullanımda') — çöp klasörü aynı saniyeyle adlanıyordu | İkisi de 'done' (çöp klasörü '-2', '-3' ekiyle benzersiz) |
+| F | Şirket Verisini Sıfırla (POST /api/companies/:id/reset) — devirli dosya | Yanıt `unlocked: '2027-01-03'`; denetim kaydına 'ledger.period.unlocked' (kilit değişmese de); kilit sonra devir tabanına konuyordu (iz 'kilit yok' derken kilit 31.12.2026) | Yanıt `kilit: { onceki: '2027-01-03', sonraki: '2026-12-31', devirTabani: '2026-12-31' }`, `unlocked: ''`; denetim kaydı 'ledger.period.locked' { previous 03.01.2027 → 31.12.2026 } (indirildi); kilit = taban ise olay YOK. Devirsiz: `unlocked` ve 'unlocked' olayı AYNEN + yeni alan `{ onceki, sonraki: '', devirTabani: '' }` |
+| K | Devir ön denetimi — Kural Farkı Düzeltme Fişi etkinken kilit adımları | Ön denetim kendi kopyasıyla: 'Önce … fişini Ters Kaydet ile geri alın; fiş etkinken kilit … gününe alınamaz' + '(kilit geriye alınır)'; kilit fişin önündeyken kilidi fişin düzelttiği güne alma adımı YOK, iki fişte sıra yok | Ön denetimin adımları Dönem Kilidi'nin (PUT /api/admin/period-lock 409) adımlarıyla sözcüğü sözcüğüne aynı (tek yer: server/lib/lock-guide.mjs); Dönem Kilidi'nin kendi iletileri bayt bayt AYNEN |
+| K1 | Kasa ekranı 'Bugün' / Genel Bakış 'Bugün' — 1 Ocak'taki devirde (ör. 2026-12-10 kasa girişi 50.000,00, devir K = 31.12.2026, bugün 01.01.2027) | Kasa 'Bugün' giriş 50.000,00 (devir açılışı sayılıyordu); Genel Bakış'ta geçici K1 bloğu yalnız nakit 'Bugün'ü düzeltiyordu | Kasa 'Bugün' ve Genel Bakış 'Bugün' 0,00 (toplam / nakit / nakit dışı / ay); bakiye 50.000,00 AYNEN; Genel Bakış'ın geçici bloğu kalktı (nakit = cashOnly). Devirsiz dosyada ve devirli dosyanın başka günlerinde AYNEN |
+| KDV-a | KDV Mahsup Fişi penceresi (GET vat-offset) + KDV Özeti (vatView) — devirli dosya, önceki yılda mahsupsuz ay | Alan yok; bilinen fark cümlesi yok | Yanıtta `oncekiYilMahsupsuz: { var, aylar }` (ör. `{ var: true, aylar: ['2025-11'] }`); pencerede YALNIZ var = true iken cümle (aşağıda AYNEN); devirsiz dosyada / öyle ay yokken `{ var: false, aylar: [] }`, cümle YOK |
+| KDV-b | KDV Mahsup Fişi Oluştur — devredilmiş yılın ayı (≤ devir tabanı) | 409 + kilit cümlesi ('Aralık 2026 kapanmış dönemde (31.12.2026 ve öncesi); mahsup fişi yazılamaz.') | 409 + devrin cümlesi (aşağıda AYNEN); ön izleme `allowed: false`, `blocks[0]` aynı cümle (düğme pasif, neden görünür — bugünkü engel düzeni); veri tabanında fiş YOK. Devirsiz dosyada kilit cümlesi AYNEN |
+| Ç | Devri Yenile — çakışma kalemi 'Ne Oldu' | '… 1 devir kalemini …: 03.01.2027 tarihli tahsilat 1.000,00 TL, düzeltilen kalem …' (cari / belge yok) | '… : Aynı Adlı Cari, <belge no> numaralı belge — 03.01.2027 tarihli tahsilat 1.000,00 TL, düzeltilen kalem 600,00 TL (önceki 1.200,00 TL).'; `cakisma[]` satırında `cariAd`, `belgeNo` |
 
-| Ölçü | Devirsiz | Devirli (taban kodu = bu tur) | Devirli + öneri yaması (geçici, commit'lenmedi) |
+## 2. DEĞİŞEN DOSYALAR (taban..uç; sunucu / istemci / test)
+- server/lib/devir/devir-worker.mjs (+7/−) — B1 kökü. **SINIR DIŞI YAZIM — gerekçeli**: görev metninin YAZAR listesinde adıyla yok (YAZILMAZ listesinde de yok; D4a TUR 14'ün listesinde yok); B1'in kökü burada (değişmezler karma yevmiye yerine güncel kuralla baştan türetiyordu); iki satır (`book({ live: build() })`, `book()`), BM-D4A13-1 (2) emsali.
+- server/lib/devir/renew.mjs (+12/−) — İş 7 (çakışma satırına cariAd / belgeNo). **SINIR DIŞI YAZIM — gerekçeli**: `cakisma[]` satırı renewConflicts çıktısından burada kurulur; görev metni alanları istedi, iletiler.mjs tek başına alanı üretemez. Karşılaştırma alanları AYNEN.
+- server/lib/devir/iletiler.mjs ('pos-bekleyen' dokunulmadı) — 'takas-kesildi' iletisi (yeni), çakışma 'Ne Oldu' başı.
+- server/routes/devir.mjs — renewTakasKod (takasın kendi kodu), renewTrashParent (benzersiz çöp klasörü), bekleyen 001 hazırlığı → 'bekleyen-hazirlik'.
+- server/lib/devir/plan-reader.mjs (+5; YALNIZ B1 kökü ve 001 takası — K'nin kilitPlani / kaldirPlani okuması lock-guide'dan), server/lib/devir/preflight.mjs (kendi kilit kopyası kalktı).
+- server/lib/lock-guide.mjs (YENİ, 101 satır; ledger.mjs'teki lockGuide gövdesi AYNEN), server/routes/ledger.mjs (YALNIZ taşıma; −100).
+- server/lib/bank/money-lines.mjs (YALNIZ summary 'Bugün' CASE'leri), server/routes/overview.mjs (geçici K1 bloğu kalktı).
+- server/app.mjs (YALNIZ resetData yanıtı ve denetim kaydı).
+- server/routes/tax.mjs (oldPeriods / oncekiYilMahsupsuz; devredilmiş yıl reddi; GET vat-offset alanı).
+- client/assets/hof-tax.js (YALNIZ koşullu bilinen fark cümlesi). hof-ui.css, permissions.mjs, invoices.mjs, migrations.mjs: DOKUNULMADI.
+- Testler (yeni): test/devir-d4c4-b1, -neden, -sifirla-kilit, -kilit-tek-yer, -kdv, -cakisma, -k1-ozet (.test.mjs). Bilerek değişen beklentiler: test/devir-d3-kural, test/devir-d4a7-kural-farki-etkin-fis, test/kilit-bm-t5-3-251 (K — ön denetim cümlesi Dönem Kilidi'ninki oldu), test/devir-d4c2-yenile-kesinti, test/devir-d4c3-001-yenile-kesinti ('takas-kesildi' kodu), test/devir-d4c3-b5 (K1'e Kasa 'Bugün' denetimi eklendi).
+
+## 3. TARAMA (ders 10 / 58 / 60 — komşu listesinin kaynağı)
+Değişen işlevler: ledger.build/book (devir-worker), lockGuide / correctedThrough (ledger.mjs ↔ lock-guide.mjs ↔ preflight ↔ plan-reader), money-lines summary, overview, resetData, vatView / figureTable / vat-offset, renewConflicts / planItemsOf / iletiler kalemNedeni, runRenew catch / renewTrashParent. Çağıranlar uzaklık 2'ye kadar `git grep` ile + D4c TUR 3 listeleri (docs/kanit/2026-12-05/d4c3-komsu-utc-p*-liste.txt) + ders 60 (bütün mutabakat / güvenilirlik testleri) + kilit taraması (test/kilit*, test/*lock*) + kaynak tarayıcılar (lisans-servisi-izolasyonu, platform-tasinabilirlik, yazim-duzeni, ci-kapi-listesi, kanit-araci) + bu turun yeni testleri. Üretici: docs/kanit/2026-12-05/d4c4-betik/liste.py.txt; liste: komsu-p1..p4-liste.txt.txt (503 dosya, dört parça; 'sonda' denemeleri hariç).
+
+## 4. KIRMIZI / YEŞİL (iki TZ; eski = taban 5f07e01df ayrı seyrek kopya /dev/shm/d4c4-eski — ders 23)
+| İş / test | Yeni UTC | Yeni İstanbul | Eski (taban) — kırmızı nedeni (iletide okundu) |
+|---|---|---|---|
+| B1 devir-d4c4-b1 | 1/1 | 1/1 | KIRMIZI: kuru koşu 'stopped' 'Devir Denetimi Tutmadı' (519 1.800 / 4.200) |
+| Neden devir-d4c4-neden | 4/4 | 4/4 | 1/5: üç satır 'yenile:kilitli-dosya' ↔ beklenen 'takas-kesildi' / 'bekleyen-hazirlik'; donmuş saatte ikinci yenileme 'stopped' |
+| F devir-d4c4-sifirla-kilit | 6/6 | 6/6 | 0/6: `kilit` alanı yok; devirli satırlarda 'unlocked' olayı |
+| K devir-d4c4-kilit-tek-yer | 2/2 | 2/2 | 0/2: satır 1 ön denetimin kendi cümlesi; satır 2 olgu yok |
+| K1 devir-d4c3-b5 (+Kasa) + komşular | 82/82 (iki TZ toplam) | | 1/2: Genel Bakış 'Bugün' devir açılışını sayıyor (blok kaldırılmış overview) |
+| K1 devir-d4c4-k1-ozet | 1/1 | 1/1 | KIRMIZI: today 50.000, cash.today 50.000 |
+| KDV devir-d4c4-kdv | 3/3 | 3/3 | 1/3: alan tanımsız; ileti kilit cümlesi |
+| Çakışma devir-d4c4-cakisma (+d4c2-yenile) | 14/14 | 14/14 | 0/1: cümlede ad / belge no yok |
+| Komşu dar koşular (UTC) | B1 48/48 · neden 21/21 · F 113/113 · K 20/20 + kilit grubu 146/146 · KDV 122/122 | K komşu 20/20 | — |
+
+Not (K): kilit grubunun İLK koşusu (17f50d964, K'den önce) 123/124 — düşen test/kilit-bm-t5-3-251 'önce Ters Kaydet der' satırı: ön denetimin adımları artık Dönem Kilidi'ninki (bilerek değişen beklenti; 552a9ce3b'de güncellendi) → ikinci koşu 146/146 (d4c4-k-kilit-UTC.log ↔ d4c4-k-kilit2-UTC.log).
+
+## 5. MUTANTLAR (ayrı kopya /dev/shm/d4c4-mut, c05a838a6; iki TZ; hepsi beklenen nedenle KIRMIZI = öldürüldü)
+| Mutant | Kural | Sonuç (iki TZ) | Okunan neden |
+|---|---|---|---|
+| m1 | B1 düzeltmesi geri alındı | 0/1 | 'Devir Denetimi Tutmadı', 519 farkı |
+| m2 | her takas kesilmesi 'kilitli-dosya' | 2/4 | 'yenile:kilitli-dosya' ↔ beklenen 'takas-kesildi' |
+| m3 | F: değişmeyen kilitte de olay yazılır | 4/6 | 'ledger.period.locked' olayı fazladan |
+| m4 | K: preflight eski kopyaya döner | 0/2 | eski "Önce … Ters Kaydet ile geri alın" cümlesi |
+| m5 | K1: süzgeç yalnız nakit (Kasa) 'Bugün'de | ilk koşuda YAŞADI → eksik test: test/devir-d4c4-k1-ozet eklendi → 2/3 | today 50.000 |
+| m6 | KDV: koşulsuz 'var' | 1/3 | devirsizde var true |
+| m7 | KDV: arşiv döneminde kilit cümlesi / fiş | 2/3 | kilit cümlesi ↔ beklenen devrin cümlesi |
+| m8 | Çakışma: belge no yok | 0/1 | belge no yok |
+| 'mahsup yılı öbür seçenek' | İş 8 kodlanmadı | — | DENENMEDİ (İş 8 SONRAKİ DEVİR TURUNA) |
+
+## 6. HIZ (temiz 100 bin — ana-kabul/temiz-100k, şirket 001, bugün 10.01.2027 sabit; her koşu TAZE kopyada; özel kilit `flock -x -w 3600`; iki sıra: UTC eski önce, İstanbul yeni önce; medyan ms, parantezde olay döngüsü en çok)
+Üç ölçüm yapıldı: (1) hiz-* — ön izleme durumu yanlış alandan okunduğu için ön izleme / sıfırlama alanı GEÇERSİZ (yalnız POST süresi; betik hatası, ürün değil) ve sıra 1 / 3'te yük > 2 → yalnız bilgi; (2) hizb-* — betik düzeltildi (olc-d4c4b.mjs), DÖRT sıra da GEÇERLİ (1 dk yük 1,20–1,82); (3) hizk-* — Dönem Kilidi kaldırma 9 tekrar, dört sıra GEÇERLİ. Kilit beklemesi: 195 / 155 / 535 sn (hiz.log, hizb.log, hizk.log).
+
+| Yol (hizb; geçerli) | UTC eski | UTC yeni | İstanbul yeni | İstanbul eski | Değerlendirme |
+|---|---|---|---|---|---|
+| Genel Bakış | 118,8 (125) | 118,2 (122) | 103,7 (115) | 109,7 (0) | aynı |
+| Kasa | 1.139 (1.007) | 1.066 (978) | 901 (823) | 873 (772) | aynı (UTC −6 %, İstanbul +3 %; yön tutarsız) |
+| KDV Mahsup Fişi GET (Eylül) | 3.440 (3.947) | 3.538 (3.741) | 3.315 (0) | 3.261 (0) | +2–3 % iki sırada (küçük; aşağıda not) |
+| KDV Özeti (2026) | 1.898 | 1.817 | 1.723 | 1.707 | aynı |
+| Devir ön izleme kilitsiz (done) | 14.201 (173) | 15.436 (210) | 14.331 (193) | 15.400 (164) | sıra etkisi (her çiftte İKİNCİ koşu yavaş); kod farkı yok |
+| Devir ön izleme kilitli 30.06 (done) | 17.692 (144) | 19.515 (183) | 17.087 (138) | 18.536 (262) | sıra etkisi; kod farkı yok |
+| Dönem Kilidi koy | 5.007 | 5.009 | 5.007 | 5.009 | aynı |
+| Dönem Kilidi kaldır (hizk, 9 tekrar medyan) | 240 (10) | 147 (9) | 285 (12) | 147 (10) | sıra etkisi (her çiftte İLK koşu yavaş); kod farkı yok |
+| Şirket Verisini Sıfırla (hareketler) | 3.367 (3.366) | 2.960 (0) | 3.641 (3.641) | 4.187 (0) | aynı (gürültü) |
+Not (KDV Mahsup Fişi GET): GET artık defteri bir kez kurup hem fiş listesini hem `oncekiYilMahsupsuz`'u ondan okuyor (ikinci defter türetmesi YOK); +2–3 % iki sırada aynı yönde — ölçüm gürültüsü sınırında, kötüleşme sayılmadı; ana oturumun kabul ölçümü değerlendirir. Kötüleşen yol yok.
+
+## 7. EKRAN GÖRÜNTÜLERİ
+Bu turda ekran görüntüsü ALINMADI: istemci değişikliği tek koşullu cümle (hof-tax.js) — DOĞRULANMADI (aşağıda); ana oturum yürüyüşünde KDV Mahsup Fişi penceresinde cümlenin YALNIZ devirli dosyada, önceki yıl mahsupsuz ay varken göründüğü okunmalı. e2e koşularının kendi görüntüleri: ⟨E2E-GÖRÜNTÜ⟩.
+
+## 8. B1 TABLOSU
+Veri: test/fixtures/d4a13-dka611/v249-251.sqlite.gz (v2.4.9 ccf0b0cab → v2.5.1 2525b2f98 GERÇEK koduyla üretilmiş; sha256 ef74dd5c…; 'Haziran Öğrencisi' Excel kartı kilitten sonra) + Kural Farkı Düzeltme Fişi 'Fiş 2026-000001' 01.12.2026 (519 A 2.400 / 602 B 2.400).
+| Adım | Taban (iki TZ) | Bu tur (iki TZ) |
+|---|---|---|
+| Fiş yazımı | 200 | 200 |
+| Canlı Mutabakat | yeşil | yeşil |
+| Ön izleme | done | done |
+| Kuru koşu | **stopped** — 'Devir Denetimi Tutmadı' | done |
+| Takaslı devir | — | done; yeni yılın Mutabakat'ı yeşil |
+| 519 açılışı (yeni yıl) | — | alacak 1.800,00 = devirsiz |
+| 120 / Cari Mizanı / cari bakiye | — | devirli = devirsiz |
+Taban iletisi (dört alan, AYNEN — docs/kanit/2026-12-05/d4c4-is0/b1-taban-UTC.out): Başlık 'Devir Denetimi Tutmadı'; Ne Oldu 'Hazırlanan kopyalarda devrin denetimi tutmadı: Arşiv Kapanıştan Sonra 6 / 7 Sınıfı Sıfır, Arşiv Hesap Bakiyeleri = Planın Kapanış Bakiyeleri (Hesap, Alt Hesap, Cari) ve Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı). İlk 2 fark: 519 Eşleştirilecek Açılış Bakiyeleri: beklenen alacak yönünde 1.800,00 TL, bulunan alacak yönünde 4.200,00 TL; 519 Eşleştirilecek Açılış Bakiyeleri: beklenen alacak yönünde 4.200,00 TL, bulunan alacak yönünde 1.800,00 TL.'; Neden / Ne Yapmalı / Nereye: iletiler.mjs 'Devir Denetimi Tutmadı' dalı (değişmedi).
+KÖK (satır): plan karma yevmiyeyi okur (plan-reader.mjs:653–654 `ledger.book({ to: K, live })` — kilitli dönem donmuş satırlardan), değişmezler ise güncel kuralla baştan türetiyordu (devir-worker.mjs:92 `ps.ledger.build()` ve :152 `services.ledger.build()`) → fişin düzelttiği fark değişmezlerde İKİ KEZ (602 +2.400, 519 −4.200). Fişin 519 satırı alt hesaba / cariye bağlı DEĞİL (TUR 13'ün 'yanlış alt hesap' kuşkusu değil). DÜZELTME: değişmezler de karma yevmiyeyi okur (`book({ live: build() })`, `book()`).
+EKSİK (DEVİR NEDEN DURDU): dosya GERÇEKTEN tutarsızken çıkan 'Devir Denetimi Tutmadı' iletisinin teknik 'Ne Oldu' cümlesi ('Hazırlanan kopyalarda … 6 / 7 Sınıfı Sıfır …') bu turda DEĞİŞMEDİ — 'SONRAKİ DEVİR TURUNA' (aşağıda).
+
+## 9. NEDEN TABLOSU (Devri Yenile takas kesilmesi)
+| Tetik | Eski ileti | Yeni ileti (AYNEN) | Test |
+|---|---|---|---|
+| Takas dosya kullanımı dışında kesildi (ad çakışması ENOTEMPTY / EEXIST, geri dönüşte ENOENT, test kancası takasKes) | 'Devir Dosyası Kullanımda' + virüs önerisi | Başlık 'Yenileme Yerine Konurken Kesildi'; Ne Oldu 'Yenilenmiş arşiv ve yeni yıl dosyası yerine konurken beklenmeyen bir dosya sorunu çıktı ve takas tamamlanamadı'; Neden 'Yarım kalan takas uygulanmaz; şirket ve arşivi yenilemeden önceki hâlinde bırakıldı'; Ne Yapmalı ["Devri Yenile'yi yeniden başlatın", "Sorun sürerse Yönetim › Sistem › Mutabakat Testi'ni çalıştırın ve sonucunu destek ekibine iletin"]; Nereye: Yıl Sonu Devri; Güvence 'Şirketin verisi ve arşivi yenilemeden önceki hâlinde' | devir-d4c4-neden '002 — takas kesildi' |
+| Dosya gerçekten kullanımda (EPERM / EBUSY / EACCES, yeniden denemeden sonra) | 'Devir Dosyası Kullanımda' | AYNEN: Başlık 'Devir Dosyası Kullanımda'; Ne Oldu 'Yenilemenin son adımında şirketin dosyası ya da arşiv klasörü başka bir program tarafından kullanıldığı için taşınamadı'; Neden 'Dosya kullanımdayken arşiv ve yeni yıl birlikte değiştirilemez'; Ne Yapmalı ["Şirketin klasörünü açık tutan programları (yedekleme, eşitleme, virüs tarayıcı) kapatın", "Devri Yenile'yi yeniden başlatın"] | '002 — dosya gerçekten kullanımda' (EPERM kancası) |
+| 001'de bekleyen başka hazırlık | 'Devir Dosyası Kullanımda' | var olan 'Bekleyen Başka Bir İşlem Var' (AYNEN: Ne Oldu 'İlk şirkette (001) program yeniden başlatılınca uygulanacak başka bir işlem (yedekten geri yükleme, devir ya da devri geri alma) bekliyor'; …) | '001 — bekleyen başka bir 001 hazırlığı' |
+| Donmuş saatte iki ardışık 001 yenilemesi (çöp klasörü ad çakışması) | ikincisi 'Devir Dosyası Kullanımda' | ileti YOK — ikisi de done | '001 — DONMUŞ saatte iki ardışık' |
+| Gerçek kilitli dosya (Windows'taki gibi açık tutulan) | — | Linux'ta açık tutmak rename'i engellemez; YALNIZ test kancasıyla (EPERM) denendi → DOĞRULANMADI (Windows CI) | — |
+
+## 10. F TABLOSU (iki TZ × iki kip: hareketler / hepsi — 6/6)
+| Durum | Kilit önce | Yanıt `kilit` | `unlocked` | Veri tabanı kilidi | Denetim kaydı |
+|---|---|---|---|---|---|
+| Devirli | 03.01.2027 | { onceki 2027-01-03, sonraki 2026-12-31, devirTabani 2026-12-31 } | '' | 2026-12-31 | ledger.period.locked (2027-01-03 → 2026-12-31) |
+| Devirli | 31.12.2026 (= taban) | { onceki = sonraki = devirTabani = 2026-12-31 } | '' | 2026-12-31 | YOK |
+| Devirsiz | 30.06.2026 | { onceki 2026-06-30, sonraki '', devirTabani '' } | 2026-06-30 (AYNEN) | '' | ledger.period.unlocked (AYNEN) |
+Hız ölçümünde (100 bin, devirsiz) yanıt `kilit: { onceki: '2026-06-30', sonraki: '', devirTabani: '' }` okundu (hizb-2 / 3).
+
+## 11. K TABLOSU (tek tablo — devir-d4c4-kilit-tek-yer; iki TZ)
+| Kilit yeri | Fiş | Ön denetim adımları = Dönem Kilidi 409 adımları? | Adım türleri (elle yazılmış beklenti) |
+|---|---|---|---|
+| 31.12.2026 (K) | bir (01.01.2027; düzelttiği 31.12.2026) | AYNI | ters 2027-01-01 → hedef 2026-12-30 (kilit adımı yok) |
+| 02.01.2027 | bir | AYNI | kilit 2026-12-31 → ters 2027-01-01 → hedef |
+| 03.01.2027 | iki (+04.01.2027; düzelttiği 03.01.2027) | AYNI | ters 2027-01-04 → kilit 2026-12-31 → ters 2027-01-01 → hedef |
+| 06.01.2027 | iki | AYNI | kilit 2027-01-03 → ters 2027-01-04 → kilit 2026-12-31 → ters 2027-01-01 → hedef |
+| 2.5.1 verisi (v2.4.9 kilidi + fiş 01.12.2026; kilit 02.01.2027) — Kilidi Kaldır yolu | bir | AYNI (alt defter iletisi = sunucunun Kilidi Kaldır reddi) | kilit 2026-11-30 → ters → hedef |
+Taban: her satırda ön denetimin kendi cümlesi ('Önce … Ters Kaydet ile geri alın …') — KIRMIZI. Dönem Kilidi iletileri eski ↔ yeni bayt bayt aynı (kilit komşuları 146/146).
+
+## 12. K1 TABLOSU
+| Gün / dosya | Kasa 'Bugün' (giriş / çıkış) | Genel Bakış 'Bugün' | Bakiye |
+|---|---|---|---|
+| 01.01.2027, devirli (2026-12-10 giriş 50.000) — taban | 50.000 / 0 | nakit düzeltiliyordu (geçici blok), toplam / nakit dışı 50.000 | 50.000 |
+| 01.01.2027, devirli — bu tur | 0 / 0 (toplam, nakit, nakit dışı, ay) | 0 | 50.000 |
+| Devirsiz ve devirli dosyanın başka günleri | eski = yeni (devir-d4c3-b5 + banka-210-* + d4a12-is5 + d4a10-sur7, 82/82) | eski = yeni | eski = yeni |
+Not (m5): `noncash.today` yalnız banka servisi yokken (eski yol) okunur; yeni test üç alanı da okur.
+
+## 13. KDV TABLOSU (devir-d4c4-kdv; iki TZ 3/3)
+| Senaryo | Yanıt / ileti | Veri tabanı |
+|---|---|---|
+| Devirli, Kasım 2025 mahsupsuz | `oncekiYilMahsupsuz: { var: true, aylar: ['2025-11'] }` | — |
+| Aynı veri devirsiz | `{ var: false, aylar: [] }` | — |
+| Devirli, önceki yılda mahsupsuz ay yok | `{ var: false }` (koşulsuz gösterilmez) | — |
+| Devirli, Aralık 2026 (≤ taban) Mahsup Fişi Oluştur | 409: 'Aralık 2026 devredilmiş yılda (2026 yılı 31.12.2026 kesim günüyle devredildi; o yılın hareketleri arşivde); mahsup fişi bu dosyada yazılamaz. Geçen yılın mahsubunu düzeltmek için Yönetim › Yıl Sonu Devri'nde Devri Yenile'yi kullanın.' ; ön izleme allowed false, blocks[0] aynı | mahsup fişi sayısı DEĞİŞMEDİ |
+| Devirsiz, kilitli ay | 409: kilit cümlesi AYNEN ('… kapanmış dönemde (… ve öncesi); mahsup fişi yazılamaz.') | değişmedi |
+Pencere cümlesi (AYNEN; hof-tax.js; yalnız var = true iken): 'Devirden önce mahsubu yapılmamış önceki yıl ay(ları) (<aylar, en çok 6 + "ve N ay daha">) dönemleriyle birlikte açılış olarak bu yıla devretti; KDV Özeti'ndeki Önceki Dönemden Devreden satırı devir yapılmamış dosyadakinden farklı görünebilir (hesap bakiyeleri aynıdır).'
+Gözlem (arşiv dosyasının kendisi): 2026 arşivi açıkken ön izleme 200 / allowed false (iki neden: 'Aralık 2026 zaten mahsup edildi…', 'Aralık 2026 kapanmış dönemde…'); yazma 403 '2026 arşivi yalnız görüntülenir; kayıt eklenemez, değiştirilemez, silinemez.' — bu turda değişmedi.
+Not: 409 iletisi bugünkü KDV engel düzeninde tek cümledir (devir iletisi değil; dört alanlı devir iletisi biçimine alınmadı — KDV penceresinin engel listesi tek cümle bekliyor).
+
+## 14. ÇAKIŞMA İLETİSİ (AYNEN; devir-d4c4-cakisma, iki aynı adlı cari, çakışma yalnız B'nin faturasında)
+'Düzeltme, yeni yılda ona bağlı kayıt bulunan 1 devir kalemini bağlı tutarın altına indiriyor ya da kaldırıyor: Aynı Adlı Cari, <B faturasının belge no'su> numaralı belge — 03.01.2027 tarihli tahsilat 1.000,00 TL, düzeltilen kalem 600,00 TL (önceki 1.200,00 TL).' — test A'nın numarasının YAZILMADIĞINI da denetler. Alanlar yoksa (eski iş kaydı) cümle AYNEN eski.
+
+## 15. MAHSUP TABLOSU ('Sırayla Mahsup Et')
+İş 8 kodlanmadı — 'SONRAKİ DEVİR TURUNA'. Tablo yok.
+
+## 16. İŞ 9 FARK TABLOSU (Mahsup Et'te devir kalemi; aynı veri devirsiz ↔ devirli; UTC ve İstanbul AYNI)
+Veri: cari 'Hem Müşteri Hem Tedarikçi'; 10.12.2026 satış 1.000 + KDV %20 = 1.200,00 açık; Aralık KDV mahsubu; devir K = 31.12.2026 (devirliKur, NOW 05.01.2027); yeni yılda 05.01.2027 alış 500 + KDV = 600,00 açık; alış faturasında Mahsup Et 600,00, tarih 05.01.2027. Ham çıktı: docs/kanit/2026-12-05/d4c4-mahsup-sonda-UTC.log, d4c4-mahsup-sonda2-UTC.log; yamalı: d4c4-mut-yama-is9-{UTC,Europe_Istanbul}.log. Sonda: docs/kanit/2026-12-05/d4c4-betik/mahsup-sonda*.test.mjs.txt.
+
+| Ölçü | Devirsiz | Devirli (bu tur) | Devirli + öneri yaması (geçici, ayrı kopyada; commit'lenmedi) |
 |---|---|---|---|
 | Mahsup penceresinin adayı | Fatura FIS2026000000001 açık 1.200,00 | Satır 'Borç Yaz' 1.200,00 ('Devir: FIS2026000000001 (10.12.2026)') — devir kalemi | aynı |
 | Kayıt (POST) | 200 | 200 | 200 |
 | Saklanan karşı belge | counter_type invoice | counter_type entry, counter_id devir-2026-kalem-inv:invoice-… | aynı |
-| Cari bakiyesi | 600,00 | 600,00 | (bkz. YAMA SONUCU) |
-| 120 Hesap Mizanı (2027) | 600,00 | 600,00 | (bkz. YAMA SONUCU) |
-| Alış faturası sonra: açık / ödenen / kapatanlar | 0 / 600 / [Mahsup 600] | **600 / 0 / []** — fatura AÇIK kalıyor | (bkz. YAMA SONUCU) |
-| Karşı belgenin kalanı (Mahsup penceresi) | satış kapandı (aday yok) | kalem 600,00 | (bkz. YAMA SONUCU) |
+| Cari bakiyesi | 600,00 | 600,00 | 600,00 |
+| 120 Hesap Mizanı (2027) | 600,00 | 600,00 | 600,00 |
+| Alış faturası sonra: açık / ödenen / kapatanlar | 0 / 600 / [Mahsup 600] | **600 / 0 / []** — fatura AÇIK kalıyor | 0 / 600 / [Mahsup 600] = devirsiz |
+| Karşı belgenin kalanı (Mahsup penceresi) | satış kapandı (aday yok) | kalem 600,00 | kalem 600,00 |
 
 FARK: devirli dosyada Mahsup Et kaydediliyor, karşı devir kaleminin kalanı düşüyor (1.200 → 600; invoices.mjs offsetCandidates 'used' toplamı), cari bakiyesi ve 120 doğru; ama ALIŞ FATURASI kapanmıyor (açık 600, Ödeme Durumu 'Açık', kapatanlar boş). Açık kalemler toplamı ≠ bakiye görünümü: kalem 600 alacak + alış 600 borç açık (net 0) ↔ bakiye 600.
 
@@ -34,10 +167,130 @@ KÖK NEDEN (okundu, kodlanmadı): server/lib/obligation-queue.mjs — withDevir 
 
 NEDEN KODLANMADI: düzeltme invoices.mjs offsets uçlarında değil, kuyruğun anahtar aramasında (obligation-queue.mjs — bu turda YAZILMAZ; KİLİT 4b-3'ün alanı). invoices.mjs tarafında karşı belgeyi `counter_type = 'invoice'` diye saklamak bütünlük denetimini (integrity.mjs invoice:offset — ci.id IS NULL) ve 'used' toplamını bozar; ≤ 40 satırlık temiz bir invoices.mjs düzeltmesi yok.
 
-### BAŞ MİMAR KARARI GEREKİYOR — BM-D4C4-9 (yer / dosya sınırı; para kuralı DEĞİL — S-K4B2-4 = A 'devirli = devirsiz' zaten karar; bu bir anahtar uyuşmazlığı hatası)
-Öneri yaması (obligation-queue.mjs, '0: Mahsup Et' döngüsü, TEK satır):
+YAMA SONUCU (ayrı kopyada, iki TZ): açık 0 / ödenen 600 / kapatan Mahsup 600; bakiye 600; 120 = 600; karşı kalem kalanı 600 → devirli = devirsiz (tablonun son sütunu).
+
+## 17. O2 İKİ ŞİRKET TABLOSU
+İş 10 kodlanmadı / koşulmadı — 'SONRAKİ DEVİR TURUNA'. Tablo yok.
+
+## 18. DERS 59 TABLOSU (her kalıcı kabul testinin başında AYNEN yorum)
+| Test | Hangi yanlış kod geçerdi? / ayırt edici veri |
+|---|---|
+| devir-d4c4-b1 | Taban (değişmezleri baştan türetme) kuru koşuda stopped — kırmızı. Planı da baştan türeten kod (iki taraf aynı yanlış) devri 'done' yapardı ama 519 açılışı 4.200 olurdu (devirsiz 1.800) ve 602'nin 2.400'ü kapanış fişine girerdi — 519 devirsizle karşılaştırıldığı için kırmızı. Fişin 519 satırını başka alt hesaba / cariye bağlayan kod: Hesap Planı Mizanı'nın 519 satırı ayrışır — kırmızı. Tutarlar 2.400 / 600 / 1.800 ayrık. Ayırt edemediği: yok. |
+| devir-d4c4-neden | Her kesilmeyi 'kilitli-dosya' sayan kod (taban): takasKes satırı kırmızı. Her kesilmeyi 'takas-kesildi' sayan kod: EPERM satırı kırmızı. Bekleyeni takas-kesildi sayan: 001 bekleyen satırı kırmızı. Çöp adı benzersiz değilse: donmuş saat satırı kırmızı. |
+| devir-d4c4-sifirla-kilit | Her durumda 'unlocked' yazan (taban): devirli iki satır kırmızı. Kilit değişmese de olay yazan: 'kilit = taban' satırı kırmızı. Sonraki kilidi '' bildiren: devirli satırlar kırmızı. Devirsizde 'unlocked'ı boşaltan: devirsiz satır kırmızı. Kilit günleri 03.01.2027 / 31.12.2026 / 30.06.2026 ayrık. Ayırt edemediği: yok. |
+| devir-d4c4-kilit-tek-yer | Ön denetimin kendi kopyası (taban): her satırda ilk adım farklı. Kilit adımını her zaman yazan: (a) ve (c) kırmızı. Hiç yazmayan: (b) (c) (d) kırmızı. Sırayı ters kuran: (c) (d) kırmızı. Kilidi Kaldır yolunu iniş planından okuyan: 2.5.1 satırı kırmızı. Ayırt edemediği: kilit fişin önünde / iki fişin arasında (API'yle kurulamaz) — DENENMEYEN. |
+| devir-d4c4-k1-ozet | Süzgeci yalnız nakit 'Bugün'de tutan (m5): toplam 'Bugün' 50.000 — kırmızı. Süzgeçsiz taban: üç alan 50.000 — kırmızı. Açılışı bakiyeden de düşen: bakiye 50.000 denetimi kırmızı. |
+| devir-d4c4-kdv | Koşulsuz 'var: true': devirsiz ve 'eski ay yok' satırları kırmızı. Ay listesini devirsiz dosyanın mahsupsuz aylarından ya da devredilen yıldan alan: ['2025-11'] satırı kırmızı. Reddetmeyip fiş yazan: 409 + fiş sayısı kırmızı. Ayırt edemediği: yok. |
+| devir-d4c4-cakisma | Alansız eski cümle (taban): belge no / ad satırı kırmızı. Belge numarasını öbür kalemden alan kod: A'nın numarasını yazar — kırmızı. |
+
+## 19. DEVİRSİZ EŞDEĞERLİK
+| Yol | Devirsiz dosyada eski ↔ yeni |
+|---|---|
+| Dönem Kilidi iletileri (PUT period-lock 409, Kilidi Kaldır) | bayt bayt aynı (kilit grubu 146/146, K komşuları 20/20, iki TZ) |
+| Kasa / Genel Bakış özeti | aynı (K1 komşuları 82/82) |
+| Şirket Verisini Sıfırla | `unlocked` ve 'unlocked' olayı AYNEN; yalnız yeni `kilit` alanı (F devirsiz satırı) |
+| KDV Mahsup Fişi / KDV Özeti | yalnız yeni alan `{ var: false, aylar: [] }`; kilit cümlesi AYNEN (KDV komşuları 122/122) |
+| Devri Yenile iletileri | yalnız devirli dosyada var (devirsiz dosyada yenileme yok) |
+| Defter / cari kâhini | §21 |
+
+## 20. GÖÇ
+Göç YOK (migrations.mjs dokunulmadı; göç 65 gerekmedi). Şema değişmedi.
+
+## 21. KÂHİN VE MUHASEBE SÜRÜCÜSÜ (kâhin DEĞİŞMEDİ; taban ↔ bu tur)
+| Koşu | Taban UTC | Taban İstanbul | Bu tur UTC | Bu tur İstanbul |
+|---|---|---|---|---|
+| test:kahin-defter | 187 denetim · 0 fark · 0 red · 0 yakalanmayan mutasyon | aynı | aynı | aynı |
+| test:kahin-cari | ⟨KC-E-U⟩ | — | ⟨KC-Y-U⟩ | ⟨KC-Y-I⟩ |
+| Muhasebe sürücüsü p1 (s1; iki TZ) | ⟨S1-E⟩ | | ⟨S1-Y⟩ | |
+| Muhasebe sürücüsü p2 (s0, s2–s9, gp0, ras; iki TZ) | ⟨S2-E⟩ | | ⟨S2-Y⟩ | |
+Değişen satırların nedeni: ⟨KAHIN-NEDEN⟩. Kâhinin sonraki bakımına girdi: ⟨KAHIN-BAKIM⟩.
+
+## 22. KOMŞU TABLOSU (son kod; parça listeleri docs/kanit/2026-12-05/d4c4-betik/komsu-p*-liste.txt.txt — dosya adları orada TEK TEK)
+| Parça | Dosya | UTC (tests / pass / fail / cancelled / skipped) | İstanbul |
+|---|---|---|---|
+| p1 | ⟨p1n⟩ | 1.148 / 1.148 / 0 / 0 / 0 (286 sn) | ⟨p1i⟩ |
+| p2 | ⟨p2n⟩ | 1.349 / 1.349 / 0 / 0 / 0 (229 sn) | ⟨p2i⟩ |
+| p3 | ⟨p3n⟩ | 1.429 / 1.429 / 0 / 0 / 0 (383 sn) | ⟨p3i⟩ |
+| p4 | ⟨p4n⟩ | 1.235 / 1.235 / 0 / 0 / 0 (552 sn) | ⟨p4i⟩ |
+| TOPLAM | 503 | 5.161 / 5.161 | ⟨TOPi⟩ |
+DERS 60 satırları (mutabakat / güvenilirlik kısa koşuları + kilit taraması + kaynak tarayıcılar) listede ayrıca: ⟨D60⟩.
+Tam `npm test` KOŞULMADI (görev metni: ana oturum D4a TUR 14 + D4c TUR 4 birleşiminde bir kez).
+
+## 23. UÇTAN UCA (e2e; iki TZ)
+⟨E2E⟩
+
+## 24. DEVİR NEDEN DURDU (eklenen / değişen / kaldırılan)
+- EKLENEN: 'yenile:takas-kesildi' — Başlık 'Yenileme Yerine Konurken Kesildi' (dört alan §9'da AYNEN).
+- DEĞİŞEN (tetik): bekleyen 001 hazırlığında 'yenile:kilitli-dosya' yerine var olan 'yenile:bekleyen-hazirlik' ('Bekleyen Başka Bir İşlem Var').
+- DEĞİŞEN (Ne Oldu başı): çakışma kalemi '<cari adı>, <belge no> numaralı belge — …' (§14 AYNEN).
+- DEĞİŞEN (ön denetim adımları): 'kural-farki-kilit' ve 'kural-farki-fis-yeni-yilda' iletilerinin adımları artık Dönem Kilidi'nin adımları (§11) — eski: 'Önce … fişini Ters Kaydet ile geri alın; fiş etkinken kilit … gününe alınamaz' + '… (kilit geriye alınır)'.
+- KDV (devir iletisi değil ama devirle ilgili ret): §13 409 cümlesi AYNEN.
+- KALDIRILAN: yok. İç kod / İngilizce ileti gösterilmiyor (iletiDenetimi testte boş).
+
+## 25. KURU BİRLEŞİM (bitişte; `git merge-tree --write-tree HEAD <hedef>`)
+⟨KURU⟩
+
+## 26. KULLANICIYA SORULMALI
+Yok (bu turda para / kapama / defter kuralı ayrışması çıkmadı; İş 9'un farkı S-K4B2-4 = A 'devirli = devirsiz' kararıyla zaten çözülü — bir anahtar uyuşmazlığı hatası).
+
+## 27. BAŞ MİMAR KARARI GEREKİYOR
+### BM-D4C4-9 — İş 9: Mahsup Et'te devir kalemi alış faturasını kapatmıyor (yer / dosya sınırı; para kuralı DEĞİL)
+Öneri yaması (obligation-queue.mjs, '0: Mahsup Et' döngüsü, TEK satır; ayrı kopyada iki TZ denendi — §16 son sütun = devirsiz):
 ```
 -    const b = offset.counterType === "invoice" ? itemByKey.get(`inv:${offset.counterId}`) : itemByKey.get(`line:${offset.counterId}`);
 +    const b = offset.counterType === "invoice" ? itemByKey.get(`inv:${offset.counterId}`) : itemByKey.get(`line:${offset.counterId}`) || (DEVIR_INVOICE_ITEM.test(String(offset.counterId)) ? itemByKey.get(`inv:${offset.counterId}`) : undefined);
 ```
 Seçenekler: (A — ÖNERİ) yama KİLİT ailesinin sonraki turuna (ya da D4a TUR 14'ten sonra obligation-queue'ya dokunan ilk tura) + bu sondanın kalıcı testi (devirsiz ↔ devirli, iki TZ; Mahsup Et alış tarafından ve karşı belgenin sayfasından; kalem tükenince ve kısmi) + mutabakat / güvenilirlik komşuları (ders 60); (B) invoices.mjs'te Mahsup penceresi fatura sınıfı devir kalemini 'fatura' adayı olarak sunar ve `counter_type = 'invoice'` saklar — bütünlük denetimi, offsetLabel, 'used' toplamı, devir plan okuyucusu (plan-reader take('invoice_offsets' … counter_type)) birlikte değişir; daha geniş, önerilmez.
+### BM-D4C4-SINIR — iki sınır dışı yazım (gerekçeli; onay)
+devir-worker.mjs (B1 kökü, iki satır) ve renew.mjs (İş 7 çakışma satırının alanları) görev metninin YAZAR listesinde adıyla yoktu (YAZILMAZ listesinde de yok; D4a TUR 14'ün listesinde yok). Kuru birleşim D4a TUR 14 ile çakışmasız (§25).
+
+## 28. SONRAKİ DEVİR TURUNA
+1. İş 8 'Sırayla Mahsup Et' (S-D4A8-2 = C, S-D4A11-1 = A) — kodlanmadı. Gerekçe: görev metninin sırası (0 → 7 bitti, 8 en büyük ekran işi: iki istemci dosyası + yeni uç + onay / sonuç pencereleri + yeni e2e + ders 57 stil denetimi); kalan süre ve kilit kuyruğu (ölçüm / yük kilidi başka ajanlarla paylaşılıyordu) kanıt işlerine (11–15) ayrıldı. Devir ön denetiminin mahsupsuz ay cümlesinin 'ne yapmalı' adımı düğmeyi göstermiyor (düğme yok).
+2. İş 10 O2 iki şirket (devirli 002 + devirsiz 001, sıfırlama iki kip, zorunlu yedekten geri yükleme, sıfırlamadan sonra Devri Geri Al) — koşulmadı (aynı gerekçe). F'nin tek şirket davranışı §10'da.
+3. B1'in DEVİR NEDEN DURDU yarısı: dosya GERÇEKTEN devredilemiyorken 'Devir Denetimi Tutmadı' iletisinin teknik 'Ne Oldu' cümlesi ('Hazırlanan kopyalarda … 6 / 7 Sınıfı Sıfır …') ne oldu (hesap / alt hesap / cari, tutar) + ne yapmalı + nereye diye yeniden yazılmadı; 'destek ekibine' tek çıkış olmamalı (görev metni İş 1 2. yarısı).
+4. İş 9 yaması BM-D4C4-9 kararına göre.
+
+## 29. D5'E (ekran gerektiren)
+1. Rapor Merkezi › KDV Özeti'nde bilinen fark cümlesinin aynısı (bu tur yalnız KDV Mahsup Fişi penceresine koydu; report-center.mjs / Rapor Merkezi istemcisi dosya sınırı dışında) — alan vatView'da var.
+2. Arşiv (2026) dosyası açıkken 'KDV Mahsup Fişi Oluştur' düğmesinin pasif nedeni: bugün iki neden ('zaten mahsup edildi', 'kapanmış dönemde') görünüyor, devrin cümlesi değil (arşivde devir tabanı yok) — ekran yürüyüşünde okunmalı.
+3. Şirket Verisini Sıfırla sonuç cümlesinin `kilit` alanını okuması (D5 TUR 2'nin saf işlevi alanları okuyabiliyor — ana oturum yürüyüşünde cümle okunur).
+4. Sıfırlama sonrası Devir Raporu'nda 'kilit indirildi' satırı (varsa) — ekranda okunmalı.
+
+## 30. KÂHİN BAKIMINA GİRDİ (kodu görmeyen kâhinin sonraki bakımı için — karar metinleri)
+⟨KAHIN-GIRDI⟩
+
+## 31. SONRAKİ SÜRÜME (programı / kullanıcıyı etkilemeyen; 20.11 kuralı)
+- Hız ölçüm betiğinin ilk sürümü ön izleme durumunu yanlış alandan okuyordu (hiz-*; ürün değil) — b sürümüyle yeniden ölçüldü.
+- m5 gözlemi: `noncash.today` yalnız banka servisi yokken okunur (eski yol) — ölü dal olabilir; iç bakım.
+
+## 32. DOĞRULANMADI
+- Gerçek kilitli dosya (Windows'ta açık tutulan dosyayla Devri Yenile'nin 'Devir Dosyası Kullanımda' iletisi) — Linux'ta yalnız EPERM kancasıyla; Windows CI'de görülmeli (ders 18 / 48: dosya taşıyan yol).
+- hof-tax.js koşullu cümlesinin ekranda görünümü (ekran görüntüsü yok; ders 57'lik yeni düğme yok — yalnız <p class="hof-tax-warn">).
+- ⟨DOGRULANMADI-EK⟩
+
+## 33. DENENMEYEN
+- İş 8, İş 10 (yukarıda). Mutant 'mahsup yılı öbür seçenek' (İş 8 yok).
+- K: kilit fişin önünde / iki fişin arasında (sunucu kilidi oraya indirmez — API'yle kurulamaz).
+- Tam `npm test` (görev metni gereği ana oturumda).
+- ⟨DENENMEYEN-EK⟩
+
+## 34. CI LİSTESİNE EKLENECEKLER (ci.yml'ye EKLENMEDİ)
+test/devir-d4c4-b1.test.mjs, test/devir-d4c4-neden.test.mjs, test/devir-d4c4-sifirla-kilit.test.mjs, test/devir-d4c4-kilit-tek-yer.test.mjs, test/devir-d4c4-kdv.test.mjs, test/devir-d4c4-cakisma.test.mjs, test/devir-d4c4-k1-ozet.test.mjs (npm test'in test/*.test.mjs deseniyle zaten koşuyorsa yalnız ci-kapi-listesi denetimi; yeni e2e yok).
+
+## 35. KILAVUZ ÖNERİSİ (kısa 'nasıl yapılır'; kılavuza dokunulmadı)
+- "Devri Yenile 'Yenileme Yerine Konurken Kesildi' derse: şirketiniz yenilemeden önceki hâlinde kalır; Devri Yenile'yi yeniden başlatın. Sürerse Yönetim › Sistem › Mutabakat Testi'ni çalıştırıp sonucunu destek ekibine iletin."
+- "Devirden sonra geçen yılın KDV mahsubu bu dosyada yapılamaz; düzeltmek için Yönetim › Yıl Sonu Devri › Devri Yenile'yi kullanın."
+- "Devirli şirkette Şirket Verisini Sıfırla, Dönem Kilidi'ni devir gününe indirir (kaldırmaz)."
+
+## 36. COMMIT LİSTESİ (taban 5f07e01df..uç)
+⟨COMMITS⟩
+
+## 37. ANA OTURUMUN YENİDEN KOŞACAĞI KOMUTLAR (kendi ağacında; TMPDIR=/dev/shm/<benzersiz>; HUKUK_LICENSE_URL=http://127.0.0.1:9; iki TZ)
+- Yeni testler: `TZ=UTC node tools/kanit.mjs kos d4c4-yeni-UTC -- node --test --test-reporter=tap test/devir-d4c4-b1.test.mjs test/devir-d4c4-neden.test.mjs test/devir-d4c4-sifirla-kilit.test.mjs test/devir-d4c4-kilit-tek-yer.test.mjs test/devir-d4c4-kdv.test.mjs test/devir-d4c4-cakisma.test.mjs test/devir-d4c4-k1-ozet.test.mjs test/devir-d4c3-b5.test.mjs` (+ `TZ=Europe/Istanbul`).
+- Eski kod kırmızısı: `git worktree add --detach /dev/shm/<ad> 5f07e01df` + yeni test dosyalarını oraya kopyala, aynı komut (beklenen nedenler §4).
+- Komşular: docs/kanit/2026-12-05/d4c4-betik/komsu.sh.txt + komsu-p*-liste.txt.txt (`--test-concurrency=3`, parça başına ≤ 10 dk).
+- Mutantlar: docs/kanit/2026-12-05/d4c4-betik/mutant.py.txt (`python3 -I mutant.py <kopya> <mutant>`).
+- Hız: docs/kanit/2026-12-05/d4c4-betik/hizb.sh.txt + olc-d4c4b.mjs.txt; Dönem Kilidi odak: hizk.sh.txt + olc-kilit.mjs.txt.
+- Kâhin: `npm run test:kahin-cari`, `npm run test:kahin-defter`; sürücü: `node test/bagimsiz/muhasebe-surucu/kos.mjs --senaryo s1 --tz UTC,Europe/Istanbul --cikti <yer>` ve `--senaryo s0,s2,s3,s4,s5,s6,s7,s8,s9,gp0,ras`.
+- e2e: docs/kanit/2026-12-05/d4c4-betik/e2e.sh.txt (18 senaryo × iki TZ).
+- İş 9 sondası: docs/kanit/2026-12-05/d4c4-betik/mahsup-sonda2.test.mjs.txt (test/ altına .test.mjs olarak kopyala; yamalı hâl mutant.py 'yama-is9').
