@@ -1,0 +1,16 @@
+#!/bin/bash
+# D4a TUR 14 — senaryo-d4a11-rapor-merkezi-252 İstanbul kırmızısının (b) adımı (zamana bağlı 'live:resync' beklemesi) taban ↔ yeni ardışık koşusu.
+# Sıra: yeni → taban → yeni → taban (aynı yük koşulu). Kanıt KANIT_DIR'a; commit ana betikten sonra elle.
+SP=/tmp/claude-0/s/464153500745/scratchpad
+D=$SP/d4a14
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-ab05874101f8cbaaa
+E=/dev/shm/d4a14-eski/kod
+export HUKUK_LICENSE_URL=http://127.0.0.1:9 TMPDIR=/dev/shm/d4a14-tmp KANIT_DIR=$D/kanit-rm PLAYWRIGHT_BROWSERS_PATH=$SP/pw-1194 LANG=tr_TR.UTF-8 TZ=Europe/Istanbul
+mkdir -p $D/kanit-rm
+for k in yeni-1 taban-1 yeni-2 taban-2; do
+  case $k in yeni*) cd $W ;; taban*) cd $E ;; esac
+  export EKRAN_DIR=$D/ekran/rm-$k; mkdir -p $EKRAN_DIR
+  echo "$(date -u +%H:%M:%S) BASLA rm-$k $(cat /proc/loadavg)" >> $D/komsu/ilerleme.txt
+  timeout -k 10 900 bash $SP/yuk-kilit.sh node tools/kanit.mjs kos d4a14-e2e-rapor-merkezi-ist-$k -- node test/e2e/senaryo-d4a11-rapor-merkezi-252.mjs > $D/komsu/rm-$k.out 2>&1
+  echo "$(date -u +%H:%M:%S) BITTI rm-$k rc=$? $(grep -E '\[kanit\] d4a14' $D/komsu/rm-$k.out | tail -1 | cut -c1-200)" >> $D/komsu/ilerleme.txt
+done
