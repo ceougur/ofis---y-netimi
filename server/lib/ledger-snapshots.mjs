@@ -114,6 +114,18 @@ export function ruleDiffHint({ rowsBroken = false, sourceChanged = false } = {})
   return `Kilitli dönemin donmuş defteri güncel türetmeden farklı: neden defter kuralının program sürümüyle değişmesi ya da kilitli dönemin kaynak verisinin kapının görmediği bir yolla değişmesi olabilir. ${read} Kural farkı Kural Farkı Düzeltme Fişi ile ilk açık güne alınır.`;
 }
 
+/**
+ * 2.5.2 KİLİT TUR 4b-2 (S-SONDA-K1 = A; BM-K4B2-0 (2)): Kural Farkı Düzeltme Fişinin "artık fazla" ölçüsü TEK yerden — Mutabakat Testi'nin ipucu ve Kural Farkı Düzeltme ön izlemesi
+ * (routes/ledger.mjs correctionView) bunu okur; iki ekran ayrışmaz. TAMAMI fazla (`over`): kilitli dönemde düzeltilecek kural farkı yok (diff.count = 0) ama yazılmış etkin fişler
+ * satır bırakıyor (kalan > 0) ya da fiş, yılı eşleme yılından sonra olduğu hâlde farkı aşıyor (S185 = A, ownYearOver). Bu durumda yeni fiş ÖNERİLMEZ; fazla fiş ters kaydedilir.
+ * KISMI fazla (fark var, fiş farktan büyük ya da ters yönlü) `over` DEĞİLDİR: bugünkü fark fişi önerisi sürer.
+ */
+export function ruleDiffOverState({ diff, plan }) {
+  const remainderMinor = plan.lines.reduce((sum, line) => sum + line.debit, 0);
+  const ownYearMinor = (plan.ownYearOver || []).reduce((sum, row) => sum + row.minor, 0);
+  return { remainderMinor, ownYearMinor, over: (diff.count === 0 && remainderMinor > 0) || ownYearMinor > 0 };
+}
+
 /** İki değer birebir mi (düz nesne / dizi / ilkel; anahtar kümesi ve değerler aynı, anahtar sırası önemsiz). Ara dilim önbelleğinin "iki kural aynı" sınaması (ders 47). */
 function deepSame(a, b) {
   if (a === b) return true;
@@ -1171,14 +1183,13 @@ export function createLedgerSnapshots({ store, period = null, now = systemClock,
         // Eşleme yılı (671 / 681) TEK tanımdan — ön izlemeyle aynı (S174 = A, tur 2e); yazılmış fişler kendi yıllarıyla düşülür.
         const year = ruleDiffCorrectionYear({ lock, cover, today: period?.today?.() || "" });
         const plan = ruleDiffCorrectionPlan({ diff, subledger: subledger?.() || new Set(), year, postedByYear: corrections.byYear });
-        const remainderMinor = plan.lines.reduce((sum, line) => sum + line.debit, 0);
+        // 2.5.2 KİLİT TUR 4b-2 (S-SONDA-K1 = A): "artık fazla" ölçüsü Kural Farkı Düzeltme ön izlemesiyle TEK yerden (ruleDiffOverState).
+        const { remainderMinor, ownYearMinor, over } = ruleDiffOverState({ diff, plan });
         const excludedMinor = plan.excluded.reduce((sum, row) => sum + Math.abs(row.minor), 0) / 2;
         const numbers = corrections.active.map(voucher => voucherNoText(voucher.year, voucher.no));
         // S185 = A: yılı eşleme yılından sonra olan fiş farkı aşıyorsa fazlası KENDİ yılındadır — eşleme yılına fiş önerilmez, ipucu fişi kendi yılında ters kaydettirir.
         const ownYears = new Set((plan.ownYearOver || []).map(row => row.year));
-        const ownYearMinor = (plan.ownYearOver || []).reduce((sum, row) => sum + row.minor, 0);
         const ownNumbers = corrections.active.filter(voucher => ownYears.has(Number(String(voucher.date).slice(0, 4)))).map(voucher => voucherNoText(voucher.year, voucher.no));
-        const over = (diff.count === 0 && remainderMinor > 0) || ownYearMinor > 0;
         if (numbers.length || over) item.correction = { vouchers: numbers, remainderMinor, excludedMinor, over, ...(ownYearMinor ? { ownYear: ownNumbers, ownYearMinor } : {}) };
         if (ownYearMinor) {
           item.ok = false;
@@ -1196,10 +1207,11 @@ export function createLedgerSnapshots({ store, period = null, now = systemClock,
           item.ok = false;
           item.count = numbers.length || 1;
           item.severity = "warning";
-          // Tur 2f DÜŞÜK-1: fişin tarihi kilitli dönemdeyse ters kaydı yazılamaz (409) — ipucu ekranda yapılabilen yolu (ön izlemedeki fiş, ilk açık güne) söyler.
+          // 2.5.2 KİLİT TUR 4b-2 (S-SONDA-K1 = A — kilit hangi günde olursa olsun yeni fiş önerilmez; BEKLENTİ BİLEREK DEĞİŞTİ, önceden tur 2f DÜŞÜK-1: "ön izlemedeki fişi kaydedin"):
+          // fişin tarihi kilitli dönemdeyse ters kayıt fişin kendi tarihiyle yazıldığı için önce kilit geri alınır — adımlar Kural Farkı Düzeltme'de fişin yanında (lockGuide.reverse).
           const locked = Boolean(lock) && corrections.active.some(voucher => String(voucher.date) <= lock);
           item.hint = locked
-            ? `Kilitli dönemde düzeltilecek kural farkı kalmadı (kilit kaldırıldı ya da dönem güncel kuralla yeniden dondu); Kural Farkı Düzeltme Fişi (${numbers.join(", ") || "ters kaydı eksik"}) artık fazla. Fişin tarihi kilitli dönemde olduğu için ters kaydı yazılamaz — Yönetim › Sistem › Kural Farkı Düzeltme'de ön izlemedeki fişi kaydedin; fazla ilk açık güne alınır.`
+            ? `Kilitli dönemde düzeltilecek kural farkı kalmadı (kilit kaldırıldı ya da dönem güncel kuralla yeniden dondu); Kural Farkı Düzeltme Fişi (${numbers.join(", ") || "ters kaydı eksik"}) artık fazla; yeni düzeltme fişi önerilmez. Fişin tarihi kilitli dönemde olduğu için ters kayıt fişin kendi tarihiyle yazılır — Yönetim › Sistem › Kural Farkı Düzeltme'de fişin yanındaki adımları izleyip ters kaydedin.`
             : `Kilitli dönemde düzeltilecek kural farkı kalmadı (kilit kaldırıldı ya da dönem güncel kuralla yeniden dondu); Kural Farkı Düzeltme Fişi (${numbers.join(", ") || "ters kaydı eksik"}) artık fazla — Yönetim › Sistem › Kural Farkı Düzeltme'den ters kaydedin.`;
         } else if (numbers.length && diff.count) {
           item.hint = remainderMinor

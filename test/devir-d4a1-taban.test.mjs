@@ -26,7 +26,7 @@ describe("D4a tur 1 — devir tabanı: ≤K yazım yok (kilitten bağımsız), S
     assert.deepEqual(iletiDenetimi(ileti), [], `${label}: ileti temiz`);
     assert.match(ileti.neOldu, /31\.12\.2026 tarihinde yıl sonu devriyle arşive ayrıldı/, `${label}: ne oldu`);
     assert.match(ileti.neYapmali.join(" "), /01\.01\.2027 ya da sonraki bir tarihle/, `${label}: ne yapmalı`);
-    assert.equal(ileti.nereye.ekran, "Ayarlar › Yıl Sonu Devri", `${label}: nereye`);
+    assert.equal(ileti.nereye.ekran, "Yönetim › Yıl Sonu Devri", `${label}: nereye`);
     assert.equal(res.data.error, ileti.metin, `${label}: kullanıcıya giden ileti dört alanın cümlesi`);
   };
   before(async () => {

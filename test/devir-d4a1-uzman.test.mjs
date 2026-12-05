@@ -100,9 +100,10 @@ describe("D4a tur 1 — uzmanın ilk kabul testi (ekran / rapor) + S-UZ-1 + devi
     const FATURASIZ = 7;
     const strip = cells => cells.filter((_, index) => index !== FATURASIZ);
     assert.deepEqual(strip(out[1].row), strip(out[0].row), "satır (Faturasız sütunu dışında) aynı");
-    assert.deepEqual([out[0].row[FATURASIZ], out[1].row[FATURASIZ]].map(money), [0, 5000], "bilinen sınıf: Faturasız sütunu");
-    const summaryOf = list => list.filter(item => !/^Faturasız/.test(item[0]));
-    assert.deepEqual(summaryOf(out[1].summary), summaryOf(out[0].summary), "özet (Faturasız satırı dışında) aynı");
+    // 2.5.2 D4c TUR 3 BİLEREK DEĞİŞTİ (B5; S-D4A11-3 = A — devirli Alacak Yaşlandırma devirsiz gibi): devir fatura kalemi faturanın kalemi olarak yaşlanır, 'Faturasız'a düşmez.
+    assert.deepEqual([out[0].row[FATURASIZ], out[1].row[FATURASIZ]].map(money), [0, 0], "Faturasız sütunu devirli = devirsiz (0)");
+    assert.deepEqual(out[1].row, out[0].row, "satır (Faturasız dahil) aynı");
+    assert.deepEqual(out[1].summary, out[0].summary, "özet (Faturasız satırı dahil) aynı");
   });
 
   it("DEVİRLİ = DEVİRSİZ (Ocak): satış / tahsilat / ödeme ve Kasa / banka raporlarının özeti", async () => {

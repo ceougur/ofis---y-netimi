@@ -1,0 +1,45 @@
+KİLİT TUR 4b-2 — BAŞ MİMAR KARARI GEREKİYOR 1 (devirli dosyada S-K3-1 / S-KS35-6) — ÖNERİ YAMASI (UYGULANMADI; dosya sınırı dışında: server/lib/devir/**)
+
+NEDEN
+  S-KS35-6 = A "devirli = devirsiz" ister. Devirsiz dosyada (bu turun kodu) K sonrası Mahsup Et'in ≤K (kilitli) tarafı yalnız K anındaki açığını alır (KS35-6 örneğinde 0 — A1 S1'le
+  netleşmiş); kilitsiz taraf (S2) tamamını alır; kesilen kısım bağsız ödeme kalemidir. Devir planı okuyucusu (server/lib/devir/plan-reader.mjs offsetReservations, S-T2-1 = B) ise ≤K
+  belgeye ayrılan payı MAHSUBUN GİRİLDİĞİ faturanın kapatanlarından okur:
+      const take = (full.invoices.get(offset.invoiceId)?.closers || []).filter(closer => closer.mode === "offset" && closer.id === `offset:${offset.id}`)...
+  Mahsup S2'nin sayfasından girildiyse S2 = serbest taraf → take = 150 (tam) → A1'in 150'si K kuyruğunda mahsuba AYRILIR, S1 ile netleşmez → devirli S1 400; devirsiz S1 250.
+  Kanıt: docs/kanit/2026-12-04/kilit4b2-komsu-utc-p1.txt / -p2.txt (devir-d3-bag 2, devir-d3-tarih 3 kırmızı), -p4.txt (devir-d3-mahsup "DEVİRSİZ EŞDEĞER": m1 2027-01-01 devirli 40000,
+  devirsiz 25000).
+
+KARARLAR ÇATIŞIYOR (ders 43 — KULLANICIYA da SORULMALI): devir-d3-mahsup testi S-T2-1 = B'nin örneğini AYNEN taşır: "M1 01.01 = 400, 01.02 = 550" (devirli = devirsiz). S-KS35-6 = A ile
+  devirsiz M1 01.01 = 250 oldu; devirli = devirsiz değişmezi ile S-T2-1 = B'nin örnek sayısı (400) aynı anda tutamaz. İki seçenek:
+    A (öneri): S-KS35-6 = A geçer — devirde de ≤K belgenin K'deki netleşmesi yerinde kalır; ayrılan pay ≤K belgenin KENDİ kapatanından (aşağıdaki yama); S-T2-1 = B'nin örneği 01.01 = 250
+       olarak güncellenir (01.02 = 550 aynı: S1 250 + S2 150 + avans 150).
+    B: S-T2-1 = B'nin örneği geçer — Mahsup Et ≤K belgeyi K'de mahsuba ayırır (bugünkü devir); o zaman S-KS35-6 = A devirsiz dosyada da geri alınır (M1 01.01 = 400).
+    (Uç durum değil: Aralık alışına Ocak'ta Mahsup Et sık bir iş.)
+
+ÖNERİ YAMASI (A; iki parça — ikisi birlikte gerekir)
+(1) server/lib/devir/plan-reader.mjs offsetReservations — ayrılan pay her ≤K belgenin KENDİ kapanışından:
+--- a/server/lib/devir/plan-reader.mjs
++++ b/server/lib/devir/plan-reader.mjs
+@@ offsetReservations
+   for (const offset of later) {
+-    const take = (full.invoices.get(offset.invoiceId)?.closers || []).filter(closer => closer.mode === "offset" && closer.id === `offset:${offset.id}`).reduce((sum, closer) => sum + Math.round(Number(closer.amount) * 100), 0);
+-    if (!(take > 0)) continue;
+     const sides = [`inv:${offset.invoiceId}`, counterKeyOf(offset)];
+     const old = sides.filter(key => docs.has(key));
++    // 2.5.2 S-KS35-6 = A: mahsubun iki tarafı farklı tutar alabilir (kilitli taraf yalnız kilit anındaki açığını) — her ≤K belgenin payı KENDİ kapatanından.
++    const takeOf = key => (key.startsWith("inv:") ? (full.invoices.get(key.slice(4))?.closers || []) : (full.items?.find(item => item.key === key)?.closures || []))
++      .filter(closer => closer.mode === "offset" && (closer.id ?? closer.payer?.key) === `offset:${offset.id}`).reduce((sum, closer) => sum + Math.round(Number(closer.amount) * 100), 0);
++    const take = Math.max(0, ...old.map(takeOf));
++    if (!(take > 0)) { rows.push({ mahsup: offset.id, tarih: offset.date, belgeler: old, karsi: sides.find(key => !docs.has(key)) || "", tutarMinor: 0, tur: "kilitte-kesildi" }); continue; }
+-    for (const key of old) cut.set(key, (cut.get(key) || 0) + take);
++    for (const key of old) cut.set(key, (cut.get(key) || 0) + takeOf(key));
+     ...
+  (closers / closures alan adları okunarak kesinleştirilir — entry tarafı için tek borç sırasının item kapanışları; bu ajan devir dosyasını YAZAMAZ, yalnız OKUDU.)
+(2) server/lib/obligation-queue.mjs (dosya sınırı İÇİNDE, ama (1) olmadan etkisiz — bu turda UYGULANMADI): devirli dosyada yeni yıldaki Mahsup Et'in ≤K karşı belgesi arşivde (kalemi yok:
+  pay 0 ayrıldı — 'kilitte-kesildi') → mahsup tek taraflı kilitli gibi: serbest taraf tamamını alır, kesilen kısım bağsız para kalemi (bugünkü `if (!a || !b) continue;` yerine).
+  Devir uygulayıcısının bu mahsubun bağ satırını nasıl yazdığı (apply.mjs — 'arsiv-basvurusu') okunup kesinleşir.
+
+ÖNERİ TESTİ
+  Yeni test YAZILMADI — mevcut eşdeğerlik testleri öneri testidir (bugün kırmızı, (1)+(2) ile yeşil olmalı; S-T2-1 örneği A ile güncellenir):
+    node --test test/devir-d3-mahsup.test.mjs test/devir-d3-bag.test.mjs test/devir-d3-tarih.test.mjs   (TZ=UTC ve TZ=Europe/Istanbul)
+  + KİLİT TUR 4b-2'nin kalıcı testi test/kilit4b2-iade-mahsup-252.test.mjs'e "devirli = devirsiz" satırı (iki yön) eklenir (devir zinciri ajanı).

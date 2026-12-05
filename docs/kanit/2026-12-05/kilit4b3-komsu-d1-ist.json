@@ -1,0 +1,32 @@
+{
+  "ad": "kilit4b3-komsu-d1-ist",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=2 test/devir-arsiv-wal-250.test.mjs test/devir-d2-arsiv-250.test.mjs test/devir-d2-arsiv-goc-kesinti-250.test.mjs test/devir-d2-bakim-250.test.mjs test/devir-d2-yedek-250.test.mjs test/devir-d3-acik.test.mjs test/devir-d3-bag.test.mjs test/devir-d3-banka.test.mjs test/devir-d3-damga-kaynak.test.mjs test/devir-d3-damga.test.mjs test/devir-d3-esdeger.test.mjs test/devir-d3-eski-kapali-kart.test.mjs test/devir-d3-evrak-sinif.test.mjs test/devir-d3-evrak.test.mjs test/devir-d3-ikinci.test.mjs test/devir-d3-ileti-tum.test.mjs test/devir-d3-ileti.test.mjs test/devir-d3-kart-tarihi.test.mjs test/devir-d3-kilit-bag.test.mjs test/devir-d3-kural.test.mjs test/devir-d3-mahsup-borc.test.mjs test/devir-d3-mahsup.test.mjs test/devir-d3-olgu.test.mjs test/devir-d3-plan.test.mjs",
+  "commit": "74285ad18048a647bb82a069962c054ebafbc611",
+  "dal": "worktree-agent-a7e7316409311f3c0",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T04:44:27.152Z",
+  "sure_sn": 48.5,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 164,
+    "gecen": 164,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kilit4b3/kanit/2026-12-05/kilit4b3-komsu-d1-ist.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a7e7316409311f3c0",
+  "ham_cikti_sha256": "754b475c6ff9797d3205d1438ad03079587bc21a2fde2305d412caf3f3bf41c7",
+  "ham_cikti_bayt": 75554
+}

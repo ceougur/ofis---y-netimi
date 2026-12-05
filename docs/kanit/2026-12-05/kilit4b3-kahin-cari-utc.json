@@ -1,0 +1,32 @@
+{
+  "ad": "kilit4b3-kahin-cari-utc",
+  "komut": "npm run --silent test:kahin-cari",
+  "commit": "71d72fce929f352edabfcf7c27d95f37389c34c1",
+  "dal": "worktree-agent-a7e7316409311f3c0",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T06:00:45.557Z",
+  "sure_sn": 641.6,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 29806,
+    "gecen": 29806,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kilit4b3/kanit/2026-12-05/kilit4b3-kahin-cari-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a7e7316409311f3c0",
+  "ham_cikti_sha256": "ce30e79353175d77eb566316a7585d3672cfa2491b742c6d7776b8193fb1ac8b",
+  "ham_cikti_bayt": 104907
+}

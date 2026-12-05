@@ -1,0 +1,128 @@
+{
+ "which": "eski",
+ "load": "1.10 1.24 1.30",
+ "drafts": 424,
+ "failed": 0,
+ "olcum": {
+  "cekKarti": {
+   "status": 200,
+   "ms": [
+    3899,
+    3,
+    1
+   ],
+   "medyan": 3,
+   "donguEnCok": 3886,
+   "ozet": "40dd3625f630c55e",
+   "url": "/api/workspace/cheques/cheque-8a418bed-9e57-4c29-85fa-9656b7f1c968?hofCompany=sirket-5a5ffa3a-674f-4df8-b2f6-5c43b11b61a8"
+  },
+  "cekListesi": {
+   "status": 200,
+   "ms": [
+    99,
+    96,
+    95
+   ],
+   "medyan": 96,
+   "donguEnCok": 94,
+   "ozet": "35c7caa3233c789e",
+   "url": "/api/workspace/cheques?limit=200&hofCompany=sirket-5a5ffa3a-674f-4df8-b2f6-5c43b11b61a8"
+  },
+  "secici": {
+   "status": 200,
+   "ms": [
+    3,
+    1,
+    1
+   ],
+   "medyan": 1,
+   "donguEnCok": 0,
+   "ozet": "572dfbe7e2885ee3",
+   "url": "/api/workspace/invoices?tab=all&status=issued&pay=open&side=sale&account=account-3a242abd-c8f7-43a7-842c-efa084fc8841&limit=200&hofCompany=sirket-5a5ffa3a-674f-4df8-b2f6-5c43b11b61a8"
+  },
+  "faturaListesi": {
+   "status": 200,
+   "ms": [
+    1,
+    1,
+    1
+   ],
+   "medyan": 1,
+   "donguEnCok": 0,
+   "ozet": "572dfbe7e2885ee3",
+   "url": "/api/workspace/invoices?tab=all&limit=200&hofCompany=sirket-5a5ffa3a-674f-4df8-b2f6-5c43b11b61a8"
+  },
+  "arsivCariDetay": {
+   "status": 200,
+   "ms": [
+    489,
+    102,
+    101
+   ],
+   "medyan": 102,
+   "donguEnCok": 131,
+   "ozet": "c67472d48aeeaea0",
+   "url": "/api/workspace/accounts/account-caf2ff1d-4d85-4508-a41f-248ddfae844d?hofCompany=sirket-5a5ffa3a-674f-4df8-b2f6-5c43b11b61a8&hofArchive=2026"
+  },
+  "arsivFaturaListesi": {
+   "status": 200,
+   "ms": [
+    7910,
+    498,
+    509
+   ],
+   "medyan": 509,
+   "donguEnCok": 506,
+   "ozet": "ae238725ad9d8372",
+   "url": "/api/workspace/invoices?tab=all&limit=200&hofCompany=sirket-5a5ffa3a-674f-4df8-b2f6-5c43b11b61a8&hofArchive=2026"
+  },
+  "arsivGenelBakis": {
+   "status": 200,
+   "ms": [
+    2198,
+    100,
+    101
+   ],
+   "medyan": 101,
+   "donguEnCok": 2192,
+   "ozet": "8ab25614a7a78741",
+   "url": "/api/workspace/overview?hofCompany=sirket-5a5ffa3a-674f-4df8-b2f6-5c43b11b61a8&hofArchive=2026"
+  },
+  "geriAlOnBilgi": {
+   "status": 200,
+   "ms": [
+    527,
+    608,
+    469
+   ],
+   "medyan": 527,
+   "donguEnCok": 9,
+   "ozet": "45f646c9293bfbfb",
+   "url": "/api/admin/devir/geri-al/on-bilgi?company=sirket-5a5ffa3a-674f-4df8-b2f6-5c43b11b61a8"
+  },
+  "devirYedekleri": {
+   "status": 200,
+   "ms": [
+    2,
+    1,
+    1
+   ],
+   "medyan": 1,
+   "donguEnCok": 0,
+   "ozet": "672084cb27ed3783",
+   "url": "/api/admin/devir/backups"
+  }
+ },
+ "mahsup": 51,
+ "onIzlemeMs": 15321,
+ "onIzlemeDurdurur": [],
+ "takasMs": 44383,
+ "takasState": "done",
+ "secilen": {
+  "bigCustomer": "account-3a242abd-c8f7-43a7-842c-efa084fc8841",
+  "depositCheque": "cheque-8a418bed-9e57-4c29-85fa-9656b7f1c968",
+  "bigAccount": "account-caf2ff1d-4d85-4508-a41f-248ddfae844d",
+  "kalem": 7
+ },
+ "loadEnd": "1.21 1.24 1.27"
+}

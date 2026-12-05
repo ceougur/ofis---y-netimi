@@ -81,8 +81,31 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
     FROM cheques c LEFT JOIN users u ON u.id = c.created_by LEFT JOIN accounts a ON a.id = c.account_id AND a.deleted_at IS NULL
       LEFT JOIN accounts e ON e.id = c.endorse_account_id AND e.deleted_at IS NULL LEFT JOIN plans p ON p.id = c.plan_id AND p.deleted_at IS NULL`;
   const party = cheque => cheque.accountName || cheque.drawer || "—";
+  // 2.5.2 D4c TUR 2 (D (2); d5-rapor §11-2): devrin yeni yıla taşıdığı tahsil kaydının arşiv künyesi (archive_refs — devir 6b; yıl + arşivdeki tahsil fişinin numarası ve günü). Devirsiz dosyada
+  // tablo boş ya da yok → null (yanıt değişmez). Yalnız tahsildeki evrakta.
+  // Liste (her evrak) satır başına okumaz (ders 47): künyeler listenin başında TEK sorguyla haritaya alınır (refs); tek evrak okumasında dizinli tek satır.
+  let refsTable = null;
+  const hasRefs = () => (refsTable ??= Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'archive_refs'")));
+  const refShape = ref => ({ yil: ref.year, label: `Arşiv ${ref.year}`, fisNo: ref.no || "", tarih: ref.tarih || "" });
+  const archiveRefMap = () => {
+    const map = new Map();
+    if (!hasRefs()) return map;
+    for (const ref of store.all("SELECT src_id AS id, year, doc_no AS no, doc_date AS tarih FROM archive_refs WHERE src_table = 'cheque_collections' AND field = 'given_date' ORDER BY created_at, rowid")) map.set(ref.id, refShape(ref));
+    return map;
+  };
+  const archiveRefOf = (collectionId, refs = null) => {
+    if (!collectionId) return null;
+    if (refs) return refs.get(collectionId) || null;
+    if (!hasRefs()) return null;
+    const ref = store.get("SELECT year, doc_no AS no, doc_date AS tarih FROM archive_refs WHERE src_table = 'cheque_collections' AND src_id = ? AND field = 'given_date' ORDER BY created_at DESC, rowid DESC LIMIT 1", collectionId);
+    return ref ? refShape(ref) : null;
+  };
+  const archiveFieldOf = (id, refs = null) => {
+    const archive = archiveRefOf(id, refs);
+    return archive ? { archive } : {};
+  };
   // pending: tahsil kaydı (bekleyen; liste tek sorguda verir) — verilmezse evrak portföydeyse kendi kaydı okunur.
-  const shapeRow = (row, day = today(), pending = undefined) => {
+  const shapeRow = (row, day = today(), pending = undefined, refs = null) => {
     const due = dueState(row.dueDate, day);
     const open = STATUSES[row.status]?.open;
     const collection = pending !== undefined ? pending || null : row.direction === "in" && row.status === "portfolio" ? collections.pendingOf(row.id) : null;
@@ -96,7 +119,7 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
       days: due.days,
       dueStateKey: open ? due.state : "closed",
       deposited: Boolean(collection),
-      collection: collection ? { id: collection.id, bankAccountId: collection.bankAccountId, bankName: collection.bankName, accountName: collection.accountName, bankLabel: collection.bankLabel, givenDate: collection.shownDate || collection.givenDate, eventNo: collection.eventNo, label: collection.label } : null,
+      collection: collection ? { id: collection.id, bankAccountId: collection.bankAccountId, bankName: collection.bankName, accountName: collection.accountName, bankLabel: collection.bankLabel, givenDate: collection.shownDate || collection.givenDate, eventNo: collection.eventNo, label: collection.label, ...archiveFieldOf(collection.id, refs) } : null,
     };
   };
   // 2.5.2 D4a TUR 5 (İş 3; BM-D4A4-1 (1)): yeni yıl dosyasında faturayla kaydedilen evrağın faturası devredilmiş yılda (arşivde) — bağ devir kalemine yönelir ya da '' olur, künyesi arşiv
@@ -217,6 +240,7 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
     const day = today();
     const rows = store.all(`${CHEQUE_SQL} WHERE c.deleted_at IS NULL`);
     const pending = collections.pendingMap();
+    const refs = archiveRefMap();
     const needle = String(q || "").toLocaleLowerCase("tr-TR").trim();
     const out = [];
     const deposited = { count: 0, amount: 0 };
@@ -233,7 +257,7 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
       // Süzgeç (plan §3.14): "Portföyde" ile "Bankada Tahsilde" ayrı.
       if (status === "deposited" && !own) continue;
       if (status === "portfolio" && own) continue;
-      const row = shapeRow(raw, day, own);
+      const row = shapeRow(raw, day, own, refs);
       if (status === "open" && !row.open) continue;
       if (status === "closed" && row.open) continue;
       if (status === "overdue" && !(row.open && row.days < 0)) continue;

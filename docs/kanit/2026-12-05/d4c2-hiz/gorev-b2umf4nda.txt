@@ -1,0 +1,15 @@
+kilit isteniyor 03:11:26
+=== UTC · 03:27:49 · yük 1.05 1.17 1.17
+eski {"toplam":0,"eklenen":0,"degisen":0,"silinen":0,"tablolar":[]}
+yeni {"toplam":0,"eklenen":0,"degisen":0,"silinen":0,"tablolar":[]}
+eski: 217 / 185 / 175 / 153 / 166 / 152 / 149 / 148 / 147 / 153 / 153 / 155 ms · medyan 153
+yeni: 223 / 216 / 219 / 192 / 178 / 178 / 179 / 174 / 175 / 179 / 181 / 181 ms · medyan 181
+çıkış 0 · sonda yük 1.05 1.17 1.17
+=== Europe/Istanbul · 03:27:54 · yük 1.05 1.17 1.17
+eski {"toplam":0,"eklenen":0,"degisen":0,"silinen":0,"tablolar":[]}
+yeni {"toplam":0,"eklenen":0,"degisen":0,"silinen":0,"tablolar":[]}
+eski: 153 / 153 / 151 / 147 / 148 / 150 / 151 / 152 / 150 / 149 / 148 / 149 ms · medyan 150
+yeni: 180 / 180 / 182 / 177 / 175 / 178 / 183 / 179 / 187 / 196 / 191 / 185 ms · medyan 182
+çıkış 0 · sonda yük 1.05 1.16 1.17
+
+[exited with code 0]

@@ -4098,7 +4098,14 @@
     return open({ account: account || {}, tab: "all" });
   };
   // sendPendingTimeoutMs: Tümünü Gönder isteğinin zaman aşımı (0 = 150 sn); ekran testi (gg243-tumunu-gonder) kısaltır.
-  HOF.invoices = { open, newFor, openDoc, payDoc, forAccount, sendPendingTimeoutMs: 0, eUnitAsAdet: unit => Boolean(meta) && eUnitAsAdet(unit), edocEnabled: () => meta?.edocEnabled === true, autoCheckUser: () => meta?.edocEnabled === true && meta?.settings?.integrator?.autoCheckUser === true };
+  // 2.5.2 D5 TUR 2 (BM-D4A2-1 (2); d5t2-tasarim.md §1): Kapatılacak Fatura seçicisinde devir kalemleri — devirli dosyada devredilmiş yılın açık faturası yeni yılda devir kalemi
+  // olarak durur; sunucu fatura listesinin ilk sayfasına `devirKalemleri` ekler (yalnız devirli dosyada; devirsizde alan yok → seçici AYNEN). Satır: "Arşiv 2026 · <no> · <gün> ·
+  // Kalan <tutar>"; değer sunucunun verdiği kalem kimliği (bağı sunucu devir kalemine kurar; ret iletisi sunucunun cümlesiyle AYNEN). Mahsup Et'in ucu kalem vermiyor → D4c TUR 3.
+  const devirKalemSecenekleri = data =>
+    (Array.isArray(data?.devirKalemleri) ? data.devirKalemleri : [])
+      .filter(item => item && item.devirKalemi === true && typeof item.id === "string" && item.id && Number(item.remaining) > 0.004)
+      .map(item => ({ value: item.id, devirKalemi: true, label: [`Arşiv ${item.year || ""}`.trim(), item.number || "Fatura", item.issueDate ? HOF.formatDate(item.issueDate) : "", `Kalan ${money(item.remaining)}`].filter(Boolean).join(" · ") }));
+  HOF.invoices = { open, newFor, openDoc, payDoc, forAccount, devirKalemSecenekleri, sendPendingTimeoutMs: 0, eUnitAsAdet: unit => Boolean(meta) && eUnitAsAdet(unit), edocEnabled: () => meta?.edocEnabled === true, autoCheckUser: () => meta?.edocEnabled === true && meta?.settings?.integrator?.autoCheckUser === true };
   // 2.3.0 İz 5.5 Hızlı Arama: sekmeler TABS'tan (purchase sekmesi "Alınan" — müşteri "alış f" yazar: Alış Faturaları eş adı), işlemler
   // yetkiye göre (Yeni Satış / Alış Faturası → senaryo seçimi; Yeni İade → İadeler sekmesi).
   HOF.search?.register(() => {

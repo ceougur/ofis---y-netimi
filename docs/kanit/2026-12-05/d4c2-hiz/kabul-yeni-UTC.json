@@ -1,0 +1,482 @@
+{
+ "which": "yeni",
+ "load": "1.82 3.59 3.38",
+ "drafts": 424,
+ "failed": 0,
+ "olcum": {
+  "cekKarti": {
+   "status": 200,
+   "ms": [
+    4571
+   ],
+   "medyan": 4571,
+   "donguEnCok": 4568,
+   "ozet": "4fe435289e04638d",
+   "url": "/api/workspace/cheques/cheque-8a418bed-9e57-4c29-85fa-9656b7f1c968?hofCompany=sirket-5a5ffa3a-674f-4df8-b2f6-5c43b11b61a8"
+  },
+  "cekListesi": {
+   "status": 200,
+   "ms": [
+    108
+   ],
+   "medyan": 108,
+   "donguEnCok": 103,
+   "ozet": "35c7caa3233c789e",
+   "url": "/api/workspace/cheques?limit=200&hofCompany=sirket-5a5ffa3a-674f-4df8-b2f6-5c43b11b61a8"
+  },
+  "secici": {
+   "status": 200,
+   "ms": [
+    5
+   ],
+   "medyan": 5,
+   "donguEnCok": 0,
+   "ozet": "ecbac7db25f29d46",
+   "url": "/api/workspace/invoices?tab=all&status=issued&pay=open&side=sale&account=account-3a242abd-c8f7-43a7-842c-efa084fc8841&limit=200&hofCompany=sirket-5a5ffa3a-674f-4df8-b2f6-5c43b11b61a8"
+  },
+  "faturaListesi": {
+   "status": 200,
+   "ms": [
+    2
+   ],
+   "medyan": 2,
+   "donguEnCok": 0,
+   "ozet": "572dfbe7e2885ee3",
+   "url": "/api/workspace/invoices?tab=all&limit=200&hofCompany=sirket-5a5ffa3a-674f-4df8-b2f6-5c43b11b61a8"
+  },
+  "arsivCariDetay": {
+   "status": 200,
+   "ms": [
+    612
+   ],
+   "medyan": 612,
+   "donguEnCok": 167,
+   "ozet": "7996df66a89141ee",
+   "url": "/api/workspace/accounts/account-caf2ff1d-4d85-4508-a41f-248ddfae844d?hofCompany=sirket-5a5ffa3a-674f-4df8-b2f6-5c43b11b61a8&hofArchive=2026"
+  },
+  "arsivFaturaListesi": {
+   "status": 200,
+   "ms": [
+    8742
+   ],
+   "medyan": 8742,
+   "donguEnCok": 8741,
+   "ozet": "1d967651fc41ba93",
+   "url": "/api/workspace/invoices?tab=all&limit=200&hofCompany=sirket-5a5ffa3a-674f-4df8-b2f6-5c43b11b61a8&hofArchive=2026"
+  },
+  "arsivGenelBakis": {
+   "status": 200,
+   "ms": [
+    1768
+   ],
+   "medyan": 1768,
+   "donguEnCok": 1768,
+   "ozet": "8ab25614a7a78741",
+   "url": "/api/workspace/overview?hofCompany=sirket-5a5ffa3a-674f-4df8-b2f6-5c43b11b61a8&hofArchive=2026"
+  },
+  "geriAlOnBilgi": {
+   "status": 200,
+   "ms": [
+    536
+   ],
+   "medyan": 536,
+   "donguEnCok": 9,
+   "ozet": "18bc190c9d75d71e",
+   "url": "/api/admin/devir/geri-al/on-bilgi?company=sirket-5a5ffa3a-674f-4df8-b2f6-5c43b11b61a8"
+  },
+  "devirYedekleri": {
+   "status": 200,
+   "ms": [
+    1
+   ],
+   "medyan": 1,
+   "donguEnCok": 0,
+   "ozet": "4c8c0396c607bbad",
+   "url": "/api/admin/devir/backups"
+  },
+  "arsivBilgi": {
+   "status": 200,
+   "ms": [
+    1
+   ],
+   "medyan": 1,
+   "donguEnCok": 0,
+   "ozet": "36ec75f303cde17c",
+   "url": "/api/admin/devir/arsiv-bilgi"
+  },
+  "devirRaporu": {
+   "status": 200,
+   "ms": [
+    49
+   ],
+   "medyan": 49,
+   "donguEnCok": 0,
+   "ozet": "9f4d75e30eddce17",
+   "url": "/api/admin/devir/rapor?company=sirket-5a5ffa3a-674f-4df8-b2f6-5c43b11b61a8"
+  }
+ },
+ "mahsup": 51,
+ "onIzlemeMs": 13719,
+ "onIzlemeDurdurur": [],
+ "takasMs": 41344,
+ "takasState": "done",
+ "secilen": {
+  "bigCustomer": "account-3a242abd-c8f7-43a7-842c-efa084fc8841",
+  "depositCheque": "cheque-8a418bed-9e57-4c29-85fa-9656b7f1c968",
+  "bigAccount": "account-caf2ff1d-4d85-4508-a41f-248ddfae844d",
+  "kalem": 7
+ },
+ "boy": {
+  "cekKarti": 3131,
+  "cekListesi": 199827,
+  "secici": 2357,
+  "faturaListesi": 317,
+  "arsivCariDetay": 107537,
+  "arsivFaturaListesi": 281777,
+  "arsivGenelBakis": 1542,
+  "geriAlOnBilgi": 611,
+  "devirYedekleri": 700,
+  "arsivBilgi": 240,
+  "devirRaporu": 3380293
+ },
+ "devirOzet": {
+  "cari": [
+   {
+    "kind": "credit",
+    "n": 10600,
+    "s": 276426588,
+    "tur": "kalem"
+   },
+   {
+    "kind": "credit",
+    "n": 1483,
+    "s": 475637153.92,
+    "tur": "net"
+   },
+   {
+    "kind": "debt",
+    "n": 7945,
+    "s": 100023785.95,
+    "tur": "kalem"
+   },
+   {
+    "kind": "debt",
+    "n": 1485,
+    "s": 537475330.04,
+    "tur": "net"
+   }
+  ],
+  "kasa": [
+   {
+    "n": 1,
+    "s": 20707394.68
+   }
+  ],
+  "stok": [
+   {
+    "n": 1060,
+    "q": 524269.216,
+    "s": 347291666.11
+   }
+  ],
+  "kdv": [
+   {
+    "account": "190",
+    "n": 1,
+    "s": 1209518598
+   },
+   {
+    "account": "193",
+    "n": 1,
+    "s": 14074587
+   },
+   {
+    "account": "360",
+    "n": 1,
+    "s": -50929164
+   }
+  ],
+  "fis": [
+   {
+    "account": "255",
+    "b": 207795086,
+    "a": 0
+   },
+   {
+    "account": "519",
+    "b": 23526050823,
+    "a": 0
+   },
+   {
+    "account": "570",
+    "b": 0,
+    "a": 19419265004
+   },
+   {
+    "account": "590",
+    "b": 0,
+    "a": 4314580905
+   }
+  ],
+  "bagli": 0,
+  "calismalar": [
+   21513
+  ]
+ },
+ "devirMutabakat": {
+  "ms": 1807,
+  "toplam": 92,
+  "yesil": 92,
+  "kirmizi": []
+ },
+ "yenile1": {
+  "baslatMs": 1903,
+  "baslatDongu": 335,
+  "durum": "oturum",
+  "oturumIlkOkumaMs": 7949,
+  "oturumIlkOkuma": 200,
+  "bitirMs": 63893,
+  "bitirDongu": 179,
+  "sonuc": "done",
+  "nedenler": []
+ },
+ "yenile1Ozet": {
+  "cari": [
+   {
+    "kind": "credit",
+    "n": 10600,
+    "s": 276426588,
+    "tur": "kalem"
+   },
+   {
+    "kind": "credit",
+    "n": 1483,
+    "s": 475637153.92,
+    "tur": "net"
+   },
+   {
+    "kind": "debt",
+    "n": 7945,
+    "s": 100023785.95,
+    "tur": "kalem"
+   },
+   {
+    "kind": "debt",
+    "n": 1485,
+    "s": 537475330.04,
+    "tur": "net"
+   }
+  ],
+  "kasa": [
+   {
+    "n": 1,
+    "s": 20707394.68
+   }
+  ],
+  "stok": [
+   {
+    "n": 1060,
+    "q": 524269.216,
+    "s": 347291666.11
+   }
+  ],
+  "kdv": [
+   {
+    "account": "190",
+    "n": 1,
+    "s": 1209518598
+   },
+   {
+    "account": "193",
+    "n": 1,
+    "s": 14074587
+   },
+   {
+    "account": "360",
+    "n": 1,
+    "s": -50929164
+   }
+  ],
+  "fis": [
+   {
+    "account": "255",
+    "b": 207795086,
+    "a": 0
+   },
+   {
+    "account": "519",
+    "b": 23526050823,
+    "a": 0
+   },
+   {
+    "account": "570",
+    "b": 0,
+    "a": 19419265004
+   },
+   {
+    "account": "590",
+    "b": 0,
+    "a": 4314580905
+   }
+  ],
+  "bagli": 0,
+  "calismalar": [
+   21513
+  ]
+ },
+ "yenile1Fark": [],
+ "yenile1Mutabakat": {
+  "ms": 6589,
+  "toplam": 92,
+  "yesil": 92,
+  "kirmizi": []
+ },
+ "yenile2": {
+  "baslatMs": 2944,
+  "baslatDongu": 625,
+  "durum": "oturum",
+  "oturumIlkOkumaMs": 10544,
+  "oturumIlkOkuma": 200,
+  "duzeltme": 200,
+  "bitirMs": 67048,
+  "bitirDongu": 112,
+  "sonuc": "done",
+  "nedenler": []
+ },
+ "yenile2Ozet": {
+  "cari": [
+   {
+    "kind": "credit",
+    "n": 10600,
+    "s": 276426588,
+    "tur": "kalem"
+   },
+   {
+    "kind": "credit",
+    "n": 1483,
+    "s": 475637153.92,
+    "tur": "net"
+   },
+   {
+    "kind": "debt",
+    "n": 7945,
+    "s": 100023785.95,
+    "tur": "kalem"
+   },
+   {
+    "kind": "debt",
+    "n": 1485,
+    "s": 537475330.04,
+    "tur": "net"
+   }
+  ],
+  "kasa": [
+   {
+    "n": 1,
+    "s": 20707404.68
+   }
+  ],
+  "stok": [
+   {
+    "n": 1060,
+    "q": 524269.216,
+    "s": 347291666.11
+   }
+  ],
+  "kdv": [
+   {
+    "account": "190",
+    "n": 1,
+    "s": 1209518598
+   },
+   {
+    "account": "193",
+    "n": 1,
+    "s": 14074587
+   },
+   {
+    "account": "360",
+    "n": 1,
+    "s": -50929164
+   }
+  ],
+  "fis": [
+   {
+    "account": "255",
+    "b": 207795086,
+    "a": 0
+   },
+   {
+    "account": "519",
+    "b": 23526051823,
+    "a": 0
+   },
+   {
+    "account": "570",
+    "b": 0,
+    "a": 19419265004
+   },
+   {
+    "account": "590",
+    "b": 0,
+    "a": 4314581905
+   }
+  ],
+  "bagli": 0,
+  "calismalar": [
+   21513
+  ]
+ },
+ "yenile2Fark": [
+  "kasa",
+  "fis"
+ ],
+ "yenile2KasaFark": 10,
+ "yenile2Mutabakat": {
+  "ms": 6914,
+  "toplam": 92,
+  "yesil": 92,
+  "kirmizi": []
+ },
+ "yenidenAcilisMutabakat": {
+  "ms": 6488,
+  "toplam": 92,
+  "yesil": 92,
+  "kirmizi": []
+ },
+ "geriAl": {
+  "onBilgiMs": 591,
+  "nedenler": [],
+  "yedek": "2026-12-05T04-12-35-035Z-devir-oncesi-2026",
+  "ms": 4945,
+  "dongu": 700,
+  "durum": "done"
+ },
+ "geriAlOzet": {
+  "cari": [],
+  "kasa": [
+   {
+    "n": 0,
+    "s": null
+   }
+  ],
+  "stok": [
+   {
+    "n": 0,
+    "q": null,
+    "s": null
+   }
+  ],
+  "kdv": [],
+  "fis": [],
+  "bagli": 0,
+  "calismalar": []
+ },
+ "geriAlMutabakat": {
+  "ms": 23969,
+  "toplam": 91,
+  "yesil": 91,
+  "kirmizi": []
+ },
+ "loadEnd": "1.25 1.67 2.46"
+}

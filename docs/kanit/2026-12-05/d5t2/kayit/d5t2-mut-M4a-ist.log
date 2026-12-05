@@ -1,0 +1,50 @@
+(node:5048) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ 001 devri: program yeniden başladı (1)
+  ✓ 001 devri yapıldı (arşiv kayıtlı)
+  ✓ 002 çalışma yılında '+ Sayfa' var (karşılaştırmanın dişi)
+  ✓ 002 devri tamam (done)
+  ✓ 002: Devri Yenile açık
+  ✓ ders 57: Devri Yenile komşusu Doğrula ile aynı görünür
+  ✓ ders 57: Devir Raporu komşusu Doğrula ile aynı görünür
+  ✓ kalıcı Devir Raporu: ekran 82 satır = API 82
+  ✓ Excel: 87 satır (ekran 82)
+  ✓ PDF 200
+  ✓ uyarı sunucunun metniyle: Bu yılın beyannamesi verildiyse ya da e-Defter beratı yüklendiyse burada yapacağ…
+  ✓ gerekçesiz düğme pasif
+  ✓ pasif düğmenin nedeni görünür
+  ✓ uyarı onaysız: neden değişti
+  ✓ gerekçe + onay: düğme açık
+  ✓ oturumun son anı: Oturum 05.01.2027 12:00'ye kadar açık kalır; o ana kadar bitirilmezse kendiliğinden kapanır ve düzeltmeler uygulanmaz.
+  ✓ şerit: Devir Düzeltme Oturumu2026 Arşivi · 002 · Yenile Şirketi05.01.2027 12:00'ye kadarBitirVazgeç
+  ✓ ders 57: Bitir ve Vazgeç aynı görünür
+  ✓ oturumda sayfa şeridi var, '+ Sayfa' yok
+  ✓ oturumda Aralık mahsubu geri alındı (oturumun kendi isteği)
+  ✓ oturumda borç 900 (900)
+  ✓ canlının açılışı oturumda 700 kalır ([700])
+  ✓ oturumda yeni Aralık faturası
+  ✓ oturumda Aralık stok çıkışı
+  ✓ oturumda Aralık mahsubu yeniden
+  ✓ oturumda izinsiz yazma 403
+  ✓ izinsiz yazmanın cümlesi Türkçe: 2026 devir düzeltme oturumunda yalnız fatura, cari, kasa, stok, çek / senet, taksit, banka
+  ✓ oturum boyunca canlı ve arşiv aynı
+  ✓ önceki rapor saklı (1)
+  ✓ yenilenmiş rapor ekranda = API
+  ✓ ekrandaki yedek yenilemenin yedeği (2026-12-05T03-00-09-189Z-devri-yenile-oncesi-2026; ilk devrin 2026-12-05T03-00-05-945Z-devir-oncesi-2026)
+  ✓ yeni yılın açılışı 900 ([900])
+  ✓ Ocak tahsilatı devir kalemine bağlı kaldı
+  ✓ sayfa yenilenince durum: Yenilendi
+  ✓ sayfa yenilenince Devir Raporu yerinde (yenilenmiş rapor)
+  ✓ arşiv adresi şirketi taşır (http://127.0.0.1:40417/?arsiv=2026&sirket=sirket-2ab51369-ebc7-414d-b905-a9c9f0bdf60e)
+  ✓ şeritte 002 (002 · Yenile Şirketi)
+  ✓ arşiv 002'nin ve yenilenmiş (Düzeltilecek Cari 900)
+  ✓ arşivde sayfa şeridi var, '+ Sayfa' yok
+  ✓ Arşivi Aç seçimi değiştirmedi (sirket-001)
+  ✓ çek künyesi: Arşiv 2026 · BNK-2026-000005
+  ✗ beklenmeyen: page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) select[name=invoiceId]') to be visible[22m
+
+    at /home/user/ofis---y-netimi/.claude/worktrees/agent-a7d92c4a2743f87d9/test/e2e/senaryo-d5t2-yenile.mjs:321:15
+
+senaryo-d5t2-yenile: 41 denetim geçti, 1 başarısız

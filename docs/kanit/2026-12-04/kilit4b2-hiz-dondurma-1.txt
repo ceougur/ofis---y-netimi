@@ -1,0 +1,26 @@
+DONDURMA KİLİT TUR 4b-2 · nproc 4 · başta 1.29 1.23 1.27 2/137 15861 · 23:54:16 · taban 2ba45eee1 · yeni 9ebab25e5
+=== 1 taban (2ba45eee1) · başta 1.29 1.23 1.27 1/137 15868 
+kod /dev/shm/kilit4b2-eski/eski · veri /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kilit4b2/olc-kopya · yük (başta) 1.29 1.23 1.27
+döngü 1: kilit PUT 200 5009 ms · dondurma 2820 ms · PUT + dondurma 7829 ms · ardından Vade Takip 200 9434 ms · kaldırma 200 1155 ms · yük 1.49 1.29 1.29
+döngü 2: kilit PUT 200 5007 ms · dondurma 1711 ms · PUT + dondurma 6718 ms · ardından Vade Takip 200 9641 ms · kaldırma 200 1234 ms · yük 1.32 1.26 1.28
+döngü 3: kilit PUT 200 5018 ms · dondurma 1807 ms · PUT + dondurma 6826 ms · ardından Vade Takip 200 8916 ms · kaldırma 200 1157 ms · yük 1.31 1.27 1.28
+çıkış 0 · sonda 1.31 1.27 1.28 1/134 16139
+=== 2 yeni (9ebab25e5) · başta 1.29 1.26 1.28 1/134 16145 
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-a1c57e0beedb558c7 · veri /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kilit4b2/olc-kopya · yük (başta) 1.29 1.26 1.28
+döngü 1: kilit PUT 200 5007 ms · dondurma 1541 ms · PUT + dondurma 6548 ms · ardından Vade Takip 200 9547 ms · kaldırma 200 1174 ms · yük 1.38 1.28 1.28
+döngü 2: kilit PUT 200 5013 ms · dondurma 2803 ms · PUT + dondurma 7816 ms · ardından Vade Takip 200 10540 ms · kaldırma 200 1216 ms · yük 1.27 1.26 1.28
+döngü 3: kilit PUT 200 5011 ms · dondurma 2722 ms · PUT + dondurma 7733 ms · ardından Vade Takip 200 10457 ms · kaldırma 200 1251 ms · yük 1.20 1.24 1.27
+çıkış 0 · sonda 1.20 1.24 1.27 1/140 16457
+=== 3 yeni (9ebab25e5) · başta 1.20 1.24 1.27 1/140 16463 
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-a1c57e0beedb558c7 · veri /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kilit4b2/olc-kopya · yük (başta) 1.20 1.24 1.27
+döngü 1: kilit PUT 200 5011 ms · dondurma 2552 ms · PUT + dondurma 7562 ms · ardından Vade Takip 200 9486 ms · kaldırma 200 1124 ms · yük 1.24 1.25 1.27
+döngü 2: kilit PUT 200 5007 ms · dondurma 1931 ms · PUT + dondurma 6938 ms · ardından Vade Takip 200 9373 ms · kaldırma 200 979 ms · yük 1.17 1.23 1.26
+döngü 3: kilit PUT 200 5009 ms · dondurma 1583 ms · PUT + dondurma 6593 ms · ardından Vade Takip 200 8601 ms · kaldırma 200 1072 ms · yük 1.13 1.22 1.26
+çıkış 0 · sonda 1.13 1.22 1.26 1/137 16541
+=== 4 taban (2ba45eee1) · başta 1.13 1.22 1.26 1/137 16547 
+kod /dev/shm/kilit4b2-eski/eski · veri /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kilit4b2/olc-kopya · yük (başta) 1.13 1.22 1.26
+döngü 1: kilit PUT 200 5010 ms · dondurma 2292 ms · PUT + dondurma 7302 ms · ardından Vade Takip 200 9158 ms · kaldırma 200 1020 ms · yük 1.26 1.24 1.27
+döngü 2: kilit PUT 200 5006 ms · dondurma 1597 ms · PUT + dondurma 6603 ms · ardından Vade Takip 200 9253 ms · kaldırma 200 992 ms · yük 1.34 1.26 1.27
+döngü 3: kilit PUT 200 5009 ms · dondurma 1558 ms · PUT + dondurma 6567 ms · ardından Vade Takip 200 9625 ms · kaldırma 200 1062 ms · yük 1.38 1.27 1.28
+çıkış 0 · sonda 1.38 1.27 1.28 1/140 16626
+bitti 23:59:11

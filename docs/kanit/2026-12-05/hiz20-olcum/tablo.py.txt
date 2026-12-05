@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+# hiz20: önce / sonra ölçüm tablosu. python3 -I tablo.py <olcum klasörü> <önek ...>   (örn. p1 p3)
+import json, os, statistics, sys
+D = sys.argv[1]
+prefixes = sys.argv[2:]
+runs = {}
+for f in sorted(os.listdir(D)):
+    if not f.endswith(".json"):
+        continue
+    for p in prefixes:
+        if f.startswith(p + "-once-") or f.startswith(p + "-sonra-"):
+            try:
+                d = json.load(open(os.path.join(D, f), encoding="utf-8"))
+            except Exception:
+                continue
+            side = "once" if "-once-" in f else "sonra"
+            runs.setdefault(side, []).append((f, d))
+names = []
+for side in ("once", "sonra"):
+    for f, d in runs.get(side, []):
+        for a in d["asamalar"]:
+            n = a.get("asama") or a.get("ad")
+            if n not in names:
+                names.append(n)
+def stage(d, n):
+    for a in d["asamalar"]:
+        if (a.get("asama") or a.get("ad")) == n:
+            return a
+    return None
+print("| aşama | önce: süre ortanca ms | önce: olay döngüsü en çok (koşular) | sonra: süre ortanca ms | sonra: olay döngüsü en çok (koşular) |")
+print("|---|---|---|---|---|")
+for n in names:
+    row = [n]
+    for side in ("once", "sonra"):
+        ms, mx = [], []
+        for f, d in runs.get(side, []):
+            a = stage(d, n)
+            if a:
+                ms.append(a["ms"]); mx.append(a["enCokMs"])
+        row.append(str(round(statistics.median(ms))) if ms else "-")
+        row.append(" / ".join(map(str, mx)) if mx else "-")
+    print("| " + " | ".join(row) + " |")
+for side in ("once", "sonra"):
+    tot = [d["toplamMs"] for f, d in runs.get(side, [])]
+    mx = [d["enCokMs"] for f, d in runs.get(side, [])]
+    yk = [f"{d.get('yukBasta')}" for f, d in runs.get(side, [])]
+    print(f"\n{side}: koşu {len(tot)} · toplam ms {tot} (ortanca {round(statistics.median(tot)) if tot else '-'}) · en çok {mx} · yük başta {yk}")

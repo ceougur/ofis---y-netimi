@@ -1,0 +1,14 @@
+eski kayıt 611 yeni kayıt 611
+eski paket sayımı {'Gider Ödemesi (GÖ)': 245, 'Ç5-C': 353, 'K1–K5 birleşik tur': 11, 'Cari kâhini 36': 2}
+yeni paket sayımı {'Gider Ödemesi (GÖ)': 245, 'Ç5-C': 351, 'Ç5-B tur 2': 2, 'K1–K5 birleşik tur': 11, 'Cari kâhini 36': 2}
+
+== KAPANAN (eskide var, yenide yok) ==
+
+== YENİ (yenide var, eskide yok) ==
+
+== DEĞERİ / PAKETİ DEĞİŞEN ==
+ ~ d64-c5c-s260-yeni-kart-siniri k1:cari:SA:gecikmis | alanlar: ['not', 'paket'] | paket: Ç5-C → Ç5-B tur 2 | program: 70000 → 70000 | not: 
+ ~ d64-c5c-s260-yeni-kart-siniri k1:cari:SD:gecikmis | alanlar: ['not', 'paket'] | paket: Ç5-C → Ç5-B tur 2 | program: 60000 → 60000 | not: 
+
+paket listesi eski: ['Ç5-A', 'Ç5-B tur 2', 'Ç5-C', 'eşleme', 'Ç7b', 'S255 izleyen tur 4', 'Değersiz sınırı tur 2', 'Kilit paketi', 'Cari kâhini 34', 'Mahsup Et sınırı (soru)', 'Cari kâhini 35', 'K1–K5 birleşik tur', 'Gider Ödemesi (GÖ)', 'KİLİT TUR 4b-2: S-KLDK-2', 'KİLİT TUR 4b-2: S-K3-1', 'Cari kâhini 36', 'AYRIŞTIRILMADI']
+paket listesi yeni: ['Ç5-A', 'Ç5-B tur 2', 'Ç5-C', 'eşleme', 'Ç7b', 'S255 izleyen tur 4', 'Değersiz sınırı tur 2', 'Kilit paketi', 'Cari kâhini 34', 'Mahsup Et sınırı (soru)', 'Cari kâhini 35', 'K1–K5 birleşik tur', 'Gider Ödemesi (GÖ)', 'KİLİT TUR 4b-2: S-KLDK-2', 'KİLİT TUR 4b-2: S-K3-1', 'Cari kâhini 36', 'AYRIŞTIRILMADI']

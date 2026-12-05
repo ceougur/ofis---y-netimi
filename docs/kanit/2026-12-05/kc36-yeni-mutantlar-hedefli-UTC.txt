@@ -1,0 +1,140 @@
+[81] N27 M9 / İ16-11: çakışma yeni kalanla değil eski kalanla ölçülür — ÖLDÜ (6/323)
+     test_KD18_590_yalniz_K_yili_degismezinin_disi: AssertionError: False is not true : ['kapanıştan sonra 590 / 591 810 ≠ K yılı (N-07) 800 + eşleştirme 0']
+     test_ret_nedenleri_kumesi_durdurmayan_girmez: -  ('DEVIR_KDV_MAHSUBU', ['DEVIR_KDV_MAHSUBU'])]
+     test_s171_b16_yenile_tahsilat_cakismasi: + ['DEVIR_YENILE_CAKISMA'] : s171-b16-yenile-tahsilat-cakismasi [A] redler
+     test_s28_devri_yenile_kg7: + ['DEVIR_YENILE_CAKISMA'] : s28-devri-yenile-kg7 [A] redler
+     test_s45_m2_devirde_gecikmis_ayni: AssertionError: senaryo hatası: S-YEN-1 — fatura:F1: bağlı tahsilatlar (25000) eski kalanı (20000) zaten aşıyordu; düzeltilen kalanın (16000) altına düşmenin bu hâli kararda yok — kâhin susar (README İ16-11)
+     test_tohum_2: AssertionError: senaryo hatası: S-YEN-1 — fatura:F238: bağlı tahsilatlar (96600) eski kalanı (5265) zaten aşıyordu; düzeltilen kalanın (5265) altına düşmenin bu hâli kararda yok — kâhin susar (README İ16-11)
+[344] KD18 S-1: kapanıştan sonra 590 = yalnız K yılı denetimi yok — ÖLDÜ (2/323)
+     test_KD18_590_yalniz_K_yili_degismezinin_disi: AssertionError: False is not true : []
+     test_ret_nedenleri_kumesi_durdurmayan_girmez: -  ('DEVIR_KDV_MAHSUBU', ['DEVIR_KDV_MAHSUBU'])]
+[354] KD2-09 DEVİR NEDEN DURDU: ret ilk nedende kesilir (küme tek neden) — ÖLDÜ (8/323)
+     test_KD18_590_yalniz_K_yili_degismezinin_disi: AssertionError: False is not true : ['kapanıştan sonra 590 / 591 810 ≠ K yılı (N-07) 800 + eşleştirme 0']
+     test_KD4_S3_alt_defter_farki_ve_yeni_yila_dusen_fis_durdurur: ?                                            ++++++++++++++++++++++++++++++
+     test_ret_nedenleri_kumesi_durdurmayan_girmez: -  ('DEVIR_KDV_MAHSUBU', ['DEVIR_KDV_MAHSUBU'])]
+     test_s139a_kd2_kilit_K_fis_yeni_yila: + ['DEVIR_KURAL_FARKI', 'DEVIR_KURAL_FARKI_YENI_YIL'] : s139a-kd2-kilit-K-fis-yeni-yila [A] redler/0/nedenler
+     test_s139b_kd2_kilit_tamamen_acilir: + ['DEVIR_KURAL_FARKI', 'DEVIR_KURAL_FARKI_YENI_YIL'] : s139b-kd2-kilit-tamamen-acilir [A] redler/0/nedenler
+     test_s141_kd2_ret_nedenleri_kumesi: + ['DEVIR_ACILIS_OLABILIR', 'DEVIR_KURAL_FARKI', 'DEVIR_KURAL_FARKI_YENI_YIL'] : s141-kd2-ret-nedenleri-kumesi [A] redler/0/nedenler
+[371] KD3-04 S-KD2-3: etkin Kural Farkı Düzeltme Fişi varken Kilidi Aç geçer — ÖLDÜ (7/323)
+     test_KD18_590_yalniz_K_yili_degismezinin_disi: AssertionError: False is not true : ['kapanıştan sonra 590 / 591 810 ≠ K yılı (N-07) 800 + eşleştirme 0']
+     test_KD2_8_kilit_ac_etkin_fisle_reddedilir_ve_devir_tabani: + ['KILIDI_AC_DUZELTME_FISI']
+     test_ret_nedenleri_kumesi_durdurmayan_girmez: -  ('DEVIR_KDV_MAHSUBU', ['DEVIR_KDV_MAHSUBU'])]
+     test_SKD23_kilidi_ac_red_hicbir_sey_degistirmez: + (['KILIDI_AC_DUZELTME_FISI'], '2026-06-30', 1)
+     test_s148a_kd3_kilidi_ac_etkin_fis_kilit_K_oncesi: AssertionError: senaryo hatası: Kilidi Aç — kilit yok ya da yeni kilit (None) eskisinden (None) geride değil (README KD2-8)
+     test_s148b_kd3_kilidi_ac_etkin_fis_kilit_K: AssertionError: senaryo hatası: Kilidi Aç — kilit yok ya da yeni kilit (2026-11-30) eskisinden (2026-11-30) geride değil (README KD2-8)
+[410] B140 İ15-7 S-K3-1 = A: kilit anında kapanmış satışın Mahsup Et'i öbür belgeyi kapatmaz (eski okuma) — ÖLDÜ (6/323)
+     test_KD18_590_yalniz_K_yili_degismezinin_disi: AssertionError: False is not true : ['kapanıştan sonra 590 / 591 810 ≠ K yılı (N-07) 800 + eşleştirme 0']
+     test_ret_nedenleri_kumesi_durdurmayan_girmez: -  ('DEVIR_KDV_MAHSUBU', ['DEVIR_KDV_MAHSUBU'])]
+     test_B16_rastgele_tohum_ekleri: AssertionError: False is not true : {'tek_acilis_fisi': [], 'arsiv_6_7_sifir': [], 'arsiv_153_dss': [], 'kapanis_acilis': [], 'g_eslesme': [], 'yeni_gt_sifir': [], 'modul_esitligi': [], 'modul_defter_arsiv': [], 'm3_tek_satir': [], 'm12_k_oncesi_satir': [], 'm13_ayri': [], 'm5_miktar': [], 'm2_gecikmis_ayni': ["C8@2027-01-28: devirli [('2026-12-20', 25000), ('2027-01-28', 15000), ('2027-02-05', 15
+     test_s137d_kd2_mahsup_kilit_K_iken_yazildi: AssertionError: False is not true : s137d-kd2-mahsup-kilit-K-iken-yazildi [A] devir değişmezi: {'tek_acilis_fisi': [], 'arsiv_6_7_sifir': [], 'arsiv_153_dss': [], 'kapanis_acilis': [], 'g_eslesme': [], 'yeni_gt_sifir': [], 'modul_esitligi': [], 'modul_defter_arsiv': [], 'hareket_sayisi': [], 'm3_tek_satir': [], 'm12_k_oncesi_satir': [], 'm13_ayri': [], 'm5_miktar': [], 'm2_gecikmis_ayni': ["C1@202
+     test_s159_b15_sk31_mahsup_kilitten_sonra: -   'vade': '2027-01-05'}] : s159-b15-sk31-mahsup-kilitten-sonra [A] af
+     test_s172_b16_mahsup_alis_yonu_kilit:  : s172-b16-mahsup-alis-yonu-kilit [A] ak/1/k
+[411] B140b İ16-13 S-KS35-6 = B: S-K3-1 alış tarafına uygulanmaz (karar (3) — s137d) — ÖLDÜ (5/323)
+     test_KD18_590_yalniz_K_yili_degismezinin_disi: AssertionError: False is not true : ['kapanıştan sonra 590 / 591 810 ≠ K yılı (N-07) 800 + eşleştirme 0']
+     test_ret_nedenleri_kumesi_durdurmayan_girmez: -  ('DEVIR_KDV_MAHSUBU', ['DEVIR_KDV_MAHSUBU'])]
+     test_B16_rastgele_tohum_ekleri: AssertionError: False is not true : {'tek_acilis_fisi': [], 'arsiv_6_7_sifir': [], 'arsiv_153_dss': [], 'kapanis_acilis': [], 'g_eslesme': [], 'yeni_gt_sifir': [], 'modul_esitligi': [], 'modul_defter_arsiv': [], 'm3_tek_satir': [], 'm12_k_oncesi_satir': [], 'm13_ayri': [], 'm5_miktar': [], 'm2_gecikmis_ayni': ["C8@2027-01-28: devirli [('2026-12-20', 25000), ('2027-01-28', 15000), ('2027-02-05', 15
+     test_s137d_kd2_mahsup_kilit_K_iken_yazildi: AssertionError: False is not true : s137d-kd2-mahsup-kilit-K-iken-yazildi [A] devir değişmezi: {'tek_acilis_fisi': [], 'arsiv_6_7_sifir': [], 'arsiv_153_dss': [], 'kapanis_acilis': [], 'g_eslesme': [], 'yeni_gt_sifir': [], 'modul_esitligi': [], 'modul_defter_arsiv': [], 'hareket_sayisi': [], 'm3_tek_satir': [], 'm12_k_oncesi_satir': [], 'm13_ayri': [], 'm5_miktar': [], 'm2_gecikmis_ayni': ["C1@202
+     test_s172_b16_mahsup_alis_yonu_kilit:  : s172-b16-mahsup-alis-yonu-kilit [A] ak/1/k
+[412] B141 İ16-1 S-D4A8-2 = A: önceki yılın mahsupsuz ayı da devri durdurur — ÖLDÜ (3/323)
+     test_KD18_590_yalniz_K_yili_degismezinin_disi: AssertionError: False is not true : ['kapanıştan sonra 590 / 591 810 ≠ K yılı (N-07) 800 + eşleştirme 0']
+     test_ret_nedenleri_kumesi_durdurmayan_girmez: -  ('DEVIR_KDV_MAHSUBU', ['DEVIR_KDV_MAHSUBU'])]
+     test_s164_b16_kdv_onceki_yil_bilgi: + [] : s164-b16-kdv-onceki-yil-bilgi [A] redler
+[413] B141b İ16-1: yalnız K'nin ayı denetlenir — ÖLDÜ (5/323)
+     test_KD18_590_yalniz_K_yili_degismezinin_disi: AssertionError: False is not true : ['kapanıştan sonra 590 / 591 810 ≠ K yılı (N-07) 800 + eşleştirme 0']
+     test_ret_nedenleri_kumesi_durdurmayan_girmez: -  ('DEVIR_KDV_MAHSUBU', ['DEVIR_KDV_MAHSUBU'])]
+     test_s165_b16_kdv_sirayla_mahsup: -  'KDV_SIRAYLA_YIL_DEVREDILDI'] : s165-b16-kdv-sirayla-mahsup [A] redler
+     test_s04_gider_yansitma_stopaj_devir: KeyError: "devir/yeni_acilis/100: 'devir' yok"
+     test_s130_kd_esmm_defter_turu_devir: KeyError: "devir/yeni_acilis/120|C1: 'devir' yok"
+[414] B141c İ16-1 S-D4A2-1 = B: mahsupsuz KDV ayı devri durdurmaz — ÖLDÜ (5/323)
+     test_KD18_590_yalniz_K_yili_degismezinin_disi: AssertionError: False is not true : ['kapanıştan sonra 590 / 591 810 ≠ K yılı (N-07) 800 + eşleştirme 0']
+     test_s163_b16_kdv_mahsupsuz_aralik_devir: + ['DEVIR_KDV_MAHSUBU'] : s163-b16-kdv-mahsupsuz-aralik-devir [A] redler
+     test_s165_b16_kdv_sirayla_mahsup: -  'KDV_SIRAYLA_YIL_DEVREDILDI'] : s165-b16-kdv-sirayla-mahsup [A] redler
+     test_s04_gider_yansitma_stopaj_devir: KeyError: "devir/yeni_acilis/100: 'devir' yok"
+     test_s130_kd_esmm_defter_turu_devir: KeyError: "devir/yeni_acilis/120|C1: 'devir' yok"
+[415] B142 İ16-2: önceki yıl bilgi satırı yazılmaz — ÖLDÜ (3/323)
+     test_KD18_590_yalniz_K_yili_degismezinin_disi: AssertionError: False is not true : ['kapanıştan sonra 590 / 591 810 ≠ K yılı (N-07) 800 + eşleştirme 0']
+     test_ret_nedenleri_kumesi_durdurmayan_girmez: -  ('DEVIR_KDV_MAHSUBU', ['DEVIR_KDV_MAHSUBU'])]
+     test_s164_b16_kdv_onceki_yil_bilgi: KeyError: "devir/bilgi/0/kod: 'bilgi' yok"
+[416] B143 İ16-3: Sırayla Mahsup Et yeniden eskiye — ÖLDÜ (3/323)
+     test_KD18_590_yalniz_K_yili_degismezinin_disi: AssertionError: False is not true : ['kapanıştan sonra 590 / 591 810 ≠ K yılı (N-07) 800 + eşleştirme 0']
+     test_ret_nedenleri_kumesi_durdurmayan_girmez: -  ('DEVIR_KDV_MAHSUBU', ['DEVIR_KDV_MAHSUBU'])]
+     test_s165_b16_kdv_sirayla_mahsup: AssertionError: -20000 != -10000 : s165-b16-kdv-sirayla-mahsup [A] devir/yeni_acilis/360
+[417] B143b İ16-3: Sırayla Mahsup Et yalnız ilk ayı (tek fiş) — ÖLDÜ (3/323)
+     test_KD18_590_yalniz_K_yili_degismezinin_disi: AssertionError: False is not true : ['kapanıştan sonra 590 / 591 810 ≠ K yılı (N-07) 800 + eşleştirme 0']
+     test_ret_nedenleri_kumesi_durdurmayan_girmez: -  ('DEVIR_KDV_MAHSUBU', ['DEVIR_KDV_MAHSUBU'])]
+     test_s165_b16_kdv_sirayla_mahsup: IndexError: list index out of range
+[418] B143c İ16-3: devredilmiş yılda Sırayla Mahsup Et RET değil — ÖLDÜ (3/323)
+     test_KD18_590_yalniz_K_yili_degismezinin_disi: AssertionError: False is not true : ['kapanıştan sonra 590 / 591 810 ≠ K yılı (N-07) 800 + eşleştirme 0']
+     test_ret_nedenleri_kumesi_durdurmayan_girmez: -  ('DEVIR_KDV_MAHSUBU', ['DEVIR_KDV_MAHSUBU'])]
+     test_s165_b16_kdv_sirayla_mahsup: AssertionError: senaryo hatası: Sırayla Mahsup Et — 2026 yılında mahsupsuz ay yok; düğmenin bu durumu kararda yok — kâhin susar (README İ16-3)
+[419] B144 İ16-7 S-D4A11-2 = B: bekleyen POS yeni yıla tek satır net — ÖLDÜ (3/323)
+     test_KD18_590_yalniz_K_yili_degismezinin_disi: AssertionError: False is not true : ['kapanıştan sonra 590 / 591 810 ≠ K yılı (N-07) 800 + eşleştirme 0']
+     test_ret_nedenleri_kumesi_durdurmayan_girmez: -  ('DEVIR_KDV_MAHSUBU', ['DEVIR_KDV_MAHSUBU'])]
+     test_s167_b16_pos_devir_iki_satir: AssertionError: 78000 != 80000 : s167-b16-pos-devir-iki-satir [A] mz0/satirlar/108.POS1/borc
+[420] B145 İ16-8 S-DKDV-1 = A: K yılı eşleştirme 590'ı m4'e girmez (eski m4) — ÖLDÜ (3/323)
+     test_KD18_590_yalniz_K_yili_degismezinin_disi: AssertionError: False is not true : ['kapanıştan sonra 590 / 591 810 ≠ K yılı (N-07) 800 + eşleştirme 0']
+     test_ret_nedenleri_kumesi_durdurmayan_girmez: -  ('DEVIR_KDV_MAHSUBU', ['DEVIR_KDV_MAHSUBU'])]
+     test_s168_b16_eslestirme_590_devir: AssertionError: False is not true : s168-b16-eslestirme-590-devir [A] devir değişmezi: {'tek_acilis_fisi': [], 'arsiv_6_7_sifir': [], 'arsiv_153_dss': [], 'kapanis_acilis': [], 'g_eslesme': [], 'yeni_gt_sifir': [], 'modul_esitligi': [], 'modul_defter_arsiv': [], 'hareket_sayisi': [], 'm3_tek_satir': [], 'm12_k_oncesi_satir': [], 'm13_ayri': [], 'm5_miktar': [], 'm2_gecikmis_ayni': [], 'm4_m6_kapan
+[421] B145b İ16-8: önceki yılın eşleştirme 590'ında susmaz — ÖLDÜ (3/323)
+     test_KD18_590_yalniz_K_yili_degismezinin_disi: AssertionError: False is not true : ['kapanıştan sonra 590 / 591 810 ≠ K yılı (N-07) 800 + eşleştirme 0']
+     test_ret_nedenleri_kumesi_durdurmayan_girmez: -  ('DEVIR_KDV_MAHSUBU', ['DEVIR_KDV_MAHSUBU'])]
+     test_B16_onceki_yil_eslestirme_590_susar: AssertionError: AssertionError not raised
+[422] B146 İ16-9 S-SONDA-K1 = B: fazla fiş yerine yeni fiş önerilir — ÖLDÜ (3/323)
+     test_KD18_590_yalniz_K_yili_degismezinin_disi: AssertionError: False is not true : ['kapanıştan sonra 590 / 591 810 ≠ K yılı (N-07) 800 + eşleştirme 0']
+     test_ret_nedenleri_kumesi_durdurmayan_girmez: -  ('DEVIR_KDV_MAHSUBU', ['DEVIR_KDV_MAHSUBU'])]
+     test_s169_b16_kural_farki_fazla_fis:  : s169-b16-kural-farki-fazla-fis [A] kfo2/oneri
+[423] B146b İ16-9: kısmi farkta öneri yok — ÖLDÜ (3/323)
+     test_KD18_590_yalniz_K_yili_degismezinin_disi: AssertionError: False is not true : ['kapanıştan sonra 590 / 591 810 ≠ K yılı (N-07) 800 + eşleştirme 0']
+     test_ret_nedenleri_kumesi_durdurmayan_girmez: -  ('DEVIR_KDV_MAHSUBU', ['DEVIR_KDV_MAHSUBU'])]
+     test_B16_kural_farki_onerisi_kismi_fark_fisi: + fark_fisi
+[424] B146c İ16-9: yedekten (2.5.1) kilit açma da S-KD2-3 reddine uğrar — ÖLDÜ (4/323)
+     test_KD18_590_yalniz_K_yili_degismezinin_disi: AssertionError: False is not true : ['kapanıştan sonra 590 / 591 810 ≠ K yılı (N-07) 800 + eşleştirme 0']
+     test_ret_nedenleri_kumesi_durdurmayan_girmez: -  ('DEVIR_KDV_MAHSUBU', ['DEVIR_KDV_MAHSUBU'])]
+     test_B16_kural_farki_onerisi_kismi_fark_fisi: + fark_fisi
+     test_s169_b16_kural_farki_fazla_fis:  : s169-b16-kural-farki-fazla-fis [A] kfo2/oneri
+[425] B147 İ16-10 S-DKA611-1 = B: eski kilitteki Excel kartında ödenen Kayıt Tarihi'nde — ÖLDÜ (3/323)
+     test_KD18_590_yalniz_K_yili_degismezinin_disi: AssertionError: False is not true : ['kapanıştan sonra 590 / 591 810 ≠ K yılı (N-07) 800 + eşleştirme 0']
+     test_ret_nedenleri_kumesi_durdurmayan_girmez: -  ('DEVIR_KDV_MAHSUBU', ['DEVIR_KDV_MAHSUBU'])]
+     test_s170a_b16_excel_eski_kural_kilit: AssertionError: 180000 != 240000 : s170a-b16-excel-eski-kural-kilit [A] mz_k/satirlar/120|C1/bakiye
+[426] B148 İ16-11 S-YEN-1 = B: kısmi düşüşte çakışma yok (eski M9 A) — ÖLDÜ (5/323)
+     test_KD18_590_yalniz_K_yili_degismezinin_disi: AssertionError: False is not true : ['kapanıştan sonra 590 / 591 810 ≠ K yılı (N-07) 800 + eşleştirme 0']
+     test_ret_nedenleri_kumesi_durdurmayan_girmez: -  ('DEVIR_KDV_MAHSUBU', ['DEVIR_KDV_MAHSUBU'])]
+     test_B16_yenile_bag_eski_kalani_asiyordu_susar: AssertionError: AssertionError not raised
+     test_s171_b16_yenile_tahsilat_cakismasi: + ['DEVIR_YENILE_CAKISMA'] : s171-b16-yenile-tahsilat-cakismasi [A] redler
+     test_s45_m2_devirde_gecikmis_ayni: + ['DEVIR_YENILE_CAKISMA'] : s45-m2-devirde-gecikmis-ayni [A] redler
+[427] B148b İ16-11: çakışmada Yenile kabul — ÖLDÜ (5/323)
+     test_KD18_590_yalniz_K_yili_degismezinin_disi: AssertionError: False is not true : ['kapanıştan sonra 590 / 591 810 ≠ K yılı (N-07) 800 + eşleştirme 0']
+     test_ret_nedenleri_kumesi_durdurmayan_girmez: -  ('DEVIR_KDV_MAHSUBU', ['DEVIR_KDV_MAHSUBU'])]
+     test_s171_b16_yenile_tahsilat_cakismasi: + ['DEVIR_YENILE_CAKISMA'] : s171-b16-yenile-tahsilat-cakismasi [A] redler
+     test_s28_devri_yenile_kg7: + ['DEVIR_YENILE_CAKISMA'] : s28-devri-yenile-kg7 [A] redler
+     test_s45_m2_devirde_gecikmis_ayni: AssertionError: senaryo hatası: S-YEN-1 — fatura:F1: bağlı tahsilatlar (25000) eski kalanı (20000) zaten aşıyordu; düzeltilen kalanın (16000) altına düşmenin bu hâli kararda yok — kâhin susar (README İ16-11)
+[428] B148c İ16-11: silinmiş tahsilat bağ sayar (kâhinin eski hatası) — ÖLDÜ (3/323)
+     test_KD18_590_yalniz_K_yili_degismezinin_disi: AssertionError: False is not true : ['kapanıştan sonra 590 / 591 810 ≠ K yılı (N-07) 800 + eşleştirme 0']
+     test_ret_nedenleri_kumesi_durdurmayan_girmez: -  ('DEVIR_KDV_MAHSUBU', ['DEVIR_KDV_MAHSUBU'])]
+     test_s171_b16_yenile_tahsilat_cakismasi: + ['DEVIR_YENILE_CAKISMA'] : s171-b16-yenile-tahsilat-cakismasi [A] redler
+[429] B148d İ16-11: bağ eski kalanı aşıyorduysa susmaz — ÖLDÜ (3/323)
+     test_KD18_590_yalniz_K_yili_degismezinin_disi: AssertionError: False is not true : ['kapanıştan sonra 590 / 591 810 ≠ K yılı (N-07) 800 + eşleştirme 0']
+     test_ret_nedenleri_kumesi_durdurmayan_girmez: -  ('DEVIR_KDV_MAHSUBU', ['DEVIR_KDV_MAHSUBU'])]
+     test_B16_yenile_bag_eski_kalani_asiyordu_susar: AssertionError: AssertionError not raised
+[430] B149 İ16-13 M2: devirli dosyada arşivdeki belgenin kesileni kurulmaz — ÖLDÜ (4/323)
+     test_KD18_590_yalniz_K_yili_degismezinin_disi: AssertionError: False is not true : ['kapanıştan sonra 590 / 591 810 ≠ K yılı (N-07) 800 + eşleştirme 0']
+     test_ret_nedenleri_kumesi_durdurmayan_girmez: -  ('DEVIR_KDV_MAHSUBU', ['DEVIR_KDV_MAHSUBU'])]
+     test_B16_rastgele_tohum_ekleri: AssertionError: False is not true : {'tek_acilis_fisi': [], 'arsiv_6_7_sifir': [], 'arsiv_153_dss': [], 'kapanis_acilis': [], 'g_eslesme': [], 'yeni_gt_sifir': [], 'modul_esitligi': [], 'modul_defter_arsiv': [], 'm3_tek_satir': [], 'm12_k_oncesi_satir': [], 'm13_ayri': [], 'm5_miktar': [], 'm2_gecikmis_ayni': ["C8@2027-01-28: devirli [('2026-12-20', 25000), ('2027-02-05', 30000)] ≠ devirsiz [('202
+     test_s137d_kd2_mahsup_kilit_K_iken_yazildi:  : s137d-kd2-mahsup-kilit-K-iken-yazildi [A] ak/1/k
+[431] B149b İ16-13: devirli kurulmayan birleşimde susmaz — ÖLDÜ (3/323)
+     test_KD18_590_yalniz_K_yili_degismezinin_disi: AssertionError: False is not true : ['kapanıştan sonra 590 / 591 810 ≠ K yılı (N-07) 800 + eşleştirme 0']
+     test_ret_nedenleri_kumesi_durdurmayan_girmez: -  ('DEVIR_KDV_MAHSUBU', ['DEVIR_KDV_MAHSUBU'])]
+     test_B16_devirli_mahsup_kismen_acik_belge_susar: AssertionError: AssertionError not raised
+[432] B149c İ16-13: avanslı carinin gecikmişi susmaz (iki okumadan biri seçilir) — ÖLDÜ (3/323)
+     test_KD18_590_yalniz_K_yili_degismezinin_disi: AssertionError: False is not true : ['kapanıştan sonra 590 / 591 810 ≠ K yılı (N-07) 800 + eşleştirme 0']
+     test_ret_nedenleri_kumesi_durdurmayan_girmez: -  ('DEVIR_KDV_MAHSUBU', ['DEVIR_KDV_MAHSUBU'])]
+     test_B16_rastgele_tohum_ekleri: AssertionError: ('İ16-13-gecikmis', 'C8', 'gec_son') not found in []
+[433] B150 İ16-16 S-SUR7-2 = B: Excel önceden ödeneni Kayıt Tarihi döneminde — ÖLDÜ (4/323)
+     test_KD18_590_yalniz_K_yili_degismezinin_disi: AssertionError: False is not true : ['kapanıştan sonra 590 / 591 810 ≠ K yılı (N-07) 800 + eşleştirme 0']
+     test_ret_nedenleri_kumesi_durdurmayan_girmez: -  ('DEVIR_KDV_MAHSUBU', ['DEVIR_KDV_MAHSUBU'])]
+     test_s170a_b16_excel_eski_kural_kilit: AssertionError: 60000 != 0 : s170a-b16-excel-eski-kural-kilit [A] dt_haz/tahsilat
+     test_s170b_b16_excel_yeni_kural_kilit: AssertionError: 60000 != 0 : s170b-b16-excel-yeni-kural-kilit [A] dt_haz/tahsilat
+# tests 28
+# pass 28
+# fail 0
+cikis 0

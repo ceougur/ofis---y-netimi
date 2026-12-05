@@ -115,7 +115,7 @@ describe("D3 tur 4 — aynı yıl ikinci kez devredilemez (bu yıl / sonraki yı
     assert.equal(ileti.neOldu, "2026 yılı 10.02.2027 tarihinde zaten devredilmiş; şirketin 2026 arşivi kayıtlı.", "gün sunucunun sahte saatinden (10.02.2027)");
     assert.match(ileti.neden, /yalnız bir kez devredilir/);
     assert.ok(ileti.neYapmali.some(step => /Devri Yenile/.test(step)) && ileti.neYapmali.some(step => /Devri Geri Al/.test(step)), ileti.neYapmali.join(" | "));
-    assert.equal(ileti.nereye.ekran, "Ayarlar › Yıl Sonu Devri");
+    assert.equal(ileti.nereye.ekran, "Yönetim › Yıl Sonu Devri");
     katalogaYaz("devir-d3-ikinci", "API + D4 benzetimi (makeArchive): 2026 devredilmiş, K 31.12.2026", ileti);
   });
 

@@ -1,0 +1,1 @@
+taban t252-d4c2-taban (361f50fd5), seyrek kopya /dev/shm/d4c2-eski/kod; komut: TZ=<tz> HUKUK_LICENSE_URL=http://127.0.0.1:9 node --test test/devir-d4c2-geri-al-sayim.test.mjs test/devir-d4c2-b1-bag.test.mjs; çıkış 1 (iki TZ), tests 6 pass 2 fail 4

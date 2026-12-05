@@ -205,6 +205,14 @@ const readManifest = dir => {
 };
 
 /** Şirketin devir yedekleri (yenisi önce). Yarım (.yaziliyor) klasör "yarım" durumuyla gelir; bildirgesi okunamayan "bozuk". Hiçbir dosyaya dokunmaz. */
+// 2.5.2 D4c TUR 2 (D (7); D5 yeniden koşusu — DÜŞÜK): ekranda ham klasör adı yerine işin adı, yılı, alındığı gün / saat ve alan kişi ("Devir Öncesi Yedek · 2026 · 05.01.2027 10:00 · Yönetici").
+const pad2 = value => String(value).padStart(2, "0");
+export function devirBackupTitle({ label = "", year = "", createdAt = "", createdBy = null } = {}) {
+  const kind = String(label).startsWith("devri-yenile-oncesi") ? "Devri Yenile Öncesi Yedek" : String(label).startsWith("devri-geri-al-oncesi") ? "Devri Geri Al Öncesi Yedek" : "Devir Öncesi Yedek";
+  const at = createdAt ? new Date(createdAt) : null;
+  const when = at && !Number.isNaN(at.getTime()) ? `${pad2(at.getDate())}.${pad2(at.getMonth() + 1)}.${at.getFullYear()} ${pad2(at.getHours())}:${pad2(at.getMinutes())}` : "";
+  return [kind, year ? String(year) : "", when, createdBy?.name || ""].filter(Boolean).join(" · ");
+}
 export function listDevirBackups(companyBackupDir) {
   const root = devirBackupRoot(companyBackupDir);
   let entries = [];
@@ -219,7 +227,7 @@ export function listDevirBackups(companyBackupDir) {
       if (entry.name.endsWith(".yaziliyor")) return { name: entry.name.slice(0, -".yaziliyor".length), state: "yarim", dir };
       const manifest = readManifest(dir);
       if (!manifest) return { name: entry.name, state: "bozuk", dir };
-      return { name: manifest.name, state: "tamam", dir, label: manifest.label, year: manifest.year, runId: manifest.runId, company: manifest.company, createdAt: manifest.createdAt, createdBy: manifest.createdBy, size: manifest.size, files: manifest.files.length, included: manifest.included, database: manifest.database };
+      return { name: manifest.name, state: "tamam", dir, label: manifest.label, title: devirBackupTitle(manifest), year: manifest.year, runId: manifest.runId, company: manifest.company, createdAt: manifest.createdAt, createdBy: manifest.createdBy, size: manifest.size, files: manifest.files.length, included: manifest.included, database: manifest.database };
     })
     .sort((a, b) => (a.name < b.name ? 1 : a.name > b.name ? -1 : 0));
 }

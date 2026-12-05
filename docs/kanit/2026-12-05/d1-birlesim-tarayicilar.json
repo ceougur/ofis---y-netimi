@@ -1,0 +1,32 @@
+{
+  "ad": "d1-birlesim-tarayicilar",
+  "komut": "node --test --test-reporter=tap test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/yazim-duzeni.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs test/devir-d5t2-saf.test.mjs",
+  "commit": "516516163699196a82feeb7e288ced716f456c79",
+  "dal": "claude/epic-thompson-w0lc2l",
+  "kirli": 1098,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T14:24:28.517Z",
+  "sure_sn": 24.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 168,
+    "gecen": 168,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-05/d1-birlesim-tarayicilar.log",
+  "klasor": "/home/user/ofis---y-netimi",
+  "ham_cikti_sha256": "d2e84cb680cf1f520c4d3ea5472e95dbc372189a77442749a3c498d97aea1e92",
+  "ham_cikti_bayt": 38925
+}

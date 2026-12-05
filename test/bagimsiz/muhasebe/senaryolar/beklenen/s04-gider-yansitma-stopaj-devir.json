@@ -172,7 +172,7 @@
        "100": 4970000
       },
       "I.H": {
-       "191": 80000
+       "190": 80000
       },
       "II.D": {
        "255": 300000
@@ -197,7 +197,6 @@
      "gecmis_yillar_kar": 0,
      "gecmis_yillar_zarar": 0,
      "kesin_degil": [
-      "ONCEKI_YIL_KDV_MAHSUBU_YAPILMAMIS:2026-05",
       "TAMAMLANMAMIS_ACILIS"
      ],
      "onceki_yil_dagitilmamis": {
@@ -216,7 +215,7 @@
      "K": "2026-12-31",
      "acilis": {
       "N13": {
-       "191@2026-05": 80000,
+       "190": 80000,
        "255": 300000,
        "360": -200000,
        "519": -1360000,
@@ -325,7 +324,7 @@
      },
      "arsiv_kapanis": {
       "100": 4970000,
-      "191": 80000,
+      "190": 80000,
       "255": 300000,
       "320|T1": -530000,
       "320|T2": -800000,
@@ -366,7 +365,7 @@
      "secenek": "borc_alacak",
      "yeni_acilis": {
       "100": 4970000,
-      "191": 80000,
+      "190": 80000,
       "255": 300000,
       "320|T1": -530000,
       "320|T2": -800000,
@@ -447,9 +446,15 @@
        "borc": 5000000,
        "devir": 0
       },
-      "191": {
+      "190": {
        "alacak": 0,
        "bakiye": 80000,
+       "borc": 80000,
+       "devir": 0
+      },
+      "191": {
+       "alacak": 80000,
+       "bakiye": 0,
        "borc": 80000,
        "devir": 0
       },
@@ -558,9 +563,15 @@
        "borc": 5000000,
        "devir": 0
       },
-      "191": {
+      "190": {
        "alacak": 0,
        "bakiye": 80000,
+       "borc": 80000,
+       "devir": 0
+      },
+      "191": {
+       "alacak": 80000,
+       "bakiye": 0,
        "borc": 80000,
        "devir": 0
       },
@@ -675,18 +686,30 @@
      },
      "son": "2026-12-31",
      "toplam": {
-      "alacak": 12460000,
+      "alacak": 12540000,
       "bakiye": 0,
-      "borc": 12460000,
+      "borc": 12540000,
       "devir": 0
      }
     }
    },
    "redler": [
     {
+     "aylar": [
+      "2026-05"
+     ],
+     "kod": "DEVIR_KDV_MAHSUBU",
+     "neden": "DEVIR_KDV_MAHSUBU: 2026-05",
+     "nedenler": [
+      "DEVIR_KDV_MAHSUBU"
+     ],
+     "olay": 10,
+     "tur": "devir"
+    },
+    {
      "kod": "KDV_MAHSUP_BOS",
      "neden": "2027-01",
-     "olay": 14,
+     "olay": 16,
      "tur": "kdv_mahsup"
     }
    ]

@@ -30,6 +30,7 @@ import { CHART, stockOpeningValue } from "../lib/general-ledger.mjs";
 import { INVOICE_KINDS } from "../lib/invoice-math.mjs";
 import { DETAIL_HEADERS, detailedStatement, projectColumns } from "../lib/statement-detail.mjs";
 import { reconcileReceivables } from "../lib/receivable-aging.mjs";
+import { devirOpenInvoiceItems } from "../lib/devir/open-items.mjs";
 import { DOUBTFUL_REASONS, DOUBTFUL_STATUS_LABELS } from "../lib/doubtful-gl.mjs";
 import { NO_GROUP, accountGroupIndex, groupChoice, groupTreeOf, matchesGroup } from "../lib/account-groups.mjs";
 import { COLLECTION_LABELS, COLLECTION_WAYS } from "../lib/account-collections.mjs";
@@ -2069,8 +2070,14 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
           if (item.side !== "sale") continue;
           items.push({ accountId: item.accountId, key: item.accountId, name: names.get(item.accountId) || item.accountName, date: item.dueDate, amount: item.open });
         }
+        // 2.5.2 D4c TUR 3 (B5; 'Faturasız' sütunu): devirli dosyada K'de açık kalan satış faturasının yeni yıldaki kalemi (lib/devir/open-items.mjs) faturanın kalemi gibi — asıl
+        // vadesiyle, kalan tek borç sırasından; faturasız dağıtımına GİRMEZ (skip). Önceden kalem 'Faturasız Alacak' sütununa düşüyor, bağsız tahsilatın payı da yanlış kaleme
+        // gidiyordu. Dilim tarihi D4a TUR 13'ün kuralıyla aynı (asıl vade). Devirsiz dosyada liste boş, skip verilmez → sonuç AYNEN.
+        const devirItems = invoices()?.allEntryStates ? devirOpenInvoiceItems(store, day, { entryStates: () => invoices().allEntryStates() }).filter(item => item.side === "sale") : [];
+        for (const item of devirItems) items.push({ accountId: item.accountId, key: item.accountId, name: names.get(item.accountId) || item.accountName, date: item.dueDate, amount: item.open });
         const live = accounts()?.list ? accounts().list(admin, { status: "all" }).accounts : [];
-        const settled = reconcileReceivables(store, { accounts: live.map(account => ({ id: account.id, name: account.name, balance: account.balance })), items, day });
+        const skip = devirItems.length ? new Set(devirItems.map(item => item.id)) : null;
+        const settled = reconcileReceivables(store, { accounts: live.map(account => ({ id: account.id, name: account.name, balance: account.balance })), items, day, ...(skip ? { skip } : {}) });
         for (const item of settled.items) add(item.key, item.name, lateOf(item.date), item.amount);
         for (const item of settled.unbilled) {
           add(item.accountId, item.name, lateOf(item.date), item.amount);
@@ -2629,7 +2636,10 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
       build(query) {
         const day = today();
         // v2.1.0 (K1): iade belgesinin açığı da (satıştan iade: müşterinin alacağı → Açık Borç; alıştan iade: tedarikçinin borcu → Açık Alacak).
-        const list = (invoices()?.openItems ? invoices().openItems(day, { returns: true }) : []).filter(item => !query.account || item.accountId === query.account).sort((a, b) => a.days - b.days);
+        // 2.5.2 D4c TUR 3 (B5): devirli dosyada K'de açık kalan faturanın yeni yıldaki kalemi de (lib/devir/open-items.mjs) — devirsiz eşdeğeriyle aynı satır ve özet. Devirsizde AYNEN.
+        const own = invoices()?.openItems ? invoices().openItems(day, { returns: true }) : [];
+        const devirItems = invoices()?.allEntryStates ? devirOpenInvoiceItems(store, day, { entryStates: () => invoices().allEntryStates() }) : [];
+        const list = (devirItems.length ? [...own, ...devirItems] : own).filter(item => !query.account || item.accountId === query.account).sort((a, b) => a.days - b.days);
         const bucket = days => (days >= 0 ? "Vadesi Gelmemiş" : days >= -30 ? "1–30 Gün" : days >= -60 ? "31–60 Gün" : days >= -90 ? "61–90 Gün" : "90+ Gün");
         const sum = side => roundMoney(list.filter(item => item.side === side).reduce((total, item) => total + item.open, 0));
         return {

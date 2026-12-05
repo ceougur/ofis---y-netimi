@@ -29,9 +29,9 @@
   const shownLabel = company => (HOF.archiveYear ? archiveLabel(company, HOF.archiveYear) : company.label);
   async function loadArchives() {
     const can = (HOF.permissionsFull || HOF.user?.permissions || []).includes("system.manage");
-    if (!can) return;
     try {
-      archives = (await HOF.api("/api/admin/devir/archives")).archives || [];
+      // 2.5.2 D5 TUR 2: yönetici olmayan kullanıcıya salt okunur arşiv bilgisi ucu (arsiv-bilgi — yalnız görebildiği şirketler; arşiv satırı yazma yetkisi doğurmaz).
+      archives = (await HOF.api(can ? "/api/admin/devir/archives" : "/api/admin/devir/arsiv-bilgi")).archives || [];
     } catch {
       archives = [];
     }

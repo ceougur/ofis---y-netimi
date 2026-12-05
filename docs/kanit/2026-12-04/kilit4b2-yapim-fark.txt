@@ -1,0 +1,95 @@
+KİLİT TUR 4b-2 — cari kâhini YAPIM AŞAMASI listesi: eski (taban 2ba45eee1) ↔ yeni (--yapim-asamasi-yaz, TZ=UTC, kod cbf8fe2bf; elle etiketler sonra). Kâhin koşusunun son özet satırları (YAZILDI / ESKİ LİSTEYLE FARK) günlükte YOK — süreç process.exit ile borudan çıkarken kesildi; dosya yazıldı (git farkı), fark bu dökümle okundu (scratchpad yapim-fark.py).
+
+=== ÜRETİCİNİN ÇIKTISI (elle etiketten ÖNCE) ===
+eski kayıt 640 yeni kayıt 611
+eski paket sayımı {'Gider Ödemesi (GÖ)': 245, 'Ç5-C': 353, 'eşleme': 6, 'K1–K5 birleşik tur': 5, 'KİLİT TUR 4b-2: S-KLDK-2': 17, 'KİLİT TUR 4b-2: S-K3-1': 12, 'Cari kâhini 36': 2}
+yeni paket sayımı {'Gider Ödemesi (GÖ)': 245, 'Ç5-C': 351, 'Ç5-B tur 2': 2, 'K1–K5 birleşik tur': 5, 'KİLİT TUR 4b-2: S-KLDK-2': 6, 'Cari kâhini 36': 2}
+
+== KAPANAN (eskide var, yenide yok) ==
+ - d71-c5c-mahsup-kilit-komsular adim:mm:neden | paket: eşleme | program: "kod:yok" | kâhin: "S-KSEML-1"
+ - d74-c5c-kseml-mahsup-acik-siniri adim:n1m:neden | paket: eşleme | program: "kod:yok" | kâhin: "S-KSEML-1"
+ - d74-c5c-kseml-mahsup-acik-siniri adim:n3m:neden | paket: eşleme | program: "kod:yok" | kâhin: "S-KSEML-1"
+ - d74-c5c-kseml-mahsup-acik-siniri adim:n4m1:neden | paket: eşleme | program: "kod:yok" | kâhin: "S-KSEML-1"
+ - d74-c5c-kseml-mahsup-acik-siniri adim:n5m1:neden | paket: eşleme | program: "kod:yok" | kâhin: "S-KSEML-1"
+ - d74-c5c-kseml-mahsup-acik-siniri adim:n7m:neden | paket: eşleme | program: "kod:yok" | kâhin: "S-KSEML-1"
+ - d75-c5c-kilit-ileri-zincir k1:fatura:MHA:acik | paket: KİLİT TUR 4b-2: S-K3-1 | program: 1000000 | kâhin: 0
+ - d75-c5c-kilit-ileri-zincir k1:fatura:MHA:gosterilen | paket: KİLİT TUR 4b-2: S-K3-1 | program: 1000000 | kâhin: 0
+ - d75-c5c-kilit-ileri-zincir k1:fatura:MHA:liste:gosterilen | paket: KİLİT TUR 4b-2: S-K3-1 | program: 1000000 | kâhin: 0
+ - d75-c5c-kilit-ileri-zincir k1:fatura:MHF3:acik | paket: KİLİT TUR 4b-2: S-K3-1 | program: 1000000 | kâhin: 0
+ - d75-c5c-kilit-ileri-zincir k1:fatura:MHF3:gosterilen | paket: KİLİT TUR 4b-2: S-K3-1 | program: 1000000 | kâhin: 0
+ - d75-c5c-kilit-ileri-zincir k1:fatura:MHF3:liste:gosterilen | paket: KİLİT TUR 4b-2: S-K3-1 | program: 1000000 | kâhin: 0
+ - d75-c5c-kilit-ileri-zincir k2:fatura:MHA:acik | paket: KİLİT TUR 4b-2: S-K3-1 | program: 1000000 | kâhin: 0
+ - d75-c5c-kilit-ileri-zincir k2:fatura:MHA:gosterilen | paket: KİLİT TUR 4b-2: S-K3-1 | program: 1000000 | kâhin: 0
+ - d75-c5c-kilit-ileri-zincir k2:fatura:MHA:liste:gosterilen | paket: KİLİT TUR 4b-2: S-K3-1 | program: 1000000 | kâhin: 0
+ - d75-c5c-kilit-ileri-zincir k2:fatura:MHF3:acik | paket: KİLİT TUR 4b-2: S-K3-1 | program: 1000000 | kâhin: 0
+ - d75-c5c-kilit-ileri-zincir k2:fatura:MHF3:gosterilen | paket: KİLİT TUR 4b-2: S-K3-1 | program: 1000000 | kâhin: 0
+ - d75-c5c-kilit-ileri-zincir k2:fatura:MHF3:liste:gosterilen | paket: KİLİT TUR 4b-2: S-K3-1 | program: 1000000 | kâhin: 0
+ - d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade k1:cari:S:gecikmis | paket: KİLİT TUR 4b-2: S-KLDK-2 | program: 30000 | kâhin: 0
+ - d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade k1:fatura:SKF2:acik | paket: KİLİT TUR 4b-2: S-KLDK-2 | program: 30000 | kâhin: 0
+ - d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade k1:fatura:SKF2:gosterilen | paket: KİLİT TUR 4b-2: S-KLDK-2 | program: 30000 | kâhin: 0
+ - d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade k1:fatura:SKF2:liste:gosterilen | paket: KİLİT TUR 4b-2: S-KLDK-2 | program: 30000 | kâhin: 0
+ - d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade k1:fatura:SKF:acik | paket: KİLİT TUR 4b-2: S-KLDK-2 | program: 30000 | kâhin: 60000
+ - d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade k1:fatura:SKF:kartta | paket: KİLİT TUR 4b-2: S-KLDK-2 | program: 30000 | kâhin: 60000
+ - d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade k1:kart:KS:kalan | paket: KİLİT TUR 4b-2: S-KLDK-2 | program: 30000 | kâhin: 60000
+ - d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade k1:kart:KS:odenen | paket: KİLİT TUR 4b-2: S-KLDK-2 | program: 30000 | kâhin: 0
+ - d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade k1:kart:KS:taksit1:odenen | paket: KİLİT TUR 4b-2: S-KLDK-2 | program: 20000 | kâhin: 0
+ - d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade k1:kart:KS:taksit2:odenen | paket: KİLİT TUR 4b-2: S-KLDK-2 | program: 10000 | kâhin: 0
+ - d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade k1:takvim:fatura:SKF2 | paket: KİLİT TUR 4b-2: S-KLDK-2 | program: {"amount": 30000, "direction": "in"} | kâhin: "yok"
+
+== YENİ (yenide var, eskide yok) ==
+
+== DEĞERİ / PAKETİ DEĞİŞEN ==
+ ~ d64-c5c-s260-yeni-kart-siniri k1:cari:SA:gecikmis | alanlar: ['not', 'paket'] | paket: Ç5-C → Ç5-B tur 2 | program: 70000 → 70000 | not: 
+ ~ d64-c5c-s260-yeni-kart-siniri k1:cari:SD:gecikmis | alanlar: ['not', 'paket'] | paket: Ç5-C → Ç5-B tur 2 | program: 60000 → 60000 | not: 
+
+paket listesi eski: ['Ç5-A', 'Ç5-B tur 2', 'Ç5-C', 'eşleme', 'Ç7b', 'S255 izleyen tur 4', 'Değersiz sınırı tur 2', 'Kilit paketi', 'Cari kâhini 34', 'Mahsup Et sınırı (soru)', 'Cari kâhini 35', 'K1–K5 birleşik tur', 'Gider Ödemesi (GÖ)', 'KİLİT TUR 4b-2: S-KLDK-2', 'KİLİT TUR 4b-2: S-K3-1', 'Cari kâhini 36', 'AYRIŞTIRILMADI']
+paket listesi yeni: ['Ç5-A', 'Ç5-B tur 2', 'Ç5-C', 'eşleme', 'Ç7b', 'S255 izleyen tur 4', 'Değersiz sınırı tur 2', 'Kilit paketi', 'Cari kâhini 34', 'Mahsup Et sınırı (soru)', 'Cari kâhini 35', 'K1–K5 birleşik tur', 'Gider Ödemesi (GÖ)', 'KİLİT TUR 4b-2: S-KLDK-2', 'KİLİT TUR 4b-2: S-K3-1', 'Cari kâhini 36', 'AYRIŞTIRILMADI']
+
+=== ELLE ETİKETTEN SONRA (depodaki liste) ===
+eski kayıt 640 yeni kayıt 611
+eski paket sayımı {'Gider Ödemesi (GÖ)': 245, 'Ç5-C': 353, 'eşleme': 6, 'K1–K5 birleşik tur': 5, 'KİLİT TUR 4b-2: S-KLDK-2': 17, 'KİLİT TUR 4b-2: S-K3-1': 12, 'Cari kâhini 36': 2}
+yeni paket sayımı {'Gider Ödemesi (GÖ)': 245, 'Ç5-C': 353, 'K1–K5 birleşik tur': 11, 'Cari kâhini 36': 2}
+
+== KAPANAN (eskide var, yenide yok) ==
+ - d71-c5c-mahsup-kilit-komsular adim:mm:neden | paket: eşleme | program: "kod:yok" | kâhin: "S-KSEML-1"
+ - d74-c5c-kseml-mahsup-acik-siniri adim:n1m:neden | paket: eşleme | program: "kod:yok" | kâhin: "S-KSEML-1"
+ - d74-c5c-kseml-mahsup-acik-siniri adim:n3m:neden | paket: eşleme | program: "kod:yok" | kâhin: "S-KSEML-1"
+ - d74-c5c-kseml-mahsup-acik-siniri adim:n4m1:neden | paket: eşleme | program: "kod:yok" | kâhin: "S-KSEML-1"
+ - d74-c5c-kseml-mahsup-acik-siniri adim:n5m1:neden | paket: eşleme | program: "kod:yok" | kâhin: "S-KSEML-1"
+ - d74-c5c-kseml-mahsup-acik-siniri adim:n7m:neden | paket: eşleme | program: "kod:yok" | kâhin: "S-KSEML-1"
+ - d75-c5c-kilit-ileri-zincir k1:fatura:MHA:acik | paket: KİLİT TUR 4b-2: S-K3-1 | program: 1000000 | kâhin: 0
+ - d75-c5c-kilit-ileri-zincir k1:fatura:MHA:gosterilen | paket: KİLİT TUR 4b-2: S-K3-1 | program: 1000000 | kâhin: 0
+ - d75-c5c-kilit-ileri-zincir k1:fatura:MHA:liste:gosterilen | paket: KİLİT TUR 4b-2: S-K3-1 | program: 1000000 | kâhin: 0
+ - d75-c5c-kilit-ileri-zincir k1:fatura:MHF3:acik | paket: KİLİT TUR 4b-2: S-K3-1 | program: 1000000 | kâhin: 0
+ - d75-c5c-kilit-ileri-zincir k1:fatura:MHF3:gosterilen | paket: KİLİT TUR 4b-2: S-K3-1 | program: 1000000 | kâhin: 0
+ - d75-c5c-kilit-ileri-zincir k1:fatura:MHF3:liste:gosterilen | paket: KİLİT TUR 4b-2: S-K3-1 | program: 1000000 | kâhin: 0
+ - d75-c5c-kilit-ileri-zincir k2:fatura:MHA:acik | paket: KİLİT TUR 4b-2: S-K3-1 | program: 1000000 | kâhin: 0
+ - d75-c5c-kilit-ileri-zincir k2:fatura:MHA:gosterilen | paket: KİLİT TUR 4b-2: S-K3-1 | program: 1000000 | kâhin: 0
+ - d75-c5c-kilit-ileri-zincir k2:fatura:MHA:liste:gosterilen | paket: KİLİT TUR 4b-2: S-K3-1 | program: 1000000 | kâhin: 0
+ - d75-c5c-kilit-ileri-zincir k2:fatura:MHF3:acik | paket: KİLİT TUR 4b-2: S-K3-1 | program: 1000000 | kâhin: 0
+ - d75-c5c-kilit-ileri-zincir k2:fatura:MHF3:gosterilen | paket: KİLİT TUR 4b-2: S-K3-1 | program: 1000000 | kâhin: 0
+ - d75-c5c-kilit-ileri-zincir k2:fatura:MHF3:liste:gosterilen | paket: KİLİT TUR 4b-2: S-K3-1 | program: 1000000 | kâhin: 0
+ - d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade k1:cari:S:gecikmis | paket: KİLİT TUR 4b-2: S-KLDK-2 | program: 30000 | kâhin: 0
+ - d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade k1:fatura:SKF2:acik | paket: KİLİT TUR 4b-2: S-KLDK-2 | program: 30000 | kâhin: 0
+ - d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade k1:fatura:SKF2:gosterilen | paket: KİLİT TUR 4b-2: S-KLDK-2 | program: 30000 | kâhin: 0
+ - d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade k1:fatura:SKF2:liste:gosterilen | paket: KİLİT TUR 4b-2: S-KLDK-2 | program: 30000 | kâhin: 0
+ - d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade k1:fatura:SKF:acik | paket: KİLİT TUR 4b-2: S-KLDK-2 | program: 30000 | kâhin: 60000
+ - d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade k1:fatura:SKF:kartta | paket: KİLİT TUR 4b-2: S-KLDK-2 | program: 30000 | kâhin: 60000
+ - d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade k1:kart:KS:kalan | paket: KİLİT TUR 4b-2: S-KLDK-2 | program: 30000 | kâhin: 60000
+ - d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade k1:kart:KS:odenen | paket: KİLİT TUR 4b-2: S-KLDK-2 | program: 30000 | kâhin: 0
+ - d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade k1:kart:KS:taksit1:odenen | paket: KİLİT TUR 4b-2: S-KLDK-2 | program: 20000 | kâhin: 0
+ - d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade k1:kart:KS:taksit2:odenen | paket: KİLİT TUR 4b-2: S-KLDK-2 | program: 10000 | kâhin: 0
+ - d79-c5c-s-kldk-2-kilitten-sonra-bagli-iade k1:takvim:fatura:SKF2 | paket: KİLİT TUR 4b-2: S-KLDK-2 | program: {"amount": 30000, "direction": "in"} | kâhin: "yok"
+
+== YENİ (yenide var, eskide yok) ==
+
+== DEĞERİ / PAKETİ DEĞİŞEN ==
+ ~ d71-c5c-mahsup-kilit-komsular k1:kart:KIK:taksit1:odenen | alanlar: ['not', 'paket'] | paket: KİLİT TUR 4b-2: S-KLDK-2 → K1–K5 birleşik tur | program: 0 → 0 | not: İKİ PAKET (KİLİT TUR 4b-2, 04.12.2026, BM-DKKCSE-1 DÜŞÜK-6): S-KLDK-2'nin tek borç sırası kısmı bu turda yazıldı (d79 kapandı); bu senaryoda kalan fark kartın iade KAYDEDİLİRKEN küçülmesi (iadenin kes
+ ~ d71-c5c-mahsup-kilit-komsular k1:kart:KIK:taksit2:odenen | alanlar: ['not', 'paket'] | paket: KİLİT TUR 4b-2: S-KLDK-2 → K1–K5 birleşik tur | program: "okunamadı" → "okunamadı" | not: İKİ PAKET (KİLİT TUR 4b-2, 04.12.2026, BM-DKKCSE-1 DÜŞÜK-6): S-KLDK-2'nin tek borç sırası kısmı bu turda yazıldı (d79 kapandı); bu senaryoda kalan fark kartın iade KAYDEDİLİRKEN küçülmesi (iadenin kes
+ ~ d71-c5c-mahsup-kilit-komsular k1:kart:KIK:taksit3:odenen | alanlar: ['not', 'paket'] | paket: KİLİT TUR 4b-2: S-KLDK-2 → K1–K5 birleşik tur | program: "okunamadı" → "okunamadı" | not: İKİ PAKET (KİLİT TUR 4b-2, 04.12.2026, BM-DKKCSE-1 DÜŞÜK-6): S-KLDK-2'nin tek borç sırası kısmı bu turda yazıldı (d79 kapandı); bu senaryoda kalan fark kartın iade KAYDEDİLİRKEN küçülmesi (iadenin kes
+ ~ d71-c5c-mahsup-kilit-komsular k3:kart:KIK:taksit1:odenen | alanlar: ['not', 'paket'] | paket: KİLİT TUR 4b-2: S-KLDK-2 → K1–K5 birleşik tur | program: 0 → 0 | not: İKİ PAKET (KİLİT TUR 4b-2, 04.12.2026, BM-DKKCSE-1 DÜŞÜK-6): S-KLDK-2'nin tek borç sırası kısmı bu turda yazıldı (d79 kapandı); bu senaryoda kalan fark kartın iade KAYDEDİLİRKEN küçülmesi (iadenin kes
+ ~ d71-c5c-mahsup-kilit-komsular k3:kart:KIK:taksit2:odenen | alanlar: ['not', 'paket'] | paket: KİLİT TUR 4b-2: S-KLDK-2 → K1–K5 birleşik tur | program: "okunamadı" → "okunamadı" | not: İKİ PAKET (KİLİT TUR 4b-2, 04.12.2026, BM-DKKCSE-1 DÜŞÜK-6): S-KLDK-2'nin tek borç sırası kısmı bu turda yazıldı (d79 kapandı); bu senaryoda kalan fark kartın iade KAYDEDİLİRKEN küçülmesi (iadenin kes
+ ~ d71-c5c-mahsup-kilit-komsular k3:kart:KIK:taksit3:odenen | alanlar: ['not', 'paket'] | paket: KİLİT TUR 4b-2: S-KLDK-2 → K1–K5 birleşik tur | program: "okunamadı" → "okunamadı" | not: İKİ PAKET (KİLİT TUR 4b-2, 04.12.2026, BM-DKKCSE-1 DÜŞÜK-6): S-KLDK-2'nin tek borç sırası kısmı bu turda yazıldı (d79 kapandı); bu senaryoda kalan fark kartın iade KAYDEDİLİRKEN küçülmesi (iadenin kes
+
+paket listesi eski: ['Ç5-A', 'Ç5-B tur 2', 'Ç5-C', 'eşleme', 'Ç7b', 'S255 izleyen tur 4', 'Değersiz sınırı tur 2', 'Kilit paketi', 'Cari kâhini 34', 'Mahsup Et sınırı (soru)', 'Cari kâhini 35', 'K1–K5 birleşik tur', 'Gider Ödemesi (GÖ)', 'KİLİT TUR 4b-2: S-KLDK-2', 'KİLİT TUR 4b-2: S-K3-1', 'Cari kâhini 36', 'AYRIŞTIRILMADI']
+paket listesi yeni: ['Ç5-A', 'Ç5-B tur 2', 'Ç5-C', 'eşleme', 'Ç7b', 'S255 izleyen tur 4', 'Değersiz sınırı tur 2', 'Kilit paketi', 'Cari kâhini 34', 'Mahsup Et sınırı (soru)', 'Cari kâhini 35', 'K1–K5 birleşik tur', 'Gider Ödemesi (GÖ)', 'KİLİT TUR 4b-2: S-KLDK-2', 'KİLİT TUR 4b-2: S-K3-1', 'Cari kâhini 36', 'AYRIŞTIRILMADI']

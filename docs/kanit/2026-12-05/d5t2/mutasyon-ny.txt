@@ -1,0 +1,8 @@
+M1 ny çıkış=1 ÖLDÜ | ilk kırmızı:   ✗ beklenmeyen: page.waitForSelector: Timeout 30000ms exceeded.
+M2 ny çıkış=1 ÖLDÜ | ilk kırmızı:   ✗ önceki rapor saklı (1)
+M3 ny çıkış=1 ÖLDÜ | ilk kırmızı:   ✗ çakışma listesi ekranda = iş ([]; bağlı 40000, yeni 20000)
+M4a ny çıkış=1 ÖLDÜ | ilk kırmızı:   ✗ beklenmeyen: page.waitForSelector: Timeout 30000ms exceeded.
+M4b ny çıkış=1 ÖLDÜ | ilk kırmızı:   ✗ seçicide iki devir kalemi: 
+M5 ny çıkış=1 ÖLDÜ | ilk kırmızı:   ✗ KDV Özeti Geçen Ay (Aralık 2026): 'bu dönem arşivde' notu, tamamı biçimi (Bu dönemin 31.12.2026 ve öncesine düşen hareketleri 2026 arşivinde: 2026 yılı 31)
+M6 ny çıkış=1 ÖLDÜ | ilk kırmızı:   ✗ F: ileti kilidin son hâli (“002 · Yenile Şirketi” verisi sıfırlandı. Yedek: destekofis-002-2026-12-05T11-00-46-037Z-sifirlama-oncesi-002.sqlite. Dönem kilidi (04.01.2027) kaldırıldı.×)
+M8 ny çıkış=1 ÖLDÜ | ilk kırmızı:   ✗ oturumda sayfa şeridi var, '+ Sayfa' yok

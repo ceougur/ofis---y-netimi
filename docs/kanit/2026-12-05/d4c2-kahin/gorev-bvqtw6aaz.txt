@@ -1,0 +1,15 @@
+=== taban defter UTC başla 02:37:19 yük 1.30 1.34 1.29 6/161 18892
+=== yeni defter UTC başla 02:37:19 yük 1.30 1.34 1.29 5/163 18899
+=== yeni defter UTC çıkış 0 bitiş 03:28:13
+=== taban defter UTC çıkış 0 bitiş 03:28:13
+=== yeni defter Europe/Istanbul başla 03:28:13 yük 1.36 1.22 1.19 6/174 27766
+=== taban defter Europe/Istanbul başla 03:28:13 yük 1.36 1.22 1.19 5/174 27766
+=== taban defter Europe/Istanbul çıkış 0 bitiş 03:28:18
+=== yeni defter Europe/Istanbul çıkış 0 bitiş 03:28:18
+=== yeni cari UTC başla 03:28:18 yük 1.57 1.27 1.20 5/174 28123
+=== taban cari UTC başla 03:28:18 yük 1.57 1.27 1.20 5/174 28124
+=== taban cari UTC çıkış 0 bitiş 03:39:44
+=== yeni cari UTC çıkış 0 bitiş 03:39:47
+KAHIN D4C2 BITTI 03:39:47 yük 2.17 2.86 2.34 1/143 1314
+
+[exited with code 0]

@@ -1,0 +1,32 @@
+{
+  "ad": "d4c2-kahin-defter-taban-Europe-Istanbul",
+  "komut": "npm run test:kahin-defter",
+  "commit": "361f50fd5fe913c45f28e83a3812d66768978b43",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 7,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T03:28:13.939Z",
+  "sure_sn": 4.4,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "kahin-defter",
+    "toplam": 187,
+    "gecen": 187,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4c2/kanit/2026-12-05/d4c2-kahin-defter-taban-Europe-Istanbul.log",
+  "klasor": "/dev/shm/d4c2-eski/kod",
+  "ham_cikti_sha256": "5314e2ff15463903445fb01aedb2c22885fea9afbaf14268dc53cb78205e9285",
+  "ham_cikti_bayt": 2838
+}

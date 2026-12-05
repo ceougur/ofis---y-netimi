@@ -1,0 +1,29 @@
+taban satır 154 {'SINIFLANMADI': 44, 'K': 94, 'R': 2, 'OLCULEMEDI': 12, 'P': 2}
+yeni satır 154 {'SINIFLANMADI': 44, 'K': 94, 'R': 2, 'OLCULEMEDI': 12, 'P': 2}
+
+== YALNIZ TABANDA (yeni kodda KAPANAN) ==
+
+== YALNIZ YENİDE (yeni kodda AÇILAN) ==
+
+== İKİSİNDE AYNI: senaryo × sınıf ==
+  rastgele-7 SINIFLANMADI 2
+  s04-gider-yansitma-stopaj-devir SINIFLANMADI 2
+  s130-kd-esmm-defter-turu-devir SINIFLANMADI 2
+  s138a-kd2-mahsup-k-oncesi-satis-devirli K 22
+  s138b-kd2-mahsup-k-oncesi-satis-devirsiz SINIFLANMADI 2
+  s141-kd2-ret-nedenleri-kumesi R 2
+  s144-kd3-pos-iadesi-tahsilati-azaltir SINIFLANMADI 8
+  s149a-kd3-st51-bakiye-sifir-sadece-bakiye K 34
+  s149b-kd3-st51-bakiye-sifir-borc-alacak K 34
+  s149c-kd3-st51-bakiye-sifir-devirsiz SINIFLANMADI 2
+  s159-b15-sk31-mahsup-kilitten-sonra K 4
+  s163-b16-kdv-mahsupsuz-aralik-devir SINIFLANMADI 2
+  s167-b16-pos-devir-iki-satir SINIFLANMADI 2
+  s169-b16-kural-farki-fazla-fis OLCULEMEDI 2
+  s170a-b16-excel-eski-kural-kilit SINIFLANMADI 14
+  s23-devir-pos-valor-kg6 SINIFLANMADI 2
+  s67-s19-kilit-ilerletme SINIFLANMADI 4
+  s72-s21-pos-valor-resmi-tatil SINIFLANMADI 2
+  s82-s45-bagli-geri-yuklenen-kayit-cari P 2
+  s87-s51-geri-alinan-acilis OLCULEMEDI 4
+  s92-b11-kasa-acilis-oncesi-duzeltme OLCULEMEDI 6

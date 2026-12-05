@@ -510,6 +510,15 @@
    },
    "redler": [
     {
+     "cakismalar": [
+      {
+       "kalem": "fatura:F1",
+       "tahsilat": "k10",
+       "tarih": "2027-01-15",
+       "tutar": 60000,
+       "yeni_tutar": 0
+      }
+     ],
      "kod": "DEVIR_YENILE_CAKISMA",
      "neden": "fatura:F1",
      "olay": 11,

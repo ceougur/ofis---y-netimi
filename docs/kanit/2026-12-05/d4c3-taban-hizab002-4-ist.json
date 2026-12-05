@@ -1,0 +1,100 @@
+{
+ "K": "2026-12-31",
+ "today": "2027-01-10",
+ "sirket": "002",
+ "kod": "/dev/shm/d4c3-taban/kod",
+ "nproc": 4,
+ "yukBasta": "1.84 1.69 1.99",
+ "devirsiz": {
+  "durum": {
+   "status": 200,
+   "ms": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "medyan": 2,
+   "olayDongusuEnCokMs": 0
+  },
+  "acikFaturalar": {
+   "status": 200,
+   "ms": [
+    87,
+    71,
+    66,
+    66,
+    74,
+    71,
+    70,
+    77,
+    72,
+    70,
+    78,
+    74,
+    89,
+    102,
+    73
+   ],
+   "medyan": 73,
+   "olayDongusuEnCokMs": 0
+  },
+  "genelBakis": {
+   "status": 200,
+   "ms": [
+    19,
+    18,
+    19,
+    18,
+    19,
+    18,
+    19,
+    17,
+    17,
+    18,
+    17,
+    17,
+    19,
+    18,
+    18
+   ],
+   "medyan": 18,
+   "olayDongusuEnCokMs": 0
+  },
+  "sirketlerOzeti": {
+   "status": 200,
+   "ms": [
+    17,
+    17,
+    18,
+    17,
+    17,
+    17,
+    17,
+    16,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13
+   ],
+   "medyan": 16,
+   "olayDongusuEnCokMs": 0
+  }
+ },
+ "yukSonda": "1.66 1.67 1.98",
+ "gecerli": "evet"
+}

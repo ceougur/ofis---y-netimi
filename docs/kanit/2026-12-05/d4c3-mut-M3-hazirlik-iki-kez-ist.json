@@ -1,0 +1,43 @@
+{
+  "ad": "d4c3-mut-M3-hazirlik-iki-kez-ist",
+  "komut": "node --test test/devir-d4c3-001-yenile.test.mjs",
+  "commit": "c868bda75f7d9188d91d027ebd29f6f31d3d8335",
+  "dal": "HEAD",
+  "kirli": 2,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T08:21:54.100Z",
+  "sure_sn": 6.6,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 7,
+    "gecen": 5,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4c TUR 3 — 001'in Devri Yenile'si: yeniden başlatmada uygulanır, açılışlar devirsiz eşdeğerle aynı (kâhin) › yeniden başlatma: yeni yılın açılışları, bağ ve cari bakiyeleri kâhinle BİREBİR; iz, sonuç, kip kalktı; ikinci açılış hiçbir şeyi değiştirmez",
+      "konum": "test/devir-d4c3-001-yenile.test.mjs:100:3",
+      "hata": "Expected values to be strictly equal: · true !== false (beklenen false, gelen true)"
+    },
+    {
+      "ad": "D4c TUR 3 — 001'in Devri Yenile'si: yeniden başlatmada uygulanır, açılışlar devirsiz eşdeğerle aynı (kâhin) › Yenile → Geri Al: ilk devrin yedeğine döner (001: yeniden başlatmalı); arşiv kaydı kalkar, Aralık ilk hâlinde",
+      "konum": "test/devir-d4c3-001-yenile.test.mjs:135:3",
+      "hata": "ön bilgi durduran neden: [{\"kod\":\"geri-al:bekleyen-geri-yukleme\",\"seviye\":\"durdurur\",\"baslik\":\"Bekleyen Geri Yükleme Var\",\"neOldu\":\"İlk şirkette (001) program yeniden başlayınca uygulanacak bir yedekten geri yükleme ya da devir bekliyor (hazırlayan Ofis yöneticisi, 05.12.2026 saat 11:21).\",\"neden\":\"Devri Geri Al da ilk şirketin dosyasını program yeniden başlarken değiştirir; ikisi birlikte hazırlanırsa biri öbürünü ezer, bu yüzden geri alma başlatılmadı.\",\"neYapmali\":[\"Bekleyen işi istiyorsanız programı yeniden başlatın; istemiyorsanız Yönetim › Yedekler'de bekleyen geri yüklemeyi iptal edin.\",\"Sonra devri geri almayı yeniden başlatın.\"],\"nereye\":{\"ekran\":\"Yönetim › Yedekler\",\"hedef\":\"admin:backups\"},\"git\":{\"ekran\":\"Yönetim › Yedekler\",\"hedef\":\"admin:backups\"},\"metin\":\"İlk şirkette (001) program yeniden başlayınca · + actual - expected · + [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4c3/kanit/2026-12-05/d4c3-mut-M3-hazirlik-iki-kez-ist.log",
+  "klasor": "/dev/shm/d4c3-mut/kod",
+  "ham_cikti_sha256": "da8855a79dbcede9cde85331e3f1be3184849591b20720d880da5081eedbccea",
+  "ham_cikti_bayt": 9537
+}

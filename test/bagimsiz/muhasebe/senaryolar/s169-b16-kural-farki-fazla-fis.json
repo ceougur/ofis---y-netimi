@@ -1,0 +1,155 @@
+{
+ "aciklama": "Bakım 16 İ16-9: etkin fişin tamamı fazlaysa öneri 'fazla fiş — Ters Kaydet' (kilitsizken de); 2.5.1 sırası fiş → kilidi kaldır → yeniden kilitle.",
+ "ad": "s169-b16-kural-farki-fazla-fis",
+ "bankalar": {
+  "B1": {
+   "ad": "Ziraat Vadesiz"
+  },
+  "B2": {
+   "ad": "İş Bankası Ticari"
+  }
+ },
+ "cariler": {
+  "C1": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C2": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C3": {
+   "ad": "Kaya Market",
+   "tur": "musteri"
+  },
+  "D1": {
+   "ad": "Ali Veli",
+   "tur": "diger"
+  },
+  "T1": {
+   "ad": "Demir Ltd",
+   "tur": "tedarikci"
+  },
+  "T2": {
+   "ad": "Ofis Kira",
+   "tur": "tedarikci"
+  }
+ },
+ "dallar": [],
+ "defter_turu": "bilanco",
+ "dil": "muhasebe-kahin/1",
+ "elle": {
+  "A": {
+   "kfo0/fark/500": 2230000,
+   "kfo0/fark/519": -2230000,
+   "kfo0/oneri": "yeni_fis",
+   "kfo1/oneri": "yok",
+   "kfo2/oneri": "fazla_fis",
+   "kfo3/oneri": "fazla_fis",
+   "kfo4/oneri": "yok",
+   "mz/satirlar/500/bakiye": 0,
+   "mz/satirlar/519/bakiye": -2230000,
+   "redler": []
+  }
+ },
+ "kapsam": [
+  "S-SONDA-K1",
+  "KG-15",
+  "N-16",
+  "S-KD2-3"
+ ],
+ "kartlar": {
+  "KK1": {
+   "ad": "Şirket Kartı"
+  }
+ },
+ "krediler": {
+  "KR1": {
+   "ad": "Ticari Kredi",
+   "banka": "B1"
+  }
+ },
+ "olaylar": [
+  {
+   "tarih": "2025-06-01",
+   "tur": "kasa_acilis",
+   "tutar": 2230000
+  },
+  {
+   "kural": "2.4.9",
+   "tarih": "2025-12-31",
+   "tur": "donem_kilitle"
+  },
+  {
+   "ad": "kfo0",
+   "rapor": "kural_farki_onerisi",
+   "tur": "rapor"
+  },
+  {
+   "tur": "kural_farki_duzelt"
+  },
+  {
+   "ad": "kfo1",
+   "rapor": "kural_farki_onerisi",
+   "tur": "rapor"
+  },
+  {
+   "tur": "donem_kilidi_ac",
+   "yedekten": true
+  },
+  {
+   "ad": "kfo2",
+   "rapor": "kural_farki_onerisi",
+   "tur": "rapor"
+  },
+  {
+   "tarih": "2025-12-31",
+   "tur": "donem_kilitle"
+  },
+  {
+   "ad": "kfo3",
+   "rapor": "kural_farki_onerisi",
+   "tur": "rapor"
+  },
+  {
+   "fis": "fis2",
+   "tur": "fis_ters"
+  },
+  {
+   "ad": "kfo4",
+   "rapor": "kural_farki_onerisi",
+   "tur": "rapor"
+  },
+  {
+   "ad": "mz",
+   "bas": "2025-01-01",
+   "rapor": "mizan",
+   "son": "2026-12-31",
+   "tur": "rapor"
+  }
+ ],
+ "poslar": {
+  "POS1": {
+   "ad": "Ziraat POS",
+   "banka": "B1"
+  }
+ },
+ "urunler": {
+  "U1": {
+   "ad": "Kalem",
+   "alis_fiyati": 1000,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U2": {
+   "ad": "Defter",
+   "alis_fiyati": 2500,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U3": {
+   "ad": "Silgi",
+   "birim": "Adet"
+  }
+ }
+}

@@ -1,0 +1,33 @@
+kilit isteniyor 04:07:56
+kilit alındı 04:07:56 · yük 3.12 4.15 3.54 · bellek boş 11 GB · disk 5.1G
+=== yeni · 04:07:56 · yük 3.12 4.15 3.54 · GEÇERSİZ (yük > 2)
+çıkış 0
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-ae0fbd09519f579f8 (yeni) · TZ UTC · yük 3.12 4.15 3.54
+taslak silme: 424 taslak, 0 başarısız (hazırlık)
+mahsup: 51 ay yazıldı
+ön izleme done 13719 ms · DURDURUR []
+takas done 41344 ms 
+seçilen: {"bigCustomer":"account-3a242abd-c8f7-43a7-842c-efa084fc8841","depositCheque":"cheque-8a418bed-9e57-4c29-85fa-9656b7f1c968","bigAccount":"account-caf2ff1d-4d85-4508-a41f-248ddfae844d","kalem":7}
+cekKarti: 200 · 3 KB · ms 4571 (medyan 4571) · döngü en çok 4568 · özet 4fe435289e04638d
+cekListesi: 200 · 195 KB · ms 108 (medyan 108) · döngü en çok 103 · özet 35c7caa3233c789e
+secici: 200 · 2 KB · ms 5 (medyan 5) · döngü en çok 0 · özet ecbac7db25f29d46
+faturaListesi: 200 · 0 KB · ms 2 (medyan 2) · döngü en çok 0 · özet 572dfbe7e2885ee3
+arsivCariDetay: 200 · 105 KB · ms 612 (medyan 612) · döngü en çok 167 · özet 7996df66a89141ee
+arsivFaturaListesi: 200 · 275 KB · ms 8742 (medyan 8742) · döngü en çok 8741 · özet 1d967651fc41ba93
+arsivGenelBakis: 200 · 2 KB · ms 1768 (medyan 1768) · döngü en çok 1768 · özet 8ab25614a7a78741
+geriAlOnBilgi: 200 · 1 KB · ms 536 (medyan 536) · döngü en çok 9 · özet 18bc190c9d75d71e
+devirYedekleri: 200 · 1 KB · ms 1 (medyan 1) · döngü en çok 0 · özet 4c8c0396c607bbad
+arsivBilgi: 200 · 0 KB · ms 1 (medyan 1) · döngü en çok 0 · özet 36ec75f303cde17c
+devirRaporu: 200 · 3301 KB · ms 49 (medyan 49) · döngü en çok 0 · özet 9f4d75e30eddce17
+devir Mutabakat 92 / 92 
+yenile-duzeltmesiz: başlat 1903 ms (döngü 335) · oturum ilk okuma 7949 ms · Bitir 63893 ms (döngü 179) · done 
+Yenile 1 açılış farkı: [] · Mutabakat 92 / 92 
+yenile-kasa-10: başlat 2944 ms (döngü 625) · oturum ilk okuma 10544 ms · Bitir 67048 ms (döngü 112) · done 
+Yenile 2 açılış farkı: ["kasa","fis"] · kasa farkı 10 · Mutabakat 92 / 92 
+yeniden açılış Mutabakat 92 / 92
+Geri Al: ön bilgi 591 ms · 4945 ms (döngü 700) · done · yedek 2026-12-05T04-12-35-035Z-devir-oncesi-2026 · devir satırı [] · Mutabakat 91 / 91 
+yük (sonda) 1.25 1.67 2.46
+--- sonda yük 1.25 1.67 2.46
+=== bitti 04:17:16 · 1.25 1.67 2.46 2/136 17305
+
+[exited with code 0]

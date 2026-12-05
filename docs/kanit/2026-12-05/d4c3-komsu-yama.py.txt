@@ -1,0 +1,34 @@
+"""D4c TUR 3 — sınır dışı iki komşu testin önerilen yaması (raporda AYNEN). Kullanım: python3 -I komsu-yama.py <kök> [geri]
+YALNIZ ayrı kopyada (yamanın doğrulanması); çalışma ağacına uygulanmaz."""
+import os, shutil, sys
+
+root = sys.argv[1]
+YAMA = [
+    ("test/devir-d3-damga-kaynak.test.mjs",
+     '  "devir.swap_failed": "001\'in devir hazırlığı açılışta uygulanamadı (kayıt geri alındı; para / kayıt yazmaz)",\n',
+     '  "devir.swap_failed": "001\'in devir hazırlığı açılışta uygulanamadı (kayıt geri alındı; para / kayıt yazmaz)",\n'
+     '  // 2.5.2 D4c TUR 3 BİLEREK DEĞİŞTİ (yeni iz türleri): 001\'in Devri Yenile hazırlığının açılış sonucu — dosya takasla değişti (uygulandı) ya da önceki çift kaldı (uygulanamadı); para / kayıt yazmaz.\n'
+     '  "devir.renew_applied": "001\'in Devri Yenile hazırlığı açılışta uygulandı (takas; dosya değişti — damga yeni dosyadan; para / kayıt yazmaz)",\n'
+     '  "devir.renew_failed": "001\'in Devri Yenile hazırlığı açılışta uygulanamadı (şirket ve arşiv önceki çiftte; para / kayıt yazmaz)",\n'),
+    ("test/devir-d4a1-uzman.test.mjs",
+     '    assert.deepEqual(strip(out[1].row), strip(out[0].row), "satır (Faturasız sütunu dışında) aynı");\n'
+     '    assert.deepEqual([out[0].row[FATURASIZ], out[1].row[FATURASIZ]].map(money), [0, 5000], "bilinen sınıf: Faturasız sütunu");\n'
+     '    const summaryOf = list => list.filter(item => !/^Faturasız/.test(item[0]));\n'
+     '    assert.deepEqual(summaryOf(out[1].summary), summaryOf(out[0].summary), "özet (Faturasız satırı dışında) aynı");\n',
+     '    assert.deepEqual(strip(out[1].row), strip(out[0].row), "satır (Faturasız sütunu dışında) aynı");\n'
+     '    // 2.5.2 D4c TUR 3 BİLEREK DEĞİŞTİ (B5; S-D4A11-3 = A — devirli Alacak Yaşlandırma devirsiz gibi): devir fatura kalemi faturanın kalemi olarak yaşlanır, \'Faturasız\'a düşmez.\n'
+     '    assert.deepEqual([out[0].row[FATURASIZ], out[1].row[FATURASIZ]].map(money), [0, 0], "Faturasız sütunu devirli = devirsiz (0)");\n'
+     '    assert.deepEqual(out[1].row, out[0].row, "satır (Faturasız dahil) aynı");\n'
+     '    assert.deepEqual(out[1].summary, out[0].summary, "özet (Faturasız satırı dahil) aynı");\n'),
+]
+for rel, old, new in YAMA:
+    path = os.path.join(root, rel)
+    if len(sys.argv) > 2 and sys.argv[2] == "geri":
+        shutil.move(path + ".d4c3-orig", path)
+        print("geri", rel)
+        continue
+    s = open(path, encoding="utf-8").read()
+    assert s.count(old) == 1, rel
+    shutil.copy2(path, path + ".d4c3-orig")
+    open(path, "w", encoding="utf-8").write(s.replace(old, new))
+    print("yamandı", rel)

@@ -292,7 +292,29 @@ export function buildObligations(given) {
   const net = runQueue(input, "net", pieces);
   const result = assemble(input, side, net);
   if (input.editCutIds) for (const id of input.editCutIds) result.invoices.delete(id);
+  // 2.5.2 KİLİT TUR 4b-3 — BM 1 (S-K4B2-4 = A): Mahsup Et'in NET görünümde her kaleme yazdığı pay (mahsup kimliği → kalem anahtarı → kuruş). Devir planı okuyucusu (lib/devir/plan-reader.mjs
+  // offsetReservations) ≤K belgeye ayıracağı payı belgenin KENDİ kapanışından okur — tek taraflı kilitli mahsupta iki taraf farklı tutar alır (kilitli taraf yalnız K anındaki açığını; NET
+  // görünümde netleşme dahil). Yalnız okuyucu için: sayılmayan (enumerable değil) alan — kuyruğun üst düzey alan listesi DEĞİŞMEZ (supheli-kuyruk-defter-250 alan bekçisi).
+  // Hız (ders 47 / 53): pay haritası YALNIZ okunduğunda (devir planı) bir kez kurulur — Açık Faturalar / cari kartı gibi okumalar her carinin kuyruğunda bu taramayı ödemez.
+  let shares = null;
+  Object.defineProperty(result, "offsetShares", { get: () => (shares ||= offsetSharesOf(net)), enumerable: false });
   return result;
+}
+
+// Mahsup Et payları (NET geçiş): mahsup kimliği → Map(kalem anahtarı → kuruş). Yalnız kalemin kendi kapanışları (ters kayıt değil).
+function offsetSharesOf(state) {
+  const out = new Map();
+  for (const item of state.items) {
+    for (const closure of item.closures) {
+      const key = closure.mode === "offset" && !closure.reverse ? String(closure.payer?.key || "") : "";
+      if (!key.startsWith("offset:")) continue;
+      const id = key.slice(7);
+      if (!out.has(id)) out.set(id, new Map());
+      const map = out.get(id);
+      map.set(item.key, (map.get(item.key) || 0) + closure.amount);
+    }
+  }
+  return out;
 }
 
 // 2.4.6 K-b + KS8.1 (BAŞ MİMAR; lib/invoice-settle.mjs passes ile aynı iki aşama, fatura durumu kuralıyla ölçülür, iki görünüm de aynı parçaları kullanır): iadeye bağlanmamış para
@@ -455,6 +477,9 @@ export const prepaidPassLimit = lineCount => Math.max(PREPAID_MIN_PASSES, Math.m
 // Ters kayıtta yalnız ÖDEME kapanışı sayılır: iki yükümlülük kaleminin NET görünümdeki netleşmesi (karar (5) — alış faturası satış borcuna) ödeme değildir; Mahsup Et onu geçersiz kılar
 // (karar (5) "karşı yönlü iki fatura birbirini yalnız Mahsup Et ile kapatır"; S-T2-1 = B — devir-d3-mahsup-borc B4: kilitli dönemde satışla netleşmiş alışa K sonrası Mahsup Et).
 const freeClosedBy = (target, lock) => (target ? target.closures.filter(c => (c.mode === "auto" || c.mode === "locked") && c.date <= lock && (!c.reverse || !c.payer?.due)).reduce((sum, c) => sum + c.amount, 0) : 0);
+// 2.5.2 KİLİT TUR 4b-2 — S-KS35-6 = A: Mahsup Et'in kilitli tarafının kilit anındaki kapanışı NET görünümde netleşmeyi de sayar (kararın örneği: alış satışla netleşmişti — "bağsız S1'in
+// 150'sini kapatır"). Yalnız Mahsup Et'in tek taraflı kilit sınırında (lockLinks `netting`); öbür bağlarda ölçü AYNEN (yukarıdaki).
+const lockClosedBy = (target, link) => (link.netting ? (target ? target.closures.filter(c => (c.mode === "auto" || c.mode === "locked") && c.date <= link.lock).reduce((sum, c) => sum + c.amount, 0) : 0) : freeClosedBy(target, link.lock));
 
 function runQueue(input, mode, pieces) {
   let forced = coverForcing(input, mode, pieces);
@@ -490,7 +515,7 @@ function runQueue(input, mode, pieces) {
       // Ç5-B tur 2b-2 (S99 = A): FATURA DURUMU (G2) da tek kuyruktan — taksitli faturanın kendi kartının taksitleri bağsız parayla da kapanır (assemble), karar (3)'ün koruduğu
       // "kilitli dönemde bağsız kapanmış" kısım G2'de de vardır: tur 2a'nın "side + ownCard" istisnası (G2'de bağsız kapanış sayılmıyordu; mutabakat yıl dönümü tohum 39 —
       // kart tahsilatı kilitle serbest kalınca fatura açık kalıyordu) KALKTI; o durumda fatura avansla kapanmış görünür. İki görünüm aynı ölçümü kullanır.
-      const closedByL = freeClosedBy(target, link.lock);
+      const closedByL = lockClosedBy(target, link);
       caps.set(link.id, closedByL);
       // 2.5.1 KİLİT PAKETİ — S-T4-1 = A (kullanıcı 27.11 18:16 UTC; karar 28 = A'nın ÖLÇÜM ANI): sınır hedefin kilit anındaki GERÇEK durumundan — bağsız kapanış (yukarıda) + kilit
       // duyarlı OLMAYAN kapatıcıların (iade → asıl fatura, kilitten önce kurulmuş bağ, peşin, Mahsup Et) payı. Önceden ikincisi bağın kendi sırasındaki ANLIK kapanışlardan okunuyordu:
@@ -517,7 +542,7 @@ function runQueue(input, mode, pieces) {
       let changed = false;
       for (const link of state.lockLinks) {
         const target = cappedState.itemByKey.get(link.targetKey);
-        const actual = freeClosedBy(target, link.lock);
+        const actual = lockClosedBy(target, link);
         if (actual < caps.get(link.id)) {
           caps.set(link.id, actual);
           changed = true;
@@ -778,12 +803,61 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     if (!(amount > 0)) continue;
     const a = itemByKey.get(`inv:${offset.invoiceId}`);
     const b = offset.counterType === "invoice" ? itemByKey.get(`inv:${offset.counterId}`) : itemByKey.get(`line:${offset.counterId}`);
-    if (!a || !b) continue;
     const lock = bondLock(offset.date);
+    const payer = { key: `offset:${offset.id}`, lineId: `offset:${offset.id}`, line: { id: `offset:${offset.id}`, date: offset.date, label: offset.label || "Mahsup", note: offset.note || "", method: "" }, left: Infinity, closures: [], date: offset.date };
+    // 2.5.2 KİLİT TUR 4b-3 — BM 1 / S-K4B2-4 = A (kullanıcı 05.12.2026 03:35 UTC, AYNEN: "önerini uygula" — "S-KS35-6 = A devirli dosyada da geçerli: ≤K belgenin K'deki netleşmesi yerinde
+    // kalır"): DEVİRLİ dosyada yeni yıldaki Mahsup Et'in ≤K tarafı ya devir kalemidir (`devir-<yıl>-kalem-…` — devir planı ona yalnız ≤K belgenin KENDİ payını ayırdı, plan-reader
+    // offsetReservations) ya da arşivdedir (bağ '' — K'de kapanmış belge; apply.mjs 9. adım). Devirsiz eşinde o taraf kilitli dönemdedir (devir kilidi K): kilitsiz taraf mahsubun TAMAMINI
+    // alır, ≤K taraf yalnız K'deki açığını (devir kalemi = K'deki açık; arşivde 0), kesilen kısım ≤K tarafın yönünde BAĞSIZ PARA kalemidir (yukarıdaki tek taraflı kuralın aynısı — devirli =
+    // devirsiz). İki tarafı da ≤K olan mahsup yeniden uygulanmaz (withDevir (4); S-K4B2-2 = A — iki belge K anındaki hâlinde). Devir izi olmayan dosyada bu dal hiç çalışmaz.
+    const devirA = !a ? !offset.invoiceId : DEVIR_ITEM_LINE.test(String(a.lineId || ""));
+    const devirB = !b ? !offset.counterId : DEVIR_ITEM_LINE.test(String(b.lineId || ""));
+    if ((a && devirB && !devirA) || (b && devirA && !devirB)) {
+      const [old, free] = devirA ? [a, b] : [b, a];
+      const full = Math.min(amount, free.left);
+      if (full > 0) close(free, payer, full, "offset");
+      const take = old ? Math.min(full, Math.max(0, old.left)) : 0;
+      if (take > 0) close(old, payer, take, "offset");
+      const cut = full - Math.max(0, take);
+      if (cut > 0) {
+        const side = free.side === "r" ? "p" : "r";
+        add({ key: `offset-cut:${offset.id}`, kind: "payment", lineId: `offset-cut:${offset.id}`, line: { id: `offset-cut:${offset.id}`, date: offset.date, label: offset.label || "Mahsup", note: offset.note || "", method: "", origin: "offset" }, sign: free.sign, side, due: false, role: { recvDue: false, recvPay: side === "r", payDue: false, payPay: side !== "r" }, amount: cut, date: offset.date, vade: offset.date, at: String(offset.createdAt || offset.date || ""), rank: sorted.length, cls: 2, born: offset.date, lockFreed: true, lockDay: lock, offsetCut: true });
+      }
+      continue;
+    }
+    if (!a || !b) continue;
+    // 2.5.2 KİLİT TUR 4b-2 — S-K3-1 = A (kullanıcı 03.12.2026 03:57 UTC, AYNEN: "sorularına önerini uygula" — "kilitten sonraki Mahsup Et alış faturasını kapatır, satış tarafının kesilen kısmı
+    // bağsız tahsilat gibi en eski açık alacağa") + S-KS35-6 = A (kullanıcı 03.12.2026 14:12 UTC, AYNEN: "ÖNERİLERİNİ UYGULA" — "S-K3-1 = A alış yönünde de simetrik"): mahsubun YALNIZ BİR
+    // tarafı kilitli dönemdeyse (tarihi ≤ L — bondLockOf, mahsubun günü) o taraf yalnız KİLİT ANINDAKİ açığını alır; kilitsiz taraf mahsubun tamamını alır; kesilen kısım kilitli tarafın
+    // yönünde BAĞSIZ PARA gibi bir kalemdir (satış / Borç Yaz tarafında tahsilat, alış / Alacak Yaz tarafında ödeme; günü mahsubun günü) — en eski açık kaleme gider, yoksa avans.
+    // Kilit anındaki kapanış NET görünümde netleşmeyi de sayar (KS35-6'nın örneği: alış satışla netleşmişti); fatura durumunda netleşme yoktur (karar (5)). Önceden yalnız `a`
+    // (mahsubun girildiği fatura) ölçülüyordu — karşı belgenin sayfasından girilen mahsupta kural hiç çalışmıyordu — ve kesilen kısım İKİ belgeden birlikte kırpılıyordu.
+    // İKİ taraf da kilitli dönemdeyse kararlar söylemiyor (S-T2-1 = B'nin B4 sırası): bugünkü kural AYNEN (yalnız `a`, kesilen kısım iki belgede).
+    const lockedA = Boolean(lock) && a.date <= lock;
+    const lockedB = Boolean(lock) && b.date <= lock;
+    if (lockedA !== lockedB) {
+      const [locked, free] = lockedA ? [a, b] : [b, a];
+      const id = `off:${offset.id}`;
+      const full = Math.min(amount, a.left, b.left);
+      let take = full;
+      if (lockCaps?.has(id)) take = Math.min(take, linkCap({ id }, locked));
+      else if (!lockCaps) lockLinks.push({ id, targetKey: locked.key, lock, netting: true });
+      if (full > 0) close(free, payer, full, "offset");
+      if (take > 0) {
+        close(locked, payer, take, "offset");
+        lockTook(id, locked, take);
+      }
+      const cut = full - Math.max(0, take);
+      // Kesilen kısım: kilitli tarafın KARŞI yönündeki bağsız para (kilitli taraf alacak → tahsilat; borç → ödeme). Kilitli dönemdeki netleşmeyi geri almaz (unnet — lockDay).
+      if (cut > 0) {
+        const receivable = locked.side === "r";
+        add({ key: `offset-cut:${offset.id}`, kind: "payment", lineId: `offset-cut:${offset.id}`, line: { id: `offset-cut:${offset.id}`, date: offset.date, label: offset.label || "Mahsup", note: offset.note || "", method: "", origin: "offset" }, sign: locked.sign > 0 ? -1 : 1, side: locked.side, due: false, role: { recvDue: false, recvPay: receivable, payDue: false, payPay: !receivable }, amount: cut, date: offset.date, vade: offset.date, at: String(offset.createdAt || offset.date || ""), rank: sorted.length, cls: 2, born: offset.date, lockFreed: true, lockDay: lock, offsetCut: true });
+      }
+      continue;
+    }
     let take = Math.min(amount, a.left, b.left);
     if (lock && a.date <= lock && lockCaps?.has(`off:${offset.id}`)) take = Math.min(take, linkCap({ id: `off:${offset.id}` }, a));
     else if (lock && a.date <= lock && !lockCaps) lockLinks.push({ id: `off:${offset.id}`, targetKey: a.key, lock });
-    const payer = { key: `offset:${offset.id}`, lineId: `offset:${offset.id}`, line: { id: `offset:${offset.id}`, date: offset.date, label: offset.label || "Mahsup", note: offset.note || "", method: "" }, left: Infinity, closures: [], date: offset.date };
     if (take > 0) {
       close(a, payer, take, "offset");
       close(b, payer, take, "offset");
@@ -849,7 +923,11 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
       if (order === 3 && blocked > 0) capped.add(target.key);
       let take = avail;
       if (lock && target.date <= lock) {
-        if (lockCaps?.has(link.id)) take = Math.min(take, linkCap(link, target, order === 3 ? held : 0));
+        // 2.5.2 KİLİT TUR 4b-2 — S-KLDK-2 = A (kullanıcı 03.12.2026 03:57 UTC, AYNEN: "sorularına önerini uygula" — "kilitten SONRA kilitli dönemdeki faturaya bağlı iade, kilitten sonra
+        // bağlanan tahsilat gibi — S-T4-1 = A çizgisi: kilit anındaki kapanış yerinde kalır, iadenin tutarı bağsız gibi en eski borca"): iadenin asıl faturaya mahsubu (sıra 4) da kilit anındaki
+        // açığı faturanın Mevcut Borç kartlarınca TUTULMAYAN kısmından ölçer (sıra 3 ile AYNI ölçü — linkHolds; kartın tuttuğu kısım kilit anında kartın kapanışıdır). Önceden sıra 4'te 0
+        // geçiyordu: kilitli dönemde bağsız tahsilatla kapanmış gösterilen açığı iade yeniden kapatıyor, bağsız tahsilat kartın taksitine kayıyordu (SKF2 300 açık, kart ödenen 300).
+        if (lockCaps?.has(link.id)) take = Math.min(take, linkCap(link, target, order === 3 ? held : linkHolds.get(target.key) || 0));
         else if (!lockCaps) lockLinks.push({ id: link.id, targetKey: target.key, lock });
       }
       close(target, link.from, take, "linked");
@@ -1146,7 +1224,8 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     if (!list.includes(target)) list.push(target);
   };
   const unnet = item => {
-    const undo = nettings.filter(row => row.amount > 0 && row.date < item.born).sort((a, b) => (a.date !== b.date ? (a.date < b.date ? 1 : -1) : b.seq - a.seq));
+    // 2.5.2 KİLİT TUR 4b-2 (S-KS35-6 = A): Mahsup Et'in kilitle kesilen kısmının kalemi kilitli dönemdeki (≤ L) netleşmeyi geri almaz — kilit anındaki kapanış yerinde kalır.
+    const undo = nettings.filter(row => row.amount > 0 && row.date < item.born && !(item.offsetCut && row.date <= item.lockDay)).sort((a, b) => (a.date !== b.date ? (a.date < b.date ? 1 : -1) : b.seq - a.seq));
     for (const row of undo) {
       if (!(item.left > 0)) break;
       const take = Math.min(item.left, row.amount);

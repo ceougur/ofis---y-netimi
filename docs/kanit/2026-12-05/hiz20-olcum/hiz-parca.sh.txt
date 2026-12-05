@@ -1,0 +1,14 @@
+#!/bin/bash
+# hiz20 önce / sonra ölçüm parçası (TEK özel kilit altında çağrılır): bash hiz-parca.sh <parça adı> <şirket> <kip> <tekrar>
+# önce = /dev/shm/hiz20-eski/kod (t252-hiz20-taban + yalnız yeni test dosyaları), sonra = /dev/shm/hiz20-oneri/kod (H1 + öneri yaması). Sıra dönüşümlü (önce, sonra, önce, …).
+SP=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+P=$1; S=$2; KIP=$3; N=${4:-3}
+O=$SP/hiz20/olcum
+echo "$(date -u +%H:%M:%S) $P başladı · yük $(cut -d' ' -f1-3 /proc/loadavg) · bellek kullanılabilir $(free -g | awk '/Mem:/{print $7}') GB · disk boş $(df -h / | awk 'NR==2{print $4}')" >> $O/OZET.txt
+for i in $(seq 1 $N); do
+  for yan in once sonra; do
+    if [ $yan = once ]; then R=/dev/shm/hiz20-eski/kod; else R=/dev/shm/hiz20-oneri/kod; fi
+    bash $SP/hiz20/olc.sh $R $P-$yan-t$i $S $KIP 1 0 0
+  done
+done
+echo "$(date -u +%H:%M:%S) $P bitti · yük $(cut -d' ' -f1-3 /proc/loadavg)" >> $O/OZET.txt

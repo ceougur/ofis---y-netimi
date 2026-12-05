@@ -53,7 +53,7 @@ describe("D4b tur 2 — takasın iletileri ve bakım kapısı (DEVİR NEDEN DURD
     assert.ok(iletiler.bakimKapisiIletisi, "bakım kapısının dört alanlı iletisi yok (eski kod)");
     const devir = iletiler.bakimKapisiIletisi({ label: "001 · Görev", reason: "devir" });
     assert.equal(devir.neOldu, "“001 · Görev” şirketinde yıl sonu devri yapılıyor; bu sırada kayıt girilemez.");
-    assert.equal(devir.metin, "“001 · Görev” şirketinde yıl sonu devri yapılıyor; bu sırada kayıt girilemez. Devir şirketin verisini arşiv ve yeni yıl olarak ayırırken araya giren kayıt iki dosyadan birinde kaybolurdu. Yapılacaklar: (1) Birkaç dakika sonra yeniden deneyin. (2) Devrin durumunu Yıl Sonu Devri'nde izleyebilirsiniz. Gidilecek yer: Ayarlar › Yıl Sonu Devri. Bu istekle hiçbir kayıt yazılmadı.");
+    assert.equal(devir.metin, "“001 · Görev” şirketinde yıl sonu devri yapılıyor; bu sırada kayıt girilemez. Devir şirketin verisini arşiv ve yeni yıl olarak ayırırken araya giren kayıt iki dosyadan birinde kaybolurdu. Yapılacaklar: (1) Birkaç dakika sonra yeniden deneyin. (2) Devrin durumunu Yıl Sonu Devri'nde izleyebilirsiniz. Gidilecek yer: Yönetim › Yıl Sonu Devri. Bu istekle hiçbir kayıt yazılmadı.");
     assert.match(iletiler.bakimKapisiIletisi({ label: "002 · Örnek", reason: "devri-geri-al" }).neOldu, /devir geri alınıyor; bu sırada kayıt girilemez/);
     assert.match(iletiler.bakimKapisiIletisi({ reason: "devri-yenile" }).neOldu, /^Devir yenileniyor; bu sırada kayıt girilemez/);
     const restart = iletiler.bakimKapisiIletisi({ label: "001 · Görev", reason: "devir" }, { yenidenBaslatma: true });

@@ -14,6 +14,7 @@ import { foldText } from "../lib/insight/validators.mjs";
 import { roundMoney } from "../lib/money.mjs";
 import { canUser } from "../lib/permissions.mjs";
 import { dayText, isoDay } from "../lib/plans.mjs";
+import { devirOpenInvoiceItems } from "../lib/devir/open-items.mjs";
 import { createReportHeader } from "../lib/report-header.mjs";
 import { tablePdf, tl } from "../lib/report-pdf.mjs";
 import { statementData, statementFileName, statementPdf } from "../lib/statement-pdf.mjs";
@@ -157,7 +158,15 @@ export function registerOverviewRoutes(router, { store, auth, audit, events, dat
     // Kart "bugünkü kasa"yı gösterir (ileri tarihli kira/maaş henüz kasadan çıkmadı); nakit akışı da buradan başlar.
     // Kasa ekranındaki "güncel kasa (tüm hareketler)" ileri tarihlileri de içerir; fark kartta ayrıca yazılır.
     // v2.0.17 (müşteri): Kasa yalnız nakit → kart "Nakit Kasa"; banka tarafı (havale/EFT + POS/kredi kartı) ayrı kart.
-    const nakit = cashSummary.cashOnly || { balance: cashSummary.balance, balanceToday: cashSummary.balanceToday, today: cashSummary.today, month: cashSummary.month, futureEntries: cashSummary.futureEntries };
+    let nakit = cashSummary.cashOnly || { balance: cashSummary.balance, balanceToday: cashSummary.balanceToday, today: cashSummary.today, month: cashSummary.month, futureEntries: cashSummary.futureEntries };
+    // 2.5.2 D4c TUR 3 (K1; BM-DKA1213-1): devirli dosyada 'Bugün' giriş / çıkış 'Bu Ay' mantığıyla — devrin açılış satırları (kasa / banka açılışı, K+1 tarihli) dönemin girişi
+    // değildir (D4a TUR 12 D2 'Bu Ay'ı düzeltmişti; 1 Ocak'ta yapılan devirde Bugün açılışı sayıyordu). Aynı özet, ay başı = bugün ile: 'Bu Ay' sütunu tam olarak bugünün
+    // devir dışı giriş / çıkışıdır. Devirsiz dosyada (devir yılı kaydı yok) ikinci sorgu yok, değer AYNEN.
+    const devirYears = String(store.setting("devir.years", "") || "").trim();
+    if (cashSummary.cashOnly && devirYears && devirYears !== "[]" && cash()?.summary) {
+      const todayOnly = cash().summary(day, day).cashOnly;
+      if (todayOnly?.month) nakit = { ...nakit, today: { in: todayOnly.month.in, out: todayOnly.month.out } };
+    }
     const banka = cashSummary.noncash || { balance: 0, balanceToday: 0, today: { in: 0, out: 0 } };
     const cashBlock = { balance: nakit.balanceToday, allEntries: nakit.balance, today: nakit.today, month: nakit.month, futureEntries: nakit.futureEntries, byMethod: cashSummary.byMethod || null, byMethodAt: cashSummary.byMethodAt || null, bank: bankBlock(day, banka) };
     // Stok: Stok listesiyle aynı sayım (hizmet kalemleri kritik/tükendi sayılmaz).
@@ -203,7 +212,9 @@ export function registerOverviewRoutes(router, { store, auth, audit, events, dat
          FROM invoices WHERE status = 'issued' AND issue_date >= ? AND issue_date <= ?`,
         monthStart, day,
       );
-      const open = invoices().openItems(day);
+      // 2.5.2 D4c TUR 3 (B5): devirli dosyada K'de açık kalan faturanın yeni yıldaki kalemi de (lib/devir/open-items.mjs; kalan tek borç sırasından) — devirsiz eşdeğeriyle aynı sayı.
+      // Devirsiz dosyada tek satırlık yoklama, liste AYNEN.
+      const open = [...invoices().openItems(day), ...devirOpenInvoiceItems(store, day, { entryStates: () => invoices().allEntryStates?.() })];
       const sum = filter => roundMoney(open.filter(filter).reduce((total, item) => total + item.open, 0));
       invoiceBlock = {
         month: { sale: roundMoney(month.sale), purchase: roundMoney(month.purchase), vat: roundMoney(month.vat), saleCount: month.saleCount, purchaseCount: month.purchaseCount },

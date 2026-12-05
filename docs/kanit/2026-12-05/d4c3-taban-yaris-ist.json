@@ -1,0 +1,38 @@
+{
+  "ad": "d4c3-taban-yaris-ist",
+  "komut": "node --test test/devir-d4c3-yaris.test.mjs",
+  "commit": "fddd92c56f409d048f374d23ae3628d01a1443df",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 8,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T07:35:44.634Z",
+  "sure_sn": 2.6,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 1,
+    "gecen": 0,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4c TUR 3 — iki şirket aynı anda Devri Yenile / Bitir: tek devir kilidi › aynı anda iki Yenile (001 + 002, iki sıra × beş tur) → her turda tek oturum; takasın ortasında başka şirketin Yenile / Geri Al'ı reddedilir",
+      "konum": "test/devir-d4c3-yaris.test.mjs:30:3",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + 'yenile:yenile-001' (beklenen yenile:devir-suruyor, gelen yenile:yenile-001)"
+    }
+  ],
+  "ham_cikti": "../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4c3/kanit/2026-12-05/d4c3-taban-yaris-ist.log",
+  "klasor": "/dev/shm/d4c3-taban/kod",
+  "ham_cikti_sha256": "d7dfe636e156525f9d1082e708325b15d8ded65a106dc190c52796ab27051e66",
+  "ham_cikti_bayt": 2181
+}

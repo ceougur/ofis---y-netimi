@@ -381,12 +381,20 @@ export function offsetReservations({ party, lines, own, tables, extras, input, K
   const cut = new Map();
   const reserved = new Map();
   const rows = [];
+  // 2.5.2 KİLİT TUR 4b-3 — BM 1 / S-K4B2-4 = A (kullanıcı 05.12.2026 03:35 UTC, AYNEN: "önerini uygula" — "S-KS35-6 = A devirli dosyada da geçerli: ≤K belgenin K'deki netleşmesi yerinde kalır;
+  // S-T2-1 = B'nin örneği 01.01 = 250 olur (01.02 = 550 aynı)"): ayrılan pay her ≤K belgenin KENDİ kapanışından, NET görünümden (tek borç sırasının `offsetShares`'i). Önceden mahsubun GİRİLDİĞİ
+  // faturanın fatura durumu kapatanından okunuyordu: KİLİT 4b-2'nin tek taraflı kuralında (S-K3-1 / S-KS35-6 = A) kilitli ≤K taraf yalnız K anındaki açığını alır (NET görünümde netleşme
+  // dahil) — kilitsiz taraf tamamını; o okuma ≤K belgeyi K'de netleşmiş kısmıyla da mahsuba ayırıyordu (devirli S1 400 ↔ devirsiz 250). Payı 0 olan ≤K belge (K'de kapanmış) ayrılmaz: bağ arşiv
+  // başvurusu olur, yeni yılda mahsup tek taraflı kuralla uygulanır (lib/obligation-queue.mjs 0. adım — devir kalemi / arşiv tarafı). İki belgesi ≤K mahsupta (S-K4B2-2 = A) iki pay eşittir.
+  const shares = full.offsetShares || new Map();
   for (const offset of later) {
-    const take = (full.invoices.get(offset.invoiceId)?.closers || []).filter(closer => closer.mode === "offset" && closer.id === `offset:${offset.id}`).reduce((sum, closer) => sum + Math.round(Number(closer.amount) * 100), 0);
-    if (!(take > 0)) continue;
     const sides = [`inv:${offset.invoiceId}`, counterKeyOf(offset)];
     const old = sides.filter(key => docs.has(key));
-    for (const key of old) cut.set(key, (cut.get(key) || 0) + take);
+    const own = shares.get(String(offset.id)) || new Map();
+    const takeOf = key => Math.max(0, Math.round(own.get(key) || 0));
+    const take = Math.max(0, ...old.map(takeOf));
+    if (!(take > 0)) continue;
+    for (const key of old) if (takeOf(key) > 0) cut.set(key, (cut.get(key) || 0) + takeOf(key));
     const kind = old.length === 2 ? "k-de-kapandi" : "yeni-yila-ayrildi";
     if (kind === "yeni-yila-ayrildi") reserved.set(old[0], (reserved.get(old[0]) || 0) + take);
     rows.push({ mahsup: offset.id, tarih: offset.date, belgeler: old, karsi: sides.find(key => !docs.has(key)) || "", tutarMinor: take, tur: kind });

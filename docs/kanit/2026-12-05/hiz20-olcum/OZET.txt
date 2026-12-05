@@ -1,0 +1,188 @@
+=== tani-001-devir-u0-1 · e8defbaef · 00:13:37 · yük 1.11 1.10 1.18
+çıkış 1 · son yük 1.27 1.14 1.19 · Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json,sys;d=json.load(open(sys.argv[1]));print('toplam',d['toplamMs'],'enÇok',d['enCokMs'],[(a['asama'],a['ms'],a['olayDongusuEnCokMs']) for a in d['asamalar']])
+                      ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/usr/local/lib/python3.13/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+=== tani-001-devir-u0-1 · e074f1818 · 00:59:09 · yük 1.12 1.18 1.26
+=== tani-001-devir-u0-1 · e074f1818 · 00:59:43 · yük 1.05 1.16 1.25
+çıkış 0 · son yük 1.18 1.18 1.25 · toplam 53012 enÇok 124 [('on-izleme', 14534, 124), ('ana:baslat', 419, 11), ('ana:yedek', 619, 16), ('ana:alan-denetimi', 0, 0), ('isParcacigi:kopya', 488, 12), ('isParcacigi:plan', 13650, 15), ('isParcacigi:arsiv', 5747, 14), ('isParcacigi:yeni-yil', 2343, 14), ('isParcacigi:degismez+rapor', 13633, 15), ('ana:sonuc+ozet', 1099, 31), ('ana:takas-kapat->', 3, 0), ('ana:takas-hazirlik->', 0, 0), ('ana:takas-sahipsiz->', 0, 0), ('ana:takas-arsiv->', 3, 0), ('ana:takas-kayit->', 10, 0), ('ana:takas-rapor->', 442, 23)]
+=== eskiduz1 (eski düzenek) · e074f1818 · 01:11:27 · yük 1.06 1.43 1.42
+çıkış 0 · son yük 1.19 1.39 1.41 · [('on-izleme', 14659, 117), ('baslat', 460, 148), ('kip', 571, 14), ('yedek', 0, 0), ('alan', 570, 17), ('kopya', 14702, 14), ('plan', 7065, 13), ('arsiv', 3127, 89), ('yeni-yil', 16306, 13), ('degismez', 882, 38), ('takas-kapat', 2, 0), ('takas-hazirlik', 0, 0), ('takas-sahipsiz', 0, 0), ('takas-arsiv', 3, 0), ('takas-kayit', 7, 0), ('takas-rapor', 395, 21), ('yeniden-acilis', 0, 0)]
+01:17:23 p1 başladı · yük 0.50 0.96 1.22 · bellek kullanılabilir 7 GB · disk boş 6.1G
+=== p1-once-t1-001-devir-u0-1 · /dev/shm/hiz20-eski/kod · 01:17:23 · yük 0.50 0.96 1.22
+çıkış 0 · son yük 1.20 1.08 1.24 · toplam 61739 enÇok 327 [('on-izleme', 15856, 250), ('ana:baslat', 556, 145), ('ana:yedek', 712, 327), ('ana:alan-denetimi', 0, 0), ('isParcacigi:kopya', 637, 11), ('isParcacigi:plan', 16983, 21), ('isParcacigi:arsiv', 6621, 12), ('isParcacigi:yeni-yil', 2720, 14), ('isParcacigi:degismez+rapor', 16069, 14), ('ana:sonuc+ozet', 1086, 27), ('ana:takas-kapat->', 2, 0), ('ana:takas-hazirlik->', 0, 0), ('ana:takas-sahipsiz->', 0, 0), ('ana:takas-arsiv->', 3, 0), ('ana:takas-kayit->', 9, 0), ('ana:takas-rapor->', 463, 27)]
+=== p1-sonra-t1-001-devir-u0-1 · /dev/shm/hiz20-oneri/kod · 01:18:43 · yük 1.20 1.08 1.24
+çıkış 0 · son yük 1.16 1.11 1.24 · toplam 57754 enÇok 98 [('on-izleme', 15504, 98), ('ana:baslat', 452, 14), ('ana:yedek', 700, 12), ('ana:alan-denetimi', 0, 0), ('isParcacigi:kopya', 537, 11), ('isParcacigi:plan', 13967, 15), ('isParcacigi:arsiv', 6426, 12), ('isParcacigi:yeni-yil', 2523, 11), ('isParcacigi:degismez+rapor', 16042, 14), ('ana:sonuc+ozet', 1075, 46), ('ana:takas-kapat->', 2, 0), ('ana:takas-hazirlik->', 0, 0), ('ana:takas-sahipsiz->', 0, 0), ('ana:takas-arsiv->', 4, 0), ('ana:takas-kayit->', 10, 0), ('ana:takas-rapor->', 501, 26)]
+=== p1-once-t2-001-devir-u0-1 · /dev/shm/hiz20-eski/kod · 01:20:00 · yük 1.16 1.11 1.24
+çıkış 0 · son yük 1.12 1.11 1.23 · toplam 53121 enÇok 272 [('on-izleme', 13214, 113), ('ana:baslat', 390, 101), ('ana:yedek', 527, 272), ('ana:alan-denetimi', 0, 0), ('isParcacigi:kopya', 673, 10), ('isParcacigi:plan', 13689, 14), ('isParcacigi:arsiv', 6228, 16), ('isParcacigi:yeni-yil', 2584, 11), ('isParcacigi:degismez+rapor', 14251, 13), ('ana:sonuc+ozet', 1114, 24), ('ana:takas-kapat->', 1, 0), ('ana:takas-hazirlik->', 0, 0), ('ana:takas-sahipsiz->', 0, 0), ('ana:takas-arsiv->', 3, 0), ('ana:takas-kayit->', 8, 0), ('ana:takas-rapor->', 428, 26)]
+=== p1-sonra-t2-001-devir-u0-1 · /dev/shm/hiz20-oneri/kod · 01:21:11 · yük 1.12 1.11 1.23
+çıkış 0 · son yük 1.41 1.20 1.25 · toplam 59595 enÇok 50 [('on-izleme', 14500, 50), ('ana:baslat', 544, 16), ('ana:yedek', 785, 16), ('ana:alan-denetimi', 0, 0), ('isParcacigi:kopya', 633, 11), ('isParcacigi:plan', 15781, 16), ('isParcacigi:arsiv', 7006, 13), ('isParcacigi:yeni-yil', 3139, 11), ('isParcacigi:degismez+rapor', 15601, 17), ('ana:sonuc+ozet', 1084, 28), ('ana:takas-kapat->', 1, 0), ('ana:takas-hazirlik->', 0, 0), ('ana:takas-sahipsiz->', 0, 0), ('ana:takas-arsiv->', 3, 0), ('ana:takas-kayit->', 7, 0), ('ana:takas-rapor->', 501, 21)]
+=== p1-once-t3-001-devir-u0-1 · /dev/shm/hiz20-eski/kod · 01:22:29 · yük 1.41 1.20 1.25
+çıkış 0 · son yük 1.73 1.34 1.30 · toplam 58339 enÇok 337 [('on-izleme', 13697, 149), ('ana:baslat', 509, 112), ('ana:yedek', 680, 337), ('ana:alan-denetimi', 0, 0), ('isParcacigi:kopya', 503, 12), ('isParcacigi:plan', 15419, 14), ('isParcacigi:arsiv', 6966, 13), ('isParcacigi:yeni-yil', 2761, 11), ('isParcacigi:degismez+rapor', 16131, 16), ('ana:sonuc+ozet', 1255, 42), ('ana:takas-kapat->', 2, 0), ('ana:takas-hazirlik->', 0, 0), ('ana:takas-sahipsiz->', 0, 0), ('ana:takas-arsiv->', 3, 0), ('ana:takas-kayit->', 8, 0), ('ana:takas-rapor->', 381, 23)]
+=== p1-sonra-t3-001-devir-u0-1 · /dev/shm/hiz20-oneri/kod · 01:23:43 · yük 1.73 1.34 1.30
+çıkış 0 · son yük 1.55 1.39 1.32 · toplam 59979 enÇok 69 [('on-izleme', 15106, 42), ('ana:baslat', 637, 69), ('ana:yedek', 916, 17), ('ana:alan-denetimi', 0, 0), ('isParcacigi:kopya', 624, 16), ('isParcacigi:plan', 15616, 16), ('isParcacigi:arsiv', 6612, 15), ('isParcacigi:yeni-yil', 2745, 38), ('isParcacigi:degismez+rapor', 16121, 13), ('ana:sonuc+ozet', 1067, 40), ('ana:takas-kapat->', 1, 0), ('ana:takas-hazirlik->', 0, 0), ('ana:takas-sahipsiz->', 0, 0), ('ana:takas-arsiv->', 3, 0), ('ana:takas-kayit->', 7, 0), ('ana:takas-rapor->', 512, 22)]
+01:25:01 p1 bitti · yük 1.55 1.39 1.32
+=== tanisonra-001-devir-u0-1 · /dev/shm/hiz20-oneri/kod · 01:30:29 · yük 1.44 1.34 1.31
+çıkış 0 · son yük 1.28 1.31 1.30 · toplam 53843 enÇok 40 [('on-izleme', 13264, 40), ('ana:baslat', 416, 14), ('ana:yedek', 658, 12), ('ana:alan-denetimi', 0, 0), ('isParcacigi:kopya', 493, 11), ('isParcacigi:plan', 14412, 14), ('isParcacigi:arsiv', 6264, 17), ('isParcacigi:yeni-yil', 2383, 11), ('isParcacigi:degismez+rapor', 14367, 14), ('ana:sonuc+ozet', 1025, 27), ('ana:takas-kapat->', 2, 0), ('ana:takas-hazirlik->', 0, 0), ('ana:takas-sahipsiz->', 0, 0), ('ana:takas-arsiv->', 3, 0), ('ana:takas-kayit->', 8, 0), ('ana:takas-rapor->', 520, 21)]
+01:40:13 p3 başladı · yük 1.11 1.20 1.25 · bellek kullanılabilir 9 GB · disk boş 5.3G
+=== p3-once-t1-001-devir-u0-1 · /dev/shm/hiz20-eski/kod · 01:40:13 · yük 1.11 1.20 1.25
+çıkış 0 · son yük 1.21 1.23 1.25 · toplam 57553 enÇok 268 [('on-izleme', 13360, 117), ('ana:baslat', 381, 98), ('ana:yedek', 522, 268), ('ana:alan-denetimi', 0, 0), ('isParcacigi:kopya', 482, 10), ('isParcacigi:plan', 15753, 18), ('isParcacigi:arsiv', 7450, 13), ('isParcacigi:yeni-yil', 3022, 11), ('isParcacigi:degismez+rapor', 15067, 20), ('ana:sonuc+ozet', 1120, 29), ('ana:takas-kapat->', 2, 0), ('ana:takas-hazirlik->', 0, 0), ('ana:takas-sahipsiz->', 0, 0), ('ana:takas-arsiv->', 4, 0), ('ana:takas-kayit->', 10, 0), ('ana:takas-rapor->', 361, 18)]
+=== p3-sonra-t1-001-devir-u0-1 · /dev/shm/hiz20-oneri/kod · 01:41:28 · yük 1.21 1.23 1.25
+çıkış 0 · son yük 1.97 1.42 1.32 · toplam 56472 enÇok 40 [('on-izleme', 14253, 40), ('ana:baslat', 478, 15), ('ana:yedek', 703, 12), ('ana:alan-denetimi', 0, 0), ('isParcacigi:kopya', 674, 11), ('isParcacigi:plan', 14422, 17), ('isParcacigi:arsiv', 6606, 15), ('isParcacigi:yeni-yil', 3094, 11), ('isParcacigi:degismez+rapor', 14405, 15), ('ana:sonuc+ozet', 1275, 25), ('ana:takas-kapat->', 2, 0), ('ana:takas-hazirlik->', 0, 0), ('ana:takas-sahipsiz->', 0, 0), ('ana:takas-arsiv->', 4, 0), ('ana:takas-kayit->', 9, 0), ('ana:takas-rapor->', 534, 29)]
+=== p3-once-t2-001-devir-u0-1 · /dev/shm/hiz20-eski/kod · 01:42:42 · yük 1.97 1.42 1.32
+çıkış 0 · son yük 1.69 1.46 1.34 · toplam 60882 enÇok 333 [('on-izleme', 14835, 134), ('ana:baslat', 482, 103), ('ana:yedek', 774, 333), ('ana:alan-denetimi', 0, 0), ('isParcacigi:kopya', 553, 11), ('isParcacigi:plan', 17799, 16), ('isParcacigi:arsiv', 6167, 35), ('isParcacigi:yeni-yil', 2577, 19), ('isParcacigi:degismez+rapor', 16081, 14), ('ana:sonuc+ozet', 1057, 30), ('ana:takas-kapat->', 2, 0), ('ana:takas-hazirlik->', 0, 0), ('ana:takas-sahipsiz->', 0, 0), ('ana:takas-arsiv->', 3, 0), ('ana:takas-kayit->', 9, 0), ('ana:takas-rapor->', 529, 22)]
+=== p3-sonra-t2-001-devir-u0-1 · /dev/shm/hiz20-oneri/kod · 01:44:00 · yük 1.69 1.46 1.34
+çıkış 0 · son yük 1.43 1.42 1.33 · toplam 60245 enÇok 42 [('on-izleme', 13880, 42), ('ana:baslat', 553, 23), ('ana:yedek', 710, 13), ('ana:alan-denetimi', 0, 0), ('isParcacigi:kopya', 494, 17), ('isParcacigi:plan', 18010, 16), ('isParcacigi:arsiv', 7250, 12), ('isParcacigi:yeni-yil', 2955, 11), ('isParcacigi:degismez+rapor', 15009, 14), ('ana:sonuc+ozet', 939, 25), ('ana:takas-kapat->', 1, 0), ('ana:takas-hazirlik->', 0, 0), ('ana:takas-sahipsiz->', 0, 0), ('ana:takas-arsiv->', 3, 0), ('ana:takas-kayit->', 6, 0), ('ana:takas-rapor->', 425, 22)]
+=== p3-once-t3-001-devir-u0-1 · /dev/shm/hiz20-eski/kod · 01:45:19 · yük 1.43 1.42 1.33
+çıkış 0 · son yük 1.32 1.39 1.33 · toplam 57606 enÇok 334 [('on-izleme', 14193, 159), ('ana:baslat', 422, 100), ('ana:yedek', 656, 334), ('ana:alan-denetimi', 0, 0), ('isParcacigi:kopya', 523, 11), ('isParcacigi:plan', 13940, 13), ('isParcacigi:arsiv', 6735, 12), ('isParcacigi:yeni-yil', 2967, 12), ('isParcacigi:degismez+rapor', 16478, 14), ('ana:sonuc+ozet', 1104, 23), ('ana:takas-kapat->', 2, 0), ('ana:takas-hazirlik->', 0, 0), ('ana:takas-sahipsiz->', 0, 0), ('ana:takas-arsiv->', 3, 0), ('ana:takas-kayit->', 9, 0), ('ana:takas-rapor->', 562, 25)]
+=== p3-sonra-t3-001-devir-u0-1 · /dev/shm/hiz20-oneri/kod · 01:46:34 · yük 1.32 1.39 1.33
+çıkış 0 · son yük 1.38 1.40 1.34 · toplam 58446 enÇok 52 [('on-izleme', 14271, 45), ('ana:baslat', 420, 18), ('ana:yedek', 697, 11), ('ana:alan-denetimi', 0, 0), ('isParcacigi:kopya', 651, 11), ('isParcacigi:plan', 14393, 13), ('isParcacigi:arsiv', 7056, 16), ('isParcacigi:yeni-yil', 2936, 11), ('isParcacigi:degismez+rapor', 16404, 13), ('ana:sonuc+ozet', 1199, 52), ('ana:takas-kapat->', 2, 0), ('ana:takas-hazirlik->', 0, 0), ('ana:takas-sahipsiz->', 0, 0), ('ana:takas-arsiv->', 3, 0), ('ana:takas-kayit->', 7, 0), ('ana:takas-rapor->', 397, 17)]
+01:47:49 p3 bitti · yük 1.38 1.40 1.34
+02:03:53 p4 başladı · yük 1.21 1.24 1.27 · bellek kullanılabilir 10 GB · disk boş 5.2G
+=== p4-once-t1-002-devir-u0-1 · /dev/shm/hiz20-eski/kod · 02:03:53 · yük 1.21 1.24 1.27
+çıkış 1 · son yük 1.31 1.26 1.28 · Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json,sys;d=json.load(open(sys.argv[1]));print('toplam',d['toplamMs'],'enÇok',d['enCokMs'],[(a['asama'],a['ms'],a.get('enCokMs',a['olayDongusuEnCokMs'])) for a in d['asamalar']])
+                      ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/usr/local/lib/python3.13/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+=== p4-sonra-t1-002-devir-u0-1 · /dev/shm/hiz20-oneri/kod · 02:04:14 · yük 1.31 1.26 1.28
+çıkış 1 · son yük 1.53 1.31 1.29 · Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json,sys;d=json.load(open(sys.argv[1]));print('toplam',d['toplamMs'],'enÇok',d['enCokMs'],[(a['asama'],a['ms'],a.get('enCokMs',a['olayDongusuEnCokMs'])) for a in d['asamalar']])
+                      ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/usr/local/lib/python3.13/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+=== p4-once-t2-002-devir-u0-1 · /dev/shm/hiz20-eski/kod · 02:04:34 · yük 1.53 1.31 1.29
+çıkış 1 · son yük 1.61 1.33 1.30 · Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json,sys;d=json.load(open(sys.argv[1]));print('toplam',d['toplamMs'],'enÇok',d['enCokMs'],[(a['asama'],a['ms'],a.get('enCokMs',a['olayDongusuEnCokMs'])) for a in d['asamalar']])
+                      ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/usr/local/lib/python3.13/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+=== p4-sonra-t2-002-devir-u0-1 · /dev/shm/hiz20-oneri/kod · 02:04:54 · yük 1.61 1.33 1.30
+çıkış 1 · son yük 1.57 1.34 1.30 · Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json,sys;d=json.load(open(sys.argv[1]));print('toplam',d['toplamMs'],'enÇok',d['enCokMs'],[(a['asama'],a['ms'],a.get('enCokMs',a['olayDongusuEnCokMs'])) for a in d['asamalar']])
+                      ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/usr/local/lib/python3.13/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+=== p4-once-t3-002-devir-u0-1 · /dev/shm/hiz20-eski/kod · 02:05:13 · yük 1.57 1.34 1.30
+çıkış 1 · son yük 1.47 1.34 1.30 · Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json,sys;d=json.load(open(sys.argv[1]));print('toplam',d['toplamMs'],'enÇok',d['enCokMs'],[(a['asama'],a['ms'],a.get('enCokMs',a['olayDongusuEnCokMs'])) for a in d['asamalar']])
+                      ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/usr/local/lib/python3.13/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+=== p4-sonra-t3-002-devir-u0-1 · /dev/shm/hiz20-oneri/kod · 02:05:33 · yük 1.47 1.34 1.30
+çıkış 1 · son yük 1.49 1.35 1.31 · Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json,sys;d=json.load(open(sys.argv[1]));print('toplam',d['toplamMs'],'enÇok',d['enCokMs'],[(a['asama'],a['ms'],a.get('enCokMs',a['olayDongusuEnCokMs'])) for a in d['asamalar']])
+                      ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/usr/local/lib/python3.13/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+02:05:52 p4 bitti · yük 1.49 1.35 1.31
+02:05:52 p5 başladı · yük 1.49 1.35 1.31 · bellek kullanılabilir 9 GB
+=== p5-once-t1-001-gerial · /dev/shm/hiz20-eski/kod · 02:05:52 · yük 1.49 1.35 1.31
+çıkış 0 · son yük 1.21 1.30 1.29 · {  "K": "2026-12-31",  "today": "2027-01-10",  "sirket": "001",  "yukBasta": "1.49 1.35 1.31 1/152 14356",  "yukSonda": "1.21 1.30 1.29 1/160 14487",  "toplamGeriAlMs": 22182,  "durum": "done",  "nedenler": [],  "uyarilar": [   "Program Yeniden Başlatılacak"  ],  "onBilgiNedenleri": [],  "sonrakiKayit": {   "toplam": 0,   "eklenen": 0,   "degisen": 0,   "silinen": 0  },  "asamalar": [   {    "asama": "on-bilgi",    "ms": 584,    "olayDongusuEnCokMs": 13,    "p99Ms": 13   },   {    "asama": "baslat",    "ms": 944,    "olayDongusuEnCokMs": 37,    "p99Ms": 14   },   {    "asama": "geri-al-kip",    "ms": 708,    "olayDongusuEnCokMs": 11,    "p99Ms": 11   },   {    "asama": "geri-al-yedek",    "ms": 0,    "olayDongusuEnCokMs": 0,    "p99Ms": 0   },   {    "asama": "geri-al-alan",    "ms": 249,    "olayDongusuEnCokMs": 10,    "p99Ms": 10   },   {    "asama": "geri-al-sayim",    "ms": 0,    "olayDongusuEnCokMs": 0,    "p99Ms": 0   },   {    "asama": "geri-al-gunluk",    "ms": 300,    "olayDongusuEnCokMs": 10,    "p99Ms": 10   },   {    "asama": "geri-al-geri-yukle",    "ms": 306,    "olayDongusuEnCokMs": 11,    "p99Ms": 11   },   {    "asama": "ilk-okuma",    "ms": 0,    "olayDongusuEnCokMs": 0,    "p99Ms": 0   }  ],  "acilisMs": 18034,  "acilisSonrasi": {   "stagedOk": true,   "geriAl": true,   "arsivKaydi": false  } } 
+=== p5-sonra-t1-001-gerial · /dev/shm/hiz20-oneri/kod · 02:07:29 · yük 1.21 1.30 1.29
+çıkış 0 · son yük 1.12 1.27 1.27 · {  "K": "2026-12-31",  "today": "2027-01-10",  "sirket": "001",  "yukBasta": "1.21 1.30 1.29 1/156 14513",  "yukSonda": "1.12 1.27 1.27 1/155 14654",  "toplamGeriAlMs": 19960,  "durum": "done",  "nedenler": [],  "uyarilar": [   "Program Yeniden Başlatılacak"  ],  "onBilgiNedenleri": [],  "sonrakiKayit": {   "toplam": 0,   "eklenen": 0,   "degisen": 0,   "silinen": 0  },  "asamalar": [   {    "asama": "on-bilgi",    "ms": 515,    "olayDongusuEnCokMs": 16,    "p99Ms": 16   },   {    "asama": "baslat",    "ms": 839,    "olayDongusuEnCokMs": 18,    "p99Ms": 12   },   {    "asama": "geri-al-kip",    "ms": 630,    "olayDongusuEnCokMs": 12,    "p99Ms": 12   },   {    "asama": "geri-al-yedek",    "ms": 0,    "olayDongusuEnCokMs": 0,    "p99Ms": 0   },   {    "asama": "geri-al-alan",    "ms": 213,    "olayDongusuEnCokMs": 13,    "p99Ms": 13   },   {    "asama": "geri-al-sayim",    "ms": 0,    "olayDongusuEnCokMs": 0,    "p99Ms": 0   },   {    "asama": "geri-al-gunluk",    "ms": 297,    "olayDongusuEnCokMs": 10,    "p99Ms": 10   },   {    "asama": "geri-al-geri-yukle",    "ms": 326,    "olayDongusuEnCokMs": 12,    "p99Ms": 12   },   {    "asama": "ilk-okuma",    "ms": 0,    "olayDongusuEnCokMs": 0,    "p99Ms": 0   }  ],  "acilisMs": 16241,  "acilisSonrasi": {   "stagedOk": true,   "geriAl": true,   "arsivKaydi": false  } } 
+=== p5-once-t2-001-gerial · /dev/shm/hiz20-eski/kod · 02:09:11 · yük 1.12 1.27 1.27
+çıkış 0 · son yük 1.22 1.28 1.27 · {  "K": "2026-12-31",  "today": "2027-01-10",  "sirket": "001",  "yukBasta": "1.12 1.27 1.27 1/155 14682",  "yukSonda": "1.22 1.28 1.27 1/176 14904",  "toplamGeriAlMs": 19105,  "durum": "done",  "nedenler": [],  "uyarilar": [   "Program Yeniden Başlatılacak"  ],  "onBilgiNedenleri": [],  "sonrakiKayit": {   "toplam": 0,   "eklenen": 0,   "degisen": 0,   "silinen": 0  },  "asamalar": [   {    "asama": "on-bilgi",    "ms": 461,    "olayDongusuEnCokMs": 11,    "p99Ms": 11   },   {    "asama": "baslat",    "ms": 753,    "olayDongusuEnCokMs": 19,    "p99Ms": 13   },   {    "asama": "geri-al-kip",    "ms": 566,    "olayDongusuEnCokMs": 12,    "p99Ms": 12   },   {    "asama": "geri-al-yedek",    "ms": 0,    "olayDongusuEnCokMs": 0,    "p99Ms": 0   },   {    "asama": "geri-al-alan",    "ms": 206,    "olayDongusuEnCokMs": 10,    "p99Ms": 10   },   {    "asama": "geri-al-sayim",    "ms": 0,    "olayDongusuEnCokMs": 0,    "p99Ms": 0   },   {    "asama": "geri-al-gunluk",    "ms": 284,    "olayDongusuEnCokMs": 10,    "p99Ms": 10   },   {    "asama": "geri-al-geri-yukle",    "ms": 329,    "olayDongusuEnCokMs": 11,    "p99Ms": 11   },   {    "asama": "ilk-okuma",    "ms": 0,    "olayDongusuEnCokMs": 0,    "p99Ms": 0   }  ],  "acilisMs": 15544,  "acilisSonrasi": {   "stagedOk": true,   "geriAl": true,   "arsivKaydi": false  } } 
+=== p5-sonra-t2-001-gerial · /dev/shm/hiz20-oneri/kod · 02:10:49 · yük 1.22 1.28 1.27
+çıkış 0 · son yük 1.19 1.26 1.27 · {  "K": "2026-12-31",  "today": "2027-01-10",  "sirket": "001",  "yukBasta": "1.22 1.28 1.27 1/172 14935",  "yukSonda": "1.19 1.26 1.27 1/166 15105",  "toplamGeriAlMs": 18712,  "durum": "done",  "nedenler": [],  "uyarilar": [   "Program Yeniden Başlatılacak"  ],  "onBilgiNedenleri": [],  "sonrakiKayit": {   "toplam": 0,   "eklenen": 0,   "degisen": 0,   "silinen": 0  },  "asamalar": [   {    "asama": "on-bilgi",    "ms": 450,    "olayDongusuEnCokMs": 11,    "p99Ms": 11   },   {    "asama": "baslat",    "ms": 791,    "olayDongusuEnCokMs": 17,    "p99Ms": 12   },   {    "asama": "geri-al-kip",    "ms": 591,    "olayDongusuEnCokMs": 11,    "p99Ms": 11   },   {    "asama": "geri-al-yedek",    "ms": 0,    "olayDongusuEnCokMs": 0,    "p99Ms": 0   },   {    "asama": "geri-al-alan",    "ms": 210,    "olayDongusuEnCokMs": 10,    "p99Ms": 10   },   {    "asama": "geri-al-sayim",    "ms": 0,    "olayDongusuEnCokMs": 0,    "p99Ms": 0   },   {    "asama": "geri-al-gunluk",    "ms": 300,    "olayDongusuEnCokMs": 10,    "p99Ms": 10   },   {    "asama": "geri-al-geri-yukle",    "ms": 307,    "olayDongusuEnCokMs": 11,    "p99Ms": 11   },   {    "asama": "ilk-okuma",    "ms": 0,    "olayDongusuEnCokMs": 0,    "p99Ms": 0   }  ],  "acilisMs": 15193,  "acilisSonrasi": {   "stagedOk": true,   "geriAl": true,   "arsivKaydi": false  } } 
+02:12:24 p5 bitti · yük 1.19 1.26 1.27
+03:50:55 p6 başladı · yük 1.94 2.16 2.23
+=== p6-once-t1-acilis · /dev/shm/hiz20-eski/kod · çıkış 0 · yük 1.74 2.10 2.21 · {"sunucuAcilisMs":17335,"sirket":{"001":0,"002":0},"sirketOlayDongusuEnCokMs":0} 
+=== p6-sonra-t1-acilis · /dev/shm/hiz20-oneri/kod · çıkış 0 · yük 1.65 2.06 2.19 · {"sunucuAcilisMs":17681,"sirket":{"001":0,"002":0},"sirketOlayDongusuEnCokMs":0} 
+=== p6-once-t2-acilis · /dev/shm/hiz20-eski/kod · çıkış 0 · yük 1.70 2.05 2.18 · {"sunucuAcilisMs":18075,"sirket":{"001":0,"002":0},"sirketOlayDongusuEnCokMs":0} 
+=== p6-sonra-t2-acilis · /dev/shm/hiz20-oneri/kod · çıkış 0 · yük 1.57 1.99 2.16 · {"sunucuAcilisMs":16214,"sirket":{"001":0,"002":0},"sirketOlayDongusuEnCokMs":0} 
+=== p6-once-t3-acilis · /dev/shm/hiz20-eski/kod · çıkış 0 · yük 1.51 1.96 2.15 · {"sunucuAcilisMs":16250,"sirket":{"001":0,"002":0},"sirketOlayDongusuEnCokMs":0} 
+=== p6-sonra-t3-acilis · /dev/shm/hiz20-oneri/kod · çıkış 0 · yük 1.37 1.90 2.12 · {"sunucuAcilisMs":18058,"sirket":{"001":0,"002":0},"sirketOlayDongusuEnCokMs":0} 
+03:52:42 p6 bitti · yük 1.37 1.90 2.12

@@ -1,0 +1,11 @@
+2.5.2 D4c TUR 2 — Y (Devri Yenile) kanıtı (05.12.2026)
+
+Taban: t252-d4c2-taban (361f50fd5), ayrı kopya /dev/shm/d4c2-eski/kod (git worktree --detach; yalnız yeni test + yardımcı kopyalandı — ders 51).
+Komut: TMPDIR=/dev/shm/d4c2-tmp TZ=<UTC|Europe/Istanbul> HUKUK_LICENSE_URL=http://127.0.0.1:9 timeout 900 node --test test/devir-d4c2-yenile.test.mjs test/devir-d4c2-yenile-kesinti.test.mjs
+
+taban-yenile-UTC.txt / taban-yenile-Istanbul.txt: tests 20, pass 2, fail 18 (çıkış 1). Kırmızının nedeni: "yenile: 404 Endpoint bulunamadı" (tabanda Devri Yenile yok).
+  Tabanda geçen iki satır: "ön koşul (ders 59)" (yenilemeden önceki açılış kâhinden farklı — tabanda da doğru olmalı) ve "Yenile → Geri Al" (tabanda Yenile
+  yapılamadığı için Geri Al ilk devrin öncesine zaten döner; bu satır yeni kodda Yenile'den SONRA anlam taşır — bilinen zayıflık, rapor DENENMEYEN'de).
+yeni-yenile-komsu-UTC.txt: yeni kod, Yenile + kesinti + üç beklentisi değişen komşu (d2-bakim, d4b2-ileti, d4b2-takas): tests 38, pass 38 (çıkış 0).
+yeni-yenile-Istanbul-ara.txt: yeni kod (bakım kapısı istisnasının daraltılmasından ÖNCEKİ ara hâl), Yenile + kesinti + B1 + geri-al-sayim: tests 26, pass 26.
+  Son hâlin iki saat dilimi koşusu tam kapı parçalarında (rapor TAM TEST).

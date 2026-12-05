@@ -1,0 +1,20 @@
+#!/bin/bash
+# KİLİT 4b-4 komşu parçaları. Kullanım: komsu.sh <parca: d1|d2|d3|d4|k|m> <TZ> (çalışma dizini: ajanın worktree'si)
+P=$1; Z=$2
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+K=$S/kilit4b4/kanit2
+mapfile -t DEVIR < <(ls test/devir-*.test.mjs | sort)
+N=${#DEVIR[@]}; Q=$(( (N + 3) / 4 ))
+case $P in
+  d1) F=("${DEVIR[@]:0:$Q}") ;;
+  d2) F=("${DEVIR[@]:$Q:$Q}") ;;
+  d3) F=("${DEVIR[@]:$((2*Q)):$Q}") ;;
+  d4) F=("${DEVIR[@]:$((3*Q))}") ;;
+  k) F=(test/acilis-onarimi-savunma-250.test.mjs test/banka-210-gg-geri-yukle.test.mjs test/banka-210-kapi-plan.test.mjs test/banka-210-kurumsal-kart.test.mjs test/banka-220-pos-kabul.test.mjs test/c7b-eski-surum-sinif-250.test.mjs test/c7b-kitap-turetme-250.test.mjs test/c7b-tur3-eski-surum-250.test.mjs test/c7b-tur3-kart-250.test.mjs test/ci-kapi-listesi.test.mjs test/dkfix-s234-kapali-kart-250.test.mjs test/ekstre-ayrinti-245.test.mjs test/ertelenen-224.test.mjs test/fatura-216.test.mjs test/fatura-217.test.mjs test/fatura-durum-222.test.mjs test/fatura-liste-243-fark.test.mjs test/iade-210-fazla-tahsilat.test.mjs test/iade-210-onarim.test.mjs test/iade-210.test.mjs test/iade-224.test.mjs test/iade-geri-odeme-246.test.mjs test/iade-kapama-k1.test.mjs test/iade-kesinti-tarama-249.test.mjs test/izt-izleyen-tur-250.test.mjs test/izt2-izleyen-tur-250.test.mjs test/izt4-s255-bagli-odeme-250.test.mjs test/kanit-araci.test.mjs test/kapama-rastgele-223.test.mjs test/kasa-acilis-iz-250.test.mjs test/kasa-acilis-once-250.test.mjs test/kilit-bm-t5-3-251.test.mjs test/kilit-izi-alanlar-250.test.mjs test/kilit-s-kd2-3-251.test.mjs test/kilit-s-kd3-1-251.test.mjs test/kilit-s-t4-1-251.test.mjs test/kilit2-bag-izi-251.test.mjs test/kilit2-devir-sonradan-kilit-251.test.mjs test/kilit2-ileti-adimlari-251.test.mjs test/kilit2-s-sur-1-251.test.mjs test/kilit2-s-t4-1-k-251.test.mjs test/kilit3-s255-kilit-252.test.mjs test/kilit3-sk65-252.test.mjs test/kilit3-zincir-252.test.mjs test/kilit4a-s-kldk-1-252.test.mjs test/kilit4b1-tablo-252.test.mjs test/kilit4b2-iade-mahsup-252.test.mjs test/kilit4b3-devir-mahsup-252.test.mjs test/kilit4b3-iade-kart-252.test.mjs test/kilit4b4-iade-kart-252.test.mjs test/lisans-servisi-izolasyonu.test.mjs test/mi2-kuyruk-girdisi-251.test.mjs test/obligation-input-250.test.mjs test/platform-tasinabilirlik.test.mjs test/rapor-230-iz5.test.mjs test/raporlar-210-banka.test.mjs test/raporlar-224.test.mjs test/s229-acik-fatura-kart-payi-250.test.mjs test/sema-kapisi-bs7.test.mjs test/silinenler-donem-kilidi-244.test.mjs test/sirketler-217.test.mjs test/supheli-kuyruk-defter-250.test.mjs test/tyk-birlesik8-ekranlar-250.test.mjs test/ux18-cek-fatura-244.test.mjs test/yazim-duzeni.test.mjs test/yedek-220.test.mjs) ;;
+  m) F=(test/mutabakat-213.test.mjs test/mutabakat-araci-uyari-250.test.mjs test/mutabakat-cekirdek.test.mjs test/mutabakat-yil-donumu.test.mjs test/guvenilirlik-221-ariza.test.mjs test/guvenilirlik-221-bulgular.test.mjs test/guvenilirlik-221-goc.test.mjs test/guvenilirlik-221-rastgele.test.mjs test/guvenilirlik-221-tatbikat.test.mjs) ;;
+  *) echo "parça?"; exit 2 ;;
+esac
+echo "parça $P: ${#F[@]} dosya (devir toplam $N)"
+mkdir -p /dev/shm/kilit4b4-tmp "$K"
+TMPDIR=/dev/shm/kilit4b4-tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=$K TZ=$Z timeout -k 5 1790 bash $S/yuk-kilit.sh \
+  node tools/kanit.mjs kos "kilit4b4-komsu-$P-${Z//\//-}" -- node --disable-warning=ExperimentalWarning --test --test-concurrency=2 "${F[@]}"
