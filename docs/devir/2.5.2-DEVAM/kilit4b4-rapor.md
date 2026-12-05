@@ -101,3 +101,26 @@ YAPIM AŞAMASI FARKI (eski = depodaki liste, bayt bayt aynı): YENİ 0 · KAPANA
 Sınıflı fark satırları (betik kilit4b4-surucu-karsilastir.py.txt): taban 154 = yeni 154 (K 94 · SINIFLANMADI 44 · ÖLÇÜLEMEDİ 12 · R 2 · P 2); YALNIZ YENİDE 0, YALNIZ TABANDA 0,
 başarısız test adları iki parçada da aynı. Bu turun YENİ farkı YOK → PROGRAM BULGUSU / KÂHİN ŞÜPHESİ ayrıştırması gerekmedi; mevcut farklar tabanla aynı (önceki turların / Ç5-C /
 devir paketlerinin bilinen satırları — bu turun kapsamı değil). Kâhin değişmedi. Kanıt kilit4b4-surucu-*.
+
+## 10. Hız (İş 9; temiz-100k'nın kendi /dev/shm kopyası, `flock -x` ölçüm kilidi, ABBA, her koşu hazır verinin TAZE kopyası; yük ≤ 2 — GEÇERSİZ satır YOK)
+Veri: 1484 cari, 102295 cari satırı, 33602 fatura, 13992 kart (hazırlık: taslak sil + KDV mahsubu, taban kodu). Değişen yollar: iade kaydı (kilitsiz / kilitli), iade Düzenle,
+kart tahsilatı düzenleme, Açık Faturalar, taksit kartı, devir ön izlemesi (+ fatura / cari kartı, kilit koyma).
+| Ölçü (ms; tur medyanı) | Ölçüm 1 taban / yeni / oran | Ölçüm 2 taban / yeni / oran (havuz) |
+|---|---|---|
+| devir ön izleme | 14671 / 16356 / 1,11 | 16524 / 15059 / 0,91 |
+| kilitsiz Açık Faturalar | 1152 / 1167 / 1,01 | 1117 / 1113 / 1,00 (0,99) |
+| kilitsiz taksit kartı | 2,2 / 2,1 / 0,93 | 2,3 / 1,8 / 0,76 |
+| kilitsiz YAZIM bağlı iade (işaret false) | 185 / 189 / 1,02 | 175 / 161 / 0,92 (0,94) |
+| kilitli Açık Faturalar | 418 / 530 / 1,27 (yeni 2'de tek sıçrama 596; yeni 3 464) | 509 / 474 / 0,93 (1,10) |
+| kilitli taksit kartı | 1,8 / 1,9 / 1,09 | 1,9 / 2,2 / 1,16 (0,95) |
+| kilitli YAZIM bağlı iade (işaret true) | 161 / 189 / 1,17 | 195 / 188 / 0,96 (0,99) |
+| kilitli YAZIM iade Düzenle | 195 / 212 / 1,09 | 229 / 241 / 1,05 (1,09) |
+| kilitli YAZIM kart tahsilatı düzenle | 765 / 776 / 1,01 | 859 / 829 / 0,97 (0,91) |
+| açılış (bu turun koduyla ilgisiz) | 17094 / 18576 / 1,09 | 18097 / 19022 / 1,05 |
+OKUMA: Ölçüm 1'de yeni kod diskteki çalışma ağacından, taban /dev/shm'den koşuyordu — bu turun koduna dokunmayan açılış (1,09) ve ön izleme (1,11) de 'yavaş' çıktı → yer farkı
+şüphesi. Ölçüm 2'de yeni de /dev/shm'de (git archive HEAD — server, client, vendor, tools, bulut, test/helpers.mjs; server bayt bayt aynı denetlendi), 5 tur: ölçüm 1'in 1,17 / 1,27'si
+tekrar ETMEDİ (0,96 / 0,93). İade Düzenle iki ölçümde 1,09 / 1,05 — bu yolda kod 4b-3 ile aynı işi yapar (işaret eski belgeden taşınır; yeni sorgu yok, yalnız bir JSON ayrıştırma);
+tur yayılımı ±%20 (ölçüm 2'de yeni 270 / 210). Yeni iadede eklenen iş: bondLockNow + iki birincil anahtarlı SELECT (işlem içinde lockResolver önbelleksiz — audit_events'ten birkaç kilit
+satırı). SONUÇ: ölçülebilir kötüleşme YOK (gürültü içinde); kötüleşen yol yok.
+Not: ilk ölçüm 2 denemesi (8 koşu, yeni kopyası tam çalışma ağacı 1,3 GB) çekirdeğin bellek yetersizliğiyle ilk iki koşuda öldürüldü (çıkış 137) → durduruldu, kendi /dev/shm
+klasörlerim silindi, ince kopya + 4 koşuyla yinelendi (kilit4b4-hiz-2.txt bu yinelemedir). Kanıt: kilit4b4-hiz-1*.{txt,md}, kilit4b4-hiz-2*.{txt,md}, betikler *.txt.
