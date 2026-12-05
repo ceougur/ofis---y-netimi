@@ -41,6 +41,9 @@ const VERI_DISI = Object.freeze({
   // yeni dosyadan okunur; para / kayıt yazmaz.
   "devir.completed": "devrin tamamlandığının izi (takastan sonra; dosya değişti — damga yeni dosyadan)",
   "devir.swap_failed": "001'in devir hazırlığı açılışta uygulanamadı (kayıt geri alındı; para / kayıt yazmaz)",
+  // 2.5.2 D4c TUR 3 BİLEREK DEĞİŞTİ (yeni iz türleri): 001'in Devri Yenile hazırlığının açılış sonucu — dosya takasla değişti (uygulandı) ya da önceki çift kaldı (uygulanamadı); para / kayıt yazmaz.
+  "devir.renew_applied": "001'in Devri Yenile hazırlığı açılışta uygulandı (takas; dosya değişti — damga yeni dosyadan; para / kayıt yazmaz)",
+  "devir.renew_failed": "001'in Devri Yenile hazırlığı açılışta uygulanamadı (şirket ve arşiv önceki çiftte; para / kayıt yazmaz)",
 });
 
 const files = [];
