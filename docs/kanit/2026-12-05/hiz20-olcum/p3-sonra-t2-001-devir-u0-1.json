@@ -1,0 +1,212 @@
+{
+ "K": "2026-12-31",
+ "today": "2027-01-10",
+ "sirket": "001",
+ "kip": "devir",
+ "uretim": false,
+ "yukBasta": "1.69 1.46 1.34 1/176 10149",
+ "yukSonda": "1.43 1.42 1.33 1/182 10344",
+ "sunucuAcilisMs": 16997,
+ "sirketAcilisMs": 936,
+ "toplamMs": 60245,
+ "enCokMs": 42,
+ "is": {
+  "state": "done",
+  "nedenler": [],
+  "uyarilar": [
+   "Program Yeniden Başlatılacak"
+  ],
+  "takas": {
+   "yontem": "yeniden-baslatma",
+   "canliKopyaIleAyni": null
+  },
+  "sureler": {
+   "kopya": 338,
+   "plan": 18010,
+   "arsiv": 7250,
+   "yeni-yil": 2955,
+   "degismez": 15010
+  },
+  "dosyalar": {
+   "arsiv": {
+    "boy": 323055616,
+    "sha256": "bfd7dc200ddb5dd3ae78c88350269b935489d858ba1e3d57a32ee83d8c02bb51"
+   },
+   "yeniYil": {
+    "boy": 259616768,
+    "sha256": "1c848038636cc6718ac95a04dd0397386f82dcb39ce9556b207202d72262b8f7"
+   }
+  }
+ },
+ "asamalar": [
+  {
+   "asama": "on-izleme",
+   "basMs": 0,
+   "ms": 13880,
+   "olayDongusuEnCokMs": 42,
+   "p99Ms": 11,
+   "durmaEnCokMs": 32,
+   "enCokMs": 42
+  },
+  {
+   "asama": "ana:baslat",
+   "basMs": 13880,
+   "ms": 553,
+   "olayDongusuEnCokMs": 23,
+   "p99Ms": 23,
+   "enCokMs": 23
+  },
+  {
+   "asama": "ana:yedek",
+   "basMs": 14433,
+   "ms": 710,
+   "olayDongusuEnCokMs": 13,
+   "p99Ms": 12,
+   "enCokMs": 13
+  },
+  {
+   "asama": "ana:alan-denetimi",
+   "basMs": 15143,
+   "ms": 0,
+   "olayDongusuEnCokMs": 0,
+   "p99Ms": 0,
+   "enCokMs": 0
+  },
+  {
+   "asama": "isParcacigi:kopya",
+   "basMs": 15143,
+   "ms": 494,
+   "olayDongusuEnCokMs": 17,
+   "p99Ms": 17,
+   "enCokMs": 17
+  },
+  {
+   "asama": "isParcacigi:plan",
+   "basMs": 15637,
+   "ms": 18010,
+   "olayDongusuEnCokMs": 16,
+   "p99Ms": 12,
+   "enCokMs": 16
+  },
+  {
+   "asama": "isParcacigi:arsiv",
+   "basMs": 33647,
+   "ms": 7250,
+   "olayDongusuEnCokMs": 12,
+   "p99Ms": 11,
+   "enCokMs": 12
+  },
+  {
+   "asama": "isParcacigi:yeni-yil",
+   "basMs": 40897,
+   "ms": 2955,
+   "olayDongusuEnCokMs": 11,
+   "p99Ms": 10,
+   "enCokMs": 11
+  },
+  {
+   "asama": "isParcacigi:degismez+rapor",
+   "basMs": 43852,
+   "ms": 15009,
+   "olayDongusuEnCokMs": 14,
+   "p99Ms": 11,
+   "enCokMs": 14
+  },
+  {
+   "asama": "ana:sonuc+ozet",
+   "basMs": 58861,
+   "ms": 939,
+   "olayDongusuEnCokMs": 25,
+   "p99Ms": 23,
+   "enCokMs": 25
+  },
+  {
+   "asama": "ana:takas-kapat->",
+   "basMs": 59800,
+   "ms": 1,
+   "olayDongusuEnCokMs": 0,
+   "p99Ms": 0,
+   "enCokMs": 0
+  },
+  {
+   "asama": "ana:takas-hazirlik->",
+   "basMs": 59802,
+   "ms": 0,
+   "olayDongusuEnCokMs": 0,
+   "p99Ms": 0,
+   "enCokMs": 0
+  },
+  {
+   "asama": "ana:takas-sahipsiz->",
+   "basMs": 59802,
+   "ms": 0,
+   "olayDongusuEnCokMs": 0,
+   "p99Ms": 0,
+   "enCokMs": 0
+  },
+  {
+   "asama": "ana:takas-arsiv->",
+   "basMs": 59802,
+   "ms": 3,
+   "olayDongusuEnCokMs": 0,
+   "p99Ms": 0,
+   "enCokMs": 0
+  },
+  {
+   "asama": "ana:takas-kayit->",
+   "basMs": 59805,
+   "ms": 6,
+   "olayDongusuEnCokMs": 0,
+   "p99Ms": 0,
+   "enCokMs": 0
+  },
+  {
+   "asama": "ana:takas-rapor->",
+   "basMs": 59811,
+   "ms": 425,
+   "olayDongusuEnCokMs": 22,
+   "p99Ms": 22,
+   "enCokMs": 22
+  }
+ ],
+ "durmalar": [
+  {
+   "asama": "on-izleme",
+   "anMs": 278,
+   "gecikmeMs": 32
+  }
+ ],
+ "olaylar": [
+  {
+   "ad": "giris",
+   "anMs": 317
+  },
+  {
+   "ad": "onizleme-bitti",
+   "anMs": 13879,
+   "bilgi": {
+    "state": "done",
+    "sonucBoyu": 28255752,
+    "durdurur": [],
+    "zamanlama": {
+     "okuma": 1102.1,
+     "yevmiye": 1592.4,
+     "tekBorcSirasi": 6974.8,
+     "degerleme": 336.6,
+     "onDenetim": 1225.5,
+     "plan": 1169.3,
+     "rapor": 181.1,
+     "toplam": 12584
+    }
+   }
+  },
+  {
+   "ad": "baslatildi",
+   "anMs": 13907
+  },
+  {
+   "ad": "son",
+   "anMs": 60236
+  }
+ ]
+}
