@@ -102,3 +102,8 @@ html.hof-has-archive-bar .sidebar { top: var(--hof-arsiv-serit, 44px); }
 @media (prefers-color-scheme: dark) {
   html[data-theme="dark"] .hof-devir-arsiv-serit, html[data-theme="dark"] .hof-devir-arsiv-not { color: var(--do-ink); }
 }
+
+/* 2.5.2 D5 TUR 3: Devri Yenile'nin durum alanından nedeni (dört alanlı ileti) ve 001'in son yenilemesinin kalıcı kartı */
+.hof-devir-yenile-neden { display: grid; gap: 8px; margin-top: 8px; }
+.hof-devir-yenile-neden .adm-actions { justify-content: flex-end; }
+.hof-devir-son-yenile { display: grid; gap: 6px; margin: 8px 0; }

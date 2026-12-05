@@ -1,0 +1,43 @@
+{
+  "ad": "d5t3-e2e-senaryo-d5t3-001-eski-Europe_Istanbul",
+  "komut": "node test/e2e/senaryo-d5t3-001.mjs",
+  "commit": "feae49fcc92fc8d12b1e3d14e1cfe2da53131d50",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 6,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T10:57:04.368Z",
+  "sure_sn": 40.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 8,
+    "gecen": 6,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "açılışta Devri Yenile ucuna istek yok (1; GET /api/admin/devir/archives, POST /api/admin/devir/yenile)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "beklenmeyen: page.click: Timeout 30000ms exceeded.",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../home/user/ofis---y-netimi/.claude/worktrees/agent-a26d310fbc757d224/docs/kanit/2026-12-05/d5t3-e2e-senaryo-d5t3-001-eski-Europe_Istanbul.log",
+  "klasor": "/dev/shm/d5t3-eski/k",
+  "ham_cikti_sha256": "48a7bb2139fc3939ef0885d7d4ad32014e1052e77f40d6237a7ff1d9fa21df7a",
+  "ham_cikti_bayt": 1222
+}
