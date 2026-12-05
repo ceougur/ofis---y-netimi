@@ -216,7 +216,10 @@ describe("D3 tur 3 — S-KD-2 = A: kilit K'de / K'yi aşıyorken ≤K farkının
       cleanFields(row, row.kod);
       const no = s.ctx.app.store.get("SELECT year, no FROM ledger_vouchers WHERE id = ?", voucher.id);
       assert.match(row.neOldu, new RegExp(`^Kural Farkı Düzeltme Fişi Fiş ${no.year}-${String(no.no).padStart(6, "0")} \\(01\\.01\\.2027, 3\\.000,00 TL\\) yeni yılın içinde yazılmış`));
-      assert.equal(row.neYapmali[0], "Yönetim › Sistem › Kural Farkı Düzeltme'de bu fişi Ters Kaydet ile geri alın.");
+      // BEKLENTİ BİLEREK DEĞİŞTİ (2.5.2 D4c TUR 4 — İş 4 (K; S-DKK4A-1 = A)): ters kayıt adımı Dönem Kilidi'nin KENDİ iletisinden (lib/lock-guide.mjs) — fiş numarasıyla ve ters kaydın
+      // tarihiyle; önceki genel cümle ('bu fişi Ters Kaydet ile geri alın') ön denetimin kendi kopyasıydı.
+      assert.equal(row.neYapmali[0], `Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden Fiş ${no.year}-${String(no.no).padStart(6, "0")} için Ters Kaydet'i seçin (ters kayıt fişin kendi tarihiyle yazılır: 01.01.2027).`);
+      assert.equal(row.neYapmali[1], "Sonra Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 30.12.2026 yazıp Kilitle'yi seçin; o dönemde fark hâlâ varsa program yeni düzeltme fişini önerir.");
       assert.match(row.neden, /2026 yılının dönem sonucu 3\.000,00 TL azalır/);
       katalogaYaz("devir-d3-kural", "S-KD-2: kilit 31.12.2026 iken düzeltme fişi 01.01.2027'ye yazılmış", row, "API + kural kancası");
       await must("Ters Kaydet", s.ctx.api.post(`/api/admin/ledger/vouchers/${voucher.id}/reverse`, { requestId: rid() }));
