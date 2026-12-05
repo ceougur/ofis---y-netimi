@@ -1,0 +1,14 @@
+ok 1 - W1 devir planı ≤K belgeye mahsubun TAMAMINI ayırsın (kendi payı değil — taban okuması) — YAKALANDI (kırmızı test 14 / 24)
+not ok 2 - W2 devir planı payı olmayan ≤K belgeye de ayırsın (iki tarafa aynı tutar) — YAŞIYOR (çıkış 0, kırmızı 0 / 24)
+ok 3 - W3 devirli dosyada ≤K taraf (devir kalemi) mahsubun tamamını alsın (K'deki açığıyla sınırlanmasın) — YAKALANDI (kırmızı test 1 / 24)
+ok 4 - W4 devirli tek taraflı kural yalnız iki taraf da kuyrukta iken (arşivdeki karşı belge atlansın) — YAKALANDI (kırmızı test 6 / 24)
+ok 5 - W5 devirli tek taraflı kural alış yönünde atlansın (kilitsiz taraf satış iken) — YAKALANDI (kırmızı test 6 / 24)
+ok 6 - W6 iade kuralı kilit sınırına bakmasın (her işaretli iade kartı korur) — YAKALANDI (kırmızı test 3 / 11)
+ok 7 - W7 sınır: kilit GÜNÜNDEKİ fatura kural dışı (≤ yerine <) — YAKALANDI (kırmızı test 1 / 11)
+ok 8 - W8 işaret yok sayılsın (2.5.1'in yazdığı iade de kartı korur — S-K4B2-3 öncesi) — YAKALANDI (kırmızı test 2 / 11)
+ok 9 - W9 iade Düzenle'de işaret düşsün (Düzenle kartı küçültür) — YAKALANDI (kırmızı test 1 / 11)
+ok 10 - W10 kapsayan Mevcut Borç kartı kesilsin (S-KLDK-2 öncesi) — YAKALANDI (kırmızı test 1 / 11)
+ok 11 - W11 faturanın kendi kartının hedefi iadenin kapattığını geri eklemesin (yeniden hesapta küçülür) — YAKALANDI (kırmızı test 4 / 11)
+# tests 11
+# pass 10
+# fail 1
