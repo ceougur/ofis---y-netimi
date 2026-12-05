@@ -271,16 +271,17 @@
       node.addEventListener("keydown", onKey);
     }
     const open = node.classList.contains("is-add-open");
-    node.innerHTML = `<div class="hof-pages-head"><span>Sayfalar</span><strong>${number(state.sessions.length)}</strong></div>
+    // 2.5.2 D5 TUR 2: arşiv penceresinde ve devir düzeltme oturumunda '+ Sayfa' yok (yeni sayfa yazma isteğidir; arşiv yalnız görüntülenir). Arşivsiz pencerede birebir aynı.
+    node.innerHTML =`<div class="hof-pages-head"><span>Sayfalar</span><strong>${number(state.sessions.length)}</strong></div>
       <ul class="hof-pages-list" role="tablist">${pillsHtml()}</ul>
-      <div class="hof-pages-add">
+      ${HOF.archiveYear ? "" : `<div class="hof-pages-add">
         <button type="button" class="hof-pages-add-button" data-add aria-haspopup="menu" aria-expanded="${open}" aria-controls="hof-pages-menu" title="Yeni sayfa: Excel'den, Google Sheets'ten ya da boş"><span aria-hidden="true">+</span> Sayfa ${CHEVRON}</button>
         <div class="hof-pages-menu" id="hof-pages-menu" role="menu" ${open ? "" : "hidden"}>
           ${canManage() ? `<button type="button" role="menuitem" data-add-source="excel"><b>Excel'den Aktar</b><small>Veri sayfası: ön izleme, kolon rolleri, tarih uyarıları</small></button>
           <button type="button" role="menuitem" data-add-source="sheets"><b>Google Sheets'ten Aktar</b><small>Bağlı tablo; aralıklarla eşitlenir</small></button>` : ""}
           <button type="button" role="menuitem" data-add-source="blank"><b>Boş Sayfa</b><small>Excel gibi elle doldurulan serbest sayfa</small></button>
         </div>
-      </div>`;
+      </div>`}`;
     place();
     if (editing) {
       const input = node.querySelector(".hof-page-edit input");
