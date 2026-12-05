@@ -1,6 +1,6 @@
 # KİLİT TUR 4b-3 — rapor
 
-SÜREN KOŞU: muhasebe sürücüsü (yeni + taban, 11 + 11 parça, iki TZ; 06:22'den). Ham çıktı not defteri kilit4b3/kahin, kilit4b3/hiz
+SÜREN KOŞU: yok (bütün koşular bitti — 06:49 UTC).
 
 Taban t252-k4b3-taban (3905bf94b). Dal claude/ajan-252-kilit4b3. Kod commit'leri d928c3399 (BM 1), bd3368dfb (BM 2), 961214aba (hız: tembel pay haritası). Kanıt docs/kanit/2026-12-05/kilit4b3-*.
 
@@ -89,7 +89,23 @@ W2 ("payı olmayan ≤K belgeye de ayır — iki tarafa aynı tutar") EŞDEĞER:
   paketli kayıt: eskide de yenide de 0 (paket adları listede tanımlı, kaydı yok) — kapanacak / nedenlenecek kayıt yok. Üreticinin çıkışı 1 (karşılaştırma farkları — listenin kendisi; kanit 'özet yok').
 - **Kâhin ↔ program** (`npm run test:kahin-cari`, `npm run test:kahin-defter`): cari 29.806 / 29.806 UTC + İstanbul; defter 187 / 187 UTC + İstanbul (kanıt kilit4b3-kahin-*). Yapım listesiyle
   karşılaştırma uyumlu (liste değişmedi). YENİ FARK YOK → PROGRAM BULGUSU / KÂHİN ŞÜPHESİ ayrıştırması gerekmedi.
-SURUCU-BOLUMU
+- **Muhasebe sürücüsü** (test/bagimsiz/muhasebe-surucu/kos.mjs, iki parça: p1 `s1*` 84 senaryo, p2 kalan 98 senaryo; her parça UTC + İstanbul; aynı parçalar TABANDA `--program /dev/shm/kilit4b3-eski`;
+  sürücü + sınıflama ikisinde de bu ağacınki). Özet (ozet.json `say`):
+| | p1 yeni | p1 taban | p2 yeni | p2 taban |
+|---|---|---|---|---|
+| AYNI | 8.020 | 7.998 | 11.300 | 11.300 |
+| U | 170 | 170 | 842 | 842 |
+| P | 6 | 6 | 12 | 12 |
+| K | 94 | 94 | 0 | 0 |
+| R | **2** | **24** | 0 | 0 |
+| SINIFLANMADI | 0 | 0 | 4 | 4 |
+| ÖLÇÜLEMEDİ | 22 | 22 | 396 | 396 |
+| SUSMA | 2 | 2 | 20 | 20 |
+  Sınıflı fark satırları (kilit4b3-surucu-taban-karsilastirma.txt; betik -karsilastir.py.txt): taban 156 → yeni 134. YENİDE AÇILAN 0. KAPANAN 22: s137d-kd2-mahsup-kilit-K-iken-yazildi (iki TZ, iki
+  seçenek — C1 açık kalem program 400 + (−150) → kâhin 250; ekstre satırları / açıklama / sayısı) — BM 1'in beklenen sonucu (S-K4B2-4 = A: devirli = devirsiz, ≤K belgenin K'deki netleşmesi
+  yerinde); bu turda sınıflamada S-K3-1 = A'ya bağlanan altı R kimliği yeni kodda artık hiç eşleşmiyor (tabanda eşleşiyor). İKİSİNDE AYNI kalanlar (bu turun kapsamı dışında, sınıfları değişmedi):
+  s138a / s149a / s149b K (Mahsup Et ret kodu `offset-exceeds-open` — ret kodu görev metninde DEĞİŞMEZ; kâhin bakımı KC-36), s159 K 4, s141 R 2, s82 P 2, s87 / s92 ÖLÇÜLEMEDİ, s04 / s23 / s67 / s72 /
+  s130 / s138b / s144 / s149c / rastgele-7 SINIFLANMADI (RED sınıfı satırları — aynı). → Yeni fark yok; PROGRAM BULGUSU / KÂHİN ŞÜPHESİ ayrıştırması gerekmedi.
 
 ## 7. Hız (İş 10) — temiz-100k (1.484 cari, 102.295 cari satırı, 33.602 fatura, 13.992 kart), K 31.12.2026, bugün 10.01.2027; ABBA, ÖZEL ölçüm kilidi
 Ölçüm betiği docs/kanit/2026-12-05/kilit4b3-hiz-olc-k4b3.mjs.txt (taban kopyası ve yeni ağaç aynı hazır verinin TAZE kopyasında; hazırlık: hiz20'nin devir-hiz-hazirlik betiği — taslak sil + KDV mahsubu; ölçüm `flock -x` özel kilit; satırın 1 dk yükü > 2 ise GEÇERSİZ). Değişen yollar: Açık Faturalar (tek borç sırası), taksit / fatura / cari kartı (kart hedefi + kuyruk), kilitli YAZIM bağlı iade (retarget / ownTarget — yeni sorgular), kilitli YAZIM kart tahsilatı düzenle (syncOwnCard → ownTarget), devir ön izlemesi / Devri Uygula (plan okuyucusu), devirli okumalar (Vade Takip, takvim / zil, cari kartı).
