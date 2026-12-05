@@ -1,0 +1,58 @@
+{
+  "ad": "kilit4b3-son-e2e-taban",
+  "komut": "node test/e2e/senaryo-kilit4b3-252.mjs",
+  "commit": "961214aba8ac4bb15a0d175d9b46b7142b5d8775",
+  "dal": "worktree-agent-a7e7316409311f3c0",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T05:29:23.386Z",
+  "sure_sn": 17.8,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 14,
+    "gecen": 9,
+    "basarisiz": 5,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 5 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "veri tabanı: kart 900, üç taksit 300 (600 · [[\"2027-02-01\",300],[\"2027-04-01\",300]])",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "veri tabanı: iade 2.5.2 işaretli",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "ekranda üç taksit (2)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "taksit 3 (01.04.2027) kalan 300,00 (undefined · kalan undefined)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "kart penceresinde 900,00 (kart toplamı) görünür",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kilit4b3/kanit/2026-12-05/kilit4b3-son-e2e-taban.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a7e7316409311f3c0",
+  "ham_cikti_sha256": "d1f7f1cb5ac7402be1dc9350519e3e7dfba66cd65c00d36489077e5db3f9e5a9",
+  "ham_cikti_bayt": 2127
+}

@@ -1,0 +1,73 @@
+{
+  "ad": "kilit4b3-son-taban-ist",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=2 test/kilit4b3-iade-kart-252.test.mjs test/kilit4b3-devir-mahsup-252.test.mjs",
+  "commit": "3905bf94bba784cb9745dae3e3b21939cf1198f6",
+  "dal": "HEAD",
+  "kirli": 5,
+  "izlenmeyen": 3,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T05:26:12.586Z",
+  "sure_sn": 10.3,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 16,
+    "gecen": 8,
+    "basarisiz": 8,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 8 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "KİLİT TUR 4b-3 — BM-SORU-15: S-K4B2-1 (550), S-K4B2-2 (iki belge kilitli), S-K4B2-4 (devirli = devirsiz, iki yön) › S-K4B2-4 = A (devirli = devirsiz, alış yönü, iki giriş sayfası): her gün aynı; 01.01 = 250 (S-T2-1 = B'nin eski örneği 400 değil), 01.02 = 550; ayırım yok",
+      "konum": "test/kilit4b3-devir-mahsup-252.test.mjs:94:3",
+      "hata": "alis 2027-01-01 gecikmiş · 40000 !== 25000 (beklenen 25000, gelen 40000)"
+    },
+    {
+      "ad": "KİLİT TUR 4b-3 — BM-SORU-15: S-K4B2-1 (550), S-K4B2-2 (iki belge kilitli), S-K4B2-4 (devirli = devirsiz, iki yön) › KISMI (ikinci veri): devirsiz bakiye 250, 01.02 gecikmiş 250 (S2 150 + kesilen 100); devirli = devirsiz; A1'in K'deki 50'si ayrılır",
+      "konum": "test/kilit4b3-devir-mahsup-252.test.mjs:109:3",
+      "hata": "kismi 2027-01-01 gecikmiş · 10000 !== 0 (beklenen 0, gelen 10000)"
+    },
+    {
+      "ad": "KİLİT TUR 4b-3 — BM-SORU-15: S-K4B2-1 (550), S-K4B2-2 (iki belge kilitli), S-K4B2-4 (devirli = devirsiz, iki yön) › S-K3-1 = A (satış yönü): MHA 0, MHF3 0, Borç Yaz 10.000 açık; bakiye 10.000, gecikmiş 0; devirli = devirsiz; MHF1 ayrılmaz",
+      "konum": "test/kilit4b3-devir-mahsup-252.test.mjs:121:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "KİLİT TUR 4b-3 — BM 2 (S-KS35-2 = A): kilitten sonraki iade kilitli faturanın KENDİ kartını küçültmez › kilitli 31.12 → 10.01 iade: kart 900 (taksitler 300 · 300 · 300), bakiye 300; ekranda taksit 3 (01.04) 300 açık",
+      "konum": "test/kilit4b3-iade-kart-252.test.mjs:83:30",
+      "hata": "{\"dbTotal\":60000,\"dbItems\":[30000,30000],\"total\":60000,\"paid\":30000,\"remaining\":30000,\"items\":[[\"2027-02-01\",30000,30000],[\"2027-04-01\",30000,0]],\"fOpen\":30000,\"overdue\":0,\"balance\":30000} · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "KİLİT TUR 4b-3 — BM 2 (S-KS35-2 = A): kilitten sonraki iade kilitli faturanın KENDİ kartını küçültmez › ayırt edici adım: kart tahsilatı DÜZENLENİR (syncOwnCard) → kart 900 kalır",
+      "konum": "test/kilit4b3-iade-kart-252.test.mjs:83:30",
+      "hata": "{\"dbTotal\":60000,\"dbItems\":[30000,30000],\"total\":60000,\"paid\":45000,\"remaining\":15000,\"items\":[[\"2027-02-01\",30000,30000],[\"2027-04-01\",30000,15000]],\"fOpen\":15000,\"overdue\":0,\"balance\":15000} · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "KİLİT TUR 4b-3 — BM 2 (S-KS35-2 = A): kilitten sonraki iade kilitli faturanın KENDİ kartını küçültmez › iade Düzenle (1 → 2 adet): kart 900 kalır; iade 600 taksit 2 ve 3'ü kapatır, bakiye 0",
+      "konum": "test/kilit4b3-iade-kart-252.test.mjs:83:30",
+      "hata": "{\"dbTotal\":30000,\"dbItems\":[30000],\"total\":30000,\"paid\":30000,\"remaining\":0,\"items\":[[\"2027-02-01\",30000,30000]],\"fOpen\":0,\"overdue\":0,\"balance\":0} · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "KİLİT TUR 4b-3 — BM 2 (S-KS35-2 = A): kilitten sonraki iade kilitli faturanın KENDİ kartını küçültmez › fatura KİLİT GÜNÜNDE (31.12; tahsilat 31.12) → 10.01 iade: kart 900, bakiye 300 (fatura ≤ L — kural içinde)",
+      "konum": "test/kilit4b3-iade-kart-252.test.mjs:83:30",
+      "hata": "{\"dbTotal\":60000,\"dbItems\":[30000,30000],\"total\":60000,\"paid\":30000,\"remaining\":30000,\"items\":[[\"2027-02-01\",30000,30000],[\"2027-04-01\",30000,0]],\"fOpen\":30000,\"overdue\":0,\"balance\":30000} · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "KİLİT TUR 4b-3 — BM 2 (S-KS35-2 = A): kilitten sonraki iade kilitli faturanın KENDİ kartını küçültmez › kapsayan Mevcut Borç kartı: kilitli 31.12 → 10.01 iade kartı KESMEZ (900 kalır), bakiye 900",
+      "konum": "test/kilit4b3-iade-kart-252.test.mjs:83:30",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kilit4b3/kanit/2026-12-05/kilit4b3-son-taban-ist.log",
+  "klasor": "/dev/shm/kilit4b3-eski",
+  "ham_cikti_sha256": "c65ca054f17a6f300469bf4b4e8883838dc3f7dc41c8602ecbcafc1c922320b3",
+  "ham_cikti_bayt": 16558
+}
