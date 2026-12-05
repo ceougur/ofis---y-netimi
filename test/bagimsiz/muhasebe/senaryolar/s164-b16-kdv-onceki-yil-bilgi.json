@@ -1,0 +1,120 @@
+{
+ "aciklama": "Bakım 16 İ16-2: devredilen yıldan önceki yılın mahsupsuz ayı devri durdurmaz; Devir Raporu'nda bilgi, 391 dönem etiketiyle yeni yıla.",
+ "ad": "s164-b16-kdv-onceki-yil-bilgi",
+ "bankalar": {
+  "B1": {
+   "ad": "Ziraat Vadesiz"
+  },
+  "B2": {
+   "ad": "İş Bankası Ticari"
+  }
+ },
+ "cariler": {
+  "C1": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C2": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C3": {
+   "ad": "Kaya Market",
+   "tur": "musteri"
+  },
+  "D1": {
+   "ad": "Ali Veli",
+   "tur": "diger"
+  },
+  "T1": {
+   "ad": "Demir Ltd",
+   "tur": "tedarikci"
+  },
+  "T2": {
+   "ad": "Ofis Kira",
+   "tur": "tedarikci"
+  }
+ },
+ "dallar": [],
+ "defter_turu": "bilanco",
+ "dil": "muhasebe-kahin/1",
+ "elle": {
+  "A": {
+   "devir/bilgi/0/aylar": [
+    "2025-03"
+   ],
+   "devir/bilgi/0/kod": "ONCEKI_YIL_KDV_MAHSUBU_YAPILMAMIS",
+   "devir/yeni_acilis/120|C1": 180000,
+   "devir/yeni_acilis/360": -10000,
+   "devir/yeni_acilis/391": -20000,
+   "redler": []
+  }
+ },
+ "kapsam": [
+  "S-D4A8-2",
+  "M8-4",
+  "N-13"
+ ],
+ "kartlar": {
+  "KK1": {
+   "ad": "Şirket Kartı"
+  }
+ },
+ "krediler": {
+  "KR1": {
+   "ad": "Ticari Kredi",
+   "banka": "B1"
+  }
+ },
+ "olaylar": [
+  {
+   "K": 20000,
+   "M": 100000,
+   "cari": "C1",
+   "id": "S25",
+   "tarih": "2025-03-10",
+   "tur": "satis_faturasi"
+  },
+  {
+   "K": 10000,
+   "M": 50000,
+   "cari": "C1",
+   "id": "S26",
+   "tarih": "2026-06-10",
+   "tur": "satis_faturasi"
+  },
+  {
+   "ay": "2026-06",
+   "tur": "kdv_mahsup"
+  },
+  {
+   "K": "2026-12-31",
+   "ad": "devir",
+   "tur": "devir"
+  }
+ ],
+ "poslar": {
+  "POS1": {
+   "ad": "Ziraat POS",
+   "banka": "B1"
+  }
+ },
+ "urunler": {
+  "U1": {
+   "ad": "Kalem",
+   "alis_fiyati": 1000,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U2": {
+   "ad": "Defter",
+   "alis_fiyati": 2500,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U3": {
+   "ad": "Silgi",
+   "birim": "Adet"
+  }
+ }
+}

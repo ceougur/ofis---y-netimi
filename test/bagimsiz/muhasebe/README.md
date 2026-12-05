@@ -2662,3 +2662,145 @@ En küçük örnek (s137d): S1 satış 05.12 400 (vade 20.12) · A1 alış 10.12
 - Y35-9 (ç): net görünümde Karşılığını Yaz'ın "kalan"ı (ayrışan senaryo kurulmadı).
 - Cari kâhininde S-KLDK-2 ile kilidin İLERİ alınması (muhasebede s162 (1)); cari d80 yalnız kaldırma.
 - Çek / senetle ödemede Gider Ödemesi işaretinin "kutu görünmez" hâli (S-PG-4) cari kâhininde (çek / senet ödemesi dilde yok); muhasebede RET `GIDER_ODEMESI_EVRAK` / `CEK_SENET`.
+
+## Kâhin bakımı 16 / K-D 4 (2.5.2; 05.12.2026; kodu görmeyen ajan; TOPLU KÂHİN BAKIMININ devir / POS / kilit kısmı — girdi `docs/devir/2.5.2-DEVAM/kc36-kararlar.md` §1, §2.1–§2.7, §4; cari kâhini bakımı 36 ile aynı bakım)
+
+Okuma kuralı (girdi): "bugün / program / ölçüldü" cümleleri ölçümdür; kural "= X" şıkkı ve "KÂHİNE DÜŞEN" satırıdır. İki okuma → kodlanmaz, KULLANICIYA SORULMALI + SUS. Modelde konusu olmayan
+madde yalnız buraya yazılır (DENENMEYEN). Bu bölüm KODDAN ÖNCE yazıldı (ders 40); kod sırasında netleşen yer ayrı alt bölümde, bu tablo değiştirilmez.
+
+### Kural başına yorum (İ16-1 … İ16-17)
+
+| No | Girdi | Modelde bugün | Ne değişir | SUS'a dönen / çıkan | Eski → yeni beklenti | Dayanak |
+|---|---|---|---|---|---|---|
+| İ16-1 | 1.1 (a) S-D4A2-1 = A (S-D4A8-2 = B ile daraltılmış) | Devir ön denetiminde KDV koşulu YOK; mahsupsuz ayın 191 / 391'i N-13 ile dönem etiketli yeni yıla geçer (EK-1 M8-4; s04 "ONCEKI_YIL_KDV_MAHSUBU_YAPILMAMIS") | Yeni durdurma nedeni `DEVIR_KDV_MAHSUBU`: K'nin YILINDA, K'nin ayı ve öncesi dönem etiketli 191 ya da 391 net bakiyesi (K itibarıyla, mahsup fişleri dahil — KDV Mahsup Fişi'nin H / İ ölçüsü) sıfır olmayan her ay; red kaydına `aylar` (artan "YYYY-MM"). Öbür nedenlerle birlikte (KD2-5 kümesi) | yok | s04 (Mayıs 2026) ve s130 (Kasım 2026) devirleri RET olur → iki senaryoya RET denemesi + o ayın mahsubu + yeniden devir eklenir, beklentiler ELLE güncellenir (etki ölçümü: 93 devir denemesinin yalnız bu ikisi) | girdi 1.1 (a) |
+| İ16-2 | 1.1 (b) S-D4A8-2 = B | — | K'nin yılından ÖNCEKİ yılların mahsupsuz ayları devri DURDURMAZ; Devir Raporu `bilgi` listesine `{"kod": "ONCEKI_YIL_KDV_MAHSUBU_YAPILMAMIS", "aylar": [...]}` (yalnız doluysa); devir bugünkü gibi, bakiyeler aynı | yok | eski senaryolarda bu sınıf yok (etki ölçümü 0) | girdi 1.1 (b) |
+| İ16-3 | 1.1 (c) S-D4A11-1 = A | Adım yok | DİL EKİ (§4 (a)): olay `kdv_sirayla_mahsup {bugun}` — Y = yıl(bugun) − 1; Y devredilmişse RET `KDV_SIRAYLA_YIL_DEVREDILDI`; Y'nin mahsupsuz ayları (Y-12-31 itibarıyla dönem etiketi, İ16-1 ölçüsü) en eskiden tek tek `kdv_mahsup` kuralıyla (her biri kendi ay sonu tarihli fiş) | YENİ SUS (kararda yok): mahsupsuz ay yok; aylardan biri kilitli (`KILITLI_DONEM`); bir ayın etkin mahsup fişi varken yeniden bakiye doğmuş (`KDV_MAHSUP_TEKRAR`) | yeni senaryo | girdi 1.1 (c) |
+| İ16-4 | 1.2 S-KDV7-1 = B | KDV Özeti (ay ay devreden / ödenecek) raporu YOK; yalnız mahsup fişi H / İ / D | — (kapsam dışı) | — | DENENMEYEN | girdi 1.2 "yoksa yalnız belgene yaz" |
+| İ16-5 | 1.3 S-D4A4-1 / S-D4B1-1 / S-D4A6-2 = A | (a) `_devir_stok` her ürüne TEK açılış hareketi, değer = arşivin K değerlemesindeki ürün değeri (tam kesirli birim fiyatla); (b) kart (alış) fiyatı tanımda SABİT, değiştiren olay yok | (a) zaten var; (b) zaten var (K günü fiyatı = devir günü fiyatı); (c) sınıf dilde kurulamaz → SUS anahtarı gerekmez | yok | yeni elle senaryo (300 Adet / 1.000,00 → açılış 1.000,00, 519 farkı 0; faturasız giriş tanımdaki U2 kart fiyatı 25,00 ile — tanım ortak, kararın 100,00'ı yerine 7 × 25,00 = 175,00) | girdi 1.3 |
+| İ16-6 | 1.4 S-D4B2-1 = A | 108.00: zaten var (KD2-6, `devir_pos_atanmamis`, K+1, karşı 519). 102.00: sınır sonrası hesapsız hareket SUSAR (bakım 12 Ş3 "Hesabı Atanmamış kovası; kitapta hesap yok") | BAŞ MİMAR değerlendirir: kararın seçeneği kovanın hesabını adıyla verdi (102.00) → Ş3 SUS'u kalkar: sınır sonrası (ya da banka açılışı yokken) hesapsız hareketin banka tarafı 102.00 "Hesabı Atanmamış Banka", modül kovası `banka_atanmamis` (modül ↔ defter değişmezine girer); devirde `devir_banka_atanmamis` K+1 açılışı, karşı 519; devirli = devirsiz | ÇIKAN: Ş3 (sınır sonrası hesapsız hareket) — S183 / S179-K15 susmaları AYNEN | Ş3'te susan anahtarlar değer alır (G3'te adıyla); `test_KD13_yeni_yilda_hesapsiz_hareket_susar` değişir | girdi 1.4 + S179 = A metni ("değilse bugünkü 'Hesabı Atanmamış' kovası") |
+| İ16-7 | 1.5 S-D4A11-2 = A | `_devir_pos` tek satır NET (KG-6 A: brüt − iade − (komisyon − komisyon iadesi)); KG-6 B dalında brüt; kâhinde devir durmuyordu | KG-6 A dalında İKİ satır: B 108.<pos> (brüt − iade), A 108.<pos> (komisyon − komisyon iadesi) — daha önce yazılmış komisyonun ters satırı; karşı 519 net; modül net aynı. KG-6 B (komisyon aktarımda) tek satır brüt AYNEN. Aktarımın brüt / komisyon / net'i kalem kaydından (aynen) | yok | devir_pos olan senaryolarda yeni yıl mizanının 108.<pos> borç / alacak sütunları (bakiye aynı) | girdi 1.5 |
+| İ16-8 | 1.6 S-DKDV-1 = B | K yılında açılış eşleştirmesiyle 590 / 591'e yazılan tutar kapanıştan sonra 590'da kalır; m4_m6 "kapanıştan sonra 590 / 591 = yalnız N-07" bunu hata sayar (SONRAYA 3) | Değişmez: kapanıştan sonra 590 / 591 = N-07 + K yılındaki açılış eşleştirmesi fişlerinin 590 / 591 satırları; N-13 toplamı (örnek 22.373) taşır, `onceki_yil_sonuc` bunu K yılının kârı okur (sonraki devirde 570.K). N-07 (planın dönem sonucu) değişmez | YENİ SUS: K'den ÖNCEKİ bir yılda eşleştirmeyle 590 / 591 (kararın sınıfı değil) | yeni senaryo | girdi 1.6 |
+| İ16-9 | 1.7 S-SONDA-K1 = A | Öneri raporu yok; `kural_farki` raporu kalan farkı verir (fiş etkinken yalnız alt defter) | DİL EKİ (§4 (c)): rapor `kural_farki_onerisi` → etkin fiş VAR ve düzeltilecek (alt defter dışı) fark YOK: `{"oneri": "fazla_fis", "fis": <id>}` (kilit hangi günde olursa olsun, kilitsizken de); fiş YOK, fark VAR: `{"oneri": "yeni_fis", "fark": {...}}`; ikisi de yok: `{"oneri": "yok"}`; fiş VAR ve fark VAR (kısmi): `{"oneri": "fark_fisi"}` — tutarı kâhin söylemez (girdinin "bugünkü fark fişi önerisi"; SÜRÜCÜ İÇİN). 2.5.1 sırası: `donem_kilidi_ac {yedekten: true}` (eski sürümde yapılmış kilit açma — S-KD2-3 reddi uygulanmaz; yalnız senaryo kurulumu — BAŞ MİMAR değerlendirir) | yok | yeni senaryo (22.300; kilit 31.12.2025; fiş) | girdi 1.7 |
+| İ16-10 | 1.8 S-DKA611-1 = A | S-KD-3 = B (KD2-4): Excel kartının KG-5 maddeleri her kuralda (2.4.9 donmuş türetmesi dahil) Kayıt Tarihi'nde | 2.4.9 kuralıyla türetmede ve güncel türetmede, 2.4.9 kilidinin (donmuş sınırın) içinde Kayıt Tarihi olan kartta: T Kayıt Tarihi'nde, ödenen P YÜKLEME GÜNÜNDE (defter + modül `cari`); KG-5 A dalında madde ikiye ayrılır (B CH T / A 519 T; B 519 P / A CH P), B dalında P maddesi yükleme gününe. Öbür kartlar S-KD-3 = B aynen. `s127_tek_yazim` madde kimliği düzeyine iner (aynı madde iki yerde yazılmaz; kartın P maddesi açık dönemde, T maddesi donmuş defterde — kararın sözü). Kilidi Aç donmuş sınırı kaldırınca kart güncel kurala döner (EK-2B 28) | yok | 2.4.9 kilitli + Excel kartlı (Kayıt ≠ yükleme) senaryolar | girdi 1.8 |
+| İ16-11 | 2.2 S-YEN-1 = A | M9 A: çakışma yalnız düzeltmeyle TAMAMEN kapanan / yok olan kaleme K sonrası bağ varsa | K sonrası bağlı tahsilatların toplamı düzeltilmiş kalemin yeni (K) kalanını AŞARSA RET `DEVIR_YENILE_CAKISMA`; red kaydına `cakismalar` [{tahsilat, tarih, tutar, kalem, yeni_tutar}]; kısmi düşüşte bağlı ≤ yeni kalan → kabul (M9 aynen); bakiye / kalemler değişmez (yedekten dönüş) | yok | yeni senaryo; eski M9 senaryoları aynı | girdi 2.2 |
+| İ16-12 | 2.3 (a) S-KS35-2 = A | Muhasebe kâhini bu kuralı zaten uygular (kilitten sonraki bağlı iade kartı küçültmez — bakım 15) | zaten var; kararın örneği yeni elle senaryo (doğrulama) | yok | — | girdi 2.3 (a) |
+| İ16-13 | 2.3 (b) S-KS35-6 = A + S-K4B2-1 / -2 / -4 = A | İ15-7: S-K3-1 kesilen kuralı yalnız SATIŞ (borç yönlü) belgede; alış tarafında karar (3) (s137d); devirli dosyada arşivdeki belgeyle Mahsup Et kesilen üretmez (DENENMEYEN) | İki yön: kilitte bağsız kapanmış ALIŞ faturasının kesilen kısmı bağsız ödeme gibi (açık ödenecek yoksa Verilen Avans — borç yönlü kalem, gecikmişe girer: S-K4B2-1 = A). Devirli dosyada (S-K4B2-4 = A): belgesi arşivde (≤ K) olan Mahsup Et'te belgenin K'de bağsız kapanmış kısmı kilitte kapanmış sayılır (devirsizdeki ölçü: arşiv kuyruğunda K itibarıyla bağsız tahsis) → aynı kesilen; devirli = devirsiz (m2). S-K4B2-2 = A: yeni kural yok | yok (devirli kurulamayan birleşim çıkarsa SUS — kod sırasında) | s137d (B → A); yeni elle senaryo (devirsiz + devirli) | girdi 2.3 (b) |
+| İ16-14 | 2.4 S-D4A2345-1 = A | Model Cari Mizanı değil Hesap Planı Mizanı (cari alt kırılımlı; "devir" sütunu = başlangıçtan önceki tarihler) | — (kapsam dışı: karar Cari Mizanı için; Hesap Planı Mizanı'nın düzeltilmesi (BULGU-2) girdide kural olarak yok) | — | DENENMEYEN | girdi 2.4 "modelinde Cari Mizanı varsa" |
+| İ16-15 | 2.5 S-D4A11-3 = A | Yaşlandırma raporu yok (Devir Raporu açık kalemlerinde `belge_tarihi` asıl gün zaten) | — (kapsam dışı) | — | DENENMEYEN | girdi 2.5 |
+| İ16-16 | 2.6 (a) S-SUR7-2 = A | KD3-3: `donem_toplamlari` Excel önceden ödeneni Kayıt Tarihi döneminde | Excel önceden ödeneni (tahsilat + excel_onceden_odenen) YÜKLEME GÜNÜNÜN (yukleme_ani İstanbul yerel günü; yoksa Kayıt Tarihi) dönemine; defter / modül Kayıt Tarihi aynen (S-SUR7-1). (b) S-BKT2-1 Cari Listesi: rapor yok → DENENMEYEN | yok | donem_toplamlari + Excel kartlı senaryolar (Kayıt ≠ yükleme) | girdi 2.6 |
+| İ16-17 | 2.1 S-D4A1-1 = A | KD21: arşivde (K ve öncesi) hareketi olan carinin türü yeni yılda RET `KILITLI_DONEM` | zaten var (açılış satırı olan cari bu kümenin alt kümesi). Bakiyesi 0, açılışı olmayan ama arşivde hareketi olan cari: KD21 RET; girdinin "açılışı olmayan caride bugünkü gibi"si programın bugünkü (kabul) davranışı mı kâhinin KD21'i mi — iki okuma → KULLANICIYA SORULMALI (uç), kod değişmez | yok | — | girdi 2.1 |
+
+Girmeyenler (girdi §3): Gider Ödemesi (bakım 15 senaryolarına dokunulmadı), Gelir Tablosu / Bilanço düzeltmesi, Ödeme Hatırlatma / WhatsApp, yanıtsız sorular.
+
+### Kod sırasında netleşen (bakım 16; yukarıdaki yorum tablosu DEĞİŞTİRİLMEDİ — ders 40)
+1. **İ16-13 dayanağı DÜZELTİLDİ.** Yorum tablosu "S-K4B2-1 / -2 / -4 = A" yazıyor; bu kodlar girdide (`kc36-kararlar.md`) YOK — kural kaynağı olmayan bir metinden alınmıştı (kâhinin kaynak listesinde
+   değil). Kod YALNIZ girdiden kuruldu: S-KS35-6 = A ("satış yönüyle simetrik": alış faturasının kilitte bağsız kapanmış kısmına kilitten sonra yazılan Mahsup Et bağı bağsız ödeme gibi; açık ödenecek
+   yoksa Verilen Avans — borç yönlü kalem) + EK-1 M2 (devirli = devirsiz) ve girdinin "senaryonu kur; iki okuma çıkarsa KULLANICIYA SORULMALI (SUS)" cümlesi. Kuyruğun Mahsup Et kesilen kuralı
+   artık iki yönde (satış yönü filtresi kalktı).
+2. **Gecikmiş İKİ OKUMA → SUS.** Kararın örneği (S1 400 / A1 150 / kilit 31.12 / S2 300 / Mahsup Et 150; 01.02): açık S1 250, S2 150, Verilen Avans 150, bakiye 550, **gecikmiş 400**. Kuralın metni
+   ("bağsız ödeme gibi") + kâhinin gecikmiş kuralı (vadesi geçmiş HER açık borç kalemi; avansın vadesi Mahsup Et günü 17.01) **gecikmiş 550** verir. Elle hesap: 250 (S1, vade 20.12) + 150 (S2, vade
+   30.01) = 400; + avans 150 (vade 17.01 < 01.02) = 550. İki sayı ayrışıyor → kodlanmadı: vadesi geçmiş açık `mahsup_kesilen` borç kalemi olan carinin `gecikmis` / `gecikmis_tumu` / `hatirlatma`
+   raporu `susmalar`'a `{kural: "İ16-13-gecikmis", rapor, cari, tarih, dosya}` (S192 düzeni; sürücü karşılaştırmaz) → KULLANICIYA SORULMALI KS36-1. Açık kalemler, bakiye, defter karşılaştırılır.
+3. **Devirli kurulum (M2).** Devirli dosyada belgesi arşivde (≤ K) olan Mahsup Et: yazılış kilidi ≥ K ve belge K'de TAMAMEN kapanmışsa (devirli kuyrukta öğesi yok) belgenin K'deki bağsız
+   tahsisi kilitte kapanmış sayılır → devirsizle aynı kesilen. Kurulmayan birleşim (belge K'de KISMEN açık ya da yazılış kilidi K'den önce, VE belgenin K kalanı Mahsup Et tutarından küçük) → kâhin
+   SUSAR (DENENMEYEN; test `BakimB16.test_B16_devirli_mahsup_kismen_acik_belge_susar`).
+4. **s137d** (alış yönü, karar (3) → A): kesilen kurulur; g2 / g3 gecikmiş raporları İ16-13-gecikmis susmasına girdiği için senaryodan ÇIKARILDI; yerine `ak` (açık kalemler, 01.02.2027) ELLE:
+   fatura:S1 25.000 · mahsup:M1 15.000 (vade 17.01.2027) · fatura:S2 15.000.
+5. **İ16-11 — kâhinin eski hatası (kod sırasında bulundu).** `devri_yenile` K sonrası bağ toplamına SİLİNMİŞ (aktif olmayan) tahsilatı da katıyordu → kararın "bağ düzeltildikten sonra Yenile kabul"ü
+   kurulamıyordu (s171'de ikinci Yenile reddediliyordu). Düzeltildi: yalnız aktif tahsilat. YENİ SUS (kararda yok): bağlı toplam düzeltmeden ÖNCE de eski kalanı aşıyordu VE yeni kalan pozitif
+   (test `BakimB16.test_B16_yenile_bag_eski_kalani_asiyordu_susar`).
+6. **s45 DEĞİŞTİ** (yorum tablosundaki "eski M9 senaryoları aynı" YANLIŞTI): s45'in Yenile'si kısmi düşüşte bağlı 25.000 > yeni kalan 20.000 → artık RET `DEVIR_YENILE_CAKISMA`, `cakismalar`
+   [{tahsilat P9, tarih 2027-01-25, tutar 25.000, kalem fatura:F1, yeni_tutar 20.000}]; senaryoya düzeltilmiş iade I8 (M 4.000) ile ikinci Yenile eklendi (kabul) — gecikmiş C1 30.000 → 26.000; açık F2
+   5.000, F1 1.000 (ELLE). s28: red kaydına `cakismalar` ek alanı (tek anahtar).
+7. **İ16-1** s04 / s130: devir artık RET `DEVIR_KDV_MAHSUBU` (s04 aylar ["2026-05"]; s04'ün ikinci redi KDV_MAHSUP_BOS eski Ocak 2027 mahsubunun — fiş satırsız; s130 aylar ["2026-11"]) → senaryolara RET denemesi + o ayın KDV mahsubu + yeniden devir
+   eklendi; beklentiler ELLE (s04: yeni açılış 191 0 / 190 80.000; s130: 360 −200.000, 191 / 391 0).
+8. **TARIH_SIRASI_SINIRI** listesine `kdv_sirayla_mahsup` eklendi (tarihsiz olay; `bugun` taşır).
+9. **Rastgele üretici:** B16 tohumu **19** (17: "kuyruk yakınsamadı" — eklerden BAĞIMSIZ, eklersiz de; 18 / 21: SUPHELI_YOK). Ekler rastgele sayı tüketmez; ana tohumlar ve öbür ek tohumları değişmez.
+10. **İ16-6 KODLANMADI** → BAŞ MİMAR KARARI GEREKİYOR (102.00 kovası yeni hesap + modül ↔ defter değişmezi + devir açılışı; kararın metni kovanın hesabını adıyla verdi ama kâhinin Ş3 sınırını
+    kaldırmak mimari seçim). Ş3 SUS'u AYNEN; `test_KD13_yeni_yilda_hesapsiz_hareket_susar` DEĞİŞMEDİ.
+11. **İ16-7** etkisi: rastgele-7'de yeni yıl mizanında 108.POS1 borç ve alacak sütunları +4.596 (bakiye aynı) — G3'te adıyla.
+12. **İ16-17 KODLANMADI** (iki okuma, uç) → KULLANICIYA SORULMALI KS36-2.
+13. **Ders 59 sınırları:** s166 (İ16-5) kart fiyatını devir günü fiyatından AYIRAMAZ (dilde fiyat değişimi yok — (c) DENENMEYEN); s165'in "tek fiş" yanlışını yalnız `mz_mart` yakalar.
+
+### SÜRÜCÜ İÇİN (bakım 16; muhasebe sürücüsüne DOKUNULMADI — eşleme ana oturumun / sürücünün işi)
+- **Yeni olay:** `kdv_sirayla_mahsup {bugun}` (Bilgi / KDV Mahsubu "Sırayla Mahsup Et"; tarihsiz) — Y = yıl(bugun) − 1; Y devredildiyse RET `KDV_SIRAYLA_YIL_DEVREDILDI`; değilse Y'nin mahsupsuz
+  her ayı için `kdv_mahsup` ile aynı fiş (ay sonu tarihli). Mahsupsuz ay yoksa / bir ay reddedilirse kâhin susar (senaryo hatası — sürücü bu durumu üretmez).
+- **Yeni Red kodları ve ek alanlar:** `DEVIR_KDV_MAHSUBU` (devir red kaydında `aylar`: artan "YYYY-MM"; öbür nedenlerle birlikte `nedenler`'de); `KDV_SIRAYLA_YIL_DEVREDILDI`; `DEVIR_YENILE_CAKISMA`
+  red kaydında `cakismalar`: [{tahsilat, tarih, tutar, kalem, yeni_tutar}] (kod zaten vardı; ek alan yeni). Cari kâhiniyle ad eşlemesi yok (cari kâhininde devir yok).
+- **Yeni / değişen rapor alanları:** Devir Raporu `bilgi`'ye `{kod: "ONCEKI_YIL_KDV_MAHSUBU_YAPILMAMIS", aylar: [...]}` (yalnız doluysa); yeni rapor `kural_farki_onerisi` → `{oneri: "yok"}` |
+  `{oneri: "fazla_fis", fis: <fiş kimliği>}` | `{oneri: "yeni_fis", fark: {<hesap[/cari]>: tutar}}` | `{oneri: "fark_fisi"}` (tutar yok — programın).
+- **Yeni olay alanı:** `donem_kilidi_ac {…, yedekten: true}` — 2.5.1'de (eski sürümde) yapılmış kilit açma (S-KD2-3 reddi uygulanmaz); sürücü bunu eski sürümün gerçek koduyla üretilmiş veride verir.
+  `donem_kilitle {kural}` (2.4.9 / güncel) zaten vardı.
+- **Yeni susma kuralları (`susmalar`; sürücü karşılaştırmaz):** `İ16-13-gecikmis` (gecikmiş / gecikmis_tumu / hatirlatma; KS36-1), `İ16-10` (eski kurallı kilitteki Excel kartının Kayıt Tarihi ile
+  yükleme günü arasındaki pencerede kalem / gecikmiş / kart raporları).
+- **Anlamı değişen var olan alanlar:** `devir` (K yılında mahsupsuz KDV ayı varsa RET); `devri_yenile` (kısmi düşüşte bağlı > yeni kalan RET; silinmiş tahsilat bağ saymaz); `_devir_pos` KG-6 A
+  dalında yeni yıl 108.<pos> iki satır (brüt borç + komisyon alacak; net aynı); Mahsup Et kesileni alış yönünde de (açık kalemler / bakiye; gecikmiş susar); K yılındaki açılış eşleştirmesinin
+  590 / 591'i kapanıştan sonra kalır (m4); 2.4.9 kilidi içindeki Excel kartında ödenen P yükleme gününde (defter + modül); `donem_toplamlari` Excel önceden ödeneni yükleme gününün döneminde.
+  Başka alan DEĞİŞMEDİ.
+
+### Kod sırasında netleşen (bakım 16) — ek (testler ve mutantlar)
+14. **İki eski birim testi:** `test_ret_nedenleri_kumesi_durdurmayan_girmez` "Aralık KDV mahsubu yapılmamış"ı DURDURMAYAN sayıyordu — İ16-1 ile durdurur: test ELLE güncellendi (önce RET `DEVIR_KDV_MAHSUBU`
+    aylar ["2026-12"], Aralık mahsubundan sonra devir geçer; eksi stok / eksi kasa yine kümeye girmez). `test_KD18_590_yalniz_K_yili_degismezinin_disi` iletideki "yalnız K yılı" sözünü arar —
+    m4 iletisi İ16-8 ile "+ K yılı eşleştirmesi" eki alırken söz korundu (test değişmedi).
+15. **Tam mutasyonda yaşayan N11 / B19 (UTC p1 / p2):** M8-4 / EK-2 34'ün "önceki yıl KDV mahsubu yapılmamış" Kesin Değil satırını bekleyen tek senaryolar s04 / s130'du; İ16-1 ile ikisinin mahsupsuz
+    ayı devirden ÖNCE mahsup edildiği için kural testsiz kaldı. Yeni test `BakimB16.test_B16_onceki_yil_mahsupsuz_ay_yeni_yil_bilancosunda_kesin_degil` (beklenen elle: 2025-03 mahsupsuz,
+    2026 mahsuplu → yeni yıl bilançosunda "ONCEKI_YIL_KDV_MAHSUBU_YAPILMAMIS:2025-03", 2026 ayı yok). Kural DEĞİŞMEDİ (eski kâhinde de yeşil — yalnız testin dişi); N11 ve B19 ÖLDÜ.
+16. **Mutantlar:** yeni B141 … B150 (22) + B140b yeniden (eski metni İ16-13 ile kalktı: artık "alış yönünde kesilen yok"); N27'nin eski hâli ("kısmi düşüşte de çakışma") S-YEN-1 = A ile KURAL oldu →
+    "çakışma eski kalanla ölçülür" bozuluşuna yeniden yazıldı; KD18 / KD2-09 / KD3-04 bakım 16 kod değişikliğiyle kayan metne yeniden bağlandı (anlam aynı). BakimB16 mutasyon kümesine girdi. Toplam 434.
+
+### Tam mutasyon ve kanıt (bakım 16 — SON HÂL; ham çıktılar `docs/kanit/2026-12-05/kc36-*`)
+Tam mutasyon (434 mutant) dört parçada (`MUTASYON_ARALIK` 0:109 / 109:218 / 218:327 / 327:434, `MUTASYON_HIZLI=1`, `MUTASYON_PARALEL=3`; her parça ≤ 30 dk, kendi 1800 s sınırıyla, bitince commit + yedek
+dalı), iki TZ ayrı arka plan işinde, ardışık:
+| Parça | UTC (süre, çıkış, sonuç) | İstanbul (süre, çıkış, sonuç) |
+|---|---|---|
+| p1 0:109 | 6 dk 51 sn · **1** · 108 / 109 — YAŞAYAN **N11** → yeni testle yeniden (p1-son): 6 dk 13 sn · 0 · 109 / 109 öldü | 6 dk 28 sn · 0 · 109 / 109 öldü |
+| p2 109:218 | 10 dk 38 sn · **1** · 108 / 109 — YAŞAYAN **B19** → yeni testle yeniden (p2-son): 5 dk 48 sn · 0 · 109 / 109 öldü | 7 dk 31 sn · 0 · 109 / 109 öldü |
+| p3 218:327 | 10 dk 24 sn · 0 · 109 / 109 öldü | 5 dk 36 sn · 0 · 109 / 109 öldü |
+| p4 327:434 | 9 dk 14 sn · 0 · 107 / 107 öldü | 11 dk 20 sn · 0 · 107 / 107 öldü |
+UTC p3 / p4 yeni testten ÖNCE koşuldu (test yalnız EKLENDİ — ölü mutant ölü kalır); İstanbul'un dört parçası ve UTC p1-son / p2-son son kodda. Tam mutasyonda yaşayan 0.
+Öbür koşular (iki TZ, çıkış ve sayı): test_model **330 / 330** (79cfefd; önce 329 / 329, 6384f4b); yeni / yeniden bağlanan 28 mutantın hedefli koşusu 28 / 28 öldü, nedenleri okundu (ders 38; o koşuda iki
+eski testin tabandaki kırmızısı her mutantta görüldü → 14. maddeyle düzeltildi); G3 194 senaryo BEKLENMEYEN 0 (24 sn, iki TZ çıktısı aynı); eski kâhin kırmızısı (UTC) 329 testin 23'ü kırmızı, çıkış 1 — beklenen
+nedenlerle (yeni olay / rapor yok, eski devir kabulü, eski M9, tek satır POS, eski m4, Kayıt Tarihi'ndeki Excel ödeneni, alış yönünde kesilen yok); yeşil kalanlar s166 (İ16-5) ve s173 (İ16-12) — kural
+eski kâhinde zaten vardı (yorum tablosu "zaten var").
+
+### KULLANICIYA SORULMALI (kc36 — muhasebe bakım 16 + cari bakım 36; TEK liste; kâhinler bu durumlarda SUSAR ya da kodlamadı)
+Önceki bakımlarda sorulanlar YİNELENMEDİ (KS35-1 yanıtsız — AYNEN SUS). "Yaygın programlarda nasıl": hiçbir maddede Mikro / Netsis / Logo / AKINSOFT belgesi OKUNMADI → dayanak yazılmadı.
+
+**KS36-1 — S-KS35-6 = A: Mahsup Et'in alış yönündeki kesilen kısmı Verilen Avans olarak açık kalınca GECİKMİŞ'e girer mi?**
+Kararın örneği: S1 satış 05.12 400 (vade 20.12) · A1 alış 10.12 150 · kilit 31.12 · S2 satış 10.01 300 (vade 30.01) · 17.01 Mahsup Et S2 ↔ A1 150 · 01.02'de bakılır. Açık kalemler ve bakiye iki okumada AYNI:
+S1 250, S2 150, Verilen Avans 150 (borç yönlü, tarihi Mahsup Et günü 17.01), bakiye 550. Ayrışan yalnız gecikmiş:
+- **A — Avans gecikmişe girmez (kararın örneğindeki sayı):** gecikmiş 400 = S1 250 (vade 20.12) + S2 150 (vade 30.01). Kâhinin genel gecikmiş kuralına istisna: Mahsup Et'ten doğan Verilen Avans vadesiz sayılır.
+- **B — Avans gecikmişe girer (kuralın metni "bağsız ödeme gibi" + kâhinin gecikmiş kuralı: vadesi geçmiş her açık borç kalemi):** gecikmiş 550 = 250 + 150 + 150 (avansın vadesi 17.01 < 01.02).
+- **C — Uç durum böyle kalsın (BİLİNEN SINIR):** kâhinler bu carinin Gecikmiş / Hatırlatma raporunu karşılaştırmaz (bugünkü SUS); teslim notuna.
+- ÖNERİ: **A** — kullanıcının onayladığı karar metni sayıyı açıkça 400 veriyor; Verilen Avans bizim karşı tarafa peşin ödememiz, tahsil vadesi yok — Ödeme Hatırlatma'da "gecikmiş borç" diye müşteriye gitmesi yanlış
+  ileti olur. Seçilirse muhasebe kâhininde İ16-13-gecikmis susması kalkar, Verilen Avans (mahsup kesilen) gecikmişten çıkar (A) ya da girer (B).
+- Yaygın programlarda nasıl: okunmadı.
+
+**KS36-2 — S-D4A1-1 = A: devirden önceki yılda hareketi olan AMA bakiyesi 0 olduğu için devir açılış satırı OLMAYAN carinin türü yeni yılda değişir mi? (UÇ)**
+KÂHİNE DÜŞEN "açılışı olmayan caride bugünkü gibi" iki okumalı: "bugünkü" programın bugünkü devirli davranışı mı (kabul), kural kitabının "kilitli dönemde hareketi olan cari" kuralı mı (devirsiz dosyada ret)?
+En küçük örnek: C1 Müşteri · 01.03.2026 Borç Yaz 1.000 · 01.04.2026 tahsilat 1.000 (bakiye 0) · devir K = 31.12.2026 (C1'in açılış satırı YOK) · 01.02.2027 C1'in türü Müşteri → Tedarikçi.
+- **A — RET (devirli = devirsiz; EK-1 M2):** devirsiz dosyada olduğu gibi "kilitli dönemde hareketi var" reddi; açık Türkçe ileti. Tür değişmez.
+- **B — Kabul (programın bugünkü devirli davranışı):** tür değişir; açılış satırı olmadığı için mizanda iki hesap oluşmaz; devirli ve devirsiz dosya ayrışır.
+- **C — Uç durum böyle kalsın (BİLİNEN SINIR):** muhasebe kâhini bugünkü KD21 (RET) okumasında kalır; programla fark teslim notuna.
+- ÖNERİ: **A** — devirli ile devirsiz dosyanın aynı davranması (M2) kâhinlerin temel değişmezi; kural kitabındaki kilitli dönem kuralı açılış satırına değil ≤ K harekete bakar. Kâhin kodu A'da DEĞİŞMEZ (KD21 zaten RET).
+- Yaygın programlarda nasıl: okunmadı.
+
+### BAŞ MİMAR KARARI GEREKİYOR (kc36)
+1. **İ16-6 (S-D4B2-1 = A, 102.00 "Hesabı Atanmamış Banka"):** kararın metni kovanın hesabını adıyla veriyor; kâhinde kurmak yeni bir banka alt hesabı + modül ↔ defter değişmezine yeni kova + devirde K+1 açılışı (karşı 519) demek — mimari seçim. KODLANMADI; bakım 12 Ş3 susması AYNEN.
+2. **Cari Y36-1 (S-KS35-2 = A):** cari kâhininde Y35-13 (c) susması kaldırılınca taksitli faturanın iadesinin kendi kartındaki dağılımı (Ç7b sınırı) açılıyor — S-KS35-2 o dağılımı söylemiyor. Cari kâhininde Ç7b sınırının açılması ayrı bakım işi mi?
+   Muhasebe kâhini kuralı zaten uyguluyor (İ16-12, s173).
+3. **Cari Y36-2 (S-KS35-6 = A):** cari kâhininde SK-60 susması Mahsup Et bağlarında kaldırılınca net kuyruk S134 = C (BİLİNEN SINIR) okumasına çarpıyor. Kuralın alış yönü + devirli hâli muhasebe kâhininde; cari tarafı S134'ün açılmasını bekler.
+4. **İ16-9 dil alanı `donem_kilidi_ac {yedekten: true}`:** 2.5.1'de yapılmış kilit açmayı kurmak için (S-KD2-3 reddi o sürümde yoktu) — sürücü bu alanı yalnız 2.5.1'in gerçek koduyla üretilmiş veride vermeli; başka kullanımı yok. Alanın kalması onaylanmalı.
+5. **Yeni SUS'lar (kararda olmayan alt durumlar; kodlanmadı, kâhin susar):** İ16-3 (Sırayla Mahsup Et'te mahsupsuz ay yok / ay kilitli / ayın fişi varken yeniden bakiye), İ16-8 (K'den ÖNCEKİ yılda eşleştirmeyle 590),
+   İ16-11 (bağlı toplam düzeltmeden önce de eski kalanı aşıyordu), İ16-13 (devirli dosyada belge K'de kısmen açık ya da Mahsup Et'in yazılış kilidi K'den önce). Programın bu durumlardaki davranışı sorulacak mı, BİLİNEN SINIR mı?
+
+### SONRAKİ SÜRÜME (20.11 kuralı — programı ve kullanıcıyı etkilemez; yeni tur açmaz)
+- Muhasebe kâhininin G3 / fark araçları depoda değil (kanıt klasöründe kopya: `docs/kanit/2026-12-05/kc36-arac-*.py`); kalıcı bir `--g3` seçeneği sonraki kâhin bakımına.
+- s166 (İ16-5) kart fiyatını devir günü fiyatından ayıramıyor (dilde fiyat değişimi olayı yok) — fiyat değişimi dil eki sonraki bakıma.
+
+### DENENMEYEN (kc36)
+- İ16-4 (KDV Özeti raporu yok), İ16-14 (Cari Mizanı yok; Hesap Planı Mizanı kapsam dışı), İ16-15 (Yaşlandırma yok), İ16-16 (b) / 2.6 (b) (Cari Listesi Tahsilat kartı yok), cari Y36-4 … Y36-9 (cari dilinde devir / Excel yok),
+  İ16-5 (c), İ16-6, İ16-17 (KS36-2), cari Y36-1 / Y36-2 (yukarıda), yukarıdaki yeni SUS'lar.
+- Cari kâhininin öz testi ve mutasyonu bu bakımda KOŞULMADI: cari klasöründe yalnız KARARLAR.md değişti (`git diff --stat t252-kc36-taban -- test/bagimsiz/cari` → 1 dosya); model / senaryolar / testler tabanla bayt bayt aynı — `npm run test:kahin-cari` ana oturumda.
+- Eski kâhin kırmızısı yalnız UTC'de koşuldu (iki TZ çıktıları yeni kâhinde aynı).
+- Yeni mutantların hedefli koşusu (yeni-mutantlar-hedefli) `kanit.mjs` dışında koşuldu (ham çıktı depoda); aynı mutantlar tam mutasyonda iki TZ'de kanıtla koşuldu.

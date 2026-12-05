@@ -59,9 +59,9 @@
     "bil": {
      "aktif": {
       "I.C": 1000000,
-      "I.H": 260000
+      "I.H": 200000
      },
-     "aktif_toplam": 1260000,
+     "aktif_toplam": 1200000,
      "bilgi": [],
      "bilgi_amacli": false,
      "detay": {
@@ -69,17 +69,13 @@
        "120|C1": 1000000
       },
       "I.H": {
-       "191": 60000,
        "193": 200000
       },
       "III.B": {
        "320|T1": 300000
       },
       "III.F": {
-       "360": 60000
-      },
-      "III.I": {
-       "391": 200000
+       "360": 200000
       },
       "V.D": {
        "Önceki Yıl Kârı — Dağıtılmamış (2026)": 700000
@@ -90,47 +86,38 @@
      "gecmis_yillar_kapanmamis": 0,
      "gecmis_yillar_kar": 0,
      "gecmis_yillar_zarar": 0,
-     "kesin_degil": [
-      "ONCEKI_YIL_KDV_MAHSUBU_YAPILMAMIS:2026-11"
-     ],
+     "kesin_degil": [],
      "onceki_yil_dagitilmamis": {
       "2026": 700000
      },
      "pasif": {
       "III.B": 300000,
-      "III.F": 60000,
-      "III.I": 200000,
+      "III.F": 200000,
       "V.D": 700000
      },
-     "pasif_toplam": 1260000,
+     "pasif_toplam": 1200000,
      "tarih": "2027-01-31"
     },
     "bil_arsiv": {
      "aktif": {
       "I.C": 1000000,
-      "I.H": 260000
+      "I.H": 200000
      },
-     "aktif_toplam": 1260000,
-     "bilgi": [
-      "KDV_MAHSUBU_YAPILMAMIS:2026-11"
-     ],
+     "aktif_toplam": 1200000,
+     "bilgi": [],
      "bilgi_amacli": true,
      "detay": {
       "I.C": {
        "120|C1": 1000000
       },
       "I.H": {
-       "191": 60000,
        "193": 200000
       },
       "III.B": {
        "320|T1": 300000
       },
       "III.F": {
-       "360": 60000
-      },
-      "III.I": {
-       "391": 200000
+       "360": 200000
       },
       "V.F": {
        "590": 700000
@@ -146,21 +133,18 @@
      ],
      "pasif": {
       "III.B": 300000,
-      "III.F": 60000,
-      "III.I": 200000,
+      "III.F": 200000,
       "V.F": 700000
      },
-     "pasif_toplam": 1260000,
+     "pasif_toplam": 1200000,
      "tarih": "2026-12-31"
     },
     "devir": {
      "K": "2026-12-31",
      "acilis": {
       "N13": {
-       "191@2026-11": 60000,
        "193": 200000,
-       "360": -60000,
-       "391@2026-11": -200000,
+       "360": -200000,
        "519": 700000,
        "590": -700000
       },
@@ -235,11 +219,9 @@
      },
      "arsiv_kapanis": {
       "120|C1": 1000000,
-      "191": 60000,
       "193": 200000,
       "320|T1": -300000,
-      "360": -60000,
-      "391": -200000,
+      "360": -200000,
       "590": -700000
      },
      "degismezler": {
@@ -275,11 +257,9 @@
      "secenek": "borc_alacak",
      "yeni_acilis": {
       "120|C1": 1000000,
-      "191": 60000,
       "193": 200000,
       "320|T1": -300000,
-      "360": -60000,
-      "391": -200000,
+      "360": -200000,
       "590": -700000
      }
     },
@@ -343,7 +323,20 @@
      "tahmini": false
     }
    },
-   "redler": []
+   "redler": [
+    {
+     "aylar": [
+      "2026-11"
+     ],
+     "kod": "DEVIR_KDV_MAHSUBU",
+     "neden": "DEVIR_KDV_MAHSUBU: 2026-11",
+     "nedenler": [
+      "DEVIR_KDV_MAHSUBU"
+     ],
+     "olay": 3,
+     "tur": "devir"
+    }
+   ]
   }
  },
  "dil": "muhasebe-kahin/1"

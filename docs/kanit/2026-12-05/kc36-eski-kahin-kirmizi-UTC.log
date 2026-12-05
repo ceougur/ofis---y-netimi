@@ -1,0 +1,322 @@
+.........................FEFEEEF.................E........................E........E.......................................E..........F..................................FEE.FFE.FFFF..............................F.....................................................................................................................
+======================================================================
+ERROR: test_B16_kural_farki_onerisi_kismi_fark_fisi (__main__.BakimB16.test_B16_kural_farki_onerisi_kismi_fark_fisi)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/test_model.py", line 2171, in test_B16_kural_farki_onerisi_kismi_fark_fisi
+    r = M.kos(senaryo([o("kasa_acilis", "2025-06-01", tutar=2230000), o("donem_kilitle", tarih="2025-12-31", kural="2.4.9"), o("kural_farki_duzelt"),
+                       o("donem_kilidi_ac", tarih="2025-06-30", yedekten=True),
+                       o("cari_acilis", "2025-07-01", cari="C1", yon="borc", tutar=50000, aciklama="Devreden bakiye"),
+                       o("donem_kilitle", tarih="2025-12-31", kural="2.4.9"), E.R("kfo", "kural_farki_onerisi")]))
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/model.py", line 4791, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/model.py", line 3038, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/model.py", line 3056, in uygula
+    return self.rapor(o)
+           ~~~~~~~~~~^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/model.py", line 3824, in rapor
+    raise KeyError(r)
+KeyError: 'kural_farki_onerisi'
+
+======================================================================
+ERROR: test_B16_rastgele_tohum_ekleri (__main__.BakimB16.test_B16_rastgele_tohum_ekleri)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/test_model.py", line 2119, in test_B16_rastgele_tohum_ekleri
+    s = U.uret(U.B16_TOHUMLAR[0], yogunluk=1)
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/uretici.py", line 592, in uret
+    "kapsam": ["rastgele"], "defter_turu": "bilanco", "olaylar": M.tarih_sirasi(u.olaylar), "dallar": [], "elle": {}}
+                                                                 ~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/model.py", line 4275, in tarih_sirasi
+    parca.append((o.get("tarih") or ay_sonu(o["ay"]), o))
+                                            ~^^^^^^
+KeyError: 'ay'
+
+======================================================================
+ERROR: test_B16_sirayla_kilitli_ay_susar (__main__.BakimB16.test_B16_sirayla_kilitli_ay_susar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/test_model.py", line 2140, in test_B16_sirayla_kilitli_ay_susar
+    M.kos(senaryo([o("satis_faturasi", "2026-05-10", cari="C1", M=10000, K=2000), o("donem_kilitle", tarih="2026-06-30"),
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   o("kdv_sirayla_mahsup", bugun="2027-01-05")]))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/model.py", line 4791, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/model.py", line 3038, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/model.py", line 3065, in uygula
+    return getattr(self, "_o_" + tur)(o, d)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Model' object has no attribute '_o_kdv_sirayla_mahsup'
+
+======================================================================
+ERROR: test_B16_sirayla_mahsupsuz_ay_yoksa_susar (__main__.BakimB16.test_B16_sirayla_mahsupsuz_ay_yoksa_susar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/test_model.py", line 2134, in test_B16_sirayla_mahsupsuz_ay_yoksa_susar
+    M.kos(senaryo([o("satis_faturasi", "2026-05-10", cari="C1", M=10000, K=2000), o("kdv_mahsup", ay="2026-05"),
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   o("kdv_sirayla_mahsup", bugun="2027-01-05")]))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/model.py", line 4791, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/model.py", line 3038, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/model.py", line 3065, in uygula
+    return getattr(self, "_o_" + tur)(o, d)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Model' object has no attribute '_o_kdv_sirayla_mahsup'
+
+======================================================================
+ERROR: test_ret_nedenleri_kumesi_durdurmayan_girmez (__main__.BakimKD2.test_ret_nedenleri_kumesi_durdurmayan_girmez)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/test_model.py", line 1664, in test_ret_nedenleri_kumesi_durdurmayan_girmez
+    self.assertEqual([(x["kod"], x["nedenler"]) for x in r["redler"]], [("DEVIR_K_31_ARALIK", ["DEVIR_K_31_ARALIK", "DEVIR_K_GELECEK"]),
+                                 ~^^^^^^^^^^^^
+KeyError: 'nedenler'
+
+======================================================================
+ERROR: test_senaryo_ve_beklenen_dosyalari_guncel (__main__.Dosyalar.test_senaryo_ve_beklenen_dosyalari_guncel)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/test_model.py", line 2181, in test_senaryo_ve_beklenen_dosyalari_guncel
+    self.assertEqual(UB.main(denetle=True), 0, "python3 test/bagimsiz/muhasebe/uret_beklenen.py ile yeniden yazın")
+                     ~~~~~~~^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/uret_beklenen.py", line 54, in main
+    for yol, icerik in ((os.path.join(SEN, s["ad"] + ".json"), metin(s)), (os.path.join(BEK, s["ad"] + ".json"), metin(beklenen(s)))):
+                                                                                                                       ~~~~~~~~^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/uret_beklenen.py", line 41, in beklenen
+    r = M.kos(s, M.Kurallar.etiketten(et))
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/model.py", line 4791, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/model.py", line 3038, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/model.py", line 3065, in uygula
+    return getattr(self, "_o_" + tur)(o, d)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Model' object has no attribute '_o_kdv_sirayla_mahsup'
+
+======================================================================
+ERROR: test_s04_gider_yansitma_stopaj_devir (__main__.ElleSenaryolar.test_s04_gider_yansitma_stopaj_devir)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/test_model.py", line 1854, in test
+    gercek = yol_al(r, yol, bek)
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/test_model.py", line 37, in yol_al
+    raise KeyError(f"{yol}: '{seg}' yok")
+KeyError: "devir/yeni_acilis/100: 'devir' yok"
+
+======================================================================
+ERROR: test_s130_kd_esmm_defter_turu_devir (__main__.ElleSenaryolar.test_s130_kd_esmm_defter_turu_devir)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/test_model.py", line 1854, in test
+    gercek = yol_al(r, yol, bek)
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/test_model.py", line 37, in yol_al
+    raise KeyError(f"{yol}: '{seg}' yok")
+KeyError: "devir/yeni_acilis/120|C1: 'devir' yok"
+
+======================================================================
+ERROR: test_s164_b16_kdv_onceki_yil_bilgi (__main__.ElleSenaryolar.test_s164_b16_kdv_onceki_yil_bilgi)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/test_model.py", line 1854, in test
+    gercek = yol_al(r, yol, bek)
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/test_model.py", line 37, in yol_al
+    raise KeyError(f"{yol}: '{seg}' yok")
+KeyError: "devir/bilgi/0/kod: 'bilgi' yok"
+
+======================================================================
+ERROR: test_s165_b16_kdv_sirayla_mahsup (__main__.ElleSenaryolar.test_s165_b16_kdv_sirayla_mahsup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/test_model.py", line 1852, in test
+    r = M.kos(x, M.Kurallar.etiketten(et))
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/model.py", line 4791, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/model.py", line 3038, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/model.py", line 3065, in uygula
+    return getattr(self, "_o_" + tur)(o, d)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Model' object has no attribute '_o_kdv_sirayla_mahsup'
+
+======================================================================
+ERROR: test_s169_b16_kural_farki_fazla_fis (__main__.ElleSenaryolar.test_s169_b16_kural_farki_fazla_fis)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/test_model.py", line 1852, in test
+    r = M.kos(x, M.Kurallar.etiketten(et))
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/model.py", line 4791, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/model.py", line 3038, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/model.py", line 3056, in uygula
+    return self.rapor(o)
+           ~~~~~~~~~~^^^
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/model.py", line 3824, in rapor
+    raise KeyError(r)
+KeyError: 'kural_farki_onerisi'
+
+======================================================================
+FAIL: test_B16_devirli_mahsup_kismen_acik_belge_susar (__main__.BakimB16.test_B16_devirli_mahsup_kismen_acik_belge_susar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/test_model.py", line 2152, in test_B16_devirli_mahsup_kismen_acik_belge_susar
+    with self.assertRaises(AssertionError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: AssertionError not raised
+
+======================================================================
+FAIL: test_B16_onceki_yil_eslestirme_590_susar (__main__.BakimB16.test_B16_onceki_yil_eslestirme_590_susar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/test_model.py", line 2145, in test_B16_onceki_yil_eslestirme_590_susar
+    with self.assertRaises(AssertionError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: AssertionError not raised
+
+======================================================================
+FAIL: test_B16_yenile_bag_eski_kalani_asiyordu_susar (__main__.BakimB16.test_B16_yenile_bag_eski_kalani_asiyordu_susar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/test_model.py", line 2162, in test_B16_yenile_bag_eski_kalani_asiyordu_susar
+    with self.assertRaises(AssertionError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: AssertionError not raised
+
+======================================================================
+FAIL: test_s137d_kd2_mahsup_kilit_K_iken_yazildi (__main__.ElleSenaryolar.test_s137d_kd2_mahsup_kilit_K_iken_yazildi)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/test_model.py", line 1855, in test
+    self.assertEqual(gercek, bek, f"{s['ad']} [{et}] {yol}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'fatura:S2' != 'mahsup:M1'
+- fatura:S2
++ mahsup:M1
+ : s137d-kd2-mahsup-kilit-K-iken-yazildi [A] ak/1/k
+
+======================================================================
+FAIL: test_s163_b16_kdv_mahsupsuz_aralik_devir (__main__.ElleSenaryolar.test_s163_b16_kdv_mahsupsuz_aralik_devir)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/test_model.py", line 1855, in test
+    self.assertEqual(gercek, bek, f"{s['ad']} [{et}] {yol}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['KILITLI_DONEM', 'DEVIR_YIL_DEVREDILDI'] != ['DEVIR_KDV_MAHSUBU']
+
+First differing element 0:
+'KILITLI_DONEM'
+'DEVIR_KDV_MAHSUBU'
+
+First list contains 1 additional elements.
+First extra element 1:
+'DEVIR_YIL_DEVREDILDI'
+
+- ['KILITLI_DONEM', 'DEVIR_YIL_DEVREDILDI']
++ ['DEVIR_KDV_MAHSUBU'] : s163-b16-kdv-mahsupsuz-aralik-devir [A] redler
+
+======================================================================
+FAIL: test_s167_b16_pos_devir_iki_satir (__main__.ElleSenaryolar.test_s167_b16_pos_devir_iki_satir)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/test_model.py", line 1855, in test
+    self.assertEqual(gercek, bek, f"{s['ad']} [{et}] {yol}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 78000 != 80000 : s167-b16-pos-devir-iki-satir [A] mz0/satirlar/108.POS1/borc
+
+======================================================================
+FAIL: test_s168_b16_eslestirme_590_devir (__main__.ElleSenaryolar.test_s168_b16_eslestirme_590_devir)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/test_model.py", line 1858, in test
+    self.assertTrue(M.tumu_tuttu(d["degismezler"]), f"{s['ad']} [{et}] devir değişmezi: {d['degismezler']}")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : s168-b16-eslestirme-590-devir [A] devir değişmezi: {'tek_acilis_fisi': [], 'arsiv_6_7_sifir': [], 'arsiv_153_dss': [], 'kapanis_acilis': [], 'g_eslesme': [], 'yeni_gt_sifir': [], 'modul_esitligi': [], 'modul_defter_arsiv': [], 'hareket_sayisi': [], 'm3_tek_satir': [], 'm12_k_oncesi_satir': [], 'm13_ayri': [], 'm5_miktar': [], 'm2_gecikmis_ayni': [], 'm4_m6_kapanis': ['kapanıştan sonra 590 / 591 2237300 ≠ yalnız K yılı (N-07) 1237300'], 'm27_net_satir': []}
+
+======================================================================
+FAIL: test_s170a_b16_excel_eski_kural_kilit (__main__.ElleSenaryolar.test_s170a_b16_excel_eski_kural_kilit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/test_model.py", line 1855, in test
+    self.assertEqual(gercek, bek, f"{s['ad']} [{et}] {yol}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 60000 != 0 : s170a-b16-excel-eski-kural-kilit [A] dt_haz/tahsilat
+
+======================================================================
+FAIL: test_s170b_b16_excel_yeni_kural_kilit (__main__.ElleSenaryolar.test_s170b_b16_excel_yeni_kural_kilit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/test_model.py", line 1855, in test
+    self.assertEqual(gercek, bek, f"{s['ad']} [{et}] {yol}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 60000 != 0 : s170b-b16-excel-yeni-kural-kilit [A] dt_haz/tahsilat
+
+======================================================================
+FAIL: test_s171_b16_yenile_tahsilat_cakismasi (__main__.ElleSenaryolar.test_s171_b16_yenile_tahsilat_cakismasi)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/test_model.py", line 1855, in test
+    self.assertEqual(gercek, bek, f"{s['ad']} [{et}] {yol}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['KIMLIK'] != ['DEVIR_YENILE_CAKISMA']
+
+First differing element 0:
+'KIMLIK'
+'DEVIR_YENILE_CAKISMA'
+
+- ['KIMLIK']
++ ['DEVIR_YENILE_CAKISMA'] : s171-b16-yenile-tahsilat-cakismasi [A] redler
+
+======================================================================
+FAIL: test_s172_b16_mahsup_alis_yonu_kilit (__main__.ElleSenaryolar.test_s172_b16_mahsup_alis_yonu_kilit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/test_model.py", line 1855, in test
+    self.assertEqual(gercek, bek, f"{s['ad']} [{et}] {yol}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'fatura:S2' != 'mahsup:M1'
+- fatura:S2
++ mahsup:M1
+ : s172-b16-mahsup-alis-yonu-kilit [A] ak/1/k
+
+======================================================================
+FAIL: test_s45_m2_devirde_gecikmis_ayni (__main__.ElleSenaryolar.test_s45_m2_devirde_gecikmis_ayni)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-ag/eski-k/muhasebe/test_model.py", line 1855, in test
+    self.assertEqual(gercek, bek, f"{s['ad']} [{et}] {yol}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['DEVIR_YENILE_CAKISMA']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'DEVIR_YENILE_CAKISMA'
+
+- []
++ ['DEVIR_YENILE_CAKISMA'] : s45-m2-devirde-gecikmis-ayni [A] redler
+
+----------------------------------------------------------------------
+Ran 329 tests in 53.872s
+
+FAILED (failures=12, errors=11)
+# tests 329
+# pass 306
+# fail 23
+# skipped 0

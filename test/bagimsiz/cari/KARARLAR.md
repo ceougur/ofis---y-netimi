@@ -7485,3 +7485,40 @@ En küçük örnek (s137d): S1 satış 05.12 400 (vade 20.12) · A1 alış 10.12
 - Y35-9 (ç): net görünümde Karşılığını Yaz'ın "kalan"ı (ayrışan senaryo kurulmadı).
 - Cari kâhininde S-KLDK-2 ile kilidin İLERİ alınması (muhasebede s162 (1)); cari d80 yalnız kaldırma.
 - Çek / senetle ödemede Gider Ödemesi işaretinin "kutu görünmez" hâli (S-PG-4) cari kâhininde (çek / senet ödemesi dilde yok); muhasebede RET `GIDER_ODEMESI_EVRAK` / `CEK_SENET`.
+
+## 48. 2.5.2 — Cari kâhini bakımı 36: S-KS35-2 = A (taksitli faturanın kendi kartı — Y35-13 (c) SUS'u kalkar), S-KS35-6 = A + S-K4B2-1 / -2 / -4 = A (Mahsup Et'in alış yönü), devir / Excel / rapor kararlarının kapsam dışı kayıtları (05.12.2026; girdi `docs/devir/2.5.2-DEVAM/kc36-kararlar.md`; kodu görmeyen AYRI el; muhasebe kâhini bakımı 16 / K-D 4 ile aynı toplu bakım) — kural seti `2.5.0` = §13 + … + §47 + bu bölüm
+
+Okuma kuralı (girdi): "bugün / program / ölçüldü" cümleleri ölçümdür; kural "= X" şıkkı ve "KÂHİNE DÜŞEN" satırıdır. İki okuma → kodlanmaz (SUS + KULLANICIYA SORULMALI). Bu bölüm KODDAN ÖNCE yazıldı
+(ders 40); kod sırasında netleşen yer ayrı alt bölümde.
+
+### Kural başına yorum (Y36-1 … Y36-9)
+
+| No | Girdi | Kâhinin bugünkü okuması | Ne değişir | SUS'a dönen / çıkan | Eski → yeni beklenti | Dayanak |
+|---|---|---|---|---|---|---|
+| Y36-1 | 2.3 (a) S-KS35-2 = A | §47 Y35-13 (c): kilitten sonra kilitli dönemdeki TAKSİTLİ faturaya bağlı iade, faturanın kendi kartını ("fatura" planı) küçültecekse cari SUSAR | Kart planındaki Y35-13 (a) kuralı taksitli faturanın KENDİ kartına da: S234 küçülmesi YOK, iade Y32-4 / Y34-6'nın satış iadesi bağı (`kldk2`; L_b itibarıyla açık kısmı en eski açık taksitten kapatır, fazlası bağsız). Kararın örneği: kart 900, taksit 1 ve 2 ödenmiş, taksit 3 300 açık (vade 01.04.2027), bakiye 300 | ÇIKAN: Y35-13 (c). Y35-13 (b) (iadeden sonra kilit kalkar) AYNEN SUS (KS35-1 yanıtsız) | eski elle senaryolarda bu sınıf yok (d71 IK Mevcut Borç kartı) — G3 sayar | girdi 2.3 (a) |
+| Y36-2 | 2.3 (b) S-KS35-6 = A, S-K4B2-1 = A | Mahsup Et'in alış bağı kilitte karşı yönlü kalemle NETLEŞMİŞ ≤ L alış faturasına → net görünüm SK-60 SUS'u ("netleşmeli mi netleşmesiz mi kararda yok — BİLİNEN SINIR SK-60 = C") | Bu sınıfta (bağ = Mahsup Et'in bağı; satış ya da alış) kararın sayıları NET okumayı seçiyor: hedefin L itibarıyla açık kısmı netleşmiş görünümden (alış A1 kilitte kapanmış → 0); Mahsup Et'in alış bağı tutarı bağsız ödeme gibi (açık ödenecek yoksa Verilen Avans; borç tarafı 'o' havuzu, gecikmişe girer — S-K4B2-1 = A); satış bağı S2'yi kapatır. Örnek (01.02.2027): S1 250, S2 150, Verilen Avans 150 açık; bakiye 550; gecikmiş 550 | ÇIKAN: SK-60 yalnız Mahsup Et bağlarında; faturaya bağlı tahsilat / ödeme / evrak bağlarında SK-60 = C AYNEN | yeni elle senaryo | girdi 2.3 (b) + S-K4B2-1 |
+| Y36-3 | 2.3 (b) S-K4B2-4 = A, S-K4B2-2 = A | Cari kâhininde DEVİR YOK (dil `destekofis-cari/3`) | — devirli hâli muhasebe kâhininde (İ16-13). S-K4B2-2: yeni kural yok, senaryo açılmaz | — | — | girdi 2.3 (b) |
+| Y36-4 | 2.1 S-D4A1-1 = A | devir yok | — (kapsam dışı; muhasebe KD21) | — | — | — |
+| Y36-5 | 2.2 S-YEN-1 = A | Devri Yenile yok | — (kapsam dışı; muhasebe İ16-11) | — | — | — |
+| Y36-6 | 2.4 S-D4A2345-1 = A | devir yok (Cari Mizanı'nda devir satırı oluşmaz) | — (kapsam dışı) | — | DENENMEYEN | — |
+| Y36-7 | 2.5 S-D4A11-3 = A | devir yok, yaşlandırma raporu yok | — (kapsam dışı) | — | DENENMEYEN | — |
+| Y36-8 | 2.6 S-SUR7-2 = A, S-BKT2-1 = A | Excel / Sheets taksit kartı ("Önceden Ödenen") dilde YOK; Tahsilat raporları / Cari Listesi Tahsilat kartı yok | — (kapsam dışı; muhasebe İ16-16 `donem_toplamlari`) | — | DENENMEYEN | — |
+| Y36-9 | 2.7 / 1.8 S-DKA611-1 = A | Excel kartı ve kilit kural sürümü dilde yok | — (kapsam dışı; muhasebe İ16-10) | — | DENENMEYEN | — |
+
+Yeni mutantlar (kod sırasında kesinleşir): 448 — Y36-1'in tersi (taksitli faturanın kendi kartında S234 küçülmesi: kart 600, açık taksit vade 01.03 — kararın B'si); 449 — Y36-2'nin tersi (Mahsup Et alış bağında belge okuması: A1 150 açık sayılır → S2 300 açık, avans yok — kararın B'si); 450 — Y36-2 SUS'unun geri gelmesi (SK-60 her bağda).
+Girmeyenler (girdi §3): Gider Ödemesi (bakım 35 senaryolarına dokunulmadı), Gelir Tablosu / Bilanço, Ödeme Hatırlatma / WhatsApp, yanıtsız sorular (KS35-1 AYNEN SUS).
+
+### Kod sırasında netleşen (bakım 36; yukarıdaki yorum tablosu DEĞİŞTİRİLMEDİ — ders 40)
+- **Cari kâhininin kodu bu bakımda DEĞİŞMEDİ** (model, senaryolar, mutantlar aynen; G3 farkı 0 olmalı). Y36-1 ve Y36-2 denendi, ikisi de geri alındı:
+  - **Y36-1 (S-KS35-2 = A):** Y35-13 (c) susması kaldırılınca kararın örneğini kuran elle senaryoda (taksitli fatura TF'nin kendi kartı, kilitten sonra bağlı iade) kâhin bir alt sınırda yine
+    susuyor: "taksitli faturanın iadesi ((4) / 2B-S3 Ç7b)" — taksitli faturanın iadesinin kendi kartı nasıl küçülttüğü / kapattığı kâhinin Ç7b sınırı; S-KS35-2 yalnız kilit sınırındaki BAĞ
+    kuralını söylüyor, Ç7b'nin iade dağıtımını değil. Kararın sayısı (kart 900, taksit 3 300 açık, bakiye 300) bu sınır açılmadan kurulamıyor → Y35-13 (c) SUS'u AYNEN; DENENMEYEN + BAŞ MİMAR
+    KARARI GEREKİYOR (Ç7b sınırının açılması ayrı bakım işi). Muhasebe kâhini aynı kuralı zaten uyguluyor (İ16-12; yeni elle senaryo orada).
+  - **Y36-2 (S-KS35-6 = A):** SK-60 susması Mahsup Et bağlarında kaldırılınca net kuyruk yine kurulamıyor ("gecikmiş tutarı tanımsız — C16.4: net kuyruk kurulamıyor"): kilitli dönemde
+    netleşmiş kalemin kilitten sonraki bağla yeniden açılması S134 = C (BİLİNEN SINIR) okumasına bağlı. SK-60 SUS'u AYNEN; DENENMEYEN + BAŞ MİMAR KARARI GEREKİYOR. Kuralın alış yönü ve devirli
+    hâli muhasebe kâhininde kuruldu (İ16-13).
+- **Y36-2 / Y36-3 dayanağı DÜZELTİLDİ:** tablo "S-K4B2-1 = A" (Verilen Avans gecikmişe girer, gecikmiş 550) ve "S-K4B2-4 / -2 = A" yazıyor; bu kodlar girdide YOK (kâhinin kaynak listesinde olmayan
+  bir metinden alınmıştı). Girdinin S-KS35-6 örneği gecikmiş **400** diyor; kural metni + gecikmiş kuralı 550 veriyor — İKİ OKUMA → KULLANICIYA SORULMALI KS36-1 (muhasebe README "Kod sırasında
+  netleşen" 2; muhasebe kâhini o raporu susar).
+- **Planlanan mutantlar 448 / 449 / 450 KULLANILMADI** (kural kodlanmadı; mutasyon listesi aynen).
+- **Soru listesi ve BAŞ MİMAR maddeleri tek yerde:** muhasebe README "KULLANICIYA SORULMALI (kc36 …)" (KS36-1 cari tarafı da kapsar: cari kâhini o sınıfta zaten SUSAR — SK-60) ve "BAŞ MİMAR KARARI GEREKİYOR (kc36)" 2 / 3.
