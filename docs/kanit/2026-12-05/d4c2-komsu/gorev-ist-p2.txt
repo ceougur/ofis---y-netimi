@@ -1,0 +1,14 @@
+3.60 3.19 2.83 4/198 28990
+parça 2/2: 174 dosya · başta yük 3.60 3.19 2.83 10/199 28993
+çıkış 1
+# tests 1790 # pass 1786 # fail 4 # cancelled 0 # skipped 0 # todo 0 
+    not ok 3 - gerçek kod: liste dışında ham yazım yeri yok; listede eskimiş girdi yok
+not ok 40 - K6 statik: para tablosuna yazan her yer bank.post içinde ya da izinli listede
+    not ok 3 - DEVİRSİZ EŞDEĞER (aynı kilitle — S24 = A): bağı açık kaleme YÖNLENDİRİLMİŞ devirli kuyruk = devirsiz (gecikmiş, açık kalemler, en eski vade); elle: A1 02.01 = 600, A2 02.01 = 0, A8 11.01 = 900
+    not ok 4 - S-T2-1 = B (KULLANICI 27.11.2026; D3 tur 4 — tur 2'de sayılar 400 ↔ 250 idi): K sonrası Mahsup Et'in KARŞI belgesi ≤K (B2) — gecikmiş 01.01–29.01 devirsiz 400,00 = devirli 400,00
+not ok 105 - D3 tur 2 — K sonrası bağlar (bağ yönlendirmesi) ve K / K+1 aynı tutarlı kayıtlar
+    not ok 8 - BİLİNEN (sınır dışı — routes/accounts.mjs hareket düzeltmesi; rapor BAŞ MİMAR KARARI GEREKİYOR): yeni yılda devir kalemine bağlı tahsilat düzeltilince bağ SESSİZCE boşalır (200, bağ '')
+not ok 142 - D4a TUR 4 — 2c: Ocak'ta eski faturaya bağ / mahsup olan şirkette takaslı devir KANCASIZ geçer
+sonda yük 6.68 5.23 4.22 6/234 13494
+
+[exited with code 0]
