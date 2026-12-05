@@ -144,6 +144,10 @@ export const UNDO_COUNT_TABLES = Object.freeze({
   message_sends: "Mesaj Gönderimleri",
   dataset_rows: "Tablo Satırları",
   free_sheets: "Serbest Tablolar",
+  // 2.5.2 D4c TUR 3 (G1 — d4a6 §21-2): göç 60 / 63'ün açılış tabloları. Bugün yalnız devrin satırı yazılır (devir_run dolu → sayılmaz; beklenen 0); kullanıcı satırı (devir_run = '')
+  // ileride yazılırsa Geri Al onu da sayar.
+  payment_openings: "Kayıt Tahsilatı Açılışları",
+  vat_invoice_openings: "KDV Fatura Açılışları",
 });
 const qname = value => `"${String(value).replace(/"/g, '""')}"`;
 const qtext = value => `'${String(value).replace(/'/g, "''")}'`;
