@@ -1,0 +1,32 @@
+{
+  "ad": "d4c4-surucu-eski-p1",
+  "komut": "node --disable-warning=ExperimentalWarning test/bagimsiz/muhasebe-surucu/kos.mjs --senaryo s1 --tz UTC,Europe/Istanbul --cikti /tmp/claude-0/s/464153500745/scratchpad/d4c4/surucu-eski/p1",
+  "commit": "5f07e01dfbd40f64886f6044b21cb535f98f3e36",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T16:27:20.269Z",
+  "sure_sn": 249.3,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 9336,
+    "gecen": 9172,
+    "basarisiz": 138,
+    "iptal": 0,
+    "atlanan": 26
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 138 başarısız, 0 iptal",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/s/464153500745/scratchpad/d4c4/kanit/2026-12-05/d4c4-surucu-eski-p1.log",
+  "klasor": "/dev/shm/d4c4-eski",
+  "ham_cikti_sha256": "9129c1d029d6f66d698bddc6a7b3a07ef89eea98679ba6e47ce8d5724c07bc25",
+  "ham_cikti_bayt": 116699
+}
