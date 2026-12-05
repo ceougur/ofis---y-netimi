@@ -18,7 +18,9 @@ const pay = { cash: [], cheques: [], endorse: [], rest: "open" };
 const out = {};
 const TIME = /^\d{4}-\d{2}-\d{2}T\d{2}[:\-]\d{2}[:\-]\d{2}/;
 const norm = value => {
-  if (Array.isArray(value)) return value.map(norm);
+  // Dizi sırası normalleştirmeden SONRA sıralanır: kimlikler (rastgele uuid) iki koşuda farklı olduğundan kimliğe göre sıralanan listelerin sırası koşudan koşuya değişir
+  // (eski kodun iki koşusunda da). Bayt bayt aynılık (sıra dahil) birim testte: test/devir-hiz-onizleme.test.mjs (aynı veri, aynı koşu, metin ↔ bayt).
+  if (Array.isArray(value)) return value.map(norm).sort((a, b) => (JSON.stringify(a) < JSON.stringify(b) ? -1 : JSON.stringify(a) > JSON.stringify(b) ? 1 : 0));
   if (value && typeof value === "object") {
     const res = {};
     for (const [key, item] of Object.entries(value)) {
@@ -30,6 +32,11 @@ const norm = value => {
   if (typeof value === "string") {
     return value
       .replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g, "<uuid>")
+      .replace(/ev-[0-9a-z]+-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}/g, "<olay>")
+      .replace(/destekofis-test-[A-Za-z0-9]{6}/g, "<gecici>")
+      // İki koşuda doğal olarak farklı: lisans saati (gerçek saat) ve parola özeti (rastgele tuz).
+      .replace(/highWater\\*":\d+/g, "highWater<saat>")
+      .replace(/password_hash\\*":\\*"[0-9a-f]+:[0-9a-f]+/g, "password_hash<ozet>")
       .replace(/\d{4}-\d{2}-\d{2}T\d{2}[:\-]\d{2}[:\-]\d{2}[.\-]\d{3}Z/g, "<an>")
       .replace(/devir-\d{4}-[0-9a-z]{6,}/g, "<calisma>")
       .replace(/\b[0-9a-f]{64}\b/g, "<sha>");
@@ -121,7 +128,7 @@ const dumpDb = file => {
     const dir = path.join(ctx.app.backups.folderOf(ctx.app.companies.get(CID)), "devir-yedekleri", item.name);
     try {
       const manifest = JSON.parse(readFileSync(path.join(dir, "devir-yedegi.json"), "utf8"));
-      out[`yedekVt:${item.label || "?"}`] = dumpDb(path.join(dir, manifest.database));
+      out[`yedekVt:${item.label || "?"}`] = norm(dumpDb(path.join(dir, manifest.database)));
     } catch (error) {
       out[`yedekVt:${item.label || "?"}`] = `okunamadı: ${error.code || error.message}`;
     }

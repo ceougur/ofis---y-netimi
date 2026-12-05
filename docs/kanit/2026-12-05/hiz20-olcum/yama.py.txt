@@ -10,6 +10,8 @@ def edit(rel, pairs):
 
 # 1) routes/devir.mjs — ön izleme sonucu bayt olarak (iletinin çözülmesi ve yanıtın UTF-8'e çevrilmesi ana iş parçacığında yok); başlatma küçük özeti okur.
 edit("server/routes/devir.mjs", [
+("""import { HttpError, ok, readJson, sendBody, sendBuffer, text } from "../lib/http.mjs";""",
+ """import { HttpError, ok, readJson, SECURITY_HEADERS, sendBody, sendBuffer, text } from "../lib/http.mjs";"""),
 ("""    worker = new Worker(PREVIEW_ENTRY, { workerData: { ...data, devirPreview: true }, name: "destekofis-devir-on-izleme" });""",
  """    // 2.5.2 A 20 (H1 öneri yaması): sonuç iş parçacığında UTF-8 baytlarına çevrilip kopyasız aktarılır ('bayt' kipi — lib/devir/plan-worker.mjs).
     worker = new Worker(PREVIEW_ENTRY, { workerData: { ...data, devirPreview: true, bayt: true }, name: "destekofis-devir-on-izleme" });"""),
@@ -17,7 +19,17 @@ edit("server/routes/devir.mjs", [
  """      if (message?.ok) return finish(null, message.bytes ? { bytes: message.bytes, ozetJson: message.ozetJson, raporJson: message.raporJson } : { json: message.json, raporJson: message.raporJson });"""),
 ("""    sendBody(res, 200, job.resultJson ? `${head.slice(0, -2)},"result":${job.resultJson}}}` : head);""",
  """    // 2.5.2 A 20 (H1 öneri yaması): iş parçacığından bayt olarak gelen sonuç yeniden kodlanmadan eklenir (gövde baytları metin yolundakiyle AYNI).
-    if (job.resultBytes) return sendBody(res, 200, Buffer.concat([Buffer.from(`${head.slice(0, -2)},"result":`), job.resultBytes, Buffer.from("}}")]));
+    // Birleştirilmiş kopya yapılmaz (28 MB'lık yeni ayırma ana iş parçacığında çöp toplamayı tetikliyordu — ölçüldü): üç parça sırayla yazılır.
+    if (job.resultBytes) {
+      if (res.headersSent) return;
+      const prefix = Buffer.from(`${head.slice(0, -2)},"result":`);
+      const suffix = Buffer.from("}}");
+      res.writeHead(200, { ...SECURITY_HEADERS, "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "content-length": prefix.length + job.resultBytes.length + suffix.length });
+      res.write(prefix);
+      res.write(job.resultBytes);
+      res.end(suffix);
+      return;
+    }
     sendBody(res, 200, job.resultJson ? `${head.slice(0, -2)},"result":${job.resultJson}}}` : head);"""),
 ("""        entry.resultJson = result.json;""",
  """        if (result.bytes) {
