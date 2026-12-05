@@ -1,0 +1,20 @@
+#!/bin/bash
+# hiz20 ölçüm koşucusu: bash olc.sh <kod kökü> <etiket> <şirket> <kip> [tekrar=1] [profil 0|1] [URETIM 0|1]
+# Her koşu TAZE veri kopyası (/dev/shm/hiz20-veri/v); yük başta/sonda; yük > 2 → satır GEÇERSİZ. Özel ölçüm kilidini ÇAĞIRAN alır (flock -x -w).
+SP=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+R=$1; ET=$2; S=$3; KIP=$4; N=${5:-1}; PR=${6:-0}; UR=${7:-0}
+O=$SP/hiz20/olcum; V=/dev/shm/hiz20-veri
+SRC=${HIZ20_SRC:-/dev/shm/hiz20-hazir/data}
+OLCUM_PAROLA=$(python3 -I -c "import re,sys;print(re.search(r'const PASS = \"([^\"]+)\"', open(sys.argv[1]).read()).group(1))" $SP/ana-kabul/betik/olc-kart.mjs) || exit 1
+export OLCUM_PAROLA HUKUK_LICENSE_URL=http://127.0.0.1:9 TZ=UTC TMPDIR=/dev/shm/hiz20-tmp URETIM=$UR
+mkdir -p $O /dev/shm/hiz20-tmp || exit 1
+yuk() { echo "yük $(cut -d' ' -f1-3 /proc/loadavg)$(awk '{if ($1 > 2.0) print " · GEÇERSİZ (yük > 2)"}' /proc/loadavg)"; }
+for i in $(seq 1 $N); do
+  rm -rf "$V" && mkdir -p "$V" && cp -a "$SRC" "$V/v" && sync || exit 1
+  ad=$ET-$S-$KIP-u$UR-$i
+  unset PROFIL; [ "$PR" = 1 ] && export PROFIL=$O/$ad.cpuprofile
+  echo "=== $ad · $(git -C $R rev-parse --short HEAD 2>/dev/null || echo $R) · $(date -u +%H:%M:%S) · $(yuk)" >> $O/OZET.txt
+  ( cd $R && timeout -k 5 1500 node --disable-warning=ExperimentalWarning test/devir-hiz-olcum.mjs $V/v 2026-12-31 2027-01-10 $S $KIP > $O/$ad.json 2> $O/$ad.log ); c=$?
+  echo "çıkış $c · son $(yuk) · $(python3 -I -c "import json,sys;d=json.load(open(sys.argv[1]));print('toplam',d['toplamMs'],'enÇok',d['enCokMs'],[(a['asama'],a['ms'],a.get('enCokMs',a['olayDongusuEnCokMs'])) for a in d['asamalar']])" $O/$ad.json 2>&1 | head -c 2000)" >> $O/OZET.txt
+done
+rm -rf "$V"

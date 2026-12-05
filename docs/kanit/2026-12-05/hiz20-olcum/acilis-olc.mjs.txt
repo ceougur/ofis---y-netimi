@@ -1,0 +1,22 @@
+// hiz20: devirsiz açılış ölçümü (kalıcı test DEĞİL). node test/devir-hiz-acilis-olc.mjs <data klasörü kopyası>
+import path from "node:path";
+import { monitorEventLoopDelay } from "node:perf_hooks";
+import { startTestServer } from "./helpers.mjs";
+
+const [dataDir] = process.argv.slice(2);
+const t0 = performance.now();
+const server = await startTestServer({ dataDir, backupDir: path.join(path.dirname(dataDir), "backups-olcum"), now: { time: "2027-01-10T10:00:00+03:00", fixed: true }, env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9" } });
+const sunucuAcilisMs = Math.round(performance.now() - t0);
+const h = monitorEventLoopDelay({ resolution: 10 });
+h.enable();
+const sirket = {};
+for (const company of server.app.companies.list()) {
+  const t = performance.now();
+  if (typeof server.app.companies.open === "function") await server.app.companies.open(company.id);
+  else if (typeof server.app.withCompany === "function") await server.app.withCompany(company.id, () => true);
+  sirket[company.code] = Math.round(performance.now() - t);
+}
+h.disable();
+await server.close();
+console.log(JSON.stringify({ sunucuAcilisMs, sirket, sirketOlayDongusuEnCokMs: Math.round(h.max / 1e6) }));
+process.exit(0);

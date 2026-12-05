@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+# hiz20 mutant koşusu: python3 -I mutant.py <dal kopyası kökü> <çıktı klasörü>
+# Her mutant için kopyanın İLGİLİ dosyası değiştirilir, iki yeni test koşulur, dosya geri yazılır. Sonuç: <çıktı>/MUTANT.txt
+import os, subprocess, sys, time
+R, OUT = sys.argv[1], sys.argv[2]
+os.makedirs(OUT, exist_ok=True)
+MUTANTS = [
+  ("M1 özet durdurur'u boş yazar", "server/lib/devir/hiz-ozet.mjs",
+   'out.onDenetim = { durdurur: data.onDenetim.durdurur };', 'out.onDenetim = { durdurur: [] };', "test/devir-hiz-onizleme.test.mjs"),
+  ("M2 özet banka satırlarını yazmaz", "server/lib/devir/hiz-ozet.mjs",
+   'out.plan.newYear = { banka: plan.newYear.banka };', 'out.plan.newYear = { banka: [] };', "test/devir-hiz-onizleme.test.mjs"),
+  ("M3 özet veri sürümünü boş yazar", "server/lib/devir/hiz-ozet.mjs",
+   'out.plan.meta = { veriSurumu: plan.meta.veriSurumu };', 'out.plan.meta = { veriSurumu: "" };', "test/devir-hiz-onizleme.test.mjs"),
+  ("M4 bayt kipinde latin1 kodlama", "server/lib/devir/plan-worker.mjs",
+   'const bytes = new TextEncoder().encode(json);', 'const bytes = new Uint8Array(Buffer.from(json, "latin1"));', "test/devir-hiz-onizleme.test.mjs"),
+  ("M5 bayt kipinde sonucun sonu kesik", "server/lib/devir/plan-worker.mjs",
+   'const bytes = new TextEncoder().encode(json);', 'const bytes = new TextEncoder().encode(json.slice(0, -1));', "test/devir-hiz-onizleme.test.mjs"),
+  ("M6 bayt kipinde metin de gönderilir", "server/lib/devir/plan-worker.mjs",
+   'reply = { type: "result", ok: true, bytes, ozetJson', 'reply = { type: "result", ok: true, json, bytes, ozetJson', "test/devir-hiz-onizleme.test.mjs"),
+  ("M7 bayt kipi yok sayılır (hep metin)", "server/lib/devir/plan-worker.mjs",
+   'if (workerData.bayt) {', 'if (false) {', "test/devir-hiz-onizleme.test.mjs"),
+  ("M8 kopyalayarak gönderir (aktarım yok)", "server/lib/devir/plan-worker.mjs",
+   'transfer = [bytes.buffer];', 'transfer = [];', "test/devir-hiz-onizleme.test.mjs"),
+  ("M9 yedekte kullanım defteri yazılmaz", "server/lib/devir/hiz-yedek.mjs",
+   'createBackup(db, workerData.backupDir, workerData.options || {})', 'createBackup(db, workerData.backupDir, { ...(workerData.options || {}), usageRows: [] })', "test/devir-hiz-yedek.test.mjs"),
+  ("M10 yedek boş bir veri tabanından", "server/lib/devir/hiz-yedek.mjs",
+   'db = openDatabase(workerData.dbPath, { readOnly: true });', 'db = openDatabase(workerData.dbPath + "-bos.sqlite");', "test/devir-hiz-yedek.test.mjs"),
+  ("M11 iş parçacığı hatası başarı sayılır", "server/lib/devir/hiz-yedek.mjs",
+   'if (message?.ok) return finish(null, message.result);', 'return finish(null, message?.result);', "test/devir-hiz-yedek.test.mjs"),
+]
+lines = []
+for name, rel, old, new, test in MUTANTS:
+    p = os.path.join(R, rel)
+    src = open(p, encoding="utf-8").read()
+    if src.count(old) != 1:
+        lines.append(f"{name}: UYGULANAMADI ({src.count(old)} eşleşme)")
+        continue
+    open(p, "w", encoding="utf-8").write(src.replace(old, new))
+    try:
+        t0 = time.time()
+        env = dict(os.environ, TZ="UTC", HUKUK_LICENSE_URL="http://127.0.0.1:9")
+        r = subprocess.run(["node", "--test", test], cwd=R, env=env, capture_output=True, text=True, timeout=900)
+        out = r.stdout + r.stderr
+        summ = " ".join(l.strip("# ").strip() for l in out.splitlines() if l.startswith("# pass") or l.startswith("# fail"))
+        first = next((l.strip() for l in out.splitlines() if "AssertionError" in l or "Error:" in l), "")
+        verdict = "YAKALANDI" if r.returncode != 0 else "YAŞIYOR"
+        lines.append(f"{name} [{rel}] → {test}: {verdict} (çıkış {r.returncode}; {summ}; {time.time()-t0:.0f} sn) {first[:160]}")
+        open(os.path.join(OUT, name.split()[0] + ".log"), "w", encoding="utf-8").write(out)
+    finally:
+        open(p, "w", encoding="utf-8").write(src)
+open(os.path.join(OUT, "MUTANT.txt"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+print("\n".join(lines))
