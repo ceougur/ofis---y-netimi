@@ -40,3 +40,8 @@ d2-komsu1-UTC çıkış 0
 d2-komsu1-Europe_Istanbul çıkış 124
 d2-komsu2-UTC çıkış 0
 d2-komsu2-Europe_Istanbul çıkış 0
+d2-komsu1-Europe_Istanbul çıkış 0
+d2-komsu3-UTC çıkış 0
+d2-komsu3-Europe_Istanbul çıkış 0
+d2-komsu4-UTC çıkış 0
+d2-komsu4-Europe_Istanbul çıkış 0
