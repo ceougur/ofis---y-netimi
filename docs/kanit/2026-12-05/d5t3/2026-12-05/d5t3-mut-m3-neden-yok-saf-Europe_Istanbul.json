@@ -1,0 +1,32 @@
+{
+  "ad": "d5t3-mut-m3-neden-yok-saf-Europe_Istanbul",
+  "komut": "node --test test/devir-d5-saf.test.mjs test/devir-d5t2-saf.test.mjs test/devir-d5t3-saf.test.mjs",
+  "commit": null,
+  "dal": null,
+  "kirli": null,
+  "izlenmeyen": null,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T10:48:24.157Z",
+  "sure_sn": 0.9,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 187,
+    "gecen": 187,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../home/user/ofis---y-netimi/.claude/worktrees/agent-a26d310fbc757d224/docs/kanit/2026-12-05/d5t3/2026-12-05/d5t3-mut-m3-neden-yok-saf-Europe_Istanbul.log",
+  "klasor": "/dev/shm/d5t3-mut-m3-neden-yok",
+  "ham_cikti_sha256": "3544983aa322b52265ed0a972d64b442c7aeeb3d5972a979397476cb04e19c82",
+  "ham_cikti_bayt": 42604
+}

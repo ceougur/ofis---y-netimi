@@ -1,0 +1,38 @@
+{
+  "ad": "d5t3-mut-m7-bilinmeyen-durum-saf-UTC",
+  "komut": "node --test test/devir-d5-saf.test.mjs test/devir-d5t2-saf.test.mjs test/devir-d5t3-saf.test.mjs",
+  "commit": null,
+  "dal": null,
+  "kirli": null,
+  "izlenmeyen": null,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T10:48:30.722Z",
+  "sure_sn": 1,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 187,
+    "gecen": 186,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D5 TUR 3 — Devri Yenile düğmesi durum alanından › bilinmeyen durum / bozuk neden ekranı düşürmez: kapalı + genel cümle",
+      "konum": "test/devir-d5t3-saf.test.mjs:87:3",
+      "hata": "unknown durum yeni-bir-durum"
+    }
+  ],
+  "ham_cikti": "../../../home/user/ofis---y-netimi/.claude/worktrees/agent-a26d310fbc757d224/docs/kanit/2026-12-05/d5t3/2026-12-05/d5t3-mut-m7-bilinmeyen-durum-saf-UTC.log",
+  "klasor": "/dev/shm/d5t3-mut-m7-bilinmeyen-durum",
+  "ham_cikti_sha256": "e6c8513d03357394b077dc5047ade2fe4f5a7d3c060cdc29a9b10d8c6209d38f",
+  "ham_cikti_bayt": 43559
+}

@@ -1,0 +1,88 @@
+{
+  "ad": "d5t3-saf-eski-UTC",
+  "komut": "node --test test/devir-d5t3-saf.test.mjs",
+  "commit": "feae49fcc92fc8d12b1e3d14e1cfe2da53131d50",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 6,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T10:46:58.550Z",
+  "sure_sn": 0.2,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 12,
+    "gecen": 1,
+    "basarisiz": 11,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 11 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D5 TUR 3 — Devri Yenile düğmesi durum alanından › mumkun === true → açık, cümle ve neden yok (şirket kodundan bağımsız)",
+      "konum": "test/devir-d5t3-saf.test.mjs:59:3",
+      "hata": "D5.yenileDugmesi yok (saf blokta dışa verilmeli) · + actual - expected · + 'undefined' (beklenen function, gelen undefined)"
+    },
+    {
+      "ad": "D5 TUR 3 — Devri Yenile düğmesi durum alanından › her 'mumkun: false' hâli → kapalı, 'Devri Yenile: <başlık>.' cümlesi, dört alanlı neden; dönüş yalnız 'suruyor' + is",
+      "konum": "test/devir-d5t3-saf.test.mjs:65:3",
+      "hata": "D5.yenileDugmesi yok (saf blokta dışa verilmeli) · + actual - expected · + 'undefined' (beklenen function, gelen undefined)"
+    },
+    {
+      "ad": "D5 TUR 3 — Devri Yenile düğmesi durum alanından › mumkun yalnız === true açar ('false' metni, 1, eksik → kapalı)",
+      "konum": "test/devir-d5t3-saf.test.mjs:84:3",
+      "hata": "D5.yenileDugmesi yok (saf blokta dışa verilmeli) · + actual - expected · + 'undefined' (beklenen function, gelen undefined)"
+    },
+    {
+      "ad": "D5 TUR 3 — Devri Yenile düğmesi durum alanından › bilinmeyen durum / bozuk neden ekranı düşürmez: kapalı + genel cümle",
+      "konum": "test/devir-d5t3-saf.test.mjs:87:3",
+      "hata": "D5.yenileDugmesi yok (saf blokta dışa verilmeli) · + actual - expected · + 'undefined' (beklenen function, gelen undefined)"
+    },
+    {
+      "ad": "D5 TUR 3 — Devri Yenile düğmesi durum alanından › alan yoksa (eski sunucu): bakımda kapalı + cümle, değilse açık",
+      "konum": "test/devir-d5t3-saf.test.mjs:95:3",
+      "hata": "D5.yenileDugmesi yok (saf blokta dışa verilmeli) · + actual - expected · + 'undefined' (beklenen function, gelen undefined)"
+    },
+    {
+      "ad": "D5 TUR 3 — 001 Bitir: bekleme cümlesi (başarı değil) ve yeniden başlatmadan sonraki sonuç › istendi true / false: iki ayrı cümle, ikisi de 'yeniden başlayınca devreye girer'",
+      "konum": "test/devir-d5t3-saf.test.mjs:106:3",
+      "hata": "D5.yenileSonucu yok (saf blokta dışa verilmeli) · + actual - expected · + 'undefined' (beklenen function, gelen undefined)"
+    },
+    {
+      "ad": "D5 TUR 3 — 001 Bitir: bekleme cümlesi (başarı değil) ve yeniden başlatmadan sonraki sonuç › yalnız sonuc.yenidenBaslatma.gerekli (aşama adı farklı) da bekleme; 002'nin done'ı ve süren iş bekleme DEĞİL",
+      "konum": "test/devir-d5t3-saf.test.mjs:118:3",
+      "hata": "D5.yenileSonucu yok (saf blokta dışa verilmeli) · + actual - expected · + 'undefined' (beklenen function, gelen undefined)"
+    },
+    {
+      "ad": "D5 TUR 3 — 001 Bitir: bekleme cümlesi (başarı değil) ve yeniden başlatmadan sonraki sonuç › yenile001Sonucu: aynı çalışma ok → tamam; ok false → uygulanamadı (sunucunun dört alanlı iletisi); başka çalışma → bekliyor / bilinmiyor",
+      "konum": "test/devir-d5t3-saf.test.mjs:125:3",
+      "hata": "D5.yenile001Sonucu yok (saf blokta dışa verilmeli) · + actual - expected · + 'undefined' (beklenen function, gelen undefined)"
+    },
+    {
+      "ad": "D5 TUR 3 — açılış bildirimi (işaret yalnız bu tarayıcıda, eşleşince bir kez) › işaret yok / bozuk / 7 günden eski → sil; 6 gün 23 saat → durur",
+      "konum": "test/devir-d5t3-saf.test.mjs:143:3",
+      "hata": "D5.acilisBildirimi yok (saf blokta dışa verilmeli) · + actual - expected · + 'undefined' (beklenen function, gelen undefined)"
+    },
+    {
+      "ad": "D5 TUR 3 — açılış bildirimi (işaret yalnız bu tarayıcıda, eşleşince bir kez) › eşleşen ok → tamam cümlesi; ok false → uygulanamadı iletisi; eşleşmeyen / okunamayan → bekle",
+      "konum": "test/devir-d5t3-saf.test.mjs:150:3",
+      "hata": "D5.acilisBildirimi yok (saf blokta dışa verilmeli) · + actual - expected · + 'undefined' (beklenen function, gelen undefined)"
+    },
+    {
+      "ad": "D5 TUR 3 — Yıl Sonu Devri açılışında Devri Yenile ucuna istek yok (kaynak taraması) › yukle() Yenile ucunu ve ön denetimi çağırmaz; ön denetim yalnız Devri Yenile penceresinde",
+      "konum": "test/devir-d5t3-saf.test.mjs:164:3",
+      "hata": "yukle() Devri Yenile ucuna istek gönderiyor (beklenen true, gelen false)"
+    }
+  ],
+  "ham_cikti": "../../../../home/user/ofis---y-netimi/.claude/worktrees/agent-a26d310fbc757d224/docs/kanit/2026-12-05/d5t3/2026-12-05/d5t3-saf-eski-UTC.log",
+  "klasor": "/dev/shm/d5t3-eski/k",
+  "ham_cikti_sha256": "053982798041a1b8c482351883dd74e452498a5cf86fbc75fa02c05bcd6d856c",
+  "ham_cikti_bayt": 16533
+}
