@@ -11,7 +11,8 @@
 //   "işarete değil yeniden hesaptaki GÜNCEL kilide bakılır" → 'kilit öne çekilir' satırında kart 900 (kırmızı; yazıldığı anda fatura kilitli dönemde değildi → 600);
 //   "Düzenle'de işaret yeniden (son düzenlemenin anındaki kilitle) verilir" → 'iade Düzenle' satırında kart 900 (kırmızı; ilk yazılış kilitsiz → kart 300);
 //   "kilit varken yazılan iade de küçültür" (kural tamamen kalkmış) → kontrol satırında kart 600 (kırmızı; doğrusu 900);
-//   "kilit geri alınsa da kural sürer" → 'kilit geri alınır' satırında 900 (kırmızı; doğrusu 600); "işaret yazım anında < ↔ ≤" → kilit 30.11 / fatura 01.12 verisi ayırır (öne çekilir satırı).
+//   "kilit geri alınsa da kural sürer" → 'kilit geri alınır' satırında 900 (kırmızı; doğrusu 600); "işaret yazım anında ≤ yerine <" → 'kilit fatura GÜNÜNDE' satırı (kilit 01.12 = fatura 01.12) ayırır (kart 600, kırmızı; doğrusu 900). Kilit 30.11 / fatura 01.12
+//   (öne çekilir satırı) sınırı DEĞİL, yazım anı ↔ güncel kilit ayrımını sınar.
 // Lisans servisi yok (ders 30). Sayılar API yanıtından ve veri tabanından (ders 3).
 import assert from "node:assert/strict";
 import { cpSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
@@ -116,6 +117,13 @@ describe("KİLİT TUR 4b-4 — S-K4B3-2 = B: kural yalnız iade kilit VARKEN yaz
   cell("DEĞİŞMEZ (kontrol) — kilit VARKEN yazılan iade: işaret true, kart 900; tahsilat düzenlemesinden sonra da 900 (S-KS35-2 = A)", async ({ api, store }) => {
     const ids = await kur(api, { preLock: "2026-12-31" });
     assert.equal(markOf(store, ids.R), 1, "yazım anında kural içinde → işaret true");
+    await editTahsilat(api, ids);
+    const out = await oku(api, store, ids);
+    assert.deepEqual([out.dbTotal, out.dbItems, out.remaining, out.balance], [90000, TAM, 15000, 15000], JSON.stringify(out));
+  });
+  cell("DEĞİŞMEZ (sınır) — kilit fatura GÜNÜNDE (01.12 = 01.12) iken yazılan iade: kural içinde (fatura ≤ kilit), işaret true, tahsilat düzenlemesinden sonra kart 900", async ({ api, store }) => {
+    const ids = await kur(api, { preLock: "2026-12-01" });
+    assert.equal(markOf(store, ids.R), 1, "kilit = fatura günü → işaret true");
     await editTahsilat(api, ids);
     const out = await oku(api, store, ids);
     assert.deepEqual([out.dbTotal, out.dbItems, out.remaining, out.balance], [90000, TAM, 15000, 15000], JSON.stringify(out));
