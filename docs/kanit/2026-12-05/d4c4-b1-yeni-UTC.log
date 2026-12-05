@@ -1,0 +1,29 @@
+TAP version 13
+# (node:20705) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20705) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20705) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4c TUR 4 — B1: Kural Farkı Düzeltme Fişi'nden sonra devir durmaz (2.4.9 kilidi + kilitten sonra Excel kartı)
+    # Subtest: kuru koşu ve takaslı devir done; yeni yılın Mutabakat'ı yeşil; devirli = devirsiz (519 / 120 / Cari Mizanı / bakiye)
+    ok 1 - kuru koşu ve takaslı devir done; yeni yılın Mutabakat'ı yeşil; devirli = devirsiz (519 / 120 / Cari Mizanı / bakiye)
+      ---
+      duration_ms: 2253.872474
+      type: 'test'
+      ...
+    1..1
+ok 1 - D4c TUR 4 — B1: Kural Farkı Düzeltme Fişi'nden sonra devir durmaz (2.4.9 kilidi + kilitten sonra Excel kartı)
+  ---
+  duration_ms: 2254.679629
+  type: 'suite'
+  ...
+1..1
+# tests 1
+# suites 1
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2701.032524

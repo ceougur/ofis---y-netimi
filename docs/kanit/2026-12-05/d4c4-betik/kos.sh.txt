@@ -1,0 +1,7 @@
+#!/bin/bash
+# Kullanım: kos.sh <kök> <ad> <TZ> <test dosyaları...>   (kanıt $S/kanit/<ad>-<TZ>)
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4c4
+R=$1; AD=$2; Z=$3; shift 3
+cd "$R" || exit 1
+mkdir -p /dev/shm/d4c4-tmp
+TZ=$Z TMPDIR=/dev/shm/d4c4-tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=$S/kanit YUK_KILIT_BEKLE=7000 bash /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/yuk-kilit.sh timeout -k 5 ${SURE:-1500} node tools/kanit.mjs kos "d4c4-$AD-${Z//\//_}" -- node --test --test-reporter=tap "$@"

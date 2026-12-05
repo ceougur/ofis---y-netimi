@@ -1,0 +1,30 @@
+import glob, os, subprocess, sys
+kok = sys.argv[1]
+os.chdir(kok)
+K = "docs/kanit/2026-12-05"
+d4c3 = set()
+for f in sorted(glob.glob(f"{K}/d4c3-komsu-utc-p*-liste.txt")):
+    d4c3 |= {l.strip() for l in open(f, encoding="utf-8") if l.strip()}
+desen = ["test/kilit*.test.mjs", "test/*lock*.test.mjs", "test/*kdv*.test.mjs", "test/*vat*.test.mjs", "test/*tax*.test.mjs",
+         "test/devir-*.test.mjs", "test/*overview*.test.mjs", "test/*genel-bakis*.test.mjs", "test/banka-210-*.test.mjs",
+         "test/*mutabakat*.test.mjs", "test/*guvenilir*.test.mjs", "test/lisans-servisi-izolasyonu.test.mjs",
+         "test/platform-tasinabilirlik.test.mjs", "test/yazim-duzeni.test.mjs", "test/ci-kapi-listesi.test.mjs",
+         "test/kanit-araci.test.mjs", "test/*sifirla*.test.mjs", "test/*reset*.test.mjs", "test/*kasa*.test.mjs"]
+tarama = set()
+for d in desen:
+    tarama |= set(glob.glob(d))
+for kelime in ["vat-offset", "period-lock", "lockGuide", "/api/workspace/overview", "cashOnly", "reset-data", "resetData",
+               "yenile", "money-lines", "summary(", "lock-guide", "kalemNedeni", "cakisma"]:
+    out = subprocess.run(["git", "grep", "-l", "-F", kelime, "--", "test/*.test.mjs"], capture_output=True, text=True).stdout
+    tarama |= {l for l in out.split() if l}
+tarama = {t for t in tarama if "sonda" not in t}
+hepsi = sorted((d4c3 | tarama))
+hepsi = [h for h in hepsi if os.path.exists(h)]
+ek = sorted(tarama - d4c3)
+print("d4c3", len(d4c3), "tarama", len(tarama), "ek", len(ek), "hepsi", len(hepsi))
+for e in ek:
+    print("EK", e)
+n = 4
+parca = [hepsi[i::n] for i in range(n)]
+for i, p in enumerate(parca, 1):
+    open(f"/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4c4/komsu-p{i}-liste.txt", "w", encoding="utf-8").write("\n".join(p) + "\n")

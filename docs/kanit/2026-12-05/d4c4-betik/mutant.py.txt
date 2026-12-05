@@ -1,0 +1,67 @@
+# D4c TUR 4 mutasyon sürücüsü: her mutant /dev/shm/d4c4-mut kopyasında uygulanır, ilgili test iki TZ'de koşulur, dosya geri yazılır.
+import json, os, subprocess, sys
+KOK = "/dev/shm/d4c4-mut"
+S = "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4c4"
+K1 = "${notDevir} THEN cents END), 0) AS "
+M = [
+    ("m1-b1", [("server/lib/devir/devir-worker.mjs", "ps.ledger.book({ live: ps.ledger.build() })", "ps.ledger.build()"),
+               ("server/lib/devir/devir-worker.mjs", "services.ledger.book({ live: services.ledger.build() })", "services.ledger.build()")],
+     ["test/devir-d4c4-b1.test.mjs"]),
+    ("m2-neden", [("server/routes/devir.mjs", 'kod => (kod ? RENEW_TAKAS[kod] || "takas-kesildi" : "")', 'kod => (kod ? "kilitli-dosya" : "")')],
+     ["test/devir-d4c4-neden.test.mjs"]),
+    ("m3-f", [("server/app.mjs", "else if (unlocked !== devirBase) audit(", "else audit(")],
+     ["test/devir-d4c4-sifirla-kilit.test.mjs"]),
+    ("m4-k", [("server/lib/devir/preflight.mjs", "if (planned && Array.isArray(planned.neYapmali)) return planned.neYapmali.slice(0, -1);", "")],
+     ["test/devir-d4c4-kilit-tek-yer.test.mjs"]),
+    ("m5-k1", [("server/lib/bank/money-lines.mjs", "kind = 'in'" + K1 + "todayIn", "kind = 'in' THEN cents END), 0) AS todayIn"),
+               ("server/lib/bank/money-lines.mjs", "kind = 'out'" + K1 + "todayOut", "kind = 'out' THEN cents END), 0) AS todayOut"),
+               ("server/lib/bank/money-lines.mjs", "kind = 'in'" + K1 + "otherTodayIn", "kind = 'in' THEN cents END), 0) AS otherTodayIn"),
+               ("server/lib/bank/money-lines.mjs", "kind = 'out'" + K1 + "otherTodayOut", "kind = 'out' THEN cents END), 0) AS otherTodayOut")],
+     ["test/devir-d4c3-b5.test.mjs"]),
+    ("m6-kdv-kosulsuz", [("server/routes/tax.mjs", "oncekiYilMahsupsuz: { var: oldUnoffset.length > 0, aylar: oldUnoffset } });", "oncekiYilMahsupsuz: { var: true, aylar: oldUnoffset } });"),
+                         ("server/routes/tax.mjs", "oncekiYilMahsupsuz: { var: oldUnoffset.length > 0, aylar: oldUnoffset },", "oncekiYilMahsupsuz: { var: true, aylar: oldUnoffset },")],
+     ["test/devir-d4c4-kdv.test.mjs"]),
+    ("m7-kdv-arsiv", [("server/routes/tax.mjs", "if (base && date <= base) blocks.push(", "if (false) blocks.push(")],
+     ["test/devir-d4c4-kdv.test.mjs"]),
+    ("m8-cakisma", [("server/lib/devir/iletiler.mjs", 'row.belgeNo ? `${row.belgeNo} numaralı belge` : ""', '""')],
+     ["test/devir-d4c4-cakisma.test.mjs"]),
+    # İş 9 öneri yaması (mutant DEĞİL — geçici yama denemesi; sonda çıktısı günlükte 'SONDA').
+    ("yama-is9", [("server/lib/obligation-queue.mjs", "const b = offset.counterType === \"invoice\" ? itemByKey.get(`inv:${offset.counterId}`) : itemByKey.get(`line:${offset.counterId}`);",
+                   "const b = offset.counterType === \"invoice\" ? itemByKey.get(`inv:${offset.counterId}`) : itemByKey.get(`line:${offset.counterId}`) || (DEVIR_INVOICE_ITEM.test(String(offset.counterId)) ? itemByKey.get(`inv:${offset.counterId}`) : undefined);")],
+     ["test/devir-d4c4-mahsup-sonda2.test.mjs"]),
+]
+sec = sys.argv[1:] or [m[0] for m in M]
+sonuc = {}
+for ad, degisim, testler in M:
+    if ad not in sec:
+        continue
+    yedek = {}
+    hata = ""
+    for dosya, eski, yeni in degisim:
+        yol = os.path.join(KOK, dosya)
+        metin = yedek.get(yol) or open(yol, encoding="utf-8").read()
+        yedek.setdefault(yol, metin)
+        guncel = open(yol, encoding="utf-8").read()
+        if guncel.count(eski) != 1:
+            hata = f"{dosya}: desen {guncel.count(eski)} kez"
+            break
+        open(yol, "w", encoding="utf-8").write(guncel.replace(eski, yeni))
+    try:
+        if hata:
+            sonuc[ad] = {"hata": hata}
+            continue
+        sonuc[ad] = {}
+        for tz in ["UTC", "Europe/Istanbul"]:
+            env = dict(os.environ, SURE="1500", YUK_KILIT_DOSYA="/dev/shm/d4c4-tmp/ic.lock")
+            r = subprocess.run(["bash", f"{S}/kos.sh", KOK, f"mut-{ad}", tz, *testler], env=env, capture_output=True, text=True)
+            kanit = f"{S}/kanit/2026-12-05/d4c4-mut-{ad}-{tz.replace('/', '_')}.json"
+            try:
+                d = json.load(open(kanit))
+                sonuc[ad][tz] = [d.get("hukum"), d.get("ozet")]
+            except Exception as e:
+                sonuc[ad][tz] = ["OKUNAMADI", r.returncode, str(e)[:100]]
+    finally:
+        for yol, metin in yedek.items():
+            open(yol, "w", encoding="utf-8").write(metin)
+    print(ad, json.dumps(sonuc[ad], ensure_ascii=False), flush=True)
+json.dump(sonuc, open(f"{S}/mutant-sonuc.json", "w"), ensure_ascii=False, indent=1)
