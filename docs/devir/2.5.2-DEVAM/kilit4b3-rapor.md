@@ -1,81 +1,76 @@
-# KİLİT TUR 4b-3 — rapor (taslak; adım adım)
+# KİLİT TUR 4b-3 — rapor
 
-SÜREN KOŞU: komşu zinciri (d4 İstanbul + k) ve hız (ÖZEL kilit bekliyor — 04:51:33'ten beri; d4c2'nin tam npm test'i paylaşılan kilidi tutuyor); ham çıktı not defteri kilit4b3/komsu, kilit4b3/hiz
+SÜREN KOŞU: yapım aşaması listesi (05:35'ten) → kâhin cari / defter iki TZ → sürücü (yeni + taban); hız ölçümü 3 (ÖZEL kilit). Ham çıktı not defteri kilit4b3/kahin, kilit4b3/hiz
 
-## 1. BM 1 — devirli dosyada Mahsup Et (S-K4B2-4 = A) — YAPILDI
-- Kod: server/lib/obligation-queue.mjs (Mahsup Et 0. adımı: devir kalemi / arşivdeki karşı belge için tek taraflı kural; `offsetShares` sayılmayan alanı), server/lib/devir/plan-reader.mjs
-  (offsetReservations: pay ≤K belgenin KENDİ kapanışından). Fikstür test/fixtures/devir-d3-esdeger.mjs: devrin yazdığı kalem kimliği + mahsup bağları apply.mjs 9. adımı gibi.
-- devir-d3-bag / tarih / mahsup: 19/19 UTC, 19/19 İstanbul (docs/kanit/2026-12-05/kilit4b3-devir3-utc.*, -ist.*).
-- Değişen elle beklentiler (hepsi BM-SORU-15 (4) / S-K3-1 = A / S-KS35-6 = A / S-K4B2-1 = A — kullanıcı kararı; ders 40):
-  - devir-d3-mahsup: M1 01.01 400 → 250 (29.01 = 400, 01.02 = 550 aynı); açık kalemler M1 / M3 / M5 / M7 (≤K alış / Alacak Yaz K'de satışı netlemiş kalır — ayrılmaz);
-    ayırım listesi M1 / M3 / M5 ×2 / M7 düştü; bu mahsupların ≤K bağı arşiv başvurusu. M2 / M6 / M9 / M10 / 002 AYNI.
-  - devir-d3-bag: B2 FB4 bağı açık kalem → arşiv başvurusu; B2 açık kalemi FB5 250 (önce FB4 −150 + FB5 400); S-T2-1 örneği 01.01 400 → 250, 01.02 550 aynı.
-  - devir-d3-tarih (a): program 17.01 400 → 250 (kesilen 150 vadesi 17.01 — o gün gecikmiş değil), ayırım hiç yok, geriye dönük 400 ×4 → 250 · 250 · 250 · 400 · 550.
-    (b): Kasım satışı K'de kapanmış → ayırım yok, K satırı yok (önce 150 ayırım + iki seçenekte satırlar); bakiye −150 ve devirli = devirsiz AYNI.
-  - devir-d3-sifir-pay (komşu taramasında KIRMIZI göründü — d2 parçası, iki TZ; görev metninin 6 testinin DIŞINDA): plan (elle) Z1 ayrılan 400 → 300, Z2 250 → 200, Z3 satış 400 → 300 +
-    Kasım K'de 200 → 300; net −100 / −50 / 0 → 0 / 0 / 0; ayırım 400 / 250 / 400 → 300 / 200 / 300. GEREKÇE kullanıcı kararı: S-K4B2-4 = A (BM-SORU-15 (4): ≤K belgenin K'deki kapanışı yerinde
-    kalır) + S-K3-1 = A (kilitten sonraki Mahsup Et kilitli belgeden yalnız K anındaki açığını alır — burada bağlı tahsilattan sonra 300 / 200 / 300). Sayılar ELLE bu kuraldan hesaplandı, program
-    aynısını verdi; testin DEVİRSİZ EŞDEĞER bölümü (yeni yıl günlerinde Z1 / Z2 gecikmiş 0, Z3 200) DEĞİŞMEDİ ve yeşil — devirli = devirsiz. Taban: beklenen nedenle kırmızı (Z1 40000 ≠ 30000);
-    yeni: 3 / 3 UTC + İstanbul (d6e3390fb).
+Taban t252-k4b3-taban (3905bf94b). Dal claude/ajan-252-kilit4b3. Kod commit'leri d928c3399 (BM 1), bd3368dfb (BM 2), 961214aba (hız: tembel pay haritası). Kanıt docs/kanit/2026-12-05/kilit4b3-*.
 
-## 6. Komşular (İş 8) — tarama ve parçalar
-TARAMA (`git grep`): offsetReservations → yalnız plan-reader.mjs (planın okuyucusu; devir ön izlemesi / Devri Uygula / Devri Yenile / Devir Raporu aynı planı okur — plan.mjs `offsetReservations`
-alanı); offsetShares → plan-reader + obligation-queue. ownTarget ← ownCard ← retarget (iade kaydı / Düzenle — writeIssued), undoReturnCuts (iade iptali / düzenleme geri alması: `restore` /
-`ownWithoutRecord`), syncOwnCard ← routes/plans.mjs (kart tahsilatı kaydı / düzenleme / silme). Test komşuları: `test/devir-*` (96 dosya, dört parça), iade ↔ kart testleri (`sale_return` +
-taksit / kart geçen 39 dosya), `test/kilit*` (18), şema kapısı + geri yükleme (sema-kapisi-bs7, banka-210-gg-geri-yukle, yedek-220, sirketler-217 — retarget iade belgesinin ödeme alanına
-yazar), kuyruk alan bekçisi (supheli-kuyruk-defter-250, mi2-kuyruk-girdisi-251, obligation-input-250), kaynak tarayıcılar (ders 58).
-| Parça | Kapsam | UTC | İstanbul |
-|---|---|---|---|
-| d1 | test/devir-* 1–24 | 164 / 164 | 164 / 164 |
-| d2 | test/devir-* 25–48 | 149 / 150 (devir-d3-sifir-pay — yukarıda; beklenti kullanıcı kararıyla güncellendi) | 149 / 150 (aynı) |
-| d3 | test/devir-* 49–72 | 147 / 147 | 147 / 147 |
-| d4 | test/devir-* 73–96 | 246 / 246 | (sürüyor) |
-| k | iade / kart / kilit / şema / geri yükleme / tarayıcılar | (sırada) | (sırada) |
-d2 güncel kodla yeniden koşulacak (son kabul koşusuna girer).
+## 0. DEĞİŞEN GÖZLENEBİLİR DAVRANIŞ (önce → sonra)
+Ortak örnek (S-KS35-2): satış faturası F 01.12.2026 900 TL, kendi taksit kartı 3 × 300 (01.02 / 01.03 / 01.04.2027) · 10.12 kart tahsilatı 300 · Dönem Kilidi 31.12.2026 · 10.01.2027 F'ye bağlı iade 300 · bugün 15.01.2027.
+1. **Taksit kartı penceresi** (fatura F'nin kendi kartı):
+   - iade kaydedilince: Toplam Tutar 600 → **900**; taksitler 2 (01.02 Ödendi · 01.04 300 Bekliyor) → **3** (01.02 Ödendi · 01.03 Ödendi · 01.04 300 Bekliyor); Tahsil Edilen 300 (%50) → **600 (%67)**; Kalan 300 → 300.
+   - aynı veride kilitten sonra kart tahsilatı girilip düzenlenince (12.01 100 → 150): kart 600 → **900** (Kalan 150 her ikisinde).
+   - iade Düzenle (1 → 2 adet, iade 600): kart 300 (tek taksit) → **900** (iade 01.03 ve 01.04'ü kapatır); Kalan 0 her ikisinde.
+   - fatura kilit GÜNÜNDE (31.12) kesilmişse: kart 600 → **900**.
+   - kapsayan **Mevcut Borç kartı** (açık hesap F 900 + kart 900 + ayrı açık hesap G 300): iade kartı 600'e kesiyordu → **900 kalır**.
+   - DEĞİŞMEYEN: iade kilitten ÖNCE ya da kilit günü yazılmışsa, kilit kaldırılınca, 2.5.1'in yazdığı iade (kart 600 kalır), iade iptali (kart 900).
+2. **Cari kartı / Vade Takip / Faturalar listesi** (aynı örnek): bakiye 300, Gecikmiş 0, Vade Takip 01.04.2027 300, Faturalar "Taksitte 900 · 300" — önce ve sonra AYNI (yalnız kartın biçimi değişti; para hareketi, defter, kasa değişmez).
+3. **Devirli dosyada yeni yılda girilen Mahsup Et** (bir belgesi ≤K — devir kalemi ya da arşivde), devirli = devirsiz (S-K4B2-4 = A):
+   - cari kartı Gecikmiş Borç / Vade Takip: S-T2-1 = B örneği (M1, alış yönü) 01.01: 400 → **250** (29.01 = 400, 01.02 = 550 AYNI). devir-d3-tarih (a): 17.01 400 → **250**, geriye dönük 400 · 400 · 400 · 400 · 550 → **250 · 250 · 250 · 400 · 550**.
+   - **Devir ön izlemesi / Devir Raporu'nun mahsup ayırımı satırları**: K'de kapanmış belgeye ayırım satırı artık YOK (M1, M3, M5 ×2, M7 düştü; bağ arşiv başvurusu); ayrılan tutar belgenin K anındaki açığı: devir-d3-sifir-pay Z1 400 → **300**, Z2 250 → **200**, Z3 400 → **300** (Kasım K'de 200 → **300**); K satırının net'i −100 / −50 → **0 / 0**. Bakiyesi 0 cari (tarih (b)): 150 ayırım + iki seçenekte satır → **satır yok**.
+   - Devirsiz dosyada (devir izi yok) hiçbir ekran değişmez.
 
-## 7. Ekran (İş 11) — test/e2e/senaryo-kilit4b3-252.mjs, TZ=Europe/Istanbul
-Veri: F 01.12.2026 900 (3 × 300) · 10.12 kart tahsilatı 300 · kilit 31.12 · 10.01.2027 iade 300; bugün 15.01.2027. Görüntüler (bakıldı): taksit kartı — Toplam Tutar ₺900,00, Tahsil Edilen ₺600,00 (%67),
-Kalan ₺300,00, Geciken ₺0,00; taksitler 01.02 Ödendi · 01.03 Ödendi · 01.04 (76 gün kaldı) ₺300,00 Bekliyor; Hareketler: yalnız 10.12 Tahsilat ₺300,00. Fatura kartı ₺900,00; Faturalar listesi
-"Taksitte ₺900,00 ₺300,00"; cari kartı bakiye 300,00, gecikmiş 0; Vade Takip (API, açık) 01.04.2027 300,00 — ekranda varsayılan 30 günlük aralık taksit 3'ü göstermiyor (vade 01.04), senaryo
-'Tüm Açık'a tıklar.
-GÖZLEM (sayılar doğru, görünüm): taksit 2'yi kapatan iadedir, ama kartta 'Ödenen ₺300,00' ve üstte 'Tahsil Edilen ₺600,00' yazar; Hareketler'de iade satırı yok (yalnız tahsilat 300).
-Kilitten önce yazılan iadede kart küçüldüğü için bu görünüm hiç oluşmuyordu; S-KS35-2 = A ile ilk kez oluşuyor → KULLANICIYA SORULMALI / K1–K5 birleşik tur (aşağıda).
+## 0b. 2.5.1 ESKİ ↔ YENİ (S-K4B2-3 = A — 2.5.1'in GERÇEK koduyla, etiket v2.5.1, yazılmış veri; test/kilit4b3-iade-kart-252.test.mjs son blok; t.diagnostic, iki TZ)
+Kurulum 2.5.1 (F 900, 10.12 tahsilat 300, kilit 31.12, 10.01 iade 300 — 2.5.1'de yazıldı): kart 600 (01.02 300 ödendi · 01.04 300 açık), fatura açığı 300, bakiye 300, gecikmiş 0.
+| 2.5.2'de yapılan | 2.5.1 kodu (eski) | 2.5.2 kodu (yeni) |
+|---|---|---|
+| 12.01 kart tahsilatı 100 girilir, 150'ye düzenlenir | kart 600 · ödenen 450 · kalan 150 · fatura açığı 150 · bakiye 150 · gecikmiş 0 | AYNI (kart 600 — geri büyümez) |
+| 2.5.1'in iadesi Düzenle (1 → 2 adet) | kart 300 (tek taksit, ödendi) · kalan 0 · bakiye 0 | AYNI (işaretsiz kalır) |
 
-## 2. BM 2 — kilitten sonraki iade kilitli faturanın kartını küçültmez (S-KS35-2 = A + S-K4B2-3 = A) — YAPILDI (bd3368d)
-- Kod: server/routes/invoices.mjs — iade belgesine `lockAwareReturn` işareti (payment_json; şema değişmez); ownTarget kilit kuralına giren iadenin
-  kapattığını açığa geri ekler; retarget işaretli + kilitli iade için kapsayan kartı küçültmez. 2.5.1'in yazdığı iade (işaretsiz) olduğu gibi.
-- Testler: test/kilit4b3-iade-kart-252.test.mjs (9 hücre; 2.5.1 fark bloğu), test/kilit4b3-devir-mahsup-252.test.mjs (5 hücre; S-K4B2-1 / -2 / -4, ikinci veri KISMI, satış yönü).
+## 1. Değişen dosyalar
+- server/lib/obligation-queue.mjs — Mahsup Et 0. adımı: devir kalemi / arşivdeki karşı belge için tek taraflı kural (`offset-cut:<id>` bağsız kalem); `offsetShares` (sayılmayan, TEMBEL — yalnız okununca kurulur).
+- server/lib/devir/plan-reader.mjs — offsetReservations: ≤K belgenin payı KENDİ kapanışından (`offsetShares`); payı 0 → ayırım yok.
+- server/routes/invoices.mjs — `lockAwareReturn` işareti (iade belgesinin payment_json'u; şema değişmez), lockKeptReturns / lockKeptAmount, ownTarget, retarget (kapsayan kartı kesmez), writeIssued çağrısı.
+- test: kilit4b3-iade-kart-252 (yeni, 11 + 2 hücre), kilit4b3-devir-mahsup-252 (yeni, 5), devir-d3-bag / -tarih / -mahsup / -sifir-pay (beklenti — kullanıcı kararı), fixtures/devir-d3-esdeger (kalem kimliği + bağlar apply.mjs 9. adım gibi), kilit-mutasyon-251 (W1–W13, V3 / V4 tekil), e2e/senaryo-kilit4b3-252 (yeni), bagimsiz/muhasebe-surucu/siniflama.json (s137d 6 kimlik → S-K3-1 = A).
+- Tasarım notu (koddan önce): docs/devir/2.5.2-DEVAM/kilit4b3-tasarim.md (NASIL BOZULUR 17 madde).
 
-## 3. Kabul A — taban kırmızısı / yeni yeşili (iki saat dilimi)
-- Taban (t252-k4b3-taban, ayrı kopya /dev/shm/kilit4b3-eski; yalnız yeni test dosyaları + güncel devir-d3 testleri + yeni fikstür — ders 51):
-  UTC 16/33 (17 başarısız), İstanbul 16/33 (17 başarısız) — docs/kanit/2026-12-05/kilit4b3-taban-utc.*, -ist.*.
-  Nedenler (günlükten okundu): devir-d3-bag / -mahsup / -tarih: devirli 01.01 400 ≠ 250, açık kalemde ≤K alış payı ayrılıyor, ayırım listesinde M1 / M3 / M5 / M7 var,
-  bağ açık kaleme gidiyor (arşiv başvurusu değil), tarih (b) K satırı + 150 ayırım; kilit4b3-devir-mahsup: S-K4B2-4 01.01 400, KISMI ayırım 10000 ≠ 5000 ayrı kalem,
-  satış yönü fatura durumu MHA / MHF3 1.000.000 açık; kilit4b3-iade-kart: tabanda kilitli iade kartı 900 → 600'e küçültüyor (taksit 300 · 300; bakiye 300 her ikisinde aynı), tahsilat düzenlemesinde de 600,
-  iade Düzenle (1 → 2) kartı 300'e (tek taksit) indiriyor.
-  Tabanda YEŞİL kalanlar (beklenen): kilitten önce / kilit gününde iade, kilit kaldırılınca, 2.5.1 fark bloğu, S-K4B2-1 550, S-K4B2-2.
-- Yeni (bd3368d): UTC 14/14, İstanbul 14/14 — docs/kanit/2026-12-05/kilit4b3-yeni-utc.*, -ist.*.
+## 2. TARAMA (İş 8) ve komşu parçaları
+`git grep`: offsetReservations → yalnız plan-reader.mjs (ön izleme / Devri Uygula / Devri Yenile / Devir Raporu aynı planı okur); offsetShares → plan-reader + obligation-queue. ownTarget ← ownCard ← retarget (iade kaydı / Düzenle), undoReturnCuts (iptal: restore / ownWithoutRecord), syncOwnCard ← routes/plans.mjs (kart tahsilatı kaydı / düzenleme / silme). Test komşuları: test/devir-* 96 dosya (d1–d4), iade ↔ kart (39), test/kilit* (18), şema kapısı + geri yükleme (sema-kapisi-bs7, banka-210-gg-geri-yukle, yedek-220, sirketler-217), kuyruk alan bekçisi (supheli-kuyruk-defter-250, mi2-kuyruk-girdisi-251, obligation-input-250), kaynak tarayıcılar (lisans-servisi-izolasyonu, platform-tasinabilirlik, yazim-duzeni, ci-kapi-listesi, kanit-araci — ders 58).
+| Parça | Kapsam | UTC | İstanbul | Kod |
+|---|---|---|---|---|
+| d1 | test/devir-* 1–24 | 164 / 164 | 164 / 164 | d6e3390 öncesi (BM 1 + BM 2) |
+| d2 | test/devir-* 25–48 | 149 / 150 → (sifir-pay beklentisi) **150 / 150** | 149 / 150 → **150 / 150** | yeniden: 961214a |
+| d3 | test/devir-* 49–72 | 147 / 147 | 147 / 147 | 5738740 |
+| d4 | test/devir-* 73–96 | 246 / 246 | 246 / 246 | 5738740 / 0010e1f |
+| k | iade / kart / kilit / şema / geri yükleme / tarayıcılar (65 dosya) | 932 / 932 | 932 / 932 | 961214a / 32db711 |
+Kanıt: kilit4b3-komsu-*, kilit4b3-son-komsu-d2-*. d1 ve d3 / d4 tembel pay haritasından (961214a) ÖNCE koşuldu — o commit yalnız haritanın kurulma anını değiştirir (davranış aynı; d2 + k + kabul o koddan sonra yeşil).
 
-## 4. Ek kabul hücreleri (ders 59) — iade-kart testi 11 hücre
-- 'fatura KİLİT GÜNÜNDE (31.12; tahsilat 31.12)': kart 900, bakiye 300 (fatura ≤ L kural içinde). Taban: kart 600 (kırmızı, UTC; beklenen neden). ≤ ↔ < (faturanın günü) mutantını ayırt eder.
-- 'kapsayan Mevcut Borç kartı' (S-KLDK-2 = A): açık hesap F 01.12 900 · kapsayan kart 05.12 900 · ayrı açık hesap G 10.12 300 · kilit 31.12 · 10.01 iade 300 → kart 900, bakiye 900.
-  Taban: kart 600 (kırmızı, beklenen neden). G, trimCovers'ın (carinin borcundan büyük kart — ayrı kural, AYNEN) karışmaması için.
-- Yeni: iki hücre UTC + İstanbul yeşil (tek tek koşu; tam dosya komşu parçasında yeniden).
+## 3. Testler — taban kırmızısı (nedeni okundu) / yeni yeşili (iki TZ)
+| Test | Taban (3905bf9, ayrı kopya, yalnız yeni test — ders 51) | Yeni (961214a) |
+|---|---|---|
+| kilit4b3-iade-kart-252 (9 + 2 hücre) | 5 kırmızı UTC + İstanbul: kart 60000 ≠ 90000 (iki taksit — 01.03 kesilmiş), tahsilat düzenlemesinde 600, iade Düzenle'de 300, kilit günü faturada 600, kapsayan kart 600. Yeşil kalan (beklenen): iptal, kilitten önce / kilit günü iade, kilit kaldırılınca, 2.5.1 fark bloğu (2) | 11 / 11 UTC + İstanbul |
+| kilit4b3-devir-mahsup-252 (5) | 3 kırmızı: S-K4B2-4 devirli 01.01 40000 ≠ 25000; KISMI ayırım 10000 ≠ 0 (ayrı kalem); satış yönü MHF3 açık. Yeşil (beklenen): S-K4B2-1 550 (4b-2'nin kuralı), S-K4B2-2 (bugünkü) | 5 / 5 |
+| devir-d3-bag / -tarih / -mahsup (19) | 6 kırmızı (önceki kabul A koşusu): 01.01 400 ≠ 250, ≤K alış payı ayrılıyor, M1 / M3 / M5 / M7 ayırımda, bağ açık kaleme, tarih (b) K satırı + 150 | 19 / 19 |
+| devir-d3-sifir-pay (3) | 1 kırmızı: Z1 40000 ≠ 30000 | 3 / 3 |
+| e2e senaryo-kilit4b3-252 (İstanbul) | 9 / 14 — 5 başarısız: "veri tabanı: kart 900 (600 · [01.02 300, 01.04 300])", işaret yok, ekranda iki taksit, taksit 3 yok, kart penceresinde 900 yok | 14 / 14 |
+Son koşular: kilit4b3-son-yeni-utc / -ist 38 / 38, kilit4b3-son-taban-utc / -ist 8 / 16 (8 başarısız — yukarıdaki nedenler; günlükten okundu). İlk kabul A: kilit4b3-taban-* 16 / 33, kilit4b3-yeni-* 14 / 14.
 
-## 5. Mutasyon (test/kilit-mutasyon-251.mjs; her parça kendi `--kur` kopyası, TZ=UTC)
+## 4. Kabul sayıları
+- A: yukarıda (iki TZ). B: devir testleri d1–d4 yeşil (iki TZ). C: §0b. E: §6. F: devirli = devirsiz — kilit4b3-devir-mahsup (alış + satış, iki giriş sayfası, kısmi), devir-d3-* DEVİRSİZ EŞDEĞER bölümleri, sifir-pay yeni-yıl günleri (Z1 / Z2 0, Z3 200) yeşil. G: §8. H: §7. I: §9.
+- BM 1 sayıları: S-K4B2-1 = A 01.02 Gecikmiş 550, bakiye 550, açık kalemler S1 250 · kesilen 150 (vade 17.01) · S2 150; S-T2-1 = B 01.01 250 / 29.01 400 / 01.02 550; KISMI bakiye 250, 01.02 gecikmiş 250 (A1'in K'deki 50'si ayrılır); satış yönü MHA 0, MHF3 0, Borç Yaz 10.000 açık, bakiye 10.000.
+- BM 2 sayıları: kart 900 (3 × 300), taksit 3 (01.04) 300 açık, bakiye 300, gecikmiş 0; tahsilat düzenlemesi sonrası kart 900, kalan 150; iade 600 sonrası kart 900, kalan 0.
+
+## 5. Mutasyon (test/kilit-mutasyon-251.mjs; parça başına kendi `--kur` kopyası, TZ=UTC)
 | Parça | Kapsam | Sonuç | Kanıt |
 |---|---|---|---|
-| p1 | W1–W11 (ilk sürüm) | 10 / 11 YAKALANDI; W2 YAŞADI (0 / 24) → EŞDEĞER, araçtan çıkarıldı (aşağıda) | docs/kanit/2026-12-05/kilit4b3-mutasyon-p1.* |
+| p1 | W1–W11 (ilk sürüm) | 10 / 11; W2 YAŞADI → EŞDEĞER, araçtan çıkarıldı (gerekçe aşağıda) | kilit4b3-mutasyon-p1.* |
 | p2 | V1–V12 (4b-2) | 10 / 12; V3 / V4 GEÇERSİZ (kaynakta 2 kez — bu turun devirli bloğu aynı satırları taşıyor) → bağlamla tekilleştirildi | kilit4b3-mutasyon-p2.* |
-| p3 | V3, V4 (tekil), W12, W13, P3, T10, T11 | 7 / 7 YAKALANDI | kilit4b3-mutasyon-p3.* |
-| p4 | eski 41 (M1–M12, N1–N8, P1, P2, P4, R1–R9, T1–T9) | 41 / 41 YAKALANDI | kilit4b3-mutasyon-p4.* |
-
-Yeni mutantlar (kırmızı test / koşulan test):
-| Mutant | Kırmızı |
+| p3 | V3, V4 (tekil), W12, W13, P3, T10, T11 | 7 / 7 | kilit4b3-mutasyon-p3.* |
+| p4 | eski 41 (M1–M12, N1–N8, P1, P2, P4, R1–R9, T1–T9) | 41 / 41 | kilit4b3-mutasyon-p4.* |
+| Mutant | Kırmızı test / koşulan |
 |---|---|
 | W1 devir planı ≤K belgeye mahsubun TAMAMINI ayırsın (4b-2'nin okuması) | 14 / 24 |
-| W3 devirli ≤K taraf mahsubun tamamını alsın (K'deki açığıyla sınırsız) | 1 / 24 |
-| W4 arşivdeki karşı belge atlansın (tek taraflı kural yalnız iki taraf kuyruktayken) | 6 / 24 |
+| W3 devirli ≤K taraf mahsubun tamamını alsın | 1 / 24 |
+| W4 arşivdeki karşı belge atlansın | 6 / 24 |
 | W5 alış yönü atlansın | 6 / 24 |
 | W6 iade kuralı kilit sınırına bakmasın | 3 / 11 |
 | W7 kilit GÜNÜNDEKİ fatura kural dışı (≤ → <) | 1 / 11 |
@@ -85,6 +80,86 @@ Yeni mutantlar (kırmızı test / koşulan test):
 | W11 kendi kartının hedefi iadenin kapattığını geri eklemesin | 4 / 11 |
 | W12 devirli kesilen kısım bağsız kalem olmasın | 8 / 24 |
 | W13 devirli kesilen kalem yanlış yönde | 1 / 24 |
-W2 "payı olmayan ≤K belgeye de ayır (iki tarafa aynı tutar)" EŞDEĞER: iki belgesi ≤K mahsupta tek borç sırası iki tarafa HEP aynı tutarı yazar (iki taraf kilitliyken 0. adımın iki
-taraflı yolu close(a, take) + close(b, take)); tek ≤K belgede take = o belgenin payı. Gözlenebilir fark üretecek geçerli veri yok — araçta yorumla duruyor, koşulmuyor.
-4b-2'de 'UYGULANAMAYAN' iki mutant (kart küçültme, devirli dalda K'yi kilit sayma) bu turda W6–W11 ve W1–W5 olarak koşuldu. Toplam: yeni 12 / 12, 4b-2 15 / 15 (V1–V12, P3, T10, T11), eski 41 / 41.
+W2 ("payı olmayan ≤K belgeye de ayır — iki tarafa aynı tutar") EŞDEĞER: iki belgesi ≤K mahsupta tek borç sırası iki tarafa HEP aynı tutarı yazar (0. adımın iki taraflı yolu close(a, take) + close(b, take)); tek ≤K belgede take = o belgenin payı — gözlenebilir fark üretecek geçerli veri yok. Toplam: yeni 12 / 12, 4b-2 15 / 15, eski 41 / 41. Mutasyon 961214a'dan (tembel harita) ÖNCE koşuldu; o commit mutantların satırlarına dokunmaz.
+
+## 6. Kâhin (İş 9) ve yapım aşaması listesi (İş 7)
+KAHIN-BOLUMU
+
+## 7. Hız (İş 10) — temiz-100k (1.484 cari, 102.295 cari satırı, 33.602 fatura, 13.992 kart), K 31.12.2026, bugün 10.01.2027; ABBA, ÖZEL ölçüm kilidi
+HIZ-BOLUMU
+
+## 8. Ekran (İş 11) — TZ=Europe/Istanbul
+- test/e2e/senaryo-kilit4b3-252.mjs (yeni 14 / 14, taban 9 / 14 — beklenen nedenle). Görüntüler (bakıldı): docs/kanit/2026-12-05/kilit4b3-ekran-yeni-01-taksit-karti.png … -05-vade-takip.png ve kilit4b3-ekran-taban-01 … 05.
+  Yeni: taksit kartı Toplam Tutar ₺900,00, Tahsil Edilen ₺600,00 (%67), Kalan ₺300,00, Geciken ₺0,00; taksitler 01.02 Ödendi · 01.03 Ödendi · 01.04 (76 gün kaldı) ₺300,00 Bekliyor; Hareketler: yalnız 10.12 Tahsilat ₺300,00. Fatura kartı ₺900,00; Faturalar "Taksitte ₺900,00 ₺300,00"; cari kartı bakiye ₺300,00, gecikmiş 0; Vade Takip (Tüm Açık) 01.04.2027 3. taksit ₺300,00, Tahsil Edilecek ₺300,00.
+  Taban: Toplam Tutar ₺600,00, Tahsil Edilen ₺300,00 (%50), 2 taksit (01.02 Ödendi · 01.04 ₺300,00 Bekliyor); Vade Takip ve cari aynı.
+  Vade Takip'in varsayılan 30 günlük aralığı taksit 3'ü (01.04) göstermiyor — senaryo 'Tüm Açık'a tıklar (bugünkü davranış).
+- test/e2e/senaryo-kilit4b2-252.mjs (İstanbul): 63 / 63 (kilit4b3-son-e2e-k4b2; görüntüler kilit4b3-ekran-k4b2-*.png — Kural Farkı Düzeltme penceresi dört kilit yerinde).
+- GÖZLEM (sayılar doğru, görünüm): taksit 2'yi kapatan iadedir, ama kartta 'Ödenen ₺300,00' ve üstte 'Tahsil Edilen ₺600,00' yazar; Hareketler'de iade satırı yok. Kilitten önceki iadede kart küçüldüğü için bu görünüm oluşmuyordu; S-KS35-2 = A ile ilk kez oluşuyor → §10 S-K4B3-1.
+
+## 9. Kuru birleşim (Kabul I) — `git merge-tree --write-tree HEAD <uç>` (6225e7f)
+| Uç | Sonuç |
+|---|---|
+| claude/epic-thompson-w0lc2l 8298dc174 | çakışmasız (ağaç b04df0370) |
+| claude/ajan-252-hiz20 a00fc426a | çakışmasız (ağaç c21fd7943) |
+| claude/ajan-252-d4c2 c41ad4973 (görev metnindeki ef49b8534'ün torunu — dal ilerlemiş) | çakışmasız (ağaç 5a88be1fb) |
+
+## 10. KULLANICIYA SORULMALI
+- **S-K4B3-1 (görünüm; para değişmez)**: kilitten sonraki iade kilitli faturanın kartını küçültmeyince kartta iadenin kapattığı taksit 'Ödendi', üstte 'Tahsil Edilen ₺600,00' görünür; Hareketler'de iade satırı yok (örnek: tahsilat 300 + iade 300).
+  A) Böyle kalsın (sayılar doğru; Kalan / Geciken / bakiye doğru). B) Kartta iadenin kapattığı kısım ayrı görünsün: taksitte 'İade ile kapandı' küçük yazısı, Hareketler'de iade satırı (Ödeme / İade sütununda değil, ayrı türle), 'Tahsil Edilen' yalnız parayı sayar (₺300,00), 'İade ile Kapanan ₺300,00' ayrı gösterge.
+  ÖNERİ: B — K1–K5 birleşik turda (istemci + kart okuması; para kuralı değişmez). Yaygın programlarda iade cari ekstrede ayrı satırdır; kart / taksit ekranında nasıl gösterildiği DOĞRULANMADI (belgesi okunmadı).
+- **S-K4B3-2 (NASIL BOZULUR #17 — kilit iadeden SONRA konur; uç durum)**: sonda (kalıcı değil; İstanbul, yeni + taban): iade 10.01 kilitsizken yazılır (2.5.2 işaretler; kart 600'e küçülür, 01.03 taksiti silinir), sonra kilit 31.12 konur. Kilidin konması kartı yeniden hesaplamaz (kart 600). Sonra kart tahsilatı girilip düzenlenince: YENİ kart **900'e büyür ama 2 taksit: 01.02 300 · 01.04 600** (silinen 01.03 geri gelmez, büyüme son taksite eklenir), kalan 150; TABAN kart 600 kalır, kalan 150. Bakiye 150 / gecikmiş 0 ikisinde AYNI.
+  A) Bugünkü yeni davranış kalsın (kural iadenin tarihine + güncel kilide bakar — tek borç sırasıyla aynı ölçü; kart sonraki yeniden hesapta büyür, son taksit 600). B) Kural yalnız iade KİLİT VARKEN yazıldıysa uygulansın (işaret yazılırken kural o an geçerli değilse işaret konmaz; kilit sonradan konursa kart iadenin küçülttüğü gibi kalır — 2.5.1 iadesi gibi). C) Uç durum böyle kalsın (BİLİNEN SINIR olarak yazılır).
+  ÖNERİ: B (kartın beklenmedik biçimde 'tek büyük taksit'le büyümesini önler; S-K4B2-3 = A'nın 'küçülttüğü kart olduğu gibi kalır' çizgisiyle aynı). Kod değişmedi (para / kart kuralı — ders 43).
+
+## 11. BAŞ MİMAR KARARI GEREKİYOR
+- offsetShares TEMBEL (961214aba): ölçüm 1'de kilitsiz Açık Faturalar / cari kartı ~%15 yavaş göründü (her carinin kuyruğunda pay haritası kuruluyordu); harita yalnız devir planı okuyunca kurulur hâle getirildi, ölçüm 2–3'te fark kalktı (§7). Davranış aynı — onay istenir.
+- devir-d3-sifir-pay'ın plan beklentisi görev metninin altı testinin DIŞINDA değişti (kullanıcı kararlarından elle hesaplandı: S-K4B2-4 = A + S-K3-1 = A); devirsiz eşdeğer bölüm değişmedi. Değerlendir.
+
+## 12. SONRAKİ SÜRÜME
+- devir-d3-tarih (b) senaryosu artık 'iki yönlü kalem' üretmiyor (Kasım satışı K'de kapandığı için ayırım yok) — testin adı / başlığı kâhin okuması (b)'yi anlatıyor; başlık güncellemesi iç bakım (program davranışı değişmez — 20.11 kuralı).
+- olc-k4b3.mjs'teki 'devirli cari ekstre' ölçümü 404 (ölçüm betiğinin yolu yanlış; ürün değil) — ölçüm betiği iç bakımı.
+
+## 13. DOĞRULANMADI
+- Windows / CI: koşulmadı (çalışma dalına gönderilmedi; ajan göndermez). Dosyaya dokunan yeni test yok (ders 48).
+- Komşu ve son koşuların bir kısmı başka ajanların yükü altında koştu (yük 4–10; d1 04:3x yük 4,71 beklemeden başladı; son koşular 05:25–05:30 yük 4–10): işlev testleri — sonuç etkilenmez, süre ölçümü sayılmaz.
+- Yaygın programların iade ↔ taksit kartı gösterimi (S-K4B3-1) belgesiyle doğrulanmadı.
+
+## 14. DENENMEYEN
+- Tam npm test (görev metni: yok). Ders 37 aday e2e listesi (aday değil). Windows. 30 eşzamanlı kullanıcı / 1M satır.
+- Mutasyon 961214a üzerinde yeniden koşulmadı (o commit mutant satırlarına dokunmaz).
+- NASIL BOZULUR #16 (iki şirket): ayrı kalıcı hücre yok — k parçasındaki sirketler-217 ve devir-mahsup'un 002 hücresi komşu; #14 (sil + yeniden gir) iade Düzenle / iptal hücreleriyle kapsandı, ayrı hücre yok.
+
+## 15. CI listesine eklenecek
+- test/e2e/senaryo-kilit4b3-252.mjs (İstanbul; ~20 sn). Yeni birim testleri (test/kilit4b3-*.test.mjs) `npm test` deseniyle zaten koşar.
+
+## 16. Kılavuz metni önerisi (kılavuza dokunulmadı)
+"Dönem kilidinden sonra, kilitli döneme ait taksitli satış faturasına iade yazarsanız taksit kartı küçülmez: iade, kartın en eski açık taksitlerini kapatır; kalan taksitler vadesinde beklenir. Kilitten önce yazılan iadelerde kart eskisi gibi küçülür."
+
+## 17. DERS 59 TABLOSU — hangi yanlış kod bu testi geçerdi?
+| Test / veri | Ayırt ettiği yanlış yol | Kanıt |
+|---|---|---|
+| iade-kart: kilitli 31.12 → 10.01 iade, kart 900 + taksit 3 açık | iade kartı küçültür (taban); iade SON taksiti öder (açık vade 01.03 olurdu) | taban kırmızı; W6 / W11 |
+| iade-kart: kart tahsilatı düzenlenir | yalnız iade kaydında koru, syncOwnCard'da küçült | W11 (4 / 11) |
+| iade-kart: iade Düzenle 1 → 2 | Düzenle'de işaret / kural düşer | W9 |
+| iade-kart: fatura kilit GÜNÜNDE | faturanın gününde < (≤ yerine) | W7 (yalnız bu hücre) |
+| iade-kart: kilitten ÖNCE / kilit GÜNÜNDE iade, kilit kaldırılınca | kilit duyarlılığı yok (her iade korur) | W6 |
+| iade-kart: kapsayan Mevcut Borç kartı (+ ayrı G 300) | kapsayan kartı kes; trimCovers ile karışma (G olmadan carinin borcu kartı keserdi) | W10 |
+| iade-kart: 2.5.1 fark bloğu | işaret yok sayılır (2.5.1 iadesi de kartı korur → kart 900'e büyür) | W8 |
+| devir-mahsup: S-T2-1 = B 01.01 250 | payı girildiği faturanın kapatanından oku (400) | W1 (14 / 24) |
+| devir-mahsup: KISMI (A1 K'de 50 açık) | 'pay = 0' ↔ 'pay = tam' (ikisi de farklı sayı verir) | W3 / W12 |
+| devir-mahsup: alış ve satış yönü ayrı veri | bir yönü atla | W4 / W5 / W13 |
+| devir-d3-sifir-pay: Z3 (başka açık borç) | kesilen kısmın yönü / hangi borcu kapattığı | W12 / W13 |
+
+## 18. Commit listesi (taban..dal)
+COMMIT-LISTESI
+
+## 19. Ana oturumun yeniden koşacağı komutlar
+```
+git fetch origin claude/ajan-252-kilit4b3 && git worktree add --detach /dev/shm/ana-k4b3 FETCH_HEAD
+cd /dev/shm/ana-k4b3 && npm ci   # ya da node_modules bağlantısı (ders 29)
+for tz in UTC Europe/Istanbul; do TZ=$tz HUKUK_LICENSE_URL=http://127.0.0.1:9 node tools/kanit.mjs kos ana-k4b3-$tz -- node --test test/kilit4b3-iade-kart-252.test.mjs test/kilit4b3-devir-mahsup-252.test.mjs test/devir-d3-bag.test.mjs test/devir-d3-tarih.test.mjs test/devir-d3-mahsup.test.mjs test/devir-d3-sifir-pay.test.mjs; done
+# taban kırmızısı: git worktree add --detach /dev/shm/ana-k4b3-taban t252-k4b3-taban; yalnız test/kilit4b3-*.test.mjs kopyalanır (ders 51); aynı komut iki test dosyasıyla — beklenen 8 / 16 (kart 60000 ≠ 90000; 01.01 40000 ≠ 25000)
+TZ=Europe/Istanbul PLAYWRIGHT_BROWSERS_PATH=<pw-1194> node test/e2e/senaryo-kilit4b3-252.mjs   # 14 / 14; DEPO=<taban kopyası> ile 9 / 14
+node tools/kanit.mjs kos ana-k4b3-mut -- node test/kilit-mutasyon-251.mjs --kopya /dev/shm/ana-k4b3-mut --kur --secim W1,W3,W4,W5,W6,W7,W8,W9,W10,W11,W12,W13   # 12 / 12 (TZ=UTC; gerekirse ikiye böl)
+npm run test:kahin-cari && npm run test:kahin-defter   # iki TZ
+```
