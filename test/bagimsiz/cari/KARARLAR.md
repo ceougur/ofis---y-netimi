@@ -7521,3 +7521,4 @@ Girmeyenler (girdi §3): Gider Ödemesi (bakım 35 senaryolarına dokunulmadı),
   bir metinden alınmıştı). Girdinin S-KS35-6 örneği gecikmiş **400** diyor; kural metni + gecikmiş kuralı 550 veriyor — İKİ OKUMA → KULLANICIYA SORULMALI KS36-1 (muhasebe README "Kod sırasında
   netleşen" 2; muhasebe kâhini o raporu susar).
 - **Planlanan mutantlar 448 / 449 / 450 KULLANILMADI** (kural kodlanmadı; mutasyon listesi aynen).
+- **Soru listesi ve BAŞ MİMAR maddeleri tek yerde:** muhasebe README "KULLANICIYA SORULMALI (kc36 …)" (KS36-1 cari tarafı da kapsar: cari kâhini o sınıfta zaten SUSAR — SK-60) ve "BAŞ MİMAR KARARI GEREKİYOR (kc36)" 2 / 3.
