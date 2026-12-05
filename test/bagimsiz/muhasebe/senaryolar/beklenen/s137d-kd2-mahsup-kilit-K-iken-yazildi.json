@@ -56,6 +56,29 @@
     }
    ],
    "raporlar": {
+    "ak": [
+     {
+      "k": "fatura:S1",
+      "kalan": 25000,
+      "tarih": "2026-12-05",
+      "tur": "fatura",
+      "vade": "2026-12-20"
+     },
+     {
+      "k": "mahsup:M1",
+      "kalan": 15000,
+      "tarih": "2027-01-17",
+      "tur": "mahsup_kesilen",
+      "vade": "2027-01-17"
+     },
+     {
+      "k": "fatura:S2",
+      "kalan": 15000,
+      "tarih": "2027-01-10",
+      "tur": "fatura",
+      "vade": "2027-01-30"
+     }
+    ],
     "devir": {
      "K": "2026-12-31",
      "acilis": {
@@ -180,9 +203,14 @@
        "kalan": 25000,
        "kalem": "fatura:S1",
        "vade": "2026-12-20"
+      },
+      {
+       "kalan": 15000,
+       "kalem": "mahsup:M1",
+       "vade": "2027-01-17"
       }
      ],
-     "gecikmis": 25000,
+     "gecikmis": 40000,
      "supheli": 0,
      "tarih": "2027-01-20"
     },
@@ -195,7 +223,12 @@
        "vade": "2026-12-20"
       },
       {
-       "kalan": 30000,
+       "kalan": 15000,
+       "kalem": "mahsup:M1",
+       "vade": "2027-01-17"
+      },
+      {
+       "kalan": 15000,
        "kalem": "fatura:S2",
        "vade": "2027-01-30"
       }
@@ -205,7 +238,23 @@
      "tarih": "2027-02-01"
     }
    },
-   "redler": []
+   "redler": [],
+   "susmalar": [
+    {
+     "cari": "C1",
+     "dosya": "canli",
+     "kural": "İ16-13-gecikmis",
+     "rapor": "g2",
+     "tarih": "2027-01-20"
+    },
+    {
+     "cari": "C1",
+     "dosya": "canli",
+     "kural": "İ16-13-gecikmis",
+     "rapor": "g3",
+     "tarih": "2027-02-01"
+    }
+   ]
   }
  },
  "dil": "muhasebe-kahin/1"

@@ -40,12 +40,17 @@
  "dil": "muhasebe-kahin/1",
  "elle": {
   "A": {
+   "ak/0/k": "fatura:S1",
+   "ak/0/kalan": 25000,
+   "ak/1/k": "mahsup:M1",
+   "ak/1/kalan": 15000,
+   "ak/1/vade": "2027-01-17",
+   "ak/2/k": "fatura:S2",
+   "ak/2/kalan": 15000,
    "devir/acilis/acik_kalemler/0/k": "fatura:S1",
    "devir/acilis/acik_kalemler/0/kalan": 25000,
    "devir/yeni_acilis/120|C1": 25000,
    "g1/gecikmis": 25000,
-   "g2/gecikmis": 25000,
-   "g3/gecikmis": 55000,
    "redler": []
   }
  },
@@ -135,6 +140,13 @@
    "ad": "g3",
    "cari": "C1",
    "rapor": "gecikmis",
+   "tarih": "2027-02-01",
+   "tur": "rapor"
+  },
+  {
+   "ad": "ak",
+   "cari": "C1",
+   "rapor": "acik_kalemler",
    "tarih": "2027-02-01",
    "tur": "rapor"
   }

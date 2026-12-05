@@ -37,6 +37,11 @@ KD2_TOHUMLAR = (9,)
 # rastgele sayı TÜKETMEYEN S-T2-1 ekleriyle (C6 bakiyesi 0 — S-T5-1; C7 bakiyeli): Aralık satışı + bağsız tahsilat, K sonrası (devirden önce) alış + Mahsup Et. `devirsiz()` kilidi
 # bu eklerin (kimliği "ST21") ARKASINA koyar — eşte de mahsup kilitsiz yazılır (kâhinin devirsiz eşi `kilitli_kopya`nın Mahsup Et muafiyetinin dil karşılığı).
 KD3_TOHUMLAR = (13,)   # tohum 10 tarih sırasında geçersiz Değersiz Yaz (SUPHELI_YOK), 11 / 12 yakınsama (README KD3-16) — 13
+# Kâhin bakımı 16 / K-D 4 (README İ16-3, İ16-13): tohum 19 (yalnız BakimB16'da, düşük yoğunluk) rastgele sayı TÜKETMEYEN eklerle: (a) K yılının Nisan KDV mahsubu ay sonunda
+# YAPILMAZ, devirden önce "Sırayla Mahsup Et" (bugün K+1) yapar — devir ön denetimi (İ16-1) geçer; (b) C8: Aralık satışı + Aralık alışı (alış satışı bağsız kapatır), devirden
+# SONRA Ocak satışı + Mahsup Et (alış ↔ yeni satış) — devirli dosyada kilitli kapanmış alışın kesilen kısmı (İ16-13, M2); `devirsiz()` kilidi K sonrası ilk kaydın önüne koyar →
+# eşte de Mahsup Et K kilidi altında yazılır. Ana akışın tohumları (1–3, 7, 4, 9, 13) DEĞİŞMEZ.
+B16_TOHUMLAR = (19,)   # tohum 17: ana akışta "kuyruk yakınsamadı" (C4; eklerden bağımsız — README K-D SONRAYA 1 sınıfı), 18 / 21 SUPHELI_YOK — 19
 
 # Kâhin bakımı 4 (S21 A, README Y19–Y23): resmî tatil takvimi model.py'de (2429; tatil_turu). Sabit tam gün tatile düşen valör artık SERBEST (model sonraki
 # iş gününe kaydırır; bakım 3'ün kaçınması kalktı). BELİRSİZ günlerden (doğrulanmamış dinî bayram penceresi, arife dahil) kaçınma sürer: kâhin orada kural
@@ -68,12 +73,15 @@ def tanim(tohum=None):
                          "T3": {"ad": "Toptan A.Ş.", "tur": "tedarikci"}, "D2": {"ad": "Personel Avans", "tur": "diger"}})
     if tohum in KD3_TOHUMLAR:                                   # K-D 3: S-T2-1 eklerinin carileri (rastgele akış onlara dokunmaz)
         t["cariler"].update({"C6": {"ad": "Deniz Tekstil", "tur": "musteri"}, "C7": {"ad": "Pınar Gıda", "tur": "musteri"}})
+    if tohum in B16_TOHUMLAR:                                   # bakım 16: alış yönü Mahsup Et ekinin carisi (rastgele akış ona dokunmaz)
+        t["cariler"].update({"C8": {"ad": "Ece Kırtasiye", "tur": "musteri"}})
     return t
 
 
 class Uretici:
     def __init__(self, tohum, yil=2026, yogunluk=3):
         self.r = random.Random(tohum)
+        self.tohum = tohum                                      # bakım 16: B16 ekleri (rastgele sayı tüketmez)
         # bakım 15 (README İ15-1; kc35): Gider Ödemesi adımı AYRI tohumlu kaynaktan — ana akışın rastgele sayıları ve izlenen bakiyeleri değişmez
         self.r15 = random.Random(tohum * 1515 + 15)
         self.yil, self.yogunluk = yil, yogunluk
@@ -418,7 +426,20 @@ class Uretici:
         self.ekle("kart_borc_odeme", M.ay_sonu(ay), kart="KK1", banka="B1", tutar=self.tutar(1000, 20000))
         if ay[5:7] in ("03", "06", "09", "12"):
             self.ekle("kredi_odeme", M.ay_sonu(ay), kredi="KR1", banka="B1", anapara=self.tutar(10000, 50000), faiz=self.tutar(1000, 9000))
+        if self.tohum in B16_TOHUMLAR and ay == f"{self.yil}-04":
+            return                                              # bakım 16 (İ16-3): Nisan mahsubu yapılmaz — devirden önce Sırayla Mahsup Et
         self.ekle("kdv_mahsup", ay=ay)
+
+    def b16_ekleri_k_oncesi(self, yil):
+        """Bakım 16 (README İ16-3, İ16-13): Sırayla Mahsup Et (Nisan) + C8'in K öncesi satış ve alışı (alış satışı bağsız kapatır). Rastgele sayı tüketmez."""
+        self.ekle("satis_faturasi", f"{yil}-12-05", id="B16S1", cari="C8", M=40000, K=0, vade=f"{yil}-12-20")
+        self.ekle("alis_faturasi", f"{yil}-12-10", id="B16A1", cari="C8", fatura_turu="gider", gider_turu="genel", M=15000, K=0, vade=f"{yil + 1}-03-31")
+        self.ekle("kdv_sirayla_mahsup", bugun=f"{yil + 1}-01-01")
+
+    def b16_ekleri_k_sonrasi(self, yil):
+        """Bakım 16 (README İ16-13): devirden SONRA C8'e Ocak satışı + Mahsup Et (K'de kapanmış alış ↔ yeni satış). Rastgele sayı tüketmez."""
+        self.ekle("satis_faturasi", f"{yil + 1}-01-25", id="B16S2", cari="C8", M=30000, K=0, vade=f"{yil + 1}-02-05")
+        self.ekle("mahsup", f"{yil + 1}-01-28", id="B16M1", fatura1="B16S2", fatura2="B16A1", tutar=15000)
 
     def supheli_akisi(self, t1, t2, t3):
         c = max(MUSTERI, key=lambda x: self.cari[x])
@@ -529,6 +550,8 @@ def uret(tohum, yil=2026, yogunluk=3):
         u.kd2_ekleri(yil)                                       # kâhin bakımı K-D 2
     if tohum in KD3_TOHUMLAR:
         u.kd3_ekleri(yil)                                       # kâhin bakımı K-D 3 (S-T2-1 / S-T5-1)
+    if tohum in B16_TOHUMLAR:
+        u.b16_ekleri_k_oncesi(yil)                              # kâhin bakımı 16 (İ16-3, İ16-13)
     u.gunler(f"{yil + 1}-01-01", f"{yil + 1}-01-20")           # K sonrası, devirden önce girilen Ocak kayıtları
     u.s11_karsiliksiz(K, f"{yil + 1}-01-20")                    # kâhin bakımı 3: kilitli dönemin evrakı kilitten sonra karşılıksız (S11)
     rap = [
@@ -543,6 +566,8 @@ def uret(tohum, yil=2026, yogunluk=3):
         {"tur": "rapor", "ad": "mz_arsiv", "rapor": "mizan", "bas": f"{yil}-01-01", "son": K, "dosya": "arsiv"},
     ]
     u.gunler(f"{yil + 1}-01-21", f"{yil + 1}-02-10")          # devirden sonra girilen kayıtlar
+    if tohum in B16_TOHUMLAR:
+        u.b16_ekleri_k_sonrasi(yil)                             # kâhin bakımı 16 (İ16-13)
     u.ekle("devri_yenile", ad="yenile", duzeltmeler=[
         {"tur": "alis_faturasi", "tarih": f"{yil}-12-29", "id": "GEC1", "cari": "T3", "fatura_turu": "gider", "M": 40000, "K": 8000, "gider_turu": "genel",
          "indirim_ayi": f"{yil + 1}-01"},

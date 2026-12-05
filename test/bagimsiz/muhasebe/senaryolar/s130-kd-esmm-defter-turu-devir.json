@@ -41,9 +41,7 @@
  "elle": {
   "A": {
    "bil/bilgi_amacli": false,
-   "bil/kesin_degil": [
-    "ONCEKI_YIL_KDV_MAHSUBU_YAPILMAMIS:2026-11"
-   ],
+   "bil/kesin_degil": [],
    "bil/pasif/V.D": 700000,
    "bil_arsiv/bilgi_amacli": true,
    "bil_arsiv/kesin_degil": [
@@ -54,9 +52,11 @@
    "devir/acilis/acik_kalemler/1/k": "fatura:S1",
    "devir/acilis/acik_kalemler/1/kalan": -300000,
    "devir/yeni_acilis/120|C1": 1000000,
+   "devir/yeni_acilis/191": 0,
    "devir/yeni_acilis/193": 200000,
    "devir/yeni_acilis/320|T1": -300000,
-   "devir/yeni_acilis/360": -60000,
+   "devir/yeni_acilis/360": -200000,
+   "devir/yeni_acilis/391": 0,
    "devir/yeni_acilis/590": -700000,
    "gt/bilgi_amacli": false,
    "gt/kesin_degil": [],
@@ -64,6 +64,12 @@
    "gt_arsiv/kalemler/DNK": 700000,
    "gt_arsiv/kesin_degil": [
     "BILGI_AMACLI"
+   ],
+   "redler": [
+    "DEVIR_KDV_MAHSUBU"
+   ],
+   "redler/0/aylar": [
+    "2026-11"
    ]
   }
  },
@@ -105,6 +111,15 @@
    "id": "S1",
    "tarih": "2026-11-02",
    "tur": "gelen_smm"
+  },
+  {
+   "K": "2026-12-31",
+   "ad": "devir0",
+   "tur": "devir"
+  },
+  {
+   "ay": "2026-11",
+   "tur": "kdv_mahsup"
   },
   {
    "K": "2026-12-31",

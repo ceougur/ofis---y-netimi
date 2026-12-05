@@ -1,5 +1,5 @@
 {
- "aciklama": "M2: devirde her açık kalem kendi vadesiyle — gecikmiş devirden önce ve sonra aynı; Devri Yenile'de kısmi düşüş (M9).",
+ "aciklama": "M2: devirde her açık kalem kendi vadesiyle — gecikmiş devirden önce ve sonra aynı; Devri Yenile: bağlı tahsilatın altına düşen kalem RET (S-YEN-1), kısmi düşüş kabul (M9).",
  "ad": "s45-m2-devirde-gecikmis-ayni",
  "bankalar": {
   "B1": {
@@ -40,7 +40,20 @@
  "dil": "muhasebe-kahin/1",
  "elle": {
   "A": {
-   "acik": [],
+   "acik": [
+    {
+     "fatura": "F2",
+     "kalan": 5000,
+     "tarih": "2027-01-05",
+     "vade": "2027-01-05"
+    },
+    {
+     "fatura": "F1",
+     "kalan": 1000,
+     "tarih": "2026-12-10",
+     "vade": "2027-01-20"
+    }
+   ],
    "devir/acilis/acik_kalemler/0/k": "acilis:AC1",
    "devir/acilis/acik_kalemler/0/kalan": 5000,
    "devir/acilis/acik_kalemler/0/vade": "2026-01-01",
@@ -55,12 +68,21 @@
    "gec0121/gecikmis": 35000,
    "gec0216/gecikmis": 30000,
    "gec_once/gecikmis": 35000,
-   "gec_sonra/gecikmis": 20000,
-   "redler": [],
-   "yenile/bag_degisen/P9/once": 25000,
-   "yenile/bag_degisen/P9/sonra": 20000,
+   "gec_sonra/gecikmis": 26000,
+   "redler": [
+    "DEVIR_YENILE_CAKISMA"
+   ],
+   "redler/0/cakismalar": [
+    {
+     "kalem": "fatura:F1",
+     "tahsilat": "P9",
+     "tarih": "2027-01-25",
+     "tutar": 25000,
+     "yeni_tutar": 20000
+    }
+   ],
    "yenile/gecikmis_degisen/C1/once": 30000,
-   "yenile/gecikmis_degisen/C1/sonra": 20000
+   "yenile/gecikmis_degisen/C1/sonra": 26000
   }
  },
  "kapsam": [
@@ -175,7 +197,7 @@
    "tur": "rapor"
   },
   {
-   "ad": "yenile",
+   "ad": "yenile0",
    "bugun": "2027-02-16",
    "duzeltmeler": [
     {
@@ -184,6 +206,22 @@
      "asil_fatura": "F1",
      "cari": "C1",
      "id": "I9",
+     "tarih": "2026-12-28",
+     "tur": "satis_iade_faturasi"
+    }
+   ],
+   "tur": "devri_yenile"
+  },
+  {
+   "ad": "yenile",
+   "bugun": "2027-02-16",
+   "duzeltmeler": [
+    {
+     "K": 0,
+     "M": 4000,
+     "asil_fatura": "F1",
+     "cari": "C1",
+     "id": "I8",
      "tarih": "2026-12-28",
      "tur": "satis_iade_faturasi"
     }

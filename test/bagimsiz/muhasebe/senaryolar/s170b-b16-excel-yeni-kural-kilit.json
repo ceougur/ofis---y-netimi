@@ -1,0 +1,169 @@
+{
+ "aciklama": "Bakım 16 İ16-10 / İ16-16 (yeni kurallı kilit): Excel kartının ödeneni — eski kurallı kilitte yükleme gününde (defter + cari), yenide Kayıt Tarihi'nde; Tahsilat toplamı her durumda yükleme gününde.",
+ "ad": "s170b-b16-excel-yeni-kural-kilit",
+ "bankalar": {
+  "B1": {
+   "ad": "Ziraat Vadesiz"
+  },
+  "B2": {
+   "ad": "İş Bankası Ticari"
+  }
+ },
+ "cariler": {
+  "C1": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C2": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C3": {
+   "ad": "Kaya Market",
+   "tur": "musteri"
+  },
+  "D1": {
+   "ad": "Ali Veli",
+   "tur": "diger"
+  },
+  "T1": {
+   "ad": "Demir Ltd",
+   "tur": "tedarikci"
+  },
+  "T2": {
+   "ad": "Ofis Kira",
+   "tur": "tedarikci"
+  }
+ },
+ "dallar": [],
+ "defter_turu": "bilanco",
+ "dil": "muhasebe-kahin/1",
+ "elle": {
+  "A": {
+   "dt_ara/excel_onceden_odenen": 60000,
+   "dt_ara/tahsilat": 60000,
+   "dt_haz/tahsilat": 0,
+   "mod_k/cari|C1": 180000,
+   "mod_y/cari|C1": 180000,
+   "mz_k/satirlar/120|C1/bakiye": 180000,
+   "mz_y/satirlar/120|C1/bakiye": 180000,
+   "redler": []
+  }
+ },
+ "kapsam": [
+  "S-DKA611-1",
+  "S-SUR7-1",
+  "S-SUR7-2",
+  "KG-5",
+  "EK-2B 28",
+  "KD3-3"
+ ],
+ "kartlar": {
+  "KK1": {
+   "ad": "Şirket Kartı"
+  }
+ },
+ "krediler": {
+  "KR1": {
+   "ad": "Ticari Kredi",
+   "banka": "B1"
+  }
+ },
+ "olaylar": [
+  {
+   "cari": "C1",
+   "id": "TE1",
+   "odenen": 60000,
+   "taksitler": [
+    {
+     "tutar": 60000,
+     "vade": "2026-07-15"
+    },
+    {
+     "tutar": 60000,
+     "vade": "2026-08-15"
+    },
+    {
+     "tutar": 60000,
+     "vade": "2026-09-15"
+    },
+    {
+     "tutar": 60000,
+     "vade": "2026-10-15"
+    }
+   ],
+   "tarih": "2026-06-15",
+   "toplam": 240000,
+   "tur": "taksit_excel",
+   "yukleme_ani": "2026-12-03T09:00:00+03:00"
+  },
+  {
+   "tarih": "2026-11-30",
+   "tur": "donem_kilitle"
+  },
+  {
+   "ad": "mz_k",
+   "bas": "2026-01-01",
+   "rapor": "mizan",
+   "son": "2026-11-30",
+   "tur": "rapor"
+  },
+  {
+   "ad": "mod_k",
+   "rapor": "moduller",
+   "tarih": "2026-11-30",
+   "tur": "rapor"
+  },
+  {
+   "ad": "mz_y",
+   "bas": "2026-01-01",
+   "rapor": "mizan",
+   "son": "2026-12-03",
+   "tur": "rapor"
+  },
+  {
+   "ad": "mod_y",
+   "rapor": "moduller",
+   "tarih": "2026-12-03",
+   "tur": "rapor"
+  },
+  {
+   "ad": "dt_haz",
+   "bas": "2026-06-01",
+   "rapor": "donem_toplamlari",
+   "son": "2026-06-30",
+   "tur": "rapor"
+  },
+  {
+   "ad": "dt_ara",
+   "bas": "2026-12-01",
+   "rapor": "donem_toplamlari",
+   "son": "2026-12-31",
+   "tur": "rapor"
+  }
+ ],
+ "poslar": {
+  "POS1": {
+   "ad": "Ziraat POS",
+   "banka": "B1"
+  }
+ },
+ "urunler": {
+  "U1": {
+   "ad": "Kalem",
+   "alis_fiyati": 1000,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U2": {
+   "ad": "Defter",
+   "alis_fiyati": 2500,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U3": {
+   "ad": "Silgi",
+   "birim": "Adet"
+  }
+ }
+}

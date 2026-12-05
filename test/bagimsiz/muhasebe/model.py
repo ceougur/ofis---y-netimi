@@ -4370,7 +4370,8 @@ class Model:
             # M9 A: ÇAKIŞMA yalnız düzeltmeyle TAMAMEN kapanan / yok olan açık kaleme K sonrası BAĞ varsa (kısmi düşüşte bağ korunur)
             bagli, bag_kayit = defaultdict(int), defaultdict(list)
             for k in sorted(yeni.kaynaklar.values(), key=lambda x: x.seq):
-                if k.devir is None and k.v.get("fatura") and "fatura:" + k.v["fatura"] in onceki_acik:
+                # bakım 16 (README İ16-11, kod sırasında): silinmiş (aktif olmayan) tahsilat bağ saymaz — kararın "bağ düzeltildikten sonra Yenile kabul"ü
+                if k.devir is None and k.durum == "aktif" and k.v.get("fatura") and "fatura:" + k.v["fatura"] in onceki_acik:
                     bagli["fatura:" + k.v["fatura"]] += k.v.get("tutar", 0)
                     bag_kayit["fatura:" + k.v["fatura"]].append({"tahsilat": k.id, "tarih": k.tarih, "tutar": k.v.get("tutar", 0)})
             yeni_acik = defaultdict(int)
@@ -4438,7 +4439,8 @@ class Model:
         return out
 
 
-TARIH_SIRASI_SINIRI = ("rapor", "devir", "devri_yenile", "devri_geri_al")
+# bakım 16 (README İ16-3; dil eki §4 (a)): "Sırayla Mahsup Et" tarihsiz (bugün alanı yazıldığı anı söyler) — bulunduğu yerde kalır
+TARIH_SIRASI_SINIRI = ("rapor", "devir", "devri_yenile", "devri_geri_al", "kdv_sirayla_mahsup")
 
 
 def tarih_sirasi(olaylar):
