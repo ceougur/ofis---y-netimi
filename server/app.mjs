@@ -1288,7 +1288,10 @@ function buildApp(overrides, opening) {
     "vat_offsets",
     // 2.5.2 D4a TUR 12 (DK B2 — BM-D4A10-1 (4)(5a); emsal 2.5.0 Ç7b vat_offsets): devrin yazdığı KDV açılışının dönem boyutu ve arşiv başvurusu yeni yılın hareket kaydıdır —
     // listede yoktu → iki kipte de sıfırlanan devirli dosyada Hesap Mizanı 190 / 519 (KDV açılışı) ve arşiv bağları kalıyordu.
-    "vat_openings", "archive_refs"];
+    "vat_openings", "archive_refs",
+    // 2.5.2 D4a TUR 13 — O2 (BM-DKA611 ORTA-2; BM-D4A12-1 (3)(b)): devrin yazdığı öbür iki açılış — kayıt tahsilatının (göç 60) ve KDV Özeti detayının (göç 63) devir açılışı — yeni yılın
+    // hareket kaydıdır; listede yoktu → iki kipte de sıfırlanan devirli dosyada Hesap Mizanı 336 / 519, Ocak yevmiyesi ve Ocak KDV Özeti satırı kalıyordu.
+    "payment_openings", "vat_invoice_openings"];
   const CARD_TABLES = ["accounts", "stock_items", "plan_groups", "dataset_rows", "dataset_imports", "records", "overrides", "deleted_records", "notes", "phones", "liens", "tasks", "case_notes", "case_documents", "source_snapshots", "free_cells", "free_rows", "free_history", "free_sheets", "messages",
     "bank_accounts", "pos_terminals", "pos_rates",
     // 2.4.4 Personel Özlük: çalışan kartları kart verisidir — "Tümünü Sıfırla" siler, "Tüm Hareketleri Sil" dokunmaz.

@@ -1,0 +1,46 @@
+| TZ | yol | eski (taban) ms 3 çağrı · medyan · döngü en çok · özet / durum | yeni ms 3 çağrı · medyan · döngü en çok · özet / durum | medyan farkı |
+|---|---|---|---|---|
+| UTC | devirsiz-genelBakis | 9504 / 143 / 135 · 143 · 9504 · 200 8ab25614a7a78741 | 9098 / 112 / 102 · 112 · 9093 · 200 8ab25614a7a78741 | -21.7% |
+| UTC | devirsiz-cariListesi | 677 / 548 / 542 · 548 · 543 · 200 ae7426c2411a9e9d | 530 / 561 / 496 · 530 · 559 · 200 ae7426c2411a9e9d | -3.3% |
+| UTC | devirsiz-cariDetay | 137 / 124 / 124 · 124 · 135 · 200 45e6c163a4b37ca5 | 124 / 114 / 116 · 116 · 123 · 200 45e6c163a4b37ca5 | -6.5% |
+| UTC | devirsiz-cariMizani2026 | 1168 / 1137 / 1018 · 1137 · 0 · 200 744e33fe649ac4d8 | 1154 / 1086 / 1002 · 1086 · 1153 · 200 744e33fe649ac4d8 | -4.5% |
+| UTC | devirsiz-cariMizani2027 | 951 / 1268 / 1138 · 1138 · 1268 · 200 1d6fa9947dcaceb8 | 1036 / 1364 / 1112 · 1112 · 0 · 200 1d6fa9947dcaceb8 | -2.3% |
+| UTC | devirsiz-cariEkstre | 154 / 147 / 142 · 147 · 0 · 200 d2fbf4b4ed54b680 | 147 / 137 / 136 · 137 · 0 · 200 d2fbf4b4ed54b680 | -6.8% |
+| UTC | devirsiz-hesapMizani | 2272 / 2526 / 2248 · 2272 · 0 · 200 ce789f2f77ee4019 | 2117 / 2234 / 2133 · 2133 · 0 · 200 ce789f2f77ee4019 | -6.1% |
+| UTC | devirsiz-evrakKarti | 3 / 1 / 1 · 1 · 0 · 200 4df2685c06984dbf | 3 / 1 / 1 · 1 · 0 · 200 4df2685c06984dbf | +0.0% |
+| UTC | devirsiz-cariTuru | 114 ·  · 112 · 200 | 80 ·  · 79 · 200 | -29.8% |
+| UTC | devirsiz-sifirla | 4084 ·  · 0 · 200 0 | 3967 ·  · 0 · 200 0 | -2.9% |
+| UTC | sifirla-devirsiz:yük | 0.89 1.37 2.20 ·  ·  · | 1.01 1.32 2.13 ·  ·  · |  |
+| Europe-Istanbul | devirsiz-genelBakis | 9725 / 117 / 106 · 117 · 9731 · 200 8ab25614a7a78741 | 9561 / 111 / 120 · 120 · 9563 · 200 8ab25614a7a78741 | +2.6% |
+| Europe-Istanbul | devirsiz-cariListesi | 573 / 617 / 559 · 573 · 612 · 200 ae7426c2411a9e9d | 740 / 714 / 633 · 714 · 710 · 200 ae7426c2411a9e9d | +24.6% |
+| Europe-Istanbul | devirsiz-cariDetay | 146 / 158 / 142 · 146 · 144 · 200 45e6c163a4b37ca5 | 132 / 129 / 133 · 132 · 130 · 200 45e6c163a4b37ca5 | -9.6% |
+| Europe-Istanbul | devirsiz-cariMizani2026 | 1288 / 1348 / 1282 · 1288 · 1277 · 200 744e33fe649ac4d8 | 1127 / 1000 / 1175 · 1127 · 1174 · 200 744e33fe649ac4d8 | -12.5% |
+| Europe-Istanbul | devirsiz-cariMizani2027 | 1407 / 1187 / 1149 · 1187 · 1405 · 200 1d6fa9947dcaceb8 | 1091 / 1087 / 1032 · 1087 · 0 · 200 1d6fa9947dcaceb8 | -8.4% |
+| Europe-Istanbul | devirsiz-cariEkstre | 158 / 178 / 143 · 158 · 177 · 200 d2fbf4b4ed54b680 | 159 / 131 / 124 · 131 · 158 · 200 d2fbf4b4ed54b680 | -17.1% |
+| Europe-Istanbul | devirsiz-hesapMizani | 2623 / 2909 / 2747 · 2747 · 0 · 200 ce789f2f77ee4019 | 2374 / 2654 / 2673 · 2654 · 0 · 200 ce789f2f77ee4019 | -3.4% |
+| Europe-Istanbul | devirsiz-evrakKarti | 4 / 2 / 2 · 2 · 0 · 200 4df2685c06984dbf | 4 / 2 / 2 · 2 · 0 · 200 4df2685c06984dbf | +0.0% |
+| Europe-Istanbul | devirsiz-cariTuru | 76 ·  · 75 · 200 | 77 ·  · 76 · 200 | +1.3% |
+| Europe-Istanbul | devirsiz-sifirla | 4045 ·  · 0 · 200 0 | 3960 ·  · 0 · 200 0 | -2.1% |
+| Europe-Istanbul | sifirla-devirsiz:yük | 1.26 1.17 1.42 ·  ·  · | 0.69 1.07 1.41 ·  ·  · |  |
+| UTC | devirli-genelBakis | 567 / 36 / 34 · 36 · 566 · 200 94a91ae92f7102a1 | 761 / 42 / 39 · 42 · 760 · 200 94a91ae92f7102a1 | +16.7% |
+| UTC | devirli-cariListesi | 478 / 501 / 485 · 485 · 499 · 200 45a00f05c2249a50 | 592 / 590 / 570 · 590 · 587 · 200 45a00f05c2249a50 | +21.6% |
+| UTC | devirli-cariDetay | 14 / 10 / 9 · 10 · 12 · 200 06d036da4f5e9c47 | 21 / 13 / 12 · 13 · 20 · 200 06d036da4f5e9c47 | +30.0% |
+| UTC | devirli-cariMizani2026 | 549 / 544 / 478 · 544 · 0 · 200 87acb1932d786566 | 576 / 467 / 511 · 511 · 0 · 200 87acb1932d786566 | -6.1% |
+| UTC | devirli-cariMizani2027 | 426 / 423 / 405 · 423 · 421 · 200 1d6fa9947dcaceb8 | 566 / 530 / 526 · 530 · 565 · 200 1d6fa9947dcaceb8 | +25.3% |
+| UTC | devirli-cariEkstre | 12 / 10 / 9 · 10 · 11 · 200 f644dc5e960ed204 | 14 / 12 / 12 · 12 · 13 · 200 f644dc5e960ed204 | +20.0% |
+| UTC | devirli-hesapMizani | 910 / 998 / 922 · 922 · 0 · 200 af400710265aca63 | 1282 / 1080 / 1054 · 1080 · 0 · 200 af400710265aca63 | +17.1% |
+| UTC | devirli-evrakKarti | 3 / 1 / 1 · 1 · 0 · 200 427e83302763fe24 | 3 / 1 / 1 · 1 · 0 · 200 427e83302763fe24 | +0.0% |
+| UTC | devirli-cariTuru | 3 ·  · 0 · 409 devir-account-type | 3 ·  · 0 · 409 devir-account-type | +0.0% |
+| UTC | devirli-sifirla | 511 ·  · 0 · 200 2026-12-31 0 | 637 ·  · 0 · 200 2026-12-31 0 | +24.7% |
+| UTC | devirli:yük | 1.00 1.26 2.05 · 1.04 1.15 1.75 ·  · | 1.14 1.16 1.74 · 1.44 1.25 1.59 ·  · |  |
+| Europe-Istanbul | devirli-genelBakis | 608 / 37 / 35 · 37 · 607 · 200 94a91ae92f7102a1 | 675 / 42 / 39 · 42 · 674 · 200 94a91ae92f7102a1 | +13.5% |
+| Europe-Istanbul | devirli-cariListesi | 537 / 564 / 577 · 564 · 575 · 200 45a00f05c2249a50 | 573 / 568 / 626 · 573 · 622 · 200 45a00f05c2249a50 | +1.6% |
+| Europe-Istanbul | devirli-cariDetay | 19 / 11 / 10 · 11 · 18 · 200 06d036da4f5e9c47 | 18 / 14 / 13 · 14 · 17 · 200 06d036da4f5e9c47 | +27.3% |
+| Europe-Istanbul | devirli-cariMizani2026 | 478 / 463 / 461 · 463 · 0 · 200 87acb1932d786566 | 536 / 476 / 465 · 476 · 475 · 200 87acb1932d786566 | +2.8% |
+| Europe-Istanbul | devirli-cariMizani2027 | 475 / 492 / 538 · 492 · 537 · 200 1d6fa9947dcaceb8 | 590 / 454 / 431 · 454 · 0 · 200 1d6fa9947dcaceb8 | -7.7% |
+| Europe-Istanbul | devirli-cariEkstre | 15 / 12 / 12 · 12 · 0 · 200 f644dc5e960ed204 | 13 / 12 / 11 · 12 · 0 · 200 f644dc5e960ed204 | +0.0% |
+| Europe-Istanbul | devirli-hesapMizani | 987 / 963 / 918 · 963 · 0 · 200 af400710265aca63 | 974 / 998 / 1040 · 998 · 0 · 200 af400710265aca63 | +3.6% |
+| Europe-Istanbul | devirli-evrakKarti | 3 / 1 / 1 · 1 · 0 · 200 427e83302763fe24 | 3 / 1 / 1 · 1 · 0 · 200 427e83302763fe24 | +0.0% |
+| Europe-Istanbul | devirli-cariTuru | 3 ·  · 0 · 409 devir-account-type | 3 ·  · 0 · 409 devir-account-type | +0.0% |
+| Europe-Istanbul | devirli-sifirla | 599 ·  · 0 · 200 2026-12-31 0 | 671 ·  · 0 · 200 2026-12-31 0 | +12.0% |
+| Europe-Istanbul | devirli:yük | 1.19 1.21 1.33 · 1.33 1.21 1.28 ·  · | 1.20 1.19 1.41 · 1.14 1.19 1.33 ·  · |  |

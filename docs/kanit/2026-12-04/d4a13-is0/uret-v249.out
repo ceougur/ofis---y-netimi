@@ -1,0 +1,6 @@
+(node:25999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"import":{"created":1}}
+{"plans":[{"id":"plan-6c05049f-6837-46a2-b628-e25eb04b3cf0","registered_on":"2026-06-15","import_id":"import-d619b70b-63bb-4349-a9c7-5145c82426d4","account_id":"account-8219275a-5551-4675-a928-6041f986be80","total":2400}],"entries":[{"plan_id":"plan-6c05049f-6837-46a2-b628-e25eb04b3cf0","kind":"in","amount":600,"date":"2026-12-03","opening":1}]}
+{"lock":200,"data":{"lockedUntil":"2026-11-30"}}
+{"mutabakat249":true,"kirmizi":[]}

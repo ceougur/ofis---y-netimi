@@ -1,0 +1,29 @@
+# D4a TUR 13 (TUR 12 surucu-say.py'den) — muhasebe sürücüsü öz denetim satırlarının toplamları + senaryo senaryo taban ↔ yeni farkı. Kullanım: python3 -I surucu-say13.py
+import re, glob, os
+D = "/home/user/ofis---y-netimi/.claude/worktrees/agent-a507ce995fd66ff2e/docs/kanit/2026-12-04/d4a13-kahin"
+KEYS = ["AYNI", "U", "P", "K", "R", "SINIFLANMADI", "ÖLÇÜLEMEDİ", "SUSMA", "red farkı", "adım farkı"]
+per = {}
+for f in sorted(glob.glob(D + "/kahin-surucu-*.out.txt")):
+    tot = {k: 0 for k in KEYS}; n = 0; red = 0; olc = 0; rows = {}
+    for line in open(f, encoding="utf-8", errors="replace"):
+        if "öz denetim" in line:
+            n += 1
+            for k in KEYS:
+                m = re.search(r"(?:·|TAMAM ·) " + re.escape(k) + r" (\d+)", line)
+                if m: tot[k] += int(m.group(1))
+            name = line.strip().split(" ")[0]
+            rows[name] = re.sub(r"\s+\(\d+ sn \+ \d+ sn\)\s*$", "", line.strip())
+        if re.search(r"\bRED #\d+", line): red += 1
+        if "→ OLCULEMEDI" in line: olc += 1
+    kan = [l.strip()[:220] for l in open(f, encoding="utf-8", errors="replace") if l.startswith("[kanit]")]
+    per[os.path.basename(f)] = rows
+    print(os.path.basename(f), "· senaryo×TZ", n, "·", " · ".join(f"{k} {v}" for k, v in tot.items()), f"· 'RED #' satırı {red} · '→ OLCULEMEDI' satırı {olc}")
+    print("   ", kan[-1] if kan else "kanit satırı yok")
+for tz in ["UTC", "Europe-Istanbul"]:
+    a = per.get(f"kahin-surucu-taban-{tz}.out.txt"); b = per.get(f"kahin-surucu-yeni-{tz}.out.txt")
+    if a is None or b is None:
+        print(tz, "karşılaştırma: dosya eksik"); continue
+    diff = [k for k in sorted(set(a) | set(b)) if a.get(k) != b.get(k)]
+    print(tz, "senaryo farkı (taban ↔ yeni):", len(diff))
+    for k in diff:
+        print("  T", a.get(k)); print("  Y", b.get(k))

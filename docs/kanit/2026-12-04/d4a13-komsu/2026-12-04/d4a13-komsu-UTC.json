@@ -1,0 +1,32 @@
+{
+  "ad": "d4a13-komsu-UTC",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 --test-reporter=spec --test-reporter-destination=/home/user/ofis---y-netimi/.claude/worktrees/agent-a507ce995fd66ff2e/docs/kanit/2026-12-04/d4a13-komsu/komsu-UTC.spec --test-reporter=tap --test-reporter-destination=stdout test/devir-d4a13-o1.test.mjs test/devir-d4a13-o2.test.mjs test/devir-d4a13-sifirla-kapsam.test.mjs test/devir-d4a4-kilit-istisna.test.mjs test/acilis-sinir-250.test.mjs test/defter-hiz-esdegerlik-250.test.mjs test/defter-hiz-esdegerlik-tur1d-250.test.mjs test/defter-kaynak-iz-250.test.mjs test/devir-d4a10-sur7.test.mjs test/devir-d4a9-sur7.test.mjs test/iade-kesinti-tarama-249.test.mjs test/kapali-kart-ekstre-tarihi-250.test.mjs test/kural-farki-duzeltme-250.test.mjs test/mi2-kuyruk-girdisi-251.test.mjs test/obligation-input-250.test.mjs test/rapor-220.test.mjs test/s127-tek-kez-250.test.mjs test/supheli-kuyruk-defter-250.test.mjs test/tablodan-aktar-244.test.mjs test/tyk-kapanis-250.test.mjs test/c7b-sifirla-kdv-mahsup-250.test.mjs test/devir-d4a12-is5.test.mjs test/devir-d2-yedek-250.test.mjs test/devir-d4a1-taban.test.mjs test/sirketler-217.test.mjs test/sema-kapisi-bs7.test.mjs test/banka-210-gg-geri-yukle.test.mjs test/yedek-220.test.mjs test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/yazim-duzeni.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs",
+  "commit": "9c8ecb9a889ed7a42b762970221442b2db65fd1e",
+  "dal": "worktree-agent-a507ce995fd66ff2e",
+  "kirli": 0,
+  "izlenmeyen": 11,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-04T21:35:57.918Z",
+  "sure_sn": 95.6,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 292,
+    "gecen": 292,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-04/d4a13-komsu/2026-12-04/d4a13-komsu-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a507ce995fd66ff2e",
+  "ham_cikti_sha256": "b3d154ce0986f4a8f666b897ab043419f8f3177721ed6890f97bef086579268a",
+  "ham_cikti_bayt": 117635
+}

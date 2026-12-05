@@ -158,7 +158,9 @@ export function accountLedger(entries = [], plans = []) {
       const amount = roundMoney(Number(entry.amount) || 0);
       const incoming = entry.kind === "in";
       const devirOpening = devirCard && entry === devirEntry;
-      const excelPaid = excelOpening(entry) && opened < String(entry.date || "");
+      // 2.5.2 D4a TUR 13 — O1 (S-DKA611-1 = A, BM-SORU-13): 2.5.0'dan önceki kuralla (2.4.9) kilitlenmiş dönemin iki yanına düşen kart (pinnedOld — Ana Defter'in AYNI kararı,
+      // lib/ledger-opening.mjs oldRulePinnedPlans; kartı kuran yükleyici işaretler) "Excel'de ödenmiş" kısmı cari tarafta da yükleme gününde kalır (2.5.1'deki gibi; Ana Defter'le uyumlu).
+      const excelPaid = excelOpening(entry) && opened < String(entry.date || "") && Number(plan.pinnedOld) !== 1;
       const iz = devirCard && excelOpening(entry);
       lines.push({
         id: `plan-entry:${entry.id}`,

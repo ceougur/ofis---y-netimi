@@ -1,0 +1,114 @@
+kilit alındı 23:43:45 · yük 1.61 1.42 1.35
+devir çıkış 0
+kuru koşu done 44069 ms · kırmızı değişmez YOK
+takas done 41353 ms · ""
+yeni yıl Mutabakat 2200 ms: 92 / 92
+=== UTC 1 eski · 23:50:43 · yük 0.87 1.24 1.30 · GEÇERLİ
+çıkış 0
+eski-1 genelBakis: 200 · ms 1001 / 71 / 50 / 45 / 45 · medyan (ilk hariç) 50 · özet 94a91ae92f7102a1
+eski-1 cariListesi: 200 · ms 541 / 690 / 579 / 612 / 593 · medyan (ilk hariç) 612 · özet 45a00f05c2249a50
+eski-1 cariDetay: 200 · ms 19 / 15 / 15 / 14 / 15 · medyan (ilk hariç) 15 · özet 06d036da4f5e9c47
+eski-1 cariMizani2026: 200 · ms 475 / 488 / 425 / 404 / 426 · medyan (ilk hariç) 426 · özet 87acb1932d786566
+eski-1 cariMizani2027: 200 · ms 402 / 492 / 501 / 456 / 491 · medyan (ilk hariç) 492 · özet 1d6fa9947dcaceb8
+eski-1 cariEkstre: 200 · ms 17 / 15 / 13 / 13 / 13 · medyan (ilk hariç) 13 · özet f644dc5e960ed204
+eski-1 hesapMizani: 200 · ms 1093 / 935 / 1050 / 1069 / 984 · medyan (ilk hariç) 1050 · özet af400710265aca63
+=== UTC 2 yeni · 23:51:01 · yük 0.91 1.22 1.29 · GEÇERLİ
+çıkış 0
+yeni-2 genelBakis: 200 · ms 969 / 49 / 43 / 43 / 44 · medyan (ilk hariç) 44 · özet 94a91ae92f7102a1
+yeni-2 cariListesi: 200 · ms 700 / 583 / 615 / 582 / 554 · medyan (ilk hariç) 583 · özet 45a00f05c2249a50
+yeni-2 cariDetay: 200 · ms 18 / 13 / 13 / 12 / 12 · medyan (ilk hariç) 13 · özet 06d036da4f5e9c47
+yeni-2 cariMizani2026: 200 · ms 540 / 503 / 468 / 423 / 392 · medyan (ilk hariç) 468 · özet 87acb1932d786566
+yeni-2 cariMizani2027: 200 · ms 461 / 551 / 405 / 489 / 463 · medyan (ilk hariç) 489 · özet 1d6fa9947dcaceb8
+yeni-2 cariEkstre: 200 · ms 13 / 10 / 10 / 10 / 10 · medyan (ilk hariç) 10 · özet f644dc5e960ed204
+yeni-2 hesapMizani: 200 · ms 918 / 980 / 1052 / 988 / 903 · medyan (ilk hariç) 988 · özet af400710265aca63
+=== UTC 3 yeni · 23:51:20 · yük 0.93 1.21 1.29 · GEÇERLİ
+çıkış 0
+yeni-3 genelBakis: 200 · ms 957 / 56 / 44 / 44 / 48 · medyan (ilk hariç) 48 · özet 94a91ae92f7102a1
+yeni-3 cariListesi: 200 · ms 574 / 522 / 571 / 549 / 585 · medyan (ilk hariç) 571 · özet 45a00f05c2249a50
+yeni-3 cariDetay: 200 · ms 18 / 13 / 13 / 12 / 12 · medyan (ilk hariç) 13 · özet 06d036da4f5e9c47
+yeni-3 cariMizani2026: 200 · ms 518 / 477 / 413 / 354 / 368 · medyan (ilk hariç) 413 · özet 87acb1932d786566
+yeni-3 cariMizani2027: 200 · ms 458 / 413 / 474 / 454 / 508 · medyan (ilk hariç) 474 · özet 1d6fa9947dcaceb8
+yeni-3 cariEkstre: 200 · ms 17 / 15 / 14 / 13 / 14 · medyan (ilk hariç) 14 · özet f644dc5e960ed204
+yeni-3 hesapMizani: 200 · ms 1180 / 1063 / 1080 / 937 / 1068 · medyan (ilk hariç) 1068 · özet af400710265aca63
+=== UTC 4 eski · 23:51:39 · yük 0.95 1.19 1.28 · GEÇERLİ
+çıkış 0
+eski-4 genelBakis: 200 · ms 871 / 44 / 38 / 37 / 37 · medyan (ilk hariç) 38 · özet 94a91ae92f7102a1
+eski-4 cariListesi: 200 · ms 595 / 566 / 547 / 536 / 593 · medyan (ilk hariç) 566 · özet 45a00f05c2249a50
+eski-4 cariDetay: 200 · ms 16 / 12 / 11 / 11 / 11 · medyan (ilk hariç) 11 · özet 06d036da4f5e9c47
+eski-4 cariMizani2026: 200 · ms 442 / 486 / 483 / 436 / 419 · medyan (ilk hariç) 483 · özet 87acb1932d786566
+eski-4 cariMizani2027: 200 · ms 421 / 463 / 503 / 432 / 468 · medyan (ilk hariç) 468 · özet 1d6fa9947dcaceb8
+eski-4 cariEkstre: 200 · ms 18 / 13 / 12 / 11 / 11 · medyan (ilk hariç) 12 · özet f644dc5e960ed204
+eski-4 hesapMizani: 200 · ms 1001 / 995 / 992 / 1089 / 1014 · medyan (ilk hariç) 1014 · özet af400710265aca63
+=== UTC 5 eski · 23:51:57 · yük 0.96 1.18 1.27 · GEÇERLİ
+çıkış 0
+eski-5 genelBakis: 200 · ms 801 / 38 / 35 / 35 / 37 · medyan (ilk hariç) 37 · özet 94a91ae92f7102a1
+eski-5 cariListesi: 200 · ms 482 / 508 / 500 / 480 / 546 · medyan (ilk hariç) 508 · özet 45a00f05c2249a50
+eski-5 cariDetay: 200 · ms 15 / 11 / 11 / 10 / 12 · medyan (ilk hariç) 11 · özet 06d036da4f5e9c47
+eski-5 cariMizani2026: 200 · ms 438 / 416 / 484 / 435 / 450 · medyan (ilk hariç) 450 · özet 87acb1932d786566
+eski-5 cariMizani2027: 200 · ms 419 / 408 / 499 / 447 / 442 · medyan (ilk hariç) 447 · özet 1d6fa9947dcaceb8
+eski-5 cariEkstre: 200 · ms 20 / 14 / 13 / 13 / 13 · medyan (ilk hariç) 13 · özet f644dc5e960ed204
+eski-5 hesapMizani: 200 · ms 957 / 1089 / 1131 / 1032 / 1008 · medyan (ilk hariç) 1089 · özet af400710265aca63
+=== UTC 6 yeni · 23:52:16 · yük 0.98 1.17 1.27 · GEÇERLİ
+çıkış 0
+yeni-6 genelBakis: 200 · ms 938 / 38 / 35 / 34 / 34 · medyan (ilk hariç) 35 · özet 94a91ae92f7102a1
+yeni-6 cariListesi: 200 · ms 546 / 502 / 467 / 457 / 519 · medyan (ilk hariç) 502 · özet 45a00f05c2249a50
+yeni-6 cariDetay: 200 · ms 18 / 17 / 13 / 13 / 12 · medyan (ilk hariç) 13 · özet 06d036da4f5e9c47
+yeni-6 cariMizani2026: 200 · ms 503 / 403 / 372 / 376 / 376 · medyan (ilk hariç) 376 · özet 87acb1932d786566
+yeni-6 cariMizani2027: 200 · ms 517 / 441 / 380 / 419 / 398 · medyan (ilk hariç) 419 · özet 1d6fa9947dcaceb8
+yeni-6 cariEkstre: 200 · ms 12 / 11 / 11 / 10 / 10 · medyan (ilk hariç) 11 · özet f644dc5e960ed204
+yeni-6 hesapMizani: 200 · ms 914 / 868 / 927 / 947 / 903 · medyan (ilk hariç) 927 · özet af400710265aca63
+=== Europe-Istanbul 1 eski · 23:52:33 · yük 0.98 1.16 1.26 · GEÇERLİ
+çıkış 0
+eski-1 genelBakis: 200 · ms 813 / 39 / 36 / 36 / 38 · medyan (ilk hariç) 38 · özet 94a91ae92f7102a1
+eski-1 cariListesi: 200 · ms 569 / 604 / 487 / 461 / 482 · medyan (ilk hariç) 487 · özet 45a00f05c2249a50
+eski-1 cariDetay: 200 · ms 22 / 14 / 13 / 13 / 13 · medyan (ilk hariç) 13 · özet 06d036da4f5e9c47
+eski-1 cariMizani2026: 200 · ms 399 / 435 / 383 / 369 / 410 · medyan (ilk hariç) 410 · özet 87acb1932d786566
+eski-1 cariMizani2027: 200 · ms 462 / 466 / 418 / 376 / 404 · medyan (ilk hariç) 418 · özet 1d6fa9947dcaceb8
+eski-1 cariEkstre: 200 · ms 13 / 11 / 10 / 9 / 9 · medyan (ilk hariç) 10 · özet f644dc5e960ed204
+eski-1 hesapMizani: 200 · ms 938 / 902 / 969 / 942 / 901 · medyan (ilk hariç) 942 · özet af400710265aca63
+=== Europe-Istanbul 2 yeni · 23:52:50 · yük 1.31 1.22 1.28 · GEÇERLİ
+çıkış 0
+yeni-2 genelBakis: 200 · ms 872 / 47 / 46 / 43 / 43 · medyan (ilk hariç) 46 · özet 94a91ae92f7102a1
+yeni-2 cariListesi: 200 · ms 525 / 511 / 474 / 518 / 544 · medyan (ilk hariç) 518 · özet 45a00f05c2249a50
+yeni-2 cariDetay: 200 · ms 14 / 10 / 10 / 9 / 9 · medyan (ilk hariç) 10 · özet 06d036da4f5e9c47
+yeni-2 cariMizani2026: 200 · ms 429 / 388 / 378 / 383 / 446 · medyan (ilk hariç) 388 · özet 87acb1932d786566
+yeni-2 cariMizani2027: 200 · ms 415 / 383 / 379 / 374 / 502 · medyan (ilk hariç) 383 · özet 1d6fa9947dcaceb8
+yeni-2 cariEkstre: 200 · ms 13 / 11 / 10 / 10 / 13 · medyan (ilk hariç) 11 · özet f644dc5e960ed204
+yeni-2 hesapMizani: 200 · ms 962 / 961 / 977 / 860 / 899 · medyan (ilk hariç) 961 · özet af400710265aca63
+=== Europe-Istanbul 3 yeni · 23:53:07 · yük 1.22 1.20 1.27 · GEÇERLİ
+çıkış 0
+yeni-3 genelBakis: 200 · ms 798 / 40 / 37 / 37 / 38 · medyan (ilk hariç) 38 · özet 94a91ae92f7102a1
+yeni-3 cariListesi: 200 · ms 615 / 488 / 488 / 463 / 466 · medyan (ilk hariç) 488 · özet 45a00f05c2249a50
+yeni-3 cariDetay: 200 · ms 14 / 10 / 10 / 9 / 9 · medyan (ilk hariç) 10 · özet 06d036da4f5e9c47
+yeni-3 cariMizani2026: 200 · ms 441 / 395 / 424 / 466 / 400 · medyan (ilk hariç) 424 · özet 87acb1932d786566
+yeni-3 cariMizani2027: 200 · ms 464 / 391 / 387 / 446 / 400 · medyan (ilk hariç) 400 · özet 1d6fa9947dcaceb8
+yeni-3 cariEkstre: 200 · ms 12 / 10 / 10 / 9 / 9 · medyan (ilk hariç) 10 · özet f644dc5e960ed204
+yeni-3 hesapMizani: 200 · ms 972 / 959 / 1062 / 927 / 948 · medyan (ilk hariç) 959 · özet af400710265aca63
+=== Europe-Istanbul 4 eski · 23:53:24 · yük 1.17 1.19 1.27 · GEÇERLİ
+çıkış 0
+eski-4 genelBakis: 200 · ms 919 / 50 / 44 / 44 / 43 · medyan (ilk hariç) 44 · özet 94a91ae92f7102a1
+eski-4 cariListesi: 200 · ms 581 / 629 / 529 / 553 / 495 · medyan (ilk hariç) 553 · özet 45a00f05c2249a50
+eski-4 cariDetay: 200 · ms 16 / 12 / 11 / 11 / 11 · medyan (ilk hariç) 11 · özet 06d036da4f5e9c47
+eski-4 cariMizani2026: 200 · ms 426 / 456 / 506 / 429 / 399 · medyan (ilk hariç) 456 · özet 87acb1932d786566
+eski-4 cariMizani2027: 200 · ms 463 / 512 / 394 / 383 / 420 · medyan (ilk hariç) 420 · özet 1d6fa9947dcaceb8
+eski-4 cariEkstre: 200 · ms 13 / 12 / 11 / 10 / 10 · medyan (ilk hariç) 11 · özet f644dc5e960ed204
+eski-4 hesapMizani: 200 · ms 960 / 938 / 913 / 981 / 936 · medyan (ilk hariç) 938 · özet af400710265aca63
+=== Europe-Istanbul 5 eski · 23:53:42 · yük 1.52 1.26 1.29 · GEÇERLİ
+çıkış 0
+eski-5 genelBakis: 200 · ms 927 / 40 / 35 / 34 / 34 · medyan (ilk hariç) 35 · özet 94a91ae92f7102a1
+eski-5 cariListesi: 200 · ms 526 / 468 / 478 / 472 / 485 · medyan (ilk hariç) 478 · özet 45a00f05c2249a50
+eski-5 cariDetay: 200 · ms 18 / 11 / 10 / 10 / 9 · medyan (ilk hariç) 10 · özet 06d036da4f5e9c47
+eski-5 cariMizani2026: 200 · ms 450 / 405 / 399 / 363 / 389 · medyan (ilk hariç) 399 · özet 87acb1932d786566
+eski-5 cariMizani2027: 200 · ms 474 / 366 / 409 / 433 / 419 · medyan (ilk hariç) 419 · özet 1d6fa9947dcaceb8
+eski-5 cariEkstre: 200 · ms 17 / 12 / 11 / 11 / 11 · medyan (ilk hariç) 11 · özet f644dc5e960ed204
+eski-5 hesapMizani: 200 · ms 878 / 907 / 943 / 900 / 1055 · medyan (ilk hariç) 943 · özet af400710265aca63
+=== Europe-Istanbul 6 yeni · 23:53:59 · yük 1.40 1.25 1.28 · GEÇERLİ
+çıkış 0
+yeni-6 genelBakis: 200 · ms 899 / 42 / 36 / 35 / 35 · medyan (ilk hariç) 36 · özet 94a91ae92f7102a1
+yeni-6 cariListesi: 200 · ms 630 / 577 / 568 / 573 / 510 · medyan (ilk hariç) 573 · özet 45a00f05c2249a50
+yeni-6 cariDetay: 200 · ms 15 / 14 / 10 / 10 / 10 · medyan (ilk hariç) 10 · özet 06d036da4f5e9c47
+yeni-6 cariMizani2026: 200 · ms 464 / 397 / 369 / 364 / 358 · medyan (ilk hariç) 369 · özet 87acb1932d786566
+yeni-6 cariMizani2027: 200 · ms 432 / 437 / 377 / 504 / 406 · medyan (ilk hariç) 437 · özet 1d6fa9947dcaceb8
+yeni-6 cariEkstre: 200 · ms 12 / 10 / 9 / 9 / 9 · medyan (ilk hariç) 9 · özet f644dc5e960ed204
+yeni-6 hesapMizani: 200 · ms 865 / 903 / 931 / 891 / 944 · medyan (ilk hariç) 931 · özet af400710265aca63
+=== bitti 23:54:16 · 1.29 1.23 1.27 1/140 15858

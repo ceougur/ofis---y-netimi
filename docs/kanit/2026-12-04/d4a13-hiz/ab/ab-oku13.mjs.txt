@@ -1,0 +1,60 @@
+// D4a TUR 13 — kanıt 7 ek: AYNI devirli veri kopyasında eski (taban) ve yeni kodu DÖNÜŞÜMLÜ açıp aynı okumaları 5'er kez ölçer (sıra etkisini ayırmak için).
+// Kullanım: OLCUM_PAROLA=<geçici> TZ=<tz> node ab-oku13.mjs <kod kökü> <veri kopyası> <etiket> <çıktı.json>
+import { readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { monitorEventLoopDelay } from "node:perf_hooks";
+import { createHash } from "node:crypto";
+
+process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+const [root, dir, label, outFile] = process.argv.slice(2);
+const PASS = process.env.OLCUM_PAROLA;
+if (!PASS) throw new Error("OLCUM_PAROLA yok");
+const load = () => readFileSync("/proc/loadavg", "utf8").trim().split(" ").slice(0, 3).join(" ");
+const { createApp } = await import(pathToFileURL(path.join(root, "server", "app.mjs")).href);
+const { createClient } = await import(pathToFileURL(path.join(root, "test", "helpers.mjs")).href);
+const app = createApp({
+  dataDir: path.join(dir, "data"), backupDir: path.join(dir, "backups"), logLevel: "silent", scheduleBackups: false,
+  env: { HUKUK_ADMIN_PASSWORD: PASS, HUKUK_DATASET_AUTOSYNC: "0" }, license: { enforce: false, machineId: "0123456789abcdef0123456789abcdef" },
+  startLicenseTimers: false, integrityScan: false, analysisWorker: false, now: "2027-01-10T12:00:00+03:00", moneyStrict: false,
+});
+const { port } = await app.listen(0, "127.0.0.1");
+const client = createClient(`http://127.0.0.1:${port}`);
+if ((await client.login("admin", PASS)).status !== 200) throw new Error("giriş");
+const body = res => (res.data && typeof res.data === "object" && res.data.ok === true ? res.data.data : res.data);
+const strip = value => (Array.isArray(value) ? value.map(strip) : value && typeof value === "object" ? Object.fromEntries(Object.entries(value).filter(([key]) => !/(^at$|At$|Ms$|^ms$|duration|elapsed|checkedAt|generatedAt|took)/i.test(key)).map(([key, v]) => [key, strip(v)])) : value);
+const sha = value => createHash("sha256").update(JSON.stringify(strip(value))).digest("hex").slice(0, 16);
+const loop = monitorEventLoopDelay({ resolution: 5 });
+loop.enable();
+const median = list => list.slice().sort((a, b) => a - b)[Math.floor(list.length / 2)];
+const bigAccount = app.store.get("SELECT account_id AS id FROM account_entries GROUP BY account_id ORDER BY COUNT(*) DESC LIMIT 1")?.id || "";
+const READS = [
+  ["genelBakis", "/api/workspace/overview"],
+  ["cariListesi", "/api/workspace/accounts?status=all"],
+  ["cariDetay", `/api/workspace/accounts/${bigAccount}`],
+  ["cariMizani2026", "/api/workspace/report-center/mizan?from=2026-01-01&to=2026-12-31"],
+  ["cariMizani2027", "/api/workspace/report-center/mizan?from=2027-01-01&to=2027-12-31"],
+  ["cariEkstre", `/api/workspace/report-center/cari-ekstre?from=2026-01-01&to=2027-12-31&account=${bigAccount}`],
+  ["hesapMizani", "/api/workspace/report-center/hesap-mizani?from=2026-01-01&to=2027-12-31"],
+];
+const out = { label, root, tz: process.env.TZ, load: load(), olcum: {} };
+for (const [tag, url] of READS) {
+  const ms = [], shas = new Set();
+  let status = 0, maxLoop = 0;
+  for (let i = 0; i < 5; i += 1) {
+    loop.reset();
+    const s0 = performance.now();
+    const res = await client.get(url);
+    ms.push(Math.round(performance.now() - s0));
+    maxLoop = Math.max(maxLoop, Math.round(loop.max / 1e6));
+    status = res.status;
+    shas.add(sha(body(res)));
+  }
+  const warm = ms.slice(1);
+  out.olcum[tag] = { status, ms, medyanIlkHaric: median(warm), donguEnCok: maxLoop, ozet: [...shas].join("|") };
+  console.log(`${label} ${tag}: ${status} · ms ${ms.join(" / ")} · medyan (ilk hariç) ${median(warm)} · özet ${[...shas].join("|")}`);
+}
+out.loadEnd = load();
+writeFileSync(outFile, JSON.stringify(out, null, 1));
+await app.close();
+process.exit(0);

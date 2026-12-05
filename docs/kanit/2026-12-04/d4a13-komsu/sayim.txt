@@ -1,0 +1,72 @@
+== komsu-UTC.konsol · dosya 35 / 33 · geçti 292 · başarısız 0
+  test/devir-d4a13-o1.test.mjs: 3 geçti, 0 başarısız
+  test/devir-d4a13-o2.test.mjs: 4 geçti, 0 başarısız
+  test/devir-d4a13-sifirla-kapsam.test.mjs: 1 geçti, 0 başarısız
+  test/devir-d4a4-kilit-istisna.test.mjs: 8 geçti, 0 başarısız
+  test/acilis-sinir-250.test.mjs: 4 geçti, 0 başarısız
+  test/defter-hiz-esdegerlik-250.test.mjs: 4 geçti, 0 başarısız
+  test/defter-hiz-esdegerlik-tur1d-250.test.mjs: 4 geçti, 0 başarısız
+  test/defter-kaynak-iz-250.test.mjs: 2 geçti, 0 başarısız
+  test/devir-d4a10-sur7.test.mjs: 7 geçti, 0 başarısız
+  test/devir-d4a9-sur7.test.mjs: 3 geçti, 0 başarısız
+  test/iade-kesinti-tarama-249.test.mjs: 4 geçti, 0 başarısız
+  test/kapali-kart-ekstre-tarihi-250.test.mjs: 4 geçti, 0 başarısız
+  test/kural-farki-duzeltme-250.test.mjs: 8 geçti, 0 başarısız
+  test/mi2-kuyruk-girdisi-251.test.mjs: 4 geçti, 0 başarısız
+  test/obligation-input-250.test.mjs: 2 geçti, 0 başarısız
+  test/rapor-220.test.mjs: 9 geçti, 0 başarısız
+  test/s127-tek-kez-250.test.mjs: 9 geçti, 0 başarısız
+  test/supheli-kuyruk-defter-250.test.mjs: 32 geçti, 0 başarısız
+  test/tablodan-aktar-244.test.mjs: 9 geçti, 0 başarısız
+  test/tyk-kapanis-250.test.mjs: 35 geçti, 0 başarısız
+  test/c7b-sifirla-kdv-mahsup-250.test.mjs: 2 geçti, 0 başarısız
+  test/devir-d4a12-is5.test.mjs: 5 geçti, 0 başarısız
+  test/devir-d2-yedek-250.test.mjs: 5 geçti, 0 başarısız
+  test/devir-d4a1-taban.test.mjs: 8 geçti, 0 başarısız
+  test/sirketler-217.test.mjs: 9 geçti, 0 başarısız
+  test/sema-kapisi-bs7.test.mjs: 4 geçti, 0 başarısız
+  test/banka-210-gg-geri-yukle.test.mjs: 2 geçti, 0 başarısız
+  test/yedek-220.test.mjs: 22 geçti, 0 başarısız
+  test/lisans-servisi-izolasyonu.test.mjs: 5 geçti, 0 başarısız
+  test/platform-tasinabilirlik.test.mjs: 8 geçti, 0 başarısız
+  test/yazim-duzeni.test.mjs: 6 geçti, 0 başarısız
+  test/ci-kapi-listesi.test.mjs: 4 geçti, 0 başarısız
+  test/kanit-araci.test.mjs: 50 geçti, 0 başarısız
+  BELİRSİZ: D4a TUR 10 — İş 1: 7a — yükleme K'den SONRA (03.01.2027): devir 'done', devirli  (): 3 geçti, 0 başarısız
+  BELİRSİZ: D4a TUR 10 — İş 1: olağan — yükleme K'den ÖNCE (03.12.2026): devir 'done', devir (): 3 geçti, 0 başarısız
+== komsu-Europe-Istanbul.konsol · dosya 35 / 33 · geçti 292 · başarısız 0
+  test/devir-d4a13-o1.test.mjs: 3 geçti, 0 başarısız
+  test/devir-d4a13-o2.test.mjs: 4 geçti, 0 başarısız
+  test/devir-d4a13-sifirla-kapsam.test.mjs: 1 geçti, 0 başarısız
+  test/devir-d4a4-kilit-istisna.test.mjs: 8 geçti, 0 başarısız
+  test/acilis-sinir-250.test.mjs: 4 geçti, 0 başarısız
+  test/defter-hiz-esdegerlik-250.test.mjs: 4 geçti, 0 başarısız
+  test/defter-hiz-esdegerlik-tur1d-250.test.mjs: 4 geçti, 0 başarısız
+  test/defter-kaynak-iz-250.test.mjs: 2 geçti, 0 başarısız
+  test/devir-d4a10-sur7.test.mjs: 7 geçti, 0 başarısız
+  test/devir-d4a9-sur7.test.mjs: 3 geçti, 0 başarısız
+  test/iade-kesinti-tarama-249.test.mjs: 4 geçti, 0 başarısız
+  test/kapali-kart-ekstre-tarihi-250.test.mjs: 4 geçti, 0 başarısız
+  test/kural-farki-duzeltme-250.test.mjs: 8 geçti, 0 başarısız
+  test/mi2-kuyruk-girdisi-251.test.mjs: 4 geçti, 0 başarısız
+  test/obligation-input-250.test.mjs: 2 geçti, 0 başarısız
+  test/rapor-220.test.mjs: 9 geçti, 0 başarısız
+  test/s127-tek-kez-250.test.mjs: 9 geçti, 0 başarısız
+  test/supheli-kuyruk-defter-250.test.mjs: 32 geçti, 0 başarısız
+  test/tablodan-aktar-244.test.mjs: 9 geçti, 0 başarısız
+  test/tyk-kapanis-250.test.mjs: 35 geçti, 0 başarısız
+  test/c7b-sifirla-kdv-mahsup-250.test.mjs: 2 geçti, 0 başarısız
+  test/devir-d4a12-is5.test.mjs: 5 geçti, 0 başarısız
+  test/devir-d2-yedek-250.test.mjs: 5 geçti, 0 başarısız
+  test/devir-d4a1-taban.test.mjs: 8 geçti, 0 başarısız
+  test/sirketler-217.test.mjs: 9 geçti, 0 başarısız
+  test/sema-kapisi-bs7.test.mjs: 4 geçti, 0 başarısız
+  test/banka-210-gg-geri-yukle.test.mjs: 2 geçti, 0 başarısız
+  test/yedek-220.test.mjs: 22 geçti, 0 başarısız
+  test/lisans-servisi-izolasyonu.test.mjs: 5 geçti, 0 başarısız
+  test/platform-tasinabilirlik.test.mjs: 8 geçti, 0 başarısız
+  test/yazim-duzeni.test.mjs: 6 geçti, 0 başarısız
+  test/ci-kapi-listesi.test.mjs: 4 geçti, 0 başarısız
+  test/kanit-araci.test.mjs: 50 geçti, 0 başarısız
+  BELİRSİZ: D4a TUR 10 — İş 1: 7a — yükleme K'den SONRA (03.01.2027): devir 'done', devirli  (): 3 geçti, 0 başarısız
+  BELİRSİZ: D4a TUR 10 — İş 1: olağan — yükleme K'den ÖNCE (03.12.2026): devir 'done', devir (): 3 geçti, 0 başarısız

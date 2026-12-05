@@ -1,0 +1,100 @@
+{
+ "label": "yeni-6",
+ "root": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a507ce995fd66ff2e",
+ "tz": "UTC",
+ "load": "0.98 1.17 1.26",
+ "olcum": {
+  "genelBakis": {
+   "status": 200,
+   "ms": [
+    938,
+    38,
+    35,
+    34,
+    34
+   ],
+   "medyanIlkHaric": 35,
+   "donguEnCok": 933,
+   "ozet": "94a91ae92f7102a1"
+  },
+  "cariListesi": {
+   "status": 200,
+   "ms": [
+    546,
+    502,
+    467,
+    457,
+    519
+   ],
+   "medyanIlkHaric": 502,
+   "donguEnCok": 516,
+   "ozet": "45a00f05c2249a50"
+  },
+  "cariDetay": {
+   "status": 200,
+   "ms": [
+    18,
+    17,
+    13,
+    13,
+    12
+   ],
+   "medyanIlkHaric": 13,
+   "donguEnCok": 16,
+   "ozet": "06d036da4f5e9c47"
+  },
+  "cariMizani2026": {
+   "status": 200,
+   "ms": [
+    503,
+    403,
+    372,
+    376,
+    376
+   ],
+   "medyanIlkHaric": 376,
+   "donguEnCok": 0,
+   "ozet": "87acb1932d786566"
+  },
+  "cariMizani2027": {
+   "status": 200,
+   "ms": [
+    517,
+    441,
+    380,
+    419,
+    398
+   ],
+   "medyanIlkHaric": 419,
+   "donguEnCok": 0,
+   "ozet": "1d6fa9947dcaceb8"
+  },
+  "cariEkstre": {
+   "status": 200,
+   "ms": [
+    12,
+    11,
+    11,
+    10,
+    10
+   ],
+   "medyanIlkHaric": 11,
+   "donguEnCok": 0,
+   "ozet": "f644dc5e960ed204"
+  },
+  "hesapMizani": {
+   "status": 200,
+   "ms": [
+    914,
+    868,
+    927,
+    947,
+    903
+   ],
+   "medyanIlkHaric": 927,
+   "donguEnCok": 0,
+   "ozet": "af400710265aca63"
+  }
+ },
+ "loadEnd": "0.98 1.16 1.26"
+}
