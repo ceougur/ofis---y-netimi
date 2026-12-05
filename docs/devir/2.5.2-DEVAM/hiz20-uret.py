@@ -22,10 +22,10 @@ BM_F_HIZ = satir('— BM-F-HIZ ((f) birleşiminin hız kabulü')[2:]
 BM_SORU_14 = satir('— S-YER-1 = A / BM-SORU-14')[2:]
 
 BASLATMA20 = {
-    'taban_ne': "[doldurulacak — çalışma dalı ucu; D4a TUR 13 birleşimi girdi mi; KİLİT 4b-2 birleşti mi]",
-    'calisan': "[doldurulacak — o an çalışan ajanlar (D4c TUR 2, kâhin bakımı), ağaçları, yazdıkları dosyalar; ana oturumun kopyaları]",
-    'disk': "[doldurulacak — disk / bellek / yük ölçümü]",
-    'kuru_hedefler': "[doldurulacak — D4c TUR 2'nin yedek dalı ucu + çalışma dalı ucu]",
+    'taban_ne': "ana oturumun sınama birleşimi = çalışma dalı f2024c0d7 (D4a TUR 12 + D5 TUR 1 birleşimi 4bc4c795d DAHİL) + D4a TUR 13 ucu 2d58526c3. D4a TUR 13 ana oturumca HENÜZ yeniden koşulmadı (AKIŞ sürüyor; bulgusu senin değil sonraki devir turunun). KİLİT 4b-2 BİRLEŞMEDİ (ajan çalışıyor; dosyaları aşağıda ÇALIŞAN İŞLER'de)",
+    'calisan': "KİLİT 4b-2 ajanı (worktree .claude/worktrees/agent-a1c57e0beedb558c7, kopyaları /dev/shm/kilit4b2-*; yazdığı dosyalar: server/lib/obligation-queue.mjs, server/lib/obligation-input.mjs, server/routes/ledger.mjs, client/assets/hof-kural-farki.js, kilit iletisinin tek yer işlevi, kilit testleri) — bitince Devri Yenile turu (D4c TUR 2; kopyaları /dev/shm/d4c2-*, yedek dalı claude/ajan-252-d4c2) ve cari + muhasebe kâhini bakımı (kodu görmeyen ajan; /tmp/kahin-* ve test/bagimsiz/** — DOKUNMA) BAŞLAYACAK; ana oturumun D4a TUR 13 yeniden koşusu /dev/shm/ana-a13 (ölçümleri olcum.lock ile); eski ajan ağacı .claude/worktrees/agent-aa660861cba7cd284 (DOKUNMA)",
+    'disk': "Başlarken (05.12 ~00:15 UTC): yük ~1,2 / 4 çekirdek, kullanılabilir bellek 11 GB, disk boş 6,9 GB. 1 M koşusu ANCAK kullanılabilir bellek ≥ 6 GB VE disk boş ≥ 5 GB iken (koşmadan hemen önce ölç, rapora yaz); değilse 1 M'yi 'DENENMEYEN — ortam' diye yaz.",
+    'kuru_hedefler': "bitişte `git fetch origin claude/epic-thompson-w0lc2l claude/ajan-252-kilit4b2 claude/ajan-252-d4c2` (sonuncusu yoksa yaz) ile çekilen GÜNCEL uçlar: çalışma dalı, KİLİT 4b-2 yedek dalı, D4c TUR 2 yedek dalı (varsa)",
 }
 
 HIZ20 = f"""Sen DestekOfis projesinde HIZ AJANISIN (2.5.2, BAĞIMLILIK ÖZETİ 20 — H1 adımı): devir ön izlemesinin ve takaslı (iki dosyalı) devrin ANA İŞ PARÇACIĞINI durduran aşamaları. Program kodunu yazarsın (yalnız aşağıdaki DOSYA SINIRI içinde). Eforun high. Yanıtın Türkçe. Temiz bağlamla YALNIZ bu işi yaparsın (ders 46).
