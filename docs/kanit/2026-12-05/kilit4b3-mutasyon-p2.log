@@ -1,0 +1,15 @@
+ok 1 - V1 iade kilitten önce yazılmış sayılsın (sıra 4'te kilit sınırı yok) — YAKALANDI (kırmızı test 2 / 18)
+ok 2 - V2 iadenin kilit sınırı kartın tuttuğunu düşmesin (taban — S-KLDK-2 öncesi) — YAKALANDI (kırmızı test 2 / 18)
+not ok 3 - V3 Mahsup Et'in kesilen kısmı karşı (kilitsiz) belgede de kesilsin (karşı belgede açık kalır) — GEÇERSİZ (kaynakta 2 kez bulundu)
+not ok 4 - V4 Mahsup Et'in kesilen kısmı bağsız para kalemi olmasın (kaybolur) — GEÇERSİZ (kaynakta 2 kez bulundu)
+ok 5 - V5 alış yönü atlansın (kilitli taraf alış / Alacak Yaz iken tek taraflı kural yok) — YAKALANDI (kırmızı test 5 / 18)
+ok 6 - V6 kural yalnız mahsubun girildiği faturada (taban: karşı belgenin sayfasından girilince kural yok) — YAKALANDI (kırmızı test 3 / 18)
+ok 7 - V7 sınır: kilit günündeki belge (mahsubun girildiği) kilitsiz sayılsın (≤ yerine <) — YAKALANDI (kırmızı test 1 / 18)
+ok 8 - V8 sınır: kilit günündeki belge (karşı belge) kilitsiz sayılsın (≤ yerine <) — YAKALANDI (kırmızı test 1 / 18)
+ok 9 - V9 kilit anındaki kapanış NET görünümdeki netleşmeyi saymasın (S-KS35-6 örneği) — YAKALANDI (kırmızı test 4 / 18)
+ok 10 - V10 kesilen kalem kilitli dönemdeki netleşmeyi geri alsın — YAKALANDI (kırmızı test 4 / 18)
+ok 11 - V11 fazla fiş ölçüsü: kısmi fazla tam sayılsın (fark varken de 'artık fazla') — YAKALANDI (kırmızı test 14 / 101)
+ok 12 - V12 fazla fiş ölçüsü: tam fazla kısmi sayılsın (ikinci fiş önerilir — S-SONDA-K1 öncesi) — YAKALANDI (kırmızı test 3 / 111)
+# tests 12
+# pass 10
+# fail 2

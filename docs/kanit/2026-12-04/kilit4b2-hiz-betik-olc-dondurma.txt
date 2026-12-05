@@ -1,0 +1,40 @@
+// KİLİT TUR 4b-2 — yalnız Dönem Kilidi dondurması: aynı süreçte üç kilit / kaldırma döngüsü (ısınma ana ölçümle aynı iki okuma). Ana ölçümde dondurma taban ↔ yeni ayrıştı (n = 2 + 2).
+// Kullanım: flock -x <olcum.lock> node olc-dondurma.mjs <kod kökü> <veri kopyası>
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+
+process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+const [root, dir] = process.argv.slice(2);
+const load = () => readFileSync("/proc/loadavg", "utf8").trim().split(" ").slice(0, 3).join(" ");
+console.log(`kod ${root} · veri ${dir} · yük (başta) ${load()}`);
+const { createApp } = await import(pathToFileURL(path.join(root, "server", "app.mjs")).href);
+const { createClient } = await import(pathToFileURL(path.join(root, "test", "helpers.mjs")).href);
+const PASS = "Kapi-Olcum-2026!";
+const app = createApp({
+  dataDir: path.join(dir, "data"), backupDir: path.join(dir, "backups"), logLevel: "silent", scheduleBackups: false,
+  env: { HUKUK_ADMIN_PASSWORD: PASS, HUKUK_DATASET_AUTOSYNC: "0" }, license: { enforce: false, machineId: "0123456789abcdef0123456789abcdef" },
+  startLicenseTimers: false, integrityScan: false, analysisWorker: false, now: "2026-10-08T12:00:00+03:00", moneyStrict: false,
+});
+const { port } = await app.listen(0, "127.0.0.1");
+const client = createClient(`http://127.0.0.1:${port}`);
+if ((await client.login("admin", PASS)).status !== 200) throw new Error("giriş");
+const RANGE = "from=2026-01-01&to=2027-12-31";
+await client.get("/api/workspace/accounts?status=all&limit=50");
+await client.get(`/api/workspace/overview/vade-takip?${RANGE}`);
+for (let i = 0; i < 3; i += 1) {
+  const c0 = process.cpuUsage();
+  const p0 = performance.now();
+  const lockRes = await client.put("/api/admin/period-lock", { lockedUntil: "2026-06-30", force: true });
+  const p1 = performance.now();
+  await app.ledger.snapshots.runPending();
+  const p2 = performance.now();
+  const cpu = process.cpuUsage(c0);
+  const vt = await client.get(`/api/workspace/overview/vade-takip?${RANGE}`);
+  const p3 = performance.now();
+  const un = await client.put("/api/admin/period-lock", { lockedUntil: "", force: true });
+  await app.ledger.snapshots.runPending();
+  const p4 = performance.now();
+  console.log(`döngü ${i + 1}: kilit PUT ${lockRes.status} ${Math.round(p1 - p0)} ms · dondurma ${Math.round(p2 - p1)} ms · PUT + dondurma ${Math.round(p2 - p0)} ms (süreç CPU ${Math.round((cpu.user + cpu.system) / 1000)} ms) · ardından Vade Takip ${vt.status} ${Math.round(p3 - p2)} ms · kaldırma ${un.status} ${Math.round(p4 - p3)} ms · yük ${load()}`);
+}
+process.exit(0);

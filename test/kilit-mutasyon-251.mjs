@@ -1,18 +1,36 @@
 #!/usr/bin/env node
 // 2.5.1 KİLİT PAKETİ — MUTASYON (KANIT KURALI 3; ders 7): para çekirdeğine bilerek hata enjekte edilir, kilit paketinin testleri yakalamalı (yakalanmayan = eksik test).
-// Kopya üzerinde çalışır (ders 23): node test/kilit-mutasyon-251.mjs --kopya <git archive HEAD server client test package.json kopyası; node_modules bağlı> (tur 2: client — ileti testi ekranın kaynağını okur)  (HUKUK_LICENSE_URL=http://127.0.0.1:9 — ders 30)
-// Her mutant: tek bir metin değişikliği (kaynakta TAM bir kez bulunmalı — bulunmazsa mutant GEÇERSİZ, başarısız sayılır), testler koşulur, çıkış kodu 0 değilse "yakalandı"; dosya geri yazılır.
-// Çıktı TAP benzeri ("ok N - …" / "not ok N - …") + "# tests / pass / fail"; çıkış kodu yaşayan mutant varsa 1.
+// Kopya üzerinde çalışır (ders 23): node test/kilit-mutasyon-251.mjs --kopya <kopya> [--kur]  (HUKUK_LICENSE_URL=http://127.0.0.1:9 — ders 30)
+//   2.5.2 KİLİT TUR 4b-2 (BM-DY3-2 (3)(a)): kopya `git worktree add --detach <kopya> HEAD` ile kurulur (.git'li — sürüm etiketi / git okuyan testler kopyada da çalışır; ders 54: GIT_DIR /
+//   GIT_WORK_TREE verilmez). `--kur`: araç kopyayı KENDİSİ kurar (kopya klasörü yok olmalı; node_modules deponun kökündekine bağlanır) ve iş bitince `git worktree remove --force` ile kaldırır.
+//   `--kur` yoksa kopya hazır verilir (eski kullanım: git archive kopyası — .git'siz kopyada git okuyan testler atlanabilir).
+// Her mutant: tek bir metin değişikliği (kaynakta TAM bir kez bulunmalı — bulunmazsa mutant GEÇERSİZ, başarısız sayılır), testler koşulur; "# fail" > 0 ve çıkış ≠ 0 ise "yakalandı".
+// 2.5.2 KİLİT TUR 4b-2: test koşusu "# tests 0" (ya da özet satırı yok — süre doldu / dosya yok) ya da "# cancelled" > 0 verirse sonuç BELİRSİZ (yaşıyor DENMEZ, yakalandı da
+// denmez; başarısız sayılır — ders 2). Çıktı TAP benzeri ("ok N - …" / "not ok N - …") + "# tests / pass / fail"; çıkış kodu yaşayan ya da belirsiz mutant varsa 1.
 import { spawnSync } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const argv = process.argv.slice(2);
 const COPY = path.resolve(argv[argv.indexOf("--kopya") + 1] || "");
 if (!argv.includes("--kopya")) {
-  console.error("Kullanım: node test/kilit-mutasyon-251.mjs --kopya <kopya>");
+  console.error("Kullanım: node test/kilit-mutasyon-251.mjs --kopya <kopya> [--kur] [--secim M1,N5]");
   process.exit(2);
 }
+const KUR = argv.includes("--kur");
+if (KUR) {
+  if (existsSync(COPY)) {
+    console.error(`--kur: kopya klasörü zaten var (${COPY}) — araç yalnız kendi kurduğu kopyayı kaldırır`);
+    process.exit(2);
+  }
+  const add = spawnSync("git", ["worktree", "add", "--detach", COPY, "HEAD"], { encoding: "utf8" });
+  if (add.status !== 0) {
+    console.error(`git worktree add başarısız: ${add.stderr}`);
+    process.exit(2);
+  }
+  symlinkSync(path.resolve("node_modules"), path.join(COPY, "node_modules"), "dir");
+}
+if (!existsSync(path.join(COPY, ".git"))) console.log(`# UYARI: kopya .git'siz (${COPY}) — git okuyan testler kopyada atlanabilir; 'git worktree add --detach' ile kurun (--kur)`);
 const Q = "server/lib/obligation-queue.mjs";
 const R = "server/routes/ledger.mjs";
 const P = "server/lib/devir/preflight.mjs";
@@ -34,6 +52,15 @@ const S255K = ["test/kilit3-s255-kilit-252.test.mjs"];
 const K4A = ["test/kilit4a-s-kldk-1-252.test.mjs"];
 // 2.5.2 KİLİT TUR 4b-1: tek tablo testi (S-DKK4A-1 = A).
 const K4B1 = ["test/kilit4b1-tablo-252.test.mjs"];
+// 2.5.2 KİLİT TUR 4b-2: iade / Mahsup Et kalıcı testi; Kural Farkı yıl testi; Mutabakat Testi'nin fazla fiş ölçüsü.
+const K4B2 = ["test/kilit4b2-iade-mahsup-252.test.mjs"];
+const KFY = ["test/kural-farki-yil-250.test.mjs"];
+const S = "server/lib/ledger-snapshots.mjs";
+// 2.5.2 KİLİT TUR 4b-3 — BM 1 (S-K4B2-4 = A: devirli dosyada Mahsup Et) + BM 2 (S-KS35-2 = A / S-KLDK-2 = A / S-K4B2-3 = A: kilitten sonraki iade kartı küçültmez).
+const PR = "server/lib/devir/plan-reader.mjs";
+const INV = "server/routes/invoices.mjs";
+const K4B3 = ["test/kilit4b3-iade-kart-252.test.mjs"];
+const K4B3D = ["test/kilit4b3-devir-mahsup-252.test.mjs", "test/devir-d3-bag.test.mjs", "test/devir-d3-tarih.test.mjs", "test/devir-d3-mahsup.test.mjs"];
 const MUTANTS = [
   { ad: "M1 kilit anı ölçümü kalksın (kilit duyarlı olmayan kapatıcılar sınırdan düşer)", file: Q, from: "    caps.fixed = fixedBy;\n", to: "\n", tests: T41 },
   // M2 (tur 3): sınırın satırına kartın tuttuğu kısım (held) eklendi — anlam AYNEN.
@@ -69,7 +96,8 @@ const MUTANTS = [
   // ---- TUR 3 mutantları (2.5.2) ----
   { ad: "P1 kilit zinciri yerine izdeki BÜTÜN günler (SK-65 = A bozulur — tur 2'nin okuması)", file: Q, from: "  return chain;\n}", to: "  return [...new Set(days.filter(Boolean).map(String))].sort();\n}", tests: [...SK65, ...ZINCIR] },
   { ad: "P2 kaldırma zinciri boşaltmasın (SK-65 = A'nın kaldırma kolu)", file: Q, from: "      chain.length = 0;\n", to: "", tests: SK65 },
-  { ad: "P3 bağın kilit sınırı kartın tuttuğu kısmı düşmesin (G3 — 28 = A + S255 = A)", file: Q, from: "linkCap(link, target, order === 3 ? held : 0)", to: "linkCap(link, target, 0)", tests: [...S255K, ...ZINCIR] },
+  // P3 (2.5.2 KİLİT TUR 4b-2): sıra 4 (iade) de kartın tuttuğunu düşüyor (S-KLDK-2 = A) — mutantın anlamı AYNEN (kartın tuttuğu kısım hiçbir bağda düşülmez), metni genişledi.
+  { ad: "P3 bağın kilit sınırı kartın tuttuğu kısmı düşmesin (G3 — 28 = A + S255 = A)", file: Q, from: "linkCap(link, target, order === 3 ? held : linkHolds.get(target.key) || 0)", to: "linkCap(link, target, 0)", tests: [...S255K, ...ZINCIR] },
   { ad: "P4 önbellek anahtarlarında Dönem Kilidi olmasın (G1 — takvim / Anlık Durum / bütün cariler)", file: I, from: "    return `${trail}|${now}`;", to: "    return \"\";", tests: ZINCIR },
   // ---- KİLİT TUR 4a mutantları (2.5.2; S-KLDK-1 = A — kilit, etkin fişin düzelttiği güne kadar geri alınabilir) ----
   { ad: "R1 sınır: düzelttiği güne geri alma da reddedilsin (< yerine ≤)", file: R, from: "const blocking = active.filter(voucher => !target || target < correctedThrough(voucher.date));", to: "const blocking = active.filter(voucher => !target || target <= correctedThrough(voucher.date));", tests: K4A },
@@ -92,7 +120,40 @@ const MUTANTS = [
   { ad: "T7 sınır: 'en erken' kilit gününe eşitken de yazılsın (< yerine ≤)", file: R, from: "latest && latest < previous ? latest", to: "latest && latest <= previous ? latest", tests: K4B1 },
   { ad: "T8 sınır: kilit fişin tarihindeyken Ters Kaydet serbest sayılsın (> yerine ≥)", file: R, from: "row.tarih > previous) return { serbest: true };", to: "row.tarih >= previous) return { serbest: true };", tests: K4B1 },
   { ad: "T9 dönem günü kilit fişin gününden önceyken de düzelttiği gün (BM-K4A-2)", file: R, from: "const shownDay = day => (day < previous ? day : previous);", to: "const shownDay = day => day;", tests: K4B1 },
+  // 4b-1'in iki yaşayan mutantı (BM-DKK4B1-1 (1)) — 4b-2'de tablo testi genişledi (ipucu metni ↔ yapısal adım 1:1; aynı günü düzelten iki fiş):
+  { ad: "T10 aynı günü düzelten öteki fiş 'daha geç' sayılsın (> yerine ≥)", file: R, from: "other.duzelttigiGun > row.duzelttigiGun);", to: "other !== row && other.duzelttigiGun >= row.duzelttigiGun);", tests: K4B1 },
+  { ad: "T11 ipucu metni yalnız ilk adımı yazsın", file: R, from: "${before.map((text, index) => `(${index + 1}) ${text}.`).join(\" \")}", to: "${before.slice(0, 1).map((text, index) => `(${index + 1}) ${text}.`).join(\" \")}", tests: K4B1 },
+  // ---- KİLİT TUR 4b-2 mutantları (2.5.2; S-KLDK-2 = A, S-K3-1 = A, S-KS35-6 = A, S-SONDA-K1 = A) ----
+  { ad: "V1 iade kilitten önce yazılmış sayılsın (sıra 4'te kilit sınırı yok)", file: Q, from: "      if (lock && target.date <= lock) {\n        // 2.5.2 KİLİT TUR 4b-2 — S-KLDK-2", to: "      if (lock && target.date <= lock && order !== 4) {\n        // 2.5.2 KİLİT TUR 4b-2 — S-KLDK-2", tests: K4B2 },
+  { ad: "V2 iadenin kilit sınırı kartın tuttuğunu düşmesin (taban — S-KLDK-2 öncesi)", file: Q, from: "order === 3 ? held : linkHolds.get(target.key) || 0)", to: "order === 3 ? held : 0)", tests: K4B2 },
+  { ad: "V3 Mahsup Et'in kesilen kısmı karşı (kilitsiz) belgede de kesilsin (karşı belgede açık kalır)", file: Q, from: "      if (full > 0) close(free, payer, full, \"offset\");\n      if (take > 0) {", to: "      if (take > 0) close(free, payer, take, \"offset\");\n      if (take > 0) {", tests: K4B2 },
+  { ad: "V4 Mahsup Et'in kesilen kısmı bağsız para kalemi olmasın (kaybolur)", file: Q, from: "      const cut = full - Math.max(0, take);\n      // Kesilen kısım:", to: "      const cut = 0;\n      // Kesilen kısım:", tests: K4B2 },
+  { ad: "V5 alış yönü atlansın (kilitli taraf alış / Alacak Yaz iken tek taraflı kural yok)", file: Q, from: "    if (lockedA !== lockedB) {", to: "    if (lockedA !== lockedB && (lockedA ? a : b).side === \"r\") {", tests: K4B2 },
+  { ad: "V6 kural yalnız mahsubun girildiği faturada (taban: karşı belgenin sayfasından girilince kural yok)", file: Q, from: "    if (lockedA !== lockedB) {", to: "    if (lockedA && !lockedB) {", tests: K4B2 },
+  { ad: "V7 sınır: kilit günündeki belge (mahsubun girildiği) kilitsiz sayılsın (≤ yerine <)", file: Q, from: "    const lockedA = Boolean(lock) && a.date <= lock;", to: "    const lockedA = Boolean(lock) && a.date < lock;", tests: K4B2 },
+  { ad: "V8 sınır: kilit günündeki belge (karşı belge) kilitsiz sayılsın (≤ yerine <)", file: Q, from: "    const lockedB = Boolean(lock) && b.date <= lock;", to: "    const lockedB = Boolean(lock) && b.date < lock;", tests: K4B2 },
+  { ad: "V9 kilit anındaki kapanış NET görünümdeki netleşmeyi saymasın (S-KS35-6 örneği)", file: Q, from: "const lockClosedBy = (target, link) => (link.netting ?", to: "const lockClosedBy = (target, link) => (false ?", tests: K4B2 },
+  { ad: "V10 kesilen kalem kilitli dönemdeki netleşmeyi geri alsın", file: Q, from: " && !(item.offsetCut && row.date <= item.lockDay)", to: "", tests: K4B2 },
+  { ad: "V11 fazla fiş ölçüsü: kısmi fazla tam sayılsın (fark varken de 'artık fazla')", file: R, from: "const wholeOver = overState.over && posted.active.length > 0", to: "const wholeOver = posted.active.length > 0", tests: K4B1 },
+  { ad: "V12 fazla fiş ölçüsü: tam fazla kısmi sayılsın (ikinci fiş önerilir — S-SONDA-K1 öncesi)", file: S, from: "over: (diff.count === 0 && remainderMinor > 0) || ownYearMinor > 0 };", to: "over: ownYearMinor > 0 };", tests: [...K4B1, ...KFY] },
+  { ad: "W1 devir planı ≤K belgeye mahsubun TAMAMINI ayırsın (kendi payı değil — taban okuması)", file: PR, from: "const takeOf = key => Math.max(0, Math.round(own.get(key) || 0));", to: "const takeOf = key => Math.max(0, ...[...own.values()].map(value => Math.round(value || 0)));", tests: K4B3D },
+  { ad: "W3 devirli dosyada ≤K taraf (devir kalemi) mahsubun tamamını alsın (K'deki açığıyla sınırlanmasın)", file: Q, from: "const take = old ? Math.min(full, Math.max(0, old.left)) : 0;", to: "const take = old ? full : 0;", tests: K4B3D },
+  { ad: "W4 devirli tek taraflı kural yalnız iki taraf da kuyrukta iken (arşivdeki karşı belge atlansın)", file: Q, from: "if ((a && devirB && !devirA) || (b && devirA && !devirB)) {", to: "if (a && b && ((devirB && !devirA) || (devirA && !devirB))) {", tests: K4B3D },
+  { ad: "W5 devirli tek taraflı kural alış yönünde atlansın (kilitsiz taraf satış iken)", file: Q, from: "if ((a && devirB && !devirA) || (b && devirA && !devirB)) {", to: "if (((a && devirB && !devirA) || (b && devirA && !devirB)) && (devirA ? b : a).side !== \"r\") {", tests: K4B3D },
+  { ad: "W6 iade kuralı kilit sınırına bakmasın (her işaretli iade kartı korur)", file: INV, from: "if (lock && day && day <= lock) out.add(row.id);", to: "out.add(row.id);", tests: K4B3 },
+  { ad: "W7 sınır: kilit GÜNÜNDEKİ fatura kural dışı (≤ yerine <)", file: INV, from: "if (lock && day && day <= lock) out.add(row.id);", to: "if (lock && day && day < lock) out.add(row.id);", tests: K4B3 },
+  { ad: "W8 işaret yok sayılsın (2.5.1'in yazdığı iade de kartı korur — S-K4B2-3 öncesi)", file: INV, from: "const lockAwareOf = json => parseJson(json, {})[LOCK_AWARE] === true;", to: "const lockAwareOf = json => true;", tests: K4B3 },
+  { ad: "W9 iade Düzenle'de işaret düşsün (Düzenle kartı küçültür)", file: INV, from: "{ lockAware: edit ? lockAwareOf(edit.paymentJson) : true }", to: "{ lockAware: !edit }", tests: K4B3 },
+  { ad: "W10 kapsayan Mevcut Borç kartı kesilsin (S-KLDK-2 öncesi)", file: INV, from: "for (const planId of keptReturn ? [] : Object.keys(pre.coveredBy)) {", to: "for (const planId of Object.keys(pre.coveredBy)) {", tests: K4B3 },
+  { ad: "W11 faturanın kendi kartının hedefi iadenin kapattığını geri eklemesin (yeniden hesapta küçülür)", file: INV, from: "(state?.open ?? 0) + lockKeptAmount(state) - ", to: "(state?.open ?? 0) - ", tests: K4B3 },
+  { ad: "W12 devirli dosyada kesilen kısım bağsız para kalemi olmasın (kaybolur)", file: Q, from: "      const cut = full - Math.max(0, take);\n      if (cut > 0) {\n        const side = free.side", to: "      const cut = 0;\n      if (cut > 0) {\n        const side = free.side", tests: K4B3D },
+  { ad: "W13 devirli dosyada kesilen kalem ≤K tarafın yönünde değil kilitsiz tarafın yönünde olsun", file: Q, from: "const side = free.side === \"r\" ? \"p\" : \"r\";", to: "const side = free.side;", tests: K4B3D },
 ];
+// 4b-2'de UYGULANAMAYAN iki mutant ("taksitli faturanın kendi kartını küçült" — S-KS35-2 = A; "devirli dalda K'yi kilit sayma" — S-K4B2-4 = A) KİLİT TUR 4b-3'te kodlandı:
+// W6–W11 (iade ↔ kart) ve W1–W5 (devirli Mahsup Et) bu kodun mutantlarıdır.
+// EŞDEĞER (koşulmaz): "devir planı payı olmayan ≤K belgeye de ayırsın (iki tarafa aynı tutar)" — iki belgesi ≤K mahsupta ('k-de-kapandi') tek borç sırası iki tarafa HEP aynı
+// tutarı yazar (iki taraf kilitliyken 0. adımın iki taraflı yolu: close(a, take) + close(b, take)); tek ≤K belgede take = o belgenin payı. Gözlenebilir fark üretecek geçerli veri yok
+// (KİLİT TUR 4b-3 koşusunda YAŞADI — 0 / 24; raporda nedeniyle).
 
 // 2.5.2 (TEST BÖLME — kullanıcı 02.12: 30 dakikayı aşacak koşu parçalara bölünür): --secim M1,N5,P1 yalnız adı bu öneklerle başlayan mutantları koşar (parçalar birlikte tam koşunun yerini tutar).
 const pick = argv.includes("--secim") ? new Set(String(argv[argv.indexOf("--secim") + 1] || "").split(",").filter(Boolean)) : null;
@@ -112,13 +173,22 @@ for (const mutant of MUTANTS.filter(m => !pick || pick.has(m.ad.split(" ")[0])))
   try {
     const run = spawnSync(process.execPath, ["--test", "--test-concurrency=1", ...mutant.tests], { cwd: COPY, env: { ...process.env, HUKUK_LICENSE_URL: process.env.HUKUK_LICENSE_URL || "http://127.0.0.1:9" }, encoding: "utf8", timeout: 900_000 });
     const out = `${run.stdout || ""}${run.stderr || ""}`;
-    const fail = Number(/^# fail (\d+)/m.exec(out)?.[1] || 0);
-    const caught = run.status !== 0 && fail > 0;
+    const count = name => (new RegExp(`^# ${name} (\\d+)`, "m").exec(out) ? Number(new RegExp(`^# ${name} (\\d+)`, "m").exec(out)[1]) : null);
+    const ran = count("tests");
+    const fail = count("fail") || 0;
+    const cancelled = count("cancelled") || 0;
+    // 2.5.2 KİLİT TUR 4b-2: koşu sayılamıyorsa (özet yok / tests 0 / iptal) BELİRSİZ — yaşıyor da yakalandı da denmez (ders 2).
+    const unclear = ran === null || ran === 0 || cancelled > 0;
+    const caught = !unclear && run.status !== 0 && fail > 0;
     if (!caught) failed += 1;
-    console.log(`${caught ? "ok" : "not ok"} ${tests} - ${mutant.ad} — ${caught ? `YAKALANDI (kırmızı test ${fail})` : `YAŞIYOR (çıkış ${run.status}, kırmızı ${fail})`}`);
+    console.log(`${caught ? "ok" : "not ok"} ${tests} - ${mutant.ad} — ${unclear ? `BELİRSİZ (tests ${ran ?? "okunamadı"}, iptal ${cancelled}, çıkış ${run.status}${run.error ? `, ${run.error.code || run.error.message}` : ""})` : caught ? `YAKALANDI (kırmızı test ${fail} / ${ran})` : `YAŞIYOR (çıkış ${run.status}, kırmızı ${fail} / ${ran})`}`);
   } finally {
     writeFileSync(file, original);
   }
 }
 console.log(`# tests ${tests}\n# pass ${tests - failed}\n# fail ${failed}`);
+if (KUR) {
+  const removed = spawnSync("git", ["worktree", "remove", "--force", COPY], { encoding: "utf8" });
+  if (removed.status !== 0) console.log(`# UYARI: git worktree remove başarısız: ${removed.stderr}`);
+}
 process.exit(failed ? 1 : 0);

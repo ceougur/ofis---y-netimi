@@ -8,6 +8,12 @@
 //   Z2 (pay 0'a inmez): Aralık satış 400 (vade 20.12); Ocak alış 250; Mahsup Et 250; 15.12 tahsilat 200 satışa BAĞLI. Devirsiz: satış 250 mahsup + 150 bağ ile kapalı, bağın 50'si bağsız →
 //        avans 50; bakiye −50. Plan: 250 ayrılır (açık kalem 250), K'de bağ kalan 150'yi kapatır, 50 avans; K bakiyesi 200; net −50.
 //   Z3 (pay 0 + başka açık borç): Z1'in aynısı + Kasım satış 300 (vade 30.11): bağın kapatamadığı 100 bağsız → Kasım satışını 200'e indirir. Devirsiz: Kasım 200 açık (gecikmiş 200).
+// 2.5.2 KİLİT TUR 4b-3 — PLAN BEKLENTİSİ BİLEREK DEĞİŞTİ (BM-SORU-15 (4): S-K4B2-4 = A, KULLANICI 05.12.2026 03:35 UTC, AYNEN: "önerini uygula" — "S-KS35-6 = A devirli dosyada da geçerli:
+//   ≤K belgenin K'deki netleşmesi yerinde kalır"; S-K3-1 = A, KULLANICI 03.12.2026 03:57 UTC: kilitten sonraki Mahsup Et kilitli dönemdeki belgeden yalnız KİLİT ANINDAKİ açığını alır, kesilen
+//   kısım bağsız): ayrılan pay ≤K belgenin KENDİ payıdır = K anındaki açığı (bağlı tahsilattan sonra). Z1: 400 − 100 = 300 ayrılır (açık kalem 300), kesilen 100 yeni yılda bağsız → avans; K
+//   bakiyesi 300, net 0 (önce 400 ayrılıyor, bağ K'de bağsız kalıyordu: net −100). Z2: 400 − 200 = 200 ayrılır (önce 250; net −50 → 0). Z3: satış 300 ayrılır; bağ K'de satışı kapatır →
+//   Kasım K'de 300 açık kalem (önce satış 400 ayrılıyor, bağın 100'ü Kasım'ı 200'e indiriyordu); yeni yılda kesilen 100 Kasım'ı 200'e indirir. Devirsiz eşdeğer (aşağıdaki 3. test) AYNI —
+//   devirli = devirsiz yeni-yıl günlerinde değişmedi (Z1 / Z2 gecikmiş 0, Z3 200).
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import { boot, must } from "./banka-210-ortak.mjs";
@@ -70,11 +76,12 @@ describe("D3 tur 5 — K kuyruğunda payı sıfıra inmiş belgeye ≤K bağlı 
   it("plan (elle): ayrılan pay açık kalemde; bağın kapatamadığı kısım bağsız (avans net satırda ya da başka borcu kapatır); K bakiyesi değişmez", () => {
     assert.ok(planModule, "D3 devir planı modülü yok (eski kod)");
     assert.equal(job.state, "done", JSON.stringify(job.error));
-    assert.deepEqual(openOf("z1"), [["z1s", "debt", 40000, "2026-12-20"]]);
-    assert.deepEqual(openOf("z2"), [["z2s", "debt", 25000, "2026-12-20"]]);
-    assert.deepEqual(openOf("z3"), [["z3k", "debt", 20000, "2026-11-30"], ["z3s", "debt", 40000, "2026-12-20"]]);
-    assert.deepEqual(["z1", "z2", "z3"].map(key => [rowOf(key).kBakiyeMinor, rowOf(key).netMinor]), [[30000, -10000], [20000, -5000], [60000, 0]]);
-    assert.deepEqual(job.result.plan.newYear.mahsupAyirmalari.map(row => [Object.entries(ids).find(([, v]) => v === row.cari)?.[0], row.tur, row.tutarMinor]).sort(), [["z1", "yeni-yila-ayrildi", 40000], ["z2", "yeni-yila-ayrildi", 25000], ["z3", "yeni-yila-ayrildi", 40000]]);
+    // 2.5.2 KİLİT TUR 4b-3 (BM-SORU-15 (4) — S-K4B2-4 = A + S-K3-1 = A; başlıktaki not): önce Z1 400 / Z2 250 / Z3 satış 400 + Kasım 200, net −100 / −50 / 0; ayırım 400 / 250 / 400.
+    assert.deepEqual(openOf("z1"), [["z1s", "debt", 30000, "2026-12-20"]]);
+    assert.deepEqual(openOf("z2"), [["z2s", "debt", 20000, "2026-12-20"]]);
+    assert.deepEqual(openOf("z3"), [["z3k", "debt", 30000, "2026-11-30"], ["z3s", "debt", 30000, "2026-12-20"]]);
+    assert.deepEqual(["z1", "z2", "z3"].map(key => [rowOf(key).kBakiyeMinor, rowOf(key).netMinor]), [[30000, 0], [20000, 0], [60000, 0]]);
+    assert.deepEqual(job.result.plan.newYear.mahsupAyirmalari.map(row => [Object.entries(ids).find(([, v]) => v === row.cari)?.[0], row.tur, row.tutarMinor]).sort(), [["z1", "yeni-yila-ayrildi", 30000], ["z2", "yeni-yila-ayrildi", 20000], ["z3", "yeni-yila-ayrildi", 30000]]);
     assert.deepEqual(job.result.plan.sorunlar, []);
   });
 
@@ -92,6 +99,10 @@ describe("D3 tur 5 — K kuyruğunda payı sıfıra inmiş belgeye ≤K bağlı 
     const at = key => eq.compare(ids[key], rowOf(key), K, ["2027-01-13"], { redirect: true })[0];
     assert.deepEqual([at("z1").devirsiz, at("z2").devirsiz, at("z3").devirsiz], [0, 0, 20000]);
     const closers = eq.devirsiz(ids.z1, "2027-01-13").invoices.get(ids.z1s).closers.map(closer => [closer.mode, Math.round(closer.amount * 100)]);
-    assert.deepEqual(closers, [["offset", 40000]], "devirsizde Z1 yalnız mahsupla kapalı (bağın payı 0)");
+    // 2.5.2 KİLİT TUR 4b-2 — BEKLENTİ BİLEREK DEĞİŞTİ (S-K3-1 = A + S-KS35-6 = A, kullanıcı 03.12.2026: kilitten sonraki Mahsup Et kilitli dönemdeki belgeden yalnız KİLİT ANINDAKİ
+    // açığını alır, kesilen kısım bağsız para gibi en eski açık kaleme): Z1'in satışı (≤K) kilit anında 15.12 bağlı tahsilatla 100 kapalı → mahsup 300 alır, kesilen 100 bağsız (açık borç
+    // yok → avans 100; Z3'te Kasım satışını 200'e indirir — sayılar AYNI). Önceden: Mahsup Et tarihten bağımsız 0. adımda 400 alıyor, bağın 100'ü bağsız kalıyordu. Gecikmiş / açık kalem /
+    // bakiye ikisinde de aynı (yukarıdaki devirli = devirsiz döngüsü). Hangi yanlış kod geçerdi (ders 59): mahsubu kilit sınırına bağlamayan eski kod bu satırda kırmızı.
+    assert.deepEqual(closers, [["offset", 30000], ["linked", 10000]], "devirsizde Z1: kilit anındaki bağlı tahsilat 100 yerinde, mahsup kilit anındaki açığı (300) kadar");
   });
 });

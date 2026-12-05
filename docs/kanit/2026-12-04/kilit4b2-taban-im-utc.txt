@@ -1,0 +1,586 @@
+TAP version 13
+# (node:8557) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:8557) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:8557) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KİLİT TUR 4b-2 — S-KLDK-2 = A: kilitten sonraki iade kilitli dönemdeki faturanın kilit anındaki kapanışını yeniden açmaz
+    # Subtest: kilitli 31.12 (S-KLDK-2 = A): iade 0 alır, 300 bağsız gibi SKF2'ye
+    not ok 1 - kilitli 31.12 (S-KLDK-2 = A): iade 0 alır, 300 bağsız gibi SKF2'ye
+      ---
+      duration_ms: 912.163282
+      type: 'test'
+      location: '/dev/shm/kilit4b2-eski/eski/test/kilit4b2-iade-mahsup-252.test.mjs:65:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+            balance: 60000,
+        +   cardLeft: 30000,
+        +   cardPaid: 30000,
+        -   cardLeft: 60000,
+        -   cardPaid: 0,
+            cardTotal: 60000,
+        +   overdue: 30000,
+        +   skf2: 30000
+        -   overdue: 0,
+        -   skf2: 0
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        skf2: 0
+        cardTotal: 60000
+        cardPaid: 0
+        cardLeft: 60000
+        overdue: 0
+        balance: 60000
+      actual:
+        skf2: 30000
+        cardTotal: 60000
+        cardPaid: 30000
+        cardLeft: 30000
+        overdue: 30000
+        balance: 60000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit4b2-eski/eski/test/kilit4b2-iade-mahsup-252.test.mjs:71:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+# (node:8557) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:8557) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:8557) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kilit İLERİ 12.01 (iadenin günü de kilitli; L = 31.12 — S-T4-1-K = A) → kural sürer
+    not ok 2 - kilit İLERİ 12.01 (iadenin günü de kilitli; L = 31.12 — S-T4-1-K = A) → kural sürer
+      ---
+      duration_ms: 757.079723
+      type: 'test'
+      location: '/dev/shm/kilit4b2-eski/eski/test/kilit4b2-iade-mahsup-252.test.mjs:65:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+            balance: 60000,
+        +   cardLeft: 30000,
+        +   cardPaid: 30000,
+        -   cardLeft: 60000,
+        -   cardPaid: 0,
+            cardTotal: 60000,
+        +   overdue: 30000,
+        +   skf2: 30000
+        -   overdue: 0,
+        -   skf2: 0
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        skf2: 0
+        cardTotal: 60000
+        cardPaid: 0
+        cardLeft: 60000
+        overdue: 0
+        balance: 60000
+      actual:
+        skf2: 30000
+        cardTotal: 60000
+        cardPaid: 30000
+        cardLeft: 30000
+        overdue: 30000
+        balance: 60000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit4b2-eski/eski/test/kilit4b2-iade-mahsup-252.test.mjs:71:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:8557) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: DEĞİŞMEZ — kilit kaldırıldı (KS35-1 = A, kilitsiz eşdeğer): iade faturayı kapatır, bağsız karta
+    ok 3 - DEĞİŞMEZ — kilit kaldırıldı (KS35-1 = A, kilitsiz eşdeğer): iade faturayı kapatır, bağsız karta
+      ---
+      duration_ms: 575.768688
+      type: 'test'
+      ...
+# (node:8557) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: DEĞİŞMEZ — iade kilitten ÖNCE (20.12; L yok): bugünkü bağ (kart yazma yolunda 300'e küçülür)
+    ok 4 - DEĞİŞMEZ — iade kilitten ÖNCE (20.12; L yok): bugünkü bağ (kart yazma yolunda 300'e küçülür)
+      ---
+      duration_ms: 555.462261
+      type: 'test'
+      ...
+    1..4
+not ok 1 - KİLİT TUR 4b-2 — S-KLDK-2 = A: kilitten sonraki iade kilitli dönemdeki faturanın kilit anındaki kapanışını yeniden açmaz
+  ---
+  duration_ms: 2801.770301
+  type: 'suite'
+  location: '/dev/shm/kilit4b2-eski/eski/test/kilit4b2-iade-mahsup-252.test.mjs:63:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:8557) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:8557) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KİLİT TUR 4b-2 — Mahsup Et tek taraflı kilitli dönemde, satış faturasının sayfasından girildi (S-K3-1 = A, S-KS35-6 = A — iki giriş sayfası aynı)
+    # Subtest: S-K3-1 (satış tarafı kilitli): MHF3 0, MHA 0, gecikmiş 0, bakiye 10.000 — takvimde MH kalemi yok (Borç Yaz 31.03 ufkun dışında)
+    not ok 1 - S-K3-1 (satış tarafı kilitli): MHF3 0, MHA 0, gecikmiş 0, bakiye 10.000 — takvimde MH kalemi yok (Borç Yaz 31.03 ufkun dışında)
+      ---
+      duration_ms: 633.463634
+      type: 'test'
+      location: '/dev/shm/kilit4b2-eski/eski/test/kilit4b2-iade-mahsup-252.test.mjs:145:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+            balance: 1000000,
+        +   mha: 1000000,
+        -   mha: 0,
+            mhf1: 0,
+        +   mhf3: 1000000,
+        -   mhf3: 0,
+            overdue: 0,
+            takvim: []
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        mhf1: 0
+        mhf3: 0
+        mha: 0
+        overdue: 0
+        balance: 1000000
+        takvim:
+      actual:
+        mhf1: 0
+        mhf3: 1000000
+        mha: 1000000
+        overdue: 0
+        balance: 1000000
+        takvim:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit4b2-eski/eski/test/kilit4b2-iade-mahsup-252.test.mjs:150:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:8557) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:8557) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: DEĞİŞMEZ — S-K3-1 verisinde kilit kaldırıldı: bugünkü sayılar (kilitsiz eşdeğer)
+    ok 2 - DEĞİŞMEZ — S-K3-1 verisinde kilit kaldırıldı: bugünkü sayılar (kilitsiz eşdeğer)
+      ---
+      duration_ms: 584.316273
+      type: 'test'
+      ...
+# (node:8557) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:8557) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: S-KS35-6 (alış tarafı kilitli, netleşmiş): takvim S1 250 / S2 150; fatura durumu S1 400 / S2 150 / A1 0; gecikmiş 550; bakiye 550
+    not ok 3 - S-KS35-6 (alış tarafı kilitli, netleşmiş): takvim S1 250 / S2 150; fatura durumu S1 400 / S2 150 / A1 0; gecikmiş 550; bakiye 550
+      ---
+      duration_ms: 554.924528
+      type: 'test'
+      location: '/dev/shm/kilit4b2-eski/eski/test/kilit4b2-iade-mahsup-252.test.mjs:167:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+            a1: 0,
+            balance: 55000,
+            overdue: 55000,
+            s1: 40000,
+            s2: 15000,
+            takvim: [
+        +     'invoice 2026-12-20 40000',
+        -     'invoice 2026-12-20 25000',
+              'invoice 2027-01-30 15000'
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        s1: 40000
+        s2: 15000
+        a1: 0
+        overdue: 55000
+        balance: 55000
+        takvim:
+          0: 'invoice 2026-12-20 25000'
+          1: 'invoice 2027-01-30 15000'
+      actual:
+        s1: 40000
+        s2: 15000
+        a1: 0
+        overdue: 55000
+        balance: 55000
+        takvim:
+          0: 'invoice 2026-12-20 40000'
+          1: 'invoice 2027-01-30 15000'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit4b2-eski/eski/test/kilit4b2-iade-mahsup-252.test.mjs:173:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:8557) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: S-KS35-6 sınır (< ↔ ≤): A1 KİLİT GÜNÜNDE (31.12) — kilitli dönemde sayılır, sayılar aynı
+    not ok 4 - S-KS35-6 sınır (< ↔ ≤): A1 KİLİT GÜNÜNDE (31.12) — kilitli dönemde sayılır, sayılar aynı
+      ---
+      duration_ms: 527.280081
+      type: 'test'
+      location: '/dev/shm/kilit4b2-eski/eski/test/kilit4b2-iade-mahsup-252.test.mjs:179:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+            a1: 0,
+            balance: 55000,
+            overdue: 55000,
+            s1: 40000,
+            s2: 15000,
+            takvim: [
+        +     'invoice 2026-12-20 40000',
+        -     'invoice 2026-12-20 25000',
+              'invoice 2027-01-30 15000'
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        s1: 40000
+        s2: 15000
+        a1: 0
+        overdue: 55000
+        balance: 55000
+        takvim:
+          0: 'invoice 2026-12-20 25000'
+          1: 'invoice 2027-01-30 15000'
+      actual:
+        s1: 40000
+        s2: 15000
+        a1: 0
+        overdue: 55000
+        balance: 55000
+        takvim:
+          0: 'invoice 2026-12-20 40000'
+          1: 'invoice 2027-01-30 15000'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit4b2-eski/eski/test/kilit4b2-iade-mahsup-252.test.mjs:184:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:8557) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: S-KS35-6 KISMİ (ikinci veri): A1 kilit anında 50 açık → A1 50 alır, S2 150 alır, kesilen 100 A0'a: A0 200, A1 0, S2 150; bakiye −50
+    ok 5 - S-KS35-6 KISMİ (ikinci veri): A1 kilit anında 50 açık → A1 50 alır, S2 150 alır, kesilen 100 A0'a: A0 200, A1 0, S2 150; bakiye −50
+      ---
+      duration_ms: 560.273477
+      type: 'test'
+      ...
+# (node:8557) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: DEĞİŞMEZ — Mahsup Et silinince kesilen kalem de kalkar (girdiden türer): S1 400 / S2 300 / A1 150; takvim S1 250, S2 300; bakiye 550
+    ok 6 - DEĞİŞMEZ — Mahsup Et silinince kesilen kalem de kalkar (girdiden türer): S1 400 / S2 300 / A1 150; takvim S1 250, S2 300; bakiye 550
+      ---
+      duration_ms: 620.242953
+      type: 'test'
+      ...
+# (node:8557) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: DEĞİŞMEZ — S-KS35-6 verisinde kilit kaldırıldı (kilitsiz eşdeğer): bugünkü sayılar
+    ok 7 - DEĞİŞMEZ — S-KS35-6 verisinde kilit kaldırıldı (kilitsiz eşdeğer): bugünkü sayılar
+      ---
+      duration_ms: 606.982488
+      type: 'test'
+      ...
+    1..7
+not ok 2 - KİLİT TUR 4b-2 — Mahsup Et tek taraflı kilitli dönemde, satış faturasının sayfasından girildi (S-K3-1 = A, S-KS35-6 = A — iki giriş sayfası aynı)
+  ---
+  duration_ms: 4088.557886
+  type: 'suite'
+  location: '/dev/shm/kilit4b2-eski/eski/test/kilit4b2-iade-mahsup-252.test.mjs:144:3'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:8557) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:8557) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KİLİT TUR 4b-2 — Mahsup Et tek taraflı kilitli dönemde, alış faturasının sayfasından girildi (S-K3-1 = A, S-KS35-6 = A — iki giriş sayfası aynı)
+    # Subtest: S-K3-1 (satış tarafı kilitli): MHF3 0, MHA 0, gecikmiş 0, bakiye 10.000 — takvimde MH kalemi yok (Borç Yaz 31.03 ufkun dışında)
+    not ok 1 - S-K3-1 (satış tarafı kilitli): MHF3 0, MHA 0, gecikmiş 0, bakiye 10.000 — takvimde MH kalemi yok (Borç Yaz 31.03 ufkun dışında)
+      ---
+      duration_ms: 678.260889
+      type: 'test'
+      location: '/dev/shm/kilit4b2-eski/eski/test/kilit4b2-iade-mahsup-252.test.mjs:145:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+            balance: 1000000,
+            mha: 0,
+            mhf1: 0,
+        +   mhf3: 1000000,
+        +   overdue: 1000000,
+        +   takvim: [
+        +     'invoice 2027-01-05 1000000'
+        +   ]
+        -   mhf3: 0,
+        -   overdue: 0,
+        -   takvim: []
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        mhf1: 0
+        mhf3: 0
+        mha: 0
+        overdue: 0
+        balance: 1000000
+        takvim:
+      actual:
+        mhf1: 0
+        mhf3: 1000000
+        mha: 0
+        overdue: 1000000
+        balance: 1000000
+        takvim:
+          0: 'invoice 2027-01-05 1000000'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit4b2-eski/eski/test/kilit4b2-iade-mahsup-252.test.mjs:150:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:8557) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: DEĞİŞMEZ — S-K3-1 verisinde kilit kaldırıldı: bugünkü sayılar (kilitsiz eşdeğer)
+    ok 2 - DEĞİŞMEZ — S-K3-1 verisinde kilit kaldırıldı: bugünkü sayılar (kilitsiz eşdeğer)
+      ---
+      duration_ms: 586.97915
+      type: 'test'
+      ...
+# (node:8557) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: S-KS35-6 (alış tarafı kilitli, netleşmiş): takvim S1 250 / S2 150; fatura durumu S1 400 / S2 150 / A1 0; gecikmiş 550; bakiye 550
+    not ok 3 - S-KS35-6 (alış tarafı kilitli, netleşmiş): takvim S1 250 / S2 150; fatura durumu S1 400 / S2 150 / A1 0; gecikmiş 550; bakiye 550
+      ---
+      duration_ms: 508.9184
+      type: 'test'
+      location: '/dev/shm/kilit4b2-eski/eski/test/kilit4b2-iade-mahsup-252.test.mjs:167:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+            a1: 0,
+            balance: 55000,
+            overdue: 55000,
+            s1: 40000,
+            s2: 15000,
+            takvim: [
+        +     'invoice 2026-12-20 40000',
+        -     'invoice 2026-12-20 25000',
+              'invoice 2027-01-30 15000'
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        s1: 40000
+        s2: 15000
+        a1: 0
+        overdue: 55000
+        balance: 55000
+        takvim:
+          0: 'invoice 2026-12-20 25000'
+          1: 'invoice 2027-01-30 15000'
+      actual:
+        s1: 40000
+        s2: 15000
+        a1: 0
+        overdue: 55000
+        balance: 55000
+        takvim:
+          0: 'invoice 2026-12-20 40000'
+          1: 'invoice 2027-01-30 15000'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit4b2-eski/eski/test/kilit4b2-iade-mahsup-252.test.mjs:173:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:8557) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: S-KS35-6 sınır (< ↔ ≤): A1 KİLİT GÜNÜNDE (31.12) — kilitli dönemde sayılır, sayılar aynı
+    not ok 4 - S-KS35-6 sınır (< ↔ ≤): A1 KİLİT GÜNÜNDE (31.12) — kilitli dönemde sayılır, sayılar aynı
+      ---
+      duration_ms: 609.290985
+      type: 'test'
+      location: '/dev/shm/kilit4b2-eski/eski/test/kilit4b2-iade-mahsup-252.test.mjs:179:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+            a1: 0,
+            balance: 55000,
+            overdue: 55000,
+            s1: 40000,
+            s2: 15000,
+            takvim: [
+        +     'invoice 2026-12-20 40000',
+        -     'invoice 2026-12-20 25000',
+              'invoice 2027-01-30 15000'
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        s1: 40000
+        s2: 15000
+        a1: 0
+        overdue: 55000
+        balance: 55000
+        takvim:
+          0: 'invoice 2026-12-20 25000'
+          1: 'invoice 2027-01-30 15000'
+      actual:
+        s1: 40000
+        s2: 15000
+        a1: 0
+        overdue: 55000
+        balance: 55000
+        takvim:
+          0: 'invoice 2026-12-20 40000'
+          1: 'invoice 2027-01-30 15000'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit4b2-eski/eski/test/kilit4b2-iade-mahsup-252.test.mjs:184:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:8557) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: S-KS35-6 KISMİ (ikinci veri): A1 kilit anında 50 açık → A1 50 alır, S2 150 alır, kesilen 100 A0'a: A0 200, A1 0, S2 150; bakiye −50
+    not ok 5 - S-KS35-6 KISMİ (ikinci veri): A1 kilit anında 50 açık → A1 50 alır, S2 150 alır, kesilen 100 A0'a: A0 200, A1 0, S2 150; bakiye −50
+      ---
+      duration_ms: 749.353336
+      type: 'test'
+      location: '/dev/shm/kilit4b2-eski/eski/test/kilit4b2-iade-mahsup-252.test.mjs:189:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+        +   a0: 30000,
+        -   a0: 20000,
+            a1: 0,
+            balance: -5000,
+        +   s2: 25000
+        -   s2: 15000
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        a0: 20000
+        a1: 0
+        s2: 15000
+        balance: -5000
+      actual:
+        a0: 30000
+        a1: 0
+        s2: 25000
+        balance: -5000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kilit4b2-eski/eski/test/kilit4b2-iade-mahsup-252.test.mjs:194:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:8557) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: DEĞİŞMEZ — Mahsup Et silinince kesilen kalem de kalkar (girdiden türer): S1 400 / S2 300 / A1 150; takvim S1 250, S2 300; bakiye 550
+    ok 6 - DEĞİŞMEZ — Mahsup Et silinince kesilen kalem de kalkar (girdiden türer): S1 400 / S2 300 / A1 150; takvim S1 250, S2 300; bakiye 550
+      ---
+      duration_ms: 726.171416
+      type: 'test'
+      ...
+# (node:8557) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: DEĞİŞMEZ — S-KS35-6 verisinde kilit kaldırıldı (kilitsiz eşdeğer): bugünkü sayılar
+    ok 7 - DEĞİŞMEZ — S-KS35-6 verisinde kilit kaldırıldı (kilitsiz eşdeğer): bugünkü sayılar
+      ---
+      duration_ms: 530.264438
+      type: 'test'
+      ...
+    1..7
+not ok 3 - KİLİT TUR 4b-2 — Mahsup Et tek taraflı kilitli dönemde, alış faturasının sayfasından girildi (S-K3-1 = A, S-KS35-6 = A — iki giriş sayfası aynı)
+  ---
+  duration_ms: 4389.976525
+  type: 'suite'
+  location: '/dev/shm/kilit4b2-eski/eski/test/kilit4b2-iade-mahsup-252.test.mjs:144:3'
+  failureType: 'subtestsFailed'
+  error: '4 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..3
+# tests 18
+# suites 3
+# pass 9
+# fail 9
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11722.352793

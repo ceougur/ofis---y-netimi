@@ -1,0 +1,10 @@
+ok 1 - P3 bağın kilit sınırı kartın tuttuğu kısmı düşmesin (G3 — 28 = A + S255 = A) — YAKALANDI (kırmızı test 3 / 5)
+ok 2 - T10 aynı günü düzelten öteki fiş 'daha geç' sayılsın (> yerine ≥) — YAKALANDI (kırmızı test 4 / 101)
+ok 3 - T11 ipucu metni yalnız ilk adımı yazsın — YAKALANDI (kırmızı test 5 / 101)
+ok 4 - V3 Mahsup Et'in kesilen kısmı karşı (kilitsiz) belgede de kesilsin (karşı belgede açık kalır) — YAKALANDI (kırmızı test 8 / 18)
+ok 5 - V4 Mahsup Et'in kesilen kısmı bağsız para kalemi olmasın (kaybolur) — YAKALANDI (kırmızı test 8 / 18)
+ok 6 - W12 devirli dosyada kesilen kısım bağsız para kalemi olmasın (kaybolur) — YAKALANDI (kırmızı test 8 / 24)
+ok 7 - W13 devirli dosyada kesilen kalem ≤K tarafın yönünde değil kilitsiz tarafın yönünde olsun — YAKALANDI (kırmızı test 1 / 24)
+# tests 7
+# pass 7
+# fail 0

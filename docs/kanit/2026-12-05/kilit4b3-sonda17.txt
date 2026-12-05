@@ -1,0 +1,9 @@
+=== /home/user/ofis---y-netimi/.claude/worktrees/agent-a7e7316409311f3c0 05:36:30 yük 3.39 5.91 5.08
+    # SONDA17 işaret 1 · kilit konduktan sonra {"dbTotal":60000,"dbItems":[30000,30000],"total":60000,"paid":30000,"remaining":30000,"items":[["2027-02-01",30000,30000],["2027-04-01",30000,0]],"fOpen":30000,"overdue":0,"balance":30000} · tahsilat düzenlemesinden sonra {"dbTotal":90000,"dbItems":[30000,60000],"total":90000,"paid":75000,"remaining":15000,"items":[["2027-02-01",30000,30000],["2027-04-01",60000,45000]],"fOpen":15000,"overdue":0,"balance":15000}
+# pass 1
+# fail 0
+=== /dev/shm/kilit4b3-eski 05:40:31 yük 1.73 3.48 4.26
+    # SONDA17 işaret null · kilit konduktan sonra {"dbTotal":60000,"dbItems":[30000,30000],"total":60000,"paid":30000,"remaining":30000,"items":[["2027-02-01",30000,30000],["2027-04-01",30000,0]],"fOpen":30000,"overdue":0,"balance":30000} · tahsilat düzenlemesinden sonra {"dbTotal":60000,"dbItems":[30000,30000],"total":60000,"paid":45000,"remaining":15000,"items":[["2027-02-01",30000,30000],["2027-04-01",30000,15000]],"fOpen":15000,"overdue":0,"balance":15000}
+# pass 1
+# fail 0
+SONDA BITTI

@@ -1,0 +1,286 @@
+HIZ KİLİT TUR 4b-3 · nproc 4 · 04:46:51 · taban 3905bf94b · yeni 74285ad18
+{"K":"2026-12-31","today":"2027-01-10","taslak":424,"taslakSilinemedi":0,"mahsupYazildi":51,"onIzleme":"done","durdurur":[]}
+hazırlık çıkış 0 · 04:51:33
+özel kilit bekleniyor 04:51:33
+özel kilit alındı 05:01:55 · yük 1.84 2.97 3.54
+=== devirsiz 1 taban · 05:01:55 · yük 1.84 2.97 3.54
+kod /dev/shm/kilit4b3-eski · veri /dev/shm/kilit4b3-veri · kip devirsiz · yük (başta) 1.84 2.97 3.54
+açılış 15945 ms
+veri: 1484 cari, 102295 cari satırı, 33602 fatura, 13992 kart, 0 mahsup; taksitli satış invoice-4f2f14db-39d3-4fd6-9d21-6afd7a9f8a94 2026-09-13 kart plan-d359dff7-b84e-4dea-9fab-dccda88db10e cari account-2754fed8-e0cc-4b52-b679-973952fecc98
+  devir ön izleme (devirsiz, borc-alacak): done · 12682.3 ms · olay döngüsü en çok 103.5 ms · durdurur 0 · mahsup ayırımı 0
+kilitsiz tur 1 · yük 1.64 2.81 3.47
+  kilitsiz Açık Faturalar (pay=open): 200 · 373.7 ms · olay döngüsü en çok 0 ms
+  kilitsiz taksit kartı: 200 · 2.3 ms · olay döngüsü en çok 0 ms
+  kilitsiz fatura kartı: 200 · 41.7 ms · olay döngüsü en çok 0 ms
+  kilitsiz cari kartı: 200 · 140.4 ms · olay döngüsü en çok 0 ms
+kilitsiz tur 2 · yük 1.64 2.81 3.47
+  kilitsiz Açık Faturalar (pay=open): 200 · 352.7 ms · olay döngüsü en çok 0 ms
+  kilitsiz taksit kartı: 200 · 1.5 ms · olay döngüsü en çok 0 ms
+  kilitsiz fatura kartı: 200 · 12.7 ms · olay döngüsü en çok 0 ms
+  kilitsiz cari kartı: 200 · 124.3 ms · olay döngüsü en çok 0 ms
+kilitsiz tur 3 · yük 1.64 2.81 3.47
+  kilitsiz Açık Faturalar (pay=open): 200 · 354.2 ms · olay döngüsü en çok 0 ms
+  kilitsiz taksit kartı: 200 · 1.5 ms · olay döngüsü en çok 0 ms
+  kilitsiz fatura kartı: 200 · 12.4 ms · olay döngüsü en çok 0 ms
+  kilitsiz cari kartı: 200 · 122.5 ms · olay döngüsü en çok 0 ms
+kilit 31.12.2026: 200 · dondurma 1208 ms
+kilitli tur 1 · yük 1.59 2.78 3.45
+  kilitli Açık Faturalar (pay=open): 200 · 7999.7 ms · olay döngüsü en çok 0 ms
+  kilitli taksit kartı: 200 · 1.8 ms · olay döngüsü en çok 0 ms
+  kilitli fatura kartı: 200 · 13.2 ms · olay döngüsü en çok 0 ms
+  kilitli cari kartı: 200 · 130.1 ms · olay döngüsü en çok 0 ms
+  kilitli YAZIM bağlı iade (kilitli taksitli satışa): 200 · 176.4 ms · olay döngüsü en çok 0 ms
+  kilitli YAZIM kart tahsilatı düzenle: 200 · 730 ms · olay döngüsü en çok 0 ms
+kilitli tur 2 · yük 1.50 2.72 3.43
+  kilitli Açık Faturalar (pay=open): 200 · 399.4 ms · olay döngüsü en çok 0 ms
+  kilitli taksit kartı: 200 · 1.9 ms · olay döngüsü en çok 0 ms
+  kilitli fatura kartı: 200 · 36.8 ms · olay döngüsü en çok 0 ms
+  kilitli cari kartı: 200 · 151.3 ms · olay döngüsü en çok 0 ms
+  kilitli YAZIM bağlı iade (kilitli taksitli satışa): 200 · 169.2 ms · olay döngüsü en çok 167.6 ms
+  kilitli YAZIM kart tahsilatı düzenle: 200 · 780.6 ms · olay döngüsü en çok 779.1 ms
+kilitli tur 3 · yük 1.46 2.69 3.41
+  kilitli Açık Faturalar (pay=open): 200 · 423.3 ms · olay döngüsü en çok 0 ms
+  kilitli taksit kartı: 200 · 1.6 ms · olay döngüsü en çok 0 ms
+  kilitli fatura kartı: 200 · 35 ms · olay döngüsü en çok 0 ms
+  kilitli cari kartı: 200 · 130.4 ms · olay döngüsü en çok 0 ms
+  kilitli YAZIM bağlı iade (kilitli taksitli satışa): 200 · 147 ms · olay döngüsü en çok 0 ms
+  kilitli YAZIM kart tahsilatı düzenle: 200 · 742 ms · olay döngüsü en çok 0 ms
+yük (sonda) 1.46 2.69 3.41
+çıkış 0 · sonda yük 1.46 2.69 3.41
+=== devirsiz 2 yeni · 05:02:48 · yük 1.46 2.69 3.41
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-a7e7316409311f3c0 · veri /dev/shm/kilit4b3-veri · kip devirsiz · yük (başta) 1.46 2.69 3.41
+açılış 15480 ms
+veri: 1484 cari, 102295 cari satırı, 33602 fatura, 13992 kart, 0 mahsup; taksitli satış invoice-4f2f14db-39d3-4fd6-9d21-6afd7a9f8a94 2026-09-13 kart plan-d359dff7-b84e-4dea-9fab-dccda88db10e cari account-2754fed8-e0cc-4b52-b679-973952fecc98
+  devir ön izleme (devirsiz, borc-alacak): done · 13463.4 ms · olay döngüsü en çok 123.7 ms · durdurur 0 · mahsup ayırımı 0
+kilitsiz tur 1 · yük 1.51 2.59 3.35
+  kilitsiz Açık Faturalar (pay=open): 200 · 481.5 ms · olay döngüsü en çok 0 ms
+  kilitsiz taksit kartı: 200 · 2.6 ms · olay döngüsü en çok 0 ms
+  kilitsiz fatura kartı: 200 · 43.1 ms · olay döngüsü en çok 0 ms
+  kilitsiz cari kartı: 200 · 144 ms · olay döngüsü en çok 0 ms
+kilitsiz tur 2 · yük 1.51 2.59 3.35
+  kilitsiz Açık Faturalar (pay=open): 200 · 424.4 ms · olay döngüsü en çok 0 ms
+  kilitsiz taksit kartı: 200 · 2.2 ms · olay döngüsü en çok 0 ms
+  kilitsiz fatura kartı: 200 · 16.9 ms · olay döngüsü en çok 0 ms
+  kilitsiz cari kartı: 200 · 170.1 ms · olay döngüsü en çok 0 ms
+kilitsiz tur 3 · yük 1.51 2.59 3.35
+  kilitsiz Açık Faturalar (pay=open): 200 · 483.4 ms · olay döngüsü en çok 0 ms
+  kilitsiz taksit kartı: 200 · 2.2 ms · olay döngüsü en çok 0 ms
+  kilitsiz fatura kartı: 200 · 16.7 ms · olay döngüsü en çok 0 ms
+  kilitsiz cari kartı: 200 · 165.4 ms · olay döngüsü en çok 0 ms
+kilit 31.12.2026: 200 · dondurma 1242 ms
+kilitli tur 1 · yük 1.43 2.54 3.33
+  kilitli Açık Faturalar (pay=open): 200 · 8362.5 ms · olay döngüsü en çok 0 ms
+  kilitli taksit kartı: 200 · 1.9 ms · olay döngüsü en çok 0 ms
+  kilitli fatura kartı: 200 · 12.8 ms · olay döngüsü en çok 0 ms
+  kilitli cari kartı: 200 · 128.1 ms · olay döngüsü en çok 0 ms
+  kilitli YAZIM bağlı iade (kilitli taksitli satışa): 200 · 202.6 ms · olay döngüsü en çok 0 ms
+  kilitli YAZIM kart tahsilatı düzenle: 200 · 857 ms · olay döngüsü en çok 0 ms
+kilitli tur 2 · yük 1.44 2.50 3.31
+  kilitli Açık Faturalar (pay=open): 200 · 537 ms · olay döngüsü en çok 0 ms
+  kilitli taksit kartı: 200 · 3.2 ms · olay döngüsü en çok 0 ms
+  kilitli fatura kartı: 200 · 53.6 ms · olay döngüsü en çok 0 ms
+  kilitli cari kartı: 200 · 189.7 ms · olay döngüsü en çok 0 ms
+  kilitli YAZIM bağlı iade (kilitli taksitli satışa): 200 · 212 ms · olay döngüsü en çok 0 ms
+  kilitli YAZIM kart tahsilatı düzenle: 200 · 787.2 ms · olay döngüsü en çok 0 ms
+kilitli tur 3 · yük 1.44 2.50 3.31
+  kilitli Açık Faturalar (pay=open): 200 · 442.5 ms · olay döngüsü en çok 0 ms
+  kilitli taksit kartı: 200 · 2.3 ms · olay döngüsü en çok 0 ms
+  kilitli fatura kartı: 200 · 36.3 ms · olay döngüsü en çok 35.5 ms
+  kilitli cari kartı: 200 · 150.8 ms · olay döngüsü en çok 0 ms
+  kilitli YAZIM bağlı iade (kilitli taksitli satışa): 200 · 196.3 ms · olay döngüsü en çok 0 ms
+  kilitli YAZIM kart tahsilatı düzenle: 200 · 749.7 ms · olay döngüsü en çok 0 ms
+yük (sonda) 1.41 2.48 3.30
+çıkış 0 · sonda yük 1.41 2.48 3.30
+=== devirsiz 3 yeni · 05:03:43 · yük 1.41 2.48 3.30
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-a7e7316409311f3c0 · veri /dev/shm/kilit4b3-veri · kip devirsiz · yük (başta) 1.41 2.48 3.30
+açılış 15262 ms
+veri: 1484 cari, 102295 cari satırı, 33602 fatura, 13992 kart, 0 mahsup; taksitli satış invoice-4f2f14db-39d3-4fd6-9d21-6afd7a9f8a94 2026-09-13 kart plan-d359dff7-b84e-4dea-9fab-dccda88db10e cari account-2754fed8-e0cc-4b52-b679-973952fecc98
+  devir ön izleme (devirsiz, borc-alacak): done · 13242.8 ms · olay döngüsü en çok 116.7 ms · durdurur 0 · mahsup ayırımı 0
+kilitsiz tur 1 · yük 1.25 2.33 3.22
+  kilitsiz Açık Faturalar (pay=open): 200 · 457.1 ms · olay döngüsü en çok 0 ms
+  kilitsiz taksit kartı: 200 · 2.6 ms · olay döngüsü en çok 0 ms
+  kilitsiz fatura kartı: 200 · 47.6 ms · olay döngüsü en çok 0 ms
+  kilitsiz cari kartı: 200 · 179.7 ms · olay döngüsü en çok 0 ms
+kilitsiz tur 2 · yük 1.25 2.33 3.22
+  kilitsiz Açık Faturalar (pay=open): 200 · 439.5 ms · olay döngüsü en çok 0 ms
+  kilitsiz taksit kartı: 200 · 1.9 ms · olay döngüsü en çok 0 ms
+  kilitsiz fatura kartı: 200 · 14.6 ms · olay döngüsü en çok 0 ms
+  kilitsiz cari kartı: 200 · 139.1 ms · olay döngüsü en çok 0 ms
+kilitsiz tur 3 · yük 1.25 2.33 3.22
+  kilitsiz Açık Faturalar (pay=open): 200 · 378.3 ms · olay döngüsü en çok 0 ms
+  kilitsiz taksit kartı: 200 · 1.7 ms · olay döngüsü en çok 0 ms
+  kilitsiz fatura kartı: 200 · 14.4 ms · olay döngüsü en çok 0 ms
+  kilitsiz cari kartı: 200 · 137.9 ms · olay döngüsü en çok 0 ms
+kilit 31.12.2026: 200 · dondurma 1011 ms
+kilitli tur 1 · yük 1.28 2.31 3.20
+  kilitli Açık Faturalar (pay=open): 200 · 8173.7 ms · olay döngüsü en çok 0 ms
+  kilitli taksit kartı: 200 · 1.8 ms · olay döngüsü en çok 0 ms
+  kilitli fatura kartı: 200 · 13 ms · olay döngüsü en çok 0 ms
+  kilitli cari kartı: 200 · 125.3 ms · olay döngüsü en çok 0 ms
+  kilitli YAZIM bağlı iade (kilitli taksitli satışa): 200 · 168.6 ms · olay döngüsü en çok 0 ms
+  kilitli YAZIM kart tahsilatı düzenle: 200 · 725.7 ms · olay döngüsü en çok 0 ms
+kilitli tur 2 · yük 1.24 2.26 3.18
+  kilitli Açık Faturalar (pay=open): 200 · 405.9 ms · olay döngüsü en çok 0 ms
+  kilitli taksit kartı: 200 · 1.8 ms · olay döngüsü en çok 0 ms
+  kilitli fatura kartı: 200 · 32.6 ms · olay döngüsü en çok 0 ms
+  kilitli cari kartı: 200 · 132.7 ms · olay döngüsü en çok 0 ms
+  kilitli YAZIM bağlı iade (kilitli taksitli satışa): 200 · 153.6 ms · olay döngüsü en çok 0 ms
+  kilitli YAZIM kart tahsilatı düzenle: 200 · 735 ms · olay döngüsü en çok 0 ms
+kilitli tur 3 · yük 1.24 2.26 3.18
+  kilitli Açık Faturalar (pay=open): 200 · 489.3 ms · olay döngüsü en çok 487.8 ms
+  kilitli taksit kartı: 200 · 1.9 ms · olay döngüsü en çok 0 ms
+  kilitli fatura kartı: 200 · 36.2 ms · olay döngüsü en çok 0 ms
+  kilitli cari kartı: 200 · 152.1 ms · olay döngüsü en çok 0 ms
+  kilitli YAZIM bağlı iade (kilitli taksitli satışa): 200 · 166.8 ms · olay döngüsü en çok 165.2 ms
+  kilitli YAZIM kart tahsilatı düzenle: 200 · 764.2 ms · olay döngüsü en çok 762.8 ms
+yük (sonda) 1.22 2.24 3.17
+çıkış 0 · sonda yük 1.22 2.24 3.17
+=== devirsiz 4 taban · 05:04:35 · yük 1.22 2.24 3.17
+kod /dev/shm/kilit4b3-eski · veri /dev/shm/kilit4b3-veri · kip devirsiz · yük (başta) 1.22 2.24 3.17
+açılış 16000 ms
+veri: 1484 cari, 102295 cari satırı, 33602 fatura, 13992 kart, 0 mahsup; taksitli satış invoice-4f2f14db-39d3-4fd6-9d21-6afd7a9f8a94 2026-09-13 kart plan-d359dff7-b84e-4dea-9fab-dccda88db10e cari account-2754fed8-e0cc-4b52-b679-973952fecc98
+  devir ön izleme (devirsiz, borc-alacak): done · 14482.1 ms · olay döngüsü en çok 165.9 ms · durdurur 0 · mahsup ayırımı 0
+kilitsiz tur 1 · yük 1.33 2.17 3.11
+  kilitsiz Açık Faturalar (pay=open): 200 · 467.4 ms · olay döngüsü en çok 0 ms
+  kilitsiz taksit kartı: 200 · 3 ms · olay döngüsü en çok 0 ms
+  kilitsiz fatura kartı: 200 · 53.3 ms · olay döngüsü en çok 52.2 ms
+  kilitsiz cari kartı: 200 · 180.7 ms · olay döngüsü en çok 0 ms
+kilitsiz tur 2 · yük 1.33 2.17 3.11
+  kilitsiz Açık Faturalar (pay=open): 200 · 395.2 ms · olay döngüsü en çok 0 ms
+  kilitsiz taksit kartı: 200 · 1.9 ms · olay döngüsü en çok 0 ms
+  kilitsiz fatura kartı: 200 · 17.8 ms · olay döngüsü en çok 0 ms
+  kilitsiz cari kartı: 200 · 147.6 ms · olay döngüsü en çok 0 ms
+kilitsiz tur 3 · yük 1.33 2.17 3.11
+  kilitsiz Açık Faturalar (pay=open): 200 · 397.9 ms · olay döngüsü en çok 0 ms
+  kilitsiz taksit kartı: 200 · 1.9 ms · olay döngüsü en çok 0 ms
+  kilitsiz fatura kartı: 200 · 14.4 ms · olay döngüsü en çok 0 ms
+  kilitsiz cari kartı: 200 · 143.5 ms · olay döngüsü en çok 0 ms
+kilit 31.12.2026: 200 · dondurma 1567 ms
+kilitli tur 1 · yük 1.35 2.15 3.10
+  kilitli Açık Faturalar (pay=open): 200 · 8143.8 ms · olay döngüsü en çok 0 ms
+  kilitli taksit kartı: 200 · 2.3 ms · olay döngüsü en çok 0 ms
+  kilitli fatura kartı: 200 · 17.3 ms · olay döngüsü en çok 16.3 ms
+  kilitli cari kartı: 200 · 172.2 ms · olay döngüsü en çok 0 ms
+  kilitli YAZIM bağlı iade (kilitli taksitli satışa): 200 · 244.9 ms · olay döngüsü en çok 0 ms
+  kilitli YAZIM kart tahsilatı düzenle: 200 · 896.3 ms · olay döngüsü en çok 0 ms
+kilitli tur 2 · yük 1.38 2.12 3.08
+  kilitli Açık Faturalar (pay=open): 200 · 467.1 ms · olay döngüsü en çok 0 ms
+  kilitli taksit kartı: 200 · 2.2 ms · olay döngüsü en çok 0 ms
+  kilitli fatura kartı: 200 · 41 ms · olay döngüsü en çok 0 ms
+  kilitli cari kartı: 200 · 183.8 ms · olay döngüsü en çok 0 ms
+  kilitli YAZIM bağlı iade (kilitli taksitli satışa): 200 · 201.4 ms · olay döngüsü en çok 0 ms
+  kilitli YAZIM kart tahsilatı düzenle: 200 · 925.9 ms · olay döngüsü en çok 0 ms
+kilitli tur 3 · yük 1.38 2.12 3.08
+  kilitli Açık Faturalar (pay=open): 200 · 494.3 ms · olay döngüsü en çok 492.6 ms
+  kilitli taksit kartı: 200 · 2.5 ms · olay döngüsü en çok 0 ms
+  kilitli fatura kartı: 200 · 40.9 ms · olay döngüsü en çok 39.9 ms
+  kilitli cari kartı: 200 · 169.2 ms · olay döngüsü en çok 0 ms
+  kilitli YAZIM bağlı iade (kilitli taksitli satışa): 200 · 191.2 ms · olay döngüsü en çok 0 ms
+  kilitli YAZIM kart tahsilatı düzenle: 200 · 849.1 ms · olay döngüsü en çok 0 ms
+yük (sonda) 1.35 2.11 3.07
+çıkış 0 · sonda yük 1.35 2.11 3.07
+=== devir (takaslı) 1 taban · 05:05:32 · yük 1.35 2.11 3.07
+devir çıkış 0 · toplam 57246 enÇok 295 iş done [('on-izleme', 14162, 110), ('ana:baslat', 378, 101), ('ana:yedek', 579, 295), ('ana:alan-denetimi', 0, 0), ('isParcacigi:kopya', 1082, 10), ('isParcacigi:plan', 15511, 13), ('isParcacigi:arsiv', 6238, 13), ('isParcacigi:yeni-yil', 2837, 11), ('isParcacigi:degismez+rapor', 14823, 14), ('ana:sonuc+ozet', 1120, 30), ('ana:takas-kapat->', 2, 0), ('ana:takas-hazirlik->', 0, 0), ('ana:takas-sahipsiz->', 0, 0), ('ana:takas-arsiv->', 3, 0), ('ana:takas-kayit->', 9, 0), ('ana:takas-rapor->', 495, 20)]
+=== devirli 1 taban · 05:06:46 · yük 1.32 1.93 2.93
+kod /dev/shm/kilit4b3-eski · veri /dev/shm/kilit4b3-veri · kip devirli · yük (başta) 1.32 1.93 2.93
+açılış 4680 ms
+veri (devirli): 1484 cari, 21513 cari satırı (18545 devir kalemi), 0 fatura; ölçülen cari account-caf2ff1d-4d85-4508-a41f-248ddfae844d (37 devir kalemi)
+devirli tur 1 · yük 1.37 1.93 2.92
+  devirli Açık Faturalar (pay=open): 200 · 5.7 ms · olay döngüsü en çok 0 ms
+  devirli cari kartı: 200 · 19.4 ms · olay döngüsü en çok 0 ms
+  devirli cari ekstre: 404 · 4.2 ms · olay döngüsü en çok 0 ms
+  devirli Vade Takip: 200 · 860.2 ms · olay döngüsü en çok 842 ms
+  devirli takvim / zil: 200 · 1285.7 ms · olay döngüsü en çok 1020.3 ms
+devirli tur 2 · yük 1.37 1.93 2.92
+  devirli Açık Faturalar (pay=open): 200 · 3.6 ms · olay döngüsü en çok 0 ms
+  devirli cari kartı: 200 · 15.5 ms · olay döngüsü en çok 0 ms
+  devirli cari ekstre: 404 · 2.8 ms · olay döngüsü en çok 0 ms
+  devirli Vade Takip: 200 · 773.2 ms · olay döngüsü en çok 7.1 ms
+  devirli takvim / zil: 200 · 226.6 ms · olay döngüsü en çok 38.6 ms
+devirli tur 3 · yük 1.37 1.93 2.92
+  devirli Açık Faturalar (pay=open): 200 · 2.3 ms · olay döngüsü en çok 0 ms
+  devirli cari kartı: 200 · 13 ms · olay döngüsü en çok 0 ms
+  devirli cari ekstre: 404 · 1.3 ms · olay döngüsü en çok 0 ms
+  devirli Vade Takip: 200 · 710.3 ms · olay döngüsü en çok 0 ms
+  devirli takvim / zil: 200 · 292.4 ms · olay döngüsü en çok 42.6 ms
+yük (sonda) 1.34 1.92 2.91
+çıkış 0 · sonda yük 1.34 1.92 2.91
+=== devir (takaslı) 2 yeni · 05:06:56 · yük 1.34 1.92 2.91
+devir çıkış 0 · toplam 57142 enÇok 288 iş done [('on-izleme', 13860, 128), ('ana:baslat', 469, 103), ('ana:yedek', 650, 288), ('ana:alan-denetimi', 0, 0), ('isParcacigi:kopya', 509, 11), ('isParcacigi:plan', 15332, 14), ('isParcacigi:arsiv', 6550, 14), ('isParcacigi:yeni-yil', 2769, 11), ('isParcacigi:degismez+rapor', 15316, 13), ('ana:sonuc+ozet', 1148, 33), ('ana:takas-kapat->', 4, 0), ('ana:takas-hazirlik->', 0, 0), ('ana:takas-sahipsiz->', 0, 0), ('ana:takas-arsiv->', 4, 0), ('ana:takas-kayit->', 8, 0), ('ana:takas-rapor->', 515, 20)]
+=== devirli 2 yeni · 05:08:13 · yük 1.44 1.85 2.81
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-a7e7316409311f3c0 · veri /dev/shm/kilit4b3-veri · kip devirli · yük (başta) 1.44 1.85 2.81
+açılış 4461 ms
+veri (devirli): 1484 cari, 21513 cari satırı (18545 devir kalemi), 0 fatura; ölçülen cari account-caf2ff1d-4d85-4508-a41f-248ddfae844d (37 devir kalemi)
+devirli tur 1 · yük 1.41 1.84 2.80
+  devirli Açık Faturalar (pay=open): 200 · 5.1 ms · olay döngüsü en çok 0 ms
+  devirli cari kartı: 200 · 14.4 ms · olay döngüsü en çok 0 ms
+  devirli cari ekstre: 404 · 3.9 ms · olay döngüsü en çok 0 ms
+  devirli Vade Takip: 200 · 761.1 ms · olay döngüsü en çok 4.2 ms
+  devirli takvim / zil: 200 · 1148.8 ms · olay döngüsü en çok 919.1 ms
+devirli tur 2 · yük 1.38 1.82 2.79
+  devirli Açık Faturalar (pay=open): 200 · 2.8 ms · olay döngüsü en çok 0 ms
+  devirli cari kartı: 200 · 13.3 ms · olay döngüsü en çok 0 ms
+  devirli cari ekstre: 404 · 2.1 ms · olay döngüsü en çok 0 ms
+  devirli Vade Takip: 200 · 772.5 ms · olay döngüsü en çok 6.3 ms
+  devirli takvim / zil: 200 · 198.9 ms · olay döngüsü en çok 36.1 ms
+devirli tur 3 · yük 1.38 1.82 2.79
+  devirli Açık Faturalar (pay=open): 200 · 2.2 ms · olay döngüsü en çok 0 ms
+  devirli cari kartı: 200 · 11.9 ms · olay döngüsü en çok 0 ms
+  devirli cari ekstre: 404 · 1.2 ms · olay döngüsü en çok 0 ms
+  devirli Vade Takip: 200 · 730.6 ms · olay döngüsü en çok 0 ms
+  devirli takvim / zil: 200 · 238.1 ms · olay döngüsü en çok 39.6 ms
+yük (sonda) 1.38 1.82 2.79
+çıkış 0 · sonda yük 1.38 1.82 2.79
+=== devir (takaslı) 3 yeni · 05:08:23 · yük 1.38 1.82 2.79
+devir çıkış 0 · toplam 55358 enÇok 252 iş done [('on-izleme', 14039, 133), ('ana:baslat', 425, 121), ('ana:yedek', 611, 252), ('ana:alan-denetimi', 0, 0), ('isParcacigi:kopya', 660, 10), ('isParcacigi:plan', 14237, 12), ('isParcacigi:arsiv', 6308, 14), ('isParcacigi:yeni-yil', 2446, 11), ('isParcacigi:degismez+rapor', 14972, 12), ('ana:sonuc+ozet', 1118, 34), ('ana:takas-kapat->', 1, 0), ('ana:takas-hazirlik->', 0, 0), ('ana:takas-sahipsiz->', 0, 0), ('ana:takas-arsiv->', 3, 0), ('ana:takas-kayit->', 7, 0), ('ana:takas-rapor->', 512, 27)]
+=== devirli 3 yeni · 05:09:36 · yük 1.23 1.67 2.66
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-a7e7316409311f3c0 · veri /dev/shm/kilit4b3-veri · kip devirli · yük (başta) 1.23 1.67 2.66
+açılış 5039 ms
+veri (devirli): 1484 cari, 21513 cari satırı (18545 devir kalemi), 0 fatura; ölçülen cari account-caf2ff1d-4d85-4508-a41f-248ddfae844d (37 devir kalemi)
+devirli tur 1 · yük 1.22 1.66 2.65
+  devirli Açık Faturalar (pay=open): 200 · 4.8 ms · olay döngüsü en çok 0 ms
+  devirli cari kartı: 200 · 14.1 ms · olay döngüsü en çok 0 ms
+  devirli cari ekstre: 404 · 3.9 ms · olay döngüsü en çok 0 ms
+  devirli Vade Takip: 200 · 780.1 ms · olay döngüsü en çok 761.3 ms
+  devirli takvim / zil: 200 · 1178.4 ms · olay döngüsü en çok 934.3 ms
+devirli tur 2 · yük 1.22 1.66 2.65
+  devirli Açık Faturalar (pay=open): 200 · 3.5 ms · olay döngüsü en çok 0 ms
+  devirli cari kartı: 200 · 12.8 ms · olay döngüsü en çok 0 ms
+  devirli cari ekstre: 404 · 2 ms · olay döngüsü en çok 0 ms
+  devirli Vade Takip: 200 · 718.9 ms · olay döngüsü en çok 5.8 ms
+  devirli takvim / zil: 200 · 196.8 ms · olay döngüsü en çok 35.1 ms
+devirli tur 3 · yük 1.20 1.65 2.64
+  devirli Açık Faturalar (pay=open): 200 · 2.2 ms · olay döngüsü en çok 0 ms
+  devirli cari kartı: 200 · 11.6 ms · olay döngüsü en çok 0 ms
+  devirli cari ekstre: 404 · 1.1 ms · olay döngüsü en çok 0 ms
+  devirli Vade Takip: 200 · 687.3 ms · olay döngüsü en çok 0 ms
+  devirli takvim / zil: 200 · 240.6 ms · olay döngüsü en çok 41.3 ms
+yük (sonda) 1.20 1.65 2.64
+çıkış 0 · sonda yük 1.20 1.65 2.64
+=== devir (takaslı) 4 taban · 05:09:47 · yük 1.20 1.65 2.64
+devir çıkış 0 · toplam 54552 enÇok 298 iş done [('on-izleme', 13752, 118), ('ana:baslat', 440, 128), ('ana:yedek', 583, 298), ('ana:alan-denetimi', 0, 0), ('isParcacigi:kopya', 590, 10), ('isParcacigi:plan', 14617, 17), ('isParcacigi:arsiv', 6318, 17), ('isParcacigi:yeni-yil', 2384, 11), ('isParcacigi:degismez+rapor', 14324, 15), ('ana:sonuc+ozet', 1140, 45), ('ana:takas-kapat->', 1, 0), ('ana:takas-hazirlik->', 0, 0), ('ana:takas-sahipsiz->', 0, 0), ('ana:takas-arsiv->', 3, 0), ('ana:takas-kayit->', 7, 0), ('ana:takas-rapor->', 383, 19)]
+=== devirli 4 taban · 05:10:59 · yük 1.45 1.61 2.55
+kod /dev/shm/kilit4b3-eski · veri /dev/shm/kilit4b3-veri · kip devirli · yük (başta) 1.45 1.61 2.55
+açılış 4790 ms
+veri (devirli): 1484 cari, 21513 cari satırı (18545 devir kalemi), 0 fatura; ölçülen cari account-caf2ff1d-4d85-4508-a41f-248ddfae844d (37 devir kalemi)
+devirli tur 1 · yük 1.41 1.60 2.54
+  devirli Açık Faturalar (pay=open): 200 · 6.2 ms · olay döngüsü en çok 0 ms
+  devirli cari kartı: 200 · 16.7 ms · olay döngüsü en çok 15.1 ms
+  devirli cari ekstre: 404 · 4.1 ms · olay döngüsü en çok 0 ms
+  devirli Vade Takip: 200 · 773.9 ms · olay döngüsü en çok 753.4 ms
+  devirli takvim / zil: 200 · 1239 ms · olay döngüsü en çok 992.5 ms
+devirli tur 2 · yük 1.38 1.58 2.54
+  devirli Açık Faturalar (pay=open): 200 · 3.6 ms · olay döngüsü en çok 0 ms
+  devirli cari kartı: 200 · 17.4 ms · olay döngüsü en çok 0 ms
+  devirli cari ekstre: 404 · 2.9 ms · olay döngüsü en çok 0 ms
+  devirli Vade Takip: 200 · 823.5 ms · olay döngüsü en çok 799 ms
+  devirli takvim / zil: 200 · 234.7 ms · olay döngüsü en çok 54.1 ms
+devirli tur 3 · yük 1.38 1.58 2.54
+  devirli Açık Faturalar (pay=open): 200 · 2.6 ms · olay döngüsü en çok 0 ms
+  devirli cari kartı: 200 · 15.7 ms · olay döngüsü en çok 0 ms
+  devirli cari ekstre: 404 · 1.7 ms · olay döngüsü en çok 0 ms
+  devirli Vade Takip: 200 · 785.1 ms · olay döngüsü en çok 0 ms
+  devirli takvim / zil: 200 · 237.4 ms · olay döngüsü en çok 38.6 ms
+yük (sonda) 1.38 1.58 2.54
+çıkış 0 · sonda yük 1.38 1.58 2.54
+bitti 05:11:09

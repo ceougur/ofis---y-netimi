@@ -1,0 +1,41 @@
+(node:25168) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TZ Europe/Istanbul · kod /dev/shm/kilit4b3-eski
+(node:25168) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✗ veri tabanı: kart 900, üç taksit 300 (600 · [["2027-02-01",300],["2027-04-01",300]])
+  ✗ veri tabanı: iade 2.5.2 işaretli
+
+■ 1 Taksit kartı (fatura F'nin kendi kartı)
+  satırlar: [["1.","01.02.2027","₺300,00","₺300,00","₺0,00","Ödendi","✎×"],["2.","01.04.202776 gün kaldı","₺300,00","","₺300,00","Bekliyor","₺✎×"]]
+  ✗ ekranda üç taksit (2)
+  ✓ her taksitin tutarı 300,00 (₺300,00 · ₺300,00)
+  ✗ taksit 3 (01.04.2027) kalan 300,00 (undefined · kalan undefined)
+  ✗ kart penceresinde 900,00 (kart toplamı) görünür
+
+■ 2 Fatura kartı
+  ✓ fatura kartında 900,00
+  API: açık 300 · kendi açığı -
+  ✓ fatura kalanı 300,00 (API 300)
+
+■ 3 Faturalar (liste — Açık Faturalar)
+  satırlar: ["01.12.202610:00 FIS2026000000001Satış Faturası Kart İade Kilit EkranHizmet Satışı Taksitte ₺900,00 ₺300,00"]
+  API pay=open: [{"number":"FIS2026000000001","open":300}]
+  ✓ fatura F Açık Faturalar'da (pay=open)
+
+■ 4 Cari kartı
+  API: bakiye 300 · gecikmiş 0
+  ✓ cari bakiyesi 300,00, gecikmiş 0
+  ✓ cari kartında 300,00 görünür
+
+■ 5 Vade Takip
+  ekranda cari: e)₺300,00 VadeKimden / KimeKaynakAçıklamaTahsil EdilecekÖdenecek01.04.202776 günKart İade Kilit EkranTaksit2. taksitKart 1₺300,00 Satıra tıklayın: kaynağı açılır (taksit kartı, çek/senet, cari ya da tablodaki kayıt). Tutarlar açık kalanlard
+  ✓ Vade Takip ekranında cari ve 300,00
+  API preset=open: [["2027-04-01",300]]
+  ✓ Vade Takip (açık): 300,00 (300)
+  ✓ sayfa hatası yok
+
+# tests 14
+# pass 9
+# fail 5
+SONUÇ: 9 geçti, 5 kaldı · ekran görüntüleri /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kilit4b3/son/e2e-taban
