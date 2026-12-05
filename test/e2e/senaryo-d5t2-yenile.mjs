@@ -271,6 +271,9 @@ try {
   ok((await text(page, "#adm-devir [data-devir-onceki-rapor]")).startsWith("1 rapor"), "önceki rapor saklı (1)");
   const rapor2 = await must("yenilenmiş rapor", api.get(`/api/admin/devir/rapor?company=${co}&year=${YIL}`));
   ok((await page.$$eval("#adm-devir [data-devir-kalici-rapor] [data-devir-rapor] tbody tr", rows => rows.length)) === rapor2.rapor.rows.length, "yenilenmiş rapor ekranda = API");
+  // Eski raporu gösteren kod (önbellek / önceki rapor): yedek adı ve önceki rapor sayısı yenilenmişinkinden farklı olurdu.
+  const ekranYedek = await text(page, "#adm-devir [data-devir-kalici-rapor] code");
+  ok(Boolean(rapor2.yedek) && rapor2.yedek !== rapor1.yedek && ekranYedek === rapor2.yedek, `ekrandaki yedek yenilemenin yedeği (${ekranYedek}; ilk devrin ${rapor1.yedek})`);
   await shot("07-yenilendi");
   const ac = acilislar(liveOf(co));
   const c2Open = ac.cari.filter(row => row.cari === "Düzeltilecek Cari").map(row => row.tutar);
@@ -279,6 +282,12 @@ try {
   await page.reload();
   await page.waitForSelector("#adm-devir [data-devir-yenilendi]");
   ok((await text(page, "#adm-devir [data-devir-yenilendi]")).startsWith("Yenilendi"), "sayfa yenilenince durum: Yenilendi");
+  // Sayfa yenilendikten sonra Devir Raporu kaybolmaz (kalıcı uçtan; D5 TUR 1'in bulgusu).
+  await page.click(`#adm-devir [data-devir-rapor="${YIL}"]`);
+  await page.waitForSelector("#adm-devir [data-devir-kalici-rapor] [data-devir-rapor] tbody tr");
+  ok((await page.$$eval("#adm-devir [data-devir-kalici-rapor] [data-devir-rapor] tbody tr", rows => rows.length)) === rapor2.rapor.rows.length && (await text(page, "#adm-devir [data-devir-kalici-rapor] code")) === rapor2.yedek, "sayfa yenilenince Devir Raporu yerinde (yenilenmiş rapor)");
+  await page.click("#adm-devir [data-devir-durum-don]");
+  await page.waitForSelector(`#adm-devir [data-devir-arsiv-ac="${YIL}"]`);
 
   // ---------- Arşivi Aç (sonda: seçim başka pencerede 001'e döndü) ----------
   const other = await context.newPage();
@@ -326,10 +335,23 @@ try {
   ok(bagli.length === 1 && bagli[0].tutar === 300, `veri tabanı: seçilen kaleme yalnız bu 300 bağlı (${JSON.stringify(bagli)})`);
   const c3Bakiye = (await must("Faturalı Cari", apiOf(other).get(at(`/api/workspace/accounts/${ids.c3}`, co)))).totals?.balance;
   ok(Number(c3Bakiye) === 1000, `Faturalı Cari bakiyesi 200 + 1.200 + 600 − 300 (çek) − 400 (Ocak) − 300 = 1.000 (${c3Bakiye})`);
+  // Açık pencereler (cari kartı) kapatılır: notu yalnız Rapor Merkezi'nin içinde ararız (cari kartının kendi notu sayılmasın).
+  for (let i = 0; i < 4 && (await other.$(MODAL)); i += 1) {
+    await other.keyboard.press("Escape");
+    await other.waitForTimeout(300);
+  }
+  const RCN = `${TOP} .hof-rc [data-devir-arsiv-not]`;
   await other.evaluate(() => HOF.reportCenter.open("kdv-ozeti", { params: { preset: "lastMonth", from: "2026-12-01", to: "2026-12-31" } }));
-  await other.waitForSelector("[data-devir-arsiv-not]", { timeout: 30000 });
-  ok((await text(other, "[data-devir-arsiv-not]")).includes(`${YIL} arşivinde`), "KDV Özeti'nde 'bu dönem arşivde' notu");
+  await other.waitForSelector(RCN, { timeout: 30000 });
+  ok((await text(other, RCN)).startsWith(`Bu dönemin hareketleri ${YIL} arşivinde`), `KDV Özeti Geçen Ay (Aralık 2026): 'bu dönem arşivde' notu, tamamı biçimi (${(await text(other, RCN)).slice(0, 80)})`);
   await shot("11-kdv-not", other);
+  // Arşivde olmayan dönem (Bu Ay = Ocak 2027): not YOK (notu koşulsuz gösteren kod burada düşer).
+  await other.click(`${TOP} .hof-rc-range [data-preset="thisMonth"]`);
+  await other.waitForFunction(sel => !document.querySelector(sel), RCN, { timeout: 15000 }).catch(() => {});
+  await other.waitForTimeout(1500);
+  const buAy = await other.evaluate(sel => ({ not: document.querySelector(sel)?.textContent.replace(/\s+/g, " ").trim() || "", secili: [...document.querySelectorAll(".hof-rc-range [data-preset].is-on")].map(node => node.dataset.preset), from: document.querySelector('.hof-rc-range [data-param="from"]')?.value, to: document.querySelector('.hof-rc-range [data-param="to"]')?.value }), RCN);
+  await shot("11b-kdv-bu-ay", other);
+  ok((await other.$$(RCN)).length === 0, `KDV Özeti Bu Ay (Ocak 2027): arşiv notu yok (${JSON.stringify(buAy)})`);
 
   // ---------- İkinci Yenile + Vazgeç (veri ve arşiv aynı) ----------
   await fresh(page, `${BASE}/admin.html#devir`);
@@ -371,6 +393,34 @@ try {
   await page.waitForSelector('#adm-devir [data-devir-yenile-durum="stopped"]', { timeout: 60000 });
   app.config.now.set(NOW_ISO);
 
+  // ---------- Çakışma: oturumda bağlı tutarın altına inen kalem → DURUR, liste ekranda (DEVİR NEDEN DURDU) ----------
+  await page.click("#adm-devir [data-devir-durum-don]");
+  await page.waitForSelector(`#adm-devir [data-devir-yenile="${YIL}"]`);
+  const live3 = dataDigest(liveOf(co));
+  const arch3 = fileSha(archiveOf(co));
+  await page.click(`#adm-devir [data-devir-yenile="${YIL}"]`);
+  await page.waitForSelector(`${TOP} [data-devir-yenile-form]`);
+  await typeHuman(page, `${TOP} textarea[name=gerekce]`, "Unutulan tahsilat");
+  await page.check(`${TOP} input[name=uyari]`);
+  await page.click(`${TOP} [data-devir-yenile-onay]`);
+  await page.waitForSelector('#adm-devir [data-devir-yenile-durum="oturum"]', { timeout: 120000 });
+  await Promise.all([page.waitForURL(/yenile=yenile-/), page.click("#adm-devir [data-devir-yenile-git]")]);
+  await page.waitForSelector("#hof-archive-bar[data-renew-bar]");
+  const isId = new URL(page.url()).searchParams.get("yenile");
+  ok((await papi.post(`/api/workspace/accounts/${ids.c3}/entries`, { kind: "in", amount: "900", date: "2026-12-20", note: "Unutulan Aralık tahsilatı", method: "cash", cashForce: true, invoiceId: ids.inv })) === 200, "oturumda unutulan Aralık tahsilatı 900 (faturaya)");
+  await page.click("#hof-archive-bar [data-renew-finish]");
+  await page.waitForSelector(`${TOP} [data-answer="yes"]`);
+  await Promise.all([page.waitForURL(/admin\.html/), page.click(`${TOP} [data-answer="yes"]`)]);
+  await page.waitForSelector('#adm-devir [data-devir-yenile-durum="stopped"]', { timeout: 180000 });
+  const isDurdu = await must("durmuş iş", api.get(`/api/admin/devir/yenile/${isId}`));
+  const tl = minor => (minor / 100).toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const satirlar = await page.$$eval("#adm-devir [data-devir-cakisma-listesi] tbody tr", rows => rows.map(row => row.textContent.replace(/\s+/g, " ").trim()));
+  const c0 = (isDurdu.cakisma || [])[0] || {};
+  ok(satirlar.length === (isDurdu.cakisma || []).length && satirlar.length >= 1 && satirlar[0].includes("Tahsilat") && satirlar[0].includes(tl(c0.bagliMinor)) && satirlar[0].includes(c0.yeniMinor == null ? "Kalmadı" : tl(c0.yeniMinor)), `çakışma listesi ekranda = iş (${JSON.stringify(satirlar)}; bağlı ${c0.bagliMinor}, yeni ${c0.yeniMinor})`);
+  ok(/Ne Oldu/.test(await text(page, '#adm-devir [data-devir-yenile-durum="stopped"]')) && !/yenile:|cakisma/.test(await text(page, '#adm-devir [data-devir-yenile-durum="stopped"]')), "çakışma nedeni dört alanla, iç kod yok");
+  ok(dataDigest(liveOf(co)) === live3 && fileSha(archiveOf(co)) === arch3, "çakışma: canlı ve arşiv bayt bayt aynı");
+  await shot("13b-cakisma");
+
   // ---------- 001: Devri Yenile pasif + sunucunun cümlesi ----------
   await must("seçim 001", api.post("/api/companies/select", { id: "sirket-001" }));
   await fresh(page, `${BASE}/admin.html#devir`);
@@ -394,6 +444,10 @@ try {
   await pageM.waitForSelector("#hof-archive-bar [data-archive-renewed]:not([hidden])", { timeout: 30000 });
   ok((await text(pageM, "#hof-archive-bar [data-archive-cutoff]")) === "Son İşlem Tarihi 31.12.2026", "yetkisiz: şeritte kesim (arsiv-bilgi)");
   await pageM.screenshot({ path: path.join(OUT, "15-yetkisiz-arsiv.png") });
+  await fresh(pageM, `${BASE}/admin.html#devir`);
+  await pageM.waitForTimeout(2500);
+  const sekmeM = await pageM.$('.adm-tabs [data-tab="devir"]');
+  ok((!sekmeM || !(await sekmeM.isVisible())) && !(await pageM.$("#adm-devir [data-devir-yenile]")), "yetkisiz: Yıl Sonu Devri sekmesi ve Devri Yenile düğmesi yok");
   await ctxM.close();
 
   // ---------- F: Şirket Verisini Sıfırla (devirli; kilit 04.01.2027 → devir tabanı) ----------
@@ -411,6 +465,38 @@ try {
   const toast = await page.$$eval(".hof-toast", list => list.map(node => node.textContent.replace(/\s+/g, " ").trim()).find(value => /sıfırlandı/.test(value)) || "");
   ok(toast.includes("Dönem kilidi 31.12.2026'ya (devir tabanı) indirildi.") && !toast.includes("kaldırıldı"), `F: ileti kilidin son hâli (${toast.slice(0, 200)})`);
   await shot("16-sifirla");
+
+  // ---------- Yenile'den sonra Devri Geri Al (002): ilk devirden önceki yedeğe döner — yenilemedeki düzeltme (900) de geri alınır ----------
+  await must("seçim 002 (Geri Al)", api.post("/api/companies/select", { id: co }));
+  await fresh(page, `${BASE}/admin.html#devir`);
+  await page.waitForSelector("#adm-devir [data-devir-geri-al]");
+  await page.click("#adm-devir [data-devir-geri-al]");
+  await page.waitForSelector(`${TOP} [data-devir-geri-al-form]`);
+  const yedekBaslik = await text(page, `${TOP} [data-devir-yedek-baslik]`);
+  const onBilgi002 = await must("geri al ön bilgi", api.get(`/api/admin/devir/geri-al/on-bilgi?company=${encodeURIComponent(co)}`));
+  ok(yedekBaslik.length > 0 && yedekBaslik === onBilgi002.yedek?.baslik && onBilgi002.yedek?.ad === rapor1.yedek, `Geri Al: dönülecek yedek ilk devrin yedeği, başlığıyla (${yedekBaslik}; ${onBilgi002.yedek?.ad})`);
+  const yenilendiCumle = await text(page, `${TOP} [data-devir-geri-al-yenilendi]`);
+  ok(yenilendiCumle.includes("tarihinde yenilendi") && yenilendiCumle.includes("ilk devirden önceki yedeğe döner"), `Geri Al: yenilendiği söylenir (${yenilendiCumle.slice(0, 160)})`);
+  await shot("17-geri-al-yenilenmis");
+  ok((await page.$eval(`${TOP} [name="kod"]`, node => node.value)) === "002", "Geri Al: kod kutusu 002 ile dolu");
+  await page.focus(`${TOP} [name="kod"]`);
+  await page.keyboard.press("Tab");
+  await page.keyboard.type("geri al", { delay: 60 });
+  await page.keyboard.press("Tab");
+  await page.keyboard.type(PASS, { delay: 20 });
+  await page.keyboard.press("Tab");
+  await page.keyboard.type("Yenilemeden sonra geri al", { delay: 30 });
+  // Sıfırlama devirden sonra kayıt sildi → ikinci onay BEKLENİR (ders 39).
+  ok(Boolean(await page.$(`${TOP} [name="ikinciOnay"]`)), "Geri Al: devirden sonra değişen kayıt → ikinci onay kutusu");
+  await page.check(`${TOP} [name="ikinciOnay"]`);
+  await page.click(`${TOP} [data-devir-geri-al-onay]`);
+  await page.waitForSelector(`${TOP} [data-devir-geri-al-sonuc="tamam"]`, { timeout: 240000 });
+  await shot("18-geri-al-sonuc");
+  const arsivler = await must("arşivler (geri al sonrası)", api.get("/api/admin/devir/archives"));
+  ok(!(arsivler.archives || []).some(item => item.companyId === co), "Geri Al: 002'nin 2026 arşivi listeden kalktı (001'inki durur)");
+  ok((arsivler.archives || []).some(item => item.companyId === "sirket-001"), "Geri Al: 001'in arşivi yerinde");
+  const borc = read(liveOf(co), "SELECT ROUND(amount, 2) AS tutar FROM account_entries WHERE id = ?", ids.debt).map(row => row.tutar);
+  ok(JSON.stringify(borc) === "[700]", `Geri Al: Aralık borcu ilk devirden önceki hâliyle 700 (yenilemedeki 900 geri alındı) (${JSON.stringify(borc)})`);
 
   ok(errors.length === 0, `sayfa hatası yok (${errors.join(" | ").slice(0, 300)})`);
 } catch (error) {
