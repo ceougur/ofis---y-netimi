@@ -83,11 +83,13 @@ const strip = value => (Array.isArray(value) ? value.map(strip) : value && typeo
 const sha = value => createHash("sha256").update(JSON.stringify(strip(value))).digest("hex").slice(0, 16);
 const loop = monitorEventLoopDelay({ resolution: 5 });
 loop.enable();
+const TEKRAR = Number(process.env.OLCUM_TEKRAR) || 3;
+const YALNIZ_OKUMA = process.env.OLCUM_YALNIZ_OKUMA === "1";
 const median = list => list.slice().sort((a, b) => a - b)[Math.floor(list.length / 2)];
 const measure = async (tag, url) => {
   const ms = [], loops = [], shas = new Set();
   let status = 0;
-  for (let i = 0; i < 3; i += 1) {
+  for (let i = 0; i < TEKRAR; i += 1) {
     loop.reset();
     const s0 = performance.now();
     const res = await client.get(url);
@@ -95,9 +97,11 @@ const measure = async (tag, url) => {
     loops.push(Math.round(loop.max / 1e6));
     status = res.status;
     shas.add(sha(body(res)));
+    out.boy ??= {};
+    out.boy[tag] = Buffer.byteLength(JSON.stringify(res.data ?? ""));
   }
   out.olcum[tag] = { status, ms, medyan: median(ms), donguEnCok: Math.max(...loops), ozet: [...shas].join("|"), url };
-  console.log(`${tag}: ${status} · ms ${ms.join(" / ")} (medyan ${median(ms)}) · döngü en çok ${Math.max(...loops)} · özet ${[...shas].join("|")}`);
+  console.log(`${tag}: ${status} · ${Math.round((out.boy?.[tag] || 0) / 1024)} KB · ms ${ms.join(" / ")} (medyan ${median(ms)}) · döngü en çok ${Math.max(...loops)} · özet ${[...shas].join("|")}`);
 };
 // Devir (programın kendi yolu).
 out.mahsup = 0;
@@ -158,7 +162,7 @@ const mutabakat = async () => {
   return { ms: Math.round(performance.now() - s1), toplam: checks.length, yesil: checks.filter(check => check.ok !== false).length, kirmizi: checks.filter(check => check.ok === false).map(check => check.code) };
 };
 const farklar = (a, b) => Object.keys(a).filter(key => JSON.stringify(a[key]) !== JSON.stringify(b[key]));
-if (which === "yeni") {
+if (which === "yeni" && !YALNIZ_OKUMA) {
   out.devirOzet = ozet();
   out.devirMutabakat = await mutabakat();
   console.log(`devir Mutabakat ${out.devirMutabakat.yesil} / ${out.devirMutabakat.toplam} ${out.devirMutabakat.kirmizi.join(",")}`);
@@ -205,7 +209,8 @@ if (which === "yeni") {
   ({ app, client } = await open());
   out.yenidenAcilisMutabakat = await mutabakat();
   console.log(`yeniden açılış Mutabakat ${out.yenidenAcilisMutabakat.yesil} / ${out.yenidenAcilisMutabakat.toplam}`);
-  // Yenile → Geri Al (kancasız): ilk devrin öncesine döner.
+}
+// Geri Al (kancasız; yeni kodda Yenile'den sonra, eski kodda takastan hemen sonra): ilk devrin öncesine döner.
   if (process.env.OLCUM_GERI_AL === "1") {
     let t0 = performance.now();
     const info = body(await client.get(`/api/admin/devir/geri-al/on-bilgi?company=${company}`));
@@ -220,7 +225,6 @@ if (which === "yeni") {
     out.geriAlMutabakat = await mutabakat();
     console.log(`Geri Al: ön bilgi ${onBilgiMs} ms · ${out.geriAl.ms} ms (döngü ${out.geriAl.dongu}) · ${out.geriAl.durum} · yedek ${out.geriAl.yedek} · devir satırı ${JSON.stringify(out.geriAlOzet.calismalar)} · Mutabakat ${out.geriAlMutabakat.yesil} / ${out.geriAlMutabakat.toplam} ${out.geriAlMutabakat.kirmizi.join(",")}`);
   }
-}
 out.loadEnd = load();
 writeFileSync(outFile, JSON.stringify(out, null, 1));
 console.log(`yük (sonda) ${load()}`);

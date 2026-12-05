@@ -1,0 +1,19 @@
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-ae0fbd09519f579f8 (yeni) · TZ UTC · yük 1.25 1.30 1.30
+taslak silme: 424 taslak, 0 başarısız (hazırlık)
+mahsup: 51 ay yazıldı
+ön izleme done 12999 ms · DURDURUR []
+takas done 42877 ms 
+seçilen: {"bigCustomer":"account-3a242abd-c8f7-43a7-842c-efa084fc8841","depositCheque":"cheque-8a418bed-9e57-4c29-85fa-9656b7f1c968","bigAccount":"account-caf2ff1d-4d85-4508-a41f-248ddfae844d","kalem":7}
+cekKarti: 200 · ms 4335 (medyan 4335) · döngü en çok 4316 · özet 4fe435289e04638d
+cekListesi: 200 · ms 108 (medyan 108) · döngü en çok 105 · özet 35c7caa3233c789e
+secici: 200 · ms 5 (medyan 5) · döngü en çok 0 · özet ecbac7db25f29d46
+faturaListesi: 200 · ms 2 (medyan 2) · döngü en çok 0 · özet 572dfbe7e2885ee3
+arsivCariDetay: 200 · ms 576 (medyan 576) · döngü en çok 154 · özet 7996df66a89141ee
+arsivFaturaListesi: 200 · ms 8981 (medyan 8981) · döngü en çok 0 · özet 1d967651fc41ba93
+arsivGenelBakis: 200 · ms 2498 (medyan 2498) · döngü en çok 2489 · özet 8ab25614a7a78741
+geriAlOnBilgi: 200 · ms 628 (medyan 628) · döngü en çok 11 · özet 8a0e8030e4c7b06a
+devirYedekleri: 200 · ms 2 (medyan 2) · döngü en çok 0 · özet 61a99bfd31f3c87c
+arsivBilgi: 200 · ms 2 (medyan 2) · döngü en çok 0 · özet 36ec75f303cde17c
+devirRaporu: 200 · ms 61 (medyan 61) · döngü en çok 0 · özet 7f6ccdafbc1034de
+Geri Al: ön bilgi 641 ms · 3563 ms (döngü 841) · done · yedek 2026-12-05T02-57-53-557Z-devir-oncesi-2026 · devir satırı [] · Mutabakat 91 / 91 
+yük (sonda) 1.07 1.16 1.23

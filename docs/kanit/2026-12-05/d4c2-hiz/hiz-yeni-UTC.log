@@ -1,24 +1,24 @@
-kod /home/user/ofis---y-netimi/.claude/worktrees/agent-ae0fbd09519f579f8 (yeni) · TZ UTC · yük 1.25 1.31 1.29
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-ae0fbd09519f579f8 (yeni) · TZ UTC · yük 1.58 1.29 1.26
 taslak silme: 424 taslak, 0 başarısız (hazırlık)
 mahsup: 51 ay yazıldı
-ön izleme done 13444 ms · DURDURUR []
-takas done 43113 ms 
+ön izleme done 14025 ms · DURDURUR []
+takas done 43834 ms 
 seçilen: {"bigCustomer":"account-3a242abd-c8f7-43a7-842c-efa084fc8841","depositCheque":"cheque-8a418bed-9e57-4c29-85fa-9656b7f1c968","bigAccount":"account-caf2ff1d-4d85-4508-a41f-248ddfae844d","kalem":7}
-cekKarti: 200 · ms 4376 / 4 / 2 (medyan 4) · döngü en çok 4362 · özet 4fe435289e04638d
-cekListesi: 200 · ms 102 / 98 / 97 (medyan 98) · döngü en çok 101 · özet 35c7caa3233c789e
-secici: 200 · ms 4 / 2 / 1 (medyan 2) · döngü en çok 0 · özet ecbac7db25f29d46
+cekKarti: 200 · ms 3897 / 3 / 1 (medyan 3) · döngü en çok 3894 · özet 4fe435289e04638d
+cekListesi: 200 · ms 101 / 90 / 86 (medyan 90) · döngü en çok 88 · özet 35c7caa3233c789e
+secici: 200 · ms 3 / 1 / 1 (medyan 1) · döngü en çok 0 · özet ecbac7db25f29d46
 faturaListesi: 200 · ms 1 / 1 / 1 (medyan 1) · döngü en çok 0 · özet 572dfbe7e2885ee3
-arsivCariDetay: 200 · ms 463 / 98 / 99 (medyan 99) · döngü en çok 122 · özet 7996df66a89141ee
-arsivFaturaListesi: 200 · ms 9040 / 407 / 390 (medyan 407) · döngü en çok 404 · özet 1d967651fc41ba93
-arsivGenelBakis: 200 · ms 1824 / 99 / 90 (medyan 99) · döngü en çok 1823 · özet 8ab25614a7a78741
-geriAlOnBilgi: 200 · ms 501 / 504 / 500 (medyan 501) · döngü en çok 9 · özet 834ec706d645d34b
-devirYedekleri: 200 · ms 3 / 2 / 2 (medyan 2) · döngü en çok 0 · özet 65f3447cdf4fee11
-arsivBilgi: 200 · ms 2 / 1 / 1 (medyan 1) · döngü en çok 0 · özet 36ec75f303cde17c
-devirRaporu: 200 · ms 57 / 65 / 53 (medyan 57) · döngü en çok 44 · özet 00392af2d5553183
+arsivCariDetay: 200 · ms 421 / 92 / 91 (medyan 92) · döngü en çok 112 · özet 7996df66a89141ee
+arsivFaturaListesi: 200 · ms 8442 / 616 / 495 (medyan 616) · döngü en çok 613 · özet 1d967651fc41ba93
+arsivGenelBakis: 200 · ms 2001 / 123 / 115 (medyan 123) · döngü en çok 1994 · özet 8ab25614a7a78741
+geriAlOnBilgi: 200 · ms 532 / 528 / 504 (medyan 528) · döngü en çok 9 · özet 4e5f3aa9d94ab4f3
+devirYedekleri: 200 · ms 2 / 2 / 1 (medyan 2) · döngü en çok 0 · özet 548e4e6ca8c1741b
+arsivBilgi: 200 · ms 1 / 1 / 1 (medyan 1) · döngü en çok 0 · özet 36ec75f303cde17c
+devirRaporu: 200 · ms 63 / 54 / 52 (medyan 54) · döngü en çok 33 · özet cb7a562cd32dace0
 devir Mutabakat 92 / 92 
-yenile-duzeltmesiz: başlat 1856 ms (döngü 352) · oturum ilk okuma 8408 ms · Bitir 63994 ms (döngü 225) · done 
+yenile-duzeltmesiz: başlat 1938 ms (döngü 404) · oturum ilk okuma 7395 ms · Bitir 61049 ms (döngü 164) · done 
 Yenile 1 açılış farkı: [] · Mutabakat 92 / 92 
-yenile-kasa-10: başlat 2374 ms (döngü 350) · oturum ilk okuma 8340 ms · Bitir 64711 ms (döngü 100) · done 
+yenile-kasa-10: başlat 2783 ms (döngü 395) · oturum ilk okuma 8550 ms · Bitir 61152 ms (döngü 63) · done 
 Yenile 2 açılış farkı: ["kasa","fis"] · kasa farkı 10 · Mutabakat 92 / 92 
 yeniden açılış Mutabakat 92 / 92
-yük (sonda) 1.11 1.20 1.25
+yük (sonda) 1.67 1.36 1.29
