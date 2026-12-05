@@ -17,7 +17,7 @@ M = [
                ("server/lib/bank/money-lines.mjs", "kind = 'out'" + K1 + "todayOut", "kind = 'out' THEN cents END), 0) AS todayOut"),
                ("server/lib/bank/money-lines.mjs", "kind = 'in'" + K1 + "otherTodayIn", "kind = 'in' THEN cents END), 0) AS otherTodayIn"),
                ("server/lib/bank/money-lines.mjs", "kind = 'out'" + K1 + "otherTodayOut", "kind = 'out' THEN cents END), 0) AS otherTodayOut")],
-     ["test/devir-d4c3-b5.test.mjs"]),
+     ["test/devir-d4c3-b5.test.mjs", "test/devir-d4c4-k1-ozet.test.mjs"]),
     ("m6-kdv-kosulsuz", [("server/routes/tax.mjs", "oncekiYilMahsupsuz: { var: oldUnoffset.length > 0, aylar: oldUnoffset } });", "oncekiYilMahsupsuz: { var: true, aylar: oldUnoffset } });"),
                          ("server/routes/tax.mjs", "oncekiYilMahsupsuz: { var: oldUnoffset.length > 0, aylar: oldUnoffset },", "oncekiYilMahsupsuz: { var: true, aylar: oldUnoffset },")],
      ["test/devir-d4c4-kdv.test.mjs"]),

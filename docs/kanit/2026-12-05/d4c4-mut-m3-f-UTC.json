@@ -9,8 +9,8 @@
   "node": "v22.23.4",
   "cpu": 4,
   "bellek_gb": 16,
-  "basladi": "2026-12-05T14:21:20.701Z",
-  "sure_sn": 13.5,
+  "basladi": "2026-12-05T14:46:52.954Z",
+  "sure_sn": 15.9,
   "cikis_kodu": 1,
   "sinyal": null,
   "zaman_asimi": false,
@@ -38,6 +38,6 @@
   ],
   "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4c4/kanit/2026-12-05/d4c4-mut-m3-f-UTC.log",
   "klasor": "/dev/shm/d4c4-mut",
-  "ham_cikti_sha256": "6eb16f22b49b6c555de7c8c0fb1855ded49033a769d3494a6be2cd0d78f47af3",
-  "ham_cikti_bayt": 5497
+  "ham_cikti_sha256": "62ea0b2facac5163935ef2ac013e01c95610fc39cc70056c1bb819b2913beebb",
+  "ham_cikti_bayt": 5671
 }
