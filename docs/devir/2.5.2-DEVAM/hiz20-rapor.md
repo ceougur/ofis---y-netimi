@@ -196,3 +196,46 @@ değişmez denetimleri + rapor (~15–16 sn), ön izleme (~14 sn), arşiv (~7 sn
    ana iş parçacığında kalır) yamalı kodda YEŞİL. Testler yeniden kurulmadan yama birleşmez.
 4. Ölçüm: `bash hiz-parca.sh` düzeniyle önce / sonra × 3 (`hiz20-olcum/` betikleri).
 5. Kılavuz değişmez (kullanıcıya görünen davranış yok).
+
+## 10. DEĞİŞEN DOSYALAR (t252-hiz20-taban..dal ucu)
+Kod (YAZILIR alan): `server/lib/devir/plan-worker.mjs` (+13 / −2), `server/lib/devir/hiz-ozet.mjs` (yeni), `server/lib/devir/hiz-yedek.mjs` (yeni).
+Kalıcı testler: `test/devir-hiz-onizleme.test.mjs`, `test/devir-hiz-yedek.test.mjs` (yeni; npm test'in `test/*.test.mjs` deseniyle koşar).
+Ölçüm / tanı araçları (kalıcı test DEĞİL; .test.mjs değil): `test/devir-hiz-olcum.mjs`, `test/devir-hiz-profil-coz.mjs`, `test/devir-hiz-hazirlik.mjs`.
+Belge / kanıt: bu rapor; `docs/kanit/2026-12-05/hiz20-olcum/`, `hiz20-oneri/`, `hiz20-test/`.
+YAZILMAZ listesindeki hiçbir dosyaya ve `plan-reader.mjs`'e (offsetReservations dahil) dokunulmadı; `apply.mjs`, `swap.mjs`, `devir-worker.mjs`, routes, client, göç,
+.github, package.json, tools değişmedi.
+
+## 11. TARAMA TABLOSU
+| tarama | komut / yöntem | sonuç |
+|---|---|---|
+| değişen işlevlerin kullanıcıları (ders 10) | `git grep -n "createDevirBackupFor\|createDevirBackup(\|resultJson\|createBackupInWorker\|previewOzeti"` (server, test, tools) | routes/devir.mjs 231, 261, 276, 450 (devir), 656, 659, 906 (Geri Al); company-backups 816–837; test: devir-arsiv-wal-250, devir-d2-hacim-250 (ölçüm), devir-d2-yedek-250, devir-d4on-yedek-tasima-251, devir-d4on-yol-251 |
+| plan-worker kullanıcıları | `git grep -ln plan-worker -- test server` | devir-worker.mjs, routes/devir.mjs; test: d3-ileti, d3-kural, d3-olgu, d3-uc, d4a7-kural-farki-etkin-fis, kilit-bm-t5-3-251 → C |
+| ön izleme / başlatma / Geri Al uçlarını kullanan testler | `git grep -ln "api/admin/devir/preview\|api/admin/devir/uygula\|geri-al" -- test` | 59 dosya: .test.mjs olanların hepsi A / B / C'de; ölçüm betikleri (d3-gercek-veri, d3-hacim, d4b2-hiz-olcum, d4c1-hiz-olcum (p5'te koşuldu), kilit2-*-olcum), e2e (senaryo-224, -acilis-olabilir-250, -d5-devir-252, -d5-v251-devir-252, -kilit4a-252, -tablodan-aktar), test/bagimsiz/muhasebe-surucu, test/mutabakat/motor.mjs → DENENMEYEN |
+| ders 58 kaynak tarayıcıları | 5 dosya | GEÇTİ 73/73 |
+| d4c2 dalının (8f38dc0b8) aynı dosyalara dokunuşu | `git diff --stat taban d4c2 -- routes/devir.mjs devir-backups.mjs company-backups.mjs plan-worker.mjs` | routes/devir.mjs (+493) ve devir-backups.mjs (+10) değişmiş; öneri yaması d4c2'nin dosyalarına `patch --dry-run` ile UYGULANIR (kayma + 1 fuzz); d4c2'de `createDevirBackupFor`'un ÜÇÜNCÜ kullanıcısı var (Devri Yenile, `devri-yenile-oncesi`) — yamayla o da iş parçacığına geçer; `previewData`'nın okunduğu alanlar aynı üçü |
+
+## 12. SONRAKİ SÜRÜME
+- 'Sonuç + özet' aşamasının `hashFile`'ı (bütçe sınırında; BAŞ MİMAR KARARI 2) — H2'ye alınmazsa.
+- `test/devir-d4c1-hiz-olcum.mjs`'in histogramı aşama sınırında sıfırlaması (tek uzun eşzamanlı durmayı kaçırabilir) — ölçüm betiği iç bakımı (20.11 kuralı).
+- Ölçüm düzeneğinin (`test/devir-hiz-olcum.mjs`) 002 için veri hazırlığı (002 tabanda ön denetimde durur — hazırlık yalnız 001'e yapıldı).
+
+## 13. DOĞRULANMADI
+- Öneri yamasıyla Windows yol sınırı, SQLite yazma hatasının Türkçe iletisi ve iç taşıma yeniden denemesi (devir-d4on-yol-251 Y1–Y3 enjeksiyonu iş parçacığına ulaşmıyor).
+- Yamalı kodun Windows'ta koşusu (CI yok — dal birleşmedi; ders 18 / 48: iş parçacığında dosya yazan yol Windows'ta ayrıca görülmeli).
+- Üretim ayarlarıyla (URETIM=1: rapor iş parçacığı açık, moneyStrict / gateVerify kapalı) önce / sonra — ölçümler test sunucusu varsayılanlarıyla (tanı koşularından biri
+  dışında); yamanın değiştirdiği yollar bu ayarlardan bağımsız.
+- Ön izleme raporunun PDF / Excel'i ('rapor' kipi) önce / sonra — yama bu uçlara dokunmaz (raporJson aynen), ölçülmedi.
+
+## 14. DENENMEYEN
+- (b) 1 M para satırı — ortam (bellek / disk; bölüm 4).
+- 002 takaslı devir önce / sonra — 002 tabanda ön denetimde durur (2 DURDURUR; hazırlık yalnız 001). p4'ün koşuları 409 ile bitti (`p4-once-t1-002-devir-u0-1.log`).
+- e2e senaryoları (senaryo-d5-devir-252 vb.) — yama YAZILMAZ dosyalarda ve dala girmedi; H2'de koşulur. Ölçüm betikleri, bağımsız sürücü, mutabakat motoru.
+- Olağan yedek / geri yükleme önce / sonra ölçümü — kodu değişmedi (komşu testleri yeşil).
+- Tam `npm test` (görev metni: yok).
+
+## 15. CI LİSTESİNE EKLENECEK
+Yeni: `test/devir-hiz-onizleme.test.mjs`, `test/devir-hiz-yedek.test.mjs` — `test/*.test.mjs` deseniyle npm test'e zaten girer; ci.yml'ye ayrı adım gerekmez. Yedek testi
+dosyaya dokunur (ders 48): yedek klasörleri testin geçici klasöründe, iş parçacığı kapandıktan sonra siler — Windows CI'de erken görülmeli (dal birleşince ilk push).
+
+## 16. KILAVUZ ÖNERİSİ
+Yok (kullanıcıya görünen davranış değişmez).
