@@ -2213,8 +2213,20 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // İŞARET: 2.5.2'nin yazdığı her satıştan iade belgesinin ödeme alanında `lockAwareReturn: true` (retarget yazar; Düzenle'de ESKİ belgeden taşınır, yeni eklenmez — şema değişmez). İşaretsiz
   // iade (2.5.1 ve öncesi) bugünkü kuralla (kartı küçültmüş olabilir; geri büyütülmez). Kural (tek borç sırasıyla AYNI ölçü — lib/obligation-queue.mjs bondLockOf: bağın tarihi + güncel kilit
   // zinciri): L = iadenin gününden önceki son kilit günü dolu ve asıl fatura ≤ L.
+  // 2.5.2 KİLİT TUR 4b-4 — S-K4B3-2 = B (KULLANICI 05.12.2026 07:14 UTC, AYNEN: "önerini uygula" — "kural yalnız iade kilit VARKEN yazıldıysa uygulansın (kilitsizken yazılan iade eskisi gibi
+  // kartı küçültür)"): işaret YAZIM ANINDA verilir — yeni iadede true YALNIZ o anda kural içindeyse (iadenin günü için geçerli kilit L dolu ve asıl fatura ≤ L); değilse false (2.5.2 yazdı,
+  // kural dışı: sonradan konan kilit kartı geri büyütmez — NASIL BOZULUR #17). Düzenle'de işaret ESKİ belgeden taşınır (ilk yazılış). 2.5.1'in iadesinde alan YOK (null; S-K4B2-3 = A).
+  // Yeniden hesapta kural: işaret true VE güncel kilit zinciri hâlâ kapsıyor (kilit kalkınca / geri alınınca kural düşer — KS35-1 = A, 4b-3 #12).
   const LOCK_AWARE = "lockAwareReturn";
-  const lockAwareOf = json => parseJson(json, {})[LOCK_AWARE] === true;
+  const lockMarkOf = json => {
+    const value = parseJson(json, {})[LOCK_AWARE];
+    return value === true || value === false ? value : null;
+  };
+  const lockAwareOf = json => lockMarkOf(json) === true;
+  const underLock = (bond, originalDay, returnDay) => {
+    const lock = bond(returnDay);
+    return Boolean(lock && originalDay && originalDay <= lock);
+  };
   const bondLockNow = () => {
     let now = "";
     try {
@@ -2231,10 +2243,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const day = String(store.get("SELECT issue_date AS d FROM invoices WHERE id = ?", originalId)?.d || "");
     const bond = bondLockNow();
     const out = new Set();
-    for (const row of rows) {
-      const lock = bond(row.date);
-      if (lock && day && day <= lock) out.add(row.id);
-    }
+    for (const row of rows) if (underLock(bond, day, row.date)) out.add(row.id);
     return out;
   }
   // Kuralına giren iadelerin asıl faturaya mahsup edilen kısmı (kart / bağ defterinin kapatanları — iadenin cari satırı). Kart bu kadarını tutmaya devam eder.
@@ -2425,12 +2434,20 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     if (fixed.length || locked.length) log?.info?.("Açılış onarımı: iade geri ödemesiyle büyümüş taksit kartları", { fixed: fixed.length, locked: locked.length });
     return { fixed, locked };
   }
-  function retarget(user, pre, touched, note, returnId, { lockAware = false } = {}) {
+  function retarget(user, pre, touched, note, returnId, { lockMark = null } = {}) {
     if (!pre) return;
-    // 2.5.2 KİLİT TUR 4b-3 — BM 2: işaret kart hesabından ÖNCE yazılır (ownTarget işaretli iadeyi okur). lockAware: yeni iade ya da işaretli iadenin Düzenle'si (writeIssued verir).
-    if (returnId && lockAware) {
+    // 2.5.2 KİLİT TUR 4b-3 — BM 2: işaret kart hesabından ÖNCE yazılır (ownTarget işaretli iadeyi okur). lockMark (writeIssued verir): "yeni" — yeni iade, işaret YAZIM ANINDAKİ kilitle
+    // (KİLİT TUR 4b-4, S-K4B3-2 = B); true / false — Düzenle, ESKİ belgeden taşınır; null — 2.5.1'in iadesinin Düzenle'si (alan yazılmaz).
+    let lockAware = false;
+    if (returnId && lockMark !== null) {
       const payment = parseJson(store.get("SELECT payment_json AS j FROM invoices WHERE id = ?", returnId)?.j, {});
-      if (payment[LOCK_AWARE] !== true) store.run("UPDATE invoices SET payment_json = ? WHERE id = ?", JSON.stringify({ ...payment, [LOCK_AWARE]: true }), returnId);
+      let mark = lockMark === true;
+      if (lockMark === "yeni") {
+        const day = id => String(store.get("SELECT issue_date AS d FROM invoices WHERE id = ?", id)?.d || "");
+        mark = underLock(bondLockNow(), day(pre.row.id), day(returnId));
+      }
+      if (payment[LOCK_AWARE] !== mark) store.run("UPDATE invoices SET payment_json = ? WHERE id = ?", JSON.stringify({ ...payment, [LOCK_AWARE]: mark }), returnId);
+      lockAware = mark;
     }
     const post = coverState(pre.row.id);
     if (!post) return;
@@ -2785,7 +2802,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       // göre genel kırpma (trimCovers) faturada yapılmaz: müşterinin başka yerdeki avansı faturanın kartını küçültüyordu
       // (fatura açığı ≠ kartın kalanı). Asıl faturanın açığını aşan iade avans olur (kartlarla netleşmez; 2.0.23 kuralı).
       // 2.5.2 KİLİT TUR 4b-3 — BM 2 (S-K4B2-3 = A): yeni iade işaretlenir; Düzenle'de işaret ESKİ belgeden (2.5.1'in yazdığı iade işaretsiz kalır — kartı geri büyümez).
-      if (doc.kind === "sale_return") retarget(user, before, touched, `İade ${number}`, invoiceId, { lockAware: edit ? lockAwareOf(edit.paymentJson) : true });
+      // KİLİT TUR 4b-4 (S-K4B3-2 = B): yeni iadenin işareti yazım anındaki kilitle (true / false); Düzenle ilk yazılışın işaretini taşır.
+      if (doc.kind === "sale_return") retarget(user, before, touched, `İade ${number}`, invoiceId, { lockMark: edit ? lockMarkOf(edit.paymentJson) : "yeni" });
       // 2.2.0 (plan §4.3/4): POS komisyon faturası taslağı kaydedilince o ayın KDV'li kesinti ve iade satırları bu faturaya bağlanır (aynı işlem).
       if (id && !edit) bankModule?.()?.pos?.invoiceIssued?.(user, invoiceId);
       if (!edit) audit(user, id ? "invoice.issued" : "invoice.created", invoiceId, { kind: doc.kind, number, accountId: doc.account.id, payable: c2(money.payable), currency: doc.currency, date: doc.date, originalId: doc.original?.id || "", payment: { cash: payment.cash.length, cheques: payment.cheques.length, endorse: payment.endorse.length, mode: payment.mode } });

@@ -3,7 +3,24 @@
 Taban: t252-k4b4-taban = t252-snm4b3 = fddd92c56 (çalışma dalı + KİLİT 4b-3 ucu + D4c TUR 2 ucu + H1 ucu + KC-36 ucu). Dayanak: BM-MZ4B3-1 (ana oturum, 05.12.2026 07:56 UTC),
 BM-SORU-17 (2) S-K4B3-2 = B (kullanıcı 05.12.2026 07:14 UTC), S-KS35-2 = A, S-KLDK-2 = A, S-K4B2-3 = A, KS35-1 = A (görev metninde AYNEN). Bu not okuma / tasarım; para kuralı YAZMAZ.
 
-## 0. (a) Olay sırası — §0a'da (teşhis koşusundan sonra, sayılarla)
+## 0a. Olay sırası (teşhis koşusu — programın KENDİSİ, taban kodu t252-k4b4-taban, TZ=UTC; istemcinin yazma istekleri sırayla dökülür, motor değişmez)
+Betik: scratchpad/kilit4b4/betik/olay.mjs (motoru aynı ayarla — sahte saat 22.01.2027, 600 işlem, span 38 — sarar). Ham döküm docs/kanit/2026-12-05/kilit4b4-olay-39-taban.txt / -29-taban.txt.
+Her iki tohumda TEK dönem kilidi konabildi (21.12.2026, çizelgenin %35'i — gün 28.12 − 7); koşu ilk uyuşmazlıkta durur (%70'teki ikinci kilide ulaşılmadı).
+- TOHUM 39: istek #60 satış FIS2026000000001 17.12.2026 8.884,68, taksitli (kendi kartı) → #61 kart 'Kartı Kapat' (kapalı, Borçta Kalsın) → #121 bağlı iade IAD39-2 21.12.2026 7.482,18
+  (kilit YOKKEN yazıldı; iadenin günü sonradan kilitli dönemde kalır — 21.12 ≤ 21.12) → 25.12 bağsız tahsilat 1.402,50 (TYK'da faturayı kapatır) → #230 KİLİT 21.12 → #341 İKİNCİ bağlı iade
+  04.01.2027 775,54 (41,34 POS ile geri ödendi; mahsup 734,20) — KİLİT VARKEN yazıldı, fatura 17.12 ≤ kilit 21.12, iade kilitten sonra → doğrulama (işlem 320) uyuşmazlık.
+- TOHUM 29: #105 satış FIS2026000000004 20.12.2026 956,51 taksitli → #170 Kartı Kapat → 25.12 'Taksit kartından artan ödeme' ×2 (TYK) → #218 KİLİT 21.12 → #267 bağlı iade 31.12.2026 478,26 —
+  KİLİT VARKEN yazıldı, fatura 20.12 ≤ 21.12, iade kilitten sonra → doğrulama (işlem 265) uyuşmazlık.
+
+## 0b. Üçlü (program · model · karar metni)
+| Tohum / kart | Program (t252-snm4b3) | Model (eski) | Karar metni (S-KS35-2 = A + S-K4B3-2 = B) |
+|---|---|---|---|
+| 39 · FIS2026000000001 kartı | 1.402,50 (iade 2 kartı küçültmedi) | 668,30 (1.402,50 − 734,20) | kilit varken yazılan, kilitli dönemdeki faturaya bağlı iade kartı KÜÇÜLTMEZ → 1.402,50 |
+| 29 · FIS2026000000004 kartı | 956,51 | 478,25 (956,51 − 478,26) | aynı → 956,51 |
+| (4b-3 tabanı t252-k4b3-taban, kural yok) | 668,30 / 478,25 | — | — |
+SONUÇ: (i) program karar metniyle uyumlu, model ESKİ — iki tohumun iadesi de kilit VARKEN yazılmış; #17 (kilitsiz yazılıp sonra kilitlenen iade) bu tohumlarda kuralı tetiklemiyor (tohum 39'un ilk
+iadesi kilitsiz yazıldı ama günü kilitli dönemde — kural dışı, iki kodda da küçültür). Model MODEL KURALI'yla güncellenir (iade yazım anında: kilit dolu ve asıl fatura ≤ kilit → hedefe girmez);
+S-K4B3-2 = B ayrıca program tarafında (§2) — motor bu tohumlarda onu ayırt etmez (yeni modelle 4b-3 kodu da yeşil; ayırt eden kalıcı test kilit4b4-iade-kart-252).
 
 ## 1. Kök neden hipotezi (koşudan önce; §0a ile doğrulanır)
 Ana oturumun iletisi (tohum 39): fatura FIS2026000000001 17.12.2026, kapatanlar 21.12 bağlı iade 7.482,18 + 25.12 bağsız tahsilat 1.402,50; kart program 1.402,50 · model 668,30.
