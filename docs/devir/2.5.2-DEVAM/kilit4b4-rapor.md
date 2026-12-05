@@ -69,3 +69,14 @@ Vade Takip (Tüm Açık) iki cari birlikte 450,00 (300 + 150). Görünüm: yeni 
 ## 6. Kuru birleşim (bitiş — uçlar 05.12 ~08:50 UTC çekildi)
 HEAD bc6241920 (o an) ↔ origin/claude/epic-thompson-w0lc2l 21ff7066e: ÇAKIŞMASIZ · ↔ claude/ajan-252-d4c3 d403a9002: ÇAKIŞMASIZ · ↔ claude/ajan-252-d5t2 700f74f29: ÇAKIŞMASIZ.
 (Son commit'ten sonra yeniden yapılır — §son.)
+
+## 7. Kâhin ↔ program (İş 6 + 7)
+| Koşu | Sonuç |
+|---|---|
+| `npm run test:kahin-defter` UTC / İstanbul | 187 / 187 · 187 / 187 GEÇTİ (kilit4b4-kahin-defter-*) |
+| `npm run test:kahin-cari` UTC / İstanbul | 29806 / 29806 · 29806 / 29806 GEÇTİ (kilit4b4-kahin-cari-*) |
+| `--yapim-asamasi-yaz` (KAHIN_YAPIM_ASAMASI → not defteri kopyası; test/bagimsiz YAZILMADI) | çıkış 0 (kanıt aracı 'BELİRSİZ — özet satırı tanınmadı': test değil, üretim komutu); 611 kayıt (eski 611) |
+YAPIM AŞAMASI FARKI (eski = depodaki liste, bayt bayt aynı): YENİ 0 · KAPANAN 0 · DEĞERİ DEĞİŞEN 0 · PAKETİ DEĞİŞEN 2 — ikisi de d64-c5c-s260-yeni-kart-siniri
+(k1:cari:SA:gecikmis, k1:cari:SD:gecikmis): üretici elle konmuş 'Ç5-C' etiketini (SE2'nin geri koyduğu ana oturum etiketi, notuyla) 'Ç5-B tur 2'ye çeviriyor — bilinen üretici davranışı
+(elle etiket korunmuyor; birleşik tur 6), bu turun değişikliğiyle ilgisi yok. AYRIŞTIRILMADI 0. SONUÇ: liste DEĞİŞMEZ — ana oturum birleştirirken depodaki listeyi AYNEN bırakır
+(yeniden üretirse iki elle etiketi geri koyar). Fark dökümü kilit4b4-yapim-asamasi-fark.txt.

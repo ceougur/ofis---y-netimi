@@ -1,0 +1,151 @@
+{
+  "ad": "kilit4b4-yapim-asamasi-yaz",
+  "komut": "node --disable-warning=ExperimentalWarning test/bagimsiz/cari/kos.mjs --yapim-asamasi-yaz",
+  "commit": "edb95b8da0e44690a40edc357e417391a1b525c6",
+  "dal": "kilit4b4",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T09:22:13.837Z",
+  "sure_sn": 667,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": null,
+  "hukum": "BELİRSİZ",
+  "neden": "özet satırı tanınmadı",
+  "basarisiz_testler": [
+    {
+      "ad": "[BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k1:takvim:hareket:o-ho: program {\"amount\":25000,\"cari\":\"HO\",\"days\":-10,\"direction\":\"in\",\"dueDate\":\"2026-06-05\",\"label\":\"Tahsil Edilecek Borç\",\"person\":\"Okan Ödeme\",\"state\":\"overdue\"} · kâhin {\"amount\":25000,\"cari\":\"HO\",\"days\":-10,\"direction\":\"in\",\"dueDate\":",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k2:takvim:hareket:o-ho: program {\"amount\":25000,\"cari\":\"HO\",\"days\":-10,\"direction\":\"in\",\"dueDate\":\"2026-06-05\",\"label\":\"Tahsil Edilecek Borç\",\"person\":\"Okan Ödeme\",\"state\":\"overdue\"} · kâhin {\"amount\":25000,\"cari\":\"HO\",\"days\":-10,\"direction\":\"in\",\"dueDate\":",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k3:takvim:hareket:o-ho: program {\"amount\":25000,\"cari\":\"HO\",\"days\":-10,\"direction\":\"in\",\"dueDate\":\"2026-06-05\",\"label\":\"Tahsil Edilecek Borç\",\"person\":\"Okan Ödeme\",\"state\":\"overdue\"} · kâhin {\"amount\":25000,\"cari\":\"HO\",\"days\":-10,\"direction\":\"in\",\"dueDate\":",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k1:takvim:hareket:o-p3: program {\"amount\":30000,\"cari\":\"P3\",\"days\":-9,\"direction\":\"in\",\"dueDate\":\"2026-06-06\",\"label\":\"Tahsil Edilecek Borç\",\"person\":\"Pelin Öde\",\"state\":\"overdue\"} · kâhin {\"amount\":30000,\"cari\":\"P3\",\"days\":-9,\"direction\":\"in\",\"dueDate\":\"20",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k2:takvim:hareket:o-p3: program {\"amount\":30000,\"cari\":\"P3\",\"days\":-9,\"direction\":\"in\",\"dueDate\":\"2026-06-06\",\"label\":\"Tahsil Edilecek Borç\",\"person\":\"Pelin Öde\",\"state\":\"overdue\"} · kâhin {\"amount\":30000,\"cari\":\"P3\",\"days\":-9,\"direction\":\"in\",\"dueDate\":\"20",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k3:takvim:hareket:o-p3: program {\"amount\":30000,\"cari\":\"P3\",\"days\":-9,\"direction\":\"in\",\"dueDate\":\"2026-06-06\",\"label\":\"Tahsil Edilecek Borç\",\"person\":\"Pelin Öde\",\"state\":\"overdue\"} · kâhin {\"amount\":30000,\"cari\":\"P3\",\"days\":-9,\"direction\":\"in\",\"dueDate\":\"20",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k1:takvim:hareket:o1: program {\"amount\":20000,\"cari\":\"T\",\"days\":-5,\"direction\":\"in\",\"dueDate\":\"2026-06-10\",\"label\":\"Tahsil Edilecek Borç\",\"person\":\"Tamer Avans\",\"state\":\"overdue\"} · kâhin {\"amount\":20000,\"cari\":\"T\",\"days\":-5,\"direction\":\"in\",\"dueDate\":\"2026",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k1:takvim:hareket:oa: program {\"amount\":60000,\"cari\":\"TA1\",\"days\":-10,\"direction\":\"in\",\"dueDate\":\"2026-06-05\",\"label\":\"Tahsil Edilecek Borç\",\"person\":\"Avni Aynı\",\"state\":\"overdue\"} · kâhin {\"amount\":60000,\"cari\":\"TA1\",\"days\":-10,\"direction\":\"in\",\"dueDate\":\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k1:takvim:hareket:ob: program {\"amount\":40000,\"cari\":\"TB\",\"days\":0,\"direction\":\"in\",\"dueDate\":\"2026-06-15\",\"label\":\"Tahsil Edilecek Borç\",\"person\":\"Tuna Bugün\",\"state\":\"today\"} · kâhin {\"amount\":40000,\"cari\":\"TB\",\"days\":0,\"direction\":\"in\",\"dueDate\":\"2026-06",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k1:takvim:hareket:og: program {\"amount\":15000,\"cari\":\"TG\",\"days\":-7,\"direction\":\"in\",\"dueDate\":\"2026-06-08\",\"label\":\"Tahsil Edilecek Borç\",\"person\":\"Tuğba Bağ\",\"state\":\"overdue\"} · kâhin {\"amount\":15000,\"cari\":\"TG\",\"days\":-7,\"direction\":\"in\",\"dueDate\":\"2026",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k1:takvim:hareket:os: program {\"amount\":10000,\"cari\":\"TS\",\"days\":-14,\"direction\":\"in\",\"dueDate\":\"2026-06-01\",\"label\":\"Tahsil Edilecek Borç\",\"person\":\"Tülin Sonradan\",\"state\":\"overdue\"} · kâhin {\"amount\":10000,\"cari\":\"TS\",\"days\":-14,\"direction\":\"in\",\"dueDate",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k1:takvim:hareket:o1: program {\"amount\":20000,\"cari\":\"T\",\"days\":-6,\"direction\":\"in\",\"dueDate\":\"2026-06-10\",\"label\":\"Tahsil Edilecek Borç\",\"person\":\"Tamer Avans\",\"state\":\"overdue\"} · kâhin {\"amount\":20000,\"cari\":\"T\",\"days\":-6,\"direction\":\"in\",\"dueDate\":\"2026",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k1:takvim:hareket:oa: program {\"amount\":60000,\"cari\":\"TA1\",\"days\":-11,\"direction\":\"in\",\"dueDate\":\"2026-06-05\",\"label\":\"Tahsil Edilecek Borç\",\"person\":\"Avni Aynı\",\"state\":\"overdue\"} · kâhin {\"amount\":60000,\"cari\":\"TA1\",\"days\":-11,\"direction\":\"in\",\"dueDate\":\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k1:takvim:hareket:ob: program {\"amount\":40000,\"cari\":\"TB\",\"days\":-1,\"direction\":\"in\",\"dueDate\":\"2026-06-15\",\"label\":\"Tahsil Edilecek Borç\",\"person\":\"Tuna Bugün\",\"state\":\"overdue\"} · kâhin {\"amount\":40000,\"cari\":\"TB\",\"days\":-1,\"direction\":\"in\",\"dueDate\":\"202",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k1:takvim:hareket:og: program {\"amount\":15000,\"cari\":\"TG\",\"days\":-8,\"direction\":\"in\",\"dueDate\":\"2026-06-08\",\"label\":\"Tahsil Edilecek Borç\",\"person\":\"Tuğba Bağ\",\"state\":\"overdue\"} · kâhin {\"amount\":15000,\"cari\":\"TG\",\"days\":-8,\"direction\":\"in\",\"dueDate\":\"2026",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k1:takvim:hareket:os: program {\"amount\":10000,\"cari\":\"TS\",\"days\":-15,\"direction\":\"in\",\"dueDate\":\"2026-06-01\",\"label\":\"Tahsil Edilecek Borç\",\"person\":\"Tülin Sonradan\",\"state\":\"overdue\"} · kâhin {\"amount\":10000,\"cari\":\"TS\",\"days\":-15,\"direction\":\"in\",\"dueDate",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k1:takvim:hareket:v1o: program {\"amount\":20000,\"cari\":\"V1\",\"days\":-5,\"direction\":\"in\",\"dueDate\":\"2026-06-10\",\"label\":\"Tahsil Edilecek Borç\",\"person\":\"Volkan Avans\",\"state\":\"overdue\"} · kâhin {\"amount\":20000,\"cari\":\"V1\",\"days\":-5,\"direction\":\"in\",\"dueDate\":\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k1:takvim:hareket:v3o: program {\"amount\":15000,\"cari\":\"V3\",\"days\":-7,\"direction\":\"in\",\"dueDate\":\"2026-06-08\",\"label\":\"Tahsil Edilecek Borç\",\"person\":\"Veysel Bağ\",\"state\":\"overdue\"} · kâhin {\"amount\":15000,\"cari\":\"V3\",\"days\":-7,\"direction\":\"in\",\"dueDate\":\"20",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k1:takvim:hareket:v1o: program {\"amount\":20000,\"cari\":\"V1\",\"days\":-6,\"direction\":\"in\",\"dueDate\":\"2026-06-10\",\"label\":\"Tahsil Edilecek Borç\",\"person\":\"Volkan Avans\",\"state\":\"overdue\"} · kâhin {\"amount\":20000,\"cari\":\"V1\",\"days\":-6,\"direction\":\"in\",\"dueDate\":\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k1:takvim:hareket:v3o: program {\"amount\":15000,\"cari\":\"V3\",\"days\":-8,\"direction\":\"in\",\"dueDate\":\"2026-06-08\",\"label\":\"Tahsil Edilecek Borç\",\"person\":\"Veysel Bağ\",\"state\":\"overdue\"} · kâhin {\"amount\":15000,\"cari\":\"V3\",\"days\":-8,\"direction\":\"in\",\"dueDate\":\"20",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k1:takvim:hareket:s12o: program {\"amount\":25000,\"cari\":\"S12\",\"days\":-106,\"direction\":\"in\",\"dueDate\":\"2026-03-01\",\"label\":\"Tahsil Edilecek Borç\",\"person\":\"Sk Oniki\",\"state\":\"overdue\"} · kâhin {\"amount\":25000,\"cari\":\"S12\",\"days\":-106,\"direction\":\"in\",\"dueDate",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k1:takvim:hareket:t12bo: program {\"amount\":30000,\"cari\":\"T12b\",\"days\":-106,\"direction\":\"in\",\"dueDate\":\"2026-03-01\",\"label\":\"Tahsil Edilecek Borç\",\"person\":\"Küçük Alış\",\"state\":\"overdue\"} · kâhin {\"amount\":30000,\"cari\":\"T12b\",\"days\":-106,\"direction\":\"in\",\"du",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU KULLANICI · GÖ: Y35-7 etiketi (G8)] k1:takvim:hareket:t12co: program {\"amount\":25000,\"cari\":\"T12c\",\"days\":-102,\"direction\":\"in\",\"dueDate\":\"2026-03-05\",\"label\":\"Tahsil Edilecek Borç\",\"person\":\"İade Önce\",\"state\":\"overdue\"} · kâhin {\"amount\":25000,\"cari\":\"T12c\",\"days\":-102,\"direction\":\"in\",\"due",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU BAŞ MİMAR] adim:km14:durum: program \"ok\" · kâhin \"ret\" (C19 Y7-3 (G2 (b), BAŞ MİMAR KARARI 10.11): elle Mevcut Borç kartı taksitlendirilebilecek borçtan büyük ya da taksitlendirilecek borç yok — ret, kart oluşmaz)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "[BULGU BAŞ MİMAR] k1:cari:M14:acikToplam: program 30000 · kâhin 20000 (KS8.1: carinin açık kalemlerinin işaretli toplamı)",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kilit4b4/kanit2/2026-12-05/kilit4b4-yapim-asamasi-yaz.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a49a30f2f1202544a",
+  "ham_cikti_sha256": "0d885de77facf1d1d95480b7a617efed5e156869122a8bdde9428fb1d3e91075",
+  "ham_cikti_bayt": 304380
+}
