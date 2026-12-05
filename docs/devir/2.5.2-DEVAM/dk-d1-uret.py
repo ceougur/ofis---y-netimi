@@ -27,7 +27,8 @@ BM_SORU17 = tek('— BM-SORU-17 (kullanıcı AYNEN')
 Q_K4B2 = '\n'.join(tek(f'- S-K4B2-{k} (SORULACAK') for k in (1, 2, 3, 4))
 Q_K4B3 = '\n'.join(tek(f'- S-K4B3-{k} (SORULACAK') for k in (1, 2))
 Q_KS352 = tek('- S-KS35-2 (SORULACAK')
-Q_K4B41 = tek('- S-K4B4-1 (SORULDU')
+Q_K4B41 = tek('- S-K4B4-1 (YANITLANDI')
+BM_SORU19 = tek('— BM-SORU-19 (kullanıcı AYNEN')
 BM_K4A_2 = tek('BM-K4A-2 (KİLİT 4a AKIŞ')
 BM_K4B2_0 = tek('BM-K4B2-0 (KİLİT TUR 4b-2 GÖREV METNİNİN OKUMASI')
 BM_K4B2_1 = tek('BM-K4B2-1 (KİLİT 4b-2 RAPORU')
@@ -86,7 +87,8 @@ KAPSAM KARARLARI (AYNEN):
 {BM_MZ4B3_1}
 {BM_K4B4_0}
 {BM_K4B4_1}
-AÇIK SORU (kullanıcıda; bugünkü kod öneri A'yı uygular — bulgu sayma, yalnız farkın bunun DIŞINA taşan etkisi varsa yaz): {Q_K4B41}
+KULLANICI KARARI (S-K4B4-1 = A; bugünkü kod uygular — karara uymayan davranış bulgudur): {Q_K4B41}
+{BM_SORU19}
 (B) D4c TUR 2 / TUR 3'E GİDEN KARARLAR (AYNEN):
 {S_YEN_1}
 {BM_D4C2_0}
