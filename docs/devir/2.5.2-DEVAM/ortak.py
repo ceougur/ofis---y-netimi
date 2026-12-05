@@ -2,7 +2,7 @@
 # Kullanım: her üretici bu dosyayı exec eder; çıktı docs/devir/2.5.2-DEVAM/<ad>-istem.txt
 import os
 
-SP = "/tmp/claude-0/s/464153500745/scratchpad"
+SP = "/root/destek-ortam"  # 05.12.2026: sabit ortam klasörü (ortam/ortam-kur.sh kurar); kopmada not defteri yolu değişiyor
 ANA = "/home/user/ofis---y-netimi"
 DEVAM = "docs/devir/2.5.2-DEVAM"
 TABAN = "t252-taban"
