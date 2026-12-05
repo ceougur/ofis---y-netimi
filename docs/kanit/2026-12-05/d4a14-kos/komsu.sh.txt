@@ -1,0 +1,22 @@
+#!/bin/bash
+# D4a TUR 14 komşu + kâhin zinciri (ders 10 / 58 / 60; iki TZ; her parça kendi süre sınırıyla; sınıra takılan parça BELİRSİZ — yalnız o parça yeniden koşulur).
+SP=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+D=$SP/d4a14
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-aec44b18b7bb1fd4b
+cd $W || exit 1
+export HUKUK_LICENSE_URL=http://127.0.0.1:9 TMPDIR=/dev/shm/d4a14-tmp KANIT_DIR=$D/kanit
+kos() { # ad tz sınır komut...
+  local ad=$1 tz=$2 sinir=$3; shift 3
+  echo "$(date -u +%H:%M:%S) BASLA $ad" >> $D/komsu/ilerleme.txt
+  TZ=$tz timeout -k 10 $sinir bash $SP/yuk-kilit.sh node tools/kanit.mjs kos $ad -- "$@" > $D/komsu/$ad.out 2>&1
+  echo "$(date -u +%H:%M:%S) BITTI $ad rc=$? $(grep -E '\[kanit\] d4a14' $D/komsu/$ad.out | tail -1 | cut -c1-200)" >> $D/komsu/ilerleme.txt
+}
+for tz in UTC Europe/Istanbul; do t=${tz//\//_}
+  for p in devir-p00 devir-p01 devir-p02 devir-p03 diger-p4; do
+    kos d4a14-komsu-$p-$t $tz 2400 node --test --test-concurrency=2 $(cat $D/komsu/$p)
+  done
+  kos d4a14-kahin-cari-$t $tz 2400 node --disable-warning=ExperimentalWarning test/bagimsiz/cari/kos.mjs
+  kos d4a14-kahin-defter-$t $tz 2400 node --disable-warning=ExperimentalWarning test/bagimsiz/defter/kos.mjs
+  kos d4a14-surucu-muhasebe-$t $tz 2400 node --disable-warning=ExperimentalWarning test/bagimsiz/muhasebe-surucu/kos.mjs
+done
+echo "$(date -u +%H:%M:%S) ZINCIR BITTI" >> $D/komsu/ilerleme.txt

@@ -1,0 +1,39 @@
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+const ROOT = process.env.ROOT;
+const imp = p => import(pathToFileURL(path.join(ROOT, p)).href);
+process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+const { NOW, at, boot, must, takas } = await imp("test/fixtures/devir-d4b2-ortak.mjs");
+const side = await boot({ now: NOW });
+const api = side.api;
+const KIND = process.env.KIND || "purchase";
+try {
+  const co = (await must("002", api.post("/api/companies", { name: "İade Şirketi" }))).company.id;
+  const post = (l, u, b) => must(l, api.post(at(u, co), b));
+  await post("kasa", "/api/workspace/cash/opening", { amount: "5000", date: "2026-01-01" });
+  const ted = (await post("ted", "/api/workspace/accounts", { name: "Peşin İade Carisi", type: KIND === "purchase" ? "supplier" : "customer" })).id;
+  const pesin = await post("belge", "/api/workspace/invoices", { kind: KIND, number: KIND === "purchase" ? "IAD2026000000008" : undefined, accountId: ted, issueDate: "2026-12-06", lines: [{ name: "Parça", qty: 2, unitPrice: 100, discountRate: 0, vatRate: 20 }], payment: { cash: [{ amount: 240, method: "cash" }], cheques: [], endorse: [], rest: "none" }, force: true, cashForce: true });
+  const pid = pesin.invoice?.id || pesin.id;
+  const det = await must("det", api.get(at(`/api/workspace/invoices/${pid}`, co)));
+  await post("iade", "/api/workspace/invoices", { kind: KIND === "purchase" ? "purchase_return" : "sale_return", originalId: pid, issueDate: "2026-12-16", lines: [{ originLineId: (det.invoice || det).lines?.[0]?.id, qty: 1 }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true, cashForce: true });
+  await post("mahsup", "/api/workspace/tax/vat-offset", { month: "2026-12" });
+  const ekran = async lbl => {
+    const r = await must("af", api.get(at("/api/workspace/report-center/acik-faturalar", co)));
+    const y = await must("yas", api.get(at("/api/workspace/report-center/alacak-yaslandirma", co)));
+    const o = await must("ov", api.get(at("/api/workspace/overview", co)));
+    const card = await must("kart", api.get(at(`/api/workspace/accounts/${ted}`, co)));
+    console.log(lbl, "AF", JSON.stringify((r.rows || []).map(c => c.join(" | "))), JSON.stringify(r.summary));
+    console.log(lbl, "YAS", JSON.stringify((y.rows || []).map(c => c.join(" | "))));
+    console.log(lbl, "OV", JSON.stringify(o.invoices), "receivable", o.accounts?.receivable ?? o.receivable, "payable", o.accounts?.payable ?? o.payable);
+    console.log(lbl, "KART", JSON.stringify((card.account || card).totals));
+  };
+  await ekran("DEVIRSIZ");
+  { const { DatabaseSync } = await import("node:sqlite"); const lp = (await imp("test/fixtures/devir-d4c1-ortak.mjs")).liveOf(side, co); const d = new DatabaseSync(lp, { readOnly: true }); console.log("PRE", JSON.stringify(d.prepare("SELECT * FROM account_entries").all())); d.close(); }
+  const done = await takas(api, { company: co });
+  console.log("devir", done.job.state);
+  const st = side.server.app.store;
+  const { DatabaseSync } = await import("node:sqlite"); const lp = (await imp("test/fixtures/devir-d4c1-ortak.mjs")).liveOf(side, co); for (const s2 of [{ all: (q) => { const d = new DatabaseSync(lp, { readOnly: true }); try { return d.prepare(q).all(); } finally { d.close(); } } }]) { try { console.log("ROWS", JSON.stringify(s2.all("SELECT id, account_id, kind, amount, date, due_date, devir_role, devir_run, note FROM account_entries"))); } catch (e) { console.log("ROWS ERR", e.message); } }
+  await ekran("DEVIRLI");
+} finally {
+  await side.server.app.close().catch(() => {});
+}

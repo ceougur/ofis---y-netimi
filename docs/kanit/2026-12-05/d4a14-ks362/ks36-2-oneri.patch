@@ -1,0 +1,30 @@
+diff -ru server.orig/lib/devir/apply.mjs server/lib/devir/apply.mjs
+--- server.orig/lib/devir/apply.mjs	2026-12-05 12:11:25.124400911 +0000
++++ server/lib/devir/apply.mjs	2026-12-05 12:11:25.138652363 +0000
+@@ -439,6 +439,8 @@
+   const accountExists = store.db.prepare("SELECT 1 AS found FROM accounts WHERE id = ?");
+   for (const account of ny.cariler || []) {
+     if (!accountExists.get(account.cari)) throw Object.assign(new Error(`devir: cari bulunamadı (${account.cari})`), { devirNeden: "yazim-reddedildi" });
++    // ÖNERİ (KS36-2 = A): devredilen yılda hareketi olup K bakiyesi 0 olduğu için satırı yazılmayan cari — türü yeni yılda da değişmesin diye arşiv başvurusu (yalnız işaret).
++    if (!(account.satirlar || []).length && (account.borcMinor || account.alacakMinor)) archiveRefs.push({ tablo: "accounts", satir: account.cari, alan: "type", arsiv: { yil: K.slice(0, 4) }, eskiHedef: "" });
+     for (const line of account.satirlar || []) {
+       // BM-6 (göç 62; BAŞ MİMAR KARARI BM-D4A3-1 (2) = B): ödeme rolündeki açık kalem borç / alacak satırı olarak yazılır, rolü ayrı işaret sütununda — tek borç sırası onu ödeme sayar
+       // (lib/obligation-input.mjs withExtras); öbür okuyucular sütunu okumaz.
+diff -ru server.orig/routes/accounts.mjs server/routes/accounts.mjs
+--- server.orig/routes/accounts.mjs	2026-12-05 12:11:25.127317705 +0000
++++ server/routes/accounts.mjs	2026-12-05 12:11:25.139545360 +0000
+@@ -959,7 +959,13 @@
+                             OR (${waivesSql("p")} AND ${closeDaySql("p")} <= ?2)))`,
+       accountId, lock,
+     );
+-    return Boolean(hit);
++    if (hit) return true;
++    // ÖNERİ (KS36-2 = A): devirde satırı yazılmamış (K bakiyesi 0) ama devredilen yılda hareketi olan cari (lib/devir/apply.mjs arşiv başvurusu).
++    try {
++      return Boolean(store.get("SELECT 1 AS found FROM archive_refs WHERE src_table = 'accounts' AND src_id = ? AND field = 'type' LIMIT 1", accountId));
++    } catch {
++      return false;
++    }
+   }
+   /**
+    * 2.4.3 (keşif A5): cari silinemiyorsa nedeni ({ message, extra }), silinebiliyorsa null. Silme ucu bununla 409 verir; cari kartı (detail)
