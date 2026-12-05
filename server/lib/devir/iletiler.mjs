@@ -663,7 +663,9 @@ export function devirGeriAlIletisi(kod, ayrinti = {}) {
 const YENILE_GUVENCE = "Şirketin verisi ve arşivi değişmedi; düzeltme oturumunda yaptıklarınız uygulanmadı";
 const kalemNedeni = row => {
   const ilk = (row.satirlar || [])[0];
-  const kayit = ilk ? `${dayText(ilk.tarih) || "tarihsiz"} tarihli ${ilk.tablo === "invoice_offsets" ? "mahsup" : ilk.tur === "in" ? "tahsilat" : ilk.tur === "out" ? "ödeme" : "kayıt"} ${tlText(row.bagliMinor)}` : `bağlı kayıtlar ${tlText(row.bagliMinor)}`;
+  // 2.5.2 D4c TUR 4 — İş 7 (BM-D5T3-1 (4)): kalem carinin adı ve belgenin numarasıyla başlar (aynı adlı iki cari belge no ile ayrışır); alanlar yoksa (eski iş kaydı) cümle AYNEN.
+  const kim = [row.cariAd || "", row.belgeNo ? `${row.belgeNo} numaralı belge` : ""].filter(Boolean).join(", ");
+  const kayit = `${kim ? `${kim} — ` : ""}${ilk ? `${dayText(ilk.tarih) || "tarihsiz"} tarihli ${ilk.tablo === "invoice_offsets" ? "mahsup" : ilk.tur === "in" ? "tahsilat" : ilk.tur === "out" ? "ödeme" : "kayıt"} ${tlText(row.bagliMinor)}` : `bağlı kayıtlar ${tlText(row.bagliMinor)}`}`;
   if (row.neden === "kalem-yok") return `${kayit}: bağlı olduğu devir kalemi düzeltmeden sonra kalmıyor (önceki tutar ${tlText(row.eskiMinor || 0)})`;
   if (row.neden === "cari-degisti") return `${kayit}: bağlı olduğu devir kalemi düzeltmede başka bir cariye geçiyor`;
   return `${kayit}, düzeltilen kalem ${tlText(row.yeniMinor || 0)} (önceki ${tlText(row.eskiMinor || 0)})`;
