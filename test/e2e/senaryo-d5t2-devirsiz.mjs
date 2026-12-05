@@ -25,7 +25,7 @@ const PASS = "Prova-Admin-2026!";
 const PASS_M = "Muhasebe-Kisi-2026!";
 const NOW_ISO = "2027-01-05T10:00:00+03:00";
 const root = mkdtempSync(path.join(process.env.TMPDIR || tmpdir(), "destekofis-d5t2-devirsiz-"));
-const base = { logLevel: "warn", scheduleBackups: false, now: { time: NOW_ISO, fixed: true }, env: { HUKUK_ADMIN_PASSWORD: PASS, HUKUK_DATASET_AUTOSYNC: "0" }, license: { enforce: false, machineId: "0123456789abcdef0123456789abcdef" }, startLicenseTimers: false };
+const options = { logLevel: "warn", scheduleBackups: false, now: { time: NOW_ISO, fixed: true }, env: { HUKUK_ADMIN_PASSWORD: PASS, HUKUK_DATASET_AUTOSYNC: "0" }, license: { enforce: false, machineId: "0123456789abcdef0123456789abcdef" }, startLicenseTimers: false };
 const MODAL = ".hof-modal-backdrop.is-visible";
 const TOP = `${MODAL}:nth-last-child(1 of ${MODAL})`;
 let passed = 0;
@@ -99,7 +99,7 @@ writeFileSync(startXlsx, buildXlsx([{ name: "Kayıtlar", columns: ["Ad Soyad", "
 const seedDir = path.join(root, "tohum");
 const ids = {};
 {
-  const app = createYeni({ ...base, dataDir: path.join(seedDir, "data"), backupDir: path.join(seedDir, "backups") });
+  const app = createYeni({ ...options, dataDir: path.join(seedDir, "data"), backupDir: path.join(seedDir, "backups") });
   const { port } = await app.listen(0, "127.0.0.1");
   const context = await newContext();
   const page = await login(context, port, "admin", PASS);
@@ -121,7 +121,7 @@ async function snapshot(label, codeRoot) {
   const dir = path.join(root, label);
   cpSync(seedDir, dir, { recursive: true });
   const { createApp } = await import(pathToFileURL(path.join(codeRoot, "server", "app.mjs")).href);
-  const app = createApp({ ...base, dataDir: path.join(dir, "data"), backupDir: path.join(dir, "backups") });
+  const app = createApp({ ...options, dataDir: path.join(dir, "data"), backupDir: path.join(dir, "backups") });
   const { port } = await app.listen(0, "127.0.0.1");
   const out = { ekran: {}, istek: {} };
   const errors = [];
