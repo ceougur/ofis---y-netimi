@@ -1,0 +1,65 @@
+import sys
+R = sys.argv[1]
+def edit(rel, pairs):
+    p = f"{R}/{rel}"
+    s = open(p, encoding="utf-8").read()
+    for old, new in pairs:
+        assert s.count(old) == 1, (rel, old[:80], s.count(old))
+        s = s.replace(old, new)
+    open(p, "w", encoding="utf-8").write(s)
+
+# 1) routes/devir.mjs — ön izleme sonucu bayt olarak (iletinin çözülmesi ve yanıtın UTF-8'e çevrilmesi ana iş parçacığında yok); başlatma küçük özeti okur.
+edit("server/routes/devir.mjs", [
+("""    worker = new Worker(PREVIEW_ENTRY, { workerData: { ...data, devirPreview: true }, name: "destekofis-devir-on-izleme" });""",
+ """    // 2.5.2 A 20 (H1 öneri yaması): sonuç iş parçacığında UTF-8 baytlarına çevrilip kopyasız aktarılır ('bayt' kipi — lib/devir/plan-worker.mjs).
+    worker = new Worker(PREVIEW_ENTRY, { workerData: { ...data, devirPreview: true, bayt: true }, name: "destekofis-devir-on-izleme" });"""),
+("""      if (message?.ok) return finish(null, { json: message.json, raporJson: message.raporJson });""",
+ """      if (message?.ok) return finish(null, message.bytes ? { bytes: message.bytes, ozetJson: message.ozetJson, raporJson: message.raporJson } : { json: message.json, raporJson: message.raporJson });"""),
+("""    sendBody(res, 200, job.resultJson ? `${head.slice(0, -2)},"result":${job.resultJson}}}` : head);""",
+ """    // 2.5.2 A 20 (H1 öneri yaması): iş parçacığından bayt olarak gelen sonuç yeniden kodlanmadan eklenir (gövde baytları metin yolundakiyle AYNI).
+    if (job.resultBytes) return sendBody(res, 200, Buffer.concat([Buffer.from(`${head.slice(0, -2)},"result":`), job.resultBytes, Buffer.from("}}")]));
+    sendBody(res, 200, job.resultJson ? `${head.slice(0, -2)},"result":${job.resultJson}}}` : head);"""),
+("""        entry.resultJson = result.json;""",
+ """        if (result.bytes) {
+          entry.resultBytes = Buffer.from(result.bytes.buffer, result.bytes.byteOffset, result.bytes.byteLength);
+          entry.ozet = JSON.parse(result.ozetJson);
+        } else entry.resultJson = result.json;"""),
+("""    if (!preview || preview.state !== "done" || !preview.resultJson || preview.companyId""",
+ """    if (!preview || preview.state !== "done" || !(preview.resultJson || preview.resultBytes) || preview.companyId"""),
+("""    const previewData = JSON.parse(preview.resultJson);""",
+ """    // 2.5.2 A 20 (H1 öneri yaması): başlatma yalnız özeti okur (onDenetim.durdurur, plan.newYear.banka, plan.meta.veriSurumu — lib/devir/hiz-ozet.mjs); 28 MB'lık sonuç ayrıştırılmaz.
+    const previewData = preview.ozet || JSON.parse(preview.resultJson);"""),
+])
+
+# 2) lib/devir/devir-backups.mjs — veri tabanı kopyası iş parçacığında (dbPath verilirse).
+edit("server/lib/devir/devir-backups.mjs", [
+("""import { createBackup } from "../backup.mjs";""",
+ """import { createBackup } from "../backup.mjs";
+import { createBackupInWorker } from "./hiz-yedek.mjs";"""),
+("""export async function createDevirBackup({ db, company,""",
+ """export async function createDevirBackup({ db = null, dbPath = "", company,"""),
+("""    const database = createBackup(db, work, { label, keep: 1000, company, stamp, usageRows, moveRetry: true });""",
+ """    // 2.5.2 A 20 (H1 öneri yaması): dbPath verilirse VACUUM INTO iş parçacığında (kısa süreli salt okunur bağlantı; ana iş parçacığı 100 bin satırda ~240 ms durmaz).
+    const options = { label, keep: 1000, company, stamp, usageRows, moveRetry: true };
+    const database = dbPath ? await createBackupInWorker({ dbPath, backupDir: work, options }) : createBackup(db, work, options);"""),
+])
+
+# 3) lib/company-backups.mjs — devir yedeği canlı dosyanın yolundan (bağlantı yerine).
+edit("server/lib/company-backups.mjs", [
+("""    const companyDataDir = registry.dirsOf(company).dataDir;
+    // VACUUM INTO bağlantı açıkken (eşzamanlı) alınır; dosya kopyalamaları sonra, olay döngüsünü kilitlemeden (ders 47).
+    let started = null;
+    const result = withDb(company, db => {
+      started = createDevirBackup({ db, company: identityOf(company), companyDataDir, backupDir: folderOf(company), label, year, runId, by, usageRows });
+      return true;
+    });
+    if (!result || !started) throw new HttpError(404, `“${labelOf(company)}” şirketinin veri dosyası bulunamadı.`);
+    return started;""",
+ """    const companyDataDir = registry.dirsOf(company).dataDir;
+    // 2.5.2 A 20 (H1 öneri yaması): VACUUM INTO iş parçacığında, canlı dosyaya kısa süreli salt okunur bağlantıyla (çağıran bakım kipinde — yazım yok); dosya
+    // kopyalamaları sonra, olay döngüsünü kilitlemeden (ders 47).
+    const dbPath = resolveDbPath(companyDataDir);
+    if (!existsSync(dbPath)) throw new HttpError(404, `“${labelOf(company)}” şirketinin veri dosyası bulunamadı.`);
+    return createDevirBackup({ dbPath, company: identityOf(company), companyDataDir, backupDir: folderOf(company), label, year, runId, by, usageRows });"""),
+])
+print("yama uygulandı:", R)

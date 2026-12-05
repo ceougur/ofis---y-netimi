@@ -1,0 +1,521 @@
+{
+ "dosya": "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/hiz20/olcum/tani-001-devir-u0-1.cpuprofile",
+ "esikMs": 25,
+ "profilMs": 53357,
+ "dilimler": [
+  {
+   "basMs": 689,
+   "sureMs": 33,
+   "ornek": 31,
+   "kendi": [
+    "30 run ",
+    "1 get "
+   ],
+   "depoYaprak": [
+    "30 verifyPassword server/lib/passwords.mjs:10",
+    "1 query server/lib/db.mjs:375"
+   ],
+   "depoKok": [
+    "31 (anonim) server/routes/auth.mjs:17"
+   ]
+  },
+  {
+   "basMs": 14248,
+   "sureMs": 66,
+   "ornek": 58,
+   "kendi": [
+    "45 (program) ",
+    "13 (garbage collector) "
+   ],
+   "depoYaprak": [
+    "58 (depo dışı)"
+   ],
+   "depoKok": [
+    "58 (depo dışı)"
+   ]
+  },
+  {
+   "basMs": 14321,
+   "sureMs": 137,
+   "ornek": 115,
+   "kendi": [
+    "46 (anonim) ",
+    "31 writevGeneric node:internal/stream_base_commons:121",
+    "23 writev ",
+    "12 (garbage collector) ",
+    "1 (anonim) node:internal/event_target:780",
+    "1 noop node:internal/util/debuglog:57"
+   ],
+   "depoYaprak": [
+    "101 sendBody server/lib/http.mjs:45",
+    "14 (depo dışı)"
+   ],
+   "depoKok": [
+    "101 (anonim) server/app.mjs:1110",
+    "14 (depo dışı)"
+   ]
+  },
+  {
+   "basMs": 14899,
+   "sureMs": 109,
+   "ornek": 100,
+   "kendi": [
+    "47 startApply server/routes/devir.mjs:645",
+    "19 (garbage collector) ",
+    "14 get ",
+    "8 update ",
+    "5 exec ",
+    "1 toString node:buffer:839"
+   ],
+   "depoYaprak": [
+    "47 startApply server/routes/devir.mjs:645",
+    "23 (depo dışı)",
+    "14 query server/lib/db.mjs:375",
+    "8 (anonim) server/lib/devir/archives.mjs:72",
+    "5 applyWriteGuard server/lib/devir/maintenance.mjs:196",
+    "1 (anonim) server/lib/devir/maintenance.mjs:205"
+   ],
+   "depoKok": [
+    "61 startApply server/routes/devir.mjs:645",
+    "23 (depo dışı)",
+    "8 (anonim) server/lib/devir/archives.mjs:72",
+    "7 enter server/lib/devir/maintenance.mjs:100",
+    "1 (anonim) server/app.mjs:1110"
+   ]
+  },
+  {
+   "basMs": 15111,
+   "sureMs": 36,
+   "ornek": 34,
+   "kendi": [
+    "32 update ",
+    "1 ReadStream._read node:internal/fs/streams:251",
+    "1 (garbage collector) "
+   ],
+   "depoYaprak": [
+    "32 (anonim) server/lib/devir/archives.mjs:72",
+    "2 (depo dışı)"
+   ],
+   "depoKok": [
+    "32 (anonim) server/lib/devir/archives.mjs:72",
+    "2 (depo dışı)"
+   ]
+  },
+  {
+   "basMs": 15207,
+   "sureMs": 29,
+   "ornek": 28,
+   "kendi": [
+    "24 update ",
+    "2 read ",
+    "1 (garbage collector) ",
+    "1 (program) "
+   ],
+   "depoYaprak": [
+    "24 (anonim) server/lib/devir/archives.mjs:72",
+    "4 (depo dışı)"
+   ],
+   "depoKok": [
+    "24 (anonim) server/lib/devir/archives.mjs:72",
+    "4 (depo dışı)"
+   ]
+  },
+  {
+   "basMs": 15314,
+   "sureMs": 277,
+   "ornek": 250,
+   "kendi": [
+    "241 exec ",
+    "2 update ",
+    "1 runApply server/routes/devir.mjs:431",
+    "1 lstat ",
+    "1 createBackup server/lib/backup.mjs:131",
+    "1 (garbage collector) "
+   ],
+   "depoYaprak": [
+    "241 createBackup server/lib/backup.mjs:131",
+    "2 (anonim) server/lib/devir/archives.mjs:72",
+    "2 (depo dışı)",
+    "1 runApply server/routes/devir.mjs:431",
+    "1 createDevirBackup server/lib/devir/devir-backups.mjs:76",
+    "1 writeBackupIdentity server/lib/backup.mjs:96"
+   ],
+   "depoKok": [
+    "244 runApply server/routes/devir.mjs:431",
+    "2 (anonim) server/lib/devir/archives.mjs:72",
+    "2 (depo dışı)",
+    "2 (anonim) server/app.mjs:1110"
+   ]
+  },
+  {
+   "basMs": 15638,
+   "sureMs": 35,
+   "ornek": 30,
+   "kendi": [
+    "19 (garbage collector) ",
+    "11 update "
+   ],
+   "depoYaprak": [
+    "19 (depo dışı)",
+    "11 (anonim) server/lib/devir/devir-backups.mjs:47"
+   ],
+   "depoKok": [
+    "19 (depo dışı)",
+    "11 (anonim) server/lib/devir/devir-backups.mjs:47"
+   ]
+  },
+  {
+   "basMs": 15719,
+   "sureMs": 35,
+   "ornek": 30,
+   "kendi": [
+    "20 (garbage collector) ",
+    "10 update "
+   ],
+   "depoYaprak": [
+    "20 (depo dışı)",
+    "10 (anonim) server/lib/devir/devir-backups.mjs:47"
+   ],
+   "depoKok": [
+    "20 (depo dışı)",
+    "10 (anonim) server/lib/devir/devir-backups.mjs:47"
+   ]
+  },
+  {
+   "basMs": 15756,
+   "sureMs": 34,
+   "ornek": 23,
+   "kendi": [
+    "11 update ",
+    "10 (garbage collector) ",
+    "1 createUnsafeBuffer node:internal/buffer:1082",
+    "1 (program) "
+   ],
+   "depoYaprak": [
+    "12 (depo dışı)",
+    "11 (anonim) server/lib/devir/devir-backups.mjs:47"
+   ],
+   "depoKok": [
+    "12 (depo dışı)",
+    "11 (anonim) server/lib/devir/devir-backups.mjs:47"
+   ]
+  },
+  {
+   "basMs": 15837,
+   "sureMs": 49,
+   "ornek": 43,
+   "kendi": [
+    "22 update ",
+    "20 (garbage collector) ",
+    "1 (program) "
+   ],
+   "depoYaprak": [
+    "22 (anonim) server/lib/devir/devir-backups.mjs:47",
+    "21 (depo dışı)"
+   ],
+   "depoKok": [
+    "22 (anonim) server/lib/devir/devir-backups.mjs:47",
+    "21 (depo dışı)"
+   ]
+  },
+  {
+   "basMs": 52125,
+   "sureMs": 30,
+   "ornek": 19,
+   "kendi": [
+    "6 update ",
+    "6 send server/lib/http.mjs:38",
+    "2 (anonim) ",
+    "2 writevGeneric node:internal/stream_base_commons:121",
+    "1 parseCookies server/lib/http.mjs:165",
+    "1 writev "
+   ],
+   "depoYaprak": [
+    "6 (anonim) server/lib/devir/archives.mjs:72",
+    "6 send server/lib/http.mjs:38",
+    "5 sendBody server/lib/http.mjs:45",
+    "1 parseCookies server/lib/http.mjs:165",
+    "1 (depo dışı)"
+   ],
+   "depoKok": [
+    "12 (anonim) server/app.mjs:1110",
+    "6 (anonim) server/lib/devir/archives.mjs:72",
+    "1 (depo dışı)"
+   ]
+  },
+  {
+   "basMs": 52157,
+   "sureMs": 96,
+   "ornek": 71,
+   "kendi": [
+    "36 update ",
+    "19 (garbage collector) ",
+    "14 read ",
+    "1 arrayClone node:events:893",
+    "1 nextTick node:internal/process/task_queues:111"
+   ],
+   "depoYaprak": [
+    "36 (anonim) server/lib/devir/archives.mjs:72",
+    "35 (depo dışı)"
+   ],
+   "depoKok": [
+    "36 (anonim) server/lib/devir/archives.mjs:72",
+    "35 (depo dışı)"
+   ]
+  },
+  {
+   "basMs": 52260,
+   "sureMs": 79,
+   "ornek": 69,
+   "kendi": [
+    "37 update ",
+    "30 (garbage collector) ",
+    "2 (program) "
+   ],
+   "depoYaprak": [
+    "37 (anonim) server/lib/devir/archives.mjs:72",
+    "32 (depo dışı)"
+   ],
+   "depoKok": [
+    "37 (anonim) server/lib/devir/archives.mjs:72",
+    "32 (depo dışı)"
+   ]
+  },
+  {
+   "basMs": 52352,
+   "sureMs": 34,
+   "ornek": 32,
+   "kendi": [
+    "31 update ",
+    "1 (garbage collector) "
+   ],
+   "depoYaprak": [
+    "31 (anonim) server/lib/devir/archives.mjs:72",
+    "1 (depo dışı)"
+   ],
+   "depoKok": [
+    "31 (anonim) server/lib/devir/archives.mjs:72",
+    "1 (depo dışı)"
+   ]
+  },
+  {
+   "basMs": 52388,
+   "sureMs": 25,
+   "ornek": 24,
+   "kendi": [
+    "10 update ",
+    "8 send server/lib/http.mjs:38",
+    "3 writev ",
+    "1 match server/lib/router.mjs:26",
+    "1 (anonim) ",
+    "1 writevGeneric node:internal/stream_base_commons:121"
+   ],
+   "depoYaprak": [
+    "10 (anonim) server/lib/devir/archives.mjs:72",
+    "8 send server/lib/http.mjs:38",
+    "5 sendBody server/lib/http.mjs:45",
+    "1 match server/lib/router.mjs:26"
+   ],
+   "depoKok": [
+    "14 (anonim) server/app.mjs:1110",
+    "10 (anonim) server/lib/devir/archives.mjs:72"
+   ]
+  },
+  {
+   "basMs": 52431,
+   "sureMs": 88,
+   "ornek": 77,
+   "kendi": [
+    "39 update ",
+    "36 (garbage collector) ",
+    "1 nextTick node:internal/process/task_queues:111",
+    "1 (program) "
+   ],
+   "depoYaprak": [
+    "39 (anonim) server/lib/devir/archives.mjs:72",
+    "38 (depo dışı)"
+   ],
+   "depoKok": [
+    "39 (anonim) server/lib/devir/archives.mjs:72",
+    "38 (depo dışı)"
+   ]
+  },
+  {
+   "basMs": 52557,
+   "sureMs": 63,
+   "ornek": 53,
+   "kendi": [
+    "26 update ",
+    "21 (garbage collector) ",
+    "2 read ",
+    "2 createUnsafeBuffer node:internal/buffer:1082",
+    "1 tick test/devir-hiz-olcum.mjs:115",
+    "1 (program) "
+   ],
+   "depoYaprak": [
+    "26 (depo dışı)",
+    "26 (anonim) server/lib/devir/archives.mjs:72",
+    "1 tick test/devir-hiz-olcum.mjs:115"
+   ],
+   "depoKok": [
+    "26 (depo dışı)",
+    "26 (anonim) server/lib/devir/archives.mjs:72",
+    "1 tick test/devir-hiz-olcum.mjs:115"
+   ]
+  },
+  {
+   "basMs": 52671,
+   "sureMs": 66,
+   "ornek": 54,
+   "kendi": [
+    "35 update ",
+    "17 (garbage collector) ",
+    "1 _propagate node:internal/async_local_storage/async_hooks:64",
+    "1 read "
+   ],
+   "depoYaprak": [
+    "35 (anonim) server/lib/devir/archives.mjs:72",
+    "19 (depo dışı)"
+   ],
+   "depoKok": [
+    "35 (anonim) server/lib/devir/archives.mjs:72",
+    "19 (depo dışı)"
+   ]
+  },
+  {
+   "basMs": 52776,
+   "sureMs": 52,
+   "ornek": 45,
+   "kendi": [
+    "28 update ",
+    "14 (garbage collector) ",
+    "1 ReadStream._read node:internal/fs/streams:251",
+    "1 (program) ",
+    "1 read "
+   ],
+   "depoYaprak": [
+    "28 (anonim) server/lib/devir/archives.mjs:72",
+    "17 (depo dışı)"
+   ],
+   "depoKok": [
+    "28 (anonim) server/lib/devir/archives.mjs:72",
+    "17 (depo dışı)"
+   ]
+  },
+  {
+   "basMs": 52896,
+   "sureMs": 95,
+   "ornek": 86,
+   "kendi": [
+    "28 update ",
+    "22 (garbage collector) ",
+    "9 read ",
+    "8 writeFileSync node:fs:2410",
+    "6 (program) ",
+    "2 prepare "
+   ],
+   "depoYaprak": [
+    "42 (depo dışı)",
+    "28 (anonim) server/lib/devir/archives.mjs:72",
+    "9 writeDevirReport server/routes/devir.mjs:389",
+    "2 settingOf server/lib/devir/archives.mjs:96",
+    "1 swapPhase server/routes/devir.mjs:539",
+    "1 rm server/lib/devir/swap.mjs:29"
+   ],
+   "depoKok": [
+    "42 (depo dışı)",
+    "28 (anonim) server/lib/devir/archives.mjs:72",
+    "11 swapPhase server/routes/devir.mjs:539",
+    "3 stageRootSwap server/lib/devir/swap.mjs:152",
+    "1 runApply server/routes/devir.mjs:431",
+    "1 stageRootDevir server/lib/company-backups.mjs:687"
+   ]
+  },
+  {
+   "basMs": 53000,
+   "sureMs": 66,
+   "ornek": 55,
+   "kendi": [
+    "41 update ",
+    "11 (garbage collector) ",
+    "2 read ",
+    "1 addChunk node:internal/streams/readable:550"
+   ],
+   "depoYaprak": [
+    "41 (anonim) server/lib/devir/archives.mjs:72",
+    "14 (depo dışı)"
+   ],
+   "depoKok": [
+    "41 (anonim) server/lib/devir/archives.mjs:72",
+    "14 (depo dışı)"
+   ]
+  },
+  {
+   "basMs": 53068,
+   "sureMs": 49,
+   "ornek": 38,
+   "kendi": [
+    "14 (garbage collector) ",
+    "9 update ",
+    "8 send server/lib/http.mjs:38",
+    "2 (anonim) ",
+    "1 read ",
+    "1 Readable node:internal/streams/readable:320"
+   ],
+   "depoYaprak": [
+    "16 (depo dışı)",
+    "9 (anonim) server/lib/devir/archives.mjs:72",
+    "8 send server/lib/http.mjs:38",
+    "4 sendBody server/lib/http.mjs:45",
+    "1 query server/lib/db.mjs:375"
+   ],
+   "depoKok": [
+    "16 (depo dışı)",
+    "13 (anonim) server/app.mjs:1110",
+    "9 (anonim) server/lib/devir/archives.mjs:72"
+   ]
+  },
+  {
+   "basMs": 53162,
+   "sureMs": 30,
+   "ornek": 26,
+   "kendi": [
+    "14 (garbage collector) ",
+    "10 update ",
+    "1 (anonim) node:internal/fs/streams:265",
+    "1 nextTick node:internal/process/task_queues:111"
+   ],
+   "depoYaprak": [
+    "16 (depo dışı)",
+    "10 (anonim) server/lib/devir/archives.mjs:72"
+   ],
+   "depoKok": [
+    "16 (depo dışı)",
+    "10 (anonim) server/lib/devir/archives.mjs:72"
+   ]
+  },
+  {
+   "basMs": 53194,
+   "sureMs": 126,
+   "ornek": 104,
+   "kendi": [
+    "65 update ",
+    "34 (garbage collector) ",
+    "1 read ",
+    "1 createUnsafeBuffer node:internal/buffer:1082",
+    "1 emit node:events:466",
+    "1 (program) "
+   ],
+   "depoYaprak": [
+    "65 (anonim) server/lib/devir/archives.mjs:72",
+    "38 (depo dışı)",
+    "1 tick test/devir-hiz-olcum.mjs:115"
+   ],
+   "depoKok": [
+    "65 (anonim) server/lib/devir/archives.mjs:72",
+    "38 (depo dışı)",
+    "1 tick test/devir-hiz-olcum.mjs:115"
+   ]
+  }
+ ]
+}
