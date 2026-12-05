@@ -144,7 +144,8 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
   // geri ödemeyi sonra ekliyordu: peşinli kartta tam iade + peşin geri ödemesi kartı yeniden büyütüyordu). Toplam yalnız
   // (hedef − kalan) farkı kadar değişir: büyürken taksite kalanı aşmaz, küçülürken ödenmemiş kalan kadar küçülür.
   const ownTarget = (inv, paid) => {
-    const rets = [...M.invoices.values()].filter(x => x.kind === "sale_return" && x.status === "issued" && x.originalId === inv.id);
+    // 2.5.2 KİLİT TUR 4b-4 (S-KS35-2 = A + S-K4B3-2 = B — yukarıda applyInvoice'ta AYNEN): kilit varken yazılmış, kilitli dönemdeki faturaya bağlı iade kartı KÜÇÜLTMEZ → hedefe girmez.
+    const rets = [...M.invoices.values()].filter(x => x.kind === "sale_return" && x.status === "issued" && x.originalId === inv.id && !x.lockKept);
     const returns = rets.reduce((sum, x) => sum + x.tryPayable, 0);
     // Parası geri verilen iade borcu düşürmez (geri ödeme satırı yeniden borçlandırır).
     const refunds = rets.reduce((sum, x) => sum + x.cashRows.filter(row => row.kind === "out").reduce((t, row) => t + row.amount, 0), 0);
@@ -870,6 +871,14 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
   // Kesilen faturanın etkilerini modele yazar (program yanıtındaki kalem, çek ve kart kimlikleriyle).
   function applyInvoice({ kind, day, accountId, lines, calc, pay, data, opts, number, series, originalId = "" }) {
     const inv = { id: data.id, kind, accountId, date: day, number: data.number || number || "", series, tryNet: calc.tryNet, tryVat: calc.tryVat, tryWithheld: calc.tryWithheld, tryPayable: calc.tryPayable, status: "issued", lines: [], opts, cariFx: [], cashRows: [], moves: [], chequesCreated: [], endorsed: [], planId: "", rest: pay.left, originalId, returned: new Map() };
+    // 2.5.2 KİLİT TUR 4b-4 — MODEL KURALI (yalnız karar metinlerinden; programın kodundan formül / koşul kopyalanmadı — ders 5, 40):
+    //   S-KS35-2 = A (KULLANICI 03.12.2026 14:12 UTC, AYNEN: "ÖNERİLERİNİ UYGULA"): "kilitten sonra yazılan bağlı iade kilitli dönemdeki taksitli faturanın KENDİ kartını da küçültmez; iade L
+    //     itibarıyla açık kısmı en eski taksitten kapatır — ÖRNEK kart 900, taksit 3 300 açık vade 01.04, bakiye 300".
+    //   S-K4B3-2 = B (KULLANICI 05.12.2026 07:14 UTC, AYNEN: "önerini uygula"): "'kilitten sonraki iade kilitli faturanın kartını küçültmez' kuralı YALNIZ iade kilit VARKEN yazıldıysa uygulanır;
+    //     kilitsizken yazılan iade (sonradan kilit konsa da) eskisi gibi kartı küçültür".
+    // Ölçü yazım ANINDA: o anki dönem kilidi dolu ve asıl fatura ≤ kilit (iadenin kendisi kilitten sonra — kilitli güne iade zaten 409 period-locked). Motor kilidi yalnız İLERİ alır, koşu
+    // ortasında kaldırmaz (koşu sonundaki temizlik hariç) → işaret koşu boyunca değişmez. Kural yalnız faturanın KENDİ kartının hedefinde (ownTarget); kapsayan kart modeli (slack) AYNEN.
+    if (kind === "sale_return" && originalId) inv.lockKept = Boolean(lock && (M.invoices.get(originalId)?.date || "") <= lock);
     const fx = (acc, cents) => { if (!cents) return; cariAdd(acc, cents); inv.cariFx.push([acc, cents]); };
     fx(accountId, PARTY_SIGN[kind] * calc.tryPayable);
     const into = INFLOW.has(kind);

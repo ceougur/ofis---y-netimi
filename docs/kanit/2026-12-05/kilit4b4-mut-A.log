@@ -1,0 +1,15 @@
+ok 1 - W6 iade kuralı kilit sınırına bakmasın (her işaretli iade kartı korur) — YAKALANDI (kırmızı test 2 / 21)
+ok 2 - W7 sınır: kilit GÜNÜNDEKİ fatura kural dışı (≤ yerine <) — YAKALANDI (kırmızı test 2 / 21)
+ok 3 - W8 işaret yok sayılsın (2.5.1'in yazdığı iade de kartı korur — S-K4B2-3 öncesi) — YAKALANDI (kırmızı test 7 / 21)
+ok 4 - W9 iade Düzenle'de işaret düşsün (Düzenle kartı küçültür) — YAKALANDI (kırmızı test 3 / 21)
+ok 5 - W10 kapsayan Mevcut Borç kartı kesilsin (S-KLDK-2 öncesi) — YAKALANDI (kırmızı test 1 / 11)
+ok 6 - W11 faturanın kendi kartının hedefi iadenin kapattığını geri eklemesin (yeniden hesapta küçülür) — YAKALANDI (kırmızı test 4 / 11)
+ok 7 - X1 işaret kilitsizken de yazılsın (her yeni iade kural içinde — 4b-3 davranışı, NASIL BOZULUR #17) — YAKALANDI (kırmızı test 3 / 10)
+ok 8 - X2 işaret yazım anı yerine güncel kilitle (false işaretli iade de sonradan konan kilitte kartı korur) — YAKALANDI (kırmızı test 3 / 10)
+ok 9 - X3 yeniden hesapta işaret yok sayılsın (kilit varken yazılan iade kartı yeniden küçültür) — YAKALANDI (kırmızı test 3 / 10)
+ok 10 - X4 Düzenle işareti yeniden ölçsün (düzenleme anındaki kilit — ilk yazılış taşınmaz) — YAKALANDI (kırmızı test 1 / 10)
+ok 11 - X5 2.5.1'in iadesinin Düzenle'sinde işaret yazılsın (S-K4B2-3 = A bozulur) — YAKALANDI (kırmızı test 1 / 10)
+ok 12 - X6 sınır: yazım anında kilit GÜNÜNDEKİ fatura kural dışı (≤ yerine <, yalnız yazım ölçüsü) — YAKALANDI (kırmızı test 1 / 10)
+# tests 12
+# pass 12
+# fail 0

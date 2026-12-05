@@ -1,0 +1,32 @@
+{
+  "ad": "kilit4b4-komsu-m-UTC",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=2 test/mutabakat-213.test.mjs test/mutabakat-araci-uyari-250.test.mjs test/mutabakat-cekirdek.test.mjs test/mutabakat-yil-donumu.test.mjs test/guvenilirlik-221-ariza.test.mjs test/guvenilirlik-221-bulgular.test.mjs test/guvenilirlik-221-goc.test.mjs test/guvenilirlik-221-rastgele.test.mjs test/guvenilirlik-221-tatbikat.test.mjs",
+  "commit": "dc736d4818f09da2935487a83be0491acf064432",
+  "dal": "kilit4b4",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T08:46:03.384Z",
+  "sure_sn": 96.1,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 55,
+    "gecen": 55,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kilit4b4/kanit2/2026-12-05/kilit4b4-komsu-m-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a49a30f2f1202544a",
+  "ham_cikti_sha256": "043e78e8fcef646975f1bd15dbb6715295437bced7c8c7cdf2859c542ce2e417",
+  "ham_cikti_bayt": 20543
+}

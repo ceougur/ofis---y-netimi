@@ -61,6 +61,9 @@ const PR = "server/lib/devir/plan-reader.mjs";
 const INV = "server/routes/invoices.mjs";
 const K4B3 = ["test/kilit4b3-iade-kart-252.test.mjs"];
 const K4B3D = ["test/kilit4b3-devir-mahsup-252.test.mjs", "test/devir-d3-bag.test.mjs", "test/devir-d3-tarih.test.mjs", "test/devir-d3-mahsup.test.mjs"];
+const K4B4 = ["test/kilit4b4-iade-kart-252.test.mjs"];
+const MZ = "test/mutabakat/motor.mjs";
+const MZYIL = ["test/mutabakat-yil-donumu.test.mjs"];
 const MUTANTS = [
   { ad: "M1 kilit anı ölçümü kalksın (kilit duyarlı olmayan kapatıcılar sınırdan düşer)", file: Q, from: "    caps.fixed = fixedBy;\n", to: "\n", tests: T41 },
   // M2 (tur 3): sınırın satırına kartın tuttuğu kısım (held) eklendi — anlam AYNEN.
@@ -140,14 +143,25 @@ const MUTANTS = [
   { ad: "W3 devirli dosyada ≤K taraf (devir kalemi) mahsubun tamamını alsın (K'deki açığıyla sınırlanmasın)", file: Q, from: "const take = old ? Math.min(full, Math.max(0, old.left)) : 0;", to: "const take = old ? full : 0;", tests: K4B3D },
   { ad: "W4 devirli tek taraflı kural yalnız iki taraf da kuyrukta iken (arşivdeki karşı belge atlansın)", file: Q, from: "if ((a && devirB && !devirA) || (b && devirA && !devirB)) {", to: "if (a && b && ((devirB && !devirA) || (devirA && !devirB))) {", tests: K4B3D },
   { ad: "W5 devirli tek taraflı kural alış yönünde atlansın (kilitsiz taraf satış iken)", file: Q, from: "if ((a && devirB && !devirA) || (b && devirA && !devirB)) {", to: "if (((a && devirB && !devirA) || (b && devirA && !devirB)) && (devirA ? b : a).side !== \"r\") {", tests: K4B3D },
-  { ad: "W6 iade kuralı kilit sınırına bakmasın (her işaretli iade kartı korur)", file: INV, from: "if (lock && day && day <= lock) out.add(row.id);", to: "out.add(row.id);", tests: K4B3 },
-  { ad: "W7 sınır: kilit GÜNÜNDEKİ fatura kural dışı (≤ yerine <)", file: INV, from: "if (lock && day && day <= lock) out.add(row.id);", to: "if (lock && day && day < lock) out.add(row.id);", tests: K4B3 },
-  { ad: "W8 işaret yok sayılsın (2.5.1'in yazdığı iade de kartı korur — S-K4B2-3 öncesi)", file: INV, from: "const lockAwareOf = json => parseJson(json, {})[LOCK_AWARE] === true;", to: "const lockAwareOf = json => true;", tests: K4B3 },
-  { ad: "W9 iade Düzenle'de işaret düşsün (Düzenle kartı küçültür)", file: INV, from: "{ lockAware: edit ? lockAwareOf(edit.paymentJson) : true }", to: "{ lockAware: !edit }", tests: K4B3 },
+  // KİLİT TUR 4b-4: W6–W9'un 'from' metni yeni koda uyarlandı (S-K4B3-2 = B: sınır underLock'ta, işaret üç durumlu, Düzenle lockMark taşır); anlamları AYNEN.
+  { ad: "W6 iade kuralı kilit sınırına bakmasın (her işaretli iade kartı korur)", file: INV, from: "for (const row of rows) if (underLock(bond, day, row.date)) out.add(row.id);", to: "for (const row of rows) out.add(row.id);", tests: [...K4B3, ...K4B4] },
+  { ad: "W7 sınır: kilit GÜNÜNDEKİ fatura kural dışı (≤ yerine <)", file: INV, from: "return Boolean(lock && originalDay && originalDay <= lock);", to: "return Boolean(lock && originalDay && originalDay < lock);", tests: [...K4B3, ...K4B4] },
+  { ad: "W8 işaret yok sayılsın (2.5.1'in yazdığı iade de kartı korur — S-K4B2-3 öncesi)", file: INV, from: "const lockAwareOf = json => lockMarkOf(json) === true;", to: "const lockAwareOf = json => true;", tests: [...K4B3, ...K4B4] },
+  { ad: "W9 iade Düzenle'de işaret düşsün (Düzenle kartı küçültür)", file: INV, from: "{ lockMark: edit ? lockMarkOf(edit.paymentJson) : \"yeni\" }", to: "{ lockMark: edit ? false : \"yeni\" }", tests: [...K4B3, ...K4B4] },
   { ad: "W10 kapsayan Mevcut Borç kartı kesilsin (S-KLDK-2 öncesi)", file: INV, from: "for (const planId of keptReturn ? [] : Object.keys(pre.coveredBy)) {", to: "for (const planId of Object.keys(pre.coveredBy)) {", tests: K4B3 },
   { ad: "W11 faturanın kendi kartının hedefi iadenin kapattığını geri eklemesin (yeniden hesapta küçülür)", file: INV, from: "(state?.open ?? 0) + lockKeptAmount(state) - ", to: "(state?.open ?? 0) - ", tests: K4B3 },
   { ad: "W12 devirli dosyada kesilen kısım bağsız para kalemi olmasın (kaybolur)", file: Q, from: "      const cut = full - Math.max(0, take);\n      if (cut > 0) {\n        const side = free.side", to: "      const cut = 0;\n      if (cut > 0) {\n        const side = free.side", tests: K4B3D },
   { ad: "W13 devirli dosyada kesilen kalem ≤K tarafın yönünde değil kilitsiz tarafın yönünde olsun", file: Q, from: "const side = free.side === \"r\" ? \"p\" : \"r\";", to: "const side = free.side;", tests: K4B3D },
+  // KİLİT TUR 4b-4 — S-K4B3-2 = B (işaret YAZIM ANINDAKİ kilitle) ve BM-MZ4B3-1 (mutabakat modeli S-KS35-2 = A + S-K4B3-2 = B ile güncellendi; Z = model mutantı).
+  { ad: "X1 işaret kilitsizken de yazılsın (her yeni iade kural içinde — 4b-3 davranışı, NASIL BOZULUR #17)", file: INV, from: "        mark = underLock(bondLockNow(), day(pre.row.id), day(returnId));", to: "        mark = true;", tests: K4B4 },
+  { ad: "X2 işaret yazım anı yerine güncel kilitle (false işaretli iade de sonradan konan kilitte kartı korur)", file: INV, from: "const lockAwareOf = json => lockMarkOf(json) === true;", to: "const lockAwareOf = json => lockMarkOf(json) !== null;", tests: K4B4 },
+  { ad: "X3 yeniden hesapta işaret yok sayılsın (kilit varken yazılan iade kartı yeniden küçültür)", file: INV, from: "const lockAwareOf = json => lockMarkOf(json) === true;", to: "const lockAwareOf = json => false;", tests: K4B4 },
+  { ad: "X4 Düzenle işareti yeniden ölçsün (düzenleme anındaki kilit — ilk yazılış taşınmaz)", file: INV, from: "{ lockMark: edit ? lockMarkOf(edit.paymentJson) : \"yeni\" }", to: "{ lockMark: edit && lockMarkOf(edit.paymentJson) === null ? null : \"yeni\" }", tests: K4B4 },
+  { ad: "X5 2.5.1'in iadesinin Düzenle'sinde işaret yazılsın (S-K4B2-3 = A bozulur)", file: INV, from: "{ lockMark: edit ? lockMarkOf(edit.paymentJson) : \"yeni\" }", to: "{ lockMark: edit ? lockMarkOf(edit.paymentJson) ?? \"yeni\" : \"yeni\" }", tests: K4B4 },
+  { ad: "X6 sınır: yazım anında kilit GÜNÜNDEKİ fatura kural dışı (≤ yerine <, yalnız yazım ölçüsü)", file: INV, from: "        mark = underLock(bondLockNow(), day(pre.row.id), day(returnId));", to: "        mark = underLock(bondLockNow(), day(pre.row.id), day(returnId)) && day(pre.row.id) < bondLockNow()(day(returnId));", tests: K4B4 },
+  { ad: "Z1 MODEL: kural kalksın (BM-MZ4B3-1 öncesi model — kilit varken yazılan iade de kartı küçültür)", file: MZ, from: " && x.originalId === inv.id && !x.lockKept);", to: " && x.originalId === inv.id);", tests: MZYIL },
+  { ad: "Z2 MODEL: ölçü yazım anı yerine güncel kilit (karar dışı dal — kilitsiz yazılan iade de kartı korur)", file: MZ, from: " && x.originalId === inv.id && !x.lockKept);", to: " && x.originalId === inv.id && !(lock && inv.date <= lock));", tests: MZYIL },
+  { ad: "Z3 MODEL: sınır — kilit GÜNÜNDEKİ fatura kural dışı (≤ yerine <)", file: MZ, from: "inv.lockKept = Boolean(lock && (M.invoices.get(originalId)?.date || \"\") <= lock);", to: "inv.lockKept = Boolean(lock && (M.invoices.get(originalId)?.date || \"\") < lock);", tests: MZYIL },
 ];
 // 4b-2'de UYGULANAMAYAN iki mutant ("taksitli faturanın kendi kartını küçült" — S-KS35-2 = A; "devirli dalda K'yi kilit sayma" — S-K4B2-4 = A) KİLİT TUR 4b-3'te kodlandı:
 // W6–W11 (iade ↔ kart) ve W1–W5 (devirli Mahsup Et) bu kodun mutantlarıdır.

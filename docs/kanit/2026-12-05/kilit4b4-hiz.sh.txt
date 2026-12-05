@@ -1,0 +1,34 @@
+#!/bin/bash
+# KİLİT TUR 4b-4 hız ölçümü (İş 9). (1) Hazırlık (yük — paylaşılan kilit): temiz-100k → /dev/shm/kilit4b4-hazir/data, taslak sil + KDV mahsubu (test/devir-hiz-hazirlik.mjs, taban kodu).
+# (2) Ölçüm (ÖZEL kilit, 1800 sn bekler): ABBA (taban, yeni, yeni, taban) — kip devirsiz (ön izleme + okumalar + kilitsiz iade + kilit + kilitli iade / iade Düzenle / kart tahsilatı düzenleme).
+#     Her koşu hazır verinin TAZE kopyası; yük > 2 satırı GEÇERSİZ.
+SP=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+K=$SP/kilit4b4/hiz
+YENI=/home/user/ofis---y-netimi/.claude/worktrees/agent-a49a30f2f1202544a
+TABAN=/dev/shm/kilit4b4-eski
+H=/dev/shm/kilit4b4-hazir
+V=/dev/shm/kilit4b4-veri
+OUT=$K/hiz.txt
+OLCUM_PAROLA=$(python3 -I -c "import re,sys;print(re.search(r'const PASS = \"([^\"]+)\"', open(sys.argv[1]).read()).group(1))" $SP/ana-kabul/betik/olc-kart.mjs) || exit 1
+export OLCUM_PAROLA HUKUK_LICENSE_URL=http://127.0.0.1:9 TZ=UTC TMPDIR=/dev/shm/kilit4b4-tmp
+mkdir -p /dev/shm/kilit4b4-tmp || exit 1
+yuk() { echo "yük $(cut -d' ' -f1-3 /proc/loadavg)$(awk '{if ($1 > 2.0) print " · GEÇERSİZ (yük > 2)"}' /proc/loadavg)"; }
+echo "HIZ KİLİT TUR 4b-4 · nproc $(nproc) · $(date -u +%H:%M:%S) · taban $(git -C $TABAN rev-parse --short HEAD) · yeni $(git -C $YENI rev-parse --short HEAD)" > $OUT
+if [ ! -f $H/data/destekofis.sqlite ]; then
+  rm -rf $H && mkdir -p $H && cp -a $SP/ana-kabul/temiz-100k/data $H/data || exit 1
+  ( cd $TABAN && bash $SP/yuk-kilit.sh timeout -k 5 1500 node --disable-warning=ExperimentalWarning test/devir-hiz-hazirlik.mjs $H/data 2026-12-31 2027-01-10 ) >> $OUT 2>&1
+  echo "hazırlık çıkış $? · $(date -u +%H:%M:%S)" >> $OUT
+fi
+exec 9>$SP/olcum.lock
+echo "özel kilit bekleniyor $(date -u +%H:%M:%S)" >> $OUT
+flock -x -w 1800 9 || { echo "ÖLÇÜLMEDİ — kilit (1800 sn)" >> $OUT; exit 3; }
+echo "özel kilit alındı $(date -u +%H:%M:%S) · $(yuk)" >> $OUT
+i=0
+for ad in taban yeni yeni taban; do
+  i=$((i+1)); [ $ad = taban ] && R=$TABAN || R=$YENI
+  rm -rf $V && mkdir -p $V && cp -a $H/data $V/data && sync || exit 1
+  echo "=== devirsiz $i $ad · $(date -u +%H:%M:%S) · $(yuk)" >> $OUT
+  timeout -k 5 900 node --disable-warning=ExperimentalWarning $K/olc-k4b4.mjs $R $V devirsiz 3 >> $OUT 2>&1; echo "çıkış $? · sonda $(yuk)" >> $OUT
+done
+rm -rf $V
+echo "bitti $(date -u +%H:%M:%S)" >> $OUT

@@ -1,0 +1,19 @@
+#!/bin/bash
+# KİLİT 4b-4 İş 7: muhasebe sürücüsü İKİ parça (p1 = s1, p2 = kalanı), iki TZ; yeni (bu ağaç) ve taban (/dev/shm/kilit4b4-eski = t252-k4b4-taban); sınıflı fark karşılaştırması.
+# Çalışma dizini: ajanın worktree'si. Her adım kendi 1790 sn sınırıyla.
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+K=$S/kilit4b4/kanit2
+D=$S/kilit4b4/kahin
+export TMPDIR=/dev/shm/kilit4b4-tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=$K TZ=UTC
+mkdir -p $TMPDIR $D
+for ad in yeni taban; do
+  [ $ad = taban ] && PRG="--program /dev/shm/kilit4b4-eski" || PRG=""
+  for p in p1 p2; do
+    [ $p = p1 ] && SEN=s1 || SEN=s0,s2,s3,s4,s5,s6,s7,s8,s9,gp0,ras
+    echo "=== sürücü $ad $p başla $(date -u +%H:%M:%S) · yük $(cut -d' ' -f1-3 /proc/loadavg)"
+    timeout -k 5 1790 bash $S/yuk-kilit.sh node tools/kanit.mjs kos "kilit4b4-surucu-$ad-$p" -- node --disable-warning=ExperimentalWarning test/bagimsiz/muhasebe-surucu/kos.mjs --senaryo $SEN --tz UTC,Europe/Istanbul --cikti $D/surucu-$ad-$p $PRG > $D/surucu-$ad-$p.log 2>&1
+    echo "=== çıkış $? $(date -u +%H:%M:%S) · $(tail -1 $D/surucu-$ad-$p.log | cut -c1-220)"
+  done
+done
+python3 -I $S/kilit4b4/betik/surucu-karsilastir.py $D > $D/surucu-karsilastirma.txt 2>&1
+echo "=== karşılaştırma çıkış $? · $(head -2 $D/surucu-karsilastirma.txt | tr '\n' ' ')"

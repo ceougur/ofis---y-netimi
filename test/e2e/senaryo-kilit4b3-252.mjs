@@ -83,7 +83,21 @@ try {
   const planId = F.planId || F.plan?.id;
   const lineId = F.lines?.[0]?.id || (await must("fatura", api.get(`/api/workspace/invoices/${F.id}`))).lines[0].id;
   await must("kart tahsilatı", api.post(`/api/workspace/plans/${planId}/entries`, { kind: "in", amount: "300", method: "cash", date: "2026-12-10", cashForce: true }));
+  // KİLİT TUR 4b-4 — S-K4B3-2 = B (KULLANICI 05.12.2026 07:14 UTC, AYNEN: "önerini uygula" — "kural YALNIZ iade kilit VARKEN yazıldıysa uygulanır; kilitsizken yazılan iade (sonradan kilit
+  // konsa da) eskisi gibi kartı küçültür"): ikinci cari — aynı veri, iade kilit KONMADAN yazılır, kilit sonra, sonra kart tahsilatı 12.01 100 → 150 düzenlenir. Beklenen (ELLE, karardan):
+  // kart 600,00 (iki taksit 300,00 — 01.02 ödendi, 01.04 kalan 150,00; 01.03 YOK), cari bakiyesi 150,00. TABAN (4b-3): kart 900,00 (01.02 300 · 01.04 600) — beklenen nedenle kırmızı.
+  const C2 = await must("cari 2", api.post("/api/workspace/accounts", { name: "Kart İade Kilitsiz Ekran", type: "customer", registeredOn: "2026-10-01" }));
+  const F2 = await must("taksitli fatura 2", api.post("/api/workspace/invoices", { kind: "sale", accountId: C2.id, issueDate: "2026-12-01", lines: [{ name: "Hizmet", qty: 3, unitPrice: 300, discountRate: 0, vatRate: 0 }], payment: { ...pay, rest: "installments", installments: { count: 3, firstDue: "2027-02-01" } }, force: true, cashForce: true }));
+  const planId2 = F2.planId || F2.plan?.id;
+  const lineId2 = F2.lines?.[0]?.id || (await must("fatura 2", api.get(`/api/workspace/invoices/${F2.id}`))).lines[0].id;
+  await must("kart tahsilatı 2", api.post(`/api/workspace/plans/${planId2}/entries`, { kind: "in", amount: "300", method: "cash", date: "2026-12-10", cashForce: true }));
+  const R2 = await must("iade 2 (kilitsiz)", api.post("/api/workspace/invoices", { kind: "sale_return", accountId: C2.id, originalId: F2.id, issueDate: "2027-01-10", lines: [{ originLineId: lineId2, qty: 1 }], payment: {}, force: true }));
   await must("kilit", api.put("/api/admin/period-lock", { lockedUntil: "2026-12-31", force: true }));
+  const e2 = await must("kart tahsilatı 2 (12.01)", api.post(`/api/workspace/plans/${planId2}/entries`, { kind: "in", amount: "100", method: "cash", date: "2027-01-12", cashForce: true }));
+  await must("kart tahsilatı 2 düzenle", api.put(`/api/workspace/plans/${planId2}/entries/${e2.entryId}`, { kind: "in", amount: "150", method: "cash", date: "2027-01-12", note: "düzenlendi", cashForce: true }));
+  const db2 = app.store.all("SELECT amount, due_date AS due FROM plan_items WHERE plan_id = ? ORDER BY due_date, seq", planId2).map(row => [row.due, Number(row.amount)]);
+  ok(Number(app.store.get("SELECT total FROM plans WHERE id = ?", planId2)?.total) === 600 && JSON.stringify(db2) === JSON.stringify([["2027-02-01", 300], ["2027-04-01", 300]]), `veri tabanı (kilitsiz yazılan iade): kart 600, taksitler 01.02 300 · 01.04 300 (${JSON.stringify(db2)})`);
+  ok(app.store.get("SELECT json_extract(payment_json, '$.lockAwareReturn') AS v FROM invoices WHERE id = ?", R2.id)?.v === 0, "veri tabanı: kilitsiz yazılan iadenin işareti false");
   const R = await must("iade", api.post("/api/workspace/invoices", { kind: "sale_return", accountId: C.id, originalId: F.id, issueDate: "2027-01-10", lines: [{ originLineId: lineId, qty: 1 }], payment: {}, force: true }));
   const dbTotal = Number(app.store.get("SELECT total FROM plans WHERE id = ?", planId)?.total);
   const dbItems = app.store.all("SELECT amount, due_date AS due FROM plan_items WHERE plan_id = ? ORDER BY due_date, seq", planId).map(row => [row.due, Number(row.amount)]);
@@ -168,6 +182,24 @@ try {
     const sum = Math.round(mine.reduce((s, row) => s + Number(row.amount || 0), 0) * 100);
     console.log(`  API preset=open: ${JSON.stringify(mine.map(row => [row.dueDate || row.date, row.amount]))}`);
     ok(sum === 30000, `Vade Takip (açık): 300,00 (${sum / 100})`);
+    await closeAll();
+  });
+  await step("6 Taksit kartı — iade KİLİTSİZKEN yazıldı, kilit sonra, tahsilat düzenlendi (S-K4B3-2 = B)", async () => {
+    await page.evaluate(id => window.HOF.plans.open(id), planId2);
+    await page.waitForSelector(`${TOP} tr[data-item]`, { timeout: 15000 });
+    await page.waitForTimeout(600);
+    const rows = await page.$$eval(`${TOP} tr[data-item]`, rs => rs.map(r => [...r.querySelectorAll("td")].map(td => td.textContent.replace(/\s+/g, " ").trim())));
+    console.log(`  satırlar: ${JSON.stringify(rows)}`);
+    const body = (await texts(TOP)).join(" ");
+    await shot("taksit-karti-kilitsiz-iade");
+    ok(rows.length === 2, `ekranda iki taksit (${rows.length})`);
+    ok(rows.every(cells => /^₺?300,00( TL)?$/.test(cells[2] || "")), `her taksitin tutarı 300,00 (${rows.map(cells => cells[2]).join(" · ")})`);
+    ok(!rows.some(cells => /01\.03\.2027/.test(cells[1] || "")), "01.03.2027 taksiti YOK (iade kesti, geri gelmedi)");
+    const last = rows[1] || [];
+    ok(/01\.04\.2027/.test(last[1] || "") && /150,00/.test(last[4] || ""), `taksit 2 (01.04.2027) kalan 150,00 (${last[1]} · kalan ${last[4]})`);
+    ok(/600,00/.test(body) && !/900,00/.test(body), "kart penceresinde 600,00 görünür, 900,00 görünmez");
+    const acc = await must("cari 2", api.get(`/api/workspace/accounts/${C2.id}`));
+    ok(Math.round(Number(acc.totals?.balance) * 100) === 15000, `cari 2 bakiyesi 150,00 (${acc.totals?.balance})`);
     await closeAll();
   });
   await context.close();
