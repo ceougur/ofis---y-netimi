@@ -2,7 +2,7 @@
 # Kullanım: her üretici bu dosyayı exec eder; çıktı docs/devir/2.5.2-DEVAM/<ad>-istem.txt
 import os
 
-SP = "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad"
+SP = "/tmp/claude-0/s/464153500745/scratchpad"
 ANA = "/home/user/ofis---y-netimi"
 DEVAM = "docs/devir/2.5.2-DEVAM"
 TABAN = "t252-taban"
