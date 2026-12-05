@@ -1,0 +1,38 @@
+{
+  "ad": "d4a14-e2e-senaryo-d4a11-rapor-merkezi-252-Europe_Istanbul",
+  "komut": "node test/e2e/senaryo-d4a11-rapor-merkezi-252.mjs",
+  "commit": "ef6f0080fa1f93e3c43987ed5b814a442f614935",
+  "dal": "worktree-agent-ab05874101f8cbaaa",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T17:22:57.797Z",
+  "sure_sn": 74.7,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 22,
+    "gecen": 21,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "(b) bağlanışta eşitleme gerçekten oldu (eşitleme 0) — adım ayırt edici",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/s/464153500745/scratchpad/d4a14/kanit/2026-12-05/d4a14-e2e-senaryo-d4a11-rapor-merkezi-252-Europe_Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ab05874101f8cbaaa",
+  "ham_cikti_sha256": "a4efcf7400656b47fbed6885dfdf37747d2ce640a8c52d233d1b94465962452e",
+  "ham_cikti_bayt": 1799
+}
