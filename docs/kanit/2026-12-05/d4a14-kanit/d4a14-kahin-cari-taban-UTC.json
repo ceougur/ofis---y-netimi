@@ -1,0 +1,32 @@
+{
+  "ad": "d4a14-kahin-cari-taban-UTC",
+  "komut": "node --disable-warning=ExperimentalWarning test/bagimsiz/cari/kos.mjs",
+  "commit": "5f07e01dfbd40f64886f6044b21cb535f98f3e36",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T17:22:21.239Z",
+  "sure_sn": 702.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 29806,
+    "gecen": 29806,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../tmp/claude-0/s/464153500745/scratchpad/d4a14/kanit-taban/2026-12-05/d4a14-kahin-cari-taban-UTC.log",
+  "klasor": "/dev/shm/d4a14-eski/kod",
+  "ham_cikti_sha256": "844fd7f90307998d9338ea74a51c73e2d2c544c36eef84ef06d376d19977e1b8",
+  "ham_cikti_bayt": 104904
+}
