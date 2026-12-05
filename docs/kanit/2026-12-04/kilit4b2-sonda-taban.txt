@@ -1,0 +1,136 @@
+=== kldk2
+{
+ "SKF": {
+  "acik": 30000,
+  "gosterilen": 0,
+  "kartta": 30000,
+  "durum": "installment"
+ },
+ "SKF2": {
+  "acik": 30000,
+  "gosterilen": 30000,
+  "durum": "overdue"
+ },
+ "IADE": {
+  "acik": 0,
+  "gosterilen": 0,
+  "durum": "return"
+ },
+ "KSK": {
+  "toplam": 60000,
+  "odenen": 30000,
+  "kalan": 30000,
+  "taksitler": [
+   "2027-02-01 20000 ödenen 20000",
+   "2027-03-01 20000 ödenen 10000",
+   "2027-04-01 20000 ödenen 0"
+  ]
+ },
+ "cari": {
+  "bakiye": 60000,
+  "gecikmis": 30000,
+  "kalemler": [
+   "2026-12-01 debt Satış Faturası FIS2026000000001 kalan=",
+   "2026-12-10 in bağsız kalan=",
+   "2027-01-05 debt Satış Faturası FIS2027000000001 kalan=",
+   "2027-01-10 credit Satıştan İade Faturası IAD2027000000001 kalan="
+  ]
+ },
+ "takvim": [
+  "invoice Tahsil Edilecek Fatura FIS2027000000001 30000  overdue"
+ ]
+}
+=== ks352
+{
+ "F": {
+  "acik": 30000,
+  "gosterilen": 30000,
+  "durum": "installment"
+ },
+ "IADE": {
+  "acik": 0,
+  "gosterilen": 0,
+  "durum": "return"
+ },
+ "KART": {
+  "toplam": 60000,
+  "odenen": 30000,
+  "kalan": 30000,
+  "taksitler": [
+   "2027-03-01 30000 ödenen 30000",
+   "2027-04-01 30000 ödenen 0"
+  ]
+ },
+ "cari": {
+  "bakiye": 30000,
+  "gecikmis": 0,
+  "kalemler": [
+   "2026-12-01 debt Satış Faturası FIS2026000000001 kalan=",
+   "2026-12-10 in tahsilat kalan=",
+   "2027-01-10 credit Satıştan İade Faturası IAD2027000000001 kalan="
+  ]
+ },
+ "takvim": []
+}
+=== k31
+{
+ "MHF1": {
+  "acik": 0,
+  "gosterilen": 0,
+  "durum": "paid"
+ },
+ "MHF3": {
+  "acik": 1000000,
+  "gosterilen": 1000000,
+  "durum": "overdue"
+ },
+ "MHA": {
+  "acik": 1000000,
+  "gosterilen": 1000000,
+  "durum": "overdue"
+ },
+ "cari": {
+  "bakiye": 1000000,
+  "gecikmis": 0,
+  "kalemler": [
+   "2026-11-01 debt Satış Faturası FIS2026000000001 kalan=",
+   "2026-11-20 in mhp kalan=",
+   "2026-12-05 debt mb kalan=10000",
+   "2027-01-05 debt Satış Faturası FIS2027000000001 kalan=",
+   "2027-01-06 credit Alış Faturası KZ-A1 kalan="
+  ]
+ },
+ "takvim": []
+}
+=== ks356
+{
+ "mahsup": "200 {\"id\":\"invoice-474cdd1d-6d26-475f-96ea-cddd84176848\",\"kind\":\"sale\",\"kindLabel\":\"Satış Faturası\",\"scenario\":\"service_sale\",\"scenarioLabel\":\"Hizmet Satışı\",\"status\":\"issued\",\"statusLabel\":\"Kaydedildi\",\"number\":\"FIS2027000000001\",\"displayNo\":\"FIS2027000000001\",\"internalNumber\":false,\"ettn\":\"fbe923c6-dd",
+ "S1": {
+  "acik": 40000,
+  "gosterilen": 40000,
+  "durum": "overdue"
+ },
+ "S2": {
+  "acik": 15000,
+  "gosterilen": 15000,
+  "durum": "overdue"
+ },
+ "A1": {
+  "acik": 0,
+  "gosterilen": 0,
+  "durum": "paid"
+ },
+ "cari": {
+  "bakiye": 55000,
+  "gecikmis": 55000,
+  "kalemler": [
+   "2026-12-05 debt Satış Faturası FIS2026000000001 kalan=",
+   "2026-12-10 credit Alış Faturası AL-1 kalan=",
+   "2027-01-10 debt Satış Faturası FIS2027000000001 kalan="
+  ]
+ },
+ "takvim": [
+  "invoice Tahsil Edilecek Fatura FIS2026000000001 40000  overdue",
+  "invoice Tahsil Edilecek Fatura FIS2027000000001 15000  overdue"
+ ]
+}

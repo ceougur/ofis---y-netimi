@@ -9,7 +9,7 @@ import { systemClock } from "../lib/clock.mjs";
 import { HttpError, ok, readJson, text } from "../lib/http.mjs";
 import { VOUCHER_TYPES, createLedgerVouchers, voucherJournalRows, voucherNoText } from "../lib/ledger-vouchers.mjs";
 import { DEVIR_TARGETS, dayText as devirDay, devirIletisi, iletiMetni, listText, tlText } from "../lib/devir/iletiler.mjs";
-import { createLedgerSnapshots } from "../lib/ledger-snapshots.mjs";
+import { createLedgerSnapshots, ruleDiffOverState } from "../lib/ledger-snapshots.mjs";
 import { createHash } from "node:crypto";
 import { nextDayOf, oldRulePinnedPlans, openingMatchBalance, openingMatchPlan, openingMatchTargets, postedRuleDiffCorrections, ruleDiffCorrectionPlan, ruleDiffCorrectionYear } from "../lib/ledger-opening.mjs";
 import { leanAll } from "../lib/lean-rows.mjs";
@@ -941,9 +941,16 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
     const year = ruleDiffCorrectionYear({ lock, cover, today });
     const plan = ruleDiffCorrectionPlan({ diff, subledger: subledgerAccounts(), year, postedByYear: posted.byYear });
     const candidates = lockedCandidates(lock);
+    // 2.5.2 KİLİT TUR 4b-2 (S-SONDA-K1 = A; BM-K4B2-0 (2)): fişin TAMAMI fazlaysa (kilitli dönemde düzeltilecek fark yok, etkin fiş satır bırakıyor) kilit hangi günde olursa olsun
+    // yeni fiş ÖNERİLMEZ — fazla fiş adıyla söylenir ve Ters Kaydet'e yönlendirilir; ölçü Mutabakat Testi'nin "artık fazla" ipucuyla AYNI işlevden (ruleDiffOverState). Kısmi fazlada
+    // (fark var) bugünkü fark fişi önerisi AYNEN. Kilitli dönemdeki fişin Ters Kaydet adımları fişin yanında (tersKayit — lockGuide.reverse, 4b-1'in tek yer işlevi).
+    const overState = ruleDiffOverState({ diff, plan });
+    const overNames = () => posted.active.map(voucher => vouchers.voucherNoText(voucher.year, voucher.no)).join(", ");
+    const overText = () => `Kural Farkı Düzeltme Fişi (${overNames()}) artık fazla; yeni düzeltme fişi önerilmez. Fişi aşağıdaki Yazılmış Düzeltme Fişleri'nden Ters Kaydet ile ters kaydedin${posted.active.some(voucher => lock && String(voucher.date) <= lock) ? " (fişin tarihi kilitli dönemdeyse önce fişin yanındaki adımları izleyin)" : ""}.`;
+    const wholeOver = overState.over && posted.active.length > 0 && !plan.ownYearOver?.length;
     let reason = "";
     let code = "";
-    if (!lock) [reason, code] = ["Dönem kilidi yok; düzeltilecek kilitli dönem farkı yok.", "rule-diff-no-lock"];
+    if (!lock) [reason, code] = wholeOver ? [`Dönem kilidi yok; düzeltilecek kilitli dönem farkı yok. ${overText()}`, "rule-diff-over"] : ["Dönem kilidi yok; düzeltilecek kilitli dönem farkı yok.", "rule-diff-no-lock"];
     else if (pendingFreeze || cover !== lock) [reason, code] = ["Kilitli dönemin defteri dondurulurken düzeltme fişi yazılmaz; dondurma bitince yeniden açın.", "rule-diff-freezing"];
     else if (candidates) [reason, code] = [`Önce Açılış Olabilir listesini tamamlayın: kilitli dönemde onay bekleyen ${candidates} kayıt var (Yönetim › Sistem › Açılış Olabilir Kayıtlar).`, "rule-diff-candidates"];
     else if (plan.ownYearOver?.length) {
@@ -951,14 +958,17 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
       const years = new Set(plan.ownYearOver.map(row => row.year));
       const own = posted.active.filter(voucher => years.has(Number(String(voucher.date).slice(0, 4)))).map(voucher => vouchers.voucherNoText(voucher.year, voucher.no));
       [reason, code] = [`Kural Farkı Düzeltme Fişi (${own.join(", ")}) kilitli dönemin farkından fazla (kilit, fişin yılından geriye alındı); bu döneme fiş önerilmez. Fişi aşağıdaki Yazılmış Düzeltme Fişleri'nden kendi yılında ters kaydedin; kalan fark varsa sonra burada görünür.`, "rule-diff-own-year"];
-    } else if (!plan.lines.length) [reason, code] = [posted.active.length ? "Fişle düzeltilebilen fark kalmadı." : "Düzeltilecek kural farkı yok.", "rule-diff-nothing"];
+    } else if (wholeOver) [reason, code] = [`Kilitli dönemde düzeltilecek kural farkı kalmadı (kilit kaldırıldı ya da dönem güncel kuralla yeniden dondu). ${overText()}`, "rule-diff-over"];
+    else if (!plan.lines.length) [reason, code] = [posted.active.length ? "Fişle düzeltilebilen fark kalmadı." : "Düzeltilecek kural farkı yok.", "rule-diff-nothing"];
     else if (date > today) [reason, code] = ["Kilit bugünün tarihinde; düzeltme fişi yarın yazılabilir.", "rule-diff-lock-today"];
-    const lines = plan.lines.map(line => ({ ...line, name: accountName(line.account) }));
-    const digest = createHash("sha256").update(JSON.stringify({ date, lines: plan.lines })).digest("hex").slice(0, 32);
+    // Fazla fişte satır önerilmez (ekranda Fiş Satırları boş; POST pasiflik nedeniyle reddeder).
+    const shown = code === "rule-diff-over" ? [] : plan.lines;
+    const lines = shown.map(line => ({ ...line, name: accountName(line.account) }));
+    const digest = createHash("sha256").update(JSON.stringify({ date, lines: shown })).digest("hex").slice(0, 32);
     const sources = plan.sources.slice(0, SHOWN_SOURCES).map(item => ({ ...item, deltas: item.deltas.map(delta => ({ ...delta, name: accountName(delta.account) })) }));
     return {
       lockedUntil: lock, frozenThrough: cover, today, date, count: diff.count, lines, digest,
-      totalMinor: plan.lines.reduce((sum, line) => sum + line.debit, 0),
+      totalMinor: shown.reduce((sum, line) => sum + line.debit, 0),
       excluded: plan.excluded.map(row => ({ ...row, name: accountName(row.account), reason: "Alt defter hesabı: bakiyesi kendi modülünün kayıtlarından gelir, fişle düzeltilmez (Kilidi Aç → Yeniden Kilitle ile kilitli dönem güncel kuralla yeniden donar)." })),
       sources, sourceCount: plan.sources.length, candidates,
       vouchers: posted.active.map(voucher => ({ ...voucher, noText: vouchers.voucherNoText(voucher.year, voucher.no), duzelttigiGun: correctedThrough(voucher.date), tersKayit: guide.reverse(voucher.id) })),

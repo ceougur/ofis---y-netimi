@@ -92,6 +92,10 @@ describe("D3 tur 5 — K kuyruğunda payı sıfıra inmiş belgeye ≤K bağlı 
     const at = key => eq.compare(ids[key], rowOf(key), K, ["2027-01-13"], { redirect: true })[0];
     assert.deepEqual([at("z1").devirsiz, at("z2").devirsiz, at("z3").devirsiz], [0, 0, 20000]);
     const closers = eq.devirsiz(ids.z1, "2027-01-13").invoices.get(ids.z1s).closers.map(closer => [closer.mode, Math.round(closer.amount * 100)]);
-    assert.deepEqual(closers, [["offset", 40000]], "devirsizde Z1 yalnız mahsupla kapalı (bağın payı 0)");
+    // 2.5.2 KİLİT TUR 4b-2 — BEKLENTİ BİLEREK DEĞİŞTİ (S-K3-1 = A + S-KS35-6 = A, kullanıcı 03.12.2026: kilitten sonraki Mahsup Et kilitli dönemdeki belgeden yalnız KİLİT ANINDAKİ
+    // açığını alır, kesilen kısım bağsız para gibi en eski açık kaleme): Z1'in satışı (≤K) kilit anında 15.12 bağlı tahsilatla 100 kapalı → mahsup 300 alır, kesilen 100 bağsız (açık borç
+    // yok → avans 100; Z3'te Kasım satışını 200'e indirir — sayılar AYNI). Önceden: Mahsup Et tarihten bağımsız 0. adımda 400 alıyor, bağın 100'ü bağsız kalıyordu. Gecikmiş / açık kalem /
+    // bakiye ikisinde de aynı (yukarıdaki devirli = devirsiz döngüsü). Hangi yanlış kod geçerdi (ders 59): mahsubu kilit sınırına bağlamayan eski kod bu satırda kırmızı.
+    assert.deepEqual(closers, [["offset", 30000], ["linked", 10000]], "devirsizde Z1: kilit anındaki bağlı tahsilat 100 yerinde, mahsup kilit anındaki açığı (300) kadar");
   });
 });

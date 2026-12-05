@@ -1,0 +1,10 @@
+ok 1 - T10 aynı günü düzelten öteki fiş 'daha geç' sayılsın (> yerine ≥) — YAKALANDI (kırmızı test 4 / 101)
+ok 2 - T11 ipucu metni yalnız ilk adımı yazsın — YAKALANDI (kırmızı test 5 / 101)
+ok 3 - V10 kesilen kalem kilitli dönemdeki netleşmeyi geri alsın — YAKALANDI (kırmızı test 4 / 18)
+ok 4 - V11 fazla fiş ölçüsü: kısmi fazla tam sayılsın (fark varken de 'artık fazla') — YAKALANDI (kırmızı test 14 / 101)
+ok 5 - V12 fazla fiş ölçüsü: tam fazla kısmi sayılsın (ikinci fiş önerilir — S-SONDA-K1 öncesi) — YAKALANDI (kırmızı test 3 / 111)
+# tests 5
+# pass 5
+# fail 0
+
+[kanit] kilit4b2-mutasyon-c: GEÇTİ · çıkış 0 · 5/5 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 163498e +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
