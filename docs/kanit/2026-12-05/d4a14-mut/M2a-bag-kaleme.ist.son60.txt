@@ -1,0 +1,60 @@
+    1..1
+not ok 1 - D4a TUR 14 — K'den sonra iadesi olan taksitli fatura: programın kendi verisi (sondanın üç verisi)
+  ---
+  duration_ms: 1852.51777
+  type: 'suite'
+  location: '/dev/shm/d4a14-mut/test/devir-d4a14-iade-kart.test.mjs:134:3'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:1837) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1837) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 14 — K'den sonra iadesi olan taksitli fatura: v2.5.1'in gerçek koduyla üretilmiş veri
+    # Subtest: devir 'done', Mutabakat yeşil; düzenlemeden sonra kart ve bakiye devirli = devirsiz
+    not ok 1 - devir 'done', Mutabakat yeşil; düzenlemeden sonra kart ve bakiye devirli = devirsiz
+      ---
+      duration_ms: 1063.921648
+      type: 'test'
+      location: '/dev/shm/d4a14-mut/test/devir-d4a14-iade-kart.test.mjs:135:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        devir durmamalı (K'den sonra yazılmış iade) — tutmayan: [{"kod":"mutabakat-yeni-yil","ad":"Mutabakat Testi (Yeni Yıl)","ayrinti":{"kirmizi":[{"kod":"invoice:plan","ad":"Fatura ↔ taksit kartı bağı","adet":1,"ornek":["plan-2470ea53-a31e-4e65-8203-04baa01c7c95"]}]}}]
+        
+        'stopped' !== 'done'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'done'
+      actual: 'stopped'
+      operator: 'strictEqual'
+      stack: |-
+        devirli (file:///dev/shm/d4a14-mut/test/devir-d4a14-iade-kart.test.mjs:125:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///dev/shm/d4a14-mut/test/devir-d4a14-iade-kart.test.mjs:138:17)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..1
+not ok 2 - D4a TUR 14 — K'den sonra iadesi olan taksitli fatura: v2.5.1'in gerçek koduyla üretilmiş veri
+  ---
+  duration_ms: 1064.23159
+  type: 'suite'
+  location: '/dev/shm/d4a14-mut/test/devir-d4a14-iade-kart.test.mjs:134:3'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..2
+# tests 2
+# suites 2
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3220.878513

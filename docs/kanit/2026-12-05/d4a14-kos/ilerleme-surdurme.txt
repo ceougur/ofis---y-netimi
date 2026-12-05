@@ -67,3 +67,13 @@
 17:33:41 BITTI rm-taban-2 rc=0 [kanit] d4a14-e2e-rapor-merkezi-ist-taban-2: GEÇTİ · çıkış 0 · 22/22 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 5f07e01 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.5
 17:34:03 BITTI d4a14-kahin-cari-taban-UTC rc=0 [kanit] d4a14-kahin-cari-taban-UTC: GEÇTİ · çıkış 0 · 29806/29806 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 5f07e01 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.5
 17:34:05 TABAN BITTI
+17:34:50 BASLA d4a14-ders60-mutabakat-1000x1-UTC 1.85 3.42 4.04 3/231 32300
+17:36:44 BITTI d4a14-ders60-mutabakat-1000x1-UTC rc=0 [kanit] d4a14-ders60-mutabakat-1000x1-UTC: GEÇTİ · çıkış 0 · 1/1 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit ff2abae +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.5
+17:36:46 BASLA d4a14-ders60-guvenilirlik-1000x1-UTC 1.76 2.93 3.79 1/231 32613
+17:43:50 BITTI d4a14-ders60-guvenilirlik-1000x1-UTC rc=0 [kanit] d4a14-ders60-guvenilirlik-1000x1-UTC: GEÇTİ · çıkış 0 · 2/2 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 0d0a979 +1 değişmiş dosya +1 izlenmeyen · linux 6.18.44-fc-v1252 x6
+17:43:52 BASLA d4a14-ders60-mutabakat-1000x1-Europe_Istanbul 1.03 1.60 2.85 1/134 1524
+17:45:43 BITTI d4a14-ders60-mutabakat-1000x1-Europe_Istanbul rc=0 [kanit] d4a14-ders60-mutabakat-1000x1-Europe_Istanbul: GEÇTİ · çıkış 0 · 1/1 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 076d364 +1 değişmiş dosya +1 izlenmeyen · linux 6.18.44-fc
+17:45:45 BASLA d4a14-ders60-guvenilirlik-1000x1-Europe_Istanbul 1.19 1.49 2.66 1/133 1775
+17:52:49 BITTI d4a14-ders60-guvenilirlik-1000x1-Europe_Istanbul rc=0 [kanit] d4a14-ders60-guvenilirlik-1000x1-Europe_Istanbul: GEÇTİ · çıkış 0 · 2/2 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 0a59f04 +1 değişmiş dosya +1 izlenmeyen · linux 6.18.44
+17:52:51 ASAMA BITTI ders60
+17:52:51 ZINCIR BITTI

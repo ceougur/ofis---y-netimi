@@ -42,6 +42,11 @@ for a in "$@"; do
   case $a in
     ist) komsu Europe/Istanbul "" devir-p00 devir-p01 devir-p02 devir-p03 diger-p4 kahin-cari kahin-defter surucu-muhasebe ;;
     utcson) komsu UTC -son devir-p01 devir-p02 devir-p03 diger-p4 kahin-cari kahin-defter ;;  # sürücü iki TZ'yi KENDİSİ koşar (--tz varsayılanı UTC,Europe/Istanbul) — İstanbul koşusu ikisini kapsar
+    ders60)  # DERS 60: package.json kısa koşuları (mutabakat 1000 işlem × 1 tohum; güvenilirlik 1000 × 1 × iki taban), iki TZ
+      for tz in UTC Europe/Istanbul; do t=${tz//\//_}
+        kos d4a14-ders60-mutabakat-1000x1-$t $tz 1800 node --disable-warning=ExperimentalWarning test/mutabakat/kos.mjs --islem 1000 --tohumlar 1
+        kos d4a14-ders60-guvenilirlik-1000x1-$t $tz 1800 node --disable-warning=ExperimentalWarning test/guvenilirlik/kos.mjs --islem 1000 --tohumlar 1 --taban hepsi
+      done ;;
     e2e)
       for tz in UTC Europe/Istanbul; do t=${tz//\//_}
         for s in senaryo-d5t3-b5 senaryo-d4a11-rapor-merkezi-252 senaryo-d5-devir-252 senaryo-defter-243; do
