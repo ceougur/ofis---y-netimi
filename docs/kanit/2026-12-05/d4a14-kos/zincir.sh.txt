@@ -41,7 +41,7 @@ komsu() { # tz ek parçalar...
 for a in "$@"; do
   case $a in
     ist) komsu Europe/Istanbul "" devir-p00 devir-p01 devir-p02 devir-p03 diger-p4 kahin-cari kahin-defter surucu-muhasebe ;;
-    utcson) komsu UTC -son devir-p01 devir-p02 devir-p03 diger-p4 kahin-cari kahin-defter surucu-muhasebe ;;
+    utcson) komsu UTC -son devir-p01 devir-p02 devir-p03 diger-p4 kahin-cari kahin-defter ;;  # sürücü iki TZ'yi KENDİSİ koşar (--tz varsayılanı UTC,Europe/Istanbul) — İstanbul koşusu ikisini kapsar
     e2e)
       for tz in UTC Europe/Istanbul; do t=${tz//\//_}
         for s in senaryo-d5t3-b5 senaryo-d4a11-rapor-merkezi-252 senaryo-d5-devir-252 senaryo-defter-243; do

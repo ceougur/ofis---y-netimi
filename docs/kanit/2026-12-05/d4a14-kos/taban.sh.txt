@@ -1,0 +1,39 @@
+#!/bin/bash
+# D4a TUR 14 SÜRDÜRME — kâhin cari / defter + muhasebe sürücüsü TABANDA (t252-d4a14-taban = 5f07e01df; seyrek kopya /dev/shm/d4a14-eski/kod), iki TZ.
+# Kanıt json/log ajan ağacına kopyalanır ve commit edilir. Çağrı: bash taban.sh
+SP=/tmp/claude-0/s/464153500745/scratchpad
+D=$SP/d4a14
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-ab05874101f8cbaaa
+E=/dev/shm/d4a14-eski/kod
+K=docs/kanit/2026-12-05/d4a14-kanit
+export HUKUK_LICENSE_URL=http://127.0.0.1:9 TMPDIR=/dev/shm/d4a14-tmp KANIT_DIR=$D/kanit-taban LANG=tr_TR.UTF-8
+TZ0=Europe/Istanbul
+mkdir -p $D/kanit-taban /dev/shm/d4a14-tmp
+gonder() {
+  local ad=$1 f
+  cd $W || return
+  for f in $(find $D/kanit-taban -name "$ad.json" -o -name "$ad.log"); do cp "$f" $K/; done
+  git add $K/$ad.json $K/$ad.log 2>/dev/null
+  git commit -q -m "Kanıt: D4a TUR 14 sürdürme — $ad (taban)
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01EhegDvmPQ9hx2ibfitm6og" -- $K/$ad.json $K/$ad.log >> $D/komsu/git.txt 2>&1
+  local i
+  for i in 1 2 3 4; do git push -q origin HEAD:refs/heads/claude/ajan-252-d4a14 >> $D/komsu/git.txt 2>&1 && break; sleep $((i*5)); done
+}
+kos() { # ad tz sınır komut...
+  local ad=$1 tz=$2 sinir=$3; shift 3
+  cd $E || exit 1
+  echo "$(date -u +%H:%M:%S) BASLA $ad $(cat /proc/loadavg)" >> $D/komsu/ilerleme.txt
+  TZ=$tz timeout -k 10 $sinir bash $SP/yuk-kilit.sh node tools/kanit.mjs kos $ad -- "$@" > $D/komsu/$ad.out 2>&1
+  local rc=$?
+  echo "$(date -u +%H:%M:%S) BITTI $ad rc=$rc $(grep -E '\[kanit\] d4a14' $D/komsu/$ad.out | tail -1 | cut -c1-200)" >> $D/komsu/ilerleme.txt
+  gonder $ad
+}
+# sürücü iki TZ'yi KENDİSİ koşar (--tz varsayılanı UTC,Europe/Istanbul) — tek koşu
+kos d4a14-surucu-muhasebe-taban $TZ0 2400 node --disable-warning=ExperimentalWarning test/bagimsiz/muhasebe-surucu/kos.mjs
+for tz in Europe/Istanbul UTC; do t=${tz//\//_}
+  kos d4a14-kahin-defter-taban-$t $tz 900 node --disable-warning=ExperimentalWarning test/bagimsiz/defter/kos.mjs
+  kos d4a14-kahin-cari-taban-$t $tz 1800 node --disable-warning=ExperimentalWarning test/bagimsiz/cari/kos.mjs
+done
+echo "$(date -u +%H:%M:%S) TABAN BITTI" >> $D/komsu/ilerleme.txt
