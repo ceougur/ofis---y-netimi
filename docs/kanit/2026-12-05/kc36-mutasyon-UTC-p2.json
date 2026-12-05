@@ -1,0 +1,32 @@
+{
+  "ad": "kc36-mutasyon-UTC-p2",
+  "komut": "python3 -I -B test/bagimsiz/muhasebe/mutasyon.py",
+  "commit": "8d0a4b7513cdba19a92767892161f51455d060ef",
+  "dal": "worktree-agent-add863717ed459c5b",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T05:25:19.526Z",
+  "sure_sn": 638.1,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 109,
+    "gecen": 108,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kc36-mut/kanit/2026-12-05/kc36-mutasyon-UTC-p2.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-add863717ed459c5b",
+  "ham_cikti_sha256": "d06e8206960f1d83c2fdb7d8fa6c18a32f6381be8afcec611c0df797283313c3",
+  "ham_cikti_bayt": 17847
+}
