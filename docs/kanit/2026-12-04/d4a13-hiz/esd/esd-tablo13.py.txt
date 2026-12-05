@@ -1,0 +1,12 @@
+# D4a TUR 13 — devirsiz eşdeğerlik tablosu (esd-<TZ>-<eski|yeni>.json): her yanıt durum + özet eski = yeni, iki TZ.
+import json
+D = "/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4a13/hiz/esd"
+for tz in ("UTC", "Europe-Istanbul"):
+    a = json.load(open(f"{D}/esd-{tz}-eski.json"))["yanit"]
+    b = json.load(open(f"{D}/esd-{tz}-yeni.json"))["yanit"]
+    same = [u for u in a if u in b and a[u]["status"] == b[u]["status"] and a[u]["ozet"] == b[u]["ozet"]]
+    diff = [u for u in set(a) | set(b) if u not in same]
+    print(f"{tz}: {len(a)} yanıt · AYNI {len(same)} · FARKLI {len(diff)} · 200 olmayan eski {sum(1 for v in a.values() if v['status'] != 200)} yeni {sum(1 for v in b.values() if v['status'] != 200)}")
+    for u in sorted(diff):
+        print("  FARK", u, a.get(u), b.get(u))
+print("Yanıt listesi:", ", ".join(u.replace("/api/workspace/", "").split("?")[0] for u in json.load(open(f"{D}/esd-UTC-eski.json"))["yanit"]))
