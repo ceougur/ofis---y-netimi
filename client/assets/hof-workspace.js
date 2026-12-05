@@ -731,6 +731,8 @@
       try {
         data = await HOF.api(`/api/workspace/cash?from=${range.from}&to=${range.to}&method=cash`);
         render();
+        // 2.5.2 D5 TUR 2: Kasa'nın dönemi devredilmiş yıla düşerse 'bu dönem arşivde' notu (ortak yardımcı hof-devir.js; devirsiz dosyada hiçbir şey eklemez).
+        HOF.devirArsiv?.not(list, { from: range.from || "", to: range.to || "" });
       } catch (error) {
         list.innerHTML = `<p class="hof-empty">${esc(error.message)}</p>`;
       }

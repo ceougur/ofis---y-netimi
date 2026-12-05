@@ -24,7 +24,7 @@
           .map(
             (item, index) => `<tr data-devir-backup="${index}">
               <td><b>${esc(item.companyLabel || "")}</b></td>
-              <td><code>${esc(item.name)}</code>${item.year ? `<br><small class="adm-muted">${esc(item.year)} yılı · ${esc(item.label || "")}</small>` : ""}</td>
+              <td>${item.title ? `<span data-devir-backup-title title="${esc(item.title)}">${esc(item.title)}</span>` : `<code>${esc(item.name)}</code>${item.year ? `<br><small class="adm-muted">${esc(item.year)} yılı · ${esc(item.label || "")}</small>` : ""}`}</td>
               <td>${item.createdAt ? esc(HOF.formatDateTime(item.createdAt)) : "—"}</td>
               <td class="adm-right">${item.state === "tamam" ? esc(size(item.size)) : "—"}</td>
               <td data-devir-state>${esc(STATE[item.state] || item.state)}</td>

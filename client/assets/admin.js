@@ -1759,11 +1759,19 @@
       },
     });
   }
-  function resetCompany(item) {
+  // 2.5.2 D5 TUR 2 (BM-DKA1213-1): sıfırlamadan önce ve sonra şirketin dönem kilidi okunur; ileti kilidin SON hâlini söyler (cümle hof-devir.js sifirlaKilitCumlesi). Devirli
+  // dosyada kilit devir tabanında kalır (sunucu) — giriş metni bunu söyler. Okunamazsa giriş metni ve ileti bugünkü gibi.
+  const kilitOku = id => HOF.api(`/api/workspace/ledger/lock?hofCompany=${encodeURIComponent(id)}`).catch(() => null);
+  async function resetCompany(item) {
+    const once = await kilitOku(item.id);
+    const devirBase = String(once?.devirBase || "");
+    const kilitGiris = devirBase
+      ? `Dönem kilidi devir tabanına (${devirBase.split("-").reverse().join(".")}) iner, devredilmiş yıl kapalı kalır; sonraki kapatılmış dönemin hareketleri de silinir, yeniden girdikten sonra kilidi yeniden koyun.`
+      : "Dönem kilidi varsa o da kaldırılır; kapatılmış dönemin hareketleri de silinir, yeniden girdikten sonra kilidi yeniden koyun.";
     HOF.formModal({
       title: `Şirket Verisini Sıfırla · ${item.code} · ${item.name}`,
       eyebrow: "ŞİRKET",
-      intro: "Önce zorunlu yedek alınır (Yedekler'den geri yüklenebilir). Lisans, kullanıcılar ve öbür şirketler etkilenmez. Dönem kilidi varsa o da kaldırılır; kapatılmış dönemin hareketleri de silinir, yeniden girdikten sonra kilidi yeniden koyun. Geri alınamaz; onay için şirket kodunu ve parolanızı yazın.",
+      intro: `Önce zorunlu yedek alınır (Yedekler'den geri yüklenebilir). Lisans, kullanıcılar ve öbür şirketler etkilenmez. ${kilitGiris} Geri alınamaz; onay için şirket kodunu ve parolanızı yazın.`,
       fields: [
         { name: "mode", label: "Ne Silinsin", type: "select", value: "movements", options: [{ value: "movements", label: "Tüm Hareketleri Sil (cari/stok kartları, Kasa hesapları ve ayarlar kalır; bakiyeler sıfır)" }, { value: "all", label: "Tümünü Sıfırla (şirket ilk açıldığı gibi boş; ad/kod, unvan/VKN/logo, Tabela Adı, Defter Türü ve fatura serisi kalır)" }] },
         // 2.4.4 (madde 30c G6): kutu yalnız tahsilat makbuzu sayacını (plans.receiptSeq, app.mjs) siler; fatura/fiş serileri kutudan bağımsız baştan başlar
@@ -1777,7 +1785,9 @@
       onOpen: dialog => dialog.querySelector('button[type="submit"]').classList.add("hof-button-danger"),
       onSubmit: async values => {
         const result = await HOF.api(`/api/companies/${encodeURIComponent(item.id)}/reset`, { method: "POST", body: { mode: values.mode, confirm: values.confirm, password: values.password, resetNumbers: Boolean(values.resetNumbers) } });
-        const unlocked = result.unlocked ? ` Dönem kilidi (${result.unlocked.split("-").reverse().join(".")}) kaldırıldı.` : "";
+        const sonra = once ? await kilitOku(item.id) : null;
+        const cumle = once && sonra && HOF.devirSaf?.sifirlaKilitCumlesi ? HOF.devirSaf.sifirlaKilitCumlesi({ once: once.lockedUntil, sonra: sonra.lockedUntil, devirBase: sonra.devirBase || devirBase }) : null;
+        const unlocked = cumle !== null ? (cumle ? ` ${cumle}` : "") : result.unlocked && !devirBase ? ` Dönem kilidi (${result.unlocked.split("-").reverse().join(".")}) kaldırıldı.` : "";
         HOF.toast(`“${item.code} · ${item.name}” verisi sıfırlandı. Yedek: ${result.backup || "—"}.${unlocked}`, { type: "success", timeout: 8000 });
         loadCompanies();
       },

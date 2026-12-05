@@ -82,11 +82,22 @@ html.hof-has-archive-bar .sidebar { top: var(--hof-arsiv-serit, 44px); }
 .hof-devir-arsiv-not { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 10px; padding: 8px 12px; border-radius: var(--do-radius-small, 8px); background: var(--do-gold-soft, #fff4d6); color: var(--do-ink, #1d2a24); font-size: 0.9rem; }
 .hof-devir-arsiv-not span { flex: 1 1 280px; }
 
+/* 2.5.2 D5 TUR 2: devir düzeltme oturumu şeridi (arşiv şeridinin yerinde; yazılabilir kopya olduğu ayrı renkle belli), Devri Yenile penceresi, kalıcı Devir Raporu, çakışma tablosu. */
+.hof-devir-oturum-serit { background: var(--do-danger-soft, #fdecea); border-bottom-color: var(--do-danger, #b42318); }
+.hof-devir-oturum-serit [data-renew-finish] { margin-left: auto; }
+.hof-devir-yenile-uyari { padding: 8px 12px; border-left: 3px solid var(--do-gold, #c9a227); border-radius: var(--do-radius-small, 8px); background: var(--do-gold-soft, #fff4d6); }
+.hof-devir-yenile-uyari p { margin: 0; }
+.hof-devir-kalici { display: grid; gap: 10px; margin-top: 14px; }
+.hof-devir-kalici h4 { margin: 0; }
+.hof-devir [data-devir-cakisma-listesi] caption { caption-side: top; text-align: left; font-weight: 600; padding: 0 0 6px; }
+.hof-devir [data-devir-yenilendi] { display: block; }
+
 @media (max-width: 720px) {
   .hof-devir-adimlar { flex-direction: column; }
   .hof-devir-dort > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .hof-devir-alt { flex-wrap: wrap; }
   .hof-devir-arsiv-serit a { margin-left: 0; }
+  .hof-devir-oturum-serit [data-renew-finish] { margin-left: 0; }
 }
 @media (prefers-color-scheme: dark) {
   html[data-theme="dark"] .hof-devir-arsiv-serit, html[data-theme="dark"] .hof-devir-arsiv-not { color: var(--do-ink); }

@@ -18,7 +18,31 @@
   HOF.datasetKey = HOF.datasetKey || "";
   // 2.5.2 D5 TUR 1 — arşiv kipi (docs/devir/2.5.2-DEVAM/d5-tasarim.md §4): ana sayfa "/?arsiv=<yıl>" ile açılırsa bu pencerenin şirket istekleri o yılın arşivine gider
   // (?hofArchive=<yıl>; sunucu salt okunur örnek açar, ortak katman yolları arşive gitmez). Adres parametresizse boş: hiçbir davranış değişmez.
+  // 2.5.2 D5 TUR 2 — devir düzeltme OTURUMU (docs/devir/2.5.2-DEVAM/d5t2-tasarim.md §2): ana sayfa "/?hofCompany=<şirket>&hofArchive=<yıl>&yenile=<oturum>" ile açılırsa (Devri Yenile)
+  // istekler oturuma gider (?hofArchive=<yıl>&yenile=<oturum>; şirket adrestekidir). Üçü birlikte yoksa null: hiçbir davranış değişmez.
+  HOF.renewSession = (() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("yenile") || "";
+      const year = params.get("hofArchive") || "";
+      const company = params.get("hofCompany") || "";
+      return /^yenile-\d{4}-[A-Za-z0-9-]+$/.test(id) && /^\d{4}$/.test(year) && company && window.location.pathname !== "/admin.html" ? Object.freeze({ id, year, company }) : null;
+    } catch {
+      return null;
+    }
+  })();
+  // 2.5.2 D5 TUR 2 (Arşivi Aç'ın şirketi): arşiv adresi şirketi taşırsa (/?arsiv=<yıl>&sirket=<şirket>) pencere o şirketin arşivini açar — başka penceredeki şirket seçimine bağlı değil.
+  HOF.archiveCompany = (() => {
+    if (HOF.renewSession) return HOF.renewSession.company;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      return params.get("arsiv") ? params.get("sirket") || "" : "";
+    } catch {
+      return "";
+    }
+  })();
   HOF.archiveYear = (() => {
+    if (HOF.renewSession) return HOF.renewSession.year;
     try {
       const year = new URLSearchParams(window.location.search).get("arsiv") || "";
       return /^\d{4}$/.test(year) && window.location.pathname !== "/admin.html" ? year : "";
@@ -28,12 +52,17 @@
   })();
   // Arşivde yalnız okuma yetkileri kalır (yazma düğmeleri hof-can-* sınıflarıyla gizlenir; sunucu yine her yazmayı 403 ile reddeder). Liste server/lib/permissions.mjs'in okuma yetkileri.
   HOF.ARCHIVE_READ_PERMISSIONS = Object.freeze(["accounts.view", "audit.view", "bank.view", "bank.reports", "bank.statement", "cash.view", "cheques.view", "invoices.view", "maliyet.view", "overview.view", "overview.card", "plans.view", "records.export", "reports.view", "staff.view", "stock.view"]);
-  HOF.archivePermissions = list => (HOF.archiveYear ? (list || []).filter(permission => HOF.ARCHIVE_READ_PERMISSIONS.includes(permission)) : list);
+  // Düzeltme oturumunda okuma yetkilerine ek olarak oturumun yazabildiği modüllerin yazma yetkileri kalır (sunucu: server/lib/devir/renew.mjs RENEW_WRITE_ALLOWED — fatura, cari, kasa,
+  // stok, çek / senet, taksit, banka, KDV mahsubu; ayar yazmaları ve e-Belge gönderimi yok). Sunucu her yazmayı yine kendisi süzer (izinsiz yazma 403 devir-renew-read-only).
+  HOF.RENEW_WRITE_PERMISSIONS = Object.freeze(["accounts.collect", "accounts.doubtful", "accounts.manage", "bank.accounts", "bank.cancel", "bank.commission", "bank.move", "bank.pos", "bank.reconcile", "bank.transfer", "cash.manage", "cheques.manage", "invoices.manage", "payments.create", "plans.collect", "plans.manage", "stock.manage", "stock.move", "stock.sell", "tax.manage"]);
+  HOF.archivePermissions = list =>
+    HOF.archiveYear ? (list || []).filter(permission => HOF.ARCHIVE_READ_PERMISSIONS.includes(permission) || (HOF.renewSession && HOF.RENEW_WRITE_PERMISSIONS.includes(permission))) : list;
   // Ekranların bir kısmı yazma düğmesini sunucunun kayıt başına verdiği bayraklarla çizer (canManage, canCollect, editable …; sunucu kişinin yetkisinden hesaplar, arşiv örneği bunları
   // düşürmez — D4c TUR 2). Arşiv kipinde ARŞİVE giden yanıtlarda bu yazma bayrakları false yapılır (düğme görünmez; sunucu yazmayı yine 403 ile reddeder). Arşivsiz pencerede çağrılmaz.
   const ARCHIVE_WRITE_FLAGS = new Set(["canManage", "canWrite", "canCollect", "canDelete", "canUndo", "canMove", "canDismiss", "canDefine", "canWriteInBackground", "canWithdraw", "canSettings", "canSend", "canSell", "canReturn", "canRepeat", "canPlans", "canPlan", "canOfficial", "canModify", "canLocalCancel", "canIssue", "canEdit", "canEditCore", "canDraft", "canDoubtful", "canCreate", "canCheques", "canCancel", "editable", "deletable"]);
   HOF.archiveReadOnly = (path, value) => {
-    if (!HOF.archiveYear || typeof path !== "string" || !String(HOF.apiUrl(path)).includes("hofArchive=")) return value;
+    // Düzeltme oturumu yazılabilir kopyadır: sunucunun bayrakları geçerli (süzgeç yalnız salt okunur arşivde).
+    if (!HOF.archiveYear || HOF.renewSession || typeof path !== "string" || !String(HOF.apiUrl(path)).includes("hofArchive=")) return value;
     const walk = (node, depth) => {
       if (!node || typeof node !== "object" || depth > 8) return;
       if (Array.isArray(node)) {
@@ -69,6 +98,10 @@
     }
     if (HOF.archiveYear && !url.searchParams.has("hofArchive")) {
       url.searchParams.set("hofArchive", HOF.archiveYear);
+      changed = true;
+    }
+    if (HOF.renewSession && url.searchParams.get("hofArchive") === HOF.renewSession.year && !url.searchParams.has("yenile")) {
+      url.searchParams.set("yenile", HOF.renewSession.id);
       changed = true;
     }
     return changed ? `${url.pathname}${url.search}${url.hash}` : value;
@@ -611,6 +644,9 @@
       // 2.5.2 D5 TUR 1: arşivde yazma reddi (sunucunun cümlesi; şerit hof-devir.js) ve devir / Devri Geri Al bakım kapısı (dört alanlı ileti; küçük harfli kod — güncelleme bakımı MAINTENANCE aynen).
       else if (response.status === 403 && payload.code === "archive-read-only") HOF.emit("archive-read-only", payload);
       else if (response.status === 503 && payload.code === "maintenance") HOF.emit("devir-maintenance", payload);
+      // 2.5.2 D5 TUR 2: devir düzeltme oturumunda izinsiz yazma (403) ve kapanmış / açılamayan oturum (404 / 503) — sunucunun cümlesi (pencere hof-devir.js).
+      else if (HOF.renewSession && response.status === 403 && payload.code === "devir-renew-read-only") HOF.emit("devir-renew-read-only", payload);
+      else if (HOF.renewSession && (payload.code === "devir-renew-missing" || payload.code === "devir-renew-unavailable")) HOF.emit("devir-renew-closed", payload);
       // Banka m1 (10.10.2026): sunucu "hesap/kart seçin" dediyse ekranın hesap listesi eskidir (başka oturum hesap açtı, olay henüz gelmedi);
       // açık formların seçicileri taze listeyle yeniden kurulur (hof-bank.js refreshPickers, hof-invoices.js peşin satır hücreleri).
       else if (payload.code === "bank-account-required") HOF.emit("bank-choices-stale", payload);

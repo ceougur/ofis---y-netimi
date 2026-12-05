@@ -1,0 +1,38 @@
+{
+  "ad": "d5t2-mut-M6-ny",
+  "komut": "node test/e2e/senaryo-d5t2-yenile.mjs",
+  "commit": "a93112e164f563860d4cf8966e41ce65e18dd779",
+  "dal": "worktree-agent-a7d92c4a2743f87d9",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T07:45:58.389Z",
+  "sure_sn": 54,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 72,
+    "gecen": 71,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "F: ileti kilidin son hâli (“002 · Yenile Şirketi” verisi sıfırlandı. Yedek: destekofis-002-2026-12-05T11-00-46-037Z-sifirlama-oncesi-002.sqlite. Dönem kilidi (04.01.2027) kaldırıldı.×)",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d5t2/kanit/2026-12-05/d5t2-mut-M6-ny.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a7d92c4a2743f87d9",
+  "ham_cikti_sha256": "9cfa2f6f980eacadf4256b61423c791cbb8e98ce25587b09e9a922aa626dc109",
+  "ham_cikti_bayt": 6054
+}

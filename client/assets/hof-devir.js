@@ -54,8 +54,26 @@
         ["belgeler", "Belgeler Denetleniyor"],
         ["iz", "Denetim İzi Yazılıyor"],
       ],
+      // 2.5.2 D5 TUR 2: Devri Yenile (sunucu routes/devir.mjs yenile + devir-worker runRenewDry; devrin kendi adımları arada).
+      yenile: [
+        ["basladi", "Düzeltme Oturumu Hazırlanıyor"],
+        ["oturum", "Düzeltme Oturumu Açık"],
+        ["bitir", "Düzeltmeler Alınıyor"],
+        ["yenile-fark", "Düzeltmeler Karşılaştırılıyor"],
+        ["yenile-onceki-plan", "Önceki Devir Planı Okunuyor"],
+        ["kopya", "Verinin Kopyası Alınıyor"],
+        ["plan", "Devir Planı Hesaplanıyor"],
+        ["arsiv", "Arşiv Dosyası Hazırlanıyor"],
+        ["yeni-yil", "Yeni Yılın Dosyası Hazırlanıyor"],
+        ["degismez", "Tutarlar Karşılaştırılıyor"],
+        ["yenile-yeni-yil", "Yeni Yıla Düzeltmeler Aktarılıyor"],
+        ["yenile-takas-kapat", "Şirket Kapatılıyor"],
+        ["yenile-takas-eski-arsiv", "Önceki Arşiv Ayrılıyor"],
+        ["yenile-takas-arsiv", "Yenilenen Arşiv Yerine Taşınıyor"],
+        ["yenile-takas-canli", "Yenilenen Yıl Devreye Alınıyor"],
+      ],
     };
-    const GENEL = { onizleme: "Ön İzleme Sürüyor", devir: "Devir Sürüyor", geriAl: "Geri Alma Sürüyor" };
+    const GENEL = { onizleme: "Ön İzleme Sürüyor", devir: "Devir Sürüyor", geriAl: "Geri Alma Sürüyor", yenile: "Devri Yenileme Sürüyor" };
     const asamaAdi = (tur, asama) => (ASAMALAR[tur] || []).find(([kod]) => kod === asama)?.[1] || GENEL[tur] || "Sürüyor";
     const asamaOrani = (tur, asama) => {
       const list = ASAMALAR[tur] || [];
@@ -64,6 +82,29 @@
     };
     // Yoklama: sekme görünürken 1 sn, görünmezken 5 sn (gereksiz yük yok — d5-tasarim §9 madde 18).
     const yoklamaAraligi = gizli => (gizli ? 5000 : 1000);
+    // Devri Yenile: oturum açıkken 15 sn (gizliyken 60 sn) — oturum iki saate kadar sürer, bu sürede saniyede bir istek gereksiz yük olurdu; bitirme sürerken devrin aralığı.
+    const yenileYoklamaAraligi = (state, gizli) => (state === "oturum" ? (gizli ? 60000 : 15000) : yoklamaAraligi(gizli));
+
+    // Sayıdan sonraki yönelme eki, sayının okunuşunun son sözcüğüne göre ("31.12.2026'ya", "16:30'a", "14:05'e", "10:00'a").
+    const BIRLER = ["", "'e", "'ye", "'e", "'e", "'e", "'ya", "'ye", "'e", "'a"];
+    const ONLAR = ["", "'a", "'ye", "'a", "'a", "'ye", "'a", "'e", "'e", "'a"];
+    const yonelmeEki = value => {
+      const n = Math.abs(Math.trunc(Number(value) || 0));
+      if (n === 0) return "'a";
+      if (n % 10) return BIRLER[n % 10];
+      if (n % 100) return ONLAR[(n % 100) / 10];
+      if (n % 1000000) return "'e";
+      return "'a";
+    };
+    /** "31.12.2026'ya" (gün + yılın okunuşuna göre ek). */
+    const gunEki = iso => (gun(iso) ? `${gun(iso)}${yonelmeEki(String(iso).slice(0, 4))}` : "");
+    /** "05.12.2026 16:30'a kadar" — tarayıcının yerel saatiyle; dakika 00 ise saatin okunuşuna göre ek. Geçersiz tarih → "". */
+    const saatKadar = iso => {
+      const date = new Date(String(iso || ""));
+      if (!iso || Number.isNaN(date.getTime())) return "";
+      const p = n => String(n).padStart(2, "0");
+      return `${p(date.getDate())}.${p(date.getMonth() + 1)}.${date.getFullYear()} ${p(date.getHours())}:${p(date.getMinutes())}${yonelmeEki(date.getMinutes() || date.getHours())} kadar`;
+    };
 
     // Nereye hedefleri (sunucunun DEVIR_TARGETS hedef anahtarı → programdaki yer). yer: "ana" (ana ekranda, yeni sekmede /?devirGit=), "yonetim" (Yönetim sayfasının sekmesi),
     // "sihirbaz" (bu ekranın kendisi). Bilinmeyen hedef: yalnız ekran adı yazılır (bağlantısız).
@@ -81,7 +122,7 @@
       stock: { yer: "ana", ac: "stok" },
       cash: { yer: "ana", ac: "kasa" },
       accounts: { yer: "ana", ac: "cari" },
-      "accounts:doubtful": { yer: "ana", ac: "cari" },
+      "accounts:doubtful": { yer: "ana", ac: "cari", bolum: "supheli" },
       "whatsapp:batches": { yer: "ana", ac: "whatsapp" },
       "admin:opening-review": { yer: "yonetim", sekme: "system/acilis-olabilir" },
       "admin:rule-diff": { yer: "yonetim", sekme: "system" },
@@ -183,6 +224,8 @@
         const n = preview.result?.onDenetim?.durdurur?.length || 0;
         if (n) return { acik: false, neden: `Devri durduran ${sayi(n)} neden var. Hepsini giderip Yeniden Denetle'ye basın; ondan sonra devam edebilirsiniz.` };
         if (adim === 4 && ctx.dene === "running") return { acik: false, neden: "Denetim sürüyor; bitince devam edebilirsiniz." };
+        // 2.5.2 D5 TUR 2 (C1): Denetle durduysa ya da tamamlanamadıysa İleri / Devri Başlat kapalı — nedenleri Ön İzleme adımında.
+        if (adim === 4 && ctx.dene && ctx.dene !== "done") return { acik: false, neden: "Denetle durdu; nedenleri Ön İzleme adımında. Nedenleri giderip Denetle'ye yeniden basın." };
         return { acik: true };
       }
       if (adim === 3) return ctx.option ? { acik: true } : { acik: false, neden: "Cari bakiye tipini seçin." };
@@ -230,7 +273,41 @@
       return { acik: true };
     }
 
-    return { esc, gun, sayi, ASAMALAR, asamaAdi, asamaOrani, yoklamaAraligi, HEDEFLER, hedefOf, hedefAdresi, iletiHtml, nedenlerHtml, hataNedenleri, raporHtml, ADIMLAR, ileriDurumu, devirYillari, arsivNotu, geriAlDurumu };
+    // ---------- 2.5.2 D5 TUR 2: Devri Yenile ----------
+    /** Başlat düğmesi: gerekçe (en az 3 harf), uyarı onayı, beyan dönemi geçtiyse ikinci onay. Kapalıysa görünür neden. */
+    function yenileDurumu(form = {}, { ikinciGerekli = false } = {}) {
+      if (String(form.gerekce || "").trim().length < 3) return { acik: false, neden: "Gerekçe en az 3 harf olmalı." };
+      if (!form.uyari) return { acik: false, neden: "Uyarıyı okuyup onay kutusunu işaretleyin." };
+      if (ikinciGerekli && !form.ikinciOnay) return { acik: false, neden: "Beyan dönemi geçti; devam etmek için ikinci onay kutusunu da işaretleyin." };
+      return { acik: true };
+    }
+    // Çakışma satırları (sunucu renewConflicts): kalem / cari kimlikleri ekrana çıkmaz; bağlı kayıt türü, tarihi ve tutarlar gösterilir.
+    const CAKISMA_NEDENI = { "kalem-yok": "Düzeltmede bu kalem kalmadı", "cari-degisti": "Kalem başka bir cariye geçti", "tutar-dustu": "Kalemin tutarı bağlı tutarın altına indi" };
+    const KAYIT_TURU = { in: "Tahsilat", out: "Ödeme", debt: "Borç Kaydı", credit: "Alacak Kaydı" };
+    const kayitAdi = row => (row?.tablo === "invoice_offsets" ? "Mahsup" : row?.tablo === "account_entries" ? KAYIT_TURU[row.tur] || "Cari Hareketi" : row?.tablo === "cheques" ? "Çek / Senet" : "Bağlı Kayıt");
+    const kurus = minor => (minor === null || minor === undefined || minor === "" ? "—" : new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format((Number(minor) || 0) / 100));
+    function cakismaHtml(list = []) {
+      const rows = Array.isArray(list) ? list : [];
+      if (!rows.length) return "";
+      const body = rows
+        .map(row => {
+          const bagli = (Array.isArray(row.satirlar) ? row.satirlar : []).map(item => `${gun(item.tarih) || "—"} · ${kayitAdi(item)}`);
+          return `<tr data-devir-cakisma="${esc(row.neden || "")}"><td>${esc(bagli.join(", ") || "—")}</td><td class="num">${esc(kurus(row.bagliMinor))}</td><td class="num">${esc(kurus(row.eskiMinor))}</td><td class="num">${esc(row.yeniMinor === null || row.yeniMinor === undefined ? "Kalmadı" : kurus(row.yeniMinor))}</td><td>${esc(CAKISMA_NEDENI[row.neden] || "Çakışma")}</td></tr>`;
+        })
+        .join("");
+      return `<div class="hof-devir-tablo" data-devir-cakisma-listesi><table class="hof-table is-dense"><caption>Çakışan Devir Kalemleri</caption><thead><tr><th>Yeni Yıldaki Bağlı Kayıt</th><th class="num">Bağlı Tutar</th><th class="num">Önceki Kalem</th><th class="num">Düzeltilen Kalem</th><th>Neden</th></tr></thead><tbody>${body}</tbody></table></div>`;
+    }
+    /** Şirket Verisini Sıfırla'nın kilit cümlesi — kilidin SON hâli (BM-DKA1213-1): değişmediyse ""; devir tabanına indiyse 'indirildi'; kalktıysa 'kaldırıldı'. */
+    function sifirlaKilitCumlesi({ once = "", sonra = "", devirBase = "" } = {}) {
+      const before = String(once || "");
+      const after = String(sonra || "");
+      if (before === after) return "";
+      if (!after) return `Dönem kilidi (${gun(before)}) kaldırıldı.`;
+      if (after === String(devirBase || "")) return `Dönem kilidi ${gunEki(after)} (devir tabanı) indirildi.`;
+      return `Dönem kilidi ${gunEki(after)} indirildi.`;
+    }
+
+    return { esc, gun, sayi, ASAMALAR, asamaAdi, asamaOrani, yoklamaAraligi, yenileYoklamaAraligi, yonelmeEki, gunEki, saatKadar, HEDEFLER, hedefOf, hedefAdresi, iletiHtml, nedenlerHtml, hataNedenleri, raporHtml, ADIMLAR, ileriDurumu, devirYillari, arsivNotu, geriAlDurumu, yenileDurumu, cakismaHtml, sifirlaKilitCumlesi };
   })();
   /* D5-SAF-BITIS */
 
@@ -267,9 +344,12 @@
   // ---------- Arşivi aç (her giriş aynı yoldan) ----------
   async function arsiviAc(year, { companyId = "", rapor = null, yeniSekme = false } = {}) {
     if (rapor) ssSet(STORE_AC, { ...rapor, yil: String(year) });
-    const pageCompany = HOF.user?.company?.id || "";
-    if (companyId && companyId !== pageCompany) await HOF.api("/api/companies/select", { method: "POST", body: { id: companyId } });
-    const url = `/?arsiv=${encodeURIComponent(year)}`;
+    // 2.5.2 D5 TUR 2 (sonda): arşivin şirketi adreste (&sirket=) — yeni pencere sunucudaki şirket seçimine (başka pencerede değişebilir) bağlı kalmadan o şirketin
+    // arşivini açar; seçim değiştirilmez (önceden seçim değiştiriliyordu: iki pencere / iki şirkette arşiv başka şirketle açılabiliyordu).
+    const company = companyId || HOF.companyId || HOF.user?.company?.id || "";
+    const params = new URLSearchParams({ arsiv: String(year) });
+    if (company) params.set("sirket", company);
+    const url = `/?${params.toString()}`;
     if (yeniSekme) window.open(url, "_blank", "noopener");
     else window.location.href = url;
   }
@@ -281,6 +361,9 @@
   let archiveListOnce = null;
   const devirBase = () => (baseOnce ||= HOF.api("/api/workspace/ledger/lock").then(data => String(data?.devirBase || ""), () => ""));
   const arsivListesi = () => (archiveListOnce ||= yetkiliMi("system.manage") ? HOF.api("/api/admin/devir/archives").then(data => data?.archives || [], () => []) : Promise.resolve([]));
+  // 2.5.2 D5 TUR 2: arşiv bilgisi (kesim, yenilenme anı, şirket adı) her kullanıcıya salt okunur uçtan (arsiv-bilgi); devirsiz dosyada hiç istenmez.
+  let bilgiOnce = null;
+  const arsivBilgi = () => (bilgiOnce ||= HOF.api("/api/admin/devir/arsiv-bilgi").then(data => data?.archives || [], () => []));
   HOF.on?.("live:resync", () => {
     baseOnce = null;
   });
@@ -288,7 +371,9 @@
   /** 'Bu dönem arşivde' notu: anchor'ın hemen önüne TEK not (varsa yerinde güncellenir). Devirsiz dosyada ve arşiv kipinde hiçbir şey eklemez. */
   function not(anchor, { from = "", to = "", rapor = null } = {}) {
     if (!anchor || HOF.archiveYear) return Promise.resolve(null);
-    return Promise.all([devirBase(), arsivListesi()]).then(([base, archives]) => {
+    return devirBase()
+      .then(base => Promise.all([base, base ? arsivBilgi() : []]))
+      .then(([base, archives]) => {
       const company = HOF.companyId || HOF.user?.company?.id || "";
       const years = archives.filter(item => !company || item.companyId === company).map(item => String(item.year));
       const karar = D5.arsivNotu({ devirBase: base, from, to, arsivYillari: years });
@@ -311,11 +396,13 @@
   let refusalOpen = false;
   function seritKur() {
     if (!HOF.archiveYear || document.getElementById("hof-archive-bar")) return;
-    const company = HOF.user?.company;
+    if (HOF.renewSession) return oturumSeridiKur();
+    // Şirket adı: pencere arşivin şirketiyle açıldıysa (&sirket=) seçili şirketin adı yazılmaz; ad arşiv bilgisinden gelir.
+    const company = HOF.user?.company?.id === HOF.companyId ? HOF.user.company : null;
     const bar = HOF.el(
       "div",
       { id: "hof-archive-bar", class: "hof-devir-arsiv-serit", role: "status", "data-archive-bar": "" },
-      `<b>${esc(HOF.archiveYear)} Arşivi — Yalnız Görüntüleme</b><span data-archive-company>${esc(company?.label || "")}</span><span data-archive-cutoff></span><span class="hof-devir-arsiv-uyari" data-archive-warning hidden></span><a class="hof-button hof-button-small" href="/" data-working-year>Çalışma Yılına Dön</a>`,
+      `<b>${esc(HOF.archiveYear)} Arşivi — Yalnız Görüntüleme</b><span data-archive-company>${esc(company?.label || "")}</span><span data-archive-cutoff></span><span data-archive-renewed hidden></span><span class="hof-devir-arsiv-uyari" data-archive-warning hidden></span><a class="hof-button hof-button-small" href="/" data-working-year>Çalışma Yılına Dön</a>`,
     );
     document.body.prepend(bar);
     document.documentElement.classList.add("hof-has-archive-bar");
@@ -323,13 +410,131 @@
     const olc = () => document.documentElement.style.setProperty("--hof-arsiv-serit", `${Math.ceil(bar.getBoundingClientRect().height)}px`);
     olc();
     if (window.ResizeObserver) new ResizeObserver(olc).observe(bar);
-    arsivListesi().then(list => {
+    // 2.5.2 D5 TUR 2: kesim, şirket adı ve yenilenme anı arşiv bilgisinden (yönetici olmayan kullanıcı dahil); dosya durumu uyarısı yalnız yöneticiye (yönetici ucu).
+    arsivBilgi().then(list => {
       const entry = list.find(item => item.companyId === HOF.companyId && String(item.year) === HOF.archiveYear);
       if (!entry) return;
+      if (entry.companyLabel) bar.querySelector("[data-archive-company]").textContent = entry.companyLabel;
       if (entry.cutoff) bar.querySelector("[data-archive-cutoff]").textContent = `Son İşlem Tarihi ${gun(entry.cutoff)}`;
-      if (entry.status === "changed" || entry.status === "missing") uyariYaz(`Arşiv dosyasının durumu: ${entry.statusLabel}. Yıl Sonu Devri'nde arşivi doğrulayın.`);
+      if (entry.renewedAt) {
+        const node = bar.querySelector("[data-archive-renewed]");
+        node.textContent = `Devir Yenilendi ${HOF.formatDateTime(entry.renewedAt)}`;
+        node.hidden = false;
+      }
+      olc();
+    });
+    arsivListesi().then(list => {
+      const entry = list.find(item => item.companyId === HOF.companyId && String(item.year) === HOF.archiveYear);
+      if (entry && (entry.status === "changed" || entry.status === "missing")) uyariYaz(`Arşiv dosyasının durumu: ${entry.statusLabel}. Yıl Sonu Devri'nde arşivi doğrulayın.`);
     });
   }
+
+  // ---------- 2.5.2 D5 TUR 2: devir düzeltme oturumu (ana sayfa; "/?hofCompany=&hofArchive=&yenile=") ----------
+  // Şerit: "Devir Düzeltme Oturumu · <yıl> Arşivi · <şirket> · <gün saat>'e kadar · Bitir · Vazgeç". Oturumun durumu 15 sn'de bir (gizliyken 60 sn) okunur; oturum kapanınca
+  // (Vazgeç, süre, başka pencereden Bitir) pencere nedenini söyler. Bitir → Yönetim › Yıl Sonu Devri'nde iş izlenir (aynı sekme; iş kimliği sekmede saklı).
+  let oturum = null;
+  let oturumTimer = 0;
+  let oturumKapandi = false;
+  function oturumSeridiKur() {
+    const r = HOF.renewSession;
+    const bar = HOF.el(
+      "div",
+      { id: "hof-archive-bar", class: "hof-devir-arsiv-serit hof-devir-oturum-serit", role: "status", "data-archive-bar": "", "data-renew-bar": "" },
+      `<b>Devir Düzeltme Oturumu</b><span data-archive-company>${esc(`${r.year} Arşivi`)}</span><span data-renew-until></span><span class="hof-devir-arsiv-uyari" data-archive-warning hidden></span><button type="button" class="hof-button hof-button-small" data-renew-finish>Bitir</button><button type="button" class="hof-button hof-button-small hof-button-ghost" data-renew-cancel>Vazgeç</button>`,
+    );
+    document.body.prepend(bar);
+    document.documentElement.classList.add("hof-has-archive-bar");
+    const olc = () => document.documentElement.style.setProperty("--hof-arsiv-serit", `${Math.ceil(bar.getBoundingClientRect().height)}px`);
+    olc();
+    if (window.ResizeObserver) new ResizeObserver(olc).observe(bar);
+    arsivBilgi().then(list => {
+      const entry = list.find(item => item.companyId === r.company && String(item.year) === r.year);
+      if (entry?.companyLabel) bar.querySelector("[data-archive-company]").textContent = `${r.year} Arşivi · ${entry.companyLabel}`;
+    });
+    bar.querySelector("[data-renew-finish]").onclick = () => oturumBitir().catch(error => HOF.toastError(error));
+    bar.querySelector("[data-renew-cancel]").onclick = () => oturumVazgec().catch(error => HOF.toastError(error));
+    oturumYokla();
+  }
+  const oturumDugmeleri = kapali => {
+    for (const button of document.querySelectorAll("#hof-archive-bar [data-renew-finish], #hof-archive-bar [data-renew-cancel]")) button.disabled = kapali;
+  };
+  async function oturumYokla() {
+    clearTimeout(oturumTimer);
+    if (oturumKapandi) return;
+    const r = HOF.renewSession;
+    try {
+      oturum = await HOF.api(`/api/admin/devir/yenile/${encodeURIComponent(r.id)}`);
+    } catch (error) {
+      if (error.status === 404 || error.status === 403) return oturumKapali({ state: "stopped", nedenler: D5.hataNedenleri(error) });
+      oturumTimer = setTimeout(oturumYokla, D5.yenileYoklamaAraligi("oturum", document.hidden));
+      return;
+    }
+    const until = document.querySelector("#hof-archive-bar [data-renew-until]");
+    if (until) until.textContent = D5.saatKadar(oturum.sonGun);
+    if (oturum.state !== "oturum") return oturumKapali(oturum);
+    oturumTimer = setTimeout(oturumYokla, D5.yenileYoklamaAraligi(oturum.state, document.hidden));
+  }
+  function oturumKapali(job) {
+    if (oturumKapandi) return;
+    oturumKapandi = true;
+    clearTimeout(oturumTimer);
+    oturumDugmeleri(true);
+    const r = HOF.renewSession;
+    const surer = job.state === "running" || job.state === "done";
+    if (surer) ssSet(STORE_IS, { tur: "yenile", id: r.id, company: r.company, yil: r.year, an: new Date().toISOString() });
+    const baslik = surer ? "Düzeltme Oturumu Bitirildi" : job.asama === "vazgecildi" ? "Düzeltmeden Vazgeçildi" : "Düzeltme Oturumu Kapandı";
+    const cumle = surer
+      ? "Oturum bitirildi; düzeltmeler arşive ve yeni yıla uygulanıyor. Sonucu Yıl Sonu Devri'nde izleyin."
+      : `Bu pencerede artık düzeltme yapılamaz.${job.canli?.ayni === true ? " Şirketin verisi değişmedi." : ""}`;
+    const modal = HOF.modal({
+      title: baslik,
+      eyebrow: "DEVİR DÜZELTME OTURUMU",
+      size: "small",
+      body: `<div class="hof-devir" data-devir-oturum-kapandi="${surer ? "bitirildi" : "kapandi"}"><p class="hof-modal-text">${esc(cumle)}</p>${surer ? "" : (job.nedenler || []).map(item => D5.iletiHtml({ ...item, seviye: "durdurur" })).join("")}<div class="hof-actions"><a class="hof-button hof-button-ghost" href="/" data-working-year>Çalışma Yılına Dön</a><a class="hof-button" href="/admin.html#devir" data-devir-yonetim>Yıl Sonu Devri'ne Git</a></div></div>`,
+    });
+    return modal;
+  }
+  async function oturumBitir() {
+    const r = HOF.renewSession;
+    const yes = await HOF.confirm({ title: "Düzeltmeyi Bitir", message: `Oturumdaki düzeltmeler ${r.year} arşivine ve yeni yılın açılışına uygulanır; program sonucu önce kopyada denetler, tutmazsa hiçbir şey değişmez. Bitirilsin mi?`, confirmLabel: "Bitir" });
+    if (!yes || oturumKapandi) return;
+    oturumDugmeleri(true);
+    try {
+      const job = await HOF.api(`/api/admin/devir/yenile/${encodeURIComponent(r.id)}/bitir`, { method: "POST", body: {} });
+      ssSet(STORE_IS, { tur: "yenile", id: job.id || r.id, company: r.company, yil: r.year, an: new Date().toISOString() });
+      oturumKapandi = true;
+      clearTimeout(oturumTimer);
+      window.location.href = "/admin.html#devir";
+    } catch (error) {
+      oturumDugmeleri(false);
+      HOF.modal({ title: "Oturum Bitirilemedi", eyebrow: "DEVİR DÜZELTME OTURUMU", size: "small", body: `<div class="hof-devir" data-devir-oturum-hata>${D5.hataNedenleri(error).map(item => D5.iletiHtml({ ...item, seviye: "durdurur" })).join("")}</div>` });
+      oturumYokla();
+    }
+  }
+  async function oturumVazgec() {
+    const r = HOF.renewSession;
+    const yes = await HOF.confirm({ title: "Düzeltmeden Vazgeç", message: "Oturumda yapılan düzeltmeler silinir; şirketin verisi ve arşivi oturumdan önceki hâlinde kalır. Vazgeçilsin mi?", confirmLabel: "Vazgeç", cancelLabel: "Oturuma Dön", danger: true });
+    if (!yes || oturumKapandi) return;
+    oturumDugmeleri(true);
+    try {
+      oturumKapali(await HOF.api(`/api/admin/devir/yenile/${encodeURIComponent(r.id)}/vazgec`, { method: "POST", body: {} }));
+    } catch (error) {
+      oturumDugmeleri(false);
+      HOF.modal({ title: "Vazgeçilemedi", eyebrow: "DEVİR DÜZELTME OTURUMU", size: "small", body: `<div class="hof-devir" data-devir-oturum-hata>${D5.hataNedenleri(error).map(item => D5.iletiHtml({ ...item, seviye: "durdurur" })).join("")}</div>` });
+      oturumYokla();
+    }
+  }
+  // Oturumda izin verilmeyen yazma (sunucunun cümlesi; 30 sn içinde yinelenmez) ve kapanmış oturum.
+  let oturumRedAt = 0;
+  HOF.on?.("devir-renew-read-only", payload => {
+    if (Date.now() - oturumRedAt < 30_000 || HOF.hasOpenModal?.()) return;
+    oturumRedAt = Date.now();
+    HOF.modal({ title: "Düzeltme Oturumunda Yapılamaz", eyebrow: "DEVİR DÜZELTME OTURUMU", size: "small", body: `<p class="hof-modal-text" data-renew-refusal>${esc(payload?.error || "Bu işlem devir düzeltme oturumunda yapılamaz.")}</p>` });
+  });
+  HOF.on?.("devir-renew-closed", payload => oturumKapali({ state: "stopped", nedenler: [payload?.ileti && typeof payload.ileti === "object" ? payload.ileti : { metin: payload?.error }] }));
+  document.addEventListener("visibilitychange", () => {
+    if (HOF.renewSession && !document.hidden && !oturumKapandi && oturum) oturumYokla();
+  });
   function uyariYaz(text) {
     const node = document.querySelector("#hof-archive-bar [data-archive-warning]");
     if (!node || !text) return;
@@ -372,14 +577,41 @@
       taksitler: () => HOF.plans?.open(),
       stok: () => HOF.stock?.open(),
       kasa: () => HOF.workspace?.openCash(),
-      cari: () => HOF.accounts?.open(kimlik || ""),
-      whatsapp: () => null,
+      cari: () => {
+        const result = HOF.accounts?.open(kimlik || "");
+        // 2.5.2 D5 TUR 2: Şüpheli Alacaklar hedefi carinin kartında o bölüme iner (kart yoksa cari listesi açılır).
+        if (spec.bolum === "supheli" && kimlik) bekleVeYap("[data-acc-doubtful]", node => node.scrollIntoView({ block: "start" }));
+        return result;
+      },
+      whatsapp: () => waGonderimleri(),
     }[spec.ac];
-    const result = run ? run() : null;
-    if (result === null || result === undefined) {
-      if (spec.ac === "whatsapp") HOF.toast("Gönderimler, WhatsApp penceresindeki Gönderimler düğmesinden açılır.", { type: "info", timeout: 7000 });
-    }
+    if (run) run();
     return true;
+  }
+  /** Seçici görünene kadar (en çok 8 sn) bekler; görününce iş yapılır. Dönüş: bulundu mu. */
+  function bekleVeYap(selector, fn, sure = 8000) {
+    return new Promise(resolve => {
+      const started = Date.now();
+      const bak = () => {
+        const node = document.querySelector(selector);
+        if (node) {
+          fn(node);
+          return resolve(true);
+        }
+        if (Date.now() - started > sure) return resolve(false);
+        setTimeout(bak, 150);
+      };
+      bak();
+    });
+  }
+  // 2.5.2 D5 TUR 2: 'Nereye: WhatsApp Gönderimleri' ekranı gerçekten açar — WhatsApp penceresi açılır, Otomatik Gönder yolu seçilir, Gönderimler listesi açılır
+  // (WhatsApp dosyalarına dokunmadan, pencerenin kendi düğmeleriyle). WhatsApp Business API bağlı değilse gönderim listesi yoktur: bu söylenir.
+  async function waGonderimleri() {
+    if (!HOF.whatsapp?.open) return HOF.toast("WhatsApp penceresi bu sayfada açılamıyor; Cari Listesi'ndeki WhatsApp düğmesinden açın.", { type: "info", timeout: 7000 });
+    HOF.whatsapp.open({ kind: "message", selection: { all: true }, title: "Gönderimler" });
+    const yol = await bekleVeYap('[data-wa-path="api"]', node => node.click(), 6000);
+    const liste = yol && (await bekleVeYap("[data-wa-api] [data-wa-api-list]", node => node.click(), 6000));
+    if (!liste) HOF.toast("WhatsApp Business API bağlı değil ya da gönderme yetkiniz yok; Gönderimler listesi yalnız Otomatik Gönder yolunda vardır.", { type: "info", timeout: 8000 });
   }
   function anaSayfaAcilisi() {
     const params = new URLSearchParams(window.location.search);
@@ -462,6 +694,11 @@
       S.company = (companies.companies || []).find(item => item.id === HOF.companyId) || HOF.user?.company || null;
       S.today = lock.today || new Date().toISOString().slice(0, 10);
       S.hata = null;
+      // 2.5.2 D5 TUR 2: ilk şirkette (001) Devri Yenile sunucuda reddedilir — düğme pasif, neden sunucunun cümlesiyle (yan etkisiz ön denetim: uyarı onaysız istek).
+      if ((HOF.companyId === "sirket-001" || S.company?.root) && arsivlerim().length && S.yenileRed?.company !== HOF.companyId) {
+        const ileti = await yenileOnDenetim(String(Math.max(...arsivlerim().map(item => Number(item.year) || 0))));
+        S.yenileRed = ileti && ileti.kod !== "yenile:uyari-onayi" ? { company: HOF.companyId, ileti } : null;
+      }
     } catch (error) {
       S.hata = error;
     }
@@ -476,6 +713,12 @@
   async function yenidenBaglan() {
     const is = ssGet(STORE_IS);
     const sihirbaz = ssGet("hof-devir-sihirbaz");
+    // 2.5.2 D5 TUR 2: Devri Yenile işi (oturum sayfasında Bitir'e basıldı ya da sayfa yenilendi) ya da bu şirkette açık düzeltme oturumu (bakım kaydı).
+    const yenileBakim = S.maintenance.find(item => item.companyId === HOF.companyId && item.reason === "devri-yenile" && item.runId);
+    if ((is?.tur === "yenile" && is.id) || yenileBakim) {
+      yenileGoster(is?.tur === "yenile" && is.id ? { id: is.id, yil: is.yil || "", company: is.company || HOF.companyId, state: "running", asama: "bitir" } : { id: yenileBakim.runId, company: HOF.companyId, state: "oturum", asama: "oturum" });
+      return true;
+    }
     if (is && is.company === HOF.companyId) {
       if (is.tur === "geri-al") {
         geriAlPenceresi({ isId: is.id });
@@ -509,20 +752,25 @@
   function durumHtml() {
     const list = arsivlerim();
     const bakim = S.maintenance.find(item => item.companyId === HOF.companyId);
+    // 2.5.2 D5 TUR 2: son devrin satırında Devri Yenile (yalnız son devir yenilenir — sunucu); 001'de pasif + sunucunun cümlesi (ön denetimden). Her satırda Devir Raporu.
+    const sonYil = String(Math.max(0, ...list.map(item => Number(item.year) || 0)));
+    const yenileRed = S.yenileRed && S.yenileRed.company === HOF.companyId ? S.yenileRed.ileti : null;
     const rows = list.length
       ? list
           .map(
-            item => `<tr data-devir-arsiv="${esc(item.year)}"><td><b>${esc(item.year)}</b></td><td>${esc(gun(item.cutoff))}</td><td>${item.createdAt ? esc(HOF.formatDateTime(item.createdAt)) : "—"}</td><td>${esc(item.createdBy || item.by || "—")}</td><td data-devir-arsiv-durum>${esc(item.statusLabel || "—")}</td>
-              <td class="adm-right adm-row-actions"><button type="button" class="hof-button hof-button-ghost hof-button-small" data-devir-dogrula="${esc(item.year)}">Doğrula</button><button type="button" class="hof-button hof-button-ghost hof-button-small" data-devir-arsiv-ac="${esc(item.year)}">Arşivi Aç</button></td></tr>`,
+            item => `<tr data-devir-arsiv="${esc(item.year)}"><td><b>${esc(item.year)}</b>${item.renewedAt ? `<small class="adm-muted" data-devir-yenilendi>Yenilendi ${esc(HOF.formatDateTime(item.renewedAt))}</small>` : ""}</td><td>${esc(gun(item.cutoff))}</td><td>${item.createdAt ? esc(HOF.formatDateTime(item.createdAt)) : "—"}</td><td>${esc(item.createdBy || item.by || "—")}</td><td data-devir-arsiv-durum>${esc(item.statusLabel || "—")}</td>
+              <td class="adm-right adm-row-actions"><button type="button" class="hof-button hof-button-ghost hof-button-small" data-devir-dogrula="${esc(item.year)}">Doğrula</button><button type="button" class="hof-button hof-button-ghost hof-button-small" data-devir-arsiv-ac="${esc(item.year)}">Arşivi Aç</button><button type="button" class="hof-button hof-button-ghost hof-button-small" data-devir-rapor="${esc(item.year)}">Devir Raporu</button>${String(item.year) === sonYil ? `<button type="button" class="hof-button hof-button-ghost hof-button-small" data-devir-yenile="${esc(item.year)}"${yenileRed || bakim ? ' disabled aria-describedby="hof-devir-yenile-neden"' : ""}>Devri Yenile</button>` : ""}</td></tr>`,
           )
           .join("")
       : `<tr><td colspan="6" class="adm-muted">Bu şirketin henüz devri yapılmadı.</td></tr>`;
+    const yenileNeden = list.length && (yenileRed || bakim) ? (yenileRed ? [String(yenileRed.neOldu || "").trim(), String(yenileRed.neden || "").trim()].map(parca => parca.replace(/\.+$/, "")).filter(Boolean).join(". ") || String(yenileRed.metin || "") : "Bu şirkette şu an bir devir işlemi sürüyor; bitmesini bekleyin.") : "";
     const yillar = D5.devirYillari(S.today, list.map(item => item.year));
     return `<section class="adm-card hof-devir-durum" data-devir-durum aria-labelledby="hof-devir-durum-baslik">
         <h2 id="hof-devir-durum-baslik">Durum</h2>
         <p><b>Şirket:</b> ${esc(companyLabel())}</p>
-        ${bakim ? `<p class="hof-devir-bakim" data-devir-bakim-satiri><b>${esc(bakim.reason === "devri-geri-al" ? "Devri geri alma sürüyor" : "Devir sürüyor")}</b>${bakim.by?.name ? ` · ${esc(bakim.by.name)}` : ""}${bakim.since ? ` · ${esc(HOF.formatDateTime(bakim.since))}` : ""}</p>` : ""}
+        ${bakim ? `<p class="hof-devir-bakim" data-devir-bakim-satiri><b>${esc(bakim.reason === "devri-geri-al" ? "Devri geri alma sürüyor" : bakim.reason === "devri-yenile" ? "Devir düzeltme oturumu açık ya da devir yenileniyor" : "Devir sürüyor")}</b>${bakim.by?.name ? ` · ${esc(bakim.by.name)}` : ""}${bakim.since ? ` · ${esc(HOF.formatDateTime(bakim.since))}` : ""}${bakim.reason === "devri-yenile" && bakim.runId ? ` <button type="button" class="hof-button hof-button-ghost hof-button-small" data-devir-yenile-izle="${esc(bakim.runId)}">Oturumu Göster</button>` : ""}</p>` : ""}
         <div class="adm-table-wrap"><table class="hof-table"><thead><tr><th>Arşiv Yılı</th><th>Son İşlem Tarihi</th><th>Devir Anı</th><th>Yapan</th><th>Durum</th><th class="adm-right">İşlemler</th></tr></thead><tbody>${rows}</tbody></table></div>
+        ${yenileNeden ? `<p class="hof-devir-neden-yazi" id="hof-devir-yenile-neden" data-devir-yenile-neden>${esc(`Devri Yenile: ${yenileNeden}.`.replace(/\.\.$/, "."))}</p>` : ""}
         <p class="adm-muted">Devir yedekleri Yedekler sekmesindeki Devir Yedekleri bölümündedir. Yalnız son yapılan devir geri alınır.</p>
         <div class="adm-actions hof-devir-durum-dugmeler">
           <a class="hof-button hof-button-ghost" href="#backups" data-devir-yedekler>Devir Yedekleri</a>
@@ -618,7 +866,7 @@
           ${j.yedek ? `<p>Devir öncesi yedek: <code>${esc(j.yedek)}</code></p>` : ""}
           ${(j.uyarilar || []).length ? D5.nedenlerHtml([], j.uyarilar) : ""}
           <div class="adm-actions"><a class="hof-button" href="/" data-devir-yeni-yil-gec>${esc(sonrakiYil(S.cutoff || j.cutoff))} Çalışma Yılına Geç</a><button type="button" class="hof-button hof-button-ghost" data-devir-arsiv-ac="${esc(yil)}">${esc(yil)} Arşivini Aç</button><button type="button" class="hof-button hof-button-ghost" data-devir-durum-don>Duruma Dön</button></div>
-          ${S.preview?.result?.rapor ? `<h4>Devir Raporu (Ön İzleme)</h4><span class="hof-rep-export" role="group" aria-label="Dışa Aktar">${HOF.outputButton({ kind: "pdf", href: `/api/admin/devir/preview/${encodeURIComponent(S.preview.id)}/report.pdf`, what: "Devir Raporu", attrs: 'target="_blank" rel="noopener"' })}${HOF.outputButton({ kind: "xlsx", href: `/api/admin/devir/preview/${encodeURIComponent(S.preview.id)}/report.xlsx`, what: "Devir Raporu", attrs: "download" })}</span>${D5.raporHtml(S.preview.result.rapor)}` : ""}
+          <div data-devir-kalici-rapor-yeri data-yil="${esc(yil)}"></div>
         </section>`;
     }
     return `<section class="adm-card hof-devir-sonuc-kart" data-devir-sonuc="durdu">
@@ -644,8 +892,10 @@
       host.innerHTML = islemHtml();
       return;
     }
-    if (S.adim === "sonuc") {
-      host.innerHTML = sonucHtml();
+    if (S.adim === "sonuc" || S.adim === "yenile" || S.adim === "rapor") {
+      host.innerHTML = S.adim === "sonuc" ? sonucHtml() : S.adim === "yenile" ? yenileHtml() : raporSayfasiHtml();
+      const yer = host.querySelector("[data-devir-kalici-rapor-yeri]");
+      if (yer) kaliciRapor(yer, yer.dataset.yil);
       return;
     }
     // Gövde ÖNCE çizilir: Başlangıç adımı varsayılan yılı (S.cutoff) gövdede seçer; İleri'nin durumu ondan sonra hesaplanır (yoksa ilk açılışta İleri yanlışlıkla pasif kalır).
@@ -863,6 +1113,250 @@
     HOF.devirBackups?.load?.();
   }
 
+  // ---------- 2.5.2 D5 TUR 2: kalıcı Devir Raporu (uygulanmış devrin ölçülmüş raporu; sayfa yenilense de okunur) ----------
+  function kaliciRaporHtml(data) {
+    const q = `company=${encodeURIComponent(data.company || HOF.companyId)}&year=${encodeURIComponent(data.yil || "")}`;
+    const yapan = typeof data.yapan === "string" ? data.yapan : data.yapan?.ad || data.yapan?.name || "";
+    const onceki = Array.isArray(data.oncekiRaporlar) ? data.oncekiRaporlar.length : 0;
+    const geri = data.sonGeriAl && typeof data.sonGeriAl === "object" ? data.sonGeriAl : null;
+    return `<section class="hof-devir-kalici" data-devir-kalici-rapor="${esc(data.yil || "")}">
+        <h4>${esc(`${data.yil || ""} Devir Raporu`.trim())}</h4>
+        <dl class="hof-devir-onay">
+          <div><dt>Son İşlem Tarihi</dt><dd>${esc(gun(data.kesim) || "—")}</dd></div>
+          <div><dt>Devir Anı</dt><dd>${data.an ? esc(HOF.formatDateTime(data.an)) : "—"}</dd></div>
+          ${yapan ? `<div><dt>Yapan</dt><dd>${esc(yapan)}</dd></div>` : ""}
+          ${data.yedek ? `<div><dt>Devir Öncesi Yedek</dt><dd><code>${esc(data.yedek)}</code></dd></div>` : ""}
+          ${onceki ? `<div><dt>Önceki Raporlar</dt><dd data-devir-onceki-rapor>${esc(`${sayi(onceki)} rapor arşivde saklı (devir yenilenmeden önceki hâli)`)}</dd></div>` : ""}
+          ${geri ? `<div><dt>Son Devri Geri Al</dt><dd data-devir-son-geri-al>${esc([geri.yil ? `${geri.yil} yılı` : "", geri.an ? HOF.formatDateTime(geri.an) : "", geri.ok === false ? "Tamamlanamadı" : "Tamamlandı"].filter(Boolean).join(" · "))}</dd></div>` : ""}
+        </dl>
+        ${data.rapor ? `<span class="hof-rep-export" role="group" aria-label="Dışa Aktar">${HOF.outputButton({ kind: "pdf", href: `/api/admin/devir/rapor.pdf?${q}`, what: "Devir Raporu", attrs: 'target="_blank" rel="noopener"' })}${HOF.outputButton({ kind: "xlsx", href: `/api/admin/devir/rapor.xlsx?${q}`, what: "Devir Raporu", attrs: "download" })}</span>${D5.raporHtml(data.rapor)}` : '<p class="hof-muted" data-devir-rapor-yok>Bu devirde Devir Raporu saklanmamış.</p>'}
+      </section>`;
+  }
+  async function kaliciRapor(node, year) {
+    if (!node || !year) return;
+    node.innerHTML = '<p class="hof-empty">Devir Raporu yükleniyor…</p>';
+    try {
+      const data = await HOF.api(`/api/admin/devir/rapor?company=${encodeURIComponent(HOF.companyId)}&year=${encodeURIComponent(year)}`);
+      if (node.isConnected) node.innerHTML = kaliciRaporHtml(data);
+    } catch (error) {
+      if (node.isConnected) node.innerHTML = `<div data-devir-rapor-hata>${D5.hataNedenleri(error).map(item => D5.iletiHtml({ ...item, seviye: "durdurur" })).join("")}</div>`;
+    }
+  }
+  function raporSayfasiHtml() {
+    return `<section class="adm-card hof-devir-sonuc-kart" data-devir-rapor-sayfasi>
+        <h3>Devir Raporu</h3>
+        <div data-devir-kalici-rapor-yeri data-yil="${esc(S.raporYil || "")}"></div>
+        <div class="adm-actions"><button type="button" class="hof-button hof-button-ghost" data-devir-durum-don>Duruma Dön</button></div>
+      </section>`;
+  }
+
+  // ---------- 2.5.2 D5 TUR 2: Devri Yenile (yönetim tarafı) ----------
+  // Yan etkisiz ön denetim: uyarı onaysız istek sunucuda oturum açmadan reddedilir; dönen ileti uyarının metnini (uyari-onayi) ya da başlatma reddini (001, süren devir, bakım) taşır.
+  async function yenileOnDenetim(year) {
+    try {
+      await HOF.api("/api/admin/devir/yenile", { method: "POST", body: { company: HOF.companyId, year, uyari: false } });
+      return null;
+    } catch (error) {
+      return error.data?.ileti && typeof error.data.ileti === "object" ? error.data.ileti : { metin: error.message || "Devri Yenile şu an başlatılamıyor." };
+    }
+  }
+  const yenileImza = j => `${j?.state}|${j?.asama}|${j?.sonGun}|${(j?.nedenler || []).length}`;
+  function yenileGoster(job) {
+    S.yenile = job;
+    S.adim = "yenile";
+    ciz();
+    if (job.state === "oturum" || job.state === "running") {
+      stopPoll();
+      timer = setTimeout(yenileYokla, job.state === "oturum" ? 50 : D5.yoklamaAraligi(document.hidden));
+    }
+  }
+  async function yenileYokla() {
+    const j = S.yenile;
+    if (!j?.id) return;
+    const once = yenileImza(j);
+    try {
+      S.yenile = await HOF.api(`/api/admin/devir/yenile/${encodeURIComponent(j.id)}`);
+    } catch (error) {
+      if (error.status === 0 || error.status >= 500) {
+        stopPoll();
+        timer = setTimeout(yenileYokla, D5.yenileYoklamaAraligi(j.state, document.hidden));
+        return;
+      }
+      // Oturum / iş bellekte tutulur: program yeniden başladıysa bulunamaz (sunucunun cümlesi; şirket ve arşiv oturumdan önceki hâlinde).
+      S.yenile = { ...j, state: "stopped", asama: "", nedenler: D5.hataNedenleri(error) };
+    }
+    if (S.yenile.state === "oturum" || S.yenile.state === "running") {
+      if (S.adim === "yenile" && yenileImza(S.yenile) !== once) ciz();
+      stopPoll();
+      timer = setTimeout(yenileYokla, D5.yenileYoklamaAraligi(S.yenile.state, document.hidden));
+      return;
+    }
+    stopPoll();
+    ssSet(STORE_IS, null);
+    if (S.adim === "yenile") ciz();
+    if (S.yenile.state === "done") {
+      HOF.devirBackups?.load?.();
+      HOF.api("/api/admin/devir/archives").then(data => (S.archives = data.archives || S.archives), () => {});
+    }
+  }
+  function yenileHtml() {
+    const j = S.yenile || {};
+    const yil = j.yil || "";
+    if (j.state === "oturum") {
+      return `<section class="adm-card hof-devir-yenile-kart" data-devir-yenile-durum="oturum">
+          <h3>Devir Düzeltme Oturumu Açık</h3>
+          <p>${esc(`${yil ? `${yil} arşivinin` : "Arşivin"} düzeltme oturumu açık. Oturumda yalnız ${gun(j.kesim) || "kesim günü"} ve öncesindeki kayıtları düzeltin; bitirince Bitir'e basın. Oturum açıkken bu şirkete kayıt girilemez.`)}</p>
+          ${j.sonGun ? `<p data-devir-yenile-son>${esc(`Oturum ${D5.saatKadar(j.sonGun)} açık kalır; o ana kadar bitirilmezse kendiliğinden kapanır ve düzeltmeler uygulanmaz.`)}</p>` : ""}
+          ${j.yedek ? `<p>Devri Yenile öncesi yedek: <code>${esc(j.yedek)}</code></p>` : ""}
+          <div class="adm-actions">${j.oturum?.adres ? `<a class="hof-button" href="${esc(j.oturum.adres)}" data-devir-yenile-git>Düzeltme Oturumuna Git</a>` : ""}<button type="button" class="hof-button hof-button-ghost" data-devir-yenile-bitir>Bitir</button><button type="button" class="hof-button hof-button-ghost" data-devir-yenile-vazgec>Vazgeç</button></div>
+        </section>`;
+    }
+    if (j.state === "running") {
+      return `<section class="adm-card hof-devir-islem" data-devir-yenile-durum="running" aria-live="polite">
+          <h3>Devir Yenileniyor</h3>
+          <p>${esc(`${companyLabel()}${yil ? ` · ${yil} yılının devri düzeltmelerle yeniden yapılıyor.` : ""}`)} Bu sayfayı kapatabilirsiniz; yeniden açınca durum buradan izlenir.</p>
+          <p class="hof-devir-surer" role="status" aria-busy="true" data-devir-asama>${esc(D5.asamaAdi("yenile", j.asama))}…</p>
+          <div class="hof-progress hof-devir-cubuk"><span style="width:${D5.asamaOrani("yenile", j.asama)}%"></span></div>
+        </section>`;
+    }
+    if (j.state === "done") {
+      return `<section class="adm-card hof-devir-sonuc-kart" data-devir-yenile-durum="done">
+          <h3>Devir Yenilendi</h3>
+          <p class="hof-devir-iyi">${esc(`${yil} yılının devri düzeltmelerle yeniden yapıldı: ${yil} arşivi ve ${Number(yil) + 1} yılının açılışları yenilendi. Önceki Devir Raporu arşivde saklı.`)}</p>
+          ${j.yedek ? `<p>Devri Yenile öncesi yedek: <code>${esc(j.yedek)}</code></p>` : ""}
+          ${(j.uyarilar || []).length ? D5.nedenlerHtml([], j.uyarilar) : ""}
+          <div class="adm-actions"><button type="button" class="hof-button hof-button-ghost" data-devir-arsiv-ac="${esc(yil)}">${esc(yil)} Arşivini Aç</button><button type="button" class="hof-button hof-button-ghost" data-devir-durum-don>Duruma Dön</button></div>
+          <div data-devir-kalici-rapor-yeri data-yil="${esc(yil)}"></div>
+        </section>`;
+    }
+    const vazgec = j.asama === "vazgecildi";
+    const baslik = vazgec ? "Düzeltmeden Vazgeçildi" : j.asama === "sure-doldu" ? "Düzeltme Oturumunun Süresi Doldu" : "Devri Yenileme Durdu";
+    return `<section class="adm-card hof-devir-sonuc-kart" data-devir-yenile-durum="stopped">
+        <h3>${esc(baslik)}</h3>
+        <p>${esc(vazgec ? "Düzeltme oturumu kapatıldı; oturumda yapılanlar uygulanmadı." : `${yil ? `${yil} yılının` : "Devrin"} yenilenmesi tamamlanmadı.`)}${j.canli?.ayni === true ? " Şirketin verisi değişmedi." : ""}</p>
+        ${vazgec || j.asama === "sure-doldu" ? (j.nedenler || []).map(item => D5.iletiHtml({ ...item, seviye: "durdurur" })).join("") : D5.nedenlerHtml(j.nedenler || [], j.uyarilar || [])}
+        ${D5.cakismaHtml(j.cakisma)}
+        <div class="adm-actions"><button type="button" class="hof-button hof-button-ghost" data-devir-durum-don>Duruma Dön</button></div>
+      </section>`;
+  }
+  async function yenileBitir() {
+    const j = S.yenile;
+    const yes = await HOF.confirm({ title: "Düzeltmeyi Bitir", message: `Oturumdaki düzeltmeler ${j?.yil || ""} arşivine ve yeni yılın açılışına uygulanır; program sonucu önce kopyada denetler, tutmazsa hiçbir şey değişmez. Bitirilsin mi?`, confirmLabel: "Bitir" });
+    if (!yes) return;
+    try {
+      const job = await HOF.api(`/api/admin/devir/yenile/${encodeURIComponent(j.id)}/bitir`, { method: "POST", body: {} });
+      ssSet(STORE_IS, { tur: "yenile", id: job.id, company: HOF.companyId, yil: job.yil, an: new Date().toISOString() });
+      yenileGoster(job);
+    } catch (error) {
+      HOF.toastError(error);
+      yenileYokla();
+    }
+  }
+  async function yenileVazgec() {
+    const j = S.yenile;
+    const yes = await HOF.confirm({ title: "Düzeltmeden Vazgeç", message: "Oturumda yapılan düzeltmeler silinir; şirketin verisi ve arşivi oturumdan önceki hâlinde kalır. Vazgeçilsin mi?", confirmLabel: "Vazgeç", cancelLabel: "Oturuma Dön", danger: true });
+    if (!yes) return;
+    try {
+      stopPoll();
+      yenileGoster(await HOF.api(`/api/admin/devir/yenile/${encodeURIComponent(j.id)}/vazgec`, { method: "POST", body: {} }));
+      ssSet(STORE_IS, null);
+    } catch (error) {
+      HOF.toastError(error);
+      yenileYokla();
+    }
+  }
+  async function yenilePenceresi(year) {
+    const modal = HOF.modal({ title: "Devri Yenile", eyebrow: "YIL SONU DEVRİ", size: "wide", body: '<div class="hof-devir hof-devir-yenile" data-devir-yenile-pencere><p class="hof-empty">Yükleniyor…</p></div>' });
+    const box = () => modal.dialog.querySelector("[data-devir-yenile-pencere]");
+    const form = { gerekce: "", uyari: false, ikinciOnay: false };
+    let ikinci = null;
+    let hata = null;
+    let gonderiyor = false;
+    const ilk = await yenileOnDenetim(year);
+    if (!ilk || ilk.kod !== "yenile:uyari-onayi") {
+      box().innerHTML = `<div data-devir-yenile-red>${(ilk ? [ilk] : [{ metin: "Devri Yenile şu an başlatılamıyor; sayfayı yenileyip yeniden deneyin." }]).map(item => D5.iletiHtml({ ...item, seviye: "durdurur" })).join("")}</div><div class="hof-actions"><button type="button" class="hof-button" data-devir-yenile-kapat>Kapat</button></div>`;
+      box().querySelector("[data-devir-yenile-kapat]").onclick = () => modal.close();
+      return;
+    }
+    const cumle = text => {
+      const value = String(text || "").trim();
+      return value && !/[.!?]$/.test(value) ? `${value}.` : value;
+    };
+    const uyariMetni = [cumle(ilk.neden), ...(ilk.neYapmali || []).slice(1).map(cumle)].filter(Boolean).join(" ");
+    const durum = () => D5.yenileDurumu(form, { ikinciGerekli: Boolean(ikinci) });
+    const cizForm = () => {
+      const d = durum();
+      box().innerHTML = `<p>${esc(`${year} yılının devri, düzeltilmiş kayıtlarla yeniden yapılır. Program önce şirketin devir yedeğini alır ve ${year} arşivinin düzeltme oturumunu açar; düzeltmeleri oturumda yapıp Bitir'e basarsınız. Oturum açıkken bu şirkete kayıt girilemez.`)}</p>
+        <form class="hof-devir-geri-al-form" data-devir-yenile-form novalidate>
+          <div class="hof-devir-yenile-uyari is-wide" role="note" data-devir-yenile-uyari><p>${esc(uyariMetni)}</p></div>
+          <label class="hof-devir-ikinci is-wide"><input type="checkbox" name="uyari"${form.uyari ? " checked" : ""}> <span>Uyarıyı okudum; devri yenilemek istiyorum</span></label>
+          <label class="hof-field is-wide"><span>Gerekçe</span><textarea name="gerekce" rows="2" maxlength="500">${esc(form.gerekce)}</textarea></label>
+          ${ikinci ? `<div class="hof-devir-yenile-uyari is-wide" role="note" data-devir-yenile-ikinci-metin><p>${esc([cumle(ikinci.neOldu), cumle(ikinci.neden)].filter(Boolean).join(" "))}</p></div><label class="hof-devir-ikinci is-wide"><input type="checkbox" name="ikinciOnay"${form.ikinciOnay ? " checked" : ""}> <span>Beyan dönemi geçti; düzeltmeyi yine de onaylıyorum</span></label>` : ""}
+          ${hata ? `<div class="is-wide" data-devir-yenile-hata>${D5.nedenlerHtml(D5.hataNedenleri(hata), [])}</div>` : ""}
+          <div class="hof-actions is-wide"><button type="button" class="hof-button hof-button-ghost" data-devir-yenile-kapat>Vazgeç</button><button type="submit" class="hof-button hof-button-danger" data-devir-yenile-onay${d.acik && !gonderiyor ? "" : ' disabled aria-describedby="hof-devir-yenile-form-neden"'}>Düzeltme Oturumunu Aç</button></div>
+          ${d.acik ? "" : `<p class="hof-devir-neden-yazi is-wide" id="hof-devir-yenile-form-neden" data-devir-yenile-form-neden>${esc(d.neden)}</p>`}
+        </form>`;
+    };
+    const tazele = () => {
+      const d = durum();
+      const button = box().querySelector("[data-devir-yenile-onay]");
+      if (!button) return;
+      button.disabled = !d.acik || gonderiyor;
+      let why = box().querySelector("[data-devir-yenile-form-neden]");
+      if (d.acik) {
+        button.removeAttribute("aria-describedby");
+        why?.remove();
+      } else {
+        button.setAttribute("aria-describedby", "hof-devir-yenile-form-neden");
+        if (!why) {
+          why = HOF.el("p", { class: "hof-devir-neden-yazi is-wide", id: "hof-devir-yenile-form-neden", "data-devir-yenile-form-neden": "" });
+          box().querySelector("[data-devir-yenile-form]").append(why);
+        }
+        why.textContent = d.neden;
+      }
+    };
+    modal.dialog.addEventListener("input", event => {
+      const field = event.target;
+      if (!field.name || !(field.name in form)) return;
+      form[field.name] = field.type === "checkbox" ? field.checked : field.value;
+      tazele();
+    });
+    modal.dialog.addEventListener("change", event => {
+      const field = event.target;
+      if (field.type === "checkbox" && field.name in form) {
+        form[field.name] = field.checked;
+        tazele();
+      }
+    });
+    modal.dialog.addEventListener("click", event => {
+      if (event.target.closest("[data-devir-yenile-kapat]")) modal.close();
+      const hedef = event.target.closest("[data-devir-git]");
+      if (hedef) git(hedef.dataset.devirGit, hedef.dataset.devirKayit || "");
+    });
+    modal.dialog.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!durum().acik || gonderiyor) return;
+      gonderiyor = true;
+      tazele();
+      try {
+        const job = await HOF.api("/api/admin/devir/yenile", { method: "POST", body: { company: HOF.companyId, year, uyari: true, gerekce: form.gerekce.trim(), ...(ikinci ? { ikinciOnay: form.ikinciOnay === true } : {}) }, timeoutMs: 600000 });
+        ssSet(STORE_IS, { tur: "yenile", id: job.id, company: HOF.companyId, yil: job.yil || year, an: new Date().toISOString() });
+        modal.close();
+        yenileGoster(job);
+      } catch (error) {
+        gonderiyor = false;
+        const ileti = error.data?.ileti;
+        if (error.status === 409 && ileti?.kod === "yenile:ikinci-onay") {
+          ikinci = ileti;
+          hata = null;
+          form.ikinciOnay = false;
+        } else hata = error;
+        cizForm();
+      }
+    });
+    cizForm();
+  }
+
   // ---------- Nereye (yönetim sayfasında) ----------
   function git(hedef, kimlik = "") {
     const spec = D5.hedefOf(hedef);
@@ -901,6 +1395,8 @@
     const cizForm = () => {
       if (!onBilgi) return;
       const durum = D5.geriAlDurumu(form, onBilgi);
+      // 2.5.2 D5 TUR 2: devir yenilendiyse geri alma ilk devrin yedeğine döner (sunucu) — cümleyle söylenir.
+      const yenilendi = S.archives.find(item => item.companyId === HOF.companyId && String(item.year) === String(onBilgi.yil))?.renewedAt || "";
       const toplam = Number(onBilgi.sonrakiKayit?.toplam) || 0;
       box().innerHTML = `<p><b>Yalnız son yapılan devir geri alınır.</b> Program önce şirketin şu anki hâlinin yedeğini alır, sonra şirketi devirden önceki yedeğe döndürür.</p>
         <dl class="hof-devir-onay" data-devir-on-bilgi>
@@ -908,8 +1404,9 @@
           <div><dt>Geri Alınacak Yıl</dt><dd>${esc(onBilgi.yil || "—")}</dd></div>
           <div><dt>Son İşlem Tarihi</dt><dd>${esc(gun(onBilgi.kesim) || "—")}</dd></div>
           <div><dt>Devir Anı</dt><dd>${onBilgi.devirAni ? esc(HOF.formatDateTime(onBilgi.devirAni)) : "—"}</dd></div>
-          <div><dt>Dönülecek Yedek</dt><dd>${onBilgi.yedek ? `<code>${esc(onBilgi.yedek.ad)}</code><small>${onBilgi.yedek.alindi ? esc(HOF.formatDateTime(onBilgi.yedek.alindi)) : ""} · ${esc(boyut(onBilgi.yedek.boy))}</small>` : "Bulunamadı"}</dd></div>
+          <div><dt>Dönülecek Yedek</dt><dd>${onBilgi.yedek ? `${onBilgi.yedek.baslik ? `<b data-devir-yedek-baslik>${esc(onBilgi.yedek.baslik)}</b>` : `<code>${esc(onBilgi.yedek.ad)}</code>`}<small>${onBilgi.yedek.alindi ? esc(HOF.formatDateTime(onBilgi.yedek.alindi)) : ""} · ${esc(boyut(onBilgi.yedek.boy))}</small>` : "Bulunamadı"}</dd></div>
         </dl>
+        ${yenilendi ? `<p class="hof-devir-bilgi" data-devir-geri-al-yenilendi>${esc(`Bu devir ${HOF.formatDateTime(yenilendi)} tarihinde yenilendi. Geri alınca şirket ilk devirden önceki yedeğe döner; yenilemede yapılan düzeltmeler de geri alınır.`)}</p>` : ""}
         ${onBilgi.yenidenBaslatma ? '<p class="hof-devir-bilgi" data-devir-yeniden-baslatma>Program yeniden başlatılacak (ilk şirket, 001); açık pencereler kendiliğinden yenilenir.</p>' : ""}
         <h4>Devirden Sonra Girilen Kayıtlar</h4>${tablo(onBilgi.sonrakiKayit)}
         ${(onBilgi.nedenler || []).length ? D5.nedenlerHtml(onBilgi.nedenler, []) : ""}
@@ -1059,6 +1556,7 @@
       return ciz();
     }
     if (target.matches("[data-devir-durum-don]")) {
+      stopPoll();
       S.adim = "durum";
       return yukle();
     }
@@ -1069,6 +1567,16 @@
     if (target.matches("[data-devir-geri-al]")) return geriAlPenceresi();
     if (target.matches("[data-devir-arsiv-ac]")) return arsiviAc(target.dataset.devirArsivAc, { companyId: HOF.companyId, yeniSekme: true }).catch(error => HOF.toastError(error));
     if (target.matches("[data-devir-dogrula]")) return dogrula(target);
+    if (target.matches("[data-devir-yenile]")) return yenilePenceresi(target.dataset.devirYenile).catch(error => HOF.toastError(error));
+    if (target.matches("[data-devir-yenile-izle]")) return yenileGoster({ id: target.dataset.devirYenileIzle, company: HOF.companyId, state: "oturum", asama: "oturum" });
+    if (target.matches("[data-devir-yenile-bitir]")) return yenileBitir();
+    if (target.matches("[data-devir-yenile-vazgec]")) return yenileVazgec();
+    if (target.matches("[data-devir-rapor]")) {
+      stopPoll();
+      S.adim = "rapor";
+      S.raporYil = target.dataset.devirRapor;
+      return ciz();
+    }
     if (target.matches("[data-devir-vazgec]")) {
       stopPoll();
       S.adim = "durum";
@@ -1157,7 +1665,7 @@
   document.addEventListener("visibilitychange", () => {
     // Görünür olunca bekleme kısalır (yoklama aralığı 5 sn'den 1 sn'ye) — süren yoklama hemen bir kez daha.
     if (!document.hidden && timer) {
-      const fn = S.adim === "islem" ? isiYokla : S.dene?.state === "running" ? deneYokla : onizlemeYokla;
+      const fn = S.adim === "yenile" ? yenileYokla : S.adim === "islem" ? isiYokla : S.dene?.state === "running" ? deneYokla : onizlemeYokla;
       poll(fn);
     }
   });
