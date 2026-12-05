@@ -513,7 +513,7 @@
   }
   async function oturumVazgec() {
     const r = HOF.renewSession;
-    const yes = await HOF.confirm({ title: "Düzeltmeden Vazgeç", message: "Oturumda yapılan düzeltmeler silinir; şirketin verisi ve arşivi oturumdan önceki hâlinde kalır. Vazgeçilsin mi?", confirmLabel: "Vazgeç" });
+    const yes = await HOF.confirm({ title: "Düzeltmeden Vazgeç", message: "Oturumda yapılan düzeltmeler silinir; şirketin verisi ve arşivi oturumdan önceki hâlinde kalır. Vazgeçilsin mi?", confirmLabel: "Vazgeç", cancelLabel: "Oturuma Dön", danger: true });
     if (!yes || oturumKapandi) return;
     oturumDugmeleri(true);
     try {
@@ -1254,7 +1254,7 @@
   }
   async function yenileVazgec() {
     const j = S.yenile;
-    const yes = await HOF.confirm({ title: "Düzeltmeden Vazgeç", message: "Oturumda yapılan düzeltmeler silinir; şirketin verisi ve arşivi oturumdan önceki hâlinde kalır. Vazgeçilsin mi?", confirmLabel: "Vazgeç" });
+    const yes = await HOF.confirm({ title: "Düzeltmeden Vazgeç", message: "Oturumda yapılan düzeltmeler silinir; şirketin verisi ve arşivi oturumdan önceki hâlinde kalır. Vazgeçilsin mi?", confirmLabel: "Vazgeç", cancelLabel: "Oturuma Dön", danger: true });
     if (!yes) return;
     try {
       stopPoll();
