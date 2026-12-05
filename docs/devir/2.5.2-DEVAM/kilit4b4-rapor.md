@@ -1,6 +1,16 @@
 # KİLİT TUR 4b-4 — rapor taslağı (adım adım commit edilir)
 
-SÜREN KOŞU: kâhin cari iki TZ + yapım aşaması yaz (08:59 UTC başladı) — scratchpad/kilit4b4/kahin-zincir.out; sonra muhasebe sürücüsü (betik/surucu.sh), hız (hiz/hiz.sh)
+SÜREN KOŞU: yok (bütün koşular bitti; /dev/shm kopyaları ve TMPDIR tam yollarıyla silindi).
+
+## EN BAŞTA — değişen gözlenebilir davranış (önce = KİLİT 4b-3 kodu t252-k4b4-taban → sonra = bu tur)
+- Taksit kartı / Vade Takip / cari bakiyesi (S-K4B3-2 = B): fatura 01.12.2026 900 TL (3 × 300: 01.02 / 01.03 / 01.04), 10.12 kart tahsilatı 300, 10.01.2027 bağlı iade 300 KİLİT YOKKEN
+  yazılır, SONRA kilit 31.12 konur, sonra kart tahsilatı düzenlenir (12.01, 100 → 150): ÖNCE kart 900 (01.04 taksiti 600'e büyür, Tahsil Edilen 750) → SONRA kart 600 (01.02 300 Ödendi ·
+  01.04 300, kalan 150), 01.03 geri gelmez, cari bakiyesi 150. Aynı veride iade Düzenle 1 → 2 adet: ÖNCE kart 900 [3 × 300] → SONRA kart 300, bakiye 0.
+- Kilit VARKEN yazılan iade: DEĞİŞMEDİ (kart 900, iadenin kapattığı taksit Ödendi — S-KS35-2 = A).
+- 2.5.1'in yazdığı iadeler (işaretsiz): DEĞİŞMEDİ (eski ↔ yeni aynı sayılar, §0).
+- Mutabakat Testi motoru (test/mutabakat): kilit varken yazılan bağlı iade kartı küçültmez (BM-MZ4B3-1) — program davranışı değil, testin modeli.
+Değişen dosyalar: server/routes/invoices.mjs (iade ↔ kart yolu: işaret yazım anında), test/mutabakat/motor.mjs (model), test/kilit4b4-iade-kart-252.test.mjs (yeni),
+test/kilit-mutasyon-251.mjs (W6–W9 uyarlandı; X1–X6, Z1–Z3), test/e2e/senaryo-kilit4b3-252.mjs (6. adım). Şema / göç / ekran kodu / kılavuz DEĞİŞMEDİ.
 
 ## 0. 2.5.1'in GERÇEK koduyla üretilmiş veride eski ↔ yeni (raporun başı)
 Veri v2.5.1'in kendi koduyla (bootVersion) kuruldu: F 01.12.2026 900 (3 × 300, 01.02 / 01.03 / 01.04), 10.12 kart tahsilatı 300, 10.01.2027 bağlı iade 1 adet (kilitsiz), SONRA kilit 31.12 (2.5.1'de).
@@ -68,7 +78,13 @@ Vade Takip (Tüm Açık) iki cari birlikte 450,00 (300 + 150). Görünüm: yeni 
 
 ## 6. Kuru birleşim (bitiş — uçlar 05.12 ~08:50 UTC çekildi)
 HEAD bc6241920 (o an) ↔ origin/claude/epic-thompson-w0lc2l 21ff7066e: ÇAKIŞMASIZ · ↔ claude/ajan-252-d4c3 d403a9002: ÇAKIŞMASIZ · ↔ claude/ajan-252-d5t2 700f74f29: ÇAKIŞMASIZ.
-(Son commit'ten sonra yeniden yapılır — §son.)
+SON KURU BİRLEŞİM (05.12 ~10:37 UTC; `git fetch origin …` ile güncel uçlar; HEAD 4436e33fb — bundan sonraki commit'ler yalnız bu rapor):
+| Uç | Ağaç | Sonuç |
+|---|---|---|
+| origin/claude/epic-thompson-w0lc2l 13ad759a7 | eb3b9e57c | ÇAKIŞMASIZ |
+| origin/claude/ajan-252-d4c3 b27d4a917 | 452d43f9a | ÇAKIŞMASIZ |
+| origin/claude/ajan-252-d5t2 af59f2d39 | dd6618bc3 | ÇAKIŞMASIZ |
+| (bilgi) origin/claude/ajan-252-d5t3 530d230ea | ef304abf1 | ÇAKIŞMASIZ |
 
 ## 7. Kâhin ↔ program (İş 6 + 7)
 | Koşu | Sonuç |
@@ -124,3 +140,66 @@ tur yayılımı ±%20 (ölçüm 2'de yeni 270 / 210). Yeni iadede eklenen iş: b
 satırı). SONUÇ: ölçülebilir kötüleşme YOK (gürültü içinde); kötüleşen yol yok.
 Not: ilk ölçüm 2 denemesi (8 koşu, yeni kopyası tam çalışma ağacı 1,3 GB) çekirdeğin bellek yetersizliğiyle ilk iki koşuda öldürüldü (çıkış 137) → durduruldu, kendi /dev/shm
 klasörlerim silindi, ince kopya + 4 koşuyla yinelendi (kilit4b4-hiz-2.txt bu yinelemedir). Kanıt: kilit4b4-hiz-1*.{txt,md}, kilit4b4-hiz-2*.{txt,md}, betikler *.txt.
+
+## 11. NASIL BOZULUR — sonuç (tasarım notu §3)
+| # | Sonuç |
+|---|---|
+| 1, 2, 3, 4, 5, 7, 9, 11 | kalıcı kabul testi (test/kilit4b4-iade-kart-252.test.mjs) iki TZ GEÇTİ; 1 / 2 / 3 tabanda beklenen nedenle KIRMIZI |
+| 6, 10 | 4b-3 testleri (komşu k) iki TZ GEÇTİ |
+| 8 | 1 ve 4 ile (yazım sırası belirler) |
+| 12 | mutabakat-yil-donumu iki tohum iki TZ GEÇTİ |
+| 13 | sonda: devir önceden var bir nedenle duruyor → devirli sayı OKUNAMADI (DENENMEYEN; BAŞ MİMAR KARARI GEREKİYOR) |
+| 14 | kilitli yol 4b-3 kapsayan satırıyla (komşu k) ve mutabakat motoruyla; 'kilitsiz yazılan iade + kapsayan Mevcut Borç kartı' için AYRI hücre YOK → DENENMEYEN (kod: keptReturn işarete bağlı — false'ta eski yol) |
+
+## 12. KULLANICIYA SORULMALI (uç — ders 43 / SORU DÜZENİ)
+S-K4B4-1 — iade Düzenle'de 'kilit varken mi yazıldı' sorusunun ölçüsü: iade kilit YOKKEN yazılıyor, sonra dönem kilitleniyor, sonra iade DÜZENLENİYOR (örnek: fatura 01.12 900 TL / 3 taksit,
+10.12 kart tahsilatı 300, 10.01 iade 300 kilitsiz, kilit 31.12, iade 1 → 2 adet).
+- A (ÖNERİ; kodun bugünkü hâli): ölçü İLK YAZILIŞ — Düzenle işareti eski belgeden taşır; iade kilitsiz yazılmış sayılır → kart küçülür: kart 300, cari bakiyesi 0. Gerekçe: görev metni
+  'yeniden hesap AYNI ölçüyü kullanır'; S-K4B2-3 = A çizgisi (Düzenle işaret eklemez); yaygın programlarda belge düzeltmesi belgenin doğduğu andaki kuralla değerlendirilir (doğrulanmış
+  program belgesi okunmadı — hafızadan dayanak yazılmaz).
+- B: ölçü SON DÜZENLEME ANI — Düzenle o anki kilite bakar; kilit varken düzenlenen iade kilitli sayılır → kart 900 (iadenin kapattığı taksit Ödendi), bakiye 0 (cari bakiyesi aynı; yalnız
+  kart dağılımı değişir).
+- C: Uç durum böyle kalsın (BİLİNEN SINIR olarak yazılır) — A ile aynı davranış, soru kapanır.
+Para toplamı (cari bakiyesi) iki seçenekte AYNI; fark yalnız kartın taksit dağılımında.
+
+## 13. BAŞ MİMAR KARARI GEREKİYOR
+BM-K4B4-DEVIR (önceden var; tabanda da aynı — §4): K'den önce kesilmiş taksitli faturaya K'den SONRA (devirden önce) bağlı iade yazılmışsa takaslı devir, yeni yıl dosyasının Mutabakat
+Testi'nde 'Fatura ↔ taksit kartı bağı (invoice:plan)' ile duruyor; kullanıcıya giden cümle "verilerinizde düzeltilecek kayıt görünmüyor ... destek ekibine iletin" — DEVİR NEDEN DURDU kuralına
+(ne yapmalı / nereye gidilecek) aykırı ve kullanıcının çıkış yolu yok. Kaynak devir kodu (server/lib/devir/**) bu turun dosya sınırı DIŞINDA. Önerilen sahibi: devir yeri (D4c); yeniden üretim
+betiği docs/kanit/2026-12-05/kilit4b4-devirli-sonda.mjs.txt (veri: F 01.12 900 / 3 taksit, 10.12 kart tahsilatı 300, iade 03.01.2027 kilitsiz, takaslı devir K 31.12).
+
+## 14. SONRAKİ SÜRÜME (20.11 kuralı)
+- Z3 mutantı (model sınırı ≤ → <) YAŞIYOR: mutabakat tohumlarının verisi 'fatura kilit GÜNÜNDE' durumunu üretmiyor; programın aynı sınırı X6 + W7 + kabul testinin sınır satırıyla dişli.
+  Motor iç bakımı (yaşayan mutantın gösterdiği eksik test).
+- Yapım aşaması üreticisi elle konmuş iki paket etiketini korumuyor (§7) — bilinen, birleşik tur 6.
+
+## 15. DOĞRULANMADI / DENENMEYEN
+- DENENMEYEN: #13 devirli kart sayısı (devir önceden var nedenle duruyor); #14 kilitsiz yazılan iade + kapsayan Mevcut Borç kartı ayrı hücresi; ekran yürüyüşü yalnız İstanbul TZ
+  (görev metni İstanbul diyor); tam `npm test` (İş 8 — ana oturumun); Windows (CI'de görülür).
+- DOĞRULANMADI: yok (bütün sayılar koşu kanıtıyla).
+- BİLİNEN SINIRLAR: hız ölçümünde tek istekli yazım ölçülerinin tur yayılımı ±%20 (§10).
+- DERS ADAYI (görev metninin istediği): KİLİT 4b-3'ün komşu listesinde `test/mutabakat*` YOKTU — BM-MZ4B3-1 ancak ana oturumun tam testinde yakalandı. Öneri: para çekirdeğine
+  (iade ↔ kart, kilit, borç sırası) dokunan her turun komşu listesine BÜTÜN `test/mutabakat*` + `test/guvenilirlik*` (kısa varsayılan) ZORUNLU girer; görev metni iskeletine yazılır.
+
+## 16. CI listesine eklenecek
+- test/kilit4b4-iade-kart-252.test.mjs (npm test kalıbına giriyorsa CI'de zaten koşar — ana oturum doğrular).
+- test/e2e/senaryo-kilit4b3-252.mjs (4b-3'ten 'eklenecek' durumda; 6. adımla birlikte). ci-kapi-listesi testi bu hâliyle YEŞİL (komşu k).
+
+## 17. Kılavuz metni önerisi (kılavuza dokunulmadı)
+"Dönem kilitlenmeden ÖNCE yazdığınız bir satış iadesi, kilit sonradan konsa da taksit kartını küçültmeye devam eder. Kilit varken, kilitli döneme ait bir faturaya yazdığınız iade ise kartı
+küçültmez; iadenin tutarı en eski açık taksiti kapatır."
+
+## 18. Ana oturumun yeniden koşacağı komutlar (worktree'de; `HUKUK_LICENSE_URL=http://127.0.0.1:9`, kanit kos sarıcısıyla, iki TZ: UTC ve Europe/Istanbul)
+1. `node --test test/kilit4b4-iade-kart-252.test.mjs` — 10 / 10 (iki TZ); tabanda (t252-k4b4-taban, ayrı `git worktree add --detach` kopyası) 3 hücre KIRMIZI, neden 'kart 90000 [30000, 60000]'.
+2. `node --test test/mutabakat-yil-donumu.test.mjs` — 2 / 2 (iki TZ); yeni model + t252-k4b3-taban'da 0 / 2 (program 668,30 / 478,25 · model 1.402,50 / 956,51).
+3. `node test/e2e/senaryo-kilit4b3-252.mjs` (TZ=Europe/Istanbul, PLAYWRIGHT_BROWSERS_PATH=…/pw-1194) — 22 / 22; tabanda 18 / 22.
+4. `node test/kilit-mutasyon-251.mjs --kopya <kendi /dev/shm yolu> --kur --secim W6,W7,W8,W9,W10,W11,X1,X2,X3,X4,X5,X6` — 12 / 12; `--secim W1,W3,W4,W5,W12,W13,Z1,Z2,Z3` — 8 / 9 (Z3 yaşar).
+5. `npm run test:kahin-cari` (29806 / 29806) ve `npm run test:kahin-defter` (187 / 187), iki TZ.
+6. Bütün `test/mutabakat*` + `test/guvenilirlik*` (komşu m: 55 / 55) ve 4b-3 komşu listesi (komşu k: 942 / 942); devir testleri (d1–d4: 750 / 750) — liste docs/kanit/2026-12-05/kilit4b4-komsu.sh.txt.
+7. Tam `npm test` (ders 41) — bu turda KOŞULMADI.
+
+## 19. Commit listesi ve dal ucu
+Dal: claude/ajan-252-kilit4b4 (yedek dalı; her commit gönderildi). Taban t252-k4b4-taban = fddd92c56.
+4bbc4ad32 tasarım notu · a69089e26 kod (BM-MZ4B3-1 model + S-K4B3-2 = B) · 2f427ac39 kanıt MZ + kabul · da7adb72d mutantlar + sınır satırı · bc6241920 rapor §0–§2 · b78904ea0 kanıt e2e /
+mut A / kabul · e459341e3 kanıt mut BC / devirli sonda · dc736d481 rapor §3–§6 · 9fc106bae kanıt komşu k / m / kâhin defter · 0bf8c9cb4 kanıt komşu d1–d4 · edb95b8da rapor · 03ce7bc1f kanıt
+kâhin cari / yapım aşaması · c871f48b3 rapor §7–§8 · 8dbb8743f kanıt sürücü · 4436e33fb kanıt hız · (son: bu rapor). Dal ucu raporun son commit'idir (teslim iletisinde yazılır).
