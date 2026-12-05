@@ -80,3 +80,15 @@ YAPIM AŞAMASI FARKI (eski = depodaki liste, bayt bayt aynı): YENİ 0 · KAPANA
 (k1:cari:SA:gecikmis, k1:cari:SD:gecikmis): üretici elle konmuş 'Ç5-C' etiketini (SE2'nin geri koyduğu ana oturum etiketi, notuyla) 'Ç5-B tur 2'ye çeviriyor — bilinen üretici davranışı
 (elle etiket korunmuyor; birleşik tur 6), bu turun değişikliğiyle ilgisi yok. AYRIŞTIRILMADI 0. SONUÇ: liste DEĞİŞMEZ — ana oturum birleştirirken depodaki listeyi AYNEN bırakır
 (yeniden üretirse iki elle etiketi geri koyar). Fark dökümü kilit4b4-yapim-asamasi-fark.txt.
+
+## 8. TARAMA (ders 10; `git grep` — lockKeptReturns / lockAwareOf / lockMarkOf / underLock / retarget / ownTarget / ownCard)
+| Yol (server/routes/invoices.mjs) | İşareti okur / yazar | Bu turda | Koşulan |
+|---|---|---|---|
+| writeIssued → retarget (iade kaydı) | YAZAR: yazım anındaki kilit (underLock(bondLockNow(), …)) | DEĞİŞTİ | kabul 10/10, e2e, mutasyon X1/X2/X6, komşu k |
+| writeIssued → retarget (iade Düzenle) | eski belgeden TAŞIR (true / false / yok) | DEĞİŞTİ | kabul (Düzenle hücresi), X4 / X5, 2.5.1 fark bloğu |
+| ownTarget ← lockKeptAmount ← lockKeptReturns (kartın hedefi) | OKUR: işaret true VE güncel kilit kapsıyor | DEĞİŞTİ (yalnız underLock'a ayrıldı; anlam aynı) | X3, kabul 'kilit öne çekilir / geri alınır' |
+| ownCard ← syncOwnCard (kart tahsilatı kaydı / düzenleme / silme, satır ~5623) | ownTarget üzerinden | dokunulmadı | kabul #17 hücresi, e2e 6. adım, komşu k |
+| ownCard ← iade iptal / silme geri alma (satır ~2571) | ownTarget üzerinden | dokunulmadı | kabul 'iptal + yeniden giriş', komşu k |
+| repairOwnCards (açılış onarımı; app.mjs) | işareti OKUMAZ (yalnız geri ödenen iade, decide) | dokunulmadı | komşu k (acilis-onarimi-savunma-250) |
+| lib/obligation-queue.mjs ownCard (kart okuma bayrağı) | kart verisini okur, işareti okumaz | dokunulmadı | komşu k / m / d1–d4 |
+| test/mutabakat/motor.mjs applyInvoice / ownTarget (model) | inv.lockKept yazım anında | DEĞİŞTİ (MODEL KURALI) | mutabakat-yil-donumu iki tohum iki TZ, Z1 / Z2 |
