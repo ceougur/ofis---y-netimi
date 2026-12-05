@@ -265,3 +265,37 @@ Kötüleşen yol yok (en büyük ek: Sıfırla'da +2 × 1,7 ms). 001 ön denetim
 - `docs/kanit/2026-12-05/d5t2/kayit/` — her koşunun kanit kaydı (json + log): e2e yenile / v251 / devirsiz (iki TZ), eski kod kırmızıları (saf, yenile, v251; iki TZ), saf (iki TZ), komşu birim (iki TZ), mutantlar M1–M8 (iki TZ), tarayıcılar, komşu e2e (`d5t2-k-*`, §19).
 - `docs/kanit/2026-12-05/d5t2/ekran-yenile-ist/`, `ekran-v251-ist/` — ekran görüntüleri (bakıldı); NY ve devirsiz görüntüleri yalnız `$S/d5t2/ekran-ny/`, `ekran-v251-ny/`, `ekran-devirsiz-ny/` (depoya alınmadı — boyut; §3'teki 'ekran/' yolu bu iki klasör demektir).
 - `mutasyon-ist.txt`, `mutasyon-ny.txt`, `hiz-olcum.txt`; betikler `kos.sh`, `mutasyon.py`, `mutkur.sh`, `mutkos.sh`, `nyzincir.sh`, `komsu-e2e.sh`, `komsu-zincir.sh`, `olc-d5t2.mjs`.
+
+## 20. CI LİSTESİNE EKLENECEK (ci.yml'ye dokunulmadı — YAZILMAZ listesinde; ci-kapi-listesi yeşil kaldı)
+
+| Dosya | CI'ye uygun mu | Not |
+|---|---|---|
+| `test/e2e/senaryo-d5t2-yenile.mjs` | EVET | Yalnız yeni kod; `npm run` betiği + ci.yml adımı + kapı listesi `e2e-senaryo-d5t2-yenile-252` önerisi (package.json da YAZILMAZ listesinde — ana oturum ekler) |
+| `test/e2e/senaryo-d5t2-v251.mjs` | KOŞULLU | `D5_V251=<v2.5.1 kopyası>` ister; CI'de `git archive v2.5.1` adımıyla kurulabilir (etiket sığ klonda yoksa `fetch --tags` gerekir) — yoksa CI dışı senaryolar listesine |
+| `test/e2e/senaryo-d5t2-devirsiz.mjs` | HAYIR (CI dışı) | `ESKI=<eski kod kopyası>` ister; mevcut `senaryo-d5-devirsiz-dom-252` gibi CI dışı listeye |
+| `test/devir-d5t2-saf.test.mjs` | zaten `npm test` içinde (test/*.test.mjs) | — |
+
+## 21. KULLANICIYA SORULMALI
+
+YOK. Bu turda para / defter kuralı değişmedi (istemci yalnız sunucunun kararlarını gösterir; S-YEN-1 çakışma kuralı sunucuda). Görünür metin değişiklikleri §14'te baş mimara.
+
+## 22. SONRAKİ SÜRÜME
+
+1. Arşiv / oturum kipinde Anlık Durum kartının "canlı · 10:00" etiketi (§16-1) — sayılar doğru, sözcük yanıltıcı olabilir.
+2. Dar ekran (390 px) görünümü bu turun e2e'lerinde yok (1366 × 960) — şerit / pencere taşması denenmedi (§24).
+3. Excel'e aktarılan kalıcı raporun satır satır ekranla eşitliği (§23-1) — sayılar ekranda ve API'de eşit, dosyada satır sayısı başlık / toplam satırlarıyla farklı.
+
+## 23. DOĞRULANMADI
+
+1. Kalıcı Devir Raporu Excel'i: 87 satır (dosya) ↔ 82 (ekran tablosu) — fark başlık / ara toplam satırları sanılıyor; satır satır karşılaştırılmadı.
+2. 001 ön denetiminin +1 `POST devir/yenile {uyari:false}` isteğinin büyük veride süresi ölçülmedi (yan etkisiz olduğu e2e'de veri tabanı sayısıyla görüldü).
+3. Arşivdeki dönemde KDV Özeti'nin "KDV Mahsup Fişi Oluştur" düğmesine sunucunun yanıtı denenmedi (§15 D4a-3).
+4. Kuru birleşimden sonra (kilit4b3 sunucu dosyalarını değiştiriyor) bu turun e2e'leri BİRLEŞİK ağaçta koşulmadı — ana oturum birleşimde §13 komutlarını yeniden koşmalı.
+
+## 24. DENENMEYEN
+
+1. Düzeltme oturumu açıkken başka kullanıcının canlı veriye yazması (iki tarayıcı / iki kullanıcı aynı anda).
+2. İki yöneticinin aynı anda Devri Yenile başlatması.
+3. Dar ekran (390 px).
+4. Windows (CI dışı senaryolar; dosya adları platform taşınabilirlik denetiminden geçti).
+5. Oturum süresinin gerçekten dolması (sunucu süresi sahte saatle ilerletilmedi; saf testte yalnız yoklama aralığı ve "… 'ye kadar" metni var).
