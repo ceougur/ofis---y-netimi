@@ -1655,10 +1655,15 @@ class BakimKD2(unittest.TestCase):
         self.assertTrue(M.tumu_tuttu(m.devirler[0]["degismezler"]), m.devirler[0]["degismezler"])
 
     def test_ret_nedenleri_kumesi_durdurmayan_girmez(self):
-        # yalnız durdurmayan durumlar (eksi stok, Aralık KDV mahsubu yapılmamış, eksi kasa) → devir GEÇER; K yıl ortası + bugünden ileri → İKİ neden birlikte
+        # yalnız durdurmayan durumlar (eksi stok, eksi kasa) → devir GEÇER; K yıl ortası + bugünden ileri → İKİ neden birlikte
+        # bakım 16 (README İ16-1, S-D4A2-1 = A): "Aralık KDV mahsubu yapılmamış" artık DURDURUR (DEVIR_KDV_MAHSUBU, aylar ["2026-12"]) — ELLE: önce mahsupsuz deneme RET, Aralık
+        # mahsubundan (391 200 → 360 200) sonra devir geçer; eksi stok ve eksi kasa yine kümeye girmez
         ols = [o("satis_faturasi", "2026-12-10", cari="C1", M=1000, K=200, kalemler=[{"urun": "U1", "miktar": 3}]), o("kasa_cikis", "2026-12-11", tutar=50)]
-        m, r = self.model(ols + [o("devir", K="2027-06-30", bugun="2027-02-01"), o("devir", K="2026-12-31", ad="d")])
-        self.assertEqual([(x["kod"], x["nedenler"]) for x in r["redler"]], [("DEVIR_K_31_ARALIK", ["DEVIR_K_31_ARALIK", "DEVIR_K_GELECEK"])])
+        m, r = self.model(ols + [o("devir", K="2027-06-30", bugun="2027-02-01"), o("devir", K="2026-12-31", ad="d0"), o("kdv_mahsup", ay="2026-12"),
+                                 o("devir", K="2026-12-31", ad="d")])
+        self.assertEqual([(x["kod"], x["nedenler"]) for x in r["redler"]], [("DEVIR_K_31_ARALIK", ["DEVIR_K_31_ARALIK", "DEVIR_K_GELECEK"]),
+                                                                             ("DEVIR_KDV_MAHSUBU", ["DEVIR_KDV_MAHSUBU"])])
+        self.assertEqual(r["redler"][1]["aylar"], ["2026-12"])
         self.assertEqual(len(m.devirler), 1)
 
     def test_KD2_rastgele_tohum_ekleri(self):

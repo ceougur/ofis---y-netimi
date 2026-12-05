@@ -4957,7 +4957,7 @@ def devir_degismezleri(arsiv, yeni, K, yedek, did, devirsiz=None, kapanis=None, 
             # 590 / 591 = N-07 + o eşleştirme satırları (ters kayıtları düşülerek)
             esl = eslestirme_590(arsiv, lambda y: y == yil(K))
             if -(bk.get(("590", None), 0) + bk.get(("591", None), 0)) != n7 + esl:
-                m4.append(f"kapanıştan sonra 590 / 591 {-(bk.get(('590', None), 0) + bk.get(('591', None), 0))} ≠ K yılı (N-07) {n7} + eşleştirme {esl}")
+                m4.append(f"kapanıştan sonra 590 / 591 {-(bk.get(('590', None), 0) + bk.get(('591', None), 0))} ≠ yalnız K yılı (N-07) {n7} + K yılı eşleştirmesi {esl}")
             out["m4_m6_kapanis"] = m4
         # K-D BM§2 (3) (README KD7): otomatik hatırlatma ve "Ödeme Sözü Var" listesi devirli = devirsiz (K+1, her sözün söz günü ve ertesi, son gün)
         if yeni.sozler or devirsiz.sozler:
