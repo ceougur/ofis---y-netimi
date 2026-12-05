@@ -49,7 +49,9 @@ describe("D5 TUR 2 saf — Devri Yenile iletileri dört alanla", () => {
       const ileti = devirYenileIletisi(kod, { yil: "2026", sirket: "002 · Deneme", kesim: "2026-12-31", tablolar: [{ tablo: "account_entries", adet: 2 }], cakisma: [], kalemler: [{ tur: "evrak" }], adet: 2, kirmizi: [] });
       const html = D5.iletiHtml(ileti);
       const shown = text(html);
-      assert.ok(shown.includes("Ne Oldu") && shown.includes("Neden Duruyor") && shown.includes("Ne Yapmalı") && shown.includes("Nereye"), shown);
+      // 2.5.2 D5 TUR 3 (BİLEREK DEĞİŞTİ): D4c TUR 3'ün iki yeni iletisi (yeniden-baslatma, yeniden-baslatma-bekliyor) uyarı düzeyinde → ikinci alan 'Neden Önemli' (iletiHtml D5 TUR 1).
+      const nedenBasligi = ileti.seviye === "uyarir" ? "Neden Önemli" : "Neden Duruyor";
+      assert.ok(shown.includes("Ne Oldu") && shown.includes(nedenBasligi) && shown.includes("Ne Yapmalı") && shown.includes("Nereye"), shown);
       assert.ok(!shown.includes(ileti.kod), `iç kod ekranda: ${ileti.kod}`);
       assert.match(html, /data-devir-git="[^"]+"/, "Nereye tıklanabilir olmalı");
     });
