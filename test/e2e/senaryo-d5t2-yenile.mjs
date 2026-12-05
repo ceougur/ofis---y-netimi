@@ -19,7 +19,7 @@
 //   (f) 001'de düğmeyi açık bırakan kod: düğme disabled ve sunucunun cümlesi ('İlk şirketin (001) devri yenilenmek istendi').
 // Çalıştırma: LANG=tr_TR.UTF-8 node test/e2e/senaryo-d5t2-yenile.mjs   (EKRAN_DIR=<klasör> ekran görüntüleri; DEPO=<eski kod kopyası> eski kodla)
 import "../fixtures/surec-saati-sabah.mjs";
-import fs, { mkdtempSync } from "node:fs";
+import fs, { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -42,6 +42,10 @@ const PASS = "Prova-Admin-2026!";
 const PASS_M = "Muhasebe-Kisi-2026!";
 const NOW_ISO = "2027-01-05T10:00:00+03:00";
 const root = mkdtempSync(path.join(process.env.TMPDIR || tmpdir(), "destekofis-d5t2-"));
+// İlk veri sayfası (programın başlangıç ekranından Excel) — sayfa şeridi ('+ Sayfa') ancak veri sayfası olunca görünür; oturum / arşivde yokluğu buna göre anlamlıdır.
+const { buildXlsx } = await imp("server/lib/xlsx-write.mjs");
+const startXlsx = path.join(root, "baslangic.xlsx");
+writeFileSync(startXlsx, buildXlsx([{ name: "Kayıtlar", columns: ["Ad Soyad", "Telefon"], rows: [{ "Ad Soyad": "Örnek Kişi", Telefon: "0532 000 00 09" }] }], { title: "Kayıtlar" }));
 const options = { dataDir: path.join(root, "data"), backupDir: path.join(root, "backups"), logLevel: "warn", scheduleBackups: false, now: { time: NOW_ISO, fixed: true }, env: { HUKUK_ADMIN_PASSWORD: PASS, HUKUK_DATASET_AUTOSYNC: "0" }, license: { enforce: false, machineId: "0123456789abcdef0123456789abcdef" }, startLicenseTimers: false };
 let app = null;
 let port = 0;
@@ -121,6 +125,13 @@ const login = async (page, user, pass) => {
   await page.waitForSelector("#hof-sidecard", { timeout: 60000 });
 };
 const dirOf = company => app.companies.dirsOf(app.companies.get(company)).dataDir;
+const veriYukle = async target => {
+  await target.waitForSelector("#hof-start .hof-drop");
+  await (await target.$("#hof-start .hof-drop input[type=file]")).setInputFiles(startXlsx);
+  await target.waitForSelector(`${MODAL} .hof-mapping`, { timeout: 30000 });
+  await Promise.all([target.waitForEvent("load", { timeout: 30000 }), target.click(`${MODAL} [data-mode="replace"]`)]);
+  await target.waitForSelector("#hof-sidecard", { timeout: 60000 });
+};
 const liveOf = company => path.join(dirOf(company), "destekofis.sqlite");
 const archiveOf = company => archiveFileOf(dirOf(company), YIL);
 const errors = [];
@@ -137,6 +148,7 @@ page.on("pageerror", error => errors.push(`pageerror ${error.message}`));
 const shot = (name, target = page) => target.screenshot({ path: path.join(OUT, `${name}.png`), fullPage: false });
 try {
   await login(page, "admin", PASS);
+  await veriYukle(page);
   const api = apiOf(page);
 
   // ---------- Veri: 001 devri (yeniden başlatma) ve 002 devri — programın kendi API'si ----------
@@ -151,6 +163,10 @@ try {
   const created = (await must("002", api.post("/api/companies", { name: "Yenile Şirketi" }))).company;
   const co = created.id;
   const label002 = created.label;
+  await must("seçim 002 (veri sayfası için)", api.post("/api/companies/select", { id: co }));
+  await fresh(page, `${BASE}/`);
+  await veriYukle(page);
+  ok((await page.$$("#hof-pages .hof-pages-add")).length === 1, "002 çalışma yılında '+ Sayfa' var (karşılaştırmanın dişi)");
   const ids = await yenileVerisi(api, co);
   const post = (label, url, body) => must(label, api.post(at(url, co), body));
   await post("Kasım borcu (eski kalem)", `/api/workspace/accounts/${ids.c3}/entries`, { kind: "debt", amount: "200", date: "2026-11-01", note: "Kasım hizmeti" });
@@ -217,7 +233,8 @@ try {
   ok(serit.startsWith("Devir Düzeltme Oturumu") && serit.includes(`${YIL} Arşivi`) && serit.includes("Bitir") && serit.includes("Vazgeç"), `şerit: ${serit}`);
   await page.waitForFunction(label => document.querySelector("#hof-archive-bar [data-archive-company]")?.textContent.includes(label), label002);
   ok(sameStyle(await style(page, "#hof-archive-bar [data-renew-finish]"), await style(page, "#hof-archive-bar [data-renew-cancel]")), "ders 57: Bitir ve Vazgeç aynı görünür");
-  ok((await page.$$(".hof-pages-add")).length === 0, "oturumda '+ Sayfa' yok");
+  await page.waitForSelector("#hof-pages .hof-pages-list");
+  ok((await page.$$(".hof-pages-add")).length === 0, "oturumda sayfa şeridi var, '+ Sayfa' yok");
   await shot("05-oturum-serit");
   const papi = { post: (url, body = {}) => page.evaluate(([url, body]) => HOF.api(url, { method: "POST", body }).then(() => 200, error => error.status || -1), [url, body]) };
   ok((await papi.post(`/api/workspace/tax/vat-offset/${ids.mahsup}/reverse`)) === 200, "oturumda Aralık mahsubu geri alındı (oturumun kendi isteği)");
@@ -273,7 +290,8 @@ try {
   ok((await text(popup, "#hof-archive-bar [data-archive-company]")) === label002, `şeritte 002 (${await text(popup, "#hof-archive-bar [data-archive-company]")})`);
   const arsivCari = await popup.evaluate(id => HOF.api(`/api/workspace/accounts/${id}`).then(data => data.totals?.balance), ids.c2);
   ok(Number(arsivCari) === 900, `arşiv 002'nin ve yenilenmiş (Düzeltilecek Cari ${arsivCari})`);
-  ok((await popup.$$(".hof-pages-add")).length === 0, "arşivde '+ Sayfa' yok");
+  await popup.waitForSelector("#hof-pages .hof-pages-list");
+  ok((await popup.$$(".hof-pages-add")).length === 0, "arşivde sayfa şeridi var, '+ Sayfa' yok");
   const secim = (await must("şirketler", apiOf(other).get("/api/companies"))).current;
   ok(secim === "sirket-001", `Arşivi Aç seçimi değiştirmedi (${secim})`);
   await shot("08-arsiv-serit", popup);
@@ -359,7 +377,7 @@ try {
   await page.waitForSelector(`#adm-devir [data-devir-yenile="${YIL}"]`);
   ok(await page.$eval(`#adm-devir [data-devir-yenile="${YIL}"]`, node => node.disabled), "001: Devri Yenile pasif");
   const neden001 = await text(page, "#adm-devir [data-devir-yenile-neden]");
-  ok(neden001.includes("İlk şirketin (001) devri yenilenmek istendi"), `001: neden görünür (${neden001.slice(0, 120)})`);
+  ok(neden001.includes("İlk şirketin (001) devri yenilenmek istendi. İlk şirketin dosyası") && !/[.:]{2}/.test(neden001), `001: neden görünür, noktalama tek (${neden001.slice(0, 120)})`);
   await shot("14-001");
 
   // ---------- Yetkisiz kullanıcı ----------
