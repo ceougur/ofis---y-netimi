@@ -1,6 +1,6 @@
 # D4a TUR 14 — rapor (cari / para çekirdeği yarısı)
 
-SÜREN KOŞU (SÜRDÜRME, 05.12 ~16:00 UTC — kapsayıcı yenilendi, ilk ajan kesildi; yeni ajan t252-d4a14-yarim = 79f5daff4'ten sürdürüyor): komşu + kâhin + sürücü İSTANBUL (son kod) → UTC '-son' (p01–p03, diğer-p4, kâhin cari / defter, sürücü — önceki UTC kanıtı son kod commit'i c78a793b5'ten ÖNCEKİ commit'lerde koşmuştu, p01 UTC kırmızıydı) → ilgili e2e (iki TZ) → kuru birleşim. Betik docs/kanit/2026-12-05/d4a14-kos/zincir.sh.txt. Bu satır bitişte kaldırılır.
+SÜRDÜRME (05.12.2026): kapsayıcı ~15:30 UTC yenilendi, ilk ajan rapor vermeden kesildi; ikinci ajan `t252-d4a14-yarim` = 79f5daff4'ten (yedek dalı) sürdürdü (kullanıcı 05.12, AYNEN: "önerini uygula, herşeyi kaldığı yerden devam et"). İkinci ajan KOD YAZMADI (kapsam daraltıldı: DUR / SONRAKİ DEVİR TURUNA / YAPILMADI işleri rapordaki hâliyle); yalnız kalan koşuları yaptı: komşu İstanbul + UTC son kod, kâhin / sürücü taban ↔ sen iki TZ, DERS 60 kısa koşuları, mutantlar İstanbul, ilgili e2e iki TZ, kuru birleşim. SÜREN KOŞU YOK (bütün koşular bitti, kanıtları commit'li).
 
 Taban: t252-d4a14-taban (5f07e01df). Yedek dalı: claude/ajan-252-d4a14. Tasarım notu: docs/devir/2.5.2-DEVAM/d4a14-tasarim.md.
 
@@ -17,6 +17,12 @@ Taban: t252-d4a14-taban (5f07e01df). Yedek dalı: claude/ajan-252-d4a14. Tasarı
 | 6 İş S (S-D4A11-3 = A) | YAPILDI — receivable-aging.mjs, göçsüz; kalıcı test; komşu test bilerek değişti |
 | 7 Mutabakat kilit anı | YAPILMADI → SONRAKİ DEVİR TURUNA |
 | 8 TUR 11 (a) (b) | YAPILMADI → SONRAKİ DEVİR TURUNA |
+| 9 Kâhin karşılaştırması | YAPILDI — taban ↔ sen 0 fark (cari 29.806, defter 187 iki TZ; sürücü öz denetim 387 senaryo × TZ 0 fark) |
+| 10 Hız | YAPILDI (ilk ajan) — kötüleşen yol yok (§7 HIZ) |
+| 11 Mutasyon | YAPILDI — iki TZ 6 / 7 öldü, MS1 eşdeğer |
+| 12 Komşu | YAPILDI — 164 dosya iki TZ 1.553 / 1.553 + DERS 60 kısa koşuları iki TZ GEÇTİ |
+| 13 e2e | 4 senaryo × 2 TZ: 7 GEÇTİ, 1 ara sıra kırmızı (Rapor Merkezi (b) zamanlaması, İstanbul; ardışık 4 koşu yeşil — DOĞRULANMADI, §7 E2E) |
+| Kuru birleşim | çalışma dalı + D4c TUR 4: ikisi ÇAKIŞMASIZ |
 
 ## 2. DEĞİŞEN DAVRANIŞLAR (önce → sonra)
 
@@ -119,7 +125,17 @@ Doğru cümle: "Devirli dosyada K'de açık iade belgesi Açık Faturalar'da gö
 | devir-d4a14-is-s | 1/1 | 1/1 | 0/1 | 0/1 | özet Vadesi Gelmemiş 1.100 ≠ 400 |
 | devir-d4a11-yaslandirma (bilerek değişti) | 4/4 | 4/4 | — | — | (eski beklenti S10 bilinen fark) |
 
-### MUTANTLAR (UTC; kos.py) — 6 / 7 öldü, MS1 eşdeğer (yukarıda).
+### MUTANTLAR (iki TZ; ayrı kopya /dev/shm/d4a14-mut; kanıt docs/kanit/2026-12-05/d4a14-mut/)
+| mutant | kural | test | UTC | İstanbul (sürdürme) |
+|---|---|---|---|---|
+| M2a bağ kaleme (= taban) | İş 2 | devir-d4a14-iade-kart | ÖLDÜ (devir stopped — invoice:plan) | ÖLDÜ (aynı neden) |
+| M2b bütün bağlar arşive | İş 2 | devir-d4a14-iade-kart | ÖLDÜ (tekrar koşusu; Açık Faturalar satır 0 → 1, planRemaining 150 → 0) | ÖLDÜ |
+| M2c iade bağı da arşive | İş 2 | devir-d4a14-iade-kart | ÖLDÜ (tekrar koşusu) | ÖLDÜ |
+| MS1 kural fatura kalemine de | İş S | devir-d4a14-is-s | YAŞADI — EŞDEĞER (fatura kalemi Alacak Yaşlandırma'da skip kümesinde) | YAŞADI — aynı |
+| MS2 kural yok (= taban) | İş S | devir-d4a14-is-s | ÖLDÜ | ÖLDÜ |
+| MS3 devir günü | İş S | devir-d4a14-is-s | ÖLDÜ | ÖLDÜ |
+| MS4 gün / ay ters | İş S | devir-d4a14-is-s | ÖLDÜ | ÖLDÜ |
+UTC: ozet-utc.txt + ozet-tekrar.txt (ilk ajan); İstanbul: ozet-ist.txt (kos-ist.py.txt — aynı mutantlar, TZ ortam değişkeninden). Sonuç iki TZ: 6 / 7 öldü, MS1 eşdeğer.
 
 ### KOMŞU (ders 10 / 58 / 60) — SON KODDA İKİ TZ YEŞİL
 Kapsam: 113 devir test dosyasının TAMAMI (`ls test/devir-*.test.mjs` = 113) + 51 diğer (bütün `test/mutabakat*` ve `test/guvenilirlik*` kısa koşuları — DERS 60; beş kaynak tarayıcı — ders 58; Alacak Yaşlandırma / Nakit Akışı / rapor / iade / banka komşuları). Parça listeleri docs/kanit/2026-12-05/d4a14-kos/parca-*.txt; her parça `node --test --test-concurrency=2`, kendi kanıt kaydıyla (docs/kanit/2026-12-05/d4a14-kanit/d4a14-komsu-<parça>-<TZ>.json / .log).
@@ -133,6 +149,12 @@ SON KOD = c78a793b5 (son ürün kodu commit'i; sonrası yalnız kanıt / rapor).
 | diğer-p4 (51) | 662 / 662 GEÇTİ | 662 / 662 GEÇTİ |
 | TOPLAM (164) | 1.553 / 1.553 | 1.553 / 1.553 |
 Not: koşular boyunca 1 dk yük 3,5–6,5 (paralel D4c TUR 4 + başka oturumların koşuları; ilerleme satırları docs/kanit/2026-12-05/d4a14-kanit/*.json 'basladi'). Testler süre ölçmez; sonuç yükten bağımsız.
+DERS 60 — package.json KISA KOŞULARI (son kod; d4a14-kanit/d4a14-ders60-*.json / .log):
+| koşu | UTC | İstanbul |
+|---|---|---|
+| `test/mutabakat/kos.mjs --islem 1000 --tohumlar 1` (test:mutabakat kısa) | GEÇTİ — Tohum 1: 1.000 işlem, 1.002 doğrulama, 221 beklenen ret, eşzamanlı 60 istek | GEÇTİ — aynı sayılar |
+| `test/guvenilirlik/kos.mjs --islem 1000 --tohumlar 1 --taban hepsi` (test:guvenilirlik kısa) | GEÇTİ — boş: 1.000 işlem, 1.001 değişmez kural turu, 162 yedek, 63 geri yükleme; surum-2.0.19-zincir: 1.000 / 1.001 / 155 / 69 | GEÇTİ — aynı sayılar |
+Dosya düzeyindeki DERS 60 testleri (mutabakat-213, mutabakat-araci-uyari-250, mutabakat-cekirdek, mutabakat-yil-donumu, guvenilirlik-221-ariza / bulgular / goc / rastgele / tatbikat) aşağıdaki tabloda diğer-p4 içinde.
 DOSYA BAŞINA (son kod, iki TZ):
 | parça | dosya | UTC (son kod) geçen / başarısız | İstanbul geçen / başarısız | not |
 |---|---|---|---|---|
@@ -302,7 +324,20 @@ DOSYA BAŞINA (son kod, iki TZ):
 | diger-p4 | test/yazim-duzeni.test.mjs | 6 / 0 | 6 / 0 | kaynak tarayıcı (ders 58) |
 | TOPLAM | 164 dosya | 1553 / 0 | 1553 / 0 | |
 
-### KÂHİN / SÜRÜCÜ — SÜREN KOŞU
+### KÂHİN / SÜRÜCÜ (iş 9; kâhin DEĞİŞMEDİ; taban ve sen, iki TZ; karşılaştırma docs/kanit/2026-12-05/d4a14-kos/karsilastirma.txt)
+Taban kopyası: seyrek `git worktree add --detach /dev/shm/d4a14-eski/kod t252-d4a14-taban` (5f07e01df). SEN = son kod c78a793b5 (kanıtlardaki commit'ler sonraki yalnız kanıt / rapor commit'leri).
+| koşu | taban UTC | taban İstanbul | SEN UTC | SEN İstanbul | fark |
+|---|---|---|---|---|---|
+| test:kahin-cari | 29.806 / 29.806 GEÇTİ | 29.806 / 29.806 GEÇTİ | 29.806 / 29.806 GEÇTİ (-son) | 29.806 / 29.806 GEÇTİ | normalleştirilmiş çıktı 0 satır (iki TZ) |
+| test:kahin-defter | 187 / 187 | 187 / 187 | 187 / 187 (-son) | 187 / 187 | 0 satır (iki TZ) |
+| muhasebe sürücüsü (`--tz` varsayılanı UTC,Europe/Istanbul — TEK koşu iki TZ'yi kapsar; 387 senaryo × TZ) | 21.270 / 21.874 (162 başarısız, 442 atlanan) | (aynı koşu) | 21.270 / 21.874 (162 başarısız, 442 atlanan) | (aynı koşu) | öz denetim satırları senaryo senaryo 0 fark (UTC 0, İstanbul 0) |
+Sürücü öz denetim toplamları (taban = sen): AYNI 20.264 · U 2.012 · P 18 · K 180 · R 2 · SINIFLANMADI 32 · ÖLÇÜLEMEDİ 828 · SUSMA 44 · red farkı 36 · adım farkı 26 · 'RED #' satırı 42 · '→ OLCULEMEDI' 12.
+Sürücünün 162 başarısızı TABANDA da AYNI sayıda (yapım aşaması / önceki turların bilinen sınıfları; bu tur değiştirmedi). Not: kanıt aracı sürücü günlüğünden başarısız ad listesi çıkarmıyor
+(json 'basarisiz_testler' boş) — eşitlik senaryo senaryo öz denetim satırlarından okundu. İlk ajanın UTC kâhin cari koşusu (d4a14-kahin-cari-UTC, a62ae511b — c78a793b5'ten önce) de 29.806 / 29.806.
+Değişen satır YOK → karar numarasıyla açıklanacak fark yok (kâhin senaryolarında K'den sonra iadeli taksitli fatura ve vadesi hareket gününden farklı devir cari kalemi yok — aşağıda kâhin bakımına girdi).
+KÂHİNİN SONRAKİ BAKIMINA GİRDİ: (1) İş 2 — K'den sonra (devirden önce, kilitsiz) yazılmış iadeli taksitli fatura devri: devir 'done', yeni yıl Mutabakat yeşil, kart 600 [01.02:300, 01.04:300], bakiye 150 (devirli = devirsiz; S-K4B3-2 = B, S-K4B4-1 = A);
+(2) İş S — S-D4A11-3 = A: devirli Alacak Yaşlandırma'da faturasız devir cari kalemi asıl hareket gününden (28.12.2026 Borç Yaz, vade 10.02.2027, 700 TL, bugün 05.01.2027 → '1–30 Gün');
+(3) açık iade alacağı (İş 3 — kod YOK; beklenen: devirli Açık Faturalar 'Alacak (Alıştan İade)' Kalan 120, Alacak Yaşlandırma devirsizdeki dilimde); (4) X'in Ocak POS satırları — X kodlanmadı (girdi yok); (5) G1 — kodlanmadı (girdi yok).
 ### HIZ (100 bin veri temiz-100k; `flock -x -w 3600 …/olcum.lock`; kilit bekleme süresi ve yük her çıktının ilk satırında; ham çıktı docs/kanit/2026-12-05/d4a14-hiz/)
 Değişen yollar: Alacak Yaşlandırma + Nakit Akışı (receivable-aging), Genel Bakış (karşılaştırma), devir ön izleme / kuru koşu / takas (plan.mjs). Her okuma 3 kez (ilki soğuk), medyan ms.
 Yanıt özetleri (zaman alanları hariç) HER koşuda eski = yeni: devirsiz Alacak Yaşlandırma ae71810e…, Nakit Akışı a8472709…, Genel Bakış 8ab25614…; devirli fd9ee2af… / 2292c077… / c58afdd1…
@@ -323,8 +358,27 @@ DEVİRSİZ ALACAK YAŞLANDIRMA AYRIŞTIRMASI (3 örnekli medyanlar karışık ç
   devirlide eski ile aynı düzeyde.
 SONUÇ: kötüleşen yol YOK. 'Cari Listesi, cari kartı, taksit kartı, Açık Faturalar, Cari Mizanı / Ekstre, Banka › POS, Alt Hesap Mizanı' bu turda DEĞİŞMEDİ (X kodlanmadı, İş 3 / 7 / G1
 kodlanmadı) — ölçülmedi.
-### E2E — SÜREN KOŞU
-### KURU BİRLEŞİM — SÜREN KOŞU
+### E2E (iş 13; yeni ekran senaryosu YOK — yalnız sunucu değişti; kanıt docs/kanit/2026-12-05/d4a14-kanit/d4a14-e2e-*.json / .log; betik d4a14-kos/zincir.sh.txt 'e2e' aşaması)
+Seçim (`git grep` — değişen yollar Alacak Yaşlandırma / receivable-aging, devir planı bağ eşlemesi / plan.mjs, Açık Faturalar): Rapor Merkezi Alacak Yaşlandırma + Açık Faturalar + devir ekranı + Ana Defter raporları.
+| senaryo | UTC | İstanbul | ne gördü |
+|---|---|---|---|
+| test/e2e/senaryo-d5t3-b5.mjs | 25 / 25 GEÇTİ | 25 / 25 GEÇTİ | B5 verisi devirden önce = sonra (Açık Faturalar, Alacak Yaşlandırma 800 Vadesi Gelmemiş + 200 61–90, özet kartları, Şirketler Özeti); (C) açık iade alacağı için iki TZ'de 'BULGU' satırı = İş 3 (kod YOK): devirsiz Açık Alacak 120 → devirli 0; Alacak Yaşlandırma devirsiz Vadesi Gelmemiş 120 → devirli 1–30 Gün 120 (gecikme 20) |
+| test/e2e/senaryo-d4a11-rapor-merkezi-252.mjs | 22 / 22 GEÇTİ | 21 / 22 KIRMIZI (ilk koşu) → ardışık 4 koşu (yeni, taban, yeni, taban) 22 / 22 | aşağıda |
+| test/e2e/senaryo-d5-devir-252.mjs | 76 / 76 GEÇTİ | 76 / 76 GEÇTİ | devir ekranı |
+| test/e2e/senaryo-defter-243.mjs | 33 / 33 GEÇTİ | 33 / 33 GEÇTİ | defter raporları |
+RAPOR MERKEZİ İSTANBUL KIRMIZISI (ders 6 / 38 — nedeni okundu): düşen adım '(b) bağlanışta eşitleme gerçekten oldu (eşitleme 0) — adım ayırt edici' — istemcinin canlı bağlantısı yeniden kurulunca
+`live:resync` olayını senaryo SABİT 2,5 sn içinde bekliyor; o koşu 1 dk yük 7,69 iken başladı (paralel D4c TUR 4 + başka oturumların koşuları). Bu turun farkı yalnız sunucuda üç dosya
+(receivable-aging, plan, open-items yorumu) — istemciye, canlı bağlantıya ve Rapor Merkezi'nin ön izleme yoluna dokunmuyor. Ardışık yeniden koşu (rm-tekrar.sh.txt; aynı yük koşulu, yük 3,0–4,7):
+yeni-1 22 / 22, taban-1 22 / 22, yeni-2 22 / 22, taban-2 22 / 22 (d4a14-e2e-rapor-merkezi-ist-*.json). Ders 20 gereği bu yeşiller kırmızıyı 'kapatmaz': ara sıra kırmızı ZORLA üretilmedi (yük altında
+zamana bağlı bekleme) — DOĞRULANMADI'ya ve SONRAKİ SÜRÜME'ye yazıldı (test aracı; programın davranışı değişmiyor — 20.11 kuralı). Ekran görüntüleri: not defteri
+/tmp/claude-0/s/464153500745/scratchpad/d4a14/ekran/<senaryo>-<TZ>/ (BAKILDI: senaryo-d5t3-b5-Europe_Istanbul/a2-devirli-alacak-yaslandirma.png — devirli Alacak Yaşlandırma 800 / 200, Toplam 1.000;
+c3-devirli-iade-yaslandirma.png pencere kapanırken çekilmiş, yarı saydam — senaryonun kendi zamanlaması, SONRAKİ SÜRÜME; sayıları ana sayfada 'Toplam Alacak 120 · 120 gecikmiş taksit' ve Tahsilat Takvimi
+'Peşin İade Tedarikçisi … 20 gün gecikti' — İş 3 sınıfı).
+### KURU BİRLEŞİM (zorunlu; `git merge-tree --write-tree --name-only HEAD <hedef>`, 05.12 ~17:35 UTC, fetch'ten hemen sonra)
+| hedef | uç | sonuç |
+|---|---|---|
+| claude/epic-thompson-w0lc2l (çalışma dalı) | 9217ea04b | ÇAKIŞMASIZ (ağaç bd0fc5783; ortak ata 5ac280c87 = t252-snm7; dalın snm7'den beri server/ farkı YOK, test/ farkı 2 dosya — devir-d5t2-saf, e2e senaryo-d5t2-yenile) |
+| origin/claude/ajan-252-d4c4 (paralel D4c TUR 4) | b23064d67 | ÇAKIŞMASIZ (ağaç 0f5d92187; ortak ata t252-d4a14-taban; D4c'nin server/ dosyaları app, bank/money-lines, devir/devir-worker, iletiler, plan-reader, preflight, renew, lock-guide, routes/devir, routes/ledger, routes/overview, routes/tax — bu turun üç dosyasıyla KESİŞİM YOK) |
 
 ## 8. BAŞ MİMAR KARARI GEREKİYOR
 1. X (§4): A (öneri) ayrı tur + sınıra routes/ledger.mjs + general-ledger.mjs bloğu / B X 2.5.2'de yok.
@@ -338,4 +392,110 @@ YOK (para / kapama kuralı farkı çıkmadı; İş 3'teki satıştan iade ayrı 
 İş 3 kodu (§6 tasarım), İş 4 G1, İş 7 Mutabakat kilit anı (önce yanlış alarm ölçümü), İş 8 TUR 11 (a) (b); X (karara göre); KS36-2 (karara göre).
 
 ## 11. SONRAKİ SÜRÜME
-MS1 eşdeğer mutantı Nakit Akışı'nda ayrışabilir mi (DENENMEDİ; 20.11 kuralı).
+- MS1 eşdeğer mutantı Nakit Akışı'nda ayrışabilir mi (DENENMEDİ; 20.11 kuralı).
+- test/e2e/senaryo-d4a11-rapor-merkezi-252.mjs (b) adımının SABİT 2,5 sn 'live:resync' beklemesi yük altında (1 dk yük 7,7) bir kez kırmızı verdi; ardışık 4 koşu (yeni / taban) yeşil — beklemeyi olaya bağlamak (test aracı; program değişmez).
+- test/e2e/senaryo-d5t3-b5.mjs c3 ekran görüntüsü pencere kapanırken çekiliyor (yarı saydam) — senaryonun zamanlaması (sayılar okunuyor; görüntü bakımı).
+- Kanıt aracı sürücü günlüğünden başarısız ad listesi çıkarmıyor (json 'basarisiz_testler' boş) — taban ↔ sen eşitliği öz denetim satırlarından okundu (araç bakımı).
+
+## 12. ZORUNLU TABLOLAR (görev metni 'Rapor' bölümü — yapılmayanlar nedeniyle)
+### X TABLOSU — YAPILMADI (X kodlanmadı: §4 DUR — BAŞ MİMAR KARARI GEREKİYOR). X.3 alt durumlarının devirli sütunu ölçülemez: devir 'pos-bekleyen' ile DURUYOR (tabanda ve sende aynı).
+Durdurmasız deney kopyasının tek ölçümü (sınır dışı, ürüne girmedi): docs/kanit/2026-12-05/d4a14-x/x-durdurmasiz-pos-temel-UTC.txt — ön izleme 'done', kuru koşu 'stopped' (Devir Denetimi Tutmadı: 108.01 beklenen borç 780,00, bulunan alacak 20,00).
+### S1 OKUYUCU TABLOSU (tasarım notu §a; iz sayımı YOK — X kodlanmadığı için satır yeni yılda hiç oluşmuyor)
+| okuyucu | dosya / yer (tasarım notu §a, tabanda okundu) | iz nasıl sayılmalı (X girince) | test |
+|---|---|---|---|
+| cari kartı / bakiye | server/lib/account-lines.mjs, server/lib/account-collections.mjs | tutar 0 (net madde devirde) | — (X yok) |
+| Cari Listesi toplamı, kart planCredit | server/routes/accounts.mjs | tutar 0 | — |
+| kartın paid'i | server/routes/plans.mjs | tutar 0 | — |
+| tek borç sırası girdisi | server/lib/obligation-input.mjs (devir_role'lü satır ödeme rolü) | yalnız rol 'pos' (iz) | — |
+| Tahsilat raporları | kayıt tahsilatı okuyucuları (case-collections) | `devir_run = ''` süzgeci | — |
+| POS bütünlüğü | server/lib/bank/pos.mjs ~1369–1440 (pos:terminal / pos:source) | pos:source devir izini kaynak sayar | — |
+| Mutabakat | server/lib/integrity.mjs | party:accounts izi 0 | — |
+| onarım | server/lib/bank/repair.mjs ~160–195 | DEĞİŞMEZ (bekçi testi) | — |
+| Ana Defter / mizan | server/routes/ledger.mjs ~150 + server/lib/general-ledger.mjs ~520 | B 108.T brüt / A 519 açılış maddesi (YAZILMAZ dosyalar — §4) | — |
+| Alt Hesap Mizanı | server/lib/bank/accounts.mjs subTrialData | alt = ana | — |
+| Nakit Akışı / Genel Bakış | server/lib/bank/money-lines.mjs, overview (D4c'nin) | — | — |
+### BM-K4B4-DEVIR TABLOSU — §7'de (iki TZ aynı; v2.5.1 gerçek kod verisi dahil).
+### İADE TABLOSU — §6'da (iki TZ aynı; kod YOK). e2e (senaryo-d5t3-b5, iki TZ) aynı farkı ekranda gördü: devirsiz 'Alacak (Alıştan İade)' FIS2026000000001 Kalan 120 / Açık Alacak 120 → devirli satır yok / 0.
+Fatura Tutarı sütunu: devirsiz 120 / 120 (bu veride iade belgesinin toplamı 120); 'iade görmüş alış' satırı devirsiz 240 → devirli 120 (D4c TUR 3'ün BİLİNEN SINIRI, ekranda aynen).
+### G1 TABLOSU — YAPILMADI (SONRAKİ DEVİR TURUNA; v2.4.9 / v2.5.1 kopyaları açılmadı).
+### KS36-2 TABLOSU — §5'te (iki TZ aynı). S TABLOSU — §7 'İŞ S TABLOSU'. V TABLOSU — YAPILMADI (İş 8).
+### İŞ 7 YANLIŞ ALARM ÖLÇÜMÜ — YAPILMADI (SONRAKİ DEVİR TURUNA).
+### 100 BİN SINIF TABLOSU / DEVİRSİZ EŞDEĞERLİK — §7 HIZ: değişen üç okuma yolunun (Alacak Yaşlandırma, Nakit Akışı, Genel Bakış) yanıt özeti devirsiz ve devirli 100 bin veride HER koşuda eski = yeni
+(zaman alanları hariç); takaslı devir dört koşuda KANCASIZ 'done', kuru koşu 'kırmızı değişmez YOK'. K'de bekleyen POS satışlı ve açık iade alacaklı 100 bin devri ÖLÇÜLMEDİ (X / İş 3 kodlanmadı — 100 bin veride bekleyen POS varsa devir 'pos-bekleyen' ile durur).
+### GÖÇ — YOK (göç 64 YAZILMADI: İş S göçsüz yapıldı — devir kalemi açıklamasındaki asıl gün okunuyor; şema kapısı / geri yükleme testleri yine komşuda: test/devir-d2-yedek-250, guvenilirlik-221-tatbikat, guvenilirlik-221-goc — iki TZ yeşil).
+### MUHASEBE SÜRÜCÜSÜ red / ölçülemedi (taban ↔ bu tur): red farkı 36 ↔ 36, ÖLÇÜLEMEDİ 828 ↔ 828, SUSMA 44 ↔ 44, 'RED #' satırı 42 ↔ 42 (KÂHİN / SÜRÜCÜ bölümü).
+### DEVİR NEDEN DURDU — eklenen / değişen / kaldırılan neden YOK. 'pos-bekleyen' (server/lib/devir/iletiler.mjs) AYNEN duruyor:
+başlık "Bankaya Geçmemiş POS Tahsilatı Var"; Ne Oldu "Devir için son işlem tarihinde (<K>) bankaya geçmemiş POS tahsilatı var: <ad tutar …>"; Neden "Bekleyen POS tahsilatının yeni yıla açılışı programın
+bu sürümünde henüz yazılamıyor; devredilirse bankaya geçiş yeni yılda yanlış bakiye üretir, bu yüzden devir duruyor"; Ne Yapmalı (1) "Banka › POS'ta valörü <K> ya da öncesi olan bütün POS tahsilatlarının
+bankaya geçişini işleyin" (2) "Valörü <K> tarihinden sonra olan (bankaya yeni yılda geçecek) tahsilat varsa bu sürümde devir yapılamaz; destek ekibine başvurun" (3) "Bekleyen tahsilat kalmayınca Ön İzleme'yi
+yeniden başlatın ve devri yeniden onaylayın"; güvence "Verileriniz değişmedi". NOT: (2)'deki 'destek ekibine başvurun' X kararı gelene kadar duruyor — X = A seçilirse ileti KALKAR; B seçilirse
+kullanıcıya bu durumda başka çıkış yolu yok (§4 SEÇENEK B'nin bedeli). İş 2 ile 'Fatura ↔ taksit kartı bağı' nedeniyle devrin durduğu durum KALKTI (§2.1) — ileti metni değişmedi, durum artık oluşmuyor.
+### CI LİSTESİ — yeni e2e YOK. Yeni node testleri (test/devir-d4a14-iade-kart.test.mjs, test/devir-d4a14-is-s.test.mjs) package.json test kümesinde (test/ci-kapi-listesi.test.mjs iki TZ yeşil).
+### D5'E (ekran gerektiren) — YOK bu turdan (İş 3'ün Fatura Tutarı cümlesi ekranda bir ipucu isterse İş 3 turunda değerlendirilir).
+### KILAVUZ ÖNERİSİ — bu turda kullanıcıya görünen akış değişmedi (İş 2 durdurmayı kaldırdı, İş S yalnız dilim); kılavuz metni önerisi YOK.
+
+## 13. DOĞRULANMADI · DENENMEYEN · BİLİNEN SINIRLAR
+DOĞRULANMADI: Rapor Merkezi e2e (b) adımının İstanbul'daki tek kırmızısı ZORLA yeniden üretilmedi (ders 20) — ardışık 4 koşu (yeni / taban) yeşil, bu turun farkı o yola dokunmuyor.
+DENENMEYEN: X / İş 3 / G1 / İş 7 / İş 8 (kodlanmadı — §1); 100 bin veride K'de bekleyen POS satışlı ve açık iade alacaklı devir; Windows (ana oturum CI ile okur — bu turda dosya silen / taşıyan yeni test yok);
+tam `npm test` (ana oturum D4a TUR 14 + D4c TUR 4 birleşiminde koşar — ders 41). Muhasebe sürücüsü senaryo gruplarına BÖLÜNMEDİ (tek koşu ~12–18 dk, 30 dk sınırın altında).
+BİLİNEN SINIRLAR: devirli dosyada K'de açık iade belgesi Açık Faturalar'da görünmez (Açık Alacak / Açık Borç 0) ve alıştan iade alacağı Alacak Yaşlandırma'da '1–30 Gün' görünür (devirsizde Vadesi Gelmemiş);
+carinin bakiyesi doğrudur (İş 3 — SONRAKİ DEVİR TURUNA). K'de bankaya geçmemiş POS satışı (valörü K'den sonra) devri durdurur (X kararına kadar).
+
+## 14. ANA OTURUMUN YENİDEN KOŞACAĞI KOMUTLAR (iki TZ: TZ=UTC ve TZ=Europe/Istanbul; HUKUK_LICENSE_URL=http://127.0.0.1:9, TMPDIR=/dev/shm/<kendi>)
+- yeni testler: `node --test test/devir-d4a14-iade-kart.test.mjs test/devir-d4a14-is-s.test.mjs test/devir-d4a11-yaslandirma.test.mjs` (taban kopyasında ilk ikisi BEKLENEN NEDENLE kırmızı: devir stopped — Mutabakat (Yeni Yıl) invoice:plan 1; özet Vadesi Gelmemiş 1.100 ≠ 400)
+- komşu: docs/kanit/2026-12-05/d4a14-kos/parca-*.txt listeleri `node --test --test-concurrency=2 $(cat <liste>)`
+- kâhin: `npm run test:kahin-cari`, `npm run test:kahin-defter`, `node --disable-warning=ExperimentalWarning test/bagimsiz/muhasebe-surucu/kos.mjs` (iki TZ'yi kendisi koşar); karşılaştırma d4a14-kos/kahin-karsi14.sh.txt
+- DERS 60: `node test/mutabakat/kos.mjs --islem 1000 --tohumlar 1`, `node test/guvenilirlik/kos.mjs --islem 1000 --tohumlar 1 --taban hepsi`
+- e2e: `node test/e2e/senaryo-d5t3-b5.mjs`, `senaryo-d4a11-rapor-merkezi-252.mjs`, `senaryo-d5-devir-252.mjs`, `senaryo-defter-243.mjs`
+- mutant: d4a14-mut/kos.py.txt (UTC) ve kos-ist.py.txt (MUT_TZ=Europe/Istanbul)
+- hız: d4a14-hiz/hiz14.sh.txt (100 bin veri gerekir; `flock -x -w 3600 …/olcum.lock`)
+
+## 15. COMMIT LİSTESİ (t252-d4a14-taban..; yeniden eskiye) ve DAL UCU
+Ürün kodu commit'leri: 5c015ef01 (plan.mjs bağ eşlemesi), 7b19e337b + c78a793b5 (receivable-aging), 22035f663 (open-items yorumu + test). Gerisi test / kanıt / rapor.
+- 296c02ff5 Kanıt: D4a TUR 14 sürdürme — mutantlar İstanbul (6 / 7 öldü, MS1 eşdeğer), DERS 60 kısa koşuları, ilerleme günlüğü
+- b29382689 Kanıt: D4a TUR 14 sürdürme — d4a14-ders60-guvenilirlik-1000x1-Europe_Istanbul
+- 0a59f046d Kanıt: D4a TUR 14 sürdürme — d4a14-ders60-mutabakat-1000x1-Europe_Istanbul
+- 076d36431 Kanıt: D4a TUR 14 sürdürme — d4a14-ders60-guvenilirlik-1000x1-UTC
+- 0d0a97905 Kanıt: D4a TUR 14 sürdürme — d4a14-ders60-mutabakat-1000x1-UTC
+- ff2abae39 Kanıt: D4a TUR 14 sürdürme — kâhin taban ↔ yeni karşılaştırması (0 fark) + Rapor Merkezi e2e İstanbul taban / yeni ardışık koşuları
+- 8411ea933 Kanıt: D4a TUR 14 sürdürme — d4a14-kahin-cari-taban-UTC (taban)
+- a29a31399 Kanıt: D4a TUR 14 sürdürme — d4a14-e2e-senaryo-defter-243-Europe_Istanbul
+- 4a497619b Kanıt: D4a TUR 14 sürdürme — d4a14-e2e-senaryo-d5-devir-252-Europe_Istanbul
+- 4b104c0bc Kanıt: D4a TUR 14 sürdürme — d4a14-e2e-senaryo-d4a11-rapor-merkezi-252-Europe_Istanbul
+- ef6f0080f Kanıt: D4a TUR 14 sürdürme — d4a14-e2e-senaryo-d5t3-b5-Europe_Istanbul
+- 3def6e95e Kanıt: D4a TUR 14 sürdürme — d4a14-kahin-defter-taban-UTC (taban)
+- 848c4b471 Kanıt: D4a TUR 14 sürdürme — d4a14-kahin-cari-taban-Europe_Istanbul (taban)
+- 258103e57 Kanıt: D4a TUR 14 sürdürme — d4a14-e2e-senaryo-defter-243-UTC
+- 63b93dc0c Kanıt: D4a TUR 14 sürdürme — d4a14-e2e-senaryo-d5-devir-252-UTC
+- 6516576c6 Kanıt: D4a TUR 14 sürdürme — d4a14-e2e-senaryo-d4a11-rapor-merkezi-252-UTC
+- 21f2b8cc4 Kanıt: D4a TUR 14 sürdürme — d4a14-e2e-senaryo-d5t3-b5-UTC
+- 458cc58e1 Kanıt: D4a TUR 14 sürdürme — d4a14-kahin-defter-taban-Europe_Istanbul (taban)
+- e02232455 Kanıt: D4a TUR 14 sürdürme — d4a14-surucu-muhasebe-taban (taban)
+- a4d617f40 D4a TUR 14 tasarım notu: X öneri klasörü yolu düzeltildi (sürdürme)
+- 68528d238 Kanıt: D4a TUR 14 sürdürme — d4a14-kahin-defter-UTC-son
+- 07da2963b Kanıt: D4a TUR 14 sürdürme — d4a14-kahin-cari-UTC-son
+- bbb3fa8ca D4a TUR 14 rapor: KOMŞU bölümü (164 dosya, iki TZ, son kod) + sayım betikleri
+- 9295d3868 Kanıt: D4a TUR 14 sürdürme — d4a14-komsu-diger-p4-UTC-son
+- 15a97c396 Kanıt: D4a TUR 14 sürdürme — d4a14-komsu-devir-p03-UTC-son
+- 7905eff66 Kanıt: D4a TUR 14 sürdürme — d4a14-komsu-devir-p02-UTC-son
+- a09e4f098 Kanıt: D4a TUR 14 sürdürme — d4a14-komsu-devir-p01-UTC-son
+- dbce5e78d Kanıt: D4a TUR 14 sürdürme — d4a14-surucu-muhasebe-Europe_Istanbul
+- 56b404a9d Kanıt: D4a TUR 14 sürdürme — d4a14-kahin-defter-Europe_Istanbul
+- 28f065a50 Kanıt: D4a TUR 14 sürdürme — d4a14-kahin-cari-Europe_Istanbul
+- db9be90a0 Kanıt: D4a TUR 14 sürdürme — d4a14-komsu-diger-p4-Europe_Istanbul
+- ad465ba1f Kanıt: D4a TUR 14 sürdürme — d4a14-komsu-devir-p03-Europe_Istanbul
+- 5dc007890 Kanıt: D4a TUR 14 sürdürme — d4a14-komsu-devir-p02-Europe_Istanbul
+- b373c43e5 Kanıt: D4a TUR 14 sürdürme — d4a14-komsu-devir-p01-Europe_Istanbul
+- 559089d30 Kanıt: D4a TUR 14 sürdürme — d4a14-komsu-devir-p00-Europe_Istanbul
+- a37b1274e D4a TUR 14 sürdürme: SÜREN KOŞU satırı + zincir betiği
+- 79f5daff4 D4a TUR 14 rapor taslağı: HIZ bölümü (iki TZ, iki sıra; kötüleşen yol yok)
+- dc979a826 Kanıt: D4a TUR 14 hız — İstanbul (yeni önce) ve devirsiz Alacak Yaşlandırma 11 örnekli ayrıştırma
+- 35b4819a3 Kanıt: D4a TUR 14 ara kanıt (sonda, iade, X, KS36-2, İş S, mutasyon, test kırmızı / yeşil, komşu UTC, hız UTC)
+- c78a793b5 D4a TUR 14 İş S (hız): devir satırı yoksa yaşlandırmanın tarih ifadesi düz date (devirsiz sorgu satır başına CASE hesaplamaz)
+- a62ae511b D4a TUR 14: rapor taslağı
+- a08b2dafb D4a TUR 14 İş S: komşu test bilerek değişti — devir-d4a11-yaslandirma S10 artık devirli = devirsiz
+- 22035f663 D4a TUR 14: İş 2 testi tek borç sırası alanlarıyla genişledi (M2b / M2c), açık iade alacağı BİLİNEN SINIR cümlesi düzeltildi
+- 7b19e337b D4a TUR 14 İş S: devir cari kalemi Alacak Yaşlandırma'da asıl hareket gününden (S-D4A11-3 = A) + kalıcı test
+- 6e6d38163 D4a TUR 14 İş 2: kalıcı test (K'den sonra iadeli taksitli fatura; kendi verisi + v2.5.1 gerçek kod verisi)
+- 5c015ef01 D4a TUR 14: tasarım notu + BM-K4B4-DEVIR (taksit kartının fatura bağı devir kalemine yönelmez)
+- (bu raporun commit'i — dal ucu; `git ls-remote origin claude/ajan-252-d4a14` ile okunur)
