@@ -1,0 +1,43 @@
+{
+  "ad": "d5t3-e2e-senaryo-d5t2-yenile-eski-UTC",
+  "komut": "node test/e2e/senaryo-d5t2-yenile.mjs",
+  "commit": "feae49fcc92fc8d12b1e3d14e1cfe2da53131d50",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 6,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T11:05:20.265Z",
+  "sure_sn": 63.3,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 72,
+    "gecen": 70,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "001: Devri Yenile pasif",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "001: neden görünür, noktalama tek ()",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../home/user/ofis---y-netimi/.claude/worktrees/agent-a26d310fbc757d224/docs/kanit/2026-12-05/d5t3-e2e-senaryo-d5t2-yenile-eski-UTC.log",
+  "klasor": "/dev/shm/d5t3-eski/k",
+  "ham_cikti_sha256": "583478c50b756feaa3dd3a5a8882007952927b12ab3a77997c8813a738e4e38e",
+  "ham_cikti_bayt": 5770
+}

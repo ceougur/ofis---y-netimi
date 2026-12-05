@@ -1,0 +1,32 @@
+{
+  "ad": "d5t3-e2e-senaryo-d5t3-b5-eski-UTC",
+  "komut": "node test/e2e/senaryo-d5t3-b5.mjs",
+  "commit": "feae49fcc92fc8d12b1e3d14e1cfe2da53131d50",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 6,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T11:04:36.243Z",
+  "sure_sn": 22.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 21,
+    "gecen": 21,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../home/user/ofis---y-netimi/.claude/worktrees/agent-a26d310fbc757d224/docs/kanit/2026-12-05/d5t3-e2e-senaryo-d5t3-b5-eski-UTC.log",
+  "klasor": "/dev/shm/d5t3-eski/k",
+  "ham_cikti_sha256": "0dddb68233e7306617e81f64752b0a467b2921c019b2c629a025607c495f5a44",
+  "ham_cikti_bayt": 8809
+}

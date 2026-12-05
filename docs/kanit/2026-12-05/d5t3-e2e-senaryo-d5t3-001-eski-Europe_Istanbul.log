@@ -1,0 +1,19 @@
+(node:25444) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ 001 devri: program yeniden başladı (1)
+  ✓ devirden sonra açılış 700 ([700])
+ISTEK-SAYISI {"tz":"Europe/Istanbul","yer":"yil-sonu-devri-001-hazir","toplam":6,"yenile":1,"devir":["GET /api/admin/devir/archives","GET /api/admin/maintenance","POST /api/admin/devir/yenile"],"sureMs":1499}
+  ✗ açılışta Devri Yenile ucuna istek yok (1; GET /api/admin/devir/archives, POST /api/admin/devir/yenile)
+  ✓ sunucu: 001 hazır ({"mumkun":true,"durum":"hazir","neden":null})
+  ✓ 001: Devri Yenile AÇIK (şirket koduna bakılmaz)
+  ✓ 001 hazır: neden yazısı yok
+  ✓ ders 57: Devri Yenile komşusu Doğrula ile aynı
+  ✗ beklenmeyen: page.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#adm-devir [data-devir-durum-don]')[22m
+
+    at /dev/shm/d5t3-eski/k/test/e2e/senaryo-d5t3-001.mjs:284:16
+    at async istekleriSay (/dev/shm/d5t3-eski/k/test/e2e/senaryo-d5t3-001.mjs:178:5)
+    at async file:///dev/shm/d5t3-eski/k/test/e2e/senaryo-d5t3-001.mjs:281:19
+
+senaryo-d5t3-001: 6 denetim geçti, 2 başarısız
