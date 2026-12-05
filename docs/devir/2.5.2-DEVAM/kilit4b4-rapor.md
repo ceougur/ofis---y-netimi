@@ -1,6 +1,6 @@
 # KİLİT TUR 4b-4 — rapor taslağı (adım adım commit edilir)
 
-SÜREN KOŞU: mutasyon parça A (W6–W11 + X1–X6) — /dev/shm/kilit4b4-mutA (kopya `--kur`), çıktı scratchpad/kilit4b4/kanit2/kilit4b4-mut-A.*
+SÜREN KOŞU: komşu parça k (UTC) — scratchpad/kilit4b4/komsu-k-UTC.out
 
 ## 0. 2.5.1'in GERÇEK koduyla üretilmiş veride eski ↔ yeni (raporun başı)
 Veri v2.5.1'in kendi koduyla (bootVersion) kuruldu: F 01.12.2026 900 (3 × 300, 01.02 / 01.03 / 01.04), 10.12 kart tahsilatı 300, 10.01.2027 bağlı iade 1 adet (kilitsiz), SONRA kilit 31.12 (2.5.1'de).
@@ -34,3 +34,38 @@ Kabul testi test/kilit4b4-iade-kart-252.test.mjs (ders 59 tablosu dosyanın baş
 | iade Düzenle (kilitsiz yazılmış, kilitten sonra 1 → 2) → 300, bakiye 0 | GEÇTİ | KIRMIZI: kart 90000 [3 × 30000], bakiye 0 |
 | DEĞİŞMEZ kontrol / sınır (kilit = fatura günü) / kilit geri alınır / iptal + yeniden giriş / alıştan iade / 2.5.1 fark ×2 | GEÇTİ | GEÇTİ |
 Yeni kod: 10/10 iki TZ (sınır satırı eklendikten sonra; ilk koşu 9/9). Taban: 6/9 (sınır satırı eklenmeden önceki koşu).
+
+## 3. Mutasyon (İş 4) — test/kilit-mutasyon-251.mjs (kopya `--kur`, `git worktree add --detach`)
+W6–W9'un 'from' metni yeni koda uyarlandı (anlam AYNEN; testlerine kilit4b4 eklendi). Yeni: X1–X6 (program), Z1–Z3 (mutabakat modeli).
+| Parça | Mutantlar | Sonuç |
+|---|---|---|
+| A | W6 W7 W8 W9 W10 W11 · X1 (işaret kilitsizken de true) · X2 (yazım anı yerine güncel kilit) · X3 (yeniden hesapta işaret yok sayılır) · X4 (Düzenle yeniden ölçer) · X5 (2.5.1 Düzenle'sinde işaret yazılır) · X6 (yazım anı sınırı ≤ → <) | 12 / 12 YAKALANDI |
+| B | W1 W3 W4 W5 W12 W13 (4b-3 devirli Mahsup Et) | 6 / 6 YAKALANDI |
+| C | Z1 (model: kural yok — BM-MZ4B3-1 öncesi) · Z2 (model: yazım anı yerine güncel kilit — karar dışı dal) | 2 / 2 YAKALANDI (mutabakat-yil-donumu 2 / 2 kırmızı) |
+| C | Z3 (model sınırı ≤ → <) | YAŞIYOR — iki tohumun verisinde fatura kilit GÜNÜNDE değil (17.12 / 20.12 ↔ 21.12); programın aynı sınırı X6 + W7 ile dişli. SONRAKİ SÜRÜME (20.11 kuralı: yaşayan mutantın gösterdiği eksik test, motor iç bakımı) |
+Kabul testine bu adımda 'kilit fatura GÜNÜNDE' satırı eklendi (ders 59 tablosundaki eski cümle sınırı yanlış satıra bağlıyordu — düzeltildi); X6 bu satırla yakalandı.
+Kanıt: kilit4b4-mut-A.*, kilit4b4-mut-BC.*.
+
+## 4. Devirli dosya (NASIL BOZULUR #13) — sonda, kalıcı test DEĞİL
+Sonda betiği docs/kanit/2026-12-05/kilit4b4-devirli-sonda.mjs.txt (programın kendi API'si; takaslı devir K 31.12, devirsiz eşi Dönem Kilidi 31.12; sonra kart tahsilatı 04.01 100 → 150).
+| Veri | Yeni (bu tur) | Taban t252-k4b4-taban |
+|---|---|---|
+| iadesiz | devir TAMAM; devirli = devirsiz (kart 900, bakiye 450) | — |
+| iade 20.12 (≤K, kilitsiz yazıldı) | devir TAMAM; devirli = devirsiz (kart 600 [300 · 300], bakiye 150) | — |
+| iade 03.01.2027 (>K, devirden ÖNCE kilitsiz yazıldı — #13) | devirsiz: kart 600, bakiye 150 (S-K4B3-2 = B). DEVİR DURDU: 'Mutabakat Testi (Yeni Yıl) — Fatura ↔ taksit kartı bağı' (invoice:plan, 1) | devirsiz: kart 900 [300 · 600] (#17). DEVİR AYNI NEDENLE DURDU |
+PROGRAM BULGUSU (ÖNCEDEN VAR — tabanda da aynı; bu turun değişikliği değil; devir kodu bu turun dosya sınırı DIŞINDA → BAŞ MİMAR KARARI GEREKİYOR): K'den önce kesilmiş taksitli
+faturaya K'den SONRA bağlı iade yazılmışsa takaslı devir yeni yıl dosyasının Mutabakat Testi'nde 'Fatura ↔ taksit kartı bağı' ile duruyor; kullanıcıya giden cümle "verilerinizde düzeltilecek
+kayıt görünmüyor ... destek ekibine iletin" — kullanıcının kendi başına çıkış yolu YOK. Önerilen sahibi: devir yeri (D4c). #13'ün devirli sayısı (kart) bu yüzden OKUNAMADI → DENENMEYEN.
+Kanıt: kilit4b4-devirli-sonda-{yeni-iadesiz,yeni-iade2012,yeni-iade0301,taban-iade0301}.txt.
+
+## 5. Ekran (İş 10) — İstanbul, ekran görüntülerine BAKILDI
+test/e2e/senaryo-kilit4b3-252.mjs'e 6. adım eklendi (kilitsiz yazılan iade; aynı veri ikinci cari). Yeni 22 / 22; taban 18 / 22 (beklenen neden: kart 900 [300 · 600], işaret true;
+ekranda 01.04 taksiti 600,00, Tahsil Edilen 750,00).
+- kilit4b4-ekran-yeni-kilitsiz-iade.png: Toplam 600,00 · Tahsil Edilen 450,00 (%75) · Kalan 150,00; taksitler 01.02 300 (Ödendi) · 01.04 300 (ödenen 150, kalan 150); 01.03 yok.
+- kilit4b4-ekran-yeni-kilitli-iade.png: Toplam 900,00 · Tahsil Edilen 600,00 · Kalan 300,00; üç taksit 300 (01.03 iadeyle Ödendi), 01.04 kalan 300.
+- kilit4b4-ekran-taban-kilitsiz-iade.png: Toplam 900,00 · 01.04 taksiti 600,00 — #17'nin ekrandaki görünümü.
+Vade Takip (Tüm Açık) iki cari birlikte 450,00 (300 + 150). Görünüm: yeni denetim yok (ders 57 uygulanmaz). CI LİSTESİNE: senaryo zaten 4b-3'ten 'eklenecek' durumda — 6. adımla birlikte.
+
+## 6. Kuru birleşim (bitiş — uçlar 05.12 ~08:50 UTC çekildi)
+HEAD bc6241920 (o an) ↔ origin/claude/epic-thompson-w0lc2l 21ff7066e: ÇAKIŞMASIZ · ↔ claude/ajan-252-d4c3 d403a9002: ÇAKIŞMASIZ · ↔ claude/ajan-252-d5t2 700f74f29: ÇAKIŞMASIZ.
+(Son commit'ten sonra yeniden yapılır — §son.)
