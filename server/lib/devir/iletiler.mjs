@@ -348,13 +348,16 @@ const DEVIR_TAKAS_NEDENLERI = Object.freeze({
     guvence: KOPYA_GUVENCE,
   }),
   // Takas sırasında (dosyalar yerine konurken).
-  "kilitli-dosya": () => ({
+  // 2.5.2 D4c TUR 2 (BM-DKF-0 DÜŞÜK-3): güvence OLANI anlatır — yarım kalan arşiv bu sırada kaldırılmış arşivlere taşındıysa "taşındı" (önceden her durumda "bir sonraki devirde taşınır").
+  "kilitli-dosya": ({ arsivTasindi = false } = {}) => ({
     baslik: "Devir Dosyası Kullanımda",
     neOldu: "Devir dosyaları yerine konurken bir dosya başka bir program (ör. virüs tarayıcısı, yedekleme ya da eşitleme programı) tarafından kullanılıyordu; program birkaç kez bekleyip yeniden denedi",
     neden: "Dosya serbest kalmadan takas güvenle tamamlanamaz; devir uygulanmadı",
     neYapmali: ["Veri klasörünü tarayan ya da eşitleyen programları kapatın ya da bu klasörü onların dışında bırakın", "Devri yeniden başlatın"],
     nereye: DEVIR_TARGETS.yilSonuDevri,
-    guvence: "Şirketin verisi devirden önceki hâlinde; yarım kalan arşiv dosyası silinmedi, bir sonraki devirde kaldırılmış arşivlere taşınır",
+    guvence: arsivTasindi
+      ? "Şirketin verisi devirden önceki hâlinde; yarım kalan arşiv dosyası silinmedi, kaldırılmış arşivlere taşındı"
+      : "Şirketin verisi devirden önceki hâlinde; yarım kalan arşiv dosyası silinmedi, bir sonraki devirde kaldırılmış arşivlere taşınır",
   }),
   "takas-kesildi": () => ({
     baslik: "Devir Yerine Konurken Kesildi",

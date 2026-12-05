@@ -21,6 +21,7 @@ import { createStore, openDatabase } from "../db.mjs";
 import { ARCHIVE_ROOT, DEVIR_YEARS_KEY, archiveDirOf } from "./archives.mjs";
 import { ARCHIVE_TRASH_DIR, FILE_OPS, moveWithRetry, parkOrphanArchive } from "./swap.mjs";
 import { verifyDevirBackup } from "./devir-backups.mjs";
+import { DEVIR_TABLE_CLASSES } from "./plan-reader.mjs";
 
 /** Yarıda kalan Geri Al'ın günlüğü (şirketin veri klasöründe). */
 export const UNDO_JOURNAL = "devri-geri-al.json";
@@ -160,16 +161,35 @@ export function countAfterDevir({ livePath, backupPath, cutoff, devirAt = "" }) 
       if (!live.has("id") || !old.has("id")) continue;
       // Devrin ÜRETTİĞİ satırlar sayılmaz: açılışlar / evrak devir olayı (devir_run), N-13 fişi (kaynak devir:<çalışma>).
       // Banka / POS olayının başka bir modülden doğan kopyası (kasa, cari, taksit, evrak hareketinin İşlem No'lu başlığı — src_table dolu) o modülün satırıyla zaten sayılır (bir kullanıcı işi = bir kayıt).
-      const mirror = alias => (table === "fin_events" && live.has("src_table") ? [`COALESCE(${alias}.src_table, '') = ''`] : []);
-      const own = alias => [live.has("devir_run") ? `${alias}.devir_run = ''` : "", table === "ledger_vouchers" && live.has("source") ? `COALESCE(${alias}.source, '') NOT LIKE 'devir:%'` : "", ...mirror(alias)].filter(Boolean);
-      const where = alias => (own(alias).length ? ` AND ${own(alias).join(" AND ")}` : "");
+      // 2.5.2 D4c TUR 2 (DÜŞÜK-2): aynı ilke faturanın ve evrağın cari / kasa / stok satırında (kaynak 'invoice' / 'cheque') — fatura "Faturalar", evrak "Çek ve Senetler" adıyla BİR kez sayılır
+      // (önceden silinen fatura "Cari Hareketleri" adıyla sayılıyordu).
+      const mirror = (alias, cols) => [
+        ...(table === "fin_events" && cols.has("src_table") ? [`COALESCE(${alias}.src_table, '') = ''`] : []),
+        ...(MODULE_MIRROR_TABLES.has(table) && cols.has("source") ? [`COALESCE(${alias}.source, '') NOT IN ('invoice', 'cheque')`] : []),
+      ];
+      const own = (alias, cols) => [cols.has("devir_run") ? `${alias}.devir_run = ''` : "", table === "ledger_vouchers" && cols.has("source") ? `COALESCE(${alias}.source, '') NOT LIKE 'devir:%'` : "", ...mirror(alias, cols)].filter(Boolean);
+      const where = (alias, cols = live) => (own(alias, cols).length ? ` AND ${own(alias, cols).join(" AND ")}` : "");
       const t = qname(table);
+      // Yumuşak silme (cari, ürün, evrak, taksit kartı — deleted_at): devir öncesinde silinmemiş, şimdi silinmiş satır "silinen" sayılır (değişen değil).
+      const soft = live.has("deleted_at") && old.has("deleted_at");
+      const notSoftDeleted = soft ? " AND COALESCE(a.deleted_at, '') = ''" : "";
       const eklenen = Number(db.prepare(`SELECT COUNT(*) AS n FROM main.${t} a WHERE NOT EXISTS (SELECT 1 FROM y.${t} b WHERE b.id = a.id)${where("a")}`).get().n) || 0;
       const degisen = live.has("updated_at") && old.has("updated_at") && devirAt
-        ? Number(db.prepare(`SELECT COUNT(*) AS n FROM main.${t} a JOIN y.${t} b ON b.id = a.id WHERE a.updated_at > ? AND COALESCE(a.updated_at, '') <> COALESCE(b.updated_at, '')${where("a")}`).get(devirAt).n) || 0
+        ? Number(db.prepare(`SELECT COUNT(*) AS n FROM main.${t} a JOIN y.${t} b ON b.id = a.id WHERE a.updated_at > ? AND COALESCE(a.updated_at, '') <> COALESCE(b.updated_at, '')${notSoftDeleted}${where("a")}`).get(devirAt).n) || 0
         : 0;
-      const oldMirror = table === "fin_events" && old.has("src_table") ? " AND COALESCE(b.src_table, '') = ''" : "";
-      const silinen = old.has("date") && cutoff ? Number(db.prepare(`SELECT COUNT(*) AS n FROM y.${t} b WHERE b.date > ?${oldMirror} AND NOT EXISTS (SELECT 1 FROM main.${t} a WHERE a.id = b.id)`).get(cutoff).n) || 0 : 0;
+      // 2.5.2 D4c TUR 2 (DÜŞÜK-2): silinen satır = devir öncesi yedekte olup canlıda olmayan ve DEVRİN BUDAMADIĞI satır. Devir yeni yıldan yalnız tarih sınıflı tabloların (B / A —
+      // plan-reader DEVIR_TABLE_CLASSES) K ve öncesi tarihli satırlarını budar → o tablolarda yalnız tarihi K'den sonraki eksik satır sayılır (tarih sınıfın kendi sütunuyla: fatura
+      // issue_date, evrak issue_date …); devrin budamadığı tablolarda (cari, ürün, kayıt, taksit kartı …) her eksik satır silinmiştir. Önceden yalnız `date` sütunlu tablolar sayılıyordu.
+      const spec = DEVIR_TABLE_CLASSES[table] || null;
+      const dateExpr = spec && spec.sinif !== "D" && spec.date && !NEVER_PRUNED_IN_NEW_YEAR.has(table) && /^[a-z_]+$/.test(spec.date) && old.has(spec.date) ? `b.${spec.date}` : "";
+      const pruned = spec && spec.sinif !== "D" && !NEVER_PRUNED_IN_NEW_YEAR.has(table);
+      let silinen = 0;
+      if (!pruned || (dateExpr && cutoff)) {
+        const dateCond = pruned ? ` AND ${dateExpr} > ?` : "";
+        const args = pruned ? [cutoff] : [];
+        silinen = Number(db.prepare(`SELECT COUNT(*) AS n FROM y.${t} b WHERE NOT EXISTS (SELECT 1 FROM main.${t} a WHERE a.id = b.id)${dateCond}${where("b", old)}`).get(...args).n) || 0;
+      }
+      if (soft) silinen += Number(db.prepare(`SELECT COUNT(*) AS n FROM main.${t} a JOIN y.${t} b ON b.id = a.id WHERE COALESCE(a.deleted_at, '') <> '' AND COALESCE(b.deleted_at, '') = ''${where("a")}`).get().n) || 0;
       if (!eklenen && !degisen && !silinen) continue;
       out.tablolar.push({ tablo: table, ad, eklenen, degisen, silinen });
       out.eklenen += eklenen;
@@ -183,6 +203,10 @@ export function countAfterDevir({ livePath, backupPath, cutoff, devirAt = "" }) 
     db.close();
   }
 }
+/** Fatura / evrak kaynaklı satırları taşıyan tablolar (o satırlar belgenin kendisiyle sayılır). */
+const MODULE_MIRROR_TABLES = new Set(["account_entries", "cash_entries", "stock_moves", "payments"]);
+/** Tarih sınıflı olduğu hâlde devrin yeni yıldan BUDAMADIĞI tablolar (lib/devir/apply.mjs pruneNewYear — taksit kartı ve maddeleri iki dosyada da durur). */
+const NEVER_PRUNED_IN_NEW_YEAR = new Set(["plans", "plan_items"]);
 
 // ---------- Günlük (yarıda kalan Geri Al) ----------
 export const journalFileOf = companyDataDir => path.join(companyDataDir, UNDO_JOURNAL);

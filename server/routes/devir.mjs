@@ -564,7 +564,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
         if (companies.archiveOf(company.id, year)?.runId !== entry.runId) {
           if (backups.pendingRestore()?.devir?.runId === entry.runId) backups.cancelRestore();
           entry.takas.sahipsizTasindi = await parkOwnArchive({ dataDir, year, runId: entry.runId, companyId: company.id, ops });
-          throw error.devirTakas ? error : takasStop(TRANSIENT_FILE_ERRORS.includes(error?.code) ? "kilitli-dosya" : "takas-kesildi", {}, error);
+          throw error.devirTakas ? error : takasStop(TRANSIENT_FILE_ERRORS.includes(error?.code) ? "kilitli-dosya" : "takas-kesildi", { arsivTasindi: Boolean(entry.takas.sahipsizTasindi) }, error);
         }
         // Kayıt yazıldıktan sonraki kesinti: hazırlık + arşiv + kayıt tamam → yeniden başlatmada uygulanır (devir tamam; ara durum yok).
         result = { kayit: companies.archiveOf(company.id, year), arsiv: archiveFileOf(dataDir, year), sahipsiz: null, adimlar: [] };
@@ -591,7 +591,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
         if (!swappedLive(livePath, year, entry.runId)) {
           entry.takas.sahipsizTasindi = await parkOwnArchive({ dataDir, year, runId: entry.runId, companyId: company.id, ops });
           companies.reconcileArchives?.();
-          throw error.devirTakas ? error : takasStop(TRANSIENT_FILE_ERRORS.includes(error?.code) ? "kilitli-dosya" : "takas-kesildi", {}, error);
+          throw error.devirTakas ? error : takasStop(TRANSIENT_FILE_ERRORS.includes(error?.code) ? "kilitli-dosya" : "takas-kesildi", { arsivTasindi: Boolean(entry.takas.sahipsizTasindi) }, error);
         }
         // Yeni yıl canlıda (8b oldu). Kayıt yazılamadıysa diskten tanınır (işaret + devir.years aynı runId — D2 §2); kayıt yazıldıysa (kayıttan sonraki kesinti) devir tamam. Ara durum yok.
         if (companies.archiveOf(company.id, year)?.runId !== entry.runId) {
