@@ -16,7 +16,8 @@
 //   (c) Arşivi Aç'ta şirketi seçimden alan kod: seçim 001'deyken açılan pencere 002'nin arşivini göstermeli (Düzeltilecek Cari bakiyesi 900); seçim 001'de KALMALI.
 //   (d) Vazgeç'ten sonra canlıya / arşive dokunan kod: iki özet bayt bayt aynı.
 //   (e) Sıfırla'da eski 'kaldırıldı' cümlesi: devirli dosyada kilit 31.03.2027 iken sıfırlama 31.12.2026'ya indirir → 'indirildi' cümlesi; 'kaldırıldı' YOK.
-//   (f) 001'de düğmeyi açık bırakan kod: düğme disabled ve sunucunun cümlesi ('İlk şirketin (001) devri yenilenmek istendi').
+//   (f) 001'de düğmeyi durum alanından değil eski kuralla kapatan kod: D4c TUR 3 001'de Devri Yenile'yi açtı (yenile.durum 'hazir') → düğme AÇIK, neden kutusu YOK
+//       (D5 TUR 3, BİLEREK DEĞİŞTİ; önceki beklenti: disabled + 'İlk şirketin (001) devri yenilenmek istendi').
 // Çalıştırma: LANG=tr_TR.UTF-8 node test/e2e/senaryo-d5t2-yenile.mjs   (EKRAN_DIR=<klasör> ekran görüntüleri; DEPO=<eski kod kopyası> eski kodla)
 import "../fixtures/surec-saati-sabah.mjs";
 import fs, { mkdtempSync, writeFileSync } from "node:fs";
@@ -421,13 +422,15 @@ try {
   ok(dataDigest(liveOf(co)) === live3 && fileSha(archiveOf(co)) === arch3, "çakışma: canlı ve arşiv bayt bayt aynı");
   await shot("13b-cakisma");
 
-  // ---------- 001: Devri Yenile pasif + sunucunun cümlesi ----------
+  // ---------- 001: Devri Yenile açık (D4c TUR 3 + D5 TUR 3: düğme arşiv satırının yenile alanından; 001 'hazir') ----------
   await must("seçim 001", api.post("/api/companies/select", { id: "sirket-001" }));
   await fresh(page, `${BASE}/admin.html#devir`);
   await page.waitForSelector(`#adm-devir [data-devir-yenile="${YIL}"]`);
-  ok(await page.$eval(`#adm-devir [data-devir-yenile="${YIL}"]`, node => node.disabled), "001: Devri Yenile pasif");
-  const neden001 = await text(page, "#adm-devir [data-devir-yenile-neden]");
-  ok(neden001.includes("İlk şirketin (001) devri yenilenmek istendi. İlk şirketin dosyası") && !/[.:]{2}/.test(neden001), `001: neden görünür, noktalama tek (${neden001.slice(0, 120)})`);
+  const arsiv001 = await must("001 arşiv durumu", api.get("/api/admin/devir/archives"));
+  const satir001 = (arsiv001.archives || []).find(row => String(row.year) === String(YIL)) || {};
+  ok(satir001.yenile?.durum === "hazir" && satir001.yenile?.mumkun === true, `001: sunucu yenile.durum hazır (${JSON.stringify(satir001.yenile || null)})`);
+  ok(await page.$eval(`#adm-devir [data-devir-yenile="${YIL}"]`, node => !node.disabled), "001: Devri Yenile açık");
+  ok(!(await page.$("#adm-devir [data-devir-yenile-neden]")), "001: neden kutusu yok");
   await shot("14-001");
 
   // ---------- Yetkisiz kullanıcı ----------

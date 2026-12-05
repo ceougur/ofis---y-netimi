@@ -1,0 +1,32 @@
+{
+  "ad": "ana-d1-yenile-yeni-test-ist",
+  "komut": "npm run test:senaryo-d5t2-yenile-252",
+  "commit": "1bbe6a45050f9c42b76592111067285e8f31da98",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T16:00:34.619Z",
+  "sure_sn": 58.6,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 73,
+    "gecen": 73,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/s/464153500745/scratchpad/kanit-d1-e2e/2026-12-05/ana-d1-yenile-yeni-test-ist.log",
+  "klasor": "/dev/shm/ana-d1",
+  "ham_cikti_sha256": "b417d1d5eb5c66ea9a0ec8effe45f5bbce2c0ee576672726962b1c12e2e5a9c4",
+  "ham_cikti_bayt": 5292
+}
