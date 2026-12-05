@@ -9,15 +9,15 @@
   "node": "v22.23.4",
   "cpu": 4,
   "bellek_gb": 16,
-  "basladi": "2026-12-05T11:04:36.243Z",
-  "sure_sn": 22.7,
+  "basladi": "2026-12-05T11:21:22.989Z",
+  "sure_sn": 25.9,
   "cikis_kodu": 0,
   "sinyal": null,
   "zaman_asimi": false,
   "ozet": {
     "bicim": "senaryo",
-    "toplam": 21,
-    "gecen": 21,
+    "toplam": 25,
+    "gecen": 25,
     "basarisiz": 0,
     "iptal": 0,
     "atlanan": 0
@@ -27,6 +27,6 @@
   "basarisiz_testler": [],
   "ham_cikti": "../../../../home/user/ofis---y-netimi/.claude/worktrees/agent-a26d310fbc757d224/docs/kanit/2026-12-05/d5t3-e2e-senaryo-d5t3-b5-eski-UTC.log",
   "klasor": "/dev/shm/d5t3-eski/k",
-  "ham_cikti_sha256": "0dddb68233e7306617e81f64752b0a467b2921c019b2c629a025607c495f5a44",
-  "ham_cikti_bayt": 8809
+  "ham_cikti_sha256": "7fca014bf5275dcbfbdfbd7af64a46932031f23e5d7b39572eed982abc31af8c",
+  "ham_cikti_bayt": 11449
 }

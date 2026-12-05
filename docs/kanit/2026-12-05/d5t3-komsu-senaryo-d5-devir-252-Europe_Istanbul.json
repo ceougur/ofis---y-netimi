@@ -1,0 +1,32 @@
+{
+  "ad": "d5t3-komsu-senaryo-d5-devir-252-Europe_Istanbul",
+  "komut": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-d5-devir-252.mjs",
+  "commit": "461b7fe89363878d36fa6cdf9962fba017b4abcc",
+  "dal": "worktree-agent-a26d310fbc757d224",
+  "kirli": 8,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T11:22:14.882Z",
+  "sure_sn": 37.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 76,
+    "gecen": 76,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-05/d5t3-komsu-senaryo-d5-devir-252-Europe_Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a26d310fbc757d224",
+  "ham_cikti_sha256": "7cc894f5de786f136a060798258a56dbe238abba104765b5d87b37c34e385572",
+  "ham_cikti_bayt": 8043
+}

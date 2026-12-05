@@ -9,15 +9,15 @@
   "node": "v22.23.4",
   "cpu": 4,
   "bellek_gb": 16,
-  "basladi": "2026-12-05T11:04:59.104Z",
-  "sure_sn": 21,
+  "basladi": "2026-12-05T11:21:49.013Z",
+  "sure_sn": 25.7,
   "cikis_kodu": 0,
   "sinyal": null,
   "zaman_asimi": false,
   "ozet": {
     "bicim": "senaryo",
-    "toplam": 21,
-    "gecen": 21,
+    "toplam": 25,
+    "gecen": 25,
     "basarisiz": 0,
     "iptal": 0,
     "atlanan": 0
@@ -27,6 +27,6 @@
   "basarisiz_testler": [],
   "ham_cikti": "../../../../home/user/ofis---y-netimi/.claude/worktrees/agent-a26d310fbc757d224/docs/kanit/2026-12-05/d5t3-e2e-senaryo-d5t3-b5-eski-Europe_Istanbul.log",
   "klasor": "/dev/shm/d5t3-eski/k",
-  "ham_cikti_sha256": "4acf568bc593390e6c39aa980eaf0ba0d026277ec1d4ecde793531b1713aa6ca",
-  "ham_cikti_bayt": 9110
+  "ham_cikti_sha256": "8ad2e7966be1a4aefa279845792ab50e82e2b8b783c8bdd77a71c32d3a4b9c5c",
+  "ham_cikti_bayt": 11629
 }
