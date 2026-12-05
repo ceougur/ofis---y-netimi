@@ -1,0 +1,38 @@
+{
+  "ad": "d4c3-v251-taban-utc",
+  "komut": "node --test test/devir-d4c3-v251.test.mjs",
+  "commit": "fddd92c56f409d048f374d23ae3628d01a1443df",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 9,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T07:40:36.454Z",
+  "sure_sn": 6.1,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 4,
+    "gecen": 3,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4c TUR 3 — İş 5 (a): v2.5.1'in GERÇEK verisinde (001 + 002) devir → Devri Yenile → Devri Geri Al › 001: Devri Yenile → Bitir → yeniden başlatmada uygulanır; açılışlar kâhinle AYNI, Mutabakat yeşil",
+      "konum": "test/devir-d4c3-v251.test.mjs:137:3",
+      "hata": "yenile: 409 {\"ok\":false,\"error\":\"İlk şirketin (001) devri yenilenmek istendi. İlk şirketin dosyası programın ortak dosyasıdır; devri yenilemek iki dosyanın programı yeniden başlatırken birlikte değişmesini ister, bu sürümde yalnız ikinci şirket ve sonrası yenilenir. Yapılacaklar: (1) Düzeltme çok gerekliyse Devri Geri Al ile devri geri alıp Aralık'ı düzeltin ve devri yeniden yapın. (2) Ya da düzeltmeyi yeni yılda düzeltme kaydıyla girin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.\",\"code\":\"yenile:yenile-001\",\"ileti\":{\"kod\":\"yenile:yenile-001\",\"seviye\":\"durdurur\",\"baslik\":\"İlk Şirketin · 409 !== 200 (beklenen 200, gelen 409)"
+    }
+  ],
+  "ham_cikti": "../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4c3/kanit/2026-12-05/d4c3-v251-taban-utc.log",
+  "klasor": "/dev/shm/d4c3-taban/kod",
+  "ham_cikti_sha256": "c00b4a315159a02a3a109e39a42e45e8dfb71055ea82c36db3c86bc8b474b14a",
+  "ham_cikti_bayt": 3827
+}
