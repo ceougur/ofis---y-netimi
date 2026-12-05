@@ -1,6 +1,6 @@
 # KİLİT TUR 4b-3 — rapor
 
-SÜREN KOŞU: yapım aşaması listesi (05:35'ten) → kâhin cari / defter iki TZ → sürücü (yeni + taban); hız ölçümü 3 (ÖZEL kilit). Ham çıktı not defteri kilit4b3/kahin, kilit4b3/hiz
+SÜREN KOŞU: muhasebe sürücüsü (yeni + taban, 11 + 11 parça, iki TZ; 06:22'den). Ham çıktı not defteri kilit4b3/kahin, kilit4b3/hiz
 
 Taban t252-k4b3-taban (3905bf94b). Dal claude/ajan-252-kilit4b3. Kod commit'leri d928c3399 (BM 1), bd3368dfb (BM 2), 961214aba (hız: tembel pay haritası). Kanıt docs/kanit/2026-12-05/kilit4b3-*.
 
@@ -83,7 +83,13 @@ Son koşular: kilit4b3-son-yeni-utc / -ist 38 / 38, kilit4b3-son-taban-utc / -is
 W2 ("payı olmayan ≤K belgeye de ayır — iki tarafa aynı tutar") EŞDEĞER: iki belgesi ≤K mahsupta tek borç sırası iki tarafa HEP aynı tutarı yazar (0. adımın iki taraflı yolu close(a, take) + close(b, take)); tek ≤K belgede take = o belgenin payı — gözlenebilir fark üretecek geçerli veri yok. Toplam: yeni 12 / 12, 4b-2 15 / 15, eski 41 / 41. Mutasyon 961214a'dan (tembel harita) ÖNCE koşuldu; o commit mutantların satırlarına dokunmaz.
 
 ## 6. Kâhin (İş 9) ve yapım aşaması listesi (İş 7)
-KAHIN-BOLUMU
+- **Yapım aşaması listesi (İş 7)**: `test/bagimsiz/cari/kos.mjs --yapim-asamasi-yaz` (UTC; kanıt kilit4b3-yapim-yaz.*, fark dökümü kilit4b3-yapim-fark.txt). Eski 611 kayıt → yeni 611 kayıt: YENİ 0, KAPANAN 0, DEĞERİ
+  DEĞİŞEN 0; PAKETİ DEĞİŞEN 2 (d64-c5c-s260-yeni-kart-siniri SA / SD gecikmiş — üreticinin bilinen kusuru: kural metnindeki S92 / S93 yüzünden 'Ç5-B tur 2' verir; SE2'nin elle 'Ç5-C' etiketi ve notu
+  GERİ KONDU, program değeri 70000 / 60000 aynı). Etiketler geri konunca dosya commit'tekiyle bayt bayt AYNI → dosya değişmedi, commit yok. AYRIŞTIRILMADI 0. 'KİLİT TUR 4b-2' ve 'Kilit paketi'
+  paketli kayıt: eskide de yenide de 0 (paket adları listede tanımlı, kaydı yok) — kapanacak / nedenlenecek kayıt yok. Üreticinin çıkışı 1 (karşılaştırma farkları — listenin kendisi; kanit 'özet yok').
+- **Kâhin ↔ program** (`npm run test:kahin-cari`, `npm run test:kahin-defter`): cari 29.806 / 29.806 UTC + İstanbul; defter 187 / 187 UTC + İstanbul (kanıt kilit4b3-kahin-*). Yapım listesiyle
+  karşılaştırma uyumlu (liste değişmedi). YENİ FARK YOK → PROGRAM BULGUSU / KÂHİN ŞÜPHESİ ayrıştırması gerekmedi.
+SURUCU-BOLUMU
 
 ## 7. Hız (İş 10) — temiz-100k (1.484 cari, 102.295 cari satırı, 33.602 fatura, 13.992 kart), K 31.12.2026, bugün 10.01.2027; ABBA, ÖZEL ölçüm kilidi
 Ölçüm betiği docs/kanit/2026-12-05/kilit4b3-hiz-olc-k4b3.mjs.txt (taban kopyası ve yeni ağaç aynı hazır verinin TAZE kopyasında; hazırlık: hiz20'nin devir-hiz-hazirlik betiği — taslak sil + KDV mahsubu; ölçüm `flock -x` özel kilit; satırın 1 dk yükü > 2 ise GEÇERSİZ). Değişen yollar: Açık Faturalar (tek borç sırası), taksit / fatura / cari kartı (kart hedefi + kuyruk), kilitli YAZIM bağlı iade (retarget / ownTarget — yeni sorgular), kilitli YAZIM kart tahsilatı düzenle (syncOwnCard → ownTarget), devir ön izlemesi / Devri Uygula (plan okuyucusu), devirli okumalar (Vade Takip, takvim / zil, cari kartı).
