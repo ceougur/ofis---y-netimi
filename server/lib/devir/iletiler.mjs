@@ -877,6 +877,15 @@ const DEVIR_YENILE_NEDENLERI = Object.freeze({
     nereye: DEVIR_TARGETS.yilSonuDevri,
     guvence: "Şirketin verisi ve arşivi yenilemeden önceki hâlinde",
   }),
+  // 2.5.2 D4c TUR 4 (İş 2 — BM-D5T3-1 (3)): takas dosya kullanımı DIŞINDA bir nedenle kesildi (ör. hedef klasör dolu, dosya bulunamadı) — önceden 'Devir Dosyası Kullanımda' gösteriliyordu.
+  "takas-kesildi": () => ({
+    baslik: "Yenileme Yerine Konurken Kesildi",
+    neOldu: "Yenilenmiş arşiv ve yeni yıl dosyası yerine konurken beklenmeyen bir dosya sorunu çıktı ve takas tamamlanamadı",
+    neden: "Yarım kalan takas uygulanmaz; şirket ve arşivi yenilemeden önceki hâlinde bırakıldı",
+    neYapmali: ["Devri Yenile'yi yeniden başlatın", "Sorun sürerse Yönetim › Sistem › Mutabakat Testi'ni çalıştırın ve sonucunu destek ekibine iletin"],
+    nereye: DEVIR_TARGETS.yilSonuDevri,
+    guvence: "Şirketin verisi ve arşivi yenilemeden önceki hâlinde",
+  }),
   beklenmeyen: () => ({
     baslik: "Beklenmeyen Hata",
     neOldu: "Devri Yenile beklenmeyen bir hata yüzünden tamamlanamadı",

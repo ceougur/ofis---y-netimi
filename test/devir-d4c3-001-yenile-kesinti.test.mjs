@@ -82,7 +82,8 @@ describe("D4c TUR 3 — 001 Devri Yenile kesme noktaları: YA önceki çift YA y
       if (kind === "kes") {
         assert.equal(cut.result.state, state, JSON.stringify(cut.result.nedenler || []).slice(0, 400));
         if (state === "stopped") {
-          assert.equal(cut.result.nedenler[0].kod, "yenile:kilitli-dosya", JSON.stringify(cut.result.nedenler).slice(0, 400));
+          // 2.5.2 D4c TUR 4 (İş 2 — BM-D5T3-1 (3)): takas kancası dosya kullanımı DEĞİL — önceden yanlış nedenle 'yenile:kilitli-dosya' bekleniyordu.
+          assert.equal(cut.result.nedenler[0].kod, "yenile:takas-kesildi", JSON.stringify(cut.result.nedenler).slice(0, 400));
           // Aynı süreçte önceki çift (yeniden başlatma gerekmez); bakım kipi kalktı.
           assert.equal(stateOf(cut, cut.side.server.app), "onceki");
           assert.equal((await must("bakım", cut.side.api.get("/api/admin/maintenance"))).active.length, 0);
