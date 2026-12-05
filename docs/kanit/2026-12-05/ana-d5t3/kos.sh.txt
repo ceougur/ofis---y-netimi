@@ -1,0 +1,25 @@
+#!/bin/bash
+# ANA OTURUM — D5 TUR 3 yeniden koşusu (t252-snm8, iki TZ) + eski kod kırmızısı (t252-d5t3-taban, yeni testler kopyalanarak — ders 51) + kılavuz PDF denetimi.
+SP=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad; K=$SP/ana-d5t3; R=/dev/shm/ana-snm7; E=/dev/shm/ana-d5t3-eski; V=/dev/shm/ana-v251
+export PLAYWRIGHT_BROWSERS_PATH=$SP/pw-1194 HUKUK_LICENSE_URL=http://127.0.0.1:9 LANG=tr_TR.UTF-8 TMPDIR=/dev/shm/ana-d5t3-tmp
+mkdir -p $TMPDIR $K/kanit || exit 1
+[ "$(git -C $R rev-parse HEAD)" = "$(git -C /home/user/ofis---y-netimi rev-parse t252-snm8)" ] || { echo "ağaç snm8 değil"; exit 1; }
+k() { local ad=$1; shift; ( cd $R && bash $SP/yuk-kilit.sh timeout -k 5 1500 node tools/kanit.mjs kos $ad -- "$@" ) > $K/kanit/$ad.out 2>&1; echo "$ad çıkış $? · $(grep -a '\[kanit\]' $K/kanit/$ad.out | tail -1 | cut -c1-200)" >> $K/ozet.txt; }
+echo "BAŞLADI $(date -u +%H:%M:%S) · yük $(cut -d' ' -f1-3 /proc/loadavg)" > $K/ozet.txt
+for tz in UTC Europe/Istanbul; do t=${tz//\//_}; export TZ=$tz
+  k d5t3-saf-$t node --test --test-reporter=tap test/devir-d5-saf.test.mjs test/devir-d5t2-saf.test.mjs test/devir-d5t3-saf.test.mjs
+  for s in senaryo-d5t3-001 senaryo-d5t3-bekleme senaryo-d5t3-b5 senaryo-d5t2-yenile; do k $s-$t node --disable-warning=ExperimentalWarning test/e2e/$s.mjs; done
+  D5_V251=$V k senaryo-d5t3-v251-$t node --disable-warning=ExperimentalWarning test/e2e/senaryo-d5t3-v251.mjs
+done
+export TZ=Europe/Istanbul
+# kılavuz PDF (ders 42): kaynak HTML ile PDF aynı adayda
+( cd $R && bash $SP/yuk-kilit.sh timeout -k 5 900 node docs/kilavuz/pdf-denetle.mjs ) > $K/kanit/pdf-denetle.out 2>&1; echo "pdf-denetle çıkış $? · $(tail -2 $K/kanit/pdf-denetle.out | tr '\n' ' ' | cut -c1-200)" >> $K/ozet.txt
+k kilavuz-metin-Istanbul npm run test:kilavuz-metin
+# eski kod kırmızısı: taban (D5 TUR 3 öncesi) + YENİ testler
+rm -rf $E && mkdir -p $E && git -C /home/user/ofis---y-netimi archive t252-d5t3-taban client server test tools package.json docs/kilavuz | tar -x -C $E && ln -s /home/user/ofis---y-netimi/node_modules $E/node_modules || exit 1
+for f in test/devir-d5t3-saf.test.mjs test/e2e/senaryo-d5t3-001.mjs test/e2e/senaryo-d5t3-bekleme.mjs test/e2e/senaryo-d5t3-b5.mjs; do cp $R/$f $E/$f || exit 1; done
+ke() { local ad=$1; shift; ( cd $E && bash $SP/yuk-kilit.sh timeout -k 5 1500 "$@" ) > $K/kanit/$ad.out 2>&1; echo "$ad çıkış $? · $(grep -aE '^# (tests|pass|fail)|✗|GEÇTİ|BAŞARISIZ|[0-9]+ ?/ ?[0-9]+' $K/kanit/$ad.out | tail -4 | tr '\n' ' ' | cut -c1-240)" >> $K/ozet.txt; }
+ke eski-d5t3-saf node --test --test-reporter=tap test/devir-d5t3-saf.test.mjs
+for s in senaryo-d5t3-001 senaryo-d5t3-bekleme senaryo-d5t3-b5; do ke eski-$s node --disable-warning=ExperimentalWarning test/e2e/$s.mjs; done
+rm -f $E/node_modules; rm -rf $E /dev/shm/ana-d5t3-tmp
+echo "BİTTİ $(date -u +%H:%M:%S)" >> $K/ozet.txt
