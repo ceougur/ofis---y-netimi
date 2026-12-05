@@ -621,7 +621,12 @@ export function buildDevirPlan(facts, { option = "borc-alacak" } = {}) {
       const offset = link.table === "invoice_offsets" && offsetKind.has(link.rowId) ? { mahsup: offsetKind.get(link.rowId) } : {};
       // 2.5.2 D4a TUR 5 (İş 3): evrağın fatura bağı açık kaleme yönelse de arşivdeki faturanın künyesini taşır (ekran "Arşiv <yıl> · Fatura No …" — apply.mjs 9b başvurusu).
       const archiveOf = link.table === "cheques" ? { arsiv: { yil: year, no: doc?.number || "", tarih: doc?.date || link.docDate || "" } } : {};
-      return openKeys.has(key)
+      // 2.5.2 D4a TUR 14 (BM-K4B4-1 (4) 'BM-K4B4-DEVIR'; durum #13): taksit kartının fatura bağı (plans.invoice_id) devir KALEMİNE yönelmez — kart faturanın taşıdığı kalanı kendisi
+      // taşır (kart → net pay), kalem bir cari satırıdır, fatura değildir: Mutabakat 'Fatura ↔ taksit kartı bağı' (invoice:plan) kalem kimliğini fatura bulamayıp devri durduruyordu
+      // (K'den önce kesilmiş taksitli faturaya K'den SONRA bağlı iade yazılınca fatura açık kalem anahtarı olur; iadesiz / ≤K iadede bağ zaten arşiv başvurusuydu). Bağ, kalemli
+      // faturada da arşiv başvurusu olur ('' + arşivdeki faturanın künyesi) — iadesiz durumla AYNI biçim. Yeni yılda iade ↔ kart yolu asıl faturayı (arşivde) okuyamadığından bağın
+      // kaleme yönelmesinin işlevi yoktu (routes/invoices.mjs: asıl faturanın plan_id'si). Öbür tabloların bağları (iade → asıl fatura, tahsilat, mahsup, evrak) AYNEN kaleme.
+      return openKeys.has(key) && link.table !== "plans"
         ? { tablo: link.table, satir: link.rowId, alan: link.field, tarih: link.date, eskiHedef: target, yeniHedef: `devir-${year}-kalem-${key}`, tur: "acik-kalem", ...archiveOf, ...offset }
         : { tablo: link.table, satir: link.rowId, alan: link.field, tarih: link.date, eskiHedef: target, yeniHedef: "", tur: "arsiv-basvurusu", arsiv: { yil: year, no: doc?.number || "", tarih: doc?.date || link.docDate || "" }, ...offset };
     });
