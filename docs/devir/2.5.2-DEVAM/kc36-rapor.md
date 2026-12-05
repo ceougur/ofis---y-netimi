@@ -1,6 +1,6 @@
 # kc36 — Cari kâhini bakımı 36 + Muhasebe kâhini bakımı 16 (K-D 4) — RAPOR TASLAĞI (adım adım; son hâli ajanın son iletisi)
 
-SÜREN KOŞU: yeni / yeniden bağlanan 28 mutantın hedefli koşusu (scratchpad kc36-ag/arac/mkos.py; çıktı kc36-ag/yeni-mutant1.txt; sınır 2400 s) — kesilirse aynen yeniden koşulur.
+SÜREN KOŞU: yok (05.12.2026 06:50 UTC — bütün koşular bitti; son hâli ajanın son iletisi).
 
 ## Adım 0 — kural başına yorum (koddan önce)
 - Muhasebe: `test/bagimsiz/muhasebe/README.md` "Kâhin bakımı 16 / K-D 4" (İ16-1 … İ16-17).
@@ -17,6 +17,13 @@ SÜREN KOŞU: yeni / yeniden bağlanan 28 mutantın hedefli koşusu (scratchpad 
 - Kâhinin eski hatası (kod sırasında): devri_yenile silinmiş tahsilatı bağ sayıyordu — düzeltildi (README netleşen 5).
 - S-K4B2 dayanağı (adım 0 yorumunda) kaynak dışıydı — düzeltildi; gecikmiş İKİ OKUMA (kararın örneği 400 ↔ kural 550) → SUS + KS36-1.
 
-## Adım 3 — mutantlar (sürüyor)
+## Adım 3 — mutantlar
 - Yeni mutantlar B141 … B150 (22) + B140b yeniden yazıldı (eski metni İ16-13 ile kalktı); eski N27 (M9 "kısmi düşüşte de çakışma" — artık kural) yeniden yazıldı; KD18 / KD2-09 / KD3-04
   bakım 16 kod değişikliğiyle kayan metne yeniden bağlandı (anlam aynı). Toplam 434 mutant.
+
+## Adım 3–5 — öz test, mutasyon, eski kâhin kırmızısı, G3 (BİTTİ)
+- test_model iki TZ **330 / 330** (79cfefd; kanıt `docs/kanit/2026-12-05/kc36-muhasebe-test-model-son-*`).
+- Tam mutasyon 434 mutant, dört parça × iki TZ: UTC p1 / p2'de N11 ve B19 YAŞADI (İ16-1 ile s04 / s130'un kapsamı gitmişti) → yeni test → p1-son / p2-son 109 / 109; İstanbul 4 parça 434 / 434. Yaşayan 0
+  (tablo muhasebe README "Tam mutasyon ve kanıt (bakım 16)").
+- Eski kâhin kırmızısı (UTC): 23 / 329 kırmızı, çıkış 1, nedenler okundu; G3 194 senaryo BEKLENMEYEN 0 (iki TZ).
+- Sorular / BAŞ MİMAR / SONRAKİ SÜRÜME / DENENMEYEN: muhasebe README sonu (KS36-1 gecikmiş 400 ↔ 550; KS36-2 açılışsız carinin türü — uç).
