@@ -1,0 +1,36 @@
+parça 1 başla 09:53:10 yük 2.23 2.57 3.18
+yeni-001-UTC çıkış 0 :: # tests 18 # pass 18 # fail 0 # cancelled 0 # skipped 0  [kanit] snm6-yeni-001-UTC: GEÇTİ · çıkış 0 · 18/18 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit feae49f +1 izlenmeyen · lin
+yeni-b5k1-UTC çıkış 0 :: # tests 2 # pass 2 # fail 0 # cancelled 0 # skipped 0  [kanit] snm6-yeni-b5k1-UTC: GEÇTİ · çıkış 0 · 2/2 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit feae49f +1 izlenmeyen · linu
+yeni-g-UTC çıkış 0 :: # tests 6 # pass 6 # fail 0 # cancelled 0 # skipped 0  [kanit] snm6-yeni-g-UTC: GEÇTİ · çıkış 0 · 6/6 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit feae49f +1 izlenmeyen · linux 6
+yeni-yaris-UTC çıkış 0 :: # tests 1 # pass 1 # fail 0 # cancelled 0 # skipped 0  [kanit] snm6-yeni-yaris-UTC: GEÇTİ · çıkış 0 · 1/1 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit feae49f +1 izlenmeyen · lin
+yeni-v251-UTC çıkış 0 :: # tests 4 # pass 4 # fail 0 # cancelled 0 # skipped 0  [kanit] snm6-yeni-v251-UTC: GEÇTİ · çıkış 0 · 4/4 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit feae49f +1 izlenmeyen · linu
+yeni-001-Europe-Istanbul çıkış 0 :: # tests 18 # pass 18 # fail 0 # cancelled 0 # skipped 0  [kanit] snm6-yeni-001-Europe-Istanbul: GEÇTİ · çıkış 0 · 18/18 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit feae49f +1 izlen
+yeni-b5k1-Europe-Istanbul çıkış 0 :: # tests 2 # pass 2 # fail 0 # cancelled 0 # skipped 0  [kanit] snm6-yeni-b5k1-Europe-Istanbul: GEÇTİ · çıkış 0 · 2/2 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit feae49f +1 izlenm
+yeni-g-Europe-Istanbul çıkış 0 :: # tests 6 # pass 6 # fail 0 # cancelled 0 # skipped 0  [kanit] snm6-yeni-g-Europe-Istanbul: GEÇTİ · çıkış 0 · 6/6 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit feae49f +1 izlenmeye
+yeni-yaris-Europe-Istanbul çıkış 0 :: # tests 1 # pass 1 # fail 0 # cancelled 0 # skipped 0  [kanit] snm6-yeni-yaris-Europe-Istanbul: GEÇTİ · çıkış 0 · 1/1 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit feae49f +1 izlen
+yeni-v251-Europe-Istanbul çıkış 0 :: # tests 4 # pass 4 # fail 0 # cancelled 0 # skipped 0  [kanit] snm6-yeni-v251-Europe-Istanbul: GEÇTİ · çıkış 0 · 4/4 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit feae49f +1 izlenm
+parça 1 bitti 09:54:51 yük 3.54 2.91 3.24
+parça 2 başla 09:54:51 yük 3.54 2.91 3.24
+eski-001-UTC çıkış 1 :: # tests 18 # pass 2 # fail 16 # cancelled 0 # skipped 0  [kanit] başarısız testler (16):
+eski-b5k1-UTC çıkış 1 :: # tests 2 # pass 0 # fail 2 # cancelled 0 # skipped 0  [kanit] başarısız testler (2):
+eski-g-UTC çıkış 1 :: # tests 6 # pass 5 # fail 1 # cancelled 0 # skipped 0  [kanit] başarısız testler (1):
+eski-yaris-UTC çıkış 1 :: # tests 1 # pass 0 # fail 1 # cancelled 0 # skipped 0  [kanit] başarısız testler (1):
+eski-v251-UTC çıkış 1 :: # tests 4 # pass 3 # fail 1 # cancelled 0 # skipped 0  [kanit] başarısız testler (1):
+eski-001-Europe-Istanbul çıkış 1 :: # tests 18 # pass 2 # fail 16 # cancelled 0 # skipped 0  [kanit] başarısız testler (16):
+eski-b5k1-Europe-Istanbul çıkış 1 :: # tests 2 # pass 0 # fail 2 # cancelled 0 # skipped 0  [kanit] başarısız testler (2):
+eski-g-Europe-Istanbul çıkış 1 :: # tests 6 # pass 5 # fail 1 # cancelled 0 # skipped 0  [kanit] başarısız testler (1):
+eski-yaris-Europe-Istanbul çıkış 1 :: # tests 1 # pass 0 # fail 1 # cancelled 0 # skipped 0  [kanit] başarısız testler (1):
+eski-v251-Europe-Istanbul çıkış 1 :: # tests 4 # pass 3 # fail 1 # cancelled 0 # skipped 0  [kanit] başarısız testler (1):
+parça 2 bitti 09:56:16 yük 4.11 3.28 3.34
+parça 3 başla 09:56:16 yük 4.11 3.28 3.34
+komsu-p1-UTC çıkış 0 :: # tests 1197 # pass 1197 # fail 0 # cancelled 0 # skipped 0  [kanit] snm6-komsu-p1-UTC: GEÇTİ · çıkış 0 · 1197/1197 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit feae49f +1 izlenmeyen ·
+komsu-p1-Europe-Istanbul çıkış 0 :: # tests 1197 # pass 1197 # fail 0 # cancelled 0 # skipped 0  [kanit] snm6-komsu-p1-Europe-Istanbul: GEÇTİ · çıkış 0 · 1197/1197 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit feae49f +1 i
+parça 3 bitti 10:19:06 yük 1.12 1.10 1.72
+parça 4 başla 10:19:06 yük 1.12 1.10 1.72
+komsu-p2-UTC çıkış 0 :: # tests 1003 # pass 1003 # fail 0 # cancelled 0 # skipped 0  [kanit] snm6-komsu-p2-UTC: GEÇTİ · çıkış 0 · 1003/1003 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit feae49f +1 izlenmeyen ·
+komsu-p2-Europe-Istanbul çıkış 0 :: # tests 1003 # pass 1003 # fail 0 # cancelled 0 # skipped 0  [kanit] snm6-komsu-p2-Europe-Istanbul: GEÇTİ · çıkış 0 · 1003/1003 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit feae49f +1 i
+parça 4 bitti 10:40:55 yük 3.08 2.48 1.88
+parça 5 başla 10:40:55 yük 3.08 2.48 1.88
+komsu-p3-UTC çıkış 0 :: # tests 1142 # pass 1142 # fail 0 # cancelled 0 # skipped 0  [kanit] snm6-komsu-p3-UTC: GEÇTİ · çıkış 0 · 1142/1142 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit feae49f +1 izlenmeyen ·
+komsu-p3-Europe-Istanbul çıkış 0 :: # tests 1142 # pass 1142 # fail 0 # cancelled 0 # skipped 0  [kanit] snm6-komsu-p3-Europe-Istanbul: GEÇTİ · çıkış 0 · 1142/1142 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit feae49f +1 i
+parça 5 bitti 11:01:17 yük 2.06 3.30 3.43

@@ -1,0 +1,41 @@
+TAP version 13
+# (node:27755) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# B5-ESDEGERLIK {"tz":"UTC","devirsiz":{"acikFaturalar":{"satirlar":["03.01.2027 | TDR2026000000042 | Borç (Alış) | Açık Faturalı Tedarikçi | 10.12.2026 | 720,00 TL | 720,00 TL | 2 gün | 1–30 Gün","20.01.2027 | FIS2026000000001 | Alacak (Satış) | Açık Faturalı Müşteri | 12.12.2026 | 1.200,00 TL | 800,00 TL |  | Vadesi Gelmemiş"],"ozet":[["Açık Alacak","800,00 TL"],["Açık Borç","720,00 TL"]]},"genelBakis":{"openSale":80000,"overdueSale":0,"openPurchase":72000,"overduePurchase":72000,"receivable":100000,"payable":72000},"sirketlerOzeti":{"invoiceOpenSale":80000,"invoiceOpenPurchase":72000,"receivable":100000,"payable":72000},"kasa":{"today":{"in":0,"out":0},"month":{"in":750,"out":0}},"yaslandirma":{"satirlar":["Açık Faturalı Müşteri | 65 | 800,00 TL | 0,00 TL | 0,00 TL | 200,00 TL | 0,00 TL | 200,00 TL |  | 200,00 TL | 1.000,00 TL"],"ozet":[["Vadesi Gelmemiş","800,00 TL"],["1–30 gün","0,00 TL"],["31–60 gün","0,00 TL"],["61–90 gün","200,00 TL"],["90+ gün","0,00 TL"],["Toplam Gecikmiş","200,00 TL"],["Toplam","1.000,00 TL"],["Faturasız Alacak (dilimlere dahil)","200,00 TL"],["Şüpheli Alacak (dilimlere dahil)","0,00 TL"]]}},"devirli":{"acikFaturalar":{"satirlar":["03.01.2027 | TDR2026000000042 | Borç (Alış) | Açık Faturalı Tedarikçi | 10.12.2026 | 720,00 TL | 720,00 TL | 2 gün | 1–30 Gün","20.01.2027 | FIS2026000000001 | Alacak (Satış) | Açık Faturalı Müşteri | 12.12.2026 | 1.200,00 TL | 800,00 TL |  | Vadesi Gelmemiş"],"ozet":[["Açık Alacak","800,00 TL"],["Açık Borç","720,00 TL"]]},"genelBakis":{"openSale":80000,"overdueSale":0,"openPurchase":72000,"overduePurchase":72000,"receivable":100000,"payable":72000},"sirketlerOzeti":{"invoiceOpenSale":80000,"invoiceOpenPurchase":72000,"receivable":100000,"payable":72000},"kasa":{"today":{"in":0,"out":0},"month":{"in":750,"out":0}},"yaslandirma":{"satirlar":["Açık Faturalı Müşteri | 65 | 800,00 TL | 0,00 TL | 0,00 TL | 200,00 TL | 0,00 TL | 200,00 TL |  | 200,00 TL | 1.000,00 TL"],"ozet":[["Vadesi Gelmemiş","800,00 TL"],["1–30 gün","0,00 TL"],["31–60 gün","0,00 TL"],["61–90 gün","200,00 TL"],["90+ gün","0,00 TL"],["Toplam Gecikmiş","200,00 TL"],["Toplam","1.000,00 TL"],["Faturasız Alacak (dilimlere dahil)","200,00 TL"],["Şüpheli Alacak (dilimlere dahil)","0,00 TL"]]}}}
+# Subtest: D4c TUR 3 — B5: devirli dosyada açık fatura özetleri devirsiz eşdeğeriyle aynı
+    # Subtest: Açık Faturalar, Genel Bakış, Şirketler Özeti ve Alacak Yaşlandırma: devirsiz = devirli = elle beklenen
+    ok 1 - Açık Faturalar, Genel Bakış, Şirketler Özeti ve Alacak Yaşlandırma: devirsiz = devirli = elle beklenen
+      ---
+      duration_ms: 1431.871298
+      type: 'test'
+      ...
+    1..1
+ok 1 - D4c TUR 3 — B5: devirli dosyada açık fatura özetleri devirsiz eşdeğeriyle aynı
+  ---
+  duration_ms: 1432.517102
+  type: 'suite'
+  ...
+# K1 {"tz":"UTC","once":{"today":{"in":250,"out":0},"month":{"in":250,"out":0},"balance":50250,"bank":{"in":0,"out":0}},"sonra":{"today":{"in":250,"out":0},"month":{"in":250,"out":0},"balance":50250,"bank":{"in":0,"out":0}}}
+# K1-ERTESI {"tz":"UTC","today":{"in":100,"out":0},"month":{"in":350,"out":0},"balance":50350}
+# Subtest: D4c TUR 3 — K1: 1 Ocak'ta yapılan devirde Genel Bakış 'Bugün' devir açılışını saymaz
+    # Subtest: bugün = K+1: Bugün Giriş yalnız gerçek giriş (250); bakiye ve Bu Ay AYNEN
+    ok 1 - bugün = K+1: Bugün Giriş yalnız gerçek giriş (250); bakiye ve Bu Ay AYNEN
+      ---
+      duration_ms: 1222.003393
+      type: 'test'
+      ...
+    1..1
+ok 2 - D4c TUR 3 — K1: 1 Ocak'ta yapılan devirde Genel Bakış 'Bugün' devir açılışını saymaz
+  ---
+  duration_ms: 1222.28122
+  type: 'suite'
+  ...
+1..2
+# tests 2
+# suites 2
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3033.237561

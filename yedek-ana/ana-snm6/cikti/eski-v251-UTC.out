@@ -1,0 +1,76 @@
+TAP version 13
+# (node:29665) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29665) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# V251-DERS59 {"tz":"UTC","once":{"stok":["Zincir Ürünü Bir|300|1200","Zincir Ürünü İki|6|600"],"pos":["credit|2200","debt|111","debt|1800","debt|2200"]},"kahin":{"stok":["Zincir Ürünü Bir|299|1196","Zincir Ürünü İki|6|600"],"pos":["credit|2200","debt|111","debt|300","debt|1800","debt|2200"]}}
+# Subtest: D4c TUR 3 — İş 5 (a): v2.5.1'in GERÇEK verisinde (001 + 002) devir → Devri Yenile → Devri Geri Al
+    # Subtest: ön koşul: iki şirket şema 63, Mutabakat yeşil; devir açılışları kâhinden FARKLI (ders 59: stok ve cari)
+    ok 1 - ön koşul: iki şirket şema 63, Mutabakat yeşil; devir açılışları kâhinden FARKLI (ders 59: stok ve cari)
+      ---
+      duration_ms: 2.080599
+      type: 'test'
+      ...
+    # Subtest: 002: Devri Yenile (oturumda Aralık düzeltmesi) → Bitir → açılışlar kâhinle AYNI, Mutabakat yeşil
+    ok 2 - 002: Devri Yenile (oturumda Aralık düzeltmesi) → Bitir → açılışlar kâhinle AYNI, Mutabakat yeşil
+      ---
+      duration_ms: 748.653473
+      type: 'test'
+      ...
+    # Subtest: 001: Devri Yenile → Bitir → yeniden başlatmada uygulanır; açılışlar kâhinle AYNI, Mutabakat yeşil
+    not ok 3 - 001: Devri Yenile → Bitir → yeniden başlatmada uygulanır; açılışlar kâhinle AYNI, Mutabakat yeşil
+      ---
+      duration_ms: 4.322774
+      type: 'test'
+      location: '/dev/shm/ana-d4c3-eski/test/devir-d4c3-v251.test.mjs:137:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        yenile: 409 {"ok":false,"error":"İlk şirketin (001) devri yenilenmek istendi. İlk şirketin dosyası programın ortak dosyasıdır; devri yenilemek iki dosyanın programı yeniden başlatırken birlikte değişmesini ister, bu sürümde yalnız ikinci şirket ve sonrası yenilenir. Yapılacaklar: (1) Düzeltme çok gerekliyse Devri Geri Al ile devri geri alıp Aralık'ı düzeltin ve devri yeniden yapın. (2) Ya da düzeltmeyi yeni yılda düzeltme kaydıyla girin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.","code":"yenile:yenile-001","ileti":{"kod":"yenile:yenile-001","seviye":"durdurur","baslik":"İlk Şirketin 
+        
+        409 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 409
+      operator: 'strictEqual'
+      stack: |-
+        yenileBaslat (file:///dev/shm/ana-d4c3-eski/test/fixtures/d4c2-yenile-ortak.mjs:78:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///dev/shm/ana-d4c3-eski/test/devir-d4c3-v251.test.mjs:138:17)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:29665) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# V251-ZINCIR {"tz":"UTC","stok002":2,"cari002":21}
+    # Subtest: Devri Geri Al (002 hemen, 001 yeniden başlatmada) → ikisi de İLK devrin öncesine (göçten sonraki dosya; düzeltmeler gider)
+    ok 4 - Devri Geri Al (002 hemen, 001 yeniden başlatmada) → ikisi de İLK devrin öncesine (göçten sonraki dosya; düzeltmeler gider)
+      ---
+      duration_ms: 1952.287148
+      type: 'test'
+      ...
+    1..4
+not ok 1 - D4c TUR 3 — İş 5 (a): v2.5.1'in GERÇEK verisinde (001 + 002) devir → Devri Yenile → Devri Geri Al
+  ---
+  duration_ms: 7047.490579
+  type: 'suite'
+  location: '/dev/shm/ana-d4c3-eski/test/devir-d4c3-v251.test.mjs:90:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 4
+# suites 1
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7425.765865
+
+[kanit] başarısız testler (1):
+  ✖ D4c TUR 3 — İş 5 (a): v2.5.1'in GERÇEK verisinde (001 + 002) devir → Devri Yenile → Devri Geri Al › 001: Devri Yenile → Bitir → yeniden başlatmada uygulanır; açılışlar kâhinle AYNI, Mutabakat yeşil [test/devir-d4c3-v251.test.mjs:137:3] — yenile: 409 {"ok":false,"error":"İlk şirketin (001) devri yenilenmek istendi. İlk şirketin dosyası programın ortak dosyasıdır; devri yenilemek iki dosyanın programı yeniden başlatırken birlikte değişmesini ister, bu sürümde yalnız ikinci şirket ve sonrası yenilenir. Yapılacaklar: (1) Düzeltme çok gerekliyse Devri Geri Al ile devri geri alıp Aralık'ı düzeltin ve devri yeniden yapın. (2) Ya da düzeltmeyi yeni yılda düzeltme kaydıyla girin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.","code":"yenile:yenile-001","ileti":{"kod":"yenile:yenile-001","seviye":"durdurur","baslik":"İlk Şirketin · 409 !== 200 (beklenen 200, gelen 409)
+
+[kanit] snm6-eski-v251-UTC: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 3/4 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit fddd92c +9 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4

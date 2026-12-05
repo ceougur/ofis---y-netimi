@@ -1,0 +1,113 @@
+{
+  "ad": "snm6-eski-001-Europe-Istanbul",
+  "komut": "node --test --test-concurrency=1 test/devir-d4c3-001-yenile.test.mjs test/devir-d4c3-001-yenile-kesinti.test.mjs",
+  "commit": "fddd92c56f409d048f374d23ae3628d01a1443df",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 9,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T09:55:37.456Z",
+  "sure_sn": 18.9,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 18,
+    "gecen": 2,
+    "basarisiz": 16,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 16 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4c TUR 3 — 001 Devri Yenile kesme noktaları: YA önceki çift YA yenilenmiş çift (yeniden başlatmadan sonra) › hata @ kapat → onceki",
+      "konum": "test/devir-d4c3-001-yenile-kesinti.test.mjs:80:5",
+      "hata": "yenile: 409 {\"ok\":false,\"error\":\"İlk şirketin (001) devri yenilenmek istendi. İlk şirketin dosyası programın ortak dosyasıdır; devri yenilemek iki dosyanın programı yeniden başlatırken birlikte değişmesini ister, bu sürümde yalnız ikinci şirket ve sonrası yenilenir. Yapılacaklar: (1) Düzeltme çok gerekliyse Devri Geri Al ile devri geri alıp Aralık'ı düzeltin ve devri yeniden yapın. (2) Ya da düzeltmeyi yeni yılda düzeltme kaydıyla girin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.\",\"code\":\"yenile:yenile-001\",\"ileti\":{\"kod\":\"yenile:yenile-001\",\"seviye\":\"durdurur\",\"baslik\":\"İlk Şirketin · 409 !== 200 (beklenen 200, gelen 409)"
+    },
+    {
+      "ad": "D4c TUR 3 — 001 Devri Yenile kesme noktaları: YA önceki çift YA yenilenmiş çift (yeniden başlatmadan sonra) › hata @ hazirlik → onceki",
+      "konum": "test/devir-d4c3-001-yenile-kesinti.test.mjs:80:5",
+      "hata": "yenile: 409 {\"ok\":false,\"error\":\"İlk şirketin (001) devri yenilenmek istendi. İlk şirketin dosyası programın ortak dosyasıdır; devri yenilemek iki dosyanın programı yeniden başlatırken birlikte değişmesini ister, bu sürümde yalnız ikinci şirket ve sonrası yenilenir. Yapılacaklar: (1) Düzeltme çok gerekliyse Devri Geri Al ile devri geri alıp Aralık'ı düzeltin ve devri yeniden yapın. (2) Ya da düzeltmeyi yeni yılda düzeltme kaydıyla girin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.\",\"code\":\"yenile:yenile-001\",\"ileti\":{\"kod\":\"yenile:yenile-001\",\"seviye\":\"durdurur\",\"baslik\":\"İlk Şirketin · 409 !== 200 (beklenen 200, gelen 409)"
+    },
+    {
+      "ad": "D4c TUR 3 — 001 Devri Yenile kesme noktaları: YA önceki çift YA yenilenmiş çift (yeniden başlatmadan sonra) › hata @ eski-arsiv → onceki",
+      "konum": "test/devir-d4c3-001-yenile-kesinti.test.mjs:80:5",
+      "hata": "yenile: 409 {\"ok\":false,\"error\":\"İlk şirketin (001) devri yenilenmek istendi. İlk şirketin dosyası programın ortak dosyasıdır; devri yenilemek iki dosyanın programı yeniden başlatırken birlikte değişmesini ister, bu sürümde yalnız ikinci şirket ve sonrası yenilenir. Yapılacaklar: (1) Düzeltme çok gerekliyse Devri Geri Al ile devri geri alıp Aralık'ı düzeltin ve devri yeniden yapın. (2) Ya da düzeltmeyi yeni yılda düzeltme kaydıyla girin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.\",\"code\":\"yenile:yenile-001\",\"ileti\":{\"kod\":\"yenile:yenile-001\",\"seviye\":\"durdurur\",\"baslik\":\"İlk Şirketin · 409 !== 200 (beklenen 200, gelen 409)"
+    },
+    {
+      "ad": "D4c TUR 3 — 001 Devri Yenile kesme noktaları: YA önceki çift YA yenilenmiş çift (yeniden başlatmadan sonra) › hata @ arsiv → onceki",
+      "konum": "test/devir-d4c3-001-yenile-kesinti.test.mjs:80:5",
+      "hata": "yenile: 409 {\"ok\":false,\"error\":\"İlk şirketin (001) devri yenilenmek istendi. İlk şirketin dosyası programın ortak dosyasıdır; devri yenilemek iki dosyanın programı yeniden başlatırken birlikte değişmesini ister, bu sürümde yalnız ikinci şirket ve sonrası yenilenir. Yapılacaklar: (1) Düzeltme çok gerekliyse Devri Geri Al ile devri geri alıp Aralık'ı düzeltin ve devri yeniden yapın. (2) Ya da düzeltmeyi yeni yılda düzeltme kaydıyla girin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.\",\"code\":\"yenile:yenile-001\",\"ileti\":{\"kod\":\"yenile:yenile-001\",\"seviye\":\"durdurur\",\"baslik\":\"İlk Şirketin · 409 !== 200 (beklenen 200, gelen 409)"
+    },
+    {
+      "ad": "D4c TUR 3 — 001 Devri Yenile kesme noktaları: YA önceki çift YA yenilenmiş çift (yeniden başlatmadan sonra) › hata @ kayit → yeni",
+      "konum": "test/devir-d4c3-001-yenile-kesinti.test.mjs:80:5",
+      "hata": "yenile: 409 {\"ok\":false,\"error\":\"İlk şirketin (001) devri yenilenmek istendi. İlk şirketin dosyası programın ortak dosyasıdır; devri yenilemek iki dosyanın programı yeniden başlatırken birlikte değişmesini ister, bu sürümde yalnız ikinci şirket ve sonrası yenilenir. Yapılacaklar: (1) Düzeltme çok gerekliyse Devri Geri Al ile devri geri alıp Aralık'ı düzeltin ve devri yeniden yapın. (2) Ya da düzeltmeyi yeni yılda düzeltme kaydıyla girin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.\",\"code\":\"yenile:yenile-001\",\"ileti\":{\"kod\":\"yenile:yenile-001\",\"seviye\":\"durdurur\",\"baslik\":\"İlk Şirketin · 409 !== 200 (beklenen 200, gelen 409)"
+    },
+    {
+      "ad": "D4c TUR 3 — 001 Devri Yenile kesme noktaları: YA önceki çift YA yenilenmiş çift (yeniden başlatmadan sonra) › ölüm @ kapat → onceki",
+      "konum": "test/devir-d4c3-001-yenile-kesinti.test.mjs:80:5",
+      "hata": "yenile: 409 {\"ok\":false,\"error\":\"İlk şirketin (001) devri yenilenmek istendi. İlk şirketin dosyası programın ortak dosyasıdır; devri yenilemek iki dosyanın programı yeniden başlatırken birlikte değişmesini ister, bu sürümde yalnız ikinci şirket ve sonrası yenilenir. Yapılacaklar: (1) Düzeltme çok gerekliyse Devri Geri Al ile devri geri alıp Aralık'ı düzeltin ve devri yeniden yapın. (2) Ya da düzeltmeyi yeni yılda düzeltme kaydıyla girin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.\",\"code\":\"yenile:yenile-001\",\"ileti\":{\"kod\":\"yenile:yenile-001\",\"seviye\":\"durdurur\",\"baslik\":\"İlk Şirketin · 409 !== 200 (beklenen 200, gelen 409)"
+    },
+    {
+      "ad": "D4c TUR 3 — 001 Devri Yenile kesme noktaları: YA önceki çift YA yenilenmiş çift (yeniden başlatmadan sonra) › ölüm @ hazirlik → onceki",
+      "konum": "test/devir-d4c3-001-yenile-kesinti.test.mjs:80:5",
+      "hata": "yenile: 409 {\"ok\":false,\"error\":\"İlk şirketin (001) devri yenilenmek istendi. İlk şirketin dosyası programın ortak dosyasıdır; devri yenilemek iki dosyanın programı yeniden başlatırken birlikte değişmesini ister, bu sürümde yalnız ikinci şirket ve sonrası yenilenir. Yapılacaklar: (1) Düzeltme çok gerekliyse Devri Geri Al ile devri geri alıp Aralık'ı düzeltin ve devri yeniden yapın. (2) Ya da düzeltmeyi yeni yılda düzeltme kaydıyla girin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.\",\"code\":\"yenile:yenile-001\",\"ileti\":{\"kod\":\"yenile:yenile-001\",\"seviye\":\"durdurur\",\"baslik\":\"İlk Şirketin · 409 !== 200 (beklenen 200, gelen 409)"
+    },
+    {
+      "ad": "D4c TUR 3 — 001 Devri Yenile kesme noktaları: YA önceki çift YA yenilenmiş çift (yeniden başlatmadan sonra) › ölüm @ eski-arsiv → onceki",
+      "konum": "test/devir-d4c3-001-yenile-kesinti.test.mjs:80:5",
+      "hata": "yenile: 409 {\"ok\":false,\"error\":\"İlk şirketin (001) devri yenilenmek istendi. İlk şirketin dosyası programın ortak dosyasıdır; devri yenilemek iki dosyanın programı yeniden başlatırken birlikte değişmesini ister, bu sürümde yalnız ikinci şirket ve sonrası yenilenir. Yapılacaklar: (1) Düzeltme çok gerekliyse Devri Geri Al ile devri geri alıp Aralık'ı düzeltin ve devri yeniden yapın. (2) Ya da düzeltmeyi yeni yılda düzeltme kaydıyla girin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.\",\"code\":\"yenile:yenile-001\",\"ileti\":{\"kod\":\"yenile:yenile-001\",\"seviye\":\"durdurur\",\"baslik\":\"İlk Şirketin · 409 !== 200 (beklenen 200, gelen 409)"
+    },
+    {
+      "ad": "D4c TUR 3 — 001 Devri Yenile kesme noktaları: YA önceki çift YA yenilenmiş çift (yeniden başlatmadan sonra) › ölüm @ arsiv → onceki",
+      "konum": "test/devir-d4c3-001-yenile-kesinti.test.mjs:80:5",
+      "hata": "yenile: 409 {\"ok\":false,\"error\":\"İlk şirketin (001) devri yenilenmek istendi. İlk şirketin dosyası programın ortak dosyasıdır; devri yenilemek iki dosyanın programı yeniden başlatırken birlikte değişmesini ister, bu sürümde yalnız ikinci şirket ve sonrası yenilenir. Yapılacaklar: (1) Düzeltme çok gerekliyse Devri Geri Al ile devri geri alıp Aralık'ı düzeltin ve devri yeniden yapın. (2) Ya da düzeltmeyi yeni yılda düzeltme kaydıyla girin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.\",\"code\":\"yenile:yenile-001\",\"ileti\":{\"kod\":\"yenile:yenile-001\",\"seviye\":\"durdurur\",\"baslik\":\"İlk Şirketin · 409 !== 200 (beklenen 200, gelen 409)"
+    },
+    {
+      "ad": "D4c TUR 3 — 001 Devri Yenile kesme noktaları: YA önceki çift YA yenilenmiş çift (yeniden başlatmadan sonra) › ölüm @ kayit → yeni",
+      "konum": "test/devir-d4c3-001-yenile-kesinti.test.mjs:80:5",
+      "hata": "yenile: 409 {\"ok\":false,\"error\":\"İlk şirketin (001) devri yenilenmek istendi. İlk şirketin dosyası programın ortak dosyasıdır; devri yenilemek iki dosyanın programı yeniden başlatırken birlikte değişmesini ister, bu sürümde yalnız ikinci şirket ve sonrası yenilenir. Yapılacaklar: (1) Düzeltme çok gerekliyse Devri Geri Al ile devri geri alıp Aralık'ı düzeltin ve devri yeniden yapın. (2) Ya da düzeltmeyi yeni yılda düzeltme kaydıyla girin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.\",\"code\":\"yenile:yenile-001\",\"ileti\":{\"kod\":\"yenile:yenile-001\",\"seviye\":\"durdurur\",\"baslik\":\"İlk Şirketin · 409 !== 200 (beklenen 200, gelen 409)"
+    },
+    {
+      "ad": "D4c TUR 3 — 001 Devri Yenile kesme noktaları: YA önceki çift YA yenilenmiş çift (yeniden başlatmadan sonra) › UYGULAMA SIRASINDA kesinti (hazırlık dosyası okunamıyor) → önceki çift, dört alanlı cümle, devir.renew_failed izi; ikinci açılış değiştirmez",
+      "konum": "test/devir-d4c3-001-yenile-kesinti.test.mjs:109:3",
+      "hata": "yenile: 409 {\"ok\":false,\"error\":\"İlk şirketin (001) devri yenilenmek istendi. İlk şirketin dosyası programın ortak dosyasıdır; devri yenilemek iki dosyanın programı yeniden başlatırken birlikte değişmesini ister, bu sürümde yalnız ikinci şirket ve sonrası yenilenir. Yapılacaklar: (1) Düzeltme çok gerekliyse Devri Geri Al ile devri geri alıp Aralık'ı düzeltin ve devri yeniden yapın. (2) Ya da düzeltmeyi yeni yılda düzeltme kaydıyla girin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.\",\"code\":\"yenile:yenile-001\",\"ileti\":{\"kod\":\"yenile:yenile-001\",\"seviye\":\"durdurur\",\"baslik\":\"İlk Şirketin · 409 !== 200 (beklenen 200, gelen 409)"
+    },
+    {
+      "ad": "D4c TUR 3 — 001'in Devri Yenile'si: yeniden başlatmada uygulanır, açılışlar devirsiz eşdeğerle aynı (kâhin) › durum yanıtı: 001 arşivi yenilenebilir (yenile.mumkun, neden yok); oturum sürerken 'suruyor' + iş kimliği",
+      "konum": "test/devir-d4c3-001-yenile.test.mjs:58:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + undefined"
+    },
+    {
+      "ad": "D4c TUR 3 — 001'in Devri Yenile'si: yeniden başlatmada uygulanır, açılışlar devirsiz eşdeğerle aynı (kâhin) › oturumda düzeltme canlıya ve arşive dokunmaz; Bitir → done + yeniden başlatma uyarısı; canlı yeniden başlatmaya kadar AYNEN, hazırlık yenile alanlı",
+      "konum": "test/devir-d4c3-001-yenile.test.mjs:70:3",
+      "hata": "yeni Aralık faturası: 409 {\"ok\":false,\"error\":\"Fatura 20.12.2026 tarihli; bu şirketin 2026 yılı 31.12.2026 tarihinde yıl sonu devriyle arşive ayrıldı. 31.12.2026 ve öncesinin kayıtları arşivdedir ve değiştirilemez; yeni yılın açılış bakiyeleri bu kayıtlardan hesaplandı (dönem kilidi açılsa da bu kural sürer). Yapılacaklar: (1) Kaydı 01.01.2027 ya da sonraki bir tarihle girin. (2) 2026 yılında düzeltme gerekiyorsa yönetici Yıl Sonu Devri'nden Devri Yenile ile devri yeniden yapmalı. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.\",\"code\":\"devir-closed\",\"devirBase\":\"2026-12-31\",\"ileti\":{\"kod\":\"devir-closed · 409 !== 200 (beklenen 200, gelen 409)"
+    },
+    {
+      "ad": "D4c TUR 3 — 001'in Devri Yenile'si: yeniden başlatmada uygulanır, açılışlar devirsiz eşdeğerle aynı (kâhin) › yeniden başlatma: yeni yılın açılışları, bağ ve cari bakiyeleri kâhinle BİREBİR; iz, sonuç, kip kalktı; ikinci açılış hiçbir şeyi değiştirmez",
+      "konum": "test/devir-d4c3-001-yenile.test.mjs:100:3",
+      "hata": "Cannot read properties of null (reading 'ok')"
+    },
+    {
+      "ad": "D4c TUR 3 — 001 Yenile: Vazgeç / başlatma redleri › Vazgeç: canlı ve arşiv BAYT BAYT aynı, hazırlık yok, kip kalktı",
+      "konum": "test/devir-d4c3-001-yenile.test.mjs:153:3",
+      "hata": "yenile: 409 {\"ok\":false,\"error\":\"İlk şirketin (001) devri yenilenmek istendi. İlk şirketin dosyası programın ortak dosyasıdır; devri yenilemek iki dosyanın programı yeniden başlatırken birlikte değişmesini ister, bu sürümde yalnız ikinci şirket ve sonrası yenilenir. Yapılacaklar: (1) Düzeltme çok gerekliyse Devri Geri Al ile devri geri alıp Aralık'ı düzeltin ve devri yeniden yapın. (2) Ya da düzeltmeyi yeni yılda düzeltme kaydıyla girin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.\",\"code\":\"yenile:yenile-001\",\"ileti\":{\"kod\":\"yenile:yenile-001\",\"seviye\":\"durdurur\",\"baslik\":\"İlk Şirketin · 409 !== 200 (beklenen 200, gelen 409)"
+    },
+    {
+      "ad": "D4c TUR 3 — 001 Yenile: Vazgeç / başlatma redleri › bekleyen başka 001 hazırlığı varken: 409 yenile:bekleyen-hazirlik (dört alan); durum yanıtı 'engel'",
+      "konum": "test/devir-d4c3-001-yenile.test.mjs:167:3",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + 'yenile:yenile-001' (beklenen yenile:bekleyen-hazirlik, gelen yenile:yenile-001)"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/ana-snm6/kanit/2026-12-05/snm6-eski-001-Europe-Istanbul.log",
+  "klasor": "/dev/shm/ana-d4c3-eski",
+  "ham_cikti_sha256": "af6bd15151a9126ee104c85fdc7020430aba4c7ce54cf1ccece692551907de99",
+  "ham_cikti_bayt": 29165
+}

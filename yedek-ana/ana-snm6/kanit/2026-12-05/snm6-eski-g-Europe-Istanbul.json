@@ -1,0 +1,38 @@
+{
+  "ad": "snm6-eski-g-Europe-Istanbul",
+  "komut": "node --test --test-concurrency=1 test/devir-d4c3-g.test.mjs",
+  "commit": "fddd92c56f409d048f374d23ae3628d01a1443df",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 9,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T09:55:59.974Z",
+  "sure_sn": 5.7,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 6,
+    "gecen": 5,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4c TUR 3 — G kalanı (Geri Al / Yenile düzeltmeleri) › G1 (d4a6 §21-2) + G2 (d4a6 §21-4): Geri Al sayımı — iki açılış tablosu sayımda, devrin satırları sayılmaz; kart fiyatı değişikliği Ürünler 'değişen' olarak sayılır",
+      "konum": "test/devir-d4c3-g.test.mjs:110:3",
+      "hata": "iki tablo Geri Al sayımında (beklenen true, gelen false)"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/ana-snm6/kanit/2026-12-05/snm6-eski-g-Europe-Istanbul.log",
+  "klasor": "/dev/shm/ana-d4c3-eski",
+  "ham_cikti_sha256": "59a745faeda9f89d2de999b14727bc3da95b9d880c1834bcfcb7158d8b708202",
+  "ham_cikti_bayt": 5802
+}

@@ -1,0 +1,58 @@
+TAP version 13
+# (node:30423) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30423) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4c TUR 3 — iki şirket aynı anda Devri Yenile / Bitir: tek devir kilidi
+    # Subtest: aynı anda iki Yenile (001 + 002, iki sıra × beş tur) → her turda tek oturum; takasın ortasında başka şirketin Yenile / Geri Al'ı reddedilir
+    not ok 1 - aynı anda iki Yenile (001 + 002, iki sıra × beş tur) → her turda tek oturum; takasın ortasında başka şirketin Yenile / Geri Al'ı reddedilir
+      ---
+      duration_ms: 2495.125776
+      type: 'test'
+      location: '/dev/shm/ana-d4c3-eski/test/devir-d4c3-yaris.test.mjs:30:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + 'yenile:yenile-001'
+        - 'yenile:devir-suruyor'
+                  ^
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'yenile:devir-suruyor'
+      actual: 'yenile:yenile-001'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/ana-d4c3-eski/test/devir-d4c3-yaris.test.mjs:45:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..1
+not ok 1 - D4c TUR 3 — iki şirket aynı anda Devri Yenile / Bitir: tek devir kilidi
+  ---
+  duration_ms: 2496.432254
+  type: 'suite'
+  location: '/dev/shm/ana-d4c3-eski/test/devir-d4c3-yaris.test.mjs:29:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 1
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2869.774252
+
+[kanit] başarısız testler (1):
+  ✖ D4c TUR 3 — iki şirket aynı anda Devri Yenile / Bitir: tek devir kilidi › aynı anda iki Yenile (001 + 002, iki sıra × beş tur) → her turda tek oturum; takasın ortasında başka şirketin Yenile / Geri Al'ı reddedilir [test/devir-d4c3-yaris.test.mjs:30:3] — Expected values to be strictly equal: · + actual - expected · + 'yenile:yenile-001' (beklenen yenile:devir-suruyor, gelen yenile:yenile-001)
+
+[kanit] snm6-eski-yaris-Europe-Istanbul: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 0/1 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit fddd92c +9 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
