@@ -1,22 +1,203 @@
-# 2.5.2 D4c TUR 3 — RAPOR (TASLAK; her bölüm yazıldıkça commit + yedek dalı `claude/ajan-252-d4c3`)
+# 2.5.2 D4c TUR 3 — RAPOR (her bölüm yazıldıkça commit + yedek dalı `claude/ajan-252-d4c3`)
 
-Taban `t252-d4c3-taban` = fddd92c56. Tasarım notu `docs/devir/2.5.2-DEVAM/d4c3-tasarim.md`.
+Taban `t252-d4c3-taban` = fddd92c56. Tasarım notu `docs/devir/2.5.2-DEVAM/d4c3-tasarim.md` (koddan önce yazıldı; 001 YENİLE TABLOSU ve NASIL BOZULUR listesi orada — testler o listeden).
 
-SÜREN KOŞU: yok (taslak 05.12.2026).
+SÜREN KOŞU: İş 8 hız ölçümü p1 (002; taban → yeni, ölçüm kilidi ÖZEL; betik not defteri `d4c3/hiz-kos.sh`) — kilit bekleniyor (07:49 UTC'den beri; yük ~5, başka ajanların / ana oturumun parçaları).
 
 ## 0. Değişen gözlenebilir davranışlar (önce → sonra)
 
-1. **Yönetim › Yıl Sonu Devri › Devri Yenile — 001** (yayın kapısı): önce 001'de "Devri Yenile 001'de yapılamaz" iletisiyle reddediliyordu → şimdi 002'deki gibi oturum açılır, Bitir'de
-   düzeltilmiş arşiv yerine konur, yeni yıl dosyası **program yeniden başlatılınca** devreye girer (iş yanıtı `asama: "yeniden-baslatma-bekliyor"`, `sonuc.yenidenBaslatma`; uyarı
-   "Program Yeniden Başlatılınca Uygulanacak" cümleleri). Yeniden başlatmaya kadar 001'e yazma kapalı (bakım). Uygulanamazsa önceki çift kalır + dört alanlı cümle ("Devri Yenileme
-   Program Açılırken Uygulanamadı").
-2. **Yıl Sonu Devri durum yanıtı**: her arşiv satırında `yenile: { mumkun, durum: hazir | suruyor | yeniden-baslatma-bekliyor | engel, neden }` ve kökte `sonYenile` (001'in son
-   yeniden başlatmalı yenilemesinin sonucu). `yenile:yenile-001` kodu KALKTI.
-3. **Raporlar › Açık Faturalar ve Yaşlandırma / Genel Bakış (Açık Alacak, Açık Borç, gecikmiş) / Şirketler Özeti** — devirli dosyada: önce K'de açık kalan faturalar hiç görünmüyordu
-   (0) → şimdi devirsiz eşdeğeriyle aynı (fatura no, tarih, asıl vade, kalan tek borç sırasından).
-4. **Alacak Yaşlandırma** — devirli dosyada: önce devir fatura kalemi "Faturasız Alacak" sütununa düşüyor, faturasız Kasım borcu kayboluyordu (1.000 Faturasız, hepsi Vadesi Gelmemiş)
-   → şimdi devirsizle aynı (fatura 800 Vadesi Gelmemiş, Faturasız 200 61–90 Gün).
+1. **Yönetim › Yıl Sonu Devri › Devri Yenile — 001** (yayın kapısı): önce 001'de "Devri Yenile 001'de yapılamaz" iletisiyle reddediliyordu (409 `yenile:yenile-001`) → şimdi 002'deki gibi oturum açılır,
+   Bitir'de düzeltilmiş arşiv yerine konur, yeni yıl dosyası **program yeniden başlatılınca** devreye girer (iş yanıtı `asama: "yeniden-baslatma-bekliyor"`, `sonuc.yenidenBaslatma`; uyarı
+   "Program Yeniden Başlatılacak"). Yeniden başlatmaya kadar 001'e yazma kapalı (bakım). Açılışta uygulanamazsa önceki çift kalır + dört alanlı cümle ("Devri Yenileme Program Açılırken Uygulanamadı").
+2. **Yıl Sonu Devri durum yanıtı** (`GET /api/admin/devir/archives`): her arşiv satırında `yenile: { mumkun, durum: hazir | suruyor | yeniden-baslatma-bekliyor | engel, neden }` ve kökte `sonYenile`
+   (001'in son yeniden başlatmalı yenilemesinin açılış sonucu). `yenile:yenile-001` kodu KALKTI.
+3. **Raporlar › Açık Faturalar ve Yaşlandırma / Genel Bakış (Açık Alacak, Açık Borç, gecikmiş) / Şirketler Özeti** — devirli dosyada: önce K'de açık kalan faturalar hiç görünmüyordu (0) → şimdi
+   devirsiz eşdeğeriyle aynı (fatura no, tarih, asıl vade, kalan tek borç sırasından).
+4. **Alacak Yaşlandırma** — devirli dosyada: önce devir fatura kalemi "Faturasız Alacak" sütununa düşüyordu (Faturasız 1.000, hepsi Vadesi Gelmemiş) → şimdi devirsizle aynı (fatura 800 Vadesi
+   Gelmemiş, Faturasız 200 61–90 Gün).
 5. **Genel Bakış › Nakit Kasa 'Bugün'** — 1 Ocak'ta yapılan devirde: önce devir kasa açılışı Bugün girişinde sayılıyordu (50.250) → şimdi yalnız gerçek giriş (250); 'Bu Ay' ve bakiye aynen.
-6. **Devri Geri Al ön bilgisi**: sayım listesine iki açılış tablosu eklendi (devrin satırları sayılmadığı için ekranda görünür bir fark yok; kullanıcı satırı ileride olursa sayılır).
+   Kök düzeltme (Kasa ekranının 'Bugün'ü dahil) YAZILMAZ dosyada → §10 yama.
+6. **Devri Geri Al ön bilgisi**: sayım listesine iki açılış tablosu (Ödeme Açılışları, KDV Fatura Açılışları) eklendi; devrin kendi satırları sayılmaz → bugünkü ekranlarda görünür fark yok; kullanıcının
+   sonradan girdiği satır olursa "Devirden Sonra Girilen Kayıtlar" sayımına girer.
+7. **Bakım kapısı**: 002'nin Yenile takası sürerken 001'e gelen Yenile / Geri Al isteği 503 `maintenance` ("Şirket Bakımda") alır (önceden 409 `yenile:yenile-001` maskeliyordu) — D5 için §11.
 
-(Bölümler aşağıda doldurulur.)
+## 1. Değişen dosyalar (yalnız YAZAR listesi)
+
+| Dosya | Ne |
+|---|---|
+| server/routes/devir.mjs | 001 Yenile: `yenile-001` reddi kalktı; Bitir 001'de takas yerine `stageRootDevir` hazırlığı + `yenidenBaslatma`; durum yanıtına `yenile` + `sonYenile`; `bekleyen-hazirlik` reddi; açılış döngüsü `resolveRenewJournalSync` |
+| server/lib/devir/renew.mjs | yenileme günlüğü `yontem: "yeniden-baslatma"`; `resolveRenewJournalSync` (önceki / yenilendi yolları; kayıt ESKİ kayıtla DEĞİŞTİRİLİR) |
+| server/lib/devir/iletiler.mjs | Yenile nedenleri: `bekleyen-hazirlik`, `yeniden-baslatma` (uyarır), `yeniden-baslatma-bekliyor` (uyarır), `hazirlik-uygulanmadi`; `yenile-001` çıktı |
+| server/app.mjs (D4b noktası) | hazırlığın `devir.yenile` alanı: uygulandı → `devir.renew_applied` izi; uygulanamadı → `devir.renew_failed` + `devir.lastSwap` (yenile: true, dört alanlı ileti); bakım izi yalnız yenile işininse silinir |
+| server/lib/company-backups.mjs | `stageRootDevir` / `applyStagedRestore`: hazırlık `devir.yenile`yi taşır, sonuçta döndürür (işaret ilk denemede silinir — iki kez uygulanmaz) |
+| server/lib/devir/open-items.mjs (YENİ) | `devirOpenInvoiceItems` / `hasDevirInvoiceItems` — devir fatura kalemleri openItems biçiminde (kalan tek borç sırasından, asıl vade); devirsiz dosyada tek satırlık yoklama → [] |
+| server/routes/report-center.mjs | Açık Faturalar: devir kalemleri eklenir; Alacak Yaşlandırma: kalem listesine eklenir, faturasız dağılımdan `skip` ile çıkar |
+| server/routes/overview.mjs | invoiceBlock devir kalemlerini sayar (B5); K1: devirli dosyada 'Bugün' `cash().summary(day, day)` (Bu Ay süzgeci) |
+| server/lib/devir/undo.mjs | G1: sayım tablolarına `payment_openings`, `vat_invoice_openings` (`devir_run = ''` süzgeci) |
+| test/devir-d4c3-001-yenile.test.mjs, -001-yenile-kesinti, -b5, -g, -yaris, -v251 (YENİ) | kabul / kesme / eşdeğerlik / yarış / 2.5.1 verisi |
+| test/fixtures/d4c3-ortak.mjs, d4c3-b5-ortak.mjs, d4c3-hiz-olcum.mjs (YENİ) | ortak yardımcılar; hız ölçüm betiği (`.test.mjs` değil — npm test'e girmez) |
+
+YAZILMAYAN (sınır): client/**, invoices.mjs, obligation-*, ledger.mjs (kilidin tek yer işlevi), money-lines.mjs, göçler, mutabakat, kılavuz, tools/**, .github/**.
+
+## 2. TARAMA (değişen işlevlerin çağıranları, uzaklık 2 — Grep)
+
+| Değişen | Uzaklık 1 | Uzaklık 2 | Test |
+|---|---|---|---|
+| routes/devir.mjs Yenile / Bitir / durum yanıtı | `/api/admin/devir/yenile*`, `/archives` (istemci Yıl Sonu Devri — D5 TUR 2; istemci `yenile-001` kodunu OKUMUYOR) | — | devir-d4c3-001-*, devir-d4c2-yenile*, devir-d4c3-yaris, -v251 |
+| app.mjs + company-backups applyStagedRestore / stageRootDevir | açılış (createApp), geri yükleme hazırlığı, devir takası 001, Geri Al 001 | Yönetim › Yedekler › Geri Yükle, güncelleyicinin deneme açılışı | devir-d4b2-*, devir-d4c1-*, geri-yukle desenli testler (komşu listesi), sema-kapisi-bs7 |
+| renew.mjs resolveRenewJournalSync | routes/devir.mjs açılış döngüsü | — | devir-d4c3-001-yenile-kesinti, devir-d4c2-yenile-kesinti |
+| undo.mjs sayım | Geri Al ön bilgi + iş | — | devir-d4c1-*, devir-d4c3-g |
+| overview.mjs invoiceBlock / K1 | `/api/workspace/overview` | `/api/mobil/overview` (mobile.mjs:100), Şirketler Özeti (`/api/companies/report`), istemci hof-overview.js:256 | devir-d4c3-b5, mobil / sirketler desenli testler |
+| report-center acik-faturalar / alacak-yaslandirma | Rapor Merkezi | mobil rapor ucu (alacak-yaslandirma) | devir-d4c3-b5, rapor-merkezi desenli testler |
+| open-items.mjs (yeni) | report-center, overview | yukarıdakiler | aynı |
+
+DEĞİŞMEYEN komşu (bilerek): Nakit Akışı (overview 381 / 429) ve Vade Takip (660) `invoices().openItems`'ı AYNEN kullanır — devir kalemi orada bugün de cari kalemi olarak sayılıyor; eklenirse çift sayım (BİLİNEN SINIR §9).
+Komşu listesi betikle (not defteri `d4c3/komsu-liste.py`, desen + bütün devir testleri + şema kapısı + Şirketler + beş kaynak tarayıcı) — 315 dosya; sonuçlar §6.
+
+## 3. Kırmızı (taban) → yeşil (yeni), iki saat dilimi — kanıt `docs/kanit/2026-12-05/`
+
+| Test | Taban (fddd92c56) UTC / İstanbul | Kırmızının NEDENİ (iletiden okundu — ders 38) | Yeni UTC / İstanbul |
+|---|---|---|---|
+| devir-d4c3-001-yenile + -kesinti (`d4c3-*-001-*`) | 2/18 · 2/18 | `yenile: 409 … İlk şirketin (001) devri yenilenmek istendi … bu sürümde ya…` (eski `yenile-001` reddi) | 18/18 · 18/18 |
+| devir-d4c3-b5 | 0/2 · 0/2 | devirli Açık Faturalar `+ []` (beklenen iki satır); K1 `in: 50250` ≠ `250` | 2/2 · 2/2 (K1 ertesi gün eki §4 — yeniden koşu ayrı kanıt) |
+| devir-d4c3-g | 5/6 · 5/6 | G1 `'iki tablo Geri Al sayımında'` false (taban sayım listesinde yok) | 6/6 · 6/6 |
+| devir-d4c3-yaris | 0/1 · 0/1 | `+ 'yenile:yenile-001'  - 'yenile:devir-suruyor'` | 1/1 · 1/1 |
+| devir-d4c3-v251 | 3/4 · 3/4 | 001 Yenile `409 !== 200` (002 yolu tabanda da yeşil — beklenen) | 4/4 · 4/4 |
+
+G2 / G3 / G4 / G5 / G6 / G7 / G8 / G9 tabanda da YEŞİL (karakterizasyon — bu turda kod değişmedi; tasarım §d kararlarını testle belgeler). Ders 51: düzeltme testte değil; eski kopyaya yeni test + yeni yardımcılar kondu.
+
+## 4. Kabul sayıları
+
+- **001 Yenile** (kâhin: aynı düzeltmeler devirden ÖNCE girilmiş ayrı 001 kurulumunun programın KENDİ devri): yenilemeden önce açılışlar ve cari bakiyeleri kâhinden FARKLI (ön koşul, ders 59); yeniden başlatmadan
+  sonra cari / stok / kdv / bağ / bakiye kâhinle BİREBİR; ikinci açılış değiştirmez; Vazgeç → canlı ve arşiv bayt bayt aynı.
+- **v2.5.1 verisi** (`test/fixtures/d4a6-v251`, şema 54 → 63; 001 ve 002): önce `Zincir Ürünü Bir|300|1200`, POS Müşterisi'nde 300,00 borç yok → kâhin `299|1196` + `debt|300`; iki şirkette
+  Yenile sonrası açılışlar kâhinle aynı, Mutabakat yeşil; Geri Al → iki şirketin mantıksal özeti devir öncesiyle aynı (`V251-ZINCIR` stok 2 / cari 21 her şirkette).
+- **B5 EŞDEĞERLİK TABLOSU** (bugün 05.01.2027; elle beklenen):
+
+| Ekran | Devirsiz | Devirli (önce, taban) | Devirli (yeni) |
+|---|---|---|---|
+| Açık Faturalar satırları | TDR…042 Alış 720 (2 gün, 1–30 Gün) · FIS…001 Satış 1.200 / kalan 800 (Vadesi Gelmemiş) | yok | AYNI iki satır |
+| Açık Alacak / Açık Borç | 800 / 720 | 0 / 0 | 800 / 720 |
+| Genel Bakış openSale / overdueSale / openPurchase / overduePurchase (kuruş) | 80000 / 0 / 72000 / 72000 | 0 / 0 / 0 / 0 | AYNI |
+| Şirketler Özeti invoiceOpenSale / invoiceOpenPurchase | 80000 / 72000 | 0 / 0 | AYNI |
+| Alacak Yaşlandırma (Açık Faturalı Müşteri) | fatura 800 Vadesi Gelmemiş · Faturasız 200 (61–90 Gün) · toplam 1.000 | Faturasız 1.000, hepsi Vadesi Gelmemiş | AYNI (devirsizle) |
+| Cari süzgeci (müşteri) | FIS…001; 800 / 0 | — | AYNI |
+
+- **K1**: 01.01.2027 devir → Bugün Giriş 250 (taban 50.250); Bu Ay ve bakiye (50.250) aynen; banka Bugün 0. Ders 59 ikinci veri (ertesi gün 02.01, giriş 100): Bugün 100, Bu Ay 350, bakiye 50.350
+  ('Bu Ay'ı Bugün diye gösteren yanlış kod 350 verirdi).
+- **Yarış**: iki sıra × beş tur, her turda tam bir 200 + bir 409 `yenile:devir-suruyor`; 002 takası ortasında 001 Yenile / Geri Al → 503 `maintenance`; aynı oturuma ikinci Bitir 409 `yenile:oturum-durumu`.
+- **G**: G1 iki tablo sayımda, devrin satırları 0; G2 fiyat değişince Ürünler `degisen` 1 (ayrı fiyat geçmişi sayımı gerekmez); G9 Sıfırla'dan sonra Geri Al → sonrakiKayit 11 silinen, devir öncesi hâl aynen.
+
+### 001 YENİLE TABLOSU (adım × 002 / 001) — tasarım notu §a'daki tablo AYNEN uygulandı; kesme noktaları:
+
+| Kesme | Hata (aynı süreç) | Ölüm (süreç kesilir) |
+|---|---|---|
+| kapat | önceki çift | önceki çift |
+| hazirlik | önceki çift | önceki çift |
+| eski-arsiv | önceki çift | önceki çift |
+| arsiv | önceki çift | önceki çift |
+| kayit | YENİ çift (açılışta uygulanır) | YENİ çift |
+| uygulama sırasında (bozuk hazırlık) | önceki çift + "Devri Yenileme Program Açılırken Uygulanamadı" + `devir.renew_failed`; ikinci açılış değiştirmez | — |
+
+### NEDEN TABLOSU (Yenile — cümleler AYNEN, `iletiDenetimi` boş; yer Yönetim › Yıl Sonu Devri)
+
+| Kod | Başlık | Ne oldu | Neden | Ne yapmalı | Güvence |
+|---|---|---|---|---|---|
+| bekleyen-hazirlik | Bekleyen Başka Bir İşlem Var | İlk şirkette (001) program yeniden başlatılınca uygulanacak başka bir işlem (yedekten geri yükleme, devir ya da devri geri alma) bekliyor | İlk şirketin dosyası yalnız program yeniden başlarken değiştirilebilir; aynı anda iki değişiklik hazırlanırsa biri öbürünü bozar | Programı yeniden başlatın; bekleyen işlem uygulanınca Devri Yenile'yi yeniden başlatın · Bekleyen işlem bir geri yüklemeyse ve istemiyorsanız Yönetim › Yedekler'den vazgeçebilirsiniz | Verileriniz değişmedi |
+| yeniden-baslatma (uyarır) | Program Yeniden Başlatılacak | “<şirket>” şirketinin <yıl> yılı devri yenilendi; düzeltilmiş arşiv yerine kondu, düzeltilmiş açılışlarla yeni yıl dosyası program yeniden başlarken devreye girer | İlk şirketin (001) dosyası kullanıcı ve oturum bilgileriyle birlikte tutulduğu için çalışırken değiştirilemez; yeniden başlatmaya kadar bu şirkette kayıt girilemez | (istendi) Program birkaç saniye içinde kendiliğinden yeniden başlayacak; sonra yeniden giriş yapın / (istenemedi) Programı kapatıp yeniden açın (bu kurulumda program kendiliğinden yeniden başlayamıyor) · Açılışta Devir Raporu'nu inceleyin ve Mutabakat Testi'ni çalıştırın | Program yeniden başlayana kadar şirketin dosyası yenilemeden önceki hâlinde; yenilemeden önce alınan yedek Yönetim › Yedekler › Devir Yedekleri'nde |
+| yeniden-baslatma-bekliyor (uyarır; durum yanıtı) | Program Yeniden Başlatılınca Uygulanacak | “<şirket>” şirketinde hazırlanmış bir yıl sonu devri işlemi program yeniden başlatılınca uygulanacak | İlk şirketin (001) dosyası yalnız program yeniden başlarken değiştirilebilir; o zamana kadar yeni bir devir işlemi başlatılamaz | Programı yeniden başlatın · Açılışta Yıl Sonu Devri'nde sonucu ve Devir Raporu'nu kontrol edin | Şirketin dosyası program yeniden başlayana kadar değişmez |
+| hazirlik-uygulanmadi | Devri Yenileme Program Açılırken Uygulanamadı | İlk şirketin (001) <yıl> yılı devrinin yenilemesi program açılırken uygulanamadı (yenileme yarıda kesilmiş, program o sırada güncelleniyor ya da hazırlanan dosya okunamıyor olabilir) | Yarım yenileme uygulanmaz; şirket ve arşiv yenilemeden önceki hâline döndü, düzeltme oturumunda yaptıklarınız uygulanmadı | Yıl Sonu Devri'nde Devri Yenile'yi yeniden başlatıp düzeltmeleri yeniden girin · Sorun sürerse destek ekibine haber verin | Şirketin verisi ve arşivi yenilemeden önceki hâlinde; yenilemeden önce alınan yedek Yönetim › Yedekler › Devir Yedekleri'nde |
+| devir-suruyor (değişmedi; artık 001 + 002 yarışında da) | Başka Bir Devir İşlemi Sürüyor | “<şirket>” şirketinde bir devir, devri geri alma ya da devri yenileme işlemi sürüyor | Aynı anda yalnız bir devir işlemi yapılır | Süren işlemin bitmesini bekleyin · Sonra Devri Yenile'yi yeniden başlatın | Verileriniz değişmedi |
+
+### G TABLOSU
+
+| Madde | Kaynak | Sonuç | Kod değişti mi | Test / mutant |
+|---|---|---|---|---|
+| G1 iki açılış tablosu Geri Al sayımında | d4a6 §21-2 | eklendi; devrin satırları 0 | evet (undo.mjs) | g ✓ taban kırmızı · mutant G1 |
+| G2 fiyat geçmişi | d4a6 §21-4 | ürün kartı değişikliği `degisen` 1 → ayrı sayım GEREKMEZ (karar testte) | hayır | g ✓ · mutant G2 |
+| G3 göç 60–63 tabloları geri alınan dosyada | d4a6 §21-1 | şema güncel, tablolar var | hayır | g ✓ · mutant YOK (DENENMEYEN) |
+| G4 devir_role Yenile'de yeniden | d4a6 §21-3 | ilk devirle aynı roller | hayır | g ✓ · mutant G4 |
+| G5 archive_refs numarası Yenile'de | d4a6 §21-5, d4a7 §26 | aynı numara | hayır | g ✓ · mutant G5 |
+| G6 Yenile reddi dört alan (katalog) | d4a6 §21-7 | kodda geçen her neden katalogda | hayır (yeni nedenler katalogda) | g ✓ · mutant G6 |
+| G7 KG-17 net fiş Geri Al → yeniden devir | d4a9 §16 | aynı | hayır | g ✓ · mutant YOK |
+| G8 7a izi Geri Al → yeniden devir / geri yükleme | d4a10 §18, §A a4 | aynı | hayır | g ✓ · mutant YOK |
+| G9 Sıfırla'dan sonra Geri Al | d4a12 §15 (a), §A a3 | devir öncesi hâl aynen | hayır | g ✓ · mutant G9 |
+| G10 Açık Faturalar devirli ↔ devirsiz | §A c | = B5 | evet | b5 |
+| G11 kural farkı fişi yeni yılda — ilk adım | §A d | = K → KODLANMADI (§10 yama) | hayır | — |
+
+## 5. Mutantlar (ayrı kopya `/dev/shm/d4c3-mut/kod`, iki TZ) — (koşu sonrası doldurulur)
+
+## 6. Komşular (İş 7) — (koşu sonrası doldurulur)
+
+## 7. Hız (İş 8) — (koşu sonrası doldurulur)
+
+## 8. KULLANICIYA SORULMALI
+
+Yok — bu turda para / kapama kuralı gerektiren madde çıkmadı (B5'in kalan hesabı mevcut tek borç sırasından; K1 mevcut 'Bu Ay' süzgeci; G maddeleri karakterizasyon).
+
+## 9. DOĞRULANMADI · DENENMEYEN · BİLİNEN SINIRLAR · SONRAKİ SÜRÜME
+
+DOĞRULANMADI
+- İş 5 (c) 1 M satırlı arşivde Devri Yenile: betik yazıldı, KOŞULMADI (görev: 1 M veri üretilmez). Komut: `flock -x -w 3600 <not defteri>/olcum.lock node test/fixtures/d4c3-hiz-olcum.mjs <kod kökü> <1M kopya> 2026-12-31 2027-01-10 <001|002> 3`
+  (OLCUM_PAROLA ortamdan); `yenile.yenileButce10dk` alanı bütçeyi (S-HIZ20-1 = B: 10 dk) okur. Son adayda Uzun Doğrulama'da.
+- Windows'ta dosya kilitli iken 001 hazırlığı (ders 48): adım yeniden denemesi Linux'ta zorlanmış kilitle (kesinti testinin `hata` noktaları); gerçek Windows kilidi CI Windows'ta görülecek.
+- Programın kendiliğinden yeniden başlaması (`requestRestart` gerçek kurulumda): testte kanca; gerçek başlatıcıyla ekran yürüyüşünde (ana oturum).
+
+DENENMEYEN
+- Ön denetimin kilit hesabı mutantı: K KODLANMADI → uygulanamaz (N/A).
+- G3 / G7 / G8 mutantı: bu turda kodu değişmeyen davranışların karakterizasyon testleri; mutant mevcut göç / devir çekirdeğine yazılırdı (YAZILMAZ alan + kapsam dışı). Testler tabanda ve yenide yeşil.
+- İş 6 (Geri Al'ın tek birleşik sayım sorgusu): YAPILMADI (isteğe bağlı; hız ölçümü sayımın bugünkü süresini verir — §7).
+- Tam `npm test` (görev: ana oturumun).
+
+BİLİNEN SINIRLAR
+- Devirli Açık Faturalar'da "Fatura Tutarı" sütunu devredilen tutardır (faturanın K'deki açık kısmı değil, devir kaleminin tutarı — devirsiz tabloda fatura brüt tutarı); B5 testinde iki tablo aynı çıktığı veri: kalemin tutarı = fatura tutarı (1.200). Kısmi ödenmiş faturada devirli satırın tutarı kalan olur.
+- Alıştan iade belgesinin devir kalemi (alacak tarafı yükümlülük) Açık Faturalar'da satış gibi görünür — iade türü yeni yıl dosyasında tutulmuyor.
+- Aynı gün vadeli iki satırın sırası: devirsiz tabloda fatura kimliği, devirli tabloda kalem yazım sırası (ders 31 — toplam değişmez).
+- Nakit Akışı ve Vade Takip (`invoices().openItems`) değişmedi (devir kalemi orada cari kalemi olarak sayılıyor — çift sayım olmasın diye dokunulmadı).
+- Mobil özet (`/api/mobil/overview`) Genel Bakış'ı okur → B5 / K1 mobil özette de görünür (istenen; mobil özet ölçümü ana oturumun ölçüm listesinde).
+- K1 yalnız Genel Bakış'ta; Kasa ekranının 'Bugün'ü kök düzeltmeyi (§10 money-lines yaması) bekler.
+
+SONRAKİ SÜRÜME: yok (bu turda programı etkilemeyen iç husus çıkmadı).
+
+## 10. BAŞ MİMAR KARARI GEREKİYOR — D4a TUR 14'E (yama metinleri; KODLANMADI — dosyalar bu turun YAZAR listesinde değil)
+
+### K — ön denetimin kilit hesabı tek yerden (G11; KİLİT 4b-2'nin lockGuide'ı)
+Neden kodlanmadı: `lockGuide` `server/routes/ledger.mjs` `registerLedgerRoutes` kapanışının içinde (`store`'a bağlı, dışa açık değil; satır ~725–795); ledger.mjs ve "kilidin tek yer işlevi" YAZILMAZ.
+Bugünkü fark: `server/lib/devir/preflight.mjs` `reverseFirst` (satır ~349) kendi kopyası — `lockTo < dayBefore(row.tarih)` ile süzer, `lockSteps` her zaman "kilit geriye alınır" yazar; lockGuide ise
+kilit zaten o günde / gerisindeyse adım yazmaz, fişleri düzelttiği güne göre gruplar ve "en erken X" / "daha geriye alınamaz" cümlesini verir → ön denetim iletisi ile Dönem Kilidi iletisi ayrışabilir.
+Yama:
+1. `server/lib/lock-guide.mjs` (yeni): `export function createLockGuide({ store, previous })` — ledger.mjs 725–795'teki gövde AYNEN taşınır (`postedRuleDiffCorrections`, `correctedThrough`, `voucherNoText`,
+   `devirDay`, `listText`, `tlText`, `iletiMetni`, `DEVIR_TARGETS` içe aktarılır); dönüş `{ earliest, unlock(target), reverse(id) }`.
+2. ledger.mjs: `function lockGuide(previous) { return createLockGuide({ store, previous }); }` (çağıranlar — 798, 938 — değişmez).
+3. `server/lib/devir/plan-reader.mjs` (~520, `facts.kuralFarki`): `kilitPlani: lock ? createLockGuide({ store, previous: lock }).unlock(dayBefore(K)) : null` (iş parçacığında aynı `store`).
+4. preflight.mjs: `reverseFirst(what, lockTo)` → `rule.kilitPlani ? rule.kilitPlani.neYapmali.slice(0, -1) : <bugünkü>`; `lockSteps`'in ilk adımı `rule.kilitPlani` varken onun kilit adımlarından.
+5. Tek tablo testine satır (S-DKK4A-1 = A): kilit yerleri × bir / iki fiş × iki TZ × 2.5.1 verisi — ön denetim cümlesi = Dönem Kilidi cümlesi.
+
+### K1 kök düzeltme — `server/lib/bank/money-lines.mjs` summary SQL (satır ~617–640; YAZILMAZ)
+`todayIn` / `todayOut`, `cashTodayIn` / `cashTodayOut`, `otherTodayIn` / `otherTodayOut` CASE'lerine `monthIn`'deki gibi `${notDevir}` eklenir:
+`… AND date = :day AND kind = 'in'${notDevir} THEN cents END … AS todayIn` (altısı için aynı). Etki: Kasa ekranı 'Bugün' ve bütün `summary()` çağıranları devir açılışını Bugün'de saymaz; sonra
+overview.mjs'teki K1 bloğu (`cash().summary(day, day)`) kaldırılabilir. Test: devir-d4c3-b5 K1 (Kasa ekranının Bugün'ü için bir assert eklenir).
+
+## 11. D5 TUR 2 / D5 TUR 3'E (istemci girdileri)
+
+| Uç | Alan | Örnek yanıt | Cümle |
+|---|---|---|---|
+| GET /api/admin/devir/archives | `archives[].yenile` | `{ "mumkun": true, "durum": "hazir", "neden": null }` | — (düğme etkin) |
+| aynı | `archives[].yenile` (001 hazırlık bekliyor) | `{ "mumkun": false, "durum": "yeniden-baslatma-bekliyor", "neden": { "baslik": "Program Yeniden Başlatılınca Uygulanacak", … } }` | düğmenin altında pasif nedeni |
+| aynı | `archives[].yenile` (bu şirketin oturumu sürüyor) | `{ "mumkun": false, "durum": "suruyor", "neden": { "baslik": "Başka Bir Devir İşlemi Sürüyor", … }, "is": "<iş kimliği>" }` | oturuma dön (`is`) |
+| aynı | `archives[].yenile` (engel: başka şirketin devir işi / 001'de bekleyen hazırlık / şirket bakımda / arşiv seçilemedi / kural farkı) | `{ "mumkun": false, "durum": "engel", "neden": { "baslik": "Bekleyen Başka Bir İşlem Var", … } }` | dört alan (neden kodu metinden değil `neden.baslik`tan gösterilir) |
+| aynı | `sonYenile` | `{ "ok": false, "yil": "2026", "an": "<zaman>", "calisma": "<çalışma kimliği>", "ileti": { "baslik": "Devri Yenileme Program Açılırken Uygulanamadı", … } }`; başarıda `ileti` yok; hiç 001 yenilemesi yoksa `null` | açılışta bildirim (ok: false ise dört alan) |
+| GET /api/admin/devir/yenile/:id (001 Bitir sonrası) | `state: "done"`, `asama: "yeniden-baslatma-bekliyor"`, `sonuc.yenidenBaslatma: { gerekli: true, istendi }`, `uyarilar[]` "Program Yeniden Başlatılacak" | — | istendi'ye göre iki cümle |
+| POST /api/admin/devir/yenile | `yenile:yenile-001` KALKTI; yeni 409 `yenile:bekleyen-hazirlik` | — | dört alan |
+| herhangi 001 isteği, 002 takası sürerken | 503 `maintenance` ("Şirket Bakımda") | — | bakım kapısının bugünkü iletisi |
+
+## 12. CI listesine eklenecek
+Yeni e2e YOK. Yeni sunucu testleri `test/devir-d4c3-*.test.mjs` desenle `npm test`e girer (ci.yml değişmez). `test/fixtures/d4c3-hiz-olcum.mjs` `.test.mjs` değil — koşulmaz.
+
+## 13. Kılavuz metni önerisi (kılavuza YAZILMADI)
+"Yıl Sonu Devri › Devri Yenile — İlk şirkette (001) yenileme bitince program yeniden başlatılır; düzeltilmiş açılışlar yeniden başlatmadan sonra görünür. Yeniden başlatmaya kadar ilk şirkette kayıt
+girilemez. Program kendiliğinden yeniden başlamazsa kapatıp yeniden açın."
+
+## 14. Commit'ler, dal ucu, kuru birleşimler — (sonda doldurulur)
+
+## 15. Ana oturum için yeniden koşu komutları — (sonda doldurulur)

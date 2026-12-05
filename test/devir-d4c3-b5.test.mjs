@@ -94,5 +94,14 @@ describe("D4c TUR 3 — K1: 1 Ocak'ta yapılan devirde Genel Bakış 'Bugün' de
     // Şirketler Özeti aynı kaynaktan.
     const summary = await must("şirketler özeti", side.api.get(`/api/companies/report?ids=${encodeURIComponent(company)}`));
     assert.ok(summary.rows.find(row => row.id === company));
+    // DERS 59 (ikinci veri): 1 Ocak'ta 'Bugün' ile 'Bu Ay' aynı gündür — 'Bugün'ü 'Bu Ay'dan okuyan yanlış kod da 250 verirdi. Ertesi gün (02.01) yeni giriş 100:
+    // doğru Bugün 100 / Bu Ay 350; 'Bu Ay'ı Bugün diye gösteren kod 350 verir.
+    side.server.clock.set("2027-01-02T10:00:00+03:00");
+    await must("02.01 kasa girişi", side.api.post(at("/api/workspace/cash", company), { kind: "in", amount: "100", date: "2027-01-02", description: "Ertesi gün girişi" }));
+    const nextDay = (await must("genel bakış (02.01)", side.api.get(at("/api/workspace/overview", company)))).cash;
+    console.log(`K1-ERTESI ${JSON.stringify({ tz: process.env.TZ || "", today: nextDay.today, month: nextDay.month, balance: nextDay.balance })}`);
+    assert.deepEqual(nextDay.today, { in: 100, out: 0 }, "02.01 Bugün yalnız o günün girişi");
+    assert.deepEqual(nextDay.month, { in: 350, out: 0 }, "Bu Ay 250 + 100 (devir açılışı yok)");
+    assert.equal(nextDay.balance, 50350);
   });
 });
