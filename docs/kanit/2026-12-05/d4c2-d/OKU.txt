@@ -1,0 +1,9 @@
+2.5.2 D4c TUR 2 — D (D5 TUR 2'nin sunucu girdileri) kanıtı (05.12.2026)
+
+taban-d-UTC.txt: tabanda (t252-d4c2-taban, /dev/shm/d4c2-eski/kod; yalnız yeni test kopyalandı) test/devir-d4c2-d5-girdileri.test.mjs: tests 6, fail 6 (çıkış 1).
+  Nedenler: arsiv-bilgi ve rapor uçları 404 "Endpoint bulunamadı"; çekte collection.archive yok; arşiv örneğinde yazma bayrakları açık; seçicide devirKalemleri yok;
+  devir yedeğinde title yok.
+yeni-d-UTC.txt: yeni kod, aynı dosya: tests 6, pass 6 (çıkış 0).
+yeni-d-komsu-Istanbul.txt: yeni kod, Europe/Istanbul: D testi + arşiv (d2-arsiv, arşiv WAL, göç kesintisi, d5-saf, mesaj arşivi), çek tahsile ver (banka-220 dört dosya, ux18),
+  evrak künyesi (d4a7, d4a4), Geri Al (d4c1), devir yedeği (d2-yedek): tests 213, pass 213 (çıkış 0).
+Komut: TMPDIR=/dev/shm/d4c2-tmp TZ=<UTC|Europe/Istanbul> HUKUK_LICENSE_URL=http://127.0.0.1:9 timeout 900 node --test <dosyalar>

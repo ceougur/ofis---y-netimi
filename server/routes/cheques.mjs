@@ -81,6 +81,19 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
     FROM cheques c LEFT JOIN users u ON u.id = c.created_by LEFT JOIN accounts a ON a.id = c.account_id AND a.deleted_at IS NULL
       LEFT JOIN accounts e ON e.id = c.endorse_account_id AND e.deleted_at IS NULL LEFT JOIN plans p ON p.id = c.plan_id AND p.deleted_at IS NULL`;
   const party = cheque => cheque.accountName || cheque.drawer || "—";
+  // 2.5.2 D4c TUR 2 (D (2); d5-rapor §11-2): devrin yeni yıla taşıdığı tahsil kaydının arşiv künyesi (archive_refs — devir 6b; yıl + arşivdeki tahsil fişinin numarası ve günü). Devirsiz dosyada
+  // tablo boş ya da yok → null (yanıt değişmez). Yalnız tahsildeki evrakta, dizinli tek satır okuması.
+  let refsTable = null;
+  const archiveRefOf = collectionId => {
+    refsTable ??= Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'archive_refs'"));
+    if (!refsTable || !collectionId) return null;
+    const ref = store.get("SELECT year, doc_no AS no, doc_date AS tarih FROM archive_refs WHERE src_table = 'cheque_collections' AND src_id = ? AND field = 'given_date' ORDER BY created_at DESC LIMIT 1", collectionId);
+    return ref ? { yil: ref.year, label: `Arşiv ${ref.year}`, fisNo: ref.no || "", tarih: ref.tarih || "" } : null;
+  };
+  const archiveFieldOf = id => {
+    const archive = archiveRefOf(id);
+    return archive ? { archive } : {};
+  };
   // pending: tahsil kaydı (bekleyen; liste tek sorguda verir) — verilmezse evrak portföydeyse kendi kaydı okunur.
   const shapeRow = (row, day = today(), pending = undefined) => {
     const due = dueState(row.dueDate, day);
@@ -96,7 +109,7 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
       days: due.days,
       dueStateKey: open ? due.state : "closed",
       deposited: Boolean(collection),
-      collection: collection ? { id: collection.id, bankAccountId: collection.bankAccountId, bankName: collection.bankName, accountName: collection.accountName, bankLabel: collection.bankLabel, givenDate: collection.shownDate || collection.givenDate, eventNo: collection.eventNo, label: collection.label } : null,
+      collection: collection ? { id: collection.id, bankAccountId: collection.bankAccountId, bankName: collection.bankName, accountName: collection.accountName, bankLabel: collection.bankLabel, givenDate: collection.shownDate || collection.givenDate, eventNo: collection.eventNo, label: collection.label, ...archiveFieldOf(collection.id) } : null,
     };
   };
   // 2.5.2 D4a TUR 5 (İş 3; BM-D4A4-1 (1)): yeni yıl dosyasında faturayla kaydedilen evrağın faturası devredilmiş yılda (arşivde) — bağ devir kalemine yönelir ya da '' olur, künyesi arşiv

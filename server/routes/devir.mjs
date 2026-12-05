@@ -44,7 +44,7 @@ import { swapInRestoredFileAsync } from "../lib/company-backups.mjs";
 import { createAudit } from "../lib/audit.mjs";
 import { createStore, openDatabase } from "../lib/db.mjs";
 import { commitPendingMigration, verifyArchive } from "../lib/devir/archive-open.mjs";
-import { devirBackupRoot, verifyDevirBackup } from "../lib/devir/devir-backups.mjs";
+import { devirBackupRoot, devirBackupTitle, verifyDevirBackup } from "../lib/devir/devir-backups.mjs";
 // 2.5.2 D4c tur 1 — Devri Geri Al.
 import { devirGeriAlIletisi } from "../lib/devir/iletiler.mjs";
 import { verifyPassword } from "../lib/passwords.mjs";
@@ -175,6 +175,68 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       orphans: companies.orphanArchives().filter(item => ids.has(item.companyId)),
     });
   });
+
+  // 2.5.2 D4c TUR 2 (D (1); d5-rapor §11-1): YÖNETİCİ OLMAYAN kullanıcıya arşiv bilgisi (şirket seçicideki arşiv satırları ve 'Bu dönem arşivde' notu) — yalnız okuma; yalnız
+  // görebildiği şirketler; dosya yolu / özet / doğrulama ayrıntısı YOK. Yazma yetkisi doğurmaz (arşiv örneği yazmayı her durumda reddeder).
+  router.get("/api/admin/devir/arsiv-bilgi", async ({ req, res }) => {
+    const user = auth.requireUser(req);
+    const rows = [];
+    for (const company of companies.list?.() || []) {
+      if (!companies.canAccess(user, company.id)) continue;
+      for (const entry of companies.archivesOf(company.id)) {
+        rows.push({ companyId: company.id, companyLabel: `${company.code} · ${company.name}`, year: String(entry.year), cutoff: entry.cutoff || "", createdAt: entry.createdAt || "", renewedAt: entry.renewedAt || "", readOnly: true });
+      }
+    }
+    ok(res, { archives: rows });
+  });
+
+  // 2.5.2 D4c TUR 2 (D (3); d5-rapor §11-3): UYGULANMIŞ devrin ölçülmüş Devir Raporu (arsiv/<yıl>/devir-raporu.json — takasın yazdığı; Yenile'de yenisi, öncekiler adıyla saklı) —
+  // sayfa yenilenince Sonuç ekranı raporu buradan okur (ön izleme işi bellekten düşse de). Ekran / PDF / Excel aynı veriden. + son Devri Geri Al bilgisi.
+  const appliedReportOf = (admin, url) => {
+    const company = companyFor(admin, url.searchParams.get("company"));
+    const entries = companies.archivesOf(company.id);
+    const year = text(url.searchParams.get("year")) || String(entries.at(-1)?.year || "");
+    if (!validYear(year) || !companies.archiveOf(company.id, year)) {
+      throw refuse(404, devirIletisi({ kod: "devir-rapor-yok", baslik: "Devir Raporu Bulunamadı", neOldu: `${year ? `${year} devri` : "Bu şirketin devri"} uygulanmamış`, neden: "Devir Raporu yalnız uygulanmış devir için saklanır", neYapmali: ["Yıl Sonu Devri'nden devri uygulayın ya da arşiv yılını seçin"], nereye: DEVIR_TARGETS.yilSonuDevri, guvence: "Verileriniz değişmedi" }));
+    }
+    const dir = archiveDirOf(companies.dirsOf(company).dataDir, year);
+    let data = null;
+    try {
+      data = JSON.parse(readFileSync(path.join(dir, DEVIR_REPORT_FILE), "utf8"));
+    } catch {
+      throw refuse(404, devirIletisi({ kod: "devir-rapor-okunamadi", baslik: "Devir Raporu Okunamadı", neOldu: `${year} devrinin raporu arşiv klasöründe bulunamadı ya da okunamadı`, neden: "Rapor dosyası taşınmış ya da bozulmuş olabilir; devrin sayıları arşivde ve yeni yılda duruyor", neYapmali: ["Arşivi Doğrula'yı çalıştırın", "Sorun sürerse destek ekibine iletin"], nereye: DEVIR_TARGETS.yilSonuDevri, guvence: "Verileriniz değişmedi" }));
+    }
+    const onceki = readdirSync(dir).filter(name => /^devir-raporu-devir-\d{4}-[a-z0-9-]+\.json$/.test(name)).sort();
+    return { company, year, data, onceki };
+  };
+  router.get("/api/admin/devir/rapor", async ({ req, res, url }) => {
+    const admin = auth.requirePermission(req, "system.manage");
+    const { company, year, data, onceki } = appliedReportOf(admin, url);
+    const entry = companies.archiveOf(company.id, year);
+    ok(res, { company: company.id, yil: year, kesim: data.kesim || entry.cutoff || "", runId: data.runId || "", secenek: data.secenek || "", an: data.an || "", yapan: data.yapan || null, yedek: data.yedek || "", yenilenen: entry.renewedFrom || [], oncekiRaporlar: onceki, rapor: data.rapor || null, sonGeriAl: lastUndoOf(company) });
+  });
+  const appliedReportCtx = (admin, company) => ({ now: clockNow(), companyLabel: `${company.code} · ${company.name}`, userName: admin.display_name || admin.username || "" });
+  router.get("/api/admin/devir/rapor.pdf", async ({ req, res, url }) => {
+    const admin = auth.requirePermission(req, "system.manage");
+    const { company, data } = appliedReportOf(admin, url);
+    if (!data.rapor) throw new HttpError(404, "Devir Raporu bu devirde saklanmamış.");
+    sendBuffer(res, devirReportPdf(data.rapor, appliedReportCtx(admin, company)), { type: "application/pdf", name: `${reportFileBase(data.rapor.title, String(data.an || "").slice(0, 10))}.pdf`, inline: url.searchParams.get("download") !== "1" });
+  });
+  router.get("/api/admin/devir/rapor.xlsx", async ({ req, res, url }) => {
+    const admin = auth.requirePermission(req, "system.manage");
+    const { company, data } = appliedReportOf(admin, url);
+    if (!data.rapor) throw new HttpError(404, "Devir Raporu bu devirde saklanmamış.");
+    sendBuffer(res, devirReportXlsx(data.rapor, appliedReportCtx(admin, company)), { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", name: `${reportFileBase(data.rapor.title, String(data.an || "").slice(0, 10))}.xlsx` });
+  });
+  // Son Devri Geri Al (canlı dosyanın devir.lastUndo ayarı; okunamazsa null).
+  function lastUndoOf(company) {
+    try {
+      const raw = appFor?.(company)?.store?.setting?.("devir.lastUndo", "");
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  }
 
   router.post("/api/admin/devir/archives/verify", async ({ req, res }) => {
     const admin = auth.requirePermission(req, "system.manage");
@@ -832,7 +894,9 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       kesim: facts.entry?.cutoff || "",
       devirAni: facts.entry?.createdAt || "",
       devirCalisma: facts.entry?.runId || "",
-      yedek: facts.backup ? { ad: facts.backup.name, alindi: facts.backup.createdAt || "", boy: facts.backup.size || 0 } : null,
+      yedek: facts.backup ? { ad: facts.backup.name, baslik: facts.backup.title || devirBackupTitle(facts.backup), alindi: facts.backup.createdAt || "", boy: facts.backup.size || 0 } : null,
+      // 2.5.2 D4c TUR 2 (D (3)): son Devri Geri Al (canlı dosyanın devir.lastUndo izi; yoksa null).
+      sonGeriAl: lastUndoOf(company),
       sonrakiKayit: facts.sonrakiKayit,
       ikinciOnayGerekli: sayi > 0,
       yenidenBaslatma: facts.isRoot,

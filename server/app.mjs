@@ -777,6 +777,57 @@ function buildApp(overrides, opening) {
     const pending = Boolean(entry?.companyId) && (hub ? false : Boolean(devirRoutes?.restartPending(entry.companyId)));
     return bakimKapisiIletisi(entry, { yenidenBaslatma: pending });
   }
+  // 2.5.2 D4c TUR 2 (D (5); BM-D5-1 (4); d5-rapor §11-5): arşiv örneğinin JSON yanıtlarında yazma bayrakları (can… / editable) KAPALI — ekran yazma düğmesi göstermez; sunucu yazmayı
+  // ayrıca reddeder (archiveGate), istemci süzgeci ikinci kat. Okuma bayrakları (canReport, canRefresh) aynen. Bayrağı açık olmayan yanıt ayrıştırılmaz (gövde aynen gider).
+  const ARCHIVE_READ_FLAGS = new Set(["canReport", "canRefresh"]);
+  const ARCHIVE_WRITE_FLAG = /"(?:can[A-Z][A-Za-z]*|editable)":true/;
+  const flagsOff = value => {
+    if (Array.isArray(value)) return value.map(flagsOff);
+    if (!value || typeof value !== "object") return value;
+    const out = {};
+    for (const [key, item] of Object.entries(value)) out[key] = item === true && (key === "editable" || (/^can[A-Z]/.test(key) && !ARCHIVE_READ_FLAGS.has(key))) ? false : flagsOff(item);
+    return out;
+  };
+  function archiveFlagsOff(res) {
+    // Başlıklar writeHead'e nesneyle verilir (lib/http.mjs sendBody) — gövde değişeceği için yazımı end'e kadar ertelenir.
+    let head = null;
+    const writeHead = res.writeHead.bind(res);
+    res.writeHead = (status, ...args) => {
+      head = { status, args };
+      return res;
+    };
+    const flush = () => {
+      if (head) writeHead(head.status, ...head.args);
+      head = null;
+    };
+    // Akışlı yanıt (dosya, PDF; pipe da write çağırır): ilk yazımda başlıklar aynen gider.
+    const write = res.write.bind(res);
+    res.write = (...args) => {
+      flush();
+      return write(...args);
+    };
+    const end = res.end.bind(res);
+    res.end = (body, ...rest) => {
+      const headers = head?.args.find(arg => arg && typeof arg === "object") || {};
+      const type = String(headers["content-type"] || res.getHeader?.("content-type") || "");
+      if (body == null || !head || head.status !== 200 || !type.startsWith("application/json")) {
+        flush();
+        return end(body, ...rest);
+      }
+      const textBody = Buffer.isBuffer(body) ? body.toString("utf8") : String(body);
+      let next = textBody;
+      if (ARCHIVE_WRITE_FLAG.test(textBody)) {
+        try {
+          next = JSON.stringify(flagsOff(JSON.parse(textBody)));
+        } catch {
+          next = textBody;
+        }
+      }
+      if (next !== textBody && headers["content-length"] !== undefined) headers["content-length"] = Buffer.byteLength(next);
+      flush();
+      return end(next === textBody ? body : next, ...rest);
+    };
+  }
   async function handle(req, res) {
     const url = new URL(req.url || "/", "http://localhost");
     const pathname = url.pathname;
@@ -792,6 +843,7 @@ function buildApp(overrides, opening) {
         const matched = router.match(req.method, pathname);
         if (!matched) throw new HttpError(404, "Endpoint bulunamadı.");
         if (matched.methodNotAllowed) throw new HttpError(405, "Bu yöntem desteklenmiyor.");
+        if (archiveGate && req.method === "GET") archiveFlagsOff(res);
         await matched.handler({ req, res, url, params: matched.params });
         return;
       }
