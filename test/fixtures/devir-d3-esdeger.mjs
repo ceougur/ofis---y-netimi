@@ -50,6 +50,7 @@ export function createEquivalence(store) {
       for (const row of planRow.satirlar) if (row.tur === "borc-toplami" || row.tur === "alacak-toplami" || row.tur === "devir-bakiyesi") totals.push(lineOf(row.kimlik, row.yon, row.tarih, row.tutarMinor));
     } else if (net) synthetic.push(lineOf(`${planRow.cari}-net`, net > 0 ? "debt" : "credit", planRow.satirlar[0].tarih, Math.abs(net)));
     const paymentVade = new Map();
+    const entryRedirect = new Map();
     for (const row of planRow.satirlar) {
       if (row.tur !== "acik-kalem") continue;
       if (row.rol === "odeme" && !roleless) {
@@ -62,13 +63,18 @@ export function createEquivalence(store) {
         const amount = toTl(row.tutarMinor);
         // Kayıt anı öbür devir satırlarıyla AYNI (D4a hepsini tek seferde, planın sırasıyla yazar — S2'de vade eşitse belge tarihi yerine yazım sırası = planın (vade, belge tarihi) sırası).
         // Asıl satırın kayıt anı taşınırsa eşit vadeli kalemlerde sıra ayrışır (tur 2 gerçek veri, UTC tohum 7 — benzetim hatası, plan değil).
-        synthetic.push({ ...own, id: `${own.id}#devir`, date: row.tarih, at: "", debit: own.debit ? amount : 0, credit: own.debit ? 0 : amount });
+        // 2.5.2 KİLİT TUR 4b-3 (BM 1): satırın kimliği devrin yazdığı kalem kimliği (`devir-<yıl>-kalem-inv:<fatura>` — apply.mjs) — tek borç sırası yeni yıldaki Mahsup Et'in ≤K tarafını
+        // bu kimlikten tanır (önceden `<satır>#devir`; kalemin anahtarı yine `inv:<fatura>`).
+        synthetic.push({ ...own, id: row.kimlik, date: row.tarih, at: "", debit: own.debit ? amount : 0, credit: own.debit ? 0 : amount });
         redirected.set(own.sourceId, { vade: row.vade, amount });
         continue;
       }
       // D3 tur 4 (S-T2-1 = B): Mahsup Et'in karşı belgesi ≤K Alacak Yaz / Borç Yaz satırı olabilir — redirect'te devir kalemi o satırın KİMLİĞİYLE kuyruğa girer (D4a mahsubun
       // counter_id'sini devir kalemine çevirir; benzetim kimliği aynı tutarak aynı bağı kurar).
-      const id = redirect && row.kalemSinifi === "elle" && row.belge?.satirId ? row.belge.satirId : row.kimlik;
+      // 2.5.2 KİLİT TUR 4b-3 (BM 1): kimlik devrin yazdığı kalem kimliği (`devir-<yıl>-kalem-line:<satır>`), mahsubun counter_id'si ona çevrilir (apply.mjs 9. adım ile AYNI; önceden satırın
+      // kendi kimliği tutuluyordu — tek borç sırası ≤K tarafı kimlikten tanır).
+      const id = row.kimlik;
+      if (redirect && row.kalemSinifi === "elle" && row.belge?.satirId) entryRedirect.set(row.belge.satirId, row.kimlik);
       synthetic.push(lineOf(id, row.yon, row.tarih, row.tutarMinor));
       dueDates.set(id, row.vade);
       if (row.beklenenTarih) promises.set(id, row.beklenenTarih);
@@ -79,6 +85,17 @@ export function createEquivalence(store) {
     const ids = new Set(after.filter(line => line.origin === "invoice").map(line => line.sourceId));
     base.invoices = base.invoices.filter(invoice => ids.has(invoice.id) || redirected.has(invoice.id)).map(invoice => (redirected.has(invoice.id) ? { ...invoice, dueDate: redirected.get(invoice.id).vade, payable: redirected.get(invoice.id).amount } : invoice));
     base.offsets = base.offsets.filter(offset => offset.date > K);
+    // 2.5.2 KİLİT TUR 4b-3 (BM 1) — redirect: mahsubun bağları devrin yazdığı gibi (apply.mjs 9. adım): ≤K Borç / Alacak Yaz satırına yönelen counter_id devir kalemine; yeni yılda kalemi olmayan
+    // (K'de kapanmış — arşiv başvurusu) ≤K belgeye yönelen bağ ''. Önceden bağ ≤K belgenin kimliğinde kalıyordu (kuyrukta bulunamayınca mahsup hiç uygulanmıyordu).
+    if (redirect) {
+      const present = new Set([...after.filter(line => line.origin === "invoice").map(line => line.sourceId), ...redirected.keys()]);
+      const known = new Set([...after, ...synthetic].map(line => line.id));
+      base.offsets = base.offsets.map(offset => {
+        const invoiceId = present.has(offset.invoiceId) ? offset.invoiceId : "";
+        const counterId = offset.counterType === "invoice" ? (present.has(offset.counterId) ? offset.counterId : "") : entryRedirect.get(offset.counterId) || (known.has(offset.counterId) ? offset.counterId : "");
+        return invoiceId === offset.invoiceId && counterId === offset.counterId ? offset : { ...offset, invoiceId, counterId };
+      });
+    }
     // ≤K şüpheli kaydının yeni yıldaki ayırımı D4a'nın işi (kapsam dışı); K'den SONRA alınmış şüpheli kayıt yeni yılda kendi tarihiyle kalır — devirsizdeki gibi kuyruğa girer (tur 2:
     // gerçek veri UTC tohum 11 — 14.01.2027 Şüpheliye Al'ı benzetim dışarıda bırakıyordu).
     const later = (extras.doubtful?.get?.(party) || []).filter(record => record.date > K);
