@@ -1,0 +1,22 @@
+import re, sys, collections
+# KİLİT TUR 4b-4 — muhasebe sürücüsü: sınıflı fark satırları (→ SINIF) taban (t252-k4b4-taban, --program /dev/shm/kilit4b4-eski) ↔ yeni (bu ağaç), iki parça (p1 s1*, p2 kalanı), iki TZ.
+d = sys.argv[1]
+desen = re.compile(r"^  (\S+) (\[[^\]]+\]) (.*) → ([A-ZÇŞİÜ]+)$")
+def oku(ad):
+    s = collections.Counter()
+    for p in ("p1", "p2"):
+        for satir in open(f"{d}/surucu-{ad}-{p}.log", encoding="utf-8"):
+            m = desen.match(satir.rstrip("\n"))
+            if m: s[(m.group(1), m.group(2), m.group(3), m.group(4))] += 1
+    return s
+taban, yeni = oku("taban"), oku("yeni")
+sinif = lambda c: dict(collections.Counter(k[3] for k in c.elements()))
+print("taban satır", sum(taban.values()), sinif(taban))
+print("yeni satır", sum(yeni.values()), sinif(yeni))
+print("\n== YALNIZ TABANDA (yeni kodda KAPANAN) ==")
+for k in sorted(set(taban) - set(yeni)): print(" -", *k)
+print("\n== YALNIZ YENİDE (yeni kodda AÇILAN) ==")
+for k in sorted(set(yeni) - set(taban)): print(" +", *k)
+print("\n== İKİSİNDE AYNI: senaryo × sınıf ==")
+c = collections.Counter((k[0], k[3]) for k in set(yeni) & set(taban))
+for (s, sn), n in sorted(c.items()): print(f"  {s} {sn} {n}")

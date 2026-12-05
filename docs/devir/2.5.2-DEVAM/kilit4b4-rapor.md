@@ -92,3 +92,12 @@ YAPIM AŞAMASI FARKI (eski = depodaki liste, bayt bayt aynı): YENİ 0 · KAPANA
 | repairOwnCards (açılış onarımı; app.mjs) | işareti OKUMAZ (yalnız geri ödenen iade, decide) | dokunulmadı | komşu k (acilis-onarimi-savunma-250) |
 | lib/obligation-queue.mjs ownCard (kart okuma bayrağı) | kart verisini okur, işareti okumaz | dokunulmadı | komşu k / m / d1–d4 |
 | test/mutabakat/motor.mjs applyInvoice / ownTarget (model) | inv.lockKept yazım anında | DEĞİŞTİ (MODEL KURALI) | mutabakat-yil-donumu iki tohum iki TZ, Z1 / Z2 |
+
+## 9. Muhasebe sürücüsü (İş 7; iki parça × iki TZ; taban = t252-k4b4-taban, `--program /dev/shm/kilit4b4-eski`)
+| Parça | Yeni | Taban |
+|---|---|---|
+| p1 (s1) | 9172 / 9336 geçti, 138 başarısız, 26 atlanan | 9172 / 9336, 138 başarısız, 26 atlanan |
+| p2 (s0, s2–s9, gp0, ras) | 12098 / 12538 geçti, 24 başarısız, 416 atlanan | 12098 / 12538, 24 başarısız, 416 atlanan |
+Sınıflı fark satırları (betik kilit4b4-surucu-karsilastir.py.txt): taban 154 = yeni 154 (K 94 · SINIFLANMADI 44 · ÖLÇÜLEMEDİ 12 · R 2 · P 2); YALNIZ YENİDE 0, YALNIZ TABANDA 0,
+başarısız test adları iki parçada da aynı. Bu turun YENİ farkı YOK → PROGRAM BULGUSU / KÂHİN ŞÜPHESİ ayrıştırması gerekmedi; mevcut farklar tabanla aynı (önceki turların / Ç5-C /
+devir paketlerinin bilinen satırları — bu turun kapsamı değil). Kâhin değişmedi. Kanıt kilit4b4-surucu-*.
