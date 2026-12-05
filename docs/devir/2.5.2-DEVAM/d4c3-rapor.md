@@ -179,7 +179,22 @@ DERS 59 TABLOSU (hangi yanlış kod hangi testi geçerdi → hangi sayı ayırı
 | g G1 | devrin satırı sayılır | sonrakiKayit 0 | 11 |
 | g G9 | yanlış yedek | devir öncesi hâl | "Yedek Bu Devrin Değil" (G9a) / bu veride ayrılmaz (G9 — eşdeğer) |
 
-## 6. Komşular (İş 7) — (koşu sonrası doldurulur)
+## 6. Komşular (İş 7) — 315 dosya, üç parça × iki TZ, `--test-concurrency=1`
+
+Liste (`docs/kanit/2026-12-05/d4c3-komsu-<tz>-p<n>-liste.txt`, iki TZ'de AYNI): bütün `test/devir-*.test.mjs` (109 dosya; bu turun 6 yeni testi dahil) + §2 TARAMA'nın değişen işlevlere dokunan testleri (rapor merkezi, genel bakış, yaşlandırma, şirket yedekleri / geri yükleme, kilit, kasa) + şema kapısı (`sema-kapisi-bs7`) ve geri yükleme testleri (`banka-210-gg-geri-yukle`, `geri-yukleme-uyari-244`, `isgecmisi-230-geri-yukleme-yetki`, `whatsapp-dk8-bekletti-geri-yukleme-248` …) + kaynak tarayıcılar (`lisans-servisi-izolasyonu`, `platform-tasinabilirlik`, `yazim-duzeni`, `ci-kapi-listesi`, `kanit-araci` — ders 58). Ham: `d4c3-komsu-<tz>-p<n>.{json,log}`.
+
+| Parça | Dosya | UTC | İstanbul |
+|---|---|---|---|
+| p1 | 105 | GEÇTİ 1197/1197 | GEÇTİ 1197/1197 |
+| p2 | 105 | 1001/1003 — 2 BİLEREK DEĞİŞTİ | 1001/1003 — aynı 2 |
+| p3 | 105 | GEÇTİ 1142/1142 | GEÇTİ 1142/1142 |
+
+İki kırmızı (iki TZ'de aynı ad, aynı neden; taban yeşil — `d4c3-taban-komsukirmizi-{utc,ist}` 15/15, yeni 13/15; ders 6 / 38: ileti okundu):
+1. `test/devir-d3-damga-kaynak.test.mjs` "her iz türü sınıflandırılmış …" — bu turun iki yeni iz türü (`devir.renew_applied`, `devir.renew_failed`; 001 Yenile hazırlığının açılış sonucu, para / kayıt yazmaz) tarayıcının VERİ DIŞI listesinde yok. Tarayıcı tam bunun için var (yeni iz türü gerekçesiz eklenemez) → gerekçe yamada.
+2. `test/devir-d4a1-uzman.test.mjs` "uzman: yaşlandırma raporunda faturanın ASIL vadesi …" — test devirli Faturasız sütununu BİLİNEN SINIF diye `[0, 5000]` bekliyordu; B5 (S-D4A11-3 = A: devirli Alacak Yaşlandırma devirsiz gibi) bunu `[0, 0]`a çeviriyor. Yeni beklenti kullanıcı kararının kendisi; satır VE özet devirli = devirsiz tam eşitlik assert'i yamada eklenir.
+Her ikisi de bu turun YAZAR listesinde DEĞİL → KODLANMADI; yama §10 'KOMŞU TEST YAMASI' (ve `docs/kanit/2026-12-05/d4c3-komsu-yama.py.txt`), ayrı kopyada iki TZ'de 15/15 doğrulandı. **Birleşimde yama uygulanmadan `npm test` bu iki kırmızıyı verir.**
+
+Yük: parçalar sırasında /proc/loadavg ~3–4 (D5 TUR 2 ajanı ve ana oturum da çalışıyordu; parça başı / sonu yük görev çıktılarında). Parça süreleri ~7–9 dk.
 
 ## 7. Hız (İş 8 — ders 47 / 52 / 53 (a))
 
