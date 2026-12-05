@@ -4,6 +4,7 @@
 // başlatma süresi) → Devri Geri Al (ön bilgi + iş; 001: yeniden başlatma). Her okuma N kez (medyan + olay döngüsü en çok). Çıktı JSON; yük başta / sonda (ders 52 — yük > çekirdek / 2 ise GEÇERSİZ).
 // Kullanım (ölçüm kilidiyle; veri kopyası her koşuda TAZE — devir dosyayı değiştirir):
 //   flock -x -w 3600 <not defteri>/olcum.lock node test/fixtures/d4c3-hiz-olcum.mjs <kod kökü> <veri kopyası (içinde data/)> <K> <bugün> <001|002> [tekrar=5]
+//   Veri hazırlığı (002 için; 001 test/devir-hiz-hazirlik.mjs ile): aynı komutta tekrar yerine 'hazirla' — taslaklar silinir, 72 ay mahsup, ön izlemede durduran kalmadığı denetlenir.
 //   OLCUM_PAROLA: ölçüm verisinin yönetici parolası (depoya yazılmaz). 1 M veride (İş 5 (c)) aynı komut; 'yenileButce10dk' alanı bütçeyi okur.
 import { existsSync, readFileSync } from "node:fs";
 import os from "node:os";
@@ -38,6 +39,34 @@ const company = (server.app.companies.list().find(item => item.code === which) |
 if (!company) throw new Error(`şirket yok: ${which}`);
 const at = url => (which === "001" ? url : `${url}${url.includes("?") ? "&" : "?"}hofCompany=${company}`);
 await api.get(at("/api/workspace/cash"));
+// 'hazirla' kipi (tekrar yerine): verilen şirkette test/devir-hiz-hazirlik.mjs'in yaptığını (K'ye kadar taslak faturaları sil, 72 ay KDV mahsubu) programın KENDİ uçlarıyla yapar — o betik yalnız
+// 001'i hazırlar; 002'nin ölçümü için. Ölçülmez; ön izlemenin durduran nedenlerini yazar, çıkar.
+if (repeatText === "hazirla") {
+  const { DatabaseSync } = await import("node:sqlite");
+  const code = server.app.companies.get(company).code;
+  const file = which === "001" ? path.join(dataDir, "destekofis.sqlite") : path.join(dataDir, "sirketler", code, "destekofis.sqlite");
+  const db = new DatabaseSync(file, { readOnly: true });
+  const drafts = db.prepare("SELECT id FROM invoices WHERE status = 'draft' AND issue_date <= ?").all(K).map(row => row.id);
+  db.close();
+  let failed = 0;
+  for (const id of drafts) if ((await api.del(at(`/api/workspace/invoices/${id}`))).status !== 200) failed += 1;
+  let written = 0;
+  for (let i = 0; i < 72; i += 1) {
+    const month = `${2021 + Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, "0")}`;
+    if ((await api.post(at("/api/workspace/tax/vat-offset"), { month })).status === 200) written += 1;
+  }
+  const started = await api.post("/api/admin/devir/preview", { company, cutoff: K, option: "borc-alacak" });
+  let preview;
+  for (;;) {
+    preview = (await api.get(`/api/admin/devir/preview/${started.data.id}`)).data;
+    if (preview.state !== "running") break;
+    await new Promise(resolve => setTimeout(resolve, 300));
+  }
+  const durdurur = (preview.result?.onDenetim?.durdurur || []).map(item => item.kod || item.baslik);
+  console.log(JSON.stringify({ sirket: which, taslak: drafts.length, taslakSilinemedi: failed, mahsupYazildi: written, onIzleme: preview.state, durdurur }));
+  await server.app.close();
+  process.exit(durdurur.length || preview.state !== "done" || failed ? 1 : 0);
+}
 const restartServer = async () => {
   await server.app.close();
   const t0 = performance.now();
@@ -91,6 +120,15 @@ const timed = async fn => {
 const result = { K, today, sirket: which, kod: root, nproc: os.cpus().length, yukBasta: loadStart };
 // 1. Devirsiz okumalar.
 result.devirsiz = await reads("devirsiz");
+// OLCUM_YALNIZ_DEVIRSIZ=1: yalnız devirsiz okumalar (taban / yeni sırası değiştirilerek tekrarlanan A/B ölçümü için) — dosya değişmez.
+if (process.env.OLCUM_YALNIZ_DEVIRSIZ === "1") {
+  loop.disable();
+  result.yukSonda = load();
+  result.gecerli = Number(loadStart.split(" ")[0]) <= result.nproc / 2 ? "evet" : "HAYIR (yük > çekirdek / 2)";
+  console.log(JSON.stringify(result, null, 1));
+  await server.app.close();
+  process.exit(0);
+}
 // 2. Ön denetim (ön izleme işi; uygulamada kullanılır).
 const pre = await timed(async () => {
   const started = await api.post("/api/admin/devir/preview", { company, cutoff: K, option: "borc-alacak" });
