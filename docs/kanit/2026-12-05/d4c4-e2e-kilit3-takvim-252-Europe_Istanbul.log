@@ -1,0 +1,23 @@
+(node:29783) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29783) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+■ Kilit 31.12: Tahsilat Takvimi şeridi kararın sayısını gösterir (S-T4-1 = A: TF2 280,00; Borç 1.245,40)
+  ✓ TF2 kalemi: "Tülin Kilit Zinciri · Tahsil Edilecek Fatura FIS2026000000006 · 22.12.2026 · ₺280,00 · 24 gün gecikti"
+  ✓ Tülin'in Borç kalemi: "Tülin Kilit Zinciri · Cari No 1 · Tahsil Edilecek Borç · 19.01.2027 · ₺1.245,40 · 4 gün kaldı"
+  ✓ FF3 kalemi yok (kilitli dönemde bağsız kapanmış FF1'in bağı FF3'ü kapatır)
+
+■ Kilit 31.12: S255 + kilit (G3 — 28 = A) — Selim'in kartında 10.01 tahsilatı faturaya yazılamadı notu; zilde SKF2 kalemi yok
+  ✓ satırın notu: "Bu tahsilatın ₺300,00 tutarındaki kısmı, bağlı olduğu fatura kilitli dönemde kapandığı için vadesi en önce gelen açık borca gitti."
+
+■ Kilit 30.06'ya GERİ alındı, sayfa yenilendi: şerit GÜNCEL kilidin sayısını gösterir (S-T4-1-K = A: TF2 408,00; Borç 1.117,40; FF3 10.000,00)
+  ✓ güncel kilit 30.06 (veri tabanı)
+  ✓ TF2 kalemi: "Tülin Kilit Zinciri · Tahsil Edilecek Fatura FIS2026000000006 · 22.12.2026 · ₺408,00 · 24 gün gecikti"
+  ✓ Tülin'in Borç kalemi: "Tülin Kilit Zinciri · Cari No 1 · Tahsil Edilecek Borç · 19.01.2027 · ₺1.117,40 · 4 gün kaldı"
+  ✓ FF3 kalemi: "Ferda Kilit Zinciri · Tahsil Edilecek Fatura FIS2027000000002 · 05.01.2027 · ₺10.000,00 · 10 gün gecikti"
+  ✓ sayfa hatası yok ()
+
+# tests 9
+# pass 9
+# fail 0
