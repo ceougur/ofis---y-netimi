@@ -4,7 +4,7 @@ Taban: t252-hiz20-taban (e8defbaef). Yedek dalı: claude/ajan-252-hiz20. Kopyala
 Kanıt: `docs/kanit/2026-12-05/hiz20-olcum/` (ölçüm JSON'ları, OZET.txt, tablolar, betikler) ve `docs/kanit/2026-12-05/hiz20-oneri/` (öneri yaması + uç eşdeğerlik betiği ve çıktısı).
 
 ## SÜREN KOŞU
-- (bu bölüm son raporda boş — bkz. en alttaki 'SÜREN KOŞU (son)')
+- YOK (05.12 ~03:55 UTC). Bütün koşular bitti; /dev/shm/hiz20-* kopyaları rapordan sonra silindi (yeniden kurulumu bölüm 18'de).
 
 ## 0. DEĞİŞEN GÖZLENEBİLİR DAVRANIŞ
 - BU DALDA (H1): YOK. Program kullanıcıya aynı sayıları, aynı iletileri, aynı sırayı verir; aynı yollar çalışır. Değişen tek şey: ön izleme iş parçacığı yeni bir
@@ -97,10 +97,13 @@ Not: bu betik histogramı aşama sınırında sıfırlar (yukarıdaki düzeneği
   ÜSTÜNDE → KULLANICIYA SORULMALI (aşağıda). Komut (ana oturum / uygun ortam): `TMPDIR=/dev/shm/<klasör> node tools/kapi-olcum.mjs --hedef 1000000 --yalniz-kur
   --klasor <klasör>` → `node test/devir-hiz-hazirlik.mjs` ile hazırlık → `bash olc.sh` (betik `hiz20-olcum/` altında).
 - (c) Sonuç değişmez (eşdeğerlik): bkz. 5.
-- (d) Var olan yol kötüleşmez: takaslı devir toplamı 57,6 → 58,4 sn (gürültü içinde), Devri Geri Al 19,1–22,2 → 18,7–20,0 sn, açılış (yeniden başlatma) 15,5–18,0 →
-  15,2–16,2 sn — KÖTÜLEŞMEDİ. Olağan yedek / geri yükleme yolunun KODU değişmedi (yama yalnız devir yedeği sınıfının `createDevirBackupFor`'una dokunur; olağan
-  `backup()` / `restoreCompany` aynen) — önce/sonra ölçülmedi, komşu testleri koşuldu (bkz. 6). Devirsiz açılış: sunucu açılışı iki kopyada aynı kod (ölçüm JSON'larında
-  `sunucuAcilisMs` / `sirketAcilisMs`).
+- (d) Var olan yol kötüleşmez — TUTTU (ölçülen yollarda): takaslı devir toplamı ortanca 57,6 → 58,4 sn (koşular arası yayılım 3–4 sn; gürültü içinde), Devri Geri Al
+  19,1 / 22,2 → 18,7 / 20,0 sn ve olay döngüsü en çok 37 / 19 → 18 / 17 ms, Geri Al'dan sonraki açılış (yeniden başlatma) 15,5 / 18,0 → 15,2 / 16,2 sn. DEVİRSİZ AÇILIŞ
+  (parça 6, `acilis.sh`, taze kopya, × 3 dönüşümlü): sunucu açılışı önce 17 335 / 18 075 / 16 250 ms (ortanca 17 335), sonra 17 681 / 16 214 / 18 058 ms (ortanca
+  17 681) — fark (+0,35 sn) yayılımın (1,8 sn) içinde; yamanın açılış yoluna kodu yok (yalnız `hiz-yedek.mjs` modülünün içe aktarılması). Takaslı devir koşularındaki
+  açılış alanı da (p1 + p3, 6'şar koşu) önce ortanca ~15,6 sn, sonra ~16,3 sn — aynı yayılım içinde; yük 1,1–2,0 arasında değişti (öbür ajanların ölçümleri).
+  Olağan yedek / geri yükleme yolunun KODU değişmedi (yama yalnız devir yedeği sınıfının `createDevirBackupFor`'una dokunur; olağan `backup()` / `restoreCompany`
+  aynen) — önce / sonra ölçülmedi; komşu testleri (sema-kapisi-bs7, geri-yukleme-uyari-244, createapp-acilis-geri-alma-249, devir-d2-yedek-250) yamalı kodda yeşil.
 
 ## 5. EŞDEĞERLİK
 1. Birim (bu dal; kalıcı test) — `test/devir-hiz-onizleme.test.mjs`: ön izleme iş parçacığı AYNI veride iki kez (metin ↔ bayt): baytların UTF-8 metni = eski json (yalnız
@@ -239,3 +242,23 @@ dosyaya dokunur (ders 48): yedek klasörleri testin geçici klasöründe, iş pa
 
 ## 16. KILAVUZ ÖNERİSİ
 Yok (kullanıcıya görünen davranış değişmez).
+
+## 17. VERİ HAZIRLIĞI (ölçümün ön koşulu)
+`hazirla.sh` (`hiz20-olcum/hazirla.sh.txt`): ana oturumun temiz-100k verisi → /dev/shm/hiz20-hazir; programın KENDİ uçlarıyla (`test/devir-hiz-hazirlik.mjs`) K'ye kadar
+taslaklar silindi (424, 0 başarısız) ve KDV mahsubu 72 ay istendi (51 ay yazıldı — D4a TUR 13'ün 100 bin hazırlığıyla aynı); ön izleme DURDURUR'suz. NEDEN: tabanda
+K = 31.12.2025 ile takaslı devir ön denetimde durur (2 neden — S-D4A2-1 / S-D4A8-2); BM-F-HIZ ölçümünün (K = 31.12.2025) düzeni bu tabanda koşmaz → K = 31.12.2026,
+bugün 10.01.2027.
+
+## 18. ANA OTURUMUN YENİDEN KOŞACAĞI KOMUTLAR
+(Kök: bu dalın ucu; SP = not defteri; betikler `docs/kanit/2026-12-05/hiz20-olcum/*.txt` → SP/hiz20/ altına adları `.txt`'siz kopyalanır.)
+1. Yeni testler, iki TZ: `bash SP/hiz20/komsu.sh <dal kökü> hiz20-yeni-UTC UTC test/devir-hiz-onizleme.test.mjs test/devir-hiz-yedek.test.mjs` (ve `Europe/Istanbul`).
+2. Eski kod kırmızısı: `git archive t252-hiz20-taban | tar -x -C /dev/shm/<klasör>` + yalnız iki yeni test dosyası + node_modules bağı → aynı komut (beklenen 2/8, nedenler bölüm 6).
+3. Tarayıcılar: `... hiz20-tarayici-UTC UTC test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/yazim-duzeni.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs`.
+4. Öneri kopyası: dal ucunun `git archive`'ı + `python3 -I SP/hiz20/yama.py <kopya>` (ya da `git apply docs/kanit/2026-12-05/hiz20-oneri/yama-uclar.patch`); komşu A / B
+   listeleri `zincir2.sh.txt` ve bölüm 6'da.
+5. Uç eşdeğerlik: `devir-hiz-uc-esdeger.mjs`'i iki kopyanın test/ klasörüne koy; `TZ=UTC HUKUK_LICENSE_URL=http://127.0.0.1:9 node test/devir-hiz-uc-esdeger.mjs > <yan>.json`
+   (iki TZ); `cmp` (beklenen: AYNI).
+6. Ölçüm: `bash SP/hiz20/hazirla.sh` (≈ 5 dk + kilit beklemesi) → yük < 2 → `flock -x -w 1500 SP/olcum.lock bash SP/hiz20/hiz-parca.sh p3 001 devir 3` → `python3 -I
+   SP/hiz20/tablo.py SP/hiz20/olcum p3`; Geri Al: `bash SP/hiz20/gerial.sh p5 001 2`; açılış: `bash SP/hiz20/acilis.sh p6 3`.
+7. Mutantlar: dal ucunun ayrı kopyasında `python3 -I SP/hiz20/mutant.py <kopya> <çıktı>` (beklenen 10 YAKALANDI, M8 YAŞIYOR).
+8. Kuru birleşim: `git merge-tree --write-tree HEAD <hedef>` (bölüm 19).
