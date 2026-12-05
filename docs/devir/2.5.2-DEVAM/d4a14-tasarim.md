@@ -24,7 +24,7 @@ BULGU (BAŞ MİMAR KARARI GEREKİYOR adayı): sınır içinde yeni yıl defterin
 - ayna satır hilesi yalnız account_entries'te çalışır, plan_entries (devir kartının ≤K maddeleri bastırılır), payments ve stock_moves (600 hasılat) ayrı ayrı bozulur.
 Asgari yama defter okuyucusunda (routes/ledger.mjs rows(): devir_role='pos' modül satırını K+1'de B 108.T / A 519 diye okumak) — routes/ledger.mjs D4c TUR 4'ün dosyası,
 general-ledger.mjs YAZILMAZ. Bu yüzden 'pos-bekleyen' durdurması yama girene kadar AYNEN kalır (kaldırılırsa devir teknik "Devir Denetimi Tutmadı" ile düşer — kullanıcıya
-anlamsız). Öneri yaması + öneri testi kanıt klasöründe (docs/kanit/2026-12-05/d4a14-x-oneri/).
+anlamsız). Öneri yaması + öneri testi kanıt klasöründe (docs/kanit/2026-12-05/d4a14-x-oneri/). [SÜRDÜRME DÜZELTMESİ 05.12: o klasör YOK — ilk ajan yazmadan kesildi; asgari yama metni raporun §4'ünde (DENENMEDİ), durdurmasız deney kopyasının çıktısı docs/kanit/2026-12-05/d4a14-x/x-durdurmasiz-pos-temel-UTC.txt.]
 
 ## (b) BM-K4B4-DEVIR — kök neden (sonda koşuldu)
 
