@@ -137,18 +137,24 @@ DİKKAT (ders 53): devir ön izlemesi ölçüm 3'te yeni iki koşuda +1,3–1,6 
 - test/e2e/senaryo-kilit4b2-252.mjs (İstanbul): 63 / 63 (kilit4b3-son-e2e-k4b2; görüntüler kilit4b3-ekran-k4b2-*.png — Kural Farkı Düzeltme penceresi dört kilit yerinde).
 - GÖZLEM (sayılar doğru, görünüm): taksit 2'yi kapatan iadedir, ama kartta 'Ödenen ₺300,00' ve üstte 'Tahsil Edilen ₺600,00' yazar; Hareketler'de iade satırı yok. Kilitten önceki iadede kart küçüldüğü için bu görünüm oluşmuyordu; S-KS35-2 = A ile ilk kez oluşuyor → §10 S-K4B3-1.
 
-## 9. Kuru birleşim (Kabul I) — `git merge-tree --write-tree HEAD <uç>` (6225e7f)
+## 9. Kuru birleşim (Kabul I) — `git merge-tree --write-tree HEAD <uç>` (önce 6225e7f, sonra 3cd6956)
 | Uç | Sonuç |
 |---|---|
 | claude/epic-thompson-w0lc2l 8298dc174 | çakışmasız (ağaç b04df0370) |
 | claude/ajan-252-hiz20 a00fc426a | çakışmasız (ağaç c21fd7943) |
 | claude/ajan-252-d4c2 c41ad4973 (görev metnindeki ef49b8534'ün torunu — dal ilerlemiş) | çakışmasız (ağaç 5a88be1fb) |
+YENİDEN (06:50 UTC, HEAD 3cd6956b2 — rapor / kanıt commit'lerinden sonra; uçlar ilerlemişti):
+| Uç | Sonuç |
+|---|---|
+| claude/epic-thompson-w0lc2l 35c7f3236 | çakışmasız (ağaç 89a63de30) |
+| claude/ajan-252-hiz20 a00fc426a | çakışmasız (ağaç 059e901e7) |
+| claude/ajan-252-d4c2 90ff61890 | çakışmasız (ağaç 607257b56) |
 
 ## 10. KULLANICIYA SORULMALI
 - **S-K4B3-1 (görünüm; para değişmez)**: kilitten sonraki iade kilitli faturanın kartını küçültmeyince kartta iadenin kapattığı taksit 'Ödendi', üstte 'Tahsil Edilen ₺600,00' görünür; Hareketler'de iade satırı yok (örnek: tahsilat 300 + iade 300).
   A) Böyle kalsın (sayılar doğru; Kalan / Geciken / bakiye doğru). B) Kartta iadenin kapattığı kısım ayrı görünsün: taksitte 'İade ile kapandı' küçük yazısı, Hareketler'de iade satırı (Ödeme / İade sütununda değil, ayrı türle), 'Tahsil Edilen' yalnız parayı sayar (₺300,00), 'İade ile Kapanan ₺300,00' ayrı gösterge.
   ÖNERİ: B — K1–K5 birleşik turda (istemci + kart okuması; para kuralı değişmez). Yaygın programlarda iade cari ekstrede ayrı satırdır; kart / taksit ekranında nasıl gösterildiği DOĞRULANMADI (belgesi okunmadı).
-- **S-K4B3-2 (NASIL BOZULUR #17 — kilit iadeden SONRA konur; uç durum)**: sonda (kalıcı değil; İstanbul, yeni + taban): iade 10.01 kilitsizken yazılır (2.5.2 işaretler; kart 600'e küçülür, 01.03 taksiti silinir), sonra kilit 31.12 konur. Kilidin konması kartı yeniden hesaplamaz (kart 600). Sonra kart tahsilatı girilip düzenlenince: YENİ kart **900'e büyür ama 2 taksit: 01.02 300 · 01.04 600** (silinen 01.03 geri gelmez, büyüme son taksite eklenir), kalan 150; TABAN kart 600 kalır, kalan 150. Bakiye 150 / gecikmiş 0 ikisinde AYNI.
+- **S-K4B3-2 (NASIL BOZULUR #17 — kilit iadeden SONRA konur; uç durum)**: sonda (kalıcı değil; İstanbul, yeni + taban; ham çıktı docs/kanit/2026-12-05/kilit4b3-sonda17.txt): iade 10.01 kilitsizken yazılır (2.5.2 işaretler; kart 600'e küçülür, 01.03 taksiti silinir), sonra kilit 31.12 konur. Kilidin konması kartı yeniden hesaplamaz (kart 600). Sonra kart tahsilatı girilip düzenlenince: YENİ kart **900'e büyür ama 2 taksit: 01.02 300 · 01.04 600** (silinen 01.03 geri gelmez, büyüme son taksite eklenir), kalan 150; TABAN kart 600 kalır, kalan 150. Bakiye 150 / gecikmiş 0 ikisinde AYNI.
   A) Bugünkü yeni davranış kalsın (kural iadenin tarihine + güncel kilide bakar — tek borç sırasıyla aynı ölçü; kart sonraki yeniden hesapta büyür, son taksit 600). B) Kural yalnız iade KİLİT VARKEN yazıldıysa uygulansın (işaret yazılırken kural o an geçerli değilse işaret konmaz; kilit sonradan konursa kart iadenin küçülttüğü gibi kalır — 2.5.1 iadesi gibi). C) Uç durum böyle kalsın (BİLİNEN SINIR olarak yazılır).
   ÖNERİ: B (kartın beklenmedik biçimde 'tek büyük taksit'le büyümesini önler; S-K4B2-3 = A'nın 'küçülttüğü kart olduğu gibi kalır' çizgisiyle aynı). Kod değişmedi (para / kart kuralı — ders 43).
 
@@ -193,7 +199,32 @@ DİKKAT (ders 53): devir ön izlemesi ölçüm 3'te yeni iki koşuda +1,3–1,6 
 | devir-d3-sifir-pay: Z3 (başka açık borç) | kesilen kısmın yönü / hangi borcu kapattığı | W12 / W13 |
 
 ## 18. Commit listesi (taban..dal)
-COMMIT-LISTESI
+- 3cd6956b2 Kanıt: KİLİT TUR 4b-3 muhasebe sürücüsü (yeni + taban, iki parça, iki TZ; R 24 → 2, yeni fark yok); rapor bölümü
+- 05c37facd Kanıt: KİLİT TUR 4b-3 yapım aşaması listesi (değişmedi) ve kâhin cari / defter iki TZ; rapor bölümü
+- ad79c98d0 KİLİT TUR 4b-3: hız ölçümleri 2–3 (tembel pay haritası) ve raporun hız bölümü
+- 71d72fce9 KİLİT TUR 4b-3 rapor: davranış değişiklikleri, 2.5.1 eski ↔ yeni, testler, komşular, ekran, kuru birleşim, sorular (kâhin / hız bölümleri sürüyor)
+- 6225e7f14 Kanıt: KİLİT TUR 4b-3 komşu parçası k (iade / kart / kilit / şema / geri yükleme / tarayıcılar) iki TZ 932 / 932
+- 32db711a8 Kanıt: KİLİT TUR 4b-3 son koşular — kabul yeni / taban iki TZ, komşu d2 yeniden, e2e kilit4b3 yeni + taban, e2e kilit4b2 (İstanbul) + ekran görüntüleri
+- 961214aba KİLİT TUR 4b-3: offsetShares tembel (yalnız devir planı okuyunca kurulur) — hız ölçümü 1'de Açık Faturalar yavaş göründü
+- ce3a7bfae Kanıt: KİLİT TUR 4b-3 komşu parçaları d1–d4 (iki TZ) + hız ölçümü 1 (ABBA)
+- 0010e1f33 KİLİT TUR 4b-3 rapor taslağı: sifir-pay beklentisi, komşu taraması, ekran
+- 9747391e2 KİLİT TUR 4b-3: ekran senaryosu (taksit kartı, fatura kartı, Faturalar, cari kartı, Vade Takip — S-KS35-2 örneği)
+- 573874095 KİLİT TUR 4b-3: 2.5.1 fark hücreleri sayıları TAP çıktısına yazar (eski ↔ yeni tablosu)
+- d6e3390fb KİLİT TUR 4b-3: devir-d3-sifir-pay plan beklentisi BM-SORU-15 (4) ile (ayrılan pay ≤K belgenin K anındaki açığı; devirli = devirsiz aynı)
+- 74285ad18 KİLİT TUR 4b-3 rapor taslağı: ek hücreler ve mutasyon tablosu
+- 41f20c189 Kanıt: KİLİT TUR 4b-3 mutasyon p3 (V3 / V4 / W12 / W13 / P3 / T10 / T11) ve p4 (eski 41)
+- 301e68ea4 KİLİT TUR 4b-3: mutasyon aracı — V3 / V4 tekil (bağlamla), W2 eşdeğer (nedeniyle), W12 / W13; sürücü s137d kimliği S-K3-1 = A
+- 1661d84d2 Kanıt: KİLİT TUR 4b-3 mutasyon p1 (W1–W11) ve p2 (V1–V12)
+- 67325e4f2 KİLİT TUR 4b-3: kapsayan Mevcut Borç kartı hücresi (S-KLDK-2) ve W1–W11 mutantları
+- 9b8658d33 KİLİT TUR 4b-3: iade-kart testine 'fatura kilit gününde' hücresi (ders 59 — ≤ ↔ < ayırt edici)
+- 150fec79e KİLİT TUR 4b-3 rapor taslağı: BM 2 ve kabul A
+- b4cd80811 Kanıt: KİLİT TUR 4b-3 kabul A — taban kırmızısı (17/33, iki saat dilimi) ve yeni yeşil (14/14, iki saat dilimi)
+- bd3368dfb KİLİT 4b-3 BM 2: kilitten sonra yazılan iade kilitli faturanın kartını küçültmez (S-KS35-2 = A yazma yolu; S-K4B2-3 = A: yalnız 2.5.2'nin işaretli iadesi)
+- 2ffee63de KİLİT 4b-3: rapor taslağı (BM 1 bölümü)
+- 338a9bac7 Kanıt: KİLİT 4b-3 BM 1 — devir-d3-bag / tarih / mahsup iki TZ (19/19, 19/19)
+- d928c3399 KİLİT 4b-3 BM 1: devirli dosyada Mahsup Et (S-K4B2-4 = A) — plan okuyucusu ≤K belgenin payını kendi kapanışından okur, arşivdeki / devir kalemindeki karşı belge için tek taraflı kural
+- 393542fe4 KİLİT 4b-3: tasarım notu ve NASIL BOZULUR listesi (koddan önce)
+- (+ bu rapor commit'i)
 
 ## 19. Ana oturumun yeniden koşacağı komutlar
 ```
