@@ -198,18 +198,21 @@ describe("KİLİT TUR 4b-3 — S-K4B2-3 = A: 2.5.1'in yazdığı iadenin küçü
       rmSync(root, { recursive: true, force: true });
     }
   };
-  it("2.5.1'de kart 600'e küçülmüştü; kart tahsilatı (12.01) girilip düzenlenince eski ↔ yeni AYNI (kart 600)", { timeout: 300_000 }, async () => {
+  // Sayılar TAP çıktısına da yazılır (t.diagnostic — raporun 'eski ↔ yeni' tablosu buradan; kanıt).
+  it("2.5.1'de kart 600'e küçülmüştü; kart tahsilatı (12.01) girilip düzenlenince eski ↔ yeni AYNI (kart 600)", { timeout: 300_000 }, async t => {
     const { kurulum, eski, yeni } = await fark(async (api, store, ids) => editTahsilat(api, ids));
+    t.diagnostic(`kurulum (2.5.1) ${JSON.stringify(pick(kurulum))} · eski ${JSON.stringify(eski)} · yeni ${JSON.stringify(yeni)}`);
     assert.deepEqual([kurulum.dbTotal, kurulum.balance], [60000, 30000], `2.5.1 kayıt verisi: ${JSON.stringify(kurulum)}`);
     assert.deepEqual(yeni, eski, `eski ↔ yeni: ${JSON.stringify({ eski, yeni })}`);
     assert.equal(yeni.dbTotal, 60000);
   });
-  it("2.5.1'in iadesi Düzenle'den geçer (1 → 2 adet): işaretsiz kalır; eski ↔ yeni AYNI", { timeout: 300_000 }, async () => {
-    const { eski, yeni } = await fark(async (api, store, ids, version) => {
+  it("2.5.1'in iadesi Düzenle'den geçer (1 → 2 adet): işaretsiz kalır; eski ↔ yeni AYNI", { timeout: 300_000 }, async t => {
+    const { kurulum, eski, yeni } = await fark(async (api, store, ids, version) => {
       const ret = await okOf("iade", api.get(`/api/workspace/invoices/${ids.R}`));
       await okOf("iade düzenle", api.post(`/api/workspace/invoices/${ids.R}/edit`, { kind: "sale_return", accountId: ids.C, originalId: ids.F, number: ret.number, issueDate: "2027-01-10", lines: [{ originLineId: ids.line, qty: 2 }], payment: {}, force: true }));
       if (version === CURRENT) assert.equal(store.get("SELECT json_extract(payment_json, '$.lockAwareReturn') AS v FROM invoices WHERE id = ?", ids.R).v, null, "2.5.1 iadesi işaretsiz kalır");
     });
+    t.diagnostic(`kurulum (2.5.1) ${JSON.stringify(pick(kurulum))} · eski ${JSON.stringify(eski)} · yeni ${JSON.stringify(yeni)}`);
     assert.deepEqual(yeni, eski, `eski ↔ yeni: ${JSON.stringify({ eski, yeni })}`);
   });
 });
