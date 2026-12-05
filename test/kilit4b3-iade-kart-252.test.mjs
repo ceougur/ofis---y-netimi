@@ -115,6 +115,24 @@ describe("KİLİT TUR 4b-3 — BM 2 (S-KS35-2 = A): kilitten sonraki iade kilitl
     const out = await oku(ctx.api, ctx.store, ids);
     assert.deepEqual([out.dbTotal, out.dbItems, out.balance, out.remaining], [A.dbTotal, A.dbItems, A.balance, 30000], JSON.stringify(out));
   });
+  // S-KLDK-2 = A (iade kilitten sonra bağlanan tahsilat gibi — kapsayan Mevcut Borç kartı da KESİLMEZ): açık hesap F 01.12 900 · kapsayan kart 05.12 900 (3 × 300) · ayrı açık hesap G 10.12 300
+  // (carinin borcu karttan küçülmesin — trimCovers AYNEN ayrı kural) · kilit 31.12 · 10.01 F'ye bağlı iade 300. Kart 900 kalır; bakiye 900. (Yanlış kod: kartı 600'e keser — taban.)
+  cell("kapsayan Mevcut Borç kartı: kilitli 31.12 → 10.01 iade kartı KESMEZ (900 kalır), bakiye 900", async ctx => {
+    const api = ctx.api;
+    const C = (await okOf("cari", api.post("/api/workspace/accounts", { name: "Kapsayan Kart İade", type: "customer", registeredOn: "2026-10-01" }))).id;
+    const sale = (date, qty) => okOf("fatura", api.post("/api/workspace/invoices", { kind: "sale", accountId: C, issueDate: date, lines: [{ name: "Hizmet", qty, unitPrice: 300, discountRate: 0, vatRate: 0 }], payment: pay, force: true, cashForce: true }));
+    const F = await sale("2026-12-01", 3);
+    const line = F.lines?.[0]?.id || (await okOf("fatura", api.get(`/api/workspace/invoices/${F.id}`))).lines[0].id;
+    const K = await okOf("kapsayan kart", api.post("/api/workspace/plans", { name: "Kapsayan Kart İade", registeredOn: "2026-12-05", total: "900", accountId: C, mode: "auto", count: "3", firstDue: "2027-02-01", coversBalance: true }));
+    const planId = K.id || K.plan?.id;
+    assert.ok(planId, "kapsayan kartın kimliği");
+    await sale("2026-12-10", 1);
+    await okOf("kilit", api.put("/api/admin/period-lock", { lockedUntil: "2026-12-31", force: true }));
+    await okOf("iade", api.post("/api/workspace/invoices", { kind: "sale_return", accountId: C, originalId: F.id, issueDate: "2027-01-10", lines: [{ originLineId: line, qty: 1 }], payment: {}, force: true }));
+    const total = kurus(ctx.store.get("SELECT total FROM plans WHERE id = ?", planId)?.total);
+    const balance = kurus((await okOf("cari", api.get(`/api/workspace/accounts/${C}`))).totals.balance);
+    assert.deepEqual([total, balance], [90000, 90000]);
+  });
   cell("iade iptal: kart 900, bakiye 600", async ctx => {
     const ids = await kur(ctx.api);
     await okOf("iade iptal", ctx.api.post(`/api/workspace/invoices/${ids.R}/cancel`, { reason: "deneme" }));
