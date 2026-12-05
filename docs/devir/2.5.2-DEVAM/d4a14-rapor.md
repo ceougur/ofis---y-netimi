@@ -1,6 +1,6 @@
 # D4a TUR 14 — rapor (cari / para çekirdeği yarısı)
 
-SÜREN KOŞU: komşu + kâhin zinciri (iki TZ) → ilgili e2e (iki TZ) → hız (100 bin, flock -x) → kuru birleşim. Bu satır bitişte kaldırılır.
+SÜREN KOŞU (SÜRDÜRME, 05.12 ~16:00 UTC — kapsayıcı yenilendi, ilk ajan kesildi; yeni ajan t252-d4a14-yarim = 79f5daff4'ten sürdürüyor): komşu + kâhin + sürücü İSTANBUL (son kod) → UTC '-son' (p01–p03, diğer-p4, kâhin cari / defter, sürücü — önceki UTC kanıtı son kod commit'i c78a793b5'ten ÖNCEKİ commit'lerde koşmuştu, p01 UTC kırmızıydı) → ilgili e2e (iki TZ) → kuru birleşim. Betik docs/kanit/2026-12-05/d4a14-kos/zincir.sh.txt. Bu satır bitişte kaldırılır.
 
 Taban: t252-d4a14-taban (5f07e01df). Yedek dalı: claude/ajan-252-d4a14. Tasarım notu: docs/devir/2.5.2-DEVAM/d4a14-tasarim.md.
 
