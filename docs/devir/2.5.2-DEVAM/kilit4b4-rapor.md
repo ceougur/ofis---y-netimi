@@ -1,6 +1,6 @@
 # KİLİT TUR 4b-4 — rapor taslağı (adım adım commit edilir)
 
-SÜREN KOŞU: komşu parça k (UTC) — scratchpad/kilit4b4/komsu-k-UTC.out
+SÜREN KOŞU: kâhin cari iki TZ + yapım aşaması yaz (08:59 UTC başladı) — scratchpad/kilit4b4/kahin-zincir.out; sonra muhasebe sürücüsü (betik/surucu.sh), hız (hiz/hiz.sh)
 
 ## 0. 2.5.1'in GERÇEK koduyla üretilmiş veride eski ↔ yeni (raporun başı)
 Veri v2.5.1'in kendi koduyla (bootVersion) kuruldu: F 01.12.2026 900 (3 × 300, 01.02 / 01.03 / 01.04), 10.12 kart tahsilatı 300, 10.01.2027 bağlı iade 1 adet (kilitsiz), SONRA kilit 31.12 (2.5.1'de).
