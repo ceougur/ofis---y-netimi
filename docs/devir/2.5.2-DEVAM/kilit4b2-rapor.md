@@ -1,6 +1,9 @@
 # KİLİT TUR 4b-2 — rapor taslağı (adım adım yazılır)
 
-SÜREN KOŞU (22:45 UTC): eski mutantlar e / f / g parçaları (scratchpad/kilit4b2/mutasyon-efg.out); sırada: etiketli listeyle cari kâhini yeniden koşusu, hız (ölçüm kilidi, yük ≤ 2).
+SÜREN KOŞU (00:10 UTC): YOK — bütün koşular bitti (yapım, kâhin, sürücü, eski mutantlar, hız); rapor tamam.
+
+ÖNCE OKU: bu dal BU HÂLİYLE birleşirse üç kalıcı devir testi KIRMIZI (devir-d3-bag 2, devir-d3-tarih 3, devir-d3-mahsup 1 — iki TZ; tabanda 19 / 19 yeşil): S-KS35-6 = A'nın devirli hâli devir planı
+okuyucusunda (dosya sınırı dışında) — BAŞ MİMAR KARARI GEREKİYOR 1 + KULLANICIYA SORULMALI 4 (§10, §11). S-KS35-2'nin yazma yolu da sınır dışında (BM 2). Bunlar dışında kabul A–D, F–H karşılandı.
 
 ## 0. DEĞİŞEN GÖZLENEBİLİR DAVRANIŞ (önce → sonra)
 
@@ -256,3 +259,24 @@ listesinden 'Ters Kaydet' ile ters kaydedin."
 | — ipucuBirebir | iki fiş, kilit 31.03.2026 / 01.01.2026 | yalnız ilk adımı yazan ipucu → 3 adım beklenir (T11 yakaladı) |
 | — aynı günü düzelten iki fiş | iki fiş aynı gün | "daha geç" ≥ → öteki fişi engelleyen sayar (T10 yakaladı); gün başına ayrı grup yazan kart iletisi |
 | e2e senaryo-kilit4b2-252 | 2.5.1'de kilidi kaldırılmış fiş, kilit ekrandan dört yerde | taban → ekran fazla fişi adıyla söylemiyor + 31.12.2025'te ikinci fiş önerisi |
+
+## 18. COMMIT LİSTESİ (taban t252-k4b2-taban = 2ba45eee1 → dal ucu; `git log 2ba45eee1..HEAD`, eskiden yeniye)
+KOD / TEST: dfc30b679 tasarım notu + NASIL BOZULUR · 7dea9e5e5 tek borç sırası (S-KLDK-2, S-K3-1 / S-KS35-6) · 5017feeca S-SONDA-K1 · 15b23d722 Mahsup Et ret kodu + cari koşucu ·
+4ee634691 sıfır pay testi (BİLEREK) · de524e421 kalıcı testler · 9cddfe2b4 mutasyon aracı · 5c146af4b / efbb8f8d5 / f1a0aced9 / 6c6e264f9 ekran senaryosu · 163498e2e sürücü sınıflaması ·
+660740ab0 yapım aşaması listesi. RAPOR: 545779ef7, bdd57977b, cbf8fe2bf, ef22d9805 (+ bu commit). KANIT: 014c458f1, 1efff14db, 694969022, 5ae4b999e, ffa24a13d, a6acd018b, 91d827bac,
+d47d2f5be, fcfe2f621, 8b6cda60f, 7554d1d57, 9ebab25e5, 95dd034ec, ce396f927.
+Dal ucu: `git ls-remote origin claude/ajan-252-kilit4b2` — teslim iletisinde okunan değer.
+Kaynak tarayıcılar (ders 58) son kanıt dosyalarından sonra yeniden (UTC): platform-tasinabilirlik, kanit-araci, lisans-servisi-izolasyonu, yazim-duzeni, ci-kapi-listesi 73 / 73 GEÇTİ.
+
+## 19. ANA OTURUMUN YENİDEN KOŞACAĞI KOMUTLAR (iki TZ: TZ=UTC ve TZ=Europe/Istanbul; HUKUK_LICENSE_URL=http://127.0.0.1:9; `node tools/kanit.mjs kos <ad> -- …` ile)
+1. Yeni / değişen testler: `node --test test/kilit4b2-iade-mahsup-252.test.mjs test/kilit4b1-tablo-252.test.mjs test/kural-farki-yil-250.test.mjs test/devir-d3-sifir-pay.test.mjs`
+   ESKİ KOD KIRMIZISI: taban kopyası (`git worktree add --detach <yol> t252-k4b2-taban`), yeni testler + test/fixtures/kilit4b1-veri251.mjs kopyaya; beklenen nedenler §3.
+2. BM 1 kırmızısı (bu dalda KIRMIZI olmalı, tabanda yeşil): `node --test test/devir-d3-bag.test.mjs test/devir-d3-tarih.test.mjs test/devir-d3-mahsup.test.mjs` (yeni 6 kırmızı; taban 19 / 19).
+3. Komşular: tarama listesi scratchpad/kilit4b2/komsu.py + komsu2.py (parçalar p1–p6 — §2).
+4. e2e (UTC): `PLAYWRIGHT_BROWSERS_PATH=<pw-1194> node test/e2e/senaryo-kilit4b2-252.mjs` (63 / 63; taban için `DEPO=<taban kopyası>` → 5 kırmızı) + §5'in 9 komşusu + `ROOT=<kod> OUT=<klasör> node test/e2e/yuruyus-s229-250.mjs`.
+5. Kâhinler: `npm run test:kahin-cari` (29806 / 29806; yapım listesi paketleri §8), `npm run test:kahin-defter` (187 / 187).
+6. Sürücü: `node test/bagimsiz/muhasebe-surucu/kos.mjs --senaryo s1 --tz UTC,Europe/Istanbul` ve `--senaryo s0,s2,s3,s4,s5,s6,s7,s8,s9,gp0,ras,bek` (başarısızlar sınıflı ve tabanla aynı —
+   karşılaştırma: aynı senaryolar `--program <taban kopyası>`; §9).
+7. Mutasyon: `node test/kilit-mutasyon-251.mjs --kopya <boş yol> --kur --secim <liste>` (yeni: P3, V1–V12, T10, T11; eski: M1–M12 / N1–N8, P1, P2, P4 / R1–R9 / T1–T9 — 56 / 56).
+8. Hız: `flock -x olcum.lock bash scratchpad/kilit4b2/hiz.sh <taban> <yeni>` ve `hiz-dondurma.sh` (temiz-100k taze kopya; §7 — dondurma ayrıca).
+9. Yapım listesi: `node test/bagimsiz/cari/kos.mjs --yapim-asamasi-yaz` → eski listeyle fark scratchpad/kilit4b2/yapim-fark.py (elle etiketler §8'de; üretici d64'ü yeniden 'Ç5-B tur 2' yapar).
