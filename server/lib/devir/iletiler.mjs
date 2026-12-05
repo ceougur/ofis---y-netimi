@@ -670,13 +670,44 @@ const kalemNedeni = row => {
 };
 const TASINAN = { evrak: "yeni yıla taşınan açık çek / senet", supheli: "yeni yıla taşınan şüpheli alacak", pos: "bankaya geçmemiş POS satışı", tablo: "yeni yılda da duran kayıt" };
 const DEVIR_YENILE_NEDENLERI = Object.freeze({
-  "yenile-001": () => ({
-    baslik: "İlk Şirketin Devri Bu Sürümde Yenilenemez",
-    neOldu: "İlk şirketin (001) devri yenilenmek istendi",
-    neden: "İlk şirketin dosyası programın ortak dosyasıdır; devri yenilemek iki dosyanın programı yeniden başlatırken birlikte değişmesini ister, bu sürümde yalnız ikinci şirket ve sonrası yenilenir",
-    neYapmali: ["Düzeltme çok gerekliyse Devri Geri Al ile devri geri alıp Aralık'ı düzeltin ve devri yeniden yapın", "Ya da düzeltmeyi yeni yılda düzeltme kaydıyla girin"],
+  // 2.5.2 D4c TUR 3 (İş 1): 001'in Devri Yenile'si takasın 001 deseniyle (yeniden başlatmada uygulanır) — önceki "yenile-001" reddi kalktı.
+  "bekleyen-hazirlik": () => ({
+    baslik: "Bekleyen Başka Bir İşlem Var",
+    neOldu: "İlk şirkette (001) program yeniden başlatılınca uygulanacak başka bir işlem (yedekten geri yükleme, devir ya da devri geri alma) bekliyor",
+    neden: "İlk şirketin dosyası yalnız program yeniden başlarken değiştirilebilir; aynı anda iki değişiklik hazırlanırsa biri öbürünü bozar",
+    neYapmali: ["Programı yeniden başlatın; bekleyen işlem uygulanınca Devri Yenile'yi yeniden başlatın", "Bekleyen işlem bir geri yüklemeyse ve istemiyorsanız Yönetim › Yedekler'den vazgeçebilirsiniz"],
     nereye: DEVIR_TARGETS.yilSonuDevri,
     guvence: "Verileriniz değişmedi",
+  }),
+  "yeniden-baslatma": ({ sirket = "", yil = "", istendi = false } = {}) => ({
+    seviye: "uyarir",
+    baslik: "Program Yeniden Başlatılacak",
+    neOldu: `${sirket ? `“${sirket}” şirketinin ` : "Şirketin "}${yearOf(yil) ? `${yearOf(yil)} yılı ` : ""}devri yenilendi; düzeltilmiş arşiv yerine kondu, düzeltilmiş açılışlarla yeni yıl dosyası program yeniden başlarken devreye girer`,
+    neden: "İlk şirketin (001) dosyası kullanıcı ve oturum bilgileriyle birlikte tutulduğu için çalışırken değiştirilemez; yeniden başlatmaya kadar bu şirkette kayıt girilemez",
+    neYapmali: istendi
+      ? ["Program birkaç saniye içinde kendiliğinden yeniden başlayacak; sonra yeniden giriş yapın", "Açılışta Devir Raporu'nu inceleyin ve Mutabakat Testi'ni çalıştırın"]
+      : ["Programı kapatıp yeniden açın (bu kurulumda program kendiliğinden yeniden başlayamıyor)", "Açılışta Devir Raporu'nu inceleyin ve Mutabakat Testi'ni çalıştırın"],
+    nereye: DEVIR_TARGETS.yilSonuDevri,
+    guvence: "Program yeniden başlayana kadar şirketin dosyası yenilemeden önceki hâlinde; yenilemeden önce alınan yedek Yönetim › Yedekler › Devir Yedekleri'nde",
+  }),
+  // Durum yanıtı (Yıl Sonu Devri › Devri Yenile düğmesinin nedeni): 001'de yenileme / devir / geri alma hazırlandı, yeniden başlatma bekleniyor.
+  "yeniden-baslatma-bekliyor": ({ sirket = "" } = {}) => ({
+    seviye: "uyarir",
+    baslik: "Program Yeniden Başlatılınca Uygulanacak",
+    neOldu: `${sirket ? `“${sirket}” şirketinde` : "Bu şirkette"} hazırlanmış bir yıl sonu devri işlemi program yeniden başlatılınca uygulanacak`,
+    neden: "İlk şirketin (001) dosyası yalnız program yeniden başlarken değiştirilebilir; o zamana kadar yeni bir devir işlemi başlatılamaz",
+    neYapmali: ["Programı yeniden başlatın", "Açılışta Yıl Sonu Devri'nde sonucu ve Devir Raporu'nu kontrol edin"],
+    nereye: DEVIR_TARGETS.yilSonuDevri,
+    guvence: "Şirketin dosyası program yeniden başlayana kadar değişmez",
+  }),
+  // Açılışta 001'in yenileme hazırlığı uygulanamadı (app.mjs — devir.lastSwap): şirket ve arşiv yenilemeden önceki çiftte.
+  "hazirlik-uygulanmadi": ({ yil = "" } = {}) => ({
+    baslik: "Devri Yenileme Program Açılırken Uygulanamadı",
+    neOldu: `İlk şirketin (001) ${yearOf(yil) ? `${yearOf(yil)} yılı ` : ""}devrinin yenilemesi program açılırken uygulanamadı (yenileme yarıda kesilmiş, program o sırada güncelleniyor ya da hazırlanan dosya okunamıyor olabilir)`,
+    neden: "Yarım yenileme uygulanmaz; şirket ve arşiv yenilemeden önceki hâline döndü, düzeltme oturumunda yaptıklarınız uygulanmadı",
+    neYapmali: ["Yıl Sonu Devri'nde Devri Yenile'yi yeniden başlatıp düzeltmeleri yeniden girin", "Sorun sürerse destek ekibine haber verin"],
+    nereye: DEVIR_TARGETS.yilSonuDevri,
+    guvence: "Şirketin verisi ve arşivi yenilemeden önceki hâlinde; yenilemeden önce alınan yedek Yönetim › Yedekler › Devir Yedekleri'nde",
   }),
   "arsiv-yok": ({ yil = "" } = {}) => ({
     baslik: "Yenilenecek Devir Yok",
@@ -856,6 +887,8 @@ const DEVIR_YENILE_NEDENLERI = Object.freeze({
   }),
 });
 export const DEVIR_YENILE_KODLARI = Object.freeze(Object.keys(DEVIR_YENILE_NEDENLERI));
+/** Devri Yenile'nin uyarı / durum iletileri (durma nedeni değil — 2.5.2 D4c TUR 3: 001'in yeniden başlatmalı yenilemesi). */
+export const DEVIR_YENILE_UYARILARI = Object.freeze(["yeniden-baslatma", "yeniden-baslatma-bekliyor"]);
 /** Devri Yenile'nin nedeni → dört alanlı ileti. Bilinmeyen kod → "beklenmeyen". Geri Al ile ortak başlatma redleri (arşiv yok, son devir değil, tutarsız, yedek) devirGeriAlIletisi'nden. */
 export function devirYenileIletisi(kod, ayrinti = {}) {
   const key = Object.hasOwn(DEVIR_YENILE_NEDENLERI, kod) ? kod : "beklenmeyen";
