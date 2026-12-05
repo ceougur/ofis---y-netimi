@@ -295,7 +295,9 @@ export function buildObligations(given) {
   // 2.5.2 KİLİT TUR 4b-3 — BM 1 (S-K4B2-4 = A): Mahsup Et'in NET görünümde her kaleme yazdığı pay (mahsup kimliği → kalem anahtarı → kuruş). Devir planı okuyucusu (lib/devir/plan-reader.mjs
   // offsetReservations) ≤K belgeye ayıracağı payı belgenin KENDİ kapanışından okur — tek taraflı kilitli mahsupta iki taraf farklı tutar alır (kilitli taraf yalnız K anındaki açığını; NET
   // görünümde netleşme dahil). Yalnız okuyucu için: sayılmayan (enumerable değil) alan — kuyruğun üst düzey alan listesi DEĞİŞMEZ (supheli-kuyruk-defter-250 alan bekçisi).
-  Object.defineProperty(result, "offsetShares", { value: offsetSharesOf(net), enumerable: false });
+  // Hız (ders 47 / 53): pay haritası YALNIZ okunduğunda (devir planı) bir kez kurulur — Açık Faturalar / cari kartı gibi okumalar her carinin kuyruğunda bu taramayı ödemez.
+  let shares = null;
+  Object.defineProperty(result, "offsetShares", { get: () => (shares ||= offsetSharesOf(net)), enumerable: false });
   return result;
 }
 
