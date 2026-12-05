@@ -1,0 +1,43 @@
+{
+  "ad": "d5t2-mut-M7-ist",
+  "komut": "node --test /dev/shm/d5t2-m-M7/test/devir-d5t2-saf.test.mjs",
+  "commit": "e90d0207da9a59cca93ce8b8b1f7caab5873dc07",
+  "dal": "worktree-agent-a7d92c4a2743f87d9",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T07:19:12.553Z",
+  "sure_sn": 0.3,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 92,
+    "gecen": 90,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D5 TUR 2 saf — C1: Denetle durunca İleri / Devri Başlat kapalı › dene stopped: 4. ve 5. adımda kapalı, nedeni görünür",
+      "konum": "test/devir-d5t2-saf.test.mjs:112:5",
+      "hata": "Expected values to be strictly equal: · true !== false (beklenen false, gelen true)"
+    },
+    {
+      "ad": "D5 TUR 2 saf — C1: Denetle durunca İleri / Devri Başlat kapalı › dene failed: 4. ve 5. adımda kapalı, nedeni görünür",
+      "konum": "test/devir-d5t2-saf.test.mjs:112:5",
+      "hata": "Expected values to be strictly equal: · true !== false (beklenen false, gelen true)"
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d5t2/kanit/2026-12-05/d5t2-mut-M7-ist.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a7d92c4a2743f87d9",
+  "ham_cikti_sha256": "cdaf24ffe47056c68c216842d4f773fa59a6a5b8e234416c9b003b5a40b861a5",
+  "ham_cikti_bayt": 18897
+}
