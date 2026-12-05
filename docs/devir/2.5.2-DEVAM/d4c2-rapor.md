@@ -1,8 +1,5 @@
 # 2.5.2 D4c TUR 2 — Rapor
 
-SÜREN KOŞU: (yazılırken) kâhin sürücü Europe/Istanbul (04:00 UTC), ardından 100 bin UTC Yenile → Geri Al kabulü, tam `npm test` 4 parça (UTC), komşu Europe/Istanbul 2 parça —
-sonuçlar §6, §10, §11'e yazılır; bu satır son commit'te kalkar.
-
 Dal: `claude/ajan-252-d4c2` (taban `t252-d4c2-taban` = 361f50fd5). Görev metni: `docs/devir/2.5.2-DEVAM/d4c2-istem.txt`. Tasarım notu (koddan ÖNCE yazıldı; sapmalar
 gerekçeleriyle): `docs/devir/2.5.2-DEVAM/d4c2-tasarim.md`. Kanıt: `docs/kanit/2026-12-05/d4c2-*`. Bu rapor ajan bildirimidir; ana oturumun yeniden koşusuna kadar KANIT DEĞİLDİR (ders 16).
 
@@ -17,7 +14,7 @@ gerekçeleriyle): `docs/devir/2.5.2-DEVAM/d4c2-tasarim.md`. Kanıt: `docs/kanit/
 | B5 — Açık Faturalar / Genel Bakış / Şirketler Özeti devirli = devirsiz | YAPILMADI → D4c TUR 3 | — |
 | K — kilit hesabı (ön denetim) | YAPILMADI → D4c TUR 3 | — |
 | G | DÜŞÜK-2, DÜŞÜK-3 YAPILDI; kalanı → D4c TUR 3 | b2af959b3 |
-| 6 kâhin · 7 hız · 8 mutasyon · 9 tam test · 9.1 komşu | §6 · §7 · §8 · §10 · §11 | kanıt commit'leri §19 |
+| 6 kâhin · 7 hız · 8 mutasyon · 9 tam test · 9.1 komşu | §6 · §7 · §8 · §10 · §11 | kanıt commit'leri §24 |
 
 ## 1. Değişen gözlenebilir davranışlar (önce → sonra)
 
@@ -237,10 +234,43 @@ B5 TABLOSU / K TABLOSU: iş yapılmadı → D4c TUR 3 (§18). G TABLOSU:
 GÖÇ: yok (şema değişmedi; yeni ayar anahtarı yok — kural sürümü kayıt defterine ve arşivin yan kaydına yazılır).
 
 ## 10. TAM `npm test` (dört parça, UTC, `--test-concurrency=1`, `/dev/shm/d4c2-tam` = son kod commit'inin TAM kopyası)
-(SÜREN KOŞU — parça tablosu yazılacak)
+Kod: 8f38dc0b8 (son SUNUCU / İSTEMCİ commit'i; kopya kirli 0). Bütün `test/**/*.test.mjs` = 809 dosya, `LC_ALL=C` sırasıyla dörde bölündü (TEST BÖLME: her parça ayrı `kanit.mjs kos`
+kaydı, iç süre ≤ ~21 dk; parça bitince kanıtı commit + yedek dalı). Her parçadan önce 1 dk yük okundu (> 4 ise başlamaz). Ham: `docs/kanit/2026-12-05/d4c2-tam/` (`d4c2-tam-p<k>.{json,log}`,
+`gorev-p<k>.txt`, betik `tam.sh.txt`, liste `tam-liste.txt`).
+
+| Parça | Dosyalar | Başla (UTC) / başta yük (1 dk) | Test süresi | Sonuç | Kırmızılar | Tabanda da var mı / neden |
+|---|---|---|---|---|---|---|
+| 1 | 1–202 | 04:17:26 / 1,22 | 767 sn | 1.888 / 1.891 (3 başarısız) | banka-210-post-statik (1); devir-d3-bag (2) | statik: BENİM — Yenile'nin yeni yıl kopyası yazımları izin listesinde yoktu → `ef49b8534` (izin listesine gerekçeyle iki girdi); iki TZ 6 / 6 yeşil (`d4c2-test/d4c2-statik-*`). d3-bag: TABAN (aşağıda) |
+| 2 | 203–404 | 04:30:19 / 3,10 | 1.189 sn | 1.671 / 1.676 (5 başarısız) | devir-d3-mahsup (1); devir-d3-tarih (3); devir-d4a4-bekleyen (1) | d3-*: TABAN. d4a4: BENİM, BİLEREK — tabanın "BİLİNEN: bağ boşalır ('')" satırı B1 düzeltmesini kırmızıyla gösterdi → `aae9a5949` beklenti bağ = devir kalemi; iki TZ 8 / 8 yeşil (`d4c2-test/d4c2-d4a4-*`) |
+| 3 | 405–606 | 04:55:13 (kilit beklendi; test 05:11:14) / 3,09 | 1.279 sn | 2.060 / 2.060 | — | — |
+| 4 | 607–809 | 05:37:51 (test 05:40:21) / 2,02 | 872 sn | 1.704 / 1.704 | — | — |
+| **Toplam** | **809** | | **4.107 sn** | **7.323 / 7.331 (8 başarısız; 0 iptal, 0 atlanan)** | 6 taban + 2 benim (ikisi düzeltildi) | |
+
+TABAN KIRMIZILARI (görev metninin bildirdiği altı test, iki TZ): devir-d3-bag :144 / :160, devir-d3-mahsup :171, devir-d3-tarih :65 / :70 / :84 — iletileri "2027-01-01 gecikmiş · 40000 !== 25000"
+(KİLİT 4b-2'nin Mahsup Et kuralının devir planı okuyucusunda karşılığı yok; BM 1). Taban kopyasında (361f50fd5, `/dev/shm/d4c2-eski/kod`) aynı üç dosya iki TZ'de yeniden koşuldu: §10a.
+SON AĞAÇ: 8f38dc0b8 → dal ucu arasında sunucu / istemci / araç değişmedi; değişen yalnız iki test dosyası (`test/bank-post-izinli.json`, `test/devir-d4a4-bekleyen.test.mjs`) — ikisinin dosyası
+iki TZ'de yeniden koşuldu (yukarıda). Parça 3'ün ve 4'ün sonunda yük 7,28 / 4,18 (başka ajanların yükü; parçalar bu yüzden süre kanıtı değildir, yalnız geçti / kaldı).
+
+### 10a. Taban kırmızılarının tabanda yeniden koşusu (ders 6, 38)
+Taban kopyası 361f50fd5 (`/dev/shm/d4c2-eski/kod`, kirli 0), üç dosya (devir-d3-bag, devir-d3-tarih, devir-d3-mahsup), iki TZ paralel, 06:0x UTC (başta yük 3,84):
+UTC 13 / 19 (6 başarısız), Europe/Istanbul 13 / 19 (6 başarısız) — konumlar (bag :144 / :160, mahsup :171, tarih :65 / :70 / :84) ve iletiler ("2027-01-01 gecikmiş · 40000 !== 25000" ve
+deep-equal farkları) bu turun tam testindekilerle AYNI. Yani bu altı kırmızı bu turun değil; bu tur onlara yenisini eklemedi, hiçbirini de kapatmadı. Ham:
+`docs/kanit/2026-12-05/d4c2-test/d4c2-taban-d3-{UTC,Europe-Istanbul}.{json,log}`, `taban-d3-*.txt`, `gorev-taban-d3.txt`.
 
 ## 11. KOMŞU (son kod; UTC = tam test parçaları; Europe/Istanbul = 349 dosya, 2 parça)
-(SÜREN KOŞU — tablo yazılacak)
+Komşu listesi (`docs/kanit/2026-12-05/d4c2-komsu/komsu-liste.txt`, 349 dosya; üretici `komsu.sh`): değişen işlevlerin çağıranları (arşiv / oturum kipi, devir uçları, Yenile, takas, arşiv kaydı,
+devir yedekleri, Geri Al, iletiler, açılış fişi, cari hareket bağı, Kapatılacak Fatura seçicisi, evrak tahsile ver, bakım kipi) + bütün `test/devir-*` ve şema kapısı + komşu akışlar
+(Şirket Verisini Sıfırla, yedek / geri yükleme, iki şirket, mobil özet, WhatsApp Gönderimler; ders 10) + kaynak tarayan testler (ders 58: lisans-servisi-izolasyonu, platform-tasinabilirlik,
+yazim-duzeni, ci-kapi-listesi, kanit-araci). UTC tarafı tam testin parçalarında (§10; 349'un hepsi 809'un içinde). Europe/Istanbul iki parça, kod 8f38dc0b8:
+
+| Parça | Dosya | Başla (UTC) | Süre | Sonuç | Kırmızılar |
+|---|---|---|---|---|---|
+| ist-p1 | 175 | 04:17:27 | 868 sn | 1.748 / 1.752 (4 başarısız) | devir-d3-mahsup :171; devir-d3-tarih :65 / :70 / :84 — TABAN |
+| ist-p2 | 174 | 04:32:05 | 1.110 sn | 1.786 / 1.790 (4 başarısız) | banka-210-post-statik :87 (→ `ef49b8534`); devir-d3-bag :144 / :160 — TABAN; devir-d4a4-bekleyen :181 (→ `aae9a5949`, BİLEREK) |
+| **Toplam** | **349** | | | **3.534 / 3.542 (8)** | iki TZ'de aynı 8 test, aynı ileti (TZ'ye bağlı kırmızı yok) |
+
+Not: komşu parçaları tam testin 1. / 2. parçasıyla AYNI ANDA koştu (iki ayrı süreç; 4 çekirdek) — sonuçlar geçti / kaldı kanıtıdır, süre kanıtı değildir.
+Ham: `docs/kanit/2026-12-05/d4c2-komsu/d4c2-komsu-ist-p{1,2}.{json,log}`, `gorev-ist-p{1,2}.txt`, `komsu-ist-p{1,2}.liste`.
 
 ## 12. Beklentisi değişen testler
 | Dosya | Değişen beklenti | Neden |
@@ -250,6 +280,8 @@ GÖÇ: yok (şema değişmedi; yeni ayar anahtarı yok — kural sürümü kayı
 | test/devir-d4b2-ileti.test.mjs | aynı | D (4) |
 | test/devir-d4a1-taban.test.mjs | aynı | D (4) |
 | test/devir-d3-ikinci.test.mjs | aynı | D (4) |
+| test/devir-d4a4-bekleyen.test.mjs | "BİLİNEN: bağ SESSİZCE boşalır ('')" → "bağ KALIR (= devir kalemi)"; test adı da | B1 — tabanın kendi yorumu "düzeltilince bu satır bilerek değişir" diyordu; ayrıntılı kabul test/devir-d4c2-b1-bag.test.mjs |
+| test/bank-post-izinli.json | iki yeni izinli yer: `renew.mjs renewNewYear` (kopyada önceki devrin satırlarını kaldırma), `devir-worker.mjs runRenewDry` (yalnız test kancası 'yenile-kasa', cash_entries UPDATE) | K6 statik: Yenile yalnız iş parçacığındaki yeni yıl KOPYASINA yazar (ayrı bağlantı); canlı dosyaya yazmaz. Kasa / banka açılışı yine bank.post içinde |
 
 ## 13. BAŞ MİMAR KARARI GEREKİYOR
 1. **001'in Devri Yenile'si bu turda REDDEDİLİR** (iletisi §15 "yenile:yenile-001"): 001'in dosyası ortak katmanın dosyasıdır; iki dosyanın birlikte değişmesi programın yeniden başlatılmasında
@@ -358,4 +390,40 @@ taksitini, bankasını ve KDV mahsubunu düzeltin; Bitir'e basın. Program yeni 
 Vazgeç derseniz hiçbir şey değişmez. Düzeltme yeni yılda kapattığınız bir faturanın tutarını, kapatılan tutarın altına indirirse program durur ve hangi kaydın etkilendiğini yazar.
 
 ## 24. Commit listesi, dal ucu, yeniden koşu komutları
-(son commit'te yazılır)
+Taban `t252-d4c2-taban` = 361f50fd5. Commit'ler (eskiden yeniye; KOD = sunucu / istemci / test, KANIT = docs/kanit, RAPOR = bu belge):
+| Commit | Tür | İçerik |
+|---|---|---|
+| eaa816c9e | belge | tasarım notu (yeniden üretim planı, Yenile sapmaları, NASIL BOZULUR, ders 59) |
+| b2af959b3 | KOD | B1 (devir kalemine bağ düzeltmede korunur) + G DÜŞÜK-2 (Geri Al sayımı silineni görür) + DÜŞÜK-3 (güvence olanı anlatır) |
+| 0b0f8b28d | KANIT | B1 / DÜŞÜK-2 / DÜŞÜK-3 tabanda kırmızı (iki TZ), tasarım §A sonuçları |
+| 25525c419 | KOD | Y: Devri Yenile (oturum, Bitir, Vazgeç, süre aşımı, tek kilit, kesme noktaları) |
+| 484fb66ac | KOD | D: D5 TUR 2'nin sunucu girdileri |
+| c05cdfd27 | RAPOR | taslak |
+| f62bd52fe | KOD | Yenile — ilk devir defter kuralını yazar; kural farkı ve ikinci onay testleri; ileti dilbilgisi |
+| 65af0f096 | KANIT | 100 bin Yenile kabulü + hız (yeni, UTC); Yenile testi iki TZ |
+| a7bfb23f9 | KOD | D (5): arşiv yanıtında yazma bayrakları tek geçişli değiştirme |
+| 59f9daf2a | KOD | D (2): Çek / Senet listesinde arşiv künyesi tek sorguyla (ders 47) |
+| 8f38dc0b8 | KOD (test) | tek devir kilidi şirketler arası (bakım kipi açılmadan önceki aralık, zorla); çek listesinde arşiv künyesi — SON SUNUCU KODU |
+| 32cd1ae92 | KANIT | 100 bin hız (eski ↔ yeni, iki TZ), mutasyon (13 mutant, iki TZ), Y5 testi |
+| f99a6add4 | RAPOR | taslak |
+| 3316ef035 | KANIT | kâhin (taban ↔ bu tur, iki TZ), komşu listesi, D5 örnek yanıtları, iletiler |
+| 752cbe0d0 | KANIT + RAPOR | 100 bin UTC takas → Yenile ×2 → Geri Al; rapor tabloları |
+| ef49b8534 | KOD (test verisi) | K6 statik izin listesi (renewNewYear, runRenewDry) |
+| aae9a5949 | KOD (test) | devir-d4a4-bekleyen B1 beklentisi bilerek değişti |
+| c41ad4973 | KANIT | tam test parça 1–2, komşu Europe/Istanbul 2 / 2, düzeltilen iki kırmızının iki TZ yeniden koşusu |
+| 2acc6645f | KANIT | tam test parça 3 |
+| (bu raporu taşıyan son commit) | KANIT + RAPOR | tam test parça 4, taban kırmızılarının tabanda yeniden koşusu, rapor son hâli |
+
+DAL UCU: `claude/ajan-252-d4c2` = bu raporu taşıyan commit (gönderildikten sonra `git ls-remote origin claude/ajan-252-d4c2` ile okundu; değeri teslim iletisinde). Çalışma dalına, master'a,
+etiketlere gönderim YOK.
+
+YENİDEN KOŞU KOMUTLARI (betikler `docs/kanit/2026-12-05/d4c2-*/` altında `.sh` / `.sh.txt` olarak; not defteri yolu `S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad`):
+- Dar testler, iki TZ paralel: `bash $S/d4c2/kos.sh <ad> <kod kökü> test/devir-d4c2-yenile.test.mjs test/devir-d4c2-d5-girdileri.test.mjs test/devir-d4c2-b1-bag.test.mjs …`
+  (eski kod kırmızısı: aynı komut `<kod kökü>` = `git worktree add --detach <klasör> t252-d4c2-taban` kopyası, ders 23 / 51).
+- Kâhin (taban ↔ bu tur, iki süreç aynı anda): `bash $S/d4c2/kahin.sh defter@UTC cari@UTC surucu@UTC defter@Europe/Istanbul cari@Europe/Istanbul surucu@Europe/Istanbul` (parçalı koşuldu, §6) → `python3 -I $S/d4c2/kahin-karsi.py`.
+- Hız (100 bin): `flock -x -w 3600 $S/olcum.lock bash $S/d4c2/hiz.sh <TZ> "eski yeni"` (ve `"yeni eski"`), okuma uçları `hiz-okuma.sh`, Geri Al `hiz-geri.sh`, sayım A / B `sayim-ab.sh`; kabul `flock -x -w 3600 $S/olcum.lock bash $S/d4c2/hiz-kabul.sh UTC yeni` (§7, §5a).
+- Mutasyon: `bash $S/yuk-kilit.sh bash $S/d4c2/mut.sh` (ayrı kopya `/dev/shm/d4c2-tam`, iki TZ; mutantlar `mut.py`'de; §8).
+- Tam test: `bash $S/d4c2/tam.sh <1..4>` (her parça ayrı; yük > 4 ise başlamaz; §10).
+- Komşu: `bash $S/d4c2/komsu.sh /dev/shm/d4c2-tam Europe/Istanbul ist liste` sonra `bash $S/d4c2/komsu.sh /dev/shm/d4c2-tam Europe/Istanbul ist kos <1|2> 2` (§11).
+- Taban kırmızıları tabanda: `bash $S/d4c2/kos.sh taban-d3 /dev/shm/d4c2-eski/kod test/devir-d3-bag.test.mjs test/devir-d3-tarih.test.mjs test/devir-d3-mahsup.test.mjs` (§10a).
+- Bütün koşularda `HUKUK_LICENSE_URL=http://127.0.0.1:9`, `TMPDIR=/dev/shm/<benzersiz>`, `--test-concurrency=1`; `GIT_DIR` / `GIT_WORK_TREE` verilmez.
