@@ -1,7 +1,7 @@
 # D4c TUR 4 — rapor
 
-Taban: t252-d4a14-taban = 5f07e01df. Yedek dalı: claude/ajan-252-d4c4 (son commit: ⟨UÇ⟩). Kanıt: docs/kanit/2026-12-05/d4c4-* (ham çıktı + `kanit.mjs` özetleri), betikler docs/kanit/2026-12-05/d4c4-betik/*.txt, hız docs/kanit/2026-12-05/d4c4-hiz/.
-SÜREN KOŞU: (sürdürme ajanı — kapsayıcı 05.12 ~15:30 UTC yenilendi; 16:10 UTC başladı) kâhin zinciri: defter (yeni / eski × iki TZ; önceki ajanın defter kanıtı commit'siz kaybolduğu için YENİDEN), cari UTC (yeni / eski), sürücü p1 / p2 (yeni / eski), cari İstanbul (yeni); ayrıca komşu İstanbul p1–p4, sonra e2e iki TZ. Ham çıktı /tmp/claude-0/s/464153500745/scratchpad/d4c4/kanit → docs/kanit/2026-12-05/d4c4-kahin-* / d4c4-surucu-* / d4c4-komsu-p*-Europe_Istanbul.* / d4c4-e2e-*.
+Taban: t252-d4a14-taban = 5f07e01df. Yedek dalı: claude/ajan-252-d4c4 (son kanıt commit'i 8729ee727 + betik / rapor commit'i bu raporun commit'i; uç: `git ls-remote origin claude/ajan-252-d4c4`). Kanıt: docs/kanit/2026-12-05/d4c4-* (ham çıktı + `kanit.mjs` özetleri), betikler docs/kanit/2026-12-05/d4c4-betik/*.txt, hız docs/kanit/2026-12-05/d4c4-hiz/.
+SÜREN KOŞU: — (bütün koşular bitti, 05.12 ~17:40 UTC. Sürdürme ajanının koşuları — kapsayıcı 05.12 ~15:30 UTC yenilendi, 16:10 UTC başladı: kâhin defter yeni / eski × iki TZ (önceki ajanın defter kanıtı commit'siz kaybolmuştu — YENİDEN), kâhin cari yeni / eski UTC + yeni İstanbul, sürücü p1 / p2 yeni / eski, komşu İstanbul p1–p4, e2e 26 senaryo × iki TZ, ekran-kdv iki TZ, ders 60 kısa koşuları. Kodda değişiklik YOK — 86653d243'ten sonraki commit'lerin hepsi belge / kanıt.)
 
 ## 1. DEĞİŞEN GÖZLENEBİLİR DAVRANIŞ (önce → sonra)
 
@@ -78,7 +78,14 @@ Not (K): kilit grubunun İLK koşusu (17f50d964, K'den önce) 123/124 — düşe
 Not (KDV Mahsup Fişi GET): GET artık defteri bir kez kurup hem fiş listesini hem `oncekiYilMahsupsuz`'u ondan okuyor (ikinci defter türetmesi YOK); +2–3 % iki sırada aynı yönde — ölçüm gürültüsü sınırında, kötüleşme sayılmadı; ana oturumun kabul ölçümü değerlendirir. Kötüleşen yol yok.
 
 ## 7. EKRAN GÖRÜNTÜLERİ
-Bu turda ekran görüntüsü ALINMADI: istemci değişikliği tek koşullu cümle (hof-tax.js) — DOĞRULANMADI (aşağıda); ana oturum yürüyüşünde KDV Mahsup Fişi penceresinde cümlenin YALNIZ devirli dosyada, önceki yıl mahsupsuz ay varken göründüğü okunmalı. e2e koşularının kendi görüntüleri: ⟨E2E-GÖRÜNTÜ⟩.
+İş 6 cümlesi EKRANDA görüldü (sürdürme ajanı; betik docs/kanit/2026-12-05/d4c4-ekran-kdv/ekran-kdv.mjs.txt — veri programın KENDİ API'siyle, devir-d4c4-kdv'nin dünyası AYNEN: S-2511 10.11.2025 1.000 + KDV, S-2612 05.12.2026 2.000, A-2612 20.12.2026 4.000, Aralık 2026 mahsubu; devirsiz dosya + devirliKur kopyası; yol Raporlar › Tüm Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur, Aralık 2026 seçili). Görüntüler docs/kanit/2026-12-05/d4c4-ekran-kdv/{UTC,Europe_Istanbul}-kdv-mahsup-{devirsiz,devirli}-aralik.png + sonuc.json (iki TZ aynı):
+| Dosya | Cümle | Engel / uyarı (ekranda) | Düğmeler |
+|---|---|---|---|
+| Devirsiz | YOK | 'Aralık 2026 zaten mahsup edildi. Yeniden yapmak için önce o mahsubu geri alın.' | Mahsup Fişini Oluştur pasif; Geri Al etkin |
+| Devirli | VAR: 'Devirden önce mahsubu yapılmamış önceki yıl ayı (Kasım 2025) dönemleriyle birlikte açılış olarak bu yıla devretti; KDV Özeti'ndeki Önceki Dönemden Devreden satırı devir yapılmamış dosyadakinden farklı görünebilir (hesap bakiyeleri aynıdır).' | devrin 409 cümlesi (§13 AYNEN) + 'Aralık 2026 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.' | Mahsup Fişini Oluştur pasif |
+Sayfa hatası yok (iki TZ). Betiğin çıkışı 0 ('EKRAN-KDV: GEÇTİ'); kanit.mjs hükmü 'BELİRSİZ (özet satırı tanınmadı)' — betik node:test / senaryo özet satırı basmıyor; kanıt sonuc.json + görüntüler.
+GÖRÜNÜM GÖZLEMİ (ders 57 — ana oturum değerlendirsin; kod DEĞİŞTİRİLMEDİ): cümle var olan `.hof-tax-warn` sınıfını kullanıyor (ön izlemenin `view.warnings` uyarılarıyla aynı: kalın, uyarı rengi, gövde puntosu) ve düğme satırının ALTINDA, 'Mahsup Edilen Aylar' başlığının üstünde duruyor; komşu engel cümleleri (`.hof-form-error`) küçük kırmızı ve düğmelerin ÜSTÜNDE. Görüntüde bilgilendirme cümlesi pencerenin en göze batan yazısı ve engellerden ayrı yerde. Öneri (D5'E §29 madde 5): cümleyi düğmelerin üstüne (uyarıların yanına) ya da sakin bilgi stiline almak + e2e'de hesaplanmış stil denetimi. Sürdürmede yapılmadı: görev metni yeni kodu yalnız kendi değişikliğimin yeniden üretilmiş kırmızısına bağlıyor; bu bir test kırmızısı değil, görünüm kararı.
+e2e senaryolarının kendi görüntüleri (EKRAN_DIR) not defterinde: /tmp/claude-0/s/464153500745/scratchpad/d4c4/ekran (47 MB; depoya alınmadı).
 
 ## 8. B1 TABLOSU
 Veri: test/fixtures/d4a13-dka611/v249-251.sqlite.gz (v2.4.9 ccf0b0cab → v2.5.1 2525b2f98 GERÇEK koduyla üretilmiş; sha256 ef74dd5c…; 'Haziran Öğrencisi' Excel kartı kilitten sonra) + Kural Farkı Düzeltme Fişi 'Fiş 2026-000001' 01.12.2026 (519 A 2.400 / 602 B 2.400).
@@ -200,10 +207,10 @@ Göç YOK (migrations.mjs dokunulmadı; göç 65 gerekmedi). Şema değişmedi.
 | Koşu | Taban UTC | Taban İstanbul | Bu tur UTC | Bu tur İstanbul |
 |---|---|---|---|---|
 | test:kahin-defter | 187 denetim · 0 fark · 0 red · 0 yakalanmayan mutasyon | aynı | aynı | aynı |
-| test:kahin-cari | ⟨KC-E-U⟩ | — | ⟨KC-Y-U⟩ | ⟨KC-Y-I⟩ |
-| Muhasebe sürücüsü p1 (s1; iki TZ) | ⟨S1-E⟩ | | ⟨S1-Y⟩ | |
-| Muhasebe sürücüsü p2 (s0, s2–s9, gp0, ras; iki TZ) | ⟨S2-E⟩ | | ⟨S2-Y⟩ | |
-Değişen satırların nedeni: ⟨KAHIN-NEDEN⟩. Kâhinin sonraki bakımına girdi: ⟨KAHIN-BAKIM⟩.
+| test:kahin-cari | 129 senaryo (12 atlanan — 2.4.5 kararı) · 29.806 / 29.806 · 30.417 denetim · 0 fark · 7 bilinen sınır · 611 yapım aşaması (Cari kâhini 36 2, GÖ 245, K1–K5 11, Ç5-C 353) · GEÇTİ (716 sn) | — (görev metni istemedi) | AYNI sayılar · GEÇTİ (742 sn) | AYNI sayılar · GEÇTİ (698 sn) |
+| Muhasebe sürücüsü p1 (s1; iki TZ tek koşuda, 96 senaryo) | node:test 9.336 / 9.172 / 138 başarısız / 0 / 26 atlanan; sınıflar AYNI 9.000 · U 172 · P 6 · K 94 · R 2 · SINIFLANMADI 12 · ÖLÇÜLEMEDİ 24 · SUSMA 2 | (aynı koşu) | sayılar ve sınıflar BİREBİR aynı; satır satır TEK fark s139a 'kural-farki-fis-yeni-yilda' iletisinin adımları (iki TZ) | (aynı koşu) |
+| Muhasebe sürücüsü p2 (s0, s2–s9, gp0, ras; iki TZ tek koşuda, 98 senaryo) | 12.538 / 12.098 / 24 başarısız / 0 / 416 atlanan; AYNI 11.264 · U 834 · P 12 · K 0 · R 0 · SINIFLANMADI 4 · ÖLÇÜLEMEDİ 396 · SUSMA 20 | (aynı koşu) | satır satır ÖZDEŞ (fark 0) | (aynı koşu) |
+Sürücünün 'başarısız' sayıları sürücünün kendi sınıf düzeninin (U / P / K / R / SINIFLANMADI / ÖLÇÜLEMEDİ) sayımıdır; taban ↔ bu tur aynı (kanıt d4c4-surucu-{eski,yeni}-p{1,2}.{json,log} + -ozet.json). Değişen satırların nedeni: yalnız s139a 'kural-farki-fis-yeni-yilda' (iki TZ) — taban '… Kural Farkı Düzeltme'de bu fişi Ters Kaydet ile geri alın. (2) … 30.12.2026 … (kilit geriye alınır)' → bu tur '(1) … Yazılmış Düzeltme Fişleri'nden Fiş 2027-000001 için Ters Kaydet'i seçin (ters kayıt fişin kendi tarihiyle yazılır: 01.01.2027). (2) Sonra Dönem Kilidi'nde … 30.12.2026 … o dönemde fark hâlâ varsa program yeni düzeltme fişini önerir.' = İş 4 (K; S-DKK4A-1 = A — ön denetim adımları Dönem Kilidi'nin adımlarıyla tek yerden). Satır K sınıfında kalıyor (K sayısı 94 → 94). Taban ↔ bu tur aynı kalan dikkat satırları: s165 kâhinin senaryo hatası ('Sırayla Mahsup Et — 2026 yılında mahsupsuz ay yok'; İş 8 yok), s163 kdv-mahsup-yapilmamis / s170a 519 / 602 SINIFLANMADI. Kâhinin sonraki bakımına girdi: s139a ileti adımları (K) ve §30'daki maddeler.
 
 ## 22. KOMŞU TABLOSU (son kod; parça listeleri docs/kanit/2026-12-05/d4c4-betik/komsu-p*-liste.txt.txt — dosya adları orada TEK TEK)
 | Parça | Dosya | UTC (tests / pass / fail / cancelled / skipped) | İstanbul |
@@ -214,11 +221,40 @@ Değişen satırların nedeni: ⟨KAHIN-NEDEN⟩. Kâhinin sonraki bakımına gi
 | p4 | 125 | 1.235 / 1.235 / 0 / 0 / 0 (552 sn) | 1.235 / 1.235 / 0 / 0 / 0 (815 sn; yük 6–9 — kâhin zinciri ve paralel ajan) |
 | TOPLAM | 503 | 5.161 / 5.161 (çıkış 0 × 4; iptal / atlanan 0) | 5.161 / 5.161 (çıkış 0 × 4; iptal / atlanan 0) |
 İstanbul parçaları sürdürme ajanınca koşuldu (kanıt d4c4-komsu-p{1..4}-Europe_Istanbul.{json,log}; kod 86653d243 ile aynı — aradaki commit'ler yalnız belge / kanıt; kanit.mjs 'kirli' 0).
-DERS 60 satırları (listede; dosya adlarıyla): mutabakat — test/mutabakat-cekirdek (p1), test/mutabakat-yil-donumu (p2), test/mutabakat-213 (p3), test/banka-210-mutabakat-araci, test/mutabakat-araci-uyari-250 (p4); güvenilirlik — test/guvenilirlik-221-rastgele (p1), -ariza, -tatbikat (p2), -bulgular (p3), -goc (p4); kaynak tarayıcılar — test/ci-kapi-listesi, test/platform-tasinabilirlik (p1), test/kanit-araci (p3), test/lisans-servisi-izolasyonu, test/yazim-duzeni (p4); kilit taraması (test/kilit*.test.mjs, test/*lock*.test.mjs) — depodaki 20 dosyanın 20'si listede. package.json'daki uzun koşular (test:mutabakat, test:guvenilirlik) ayrıca kısa koşuyla — §22a.
+DERS 60 satırları (listede; dosya adlarıyla): mutabakat — test/mutabakat-cekirdek (p1), test/mutabakat-yil-donumu (p2), test/mutabakat-213 (p3), test/banka-210-mutabakat-araci, test/mutabakat-araci-uyari-250 (p4); güvenilirlik — test/guvenilirlik-221-rastgele (p1), -ariza, -tatbikat (p2), -bulgular (p3), -goc (p4); kaynak tarayıcılar — test/ci-kapi-listesi, test/platform-tasinabilirlik (p1), test/kanit-araci (p3), test/lisans-servisi-izolasyonu, test/yazim-duzeni (p4); kilit taraması (test/kilit*.test.mjs, test/*lock*.test.mjs) — depodaki 20 dosyanın 20'si listede. package.json'daki koşular kısa ayarla ayrıca (sürdürme ajanı, UTC, son kod): `npm run test:mutabakat -- --islem 1000 --tohumlar 1` GEÇTİ (119 sn; 'Her işlemden sonra Kasa, cariler, stok, taksit kartları, faturalar, çek/senet ve ana defter kuruşu kuruşuna tutarlı'; mutabakat kapısı ortanca 27 ms, en çok 132 ms) · `npm run test:guvenilirlik -- --islem 1000 --tohumlar 1 --taban hepsi` GEÇTİ 2 / 2 (448 sn; taban 'bos' ve 'surum-2.0.19-zincir', her biri 1.000 işlem + 1.001 değişmez kural turu; 162 + 155 yedek, 63 + 69 geri yükleme, yanlış şirkete denemelerin hepsi 409) — kanıt d4c4-d60-{mutabakat,guvenilirlik}-1000x1-UTC.{json,log}, betik d4c4-betik/d60.sh.txt. Uzun koşular (5.000 × 10, 10.000 × 5 × 2) son adayda.
 Tam `npm test` KOŞULMADI (görev metni: ana oturum D4a TUR 14 + D4c TUR 4 birleşiminde bir kez).
 
 ## 23. UÇTAN UCA (e2e; iki TZ)
-⟨E2E⟩
+26 senaryo × iki TZ — her TZ'de 909 / 909 denetim, 52 koşunun hepsi çıkış 0 (kanıt d4c4-e2e-<ad>-{UTC,Europe_Istanbul}.{json,log}; betik d4c4-betik/e2e.sh.txt — iki parça a / b, her biri < 30 dk; tek senaryo e2e-tek.sh.txt; ESKI = taban seyrek kopyası, D5_V251 = v2.5.1 arşivi). Seçim: hof-tax.js'e (KDV), değişen iletilere (Dönem Kilidi, Devri Yenile, sıfırlama), Kasa / Genel Bakış'a dokunan senaryolar + 225 ve tarih-form-tarama.
+| Senaryo | UTC | İstanbul |
+|---|---|---|
+| 225 | 57/57 (34 sn) | 57/57 (31 sn) |
+| bkt1-bildirim-252 | 23/23 (32 sn) | 23/23 (31 sn) |
+| d5-devir-252 | 76/76 (39 sn) | 76/76 (39 sn) |
+| d5-v251-devir-252 | 17/17 (11 sn) | 17/17 (9 sn) |
+| d5t2-devirsiz | 23/23 (499 sn) | 23/23 (284 sn) |
+| d5t2-v251 | 24/24 (20 sn) | 24/24 (21 sn) |
+| d5t2-yenile | 73/73 (48 sn) | 73/73 (47 sn) |
+| d5t3-001 | 72/72 (46 sn) | 72/72 (42 sn) |
+| d5t3-b5 | 25/25 (37 sn) | 25/25 (26 sn) |
+| d5t3-bekleme | 21/21 (13 sn) | 21/21 (10 sn) |
+| d5t3-v251 | 20/20 (19 sn) | 20/20 (16 sn) |
+| defter-243 | 33/33 (30 sn) | 33/33 (28 sn) |
+| donem-kilidi-ilerleme-250 | 39/39 (49 sn) | 39/39 (48 sn) |
+| kdv-devreden-251 | 14/14 (8 sn) | 14/14 (6 sn) |
+| kdv-donemi-250 | 23/23 (20 sn) | 23/23 (19 sn) |
+| kdv-kayitsiz-atlama-252 | 22/22 (15 sn) | 22/22 (13 sn) |
+| kdv-mahsup-sonrasi-251 | 57/57 (31 sn) | 57/57 (28 sn) |
+| kdv-zincir-251 | 12/12 (7 sn) | 12/12 (6 sn) |
+| kilit-kural-farki-251 | 12/12 (7 sn) | 12/12 (7 sn) |
+| kilit3-takvim-252 | 9/9 (10 sn) | 9/9 (9 sn) |
+| kilit4a-252 | 35/35 (12 sn) | 35/35 (11 sn) |
+| kilit4b1-252 | 51/51 (21 sn) | 51/51 (19 sn) |
+| kilit4b2-252 | 63/63 (25 sn) | 63/63 (22 sn) |
+| kilit4b3-252 | 22/22 (18 sn) | 22/22 (17 sn) |
+| tarih-form-tarama-252 | 14/14 (145 sn) | 14/14 (134 sn) |
+| ui251-gorunum | 72/72 (45 sn) | 72/72 (43 sn) |
+Not: d5t2-devirsiz'in İLK koşusu iki TZ'de betik hatasıyla düştü (ürün değil): UTC'de ESKI kopyası verilmemişti, İstanbul'da CIKTI bir klasöre veriliyordu ('EISDIR', 23 / 24); betik düzeltilip (ESKI + CIKTI=<klasör>/cikti.json) yeniden koşuldu, ikisi 23 / 23. Zincir günlüğü d4c4-betik/e2e-IST-zincir.log.txt ilk çıkışı (1) gösterir; tablodaki satır yeniden koşunun kanıtıdır.
 
 ## 24. DEVİR NEDEN DURDU (eklenen / değişen / kaldırılan)
 - EKLENEN: 'yenile:takas-kesildi' — Başlık 'Yenileme Yerine Konurken Kesildi' (dört alan §9'da AYNEN).
@@ -236,6 +272,7 @@ Okuma 05.12.2026 ~16:05 UTC (uzak uçlar `git ls-remote` ile; HEAD = 152118457, 
 | D4a TUR 14 yedek dalı claude/ajan-252-d4a14 | a37b1274e (sürdürme ucu) | 5f07e01df (ortak taban) | ÇAKIŞMASIZ (ağaç 803941746) |
 | Üçlü (ben + D4a TUR 14, sonra çalışma dalı) | — | — | ÇAKIŞMASIZ (ağaç 1aa7857c1) |
 Ortak sunucu / istemci dosyası YOK: D4a TUR 14'ün o ana kadarki farkı server/lib/devir/open-items.mjs, server/lib/devir/plan.mjs, server/lib/receivable-aging.mjs (benimkilerle kesişim boş). D4a TUR 14 sürüyor — ucu ilerledikçe ana oturum birleşimde yeniden dener.
+YENİDEN OKUMA (bitişte, 05.12.2026 ~17:45 UTC; HEAD = 8729ee727, kod 86653d243 ile aynı): çalışma dalı 9217ea04b (ata 5ac280c87; o atadan beri server/ client/ farkı YOK) → ÇAKIŞMASIZ (ağaç 567d8e301); D4a TUR 14 yedek dalı 0d0a97905 (ata 5f07e01df; server/ farkı hâlâ yalnız open-items.mjs, plan.mjs, receivable-aging.mjs) → ÇAKIŞMASIZ (ağaç b6062431a); üçlü (ben + D4a TUR 14 geçici birleşim nesnesi 40f7b0ce7, sonra çalışma dalı) → ÇAKIŞMASIZ (ağaç 6c85c06ba). Geçici nesne hiçbir dala yazılmadı.
 
 ## 26. KULLANICIYA SORULMALI
 Yok (bu turda para / kapama / defter kuralı ayrışması çıkmadı; İş 9'un farkı S-K4B2-4 = A 'devirli = devirsiz' kararıyla zaten çözülü — bir anahtar uyuşmazlığı hatası).
@@ -262,9 +299,18 @@ devir-worker.mjs (B1 kökü, iki satır) ve renew.mjs (İş 7 çakışma satır�
 2. Arşiv (2026) dosyası açıkken 'KDV Mahsup Fişi Oluştur' düğmesinin pasif nedeni: bugün iki neden ('zaten mahsup edildi', 'kapanmış dönemde') görünüyor, devrin cümlesi değil (arşivde devir tabanı yok) — ekran yürüyüşünde okunmalı.
 3. Şirket Verisini Sıfırla sonuç cümlesinin `kilit` alanını okuması (D5 TUR 2'nin saf işlevi alanları okuyabiliyor — ana oturum yürüyüşünde cümle okunur).
 4. Sıfırlama sonrası Devir Raporu'nda 'kilit indirildi' satırı (varsa) — ekranda okunmalı.
+5. KDV Mahsup Fişi penceresindeki bilinen fark cümlesinin yeri / stili (ders 57; §7 GÖRÜNÜM GÖZLEMİ): düğmelerin altında kalın uyarı stiliyle en göze batan yazı — düğmelerin üstüne ya da sakin bilgi stiline alınması + hesaplanmış stil denetimi.
 
 ## 30. KÂHİN BAKIMINA GİRDİ (kodu görmeyen kâhinin sonraki bakımı için — karar metinleri)
-⟨KAHIN-GIRDI⟩
+Karar metinleri ve gözlenen davranış (kâhin kodu görmez; aşağıdakiler ana oturumun girdi dosyasına aktarılmak üzere):
+1. K (S-DKK4A-1 = A): devir ön denetiminin 'kural-farki-kilit' ve 'kural-farki-fis-yeni-yilda' adımları Dönem Kilidi'nin (Kilit Koy / Kilidi Kaldır reddi) adımlarıyla sözcüğü sözcüğüne aynı; kilit yeri × fiş sayısı adım sırası §11'de (elle yazılmış beklenti). Sürücünün s139a beklentisi buna göre yenilenmeli.
+2. F: devirli dosyada Şirket Verisini Sıfırla kilidi devir tabanına İNDİRİR (kaldırmaz); yanıtta kilit { onceki, sonraki, devirTabani }, `unlocked` boş; denetim kaydı 'ledger.period.locked' (önceki → taban); kilit zaten tabandaysa olay yok; devirsiz dosyada bugünkü gibi (§10).
+3. KDV-b: devredilmiş yılın ayına (≤ devir tabanı) KDV mahsubu 409 + devrin cümlesi (§13 AYNEN); ön izleme allowed false, ilk engel aynı cümle; devirsiz dosyada kilit cümlesi AYNEN.
+4. KDV-a (S-D4A8-2 = B'nin bilinen farkı): KDV Mahsup Fişi ön izleme yanıtında önceki yıllarda mahsupsuz ay listesi; pencerede cümle YALNIZ devirli dosyada ve öyle ay varken (§7, §13 AYNEN).
+5. N: Devri Yenile takas kesilmesi 'Yenileme Yerine Konurken Kesildi' (dört alan §9 AYNEN); dosya gerçekten kullanımdaysa 'Devir Dosyası Kullanımda' AYNEN; 001'de bekleyen başka hazırlık 'Bekleyen Başka Bir İşlem Var'; donmuş saatte iki ardışık yenileme ikisi de 'done'.
+6. B1: 2.4.9 kilidi + kilitten sonra Excel kartı + Kural Farkı Düzeltme Fişi olan dosyada devir 'done', yeni yılın Mutabakat'ı yeşil, 519 açılışı 1.800,00 (devirli = devirsiz) (§8).
+7. Ç: Devri Yenile çakışma kaleminin 'Ne Oldu' başı '<cari adı>, <belge no> numaralı belge — …' (§14 AYNEN).
+8. K1: 1 Ocak devrinde Kasa 'Bugün' ve Genel Bakış 'Bugün' devir açılışını saymaz (0,00; toplam / nakit / nakit dışı / ay); bakiye AYNEN (§12).
 
 ## 31. SONRAKİ SÜRÜME (programı / kullanıcıyı etkilemeyen; 20.11 kuralı)
 - Hız ölçüm betiğinin ilk sürümü ön izleme durumunu yanlış alandan okuyordu (hiz-*; ürün değil) — b sürümüyle yeniden ölçüldü.
@@ -272,14 +318,17 @@ devir-worker.mjs (B1 kökü, iki satır) ve renew.mjs (İş 7 çakışma satır�
 
 ## 32. DOĞRULANMADI
 - Gerçek kilitli dosya (Windows'ta açık tutulan dosyayla Devri Yenile'nin 'Devir Dosyası Kullanımda' iletisi) — Linux'ta yalnız EPERM kancasıyla; Windows CI'de görülmeli (ders 18 / 48: dosya taşıyan yol).
-- hof-tax.js koşullu cümlesinin ekranda görünümü (ekran görüntüsü yok; ders 57'lik yeni düğme yok — yalnız <p class="hof-tax-warn">).
-- ⟨DOGRULANMADI-EK⟩
+- hof-tax.js cümlesi ekranda GÖRÜLDÜ (§7, iki TZ); görünüm uyumu (ders 57) ana oturuma gözlem olarak bırakıldı — e2e'de hesaplanmış stil denetimi YOK.
+- Kâhin cari tabanın İstanbul koşusu yapılmadı (görev metni o sütunu istemedi; yeni İstanbul = yeni UTC = taban UTC sayıları birebir).
+- Ders 60 kısa koşuları yalnız UTC.
 
 ## 33. DENENMEYEN
 - İş 8, İş 10 (yukarıda). Mutant 'mahsup yılı öbür seçenek' (İş 8 yok).
 - K: kilit fişin önünde / iki fişin arasında (sunucu kilidi oraya indirmez — API'yle kurulamaz).
 - Tam `npm test` (görev metni gereği ana oturumda).
-- ⟨DENENMEYEN-EK⟩
+- Ders 60 uzun koşuları (mutabakat 5.000 × 10, güvenilirlik 10.000 × 5 × 2) — son adayda (Uzun Doğrulama).
+- ci.yml'nin BÜTÜN e2e listesi (ders 37) — bu turda değişen koda dokunan 26 senaryo; tam liste aday kapısında.
+- Hız sürdürmede yeniden ölçülmedi (görev metni; önceki ajanın ölçümü §6 ve d4c4-hiz/).
 
 ## 34. CI LİSTESİNE EKLENECEKLER (ci.yml'ye EKLENMEDİ)
 test/devir-d4c4-b1.test.mjs, test/devir-d4c4-neden.test.mjs, test/devir-d4c4-sifirla-kilit.test.mjs, test/devir-d4c4-kilit-tek-yer.test.mjs, test/devir-d4c4-kdv.test.mjs, test/devir-d4c4-cakisma.test.mjs, test/devir-d4c4-k1-ozet.test.mjs (npm test'in test/*.test.mjs deseniyle zaten koşuyorsa yalnız ci-kapi-listesi denetimi; yeni e2e yok).
@@ -290,7 +339,36 @@ test/devir-d4c4-b1.test.mjs, test/devir-d4c4-neden.test.mjs, test/devir-d4c4-sif
 - "Devirli şirkette Şirket Verisini Sıfırla, Dönem Kilidi'ni devir gününe indirir (kaldırmaz)."
 
 ## 36. COMMIT LİSTESİ (taban 5f07e01df..uç)
-⟨COMMITS⟩
+- 8729ee727 D4c TUR 4 (sürdürme): e2e İstanbul kanıtı — 26 senaryo 909/909 (d5t2-devirsiz betik çıktı yolu düzeltilip yeniden koşuldu)
+- b23064d67 D4c TUR 4 (sürdürme): ders 60 kısa koşuları — mutabakat 1000 × 1 ve güvenilirlik 1000 × 1 × hepsi GEÇTİ
+- 5c8455045 D4c TUR 4 (sürdürme): İş 6 ekran kanıtı — KDV Mahsup Fişi cümlesi yalnız devirli dosyada (UTC + İstanbul)
+- f0d218057 Kanıt: D4c TUR 4 e2e UTC — 26 senaryo, hepsi çıkış 0 (d5t2-devirsiz ESKI = taban kopyasıyla)
+- 59205c724 Kanıt: D4c TUR 4 kâhin cari yeni İstanbul
+- ee2c2dd99 Kanıt: D4c TUR 4 sürücü p2 taban (12.538 / 12.098 / 24 / 416 — yeniyle satır satır aynı)
+- 770e73422 Kanıt: D4c TUR 4 sürücü p2 yeni (ham; taban koşusu sürüyor)
+- b50e5c63a D4c TUR 4 (sürdürme): rapor — komşu İstanbul dört parça
+- 34a7d3692 Kanıt: D4c TUR 4 komşu p4 İstanbul (1.235 / 1.235) — İstanbul dört parça 5.161 / 5.161
+- 7f7ccc0e8 Kanıt: D4c TUR 4 sürücü p1 taban (9.336 / 9.172 / 138 / 26 — yeniyle aynı sayılar; tek satır farkı K iletisi)
+- f05f3f4ca Kanıt: D4c TUR 4 kâhin cari eski UTC (yeniyle aynı özet), komşu p2–p3 İstanbul (1.349 / 1.429 geçti), sürücü p1 yeni (ham)
+- 6d825ce53 Kanıt: D4c TUR 4 kâhin cari yeni UTC (0 fark, 7 bilinen sınır, 611 yapım aşaması) ve komşu p1 İstanbul (1.148 / 1.148)
+- f2336d987 D4c TUR 4 (sürdürme): rapor — kuru birleşim (çalışma dalı, D4a TUR 14, üçlü — çakışmasız)
+- a510ece1c Kanıt: D4c TUR 4 kâhin defter — yeni / eski × UTC / İstanbul (187 denetim, 0 fark, dördü aynı)
+- 152118457 D4c TUR 4 (sürdürme): rapor taslağına SÜREN KOŞU — kâhin zinciri, komşu İstanbul, e2e
+- 86653d243 D4c TUR 4: rapor — bütün başlıklar (kâhin cari / sürücü, komşu İstanbul, e2e, kuru birleşim yer tutucuları bekliyor)
+- 1dab97e5e D4c TUR 4: kanıt — komşu p3–p4 UTC (UTC dört parça 5.161 / 5.161), hız eski ↔ yeni (100 bin; üç ölçüm, iki sıra) ve betikler
+- aa5ae94a0 D4c TUR 4: K1 özet testi (yaşayan mutant m5 → eksik test kapandı: toplam / nakit / nakit dışı 'Bugün' devir açılışını saymaz); mutant 3–8 ve İş 9 yama denemesi kanıtı
+- bd479f0d1 D4c TUR 4: ara kanıt (İş 1–7 kırmızı / yeşil, İş 9 sondası, mutant 1–3, komşu p1–p2 UTC) + betikler
+- 807dfa7a4 D4c TUR 4: rapor — İş 5–7 ilerleme; İş 9 fark tablosu (devirli Mahsup Et alış faturasını kapatmıyor; kök neden kuyruk anahtarı) + BAŞ MİMAR KARARI GEREKİYOR
+- c05a838a6 D4c TUR 4 İş 7: Devri Yenile çakışma iletisinde cari adı ve belge no (cakisma[] cariAd / belgeNo)
+- 2f2e98006 D4c TUR 4 İş 6 (KDV): önceki yıl mahsupsuz ay koşulu (alan + ay listesi, pencerede koşullu cümle); devredilmiş yılın ayına mahsup devrin cümlesiyle reddedilir
+- 0a378458b D4c TUR 4 İş 5 (K1 kök): Kasa / Banka özetinin 'Bugün'ü devir açılışını saymaz; Genel Bakış'ın geçici bloğu kalktı
+- 804b725fc D4c TUR 4: rapor taslağı (İş 0–4)
+- 552a9ce3b D4c TUR 4 İş 4 (K): kilit / ters kayıt hesabı lib/lock-guide.mjs'te tek yer; devrin ön denetimi Dönem Kilidi'nin iletisini okur
+- 17f50d964 D4c TUR 4 İş 3 (F): sıfırlama yanıtında kilit önce / sonra / devir tabanı; devirli dosyada kilit indirildi olayı
+- 3acd663d5 D4c TUR 4 İş 2: Devri Yenile takas kesilmesi doğru nedenle; çöp klasörü sabit saatte benzersiz
+- d9ce48ee7 D4c TUR 4 İş 1 (B1): devrin değişmezleri karma yevmiyeyi okur — Kural Farkı Düzeltme Fişi sonrası 519 ayna farkı
+- 9cc3aa90f D4c TUR 4 İş 0: tasarım notu (B1 kökü, yanlış neden kökü, F) + yeniden üretim kanıtı
++ bu raporun commit'i (betik kopyaları + rapor).
 
 ## 37. ANA OTURUMUN YENİDEN KOŞACAĞI KOMUTLAR (kendi ağacında; TMPDIR=/dev/shm/<benzersiz>; HUKUK_LICENSE_URL=http://127.0.0.1:9; iki TZ)
 - Yeni testler: `TZ=UTC node tools/kanit.mjs kos d4c4-yeni-UTC -- node --test --test-reporter=tap test/devir-d4c4-b1.test.mjs test/devir-d4c4-neden.test.mjs test/devir-d4c4-sifirla-kilit.test.mjs test/devir-d4c4-kilit-tek-yer.test.mjs test/devir-d4c4-kdv.test.mjs test/devir-d4c4-cakisma.test.mjs test/devir-d4c4-k1-ozet.test.mjs test/devir-d4c3-b5.test.mjs` (+ `TZ=Europe/Istanbul`).
@@ -299,5 +377,5 @@ test/devir-d4c4-b1.test.mjs, test/devir-d4c4-neden.test.mjs, test/devir-d4c4-sif
 - Mutantlar: docs/kanit/2026-12-05/d4c4-betik/mutant.py.txt (`python3 -I mutant.py <kopya> <mutant>`).
 - Hız: docs/kanit/2026-12-05/d4c4-betik/hizb.sh.txt + olc-d4c4b.mjs.txt; Dönem Kilidi odak: hizk.sh.txt + olc-kilit.mjs.txt.
 - Kâhin: `npm run test:kahin-cari`, `npm run test:kahin-defter`; sürücü: `node test/bagimsiz/muhasebe-surucu/kos.mjs --senaryo s1 --tz UTC,Europe/Istanbul --cikti <yer>` ve `--senaryo s0,s2,s3,s4,s5,s6,s7,s8,s9,gp0,ras`.
-- e2e: docs/kanit/2026-12-05/d4c4-betik/e2e.sh.txt (18 senaryo × iki TZ).
+- e2e: docs/kanit/2026-12-05/d4c4-betik/e2e.sh.txt (`e2e.sh <TZ> a` ve `e2e.sh <TZ> b`; 26 senaryo × iki TZ; tek senaryo e2e-tek.sh.txt). Ekran: `node ekran-kdv.mjs <kök> <çıktı>` (d4c4-ekran-kdv/ekran-kdv.mjs.txt). Ders 60 kısa koşuları: d4c4-betik/d60.sh.txt. Komşu İstanbul: d4c4-betik/komsu-ist.sh.txt.
 - İş 9 sondası: docs/kanit/2026-12-05/d4c4-betik/mahsup-sonda2.test.mjs.txt (test/ altına .test.mjs olarak kopyala; yamalı hâl mutant.py 'yama-is9').

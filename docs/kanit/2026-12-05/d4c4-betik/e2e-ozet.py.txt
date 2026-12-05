@@ -1,0 +1,23 @@
+import json, glob, sys, os
+os.chdir(sys.argv[1])
+rows = {}
+for f in sorted(glob.glob('d4c4-e2e-*.json')):
+    d = json.load(open(f)); n = f[len('d4c4-e2e-'):-5]
+    for z in ('UTC', 'Europe_Istanbul'):
+        if n.endswith('-' + z):
+            ad = n[:-len(z) - 1]; o = d['ozet'] or {}
+            rows.setdefault(ad, {})[z] = (d['hukum'], d['cikis_kodu'], o.get('gecen'), o.get('toplam'), round(d['sure_sn']))
+tot = {'UTC': [0, 0], 'Europe_Istanbul': [0, 0]}
+out = []
+for ad, v in rows.items():
+    print(ad, v.get('UTC'), v.get('Europe_Istanbul'))
+    for z in tot:
+        if z in v and v[z][2] is not None:
+            tot[z][0] += v[z][2]; tot[z][1] += v[z][3]
+    def c(z):
+        x = v.get(z)
+        if not x: return '—'
+        return f"{x[2]}/{x[3]} ({x[4]} sn)" if x[1] == 0 else f"KIRMIZI {x}"
+    out.append(f"| {ad} | {c('UTC')} | {c('Europe_Istanbul')} |")
+print(len(rows), tot)
+open(sys.argv[2], 'w').write('\n'.join(out) + '\n')
