@@ -1,0 +1,17 @@
+senaryo-d5t2-yenile ist çıkış=0 55sn | [kanit] d5t2-k-senaryo-d5t2-yenile-ist: GEÇTİ · çıkış 0 · 72/72 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit a93112e +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+senaryo-d5-devir-252 ist çıkış=0 41sn | [kanit] d5t2-k-senaryo-d5-devir-252-ist: GEÇTİ · çıkış 0 · 76/76 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 9d7eb7d +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+senaryo-d5-devirsiz-dom-252 ist çıkış=124 900sn | 
+senaryo-d5-v251-devir-252 ist çıkış=0 73sn | [kanit] d5t2-k-senaryo-d5-v251-devir-252-ist: GEÇTİ · çıkış 0 · 17/17 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 700f74f +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+senaryo-220-yedek ist çıkış=0 11sn | [kanit] d5t2-k-senaryo-220-yedek-ist: GEÇTİ · çıkış 0 · 38/38 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 700f74f +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+senaryo-225 ist çıkış=0 31sn | [kanit] d5t2-k-senaryo-225-ist: GEÇTİ · çıkış 0 · 57/57 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 700f74f +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+senaryo-221 ist çıkış=0 6sn | [kanit] d5t2-k-senaryo-221-ist: GEÇTİ · çıkış 0 · 28/28 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 700f74f +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+sirket-canli-yetki-244 ist çıkış=0 123sn | [kanit] d5t2-k-sirket-canli-yetki-244-ist: GEÇTİ · çıkış 0 · 8/8 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 700f74f +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+senaryo-217 ist çıkış=0 82sn | [kanit] d5t2-k-senaryo-217-ist: GEÇTİ · çıkış 0 · 65/65 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 700f74f +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+senaryo-tahsile-ver-220 ist çıkış=0 83sn | [kanit] d5t2-k-senaryo-tahsile-ver-220-ist: GEÇTİ · çıkış 0 · 140/140 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 700f74f +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+senaryo-kdv-kayitsiz-atlama-252 ist çıkış=0 16sn | [kanit] d5t2-k-senaryo-kdv-kayitsiz-atlama-252-ist: GEÇTİ · çıkış 0 · 22/22 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 700f74f +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22
+senaryo-banka-210 ist çıkış=0 297sn | [kanit] d5t2-k-senaryo-banka-210-ist: GEÇTİ · çıkış 0 · 429/429 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 700f74f +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+senaryo-ux18-244 ist çıkış=0 12sn | [kanit] d5t2-k-senaryo-ux18-244-ist: GEÇTİ · çıkış 0 · 27/27 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 700f74f +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+senaryo-supheli-230 ist çıkış=0 38sn | [kanit] d5t2-k-senaryo-supheli-230-ist: GEÇTİ · çıkış 0 · 67/67 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 700f74f +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+senaryo-211 ist çıkış=0 89sn | [kanit] d5t2-k-senaryo-211-ist: GEÇTİ · çıkış 0 · 59/59 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 700f74f +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4
+senaryo-whatsapp-gonder-248 ist çıkış=0 76sn | [kanit] d5t2-k-senaryo-whatsapp-gonder-248-ist: GEÇTİ · çıkış 0 · 189/189 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 700f74f +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.2
+senaryo-kdv-mahsup-sonrasi-251 ist çıkış=0 28sn | [kanit] d5t2-k-senaryo-kdv-mahsup-sonrasi-251-ist: GEÇTİ · çıkış 0 · 57/57 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 700f74f +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.

@@ -1,0 +1,9 @@
+  ✓ Rapor Merkezi lastMonth: devirsiz dosyada not yok
+  ✓ Rapor Merkezi thisYear: devirsiz dosyada not yok
+  ✓ Rapor Merkezi all: devirsiz dosyada not yok
+  ✓ Cari Mizanı: devirsiz dosyada not yok
+  ✓ Cari kartı: devirsiz dosyada not yok
+  ✓ arşiv şeridi yok
+  ✓ 5 ekran kaydedildi (rapor-merkezi:lastMonth, rapor-merkezi:thisYear, rapor-merkezi:all, genel-bakis:mizan, cari-karti)
+
+senaryo-d5-devirsiz-dom-252: 7 denetim geçti, 0 başarısız

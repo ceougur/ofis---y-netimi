@@ -1,0 +1,32 @@
+{
+  "ad": "d5t2-k-senaryo-220-yedek-ist",
+  "komut": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-220-yedek.mjs",
+  "commit": "700f74f29270c6dbd828dd5925513ff861749747",
+  "dal": "worktree-agent-a7d92c4a2743f87d9",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T08:16:50.130Z",
+  "sure_sn": 10.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 38,
+    "gecen": 38,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d5t2/kanit/2026-12-05/d5t2-k-senaryo-220-yedek-ist.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a7d92c4a2743f87d9",
+  "ham_cikti_sha256": "3e971208d28fc25d109c208f9f6b569cad526e789bc26ed99a4e120ce28481d0",
+  "ham_cikti_bayt": 4015
+}
