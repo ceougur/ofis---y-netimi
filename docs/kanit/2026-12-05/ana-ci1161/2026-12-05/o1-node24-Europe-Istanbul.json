@@ -1,0 +1,32 @@
+{
+  "ad": "o1-node24-Europe-Istanbul",
+  "komut": "node --test --test-concurrency=1 test/devir-d4a13-o1.test.mjs",
+  "commit": "075cc9dbb06f3b346451dba2ce339ad1c624fdc9",
+  "dal": "claude/epic-thompson-w0lc2l",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v24.22.1",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T02:40:44.619Z",
+  "sure_sn": 2.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 3,
+    "gecen": 3,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-05/ana-ci1161/2026-12-05/o1-node24-Europe-Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi",
+  "ham_cikti_sha256": "673ba66a99d7a28a68fa5be4de0df65e0d7d76fb7ad645b65866bfc64f7bb2c0",
+  "ham_cikti_bayt": 765
+}

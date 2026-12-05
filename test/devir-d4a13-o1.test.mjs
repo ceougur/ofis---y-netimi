@@ -33,7 +33,14 @@ async function open(file, now) {
   writeFileSync(path.join(dataDir, "destekofis.sqlite"), gunzipSync(readFileSync(path.join(DIR, file))));
   const side = await boot({ dataDir, backupDir: path.join(root, "backups"), now, env: ENV });
   sides.push(side);
+  await settle(side);
   return side;
+}
+
+/** Açılışın bekleyen dondurması (app.mjs: setImmediate → snapshots.runPending) bitene kadar beklenir: Mutabakat'ın "Kural Değişikliği Farkı" denetimi ancak dondurma bitince
+ * görünür; beklenmezse sonuç yarışa bağlı (CI #1161 Linux Node 24: dondurma okumadan önce bitti → ok = false; yerelde bitmeden okundu → ok = true). BM-CI1161-1. */
+async function settle(side) {
+  await side.app.context.ledger.snapshots.runPending();
 }
 
 /** Cari Mizanı (Alacak · Bakiye) ve Hesap 120 (Alacak · Bakiye) — 30.06 / 30.11 / 31.12; kilitli dönemin Cari Ekstresi'nde açılış satırı; cari kartında Excel açılışının günü. */
@@ -52,7 +59,8 @@ async function read(api) {
   out.acilisGunu = (card.ledger || []).filter(line => line.kind === "plan-in").map(line => line.date);
   out.bakiye = account.balance;
   const integ = await must("Mutabakat", api.get("/api/workspace/ledger/integrity"));
-  out.mutabakat = integ.ok;
+  // Başarısız denetimler (kod · fark): sınıf (a)'da 2.4.9 kuralıyla donmuş dönemin Kural Değişikliği Farkı UYARISI beklenir (2.5.1'in gerçek kodunda da aynı — BM-CI1161-1).
+  out.mutabakat = (integ.failures || []).map(item => [item.code, item.difference ?? null]);
   return out;
 }
 
@@ -71,7 +79,9 @@ describe("D4a TUR 13 — O1: 2.4.9'da kilitlenmiş dönemin Excel kartı cari ta
     assert.deepEqual(got.ekstreAcilis, [], "kilitli dönemin Cari Ekstresi'nde 'Açılış (devir) · 1. taksit' satırı YOK");
     assert.deepEqual(got.acilisGunu, ["2026-12-03"], "Excel açılışı cari kartında yükleme gününde");
     assert.equal(got.bakiye, 1800);
-    assert.equal(got.mutabakat, true);
+    // 2.4.9 kuralıyla donmuş dönem (Excel açılışının karşılığı 602) ↔ bugünkü kural (519): yalnız Kural Değişikliği Farkı uyarısı, 2.400 TL — v2.5.1'in gerçek kodunda AYNI
+    // (dondurma bittikten sonra okunduğunda); kullanıcı Kural Farkı Düzeltme Fişi ile kapatır. Başka başarısız denetim yok.
+    assert.deepEqual(got.mutabakat, [["ledger:rule-diff", 2400]]);
   });
   it("sınıf (b) — doğrudan v2.5.1'de yüklenip kilitlenmiş dosya: her tarihte Cari Mizanı = Hesap 120 1.800 (S-SUR7-2 = A AYNEN)", async () => {
     const side = await open("v251.sqlite.gz", DEC);
@@ -80,7 +90,7 @@ describe("D4a TUR 13 — O1: 2.4.9'da kilitlenmiş dönemin Excel kartı cari ta
     assert.deepEqual(got.ekstreAcilis, [["15.06.2026", "600,00 TL"]]);
     assert.deepEqual(got.acilisGunu, ["2026-06-15"], "Excel açılışı Kayıt Tarihi'nde");
     assert.equal(got.bakiye, 1800);
-    assert.equal(got.mutabakat, true);
+    assert.deepEqual(got.mutabakat, []);
   });
   // Sınıf (a) devirde: 2.4.9 kuralıyla donmuş dönemin Kural Değişikliği Farkı devri durdurur (S-3 = A); Kural Farkı Düzeltme Fişi yazıldıktan sonra kuru koşu 'Devir Denetimi Tutmadı'
   // (519 beklenen 1.800 ↔ bulunan 4.200) ile duruyor — tabanda da AYNI (bu turun değişikliğinden bağımsız; D4a TUR 13 raporu 'YENİ BULGU' — sonraki devir turuna). Bu yüzden devirli
@@ -95,6 +105,7 @@ describe("D4a TUR 13 — O1: 2.4.9'da kilitlenmiş dönemin Excel kartı cari ta
       assert.equal(done.job.state, "done", JSON.stringify(done.job.nedenler || done.job.error || {}).slice(0, 900));
       const devirli = await restart(kaynak);
       sides.push(devirli);
+      await settle(devirli);
       const view = async api => {
         const account = (await must("cariler", api.get("/api/workspace/accounts?status=all"))).accounts.find(row => row.name === NAME);
         const card = await must("cari kartı", api.get(`/api/workspace/accounts/${account.id}`));
