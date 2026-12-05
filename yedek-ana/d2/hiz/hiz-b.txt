@@ -1,0 +1,12 @@
+HIZ DALGA 2 parça b · 19:00:48 · taban d4f72d344 · yeni 09aa28eca · bellek boş 9 GB
+özel kilit alındı 19:00:48 · bekleme 0 sn · yük 1.24 1.19 1.26
+yük beklemesi bitti 19:00:48 · yük 1.24 1.19 1.26
+=== 1 taban · 19:00:48 · yük 1.24 1.19 1.26
+çıkış 0 · sonda yük 1.39 1.25 1.27
+=== 2 yeni · 19:02:57 · yük 1.39 1.25 1.27
+çıkış 0 · sonda yük 1.21 1.20 1.25
+=== 3 yeni · 19:05:06 · yük 1.21 1.20 1.25
+çıkış 0 · sonda yük 1.29 1.27 1.27
+=== 4 taban · 19:07:18 · yük 1.27 1.27 1.27
+çıkış 0 · sonda yük 1.49 1.36 1.30
+bitti 19:09:48
