@@ -1,0 +1,48 @@
+{
+  "ad": "d2-eski-devir-d4c4-neden-Europe_Istanbul",
+  "komut": "node --test test/devir-d4c4-neden.test.mjs",
+  "commit": "5f07e01dfbd40f64886f6044b21cb535f98f3e36",
+  "dal": "HEAD",
+  "kirli": 7,
+  "izlenmeyen": 11,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T18:00:21.180Z",
+  "sure_sn": 9.3,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 4,
+    "gecen": 1,
+    "basarisiz": 3,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 3 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4c TUR 4 — Devri Yenile'nin takas kesilmesi doğru nedenle › 002 — takas kesildi (eski arşiv taşınırken; dosya kullanımı DEĞİL) → yenile:takas-kesildi",
+      "konum": "test/devir-d4c4-neden.test.mjs:80:5",
+      "hata": "[{\"kod\":\"yenile:kilitli-dosya\",\"seviye\":\"durdurur\",\"baslik\":\"Devir Dosyası Kullanımda\",\"neOldu\":\"Yenilemenin son adımında şirketin dosyası ya da arşiv klasörü başka bir program tarafından kullanıldığı için taşınamadı.\",\"neden\":\"Dosya kullanımdayken arşiv ve yeni yıl birlikte değiştirilemez.\",\"neYapmali\":[\"Şirketin klasörünü açık tutan programları (yedekleme, eşitleme, virüs tarayıcı) kapatın.\",\"Devri Yenile'yi yeniden başlatın.\"],\"nereye\":{\"ekran\":\"Yönetim › Yıl Sonu Devri\",\"hedef\":\"devir:wizard\"},\"git\":{\"ekran\":\"Yönetim › Yıl Sonu Devri\",\"hedef\":\"devir:wizard\"},\"metin\":\"Yenilemenin son adımın · + actual - expected · + 'yenile:kilitli-dosya' (beklenen yenile:takas-kesildi, gelen yenile:kilitli-dosya)"
+    },
+    {
+      "ad": "D4c TUR 4 — Devri Yenile'nin takas kesilmesi doğru nedenle › 001 — bekleyen başka bir 001 hazırlığı varken → yenile:bekleyen-hazirlik",
+      "konum": "test/devir-d4c4-neden.test.mjs:91:3",
+      "hata": "[{\"kod\":\"yenile:kilitli-dosya\",\"seviye\":\"durdurur\",\"baslik\":\"Devir Dosyası Kullanımda\",\"neOldu\":\"Yenilemenin son adımında şirketin dosyası ya da arşiv klasörü başka bir program tarafından kullanıldığı için taşınamadı.\",\"neden\":\"Dosya kullanımdayken arşiv ve yeni yıl birlikte değiştirilemez.\",\"neYapmali\":[\"Şirketin klasörünü açık tutan programları (yedekleme, eşitleme, virüs tarayıcı) kapatın.\",\"Devri Yenile'yi yeniden başlatın.\"],\"nereye\":{\"ekran\":\"Yönetim › Yıl Sonu Devri\",\"hedef\":\"devir:wizard\"},\"git\":{\"ekran\":\"Yönetim › Yıl Sonu Devri\",\"hedef\":\"devir:wizard\"},\"metin\":\"Yenilemenin son adımın · + actual - expected · + 'yenile:kilitli-dosya' (beklenen yenile:bekleyen-hazirlik, gelen yenile:kilitli-dosya)"
+    },
+    {
+      "ad": "D4c TUR 4 — Devri Yenile'nin takas kesilmesi doğru nedenle › 001 — DONMUŞ saatte iki ardışık Devri Yenile: ikisi de biter (çöp klasörü benzersiz)",
+      "konum": "test/devir-d4c4-neden.test.mjs:109:3",
+      "hata": "1100: [{\"kod\":\"yenile:kilitli-dosya\",\"seviye\":\"durdurur\",\"baslik\":\"Devir Dosyası Kullanımda\",\"neOldu\":\"Yenilemenin son adımında şirketin dosyası ya da arşiv klasörü başka bir program tarafından kullanıldığı için taşınamadı.\",\"neden\":\"Dosya kullanımdayken arşiv ve yeni yıl birlikte değiştirilemez.\",\"neYapmali\":[\"Şirketin klasörünü açık tutan programları (yedekleme, eşitleme, virüs tarayıcı) kapatın.\",\"Devri Yenile'yi yeniden başlatın.\"],\"nereye\":{\"ekran\":\"Yönetim › Yıl Sonu Devri\",\"hedef\":\"devir:wizard\"},\"git\":{\"ekran\":\"Yönetim › Yıl Sonu Devri\",\"hedef\":\"devir:wizard\"},\"metin\":\"Yenilemenin son adımın · 'stopped' !== 'done' (beklenen done, gelen stopped)"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/s/464153500745/scratchpad/d2/kanit/2026-12-05/d2-eski-devir-d4c4-neden-Europe_Istanbul.log",
+  "klasor": "/dev/shm/d2-eski",
+  "ham_cikti_sha256": "8c0f18dad6863fda62cfccf3976444cf26744e3ab73010c02dfbe5d6808a37db",
+  "ham_cikti_bayt": 6225
+}

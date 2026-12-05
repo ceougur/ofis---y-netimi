@@ -1,0 +1,38 @@
+{
+  "ad": "d2-eski-kilit-bm-t5-3-251-Europe_Istanbul",
+  "komut": "node --test test/kilit-bm-t5-3-251.test.mjs",
+  "commit": "5f07e01dfbd40f64886f6044b21cb535f98f3e36",
+  "dal": "HEAD",
+  "kirli": 7,
+  "izlenmeyen": 11,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T18:00:49.856Z",
+  "sure_sn": 0.7,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 1,
+    "gecen": 0,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "BM-T5-3 — etkin Kural Farkı Düzeltme Fişi varken devirin alt defter iletisi önce Ters Kaydet der › alt defter farkı + etkin fiş: 1. adım Ters Kaydet (fiş no + tarih); Kilidi Aç 409; adımlar uygulanınca alt defter farkı kalkar",
+      "konum": "test/kilit-bm-t5-3-251.test.mjs:31:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/s/464153500745/scratchpad/d2/kanit/2026-12-05/d2-eski-kilit-bm-t5-3-251-Europe_Istanbul.log",
+  "klasor": "/dev/shm/d2-eski",
+  "ham_cikti_sha256": "97301ddb3eaca3ba40283d3ab269ef9c815d34dbb8bd3f283acbe698196f1214",
+  "ham_cikti_bayt": 3617
+}
