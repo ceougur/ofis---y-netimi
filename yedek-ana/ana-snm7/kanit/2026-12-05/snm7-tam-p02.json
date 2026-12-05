@@ -1,0 +1,32 @@
+{
+  "ad": "snm7-tam-p02",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/chat.test.mjs test/cheques-overview.test.mjs test/choices.test.mjs test/ci-kapi-listesi.test.mjs test/columns.test.mjs test/createapp-acilis-geri-alma-249.test.mjs test/custom-sectors.test.mjs test/dataset.test.mjs test/db-acilis-kilit-250.test.mjs test/db-bozuk-dosya-tutamak-248.test.mjs test/db-tx-commit-hata-249.test.mjs test/db-tx-kayip-250.test.mjs test/db-tx-kayip-pragma-250.test.mjs test/defter-213.test.mjs test/defter-243-kapi.test.mjs test/defter-243-raporlar.test.mjs test/defter-243-stok-acilis.test.mjs test/defter-243-ux24-toplam.test.mjs test/defter-243-vergi.test.mjs test/defter-hiz-esdegerlik-250.test.mjs test/defter-hiz-esdegerlik-tur1d-250.test.mjs test/defter-kaynak-iz-250.test.mjs test/defter-turu-c4.test.mjs test/devir-arsiv-wal-250.test.mjs test/devir-d2-arsiv-250.test.mjs test/devir-d2-arsiv-goc-kesinti-250.test.mjs test/devir-d2-bakim-250.test.mjs test/devir-d2-yedek-250.test.mjs test/devir-d3-acik.test.mjs test/devir-d3-bag.test.mjs test/devir-d3-banka.test.mjs test/devir-d3-damga-kaynak.test.mjs test/devir-d3-damga.test.mjs test/devir-d3-esdeger.test.mjs test/devir-d3-eski-kapali-kart.test.mjs test/devir-d3-evrak-sinif.test.mjs test/devir-d3-evrak.test.mjs test/devir-d3-ikinci.test.mjs test/devir-d3-ileti-tum.test.mjs test/devir-d3-ileti.test.mjs test/devir-d3-kart-tarihi.test.mjs test/devir-d3-kilit-bag.test.mjs test/devir-d3-kural.test.mjs test/devir-d3-mahsup-borc.test.mjs test/devir-d3-mahsup.test.mjs test/devir-d3-olgu.test.mjs test/devir-d3-plan.test.mjs test/devir-d3-sifir-pay.test.mjs test/devir-d3-stok.test.mjs test/devir-d3-supheli.test.mjs test/devir-d3-tarih.test.mjs test/devir-d3-uc.test.mjs test/devir-d3-uzman.test.mjs test/devir-d3-wa.test.mjs test/devir-d3-zaman.test.mjs test/devir-d4a1-goc.test.mjs test/devir-d4a1-modul.test.mjs test/devir-d4a1-taban.test.mjs test/devir-d4a1-uzman.test.mjs test/devir-d4a10-cari-mizani.test.mjs test/devir-d4a10-kapi.test.mjs test/devir-d4a10-kdv-kapsam.test.mjs test/devir-d4a10-sur7.test.mjs test/devir-d4a11-alt-mizan.test.mjs test/devir-d4a11-yaslandirma.test.mjs test/devir-d4a12-is5.test.mjs test/devir-d4a13-o1.test.mjs test/devir-d4a13-o2.test.mjs test/devir-d4a13-sifirla-kapsam.test.mjs test/devir-d4a2-defter.test.mjs test/devir-d4a2-eksik-yol.test.mjs test/devir-d4a2-goc.test.mjs test/devir-d4a2-ice-aktarma.test.mjs test/devir-d4a3-kuyruk.test.mjs test/devir-d4a3-takas.test.mjs test/devir-d4a4-bekleyen.test.mjs test/devir-d4a4-evrak-tahsil.test.mjs test/devir-d4a4-is-parcacigi.test.mjs test/devir-d4a4-kapi.test.mjs test/devir-d4a4-kilit-istisna.test.mjs test/devir-d4a5-atanmamis.test.mjs test/devir-d4a5-donem-sonucu.test.mjs test/devir-d4a5-evrak.test.mjs test/devir-d4a5-supheli.test.mjs test/devir-d4a6-iletiler.test.mjs",
+  "commit": "5ac280c874466963e91d209e12c52030c70b7c6d",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T11:13:37.220Z",
+  "sure_sn": 279.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 599,
+    "gecen": 599,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/ana-snm7/kanit/2026-12-05/snm7-tam-p02.log",
+  "klasor": "/dev/shm/ana-snm7",
+  "ham_cikti_sha256": "bfd24c42795bc5440d5c4175c36e49fc2cde59dcc64e5077aee16a693e2303b9",
+  "ham_cikti_bayt": 247266
+}

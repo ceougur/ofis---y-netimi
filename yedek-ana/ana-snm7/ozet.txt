@@ -28,3 +28,35 @@ k4b3taban-yil-donumu-UTC çıkış 1 :: # tests 2 # pass 0 # fail 2 # cancelled 
 k4b3taban-yil-donumu-Europe-Istanbul çıkış 1 :: # tests 2 # pass 0 # fail 2 # cancelled 0 # skipped 0  [kanit] başarısız testler (2):
 parça 7 bitti 11:02:11 yük 2.89 3.32 3.43
 parça t00 başla 11:02:11 yük 2.89 3.32 3.43
+tam-p00 çıkış 0 :: # tests 819 # pass 819 # fail 0 # cancelled 0 # skipped 0  [kanit] snm7-tam-p00: GEÇTİ · çıkış 0 · 819/819 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 5ac280c +1 izlenmeyen · linux 
+parça t00 bitti 11:08:13 yük 4.36 4.02 3.65
+parça t01 başla 11:08:13 yük 4.36 4.02 3.65
+kahin-cari-Europe-Istanbul çıkış 0 ::  [kanit] snm7-kahin-cari-Europe-Istanbul: GEÇTİ · çıkış 0 · 29806/29806 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 5ac280c 
+kahin-defter-Europe-Istanbul çıkış 0 ::  [kanit] snm7-kahin-defter-Europe-Istanbul: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 5ac280c +1
+parça 6 bitti 11:09:50 yük 5.73 4.53 3.86
+tam-p01 çıkış 0 :: # tests 801 # pass 801 # fail 0 # cancelled 0 # skipped 0  [kanit] snm7-tam-p01: GEÇTİ · çıkış 0 · 801/801 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 5ac280c +1 izlenmeyen · linux 
+parça t01 bitti 11:13:37 yük 1.87 3.34 3.54
+parça t02 başla 11:13:37 yük 1.87 3.34 3.54
+tam-p02 çıkış 0 :: # tests 599 # pass 599 # fail 0 # cancelled 0 # skipped 0  [kanit] snm7-tam-p02: GEÇTİ · çıkış 0 · 599/599 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 5ac280c +1 izlenmeyen · linux 
+parça t02 bitti 11:18:16 yük 2.18 2.54 3.14
+parça t03 başla 11:18:16 yük 2.18 2.54 3.14
+tam-p03 çıkış 1 :: # tests 911 # pass 909 # fail 2 # cancelled 0 # skipped 0  [kanit] başarısız testler (2):
+parça t03 bitti 11:30:18 yük 1.54 2.22 2.77
+parça t04 başla 11:30:18 yük 1.54 2.22 2.77
+tam-p04 çıkış 0 :: # tests 613 # pass 613 # fail 0 # cancelled 0 # skipped 0  [kanit] snm7-tam-p04: GEÇTİ · çıkış 0 · 613/613 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 5ac280c +1 izlenmeyen · linux 
+parça t04 bitti 11:36:50 yük 1.00 1.69 2.38
+parça t05 başla 11:36:50 yük 1.00 1.69 2.38
+tam-p05 çıkış 0 :: # tests 897 # pass 897 # fail 0 # cancelled 0 # skipped 0  [kanit] snm7-tam-p05: GEÇTİ · çıkış 0 · 897/897 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 5ac280c +1 izlenmeyen · linux 
+parça t05 bitti 11:47:26 yük 1.87 1.49 1.84
+parça t06 başla 11:47:26 yük 1.87 1.49 1.84
+tam-p06 çıkış 0 :: # tests 845 # pass 845 # fail 0 # cancelled 0 # skipped 0  [kanit] snm7-tam-p06: GEÇTİ · çıkış 0 · 845/845 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 5ac280c +1 izlenmeyen · linux 
+parça t06 bitti 11:54:14 yük 1.47 1.55 1.73
+parça t07 başla 11:54:14 yük 1.47 1.55 1.73
+tam-p07 çıkış 0 :: # tests 909 # pass 909 # fail 0 # cancelled 0 # skipped 0  [kanit] snm7-tam-p07: GEÇTİ · çıkış 0 · 909/909 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 5ac280c +1 izlenmeyen · linux 
+parça t07 bitti 12:00:03 yük 1.13 1.67 1.76
+parça t08 başla 12:00:03 yük 1.13 1.67 1.76
+tam-p08 çıkış 0 :: # tests 639 # pass 639 # fail 0 # cancelled 0 # skipped 0  [kanit] snm7-tam-p08: GEÇTİ · çıkış 0 · 639/639 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 5ac280c +1 izlenmeyen · linux 
+parça t08 bitti 12:07:31 yük 3.71 2.18 1.87
+parça t09 başla 12:07:31 yük 3.71 2.18 1.87
+tam-p09 çıkış 0 :: # tests 423 # pass 423 # fail 0 # cancelled 0 # skipped 0  [kanit] snm7-tam-p09: GEÇTİ · çıkış 0 · 423/423 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 5ac280c +1 izlenmeyen · linux 
+parça t09 bitti 12:10:47 yük 3.09 2.57 2.07

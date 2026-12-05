@@ -1,0 +1,3360 @@
+TAP version 13
+# Subtest: 2.4.8 T2-5 → 2.4.9 W-T — şablonun teslim süresi (TTL) Meta'ya GİTMEZ (Meta varsayılanı 30 gün)
+    # Subtest: program şablonları AÇARKEN teslim süresi göndermez; Meta'daki şablonda TTL yok; ikinci denetim açmaz / düzenlemez
+    ok 1 - program şablonları AÇARKEN teslim süresi göndermez; Meta'daki şablonda TTL yok; ikinci denetim açmaz / düzenlemez
+      ---
+      duration_ms: 377.870175
+      type: 'test'
+      ...
+    # Subtest: teslim süresi ayarı (ttlHours: 48) REDDEDİLİR (400); onaylı şablonlar denetimde düzenlenmez
+    ok 2 - teslim süresi ayarı (ttlHours: 48) REDDEDİLİR (400); onaylı şablonlar denetimde düzenlenmez
+      ---
+      duration_ms: 310.820909
+      type: 'test'
+      ...
+    # Subtest: şablon Meta'da önceden (teslim süresiz) açılmışsa ilk denetimde DÜZENLENMEZ (Meta varsayılanı kalır)
+    ok 3 - şablon Meta'da önceden (teslim süresiz) açılmışsa ilk denetimde DÜZENLENMEZ (Meta varsayılanı kalır)
+      ---
+      duration_ms: 227.815552
+      type: 'test'
+      ...
+    # Subtest: Meta 12 saatten uzun teslim süresini reddeden hesapta (gerçek Meta gibi) şablon TEK istekte açılır; kartta teslim süresi uyarısı yok; denetim yinelenince istek yok
+    ok 4 - Meta 12 saatten uzun teslim süresini reddeden hesapta (gerçek Meta gibi) şablon TEK istekte açılır; kartta teslim süresi uyarısı yok; denetim yinelenince istek yok
+      ---
+      duration_ms: 273.683574
+      type: 'test'
+      ...
+    1..4
+ok 1 - 2.4.8 T2-5 → 2.4.9 W-T — şablonun teslim süresi (TTL) Meta'ya GİTMEZ (Meta varsayılanı 30 gün)
+  ---
+  duration_ms: 1191.191952
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 T2-5 güvenli taraf → 2.4.9 W-T — Süresi Doldu ve PDF silme Meta'nın teslim süresine (yoksa 30 güne) bağlı
+    # Subtest: Meta listesi teslim süresi BİLDİRMİYOR (Meta varsayılanı): iş 73. saatte Süresi Doldu OLMAZ, PDF silinmez; kartta uyarı yok; 30 gün + 1 saatte Süresi Doldu + PDF silinir
+    ok 1 - Meta listesi teslim süresi BİLDİRMİYOR (Meta varsayılanı): iş 73. saatte Süresi Doldu OLMAZ, PDF silinmez; kartta uyarı yok; 30 gün + 1 saatte Süresi Doldu + PDF silinir
+      ---
+      duration_ms: 403.861953
+      type: 'test'
+      ...
+    # Subtest: Meta varsayılanı (30 gün) ve bildirim yolu 7 günden beri sessiz: iş Gönderildi'de kalır (§7a 16), PDF yine 30 gün + 1 saatte silinir (Meta artık teslim etmeye çalışmaz)
+    ok 2 - Meta varsayılanı (30 gün) ve bildirim yolu 7 günden beri sessiz: iş Gönderildi'de kalır (§7a 16), PDF yine 30 gün + 1 saatte silinir (Meta artık teslim etmeye çalışmaz)
+      ---
+      duration_ms: 268.223459
+      type: 'test'
+      ...
+    # Subtest: Meta listede 43.200 sn (12 saat) BİLDİRİR (WhatsApp Yöneticisi'nde ayarlı): 13. saatte Süresi Doldu + PDF silinir (12 saat 30 dk'da henüz değil)
+    ok 3 - Meta listede 43.200 sn (12 saat) BİLDİRİR (WhatsApp Yöneticisi'nde ayarlı): 13. saatte Süresi Doldu + PDF silinir (12 saat 30 dk'da henüz değil)
+      ---
+      duration_ms: 266.314328
+      type: 'test'
+      ...
+    # Subtest: Meta listede 259.200 sn BİLDİRİR (2.4.8'de 72 saatle açılmış eski şablon; §15 'liste değeri geçerli'): 73. saatte Süresi Doldu + PDF silinir (72 saat 30 dk'da henüz değil)
+    ok 4 - Meta listede 259.200 sn BİLDİRİR (2.4.8'de 72 saatle açılmış eski şablon; §15 'liste değeri geçerli'): 73. saatte Süresi Doldu + PDF silinir (72 saat 30 dk'da henüz değil)
+      ---
+      duration_ms: 261.495035
+      type: 'test'
+      ...
+    1..4
+ok 2 - 2.4.8 T2-5 güvenli taraf → 2.4.9 W-T — Süresi Doldu ve PDF silme Meta'nın teslim süresine (yoksa 30 güne) bağlı
+  ---
+  duration_ms: 1200.894499
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 T2-6 — yeniden denemede ileti metni ile ekteki PDF AYNI anlık görüntüden
+    # Subtest: 131056 → 1 dk sonra yeniden deneme: arada tahsilat girilse de ileti ve PDF ilk hazırlıktaki bakiyeyi (1.250,00) taşır; PDF bir kez yüklenir
+    ok 1 - 131056 → 1 dk sonra yeniden deneme: arada tahsilat girilse de ileti ve PDF ilk hazırlıktaki bakiyeyi (1.250,00) taşır; PDF bir kez yüklenir
+      ---
+      duration_ms: 439.033279
+      type: 'test'
+      ...
+    # Subtest: Duraklat → 31 gün → Devam Et: Meta'daki kopyanın süresi dolmuş; AYNI PDF baytları yeniden yüklenir, ileti aynı bakiyeyle gider; kesinleşince dondurulmuş PDF silinir
+    ok 2 - Duraklat → 31 gün → Devam Et: Meta'daki kopyanın süresi dolmuş; AYNI PDF baytları yeniden yüklenir, ileti aynı bakiyeyle gider; kesinleşince dondurulmuş PDF silinir
+      ---
+      duration_ms: 330.987935
+      type: 'test'
+      ...
+    # Subtest: ödeme hatırlatması: yeniden denemede değişkenler (vade, gecikmiş toplam, bakiye) ilk hazırlıktakiyle AYNI
+    ok 3 - ödeme hatırlatması: yeniden denemede değişkenler (vade, gecikmiş toplam, bakiye) ilk hazırlıktakiyle AYNI
+      ---
+      duration_ms: 308.614663
+      type: 'test'
+      ...
+    1..3
+ok 3 - 2.4.8 T2-6 — yeniden denemede ileti metni ile ekteki PDF AYNI anlık görüntüden
+  ---
+  duration_ms: 1079.82331
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 T2-7 — içeriği değiştirilmiş şablonla gönderim yapılmaz (sunucuda; ekranla aynı kural)
+    # Subtest: planın metniyle aynı şablon gönderir; içeriği değiştirilmiş şablonla toplu gönderim BAŞLAMAZ (409 + neden), önizleme nedeni söyler, kart da 'Gönderime Hazır Değil'
+    ok 1 - planın metniyle aynı şablon gönderir; içeriği değiştirilmiş şablonla toplu gönderim BAŞLAMAZ (409 + neden), önizleme nedeni söyler, kart da 'Gönderime Hazır Değil'
+      ---
+      duration_ms: 450.448622
+      type: 'test'
+      ...
+    # Subtest: gönderim SÜRERKEN içerik değişirse (R2: en geç 10 dk'da yeniden okunur) toplu iş DURUR, neden görünür; kalanlara gitmez
+    ok 2 - gönderim SÜRERKEN içerik değişirse (R2: en geç 10 dk'da yeniden okunur) toplu iş DURUR, neden görünür; kalanlara gitmez
+      ---
+      duration_ms: 308.825545
+      type: 'test'
+      ...
+    1..2
+ok 4 - 2.4.8 T2-7 — içeriği değiştirilmiş şablonla gönderim yapılmaz (sunucuda; ekranla aynı kural)
+  ---
+  duration_ms: 760.06431
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 T2-8 — Gönderim Onayı kaldırılınca hiçbir ileti gitmez
+    # Subtest: duraklatılmış iş onaysız Devam Et ile SÜRDÜRÜLMEZ (409 + neden); onay yeniden işaretlenince sürer
+    ok 1 - duraklatılmış iş onaysız Devam Et ile SÜRDÜRÜLMEZ (409 + neden); onay yeniden işaretlenince sürer
+      ---
+      duration_ms: 470.868306
+      type: 'test'
+      ...
+    # Subtest: süren toplu iş onay kaldırılınca ilk adımında DURAKLAR (Duraklatıldı + neden), bekleyenlere gitmez; onay + Devam Et ile sürer
+    ok 2 - süren toplu iş onay kaldırılınca ilk adımında DURAKLAR (Duraklatıldı + neden), bekleyenlere gitmez; onay + Devam Et ile sürer
+      ---
+      duration_ms: 431.217219
+      type: 'test'
+      ...
+    # Subtest: firma adı silinince süren iş duraklar (iletinin değişkeni boş gitmez); Devam Et firma adı yazılana dek reddedilir
+    ok 3 - firma adı silinince süren iş duraklar (iletinin değişkeni boş gitmez); Devam Et firma adı yazılana dek reddedilir
+      ---
+      duration_ms: 478.872168
+      type: 'test'
+      ...
+    1..3
+ok 5 - 2.4.8 T2-8 — Gönderim Onayı kaldırılınca hiçbir ileti gitmez
+  ---
+  duration_ms: 1382.31027
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 T1 P3 = SAYILMAZ — Süresi Doldu (ve Başarısız) 'Daha Önce Gönderildi' sayılmaz; kişiye ulaşan sayılır
+    # Subtest: Süresi Doldu kişi aynı dönem için yeni toplu işte GÖNDERİLECEK; yeni toplu iş açılır ve ileti bir kez daha gider
+    ok 1 - Süresi Doldu kişi aynı dönem için yeni toplu işte GÖNDERİLECEK; yeni toplu iş açılır ve ileti bir kez daha gider
+      ---
+      duration_ms: 445.967243
+      type: 'test'
+      ...
+    # Subtest: Süresi Doldu'dan sonra Meta geç 'delivered' bildirirse ileti ulaşmıştır → 'Daha Önce Gönderildi'
+    ok 2 - Süresi Doldu'dan sonra Meta geç 'delivered' bildirirse ileti ulaşmıştır → 'Daha Önce Gönderildi'
+      ---
+      duration_ms: 278.33011
+      type: 'test'
+      ...
+    # Subtest: Başarısız (kanca: teslim edilemedi 131026) → gönderilecek (mevcut davranış korunur); Teslim Edildi → 'Daha Önce Gönderildi'
+    ok 3 - Başarısız (kanca: teslim edilemedi 131026) → gönderilecek (mevcut davranış korunur); Teslim Edildi → 'Daha Önce Gönderildi'
+      ---
+      duration_ms: 619.383399
+      type: 'test'
+      ...
+    1..3
+ok 6 - 2.4.8 T1 P3 = SAYILMAZ — Süresi Doldu (ve Başarısız) 'Daha Önce Gönderildi' sayılmaz; kişiye ulaşan sayılır
+  ---
+  duration_ms: 1344.811221
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 T2 dar kontrol D1 — istek sürerken İptal Et + Meta duraklatma sınıfı hata: toplu iş İptal kalır
+    # Subtest: İptal Et basıldı, istek 131031 ile döndü → toplu iş İptal; Devam Et reddedilir; başka ileti gitmez
+    ok 1 - İptal Et basıldı, istek 131031 ile döndü → toplu iş İptal; Devam Et reddedilir; başka ileti gitmez
+      ---
+      duration_ms: 426.950403
+      type: 'test'
+      ...
+    # Subtest: İptal Et basıldı, istek 190 ile döndü → toplu iş İptal; Devam Et reddedilir; başka ileti gitmez
+    ok 2 - İptal Et basıldı, istek 190 ile döndü → toplu iş İptal; Devam Et reddedilir; başka ileti gitmez
+      ---
+      duration_ms: 269.968652
+      type: 'test'
+      ...
+    1..2
+ok 7 - 2.4.8 T2 dar kontrol D1 — istek sürerken İptal Et + Meta duraklatma sınıfı hata: toplu iş İptal kalır
+  ---
+  duration_ms: 697.663834
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 T2 dar kontrol D2 — Meta Bekletti iş + WABA sınır beklemesi: boş döngü yok, satırlar her turda yeniden yazılmaz
+    # Subtest: işçi boş döngüye girmez; bekleme bitince Meta Bekletti iş bir kez gider
+    ok 1 - işçi boş döngüye girmez; bekleme bitince Meta Bekletti iş bir kez gider
+      ---
+      duration_ms: 405.091711
+      type: 'test'
+      ...
+    # Subtest: her turda sınırda bekleyen 40 iş yeniden yazılmaz; Meta'ya ileti gitmez
+    ok 2 - her turda sınırda bekleyen 40 iş yeniden yazılmaz; Meta'ya ileti gitmez
+      ---
+      duration_ms: 649.348879
+      type: 'test'
+      ...
+    1..2
+ok 8 - 2.4.8 T2 dar kontrol D2 — Meta Bekletti iş + WABA sınır beklemesi: boş döngü yok, satırlar her turda yeniden yazılmaz
+  ---
+  duration_ms: 1055.299095
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 T2 dar kontrol ORTA-1 — 131049 ile yeniden açılan toplu iş defterde de canlı; sonraki durdurma / iptal kaydedilir
+    # Subtest: defter: yeniden açılan toplu iş canlı; iptal edilince defterde 'canceled'
+    ok 1 - defter: yeniden açılan toplu iş canlı; iptal edilince defterde 'canceled'
+      ---
+      duration_ms: 385.901766
+      type: 'test'
+      ...
+    # Subtest: (a) yeniden denemede geçici Meta hatası (131000): toplu iş 'Durduruldu' OLMAZ, iş beklemeden sonra gider
+    ok 2 - (a) yeniden denemede geçici Meta hatası (131000): toplu iş 'Durduruldu' OLMAZ, iş beklemeden sonra gider
+      ---
+      duration_ms: 266.582199
+      type: 'test'
+      ...
+    # Subtest: (b) Duraklat → Devam Et kabul edilir
+    ok 3 - (b) Duraklat → Devam Et kabul edilir
+      ---
+      duration_ms: 260.100617
+      type: 'test'
+      ...
+    # Subtest: (c) Gönderim Onayı kaldırılıp yeniden işaretlenince Devam Et kabul edilir
+    ok 4 - (c) Gönderim Onayı kaldırılıp yeniden işaretlenince Devam Et kabul edilir
+      ---
+      duration_ms: 258.121045
+      type: 'test'
+      ...
+    # Subtest: (d) İptal Et → dosya iptalden önceki hâline dönerse (geri yükleme benzetimi): açılış toparlaması toplu işi durdurur, iptal edilen ileti GİTMEZ
+    ok 5 - (d) İptal Et → dosya iptalden önceki hâline dönerse (geri yükleme benzetimi): açılış toparlaması toplu işi durdurur, iptal edilen ileti GİTMEZ
+      ---
+      duration_ms: 250.701453
+      type: 'test'
+      ...
+    # Subtest: GERÇEK yedek → İptal Et → yedekten geri yükle (ikinci şirket, gerçek kanca): iptal edilen ileti geri yüklemeden sonra GİTMEZ
+    ok 6 - GERÇEK yedek → İptal Et → yedekten geri yükle (ikinci şirket, gerçek kanca): iptal edilen ileti geri yüklemeden sonra GİTMEZ
+      ---
+      duration_ms: 553.750428
+      type: 'test'
+      ...
+    1..6
+ok 9 - 2.4.8 T2 dar kontrol ORTA-1 — 131049 ile yeniden açılan toplu iş defterde de canlı; sonraki durdurma / iptal kaydedilir
+  ---
+  duration_ms: 1976.236859
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 T2 dar kontrol ORTA-2 — eski denemenin wamid'i yeni denemeye yazılmaz; belirsiz yeni deneme imzalı kancayla çözülür
+    # Subtest: yeni denemede işteki wamid boşaltılır
+    ok 1 - yeni denemede işteki wamid boşaltılır
+      ---
+      duration_ms: 395.497192
+      type: 'test'
+      ...
+    # Subtest: 1. denemenin yinelenen 131049 bildirimi (imzasız): iş Sonucu Belirsiz kalır, defterde 2. denemenin kilidi çözülmez, aynı dönem yeniden gitmez
+    ok 2 - 1. denemenin yinelenen 131049 bildirimi (imzasız): iş Sonucu Belirsiz kalır, defterde 2. denemenin kilidi çözülmez, aynı dönem yeniden gitmez
+      ---
+      duration_ms: 266.42396
+      type: 'test'
+      ...
+    # Subtest: 1. denemenin İMZALI bildirimi (iş kimliğiyle) da 2. denemeye yazılmaz
+    ok 3 - 1. denemenin İMZALI bildirimi (iş kimliğiyle) da 2. denemeye yazılmaz
+      ---
+      duration_ms: 256.302609
+      type: 'test'
+      ...
+    # Subtest: Sonucu Belirsiz 2. deneme, kendi wamid'iyle gelen İMZALI bildirimle (iş kimliği) çözülür
+    ok 4 - Sonucu Belirsiz 2. deneme, kendi wamid'iyle gelen İMZALI bildirimle (iş kimliği) çözülür
+      ---
+      duration_ms: 274.781025
+      type: 'test'
+      ...
+    1..4
+ok 10 - 2.4.8 T2 dar kontrol ORTA-2 — eski denemenin wamid'i yeni denemeye yazılmaz; belirsiz yeni deneme imzalı kancayla çözülür
+  ---
+  duration_ms: 1194.064712
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 T2 dar kontrol 2 ORTA-A — kancadan öğrenilen wamid defterde ait olduğu denemeye bağlanır; yinelenen eski bildirim yeni denemeye yazılmaz
+    # Subtest: belirsiz 1. deneme → imzalı W1 131049 → belirsiz 2. deneme → W1'in yinelenen imzalı 131049'u: iş Sonucu Belirsiz kalır, kilit çözülmez, üçüncü ileti yok
+    ok 1 - belirsiz 1. deneme → imzalı W1 131049 → belirsiz 2. deneme → W1'in yinelenen imzalı 131049'u: iş Sonucu Belirsiz kalır, kilit çözülmez, üçüncü ileti yok
+      ---
+      duration_ms: 460.269029
+      type: 'test'
+      ...
+    # Subtest: öğrenilen wamid'in kendi bildirimi (teslim) yine çalışır; bildirim yönlendirmesi (şirket) öğrenilen wamid'den de bulunur
+    ok 2 - öğrenilen wamid'in kendi bildirimi (teslim) yine çalışır; bildirim yönlendirmesi (şirket) öğrenilen wamid'den de bulunur
+      ---
+      duration_ms: 281.592869
+      type: 'test'
+      ...
+    1..2
+ok 11 - 2.4.8 T2 dar kontrol 2 ORTA-A — kancadan öğrenilen wamid defterde ait olduğu denemeye bağlanır; yinelenen eski bildirim yeni denemeye yazılmaz
+  ---
+  duration_ms: 742.926536
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 T2 dar kontrol 2 DÜŞÜK-1 — 131049'da dosya yazımı düşünce defter yetim kalmaz; yinelenen bildirim yine Meta Bekletti yapar
+    # Subtest: dosya yazımı düştü → defter dosyayla aynı (Tamamlandı, canlı değil); Meta bildirimi yineleyince iş Meta Bekletti, 24 saat sonra bir kez gider
+    ok 1 - dosya yazımı düştü → defter dosyayla aynı (Tamamlandı, canlı değil); Meta bildirimi yineleyince iş Meta Bekletti, 24 saat sonra bir kez gider
+      ---
+      duration_ms: 472.986279
+      type: 'test'
+      ...
+    # Subtest: telafi de yazılamadı (defter yetim kaldı) → yinelenen bildirimde yeniden açma idempotent: iş Meta Bekletti, Başarısız değil
+    ok 2 - telafi de yazılamadı (defter yetim kaldı) → yinelenen bildirimde yeniden açma idempotent: iş Meta Bekletti, Başarısız değil
+      ---
+      duration_ms: 298.426187
+      type: 'test'
+      ...
+    # Subtest: dosya yazımının İKİNCİ yarısı (toplu iş → Sürüyor) düştü → iş de yazılmaz (tek işlem); yinelenen bildirimde Meta Bekletti, 24 saat sonra bir kez gider
+    ok 3 - dosya yazımının İKİNCİ yarısı (toplu iş → Sürüyor) düştü → iş de yazılmaz (tek işlem); yinelenen bildirimde Meta Bekletti, 24 saat sonra bir kez gider
+      ---
+      duration_ms: 337.915877
+      type: 'test'
+      ...
+    # Subtest: yazım düşmeden: Tamamlandı toplu işte 131049 → iş Meta Bekletti ve toplu iş Sürüyor aynı anda (tek işlem)
+    ok 4 - yazım düşmeden: Tamamlandı toplu işte 131049 → iş Meta Bekletti ve toplu iş Sürüyor aynı anda (tek işlem)
+      ---
+      duration_ms: 283.80062
+      type: 'test'
+      ...
+    1..4
+ok 12 - 2.4.8 T2 dar kontrol 2 DÜŞÜK-1 — 131049'da dosya yazımı düşünce defter yetim kalmaz; yinelenen bildirim yine Meta Bekletti yapar
+  ---
+  duration_ms: 1394.660478
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 T6-B1 / T6-B2 — Meta dışı hata (yazım, disk dolu) yolunda bekleme, PDF temizliği, takılı iş
+    # Subtest: B2: yalnız PDF kimliğinin yazımı düşüyor — 20 turda tek yükleme ve Meta'da sahipsiz PDF yok; bekleme 30 sn → 2 dk; yazım düzelince tek ileti
+    ok 1 - B2: yalnız PDF kimliğinin yazımı düşüyor — 20 turda tek yükleme ve Meta'da sahipsiz PDF yok; bekleme 30 sn → 2 dk; yazım düzelince tek ileti
+      ---
+      duration_ms: 417.191279
+      type: 'test'
+      ...
+    # Subtest: B1: disk ilk PDF yüklemesi Meta'dayken doluyor — dolu diskte meşgul döngü yok; yer açılınca 'Hazırlanıyor'da kalan iş bakım turunda döner, herkes bir kez alır
+    ok 2 - B1: disk ilk PDF yüklemesi Meta'dayken doluyor — dolu diskte meşgul döngü yok; yer açılınca 'Hazırlanıyor'da kalan iş bakım turunda döner, herkes bir kez alır
+      ---
+      duration_ms: 307.464881
+      type: 'test'
+      ...
+    1..2
+ok 13 - 2.4.8 T6-B1 / T6-B2 — Meta dışı hata (yazım, disk dolu) yolunda bekleme, PDF temizliği, takılı iş
+  ---
+  duration_ms: 727.91925
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 T6-E2 — ileti isteği havuzdaki eski soketi kullanmaz; bağlantı kurulamayan istek 'gönderilmedi' (R1)
+    # Subtest: ödeme hatırlatması: kesinti iki ileti ARASINDA (havuzdaki soket canlıyken) → Bağlantı Bekleniyor, Sonucu Belirsiz yok; dönünce kendiliğinden gider, çift 0
+    ok 1 - ödeme hatırlatması: kesinti iki ileti ARASINDA (havuzdaki soket canlıyken) → Bağlantı Bekleniyor, Sonucu Belirsiz yok; dönünce kendiliğinden gider, çift 0
+      ---
+      duration_ms: 507.979235
+      type: 'test'
+      ...
+    # Subtest: bağlantı kurulamadan süre doldu (sunucu TCP'yi kabul eder, TLS hiç kurulmaz) → 'Meta'ya hiç ulaşmadı'; bağlantı kurulduktan sonra yanıtsızlık → belirsiz
+    ok 2 - bağlantı kurulamadan süre doldu (sunucu TCP'yi kabul eder, TLS hiç kurulmaz) → 'Meta'ya hiç ulaşmadı'; bağlantı kurulduktan sonra yanıtsızlık → belirsiz
+      ---
+      duration_ms: 1204.856063
+      type: 'test'
+      ...
+    1..2
+ok 14 - 2.4.8 T6-E2 — ileti isteği havuzdaki eski soketi kullanmaz; bağlantı kurulamayan istek 'gönderilmedi' (R1)
+  ---
+  duration_ms: 1713.867631
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 T2 dar kontrol 2 ORTA-B — ileti isteğinin sınıflaması GERÇEK TLS ile: gövde gittiyse belirsiz, gitmediyse gönderilmedi
+    # Subtest: doğrudan: TLS kuruldu, gövde gitti, yanıt vermeden kopma → belirsiz
+    ok 1 - doğrudan: TLS kuruldu, gövde gitti, yanıt vermeden kopma → belirsiz
+      ---
+      duration_ms: 37.727212
+      type: 'test'
+      ...
+    # Subtest: vekil üzerinden: TLS kuruldu, gövde gitti, yanıt vermeden kopma → belirsiz
+    ok 2 - vekil üzerinden: TLS kuruldu, gövde gitti, yanıt vermeden kopma → belirsiz
+      ---
+      duration_ms: 8.181653
+      type: 'test'
+      ...
+    # Subtest: doğrudan: TLS kuruldu, gövde gitti, yanıt yok (zaman aşımı) → belirsiz
+    ok 3 - doğrudan: TLS kuruldu, gövde gitti, yanıt yok (zaman aşımı) → belirsiz
+      ---
+      duration_ms: 801.716944
+      type: 'test'
+      ...
+    # Subtest: vekil üzerinden: TLS kuruldu, gövde gitti, yanıt yok (zaman aşımı) → belirsiz
+    ok 4 - vekil üzerinden: TLS kuruldu, gövde gitti, yanıt yok (zaman aşımı) → belirsiz
+      ---
+      duration_ms: 803.448761
+      type: 'test'
+      ...
+    # Subtest: doğrudan: TCP kabul edildi, TLS hiç kurulmadı (zaman aşımı) → gönderilmedi
+    ok 5 - doğrudan: TCP kabul edildi, TLS hiç kurulmadı (zaman aşımı) → gönderilmedi
+      ---
+      duration_ms: 503.861
+      type: 'test'
+      ...
+    # Subtest: doğrudan: sertifika doğrulanamadı → gönderilmedi, sunucuya gövde gitmedi
+    ok 6 - doğrudan: sertifika doğrulanamadı → gönderilmedi, sunucuya gövde gitmedi
+      ---
+      duration_ms: 6.753522
+      type: 'test'
+      ...
+    # Subtest: vekil: CONNECT 200, hedefle TLS kurulmadan kopma → gönderilmedi, sunucuya gövde gitmedi
+    ok 7 - vekil: CONNECT 200, hedefle TLS kurulmadan kopma → gönderilmedi, sunucuya gövde gitmedi
+      ---
+      duration_ms: 6.269153
+      type: 'test'
+      ...
+    # Subtest: vekil: CONNECT reddedildi (502) → gönderilmedi, sunucuya gövde gitmedi
+    ok 8 - vekil: CONNECT reddedildi (502) → gönderilmedi, sunucuya gövde gitmedi
+      ---
+      duration_ms: 2.88882
+      type: 'test'
+      ...
+    # Subtest: vekil: sertifika doğrulanamadı (vekil TLS denetimi / yanlış kök) → gönderilmedi, sunucuya gövde gitmedi
+    ok 9 - vekil: sertifika doğrulanamadı (vekil TLS denetimi / yanlış kök) → gönderilmedi, sunucuya gövde gitmedi
+      ---
+      duration_ms: 5.714619
+      type: 'test'
+      ...
+    1..9
+ok 15 - 2.4.8 T2 dar kontrol 2 ORTA-B — ileti isteğinin sınıflaması GERÇEK TLS ile: gövde gittiyse belirsiz, gitmediyse gönderilmedi
+  ---
+  duration_ms: 2180.790653
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 WhatsApp tur 1 — S33 / S43: bildirim yolu işareti yalnız imzalı (Yol 2) ve tanınan bildirimle, şirket düzeyinde
+    # Subtest: T1-1 S33 · Yol 2 · İMZASIZ tek bildirim (kendi iletisi → 401, tanınmayan → 200) işaret koymaz: TTL + 1 sa'te iş Meta Kabul Etti, kişi Daha Önce Gönderildi (gönderilecek DEĞİL)
+    ok 1 - T1-1 S33 · Yol 2 · İMZASIZ tek bildirim (kendi iletisi → 401, tanınmayan → 200) işaret koymaz: TTL + 1 sa'te iş Meta Kabul Etti, kişi Daha Önce Gönderildi (gönderilecek DEĞİL)
+      ---
+      duration_ms: 625.393548
+      type: 'test'
+      ...
+    # Subtest: T1-2 S33 karşı yüzü · Yol 2 · İMZALI ve tanınan bildirim işareti koyar: teslim bilgisi gelmeyen iş TTL + 1 sa'te Süresi Doldu, kişi gönderilecek (K3)
+    ok 2 - T1-2 S33 karşı yüzü · Yol 2 · İMZALI ve tanınan bildirim işareti koyar: teslim bilgisi gelmeyen iş TTL + 1 sa'te Süresi Doldu, kişi gönderilecek (K3)
+      ---
+      duration_ms: 425.99114
+      type: 'test'
+      ...
+    # Subtest: T1-3 S43 · Yol 2 · wamid'i TANINMAYAN İMZALI delivered + read → 200 × 2 ama işaret yok: TTL + 1 sa'te Meta Kabul Etti, Daha Önce Gönderildi
+    ok 3 - T1-3 S43 · Yol 2 · wamid'i TANINMAYAN İMZALI delivered + read → 200 × 2 ama işaret yok: TTL + 1 sa'te Meta Kabul Etti, Daha Önce Gönderildi
+      ---
+      duration_ms: 443.908122
+      type: 'test'
+      ...
+    # Subtest: T1-4 Y18-13 · Yol 2 · yanıtı kaybolan (Sonucu Belirsiz) iletinin İMZALI sent'i iş kimliğiyle TANINIR ve işareti KOYAR: C Gönderildi; TTL + 1 sa'te A ve C Süresi Doldu, ikisi gönderilecek
+    ok 4 - T1-4 Y18-13 · Yol 2 · yanıtı kaybolan (Sonucu Belirsiz) iletinin İMZALI sent'i iş kimliğiyle TANINIR ve işareti KOYAR: C Gönderildi; TTL + 1 sa'te A ve C Süresi Doldu, ikisi gönderilecek
+      ---
+      duration_ms: 447.237944
+      type: 'test'
+      ...
+    # Subtest: T1-5 S43 · Yol 1 · wamid'i tanınmayan İMZASIZ delivered → 200 ama işaret yok: TTL + 1 sa'te Meta Kabul Etti, Daha Önce Gönderildi
+    ok 5 - T1-5 S43 · Yol 1 · wamid'i tanınmayan İMZASIZ delivered → 200 ama işaret yok: TTL + 1 sa'te Meta Kabul Etti, Daha Önce Gönderildi
+      ---
+      duration_ms: 261.715422
+      type: 'test'
+      ...
+    # Subtest: T1-6 Yol 1 AYNEN · kendi iletisinin İMZASIZ sent'i kabul edilir ve işareti koyar: TTL + 1 sa'te Süresi Doldu, kişi gönderilecek
+    ok 6 - T1-6 Yol 1 AYNEN · kendi iletisinin İMZASIZ sent'i kabul edilir ve işareti koyar: TTL + 1 sa'te Süresi Doldu, kişi gönderilecek
+      ---
+      duration_ms: 261.158628
+      type: 'test'
+      ...
+    1..6
+ok 16 - 2.5.0 WhatsApp tur 1 — S33 / S43: bildirim yolu işareti yalnız imzalı (Yol 2) ve tanınan bildirimle, şirket düzeyinde
+  ---
+  duration_ms: 2466.47498
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 WhatsApp tur 1 — S33 ETKİLEŞİMİ: aynı WABA'da iki şirket; işaret kipe göre, şirket + imza düzeyinde
+    # Subtest: T1-7 001 Yol 1 + 002 Yol 2 · 001'in meşru İMZASIZ teslimi 002'yi işaretlemez: 002'nin işi TTL + 1 sa'te Meta Kabul Etti + Daha Önce Gönderildi; 001'in teslimsiz işi kendi işaretiyle Süresi Doldu
+    ok 1 - T1-7 001 Yol 1 + 002 Yol 2 · 001'in meşru İMZASIZ teslimi 002'yi işaretlemez: 002'nin işi TTL + 1 sa'te Meta Kabul Etti + Daha Önce Gönderildi; 001'in teslimsiz işi kendi işaretiyle Süresi Doldu
+      ---
+      duration_ms: 567.533064
+      type: 'test'
+      ...
+    # Subtest: T1-8 ters yön · 002'nin (Yol 2) İMZALI bildirimi 001'i (Yol 1) işaretlemez: 001'in teslimsiz işi Meta Kabul Etti, 002'ninki Süresi Doldu (BAŞ MİMAR KARARI — şirketler arası işaret yok)
+    ok 2 - T1-8 ters yön · 002'nin (Yol 2) İMZALI bildirimi 001'i (Yol 1) işaretlemez: 001'in teslimsiz işi Meta Kabul Etti, 002'ninki Süresi Doldu (BAŞ MİMAR KARARI — şirketler arası işaret yok)
+      ---
+      duration_ms: 528.730897
+      type: 'test'
+      ...
+    1..2
+ok 17 - 2.5.0 WhatsApp tur 1 — S33 ETKİLEŞİMİ: aynı WABA'da iki şirket; işaret kipe göre, şirket + imza düzeyinde
+  ---
+  duration_ms: 1096.701948
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 WhatsApp tur 1 — S41: uygulama düzeyi adrese gelen bildirim (kaydı olan WABA) aynı kurallarla işlenir, Meta'daki adres hemen yeniden denetlenir
+    # Subtest: T1-9 Yol 1 · Meta'da alternatif adres YOK · uygulama düzeyi adrese İMZASIZ delivered → 200, iş Teslim Edildi, defterde teslim; adres Meta'ya YENİDEN kaydedilir (yeni gizli yol); TTL + 1 sa sonra Daha Önce Gönderildi
+    ok 1 - T1-9 Yol 1 · Meta'da alternatif adres YOK · uygulama düzeyi adrese İMZASIZ delivered → 200, iş Teslim Edildi, defterde teslim; adres Meta'ya YENİDEN kaydedilir (yeni gizli yol); TTL + 1 sa sonra Daha Önce Gönderildi
+      ---
+      duration_ms: 263.939511
+      type: 'test'
+      ...
+    # Subtest: T1-10 Yol 2 · uygulama düzeyi adrese İMZASIZ delivered → 401, yazılmaz; İMZALI delivered → 200, Teslim Edildi (işaret YOK — tur 3 S90); adres denetimi iki bildirimde TEK kez
+    ok 2 - T1-10 Yol 2 · uygulama düzeyi adrese İMZASIZ delivered → 401, yazılmaz; İMZALI delivered → 200, Teslim Edildi (işaret YOK — tur 3 S90); adres denetimi iki bildirimde TEK kez
+      ---
+      duration_ms: 437.876884
+      type: 'test'
+      ...
+    # Subtest: T1-11 kaydı OLMAYAN WABA (zarftaki WABA bu kurulumda yok) · uygulama düzeyi adrese gelen bildirim düşer: 200, iş Meta Kabul Etti, defterde teslim yok, Meta'ya istek yok
+    ok 3 - T1-11 kaydı OLMAYAN WABA (zarftaki WABA bu kurulumda yok) · uygulama düzeyi adrese gelen bildirim düşer: 200, iş Meta Kabul Etti, defterde teslim yok, Meta'ya istek yok
+      ---
+      duration_ms: 263.999102
+      type: 'test'
+      ...
+    # Subtest: T1-12 adres denetiminin sıklığı · adres Meta'da BİZİMKİ: okunur, dokunulmaz; 15 dk içinde ikinci bildirimde yeniden okunmaz, 16. dakikada yine okunur
+    ok 4 - T1-12 adres denetiminin sıklığı · adres Meta'da BİZİMKİ: okunur, dokunulmaz; 15 dk içinde ikinci bildirimde yeniden okunmaz, 16. dakikada yine okunur
+      ---
+      duration_ms: 263.190316
+      type: 'test'
+      ...
+    # Subtest: T1-13 salt okunur lisans · uygulama düzeyi bildirim YİNE işlenir (kanca kabulü sürer) ama Meta'daki adres denetlenmez; şirket arka planda yazılamıyorsa (yazma kilidi / şema kapısı) 503 ve denetim yok
+    ok 5 - T1-13 salt okunur lisans · uygulama düzeyi bildirim YİNE işlenir (kanca kabulü sürer) ama Meta'daki adres denetlenmez; şirket arka planda yazılamıyorsa (yazma kilidi / şema kapısı) 503 ve denetim yok
+      ---
+      duration_ms: 297.388068
+      type: 'test'
+      ...
+    1..5
+ok 18 - 2.5.0 WhatsApp tur 1 — S41: uygulama düzeyi adrese gelen bildirim (kaydı olan WABA) aynı kurallarla işlenir, Meta'daki adres hemen yeniden denetlenir
+  ---
+  duration_ms: 1526.819936
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 WhatsApp tur 1 — DÜŞÜK-2: kip şirket + WABA başına (hub.modeOf); adres denetimi sıklığı (app-webhook rechecks)
+    # Subtest: T1-14 hub.modeOf: özet (Yol 2, W2) yalnız W2'de geçer; W1'de makine defterindeki kip (Yol 1), bilinmeyen WABA'da null
+    ok 1 - T1-14 hub.modeOf: özet (Yol 2, W2) yalnız W2'de geçer; W1'de makine defterindeki kip (Yol 1), bilinmeyen WABA'da null
+      ---
+      duration_ms: 5.281959
+      type: 'test'
+      ...
+    # Subtest: T1-15 kanca · şirket ŞİMDİ başka WABA'da Yol 2; ESKİ WABA'daki Yol 1 iletisinin İMZASIZ teslimi, şirket dosyası açılamazken (kalıcı) → 200 + defterde teslim (kip o WABA'nın)
+    ok 2 - T1-15 kanca · şirket ŞİMDİ başka WABA'da Yol 2; ESKİ WABA'daki Yol 1 iletisinin İMZASIZ teslimi, şirket dosyası açılamazken (kalıcı) → 200 + defterde teslim (kip o WABA'nın)
+      ---
+      duration_ms: 8.165893
+      type: 'test'
+      ...
+    # Subtest: T1-16 rechecks: WABA başına ilk istek hemen; 15 dk içinde ve uçuştayken yok; öbür WABA ayrı; 15 dk sonra yine; görev hatası yutulur
+    ok 3 - T1-16 rechecks: WABA başına ilk istek hemen; 15 dk içinde ve uçuştayken yok; öbür WABA ayrı; 15 dk sonra yine; görev hatası yutulur
+      ---
+      duration_ms: 0.564009
+      type: 'test'
+      ...
+    1..3
+ok 19 - 2.5.0 WhatsApp tur 1 — DÜŞÜK-2: kip şirket + WABA başına (hub.modeOf); adres denetimi sıklığı (app-webhook rechecks)
+  ---
+  duration_ms: 14.229843
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 WhatsApp tur 2 — İş 1 (tur 1 dk ORTA-1): v2.4.9'un WABA düzeyi hook_seen satırı yükseltmeden sonra işaret SAYILMAZ
+    # Subtest: T2-1 v2.4.9 GERÇEK verisi (tanınmayan wamid'li imzasız bildirim → hook_seen 1, şirket işareti yok) → 13,5 sa sonra bakım turu: iş Meta Kabul Etti, kişi Daha Önce Gönderildi
+    ok 1 - T2-1 v2.4.9 GERÇEK verisi (tanınmayan wamid'li imzasız bildirim → hook_seen 1, şirket işareti yok) → 13,5 sa sonra bakım turu: iş Meta Kabul Etti, kişi Daha Önce Gönderildi
+      ---
+      duration_ms: 289.136269
+      type: 'test'
+      ...
+    1..1
+ok 20 - 2.5.0 WhatsApp tur 2 — İş 1 (tur 1 dk ORTA-1): v2.4.9'un WABA düzeyi hook_seen satırı yükseltmeden sonra işaret SAYILMAZ
+  ---
+  duration_ms: 289.89375
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 WhatsApp tur 2 — S58 = A: kip değişince bildirim yolu işareti sıfırlanır (teslim süresi 12 sa)
+    # Subtest: T2-2a Yol 1 → Yol 2: Yol 1'in işareti Yol 2'de sayılmaz — teslim bilgisi gelmeyen iş TTL + 1 sa sonra Meta Kabul Etti, Daha Önce Gönderildi
+    ok 1 - T2-2a Yol 1 → Yol 2: Yol 1'in işareti Yol 2'de sayılmaz — teslim bilgisi gelmeyen iş TTL + 1 sa sonra Meta Kabul Etti, Daha Önce Gönderildi
+      ---
+      duration_ms: 426.053452
+      type: 'test'
+      ...
+    # Subtest: T2-2b Yol 2 → Yol 1 (ters yön): Yol 2'nin imzalı bildirimiyle konan işaret Yol 1'de sayılmaz
+    ok 2 - T2-2b Yol 2 → Yol 1 (ters yön): Yol 2'nin imzalı bildirimiyle konan işaret Yol 1'de sayılmaz
+      ---
+      duration_ms: 375.356831
+      type: 'test'
+      ...
+    # Subtest: T2-2c geri dönüş: Yol 1 → Yol 2 → Yol 1 — eski işaret DİRİLMEZ
+    ok 3 - T2-2c geri dönüş: Yol 1 → Yol 2 → Yol 1 — eski işaret DİRİLMEZ
+      ---
+      duration_ms: 416.79947
+      type: 'test'
+      ...
+    # Subtest: T2-2d aynı kipte Bilgileri Değiştir: işaret KALIR (karar yalnız kip der) — iş TTL + 1 sa sonra Süresi Doldu (bugünkü kural)
+    ok 4 - T2-2d aynı kipte Bilgileri Değiştir: işaret KALIR (karar yalnız kip der) — iş TTL + 1 sa sonra Süresi Doldu (bugünkü kural)
+      ---
+      duration_ms: 356.122913
+      type: 'test'
+      ...
+    # Subtest: T2-2e Bağlantıyı Kaldır + başka kiple bağla: işaret silinir; Kaldır + aynı kiple bağla: işaretin kipi kayıtlı → KALIR
+    ok 5 - T2-2e Bağlantıyı Kaldır + başka kiple bağla: işaret silinir; Kaldır + aynı kiple bağla: işaretin kipi kayıtlı → KALIR
+      ---
+      duration_ms: 708.963437
+      type: 'test'
+      ...
+    # Subtest: T2-2f tur 2'den ÖNCEKİ kodun işareti (kipi yazılmamış — whatsapp-kvkk-329d5d1b gerçek verisi): aynı kipte yeniden girişte kalır; Kaldır + yeniden bağlamada kipi bilinmediği için silinir
+    ok 6 - T2-2f tur 2'den ÖNCEKİ kodun işareti (kipi yazılmamış — whatsapp-kvkk-329d5d1b gerçek verisi): aynı kipte yeniden girişte kalır; Kaldır + yeniden bağlamada kipi bilinmediği için silinir
+      ---
+      duration_ms: 153.648259
+      type: 'test'
+      ...
+    1..6
+ok 21 - 2.5.0 WhatsApp tur 2 — S58 = A: kip değişince bildirim yolu işareti sıfırlanır (teslim süresi 12 sa)
+  ---
+  duration_ms: 2437.809294
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 WhatsApp tur 2 — S63 = A: kanca kaydı WABA + UYGULAMA başına (Meta listeleme modeli: hepsi)
+    # Subtest: T2-3a hepsi · iki şirket iki uygulama: kayıt, Bağlantıyı Sına (iki şirket), bakım turu (1 sa sonra) — her adımdan sonra iki uygulamanın adresi YAŞAR; Meta isteği yalnız ilgili uygulamanın belirteciyle
+    ok 1 - T2-3a hepsi · iki şirket iki uygulama: kayıt, Bağlantıyı Sına (iki şirket), bakım turu (1 sa sonra) — her adımdan sonra iki uygulamanın adresi YAŞAR; Meta isteği yalnız ilgili uygulamanın belirteciyle
+      ---
+      duration_ms: 552.626037
+      type: 'test'
+      ...
+    # Subtest: T2-3b hepsi · S41: A'nın alternatif adresi Meta'dan kalkar → uygulama düzeyi adrese gelen 001 bildirimi işlenir, adres YALNIZ Elle Bağla şirketiyle (A) yeniden kaydedilir, B'nin adresi değişmez; Elle Bağla şirketi denetleyemezse WhatsApp'ı Bağla şirketi DENETLEMEZ
+    ok 2 - T2-3b hepsi · S41: A'nın alternatif adresi Meta'dan kalkar → uygulama düzeyi adrese gelen 001 bildirimi işlenir, adres YALNIZ Elle Bağla şirketiyle (A) yeniden kaydedilir, B'nin adresi değişmez; Elle Bağla şirketi denetleyemezse WhatsApp'ı Bağla şirketi DENETLEMEZ
+      ---
+      duration_ms: 555.689903
+      type: 'test'
+      ...
+    # Subtest: T2-3c hepsi · v2.4.9 GERÇEK verisi, TEK uygulama (Elle Bağla): eski WABA başına kayıt Elle Bağla'nın sayılır — eski adres yaşar, bakım turunda Meta'ya YENİ KAYIT GİTMEZ
+    ok 3 - T2-3c hepsi · v2.4.9 GERÇEK verisi, TEK uygulama (Elle Bağla): eski WABA başına kayıt Elle Bağla'nın sayılır — eski adres yaşar, bakım turunda Meta'ya YENİ KAYIT GİTMEZ
+      ---
+      duration_ms: 169.93685
+      type: 'test'
+      ...
+    # Subtest: T2-3d hepsi · v2.4.9 GERÇEK verisi, İKİ uygulama (001 WhatsApp'ı Bağla = B, 002 Elle Bağla = A; v2.4.9'da B'nin adresi 404): ilk bakım turundan sonra iki uygulama da kendi adresini kaydeder, iki şirketin teslimi 200
+    ok 4 - T2-3d hepsi · v2.4.9 GERÇEK verisi, İKİ uygulama (001 WhatsApp'ı Bağla = B, 002 Elle Bağla = A; v2.4.9'da B'nin adresi 404): ilk bakım turundan sonra iki uygulama da kendi adresini kaydeder, iki şirketin teslimi 200
+      ---
+      duration_ms: 274.644674
+      type: 'test'
+      ...
+    1..4
+ok 22 - 2.5.0 WhatsApp tur 2 — S63 = A: kanca kaydı WABA + UYGULAMA başına (Meta listeleme modeli: hepsi)
+  ---
+  duration_ms: 1553.396438
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 WhatsApp tur 2 — S63 = A: kanca kaydı WABA + UYGULAMA başına (Meta listeleme modeli: kendi)
+    # Subtest: T2-3a kendi · iki şirket iki uygulama: kayıt, Bağlantıyı Sına (iki şirket), bakım turu (1 sa sonra) — her adımdan sonra iki uygulamanın adresi YAŞAR; Meta isteği yalnız ilgili uygulamanın belirteciyle
+    ok 1 - T2-3a kendi · iki şirket iki uygulama: kayıt, Bağlantıyı Sına (iki şirket), bakım turu (1 sa sonra) — her adımdan sonra iki uygulamanın adresi YAŞAR; Meta isteği yalnız ilgili uygulamanın belirteciyle
+      ---
+      duration_ms: 610.504744
+      type: 'test'
+      ...
+    # Subtest: T2-3b kendi · S41: A'nın alternatif adresi Meta'dan kalkar → uygulama düzeyi adrese gelen 001 bildirimi işlenir, adres YALNIZ Elle Bağla şirketiyle (A) yeniden kaydedilir, B'nin adresi değişmez; Elle Bağla şirketi denetleyemezse WhatsApp'ı Bağla şirketi DENETLEMEZ
+    ok 2 - T2-3b kendi · S41: A'nın alternatif adresi Meta'dan kalkar → uygulama düzeyi adrese gelen 001 bildirimi işlenir, adres YALNIZ Elle Bağla şirketiyle (A) yeniden kaydedilir, B'nin adresi değişmez; Elle Bağla şirketi denetleyemezse WhatsApp'ı Bağla şirketi DENETLEMEZ
+      ---
+      duration_ms: 509.510798
+      type: 'test'
+      ...
+    # Subtest: T2-3c kendi · v2.4.9 GERÇEK verisi, TEK uygulama (Elle Bağla): eski WABA başına kayıt Elle Bağla'nın sayılır — eski adres yaşar, bakım turunda Meta'ya YENİ KAYIT GİTMEZ
+    ok 3 - T2-3c kendi · v2.4.9 GERÇEK verisi, TEK uygulama (Elle Bağla): eski WABA başına kayıt Elle Bağla'nın sayılır — eski adres yaşar, bakım turunda Meta'ya YENİ KAYIT GİTMEZ
+      ---
+      duration_ms: 198.968891
+      type: 'test'
+      ...
+    # Subtest: T2-3d kendi · v2.4.9 GERÇEK verisi, İKİ uygulama (001 WhatsApp'ı Bağla = B, 002 Elle Bağla = A; v2.4.9'da B'nin adresi 404): ilk bakım turundan sonra iki uygulama da kendi adresini kaydeder, iki şirketin teslimi 200
+    ok 4 - T2-3d kendi · v2.4.9 GERÇEK verisi, İKİ uygulama (001 WhatsApp'ı Bağla = B, 002 Elle Bağla = A; v2.4.9'da B'nin adresi 404): ilk bakım turundan sonra iki uygulama da kendi adresini kaydeder, iki şirketin teslimi 200
+      ---
+      duration_ms: 290.172302
+      type: 'test'
+      ...
+    1..4
+ok 23 - 2.5.0 WhatsApp tur 2 — S63 = A: kanca kaydı WABA + UYGULAMA başına (Meta listeleme modeli: kendi)
+  ---
+  duration_ms: 1609.535517
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 WhatsApp tur 2 — tur 1 dk DÜŞÜK-2 (test boşluğu): kilitli defter + kaydı OLMAYAN WABA'nın uygulama düzeyi bildirimi
+    # Subtest: T2-9a defter başka süreçte kilitli (kısa sınama düşer) → kaydı olmayan WABA'nın bildirimi 200 (düşer, işlenmez), Meta'ya istek YOK; kaydı olan WABA'nınki 503
+    ok 1 - T2-9a defter başka süreçte kilitli (kısa sınama düşer) → kaydı olmayan WABA'nın bildirimi 200 (düşer, işlenmez), Meta'ya istek YOK; kaydı olan WABA'nınki 503
+      ---
+      duration_ms: 284.181801
+      type: 'test'
+      ...
+    1..1
+ok 24 - 2.5.0 WhatsApp tur 2 — tur 1 dk DÜŞÜK-2 (test boşluğu): kilitli defter + kaydı OLMAYAN WABA'nın uygulama düzeyi bildirimi
+  ---
+  duration_ms: 284.455599
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 WhatsApp tur 2 — S62 = A: salt okunur lisansta KVKK silme talebi AÇIK (yalnız bu uç)
+    # Subtest: T2-4 salt okunur: talep 200, içerik + telefon silinir (dosya + defter); toplu gönderim / önizleme / Bildirim Yolu / bağlantı / Yine de Gönder / cari açma hâlâ 403
+    ok 1 - T2-4 salt okunur: talep 200, içerik + telefon silinir (dosya + defter); toplu gönderim / önizleme / Bildirim Yolu / bağlantı / Yine de Gönder / cari açma hâlâ 403
+      ---
+      duration_ms: 483.942187
+      type: 'test'
+      ...
+    1..1
+ok 25 - 2.5.0 WhatsApp tur 2 — S62 = A: salt okunur lisansta KVKK silme talebi AÇIK (yalnız bu uç)
+  ---
+  duration_ms: 484.618739
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 WhatsApp tur 2 — W-3 dk ORTA-1: defter anonimleştirmesi düşerse yeniden denenir (yeniden açılış + bakım turu); S42 kabulü özetle
+    # Subtest: T2-5a bakım turu: defter yeniden anonimleştirilir; B'nin dosyadaki kabulü ÖZETLE yazılmıştı (S42 defter ∪ dosya) → defterde ve dosyada telefon / açık wamid 0
+    ok 1 - T2-5a bakım turu: defter yeniden anonimleştirilir; B'nin dosyadaki kabulü ÖZETLE yazılmıştı (S42 defter ∪ dosya) → defterde ve dosyada telefon / açık wamid 0
+      ---
+      duration_ms: 297.309887
+      type: 'test'
+      ...
+    # Subtest: T2-5b yeniden açılış (bellekteki bayrak kayboldu): açılıştaki talep uygulaması yeniden denemeyi kurar → ilk bakım turunda defter anonimleştirilir
+    ok 2 - T2-5b yeniden açılış (bellekteki bayrak kayboldu): açılıştaki talep uygulaması yeniden denemeyi kurar → ilk bakım turunda defter anonimleştirilir
+      ---
+      duration_ms: 347.310819
+      type: 'test'
+      ...
+    # Subtest: T2-5c tur 2'den ÖNCEKİ kodun GERÇEK verisi (whatsapp-kvkk-329d5d1b: defterde 2 telefon + 2 açık wamid, dosyada silinmiş B satırında AÇIK wamid) → açılış + ilk bakım turu: hepsi özetlenir
+    ok 3 - T2-5c tur 2'den ÖNCEKİ kodun GERÇEK verisi (whatsapp-kvkk-329d5d1b: defterde 2 telefon + 2 açık wamid, dosyada silinmiş B satırında AÇIK wamid) → açılış + ilk bakım turu: hepsi özetlenir
+      ---
+      duration_ms: 113.182942
+      type: 'test'
+      ...
+    1..3
+ok 26 - 2.5.0 WhatsApp tur 2 — W-3 dk ORTA-1: defter anonimleştirmesi düşerse yeniden denenir (yeniden açılış + bakım turu); S42 kabulü özetle
+  ---
+  duration_ms: 758.216635
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 WhatsApp tur 2 — W-3 dk ORTA-2: silinmiş işe SONRADAN yazılan hata metni de numarasız (scrubDigits)
+    # Subtest: T2-6a scrubDigits: boşluklu / tireli / parantezli / bitişik numara '…', Meta hata kodu (≤ 7 hane) kalır
+    ok 1 - T2-6a scrubDigits: boşluklu / tireli / parantezli / bitişik numara '…', Meta hata kodu (≤ 7 hane) kalır
+      ---
+      duration_ms: 0.287695
+      type: 'test'
+      ...
+    # Subtest: T2-6b (a) S42 + Meta hatası (ayrıntıda '+90 532 111 22 33'), (b) kabul + talep + sonra 'failed' bildirimi (ayrıntıda '905334445566'), (c) talepten önce yazılmış hata — dosyada, veri klasöründe ve günlükte numara yok
+    ok 2 - T2-6b (a) S42 + Meta hatası (ayrıntıda '+90 532 111 22 33'), (b) kabul + talep + sonra 'failed' bildirimi (ayrıntıda '905334445566'), (c) talepten önce yazılmış hata — dosyada, veri klasöründe ve günlükte numara yok
+      ---
+      duration_ms: 322.973265
+      type: 'test'
+      ...
+    1..2
+ok 27 - 2.5.0 WhatsApp tur 2 — W-3 dk ORTA-2: silinmiş işe SONRADAN yazılan hata metni de numarasız (scrubDigits)
+  ---
+  duration_ms: 323.542785
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 WhatsApp tur 2 — W-3 dk ORTA-3: denetim noktası düşerse bakım turu yeniden dener
+    # Subtest: T2-7 dış okuyucu (açık okuma işlemi) varken talep → WAL / dosyada iz kalır; okuyucu kapanınca BİR bakım turu sonra veri klasöründe silinen telefon 0
+    ok 1 - T2-7 dış okuyucu (açık okuma işlemi) varken talep → WAL / dosyada iz kalır; okuyucu kapanınca BİR bakım turu sonra veri klasöründe silinen telefon 0
+      ---
+      duration_ms: 716.557878
+      type: 'test'
+      ...
+    1..1
+ok 28 - 2.5.0 WhatsApp tur 2 — W-3 dk ORTA-3: denetim noktası düşerse bakım turu yeniden dener
+  ---
+  duration_ms: 716.922848
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 WhatsApp tur 2 — W-3 dk ORTA-4 (BAŞ MİMAR KARARI A): KVKK araması Silinenler'deki ama WhatsApp kaydı olan carileri de bulur
+    # Subtest: T2-8 silinmiş cari adla / telefonla bulunur (telefon yanıtta yok), talep yapılır; etkin cari ve kaydı olmayan silinmiş cari bu uçta yok; Muhasebe / Avukat / Personel 403
+    ok 1 - T2-8 silinmiş cari adla / telefonla bulunur (telefon yanıtta yok), talep yapılır; etkin cari ve kaydı olmayan silinmiş cari bu uçta yok; Muhasebe / Avukat / Personel 403
+      ---
+      duration_ms: 588.945915
+      type: 'test'
+      ...
+    1..1
+ok 29 - 2.5.0 WhatsApp tur 2 — W-3 dk ORTA-4 (BAŞ MİMAR KARARI A): KVKK araması Silinenler'deki ama WhatsApp kaydı olan carileri de bulur
+  ---
+  duration_ms: 589.27842
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 WhatsApp tur 2 — W-3 dk DÜŞÜK-1 (test boşluğu): talep anında açık işin dondurulmuş PDF'i silinir
+    # Subtest: T2-9b 131056 ile Bekliyor'a dönen işin PDF'i dosyada (ön koşul) → talep → wa_job_pdfs satırı 0 (bakım turundan ÖNCE), iş Atlandı — Silme Talebi
+    ok 1 - T2-9b 131056 ile Bekliyor'a dönen işin PDF'i dosyada (ön koşul) → talep → wa_job_pdfs satırı 0 (bakım turundan ÖNCE), iş Atlandı — Silme Talebi
+      ---
+      duration_ms: 311.663291
+      type: 'test'
+      ...
+    1..1
+ok 30 - 2.5.0 WhatsApp tur 2 — W-3 dk DÜŞÜK-1 (test boşluğu): talep anında açık işin dondurulmuş PDF'i silinir
+  ---
+  duration_ms: 311.981952
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 WhatsApp tur 3 — S70 = A: Atlandı işe geç teslim her sırada Teslim Edildi / Okundu (kime kaç kez aynen)
+    # Subtest: W3T-70b zincir: işteki Yine de Gönder'in işi Silme Talebi / İstemiyor ile Atlandı → kaynağın ESKİ belirsiz iletisine geç teslim / okundu → zincir işi Teslim Edildi / Okundu; ileti 2, Bu Ay 2, aynı dönem Daha Önce; yinelenen ve sonraki failed etkisiz
+    ok 1 - W3T-70b zincir: işteki Yine de Gönder'in işi Silme Talebi / İstemiyor ile Atlandı → kaynağın ESKİ belirsiz iletisine geç teslim / okundu → zincir işi Teslim Edildi / Okundu; ileti 2, Bu Ay 2, aynı dönem Daha Önce; yinelenen ve sonraki failed etkisiz
+      ---
+      duration_ms: 2121.892424
+      type: 'test'
+      ...
+    # Subtest: W3T-70c eski deneme: Meta Bekletti işin 2. denemesi istek sürerken silme talebi + geçici hata ile Atlandı (S42) → 1. iletisine geç teslim → Teslim Edildi; ileti 2 (aynen), Bu Ay 1, Daha Önce
+    ok 2 - W3T-70c eski deneme: Meta Bekletti işin 2. denemesi istek sürerken silme talebi + geçici hata ile Atlandı (S42) → 1. iletisine geç teslim → Teslim Edildi; ileti 2 (aynen), Bu Ay 1, Daha Önce
+      ---
+      duration_ms: 297.94233
+      type: 'test'
+      ...
+    # Subtest: W3T-70d J10 (Y20-3): zincir işi kaynağın teslimiyle 'Atlandı — Daha Önce Gönderildi'; AYNI denemenin yinelenen teslimi değiştirmez; ÖBÜR eski denemesine teslim → Teslim Edildi; ileti 2, Bu Ay 2
+    ok 3 - W3T-70d J10 (Y20-3): zincir işi kaynağın teslimiyle 'Atlandı — Daha Önce Gönderildi'; AYNI denemenin yinelenen teslimi değiştirmez; ÖBÜR eski denemesine teslim → Teslim Edildi; ileti 2, Bu Ay 2
+      ---
+      duration_ms: 1962.237827
+      type: 'test'
+      ...
+    # Subtest: W3T-70a Meta Bekletti işi 2. deneme anında İstemiyor ile Atlandı → kendi 1. iletisine geç okundu → Okundu, POST 1 (S59 düzeni — eski kodda da yeşil: yolun komşusu)
+    ok 4 - W3T-70a Meta Bekletti işi 2. deneme anında İstemiyor ile Atlandı → kendi 1. iletisine geç okundu → Okundu, POST 1 (S59 düzeni — eski kodda da yeşil: yolun komşusu)
+      ---
+      duration_ms: 351.526855
+      type: 'test'
+      ...
+    1..4
+ok 31 - 2.5.0 WhatsApp tur 3 — S70 = A: Atlandı işe geç teslim her sırada Teslim Edildi / Okundu (kime kaç kez aynen)
+  ---
+  duration_ms: 4734.723973
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 WhatsApp tur 3 — S71 = A: içerik + kart telefonu silinmiş Hatırlatma'da Yine de Gönder kişiyi ALMAZ (Telefon yok), iş Sonucu Belirsiz
+    # Subtest: W3T-71 işteki Yine de Gönder → 400 'Telefon yok' (bekleyen iş varken de — Zaten Kuyrukta'dan ÖNCE), iş Sonucu Belirsiz, ileti yok; telefon girilince Yine de Gönder alır, karttan gider (ilke 4)
+    ok 1 - W3T-71 işteki Yine de Gönder → 400 'Telefon yok' (bekleyen iş varken de — Zaten Kuyrukta'dan ÖNCE), iş Sonucu Belirsiz, ileti yok; telefon girilince Yine de Gönder alır, karttan gider (ilke 4)
+      ---
+      duration_ms: 1202.200756
+      type: 'test'
+      ...
+    1..1
+ok 32 - 2.5.0 WhatsApp tur 3 — S71 = A: içerik + kart telefonu silinmiş Hatırlatma'da Yine de Gönder kişiyi ALMAZ (Telefon yok), iş Sonucu Belirsiz
+  ---
+  duration_ms: 1202.557524
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 WhatsApp tur 3 — S90 = A: işareti yalnız şirketin ŞİMDİKİ kipinin uygulamasının adresi koyar; eski yolun geç bildirimi işi yine Teslim Edildi yapar
+    # Subtest: W3T-90a Yol 2 → Yol 1: ESKİ (B) adrese J1'in geç teslimi → J1 Teslim Edildi, işaret YOK → J2 TTL + 1 sa sonra Meta Kabul Etti + Daha Önce; sonra Yol 1'in kendi (A) adresi işareti koyar
+    ok 1 - W3T-90a Yol 2 → Yol 1: ESKİ (B) adrese J1'in geç teslimi → J1 Teslim Edildi, işaret YOK → J2 TTL + 1 sa sonra Meta Kabul Etti + Daha Önce; sonra Yol 1'in kendi (A) adresi işareti koyar
+      ---
+      duration_ms: 454.542461
+      type: 'test'
+      ...
+    # Subtest: W3T-90b Yol 2 → Yol 1: uygulama düzeyi adres (Elle Bağla'nın uygulaması) Yol 1'de işareti KOYAR; Yol 2'deyken gelen uygulama düzeyi bildirim koymaz, iş Teslim Edildi
+    ok 2 - W3T-90b Yol 2 → Yol 1: uygulama düzeyi adres (Elle Bağla'nın uygulaması) Yol 1'de işareti KOYAR; Yol 2'deyken gelen uygulama düzeyi bildirim koymaz, iş Teslim Edildi
+      ---
+      duration_ms: 335.741639
+      type: 'test'
+      ...
+    # Subtest: W3T-90c geri dönüş Yol 1 → Yol 2 → Yol 1: her değişimde sıfırlanır; Yol 2 (B) adresinin geç bildirimi Yol 1'de işaret koymaz; tur 2 öncesi 'mixed' (sahibi bilinmeyen) yol koymaz (İLKEYLE); kipsiz iç çağrı eskisi gibi
+    ok 3 - W3T-90c geri dönüş Yol 1 → Yol 2 → Yol 1: her değişimde sıfırlanır; Yol 2 (B) adresinin geç bildirimi Yol 1'de işaret koymaz; tur 2 öncesi 'mixed' (sahibi bilinmeyen) yol koymaz (İLKEYLE); kipsiz iç çağrı eskisi gibi
+      ---
+      duration_ms: 305.413298
+      type: 'test'
+      ...
+    # Subtest: W3T-90d Kaldır + aynı kiple (Yol 1) yeniden bağla: işaret KALIR (WT2-4); kendi (A) adresi koymaya devam eder
+    ok 4 - W3T-90d Kaldır + aynı kiple (Yol 1) yeniden bağla: işaret KALIR (WT2-4); kendi (A) adresi koymaya devam eder
+      ---
+      duration_ms: 350.273405
+      type: 'test'
+      ...
+    1..4
+ok 33 - 2.5.0 WhatsApp tur 3 — S90 = A: işareti yalnız şirketin ŞİMDİKİ kipinin uygulamasının adresi koyar; eski yolun geç bildirimi işi yine Teslim Edildi yapar
+  ---
+  duration_ms: 1446.741684
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 WhatsApp tur 3 — salt okunur lisansta Webhook Bilgileri çifti ÜRETİLMEZ (GET /api/workspace/whatsapp/app-webhook)
+    # Subtest: W3T-WE salt okunur: çift yokken ready false + neden, ayar satırı YOK; yazılabilir lisansta üretilir; salt okunurda var olan çift AYNEN gösterilir; KVKK talebi açık (S62)
+    ok 1 - W3T-WE salt okunur: çift yokken ready false + neden, ayar satırı YOK; yazılabilir lisansta üretilir; salt okunurda var olan çift AYNEN gösterilir; KVKK talebi açık (S62)
+      ---
+      duration_ms: 605.351866
+      type: 'test'
+      ...
+    1..1
+ok 34 - 2.5.0 WhatsApp tur 3 — salt okunur lisansta Webhook Bilgileri çifti ÜRETİLMEZ (GET /api/workspace/whatsapp/app-webhook)
+  ---
+  duration_ms: 605.553019
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 WhatsApp tur 3 — WT2-7 (Meta listeleme modeli: hepsi): Kaldır'ın "başka şirkette bağlı" denetimi kipe göre
+    # Subtest: W3T-27a hepsi · 001 Elle Bağla + 002 WhatsApp'ı Bağla aynı WABA: 001 Kaldır → A'nın aboneliği SİLİNİR (DELETE A), 002'nin B aboneliği durur, 002 bağlı
+    ok 1 - W3T-27a hepsi · 001 Elle Bağla + 002 WhatsApp'ı Bağla aynı WABA: 001 Kaldır → A'nın aboneliği SİLİNİR (DELETE A), 002'nin B aboneliği durur, 002 bağlı
+      ---
+      duration_ms: 376.93553
+      type: 'test'
+      ...
+    # Subtest: W3T-27b hepsi · iki şirket AYNI kip (Elle Bağla) aynı WABA: 001 Kaldır → abonelik SİLİNMEZ (002'nin teslimleri düşmez); 002 de kaldırınca silinir
+    ok 2 - W3T-27b hepsi · iki şirket AYNI kip (Elle Bağla) aynı WABA: 001 Kaldır → abonelik SİLİNMEZ (002'nin teslimleri düşmez); 002 de kaldırınca silinir
+      ---
+      duration_ms: 408.212469
+      type: 'test'
+      ...
+    1..2
+ok 35 - 2.5.0 WhatsApp tur 3 — WT2-7 (Meta listeleme modeli: hepsi): Kaldır'ın "başka şirkette bağlı" denetimi kipe göre
+  ---
+  duration_ms: 785.356256
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 WhatsApp tur 3 — WT2-7 (Meta listeleme modeli: kendi): Kaldır'ın "başka şirkette bağlı" denetimi kipe göre
+    # Subtest: W3T-27a kendi · 001 Elle Bağla + 002 WhatsApp'ı Bağla aynı WABA: 001 Kaldır → A'nın aboneliği SİLİNİR (DELETE A), 002'nin B aboneliği durur, 002 bağlı
+    ok 1 - W3T-27a kendi · 001 Elle Bağla + 002 WhatsApp'ı Bağla aynı WABA: 001 Kaldır → A'nın aboneliği SİLİNİR (DELETE A), 002'nin B aboneliği durur, 002 bağlı
+      ---
+      duration_ms: 395.85563
+      type: 'test'
+      ...
+    # Subtest: W3T-27b kendi · iki şirket AYNI kip (Elle Bağla) aynı WABA: 001 Kaldır → abonelik SİLİNMEZ (002'nin teslimleri düşmez); 002 de kaldırınca silinir
+    ok 2 - W3T-27b kendi · iki şirket AYNI kip (Elle Bağla) aynı WABA: 001 Kaldır → abonelik SİLİNMEZ (002'nin teslimleri düşmez); 002 de kaldırınca silinir
+      ---
+      duration_ms: 445.449724
+      type: 'test'
+      ...
+    1..2
+ok 36 - 2.5.0 WhatsApp tur 3 — WT2-7 (Meta listeleme modeli: kendi): Kaldır'ın "başka şirkette bağlı" denetimi kipe göre
+  ---
+  duration_ms: 841.539937
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 WhatsApp tur 3 — dar kontrol DÜŞÜK-1 / DÜŞÜK-2 (W-3 KVKK yeniden uygulaması)
+    # Subtest: W3T-D1 tur 2'den ÖNCEKİ kodun GERÇEK verisi (whatsapp-kvkk-hata-329d5d1b: silinmiş işin hata metninde numara) → açılış + ilk bakım turu: metin numarasız, veri klasörünün HİÇBİR dosyasında numara yok; talepsiz işe dokunulmaz
+    ok 1 - W3T-D1 tur 2'den ÖNCEKİ kodun GERÇEK verisi (whatsapp-kvkk-hata-329d5d1b: silinmiş işin hata metninde numara) → açılış + ilk bakım turu: metin numarasız, veri klasörünün HİÇBİR dosyasında numara yok; talepsiz işe dokunulmaz
+      ---
+      duration_ms: 134.216013
+      type: 'test'
+      ...
+    # Subtest: W3T-D2 (DK9): talepten SONRA açılan işin defter telefonu yeniden açılıştaki yeniden uygulamada SİLİNMEZ; talepten önceki iş silinmiş kalır
+    ok 2 - W3T-D2 (DK9): talepten SONRA açılan işin defter telefonu yeniden açılıştaki yeniden uygulamada SİLİNMEZ; talepten önceki iş silinmiş kalır
+      ---
+      duration_ms: 385.652871
+      type: 'test'
+      ...
+    1..2
+ok 37 - 2.5.0 WhatsApp tur 3 — dar kontrol DÜŞÜK-1 / DÜŞÜK-2 (W-3 KVKK yeniden uygulaması)
+  ---
+  duration_ms: 520.117085
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 WhatsApp tur 3 hız — eşdeğerlik: aynı tohumlu bildirim dizisi tur 3'ün bildirim-başına GERÇEK koduyla AYNI sonucu verir (iş durumları, atlanma nedenleri, defter, işaretler, Bu Ay)
+    # Subtest: W3H-E tohum 101: zincir / J10 / eski deneme / dizinin ortasında yeni zincir / zincirli yeniden dene / başka bağlantının yazımı / iki şirket / aynı çağrıda çift bildirim
+    ok 1 - W3H-E tohum 101: zincir / J10 / eski deneme / dizinin ortasında yeni zincir / zincirli yeniden dene / başka bağlantının yazımı / iki şirket / aynı çağrıda çift bildirim
+      ---
+      duration_ms: 11379.639893
+      type: 'test'
+      ...
+    # Subtest: W3H-E tohum 202: zincir / J10 / eski deneme / dizinin ortasında yeni zincir / zincirli yeniden dene / başka bağlantının yazımı / iki şirket / aynı çağrıda çift bildirim
+    ok 2 - W3H-E tohum 202: zincir / J10 / eski deneme / dizinin ortasında yeni zincir / zincirli yeniden dene / başka bağlantının yazımı / iki şirket / aynı çağrıda çift bildirim
+      ---
+      duration_ms: 11099.445265
+      type: 'test'
+      ...
+    # Subtest: W3H-E tohum 303: zincir / J10 / eski deneme / dizinin ortasında yeni zincir / zincirli yeniden dene / başka bağlantının yazımı / iki şirket / aynı çağrıda çift bildirim
+    ok 3 - W3H-E tohum 303: zincir / J10 / eski deneme / dizinin ortasında yeni zincir / zincirli yeniden dene / başka bağlantının yazımı / iki şirket / aynı çağrıda çift bildirim
+      ---
+      duration_ms: 11081.192089
+      type: 'test'
+      ...
+    1..3
+ok 38 - 2.5.0 WhatsApp tur 3 hız — eşdeğerlik: aynı tohumlu bildirim dizisi tur 3'ün bildirim-başına GERÇEK koduyla AYNI sonucu verir (iş durumları, atlanma nedenleri, defter, işaretler, Bu Ay)
+  ---
+  duration_ms: 33561.45614
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 WhatsApp tur 3 hız — koruma
+    # Subtest: W3H-K1 inherit_of'a yazan deyim server/ altında yalnız queue.mjs createBatch'te (2 yer) ve aynı işlemde zincir kaynak kümesi düşürülüyor — yeni yazar eklenirse küme ÜST KÜME olmaktan çıkar
+    ok 1 - W3H-K1 inherit_of'a yazan deyim server/ altında yalnız queue.mjs createBatch'te (2 yer) ve aynı işlemde zincir kaynak kümesi düşürülüyor — yeni yazar eklenirse küme ÜST KÜME olmaktan çıkar
+      ---
+      duration_ms: 52.14329
+      type: 'test'
+      ...
+    # Subtest: W3H-K2 zincirsiz olağan veride (ölçümün yolu) teslim / okundu bildirimi carinin zincir okumasını YAPMAZ; kaynak kümesi bir kez kurulur (ders 47: bildirim başına ek okuma yok)
+    ok 2 - W3H-K2 zincirsiz olağan veride (ölçümün yolu) teslim / okundu bildirimi carinin zincir okumasını YAPMAZ; kaynak kümesi bir kez kurulur (ders 47: bildirim başına ek okuma yok)
+      ---
+      duration_ms: 430.445265
+      type: 'test'
+      ...
+    1..2
+ok 39 - 2.5.0 WhatsApp tur 3 hız — koruma
+  ---
+  duration_ms: 482.87677
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 İş U5 — Bu Ay deneme başına teslim (göçsüz)
+    # Subtest: ad4db62b'nin gerçek defteri yeni kodla açılır: eski teslim 1 kez; aynı teslimin (aynı an) yinelenmesi çift saymaz; 2. denemenin teslimi ayrı (2)
+    ok 1 - ad4db62b'nin gerçek defteri yeni kodla açılır: eski teslim 1 kez; aynı teslimin (aynı an) yinelenmesi çift saymaz; 2. denemenin teslimi ayrı (2)
+      ---
+      duration_ms: 8.389799
+      type: 'test'
+      ...
+    # Subtest: yarıda kalmış şema (attempt_deliveries var, dizin / tetikleyici yok) açılışta tamamlanır; sayım doğru; yalnız eklenir
+    ok 2 - yarıda kalmış şema (attempt_deliveries var, dizin / tetikleyici yok) açılışta tamamlanır; sayım doğru; yalnız eklenir
+      ---
+      duration_ms: 4.609097
+      type: 'test'
+      ...
+    # Subtest: yeni defter: iki denemenin teslimi Bu Ay 2, iş başına 'kişi aldı' tek; aynı denemenin yinelenen teslimi etkisiz
+    ok 3 - yeni defter: iki denemenin teslimi Bu Ay 2, iş başına 'kişi aldı' tek; aynı denemenin yinelenen teslimi etkisiz
+      ---
+      duration_ms: 4.371718
+      type: 'test'
+      ...
+    1..3
+ok 40 - 2.4.8 İş U5 — Bu Ay deneme başına teslim (göçsüz)
+  ---
+  duration_ms: 18.098667
+  type: 'suite'
+  ...
+# Subtest: 2.4.9 W-T §15 + kâhin A1 — Meta'nın listede bildirdiği süre Şablonları Denetle'ye basılmadan da uygulanır
+    # Subtest: Denetle YOK, Meta ekstre şablonunda 12 sa bildirir: toplu işin taze okumasıyla bilinir — 13 sa − 1 dk Gönderildi, 13 sa + 1 dk Süresi Doldu + PDF silinir; aynı dönemde yeniden gönderilebilir (P3)
+    ok 1 - Denetle YOK, Meta ekstre şablonunda 12 sa bildirir: toplu işin taze okumasıyla bilinir — 13 sa − 1 dk Gönderildi, 13 sa + 1 dk Süresi Doldu + PDF silinir; aynı dönemde yeniden gönderilebilir (P3)
+      ---
+      duration_ms: 521.975855
+      type: 'test'
+      ...
+    # Subtest: Denetle YOK: kabulde süre bildirilmiyor (30 gün) → 14. saatte Meta 12 sa bildirir → önizleme taze okur: önceki iş Süresi Doldu OLMAZ, 'Daha Önce Gönderildi'; sonra kabul edilen iş 12 sa'le Süresi Doldu
+    ok 2 - Denetle YOK: kabulde süre bildirilmiyor (30 gün) → 14. saatte Meta 12 sa bildirir → önizleme taze okur: önceki iş Süresi Doldu OLMAZ, 'Daha Önce Gönderildi'; sonra kabul edilen iş 12 sa'le Süresi Doldu
+      ---
+      duration_ms: 359.732822
+      type: 'test'
+      ...
+    # Subtest: Denetle YOK, süren toplu iş: başta 12 sa, 1. iş kabul → Meta süreyi 30 güne uzatır → 11 dk sonra 2. iş (süren işin yeniden okuması) → 1. işin kabulünden 13 sa + 1 dk: hiçbir iş Süresi Doldu DEĞİL, günlükte 30 gün
+    ok 3 - Denetle YOK, süren toplu iş: başta 12 sa, 1. iş kabul → Meta süreyi 30 güne uzatır → 11 dk sonra 2. iş (süren işin yeniden okuması) → 1. işin kabulünden 13 sa + 1 dk: hiçbir iş Süresi Doldu DEĞİL, günlükte 30 gün
+      ---
+      duration_ms: 339.230753
+      type: 'test'
+      ...
+    1..3
+ok 41 - 2.4.9 W-T §15 + kâhin A1 — Meta'nın listede bildirdiği süre Şablonları Denetle'ye basılmadan da uygulanır
+  ---
+  duration_ms: 1221.98344
+  type: 'suite'
+  ...
+# Subtest: 2.4.9 W-KÖK — iş kabul anındaki teslim süresiyle değerlendirilir (Şablonları Denetle yolu)
+    # Subtest: p3 Denetle yolu: kabul → 14 sa → Meta listesi 12 sa bildirir → Şablonları Denetle → bakım: iş Süresi Doldu OLMAZ, PDF silinmez; kişi 'Daha Önce Gönderildi', aynı dönemde 2. ileti gitmez; 'Yine de Gönder' açık
+    ok 1 - p3 Denetle yolu: kabul → 14 sa → Meta listesi 12 sa bildirir → Şablonları Denetle → bakım: iş Süresi Doldu OLMAZ, PDF silinmez; kişi 'Daha Önce Gönderildi', aynı dönemde 2. ileti gitmez; 'Yine de Gönder' açık
+      ---
+      duration_ms: 351.852362
+      type: 'test'
+      ...
+    # Subtest: Denetle'den SONRA kabul edilen iş yeni süreyle (12 sa) ölçülür; önceki iş 30 gün + 1 sa'te Süresi Doldu + PDF silinir
+    ok 2 - Denetle'den SONRA kabul edilen iş yeni süreyle (12 sa) ölçülür; önceki iş 30 gün + 1 sa'te Süresi Doldu + PDF silinir
+      ---
+      duration_ms: 331.671557
+      type: 'test'
+      ...
+    # Subtest: süre iki kez KISALIRSA (30 gün → 1 gün → 12 sa): her iş kendi kabul anındaki süreyle — ilk değişimden önceki 30 gün, aradaki 1 gün
+    ok 3 - süre iki kez KISALIRSA (30 gün → 1 gün → 12 sa): her iş kendi kabul anındaki süreyle — ilk değişimden önceki 30 gün, aradaki 1 gün
+      ---
+      duration_ms: 307.379767
+      type: 'test'
+      ...
+    # Subtest: süre UZARSA (KULLANICI KARARI 03.11 ~21:00 UTC: uzun süre): 12 sa'le kabul edilen iş, süre 30 güne çıkınca 30 günle; sonra 6 saate kısalsa da 30 günle; yeni iş 6 sa'le
+    ok 4 - süre UZARSA (KULLANICI KARARI 03.11 ~21:00 UTC: uzun süre): 12 sa'le kabul edilen iş, süre 30 güne çıkınca 30 günle; sonra 6 saate kısalsa da 30 günle; yeni iş 6 sa'le
+      ---
+      duration_ms: 319.597245
+      type: 'test'
+      ...
+    # Subtest: 2.4.8'den gelen veri (kabul anında süre bilinmiyor; şablon kaydında 12 sa): iş 30 günle; sonraki Denetle'den sonra kabul edilen iş 12 sa'le
+    ok 5 - 2.4.8'den gelen veri (kabul anında süre bilinmiyor; şablon kaydında 12 sa): iş 30 günle; sonraki Denetle'den sonra kabul edilen iş 12 sa'le
+      ---
+      duration_ms: 347.315567
+      type: 'test'
+      ...
+    # Subtest: iki şirket AYNI WhatsApp hesabında: 002'de kabul edilmiş iş; süre kısalınca önce 001'de, sonra 002'de Denetle → 002'nin işi Süresi Doldu OLMAZ, 002'de kişiye tek ekstre
+    ok 6 - iki şirket AYNI WhatsApp hesabında: 002'de kabul edilmiş iş; süre kısalınca önce 001'de, sonra 002'de Denetle → 002'nin işi Süresi Doldu OLMAZ, 002'de kişiye tek ekstre
+      ---
+      duration_ms: 511.387029
+      type: 'test'
+      ...
+    # Subtest: geri yüklenen yedek (002): kabul → süre 12 saate kısaldı + Denetle → yedek → geri yükleme → bakım: iş Süresi Doldu OLMAZ, 'Daha Önce Gönderildi', 2. ileti gitmez
+    ok 7 - geri yüklenen yedek (002): kabul → süre 12 saate kısaldı + Denetle → yedek → geri yükleme → bakım: iş Süresi Doldu OLMAZ, 'Daha Önce Gönderildi', 2. ileti gitmez
+      ---
+      duration_ms: 636.210907
+      type: 'test'
+      ...
+    # Subtest: ay sonu / gece yarısı: 31.10 20:00 kabul (Ekim ekstresi) → 01.11 09:30 süre 12 saate kısaldı + Denetle → iş Süresi Doldu OLMAZ; 'Geçen Ay' önizlemesi 'Daha Önce Gönderildi', 2. Ekim ekstresi gitmez
+    ok 8 - ay sonu / gece yarısı: 31.10 20:00 kabul (Ekim ekstresi) → 01.11 09:30 süre 12 saate kısaldı + Denetle → iş Süresi Doldu OLMAZ; 'Geçen Ay' önizlemesi 'Daha Önce Gönderildi', 2. Ekim ekstresi gitmez
+      ---
+      duration_ms: 334.26367
+      type: 'test'
+      ...
+    1..8
+ok 42 - 2.4.9 W-KÖK — iş kabul anındaki teslim süresiyle değerlendirilir (Şablonları Denetle yolu)
+  ---
+  duration_ms: 3140.741832
+  type: 'suite'
+  ...
+# Subtest: 2.4.9 W-KÖK — kural (birim): deliveryTtlSeconds(store, WABA, ad, kabulAnı) ve günlük
+    # Subtest: günlük yok / başka hesabın günlüğü: kabul anında süre bilinmiyor → 30 gün
+    ok 1 - günlük yok / başka hesabın günlüğü: kabul anında süre bilinmiyor → 30 gün
+      ---
+      duration_ms: 0.44936
+      type: 'test'
+      ...
+    # Subtest: değişim anı D: D'de ve sonra kabul → yeni süre; D'den önce → 30 gün; kabul anı verilmezse günlükteki son değer
+    ok 2 - değişim anı D: D'de ve sonra kabul → yeni süre; D'den önce → 30 gün; kabul anı verilmezse günlükteki son değer
+      ---
+      duration_ms: 0.146098
+      type: 'test'
+      ...
+    # Subtest: zincir (30 gün → 1 gün → 12 sa) ve uzama (12 sa → 30 gün → 6 sa): kabul anındaki ile sonradan görülen en uzun
+    ok 3 - zincir (30 gün → 1 gün → 12 sa) ve uzama (12 sa → 30 gün → 6 sa): kabul anındaki ile sonradan görülen en uzun
+      ---
+      duration_ms: 0.19215
+      type: 'test'
+      ...
+    # Subtest: bozuk günlük (sırasız an / eksik değer): bilinmiyor → 30 gün
+    ok 4 - bozuk günlük (sırasız an / eksik değer): bilinmiyor → 30 gün
+      ---
+      duration_ms: 0.170759
+      type: 'test'
+      ...
+    # Subtest: noteDeliveryTtl: yalnız değer değişince yazar; geç dönen eski okuma yazmaz; başka hesapta günlük o hesapla yeniden başlar; en çok 12 değişim (düşen en eski: 30 gün)
+    ok 5 - noteDeliveryTtl: yalnız değer değişince yazar; geç dönen eski okuma yazmaz; başka hesapta günlük o hesapla yeniden başlar; en çok 12 değişim (düşen en eski: 30 gün)
+      ---
+      duration_ms: 0.659808
+      type: 'test'
+      ...
+    1..5
+ok 43 - 2.4.9 W-KÖK — kural (birim): deliveryTtlSeconds(store, WABA, ad, kabulAnı) ve günlük
+  ---
+  duration_ms: 1.790867
+  type: 'suite'
+  ...
+# Subtest: 2.4.9 W-KÖK — bakım turu teslim süresi bilgisini satır başına okumaz (ders 47)
+    # Subtest: 40 kabul edilmiş iş, bildirim yolu canlı: bir bakım turundaki ayar okumaları iş sayısıyla artmaz
+    ok 1 - 40 kabul edilmiş iş, bildirim yolu canlı: bir bakım turundaki ayar okumaları iş sayısıyla artmaz
+      ---
+      duration_ms: 1145.334693
+      type: 'test'
+      ...
+    1..1
+ok 44 - 2.4.9 W-KÖK — bakım turu teslim süresi bilgisini satır başına okumaz (ders 47)
+  ---
+  duration_ms: 1145.482314
+  type: 'suite'
+  ...
+# Subtest: 2.4.9 W-KÖK TUR 2 — bakım, kısa süreyle Süresi Doldu yazmadan önce şablonu turda bir kez taze okur (ilke 2)
+    # Subtest: (a) süre kabulden SONRA 30 güne uzar, program bu arada Meta'yı okumaz: bakımın taze okuması 30 gün görür → 13 sa + 1 dk'da iş Süresi Doldu DEĞİL, PDF silinmez; aynı dönem 'Daha Önce Gönderildi', 2. toplu iş 400, kişiye 1 ileti
+    ok 1 - (a) süre kabulden SONRA 30 güne uzar, program bu arada Meta'yı okumaz: bakımın taze okuması 30 gün görür → 13 sa + 1 dk'da iş Süresi Doldu DEĞİL, PDF silinmez; aynı dönem 'Daha Önce Gönderildi', 2. toplu iş 400, kişiye 1 ileti
+      ---
+      duration_ms: 345.419886
+      type: 'test'
+      ...
+    # Subtest: (a2) süre kabulden SONRA Meta varsayılanına döner (alan kaldırıldı = 30 gün): aynı karar — Süresi Doldu DEĞİL, günlükte 30 gün
+    ok 2 - (a2) süre kabulden SONRA Meta varsayılanına döner (alan kaldırıldı = 30 gün): aynı karar — Süresi Doldu DEĞİL, günlükte 30 gün
+      ---
+      duration_ms: 260.132511
+      type: 'test'
+      ...
+    # Subtest: (b) Meta'da süre GERÇEKTEN 12 sa kalmış: 13 sa − 1 dk'da okuma yok; 13 sa + 1 dk'da bakımın taze okuması 12 sa görür → Süresi Doldu + PDF silinir; aynı dönem 'gönderilecek' (P3); sonraki turda okuma yok
+    ok 3 - (b) Meta'da süre GERÇEKTEN 12 sa kalmış: 13 sa − 1 dk'da okuma yok; 13 sa + 1 dk'da bakımın taze okuması 12 sa görür → Süresi Doldu + PDF silinir; aynı dönem 'gönderilecek' (P3); sonraki turda okuma yok
+      ---
+      duration_ms: 257.783334
+      type: 'test'
+      ...
+    # Subtest: (c) taze okuma DÜŞER (Meta 500, sonra yanıtsız): o turlar Süresi Doldu YAZILMAZ, PDF silinmez, günlük değişmez; sonraki başarılı turda Meta hâlâ 12 sa → Süresi Doldu + PDF silinir
+    ok 4 - (c) taze okuma DÜŞER (Meta 500, sonra yanıtsız): o turlar Süresi Doldu YAZILMAZ, PDF silinmez, günlük değişmez; sonraki başarılı turda Meta hâlâ 12 sa → Süresi Doldu + PDF silinir
+      ---
+      duration_ms: 1073.873496
+      type: 'test'
+      ...
+    # Subtest: (c2) okuma YAPILAMIYOR — salt okunur lisans (program Meta'dan şablon okumaz): okuma da yazma da yok; lisans yazılabilir olunca ilk turda okur → Meta 30 gün → Süresi Doldu DEĞİL
+    ok 5 - (c2) okuma YAPILAMIYOR — salt okunur lisans (program Meta'dan şablon okumaz): okuma da yazma da yok; lisans yazılabilir olunca ilk turda okur → Meta 30 gün → Süresi Doldu DEĞİL
+      ---
+      duration_ms: 332.030444
+      type: 'test'
+      ...
+    # Subtest: (c3) okuma YAPILAMIYOR — bağlantı kaldırıldı: 13 sa + 1 dk'da okuma yok, Süresi Doldu yazılmaz; Meta'nın en uzun süresi (30 gün) + 1 sa geçince okumasız Süresi Doldu
+    ok 6 - (c3) okuma YAPILAMIYOR — bağlantı kaldırıldı: 13 sa + 1 dk'da okuma yok, Süresi Doldu yazılmaz; Meta'nın en uzun süresi (30 gün) + 1 sa geçince okumasız Süresi Doldu
+      ---
+      duration_ms: 334.269909
+      type: 'test'
+      ...
+    # Subtest: (e) taze okuma SÜRERKEN kişi iletiyi okur ('read' bildirimi): bakım kararı okumadan sonraki satırla verir — iş 'Okundu' kalır, Süresi Doldu / Teslim Edildi'ye düşmez
+    ok 7 - (e) taze okuma SÜRERKEN kişi iletiyi okur ('read' bildirimi): bakım kararı okumadan sonraki satırla verir — iş 'Okundu' kalır, Süresi Doldu / Teslim Edildi'ye düşmez
+      ---
+      duration_ms: 330.328552
+      type: 'test'
+      ...
+    # Subtest: (d) okuma sayısı (ders 47): aynı şablonda 5 iş (12 sa) → turda TAM 1 okuma, 5'i Süresi Doldu; ayrı kurulumda 30 günlük 5 iş → 13 sa + 1 dk'da, 30 gün − 1 dk'da ve 30 gün + 1 sa + 1 dk'da 0 okuma
+    ok 8 - (d) okuma sayısı (ders 47): aynı şablonda 5 iş (12 sa) → turda TAM 1 okuma, 5'i Süresi Doldu; ayrı kurulumda 30 günlük 5 iş → 13 sa + 1 dk'da, 30 gün − 1 dk'da ve 30 gün + 1 sa + 1 dk'da 0 okuma
+      ---
+      duration_ms: 892.425072
+      type: 'test'
+      ...
+    1..8
+ok 45 - 2.4.9 W-KÖK TUR 2 — bakım, kısa süreyle Süresi Doldu yazmadan önce şablonu turda bir kez taze okur (ilke 2)
+  ---
+  duration_ms: 3826.991269
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 W1 — WhatsApp Business API bağlantısı (Elle Bağla)
+    # Subtest: bağlantı yokken: görünüm boş, Sına / Deneme 409; yetki yalnız yöneticide (whatsapp.send yerleşik rollerden yalnız admin)
+    ok 1 - bağlantı yokken: görünüm boş, Sına / Deneme 409; yetki yalnız yöneticide (whatsapp.send yerleşik rollerden yalnız admin)
+      ---
+      duration_ms: 284.118353
+      type: 'test'
+      ...
+    # Subtest: Elle Bağla doğrulaması: zorunlu alanlar, yalnız rakam kimlik, boşluklu belirteç, ilk kayıtta belirteç şart
+    ok 2 - Elle Bağla doğrulaması: zorunlu alanlar, yalnız rakam kimlik, boşluklu belirteç, ilk kayıtta belirteç şart
+      ---
+      duration_ms: 21.154141
+      type: 'test'
+      ...
+    # Subtest: Elle Bağla kaydı: belirteç şifreli saklanır; yanıtta yalnız 'kayıtlı' işareti (son karakterler de yok); işlem geçmişinde belirteç yok
+    ok 3 - Elle Bağla kaydı: belirteç şifreli saklanır; yanıtta yalnız 'kayıtlı' işareti (son karakterler de yok); işlem geçmişinde belirteç yok
+      ---
+      duration_ms: 6.685693
+      type: 'test'
+      ...
+    # Subtest: Bağlantıyı Sına: numara bu WABA'da, görünen ad, kalite, sınır basamağı, deneme şablonu; istekler sürüm sabitiyle ve belirteç yalnız başlıkta
+    ok 4 - Bağlantıyı Sına: numara bu WABA'da, görünen ad, kalite, sınır basamağı, deneme şablonu; istekler sürüm sabitiyle ve belirteç yalnız başlıkta
+      ---
+      duration_ms: 15.049623
+      type: 'test'
+      ...
+    # Subtest: Sına hataları: süresi dolmuş belirteç (Meta metni belirteci yankılasa bile), yanlış kimlik, numara başka hesapta, zaman aşımı, gövdesiz 500
+    ok 5 - Sına hataları: süresi dolmuş belirteç (Meta metni belirteci yankılasa bile), yanlış kimlik, numara başka hesapta, zaman aşımı, gövdesiz 500
+      ---
+      duration_ms: 1551.62107
+      type: 'test'
+      ...
+    # Subtest: Kendime Deneme Gönder: hello_world dili listeden, numara '+90' ile; 15 sn içinde ikinci deneme 429; geçersiz numara 400; şablon yoksa Meta'ya ileti gitmez
+    ok 6 - Kendime Deneme Gönder: hello_world dili listeden, numara '+90' ile; 15 sn içinde ikinci deneme 429; geçersiz numara 400; şablon yoksa Meta'ya ileti gitmez
+      ---
+      duration_ms: 44.644235
+      type: 'test'
+      ...
+    # Subtest: gönderim yetkisi kişiye verilse de bağlantı/deneme yöneticiye özgü (system.manage); yönetici yetkiyi kişiye ekleyip kaldırabilir
+    ok 7 - gönderim yetkisi kişiye verilse de bağlantı/deneme yöneticiye özgü (system.manage); yönetici yetkiyi kişiye ekleyip kaldırabilir
+      ---
+      duration_ms: 94.988587
+      type: 'test'
+      ...
+    # Subtest: iki şirket: bağlantı şirket başına (002 bağlı değil); Şirket Verisini Sıfırla bağlantıyı korur
+    ok 8 - iki şirket: bağlantı şirket başına (002 bağlı değil); Şirket Verisini Sıfırla bağlantıyı korur
+      ---
+      duration_ms: 318.9038
+      type: 'test'
+      ...
+    # Subtest: yedek dosyasında belirteç açık metin olarak yok; secret.key yedek klasörüne girmez; günlükte belirteç yok
+    ok 9 - yedek dosyasında belirteç açık metin olarak yok; secret.key yedek klasörüne girmez; günlükte belirteç yok
+      ---
+      duration_ms: 37.670934
+      type: 'test'
+      ...
+    # Subtest: belirteç bu bilgisayarda açılamıyor (veri başka bilgisayara taşınmış: secret.key farklı) → Sına 409, Meta'ya istek yok; Bağlantıyı Kaldır
+    ok 10 - belirteç bu bilgisayarda açılamıyor (veri başka bilgisayara taşınmış: secret.key farklı) → Sına 409, Meta'ya istek yok; Bağlantıyı Kaldır
+      ---
+      duration_ms: 91.396547
+      type: 'test'
+      ...
+    # Subtest: Bağlantıyı Kaldır: ayar satırı silinir, işlem geçmişine yazılır; kaynakta mühürlü belirteci yalnız bağlantı modülü okur
+    ok 11 - Bağlantıyı Kaldır: ayar satırı silinir, işlem geçmişine yazılır; kaynakta mühürlü belirteci yalnız bağlantı modülü okur
+      ---
+      duration_ms: 51.684649
+      type: 'test'
+      ...
+    1..11
+ok 46 - 2.4.8 W1 — WhatsApp Business API bağlantısı (Elle Bağla)
+  ---
+  duration_ms: 2888.018137
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 W1 — salt okunur lisans ve Meta adresi kapalı kurulum
+    # Subtest: salt okunur lisans: görünüm okunur (writable false); kaydet / sına / deneme / kaldır 403 LICENSE_READ_ONLY; whatsapp.send ekrandan düşer; ayar değişmez
+    ok 1 - salt okunur lisans: görünüm okunur (writable false); kaydet / sına / deneme / kaldır 403 LICENSE_READ_ONLY; whatsapp.send ekrandan düşer; ayar değişmez
+      ---
+      duration_ms: 357.906316
+      type: 'test'
+      ...
+    # Subtest: Meta adresi verilmemiş kurulum (testlerin varsayılanı): kaydetmek olur, Sına / Deneme 409 whatsapp-graph-off ve HİÇBİR dış istek yapılmaz
+    ok 2 - Meta adresi verilmemiş kurulum (testlerin varsayılanı): kaydetmek olur, Sına / Deneme 409 whatsapp-graph-off ve HİÇBİR dış istek yapılmaz
+      ---
+      duration_ms: 251.688703
+      type: 'test'
+      ...
+    1..2
+ok 47 - 2.4.8 W1 — salt okunur lisans ve Meta adresi kapalı kurulum
+  ---
+  duration_ms: 609.910449
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 W-1(a) — WhatsApp bağlantısının belirteç süresi
+    # Subtest: Yol 1 (Elle Bağla): süresiz sayılır — 400 gün sonra da uyarı yok, gönderim açık; bildirim ucu göstermez ve gün yazmaz
+    ok 1 - Yol 1 (Elle Bağla): süresiz sayılır — 400 gün sonra da uyarı yok, gönderim açık; bildirim ucu göstermez ve gün yazmaz
+      ---
+      duration_ms: 386.502573
+      type: 'test'
+      ...
+    # Subtest: Yol 2 (WhatsApp'ı Bağla): bitiş = bağlanma + 60 gün; bitişe 7 gün kala 'doluyor' (gün sayısı), bitişte 'Süresi Doldu' — gönderim / önizleme / deneme 409 Türkçe neden, Meta'ya ileti yok; Bağlantıyı Sına açık; Yeniden Bağla yeni 60 gün
+    ok 2 - Yol 2 (WhatsApp'ı Bağla): bitiş = bağlanma + 60 gün; bitişe 7 gün kala 'doluyor' (gün sayısı), bitişte 'Süresi Doldu' — gönderim / önizleme / deneme 409 Türkçe neden, Meta'ya ileti yok; Bağlantıyı Sına açık; Yeniden Bağla yeni 60 gün
+      ---
+      duration_ms: 396.76876
+      type: 'test'
+      ...
+    # Subtest: süren toplu iş: bitiş anı gelince işçi Meta'ya ileti isteği göndermeden duraklatır (neden 'süresi doldu'); Devam Et 409; Yeniden Bağla → Devam Et → kalan kişilere gider, aynı kişiye ikinci ileti yok
+    ok 3 - süren toplu iş: bitiş anı gelince işçi Meta'ya ileti isteği göndermeden duraklatır (neden 'süresi doldu'); Devam Et 409; Yeniden Bağla → Devam Et → kalan kişilere gider, aynı kişiye ikinci ileti yok
+      ---
+      duration_ms: 337.687016
+      type: 'test'
+      ...
+    # Subtest: Meta 190, Meta'nın daha önce kabul ettiği belirteçte: bağlantı 'Süresi Doldu' (Meta); toplu iş duraklar, yeni gönderim / Devam Et 409; yeni belirteçle Yeniden Bağla → Devam Et; Sına başarılıysa kalkar
+    ok 4 - Meta 190, Meta'nın daha önce kabul ettiği belirteçte: bağlantı 'Süresi Doldu' (Meta); toplu iş duraklar, yeni gönderim / Devam Et 409; yeni belirteçle Yeniden Bağla → Devam Et; Sına başarılıysa kalkar
+      ---
+      duration_ms: 398.165763
+      type: 'test'
+      ...
+    # Subtest: Meta 190 ama belirteç hiç çalışmamış (yeni yazılmış, yanlış): Süresi Doldu DEĞİL, 'Sınama Başarısız' kalır; Meta 'süresi doldu' derse (alt kod 463) çalışmamış belirteçte de Süresi Doldu
+    ok 5 - Meta 190 ama belirteç hiç çalışmamış (yeni yazılmış, yanlış): Süresi Doldu DEĞİL, 'Sınama Başarısız' kalır; Meta 'süresi doldu' derse (alt kod 463) çalışmamış belirteçte de Süresi Doldu
+      ---
+      duration_ms: 325.763481
+      type: 'test'
+      ...
+    # Subtest: bildirim: bitişe 7 gün kala ve sonra her gün EN ÇOK BİR KEZ, kullanıcı başına (programın yerel günü); süre dolunca da günde bir; yetkisiz kullanıcıya uç 403
+    ok 6 - bildirim: bitişe 7 gün kala ve sonra her gün EN ÇOK BİR KEZ, kullanıcı başına (programın yerel günü); süre dolunca da günde bir; yetkisiz kullanıcıya uç 403
+      ---
+      duration_ms: 529.154143
+      type: 'test'
+      ...
+    # Subtest: Yol 2 süresi Meta yanıtında varsa kaydedilir: expires_in → bağlanma + o süre; data_access_expires_at yalnız KISALTIR; geçersiz değer yok sayılır (60 gün)
+    ok 7 - Yol 2 süresi Meta yanıtında varsa kaydedilir: expires_in → bağlanma + o süre; data_access_expires_at yalnız KISALTIR; geçersiz değer yok sayılır (60 gün)
+      ---
+      duration_ms: 343.798566
+      type: 'test'
+      ...
+    # Subtest: WhatsApp'ı Bağla rotası uçtan uca (kapıcı taklidi): kapıcı Meta'nın expires_in'ini aktarırsa o süre, aktarmazsa (bugünkü kapıcı) bağlanma + 60 gün
+    ok 8 - WhatsApp'ı Bağla rotası uçtan uca (kapıcı taklidi): kapıcı Meta'nın expires_in'ini aktarırsa o süre, aktarmazsa (bugünkü kapıcı) bağlanma + 60 gün
+      ---
+      duration_ms: 344.624708
+      type: 'test'
+      ...
+    # Subtest: ek denetim — 2.5.0 öncesi Yol 2 kaydı (süre alanları yok): bağlanma anı + 60 gün sayılır; Yol 1 kaydı süresiz (gerçek eski kodla göç: test/whatsapp-w1a-goc-250.mjs)
+    ok 9 - ek denetim — 2.5.0 öncesi Yol 2 kaydı (süre alanları yok): bağlanma anı + 60 gün sayılır; Yol 1 kaydı süresiz (gerçek eski kodla göç: test/whatsapp-w1a-goc-250.mjs)
+      ---
+      duration_ms: 332.137846
+      type: 'test'
+      ...
+    1..9
+ok 48 - 2.5.0 W-1(a) — WhatsApp bağlantısının belirteç süresi
+  ---
+  duration_ms: 3396.23436
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 W-1(a) — Meta 190 alan kişi bekleyenlere döner (KULLANICI KARARI 05.11 ~19:15)
+    # Subtest: Yol 2, 190 şablon okuması sırasında: iletisi gitmeyen kişi Başarısız DEĞİL, bekleyenlerle Duraklatıldı; neden 'Devam Et' der, 'Elle Bağla' demez; Yeniden Bağla → Devam Et → üç kişiye birer ileti
+    ok 1 - Yol 2, 190 şablon okuması sırasında: iletisi gitmeyen kişi Başarısız DEĞİL, bekleyenlerle Duraklatıldı; neden 'Devam Et' der, 'Elle Bağla' demez; Yeniden Bağla → Devam Et → üç kişiye birer ileti
+      ---
+      duration_ms: 411.84394
+      type: 'test'
+      ...
+    # Subtest: Yol 2, 190 PDF yükleme sırasında: iletisi gitmeyen kişi Başarısız DEĞİL, bekleyenlerle Duraklatıldı; neden 'Devam Et' der, 'Elle Bağla' demez; Yeniden Bağla → Devam Et → üç kişiye birer ileti
+    ok 2 - Yol 2, 190 PDF yükleme sırasında: iletisi gitmeyen kişi Başarısız DEĞİL, bekleyenlerle Duraklatıldı; neden 'Devam Et' der, 'Elle Bağla' demez; Yeniden Bağla → Devam Et → üç kişiye birer ileti
+      ---
+      duration_ms: 428.580849
+      type: 'test'
+      ...
+    # Subtest: Yol 2, 190 ileti isteği sırasında: iletisi gitmeyen kişi Başarısız DEĞİL, bekleyenlerle Duraklatıldı; neden 'Devam Et' der, 'Elle Bağla' demez; Yeniden Bağla → Devam Et → üç kişiye birer ileti
+    ok 3 - Yol 2, 190 ileti isteği sırasında: iletisi gitmeyen kişi Başarısız DEĞİL, bekleyenlerle Duraklatıldı; neden 'Devam Et' der, 'Elle Bağla' demez; Yeniden Bağla → Devam Et → üç kişiye birer ileti
+      ---
+      duration_ms: 363.538562
+      type: 'test'
+      ...
+    # Subtest: Yol 1, ileti isteği Meta'dayken belirteç değiştirildi (başka pencerede Bilgileri Değiştir) ve eski belirteç 190 aldı: bağlantı Süresi Doldu olmaz; kişi bekleyenlere döner; neden Yol 1'e göre ('Bilgileri Değiştir', 'Devam Et'); Devam Et yeni belirteçle gönderir
+    ok 4 - Yol 1, ileti isteği Meta'dayken belirteç değiştirildi (başka pencerede Bilgileri Değiştir) ve eski belirteç 190 aldı: bağlantı Süresi Doldu olmaz; kişi bekleyenlere döner; neden Yol 1'e göre ('Bilgileri Değiştir', 'Devam Et'); Devam Et yeni belirteçle gönderir
+      ---
+      duration_ms: 404.475223
+      type: 'test'
+      ...
+    1..4
+ok 49 - 2.5.0 W-1(a) — Meta 190 alan kişi bekleyenlere döner (KULLANICI KARARI 05.11 ~19:15)
+  ---
+  duration_ms: 1608.911984
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 W-1(a) — dar kontrol DÜŞÜK-4 (M8, M11, M18)
+    # Subtest: M8: Meta 190 kaynaklı Süresi Doldu, Sına DIŞI bir istekte Meta belirteci yine kabul edince kalkar (Bildirim Yolu Yeniden Kaydet)
+    ok 1 - M8: Meta 190 kaynaklı Süresi Doldu, Sına DIŞI bir istekte Meta belirteci yine kabul edince kalkar (Bildirim Yolu Yeniden Kaydet)
+      ---
+      duration_ms: 280.978819
+      type: 'test'
+      ...
+    # Subtest: M11: PDF yüklenirken bitiş anı geçti ve Meta 190 DIŞI bir duraklatma hatası verdi (131031): o hata kendi yolundan — iş Başarısız (§7a 13), toplu iş Meta'nın nedeniyle duraklar; Süresi Doldu engeli onu ezmez
+    ok 2 - M11: PDF yüklenirken bitiş anı geçti ve Meta 190 DIŞI bir duraklatma hatası verdi (131031): o hata kendi yolundan — iş Başarısız (§7a 13), toplu iş Meta'nın nedeniyle duraklar; Süresi Doldu engeli onu ezmez
+      ---
+      duration_ms: 274.626259
+      type: 'test'
+      ...
+    # Subtest: M18: süresi dolan bağlantıda bakım turu Meta'ya istek göndermez (Bildirim Yolu denetimi atlanır); Bağlantıyı Sına yine dener
+    ok 3 - M18: süresi dolan bağlantıda bakım turu Meta'ya istek göndermez (Bildirim Yolu denetimi atlanır); Bağlantıyı Sına yine dener
+      ---
+      duration_ms: 223.814107
+      type: 'test'
+      ...
+    1..3
+ok 50 - 2.5.0 W-1(a) — dar kontrol DÜŞÜK-4 (M8, M11, M18)
+  ---
+  duration_ms: 779.67374
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 W2 — ön koşullar, yetki ve onay kutusu (sunucuda; §7a 28, 29, 31)
+    # Subtest: ret sırası bağlı değil → yetki → lisans → onay → şablon; firma adı yok; şablon onaysız / Pazarlama'da → 409, Meta'ya ileti gitmez, toplu iş kaydı oluşmaz
+    ok 1 - ret sırası bağlı değil → yetki → lisans → onay → şablon; firma adı yok; şablon onaysız / Pazarlama'da → 409, Meta'ya ileti gitmez, toplu iş kaydı oluşmaz
+      ---
+      duration_ms: 524.320799
+      type: 'test'
+      ...
+    1..1
+ok 51 - 2.4.8 W2 — ön koşullar, yetki ve onay kutusu (sunucuda; §7a 28, 29, 31)
+  ---
+  duration_ms: 525.069376
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 W2 — gönderim: içerik, eleme nedenleri, durum makinesi
+    # Subtest: ekstre: belge başlıklı şablon (PDF + 4 değişken, '+' ile); sabit hat ve yurt dışı ELENMEZ, aynı numaralı iki cariye iki ileti; numarasız / WhatsApp Mesajı İstemiyor elenir; sıra = seçim sırası
+    ok 1 - ekstre: belge başlıklı şablon (PDF + 4 değişken, '+' ile); sabit hat ve yurt dışı ELENMEZ, aynı numaralı iki cariye iki ileti; numarasız / WhatsApp Mesajı İstemiyor elenir; sıra = seçim sırası
+      ---
+      duration_ms: 397.549979
+      type: 'test'
+      ...
+    # Subtest: ödeme hatırlatma (§7a 20): {{3}} en eski gecikmiş vade, {{4}} vadesi geçmiş toplam, {{5}} güncel bakiye; gecikmiş borcu olmayan elenir
+    ok 2 - ödeme hatırlatma (§7a 20): {{3}} en eski gecikmiş vade, {{4}} vadesi geçmiş toplam, {{5}} güncel bakiye; gecikmiş borcu olmayan elenir
+      ---
+      duration_ms: 279.148916
+      type: 'test'
+      ...
+    1..2
+ok 52 - 2.4.8 W2 — gönderim: içerik, eleme nedenleri, durum makinesi
+  ---
+  duration_ms: 676.952476
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 W2 — çift gönderim yok (§7a 9, 10)
+    # Subtest: aynı istek kimliği → tek toplu iş; bekleyen iş varken aynı cari + şablon + dönem 'Zaten Kuyrukta' (iki sekme / iki kullanıcı); bittikten sonra 'Daha Önce Gönderildi' (R3: varsayılan Bunları Çıkar, sendAgain ile Yine de Gönder)
+    ok 1 - aynı istek kimliği → tek toplu iş; bekleyen iş varken aynı cari + şablon + dönem 'Zaten Kuyrukta' (iki sekme / iki kullanıcı); bittikten sonra 'Daha Önce Gönderildi' (R3: varsayılan Bunları Çıkar, sendAgain ile Yine de Gönder)
+      ---
+      duration_ms: 331.308653
+      type: 'test'
+      ...
+    # Subtest: zaman aşımı / bağlantı kopması → Sonucu Belirsiz, kendiliğinden yeniden GÖNDERİLMEZ, toplu iş SÜRER; Yine de Gönder onay ister
+    ok 2 - zaman aşımı / bağlantı kopması → Sonucu Belirsiz, kendiliğinden yeniden GÖNDERİLMEZ, toplu iş SÜRER; Yine de Gönder onay ister
+      ---
+      duration_ms: 1123.350955
+      type: 'test'
+      ...
+    # Subtest: kabul yazımı düştü (disk dolu): iş 'Gönderiliyor'da kalır, defterdeki kabulle çözülür; program yeniden açılınca da İKİNCİ ileti yok
+    ok 3 - kabul yazımı düştü (disk dolu): iş 'Gönderiliyor'da kalır, defterdeki kabulle çözülür; program yeniden açılınca da İKİNCİ ileti yok
+      ---
+      duration_ms: 402.074818
+      type: 'test'
+      ...
+    1..3
+ok 53 - 2.4.8 W2 — çift gönderim yok (§7a 9, 10)
+  ---
+  duration_ms: 1857.382734
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 W2 — Meta hata sınıfları (plan §6 W2 + §7a 11–15, 30, 32)
+    # Subtest: 190 (belirteç) → toplu iş duraklar; hatayı alan kişi Başarısız DEĞİL, bekleyenlerle Duraklatıldı; sonraki kişilere istek gitmez; yeniden bağlanınca Devam Et üçüne de gönderir (kişi başına bir ileti)
+    ok 1 - 190 (belirteç) → toplu iş duraklar; hatayı alan kişi Başarısız DEĞİL, bekleyenlerle Duraklatıldı; sonraki kişilere istek gitmez; yeniden bağlanınca Devam Et üçüne de gönderir (kişi başına bir ileti)
+      ---
+      duration_ms: 374.75461
+      type: 'test'
+      ...
+    # Subtest: 131026 (alıcı) ve tanınmayan kod → o iş Başarısız (kodlu), toplu iş sürer; Başarısızları Yeniden Dene yalnız onları YENİ işle gönderir
+    ok 2 - 131026 (alıcı) ve tanınmayan kod → o iş Başarısız (kodlu), toplu iş sürer; Başarısızları Yeniden Dene yalnız onları YENİ işle gönderir
+      ---
+      duration_ms: 326.76334
+      type: 'test'
+      ...
+    # Subtest: geçici (130429): iş 30 sn → 2 dk → 15 dk bekler, 3 denemeden sonra Başarısız; toplu işte art arda 5 geçici → duraklar; kod 2 → bekleyip BİR kez; başarılı işin hata kodu temizlenir
+    ok 3 - geçici (130429): iş 30 sn → 2 dk → 15 dk bekler, 3 denemeden sonra Başarısız; toplu işte art arda 5 geçici → duraklar; kod 2 → bekleyip BİR kez; başarılı işin hata kodu temizlenir
+      ---
+      duration_ms: 426.124474
+      type: 'test'
+      ...
+    # Subtest: R1: Meta'ya HİÇ ulaşılamıyor (internet yok) → iş Başarısız SAYILMAZ, deneme sayacı artmaz; toplu iş 'Bağlantı Bekleniyor' (Devam Et gerekmez), kaç tur sürerse sürsün duraklamaz; bağlantı dönünce kendiliğinden BİR kez gider
+    ok 4 - R1: Meta'ya HİÇ ulaşılamıyor (internet yok) → iş Başarısız SAYILMAZ, deneme sayacı artmaz; toplu iş 'Bağlantı Bekleniyor' (Devam Et gerekmez), kaç tur sürerse sürsün duraklamaz; bağlantı dönünce kendiliğinden BİR kez gider
+      ---
+      duration_ms: 469.603415
+      type: 'test'
+      ...
+    # Subtest: 131056 → o kişi 1 dk sonra; 131049 → 'Meta Bekletti (24 Saat Sonra Yeniden)', aynı medyayla bir kez, yine düşerse Başarısız (§7a 14)
+    ok 5 - 131056 → o kişi 1 dk sonra; 131049 → 'Meta Bekletti (24 Saat Sonra Yeniden)', aynı medyayla bir kez, yine düşerse Başarısız (§7a 14)
+      ---
+      duration_ms: 334.386623
+      type: 'test'
+      ...
+    # Subtest: R2: şablon gönderim sürerken Pazarlama'ya alınırsa en geç 10 dakikada ve HER 100 İLETİDE yeniden okunur (§7a 27 revizyonu): toplu iş durur, ileti gitmez
+    ok 6 - R2: şablon gönderim sürerken Pazarlama'ya alınırsa en geç 10 dakikada ve HER 100 İLETİDE yeniden okunur (§7a 27 revizyonu): toplu iş durur, ileti gitmez
+      ---
+      duration_ms: 2357.317803
+      type: 'test'
+      ...
+    1..6
+ok 54 - 2.4.8 W2 — Meta hata sınıfları (plan §6 W2 + §7a 11–15, 30, 32)
+  ---
+  duration_ms: 4289.569682
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 W2 — 24 saatte farklı kişi sınırı (makine defteri, WABA kimliğine göre; §7a 4, 30)
+    # Subtest: sınır = min(Meta basamağı, elle sınır); fazlası 'Sınır Nedeniyle Bekliyor', pencere (en eski + 24 sa) açılınca sürer; gece yarısında SIFIRLANMAZ; pencerede sayılmış kişi GEÇER
+    ok 1 - sınır = min(Meta basamağı, elle sınır); fazlası 'Sınır Nedeniyle Bekliyor', pencere (en eski + 24 sa) açılınca sürer; gece yarısında SIFIRLANMAZ; pencerede sayılmış kişi GEÇER
+      ---
+      duration_ms: 361.969226
+      type: 'test'
+      ...
+    # Subtest: Meta basamağı TIER_2K ise elle sınır yoksa 2.000; Meta sınır kodu (131048, D0-10) → aynı WABA'nın BÜTÜN işleri 24 saat bekler
+    ok 2 - Meta basamağı TIER_2K ise elle sınır yoksa 2.000; Meta sınır kodu (131048, D0-10) → aynı WABA'nın BÜTÜN işleri 24 saat bekler
+      ---
+      duration_ms: 364.864491
+      type: 'test'
+      ...
+    # Subtest: iki şirket AYNI portföyü (WABA) kullanınca sayaç ortak: 001'in gönderdiği kişiler 002'nin sınırından düşer; aynı numaralı kişi yer tutmaz
+    ok 3 - iki şirket AYNI portföyü (WABA) kullanınca sayaç ortak: 001'in gönderdiği kişiler 002'nin sınırından düşer; aynı numaralı kişi yer tutmaz
+      ---
+      duration_ms: 618.306638
+      type: 'test'
+      ...
+    1..3
+ok 55 - 2.4.8 W2 — 24 saatte farklı kişi sınırı (makine defteri, WABA kimliğine göre; §7a 4, 30)
+  ---
+  duration_ms: 1345.467021
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 W-2 — Bağlantıyı Kaldır Meta'da da
+    # Subtest: Yol 2: Kaldır → Meta'da abonelik silinir (DELETE /<WABA>/subscribed_apps, belirteç yalnız başlıkta), yerel kayıt silinir; ikinci Kaldır etkisiz (Meta'ya ikinci istek yok)
+    ok 1 - Yol 2: Kaldır → Meta'da abonelik silinir (DELETE /<WABA>/subscribed_apps, belirteç yalnız başlıkta), yerel kayıt silinir; ikinci Kaldır etkisiz (Meta'ya ikinci istek yok)
+      ---
+      duration_ms: 473.756777
+      type: 'test'
+      ...
+    # Subtest: aynı anda iki Kaldır: Meta'ya TEK silme isteği, ikisi aynı sonucu alır; Meta beklenirken yeni gönderim 409 'kaldırılıyor'
+    ok 2 - aynı anda iki Kaldır: Meta'ya TEK silme isteği, ikisi aynı sonucu alır; Meta beklenirken yeni gönderim 409 'kaldırılıyor'
+      ---
+      duration_ms: 276.162276
+      type: 'test'
+      ...
+    # Subtest: Meta düşerse yerel kaldırma YİNE yapılır: Meta reddi, Meta'ya ulaşılamıyor, silme isteğinde 190, süresi dolmuş belirteç (istek gönderilmez) → 'Meta tarafında kaldırılamadı' + destekofis.net/veri-silme
+    ok 3 - Meta düşerse yerel kaldırma YİNE yapılır: Meta reddi, Meta'ya ulaşılamıyor, silme isteğinde 190, süresi dolmuş belirteç (istek gönderilmez) → 'Meta tarafında kaldırılamadı' + destekofis.net/veri-silme
+      ---
+      duration_ms: 353.271001
+      type: 'test'
+      ...
+    # Subtest: Meta adresi tanımsız kurulum: yerel kaldırma yapılır, Meta tarafı 'kaldırılamadı' + veri silme adımı; dış istek YOK
+    ok 4 - Meta adresi tanımsız kurulum: yerel kaldırma yapılır, Meta tarafı 'kaldırılamadı' + veri silme adımı; dış istek YOK
+      ---
+      duration_ms: 316.168923
+      type: 'test'
+      ...
+    # Subtest: bekleyen gönderimler 'Durduruldu' (ilke 1): süren, duraklatılmış ve Meta Bekletti işi olan toplu işler; Meta Kabul Etti iş aynen; yeniden bağlanınca gönderilmemiş kişiler gönderilecek, kabul edilen kişi 'Daha Önce Gönderildi'
+    ok 5 - bekleyen gönderimler 'Durduruldu' (ilke 1): süren, duraklatılmış ve Meta Bekletti işi olan toplu işler; Meta Kabul Etti iş aynen; yeniden bağlanınca gönderilmemiş kişiler gönderilecek, kabul edilen kişi 'Daha Önce Gönderildi'
+      ---
+      duration_ms: 421.407977
+      type: 'test'
+      ...
+    # Subtest: iki şirket aynı WhatsApp hesabı (WABA): biri kaldırınca Meta'daki abonelik SİLİNMEZ (öbürü kullanıyor), öbürünün bağlantısı sürer; ikincisi de kaldırınca silinir
+    ok 6 - iki şirket aynı WhatsApp hesabı (WABA): biri kaldırınca Meta'daki abonelik SİLİNMEZ (öbürü kullanıyor), öbürünün bağlantısı sürer; ikincisi de kaldırınca silinir
+      ---
+      duration_ms: 343.397688
+      type: 'test'
+      ...
+    # Subtest: aynı WABA'lı ikinci şirket SİLİNDİ: kalan şirketin Kaldır'ı Meta'daki aboneliği siler (silinen şirket 'başka şirkette bağlı' sayılmaz)
+    ok 7 - aynı WABA'lı ikinci şirket SİLİNDİ: kalan şirketin Kaldır'ı Meta'daki aboneliği siler (silinen şirket 'başka şirkette bağlı' sayılmaz)
+      ---
+      duration_ms: 397.576793
+      type: 'test'
+      ...
+    # Subtest: aynı WABA'lı ikinci şirket BAĞLANTISIZ yedekten geri yüklendi (ortak kayıtta hâlâ 'bağlı' görünüyor): 001'in Kaldır'ı Meta'daki aboneliği siler; ileti 'başka şirkette bağlı' demez
+    ok 8 - aynı WABA'lı ikinci şirket BAĞLANTISIZ yedekten geri yüklendi (ortak kayıtta hâlâ 'bağlı' görünüyor): 001'in Kaldır'ı Meta'daki aboneliği siler; ileti 'başka şirkette bağlı' demez
+      ---
+      duration_ms: 457.621311
+      type: 'test'
+      ...
+    # Subtest: ters yön: aynı WABA'lı ikinci şirket BAĞLANTILI yedekten geri yüklendi (ortak kayıtta 'bağlı değil' görünüyor): 001'in Kaldır'ı aboneliği SİLMEZ (ikinci şirket gerçekten kullanıyor); ikinci şirket de kaldırınca silinir
+    ok 9 - ters yön: aynı WABA'lı ikinci şirket BAĞLANTILI yedekten geri yüklendi (ortak kayıtta 'bağlı değil' görünüyor): 001'in Kaldır'ı aboneliği SİLMEZ (ikinci şirket gerçekten kullanıyor); ikinci şirket de kaldırınca silinir
+      ---
+      duration_ms: 448.434371
+      type: 'test'
+      ...
+    # Subtest: aynı WABA'ya bağlı ikinci şirket kapalı, dosyası sağlam, ortak kayıtta ESKİ 'bağlı değil' özeti: 001'in Kaldır'ı Meta'daki aboneliği SİLMEZ (ikinci şirket bağlı sayılır); ortak kayıt dosyadaki güncel özetle tazelenir
+    ok 10 - aynı WABA'ya bağlı ikinci şirket kapalı, dosyası sağlam, ortak kayıtta ESKİ 'bağlı değil' özeti: 001'in Kaldır'ı Meta'daki aboneliği SİLMEZ (ikinci şirket bağlı sayılır); ortak kayıt dosyadaki güncel özetle tazelenir
+      ---
+      duration_ms: 347.888365
+      type: 'test'
+      ...
+    # Subtest: aynı WABA'ya bağlı ikinci şirket kapalı, dosyası BOZUK (okunamıyor): 001'in Kaldır'ı Meta'daki aboneliği SİLMEZ (ikinci şirket bağlı sayılır) — okunamayan dosya 'bağlı değil' sayılmaz (ders 4)
+    ok 11 - aynı WABA'ya bağlı ikinci şirket kapalı, dosyası BOZUK (okunamıyor): 001'in Kaldır'ı Meta'daki aboneliği SİLMEZ (ikinci şirket bağlı sayılır) — okunamayan dosya 'bağlı değil' sayılmaz (ders 4)
+      ---
+      duration_ms: 343.810035
+      type: 'test'
+      ...
+    # Subtest: aynı WABA'ya bağlı ikinci şirket kapalı, dosyası YOK (klasör silinmiş): 001'in Kaldır'ı Meta'daki aboneliği SİLMEZ (ikinci şirket bağlı sayılır) — okunamayan dosya 'bağlı değil' sayılmaz (ders 4)
+    ok 12 - aynı WABA'ya bağlı ikinci şirket kapalı, dosyası YOK (klasör silinmiş): 001'in Kaldır'ı Meta'daki aboneliği SİLMEZ (ikinci şirket bağlı sayılır) — okunamayan dosya 'bağlı değil' sayılmaz (ders 4)
+      ---
+      duration_ms: 341.20689
+      type: 'test'
+      ...
+    # Subtest: aynı veri klasörünü gösteren iki şirket (Ayır'dan ÖNCE): öbür şirketin bağlantısı aynı ayar satırıdır, 'başka şirket' sayılmaz → Kaldır Meta'daki aboneliği SİLER
+    ok 13 - aynı veri klasörünü gösteren iki şirket (Ayır'dan ÖNCE): öbür şirketin bağlantısı aynı ayar satırıdır, 'başka şirket' sayılmaz → Kaldır Meta'daki aboneliği SİLER
+      ---
+      duration_ms: 368.469056
+      type: 'test'
+      ...
+    # Subtest: aynı veri klasörünü gösteren iki şirket AYIR'dan SONRA: ayrılan şirket bağlantıyı kendi kopyasında taşır → ilk şirketin Kaldır'ı aboneliği SİLMEZ, ayrılanın Kaldır'ı SİLER
+    ok 14 - aynı veri klasörünü gösteren iki şirket AYIR'dan SONRA: ayrılan şirket bağlantıyı kendi kopyasında taşır → ilk şirketin Kaldır'ı aboneliği SİLMEZ, ayrılanın Kaldır'ı SİLER
+      ---
+      duration_ms: 458.195791
+      type: 'test'
+      ...
+    # Subtest: Kaldır aboneliği silince Bildirim Yolu kaydı da düşer: Sına'sız yeniden bağlanınca 'Kayıtlı Değil' (Çalışıyor DEĞİL), ilk bakım turu Meta'ya hemen yeniden kaydeder
+    ok 15 - Kaldır aboneliği silince Bildirim Yolu kaydı da düşer: Sına'sız yeniden bağlanınca 'Kayıtlı Değil' (Çalışıyor DEĞİL), ilk bakım turu Meta'ya hemen yeniden kaydeder
+      ---
+      duration_ms: 230.742521
+      type: 'test'
+      ...
+    # Subtest: Meta beklenirken bağlantı yeniden kurulursa (başka pencerede yeni belirteç) yeni bağlantı SİLİNMEZ
+    ok 16 - Meta beklenirken bağlantı yeniden kurulursa (başka pencerede yeni belirteç) yeni bağlantı SİLİNMEZ
+      ---
+      duration_ms: 229.603332
+      type: 'test'
+      ...
+    1..16
+ok 56 - 2.5.0 W-2 — Bağlantıyı Kaldır Meta'da da
+  ---
+  duration_ms: 5809.704262
+  type: 'suite'
+  ...
+# Subtest: 2.4.9 W-2 — Şablonları Denetle süren işin şablon önbelleğini temizler
+    # Subtest: süren toplu iş, Meta şablonu Pazarlama'ya aldı, kullanıcı Denetle'ye bastı: saat ilerlemeden sonraki adımda iş DURUR (template-marketing), yeni ileti gitmez
+    ok 1 - süren toplu iş, Meta şablonu Pazarlama'ya aldı, kullanıcı Denetle'ye bastı: saat ilerlemeden sonraki adımda iş DURUR (template-marketing), yeni ileti gitmez
+      ---
+      duration_ms: 418.861946
+      type: 'test'
+      ...
+    # Subtest: Denetle'nin Meta okuması düşse de (502) önbellek temizlenir: sonraki adım şablonu taze okur, Pazarlama'yı görüp durur
+    ok 2 - Denetle'nin Meta okuması düşse de (502) önbellek temizlenir: sonraki adım şablonu taze okur, Pazarlama'yı görüp durur
+      ---
+      duration_ms: 281.114723
+      type: 'test'
+      ...
+    # Subtest: işçinin şablon okuması SÜRERKEN Denetle biterse (nasıl bozulur 15): o eski okuma önbelleğe yazılmaz — bir sonraki adım yeniden okuyup durur (giden en çok 2)
+    ok 3 - işçinin şablon okuması SÜRERKEN Denetle biterse (nasıl bozulur 15): o eski okuma önbelleğe yazılmaz — bir sonraki adım yeniden okuyup durur (giden en çok 2)
+      ---
+      duration_ms: 281.040975
+      type: 'test'
+      ...
+    # Subtest: iki şirket AYNI WhatsApp hesabında: 002'de süren iş, 001'de Denetle → 002'nin işi de sonraki adımda durur (giden 1)
+    ok 4 - iki şirket AYNI WhatsApp hesabında: 002'de süren iş, 001'de Denetle → 002'nin işi de sonraki adımda durur (giden 1)
+      ---
+      duration_ms: 397.111377
+      type: 'test'
+      ...
+    1..4
+ok 57 - 2.4.9 W-2 — Şablonları Denetle süren işin şablon önbelleğini temizler
+  ---
+  duration_ms: 1379.165305
+  type: 'suite'
+  ...
+# Subtest: 2.4.9 W-2b — önizlemenin taze şablon okuması kartı ve gönderim penceresini günceller
+    # Subtest: Denetle'de 'Onay Bekliyor' → Meta onayladı → önizleme (taze okuma): kart 'Onaylandı / Evet', pencere Otomatik Gönder; Denetle'ye basılmadı, son denetim zamanı değişmedi
+    ok 1 - Denetle'de 'Onay Bekliyor' → Meta onayladı → önizleme (taze okuma): kart 'Onaylandı / Evet', pencere Otomatik Gönder; Denetle'ye basılmadı, son denetim zamanı değişmedi
+      ---
+      duration_ms: 247.053699
+      type: 'test'
+      ...
+    # Subtest: noteListing (tek değişim yeri): yalnız aynı WABA'nın kaydında, yalnız listede bulunan şablonun Meta alanlarını yazar; kayıttan daha eski okuma ve başka WABA yazmaz
+    ok 2 - noteListing (tek değişim yeri): yalnız aynı WABA'nın kaydında, yalnız listede bulunan şablonun Meta alanlarını yazar; kayıttan daha eski okuma ve başka WABA yazmaz
+      ---
+      duration_ms: 1.822559
+      type: 'test'
+      ...
+    # Subtest: önizlemenin taze okuması teslim süresini kayda YAZMAZ: Meta listesi süreyi sonradan kısaltınca (12 sa) önceden kabul edilmiş iş Süresi Doldu OLMAZ, aynı dönemde ikinci ekstre gitmez
+    ok 3 - önizlemenin taze okuması teslim süresini kayda YAZMAZ: Meta listesi süreyi sonradan kısaltınca (12 sa) önceden kabul edilmiş iş Süresi Doldu OLMAZ, aynı dönemde ikinci ekstre gitmez
+      ---
+      duration_ms: 258.869905
+      type: 'test'
+      ...
+    1..3
+ok 58 - 2.4.9 W-2b — önizlemenin taze şablon okuması kartı ve gönderim penceresini günceller
+  ---
+  duration_ms: 508.128517
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 W2 — gönderim ortasında süreç ölümü (SIGKILL)
+    # Subtest: ileti isteği Meta'dayken süreç öldü → yeniden açılışta Sonucu Belirsiz; kendiliğinden ikinci istek YOK
+    ok 1 - ileti isteği Meta'dayken süreç öldü → yeniden açılışta Sonucu Belirsiz; kendiliğinden ikinci istek YOK
+      ---
+      duration_ms: 1147.427266
+      type: 'test'
+      ...
+    # Subtest: PDF Meta'ya yüklenirken süreç öldü → yeniden açılışta iş Bekliyor; ileti BİR kez gider (yarım medya 30 günde Meta'da düşer)
+    ok 2 - PDF Meta'ya yüklenirken süreç öldü → yeniden açılışta iş Bekliyor; ileti BİR kez gider (yarım medya 30 günde Meta'da düşer)
+      ---
+      duration_ms: 903.502898
+      type: 'test'
+      ...
+    1..2
+ok 59 - 2.4.8 W2 — gönderim ortasında süreç ölümü (SIGKILL)
+  ---
+  duration_ms: 2051.726057
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 W2 — WhatsApp Mesajı İstemiyor (accounts.wa_opt_out) ve gönderim anında okuma (§7a 1, 2)
+    # Subtest: kuyruktayken işaretlenen / pasife alınan cari gönderim anında elenir, telefonu değişen carinin YENİ numarasına gider; kısmi PUT işareti korur; wa.me yolunda da seçilemez
+    ok 1 - kuyruktayken işaretlenen / pasife alınan cari gönderim anında elenir, telefonu değişen carinin YENİ numarasına gider; kısmi PUT işareti korur; wa.me yolunda da seçilemez
+      ---
+      duration_ms: 673.912895
+      type: 'test'
+      ...
+    1..1
+ok 60 - 2.4.8 W2 — WhatsApp Mesajı İstemiyor (accounts.wa_opt_out) ve gönderim anında okuma (§7a 1, 2)
+  ---
+  duration_ms: 674.905252
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 W2 — yedek tatbikatı, sıfırlama, taşınan veri, bayat toplu iş (§7a 24, 26)
+    # Subtest: 002: gönderim → yedek → yeni gönderim → GERİ YÜKLE → yedekteki eski işler 'Durduruldu (Geri Yükleme)' (DİRİLMEZ), sayaç AZALMAZ → yeniden çalış
+    ok 1 - 002: gönderim → yedek → yeni gönderim → GERİ YÜKLE → yedekteki eski işler 'Durduruldu (Geri Yükleme)' (DİRİLMEZ), sayaç AZALMAZ → yeniden çalış
+      ---
+      duration_ms: 897.510056
+      type: 'test'
+      ...
+    # Subtest: 002: toplu iş SÜRERKEN (sınırda bekleyen kişiler varken) alınan yedek hemen geri yüklenir → bekleyenler 'Durduruldu (Geri Yükleme)', pencere açılınca da GİTMEZ
+    ok 2 - 002: toplu iş SÜRERKEN (sınırda bekleyen kişiler varken) alınan yedek hemen geri yüklenir → bekleyenler 'Durduruldu (Geri Yükleme)', pencere açılınca da GİTMEZ
+      ---
+      duration_ms: 697.109786
+      type: 'test'
+      ...
+    # Subtest: 001: geri yükleme bir sonraki açılışta uygulanır (yeniden başlatma) → süren toplu iş 'Durduruldu (Geri Yükleme)', ileti GİTMEZ
+    ok 3 - 001: geri yükleme bir sonraki açılışta uygulanır (yeniden başlatma) → süren toplu iş 'Durduruldu (Geri Yükleme)', ileti GİTMEZ
+      ---
+      duration_ms: 524.66571
+      type: 'test'
+      ...
+    # Subtest: şirket dosyası program KAPALIYKEN eski bir kopyayla değiştirildi (elle kopya / 'önceki sürümler'): makine defteri kabulü görür, İKİNCİ ileti yok, iş 'Meta Kabul Etti'
+    ok 4 - şirket dosyası program KAPALIYKEN eski bir kopyayla değiştirildi (elle kopya / 'önceki sürümler'): makine defteri kabulü görür, İKİNCİ ileti yok, iş 'Meta Kabul Etti'
+      ---
+      duration_ms: 446.85465
+      type: 'test'
+      ...
+    # Subtest: Şirket Verisini Sıfırla: gönderim kayıtları silinir, süren toplu iş defterde durur (sıfırlanan şirkette dirilmez); defter sayaçları kalır; bir kez onay korunur
+    ok 5 - Şirket Verisini Sıfırla: gönderim kayıtları silinir, süren toplu iş defterde durur (sıfırlanan şirkette dirilmez); defter sayaçları kalır; bir kez onay korunur
+      ---
+      duration_ms: 341.700108
+      type: 'test'
+      ...
+    # Subtest: 24 saatten eski toplu iş: SINIR nedeniyle bekleyen kendiliğinden sürer, program kapalı kaldığı için bekleyen sorulur; defteri olmadan taşınan veri 'Taşınan Veri — Durduruldu'
+    ok 6 - 24 saatten eski toplu iş: SINIR nedeniyle bekleyen kendiliğinden sürer, program kapalı kaldığı için bekleyen sorulur; defteri olmadan taşınan veri 'Taşınan Veri — Durduruldu'
+      ---
+      duration_ms: 564.17653
+      type: 'test'
+      ...
+    # Subtest: salt okunur lisans: süren toplu iş 'Lisans Nedeniyle Durdu' (ileti yok), yeni gönderim 403; lisans yeniden yazılabilir olunca kendiliğinden SÜRMEZ (§7a 25)
+    ok 7 - salt okunur lisans: süren toplu iş 'Lisans Nedeniyle Durdu' (ileti yok), yeni gönderim 403; lisans yeniden yazılabilir olunca kendiliğinden SÜRMEZ (§7a 25)
+      ---
+      duration_ms: 461.180003
+      type: 'test'
+      ...
+    1..7
+ok 61 - 2.4.8 W2 — yedek tatbikatı, sıfırlama, taşınan veri, bayat toplu iş (§7a 24, 26)
+  ---
+  duration_ms: 3934.072268
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 W2 — 'Bu Ay Gönderilen İleti Sayısı' (§7a 19), süre dolumu (§7a 16) ve işçinin beklemesi
+    # Subtest: sayı = TESLİM edilen, ay = teslim zamanı (Türkiye saati), kapsam WABA; 31 Aralık 23:59 kabul / 1 Ocak 00:01 teslim Ocak'a sayılır; sayaç yıl dönümünde sıfırlanmaz
+    ok 1 - sayı = TESLİM edilen, ay = teslim zamanı (Türkiye saati), kapsam WABA; 31 Aralık 23:59 kabul / 1 Ocak 00:01 teslim Ocak'a sayılır; sayaç yıl dönümünde sıfırlanmaz
+      ---
+      duration_ms: 272.513782
+      type: 'test'
+      ...
+    # Subtest: durum bildirimi yolu çalışıyorsa teslim olmayan ileti TTL (3 gün) + 1 saatte 'Süresi Doldu'; yol hiç çalışmadıysa 'Meta Kabul Etti'de kalır (Durum Bilinmiyor YOK); geç gelen teslim yazılır
+    ok 2 - durum bildirimi yolu çalışıyorsa teslim olmayan ileti TTL (3 gün) + 1 saatte 'Süresi Doldu'; yol hiç çalışmadıysa 'Meta Kabul Etti'de kalır (Durum Bilinmiyor YOK); geç gelen teslim yazılır
+      ---
+      duration_ms: 289.377407
+      type: 'test'
+      ...
+    # Subtest: işçi (gerçek zamanlayıcı): iki iş ASLA aynı anda yürümez, iletiler arası en az gapMs; şirketler dönüşümlü
+    ok 3 - işçi (gerçek zamanlayıcı): iki iş ASLA aynı anda yürümez, iletiler arası en az gapMs; şirketler dönüşümlü
+      ---
+      duration_ms: 845.437698
+      type: 'test'
+      ...
+    1..3
+ok 62 - 2.4.8 W2 — 'Bu Ay Gönderilen İleti Sayısı' (§7a 19), süre dolumu (§7a 16) ve işçinin beklemesi
+  ---
+  duration_ms: 1407.672858
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 W2 — belirteç hiçbir çıktıya sızmaz
+    # Subtest: toplu gönderim, hata ve durum uçlarının yanıtları, işlem geçmişi, günlük, şirket dosyası ve makine defteri belirteci taşımaz
+    ok 1 - toplu gönderim, hata ve durum uçlarının yanıtları, işlem geçmişi, günlük, şirket dosyası ve makine defteri belirteci taşımaz
+      ---
+      duration_ms: 415.41443
+      type: 'test'
+      ...
+    1..1
+ok 63 - 2.4.8 W2 — belirteç hiçbir çıktıya sızmaz
+  ---
+  duration_ms: 415.614485
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 W3 — dönemli ekstre üç yolda aynı (metin = PDF)
+    # Subtest: wa.me 'Cari Ekstre - PDF' seçilen dönemi basar (Geçen Ay: devir 1.000, Ekim hareketleri, dönem sonu 850); metindeki güncel bakiyeyle aynı; ANLIK DURUM ekstresiyle BAYT BAYT aynı
+    ok 1 - wa.me 'Cari Ekstre - PDF' seçilen dönemi basar (Geçen Ay: devir 1.000, Ekim hareketleri, dönem sonu 850); metindeki güncel bakiyeyle aynı; ANLIK DURUM ekstresiyle BAYT BAYT aynı
+      ---
+      duration_ms: 543.490207
+      type: 'test'
+      ...
+    # Subtest: 'Tüm Hareketler' bugüne kadar: ileri tarihli hareket metne de PDF'e de girmez (§7a 22); Bu Ay ayın 1'inde tek gün
+    ok 2 - 'Tüm Hareketler' bugüne kadar: ileri tarihli hareket metne de PDF'e de girmez (§7a 22); Bu Ay ayın 1'inde tek gün
+      ---
+      duration_ms: 373.108789
+      type: 'test'
+      ...
+    # Subtest: WhatsApp Business API'ye yüklenen PDF, wa.me yolunun aynı dönem PDF'iyle BAYT BAYT aynı; iletinin {{3}} ve {{4}}'ü PDF'le aynı
+    ok 3 - WhatsApp Business API'ye yüklenen PDF, wa.me yolunun aynı dönem PDF'iyle BAYT BAYT aynı; iletinin {{3}} ve {{4}}'ü PDF'le aynı
+      ---
+      duration_ms: 441.473564
+      type: 'test'
+      ...
+    1..3
+ok 64 - 2.4.8 W3 — dönemli ekstre üç yolda aynı (metin = PDF)
+  ---
+  duration_ms: 1359.414954
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 W3 — gönderilen PDF Meta'da (S3 A; §7a 14, 15)
+    # Subtest: kesin durumdan sonra (Teslim Edildi / Okundu / Başarısız / Süresi Doldu) PDF Meta'dan silinir; Meta Kabul Etti / Sonucu Belirsiz / Meta Bekletti'de silinmez; zaten silinmişse silinmiş sayılır
+    ok 1 - kesin durumdan sonra (Teslim Edildi / Okundu / Başarısız / Süresi Doldu) PDF Meta'dan silinir; Meta Kabul Etti / Sonucu Belirsiz / Meta Bekletti'de silinmez; zaten silinmişse silinmiş sayılır
+      ---
+      duration_ms: 483.400956
+      type: 'test'
+      ...
+    # Subtest: yeniden denemede medya geçerliyse AYNISI kullanılır, 30 günü geçmişse yeniden yüklenir (§7a 15)
+    ok 2 - yeniden denemede medya geçerliyse AYNISI kullanılır, 30 günü geçmişse yeniden yüklenir (§7a 15)
+      ---
+      duration_ms: 294.765833
+      type: 'test'
+      ...
+    1..2
+ok 65 - 2.4.8 W3 — gönderilen PDF Meta'da (S3 A; §7a 14, 15)
+  ---
+  duration_ms: 778.531343
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 W-3 — saklama süresi (1 yıl + anonim iz) ve KVKK silme talebi
+    # Subtest: S-W3 + S35: talep → içerik, telefon, PDF, ad, wamid HEMEN silinir, iz kalır; bekleyen (Duraklatıldı) iş 'Atlandı — Silme Talebi'; aynı dönem 'Daha Önce Gönderildi', R3 Yine de Gönder yeni içerikle gider; öbür cari ve kart değişmez; yetki / onay
+    ok 1 - S-W3 + S35: talep → içerik, telefon, PDF, ad, wamid HEMEN silinir, iz kalır; bekleyen (Duraklatıldı) iş 'Atlandı — Silme Talebi'; aynı dönem 'Daha Önce Gönderildi', R3 Yine de Gönder yeni içerikle gider; öbür cari ve kart değişmez; yetki / onay
+      ---
+      duration_ms: 584.605918
+      type: 'test'
+      ...
+    # Subtest: S-W3 1 yıl (yerel saat; gece yarısı yerel ≠ UTC) + Y17-6: sınırdan 1 sa önce içerik durur, sınırda silinir (bakım turu); 1 yılını dolduran bekleyen iş DOLUM ANINDA 'Atlandı — Saklama Süresi' (önce 'Zaten Kuyrukta' eler, sonra elemez); aynı dönem iz eler
+    ok 2 - S-W3 1 yıl (yerel saat; gece yarısı yerel ≠ UTC) + Y17-6: sınırdan 1 sa önce içerik durur, sınırda silinir (bakım turu); 1 yılını dolduran bekleyen iş DOLUM ANINDA 'Atlandı — Saklama Süresi' (önce 'Zaten Kuyrukta' eler, sonra elemez); aynı dönem iz eler
+      ---
+      duration_ms: 346.424306
+      type: 'test'
+      ...
+    # Subtest: S-W3 29 Şubat (yerel gün; İstanbul'da UTC'nin bir gün gerisi): 29.02.2028 01:00'de gönderilen ekstrenin içeriği 28.02.2029 00:00'da durur, 01:00'de silinir; aynı anda açılan bekleyen iş 00:59'da kuyrukta, 01:00'de 'Atlandı — Saklama Süresi'
+    ok 3 - S-W3 29 Şubat (yerel gün; İstanbul'da UTC'nin bir gün gerisi): 29.02.2028 01:00'de gönderilen ekstrenin içeriği 28.02.2029 00:00'da durur, 01:00'de silinir; aynı anda açılan bekleyen iş 00:59'da kuyrukta, 01:00'de 'Atlandı — Saklama Süresi'
+      ---
+      duration_ms: 336.33532
+      type: 'test'
+      ...
+    # Subtest: S-W3 takvim yılı ≠ 365 gün: 15.06.2027 10:00'da gönderilen ekstre (araya 29.02.2028 girer) 14.06.2028 10:30'da (365 gün + 30 dk) DURUR, 15.06.2028 10:00'da silinir
+    ok 4 - S-W3 takvim yılı ≠ 365 gün: 15.06.2027 10:00'da gönderilen ekstre (araya 29.02.2028 girer) 14.06.2028 10:30'da (365 gün + 30 dk) DURUR, 15.06.2028 10:00'da silinir
+      ---
+      duration_ms: 264.933098
+      type: 'test'
+      ...
+    # Subtest: S42: talep anında iş Gönderiliyor — içerik + telefon (dosya + defter) hemen silinir; kabul → wamid özetle iz; geçici hata → yeniden gönderilmez, 'Atlandı — Silme Talebi'; yanıt yok → Sonucu Belirsiz izi
+    ok 5 - S42: talep anında iş Gönderiliyor — içerik + telefon (dosya + defter) hemen silinir; kabul → wamid özetle iz; geçici hata → yeniden gönderilmez, 'Atlandı — Silme Talebi'; yanıt yok → Sonucu Belirsiz izi
+      ---
+      duration_ms: 421.698423
+      type: 'test'
+      ...
+    # Subtest: S35 + K7 düzeni: Meta Bekletti (131049) iş talep anında Atlandı — 24 sa sonraki deneme GİTMEZ, bırakılmış deneme 'Daha Önce' saymaz (aynı dönem yeni gönderim gider); geç teslim sayılır, sonra 'Daha Önce'
+    ok 6 - S35 + K7 düzeni: Meta Bekletti (131049) iş talep anında Atlandı — 24 sa sonraki deneme GİTMEZ, bırakılmış deneme 'Daha Önce' saymaz (aynı dönem yeni gönderim gider); geç teslim sayılır, sonra 'Daha Önce'
+      ---
+      duration_ms: 304.080535
+      type: 'test'
+      ...
+    # Subtest: S31 + S36 (Ekstre): silinmiş Başarısız → Başarısızları Yeniden Dene 'İçeriği Silindi' (öbürü alınır); silinmiş Sonucu Belirsiz → Yine de Gönder 'İçeriği Silindi' + neden; aynı dönem 'Sonucu Belirsiz' eler (Yine de Gönder bayrağı da), sonraki dönem gider; yeni gönderim (Başarısız) gider
+    ok 7 - S31 + S36 (Ekstre): silinmiş Başarısız → Başarısızları Yeniden Dene 'İçeriği Silindi' (öbürü alınır); silinmiş Sonucu Belirsiz → Yine de Gönder 'İçeriği Silindi' + neden; aynı dönem 'Sonucu Belirsiz' eler (Yine de Gönder bayrağı da), sonraki dönem gider; yeni gönderim (Başarısız) gider
+      ---
+      duration_ms: 1175.582238
+      type: 'test'
+      ...
+    # Subtest: S37 = B (Ödeme Hatırlatma): silinmiş Başarısız → Yeniden Dene ve silinmiş Sonucu Belirsiz → Yine de Gönder karttan YENİ içerikle gider; kart telefonu da silindiyse 'Telefon yok'
+    ok 8 - S37 = B (Ödeme Hatırlatma): silinmiş Başarısız → Yeniden Dene ve silinmiş Sonucu Belirsiz → Yine de Gönder karttan YENİ içerikle gider; kart telefonu da silindiyse 'Telefon yok'
+      ---
+      duration_ms: 1183.808042
+      type: 'test'
+      ...
+    # Subtest: S32 (002, geri yükleme hemen): talepten ÖNCE alınmış yedek → silinmiş içerik / telefon GELMEZ; talepten SONRA açılan iş kalır; talepten sonraki yedek: o içerik durur
+    ok 9 - S32 (002, geri yükleme hemen): talepten ÖNCE alınmış yedek → silinmiş içerik / telefon GELMEZ; talepten SONRA açılan iş kalır; talepten sonraki yedek: o içerik durur
+      ---
+      duration_ms: 702.484326
+      type: 'test'
+      ...
+    # Subtest: S32 (001, geri yükleme yeniden açılışta) + S38 (taşıma: gönderim defteri yok, talep dosyası veri klasöründe) + zincirleme taşıma + yeni bilgisayarda yeni talep: talepten önceki yedek içeriği GELMEZ
+    ok 10 - S32 (001, geri yükleme yeniden açılışta) + S38 (taşıma: gönderim defteri yok, talep dosyası veri klasöründe) + zincirleme taşıma + yeni bilgisayarda yeni talep: talepten önceki yedek içeriği GELMEZ
+      ---
+      duration_ms: 1062.1743
+      type: 'test'
+      ...
+    # Subtest: İki şirket: 002'deki talep yalnız 002'nin carisini siler (001'de aynı adlı / telefonlu cari etkilenmez); talep kaydı şirket kimliğiyle
+    ok 11 - İki şirket: 002'deki talep yalnız 002'nin carisini siler (001'de aynı adlı / telefonlu cari etkilenmez); talep kaydı şirket kimliğiyle
+      ---
+      duration_ms: 519.342365
+      type: 'test'
+      ...
+    # Subtest: KVKK sızıntı denetimi: talepten sonra günlükte, veri klasöründeki BÜTÜN dosyalarda (şirket dosyası, WAL, makine defteri, talep dosyası) ve yeni yedekte silinen telefon, ad, ileti metni ve numarayı taşıyan wamid YOK
+    ok 12 - KVKK sızıntı denetimi: talepten sonra günlükte, veri klasöründeki BÜTÜN dosyalarda (şirket dosyası, WAL, makine defteri, talep dosyası) ve yeni yedekte silinen telefon, ad, ileti metni ve numarayı taşıyan wamid YOK
+      ---
+      duration_ms: 417.252388
+      type: 'test'
+      ...
+    # Subtest: Makine defteri 'yalnız eklenir' kalır, tek istisna KVKK anonimleştirmesi: eski (2.4.9) tetikli defter açılınca yükseltilir; telefon → 'silinmis:<iş>' ve wamid → özet geçer, öbür her UPDATE / DELETE düşer
+    ok 13 - Makine defteri 'yalnız eklenir' kalır, tek istisna KVKK anonimleştirmesi: eski (2.4.9) tetikli defter açılınca yükseltilir; telefon → 'silinmis:<iş>' ve wamid → özet geçer, öbür her UPDATE / DELETE düşer
+      ---
+      duration_ms: 11.243852
+      type: 'test'
+      ...
+    # Subtest: Yarıda kesilme: talep makineye yazılamazsa 503 ve HİÇBİR şey silinmez; talep yazılıp şirket dosyası yazılamazsa açılışta tamamlanır
+    ok 14 - Yarıda kesilme: talep makineye yazılamazsa 503 ve HİÇBİR şey silinmez; talep yazılıp şirket dosyası yazılamazsa açılışta tamamlanır
+      ---
+      duration_ms: 372.585322
+      type: 'test'
+      ...
+    1..14
+ok 66 - 2.5.0 W-3 — saklama süresi (1 yıl + anonim iz) ve KVKK silme talebi
+  ---
+  duration_ms: 7704.403499
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 W4 — gönderim ekranının durumu (sending-status)
+    # Subtest: bağlantı yok → configured false (pencere bugünkü wa.me yolunu açar); bağlı ama sınanmamış → neden; sınandı + şablon denetlendi → hazır; yetkisiz kişi canSend false; gizli değer yok; Meta'ya istek yok
+    ok 1 - bağlantı yok → configured false (pencere bugünkü wa.me yolunu açar); bağlı ama sınanmamış → neden; sınandı + şablon denetlendi → hazır; yetkisiz kişi canSend false; gizli değer yok; Meta'ya istek yok
+      ---
+      duration_ms: 489.089396
+      type: 'test'
+      ...
+    # Subtest: salt okunur lisans: durum okunur, writable false (ekran Gönder'i nedeniyle pasif bırakır)
+    ok 2 - salt okunur lisans: durum okunur, writable false (ekran Gönder'i nedeniyle pasif bırakır)
+      ---
+      duration_ms: 303.999323
+      type: 'test'
+      ...
+    1..2
+ok 67 - 2.4.8 W4 — gönderim ekranının durumu (sending-status)
+  ---
+  duration_ms: 793.842321
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 W4 — önizleme onaydan önce; gönderim onaysız başlamaz
+    # Subtest: onaysız: önizleme 200 + startBlock (onay), kişiler sayılır; toplu iş 409 ve kayıt yok; firma adı yoksa startBlock firma adı; onaylı + firma adı → startBlock null
+    ok 1 - onaysız: önizleme 200 + startBlock (onay), kişiler sayılır; toplu iş 409 ve kayıt yok; firma adı yoksa startBlock firma adı; onaylı + firma adı → startBlock null
+      ---
+      duration_ms: 276.972233
+      type: 'test'
+      ...
+    1..1
+ok 68 - 2.4.8 W4 — önizleme onaydan önce; gönderim onaysız başlamaz
+  ---
+  duration_ms: 277.124749
+  type: 'suite'
+  ...
+# Subtest: 2.4.9 W-4 — hata 100 iletisi işleme göre (gerçek program, sahte Meta)
+    # Subtest: şablon açma isteği 100 (2388024 değil): işlem iletisi 'şablon açma isteğindeki bir değeri kabul etmedi', kimlik suçlanmaz; şablon tek istekte denenir
+    ok 1 - şablon açma isteği 100 (2388024 değil): işlem iletisi 'şablon açma isteğindeki bir değeri kabul etmedi', kimlik suçlanmaz; şablon tek istekte denenir
+      ---
+      duration_ms: 378.297857
+      type: 'test'
+      ...
+    # Subtest: bildirim adresi kaydı 100 'must be subscribed' (ELLE KABUL BULGUSU 3): 'Meta bildirim adresini kaydetmedi … abonelik … Elle Bağla ön koşulları'; kartta Kaydedilemedi nedeni aynı
+    ok 2 - bildirim adresi kaydı 100 'must be subscribed' (ELLE KABUL BULGUSU 3): 'Meta bildirim adresini kaydetmedi … abonelik … Elle Bağla ön koşulları'; kartta Kaydedilemedi nedeni aynı
+      ---
+      duration_ms: 221.763376
+      type: 'test'
+      ...
+    # Subtest: bildirim adresi kaydı başka 100: 'Meta bildirim adresi kaydını kabul etmedi (geçersiz değer)'
+    ok 3 - bildirim adresi kaydı başka 100: 'Meta bildirim adresi kaydını kabul etmedi (geçersiz değer)'
+      ---
+      duration_ms: 210.706205
+      type: 'test'
+      ...
+    # Subtest: ileti isteği 100 (alt kodsuz): iş Başarısız, neden 'ileti isteğindeki bir değeri kabul etmedi'; toplu iş sürer (sınıf değişmedi)
+    ok 4 - ileti isteği 100 (alt kodsuz): iş Başarısız, neden 'ileti isteğindeki bir değeri kabul etmedi'; toplu iş sürer (sınıf değişmedi)
+      ---
+      duration_ms: 292.483829
+      type: 'test'
+      ...
+    # Subtest: Bağlantıyı Sına: numara listesi okuması 100 (alt kodsuz) → 'Meta okuma isteğini kabul etmedi; … yanlış olabilir'
+    ok 5 - Bağlantıyı Sına: numara listesi okuması 100 (alt kodsuz) → 'Meta okuma isteğini kabul etmedi; … yanlış olabilir'
+      ---
+      duration_ms: 213.266409
+      type: 'test'
+      ...
+    # Subtest: gerileme koruması — yanlış WABA (100 + alt kod 33): ileti kimlikleri söyler, /yanlış olabilir/ (test/whatsapp-w1-baglanti.test.mjs ile aynı beklenti)
+    ok 6 - gerileme koruması — yanlış WABA (100 + alt kod 33): ileti kimlikleri söyler, /yanlış olabilir/ (test/whatsapp-w1-baglanti.test.mjs ile aynı beklenti)
+      ---
+      duration_ms: 214.315432
+      type: 'test'
+      ...
+    1..6
+ok 69 - 2.4.9 W-4 — hata 100 iletisi işleme göre (gerçek program, sahte Meta)
+  ---
+  duration_ms: 1531.90714
+  type: 'suite'
+  ...
+# Subtest: 2.4.9 W-4 değişmez — hata sınıfı (kind / retry) işlemden bağımsız
+    # Subtest: 100 (alt kodsuz / 33 / 2388024) her işlemde: kind request, retry never, kod ve alt kod korunur; ileti 'Meta hata kodu 100' ile biter
+    ok 1 - 100 (alt kodsuz / 33 / 2388024) her işlemde: kind request, retry never, kod ve alt kod korunur; ileti 'Meta hata kodu 100' ile biter
+      ---
+      duration_ms: 10.05143
+      type: 'test'
+      ...
+    # Subtest: 100 + alt kod 33 HER işlemde (abonelik iletili olsa da) kimlik başlığı: Phone Number ID, WABA ID ya da App ID; işleme özgü başlık 33'ün önüne geçmez
+    ok 2 - 100 + alt kod 33 HER işlemde (abonelik iletili olsa da) kimlik başlığı: Phone Number ID, WABA ID ya da App ID; işleme özgü başlık 33'ün önüne geçmez
+      ---
+      duration_ms: 2.06408
+      type: 'test'
+      ...
+    # Subtest: 100 dışı kodlarda başlık ve sınıf classifyMetaCode'la aynı (190, 131026, 131000, 132001, 1, bilinmeyen 987654)
+    ok 3 - 100 dışı kodlarda başlık ve sınıf classifyMetaCode'la aynı (190, 131026, 131000, 132001, 1, bilinmeyen 987654)
+      ---
+      duration_ms: 10.12505
+      type: 'test'
+      ...
+    1..3
+ok 70 - 2.4.9 W-4 değişmez — hata sınıfı (kind / retry) işlemden bağımsız
+  ---
+  duration_ms: 22.594209
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 W5 — WhatsApp bilgilendirme şablonları
+    # Subtest: şablon metinleri plandakiyle birebir: yalnız 2 şablon, dil tr, UTILITY; ekstrede BELGE başlığı ve KVKK alt satırı (≤ 60 karakter)
+    ok 1 - şablon metinleri plandakiyle birebir: yalnız 2 şablon, dil tr, UTILITY; ekstrede BELGE başlığı ve KVKK alt satırı (≤ 60 karakter)
+      ---
+      duration_ms: 10.312079
+      type: 'test'
+      ...
+    # Subtest: bağlantı yokken denetim 409, Meta'ya istek yok; yetkisiz kullanıcı GET / POST 403
+    ok 2 - bağlantı yokken denetim 409, Meta'ya istek yok; yetkisiz kullanıcı GET / POST 403
+      ---
+      duration_ms: 81.627373
+      type: 'test'
+      ...
+    # Subtest: App ID yokken: Ödeme Hatırlatma açılır (UTILITY, plandaki gövde, örnek değerler); Ekstre açılmaz, nedeni Uygulama Kimliği; yükleme yok
+    ok 3 - App ID yokken: Ödeme Hatırlatma açılır (UTILITY, plandaki gövde, örnek değerler); Ekstre açılmaz, nedeni Uygulama Kimliği; yükleme yok
+      ---
+      duration_ms: 18.956572
+      type: 'test'
+      ...
+    # Subtest: App ID girilince: örnek PDF Resumable Upload ile (OAuth başlığı, file_offset 0, %PDF), Ekstre BELGE başlığı + tanıtıcı + KVKK alt satırıyla açılır; ikinci denetim yeni şablon açmaz
+    ok 4 - App ID girilince: örnek PDF Resumable Upload ile (OAuth başlığı, file_offset 0, %PDF), Ekstre BELGE başlığı + tanıtıcı + KVKK alt satırıyla açılır; ikinci denetim yeni şablon açmaz
+      ---
+      duration_ms: 29.597135
+      type: 'test'
+      ...
+    # Subtest: durumlar: APPROVED + UTILITY gönderime hazır; Meta MARKETING'e aldıysa açık uyarı ve gönderime hazır DEĞİL; REJECTED (neden), PAUSED, DISABLED, kalite RED, içeriği değiştirilmiş
+    ok 5 - durumlar: APPROVED + UTILITY gönderime hazır; Meta MARKETING'e aldıysa açık uyarı ve gönderime hazır DEĞİL; REJECTED (neden), PAUSED, DISABLED, kalite RED, içeriği değiştirilmiş
+      ---
+      duration_ms: 12.85206
+      type: 'test'
+      ...
+    # Subtest: GET görünümü Meta'ya gitmez ve son denetimi gösterir; başka WABA'ya geçince eski sonuç bayat sayılır (Denetlenmedi)
+    ok 6 - GET görünümü Meta'ya gitmez ve son denetimi gösterir; başka WABA'ya geçince eski sonuç bayat sayılır (Denetlenmedi)
+      ---
+      duration_ms: 10.495158
+      type: 'test'
+      ...
+    # Subtest: Meta ayrıntı alanlarını tanımazsa (100) temel alanlarla bir kez yeniden okunur; listede görünmeyen şablon için 2388024 'zaten var' sayılır
+    ok 7 - Meta ayrıntı alanlarını tanımazsa (100) temel alanlarla bir kez yeniden okunur; listede görünmeyen şablon için 2388024 'zaten var' sayılır
+      ---
+      duration_ms: 21.143152
+      type: 'test'
+      ...
+    # Subtest: Meta belirteci reddederse 502 + Türkçe neden, son hata kaydedilir; yanıtta / kayıtta / işlem geçmişinde / günlükte belirteç yok
+    ok 8 - Meta belirteci reddederse 502 + Türkçe neden, son hata kaydedilir; yanıtta / kayıtta / işlem geçmişinde / günlükte belirteç yok
+      ---
+      duration_ms: 5.487984
+      type: 'test'
+      ...
+    # Subtest: Meta istemcisi kampanya / pazarlama şablonu açmaz: kategori UTILITY değilse istek gönderilmez
+    ok 9 - Meta istemcisi kampanya / pazarlama şablonu açmaz: kategori UTILITY değilse istek gönderilmez
+      ---
+      duration_ms: 0.99788
+      type: 'test'
+      ...
+    # Subtest: salt okunur lisans: görünüm okunur, denetim 403 LICENSE_READ_ONLY, Meta'ya istek yok
+    ok 10 - salt okunur lisans: görünüm okunur, denetim 403 LICENSE_READ_ONLY, Meta'ya istek yok
+      ---
+      duration_ms: 315.040805
+      type: 'test'
+      ...
+    1..10
+ok 71 - 2.4.8 W5 — WhatsApp bilgilendirme şablonları
+  ---
+  duration_ms: 816.885989
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 W6 — Aydınlatma Metni Hazırla
+    # Subtest: firma bilgisi eksikken: eksikler adıyla, metinde köşeli ayraçlı yer tutucu; 'undefined' / 'null' yok
+    ok 1 - firma bilgisi eksikken: eksikler adıyla, metinde köşeli ayraçlı yer tutucu; 'undefined' / 'null' yok
+      ---
+      duration_ms: 9.285516
+      type: 'test'
+      ...
+    # Subtest: firma bilgileriyle: KVKK md. 10 öğeleri, md. 11'in dokuz bendi, Meta + yurt dışı (md. 9), veri işleyen, 30 gün; eksik yok
+    ok 2 - firma bilgileriyle: KVKK md. 10 öğeleri, md. 11'in dokuz bendi, Meta + yurt dışı (md. 9), veri işleyen, 30 gün; eksik yok
+      ---
+      duration_ms: 11.678377
+      type: 'test'
+      ...
+    # Subtest: PDF: indirme, application/pdf, dosya adı firma adıyla; metin PDF'te de aynı (başlık, firma, md. 9, ğ bendi, sayfa numarası)
+    ok 3 - PDF: indirme, application/pdf, dosya adı firma adıyla; metin PDF'te de aynı (başlık, firma, md. 9, ğ bendi, sayfa numarası)
+      ---
+      duration_ms: 28.643155
+      type: 'test'
+      ...
+    # Subtest: yetkisiz kullanıcı (Personel) metni ve PDF'i alamaz (403)
+    ok 4 - yetkisiz kullanıcı (Personel) metni ve PDF'i alamaz (403)
+      ---
+      duration_ms: 79.50508
+      type: 'test'
+      ...
+    1..4
+ok 72 - 2.4.8 W6 — Aydınlatma Metni Hazırla
+  ---
+  duration_ms: 423.271469
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 W7 — WhatsApp'ı Bağla: App ID kapıcıdan gelir, Ekstre şablonu açılır
+    # Subtest: bağlanınca App ID kaydedilir; Şablonları Denetle ve Oluştur: örnek PDF /<App ID>/uploads ile yüklenir, Ekstre ve Ödeme Hatırlatma Meta'ya gönderilir
+    ok 1 - bağlanınca App ID kaydedilir; Şablonları Denetle ve Oluştur: örnek PDF /<App ID>/uploads ile yüklenir, Ekstre ve Ödeme Hatırlatma Meta'ya gönderilir
+      ---
+      duration_ms: 430.300089
+      type: 'test'
+      ...
+    # Subtest: kapıcı App ID vermezse (eski kapıcı / eksik ayar): Ekstre açılmaz, yükleme denenmez; neden bu kipe uygun — 'Bilgileri Değiştir'e (bu kipte yok) göndermez
+    ok 2 - kapıcı App ID vermezse (eski kapıcı / eksik ayar): Ekstre açılmaz, yükleme denenmez; neden bu kipe uygun — 'Bilgileri Değiştir'e (bu kipte yok) göndermez
+      ---
+      duration_ms: 280.00491
+      type: 'test'
+      ...
+    1..2
+ok 73 - 2.4.8 W7 — WhatsApp'ı Bağla: App ID kapıcıdan gelir, Ekstre şablonu açılır
+  ---
+  duration_ms: 711.130801
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 W7 (A) — kapıcı: bağlama sayfası, kod → belirteç değişimi (App Secret yalnız kapıcıda), şifreli teslim
+    # Subtest: Meta onayı (kapıcı ayarı) yokken: oturum açılmaz, açık Türkçe ileti; sayfa Facebook SDK'sını yüklemez ve aynı iletiyi gösterir
+    ok 1 - Meta onayı (kapıcı ayarı) yokken: oturum açılmaz, açık Türkçe ileti; sayfa Facebook SDK'sını yüklemez ve aynı iletiyi gösterir
+      ---
+      duration_ms: 22.606739
+      type: 'test'
+      ...
+    # Subtest: uçtan uca: oturum (imzalı) → sayfa (App ID + config_id var, App Secret YOK) → kod → Meta'ya değişim (sır yalnız bu istekte) → şifreli teslim bir kez; R2'de düz belirteç yok
+    ok 2 - uçtan uca: oturum (imzalı) → sayfa (App ID + config_id var, App Secret YOK) → kod → Meta'ya değişim (sır yalnız bu istekte) → şifreli teslim bir kez; R2'de düz belirteç yok
+      ---
+      duration_ms: 20.818409
+      type: 'test'
+      ...
+    # Subtest: kod değişimi İMZASIZ olamaz: imzasız / başka anahtarla oturum ve teslim 401; başka ofis bu oturumun belirtecini alamaz; kod iki kez kullanılamaz
+    ok 3 - kod değişimi İMZASIZ olamaz: imzasız / başka anahtarla oturum ve teslim 401; başka ofis bu oturumun belirtecini alamaz; kod iki kez kullanılamaz
+      ---
+      duration_ms: 20.821574
+      type: 'test'
+      ...
+    # Subtest: Meta değişimi reddederse açık ileti (sır ve kod iletiden ayıklanır); oturum 'hata' olarak programa bir kez verilir
+    ok 4 - Meta değişimi reddederse açık ileti (sır ve kod iletiden ayıklanır); oturum 'hata' olarak programa bir kez verilir
+      ---
+      duration_ms: 9.127901
+      type: 'test'
+      ...
+    # Subtest: oturum en çok 10 dk: süresi geçince kod ve teslim 410; zamanlanmış tur artığı siler; lisansı biten ofis oturum açamaz
+    ok 5 - oturum en çok 10 dk: süresi geçince kod ve teslim 410; zamanlanmış tur artığı siler; lisansı biten ofis oturum açamaz
+      ---
+      duration_ms: 13.079446
+      type: 'test'
+      ...
+    1..5
+ok 74 - 2.4.8 W7 (A) — kapıcı: bağlama sayfası, kod → belirteç değişimi (App Secret yalnız kapıcıda), şifreli teslim
+  ---
+  duration_ms: 87.447005
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 W7 (B) — program: WhatsApp'ı Bağla düz açık; belirteç kapıcıdan şifreli gelir, 'embedded' kipinde mühürlenir; Meta adımları
+    # Subtest: birlikte kullanım: Bağla → kapıcı sayfası → kod → program belirteci alır, 'embedded' kipinde mühürler, eşitlemeyi başlatır ve sınar; belirteç ve App Secret yanıtta / veri tabanında / işlem geçmişinde YOK
+    ok 1 - birlikte kullanım: Bağla → kapıcı sayfası → kod → program belirteci alır, 'embedded' kipinde mühürler, eşitlemeyi başlatır ve sınar; belirteç ve App Secret yanıtta / veri tabanında / işlem geçmişinde YOK
+      ---
+      duration_ms: 441.958594
+      type: 'test'
+      ...
+    # Subtest: birlikte kullanım değilse numara Cloud API'ye kaydedilir (6 haneli PIN, ekranda yok)
+    ok 2 - birlikte kullanım değilse numara Cloud API'ye kaydedilir (6 haneli PIN, ekranda yok)
+      ---
+      duration_ms: 371.549387
+      type: 'test'
+      ...
+    # Subtest: Tech Provider onayı yokken (kapıcı Meta ayarı yok): düğme açık, ileti 'Bu bağlantı DestekOfis'in Meta onayından sonra çalışır; şimdilik Elle Bağla.'; Meta reddederse aynı ileti + Meta'nın yanıtı
+    ok 3 - Tech Provider onayı yokken (kapıcı Meta ayarı yok): düğme açık, ileti 'Bu bağlantı DestekOfis'in Meta onayından sonra çalışır; şimdilik Elle Bağla.'; Meta reddederse aynı ileti + Meta'nın yanıtı
+      ---
+      duration_ms: 911.576379
+      type: 'test'
+      ...
+    1..3
+ok 75 - 2.4.8 W7 (B) — program: WhatsApp'ı Bağla düz açık; belirteç kapıcıdan şifreli gelir, 'embedded' kipinde mühürlenir; Meta adımları
+  ---
+  duration_ms: 1725.581821
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 W7 taşınamaz bağlantı (A) — kapıcı: sır özeti, sırsız / yanlış sırlı / ikinci kullanım reddi
+    # Subtest: TAŞINAN BAĞLANTI: saldırganın oturum adresiyle (sır yok) kod değişimi, iptal ve doğrulama yapılamaz; Meta'ya istek gitmez, oturum bozulmaz
+    ok 1 - TAŞINAN BAĞLANTI: saldırganın oturum adresiyle (sır yok) kod değişimi, iptal ve doğrulama yapılamaz; Meta'ya istek gitmez, oturum bozulmaz
+      ---
+      duration_ms: 36.526755
+      type: 'test'
+      ...
+    # Subtest: YANLIŞ SIR: başka oturumun sırrı ve rastgele sır reddedilir; doğru sırla doğrulama firma adını verir, değişim olur
+    ok 2 - YANLIŞ SIR: başka oturumun sırrı ve rastgele sır reddedilir; doğru sırla doğrulama firma adını verir, değişim olur
+      ---
+      duration_ms: 29.458417
+      type: 'test'
+      ...
+    # Subtest: SIR TEK KULLANIMLIK: değişimden sonra aynı sırla ikinci kod / iptal / doğrulama 409; teslimden sonra oturum yok; iptalden sonra da kod yok
+    ok 3 - SIR TEK KULLANIMLIK: değişimden sonra aynı sırla ikinci kod / iptal / doğrulama 409; teslimden sonra oturum yok; iptalden sonra da kod yok
+      ---
+      duration_ms: 25.548243
+      type: 'test'
+      ...
+    # Subtest: kapıcı sırrı SAKLAMAZ (yalnız SHA-256 özeti); sır özeti olmayan oturum açılmaz; firma adından denetim / yön karakterleri çıkar
+    ok 4 - kapıcı sırrı SAKLAMAZ (yalnız SHA-256 özeti); sır özeti olmayan oturum açılmaz; firma adından denetim / yön karakterleri çıkar
+      ---
+      duration_ms: 18.131445
+      type: 'test'
+      ...
+    # Subtest: sayfa: firma adı yalnız textContent ile (HTML yorumlanmaz), SDK sır doğrulanmadan yüklenmez, çerçeveye alınamaz, COOP yok, sır adreste yok
+    ok 5 - sayfa: firma adı yalnız textContent ile (HTML yorumlanmaz), SDK sır doğrulanmadan yüklenmez, çerçeveye alınamaz, COOP yok, sır adreste yok
+      ---
+      duration_ms: 10.246082
+      type: 'test'
+      ...
+    1..5
+ok 76 - 2.4.8 W7 taşınamaz bağlantı (A) — kapıcı: sır özeti, sırsız / yanlış sırlı / ikinci kullanım reddi
+  ---
+  duration_ms: 120.921346
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 W7 taşınamaz bağlantı (B) — köken kuralı: sayfa, program ve ekran aynı
+    # Subtest: kapıcı sayfasının yerelKoken'i, programın isLocalOrigin'i ve ekranın kopyası aynı tabloyu verir
+    ok 1 - kapıcı sayfasının yerelKoken'i, programın isLocalOrigin'i ve ekranın kopyası aynı tabloyu verir
+      ---
+      duration_ms: 2.298038
+      type: 'test'
+      ...
+    1..1
+ok 77 - 2.4.8 W7 taşınamaz bağlantı (B) — köken kuralı: sayfa, program ve ekran aynı
+  ---
+  duration_ms: 2.419186
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 W7 taşınamaz bağlantı (C) — program: sır ekrana (adrese değil), kapıcıya özet; uzak / genel adresten oturum açılmaz
+    # Subtest: yerel adresten: yanıtta tek kullanımlık sır (43 karakter) var, adreste yok; kapıcıya yalnız özeti ve firma adı gider; sır işlem geçmişine girmez
+    ok 1 - yerel adresten: yanıtta tek kullanımlık sır (43 karakter) var, adreste yok; kapıcıya yalnız özeti ve firma adı gider; sır işlem geçmişine girmez
+      ---
+      duration_ms: 383.422418
+      type: 'test'
+      ...
+    # Subtest: uzak / genel adresten (tünel adı, genel ad, tek etiketli ad): 409 'WhatsApp'ı Bağla işlemi ofisteki bilgisayardan yapılır'; kapıcıda oturum açılmaz
+    ok 2 - uzak / genel adresten (tünel adı, genel ad, tek etiketli ad): 409 'WhatsApp'ı Bağla işlemi ofisteki bilgisayardan yapılır'; kapıcıda oturum açılmaz
+      ---
+      duration_ms: 295.90962
+      type: 'test'
+      ...
+    # Subtest: Yönetim sayfası Cross-Origin-Opener-Policy: same-origin-allow-popups (bağlama penceresiyle bağ); öbür sayfalar same-origin kalır
+    ok 3 - Yönetim sayfası Cross-Origin-Opener-Policy: same-origin-allow-popups (bağlama penceresiyle bağ); öbür sayfalar same-origin kalır
+      ---
+      duration_ms: 287.304146
+      type: 'test'
+      ...
+    1..3
+ok 78 - 2.4.8 W7 taşınamaz bağlantı (C) — program: sır ekrana (adrese değil), kapıcıya özet; uzak / genel adresten oturum açılmaz
+  ---
+  duration_ms: 967.288236
+  type: 'suite'
+  ...
+# Subtest: ileti sabitleri: kapıcının taşınan bağlantı iletisi ve programın yerel adres iletisi
+ok 79 - ileti sabitleri: kapıcının taşınan bağlantı iletisi ve programın yerel adres iletisi
+  ---
+  duration_ms: 0.224001
+  type: 'test'
+  ...
+# Subtest: 2.4.8 W9 — kanca adresinin kaydı ve doğrulaması (Meta → kapıcı → tünel → program)
+    # Subtest: bakım turu adresi Meta'ya KENDİLİĞİNDEN kaydeder (bir kez); GET doğrulaması kapıcıdan geçer; yanlış belirteç 403, bilinmeyen gizli yol 404; düşen kayıt saatte bir yeniden; görünümde gizli değer YOK
+    ok 1 - bakım turu adresi Meta'ya KENDİLİĞİNDEN kaydeder (bir kez); GET doğrulaması kapıcıdan geçer; yanlış belirteç 403, bilinmeyen gizli yol 404; düşen kayıt saatte bir yeniden; görünümde gizli değer YOK
+      ---
+      duration_ms: 408.746648
+      type: 'test'
+      ...
+    1..1
+ok 80 - 2.4.8 W9 — kanca adresinin kaydı ve doğrulaması (Meta → kapıcı → tünel → program)
+  ---
+  duration_ms: 409.537486
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 W9 — durum bildirimi (POST): imza, belirsizin çözümü, yinelenen / sırasız olay
+    # Subtest: imzasız (Yol 1) olay yalnız kaydındaki wamid'i yazar; Sonucu Belirsiz iş imzasız olayla ÇÖZÜLMEZ, yanlış imzayla çözülmez, DestekOfis sırrıyla imzalı + iş kimliğiyle çözülür; bilinmeyen / başka numaranın olayı düşer; gelen ileti saklanmaz; kapıcı Meta'nın başlıklarını geçirmez
+    ok 1 - imzasız (Yol 1) olay yalnız kaydındaki wamid'i yazar; Sonucu Belirsiz iş imzasız olayla ÇÖZÜLMEZ, yanlış imzayla çözülmez, DestekOfis sırrıyla imzalı + iş kimliğiyle çözülür; bilinmeyen / başka numaranın olayı düşer; gelen ileti saklanmaz; kapıcı Meta'nın başlıklarını geçirmez
+      ---
+      duration_ms: 414.864754
+      type: 'test'
+      ...
+    # Subtest: Yol 2 (WhatsApp'ı Bağla) bağlantısında imzasız bildirim REDDEDİLİR (401), DestekOfis sırrıyla imzalı kabul edilir
+    ok 2 - Yol 2 (WhatsApp'ı Bağla) bağlantısında imzasız bildirim REDDEDİLİR (401), DestekOfis sırrıyla imzalı kabul edilir
+      ---
+      duration_ms: 372.903597
+      type: 'test'
+      ...
+    1..2
+ok 81 - 2.4.8 W9 — durum bildirimi (POST): imza, belirsizin çözümü, yinelenen / sırasız olay
+  ---
+  duration_ms: 788.106257
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 W9 — kapıcı geçişinin sınırları ve tüneli atlatma
+    # Subtest: tünel yok → 503 kapi-ofis-kapali (Meta yeniden dener); gövde 3 MB üstü 413; işaretsiz / sahte işaretli doğrudan istek 401; programın Set-Cookie'si Meta'ya dönmez
+    ok 1 - tünel yok → 503 kapi-ofis-kapali (Meta yeniden dener); gövde 3 MB üstü 413; işaretsiz / sahte işaretli doğrudan istek 401; programın Set-Cookie'si Meta'ya dönmez
+      ---
+      duration_ms: 323.971117
+      type: 'test'
+      ...
+    # Subtest: kapi.<alan>/wa/meta (uygulamanın varsayılan kanca ucu): doğrulama belirteciyle GET, DestekOfis sırrıyla imzalı POST 200 (saklanmaz); imzasız / yanlış / sır tanımsız reddedilir
+    ok 2 - kapi.<alan>/wa/meta (uygulamanın varsayılan kanca ucu): doğrulama belirteciyle GET, DestekOfis sırrıyla imzalı POST 200 (saklanmaz); imzasız / yanlış / sır tanımsız reddedilir
+      ---
+      duration_ms: 13.685752
+      type: 'test'
+      ...
+    1..2
+ok 82 - 2.4.8 W9 — kapıcı geçişinin sınırları ve tüneli atlatma
+  ---
+  duration_ms: 337.953387
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 W9 — tünel kuralı: WhatsApp bağlıyken de açık (plan §6 W9, S1 A)
+    # Subtest: eşli cihaz ve karekod YOKKEN: WhatsApp bağlı → tünel açılır; bağlı değil → kapalı (başvuru da yok); salt okunur lisansta WhatsApp bağlı olsa da kapalı
+    ok 1 - eşli cihaz ve karekod YOKKEN: WhatsApp bağlı → tünel açılır; bağlı değil → kapalı (başvuru da yok); salt okunur lisansta WhatsApp bağlı olsa da kapalı
+      ---
+      duration_ms: 114.878034
+      type: 'test'
+      ...
+    # Subtest: programda: belirteçli WhatsApp bağlantısı kaydedilince tünel yöneticisi tüneli ister; bağlantı kaldırılınca istemez (app.mjs → registry.anyConfigured)
+    ok 2 - programda: belirteçli WhatsApp bağlantısı kaydedilince tünel yöneticisi tüneli ister; bağlantı kaldırılınca istemez (app.mjs → registry.anyConfigured)
+      ---
+      duration_ms: 363.670915
+      type: 'test'
+      ...
+    1..2
+ok 83 - 2.4.8 W9 — tünel kuralı: WhatsApp bağlıyken de açık (plan §6 W9, S1 A)
+  ---
+  duration_ms: 479.03385
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 İş P3 — kilitli şirket dosyasında durum bildirimi 503 (kapıcı geçirir), kilit kalkınca yazılır
+    # Subtest: şirket dosyası kilitte kapıcı üzerinden POST ≤ 2 sn içinde 503, iş değişmez; kilit kalkınca 200 ve Teslim Edildi
+    ok 1 - şirket dosyası kilitte kapıcı üzerinden POST ≤ 2 sn içinde 503, iş değişmez; kilit kalkınca 200 ve Teslim Edildi
+      ---
+      duration_ms: 910.879905
+      type: 'test'
+      ...
+    # Subtest: makine defteri kilitte kapıcı üzerinden POST ≤ 2 sn içinde 503, iş değişmez; kilit kalkınca 200 ve Teslim Edildi
+    ok 2 - makine defteri kilitte kapıcı üzerinden POST ≤ 2 sn içinde 503, iş değişmez; kilit kalkınca 200 ve Teslim Edildi
+      ---
+      duration_ms: 889.361546
+      type: 'test'
+      ...
+    1..2
+ok 84 - 2.4.8 İş P3 — kilitli şirket dosyasında durum bildirimi 503 (kapıcı geçirir), kilit kalkınca yazılır
+  ---
+  duration_ms: 1800.675619
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 WE — Elle Bağla webhook bilgileri: program gösterir, kurulum başına, gizli
+    # Subtest: WE-1 yönetici: Callback URL = ofisin adresi + /wa/kanca/<43>, Verify token 43 karakter; yeniden sorulunca ve öbür şirkette AYNI (kurulum başına); WABA'nın bildirim adresinden farklı
+    ok 1 - WE-1 yönetici: Callback URL = ofisin adresi + /wa/kanca/<43>, Verify token 43 karakter; yeniden sorulunca ve öbür şirkette AYNI (kurulum başına); WABA'nın bildirim adresinden farklı
+      ---
+      duration_ms: 453.568384
+      type: 'test'
+      ...
+    # Subtest: WE-2 Meta doğrulaması: GET doğru belirteç → 200 challenge, yanlış / eksik → 403; POST (S41 = A) kaydı olan WABA'nınsa İŞLENİR (Yol 1: iş Teslim Edildi, defterde teslim; WABA düzeyinde işaret yok — tur 1); WABA adresi aynen çalışır
+    ok 2 - WE-2 Meta doğrulaması: GET doğru belirteç → 200 challenge, yanlış / eksik → 403; POST (S41 = A) kaydı olan WABA'nınsa İŞLENİR (Yol 1: iş Teslim Edildi, defterde teslim; WABA düzeyinde işaret yok — tur 1); WABA adresi aynen çalışır
+      ---
+      duration_ms: 300.614388
+      type: 'test'
+      ...
+    # Subtest: WE-3 yetkisiz kullanıcı (Personel) göremez (403); belirteç ve gizli yol yöneticinin öbür yanıtlarında da yok (bağlantı, gönderim durumu, onay, sayaç, işlem geçmişi)
+    ok 3 - WE-3 yetkisiz kullanıcı (Personel) göremez (403); belirteç ve gizli yol yöneticinin öbür yanıtlarında da yok (bağlantı, gönderim durumu, onay, sayaç, işlem geçmişi)
+      ---
+      duration_ms: 299.457535
+      type: 'test'
+      ...
+    # Subtest: WE-4 sızıntı yok: günlük, veri klasöründeki BÜTÜN dosyalar (şirket dosyası, makine defteri, WAL) ve yedek belirteci / gizli yolu AÇIK hâlde taşımaz; ayar yazılamazsa 503 + Türkçe ileti (değer yok)
+    ok 4 - WE-4 sızıntı yok: günlük, veri klasöründeki BÜTÜN dosyalar (şirket dosyası, makine defteri, WAL) ve yedek belirteci / gizli yolu AÇIK hâlde taşımaz; ayar yazılamazsa 503 + Türkçe ileti (değer yok)
+      ---
+      duration_ms: 237.084234
+      type: 'test'
+      ...
+    # Subtest: WE-5 kalıcılık: program yeniden açılınca ve Şirket Verisini Sıfırla'dan sonra AYNI değerler; secret.key değişince (veri başka bilgisayarda) yeni değerler, eski yol kapanır
+    ok 5 - WE-5 kalıcılık: program yeniden açılınca ve Şirket Verisini Sıfırla'dan sonra AYNI değerler; secret.key değişince (veri başka bilgisayarda) yeni değerler, eski yol kapanır
+      ---
+      duration_ms: 439.58605
+      type: 'test'
+      ...
+    # Subtest: WE-6 ofisin uzaktan adresi hazır değil: ready false, adres boş, neden Türkçe cümle; belirteç yine gösterilir (aynı)
+    ok 6 - WE-6 ofisin uzaktan adresi hazır değil: ready false, adres boş, neden Türkçe cümle; belirteç yine gösterilir (aynı)
+      ---
+      duration_ms: 217.612755
+      type: 'test'
+      ...
+    # Subtest: WE-7 001 yeni şemalı, çift YOK: 001'den ve 002'den sorulunca 200 + ready false + Türkçe neden, değer boş; 001'e webhook ayarı yazılmaz; kapı kalkınca çift üretilir (çıkmaz yok)
+    ok 7 - WE-7 001 yeni şemalı, çift YOK: 001'den ve 002'den sorulunca 200 + ready false + Türkçe neden, değer boş; 001'e webhook ayarı yazılmaz; kapı kalkınca çift üretilir (çıkmaz yok)
+      ---
+      duration_ms: 515.637103
+      type: 'test'
+      ...
+    # Subtest: WE-8 001 yeni şemalı, çift VAR: aynı değerler gösterilir (001 ve 002), Meta doğrulaması geçer, ayar satırı aynen; secret.key değişince yeni çift ÜRETİLMEZ (ready false + neden, satır aynen)
+    ok 8 - WE-8 001 yeni şemalı, çift VAR: aynı değerler gösterilir (001 ve 002), Meta doğrulaması geçer, ayar satırı aynen; secret.key değişince yeni çift ÜRETİLMEZ (ready false + neden, satır aynen)
+      ---
+      duration_ms: 657.483829
+      type: 'test'
+      ...
+    # Subtest: WE-9 001 yedekten geri yüklenir (yedek çift gösterilmeden ÖNCE alınmış): çift AYNI, Meta'ya girilmiş eski çiftle doğrulama 200
+    ok 9 - WE-9 001 yedekten geri yüklenir (yedek çift gösterilmeden ÖNCE alınmış): çift AYNI, Meta'ya girilmiş eski çiftle doğrulama 200
+      ---
+      duration_ms: 395.169085
+      type: 'test'
+      ...
+    # Subtest: WE-9 001 yedekten geri yüklenir (yedek çift gösterilmeden SONRA alınmış): çift AYNI, Meta'ya girilmiş eski çiftle doğrulama 200
+    ok 10 - WE-9 001 yedekten geri yüklenir (yedek çift gösterilmeden SONRA alınmış): çift AYNI, Meta'ya girilmiş eski çiftle doğrulama 200
+      ---
+      duration_ms: 372.947883
+      type: 'test'
+      ...
+    1..10
+ok 85 - 2.5.0 WE — Elle Bağla webhook bilgileri: program gösterir, kurulum başına, gizli
+  ---
+  duration_ms: 3890.7374
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 BİRLEŞİK TUR 5 — 001 geri yüklemesinde webhook çifti: canlıda varsa canlınınki, yoksa yedeğinki
+    # Subtest: WE-10 001'in veri dosyası kayboldu (secret.key duruyor) → boş 001 açıldı → yedekten geri yüklendi: Meta'ya girilmiş çiftle doğrulama 200, gösterilen çift AYNI
+    ok 1 - WE-10 001'in veri dosyası kayboldu (secret.key duruyor) → boş 001 açıldı → yedekten geri yüklendi: Meta'ya girilmiş çiftle doğrulama 200, gösterilen çift AYNI
+      ---
+      duration_ms: 739.094739
+      type: 'test'
+      ...
+    # Subtest: WE-11 veri başka bilgisayara secret.key ile taşındı (yeni kurulumda çift hiç gösterilmedi) → 001 yedeği geri yüklendi: Meta'daki çiftle doğrulama 200, gösterilen çift AYNI
+    ok 2 - WE-11 veri başka bilgisayara secret.key ile taşındı (yeni kurulumda çift hiç gösterilmedi) → 001 yedeği geri yüklendi: Meta'daki çiftle doğrulama 200, gösterilen çift AYNI
+      ---
+      duration_ms: 756.516444
+      type: 'test'
+      ...
+    # Subtest: WE-12 canlıda çift VAR ve yedektekinden farklı → geri yüklemede canlınınki kalır (yedekteki eski çift 404); kararın öbür yarısı
+    ok 3 - WE-12 canlıda çift VAR ve yedektekinden farklı → geri yüklemede canlınınki kalır (yedekteki eski çift 404); kararın öbür yarısı
+      ---
+      duration_ms: 532.933286
+      type: 'test'
+      ...
+    1..3
+ok 86 - 2.5.0 BİRLEŞİK TUR 5 — 001 geri yüklemesinde webhook çifti: canlıda varsa canlınınki, yoksa yedeğinki
+  ---
+  duration_ms: 2028.937917
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 BİRLEŞİK TUR 5 — salt okunur lisansta Webhook Bilgileri çifti üretmez
+    # Subtest: WE-13 salt okunur: çift YOK → ready false + neden, değer boş, ayar satırı yok; yazılabilir olunca üretilir; çift VARKEN salt okunur → aynı çift; açılamayan çift salt okunurda yeniden üretilmez
+    ok 1 - WE-13 salt okunur: çift YOK → ready false + neden, değer boş, ayar satırı yok; yazılabilir olunca üretilir; çift VARKEN salt okunur → aynı çift; açılamayan çift salt okunurda yeniden üretilmez
+      ---
+      duration_ms: 2.632943
+      type: 'test'
+      ...
+    1..1
+ok 87 - 2.5.0 BİRLEŞİK TUR 5 — salt okunur lisansta Webhook Bilgileri çifti üretmez
+  ---
+  duration_ms: 2.748762
+  type: 'suite'
+  ...
+# Subtest: 2.4.9 W-T — program şablon teslim süresi (TTL) GÖNDERMEZ, DÜZENLEMEZ; ttlHours kalktı
+    # Subtest: şablon AÇILIRKEN istekte teslim süresi alanı YOK (iki şablon, tek istekte açılır); onaydan sonra Denetle hiçbir şablonu açmaz / düzenlemez
+    ok 1 - şablon AÇILIRKEN istekte teslim süresi alanı YOK (iki şablon, tek istekte açılır); onaydan sonra Denetle hiçbir şablonu açmaz / düzenlemez
+      ---
+      duration_ms: 477.486328
+      type: 'test'
+      ...
+    # Subtest: şablonlar Meta'da ZATEN ONAYLI, bu şirkette kayıt yok (başka şirket / bilgisayar / yeniden bağlama): Denetle (kendiliğinden ve düğmeyle) teslim süresi DÜZENLEMEZ, kartta kırmızı ileti yok
+    ok 2 - şablonlar Meta'da ZATEN ONAYLI, bu şirkette kayıt yok (başka şirket / bilgisayar / yeniden bağlama): Denetle (kendiliğinden ve düğmeyle) teslim süresi DÜZENLEMEZ, kartta kırmızı ileti yok
+      ---
+      duration_ms: 303.451959
+      type: 'test'
+      ...
+    # Subtest: PUT …/sending-settings { ttlHours } → 400 (alan ttlHours, "Teslim süresi Meta'nın varsayılanıdır (30 gün); değiştirilemez."); GET'te ttlHours yok; günlük sınır ayarı çalışır
+    ok 3 - PUT …/sending-settings { ttlHours } → 400 (alan ttlHours, "Teslim süresi Meta'nın varsayılanıdır (30 gün); değiştirilemez."); GET'te ttlHours yok; günlük sınır ayarı çalışır
+      ---
+      duration_ms: 247.606342
+      type: 'test'
+      ...
+    # Subtest: 2.4.8'den kalan kayıtlı ttlHours (12) okunmaz: GET'te yok, şablon açma isteğinde teslim süresi yok; günlük sınır kaydı eski alanı siler
+    ok 4 - 2.4.8'den kalan kayıtlı ttlHours (12) okunmaz: GET'te yok, şablon açma isteğinde teslim süresi yok; günlük sınır kaydı eski alanı siler
+      ---
+      duration_ms: 262.943175
+      type: 'test'
+      ...
+    1..4
+ok 88 - 2.4.9 W-T — program şablon teslim süresi (TTL) GÖNDERMEZ, DÜZENLEMEZ; ttlHours kalktı
+  ---
+  duration_ms: 1292.735829
+  type: 'suite'
+  ...
+# Subtest: 2.4.9 W-T — Süresi Doldu ve PDF silme: Meta'nın bildirdiği değer, yoksa 30 gün + 1 saat
+    # Subtest: program şablonları açtı, Meta listesi teslim süresi bildirmiyor: 73. saatte de 13. saatte de Süresi Doldu YOK; 30 gün + 1 sa − 1 dk Gönderildi, + 1 dk Süresi Doldu + PDF silindi
+    ok 1 - program şablonları açtı, Meta listesi teslim süresi bildirmiyor: 73. saatte de 13. saatte de Süresi Doldu YOK; 30 gün + 1 sa − 1 dk Gönderildi, + 1 dk Süresi Doldu + PDF silindi
+      ---
+      duration_ms: 402.935077
+      type: 'test'
+      ...
+    # Subtest: Meta listesi teslim süresini BİLDİRİYORSA (WhatsApp Yöneticisi'nde 12 saat) o geçerli: program değeri değiştirmez; 13 sa − 1 dk Gönderildi, 13 sa + 1 dk Süresi Doldu + PDF silindi
+    ok 2 - Meta listesi teslim süresini BİLDİRİYORSA (WhatsApp Yöneticisi'nde 12 saat) o geçerli: program değeri değiştirmez; 13 sa − 1 dk Gönderildi, 13 sa + 1 dk Süresi Doldu + PDF silindi
+      ---
+      duration_ms: 294.99455
+      type: 'test'
+      ...
+    1..2
+ok 89 - 2.4.9 W-T — Süresi Doldu ve PDF silme: Meta'nın bildirdiği değer, yoksa 30 gün + 1 saat
+  ---
+  duration_ms: 698.328036
+  type: 'suite'
+  ...
+# Subtest: 2.4.9 W-6 — 2.4.8'den kalan TTL kayıtları okunmaz, kartta gösterilmez
+    # Subtest: kartta (GET …/templates) eski TTL reddi uyarısı ve TTL düzenleme işlemi YOK; TTL notu açma iletisinden düşer; başka uyarı / işlem korunur
+    ok 1 - kartta (GET …/templates) eski TTL reddi uyarısı ve TTL düzenleme işlemi YOK; TTL notu açma iletisinden düşer; başka uyarı / işlem korunur
+      ---
+      duration_ms: 245.533855
+      type: 'test'
+      ...
+    # Subtest: eski kayıttaki 'Meta 72 saati yansıttı' bilgisi okunmaz (liste bildirmiyor): 73. saatte Süresi Doldu YOK; 30 gün + 1 sa + 1 dk Süresi Doldu
+    ok 2 - eski kayıttaki 'Meta 72 saati yansıttı' bilgisi okunmaz (liste bildirmiyor): 73. saatte Süresi Doldu YOK; 30 gün + 1 sa + 1 dk Süresi Doldu
+      ---
+      duration_ms: 247.147369
+      type: 'test'
+      ...
+    1..2
+ok 90 - 2.4.9 W-6 — 2.4.8'den kalan TTL kayıtları okunmaz, kartta gösterilmez
+  ---
+  duration_ms: 493.061918
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 W TUR 2 — Meta kod 0 (AuthException) 190 gibi (KULLANICI KARARI 05.11 21:08 S-W4 = A)
+    # Subtest: Yol 2, kod 0 şablon okuması sırasında: bağlantı Süresi Doldu; iletisi gitmeyen kişi Başarısız DEĞİL, bekleyenlerle Duraklatıldı; neden 'Devam Et' der, 'Elle Bağla' demez; Yeniden Bağla → Devam Et → üç kişiye birer ileti
+    ok 1 - Yol 2, kod 0 şablon okuması sırasında: bağlantı Süresi Doldu; iletisi gitmeyen kişi Başarısız DEĞİL, bekleyenlerle Duraklatıldı; neden 'Devam Et' der, 'Elle Bağla' demez; Yeniden Bağla → Devam Et → üç kişiye birer ileti
+      ---
+      duration_ms: 474.200521
+      type: 'test'
+      ...
+    # Subtest: Yol 2, kod 0 PDF yükleme sırasında: bağlantı Süresi Doldu; iletisi gitmeyen kişi Başarısız DEĞİL, bekleyenlerle Duraklatıldı; neden 'Devam Et' der, 'Elle Bağla' demez; Yeniden Bağla → Devam Et → üç kişiye birer ileti
+    ok 2 - Yol 2, kod 0 PDF yükleme sırasında: bağlantı Süresi Doldu; iletisi gitmeyen kişi Başarısız DEĞİL, bekleyenlerle Duraklatıldı; neden 'Devam Et' der, 'Elle Bağla' demez; Yeniden Bağla → Devam Et → üç kişiye birer ileti
+      ---
+      duration_ms: 312.834115
+      type: 'test'
+      ...
+    # Subtest: Yol 2, kod 0 ileti isteği sırasında: bağlantı Süresi Doldu; iletisi gitmeyen kişi Başarısız DEĞİL, bekleyenlerle Duraklatıldı; neden 'Devam Et' der, 'Elle Bağla' demez; Yeniden Bağla → Devam Et → üç kişiye birer ileti
+    ok 3 - Yol 2, kod 0 ileti isteği sırasında: bağlantı Süresi Doldu; iletisi gitmeyen kişi Başarısız DEĞİL, bekleyenlerle Duraklatıldı; neden 'Devam Et' der, 'Elle Bağla' demez; Yeniden Bağla → Devam Et → üç kişiye birer ileti
+      ---
+      duration_ms: 311.415745
+      type: 'test'
+      ...
+    # Subtest: Yol 1 (sınanmış belirteç), ileti isteklerinin HEPSİ kod 0 (belirteç Meta'da iptal): bir kişi gitti, kalan üçü bekler; yeniden bağlanmadan basılan Devam Et (3 kez) reddedilir — kimse Başarısız olmaz, 'geri yüklenmiş / taşınmış' Durdurması çıkmaz, Meta'ya yeni istek gitmez; yeniden bağlanınca Devam Et → kişi başına 1 ileti
+    ok 4 - Yol 1 (sınanmış belirteç), ileti isteklerinin HEPSİ kod 0 (belirteç Meta'da iptal): bir kişi gitti, kalan üçü bekler; yeniden bağlanmadan basılan Devam Et (3 kez) reddedilir — kimse Başarısız olmaz, 'geri yüklenmiş / taşınmış' Durdurması çıkmaz, Meta'ya yeni istek gitmez; yeniden bağlanınca Devam Et → kişi başına 1 ileti
+      ---
+      duration_ms: 340.394757
+      type: 'test'
+      ...
+    # Subtest: Yol 1: ileti isteği Meta'dayken belirteç değiştirildi ve ESKİ belirteç kod 0 aldı → bağlantı Süresi Doldu olmaz; kişi bekleyenlere döner; neden kendi yolunu söyler ('Bilgileri Değiştir', 'Devam Et'); Devam Et yeni belirteçle gönderir
+    ok 5 - Yol 1: ileti isteği Meta'dayken belirteç değiştirildi ve ESKİ belirteç kod 0 aldı → bağlantı Süresi Doldu olmaz; kişi bekleyenlere döner; neden kendi yolunu söyler ('Bilgileri Değiştir', 'Devam Et'); Devam Et yeni belirteçle gönderir
+      ---
+      duration_ms: 308.303152
+      type: 'test'
+      ...
+    # Subtest: Yol 2: ileti isteği Meta'dayken belirteç değiştirildi ve ESKİ belirteç kod 0 aldı → bağlantı Süresi Doldu olmaz; kişi bekleyenlere döner; neden kendi yolunu söyler ('WhatsApp'ı Yeniden Bağla', 'Devam Et'); Devam Et yeni belirteçle gönderir
+    ok 6 - Yol 2: ileti isteği Meta'dayken belirteç değiştirildi ve ESKİ belirteç kod 0 aldı → bağlantı Süresi Doldu olmaz; kişi bekleyenlere döner; neden kendi yolunu söyler ('WhatsApp'ı Yeniden Bağla', 'Devam Et'); Devam Et yeni belirteçle gönderir
+      ---
+      duration_ms: 261.889927
+      type: 'test'
+      ...
+    # Subtest: kod 102 (kararın DIŞINDA) belirteç reddi SAYILMAZ: o kişi Başarısız, toplu iş duraklamadan kalanlara sürer, bağlantı Süresi Doldu olmaz
+    ok 7 - kod 102 (kararın DIŞINDA) belirteç reddi SAYILMAZ: o kişi Başarısız, toplu iş duraklamadan kalanlara sürer, bağlantı Süresi Doldu olmaz
+      ---
+      duration_ms: 274.554679
+      type: 'test'
+      ...
+    # Subtest: Sına yapılmamış (Meta'da hiç çalışmamış) belirteç kod 0 alırsa bağlantı Süresi Doldu OLMAZ (yanlış yazım; 190'ın kuralı — BAŞ MİMAR KARARI (a)); alt kod 463 ile Süresi Doldu olur
+    ok 8 - Sına yapılmamış (Meta'da hiç çalışmamış) belirteç kod 0 alırsa bağlantı Süresi Doldu OLMAZ (yanlış yazım; 190'ın kuralı — BAŞ MİMAR KARARI (a)); alt kod 463 ile Süresi Doldu olur
+      ---
+      duration_ms: 439.018247
+      type: 'test'
+      ...
+    # Subtest: kodsuz Meta hatası (error nesnesinde code yok) belirteç reddi SAYILMAZ: bağlantı Süresi Doldu olmaz (kod 0 ile karışmaz)
+    ok 9 - kodsuz Meta hatası (error nesnesinde code yok) belirteç reddi SAYILMAZ: bağlantı Süresi Doldu olmaz (kod 0 ile karışmaz)
+      ---
+      duration_ms: 249.472215
+      type: 'test'
+      ...
+    # Subtest: Bağlantıyı Kaldır: Meta'daki abonelik silme isteği kod 0 alırsa yerel kaldırma yapılır, neden 190'daki gibi 'erişim belirtecinin süresi dolmuş' + veri silme adımı
+    ok 10 - Bağlantıyı Kaldır: Meta'daki abonelik silme isteği kod 0 alırsa yerel kaldırma yapılır, neden 190'daki gibi 'erişim belirtecinin süresi dolmuş' + veri silme adımı
+      ---
+      duration_ms: 221.835416
+      type: 'test'
+      ...
+    # Subtest: geri yükleme (ilke 5): kod 0 alan kişi bekler → YEDEK → yeniden bağlan + Devam Et (gönderildi) → yedek geri yüklenir: eski toplu iş Durduruldu, Devam Et reddedilir, aynı kişilere yeni gönderim 'Daha Önce Gönderildi' — kişi başına 1 ileti
+    ok 11 - geri yükleme (ilke 5): kod 0 alan kişi bekler → YEDEK → yeniden bağlan + Devam Et (gönderildi) → yedek geri yüklenir: eski toplu iş Durduruldu, Devam Et reddedilir, aynı kişilere yeni gönderim 'Daha Önce Gönderildi' — kişi başına 1 ileti
+      ---
+      duration_ms: 455.793885
+      type: 'test'
+      ...
+    1..11
+ok 91 - 2.5.0 W TUR 2 — Meta kod 0 (AuthException) 190 gibi (KULLANICI KARARI 05.11 21:08 S-W4 = A)
+  ---
+  duration_ms: 3651.257373
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 WY — Yol 2 imzasız bildirim: şirket dosyası açılamazken de yazılmaz, tanınmadı (401/503), gerçek bildirim kaybolmaz
+    # Subtest: WY-1 Yol 2 · geri yükleme sürüyor (geçici) · İMZASIZ delivered → 503, defterde teslim YOK; açılınca imzasız yine 401; gerçek (imzalı) failed uygulanır: Başarısız, kişi gönderilecek, Bu Ay 0
+    ok 1 - WY-1 Yol 2 · geri yükleme sürüyor (geçici) · İMZASIZ delivered → 503, defterde teslim YOK; açılınca imzasız yine 401; gerçek (imzalı) failed uygulanır: Başarısız, kişi gönderilecek, Bu Ay 0
+      ---
+      duration_ms: 684.035616
+      type: 'test'
+      ...
+    # Subtest: WY-2 Yol 2 · geri yükleme sürüyor · İMZALI delivered ×2 → 503 ×2, defterde TEK teslim (503'ten önce yazım sürer — X1); açılınca imzalı delivered 200: Teslim Edildi, Bu Ay 1, Daha Önce Gönderildi
+    ok 2 - WY-2 Yol 2 · geri yükleme sürüyor · İMZALI delivered ×2 → 503 ×2, defterde TEK teslim (503'ten önce yazım sürer — X1); açılınca imzalı delivered 200: Teslim Edildi, Bu Ay 1, Daha Önce Gönderildi
+      ---
+      duration_ms: 576.533284
+      type: 'test'
+      ...
+    # Subtest: WY-3 Yol 2 · şirket SİLİNDİ · imzasız delivered ve failed → 401 (200 değil; Meta yeniden dener), defterde teslim / teslim edilemedi YOK; imzalı delivered ×2 → 200, defterde tek teslim
+    ok 3 - WY-3 Yol 2 · şirket SİLİNDİ · imzasız delivered ve failed → 401 (200 değil; Meta yeniden dener), defterde teslim / teslim edilemedi YOK; imzalı delivered ×2 → 200, defterde tek teslim
+      ---
+      duration_ms: 600.099214
+      type: 'test'
+      ...
+    # Subtest: WY-4 Yol 2 · veri dosyası YOK (kalıcı) · imzasız failed 131026 → 401, teslim edilemedi YAZILMAZ; dosya geri gelince kişi Daha Önce Gönderildi (sahte başarısızlık ikinci ileti açmaz); imzalı failed → 200 + defterde
+    ok 4 - WY-4 Yol 2 · veri dosyası YOK (kalıcı) · imzasız failed 131026 → 401, teslim edilemedi YAZILMAZ; dosya geri gelince kişi Daha Önce Gönderildi (sahte başarısızlık ikinci ileti açmaz); imzalı failed → 200 + defterde
+      ---
+      duration_ms: 742.376963
+      type: 'test'
+      ...
+    # Subtest: WY-5 Yol 1 AYNEN · aynı WABA'da 001 WhatsApp'ı Bağla + 002 Elle Bağla · 002 geçici açılamıyor → imzasız delivered 503 + defterde teslim (X1); 002 silinince imzasız delivered 200 + defterde teslim (kip şirket başına)
+    ok 5 - WY-5 Yol 1 AYNEN · aynı WABA'da 001 WhatsApp'ı Bağla + 002 Elle Bağla · 002 geçici açılamıyor → imzasız delivered 503 + defterde teslim (X1); 002 silinince imzasız delivered 200 + defterde teslim (kip şirket başına)
+      ---
+      duration_ms: 659.91698
+      type: 'test'
+      ...
+    1..5
+ok 92 - 2.5.0 WY — Yol 2 imzasız bildirim: şirket dosyası açılamazken de yazılmaz, tanınmadı (401/503), gerçek bildirim kaybolmaz
+  ---
+  duration_ms: 3264.360055
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 WY — kip makine defterinde: yeniden açılışta şirket dosyası açılamazken de bilinir
+    # Subtest: WY-6 Yol 2 · program YENİDEN AÇILDI, 002'nin veri dosyası açılışta YOK (kip bellekte değil, makine defterinde) · imzasız delivered → 401, defterde teslim YOK
+    ok 1 - WY-6 Yol 2 · program YENİDEN AÇILDI, 002'nin veri dosyası açılışta YOK (kip bellekte değil, makine defterinde) · imzasız delivered → 401, defterde teslim YOK
+      ---
+      duration_ms: 547.874538
+      type: 'test'
+      ...
+    # Subtest: WY-7 kip BİLİNMİYOR (2.5.0 öncesi defter, dosya açılamıyor) → Yol 1 sayılır (bugünkü davranış): imzasız delivered 200 + defterde teslim (BAŞ MİMAR KARARI: 2.5.0 öncesi Yol 2 ileti gönderemezdi)
+    ok 2 - WY-7 kip BİLİNMİYOR (2.5.0 öncesi defter, dosya açılamıyor) → Yol 1 sayılır (bugünkü davranış): imzasız delivered 200 + defterde teslim (BAŞ MİMAR KARARI: 2.5.0 öncesi Yol 2 ileti gönderemezdi)
+      ---
+      duration_ms: 491.825714
+      type: 'test'
+      ...
+    1..2
+ok 93 - 2.5.0 WY — kip makine defterinde: yeniden açılışta şirket dosyası açılamazken de bilinir
+  ---
+  duration_ms: 1040.173344
+  type: 'suite'
+  ...
+# Subtest: çalışma alanı işlemleri
+    # Subtest: yeni kayıt oluşturur, aynı kimlikte ikinci kaydı reddeder
+    ok 1 - yeni kayıt oluşturur, aynı kimlikte ikinci kaydı reddeder
+      ---
+      duration_ms: 16.555384
+      type: 'test'
+      ...
+    # Subtest: v1.0.0 uyumlu /cases ucu kayıt oluşturur
+    ok 2 - v1.0.0 uyumlu /cases ucu kayıt oluşturur
+      ---
+      duration_ms: 4.491413
+      type: 'test'
+      ...
+    # Subtest: hücre düzeltmesinde sürüm çakışmasını 409 ile bildirir
+    ok 3 - hücre düzeltmesinde sürüm çakışmasını 409 ile bildirir
+      ---
+      duration_ms: 11.220503
+      type: 'test'
+      ...
+    # Subtest: dosya işlemleri geçmişte işlemi yapan kişiyle görünür
+    ok 4 - dosya işlemleri geçmişte işlemi yapan kişiyle görünür
+      ---
+      duration_ms: 45.387824
+      type: 'test'
+      ...
+    # Subtest: yaklaşan hacizler kaydı gireni gösterir
+    ok 5 - yaklaşan hacizler kaydı gireni gösterir
+      ---
+      duration_ms: 4.016261
+      type: 'test'
+      ...
+    # Subtest: görev oluşturur, listeler ve tamamlar
+    ok 6 - görev oluşturur, listeler ve tamamlar
+      ---
+      duration_ms: 8.511683
+      type: 'test'
+      ...
+    # Subtest: mesajlar gönderenin adı ve alıcı bilgisiyle listelenir
+    ok 7 - mesajlar gönderenin adı ve alıcı bilgisiyle listelenir
+      ---
+      duration_ms: 5.88326
+      type: 'test'
+      ...
+    # Subtest: merkezi dosya notlarını saklar, değişenleri döndürür ve içe aktarır
+    ok 8 - merkezi dosya notlarını saklar, değişenleri döndürür ve içe aktarır
+      ---
+      duration_ms: 8.351167
+      type: 'test'
+      ...
+    # Subtest: ofis geneli ayarları sürümleyerek saklar; veri kaynağı yalnızca Veri bölümünden değişir
+    ok 9 - ofis geneli ayarları sürümleyerek saklar; veri kaynağı yalnızca Veri bölümünden değişir
+      ---
+      duration_ms: 12.192059
+      type: 'test'
+      ...
+    # Subtest: personel adını değiştirebilir; işlemler yeni adla görünür
+    ok 10 - personel adını değiştirebilir; işlemler yeni adla görünür
+      ---
+      duration_ms: 3.743497
+      type: 'test'
+      ...
+    1..10
+ok 94 - çalışma alanı işlemleri
+  ---
+  duration_ms: 587.215267
+  type: 'suite'
+  ...
+# Subtest: 2.4.8 İş P1 — store.probeWritable ve yazım kilidi işareti
+    # Subtest: kilitsizde true, busy_timeout 10 sn kalır
+    ok 1 - kilitsizde true, busy_timeout 10 sn kalır
+      ---
+      duration_ms: 3.205359
+      type: 'test'
+      ...
+    # Subtest: başka bağlantı kilitliyken ≤ 0,5 sn içinde false; busy_timeout yine 10 sn
+    ok 2 - başka bağlantı kilitliyken ≤ 0,5 sn içinde false; busy_timeout yine 10 sn
+      ---
+      duration_ms: 152.943041
+      type: 'test'
+      ...
+    # Subtest: işlem içindeyken sınanmaz (null) ve işlem bozulmaz
+    ok 3 - işlem içindeyken sınanmaz (null) ve işlem bozulmaz
+      ---
+      duration_ms: 1.869778
+      type: 'test'
+      ...
+    # Subtest: createWriteLock: kilitte işaretler ve işaret süresi boyunca yeniden sınamaz; süre dolunca kalkar; sınama null ise yazılabilir sayar
+    ok 4 - createWriteLock: kilitte işaretler ve işaret süresi boyunca yeniden sınamaz; süre dolunca kalkar; sınama null ise yazılabilir sayar
+      ---
+      duration_ms: 0.33869
+      type: 'test'
+      ...
+    # Subtest: POS valör kuyruğu: yazılamıyorken tur runQueue çağırmaz
+    ok 5 - POS valör kuyruğu: yazılamıyorken tur runQueue çağırmaz
+      ---
+      duration_ms: 5.77293
+      type: 'test'
+      ...
+    # Subtest: İş R1: kapalı bağlantıda kısa sınama fırlatmaz, 'closed' döner; guard yazılamaz der ama İŞARET KOYMAZ (kapanma kilit değildir)
+    ok 6 - İş R1: kapalı bağlantıda kısa sınama fırlatmaz, 'closed' döner; guard yazılamaz der ama İŞARET KOYMAZ (kapanma kilit değildir)
+      ---
+      duration_ms: 1.24645
+      type: 'test'
+      ...
+    1..6
+ok 95 - 2.4.8 İş P1 — store.probeWritable ve yazım kilidi işareti
+  ---
+  duration_ms: 166.626739
+  type: 'suite'
+  ...
+# Subtest: YAPIM AŞAMASI kapısı (yapimAsamasiGate)
+    # Subtest: dolu liste → ret; ileti kayıt sayısını ve paket dağılımını söyler
+    ok 1 - dolu liste → ret; ileti kayıt sayısını ve paket dağılımını söyler
+      ---
+      duration_ms: 2.738911
+      type: 'test'
+      ...
+    # Subtest: CRLF satır sonlu dolu liste de ret (ders 27)
+    ok 2 - CRLF satır sonlu dolu liste de ret (ders 27)
+      ---
+      duration_ms: 0.320144
+      type: 'test'
+      ...
+    # Subtest: boş liste → geçer (LF ve CRLF)
+    ok 3 - boş liste → geçer (LF ve CRLF)
+      ---
+      duration_ms: 0.467602
+      type: 'test'
+      ...
+    # Subtest: dosya yok / bozuk JSON / kayitlar dizisi yok → ret (okunamayan boş sayılmaz, ders 4)
+    ok 4 - dosya yok / bozuk JSON / kayitlar dizisi yok → ret (okunamayan boş sayılmaz, ders 4)
+      ---
+      duration_ms: 0.665021
+      type: 'test'
+      ...
+    # Subtest: yalnız 'eşleme' paketli kayıtlar → yine ret (sayılır; paket dağılımında görünür)
+    ok 5 - yalnız 'eşleme' paketli kayıtlar → yine ret (sayılır; paket dağılımında görünür)
+      ---
+      duration_ms: 0.344356
+      type: 'test'
+      ...
+    # Subtest: varsayılan yol çalışma dizininden bağımsız: başka klasörden çağrılınca da depodaki listeyi okur (aynı sonuç)
+    ok 6 - varsayılan yol çalışma dizininden bağımsız: başka klasörden çağrılınca da depodaki listeyi okur (aynı sonuç)
+      ---
+      duration_ms: 82.548648
+      type: 'test'
+      ...
+    # Subtest: varsayılan çağrı (release.mjs'in yolu: yol ve commit verilmez) listeyi commit'le karşılaştırır; başka yolda karşılaştırmaz
+    ok 7 - varsayılan çağrı (release.mjs'in yolu: yol ve commit verilmez) listeyi commit'le karşılaştırır; başka yolda karşılaştırmaz
+      ---
+      duration_ms: 8.827956
+      type: 'test'
+      ...
+    # Subtest: kapı cari kâhininin okuduğu dosyayı denetler (aynı yol)
+    ok 8 - kapı cari kâhininin okuduğu dosyayı denetler (aynı yol)
+      ---
+      duration_ms: 1.463853
+      type: 'test'
+      ...
+    1..8
+ok 96 - YAPIM AŞAMASI kapısı (yapimAsamasiGate)
+  ---
+  duration_ms: 98.799266
+  type: 'suite'
+  ...
+# Subtest: YAPIM AŞAMASI kapısı — liste commit'ten de okunur (skip-worktree / assume-unchanged atlatması)
+    # Subtest: çalışma ağacında boş, commit'te dolu → ret: 'FARKLI' + 'commit'te boş değil'; ikisi aynıysa (CRLF ↔ LF dahil) geçer; commit'ten okunamıyor / bozuk → ret
+    ok 1 - çalışma ağacında boş, commit'te dolu → ret: 'FARKLI' + 'commit'te boş değil'; ikisi aynıysa (CRLF ↔ LF dahil) geçer; commit'ten okunamıyor / bozuk → ret
+      ---
+      duration_ms: 0.78896
+      type: 'test'
+      ...
+    # Subtest: gerçek git: dolu liste commit'lenir, skip-worktree işaretlenir, çalışma ağacında boşaltılır → git status temiz (ön koşul), kapı ret; işaret yoksa status 'M' gösterir
+    ok 2 - gerçek git: dolu liste commit'lenir, skip-worktree işaretlenir, çalışma ağacında boşaltılır → git status temiz (ön koşul), kapı ret; işaret yoksa status 'M' gösterir
+      ---
+      duration_ms: 103.840262
+      type: 'test'
+      ...
+    # Subtest: gerçek git: replace + skip-worktree → git status temiz ve bayraksız 'git show' boş liste (ön koşul), kapı ret (yerine koyma okunmaz)
+    ok 3 - gerçek git: replace + skip-worktree → git status temiz ve bayraksız 'git show' boş liste (ön koşul), kapı ret (yerine koyma okunmaz)
+      ---
+      duration_ms: 100.735222
+      type: 'test'
+      ...
+    1..3
+ok 97 - YAPIM AŞAMASI kapısı — liste commit'ten de okunur (skip-worktree / assume-unchanged atlatması)
+  ---
+  duration_ms: 205.74239
+  type: 'suite'
+  ...
+# Subtest: tools/release.mjs YAPIM AŞAMASI kapısı
+    # Subtest: depodaki liste doluysa (ya da okunamıyorsa) paket aracı anahtarı okumadan reddeder ve listeyi söyler; boşsa dolu liste iletisi yok, git yokken 'okunamadı' der
+    ok 1 - depodaki liste doluysa (ya da okunamıyorsa) paket aracı anahtarı okumadan reddeder ve listeyi söyler; boşsa dolu liste iletisi yok, git yokken 'okunamadı' der
+      ---
+      duration_ms: 122.879422
+      type: 'test'
+      ...
+    # Subtest: release.mjs kapıyı atlatma seçeneği vermez (liste yolu dışarıdan verilemez)
+    ok 2 - release.mjs kapıyı atlatma seçeneği vermez (liste yolu dışarıdan verilemez)
+      ---
+      duration_ms: 0.426425
+      type: 'test'
+      ...
+    1..2
+ok 98 - tools/release.mjs YAPIM AŞAMASI kapısı
+  ---
+  duration_ms: 123.526198
+  type: 'suite'
+  ...
+# Subtest: Alacak Yaşlandırma — carisiz evrak girmez, carili evrak carisinin satırında (S49 = A, MM5)
+    # Subtest: hazırlık: bütün istekler kabul edildi (ders 3)
+    ok 1 - hazırlık: bütün istekler kabul edildi (ders 3)
+      ---
+      duration_ms: 0.726074
+      type: 'test'
+      ...
+    # Subtest: ekran: carisiz evrak (keşidecili, '—', Excel'in eşleşmeyen satırı) satır DEĞİL; carinin satırı = bakiye + carili portföy; TOPLAM = satırlar
+    ok 2 - ekran: carisiz evrak (keşidecili, '—', Excel'in eşleşmeyen satırı) satır DEĞİL; carinin satırı = bakiye + carili portföy; TOPLAM = satırlar
+      ---
+      duration_ms: 15.466009
+      type: 'test'
+      ...
+    # Subtest: PDF ve Excel aynı: carisiz keşideci adları yok, carinin satırı ve TOPLAM ekranla aynı (ders 11)
+    ok 3 - PDF ve Excel aynı: carisiz keşideci adları yok, carinin satırı ve TOPLAM ekranla aynı (ders 11)
+      ---
+      duration_ms: 28.258968
+      type: 'test'
+      ...
+    # Subtest: carili evrak carisinin satırında KALIR (karşı mutant: carili evrak da düşerse satır bakiyeye iner)
+    ok 4 - carili evrak carisinin satırında KALIR (karşı mutant: carili evrak da düşerse satır bakiyeye iner)
+      ---
+      duration_ms: 4.045687
+      type: 'test'
+      ...
+    1..4
+ok 99 - Alacak Yaşlandırma — carisiz evrak girmez, carili evrak carisinin satırında (S49 = A, MM5)
+  ---
+  duration_ms: 482.646234
+  type: 'suite'
+  ...
+# Subtest: yazım düzeni: başlıklarda her sözcüğün ilk harfi büyük
+    # Subtest: arayüz dosyalarında kurala uymayan ad yok
+    ok 1 - arayüz dosyalarında kurala uymayan ad yok
+      ---
+      duration_ms: 58.44664
+      type: 'test'
+      ...
+    # Subtest: hareket türü adları ve programın varsayılan adları kurala uyuyor
+    ok 2 - hareket türü adları ve programın varsayılan adları kurala uyuyor
+      ---
+      duration_ms: 3.888376
+      type: 'test'
+      ...
+    # Subtest: derlenmiş arayüz paketinde (React) alan etiketleri ve başlıklar kurala uyuyor
+    ok 3 - derlenmiş arayüz paketinde (React) alan etiketleri ve başlıklar kurala uyuyor
+      ---
+      duration_ms: 1.812531
+      type: 'test'
+      ...
+    # Subtest: Maliyet Hesap Kartı şablonunun adları kurala uyuyor
+    ok 4 - Maliyet Hesap Kartı şablonunun adları kurala uyuyor
+      ---
+      duration_ms: 2.833473
+      type: 'test'
+      ...
+    # Subtest: mobil görünümde (client/mobil) kurala uymayan ad yok
+    ok 5 - mobil görünümde (client/mobil) kurala uymayan ad yok
+      ---
+      duration_ms: 2.814074
+      type: 'test'
+      ...
+    # Subtest: rapor, PDF ve Excel başlıklarında kurala uymayan ad yok
+    ok 6 - rapor, PDF ve Excel başlıklarında kurala uymayan ad yok
+      ---
+      duration_ms: 33.080703
+      type: 'test'
+      ...
+    1..6
+ok 100 - yazım düzeni: başlıklarda her sözcüğün ilk harfi büyük
+  ---
+  duration_ms: 103.766766
+  type: 'suite'
+  ...
+# Subtest: şirket klasörleri: kodu değişen şirketin klasörü yeni şirkete verilmez; açılamayan şirket 001'e düşmez
+    # Subtest: 002 → 005 yapılıp yeni şirket açılınca (002) ayrı veri tabanı alır; veriler karışmaz (2.0.17'den kalan kritik hata)
+    ok 1 - 002 → 005 yapılıp yeni şirket açılınca (002) ayrı veri tabanı alır; veriler karışmaz (2.0.17'den kalan kritik hata)
+      ---
+      duration_ms: 365.99946
+      type: 'test'
+      ...
+    # Subtest: şirketin veri dosyası açılamazsa istek 503 alır; 001'in verisi gösterilmez
+    ok 2 - şirketin veri dosyası açılamazsa istek 503 alır; 001'in verisi gösterilmez
+      ---
+      duration_ms: 186.107342
+      type: 'test'
+      ...
+    1..2
+ok 101 - şirket klasörleri: kodu değişen şirketin klasörü yeni şirkete verilmez; açılamayan şirket 001'e düşmez
+  ---
+  duration_ms: 850.977535
+  type: 'suite'
+  ...
+# Subtest: silinen şirketin eski yedekleri aynı kodla açılan yeni şirkete geçmez ve onun üzerine yüklenemez
+    # Subtest: eski (2.0.19) sirket-002 yedeği yeni 002'ye taşınmaz/listelenmez; kimliksiz yedek başka veri tabanına 409; aynı ad+kod klasörü ek alır
+    ok 1 - eski (2.0.19) sirket-002 yedeği yeni 002'ye taşınmaz/listelenmez; kimliksiz yedek başka veri tabanına 409; aynı ad+kod klasörü ek alır
+      ---
+      duration_ms: 844.427845
+      type: 'test'
+      ...
+    1..1
+ok 102 - silinen şirketin eski yedekleri aynı kodla açılan yeni şirkete geçmez ve onun üzerine yüklenemez
+  ---
+  duration_ms: 854.407972
+  type: 'suite'
+  ...
+# Subtest: geri yükleme sağlamlığı: bozuk canlı dosya, eşzamanlı istek, unvan, 001 sonucu ekranda, güncelleme sırasında uygulanmaz
+    # Subtest: şirket yeniden adlandırıldıktan sonra geri yüklenirse unvan (office.name) yeni adda kalır
+    ok 1 - şirket yeniden adlandırıldıktan sonra geri yüklenirse unvan (office.name) yeni adda kalır
+      ---
+      duration_ms: 84.697981
+      type: 'test'
+      ...
+    # Subtest: canlı dosya bozuksa geri yükleme engellenmez: önce ham kopya alınır, sonra yedeğe dönülür
+    ok 2 - canlı dosya bozuksa geri yükleme engellenmez: önce ham kopya alınır, sonra yedeğe dönülür
+      ---
+      duration_ms: 103.506772
+      type: 'test'
+      ...
+    # Subtest: şirkette geri yükleme sürerken ikinci geri yükleme, ad değiştirme, sıfırlama 409
+    ok 3 - şirkette geri yükleme sürerken ikinci geri yükleme, ad değiştirme, sıfırlama 409
+      ---
+      duration_ms: 38.653265
+      type: 'test'
+      ...
+    # Subtest: 001 geri yüklemesi başarısız olursa Yönetim → Yedekler'de görünür; güncelleme sırasında uygulanmaz
+    ok 4 - 001 geri yüklemesi başarısız olursa Yönetim → Yedekler'de görünür; güncelleme sırasında uygulanmaz
+      ---
+      duration_ms: 143.55292
+      type: 'test'
+      ...
+    1..4
+ok 103 - geri yükleme sağlamlığı: bozuk canlı dosya, eşzamanlı istek, unvan, 001 sonucu ekranda, güncelleme sırasında uygulanmaz
+  ---
+  duration_ms: 818.696361
+  type: 'suite'
+  ...
+# Subtest: budama ve otomatik yedek: güvenlik yedekleri rutin kopyalarla silinmez; değişmeyen şirket yeniden kopyalanmaz
+    # Subtest: 40 rutin yedekten sonra sıfırlama/geri yükleme öncesi yedekler yerinde; rutinler 30'a budanır
+    ok 1 - 40 rutin yedekten sonra sıfırlama/geri yükleme öncesi yedekler yerinde; rutinler 30'a budanır
+      ---
+      duration_ms: 23.746172
+      type: 'test'
+      ...
+    # Subtest: veri dosyası son yedekten beri değişmediyse otomatik yedek alınmaz; değişince alınır
+    ok 2 - veri dosyası son yedekten beri değişmediyse otomatik yedek alınmaz; değişince alınır
+      ---
+      duration_ms: 0.640512
+      type: 'test'
+      ...
+    1..2
+ok 104 - budama ve otomatik yedek: güvenlik yedekleri rutin kopyalarla silinmez; değişmeyen şirket yeniden kopyalanmaz
+  ---
+  duration_ms: 24.513339
+  type: 'suite'
+  ...
+# Subtest: yedek klasörü ve dosya adı kuralları
+    # Subtest: klasör adı: '<kod> - <ad>'; Windows'ta geçersiz karakterler temizlenir, Türkçe harfler kalır
+    ok 1 - klasör adı: '<kod> - <ad>'; Windows'ta geçersiz karakterler temizlenir, Türkçe harfler kalır
+      ---
+      duration_ms: 0.718912
+      type: 'test'
+      ...
+    # Subtest: ad: destekofis-<kod>-<zaman>-<etiket>; eski adlar tanınır; yol geçişi reddedilir
+    ok 2 - ad: destekofis-<kod>-<zaman>-<etiket>; eski adlar tanınır; yol geçişi reddedilir
+      ---
+      duration_ms: 1.219435
+      type: 'test'
+      ...
+    1..2
+ok 105 - yedek klasörü ve dosya adı kuralları
+  ---
+  duration_ms: 2.520529
+  type: 'suite'
+  ...
+# Subtest: iki şirket: Tüm Şirketler / Yalnız, liste, indirme, otomatik yedek, ad değişimi, sıfırlama, silme, yetki
+    # Subtest: Yedek Al (varsayılan Tüm Şirketler): her şirket kendi klasöründe, adında kodu, içinde doğru veri ve kimlik
+    ok 1 - Yedek Al (varsayılan Tüm Şirketler): her şirket kendi klasöründe, adında kodu, içinde doğru veri ve kimlik
+      ---
+      duration_ms: 34.974521
+      type: 'test'
+      ...
+    # Subtest: Yalnız <kod · ad>: yalnız seçili şirket (ya da verilen şirket) yedeklenir
+    ok 2 - Yalnız <kod · ad>: yalnız seçili şirket (ya da verilen şirket) yedeklenir
+      ---
+      duration_ms: 33.021354
+      type: 'test'
+      ...
+    # Subtest: liste bütün şirketleri Şirket bilgisiyle, yeniden eskiye gösterir; indirme şirketiyle ve kodla bulunur
+    ok 3 - liste bütün şirketleri Şirket bilgisiyle, yeniden eskiye gösterir; indirme şirketiyle ve kodla bulunur
+      ---
+      duration_ms: 94.926807
+      type: 'test'
+      ...
+    # Subtest: Yönetim → Şirketler: veri dosyası, boyutu, cari/kayıt sayısı, son yedek ve yedek klasörü
+    ok 4 - Yönetim → Şirketler: veri dosyası, boyutu, cari/kayıt sayısı, son yedek ve yedek klasörü
+      ---
+      duration_ms: 3.812369
+      type: 'test'
+      ...
+    # Subtest: yetki: personel yedekleri göremez/alamaz/indiremez/geri yükleyemez (403); yetkisi olmayan şirketin yedeği listede yok
+    ok 5 - yetki: personel yedekleri göremez/alamaz/indiremez/geri yükleyemez (403); yetkisi olmayan şirketin yedeği listede yok
+      ---
+      duration_ms: 12.678978
+      type: 'test'
+      ...
+    # Subtest: ad ve kod değişince klasör yeniden adlandırılır, yedekler korunur; özel karakterler temizlenir
+    ok 6 - ad ve kod değişince klasör yeniden adlandırılır, yedekler korunur; özel karakterler temizlenir
+      ---
+      duration_ms: 61.090505
+      type: 'test'
+      ...
+    # Subtest: ad değişince dolu klasörle çakışma: ek alır, karışmaz; yarım kalan taşıma kayda yazılır ve tamamlanır
+    ok 7 - ad değişince dolu klasörle çakışma: ek alır, karışmaz; yarım kalan taşıma kayda yazılır ve tamamlanır
+      ---
+      duration_ms: 8.230312
+      type: 'test'
+      ...
+    # Subtest: şirket meşgulken (geri yükleniyor/siliniyor) o şirkete gelen istek 503 alır; başka şirketin verisi gösterilmez
+    ok 8 - şirket meşgulken (geri yükleniyor/siliniyor) o şirkete gelen istek 503 alır; başka şirketin verisi gösterilmez
+      ---
+      duration_ms: 6.233266
+      type: 'test'
+      ...
+    # Subtest: sıfırlama ve silme öncesi yedekler şirketin klasörüne; şirket silinince yedek klasörü yerinde kalır
+    ok 9 - sıfırlama ve silme öncesi yedekler şirketin klasörüne; şirket silinince yedek klasörü yerinde kalır
+      ---
+      duration_ms: 177.985758
+      type: 'test'
+      ...
+    1..9
+ok 106 - iki şirket: Tüm Şirketler / Yalnız, liste, indirme, otomatik yedek, ad değişimi, sıfırlama, silme, yetki
+  ---
+  duration_ms: 970.74193
+  type: 'suite'
+  ...
+# Subtest: otomatik yedek: bu açılışta hiç açılmamış şirket de yedeklenir; npm run backup bütün şirketler
+    # Subtest: zamanlayıcı turu bütün şirketleri yedekler; 002'nin örneği açılmaz, veri tabanı bağlantısı kalmaz
+    ok 1 - zamanlayıcı turu bütün şirketleri yedekler; 002'nin örneği açılmaz, veri tabanı bağlantısı kalmaz
+      ---
+      duration_ms: 25.948988
+      type: 'test'
+      ...
+    # Subtest: gerçek zamanlayıcı (açılıştan kısa süre sonra) ve npm run backup aracı
+    ok 2 - gerçek zamanlayıcı (açılıştan kısa süre sonra) ve npm run backup aracı
+      ---
+      duration_ms: 619.843959
+      type: 'test'
+      ...
+    1..2
+ok 107 - otomatik yedek: bu açılışta hiç açılmamış şirket de yedeklenir; npm run backup bütün şirketler
+  ---
+  duration_ms: 1036.649484
+  type: 'suite'
+  ...
+# Subtest: göç: eski yedekler (kök ve sirket-002) şirket klasörlerine taşınır; tekrar açılışta iş yapmaz
+    # Subtest: açılışta taşınır (silinmez); yedek olmayan dosya, taze güncelleme yedeği ve sahipsiz klasör yerinde kalır
+    ok 1 - açılışta taşınır (silinmez); yedek olmayan dosya, taze güncelleme yedeği ve sahipsiz klasör yerinde kalır
+      ---
+      duration_ms: 42.259025
+      type: 'test'
+      ...
+    # Subtest: tekrar açılışta iş yapmaz; taşınan eski yedek kendi şirketine geri yüklenebilir, öbürüne yüklenemez (409)
+    ok 2 - tekrar açılışta iş yapmaz; taşınan eski yedek kendi şirketine geri yüklenebilir, öbürüne yüklenemez (409)
+      ---
+      duration_ms: 71.361979
+      type: 'test'
+      ...
+    1..2
+ok 108 - göç: eski yedekler (kök ve sirket-002) şirket klasörlerine taşınır; tekrar açılışta iş yapmaz
+  ---
+  duration_ms: 499.872082
+  type: 'suite'
+  ...
+# Subtest: geri yükleme: doğru şirkete; yanlış şirkete 409; 002 hemen, 001 yeniden açılışta; ortak katman korunur
+    # Subtest: yanlış şirkete geri yükleme reddedilir (409): hedef farklı, ya da yedek elle başka şirketin klasörüne konmuş
+    ok 1 - yanlış şirkete geri yükleme reddedilir (409): hedef farklı, ya da yedek elle başka şirketin klasörüne konmuş
+      ---
+      duration_ms: 6.859488
+      type: 'test'
+      ...
+    # Subtest: onay ve parola: yanlış kod 400, yanlış parola 403; daha yeni sürümün yedeği 409
+    ok 2 - onay ve parola: yanlış kod 400, yanlış parola 403; daha yeni sürümün yedeği 409
+      ---
+      duration_ms: 74.736801
+      type: 'test'
+      ...
+    # Subtest: 002: hemen geri yüklenir; önce bugünkü veri yedeklenir; 001 ve kullanıcılar etkilenmez
+    ok 3 - 002: hemen geri yüklenir; önce bugünkü veri yedeklenir; 001 ve kullanıcılar etkilenmez
+      ---
+      duration_ms: 113.597159
+      type: 'test'
+      ...
+    # Subtest: 001: geri yükleme hazırlanır, sunucu yeniden açılınca uygulanır; kullanıcılar, lisans ve şirket listesi korunur
+    ok 4 - 001: geri yükleme hazırlanır, sunucu yeniden açılınca uygulanır; kullanıcılar, lisans ve şirket listesi korunur
+      ---
+      duration_ms: 304.926275
+      type: 'test'
+      ...
+    # Subtest: servis yöneticisi altında: 001 geri yüklemesinde uygulama kendini yeniden başlatır, veri yedekteki hâline döner
+    ok 5 - servis yöneticisi altında: 001 geri yüklemesinde uygulama kendini yeniden başlatır, veri yedekteki hâline döner
+      ---
+      duration_ms: 2787.224304
+      type: 'test'
+      ...
+    # Subtest: bozuk işaret ya da kaybolmuş yedek: sunucu mevcut veriyle açılır
+    ok 6 - bozuk işaret ya da kaybolmuş yedek: sunucu mevcut veriyle açılır
+      ---
+      duration_ms: 95.983499
+      type: 'test'
+      ...
+    1..6
+ok 109 - geri yükleme: doğru şirkete; yanlış şirkete 409; 002 hemen, 001 yeniden açılışta; ortak katman korunur
+  ---
+  duration_ms: 3755.351258
+  type: 'suite'
+  ...
+# Subtest: geri yükleme dosya değiştirme: WAL'daki son işlem kaybolmaz
+    # Subtest: rename başarısız olsa da canlı veri (WAL'daki satır dahil) yerinde
+    ok 1 - rename başarısız olsa da canlı veri (WAL'daki satır dahil) yerinde
+      ---
+      duration_ms: 1.640286
+      type: 'test'
+      ...
+    1..1
+ok 110 - geri yükleme dosya değiştirme: WAL'daki son işlem kaybolmaz
+  ---
+  duration_ms: 1.778321
+  type: 'suite'
+  ...
+# Subtest: 2.0.21 · yedek denetimi: güncel kodla gerçek iş akışı
+    # Subtest: yedekler, ad/kod değişimi, silme, aynı kodla yeni şirket, otomatik tur → her yedek kendi şirketinin klasöründe
+    ok 1 - yedekler, ad/kod değişimi, silme, aynı kodla yeni şirket, otomatik tur → her yedek kendi şirketinin klasöründe
+      ---
+      duration_ms: 396.672453
+      type: 'test'
+      ...
+    # Subtest: denetim yanlış yere konmuş yedeği bulur (elle kopyalanmış: 001'in yedeği 005'in klasöründe)
+    ok 2 - denetim yanlış yere konmuş yedeği bulur (elle kopyalanmış: 001'in yedeği 005'in klasöründe)
+      ---
+      duration_ms: 35.298351
+      type: 'test'
+      ...
+    # Subtest: yetkisiz kullanıcı denetimi göremez
+    ok 3 - yetkisiz kullanıcı denetimi göremez
+      ---
+      duration_ms: 73.358828
+      type: 'test'
+      ...
+    1..3
+ok 111 - 2.0.21 · yedek denetimi: güncel kodla gerçek iş akışı
+  ---
+  duration_ms: 1836.313651
+  type: 'suite'
+  ...
+# Subtest: 2.0.21 · yedek denetimi: gerçek v2.0.19 verisinden güncelleme
+    # Subtest: 2.0.19'un bıraktığı yedekler: güncel kod açılınca her biri kendi şirketinin klasöründe; çakışma bildirilir
+    ok 1 - 2.0.19'un bıraktığı yedekler: güncel kod açılınca her biri kendi şirketinin klasöründe; çakışma bildirilir
+      ---
+      duration_ms: 531.478679
+      type: 'test'
+      ...
+    1..1
+ok 112 - 2.0.21 · yedek denetimi: gerçek v2.0.19 verisinden güncelleme
+  ---
+  duration_ms: 954.152605
+  type: 'suite'
+  ...
+# Subtest: 2.4.3 H9: Muhasebe Finans Raporları'nı varsayılan olarak görür
+    # Subtest: rol matrisi: muhasebe overview.view taşır; ANLIK DURUM kartı yalnız yöneticide; personel ve avukat değişmez
+    ok 1 - rol matrisi: muhasebe overview.view taşır; ANLIK DURUM kartı yalnız yöneticide; personel ve avukat değişmez
+      ---
+      duration_ms: 0.841277
+      type: 'test'
+      ...
+    # Subtest: ekrandan: muhasebe mizan, Vade Takip ve Rapor Merkezi'ni açar; yönetici kaldırınca 403; personel 403
+    ok 2 - ekrandan: muhasebe mizan, Vade Takip ve Rapor Merkezi'ni açar; yönetici kaldırınca 403; personel 403
+      ---
+      duration_ms: 174.019788
+      type: 'test'
+      ...
+    1..2
+ok 113 - 2.4.3 H9: Muhasebe Finans Raporları'nı varsayılan olarak görür
+  ---
+  duration_ms: 461.167545
+  type: 'suite'
+  ...
+# Subtest: yetkiye göre görünürlük
+    # Subtest: data-requires / requires ile kullanılan her yetkinin gizleme kuralı var
+    ok 1 - data-requires / requires ile kullanılan her yetkinin gizleme kuralı var
+      ---
+      duration_ms: 13.020323
+      type: 'test'
+      ...
+    1..1
+ok 114 - yetkiye göre görünürlük
+  ---
+  duration_ms: 13.782667
+  type: 'suite'
+  ...
+# Subtest: MM8 Yevmiye aynı gün sırası: olay sınıfı → yazım sırası (kimlikten bağımsız)
+    # Subtest: Y1/Y2/Y3/Y6 birim: kimlikler ters çevrilse de sıra aynı ve kurala uygun (fatura önce, cari satırları yazım sırasıyla, ters kayıt asıl fişten sonra)
+    ok 1 - Y1/Y2/Y3/Y6 birim: kimlikler ters çevrilse de sıra aynı ve kurala uygun (fatura önce, cari satırları yazım sırasıyla, ters kayıt asıl fişten sonra)
+      ---
+      duration_ms: 3.034004
+      type: 'test'
+      ...
+    # Subtest: Y4 birim: sınıf içi sıra toplamları değiştirmez — mizan ve cari bakiyeleri iki koşuda kuruşu kuruşuna aynı
+    ok 2 - Y4 birim: sınıf içi sıra toplamları değiştirmez — mizan ve cari bakiyeleri iki koşuda kuruşu kuruşuna aynı
+      ---
+      duration_ms: 1.52728
+      type: 'test'
+      ...
+    # Subtest: Y5 birim: yazım sırası taşımayan eski çağıranın satırları da belirlenimci (sınıf, sonra kimlik)
+    ok 3 - Y5 birim: yazım sırası taşımayan eski çağıranın satırları da belirlenimci (sınıf, sonra kimlik)
+      ---
+      duration_ms: 0.33174
+      type: 'test'
+      ...
+    # Subtest: Y6 birim: şüpheli alacak — aynı gün al → karşılık → tahsilat → çıkar (§4.15); tahsilat kimliği ne olursa olsun
+    ok 4 - Y6 birim: şüpheli alacak — aynı gün al → karşılık → tahsilat → çıkar (§4.15); tahsilat kimliği ne olursa olsun
+      ---
+      duration_ms: 1.601018
+      type: 'test'
+      ...
+    1..4
+ok 115 - MM8 Yevmiye aynı gün sırası: olay sınıfı → yazım sırası (kimlikten bağımsız)
+  ---
+  duration_ms: 7.272322
+  type: 'suite'
+  ...
+# Subtest: MM8 Yevmiye Defteri raporu (program kendi yazdığı veriyle)
+    # Subtest: Y1/Y3 API: aynı gün yazılan 8 cari satırı Yevmiye Defteri'nde yazım sırasıyla; aynı günün faturası onlardan önce
+    ok 1 - Y1/Y3 API: aynı gün yazılan 8 cari satırı Yevmiye Defteri'nde yazım sırasıyla; aynı günün faturası onlardan önce
+      ---
+      duration_ms: 274.916005
+      type: 'test'
+      ...
+    1..1
+ok 116 - MM8 Yevmiye Defteri raporu (program kendi yazdığı veriyle)
+  ---
+  duration_ms: 626.767414
+  type: 'suite'
+  ...
+# Subtest: ZIP yazma/okuma
+    # Subtest: yazdığını aynen okur (UTF-8 adlar, boş ve ikili dosyalar)
+    ok 1 - yazdığını aynen okur (UTF-8 adlar, boş ve ikili dosyalar)
+      ---
+      duration_ms: 5.659061
+      type: 'test'
+      ...
+    # Subtest: sistem unzip aracıyla uyumludur
+    ok 2 - sistem unzip aracıyla uyumludur
+      ---
+      duration_ms: 66.954581
+      type: 'test'
+      ...
+    # Subtest: zip-slip girişlerini reddeder
+    ok 3 - zip-slip girişlerini reddeder
+      ---
+      duration_ms: 0.957812
+      type: 'test'
+      ...
+    # Subtest: bozulmuş içeriği CRC ile yakalar
+    ok 4 - bozulmuş içeriği CRC ile yakalar
+      ---
+      duration_ms: 1.103868
+      type: 'test'
+      ...
+    1..4
+ok 117 - ZIP yazma/okuma
+  ---
+  duration_ms: 76.489498
+  type: 'suite'
+  ...
+1..117
+# tests 423
+# suites 116
+# pass 423
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 195839.110742

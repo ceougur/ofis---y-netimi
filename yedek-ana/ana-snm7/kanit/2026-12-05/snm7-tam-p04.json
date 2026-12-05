@@ -1,0 +1,32 @@
+{
+  "ad": "snm7-tam-p04",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/edoc-kullanim-kesinti-247.test.mjs test/edoc-kullanim-yedek-247.test.mjs test/edoc-uretim.test.mjs test/efatura-portali-244.test.mjs test/einvoice-240-resmi-gorunum.test.mjs test/einvoice-240-taslak.test.mjs test/einvoice-edm.test.mjs test/eksi-stok-217.test.mjs test/ekstre-ayrinti-245.test.mjs test/ekstre-ayrinti-247.test.mjs test/elestirmen-220.test.mjs test/entegrator-kullanici-adi-244.test.mjs test/ertelenen-224.test.mjs test/esmm-acik-244.test.mjs test/esmm-edm.test.mjs test/esmm-gizli-241.test.mjs test/esmm-gonderim-244.test.mjs test/esmm-ubl.test.mjs test/events.test.mjs test/excel-format.test.mjs test/export.test.mjs test/fatura-215.test.mjs test/fatura-216.test.mjs test/fatura-217.test.mjs test/fatura-230-ayarlar-banka.test.mjs test/fatura-243-stok-kdv.test.mjs test/fatura-244-numara-tarih-onay.test.mjs test/fatura-buyuk-tutar-210.test.mjs test/fatura-durum-222.test.mjs test/fatura-liste-243-fark.test.mjs test/fatura-model.test.mjs test/fis-defteri-250.test.mjs test/fis-defteri-kayit-250.test.mjs test/fis-defteri-koruma-250.test.mjs test/fis-defteri-yasam-250.test.mjs test/fixes.test.mjs test/form-izolasyon.test.mjs test/formula.test.mjs test/free.test.mjs test/fuzz-sections.test.mjs test/g1-hiz-esdegerlik-250.test.mjs test/geri-yukleme-uyari-244.test.mjs test/gg243-cekirdek-kaynak.test.mjs test/gg243-dar-kontrol-ek.test.mjs test/gg243-dar-kontrol-gonderim.test.mjs test/gg243-dar-kontrol-stok.test.mjs test/gg243-dar2-edm.test.mjs test/gg243-dar2-gonderim.test.mjs test/gg243-dar2-iade-sira.test.mjs test/gg243-dar2-olcek.test.mjs test/gg243-dar3-stok.test.mjs test/gg243-dar3.test.mjs test/gg243-gonderim.test.mjs test/gg243-stok-excel.test.mjs test/goc-243-iade-ref.test.mjs test/goc-243-stok-acilis.test.mjs test/goc-243-stok-kdv.test.mjs test/goc-244-esmm-gonderim.test.mjs test/goc-244-iptal-suresi.test.mjs test/goc-244-numara-tabani.test.mjs test/goc-244-silinen-numara.test.mjs test/goc-245-cari-vade.test.mjs test/goc-246-iade-bagi.test.mjs test/goc48-bosluk-250.test.mjs test/gorunen-adres-247.test.mjs test/guncelleme-217.test.mjs test/guncelleme-230-baglanti-sifirlama.test.mjs test/guncelleme-gercek.test.mjs test/guncelleme-hazir-geri-cekilen.test.mjs test/guncelleme-hazir.test.mjs test/guvenilirlik-221-ariza.test.mjs test/guvenilirlik-221-bulgular.test.mjs test/guvenilirlik-221-goc.test.mjs test/guvenilirlik-221-rastgele.test.mjs test/guvenilirlik-221-tatbikat.test.mjs test/hakem-k3-kasa-istek-kimligi.test.mjs test/hakem-k4-yineleme-sirasi.test.mjs test/hakem-k5-banka-eksi-kodu.test.mjs test/hakem-k7-kmh.test.mjs test/hakem-k8-kredi.test.mjs test/heal.test.mjs test/hesap-plani-sinif-250.test.mjs test/hesapsiz-acilis-250.test.mjs test/hesapsiz-acilis-v249-250.test.mjs test/hesapsiz-isaret-250.test.mjs",
+  "commit": "5ac280c874466963e91d209e12c52030c70b7c6d",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T11:30:18.293Z",
+  "sure_sn": 392.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 613,
+    "gecen": 613,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/ana-snm7/kanit/2026-12-05/snm7-tam-p04.log",
+  "klasor": "/dev/shm/ana-snm7",
+  "ham_cikti_sha256": "4594b9639269f96157387256e36419a10159ff20e9404f1b861842f557b5f0f6",
+  "ham_cikti_bayt": 242435
+}

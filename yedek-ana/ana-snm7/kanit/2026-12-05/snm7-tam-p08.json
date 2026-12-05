@@ -1,0 +1,32 @@
+{
+  "ad": "snm7-tam-p08",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/tyk-api-250.test.mjs test/tyk-birlesik8-ekranlar-250.test.mjs test/tyk-birlesik8-iade-250.test.mjs test/tyk-fark-v249-250.test.mjs test/tyk-goc-249-250.test.mjs test/tyk-iade-geri-odeme-ud3-250.test.mjs test/tyk-kapanis-250.test.mjs test/tyk-kapanis-dis-250.test.mjs test/tyk-kapanis-sigma-250.test.mjs test/tyk-kilit-olcum-250.test.mjs test/tyk-kilit-taksitli-250.test.mjs test/tyk-onbellek-250.test.mjs test/tyk-son-250.test.mjs test/tyk-tur2a-250.test.mjs test/tyk-tur2b1-250.test.mjs test/tyk-tur2b2-250.test.mjs test/ui-tur-a-249.test.mjs test/uiux-244-ux9.test.mjs test/uiux-a-243.test.mjs test/uiux-b-243.test.mjs test/update-flow.test.mjs test/update-guard.test.mjs test/updater.test.mjs test/upgrade-identity.test.mjs test/ux18-cek-fatura-244.test.mjs test/uyari-ufku-225.test.mjs test/vade-takip-gecikmis-b8-250.test.mjs test/vade-takip-gecikmis-b8b-250.test.mjs test/vade-takip-kaynak-yetki-210.test.mjs test/vade-takip-soz-b7-250.test.mjs test/vekil-parola-saklama.test.mjs test/vekil-sunucu-uygulama.test.mjs test/vekil-sunucu.test.mjs test/whatsapp-213.test.mjs test/whatsapp-b3-buyume-249.test.mjs test/whatsapp-b3-goc-249.test.mjs test/whatsapp-b3-pdf-249.test.mjs test/whatsapp-bildirim-yolu-uyari-249.test.mjs test/whatsapp-bs1-hata-kodu-250.test.mjs test/whatsapp-dk10-son3-ozel-248.test.mjs test/whatsapp-dk11-kilit-248.test.mjs test/whatsapp-dk12-kilit-bakim-sayac-248.test.mjs test/whatsapp-dk13-arka-plan-kilit-248.test.mjs test/whatsapp-dk14-isci-kapanis-248.test.mjs test/whatsapp-dk4-yeniden-dene-248.test.mjs test/whatsapp-dk5-yine-de-gonder-248.test.mjs test/whatsapp-dk6-belirsiz-yeniden-dene-248.test.mjs test/whatsapp-dk6-saat-kaymasi-248.test.mjs test/whatsapp-dk7-bekletti-ikinci-deneme-248.test.mjs test/whatsapp-dk7-bekletti-iptal-248.test.mjs test/whatsapp-dk7-belirsiz-ileti-248.test.mjs test/whatsapp-dk7-son3-pencere-248.test.mjs test/whatsapp-dk8-bekletti-geri-yukleme-248.test.mjs test/whatsapp-dk8-g-ek-248.test.mjs test/whatsapp-dk8-g-son-248.test.mjs test/whatsapp-dk8-g-yeni-belirsiz-248.test.mjs test/whatsapp-dk8-gec-teslim-248.test.mjs test/whatsapp-dk8-h-ozel-aralik-248.test.mjs test/whatsapp-dk8-i-tasinan-248.test.mjs test/whatsapp-dk8-iki-bekletti-248.test.mjs test/whatsapp-dk9-acilis-gunu-248.test.mjs test/whatsapp-dk9-ilke-248.test.mjs test/whatsapp-dk9-m-kanca-tasinan-248.test.mjs test/whatsapp-elle-alici-249.test.mjs test/whatsapp-g1-graph-surum-250.test.mjs test/whatsapp-gonderim-listesi-248.test.mjs test/whatsapp-meta-graph.test.mjs test/whatsapp-meta-izolasyon.test.mjs test/whatsapp-onizleme-olcek-248.test.mjs test/whatsapp-q1-tum-kisi-donemi-248.test.mjs test/whatsapp-q2-yine-de-gonder-kabul-248.test.mjs test/whatsapp-q3-tasinan-gonderiliyor-248.test.mjs test/whatsapp-q4-dosyasiz-imzali-248.test.mjs test/whatsapp-q5-son-kabul-248.test.mjs test/whatsapp-s1-satir-denemeyi-bilmiyor-248.test.mjs test/whatsapp-t-durum-karar-tablosu-248.test.mjs test/whatsapp-t1-b2-248.test.mjs test/whatsapp-t1-b3-248.test.mjs test/whatsapp-t1-p2-248.test.mjs test/whatsapp-t1-p4-248.test.mjs test/whatsapp-t1-p6-248.test.mjs test/whatsapp-t2-1-248.test.mjs test/whatsapp-t2-2-248.test.mjs test/whatsapp-t2-3-248.test.mjs test/whatsapp-t2-4-248.test.mjs",
+  "commit": "5ac280c874466963e91d209e12c52030c70b7c6d",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T12:00:03.840Z",
+  "sure_sn": 447.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 639,
+    "gecen": 639,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/ana-snm7/kanit/2026-12-05/snm7-tam-p08.log",
+  "klasor": "/dev/shm/ana-snm7",
+  "ham_cikti_sha256": "3d581610bbbd33de766defe7fca8adff96460a9779b2005366d23b12df2ebb68",
+  "ham_cikti_bayt": 273782
+}
