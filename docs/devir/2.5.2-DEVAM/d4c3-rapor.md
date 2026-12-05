@@ -2,7 +2,7 @@
 
 Taban `t252-d4c3-taban` = fddd92c56. Tasarım notu `docs/devir/2.5.2-DEVAM/d4c3-tasarim.md` (koddan önce yazıldı; 001 YENİLE TABLOSU ve NASIL BOZULUR listesi orada — testler o listeden).
 
-SÜREN KOŞU: İş 8 hız ölçümü p1 (002; taban → yeni, ölçüm kilidi ÖZEL; betik not defteri `d4c3/hiz-kos.sh`) — kilit bekleniyor (07:49 UTC'den beri; yük ~5, başka ajanların / ana oturumun parçaları).
+SÜREN KOŞU: mutant parça p1 (İş 1 mutantları M1a–M5, iki TZ; ayrı kopya /dev/shm/d4c3-mut/kod; betik not defteri d4c3/mutant-kos.sh) — 08:2x UTC'de başladı. Hız ölçümü BİTTİ (§7).
 
 ## 0. Değişen gözlenebilir davranışlar (önce → sonra)
 
@@ -129,7 +129,37 @@ G2 / G3 / G4 / G5 / G6 / G7 / G8 / G9 tabanda da YEŞİL (karakterizasyon — bu
 
 ## 6. Komşular (İş 7) — (koşu sonrası doldurulur)
 
-## 7. Hız (İş 8) — (koşu sonrası doldurulur)
+## 7. Hız (İş 8 — ders 47 / 52 / 53 (a))
+
+Veri: ana oturumun temiz-100k kopyası (`ana-kabul/temiz-100k`; 001 ~82 bin para satırı / 102.295 cari satırı, 002 ~8 bin / 12.009), `test/devir-hiz-hazirlik.mjs` (001) + betiğin `hazirla` kipi (002: 58 taslak
+silindi, 51 ay mahsup, ön izlemede durduran yok). Her koşu TAZE kopya, ölçüm kilidi ÖZEL (`flock -x -w 3600 …/olcum.lock`), TZ İstanbul, sahte saat 10.01.2027, K 31.12.2026; okumalar 5 tekrar (ilk
+çağrı ısınma), medyan ms (parantezde olay döngüsü en çok ms). Yük başta / sonda her JSON'da (`yukBasta` / `yukSonda`; hepsi ≤ 2 → `gecerli: evet`). Kanıt `docs/kanit/2026-12-05/d4c3-{taban,yeni}-hiz00{1,2}-ist.json`,
+A/B `d4c3-*-hizab002-*-ist.json`, koşu günlüğü `d4c3-hiz-kosu-ist.log`. Betik `test/fixtures/d4c3-hiz-olcum.mjs` (kod kökü verilir → taban kendi modülleriyle).
+
+| Yol | 002 taban | 002 yeni | 001 taban | 001 yeni |
+|---|---|---|---|---|
+| DEVİRSİZ durum yanıtı | 1 (0) | 2 (0) | 2 (0) | 1 (0) |
+| DEVİRSİZ Açık Faturalar | 56 (0) | 76 (0) * | 710 (0) | 647 (0) |
+| DEVİRSİZ Genel Bakış | 12 (0) | 18 (0) * | 125 (0) | 114 (0) |
+| DEVİRSİZ Şirketler Özeti | 11 (0) | 18 (0) * | 112 (0) | 111 (0) |
+| Ön denetim (ön izleme işi) | 1.671 (24) | 2.086 (28) ** | 13.778 (134) | 14.985 (175) ** |
+| DEVİRLİ durum yanıtı | 1 (0) | 3 (0) | 1 (0) | 2 (0) |
+| DEVİRLİ Açık Faturalar | 2 (0) — boş | 9 (11) — kalemler | 1 (0) — boş | 44 (0) — kalemler |
+| DEVİRLİ Genel Bakış | 6 (0) | 8 (0) | 48 (0) | 34 (0) |
+| DEVİRLİ Şirketler Özeti | 6 (0) | 7 (0) | 40 (0) | 34 (0) |
+| Devri Yenile (başlat + Bitir [+ 001 yeniden başlatma]) | 436 + 7.738 = 8.174 (17) | 322 + 7.289 = 7.611 (25) | REDDEDİLDİ 409 `yenile:yenile-001` | 2.128 + 63.363 + 4.707 = **70.198** (114) — bütçe 10 dk İÇİNDE |
+| Yenilenmiş Açık Faturalar / Genel Bakış / Şirketler Özeti | 1 / 7 / 6 | 8 / 6 / 6 | — | 48 / 37 / 36 |
+| Geri Al ön bilgi / iş / 001 yeniden başlatma | 237 / 965 (120) / — | 240 / 869 (135) / — | 519 / 2.694 (237) / 19.543 | 519 / 2.724 (192) / 17.095 |
+
+001 Yenile aşamaları (yeni): Bitir isteğinden takasa 62.633 ms (kuru devir + mutabakat — 002'nin aynı adımıyla aynı kod; 002'de 7.116), kapat 4, hazırlık 0, eski arşiv 1, arşiv 1, kayıt 725 (48).
+
+\* DEVİRSİZ 002 farkı ÖLÇÜM SIRASI kaynaklı, kod değil — ders 15 / 52 ile A/B yeniden ölçüldü (aynı taze kopya, 15 tekrar, sıra yeni → taban → yeni → taban, ölçüm kilidi özel):
+Açık Faturalar 60 / 62 / 77 / 73, Genel Bakış 13 / 13 / 18 / 18, Şirketler Özeti 12 / 13 / 18 / 16 — taban ile yeni AYNI, fark koşunun sırasıyla gidiyor. Devirsiz yolun eklediği iş tek satırlık yoklama
+(`hasDevirInvoiceItems`: kısmi dizin `idx_account_entries_devir_run` ile, sorgu planı `SCAN … USING INDEX idx_account_entries_devir_run`; 20 kez 0,13 ms 002'de, 0,09 ms 001'de) + `PRAGMA table_info` (20 kez 0,4 ms).
+001 devirsiz (82 bin satır) yeni ≤ taban. → **devirsiz dosyada kötüleşen yol YOK.**
+\*\* Ön denetimin kodu bu turda değişmedi (K kodlanmadı); fark gürültü (iş parçacığında, yük 1–2).
+DEVİRLİ Açık Faturalar'ın artışı (001: 1 → 44 ms) beklenen işin bedeli: taban kalemleri hiç göstermiyordu (boş liste); yeni tek borç sırasını bir kez kurar (`allEntryStates`). Olay döngüsü en çok ≤ 11 ms.
+Devri Yenile 001 100 bin satırda 70 sn; 1 M satır (İş 5 (c)) DOĞRULANMADI — betik hazır, §9.
 
 ## 8. KULLANICIYA SORULMALI
 
