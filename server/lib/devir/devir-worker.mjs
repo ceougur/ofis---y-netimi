@@ -20,6 +20,10 @@ import { registerStockRoutes } from "../../routes/stock.mjs";
 import { runPreview } from "./plan-worker.mjs";
 import { devirReport } from "./report.mjs";
 import { balancesOf, floorRowsOf, makeWorkCopies, measureInvariants, prepareArchive, pruneNewYear, tableCountsOf, writeOpenings } from "./apply.mjs";
+import path from "node:path";
+import { renewNewYear, sessionDiff } from "./renew.mjs";
+
+const quote = value => `'${String(value).replaceAll("'", "''")}'`;
 
 export const DEVIR_STEPS = Object.freeze(["kip", "yedek", "alan", "kopya", "plan", "arsiv", "yeni-yil", "degismez"]);
 
@@ -45,7 +49,7 @@ const diskFull = step => Object.assign(new Error(`database or disk is full (${st
 const stop = (kod, ayrinti = null) => Object.assign(new Error(kod), { devirNeden: kod, ayrinti });
 
 /** Kopyada üret → doğrula (adım 3–7). Dönüş: sonuç nesnesi (JSON). Hata: devirNeden alanlı Error (çağıran nedeni iletiye çevirir). */
-export function runApplyDry({ livePath, workDir, job, time, previewStamp = "", runId, user, companyId = "", test = {}, progress = () => {}, report = null }) {
+export function runApplyDry({ livePath, workDir, job, time, previewStamp = "", runId, user, companyId = "", test = {}, progress = () => {}, report = null, onPlan = null }) {
   let raporJson = "";
   const step = name => {
     progress(name);
@@ -103,6 +107,8 @@ export function runApplyDry({ livePath, workDir, job, time, previewStamp = "", r
     if (previewStamp && plan.meta.veriSurumu !== previewStamp) throw stop("on-izleme-bayat", { onceki: previewStamp, simdiki: plan.meta.veriSurumu });
     // 2.5.2 D4a TUR 6 (İş 6): ölçüm için ön denetim / değişmez atlama alanları KALDIRILDI (BM-D4A3-1 (4)).
     if (preview.onDenetim?.durdurur?.length) throw stop("on-denetim", { iletiler: preview.onDenetim.durdurur });
+    // 2.5.2 D4c TUR 2 (Devri Yenile): yeni plan ve budamadan önceki numara tabanı satırları çağırana (renew — yeni yıl kopyası yerinde yazılır).
+    onPlan?.(plan, live.floorRows);
     step("plan");
     const at = new Date(time).toISOString();
     // 5. Arşiv kopyası.
@@ -205,6 +211,107 @@ export function runApplyDry({ livePath, workDir, job, time, previewStamp = "", r
   } finally {
     for (const db of opened) close(db);
   }
+}
+
+/**
+ * 2.5.2 D4c TUR 2 — DEVRİ YENİLE (docs/devir/2.5.2-DEVAM/d4c2-tasarim.md §B): düzeltilmiş kaynak (sessionPath) ↔ taban (basePath) farkı → devrin kendi yolu (runApplyDry) düzeltilmiş kaynakta
+ * (yeni arşiv + yeni plan) → canlı yeni yılın KOPYASINDA yerinde yeniden yazım (renew.mjs renewNewYear) → Mutabakat önce / sonra. Canlı dosya ve arşiv DEĞİŞMEZ (takas ana iş parçacığında).
+ * Çıktılar workDir'de: arsiv.sqlite (yeni arşiv), yenile-yeni-yil.sqlite (yeni yıl), yeni-yil.sqlite (devrin kendi çıktısı — yalnız ölçü / KDV detayı; takasa girmez).
+ */
+export function runRenewDry({ livePath, basePath, sessionPath, workDir, job, time, runId, oldRunId, user, companyId = "", test = {}, progress = () => {}, report = null }) {
+  const opened = [];
+  const open = (file, readOnly = false) => {
+    const db = openDatabase(file, { readOnly });
+    opened.push(db);
+    return db;
+  };
+  try {
+    progress("yenile-fark");
+    const sessionDb = open(sessionPath, true);
+    const sessionStore = createStore(sessionDb);
+    sessionDb.exec(`ATTACH DATABASE ${quote(basePath)} AS b`);
+    const diff = sessionDiff({ sessionStore, K: job.K });
+    sessionDb.exec("DETACH DATABASE b");
+    if (diff.sema.length) throw stop("yenile-sema", { tablolar: diff.sema });
+    if (diff.kSonrasi.length) throw stop("yenile-k-sonrasi", { tablolar: diff.kSonrasi });
+    // Önceki planın bağları (kullanıcının devirden sonra değiştirdiği bağ korunur) — tabanın ön izlemesi (salt okunur).
+    progress("yenile-onceki-plan");
+    const baseDb = open(basePath, true);
+    const baseStore = createStore(baseDb);
+    const bs = servicesFor(baseStore, time);
+    let oldPlan;
+    baseDb.exec("BEGIN");
+    try {
+      oldPlan = runPreview({ store: baseStore, ledger: bs.ledger, job }).plan;
+    } finally {
+      baseDb.exec("COMMIT");
+    }
+    // Devrin kendi yolu düzeltilmiş kaynakta (yeni arşiv; değişmezler).
+    let newPlan = null;
+    let floorRows = [];
+    const sonuc = runApplyDry({ livePath: sessionPath, workDir, job, time, runId, user, companyId, test, progress, report, onPlan: (plan, rows) => ((newPlan = plan), (floorRows = rows)) });
+    // Yeni yıl: canlının tutarlı kopyası, yerinde yeniden yazım (TEK işlem).
+    progress("yenile-yeni-yil");
+    const target = path.join(workDir, "yenile-yeni-yil.sqlite");
+    const liveDb = open(livePath, true);
+    try {
+      liveDb.exec(`VACUUM INTO ${quote(target)}`);
+    } finally {
+      liveDb.close();
+    }
+    const nyDb = open(target);
+    const nyStore = createStore(nyDb);
+    const ns = servicesFor(nyStore, time, { bank: true });
+    ns.floorRows = floorRows;
+    const redsOf = () => {
+      nyDb.exec("BEGIN");
+      try {
+        return (ns.integrity.run()?.checks || []).filter(check => check.ok === false).map(check => String(check.name || check.title || check.code || "").slice(0, 160));
+      } finally {
+        nyDb.exec("COMMIT");
+      }
+    };
+    const before = redsOf();
+    nyDb.exec(`ATTACH DATABASE ${quote(basePath)} AS b`);
+    nyDb.exec(`ATTACH DATABASE ${quote(sessionPath)} AS s`);
+    nyDb.exec(`ATTACH DATABASE ${quote(path.join(workDir, "yeni-yil.sqlite"))} AS n`);
+    const at = new Date(time).toISOString();
+    let yenile;
+    try {
+      yenile = nyStore.tx(() => nyStore.raw("devir.renew.yeni-yil", () => renewNewYear(nyStore, ns, { K: job.K, diff, oldRunId, runId, oldPlan, newPlan, user, at })));
+    } finally {
+      for (const name of ["b", "s", "n"]) nyDb.exec(`DETACH DATABASE ${name}`);
+    }
+    if (test?.boz === "yenile-kasa") nyStore.raw("test.boz", () => nyStore.run("UPDATE cash_entries SET amount = amount + 1 WHERE devir_run = ?", runId));
+    const after = redsOf();
+    const yeniKirmizi = after.filter(name => !before.includes(name));
+    nyDb.exec("PRAGMA wal_checkpoint(TRUNCATE)");
+    if (yeniKirmizi.length) throw stop("yenile-mutabakat", { kirmizi: yeniKirmizi });
+    return { ...sonuc, yenile: { fark: { ayarlar: diff.ayarlar, tablolar: Object.fromEntries(Object.entries(diff.tablolar).map(([t, row]) => [t, { eklenen: row.eklenen.length, degisen: row.degisen.length, silinen: row.silinen.length }])) }, ...yenile, mutabakat: { once: before, sonra: after } } };
+  } finally {
+    for (const db of opened) {
+      try {
+        db.close();
+      } catch {
+        // kapalı
+      }
+    }
+  }
+}
+
+if (!isMainThread && workerData?.devirYenile) {
+  let reply;
+  try {
+    let raporJson = "";
+    const sonuc = runRenewDry({ ...workerData, progress: asama => parentPort.postMessage({ type: "progress", asama }), report: text => (raporJson = text) });
+    reply = { type: "result", ok: true, json: JSON.stringify(sonuc), raporJson };
+  } catch (error) {
+    const kod = error?.devirNeden || (error?.code === "SQLITE_FULL" || /disk is full|ENOSPC/i.test(String(error?.message || "")) ? "disk-dolu" : "");
+    reply = kod
+      ? { type: "result", ok: false, neden: { kod, ayrinti: error?.ayrinti ? JSON.parse(JSON.stringify(error.ayrinti)) : null }, message: String(error?.message || "") }
+      : { type: "result", ok: false, status: Number(error?.status) || 500, code: error?.code || "", message: String(error?.message || error), stack: String(error?.stack || "") };
+  }
+  parentPort.postMessage(reply);
 }
 
 // 2.5.2 D4c tur 1 — Devri Geri Al'ın "devirden sonra girilen kayıt" sayımı (lib/devir/undo.mjs countAfterDevir; iki dosya salt okunur — olay döngüsü tutulmaz, ders 47).

@@ -294,7 +294,7 @@ describe("D4b tur 2 — aynı anda ikinci devir, bakımdaki şirket (dört alanl
     assert.equal(seen[0].status, 503, "ikinci devir isteği");
     assert.equal(seen[0].data.ileti.kod, "bakim-kapisi");
     assert.equal(seen[1].status, 503, "bakımdaki şirkete yazma");
-    assert.match(seen[1].data.error, /^“002 · Eşzamanlı İkinci” şirketinde yıl sonu devri yapılıyor; bu sırada kayıt girilemez\. .+ Yapılacaklar: \(1\) Birkaç dakika sonra yeniden deneyin\. \(2\) .+ Gidilecek yer: Ayarlar › Yıl Sonu Devri\. Bu istekle hiçbir kayıt yazılmadı\.$/);
+    assert.match(seen[1].data.error, /^“002 · Eşzamanlı İkinci” şirketinde yıl sonu devri yapılıyor; bu sırada kayıt girilemez\. .+ Yapılacaklar: \(1\) Birkaç dakika sonra yeniden deneyin\. \(2\) .+ Gidilecek yer: Yönetim › Yıl Sonu Devri\. Bu istekle hiçbir kayıt yazılmadı\.$/);
     // "Açmayı denedi → sonra dosya değişti": takas sırasında gelen okuma şirketi YENİDEN AÇMAZ (meşgul — 503), takastan sonra okuma yeni yılı görür.
     assert.equal(seen[2].status, 503, `takas sırasında okuma şirketi açmadı: ${JSON.stringify(seen[2].data).slice(0, 200)}`);
     assert.equal((await api.get(at("/api/workspace/cash", second.id))).status, 200);

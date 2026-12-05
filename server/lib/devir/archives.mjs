@@ -147,7 +147,9 @@ export function scanArchiveDirs(companyDataDir) {
 // Kayıt girdisinin dosyada tutulan alanları (sirketler.json ve yan dosya aynı biçim).
 // pending*: göçün kopyası hazır ve asıl dosyanın adına taşınmak üzere (2.5.0 D2 tur 2 — iki aşamalı göç; lib/devir/archive-open.mjs). Taşımadan sonra süreç ölürse
 // dosyanın özeti pendingSha256'yı tutar; açılışta / Doğrula'da kabul edilip kesinleştirilir.
-export const ARCHIVE_FIELDS = ["year", "cutoff", "runId", "sha256", "size", "schemaVersion", "createdAt", "createdBy", "backup", "migratedAt", "migratedFrom", "previousSha256", "verifiedAt", "recovered", "pendingSha256", "pendingFrom", "pendingAt"];
+// 2.5.2 D4c TUR 2 (Devri Yenile — d4c2-tasarim.md §B Y-5, Y-7): renewedFrom (önceki çalışmalar, ilkten sona — Geri Al zinciri), renewedAt, renewedBy, ledgerRule (arşivin donduğu defter kuralı;
+// yoksa devir anının kuralı = 2.5.2'nin kuralı sayılır), sourceSha256 (arsiv/<yıl>/devir-kaynagi.sqlite özeti — sonraki Yenile'nin tabanı).
+export const ARCHIVE_FIELDS = ["year", "cutoff", "runId", "sha256", "size", "schemaVersion", "createdAt", "createdBy", "backup", "migratedAt", "migratedFrom", "previousSha256", "verifiedAt", "recovered", "pendingSha256", "pendingFrom", "pendingAt", "renewedFrom", "renewedAt", "renewedBy", "ledgerRule", "sourceSha256"];
 export function cleanArchiveEntry(entry) {
   if (!entry || !validYear(entry.year)) return null;
   const out = {};
@@ -206,7 +208,9 @@ export function adoptionOf({ companyId, item, liveYears, recovered = false }) {
   const sha = trusted ? String(sidecar.sha256 || "") : "";
   // 2.5.0 D2 tur 2: yarıda kalan göçün bekleyen özeti de kaydın kopyasından gelir (kayıt defteri kaybı + taşımadan sonra kesilen göç — dosya bekleyen özeti tutar).
   const pending = trusted && sidecar.pendingSha256 ? { pendingSha256: String(sidecar.pendingSha256), pendingFrom: sidecar.pendingFrom, pendingAt: sidecar.pendingAt } : {};
+  // 2.5.2 D4c TUR 2: Yenile zinciri kaydın kopyasından (Geri Al ilk devrin yedeğine döner).
+  const renewed = trusted && Array.isArray(sidecar.renewedFrom) ? { renewedFrom: sidecar.renewedFrom.map(String), renewedAt: sidecar.renewedAt, ledgerRule: sidecar.ledgerRule, sourceSha256: sidecar.sourceSha256 } : {};
   return {
-    entry: cleanArchiveEntry({ year: item.year, cutoff: facts.mark.cutoff || live.cutoff, runId: facts.mark.runId, sha256: sha, size, schemaVersion: facts.schemaVersion, createdAt: facts.mark.createdAt, backup: sidecar?.backup, recovered: true, ...pending }),
+    entry: cleanArchiveEntry({ year: item.year, cutoff: facts.mark.cutoff || live.cutoff, runId: facts.mark.runId, sha256: sha, size, schemaVersion: facts.schemaVersion, createdAt: facts.mark.createdAt, backup: sidecar?.backup, recovered: true, ...pending, ...renewed }),
   };
 }

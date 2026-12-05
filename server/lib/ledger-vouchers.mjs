@@ -134,6 +134,24 @@ export function pruneVouchersThrough(store, cutoff, { keep = "after" } = {}) {
   });
 }
 
+/**
+ * 2.5.2 D4c TUR 2 — Devri Yenile'nin DAR yolu (docs/devir/2.5.2-DEVAM/d4c2-tasarim.md §B Y-2): YALNIZ bakım kipindeki Yenile KOPYASINDA (lib/devir/renew.mjs), dış işlemin içinde.
+ * Önceki devrin açılış fişi (kaynak `devir:<çalışma>`) ve satırları silinir — yeni çalışma kendi açılış fişini devrin yoluyla yazar. Başka kaynaklı fişe dokunulmaz; ters kaydı olan fiş
+ * silinmez (kullanıcı devir fişini ters kaydettiyse Yenile durur — çağıran sayıya bakar). Dönüş: { ledger_vouchers, ledger_voucher_lines, tersKayitli }.
+ */
+export function removeDevirVouchers(store, runId) {
+  if (!/^devir-\d{4}-[a-z0-9-]{4,60}$/.test(String(runId || ""))) throw new TypeError("removeDevirVouchers: devir çalışması kimliği değil");
+  if (!has(store, "ledger_vouchers")) return { ledger_vouchers: 0, ledger_voucher_lines: 0, tersKayitli: 0 };
+  const source = `devir:${runId}`;
+  const reversed = Number(store.get("SELECT COUNT(*) AS n FROM ledger_vouchers r JOIN ledger_vouchers v ON r.reversal_of = v.id WHERE v.source = ?", source).n) || 0;
+  if (reversed) return { ledger_vouchers: 0, ledger_voucher_lines: 0, tersKayitli: reversed };
+  return withTriggersLifted(store, () => {
+    const lines = store.run("DELETE FROM ledger_voucher_lines WHERE voucher_id IN (SELECT id FROM ledger_vouchers WHERE source = ?)", source).changes;
+    const heads = store.run("DELETE FROM ledger_vouchers WHERE source = ?", source).changes;
+    return { ledger_vouchers: Number(heads) || 0, ledger_voucher_lines: Number(lines) || 0, tersKayitli: 0 };
+  });
+}
+
 const CREATED_TRACE = "ledger.voucher.created";
 /** Kaldırılmayan (kuşkulu) izsiz fişin nedeni — Mutabakat Günlüğü kaydının metni (cümle düzeni). */
 const DOUBT_TEXT = Object.freeze({

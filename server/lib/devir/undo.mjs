@@ -51,14 +51,17 @@ export function undoTargetOf({ archives = [], liveYears = [], year = "" } = {}) 
 }
 
 /** Devir öncesi yedeği seçer: kayıttaki yedek adı, yoksa aynı yılın devir-oncesi etiketli ve AYNI devir çalışmalı yedeği. Dönüş: { backup } ya da { kod, ayrinti }. */
+// 2.5.2 D4c TUR 2 (Y-7): Yenile'den sonra kayıt yeni çalışmayı taşır; yedek İLK devrin çalışmasıyla alınmıştır — zincir (renewedFrom, ilkten sona) izlenir, ilk devrin yedeği seçilir.
+export const runChainOf = entry => [...(Array.isArray(entry?.renewedFrom) ? entry.renewedFrom.map(String) : []), String(entry?.runId || "")].filter(Boolean);
 export function pickDevirBackup({ list = [], entry, year }) {
   const label = `devir-oncesi-${year}`;
+  const chain = runChainOf(entry);
   const byName = entry?.backup ? list.find(item => item.name === entry.backup) : null;
-  const byRun = list.find(item => item.state === "tamam" && item.label === label && item.runId && item.runId === entry?.runId);
+  const byRun = list.find(item => item.state === "tamam" && item.label === label && item.runId && item.runId === chain[0]) || list.find(item => item.state === "tamam" && item.label === label && item.runId && chain.includes(item.runId));
   const chosen = byName || byRun || null;
   if (!chosen) return { kod: "yedek-yok", ayrinti: { yil: String(year), ad: entry?.backup || "" } };
   if (chosen.state !== "tamam") return { kod: "yedek-bozuk", ayrinti: { yil: String(year), durum: chosen.state } };
-  if (chosen.label !== label || (chosen.runId && entry?.runId && chosen.runId !== entry.runId)) return { kod: "yedek-baska", ayrinti: { yil: String(year), neden: "devir" } };
+  if (chosen.label !== label || (chosen.runId && chain.length && !chain.includes(chosen.runId))) return { kod: "yedek-baska", ayrinti: { yil: String(year), neden: "devir" } };
   return { backup: chosen };
 }
 

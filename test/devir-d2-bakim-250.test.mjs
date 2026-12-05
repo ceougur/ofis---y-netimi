@@ -472,7 +472,7 @@ describe("D2 bakım kipi (G1.1)", () => {
       const removed = await admin.del(`/api/admin/users/${worker.id}?reassignTo=${adminId}`);
       assert.deepEqual([removed.status, removed.data?.code], [503, "maintenance"], `bakımda görevlerini devrederek kullanıcı sil: ${removed.status} ${JSON.stringify(removed.data).slice(0, 240)}`);
       // 2.5.2 D4b tur 2 BİLEREK DEĞİŞTİ (görev maddesi 4 (g): bakım kapısının iletisi DEVİR NEDEN DURDU'nun dört alanıyla — lib/devir/iletiler.mjs bakimKapisiIletisi; eski cümlenin başı aynen).
-      assert.equal(removed.data.error, "“001 · Görev” şirketinde yıl sonu devri yapılıyor; bu sırada kayıt girilemez. Devir şirketin verisini arşiv ve yeni yıl olarak ayırırken araya giren kayıt iki dosyadan birinde kaybolurdu. Yapılacaklar: (1) Birkaç dakika sonra yeniden deneyin. (2) Devrin durumunu Yıl Sonu Devri'nde izleyebilirsiniz. Gidilecek yer: Ayarlar › Yıl Sonu Devri. Bu istekle hiçbir kayıt yazılmadı.");
+      assert.equal(removed.data.error, "“001 · Görev” şirketinde yıl sonu devri yapılıyor; bu sırada kayıt girilemez. Devir şirketin verisini arşiv ve yeni yıl olarak ayırırken araya giren kayıt iki dosyadan birinde kaybolurdu. Yapılacaklar: (1) Birkaç dakika sonra yeniden deneyin. (2) Devrin durumunu Yıl Sonu Devri'nde izleyebilirsiniz. Gidilecek yer: Yönetim › Yıl Sonu Devri. Bu istekle hiçbir kayıt yazılmadı.");
       assert.equal(removed.data.ileti?.kod, "bakim-kapisi");
       assert.equal(removed.headers.get("retry-after"), "30");
       assert.deepEqual([tasksOf(worker.id), tasksOf(adminId), deletedAt()], [1, 0, null], "veri değişmedi (görev devredilmedi, kullanıcı silinmedi — işlem geri alındı)");
