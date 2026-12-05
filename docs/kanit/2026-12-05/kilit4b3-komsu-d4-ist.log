@@ -1,0 +1,1840 @@
+TAP version 13
+# Subtest: D4a TUR 7 — İş 1 (d): K'den sonra ters kaydedilmiş ≤K fiş ön izlemede DURDURUR
+    # Subtest: ön izleme 'ters-kayit-k-sonrasi' maddesini dört alanla verir (tabanda DURDURUR boş); kuru koşu ve takas 409, ilk neden aynı; Aralık içinde ters kaydedilen fiş durdurmaz
+    ok 1 - ön izleme 'ters-kayit-k-sonrasi' maddesini dört alanla verir (tabanda DURDURUR boş); kuru koşu ve takas 409, ilk neden aynı; Aralık içinde ters kaydedilen fiş durdurmaz
+      ---
+      duration_ms: 1007.08126
+      type: 'test'
+      ...
+    1..1
+ok 1 - D4a TUR 7 — İş 1 (d): K'den sonra ters kaydedilmiş ≤K fiş ön izlemede DURDURUR
+  ---
+  duration_ms: 1007.702428
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 7 — İş 1 (b) / (e): bankaya geçmemiş POS tahsilatı ön izlemede DURDURUR (gerçek neden; 'Devir Denetimi Tutmadı' değil)
+    # Subtest: 30.12'de POS satışı (valör 2 iş günü → 04.01.2027): ön izleme 'pos-bekleyen' (tutar 780,00 TL — planın 108.NN satırı); kuru koşu ve takas aynı nedenle 409
+    ok 1 - 30.12'de POS satışı (valör 2 iş günü → 04.01.2027): ön izleme 'pos-bekleyen' (tutar 780,00 TL — planın 108.NN satırı); kuru koşu ve takas aynı nedenle 409
+      ---
+      duration_ms: 597.22584
+      type: 'test'
+      ...
+    1..1
+ok 2 - D4a TUR 7 — İş 1 (b) / (e): bankaya geçmemiş POS tahsilatı ön izlemede DURDURUR (gerçek neden; 'Devir Denetimi Tutmadı' değil)
+  ---
+  duration_ms: 597.359739
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 7 — İş 1 (b): tanımı bulunamayan banka alt hesabındaki bakiye ön izlemede DURDURUR
+    # Subtest: 309.04 alt hesabında bakiye → 'atanmamis-banka' dört alanla ('bu yüzden devir duruyor'); yalnız 102.00 / 108.00 → durdurmaz
+    ok 1 - 309.04 alt hesabında bakiye → 'atanmamis-banka' dört alanla ('bu yüzden devir duruyor'); yalnız 102.00 / 108.00 → durdurmaz
+      ---
+      duration_ms: 1.530878
+      type: 'test'
+      ...
+    1..1
+ok 3 - D4a TUR 7 — İş 1 (b): tanımı bulunamayan banka alt hesabındaki bakiye ön izlemede DURDURUR
+  ---
+  duration_ms: 1.715916
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 7 — İş 1 (f): Devri Yenile'nin iki dosyalı okuyucusu — K sonrası bağlar arşiv + yeni yıldan okunur, devirsiz tek dosya okuyucusuyla AYNI
+    # Subtest: arayüz var: linksAfterTwoFiles (iki dosya) ve linksAfter (tek dosya) dışa aktarılmış
+    ok 1 - arayüz var: linksAfterTwoFiles (iki dosya) ve linksAfter (tek dosya) dışa aktarılmış
+      ---
+      duration_ms: 0.487384
+      type: 'test'
+      ...
+    # Subtest: takaslı devir 'done'; iki dosyalı okuyucu devirsiz okuyucuyla aynı satırları verir (çek, nakit, havale bağı; K'de kapanmış faturaya bağ; mahsubun iki tarafı; iade → asıl)
+    ok 2 - takaslı devir 'done'; iki dosyalı okuyucu devirsiz okuyucuyla aynı satırları verir (çek, nakit, havale bağı; K'de kapanmış faturaya bağ; mahsubun iki tarafı; iade → asıl)
+      ---
+      duration_ms: 8.932404
+      type: 'test'
+      ...
+    1..2
+ok 4 - D4a TUR 7 — İş 1 (f): Devri Yenile'nin iki dosyalı okuyucusu — K sonrası bağlar arşiv + yeni yıldan okunur, devirsiz tek dosya okuyucusuyla AYNI
+  ---
+  duration_ms: 1848.6336
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 8 — İş 2: KDV mahsubu yapılmamış ay devri DURDURUR (S-D4A2-1 = A)
+    # Subtest: mahsupsuz Aralık: ön izleme 'kdv-mahsup-yapilmamis' (cümle kararın (2)'si AYNEN, dört alan temiz); Ocak dönemli Aralık belgesi tutara girmez; kuru koşu ve takas 409 aynı nedenle
+    ok 1 - mahsupsuz Aralık: ön izleme 'kdv-mahsup-yapilmamis' (cümle kararın (2)'si AYNEN, dört alan temiz); Ocak dönemli Aralık belgesi tutara girmez; kuru koşu ve takas 409 aynı nedenle
+      ---
+      duration_ms: 735.875087
+      type: 'test'
+      ...
+    # Subtest: birden çok ay birlikte (Ekim ve Kasım mahsupsuz, Aralık mahsupsuz) tek maddede ay sırasıyla; yalnız Ocak dönemli Aralık belgesi olan ay durdurmaz
+    ok 2 - birden çok ay birlikte (Ekim ve Kasım mahsupsuz, Aralık mahsupsuz) tek maddede ay sırasıyla; yalnız Ocak dönemli Aralık belgesi olan ay durdurmaz
+      ---
+      duration_ms: 1206.894483
+      type: 'test'
+      ...
+    # Subtest: ay Dönem Kilidi içinde ya da sonraki ay mahsup edilmişse önce o engelin adımı (KDV Mahsup Fişi o durumda mahsubu reddeder); yılın belirtme eki
+    ok 3 - ay Dönem Kilidi içinde ya da sonraki ay mahsup edilmişse önce o engelin adımı (KDV Mahsup Fişi o durumda mahsubu reddeder); yılın belirtme eki
+      ---
+      duration_ms: 3.965061
+      type: 'test'
+      ...
+    # Subtest: S4: Kasım mahsubundan SONRA Kasım alışı İptal Et (İndirilecek KDV'yi azaltan kayıt) → Aralık'ın İndirilecek KDV'si mahsup ekranındaki gibi 800,00 − 100,00 = 700,00
+    ok 4 - S4: Kasım mahsubundan SONRA Kasım alışı İptal Et (İndirilecek KDV'yi azaltan kayıt) → Aralık'ın İndirilecek KDV'si mahsup ekranındaki gibi 800,00 − 100,00 = 700,00
+      ---
+      duration_ms: 597.556578
+      type: 'test'
+      ...
+    # Subtest: Aralık mahsubundan sonra devir sürer (kuru koşu + takas 'done'); devirli = devirsiz KDV Özeti Ocak (önceki dönemden devreden 400,00, sonraki döneme devreden 320,00)
+    ok 5 - Aralık mahsubundan sonra devir sürer (kuru koşu + takas 'done'); devirli = devirsiz KDV Özeti Ocak (önceki dönemden devreden 400,00, sonraki döneme devreden 320,00)
+      ---
+      duration_ms: 2973.561581
+      type: 'test'
+      ...
+    1..5
+ok 5 - D4a TUR 8 — İş 2: KDV mahsubu yapılmamış ay devri DURDURUR (S-D4A2-1 = A)
+  ---
+  duration_ms: 5518.827831
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 9 — İş 2: BULGU-1 — devirli dosyada cari / kart yollarında DEVİR iletisi (kilit iletisi değil)
+    # Subtest: ölçüm dökümü (BULGU-1 TABLOSU; her zaman geçer)
+    ok 1 - ölçüm dökümü (BULGU-1 TABLOSU; her zaman geçer)
+      ---
+      duration_ms: 0.722801
+      type: 'test'
+      ...
+    # TABLO {"devirli":{"tur":{"durum":409,"kod":"devir-account-type","metin":"Çok Satırlı Müşteri carisinin 2026 yılından devreden açılış bakiyesi var (yıl sonu devri); türü Müşteri olarak devredildi. Tür Tedarikçi olursa devreden bakiye ana defterde başka bir cari hesabına geçer ve arşivdeki 2026 kapanışıyla eşleşmez. Yapılacaklar: (1) Bu carinin türünü değiştirmeyin; farklı türde çalışacaksanız yeni bir cari açın. (2) Türün 2026 yılında da farklı olması gerekiyorsa yönetici Yıl Sonu Devri'nden devri geri alıp türü düzelttikten sonra yeniden devretmeli. Gidilecek yer: Cari. Verileriniz değişmedi.","baslik":"Devirli Carinin Türü Değiştirilemez"},"sil":{"durum":409,"kod":"account-has-movements","metin":"Bu carinin 3 cari hareketi ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).","baslik":""},"kart":{"durum":409,"kod":"devir-closed","metin":"Bu kartın Kayıt Tarihi 01.11.2026 tarihli; bu şirketin 2026 yılı 31.12.2026 tarihinde yıl sonu devriyle arşive ayrıldı. 31.12.2026 ve öncesinin kayıtları arşivdedir ve değiştirilemez; yeni yılın açılış bakiyeleri bu kayıtlardan hesaplandı (dönem kilidi açılsa da bu kural sürer). Yapılacaklar: (1) Kaydı 01.01.2027 ya da sonraki bir tarihle girin. (2) 2026 yılında düzeltme gerekiyorsa yönetici Yıl Sonu Devri'nden Devri Yenile ile devri yeniden yapmalı. Gidilecek yer: Ayarlar › Yıl Sonu Devri. Verileriniz değişmedi.","baslik":"Devredilmiş Yıl Değiştirilemez"},"geriGetir":{"durum":200,"kod":"","metin":"","baslik":""}},"devirsiz":{"tur":{"durum":409,"kod":"period-locked","metin":"Bu carinin 31.12.2026 ve öncesinde (kapatılmış dönem) hareketi var; cari türü değiştirilemez. Kapanmış dönemin mizanı değişirdi. Gerekirse yönetici dönem kilidini açmalı.","baslik":""},"sil":{"durum":409,"kod":"account-has-movements","metin":"Bu carinin 6 cari hareketi ve 1 taksit kartı var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur).","baslik":""},"kart":{"durum":409,"kod":"period-locked","metin":"Bu kartın Kayıt Tarihi 01.11.2026 tarihli; 31.12.2026 ve öncesi kapatılmış (kilitli) dönemdir. Değişiklik için yönetici dönem kilidini açmalı.","baslik":""},"geriGetir":{"durum":200,"kod":"","metin":"","baslik":""}}}
+    # Subtest: devirli dosyada tür değiştirme: 'Devirli Carinin Türü Değiştirilemez' (kilit iletisi DEĞİL)
+    ok 2 - devirli dosyada tür değiştirme: 'Devirli Carinin Türü Değiştirilemez' (kilit iletisi DEĞİL)
+      ---
+      duration_ms: 0.192285
+      type: 'test'
+      ...
+    # Subtest: devirli dosyada carinin silinmesi, kartın aktarımı, geri getirme: kilidi açmayı öneren ileti YOK
+    ok 3 - devirli dosyada carinin silinmesi, kartın aktarımı, geri getirme: kilidi açmayı öneren ileti YOK
+      ---
+      duration_ms: 0.098429
+      type: 'test'
+      ...
+    # Subtest: devirsiz dosyada (kilit K) tür değiştirme ve kart aktarımı bugünkü kilit iletisi (DEĞİŞMEZ)
+    ok 4 - devirsiz dosyada (kilit K) tür değiştirme ve kart aktarımı bugünkü kilit iletisi (DEĞİŞMEZ)
+      ---
+      duration_ms: 0.148369
+      type: 'test'
+      ...
+    1..4
+ok 6 - D4a TUR 9 — İş 2: BULGU-1 — devirli dosyada cari / kart yollarında DEVİR iletisi (kilit iletisi değil)
+  ---
+  duration_ms: 3146.897625
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 9 — İş 5: yalnız devreden KDV'li mahsupsuz Kasım / Aralık → devirli Ocak KDV Özeti = devirsiz
+    # Subtest: ön izleme durdurmuyor; kuru koşu + takas 'done'; Ocak 2027: Önceki Dönemden Devreden 600,00, Sonraki Döneme Devreden 460,00 (devirli = devirsiz)
+    ok 1 - ön izleme durdurmuyor; kuru koşu + takas 'done'; Ocak 2027: Önceki Dönemden Devreden 600,00, Sonraki Döneme Devreden 460,00 (devirli = devirsiz)
+      ---
+      duration_ms: 2956.497266
+      type: 'test'
+      ...
+    # DEVIRSIZ [["Ekim 2026","Sonraki Döneme Devreden KDV","600,00 TL"],["Ocak 2027","Önceki Dönemden Devreden KDV","600,00 TL"],["Ocak 2027","Sonraki Döneme Devreden KDV","460,00 TL"]]
+    # ONIZLEME durdurur [] uyarir ["aralik-mahsubu","yeniden-baslatma","erken-devir"]
+    # DEVIRLI [["Ocak 2027","Önceki Dönemden Devreden KDV","600,00 TL"],["Ocak 2027","Sonraki Döneme Devreden KDV","460,00 TL"]]
+    1..1
+ok 7 - D4a TUR 9 — İş 5: yalnız devreden KDV'li mahsupsuz Kasım / Aralık → devirli Ocak KDV Özeti = devirsiz
+  ---
+  duration_ms: 2957.20423
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 9 — İş 4: KDV mahsubu yapılmamış ay iletisi (yer + uzun liste)
+    # Subtest: gidilecek yer: Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur (DEVIR_TARGETS ve ileti)
+    ok 1 - gidilecek yer: Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur (DEVIR_TARGETS ve ileti)
+      ---
+      duration_ms: 1.452581
+      type: 'test'
+      ...
+    # Subtest: 1 ay
+    ok 2 - 1 ay
+      ---
+      duration_ms: 2.05323
+      type: 'test'
+      ...
+    # Subtest: 2 ve 3 ay: bütün aylar (kısaltma yok)
+    ok 3 - 2 ve 3 ay: bütün aylar (kısaltma yok)
+      ---
+      duration_ms: 0.497097
+      type: 'test'
+      ...
+    # Subtest: 4 ay: ilk üç ay + 've 1 ay daha'; ne yapmalı ilk ve son ay; tam liste ayrıntıda
+    ok 4 - 4 ay: ilk üç ay + 've 1 ay daha'; ne yapmalı ilk ve son ay; tam liste ayrıntıda
+      ---
+      duration_ms: 0.322664
+      type: 'test'
+      ...
+    # Subtest: 49 ay (Aralık 2022 – Aralık 2026): kısa cümle; kilit ve sonraki mahsup adımları da ilk – son ay + sayı
+    ok 5 - 49 ay (Aralık 2022 – Aralık 2026): kısa cümle; kilit ve sonraki mahsup adımları da ilk – son ay + sayı
+      ---
+      duration_ms: 0.732118
+      type: 'test'
+      ...
+    # UZUNLUK neOldu 317 · metin 990 · tamListe 4275
+    # Subtest: sonraki aylar mahsuplu (5 ay): 'Sonraki ayların mahsubu yapılmış (… ile … arasındaki 5 ay)'
+    ok 6 - sonraki aylar mahsuplu (5 ay): 'Sonraki ayların mahsubu yapılmış (… ile … arasındaki 5 ay)'
+      ---
+      duration_ms: 0.166865
+      type: 'test'
+      ...
+    # Subtest: Devir Raporu: uzun listede 'Ayrıntı' satırı tam listeyle; kısa listede satır yok
+    ok 7 - Devir Raporu: uzun listede 'Ayrıntı' satırı tam listeyle; kısa listede satır yok
+      ---
+      duration_ms: 2.871998
+      type: 'test'
+      ...
+    1..7
+ok 8 - D4a TUR 9 — İş 4: KDV mahsubu yapılmamış ay iletisi (yer + uzun liste)
+  ---
+  duration_ms: 9.244448
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 9 — İş 1: KG-17 A — yeni yıl defterinde cari başına NET tek devir maddesi
+    # Subtest: ölçüm dökümü (İş 0 (a) tablosu; her zaman geçer)
+    ok 1 - ölçüm dökümü (İş 0 (a) tablosu; her zaman geçer)
+      ---
+      duration_ms: 20.60314
+      type: 'test'
+      ...
+    # DOKUM {"hesap":{"120":{"debit":2900,"credit":200,"balance":2700,"opening":0},"128":{"debit":600,"credit":0,"balance":600,"opening":0},"320":{"debit":0,"credit":900,"balance":-900,"opening":0},"336":{"debit":300,"credit":0,"balance":300,"opening":0},"519":{"debit":7800,"credit":57800,"balance":-50000,"opening":0}},"cariMizani":{"Çok Satırlı Müşteri":{"opening":2500,"debit":0,"credit":0,"closing":2500},"Alacaklı Müşteri":{"opening":-200,"debit":0,"credit":0,"closing":-200},"Devir Tedarikçisi":{"opening":-900,"debit":0,"credit":0,"closing":-900},"Ortak Carisi":{"opening":300,"debit":0,"credit":0,"closing":300},"Şüpheli Müşteri":{"opening":1000,"debit":0,"credit":0,"closing":1000},"Kapanmış Müşteri":{"opening":0,"debit":0,"credit":0,"closing":0}},"cariMizaniToplam":{"opening":2700,"debit":0,"credit":0,"closing":2700,"openingDebtor":3800,"openingCreditor":1100,"closingDebtor":3800,"closingCreditor":1100,"count":6},"yevmiyeOzet":[["Madde","8"],["Satır","16"]],"yevmiye":[["01.01.2027","Açılış Fişi","Fiş 2027-000001 · Devir Açılış Fişi","590","","6.700,00 TL"],["01.01.2027","Açılış Fişi","Fiş 2027-000001 · Devir Açılış Fişi","519","6.700,00 TL",""],["01.01.2027","Cari (devir açılışı)","Devir Açılışı (Net)","120","2.500,00 TL",""],["01.01.2027","Cari (devir açılışı)","Devir Açılışı (Net)","519","","2.500,00 TL"],["01.01.2027","Kasa açılışı","Açılış Bakiyesi","100","54.000,00 TL",""],["01.01.2027","Kasa açılışı","Açılış Bakiyesi","519","","54.000,00 TL"],["01.01.2027","Şüpheli Alacak Devir Açılışı","Dava · Dava","128","600,00 TL",""],["01.01.2027","Şüpheli Alacak Devir Açılışı","Dava · Dava","519","","600,00 TL"],["01.01.2027","Cari (devir açılışı)","Devir Açılışı (Net)","519","900,00 TL",""],["01.01.2027","Cari (devir açılışı)","Devir Açılışı (Net)","320","","900,00 TL"],["01.01.2027","Cari (devir açılışı)","Devir Açılışı (Net)","120","400,00 TL",""],["01.01.2027","Cari (devir açılışı)","Devir Açılışı (Net)","519","","400,00 TL"],["01.01.2027","Cari (devir açılışı)","Devir Açılışı (Net)","519","200,00 TL",""],["01.01.2027","Cari (devir açılışı)","Devir Açılışı (Net)","120","","200,00 TL"],["01.01.2027","Cari (devir açılışı)","Devir Açılışı (Net)","336","300,00 TL",""],["01.01.2027","Cari (devir açılışı)","Devir Açılışı (Net)","519","","300,00 TL"]],"ekstreA":[["2027-01-01","Borç","Devir — Borç Toplamı",3500,0],["2027-01-01","Alacak","Devir — Alacak Toplamı",0,3500],["2027-01-01","Borç","Devir: Borç Yaz (01.09.2026)",2500,0]]}
+    # Subtest: yeni yıl Hesap Planı Mizanı: 120 / 320 / 336 cari başına net (borçlu borçta, alacaklı alacakta), 128 şüpheli payı, 519 karşısı
+    ok 2 - yeni yıl Hesap Planı Mizanı: 120 / 320 / 336 cari başına net (borçlu borçta, alacaklı alacakta), 128 şüpheli payı, 519 karşısı
+      ---
+      duration_ms: 8.084966
+      type: 'test'
+      ...
+    # Subtest: devir gününün Yevmiye Defteri: cari başına TEK madde (A, B, T, O, S — Z yok); şüpheli açılışı B 128 / A 519
+    ok 3 - devir gününün Yevmiye Defteri: cari başına TEK madde (A, B, T, O, S — Z yok); şüpheli açılışı B 128 / A 519
+      ---
+      duration_ms: 5.950759
+      type: 'test'
+      ...
+    # Subtest: cari ekstresi iki satır (Borç Toplamı / Alacak Toplamı) AYNEN; bakiye devirsizle aynı
+    ok 4 - cari ekstresi iki satır (Borç Toplamı / Alacak Toplamı) AYNEN; bakiye devirsizle aynı
+      ---
+      duration_ms: 8.343996
+      type: 'test'
+      ...
+    # Subtest: yeni yıl Mutabakat yeşil; Gelir Tablosu hesaplarında (6xx) devirden gelen tutar yok
+    ok 5 - yeni yıl Mutabakat yeşil; Gelir Tablosu hesaplarında (6xx) devirden gelen tutar yok
+      ---
+      duration_ms: 21.749868
+      type: 'test'
+      ...
+    1..5
+ok 9 - D4a TUR 9 — İş 1: KG-17 A — yeni yıl defterinde cari başına NET tek devir maddesi
+  ---
+  duration_ms: 2833.265372
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 9 — İş 3: Excel'de ödenmiş kısmın yedi okumadaki tarihi (S-SUR7-2 = A — Tahsilat raporları YÜKLEME GÜNÜNDE)
+    # Subtest: ölçüm dökümü (S-SUR7-2 TABLOSU; her zaman geçer)
+    ok 1 - ölçüm dökümü (S-SUR7-2 TABLOSU; her zaman geçer)
+      ---
+      duration_ms: 0.520695
+      type: 'test'
+      ...
+    # TABLO {"ekstreAcilisGunu":"15.06.2026","bakiye3011":8000,"mizan3011":{"debit":12000,"credit":4000,"closing":8000},"mizanAralik":{"opening":8000,"debit":0,"credit":0},"vadeTakip":[["2026-08-15",4000],["2026-09-15",4000]],"cariTahsilatHaziran":null,"cariTahsilatAralik":{"acilis":4000,"toplam":4000},"taksitTahsilatHaziran":0,"taksitTahsilatAralik":4000,"cariEkraniHaziran":{"acilis":0,"toplam":0},"cariEkraniAralik":{"acilis":4000,"toplam":4000}}
+    # KILITLI {"durum":200,"created":0,"skipped":[{"row":2,"reason":"Kartın Kayıt Tarihi (15.06.2026; ilk vade ya da kayıt günü) kapatılmış (kilitli) dönemde (30.06.2026 ve öncesi); kart açılmadı. Yönetici dönem kilidini açarsa yeniden aktarın."}],"metin":"","kart":0}
+    # Subtest: veri tabanı: ödenmiş satırı açılış (opening = 1), tarihi YÜKLEME GÜNÜ; kartın Kayıt Tarihi 15.06.2026
+    ok 2 - veri tabanı: ödenmiş satırı açılış (opening = 1), tarihi YÜKLEME GÜNÜ; kartın Kayıt Tarihi 15.06.2026
+      ---
+      duration_ms: 1.11167
+      type: 'test'
+      ...
+    # Subtest: Tahsilat raporları YÜKLEME GÜNÜNDE (A — değişmez): Cari Bazında Tahsilat, Taksit Tahsilatları, Cari ekranının Tahsilat'ı Aralık 4.000,00, Haziran yok
+    ok 3 - Tahsilat raporları YÜKLEME GÜNÜNDE (A — değişmez): Cari Bazında Tahsilat, Taksit Tahsilatları, Cari ekranının Tahsilat'ı Aralık 4.000,00, Haziran yok
+      ---
+      duration_ms: 0.195571
+      type: 'test'
+      ...
+    1..3
+ok 10 - D4a TUR 9 — İş 3: Excel'de ödenmiş kısmın yedi okumadaki tarihi (S-SUR7-2 = A — Tahsilat raporları YÜKLEME GÜNÜNDE)
+  ---
+  duration_ms: 827.143656
+  type: 'suite'
+  ...
+# Subtest: D4b tur 1 — durma yolları: canlı dosya aynen, kopyalar silinir, kip kapanır, neden açık Türkçe
+    # Subtest: ön izlemesiz ya da başka seçeneğin ön izlemesiyle: 409 Önce Ön İzleme Gerekli — bakım kipi açılmaz, yedek alınmaz
+    ok 1 - ön izlemesiz ya da başka seçeneğin ön izlemesiyle: 409 Önce Ön İzleme Gerekli — bakım kipi açılmaz, yedek alınmaz
+      ---
+      duration_ms: 304.351724
+      type: 'test'
+      ...
+    # Subtest: ön izlemeden SONRA kayıt girildi: 409 Ön İzlemeden Sonra Kayıt Girildi — başlamaz (uzman görüşü (2))
+    ok 2 - ön izlemeden SONRA kayıt girildi: 409 Ön İzlemeden Sonra Kayıt Girildi — başlamaz (uzman görüşü (2))
+      ---
+      duration_ms: 310.06002
+      type: 'test'
+      ...
+    # Subtest: bakımdaki şirket: 409 Şirket Bakımda; ikinci devir isteği (biri sürerken): 409 Başka Bir Devir Sürüyor
+    ok 3 - bakımdaki şirket: 409 Şirket Bakımda; ikinci devir isteği (biri sürerken): 409 Başka Bir Devir Sürüyor
+      ---
+      duration_ms: 989.739368
+      type: 'test'
+      ...
+    # Subtest: kesme noktası "kip": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+    ok 4 - kesme noktası "kip": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+      ---
+      duration_ms: 423.856072
+      type: 'test'
+      ...
+    # Subtest: kesme noktası "yedek": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+    ok 5 - kesme noktası "yedek": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+      ---
+      duration_ms: 402.239561
+      type: 'test'
+      ...
+    # Subtest: kesme noktası "alan": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+    ok 6 - kesme noktası "alan": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+      ---
+      duration_ms: 320.985207
+      type: 'test'
+      ...
+    # Subtest: kesme noktası "kopya": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+    ok 7 - kesme noktası "kopya": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+      ---
+      duration_ms: 540.579989
+      type: 'test'
+      ...
+    # Subtest: kesme noktası "plan": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+    ok 8 - kesme noktası "plan": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+      ---
+      duration_ms: 551.254096
+      type: 'test'
+      ...
+    # Subtest: kesme noktası "arsiv": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+    ok 9 - kesme noktası "arsiv": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+      ---
+      duration_ms: 586.005574
+      type: 'test'
+      ...
+    # Subtest: kesme noktası "yeni-yil": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+    ok 10 - kesme noktası "yeni-yil": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+      ---
+      duration_ms: 595.04401
+      type: 'test'
+      ...
+    # Subtest: kesme noktası "degismez": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+    ok 11 - kesme noktası "degismez": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+      ---
+      duration_ms: 743.772198
+      type: 'test'
+      ...
+    # Subtest: boş alan denetimi (0 bayt): iş durur (disk-dolu), kopyalar silindi, canlı aynen
+    ok 12 - boş alan denetimi (0 bayt): iş durur (disk-dolu), kopyalar silindi, canlı aynen
+      ---
+      duration_ms: 359.059513
+      type: 'test'
+      ...
+    # Subtest: kopya sırasında disk doldu: iş durur (disk-dolu), kopyalar silindi, canlı aynen
+    ok 13 - kopya sırasında disk doldu: iş durur (disk-dolu), kopyalar silindi, canlı aynen
+      ---
+      duration_ms: 684.095849
+      type: 'test'
+      ...
+    # Subtest: arşiv kopyasında disk doldu: iş durur (disk-dolu), kopyalar silindi, canlı aynen
+    ok 14 - arşiv kopyasında disk doldu: iş durur (disk-dolu), kopyalar silindi, canlı aynen
+      ---
+      duration_ms: 718.282864
+      type: 'test'
+      ...
+    # Subtest: yeni yıl budamasında disk doldu: iş durur (disk-dolu), kopyalar silindi, canlı aynen
+    ok 15 - yeni yıl budamasında disk doldu: iş durur (disk-dolu), kopyalar silindi, canlı aynen
+      ---
+      duration_ms: 554.353285
+      type: 'test'
+      ...
+    # Subtest: değişmez tutmadı (yeni yılın kasa açılışı kopyada bozuldu): iş durur (degismez), kopyalar silindi, canlı aynen
+    ok 16 - değişmez tutmadı (yeni yılın kasa açılışı kopyada bozuldu): iş durur (degismez), kopyalar silindi, canlı aynen
+      ---
+      duration_ms: 779.665327
+      type: 'test'
+      ...
+    # Subtest: değişmez tutmadı (arşivin kasa satırı kopyada bozuldu): iş durur (degismez), kopyalar silindi, canlı aynen
+    ok 17 - değişmez tutmadı (arşivin kasa satırı kopyada bozuldu): iş durur (degismez), kopyalar silindi, canlı aynen
+      ---
+      duration_ms: 738.59292
+      type: 'test'
+      ...
+    1..17
+ok 11 - D4b tur 1 — durma yolları: canlı dosya aynen, kopyalar silinir, kip kapanır, neden açık Türkçe
+  ---
+  duration_ms: 10468.413875
+  type: 'suite'
+  ...
+# Subtest: D4b tur 1 — ön denetim DURDURUR: uygulayıcı BAŞLAMAZ (yedek yok, kip yok); önceki kesintiden kalan çalışma klasörü açılışta silinir
+    # Subtest: Açılış Olabilir onay bekleyen kayıt (S-2 = A): 409 Ön Denetim Devri Durdurdu + ön denetimin kendi iletisi; yedek alınmadı; canlı aynen
+    ok 1 - Açılış Olabilir onay bekleyen kayıt (S-2 = A): 409 Ön Denetim Devri Durdurdu + ön denetimin kendi iletisi; yedek alınmadı; canlı aynen
+      ---
+      duration_ms: 475.658549
+      type: 'test'
+      ...
+    # Subtest: açılışta: devir-calisma/ altındaki yarım klasör (önceki kesinti) silinir — yalnız devir çalışma kimliği biçimindeki klasör; başka klasöre dokunulmaz
+    ok 2 - açılışta: devir-calisma/ altındaki yarım klasör (önceki kesinti) silinir — yalnız devir çalışma kimliği biçimindeki klasör; başka klasöre dokunulmaz
+      ---
+      duration_ms: 388.937225
+      type: 'test'
+      ...
+    1..2
+ok 12 - D4b tur 1 — ön denetim DURDURUR: uygulayıcı BAŞLAMAZ (yedek yok, kip yok); önceki kesintiden kalan çalışma klasörü açılışta silinir
+  ---
+  duration_ms: 864.797091
+  type: 'suite'
+  ...
+# Subtest: D4b tur 1 — tablo sınıflaması (şemadaki her tablo)
+    # Subtest: göçlerden sonraki şemanın HER tablosu planın sınıf listesinde ve uygulayıcının kuralında; kural yalnız bilinen değerlerle
+    ok 1 - göçlerden sonraki şemanın HER tablosu planın sınıf listesinde ve uygulayıcının kuralında; kural yalnız bilinen değerlerle
+      ---
+      duration_ms: 142.567246
+      type: 'test'
+      ...
+    # Subtest: ZORLAMA: şemaya kuralsız yeni tablo eklenince kırmızı (neden: tablonun adı kuralsız ve sınıfsız listede)
+    ok 2 - ZORLAMA: şemaya kuralsız yeni tablo eklenince kırmızı (neden: tablonun adı kuralsız ve sınıfsız listede)
+      ---
+      duration_ms: 153.357914
+      type: 'test'
+      ...
+    1..2
+ok 13 - D4b tur 1 — tablo sınıflaması (şemadaki her tablo)
+  ---
+  duration_ms: 296.759294
+  type: 'suite'
+  ...
+# Subtest: D4b tur 1 — arşivin KVKK / ortak katman hazırlığı (B-1, G8)
+    # Subtest: scrubArchive: WhatsApp iş satırında telefon / içerik / PDF adı boşalır, PDF tablosu boşalır, gönderim kaydında telefon ve metin boşalır; oturum ve mobil tabloları boşalır; satır sayıları (iz) kalır
+    ok 1 - scrubArchive: WhatsApp iş satırında telefon / içerik / PDF adı boşalır, PDF tablosu boşalır, gönderim kaydında telefon ve metin boşalır; oturum ve mobil tabloları boşalır; satır sayıları (iz) kalır
+      ---
+      duration_ms: 130.257435
+      type: 'test'
+      ...
+    1..1
+ok 14 - D4b tur 1 — arşivin KVKK / ortak katman hazırlığı (B-1, G8)
+  ---
+  duration_ms: 130.416947
+  type: 'suite'
+  ...
+# Subtest: D4b tur 1 — arşivde K'deki hâlin geri kurulması (100 bin satırlık eğitim verisinde ölçülen üç açık — rapor §7)
+    # Subtest: pruneArchive: K'den sonra kapatılan kart açık (kapanış günü programın tanımıyla: closed_at, eski kartta son güncelleme), K'den sonra kapanan tahsile verme bekleyen, K'den sonra ters kaydedilen ≤K banka işlemi etkin; K ve öncesinde kapanmış olan AYNEN
+    ok 1 - pruneArchive: K'den sonra kapatılan kart açık (kapanış günü programın tanımıyla: closed_at, eski kartta son güncelleme), K'den sonra kapanan tahsile verme bekleyen, K'den sonra ters kaydedilen ≤K banka işlemi etkin; K ve öncesinde kapanmış olan AYNEN
+      ---
+      duration_ms: 123.315659
+      type: 'test'
+      ...
+    # Subtest: writeOpenings (stok): planın yuvarlanmış birim maliyeti miktarla çarpılınca planın değerini vermiyorsa birim fiyat değer ÷ miktar — Ana Defter'in açılış değeri (miktar × birim, kuruşa) = plan
+    ok 2 - writeOpenings (stok): planın yuvarlanmış birim maliyeti miktarla çarpılınca planın değerini vermiyorsa birim fiyat değer ÷ miktar — Ana Defter'in açılış değeri (miktar × birim, kuruşa) = plan
+      ---
+      duration_ms: 135.384898
+      type: 'test'
+      ...
+    1..2
+ok 15 - D4b tur 1 — arşivde K'deki hâlin geri kurulması (100 bin satırlık eğitim verisinde ölçülen üç açık — rapor §7)
+  ---
+  duration_ms: 259.089415
+  type: 'suite'
+  ...
+# Subtest: D4b tur 1 — DEVİR NEDEN DURDU: uygulayıcının her nedeni dört alanlı, temiz
+    # Subtest: tablodaki HER kod üretilir (kaynak taraması: kod listesi = sınanan liste); dört alan, yasak kalıp yok, tablo adı yok, en az iki adım, güvence
+    ok 1 - tablodaki HER kod üretilir (kaynak taraması: kod listesi = sınanan liste); dört alan, yasak kalıp yok, tablo adı yok, en az iki adım, güvence
+      ---
+      duration_ms: 5.734136
+      type: 'test'
+      ...
+    1..1
+ok 16 - D4b tur 1 — DEVİR NEDEN DURDU: uygulayıcının her nedeni dört alanlı, temiz
+  ---
+  duration_ms: 6.00031
+  type: 'suite'
+  ...
+# Subtest: D4b tur 1 — dar işlevler (fiş defteri ve donmuş defter budaması)
+    # Subtest: pruneVouchersThrough keep 'after': ≤K fişler ve satırları gider, K+1 fişleri yazım sırasıyla kalır, izler BUDANMAZ, tetikleyiciler geri gelir; işlem dışında çağrılamaz
+    ok 1 - pruneVouchersThrough keep 'after': ≤K fişler ve satırları gider, K+1 fişleri yazım sırasıyla kalır, izler BUDANMAZ, tetikleyiciler geri gelir; işlem dışında çağrılamaz
+      ---
+      duration_ms: 128.857375
+      type: 'test'
+      ...
+    # Subtest: pruneVouchersThrough keep 'through' (arşiv): yalnız K ve öncesi kalır (K günü iki fiş dahil)
+    ok 2 - pruneVouchersThrough keep 'through' (arşiv): yalnız K ve öncesi kalır (K günü iki fiş dahil)
+      ---
+      duration_ms: 126.447514
+      type: 'test'
+      ...
+    # Subtest: pruneThrough: kilitli (K) dosyada donmuş satırlar ve koşular gider, kapsamı K olan tek satırsız koşu kalır; kilit izi tutar; açılış onarımı dokunmaz; tetikleyiciler geri gelir
+    ok 3 - pruneThrough: kilitli (K) dosyada donmuş satırlar ve koşular gider, kapsamı K olan tek satırsız koşu kalır; kilit izi tutar; açılış onarımı dokunmaz; tetikleyiciler geri gelir
+      ---
+      duration_ms: 872.535627
+      type: 'test'
+      ...
+    1..3
+ok 17 - D4b tur 1 — dar işlevler (fiş defteri ve donmuş defter budaması)
+  ---
+  duration_ms: 1128.452935
+  type: 'suite'
+  ...
+# Subtest: D4b tur 1 — kuru koşu (Borç ve Alacakları Aktar, kilitsiz): iki çalışma dosyası, değişmezler, canlı dosya aynen
+    # Subtest: iş bitti (durdurmadı); canlı dosya bayt bayt aynı (testin kendi sha256'sı ve ucun özeti); bakım kipi kapalı; kalıcı devir yedeği alındı
+    ok 1 - iş bitti (durdurmadı); canlı dosya bayt bayt aynı (testin kendi sha256'sı ve ucun özeti); bakım kipi kapalı; kalıcı devir yedeği alındı
+      ---
+      duration_ms: 6.330703
+      type: 'test'
+      ...
+    # Subtest: bütün değişmezler kabul koşulu ('bekleyen' sınıfı yok) ve iki kopyada yeşil; eski bekleyen üç değişmez de ölçülmüş
+    ok 2 - bütün değişmezler kabul koşulu ('bekleyen' sınıfı yok) ve iki kopyada yeşil; eski bekleyen üç değişmez de ölçülmüş
+      ---
+      duration_ms: 1.174989
+      type: 'test'
+      ...
+    # Subtest: ARŞİV: K günü satırları var, K+1 satırları yok; Ocak'ta tahsil edilen çek arşivde portföyde; kilit ve kapsam K; kapanış fişleri K tarihli; arşiv işareti; oturum boş; örnek kimliği yeni
+    ok 3 - ARŞİV: K günü satırları var, K+1 satırları yok; Ocak'ta tahsil edilen çek arşivde portföyde; kilit ve kapsam K; kapanış fişleri K tarihli; arşiv işareti; oturum boş; örnek kimliği yeni
+      ---
+      duration_ms: 3.907228
+      type: 'test'
+      ...
+    # Subtest: YENİ YIL: ≤K satır yok; K+1 kullanıcı satırları aynen; açılışlar (elle hesaplanan tutarlar) devir_run ile; taban, kilit, donmuş defter kapsamı K
+    ok 4 - YENİ YIL: ≤K satır yok; K+1 kullanıcı satırları aynen; açılışlar (elle hesaplanan tutarlar) devir_run ile; taban, kilit, donmuş defter kapsamı K
+      ---
+      duration_ms: 2.784846
+      type: 'test'
+      ...
+    1..4
+ok 18 - D4b tur 1 — kuru koşu (Borç ve Alacakları Aktar, kilitsiz): iki çalışma dosyası, değişmezler, canlı dosya aynen
+  ---
+  duration_ms: 1879.537905
+  type: 'suite'
+  ...
+# Subtest: D4b tur 1 — kuru koşu: Sadece Bakiyeyi Aktar ve dönem kilidi (K'de, K'den sonra)
+    # Subtest: Sadece Bakiyeyi Aktar: uzmanın carisinde net 0 → yalnız açık kalem (6.000); kabul değişmezleri yeşil
+    ok 1 - Sadece Bakiyeyi Aktar: uzmanın carisinde net 0 → yalnız açık kalem (6.000); kabul değişmezleri yeşil
+      ---
+      duration_ms: 1472.773008
+      type: 'test'
+      ...
+    # Subtest: kilit 2026-12-31: arşivde kilit önce K'den önceki güne çekilir, kapanış K'de; yeni yılda kilit K, kapsam = kilit; canlı aynen
+    ok 2 - kilit 2026-12-31: arşivde kilit önce K'den önceki güne çekilir, kapanış K'de; yeni yılda kilit K, kapsam = kilit; canlı aynen
+      ---
+      duration_ms: 1718.590218
+      type: 'test'
+      ...
+    # Subtest: kilit 2027-01-02: arşivde kilit önce K'den önceki güne çekilir, kapanış K'de; yeni yılda kilit aynen, kapsam = kilit; canlı aynen
+    ok 3 - kilit 2027-01-02: arşivde kilit önce K'den önceki güne çekilir, kapanış K'de; yeni yılda kilit aynen, kapsam = kilit; canlı aynen
+      ---
+      duration_ms: 1908.964784
+      type: 'test'
+      ...
+    1..3
+ok 19 - D4b tur 1 — kuru koşu: Sadece Bakiyeyi Aktar ve dönem kilidi (K'de, K'den sonra)
+  ---
+  duration_ms: 5100.989992
+  type: 'suite'
+  ...
+# Subtest: D4b tur 2 — yeniden denemeli taşıma / silme (moveIntoPlace deseni)
+    # Subtest: geçici EPERM üç kez: dördüncü denemede taşınır; beklemeler artan (100, 200, 300 ms), koruyucu her denemeden ÖNCE
+    ok 1 - geçici EPERM üç kez: dördüncü denemede taşınır; beklemeler artan (100, 200, 300 ms), koruyucu her denemeden ÖNCE
+      ---
+      duration_ms: 8.788588
+      type: 'test'
+      ...
+    # Subtest: altı deneme de EPERM: hata (deneme sayısı ve işlem adıyla), dosya yerinde; kalıcı hata (ENOENT) ilk denemede; koruyucu fırlatırsa taşınmaz
+    ok 2 - altı deneme de EPERM: hata (deneme sayısı ve işlem adıyla), dosya yerinde; kalıcı hata (ENOENT) ilk denemede; koruyucu fırlatırsa taşınmaz
+      ---
+      duration_ms: 1.952784
+      type: 'test'
+      ...
+    # Subtest: silme: EBUSY / ENOTEMPTY yeniden denenir; klasör tamamen gider
+    ok 3 - silme: EBUSY / ENOTEMPTY yeniden denenir; klasör tamamen gider
+      ---
+      duration_ms: 17.459548
+      type: 'test'
+      ...
+    # Subtest: GERÇEK tutamak: dosya açıkken taşıma denenir, tutamak 150 ms sonra kapanır — taşıma tamamlanır (Windows'ta yeniden denemeyle, Linux'ta ilk denemede)
+    ok 4 - GERÇEK tutamak: dosya açıkken taşıma denenir, tutamak 150 ms sonra kapanır — taşıma tamamlanır (Windows'ta yeniden denemeyle, Linux'ta ilk denemede)
+      ---
+      duration_ms: 0.635941
+      type: 'test'
+      ...
+    # Subtest: canlının yerine geçme (swapInRestoredFileAsync): -wal / -shm silme ve ad değişimi yeniden denemeli; eşzamanlı sürüm (açılış) de yeniden dener
+    ok 5 - canlının yerine geçme (swapInRestoredFileAsync): -wal / -shm silme ve ad değişimi yeniden denemeli; eşzamanlı sürüm (açılış) de yeniden dener
+      ---
+      duration_ms: 4.413199
+      type: 'test'
+      ...
+    1..5
+ok 20 - D4b tur 2 — yeniden denemeli taşıma / silme (moveIntoPlace deseni)
+  ---
+  duration_ms: 34.971595
+  type: 'suite'
+  ...
+# Subtest: D4b tur 2 — takasta zorla EPERM (uçtan uca)
+    # Subtest: geçici kilit (arşivin taşınması 3 kez EPERM): devir tamam, arşiv adımı 4. denemede
+    ok 1 - geçici kilit (arşivin taşınması 3 kez EPERM): devir tamam, arşiv adımı 4. denemede
+      ---
+      duration_ms: 2106.382018
+      type: 'test'
+      ...
+    # Subtest: geçici kilit (canlının ad değişimi 2 kez EPERM): devir tamam, canlı adımı 3. denemede, canlı = doğrulanan kopya
+    ok 2 - geçici kilit (canlının ad değişimi 2 kez EPERM): devir tamam, canlı adımı 3. denemede, canlı = doğrulanan kopya
+      ---
+      duration_ms: 1512.168625
+      type: 'test'
+      ...
+    # Subtest: kalıcı kilit (canlının ad değişimi 6 kez EPERM): 'Devir Dosyası Kullanımda', canlı ESKİ hâlinde, yerleşen arşiv kaldırılmış arşivlere taşındı, kayıt yok, kip kapandı
+    ok 3 - kalıcı kilit (canlının ad değişimi 6 kez EPERM): 'Devir Dosyası Kullanımda', canlı ESKİ hâlinde, yerleşen arşiv kaldırılmış arşivlere taşındı, kayıt yok, kip kapandı
+      ---
+      duration_ms: 2589.763945
+      type: 'test'
+      ...
+    # Subtest: boş alan: 001'in takası 5 × dosya ister (açılışta güvenlik yedeği + hazırlık kopyası), 002'ninki 3 ×; 4 × yer varken 001 DURUR (Diskte Yer Yok), 002 devredilir
+    ok 4 - boş alan: 001'in takası 5 × dosya ister (açılışta güvenlik yedeği + hazırlık kopyası), 002'ninki 3 ×; 4 × yer varken 001 DURUR (Diskte Yer Yok), 002 devredilir
+      ---
+      duration_ms: 1746.036348
+      type: 'test'
+      ...
+    # Subtest: 001 hazırlığının taşınması kalıcı kilitli: hazırlık yazılmaz, arşiv yerleşmez, kayıt eklenmez
+    ok 5 - 001 hazırlığının taşınması kalıcı kilitli: hazırlık yazılmaz, arşiv yerleşmez, kayıt eklenmez
+      ---
+      duration_ms: 2628.395592
+      type: 'test'
+      ...
+    1..5
+ok 21 - D4b tur 2 — takasta zorla EPERM (uçtan uca)
+  ---
+  duration_ms: 10583.330949
+  type: 'suite'
+  ...
+# Subtest: D4b tur 2 — takasın iletileri ve bakım kapısı (DEVİR NEDEN DURDU)
+    # Subtest: takas kataloğunun HER nedeni üretilir: dört alan temiz, tablo adı yok, durduranlarda en az iki adım ve verinin hâlini söyleyen güvence; uyarılar 'uyarir'
+    ok 1 - takas kataloğunun HER nedeni üretilir: dört alan temiz, tablo adı yok, durduranlarda en az iki adım ve verinin hâlini söyleyen güvence; uyarılar 'uyarir'
+      ---
+      duration_ms: 5.725973
+      type: 'test'
+      ...
+    # Subtest: bakım kapısının iletisi dört alanlı: şirket ve neden (devir / yenileme / geri alma), 001'in yeniden başlatma beklemesi ayrı cümle; eski cümlenin başı korunur
+    ok 2 - bakım kapısının iletisi dört alanlı: şirket ve neden (devir / yenileme / geri alma), 001'in yeniden başlatma beklemesi ayrı cümle; eski cümlenin başı korunur
+      ---
+      duration_ms: 0.479028
+      type: 'test'
+      ...
+    1..2
+ok 22 - D4b tur 2 — takasın iletileri ve bakım kapısı (DEVİR NEDEN DURDU)
+  ---
+  duration_ms: 6.980756
+  type: 'suite'
+  ...
+# Subtest: D4b tur 2 — 002 takasının kesme noktaları (ölüm → yeniden açılış; hata → aynı süreç): eski hâl ya da yeni yıl, ara durum yok
+    # Subtest: 002 · ölüm · kapat
+    ok 1 - 002 · ölüm · kapat
+      ---
+      duration_ms: 1470.392386
+      type: 'test'
+      ...
+    # Subtest: 002 · ölüm · sahipsiz
+    ok 2 - 002 · ölüm · sahipsiz
+      ---
+      duration_ms: 1251.198455
+      type: 'test'
+      ...
+    # Subtest: 002 · ölüm · arsiv
+    ok 3 - 002 · ölüm · arsiv
+      ---
+      duration_ms: 1125.225596
+      type: 'test'
+      ...
+    # Subtest: 002 · ölüm · canli
+    ok 4 - 002 · ölüm · canli
+      ---
+      duration_ms: 1183.831837
+      type: 'test'
+      ...
+    # Subtest: 002 · ölüm · kayit
+    ok 5 - 002 · ölüm · kayit
+      ---
+      duration_ms: 1412.864549
+      type: 'test'
+      ...
+    # Subtest: 002 · ölüm · rapor
+    ok 6 - 002 · ölüm · rapor
+      ---
+      duration_ms: 1530.121551
+      type: 'test'
+      ...
+    # Subtest: 002 · hata · kapat
+    ok 7 - 002 · hata · kapat
+      ---
+      duration_ms: 1195.571634
+      type: 'test'
+      ...
+    # Subtest: 002 · hata · sahipsiz
+    ok 8 - 002 · hata · sahipsiz
+      ---
+      duration_ms: 1113.576703
+      type: 'test'
+      ...
+    # Subtest: 002 · hata · arsiv
+    ok 9 - 002 · hata · arsiv
+      ---
+      duration_ms: 1148.414535
+      type: 'test'
+      ...
+    # Subtest: 002 · hata · canli
+    ok 10 - 002 · hata · canli
+      ---
+      duration_ms: 1131.51018
+      type: 'test'
+      ...
+    # Subtest: 002 · hata · kayit
+    ok 11 - 002 · hata · kayit
+      ---
+      duration_ms: 1251.628158
+      type: 'test'
+      ...
+    # Subtest: 002 · hata · rapor
+    ok 12 - 002 · hata · rapor
+      ---
+      duration_ms: 1093.445106
+      type: 'test'
+      ...
+    # Subtest: 8(a)–8(b) arası ölümden sonra YENİDEN DENEME: aynı yılın sahipsiz arşivi arsiv/silinen/<zaman>/<yıl>/'a TAŞINIR (silinmez), devir baştan yapılır
+    ok 13 - 8(a)–8(b) arası ölümden sonra YENİDEN DENEME: aynı yılın sahipsiz arşivi arsiv/silinen/<zaman>/<yıl>/'a TAŞINIR (silinmez), devir baştan yapılır
+      ---
+      duration_ms: 1692.095149
+      type: 'test'
+      ...
+    1..13
+ok 23 - D4b tur 2 — 002 takasının kesme noktaları (ölüm → yeniden açılış; hata → aynı süreç): eski hâl ya da yeni yıl, ara durum yok
+  ---
+  duration_ms: 16601.423189
+  type: 'suite'
+  ...
+# Subtest: D4b tur 2 — 001 takasının kesme noktaları (hazırlık devir denetimiyle; açılışta uygulanamayan hazırlığın kaydı geri alınır)
+    # Subtest: 001 · ölüm · kapat
+    ok 1 - 001 · ölüm · kapat
+      ---
+      duration_ms: 1200.256786
+      type: 'test'
+      ...
+    # Subtest: 001 · ölüm · hazirlik
+    ok 2 - 001 · ölüm · hazirlik
+      ---
+      duration_ms: 1112.473827
+      type: 'test'
+      ...
+    # Subtest: 001 · ölüm · sahipsiz
+    ok 3 - 001 · ölüm · sahipsiz
+      ---
+      duration_ms: 1222.768134
+      type: 'test'
+      ...
+    # Subtest: 001 · ölüm · arsiv
+    ok 4 - 001 · ölüm · arsiv
+      ---
+      duration_ms: 1181.699985
+      type: 'test'
+      ...
+    # Subtest: 001 · ölüm · kayit
+    ok 5 - 001 · ölüm · kayit
+      ---
+      duration_ms: 1226.999402
+      type: 'test'
+      ...
+    # Subtest: 001 · ölüm · rapor
+    ok 6 - 001 · ölüm · rapor
+      ---
+      duration_ms: 1086.865783
+      type: 'test'
+      ...
+    # Subtest: 001 · hata · kapat
+    ok 7 - 001 · hata · kapat
+      ---
+      duration_ms: 1143.386601
+      type: 'test'
+      ...
+    # Subtest: 001 · hata · hazirlik
+    ok 8 - 001 · hata · hazirlik
+      ---
+      duration_ms: 1097.811266
+      type: 'test'
+      ...
+    # Subtest: 001 · hata · sahipsiz
+    ok 9 - 001 · hata · sahipsiz
+      ---
+      duration_ms: 1077.594968
+      type: 'test'
+      ...
+    # Subtest: 001 · hata · arsiv
+    ok 10 - 001 · hata · arsiv
+      ---
+      duration_ms: 1035.066399
+      type: 'test'
+      ...
+    # Subtest: 001 · hata · kayit
+    ok 11 - 001 · hata · kayit
+      ---
+      duration_ms: 1159.590738
+      type: 'test'
+      ...
+    # Subtest: 001 · hata · rapor
+    ok 12 - 001 · hata · rapor
+      ---
+      duration_ms: 1094.09443
+      type: 'test'
+      ...
+    1..12
+ok 24 - D4b tur 2 — 001 takasının kesme noktaları (hazırlık devir denetimiyle; açılışta uygulanamayan hazırlığın kaydı geri alınır)
+  ---
+  duration_ms: 13639.367304
+  type: 'suite'
+  ...
+# Subtest: D4b tur 2 — Devir Raporu kalıcı (arsiv/<yıl>/devir-raporu.json) ve yan dosya
+    # Subtest: rapor ve kaydın kopyası (arsiv-kaydi.json) arşiv klasöründe; rapor iş parçacığının metni (ölçümlü), çalışma kimliği ve değişmezler
+    ok 1 - rapor ve kaydın kopyası (arsiv-kaydi.json) arşiv klasöründe; rapor iş parçacığının metni (ölçümlü), çalışma kimliği ve değişmezler
+      ---
+      duration_ms: 889.300962
+      type: 'test'
+      ...
+    1..1
+ok 25 - D4b tur 2 — Devir Raporu kalıcı (arsiv/<yıl>/devir-raporu.json) ve yan dosya
+  ---
+  duration_ms: 889.44639
+  type: 'suite'
+  ...
+# Subtest: D4b tur 2 — 002 canlı takas (yeniden başlatma yok), iki şirkette yalnız seçilen
+    # Subtest: 002 devredilir: arşiv yerinde ve kayıtlı, canlı = doğrulanan yeni yıl kopyası (bayt bayt), devir.years, Devir Raporu kalıcı (plan ↔ ölçüm), denetim izi; 001 aynen; Mutabakat iki dosyada yeşil
+    ok 1 - 002 devredilir: arşiv yerinde ve kayıtlı, canlı = doğrulanan yeni yıl kopyası (bayt bayt), devir.years, Devir Raporu kalıcı (plan ↔ ölçüm), denetim izi; 001 aynen; Mutabakat iki dosyada yeşil
+      ---
+      duration_ms: 1539.104034
+      type: 'test'
+      ...
+    1..1
+ok 26 - D4b tur 2 — 002 canlı takas (yeniden başlatma yok), iki şirkette yalnız seçilen
+  ---
+  duration_ms: 1539.834221
+  type: 'suite'
+  ...
+# Subtest: D4b tur 2 — 001: hazırlık + yeniden başlatma (ortak katman canlıdan; kip yeniden başlatmaya kadar açık)
+    # Subtest: 001 devri: hazırlık + arşiv + kayıt yeniden başlatmadan ÖNCE; bekleyişte yazma 503 (dört alan), ortak katman yazımı açık; açılışta yeni yıl, kayıt, Mutabakat, iz; geri yükleme bildirimi yok
+    ok 1 - 001 devri: hazırlık + arşiv + kayıt yeniden başlatmadan ÖNCE; bekleyişte yazma 503 (dört alan), ortak katman yazımı açık; açılışta yeni yıl, kayıt, Mutabakat, iz; geri yükleme bildirimi yok
+      ---
+      duration_ms: 1646.856692
+      type: 'test'
+      ...
+    1..1
+ok 27 - D4b tur 2 — 001: hazırlık + yeniden başlatma (ortak katman canlıdan; kip yeniden başlatmaya kadar açık)
+  ---
+  duration_ms: 1651.142831
+  type: 'suite'
+  ...
+# Subtest: D4b tur 2 — takas şartı ve başlatma redleri (canlı aynen)
+    # Subtest: değişmez kırmızıyken (kopyada kasa açılışı bozuk; K'de bankada tahsilde evrak da var) takas YAPILMAZ: Devir Denetimi Tutmadı, kopyalar silindi, arşiv / kayıt / hazırlık yok
+    ok 1 - değişmez kırmızıyken (kopyada kasa açılışı bozuk; K'de bankada tahsilde evrak da var) takas YAPILMAZ: Devir Denetimi Tutmadı, kopyalar silindi, arşiv / kayıt / hazırlık yok
+      ---
+      duration_ms: 1037.917658
+      type: 'test'
+      ...
+    # Subtest: başlatma: hesabı atanmamış 102.00 bakiyesi takası DURDURMAZ (S-D4B2-1 = A); 001'de bekleyen geri yükleme — 409, dört alan, yedek alınmaz, bakım açılmaz
+    ok 2 - başlatma: hesabı atanmamış 102.00 bakiyesi takası DURDURMAZ (S-D4B2-1 = A); 001'de bekleyen geri yükleme — 409, dört alan, yedek alınmaz, bakım açılmaz
+      ---
+      duration_ms: 1477.20057
+      type: 'test'
+      ...
+    1..2
+ok 28 - D4b tur 2 — takas şartı ve başlatma redleri (canlı aynen)
+  ---
+  duration_ms: 2515.43924
+  type: 'suite'
+  ...
+# Subtest: D4b tur 2 — BM-D4B1 (1): K'den sonra ters kaydedilmiş ≤K fiş (ölçüldü → ön denetimin yeni DURDURUR maddesi)
+    # Subtest: Aralık fişi Ocak'ta ters kaydedildiyse devir (kuru koşu da, takas da) BAŞLAMAZ — 409, dört alanlı neden; Aralık içinde ters kaydedilen fiş devri durdurmaz
+    ok 1 - Aralık fişi Ocak'ta ters kaydedildiyse devir (kuru koşu da, takas da) BAŞLAMAZ — 409, dört alanlı neden; Aralık içinde ters kaydedilen fiş devri durdurmaz
+      ---
+      duration_ms: 889.115463
+      type: 'test'
+      ...
+    1..1
+ok 29 - D4b tur 2 — BM-D4B1 (1): K'den sonra ters kaydedilmiş ≤K fiş (ölçüldü → ön denetimin yeni DURDURUR maddesi)
+  ---
+  duration_ms: 889.541587
+  type: 'suite'
+  ...
+# Subtest: D4b tur 2 — aynı anda ikinci devir, bakımdaki şirket (dört alanlı ileti)
+    # Subtest: 002'nin takası sürerken: 001'e devir isteği 503 (bakım — ortak katman), 002'ye yazma 503 dört alan; bitince ikisi de serbest
+    ok 1 - 002'nin takası sürerken: 001'e devir isteği 503 (bakım — ortak katman), 002'ye yazma 503 dört alan; bitince ikisi de serbest
+      ---
+      duration_ms: 1180.888467
+      type: 'test'
+      ...
+    1..1
+ok 30 - D4b tur 2 — aynı anda ikinci devir, bakımdaki şirket (dört alanlı ileti)
+  ---
+  duration_ms: 1181.073702
+  type: 'suite'
+  ...
+# Subtest: D4c tur 1 — 001 Devri Geri Al (hazırlık + yeniden başlatma)
+    # Subtest: 001: devir (yeniden başlatma) → devirden sonra 3 kayıt → Geri Al hazırlanır (kip açık, 'Program Yeniden Başlatılacak') → yeniden başlatmada devir öncesi hâl; kayıt / klasör / iz açılışta
+    ok 1 - 001: devir (yeniden başlatma) → devirden sonra 3 kayıt → Geri Al hazırlanır (kip açık, 'Program Yeniden Başlatılacak') → yeniden başlatmada devir öncesi hâl; kayıt / klasör / iz açılışta
+      ---
+      duration_ms: 2405.722335
+      type: 'test'
+      ...
+    1..1
+ok 31 - D4c tur 1 — 001 Devri Geri Al (hazırlık + yeniden başlatma)
+  ---
+  duration_ms: 2406.488997
+  type: 'suite'
+  ...
+# Subtest: D4c tur 1 — redler (DEVİR NEDEN DURDU: dört alanlı Türkçe ileti; veri ve yedek aynen)
+    # Subtest: devir yok / onay / gerekçe / parola / yedek yok / yedek bozuk / ikinci istek ve bakımda (nedenler birlikte)
+    ok 1 - devir yok / onay / gerekçe / parola / yedek yok / yedek bozuk / ikinci istek ve bakımda (nedenler birlikte)
+      ---
+      duration_ms: 1866.586266
+      type: 'test'
+      ...
+    1..1
+ok 32 - D4c tur 1 — redler (DEVİR NEDEN DURDU: dört alanlı Türkçe ileti; veri ve yedek aynen)
+  ---
+  duration_ms: 1866.756672
+  type: 'suite'
+  ...
+# Subtest: D4c tur 1 — Geri Al → yeniden devir; Geri Al'dan sonra genel geri yükleme
+    # Subtest: 002: Geri Al → aynı K ile yeniden devir → ilk devirle AYNI Devir Raporu; devirden SONRAKİ rutin yedek reddedilir, devirden ÖNCEKİ yüklenir
+    ok 1 - 002: Geri Al → aynı K ile yeniden devir → ilk devirle AYNI Devir Raporu; devirden SONRAKİ rutin yedek reddedilir, devirden ÖNCEKİ yüklenir
+      ---
+      duration_ms: 2809.894675
+      type: 'test'
+      ...
+    1..1
+ok 33 - D4c tur 1 — Geri Al → yeniden devir; Geri Al'dan sonra genel geri yükleme
+  ---
+  duration_ms: 2810.265011
+  type: 'suite'
+  ...
+# Subtest: D4c tur 1 — belgeler / mesaj arşivi / secret.key; disk dolu; kilitli dosya (Windows benzetimi)
+    # Subtest: belgeler: yedekten ÜZERİNE yazılmaz, yalnız eksikler tamamlanır; mesaj arşivi birleşir (canlıdaki büyümüş dosya korunur); secret.key canlı kalır
+    ok 1 - belgeler: yedekten ÜZERİNE yazılmaz, yalnız eksikler tamamlanır; mesaj arşivi birleşir (canlıdaki büyümüş dosya korunur); secret.key canlı kalır
+      ---
+      duration_ms: 2092.309346
+      type: 'test'
+      ...
+    # Subtest: disk dolu → 'Diskte Yer Yok', canlı / kayıt aynen; kilitli dosya: kalıcı kilitte 'Dosya Kullanımda', kısa kilitte yeniden deneyerek GEÇER; arşiv klasörü taşınamazsa uyarı + kayıtsız arşiv (yeniden devir taşır)
+    ok 2 - disk dolu → 'Diskte Yer Yok', canlı / kayıt aynen; kilitli dosya: kalıcı kilitte 'Dosya Kullanımda', kısa kilitte yeniden deneyerek GEÇER; arşiv klasörü taşınamazsa uyarı + kayıtsız arşiv (yeniden devir taşır)
+      ---
+      duration_ms: 8657.346192
+      type: 'test'
+      ...
+    1..2
+ok 34 - D4c tur 1 — belgeler / mesaj arşivi / secret.key; disk dolu; kilitli dosya (Windows benzetimi)
+  ---
+  duration_ms: 10750.05524
+  type: 'suite'
+  ...
+# Subtest: D4c tur 1 — 002 Devri Geri Al (canlı; iki şirkette yalnız seçilen)
+    # Subtest: 002: ön bilgi (yedek tamam, devirden sonra 3 kayıt), ikinci onay, Geri Al → canlı devir öncesi hâliyle BİREBİR, arşiv kaydı yok, klasör arsiv/silinen'de, iz; 001 aynen
+    ok 1 - 002: ön bilgi (yedek tamam, devirden sonra 3 kayıt), ikinci onay, Geri Al → canlı devir öncesi hâliyle BİREBİR, arşiv kaydı yok, klasör arsiv/silinen'de, iz; 001 aynen
+      ---
+      duration_ms: 2711.218343
+      type: 'test'
+      ...
+    1..1
+ok 35 - D4c tur 1 — 002 Devri Geri Al (canlı; iki şirkette yalnız seçilen)
+  ---
+  duration_ms: 2711.920091
+  type: 'suite'
+  ...
+# Subtest: D4c tur 1 — Devri Geri Al'ın iletileri (DEVİR NEDEN DURDU)
+    # Subtest: kataloğun HER nedeni üretilir: dört alan temiz, tablo adı yok, durduranlarda en az iki adım ve verinin hâlini söyleyen güvence; uyarılar 'uyarir'
+    ok 1 - kataloğun HER nedeni üretilir: dört alan temiz, tablo adı yok, durduranlarda en az iki adım ve verinin hâlini söyleyen güvence; uyarılar 'uyarir'
+      ---
+      duration_ms: 7.540087
+      type: 'test'
+      ...
+    # Subtest: bakım kapısı: Geri Al'ın bakımı ve 001'in Geri Al bekleyişi kendi cümlesiyle (devrin cümleleri aynen)
+    ok 2 - bakım kapısı: Geri Al'ın bakımı ve 001'in Geri Al bekleyişi kendi cümlesiyle (devrin cümleleri aynen)
+      ---
+      duration_ms: 0.326536
+      type: 'test'
+      ...
+    # Subtest: KAYNAK TARAMASI: Geri Al'ın kodundaki her neden (devirGeriAlIletisi / undoRefuse / geriAlNeden / kod:) kataloğun anahtarı; katalog kaynağı = DEVIR_GERI_AL_KODLARI
+    ok 3 - KAYNAK TARAMASI: Geri Al'ın kodundaki her neden (devirGeriAlIletisi / undoRefuse / geriAlNeden / kod:) kataloğun anahtarı; katalog kaynağı = DEVIR_GERI_AL_KODLARI
+      ---
+      duration_ms: 4.27969
+      type: 'test'
+      ...
+    1..3
+ok 36 - D4c tur 1 — Devri Geri Al'ın iletileri (DEVİR NEDEN DURDU)
+  ---
+  duration_ms: 12.894385
+  type: 'suite'
+  ...
+# Subtest: D4c tur 1 — Geri Al'ın saf yardımcıları (yalnız son devir; yedek seçimi; onay sözcüğü)
+    # Subtest: undoTargetOf: iki yıllık zincirde öncekinin Geri Al'ı 'son-devir-degil'; kayıt ↔ canlı çalışma farkı 'devir-tutarsiz'; yıl verilmezse son
+    ok 1 - undoTargetOf: iki yıllık zincirde öncekinin Geri Al'ı 'son-devir-degil'; kayıt ↔ canlı çalışma farkı 'devir-tutarsiz'; yıl verilmezse son
+      ---
+      duration_ms: 6.014936
+      type: 'test'
+      ...
+    # Subtest: pickDevirBackup: kayıttaki ad; yoksa aynı yılın devir-öncesi etiketli + AYNI çalışmalı yedeği; yarım → bozuk; başka devrin → başka
+    ok 2 - pickDevirBackup: kayıttaki ad; yoksa aynı yılın devir-öncesi etiketli + AYNI çalışmalı yedeği; yarım → bozuk; başka devrin → başka
+      ---
+      duration_ms: 0.393153
+      type: 'test'
+      ...
+    1..2
+ok 37 - D4c tur 1 — Geri Al'ın saf yardımcıları (yalnız son devir; yedek seçimi; onay sözcüğü)
+  ---
+  duration_ms: 6.584034
+  type: 'suite'
+  ...
+# Subtest: D4c tur 1 — 002 Devri Geri Al'ın kesme noktaları (her noktada devirli YA devir öncesi; devirli kalanda yeniden deneme tamamlanır)
+    # Subtest: 002 · ölüm · kip
+    ok 1 - 002 · ölüm · kip
+      ---
+      duration_ms: 2683.116103
+      type: 'test'
+      ...
+    # Subtest: 002 · ölüm · yedek
+    ok 2 - 002 · ölüm · yedek
+      ---
+      duration_ms: 2826.036881
+      type: 'test'
+      ...
+    # Subtest: 002 · ölüm · alan
+    ok 3 - 002 · ölüm · alan
+      ---
+      duration_ms: 2956.503532
+      type: 'test'
+      ...
+    # Subtest: 002 · ölüm · sayim
+    ok 4 - 002 · ölüm · sayim
+      ---
+      duration_ms: 3102.252568
+      type: 'test'
+      ...
+    # Subtest: 002 · ölüm · gunluk
+    ok 5 - 002 · ölüm · gunluk
+      ---
+      duration_ms: 2776.346033
+      type: 'test'
+      ...
+    # Subtest: 002 · ölüm · geri-yukle
+    ok 6 - 002 · ölüm · geri-yukle
+      ---
+      duration_ms: 1870.116728
+      type: 'test'
+      ...
+    # Subtest: 002 · ölüm · kayit
+    ok 7 - 002 · ölüm · kayit
+      ---
+      duration_ms: 1873.171746
+      type: 'test'
+      ...
+    # Subtest: 002 · ölüm · arsiv
+    ok 8 - 002 · ölüm · arsiv
+      ---
+      duration_ms: 1851.452491
+      type: 'test'
+      ...
+    # Subtest: 002 · ölüm · belgeler
+    ok 9 - 002 · ölüm · belgeler
+      ---
+      duration_ms: 1934.609866
+      type: 'test'
+      ...
+    # Subtest: 002 · ölüm · iz
+    ok 10 - 002 · ölüm · iz
+      ---
+      duration_ms: 2125.776705
+      type: 'test'
+      ...
+    # Subtest: 002 · hata · kip
+    ok 11 - 002 · hata · kip
+      ---
+      duration_ms: 2581.084961
+      type: 'test'
+      ...
+    # Subtest: 002 · hata · yedek
+    ok 12 - 002 · hata · yedek
+      ---
+      duration_ms: 2404.860773
+      type: 'test'
+      ...
+    # Subtest: 002 · hata · alan
+    ok 13 - 002 · hata · alan
+      ---
+      duration_ms: 2761.917373
+      type: 'test'
+      ...
+    # Subtest: 002 · hata · sayim
+    ok 14 - 002 · hata · sayim
+      ---
+      duration_ms: 3058.589045
+      type: 'test'
+      ...
+    # Subtest: 002 · hata · gunluk
+    ok 15 - 002 · hata · gunluk
+      ---
+      duration_ms: 2841.875088
+      type: 'test'
+      ...
+    # Subtest: 002 · hata · geri-yukle
+    ok 16 - 002 · hata · geri-yukle
+      ---
+      duration_ms: 1831.650146
+      type: 'test'
+      ...
+    # Subtest: 002 · hata · kayit
+    ok 17 - 002 · hata · kayit
+      ---
+      duration_ms: 1884.943957
+      type: 'test'
+      ...
+    # Subtest: 002 · hata · arsiv
+    ok 18 - 002 · hata · arsiv
+      ---
+      duration_ms: 1760.037546
+      type: 'test'
+      ...
+    # Subtest: 002 · hata · belgeler
+    ok 19 - 002 · hata · belgeler
+      ---
+      duration_ms: 1823.382473
+      type: 'test'
+      ...
+    # Subtest: 002 · hata · iz
+    ok 20 - 002 · hata · iz
+      ---
+      duration_ms: 1965.126301
+      type: 'test'
+      ...
+    1..20
+ok 38 - D4c tur 1 — 002 Devri Geri Al'ın kesme noktaları (her noktada devirli YA devir öncesi; devirli kalanda yeniden deneme tamamlanır)
+  ---
+  duration_ms: 46915.20651
+  type: 'suite'
+  ...
+# Subtest: D4c tur 1 — 001 Devri Geri Al'ın kesme noktaları (her noktada devirli YA devir öncesi; devirli kalanda yeniden deneme tamamlanır)
+    # Subtest: 001 · ölüm · kip
+    ok 1 - 001 · ölüm · kip
+      ---
+      duration_ms: 2437.906708
+      type: 'test'
+      ...
+    # Subtest: 001 · ölüm · yedek
+    ok 2 - 001 · ölüm · yedek
+      ---
+      duration_ms: 2403.438283
+      type: 'test'
+      ...
+    # Subtest: 001 · ölüm · alan
+    ok 3 - 001 · ölüm · alan
+      ---
+      duration_ms: 2443.365807
+      type: 'test'
+      ...
+    # Subtest: 001 · ölüm · sayim
+    ok 4 - 001 · ölüm · sayim
+      ---
+      duration_ms: 2742.012805
+      type: 'test'
+      ...
+    # Subtest: 001 · ölüm · gunluk
+    ok 5 - 001 · ölüm · gunluk
+      ---
+      duration_ms: 2751.575415
+      type: 'test'
+      ...
+    # Subtest: 001 · ölüm · geri-yukle
+    ok 6 - 001 · ölüm · geri-yukle
+      ---
+      duration_ms: 1804.741931
+      type: 'test'
+      ...
+    # Subtest: 001 · hata · kip
+    ok 7 - 001 · hata · kip
+      ---
+      duration_ms: 2348.675944
+      type: 'test'
+      ...
+    # Subtest: 001 · hata · yedek
+    ok 8 - 001 · hata · yedek
+      ---
+      duration_ms: 2552.415754
+      type: 'test'
+      ...
+    # Subtest: 001 · hata · alan
+    ok 9 - 001 · hata · alan
+      ---
+      duration_ms: 2624.487391
+      type: 'test'
+      ...
+    # Subtest: 001 · hata · sayim
+    ok 10 - 001 · hata · sayim
+      ---
+      duration_ms: 2828.914542
+      type: 'test'
+      ...
+    # Subtest: 001 · hata · gunluk
+    ok 11 - 001 · hata · gunluk
+      ---
+      duration_ms: 2714.784198
+      type: 'test'
+      ...
+    # Subtest: 001 · hata · geri-yukle
+    ok 12 - 001 · hata · geri-yukle
+      ---
+      duration_ms: 2446.600386
+      type: 'test'
+      ...
+    1..12
+ok 39 - D4c tur 1 — 001 Devri Geri Al'ın kesme noktaları (her noktada devirli YA devir öncesi; devirli kalanda yeniden deneme tamamlanır)
+  ---
+  duration_ms: 30100.072078
+  type: 'suite'
+  ...
+# GÖZLEM geri-yukle {"mode":"geri-yukle","devirliOnIzleme":["Daha Önce Gönderildi","gönderilecek","gönderilecek","Sonucu Belirsiz"],"eOnce":["accepted"],"sonraOnIzleme":["Daha Önce Gönderildi","Daha Önce Gönderildi","gönderilecek","Sonucu Belirsiz"],"eSonra":{"durum":"stopped","kod":"restored","metin":"Durduruldu (Geri Yükleme): bu toplu gönderim bu bilgisayarda zaten bitmişti; yedekteki eski işler yeniden başlatılmaz.","isler":["stopped"]},"bYineDe":["accepted"],"dIsDosyada":true,"dYineDe":200,"ileti":{"A":1,"B":2,"C":1,"D":2,"E":1},"rootDigestAyni":true,"rootDurmaNedenleri":["done"]}
+# GÖZLEM geri-al {"mode":"geri-al","devirliOnIzleme":["Daha Önce Gönderildi","gönderilecek","gönderilecek","Sonucu Belirsiz"],"eOnce":["accepted"],"sonraOnIzleme":["Daha Önce Gönderildi","Daha Önce Gönderildi","gönderilecek","Sonucu Belirsiz"],"eSonra":{"durum":"stopped","kod":"restored","metin":"Durduruldu (Geri Yükleme): bu toplu gönderim bu bilgisayarda zaten bitmişti; yedekteki eski işler yeniden başlatılmaz.","isler":["stopped"]},"bYineDe":["accepted"],"dIsDosyada":true,"dYineDe":200,"ileti":{"A":1,"B":2,"C":1,"D":2,"E":1},"rootDigestAyni":true,"rootDurmaNedenleri":["done"]}
+# Subtest: D4c tur 1 — WhatsApp devirde: bugünkü kurallar AYNEN; Devri Geri Al = bugünkü Yedekten Geri Yükle (ilke 1–5)
+    # Subtest: (a) (b) (c1) (c2) (iii) (e): Geri Al ile bugünkü geri yüklemenin sonuçları BİREBİR aynı; beklenenler ilkeden
+    ok 1 - (a) (b) (c1) (c2) (iii) (e): Geri Al ile bugünkü geri yüklemenin sonuçları BİREBİR aynı; beklenenler ilkeden
+      ---
+      duration_ms: 3360.560723
+      type: 'test'
+      ...
+# GÖZLEM açık iş geri-yukle {"durum":"running","kod":"","metin":"","ileti":0,"defter":["open:","stop:restored"]} · geri-al {"durum":"running","kod":"","metin":"","ileti":0,"defter":["open:","stop:restored"]}
+    # Subtest: (iii') devir / yedek anında açık ve Geri Al'a kadar HİÇ yürümemiş toplu iş: Geri Al'dan sonra bugünkü geri yüklemedeki gibi 'Durduruldu (Geri Yükleme)', kişiye ileti GİTMEZ (eski iş dirilmez)
+    ok 2 - (iii') devir / yedek anında açık ve Geri Al'a kadar HİÇ yürümemiş toplu iş: Geri Al'dan sonra bugünkü geri yüklemedeki gibi 'Durduruldu (Geri Yükleme)', kişiye ileti GİTMEZ (eski iş dirilmez)
+      ---
+      duration_ms: 3017.911646
+      type: 'test'
+      ...
+    1..2
+ok 40 - D4c tur 1 — WhatsApp devirde: bugünkü kurallar AYNEN; Devri Geri Al = bugünkü Yedekten Geri Yükle (ilke 1–5)
+  ---
+  duration_ms: 6379.561923
+  type: 'suite'
+  ...
+# Subtest: D4-ÖN: belge temizliği arşivin belge kayıtlarını görür
+    # Subtest: iki arşiv yılı (002) + arşivsiz 001: arşivin gösterdiği dosya kalır (ilk ve son arşiv, arşivin 30 günü geçmemiş silinmiş kaydı), hiçbir kaydın göstermediği silinir; 001 bugünkü gibi; arşiv bağlantısı kapanır, arşiv dosyası değişmez
+    ok 1 - iki arşiv yılı (002) + arşivsiz 001: arşivin gösterdiği dosya kalır (ilk ve son arşiv, arşivin 30 günü geçmemiş silinmiş kaydı), hiçbir kaydın göstermediği silinir; 001 bugünkü gibi; arşiv bağlantısı kapanır, arşiv dosyası değişmez
+      ---
+      duration_ms: 5812.031845
+      type: 'test'
+      ...
+    # Subtest: açılamayan (bozuk) arşiv kaydı: o şirkette hiçbir belge dosyası silinmez (yalnız eski .tmp artığı ve silineli kayıt); arşiv dosyası olduğu gibi kalır
+    ok 2 - açılamayan (bozuk) arşiv kaydı: o şirkette hiçbir belge dosyası silinmez (yalnız eski .tmp artığı ve silineli kayıt); arşiv dosyası olduğu gibi kalır
+      ---
+      duration_ms: 5557.953143
+      type: 'test'
+      ...
+    # Subtest: eksik ve kilitli arşiv dosyası: temizlik beklemeden 'gösteriyor' sayar, dosya kalır; kilit kalkınca ve arşiv göstermiyorsa silinir; arşivsiz (boş liste) bugünkü gibi
+    ok 3 - eksik ve kilitli arşiv dosyası: temizlik beklemeden 'gösteriyor' sayar, dosya kalır; kilit kalkınca ve arşiv göstermiyorsa silinir; arşivsiz (boş liste) bugünkü gibi
+      ---
+      duration_ms: 393.492061
+      type: 'test'
+      ...
+    1..3
+ok 41 - D4-ÖN: belge temizliği arşivin belge kayıtlarını görür
+  ---
+  duration_ms: 11765.167477
+  type: 'suite'
+  ...
+# Subtest: D4-ÖN: devir yedeğinin son adına taşınması (Windows yeniden denemesi)
+    # Subtest: geçici hata (EPERM, EBUSY, EACCES, ENOTEMPTY — dört kez) → yeniden denenir, 5. denemede taşınır; yedek Tamam, doğrulama geçer, yarım klasör kalmaz
+    ok 1 - geçici hata (EPERM, EBUSY, EACCES, ENOTEMPTY — dört kez) → yeniden denenir, 5. denemede taşınır; yedek Tamam, doğrulama geçer, yarım klasör kalmaz
+      ---
+      duration_ms: 1002.310177
+      type: 'test'
+      ...
+    # Subtest: kalıcı geçici hata (EBUSY hiç bitmez) → sınırlı deneme (12), 503 devir-backup-move + Türkçe neden; yazılmış klasör silinmez, listede Yarım
+    ok 2 - kalıcı geçici hata (EBUSY hiç bitmez) → sınırlı deneme (12), 503 devir-backup-move + Türkçe neden; yazılmış klasör silinmez, listede Yarım
+      ---
+      duration_ms: 3335.091937
+      type: 'test'
+      ...
+    # Subtest: yeniden denenmeyen hata (EXDEV) → hemen 503 (tek deneme, bekleme yok); klasör listede Yarım
+    ok 3 - yeniden denenmeyen hata (EXDEV) → hemen 503 (tek deneme, bekleme yok); klasör listede Yarım
+      ---
+      duration_ms: 29.596158
+      type: 'test'
+      ...
+    # Subtest: açık tutamak: klasördeki veri tabanı kopyası açık tutulurken taşıma düşer (Windows'ta GERÇEK EPERM, Linux'ta eşdeğer enjeksiyon), tutamak bırakılınca yeniden denemeyle taşınır
+    ok 4 - açık tutamak: klasördeki veri tabanı kopyası açık tutulurken taşıma düşer (Windows'ta GERÇEK EPERM, Linux'ta eşdeğer enjeksiyon), tutamak bırakılınca yeniden denemeyle taşınır
+      ---
+      duration_ms: 213.509194
+      type: 'test'
+      ...
+    1..4
+ok 42 - D4-ÖN: devir yedeğinin son adına taşınması (Windows yeniden denemesi)
+  ---
+  duration_ms: 4581.638615
+  type: 'suite'
+  ...
+# Subtest: D4-ÖN tur 2: devir yedeğinin yolu, yazma ve taşıma hataları (Windows)
+    # Subtest: Y1 SQLite'ın açtığı her yol (kopya + günlük) varsayılan kurulum kökünde ve 80 karakterlik şirket adında Windows sınırının (260) altında; üç etiket de Tamam
+    ok 1 - Y1 SQLite'ın açtığı her yol (kopya + günlük) varsayılan kurulum kökünde ve 80 karakterlik şirket adında Windows sınırının (260) altında; üç etiket de Tamam
+      ---
+      duration_ms: 650.877225
+      type: 'test'
+      ...
+    # Subtest: Y2 yazma hatası (SQLite günlüğü açılamaz) → 503 devir-backup-write, açık Türkçe ileti (ne oldu, neden, ne yapmalı, nereye); iç kod yalnız makine alanında; yarım klasör kalmaz
+    ok 2 - Y2 yazma hatası (SQLite günlüğü açılamaz) → 503 devir-backup-write, açık Türkçe ileti (ne oldu, neden, ne yapmalı, nereye); iç kod yalnız makine alanında; yarım klasör kalmaz
+      ---
+      duration_ms: 3.493238
+      type: 'test'
+      ...
+    # Subtest: Y3 iç dosya taşımaları (kopyanın geçici adından asıl adına; çalışma klasöründen yarım klasöre) geçici hatada yeniden denenir; yedek Tamam
+    ok 3 - Y3 iç dosya taşımaları (kopyanın geçici adından asıl adına; çalışma klasöründen yarım klasöre) geçici hatada yeniden denenir; yedek Tamam
+      ---
+      duration_ms: 329.1858
+      type: 'test'
+      ...
+    # Subtest: Y4 yedek klasörü son adına alınırken programın kendi okuma akışlarının hepsi kapanmış (açık tutamak yok)
+    ok 4 - Y4 yedek klasörü son adına alınırken programın kendi okuma akışlarının hepsi kapanmış (açık tutamak yok)
+      ---
+      duration_ms: 25.032528
+      type: 'test'
+      ...
+    # Subtest: Y5 taşıma hatası iletisinde iç kod / İngilizce yok: yeniden denenmeyen kod (EXDEV) ve kodsuz hata → 503 devir-backup-move, neden yalnız makine alanında
+    ok 5 - Y5 taşıma hatası iletisinde iç kod / İngilizce yok: yeniden denenmeyen kod (EXDEV) ve kodsuz hata → 503 devir-backup-move, neden yalnız makine alanında
+      ---
+      duration_ms: 40.306207
+      type: 'test'
+      ...
+    1..5
+ok 43 - D4-ÖN tur 2: devir yedeğinin yolu, yazma ve taşıma hataları (Windows)
+  ---
+  duration_ms: 1049.939001
+  type: 'suite'
+  ...
+# Subtest: D5 saf — sunucunun ileti kataloğu ekranda dört alanla
+    # Subtest: katalog boş değil (gerçek kurucular)
+    ok 1 - katalog boş değil (gerçek kurucular)
+      ---
+      duration_ms: 1.747339
+      type: 'test'
+      ...
+    # Subtest: Hesabı Atanmamış Banka Bakiyesi Var: dört alan, iç kod yok, Nereye bağlantı
+    ok 2 - Hesabı Atanmamış Banka Bakiyesi Var: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.882555
+      type: 'test'
+      ...
+    # Subtest: Bankaya Geçmemiş POS Tahsilatı Var: dört alan, iç kod yok, Nereye bağlantı
+    ok 3 - Bankaya Geçmemiş POS Tahsilatı Var: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.177454
+      type: 'test'
+      ...
+    # Subtest: Bekleyen Geri Yükleme Var: dört alan, iç kod yok, Nereye bağlantı
+    ok 4 - Bekleyen Geri Yükleme Var: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.160758
+      type: 'test'
+      ...
+    # Subtest: Açılışı Henüz Yazılamayan Kalem Var: dört alan, iç kod yok, Nereye bağlantı
+    ok 5 - Açılışı Henüz Yazılamayan Kalem Var: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.176147
+      type: 'test'
+      ...
+    # Subtest: Devir Dosyası Kullanımda: dört alan, iç kod yok, Nereye bağlantı
+    ok 6 - Devir Dosyası Kullanımda: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.198887
+      type: 'test'
+      ...
+    # Subtest: Devir Yerine Konurken Kesildi: dört alan, iç kod yok, Nereye bağlantı
+    ok 7 - Devir Yerine Konurken Kesildi: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.197297
+      type: 'test'
+      ...
+    # Subtest: Program Yeniden Başlatılacak: dört alan, iç kod yok, Nereye bağlantı
+    ok 8 - Program Yeniden Başlatılacak: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.222757
+      type: 'test'
+      ...
+    # Subtest: Arşiv Kaydı Diskten Tanındı: dört alan, iç kod yok, Nereye bağlantı
+    ok 9 - Arşiv Kaydı Diskten Tanındı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.182322
+      type: 'test'
+      ...
+    # Subtest: Devir Raporu Kaydedilemedi: dört alan, iç kod yok, Nereye bağlantı
+    ok 10 - Devir Raporu Kaydedilemedi: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.316841
+      type: 'test'
+      ...
+    # Subtest: Devir Program Açılırken Uygulanamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 11 - Devir Program Açılırken Uygulanamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.11714
+      type: 'test'
+      ...
+    # Subtest: Geri Alınacak Devir Yok: dört alan, iç kod yok, Nereye bağlantı
+    ok 12 - Geri Alınacak Devir Yok: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.126462
+      type: 'test'
+      ...
+    # Subtest: Yalnız Son Devir Geri Alınır: dört alan, iç kod yok, Nereye bağlantı
+    ok 13 - Yalnız Son Devir Geri Alınır: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.07458
+      type: 'test'
+      ...
+    # Subtest: Devir Kaydı Tutarsız: dört alan, iç kod yok, Nereye bağlantı
+    ok 14 - Devir Kaydı Tutarsız: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.070088
+      type: 'test'
+      ...
+    # Subtest: Devir Öncesi Yedek Bulunamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 15 - Devir Öncesi Yedek Bulunamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.064084
+      type: 'test'
+      ...
+    # Subtest: Devir Öncesi Yedek Bozuk: dört alan, iç kod yok, Nereye bağlantı
+    ok 16 - Devir Öncesi Yedek Bozuk: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.070183
+      type: 'test'
+      ...
+    # Subtest: Yedek Bu Devrin Değil: dört alan, iç kod yok, Nereye bağlantı
+    ok 17 - Yedek Bu Devrin Değil: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.069399
+      type: 'test'
+      ...
+    # Subtest: Onay Eksik: dört alan, iç kod yok, Nereye bağlantı
+    ok 18 - Onay Eksik: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.059693
+      type: 'test'
+      ...
+    # Subtest: Gerekçe Yazılmadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 19 - Gerekçe Yazılmadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.055857
+      type: 'test'
+      ...
+    # Subtest: Parola Doğrulanamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 20 - Parola Doğrulanamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.054932
+      type: 'test'
+      ...
+    # Subtest: Devirden Sonra Kayıt Girilmiş: dört alan, iç kod yok, Nereye bağlantı
+    ok 21 - Devirden Sonra Kayıt Girilmiş: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.059625
+      type: 'test'
+      ...
+    # Subtest: Başka Bir Devir İşlemi Sürüyor: dört alan, iç kod yok, Nereye bağlantı
+    ok 22 - Başka Bir Devir İşlemi Sürüyor: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.063206
+      type: 'test'
+      ...
+    # Subtest: Bekleyen Geri Yükleme Var: dört alan, iç kod yok, Nereye bağlantı
+    ok 23 - Bekleyen Geri Yükleme Var: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.060079
+      type: 'test'
+      ...
+    # Subtest: Geri Al Öncesi Yedek Alınamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 24 - Geri Al Öncesi Yedek Alınamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.059193
+      type: 'test'
+      ...
+    # Subtest: Diskte Yer Yok: dört alan, iç kod yok, Nereye bağlantı
+    ok 25 - Diskte Yer Yok: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.113483
+      type: 'test'
+      ...
+    # Subtest: Onaydan Sonra Kayıt Girildi: dört alan, iç kod yok, Nereye bağlantı
+    ok 26 - Onaydan Sonra Kayıt Girildi: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.060913
+      type: 'test'
+      ...
+    # Subtest: Dosya Kullanımda: dört alan, iç kod yok, Nereye bağlantı
+    ok 27 - Dosya Kullanımda: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.061018
+      type: 'test'
+      ...
+    # Subtest: Devri Geri Alma Yarıda Kesildi: dört alan, iç kod yok, Nereye bağlantı
+    ok 28 - Devri Geri Alma Yarıda Kesildi: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.05908
+      type: 'test'
+      ...
+    # Subtest: Devri Geri Alma Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 29 - Devri Geri Alma Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 4.519775
+      type: 'test'
+      ...
+    # Subtest: Devri Geri Alma Program Açılırken Uygulanamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 30 - Devri Geri Alma Program Açılırken Uygulanamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.191717
+      type: 'test'
+      ...
+    # Subtest: Program Yeniden Başlatılacak: dört alan, iç kod yok, Nereye bağlantı
+    ok 31 - Program Yeniden Başlatılacak: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.096979
+      type: 'test'
+      ...
+    # Subtest: Arşiv Klasörü Taşınamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 32 - Arşiv Klasörü Taşınamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.061303
+      type: 'test'
+      ...
+    # Subtest: Bazı Belgeler Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 33 - Bazı Belgeler Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.05356
+      type: 'test'
+      ...
+    # Subtest: Geri Alma Program Açılırken Tamamlanacak: dört alan, iç kod yok, Nereye bağlantı
+    ok 34 - Geri Alma Program Açılırken Tamamlanacak: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.055161
+      type: 'test'
+      ...
+    # Subtest: Önce Ön İzleme Gerekli: dört alan, iç kod yok, Nereye bağlantı
+    ok 35 - Önce Ön İzleme Gerekli: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.126876
+      type: 'test'
+      ...
+    # Subtest: Ön Denetim Devri Durdurdu: dört alan, iç kod yok, Nereye bağlantı
+    ok 36 - Ön Denetim Devri Durdurdu: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.12965
+      type: 'test'
+      ...
+    # Subtest: Başka Bir Devir Sürüyor: dört alan, iç kod yok, Nereye bağlantı
+    ok 37 - Başka Bir Devir Sürüyor: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.069772
+      type: 'test'
+      ...
+    # Subtest: Şirket Bakımda: dört alan, iç kod yok, Nereye bağlantı
+    ok 38 - Şirket Bakımda: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.050885
+      type: 'test'
+      ...
+    # Subtest: Diskte Yer Yok: dört alan, iç kod yok, Nereye bağlantı
+    ok 39 - Diskte Yer Yok: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.050639
+      type: 'test'
+      ...
+    # Subtest: Devir Denetimi Tutmadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 40 - Devir Denetimi Tutmadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.058368
+      type: 'test'
+      ...
+    # Subtest: Devir Yarıda Kesildi: dört alan, iç kod yok, Nereye bağlantı
+    ok 41 - Devir Yarıda Kesildi: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.046488
+      type: 'test'
+      ...
+    # Subtest: Açılış Kayıtları Yazılamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 42 - Açılış Kayıtları Yazılamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.064872
+      type: 'test'
+      ...
+    # Subtest: Devir Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 43 - Devir Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.103842
+      type: 'test'
+      ...
+    # Subtest: Şirket Bakımda: dört alan, iç kod yok, Nereye bağlantı
+    ok 44 - Şirket Bakımda: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.0695
+      type: 'test'
+      ...
+    # Subtest: Program Yeniden Başlatılmayı Bekliyor: dört alan, iç kod yok, Nereye bağlantı
+    ok 45 - Program Yeniden Başlatılmayı Bekliyor: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.0522
+      type: 'test'
+      ...
+    # Subtest: Son İşlem Tarihi Yıl Sonu Değil: dört alan, iç kod yok, Nereye bağlantı
+    ok 46 - Son İşlem Tarihi Yıl Sonu Değil: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.05065
+      type: 'test'
+      ...
+    # Subtest: Yıl Henüz Bitmedi: dört alan, iç kod yok, Nereye bağlantı
+    ok 47 - Yıl Henüz Bitmedi: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.048431
+      type: 'test'
+      ...
+    # Subtest: Cari Bakiye Tipi Seçilmedi: dört alan, iç kod yok, Nereye bağlantı
+    ok 48 - Cari Bakiye Tipi Seçilmedi: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.046122
+      type: 'test'
+      ...
+    # Subtest: Hesap Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 49 - Hesap Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.044686
+      type: 'test'
+      ...
+    # Subtest: Hesap Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 50 - Hesap Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.079612
+      type: 'test'
+      ...
+    # Subtest: Ön İzlemeden Sonra Kayıt Girildi: dört alan, iç kod yok, Nereye bağlantı
+    ok 51 - Ön İzlemeden Sonra Kayıt Girildi: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.051633
+      type: 'test'
+      ...
+    # Subtest: KDV Mahsubu Yapılmamış Ay Var: dört alan, iç kod yok, Nereye bağlantı
+    ok 52 - KDV Mahsubu Yapılmamış Ay Var: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.069204
+      type: 'test'
+      ...
+    # Subtest: DEVIR_TARGETS'in her hedefi istemcide eşlenmiş (bağlantısız Nereye kalmaz)
+    ok 53 - DEVIR_TARGETS'in her hedefi istemcide eşlenmiş (bağlantısız Nereye kalmaz)
+      ---
+      duration_ms: 1.040214
+      type: 'test'
+      ...
+    # Subtest: ana ekran hedefinin adresi /?devirGit, yönetim hedefi /admin.html\#sekme, sihirbaz adressiz
+    ok 54 - ana ekran hedefinin adresi /?devirGit, yönetim hedefi /admin.html\#sekme, sihirbaz adressiz
+      ---
+      duration_ms: 0.258992
+      type: 'test'
+      ...
+    # Subtest: bilinmeyen hedef bağlantısız ekran adı; dört alansız ileti sunucunun cümlesi; boşsa Türkçe genel cümle
+    ok 55 - bilinmeyen hedef bağlantısız ekran adı; dört alansız ileti sunucunun cümlesi; boşsa Türkçe genel cümle
+      ---
+      duration_ms: 0.199495
+      type: 'test'
+      ...
+    # Subtest: nedenler ve uyarılar iki ayrı başlık, sayılarıyla; hepsi birlikte
+    ok 56 - nedenler ve uyarılar iki ayrı başlık, sayılarıyla; hepsi birlikte
+      ---
+      duration_ms: 0.712526
+      type: 'test'
+      ...
+    # Subtest: hata yanıtından nedenler: ileti.nedenler > nedenler > tek ileti > ileti metni
+    ok 57 - hata yanıtından nedenler: ileti.nedenler > nedenler > tek ileti > ileti metni
+      ---
+      duration_ms: 0.251529
+      type: 'test'
+      ...
+    1..57
+ok 44 - D5 saf — sunucunun ileti kataloğu ekranda dört alanla
+  ---
+  duration_ms: 15.915971
+  type: 'suite'
+  ...
+# Subtest: D5 saf — adımlar ve İleri düğmesi
+    # Subtest: Başlangıç: yıl seçilmeden kapalı
+    ok 1 - Başlangıç: yıl seçilmeden kapalı
+      ---
+      duration_ms: 0.346789
+      type: 'test'
+      ...
+    # Subtest: Ön Denetim: sürerken / hatalıyken / 1 neden varken kapalı, nedeni ayrı cümle; neden yoksa açık
+    ok 2 - Ön Denetim: sürerken / hatalıyken / 1 neden varken kapalı, nedeni ayrı cümle; neden yoksa açık
+      ---
+      duration_ms: 0.298427
+      type: 'test'
+      ...
+    # Subtest: Seçenekler: Cari Bakiye Tipi seçilmeden kapalı; Ön İzleme: Denetle sürerken kapalı
+    ok 3 - Seçenekler: Cari Bakiye Tipi seçilmeden kapalı; Ön İzleme: Denetle sürerken kapalı
+      ---
+      duration_ms: 0.088657
+      type: 'test'
+      ...
+    # Subtest: Onay: kutudaki kod şirket koduyla aynı değilse kapalı; aynıysa ön denetim koşulu yine geçerli
+    ok 4 - Onay: kutudaki kod şirket koduyla aynı değilse kapalı; aynıysa ön denetim koşulu yine geçerli
+      ---
+      duration_ms: 0.171168
+      type: 'test'
+      ...
+    # Subtest: devredilecek yıllar: son arşivden sonraki geçmiş yıl sonları, en çok üç, en yenisi önce
+    ok 5 - devredilecek yıllar: son arşivden sonraki geçmiş yıl sonları, en çok üç, en yenisi önce
+      ---
+      duration_ms: 0.150326
+      type: 'test'
+      ...
+    # Subtest: adım adları yazım düzeninde ve beş adım
+    ok 6 - adım adları yazım düzeninde ve beş adım
+      ---
+      duration_ms: 0.056982
+      type: 'test'
+      ...
+    # Subtest: aşama adları: bilinen aşama Türkçe, bilinmeyen genel cümle (iç ad ekrana çıkmaz); oran artan
+    ok 7 - aşama adları: bilinen aşama Türkçe, bilinmeyen genel cümle (iç ad ekrana çıkmaz); oran artan
+      ---
+      duration_ms: 0.289833
+      type: 'test'
+      ...
+    # Subtest: yoklama: görünür sekmede 1 sn, gizli sekmede 5 sn
+    ok 8 - yoklama: görünür sekmede 1 sn, gizli sekmede 5 sn
+      ---
+      duration_ms: 0.064463
+      type: 'test'
+      ...
+    1..8
+ok 45 - D5 saf — adımlar ve İleri düğmesi
+  ---
+  duration_ms: 1.686059
+  type: 'suite'
+  ...
+# Subtest: D5 saf — 'bu dönem arşivde' notu (K = 31.12.2026)
+    # Subtest: devirsiz dosyada ve arşiv kipinde hiç not yok
+    ok 1 - devirsiz dosyada ve arşiv kipinde hiç not yok
+      ---
+      duration_ms: 0.202281
+      type: 'test'
+      ...
+    # Subtest: dönemin başı K'den sonra → not yok; K'nin kendisi → not var (K dahil)
+    ok 2 - dönemin başı K'den sonra → not yok; K'nin kendisi → not var (K dahil)
+      ---
+      duration_ms: 0.110365
+      type: 'test'
+      ...
+    # Subtest: dönemin tamamı K ve öncesi → 'hareketleri arşivde' cümlesi
+    ok 3 - dönemin tamamı K ve öncesi → 'hareketleri arşivde' cümlesi
+      ---
+      duration_ms: 0.202617
+      type: 'test'
+      ...
+    # Subtest: K'yi aşan dönem → kısmi cümle (yalnız devir açılışı görünür)
+    ok 4 - K'yi aşan dönem → kısmi cümle (yalnız devir açılışı görünür)
+      ---
+      duration_ms: 0.073018
+      type: 'test'
+      ...
+    # Subtest: iki arşiv varken dönemin yılının arşivi (2025 dönemi → 2025 arşivi), Tümü → son arşiv
+    ok 5 - iki arşiv varken dönemin yılının arşivi (2025 dönemi → 2025 arşivi), Tümü → son arşiv
+      ---
+      duration_ms: 0.07288
+      type: 'test'
+      ...
+    1..5
+ok 46 - D5 saf — 'bu dönem arşivde' notu (K = 31.12.2026)
+  ---
+  duration_ms: 0.752757
+  type: 'suite'
+  ...
+# Subtest: D5 saf — Devri Geri Al düğmesi
+    # Subtest: nedenler varken kapalı
+    ok 1 - nedenler varken kapalı
+      ---
+      duration_ms: 0.168217
+      type: 'test'
+      ...
+    # Subtest: kod, GERİ AL (Türkçe büyük harf), parola, gerekçe sırayla istenir
+    ok 2 - kod, GERİ AL (Türkçe büyük harf), parola, gerekçe sırayla istenir
+      ---
+      duration_ms: 0.137812
+      type: 'test'
+      ...
+    # Subtest: devirden sonra kayıt varsa ikinci onay (sayısıyla); yoksa istenmez
+    ok 3 - devirden sonra kayıt varsa ikinci onay (sayısıyla); yoksa istenmez
+      ---
+      duration_ms: 0.152696
+      type: 'test'
+      ...
+    1..3
+ok 47 - D5 saf — Devri Geri Al düğmesi
+  ---
+  duration_ms: 0.53443
+  type: 'suite'
+  ...
+# Subtest: D5 saf — Devir Raporu tablosu (ekran = PDF = Excel satırları)
+    # Subtest: her satır ve hücre ekranda, sıra aynı; uzun hücre kendi kaydırılabilir kutusunda; TOPLAM satırı işaretli
+    ok 1 - her satır ve hücre ekranda, sıra aynı; uzun hücre kendi kaydırılabilir kutusunda; TOPLAM satırı işaretli
+      ---
+      duration_ms: 0.51953
+      type: 'test'
+      ...
+    # Subtest: rapor yoksa Türkçe cümle
+    ok 2 - rapor yoksa Türkçe cümle
+      ---
+      duration_ms: 0.077206
+      type: 'test'
+      ...
+    1..2
+ok 48 - D5 saf — Devir Raporu tablosu (ekran = PDF = Excel satırları)
+  ---
+  duration_ms: 0.666201
+  type: 'suite'
+  ...
+# Subtest: D5 — arşiv kipinin istek adresi (hof-core.js HOF.apiUrl)
+    # Subtest: arşivsiz pencerede adres eskisi gibi (şirket parametresi yoksa dokunulmaz)
+    ok 1 - arşivsiz pencerede adres eskisi gibi (şirket parametresi yoksa dokunulmaz)
+      ---
+      duration_ms: 1.479122
+      type: 'test'
+      ...
+    # Subtest: /?arsiv=2026 → her şirket isteğine hofArchive=2026; ortak yollara değil; yetki okuma listesine iner
+    ok 2 - /?arsiv=2026 → her şirket isteğine hofArchive=2026; ortak yollara değil; yetki okuma listesine iner
+      ---
+      duration_ms: 1.033707
+      type: 'test'
+      ...
+    # Subtest: geçersiz yıl ya da Yönetim sayfası → arşiv kipi yok
+    ok 3 - geçersiz yıl ya da Yönetim sayfası → arşiv kipi yok
+      ---
+      duration_ms: 1.323263
+      type: 'test'
+      ...
+    # Subtest: arşivde arşive giden yanıtların yazma bayrakları false (okuma bayrağı ve ortak yol yanıtı aynen); arşivsiz pencerede yanıt hiç değişmez
+    ok 4 - arşivde arşive giden yanıtların yazma bayrakları false (okuma bayrağı ve ortak yol yanıtı aynen); arşivsiz pencerede yanıt hiç değişmez
+      ---
+      duration_ms: 1.488174
+      type: 'test'
+      ...
+    # Subtest: arşivin okuma yetkileri sunucunun yetki listesinde var ve hiçbiri yazma yetkisi değil
+    ok 5 - arşivin okuma yetkileri sunucunun yetki listesinde var ve hiçbiri yazma yetkisi değil
+      ---
+      duration_ms: 0.847231
+      type: 'test'
+      ...
+    1..5
+ok 49 - D5 — arşiv kipinin istek adresi (hof-core.js HOF.apiUrl)
+  ---
+  duration_ms: 6.349751
+  type: 'suite'
+  ...
+1..49
+# tests 246
+# suites 49
+# pass 246
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 135115.667924

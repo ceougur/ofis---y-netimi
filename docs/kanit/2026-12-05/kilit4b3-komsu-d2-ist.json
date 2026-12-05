@@ -1,0 +1,38 @@
+{
+  "ad": "kilit4b3-komsu-d2-ist",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=2 test/devir-d3-sifir-pay.test.mjs test/devir-d3-stok.test.mjs test/devir-d3-supheli.test.mjs test/devir-d3-tarih.test.mjs test/devir-d3-uc.test.mjs test/devir-d3-uzman.test.mjs test/devir-d3-wa.test.mjs test/devir-d3-zaman.test.mjs test/devir-d4a1-goc.test.mjs test/devir-d4a1-modul.test.mjs test/devir-d4a1-taban.test.mjs test/devir-d4a1-uzman.test.mjs test/devir-d4a10-cari-mizani.test.mjs test/devir-d4a10-kapi.test.mjs test/devir-d4a10-kdv-kapsam.test.mjs test/devir-d4a10-sur7.test.mjs test/devir-d4a11-alt-mizan.test.mjs test/devir-d4a11-yaslandirma.test.mjs test/devir-d4a12-is5.test.mjs test/devir-d4a13-o1.test.mjs test/devir-d4a13-o2.test.mjs test/devir-d4a13-sifirla-kapsam.test.mjs test/devir-d4a2-defter.test.mjs test/devir-d4a2-eksik-yol.test.mjs",
+  "commit": "74285ad18048a647bb82a069962c054ebafbc611",
+  "dal": "worktree-agent-a7e7316409311f3c0",
+  "kirli": 0,
+  "izlenmeyen": 3,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T04:47:39.584Z",
+  "sure_sn": 42.6,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 150,
+    "gecen": 149,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D3 tur 5 — K kuyruğunda payı sıfıra inmiş belgeye ≤K bağlı tahsilat (devirli = devirsiz) › plan (elle): ayrılan pay açık kalemde; bağın kapatamadığı kısım bağsız (avans net satırda ya da başka borcu kapatır); K bakiyesi değişmez",
+      "konum": "test/devir-d3-sifir-pay.test.mjs:70:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/kilit4b3/kanit/2026-12-05/kilit4b3-komsu-d2-ist.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a7e7316409311f3c0",
+  "ham_cikti_sha256": "6588e9201199fe74dfde5cb6a3fe545f6d95f3b671f3fc470766323174bea9fc",
+  "ham_cikti_bayt": 65086
+}
