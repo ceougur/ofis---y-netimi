@@ -1,19 +1,109 @@
-# 2.5.2 A 20 (H1) — Hız: devir ön izlemesi + takaslı devrin ana iş parçacığı — RAPOR TASLAĞI
+# 2.5.2 A 20 (H1) — Hız: devir ön izlemesi + takaslı devrin ana iş parçacığı — RAPOR
 
-Taban: t252-hiz20-taban (e8defbaef). Yedek dalı: claude/ajan-252-hiz20. Kopyalar /dev/shm/hiz20-*, not defteri scratchpad/hiz20/.
+Taban: t252-hiz20-taban (e8defbaef). Yedek dalı: claude/ajan-252-hiz20. Kopyalar /dev/shm/hiz20-* (taban kopyası `hiz20-eski`, öneri kopyası `hiz20-oneri`), not defteri `scratchpad/hiz20/`.
+Kanıt: `docs/kanit/2026-12-05/hiz20-olcum/` (ölçüm JSON'ları, OZET.txt, tablolar, betikler) ve `docs/kanit/2026-12-05/hiz20-oneri/` (öneri yaması + uç eşdeğerlik betiği ve çıktısı).
 
 ## SÜREN KOŞU
-- 05.12 00:2x UTC — veri hazırlığı (`hazirla.sh`: temiz-100k → /dev/shm/hiz20-hazir; programın kendi uçlarıyla taslak sil + KDV mahsubu 72 ay — D4a TUR 13'ün 100 bin hazırlığıyla aynı; K = 31.12.2026, bugün 10.01.2027).
-  SONUÇ (00:55 UTC): çıkış 0 — 424 taslak silindi (0 başarısız), KDV mahsubu 51 ay yazıldı (D4a TUR 13 ile aynı: 51), ön izleme done, DURDURUR yok; süre 34 dk (çoğu ana oturumun özel ölçüm kilidini bekleyerek).
-  NEDEN: tabanda 100 bin temiz veride K = 31.12.2025 ile takaslı devir ön denetimde DURUR (2 neden — KDV mahsubu yapılmamış aylar, S-D4A2-1 / S-D4A8-2); BM-F-HIZ ölçümünün (K = 31.12.2025) düzeni bu tabanda koşmaz.
+- (bu bölüm son raporda boş — bkz. en alttaki 'SÜREN KOŞU (son)')
 
-## ÖLÇÜM DÜZENEĞİ
-- `test/devir-hiz-olcum.mjs` (yeni; .test.mjs değil): istemci AYRI iş parçacığında (yanıt ayrıştırması ana iş parçacığının ölçümüne girmez — üretimde istemci tarayıcı); aşamalar iş parçacığının adımına göre adlandırılır; 30 ms üstü her durma zamanıyla; PROFIL ile ana iş parçacığının CPU profili.
-- `test/devir-hiz-profil-coz.mjs` (yeni): profilin meşgul dilimlerini (≥ eşik) depo çerçevesine göre özetler.
-- `test/devir-hiz-hazirlik.mjs` (yeni): veri hazırlığı.
+## 0. DEĞİŞEN GÖZLENEBİLİR DAVRANIŞ
+- BU DALDA (H1): YOK. Program kullanıcıya aynı sayıları, aynı iletileri, aynı sırayı verir; aynı yollar çalışır. Değişen tek şey: ön izleme iş parçacığı yeni bir
+  'bayt' kipini TANIR (kipi isteyen çağıran yok — routes/devir.mjs YAZILMAZ; kip verilmezse davranış AYNEN) ve devir yedeği için iş parçacığı yardımcısı EKLENDİ
+  (çağıran yok). Bu dal tek başına birleşirse ölçülen durmalar DEĞİŞMEZ.
+- ÖNERİ YAMASI (H2'de, YAZILMAZ dosyalarda) uygulanınca: kullanıcı açısından yine aynı ekran / sayı / ileti; yalnız devir ön izlemesinin bitişinde, Devri Başlat'ta ve
+  devir öncesi yedekte programın (sunucunun) donması 100–340 ms'den ≤ ~50 ms'ye iner (aynı anda çalışan öbür kullanıcıların istekleri beklemez). Ön izleme sonucu
+  bellekte metin yerine UTF-8 bayt olarak durur (100 bin satırda ~28 MB; Türkçe harfli metin V8'de iki baytlık dizgi olduğundan bellekte ~yarısı).
 
-## ARA BULGU (05.12 ~02:00 UTC; kesintiye karşı — son rapor bu bölümü yeniden yazar)
-- BM-F-HIZ'in 650 / 243 ms'si (kopya / yeni yıl) ÖLÇÜM DÜZENEĞİNİN izi: eski düzenek (test/devir-d4b2-hiz-olcum.mjs) 28 MB'lık ön izleme yanıtını sunucuyla AYNI iş parçacığında ayrıştırıyor; bu tabanda eski düzenekle profil: iş parçacığı aşamasında 169 ms'lik dilim, 133 örnek "(garbage collector)". İstemci ayrı iş parçacığında iken iş parçacığı aşamalarında ana iş parçacığı ≤ ~17 ms.
-- Sunucunun GERÇEK durmaları (taban, 100 bin 001, önce × 3): ön izleme sonu 113–250 ms (iş parçacığı iletisinin çözülmesi + 28 MB metnin UTF-8'e yazılması), Devri Başlat 101–145 ms (startApply 28 MB'ı yeniden JSON.parse), devir yedeği 272–337 ms (createBackup'ın VACUUM INTO'su ana iş parçacığında, backup.mjs exec 241–244 örnek); öbür aşamalar ≤ 42 ms.
-- Düzeltme: (1) YAZILIR alanda — plan-worker 'bayt' kipi (sonuç UTF-8 baytları, kopyasız aktarım + küçük özet), hiz-ozet.mjs, hiz-yedek.mjs (yedeğin VACUUM INTO'su iş parçacığında); (2) ÖNERİ YAMASI (YAZILMAZ dosyalar: routes/devir.mjs, devir-backups.mjs, company-backups.mjs) docs/kanit/2026-12-05/hiz20-oneri/.
-- Sonra × 3 (Buffer.concat'lı ilk yama): en çok 98 / 50 / 69 ms; ikinci yama (gövde üç parça yazılır, birleştirilmiş 28 MB kopya yok) ölçülüyor (p3).
+## 1. ÖLÇÜLEN NEDEN (aşama aşama; 100 bin temiz veri 001, K = 31.12.2026, bugün 10.01.2027; üretim ayarı yok — test sunucusu varsayılanları)
+Ölçüm düzeneği `test/devir-hiz-olcum.mjs` (yeni): sunucu ana iş parçacığında, İSTEMCİ AYRI iş parçacığında (üretimde istemci tarayıcıdır; yanıtın ayrıştırılması sunucunun
+ölçümüne girmez); 10 ms'lik tetik zinciriyle her 30 ms üstü durma ZAMANIYLA kaydedilir ve başladığı aşamaya yazılır (monitorEventLoopDelay aşama sınırında sıfırlanınca
+uzun eşzamanlı durmayı kaçırıyordu — ilk sürümde görüldü, düzeltildi); PROFIL=… ile ana iş parçacığının 1 ms'lik CPU profili, `test/devir-hiz-profil-coz.mjs` ile dilim dilim.
+
+| aşama | taban: olay döngüsü en çok (3 koşu, p3) | ölçülen neden (profil) |
+|---|---|---|
+| ön izleme (sonu) | 117 / 134 / 159 ms (p1: 250 / 113 / 149) | iş parçacığından gelen 28 MB'lık METİN iletisinin ana iş parçacığında çözülmesi ("(program)" + çöp toplama) + yanıtın `sendBody` → `writev` ile UTF-8'e çevrilip yazılması (101–137 örnek) |
+| Devri Başlat | 98 / 103 / 100 ms (p1: 145 / 101 / 112) | `startApply`'ın 28 MB sonucu yeniden `JSON.parse`'ı (47–61 örnek) + çöp toplama + veri sürümü sorguları (~14) |
+| devir yedeği | 268 / 333 / 334 ms (p1: 327 / 272 / 337) | `createBackup` → `VACUUM INTO` ana iş parçacığında, şirketin açık bağlantısıyla (backup.mjs exec 241–244 örnek) |
+| iş parçacığı aşamaları (kopya, plan, arşiv, yeni yıl, değişmezler) | 10–35 ms | ana iş parçacığı boşta; yalnız ilerleme iletileri |
+| sonuç + özet | 23–42 ms | `hashFile` (arşiv 323 MB + yeni yıl 260 MB, 1 MB'lık parçalarla — çöp toplama) + o anda gelen durum yoklamasının `send`'i |
+| takas adımları + devir raporu | ≤ 27 ms | — |
+
+BM-F-HIZ'in 650 ms (kopya) / 243 ms (yeni yıl) değerleri ESKİ ÖLÇÜM DÜZENEĞİNİN izi: eski düzenek (`test/devir-d4b2-hiz-olcum.mjs`) 28 MB'lık ön izleme yanıtını
+sunucuyla AYNI iş parçacığında ayrıştırıyor; bu tabanda eski düzenekle profil (eskiduz1): iş parçacığı aşamasında 169 ms'lik dilim, 133 örnek "(garbage collector)" —
+istemcinin bıraktığı çöp. Sunucunun kendisi bu aşamalarda durmuyor (yeni düzenekte ≤ ~17 ms). Ayrıntı: `hiz20-olcum/tani-*`, `eskiduz1-*`.
+
+Ön izleme iş parçacığının kendi süreleri (100 bin): okuma 823, yevmiye 1528, tek borç sırası 6744, değerleme 316, ön denetim 1150, plan 1285, rapor 191 — toplam 12 039 ms
+(iş parçacığında; olay döngüsünü etkilemez). Devir iş parçacığı: kopya ~0,5 sn, plan ~14 sn (ön izlemeyi YENİDEN koşar), arşiv ~6–7 sn, yeni yıl ~2,5–3 sn, değişmezler +
+rapor ~15–16 sn. Ön izleme + devir toplam ~57–60 sn.
+
+## 2. DÜZELTMELER (bu dalda, YAZILIR alanda) ve ÖNERİ YAMALARI (YAZILMAZ dosyalar)
+Bu dalda:
+1. `server/lib/devir/plan-worker.mjs` (iş parçacığı bloğu, ~58–91. satırlar): `workerData.bayt` verilirse sonuç `JSON.stringify(data)`'nın UTF-8 baytları olarak
+   (`TextEncoder`) KOPYASIZ aktarılır (`postMessage(reply, [bytes.buffer])`) + başlatmanın okuduğu küçük özet (`ozetJson`) + rapor metni (aynen). Kip verilmezse eski düzen AYNEN.
+2. `server/lib/devir/hiz-ozet.mjs` (yeni, 17 satır): `previewOzeti(data)` → `{ onDenetim: { durdurur }, plan: { newYear: { banka }, meta: { veriSurumu } } }` — startApply'ın
+   okuduğu ÜÇ alanın aynı yapıdaki alt kümesi (olmayan alan yazılmaz).
+3. `server/lib/devir/hiz-yedek.mjs` (yeni, 56 satır): `createBackupInWorker({ dbPath, backupDir, options })` — AYNI `createBackup`'ı iş parçacığında, canlı dosyaya
+   kısa süreli SALT OKUNUR bağlantıyla çağırır (apply.mjs makeWorkCopies ile aynı düzen); dönüş ve hata createBackup'ınki.
+
+ÖNERİ YAMASI — `docs/kanit/2026-12-05/hiz20-oneri/yama-uclar.patch` (bu dalın ucuna uygulanır; `yama-tabana-tam.patch` = bu dalın üç dosyası + uçlar, tabana uygulanır;
+`h1-dalinda.patch` = yalnız bu dalın üç dosyası). Üreticiler `hiz20-olcum/yama.py.txt`, `yama-uret.sh.txt`.
+| dosya | işlev (taban satırları) | değişiklik | kazanç (100 bin, ölçülen) |
+|---|---|---|---|
+| server/routes/devir.mjs | içe aktarma (27) | `SECURITY_HEADERS` eklenir | — |
+| server/routes/devir.mjs | `runPreviewWorker` (128–153; değişen 133, 146) | iş parçacığına `bayt: true`; sonuç `{ bytes, ozetJson, raporJson }` | ön izleme sonu 117–159 → 40–45 ms |
+| server/routes/devir.mjs | `sendJob` (229–232) | `resultBytes` varsa gövde üç parça yazılır (önek, baytlar, "}}"; birleştirilmiş kopya yok — ilk yamadaki `Buffer.concat` 28 MB ayırıp çöp toplamayı tetikliyordu, ölçüldü: 98 → 40); başlıklar sendBody'ninkiyle aynı + content-length | (aynı satır) |
+| server/routes/devir.mjs | ön izleme bitişi (`finish` geri çağrısı, ~273–281) | `entry.resultBytes` (kopyasız Buffer görünümü) + `entry.ozet = JSON.parse(ozetJson)` | (aynı satır) |
+| server/routes/devir.mjs | `startApply` (645–703; değişen 656, 659) | ön izleme var mı denetimi `resultJson || resultBytes`; `previewData = preview.ozet || JSON.parse(preview.resultJson)` | Devri Başlat 98–103 → 15–23 ms |
+| server/lib/devir/devir-backups.mjs | içe aktarma (20); `createDevirBackup` (76–143; değişen 76, 96) | `dbPath` verilirse `await createBackupInWorker(...)`, yoksa eski yol (`db`) | devir yedeği 268–334 → 11–13 ms |
+| server/lib/company-backups.mjs | `createDevirBackupFor` (816–834; değişen 823–833) | `withDb` bloğu yerine `resolveDbPath(companyDataDir)` + yoksa aynı 404 iletisi + `createDevirBackup({ dbPath, ... })` | (aynı satır; Devri Geri Al'ın yedeği de bu yoldan) |
+
+## 3. HIZ TABLOSU (önce = taban kopyası, sonra = bu dal + öneri yaması; aynı hazır veri, her koşu TAZE kopya; sıra dönüşümlü; özel ölçüm kilidi; yük başta 1,1–2,0)
+001 takaslı devir, parça 3 (son yama) — `hiz20-olcum/p3-tablo.md`:
+| aşama | önce süre (ortanca ms) | önce olay döngüsü en çok | sonra süre (ortanca ms) | sonra olay döngüsü en çok |
+|---|---|---|---|---|
+| ön izleme | 14 193 | 117 / 134 / 159 | 14 253 | 40 / 42 / 45 |
+| Devri Başlat | 422 | 98 / 103 / 100 | 478 | 15 / 23 / 18 |
+| devir yedeği | 656 | 268 / 333 / 334 | 703 | 12 / 13 / 11 |
+| kopya (iş parçacığı) | 523 | 10 / 11 / 11 | 651 | 11 / 17 / 11 |
+| plan (iş parçacığı) | 15 753 | 18 / 16 / 13 | 14 422 | 17 / 16 / 13 |
+| arşiv (iş parçacığı) | 6 735 | 13 / 35 / 12 | 7 056 | 15 / 12 / 16 |
+| yeni yıl (iş parçacığı) | 2 967 | 11 / 19 / 12 | 2 955 | 11 / 11 / 11 |
+| değişmezler + rapor (iş parçacığı) | 16 081 | 20 / 14 / 14 | 15 009 | 15 / 14 / 13 |
+| sonuç + özet (ana) | 1 104 | 29 / 30 / 23 | 1 199 | 25 / 25 / **52** |
+| takas adımları | ≤ 9 | 0 | ≤ 7 | 0 |
+| devir raporu (takas) | 529 | 18 / 22 / 25 | 425 | 29 / 22 / 17 |
+| TOPLAM (ön izleme + devir) | 57 606 (57 553 / 60 882 / 57 606) | en çok 268 / 333 / 334 | 58 446 (56 472 / 60 245 / 58 446) | en çok 40 / 42 / 52 |
+Parça 1 (ilk yama, Buffer.concat'lı): sonra en çok 98 / 50 / 69 (ön izleme sonunda birleştirme kopyası + çöp toplama — profil `tanisonra`), toplam ortanca 58 339 → 59 595.
+Toplam süre farkı (+0,8 sn ortanca, koşular arası yayılım 4 sn) iş parçacığı aşamalarında ve gürültü içinde; ana iş parçacığının değişen aşamaları (ön izleme sonu,
+başlat, yedek) iş parçacığına taşınan işi kadar kısalmadı / uzamadı (yedek 656 → 703 ms: iş parçacığının açılışı + salt okunur bağlantı ~50 ms).
+
+Devri Geri Al (komşu — yedeği aynı yoldan), parça 5, 001, × 2 (`test/devir-d4c1-hiz-olcum.mjs`, iki kopyada aynı betik):
+| | önce t1 / t2 | sonra t1 / t2 |
+|---|---|---|
+| Geri Al toplam ms | 22 182 / 19 105 | 19 960 / 18 712 |
+| olay döngüsü en çok (bütün aşamalar) | 37 / 19 | 18 / 17 |
+| açılış (yeniden başlatma) ms | 18 034 / 15 544 | 16 241 / 15 193 |
+Not: bu betik histogramı aşama sınırında sıfırlar (yukarıdaki düzeneğin ilk sürümündeki kusur) — tek eşzamanlı uzun durmayı kaçırabilir; 'kötüleşmedi' için yeterli, durma
+ölçümü olarak değil.
+
+## 4. KABUL
+- (a) 100 bin (001) her aşamada olay döngüsü ≤ 50 ms: BU DAL TEK BAŞINA — TUTMADI (durmalar uçlarda; düzeltmesi YAZILMAZ dosyalarda). BU DAL + ÖNERİ YAMASI —
+  ön izleme, Devri Başlat, devir yedeği ve bütün iş parçacığı aşamaları TUTTU (≤ 45 ms, 3/3 koşu); 'sonuç + özet' aşaması 6 koşunun birinde 52 ms (öbürleri 23–46;
+  tabanda da 23–42 — yama bu aşamaya dokunmaz). Neden ölçüldü: `hashFile`'ın 583 MB'ı 1 MB'lık parçalarla okuması (çöp toplama) + aynı anda gelen durum yoklamasının
+  yanıtı. Düzeltmesi routes/devir.mjs (472) + archives.mjs (YAZILMAZ) → BAŞ MİMAR KARARI GEREKİYOR (aşağıda).
+- (b) 1 M para satırında toplam ≤ 5 dk: ÖLÇÜLMEDİ (DENENMEYEN — ortam). Gereken: 1 M veri ~2,7 GB + taze kopya + devir yedeği + iki çalışma kopyası + takas hazırlığı
+  ≈ 13–16 GB (/dev/shm = bellek); ortamda toplam 15 GB, kullanılabilir 6–10 GB (öbür ajanlarla), disk boş 5,2 GB (5 GB tabanı). TAHMİN (100 bin ölçümünden): 001
+  (82 bin para satırı, 405 bin satır) toplam ~58 sn; 002'nin ön izlemesiyle ölçülen ölçek üssü 0,87 → 1 M'de ~7,7 dk; doğrusal ölçekte ~10,7 dk. İkisi de 5 dk'nın
+  ÜSTÜNDE → KULLANICIYA SORULMALI (aşağıda). Komut (ana oturum / uygun ortam): `TMPDIR=/dev/shm/<klasör> node tools/kapi-olcum.mjs --hedef 1000000 --yalniz-kur
+  --klasor <klasör>` → `node test/devir-hiz-hazirlik.mjs` ile hazırlık → `bash olc.sh` (betik `hiz20-olcum/` altında).
+- (c) Sonuç değişmez (eşdeğerlik): bkz. 5.
+- (d) Var olan yol kötüleşmez: takaslı devir toplamı 57,6 → 58,4 sn (gürültü içinde), Devri Geri Al 19,1–22,2 → 18,7–20,0 sn, açılış (yeniden başlatma) 15,5–18,0 →
+  15,2–16,2 sn — KÖTÜLEŞMEDİ. Olağan yedek / geri yükleme yolunun KODU değişmedi (yama yalnız devir yedeği sınıfının `createDevirBackupFor`'una dokunur; olağan
+  `backup()` / `restoreCompany` aynen) — önce/sonra ölçülmedi, komşu testleri koşuldu (bkz. 6). Devirsiz açılış: sunucu açılışı iki kopyada aynı kod (ölçüm JSON'larında
+  `sunucuAcilisMs` / `sirketAcilisMs`).
+
+## 5. EŞDEĞERLİK
+(doldurulacak — koşu sürüyor)
+
+## 6. TESTLER, KOMŞULAR, TARAMA
+(doldurulacak — koşu sürüyor)
