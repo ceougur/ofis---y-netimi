@@ -35,7 +35,7 @@ if (!isMainThread && workerData?.devirHizIstemci) {
     const started = await must("ön izleme", client.post("/api/admin/devir/preview", { company, cutoff: K, option: "borc-alacak" }));
     const preview = await wait(`/api/admin/devir/preview/${started.id}`);
     const sonucBoyu = JSON.stringify(preview.result || null).length;
-    say("onizleme-bitti", { state: preview.state, sonucBoyu, durdurur: (preview.result?.onDenetim?.durdurur || []).map(item => item.baslik || item.kod) });
+    say("onizleme-bitti", { state: preview.state, sonucBoyu, durdurur: (preview.result?.onDenetim?.durdurur || []).map(item => item.baslik || item.kod), zamanlama: preview.result?.zamanlama || null });
     if (kip === "rapor") {
       for (const tur of ["pdf", "xlsx"]) {
         say(`rapor-${tur}-basladi`);
@@ -104,7 +104,7 @@ if (!isMainThread && workerData?.devirHizIstemci) {
   let stageAt = performance.now();
   const startAt = performance.now();
   const close = next => {
-    stages.push({ asama: stage, ms: Math.round(performance.now() - stageAt), olayDongusuEnCokMs: Math.round(loop.max / 1e6), p99Ms: Math.round(loop.percentile(99) / 1e6) });
+    stages.push({ asama: stage, basMs: Math.round(stageAt - startAt), ms: Math.round(performance.now() - stageAt), olayDongusuEnCokMs: Math.round(loop.max / 1e6), p99Ms: Math.round(loop.percentile(99) / 1e6) });
     loop.reset();
     stage = next;
     stageAt = performance.now();
@@ -130,7 +130,7 @@ if (!isMainThread && workerData?.devirHizIstemci) {
       olaylar.push({ ad: message.ad, anMs: Math.round(performance.now() - startAt) });
       if (message.ad === "onizleme-bitti") {
         close(kip === "devir" ? "ana:baslat" : "son");
-        olaylar.at(-1).bilgi = { state: message.state, sonucBoyu: message.sonucBoyu, durdurur: message.durdurur };
+        olaylar.at(-1).bilgi = { state: message.state, sonucBoyu: message.sonucBoyu, durdurur: message.durdurur, zamanlama: message.zamanlama };
       } else if (message.ad.startsWith("rapor-") && message.ad.endsWith("-basladi")) close(message.ad.replace("-basladi", ""));
       else if (message.ad.startsWith("rapor-") && message.ad.endsWith("-bitti")) {
         close("son");
@@ -151,9 +151,19 @@ if (!isMainThread && workerData?.devirHizIstemci) {
   }
   await istemci.terminate();
   const toplamMs = Math.round(performance.now() - startAt);
+  // Histogram aşama sınırında sıfırlandığından, sınırdaki eşzamanlı (senkron) bekleme bir sonraki aşamaya ya da hiçbirine yazılabilir: her aşamanın 'enCok'u
+  // histogramla birlikte, BAŞLANGICI o aşamaya düşen zamanlı durmalardan da hesaplanır (durma = gecikme + 10 ms'lik zincir aralığı kadar az görünür).
+  for (const stall of stalls) {
+    const owner = [...stages].reverse().find(item => item.basMs <= stall.anMs);
+    if (owner) {
+      stall.asama = owner.asama;
+      owner.durmaEnCokMs = Math.max(owner.durmaEnCokMs || 0, stall.gecikmeMs);
+    }
+  }
+  for (const item of stages) item.enCokMs = Math.max(item.olayDongusuEnCokMs, item.durmaEnCokMs || 0);
   console.log(JSON.stringify({
     K, today, sirket: which, kip, uretim, yukBasta: loadStart, yukSonda: load(), sunucuAcilisMs: Math.round(acilisAt - t0), sirketAcilisMs: acilisMs, toplamMs,
-    enCokMs: Math.max(0, ...stages.filter(item => item.asama !== "son").map(item => item.olayDongusuEnCokMs)),
+    enCokMs: Math.max(0, ...stages.filter(item => item.asama !== "son").map(item => item.enCokMs)),
     is: sonuc, asamalar: stages, durmalar: stalls, olaylar,
   }, null, 1));
   await server.app.close();
