@@ -208,12 +208,13 @@ Değişen satırların nedeni: ⟨KAHIN-NEDEN⟩. Kâhinin sonraki bakımına gi
 ## 22. KOMŞU TABLOSU (son kod; parça listeleri docs/kanit/2026-12-05/d4c4-betik/komsu-p*-liste.txt.txt — dosya adları orada TEK TEK)
 | Parça | Dosya | UTC (tests / pass / fail / cancelled / skipped) | İstanbul |
 |---|---|---|---|
-| p1 | ⟨p1n⟩ | 1.148 / 1.148 / 0 / 0 / 0 (286 sn) | ⟨p1i⟩ |
-| p2 | ⟨p2n⟩ | 1.349 / 1.349 / 0 / 0 / 0 (229 sn) | ⟨p2i⟩ |
-| p3 | ⟨p3n⟩ | 1.429 / 1.429 / 0 / 0 / 0 (383 sn) | ⟨p3i⟩ |
-| p4 | ⟨p4n⟩ | 1.235 / 1.235 / 0 / 0 / 0 (552 sn) | ⟨p4i⟩ |
-| TOPLAM | 503 | 5.161 / 5.161 | ⟨TOPi⟩ |
-DERS 60 satırları (mutabakat / güvenilirlik kısa koşuları + kilit taraması + kaynak tarayıcılar) listede ayrıca: ⟨D60⟩.
+| p1 | 126 | 1.148 / 1.148 / 0 / 0 / 0 (286 sn) | 1.148 / 1.148 / 0 / 0 / 0 (361 sn) |
+| p2 | 126 | 1.349 / 1.349 / 0 / 0 / 0 (229 sn) | 1.349 / 1.349 / 0 / 0 / 0 (312 sn) |
+| p3 | 126 | 1.429 / 1.429 / 0 / 0 / 0 (383 sn) | 1.429 / 1.429 / 0 / 0 / 0 (433 sn) |
+| p4 | 125 | 1.235 / 1.235 / 0 / 0 / 0 (552 sn) | 1.235 / 1.235 / 0 / 0 / 0 (815 sn; yük 6–9 — kâhin zinciri ve paralel ajan) |
+| TOPLAM | 503 | 5.161 / 5.161 (çıkış 0 × 4; iptal / atlanan 0) | 5.161 / 5.161 (çıkış 0 × 4; iptal / atlanan 0) |
+İstanbul parçaları sürdürme ajanınca koşuldu (kanıt d4c4-komsu-p{1..4}-Europe_Istanbul.{json,log}; kod 86653d243 ile aynı — aradaki commit'ler yalnız belge / kanıt; kanit.mjs 'kirli' 0).
+DERS 60 satırları (listede; dosya adlarıyla): mutabakat — test/mutabakat-cekirdek (p1), test/mutabakat-yil-donumu (p2), test/mutabakat-213 (p3), test/banka-210-mutabakat-araci, test/mutabakat-araci-uyari-250 (p4); güvenilirlik — test/guvenilirlik-221-rastgele (p1), -ariza, -tatbikat (p2), -bulgular (p3), -goc (p4); kaynak tarayıcılar — test/ci-kapi-listesi, test/platform-tasinabilirlik (p1), test/kanit-araci (p3), test/lisans-servisi-izolasyonu, test/yazim-duzeni (p4); kilit taraması (test/kilit*.test.mjs, test/*lock*.test.mjs) — depodaki 20 dosyanın 20'si listede. package.json'daki uzun koşular (test:mutabakat, test:guvenilirlik) ayrıca kısa koşuyla — §22a.
 Tam `npm test` KOŞULMADI (görev metni: ana oturum D4a TUR 14 + D4c TUR 4 birleşiminde bir kez).
 
 ## 23. UÇTAN UCA (e2e; iki TZ)
