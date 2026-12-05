@@ -763,7 +763,7 @@
           )
           .join("")
       : `<tr><td colspan="6" class="adm-muted">Bu şirketin henüz devri yapılmadı.</td></tr>`;
-    const yenileNeden = list.length && (yenileRed || bakim) ? (yenileRed ? [String(yenileRed.neOldu || "").trim(), String(yenileRed.neden || "").trim()].filter(Boolean).join(": ") || String(yenileRed.metin || "") : "Bu şirkette şu an bir devir işlemi sürüyor; bitmesini bekleyin.") : "";
+    const yenileNeden = list.length && (yenileRed || bakim) ? (yenileRed ? [String(yenileRed.neOldu || "").trim(), String(yenileRed.neden || "").trim()].map(parca => parca.replace(/\.+$/, "")).filter(Boolean).join(". ") || String(yenileRed.metin || "") : "Bu şirkette şu an bir devir işlemi sürüyor; bitmesini bekleyin.") : "";
     const yillar = D5.devirYillari(S.today, list.map(item => item.year));
     return `<section class="adm-card hof-devir-durum" data-devir-durum aria-labelledby="hof-devir-durum-baslik">
         <h2 id="hof-devir-durum-baslik">Durum</h2>
