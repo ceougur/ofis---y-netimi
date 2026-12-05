@@ -262,3 +262,15 @@ bugün 10.01.2027.
    SP/hiz20/tablo.py SP/hiz20/olcum p3`; Geri Al: `bash SP/hiz20/gerial.sh p5 001 2`; açılış: `bash SP/hiz20/acilis.sh p6 3`.
 7. Mutantlar: dal ucunun ayrı kopyasında `python3 -I SP/hiz20/mutant.py <kopya> <çıktı>` (beklenen 10 YAKALANDI, M8 YAŞIYOR).
 8. Kuru birleşim: `git merge-tree --write-tree HEAD <hedef>` (bölüm 19).
+
+## 19. KURU BİRLEŞİM (05.12 ~03:40 UTC, `git fetch origin claude/epic-thompson-w0lc2l claude/ajan-252-kilit4b2 claude/ajan-252-d4c2` + `git merge-tree --write-tree HEAD <hedef>`)
+| hedef | uç | sonuç |
+|---|---|---|
+| claude/epic-thompson-w0lc2l (çalışma dalı) | 58901d464 | ÇAKIŞMASIZ (ağaç 25e09de65) |
+| claude/ajan-252-kilit4b2 | 799841471 (görev metnindeki uçla aynı) | ÇAKIŞMASIZ (ağaç 3fc1ad583) |
+| claude/ajan-252-d4c2 | 8f38dc0b8 | ÇAKIŞMASIZ (ağaç 20a542035); öneri yaması d4c2'nin routes/devir.mjs + devir-backups.mjs + company-backups.mjs'ine `patch --dry-run` ile uygulanır (kayma, 1 fuzz) |
+Bu bölümden sonraki commit'ler yalnız bu rapor (sonuç değişmez; son commit'ten sonra yeniden denendi — bölüm 20).
+
+## 20. COMMIT LİSTESİ VE DAL UCU
+55ee17532, e074f1818, 04ee6c81e (kod: plan-worker 'bayt' kipi, hiz-ozet, hiz-yedek, iki test), 33676e46e, b1ea58c74, 971e01aa0, 851f7f24a, 6c9997314, bc8b54189,
+6b726c9e4, 7056b6836, 684caf05a, cfe81b5a0, 09c8c6cb3, 6de38cd2d + bu bölümün commit'i. Dal ucu ve `git ls-remote` teslim iletisinde.
