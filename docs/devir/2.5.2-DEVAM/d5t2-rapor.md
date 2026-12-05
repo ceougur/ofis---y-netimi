@@ -1,7 +1,7 @@
 # 2.5.2 D5 TUR 2 — rapor (Devri Yenile ekranı + düzeltme oturumu + D5 TUR 1 kalanları)
 
 Taban `t252-d5t2-taban` (85b8a017f). Dal: `claude/ajan-252-d5t2`. YALNIZ istemci + testler (sunucuya yazılmadı). Tasarım ve NASIL BOZULUR: `d5t2-tasarim.md` (koddan önce, 6d61594e5).
-SÜREN KOŞU: (bölüm bölüm dolduruldu; son durum en altta 'DURUM' satırında).
+SÜREN KOŞU: yok (bitti; son durum en altta 'DURUM' satırında).
 
 ## 1. Değişen gözlenebilir davranışlar (önce → sonra)
 
@@ -276,7 +276,7 @@ Uçtan uca (dal ucu 700f74f — istemci kodu f876749e0'dan beri değişmedi; `ko
 |---|---|---|---|
 | `senaryo-d5t2-yenile` | bu tur (ikinci onay cümlesi değişti) | 72/72 (55 sn) | 72/72 (50 sn) |
 | `senaryo-d5-devir-252` | D5 TUR 1 sihirbaz / arşiv kipi (hof-devir, hof-sessions) | 76/76 (41 sn) | 76/76 (40 sn) |
-| `senaryo-d5-devirsiz-dom-252` | D5 TUR 1 devirsiz DOM (Rapor Merkezi notu) | **BELİRSİZ** → yeniden koşu §19a | 7/7 (15 sn) |
+| `senaryo-d5-devirsiz-dom-252` | D5 TUR 1 devirsiz DOM (Rapor Merkezi notu) | ilk koşu BELİRSİZ → yeniden koşu 7/7 + eski ↔ yeni DOM aynı (§19a) | 7/7 (15 sn) |
 | `senaryo-d5-v251-devir-252` | 2.5.1 verisinde arşiv (çek künyesi, seçici) | 17/17 (73 sn) | 17/17 (11 sn) |
 | `senaryo-220-yedek` | Yedekler sekmesi (devir yedeği başlığı) | 38/38 (11 sn) | 38/38 (11 sn) |
 | `senaryo-225` | Şirket Verisini Sıfırla (admin.js iletisi) | 57/57 (31 sn) | 57/57 (33 sn) |
@@ -293,6 +293,13 @@ Uçtan uca (dal ucu 700f74f — istemci kodu f876749e0'dan beri değişmedi; `ko
 | `senaryo-kdv-mahsup-sonrasi-251` | KDV Özeti / mahsup düğmesi | 57/57 (28 sn) | 57/57 (31 sn) |
 
 IST'deki BELİRSİZ: koşu yük kilidinde (başka bir işin ölçüm kilidi; `yuk-kilit.sh`) bekledi, süre sınırı (900 sn) kilit beklemesini de saydı — günlük boş, ekran görüntüsü yok, kanit kaydı yazılmadı; test HİÇ başlamadı (NY aynı kodda 15 sn'de 7/7). Ders 55 gereği yalnız o adım yeniden koşuldu (§19a).
+
+### 19a. Yeniden koşu ve D5 TUR 1 DOM karşılaştırması (dal ucu 7a2dea1, IST, `dom/domkarsi.sh`)
+
+- `senaryo-d5-devirsiz-dom-252` yeni kod: GEÇTİ 7/7 (`kayit/d5t2-k-senaryo-d5-devirsiz-dom-252-ist`).
+- Aynı senaryo eski kodla (`DEPO=` taban kopyası): GEÇTİ 7/7 (`kayit/d5t2-k-d5-devirsiz-dom-eski-ist`).
+- `cmp dom/eski.json dom/yeni.json` → AYNI (33.091 bayt): Rapor Merkezi (Cari Tahsilat: Geçen Ay / Bu Yıl / Tüm Zamanlar), cari kartı ve Cari Mizanı devirsiz dosyada bu turdan sonra da eskisiyle bayt bayt aynı.
+- Kanıt dosyaları eklendikten sonra kaynak tarayıcıları yeniden: 73/73 (`kayit/d5t2-tarayici-son`).
 
 ## 20. CI LİSTESİNE EKLENECEK (ci.yml'ye dokunulmadı — YAZILMAZ listesinde; ci-kapi-listesi yeşil kaldı)
 
@@ -327,3 +334,24 @@ YOK. Bu turda para / defter kuralı değişmedi (istemci yalnız sunucunun karar
 3. Dar ekran (390 px).
 4. Windows (CI dışı senaryolar; dosya adları platform taşınabilirlik denetiminden geçti).
 5. Oturum süresinin gerçekten dolması (sunucu süresi sahte saatle ilerletilmedi; saf testte yalnız yoklama aralığı ve "… 'ye kadar" metni var).
+
+## 25. COMMIT LİSTESİ (taban t252-d5t2-taban = 85b8a017f; yedek dalı claude/ajan-252-d5t2)
+
+| Commit | İleti |
+|---|---|
+| 6d61594e5 | tasarım notu ve NASIL BOZULUR (koddan önce) |
+| 017d4b39d | oturum kipi (hof-core/boot), seçicide devir kalemleri, çek künyesi, devir yedeği başlığı |
+| 75f332c64 | Devri Yenile ekranı ve düzeltme oturumu şeridi, kalıcı Devir Raporu, C1, F, Arşivi Aç şirketi, arşiv bilgisi, notlar, Nereye |
+| e67b1401c | saf testler ve Vazgeç onayında 'Oturuma Dön' |
+| 98321249c | uçtan uca Devri Yenile senaryosu; 001 neden cümlesinde çift noktalama |
+| e90d0207d | devirsiz DOM ve istek karşılaştırması; '+ Sayfa' denetiminin dişi |
+| d31bd496c | senaryo: çakışma ekranda, Geri Al, KDV notu iki dönemle, rapor yeniden açılışta, yetkisiz sekme |
+| 3e4733021 | 2.5.1 verisinde Devri Yenile yürüyüşü (senaryo-d5t2-v251) |
+| f876749e0 | komşu tarayıcılar — ikinci onay kutusu cümlesi, devirsiz e2e seçenek adı (SON KOD COMMIT'İ) |
+| 94252851a, 67ffc40dd, a93112e16, f468a76be, 700f74f29, 7a2dea1b1 | rapor bölümleri |
+| 9d7eb7dd8, 817630372 | kanıt (e2e, eski kod, saf, birim, mutant, hız, ekran; komşu e2e) |
+| (son) | kanıt + rapor: devirsiz-dom yeniden koşusu, eski ↔ yeni DOM, tarayıcılar, commit listesi, DURUM |
+
+Dal ucu: bu raporu taşıyan son commit (SHA teslim iletisinde). f876749e0'dan sonrası yalnız rapor ve kanıt (istemci / test kodu değişmedi).
+
+DURUM: BİTTİ (05.12.2026). Yalnız istemci + testler; sunucuya yazılmadı. Arka plan koşusu yok. Birleşimde ana oturum §13 komutlarını BİRLEŞİK ağaçta (kilit4b3'ün sunucu değişiklikleriyle) yeniden koşar (§23-4).
