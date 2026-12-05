@@ -1,0 +1,32 @@
+{
+  "ad": "d4a14-e2e-senaryo-d5-devir-252-Europe_Istanbul",
+  "komut": "node test/e2e/senaryo-d5-devir-252.mjs",
+  "commit": "4b104c0bc1bc059be5dc2f9340b60c1a5b241c38",
+  "dal": "worktree-agent-ab05874101f8cbaaa",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T17:24:14.979Z",
+  "sure_sn": 39,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 76,
+    "gecen": 76,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/s/464153500745/scratchpad/d4a14/kanit/2026-12-05/d4a14-e2e-senaryo-d5-devir-252-Europe_Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ab05874101f8cbaaa",
+  "ham_cikti_sha256": "ced82175fd67405a7416a7d7b6fcbf9dc151963dd996dcd6de51070f797bbfc4",
+  "ham_cikti_bayt": 8382
+}
