@@ -1,0 +1,10 @@
+ok 1 - V5 alış yönü atlansın (kilitli taraf alış / Alacak Yaz iken tek taraflı kural yok) — YAKALANDI (kırmızı test 5 / 18)
+ok 2 - V6 kural yalnız mahsubun girildiği faturada (taban: karşı belgenin sayfasından girilince kural yok) — YAKALANDI (kırmızı test 3 / 18)
+ok 3 - V7 sınır: kilit günündeki belge (mahsubun girildiği) kilitsiz sayılsın (≤ yerine <) — YAKALANDI (kırmızı test 1 / 18)
+ok 4 - V8 sınır: kilit günündeki belge (karşı belge) kilitsiz sayılsın (≤ yerine <) — YAKALANDI (kırmızı test 1 / 18)
+ok 5 - V9 kilit anındaki kapanış NET görünümdeki netleşmeyi saymasın (S-KS35-6 örneği) — YAKALANDI (kırmızı test 4 / 18)
+# tests 5
+# pass 5
+# fail 0
+
+[kanit] kilit4b2-mutasyon-b: GEÇTİ · çıkış 0 · 5/5 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 5ae4b99 +1 değişmiş dosya +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.4

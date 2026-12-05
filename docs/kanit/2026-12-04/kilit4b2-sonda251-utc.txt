@@ -1,0 +1,77 @@
+=== kldk2 — 2525b2f988fd6ddb843091416a5be85736a15dd5 → bu ağaç; TZ=UTC
+  SKF.acik: 2.5.1 30000 → 2.5.2 30000
+  SKF.gosterilen: 2.5.1 0 → 2.5.2 0
+  SKF.kartta: 2.5.1 30000 → 2.5.2 30000
+  SKF.durum: 2.5.1 "installment" → 2.5.2 "installment"
+  SKF2.acik: 2.5.1 30000 → 2.5.2 30000
+  SKF2.gosterilen: 2.5.1 30000 → 2.5.2 30000
+  SKF2.durum: 2.5.1 "overdue" → 2.5.2 "overdue"
+  KSK.toplam: 2.5.1 30000 → 2.5.2 30000
+  KSK.odenen: 2.5.1 0 → 2.5.2 0
+  KSK.kalan: 2.5.1 30000 → 2.5.2 30000
+  KSK.taksitler: 2.5.1 "2027-03-01 10000/0 2027-04-01 20000/0" → 2.5.2 "2027-03-01 10000/0 2027-04-01 20000/0"
+  cari.bakiye: 2.5.1 60000 → 2.5.2 60000
+  cari.gecikmis: 2.5.1 30000 → 2.5.2 30000
+  takvim: 2.5.1 "invoice 30000 " → 2.5.2 "invoice 30000 "
+=== ks352 — 2525b2f988fd6ddb843091416a5be85736a15dd5 → bu ağaç; TZ=UTC
+  F.acik: 2.5.1 30000 → 2.5.2 30000
+  F.gosterilen: 2.5.1 30000 → 2.5.2 30000
+  F.durum: 2.5.1 "installment" → 2.5.2 "installment"
+  KART.toplam: 2.5.1 60000 → 2.5.2 60000
+  KART.odenen: 2.5.1 30000 → 2.5.2 30000
+  KART.kalan: 2.5.1 30000 → 2.5.2 30000
+  KART.taksitler: 2.5.1 "2027-03-01 30000/30000 2027-04-01 30000/0" → 2.5.2 "2027-03-01 30000/30000 2027-04-01 30000/0"
+  cari.bakiye: 2.5.1 30000 → 2.5.2 30000
+  cari.gecikmis: 2.5.1 0 → 2.5.2 0
+=== k31 — 2525b2f988fd6ddb843091416a5be85736a15dd5 → bu ağaç; TZ=UTC
+  MHF1.acik: 2.5.1 0 → 2.5.2 0
+  MHF1.gosterilen: 2.5.1 0 → 2.5.2 0
+  MHF1.durum: 2.5.1 "paid" → 2.5.2 "paid"
+  MHF3.acik: 2.5.1 1000000 → 2.5.2 0   ← DEĞİŞTİ
+  MHF3.gosterilen: 2.5.1 1000000 → 2.5.2 0   ← DEĞİŞTİ
+  MHF3.durum: 2.5.1 "overdue" → 2.5.2 "paid"   ← DEĞİŞTİ
+  MHA.acik: 2.5.1 1000000 → 2.5.2 0   ← DEĞİŞTİ
+  MHA.gosterilen: 2.5.1 1000000 → 2.5.2 0   ← DEĞİŞTİ
+  MHA.durum: 2.5.1 "overdue" → 2.5.2 "paid"   ← DEĞİŞTİ
+  cari.bakiye: 2.5.1 1000000 → 2.5.2 1000000
+  cari.gecikmis: 2.5.1 0 → 2.5.2 0
+  takvim: 2.5.1 "" → 2.5.2 ""
+=== ks356 — 2525b2f988fd6ddb843091416a5be85736a15dd5 → bu ağaç; TZ=UTC
+  S1.acik: 2.5.1 40000 → 2.5.2 40000
+  S1.gosterilen: 2.5.1 40000 → 2.5.2 40000
+  S1.durum: 2.5.1 "overdue" → 2.5.2 "overdue"
+  S2.acik: 2.5.1 15000 → 2.5.2 15000
+  S2.gosterilen: 2.5.1 15000 → 2.5.2 15000
+  S2.durum: 2.5.1 "overdue" → 2.5.2 "overdue"
+  A1.acik: 2.5.1 0 → 2.5.2 0
+  A1.gosterilen: 2.5.1 0 → 2.5.2 0
+  A1.durum: 2.5.1 "paid" → 2.5.2 "paid"
+  cari.bakiye: 2.5.1 55000 → 2.5.2 55000
+  cari.gecikmis: 2.5.1 55000 → 2.5.2 55000
+  takvim: 2.5.1 "invoice 40000  · invoice 15000 " → 2.5.2 "invoice 25000  · invoice 15000 "   ← DEĞİŞTİ
+=== k31 (MH_SIDE=A) — 2525b2f988fd6ddb843091416a5be85736a15dd5 → bu ağaç; TZ=UTC
+  MHF1.acik: 2.5.1 0 → 2.5.2 0
+  MHF1.gosterilen: 2.5.1 0 → 2.5.2 0
+  MHF1.durum: 2.5.1 "paid" → 2.5.2 "paid"
+  MHF3.acik: 2.5.1 1000000 → 2.5.2 0   ← DEĞİŞTİ
+  MHF3.gosterilen: 2.5.1 1000000 → 2.5.2 0   ← DEĞİŞTİ
+  MHF3.durum: 2.5.1 "overdue" → 2.5.2 "paid"   ← DEĞİŞTİ
+  MHA.acik: 2.5.1 0 → 2.5.2 0
+  MHA.gosterilen: 2.5.1 0 → 2.5.2 0
+  MHA.durum: 2.5.1 "paid" → 2.5.2 "paid"
+  cari.bakiye: 2.5.1 1000000 → 2.5.2 1000000
+  cari.gecikmis: 2.5.1 1000000 → 2.5.2 0   ← DEĞİŞTİ
+  takvim: 2.5.1 "invoice 1000000 " → 2.5.2 ""   ← DEĞİŞTİ
+=== ks356 (MH_SIDE=A) — 2525b2f988fd6ddb843091416a5be85736a15dd5 → bu ağaç; TZ=UTC
+  S1.acik: 2.5.1 40000 → 2.5.2 40000
+  S1.gosterilen: 2.5.1 40000 → 2.5.2 40000
+  S1.durum: 2.5.1 "overdue" → 2.5.2 "overdue"
+  S2.acik: 2.5.1 15000 → 2.5.2 15000
+  S2.gosterilen: 2.5.1 15000 → 2.5.2 15000
+  S2.durum: 2.5.1 "overdue" → 2.5.2 "overdue"
+  A1.acik: 2.5.1 0 → 2.5.2 0
+  A1.gosterilen: 2.5.1 0 → 2.5.2 0
+  A1.durum: 2.5.1 "paid" → 2.5.2 "paid"
+  cari.bakiye: 2.5.1 55000 → 2.5.2 55000
+  cari.gecikmis: 2.5.1 55000 → 2.5.2 55000
+  takvim: 2.5.1 "invoice 40000  · invoice 15000 " → 2.5.2 "invoice 25000  · invoice 15000 "   ← DEĞİŞTİ

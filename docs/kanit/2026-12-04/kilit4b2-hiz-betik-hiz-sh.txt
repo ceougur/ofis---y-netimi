@@ -1,0 +1,19 @@
+#!/bin/bash
+# KİLİT TUR 4b-2 hız ölçümü — ABBA (taban, yeni, yeni, taban); her koşu temiz-100k'nın TAZE kopyası; yük > 2 ise satır GEÇERSİZ. flock -x altında çağrılır.
+# Kullanım: bash hiz.sh <taban commit etiketi> <yeni commit etiketi>
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+K=$S/kilit4b2
+OUT=$K/hiz.txt
+export HUKUK_LICENSE_URL=http://127.0.0.1:9 TZ=UTC
+echo "HIZ KİLİT TUR 4b-2 · nproc $(nproc) · başta $(cat /proc/loadavg) · $(date -u +%H:%M:%S) · taban $1 · yeni $2" > $OUT
+i=0
+for ad in taban yeni yeni taban; do
+  i=$((i+1))
+  if [ $ad = taban ]; then ROOT=/dev/shm/kilit4b2-eski/eski; C=$1; else ROOT=/home/user/ofis---y-netimi/.claude/worktrees/agent-a1c57e0beedb558c7; C=$2; fi
+  rm -rf $K/olc-kopya && cp -a $S/ana-kabul/temiz-100k $K/olc-kopya || exit 1
+  sync; l0=$(cut -d' ' -f1 /proc/loadavg)
+  echo "=== $i $ad ($C) · başta $(cat /proc/loadavg) $(awk -v l=$l0 'BEGIN{print (l>2)?"· GEÇERSİZ (yük > 2)":""}')" >> $OUT
+  timeout 900 node --disable-warning=ExperimentalWarning $K/olc-k4b2.mjs "$ROOT" $K/olc-kopya 3 >> $OUT 2>&1; echo "çıkış $? · sonda $(cat /proc/loadavg)" >> $OUT
+done
+rm -rf $K/olc-kopya
+echo "bitti $(date -u +%H:%M:%S)" >> $OUT
