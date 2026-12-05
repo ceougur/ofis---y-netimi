@@ -103,10 +103,64 @@ Not: bu betik histogramı aşama sınırında sıfırlar (yukarıdaki düzeneği
   `sunucuAcilisMs` / `sirketAcilisMs`).
 
 ## 5. EŞDEĞERLİK
-(doldurulacak — koşu sürüyor)
+1. Birim (bu dal; kalıcı test) — `test/devir-hiz-onizleme.test.mjs`: ön izleme iş parçacığı AYNI veride iki kez (metin ↔ bayt): baytların UTF-8 metni = eski json (yalnız
+   `zamanlama` — ölçülen ms — hariç), rapor metni aynı, özet = sonucun üç alanı bayt bayt, kopyasız aktarım (ArrayBuffer boyu = bayt sayısı), kip verilmezse eski düzen.
+   `test/devir-hiz-yedek.test.mjs`: aynı veride ana iş parçacığı yedeği ↔ iş parçacığı yedeği: ad, kimlik, şirket, BÜTÜN tabloların satırları ve şema aynı (yedek
+   kimliğinin `createdAt`'i hariç — alındığı an); WAL'daki (denetim noktası yapılmamış) son kayıt iş parçacığı yedeğinde VAR; dosya yoksa hata, yarım yedek yok.
+   Bilgi: iki yedek dosyası bayt bayt da aynı mı — testin çıktısında `# bayt bayt aynı:` satırı (şart değil).
+2. Uç (öneri yaması; `hiz20-oneri/devir-hiz-uc-esdeger.mjs`, taban kopyası ↔ öneri kopyası, UTC + İstanbul): DURDURUR'lu veride ön izleme işi + HAM gövde (durum, içerik
+   türü, önbellek / güvenlik başlıkları, uzunluk başlığı gövdeyle tutarlı, içerik), Devri Başlat reddi (409 ön denetim, ileti), bayat ön izlemeyle kuru koşu reddi (409);
+   DURDURUR'suz veride ön izleme, kuru koşu sonucu, devir yedeklerinin listesi + doğrulaması + yedek veri tabanının bütün tabloları, takaslı devir (001 — yeniden başlatma
+   bekler), Devri Geri Al ön bilgisi. Normalleştirme: zaman / kimlik / ölçülen süre / geçici klasör adı / lisans saati / parola tuzu; dizi sırası (kimliğe göre sıralanan
+   listeler rastgele uuid yüzünden koşudan koşuya değişir — sıra dahil bayt aynılığı birim testte). SONUÇ: UTC'de ve İstanbul'da taban ↔ öneri BAYT BAYT AYNI
+   (sha256 UTC afd58baf…, İstanbul 9ea841b7…; `hiz20-oneri/esdeger/`). İlk iki karşılaştırma koşusu FARKLI çıktı — nedenleri tek tek okundu: (1) sıra (rastgele kimlik),
+   (2) yedek tablolarında normalleştirilmemiş uuid / olay kimliği, (3) geçici klasör adı, (4) lisans saati ve parola tuzu — dördü de AYNI kodun iki koşusunda da farklı
+   (taban UTC ↔ taban İstanbul aynı alanlarda farklı); normalleştirildi, başka fark kalmadı.
+   DERS 59 — hangi yanlış yama bu karşılaştırmayı geçerdi? Özeti boş kuran (ret gelmezdi → `durdururBaslat` 409 yerine başlatılmış iş), baytları yanlış kodlayan (Türkçe adlar
+   değişirdi), gövdeyi kesen / eksik yazan (JSON ayrıştırılamaz, uzunluk tutarsız), yedeği WAL'ı görmeden alan (K sonrası kayıt denetim noktasından SONRA yazıldı —
+   yedek tablolarında satır eksik olurdu), başka dosyadan yedek alan (tablolar farklı) — hepsi FARKLI çıkardı. Ayırt edemediği: ön izleme gövdesinin SIRASI (birim test
+   tutar) ve yalnız hıza etki eden yanlışlar (ör. kopyalayarak gönderme).
 
 ## 6. TESTLER, KOMŞULAR, TARAMA
-(doldurulacak — koşu sürüyor)
+Bütün koşular `tools/kanit.mjs kos` + paylaşılan ölçüm kilidi (yuk-kilit.sh), TMPDIR /dev/shm/hiz20-tmp; ham çıktı `docs/kanit/2026-12-05/hiz20-test/`.
+| koşu | kod | TZ | sonuç |
+|---|---|---|---|
+| hiz20-yeni-UTC (2 yeni test dosyası) | dal (bc8b541) | UTC | GEÇTİ 8/8 |
+| hiz20-yeni-Europe-Istanbul | dal (bc8b541) | Europe/Istanbul | GEÇTİ 8/8 |
+| hiz20-eski-kirmizi-UTC (aynı 2 test) | TABAN kopyası (t252-hiz20-taban + yalnız yeni test dosyaları) | UTC | KIRMIZI 2/8 — 6 başarısız, NEDENLERİ beklenen: "bayt kipi bytes göndermedi", "hiz-ozet.mjs yok" (×2), "lib/devir/hiz-yedek.mjs yok" (×3); geçen 2: "kip verilmezse davranış aynen" ve "rapor metni iki kipte aynı" (tabanda da doğru olmalı — doğru) |
+| hiz20-tarayici-UTC (ders 58: lisans-servisi-izolasyonu, platform-tasinabilirlik, yazim-duzeni, ci-kapi-listesi, kanit-araci) | dal | UTC | GEÇTİ 73/73 |
+| hiz20-komsu-dal-C (plan-worker'ı kullananlar: devir-d3-ileti, -kural, -olgu, -uc, d4a7-kural-farki-etkin-fis, kilit-bm-t5-3-251, d4b2-takas, d4on-yol-251) | dal (7056b68) | UTC | GEÇTİ 52/52 |
+| hiz20-komsu-oneri-B (27 devir-d3-* ön izleme / uç testi + d5-saf + t3hiz-esdegerlik-250) | ÖNERİ kopyası | UTC | GEÇTİ 256/256 |
+| hiz20-komsu-oneri-A (devir yedeği / başlatma / takas / Geri Al komşuları: d4b2-takas, d4b2-ileti, d4c1-geri-al, -geri-al-yollar, -ileti, -kesinti, -whatsapp, d4on-yedek-tasima-251, d4on-yol-251, d2-yedek-250, d2-bakim-250, devir-arsiv-wal-250, d4a7-on-izleme-nedenleri, d4a8-kdv-mahsup, kilit2-devir-sonradan-kilit-251, createapp-acilis-geri-alma-249, sema-kapisi-bs7, geri-yukleme-uyari-244) | ÖNERİ kopyası | UTC | KIRMIZI 134/137 — `devir-d4on-yol-251` Y1, Y2, Y3 (öbür 134 yeşil; aynı test dalda C'de YEŞİL) |
+NEDEN (okundu): bu üç test ana iş parçacığında `DatabaseSync.prototype.exec` (VACUUM INTO hedefini yakalama / günlük yerine klasör koyma) ve `fs.renameSync`'i
+SARARAK enjeksiyon yapıyor; öneri yamasında VACUUM INTO ve kopyanın geçici adından asıl adına taşınması İŞ PARÇACIĞINDA (ayrı modül örneği) — enjeksiyon oraya ulaşmıyor:
+Y1 yakalanan yol 0 (beklenen 3), Y2 hata enjekte edilemediği için yedek BAŞARILI (beklenen 503 devir-backup-write), Y3 yeniden deneme sayısı 3 (beklenen 6 — iş parçacığı
+içindeki taşımalar sayılmadı). Bu, ÜRÜN davranışının bozulduğunu GÖSTERMEZ (iş parçacığı aynı `createBackup` / `renameWithRetry` kodunu koşar) ama Windows yol
+sınırı, SQLite yazma hatasının Türkçe iletisi (DEVİR NEDEN DURDU kuralı) ve taşıma yeniden denemesi yama ile DOĞRULANMADI → H2 bu testleri iş parçacığına ulaşan
+enjeksiyonla (ya da gerçek koşulla) yeniden kurmadan yamayı birleştiremez (bkz. 9 ve BAŞ MİMAR KARARI 1).
+Komşu listesi taramayla (ders 10): `git grep createDevirBackupFor|createDevirBackup(|resultJson|plan-worker|runPreviewWorker|api/admin/devir/(preview|uygula)|geri-al`
+→ test/ altındaki bütün eşleşmeler A / B / C'de (ölçüm betikleri ve e2e hariç — DENENMEYEN).
+
+Mutant tablosu (`hiz20-test/MUTANT.txt`; ayrı kopyada, her mutant tek tek, iki yeni test):
+| mutant | dosya | sonuç |
+|---|---|---|
+| M1 özet durdurur'u boş yazar | hiz-ozet.mjs | YAKALANDI |
+| M2 özet banka satırlarını yazmaz | hiz-ozet.mjs | YAKALANDI |
+| M3 özet veri sürümünü boş yazar | hiz-ozet.mjs | YAKALANDI |
+| M4 bayt kipinde latin1 kodlama | plan-worker.mjs | YAKALANDI |
+| M5 bayt kipinde sonucun sonu kesik | plan-worker.mjs | YAKALANDI |
+| M6 bayt kipinde metin de gönderilir | plan-worker.mjs | YAKALANDI |
+| M7 bayt kipi yok sayılır (hep metin) | plan-worker.mjs | YAKALANDI |
+| M8 kopyalayarak gönderir (aktarım yok) | plan-worker.mjs | YAŞIYOR — yalnız hız / bellek etkisi; ana iş parçacığından aktarılıp aktarılmadığı gözlenemez (sonuç aynı). Hız ölçümü tutar (BİLİNEN SINIR) |
+| M9 yedekte kullanım defteri yazılmaz | hiz-yedek.mjs | YAKALANDI |
+| M10 yedek boş bir veri tabanından | hiz-yedek.mjs | YAKALANDI |
+| M11 iş parçacığı hatası başarı sayılır | hiz-yedek.mjs | YAKALANDI |
+
+DERS 59 tablosu (kalıcı testler):
+| test | ayırt edici veri | hangi yanlış kod geçerdi? |
+|---|---|---|
+| devir-hiz-onizleme | DURDURUR (bankaya geçmemiş POS), banka satırları, Türkçe harfli adlar, tam metin karşılaştırma | sonucun başlatma DIŞI bir alanını özete eklemeyen kod (özet bilerek alt küme); aktarmadan kopyalayan kod (M8) |
+| devir-hiz-yedek | WAL'da duran son kayıt (WAL çerçevesi > 0 doğrulanır), 41 cari + kullanım defteri satırı, Türkçe ad | VACUUM INTO'nun sayfa düzenini değiştiren ama içeriği aynı bırakan kod (içerik eşdeğerliği istenir) |
 
 ## 7. KULLANICIYA SORULMALI
 S-HIZ20-1 — 1 M para satırında devir süresi (kabul (b), hız bütçesi ürün kararı; ders 43 değil ama 5 dk yetkisi YOK — görev metni).
@@ -136,7 +190,9 @@ değişmez denetimleri + rapor (~15–16 sn), ön izleme (~14 sn), arşiv (~7 sn
 1. `yama-uclar.patch`'i bu dalın ucuna uygula (`git apply docs/kanit/2026-12-05/hiz20-oneri/yama-uclar.patch`); değişen işlevler 2. bölümün tablosunda (taban satırlarıyla).
 2. Uç eşdeğerlik betiğini (`hiz20-oneri/devir-hiz-uc-esdeger.mjs`) kalıcı teste çevir (ör. `test/devir-hiz-uc-esdeger.test.mjs`): iki kopya yerine bayt kipli / kipsiz
    karşılaştırma için routes'a test kancası gerekmez — ön izleme gövdesi birim testte bayt bayt denetli; uçta ret iletileri, kuru koşu, yedek içeriği, takas, Geri Al ön bilgisi.
-3. `test/devir-d4on-yedek-tasima-251.test.mjs` node:fs `renameSync`'i ANA iş parçacığında sarıyor — yamada VACUUM INTO iş parçacığında ama taşıma (`moveRetry`) hâlâ
-   ana iş parçacığında mı, denetle (komşu koşusu bölüm 6'da).
+3. `test/devir-d4on-yol-251.test.mjs` Y1–Y3 yamalı kodda KIRMIZI (bölüm 6): enjeksiyon ana iş parçacığında, VACUUM INTO + iç taşıma iş parçacığında. Seçenekler:
+   (i) `createBackupInWorker`'a yalnız testte açılan bir ön yükleme (Worker `execArgv: ["--import", <test kancası>]`, ortam değişkeniyle) — kanca iş parçacığında aynı
+   sarmayı yapar ve sonucu iletiyle bildirir; (ii) gerçek koşul (Y2: günlük yolunda klasör — sabit saatte damga belirli). `devir-d4on-yedek-tasima-251` (klasör taşıması —
+   ana iş parçacığında kalır) yamalı kodda YEŞİL. Testler yeniden kurulmadan yama birleşmez.
 4. Ölçüm: `bash hiz-parca.sh` düzeniyle önce / sonra × 3 (`hiz20-olcum/` betikleri).
 5. Kılavuz değişmez (kullanıcıya görünen davranış yok).
