@@ -123,7 +123,26 @@ Doğru cümle: "Devirli dosyada K'de açık iade belgesi Açık Faturalar'da gö
 
 ### KOMŞU (ders 10 / 58 / 60) — SÜREN KOŞU
 ### KÂHİN / SÜRÜCÜ — SÜREN KOŞU
-### HIZ — SÜREN KOŞU
+### HIZ (100 bin veri temiz-100k; `flock -x -w 3600 …/olcum.lock`; kilit bekleme süresi ve yük her çıktının ilk satırında; ham çıktı docs/kanit/2026-12-05/d4a14-hiz/)
+Değişen yollar: Alacak Yaşlandırma + Nakit Akışı (receivable-aging), Genel Bakış (karşılaştırma), devir ön izleme / kuru koşu / takas (plan.mjs). Her okuma 3 kez (ilki soğuk), medyan ms.
+Yanıt özetleri (zaman alanları hariç) HER koşuda eski = yeni: devirsiz Alacak Yaşlandırma ae71810e…, Nakit Akışı a8472709…, Genel Bakış 8ab25614…; devirli fd9ee2af… / 2292c077… / c58afdd1…
+(100 bin veride vadesi hareket gününden farklı devir cari kalemi yok — İş S'nin farkı bu veride görünmez; kalıcı testte görünür). Takaslı devir dört koşuda da KANCASIZ 'done', kuru koşu 'kırmızı değişmez YOK'.
+| koşu (kod) | sıra | devirsiz AY | devirsiz Nakit | devirli AY | devirli Nakit | ön izleme | kuru koşu | takas |
+|---|---|---|---|---|---|---|---|---|
+| UTC-1 (ara kod, CASE her satırda) | eski → yeni | 1749 → 1919 | 3830 → 3778 | 1197 → 1158 | 2421 → 2066 | 15,98 → 15,00 sn | 48,0 → 44,5 | 47,6 → 42,8 |
+| UTC-ba (ara kod) | yeni → eski | 1976 ↔ 1871 | 3680 ↔ 3168 | 1127 ↔ 1148 | 1826 ↔ 2101 | 13,6 ↔ 13,6 | 43,9 ↔ 44,2 | 42,3 ↔ 45,3 |
+| UTC-son (SON kod; yeni ağaçta, eski /dev/shm) | yeni → eski | 1985 ↔ 1816 | 3633 ↔ 3677 | 1166 ↔ 1147 | 2093 ↔ 2301 | 16,1 ↔ 19,1 | 48,9 ↔ 52,8 | 45,6 ↔ 49,2 |
+| UTC-adil1 (SON kod; ikisi /dev/shm) | eski → yeni | 1900 → 1990 | 4324 → 3217 | 1210 → 1215 | 2117 → 2197 | 16,3 → 17,1 | 47,0 → 49,8 | 43,1 → 43,8 |
+| İSTANBUL-son (SON kod; ikisi /dev/shm) | yeni → eski | 1763 ↔ 1793 | 3458 ↔ 3327 | 1248 ↔ 1244 | 2266 ↔ 2108 | 14,7 ↔ 14,6 | 41,1 ↔ 43,5 | 42,9 ↔ 47,1 |
+DEVİRSİZ ALACAK YAŞLANDIRMA AYRIŞTIRMASI (3 örnekli medyanlar karışık çıktı; ders 53 — kök neden ayrıca ölçüldü):
+- SQL düzeyi (plan-q.mjs.txt; aynı kopya): iki sorguda plan AYNI ("SCAN account_entries" + "USE TEMP B-TREE FOR ORDER BY"); 24.380 satır; üç turda taban CASE 63 / 47 / 43 ms, yeni düz `date` 56 / 44 / 40 ms.
+- Uç düzeyi, 11'er örnek, sıra yeni → eski → yeni → eski (hiz14-UTC-ay11.out.txt): GEÇERLİ iki koşu (yük ≤ 2) yeni medyan 1663 / eski 1826 ms; yük > 2 olduğu için GEÇERSİZ sayılan
+  iki koşu yeni 1811 / eski 1954. Devirsiz dosyada sunucu farkı yalnız bu sorgunun tarih ifadesi (taban her satırda CASE, yeni düz `date`) — kötüleşme YOK; 3 örnekli farklar koşu içi
+  yayılımın içinde (eski kendi içinde 1724–1900).
+- Devirli Nakit Akışı İstanbul'da +158 ms (2266 ↔ 2108), UTC'de üç koşunun ikisinde yeni hızlı (2066 / 1826 / 2093 ↔ 2421 / 2101 / 2301) — gürültü; olay döngüsü en çok devirsiz ve
+  devirlide eski ile aynı düzeyde.
+SONUÇ: kötüleşen yol YOK. 'Cari Listesi, cari kartı, taksit kartı, Açık Faturalar, Cari Mizanı / Ekstre, Banka › POS, Alt Hesap Mizanı' bu turda DEĞİŞMEDİ (X kodlanmadı, İş 3 / 7 / G1
+kodlanmadı) — ölçülmedi.
 ### E2E — SÜREN KOŞU
 ### KURU BİRLEŞİM — SÜREN KOŞU
 
