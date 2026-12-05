@@ -1,0 +1,26 @@
+import json, sys, glob, os
+D = sys.argv[1]
+pre = sys.argv[2] if len(sys.argv) > 2 else "hiz"
+files = sorted(glob.glob(f"{D}/{pre}-[0-9]-*.json"))
+keys = ["genelBakis", "kasa", "kdvMahsupGet", "kdvOzeti", "onIzlemeKilitsiz", "kilitKoy", "onIzlemeKilitli", "kilitKaldir", "sifirla"]
+rows = {}
+for f in files:
+    name = os.path.basename(f)[:-5]
+    try:
+        d = json.load(open(f))
+    except Exception as e:
+        print(name, "OKUNAMADI", e); continue
+    rows[name] = d
+    print(f"{name}: yük başta {d['yukBasta']} · geçerli {d['gecerli']}")
+print("| Yol | " + " | ".join(rows) + " |")
+print("|---|" + "---|" * len(rows))
+for k in keys:
+    cells = []
+    for n, d in rows.items():
+        v = d.get(k, {})
+        med = v.get("medyan", v.get("ms"))
+        extra = f" (olay {v.get('olayDongusuEnCokMs')})"
+        if "durum" in v: extra += f" [{v['durum']}]"
+        if k == "sifirla": extra += f" kilit={json.dumps(v.get('kilit'), ensure_ascii=False)}"
+        cells.append(f"{med}{extra}")
+    print(f"| {k} | " + " | ".join(cells) + " |")
