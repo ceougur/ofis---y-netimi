@@ -155,13 +155,8 @@ varsa (çakışma reddi var) bu sınıfı ekle; yoksa §4 dil eki yetkisiyle.
 {K['S-KS35-6']}
 
 KÂHİNE DÜŞEN: (a) S-KS35-2: kilit sınırında bağ kuralı (§46 / §47) taksitli faturanın KENDİ kartına da aynen — kart KÜÇÜLMEZ; örnekte kart 900, taksit 3 300 açık (vade 01.04), bakiye 300.
-(b) S-KS35-6: S-K3-1 = A'nın alış yönü simetrik — örnekte açık S1 250, S2 150, Verilen Avans 150, gecikmiş 400, bakiye 550 (01.02'de). Devirli dosyada (kilit yerine devir sınırı) aynı kural mı —
-kararın metni "devirli dosya için ayrı kural gerekir; kod iki yön birlikte, devir senaryosuyla" diyor: senaryonu kur; iki okuma çıkarsa KULLANICIYA SORULMALI (SUS).
-AÇIK SORULAR (05.12.2026 ~00:40 UTC — ana oturum kullanıcıya sordu, YANIT YOK; bu noktalarda kâhinde KESİNLEŞTİRME YOK — ders 43): (i) S-K4B2-1: yukarıdaki örnekte 01.02'deki GECİKMİŞ tutar 400 mü
-(kararın örneği) 550 mi (mahsuptan kesilen 150 bağsız ödeme kalemi gibi gecikmişe girer) — bu senaryoda bakiye 550 ve açık kalemler (S1 250, S2 150, Verilen Avans 150) KESİN; yalnız gecikmiş satırını
-'AÇIK SORU S-K4B2-1' diye işaretle (beklenen yazma, iki değeri de yorumda göster). (ii) S-K4B2-2: iki taraf da kilitli dönemdeyse Mahsup Et — yeni kural KURMA, senaryo açma. (iii) S-K4B2-4: devirli
-dosyada aynı mahsup (Aralık alışına Ocak'ta Mahsup Et) — M1'in 01.01 değeri (250 mü 400 mü) AÇIK; devirli senaryoda o satırı 'AÇIK SORU S-K4B2-4' diye işaretle, 01.02 değeri 550 iki okumada aynı.
-(iv) S-K4B2-3 (2.5.1'in yazdığı iade verisi) modeline girmez.
+(b) S-KS35-6: S-K3-1 = A'nın alış yönü simetrik — örnekte açık S1 250, S2 150, Verilen Avans 150, bakiye 550 (01.02'de); GECİKMİŞ 550 (S-K4B2-1 = A, aşağıda — kararın örnek metnindeki 400 bu satırda geçmez). Devirli dosyada (kilit yerine devir sınırı) AYNI kural (S-K4B2-4 = A, aşağıda): senaryonu kur.
+YANITLANAN SORULAR (05.12.2026 03:35 UTC — kullanıcı AYNEN: "önerini uygula" = dördü de öneri A; kaynak 2.5.2 iş listesi C S-K4B2-1..4 + D BM-SORU-15): (i) S-K4B2-1 = A: yukarıdaki örnekte 01.02'deki GECİKMİŞ tutar 550 — mahsuptan kesilen 150 bağsız ödeme kalemi gibi gecikmişe girer (S96 = A ile tutarlı; kalemler toplamı = bakiye); bakiye 550 ve açık kalemler (S1 250, S2 150, Verilen Avans 150) aynen. (ii) S-K4B2-2 = A: Mahsup Et'in iki belgesi de kilitli dönemdeyse yeni kural YOK — kilitli dönemin iki belgesi kilit anındaki hâlinde kalır, yalnız mahsubun girildiği taraf ölçülür; bu sınıfta senaryo açma. (iii) S-K4B2-4 = A: devirli dosyada aynı mahsup (Aralık alışına Ocak'ta Mahsup Et) — S-KS35-6 = A devirde de geçerli, ≤K belgenin K'deki netleşmesi yerinde kalır: M1'in 01.01 değeri 250, 01.02 değeri 550 (S-T2-1 = B'nin örneği bu değerlerle). (iv) S-K4B2-3 = A (2.5.1'in yazdığı iade verisi olduğu gibi kalır) modeline girmez.
 
 ### 2.4 Cari Mizanı'nda devir sütunu (S-D4A2345-1 = A)
 {K['S-D4A2345-1']}
