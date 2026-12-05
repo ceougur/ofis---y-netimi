@@ -158,15 +158,8 @@ export function registerOverviewRoutes(router, { store, auth, audit, events, dat
     // Kart "bugünkü kasa"yı gösterir (ileri tarihli kira/maaş henüz kasadan çıkmadı); nakit akışı da buradan başlar.
     // Kasa ekranındaki "güncel kasa (tüm hareketler)" ileri tarihlileri de içerir; fark kartta ayrıca yazılır.
     // v2.0.17 (müşteri): Kasa yalnız nakit → kart "Nakit Kasa"; banka tarafı (havale/EFT + POS/kredi kartı) ayrı kart.
-    let nakit = cashSummary.cashOnly || { balance: cashSummary.balance, balanceToday: cashSummary.balanceToday, today: cashSummary.today, month: cashSummary.month, futureEntries: cashSummary.futureEntries };
-    // 2.5.2 D4c TUR 3 (K1; BM-DKA1213-1): devirli dosyada 'Bugün' giriş / çıkış 'Bu Ay' mantığıyla — devrin açılış satırları (kasa / banka açılışı, K+1 tarihli) dönemin girişi
-    // değildir (D4a TUR 12 D2 'Bu Ay'ı düzeltmişti; 1 Ocak'ta yapılan devirde Bugün açılışı sayıyordu). Aynı özet, ay başı = bugün ile: 'Bu Ay' sütunu tam olarak bugünün
-    // devir dışı giriş / çıkışıdır. Devirsiz dosyada (devir yılı kaydı yok) ikinci sorgu yok, değer AYNEN.
-    const devirYears = String(store.setting("devir.years", "") || "").trim();
-    if (cashSummary.cashOnly && devirYears && devirYears !== "[]" && cash()?.summary) {
-      const todayOnly = cash().summary(day, day).cashOnly;
-      if (todayOnly?.month) nakit = { ...nakit, today: { in: todayOnly.month.in, out: todayOnly.month.out } };
-    }
+    // 2.5.2 D4c TUR 4 — İş 5 (K1): devirli dosyada 'Bugün'ün devir açılışını saymaması artık özetin kendisinde (bank/money-lines.mjs summary); D4c TUR 3'ün geçici ikinci sorgusu kalktı.
+    const nakit = cashSummary.cashOnly || { balance: cashSummary.balance, balanceToday: cashSummary.balanceToday, today: cashSummary.today, month: cashSummary.month, futureEntries: cashSummary.futureEntries };
     const banka = cashSummary.noncash || { balance: 0, balanceToday: 0, today: { in: 0, out: 0 } };
     const cashBlock = { balance: nakit.balanceToday, allEntries: nakit.balance, today: nakit.today, month: nakit.month, futureEntries: nakit.futureEntries, byMethod: cashSummary.byMethod || null, byMethodAt: cashSummary.byMethodAt || null, bank: bankBlock(day, banka) };
     // Stok: Stok listesiyle aynı sayım (hizmet kalemleri kritik/tükendi sayılmaz).

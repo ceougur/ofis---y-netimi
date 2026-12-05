@@ -85,6 +85,8 @@ describe("D4c TUR 3 — K1: 1 Ocak'ta yapılan devirde Genel Bakış 'Bugün' de
     assert.equal(done.job.state, "done", JSON.stringify(done.job.nedenler || []).slice(0, 400));
     const afterCash = (await must("genel bakış", side.api.get(at("/api/workspace/overview", company)))).cash;
     console.log(`K1 ${JSON.stringify({ tz: process.env.TZ || "", once: { today: before.today, month: before.month, balance: before.balance, bank: before.bank.today }, sonra: { today: afterCash.today, month: afterCash.month, balance: afterCash.balance, bank: afterCash.bank.today } })}`);
+    // 2.5.2 D4c TUR 4 — İş 5 (K1 kök): Genel Bakış'ın geçici ikinci sorgusu kalktı — bu değer artık Kasa / Banka özetinin KENDİSİNDEN (bank/money-lines.mjs summary 'Bugün'); eski özetle
+    // (süzgeçsiz 'Bugün') bu satır 50.250 verir — kırmızı (kanıt d4c4-eski-k1-blok-yok).
     assert.deepEqual(afterCash.today, { in: 250, out: 0 }, "Bugün Giriş devir açılışını (50.000) saymaz");
     assert.deepEqual(afterCash.month, before.month);
     assert.equal(afterCash.balance, 50250);
