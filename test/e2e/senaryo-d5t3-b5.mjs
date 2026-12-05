@@ -161,6 +161,9 @@ async function sirketlerOzeti(s, name) {
   );
 }
 async function ekranlar(s, name, tag) {
+  // Ana sayfadan başlanır (önceki tur Yönetim'de bitmiş olabilir; Rapor Merkezi ana sayfadadır).
+  await fresh(s.page, `${s.BASE}/`);
+  await s.page.waitForFunction(() => Boolean(window.HOF?.reportCenter?.open), null, { timeout: 60000 });
   const acik = await rapor(s.page, "acik-faturalar");
   await s.page.screenshot({ path: path.join(OUT, `${tag}-acik-faturalar.png`) });
   const yas = await rapor(s.page, "alacak-yaslandirma");
@@ -173,13 +176,16 @@ async function ekranlar(s, name, tag) {
   return { acik, yas, pulse, ozet };
 }
 const satirIcerir = (satirlar, ...parcalar) => satirlar.find(cells => parcalar.every(part => cells.join(" | ").includes(part))) || null;
-const sutun = (r, ad, cells) => (cells ? cells[r.basliklar.indexOf(ad)] ?? "" : "");
+// Başlıklar ekranda büyük harfle (CSS) okunur: karşılaştırma Türkçe büyük harfle.
+const sutun = (r, ad, cells) => (cells ? cells[r.basliklar.map(head => head.toLocaleUpperCase("tr-TR")).indexOf(ad.toLocaleUpperCase("tr-TR"))] ?? "" : "");
 
 try {
   // ---------- (A) bugün 05.01.2027: B5 verisi + alıştan iade; devirden önce ve sonra ----------
   const A = await kur("2027-01-05T10:00:00+03:00", "a");
   const { api, co } = await girisVeSirket(A, "B5 Şirketi");
   const post = (label, url, body) => must(label, api.post(at(url, co), body));
+  // b5Verisi ÖNCE: iade belgesi satış serisinden numara alır (FIS…); satış faturası 12.12, iade 15.12 — numara / tarih sırası uyuşur.
+  await b5Verisi(api, co);
   const iadeTed = (await post("iade tedarikçisi", "/api/workspace/accounts", { name: "İade Tedarikçisi", type: "supplier" })).id;
   const alis = await post("iade edilecek alış", "/api/workspace/invoices", { kind: "purchase", number: "IAD2026000000007", accountId: iadeTed, issueDate: "2026-12-05", lines: [{ name: "Parça", qty: 2, unitPrice: 100, discountRate: 0, vatRate: 20 }], payment: { cash: [], cheques: [], endorse: [], rest: "open", dueDate: "2027-02-05" }, force: true });
   const alisId = alis.invoice?.id || alis.id;
@@ -187,7 +193,6 @@ try {
   const satirId = (detay.invoice || detay).lines?.[0]?.id;
   const iade = await post("alıştan iade", "/api/workspace/invoices", { kind: "purchase_return", originalId: alisId, issueDate: "2026-12-15", lines: [{ originLineId: satirId, qty: 1 }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true });
   const iadeNo = (iade.invoice || iade).number || "";
-  await b5Verisi(api, co);
   const once = await ekranlar(A, "B5 Şirketi", "a1-devirsiz");
   const done = await takas(api, { company: co });
   ok(done.job.state === "done", `002 devri tamam (${done.job.state} ${JSON.stringify(done.job.nedenler || []).slice(0, 300)})`);
@@ -209,8 +214,16 @@ try {
     ok(r.satirlar.filter(cells => cells.join(" | ").includes("TDR2026000000042")).length === 1, `${tag}: alış kalemi bir kez`);
     gozlem(`iade-satiri-${tag}`, satirIcerir(r.satirlar, "İade Tedarikçisi") ? r.satirlar.filter(cells => cells.join(" | ").includes("İade Tedarikçisi")) : null);
   }
-  ok(JSON.stringify(once.acik.satirlar) === JSON.stringify(sonra.acik.satirlar), "Açık Faturalar satırları devirden önce = sonra (iade dahil)");
-  ok(JSON.stringify(once.acik.toplam) === JSON.stringify(sonra.acik.toplam) && JSON.stringify(once.acik.ozet) === JSON.stringify(sonra.acik.ozet), `Açık Faturalar toplam / özet önce = sonra (${JSON.stringify(sonra.acik.ozet)})`);
+  // İade görmüş alış (K'den önce 240 → iade 120 → açık 120): D4c TUR 3'ün BİLİNEN SINIRI ('Fatura Tutarı' devredilen tutardır) ekranda da görünür — devirsiz 240 / 120,
+  // devirli 120 / 120; Kalan, vade, gecikme ve dilim AYNI. Bu satır dışındaki bütün satırlar ve özet birebir; TOPLAM Borç'un yalnız Fatura Tutarı 120 eksik (960 → 840).
+  const iadeOnce = satirIcerir(once.acik.satirlar, "IAD2026000000007");
+  const iadeSonra = satirIcerir(sonra.acik.satirlar, "IAD2026000000007");
+  ok(Boolean(iadeOnce) && sutun(once.acik, "Fatura Tutarı", iadeOnce) === "₺240,00" && sutun(once.acik, "Kalan", iadeOnce) === "₺120,00", `devirsiz iade görmüş alış: Fatura Tutarı 240, Kalan 120 (${JSON.stringify(iadeOnce)})`);
+  ok(Boolean(iadeSonra) && sutun(sonra.acik, "Fatura Tutarı", iadeSonra) === "₺120,00" && sutun(sonra.acik, "Kalan", iadeSonra) === "₺120,00", `devirli iade görmüş alış: Fatura Tutarı 120 (BİLİNEN SINIR: devredilen tutar), Kalan 120 (${JSON.stringify(iadeSonra)})`);
+  const fTutarSiz = (r, rows) => rows.map(cells => cells.filter((_, i) => i !== r.basliklar.map(head => head.toLocaleUpperCase("tr-TR")).indexOf("FATURA TUTARI")));
+  ok(JSON.stringify(fTutarSiz(once.acik, once.acik.satirlar)) === JSON.stringify(fTutarSiz(sonra.acik, sonra.acik.satirlar)), "Açık Faturalar satırları (Fatura Tutarı dışında) devirden önce = sonra (iade görmüş alış dahil)");
+  ok(JSON.stringify(once.acik.satirlar.filter(cells => cells !== iadeOnce)) === JSON.stringify(sonra.acik.satirlar.filter(cells => cells !== iadeSonra)), "iade görmemiş satırlar Fatura Tutarı dahil birebir");
+  ok(JSON.stringify(fTutarSiz(once.acik, once.acik.toplam)) === JSON.stringify(fTutarSiz(sonra.acik, sonra.acik.toplam)) && JSON.stringify(once.acik.ozet) === JSON.stringify(sonra.acik.ozet), `Açık Faturalar Kalan toplamları ve özet önce = sonra (${JSON.stringify(sonra.acik.ozet)})`);
   ok(sonra.acik.ozet.join(" ").includes("800,00") && sonra.acik.ozet.join(" ").includes("Açık Borç"), `devirli Açık Alacak 800 görünür (${sonra.acik.ozet.join(" ")})`);
   // Alacak Yaşlandırma: müşteri 1.000 = fatura 800 + Faturasız 200; önce = sonra.
   const yasSonra = satirIcerir(sonra.yas.satirlar, "Açık Faturalı Müşteri");
