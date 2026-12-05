@@ -266,6 +266,34 @@ Kötüleşen yol yok (en büyük ek: Sıfırla'da +2 × 1,7 ms). 001 ön denetim
 - `docs/kanit/2026-12-05/d5t2/ekran-yenile-ist/`, `ekran-v251-ist/` — ekran görüntüleri (bakıldı); NY ve devirsiz görüntüleri yalnız `$S/d5t2/ekran-ny/`, `ekran-v251-ny/`, `ekran-devirsiz-ny/` (depoya alınmadı — boyut; §3'teki 'ekran/' yolu bu iki klasör demektir).
 - `mutasyon-ist.txt`, `mutasyon-ny.txt`, `hiz-olcum.txt`; betikler `kos.sh`, `mutasyon.py`, `mutkur.sh`, `mutkos.sh`, `nyzincir.sh`, `komsu-e2e.sh`, `komsu-zincir.sh`, `olc-d5t2.mjs`.
 
+## 19. TARAMA — KOMŞULAR (ders 10, 58; liste `test/` taramasından: bu turda değişen istemci dosyalarını — hof-devir, hof-sessions, hof-core / boot, hof-accounts, hof-invoices, hof-report-center, admin, çek kartı — ya da onların seçicilerini / iletilerini okuyan testler)
+
+Birim (39 dosya, `--test-concurrency=2`; dal ucu a93112e): IST 610/610, NY 610/610 (ilk IST koşusu 3e4733021'de 608/610 — yazım düzeni + lisans tarayıcısı; f876749e0 ile düzeldi). Dosyalar: banka-210-arayuz-hareket, banka-210-arayuz, banka-220-kredi-karti-metin, banka-alt-hesap-aciklama, birlesik-tur3-yaris-250, defter-turu-c4, devir-d5-saf, devir-d5t2-saf, disa-aktarim-dugmeleri, ebelge-240-bitis-turu, ebelge-244-secilenleri-gonder, esmm-acik-244, form-izolasyon, gg243-cekirdek-kaynak, gg243-dar-kontrol-gonderim, gg243-dar2-gonderim, gg243-gonderim, hakem-k7-kmh, hiz-243-hesap-defter, inceleme-226, iz1-sayfa-pencere, kalan-metin-246, kapi-para-245, liste-kapisi-daha-fazla, netten-brute-244, personel-ozluk-244, rapor-230-iz5, raporlar-224, s231-cek-pencere-metni-250, static, tablo-hucre-bicim, tyk-api-250, tyk-birlesik8-ekranlar-250, uiux-244-ux9, + tarayıcılar yazim-duzeni, lisans-servisi-izolasyonu, platform-tasinabilirlik, ci-kapi-listesi, kanit-araci.
+
+Uçtan uca (dal ucu 700f74f — istemci kodu f876749e0'dan beri değişmedi; `komsu-zincir.sh`, dört ≤ 30 dk parça):
+
+| Senaryo | Neden komşu | IST | NY |
+|---|---|---|---|
+| `senaryo-d5t2-yenile` | bu tur (ikinci onay cümlesi değişti) | 72/72 (55 sn) | 72/72 (50 sn) |
+| `senaryo-d5-devir-252` | D5 TUR 1 sihirbaz / arşiv kipi (hof-devir, hof-sessions) | 76/76 (41 sn) | 76/76 (40 sn) |
+| `senaryo-d5-devirsiz-dom-252` | D5 TUR 1 devirsiz DOM (Rapor Merkezi notu) | **BELİRSİZ** → yeniden koşu §19a | 7/7 (15 sn) |
+| `senaryo-d5-v251-devir-252` | 2.5.1 verisinde arşiv (çek künyesi, seçici) | 17/17 (73 sn) | 17/17 (11 sn) |
+| `senaryo-220-yedek` | Yedekler sekmesi (devir yedeği başlığı) | 38/38 (11 sn) | 38/38 (11 sn) |
+| `senaryo-225` | Şirket Verisini Sıfırla (admin.js iletisi) | 57/57 (31 sn) | 57/57 (33 sn) |
+| `senaryo-221` | şirket seçici / yönetim (hof-companies) | 28/28 (6 sn) | 28/28 (5 sn) |
+| `sirket-canli-yetki-244` | yetkisiz kullanıcı şirket listesi (arsiv-bilgi) | 8/8 (123 sn) | 8/8 (3 sn) |
+| `senaryo-217` | sayfa şeridi / '+ Sayfa' (hof-sessions) | 65/65 (82 sn) | 65/65 (77 sn) |
+| `senaryo-tahsile-ver-220` | çek kartı künyesi | 140/140 (83 sn) | 140/140 (77 sn) |
+| `senaryo-kdv-kayitsiz-atlama-252` | KDV Özeti (Rapor Merkezi notu) | 22/22 (16 sn) | 22/22 (15 sn) |
+| `senaryo-banka-210` | banka hareketleri / çek tahsil fişi | 429/429 (297 sn) | 429/429 (310 sn) |
+| `senaryo-ux18-244` | Kapatılacak Fatura seçicisi (çek / senet tahsilatı) | 27/27 (12 sn) | 27/27 (13 sn) |
+| `senaryo-supheli-230` | tahsilat seçicisi + şüpheli alacak cümlesi | 67/67 (38 sn) | 67/67 (41 sn) |
+| `senaryo-211` | yazım düzeni ekran gezintisi | 59/59 (89 sn) | 59/59 (99 sn) |
+| `senaryo-whatsapp-gonder-248` | hof-core / hof-workspace istek sarmalayıcısı (oturum kipi eki) üzerinden giden uzun ekran yürüyüşü | 189/189 (76 sn) | 189/189 (89 sn) |
+| `senaryo-kdv-mahsup-sonrasi-251` | KDV Özeti / mahsup düğmesi | 57/57 (28 sn) | 57/57 (31 sn) |
+
+IST'deki BELİRSİZ: koşu yük kilidinde (başka bir işin ölçüm kilidi; `yuk-kilit.sh`) bekledi, süre sınırı (900 sn) kilit beklemesini de saydı — günlük boş, ekran görüntüsü yok, kanit kaydı yazılmadı; test HİÇ başlamadı (NY aynı kodda 15 sn'de 7/7). Ders 55 gereği yalnız o adım yeniden koşuldu (§19a).
+
 ## 20. CI LİSTESİNE EKLENECEK (ci.yml'ye dokunulmadı — YAZILMAZ listesinde; ci-kapi-listesi yeşil kaldı)
 
 | Dosya | CI'ye uygun mu | Not |
