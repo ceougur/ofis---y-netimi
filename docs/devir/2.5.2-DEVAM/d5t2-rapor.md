@@ -141,3 +141,61 @@ Ekran görüntüleri (bakıldı = açılıp okundu): `$S/d5t2/ekran-ist/` (yenil
 | 001 | 001 devirli | açık bırakan kod: düğme açık |
 | C1 | Denetle stopped | İleri açık (M7 ÖLDÜ) |
 | '+ Sayfa' | veri sayfalı 002 (pozitif denetim: çalışma yılında VAR) | arşivde / oturumda gösteren kod (M8 ÖLDÜ) |
+| 2.5.1 verisi | v2.5.1'in gerçek koduyla 002'ye girilen veri | göçü bozan kod: göçten sonra Ege ≠ 2.100; künyeyi yeni yılın fişinde arayan: künye boş |
+
+## 10. KURU BİRLEŞİM (`git merge-tree --write-tree HEAD <hedef>`, dal ucu 3e4733021 iken)
+
+| Hedef | Uç | Sonuç | Örtüşen dosya |
+|---|---|---|---|
+| `claude/epic-thompson-w0lc2l` (çalışma dalı) | e4e828325 | ÇAKIŞMASIZ (ağaç 803c31f5e) | taban sonrası çalışma dalında `client/`, `server/`, `test/e2e/` değişikliği YOK |
+| `origin/claude/ajan-252-kilit4b3` | fa2172cd2 | ÇAKIŞMASIZ (ağaç e76a5e4ab) | istemci örtüşmesi yok; kilit4b3 sunucuda `routes/invoices.mjs`, `routes/ledger.mjs`, `lib/obligation-queue.mjs`, `lib/ledger-snapshots.mjs`, `lib/devir/plan-reader.mjs` değiştiriyor — bu turun e2e'leri (mahsup geri al / yeniden, devir kalemine tahsilat, Sıfırla kilidi) birleşik ağaçta yeniden koşulmalı (§13 komut) |
+| `origin/claude/ajan-252-hiz20` | a00fc426a | ÇAKIŞMASIZ (ağaç c20a1c905) | istemci / e2e örtüşmesi yok |
+
+## 14. BAŞ MİMAR KARARI GEREKİYOR
+
+1. YAZAR sınırının DIŞINDA iki tek satır (ikisi de istemde istenen davranış için zorunlu; başka yol yok): `client/assets/hof-accounts.js` — Cari Tahsilat / Ödeme penceresinin Kapatılacak Fatura seçeneklerine
+   `.concat(HOF.invoices.devirKalemSecenekleri?.(data) || [])` (satırları hof-invoices.js kurar; devirsiz dosyada boş dizi → DOM aynı, devirsiz e2e kanıtı); `client/assets/hof-report-center.js` — notun
+   `!kdv &&` koşulu kaldırıldı (KDV Özeti de ortak notu alır). Onay ya da başka dosyaya taşıma kararı.
+2. İkinci onay kutusunun cümlesi değişti: "Beyan dönemi geçmiş yılın düzeltilmesini onaylıyorum" → "Beyan dönemi geçti; düzeltmeyi yine de onaylıyorum" (yazim-duzeni taraması cümleyi ad sandı; onay kutusu
+   metni anayasaya göre cümledir — tarayıcının SENTENCES listesi YAZAR sınırında değil). Metin onayı.
+3. 001'de Devri Yenile'nin pasif nedeni, Durum açılışında yan etkisiz ön denetim isteğinden (`POST /api/admin/devir/yenile {uyari:false}`) okunur — 001 ve arşivi varken sayfa başına +1 istek. Sunucu durum
+   yanıtında "yenilenebilir mi + neden" verirse (D4c TUR 3'E (1)) bu istek kalkar.
+
+## 15. 'D4c TUR 3'E' ve 'D4a TUR 14'E' (sunucu ihtiyaçları)
+
+D4c TUR 3'E:
+1. `GET /api/admin/devir/archives` (ya da durum) satırında `yenilenebilir: bool` + `yenileRed: {baslik, neOldu, neden, neYapmali, nereye}` — gerekçe: 001'in pasif nedeni için ön denetim isteği atılmasın; örnek
+   `{year:"2026", companyId:"sirket-001", yenilenebilir:false, yenileRed:{kod:"yenile:yenile-001", …}}`.
+2. `cakisma[]` satırına `cariAd`, `belgeNo` (kalemin faturası) — gerekçe: tabloda bugün yalnız tarih / tür / tutar; kullanıcı hangi cari ve fatura olduğunu Nereye'den bulmak zorunda.
+3. Önceki Devir Raporlarının içeriği (`GET /api/admin/devir/rapor?…&onceki=<ad>`) — bugün yalnız ad / sayı ("1 rapor arşivde saklı").
+4. Mahsup Et'te devir kalemi (`GET /api/workspace/invoices/:id/offsets` listelemiyor, `POST …/offsets` karşı belge olarak kabul etmiyor) — seçicideki kalemle tutarlılık.
+5. (GÖZLEM) 001 ret cümlesinin "Ne Oldu"su "devri yenilenmek istendi" — düğme pasifken (kullanıcı henüz istemedi) okunuşu tuhaf; durum alanı (1) gelince ekran yalnız `neden`i gösterebilir.
+
+D4a TUR 14'E:
+1. KDV Özeti'nde "önceki yıllarda mahsupsuz ay vardı" BİLİNEN FARK koşulu / metni rapor yanıtında yok → ekran cümleyi göstermedi (koşulsuz gösterilmez; M5 bu koşulsuzluğu yakalıyor).
+2. `POST /api/companies/:id/reset` yanıtında `kilit: {onceki, sonraki, devirTabani}` — istemci bugün önce / sonra iki ayrı kilit okuması yapıyor (+2 istek); alanlar gelince saf işlev onları kullanır (saf testte hazır).
+3. (GÖZLEM, doğrulanmadı) Arşivdeki dönemde KDV Özeti'nde "KDV Mahsup Fişi Oluştur" düğmesi açık görünüyor (11-kdv-not); sunucunun Aralık 2026 isteğine yanıtı bu turda DENENMEDİ.
+
+## 16. GÖZLEM (İş 7 — ekran görüntülerine bakıldı)
+
+1. 05 / 08: oturum ve arşiv kipinde Anlık Durum kartı "canlı · 10:00" yazıyor; arşivde "canlı" sözcüğü yanıltıcı olabilir (bu turun kapsamı değil — SONRAKİ SÜRÜME).
+2. 14: 001'in pasif nedeni "İlk şirketin (001) devri yenilenmek istendi." ile başlıyor (sunucunun neOldu'su) — §15 D4c (5).
+3. 11: arşivdeki dönemde "KDV Mahsup Fişi Oluştur" açık — §15 D4a (3).
+4. 17 / v251-08: Dönülecek Yedek başlığındaki saat (05.12.2026 06:00) yedeğin duvar saatidir; testte sahte saat 05.01.2027 olduğundan ikisi farklı (gerçek kurulumda aynı gün) — test ortamı farkı, hata değil.
+5. 13b: çakışma tablosunda sayılar sağa dayalı, "Neden" sütunu Türkçe; cari / belge adı yok (§15 D4c (2)).
+6. 10: seçenek metni "Arşiv 2026 · FIS2026000000002 · 20.12.2026 · Kalan ₺600,00" — devirsiz seçeneklerle aynı açılır liste, yazı aynı.
+7. 16: Sıfırla iletisi tek satırlık bildirimde; kilit cümlesi sonda, okunaklı.
+8. NY'de oturumun son anı "04:00'e kadar" (yönelme eki saat okunuşuna göre doğru).
+
+## 18. KILAVUZ METNİ ÖNERİSİ (tek parça; kılavuza dokunulmadı)
+
+**Devri Yenile — geçen yılı devirden sonra düzeltmek**
+Devirden sonra geçen yılda bir yanlış fark ettiyseniz (ör. Aralık faturasının tutarı) devri geri almadan düzeltebilirsiniz:
+1. Yönetim › Yıl Sonu Devri'nde son devrin satırında **Devri Yenile**'ye basın.
+2. Uyarıyı okuyun, düzeltmenin nedenini **Gerekçe**'ye yazın ve onay kutusunu işaretleyin; **Başlat**'a basın. Yıllık beyan dönemi geçtiyse ikinci onay da istenir — mali müşavirinize danışın.
+3. **Düzeltme Ekranlarını Aç** ile geçen yılın kayıtları açılır (üstte "Devir Düzeltme Oturumu" şeridi). Fatura, cari, kasa, stok, çek / senet, taksit, banka ve KDV mahsup kayıtlarını düzeltin.
+4. Bitirince şeritteki **Bitir**'e basın. Yeni yılın açılış bakiyeleri düzeltilmiş hâle göre yeniden kurulur; Devir Raporu yenilenir, önceki rapor saklanır.
+5. Vazgeçerseniz **Vazgeç**'e basın; hiçbir şey değişmez. Oturum ekranda yazan saate kadar açık kalır, bitirilmezse kendiliğinden kapanır ve düzeltmeler uygulanmaz.
+Yeni yılda bir tahsilat ya da ödeme geçen yılın faturasına bağlıysa ve düzeltme o faturayı bağlı tutarın altına indiriyorsa yenileme durur; ekranda hangi kaydın engel olduğu ve ne yapmanız gerektiği yazar.
+İlk şirketin (001) devri yenilenemez; düzeltme için Devri Geri Al ya da yeni yılda düzeltme kaydı kullanılır.
+Yeni yılda tahsilat / ödeme girerken **Kapatılacak Fatura**'da geçen yılın açık faturaları "Arşiv 2026 · …" diye listelenir; kapatmak istediğinizi seçin.
