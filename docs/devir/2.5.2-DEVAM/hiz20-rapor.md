@@ -107,3 +107,36 @@ Not: bu betik histogramı aşama sınırında sıfırlar (yukarıdaki düzeneği
 
 ## 6. TESTLER, KOMŞULAR, TARAMA
 (doldurulacak — koşu sürüyor)
+
+## 7. KULLANICIYA SORULMALI
+S-HIZ20-1 — 1 M para satırında devir süresi (kabul (b), hız bütçesi ürün kararı; ders 43 değil ama 5 dk yetkisi YOK — görev metni).
+Durum: bu ortamda ölçülemedi (bellek / disk); 100 bin ölçümünden tahmin ~7,7–10,7 dk (bütçe 5 dk). Süre ana iş parçacığında DEĞİL — iş parçacığında (ekran ve öbür
+kullanıcılar donmaz; ilerleme çubuğu akar). Sürenin büyük kalemleri (100 bin): devir iş parçacığının planı ön izlemeyi YENİDEN koşuyor (~14–16 sn, toplamın ~%25'i),
+değişmez denetimleri + rapor (~15–16 sn), ön izleme (~14 sn), arşiv (~7 sn).
+- A) Bütçe 5 dk kalsın; H2'de (ya da ayrı hız turunda) iki yapısal kısaltma denensin: (1) devir iş parçacığı ön izlemenin planını yeniden hesaplamak yerine ön izlemenin
+  sonucunu kullansın (veri sürümü aynıysa; ~%25), (2) arşiv / yeni yıl değişmez denetimleri paralel iş parçacığında (~%15–20). Tahmini 1 M: ~5–6 dk — yine sınırda;
+  1 M ölçümü büyük bellekli ortamda (GitHub Uzun Doğrulama koşucusu 16 GB) yapılır. Bedeli: plan / değişmez yoluna dokunur (para çekirdeğine yakın — dar kontrol + kâhin).
+- B) (ÖNERİ) 1 M için bütçe 10 dk olsun (ilerleme çubuğu ve 'ne kadar sürer' tahmini zaten gösteriliyor; devir yılda bir kez, bakım kipinde); 1 M ölçümü son adayda
+  Uzun Doğrulama'da bir kez yapılır, 10 dk'yı aşarsa A'ya dönülür. Yaygın programlarda (Logo / Mikro devir sihirbazları) büyük veride devir dakikalar sürer — bu bilgi
+  belgesinden doğrulanmadı, dayanak diye yazılmaz.
+- C) Uç durum böyle kalsın (BİLİNEN SINIR olarak yazılır): 1 M satırlı müşteri yok sayılır; 100 bin ölçümü (~1 dk) kabul edilir.
+
+## 8. BAŞ MİMAR KARARI GEREKİYOR
+1. ÖNERİ YAMASININ DOSYALARI: `routes/devir.mjs` YAZILMAZ listesinde; `lib/devir/devir-backups.mjs` ve `lib/company-backups.mjs` HİÇBİR listede değil — kodlanmadı,
+   yalnız yama olarak bırakıldı. H2'de uygulanır mı (kabul (a)'nın üç büyük durması ancak yamayla kapanıyor)? Yama `git apply --check` ile bu dalın ucuna temiz uygulanır.
+2. 'Sonuç + özet' aşaması (taban 23–42, sonra 25–52 ms; bütçe sınırında): `hashFile` (archives.mjs, YAZILMAZ) 583 MB'ı ana iş parçacığında 1 MB'lık parçalarla
+   okuyor. Seçenek: özeti devir iş parçacığında (dosyayı yazan yerde) almak ya da `createBackupInWorker` gibi bir `hashFileInWorker` (lib/devir/hiz-… yeni dosya).
+   Kodlanmadı (çağıran YAZILMAZ dosyada; gürültü sınırında — 12 koşunun 1'i bütçe üstü).
+3. offsetReservations (plan-reader.mjs) — KAPSAM DARALTMA gereği DOKUNULMADI; bu hız işi o işlevi GEREKTİRMEDİ (ölçülen durmaların hiçbiri plan-reader'da değil: plan
+   iş parçacığında, olay döngüsü ≤ 18 ms).
+4. Devir iş parçacığının planı ön izlemeyi yeniden koşması (~14–16 sn / 100 bin): ön izleme sonucunu yeniden kullanmak kabul (b) için en büyük kazanç; ama 'ön izlemeden
+   sonra veri değişmedi' güvencesi (veri sürümü) ve plan-worker / devir-worker sözleşmesi değişir — S-HIZ20-1 A seçilirse ayrı tasarım notu.
+
+## 9. H2 GÖREV LİSTESİ (öneri yaması uygulanırsa)
+1. `yama-uclar.patch`'i bu dalın ucuna uygula (`git apply docs/kanit/2026-12-05/hiz20-oneri/yama-uclar.patch`); değişen işlevler 2. bölümün tablosunda (taban satırlarıyla).
+2. Uç eşdeğerlik betiğini (`hiz20-oneri/devir-hiz-uc-esdeger.mjs`) kalıcı teste çevir (ör. `test/devir-hiz-uc-esdeger.test.mjs`): iki kopya yerine bayt kipli / kipsiz
+   karşılaştırma için routes'a test kancası gerekmez — ön izleme gövdesi birim testte bayt bayt denetli; uçta ret iletileri, kuru koşu, yedek içeriği, takas, Geri Al ön bilgisi.
+3. `test/devir-d4on-yedek-tasima-251.test.mjs` node:fs `renameSync`'i ANA iş parçacığında sarıyor — yamada VACUUM INTO iş parçacığında ama taşıma (`moveRetry`) hâlâ
+   ana iş parçacığında mı, denetle (komşu koşusu bölüm 6'da).
+4. Ölçüm: `bash hiz-parca.sh` düzeniyle önce / sonra × 3 (`hiz20-olcum/` betikleri).
+5. Kılavuz değişmez (kullanıcıya görünen davranış yok).
