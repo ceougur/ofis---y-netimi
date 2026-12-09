@@ -1,19 +1,196 @@
-# KTA-HAZIR — DEVİR KOD TURU A: İş 9 (Mahsup Et devir kalemi) + KS36-2 (bakiyesi 0 carinin türü) — RAPOR TASLAĞI (adım adım; son hâli ajanın son iletisi)
+# KTA-HAZIR — DEVİR KOD TURU A: İş 9 (Mahsup Et devir kalemi) + KS36-2 (bakiyesi 0 carinin türü) — RAPOR
 
 Taban: t252-d2b = fdc1f9dd8 (doğrulandı: `git log --oneline -1` → fdc1f9dd8 "2.5.2: DALGA 2 birleşimi adayı …"). Yedek dalı: claude/ajan-252-kta-hazir.
 Ortam (başlangıç 09.12 ~14:22 UTC): yük 2,01 / 4 çekirdek, bellek boş 15 GB, disk boş 53 GB.
 
-SÜREN KOŞU: mutant parça 1 (İş 9: M9-2, M9-3, M9-3b, M9-4; /dev/shm/kta-hazir-eski; çıktı not defteri kta-hazir/mut-p1.log, kanıt kta-hazir/kanit-mut) — 09.12 ~14:58 UTC başladı.
+SÜREN KOŞU: komşu parça 1 (UTC; 97 dosya, --test-concurrency=3; çıktı not defteri kta-hazir/komsu-p1-utc.log) — 09.12 ~15:20 UTC başladı.
 
-## İLK SONUÇLAR (adım adım; bölümler aşağıda tamamlanır)
-- Kod + test commit 0c78edff6; kanıt commit 96ad6e77a (docs/kanit/2026-12-09/kta-hazir-{yeni,eski}-{UTC,Europe_Istanbul}.{json,log}).
-- Yeni kod: 4 yeni test dosyası 17/17 GEÇTİ, iki TZ (UTC + Europe/Istanbul). Koşu iş ağacında commit'ten hemen önce (json'da 'commit e3781f5 +3 değişmiş dosya'); içerik 0c78edff6 ile AYNI.
-- Taban (t252-d2b kodu + yeni testler, /dev/shm/kta-hazir-eski): 13/17 BAŞARISIZ, iki TZ, beklenen nedenlerle (İş 9: Mahsup kaydı 200 ama alış faturası açık — '{"acik":600,"odenen":0,"durum":"overdue","kapatan":[]}';
-  KS36-2: işaret kümesi '[]', devirli Z tür değiştirme 200 'customer → supplier'; v2.5.1 verisinde ikisi de; Yenile / Geri Al'ın devirden sonra / Yenile adımları alış [600, 0]).
-- YENİ BULGU (tabanda da aynı, bu turun değişikliğinden bağımsız — sonda tabanda ve yeni kodda aynı sayıyı verdi): devirli Açık Faturalar'da devir satış kaleminin Kalan'ı, aynı carinin
-  yeni yıldaki AÇIK alış faturasıyla (Mahsup olmadan) düşüyor — ≤K satış 1.200 + 05.01 alış 600: devirsiz Açık Alacak 1.200 / Açık Borç 600; devirli Açık Alacak 600 / Açık Borç 600.
-  Kalem Kalan'ı NET görünümden (karar (5)) okunuyor, devirsiz fatura durumu görünümünden. Dosya sınırı dışı (lib/devir/open-items.mjs, routes/invoices.mjs) → SONRAKİ DEVİR TURUNA.
-- YENİ BULGU (tabanda da): devirli dosyada ≤K hareketli, bakiyesi 0 cari SİLİNEBİLİYOR (200); devirsiz eşinde 409 account-has-movements. Bu turun kapsamı değil (silme yolu) → SONRAKİ DEVİR TURUNA.
+## 1. DEĞİŞEN DAVRANIŞLAR (önce → sonra)
+1. **İş 9 — devirli dosyada Mahsup Et (BM-D4C4-9 = A).** Önce: yeni yılın faturası ≤K faturanın devir kalemiyle (Mahsup penceresinde 'Borç Yaz' / 'Alacak Yaz' satırı) mahsup edilince
+   kayıt 200 dönüyor, Mahsup satırı yazılıyor, ama fatura AÇIK kalıyordu (açık 600 / ödenen 0 / kapatan yok; devirsiz eşinde 0 / 600 / [Mahsup 600]). Sonra: fatura devirsiz eşiyle AYNI
+   kapanır (tam, kısmi, ikinci Mahsup, silince yeniden açılma, ters yön satış ↔ ≤K alış, K+1 kilidi; bakiye ve 120 değişmez — zaten doğruydu). Olağan (devir olmayan) Borç Yaz / Alacak Yaz
+   satırıyla Mahsup AYNEN.
+2. **KS36-2 — devirli dosyada bakiyesi 0 carinin türü (S-KS35/KS36-2 = A, "reddedilir — devirli = devirsiz").** Önce: devredilen yılda (≤K) hareketi olup K bakiyesi 0 olduğu için devir
+   satırı almayan cari yeni yılda Müşteri ↔ Tedarikçi değiştirilebiliyordu (200; devirsiz eşinde Dönem Kilidi K ile 409 period-locked). Sonra: 409 `devir-account-type`, MEVCUT cümle AYNEN:
+   "Sıfır Bakiyeli Cari carisinin devredilmiş 2026 yılında (31.12.2026 ve öncesi) kaydı var; 2026 yılı 31.12.2026 tarihinde yıl sonu devriyle arşive ayrıldı ve cari Müşteri türüyle
+   devredildi. Tür Tedarikçi olursa bu carinin 2026 kayıtları ana defterde başka bir cari hesabına geçer ve arşivdeki 2026 kapanışıyla eşleşmez. Yapılacaklar: (1) Bu carinin türünü
+   değiştirmeyin; farklı türde çalışacaksanız yeni bir cari açın. (2) Türün 2026 yılında da farklı olması gerekiyorsa yönetici Yıl Sonu Devri'nden devri geri alıp türü düzelttikten sonra
+   yeniden devretmeli. Gidilecek yer: Cari. Verileriniz değişmedi."
+   Değişmeyen: devirsiz 409 period-locked ("Bu carinin 31.12.2026 ve öncesinde (kapatılmış dönem) hareketi var; cari türü değiştirilemez. Kapanmış dönemin mizanı değişirdi. Gerekirse
+   yönetici dönem kilidini açmalı."); hiç hareketsiz cari ve ilk hareketi K'den sonra olan cari iki dosyada 200; bakiyeli cari (devir satırı alan) 409 açılış bakiyesi cümlesiyle AYNEN;
+   cari silme / Silinenler'den geri yükleme / kilit izi (movedThrough, lockedSince) AYNEN.
+3. **Devir verisinde yeni iz.** Devir (ve Devri Yenile) yeni yıl dosyasına, bu carilerin her biri için arşiv başvurusu satırı yazar (archive_refs: src_table 'accounts', field 'type',
+   year 'YYYY', doc_no '', archive_id ''; kimlik `<çalışma>:accounts:<cari>:type`). Para / defter satırı DEĞİL; bakiye, mizan, rapor değişmez. Devri Geri Al'da eski yıl dosyası AYNEN
+   (işaret yok); Yenile eski çalışmanın işaretini siler, yenisi tek yazılır.
+
+## 2. DEĞİŞEN DOSYALAR (dosya sınırı içinde)
+- `server/lib/obligation-queue.mjs` — YALNIZ '0: Mahsup Et' döngüsünün karşı belge araması (1 satır + 3 satır not): `counter_type = 'entry'` iken önce `line:<kimlik>`, bulunamazsa ve kimlik
+  devir fatura kalemi biçimindeyse (`/^devir-\d{4}-kalem-inv:/`, modülde zaten tanımlı DEVIR_INVOICE_ITEM) `inv:<kimlik>`. 'invoice' dalı AYNEN.
+- `server/lib/devir/apply.mjs` — YALNIZ cari döngüsünün ardında '1b' bloğu (tür işareti; plan `ny.cariler`'den cari başına toplanır: borcMinor ya da alacakMinor ≠ 0 VE hiç satır yok →
+  işaret; çok hesaplı caride tek işaret). Yazım 9b adımının mevcut `archiveRefs` → INSERT OR REPLACE yolundan. pruneNewYear ve POS blokları DOKUNULMADI.
+- `server/routes/accounts.mjs` — YALNIZ tür reddi: yeni `devirTypeMarked(cari)` (tablo yoksa false) ve `assertTypeDevirBase` koşuluna `|| devirTypeMarked(previous.id)`. movedThrough DEĞİŞMEDİ.
+- `server/lib/migrations.mjs` — DEĞİŞMEDİ (göç 65 GEREKMEDİ: archive_refs göç 59'dan beri var, alanları yeterli; tablo yoksa okuyucu false döner).
+- Yeni testler: `test/devir-kta-is9-mahsup.test.mjs`, `test/devir-kta-ks362-tur.test.mjs`, `test/devir-kta-yenile-geri-al.test.mjs`, `test/devir-kta-v251.test.mjs`;
+  fikstür `test/fixtures/kta-v251/` (destekofis.sqlite.gz + v251.json + üretici uret.mjs.txt — v2.5.1'in GERÇEK koduyla, `git archive v2.5.1`, API'den üretildi; şema sürümü 54).
+
+## 3. TARAMA
+### 3a. İş 9 — Mahsup'un karşı belge araması kimleri etkiler
+- Değişen satır yalnız kuyruğun (lib/obligation-queue.mjs queueOnce) girdisini okur; yazım yolu (routes/invoices.mjs Mahsup kaydı / silme) DEĞİŞMEDİ.
+- `inv:` anahtarı kuyrukta yalnız iki yerde kurulur (obligation-queue.mjs 243 ve 706): fatura satırı `inv:<fatura>` ve devir fatura kalemi `inv:<devir-YYYY-kalem-inv:…>` (devirKey). Devir
+  fatura kaleminin `line:` anahtarı YOKTUR. Bu yüzden olağan satırın `line:` araması önce gelir ve aynen bulunur; ikinci arama yalnız devir kalemi için çalışır.
+- Okuyanlar (aynı kuyruk): fatura durumu (detay / Ödeme Durumu / kapatanlar), cari kartı (Kalan, gecikmiş), Açık Faturalar (devir kalemi: lib/devir/open-items.mjs → allEntryStates), Alacak
+  Yaşlandırma, Kapatılacak Fatura adayları, kilit ölçüleri (KİLİT 4b-3 Mahsup payları), Devir planı okuyucusu (plan-reader Mahsup payı). Hepsi komşu testlerde (§9).
+### 3b. ARCHIVE_REFS OKUYUCU TABLOSU (ders 10; `grep -rn archive_refs server/ tools/`)
+| Okuyucu | Süzgeç | Yeni 'accounts / type' satırından etkisi |
+|---|---|---|
+| server/lib/devir/apply.mjs:68 (APPLY_RULES `archive_refs: aynen / aynen`) | tablo kuralı | yok — yeni yıl dosyasında devrin kendi yazdığı satır; sayım denetimi (825) archive_refs'i DIŞARIDA tutar |
+| server/lib/devir/apply.mjs:631 (9b yazımı) | — | yazan taraf: INSERT OR REPLACE, kimlik `<çalışma>:accounts:<cari>:type` (aynı çalışmada çift yazılmaz) |
+| server/lib/devir/renew.mjs:278–281 | src_table 'cheque_collections', field 'given_date' | yok |
+| server/lib/devir/renew.mjs:286 (Yenile silme) | devir_run = eski çalışma | eski çalışmanın işareti silinir, yenisi yazılır — test 'Devri Yenile': işaret TEK, yeni çalışmayla |
+| server/lib/devir/plan-reader.mjs:321 | `t|id|field` anahtarlı harita, yalnız bağ alanları için aranır | yok — 'accounts|…|type' anahtarı hiç aranmaz |
+| server/lib/integrity.mjs:797 | src_table 'invoice_offsets' | yok — invoice:offset denetimi temiz (İş 9 H adımı [true, 0]) |
+| server/lib/bank/collections.mjs:80–87 | cheque_collections | yok |
+| server/routes/cheques.mjs:93 / 100 / 130 | cheque_collections given_date; cheques invoice_id | yok |
+| server/app.mjs:1420 (Şirket Verisini Sıfırla tablo listesi) | bütün tablo | işaret de silinir (doğru: hareketler de silinir) |
+| server/lib/migrations.mjs:1813–1832 (göç 59) | şema | değişmedi |
+| server/routes/accounts.mjs:363–366 (YENİ) | src_table 'accounts', field 'type' | tek okuyucu: tür reddi |
+| tools/ | — | okuyucu yok |
+Testlerde archive_refs sayan / listeleyen dosyalar (komşu listesinde, §9): devir-d4a12-is5, devir-d4a2-defter, devir-d4c3-g, devir-d4a7-yenile-okuyucu.
+### 3c. KS36-2 — tür reddinin yolları
+- `PUT /api/workspace/accounts/:id` (tür değişikliği) → assertTypeFree (devir satırı) → assertTypeDevirBase (devir tabanından önce hareket VEYA işaret) → kilit (period-locked). Başka yol tür
+  değiştirmez (Excel yükleme cari türünü güncellemez — DOĞRULANMADI, bu turda taranmadı; bkz. DOĞRULANMADI).
+
+## 4. KIRMIZI NEDENİ + YEŞİL (iki TZ)
+| Koşu | Kod | UTC | Europe/Istanbul | Kanıt |
+|---|---|---|---|---|
+| yeni testler | yeni (0c78edff6 içeriği) | GEÇTİ 17/17 | GEÇTİ 17/17 | docs/kanit/2026-12-09/kta-hazir-yeni-*.{json,log} |
+| yeni testler (son, test notu düzeltmesinden sonra) | 1be6ceb2b içeriği | GEÇTİ 17/17 | GEÇTİ 17/17 | kta-hazir-yeni-son-* |
+| yeni testler | TABAN t252-d2b (/dev/shm kopya, `git archive`) | BAŞARISIZ 13/17 (4 geçti) | BAŞARISIZ 13/17 | kta-hazir-eski-* |
+Tabandaki kırmızının NEDENİ (iletiden okundu, ders 38):
+- İş 9 A: "devirli: alış faturası kapanmalı (açık) — {"acik":600,"odenen":0,"durum":"overdue","kapatan":[]} · 600 !== 0"; B: alış 960 / 0; C: 960; D: satış 360 / 0 ("kayit":[200,""] — kayıt kabul
+  edildi, etkisi yok); E: 120 / 0; G: pa / pb açık; H: Açık Faturalar'da kapanmamış alışlar; v2.5.1: devirli alış [600, 0]; Yenile / Geri Al: "alis":[600,0].
+- KS36-2: işaret kümesi `[]`; devirli Z "status":200,"tur":["customer","supplier"] (tür DEĞİŞTİ); v2.5.1 verisinde devirli Z aynı.
+- Tabanda GEÇEN 4: İş 9 ön koşul + F (aynı adlı ikinci cari değişmez); KS36-2 BS-12 (silme); Geri Al (eski yıl AYNEN) — bunlar değişmemesi gereken davranışlar.
+- İki TZ çıktıları birebir (kimlikler maskeli): KTA-IS9, KTA-KS362, KTA-KS362-SIL, KTA-V251-IS9, KTA-V251-KS362 AYNI; KTA-YENILE-GERIAL AYNI (uuid / çalışma kimliği maskeli).
+
+## 5. İŞ 9 FARK TABLOSU (§16 biçimi; taban ↔ ben ↔ devirsiz; iki TZ AYNI)
+Veri: X ve X2 aynı adlı "Hem Müşteri Hem Tedarikçi"; Y "Devir Tedarikçisi". ≤K: S1 X 10.12 1.200; S3 X2 12.12 600; S2 X 15.12 300; P0 Y alış 15.12 960. Aralık KDV mahsubu; devir K = 31.12.2026
+(takaslı, programın kendi devri); devirsizde Dönem Kilidi K. Saat 15.01.2027.
+| Adım | Ölçü | Devirsiz | Devirli TABAN | Devirli BEN |
+|---|---|---|---|---|
+| A 05.01 alış PA 600 (KDV dahil), Mahsup 600 ↔ S1 | alış açık / ödenen / kapatan | 0 / 600 / [Mahsup 600] | 600 / 0 / [] | 0 / 600 / [Mahsup 600] |
+| | S1 kalanı (aday) · X bakiye · 120 | 600 · 900 · 1.500 | 600 · 900 · 1.500 | 600 · 900 · 1.500 |
+| | Mahsup penceresindeki karşı belge etiketi | fatura | Borç Yaz | Borç Yaz |
+| B 06.01 alış PB 960; Mahsup 400 | alış · S1 | 560 / 400 · 200 | 960 / 0 · 200 | 560 / 400 · 200 |
+| B Mahsup 200 (S1 tükenir) | alış · S1 adayı · S2 | 360 / 600 · yok · 300 | 960 / 0 · yok · 300 | 360 / 600 · yok · 300 |
+| B fazla Mahsup 100 | yanıt | 409 offset-counter-not-open | 409 | 409 offset-counter-not-open |
+| C 400'lük Mahsup silinir | alış · S1 · bakiye | 760 / 200 · 400 · −60 | 960 / 0 · 400 · −60 | 760 / 200 · 400 · −60 |
+| D 07.01 satış SY 360 ↔ P0 kalemi (Alacak Yaz), satış sayfasından | satış · P0 kalanı · Y bakiye | 0 / 360 · 600 · −600 | 360 / 0 · 600 · −600 | 0 / 360 · 600 · −600 |
+| E 08.01 alış PC 120 ↔ S2 (devirsiz: S2 sayfasından; devirli: S2 404 → PC sayfasından) | alış · S2 kalanı | 0 / 120 · 180 | 120 / 0 · 180 | 0 / 120 · 180 |
+| F aynı adlı X2 | bakiye · S3 açık · mahsup | 600 · 600 · 0 | aynı | aynı |
+| G kilit 10.01.2027 (K+1) | kilit · PA Mahsup silme · durumlar | 200 · 409 · PA 0/600, PB 760/200, SY 0/360, PC 0/120 | 200 · 409 · hepsi açık | 200 · 409 · devirsizle AYNI |
+| H bütünlük invoice:offset · Mutabakat | | [true, 0] · ok | | [true, 0] · ok |
+| H Açık Faturalar alışlar · Açık Borç | | [A-PB 760] · 1.360 | PA/PB/PC açık | [A-PB 760] · 1.360 |
+| H Açık Faturalar Açık Alacak | | 1.180 | — | **600** (BİLİNEN FARK, Mahsup'tan bağımsız — §12 SONRAKİ DEVİR TURUNA) |
+| H Alacak Yaşlandırma · X kartı bakiye / gecikmiş · 120 | | Toplam 600 · −180 / 0 · 420 | | AYNI · AYNI · 420 |
+v2.5.1 GERÇEK verisinde (fikstür kta-v251): Mahsup kaydı devirsiz [200, 'invoice'], devirli [200, 'entry']; alış devirsiz 0 / 600, devirli TABAN 600 / 0, devirli BEN 0 / 600; bakiye 600 / 600.
+Devri Yenile / Geri Al (002 şirketi): devirden sonra alış 0 / 600 (Mahsup karşı belgesi `devir-2026-kalem-inv:<S1>` entry); Yenile → kalem kimliği AYNI, Mahsup bağı korunur, alış 0 / 600;
+Geri Al → eski yıl dosyası veri özeti devirden öncekiyle AYNI, S1 1.200 / 0, archive_refs 0, devir yılı yok.
+
+## 6. KS36-2 TABLOSU (durum · devirsiz · devirli taban · devirli ben; iki TZ AYNI)
+| Cari (≤K hareket) | Devirsiz (Dönem Kilidi K) | Devirli TABAN | Devirli BEN |
+|---|---|---|---|
+| Z "Sıfır Bakiyeli Cari" müşteri (05.11 borç 100 + 20.11 tahsilat 100) | 409 period-locked | 200 (tür değişti) | 409 devir-account-type, mevcut cümle |
+| T "Sıfır Bakiyeli Tedarikçi" (06.11 alacak 70 + 21.11 ödeme 70) → Müşteri | 409 period-locked | 200 | 409 devir-account-type |
+| A1 "Aynı Adlı Cari" (02.10 borç 50 + 09.10 tahsilat 50) | 409 period-locked | 200 | 409 devir-account-type |
+| A2 "Aynı Adlı Cari" (hareketsiz) | 200 | 200 | 200 |
+| H "Hiç Hareketsiz Cari" | 200 | 200 | 200 |
+| O "Ocakta Hareketlenen Cari" (ilk hareket 03.01.2027, iki dosyada) | 200 | 200 | 200 |
+| B "Bakiyeli Cari" (07.11 borç 300; devir satırı alır) | 409 period-locked | 409 devir-account-type (açılış bakiyesi cümlesi) | AYNI (cümle AYNEN) |
+| İşaret (archive_refs accounts/type) | — | yok | {Z, T, A1}; alanlar type / 2026 / '' / ''; B'de devir satırı 1, işaret yok |
+| Z silme (BS-12, yalnız kayıt) | 409 account-has-movements | 200 | 200 (DEĞİŞMEDİ — §12) |
+| v2.5.1 gerçek verisi: Z / T / B / H | 409 / 409 / 409 / 200 (period-locked) | Z 200, T 200 | Z / T / B 409 devir-account-type, H 200; işaret {T, Z} |
+| Devri Yenile | — | — | işaret TEK, yeni çalışmanın kimliğiyle; tür 409 |
+| Devri Geri Al | — | — | eski yıl dosyası AYNEN (archive_refs 0) |
+Bakiyeler iki dosyada: Z 0, T 0, H 0, A1 0, A2 0, B 300, O 40 (değişmez).
+
+## 7. DERS 59 TABLOSU (hangi yanlış kod bu testi geçerdi?)
+| Yanlış kod | Yakalayan adım / sayı | Sonuç |
+|---|---|---|
+| 'line:' araması (taban) | A 600≠0, B 960≠560/360, C 960≠760, D 360≠0, E 120≠0 — her adımda ayrı sayı | KIRMIZI (taban koşusu) |
+| İkinci arama yanlış anahtarla (`inv:<asıl fatura>` — M9-4) | aynı | KIRMIZI (mutant) |
+| İkinci aramayı yalnız 'invoice' dalına ekleyen | Mahsup penceresi kalemi 'entry' saklar (v2.5.1: [200, 'entry']) → taban gibi | KIRMIZI (taban koşusuyla aynı yol) |
+| Kalemi çift düşen | alış durumu / kapatanlar, Yaşlandırma, kart gecikmişi devirsizle eşitlik (A–H) | yakalanır (eşitlik denetimi) — mutantla DENENMEDİ |
+| Düzenli ifadeyi gevşeten / aramaların sırasını çeviren (M9-2, M9-3, M9-3b) | — | EŞDEĞER (aşağıda gerekçe) — test ayırt edemez, davranış aynıdır |
+| İşareti hiç yazmayan (MK-1) | Z / T / A1 200, işaret [] | KIRMIZI |
+| İşareti bakiyeli cariye de yazan (MK-2) | işaret kümesi {A1, B, T, Z} | KIRMIZI (yalnız küme denetimi — davranış ZARARSIZ: B zaten 409, cümle AYNEN, silme AYNEN) |
+| Reddin işareti okumaması (MK-3) | Z / T / A1 200 | KIRMIZI |
+| İşareti movedThrough'a bağlayan (öneri yamasının biçimi — MK-4) | BS-12: devirli Z silme 409 period-locked "… cari silinemez … yönetici dönem kilidini açmalı" | KIRMIZI |
+| İşareti her cariye yazan (MK-5) | H / A2 409 | KIRMIZI |
+| Koşulu ters çeviren (satırı olana yazan — MK-6) | işaret {B}, Z 200 | KIRMIZI |
+| K'den sonraki hareketi de sayan | O 409 olurdu | yakalanır (O denetimi) — mutantla DENENMEDİ (plan yalnız ≤K hareketi taşır) |
+Veri ayırt ediciliği: kısmi tutarlar 600 / 400 / 200 / 120 / 360 ve kalanlar 1.200 → 600 → 200 → 0, silmeden sonra 400, S2 300 → 180 birbirinden ayrık; aynı adlı ikinci carinin 600'ü değişmez;
+müşteri → tedarikçi (Z) ve tedarikçi → müşteri (T) ayrı.
+
+## 8. MUTANT TABLOSU (ayrı kopya /dev/shm/kta-hazir-eski; mutant betiği kta-hazir-mutant.py.txt; iki TZ; ilgili üç yeni test dosyası)
+| Mutant | Değişiklik | UTC | Europe/Istanbul | Neden (iletiden) |
+|---|---|---|---|---|
+| M9-1 | yamanın geri alınması (= taban) | 13/17 başarısız (taban koşusu) | aynı | alış açık 600 / 0 |
+| M9-2 | 'inv:' / 'line:' önceliği ters | GEÇTİ 14/14 | GEÇTİ 14/14 | EŞDEĞER: devir fatura kaleminin `line:` anahtarı yok, olağan satırın `inv:` anahtarı yok (obligation-queue.mjs 243 / 706) — sıra sonucu değiştiremez |
+| M9-3 | düzenli ifade `/devir-/` | GEÇTİ 14/14 | GEÇTİ 14/14 | EŞDEĞER: `inv:<satır>` yalnız devir fatura kalemi için kurulur; gevşek ifade yalnız bulunamayacak bir anahtarı arar |
+| M9-3b | koşulsuz ikinci arama | GEÇTİ 14/14 | GEÇTİ 14/14 | EŞDEĞER (aynı gerekçe); düzenli ifade yalnız niyeti belgeler ve olağan satırda gereksiz aramayı önler |
+| M9-4 | ikinci arama asıl fatura kimliğiyle (`inv:<fatura>`) | BAŞARISIZ 4/14 | BAŞARISIZ 4/14 | A–H, v2.5.1 İş 9, Yenile: alış açık |
+| MK-1 | işaret hiç yazılmaz | BAŞARISIZ 3/8 | BAŞARISIZ 3/8 | işaret [], devirli Z 200 |
+| MK-2 | işaret bakiyeli cariye de | BAŞARISIZ 4/8 | BAŞARISIZ 4/8 | yalnız işaret kümesi / sayısı (B dahil); B'nin reddi ve cümlesi AYNEN, silme AYNEN → ZARARSIZ (ölçüldü) |
+| MK-3 | ret işareti okumaz | BAŞARISIZ 4/8 | BAŞARISIZ 4/8 | devirli Z 200 |
+| MK-4 | movedThrough işareti okur | BAŞARISIZ 7/8 | BAŞARISIZ 7/8 | BS-12: devirli Z silme 409 period-locked "Bu carinin 31.12.2026 ve öncesinde (kapatılmış dönem) hareketi var; cari silinemez. … yönetici dönem kilidini açmalı." |
+| MK-5 | her cariye işaret | BAŞARISIZ 3/8 | BAŞARISIZ 3/8 | devirli A2 409 devir-account-type |
+| MK-6 | koşul ters (satırı olana) | BAŞARISIZ 3/8 | BAŞARISIZ 3/8 | işaret yalnız B; Z 200 |
+Kanıt: docs/kanit/2026-12-09/kta-hazir-mut-*-{UTC,Europe_Istanbul}.{json,log}, kta-hazir-mutant-p1.log / -p2.log. Kopya sonunda tabana döndürüldü (mutant.py taban).
+
+## 9. KOMŞU (ders 10 + ders 60; komşu listesi test/ taramasıyla — 385 dosya, dört parça; iki TZ; --test-concurrency=3)
+BEKLİYOR — parça sonuçları geldikçe yazılır.
+
+## 10. KÂHİN / SÜRÜCÜ (kâhin DEĞİŞMEDİ; `npm run test:kahin-cari`, `npm run test:kahin-defter`, taban ↔ ben, iki TZ)
+BEKLİYOR.
+
+## 11. HIZ (ders 53)
+BEKLİYOR.
+
+## 12. SONRAKİ DEVİR TURUNA
+1. **Devirli Açık Faturalar'ın Açık Alacak'ı (YENİ BULGU, tabanda da).** Aynı carinin yeni yıldaki AÇIK alış faturası, Mahsup olmadan, devir satış kaleminin Kalan'ını düşürüyor: ≤K satış 1.200 +
+   05.01 alış 600 → devirsiz Açık Alacak 1.200 / Açık Borç 600; devirli 600 / 600 (sonda: tabanda ve bu turun kodunda aynı sayı). Neden: lib/devir/open-items.mjs kalem Kalan'ını
+   routes/invoices.mjs allEntryStates'ten (NET görünüm — karar (5): alış faturası satış borcuna uygulanır) okuyor; devirsiz fatura satırı fatura durumu görünümünden (karşı yönlü iki fatura
+   birbirini yalnız Mahsup Et ile kapatır). Etki: devirli Açık Faturalar ve Yaşlandırma (rapor) satırı; cari bakiyesi, Alacak Yaşlandırma özeti, defter DEĞİŞMEZ. Dosya sınırı dışı.
+   İş 9 testinde Açık Alacak devirli ↔ devirsiz eşitlikten çıkarıldı (devirsiz 1.180 denetlenir; devirli 600 kaydedilir).
+2. **Devirli dosyada ≤K hareketli, bakiyesi 0 cari SİLİNEBİLİYOR** (200; devirsiz eşinde 409 account-has-movements "Bu carinin 2 cari hareketi var. Hareketi olan cari silinmez; …"). Tabanda da.
+   Bu turun işareti silmeye bağlanmadı (öneri yamasının movedThrough değişikliği silmeyi 409 period-locked "… yönetici dönem kilidini açmalı" — devirli dosyada çıkmaz cümle — yapardı;
+   MK-4 bunu ölçtü). Doğru davranış (devirli = devirsiz → 409 account-has-movements, ya da devrin cümlesi) bir karar / kod turu ister.
+3. Cari silindikten sonra (madde 2) işaret archive_refs'te kalır — zararsız (cari yok); Silinenler'den geri yüklenirse tür reddi yine çalışır.
+
+## 13. D5'E
+- İş 9 ve KS36-2 kabul akışları (§15) ekran yürüyüşüne girer; D5 Devir Raporu'nda değişiklik yok (işaret rapora yansımaz — tasarım gereği; gerekirse 'devirde satırı yazılmayan ama ≤K
+  hareketli cariler' sayısı rapora eklenebilir — öneri, kod yok).
+
+## 14. KÂHİN BAKIMINA GİRDİ (karar metinleriyle)
+- BM-D4C4-9 = A: "devirli dosyada Mahsup Et devir kalemiyle alış faturasını kapatmalı (devirli = devirsiz)" — kâhin cari modeli devirli dosyada Mahsup Et'in karşı belgesi devir kalemi
+  olduğunda faturanın kapanmasını devirsizle aynı beklemeli (tam / kısmi / silme / ters yön / K+1 kilidi).
+- KS36-2 = A (kullanıcı 05.12.2026 07:14 UTC, AYNEN: "önerini uygula" — "reddedilir — devirli = devirsiz"): ≤K hareketli, K bakiyesi 0 carinin yeni yılda tür değişikliği reddedilir (409
+  devir-account-type, mevcut cümle); hareketsiz ve ilk hareketi K'den sonra olan cari serbest.
+- Yeni gözlem (kâhine karar DEĞİL, soru adayı): devirli Açık Faturalar'ın devir kalemi Kalan'ı (§12-1) ve devirli silme (§12-2).
+
+## 15. EKRAN YÜRÜYÜŞÜ İÇİN (ana oturum)
+Akış 1 — İş 9: (1) Cari "+ Yeni Cari" X (Müşteri). (2) 10.12.2026 satış faturası 1.000 + KDV %20 = 1.200 (açık). (3) Aralık KDV mahsubu. (4) Yıl Sonu Devri K = 31.12.2026 (takaslı).
+(5) Yeni yılda 05.01.2027 X'e alış faturası 500 + KDV = 600 (açık). (6) Alış faturası sayfası → Mahsup Et → karşı belge listesinde 'Borç Yaz' satırı (FIS… 1.200, kalan 1.200) → 600 →
+Kaydet. Beklenen: alış faturası "Ödendi", açık 0, ödenen 600, kapatanlarda 'Mahsup 600'; X carisi bakiye 600 (1.200 − 600); 120 = 1.200 − 600 … (hesap mizanında 120 bakiyesi yalnız X ise 600);
+Mahsup penceresinde aynı satırın kalanı 600. (7) Mahsup satırını sil → alış yeniden açık 600. Devirsiz eşinde (Dönem Kilidi 31.12) aynı sayılar.
+Akış 2 — KS36-2: (1) Cari Z (Müşteri): 05.11.2026 Borç Yaz 100, 20.11 tahsilat 100 (bakiye 0). (2) Cari H (hareketsiz). (3) Devir K = 31.12.2026. (4) Z'nin türünü Tedarikçi yap → ret,
+ileti AYNEN §1-2'deki cümle (Sıfır Bakiyeli Cari yerine Z'nin adı). (5) H'nin türünü Tedarikçi yap → kaydedilir. (6) Devirsiz eşinde Z → "Bu carinin 31.12.2026 ve öncesinde (kapatılmış dönem)
+hareketi var; cari türü değiştirilemez. …" (AYNEN).
+
+## 16. KILAVUZ önerisi
+Kılavuza DOKUNULMADI. Öneri (yalnız 'nasıl yapılır'): Yıl Sonu Devri bölümüne bir satır — "Devirden sonra, devredilen yılda hareketi olan carinin türü (bakiyesi sıfır olsa da) değiştirilemez;
+farklı türde çalışacaksanız yeni cari açın." Mahsup Et için kılavuz değişikliği gerekmez (davranış devirsizle aynı oldu).
 
 ## 0. NASIL BOZULUR (testten ÖNCE yazıldı; testler bu listeden çıkar)
 İş 9 (devirli dosyada Mahsup Et'in karşı belgesi devir kalemi — `devir-<yıl>-kalem-inv:<fatura>` Borç Yaz / Alacak Yaz satırı):
