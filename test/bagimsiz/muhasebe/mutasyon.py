@@ -135,7 +135,7 @@ MUTANTLAR = [
     ("N13 M2: devir açık kalemi K+1 vadesiyle",
      [('"tarih": o["tarih"],\n                         "vade": o["vade"], "sira": list(o["sira"])})', '"tarih": o["tarih"],\n                         "vade": t, "sira": list(o["sira"])})')]),
     ("N14 M2 B: yalnız faturalar ayrı açık kalem (Borç Yaz / açılış net satırda)",
-     [('elif o["taraf"] == "b" or o["tur"] == "fatura":', 'elif o["tur"] == "fatura":')]),
+     [('elif o["taraf"] == "b" or o["tur"] in ("fatura", "iade"):', 'elif o["tur"] in ("fatura", "iade"):')]),   # bakım 17: satır İ17-7 ile ("fatura", "iade") oldu
     ("N15 M3 B: defterde her açık kalem ayrı satır",
      [('[L(self.ch(c), t, c, k="devir:" + c, tur="devir_cari"), L(G, -t)])',
        '[L(self.ch(c), x["kalan"] if x["taraf"] == "b" else -x["kalan"], c, k="devir:" + c, tur="devir_cari") for x in k.v.get("kalemler", [])]'
@@ -831,7 +831,7 @@ MUTANTLAR = [
     ("B137c İ15-4 S-KLDK-1: düzelttiği gün de RET (o gün dahil değil)", [("            if dg_ is None or yeni is None or yeni < dg_:", "            if dg_ is None or yeni is None or yeni <= dg_:")]),
     ("B138 İ15-6 S-KLDK-2 = B: kilitten sonra yazılan iade kilitli faturanın kartını küçültür", [("                if L_ is not None and y[\"tarih\"] <= L_ < self.simdi:\n                    continue", "                if False:\n                    continue")]),
     ("B138b İ15-6 S-KLDK-2: kilit iadenin yazılışından değil bugünden okunur (S19 A dışı)",
-     [('            L_ = self.kilit_of(x["kaynak"]) if (self.kilit_of is not None and x.get("kaynak")) else self.kilit', "            L_ = self.kilit")]),
+     [('        L = (k.ilk_kilit if k.cekildi else k.kilit) if k is not None else self.kilit', "        L = self.kilit")]),   # bakım 17: hedef satır kucultme_kilidi'ye taşındı (İ17-2)
     ("B139 İ15-9 S-SUR-1 = B: aşan POS iadesi RET değil", [('            if tk is not None and onceki + v["tutar"] > tk.v["tutar"]:', "            if False:")]),
     ("B139b İ15-9: silinmiş POS iadesi de toplama sayılır", [('x.tur == "pos_iade" and x.durum == "aktif" and x.v.get("tahsilat") == v["tahsilat"]', 'x.tur == "pos_iade" and x.v.get("tahsilat") == v["tahsilat"]')]),
     ("B140 İ15-7 S-K3-1 = A: kilit anında kapanmış satışın Mahsup Et'i öbür belgeyi kapatmaz (eski okuma)", [("                    for s_, o_, ks in ((x, y, kx), (y, x, ky)):", "                    for s_, o_, ks in ():")]),
@@ -858,8 +858,25 @@ MUTANTLAR = [
     ("B148d İ16-11: bağ eski kalanı aşıyorduysa susmaz", [('                    if b > ok and yk:', '                    if False:')]),
     ("B149 İ16-13 M2: devirli dosyada arşivdeki belgenin kesileni kurulmaz", [('                    if xs and not sum(o["kalan"] for o in xs):', '                    if False:')]),
     ("B149b İ16-13: devirli kurulmayan birleşimde susmaz", [('                    if kalan < k.v["tutar"] and (kalan or k.kilit < K):', '                    if False:')]),
-    ("B149c İ16-13: avanslı carinin gecikmişi susmaz (iki okumadan biri seçilir)", [('if any(x["tur"] == "mahsup_kesilen" and x["vade"] < o["tarih"]', 'if False and any(x["tur"] == "mahsup_kesilen" and x["vade"] < o["tarih"]')]),
     ("B150 İ16-16 S-SUR7-2 = B: Excel önceden ödeneni Kayıt Tarihi döneminde", [('            tt = yerel_gun(k.v["yukleme_ani"]) if (k.tur == "taksit_excel" and k.v.get("yukleme_ani")) else k.tarih', '            tt = k.tarih')]),
+    # ---- kâhin bakımı 17 / K-D 5 (2.5.2; README İ17-1 … İ17-13). B149c (İ16-13 avanslı gecikmiş susması) İ17-1 ile kalktı.
+    ("B151 İ17-1 S-DKD1-1 = A: Mahsup Et avansı gecikmiş borca girmez",
+     [('            if o["vade"] < t:\n                top += o["kalan"]', '            if o["vade"] < t and o["tur"] != "mahsup_kesilen":\n                top += o["kalan"]')]),
+    ("B152 İ17-2 S-K4B4-1 = A: ölçü ilk yazılış değil son kilit anı (kilitsizken yazılan iade kilitten sonra küçültmez)",
+     [('        L = (k.ilk_kilit if k.cekildi else k.kilit) if k is not None else self.kilit', "        L = k.kilit if k is not None else self.kilit")]),
+    ("B153 İ17-2 S-K4B2-3: devirli dosyada arşivdeki kartı iade küçültmez",
+     [('            if a is not None and not any(y["tuketen"] for y in hed)', '            if False and a is not None and not any(y["tuketen"] for y in hed)')]),
+    ("B154 İ17-7: devirli dosyada açık iade ayrı devir kalemi değil (karşı kalemle netleşir)",
+     [('        elif o["taraf"] == "b" or o["tur"] in ("fatura", "iade"):', '        elif o["taraf"] == "b" or o["tur"] in ("fatura",):')]),
+    ("B155 İ17-10 S-DKK4A-1 = A: adım dizisinde kilidi önce geri alma adımı yok",
+     [('        if self.kilit is not None and dg is not None and self.kilit > dg:', "        if False:")]),
+    ("B156 İ17-10: devir reddi adım dizisini taşımaz", [('                ek["adimlar"] = canli.kf_adimlari(("devir", K))', '                ek["adimlar"] = []')]),
+    ("B157 İ17-10: adım dizisinde Ters Kaydet adımı atlanır",
+     [('            out.append({"adim": "ters_kaydet", "fis": kf, "tarih": f.tarih})', "            pass")]),
+    ("B159 S-K4B4-1 = A: Düzenle iadenin kilit ölçüsünü düzenleme anına taşır (B okuması)",
+     [("        self._s83_susma(d, k, dg)                    # S83 A dışı", "        k.kilit = d.kilit; self._s83_susma(d, k, dg)                    # S83 A dışı")]),
+    ("B158 İ17-13: kilitli dönemdeki POS iadesinin susması bütün senaryoyu susturur",
+     [('                raise PosIadeSus(f"senaryo hatası: S-SUR-1 — POS iadesi ({m.kaynak}', '                raise AssertionError(f"senaryo hatası: S-SUR-1 — POS iadesi ({m.kaynak}')]),
 
 ]
 

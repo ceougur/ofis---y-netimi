@@ -2122,7 +2122,9 @@ class BakimB16(unittest.TestCase):
         self.assertEqual([x["kod"] for x in r["redler"]], [])
         self.assertTrue(M.tumu_tuttu(r["degismezler"]), r["degismezler"])
         self.assertTrue(M.tumu_tuttu(r["devirler"][0]["degismezler"]), r["devirler"][0]["degismezler"])
-        self.assertIn(("İ16-13-gecikmis", "C8", "gec_son"), [(x.get("kural"), x.get("cari"), x.get("rapor")) for x in r.get("susmalar", [])])
+        # bakım 17 (README İ17-1, S-DKD1-1 = A): İ16-13-gecikmis susması KALKTI — C8'in gecikmişi artık hesaplanır ve devirsiz eşiyle aynı
+        self.assertNotIn("İ16-13-gecikmis", [x.get("kural") for x in r.get("susmalar", [])])
+        self.assertIsNotNone(r["raporlar"]["gec_son"])
         r2 = M.kos(U.devirsiz(s))
         self.assertEqual([x["kod"] for x in r2["redler"]], [])
         self.assertEqual(r["raporlar"]["bil_yeni"]["aktif"], r2["raporlar"]["bil_yeni"]["aktif"])
