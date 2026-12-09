@@ -1,0 +1,27 @@
+#!/bin/bash
+# D4c TUR 4 hız: eski (taban 5f07e01df, /dev/shm/d4c4-eski) ↔ yeni (kendi ağacım), her koşu TAZE 100 bin kopyada; iki sıra (UTC: eski önce; İstanbul: yeni önce).
+# Kullanım: bash hiz.sh   (özel ölçüm kilidini GÖRÜNÜR biçimde bekler: flock -x -w 3600)
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+D=$S/d4c4
+YENI=/home/user/ofis---y-netimi/.claude/worktrees/agent-ae92490941711d91f
+ESKI=/dev/shm/d4c4-eski
+OUT=$D/hizb.log
+export HUKUK_LICENSE_URL=http://127.0.0.1:9 TMPDIR=/dev/shm/d4c4-tmp
+exec 9>$S/olcum.lock
+echo "kilit isteniyor $(date -u +%H:%M:%S) yük $(cat /proc/loadavg)" >> $OUT
+t0=$(date +%s)
+flock -x -w 3600 9 || { echo "kilit alınamadı (3600 sn)" >> $OUT; exit 75; }
+echo "kilit alındı $(date -u +%H:%M:%S) · bekleme $(( $(date +%s) - t0 )) sn · yük $(cat /proc/loadavg)" >> $OUT
+K=/dev/shm/d4c4-hizb-kopya
+i=0
+for pair in "UTC eski" "UTC yeni" "Europe/Istanbul yeni" "Europe/Istanbul eski"; do
+  set -- $pair; Z=$1; side=$2; i=$((i + 1))
+  R=$([ $side = eski ] && echo $ESKI || echo $YENI)
+  rm -rf "$K"; cp -a $S/ana-kabul/temiz-100k "$K" || exit 1
+  sync
+  echo "$i $Z $side · başta $(cat /proc/loadavg)" >> $OUT
+  (cd "$R" && TZ=$Z timeout -k 5 900 node --disable-warning=ExperimentalWarning $D/olc-d4c4b.mjs "$R" "$K" 5 > $D/hizb-$i-$side-${Z//\//_}.json 2> $D/hizb-$i-$side-${Z//\//_}.err)
+  echo "$i çıkış $? · sonda $(cat /proc/loadavg)" >> $OUT
+done
+rm -rf "$K"
+echo "bitti $(date -u +%H:%M:%S)" >> $OUT

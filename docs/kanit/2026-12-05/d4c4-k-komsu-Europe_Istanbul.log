@@ -1,0 +1,214 @@
+TAP version 13
+# (node:27271) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:27271) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D3 tur 3 — S-KD-1 = A: düzeltme fişinin düzeltemediği alt defter farkı (cari / alt hesap başına; toplamı 0 olsa da) devri DURDURUR; Kilidi Aç → Yeniden Kilitle ile geçer
+    # Subtest: aynı caride 120 −4.000 / 128 +4.000 (toplam 0): DURDURUR, ileti iki satırı ve çareyi söyler; Kilidi Aç → Yeniden Kilitle (gerçek API) → GEÇER
+    ok 1 - aynı caride 120 −4.000 / 128 +4.000 (toplam 0): DURDURUR, ileti iki satırı ve çareyi söyler; Kilidi Aç → Yeniden Kilitle (gerçek API) → GEÇER
+      ---
+      duration_ms: 718.254831
+      type: 'test'
+      ...
+    # Subtest: iki AYRI caride +4.000 / −4.000 (hesap toplamı 0): DURDURUR (cari başına)
+    ok 2 - iki AYRI caride +4.000 / −4.000 (hesap toplamı 0): DURDURUR (cari başına)
+      ---
+      duration_ms: 437.68301
+      type: 'test'
+      ...
+    # Subtest: aynı cari, aynı hesap, aynı yılın iki maddesinde +4.000 / −4.000 (kilit günündeki birikim 0): kural farkı DURDURMAZ (yanlış durdurma yok)
+    ok 3 - aynı cari, aynı hesap, aynı yılın iki maddesinde +4.000 / −4.000 (kilit günündeki birikim 0): kural farkı DURDURMAZ (yanlış durdurma yok)
+      ---
+      duration_ms: 309.808313
+      type: 'test'
+      ...
+# (node:27271) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: fark hiç yokken (kilit 31.12.2026, kanca yok): kural farkı DURDURMAZ
+    ok 4 - fark hiç yokken (kilit 31.12.2026, kanca yok): kural farkı DURDURMAZ
+      ---
+      duration_ms: 621.259527
+      type: 'test'
+      ...
+    1..4
+ok 1 - D3 tur 3 — S-KD-1 = A: düzeltme fişinin düzeltemediği alt defter farkı (cari / alt hesap başına; toplamı 0 olsa da) devri DURDURUR; Kilidi Aç → Yeniden Kilitle ile geçer
+  ---
+  duration_ms: 2088.173109
+  type: 'suite'
+  ...
+# (node:27271) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:27271) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D3 tur 3 — S-KD-2 = A: kilit K'de / K'yi aşıyorken ≤K farkının fişi yeni yıla düşer → DURDURUR; kilit geri alınır, fiş eski yılda, eski yılın kârı fiş kadar değişir
+    # Subtest: kilit = 31.12.2026: DURDURUR (fiş 01.01.2027'ye düşüyor); ileti fiş tutarını (3.000,00 TL) ve kâr etkisini söyler; çare (kilit 30.12 → fiş 31.12 → kilit 31.12) → GEÇER, kâr 10.000 → 7.000
+    ok 1 - kilit = 31.12.2026: DURDURUR (fiş 01.01.2027'ye düşüyor); ileti fiş tutarını (3.000,00 TL) ve kâr etkisini söyler; çare (kilit 30.12 → fiş 31.12 → kilit 31.12) → GEÇER, kâr 10.000 → 7.000
+      ---
+      duration_ms: 1208.64653
+      type: 'test'
+      ...
+# (node:27271) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:27271) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:27271) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kilit = 31.12.2026 iken fiş YENİ YILA yazılmış (01.01.2027): DURDURUR; Ters Kaydet → kilit 30.12 → fiş 31.12 → kilit 31.12 → GEÇER, kâr 7.000
+    ok 2 - kilit = 31.12.2026 iken fiş YENİ YILA yazılmış (01.01.2027): DURDURUR; Ters Kaydet → kilit 30.12 → fiş 31.12 → kilit 31.12 → GEÇER, kâr 7.000
+      ---
+      duration_ms: 1073.446403
+      type: 'test'
+      ...
+# (node:27271) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kilit K'den ÖNCE (30.06.2026): S-3 iletisi (fiş 01.07.2026, eski yılda) — S-KD-2 değil; fiş yazılınca GEÇER, kâr 7.000
+    ok 3 - kilit K'den ÖNCE (30.06.2026): S-3 iletisi (fiş 01.07.2026, eski yılda) — S-KD-2 değil; fiş yazılınca GEÇER, kâr 7.000
+      ---
+      duration_ms: 480.022597
+      type: 'test'
+      ...
+    # Subtest: kilit hiç yok: kural farkı tanımsız — DURDURMAZ; kâr canlı türetmeden 7.000
+    ok 4 - kilit hiç yok: kural farkı tanımsız — DURDURMAZ; kâr canlı türetmeden 7.000
+      ---
+      duration_ms: 262.612792
+      type: 'test'
+      ...
+# (node:27271) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:27271) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kilit K'yi AŞIYOR (15.01.2027), fark ≤K maddede: DURDURUR (fiş 16.01.2027); fark YALNIZ K'den sonraki maddedeyse S-3 genel iletisi
+    ok 5 - kilit K'yi AŞIYOR (15.01.2027), fark ≤K maddede: DURDURUR (fiş 16.01.2027); fark YALNIZ K'den sonraki maddedeyse S-3 genel iletisi
+      ---
+      duration_ms: 895.820915
+      type: 'test'
+      ...
+    1..5
+ok 2 - D3 tur 3 — S-KD-2 = A: kilit K'de / K'yi aşıyorken ≤K farkının fişi yeni yıla düşer → DURDURUR; kilit geri alınır, fiş eski yılda, eski yılın kârı fiş kadar değişir
+  ---
+  duration_ms: 3921.338928
+  type: 'suite'
+  ...
+# (node:27271) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:27271) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D3 tur 3 — S-KD-2 GERÇEK eski sürüm verisiyle (ders 17): v2.4.9'un GERÇEK kodunun ürettiği fikstür (surum-2.4.9-s127; kilit 31.12.2025, Excel kartları) — K = 31.12.2025
+    # Subtest: kilit K'de (31.12.2025), kural farkı ≤K maddelerde: DURDURUR 'Kural Farkı Eski Yılda Düzeltilmeli'; ilette yazan fiş tutarı = kilit 30.12.2025'e alınınca Kural Farkı Düzeltme ön izlemesinin tutarı; çare → GEÇER
+    ok 1 - kilit K'de (31.12.2025), kural farkı ≤K maddelerde: DURDURUR 'Kural Farkı Eski Yılda Düzeltilmeli'; ilette yazan fiş tutarı = kilit 30.12.2025'e alınınca Kural Farkı Düzeltme ön izlemesinin tutarı; çare → GEÇER
+      ---
+      duration_ms: 914.784844
+      type: 'test'
+      ...
+    1..1
+ok 3 - D3 tur 3 — S-KD-2 GERÇEK eski sürüm verisiyle (ders 17): v2.4.9'un GERÇEK kodunun ürettiği fikstür (surum-2.4.9-s127; kilit 31.12.2025, Excel kartları) — K = 31.12.2025
+  ---
+  duration_ms: 1264.363954
+  type: 'suite'
+  ...
+# (node:27272) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:27272) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:27272) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:27272) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 7 — İş 1 (c) BM-K2-1: saf S-KD-2'de etkin düzeltme fişi varken iletinin adımları sunucunun kilit kuralıyla yürür
+    # Subtest: 1) etkin fiş eski yılda (31.12.2026; düzelttiği gün 30.12): kilit 30.12'ye fiş yerinde kalarak alınabilir — ileti Ters Kaydet İSTEMEZ, adımlar sırayla yürür
+    ok 1 - 1) etkin fiş eski yılda (31.12.2026; düzelttiği gün 30.12): kilit 30.12'ye fiş yerinde kalarak alınabilir — ileti Ters Kaydet İSTEMEZ, adımlar sırayla yürür
+      ---
+      duration_ms: 1525.058629
+      type: 'test'
+      ...
+# (node:27272) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:27272) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:27272) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 2) etkin fiş YENİ YILDA (01.01.2027; düzelttiği gün 31.12): ilk adım o fişin Ters Kaydet'i; adımsız kilit 30.12 sunucuda 409; adımlar sırayla uygulanınca devir geçer
+    ok 2 - 2) etkin fiş YENİ YILDA (01.01.2027; düzelttiği gün 31.12): ilk adım o fişin Ters Kaydet'i; adımsız kilit 30.12 sunucuda 409; adımlar sırayla uygulanınca devir geçer
+      ---
+      duration_ms: 1369.455255
+      type: 'test'
+      ...
+    1..2
+ok 4 - D4a TUR 7 — İş 1 (c) BM-K2-1: saf S-KD-2'de etkin düzeltme fişi varken iletinin adımları sunucunun kilit kuralıyla yürür
+  ---
+  duration_ms: 2895.860923
+  type: 'suite'
+  ...
+# (node:27273) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: BM (b) — Dönem Kilidi adımları ekrandaki adlarla
+    # Subtest: ekranın adları kaynağında: alan 'Son Kapalı Gün (Dahil)', düğmeler 'Kilitle' ve 'Kilidi Kaldır'
+    ok 1 - ekranın adları kaynağında: alan 'Son Kapalı Gün (Dahil)', düğmeler 'Kilitle' ve 'Kilidi Kaldır'
+      ---
+      duration_ms: 3.712814
+      type: 'test'
+      ...
+    # Subtest: ön denetimin ve kilit ucunun kaynağında ekranda OLMAYAN adlar yok ('Kilidi Aç'ı', 'Yeniden Kilitle', 'kilidi … gününe alın', 'Dönem Kilidi'ni yeniden')
+    ok 2 - ön denetimin ve kilit ucunun kaynağında ekranda OLMAYAN adlar yok ('Kilidi Aç'ı', 'Yeniden Kilitle', 'kilidi … gününe alın', 'Dönem Kilidi'ni yeniden')
+      ---
+      duration_ms: 1.405614
+      type: 'test'
+      ...
+    # Subtest: S-KD-1 (alt defter farkı) iletisi: Kilidi Kaldır → Son Kapalı Gün (Dahil) alanına gün → Kilitle (ekranın adları AYNEN)
+    ok 3 - S-KD-1 (alt defter farkı) iletisi: Kilidi Kaldır → Son Kapalı Gün (Dahil) alanına gün → Kilitle (ekranın adları AYNEN)
+      ---
+      duration_ms: 1.636067
+      type: 'test'
+      ...
+    # Subtest: S-KD-2 (fiş yeni yıla düşecek) iletisi: kilit geriye 'Son Kapalı Gün (Dahil) … Kilitle' ile, fiş, sonra yeniden K
+    ok 4 - S-KD-2 (fiş yeni yıla düşecek) iletisi: kilit geriye 'Son Kapalı Gün (Dahil) … Kilitle' ile, fiş, sonra yeniden K
+      ---
+      duration_ms: 0.663276
+      type: 'test'
+      ...
+    1..4
+ok 5 - BM (b) — Dönem Kilidi adımları ekrandaki adlarla
+  ---
+  duration_ms: 8.210975
+  type: 'suite'
+  ...
+# Subtest: BM (c) — S-KD-2 iletisi: etkin düzeltme fişi varken ÖNCE Ters Kaydet (BM-T5-3 ile aynı düzen)
+    # Subtest: etkin fiş eski yılda (01.12.2026 — 30.11'i düzeltir): kilit 30.12'ye fiş yerinde kalarak alınır; Ters Kaydet adımı YOK, kilit adımları AYNEN
+    ok 1 - etkin fiş eski yılda (01.12.2026 — 30.11'i düzeltir): kilit 30.12'ye fiş yerinde kalarak alınır; Ters Kaydet adımı YOK, kilit adımları AYNEN
+      ---
+      duration_ms: 0.521559
+      type: 'test'
+      ...
+    # Subtest: etkin fiş yeni yılda (01.01.2027 — 31.12'yi düzeltir): 1. adım YALNIZ o fişin Ters Kaydet'i (eski yıldaki fiş listelenmez); sonra kilidi geriye alma adımları AYNEN
+    ok 2 - etkin fiş yeni yılda (01.01.2027 — 31.12'yi düzeltir): 1. adım YALNIZ o fişin Ters Kaydet'i (eski yıldaki fiş listelenmez); sonra kilidi geriye alma adımları AYNEN
+      ---
+      duration_ms: 0.236735
+      type: 'test'
+      ...
+    # Subtest: fiş yokken Ters Kaydet adımı YOK (ileti yalnız kilit adımları)
+    ok 3 - fiş yokken Ters Kaydet adımı YOK (ileti yalnız kilit adımları)
+      ---
+      duration_ms: 0.206403
+      type: 'test'
+      ...
+    # Subtest: S-KD-1 iletisinde de etkin fişte 1. adım Ters Kaydet ('kilit kaldırılamaz')
+    ok 4 - S-KD-1 iletisinde de etkin fişte 1. adım Ters Kaydet ('kilit kaldırılamaz')
+      ---
+      duration_ms: 0.322877
+      type: 'test'
+      ...
+    1..4
+ok 6 - BM (c) — S-KD-2 iletisi: etkin düzeltme fişi varken ÖNCE Ters Kaydet (BM-T5-3 ile aynı düzen)
+  ---
+  duration_ms: 1.586969
+  type: 'suite'
+  ...
+1..6
+# tests 20
+# suites 6
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7712.388768

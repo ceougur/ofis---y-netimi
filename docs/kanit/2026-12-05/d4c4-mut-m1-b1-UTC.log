@@ -1,0 +1,56 @@
+TAP version 13
+# (node:15958) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:15958) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:15958) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:15958) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:15958) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4c TUR 4 — B1: Kural Farkı Düzeltme Fişi'nden sonra devir durmaz (2.4.9 kilidi + kilitten sonra Excel kartı)
+    # Subtest: kuru koşu ve takaslı devir done; yeni yılın Mutabakat'ı yeşil; devirli = devirsiz (519 / 120 / Cari Mizanı / bakiye)
+    not ok 1 - kuru koşu ve takaslı devir done; yeni yılın Mutabakat'ı yeşil; devirli = devirsiz (519 / 120 / Cari Mizanı / bakiye)
+      ---
+      duration_ms: 1669.600815
+      type: 'test'
+      location: '/dev/shm/d4c4-mut/test/devir-d4c4-b1.test.mjs:72:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        kuru koşu: [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Hazırlanan kopyalarda devrin denetimi tutmadı: Arşiv Kapanıştan Sonra 6 / 7 Sınıfı Sıfır, Arşiv Hesap Bakiyeleri = Planın Kapanış Bakiyeleri (Hesap, Alt Hesap, Cari) ve Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı). İlk 2 fark: 519 Eşleştirilecek Açılış Bakiyeleri: beklenen alacak yönünde 1.800,00 TL, bulunan alacak yönünde 4.200,00 TL; 519 Eşleştirilecek Açılış Bakiyeleri: beklenen alacak yönünde 4.200,00 TL, bulunan alacak yönünde 1.800,00 TL.","neden":"Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil; fark devrin hesabında.","neYapmali":["Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin.","Devir Raporu'nu (PDF) destek ekibine iletin; verilerinizde düzeltilecek kayıt görünmüyor."],"nereye":{"ekran":"Devir Raporu","hedef":"devir:report"},"git":{"ekran":"Devir Raporu","hedef":"devir:report"},"metin":"Hazırlanan kopyalarda devrin denetimi tutmadı: Arşiv Kapanıştan Sonra 6 / 7 Sınıfı Sıfır, Arşiv Hesap Bakiyeleri = Planın Kapanış Bakiyeleri (Hesap, Alt Hesap, Cari) ve Hesap Bazında Devirli = Devirsiz (Ca
+        
+        'stopped' !== 'done'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'done'
+      actual: 'stopped'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4c4-mut/test/devir-d4c4-b1.test.mjs:80:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..1
+not ok 1 - D4c TUR 4 — B1: Kural Farkı Düzeltme Fişi'nden sonra devir durmaz (2.4.9 kilidi + kilitten sonra Excel kartı)
+  ---
+  duration_ms: 1672.778887
+  type: 'suite'
+  location: '/dev/shm/d4c4-mut/test/devir-d4c4-b1.test.mjs:71:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 1
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2174.451579

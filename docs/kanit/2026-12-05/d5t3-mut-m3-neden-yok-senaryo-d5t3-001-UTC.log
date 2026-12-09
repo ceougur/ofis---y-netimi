@@ -1,0 +1,111 @@
+(node:21979) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ 001 devri: program yeniden başladı (1)
+  ✓ devirden sonra açılış 700 ([700])
+ISTEK-SAYISI {"tz":"UTC","yer":"yil-sonu-devri-001-hazir","toplam":5,"yenile":0,"devir":["GET /api/admin/devir/archives","GET /api/admin/maintenance"],"sureMs":1453}
+  ✓ açılışta Devri Yenile ucuna istek yok (0; GET /api/admin/devir/archives)
+  ✓ sunucu: 001 hazır ({"mumkun":true,"durum":"hazir","neden":null})
+  ✓ 001: Devri Yenile AÇIK (şirket koduna bakılmaz)
+  ✓ 001 hazır: neden yazısı yok
+  ✓ ders 57: Devri Yenile komşusu Doğrula ile aynı
+  ✓ oturum açıkken açılışta da POST yenile yok
+  ✓ sunucu: suruyor + is ({"durum":"suruyor","is":"yenile-2026-e682b64c"})
+  ✓ oturum açık: Devri Yenile PASİF
+CUMLE {"tz":"UTC","yer":"oturum-acik-neden","metin":"Devri Yenile: Başka Bir Devir İşlemi Sürüyor."}
+  ✓ neden cümlesi sunucunun başlığıyla: Devri Yenile: Başka Bir Devir İşlemi Sürüyor.
+CUMLE {"tz":"UTC","yer":"oturum-acik-kart","metin":""}
+  ✗ dört alanlı neden: 
+  ✓ Oturuma Dön bu işe döner
+  ✓ tek dönüş düğmesi (bakım satırındaki 'Oturumu Göster' yinelenmez)
+  ✓ ders 57: Oturuma Dön komşu düğmelerle aynı
+  ✓ Oturuma Dön → oturum ekranı
+  ✓ oturumda Aralık mahsubu geri alındı (200 )
+  ✓ oturumda Aralık mahsubu yeniden (200 )
+(node:21979) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+CUMLE {"tz":"UTC","yer":"bitir-001-istendi","metin":"2026 yılının devri düzeltmelerle yeniden hazırlandı; düzeltilmiş açılışlar program yeniden başlayınca devreye girer. Program şimdi kendiliğinden yeniden başlatılıyor; hazır olunca bu ekran kendiliğinden yenilenir."}
+  ✓ istendi = true bekleme cümlesi: 2026 yılının devri düzeltmelerle yeniden hazırlandı; düzeltilmiş açılışlar program yeniden başlayınca devreye girer. Program şimdi kendiliğinden yeniden başlatılıyor; hazır olunca bu ekran kendiliğinden yenilenir.
+  ✓ bekleme anında başarı cümlesi YOK
+  ✓ yeniden başlatmadan önce canlının açılışı 700 ([700])
+CUMLE {"tz":"UTC","yer":"bitir-001-uyari","metin":"Program Yeniden Başlatılacak Ne Oldu“001 · Şirket 1” şirketinin 2026 yılı devri yenilendi; düzeltilmiş arşiv yerine kondu, düzeltilmiş açılışlarla yeni yıl dosyası program yeniden başlarken devreye girer. Neden Önemliİlk şirketin (001) dosyası kullanıcı ve oturum bilgileriyle birlikte tutulduğu için çalışırken değiştirilemez; yeniden başlatmaya kadar bu şirkette kayıt girilemez. Program yeniden başlayana kadar şirketin dosyası yenilemeden önceki hâlinde; yenilemeden önce alınan yedek Yönetim › Yedekler › Devir Yedekleri'nde. Ne YapmalıProgram birkaç saniye içinde kendiliğinden yeniden başlayacak; sonra yeniden giriş yapın.Açılışta Devir Raporu'nu inceleyin ve Mutabakat Testi'ni çalıştırın. NereyeYönetim › Yıl Sonu Devri"}
+  ✓ uyarı (istendi'ye göre): Program Yeniden Başlatılacak Ne Oldu“001 · Şirket 1” şirketinin 2026 yılı devri yenilendi; düzeltilmiş arşiv yerine kondu, düzeltilmiş açılışlarla yeni yıl dosy
+  ✓ açılış işareti bu tarayıcıda yazıldı
+  ✓ bekleme sırasında 001'e yazma 503 (503)
+CUMLE {"tz":"UTC","yer":"bekleme-503-ileti","metin":"“001 · Şirket 1” şirketinde yıl sonu devri hazırlandı, program yeniden başlatılmayı bekliyor; bu sırada kayıt girilemez. Yeni yıl dosyası program yeniden başlarken devreye girer; şimdi girilen kayıt o dosyada olmazdı. Yapılacaklar: (1) Programın yeniden başlamasını bekleyin; kendiliğinden başlamazsa programı kapatıp yeniden açın. (2) Sonra kaydı yeniden girin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Bu istekle hiçbir kayıt yazılmadı."}
+  ✓ 503 iletisi Türkçe ve ne yapmalı: “001 · Şirket 1” şirketinde yıl sonu devri hazırlandı, program yeniden başlatılmayı bekliyor; bu sırada kayıt girilemez. Yeni yıl dosyası program yeniden başlarken devreye girer; şimdi girilen kayıt o dosyada olmazdı. Yapılacaklar: (1) Programın yeniden başlamasını bekleyin; kendiliğinden başlamazsa programı kapatıp yeniden açın. (2) Sonra kaydı yeniden girin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Bu istekle hiçbir kayıt yazılmadı.
+CUMLE {"tz":"UTC","yer":"bekleme-503-pencere","metin":"Program Yeniden Başlatılmayı Bekliyor | Devri Durduran Neden Ne Oldu“001 · Şirket 1” şirketinde yıl sonu devri hazırlandı, program yeniden başlatılmayı bekliyor; bu sırada kayıt girilemez. Neden DuruyorYeni yıl dosyası program yeniden başlarken devreye girer; şimdi girilen kayıt o dosyada olmazdı. Bu istekle hiçbir kayıt yazılmadı. Ne YapmalıProgramın yeniden başlamasını bekleyin; kendiliğinden başlamazsa programı kapatıp yeniden açın.Sonra kaydı yeniden girin. NereyeYönetim › Yıl Sonu Devri"}
+  ✓ bakım penceresi: Program Yeniden Başlatılmayı Bekliyor | Devri Durduran Neden Ne Oldu“001 · Şirket 1” şirketinde yıl sonu devri hazırlandı, program yeniden başlatılmayı bekliyor; bu sırada kayıt gi
+  ✓ 503: kayıt yazılmadı (veri tabanı)
+2026-12-05T06:00:17.013Z [WARN] Yarıda kalan devri yenileme (2026) açılışta tamamlandı.
+CUMLE {"tz":"UTC","yer":"yenilendi-001","metin":"2026 yılının devri düzeltmelerle yeniden yapıldı: 2026 arşivi ve 2027 yılının açılışları yenilendi. Düzeltilmiş açılışlar program açılırken devreye girdi. Önceki Devir Raporu arşivde saklı."}
+  ✓ sonuç: 2026 yılının devri düzeltmelerle yeniden yapıldı: 2026 arşivi ve 2027 yılının açılışları yenilendi. Düzeltilmiş açılışlar program açılırken devreye girdi. Önceki Devir Raporu arşivde saklı.
+  ✓ yeniden başlatmadan sonra sonuç kartında 'yeniden başlatılacak' uyarısı yok (Devir Yenilendi 2026 yılının devri düzeltmelerle yeniden yapıldı: 2026 arşivi ve 2027 yılının açılışları yenilendi. Düzeltilmiş açılışlar program açılırken devreye girdi. Önceki Devir Raporu arşivde s)
+RAPOR-UYARILARI {"tz":"UTC","raporUyari":[]}
+  ✓ yenilenmiş Devir Raporu ekranda (yedek 2026-12-05T06-00-09-473Z-devri-yenile-oncesi-2026)
+  ✓ önceki rapor saklı (1)
+  ✓ sonuç görüldü: açılış işareti silindi
+  ✓ program bir kez daha yeniden başladı (2)
+  ✓ veri tabanı: yeni yılın açılışı 900 ([900])
+  ✓ EKRAN: cari kartında açılış 900 (₺900,00)
+  ✓ oturumda Aralık mahsubu geri alındı (200 )
+  ✓ oturumda borç 1100 (200 )
+  ✓ oturumda Aralık mahsubu yeniden (200 )
+CUMLE {"tz":"UTC","yer":"bitir-001-istenmedi","metin":"2026 yılının devri düzeltmelerle yeniden hazırlandı; düzeltilmiş açılışlar program yeniden başlayınca devreye girer. Program bu kurulumda kendiliğinden yeniden başlayamıyor: programı kapatıp yeniden açın. Yeniden açılana kadar bu şirkete kayıt girilemez."}
+  ✓ istendi = false bekleme cümlesi: 2026 yılının devri düzeltmelerle yeniden hazırlandı; düzeltilmiş açılışlar program yeniden başlayınca devreye girer. Program bu kurulumda kendiliğinden yeniden başlayamıyor: programı kapatıp yeniden açın. Yeniden açılana kadar bu şirkete kayıt girilemez.
+  ✓ istendi = false: 'yeniden başlatılıyor' satırı yok
+CUMLE {"tz":"UTC","yer":"bitir-001-istenmedi-uyari","metin":"Program Yeniden Başlatılacak Ne Oldu“001 · Şirket 1” şirketinin 2026 yılı devri yenilendi; düzeltilmiş arşiv yerine kondu, düzeltilmiş açılışlarla yeni yıl dosyası program yeniden başlarken devreye girer. Neden Önemliİlk şirketin (001) dosyası kullanıcı ve oturum bilgileriyle birlikte tutulduğu için çalışırken değiştirilemez; yeniden başlatmaya kadar bu şirkette kayıt girilemez. Program yeniden başlayana kadar şirketin dosyası yenilemeden önceki hâlinde; yenilemeden önce alınan yedek Yönetim › Yedekler › Devir Yedekleri'nde. Ne YapmalıProgramı kapatıp yeniden açın (bu kurulumda program kendiliğinden yeniden başlayamıyor).Açılışta Devir Raporu'nu inceleyin ve Mutabakat Testi'ni çalıştırın. NereyeYönetim › Yıl Sonu Devri"}
+  ✓ uyarı: Program Yeniden Başlatılacak Ne Oldu“001 · Şirket 1” şirketinin 2026 yılı devri yenilendi; düzeltilmiş arşiv yerine kondu, düzeltilmiş açılışlarla yeni yıl dosy
+  ✓ yeniden başlatma bekliyor: Devri Yenile PASİF
+CUMLE {"tz":"UTC","yer":"yeniden-baslatma-bekliyor-neden","metin":"Devri Yenile: Program Yeniden Başlatılınca Uygulanacak."}
+  ✓ neden: Devri Yenile: Program Yeniden Başlatılınca Uygulanacak.
+CUMLE {"tz":"UTC","yer":"yeniden-baslatma-bekliyor-kart","metin":""}
+  ✗ kart: 
+  ✓ yeniden başlatma bekliyor: oturuma dönüş / Oturumu Göster yok (oturum kapandı)
+CUMLE {"tz":"UTC","yer":"yeniden-baslatma-bekliyor-bakim-satiri","metin":"Devir yenilemesi hazırlandı; program yeniden başlatılmayı bekliyor · Ofis yöneticisi · 05.12.2026 06:00"}
+  ✓ bakım satırı: Devir yenilemesi hazırlandı; program yeniden başlatılmayı bekliyor · Ofis yöneticisi · 05.12.2026 06:00
+  ✓ elle yeniden başlatmadan önce açılış 900 ([900])
+2026-12-05T06:00:25.309Z [WARN] Yarıda kalan devri yenileme (2026) açılışta tamamlandı.
+CUMLE {"tz":"UTC","yer":"acilis-bildirimi-tamam","metin":"2026 yılının devri yenilendi; düzeltilmiş açılışlar program açılırken devreye girdi.×"}
+  ✓ açılış bildirimi: 2026 yılının devri yenilendi; düzeltilmiş açılışlar program açılırken devreye girdi.×
+ISTEK-SAYISI {"tz":"UTC","yer":"ana-sayfa-isaretli","toplam":29,"arsiv":1,"sureMs":659}
+  ✓ işaretli açılışta tek arşiv durumu isteği — şirket seçicinin isteği paylaşılır (1)
+  ✓ bildirim bir kez: işaret silindi
+ISTEK-SAYISI {"tz":"UTC","yer":"ana-sayfa-isaretsiz","toplam":36,"arsiv":1,"sureMs":2140}
+  ✓ işaret ek istek açmaz: işaretsiz açılışta da arşiv isteği 1 (şirket seçicinin) = işaretli 1
+  ✓ veri tabanı: açılış 1.100 ([1100])
+  ✓ EKRAN: cari kartında açılış 1.100 (₺1.100,00)
+  ✓ (B) sayfa yeniden açılınca sonuç arşiv durumundan: yenilendi
+  ✓ başarılı yenilemede ek kart yok
+  ✓ oturumda Aralık mahsubu geri alındı (200 )
+  ✓ oturumda borç 1300 (200 )
+  ✓ oturumda Aralık mahsubu yeniden (200 )
+  ✓ (C) açılış işareti yazıldı
+2026-12-05T06:00:35.526Z [ERROR] Yıl sonu devrinin hazırlığı uygulanamadı (001, 2026; devir-2026-52e4be27); sunucu devirden önceki veriyle açılıyor Error: Yedek dosyası okunamadı: file is not a database
+    at inspectBackup (file:///dev/shm/d5t3-mut-m3-neden-yok/server/lib/company-backups.mjs:116:11)
+    at applyStagedRestore (file:///dev/shm/d5t3-mut-m3-neden-yok/server/lib/company-backups.mjs:294:5)
+    at buildApp (file:///dev/shm/d5t3-mut-m3-neden-yok/server/app.mjs:188:38)
+    at createApp (file:///dev/shm/d5t3-mut-m3-neden-yok/server/app.mjs:126:17)
+    at open (file:///dev/shm/d5t3-mut-m3-neden-yok/test/e2e/senaryo-d5t3-001.mjs:56:9)
+    at elleYenidenBaslat (file:///dev/shm/d5t3-mut-m3-neden-yok/test/e2e/senaryo-d5t3-001.mjs:70:9)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///dev/shm/d5t3-mut-m3-neden-yok/test/e2e/senaryo-d5t3-001.mjs:444:3
+2026-12-05T06:00:35.531Z [WARN] Önceki çalışmada bakım kipi yarıda kaldı (001 · Şirket 1: devir yenileniyor); canlı veri değişmedi, kip kaldırıldı.
+2026-12-05T06:00:35.536Z [WARN] Devri yenileme (2026) tamamlanmamıştı ve uygulanmadı; şirket önceki devrin hâlinde.
+  ✓ hazırlık açılışta uygulanamadı (false)
+CUMLE {"tz":"UTC","yer":"acilis-bildirimi-uygulanamadi","metin":"Devri Yenileme Program Açılırken Uygulanamadı | Devri Durduran Neden Ne Olduİlk şirketin (001) 2026 yılı devrinin yenilemesi program açılırken uygulanamadı (yenileme yarıda kesilmiş, program o sırada güncelleniyor ya da hazırlanan dosya okunamıyor olabilir). Neden DuruyorYarım yenileme uygulanmaz; şirket ve arşiv yenilemeden önceki hâline döndü, düzeltme oturumunda yaptıklarınız uygulanmadı. Şirketin verisi ve arşivi yenilemeden önceki hâlinde; yenilemeden önce alınan yedek Yönetim › Yedekler › Devir Yedekleri'nde. Ne YapmalıYıl Sonu Devri'nde Devri Yenile'yi yeniden başlatıp düzeltmeleri yeniden girin.Sorun sürerse destek ekibine haber verin. NereyeYönetim › Yıl Sonu Devri"}
+  ✓ açılışta uygulanamadı penceresi: Devri Yenileme Program Açılırken Uygulanamadı | Devri Durduran Neden Ne Olduİlk şirketin (001) 2026 yılı devrinin yenilemesi program açılırken uygulanamadı (yenileme yarıda kesilmiş, program o sırada güncelleniyor ya da hazırlanan dosya okunamıyor 
+  ✓ (C) bildirim bir kez: işaret silindi
+  ✓ veri tabanı: açılış 1.100 KALDI (1.300 değil) ([1100])
+CUMLE {"tz":"UTC","yer":"sonuc-uygulanamadi","metin":"Devri Yenileme Uygulanamadı Devri Yenileme Program Açılırken Uygulanamadı Ne Olduİlk şirketin (001) 2026 yılı devrinin yenilemesi program açılırken uygulanamadı (yenileme yarıda kesilmiş, program o sırada güncelleniyor ya da hazırlanan dosya okunamıyor olabilir). Neden DuruyorYarım yenileme uygulanmaz; şirket ve arşiv yenilemeden önceki hâline döndü, düzeltme oturumunda yaptıklarınız uygulanmadı. Şirketin verisi ve arşivi yenilemeden önceki hâlinde; yenilemeden önce alınan yedek Yönetim › Yedekler › Devir Yedekleri'nde. Ne YapmalıYıl Sonu Devri'nde Devri Yenile'yi yeniden başlatıp düzeltmeleri yeniden girin.Sorun sürerse destek ekibine haber verin. NereyeYönetim › Yıl Sonu Devri Duruma Dön"}
+  ✓ Yıl Sonu Devri sonucu: Devri Yenileme Uygulanamadı Devri Yenileme Program Açılırken Uygulanamadı Ne Olduİlk şirketin (001) 2026 yılı devrinin yenilemesi program açılırken uygulanamadı (yenileme yarıda kesilmiş, program o sı
+CUMLE {"tz":"UTC","yer":"durum-son-yenile-karti","metin":"Son Devri Yenileme Uygulanamadı05.12.2026 06:00 Devri Yenileme Program Açılırken Uygulanamadı Ne Olduİlk şirketin (001) 2026 yılı devrinin yenilemesi program açılırken uygulanamadı (yenileme yarıda kesilmiş, program o sırada güncelleniyor ya da hazırlanan dosya okunamıyor olabilir). Neden DuruyorYarım yenileme uygulanmaz; şirket ve arşiv yenilemeden önceki hâline döndü, düzeltme oturumunda yaptıklarınız uygulanmadı. Şirketin verisi ve arşivi yenilemeden önceki hâlinde; yenilemeden önce alınan yedek Yönetim › Yedekler › Devir Yedekleri'nde. Ne YapmalıYıl Sonu Devri'nde Devri Yenile'yi yeniden başlatıp düzeltmeleri yeniden girin.Sorun sürerse destek ekibine haber verin. NereyeYönetim › Yıl Sonu Devri"}
+  ✓ kalıcı kart: Son Devri Yenileme Uygulanamadı05.12.2026 06:00 Devri Yenileme Program Açılırken Uygulanamadı Ne Olduİlk şirketin (001) 2026 yılı devrinin yenilemesi program açılırken uygulanamadı (yenileme yarıda ke
+  ✓ uygulanamadıktan sonra Devri Yenile yeniden açık
+  ✓ EKRAN: cari kartında açılış 1.100 kaldı (₺1.100,00)
+  ✓ yetkisiz: işaret olsa da yönetici arşiv durumu isteği yok (GET /api/admin/devir/arsiv-bilgi)
+  ✓ yetkisiz: arşiv durumu 403
+  ✓ yetkisiz: Yıl Sonu Devri ve Devri Yenile yok
+  ✗ ekrandaki 16 cümlede iç kod / İngilizce / boş yok
+  ✓ sayfa hatası yok ()
+
+senaryo-d5t3-001: 69 denetim geçti, 3 başarısız

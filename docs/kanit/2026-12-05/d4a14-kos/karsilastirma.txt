@@ -1,0 +1,13 @@
+D4a TUR 14 kâhin karşılaştırması (taban t252-d4a14-taban 5f07e01df ↔ yeni son kod c78a793b5; normalleştirme: süre, geçici yol, commit, koşu adı, saat):
+cari UTC: farklı satır 0
+cari Europe_Istanbul: farklı satır 0
+defter UTC: farklı satır 0
+defter Europe_Istanbul: farklı satır 0
+--- sürücü (iki TZ tek koşuda; öz denetim satırları senaryo senaryo):
+d4a14-surucu-muhasebe-taban.log · senaryo×TZ 387 · AYNI 20264 · U 2012 · P 18 · K 180 · R 2 · SINIFLANMADI 32 · ÖLÇÜLEMEDİ 828 · SUSMA 44 · red farkı 36 · adım farkı 26 · 'RED #' satırı 42 · '→ OLCULEMEDI' satırı 12
+    kanit satırı yok
+d4a14-surucu-muhasebe-Europe_Istanbul.log · senaryo×TZ 387 · AYNI 20264 · U 2012 · P 18 · K 180 · R 2 · SINIFLANMADI 32 · ÖLÇÜLEMEDİ 828 · SUSMA 44 · red farkı 36 · adım farkı 26 · 'RED #' satırı 42 · '→ OLCULEMEDI' satırı 12
+    kanit satırı yok
+[UTC] senaryo farkı (taban ↔ yeni): 0
+[Europe/Istanbul] senaryo farkı (taban ↔ yeni): 0
+sürücü başarısız listesi taban {'bicim': 'node:test', 'toplam': 21874, 'gecen': 21270, 'basarisiz': 162, 'iptal': 0, 'atlanan': 442} · yeni {'bicim': 'node:test', 'toplam': 21874, 'gecen': 21270, 'basarisiz': 162, 'iptal': 0, 'atlanan': 442} · ad kümesi aynı: True · taban 0 · yeni 0

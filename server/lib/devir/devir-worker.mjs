@@ -89,7 +89,10 @@ export function runApplyDry({ livePath, workDir, job, time, previewStamp = "", r
     pristineDb.exec("BEGIN");
     try {
       preview = runPreview({ store: pristine, ledger: ps.ledger, job });
-      const entries = ps.ledger.build();
+      // 2.5.2 D4c TUR 4 (İş 1 — B1, BM-D4A13-1 (3)): değişmezler Ana Defter'in KARMA yevmiyesini okur (kilitli dönem DONMUŞ satırlardan — planın okuduğu kaynak, plan-reader
+      // ledger.book). Önceden güncel kuralla baştan türetme (build) okunuyordu: kilitli dönemi eski kuralla donmuş ve Kural Farkı Düzeltme Fişi'yle düzeltilmiş dosyada fişin
+      // düzelttiği fark değişmezlerde İKİ KEZ sayılıyor, devir '519 beklenen 1.800 / bulunan 4.200' ile duruyordu. Donmuş = güncel türetme olan dosyada ikisi aynı.
+      const entries = ps.ledger.book({ live: ps.ledger.build() });
       live = {
         balances: balancesOf(entries),
         balancesK: balancesOf(entries, { to: job.K }),
@@ -149,7 +152,7 @@ export function runApplyDry({ livePath, workDir, job, time, previewStamp = "", r
     const measure = (store, services) => {
       store.db.exec("BEGIN");
       try {
-        return { store, entries: services.ledger.build(), period: services.period, snapshots: services.ledger.snapshots, integrity: services.integrity.run() };
+        return { store, entries: services.ledger.book({ live: services.ledger.build() }), period: services.period, snapshots: services.ledger.snapshots, integrity: services.integrity.run() };
       } finally {
         store.db.exec("COMMIT");
       }

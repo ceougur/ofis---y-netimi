@@ -1,0 +1,4 @@
+# Tekrar koşusu (İş 2 testi tek borç sırası alanlarıyla genişletildikten sonra; UTC; kos.py M2b M2c)
+M2b-butun-baglar-arsive | ÖLDÜ | çıkış 1 # pass 0 # fail 2 + actual - expected (Açık Faturalar satır 0 → 1, planRemaining 150 → 0)
+M2c-iade-bagi-de-arsive | ÖLDÜ | çıkış 1 # pass 0 # fail 2 + actual - expected
+# MS1 YAŞADI — Alacak Yaşlandırma'da EŞDEĞER: satış faturası kalemi (kalem-inv) report-center'da skip kümesinde (D4c TUR 3), tarih dayanağı olmaz; Nakit Akışı'nda ayrışabilir (DENENMEDİ).

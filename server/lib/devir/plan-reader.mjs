@@ -17,6 +17,7 @@ import { CLOSE_RULE_WAIVE, closeDaySql } from "../accounts.mjs";
 import { postedRuleDiffCorrections, ruleDiffCorrectionPlan, ruleDiffCorrectionYear } from "../ledger-opening.mjs";
 import { INVOICE_KINDS } from "../invoice-math.mjs";
 import { voucherNoText } from "../ledger-vouchers.mjs";
+import { correctedThrough, createLockGuide } from "../lock-guide.mjs";
 import { dayAfter } from "./plan.mjs";
 import { DEVIR_YEARS_KEY, devirYearsOfSetting } from "./archives.mjs";
 import { tersKayitKSonrasiOlgusu } from "./preflight.mjs";
@@ -535,6 +536,10 @@ function preflightFacts({ store, ledger, live, K, today, accountList, names = ne
       // 2.5.2 D4a TUR 7 (İş 1 (c) BM-K2-1): liste KOŞULSUZ — önceden yalnız alt defter farkı varken doluydu; saf S-KD-2'de (yalnız 'kural-farki-kilit') fiş yeni yıldayken ileti "kilidi geriye
       // alın" adımıyla başlıyor, sunucu reddediyordu. Hangi fişin adımı engellediğini ileti sunucunun kuralıyla seçer (preflight.mjs reverseFirst).
       etkinFisler: posted.active.map(voucher => ({ kimlik: voucher.id, no: voucherNoText(voucher.year, voucher.no), tarih: voucher.date })),
+      // 2.5.2 D4c TUR 4 — İş 4 (K; S-DKK4A-1 = A, d4c3-rapor §10): kilidi K'den önceki güne almanın / kaldırmanın adımları Dönem Kilidi'nin KENDİ hesabından (lib/lock-guide.mjs —
+      // PUT'un 409 iletisiyle aynı işlev, kilidin şimdiki yerinden). null: kilit yok, iniş değil ya da engelleyen etkin fiş yok (PUT kabul eder) — ön denetim bugünkü adımı yazar.
+      kilitPlani: lock && correctedThrough(K) < lock ? createLockGuide({ store, previous: lock }).unlock(correctedThrough(K)) : null,
+      kaldirPlani: lock ? createLockGuide({ store, previous: lock }).unlock("") : null,
     };
   } else facts.kuralFarki = { satir: 0, altDefter: 0, tutarMinor: 0, dondurmaSuruyor: Boolean(pending) };
   // Aralık KDV mahsubu (G4 UYARIR; tasarım §3.8 / B-11).

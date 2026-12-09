@@ -1,0 +1,388 @@
+TAP version 13
+# Subtest: D5 TUR 3 — Devri Yenile düğmesi durum alanından
+    # Subtest: mumkun === true → açık, cümle ve neden yok (şirket kodundan bağımsız)
+    not ok 1 - mumkun === true → açık, cümle ve neden yok (şirket kodundan bağımsız)
+      ---
+      duration_ms: 1.144183
+      type: 'test'
+      location: '/dev/shm/d5t3-eski/k/test/devir-d5t3-saf.test.mjs:59:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        D5.yenileDugmesi yok (saf blokta dışa verilmeli)
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/d5t3-eski/k/test/devir-d5t3-saf.test.mjs:43:10)
+        TestContext.<anonymous> (file:///dev/shm/d5t3-eski/k/test/devir-d5t3-saf.test.mjs:60:21)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+      ...
+    # Subtest: her 'mumkun: false' hâli → kapalı, 'Devri Yenile: <başlık>.' cümlesi, dört alanlı neden; dönüş yalnız 'suruyor' + is
+    not ok 2 - her 'mumkun: false' hâli → kapalı, 'Devri Yenile: <başlık>.' cümlesi, dört alanlı neden; dönüş yalnız 'suruyor' + is
+      ---
+      duration_ms: 0.247116
+      type: 'test'
+      location: '/dev/shm/d5t3-eski/k/test/devir-d5t3-saf.test.mjs:65:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        D5.yenileDugmesi yok (saf blokta dışa verilmeli)
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/d5t3-eski/k/test/devir-d5t3-saf.test.mjs:43:10)
+        TestContext.<anonymous> (file:///dev/shm/d5t3-eski/k/test/devir-d5t3-saf.test.mjs:67:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: 'yeniden-baslatma-bekliyor' nedeni 'Neden Önemli' (uyarı) başlığıyla; durduran neden 'Neden Duruyor'
+    ok 3 - 'yeniden-baslatma-bekliyor' nedeni 'Neden Önemli' (uyarı) başlığıyla; durduran neden 'Neden Duruyor'
+      ---
+      duration_ms: 0.570323
+      type: 'test'
+      ...
+    # Subtest: mumkun yalnız === true açar ('false' metni, 1, eksik → kapalı)
+    not ok 4 - mumkun yalnız === true açar ('false' metni, 1, eksik → kapalı)
+      ---
+      duration_ms: 0.227078
+      type: 'test'
+      location: '/dev/shm/d5t3-eski/k/test/devir-d5t3-saf.test.mjs:84:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        D5.yenileDugmesi yok (saf blokta dışa verilmeli)
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/d5t3-eski/k/test/devir-d5t3-saf.test.mjs:43:10)
+        TestContext.<anonymous> (file:///dev/shm/d5t3-eski/k/test/devir-d5t3-saf.test.mjs:85:78)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: bilinmeyen durum / bozuk neden ekranı düşürmez: kapalı + genel cümle
+    not ok 5 - bilinmeyen durum / bozuk neden ekranı düşürmez: kapalı + genel cümle
+      ---
+      duration_ms: 0.162383
+      type: 'test'
+      location: '/dev/shm/d5t3-eski/k/test/devir-d5t3-saf.test.mjs:87:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        D5.yenileDugmesi yok (saf blokta dışa verilmeli)
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/d5t3-eski/k/test/devir-d5t3-saf.test.mjs:43:10)
+        TestContext.<anonymous> (file:///dev/shm/d5t3-eski/k/test/devir-d5t3-saf.test.mjs:89:23)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: alan yoksa (eski sunucu): bakımda kapalı + cümle, değilse açık
+    not ok 6 - alan yoksa (eski sunucu): bakımda kapalı + cümle, değilse açık
+      ---
+      duration_ms: 0.12198
+      type: 'test'
+      location: '/dev/shm/d5t3-eski/k/test/devir-d5t3-saf.test.mjs:95:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        D5.yenileDugmesi yok (saf blokta dışa verilmeli)
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/d5t3-eski/k/test/devir-d5t3-saf.test.mjs:43:10)
+        TestContext.<anonymous> (file:///dev/shm/d5t3-eski/k/test/devir-d5t3-saf.test.mjs:96:18)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..6
+not ok 1 - D5 TUR 3 — Devri Yenile düğmesi durum alanından
+  ---
+  duration_ms: 3.338087
+  type: 'suite'
+  location: '/dev/shm/d5t3-eski/k/test/devir-d5t3-saf.test.mjs:58:1'
+  failureType: 'subtestsFailed'
+  error: '5 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: D5 TUR 3 — 001 Bitir: bekleme cümlesi (başarı değil) ve yeniden başlatmadan sonraki sonuç
+    # Subtest: istendi true / false: iki ayrı cümle, ikisi de 'yeniden başlayınca devreye girer'
+    not ok 1 - istendi true / false: iki ayrı cümle, ikisi de 'yeniden başlayınca devreye girer'
+      ---
+      duration_ms: 0.321386
+      type: 'test'
+      location: '/dev/shm/d5t3-eski/k/test/devir-d5t3-saf.test.mjs:106:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        D5.yenileSonucu yok (saf blokta dışa verilmeli)
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/d5t3-eski/k/test/devir-d5t3-saf.test.mjs:43:10)
+        TestContext.<anonymous> (file:///dev/shm/d5t3-eski/k/test/devir-d5t3-saf.test.mjs:107:21)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+      ...
+    # Subtest: yalnız sonuc.yenidenBaslatma.gerekli (aşama adı farklı) da bekleme; 002'nin done'ı ve süren iş bekleme DEĞİL
+    not ok 2 - yalnız sonuc.yenidenBaslatma.gerekli (aşama adı farklı) da bekleme; 002'nin done'ı ve süren iş bekleme DEĞİL
+      ---
+      duration_ms: 0.232262
+      type: 'test'
+      location: '/dev/shm/d5t3-eski/k/test/devir-d5t3-saf.test.mjs:118:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        D5.yenileSonucu yok (saf blokta dışa verilmeli)
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/d5t3-eski/k/test/devir-d5t3-saf.test.mjs:43:10)
+        TestContext.<anonymous> (file:///dev/shm/d5t3-eski/k/test/devir-d5t3-saf.test.mjs:119:18)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: yenile001Sonucu: aynı çalışma ok → tamam; ok false → uygulanamadı (sunucunun dört alanlı iletisi); başka çalışma → bekliyor / bilinmiyor
+    not ok 3 - yenile001Sonucu: aynı çalışma ok → tamam; ok false → uygulanamadı (sunucunun dört alanlı iletisi); başka çalışma → bekliyor / bilinmiyor
+      ---
+      duration_ms: 0.348077
+      type: 'test'
+      location: '/dev/shm/d5t3-eski/k/test/devir-d5t3-saf.test.mjs:125:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        D5.yenile001Sonucu yok (saf blokta dışa verilmeli)
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/d5t3-eski/k/test/devir-d5t3-saf.test.mjs:43:10)
+        s (file:///dev/shm/d5t3-eski/k/test/devir-d5t3-saf.test.mjs:127:54)
+        TestContext.<anonymous> (file:///dev/shm/d5t3-eski/k/test/devir-d5t3-saf.test.mjs:128:22)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 2 - D5 TUR 3 — 001 Bitir: bekleme cümlesi (başarı değil) ve yeniden başlatmadan sonraki sonuç
+  ---
+  duration_ms: 2.317549
+  type: 'suite'
+  location: '/dev/shm/d5t3-eski/k/test/devir-d5t3-saf.test.mjs:104:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: D5 TUR 3 — açılış bildirimi (işaret yalnız bu tarayıcıda, eşleşince bir kez)
+    # Subtest: işaret yok / bozuk / 7 günden eski → sil; 6 gün 23 saat → durur
+    not ok 1 - işaret yok / bozuk / 7 günden eski → sil; 6 gün 23 saat → durur
+      ---
+      duration_ms: 0.27017
+      type: 'test'
+      location: '/dev/shm/d5t3-eski/k/test/devir-d5t3-saf.test.mjs:143:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        D5.acilisBildirimi yok (saf blokta dışa verilmeli)
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/d5t3-eski/k/test/devir-d5t3-saf.test.mjs:43:10)
+        TestContext.<anonymous> (file:///dev/shm/d5t3-eski/k/test/devir-d5t3-saf.test.mjs:144:18)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+      ...
+    # Subtest: eşleşen ok → tamam cümlesi; ok false → uygulanamadı iletisi; eşleşmeyen / okunamayan → bekle
+    not ok 2 - eşleşen ok → tamam cümlesi; ok false → uygulanamadı iletisi; eşleşmeyen / okunamayan → bekle
+      ---
+      duration_ms: 0.196617
+      type: 'test'
+      location: '/dev/shm/d5t3-eski/k/test/devir-d5t3-saf.test.mjs:150:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        D5.acilisBildirimi yok (saf blokta dışa verilmeli)
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/d5t3-eski/k/test/devir-d5t3-saf.test.mjs:43:10)
+        TestContext.<anonymous> (file:///dev/shm/d5t3-eski/k/test/devir-d5t3-saf.test.mjs:152:21)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 3 - D5 TUR 3 — açılış bildirimi (işaret yalnız bu tarayıcıda, eşleşince bir kez)
+  ---
+  duration_ms: 0.538293
+  type: 'suite'
+  location: '/dev/shm/d5t3-eski/k/test/devir-d5t3-saf.test.mjs:140:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: D5 TUR 3 — Yıl Sonu Devri açılışında Devri Yenile ucuna istek yok (kaynak taraması)
+    # Subtest: yukle() Yenile ucunu ve ön denetimi çağırmaz; ön denetim yalnız Devri Yenile penceresinde
+    not ok 1 - yukle() Yenile ucunu ve ön denetimi çağırmaz; ön denetim yalnız Devri Yenile penceresinde
+      ---
+      duration_ms: 0.62271
+      type: 'test'
+      location: '/dev/shm/d5t3-eski/k/test/devir-d5t3-saf.test.mjs:164:3'
+      failureType: 'testCodeFailure'
+      error: 'yukle() Devri Yenile ucuna istek gönderiyor'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d5t3-eski/k/test/devir-d5t3-saf.test.mjs:170:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    1..1
+not ok 4 - D5 TUR 3 — Yıl Sonu Devri açılışında Devri Yenile ucuna istek yok (kaynak taraması)
+  ---
+  duration_ms: 0.677376
+  type: 'suite'
+  location: '/dev/shm/d5t3-eski/k/test/devir-d5t3-saf.test.mjs:163:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..4
+# tests 12
+# suites 4
+# pass 1
+# fail 11
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 108.512838

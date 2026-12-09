@@ -1,0 +1,32 @@
+{
+  "ad": "d4a14-e2e-senaryo-defter-243-Europe_Istanbul",
+  "komut": "node test/e2e/senaryo-defter-243.mjs",
+  "commit": "4a497619ba847a67f6a4b4f1943e4cff0bdab84b",
+  "dal": "worktree-agent-ab05874101f8cbaaa",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T17:24:56.461Z",
+  "sure_sn": 31.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 33,
+    "gecen": 33,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/s/464153500745/scratchpad/d4a14/kanit/2026-12-05/d4a14-e2e-senaryo-defter-243-Europe_Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ab05874101f8cbaaa",
+  "ham_cikti_sha256": "b9b11172a0c022351e36cea8a6d310ba9bb2ab553e42128b221c05f0b58468ea",
+  "ham_cikti_bayt": 4552
+}

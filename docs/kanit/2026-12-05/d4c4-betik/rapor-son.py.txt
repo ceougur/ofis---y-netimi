@@ -1,0 +1,76 @@
+import sys
+p = sys.argv[1]
+tablo = open(sys.argv[2]).read().rstrip('\n')
+commits = open(sys.argv[3]).read().rstrip('\n')
+s = open(p).read()
+
+def rep_line_starting(prefix, new):
+    global s
+    lines = s.split('\n')
+    hits = [i for i, l in enumerate(lines) if l.startswith(prefix)]
+    assert len(hits) == 1, (prefix, hits)
+    lines[hits[0]] = new
+    s = '\n'.join(lines)
+
+def rep(a, b):
+    global s
+    assert s.count(a) == 1, a
+    s = s.replace(a, b)
+
+rep('(son commit: ⟨UÇ⟩)', "(son kanıt commit'i 8729ee727 + betik / rapor commit'i bu raporun commit'i; uç: `git ls-remote origin claude/ajan-252-d4c4`)")
+rep_line_starting('SÜREN KOŞU:', "SÜREN KOŞU: — (bütün koşular bitti, 05.12 ~17:40 UTC. Sürdürme ajanının koşuları — kapsayıcı 05.12 ~15:30 UTC yenilendi, 16:10 UTC başladı: kâhin defter yeni / eski × iki TZ (önceki ajanın defter kanıtı commit'siz kaybolmuştu — YENİDEN), kâhin cari yeni / eski UTC + yeni İstanbul, sürücü p1 / p2 yeni / eski, komşu İstanbul p1–p4, e2e 26 senaryo × iki TZ, ekran-kdv iki TZ, ders 60 kısa koşuları. Kodda değişiklik YOK — 86653d243'ten sonraki commit'lerin hepsi belge / kanıt.)")
+
+rep_line_starting('Bu turda ekran görüntüsü ALINMADI', """İş 6 cümlesi EKRANDA görüldü (sürdürme ajanı; betik docs/kanit/2026-12-05/d4c4-ekran-kdv/ekran-kdv.mjs.txt — veri programın KENDİ API'siyle, devir-d4c4-kdv'nin dünyası AYNEN: S-2511 10.11.2025 1.000 + KDV, S-2612 05.12.2026 2.000, A-2612 20.12.2026 4.000, Aralık 2026 mahsubu; devirsiz dosya + devirliKur kopyası; yol Raporlar › Tüm Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur, Aralık 2026 seçili). Görüntüler docs/kanit/2026-12-05/d4c4-ekran-kdv/{UTC,Europe_Istanbul}-kdv-mahsup-{devirsiz,devirli}-aralik.png + sonuc.json (iki TZ aynı):
+| Dosya | Cümle | Engel / uyarı (ekranda) | Düğmeler |
+|---|---|---|---|
+| Devirsiz | YOK | 'Aralık 2026 zaten mahsup edildi. Yeniden yapmak için önce o mahsubu geri alın.' | Mahsup Fişini Oluştur pasif; Geri Al etkin |
+| Devirli | VAR: 'Devirden önce mahsubu yapılmamış önceki yıl ayı (Kasım 2025) dönemleriyle birlikte açılış olarak bu yıla devretti; KDV Özeti'ndeki Önceki Dönemden Devreden satırı devir yapılmamış dosyadakinden farklı görünebilir (hesap bakiyeleri aynıdır).' | devrin 409 cümlesi (§13 AYNEN) + 'Aralık 2026 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.' | Mahsup Fişini Oluştur pasif |
+Sayfa hatası yok (iki TZ). Betiğin çıkışı 0 ('EKRAN-KDV: GEÇTİ'); kanit.mjs hükmü 'BELİRSİZ (özet satırı tanınmadı)' — betik node:test / senaryo özet satırı basmıyor; kanıt sonuc.json + görüntüler.
+GÖRÜNÜM GÖZLEMİ (ders 57 — ana oturum değerlendirsin; kod DEĞİŞTİRİLMEDİ): cümle var olan `.hof-tax-warn` sınıfını kullanıyor (ön izlemenin `view.warnings` uyarılarıyla aynı: kalın, uyarı rengi, gövde puntosu) ve düğme satırının ALTINDA, 'Mahsup Edilen Aylar' başlığının üstünde duruyor; komşu engel cümleleri (`.hof-form-error`) küçük kırmızı ve düğmelerin ÜSTÜNDE. Görüntüde bilgilendirme cümlesi pencerenin en göze batan yazısı ve engellerden ayrı yerde. Öneri (D5'E §29 madde 5): cümleyi düğmelerin üstüne (uyarıların yanına) ya da sakin bilgi stiline almak + e2e'de hesaplanmış stil denetimi. Sürdürmede yapılmadı: görev metni yeni kodu yalnız kendi değişikliğimin yeniden üretilmiş kırmızısına bağlıyor; bu bir test kırmızısı değil, görünüm kararı.
+e2e senaryolarının kendi görüntüleri (EKRAN_DIR) not defterinde: /tmp/claude-0/s/464153500745/scratchpad/d4c4/ekran (47 MB; depoya alınmadı).""")
+
+rep('| test:kahin-cari | ⟨KC-E-U⟩ | — | ⟨KC-Y-U⟩ | ⟨KC-Y-I⟩ |',
+    "| test:kahin-cari | 129 senaryo (12 atlanan — 2.4.5 kararı) · 29.806 / 29.806 · 30.417 denetim · 0 fark · 7 bilinen sınır · 611 yapım aşaması (Cari kâhini 36 2, GÖ 245, K1–K5 11, Ç5-C 353) · GEÇTİ (716 sn) | — (görev metni istemedi) | AYNI sayılar · GEÇTİ (742 sn) | AYNI sayılar · GEÇTİ (698 sn) |")
+rep('| Muhasebe sürücüsü p1 (s1; iki TZ) | ⟨S1-E⟩ | | ⟨S1-Y⟩ | |',
+    "| Muhasebe sürücüsü p1 (s1; iki TZ tek koşuda, 96 senaryo) | node:test 9.336 / 9.172 / 138 başarısız / 0 / 26 atlanan; sınıflar AYNI 9.000 · U 172 · P 6 · K 94 · R 2 · SINIFLANMADI 12 · ÖLÇÜLEMEDİ 24 · SUSMA 2 | (aynı koşu) | sayılar ve sınıflar BİREBİR aynı; satır satır TEK fark s139a 'kural-farki-fis-yeni-yilda' iletisinin adımları (iki TZ) | (aynı koşu) |")
+rep('| Muhasebe sürücüsü p2 (s0, s2–s9, gp0, ras; iki TZ) | ⟨S2-E⟩ | | ⟨S2-Y⟩ | |',
+    "| Muhasebe sürücüsü p2 (s0, s2–s9, gp0, ras; iki TZ tek koşuda, 98 senaryo) | 12.538 / 12.098 / 24 başarısız / 0 / 416 atlanan; AYNI 11.264 · U 834 · P 12 · K 0 · R 0 · SINIFLANMADI 4 · ÖLÇÜLEMEDİ 396 · SUSMA 20 | (aynı koşu) | satır satır ÖZDEŞ (fark 0) | (aynı koşu) |")
+rep('Değişen satırların nedeni: ⟨KAHIN-NEDEN⟩. Kâhinin sonraki bakımına girdi: ⟨KAHIN-BAKIM⟩.',
+    "Sürücünün 'başarısız' sayıları sürücünün kendi sınıf düzeninin (U / P / K / R / SINIFLANMADI / ÖLÇÜLEMEDİ) sayımıdır; taban ↔ bu tur aynı (kanıt d4c4-surucu-{eski,yeni}-p{1,2}.{json,log} + -ozet.json). "
+    "Değişen satırların nedeni: yalnız s139a 'kural-farki-fis-yeni-yilda' (iki TZ) — taban '… Kural Farkı Düzeltme'de bu fişi Ters Kaydet ile geri alın. (2) … 30.12.2026 … (kilit geriye alınır)' → bu tur '(1) … Yazılmış Düzeltme Fişleri'nden Fiş 2027-000001 için Ters Kaydet'i seçin (ters kayıt fişin kendi tarihiyle yazılır: 01.01.2027). (2) Sonra Dönem Kilidi'nde … 30.12.2026 … o dönemde fark hâlâ varsa program yeni düzeltme fişini önerir.' = İş 4 (K; S-DKK4A-1 = A — ön denetim adımları Dönem Kilidi'nin adımlarıyla tek yerden). Satır K sınıfında kalıyor (K sayısı 94 → 94). Taban ↔ bu tur aynı kalan dikkat satırları: s165 kâhinin senaryo hatası ('Sırayla Mahsup Et — 2026 yılında mahsupsuz ay yok'; İş 8 yok), s163 kdv-mahsup-yapilmamis / s170a 519 / 602 SINIFLANMADI. "
+    "Kâhinin sonraki bakımına girdi: s139a ileti adımları (K) ve §30'daki maddeler.")
+
+rep("package.json'daki uzun koşular (test:mutabakat, test:guvenilirlik) ayrıca kısa koşuyla — §22a.",
+    "package.json'daki koşular kısa ayarla ayrıca (sürdürme ajanı, UTC, son kod): `npm run test:mutabakat -- --islem 1000 --tohumlar 1` GEÇTİ (119 sn; 'Her işlemden sonra Kasa, cariler, stok, taksit kartları, faturalar, çek/senet ve ana defter kuruşu kuruşuna tutarlı'; mutabakat kapısı ortanca 27 ms, en çok 132 ms) · `npm run test:guvenilirlik -- --islem 1000 --tohumlar 1 --taban hepsi` GEÇTİ 2 / 2 (448 sn; taban 'bos' ve 'surum-2.0.19-zincir', her biri 1.000 işlem + 1.001 değişmez kural turu; 162 + 155 yedek, 63 + 69 geri yükleme, yanlış şirkete denemelerin hepsi 409) — kanıt d4c4-d60-{mutabakat,guvenilirlik}-1000x1-UTC.{json,log}, betik d4c4-betik/d60.sh.txt. Uzun koşular (5.000 × 10, 10.000 × 5 × 2) son adayda.")
+
+rep('⟨E2E⟩', "26 senaryo × iki TZ — her TZ'de 909 / 909 denetim, 52 koşunun hepsi çıkış 0 (kanıt d4c4-e2e-<ad>-{UTC,Europe_Istanbul}.{json,log}; betik d4c4-betik/e2e.sh.txt — iki parça a / b, her biri < 30 dk; tek senaryo e2e-tek.sh.txt; ESKI = taban seyrek kopyası, D5_V251 = v2.5.1 arşivi). Seçim: hof-tax.js'e (KDV), değişen iletilere (Dönem Kilidi, Devri Yenile, sıfırlama), Kasa / Genel Bakış'a dokunan senaryolar + 225 ve tarih-form-tarama.\n"
+    "| Senaryo | UTC | İstanbul |\n|---|---|---|\n" + tablo + "\n"
+    "Not: d5t2-devirsiz'in İLK koşusu iki TZ'de betik hatasıyla düştü (ürün değil): UTC'de ESKI kopyası verilmemişti, İstanbul'da CIKTI bir klasöre veriliyordu ('EISDIR', 23 / 24); betik düzeltilip (ESKI + CIKTI=<klasör>/cikti.json) yeniden koşuldu, ikisi 23 / 23. Zincir günlüğü d4c4-betik/e2e-IST-zincir.log.txt ilk çıkışı (1) gösterir; tablodaki satır yeniden koşunun kanıtıdır.")
+
+rep("- hof-tax.js koşullu cümlesinin ekranda görünümü (ekran görüntüsü yok; ders 57'lik yeni düğme yok — yalnız <p class=\"hof-tax-warn\">).",
+    "- hof-tax.js cümlesi ekranda GÖRÜLDÜ (§7, iki TZ); görünüm uyumu (ders 57) ana oturuma gözlem olarak bırakıldı — e2e'de hesaplanmış stil denetimi YOK.")
+rep('- ⟨DOGRULANMADI-EK⟩', "- Kâhin cari tabanın İstanbul koşusu yapılmadı (görev metni o sütunu istemedi; yeni İstanbul = yeni UTC = taban UTC sayıları birebir).\n- Ders 60 kısa koşuları yalnız UTC.")
+rep('- ⟨DENENMEYEN-EK⟩', "- Ders 60 uzun koşuları (mutabakat 5.000 × 10, güvenilirlik 10.000 × 5 × 2) — son adayda (Uzun Doğrulama).\n- ci.yml'nin BÜTÜN e2e listesi (ders 37) — bu turda değişen koda dokunan 26 senaryo; tam liste aday kapısında.\n- Hız sürdürmede yeniden ölçülmedi (görev metni; önceki ajanın ölçümü §6 ve d4c4-hiz/).")
+
+rep("- e2e: docs/kanit/2026-12-05/d4c4-betik/e2e.sh.txt (18 senaryo × iki TZ).",
+    "- e2e: docs/kanit/2026-12-05/d4c4-betik/e2e.sh.txt (`e2e.sh <TZ> a` ve `e2e.sh <TZ> b`; 26 senaryo × iki TZ; tek senaryo e2e-tek.sh.txt). Ekran: `node ekran-kdv.mjs <kök> <çıktı>` (d4c4-ekran-kdv/ekran-kdv.mjs.txt). Ders 60 kısa koşuları: d4c4-betik/d60.sh.txt. Komşu İstanbul: d4c4-betik/komsu-ist.sh.txt.")
+
+rep('⟨KAHIN-GIRDI⟩', """Karar metinleri ve gözlenen davranış (kâhin kodu görmez; aşağıdakiler ana oturumun girdi dosyasına aktarılmak üzere):
+1. K (S-DKK4A-1 = A): devir ön denetiminin 'kural-farki-kilit' ve 'kural-farki-fis-yeni-yilda' adımları Dönem Kilidi'nin (Kilit Koy / Kilidi Kaldır reddi) adımlarıyla sözcüğü sözcüğüne aynı; kilit yeri × fiş sayısı adım sırası §11'de (elle yazılmış beklenti). Sürücünün s139a beklentisi buna göre yenilenmeli.
+2. F: devirli dosyada Şirket Verisini Sıfırla kilidi devir tabanına İNDİRİR (kaldırmaz); yanıtta kilit { onceki, sonraki, devirTabani }, `unlocked` boş; denetim kaydı 'ledger.period.locked' (önceki → taban); kilit zaten tabandaysa olay yok; devirsiz dosyada bugünkü gibi (§10).
+3. KDV-b: devredilmiş yılın ayına (≤ devir tabanı) KDV mahsubu 409 + devrin cümlesi (§13 AYNEN); ön izleme allowed false, ilk engel aynı cümle; devirsiz dosyada kilit cümlesi AYNEN.
+4. KDV-a (S-D4A8-2 = B'nin bilinen farkı): KDV Mahsup Fişi ön izleme yanıtında önceki yıllarda mahsupsuz ay listesi; pencerede cümle YALNIZ devirli dosyada ve öyle ay varken (§7, §13 AYNEN).
+5. N: Devri Yenile takas kesilmesi 'Yenileme Yerine Konurken Kesildi' (dört alan §9 AYNEN); dosya gerçekten kullanımdaysa 'Devir Dosyası Kullanımda' AYNEN; 001'de bekleyen başka hazırlık 'Bekleyen Başka Bir İşlem Var'; donmuş saatte iki ardışık yenileme ikisi de 'done'.
+6. B1: 2.4.9 kilidi + kilitten sonra Excel kartı + Kural Farkı Düzeltme Fişi olan dosyada devir 'done', yeni yılın Mutabakat'ı yeşil, 519 açılışı 1.800,00 (devirli = devirsiz) (§8).
+7. Ç: Devri Yenile çakışma kaleminin 'Ne Oldu' başı '<cari adı>, <belge no> numaralı belge — …' (§14 AYNEN).
+8. K1: 1 Ocak devrinde Kasa 'Bugün' ve Genel Bakış 'Bugün' devir açılışını saymaz (0,00; toplam / nakit / nakit dışı / ay); bakiye AYNEN (§12).""")
+
+rep('⟨COMMITS⟩', commits + "\n+ bu raporun commit'i (betik kopyaları + rapor).")
+
+# D5'E 5. madde (görünüm)
+rep("4. Sıfırlama sonrası Devir Raporu'nda 'kilit indirildi' satırı (varsa) — ekranda okunmalı.",
+    "4. Sıfırlama sonrası Devir Raporu'nda 'kilit indirildi' satırı (varsa) — ekranda okunmalı.\n5. KDV Mahsup Fişi penceresindeki bilinen fark cümlesinin yeri / stili (ders 57; §7 GÖRÜNÜM GÖZLEMİ): düğmelerin altında kalın uyarı stiliyle en göze batan yazı — düğmelerin üstüne ya da sakin bilgi stiline alınması + hesaplanmış stil denetimi.")
+
+assert '⟨' not in s, [l for l in s.split('\n') if '⟨' in l]
+open(p, 'w').write(s)
+print('tamam')

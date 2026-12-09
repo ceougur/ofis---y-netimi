@@ -1,0 +1,38 @@
+{
+  "ad": "d4c4-mut-m1-b1-Europe_Istanbul",
+  "komut": "node --test --test-reporter=tap test/devir-d4c4-b1.test.mjs",
+  "commit": "c05a838a675587d39d3297794d3f9e680527b19e",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T13:52:34.530Z",
+  "sure_sn": 2.3,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 1,
+    "gecen": 0,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D4c TUR 4 — B1: Kural Farkı Düzeltme Fişi'nden sonra devir durmaz (2.4.9 kilidi + kilitten sonra Excel kartı) › kuru koşu ve takaslı devir done; yeni yılın Mutabakat'ı yeşil; devirli = devirsiz (519 / 120 / Cari Mizanı / bakiye)",
+      "konum": "test/devir-d4c4-b1.test.mjs:72:3",
+      "hata": "kuru koşu: [{\"kod\":\"degismez\",\"seviye\":\"durdurur\",\"baslik\":\"Devir Denetimi Tutmadı\",\"neOldu\":\"Hazırlanan kopyalarda devrin denetimi tutmadı: Arşiv Kapanıştan Sonra 6 / 7 Sınıfı Sıfır, Arşiv Hesap Bakiyeleri = Planın Kapanış Bakiyeleri (Hesap, Alt Hesap, Cari) ve Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı). İlk 2 fark: 519 Eşleştirilecek Açılış Bakiyeleri: beklenen alacak yönünde 1.800,00 TL, bulunan alacak yönünde 4.200,00 TL; 519 Eşleştirilecek Açılış Bakiyeleri: beklenen alacak yönünde 4.200,00 TL, bulunan alacak yönünde 1.800,00 TL.\",\"neden\":\"Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil; fark devrin hesabında.\",\"neYapmali\":[\"Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin.\",\"Devir Raporu'nu (PDF) destek ekibine iletin; verilerinizde düzeltilecek kayıt görünmüyor.\"],\"nereye\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"git\":{\"ekran\":\"Devir Raporu\",\"hedef\":\"devir:report\"},\"metin\":\"Hazırlanan kopyalarda devrin denetimi tutmadı: Arşiv Kapanıştan Sonra 6 / 7 Sınıfı Sıfır, Arşiv Hesap Bakiyeleri = Planın Kapanış Bakiyeleri (Hesap, Alt Hesap, Cari) ve Hesap Bazında Devirli = Devirsiz (Ca · 'stopped' !== 'done' (beklenen done, gelen stopped)"
+    }
+  ],
+  "ham_cikti": "../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4c4/kanit/2026-12-05/d4c4-mut-m1-b1-Europe_Istanbul.log",
+  "klasor": "/dev/shm/d4c4-mut",
+  "ham_cikti_sha256": "6e686a00cc54ebafa3c76531c9cf93378bd0775a348cbfd12b632ffa7dc345cd",
+  "ham_cikti_bayt": 3492
+}

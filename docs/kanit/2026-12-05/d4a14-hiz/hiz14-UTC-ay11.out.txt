@@ -1,0 +1,34 @@
+kilit alındı 14:25:03 · yük 4.55 3.30 2.28 · bellek boş 6 GB · disk 7.8G
+=== yeni · 14:25:03 · yük 4.55 3.30 2.28 · GEÇERSİZ (yük > 2)
+çıkış 0
+kod /dev/shm/d4a14-yeni · TZ UTC · yük 4.55 3.30 2.28
+taslak silme: 424 taslak, 0 başarısız (hazırlık)
+devirsiz-alacakYaslandirma: 200 · ms 11196 / 1811 / 1990 / 1986 / 1826 / 1663 / 1583 / 1825 / 1610 / 1649 / 1632 (medyan 1811) · döngü en çok 1985 · özet ae71810e75ff5eb5 · satır 200
+devirsiz-nakitAkisi: 200 · ms 4190 / 3492 / 3408 / 3398 / 3859 / 3625 / 3614 / 3688 / 3955 / 3601 / 3881 (medyan 3625) · döngü en çok 3630 · özet a8472709f5a6bfac · satır 270
+devirsiz-genelBakis: 200 · ms 1962 / 130 / 125 / 127 / 128 / 130 / 131 / 131 / 127 / 124 / 128 (medyan 128) · döngü en çok 1961 · özet 8ab25614a7a78741 · satır null
+--- sonda yük 2.14 2.83 2.22
+=== eski · 14:26:56 · yük 2.14 2.83 2.22 · GEÇERSİZ (yük > 2)
+çıkış 0
+kod /dev/shm/d4a14-taban · TZ UTC · yük 2.14 2.83 2.22
+taslak silme: 424 taslak, 0 başarısız (hazırlık)
+devirsiz-alacakYaslandirma: 200 · ms 10839 / 1955 / 2118 / 2420 / 1954 / 1719 / 1762 / 1772 / 2056 / 1798 / 1664 (medyan 1954) · döngü en çok 2416 · özet ae71810e75ff5eb5 · satır 200
+devirsiz-nakitAkisi: 200 · ms 4028 / 3839 / 3804 / 3649 / 3616 / 3776 / 3929 / 3671 / 3544 / 3437 / 3812 (medyan 3776) · döngü en çok 3699 · özet a8472709f5a6bfac · satır 270
+devirsiz-genelBakis: 200 · ms 2186 / 148 / 143 / 161 / 141 / 147 / 150 / 137 / 132 / 137 / 126 (medyan 143) · döngü en çok 2185 · özet 8ab25614a7a78741 · satır null
+--- sonda yük 1.31 2.31 2.10
+=== yeni · 14:28:52 · yük 1.31 2.31 2.10 · GEÇERLİ
+çıkış 0
+kod /dev/shm/d4a14-yeni · TZ UTC · yük 1.31 2.31 2.10
+taslak silme: 424 taslak, 0 başarısız (hazırlık)
+devirsiz-alacakYaslandirma: 200 · ms 9623 / 1667 / 1663 / 1913 / 1500 / 1527 / 1521 / 1777 / 1834 / 1645 / 1586 (medyan 1663) · döngü en çok 1909 · özet ae71810e75ff5eb5 · satır 200
+devirsiz-nakitAkisi: 200 · ms 4276 / 3544 / 3759 / 3452 / 3298 / 3095 / 3281 / 3473 / 3409 / 3374 / 3470 (medyan 3452) · döngü en çok 3464 · özet a8472709f5a6bfac · satır 270
+devirsiz-genelBakis: 200 · ms 1805 / 115 / 111 / 112 / 110 / 112 / 110 / 111 / 110 / 110 / 110 (medyan 111) · döngü en çok 1805 · özet 8ab25614a7a78741 · satır null
+--- sonda yük 1.23 2.01 2.01
+=== eski · 14:30:33 · yük 1.23 2.01 2.01 · GEÇERLİ
+çıkış 0
+kod /dev/shm/d4a14-taban · TZ UTC · yük 1.23 2.01 2.01
+taslak silme: 424 taslak, 0 başarısız (hazırlık)
+devirsiz-alacakYaslandirma: 200 · ms 11940 / 1826 / 1990 / 1896 / 1910 / 1826 / 1711 / 1952 / 1714 / 1681 / 1719 (medyan 1826) · döngü en çok 1989 · özet ae71810e75ff5eb5 · satır 200
+devirsiz-nakitAkisi: 200 · ms 3762 / 3495 / 3911 / 3866 / 3164 / 3343 / 3092 / 3329 / 3391 / 3556 / 3627 (medyan 3495) · döngü en çok 3783 · özet a8472709f5a6bfac · satır 270
+devirsiz-genelBakis: 200 · ms 1929 / 114 / 110 / 108 / 110 / 110 / 109 / 110 / 107 / 111 / 114 (medyan 110) · döngü en çok 1928 · özet 8ab25614a7a78741 · satır null
+--- sonda yük 1.74 2.02 2.02
+=== bitti 14:32:21 · 1.74 2.02 2.02 1/155 27523

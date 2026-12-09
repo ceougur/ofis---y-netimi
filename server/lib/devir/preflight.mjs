@@ -346,14 +346,20 @@ export function devirPreflight(facts = {}, plan = null, { isRoot = false, today 
   // 2.5.2 D4a TUR 7 (İş 1 (c) BM-K2-1; d4a7-tasarim.md §0 (c)): adım SUNUCUNUN kilit kuralıyla (routes/ledger.mjs unlockBlock — KİLİT TUR 4a, S-KLDK-1 = A, kullanıcı 03.12.2026 03:57 UTC):
   // kilit, etkin fişin DÜZELTTİĞİ günün (fiş tarihi − 1) ÖNCESİNE alınamaz; o güne ya da sonrasına alınabilir (fiş yerinde kalır). lockTo verilirse YALNIZ o güne inişi engelleyen fişler
   // yazılır (engelleyen yoksa adım yok — kullanıcı gereksiz Ters Kaydet yapmaz); verilmezse (Kilidi Kaldır) bütün etkin fişler.
+  // 2.5.2 D4c TUR 4 — İş 4 (K; S-DKK4A-1 = A): plan olgusu Dönem Kilidi'nin KENDİ iletisini taşıyorsa (rule.kilitPlani — K'den önceki güne iniş; rule.kaldirPlani — Kilidi Kaldır;
+  // lib/lock-guide.mjs createLockGuide.unlock, PUT'un 409 iletisiyle aynı işlev) adımlar ondan: son adım (hedef) hariç hepsi — kilidin fişin düzelttiği güne alınması gerekiyorsa o da,
+  // fişler düzelttiği güne göre gruplu. Plan yoksa (eski olgu / engelleyen fiş yok) bugünkü adım AYNEN.
   const reverseFirst = (what, lockTo = null) => {
+    const planned = lockTo ? rule.kilitPlani : rule.kaldirPlani;
+    if (planned && Array.isArray(planned.neYapmali)) return planned.neYapmali.slice(0, -1);
     const blocking = lockTo ? activeVouchers.filter(row => lockTo < dayBefore(row.tarih)) : activeVouchers;
     return blocking.length
       ? [`Önce ${DEVIR_TARGETS.kuralFarki.ekran}'nde Yazılmış Düzeltme Fişleri'nden ${listText(blocking.map(row => `${row.no} (${dayText(row.tarih)})`))} ${blocking.length > 1 ? "fişlerini" : "fişini"} Ters Kaydet ile geri alın; ${blocking.length > 1 ? "fişler" : "fiş"} etkinken kilit ${what}`]
       : [];
   };
   const lockSteps = (lockBack, fixSteps = []) => [
-    `Yönetim › Sistem › Dönem Kilidi'nde ${lockDay(lockBack)} (kilit geriye alınır)`,
+    // İş 4 (K): ilk adım Dönem Kilidi iletisinin hedef adımı (aynı cümle) — plan K'den önceki güne inişinse.
+    rule.kilitPlani && lockBack === dayBefore(K) && Array.isArray(rule.kilitPlani.neYapmali) ? rule.kilitPlani.neYapmali.at(-1) : `Yönetim › Sistem › Dönem Kilidi'nde ${lockDay(lockBack)} (kilit geriye alınır)`,
     ...(old && old.tutarMinor ? [`Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde ön izlemedeki fişi kaydedin (tarihi ${dayText(K)}, tutarı ${tlText(old.tutarMinor)})`] : []),
     ...fixSteps,
     `Dönem Kilidi'nde yeniden ${lockDay(rule.kilit || K)}`,
@@ -403,7 +409,8 @@ export function devirPreflight(facts = {}, plan = null, { isRoot = false, today 
       kod: "kural-farki-fis-yeni-yilda", baslik: "Kural Farkı Fişi Yeni Yılda",
       neOldu: `Kural Farkı Düzeltme Fişi ${listText(vouchers.map(row => `${row.no} (${dayText(row.tarih)}, ${tlText(row.tutarMinor)})`))} yeni yılın içinde yazılmış; düzelttiği fark ${year} ve öncesindeki kayıtlara ait`,
       neden: `Fark ait olduğu yılda olmalı; fiş yeni yılda kalırsa ${year} yılının kârı yanlış devreder${profitText ? `. Fiş ${year} içinde yazılınca ${profitText}` : ""}`,
-      neYapmali: ["Yönetim › Sistem › Kural Farkı Düzeltme'de bu fişi Ters Kaydet ile geri alın", ...lockSteps(dayBefore(K)).filter(step => !step.startsWith("Dondurma")), "Dondurma bitince Ön İzleme'yi yeniden başlatın"].filter((step, index, all) => all.indexOf(step) === index),
+      // İş 4 (K): ters kayıt adımları Dönem Kilidi iletisinden (kilitli dönemdeki fiş için önce kilit fişin düzelttiği güne) — plan yoksa bugünkü adım.
+      neYapmali: [...(rule.kilitPlani ? reverseFirst("", dayBefore(K)) : ["Yönetim › Sistem › Kural Farkı Düzeltme'de bu fişi Ters Kaydet ile geri alın"]), ...lockSteps(dayBefore(K)).filter(step => !step.startsWith("Dondurma")), "Dondurma bitince Ön İzleme'yi yeniden başlatın"].filter((step, index, all) => all.indexOf(step) === index),
       nereye: DEVIR_TARGETS.kuralFarki, ayrinti: { fisler: vouchers, eskiYil: old },
     });
   }

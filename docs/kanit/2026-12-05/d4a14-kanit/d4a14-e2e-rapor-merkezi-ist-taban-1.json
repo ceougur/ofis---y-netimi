@@ -1,0 +1,32 @@
+{
+  "ad": "d4a14-e2e-rapor-merkezi-ist-taban-1",
+  "komut": "node test/e2e/senaryo-d4a11-rapor-merkezi-252.mjs",
+  "commit": "5f07e01dfbd40f64886f6044b21cb535f98f3e36",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T17:30:03.613Z",
+  "sure_sn": 71.9,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 22,
+    "gecen": 22,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../tmp/claude-0/s/464153500745/scratchpad/d4a14/kanit-rm/2026-12-05/d4a14-e2e-rapor-merkezi-ist-taban-1.log",
+  "klasor": "/dev/shm/d4a14-eski/kod",
+  "ham_cikti_sha256": "05ef6c9d0aa74cd0c2ffbb1e49553c573bc63e30e86f02e62fc21c33c03ee428",
+  "ham_cikti_bayt": 1756
+}

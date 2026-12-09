@@ -1,0 +1,38 @@
+{
+  "ad": "d4c4-k-kilit-UTC",
+  "komut": "node --test --test-reporter=tap test/kilit4a-s-kldk-1-252.test.mjs test/kilit4b1-tablo-252.test.mjs test/kilit-s-kd2-3-251.test.mjs test/kilit-bm-t5-3-251.test.mjs test/kural-farki-duzeltme-250.test.mjs test/c6h-kural-farki-fis.test.mjs",
+  "commit": "17f50d964738b9d11fdd9e38f8d8eada6aefdb52",
+  "dal": "worktree-agent-ae92490941711d91f",
+  "kirli": 5,
+  "izlenmeyen": 3,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T12:05:22.633Z",
+  "sure_sn": 52.9,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 124,
+    "gecen": 123,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "BM-T5-3 — etkin Kural Farkı Düzeltme Fişi varken devirin alt defter iletisi önce Ters Kaydet der › alt defter farkı + etkin fiş: 1. adım Ters Kaydet (fiş no + tarih); Kilidi Aç 409; adımlar uygulanınca alt defter farkı kalkar",
+      "konum": "test/kilit-bm-t5-3-251.test.mjs:31:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4c4/kanit/2026-12-05/d4c4-k-kilit-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ae92490941711d91f",
+  "ham_cikti_sha256": "320d4e1eec5ce384be5690958e2cdefb11df0fc896be9b825f714771e9f36ceb",
+  "ham_cikti_bayt": 86909
+}

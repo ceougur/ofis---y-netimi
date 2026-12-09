@@ -1,0 +1,32 @@
+{
+  "ad": "d4c4-e2e-kilit4a-252-Europe_Istanbul",
+  "komut": "node test/e2e/senaryo-kilit4a-252.mjs",
+  "commit": "b23064d671f299a775c2a4c3732f37bdf0b4fd73",
+  "dal": "worktree-agent-a71ee77d96b35c092",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T17:29:27.431Z",
+  "sure_sn": 10.8,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 35,
+    "gecen": 35,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/s/464153500745/scratchpad/d4c4/kanit/2026-12-05/d4c4-e2e-kilit4a-252-Europe_Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a71ee77d96b35c092",
+  "ham_cikti_sha256": "7f0982be81210e3e19ecefd78216ee93868fe8790730c0ec54ee09db571b0bac",
+  "ham_cikti_bayt": 6244
+}

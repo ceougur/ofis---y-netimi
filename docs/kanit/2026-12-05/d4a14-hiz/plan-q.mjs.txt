@@ -1,0 +1,17 @@
+// D4a TUR 14 — devirsiz Alacak Yaşlandırma sorgusu: taban (CASE) ↔ yeni (düz date) sorgu planı ve süresi (salt okunur kopyada).
+import { DatabaseSync } from "node:sqlite";
+const db = new DatabaseSync(process.argv[2]);
+// Ölçüm kopyası göçsüz eski veri: G-2 göçünün account_entries kısmı (alan + kısmi dizin) yalnız bu kopyada aynen.
+if (!db.prepare("PRAGMA table_info(account_entries)").all().some(r => r.name === "devir_run")) {
+  db.exec("ALTER TABLE account_entries ADD COLUMN devir_run TEXT NOT NULL DEFAULT ''");
+  db.exec("CREATE INDEX IF NOT EXISTS idx_account_entries_devir_run ON account_entries(devir_run) WHERE devir_run <> ''");
+}
+const C = "CASE WHEN devir_run <> '' AND due_date <> '' THEN due_date ELSE date END";
+const q = d => `SELECT id, account_id AS accountId, ${d} AS date, amount FROM account_entries WHERE kind IN ('debt', 'out') AND source <> 'invoice' AND amount > 0 ORDER BY ${d} DESC, created_at DESC, rowid DESC`;
+for (const [ad, d] of [["taban-CASE", C], ["yeni-date", "date"]]) {
+  console.log(ad, JSON.stringify(db.prepare("EXPLAIN QUERY PLAN " + q(d)).all().map(r => r.detail)));
+}
+console.log("satir", db.prepare("SELECT count(*) n FROM account_entries").get().n, "devir", db.prepare("SELECT count(*) n FROM account_entries WHERE devir_run <> ''").get().n);
+for (let tur = 0; tur < 3; tur++) for (const [ad, d] of [["taban-CASE", C], ["yeni-date", "date"]]) {
+  const t = performance.now(); const n = db.prepare(q(d)).all().length; console.log(tur, ad, n, Math.round(performance.now() - t), "ms");
+}

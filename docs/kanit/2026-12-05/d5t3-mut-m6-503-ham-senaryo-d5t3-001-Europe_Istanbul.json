@@ -1,0 +1,38 @@
+{
+  "ad": "d5t3-mut-m6-503-ham-senaryo-d5t3-001-Europe_Istanbul",
+  "komut": "node test/e2e/senaryo-d5t3-001.mjs",
+  "commit": null,
+  "dal": null,
+  "kirli": null,
+  "izlenmeyen": null,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T10:55:13.660Z",
+  "sure_sn": 46.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 72,
+    "gecen": 71,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "bakım penceresi: Service Unavailable | Devri Durduran Nedenmaintenance",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../home/user/ofis---y-netimi/.claude/worktrees/agent-a26d310fbc757d224/docs/kanit/2026-12-05/d5t3-mut-m6-503-ham-senaryo-d5t3-001-Europe_Istanbul.log",
+  "klasor": "/dev/shm/d5t3-mut-m6-503-ham",
+  "ham_cikti_sha256": "d0f5ef8d497b9228586c701db0179fee3d4c01447f6b99d38a65718287c6acd2",
+  "ham_cikti_bayt": 16553
+}

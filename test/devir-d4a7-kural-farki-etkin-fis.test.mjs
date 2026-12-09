@@ -91,8 +91,10 @@ describe("D4a TUR 7 — İş 1 (c) BM-K2-1: saf S-KD-2'de etkin düzeltme fişi 
       assert.ok(items.some(row => row.kod === "kural-farki-kilit"), out.onDenetim.durdurur.map(row => row.kod).join(", "));
       const item = items.find(row => row.kod === "kural-farki-kilit");
       const noText = t.noText(voucher.id);
-      assert.equal(item.neYapmali[0], `Önce Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden ${noText} (01.01.2027) fişini Ters Kaydet ile geri alın; fiş etkinken kilit 30.12.2026 gününe alınamaz.`);
-      assert.match(item.neYapmali[1], /^Yönetim › Sistem › Dönem Kilidi'nde Son Kapalı Gün \(Dahil\) alanına 30\.12\.2026 yazıp Kilitle'yi seçin/);
+      // BEKLENTİ BİLEREK DEĞİŞTİ (2.5.2 D4c TUR 4 — İş 4 (K; S-DKK4A-1 = A)): adımlar Dönem Kilidi'nin KENDİ iletisinden (lib/lock-guide.mjs; PUT'un 409 iletisiyle aynı cümle) — kural aynı
+      // (önce o fişin Ters Kaydet'i, sonra kilit 30.12), cümle Dönem Kilidi'ninki.
+      assert.equal(item.neYapmali[0], `Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden ${noText} için Ters Kaydet'i seçin (ters kayıt fişin kendi tarihiyle yazılır: 01.01.2027).`);
+      assert.match(item.neYapmali[1], /^Sonra Dönem Kilidi'nde Son Kapalı Gün \(Dahil\) alanına 30\.12\.2026 yazıp Kilitle'yi seçin/);
       // İletinin dediği doğru mu: Ters Kaydet ATLANIRSA kilit 30.12'ye alınamaz (sunucu kuralı).
       const refused = await t.lock("2026-12-30");
       assert.equal(refused.status, 409, `etkin fiş (01.01.2027) varken kilit 30.12: ${refused.status} ${JSON.stringify(refused.data).slice(0, 300)}`);

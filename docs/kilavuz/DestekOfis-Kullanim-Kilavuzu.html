@@ -468,6 +468,41 @@
   <li><b>Ücret ve sınır:</b> ücreti Meta, Meta hesabınıza tanımladığınız karttan, yalnız teslim edilen ileti başına çeker (Türkiye'de bilgilendirme iletisi bugün 0,0009 USD; güncel tutar için Meta'nın tarifesine bakın). Günde 250 farklı kişiye gönderilir; Meta'da işletme doğrulamasından sonra 2.000. Fazlası ertesi güne kalır ve kendiliğinden gider.</li>
   <li><b>Yurt dışına aktarım (KVKK md. 9):</b> iletiler Meta'nın yurt dışındaki sunucularından geçer. Aktarımı Meta'nın standart sözleşmesine dayandırıyorsanız sözleşmeyi imzaladıktan sonra 5 iş günü içinde Kişisel Verileri Koruma Kurulu'na bildirin.</li>
 </ul>
+<h3>Yıl Sonu Devri</h3>
+<p><b>Yönetim → Yıl Sonu Devri</b>: biten yılın kayıtları o yılın arşivine ayrılır, açılış bakiyeleri yeni yıla geçer. Devir şirket başınadır; yalnız yönetici yapar.</p>
+<p><b>Devirden önce:</b></p>
+<ul>
+  <li>Ocak'ta fiyat değiştirmeden önce geçen yıla <b>Dönem Kilidi</b> koyun (Yönetim → Sistem → Dönem Kilidi ve Mutabakat).</li>
+  <li>Devredilen yılın KDV mahsubu yapılmamış ayları devri durdurur: Raporlar → Tüm Raporlar → <i>KDV Özeti</i> → <b>KDV Mahsup Fişi Oluştur</b> ile en eski aydan başlayarak sırayla mahsup edin. Önceki yılların mahsup edilmemiş ayları devri durdurmaz, yalnız uyarı çıkar.</li>
+  <li>Banka → POS'ta valörü yıl sonuna kadar olan POS tahsilatlarının bankaya geçişini işleyin.</li>
+  <li>Ön denetim başka işleri de (gönderilecek e-Belge, taslak fatura, Açılış Olabilir Kayıtlar, Kural Farkı Düzeltme…) listeler; her birinin yanında ne yapmanız gerektiği ve gideceğiniz ekranın bağlantısı yazar.</li>
+</ul>
+<ol class="steps">
+  <li><b>Yıl Sonu Devrini Başlat</b>'a basın. <b>Başlangıç</b>'ta <b>Devir İçin Son İşlem Tarihi</b>'ni (yılın son günü) seçin → <b>İleri</b>.</li>
+  <li><b>Ön Denetim</b>: devri durduran bir neden varsa program ne olduğunu, neden durduğunu, ne yapmanız gerektiğini ve nereye gideceğinizi yazar. Bağlantıya basıp sorunu giderin, sonra <b>Yeniden Denetle</b>'ye basın. Uyarılar devri durdurmaz; okuyup geçin.</li>
+  <li><b>Seçenekler</b>: <b>Cari Bakiye Tipi</b> — <i>Borç ve Alacakları Aktar</i> ya da <i>Sadece Bakiyeyi Aktar</i>. Stoklar son işlem günündeki miktarı ve değeriyle geçer.</li>
+  <li><b>Ön İzleme</b>: Devir Raporu'nu ekranda görün; isterseniz <b>PDF</b> ya da <b>Excel</b> olarak indirin.</li>
+  <li><b>Onay</b>: <b>Onaylamak İçin Şirket Kodu</b>'nu yazıp <b>Devri Başlat</b>'a basın. Program önce yedek alır. İlk şirkette (001) program devir sırasında yeniden başlar; öbür kullanıcılara önceden haber verin.</li>
+</ol>
+<ul>
+  <li><b>Devir Raporu:</b> Yıl Sonu Devri ekranında devredilen yılın satırındaki <b>Devir Raporu</b>; PDF ve Excel olarak iner.</li>
+  <li><b>Arşiv:</b> devredilen yılın kayıtları o yılın arşivindedir ve yalnız görüntülenir. Şirket seçicideki arşiv satırından, Yıl Sonu Devri'ndeki <b>Arşivi Aç</b>'tan ya da bir raporun üstündeki "bu dönem arşivde" notunun <b>Arşivi Aç</b>'ından açılır. Çalışma yılına üstteki şeritten <b>Çalışma Yılına Dön</b> ile dönülür.</li>
+  <li><b>Kapatılacak Fatura:</b> yeni yılda tahsilat / ödeme girerken geçen yılın açık faturaları <i>Arşiv 2026 · …</i> diye listelenir; kapatmak istediğinizi seçin.</li>
+  <li><b>Alacak Yaşlandırma:</b> devirden sonra açık faturaları asıl vadeleriyle gösterir; geçen yılın kapanmış hareketlerinin özeti en son dikkate alınır.</li>
+</ul>
+<p><b>Devri Yenile</b> (geçen yılı devirden sonra düzeltmek): devirden sonra geçen yılda bir yanlış fark ettiyseniz (ör. Aralık faturasının tutarı) devri geri almadan düzeltebilirsiniz.</p>
+<ol class="steps">
+  <li>Yıl Sonu Devri'nde son devrin satırında <b>Devri Yenile</b>'ye basın. Düğme kapalıysa nedeni ve ne yapmanız gerektiği altında yazar; bir düzeltme oturumu sürüyorsa <b>Oturuma Dön</b> ile ona dönersiniz.</li>
+  <li>Uyarıyı okuyun, <b>Uyarıyı okudum; devri yenilemek istiyorum</b> kutusunu işaretleyin, düzeltmenin nedenini <b>Gerekçe</b>'ye yazın → <b>Düzeltme Oturumunu Aç</b>. Yıllık beyan dönemi geçtiyse ikinci onay da istenir; mali müşavirinize danışın.</li>
+  <li><b>Düzeltme Oturumuna Git</b> ile geçen yılın kayıtları açılır (üstte <i>Devir Düzeltme Oturumu</i> şeridi). Fatura, cari, kasa, stok, çek / senet, taksit, banka ve KDV mahsup kayıtlarını düzeltin. Oturum açıkken bu şirkete kayıt girilemez.</li>
+  <li>Bitirince şeritteki <b>Bitir</b>'e basın. Yeni yılın açılış bakiyeleri düzeltilmiş hâle göre yeniden kurulur; Devir Raporu yenilenir, önceki rapor saklanır.</li>
+  <li>Vazgeçerseniz <b>Vazgeç</b>'e basın; hiçbir şey değişmez. Oturum ekranda yazan saate kadar açık kalır; bitirilmezse kendiliğinden kapanır ve düzeltmeler uygulanmaz.</li>
+</ol>
+<ul>
+  <li><b>İlk şirket (001):</b> yenileme bitince program yeniden başlatılır; düzeltilmiş açılışlar yeniden başlatmadan sonra görünür. Yeniden başlatmaya kadar ilk şirkette kayıt girilemez. Program kendiliğinden yeniden başlamazsa ekranda yazar; programı kapatıp yeniden açın. Yeniden açılınca sonuç Yıl Sonu Devri ekranında görünür; yenileme uygulanamadıysa nedeni ve ne yapmanız gerektiği yazar, açılışlar değişmez.</li>
+  <li>Yeni yılda bir tahsilat ya da ödeme geçen yılın faturasına bağlıysa ve düzeltme o faturayı bağlı tutarın altına indiriyorsa yenileme durur; ekranda hangi kaydın engel olduğu ve ne yapmanız gerektiği yazar.</li>
+</ul>
+<p><b>Devri Geri Al:</b> Yönetim → Yıl Sonu Devri → <b>Devri Geri Al</b>. Yalnız son yapılan devir geri alınır. Program önce şirketin şu anki hâlinin yedeğini alır, sonra şirketi devirden önceki yedeğe döndürür. Devirden sonra girdiğiniz kayıtlar varsa sayısı gösterilir; bu kayıtlar 'Devri Geri Al Öncesi' yedeğinde kalır. Onay sözcüğünü, parolanızı ve gerekçeyi yazıp <b>Geri Al</b>'a basın. İlk şirkette (001) program yeniden başlar.</p>
 
 <h2>18. Telefondan Kullanım</h2>
 <p>Telefon, tablet ya da ofis dışındaki bir bilgisayarın tarayıcısı bir kez eşlenir; sonra DestekOfis kullanıcı adınız ve parolanızla girersiniz. İnternet bağlantısı gerekir.</p>

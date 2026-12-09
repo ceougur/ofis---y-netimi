@@ -1,0 +1,48 @@
+{
+  "ad": "d5t3-mut-m3-neden-yok-senaryo-d5t3-001-UTC",
+  "komut": "node test/e2e/senaryo-d5t3-001.mjs",
+  "commit": null,
+  "dal": null,
+  "kirli": null,
+  "izlenmeyen": null,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T10:52:32.803Z",
+  "sure_sn": 46,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 72,
+    "gecen": 69,
+    "basarisiz": 3,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 3 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "dört alanlı neden:",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "kart:",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "ekrandaki 16 cümlede iç kod / İngilizce / boş yok",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../home/user/ofis---y-netimi/.claude/worktrees/agent-a26d310fbc757d224/docs/kanit/2026-12-05/d5t3-mut-m3-neden-yok-senaryo-d5t3-001-UTC.log",
+  "klasor": "/dev/shm/d5t3-mut-m3-neden-yok",
+  "ham_cikti_sha256": "07eb5c6d7faf902be7f3eede5e34cfa135bfbd9ff226a0bd6d78e2a1cec0a6dd",
+  "ham_cikti_bayt": 15714
+}

@@ -1,0 +1,43 @@
+// B1 kök sondası: fişten sonra canlı kopyada build() ↔ kilit K'ye alınınca (arşivdeki gibi) build() — 519 / 602 / 120 satırları.
+import { copyFileSync, mkdirSync, mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+const ROOT = process.env.ROOT;
+const { boot, must } = await import(`${ROOT}/test/banka-210-ortak.mjs`);
+const { NOW } = await import(`${ROOT}/test/fixtures/devir-d4b1-ortak.mjs`);
+const { servicesFor } = await import(`${ROOT}/server/lib/devir/devir-worker.mjs`);
+const { createStore, openDatabase } = await import(`${ROOT}/server/db.mjs`).catch(() => import(`${ROOT}/server/lib/db.mjs`));
+const root = mkdtempSync(path.join(tmpdir(), "d4c4-kok-"));
+const dataDir = path.join(root, "data");
+mkdirSync(dataDir, { recursive: true });
+copyFileSync(process.env.SRC, path.join(dataDir, "destekofis.sqlite"));
+const side = await boot({ dataDir, backupDir: path.join(root, "backups"), now: NOW, env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9" } });
+await side.app.ledger.snapshots.runPending();
+const view = await must("ön izleme", side.api.get("/api/admin/ledger/rule-diff-correction"));
+console.log("FİŞ ÖN İZLEME", JSON.stringify(view).slice(0, 1500));
+if (!process.env.NOFIS) {
+  const posted = await side.api.post("/api/admin/ledger/rule-diff-correction", { requestId: "d4c4-kok-00000001", digest: view.digest, confirm: true });
+  console.log("FİŞ", posted.status, JSON.stringify(posted.data?.voucher?.lines ?? posted.data).slice(0, 1500));
+}
+await side.server.close();
+const copy = path.join(root, "kopya.sqlite");
+copyFileSync(path.join(dataDir, "destekofis.sqlite"), copy);
+const db = openDatabase(copy);
+const store = createStore(db);
+console.log("KOŞULAR", JSON.stringify(store.all("SELECT * FROM ledger_snapshot_runs ORDER BY no")));
+const s = servicesFor(store, NOW.time);
+const dump = tag => {
+  db.exec("BEGIN");
+  const entries = s.ledger.build();
+  db.exec("COMMIT");
+  const rows = [];
+  for (const e of entries) for (const l of e.lines || []) if (["519", "602", "120", "100", "649", "659"].includes(String(l.account))) rows.push([e.date, e.id?.slice?.(0, 40), l.account, l.sub || "", l.party || "", l.debit || 0, l.credit || 0]);
+  console.log(tag, JSON.stringify(rows));
+};
+dump("CANLI");
+console.log("KİLİT", s.period.lockedUntil());
+const K = "2026-12-31";
+store.tx(() => { const prev = s.period.lockedUntil(); s.period.setLock(K); s.ledger.snapshots.lockChanged({ previous: prev, next: K, user: null, reason: "devir", sync: true }); });
+console.log("KOŞULAR-SONRA", JSON.stringify(store.all("SELECT * FROM ledger_snapshot_runs ORDER BY no")));
+dump("KİLİT-K");
+process.exit(0);

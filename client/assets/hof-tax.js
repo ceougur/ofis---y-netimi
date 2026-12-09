@@ -86,7 +86,11 @@
   function vatOffset({ month = "", onDone = null } = {}) {
     const months = previousMonths(18);
     let chosen = month || months[0];
-    let state = { preview: null, offsets: [], busy: false, error: "" };
+    let state = { preview: null, offsets: [], old: null, busy: false, error: "" };
+    // 2.5.2 D4c TUR 4 — İş 6 (a): yalnız sunucu 'önceki yıllarda mahsupsuz ay' dediğinde (devirli dosya; S-D4A8-2 = B'nin BİLİNEN FARKI) cümle görünür — koşulsuz gösterilmez.
+    const oldNote = old => (old?.var && old.aylar?.length
+      ? `<p class="hof-tax-warn" data-vat-old>Devirden önce mahsubu yapılmamış önceki yıl ay${old.aylar.length > 1 ? "ları" : "ı"} (${esc(old.aylar.slice(0, 6).map(monthLabel).join(", "))}${old.aylar.length > 6 ? ` ve ${old.aylar.length - 6} ay daha` : ""}) dönemleriyle birlikte açılış olarak bu yıla devretti; KDV Özeti'ndeki Önceki Dönemden Devreden satırı devir yapılmamış dosyadakinden farklı görünebilir (hesap bakiyeleri aynıdır).</p>`
+      : "");
     const modal = HOF.modal({
       title: "KDV Mahsup Fişi",
       size: "wide",
@@ -108,13 +112,14 @@
           ${view.blocks.map(text => `<p class="hof-form-error">${esc(text)}</p>`).join("")}` : ""}
         ${state.error ? `<p class="hof-form-error" role="alert">${esc(state.error)}</p>` : ""}
         <div class="hof-actions"><button type="button" class="hof-button hof-button-ghost" data-vat-close>Kapat</button><button type="button" class="hof-button" data-vat-create ${!view?.allowed || state.busy ? `disabled aria-disabled="true" title="${esc(view?.blocks?.[0] || "")}"` : ""}>Mahsup Fişini Oluştur</button></div>
+        ${oldNote(state.old)}
         <h3 class="hof-tax-h3">Mahsup Edilen Aylar</h3>
         ${state.offsets.length ? `<div class="hof-rep-table hof-tax-offsets"><table class="hof-table"><thead><tr><th>Ay</th><th class="num">Hesaplanan (391)</th><th class="num">İndirilecek (191)</th><th class="num">Kullanılan Devreden</th><th class="num">Ödenecek (360)</th><th class="num">Devreden (190)</th><th>Durum</th><th></th></tr></thead><tbody>${state.offsets.map(item => `<tr><td>${esc(item.label)}</td><td class="num" data-label="Hesaplanan (391)">${esc(money(item.outMinor))}</td><td class="num" data-label="İndirilecek (191)">${esc(money(item.inMinor))}</td><td class="num" data-label="Kullanılan Devreden">${esc(money(item.carryInMinor))}</td><td class="num" data-label="Ödenecek (360)">${esc(money(item.payableMinor))}</td><td class="num" data-label="Devreden (190)">${esc(money(item.carryOutMinor))}</td><td data-label="Durum">${item.status === "active" ? (item.stale ? '<span class="hof-plan-badge is-muted" title="Mahsuptan sonra bu aya KDV\'li kayıt girildi ya da değişti; mahsubu geri alıp yeniden yapın.">Mahsuptan Sonra Değişti</span>' : "Etkin") : "Geri Alındı"}</td><td>${latest && item.id === latest.id ? `<button type="button" class="hof-button hof-button-small hof-button-danger-ghost" data-vat-reverse="${esc(item.id)}">Geri Al</button>` : ""}</td></tr>`).join("")}</tbody></table></div>` : '<p class="hof-empty">Henüz mahsup fişi yok.</p>'}`);
     };
     const load = async () => {
       try {
         const data = await HOF.api(`${TAX}/vat-offset?month=${encodeURIComponent(chosen)}`);
-        state = { ...state, preview: data.preview, offsets: data.offsets, error: "" };
+        state = { ...state, preview: data.preview, offsets: data.offsets, old: data.oncekiYilMahsupsuz || null, error: "" };
       } catch (error) {
         state = { ...state, error: error.message };
       }

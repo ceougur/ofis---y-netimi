@@ -1,0 +1,32 @@
+{
+  "ad": "d4a14-e2e-senaryo-defter-243-UTC",
+  "komut": "node test/e2e/senaryo-defter-243.mjs",
+  "commit": "63b93dc0cbba44ca6b79b003febf87c4009be13e",
+  "dal": "worktree-agent-ab05874101f8cbaaa",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T17:21:27.384Z",
+  "sure_sn": 36,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 33,
+    "gecen": 33,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/s/464153500745/scratchpad/d4a14/kanit/2026-12-05/d4a14-e2e-senaryo-defter-243-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ab05874101f8cbaaa",
+  "ham_cikti_sha256": "dd46a5a69af3b56c402b0eaae2a08e4dd3b4c53e7fd6553a8588a19357261d9d",
+  "ham_cikti_bayt": 4552
+}

@@ -1,0 +1,32 @@
+{
+  "ad": "d4c4-surucu-yeni-p2",
+  "komut": "node --disable-warning=ExperimentalWarning test/bagimsiz/muhasebe-surucu/kos.mjs --senaryo s0,s2,s3,s4,s5,s6,s7,s8,s9,gp0,ras --tz UTC,Europe/Istanbul --cikti /tmp/claude-0/s/464153500745/scratchpad/d4c4/surucu-yeni/p2",
+  "commit": "f05f3f4caabad5c9723b300830420bdae3544316",
+  "dal": "worktree-agent-a71ee77d96b35c092",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T16:31:29.918Z",
+  "sure_sn": 739.3,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 12538,
+    "gecen": 12098,
+    "basarisiz": 24,
+    "iptal": 0,
+    "atlanan": 416
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 24 başarısız, 0 iptal",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/s/464153500745/scratchpad/d4c4/kanit/2026-12-05/d4c4-surucu-yeni-p2.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a71ee77d96b35c092",
+  "ham_cikti_sha256": "d5087177518aaca4460ada8901e3b1b43deffdb793a84202a0db6c2238a6df39",
+  "ham_cikti_bayt": 107704
+}

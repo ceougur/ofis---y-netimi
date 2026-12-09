@@ -1,0 +1,28 @@
+#!/bin/bash
+# D4a TUR 14 — hız (ders 53 (a); hiz11.sh'tan). Çağrı: flock -x -w 3600 <scratchpad>/olcum.lock bash hiz14.sh <TZ>
+# Parola: her koşuda bellekte üretilen geçici parola yalnız ölçüm kopyasının admin satırına yazılır; hiçbir dosyaya yazılmaz.
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad
+B=$S/d4a14/hiz
+ESKI=/dev/shm/d4a14-taban
+YENI=${YENI:-/home/user/ofis---y-netimi/.claude/worktrees/agent-aec44b18b7bb1fd4b}  # ADİL karşılaştırma: YENI=/dev/shm/d4a14-yeni (eski de /dev/shm'de)
+TZV=$1
+TZE=$(echo $TZV | tr '/' '-')
+export HUKUK_LICENSE_URL=http://127.0.0.1:9
+OLCUM_PAROLA=$(openssl rand -hex 16) || exit 1
+export OLCUM_PAROLA
+mkdir -p /dev/shm/d4a14-tmp
+echo "kilit alındı $(date -u +%H:%M:%S) · yük $(cut -d' ' -f1-3 /proc/loadavg) · bellek boş $(free -g | awk '/Mem/{print $7}') GB · disk $(df -h /dev/shm | awk 'NR==2{print $4}')"
+ORDER=${2:-"eski yeni"}
+for et in $ORDER; do
+  if [ $et = eski ]; then KOD=$ESKI; else KOD=$YENI; fi
+  V=/dev/shm/d4a14-veri
+  rm -rf "$V" && mkdir -p "$V/backups" && cp -a $S/ana-kabul/temiz-100k/data "$V/data" || exit 1
+  O=$B/hiz14-$et-$TZE${3:+-$3}
+  L=$(cut -d' ' -f1 /proc/loadavg)
+  echo "=== $et · $(date -u +%H:%M:%S) · yük $(cut -d' ' -f1-3 /proc/loadavg) · $(awk -v l="$L" 'BEGIN{ print (l > 2 ? "GEÇERSİZ (yük > 2)" : "GEÇERLİ") }')"
+  TZ=$TZV TMPDIR=/dev/shm/d4a14-tmp timeout -k 5 1700 node --disable-warning=ExperimentalWarning $B/olc13.mjs $KOD "$V" $O.json > $O.log 2>&1; echo "çıkış $?"
+  grep -v "^\s*$" $O.log | cut -c1-400 | head -40
+  echo "--- sonda yük $(cut -d' ' -f1-3 /proc/loadavg)"
+  rm -rf "$V"
+done
+echo "=== bitti $(date -u +%H:%M:%S) · $(cat /proc/loadavg)"

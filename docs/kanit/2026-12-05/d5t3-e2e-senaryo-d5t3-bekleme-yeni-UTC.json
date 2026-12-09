@@ -1,0 +1,32 @@
+{
+  "ad": "d5t3-e2e-senaryo-d5t3-bekleme-yeni-UTC",
+  "komut": "node test/e2e/senaryo-d5t3-bekleme.mjs",
+  "commit": "7edcf5e6517c9b11d975668becdb2f6824e8d55a",
+  "dal": "worktree-agent-a26d310fbc757d224",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T10:47:30.493Z",
+  "sure_sn": 12,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 21,
+    "gecen": 21,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-05/d5t3/2026-12-05/d5t3-e2e-senaryo-d5t3-bekleme-yeni-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a26d310fbc757d224",
+  "ham_cikti_sha256": "495ff8e0f3f69532bbaeb51f79693f12bc610b5d6dcce3a22274a25547d49cea",
+  "ham_cikti_bayt": 4459
+}
