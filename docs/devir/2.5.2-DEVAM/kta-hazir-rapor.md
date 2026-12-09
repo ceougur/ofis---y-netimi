@@ -3,7 +3,9 @@
 Taban: t252-d2b = fdc1f9dd8 (doğrulandı: `git log --oneline -1` → fdc1f9dd8 "2.5.2: DALGA 2 birleşimi adayı …"). Yedek dalı: claude/ajan-252-kta-hazir.
 Ortam (başlangıç 09.12 ~14:22 UTC): yük 2,01 / 4 çekirdek, bellek boş 15 GB, disk boş 53 GB.
 
-SÜREN KOŞU: komşu parça 1 (UTC; 97 dosya, --test-concurrency=3; çıktı not defteri kta-hazir/komsu-p1-utc.log) — 09.12 ~15:20 UTC başladı.
+SÜREN KOŞU: hız AB (UTC; eski → yeni; ölçüm kilidi ÖZEL; betik docs/kanit/2026-12-09/kta-hazir-hiz/; çıktı not defteri kta-hazir/hiz/hiz-ab.out.txt) — 09.12 ~15:12 UTC (makine saati) başladı.
+Biten: komşu p1 UTC 958/959 — banka-210-gg-kapi SIGKILL (OOM: koordinatör bildirimi, ~14:58–15:01 UTC bellek yetersizliği) → yeniden koşulacak.
+Kaynak daraltması (koordinatör 09.12 ~15:00): /dev/shm'de en çok BİR eski kod kopyası — v2.5.1 kopyası silindi (fikstür commit'li; yeniden üretim `git archive v2.5.1`).
 
 ## 1. DEĞİŞEN DAVRANIŞLAR (önce → sonra)
 1. **İş 9 — devirli dosyada Mahsup Et (BM-D4C4-9 = A).** Önce: yeni yılın faturası ≤K faturanın devir kalemiyle (Mahsup penceresinde 'Borç Yaz' / 'Alacak Yaz' satırı) mahsup edilince
