@@ -157,7 +157,29 @@ BEKLİYOR — parça sonuçları geldikçe yazılır.
 BEKLİYOR.
 
 ## 11. HIZ (ders 53)
-BEKLİYOR.
+Veri: /root/destek-ortam/temiz-100k (her koşuda temiz kopya /dev/shm/kta-hazir-veri); betik docs/kanit/2026-12-09/kta-hazir-hiz/{olc-kta.mjs,hiz.sh,uret.py}.txt; kilit `flock -x -w 3600 /root/destek-ortam/olcum.lock`;
+her istek 3 kez (ilki ısınma sayılabilir), medyan ms; 'özet' = yanıt gövdesinin sha256 ilk 16 hanesi. Devirli bölüm: 51 ay mahsup → ön izleme → kuru koşu → takaslı devir (K = 31.12) → yeni yıl.
+
+AB parçası (UTC; eski → yeni). Kanıt docs/kanit/2026-12-09/kta-hazir-hiz/hiz-ab-{eski,yeni}-UTC.{json,log}, hiz-ab.out.txt.
+| ölçüm | eski (taban) | yeni (bu tur) | yanıt özeti eski = yeni |
+|---|---|---|---|
+| başlangıç yükü (/proc/loadavg) | 2.81 4.05 4.09 → GEÇERSİZ (yük > 2) | 1.45 1.72 2.75 → GEÇERLİ (sonda 0.97 1.22 1.98) | — |
+| devirsiz Cari Listesi | 810 | 744 | 426c16298831b6e8 EVET |
+| devirsiz cari kartı | 181 | 171 | 6fd58dfad5632bbe EVET |
+| devirsiz Açık Faturalar | 1.077 | 983 | 5674d7eaa0681054 EVET |
+| devirsiz Alacak Yaşlandırma | 3.062 | 2.306 | 224930ff15e334b7 EVET |
+| ön izleme (mahsuptan sonra) | 19.878 | 24.096 | DURDURUR [] / [] |
+| kuru koşu | 70.206 | 65.295 | kırmızı değişmez YOK / YOK |
+| ön izleme (kuru koşudan sonra) | 22.784 | 21.100 | DURDURUR [] / [] |
+| takaslı devir (uygula) | 75.951 | 66.432 | hata yok / yok |
+| yeni yıl Mutabakat | 3.014 · 92 / 92 | 3.059 · 92 / 92 | aynı |
+| devirli Cari Listesi | 615 | 646 | 8b93426e29a85749 EVET |
+| devirli cari kartı | 17 | 18 | c923f7a6981181e6 EVET |
+| devirli Açık Faturalar | 80 | 66 | 879aee346d88472b EVET |
+| devirli Alacak Yaşlandırma | 1.767 | 1.627 | 7fe74e3deba48915 EVET |
+| devirli cari türü değiştirme (KS36-2 yolu) | 409 devir-account-type · 5 | 409 devir-account-type · 6 | aynı |
+| tür işareti (archive_refs accounts/type) | 0 | 1 | beklenen fark (100k veride ≤K hareketli + K bakiyesi 0 + satırsız cari 1 tane) |
+Okuma: AB'nin 'eski' yarısı yük > 2 iken başladı → GEÇERSİZ; karşılaştırma BA parçasıyla (aşağıda) yapılır. Bütün yanıt özetleri eski = yeni (işaret satırı ekranlara yansımaz; tasarım gereği).
 
 ## 12. SONRAKİ DEVİR TURUNA
 1. **Devirli Açık Faturalar'ın Açık Alacak'ı (YENİ BULGU, tabanda da).** Aynı carinin yeni yıldaki AÇIK alış faturası, Mahsup olmadan, devir satış kaleminin Kalan'ını düşürüyor: ≤K satış 1.200 +
