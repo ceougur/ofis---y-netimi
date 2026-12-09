@@ -1,0 +1,21 @@
+{
+  "kod": "v2.5.1",
+  "surum": 54,
+  "kimlikler": {
+    "Z": "account-3247db03-ce34-4dd6-976f-221a0a02f06b",
+    "T": "account-09d6a714-8e62-4821-8ef8-79516db127ca",
+    "H": "account-e2f4a36c-dc37-43d6-83cb-8ac26f048352",
+    "B": "account-d8ba2133-720d-47e1-ac57-594ba53d977a",
+    "X": "account-ffd28e62-1c4b-44d0-8be2-354cdcddb743",
+    "sale": "invoice-ade8eba1-f2de-425d-8bd6-0f95e950b4e4"
+  },
+  "sayilar": {
+    "accounts": 5,
+    "account_entries": 6,
+    "invoices": 1,
+    "invoice_lines": 1,
+    "cash_entries": 1
+  },
+  "mutabakat": true,
+  "kirmizi": []
+}
