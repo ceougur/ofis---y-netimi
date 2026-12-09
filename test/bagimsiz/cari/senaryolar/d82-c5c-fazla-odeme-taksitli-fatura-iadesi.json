@@ -1,0 +1,13 @@
+{"dil": "destekofis-cari/3", "ad": "d82-c5c-fazla-odeme-taksitli-fatura-iadesi", "bugun": "2027-01-15", "aciklama": "2.5.2 bakım 37 (KARARLAR.md §49 Y37-7; girdi 1.7 BAŞ MİMAR): fazla ödenmiş taksitli faturanın (Bu Satışı Taksitlendir) iadesi — P: iade kilit YOKKEN (sonra kilit), R: iade kilit VARKEN. Elle tablo (kâhin koşulmadan): her cari TF 900 (3 taksit), 10.12 bağsız 950 → TF kapanır, 50 avans; 10.01 iade 300 (faturanın açık kısmı yok) → iade belgesi 300 açık (biz borçluyuz); bakiye 900 − 950 − 300 = −350; gecikmiş 0 (alacak yönlü). P değerle; R: kilitten sonra kilitli taksitli faturanın KENDİ kartına iade → cari R tanımsız (Y35-13 (c) / C13.4 (11)) ama bakiye her okumada −350; TF gösterimi iki caride Y23-6 (ii) SUS. Ders 59: iadeyi ödenmiş karta yazıp kaybeden kod → SIP açık 0 → kırmızı; avansı iadeyle birleştirip TF'yi yeniden açan kod → TFP açık ≠ 0 → kırmızı; R'yi değerle yazan kod (SUS kuralının mutantı) → elleYok / elleBelirsiz kırmızı. Düzenle (300 → 200) dilde YOK → DENENMEYEN.", "dayanak": "KARARLAR.md §49 Y37-7; §47 Y35-13 (c); §35 Y23-6 (ii)", "adimlar": [
+{"id": "c-p", "islem": "cari_ac", "ad": "P", "isim": "Pınar Fazla Ödeme", "tarih": "2026-09-01"},
+{"id": "c-r", "islem": "cari_ac", "ad": "R", "isim": "Rıza Fazla Ödeme", "tarih": "2026-09-01"},
+{"id": "tfp", "islem": "fatura", "ad": "TFP", "cari": "P", "tutar": "900", "adet": 3, "tarih": "2026-12-01", "taksit": {"sayi": 3, "ilkVade": "2027-02-01"}},
+{"id": "tfr", "islem": "fatura", "ad": "TFR", "cari": "R", "tutar": "900", "adet": 3, "tarih": "2026-12-01", "taksit": {"sayi": 3, "ilkVade": "2027-02-01"}},
+{"id": "stp", "islem": "tahsilat", "cari": "P", "tutar": "950", "tarih": "2026-12-10"},
+{"id": "str", "islem": "tahsilat", "cari": "R", "tutar": "950", "tarih": "2026-12-10"},
+{"id": "sip", "islem": "iade", "ad": "SIP", "fatura": "TFP", "adet": 1, "tarih": "2027-01-10"},
+{"id": "kilit", "islem": "donem_kilitle", "tarih": "2026-12-31"},
+{"id": "sir", "islem": "iade", "ad": "SIR", "fatura": "TFR", "adet": 1, "tarih": "2027-01-10"},
+{"id": "k1", "islem": "kontrol", "gecikmis": true}],
+"elleBeklenen": {"adim:sip:durum": "ok", "adim:sir:durum": "ok", "k1:cari:P:bakiye": -35000, "k1:cari:P:gecikmis": 0, "k1:fatura:SIP:acik": 30000, "k1:fatura:TFP:acik": 0, "k1:cari:R:bakiye": -35000},
+"elleYok": ["k1:cari:R:gecikmis", "k1:fatura:TFP:gosterilen"], "elleBelirsiz": [["cari R", "tanımsız"], ["fatura TFP", "Y23-6 (ii)"]]}

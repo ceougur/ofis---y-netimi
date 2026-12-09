@@ -547,6 +547,8 @@ MUTASYONLAR = {
     445: "2.5.2 C47 (Y35-11 SK-63 SUS yok): SK-63 sınıfındaki Tablodan Aktar kartının özeti değerle yazılır — SUS kuralı",
     446: "2.5.2 C47 (Y35-9 SUS yok): şüpheli / Müşteri / cari değişimi olan Gider Ödemesi adımları değerle yazılır — SUS kuralı",
     447: "2.5.2 C47 (Y35-10 (c) SUS yok): kilitli / iki okumalı POS iadesi değerle yazılır — SUS kuralı",
+    # 448 / 449 / 450: bakım 36'da planlanıp KULLANILMADI (§48) — numaralar boş bırakıldı
+    451: "2.5.2 C49 (Y37-2, S-K4B3-2 = B'nin tersi): kilit YOKKEN yazılan iadeye de kilit kuralı (kart küçülmez)",
 }
 C5C_NEDENLER = ("Cari Silinmiş", "WhatsApp Mesajı İstemiyor", "Pasif Cari", "Numara", "Tedarikçi", "Şüpheli Alacağı Var", "Ödeme Sözü Var", "Gecikmiş Borç Yok",
                 "Zaten Kuyrukta", "Sonucu Belirsiz", "Daha Önce Gönderildi")  # bakım 31 (§43 Y31-5) [KULLANICI 2.5 — öneri uygulandı]: tek neden, bu sırayla
@@ -5674,6 +5676,8 @@ class Model:
         # bakım 24 (§36 Y24-3 / Y24-4): iadenin YAZILDIĞI anda (iade hariç) asıl faturayı içine alan kart — küçülme planı (kapatıcı tutar: geri ödenmeyen kısım)
         p234 = self._s234_plan(a["fatura"], tutar - (tutar if a.get("geri") == "nakit" else 0)) if self.k250 else None
         L_ = getattr(self, "kilit", "") or ""
+        if self.mut == 451 and not L_:            # bakım 37 (§49 Y37-2) mutant: kilitsiz yazılan iade de "kilitli dönemdeki faturaya bağlı" sayılır
+            L_ = asil["tarih"]
         kldk2 = None
         if self.k250 and L_ and asil["tarih"] <= L_ < t and isinstance(p234, dict) and self.mut != 443:
             # bakım 35 (§47 Y35-13 (a)) [KULLANICI S-KLDK-2 = A]: iade YAZILDIĞI anda kilit L var, asıl fatura ≤ L, iade > L → kilitten sonra bağlanan tahsilat gibi: S234 küçülmesi YOK; iade
