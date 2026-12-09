@@ -13,8 +13,9 @@ const load = () => readFileSync("/proc/loadavg", "utf8").trim().split(" ").slice
 const out = { kod: root, n: N, yukBasta: load() };
 const { createApp } = await import(pathToFileURL(path.join(root, "server", "app.mjs")).href);
 const { createClient } = await import(pathToFileURL(path.join(root, "test", "helpers.mjs")).href);
-const PASS = process.env.OLCUM_PAROLA;
-if (!PASS) throw new Error("OLCUM_PAROLA yok");
+// Veri tools/kapi-olcum.mjs'in ürettiği temiz-100k: yönetici parolası o aracın SABİT test parolasıdır (olc-d4c4b.mjs ile aynı; veri üretilirken yazıldı —
+// 09.12 ilk koşu OLCUM_PAROLA ile 401 verdi: yeni parola yalnız boş veride kullanıcı oluştururken uygulanıyor).
+const PASS = "Kapi-Olcum-2026!";
 const app = createApp({
   dataDir: path.join(dir, "data"), backupDir: path.join(dir, "backups"), logLevel: "silent", scheduleBackups: false,
   env: { HUKUK_ADMIN_PASSWORD: PASS, HUKUK_DATASET_AUTOSYNC: "0" }, license: { enforce: false, machineId: "0123456789abcdef0123456789abcdef" },
