@@ -82,6 +82,8 @@ BM_KTA_1 = tek('— BM-KTA-1 (')
 BM_SIRA_1 = tek('— BM-SIRA-1 (')
 BM_SIRA_2 = tek('— BM-SIRA-2 (')
 BM_D2_KABUL = tek('— BM-D2-KABUL (')
+BM_HIZ_D2 = tek('— BM-HIZ-D2 (')
+BM_EKRAN_D2 = tek('— BM-EKRAN-D2 (')
 
 AD = 'dk-d2'
 ARALIK = 't252-d2-oncesi..t252-d2-birlesim'
@@ -97,7 +99,7 @@ YASAK = ("düzeltme ajanlarının görev metinleri, üreticileri, raporları ve 
 DK = f"""Sen DestekOfis projesinde bağımsız DAR KONTROL incelemecisisin — 2.5.2 DALGA 2 BİRLEŞİMİ (TEK dar kontrol — kullanıcı kararı S-LIMIT-2 = A; para çekirdeğine dokunur; eforun high): DEVİR EKRANI (D5 TUR 3 — yalnız istemci: Devri Yenile'nin durum alanı, ilk şirkette (001) yeniden başlatma bekleyişi, açılış bildirimi, kılavuzun Yıl Sonu Devri bölümü ve PDF'i), DEVİR CARİ / PARA ÇEKİRDEĞİ (D4a TUR 14 — K'den önceki taksitli faturaya K'den sonra devirden önce kilitsiz yazılan iadenin devri; devirli Alacak Yaşlandırma'da devir kaleminin asıl hareket günü) ve DEVİR ÖN DENETİMİ / İLETİLER / SIFIRLAMA / KDV (D4c TUR 4 — Kural Farkı Düzeltme Fişinden sonra devir, Devri Yenile takas kesilmesinin iletileri, devirli dosyada Şirket Verisini Sıfırla'nın kilit yanıtı, ön denetimin kilit cümlesinin Dönem Kilidi ile tek yerden gelmesi, Kasa ve Genel Bakış 'Bugün' göstergesi, KDV Mahsup Fişi'nin önceki yıl mahsupsuz ay alanı ve devredilmiş aya mahsup reddi, çakışma iletisinde cari adı + belge no); yalnız HATA ararsın, düzeltme / commit / push YAPMAZSIN, çalışma ağacının izlenen dosyalarına dokunmazsın. Yanıtın Türkçe. Kendi arka plan işin sürerken rapor vermeden BİTİRME — uzun koşuyu arka planda başlattıysan bitişini ön planda bekle (`timeout 580 tail --pid=<pid> -f /dev/null`).
 
 ÖNCE oku: `CLAUDE.md` (anayasa, test kuralı, dersler 1–60, DEVİR NEDEN DURDU), `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md` (TAMAMI — §3 senin kuralların), `docs/devir/DEVIR-PLANI.md` (plan — devrin ne yapması gerektiği). OKUMA (bağımsızlık — prensip §3; yalnız farkı, kararları, planı ve programın kendisini kullan): {YASAK}.
-KAPSAM (DURMA KURALI — yalnız bu fark): depo {ANA}; kendi ağacında `git reset --hard t252-d2-birlesim` ve `git log --oneline -1` ile doğrula; `git diff {ARALIK} -- . ':!docs'` — çalışma dalına TEK birleşimle giren aday t252-d2b (= çalışma dalı + sınama ağacı t252-snm8 + t252-d4a14-uc + t252-d4c4-uc, çakışmasız). Farkın parçaları (her birinin kendi ucuyla ayrı da bakabilirsin): (A) D5 TUR 3 — `git diff t252-d5t3-taban..t252-d5t3-uc` (istemci + uçtan uca senaryolar + kılavuz); (B) D4a TUR 14 — `git diff t252-snm8..t252-d4a14-uc`; (C) D4c TUR 4 — `git diff t252-snm8..t252-d4c4-uc`. ÖNEMLİ: bu birleşim güncellemeyle BÜTÜN müşterilere gider — DEVİRSİZ dosyada sayılar ve sayfa yapısı eskiyle birebir olmalı (en yüksek öncelik orası); kullanıcılar bugün 2.5.1 kullanıyor.
+KAPSAM (DURMA KURALI — yalnız bu fark): depo {ANA}; kendi ağacında `git reset --hard t252-d2-birlesim` ve `git log --oneline -1` ile doğrula; `git diff {ARALIK} -- . ':!docs'` — çalışma dalına TEK birleşimle giren aday t252-d2b (= çalışma dalı + sınama ağacı t252-snm8 + t252-d4a14-uc + t252-d4c4-uc, çakışmasız) + birleşimde eklenen CI listesi (üç D5 TUR 3 senaryosu — ci.yml / release.yml / package.json; BM-D5T3-1 (7)). Farkın parçaları (her birinin kendi ucuyla ayrı da bakabilirsin): (A) D5 TUR 3 — `git diff t252-d5t3-taban..t252-d5t3-uc` (istemci + uçtan uca senaryolar + kılavuz); (B) D4a TUR 14 — `git diff t252-snm8..t252-d4a14-uc`; (C) D4c TUR 4 — `git diff t252-snm8..t252-d4c4-uc`. ÖNEMLİ: bu birleşim güncellemeyle BÜTÜN müşterilere gider — DEVİRSİZ dosyada sayılar ve sayfa yapısı eskiyle birebir olmalı (en yüksek öncelik orası); kullanıcılar bugün 2.5.1 kullanıyor.
 KULLANICI KARARLARI VE BAŞ MİMAR KARARLARI (AYNEN — devrin temel kararları):
 {TEMEL}
 KAPSAM KARARLARI (AYNEN):
@@ -132,6 +134,8 @@ DALGA 2 RAPORLARININ BAŞ MİMAR KARARLARI VE BU DALGANIN DÜZENİ (AYNEN):
 {BM_SIRA_2}
 BU BİRLEŞİMİN KABULÜ (2.5.2, AYNEN — ana oturumun yeniden koşusu, hız kabul ölçümü, ekran yürüyüşü ve kâhin karşılaştırması; kanıt VERİLMEZ, sayılar karar metnindedir):
 {BM_D2_KABUL}
+{BM_HIZ_D2}
+{BM_EKRAN_D2}
 {KURALLAR_KULLANICI}
 KULLANICI (03.12.2026 ~09:40 UTC, AYNEN): "BİZ ŞUAN 2.5.1 SÜRÜMÜNÜ KULLANIYORUZ"; (04.12.2026 19:04 UTC, AYNEN): "2.5.1 son sürüm" — eski veri denemesi 2.5.1'in GERÇEK koduyla (etiket v2.5.1, ayrı seyrek kopya, programı çalıştırıp API'sinden girerek) üretilmiş veride yapılır; elle yazılmış veri yalnız ek denetimdir.
 BİLİNEN — BULGU SAYMA (SÜRDÜRME PLANI 5. ve 6. adım — kodlanıyor ya da sırada): K'de bankaya geçmemiş POS satışının devri durdurması ('pos-bekleyen'); devirli dosyada açılışsız carinin türünün değişebilmesi (KS36-2); devirli dosyada Mahsup Et'in devir kalemiyle alış faturasını kapatmaması (İş 9); devirli dosyada K'de açık iade belgesinin Açık Faturalar'dan düşmesi (İş 3); 2.4.9 kilidinin içindeki Excel kartının 'ikisi de içeride' alt sınıfı (G1); 'Devir Denetimi Tutmadı' iletisinin teknik cümlesi (B1'in DEVİR NEDEN DURDU yarısı); 'Sırayla Mahsup Et' düğmesinin olmaması; Mutabakat'ta kilit anı cari denetiminin olmaması; iki şirket sınaması; TUR 11 (a)(b) kabulleri. AMA aynı kökten BAŞKA bir çıkmaz (başka belge türü, başka ekran, başka sayı) YENİ bulgudur — sayılarla yaz.
