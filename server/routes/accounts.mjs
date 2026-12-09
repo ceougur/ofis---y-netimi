@@ -374,6 +374,9 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     });
     throw new HttpError(409, ileti.metin, { code: "devir-account-type", ileti });
   }
+  // KTA-X: devir POS izi sütunu (göç 62 devir_role) var mı — bir kez okunur.
+  let posTraceColumn = null;
+  const posTraceReady = () => (posTraceColumn ??= store.all("PRAGMA table_info(account_entries)").some(column => column.name === "devir_role"));
   function list(user, { q = "", group = "", subgroup = "", type = "", status = "active", balance = "all", sort = "no", plan = "", ids = null, withOverdue = null, period = "", from = "", to = "", paid = false } = {}) {
     const only = ids ? JSON.stringify([...ids]) : null;
     // 2.5.1 Mİ-2: dönem verilmişse carilerin o dönemdeki tahsilatı (lib/account-collections.mjs — 'Cari Bazında Tahsilat' raporunun tanımı, toplu SQL). Dönem yoksa
@@ -394,6 +397,14 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     for (const row of only ? store.all("SELECT account_id AS accountId, kind, SUM(amount) AS amount FROM account_entries WHERE account_id IN (SELECT value FROM json_each(?)) GROUP BY account_id, kind", only) : store.all("SELECT account_id AS accountId, kind, SUM(amount) AS amount FROM account_entries GROUP BY account_id, kind")) {
       if (!sums.has(row.accountId)) sums.set(row.accountId, { debt: 0, credit: 0, in: 0, out: 0 });
       sums.get(row.accountId)[row.kind] = Number(row.amount) || 0;
+    }
+    // KTA-X (S-D4A11-2 = A; BM-D4A13-1 (1)): K'de bankaya geçmemiş POS kaydının yeni yılda kalan ≤K izi (devir_role 'pos' — lib/devir/apply.mjs keepPosTrace) carinin bakiyesine GİRMEZ
+    // (tahsilat K bakiyesinde, carinin devir açılışında). Kısmi dizinle ayrı okunup düşülür (idx_account_entries_devir_role; devirsiz dosyada boş — ana sorgu AYNEN).
+    if (sums.size && posTraceReady()) {
+      for (const row of only ? store.all("SELECT account_id AS accountId, kind, SUM(amount) AS amount FROM account_entries WHERE devir_role <> '' AND devir_role = 'pos' AND account_id IN (SELECT value FROM json_each(?)) GROUP BY account_id, kind", only) : store.all("SELECT account_id AS accountId, kind, SUM(amount) AS amount FROM account_entries WHERE devir_role <> '' AND devir_role = 'pos' GROUP BY account_id, kind")) {
+        const sum = sums.get(row.accountId);
+        if (sum) sum[row.kind] = roundMoney((Number(sum[row.kind]) || 0) - (Number(row.amount) || 0));
+      }
     }
     const planMap = plans()?.summariesByAccount ? plans().summariesByAccount(ids, { queue: tykAll }) : new Map();
     // 2.5.2 D4a TUR 3 (BM-D4A2-1 (1); tasarım d4a3 §2): devir kartı (açılış izi `devir-<yıl>-kart-`, lib/accounts.mjs isDevirCardEntry) carinin bakiyesine accountLedger'daki gibi girer —

@@ -294,6 +294,15 @@ const DEVIR_UYGULAMA_NEDENLERI = Object.freeze({
 });
 // ---------- 2.5.2 D4b TUR 2 — TAKASIN iletileri (ayrı katalog: tur 1'in tablosu ve testi aynen; D3'ün ileti taraması iki kataloğu da okur — test/devir-d3-ileti-tum.test.mjs) ----------
 // Durdurur: başlatma redleri (devir başlamaz; yedek alınmaz) ve takas şartı / takas sırasındaki kesinti. Uyarır (seviye "uyarir"): devir UYGULANDI, kullanıcının bilmesi gereken durum.
+// KTA-X: 'pos-bekleyen-kismi' iletisinde kalemin nedeni (plan-reader.mjs posCarryOf desteklenmeyen.neden).
+const POS_KISMI_NEDEN = Object.freeze({
+  "kayit-tahsilati": "bir kayıt (dosya) tahsilatı olarak alınmış; bu tür yeni yıla bu sürümde taşınamıyor",
+  "stok-satisi": "bir stok satışında alınmış; bu tür yeni yıla bu sürümde taşınamıyor",
+  "kismi-aktarim": "taksitli ve taksitlerinin bir kısmı son işlem tarihinde ya da öncesinde bankaya geçmiş",
+  "onarim": "Onarım Bekliyor durumunda",
+  "banka-fisi": "Banka Fişi'nden yazılmış; bu tür yeni yıla bu sürümde taşınamıyor",
+  "kaynaksiz": "asıl işlemi (cari tahsilatı ya da fatura) bulunamıyor",
+});
 const DEVIR_TAKAS_NEDENLERI = Object.freeze({
   // Başlatma redleri (devir başlamaz; yedek alınmaz, bakım açılmaz).
   // 2.5.2 D4a TUR 6 (İş 4; BM-D4A5-1 (3) (a)): S-D4B2-1 = A'dan beri hesabı atanmamış 102.00 / 108.00 bakiyesi yeni yıla açılışla taşınıyor (ret değil); ret yalnız SAHİBİ BULUNAMAYAN alt hesap
@@ -312,20 +321,32 @@ const DEVIR_TAKAS_NEDENLERI = Object.freeze({
     nereye: DEVIR_TARGETS.bankaHesaplari,
     guvence: "Verileriniz değişmedi",
   }),
-  "pos-bekleyen": ({ kalemler = [], kesim = "", onIzleme = false } = {}) => ({
-    baslik: "Bankaya Geçmemiş POS Tahsilatı Var",
-    neOldu: `${dayText(kesim) ? `Devir için son işlem tarihinde (${dayText(kesim)}) ` : "Kesim gününde "}bankaya geçmemiş POS tahsilatı var${kalemler.length ? `: ${listText(kalemler.slice(0, 4).map(row => `${row.ad || row.alt} ${tlText(Math.abs(row.minor))}`))}` : ""}${kalemler.length > 4 ? ` ve ${countText(kalemler.length - 4)} POS daha` : ""}`,
-    neden: `Bekleyen POS tahsilatının yeni yıla açılışı programın bu sürümünde henüz yazılamıyor; devredilirse bankaya geçiş yeni yılda yanlış bakiye üretir, bu yüzden devir ${onIzleme ? "duruyor" : "başlatılmadı"}`,
-    // D4a TUR 7: valörü son işlem tarihinden SONRA olan tahsilat (ör. 30.12 satışı, 04.01 valör) son işlem tarihine kadar bankaya geçirilemez — eski tek adım ("bütün geçişleri işleyin") o durumda
-    // yapılamazdı; ikinci adım bunu açıkça söyler (asıl açılış BAŞ MİMAR KARARI'nı bekliyor — d4a7 raporu).
-    neYapmali: [
-      `Banka › POS'ta ${dayText(kesim) ? `valörü ${dayText(kesim)} ya da öncesi olan` : "valörü son işlem tarihinde ya da öncesinde olan"} bütün POS tahsilatlarının bankaya geçişini işleyin`,
-      `Valörü ${dayText(kesim) ? `${dayText(kesim)} tarihinden` : "son işlem tarihinden"} sonra olan (bankaya yeni yılda geçecek) tahsilat varsa bu sürümde devir yapılamaz; destek ekibine başvurun`,
-      "Bekleyen tahsilat kalmayınca Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın",
-    ],
-    nereye: DEVIR_TARGETS.pos,
-    guvence: "Verileriniz değişmedi",
-  }),
+  // KTA-X (S-D4A11-2 = A — kullanıcı 04.12.2026 17:14 UTC): bankaya geçmemiş POS tahsilatı devri artık DURDURMAZ — yeni yıla brüt + ≤K komisyonunun ters satırıyla açılır; eski
+  // 'pos-bekleyen' iletisi KALKTI. Yalnız bu sürümde doğru açılamayan alt durum durdurur (preflight.mjs posKarsilanmayan): kalem başına neden cümlesi; ne yapmalı nedene göre.
+  "pos-bekleyen-kismi": ({ kalemler = [], kesim = "", onIzleme = false } = {}) => {
+    const reasons = new Set(kalemler.flatMap(row => (row.nedenler || []).map(item => item.neden)));
+    const mismatch = kalemler.some(row => !(row.nedenler || []).length);
+    const itemText = row => {
+      const name = row.ad || row.alt || "POS";
+      const parts = (row.nedenler || []).slice(0, 3).map(item => `${dayText(item.tarih)} tarihli ${tlText(item.tutarMinor)} tahsilat ${POS_KISMI_NEDEN[item.neden] || "bu sürümde yeni yıla taşınamıyor"}`);
+      if (!(row.nedenler || []).length) parts.push(`POS hesabının bakiyesi ${tlText(row.minor)}, bekleyen tahsilatların neti ise ${tlText(row.izMinor)}; aradaki fark bir POS tahsilatına bağlı değil`);
+      return `${name}: ${parts.join("; ")}`;
+    };
+    return {
+      baslik: "Bankaya Geçmemiş POS Tahsilatı Yeni Yıla Taşınamıyor",
+      neOldu: `${dayText(kesim) ? `Devir için son işlem tarihinde (${dayText(kesim)}) ` : "Kesim gününde "}bankaya geçmemiş POS tahsilatlarından ${kalemler.length > 1 ? "bazıları" : "biri"} yeni yıla taşınamıyor — ${kalemler.slice(0, 4).map(itemText).join(" · ")}${kalemler.length > 4 ? ` ve ${countText(kalemler.length - 4)} POS daha` : ""}`,
+      neden: `Bankaya geçmemiş POS tahsilatı yeni yıla POS kaydıyla birlikte açılır; bu tahsilatların ${mismatch && !reasons.size ? "POS hesabındaki bakiyesi bekleyen kayıtlarla tutmadığı" : "türü programın bu sürümünde yeni yıla taşınamadığı"} için devredilirse yeni yıldaki banka aktarımı yanlış bakiye üretir, bu yüzden devir ${onIzleme ? "duruyor" : "başlatılmadı"}`,
+      neYapmali: [
+        ...(reasons.has("kismi-aktarim") ? ["Taksitlerinin bir kısmı bankaya geçmiş tahsilat için: kalan taksitler bankaya geçene kadar devri bekletin ya da destek ekibine başvurun"] : []),
+        ...(reasons.has("kayit-tahsilati") || reasons.has("stok-satisi") || reasons.has("banka-fisi") ? ["Kayıt tahsilatından, stok satışından ya da Banka Fişi'nden alınmış POS tahsilatı için: valörü son işlem tarihinde ya da öncesindeyse bankaya geçişini işleyin; değilse destek ekibine başvurun"] : []),
+        ...(reasons.has("onarim") || reasons.has("kaynaksiz") ? ["Banka › POS'ta Onarım Bekliyor ya da asıl işlemi bulunamayan kaydı düzeltin (Mutabakat Testi'nin POS maddesi yol gösterir)"] : []),
+        ...(mismatch ? ["Mutabakat Testi'ni çalıştırın; POS hesabına elle yazılmış Banka Fişi satırı varsa ters kaydedip POS ekranından yeniden girin"] : []),
+        "Sonra Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın",
+      ],
+      nereye: DEVIR_TARGETS.pos,
+      guvence: "Verileriniz değişmedi",
+    };
+  },
   // Yedeğin dosya adı iletiye yazılmaz (adındaki zaman damgası ISO biçimli — iletiDenetimi); hazırlayan ve an gün.ay.yıl saatle.
   "bekleyen-geri-yukleme": ({ hazirlayan = "", an = "" } = {}) => {
     const stamp = localStamp(an);

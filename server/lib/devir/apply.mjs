@@ -366,6 +366,22 @@ function keepVatDetail(store, K, { runId, at }) {
   );
 }
 /**
+ * KTA-X: K'de bankaya geçmemiş POS kayıtlarının (plan-reader.mjs POS_CARRY_SALES_SQL — budamanın 'done' tümleyeni) yeni yılda kalan izini işaretler: modül satırı (account_entries — devir_role
+ * 'pos'; plan_entries) ve işlem başlığı (fin_events) devir_run = bu devir. Önceki devrin izi bu devirde yeniden işaretlenir (iki yıla yayılan bekleyen kayıt). Dönüş: işaretlenen satır.
+ */
+function keepPosTrace(store, K, runId) {
+  if (!has(store, "pos_sales") || !has(store, "pos_items") || !has(store, "fin_events") || !hasColumn(store, "fin_events", "devir_run")) return 0;
+  const events = `SELECT s.event_id FROM pos_sales s WHERE s.date <= ?1 AND EXISTS (SELECT 1 FROM pos_items i WHERE i.sale_id = s.id AND (i.status = 'pending' OR i.settled_on > ?1))`;
+  let n = 0;
+  if (has(store, "account_entries") && hasColumn(store, "account_entries", "devir_role")) {
+    n += changes(store.run(`UPDATE account_entries SET devir_run = ?2, devir_role = 'pos' WHERE date <= ?1 AND event_id <> '' AND event_id IN (${events})`, K, runId));
+  }
+  if (has(store, "plan_entries") && hasColumn(store, "plan_entries", "devir_run")) n += changes(store.run(`UPDATE plan_entries SET devir_run = ?2 WHERE date <= ?1 AND event_id <> '' AND event_id IN (${events})`, K, runId));
+  if (n) n += changes(store.run(`UPDATE fin_events SET devir_run = ?2 WHERE date <= ?1 AND id IN (${events})`, K, runId));
+  return n;
+}
+
+/**
  * ≤K budama (B tabloları; fiş defteri dar işlevle; A tablolarında planın açık kümesi kalır). Açık evrakın ≤K olayları silinir (yerine tek "devir" olayı — writeOpenings). Dış işlemin içinde.
  * Dönüş: { tablo: silinen satır }.
  */
@@ -380,8 +396,15 @@ export function pruneNewYear(store, K, plan, { runId = "", at = "" } = {}) {
   out.vat_invoice_openings = keepVatDetail(store, K, { runId, at });
   del("invoice_lines", "DELETE FROM invoice_lines WHERE invoice_id IN (SELECT id FROM invoices WHERE issue_date <= ?)", K);
   del("invoices", "DELETE FROM invoices WHERE issue_date <= ?", K);
-  del("bank_lines", "DELETE FROM bank_lines WHERE event_id IN (SELECT id FROM fin_events WHERE date <= ?)", K);
-  for (const table of ["payments", "cash_entries", "account_entries", "stock_moves", "plan_entries", "fin_events", "vat_offsets", "invoice_offsets", "vat_openings", "payment_openings", "vat_invoice_openings"]) del(table, `DELETE FROM ${table} WHERE date <= ?`, K);
+  // KTA-X (S-D4A11-2 = A; BM-D4A13-1 (1)): K'de bankaya geçmemiş POS kaydının ≤K modül satırı (cari tahsilatı / fatura peşini, taksit kartı tahsilatı) ve işlem başlığı yeni yılda İZ olarak
+  // KALIR (POS kaydı, Asıl POS İşlemi ve yeni yıldaki banka aktarımı ona bağlı; başlığı satırsız kalan kayıt açılış onarımında boşa düşerdi — lib/bank/repair.mjs). İz devir_run'ı (bu devir)
+  // taşır, cari satırı ayrıca devir_role = 'pos' — cari okuyucuları izi 0 sayar (bakiye carinin devir açılışında), defter onu K+1 açılışına çevirir (routes/ledger.mjs rows). Desteklenmeyen
+  // alt durumlar (kayıt tahsilatı, stok satışı, kısmi aktarım …) ön denetimde DURDURUR (preflight.mjs posKarsilanmayan) — buraya ulaşmaz. Devirsiz dosyada / bekleyen POS yoksa küme boş.
+  const posKept = runId ? keepPosTrace(store, K, runId) : 0;
+  if (posKept) out.posIz = posKept;
+  const notTrace = table => (runId && ["account_entries", "plan_entries", "fin_events"].includes(table) && hasColumn(store, table, "devir_run") ? " AND devir_run <> ?" : "");
+  del("bank_lines", `DELETE FROM bank_lines WHERE event_id IN (SELECT id FROM fin_events WHERE date <= ?${notTrace("fin_events")})`, K, ...(notTrace("fin_events") ? [runId] : []));
+  for (const table of ["payments", "cash_entries", "account_entries", "stock_moves", "plan_entries", "fin_events", "vat_offsets", "invoice_offsets", "vat_openings", "payment_openings", "vat_invoice_openings"]) del(table, `DELETE FROM ${table} WHERE date <= ?${notTrace(table)}`, K, ...(notTrace(table) ? [runId] : []));
   del("plan_imports", `DELETE FROM plan_imports WHERE ${PLAN_IMPORT_DAY} <= ?`, K);
   if (has(store, "ledger_vouchers")) {
     const pruned = pruneVouchersThrough(store, K, { keep: "after" });
@@ -508,7 +531,15 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
       },
     });
   }
-  for (const row of (ny.banka || []).filter(row => !row.bankaHesabi && row.minor && !(row.atanmamis && !row.posTerminali && UNASSIGNED_ROLE[row.alt] === row.hesap))) skipped.push({ tur: row.posTerminali ? "pos" : "banka-atanmamis", kimlik: row.kimlik, hesap: row.alt || row.hesap, minor: row.minor, neden: "tur-2" });
+  // KTA-X: POS tanımına bağlı 108.NN'nin K bakiyesi = POS kaydı izlerinin brütü − ≤K komisyonu (planın newYear.pos; yazım budamada — keepPosTrace) → yazılmış sayılır ('posIz'). Tutmayan /
+  // desteklenmeyen POS ön denetimde durur; buraya gelirse (eski plan) eskisi gibi yazılamayan kalem.
+  const posCarried = row => {
+    if (!row.posTerminali || row.bankaHesabi) return false;
+    const sums = ny.pos?.posBazinda?.[row.posTerminali];
+    return Boolean(sums) && !(ny.pos?.desteklenmeyen || []).some(item => item.posId === row.posTerminali) && Number(sums.netMinor) === Number(row.minor);
+  };
+  for (const row of (ny.banka || []).filter(row => row.minor && posCarried(row))) written.posIz = (written.posIz || 0) + 1;
+  for (const row of (ny.banka || []).filter(row => !row.bankaHesabi && row.minor && !posCarried(row) && !(row.atanmamis && !row.posTerminali && UNASSIGNED_ROLE[row.alt] === row.hesap))) skipped.push({ tur: row.posTerminali ? "pos" : "banka-atanmamis", kimlik: row.kimlik, hesap: row.alt || row.hesap, minor: row.minor, neden: "tur-2" });
   // 4. Stok (ürün ürün; miktar eksi dahil, değer planın — yearEnd).
   const insertMove = store.db.prepare(
     "INSERT INTO stock_moves (id, item_id, kind, qty, unit_price, amount, date, note, pay, is_opening, created_by, created_at, devir_run) VALUES (?, ?, ?, ?, ?, ?, ?, 'Devir Açılışı', 'none', 1, ?, ?, ?)",
@@ -755,7 +786,12 @@ export function measureInvariants({ K, plan, live, arsiv, yeniYil, writtenRows =
       if (spec.sinif !== "B" || !has(store, table) || table.startsWith("ledger_snapshot") || table === "ledger_valuation_cards") continue;
       const op = side === "arsiv" ? ">" : "<=";
       // 2.5.2 D4a TUR 10 (7a): arşivde kalan K sonrası yüklenmiş Excel açılışı (Kayıt Tarihi ≤K — K'de ödenmiş) K sonrası satır sayılmaz.
-      const keep = side === "arsiv" && table === "plan_entries" && hasColumn(store, "plan_entries", "devir_run") && hasColumn(store, "plans", "import_id") ? ` AND NOT ${excelLateSql("t", "?1")}` : "";
+      let keep = side === "arsiv" && table === "plan_entries" && hasColumn(store, "plan_entries", "devir_run") && hasColumn(store, "plans", "import_id") ? ` AND NOT ${excelLateSql("t", "?1")}` : "";
+      // KTA-X: yeni yılda K'de bankaya geçmemiş POS kaydının izi (devir_run dolu modül satırı / işlem başlığı; olayı etkin bir POS kaydının) ≤K satır sayılmaz — dar tanım: yalnız bekleyen
+      // POS kaydına bağlı iz (başka devir satırı ≤K'de kalırsa yine kırmızı).
+      if (side === "yeni" && ["account_entries", "plan_entries", "fin_events"].includes(table) && hasColumn(store, table, "devir_run") && has(store, "pos_sales")) {
+        keep += ` AND NOT (t.devir_run <> '' AND ${table === "fin_events" ? "t.id" : "t.event_id"} IN (SELECT s.event_id FROM pos_sales s WHERE s.date <= ?1 AND EXISTS (SELECT 1 FROM pos_items i WHERE i.sale_id = s.id AND (i.status = 'pending' OR i.settled_on > ?1))))`;
+      }
       const n = Number(store.get(`SELECT COUNT(*) AS n FROM ${table} t WHERE COALESCE(${spec.date}, '') ${op} ?1${keep}`, K).n) || 0;
       if (n) bad.push({ tablo: table, satir: n });
     }

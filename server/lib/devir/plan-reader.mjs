@@ -73,6 +73,58 @@ export const DEVIR_TABLE_CLASSES = Object.freeze({
 const has = (store, table) => Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = ?", table));
 const columns = (store, table) => new Set(store.all(`PRAGMA table_info(${table})`).map(row => row.name));
 
+// 2.5.2 KTA-X (S-D4A11-2 = A — kullanıcı 04.12.2026 17:14 UTC; BM-D4A13-1 (1)): K'de bankaya geçmemiş POS kaydı devri DURDURMAZ. Kaydın ≤K modül satırı (cari tahsilatı / fatura peşini —
+// account_entries; taksit kartı tahsilatı — plan_entries) ve işlem başlığı yeni yılda İZ olarak kalır (devir_run; cari satırında devir_role = 'pos'): POS kaydı, Asıl POS İşlemi ve yeni yıldaki
+// banka aktarımı ona bağlı. Defterde iz satırı K+1'de B 108.POS brüt / A 519 açılışıdır; ≤K'de yazılmış satış günü komisyonu K+1'de ters satırla (B 519 / A 108.POS; ödeme kuruluşunda 0) —
+// routes/ledger.mjs rows(). Cari okuyucuları izi 0 sayar (bakiye carinin devir açılışında).
+// Desteklenmeyen alt durumlar (yeni yılda bu sürümde doğru açılamaz — ön izleme ve takas DURDURUR, ileti 'pos-bekleyen-kismi'): kaydın kaynağı kayıt (dosya) tahsilatı ya da stok satışı
+// (payments / stock_moves — okuyucuları devir izini tanımıyor), taksitlerinden biri K ve öncesinde bankaya geçmiş kayıt (≤K gün fişi arşivde), Onarım Bekliyor kaydı, Banka Fişi'nden POS satırı.
+// Kâhin / tasarım: docs/devir/2.5.2-DEVAM/kta-x-istem.txt. Bekleyen kümesi apply.mjs pruneNewYear'ın 'done' tanımının tümleyeni (AYNI koşul).
+const POS_CARRY_SIGMA = "(CASE WHEN i.role = 'refund' THEN -1 ELSE 1 END) * (i.commission_minor + CASE WHEN s.tax_mode = 'excluded' THEN i.tax_minor ELSE 0 END + i.fee_minor)";
+// lib/bank/pos-commission.mjs SCOPE ile AYNI (satış günü komisyonu yazılan kalemler; ödeme kuruluşu — tax_kind 'vat' — dışarıda).
+const POS_CARRY_SCOPE = "s.status NOT IN ('void', 'repair') AND s.tax_kind <> 'vat' AND i.status IN ('pending', 'settled') AND i.role IN ('sale', 'refund')";
+export const POS_CARRY_SALES_SQL = "SELECT s.id, s.event_id AS eventId, s.pos_id AS posId, s.kind, s.src, s.status, s.date, s.gross_minor AS gross FROM pos_sales s WHERE s.date <= ?1 AND EXISTS (SELECT 1 FROM pos_items i WHERE i.sale_id = s.id AND (i.status = 'pending' OR i.settled_on > ?1))";
+/**
+ * K'de bankaya geçmemiş POS kayıtlarının yeni yıla taşınması (KTA-X). store: canlı (budamadan önce) ya da yeni yıl kopyası (budamadan sonra — aynı küme kalır). Dönüş:
+ * { satislar: [{ id, eventId, posId, kind, date, grossMinor, sigmaMinor, satirlar: [{ tablo, id }] }], posBazinda: { posId: { brutMinor, komisyonMinor, netMinor, adet } },
+ *   desteklenmeyen: [{ posId, satis, tarih, tutarMinor, neden }] } — neden: 'kayit-tahsilati' | 'stok-satisi' | 'kismi-aktarim' | 'onarim' | 'banka-fisi' | 'kaynaksiz'.
+ */
+export function posCarryOf(store, K) {
+  const out = { satislar: [], posBazinda: {}, desteklenmeyen: [] };
+  if (!K || !has(store, "pos_sales") || !has(store, "pos_items")) return out;
+  const sales = store.all(POS_CARRY_SALES_SQL, K);
+  if (!sales.length) return out;
+  const tables = ["account_entries", "plan_entries", "payments", "stock_moves"].filter(table => has(store, table) && columns(store, table).has("event_id"));
+  const bankLines = has(store, "bank_lines");
+  for (const sale of sales) {
+    const why = [];
+    const rows = [];
+    let signed = 0;
+    for (const table of tables) {
+      for (const row of store.all(`SELECT id, ${table === "stock_moves" ? "CASE kind WHEN 'in' THEN 'out' ELSE 'in' END" : table === "payments" ? "'in'" : "kind"} AS kind, amount FROM ${table} WHERE event_id = ? AND event_id <> ''`, sale.eventId)) {
+        if (table === "payments") why.push("kayit-tahsilati");
+        else if (table === "stock_moves") why.push("stok-satisi");
+        rows.push({ tablo: table, id: row.id });
+        signed += (row.kind === "out" ? -1 : 1) * Math.round(Math.abs(Number(row.amount) || 0) * 100);
+      }
+    }
+    if (bankLines && Number(store.get("SELECT COUNT(*) AS n FROM bank_lines WHERE event_id = ?", sale.eventId).n)) why.push("banka-fisi");
+    if (sale.status === "repair") why.push("onarim");
+    if (Number(store.get("SELECT COUNT(*) AS n FROM pos_items WHERE sale_id = ? AND status = 'settled' AND settled_on <> '' AND settled_on <= ?", sale.id, K).n)) why.push("kismi-aktarim");
+    if (sale.status === "active" && sale.src !== "cancel" && !rows.length) why.push("kaynaksiz");
+    const sigma = Number(store.get(`SELECT COALESCE(SUM(${POS_CARRY_SIGMA}), 0) AS n FROM pos_items i JOIN pos_sales s ON s.id = i.sale_id WHERE s.id = ? AND ${POS_CARRY_SCOPE}`, sale.id).n) || 0;
+    const item = { id: sale.id, eventId: sale.eventId, posId: sale.posId, kind: sale.kind, date: sale.date, grossMinor: Number(sale.gross) || 0, sigmaMinor: sigma, signedMinor: signed, satirlar: rows };
+    out.satislar.push(item);
+    const pos = (out.posBazinda[sale.posId] ||= { brutMinor: 0, komisyonMinor: 0, netMinor: 0, adet: 0 });
+    pos.brutMinor += signed;
+    pos.komisyonMinor += sigma;
+    pos.netMinor += signed - sigma;
+    pos.adet += 1;
+    for (const neden of new Set(why)) out.desteklenmeyen.push({ posId: sale.posId, satis: sale.id, tarih: sale.date, tutarMinor: Number(sale.gross) || 0, neden });
+  }
+  return out;
+}
+
 /**
  * 2.5.2 D4a TUR 6 (S-D4B1-1 = A — faturasız girişli ürünün K değeri K'deki kart fiyatıyla; devir K gününün değerini dondurur): değerleme girdisindeki ürün kartlarının birim fiyatı
  * K günü SONUNDAKİ fiyata çekilir — K'den sonraki (yerel gün) İLK fiyat değişikliğinin eski fiyatı (göç 61 stock_price_history; değişiklik yoksa bugünkü kart fiyatı AYNEN). Yalnız devir
@@ -717,6 +769,8 @@ export function readDevirFacts({ store, ledger, K, today, company = null, accoun
     cheques,
     bankAccounts,
     posTerminals,
+    // KTA-X: K'de bankaya geçmemiş POS kayıtları — yeni yıla iz olarak taşınanlar ve desteklenmeyen alt durumlar (plan.mjs newYear.pos → preflight 'pos-bekleyen-kismi', apply.mjs).
+    posDevir: posCarryOf(store, K),
     doubtful: doubtful.list,
     vatPeriods,
     vatOffsetMonths,

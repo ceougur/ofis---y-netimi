@@ -420,8 +420,10 @@ export function devirPreflight(facts = {}, plan = null, { isRoot = false, today 
   const bankRows = plan?.newYear?.banka || [];
   const unassigned = bankRows.filter(row => row.atanmamis && row.minor && !((row.hesap === "102" && row.alt === "102.00") || (row.hesap === "108" && row.alt === "108.00"))).map(row => ({ hesap: row.hesap, alt: row.alt, ad: row.ad, minor: row.minor }));
   if (unassigned.length) stop.push(devirTakasIletisi("atanmamis-banka", { kalemler: unassigned, kesim: K, onIzleme: true }));
-  const posPending = bankRows.filter(row => row.posTerminali && !row.bankaHesabi && row.minor).map(row => ({ alt: row.alt, ad: row.ad, minor: row.minor }));
-  if (posPending.length) stop.push(devirTakasIletisi("pos-bekleyen", { kalemler: posPending, kesim: K, onIzleme: true }));
+  // KTA-X (S-D4A11-2 = A): bankaya geçmemiş POS tahsilatı devri artık DURDURMAZ ('pos-bekleyen' kalktı) — açılışı yeni yılda POS kaydının iziyle (apply.mjs). Yalnız bu sürümde doğru
+  // açılamayan alt durum DURDURUR (posKarsilanmayan — routes/devir.mjs takas şartıyla AYNI seçim).
+  const posStop = posKarsilanmayan(bankRows, plan?.newYear?.pos);
+  if (posStop.length) stop.push(devirTakasIletisi("pos-bekleyen-kismi", { kalemler: posStop, kesim: K, onIzleme: true }));
   // 2.5.2 D4a TUR 7 (İş 1 (d)): K'den sonra ters kaydedilmiş ≤K fiş — ön izlemede DURDURUR (cümle devri başlatan uçtakiyle AYNI: tersKayitKSonrasiIletisi).
   if (Number(facts.tersKayitKSonrasi?.adet) > 0) stop.push(tersKayitKSonrasiIletisi(facts.tersKayitKSonrasi, K));
   // 2.5.2 D4a TUR 8 (İş 2 — S-D4A2-1 = A, kullanıcı 03.12.2026 06:35 UTC "ÖNERİNİ UYGULA"): K ve öncesinde KDV mahsubu yapılmamış ay devri DURDURUR (bütün aylar tek maddede).
@@ -577,4 +579,31 @@ export function tersKayitKSonrasiIletisi({ adet = 0, ornek = [] } = {}, K = "") 
     guvence: "Verileriniz değişmedi",
     adet,
   });
+}
+
+/**
+ * KTA-X: planın POS satırlarından (108.NN, sahibi POS tanımı) açılışı yeni yılda POS kaydının iziyle KARŞILANMAYANLAR — desteklenmeyen alt durum (plan-reader posCarryOf) ya da K bakiyesi
+ * izlerin brüt − ≤K komisyonuna eşit değil (ör. 108.POS'a elle yazılmış Banka Fişi satırı). Dönüş: [{ alt, ad, minor, izMinor, nedenler: [...] }] (boşsa devir sürer).
+ */
+export function posKarsilanmayan(bankRows, posDevir) {
+  const out = [];
+  const byPos = posDevir?.posBazinda || {};
+  const unsupported = posDevir?.desteklenmeyen || [];
+  const seen = new Set();
+  for (const row of bankRows || []) {
+    if (!row.posTerminali || row.bankaHesabi) continue;
+    seen.add(row.posTerminali);
+    const reasons = unsupported.filter(item => item.posId === row.posTerminali);
+    const carried = Number(byPos[row.posTerminali]?.netMinor) || 0;
+    if (!reasons.length && carried === (Number(row.minor) || 0)) continue;
+    out.push({ alt: row.alt, ad: row.ad, posId: row.posTerminali, minor: row.minor, izMinor: carried, nedenler: reasons });
+  }
+  // K bakiyesi sıfır olan POS'un (planda satırı yok) bekleyen kaydı: izlerin neti sıfır değilse ya da desteklenmeyen kayıt varsa.
+  for (const [posId, sums] of Object.entries(byPos)) {
+    if (seen.has(posId)) continue;
+    const reasons = unsupported.filter(item => item.posId === posId);
+    if (!reasons.length && !(Number(sums.netMinor) || 0)) continue;
+    out.push({ alt: "", ad: "", posId, minor: 0, izMinor: Number(sums.netMinor) || 0, nedenler: reasons });
+  }
+  return out;
 }

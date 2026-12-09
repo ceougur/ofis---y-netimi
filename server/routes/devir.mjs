@@ -35,7 +35,7 @@ import { runPreview } from "../lib/devir/plan-worker.mjs";
 import { bakimKapisiIletisi, beklenmeyenHataIletisi, degismezFarklari, devirIletisi, devirTakasIletisi, devirUygulamaIletisi, DEVIR_TARGETS, onIzlemeBayatIletisi, onIzlemeReddiIletisi } from "../lib/devir/iletiler.mjs";
 import { CHART } from "../lib/general-ledger.mjs";
 import { devirVeriSurumu } from "../lib/devir/plan-reader.mjs";
-import { tersKayitKSonrasiIletisi, tersKayitKSonrasiOlgusu } from "../lib/devir/preflight.mjs";
+import { posKarsilanmayan, tersKayitKSonrasiIletisi, tersKayitKSonrasiOlgusu } from "../lib/devir/preflight.mjs";
 import { cleanStaleWork, dataFileBytes, checkFreeSpace, isRunId, newRunId, ROOT_SWAP_SPACE_FACTOR, SPACE_FACTOR, workDirOf } from "../lib/devir/apply.mjs";
 import { hashFile } from "../lib/devir/archives.mjs";
 import { archiveDirOf, archiveFileOf, archiveKey, readArchiveFacts, readDevirYears, validYear } from "../lib/devir/archives.mjs";
@@ -777,8 +777,10 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       // başlatma reddi değil. Sahibi bulunamayan başka alt hesap (ör. silinmiş kart / kredi hesabının 309 / 300 bakiyesi) açılışı yazılamadığından ret AYNEN.
       const atanmamis = banka.filter(row => row.atanmamis && row.minor && !((row.hesap === "102" && row.alt === "102.00") || (row.hesap === "108" && row.alt === "108.00"))).map(row => ({ hesap: row.hesap, alt: row.alt, ad: row.ad, minor: row.minor }));
       if (atanmamis.length) throw refuse(409, devirTakasIletisi("atanmamis-banka", { kalemler: atanmamis, kesim: cutoff }));
-      const pos = banka.filter(row => row.posTerminali && !row.bankaHesabi && row.minor).map(row => ({ alt: row.alt, ad: row.ad, minor: row.minor }));
-      if (pos.length) throw refuse(409, devirTakasIletisi("pos-bekleyen", { kalemler: pos, kesim: cutoff }));
+      // KTA-X (S-D4A11-2 = A): bankaya geçmemiş POS tahsilatı artık başlatma reddi DEĞİL (yeni yıla POS kaydının iziyle açılır); yalnız bu sürümde doğru açılamayan alt durum
+      // (ön izlemenin DURDURUR maddesiyle AYNI seçim — preflight.mjs posKarsilanmayan) reddedilir.
+      const pos = posKarsilanmayan(banka, previewData.plan?.newYear?.pos);
+      if (pos.length) throw refuse(409, devirTakasIletisi("pos-bekleyen-kismi", { kalemler: pos, kesim: cutoff }));
       if (company.id === ROOT_COMPANY_ID) {
         const pending = backups.pendingRestore?.();
         if (pending) throw refuse(409, devirTakasIletisi("bekleyen-geri-yukleme", { ad: pending.name, hazirlayan: pending.byName, an: pending.at }));

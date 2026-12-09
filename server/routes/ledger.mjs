@@ -149,10 +149,17 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
       // 2.5.2 D4a TUR 4 (BM-D4A2-AK-2 (a) + (d)): süzgeçli kurulumda (kapı) sorgu AYNI süzgeçle (okunan satırların kimlik kümesi — birincil anahtar) sınırlı; durum kolonunun
       // dizini kapatılır (X: tekli + → kısmi dizin seçilmez). Süzgeçsizde kısmi dizin (yalnız devir satırları; devirsiz dosyada boş). Satırlar sıkı okumayla (all → leanAll, Ç3 kuralı).
       if (hasColumn("account_entries", "devir_run") && out.accountEntries.length) {
-        const devirRows = new Set(all(`SELECT e.id FROM account_entries e WHERE ${X}e.devir_run <> ''${where("e", entryKeys, "AND")}`, wanted(set?.parties, set?.entries, set?.cheques)).map(row => row.id));
+        // KTA-X: devir_role 'pos' = K'de bankaya geçmemiş POS kaydının ≤K izi (lib/devir/apply.mjs keepPosTrace) — açılış satırı değil; aşağıdaki POS izi bloğu K+1 açılışına çevirir.
+        const roleOf = hasColumn("account_entries", "devir_role") ? "e.devir_role" : "''";
+        const devirRoles = new Map(all(`SELECT e.id, ${roleOf} AS role FROM account_entries e WHERE ${X}e.devir_run <> ''${where("e", entryKeys, "AND")}`, wanted(set?.parties, set?.entries, set?.cheques)).map(row => [row.id, row.role]));
+        const devirRows = new Set([...devirRoles.keys()]);
         if (devirRows.size) {
           for (const row of out.accountEntries) {
             if (!devirRows.has(row.id)) continue;
+            if (devirRoles.get(row.id) === "pos") {
+              row.posTrace = 1;
+              continue;
+            }
             row.isOpening = 1;
             row.devir = 1;
             if (row.kind === "in") row.kind = "credit";
@@ -262,7 +269,8 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
           // Devir açılış satırı yalnız devir kartında (apply.mjs: kart başına tek satır) → kart kümesi boşsa sorgu yok; süzgeçte okunan kartlarla sınırlı.
           const cards = filter ? [...new Set(out.planEntries.map(entry => entry.planId))] : null;
           const devirEntries = devirPlans.size
-            ? new Set(leanAll(store, `SELECT e.id FROM plan_entries e WHERE ${X}e.devir_run <> ''${cards ? " AND e.plan_id IN (SELECT value FROM json_each(?))" : ""}`, ...(cards ? [JSON.stringify(cards)] : [])).map(row => row.id))
+            // KTA-X: ≤ devir tabanı tarihli devir_run'lı taksit satırı açılış değil, bekleyen POS kaydının izidir (aşağıdaki POS izi bloğu K+1 açılışına çevirir) — burada süzülmez.
+            ? new Set(leanAll(store, `SELECT e.id FROM plan_entries e WHERE ${X}e.devir_run <> '' AND e.date > ?${cards ? " AND e.plan_id IN (SELECT value FROM json_each(?))" : ""}`, base, ...(cards ? [JSON.stringify(cards)] : [])).map(row => row.id))
             : new Set();
           if (devirEntries.size) out.planEntries = out.planEntries.filter(entry => !devirEntries.has(entry.id));
         }
@@ -444,6 +452,57 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
             { account: "519", sub: "", party: "", debit: minor < 0 ? -minor : 0, credit: minor > 0 ? minor : 0 },
           ],
         });
+      }
+      if (opened.length) out.vouchers = [...(out.vouchers || []), ...opened];
+    }
+    // KTA-X (S-D4A11-2 = A — kullanıcı 04.12.2026 17:14 UTC; BM-D4A13-1 (1)): K'de bankaya geçmemiş POS kaydının yeni yılda kalan ≤K izi (cari satırı devir_role 'pos'; taksit kartı satırı
+    // devir_run dolu ve ≤ devir tabanı) defterde KAYNAK SATIRI DEĞİLDİR — carinin payı devrin cari açılışında. İz satırı devrin gününde (K+1) TEK açılış maddesidir: B 108.POS brüt / A 519
+    // (iade izi ters yön; açılış sınıfı). Kaydın ≤K'de yazılmış satış günü komisyonu (lib/bank/pos-commission.mjs — yalnız BSMV / vergisiz kip; ödeme kuruluşunda yok) K+1'e taşınır ve
+    // karşılığı 519 olur: B 519 / A 108.POS (ters satır). Böylece 108.POS'un K+1 bakiyesi = K defter bakiyesi (net), yeni yılın banka aktarımı devirsizdeki gibi 108'i kapatır, komisyon
+    // ikinci kez gidere yazılmaz. Süzgeçli kurulumda (kapı) yalnız okunan satırlar / olaylar (beklenenler — money-lines groups — AYNI süzgeçle). Devirsiz dosyada taban yok → dal girilmez.
+    const posBase = period?.devirBase?.() || "";
+    if (posBase) {
+      const opened = [];
+      const day = nextDayOf(posBase);
+      const traceVoucher = (row, kind) => {
+        const minor = Math.round(Math.abs(Number(row.amount) || 0) * 100);
+        if (!minor) return;
+        const { account, sub } = moneyAccount(row.method, row.ref, out.refs);
+        const inflow = kind !== "out";
+        opened.push({
+          id: `devir-pos:${row.id}`, seq: FREE_SEQ + Number(row.seq), date: day, cls: "opening", label: "Devir Açılışı", text: `Devir · Bankaya Geçmemiş POS ${inflow ? "Tahsilatı" : "İadesi"}`,
+          lines: [
+            { account, sub, party: "", debit: inflow ? minor : 0, credit: inflow ? 0 : minor },
+            { account: "519", sub: "", party: "", debit: inflow ? 0 : minor, credit: inflow ? minor : 0 },
+          ],
+        });
+      };
+      if (out.accountEntries.some(row => row.posTrace)) {
+        for (const row of out.accountEntries) if (row.posTrace) traceVoucher(row, row.kind);
+        out.accountEntries = out.accountEntries.filter(row => !row.posTrace);
+      }
+      if (out.planEntries.length && hasColumn("plan_entries", "devir_run")) {
+        const loaded = filter ? JSON.stringify(out.planEntries.map(row => row.id)) : null;
+        const traced = new Set(leanAll(store, `SELECT e.id FROM plan_entries e WHERE ${X}e.devir_run <> '' AND e.date <= ?${loaded ? " AND e.id IN (SELECT value FROM json_each(?))" : ""}`, posBase, ...(loaded ? [loaded] : [])).map(row => row.id));
+        if (traced.size) {
+          for (const row of out.planEntries) if (traced.has(row.id)) traceVoucher(row, row.kind);
+          out.planEntries = out.planEntries.filter(row => !traced.has(row.id));
+        }
+      }
+      if ((out.posCommission || []).length && hasColumn("fin_events", "devir_run")) {
+        const kept = new Set(leanAll(store, "SELECT s.id FROM fin_events f JOIN pos_sales s ON s.event_id = f.id WHERE f.devir_run <> '' AND f.date <= ?", posBase).map(row => row.id));
+        if (kept.size) {
+          out.posCommission = out.posCommission.map(row => {
+            if (!kept.has(row.saleId)) return row;
+            let parts;
+            try {
+              parts = JSON.parse(row.parts || "[]");
+            } catch {
+              parts = [];
+            }
+            return { ...row, date: day, parts: JSON.stringify(parts.map(([event, minor]) => [event, minor, "519"])), devirPos: 1 };
+          });
+        }
       }
       if (opened.length) out.vouchers = [...(out.vouchers || []), ...opened];
     }
