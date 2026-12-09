@@ -1,0 +1,32 @@
+{
+  "ad": "d2-ekran-d5t3-001-UTC",
+  "komut": "node test/e2e/senaryo-d5t3-001.mjs",
+  "commit": "fdc1f9dd8a696fc68edf11d1f5c3d8cb768ba1d0",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1422 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-09T14:54:01.828Z",
+  "sure_sn": 52.5,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 72,
+    "gecen": 72,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../tmp/claude-0/s/464153500745/scratchpad/d2/ekran/kanit/2026-12-09/d2-ekran-d5t3-001-UTC.log",
+  "klasor": "/dev/shm/d2b",
+  "ham_cikti_sha256": "fd3833d0d5095f4fab5185199abbe47a071faae87ffc3025fde41ab2b3f248e2",
+  "ham_cikti_bayt": 16664
+}
