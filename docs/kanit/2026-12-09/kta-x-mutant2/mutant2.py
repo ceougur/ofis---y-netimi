@@ -49,6 +49,9 @@ M = {
   "M13-iz-devir-net-grubuna": ("server/routes/ledger.mjs", [
     ('            if (devirRoles.get(row.id) === "pos") {', '            if (false) {'),
   ]),
+  "M14-valor-gunu-acilis": ("server/routes/ledger.mjs", [
+    ("      const day = nextDayOf(posBase);", "      const day = nextDayOf(nextDayOf(nextDayOf(nextDayOf(posBase))));"),
+  ]),
 }
 TZ = os.environ.get("MUT_TZ", "UTC")
 TZE = TZ.replace("/", "-")

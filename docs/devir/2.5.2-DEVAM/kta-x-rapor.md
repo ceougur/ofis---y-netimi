@@ -166,13 +166,13 @@ Göç YAZILMADI (göçsüz yol yetti): devir_run (account_entries / plan_entries
 | (d) ters satırı unutan kod | 108.POS K+1 bakiyesi brüt → devir denetimi ve Mutabakat kırmızı | — | M2 |
 | (e) izi cari bakiyesinde / kartta / yaşlandırmada sayan okuyucu | Cari Listesi / kart / ekstre / yaşlandırma devirsizden 800 (kartta 300) farklı; Mutabakat 120 farkı | cari bakiyesi 3.800 ≠ 3.000 | M4, M5, M6, M7 |
 | (f) izi tahsilat raporunda sayan | Ocak Cari Bazında Tahsilat devirsizden 800 fazla | — | M10 |
-| (g) açılışı K günü (ya da vade / valör günü) yazan | 'Yeni Yılda Kesim Günü ve Öncesi Tarihli Ana Defter Maddesi Yok' değişmezi kuru koşuyu durdurur; valör günü (04.01) yazan: Ocak 1–3 arası 108 bakiyesi ve devir denetimi farklı | Ocak mizanı K+1'den okunur | M11 |
+| (g) açılışı K günü ya da valör / vade günü yazan | K günü: 'Yeni Yılda Kesim Günü ve Öncesi Tarihli Ana Defter Maddesi Yok' değişmezi kuru koşuyu durdurur; valör günü (04.01): yevmiyede K+1 (01.01) tarihli POS açılış maddesi aranır → yok | e2e Ocak ayının tamamını okur — bu yolu AYIRT ETMEZ (kabul testi eder) | M11, M14 |
 | (h) iz satırını budayan kod | yeni yılda iz yok, POS bekleyen 0, 'Asıl POS İşlemi' satırı yok | POS İşlemleri'nde 30.12 satırları yok, POS Bekleyen 0 | M12 |
 | (i) devir POS satırını 'Devir Açılışı (Net)' grubuna katan kod | devir denetimi 108.01 farkı (hesap bazında devirli ≠ devirsiz) | — | M13 |
 | (j) taşınamayan alt durumu sessizce taşıyan kod | 3. describe: 'pos-bekleyen-kismi' maddesi yok | — | M9 |
 AYIRT EDEMEDİĞİ: (1) kayıt tahsilatı / stok satışı / Banka Fişi / Onarım Bekliyor / asıl işlemi yok nedenleri ve bakiye tutmazlığı satırı ayrı ayrı sınanmadı (DENENMEYEN); (2) Devri Yenile'nin kendisi (D4c TUR 2 notu).
 
-## 11. MUTANT TABLOSU (13 mutant × iki TZ, son test dosyası — 25 sınama; kanıt docs/kanit/2026-12-09/kta-x-mutant2/)
+## 11. MUTANT TABLOSU (14 mutant × iki TZ, son test dosyası — 25 sınama; kanıt docs/kanit/2026-12-09/kta-x-mutant2/)
 Komut: `MUT_TZ=<TZ> bash /root/destek-ortam/yuk-kilit.sh timeout -k 5 1500 python3 -I mutant2.py <kök> mut-kod mut2-cikti` (betik kanıt klasöründe; her mutant ayrı disk kopyasında — git worktree — uygulanır, test koşulur, geri alınır; kopya iş bitince `git worktree remove` ile kaldırıldı).
 | mutant | dosya | ne bozuldu | UTC (pass / fail / iptal) | İstanbul | öldüren sınama / neden |
 |---|---|---|---|---|---|
@@ -189,7 +189,8 @@ Komut: `MUT_TZ=<TZ> bash /root/destek-ortam/yuk-kilit.sh timeout -k 5 1500 pytho
 | M11-K-gunu-acilis | routes/ledger.mjs | açılış K+1 yerine K günü | 2 / 1 / 22 | 2 / 1 / 22 | 'Devir Denetimi Tutmadı' — 108.01 + Mutabakat |
 | M12-iz-budanir | devir/apply.mjs | iz satırı budanır (keepPosTrace yok) | 2 / 1 / 22 | 2 / 1 / 22 | 'Devir Denetimi Tutmadı' — 108.01 + Mutabakat |
 | M13-iz-devir-net-grubuna | routes/ledger.mjs | devir POS satırı row.devir alır ('Devir Açılışı (Net)' grubuna) | 2 / 1 / 22 | 2 / 1 / 22 | 'Devir Denetimi Tutmadı' — 108.01 hesap bazında devirli ≠ devirsiz |
-SONUÇ: 26 / 26 öldü (yaşayan yok). 'İptal 22' olanlarda programın kendi devir denetimi kuru koşuyu durdurdu (before kancası) — öldüren neden AÇIK Türkçe 'Devir Denetimi Tutmadı' cümlesi, sözdizimi / çökme değil (ham çıktı okundu — ders 38).
+| M14-valor-gunu-acilis | routes/ledger.mjs | açılış K+1 yerine K+4 (= valör günü 04.01) | 21 / 4 / 0 | 21 / 4 / 0 | 'iz satırları … K+1 açılışı brüt …' — 'yevmiyede POS açılışı' (K+1 tarihli madde yok) |
+SONUÇ: 28 / 28 öldü (14 mutant × iki TZ; yaşayan yok). M14 sonradan eklendi (valör / vade günü yanlış yolu — DERS 59 g), ayrı koşu mut3-M14.log. 'İptal 22' olanlarda programın kendi devir denetimi kuru koşuyu durdurdu (before kancası) — öldüren neden AÇIK Türkçe 'Devir Denetimi Tutmadı' cümlesi, sözdizimi / çökme değil (ham çıktı okundu — ders 38).
 
 ## 12. YEŞİL — SON HÂLİYLE (iki TZ, temiz ağaç)
 (§ 3 tablosunun 'SEN' satırları — aşağıda doldurulur)

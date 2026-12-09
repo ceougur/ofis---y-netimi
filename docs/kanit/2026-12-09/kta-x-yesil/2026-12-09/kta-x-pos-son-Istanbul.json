@@ -1,0 +1,32 @@
+{
+  "ad": "kta-x-pos-son-Istanbul",
+  "komut": "node --test test/devir-kta-x-pos.test.mjs",
+  "commit": "ebe87d5d992764ef9845085b95ef13115c5bb81d",
+  "dal": "worktree-agent-ad3f98b586fc1f8c2",
+  "kirli": 2,
+  "izlenmeyen": 8,
+  "platform": "linux 6.18.44-fc-v1422 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-09T16:03:34.098Z",
+  "sure_sn": 17,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 25,
+    "gecen": 25,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-09/kta-x-yesil/2026-12-09/kta-x-pos-son-Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ad3f98b586fc1f8c2",
+  "ham_cikti_sha256": "8c9cef37b30cf23f642e912b9e197946f6ffd5e24775acfdb1e8e6c8af638116",
+  "ham_cikti_bayt": 10986
+}
