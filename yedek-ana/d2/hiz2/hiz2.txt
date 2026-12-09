@@ -1,0 +1,12 @@
+HIZ2 DALGA 2 · N 11 · 14:24:50 · taban d4f72d344 · yeni fdc1f9dd8 · bellek boş 10 GB
+özel kilit alındı 14:24:50 · bekleme 0 sn · yük 1.67 0.97 0.41
+yük beklemesi bitti 14:24:50 · yük 1.67 0.97 0.41
+=== 1 taban · 14:24:51 · yük 1.67 0.97 0.41
+çıkış 0 · ön izleme medyan 22312.5 · kilit kaldır medyan 33.1 · durum done 200/200 · yük 1.67 0.97 0.41 → 1.89 1.36 0.75 · sonda yük 1.89 1.36 0.75
+=== 2 yeni · 14:30:23 · yük 1.89 1.36 0.75
+çıkış 0 · ön izleme medyan 22448.5 · kilit kaldır medyan 35.9 · durum done 200/200 · yük 1.89 1.36 0.75 → 2.35 1.70 1.08 · sonda yük 2.35 1.70 1.08 · GEÇERSİZ (yük > 2)
+=== 3 yeni · 14:35:58 · yük 2.35 1.70 1.08 · GEÇERSİZ (yük > 2)
+çıkış 0 · ön izleme medyan 22638.3 · kilit kaldır medyan 88.2 · durum done 200/200 · yük 2.35 1.70 1.08 → 1.98 1.85 1.32 · sonda yük 1.98 1.85 1.32
+=== 4 taban · 14:41:24 · yük 1.98 1.85 1.32
+çıkış 0 · ön izleme medyan 21606.5 · kilit kaldır medyan 41.4 · durum done 200/200 · yük 1.98 1.85 1.32 → 2.30 1.89 1.47 · sonda yük 2.30 1.89 1.47 · GEÇERSİZ (yük > 2)
+bitti 14:46:44
