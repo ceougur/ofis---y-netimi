@@ -298,6 +298,7 @@ const DEVIR_UYGULAMA_NEDENLERI = Object.freeze({
 const POS_KISMI_NEDEN = Object.freeze({
   "kayit-tahsilati": "bir kayıt (dosya) tahsilatı olarak alınmış; bu tür yeni yıla bu sürümde taşınamıyor",
   "stok-satisi": "bir stok satışında alınmış; bu tür yeni yıla bu sürümde taşınamıyor",
+  "fatura-pesini": "bir faturanın peşin tahsilatı olarak alınmış; bu tür yeni yıla bu sürümde taşınamıyor",
   "kismi-aktarim": "taksitli ve taksitlerinin bir kısmı son işlem tarihinde ya da öncesinde bankaya geçmiş",
   "onarim": "Onarım Bekliyor durumunda",
   "banka-fisi": "Banka Fişi'nden yazılmış; bu tür yeni yıla bu sürümde taşınamıyor",
@@ -339,6 +340,7 @@ const DEVIR_TAKAS_NEDENLERI = Object.freeze({
       neYapmali: [
         ...(reasons.has("kismi-aktarim") ? ["Taksitlerinin bir kısmı bankaya geçmiş tahsilat için: kalan taksitler bankaya geçene kadar devri bekletin ya da destek ekibine başvurun"] : []),
         ...(reasons.has("kayit-tahsilati") || reasons.has("stok-satisi") || reasons.has("banka-fisi") ? ["Kayıt tahsilatından, stok satışından ya da Banka Fişi'nden alınmış POS tahsilatı için: valörü son işlem tarihinde ya da öncesindeyse bankaya geçişini işleyin; değilse destek ekibine başvurun"] : []),
+        ...(reasons.has("fatura-pesini") ? ["Faturanın peşin tahsilatı olarak alınmış POS tahsilatı için: tahsilat bankaya geçene (valör gününe) kadar devri bekletin ya da destek ekibine başvurun"] : []),
         ...(reasons.has("onarim") || reasons.has("kaynaksiz") ? ["Banka › POS'ta Onarım Bekliyor ya da asıl işlemi bulunamayan kaydı düzeltin (Mutabakat Testi'nin POS maddesi yol gösterir)"] : []),
         ...(mismatch ? ["Mutabakat Testi'ni çalıştırın; POS hesabına elle yazılmış Banka Fişi satırı varsa ters kaydedip POS ekranından yeniden girin"] : []),
         "Sonra Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın",

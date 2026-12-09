@@ -87,7 +87,9 @@ export const POS_CARRY_SALES_SQL = "SELECT s.id, s.event_id AS eventId, s.pos_id
 /**
  * K'de bankaya geçmemiş POS kayıtlarının yeni yıla taşınması (KTA-X). store: canlı (budamadan önce) ya da yeni yıl kopyası (budamadan sonra — aynı küme kalır). Dönüş:
  * { satislar: [{ id, eventId, posId, kind, date, grossMinor, sigmaMinor, satirlar: [{ tablo, id }] }], posBazinda: { posId: { brutMinor, komisyonMinor, netMinor, adet } },
- *   desteklenmeyen: [{ posId, satis, tarih, tutarMinor, neden }] } — neden: 'kayit-tahsilati' | 'stok-satisi' | 'kismi-aktarim' | 'onarim' | 'banka-fisi' | 'kaynaksiz'.
+ *   desteklenmeyen: [{ posId, satis, tarih, tutarMinor, neden }] } — neden: 'kayit-tahsilati' | 'stok-satisi' | 'fatura-pesini' | 'kismi-aktarim' | 'onarim' | 'banka-fisi' | 'kaynaksiz'.
+ * Fatura peşini (account_entries source 'invoice'): ≤K fatura yeni yılda budanır; para satırı okuyucusu (lib/bank/money-lines.mjs kaynak 4) satırı faturasıyla birlikte okur — iz satırı
+ * yetim kalır (Mutabakat invoice:orphan, 108 beklenen eksik). money-lines KTA-X sınırı DIŞINDA → daraltılmış durdurma (BAŞ MİMAR KARARI GEREKİYOR, rapor).
  */
 export function posCarryOf(store, K) {
   const out = { satislar: [], posBazinda: {}, desteklenmeyen: [] };
@@ -101,8 +103,10 @@ export function posCarryOf(store, K) {
     const rows = [];
     let signed = 0;
     for (const table of tables) {
-      for (const row of store.all(`SELECT id, ${table === "stock_moves" ? "CASE kind WHEN 'in' THEN 'out' ELSE 'in' END" : table === "payments" ? "'in'" : "kind"} AS kind, amount FROM ${table} WHERE event_id = ? AND event_id <> ''`, sale.eventId)) {
+      const source = table === "account_entries" ? "source" : "''";
+      for (const row of store.all(`SELECT id, ${table === "stock_moves" ? "CASE kind WHEN 'in' THEN 'out' ELSE 'in' END" : table === "payments" ? "'in'" : "kind"} AS kind, amount, ${source} AS source FROM ${table} WHERE event_id = ? AND event_id <> ''`, sale.eventId)) {
         if (table === "payments") why.push("kayit-tahsilati");
+        else if (row.source === "invoice") why.push("fatura-pesini");
         else if (table === "stock_moves") why.push("stok-satisi");
         rows.push({ tablo: table, id: row.id });
         signed += (row.kind === "out" ? -1 : 1) * Math.round(Math.abs(Number(row.amount) || 0) * 100);

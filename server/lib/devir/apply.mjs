@@ -557,10 +557,17 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
   // 5. Taksit kartı: ≤K tahsilat tek açılış (K+1), kartın kalanı.
   const insertPlanEntry = store.db.prepare("INSERT INTO plan_entries (id, plan_id, item_id, kind, amount, date, note, opening, created_by, created_at, devir_run) VALUES (?, ?, NULL, 'in', ?, ?, 'Devir Açılışı', 1, ?, ?, ?)");
   const markPlan = store.db.prepare("UPDATE plans SET devir_run = ?, devir_open_minor = ? WHERE id = ?");
+  // KTA-X: K'de bankaya geçmemiş POS kaydının kart satırı (keepPosTrace — devir_run bu devir, opening 0, ≤K) yeni yılda kendi satırıyla İZ olarak durur → kartın açılışına girmez
+  // (7a'daki Excel izi gibi): kartın ödenmişi (bütün satırların toplamı — routes/plans.mjs, lib/plans.mjs ve öbür SUM okuyucuları) iki kez sayılmaz; carinin defterinde iz tutarsız (lib/accounts.mjs).
+  const posIzOfCard = new Map(
+    has(store, "plan_entries") && hasColumn(store, "plan_entries", "devir_run") && runId
+      ? store.all("SELECT plan_id AS planId, SUM(CASE WHEN kind = 'out' THEN -1 ELSE 1 END * CAST(ROUND(amount * 100) AS INTEGER)) AS minor FROM plan_entries WHERE devir_run = ? AND opening = 0 AND date <= ? GROUP BY plan_id", runId, K).map(row => [row.planId, Number(row.minor) || 0])
+      : [],
+  );
   for (const row of ny.kartlar || []) {
     // 2.5.2 D4a TUR 2 (kart → net pay): açılış HER kartta yazılır (ödenen 0 da olsa) — carinin defteri (lib/accounts.mjs isDevirCardEntry) devir kartını bu izden tanır.
     // 2.5.2 D4a TUR 10 (7a): K'den sonra yüklenmiş Excel açılışı yeni yılda kendi satırıyla (iz) durur — açılışa girmez (kartın ödenmişi iki kez sayılmasın).
-    insertPlanEntry.run(row.kimlik, row.kart, (row.odenenMinor - (row.excelIzMinor || 0)) / 100, row.tarih || next, by, dayStart, runId);
+    insertPlanEntry.run(row.kimlik, row.kart, (row.odenenMinor - (row.excelIzMinor || 0) - (posIzOfCard.get(row.kart) || 0)) / 100, row.tarih || next, by, dayStart, runId);
     markPlan.run(runId, row.kalanMinor || 0, row.kart);
     written.kart += 1;
   }

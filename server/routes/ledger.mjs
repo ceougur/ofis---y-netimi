@@ -241,7 +241,7 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
         const devirPlans = new Map(
           leanAll(
             store,
-            `SELECT p.id, p.devir_open_minor AS openMinor, COALESCE((SELECT MIN(e.date) FROM plan_entries e WHERE e.plan_id = p.id AND e.devir_run <> ''), '') AS devirDate
+            `SELECT p.id, p.devir_open_minor AS openMinor, COALESCE((SELECT MIN(e.date) FROM plan_entries e WHERE e.plan_id = p.id AND e.devir_run <> '' AND e.opening = 1), '') AS devirDate
              FROM plans p WHERE ${X}p.devir_run <> ''${scope ? " AND p.id IN (SELECT value FROM json_each(?))" : ""}`,
             ...(scope ? [JSON.stringify(scope)] : []),
           ).map(row => [row.id, row]),

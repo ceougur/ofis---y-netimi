@@ -9,13 +9,20 @@
 // İade / ödeme (out) sayılmaz: takvim motoru (lib/insight/dues.mjs) yalnız gelen parayı kalemlere vade sırasıyla dağıtır; kayıt tahsilatında da iade yoktu.
 // Her satır { caseKey, amount, date, note }; 2. ve 3. satırlar ayrıca session (bağın veri oturumu) taşır.
 
+// KTA-X (S-D4A11-2 = A; BM-D4A13-1 (1)): K'de bankaya geçmemiş POS kaydının yeni yılda kalan ≤K izi (cari satırı devir_role 'pos'; kart satırı devir_run dolu, açılış değil —
+// lib/devir/apply.mjs keepPosTrace) tahsilat DEĞİLDİR (K'de tahsil edilmiş, devrin açılışında): sayılmaz. Sütun yoksa (göç 56 / 62 öncesi) süzgeç yok.
+const traceCols = store => {
+  const names = table => new Set(store.all(`PRAGMA table_info(${table})`).map(column => column.name));
+  return { entry: names("account_entries").has("devir_role"), plan: names("plan_entries").has("devir_run") };
+};
+
 /** source: açık veri oturumunun anahtarı (dataset.currentKey()); boşsa yalnız kayıt tahsilatları. */
 export function caseCollections(store, source, { plans = false } = {}) {
   const rows = store.all("SELECT case_key AS caseKey, amount, date, note FROM payments");
   if (!source) return rows;
   for (const row of store.all(
     `SELECT a.case_key AS caseKey, e.amount, e.date, e.note FROM accounts a CROSS JOIN account_entries e ON e.account_id = a.id
-     WHERE e.kind = 'in' AND a.deleted_at IS NULL AND a.case_key <> '' AND a.case_source = ?`,
+     WHERE e.kind = 'in' AND a.deleted_at IS NULL AND a.case_key <> '' AND a.case_source = ?${traceCols(store).entry ? " AND e.devir_role <> 'pos'" : ""}`,
     source,
   ))
     rows.push({ ...row, session: source });
@@ -25,7 +32,7 @@ export function caseCollections(store, source, { plans = false } = {}) {
     `SELECT CASE WHEN p.case_key <> '' AND p.case_source = ? THEN p.case_key ELSE a.case_key END AS caseKey, e.amount, e.date, e.note
      FROM plan_entries e JOIN plans p ON p.id = e.plan_id AND p.deleted_at IS NULL
      LEFT JOIN accounts a ON a.id = p.account_id AND a.deleted_at IS NULL AND a.case_key <> '' AND a.case_source = ?
-     WHERE e.kind = 'in' AND COALESCE(e.opening, 0) = 0 AND ((p.case_key <> '' AND p.case_source = ?) OR a.id IS NOT NULL)`,
+     WHERE e.kind = 'in' AND COALESCE(e.opening, 0) = 0${traceCols(store).plan ? " AND e.devir_run = ''" : ""} AND ((p.case_key <> '' AND p.case_source = ?) OR a.id IS NOT NULL)`,
     source,
     source,
     source,

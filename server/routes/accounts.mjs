@@ -417,6 +417,13 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     // kartı olan dosyada okunur (devirsiz dosyada sorgu yok).
     const devirIz = new Map();
     if (devirOpenings.size) for (const row of store.all("SELECT e.plan_id AS planId, SUM(e.amount) AS amount FROM plan_entries e JOIN plans p ON p.id = e.plan_id WHERE e.plan_id IN (SELECT value FROM json_each(?)) AND e.opening = 1 AND e.kind = 'in' AND NOT (e.id >= 'devir-' AND e.id < 'devir.') AND COALESCE(p.import_id, '') <> '' AND COALESCE(p.covers_balance, 0) = 0 GROUP BY e.plan_id", JSON.stringify([...devirOpenings.keys()]))) devirIz.set(row.planId, roundMoney(Number(row.amount) || 0));
+    // KTA-X: devir kartının bekleyen POS izi (açılıştan önce tarihli, açılış olmayan satır — lib/accounts.mjs posIz ile AYNI tanım) da carinin bakiyesine ikinci kez girmez.
+    if (devirOpenings.size) {
+      for (const row of store.all("SELECT e.plan_id AS planId, e.kind, e.amount, e.date FROM plan_entries e WHERE e.plan_id IN (SELECT value FROM json_each(?)) AND e.opening = 0 AND e.date < ?", JSON.stringify([...devirOpenings.keys()]), [...devirOpenings.values()].reduce((max, entry) => (String(entry.date) > max ? String(entry.date) : max), ""))) {
+        if (String(row.date) >= String(devirOpenings.get(row.planId)?.date || "")) continue;
+        devirIz.set(row.planId, roundMoney((devirIz.get(row.planId) || 0) + (row.kind === "out" ? -1 : 1) * (Number(row.amount) || 0)));
+      }
+    }
     // 2.3.0 İz 1.6 (plan §3.11b/5): cari başına açık şüpheli alacak (TL) — listede "Şüpheli" rozeti, ANLIK DURUM alacak toplamında ayrı satır.
     // Şüpheli hiç kullanılmamışsa tek sorgu, boş (lib/bank/doubtful.mjs doubtfulOpenByAccount).
     // TEK ADAY HIZ (t3hiz): ids'li çağrıda (kartın bakiye / sınır okuması, yazım yanıtı) yalnız o carilerin şüphelisi — önceden her çağrıda bütün şirketin ayırıcısı koşuyordu.
