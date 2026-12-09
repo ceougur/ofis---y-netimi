@@ -7543,3 +7543,14 @@ satırları; `model.py` `iade` / `_s234_plan` çevresi ve `MUTASYONLAR` sonu; `o
 | Y37-6 | 1.4 S-D4A11-3, 1.5 BAŞ MİMAR, 1.6 S-DKA611-1 | Devir, Alacak Yaşlandırma, Excel / Sheets kartı, kilit kural sürümü dilde YOK (§48 Y36-7 … Y36-9) | **kapsam dışı** (muhasebe İ17-6 / İ17-7 / İ17-8) | — | — | DENENMEYEN |
 | Y37-7 | 1.7 BAŞ MİMAR (fazla ödeme + kilitli taksitli faturanın iadesi Düzenle) | (i) kilit VARKEN yazılan iade taksitli faturanın kendi kartında → Y35-13 (c) SUS; (ii) kilit YOKKEN yazılan iade: S234 / taksitli fatura (Ç7b) — kâhinin koşusu: fatura gösterimi Y23-6 (ii) SUS, cari bakiye / iade belgesi açığı / gecikmiş değerle; iade Düzenle dilde yok | yok (kural); yeni elle senaryo d82 (iki cari: (i) SUS, (ii) değerle — Düzenle'siz) | yok | yok (yeni senaryo) | girdi 1.7; Düzenle kısmı DENENMEYEN |
 | Y37-8 | 2.1 … 2.4 | Kural Farkı, KDV mahsubu, devir, POS valörü cari dilinde YOK | **kapsam dışı** (muhasebe İ17-10 … İ17-13) | — | — | DENENMEYEN |
+
+
+### Kod sırasında netleşen (bakım 37; yorum tablosu DEĞİŞMEDİ)
+
+- **Y37-2:** yeni elle senaryo d81 (d79'un iadesi kilit YOKKEN, kilit SONRA): kart KS toplam 300 / kalan 300 / tahsil 0, SKF2 300 açık, gecikmiş 300, bakiye 600. Mutant 451 (`iade` adımında kilit yokken de kilit kuralı — asıl faturanın günü kilit sayılır) d81'i kırmızıya çevirmeli. Kural kodu DEĞİŞMEDİ.
+- **Y37-7:** yeni elle senaryo d82 — iki cari: P (iade kilitsiz, sonra kilit) değerle: bakiye −350, iade belgesi SIP 300 açık, TFP açık 0, gecikmiş 0; R (iade kilitten sonra) cari R tanımsız (`elleBelirsiz` "cari R" + "tanımsız"; `elleYok` gecikmiş), bakiye −350 (her okumada aynı); TF gösterimi iki caride Y23-6 (ii) SUS. d82'nin elle sayıları önce elle yazıldı; anahtar adları (`fatura:SIP:acik`) bir deneme koşusuyla bulundu (sayılar o koşudan alınmadı).
+- 448 / 449 / 450 numaraları boş (bakım 36'da planlanıp kullanılmadı); yeni mutant 451.
+
+### SÜRÜCÜ İÇİN (bakım 37)
+
+- Yeni adım / alan YOK. İade Düzenle (Y37-3) cari dilinde yok — programda iade Düzenle'yi sürecek bir adım gerekirse dil eki ayrı bakımda (SONRAKİ SÜRÜME).
