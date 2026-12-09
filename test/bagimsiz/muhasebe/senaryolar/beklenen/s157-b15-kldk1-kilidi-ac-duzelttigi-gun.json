@@ -35,12 +35,41 @@
    },
    "redler": [
     {
+     "adimlar": [
+      {
+       "adim": "kilidi_geri_al",
+       "tarih": "2026-03-31"
+      },
+      {
+       "adim": "ters_kaydet",
+       "fis": "KF1",
+       "tarih": "2026-04-01"
+      },
+      {
+       "adim": "kilidi_geri_al",
+       "tarih": "2026-02-28"
+      }
+     ],
      "kod": "KILIDI_AC_DUZELTME_FISI",
      "neden": "ne oldu: 2026-04-01 tarihli Kural Farkı Düzeltme Fişi (KF1) etkin, düzelttiği gün 2026-03-31 · neden: kilit o günün öncesine alınınca fark ikinci kez düzeltilebilir · ne yapmalı: kilidi önce o güne alın, fişi Ters Kaydedin, sonra kilidi istediğiniz güne alın · nereye: Dönem Kilidi → Kural Farkı Düzeltme Fişi",
      "olay": 8,
      "tur": "donem_kilidi_ac"
     },
     {
+     "adimlar": [
+      {
+       "adim": "kilidi_geri_al",
+       "tarih": "2026-03-31"
+      },
+      {
+       "adim": "ters_kaydet",
+       "fis": "KF1",
+       "tarih": "2026-04-01"
+      },
+      {
+       "adim": "kilidi_kaldir"
+      }
+     ],
      "kod": "KILIDI_AC_DUZELTME_FISI",
      "neden": "ne oldu: 2026-04-01 tarihli Kural Farkı Düzeltme Fişi (KF1) etkin, düzelttiği gün 2026-03-31 · neden: kilit o günün öncesine alınınca fark ikinci kez düzeltilebilir · ne yapmalı: kilidi önce o güne alın, fişi Ters Kaydedin, sonra kilidi istediğiniz güne alın · nereye: Dönem Kilidi → Kural Farkı Düzeltme Fişi",
      "olay": 9,

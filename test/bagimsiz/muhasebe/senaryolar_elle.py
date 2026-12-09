@@ -5585,7 +5585,7 @@ S("s175-b17-kilitsiz-iade-kilit-duzenle", ["S-K4B4-1", "S-KLDK-2", "S19", "R4"],
 ], {"A": {
     # ELLE (kararın örneği "kart 300, cari bakiye 0"): 10.12 300 → 1. taksit; iade 600 ilk yazılışında kilitsiz → kart 01.03 ve 01.04 taksitleriyle küçülür (R4) → kart 300
     # (ödenmiş); Düzenle ölçüyü değiştirmez (S-K4B4-1 = A). Bakiye 900 − 300 − 600 = 0; gecikmiş 0.
-    "kt": {"KF": {"kapali": True, "taksitler": [{"vade": "2027-02-01", "tutar": 30000, "kalan": 0}]}},
+    "kt": {"KF": {"kapali": False, "taksitler": [{"vade": "2027-02-01", "tutar": 30000, "kalan": 0}]}},   # ELLE HESAP DÜZELTMESİ (ilk koşudan sonra): `kapali` Kartı Kapat / iptal işaretidir (README Y9), ödenmiş kart AÇIK görünür — taksit sayıları değişmedi
     "g/gecikmis": 0, "mz/satirlar/120|C1/bakiye": 0, "redler": [],
     # Ders 59: ölçüyü son düzenleme anından okuyan kod (B — B159) → kart 900, 2. ve 3. taksit iadeyle Ödendi → kt kırmızı (bakiye aynı — yalnız kt ayırır, kararın notu);
     # Düzenle'de küçültmeyi geri alıp kartı açık bırakan kod → kt'de kalan 30000'li taksit → kırmızı.
@@ -5627,7 +5627,8 @@ for _kol, _ad in (("i", "s177a-b17-odenmis-kart-iade-kilitten-sonra"), ("ii", "s
         # ELLE: 10.12 bağsız 950 → kartın üç taksiti (900) kapanır, 50 avans (alacak yönlü, 10.12). İade 300 (asıl F1 kartça tüketilmiş ve ödenmiş): küçülecek açık
         # taksit yok → paralı iade gibi alacak yönlü kalem (R4 "aşarsa fazlası avans"; kilitli de kilitsiz de AYNI). Düzenle 300 → 200. Bakiye 900 − 950 − 200 = −250.
         "ak0/0/kalan": -5000, "ak0/1/k": "iade:I1", "ak0/1/kalan": -30000, "ak/0/kalan": -5000, "ak/1/k": "iade:I1", "ak/1/kalan": -20000,
-        "kt": {"KF": {"kapali": True, "taksitler": [{"vade": "2027-02-01", "tutar": 30000, "kalan": 0}, {"vade": "2027-03-01", "tutar": 30000, "kalan": 0},
+        # ELLE HESAP DÜZELTMESİ (ilk koşudan sonra): `kapali` Kartı Kapat / iptal işaretidir (README Y9), ödenmiş kart AÇIK görünür — taksitler değişmedi
+        "kt": {"KF": {"kapali": False, "taksitler": [{"vade": "2027-02-01", "tutar": 30000, "kalan": 0}, {"vade": "2027-03-01", "tutar": 30000, "kalan": 0},
                                                     {"vade": "2027-04-01", "tutar": 30000, "kalan": 0}]}},
         "g/gecikmis": 0, "mz/satirlar/120|C1/bakiye": -25000, "redler": [],
         # Ders 59: ödenmiş kartı iadeyle küçültüp ödeneni avansa çeviren kod → kt'de 600 / avans −35000 tek kalem → kırmızı; kilitli kolda (i) iadeyi en eski açık

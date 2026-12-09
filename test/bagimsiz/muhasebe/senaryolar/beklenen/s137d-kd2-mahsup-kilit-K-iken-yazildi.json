@@ -238,23 +238,7 @@
      "tarih": "2027-02-01"
     }
    },
-   "redler": [],
-   "susmalar": [
-    {
-     "cari": "C1",
-     "dosya": "canli",
-     "kural": "İ16-13-gecikmis",
-     "rapor": "g2",
-     "tarih": "2027-01-20"
-    },
-    {
-     "cari": "C1",
-     "dosya": "canli",
-     "kural": "İ16-13-gecikmis",
-     "rapor": "g3",
-     "tarih": "2027-02-01"
-    }
-   ]
+   "redler": []
   }
  },
  "dil": "muhasebe-kahin/1"
