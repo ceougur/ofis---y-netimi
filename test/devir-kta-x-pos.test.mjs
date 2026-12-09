@@ -9,11 +9,17 @@
 // (e) İzi cari bakiyesinde sayan okuyucu: Cari Listesi / kart / ekstre / yaşlandırma devirsizden 800 düşük. (f) İzi tahsilat raporunda sayan: Ocak Cari Bazında Tahsilat'ta 800 fazla.
 // Ayırt EDEMEDİĞİ: açılışın K+1 yerine K günü yazılması — 'Yeni Yılda Kesim Günü ve Öncesi Tarihli Ana Defter Maddesi Yok' değişmezi kuru koşuyu durdurur (devirliKur kırmızı) — yani yine yakalanır.
 import assert from "node:assert/strict";
-import { rmSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { gunzipSync } from "node:zlib";
 import { after, before, describe, it } from "node:test";
 import { boot, must } from "./banka-210-ortak.mjs";
 import { devirliKur } from "./fixtures/devir-d4a-yeni-yil.mjs";
 import { previewOf } from "./fixtures/devir-d4b1-ortak.mjs";
+import { onBilgi, startGeriAl, waitUndo } from "./fixtures/devir-d4c1-ortak.mjs";
+import { ROOT, dataDigest, restart, takas } from "./fixtures/devir-d4b2-ortak.mjs";
 
 const K = "2026-12-31";
 const NOW = { time: "2027-01-05T10:00:00+03:00", fixed: true };
@@ -92,15 +98,44 @@ async function okuma(side, ids) {
   return { ocak, ...out };
 }
 
-describe("KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek)", () => {
+/**
+ * X.4 #7 (BM-K4A-2; görev metni (g)): AYNI dünya v2.5.1'in GERÇEK koduyla, kendi API'sinden üretildi (test/fixtures/kta-x-v251/uret.mjs.txt — `git worktree add --detach … v2.5.1`;
+ * v251.json: kimlikler, satır sayıları, v2.5.1'in Mutabakat'ı yeşil). Bu sürümün koduyla açılır (göç zinciri koşar), devir ve okumalar API'den aynı veriyle.
+ */
+async function v251() {
+  const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), "fixtures", "kta-x-v251");
+  const facts = JSON.parse(readFileSync(path.join(dir, "v251.json"), "utf8"));
+  assert.equal(facts.kod, "v2.5.1");
+  assert.equal(facts.mutabakat, true);
+  const root = mkdtempSync(path.join(tmpdir(), "kta-x-v251-"));
+  const dataDir = path.join(root, "data");
+  mkdirSync(dataDir, { recursive: true });
+  writeFileSync(path.join(dataDir, "destekofis.sqlite"), gunzipSync(readFileSync(path.join(dir, "destekofis.sqlite.gz"))));
+  copyFileSync(path.join(dir, "sirketler.json"), path.join(dataDir, "sirketler.json"));
+  const side = await boot({ dataDir, backupDir: path.join(root, "backups"), now: NOW, env: ENV });
+  // Dosya v2.5.1'in şemasıyla (göç 54) yazıldı; bu sürümün göç zinciri açılışta koştu.
+  assert.ok(facts.surum < Number(side.store.get("PRAGMA user_version").user_version), "göç zinciri");
+  return { side, ids: facts.kimlikler, root };
+}
+const KAYNAKLAR = {
+  "veri bu sürümün API'sinden": async () => {
+    const side = await boot({ now: NOW, env: ENV });
+    return { side, ids: await kur(side), root: "" };
+  },
+  "veri v2.5.1'in GERÇEK kodundan (X.4 #7)": v251,
+};
+
+for (const [kaynak, kurulum] of Object.entries(KAYNAKLAR)) describe(`KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek) · ${kaynak}`, () => {
   let devirsiz;
   let ids;
   let kOncesi;
   const devirli = {};
   const roots = [];
   before(async () => {
-    devirsiz = await boot({ now: NOW, env: ENV });
-    ids = await kur(devirsiz);
+    const kurulan = await kurulum();
+    devirsiz = kurulan.side;
+    ids = kurulan.ids;
+    if (kurulan.root) roots.push(kurulan.root);
     const sub = await must("Alt Hesap Mizanı K", devirsiz.api.get(`${BANK}/sub-trial?from=2026-01-01&to=${K}`));
     kOncesi = Object.fromEntries(sub.rows.filter(row => /^108\./.test(row.sub)).map(row => [row.sub, minor(row.balance)]));
     for (const option of OPTIONS) {
@@ -234,5 +269,54 @@ describe("KTA-X — bu sürümde yeni yıla taşınamayan alt durum devri durdur
     assert.equal(item.nereye.ekran, "Banka › POS");
     assert.doesNotMatch(JSON.stringify([item.neOldu, item.neden, item.neYapmali]), /kismi-aktarim|pos-bekleyen|undefined|NaN/);
     assert.ok(!stops.some(row => row.kod === "pos-bekleyen"));
+  });
+});
+
+// N8 / X KABUL: Devri Geri Al'dan sonra eski yıl dosyası AYNEN (veri özeti — test/fixtures/devir-d4b2-ortak.mjs dataDigest; Geri Al mantığına DOKUNULMADI) ve yeniden devir aynı
+// sayılarla 'done' (POS izi iki kez taşınmaz). Takaslı devir (canlı dosya yeni yıl olur), 001 → yeniden başlatma (Geri Al'ın bugünkü yolu). Saat 02.01.2027 (valör 04.01'den ÖNCE):
+// açılıştaki kendiliğinden POS aktarımı dosyayı değiştirmesin — kayıtlar devir, Geri Al ve yeniden devir boyunca bekliyor.
+describe("KTA-X — bekleyen POS'lu devir → Devri Geri Al → eski yıl AYNEN → yeniden devir aynı sayılar", () => {
+  const sides = [];
+  const track = side => (sides.push(side), side);
+  after(async () => {
+    for (const side of sides.reverse()) await side.server.app.close().catch(() => {});
+  });
+  it("takas 'done' → Geri Al (yeniden başlatma) → veri özeti devir öncesiyle aynı → yeniden takas 'done', Ocak 108 aynı (borç brüt 1.502,50; bakiye 1.375)", async () => {
+    const now = { time: "2027-01-02T10:00:00+03:00", fixed: true };
+    const first = track(await boot({ now, env: ENV }));
+    const ids = await kur(first);
+    first.server.clock.set(now.time);
+    const live = first.server.app.config.dbPath;
+    const before = dataDigest(live);
+    const { job } = await takas(first.api, { company: ROOT });
+    assert.equal(job.state, "done", JSON.stringify(job.nedenler || []).slice(0, 600));
+    const side = track(await restart(first, { now }));
+    const traces = app => Number(app.store.get("SELECT COUNT(*) AS n FROM account_entries WHERE devir_role = 'pos'").n);
+    const read108 = async api => {
+      const jan = await must("Ocak mizanı", api.get(`/api/workspace/ledger?${JAN}`));
+      const row = jan.trial.accounts.find(item => item.code === "108");
+      return [minor(row?.debit), minor(row?.balance)];
+    };
+    const first108 = await read108(side.api);
+    // Borç brüt (1.500 + iade komisyonunun ters satırı 2,5); bakiye K defter bakiyesi (975 + 400) — aktarım henüz yok (valör 04.01).
+    assert.deepEqual(first108, [150250, 137500], "Ocak 108: brüt borç; bakiye K defter bakiyesi");
+    assert.equal((await must("Mutabakat", side.api.get("/api/workspace/ledger/integrity"))).ok, true);
+    assert.equal(traces(side.server.app), 3);
+    const info = await must("ön bilgi", onBilgi(side.api, ROOT));
+    assert.deepEqual(info.nedenler, [], JSON.stringify(info.nedenler).slice(0, 600));
+    const started = await startGeriAl(side.api, { kayitSayisi: info.sonrakiKayit?.toplam ?? 0 });
+    assert.equal(started.status, 200, JSON.stringify(started.data).slice(0, 600));
+    const undo = await waitUndo(side.api, started.data.id);
+    assert.equal(undo.state, "done", JSON.stringify(undo.nedenler || []).slice(0, 600));
+    const next = track(await restart(side, { now }));
+    assert.equal(dataDigest(live), before, "eski yıl dosyası devir öncesiyle AYNEN (veri özeti)");
+    assert.equal(traces(next.server.app), 0);
+    const { job: again } = await takas(next.api, { company: ROOT });
+    assert.equal(again.state, "done", JSON.stringify(again.nedenler || []).slice(0, 600));
+    const third = track(await restart(next, { now }));
+    assert.deepEqual(await read108(third.api), first108);
+    assert.equal((await must("Mutabakat", third.api.get("/api/workspace/ledger/integrity"))).ok, true);
+    assert.equal(traces(third.server.app), 3);
+    assert.ok(ids.sale);
   });
 });
