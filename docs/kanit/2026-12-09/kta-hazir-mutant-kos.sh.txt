@@ -1,0 +1,14 @@
+#!/bin/bash
+# KTA-HAZIR mutant koşusu: her mutant /dev/shm/kta-hazir-eski'ye uygulanır, ilgili yeni testler iki TZ'de koşulur; sonunda kopya tabana döner.
+S=/tmp/claude-0/s/464153500745/scratchpad/kta-hazir
+KD=$S/kanit-mut
+mkdir -p "$KD" || exit 1
+IS9="test/devir-kta-is9-mahsup.test.mjs test/devir-kta-v251.test.mjs test/devir-kta-yenile-geri-al.test.mjs"
+KS="test/devir-kta-ks362-tur.test.mjs test/devir-kta-v251.test.mjs test/devir-kta-yenile-geri-al.test.mjs"
+for m in ${MUTANTLAR:-M9-2 M9-3 M9-3b M9-4 MK-1 MK-2 MK-3 MK-4 MK-5 MK-6}; do
+  python3 -I $S/mutant.py "$m" || exit 1
+  case $m in M9-*) F=$IS9;; *) F=$KS;; esac
+  KANIT_DIR=$KD SURE=600 bash $S/kos.sh /dev/shm/kta-hazir-eski "kta-hazir-mut-$m" $F
+  echo "## MUTANT $m çıkış $?"
+done
+python3 -I $S/mutant.py taban
