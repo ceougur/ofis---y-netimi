@@ -3,7 +3,17 @@
 Taban: t252-d2b = fdc1f9dd8 (doğrulandı: `git log --oneline -1` → fdc1f9dd8 "2.5.2: DALGA 2 birleşimi adayı …"). Yedek dalı: claude/ajan-252-kta-hazir.
 Ortam (başlangıç 09.12 ~14:22 UTC): yük 2,01 / 4 çekirdek, bellek boş 15 GB, disk boş 53 GB.
 
-SÜREN KOŞU: yok
+SÜREN KOŞU: mutant parça 1 (İş 9: M9-2, M9-3, M9-3b, M9-4; /dev/shm/kta-hazir-eski; çıktı not defteri kta-hazir/mut-p1.log, kanıt kta-hazir/kanit-mut) — 09.12 ~14:58 UTC başladı.
+
+## İLK SONUÇLAR (adım adım; bölümler aşağıda tamamlanır)
+- Kod + test commit 0c78edff6; kanıt commit 96ad6e77a (docs/kanit/2026-12-09/kta-hazir-{yeni,eski}-{UTC,Europe_Istanbul}.{json,log}).
+- Yeni kod: 4 yeni test dosyası 17/17 GEÇTİ, iki TZ (UTC + Europe/Istanbul). Koşu iş ağacında commit'ten hemen önce (json'da 'commit e3781f5 +3 değişmiş dosya'); içerik 0c78edff6 ile AYNI.
+- Taban (t252-d2b kodu + yeni testler, /dev/shm/kta-hazir-eski): 13/17 BAŞARISIZ, iki TZ, beklenen nedenlerle (İş 9: Mahsup kaydı 200 ama alış faturası açık — '{"acik":600,"odenen":0,"durum":"overdue","kapatan":[]}';
+  KS36-2: işaret kümesi '[]', devirli Z tür değiştirme 200 'customer → supplier'; v2.5.1 verisinde ikisi de; Yenile / Geri Al'ın devirden sonra / Yenile adımları alış [600, 0]).
+- YENİ BULGU (tabanda da aynı, bu turun değişikliğinden bağımsız — sonda tabanda ve yeni kodda aynı sayıyı verdi): devirli Açık Faturalar'da devir satış kaleminin Kalan'ı, aynı carinin
+  yeni yıldaki AÇIK alış faturasıyla (Mahsup olmadan) düşüyor — ≤K satış 1.200 + 05.01 alış 600: devirsiz Açık Alacak 1.200 / Açık Borç 600; devirli Açık Alacak 600 / Açık Borç 600.
+  Kalem Kalan'ı NET görünümden (karar (5)) okunuyor, devirsiz fatura durumu görünümünden. Dosya sınırı dışı (lib/devir/open-items.mjs, routes/invoices.mjs) → SONRAKİ DEVİR TURUNA.
+- YENİ BULGU (tabanda da): devirli dosyada ≤K hareketli, bakiyesi 0 cari SİLİNEBİLİYOR (200); devirsiz eşinde 409 account-has-movements. Bu turun kapsamı değil (silme yolu) → SONRAKİ DEVİR TURUNA.
 
 ## 0. NASIL BOZULUR (testten ÖNCE yazıldı; testler bu listeden çıkar)
 İş 9 (devirli dosyada Mahsup Et'in karşı belgesi devir kalemi — `devir-<yıl>-kalem-inv:<fatura>` Borç Yaz / Alacak Yaz satırı):
