@@ -1,0 +1,608 @@
+TAP version 13
+# (node:13925) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13925) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13925) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13925) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13925) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-HAZIR İş 9 — devirli dosyada Mahsup Et devir kalemiyle yeni yılın faturasını kapatır (devirli = devirsiz)
+    # Subtest: ön koşul (ders 3): devirli dosyada ≤K faturalar arşivde (sayfa 404), yerlerinde fatura sınıfı devir kalemi (Borç Yaz / Alacak Yaz satırı)
+    ok 1 - ön koşul (ders 3): devirli dosyada ≤K faturalar arşivde (sayfa 404), yerlerinde fatura sınıfı devir kalemi (Borç Yaz / Alacak Yaz satırı)
+      ---
+      duration_ms: 21.49486
+      type: 'test'
+      ...
+    # Subtest: A — tam kapama: 05.01 alış 600, Mahsup 600 (kalem S1) → alış 0 / 600 / [Mahsup 600]; S1 kalanı 600; bakiye 900; 120 = 1.500
+    not ok 2 - A — tam kapama: 05.01 alış 600, Mahsup 600 (kalem S1) → alış 0 / 600 / [Mahsup 600]; S1 kalanı 600; bakiye 900; 120 = 1.500
+      ---
+      duration_ms: 185.901041
+      type: 'test'
+      location: '/dev/shm/kta-hazir-eski/test/devir-kta-is9-mahsup.test.mjs:97:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli: alış faturası kapanmalı (açık) — {"acik":600,"odenen":0,"durum":"overdue","kapatan":[]}
+        
+        600 !== 0
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 0
+      actual: 600
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kta-hazir-eski/test/devir-kta-is9-mahsup.test.mjs:109:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: B — kısmi + ikinci Mahsup: 06.01 alış 960; Mahsup 400 → 560 / 400 (S1 kalanı 200); Mahsup 200 → 360 / 600, S1 tükenir (aday kaybolur), fazlası 409
+    not ok 3 - B — kısmi + ikinci Mahsup: 06.01 alış 960; Mahsup 400 → 560 / 400 (S1 kalanı 200); Mahsup 200 → 360 / 600, S1 tükenir (aday kaybolur), fazlası 409
+      ---
+      duration_ms: 194.026527
+      type: 'test'
+      location: '/dev/shm/kta-hazir-eski/test/devir-kta-is9-mahsup.test.mjs:120:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli kısmi: {"alis":{"acik":960,"odenen":0,"durum":"overdue","kapatan":[]},"s1":200}
+        + actual - expected
+        
+          [
+        +   960,
+        +   0,
+        -   560,
+        -   400,
+            200
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 560
+        1: 400
+        2: 200
+      actual:
+        0: 960
+        1: 0
+        2: 200
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kta-hazir-eski/test/devir-kta-is9-mahsup.test.mjs:134:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: C — Mahsup satırı silinince alış faturası yeniden açılır: 400'lük satır silinir → 760 / 200; S1 kalanı 400 (aday geri gelir)
+    not ok 4 - C — Mahsup satırı silinince alış faturası yeniden açılır: 400'lük satır silinir → 760 / 200; S1 kalanı 400 (aday geri gelir)
+      ---
+      duration_ms: 97.787009
+      type: 'test'
+      location: '/dev/shm/kta-hazir-eski/test/devir-kta-is9-mahsup.test.mjs:145:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli: {"sil":200,"alis":{"acik":960,"odenen":0,"durum":"overdue","kapatan":[]},"s1":400,"bakiye":-60}
+        + actual - expected
+        
+          [
+        +   960,
+        +   0,
+        -   760,
+        -   200,
+            400
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 760
+        1: 200
+        2: 400
+      actual:
+        0: 960
+        1: 0
+        2: 400
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kta-hazir-eski/test/devir-kta-is9-mahsup.test.mjs:154:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: D — ters yön: ≤K açık ALIŞ (Alacak Yaz kalemi 960) ↔ 07.01 satış 360, Mahsup satış sayfasından → satış 0 / 360; alış kalemi kalanı 600
+    not ok 5 - D — ters yön: ≤K açık ALIŞ (Alacak Yaz kalemi 960) ↔ 07.01 satış 360, Mahsup satış sayfasından → satış 0 / 360; alış kalemi kalanı 600
+      ---
+      duration_ms: 201.594072
+      type: 'test'
+      location: '/dev/shm/kta-hazir-eski/test/devir-kta-is9-mahsup.test.mjs:160:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli: {"kayit":[200,""],"etiket":"Alacak Yaz","satis":{"acik":360,"odenen":0,"durum":"overdue","kapatan":[]},"p0":600,"bakiye":-600}
+        + actual - expected
+        
+          [
+        +   360,
+            0,
+        -   360,
+            600
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 0
+        1: 360
+        2: 600
+      actual:
+        0: 360
+        1: 0
+        2: 600
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kta-hazir-eski/test/devir-kta-is9-mahsup.test.mjs:170:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: E — karşı belgenin sayfası: devirsizde Mahsup ≤K satışın (S2) sayfasından; devirlide S2 arşivde (404) → yeni alışın sayfasından; ikisinde alış 0 / 120, S2 kalanı 180
+    not ok 6 - E — karşı belgenin sayfası: devirsizde Mahsup ≤K satışın (S2) sayfasından; devirlide S2 arşivde (404) → yeni alışın sayfasından; ikisinde alış 0 / 120, S2 kalanı 180
+      ---
+      duration_ms: 162.098851
+      type: 'test'
+      location: '/dev/shm/kta-hazir-eski/test/devir-kta-is9-mahsup.test.mjs:175:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli: {"kayit":[200,""],"alis":{"acik":120,"odenen":0,"durum":"overdue","kapatan":[]},"s2":180}
+        + actual - expected
+        
+          [
+        +   120,
+            0,
+        -   120,
+            180
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 0
+        1: 120
+        2: 180
+      actual:
+        0: 120
+        1: 0
+        2: 180
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kta-hazir-eski/test/devir-kta-is9-mahsup.test.mjs:192:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: F — aynı adlı ikinci cari değişmez: bakiye 600, kalemi / faturası 600 açık, mahsubu yok
+    ok 7 - F — aynı adlı ikinci cari değişmez: bakiye 600, kalemi / faturası 600 açık, mahsubu yok
+      ---
+      duration_ms: 6.050183
+      type: 'test'
+      ...
+# (node:13925) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13925) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: G — K+1'de kilit (10.01.2027; KİLİT 4b-3 devir dalı): faturaların durumu değişmez; kilitli Mahsup silinemez
+    not ok 8 - G — K+1'de kilit (10.01.2027; KİLİT 4b-3 devir dalı): faturaların durumu değişmez; kilitli Mahsup silinemez
+      ---
+      duration_ms: 941.023549
+      type: 'test'
+      location: '/dev/shm/kta-hazir-eski/test/devir-kta-is9-mahsup.test.mjs:205:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli: {"kilit":200,"sil":409,"pa":{"acik":600,"odenen":0,"durum":"overdue","kapatan":[]},"pb":{"acik":960,"odenen":0,"durum":"overdue","kapatan":[]},"sy":{"acik":360,"odenen":0,"durum":"overdue","kapatan":[]},"pc":{"acik":120,"odenen":0,"durum":"overdue","kapatan":[]}}
+        + actual - expected
+        
+          [
+        -   0,
+            600,
+        -   760,
+        -   200,
+            0,
+        +   960,
+        +   0,
+            360,
+            0,
+            120,
+        +   0
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 0
+        1: 600
+        2: 760
+        3: 200
+        4: 0
+        5: 360
+        6: 0
+        7: 120
+      actual:
+        0: 600
+        1: 0
+        2: 960
+        3: 0
+        4: 360
+        5: 0
+        6: 120
+        7: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kta-hazir-eski/test/devir-kta-is9-mahsup.test.mjs:224:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: H — bütünlük (invoice:offset) temiz; Açık Faturalar / Alacak Yaşlandırma özetleri, cari kartı ve 120 devirli = devirsiz (120 = 420)
+    not ok 9 - H — bütünlük (invoice:offset) temiz; Açık Faturalar / Alacak Yaşlandırma özetleri, cari kartı ve 120 devirli = devirsiz (120 = 420)
+      ---
+      duration_ms: 166.901229
+      type: 'test'
+      location: '/dev/shm/kta-hazir-eski/test/devir-kta-is9-mahsup.test.mjs:229:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli: Açık Faturalar'da yalnız kısmi alış (PA ve PC kapalı)
+        + actual - expected
+        
+          [
+            [
+        +     'A-PA',
+        +     '600,00 TL'
+        +   ],
+        +   [
+              'A-PB',
+        +     '960,00 TL'
+        -     '760,00 TL'
+            ],
+        +   [
+        +     'A-PC',
+        +     '120,00 TL'
+        +   ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'A-PB'
+          1: '760,00 TL'
+      actual:
+        0:
+          0: 'A-PA'
+          1: '600,00 TL'
+        1:
+          0: 'A-PB'
+          1: '960,00 TL'
+        2:
+          0: 'A-PC'
+          1: '120,00 TL'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kta-hazir-eski/test/devir-kta-is9-mahsup.test.mjs:252:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..9
+not ok 1 - KTA-HAZIR İş 9 — devirli dosyada Mahsup Et devir kalemiyle yeni yılın faturasını kapatır (devirli = devirsiz)
+  ---
+  duration_ms: 8460.154505
+  type: 'suite'
+  location: '/dev/shm/kta-hazir-eski/test/devir-kta-is9-mahsup.test.mjs:63:1'
+  failureType: 'subtestsFailed'
+  error: '7 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:13926) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13926) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13926) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-HAZIR KS36-2 — devirde satırı yazılmamış (K bakiyesi 0) ama ≤K hareketli carinin türü yeni yılda değişmez
+    # Subtest: işaret (veri tabanı, ders 3): yalnız ≤K hareketli + satırı yazılmamış carilere — {Z, T, A1}; alan 'type', yıl 2026, para satırı yok; bakiyeler değişmez
+    not ok 1 - işaret (veri tabanı, ders 3): yalnız ≤K hareketli + satırı yazılmamış carilere — {Z, T, A1}; alan 'type', yıl 2026, para satırı yok; bakiyeler değişmez
+      ---
+      duration_ms: 11.681176
+      type: 'test'
+      location: '/dev/shm/kta-hazir-eski/test/devir-kta-ks362-tur.test.mjs:75:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        []
+        + actual - expected
+        
+        + []
+        - [
+        -   'A1',
+        -   'T',
+        -   'Z'
+        - ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'A1'
+        1: 'T'
+        2: 'Z'
+      actual:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kta-hazir-eski/test/devir-kta-ks362-tur.test.mjs:78:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+# KTA-KS362 {"tz":"UTC","out":{"devirsiz":{"Z":{"status":409,"kod":"period-locked","ileti":"Bu carinin 31.12.2026 ve öncesinde (kapatılmış dönem) hareketi var; cari türü değiştirilemez. Kapanmış dönemin mizanı değişirdi. Gerekirse yönetici dönem kilidini açmalı.","tur":["customer","customer"],"ad":"Sıfır Bakiyeli Cari"},"T":{"status":409,"kod":"period-locked","ileti":"Bu carinin 31.12.2026 ve öncesinde (kapatılmış dönem) hareketi var; cari türü değiştirilemez. Kapanmış dönemin mizanı değişirdi. Gerekirse yönetici dönem kilidini açmalı.","tur":["supplier","supplier"],"ad":"Sıfır Bakiyeli Tedarikçi"},"A1":{"status":409,"kod":"period-locked","ileti":"Bu carinin 31.12.2026 ve öncesinde (kapatılmış dönem) hareketi var; cari türü değiştirilemez. Kapanmış dönemin mizanı değişirdi. Gerekirse yönetici dönem kilidini açmalı.","tur":["customer","customer"],"ad":"Aynı Adlı Cari"},"A2":{"status":200,"kod":"","ileti":"","tur":["customer","supplier"],"ad":"Aynı Adlı Cari"},"H":{"status":200,"kod":"","ileti":"","tur":["customer","supplier"],"ad":"Hiç Hareketsiz Cari"},"O":{"status":200,"kod":"","ileti":"","tur":["customer","supplier"],"ad":"Ocakta Hareketlenen Cari"},"B":{"status":409,"kod":"period-locked","ileti":"Bu carinin 31.12.2026 ve öncesinde (kapatılmış dönem) hareketi var; cari türü değiştirilemez. Kapanmış dönemin mizanı değişirdi. Gerekirse yönetici dönem kilidini açmalı.","tur":["customer","customer"],"ad":"Bakiyeli Cari"}},"devirli":{"Z":{"status":200,"kod":"","ileti":"","tur":["customer","supplier"],"ad":"Sıfır Bakiyeli Cari"},"T":{"status":200,"kod":"","ileti":"","tur":["supplier","customer"],"ad":"Sıfır Bakiyeli Tedarikçi"},"A1":{"status":200,"kod":"","ileti":"","tur":["customer","supplier"],"ad":"Aynı Adlı Cari"},"A2":{"status":200,"kod":"","ileti":"","tur":["customer","supplier"],"ad":"Aynı Adlı Cari"},"H":{"status":200,"kod":"","ileti":"","tur":["customer","supplier"],"ad":"Hiç Hareketsiz Cari"},"O":{"status":200,"kod":"","ileti":"","tur":["customer","supplier"],"ad":"Ocakta Hareketlenen Cari"},"B":{"status":409,"kod":"devir-account-type","ileti":"Bakiyeli Cari carisinin 2026 yılından devreden açılış bakiyesi var (yıl sonu devri); türü Müşteri olarak devredildi. Tür Tedarikçi olursa devreden bakiye ana defterde başka bir cari hesabına geçer ve arşivdeki 2026 kapanışıyla eşleşmez. Yapılacaklar: (1) Bu carinin türünü değiştirmeyin; farklı türde çalışacaksanız yeni bir cari açın. (2) Türün 2026 yılında da farklı olması gerekiyorsa yönetici Yıl Sonu Devri'nden devri geri alıp türü düzelttikten sonra yeniden devretmeli. Gidilecek yer: Cari. Verileriniz değişmedi.","tur":["customer","customer"],"ad":"Bakiyeli Cari"}}}}
+    # Subtest: tür değiştirme: devirsiz (Dönem Kilidi K) period-locked AYNEN; devirli Z / T / A1 409 devir-account-type (mevcut cümle); H / A2 / O 200; B 409 (açılış bakiyesi cümlesi)
+    not ok 2 - tür değiştirme: devirsiz (Dönem Kilidi K) period-locked AYNEN; devirli Z / T / A1 409 devir-account-type (mevcut cümle); H / A2 / O 200; B 409 (açılış bakiyesi cümlesi)
+      ---
+      duration_ms: 273.090551
+      type: 'test'
+      location: '/dev/shm/kta-hazir-eski/test/devir-kta-ks362-tur.test.mjs:88:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli Z: {"status":200,"kod":"","ileti":"","tur":["customer","supplier"],"ad":"Sıfır Bakiyeli Cari"}
+        + actual - expected
+        
+          [
+        +   200,
+        +   '',
+        +   false
+        -   409,
+        -   'devir-account-type',
+        -   true
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 409
+        1: 'devir-account-type'
+        2: true
+      actual:
+        0: 200
+        1: ''
+        2: false
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kta-hazir-eski/test/devir-kta-ks362-tur.test.mjs:102:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# KTA-KS362-SIL {"tz":"UTC","devirli":[200,"",""],"devirsiz":[409,"account-has-movements","Bu carinin 2 cari hareketi var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur)."]}
+    # Subtest: BS-12 (dosya sınırı): işaret yalnız tür değiştirme reddine bağlı — silme yolu kilit cümlesine ('… yönetici dönem kilidini açmalı' — devirli dosyada çıkmaz) düşmez
+    ok 3 - BS-12 (dosya sınırı): işaret yalnız tür değiştirme reddine bağlı — silme yolu kilit cümlesine ('… yönetici dönem kilidini açmalı' — devirli dosyada çıkmaz) düşmez
+      ---
+      duration_ms: 19.537107
+      type: 'test'
+      ...
+    1..3
+not ok 2 - KTA-HAZIR KS36-2 — devirde satırı yazılmamış (K bakiyesi 0) ama ≤K hareketli carinin türü yeni yılda değişmez
+  ---
+  duration_ms: 7591.826576
+  type: 'suite'
+  location: '/dev/shm/kta-hazir-eski/test/devir-kta-ks362-tur.test.mjs:42:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:13927) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13927) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13927) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13927) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13927) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# KTA-V251-KS362 {"tz":"UTC","out":{"devirsiz":{"Z":[409,"period-locked",true],"T":[409,"period-locked",true],"B":[409,"period-locked",true],"H":[200,"",false]},"devirli":{"Z":[200,"",false],"T":[200,"",false],"B":[409,"devir-account-type",true],"H":[200,"",false]}},"isaret":[]}
+# Subtest: KTA-HAZIR — v2.5.1'in gerçek verisinde İş 9 (Mahsup Et devir kalemi) ve KS36-2 (sıfır bakiyeli carinin türü)
+    # Subtest: KS36-2: devirsiz period-locked (AYNEN); devirli Z / T 409 devir-account-type; B 409 (açılış bakiyesi); H 200 — işaret {Z, T}
+    not ok 1 - KS36-2: devirsiz period-locked (AYNEN); devirli Z / T 409 devir-account-type; B 409 (açılış bakiyesi); H 200 — işaret {Z, T}
+      ---
+      duration_ms: 104.675003
+      type: 'test'
+      location: '/dev/shm/kta-hazir-eski/test/devir-kta-v251.test.mjs:75:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli Z
+        + actual - expected
+        
+          [
+        +   200,
+        +   '',
+        +   false
+        -   409,
+        -   'devir-account-type',
+        -   true
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 409
+        1: 'devir-account-type'
+        2: true
+      actual:
+        0: 200
+        1: ''
+        2: false
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kta-hazir-eski/test/devir-kta-v251.test.mjs:81:47)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+# KTA-V251-IS9 {"tz":"UTC","r":{"devirsiz":{"kayit":[200,"invoice"],"alis":[0,600],"bakiye":600},"devirli":{"kayit":[200,"entry"],"alis":[600,0],"bakiye":600}}}
+    # Subtest: İş 9: yeni yılın alışı (600) ≤K satışın devir kalemiyle Mahsup → alış 0 / 600; bakiye 600 — devirli = devirsiz
+    not ok 2 - İş 9: yeni yılın alışı (600) ≤K satışın devir kalemiyle Mahsup → alış 0 / 600; bakiye 600 — devirli = devirsiz
+      ---
+      duration_ms: 118.29855
+      type: 'test'
+      location: '/dev/shm/kta-hazir-eski/test/devir-kta-v251.test.mjs:87:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+            alis: [
+        +     600,
+              0,
+        -     600
+            ],
+            bakiye: 600,
+            kayit: [
+              200,
+              'entry'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        kayit:
+          0: 200
+          1: 'entry'
+        alis:
+          0: 0
+          1: 600
+        bakiye: 600
+      actual:
+        kayit:
+          0: 200
+          1: 'entry'
+        alis:
+          0: 600
+          1: 0
+        bakiye: 600
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kta-hazir-eski/test/devir-kta-v251.test.mjs:91:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 3 - KTA-HAZIR — v2.5.1'in gerçek verisinde İş 9 (Mahsup Et devir kalemi) ve KS36-2 (sıfır bakiyeli carinin türü)
+  ---
+  duration_ms: 5204.386444
+  type: 'suite'
+  location: '/dev/shm/kta-hazir-eski/test/devir-kta-v251.test.mjs:58:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:14044) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:14044) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-HAZIR — İş 9 + KS36-2: Devri Yenile ve Devri Geri Al
+    # Subtest: devirden sonra: alış 0 / 600 (Mahsup devir kalemiyle); Z türü 409 devir-account-type; işaret 1 (bu çalışmanın)
+    not ok 1 - devirden sonra: alış 0 / 600 (Mahsup devir kalemiyle); Z türü 409 devir-account-type; işaret 1 (bu çalışmanın)
+      ---
+      duration_ms: 33.112969
+      type: 'test'
+      location: '/dev/shm/kta-hazir-eski/test/devir-kta-yenile-geri-al.test.mjs:61:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"alis":[600,0],"offset":[{"tur":"entry","karsi":"devir-2026-kalem-inv:invoice-f4895942-74b5-4f89-af09-c869528af072","amount":600}],"kalem":[{"id":"devir-2026-kalem-inv:invoice-f4895942-74b5-4f89-af09-c869528af072","amount":1200,"run":"devir-2026-c25e8265"}],"tur":[200,""],"isaret":[],"runs":["devir-2026-c25e8265"]}
+        + actual - expected
+        
+          [
+        +   600,
+            0,
+        -   600
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 0
+        1: 600
+      actual:
+        0: 600
+        1: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kta-hazir-eski/test/devir-kta-yenile-geri-al.test.mjs:63:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: Devri Yenile (düzeltmesiz bitir) → kalem kimliği AYNI, Mahsup bağı korunur (alış 0 / 600); işaret yeni çalışmayla TEK; tür yine 409
+    not ok 2 - Devri Yenile (düzeltmesiz bitir) → kalem kimliği AYNI, Mahsup bağı korunur (alış 0 / 600); işaret yeni çalışmayla TEK; tür yine 409
+      ---
+      duration_ms: 830.247714
+      type: 'test'
+      location: '/dev/shm/kta-hazir-eski/test/devir-kta-yenile-geri-al.test.mjs:69:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"alis":[600,0],"offset":[{"tur":"entry","karsi":"devir-2026-kalem-inv:invoice-f4895942-74b5-4f89-af09-c869528af072","amount":600}],"kalem":[{"id":"devir-2026-kalem-inv:invoice-f4895942-74b5-4f89-af09-c869528af072","amount":1200,"run":"devir-2026-065051aa"}],"tur":[200,""],"isaret":[],"runs":["devir-2026-065051aa"]}
+        + actual - expected
+        
+          [
+        +   600,
+            0,
+        -   600
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 0
+        1: 600
+      actual:
+        0: 600
+        1: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kta-hazir-eski/test/devir-kta-yenile-geri-al.test.mjs:75:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# KTA-YENILE-GERIAL {"tz":"UTC","adimlar":{"ilk":{"alis":[600,0],"offset":[{"tur":"entry","karsi":"devir-2026-kalem-inv:invoice-f4895942-74b5-4f89-af09-c869528af072","amount":600}],"kalem":[{"id":"devir-2026-kalem-inv:invoice-f4895942-74b5-4f89-af09-c869528af072","amount":1200,"run":"devir-2026-c25e8265"}],"tur":[200,""],"isaret":[],"runs":["devir-2026-c25e8265"]},"yenile":{"alis":[600,0],"offset":[{"tur":"entry","karsi":"devir-2026-kalem-inv:invoice-f4895942-74b5-4f89-af09-c869528af072","amount":600}],"kalem":[{"id":"devir-2026-kalem-inv:invoice-f4895942-74b5-4f89-af09-c869528af072","amount":1200,"run":"devir-2026-065051aa"}],"tur":[200,""],"isaret":[],"runs":["devir-2026-065051aa"]},"geriAl":{"s1":[1200,0]}}}
+    # Subtest: Devri Geri Al → eski yıl dosyası AYNEN: devir yılı yok, arşiv başvurusu (işaret) yok, veri devir öncesiyle AYNI (dataDigest); S1 1.200 açık
+    ok 3 - Devri Geri Al → eski yıl dosyası AYNEN: devir yılı yok, arşiv başvurusu (işaret) yok, veri devir öncesiyle AYNI (dataDigest); S1 1.200 açık
+      ---
+      duration_ms: 1065.1315
+      type: 'test'
+      ...
+    1..3
+not ok 4 - KTA-HAZIR — İş 9 + KS36-2: Devri Yenile ve Devri Geri Al
+  ---
+  duration_ms: 4943.334217
+  type: 'suite'
+  location: '/dev/shm/kta-hazir-eski/test/devir-kta-yenile-geri-al.test.mjs:25:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..4
+# tests 17
+# suites 4
+# pass 4
+# fail 13
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11886.325175
