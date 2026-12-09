@@ -5747,6 +5747,9 @@ S("s181b-b17-excel-kartlari-tek-dosya-devirsiz", ["S-DKA611-1", "İ16-10", "S-KD
 # ------------------------------------------------------------------------------------------------ S182 — İ17-11 (2.2): yeni yıl dosyasında ≤ K ayına KDV mahsubu RET, K sonrası ay kabul
 S("s182-b17-kdv-mahsup-k-oncesi-ay", ["2.2 BAŞ MİMAR", "S-D4A8-2", "KILITLI_DONEM"], [
     o("satis_faturasi", "2025-11-10", id="F0", cari="C1", M=100000, K=20000),        # önceki yıl, mahsupsuz (S-D4A8-2 = B: devri durdurmaz)
+    # SENARYO DÜZELTMESİ (ilk koşudan sonra; beklenen KDV mantığı aynı): ilk tasarım (yalnız 2025 satışı) kâhinin arşiv bilanço değişmezine (aktif_pasif −100000)
+    # takıldı — 2025 kârı kapanmamış iki yıllık dosyanın devri; ESKİ modelde de aynı (kâhin sınırı, rapor "BAŞ MİMAR KARARI GEREKİYOR"). 2025 kârını 0 yapan alış eklendi.
+    o("alis_faturasi", "2025-11-12", id="A0", cari="T1", fatura_turu="gider", gider_turu="genel", M=100000, K=20000),
     o("devir", K="2026-12-31", ad="devir"),
     MZ("mz0", "2027-01-01", "2027-01-31"),
     o("kdv_mahsup", ay="2025-11"),                                                    # ≤ K ayı → RET, fiş yok
@@ -5758,8 +5761,9 @@ S("s182-b17-kdv-mahsup-k-oncesi-ay", ["2.2 BAŞ MİMAR", "S-D4A8-2", "KILITLI_DO
     # ELLE: K = 31.12.2026 yeni dosyanın kilidi; 2025-11 mahsubunun fişi 30.11.2025 ≤ K → RET KILITLI_DONEM, 391 / 191 / 360 / 190 DEĞİŞMEZ (mz0 = mz1; 391 açılışı −20000).
     # Ocak: 391 6000 hesaplanan, indirilecek yok → mahsup 391 −6000 → 360 −6000 (ödenecek); 391 yine −20000 (2025 Kasım'ın mahsupsuz kalanı); 191 0, 190 0.
     "redler": ["KILITLI_DONEM"],
-    "mz0/satirlar/391/bakiye": -20000, "mz1/satirlar/391/bakiye": -20000, "mz1/satirlar/360/bakiye": 0, "mz1/satirlar/191/bakiye": 0, "mz1/satirlar/190/bakiye": 0,
-    "mz2/satirlar/391/bakiye": -20000, "mz2/satirlar/360/bakiye": -6000, "mz2/satirlar/191/bakiye": 0, "mz2/satirlar/190/bakiye": 0,
+    # (düzeltilmiş tasarım: 2025 Kasım'da 191 de 20000 → açılışta 191 +20000, 391 −20000, ikisi mahsupsuz kalır)
+    "mz0/satirlar/391/bakiye": -20000, "mz1/satirlar/391/bakiye": -20000, "mz1/satirlar/360/bakiye": 0, "mz1/satirlar/191/bakiye": 20000, "mz1/satirlar/190/bakiye": 0,
+    "mz2/satirlar/391/bakiye": -20000, "mz2/satirlar/360/bakiye": -6000, "mz2/satirlar/191/bakiye": 20000, "mz2/satirlar/190/bakiye": 0,
     # Ders 59: ≤ K ayını kabul eden kod → redler [] ve mz1 391 0 / 360 −20000 → kırmızı; Ocak mahsubunu da reddeden kod → redler iki, mz2 360 0 → kırmızı.
 }}, aciklama="Bakım 17 İ17-11: devirli dosyada K ve öncesindeki aya KDV mahsubu RET (KILITLI_DONEM); K sonrası ay kabul.")
 
