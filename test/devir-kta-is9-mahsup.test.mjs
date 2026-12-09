@@ -9,7 +9,8 @@
 //   · Yalnız fatura tipine ikinci arama ekleyen yanlış yama (counterType 'invoice' dalı): devir kalemi 'entry' → yine 600 — kırmızı.
 //   · Yanlış anahtarla ikinci arama (`line:` yeniden): 600 — kırmızı.
 //   · Kalemi iki kez düşen kod (kuyrukta mahsup hem 'inv:' hem 'line:' kalemi kapatır): devir kaleminin Mahsup penceresindeki kalanı ayrı yerden (invoices.mjs 'used') okunur, bakiye
-//     ve 120 ise defterden — kuyruk kalemi çift düşerse Açık Faturalar'ın Açık Alacak'ı ve cari kartının gecikmişi devirsizden ayrışır (H adımı) — kırmızı.
+//     ve 120 ise defterden — kuyruk kalemi çift düşerse alış faturasının durumu / kapatanları, Alacak Yaşlandırma ve cari kartının gecikmişi devirsizden ayrışır (A–H) — kırmızı.
+//     (Açık Faturalar'ın Açık Alacak'ı devirli ↔ devirsiz eşitlikten ÇIKARILDI: tabanda da var olan, Mahsup'tan bağımsız bir fark — H adımındaki not ve rapor 'SONRAKİ DEVİR TURUNA'.)
 //   · Kısmi tutarlar (600 / 400 / 200 / 120 / 360) ve kalanlar (1.200 → 600 → 200 → 0; silmeden sonra 400; S2 300 → 180) birbirinden ayrık; aynı adlı ikinci carinin 600'ü değişmez.
 //   · AYIRT EDEMEDİĞİ: düzenli ifadenin gevşemesi ve iki aramanın sırasının ters çevrilmesi EŞDEĞER mutantlardır (olağan satır kimliği hiçbir faturanın kimliği olamaz; devir
 //     fatura kalemi yalnız 'inv:' anahtarıyla kuruludur) — rapordaki MUTANT TABLOSU'nda gerekçesiyle.
@@ -17,12 +18,12 @@ import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import { boot, must } from "./banka-210-ortak.mjs";
 import { K } from "./fixtures/devir-d4b1-ortak.mjs";
-
-// Sahte saat (ders 13): 15.01.2027 — 05–08.01 faturaları ileri tarihli olmasın (date-future), 10.01 kilidi bugünden önce kalsın.
-const NOW = { time: "2027-01-15T10:00:00+03:00", fixed: true };
 import { devirliKur } from "./fixtures/devir-d4a-yeni-yil.mjs";
 import { hesapMizani } from "./fixtures/devir-d4a9-ortak.mjs";
 import { removeTestDir } from "./helpers.mjs";
+
+// Sahte saat (ders 13): 15.01.2027 — 05–08.01 faturaları ileri tarihli olmasın (date-future), 10.01 kilidi bugünden önce kalsın.
+const NOW = { time: "2027-01-15T10:00:00+03:00", fixed: true };
 
 const YIL = K.slice(0, 4);
 const KALEM = id => `devir-${YIL}-kalem-inv:${id}`;
