@@ -77,3 +77,82 @@ test/devir-kta-x-pos.test.mjs — 25 sınama, 4 describe: (1) ana kabul × veri 
 *Taban kırmızısı testin ilk sürümüyle (13 sınama; v2.5.1 ve Geri Al describe'ları sonra eklendi) — son hâliyle taban koşusu § 12'de.
 TABANDAKİ NEDEN (okundu — ders 38): ana describe'ın before'u `devirliKur` kuru koşusunda 409 "Ön Denetim Devri Durdurdu" — ön izleme iletisi AYNEN (taban-on-izleme-pos-temel-UTC.txt): "Devir için son işlem tarihinde (31.12.2026) bankaya geçmemiş POS tahsilatı var: Ziraat POS 780,00 TL." + neden "Bekleyen POS tahsilatının yeni yıla açılışı programın bu sürümünde henüz yazılamıyor; devredilirse bankaya geçiş yeni yılda yanlış bakiye üretir, bu yüzden devir duruyor."; taşınamayan alt durum sınamasında taban `["pos-bekleyen"]` döndürür ('pos-bekleyen-kismi' yok).
 Güncellenen eski sınamalar: test/devir-d4a7-on-izleme-nedenleri (POS senaryosu: önce durdurur ['pos-bekleyen'] bekliyordu → şimdi durdurur [], newYear.pos.posBazinda {brüt 800, komisyon 20, net 780, adet 1}, devir 'done'); devir-d3-ileti-tum ve devir-d4b2-ileti (ileti örneği 'pos-bekleyen' → 'pos-bekleyen-kismi').
+
+## 4. X.3 TABLOSU (alt durum · devirsiz · devirli · iki TZ; banka POS'u ve ödeme kuruluşu) — test/devir-kta-x-pos.test.mjs
+Dünya (her iki veri kaynağında AYNI): Ziraat POS (banka, komisyon satışta %2,5, BSMV dahil) + Kuruluş POS (ödeme kuruluşu, KDV hariç, komisyon aktarımda); cari M: 01.12 POS 400 (K'den önce bankaya geçer), 30.12 POS 800 (Ziraat) + 400 (Kuruluş), 31.12 (K) 800'ün 100'ü iade; cari N: taksit kartı "Kart N" (3.000), 30.12 POS ile 300 tahsilat; valör 04.01.2027.
+| alt durum | devirsiz (Ocak, aktarımdan sonra) | devirli — borc-alacak | devirli — sadece-bakiye | UTC | İstanbul |
+|---|---|---|---|---|---|
+| K'de bekleyen kayıtlar (veri tabanı) | banka 800 / kuruluş 400 / banka 300 (kart) / banka iade 100 | aynı (devirsizden kurulur) | aynı | ✓ | ✓ |
+| K 108 bakiyesi (Alt Hesap Mizanı ≤K) | Ziraat 975 (1.000 brüt − 25 komisyon), Kuruluş 400 | — | — | ✓ | ✓ |
+| devir sonucu | — | 'done', Mutabakat yeşil (kırmızı madde []) | 'done', Mutabakat yeşil | ✓ | ✓ |
+| iz satırları (yeni yıl) | — | account_entries [in 800, in 400, out 100] devir_role 'pos'; kart plan_entries [300 (iz, opening 0), 0 (açılış, opening 1)] | aynı | ✓ | ✓ |
+| Ocak 108 Borç (DERS 59 b) | — | 1.502,50 (brüt 800 + 300 + 400 + iade komisyonu iadesinin ters satırı 2,50) | aynı | ✓ | ✓ |
+| Ocak 108 Alacak | — | 100 (iade) + 27,50 (≤K komisyon ters satırı) + 1.375 (Ocak aktarımı) | aynı | ✓ | ✓ |
+| 102 / 108 Ocak bakiyesi | Ocak aktarımından sonra | = devirsiz | = devirsiz | ✓ | ✓ |
+| 653 (DERS 59 c) | Ocak 653 hareketi (ödeme kuruluşunun aktarım komisyonu) | yeni yıl defterinin bütün 653'ü = devirsiz Ocak 653 | aynı | ✓ | ✓ |
+| Alt Hesap Mizanı 102.NN / 108.NN | | = devirsiz | = devirsiz | ✓ | ✓ |
+| Banka › POS bekleyen net | | = devirsiz | = devirsiz | ✓ | ✓ |
+| Cari Listesi / cari kartı / Cari Ekstre 'Dönem Sonu' / taksit kartı Ödenen-Kalan / Alacak Yaşlandırma / Ocak Cari Bazında Tahsilat (DERS 59 e / f) | | = devirsiz | = devirsiz | ✓ | ✓ |
+| 'Asıl POS İşlemi' (İade önerisi) | 30.12 satışı, brüt 800, kalan 700 | aynı satır; 01.12 satışı (K'den önce bankaya geçmiş) budanmış → listede yalnız 30.12 | aynı | ✓ | ✓ |
+| Geri Al → eski yıl AYNEN → yeniden devir (takas; saat 02.01, valörden önce) | — | ilk takas 'done', Ocak 108 [borç 1.502,50, bakiye 1.375], 3 iz; Geri Al 'done' → veri özeti devir öncesiyle AYNI, iz 0; yeniden takas 'done' → 108 aynı, 3 iz (iki kez taşınmaz), Mutabakat yeşil | (takas tek seçenekle) | ✓ | ✓ |
+| taşınamayan alt durum (15.10 taksitli 1.200 kısmi aktarım + 30.12 fatura peşini POS 600) | — | ön izleme 'pos-bekleyen-kismi' DURDURUR (cümle § 9) | | ✓ | ✓ |
+Not: ödeme kuruluşunun ≤K komisyonu 0 (komisyon aktarımda yazılır) → ters satırı yok; banka POS'unun ters satırı (B 519 / A 108.POS) ≤K komisyon 25'in brüt yönleri: satış 20 + kart 7,50 (alacak) ve iade komisyonu iadesi 2,50 (borç).
+
+## 5. X.4 SATIRLARI (TUR 9 X.4 + bu turun ekleri)
+| # | satır | durum | test |
+|---|---|---|---|
+| 1 | kısmi aktarım (taksitli satışın bir kalemi ≤K bankaya geçmiş) | bu sürümde TAŞINMAZ → daraltılmış durdurma 'pos-bekleyen-kismi' (neden 'kismi-aktarim') | devir-kta-x-pos 3. describe |
+| 2 | iade (K günü iadesi) | iz ters yön (out 100), iade komisyonu iadesi ters satırla | 1./2. describe |
+| 3 | taksit kartı POS tahsilatı | kart iz satırı (opening 0) + kart açılışı iz kadar az (300 − 300 = 0); kart Ödenen / Kalan devirsizle aynı | 1./2. describe |
+| 4 | banka POS'u + ödeme kuruluşu aynı dosyada | ikisi de; kuruluşun ters satırı 0 | 1./2. describe |
+| 5 | fatura peşini POS | bu sürümde TAŞINMAZ → 'pos-bekleyen-kismi' (neden 'fatura-pesini'; aşağıda BAŞ MİMAR KARARI GEREKİYOR) | 3. describe |
+| 6 | Devri Yenile (takas) — POS satırı iki kez taşınmaz | Geri Al → yeniden devir ile denendi (3 iz, 108 aynı). Devri Yenile'nin KENDİSİ denenmedi → 'SONRAKİ DEVİR TURUNA' (D4c TUR 2 notu) | 4. describe |
+| 7 | v2.5.1'in GERÇEK koduyla üretilmiş veri | `git worktree add --detach /dev/shm/kta-x-v251 v2.5.1` (2525b2f98), o kodun sunucusu çalıştırılıp AYNI dünya kendi API'sinden girildi (test/fixtures/kta-x-v251/uret.mjs.txt); v2.5.1'in Mutabakat'ı yeşil; bu sürüm açınca göç zinciri koşar (54 → bu sürüm); kabulün 11 sınaması aynen yeşil | 2. describe |
+| 8 | Geri Al → eski yıl AYNEN → yeniden devir | yukarıda | 4. describe |
+| 9 | iki devir seçeneği | borc-alacak + sadece-bakiye | 1./2. describe |
+| 10 | kayıt tahsilatı / stok satışı / Banka Fişi / Onarım Bekliyor / asıl işlemi yok POS | 'pos-bekleyen-kismi' nedenleri (kod yolu var; SINAMASI YOK — DENENMEYEN) | — |
+
+## 6. S1 OKUYUCU TABLOSU (okuyucu · satır · iz nasıl sayılıyor · test)
+| okuyucu | satır | iz nasıl | test |
+|---|---|---|---|
+| Cari Listesi (routes/accounts.mjs liste toplamı) | account_entries devir_role 'pos'; devir kartının iz satırı (opening 0, tarih < kart açılış satırı) | devirIz'e eklenir → toplamdan düşülür (0) | kta-x 'cari okuyucuları' + M4 |
+| cari kartı / planCredit (lib/accounts.mjs, routes/accounts.mjs) | aynı | posIz yüklemi: borç / alacak 0, `posIz` alanı; planCredit'te iz | kta-x + M5 / M10 |
+| taksit kartı Ödenen / Kalan / kuyruk (lib/accounts.mjs devirPaid, posIz) | kart iz satırı | devirPaid = açılış + Excel izi + POS izi (kartın açılışı iz kadar az yazıldığı için toplam tek sayım); kart satırında borç / alacak 0 | kta-x (kart [300,0],[0,1]) + M6 / M10 |
+| Cari Ekstre (account-lines) | account_entries | devirRole → iz 0 | kta-x ekstre 'Dönem Sonu' |
+| Alacak Yaşlandırma (receivable-aging) | account_entries devir_role 'pos' | özet satırı sayılmaz (summaryLast dışı), tutar 0 | kta-x + M7 |
+| Cari Bazında Tahsilat / grup tahsilatı (account-collections) | account_entries, plan_entries | dosya DEĞİŞMEDİ — okuyucu devir_run dolu satırları zaten dönem tahsilatından dışlar (S-UZ-1, D4a tur 1); iz satırı devir_run taşıdığı için kendiliğinden 0 (yeni yıl dosyasında 2026 dönemi seçilse de) | kta-x 'Ocak tahsilatı' |
+| kayıt tahsilatı (insight/case-collections) | account_entries devir_role 'pos'; devir_run'lı plan_entries | sorgudan dışlanır (kolon korumalı) | SINAMASI YOK (dünyada dosyaya bağlı cari yok) — DENENMEYEN |
+| obligation-input (kuyruk rolü) | — | dosya DEĞİŞMEDİ: kuyruğun girdisi lib/accounts satırlarından (iz 0) gelir | kta-x (kart kuyruğu Kalan) |
+| Ana Defter (routes/ledger.mjs rows) | iz satırları | `devir-pos:<id>` maddesi K+1: B 108.POS brüt / A 519 (iade ters); ≤K komisyonu K+1'e, karşılık 519 | kta-x Ocak 108 + M1 / M2 / M3 / M11 / M12 |
+| Ana Defter devirPlans devirDate | kart iz satırı | devir tarihi yalnız açılış satırından (opening = 1) | SINAMASI YOK (carisiz kartta görünür) — DENENMEYEN |
+| Alt Hesap Mizanı (bank/accounts subTrialData) | iz | 108.POS açılışı K+1 = K bakiyesi | kta-x altHesap |
+| Mutabakat 519 (integrity) | iz | 519 beklenenine brüt − sigma | kta-x Mutabakat + M8 |
+| Mutabakat pos:source (bank/pos.mjs) | — | DEĞİŞMEDİ: kaynak satırı (iz) yeni yılda duruyor → pos:source kendiliğinden tutar | kta-x Mutabakat yeşil |
+| POS komisyonu (pos-commission) | ≤K komisyon | devir tabanı: kayıt tutuluyorsa komisyon K+1'de 519 karşılıklı | kta-x 653 + M3 |
+
+## 7. DEVİR NEDEN DURDU
+KALDIRILAN İLETİ 'pos-bekleyen' (taban fdc1f9dd8, server/lib/devir/iletiler.mjs; ön izleme örneği taban kırmızısından AYNEN — docs/kanit/2026-12-09/kta-x-kirmizi/taban-on-izleme-pos-temel-UTC.txt):
+- Başlık: "Bankaya Geçmemiş POS Tahsilatı Var"
+- Ne oldu: "Devir için son işlem tarihinde (31.12.2026) bankaya geçmemiş POS tahsilatı var: Ziraat POS 780,00 TL."
+- Neden: "Bekleyen POS tahsilatının yeni yıla açılışı programın bu sürümünde henüz yazılamıyor; devredilirse bankaya geçiş yeni yılda yanlış bakiye üretir, bu yüzden devir duruyor." (başlatma reddinde "… bu yüzden devir başlatılmadı.")
+- Ne yapmalı: "Banka › POS'ta valörü 31.12.2026 ya da öncesi olan bütün POS tahsilatlarının bankaya geçişini işleyin." · "Valörü 31.12.2026 tarihinden sonra olan (bankaya yeni yılda geçecek) tahsilat varsa bu sürümde devir yapılamaz; destek ekibine başvurun." · "Bekleyen tahsilat kalmayınca Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın."
+- Nereye: "Banka › POS"; güvence "Verileriniz değişmedi".
+EKLENEN İLETİ 'pos-bekleyen-kismi' (yalnız bu sürümde taşınamayan alt durumda; ön izleme DURDURUR + başlatma reddi aynı seçimle). Testteki gerçek çıktı (3. describe):
+- Başlık: "Bankaya Geçmemiş POS Tahsilatı Yeni Yıla Taşınamıyor"
+- Ne oldu: "Devir için son işlem tarihinde (31.12.2026) bankaya geçmemiş POS tahsilatlarından biri yeni yıla taşınamıyor — Ziraat POS: 15.10.2026 tarihli 1.200,00 TL tahsilat taksitli ve taksitlerinin bir kısmı son işlem tarihinde ya da öncesinde bankaya geçmiş; 30.12.2026 tarihli 600,00 TL tahsilat bir faturanın peşin tahsilatı olarak alınmış; bu tür yeni yıla bu sürümde taşınamıyor"
+- Neden: "Bankaya geçmemiş POS tahsilatı yeni yıla POS kaydıyla birlikte açılır; bu tahsilatların türü programın bu sürümünde yeni yıla taşınamadığı için devredilirse yeni yıldaki banka aktarımı yanlış bakiye üretir, bu yüzden devir duruyor." (bakiye tutmazlığında: "… POS hesabındaki bakiyesi bekleyen kayıtlarla tutmadığı için …"; başlatma reddinde "başlatılmadı")
+- Ne yapmalı (nedene göre): "Taksitlerinin bir kısmı bankaya geçmiş tahsilat için: kalan taksitler bankaya geçene kadar devri bekletin ya da destek ekibine başvurun" · "Kayıt tahsilatından, stok satışından ya da Banka Fişi'nden alınmış POS tahsilatı için: valörü son işlem tarihinde ya da öncesindeyse bankaya geçişini işleyin; değilse destek ekibine başvurun" · "Faturanın peşin tahsilatı olarak alınmış POS tahsilatı için: tahsilat bankaya geçene (valör gününe) kadar devri bekletin ya da destek ekibine başvurun" · "Banka › POS'ta Onarım Bekliyor ya da asıl işlemi bulunamayan kaydı düzeltin (Mutabakat Testi'nin POS maddesi yol gösterir)" · "Sonra Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın."
+- Nereye: "Banka › POS"; güvence "Verileriniz değişmedi." İç kod / İngilizce / undefined / NaN yok (test denetler).
+Bakiye tutmazlığı satırı (nedensiz): "<POS adı>: POS hesabının bakiyesi X TL, bekleyen tahsilatların neti ise Y TL; aradaki fark bir POS tahsilatına bağlı değil" (ör. 108.POS'a elle Banka Fişi). Sınaması yok — DENENMEYEN.
+
+## 8. BEKÇİ
+| dosya | fark (taban fdc1f9dd8 → uç) |
+|---|---|
+| server/lib/bank/repair.mjs | DEĞİŞMEDİ (`git diff` boş) |
+| server/lib/bank/pos.mjs | DEĞİŞMEDİ (`git diff` boş) — pos:source izi yeni yılda kaynak satırı durduğu için kendiliğinden tutar |
+| server/lib/integrity.mjs | yalnız şu bloklar: (1) `import { devirPosTraceOf } from "./bank/pos-commission.mjs";` (2) `import { DEVIR_YEARS_KEY, devirBaseOf } from "./devir/kurallar.mjs";` (3) açılış 519 denetiminde: `const posTrace = devirPosTraceOf(store, devirBaseOf(store.setting?.(DEVIR_YEARS_KEY, "") \|\| ""));` + `if (posTrace.sales.size) want[519] -= posTrace.grossMinor - posTrace.sigmaMinor;` (+ 2 satır yorum). Devirsiz dosyada taban yok → 0. |
+| server/lib/general-ledger.mjs | DEĞİŞMEDİ (grup kuralı izni kullanılmadı — § 2) |
+| server/lib/migrations.mjs | DEĞİŞMEDİ (§ GÖÇ) |
+
+## 9. GÖÇ
+Göç YAZILMADI (göçsüz yol yetti): devir_run (account_entries / plan_entries / fin_events) ve devir_role (account_entries, göç 62) kolonları tabanda zaten var; iz işareti bu kolonlarla. Göç 64 boş kaldı (KTA-HAZIR'ın 65'i ile çakışma yok). v2.5.1 verisi (şema 54) açılışta bu sürümün göç zinciriyle yükseldi (2. describe, `PRAGMA user_version` > 54).
