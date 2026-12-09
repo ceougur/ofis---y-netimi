@@ -3,7 +3,7 @@
 Taban: t252-d2b = fdc1f9dd8 (doğrulandı: `git log --oneline -1` → fdc1f9dd8 "2.5.2: DALGA 2 birleşimi adayı …"). Yedek dalı: claude/ajan-252-kta-hazir.
 Ortam (başlangıç 09.12 ~14:22 UTC): yük 2,01 / 4 çekirdek, bellek boş 15 GB, disk boş 53 GB.
 
-SÜREN KOŞU: hız AB (UTC; eski → yeni; ölçüm kilidi ÖZEL; betik docs/kanit/2026-12-09/kta-hazir-hiz/; çıktı not defteri kta-hazir/hiz/hiz-ab.out.txt) — 09.12 ~15:12 UTC (makine saati) başladı.
+SÜREN KOŞU: hız BA (UTC; yeni → eski; ölçüm kilidi ÖZEL; çıktı not defteri kta-hazir/hiz/hiz-ba.out.txt) — 09.12 ~16:06 UTC başladı. AB bitti (kanıt commit'li).
 Biten: komşu p1 UTC 958/959 — banka-210-gg-kapi SIGKILL (OOM: koordinatör bildirimi, ~14:58–15:01 UTC bellek yetersizliği) → yeniden koşulacak.
 Kaynak daraltması (koordinatör 09.12 ~15:00): /dev/shm'de en çok BİR eski kod kopyası — v2.5.1 kopyası silindi (fikstür commit'li; yeniden üretim `git archive v2.5.1`).
 
