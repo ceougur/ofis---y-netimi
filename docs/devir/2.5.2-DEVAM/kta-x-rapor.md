@@ -3,7 +3,7 @@
 Taban: t252-d2b = fdc1f9dd8 (doğrulandı: `git log --oneline -1` → fdc1f9dd8 "2.5.2: DALGA 2 birleşimi adayı …"). Yedek dalı: claude/ajan-252-kta-x.
 Ortam (başlangıç 09.12 ~14:40 UTC): Yük 2,01 / 4 çekirdek, bellek boş 15 GB, disk boş 53 GB.
 
-SÜREN KOŞU: KOMŞU parça 1/3 (kta-x-komsu-1, başlangıç 15:00 UTC, kanıt docs/kanit/2026-12-09/kta-x-komsu/) — parça 2 ve 3 sırayla; 15:00 OOM'unda iki dosya SIGKILL (yeniden koşulacak).
+SÜREN KOŞU: (16:2x UTC) M14 mutantı (valör günü açılış) iki TZ — mut3-cikti; son yeşil + komşu yeniden koşuları iki TZ (kanıt docs/kanit/2026-12-09/kta-x-yesil, kta-x-komsu-yeniden). Sırada: komşu İstanbul (3 parça), devirsiz eşdeğerlik, kâhin cari / defter taban ↔ yeni iki TZ, HIZ ABBA.
 
 ## 0. NASIL BOZULUR (testten ÖNCE yazıldı — görev metni listesi + TUR 9 X.4)
 | # | bozma | beklenen (karar S-D4A11-2 = A) | test |
@@ -35,7 +35,7 @@ SÜREN KOŞU: KOMŞU parça 1/3 (kta-x-komsu-1, başlangıç 15:00 UTC, kanıt d
 | Devri Başlat (kuru koşu / takas) | 409 'pos-bekleyen' reddi | 'done' | iki seçenekte ('borc-alacak', 'sadece-bakiye') ve takasta |
 | Yeni yıl Yevmiye / Ana Defter (K+1 = 01.01) | (devir yapılamıyordu) | her bekleyen POS kaydı için 'Devir Açılışı' maddesi "Devir · Bankaya Geçmemiş POS Tahsilatı / İadesi": B 108.POS brüt / A 519 (iade ters); ≤K satış günü komisyonu için B 519 / A 108.POS | Ocak 108 Borç 1.502,50 (800 + 300 + 400 + iade komisyonu iadesinin tersi 2,50), Alacak 100 + 27,50 + Ocak aktarımı 1.375 → Ocak sonu 108 = 0 |
 | Yeni yıl 108.POS (Alt Hesap Mizanı) K+1 bakiyesi | — | = K defter bakiyesi (net): banka POS'u 975, ödeme kuruluşu 400 | Ocak aktarımından sonra 102 / 108 / 653 / Alt Hesap = devirsiz dosya |
-| Yeni yıl 653 | — | ≤K komisyonu yeniden gidere YAZILMAZ; Ocak 653 = devirsizin Ocak 653'ü (ödeme kuruluşunun aktarım komisyonu) | |
+| Yeni yıl 653 | — | ≤K komisyonu yeniden gidere YAZILMAZ; Ocak 653 = devirsizin Ocak 653'ü (ödeme kuruluşunun KDV'li komisyonu aktarımda sağlayıcı carisinden kesilir, gideri sağlayıcının faturasıyla — aktarım günü 653'e yazılmaz; e2e'de yeni yıl 653 = 0 okundu) | |
 | Cari Listesi / cari kartı / Cari Ekstre / taksit kartı / Alacak Yaşlandırma / Cari Bazında Tahsilat (Ocak) | — | POS izi (≤K tarihli, yeni yılda kalan modül satırı) TUTAR SAYILMAZ (0); sayılar devirsizle AYNI | carinin bakiyesi, kartın Ödenen / Kalan'ı, yaşlandırma dilimleri, Ocak tahsilatı devirli = devirsiz |
 | Banka › POS (bekleyen, 'Asıl POS İşlemi' önerisi) | — | K'de bekleyen satış yeni yılda da bekleyen listede ve İade'nin asıl işlem önerisinde (kalan 700); K'den önce bankaya geçmiş satış budanır (bugünkü gibi) | |
 | Mutabakat Testi (yeni yıl) | — | yeşil; 519 beklenenine POS izinin açılışı eklenir | |
@@ -89,7 +89,7 @@ Dünya (her iki veri kaynağında AYNI): Ziraat POS (banka, komisyon satışta %
 | Ocak 108 Borç (DERS 59 b) | — | 1.502,50 (brüt 800 + 300 + 400 + iade komisyonu iadesinin ters satırı 2,50) | aynı | ✓ | ✓ |
 | Ocak 108 Alacak | — | 100 (iade) + 27,50 (≤K komisyon ters satırı) + 1.375 (Ocak aktarımı) | aynı | ✓ | ✓ |
 | 102 / 108 Ocak bakiyesi | Ocak aktarımından sonra | = devirsiz | = devirsiz | ✓ | ✓ |
-| 653 (DERS 59 c) | Ocak 653 hareketi (ödeme kuruluşunun aktarım komisyonu) | yeni yıl defterinin bütün 653'ü = devirsiz Ocak 653 | aynı | ✓ | ✓ |
+| 653 (DERS 59 c) | Ocak 653 hareketi (bu dünyada aktarım günü 653 yazılmaz — KDV'li kuruluş komisyonu sağlayıcı faturasıyla) | yeni yıl defterinin bütün 653'ü = devirsiz Ocak 653 | aynı | ✓ | ✓ |
 | Alt Hesap Mizanı 102.NN / 108.NN | | = devirsiz | = devirsiz | ✓ | ✓ |
 | Banka › POS bekleyen net | | = devirsiz | = devirsiz | ✓ | ✓ |
 | Cari Listesi / cari kartı / Cari Ekstre 'Dönem Sonu' / taksit kartı Ödenen-Kalan / Alacak Yaşlandırma / Ocak Cari Bazında Tahsilat (DERS 59 e / f) | | = devirsiz | = devirsiz | ✓ | ✓ |
@@ -156,3 +156,40 @@ Bakiye tutmazlığı satırı (nedensiz): "<POS adı>: POS hesabının bakiyesi 
 
 ## 9. GÖÇ
 Göç YAZILMADI (göçsüz yol yetti): devir_run (account_entries / plan_entries / fin_events) ve devir_role (account_entries, göç 62) kolonları tabanda zaten var; iz işareti bu kolonlarla. Göç 64 boş kaldı (KTA-HAZIR'ın 65'i ile çakışma yok). v2.5.1 verisi (şema 54) açılışta bu sürümün göç zinciriyle yükseldi (2. describe, `PRAGMA user_version` > 54).
+
+## 10. DERS 59 — HANGİ YANLIŞ KOD BU TESTLERİ GEÇERDİ? (yazılı yanıt; veri ayırt edici seçildi)
+| yanlış yol | kabul testinde (test/devir-kta-x-pos) neden kırmızı | e2e'de (senaryo-kta-x-pos-devir-252) | mutant |
+|---|---|---|---|
+| (a) 'pos-bekleyen' durdurmasını koruyan kod (taban) | kuru koşu / takas 409 (neden 'pos-bekleyen') | Ön Denetim'de 'Bankaya Geçmemiş POS Tahsilatı Var' (1 durduran), İleri pasif | taban kırmızısı (§ 3) |
+| (b) Kararın öbür seçeneği B: 108.POS açılışı NET tek satır | bakiyeler aynı ama Ocak 108 Borç net 1.375 ≠ brüt 1.502,50 — veri komisyonlu banka POS'u + komisyonsuz (aktarımda) ödeme kuruluşu + iade birlikte, yani net ile brüt her POS'ta ayrışır | Ocak 108 Borç 1.180 ≠ brüt 1.200 | M1 (öldü, iki TZ) |
+| (c) ≤K komisyonunu yeni yılda ikinci kez gidere yazan kod | yeni yıl 653 ≠ devirsiz Ocak 653; devir denetimi (519 / 6-7 sınıfı) kuru koşuyu durdurur | yeni yıl 653 ≠ 0 | M3 |
+| (d) ters satırı unutan kod | 108.POS K+1 bakiyesi brüt → devir denetimi ve Mutabakat kırmızı | — | M2 |
+| (e) izi cari bakiyesinde / kartta / yaşlandırmada sayan okuyucu | Cari Listesi / kart / ekstre / yaşlandırma devirsizden 800 (kartta 300) farklı; Mutabakat 120 farkı | cari bakiyesi 3.800 ≠ 3.000 | M4, M5, M6, M7 |
+| (f) izi tahsilat raporunda sayan | Ocak Cari Bazında Tahsilat devirsizden 800 fazla | — | M10 |
+| (g) açılışı K günü (ya da vade / valör günü) yazan | 'Yeni Yılda Kesim Günü ve Öncesi Tarihli Ana Defter Maddesi Yok' değişmezi kuru koşuyu durdurur; valör günü (04.01) yazan: Ocak 1–3 arası 108 bakiyesi ve devir denetimi farklı | Ocak mizanı K+1'den okunur | M11 |
+| (h) iz satırını budayan kod | yeni yılda iz yok, POS bekleyen 0, 'Asıl POS İşlemi' satırı yok | POS İşlemleri'nde 30.12 satırları yok, POS Bekleyen 0 | M12 |
+| (i) devir POS satırını 'Devir Açılışı (Net)' grubuna katan kod | devir denetimi 108.01 farkı (hesap bazında devirli ≠ devirsiz) | — | M13 |
+| (j) taşınamayan alt durumu sessizce taşıyan kod | 3. describe: 'pos-bekleyen-kismi' maddesi yok | — | M9 |
+AYIRT EDEMEDİĞİ: (1) kayıt tahsilatı / stok satışı / Banka Fişi / Onarım Bekliyor / asıl işlemi yok nedenleri ve bakiye tutmazlığı satırı ayrı ayrı sınanmadı (DENENMEYEN); (2) Devri Yenile'nin kendisi (D4c TUR 2 notu).
+
+## 11. MUTANT TABLOSU (13 mutant × iki TZ, son test dosyası — 25 sınama; kanıt docs/kanit/2026-12-09/kta-x-mutant2/)
+Komut: `MUT_TZ=<TZ> bash /root/destek-ortam/yuk-kilit.sh timeout -k 5 1500 python3 -I mutant2.py <kök> mut-kod mut2-cikti` (betik kanıt klasöründe; her mutant ayrı disk kopyasında — git worktree — uygulanır, test koşulur, geri alınır; kopya iş bitince `git worktree remove` ile kaldırıldı).
+| mutant | dosya | ne bozuldu | UTC (pass / fail / iptal) | İstanbul | öldüren sınama / neden |
+|---|---|---|---|---|---|
+| M1-B-net | routes/ledger.mjs | açılış brüt yerine NET, ters satır yok (seçenek B) | 20 / 5 / 0 | 20 / 5 / 0 | 'iz satırları … K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)' — Ocak 108 Borç beklenenden farklı |
+| M2-ters-satir-yok | routes/ledger.mjs | ≤K komisyon ters satırı yok | 2 / 1 / 22 | 2 / 1 / 22 | devirliKur: 'Devir Denetimi Tutmadı' — 108.01 hesap bazında devirli ≠ devirsiz + Mutabakat (Yeni Yıl) |
+| M3-komisyon-iki-kez | routes/ledger.mjs | ≤K komisyonu yeni yılda 653'e de | 2 / 1 / 22 | 2 / 1 / 22 | 'Devir Denetimi Tutmadı' — 519 ve 6/7 sınıfı farkı |
+| M4-liste-izi-sayar | routes/accounts.mjs | Cari Listesi izi tutar sayar | 2 / 1 / 22 | 2 / 1 / 22 | 'Devir Denetimi Tutmadı' — Mutabakat 120: beklenen 20.100, bulunan 21.200 |
+| M5-kart-izi-sayar | lib/accounts.mjs | kart iz satırı tutar sayılır | 21 / 4 / 0 | 21 / 4 / 0 | 'cari okuyucuları izi 0 sayar' |
+| M6-kart-acilisi-azalmaz | devir/apply.mjs | kart açılışından iz düşülmez | 17 / 8 / 0 | 17 / 8 / 0 | 'iz satırları …' (kart plan_entries) + okuyucular |
+| M7-yaslandirma-ozet | receivable-aging.mjs | iz özet satırı sayılır | 21 / 4 / 0 | 21 / 4 / 0 | 'cari okuyucuları izi 0 sayar' (Alacak Yaşlandırma) |
+| M8-mutabakat-519 | integrity.mjs | 519 beklenenine iz eklenmez | 2 / 1 / 22 | 2 / 1 / 22 | 'Devir Denetimi Tutmadı' — Mutabakat Açılış Karşılığı (519) |
+| M9-desteklenmeyen-durdurmaz | devir/preflight.mjs | taşınamayan alt durum durdurmaz | 24 / 1 / 0 | 24 / 1 / 0 | 'ön izleme DURDURUR: pos-bekleyen-kismi' — durdurur [] |
+| M10-tahsilat-izi-sayar | lib/accounts.mjs | izi tahsilat sayar | 21 / 4 / 0 | 21 / 4 / 0 | 'cari okuyucuları izi 0 sayar' (Ocak tahsilatı / Ödenen) |
+| M11-K-gunu-acilis | routes/ledger.mjs | açılış K+1 yerine K günü | 2 / 1 / 22 | 2 / 1 / 22 | 'Devir Denetimi Tutmadı' — 108.01 + Mutabakat |
+| M12-iz-budanir | devir/apply.mjs | iz satırı budanır (keepPosTrace yok) | 2 / 1 / 22 | 2 / 1 / 22 | 'Devir Denetimi Tutmadı' — 108.01 + Mutabakat |
+| M13-iz-devir-net-grubuna | routes/ledger.mjs | devir POS satırı row.devir alır ('Devir Açılışı (Net)' grubuna) | 2 / 1 / 22 | 2 / 1 / 22 | 'Devir Denetimi Tutmadı' — 108.01 hesap bazında devirli ≠ devirsiz |
+SONUÇ: 26 / 26 öldü (yaşayan yok). 'İptal 22' olanlarda programın kendi devir denetimi kuru koşuyu durdurdu (before kancası) — öldüren neden AÇIK Türkçe 'Devir Denetimi Tutmadı' cümlesi, sözdizimi / çökme değil (ham çıktı okundu — ders 38).
+
+## 12. YEŞİL — SON HÂLİYLE (iki TZ, temiz ağaç)
+(§ 3 tablosunun 'SEN' satırları — aşağıda doldurulur)
