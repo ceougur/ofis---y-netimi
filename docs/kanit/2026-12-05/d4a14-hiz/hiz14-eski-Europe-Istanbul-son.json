@@ -1,0 +1,413 @@
+{
+ "load": "1.21 1.35 1.68",
+ "drafts": 424,
+ "failed": 0,
+ "olcum": {
+  "devirsiz-alacakYaslandirma": {
+   "status": 200,
+   "ms": [
+    10582,
+    1656,
+    1793
+   ],
+   "medyan": 1793,
+   "donguEnCok": 1655,
+   "ozet": "ae71810e75ff5eb5",
+   "satir": 200,
+   "url": "/api/workspace/report-center/alacak-yaslandirma"
+  },
+  "devirsiz-nakitAkisi": {
+   "status": 200,
+   "ms": [
+    3591,
+    3021,
+    3327
+   ],
+   "medyan": 3327,
+   "donguEnCok": 3223,
+   "ozet": "a8472709f5a6bfac",
+   "satir": 270,
+   "url": "/api/workspace/overview/nakit-akisi"
+  },
+  "devirsiz-genelBakis": {
+   "status": 200,
+   "ms": [
+    1705,
+    110,
+    106
+   ],
+   "medyan": 110,
+   "donguEnCok": 1704,
+   "ozet": "8ab25614a7a78741",
+   "satir": null,
+   "url": "/api/workspace/overview"
+  },
+  "devirli-alacakYaslandirma": {
+   "status": 200,
+   "ms": [
+    1244,
+    1280,
+    1198
+   ],
+   "medyan": 1244,
+   "donguEnCok": 1244,
+   "ozet": "fd9ee2aff70307df",
+   "satir": 200,
+   "url": "/api/workspace/report-center/alacak-yaslandirma"
+  },
+  "devirli-nakitAkisi": {
+   "status": 200,
+   "ms": [
+    1990,
+    2210,
+    2108
+   ],
+   "medyan": 2108,
+   "donguEnCok": 1968,
+   "ozet": "2292c077765d3c17",
+   "satir": 270,
+   "url": "/api/workspace/overview/nakit-akisi"
+  },
+  "devirli-genelBakis": {
+   "status": 200,
+   "ms": [
+    672,
+    40,
+    35
+   ],
+   "medyan": 40,
+   "donguEnCok": 671,
+   "ozet": "c58afdd1d4b3106a",
+   "satir": null,
+   "url": "/api/workspace/overview"
+  },
+  "devirli-cariTuru": {
+   "status": 409,
+   "ms": [
+    3
+   ],
+   "donguEnCok": 0,
+   "kod": "devir-account-type"
+  },
+  "devirli-sifirla": {
+   "status": 200,
+   "ms": [
+    638
+   ],
+   "donguEnCok": 0,
+   "kilit": "2026-12-31",
+   "vat": 0,
+   "payment_openings": 0,
+   "vat_invoice_openings": 0
+  }
+ },
+ "mahsup": [
+  {
+   "month": "2021-01",
+   "status": 409
+  },
+  {
+   "month": "2021-02",
+   "status": 409
+  },
+  {
+   "month": "2021-03",
+   "status": 409
+  },
+  {
+   "month": "2021-04",
+   "status": 409
+  },
+  {
+   "month": "2021-05",
+   "status": 409
+  },
+  {
+   "month": "2021-06",
+   "status": 409
+  },
+  {
+   "month": "2021-07",
+   "status": 409
+  },
+  {
+   "month": "2021-08",
+   "status": 409
+  },
+  {
+   "month": "2021-09",
+   "status": 409
+  },
+  {
+   "month": "2021-10",
+   "status": 409
+  },
+  {
+   "month": "2021-11",
+   "status": 409
+  },
+  {
+   "month": "2021-12",
+   "status": 409
+  },
+  {
+   "month": "2022-01",
+   "status": 409
+  },
+  {
+   "month": "2022-02",
+   "status": 409
+  },
+  {
+   "month": "2022-03",
+   "status": 409
+  },
+  {
+   "month": "2022-04",
+   "status": 409
+  },
+  {
+   "month": "2022-05",
+   "status": 409
+  },
+  {
+   "month": "2022-06",
+   "status": 409
+  },
+  {
+   "month": "2022-07",
+   "status": 409
+  },
+  {
+   "month": "2022-08",
+   "status": 409
+  },
+  {
+   "month": "2022-09",
+   "status": 409
+  },
+  {
+   "month": "2022-10",
+   "status": 200
+  },
+  {
+   "month": "2022-11",
+   "status": 200
+  },
+  {
+   "month": "2022-12",
+   "status": 200
+  },
+  {
+   "month": "2023-01",
+   "status": 200
+  },
+  {
+   "month": "2023-02",
+   "status": 200
+  },
+  {
+   "month": "2023-03",
+   "status": 200
+  },
+  {
+   "month": "2023-04",
+   "status": 200
+  },
+  {
+   "month": "2023-05",
+   "status": 200
+  },
+  {
+   "month": "2023-06",
+   "status": 200
+  },
+  {
+   "month": "2023-07",
+   "status": 200
+  },
+  {
+   "month": "2023-08",
+   "status": 200
+  },
+  {
+   "month": "2023-09",
+   "status": 200
+  },
+  {
+   "month": "2023-10",
+   "status": 200
+  },
+  {
+   "month": "2023-11",
+   "status": 200
+  },
+  {
+   "month": "2023-12",
+   "status": 200
+  },
+  {
+   "month": "2024-01",
+   "status": 200
+  },
+  {
+   "month": "2024-02",
+   "status": 200
+  },
+  {
+   "month": "2024-03",
+   "status": 200
+  },
+  {
+   "month": "2024-04",
+   "status": 200
+  },
+  {
+   "month": "2024-05",
+   "status": 200
+  },
+  {
+   "month": "2024-06",
+   "status": 200
+  },
+  {
+   "month": "2024-07",
+   "status": 200
+  },
+  {
+   "month": "2024-08",
+   "status": 200
+  },
+  {
+   "month": "2024-09",
+   "status": 200
+  },
+  {
+   "month": "2024-10",
+   "status": 200
+  },
+  {
+   "month": "2024-11",
+   "status": 200
+  },
+  {
+   "month": "2024-12",
+   "status": 200
+  },
+  {
+   "month": "2025-01",
+   "status": 200
+  },
+  {
+   "month": "2025-02",
+   "status": 200
+  },
+  {
+   "month": "2025-03",
+   "status": 200
+  },
+  {
+   "month": "2025-04",
+   "status": 200
+  },
+  {
+   "month": "2025-05",
+   "status": 200
+  },
+  {
+   "month": "2025-06",
+   "status": 200
+  },
+  {
+   "month": "2025-07",
+   "status": 200
+  },
+  {
+   "month": "2025-08",
+   "status": 200
+  },
+  {
+   "month": "2025-09",
+   "status": 200
+  },
+  {
+   "month": "2025-10",
+   "status": 200
+  },
+  {
+   "month": "2025-11",
+   "status": 200
+  },
+  {
+   "month": "2025-12",
+   "status": 200
+  },
+  {
+   "month": "2026-01",
+   "status": 200
+  },
+  {
+   "month": "2026-02",
+   "status": 200
+  },
+  {
+   "month": "2026-03",
+   "status": 200
+  },
+  {
+   "month": "2026-04",
+   "status": 200
+  },
+  {
+   "month": "2026-05",
+   "status": 200
+  },
+  {
+   "month": "2026-06",
+   "status": 200
+  },
+  {
+   "month": "2026-07",
+   "status": 200
+  },
+  {
+   "month": "2026-08",
+   "status": 200
+  },
+  {
+   "month": "2026-09",
+   "status": 200
+  },
+  {
+   "month": "2026-10",
+   "status": 200
+  },
+  {
+   "month": "2026-11",
+   "status": 200
+  },
+  {
+   "month": "2026-12",
+   "status": 200
+  }
+ ],
+ "onIzleme2Ms": 14607,
+ "onIzleme2State": "done",
+ "onIzleme2Durdurur": [],
+ "dryMs": 43479,
+ "dryState": "done",
+ "dryKirmizi": [],
+ "onIzleme3Ms": 15463,
+ "onIzleme3State": "done",
+ "onIzleme3Durdurur": [],
+ "takasMs": 47087,
+ "takasState": "done",
+ "takasNedenler": null,
+ "yeniYilMutabakatMs": 2571,
+ "yeniYilMutabakat": {
+  "toplam": 92,
+  "yesil": 92,
+  "kirmizi": []
+ },
+ "loadEnd": "1.27 1.30 1.54"
+}

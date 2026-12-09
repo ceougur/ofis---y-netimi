@@ -1,0 +1,95 @@
+TAP version 13
+# (node:21483) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4c TUR 4 — Devri Yenile'nin takas kesilmesi doğru nedenle
+    # Subtest: 002 — takas kesildi (eski arşiv taşınırken; dosya kullanımı DEĞİL) → yenile:takas-kesildi
+    not ok 1 - 002 — takas kesildi (eski arşiv taşınırken; dosya kullanımı DEĞİL) → yenile:takas-kesildi
+      ---
+      duration_ms: 1936.471639
+      type: 'test'
+      location: '/dev/shm/d4c4-mut/test/devir-d4c4-neden.test.mjs:80:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        [{"kod":"yenile:kilitli-dosya","seviye":"durdurur","baslik":"Devir Dosyası Kullanımda","neOldu":"Yenilemenin son adımında şirketin dosyası ya da arşiv klasörü başka bir program tarafından kullanıldığı için taşınamadı.","neden":"Dosya kullanımdayken arşiv ve yeni yıl birlikte değiştirilemez.","neYapmali":["Şirketin klasörünü açık tutan programları (yedekleme, eşitleme, virüs tarayıcı) kapatın.","Devri Yenile'yi yeniden başlatın."],"nereye":{"ekran":"Yönetim › Yıl Sonu Devri","hedef":"devir:wizard"},"git":{"ekran":"Yönetim › Yıl Sonu Devri","hedef":"devir:wizard"},"metin":"Yenilemenin son adımın
+        + actual - expected
+        
+        + 'yenile:kilitli-dosya'
+        - 'yenile:takas-kesildi'
+                  ^
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'yenile:takas-kesildi'
+      actual: 'yenile:kilitli-dosya'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4c4-mut/test/devir-d4c4-neden.test.mjs:84:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: 002 — dosya gerçekten kullanımda (EPERM; yeniden denemeden sonra) → yenile:kilitli-dosya
+    ok 2 - 002 — dosya gerçekten kullanımda (EPERM; yeniden denemeden sonra) → yenile:kilitli-dosya
+      ---
+      duration_ms: 3268.74689
+      type: 'test'
+      ...
+# (node:21483) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21483) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 001 — bekleyen başka bir 001 hazırlığı varken → yenile:bekleyen-hazirlik
+    not ok 3 - 001 — bekleyen başka bir 001 hazırlığı varken → yenile:bekleyen-hazirlik
+      ---
+      duration_ms: 2048.233156
+      type: 'test'
+      location: '/dev/shm/d4c4-mut/test/devir-d4c4-neden.test.mjs:91:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        [{"kod":"yenile:kilitli-dosya","seviye":"durdurur","baslik":"Devir Dosyası Kullanımda","neOldu":"Yenilemenin son adımında şirketin dosyası ya da arşiv klasörü başka bir program tarafından kullanıldığı için taşınamadı.","neden":"Dosya kullanımdayken arşiv ve yeni yıl birlikte değiştirilemez.","neYapmali":["Şirketin klasörünü açık tutan programları (yedekleme, eşitleme, virüs tarayıcı) kapatın.","Devri Yenile'yi yeniden başlatın."],"nereye":{"ekran":"Yönetim › Yıl Sonu Devri","hedef":"devir:wizard"},"git":{"ekran":"Yönetim › Yıl Sonu Devri","hedef":"devir:wizard"},"metin":"Yenilemenin son adımın
+        + actual - expected
+        
+        + 'yenile:kilitli-dosya'
+        - 'yenile:bekleyen-hazirlik'
+                  ^
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'yenile:bekleyen-hazirlik'
+      actual: 'yenile:kilitli-dosya'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4c4-mut/test/devir-d4c4-neden.test.mjs:105:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:21483) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 001 — DONMUŞ saatte iki ardışık Devri Yenile: ikisi de biter (çöp klasörü benzersiz)
+    ok 4 - 001 — DONMUŞ saatte iki ardışık Devri Yenile: ikisi de biter (çöp klasörü benzersiz)
+      ---
+      duration_ms: 3572.169122
+      type: 'test'
+      ...
+    1..4
+not ok 1 - D4c TUR 4 — Devri Yenile'nin takas kesilmesi doğru nedenle
+  ---
+  duration_ms: 10826.812634
+  type: 'suite'
+  location: '/dev/shm/d4c4-mut/test/devir-d4c4-neden.test.mjs:75:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 4
+# suites 1
+# pass 2
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11181.406993

@@ -31,7 +31,13 @@
     const can = (HOF.permissionsFull || HOF.user?.permissions || []).includes("system.manage");
     try {
       // 2.5.2 D5 TUR 2: yönetici olmayan kullanıcıya salt okunur arşiv bilgisi ucu (arsiv-bilgi — yalnız görebildiği şirketler; arşiv satırı yazma yetkisi doğurmaz).
-      archives = (await HOF.api(can ? "/api/admin/devir/archives" : "/api/admin/devir/arsiv-bilgi")).archives || [];
+      const yanit = HOF.api(can ? "/api/admin/devir/archives" : "/api/admin/devir/arsiv-bilgi");
+      // 2.5.2 D5 TUR 3: yöneticinin arşiv durumu yanıtı (kökte sonYenile) 001 yenilemesinin açılış bildirimiyle PAYLAŞILIR — ikinci istek açılmaz.
+      if (can) {
+        HOF.devirArsivYaniti = yanit;
+        HOF.emit?.("devir:arsiv-yaniti", yanit);
+      }
+      archives = (await yanit).archives || [];
     } catch {
       archives = [];
     }

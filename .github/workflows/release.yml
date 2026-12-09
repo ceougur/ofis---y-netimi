@@ -126,6 +126,9 @@ jobs:
       - run: npm run test:senaryo-kilit4b2-252
       - run: TZ=Europe/Istanbul npm run test:senaryo-kilit4b3-252
       - run: npm run test:senaryo-d5t2-yenile-252
+      - run: npm run test:senaryo-d5t3-001-252
+      - run: npm run test:senaryo-d5t3-bekleme-252
+      - run: npm run test:senaryo-d5t3-b5-252
       - run: npm run test:senaryo-ui251-gorunum
       - run: npm run test:senaryo-mi1-251
       - run: npm run test:senaryo-mi2-251

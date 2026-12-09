@@ -1,0 +1,32 @@
+{
+  "ad": "d4a14-surucu-muhasebe-Europe_Istanbul",
+  "komut": "node --disable-warning=ExperimentalWarning test/bagimsiz/muhasebe-surucu/kos.mjs",
+  "commit": "56b404a9d34a1f81049cfbd57d395b8ae549b891",
+  "dal": "worktree-agent-ab05874101f8cbaaa",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T16:18:56.070Z",
+  "sure_sn": 1102.2,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 21874,
+    "gecen": 21270,
+    "basarisiz": 162,
+    "iptal": 0,
+    "atlanan": 442
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 162 başarısız, 0 iptal",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/s/464153500745/scratchpad/d4a14/kanit/2026-12-05/d4a14-surucu-muhasebe-Europe_Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ab05874101f8cbaaa",
+  "ham_cikti_sha256": "bf59d2a61fee23ed1b45dda57cc2c8cd02ad02f898d96f0d47793c9ad82a0a41",
+  "ham_cikti_bayt": 215502
+}

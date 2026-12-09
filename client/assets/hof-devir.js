@@ -307,7 +307,57 @@
       return `Dönem kilidi ${gunEki(after)} indirildi.`;
     }
 
-    return { esc, gun, sayi, ASAMALAR, asamaAdi, asamaOrani, yoklamaAraligi, yenileYoklamaAraligi, yonelmeEki, gunEki, saatKadar, HEDEFLER, hedefOf, hedefAdresi, iletiHtml, nedenlerHtml, hataNedenleri, raporHtml, ADIMLAR, ileriDurumu, devirYillari, arsivNotu, geriAlDurumu, yenileDurumu, cakismaHtml, sifirlaKilitCumlesi };
+    // ---------- 2.5.2 D5 TUR 3: Devri Yenile durum alanından (sunucu archives[].yenile, kökte sonYenile; tasarım docs/devir/2.5.2-DEVAM/d5t3-tasarim.md §1–§3) ----------
+    const YENILE_GENEL = "Devri Yenile şu an yapılamaz; sayfayı yenileyip yeniden deneyin.";
+    const YENILE_BAKIM = "Bu şirkette şu an bir devir işlemi sürüyor; bitmesini bekleyin.";
+    /** Devri Yenile düğmesi: yalnız mumkun === true iken açık. Alan yoksa (eski sunucu) bakımda pasif, değilse açık. Kapalıyken görünür cümle + sunucunun dört alanlı nedeni;
+     *  oturum bu şirkette sürüyorsa (durum "suruyor" + is) oturuma dönüş. Neden koduna / şirket koduna bakılmaz; bilinmeyen durum ekranı düşürmez (kapalı + nedeni). */
+    function yenileDugmesi(yenile, { bakim = false } = {}) {
+      if (!yenile || typeof yenile !== "object") return bakim ? { acik: false, cumle: YENILE_BAKIM, neden: null, is: "", durum: "" } : { acik: true, cumle: "", neden: null, is: "", durum: "" };
+      const durum = String(yenile.durum || "");
+      if (yenile.mumkun === true) return { acik: true, cumle: "", neden: null, is: "", durum };
+      const neden = yenile.neden && typeof yenile.neden === "object" ? yenile.neden : null;
+      const baslik = String(neden?.baslik || "").trim().replace(/[.!]+$/, "");
+      return { acik: false, cumle: baslik ? `Devri Yenile: ${baslik}.` : YENILE_GENEL, neden, is: durum === "suruyor" && yenile.is ? String(yenile.is) : "", durum };
+    }
+    /** Yenile işinin sonucu: 001'de (asama yeniden-baslatma-bekliyor ya da sonuc.yenidenBaslatma.gerekli) düzeltilmiş açılışlar program yeniden başlayınca devreye girer — başarı cümlesi o zaman değil. */
+    function yenileSonucu(job = {}) {
+      const j = job && typeof job === "object" ? job : {};
+      const yil = /^\d{4}$/.test(String(j.yil || "")) ? String(j.yil) : "";
+      const bekliyor = j.state === "done" && (j.asama === "yeniden-baslatma-bekliyor" || j.sonuc?.yenidenBaslatma?.gerekli === true);
+      if (!bekliyor) return { bekliyor: false, istendi: false, cumle: "" };
+      const istendi = j.sonuc?.yenidenBaslatma?.istendi === true;
+      const ilk = `${yil ? `${yil} yılının devri` : "Devir"} düzeltmelerle yeniden hazırlandı; düzeltilmiş açılışlar program yeniden başlayınca devreye girer.`;
+      return {
+        bekliyor: true,
+        istendi,
+        cumle: istendi
+          ? `${ilk} Program şimdi kendiliğinden yeniden başlatılıyor; hazır olunca bu ekran kendiliğinden yenilenir.`
+          : `${ilk} Program bu kurulumda kendiliğinden yeniden başlayamıyor: programı kapatıp yeniden açın. Yeniden açılana kadar bu şirkete kayıt girilemez.`,
+      };
+    }
+    /** Yeniden başlatmadan sonra 001 yenilemesinin sonucu: sonYenile bu işin yeni çalışmasınınsa tamam / uygulanamadı; değilse satır hâlâ bekliyorsa bekliyor; okunamadıysa bilinmiyor. */
+    function yenile001Sonucu({ sonYenile, yeniCalisma = "", satirDurumu = "" } = {}) {
+      if (sonYenile === undefined) return { durum: "bilinmiyor", ileti: null, an: "" };
+      const son = sonYenile && typeof sonYenile === "object" ? sonYenile : null;
+      if (son && yeniCalisma && String(son.calisma || "") === String(yeniCalisma)) {
+        return son.ok === true ? { durum: "tamam", ileti: null, an: String(son.an || "") } : { durum: "uygulanamadi", ileti: son.ileti && typeof son.ileti === "object" ? son.ileti : null, an: String(son.an || "") };
+      }
+      return { durum: satirDurumu === "yeniden-baslatma-bekliyor" ? "bekliyor" : "bilinmiyor", ileti: null, an: "" };
+    }
+    /** Açılış bildirimi: işaret (bu tarayıcıda 001 Bitir'i 'bekliyor' gördü) sonYenile'yle eşleşirse bir kez. Eşleşmezse "bekle" (işaret kalır); 7 günden eski / bozuk işaret "sil". */
+    function acilisBildirimi(isaret, sonYenile, simdi = Date.now()) {
+      if (!isaret || typeof isaret !== "object" || !isaret.calisma) return { tur: "sil" };
+      const an = Date.parse(String(isaret.an || ""));
+      if (!Number.isFinite(an) || simdi - an > 7 * 24 * 3600 * 1000) return { tur: "sil" };
+      const sonuc = yenile001Sonucu({ sonYenile, yeniCalisma: isaret.calisma });
+      const yil = /^\d{4}$/.test(String(isaret.yil || "")) ? `${isaret.yil} yılının devri` : "Devir";
+      if (sonuc.durum === "tamam") return { tur: "tamam", cumle: `${yil} yenilendi; düzeltilmiş açılışlar program açılırken devreye girdi.` };
+      if (sonuc.durum === "uygulanamadi") return { tur: "uygulanamadi", ileti: sonuc.ileti || { baslik: "Devri Yenileme Uygulanamadı", metin: YENILE_GENEL } };
+      return { tur: "bekle" };
+    }
+
+    return { esc, gun, sayi, ASAMALAR, asamaAdi, asamaOrani, yoklamaAraligi, yenileYoklamaAraligi, yonelmeEki, gunEki, saatKadar, HEDEFLER, hedefOf, hedefAdresi, iletiHtml, nedenlerHtml, hataNedenleri, raporHtml, ADIMLAR, ileriDurumu, devirYillari, arsivNotu, geriAlDurumu, yenileDurumu, cakismaHtml, sifirlaKilitCumlesi, yenileDugmesi, yenileSonucu, yenile001Sonucu, acilisBildirimi };
   })();
   /* D5-SAF-BITIS */
 
@@ -333,6 +383,23 @@
     }
   };
   const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+  // 2.5.2 D5 TUR 3: 001 Devri Yenile açılış işareti (bu tarayıcıda Bitir "yeniden başlatma bekliyor" görüldü; sonuç açılışta bir kez bildirilir).
+  const ISARET_001 = "hof-devir-001-yenile";
+  const isaretOku = () => {
+    try {
+      return JSON.parse(localStorage.getItem(ISARET_001) || "null");
+    } catch {
+      return null;
+    }
+  };
+  const isaretYaz = value => {
+    try {
+      if (value === null) localStorage.removeItem(ISARET_001);
+      else localStorage.setItem(ISARET_001, JSON.stringify(value));
+    } catch {
+      // Tarayıcı saklamayı kapatmışsa açılış bildirimi yalnız Yıl Sonu Devri'nde (kalıcı kart / sonuç ekranı) görünür.
+    }
+  };
   const boyut = bytes => {
     const value = Number(bytes) || 0;
     if (value >= 1024 ** 3) return `${(value / 1024 ** 3).toLocaleString("tr-TR", { maximumFractionDigits: 1 })} GB`;
@@ -481,7 +548,7 @@
     oturumDugmeleri(true);
     const r = HOF.renewSession;
     const surer = job.state === "running" || job.state === "done";
-    if (surer) ssSet(STORE_IS, { tur: "yenile", id: r.id, company: r.company, yil: r.year, an: new Date().toISOString() });
+    if (surer) ssSet(STORE_IS, { tur: "yenile", id: r.id, company: r.company, yil: r.year, yeniCalisma: job.yeniCalisma || "", an: new Date().toISOString() });
     const baslik = surer ? "Düzeltme Oturumu Bitirildi" : job.asama === "vazgecildi" ? "Düzeltmeden Vazgeçildi" : "Düzeltme Oturumu Kapandı";
     const cumle = surer
       ? "Oturum bitirildi; düzeltmeler arşive ve yeni yıla uygulanıyor. Sonucu Yıl Sonu Devri'nde izleyin."
@@ -501,7 +568,7 @@
     oturumDugmeleri(true);
     try {
       const job = await HOF.api(`/api/admin/devir/yenile/${encodeURIComponent(r.id)}/bitir`, { method: "POST", body: {} });
-      ssSet(STORE_IS, { tur: "yenile", id: job.id || r.id, company: r.company, yil: r.year, an: new Date().toISOString() });
+      ssSet(STORE_IS, { tur: "yenile", id: job.id || r.id, company: r.company, yil: r.year, yeniCalisma: job.yeniCalisma || "", an: new Date().toISOString() });
       oturumKapandi = true;
       clearTimeout(oturumTimer);
       window.location.href = "/admin.html#devir";
@@ -613,7 +680,35 @@
     const liste = yol && (await bekleVeYap("[data-wa-api] [data-wa-api-list]", node => node.click(), 6000));
     if (!liste) HOF.toast("WhatsApp Business API bağlı değil ya da gönderme yetkiniz yok; Gönderimler listesi yalnız Otomatik Gönder yolunda vardır.", { type: "info", timeout: 8000 });
   }
+  // 2.5.2 D5 TUR 3: açılış bildirimi — yalnız bu tarayıcıda işaret varsa (001 Bitir'den sonra) BİR arşiv durumu isteği; işaret yoksa istek yok.
+  function acilisBildirimiAnaSayfa() {
+    const isaret = isaretOku();
+    if (!isaret || HOF.archiveYear || HOF.renewSession || !yetkiliMi("system.manage")) return;
+    const once = D5.acilisBildirimi(isaret, null, Date.now());
+    if (once.tur === "sil") return isaretYaz(null);
+    // Şirket seçicinin zaten yaptığı arşiv durumu isteğinin yanıtı kullanılır (hof-companies: HOF.devirArsivYaniti) — açılış bildirimi YENİ istek açmaz.
+    const kullan = yanit =>
+      Promise.resolve(yanit).then(
+        data => {
+          const karar = D5.acilisBildirimi(isaret, "sonYenile" in (data || {}) ? data.sonYenile : undefined, Date.now());
+          if (karar.tur === "bekle") return;
+          isaretYaz(null);
+          if (karar.tur === "tamam") HOF.toast(karar.cumle, { type: "success", timeout: 9000 });
+          else if (karar.tur === "uygulanamadi") {
+            const ileti = karar.ileti || {};
+            HOF.modal({ title: ileti.baslik || "Devri Yenileme Uygulanamadı", eyebrow: "YIL SONU DEVRİ", size: "small", body: `<div class="hof-devir" data-devir-acilis-bildirimi="uygulanamadi">${D5.iletiHtml({ ...ileti, seviye: "durdurur", baslik: "" })}</div>` });
+          }
+        },
+        () => {},
+      );
+    if (HOF.devirArsivYaniti) return void kullan(HOF.devirArsivYaniti);
+    const birak = HOF.on?.("devir:arsiv-yaniti", yanit => {
+      birak?.();
+      kullan(yanit);
+    });
+  }
   function anaSayfaAcilisi() {
+    acilisBildirimiAnaSayfa();
     const params = new URLSearchParams(window.location.search);
     const hedef = params.get("devirGit");
     if (hedef && !HOF.archiveYear) {
@@ -694,11 +789,10 @@
       S.company = (companies.companies || []).find(item => item.id === HOF.companyId) || HOF.user?.company || null;
       S.today = lock.today || new Date().toISOString().slice(0, 10);
       S.hata = null;
-      // 2.5.2 D5 TUR 2: ilk şirkette (001) Devri Yenile sunucuda reddedilir — düğme pasif, neden sunucunun cümlesiyle (yan etkisiz ön denetim: uyarı onaysız istek).
-      if ((HOF.companyId === "sirket-001" || S.company?.root) && arsivlerim().length && S.yenileRed?.company !== HOF.companyId) {
-        const ileti = await yenileOnDenetim(String(Math.max(...arsivlerim().map(item => Number(item.year) || 0))));
-        S.yenileRed = ileti && ileti.kod !== "yenile:uyari-onayi" ? { company: HOF.companyId, ileti } : null;
-      }
+      // 2.5.2 D5 TUR 3: Devri Yenile düğmesi ve nedeni arşiv satırının durum alanından (yenile); 001'in son yenilemesinin açılış sonucu kökteki sonYenile'den. Açılışta Yenile
+      // ucuna istek GİTMEZ (D5 TUR 2'nin ön denetimi kalktı). Alanı hiç olmayan (eski) yanıtta sonYenile undefined: sonuç 'bilinmiyor'.
+      S.sonYenile = "sonYenile" in archives ? archives.sonYenile : undefined;
+      acilisIsaretiYonetimde();
     } catch (error) {
       S.hata = error;
     }
@@ -716,7 +810,7 @@
     // 2.5.2 D5 TUR 2: Devri Yenile işi (oturum sayfasında Bitir'e basıldı ya da sayfa yenilendi) ya da bu şirkette açık düzeltme oturumu (bakım kaydı).
     const yenileBakim = S.maintenance.find(item => item.companyId === HOF.companyId && item.reason === "devri-yenile" && item.runId);
     if ((is?.tur === "yenile" && is.id) || yenileBakim) {
-      yenileGoster(is?.tur === "yenile" && is.id ? { id: is.id, yil: is.yil || "", company: is.company || HOF.companyId, state: "running", asama: "bitir" } : { id: yenileBakim.runId, company: HOF.companyId, state: "oturum", asama: "oturum" });
+      yenileGoster(is?.tur === "yenile" && is.id ? { id: is.id, yil: is.yil || "", company: is.company || HOF.companyId, yeniCalisma: is.yeniCalisma || "", state: "running", asama: "bitir" } : { id: yenileBakim.runId, company: HOF.companyId, state: "oturum", asama: "oturum" });
       return true;
     }
     if (is && is.company === HOF.companyId) {
@@ -752,25 +846,35 @@
   function durumHtml() {
     const list = arsivlerim();
     const bakim = S.maintenance.find(item => item.companyId === HOF.companyId);
-    // 2.5.2 D5 TUR 2: son devrin satırında Devri Yenile (yalnız son devir yenilenir — sunucu); 001'de pasif + sunucunun cümlesi (ön denetimden). Her satırda Devir Raporu.
+    // 2.5.2 D5 TUR 2: son devrin satırında Devri Yenile (yalnız son devir yenilenir — sunucu). Her satırda Devir Raporu.
+    // 2.5.2 D5 TUR 3: düğmenin açıklığı ve nedeni satırın durum alanından (yenile: mumkun / durum / neden / is) — şirket koduna bakılmaz.
     const sonYil = String(Math.max(0, ...list.map(item => Number(item.year) || 0)));
-    const yenileRed = S.yenileRed && S.yenileRed.company === HOF.companyId ? S.yenileRed.ileti : null;
+    const sonSatir = list.find(item => String(item.year) === sonYil);
+    const dugme = list.length ? D5.yenileDugmesi(sonSatir?.yenile, { bakim: Boolean(bakim) }) : { acik: true, cumle: "", neden: null, is: "" };
+    const yenileKapali = !dugme.acik;
     const rows = list.length
       ? list
           .map(
             item => `<tr data-devir-arsiv="${esc(item.year)}"><td><b>${esc(item.year)}</b>${item.renewedAt ? `<small class="adm-muted" data-devir-yenilendi>Yenilendi ${esc(HOF.formatDateTime(item.renewedAt))}</small>` : ""}</td><td>${esc(gun(item.cutoff))}</td><td>${item.createdAt ? esc(HOF.formatDateTime(item.createdAt)) : "—"}</td><td>${esc(item.createdBy || item.by || "—")}</td><td data-devir-arsiv-durum>${esc(item.statusLabel || "—")}</td>
-              <td class="adm-right adm-row-actions"><button type="button" class="hof-button hof-button-ghost hof-button-small" data-devir-dogrula="${esc(item.year)}">Doğrula</button><button type="button" class="hof-button hof-button-ghost hof-button-small" data-devir-arsiv-ac="${esc(item.year)}">Arşivi Aç</button><button type="button" class="hof-button hof-button-ghost hof-button-small" data-devir-rapor="${esc(item.year)}">Devir Raporu</button>${String(item.year) === sonYil ? `<button type="button" class="hof-button hof-button-ghost hof-button-small" data-devir-yenile="${esc(item.year)}"${yenileRed || bakim ? ' disabled aria-describedby="hof-devir-yenile-neden"' : ""}>Devri Yenile</button>` : ""}</td></tr>`,
+              <td class="adm-right adm-row-actions"><button type="button" class="hof-button hof-button-ghost hof-button-small" data-devir-dogrula="${esc(item.year)}">Doğrula</button><button type="button" class="hof-button hof-button-ghost hof-button-small" data-devir-arsiv-ac="${esc(item.year)}">Arşivi Aç</button><button type="button" class="hof-button hof-button-ghost hof-button-small" data-devir-rapor="${esc(item.year)}">Devir Raporu</button>${String(item.year) === sonYil ? `<button type="button" class="hof-button hof-button-ghost hof-button-small" data-devir-yenile="${esc(item.year)}"${yenileKapali ? ' disabled aria-describedby="hof-devir-yenile-neden"' : ""}>Devri Yenile</button>` : ""}</td></tr>`,
           )
           .join("")
       : `<tr><td colspan="6" class="adm-muted">Bu şirketin henüz devri yapılmadı.</td></tr>`;
-    const yenileNeden = list.length && (yenileRed || bakim) ? (yenileRed ? [String(yenileRed.neOldu || "").trim(), String(yenileRed.neden || "").trim()].map(parca => parca.replace(/\.+$/, "")).filter(Boolean).join(". ") || String(yenileRed.metin || "") : "Bu şirkette şu an bir devir işlemi sürüyor; bitmesini bekleyin.") : "";
+    const yenileNeden = yenileKapali
+      ? `<div class="hof-devir-yenile-neden" data-devir-yenile-neden-kutu="${esc(dugme.durum || "")}"><p class="hof-devir-neden-yazi" id="hof-devir-yenile-neden" data-devir-yenile-neden>${esc(dugme.cumle)}</p>${dugme.neden ? D5.iletiHtml({ ...dugme.neden, seviye: dugme.neden.seviye === "uyarir" ? "uyarir" : "durdurur" }) : ""}${dugme.is ? `<div class="adm-actions"><button type="button" class="hof-button hof-button-ghost hof-button-small" data-devir-yenile-izle="${esc(dugme.is)}">Oturuma Dön</button></div>` : ""}</div>`
+      : "";
+    // 001'in son yenileme hazırlığı açılışta uygulanamadıysa (sonYenile.ok false) kalıcı kart; başarılıysa ek satır yok.
+    const sonYenile = S.sonYenile && typeof S.sonYenile === "object" && S.sonYenile.ok === false && (S.company?.root || HOF.companyId === "sirket-001") ? S.sonYenile : null;
+    const sonYenileHtml = sonYenile
+      ? `<div class="hof-devir-son-yenile" data-devir-son-yenile="uygulanamadi"><h3>Son Devri Yenileme Uygulanamadı</h3>${sonYenile.an ? `<p class="adm-muted">${esc(HOF.formatDateTime(sonYenile.an))}</p>` : ""}${D5.iletiHtml({ ...(sonYenile.ileti || { metin: "Devri yenileme program açılırken uygulanamadı; şirket ve arşiv yenilemeden önceki hâlinde." }), seviye: "durdurur" })}</div>`
+      : "";
     const yillar = D5.devirYillari(S.today, list.map(item => item.year));
     return `<section class="adm-card hof-devir-durum" data-devir-durum aria-labelledby="hof-devir-durum-baslik">
         <h2 id="hof-devir-durum-baslik">Durum</h2>
         <p><b>Şirket:</b> ${esc(companyLabel())}</p>
-        ${bakim ? `<p class="hof-devir-bakim" data-devir-bakim-satiri><b>${esc(bakim.reason === "devri-geri-al" ? "Devri geri alma sürüyor" : bakim.reason === "devri-yenile" ? "Devir düzeltme oturumu açık ya da devir yenileniyor" : "Devir sürüyor")}</b>${bakim.by?.name ? ` · ${esc(bakim.by.name)}` : ""}${bakim.since ? ` · ${esc(HOF.formatDateTime(bakim.since))}` : ""}${bakim.reason === "devri-yenile" && bakim.runId ? ` <button type="button" class="hof-button hof-button-ghost hof-button-small" data-devir-yenile-izle="${esc(bakim.runId)}">Oturumu Göster</button>` : ""}</p>` : ""}
+        ${bakim ? `<p class="hof-devir-bakim" data-devir-bakim-satiri><b>${esc(bakim.reason === "devri-geri-al" ? "Devri geri alma sürüyor" : dugme.durum === "yeniden-baslatma-bekliyor" ? "Devir yenilemesi hazırlandı; program yeniden başlatılmayı bekliyor" : bakim.reason === "devri-yenile" ? "Devir düzeltme oturumu açık ya da devir yenileniyor" : "Devir sürüyor")}</b>${bakim.by?.name ? ` · ${esc(bakim.by.name)}` : ""}${bakim.since ? ` · ${esc(HOF.formatDateTime(bakim.since))}` : ""}${bakim.reason === "devri-yenile" && bakim.runId && bakim.runId !== dugme.is && dugme.durum !== "yeniden-baslatma-bekliyor" ? ` <button type="button" class="hof-button hof-button-ghost hof-button-small" data-devir-yenile-izle="${esc(bakim.runId)}">Oturumu Göster</button>` : ""}</p>` : ""}${sonYenileHtml}
         <div class="adm-table-wrap"><table class="hof-table"><thead><tr><th>Arşiv Yılı</th><th>Son İşlem Tarihi</th><th>Devir Anı</th><th>Yapan</th><th>Durum</th><th class="adm-right">İşlemler</th></tr></thead><tbody>${rows}</tbody></table></div>
-        ${yenileNeden ? `<p class="hof-devir-neden-yazi" id="hof-devir-yenile-neden" data-devir-yenile-neden>${esc(`Devri Yenile: ${yenileNeden}.`.replace(/\.\.$/, "."))}</p>` : ""}
+        ${yenileNeden}
         <p class="adm-muted">Devir yedekleri Yedekler sekmesindeki Devir Yedekleri bölümündedir. Yalnız son yapılan devir geri alınır.</p>
         <div class="adm-actions hof-devir-durum-dugmeler">
           <a class="hof-button hof-button-ghost" href="#backups" data-devir-yedekler>Devir Yedekleri</a>
@@ -1182,8 +1286,9 @@
         timer = setTimeout(yenileYokla, D5.yenileYoklamaAraligi(j.state, document.hidden));
         return;
       }
-      // Oturum / iş bellekte tutulur: program yeniden başladıysa bulunamaz (sunucunun cümlesi; şirket ve arşiv oturumdan önceki hâlinde).
-      S.yenile = { ...j, state: "stopped", asama: "", nedenler: D5.hataNedenleri(error) };
+      // Oturum / iş bellekte tutulur: program yeniden başladıysa bulunamaz. 2.5.2 D5 TUR 3: 001'de iş yeniden başlatmada uygulanır — önce arşiv durumunun sonYenile'si okunur
+      // (bu işin yeni çalışmasıysa sonuç oradan); değilse sunucunun cümlesi (şirket ve arşiv oturumdan önceki hâlinde).
+      return yenile001Sonuc(j, error);
     }
     if (S.yenile.state === "oturum" || S.yenile.state === "running") {
       if (S.adim === "yenile" && yenileImza(S.yenile) !== once) ciz();
@@ -1192,6 +1297,8 @@
       return;
     }
     stopPoll();
+    const bekleme = D5.yenileSonucu(S.yenile);
+    if (bekleme.bekliyor) return yenileBekliyor(bekleme);
     ssSet(STORE_IS, null);
     if (S.adim === "yenile") ciz();
     if (S.yenile.state === "done") {
@@ -1199,16 +1306,87 @@
       HOF.api("/api/admin/devir/archives").then(data => (S.archives = data.archives || S.archives), () => {});
     }
   }
+  // ---------- 2.5.2 D5 TUR 3: 001'in Devri Yenile'si — yeniden başlatma bekleyişi ve açılıştaki sonucu ----------
+  /** İş bitti, düzeltilmiş açılışlar yeniden başlatmada devreye girecek: bekleme ekranı + bu tarayıcıda açılış işareti; program kendiliğinden yeniden başlıyorsa beklenir. */
+  function yenileBekliyor(bekleme) {
+    const j = S.yenile;
+    if (j.yeniCalisma) isaretYaz({ calisma: j.yeniCalisma, yil: j.yil || "", an: new Date().toISOString() });
+    ssSet(STORE_IS, { tur: "yenile", id: j.id, company: j.company || HOF.companyId, yil: j.yil || "", yeniCalisma: j.yeniCalisma || "", an: new Date().toISOString() });
+    if (S.adim === "yenile") ciz();
+    HOF.devirBackups?.load?.();
+    if (bekleme.istendi) yenidenBaslamaBekle(() => yenile001Sonuc(S.yenile, null, { bekledi: true }));
+  }
+  /** Yeniden başlatmadan sonra (ya da iş bulunamayınca) sonuç arşiv durumundan: tamam / uygulanamadı / hâlâ bekliyor; bulunamadıysa ve hata varsa eski 'durdu' ekranı. */
+  async function yenile001Sonuc(j, error = null, { bekledi = false } = {}) {
+    let data = null;
+    try {
+      data = await HOF.api("/api/admin/devir/archives");
+      S.archives = data.archives || S.archives;
+      S.sonYenile = "sonYenile" in data ? data.sonYenile : undefined;
+    } catch {
+      data = null;
+    }
+    const satir = (data?.archives || []).find(item => item.companyId === (j.company || HOF.companyId) && String(item.year) === String(j.yil || ""));
+    const sonuc = D5.yenile001Sonucu({ sonYenile: data ? data.sonYenile : undefined, yeniCalisma: j.yeniCalisma || "", satirDurumu: satir?.yenile?.durum || "" });
+    if (sonuc.durum === "tamam" || sonuc.durum === "uygulanamadi") {
+      isaretYaz(null);
+      ssSet(STORE_IS, null);
+      S.yenile = { ...j, state: "done", sonuc001: sonuc.durum, ileti001: sonuc.ileti, an001: sonuc.an };
+    } else if (sonuc.durum === "bekliyor" || bekledi || D5.yenileSonucu(j).bekliyor) {
+      S.yenile = { ...j, state: "done", asama: "yeniden-baslatma-bekliyor", sonuc001: "henuz", sonuc: { ...(j.sonuc || {}), yenidenBaslatma: { gerekli: true, istendi: j.sonuc?.yenidenBaslatma?.istendi === true } } };
+    } else {
+      ssSet(STORE_IS, null);
+      S.yenile = { ...j, state: "stopped", asama: "", nedenler: D5.hataNedenleri(error || { message: "Devri Yenile işinin durumu okunamadı." }) };
+    }
+    stopPoll();
+    if (S.adim === "yenile") ciz();
+    if (sonuc.durum === "tamam") HOF.devirBackups?.load?.();
+  }
+  /** Yıl Sonu Devri açılışında: bu tarayıcının işareti sonYenile'yle eşleşirse bir kez bildirim (ek istek yok — arşiv yanıtı zaten okundu). */
+  function acilisIsaretiYonetimde() {
+    const isaret = isaretOku();
+    if (!isaret) return;
+    const karar = D5.acilisBildirimi(isaret, S.sonYenile, Date.now());
+    if (karar.tur === "bekle") return;
+    isaretYaz(null);
+    // Süren işe yeniden bağlanılıyorsa sonuç o ekranda görünür; uygulanamadıysa kalıcı kart Durum'da.
+    if (karar.tur === "tamam" && ssGet(STORE_IS)?.tur !== "yenile") HOF.toast(karar.cumle, { type: "success", timeout: 9000 });
+  }
   function yenileHtml() {
     const j = S.yenile || {};
     const yil = j.yil || "";
+    if (j.state === "done" && j.sonuc001 === "uygulanamadi") {
+      return `<section class="adm-card hof-devir-sonuc-kart" data-devir-yenile-durum="uygulanamadi">
+          <h3>Devri Yenileme Uygulanamadı</h3>
+          ${D5.iletiHtml({ ...(j.ileti001 || { metin: "Devri yenileme program açılırken uygulanamadı; şirket ve arşiv yenilemeden önceki hâlinde." }), seviye: "durdurur" })}
+          <div class="adm-actions"><button type="button" class="hof-button hof-button-ghost" data-devir-durum-don>Duruma Dön</button></div>
+        </section>`;
+    }
+    if (j.state === "done" && j.sonuc001 === "henuz") {
+      return `<section class="adm-card hof-devir-sonuc-kart" data-devir-yenile-durum="bekliyor">
+          <h3>Program Henüz Yeniden Başlamadı</h3>
+          <p data-devir-yenile-bekleme>İlk şirkette (001) yenileme bitince program yeniden başlatılır; düzeltilmiş açılışlar yeniden başlatmadan sonra görünür. Yeniden başlatmaya kadar ilk şirkette kayıt girilemez. Program kendiliğinden yeniden başlamazsa kapatıp yeniden açın.</p>
+          <div class="adm-actions"><button type="button" class="hof-button hof-button-ghost" data-devir-yenile-yeniden-bak>Yeniden Bak</button><button type="button" class="hof-button hof-button-ghost" data-devir-durum-don>Duruma Dön</button></div>
+        </section>`;
+    }
+    const bekleme = j.state === "done" && !j.sonuc001 ? D5.yenileSonucu(j) : { bekliyor: false };
+    if (bekleme.bekliyor) {
+      return `<section class="adm-card hof-devir-islem" data-devir-yenile-durum="yeniden-baslatma" aria-live="polite">
+          <h3>Devir Yenilemesi Hazırlandı</h3>
+          <p data-devir-yenile-bekleme>${esc(bekleme.cumle)}</p>
+          ${bekleme.istendi ? '<p class="hof-devir-surer" role="status" aria-busy="true">Program yeniden başlatılıyor…</p>' : ""}
+          ${j.yedek ? `<p>Devri Yenile öncesi yedek: <code>${esc(j.yedek)}</code></p>` : ""}
+          ${(j.uyarilar || []).length ? D5.nedenlerHtml([], j.uyarilar) : ""}
+          ${bekleme.istendi ? "" : '<div class="adm-actions"><button type="button" class="hof-button hof-button-ghost" data-devir-durum-don>Duruma Dön</button></div>'}
+        </section>`;
+    }
     if (j.state === "oturum") {
       return `<section class="adm-card hof-devir-yenile-kart" data-devir-yenile-durum="oturum">
           <h3>Devir Düzeltme Oturumu Açık</h3>
           <p>${esc(`${yil ? `${yil} arşivinin` : "Arşivin"} düzeltme oturumu açık. Oturumda yalnız ${gun(j.kesim) || "kesim günü"} ve öncesindeki kayıtları düzeltin; bitirince Bitir'e basın. Oturum açıkken bu şirkete kayıt girilemez.`)}</p>
           ${j.sonGun ? `<p data-devir-yenile-son>${esc(`Oturum ${D5.saatKadar(j.sonGun)} açık kalır; o ana kadar bitirilmezse kendiliğinden kapanır ve düzeltmeler uygulanmaz.`)}</p>` : ""}
           ${j.yedek ? `<p>Devri Yenile öncesi yedek: <code>${esc(j.yedek)}</code></p>` : ""}
-          <div class="adm-actions">${j.oturum?.adres ? `<a class="hof-button" href="${esc(j.oturum.adres)}" data-devir-yenile-git>Düzeltme Oturumuna Git</a>` : ""}<button type="button" class="hof-button hof-button-ghost" data-devir-yenile-bitir>Bitir</button><button type="button" class="hof-button hof-button-ghost" data-devir-yenile-vazgec>Vazgeç</button></div>
+          <div class="adm-actions">${j.oturum?.adres ? `<a class="hof-button" href="${esc(j.oturum.adres)}" data-devir-yenile-git>Düzeltme Oturumuna Git</a>` : ""}<button type="button" class="hof-button hof-button-ghost" data-devir-yenile-bitir>Bitir</button><button type="button" class="hof-button hof-button-ghost" data-devir-yenile-vazgec>Vazgeç</button><button type="button" class="hof-button hof-button-ghost" data-devir-durum-don>Duruma Dön</button></div>
         </section>`;
     }
     if (j.state === "running") {
@@ -1222,9 +1400,13 @@
     if (j.state === "done") {
       return `<section class="adm-card hof-devir-sonuc-kart" data-devir-yenile-durum="done">
           <h3>Devir Yenilendi</h3>
-          <p class="hof-devir-iyi">${esc(`${yil} yılının devri düzeltmelerle yeniden yapıldı: ${yil} arşivi ve ${Number(yil) + 1} yılının açılışları yenilendi. Önceki Devir Raporu arşivde saklı.`)}</p>
+          <p class="hof-devir-iyi">${esc(`${yil} yılının devri düzeltmelerle yeniden yapıldı: ${yil} arşivi ve ${Number(yil) + 1} yılının açılışları yenilendi.${j.sonuc001 === "tamam" ? " Düzeltilmiş açılışlar program açılırken devreye girdi." : ""} Önceki Devir Raporu arşivde saklı.`)}</p>
           ${j.yedek ? `<p>Devri Yenile öncesi yedek: <code>${esc(j.yedek)}</code></p>` : ""}
-          ${(j.uyarilar || []).length ? D5.nedenlerHtml([], j.uyarilar) : ""}
+          ${(() => {
+            // Yeniden başlatmadan sonra 'Program Yeniden Başlatılacak' uyarısı artık geçmişte kaldı — gösterilmez.
+            const uyarilar = (j.uyarilar || []).filter(item => !(j.sonuc001 === "tamam" && item?.kod === "yenile:yeniden-baslatma"));
+            return uyarilar.length ? D5.nedenlerHtml([], uyarilar) : "";
+          })()}
           <div class="adm-actions"><button type="button" class="hof-button hof-button-ghost" data-devir-arsiv-ac="${esc(yil)}">${esc(yil)} Arşivini Aç</button><button type="button" class="hof-button hof-button-ghost" data-devir-durum-don>Duruma Dön</button></div>
           <div data-devir-kalici-rapor-yeri data-yil="${esc(yil)}"></div>
         </section>`;
@@ -1245,7 +1427,7 @@
     if (!yes) return;
     try {
       const job = await HOF.api(`/api/admin/devir/yenile/${encodeURIComponent(j.id)}/bitir`, { method: "POST", body: {} });
-      ssSet(STORE_IS, { tur: "yenile", id: job.id, company: HOF.companyId, yil: job.yil, an: new Date().toISOString() });
+      ssSet(STORE_IS, { tur: "yenile", id: job.id, company: HOF.companyId, yil: job.yil, yeniCalisma: job.yeniCalisma || "", an: new Date().toISOString() });
       yenileGoster(job);
     } catch (error) {
       HOF.toastError(error);
@@ -1340,7 +1522,7 @@
       tazele();
       try {
         const job = await HOF.api("/api/admin/devir/yenile", { method: "POST", body: { company: HOF.companyId, year, uyari: true, gerekce: form.gerekce.trim(), ...(ikinci ? { ikinciOnay: form.ikinciOnay === true } : {}) }, timeoutMs: 600000 });
-        ssSet(STORE_IS, { tur: "yenile", id: job.id, company: HOF.companyId, yil: job.yil || year, an: new Date().toISOString() });
+        ssSet(STORE_IS, { tur: "yenile", id: job.id, company: HOF.companyId, yil: job.yil || year, yeniCalisma: job.yeniCalisma || "", an: new Date().toISOString() });
         modal.close();
         yenileGoster(job);
       } catch (error) {
@@ -1569,6 +1751,7 @@
     if (target.matches("[data-devir-dogrula]")) return dogrula(target);
     if (target.matches("[data-devir-yenile]")) return yenilePenceresi(target.dataset.devirYenile).catch(error => HOF.toastError(error));
     if (target.matches("[data-devir-yenile-izle]")) return yenileGoster({ id: target.dataset.devirYenileIzle, company: HOF.companyId, state: "oturum", asama: "oturum" });
+    if (target.matches("[data-devir-yenile-yeniden-bak]")) return yenile001Sonuc(S.yenile || {}, null, { bekledi: true });
     if (target.matches("[data-devir-yenile-bitir]")) return yenileBitir();
     if (target.matches("[data-devir-yenile-vazgec]")) return yenileVazgec();
     if (target.matches("[data-devir-rapor]")) {

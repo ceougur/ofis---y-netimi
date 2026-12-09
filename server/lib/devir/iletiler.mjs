@@ -663,7 +663,9 @@ export function devirGeriAlIletisi(kod, ayrinti = {}) {
 const YENILE_GUVENCE = "Şirketin verisi ve arşivi değişmedi; düzeltme oturumunda yaptıklarınız uygulanmadı";
 const kalemNedeni = row => {
   const ilk = (row.satirlar || [])[0];
-  const kayit = ilk ? `${dayText(ilk.tarih) || "tarihsiz"} tarihli ${ilk.tablo === "invoice_offsets" ? "mahsup" : ilk.tur === "in" ? "tahsilat" : ilk.tur === "out" ? "ödeme" : "kayıt"} ${tlText(row.bagliMinor)}` : `bağlı kayıtlar ${tlText(row.bagliMinor)}`;
+  // 2.5.2 D4c TUR 4 — İş 7 (BM-D5T3-1 (4)): kalem carinin adı ve belgenin numarasıyla başlar (aynı adlı iki cari belge no ile ayrışır); alanlar yoksa (eski iş kaydı) cümle AYNEN.
+  const kim = [row.cariAd || "", row.belgeNo ? `${row.belgeNo} numaralı belge` : ""].filter(Boolean).join(", ");
+  const kayit = `${kim ? `${kim} — ` : ""}${ilk ? `${dayText(ilk.tarih) || "tarihsiz"} tarihli ${ilk.tablo === "invoice_offsets" ? "mahsup" : ilk.tur === "in" ? "tahsilat" : ilk.tur === "out" ? "ödeme" : "kayıt"} ${tlText(row.bagliMinor)}` : `bağlı kayıtlar ${tlText(row.bagliMinor)}`}`;
   if (row.neden === "kalem-yok") return `${kayit}: bağlı olduğu devir kalemi düzeltmeden sonra kalmıyor (önceki tutar ${tlText(row.eskiMinor || 0)})`;
   if (row.neden === "cari-degisti") return `${kayit}: bağlı olduğu devir kalemi düzeltmede başka bir cariye geçiyor`;
   return `${kayit}, düzeltilen kalem ${tlText(row.yeniMinor || 0)} (önceki ${tlText(row.eskiMinor || 0)})`;
@@ -874,6 +876,15 @@ const DEVIR_YENILE_NEDENLERI = Object.freeze({
     neOldu: "Yenilemenin son adımında şirketin dosyası ya da arşiv klasörü başka bir program tarafından kullanıldığı için taşınamadı",
     neden: "Dosya kullanımdayken arşiv ve yeni yıl birlikte değiştirilemez",
     neYapmali: ["Şirketin klasörünü açık tutan programları (yedekleme, eşitleme, virüs tarayıcı) kapatın", "Devri Yenile'yi yeniden başlatın"],
+    nereye: DEVIR_TARGETS.yilSonuDevri,
+    guvence: "Şirketin verisi ve arşivi yenilemeden önceki hâlinde",
+  }),
+  // 2.5.2 D4c TUR 4 (İş 2 — BM-D5T3-1 (3)): takas dosya kullanımı DIŞINDA bir nedenle kesildi (ör. hedef klasör dolu, dosya bulunamadı) — önceden 'Devir Dosyası Kullanımda' gösteriliyordu.
+  "takas-kesildi": () => ({
+    baslik: "Yenileme Yerine Konurken Kesildi",
+    neOldu: "Yenilenmiş arşiv ve yeni yıl dosyası yerine konurken beklenmeyen bir dosya sorunu çıktı ve takas tamamlanamadı",
+    neden: "Yarım kalan takas uygulanmaz; şirket ve arşivi yenilemeden önceki hâlinde bırakıldı",
+    neYapmali: ["Devri Yenile'yi yeniden başlatın", "Sorun sürerse Yönetim › Sistem › Mutabakat Testi'ni çalıştırın ve sonucunu destek ekibine iletin"],
     nereye: DEVIR_TARGETS.yilSonuDevri,
     guvence: "Şirketin verisi ve arşivi yenilemeden önceki hâlinde",
   }),

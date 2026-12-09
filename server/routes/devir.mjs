@@ -1384,6 +1384,18 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       worker.once("exit", code => finish(Object.assign(new Error(`devri yenileme iş parçacığı kapandı (kod ${code})`), { devirNeden: "kesinti" })));
     });
   }
+  // 2.5.2 D4c TUR 4 (İş 2 — BM-D5T3-1 (3)): yenilemenin çöp klasörü sabit saatte de benzersiz (takasın / geri almanın '-n' deseni — swap.mjs parkOrphanArchive). Önceden yalnız saatle
+  // adlanıyordu: aynı saniyede (donmuş saat) ikinci yenileme eski arşivi dolu klasöre taşımaya çalışıp duruyordu.
+  function renewTrashParent(dataDir, at, year) {
+    const base = `${at.replace(/[:.]/g, "-")}-yenile`;
+    let parent = path.join(dataDir, ARCHIVE_ROOT, ARCHIVE_TRASH_DIR, base);
+    for (let n = 2; existsSync(path.join(parent, String(year))); n += 1) parent = path.join(dataDir, ARCHIVE_ROOT, ARCHIVE_TRASH_DIR, `${base}-${n}`);
+    return parent;
+  }
+  // 2.5.2 D4c TUR 4 (İş 2 — BM-D5T3-1 (3); DEVİR NEDEN DURDU): takasın KENDİ kodu okunur — önceden her takas kesilmesi 'Devir Dosyası Kullanımda' (+ virüs programı önerisi) gösteriliyordu.
+  // 'kilitli-dosya' yalnız dosya gerçekten kullanımdayken (EPERM / EBUSY / EACCES, yeniden denemeden sonra); bekleyen 001 hazırlığı kendi cümlesiyle; öbürü genel ama doğru cümle.
+  const RENEW_TAKAS = { "kilitli-dosya": "kilitli-dosya", "bekleyen-hazirlik": "bekleyen-hazirlik" };
+  const renewTakasKod = kod => (kod ? RENEW_TAKAS[kod] || "takas-kesildi" : "");
   const RENEW_STOP = { "yenile-k-sonrasi": "k-sonrasi", "yenile-cakisma": "cakisma", "yenile-tasinan-kalem": "tasinan-kalem", "yenile-iki-yerde": "iki-yerde", "yenile-fis-ters": "fis-ters", "yenile-mutabakat": "mutabakat", "yenile-sema": "sema-farki" };
   async function runRenew(job, { company, admin }) {
     const hooks = { ...__devirUygulamaTest };
@@ -1412,7 +1424,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       else await renewSwap(job, { company, admin, dataDir, livePath, year, raporJson, ops, hooks, st });
       job.state = "done";
     } catch (error) {
-      const kod = RENEW_STOP[error?.devirNeden] || (error?.devirTakas ? "kilitli-dosya" : "");
+      const kod = RENEW_STOP[error?.devirNeden] || renewTakasKod(error?.devirTakas);
       if (!kod) log?.warn?.(`Devri Yenile tamamlanamadı (${job.label}): ${error?.stack || error?.message || error}`);
       const ayrinti = error?.ayrinti || {};
       if (kod === "cakisma") job.cakisma = ayrinti.cakisma || [];
@@ -1455,7 +1467,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       runId: job.runId, sha256: await hashFile(newArchive), size: dataFileBytes(newArchive), schemaVersion: readArchiveFacts(newArchive)?.schemaVersion || previous.schemaVersion, renewedFrom: [...runChainOf(previous)],
       renewedAt: at, renewedBy: job.adminName, ledgerRule: LEDGER_RULE_VERSION, sourceSha256: await hashFile(newSource), verifiedAt: "",
     };
-    const trashParent = path.join(dataDir, ARCHIVE_ROOT, ARCHIVE_TRASH_DIR, `${at.replace(/[:.]/g, "-")}-yenile`);
+    const trashParent = renewTrashParent(dataDir, at, year);
     const trash = path.join(trashParent, year);
     const journal = { id: job.id, yil: year, oldRunId: job.oldRunId, runId: job.runId, eskiArsiv: trash, yeniArsiv: newArchive, yeniKaynak: newSource, eskiKayit: previous, kayit: patch, at, yapan: { id: admin.id || "", ad: job.adminName }, gerekce: job.gerekce };
     busyCompanies?.set(company.id, bakimKapisiIletisi({ label: job.label, reason: "devri-yenile" }).metin);
@@ -1549,7 +1561,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       runId: job.runId, sha256: await hashFile(newArchive), size: dataFileBytes(newArchive), schemaVersion: readArchiveFacts(newArchive)?.schemaVersion || previous.schemaVersion, renewedFrom: [...runChainOf(previous)],
       renewedAt: at, renewedBy: job.adminName, ledgerRule: LEDGER_RULE_VERSION, sourceSha256: await hashFile(newSource), verifiedAt: "",
     };
-    const trashParent = path.join(dataDir, ARCHIVE_ROOT, ARCHIVE_TRASH_DIR, `${at.replace(/[:.]/g, "-")}-yenile`);
+    const trashParent = renewTrashParent(dataDir, at, year);
     const trash = path.join(trashParent, year);
     const journal = { id: job.id, yil: year, oldRunId: job.oldRunId, runId: job.runId, yontem: "yeniden-baslatma", eskiArsiv: trash, yeniArsiv: newArchive, yeniKaynak: newSource, eskiKayit: previous, kayit: patch, at, yapan: { id: admin.id || "", ad: job.adminName }, gerekce: job.gerekce };
     await terminatePreviews(company.id);
@@ -1567,7 +1579,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       log?.warn?.(`Devri Yenile izi yazılamadı (${job.label}): ${error.message}`);
     }
     // Başka bir 001 hazırlığı bu arada yazıldıysa (bakım kipinde beklenmez) üstüne yazılmaz.
-    if (backups.pendingRestore?.()) throw takasStop("takas-kesildi", {}, new Error("bekleyen başka 001 hazırlığı"));
+    if (backups.pendingRestore?.()) throw takasStop("bekleyen-hazirlik", {}, new Error("bekleyen başka 001 hazırlığı"));
     writeRenewJournal(dataDir, journal);
     st.journal = true;
     let registered = false;

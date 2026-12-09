@@ -1,0 +1,7 @@
+M2a-bag-kaleme (taban) | ÖLDÜ | çıkış 1 # pass 0 # fail 2 devir durmamalı (K'den sonra yazılmış iade) — tutmayan: [{"kod":"mutabakat-yeni-yil","ad":"Mutabakat Testi (Yeni Yıl)","ayrinti":{"kirmizi":[{"kod":"invoice:pla
+M2b-butun-baglar-arsive | ÖLDÜ | çıkış 1 # pass 0 # fail 2 + actual - expected
+M2c-iade-bagi-de-arsive | ÖLDÜ | çıkış 1 # pass 0 # fail 2 + actual - expected
+MS1-butun-kalemler | YAŞADI | çıkış 0 # pass 1 # fail 0 
+MS2-kural-yok (taban) | ÖLDÜ | çıkış 1 # pass 0 # fail 1 + actual - expected
+MS3-devir-gunu | ÖLDÜ | çıkış 1 # pass 0 # fail 1 + actual - expected
+MS4-gun-ay-ters | ÖLDÜ | çıkış 1 # pass 0 # fail 1 + actual - expected

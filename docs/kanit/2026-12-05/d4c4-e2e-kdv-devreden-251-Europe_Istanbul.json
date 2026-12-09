@@ -1,0 +1,32 @@
+{
+  "ad": "d4c4-e2e-kdv-devreden-251-Europe_Istanbul",
+  "komut": "node test/e2e/senaryo-kdv-devreden-251.mjs",
+  "commit": "59205c7248b921f1fc43d5ca4d38f4092742b52d",
+  "dal": "worktree-agent-a71ee77d96b35c092",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T17:13:33.615Z",
+  "sure_sn": 6.4,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 14,
+    "gecen": 14,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/s/464153500745/scratchpad/d4c4/kanit/2026-12-05/d4c4-e2e-kdv-devreden-251-Europe_Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a71ee77d96b35c092",
+  "ham_cikti_sha256": "98a07c7a63642fcd8821835a693ddd73d87a49d4be321455f786f093d681ae0f",
+  "ham_cikti_bayt": 2683
+}

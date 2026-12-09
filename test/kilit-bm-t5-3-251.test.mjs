@@ -68,7 +68,8 @@ describe("BM-T5-3 — etkin Kural Farkı Düzeltme Fişi varken devirin alt deft
       const row = items[0];
       assert.deepEqual(iletiDenetimi(row), [], "dört alan, yasak kalıp yok");
       assert.deepEqual(row.neYapmali, [
-        `Önce Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden ${voucher.noText} (01.12.2026) fişini Ters Kaydet ile geri alın; fiş etkinken kilit kaldırılamaz.`,
+        // BEKLENTİ BİLEREK DEĞİŞTİ (2.5.2 D4c TUR 4 — İş 4 (K; S-DKK4A-1 = A)): 1. adım Dönem Kilidi'nin Kilidi Kaldır reddiyle AYNI cümle (lib/lock-guide.mjs) — kural aynı.
+        `Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde Yazılmış Düzeltme Fişleri'nden ${voucher.noText} için Ters Kaydet'i seçin (ters kayıt fişin kendi tarihiyle yazılır: 01.12.2026).`,
         // BEKLENTİ BİLEREK DEĞİŞTİ (tur 2 — BM (b)): ekrandaki adlar; 1. adımın sonu "kilit açılamaz" → "kilit kaldırılamaz" (ekranın düğmesi Kilidi Kaldır).
         "Yönetim › Sistem › Dönem Kilidi'nde Kilidi Kaldır'ı seçin.",
         "Sonra Son Kapalı Gün (Dahil) alanına 30.11.2026 yazıp Kilitle'yi seçin; kilitli dönem güncel kuralla yeniden donar.",

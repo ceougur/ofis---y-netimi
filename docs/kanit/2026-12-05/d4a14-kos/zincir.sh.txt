@@ -1,0 +1,60 @@
+#!/bin/bash
+# D4a TUR 14 SÜRDÜRME — kalan koşular (sıralı; her parça kendi süre sınırıyla; her parça bitince kanıtı commit + yedek dalı).
+# Çağrı: bash zincir.sh <ASAMA...>  ASAMA: ist | utcson | e2e
+SP=/tmp/claude-0/s/464153500745/scratchpad
+D=$SP/d4a14
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-ab05874101f8cbaaa
+K=docs/kanit/2026-12-05/d4a14-kanit
+cd $W || exit 1
+export HUKUK_LICENSE_URL=http://127.0.0.1:9 TMPDIR=/dev/shm/d4a14-tmp KANIT_DIR=$D/kanit PLAYWRIGHT_BROWSERS_PATH=$SP/pw-1194 LANG=tr_TR.UTF-8
+mkdir -p $K /dev/shm/d4a14-tmp
+gonder() { # ad
+  local ad=$1 f
+  for f in $(find $D/kanit -name "$ad.json" -o -name "$ad.log"); do cp "$f" $K/; done
+  git add $K/$ad.json $K/$ad.log 2>/dev/null
+  git commit -q -m "Kanıt: D4a TUR 14 sürdürme — $ad
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01EhegDvmPQ9hx2ibfitm6og" -- $K/$ad.json $K/$ad.log >> $D/komsu/git.txt 2>&1
+  local i
+  for i in 1 2 3 4; do git push -q origin HEAD:refs/heads/claude/ajan-252-d4a14 >> $D/komsu/git.txt 2>&1 && break; sleep $((i*5)); done
+}
+kos() { # ad tz sınır komut...
+  local ad=$1 tz=$2 sinir=$3; shift 3
+  echo "$(date -u +%H:%M:%S) BASLA $ad $(cat /proc/loadavg)" >> $D/komsu/ilerleme.txt
+  TZ=$tz timeout -k 10 $sinir bash $SP/yuk-kilit.sh node tools/kanit.mjs kos $ad -- "$@" > $D/komsu/$ad.out 2>&1
+  local rc=$?
+  echo "$(date -u +%H:%M:%S) BITTI $ad rc=$rc $(grep -E '\[kanit\] d4a14' $D/komsu/$ad.out | tail -1 | cut -c1-200)" >> $D/komsu/ilerleme.txt
+  gonder $ad
+}
+komsu() { # tz ek parçalar...
+  local tz=$1 ek=$2; shift 2; local t=${tz//\//_} p
+  for p in "$@"; do
+    case $p in
+      kahin-cari) kos d4a14-kahin-cari-$t$ek $tz 1800 node --disable-warning=ExperimentalWarning test/bagimsiz/cari/kos.mjs ;;
+      kahin-defter) kos d4a14-kahin-defter-$t$ek $tz 1800 node --disable-warning=ExperimentalWarning test/bagimsiz/defter/kos.mjs ;;
+      surucu-muhasebe) kos d4a14-surucu-muhasebe-$t$ek $tz 1800 node --disable-warning=ExperimentalWarning test/bagimsiz/muhasebe-surucu/kos.mjs ;;
+      *) kos d4a14-komsu-$p-$t$ek $tz 1800 node --test --test-concurrency=2 $(cat $D/komsu/$p) ;;
+    esac
+  done
+}
+for a in "$@"; do
+  case $a in
+    ist) komsu Europe/Istanbul "" devir-p00 devir-p01 devir-p02 devir-p03 diger-p4 kahin-cari kahin-defter surucu-muhasebe ;;
+    utcson) komsu UTC -son devir-p01 devir-p02 devir-p03 diger-p4 kahin-cari kahin-defter ;;  # sürücü iki TZ'yi KENDİSİ koşar (--tz varsayılanı UTC,Europe/Istanbul) — İstanbul koşusu ikisini kapsar
+    ders60)  # DERS 60: package.json kısa koşuları (mutabakat 1000 işlem × 1 tohum; güvenilirlik 1000 × 1 × iki taban), iki TZ
+      for tz in UTC Europe/Istanbul; do t=${tz//\//_}
+        kos d4a14-ders60-mutabakat-1000x1-$t $tz 1800 node --disable-warning=ExperimentalWarning test/mutabakat/kos.mjs --islem 1000 --tohumlar 1
+        kos d4a14-ders60-guvenilirlik-1000x1-$t $tz 1800 node --disable-warning=ExperimentalWarning test/guvenilirlik/kos.mjs --islem 1000 --tohumlar 1 --taban hepsi
+      done ;;
+    e2e)
+      for tz in UTC Europe/Istanbul; do t=${tz//\//_}
+        for s in senaryo-d5t3-b5 senaryo-d4a11-rapor-merkezi-252 senaryo-d5-devir-252 senaryo-defter-243; do
+          mkdir -p $D/ekran/$s-$t
+          export EKRAN_DIR=$D/ekran/$s-$t; kos d4a14-e2e-$s-$t $tz 1500 node test/e2e/$s.mjs
+        done
+      done ;;
+  esac
+  echo "$(date -u +%H:%M:%S) ASAMA BITTI $a" >> $D/komsu/ilerleme.txt
+done
+echo "$(date -u +%H:%M:%S) ZINCIR BITTI" >> $D/komsu/ilerleme.txt

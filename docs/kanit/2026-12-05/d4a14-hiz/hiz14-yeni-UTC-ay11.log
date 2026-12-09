@@ -1,0 +1,5 @@
+kod /dev/shm/d4a14-yeni · TZ UTC · yük 1.31 2.31 2.10
+taslak silme: 424 taslak, 0 başarısız (hazırlık)
+devirsiz-alacakYaslandirma: 200 · ms 9623 / 1667 / 1663 / 1913 / 1500 / 1527 / 1521 / 1777 / 1834 / 1645 / 1586 (medyan 1663) · döngü en çok 1909 · özet ae71810e75ff5eb5 · satır 200
+devirsiz-nakitAkisi: 200 · ms 4276 / 3544 / 3759 / 3452 / 3298 / 3095 / 3281 / 3473 / 3409 / 3374 / 3470 (medyan 3452) · döngü en çok 3464 · özet a8472709f5a6bfac · satır 270
+devirsiz-genelBakis: 200 · ms 1805 / 115 / 111 / 112 / 110 / 112 / 110 / 111 / 110 / 110 / 110 (medyan 111) · döngü en çok 1805 · özet 8ab25614a7a78741 · satır null

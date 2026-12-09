@@ -1,0 +1,31 @@
+#!/bin/bash
+# D4a TUR 14 — kâhin taban ↔ yeni karşılaştırması (normalleştirme: süre, /dev/shm ve /tmp yolu, commit, koşu adı, saat) + sürücü senaryo farkı.
+# Çıktı: docs/kanit/2026-12-05/d4a14-kos/karsilastirma.txt
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-ab05874101f8cbaaa
+K=$W/docs/kanit/2026-12-05/d4a14-kanit
+O=$W/docs/kanit/2026-12-05/d4a14-kos
+S=/tmp/claude-0/s/464153500745/scratchpad/d4a14
+norm() { sed -E 's/[0-9]+(\.[0-9]+)? ?(ms|sn|s)\b//g; s#/dev/shm/[^ ]*##g; s#/tmp/[^ ]*##g; s/commit [0-9a-f]+ \+[0-9]+ izlenmeyen//; s/d4a14-kahin-(cari|defter)-[A-Za-z_-]+/X/g; s/[0-9]{2}:[0-9]{2}:[0-9]{2}//g' "$1"; }
+{
+  echo "D4a TUR 14 kâhin karşılaştırması (taban t252-d4a14-taban 5f07e01df ↔ yeni son kod c78a793b5; normalleştirme: süre, geçici yol, commit, koşu adı, saat):"
+  for j in cari defter; do
+    for p in "UTC:UTC-son" "Europe_Istanbul:Europe_Istanbul"; do tz=${p%%:*}; y=${p##*:}
+      a=$K/d4a14-kahin-$j-taban-$tz.log; b=$K/d4a14-kahin-$j-$y.log
+      if [ -f $a ] && [ -f $b ]; then
+        n=$(diff <(norm $a) <(norm $b) | grep -c '^[<>]')
+        echo "$j $tz: farklı satır $n"
+        diff <(norm $a) <(norm $b) | head -20
+      else echo "$j $tz: dosya eksik ($a / $b)"; fi
+    done
+  done
+  echo "--- sürücü (iki TZ tek koşuda; öz denetim satırları senaryo senaryo):"
+  python3 -I $S/surucu-say14.py $K/d4a14-surucu-muhasebe-taban.log $K/d4a14-surucu-muhasebe-Europe_Istanbul.log
+  python3 -I -c "
+import json,sys
+a=json.load(open(sys.argv[1])); b=json.load(open(sys.argv[2]))
+fa=a['basarisiz_testler']; fb=b['basarisiz_testler']
+na=sorted(x.get('ad','') for x in fa) if isinstance(fa,list) else fa; nb=sorted(x.get('ad','') for x in fb) if isinstance(fb,list) else fb
+print('sürücü başarısız listesi taban', a['ozet'], '· yeni', b['ozet'], '· ad kümesi aynı:', na==nb, '· taban', len(na) if isinstance(na,list) else '?', '· yeni', len(nb) if isinstance(nb,list) else '?')
+" $K/d4a14-surucu-muhasebe-taban.json $K/d4a14-surucu-muhasebe-Europe_Istanbul.json
+} > $O/karsilastirma.txt
+cat $O/karsilastirma.txt

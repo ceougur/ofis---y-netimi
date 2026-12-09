@@ -1,0 +1,79 @@
+15:58:30 BASLA d4a14-komsu-devir-p00-Europe_Istanbul 0.52 0.29 0.11 6/167 3152
+15:59:25 BITTI d4a14-komsu-devir-p00-Europe_Istanbul rc=0 [kanit] d4a14-komsu-devir-p00-Europe_Istanbul: GEÇTİ · çıkış 0 · 199/199 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit a37b127 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23
+15:59:27 BASLA d4a14-komsu-devir-p01-Europe_Istanbul 4.58 1.49 0.54 5/195 5018
+16:00:29 BITTI d4a14-komsu-devir-p01-Europe_Istanbul rc=0 [kanit] d4a14-komsu-devir-p01-Europe_Istanbul: GEÇTİ · çıkış 0 · 163/163 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 559089d +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23
+16:00:31 BASLA d4a14-komsu-devir-p02-Europe_Istanbul 5.61 2.48 0.95 2/169 6348
+16:01:31 BITTI d4a14-komsu-devir-p02-Europe_Istanbul rc=0 [kanit] d4a14-komsu-devir-p02-Europe_Istanbul: GEÇTİ · çıkış 0 · 167/167 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit b373c43 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23
+16:01:33 BASLA d4a14-komsu-devir-p03-Europe_Istanbul 6.50 3.32 1.33 3/171 7352
+16:03:52 BITTI d4a14-komsu-devir-p03-Europe_Istanbul rc=0 [kanit] d4a14-komsu-devir-p03-Europe_Istanbul: GEÇTİ · çıkış 0 · 362/362 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 5dc0078 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23
+16:03:54 BASLA d4a14-komsu-diger-p4-Europe_Istanbul 3.70 3.43 1.67 2/183 9377
+16:06:58 BITTI d4a14-komsu-diger-p4-Europe_Istanbul rc=0 [kanit] d4a14-komsu-diger-p4-Europe_Istanbul: GEÇTİ · çıkış 0 · 662/662 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit ad465ba +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.
+16:07:00 BASLA d4a14-kahin-cari-Europe_Istanbul 3.55 3.52 2.03 2/182 10818
+16:18:47 BITTI d4a14-kahin-cari-Europe_Istanbul rc=0 [kanit] d4a14-kahin-cari-Europe_Istanbul: GEÇTİ · çıkış 0 · 29806/29806 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit db9be90 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.
+16:18:49 BASLA d4a14-kahin-defter-Europe_Istanbul 5.74 5.14 3.60 8/216 16306
+16:18:53 BITTI d4a14-kahin-defter-Europe_Istanbul rc=0 [kanit] d4a14-kahin-defter-Europe_Istanbul: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 28f065a +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.5
+16:18:55 BASLA d4a14-surucu-muhasebe-Europe_Istanbul 5.62 5.14 3.62 7/221 16573
+16:37:18 BITTI d4a14-surucu-muhasebe-Europe_Istanbul rc=1 [kanit] d4a14-surucu-muhasebe-Europe_Istanbul: BAŞARISIZ (çıkış 1; 162 başarısız, 0 iptal) · çıkış 1 · 21270/21874 geçti, 162 başarısız, 0 iptal, 442 atlanan · commit 56b404a +1 izl
+16:37:20 ASAMA BITTI ist
+16:37:20 ZINCIR BITTI
+16:38:04 BASLA d4a14-komsu-devir-p01-UTC-son 6.27 8.16 7.02 8/200 30815
+16:39:13 BITTI d4a14-komsu-devir-p01-UTC-son rc=0 [kanit] d4a14-komsu-devir-p01-UTC-son: GEÇTİ · çıkış 0 · 163/163 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit dbce5e7 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.5
+16:39:15 BASLA d4a14-komsu-devir-p02-UTC-son 6.43 7.81 6.98 6/191 31483
+16:40:22 BITTI d4a14-komsu-devir-p02-UTC-son rc=0 [kanit] d4a14-komsu-devir-p02-UTC-son: GEÇTİ · çıkış 0 · 167/167 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit a09e4f0 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.5
+16:40:27 BASLA d4a14-komsu-devir-p03-UTC-son 6.12 7.44 6.92 5/193 32297
+16:43:13 BITTI d4a14-komsu-devir-p03-UTC-son rc=0 [kanit] d4a14-komsu-devir-p03-UTC-son: GEÇTİ · çıkış 0 · 362/362 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 7905eff +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.5
+16:43:15 BASLA d4a14-komsu-diger-p4-UTC-son 5.76 6.98 6.84 5/175 2504
+16:46:17 BITTI d4a14-komsu-diger-p4-UTC-son rc=0 [kanit] d4a14-komsu-diger-p4-UTC-son: GEÇTİ · çıkış 0 · 662/662 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 15a97c3 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.5
+16:46:20 BASLA d4a14-kahin-cari-UTC-son 5.26 6.20 6.56 3/179 4251
+16:57:52 BITTI d4a14-kahin-cari-UTC-son rc=0 [kanit] d4a14-kahin-cari-UTC-son: GEÇTİ · çıkış 0 · 29806/29806 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 9295d38 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.5
+16:57:54 BASLA d4a14-kahin-defter-UTC-son 4.54 4.38 5.20 6/279 10619
+16:57:58 BITTI d4a14-kahin-defter-UTC-son rc=0 [kanit] d4a14-kahin-defter-UTC-son: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 07da296 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.5
+16:58:00 ASAMA BITTI utcson
+16:58:00 ZINCIR BITTI
+16:58:00 BASLA d4a14-surucu-muhasebe-taban 4.81 4.44 5.22 2/266 10869
+17:10:34 BITTI d4a14-surucu-muhasebe-taban rc=1 [kanit] d4a14-surucu-muhasebe-taban: BAŞARISIZ (çıkış 1; 162 başarısız, 0 iptal) · çıkış 1 · 21270/21874 geçti, 162 başarısız, 0 iptal, 442 atlanan · commit 5f07e01 +1 izlenmeyen ·
+17:10:37 BASLA d4a14-kahin-defter-taban-Europe_Istanbul 3.79 4.15 4.80 2/232 18623
+17:10:41 BITTI d4a14-kahin-defter-taban-Europe_Istanbul rc=0 [kanit] d4a14-kahin-defter-taban-Europe_Istanbul: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 5f07e01 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22
+17:10:43 BASLA d4a14-kahin-cari-taban-Europe_Istanbul 3.43 4.06 4.77 2/224 18836
+17:18:28 BASLA d4a14-e2e-senaryo-d5t3-b5-UTC 3.37 2.99 3.89 5/276 22917
+17:19:22 BITTI d4a14-e2e-senaryo-d5t3-b5-UTC rc=0 [kanit] d4a14-e2e-senaryo-d5t3-b5-UTC: GEÇTİ · çıkış 0 · 25/25 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 458cc58 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.5
+17:19:25 BASLA d4a14-e2e-senaryo-d4a11-rapor-merkezi-252-UTC 5.93 3.79 4.11 9/279 23537
+17:20:40 BITTI d4a14-e2e-senaryo-d4a11-rapor-merkezi-252-UTC rc=0 [kanit] d4a14-e2e-senaryo-d4a11-rapor-merkezi-252-UTC: GEÇTİ · çıkış 0 · 22/22 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 21f2b8c +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node 
+17:20:43 BASLA d4a14-e2e-senaryo-d5-devir-252-UTC 4.05 3.74 4.06 3/279 23891
+17:21:24 BITTI d4a14-e2e-senaryo-d5-devir-252-UTC rc=0 [kanit] d4a14-e2e-senaryo-d5-devir-252-UTC: GEÇTİ · çıkış 0 · 76/76 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 6516576 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.5
+17:21:27 BASLA d4a14-e2e-senaryo-defter-243-UTC 3.91 3.73 4.05 4/285 24285
+17:22:03 BITTI d4a14-e2e-senaryo-defter-243-UTC rc=0 [kanit] d4a14-e2e-senaryo-defter-243-UTC: GEÇTİ · çıkış 0 · 33/33 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 63b93dc +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.5
+17:22:05 BASLA d4a14-e2e-senaryo-d5t3-b5-Europe_Istanbul 6.19 4.34 4.24 6/286 24620
+17:22:12 BITTI d4a14-kahin-cari-taban-Europe_Istanbul rc=0 [kanit] d4a14-kahin-cari-taban-Europe_Istanbul: GEÇTİ · çıkış 0 · 29806/29806 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 5f07e01 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v
+17:22:14 BASLA d4a14-kahin-defter-taban-UTC 6.25 4.41 4.26 8/368 24914
+17:22:18 BITTI d4a14-kahin-defter-taban-UTC rc=0 [kanit] d4a14-kahin-defter-taban-UTC: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 5f07e01 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.5
+17:22:21 BASLA d4a14-kahin-cari-taban-UTC 6.55 4.51 4.30 6/360 25173
+17:22:55 BITTI d4a14-e2e-senaryo-d5t3-b5-Europe_Istanbul rc=0 [kanit] d4a14-e2e-senaryo-d5t3-b5-Europe_Istanbul: GEÇTİ · çıkış 0 · 25/25 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 258103e +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.
+17:22:57 BASLA d4a14-e2e-senaryo-d4a11-rapor-merkezi-252-Europe_Istanbul 7.69 5.02 4.48 4/280 25761
+17:24:12 BITTI d4a14-e2e-senaryo-d4a11-rapor-merkezi-252-Europe_Istanbul rc=1 [kanit] d4a14-e2e-senaryo-d4a11-rapor-merkezi-252-Europe_Istanbul: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 21/22 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit ef6f00
+17:24:14 BASLA d4a14-e2e-senaryo-d5-devir-252-Europe_Istanbul 5.73 5.09 4.55 3/278 26248
+17:24:53 BITTI d4a14-e2e-senaryo-d5-devir-252-Europe_Istanbul rc=0 [kanit] d4a14-e2e-senaryo-d5-devir-252-Europe_Istanbul: GEÇTİ · çıkış 0 · 76/76 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 4b104c0 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node
+17:24:56 BASLA d4a14-e2e-senaryo-defter-243-Europe_Istanbul 5.16 5.05 4.56 4/280 26681
+17:25:27 BITTI d4a14-e2e-senaryo-defter-243-Europe_Istanbul rc=0 [kanit] d4a14-e2e-senaryo-defter-243-Europe_Istanbul: GEÇTİ · çıkış 0 · 33/33 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 4a49761 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v
+17:25:29 ASAMA BITTI e2e
+17:25:29 ZINCIR BITTI
+17:28:50 BASLA rm-yeni-1 3.00 4.35 4.41 5/246 29534
+17:30:03 BITTI rm-yeni-1 rc=0 [kanit] d4a14-e2e-rapor-merkezi-ist-yeni-1: GEÇTİ · çıkış 0 · 22/22 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit a29a313 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.5
+17:30:03 BASLA rm-taban-1 3.35 4.14 4.33 3/252 30396
+17:31:15 BITTI rm-taban-1 rc=0 [kanit] d4a14-e2e-rapor-merkezi-ist-taban-1: GEÇTİ · çıkış 0 · 22/22 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 5f07e01 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.5
+17:31:15 BASLA rm-yeni-2 4.69 4.43 4.42 8/253 31095
+17:32:27 BITTI rm-yeni-2 rc=0 [kanit] d4a14-e2e-rapor-merkezi-ist-yeni-2: GEÇTİ · çıkış 0 · 22/22 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit a29a313 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.5
+17:32:27 BASLA rm-taban-2 3.94 4.25 4.36 3/254 31309
+17:33:41 BITTI rm-taban-2 rc=0 [kanit] d4a14-e2e-rapor-merkezi-ist-taban-2: GEÇTİ · çıkış 0 · 22/22 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 5f07e01 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.5
+17:34:03 BITTI d4a14-kahin-cari-taban-UTC rc=0 [kanit] d4a14-kahin-cari-taban-UTC: GEÇTİ · çıkış 0 · 29806/29806 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 5f07e01 +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.5
+17:34:05 TABAN BITTI
+17:34:50 BASLA d4a14-ders60-mutabakat-1000x1-UTC 1.85 3.42 4.04 3/231 32300
+17:36:44 BITTI d4a14-ders60-mutabakat-1000x1-UTC rc=0 [kanit] d4a14-ders60-mutabakat-1000x1-UTC: GEÇTİ · çıkış 0 · 1/1 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit ff2abae +1 izlenmeyen · linux 6.18.44-fc-v1252 x64 · Node v22.23.5
+17:36:46 BASLA d4a14-ders60-guvenilirlik-1000x1-UTC 1.76 2.93 3.79 1/231 32613
+17:43:50 BITTI d4a14-ders60-guvenilirlik-1000x1-UTC rc=0 [kanit] d4a14-ders60-guvenilirlik-1000x1-UTC: GEÇTİ · çıkış 0 · 2/2 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 0d0a979 +1 değişmiş dosya +1 izlenmeyen · linux 6.18.44-fc-v1252 x6
+17:43:52 BASLA d4a14-ders60-mutabakat-1000x1-Europe_Istanbul 1.03 1.60 2.85 1/134 1524
+17:45:43 BITTI d4a14-ders60-mutabakat-1000x1-Europe_Istanbul rc=0 [kanit] d4a14-ders60-mutabakat-1000x1-Europe_Istanbul: GEÇTİ · çıkış 0 · 1/1 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 076d364 +1 değişmiş dosya +1 izlenmeyen · linux 6.18.44-fc
+17:45:45 BASLA d4a14-ders60-guvenilirlik-1000x1-Europe_Istanbul 1.19 1.49 2.66 1/133 1775
+17:52:49 BITTI d4a14-ders60-guvenilirlik-1000x1-Europe_Istanbul rc=0 [kanit] d4a14-ders60-guvenilirlik-1000x1-Europe_Istanbul: GEÇTİ · çıkış 0 · 2/2 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 0a59f04 +1 değişmiş dosya +1 izlenmeyen · linux 6.18.44
+17:52:51 ASAMA BITTI ders60
+17:52:51 ZINCIR BITTI

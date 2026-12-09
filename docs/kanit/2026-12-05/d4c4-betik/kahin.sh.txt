@@ -1,0 +1,16 @@
+#!/bin/bash
+# D4c TUR 4 kâhin karşılaştırması (kâhin DEĞİŞMEZ): kök (yeni = kendi ağacım | eski = /dev/shm/d4c4-eski) × iş. Kullanım: kahin.sh <yeni|eski> <cari|defter|surucu1|surucu2> [TZ]
+S=/tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4c4
+R=$([ "$1" = eski ] && echo /dev/shm/d4c4-eski || echo /home/user/ofis---y-netimi/.claude/worktrees/agent-ae92490941711d91f)
+IS=$2; Z=${3:-UTC}
+cd "$R" || exit 1
+mkdir -p /dev/shm/d4c4-tmp $S/surucu-$1
+L="YUK_KILIT_BEKLE=7000 bash /tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/yuk-kilit.sh timeout -k 5 2400"
+E="env TZ=$Z TMPDIR=/dev/shm/d4c4-tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=$S/kanit"
+case $IS in
+  cari) $E YUK_KILIT_BEKLE=7000 bash $S/../yuk-kilit.sh timeout -k 5 2400 node tools/kanit.mjs kos "d4c4-kahin-cari-$1-${Z//\//_}" -- npm run --silent test:kahin-cari ;;
+  defter) $E YUK_KILIT_BEKLE=7000 bash $S/../yuk-kilit.sh timeout -k 5 1200 node tools/kanit.mjs kos "d4c4-kahin-defter-$1-${Z//\//_}" -- npm run --silent test:kahin-defter ;;
+  surucu1) $E YUK_KILIT_BEKLE=7000 bash $S/../yuk-kilit.sh timeout -k 5 1800 node tools/kanit.mjs kos "d4c4-surucu-$1-p1" -- node --disable-warning=ExperimentalWarning test/bagimsiz/muhasebe-surucu/kos.mjs --senaryo s1 --tz UTC,Europe/Istanbul --cikti $S/surucu-$1/p1 ;;
+  surucu2) $E YUK_KILIT_BEKLE=7000 bash $S/../yuk-kilit.sh timeout -k 5 2400 node tools/kanit.mjs kos "d4c4-surucu-$1-p2" -- node --disable-warning=ExperimentalWarning test/bagimsiz/muhasebe-surucu/kos.mjs --senaryo s0,s2,s3,s4,s5,s6,s7,s8,s9,gp0,ras --tz UTC,Europe/Istanbul --cikti $S/surucu-$1/p2 ;;
+esac
+echo "$1 $IS $Z çıkış $?"

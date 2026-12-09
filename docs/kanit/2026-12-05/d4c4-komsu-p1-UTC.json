@@ -1,0 +1,32 @@
+{
+  "ad": "d4c4-komsu-p1-UTC",
+  "komut": "node --test --test-reporter=tap --test-concurrency=3 test/accounts-stock.test.mjs test/acilis-isareti-246.test.mjs test/alerts.test.mjs test/banka-210-arayuz-hareket.test.mjs test/banka-210-asama6-kasa.test.mjs test/banka-210-bozarim.test.mjs test/banka-210-eslesmis.test.mjs test/banka-210-gg-eski.test.mjs test/banka-210-gg-tarama.test.mjs test/banka-210-gg2-bag.test.mjs test/banka-210-gg2-hesap.test.mjs test/banka-210-goc-zinciri.test.mjs test/banka-210-hiz-esdegerlik.test.mjs test/banka-210-istek-kimligi.test.mjs test/banka-210-kapi.test.mjs test/banka-210-nakit-akis-k10.test.mjs test/banka-210-post-statik.test.mjs test/banka-210-rapor-is-parcacigi.test.mjs test/banka-210-sira.test.mjs test/banka-210-transfer.test.mjs test/banka-220-pos-iz3.test.mjs test/banka-220-senet-121.test.mjs test/banka-230-46-iade-iptal.test.mjs test/banka-onarim-kayit-250.test.mjs test/bkt2-grup-tahsilat-acilis-252.test.mjs test/c1-tur1-249.test.mjs test/c6h-tek-okuma.test.mjs test/c7b-goc52-kilit-izi-250.test.mjs test/c7b-kilit-izi-250.test.mjs test/c7b-tur3b-eski-surum-250.test.mjs test/cari-vade-245.test.mjs test/ci-kapi-listesi.test.mjs test/defter-243-stok-acilis.test.mjs test/defter-turu-c4.test.mjs test/devir-d2-bakim-250.test.mjs test/devir-d3-banka.test.mjs test/devir-d3-eski-kapali-kart.test.mjs test/devir-d3-ileti-tum.test.mjs test/devir-d3-kural.test.mjs test/devir-d3-plan.test.mjs test/devir-d3-tarih.test.mjs test/devir-d3-zaman.test.mjs test/devir-d4a1-uzman.test.mjs test/devir-d4a10-sur7.test.mjs test/devir-d4a13-o1.test.mjs test/devir-d4a2-eksik-yol.test.mjs test/devir-d4a3-takas.test.mjs test/devir-d4a4-kapi.test.mjs test/devir-d4a5-evrak.test.mjs test/devir-d4a6-kdv-ozeti.test.mjs test/devir-d4a6-v251-zincir.test.mjs test/devir-d4a7-odeme-sozu.test.mjs test/devir-d4a9-ileti.test.mjs test/devir-d4a9-sur7.test.mjs test/devir-d4b2-dosya.test.mjs test/devir-d4c1-geri-al-yollar.test.mjs test/devir-d4c1-whatsapp.test.mjs test/devir-d4c2-yenile-kesinti.test.mjs test/devir-d4c3-b5.test.mjs test/devir-d4c4-b1.test.mjs test/devir-d4c4-neden.test.mjs test/devir-d4on-yol-251.test.mjs test/devir-hiz-onizleme.test.mjs test/donmus-defter-kilit-ucu-250.test.mjs test/donmus-defter-yasam-250.test.mjs test/edoc-kullanim-247.test.mjs test/ekstre-ayrinti-245.test.mjs test/events.test.mjs test/fatura-244-numara-tarih-onay.test.mjs test/fis-defteri-koruma-250.test.mjs test/gg243-dar-kontrol-gonderim.test.mjs test/goc-244-numara-tabani.test.mjs test/guncelleme-230-baglanti-sifirlama.test.mjs test/guvenilirlik-221-rastgele.test.mjs test/hesapsiz-isaret-250.test.mjs test/iade-210.test.mjs test/inceleme-221.test.mjs test/insight.test.mjs test/iz1-kasa-acilis.test.mjs test/izt4-s255-bagli-odeme-250.test.mjs test/kapama-rastgele-223.test.mjs test/kapi-donen-ofis-247.test.mjs test/kapi-l1-kahin-f3-248.test.mjs test/kapi-son-dar-d1-248.test.mjs test/kapi-tunel-247.test.mjs test/kasa-acilis-b6-250.test.mjs test/kasa-acilis-once-250.test.mjs test/kasa-acilis-vergi-s94-250.test.mjs test/kdv-ozeti-kayitsiz-atlama-252.test.mjs test/kdv-ozeti-s4-guncel-degil-251.test.mjs test/kg16-geri-alma-250.test.mjs test/kilit-s-kd3-1-251.test.mjs test/kilit2-ileti-adimlari-251.test.mjs test/kilit3-sk65-252.test.mjs test/kilit4b2-iade-mahsup-252.test.mjs test/kullanici-yetki-210.test.mjs test/kural-farki-yil-250.test.mjs test/liste-kapisi-daha-fazla.test.mjs test/mobil-247.test.mjs test/mobil-karekod-248.test.mjs test/mobil-ozet-247.test.mjs test/mutabakat-cekirdek.test.mjs test/nihai-tuketici-u1-244.test.mjs test/obligation-input-250.test.mjs test/platform-tasinabilirlik.test.mjs test/raporlar-209.test.mjs test/s160-iptal-yollari-250.test.mjs test/s229-eski-surum-250.test.mjs test/silinenler-donem-kilidi-244.test.mjs test/stok-alis-iadesi-246.test.mjs test/supheli-230-yargic.test.mjs test/supheli-degersiz-m2t5-251.test.mjs test/supheli-ileti-b8-250.test.mjs test/table-columns.test.mjs test/temporal.test.mjs test/tyk-kapanis-dis-250.test.mjs test/tyk-tur2a-250.test.mjs test/ux18-cek-fatura-244.test.mjs test/vade-takip-soz-b7-250.test.mjs test/whatsapp-dk7-belirsiz-ileti-248.test.mjs test/whatsapp-q4-dosyasiz-imzali-248.test.mjs test/whatsapp-t2dk-orta1-248.test.mjs test/whatsapp-w2-kaldir-250.test.mjs test/whatsapp-w4-gonderim-248.test.mjs test/whatsapp-wt2-kod0-250.test.mjs test/yedek-220-inceleme.test.mjs",
+  "commit": "807dfa7a43e095aec6af30796d2e0310713eba47",
+  "dal": "worktree-agent-ae92490941711d91f",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T13:52:31.970Z",
+  "sure_sn": 285.8,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 1148,
+    "gecen": 1148,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/-home-user/de5e1cbf-7e68-5683-b7bb-f27655eaed4f/scratchpad/d4c4/kanit/2026-12-05/d4c4-komsu-p1-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ae92490941711d91f",
+  "ham_cikti_sha256": "a82d7e218f4770bb0a4dbb07f6345f523287ea0023831c274dd5adc1e5114517",
+  "ham_cikti_bayt": 532974
+}

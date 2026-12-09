@@ -1,0 +1,50 @@
+# D4a TUR 14 — komşu parçalarının TAP günlüğünden dosya başına sayım (ders 10: dosya adlarıyla tek tek sayım).
+# Üst düzey 'Subtest' adı, parçanın dosya listesindeki test dosyalarının kaynağında aranır; her üst düzey bloğun
+# altındaki yaprak 'ok' / 'not ok' satırları o dosyaya yazılır. Eşlenemeyen blok '?' diye ayrıca sayılır.
+# Kullanım: python3 -I dosya-say.py <parça-liste-dosyası> <log> [<log> ...]
+import re, sys, os
+W = "/home/user/ofis---y-netimi/.claude/worktrees/agent-ab05874101f8cbaaa"
+files = open(sys.argv[1]).read().split()
+src = {f: open(os.path.join(W, f), encoding="utf-8").read() for f in files}
+pats = {}
+for f in files:
+    ps = []
+    for m in re.finditer(r"\b(?:describe|test|it|suite)\(\s*([\"'`])((?:\\.|(?!\1).)*)\1", src[f], re.S):
+        lit = m.group(2)
+        parts = re.split(r"\$\{[^}]*\}", lit) if m.group(1) == "`" else [lit]
+        if sum(len(x) for x in parts) < 8: continue
+        ps.append(re.compile("^" + ".*".join(re.escape(x.replace("\\'", "'").replace('\\"', '"')) for x in parts) + "$", re.S))
+    pats[f] = ps
+def find(name):
+    hits = [f for f in files if any(p.match(name) for p in pats[f])]
+    if len(hits) == 1: return hits[0]
+    if not hits:
+        h2 = [f for f in files if name in src[f]]
+        if len(h2) == 1: return h2[0]
+        return "?"
+    return "?(" + ",".join(os.path.basename(h) for h in hits) + ")"
+for log in sys.argv[2:]:
+    lines = open(log, encoding="utf-8", errors="replace").read().split("\n")
+    per = {}; cur = None; blocks = []
+    for i, l in enumerate(lines):
+        m = re.match(r"^# Subtest: (.*)$", l)
+        if m:
+            cur = find(m.group(1).strip()); blocks.append(cur); continue
+        m = re.match(r"^(\s*)(ok|not ok) \d+ - ", l)
+        if m and cur is not None:
+            # yaprak mı: sonraki YAML bloğunda type: 'test'
+            j = i + 1
+            typ = None
+            while j < len(lines) and j < i + 8:
+                t = re.search(r"type: '(\w+)'", lines[j])
+                if t: typ = t.group(1); break
+                j += 1
+            if typ == "test":
+                p, f = per.get(cur, (0, 0))
+                per[cur] = (p + (m.group(2) == "ok"), f + (m.group(2) != "ok"))
+    tot = [0, 0]
+    print("##", os.path.basename(log))
+    for f in files + sorted(k for k in per if k not in files):
+        p, x = per.get(f, (0, 0)); tot[0] += p; tot[1] += x
+        print(f"| {f} | {p} / {x} |")
+    print(f"| TOPLAM ({len(files)} dosya) | {tot[0]} / {tot[1]} |")

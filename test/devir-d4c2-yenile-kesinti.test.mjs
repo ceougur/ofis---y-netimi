@@ -80,7 +80,8 @@ describe("D4c TUR 2 — Devri Yenile kesme noktaları: YA önceki çift YA yenil
       const cut = await cutAt(kind, point);
       if (kind === "kes") {
         assert.equal(cut.result.state, state, JSON.stringify(cut.result.nedenler || []).slice(0, 400));
-        if (state === "stopped") assert.equal(cut.result.nedenler[0].kod, "yenile:kilitli-dosya", JSON.stringify(cut.result.nedenler).slice(0, 400));
+        // 2.5.2 D4c TUR 4 (İş 2 — BM-D5T3-1 (3)): takas kancası dosya kullanımı DEĞİL — önceden yanlış nedenle 'yenile:kilitli-dosya' bekleniyordu.
+        if (state === "stopped") assert.equal(cut.result.nedenler[0].kod, "yenile:takas-kesildi", JSON.stringify(cut.result.nedenler).slice(0, 400));
         assert.equal(stateOf(cut, cut.side.server.app), hal);
         return;
       }

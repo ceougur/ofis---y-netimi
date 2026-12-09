@@ -1,0 +1,48 @@
+{
+  "ad": "d5t3-mut-m2-dugme-acik-saf-Europe_Istanbul",
+  "komut": "node --test test/devir-d5-saf.test.mjs test/devir-d5t2-saf.test.mjs test/devir-d5t3-saf.test.mjs",
+  "commit": null,
+  "dal": null,
+  "kirli": null,
+  "izlenmeyen": null,
+  "platform": "linux 6.18.44-fc-v1252 x64",
+  "node": "v22.23.4",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-05T10:48:22.292Z",
+  "sure_sn": 0.9,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 187,
+    "gecen": 184,
+    "basarisiz": 3,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 3 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "D5 TUR 3 — Devri Yenile düğmesi durum alanından › her 'mumkun: false' hâli → kapalı, 'Devri Yenile: <başlık>.' cümlesi, dört alanlı neden; dönüş yalnız 'suruyor' + is",
+      "konum": "test/devir-d5t3-saf.test.mjs:65:3",
+      "hata": "yeniden-baslatma-bekliyor · true !== false (beklenen false, gelen true)"
+    },
+    {
+      "ad": "D5 TUR 3 — Devri Yenile düğmesi durum alanından › mumkun yalnız === true açar ('false' metni, 1, eksik → kapalı)",
+      "konum": "test/devir-d5t3-saf.test.mjs:84:3",
+      "hata": "false · true !== false (beklenen false, gelen true)"
+    },
+    {
+      "ad": "D5 TUR 3 — Devri Yenile düğmesi durum alanından › bilinmeyen durum / bozuk neden ekranı düşürmez: kapalı + genel cümle",
+      "konum": "test/devir-d5t3-saf.test.mjs:87:3",
+      "hata": "Expected values to be strictly equal: · true !== false (beklenen false, gelen true)"
+    }
+  ],
+  "ham_cikti": "../../../home/user/ofis---y-netimi/.claude/worktrees/agent-a26d310fbc757d224/docs/kanit/2026-12-05/d5t3/2026-12-05/d5t3-mut-m2-dugme-acik-saf-Europe_Istanbul.log",
+  "klasor": "/dev/shm/d5t3-mut-m2-dugme-acik",
+  "ham_cikti_sha256": "c13e7107a95674f85e8750144b721164a8fe86a4311e7794423cef3df050bd62",
+  "ham_cikti_bayt": 45448
+}

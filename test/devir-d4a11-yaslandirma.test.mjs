@@ -4,7 +4,7 @@
 // DERS 59 — hangi yanlış kod bu testi geçerdi? Tabandaki kod (devrin vadesiz Borç Toplamı satırı K+1 tarihiyle en yeni sayılıp kalanı açık kalemden ÖNCE üstlenir) S2 / S4 / S9'da
 // dilimleri (1–30'a kayan 4.000 / 500 / 600), S8'de dilim aynı kalsa da Vade Gecikme'yi (26 → 4) değiştirir; açık kalemi asıl vadesi yerine devir gününden (01.01) yaşlandıran kod
 // S1 / S2 / S3'te 31–60 / 61–90'ı 1–30'a taşır; belge gününden yaşlandıran kod Vade Gecikme'yi değiştirir (S1: 36 → 77). Ayırt EDEMEDİĞİ: yalnız 'Faturasız' sütunu (B5 — D4c TUR 2 / D5;
-// karşılaştırma dışı). S10 (vadeli Borç Yaz) bilinen farktır — BAŞ MİMAR KARARI GEREKİYOR (d4a11-rapor): devirsiz faturasız hareketi HAREKET gününden, devir kalemi vadesinden yaşlanır.
+// karşılaştırma dışı). S10 (vadeli Borç Yaz) TUR 11'de bilinen farktı (devir kalemi vadesinden yaşlanıyordu); D4a TUR 14 İş S'den (S-D4A11-3 = A) beri devirli = devirsiz.
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import { boot, must } from "./banka-210-ortak.mjs";
@@ -98,7 +98,7 @@ describe("D4a TUR 11 — devirden sonra Alacak Yaşlandırma devirli = devirsiz 
   });
 
   for (const option of OPTIONS) {
-    it(`${option}: S1–S9 her carinin yaşlandırma satırı ('Faturasız' dışında) devirli = devirsiz; S10 bilinen fark aynen`, async () => {
+    it(`${option}: S1–S10 her carinin yaşlandırma satırı ('Faturasız' dışında) devirli = devirsiz`, async () => {
       const a = await agingOf(devirsiz);
       const b = await agingOf(devirli[option]);
       const table = [];
@@ -115,20 +115,21 @@ describe("D4a TUR 11 — devirden sonra Alacak Yaşlandırma devirli = devirsiz 
       assert.equal(cell(names.evrak, 1), "26");
       assert.deepEqual([cell(names.karma, 3), cell(names.karma, 4)], ["900,00 TL", "1.400,00 TL"]);
       assert.equal(b.has(names.alacakli), false, "alacaklı cari yaşlandırmada yok");
-      // S10 — BİLİNEN FARK (BAŞ MİMAR KARARI GEREKİYOR; d4a11-rapor): vadeli Borç Yaz devirsizde hareket günüyle (28.12 → 1–30), devirlide vadesiyle (10.02.2027 → gelmemiş).
+      // S10 — 2.5.2 D4a TUR 14 İş S (S-D4A11-3 = A, kullanıcı 04.12.2026: devirli devirsiz gibi): vadeli Borç Yaz iki dosyada da HAREKET gününden (28.12 → 1–30). Önceden (TUR 11)
+      // bilinen fark: devirlide vadesinden (10.02.2027 → Vadesi Gelmemiş) — test bilerek değişti (rapor d4a14 'BİLEREK DEĞİŞEN KOMŞU TEST').
       assert.deepEqual([a.get(names.vadeli)?.[2], a.get(names.vadeli)?.[3]], ["0,00 TL", "700,00 TL"], "S10 devirsiz");
-      assert.deepEqual([b.get(names.vadeli)?.[2], b.get(names.vadeli)?.[3], b.get(names.vadeli)?.[6]], ["700,00 TL", "0,00 TL", "1.400,00 TL"], "S10 devirli (bilinen fark)");
+      assert.deepEqual(strip(b.get(names.vadeli) || null), strip(a.get(names.vadeli) || null), "S10 devirli = devirsiz");
     });
   }
 
-  it("özet: Toplam devirli = devirsiz (Toplam Gecikmiş S10'un bilinen farkı kadar ayrışır: 700)", async () => {
+  it("özet: Toplam ve Toplam Gecikmiş devirli = devirsiz (D4a TUR 14 İş S'den önce S10 kadar — 700 — ayrışıyordu)", async () => {
     const summaryOf = async side => Object.fromEntries((await must("alacak-yaslandirma", side.api.get("/api/workspace/report-center/alacak-yaslandirma"))).summary);
     const money = text => Number(String(text || "0").replace(/[^\d,-]/g, "").replace(",", "."));
     const base = await summaryOf(devirsiz);
     for (const option of OPTIONS) {
       const got = await summaryOf(devirli[option]);
       assert.equal(got.Toplam, base.Toplam, option);
-      assert.equal(money(base["Toplam Gecikmiş"]) - money(got["Toplam Gecikmiş"]), 700, option);
+      assert.equal(money(base["Toplam Gecikmiş"]) - money(got["Toplam Gecikmiş"]), 0, option);
     }
   });
 });

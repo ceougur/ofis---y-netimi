@@ -1,0 +1,131 @@
+TAP version 13
+# (node:29293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 14 İş S — devir kaleminin Alacak Yaşlandırma dilimi asıl hareket gününden (devirli = devirsiz)
+    # Subtest: Borç Yaz kalemleri hareket gününden, fatura kalemi vadesinden; satırlar ve özet devirsizle aynı
+    not ok 1 - Borç Yaz kalemleri hareket gününden, fatura kalemi vadesinden; satırlar ve özet devirsizle aynı
+      ---
+      duration_ms: 1456.374753
+      type: 'test'
+      location: '/dev/shm/d4a14-taban/test/devir-d4a14-is-s.test.mjs:35:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        özet devirli = devirsiz
+        + actual - expected
+        ... Skipped lines
+        
+          [
+            [
+              'Vadesi Gelmemiş',
+        +     '1.100,00 TL'
+        -     '400,00 TL'
+            ],
+            [
+              '1–30 gün',
+              '0,00 TL'
+            ],
+            [
+              '31–60 gün',
+        +     '0,00 TL'
+        -     '700,00 TL'
+            ],
+            [
+              '61–90 gün',
+              '0,00 TL'
+            ],
+        ...
+              'Toplam Gecikmiş',
+        +     '300,00 TL'
+        -     '1.000,00 TL'
+            ],
+            [
+              'Toplam',
+              '1.400,00 TL'
+            ],
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'Vadesi Gelmemiş'
+          1: '400,00 TL'
+        1:
+          0: '1–30 gün'
+          1: '0,00 TL'
+        2:
+          0: '31–60 gün'
+          1: '700,00 TL'
+        3:
+          0: '61–90 gün'
+          1: '0,00 TL'
+        4:
+          0: '90+ gün'
+          1: '300,00 TL'
+        5:
+          0: 'Toplam Gecikmiş'
+          1: '1.000,00 TL'
+        6:
+          0: 'Toplam'
+          1: '1.400,00 TL'
+        7:
+          0: 'Faturasız Alacak (dilimlere dahil)'
+          1: '1.000,00 TL'
+        8:
+          0: 'Şüpheli Alacak (dilimlere dahil)'
+          1: '0,00 TL'
+      actual:
+        0:
+          0: 'Vadesi Gelmemiş'
+          1: '1.100,00 TL'
+        1:
+          0: '1–30 gün'
+          1: '0,00 TL'
+        2:
+          0: '31–60 gün'
+          1: '0,00 TL'
+        3:
+          0: '61–90 gün'
+          1: '0,00 TL'
+        4:
+          0: '90+ gün'
+          1: '300,00 TL'
+        5:
+          0: 'Toplam Gecikmiş'
+          1: '300,00 TL'
+        6:
+          0: 'Toplam'
+          1: '1.400,00 TL'
+        7:
+          0: 'Faturasız Alacak (dilimlere dahil)'
+          1: '1.000,00 TL'
+        8:
+          0: 'Şüpheli Alacak (dilimlere dahil)'
+          1: '0,00 TL'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/d4a14-taban/test/devir-d4a14-is-s.test.mjs:54:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..1
+not ok 1 - D4a TUR 14 İş S — devir kaleminin Alacak Yaşlandırma dilimi asıl hareket gününden (devirli = devirsiz)
+  ---
+  duration_ms: 1457.430575
+  type: 'suite'
+  location: '/dev/shm/d4a14-taban/test/devir-d4a14-is-s.test.mjs:34:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 1
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1893.712583

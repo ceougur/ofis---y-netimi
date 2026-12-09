@@ -1,0 +1,128 @@
+(node:30271) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30271) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+2.5.1 verisi (kilitsiz): Fiş 2026-000001 2026-01-01 22300 TL; 2.5.1'de kilit kaldırılmış
+  ✓ ön koşul (2.5.1 verisi): kilit yok, 1 düzeltme fişi
+
+■ kilitsiz: Kural Farkı Düzeltme ikinci fiş ÖNERMEZ; fazla fişi adıyla söyler ve Ters Kaydet'e yönlendirir (ekran = Mutabakat Testi)
+  ekran: Dönem kilidi yok; düzeltilecek kilitli dönem farkı yok. Kural Farkı Düzeltme Fişi (Fiş 2026-000001) artık fazla; yeni düzeltme fişi önerilmez. Fişi aşağıdaki Yazılmış Düzeltme Fişleri'nden Ters Kaydet ile ters kaydedin.
+  ✓ sunucu: yeni fiş önerilmez (kod rule-diff-over, satır 0, toplam 0)
+  ✓ ekrandaki neden sunucunun alanı (istemci hesabı yok)
+  ✓ neden fazla fişi adıyla söyler ve ters kaydettirir (Fiş 2026-000001; rule-diff-over — S-SONDA-K1 = A)
+  ✓ Fişi Kaydet pasif
+  ✓ Fiş 2026-000001: Ters Kaydet etkin (fiş kilitli dönemde değil — 2026-01-01)
+  Mutabakat Testi: Kilitli dönemde düzeltilecek kural farkı kalmadı (kilit kaldırıldı ya da dönem güncel kuralla yeniden dondu); Kural Farkı Düzeltme Fişi (Fiş 2026-000001) artık fazla — Yönetim › Sistem › Kural Farkı Düzeltme'den ters kaydedin.
+  ✓ Mutabakat Testi aynı yolu söyler (fazla fiş adıyla, Ters Kaydet; yeni fiş değil)
+  ders 57 — neden yazısı (mevcut öğe, yeni denetim yok): {"font":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif | 14px | 400","border":"0px none","height":42,"whiteSpace":"normal"}
+
+■ kilitsiz: Ters Kaydet ekrandan → fark kapanır, Mutabakat temiz, ikinci fiş yok
+  ✓ Fiş 2026-000001: Ters Kaydet etkin
+  ✓ onay metni fişin kendi tarihini söyler: Ters kayıt fişi düzeltme fişinin kendi tarihiyle (01.01.2026) yazılır; kural farkı yeniden düzeltilmemiş görünür.
+  ✓ veri tabanı: Fiş 2026-000001 ters kaydı 2026-01-01 (fişin kendi tarihi 2026-01-01)
+  ✓ veri tabanı: yeni fiş yazılmadı (1 düzeltme fişi — yalnız F1 ve ters kaydı)
+  ✓ 1–5 sınıfı fark yok ({})
+  ✓ Mutabakat Testi'nde kural farkı uyarısı yok
+  ters kayıttan sonra ekran: Dönem kilidi yok; düzeltilecek kilitli dönem farkı yok.
+  ✓ ters kayıttan sonra öneri yok (rule-diff-no-lock)
+  ✓ sayfa hatası yok
+(node:30271) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+2.5.1 verisi (kilit 30.09.2025): Fiş 2026-000001 2026-01-01 22300 TL; 2.5.1'de kilit kaldırılmış; 2.5.2'de ekrandan 30.09.2025 gününe kilitlenir
+  ✓ ön koşul (2.5.1 verisi): kilit yok, 1 düzeltme fişi
+(node:30271) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  Kilitle bildirimi: 30.09.2025 ve öncesi kilitlendi.×
+  ✓ ekrandan kilit 30.09.2025 (veri tabanı: 2025-09-30)
+
+■ kilit 30.09.2025: Kural Farkı Düzeltme ikinci fiş ÖNERMEZ; fazla fişi adıyla söyler ve Ters Kaydet'e yönlendirir (ekran = Mutabakat Testi)
+  ekran: Kural Farkı Düzeltme Fişi (Fiş 2026-000001) kilitli dönemin farkından fazla (kilit, fişin yılından geriye alındı); bu döneme fiş önerilmez. Fişi aşağıdaki Yazılmış Düzeltme Fişleri'nden kendi yılında ters kaydedin; kalan fark varsa sonra burada görünür.
+  ✓ sunucu: yeni fiş önerilmez (kod rule-diff-own-year, satır 0, toplam 0)
+  ✓ ekrandaki neden sunucunun alanı (istemci hesabı yok)
+  ✓ neden fazla fişi adıyla söyler ve ters kaydettirir (Fiş 2026-000001; rule-diff-own-year — kilit fişin yılından geriye, değişmez)
+  ✓ Fişi Kaydet pasif
+  ✓ Fiş 2026-000001: Ters Kaydet etkin (fiş kilitli dönemde değil — 2026-01-01)
+  Mutabakat Testi: Kural Farkı Düzeltme Fişi (Fiş 2026-000001) kilitli dönemin farkından fazla (kilit, fişin yılından geriye alındı) — fişi kendi yılında, Yönetim › Sistem › Kural Farkı Düzeltme'den ters kaydedin; kalan fark varsa sonra ön izlemede görünür.
+  ✓ Mutabakat Testi aynı yolu söyler (fazla fiş adıyla, Ters Kaydet; yeni fiş değil)
+  ders 57 — neden yazısı (mevcut öğe, yeni denetim yok): {"font":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif | 14px | 400","border":"0px none","height":42,"whiteSpace":"normal"}
+
+■ kilit 30.09.2025: Ters Kaydet ekrandan → fark kapanır, Mutabakat temiz, ikinci fiş yok
+  ✓ Fiş 2026-000001: Ters Kaydet etkin
+  ✓ onay metni fişin kendi tarihini söyler: Ters kayıt fişi düzeltme fişinin kendi tarihiyle (01.01.2026) yazılır; kural farkı yeniden düzeltilmemiş görünür.
+  ✓ veri tabanı: Fiş 2026-000001 ters kaydı 2026-01-01 (fişin kendi tarihi 2026-01-01)
+  ✓ veri tabanı: yeni fiş yazılmadı (1 düzeltme fişi — yalnız F1 ve ters kaydı)
+  ✓ 1–5 sınıfı fark yok ({})
+  ✓ Mutabakat Testi'nde kural farkı uyarısı yok
+  ters kayıttan sonra ekran: Düzeltilecek kural farkı yok.
+  ✓ ters kayıttan sonra öneri yok (rule-diff-nothing)
+  ✓ sayfa hatası yok
+(node:30271) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+2.5.1 verisi (kilit 30.12.2025): Fiş 2026-000001 2026-01-01 22300 TL; 2.5.1'de kilit kaldırılmış; 2.5.2'de ekrandan 30.12.2025 gününe kilitlenir
+  ✓ ön koşul (2.5.1 verisi): kilit yok, 1 düzeltme fişi
+(node:30271) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  Kilitle bildirimi: 30.12.2025 ve öncesi kilitlendi.×
+  ✓ ekrandan kilit 30.12.2025 (veri tabanı: 2025-12-30)
+
+■ kilit 30.12.2025: Kural Farkı Düzeltme ikinci fiş ÖNERMEZ; fazla fişi adıyla söyler ve Ters Kaydet'e yönlendirir (ekran = Mutabakat Testi)
+  ekran: Kural Farkı Düzeltme Fişi (Fiş 2026-000001) kilitli dönemin farkından fazla (kilit, fişin yılından geriye alındı); bu döneme fiş önerilmez. Fişi aşağıdaki Yazılmış Düzeltme Fişleri'nden kendi yılında ters kaydedin; kalan fark varsa sonra burada görünür.
+  ✓ sunucu: yeni fiş önerilmez (kod rule-diff-own-year, satır 0, toplam 0)
+  ✓ ekrandaki neden sunucunun alanı (istemci hesabı yok)
+  ✓ neden fazla fişi adıyla söyler ve ters kaydettirir (Fiş 2026-000001; rule-diff-own-year — kilit fişin yılından geriye, değişmez)
+  ✓ Fişi Kaydet pasif
+  ✓ Fiş 2026-000001: Ters Kaydet etkin (fiş kilitli dönemde değil — 2026-01-01)
+  Mutabakat Testi: Kural Farkı Düzeltme Fişi (Fiş 2026-000001) kilitli dönemin farkından fazla (kilit, fişin yılından geriye alındı) — fişi kendi yılında, Yönetim › Sistem › Kural Farkı Düzeltme'den ters kaydedin; kalan fark varsa sonra ön izlemede görünür.
+  ✓ Mutabakat Testi aynı yolu söyler (fazla fiş adıyla, Ters Kaydet; yeni fiş değil)
+  ders 57 — neden yazısı (mevcut öğe, yeni denetim yok): {"font":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif | 14px | 400","border":"0px none","height":42,"whiteSpace":"normal"}
+
+■ kilit 30.12.2025: Ters Kaydet ekrandan → fark kapanır, Mutabakat temiz, ikinci fiş yok
+  ✓ Fiş 2026-000001: Ters Kaydet etkin
+  ✓ onay metni fişin kendi tarihini söyler: Ters kayıt fişi düzeltme fişinin kendi tarihiyle (01.01.2026) yazılır; kural farkı yeniden düzeltilmemiş görünür.
+  ✓ veri tabanı: Fiş 2026-000001 ters kaydı 2026-01-01 (fişin kendi tarihi 2026-01-01)
+  ✓ veri tabanı: yeni fiş yazılmadı (1 düzeltme fişi — yalnız F1 ve ters kaydı)
+  ✓ 1–5 sınıfı fark yok ({})
+  ✓ Mutabakat Testi'nde kural farkı uyarısı yok
+  ters kayıttan sonra ekran: Düzeltilecek kural farkı yok.
+  ✓ ters kayıttan sonra öneri yok (rule-diff-nothing)
+  ✓ sayfa hatası yok
+(node:30271) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+2.5.1 verisi (kilit 31.12.2025): Fiş 2026-000001 2026-01-01 22300 TL; 2.5.1'de kilit kaldırılmış; 2.5.2'de ekrandan 31.12.2025 gününe kilitlenir
+  ✓ ön koşul (2.5.1 verisi): kilit yok, 1 düzeltme fişi
+(node:30271) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  Kilitle bildirimi: 31.12.2025 ve öncesi kilitlendi.×
+  ✓ ekrandan kilit 31.12.2025 (veri tabanı: 2025-12-31)
+
+■ kilit 31.12.2025: Kural Farkı Düzeltme ikinci fiş ÖNERMEZ; fazla fişi adıyla söyler ve Ters Kaydet'e yönlendirir (ekran = Mutabakat Testi)
+  ekran: Kilitli dönemde düzeltilecek kural farkı kalmadı (kilit kaldırıldı ya da dönem güncel kuralla yeniden dondu). Kural Farkı Düzeltme Fişi (Fiş 2026-000001) artık fazla; yeni düzeltme fişi önerilmez. Fişi aşağıdaki Yazılmış Düzeltme Fişleri'nden Ters Kaydet ile ters kaydedin.
+  ✓ sunucu: yeni fiş önerilmez (kod rule-diff-over, satır 0, toplam 0)
+  ✓ ekrandaki neden sunucunun alanı (istemci hesabı yok)
+  ✓ neden fazla fişi adıyla söyler ve ters kaydettirir (Fiş 2026-000001; rule-diff-over — S-SONDA-K1 = A)
+  ✓ Fişi Kaydet pasif
+  ✓ Fiş 2026-000001: Ters Kaydet etkin (fiş kilitli dönemde değil — 2026-01-01)
+  Mutabakat Testi: Kilitli dönemde düzeltilecek kural farkı kalmadı (kilit kaldırıldı ya da dönem güncel kuralla yeniden dondu); Kural Farkı Düzeltme Fişi (Fiş 2026-000001) artık fazla — Yönetim › Sistem › Kural Farkı Düzeltme'den ters kaydedin.
+  ✓ Mutabakat Testi aynı yolu söyler (fazla fiş adıyla, Ters Kaydet; yeni fiş değil)
+  ders 57 — neden yazısı (mevcut öğe, yeni denetim yok): {"font":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif | 14px | 400","border":"0px none","height":63,"whiteSpace":"normal"}
+
+■ kilit 31.12.2025: Ters Kaydet ekrandan → fark kapanır, Mutabakat temiz, ikinci fiş yok
+  ✓ Fiş 2026-000001: Ters Kaydet etkin
+  ✓ onay metni fişin kendi tarihini söyler: Ters kayıt fişi düzeltme fişinin kendi tarihiyle (01.01.2026) yazılır; kural farkı yeniden düzeltilmemiş görünür.
+  ✓ veri tabanı: Fiş 2026-000001 ters kaydı 2026-01-01 (fişin kendi tarihi 2026-01-01)
+  ✓ veri tabanı: yeni fiş yazılmadı (1 düzeltme fişi — yalnız F1 ve ters kaydı)
+  ✓ 1–5 sınıfı fark yok ({})
+  ✓ Mutabakat Testi'nde kural farkı uyarısı yok
+  ters kayıttan sonra ekran: Düzeltilecek kural farkı yok.
+  ✓ ters kayıttan sonra öneri yok (rule-diff-nothing)
+  ✓ sayfa hatası yok
+
+TAMAM: 63 denetim geçti, 0 başarısız.
+
+# tests 63
+# pass 63
+# fail 0

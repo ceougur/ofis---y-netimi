@@ -1,0 +1,5 @@
+DEVIRSIZ sıfır bakiyeli: 409 period-locked Bu carinin 31.12.2026 ve öncesinde (kapatılmış dönem) hareketi var; cari türü değiştirilemez. Kapanmış dönemin mizanı değişirdi. Gerekirse yönetici dönem kilidi
+DEVIRSIZ hareketsiz: 200  
+devir done
+DEVIRLI sıfır bakiyeli: 409 devir-account-type Sıfır Bakiyeli Cari carisinin devredilmiş 2026 yılında (31.12.2026 ve öncesi) kaydı var; 2026 yılı 31.12.2026 tarihinde yıl sonu devriyle arşive ayrıldı ve cari
+DEVIRLI hareketsiz: 200  
