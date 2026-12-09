@@ -1,0 +1,257 @@
+{
+ "ROOT": "/dev/shm/ana-dk2",
+ "TZ": "Europe/Istanbul",
+ "lock": {
+  "status": 200,
+  "hata": ""
+ },
+ "devirsizIade": {
+  "iki": [
+   "2027-01-02x1:200",
+   "2027-01-03x1:200"
+  ],
+  "k1": [
+   "2027-01-01x1:200"
+  ],
+  "asan": [
+   "2027-01-03x2:200"
+  ],
+  "sonra": [
+   "2027-01-04x1:200"
+  ]
+ },
+ "devirsizDuzenle": {
+  "iki": "409/- Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \"Fazlasını Avans Yaz\" ile kaydedin.",
+  "k1": "200/200",
+  "asan": "409/- Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \"Fazlasını Avans Yaz\" ile kaydedin.",
+  "sonra": "200/200"
+ },
+ "devirsiz": {
+  "iki": {
+   "toplam": 300,
+   "kalemler": [
+    "2027-02-01:300"
+   ],
+   "bakiye": 0,
+   "planRemaining": 0,
+   "overdue": 0,
+   "overdueDebt": 0
+  },
+  "k1": {
+   "toplam": 600,
+   "kalemler": [
+    "2027-02-01:300",
+    "2027-04-01:300"
+   ],
+   "bakiye": 150,
+   "planRemaining": 150,
+   "overdue": 0,
+   "overdueDebt": 0
+  },
+  "asan": {
+   "toplam": 600,
+   "kalemler": [
+    "2027-02-01:300",
+    "2027-03-01:300"
+   ],
+   "bakiye": -300,
+   "planRemaining": 0,
+   "overdue": 0,
+   "overdueDebt": 0
+  },
+  "sonra": {
+   "toplam": 900,
+   "kalemler": [
+    "2027-02-01:300",
+    "2027-03-01:300",
+    "2027-04-01:300"
+   ],
+   "bakiye": 150,
+   "planRemaining": 150,
+   "overdue": 0,
+   "overdueDebt": 0
+  },
+  "acikFaturalar": {
+   "satir": 1,
+   "ozet": [
+    [
+     "Açık Alacak",
+     "0,00 TL"
+    ],
+    [
+     "Açık Borç",
+     "300,00 TL"
+    ]
+   ]
+  },
+  "yaslandirma": [
+   [
+    "Vadesi Gelmemiş",
+    "300,00 TL"
+   ],
+   [
+    "1–30 gün",
+    "0,00 TL"
+   ],
+   [
+    "31–60 gün",
+    "0,00 TL"
+   ],
+   [
+    "61–90 gün",
+    "0,00 TL"
+   ],
+   [
+    "90+ gün",
+    "0,00 TL"
+   ],
+   [
+    "Toplam Gecikmiş",
+    "0,00 TL"
+   ],
+   [
+    "Toplam",
+    "300,00 TL"
+   ],
+   [
+    "Faturasız Alacak (dilimlere dahil)",
+    "0,00 TL"
+   ],
+   [
+    "Şüpheli Alacak (dilimlere dahil)",
+    "0,00 TL"
+   ]
+  ]
+ },
+ "devirsizKirmizi": [],
+ "devir": "done",
+ "devirNeden": [],
+ "devirSonrasiKirmizi": [],
+ "devirliIade": {
+  "iki": [
+   "2027-01-02x1:200",
+   "2027-01-03x1:200"
+  ],
+  "k1": [
+   "2027-01-01x1:200"
+  ],
+  "asan": [
+   "2027-01-03x2:200"
+  ],
+  "sonra": [
+   "2027-01-04x1:404 Fatura bulunamadı."
+  ]
+ },
+ "devirliDuzenle": {
+  "iki": "409/- Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \"Fazlasını Avans Yaz\" ile kaydedin.",
+  "k1": "200/200",
+  "asan": "409/- Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \"Fazlasını Avans Yaz\" ile kaydedin.",
+  "sonra": "200/200"
+ },
+ "devirli": {
+  "iki": {
+   "toplam": 300,
+   "kalemler": [
+    "2027-02-01:300"
+   ],
+   "bakiye": 0,
+   "planRemaining": 0,
+   "overdue": 0,
+   "overdueDebt": 0
+  },
+  "k1": {
+   "toplam": 600,
+   "kalemler": [
+    "2027-02-01:300",
+    "2027-04-01:300"
+   ],
+   "bakiye": 150,
+   "planRemaining": 150,
+   "overdue": 0,
+   "overdueDebt": 0
+  },
+  "asan": {
+   "toplam": 600,
+   "kalemler": [
+    "2027-02-01:300",
+    "2027-03-01:300"
+   ],
+   "bakiye": -300,
+   "planRemaining": 0,
+   "overdue": 0,
+   "overdueDebt": 0
+  },
+  "sonra": {
+   "toplam": 900,
+   "kalemler": [
+    "2027-02-01:300",
+    "2027-03-01:300",
+    "2027-04-01:300"
+   ],
+   "bakiye": 450,
+   "planRemaining": 450,
+   "overdue": 0,
+   "overdueDebt": 0
+  },
+  "acikFaturalar": {
+   "satir": 1,
+   "ozet": [
+    [
+     "Açık Alacak",
+     "0,00 TL"
+    ],
+    [
+     "Açık Borç",
+     "300,00 TL"
+    ]
+   ]
+  },
+  "yaslandirma": [
+   [
+    "Vadesi Gelmemiş",
+    "600,00 TL"
+   ],
+   [
+    "1–30 gün",
+    "0,00 TL"
+   ],
+   [
+    "31–60 gün",
+    "0,00 TL"
+   ],
+   [
+    "61–90 gün",
+    "0,00 TL"
+   ],
+   [
+    "90+ gün",
+    "0,00 TL"
+   ],
+   [
+    "Toplam Gecikmiş",
+    "0,00 TL"
+   ],
+   [
+    "Toplam",
+    "600,00 TL"
+   ],
+   [
+    "Faturasız Alacak (dilimlere dahil)",
+    "0,00 TL"
+   ],
+   [
+    "Şüpheli Alacak (dilimlere dahil)",
+    "0,00 TL"
+   ]
+  ]
+ },
+ "devirliKirmizi": [],
+ "esit": {
+  "iki": true,
+  "k1": true,
+  "asan": true,
+  "sonra": false,
+  "acikFaturalar": true,
+  "yaslandirma": false
+ }
+}

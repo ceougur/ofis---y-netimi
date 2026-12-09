@@ -1,0 +1,56 @@
+{
+ "ROOT": "/dev/shm/ana-dk2",
+ "KIP": "bayat",
+ "TZ": "UTC",
+ "kasimMahsup": 200,
+ "aralikMahsup": 200,
+ "gecFatura": {
+  "status": 200,
+  "hata": ""
+ },
+ "aralikOnIzleme": {
+  "allowed": false,
+  "blocks": [
+   "Aralık 2026 zaten mahsup edildi. Yeniden yapmak için önce o mahsubu geri alın."
+  ],
+  "out": 12000,
+  "in": 6000,
+  "durum": [
+   "2026-11:active::20000",
+   "2026-12:active::10000"
+  ]
+ },
+ "onIzleme": "done",
+ "devir": "done",
+ "yeniYil": {
+  "oncekiYilMahsupsuz": {
+   "var": true,
+   "aylar": [
+    "2026-12"
+   ]
+  },
+  "preview": {
+   "allowed": false,
+   "blocks": [
+    "Ocak 2027 henüz bitmedi; mahsup ay sonundan (31.01.2027) sonra yapılır.",
+    "Ocak 2027 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok."
+   ],
+   "out": 0,
+   "in": 0,
+   "carryIn": 0
+  }
+ },
+ "yeniYilMahsuplar": [],
+ "vatOpenings": [
+  {
+   "account": "360",
+   "period": "",
+   "minor": -24000
+  },
+  {
+   "account": "391",
+   "period": "2026-12",
+   "minor": -2000
+  }
+ ]
+}
