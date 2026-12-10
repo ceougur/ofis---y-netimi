@@ -7,3 +7,8 @@ HEAD is now at 07f78882f Birleşik tur K: rapor — dal ucu satırı
 21:10:16 BİTTİ k-yeni-UTC çıkış 0; # tests 208 # pass 208 # fail 0 # cancelled 0 # skipped 0 
 21:10:16 BAŞLA k-yeni-Europe_Istanbul (TZ=Europe/Istanbul) yük 12.19 8.08 6.20
 21:13:39 BİTTİ k-yeni-Europe_Istanbul çıkış 0; # tests 208 # pass 208 # fail 0 # cancelled 0 # skipped 0 
+21:13:41 BAŞLA k-eski-kta2d81-UTC (TZ=UTC) yük 11.44 9.82 7.28
+21:14:03 BİTTİ k-eski-kta2d81-UTC çıkış 1; # tests 18 # pass 15 # fail 3 # cancelled 0 # skipped 0 
+21:14:03 BAŞLA k-eski-kta2d81-Europe_Istanbul (TZ=Europe/Istanbul) yük 11.50 9.94 7.38
+21:14:24 BİTTİ k-eski-kta2d81-Europe_Istanbul çıkış 1; # tests 18 # pass 15 # fail 3 # cancelled 0 # skipped 0 
+21:14:24 eski kopya geri alındı, temiz
