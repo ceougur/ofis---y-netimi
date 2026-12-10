@@ -11,6 +11,7 @@
 
 const MONEY = new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const COUNT = new Intl.NumberFormat("tr-TR");
+const QTY = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 3 });
 const MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
 
 /** Kuruş → "1.234,50 TL" (eksi tutar "-1.234,50 TL"; -0 yok). */
@@ -265,6 +266,22 @@ const DEVIR_UYGULAMA_NEDENLERI = Object.freeze({
           : ["Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın", "Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin", "Sorun sürerse Devir Raporu'nu destek ekibine iletin"],
       nereye: liveRed || !live ? DEVIR_TARGETS.mutabakatTesti : DEVIR_TARGETS.devirRaporu,
       guvence: KOPYA_GUVENCE,
+    };
+  },
+  // KTA-2 (d) — S-DKD2-1 = A (B1): Devri Yenile'nin yeni yıla yazdığı devir açılışları devrin denetlenmiş yeni yılıyla tutmadı (lib/devir/renew.mjs renewDevirDiff). Ne Oldu: hangi cari /
+  // ürün / kart / hesap, beklenen ve bulunan (ilk 3 fark). Kullanıcının verisinden doğmaz (iki yazım aynı plandan) — program hatası olduğu açıkça yazılır; Yenile uygulanmadı.
+  "yenile-denetim": ({ farklar = [], adet = 0 } = {}) => {
+    const shown = farklar.slice(0, 3);
+    const total = Math.max(Number(adet) || 0, farklar.length);
+    const value = (row, minor) => (row.miktar ? QTY.format((Number(minor) || 0) / 1000) : tlText(minor));
+    const list = shown.map(row => `${row.ad || "bir devir açılışı"}: beklenen ${value(row, row.beklenen)}, bulunan ${value(row, row.bulunan)}`);
+    return {
+      baslik: "Yenilenen Yeni Yıl Devirle Tutmadı",
+      neOldu: `Devri Yenile'nin yeni yıla yazdığı devir açılışları, devrin denetlediği tutarlarla tutmadı${list.length ? `. ${list.length === 1 ? "Fark" : `İlk ${countText(list.length)} fark`}: ${list.join("; ")}${total > list.length ? ` (ve ${countText(total - list.length)} fark daha)` : ""}` : ""}`,
+      neden: "Denetlenen tutarlardan farklı yazılan açılış yeni yılın bakiyelerini bozardı; bu bir program hatasıdır (düzeltmenizden kaynaklanmaz), yenileme uygulanmadı",
+      neYapmali: ["Devri Yenile'yi yeniden başlatın", "Fark yine çıkarsa bu iletiyi ve Devir Raporu'nu (PDF) destek ekibine iletin; verilerinizde düzeltilecek kayıt görünmüyor"],
+      nereye: DEVIR_TARGETS.yilSonuDevri,
+      guvence: "Verileriniz değişmedi; şirketin verisi ve arşivi yenilemeden önceki hâlinde, düzeltme oturumunda yaptıklarınız uygulanmadı",
     };
   },
   kesinti: () => ({

@@ -50,6 +50,7 @@ const UYGULAMA_ORNEK = {
   bakimda: { sirket: "001 · Merkez" },
   "disk-dolu": { gerekBayt: 3 * 1024 ** 3, bosBayt: 512 * 1024 ** 2 },
   degismez: { adlar: ["Arşivde Kesim Gününden Sonra Satır Yok", "Tablo Sayıları"] },
+  "yenile-denetim": { farklar: [{ tur: "stok-miktar", miktar: true, ad: "“Kalem” ürününün devir açılış miktarı", beklenen: 10500, bulunan: 11000 }, { tur: "kasa", ad: "Kasanın devir açılışı", beklenen: 50000, bulunan: 50100 }], adet: 2 },
   "atanmamis-banka": { kesim: K, kalemler: [{ hesap: "102", alt: "102.00", ad: "Hesabı Atanmamış Eski Hareketler", minor: 70000 }, { hesap: "108", alt: "108.00", ad: "Hesabı Atanmamış Eski Hareketler", minor: -2500 }] },
   "pos-bekleyen-kismi": { kesim: K, kalemler: [{ alt: "108.01", ad: "Ziraat POS", posId: "pos-1", minor: 25000, izMinor: 25000, nedenler: [{ posId: "pos-1", satis: "s1", tarih: "2026-10-15", tutarMinor: 120000, neden: "kismi-aktarim" }, { posId: "pos-1", satis: "s2", tarih: "2026-12-30", tutarMinor: 60000, neden: "fatura-pesini" }] }] },
   "bekleyen-geri-yukleme": { hazirlayan: "Ofis Yöneticisi", an: "2027-01-05T10:15:00.000Z" },
