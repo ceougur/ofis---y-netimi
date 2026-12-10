@@ -3,7 +3,7 @@
 Taban: t252-d2b = fdc1f9dd8 (doğrulandı: `git log --oneline -1` → fdc1f9dd8 "2.5.2: DALGA 2 birleşimi adayı …"). Yedek dalı: claude/ajan-252-kta-x.
 Ortam (başlangıç 09.12 ~14:40 UTC): Yük 2,01 / 4 çekirdek, bellek boş 15 GB, disk boş 53 GB.
 
-SÜREN KOŞU: (10.12 01:3x UTC) kâhin cari taban İstanbul (arka plan); sırada kâhin cari yeni İstanbul, komşu İstanbul 3 parça (--test-concurrency=1; 1 dk yük 6'nın altına inince — 01:16 ana oturum bildirimi). Kuru birleşim güncel uçlarla yapıldı (§ 18).
+SÜREN KOŞU: YOK (10.12 03:06 UTC) — bütün koşular bitti; kanıt commit'li ve yedek dalında.
 
 ## 0. NASIL BOZULUR (testten ÖNCE yazıldı — görev metni listesi + TUR 9 X.4)
 | # | bozma | beklenen (karar S-D4A11-2 = A) | test |
@@ -224,8 +224,9 @@ GÖRÜNÜM NOTU (yalnız gözlem, bu turun işi değil): 05'te 'Provizyon süres
 | 3 (hesap-plani-sinif-250 … yazim-duzeni) | UTC | 147 | 1784 / 1784 GEÇTİ | |
 | YENİDEN (OOM — yeniden koşuldu) — accounts-stock, banka-210-altin, banka-210-post-statik, defter-kaynak-iz-250, devir-hiz-onizleme, goc-243-iade-ref + 5 kaynak tarayıcı (yeni e2e işlendikten sonra), --test-concurrency=1 | UTC | 11 | 127 / 127 GEÇTİ | docs/kanit/2026-12-09/kta-x-komsu-yeniden/ |
 | aynı | İstanbul | 11 | 127 / 127 GEÇTİ | aynı |
-| 1–3 | İstanbul | 439 | (§ 14b) | |
-DERS 60 satırları (ayrı): mutabakat-213, mutabakat-araci-uyari-250, mutabakat-cekirdek, mutabakat-yil-donumu, guvenilirlik-221-ariza, guvenilirlik-221-bulgular, guvenilirlik-221-goc, guvenilirlik-221-rastgele, guvenilirlik-221-tatbikat — hepsi parça 2–3'te, UTC GEÇTİ (İstanbul § 14b).
+| 1–12 / 12 (01:16 ana oturum bildirimi: --test-concurrency=1 → parça başına ≤ ~6,5 dk; 10.12 01:24–03:05) | İstanbul | 439 | 4330 / 4330 GEÇTİ (12 parçanın hepsi çıkış 0; iptal / atlanan 0) | docs/kanit/2026-12-09/kta-x-komsu/2026-12-10/kta-x-komsu-Istanbul-12-{1..12}; parça 1 ve 2 ölçüm kilidi beklemesinden sonra koştu |
+DERS 60 satırları (ayrı): mutabakat-213, mutabakat-araci-uyari-250, mutabakat-cekirdek, mutabakat-yil-donumu, guvenilirlik-221-ariza, guvenilirlik-221-bulgular, guvenilirlik-221-goc, guvenilirlik-221-rastgele, guvenilirlik-221-tatbikat — hepsi UTC parça 2–3'te GEÇTİ; İstanbul'da güvenilirlik beşi parça 8 / 12'de (291 / 291), mutabakat dördü parça 11 / 12'de (352 / 352) GEÇTİ.
+SAYI NOTU: UTC üç parçanın toplamı 4313, İstanbul 4330 — fark 17; olası neden UTC parça 1'de SIGKILL'lenen iki dosyanın alt sınamalarının sayılamaması (yeniden koşuda ayrı koşuldu, 127 / 127); ayrıştırılmadı (DOĞRULANMADI).
 DÜZELTİLEN KOMŞU KIRMIZILARI (bilerek; eski kodda kırmızı değildi — yeni kodun yan etkisi):
 - test/bank-post-izinli.json: keepPosTrace girdisi (devir KOPYASINDA iz işareti; account_entries / plan_entries / fin_events UPDATE; tutar değişmez; canlı dosyaya yazmaz). K6 statik 6 / 6.
 - test/defter-kaynak-iz-250.test.mjs EXCEPTIONS: account_entries.devir_role ('yalnız devir uygulayıcısı yazar'; kaynak taraması devir-d4a4-kilit-istisna) — BİLEREK DEĞİŞTİ yorumuyla. 'Dürüst' sınaması (istisnalar türetmede okunuyor) yeşil.
