@@ -1,0 +1,111 @@
+// KTA-IADE 0. adım — üç maddenin yeniden üretimi (taban ya da yeni kod; ROOT=<kod kökü>, TZ iki kez).
+//   a  : S-KTAH-1 — ≤K açık satış 1.200 + 05.01.2027 açık alış 600 (aynı cari) → Açık Faturalar.
+//   b  : S-DKD2-3 — 01.12.2026 taksitli fatura 3 × 300 (KDV 0), Aralık tahsilatı 300; 04.01.2027 1 adet iade (devirsizde K kilidinden sonra).
+//   c  : İş 3 — alış 240 peşin (06.12), alıştan iade 120 açık (16.12); cs: satış / satıştan iade (yön tersi).
+// Devirsiz eş: aynı veri + Dönem Kilidi 31.12.2026. Devirli: takaslı devir (borç-alacak) + yeniden başlatma.
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+const ROOT = process.env.ROOT;
+const imp = p => import(pathToFileURL(path.join(ROOT, p)).href);
+process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+const { NOW, boot, must, takas, restart } = await imp("test/fixtures/devir-d4b2-ortak.mjs");
+const SEN = (process.env.SEN || "a,b,c,cs").split(",");
+const out = { ROOT, TZ: process.env.TZ || "" };
+const open = { cash: [], cheques: [], endorse: [], rest: "open" };
+const servers = [];
+
+async function veri(api, sen) {
+  const ids = {};
+  if (sen === "a") {
+    ids.C = (await must("cari", api.post("/api/workspace/accounts", { name: "Karşı Yönlü Cari", type: "customer", registeredOn: "2026-10-01" }))).id;
+    ids.S = (await must("satış", api.post("/api/workspace/invoices", { kind: "sale", accountId: ids.C, issueDate: "2026-12-10", lines: [{ name: "Mal", qty: 1, unitPrice: 1000, discountRate: 0, vatRate: 20 }], payment: open, force: true, cashForce: true }))).id;
+    await must("mahsup", api.post("/api/workspace/tax/vat-offset", { month: "2026-12" }));
+  } else if (sen === "b") {
+    ids.C = (await must("cari", api.post("/api/workspace/accounts", { name: "İade Sonra Carisi", type: "customer", registeredOn: "2026-10-01" }))).id;
+    const f = await must("fatura", api.post("/api/workspace/invoices", { kind: "sale", accountId: ids.C, issueDate: "2026-12-01", lines: [{ name: "Hizmet", qty: 3, unitPrice: 300, discountRate: 0, vatRate: 0 }], payment: { ...open, rest: "installments", installments: { count: 3, firstDue: "2027-02-01" } }, force: true, cashForce: true }));
+    ids.F = f.id;
+    ids.P = f.planId || f.plan?.id;
+    ids.line = f.lines?.[0]?.id || (await must("fatura", api.get(`/api/workspace/invoices/${f.id}`))).lines[0].id;
+    await must("tahsilat", api.post(`/api/workspace/plans/${ids.P}/entries`, { kind: "in", amount: "300", method: "cash", date: "2026-12-10", cashForce: true }));
+  } else {
+    const kind = sen === "c" ? "purchase" : "sale";
+    await must("kasa", api.post("/api/workspace/cash/opening", { amount: "5000", date: "2026-01-01" }));
+    ids.C = (await must("cari", api.post("/api/workspace/accounts", { name: "Peşin İade Carisi", type: kind === "purchase" ? "supplier" : "customer" }))).id;
+    const f = await must("belge", api.post("/api/workspace/invoices", { kind, number: kind === "purchase" ? "IAD2026000000008" : undefined, accountId: ids.C, issueDate: "2026-12-06", lines: [{ name: "Parça", qty: 2, unitPrice: 100, discountRate: 0, vatRate: 20 }], payment: { cash: [{ amount: 240, method: "cash" }], cheques: [], endorse: [], rest: "none" }, force: true, cashForce: true }));
+    const det = await must("det", api.get(`/api/workspace/invoices/${f.id}`));
+    await must("iade", api.post("/api/workspace/invoices", { kind: kind === "purchase" ? "purchase_return" : "sale_return", originalId: f.id, issueDate: "2026-12-16", lines: [{ originLineId: det.lines[0].id, qty: 1 }], payment: open, force: true, cashForce: true }));
+    await must("mahsup", api.post("/api/workspace/tax/vat-offset", { month: "2026-12" }));
+  }
+  return ids;
+}
+// K sonrası adımlar (devirsizde kilitten sonra, devirlide devirden sonra).
+async function sonra(api, sen, ids) {
+  if (sen === "a") {
+    const r = await api.post("/api/workspace/invoices", { kind: "purchase", number: "ALS2027000000001", accountId: ids.C, issueDate: "2027-01-05", lines: [{ name: "Alış", qty: 1, unitPrice: 500, discountRate: 0, vatRate: 20 }], payment: open, force: true, cashForce: true });
+    return { alis: r.status, hata: r.error || "" };
+  }
+  if (sen === "b") {
+    const list = await must("iade arama", api.get(`/api/workspace/invoices/returnable?side=sale&account=${ids.C}`));
+    const hit = (list.invoices || [])[0] || null;
+    const originalId = hit?.id || ids.F;
+    let line = ids.line;
+    if (hit) {
+      const d = await api.get(`/api/workspace/invoices/${encodeURIComponent(originalId)}`);
+      line = d.data?.lines?.[0]?.id || d.lines?.[0]?.id || line;
+    }
+    const r = await api.post("/api/workspace/invoices", { kind: "sale_return", accountId: ids.C, originalId, issueDate: "2027-01-04", lines: [{ originLineId: line, qty: 1 }], payment: {}, force: true });
+    return { aramaSayisi: (list.invoices || []).length, aramaIlk: hit ? { id: hit.id, number: hit.number, archiveYear: hit.archiveYear || "" } : null, iade: r.status, hata: r.error || r.code || "", id: r.data?.id || "" };
+  }
+  return {};
+}
+async function oku(api, ids, sen) {
+  const af = await must("Açık Faturalar", api.get("/api/workspace/report-center/acik-faturalar"));
+  const yas = await must("Alacak Yaşlandırma", api.get("/api/workspace/report-center/alacak-yaslandirma"));
+  const acc = await must("cari", api.get(`/api/workspace/accounts/${ids.C}`));
+  const t = (acc.account || acc).totals || acc.totals || {};
+  const o = {
+    af: { satir: (af.rows || []).map(r => r.join(" | ")), ozet: af.summary },
+    yas: { satir: (yas.rows || []).map(r => r.join(" | ")), ozet: yas.summary },
+    cari: { bakiye: t.balance, planRemaining: t.planRemaining, overdue: t.overdue, overdueDebt: t.overdueDebt },
+  };
+  if (sen === "b") {
+    const plan = await api.get(`/api/workspace/plans/${ids.P}`);
+    const p = plan.data?.plan || plan.data || {};
+    o.kart = { status: plan.status, total: p.total, paid: p.paid, left: p.left ?? p.remaining };
+  }
+  const integ = await must("Mutabakat", api.get("/api/workspace/ledger/integrity"));
+  o.mutabakatKirmizi = (integ.checks || []).filter(c => !c.ok).map(c => `${c.code}:${c.count ?? ""}`);
+  return o;
+}
+try {
+  for (const sen of SEN) {
+    const r = {};
+    // devirsiz (K kilitli eş)
+    const a = await boot({ now: NOW });
+    servers.push(a.server);
+    const A = await veri(a.api, sen);
+    r.kilit = (await a.api.put("/api/admin/period-lock", { lockedUntil: "2026-12-31", force: true })).status;
+    r.devirsizSonra = await sonra(a.api, sen, A);
+    r.devirsiz = await oku(a.api, A, sen);
+    // devirli
+    let b = await boot({ now: NOW });
+    servers.push(b.server);
+    const B = await veri(b.api, sen);
+    const { job } = await takas(b.api);
+    r.devir = job.state;
+    r.devirNeden = (job.nedenler || []).map(n => `${n.kod}: ${n.neOldu || ""}`.slice(0, 300));
+    if (job.state === "done") {
+      b = await restart(b, { now: NOW });
+      servers.push(b.server);
+      r.devirliSonra = await sonra(b.api, sen, B);
+      r.devirli = await oku(b.api, B, sen);
+    }
+    out[sen] = r;
+  }
+} catch (error) {
+  out.hata = String(error?.stack || error).slice(0, 2000);
+} finally {
+  for (const s of servers.reverse()) await s.app.close().catch(() => {});
+}
+console.log(JSON.stringify(out, null, 1));
+process.exit(0);
