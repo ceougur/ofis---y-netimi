@@ -4,3 +4,5 @@
 12:06:14 BİTTİ s7-tam-UTC-p00 çıkış 1; # tests 2423 # pass 2421 # fail 2 # cancelled 0 # skipped 0 ; grup bellek 12136 / 13674 MB, failcnt 3779669
 12:06:16 BAŞLA s7-tam-UTC-p01 (TZ=UTC) yük 3.46 4.44 4.34; grup bellek 12146 / 13674 MB, failcnt 3779669
 12:49:56 BİTTİ s7-tam-UTC-p01 çıkış 0; # tests 2780 # pass 2780 # fail 0 # cancelled 0 # skipped 0 ; grup bellek 13226 / 13674 MB, failcnt 4013596
+12:49:59 BAŞLA s7-tam-UTC-p02 (TZ=UTC) yük 7.94 6.52 6.49; grup bellek 13309 / 13674 MB, failcnt 4013596
+13:18:02 BİTTİ s7-tam-UTC-p02 çıkış 1; # tests 2485 # pass 2482 # fail 3 # cancelled 0 # skipped 0 ; grup bellek 10111 / 13674 MB, failcnt 4013596
