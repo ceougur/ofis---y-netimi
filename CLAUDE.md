@@ -88,7 +88,7 @@ ajan yükler): kapanan sürümlerin ayrıntısı ve eski kararlar `docs/GECMIS-K
 - Sunucu tarafı bağlayıcı: master kural seti 24836150 "Doğrulama Kapısı" (bypass yok, PR zorunlu, required status "Doğrulama Kapısı"
   integration 15368 = GitHub Actions). Çalışma dallarında kural yok.
 - Ağ erişim ayarı (*.blob.core.windows.net) EKLENMEZ (kullanıcı kararı): tam CI günlüğü/artifact indirilemez; araç başarısız testleri
-  çıktının SONUNA ve kapı özetine yazar; okunamayan kısım "okunamadı" yazılır (ders 4).
+  çıktının SONUNA ve kapı özetine yazar; okunamayan kısım "okunamadı" yazılır (ders 4). (10.12.2026: ayar değişmeden `gh api repos/<o>/<r>/actions/jobs/<iş>/logs` iş günlüğünü İNDİRDİ — önce bu denenir; artifact denenmedi.)
 - Maliyet: depo herkese açık → standart koşucular ücretsiz; ücretli koşucu, özel depoda uzun iş, ücretli eylem YOK; Uzun Doğrulama her
   matriste en çok 6 iş.
 
