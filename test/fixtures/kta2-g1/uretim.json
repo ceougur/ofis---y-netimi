@@ -1,0 +1,19 @@
+{
+  "aciklama": "KTA-2 (c) G1 (BM-DKA1213-1; S-DKA611-1 = A'nın 'ikisi de içeride' alt sınıfı): programın GERÇEK eski koduyla, kendi API'siyle üretilmiş iki veri dosyası (g1-uret.mjs.txt, g1-kilit.mjs.txt; zincir test/fixtures/d4a13-dka611/p3-zincir.mjs.txt AYNEN).",
+  "v249-g1-251.sqlite.gz": {
+    "sinif": "ikisi de içeride",
+    "uretim": "TZ=UTC ROOT=<v2.4.9 kodu> YUKLEME=2026-11-20 OUT=v249-g1.sqlite node g1-uret.mjs  →  TZ=UTC ROOT=<v2.4.9 kodu> SRC=v249-g1.sqlite KILIT=2026-11-30 ANI=2026-12-03 OUT=v249-g1.sqlite node g1-kilit.mjs  →  TZ=UTC ROOT=<v2.5.1 kodu> SRC=v249-g1.sqlite OUT=v249-g1-251.sqlite node p3-zincir.mjs",
+    "kod": { "v2.4.9": "ccf0b0cab9721f6d8ef737ca51809c960d32ba5f", "v2.5.1": "2525b2f988fd6ddb843091416a5be85736a15dd5" },
+    "sha256": "a990b640cbd839111e7a32509001178272fb8a9a7fac74a094bfc1e462fdaa85",
+    "kilit": "2026-11-30 (2.4.9 kuralıyla dondu; 03.12.2026'da konuldu — 2.4.9 gelecek günü kilitlemez)",
+    "kart": "Haziran Öğrencisi — Kayıt Tarihi 15.06.2026, Toplam 2.400, Excel'de Ödenen 600, yükleme 20.11.2026 (Kayıt Tarihi VE yükleme günü kilidin içinde)"
+  },
+  "v249-kilitsiz-251.sqlite.gz": {
+    "sinif": "kilitsiz",
+    "uretim": "TZ=UTC ROOT=<v2.4.9 kodu> YUKLEME=2026-11-20 OUT=v249-kilitsiz.sqlite node g1-uret.mjs  →  TZ=UTC ROOT=<v2.5.1 kodu> SRC=v249-kilitsiz.sqlite OUT=v249-kilitsiz-251.sqlite node p3-zincir.mjs",
+    "kod": { "v2.4.9": "ccf0b0cab9721f6d8ef737ca51809c960d32ba5f", "v2.5.1": "2525b2f988fd6ddb843091416a5be85736a15dd5" },
+    "sha256": "18012236e5d0832808b5440b98bdc32f80ba1ae3ee0001af55baecfe7abe70e8",
+    "kilit": "yok",
+    "kart": "aynı kart, aynı yükleme günü"
+  }
+}

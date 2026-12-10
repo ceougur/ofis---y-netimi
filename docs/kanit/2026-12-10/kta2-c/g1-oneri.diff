@@ -1,0 +1,55 @@
+--- a/server/lib/ledger-opening.mjs
++++ b/server/lib/ledger-opening.mjs
+@@ -155,7 +155,7 @@
+  * bölgesi; başka kart karara girmez) → sonuç = (süzgeçsiz sonuç ∩ ids). Kapının süzgeçli türetmesi (rows(filter)) her yazımda bütün yüklenen kartları ve açılış satırlarını
+  * taramasın diye (100 bin satırda süzgeçli build başına ~2,5 ms).
+  */
+-export function oldRulePinnedPlans(store, { ids = null } = {}) {
++export function oldRulePinnedPlans(store, { ids = null, frozenInside = false } = {}) {
+   const out = new Set();
+   if (Array.isArray(ids) && !ids.length) return out;
+   if (!has(store, "ledger_snapshot_runs") || !has(store, "ledger_snapshots") || !has(store, "plans") || !has(store, "plan_imports") || !hasColumn(store, "plans", "import_id")) return out;
+@@ -209,6 +209,12 @@
+     const fresh = String(card.date);
+     const inside = legacy.filter(item => regionOf(item.date));
+     const freshInside = Boolean(regionOf(fresh));
++    // KTA-2 (c) G1 öneri (S-DKA611-1 = A'nın 'ikisi de içeride' alt sınıfı): frozenInside (YALNIZ cari tarafı) — iki yerleşim de eski kurallı bölgedeyse ve eski maddelerden biri donmuş
++    // satırlarda GERÇEKTEN varsa kart cari tarafta da eski yerinde (Ana Defter'in kararı — ruleDiff — DEĞİŞMEZ: Ana Defter bu seçeneği vermez).
++    if (frozenInside && freshInside && inside.length === legacy.length) {
++      if (legacy.some(item => present(item.id, item.date))) out.add(card.id);
++      continue;
++    }
+     if (freshInside ? inside.length === legacy.length : inside.length === 0) continue;
+     if (freshInside || inside.some(item => present(item.id, item.date))) out.add(card.id);
+   }
+--- a/server/lib/account-lines.mjs
++++ b/server/lib/account-lines.mjs
+@@ -139,7 +139,7 @@
+     const cutsOf = returnCuts();
+     // 2.5.2 D4a TUR 13 — O1 (S-DKA611-1 = A): 2.4.9 kuralıyla donmuş dönemin iki yanına düşen yüklenen kart eski yapısıyla (Ana Defter'in AYNI kararı — tek kaynak; lib/accounts.mjs
+     // excelPaid). Donmuş eski kurallı koşu yoksa sorgu yok, nesne bayt bayt aynı.
+-    const pinned = oldRulePinnedPlans(store, { ids: plans.filter(plan => plan.importId && !plan.coversBalance).map(plan => plan.id) });
++    const pinned = oldRulePinnedPlans(store, { ids: plans.filter(plan => plan.importId && !plan.coversBalance).map(plan => plan.id) , frozenInside: true });
+     const sales = saleSources(plans.filter(plan => plan.coversBalance && !plan.importId).map(plan => plan.id));
+     for (const plan of plans) {
+       const own = entries.get(plan.id) || [];
+@@ -174,7 +174,7 @@
+     const cutsOf = returnCuts();
+     // 2.5.2 D4a TUR 13 — O1 (S-DKA611-1 = A): 2.4.9 kuralıyla donmuş dönemin iki yanına düşen yüklenen kart eski yapısıyla (Ana Defter'in AYNI kararı — tek kaynak; lib/accounts.mjs
+     // excelPaid). Donmuş eski kurallı koşu yoksa sorgu yok, nesne bayt bayt aynı.
+-    const pinned = oldRulePinnedPlans(store, { ids: plans.filter(plan => plan.importId && !plan.coversBalance).map(plan => plan.id) });
++    const pinned = oldRulePinnedPlans(store, { ids: plans.filter(plan => plan.importId && !plan.coversBalance).map(plan => plan.id) , frozenInside: true });
+     const sales = saleSources(plans.filter(plan => plan.coversBalance && !plan.importId).map(plan => plan.id));
+     for (const plan of plans) {
+       const own = entries.get(plan.id) || [];
+--- a/server/routes/plans.mjs
++++ b/server/routes/plans.mjs
+@@ -1903,7 +1903,7 @@
+     const rows = store.all(`${PLAN_SQL} WHERE p.deleted_at IS NULL AND p.account_id = ? ORDER BY (p.status = 'active') DESC, p.created_at`, accountId);
+     const sales = saleSources(rows.filter(plan => plan.coversBalance && !imported.has(plan.id)).map(plan => plan.id));
+     // 2.5.2 D4a TUR 13 — O1 (S-DKA611-1 = A): Ana Defter'in eski kural kararı (lib/ledger-opening.mjs oldRulePinnedPlans) — cari defteri (lib/accounts.mjs excelPaid) aynı kartı aynı yerde tutar.
+-    const pinned = imported.size ? oldRulePinnedPlans(store, { ids: rows.filter(plan => imported.has(plan.id) && !plan.coversBalance).map(plan => plan.id) }) : new Set();
++    const pinned = imported.size ? oldRulePinnedPlans(store, { ids: rows.filter(plan => imported.has(plan.id) && !plan.coversBalance).map(plan => plan.id) , frozenInside: true }) : new Set();
+     return rows.map(plan => {
+       const shaped = shape(plan, user);
+       const seqOf = new Map(shaped.items.map(item => [item.id, item.seq]));
