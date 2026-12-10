@@ -1,0 +1,2 @@
+04:45:50 BAŞLADI; yük 1.69 2.68 2.36 5/218 13152; bellek 8 GB; disk 47G
+04:45:50 DENEME2 = f7e917614; liste sha256 f5716956dc46f572; kos.mjs sha256 53cf7777226bb1d0
