@@ -6,3 +6,5 @@
 10:54:41 BİTTİ yk-kta2-degisen-UTC çıkış 0; # tests 146 # pass 146 # fail 0 # cancelled 0 # skipped 0 ; grup bellek 8955 / 13674 MB, failcnt 3779669
 10:54:44 BAŞLA yk-kta2-e2e-UTC (TZ=UTC) yük 8.28 3.30 2.90; grup bellek 8556 / 13674 MB, failcnt 3779669
 10:55:01 BİTTİ yk-kta2-e2e-UTC çıkış 0; ; grup bellek 8686 / 13674 MB, failcnt 3779669
+10:55:04 BAŞLA yk-kta2-eski-UTC (TZ=UTC) yük 8.69 3.72 3.05; grup bellek 8964 / 13674 MB, failcnt 3779669
+10:55:36 BİTTİ yk-kta2-eski-UTC çıkış 1; # tests 36 # pass 17 # fail 19 # cancelled 0 # skipped 0 ; grup bellek 9505 / 13674 MB, failcnt 3779669

@@ -1,0 +1,128 @@
+{
+  "ad": "yk-kta2-eski-UTC",
+  "komut": "node --test --test-concurrency=2 test/kta2-d81-iade-bag-252.test.mjs test/kta2-devir-denetimi-ileti-252.test.mjs test/kta2-devirli-cari-silme-252.test.mjs test/kta2-kc37-pos-iade-252.test.mjs test/kta2-kdv-mahsup-sonrasi-252.test.mjs test/kta2-yenile-denetim-252.test.mjs",
+  "commit": "2b5262568214189073485a7b895c000ed2a70b57",
+  "dal": "HEAD",
+  "kirli": 8,
+  "izlenmeyen": 8,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T10:55:04.838Z",
+  "sure_sn": 31.5,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 36,
+    "gecen": 17,
+    "basarisiz": 19,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 19 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "KTA-2 (a) d81 — iade bağının kilit dalı yalnız kilit VARKEN yazılmış iadede (tek tablo) › d81 — kilitsiz yazıldı, kilit SONRA 31.12: 2.5.1 gibi (SKF2 300 açık, gecikmiş 300, kart 600 / 300 / 300)",
+      "konum": "test/kta2-d81-iade-bag-252.test.mjs:85:40",
+      "hata": "{\"kart\":[60000,60000,0],\"skf\":60000,\"skf2\":0,\"gecikmis\":0,\"bakiye\":60000} · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "KTA-2 (a) d81 — iade bağının kilit dalı yalnız kilit VARKEN yazılmış iadede (tek tablo) › kilitsiz yazıldı, kilit 31.12 sonra ve İLERİ 07.01'e taşındı: kural yine yok",
+      "konum": "test/kta2-d81-iade-bag-252.test.mjs:85:40",
+      "hata": "{\"kart\":[60000,60000,0],\"skf\":60000,\"skf2\":0,\"gecikmis\":0,\"bakiye\":60000} · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "KTA-2 (a) d81 — iade bağının kilit dalı yalnız kilit VARKEN yazılmış iadede (tek tablo) › kilit öne çekilir — yazılırken kilit 30.11 (SKF 01.12 kilitli DEĞİL), sonra 31.12: kural yok (yazım anı ölçüsü)",
+      "konum": "test/kta2-d81-iade-bag-252.test.mjs:85:40",
+      "hata": "{\"kart\":[60000,60000,0],\"skf\":60000,\"skf2\":0,\"gecikmis\":0,\"bakiye\":60000} · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "KTA-2 (a) — kuyruk girdisi iadenin yazım anı işaretini taşır (lockMark) › kilit 31.12 VARKEN yazılmış satış iadesi → lockMark 1",
+      "konum": "test/kta2-d81-iade-bag-252.test.mjs:152:3",
+      "hata": "iade lockMark undefined · undefined !== 1"
+    },
+    {
+      "ad": "KTA-2 (a) — kuyruk girdisi iadenin yazım anı işaretini taşır (lockMark) › kilitsizken yazılmış satış iadesi → lockMark 0",
+      "konum": "test/kta2-d81-iade-bag-252.test.mjs:153:3",
+      "hata": "iade lockMark undefined · undefined !== 0"
+    },
+    {
+      "ad": "KTA-2 (a) — yazım anı ölçüsü (returnBondGate): işaret önce, işaretsizde kilit geçmişi; satış ve alış iadesi aynı › işaret true → kural (bugünkü dal); işaret false → kural yok",
+      "konum": "test/kta2-d81-iade-bag-252.test.mjs:158:3",
+      "hata": "returnBondGate yok (yazım anı ölçüsü kodlanmamış) · + actual - expected · + 'undefined' (beklenen function, gelen undefined)"
+    },
+    {
+      "ad": "KTA-2 (a) — yazım anı ölçüsü (returnBondGate): işaret önce, işaretsizde kilit geçmişi; satış ve alış iadesi aynı › işaretsiz (alıştan iade / 2.5.1 iadesi): yazım anındaki kilit — kilitten ÖNCE yazılmış '' , SONRA yazılmış 31.12",
+      "konum": "test/kta2-d81-iade-bag-252.test.mjs:162:3",
+      "hata": "returnBondGate yok (yazım anı ölçüsü kodlanmamış) · + actual - expected · + 'undefined' (beklenen function, gelen undefined)"
+    },
+    {
+      "ad": "KTA-2 (a) — 2.5.1'in yazdığı iade (işaretsiz): kilitsiz yazılmışta eski ↔ yeni AYNI; kilitliyken yazılmışta bugünkü kural AYNEN › 2.5.1'de kilitsiz yazıldı, kilit 2.5.1'de SONRA: eski ↔ yeni AYNI (SKF2 300, gecikmiş 300, kart 600 / 300 / 300)",
+      "konum": "test/kta2-d81-iade-bag-252.test.mjs:202:3",
+      "hata": "{\"eski\":{\"kart\":[60000,30000,30000],\"skf\":30000,\"skf2\":30000,\"gecikmis\":30000,\"bakiye\":60000},\"yeni\":{\"kart\":[60000,60000,0],\"skf\":60000,\"skf2\":0,\"gecikmis\":0,\"bakiye\":60000}} · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "KTA-2 (a) — 2.5.1'in yazdığı iade (işaretsiz): kilitsiz yazılmışta eski ↔ yeni AYNI; kilitliyken yazılmışta bugünkü kural AYNEN › 2.5.1'de kilitsiz yazıldı, kilit 2.5.2'de SONRA: eski ↔ yeni AYNI",
+      "konum": "test/kta2-d81-iade-bag-252.test.mjs:208:3",
+      "hata": "{\"eski\":{\"kart\":[60000,30000,30000],\"skf\":30000,\"skf2\":30000,\"gecikmis\":30000,\"bakiye\":60000},\"yeni\":{\"kart\":[60000,60000,0],\"skf\":60000,\"skf2\":0,\"gecikmis\":0,\"bakiye\":60000}} · + actual - expected · { (beklenen , gelen )"
+    },
+    {
+      "ad": "KTA-2 (f) — 'Devir Denetimi Tutmadı' Ne Oldu kullanıcı dilinde › kaynaktaki HER değişmez adının kısa kullanıcı cümlesi var; ileti teknik adı yazmaz",
+      "konum": "test/kta2-devir-denetimi-ileti-252.test.mjs:32:3",
+      "hata": "kısa ad yardımcısı yok (eski kod) · + actual - expected · + 'undefined' (beklenen function, gelen undefined)"
+    },
+    {
+      "ad": "KTA-2 (f) — 'Devir Denetimi Tutmadı' Ne Oldu kullanıcı dilinde › fark satırı: dosya (Arşivde / Yeni yılda), hesap, cari ADIYLA; sıfır yönsüz; tutarsız Mutabakat maddesi kayıt sayısıyla; ilk 3 + 've N fark daha'",
+      "konum": "test/kta2-devir-denetimi-ileti-252.test.mjs:47:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "KTA-2 (f) — 'Devir Denetimi Tutmadı' Ne Oldu kullanıcı dilinde › Ne Yapmalı / Neden: canlı yeşil = program hatası (destek, nedeniyle); canlı kırmızı = maddeyi düzelt + Mutabakat; ölçülemedi = Mutabakat adımı",
+      "konum": "test/kta2-devir-denetimi-ileti-252.test.mjs:76:3",
+      "hata": "The input did not match the regular expression /Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır\\.$/. Input: · 'Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil; fark devrin hesabında.' (beklenen , gelen Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil; fark devrin hesabında.)"
+    },
+    {
+      "ad": "KTA-2 (f) — 'Devir Denetimi Tutmadı' Ne Oldu kullanıcı dilinde › devir işçisi fark satırına carinin / ürünün ADINI ekler (yalnız ileti verisi; değişmezin sonucu aynı)",
+      "konum": "test/kta2-devir-denetimi-ileti-252.test.mjs:95:3",
+      "hata": "ad ekleyici yok (eski kod) · + actual - expected · + 'undefined' (beklenen function, gelen undefined)"
+    },
+    {
+      "ad": "KTA-2 (f) — programın KENDİ takası değişmez tutmayınca (kopyada yeni yılın kasa açılışı +1; canlı yeşil) ileti kullanıcı dilinde › Ne Oldu: yeni yılda 100 Kasa beklenen 50,00 / bulunan 51,00; teknik ad yok; neden program hatası; Devir Raporu",
+      "konum": "test/kta2-devir-denetimi-ileti-252.test.mjs:125:3",
+      "hata": "teknik ad iletide: Hesap Bazında Devirli = Devirsiz (Tek Borç Sırasına Bağlı Olmayan Hesaplar) (beklenen true, gelen false)"
+    },
+    {
+      "ad": "KTA-2 (g) — S-KTAH-2 = A: devirli dosyada devredilmiş yılda hareketi olan cari silinmez (devirli = devirsiz) › devirli: K bakiyesi 0 olan carinin silinmesi devrin cümlesiyle REDDEDİLİR; öbürleri devirsizle aynı",
+      "konum": "test/kta2-devirli-cari-silme-252.test.mjs:71:3",
+      "hata": "sifirlanan: {\"status\":200,\"code\":\"\",\"mesaj\":\"\",\"kart\":\"\",\"ileti\":null} · 200 !== 409 (beklenen 409, gelen 200)"
+    },
+    {
+      "ad": "KTA-2 (b) — mahsuptan sonra değişmiş KDV ayı (S-DKD2-2 = A) › ölçü KDV ekranınınkiyle aynı: Hesaplanan değişti / İ arttı → var; İ azaldı (S4 taşır) → yok; mahsupsuz ay ve K sonrası ay → yok",
+      "konum": "test/kta2-kdv-mahsup-sonrasi-252.test.mjs:25:3",
+      "hata": "kdvMahsupSonrasiAylar yok (mahsuptan sonra değişmiş ay denetimi kodlanmamış) · + actual - expected · + 'undefined' (beklenen function, gelen undefined)"
+    },
+    {
+      "ad": "KTA-2 (b) — mahsuptan sonra değişmiş KDV ayı (S-DKD2-2 = A) › devredilen yılın ayı DURDURUR, önceki yılınki UYARIR; dört alan temiz, sayılar ve adımlar",
+      "konum": "test/kta2-kdv-mahsup-sonrasi-252.test.mjs:37:3",
+      "hata": "[] · 0 !== 1 (beklenen 1, gelen 0)"
+    },
+    {
+      "ad": "KTA-2 (b) — mahsuptan sonra değişmiş KDV ayı (S-DKD2-2 = A) › kilitli ay ve sonraki mahsup: önce kilit, sonra en yeniden geri alma",
+      "konum": "test/kta2-kdv-mahsup-sonrasi-252.test.mjs:60:3",
+      "hata": "kdvMahsupSonrasiIletisi yok (mahsuptan sonra değişmiş ay denetimi kodlanmamış) · + actual - expected · + 'undefined' (beklenen function, gelen undefined)"
+    },
+    {
+      "ad": "test/kta2-yenile-denetim-252.test.mjs",
+      "konum": "test/kta2-yenile-denetim-252.test.mjs:1:1",
+      "hata": "test failed"
+    }
+  ],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d2/yk-kta2/kanit/2026-12-10/yk-kta2-eski-UTC.log",
+  "klasor": "/root/destek-ortam/ana-yk/kta2-eski",
+  "ham_cikti_sha256": "8e5d8bd9c58b4c3775df7757e7a67bc8c54e17357a4a05e86a236ef89a21a4f3",
+  "ham_cikti_bayt": 48427
+}
