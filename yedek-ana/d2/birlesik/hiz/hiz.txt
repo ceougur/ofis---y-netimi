@@ -286,3 +286,4 @@ HIZ birleşik · 22:48:44 · yük 0.83 1.91 2.67 · bellek boş 15 GB · disk bo
     yeni yılda POS izi satırı: [object Object]
     yük (sonda) 1.21 1.29 1.28
   dış süreçler (işlemci > %5): 
+bitti 23:46:29 · yük 1.11 1.26 1.27
