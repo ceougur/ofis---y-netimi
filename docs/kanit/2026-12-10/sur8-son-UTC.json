@@ -1,0 +1,32 @@
+{
+  "ad": "sur8-son-UTC",
+  "komut": "node --disable-warning=ExperimentalWarning test/bagimsiz/muhasebe-surucu/kos.mjs --tz UTC --cikti /root/destek-ortam/sur8/cikti/son-UTC --veri /root/destek-ortam/sur8/tmp/veri-son-UTC --paralel 2",
+  "commit": "39e9e67f262cf306693ef7a17c8c0b1a64f845de",
+  "dal": "ajan-252-sur8",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T17:40:32.469Z",
+  "sure_sn": 443,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 12321,
+    "gecen": 11835,
+    "basarisiz": 122,
+    "iptal": 0,
+    "atlanan": 364
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 122 başarısız, 0 iptal",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/sur8/kanit/2026-12-10/sur8-son-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a9079eaca6ff59881",
+  "ham_cikti_sha256": "e45440a7349acf885729445680a448d89f1200602d733a3291265ec2252fd475",
+  "ham_cikti_bayt": 139808
+}
