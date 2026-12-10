@@ -2,7 +2,7 @@
 # KTA-HAZIR hız (ders 53; d4a14 hiz14.sh'tan). Çağrı: flock -x -w 3600 /root/destek-ortam/olcum.lock bash hiz.sh <TZ> "<sıra: eski yeni | yeni eski>" <etiket>
 # Parola: her koşuda bellekte üretilen geçici parola yalnız ölçüm kopyasının admin satırına yazılır; hiçbir dosyaya yazılmaz.
 B=/tmp/claude-0/s/464153500745/scratchpad/kta-hazir/hiz
-ESKI=/dev/shm/kta-hazir-eski
+ESKI=/root/destek-ortam/kta-hazir-eski
 YENI=/home/user/ofis---y-netimi/.claude/worktrees/agent-a01d1b56ed0b84622
 KAYNAK=/root/destek-ortam/temiz-100k/data
 TZV=$1
