@@ -1,0 +1,24 @@
+DEĞİŞEN d77-c5c-pos-iadesi-sus.json (senaryo dosyası değişti)
+    adim:i4:durum : YOK → ok
+    k1:cari:C4:bakiye : YOK → 10000
+    k1:cari:C4:gecikmis : YOK → 10000
+    k1:fatura:F4:acik : YOK → 0
+    k1:fatura:F4:gosterilen : YOK → 0
+    k1:fatura:F4:liste:gosterilen : YOK → 0
+    k1:hareket:i4:beklenen : YOK → 
+    k1:hareket:i4:kalan : YOK → 10000
+    k1:hareket:i4:vade : YOK → 
+    k1:hareket:i4:var : YOK → True
+    k1:projeksiyon:cari : 0 → 1
+    k1:projeksiyon:hareket:i4 : YOK → {'amount': 10000, 'date': '2026-11-05', 'direction': 'in'}
+    k1:takvim:cariKalemSayisi : 0 → 1
+    k1:takvim:fatura:F4 : YOK → yok
+    k1:takvim:hareket:i4 : YOK → {'amount': 10000, 'dueDate': '2026-11-05', 'direction': 'in', 'label': 'Tahsil Edilecek Borç', 'state': 'overdue', 'days': -27, 'cari': 'C4', 'person': 'Cahit Kilitli POS'}
+    k1:vadeTakip:hareket:i4 : YOK → {'amount': 10000, 'date': '2026-11-05', 'direction': 'in'}
+    belirsizden ÇIKAN: adım i4: cari C4 Y35-10 (c) — iki dünyada (adım kabul / adım yok) farklı çıkan denetimler yazılmadı: POS iadesi kilitli dönemdeki tahsilatın (2026-10-05 ≤ 2026-10-31) — kapanışın açılması iki okumalı 
+YENİ d83-c5c-s-kc37-1-pos-iade-ayri-kalem-08-01.json anahtar 34 belirsiz 0
+YENİ d84-c5c-s-kc37-1-pos-iade-ayri-kalem-20-01.json anahtar 35 belirsiz 0
+YENİ d85-c5c-s-kc37-1-sus-kalanlar.json anahtar 40 belirsiz 2
+YENİ d86-c5c-s-k4b3-2-kilitsiz-iade-15-03.json anahtar 49 belirsiz 1
+YENİ d87-c5c-s-k4b3-2-kilitsiz-iade-15-04.json anahtar 49 belirsiz 1
+toplam senaryo 117 değişen 1
