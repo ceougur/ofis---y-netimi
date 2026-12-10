@@ -93,7 +93,7 @@ export const POS_CARRY_SALES_SQL = "SELECT s.id, s.event_id AS eventId, s.pos_id
 /**
  * K'de bankaya geçmemiş POS kayıtlarının yeni yıla taşınması (KTA-X). store: canlı (budamadan önce) ya da yeni yıl kopyası (budamadan sonra — aynı küme kalır). Dönüş:
  * { satislar: [{ id, eventId, posId, kind, date, grossMinor, sigmaMinor, satirlar: [{ tablo, id }] }], posBazinda: { posId: { brutMinor, komisyonMinor, netMinor, adet } },
- *   desteklenmeyen: [{ posId, satis, tarih, tutarMinor, neden }] } — neden: 'kismi-iade' | 'onarim' | 'banka-fisi' | 'kaynaksiz' (KTA-POS2: 'kayit-tahsilati' / 'stok-satisi' artık üretilmez).
+ *   desteklenmeyen: [{ posId, satis, tarih, tutarMinor, neden }] } — neden: 'onarim' | 'banka-fisi' | 'kaynaksiz' (KTA-POS2: 'kayit-tahsilati' / 'stok-satisi' / 'kismi-iade' artık üretilmez).
  * Kısmi kayıtta (taksitlerinden biri K ve öncesinde bankaya geçmiş) grossMinor / signedMinor / sigmaMinor yalnız taşınan taksitlerden; kismi: true, kayitBrutMinor kaydın bütünü.
  */
 export function posCarryOf(store, K) {
@@ -119,9 +119,10 @@ export function posCarryOf(store, K) {
     if (bankLines && Number(store.get("SELECT COUNT(*) AS n FROM bank_lines WHERE event_id = ?", sale.eventId).n)) why.push("banka-fisi");
     if (sale.status === "repair") why.push("onarim");
     // KTA-POS (S-KTAX-1 = A) — kısmi aktarım: K ve öncesinde bankaya geçmiş taksitler eski yılda kalır; yeni yıla yalnız bekleyen taksitler (brüt, komisyon, valör AYNEN) taşınır
-    // (apply.mjs carryPartialPos). Kaydın tutarı ve ≤K komisyonu yalnız bu taksitlerden (POS_CARRY_PART). İadesi olan ya da kendisi iade olan kısmi kayıt durdurmaya devam eder ('kismi-iade').
+    // (apply.mjs carryPartialPos). Kaydın tutarı ve ≤K komisyonu yalnız bu taksitlerden (POS_CARRY_PART). (KTA-POS2: iadesi olan kısmi kayıt da — aşağıda.)
     const settledK = Number(store.get(`SELECT COUNT(*) AS n FROM pos_items i WHERE i.sale_id = ? AND NOT ${POS_CARRY_PART}`, sale.id, K).n) || 0;
-    if (settledK && (sale.kind !== "sale" || Number(store.get("SELECT COUNT(*) AS n FROM pos_sales WHERE origin_id = ? AND kind = 'refund' AND status <> 'void'", sale.id).n))) why.push("kismi-iade");
+    // KTA-POS2 ((2b) — S-KTAPOS-1 = B ile aynı turda): iadesi olan kısmi kayıt ve kısmi iade kaydı da taşınır (apply.mjs carryPartialPos — kalemler yeniden dağıtılmaz; asıl satışın
+    // bütünü ve eski yılda kalan iade parçaları devir_base'e). 'kismi-iade' nedeni artık üretilmez (iletiler sözlükte durur).
     if (sale.status === "active" && sale.src !== "cancel" && !rows.length) why.push("kaynaksiz");
     const sigma = Number(store.get(`SELECT COALESCE(SUM(${POS_CARRY_SIGMA}), 0) AS n FROM pos_items i JOIN pos_sales s ON s.id = i.sale_id WHERE s.id = ? AND ${POS_CARRY_SCOPE} AND ${POS_CARRY_PART}`, sale.id, K).n) || 0;
     const gross = settledK ? Number(store.get(`SELECT COALESCE(SUM(i.gross_minor), 0) AS n FROM pos_items i WHERE i.sale_id = ? AND i.status <> 'void' AND ${POS_CARRY_PART}`, sale.id, K).n) || 0 : Number(sale.gross) || 0;

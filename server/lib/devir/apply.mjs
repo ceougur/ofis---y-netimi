@@ -398,30 +398,53 @@ function keepPosTrace(store, K, runId) {
 /**
  * KTA-POS (S-KTAX-1 = A; BM netleştirmesi (3)) — kısmi aktarım: K'de bankaya geçmemiş POS kaydının K ve öncesinde bankaya geçmiş taksitleri eski yılda kalır (arşivde AYNEN; gün fişleri ≤K
  * budandı). Yeni yıl kopyasında bu taksitler silinir; kaydın başlığı (brüt, komisyon, vergi, net), iz satırının tutarı ve işlem başlığının kopyası kalan (bekleyen) taksitlerin toplamına
- * çekilir — taksit başına brüt / komisyon / valör devirsizle AYNI kalır, K+1 açılışı (routes/ledger.mjs) iz tutarından (bekleyen brüt) ve kalan taksitlerin ≤K komisyonundan. Yalnız kendi
- * iadesi olmayan satış (plan-reader.mjs posCarryOf 'kismi-iade' öbürlerini durdurur). keepPosTrace'ten SONRA (iz işaretli). Dönüş: yeniden yazılan kayıt.
+ * çekilir — taksit başına brüt / komisyon / valör devirsizle AYNI kalır, K+1 açılışı (routes/ledger.mjs) iz tutarından (bekleyen brüt) ve kalan taksitlerin ≤K komisyonundan.
+ * KTA-POS2 ((2b) ve S-KTAPOS-1 = B — kullanıcı 10.12.2026 11:10 UTC; göç 67): kendi ≤K iadesi olan kısmi kayıt da taşınır. İade kaydı da aynı kuralla kısmi olabilir (kalemlerinden biri
+ * K ve öncesinde bankaya geçmiş): yalnız bekleyen kalemleri kalır, başlığı (brüt, komisyon iadesi, vergi, net) onlardan. Kalemler YENİDEN DAĞITILMAZ — iade kalemleri asıl satışın taksit
+ * sırasına bağlı, devirsizdeki gibi kalır. Asıl satışın yeni yıla gelmeyen kısmı satışın devir_base alanına yazılır: { gross, commission, tax } kaydın BÜTÜNÜ, refunded: { gross,
+ * commission, tax } eski yılda kalan iade parçaları (bütün kalemleri K ve öncesinde bankaya geçmiş — budanan — iade kaydı ve kısmi iadenin geçmiş kalemleri). POS iade denetimi
+ * (lib/bank/pos.mjs devirBaseOf) üst sınırı, ret iletisini ve komisyon iadesinin oranını bunlardan okur: devirli = devirsiz. keepPosTrace'ten SONRA (iz işaretli). Dönüş: yeniden
+ * yazılan kayıt.
  */
 function carryPartialPos(store, K, runId) {
   if (!has(store, "pos_sales") || !has(store, "pos_items") || !hasColumn(store, "fin_events", "devir_run")) return 0;
-  const sales = store.all(
-    `SELECT s.id, s.event_id AS eventId FROM pos_sales s WHERE s.date <= ?1 AND s.kind = 'sale' AND s.status = 'active'
-       AND EXISTS (SELECT 1 FROM pos_items i WHERE i.sale_id = s.id AND (i.status = 'pending' OR i.settled_on > ?1))
-       AND EXISTS (SELECT 1 FROM pos_items i WHERE i.sale_id = s.id AND i.status = 'settled' AND i.settled_on <> '' AND i.settled_on <= ?1)
-       AND NOT EXISTS (SELECT 1 FROM pos_sales r WHERE r.origin_id = s.id AND r.kind = 'refund' AND r.status <> 'void')`,
-    K,
-  );
-  for (const sale of sales) {
-    store.run("DELETE FROM pos_items WHERE sale_id = ?1 AND status = 'settled' AND settled_on <> '' AND settled_on <= ?2", sale.id, K);
-    const sum = store.get("SELECT COALESCE(SUM(gross_minor), 0) AS gross, COALESCE(SUM(commission_minor), 0) AS commission, COALESCE(SUM(tax_minor), 0) AS tax, COALESCE(SUM(net_minor), 0) AS net FROM pos_items WHERE sale_id = ? AND status <> 'void'", sale.id);
+  const carried = alias => `EXISTS (SELECT 1 FROM pos_items i WHERE i.sale_id = ${alias}.id AND (i.status = 'pending' OR i.settled_on > ?1))`;
+  const partial = alias => `EXISTS (SELECT 1 FROM pos_items i WHERE i.sale_id = ${alias}.id AND i.status = 'settled' AND i.settled_on <> '' AND i.settled_on <= ?1)`;
+  const records = store.all(`SELECT s.id, s.event_id AS eventId, s.kind FROM pos_sales s WHERE s.date <= ?1 AND s.status = 'active' AND s.kind IN ('sale', 'refund') AND ${carried("s")} AND ${partial("s")}`, K);
+  // Asıl satışların taşımadan ÖNCEKİ hâli: yeni yıla taşınan, kısmi ya da ≤K iadesi olan satış — kendi başlığı ve ≤K iadelerinin toplamı (K sonrası iade yeni yılda aynen kalır).
+  const refundsSql = `SELECT COALESCE(SUM(r.gross_minor), 0) AS gross, COALESCE(SUM(r.commission_refund_minor), 0) AS commission, COALESCE(SUM(r.tax_minor), 0) AS tax
+    FROM pos_sales r WHERE r.origin_id = ?2 AND r.kind = 'refund' AND r.status = 'active' AND r.date <= ?1`;
+  const origins = hasColumn(store, "pos_sales", "devir_base")
+    ? store.all(
+        `SELECT s.id, s.gross_minor AS gross, s.commission_minor AS commission, s.tax_minor AS tax FROM pos_sales s WHERE s.date <= ?1 AND s.kind = 'sale' AND s.status = 'active' AND ${carried("s")}
+           AND (${partial("s")} OR EXISTS (SELECT 1 FROM pos_sales r WHERE r.origin_id = s.id AND r.kind = 'refund' AND r.status = 'active' AND r.date <= ?1))`,
+        K,
+      ).map(row => ({ ...row, refunds: store.get(refundsSql, K, row.id) }))
+    : [];
+  for (const record of records) {
+    store.run("DELETE FROM pos_items WHERE sale_id = ?1 AND status = 'settled' AND settled_on <> '' AND settled_on <= ?2", record.id, K);
+    const sum = store.get("SELECT COALESCE(SUM(gross_minor), 0) AS gross, COALESCE(SUM(commission_minor), 0) AS commission, COALESCE(SUM(tax_minor), 0) AS tax, COALESCE(SUM(net_minor), 0) AS net FROM pos_items WHERE sale_id = ? AND status <> 'void'", record.id);
     const gross = Number(sum.gross) || 0;
-    store.run("UPDATE pos_sales SET gross_minor = ?2, commission_minor = ?3, tax_minor = ?4, net_minor = ?5 WHERE id = ?1", sale.id, gross, Number(sum.commission) || 0, Number(sum.tax) || 0, Number(sum.net) || 0);
+    // İade kaydında kalemlerin komisyonu iadenin komisyon iadesidir (başlıkta commission_refund_minor; commission_minor 0 — lib/bank/pos.mjs writeRefund).
+    if (record.kind === "refund") store.run("UPDATE pos_sales SET gross_minor = ?2, commission_refund_minor = ?3, tax_minor = ?4, net_minor = ?5 WHERE id = ?1", record.id, gross, Number(sum.commission) || 0, Number(sum.tax) || 0, Number(sum.net) || 0);
+    else store.run("UPDATE pos_sales SET gross_minor = ?2, commission_minor = ?3, tax_minor = ?4, net_minor = ?5 WHERE id = ?1", record.id, gross, Number(sum.commission) || 0, Number(sum.tax) || 0, Number(sum.net) || 0);
     // KTA-POS2: kayıt tahsilatı (payments) ve stok satışı (stock_moves) izinin tutarı da kalan brüte (stok izinin miktarı stok okuyucularında süzülür — göç 67).
     for (const table of ["account_entries", "plan_entries", "payments", "stock_moves"]) {
-      if (has(store, table) && hasColumn(store, table, "devir_run")) store.run(`UPDATE ${table} SET amount = ?3 WHERE event_id = ?1 AND event_id <> '' AND devir_run = ?2 AND date <= ?4`, sale.eventId, runId, gross / 100, K);
+      if (has(store, table) && hasColumn(store, table, "devir_run")) store.run(`UPDATE ${table} SET amount = ?3 WHERE event_id = ?1 AND event_id <> '' AND devir_run = ?2 AND date <= ?4`, record.eventId, runId, gross / 100, K);
     }
-    store.run("UPDATE fin_events SET amount_minor = ?2, try_minor = ?2 WHERE id = ?1 AND devir_run = ?3", sale.eventId, gross, runId);
+    store.run("UPDATE fin_events SET amount_minor = ?2, try_minor = ?2 WHERE id = ?1 AND devir_run = ?3", record.eventId, gross, runId);
   }
-  return sales.length;
+  // Eski yılda kalan iade parçaları = taşımadan önceki ≤K iadeler − yeni yılda kalan ≤K iadeler (taşınan iade kaydının — kısmiyse kalan kalemlerinin — başlığı).
+  const keptRefundsSql = `${refundsSql} AND ${carried("r")}`;
+  for (const origin of origins) {
+    const kept = store.get(keptRefundsSql, K, origin.id);
+    const refunded = { gross: Number(origin.refunds.gross) - Number(kept.gross), commission: Number(origin.refunds.commission) - Number(kept.commission), tax: Number(origin.refunds.tax) - Number(kept.tax) };
+    const now = store.get("SELECT gross_minor AS gross FROM pos_sales WHERE id = ?", origin.id);
+    if (!refunded.gross && !refunded.commission && !refunded.tax && Number(now?.gross) === Number(origin.gross)) continue;
+    const base = { gross: Number(origin.gross), commission: Number(origin.commission), tax: Number(origin.tax), refunded };
+    store.run("UPDATE pos_sales SET devir_base = ?2 WHERE id = ?1", origin.id, JSON.stringify(base));
+  }
+  return records.length;
 }
 
 /**
