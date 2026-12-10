@@ -8,7 +8,9 @@
 - Adım 1–2 (model + senaryolar): YAPILDI — muhasebe İ18-1 (a)(b)(c), İ18-5 (`kaynak`), İ18-6 (azaltan eş SUS); s179a/b yeni beklentiler; s184–s190 (12 senaryo); BakimB18 (3 birim);
   SSUR1 testi yeni beklenti. Cari Y38-1 / Y38-1 (b); d77 güncel; d83–d87. İlk koşuda elle ↔ model: muhasebe 10/12 (s186a/b — elle hesap İ15-6'yı unutmuştu, kuraldan yeniden yazıldı), cari 7/7.
 - Adım 3 (mutantlar): muhasebe B160, B163–B172 (B161 kurulmadı); cari 452 / 453 / 454. Ön bakış: cari hepsi kırmızı.
-- SÜREN KOŞU: uret_beklenen (muhasebe beklenen dosyaları) — 10.12.
+- SÜREN KOŞU: zincir 1 (/root/destek-ortam/kc38-a/arac/zincir1.sh; günlük kanit/kc38-zincir1.log): uret_beklenen → muhasebe öz test UTC / İstanbul → eski kırmızı (muhasebe, cari) → G3 cari.
+  İlk deneme (uret_beklenen) ölçüm kilidini beklerken 30 dk arka plan sınırında DURDURULDU (hiç koşmadı) — zincirle yeniden başlatıldı.
+- Ön bakış (kanıt değil): eski cari modelde d77 / d83 / d84 / d85 kırmızı (neden: Y35-10 (c) SUS — anahtar yok / Y38-1 belirsizi yok), d76 / d81 / d86 / d87 yeşil (d86 / d87 kapsam eki — Y38-4 tek okuma, model değişmedi).
 
 ## Ön bulgular (adım 0)
 - 1.1: muhasebe ve cari kâhininde değişen tek PARA kuralı (bağlı POS tahsilatının kilitli / devirli iadesi → ayrı borç kalemi). Bağsız / taksit kartlı kilitli tahsilat SUS'ta kalır (KS38-1).
