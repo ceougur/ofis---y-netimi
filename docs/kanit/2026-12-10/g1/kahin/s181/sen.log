@@ -1,0 +1,216 @@
+s181a-b17-excel-kartlari-tek-dosya-devirli [TZ=UTC]: 20 olay · yapıldı 8 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 381 ms
+    s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] öz denetim TAMAM · AYNI 74 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 73 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 1 · adım farkı 1 (sınıfsız 1)  (6 sn + 0 sn)
+s181a-b17-excel-kartlari-tek-dosya-devirli [TZ=Europe/Istanbul]: 20 olay · yapıldı 8 · red 1 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 583 ms
+    s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] öz denetim TAMAM · AYNI 74 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 73 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 1 · adım farkı 1 (sınıfsız 1)  (6 sn + 0 sn)
+s181b-b17-excel-kartlari-tek-dosya-devirsiz [TZ=UTC]: 18 olay · yapıldı 7 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 737 ms
+    s181b-b17-excel-kartlari-tek-dosya-devirsiz [UTC] öz denetim TAMAM · AYNI 16 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 17 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 1 (sınıfsız 1)  (5 sn + 0 sn)
+s181b-b17-excel-kartlari-tek-dosya-devirsiz [TZ=Europe/Istanbul]: 18 olay · yapıldı 7 · red 0 · api_yok 0 · uygulanmadı 0 · sürücü hatası 0 · olay döngüsü en çok 699 ms
+    s181b-b17-excel-kartlari-tek-dosya-devirsiz [Europe/Istanbul] öz denetim TAMAM · AYNI 16 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 17 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara 0) · red farkı 0 · adım farkı 1 (sınıfsız 1)  (5 sn + 0 sn)
+
+AYNI 180 · U 0 · P 0 · K 0 · R 0 · SINIFLANMADI 180 · ÖLÇÜLEMEDİ 0 · SUSMA 0 (adım 0, ara adım 0) · red farkı 2 · uygulanamayan olay 4 · sınıfsız adım farkı 4 · değişmez 0 · öz denetim bozuk 0 · koşu hatası 0
+Ölçüm (olay döngüsü en çok, ms): s181b-b17-excel-kartlari-tek-dosya-devirsiz [UTC] 737 (koşu 5 sn; GET ledger ort 21 / en çok 56 ms) · s181b-b17-excel-kartlari-tek-dosya-devirsiz [Europe/Istanbul] 699 (koşu 5 sn; GET ledger ort 11 / en çok 23 ms) · s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] 583 (koşu 6 sn; GET ledger ort 13 / en çok 28 ms) · s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] 381 (koşu 6 sn; GET ledger ort 14 / en çok 38 ms)
+DEVİR: karşılaştırılan devir satırı 228 · BEKLEYEN OLAY (devirden sonra, program devri uygulamıyor — U) 0
+ÖN DENETİM DURDURUR maddeleri (programın cümlesi → gidilecek yer):
+  kural-farki · Kural Farkı Düzeltme Fişi'ni Yazın · Kilitli dönemde (30.11.2026 ve öncesi) 2 kayıtta düzeltilmemiş Kural Değişikliği Farkı var; Kural Farkı Düzeltme Fişi'nin yazacağı tutar 2.400,00 TL (500 Sermaye alacak 600,00 TL, 519 Eşleştirilecek Açılış Bakiyeleri alacak 1.800,00 TL ve 602 Diğer Gelirler (Hizmet, Taksitli Satış, Kayıt Tahsilatları) borç 2.400,00 TL). Kilitli dönemin defteri eski kuralla donmuş; fark düzeltilmeden devredilirse arşivin kapanışı güncel kuralla tutmaz. Yapılacaklar: (1) Yönetim › Sistem › Kural Farkı Düzeltme Fişi'ni açın. (2) Ön izlemedeki fişi kaydedin (tarihi 01.12.2026). (3) Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın. Gidilecek yer: Yönetim › Sistem › Kural Farkı Düzeltme Fişi. → Yönetim › Sistem › Kural Farkı Düzeltme Fişi  [s181a-b17-excel-kartlari-tek-dosya-devirli:devir, s181a-b17-excel-kartlari-tek-dosya-devirli:devir@sadece_bakiye]
+BEKLEYEN KURAL FARKLARI (kimlik: senaryo / denetim [UTC]): 
+U etiketleri: 
+
+FARKLAR (190; ilk 200):
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] RED #13 devir: kâhin kabul · program 409 DEVIR_KURAL_FARKI → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] OLAY #1 taksit_excel (atlandi) → SINIFLANMADI: program satırı atladı: [{"row":2,"reason":"Aynı adla açık kart var"}]
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] ADIM 3g gun→donem_kilitle  {"ana":{"500":60000,"519":180000,"602":-240000}} → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir arsiv:120|C1 program 0 · kâhin 180000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir arsiv:500 program 60000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir arsiv:519 program -180000 · kâhin -540000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir arsiv:590 program -240000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir arsiv_ana:120 program 360000 · kâhin 540000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir arsiv_ana:500 program 60000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir arsiv_ana:519 program -180000 · kâhin -540000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir arsiv_ana:590 program -240000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir yeni:120|C1 program 0 · kâhin 180000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir yeni:500 program 60000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir yeni:519 program -180000 · kâhin -540000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir yeni:590 program -240000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir yeni_ana:120 program 360000 · kâhin 540000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir yeni_ana:500 program 60000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir yeni_ana:519 program -180000 · kâhin -540000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir yeni_ana:590 program -240000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir kapanis:R (Ç6 dönem sonucu) program 240000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir kapanis:sonuc (N-07 590 − 591) program 240000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir cari_bakiye:C1 program 0 · kâhin 180000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir cari_net:C1 program 0 · kâhin 180000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir ekstre_cariler:küme program C2,C3 · kâhin C1,C2,C3 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir ekstre_toplam:C1 program [object Object] · kâhin [object Object] · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir ekstre_satirlar:C1 program  · kâhin 2027-01-01,240000,0,,240000,2027-01-01,0,60000,,180000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir ekstre_aciklama:C1 program  · kâhin Devir — Borç Toplamı,Devir — Alacak Toplamı · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir kart_var:TE1 program false · kâhin true · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir N13:500 program 60000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir N13:590 program -240000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir N13:519 (fiş − Σ vergi) program 180000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir@sadece_bakiye arsiv:120|C1 program 0 · kâhin 180000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir@sadece_bakiye arsiv:500 program 60000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir@sadece_bakiye arsiv:519 program -180000 · kâhin -540000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir@sadece_bakiye arsiv:590 program -240000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir@sadece_bakiye arsiv_ana:120 program 360000 · kâhin 540000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir@sadece_bakiye arsiv_ana:500 program 60000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir@sadece_bakiye arsiv_ana:519 program -180000 · kâhin -540000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir@sadece_bakiye arsiv_ana:590 program -240000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir@sadece_bakiye yeni:120|C1 program 0 · kâhin 180000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir@sadece_bakiye yeni:500 program 60000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir@sadece_bakiye yeni:519 program -180000 · kâhin -540000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir@sadece_bakiye yeni:590 program -240000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir@sadece_bakiye yeni_ana:120 program 360000 · kâhin 540000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir@sadece_bakiye yeni_ana:500 program 60000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir@sadece_bakiye yeni_ana:519 program -180000 · kâhin -540000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir@sadece_bakiye yeni_ana:590 program -240000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir@sadece_bakiye kapanis:R (Ç6 dönem sonucu) program 240000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir@sadece_bakiye kapanis:sonuc (N-07 590 − 591) program 240000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir@sadece_bakiye cari_bakiye:C1 program 0 · kâhin 180000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir@sadece_bakiye cari_net:C1 program 0 · kâhin 180000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir@sadece_bakiye ekstre_cariler:küme program C2,C3 · kâhin C1,C2,C3 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir@sadece_bakiye ekstre_toplam:C1 program [object Object] · kâhin [object Object] · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir@sadece_bakiye ekstre_satirlar:C1 program  · kâhin 2027-01-01,180000,0,,180000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir@sadece_bakiye ekstre_aciklama:C1 program  · kâhin Devir Bakiyesi · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir@sadece_bakiye kart_var:TE1 program false · kâhin true · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir@sadece_bakiye N13:500 program 60000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir@sadece_bakiye N13:590 program -240000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] devir@sadece_bakiye N13:519 (fiş − Σ vergi) program 180000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] mz02 ana:500 program 60000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] mz02 ana:519 program -180000 · kâhin -360000 · bugün -360000 → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] mz02 ana:602 program -240000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] mz03 ana:500 program 60000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] mz03 ana:519 program -180000 · kâhin -360000 · bugün -360000 → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] mz03 ana:602 program -240000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] mz30 ana:500 program 60000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] mz30 ana:519 program 0 · kâhin -180000 · bugün -180000 → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] mz30 ana:602 program -240000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] mz31 ana:519 program 0 · kâhin -240000 · bugün -240000 → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] mz31 ana:602 program -240000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] mzy ana:500 program 60000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] mzy ana:519 program -180000 · kâhin -360000 · bugün -360000 → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] mzy ana:602 program -240000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] son ana:500 program 60000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] son ana:519 program -180000 · kâhin -360000 · bugün -360000 → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [Europe/Istanbul] son ana:602 program -240000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] RED #13 devir: kâhin kabul · program 409 DEVIR_KURAL_FARKI → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] OLAY #1 taksit_excel (atlandi) → SINIFLANMADI: program satırı atladı: [{"row":2,"reason":"Aynı adla açık kart var"}]
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] ADIM 3g gun→donem_kilitle  {"ana":{"500":60000,"519":180000,"602":-240000}} → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir arsiv:120|C1 program 0 · kâhin 180000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir arsiv:500 program 60000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir arsiv:519 program -180000 · kâhin -540000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir arsiv:590 program -240000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir arsiv_ana:120 program 360000 · kâhin 540000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir arsiv_ana:500 program 60000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir arsiv_ana:519 program -180000 · kâhin -540000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir arsiv_ana:590 program -240000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir yeni:120|C1 program 0 · kâhin 180000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir yeni:500 program 60000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir yeni:519 program -180000 · kâhin -540000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir yeni:590 program -240000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir yeni_ana:120 program 360000 · kâhin 540000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir yeni_ana:500 program 60000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir yeni_ana:519 program -180000 · kâhin -540000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir yeni_ana:590 program -240000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir kapanis:R (Ç6 dönem sonucu) program 240000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir kapanis:sonuc (N-07 590 − 591) program 240000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir cari_bakiye:C1 program 0 · kâhin 180000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir cari_net:C1 program 0 · kâhin 180000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir ekstre_cariler:küme program C2,C3 · kâhin C1,C2,C3 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir ekstre_toplam:C1 program [object Object] · kâhin [object Object] · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir ekstre_satirlar:C1 program  · kâhin 2027-01-01,240000,0,,240000,2027-01-01,0,60000,,180000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir ekstre_aciklama:C1 program  · kâhin Devir — Borç Toplamı,Devir — Alacak Toplamı · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir kart_var:TE1 program false · kâhin true · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir N13:500 program 60000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir N13:590 program -240000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir N13:519 (fiş − Σ vergi) program 180000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir@sadece_bakiye arsiv:120|C1 program 0 · kâhin 180000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir@sadece_bakiye arsiv:500 program 60000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir@sadece_bakiye arsiv:519 program -180000 · kâhin -540000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir@sadece_bakiye arsiv:590 program -240000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir@sadece_bakiye arsiv_ana:120 program 360000 · kâhin 540000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir@sadece_bakiye arsiv_ana:500 program 60000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir@sadece_bakiye arsiv_ana:519 program -180000 · kâhin -540000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir@sadece_bakiye arsiv_ana:590 program -240000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir@sadece_bakiye yeni:120|C1 program 0 · kâhin 180000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir@sadece_bakiye yeni:500 program 60000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir@sadece_bakiye yeni:519 program -180000 · kâhin -540000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir@sadece_bakiye yeni:590 program -240000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir@sadece_bakiye yeni_ana:120 program 360000 · kâhin 540000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir@sadece_bakiye yeni_ana:500 program 60000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir@sadece_bakiye yeni_ana:519 program -180000 · kâhin -540000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir@sadece_bakiye yeni_ana:590 program -240000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir@sadece_bakiye kapanis:R (Ç6 dönem sonucu) program 240000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir@sadece_bakiye kapanis:sonuc (N-07 590 − 591) program 240000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir@sadece_bakiye cari_bakiye:C1 program 0 · kâhin 180000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir@sadece_bakiye cari_net:C1 program 0 · kâhin 180000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir@sadece_bakiye ekstre_cariler:küme program C2,C3 · kâhin C1,C2,C3 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir@sadece_bakiye ekstre_toplam:C1 program [object Object] · kâhin [object Object] · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir@sadece_bakiye ekstre_satirlar:C1 program  · kâhin 2027-01-01,180000,0,,180000 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir@sadece_bakiye ekstre_aciklama:C1 program  · kâhin Devir Bakiyesi · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir@sadece_bakiye kart_var:TE1 program false · kâhin true · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir@sadece_bakiye N13:500 program 60000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir@sadece_bakiye N13:590 program -240000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] devir@sadece_bakiye N13:519 (fiş − Σ vergi) program 180000 · kâhin 0 · bugün — → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] mz02 ana:500 program 60000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] mz02 ana:519 program -180000 · kâhin -360000 · bugün -360000 → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] mz02 ana:602 program -240000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] mz03 ana:500 program 60000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] mz03 ana:519 program -180000 · kâhin -360000 · bugün -360000 → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] mz03 ana:602 program -240000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] mz30 ana:500 program 60000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] mz30 ana:519 program 0 · kâhin -180000 · bugün -180000 → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] mz30 ana:602 program -240000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] mz31 ana:519 program 0 · kâhin -240000 · bugün -240000 → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] mz31 ana:602 program -240000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] mzy ana:500 program 60000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] mzy ana:519 program -180000 · kâhin -360000 · bugün -360000 → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] mzy ana:602 program -240000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] son ana:500 program 60000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] son ana:519 program -180000 · kâhin -360000 · bugün -360000 → SINIFLANMADI
+  s181a-b17-excel-kartlari-tek-dosya-devirli [UTC] son ana:602 program -240000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181b-b17-excel-kartlari-tek-dosya-devirsiz [Europe/Istanbul] OLAY #1 taksit_excel (atlandi) → SINIFLANMADI: program satırı atladı: [{"row":2,"reason":"Aynı adla açık kart var"}]
+  s181b-b17-excel-kartlari-tek-dosya-devirsiz [Europe/Istanbul] ADIM 3g gun→donem_kilitle  {"ana":{"500":60000,"519":180000,"602":-240000}} → SINIFLANMADI
+  s181b-b17-excel-kartlari-tek-dosya-devirsiz [Europe/Istanbul] mz02 ana:500 program 60000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181b-b17-excel-kartlari-tek-dosya-devirsiz [Europe/Istanbul] mz02 ana:519 program -180000 · kâhin -360000 · bugün -360000 → SINIFLANMADI
+  s181b-b17-excel-kartlari-tek-dosya-devirsiz [Europe/Istanbul] mz02 ana:602 program -240000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181b-b17-excel-kartlari-tek-dosya-devirsiz [Europe/Istanbul] mz03 ana:500 program 60000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181b-b17-excel-kartlari-tek-dosya-devirsiz [Europe/Istanbul] mz03 ana:519 program -180000 · kâhin -360000 · bugün -360000 → SINIFLANMADI
+  s181b-b17-excel-kartlari-tek-dosya-devirsiz [Europe/Istanbul] mz03 ana:602 program -240000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181b-b17-excel-kartlari-tek-dosya-devirsiz [Europe/Istanbul] mz30 ana:500 program 60000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181b-b17-excel-kartlari-tek-dosya-devirsiz [Europe/Istanbul] mz30 ana:519 program 0 · kâhin -180000 · bugün -180000 → SINIFLANMADI
+  s181b-b17-excel-kartlari-tek-dosya-devirsiz [Europe/Istanbul] mz30 ana:602 program -240000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181b-b17-excel-kartlari-tek-dosya-devirsiz [Europe/Istanbul] mz31 ana:519 program 0 · kâhin -240000 · bugün -240000 → SINIFLANMADI
+  s181b-b17-excel-kartlari-tek-dosya-devirsiz [Europe/Istanbul] mz31 ana:602 program -240000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181b-b17-excel-kartlari-tek-dosya-devirsiz [Europe/Istanbul] mzy ana:500 program 60000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181b-b17-excel-kartlari-tek-dosya-devirsiz [Europe/Istanbul] mzy ana:519 program -180000 · kâhin -360000 · bugün -360000 → SINIFLANMADI
+  s181b-b17-excel-kartlari-tek-dosya-devirsiz [Europe/Istanbul] mzy ana:602 program -240000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181b-b17-excel-kartlari-tek-dosya-devirsiz [Europe/Istanbul] son ana:500 program 60000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181b-b17-excel-kartlari-tek-dosya-devirsiz [Europe/Istanbul] son ana:519 program -180000 · kâhin -360000 · bugün -360000 → SINIFLANMADI
+  s181b-b17-excel-kartlari-tek-dosya-devirsiz [Europe/Istanbul] son ana:602 program -240000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181b-b17-excel-kartlari-tek-dosya-devirsiz [UTC] OLAY #1 taksit_excel (atlandi) → SINIFLANMADI: program satırı atladı: [{"row":2,"reason":"Aynı adla açık kart var"}]
+  s181b-b17-excel-kartlari-tek-dosya-devirsiz [UTC] ADIM 3g gun→donem_kilitle  {"ana":{"500":60000,"519":180000,"602":-240000}} → SINIFLANMADI
+  s181b-b17-excel-kartlari-tek-dosya-devirsiz [UTC] mz02 ana:500 program 60000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181b-b17-excel-kartlari-tek-dosya-devirsiz [UTC] mz02 ana:519 program -180000 · kâhin -360000 · bugün -360000 → SINIFLANMADI
+  s181b-b17-excel-kartlari-tek-dosya-devirsiz [UTC] mz02 ana:602 program -240000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181b-b17-excel-kartlari-tek-dosya-devirsiz [UTC] mz03 ana:500 program 60000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181b-b17-excel-kartlari-tek-dosya-devirsiz [UTC] mz03 ana:519 program -180000 · kâhin -360000 · bugün -360000 → SINIFLANMADI
+  s181b-b17-excel-kartlari-tek-dosya-devirsiz [UTC] mz03 ana:602 program -240000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181b-b17-excel-kartlari-tek-dosya-devirsiz [UTC] mz30 ana:500 program 60000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181b-b17-excel-kartlari-tek-dosya-devirsiz [UTC] mz30 ana:519 program 0 · kâhin -180000 · bugün -180000 → SINIFLANMADI
+  s181b-b17-excel-kartlari-tek-dosya-devirsiz [UTC] mz30 ana:602 program -240000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181b-b17-excel-kartlari-tek-dosya-devirsiz [UTC] mz31 ana:519 program 0 · kâhin -240000 · bugün -240000 → SINIFLANMADI
+  s181b-b17-excel-kartlari-tek-dosya-devirsiz [UTC] mz31 ana:602 program -240000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181b-b17-excel-kartlari-tek-dosya-devirsiz [UTC] mzy ana:500 program 60000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181b-b17-excel-kartlari-tek-dosya-devirsiz [UTC] mzy ana:519 program -180000 · kâhin -360000 · bugün -360000 → SINIFLANMADI
+  s181b-b17-excel-kartlari-tek-dosya-devirsiz [UTC] mzy ana:602 program -240000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181b-b17-excel-kartlari-tek-dosya-devirsiz [UTC] son ana:500 program 60000 · kâhin 0 · bugün 0 → SINIFLANMADI
+  s181b-b17-excel-kartlari-tek-dosya-devirsiz [UTC] son ana:519 program -180000 · kâhin -360000 · bugün -360000 → SINIFLANMADI
+  s181b-b17-excel-kartlari-tek-dosya-devirsiz [UTC] son ana:602 program -240000 · kâhin 0 · bugün 0 → SINIFLANMADI
+
+# tests 370
+# pass 180
+# fail 190
+# cancelled 0
+# skipped 0
+# todo 0
+Çıktı: /root/destek-ortam/g1/out/s181/sen
