@@ -1,0 +1,88 @@
+── d1 KDV: mahsuptan sonra değişen Aralık → sihirbaz Ön Denetim
+  [ekrandaki DURDURUR] Mahsuptan Sonra Değişen KDV Ayı Var | Ne Oldu | Aralık 2026 KDV mahsubundan sonra bu aya KDV'li kayıt girildi ya da değişti: Hesaplanan KDV 100,00 TL iken 120,00 TL oldu (20,00 TL arttı). | Neden Duruyor | Devredilen yılın ayları yeni yıl dosyasında kapalıdır; mahsuptan sonraki fark yeni yıla geçerse hiçbir mahsupla kapanamaz, bu yüzden devir duruyor. Verileriniz değişmedi. | Ne Yapmalı | Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresinin mahsup listesinde Aralık 2026 satırında Geri Al'ı seçin. | Aralık 2026'yı yeniden mahsup edin. | Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın. | Nereye | Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur
+  [ekrandaki UYARIR] Program Yeniden Başlatılacak | Ne Oldu | İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir. | Neden Önemli | Devir sırasında öbür kullanıcıların bağlantısı kesilir. | Ne Yapmalı | Devirden önce öbür kullanıcılara haber verin. | Nereye | Yönetim › Yıl Sonu Devri
+  [ekrandaki UYARIR] Aralık Belgeleri Tamamlandı mı? | Ne Oldu | Son işlem tarihinin üzerinden 5 gün geçti. | Neden Önemli | Geç gelen Aralık belgesi devirden sonra yalnız Devri Yenile ile girilebilir. | Ne Yapmalı | Aralık faturalarının geldiğini ve Aralık beyannamesinin verildiğini denetleyin. | Nereye | Faturalar
+UYUYOR  · d1 Ön Denetim: KDV nedeni ekranda (başlık) · görülen true
+UYUYOR  · d1 Ne Oldu cümlesi AYNEN (elle yazılmış beklenti) · görülen true
+UYUYOR  · d1 Neden Duruyor cümlesi · görülen true
+UYUYOR  · d1 dört alan (Ne Oldu / Neden Duruyor / Ne Yapmalı / Nereye) · görülen true
+UYUYOR  · d1 iç kod ekranda yok · görülen false
+UYUYOR  · d1 İleri pasif · görülen true
+UYUYOR  · d1 Aralık mahsubu 'Mahsuptan Sonra Değişti' (stale) · görülen true
+  (Geri Al + yeniden mahsup API'den yapıldı — KDV Mahsup ekranı bu turda değişmedi)
+  [ekrandaki UYARIR] Program Yeniden Başlatılacak | Ne Oldu | İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir. | Neden Önemli | Devir sırasında öbür kullanıcıların bağlantısı kesilir. | Ne Yapmalı | Devirden önce öbür kullanıcılara haber verin. | Nereye | Yönetim › Yıl Sonu Devri
+  [ekrandaki UYARIR] Aralık Belgeleri Tamamlandı mı? | Ne Oldu | Son işlem tarihinin üzerinden 5 gün geçti. | Neden Önemli | Geç gelen Aralık belgesi devirden sonra yalnız Devri Yenile ile girilebilir. | Ne Yapmalı | Aralık faturalarının geldiğini ve Aralık beyannamesinin verildiğini denetleyin. | Nereye | Faturalar
+UYUYOR  · d1 Yeniden Denetle: KDV nedeni kalktı · görülen false
+UYUYOR  · d1 Yeniden Denetle: durduran neden sayısı · görülen "0"
+   (d1 8 sn)
+── d2s (e)-iv sihirbaz: Ön Denetim → Seçenekler → Ön İzleme → Denetle (devir öncesi kuru koşu; taban 'Devir Denetimi Tutmadı — invoice:offset' idi)
+  [ekrandaki UYARIR] Önce Aralık Mahsubunu Yapın | Ne Oldu | Aralık 2026 KDV Mahsup Fişi yapılmamış. | Neden Önemli | Devirden sonra yalnız Devri Yenile ile yapılabilir; Aralık 2026 indirilecek ve hesaplanan KDV'si yeni yılın hiçbir mahsubuna girmez. | Ne Yapmalı | Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Aralık mahsubunu yapın. | Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın. | Nereye | Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur
+  [ekrandaki UYARIR] Program Yeniden Başlatılacak | Ne Oldu | İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir. | Neden Önemli | Devir sırasında öbür kullanıcıların bağlantısı kesilir. | Ne Yapmalı | Devirden önce öbür kullanıcılara haber verin. | Nereye | Yönetim › Yıl Sonu Devri
+  [ekrandaki UYARIR] Aralık Belgeleri Tamamlandı mı? | Ne Oldu | Son işlem tarihinin üzerinden 5 gün geçti. | Neden Önemli | Geç gelen Aralık belgesi devirden sonra yalnız Devri Yenile ile girilebilir. | Ne Yapmalı | Aralık faturalarının geldiğini ve Aralık beyannamesinin verildiğini denetleyin. | Nereye | Faturalar
+UYUYOR  · d2 Ön Denetim: durduran neden yok · görülen "0"
+UYUYOR  · d2 Seçenekler: Borç ve Alacakları Aktar seçili gelir · görülen true
+  [d2-sihirbaz] Devir Raporu 87 satır: [["Özet","Ön İzlemeyi Hazırlayan","Ofis yöneticisi","","",""],["Özet","Ön İzlemenin Hazırlandığı An","05.01.2027 saat 10:00","","",""],["Özet","Aktarılan Cari","1 cari (1 cari kartı yeni yıla geçer)","","",""],["Özet","Açık Fatura","2 satış (400,00 TL) · 0 alış (0,00 TL)","","",""],["Özet","Fatura Dışı Açık Kalem","0 kalem","","",""],["Özet","Taksit Kartı","0 açık (0,00 TL) · 0 kapalı","","",""],["Özet","Çek / Senet","0 evrak","","",""],["Özet","Banka Hesabı","2 hesap","","",""],["Özet","Stok Kalemi","0 ürün (0,00 TL)","","",""],["Özet","Şüpheli Alacak","0 kayıt","","",""],["Özet","Taşınan Hareket","1 hareket yeni yılda kalır · 15 hareket arşivde kalır","","",""],["Özet","Devri Durduran Neden","Yok","","",""],["Özet","Uyarı","3 uyarı (Uyarılar bölümünde)","","",""],["Özet","İstisnalar","Yok","","",""],["Devri Durduran Nedenler","Yok","Devri durduran neden yok.","","",""],["Uyarılar","Önc
+  [d2-sihirbaz] Denetle: Denetim Tamam: devir bu veriyle yapılabilir. Şirketin verisi değişmedi.
+UYUYOR  · d2 Denetle: 'Denetim Tamam' (taban: 'Devir Denetimi Tutmadı') · görülen true
+   (d2s 7 sn)
+── d2 (e)-iv: faturaya bağlı, K'de bekleyen POS tahsilatı (banka POS'u, kısmi 500, Borç ve Alacakları Aktar) — devirsiz / devirli ekranlar
+  [d2-devirsiz] Açık Faturalar [["30.12.2026","FIS2026000000002","Alacak (Satış)","EIV Carisi","30.12.2026","₺800,00","₺300,00","21 gün","1–30 Gün"],["25.01.2027","FIS2026000000001","Alacak (Satış)","EIV Carisi","15.12.2026","₺100,00","₺100,00","","Vadesi Gelmemiş"]] · alt [["TOPLAM","","","","","₺900,00","₺400,00","",""]]
+  [d2-devirsiz] cari listesi ["","NO","CARİ","BORÇ","ALACAK","BAKİYE","TAKSİT"] → ["","1","EIV Carisi Grupsuz","₺1.100,00","₺500,00","₺600,00 Borçlu Gecikmiş ₺500,00","—"] · kart API bakiye 600 gecikmiş 500 · kart satırları ["Borç Toplamı","Alacak Toplamı · Tahsil ₺500,00","Bakiye · Borçlu","Taksitten Kalan (bakiyeye dahil)","Gecikmiş Borç · 2 kalem","Satış Faturası\tVadesi Geçti\t₺800,00\t₺300,00","Satış Faturası\tAçık\t₺100,00\t₺100,00","Toplam\t₺1.100,00\t₺500,00"]
+  [d2-devirsiz] Mutabakat ekranı: Mutabakat: 85 denetim tamam — ana defter ile Kasa, Cari, Stok ve Taksit kuruşu kuruşuna tutarlı. (sınıf 'adm-muted') · API denetim kodları 85, sapma []
+UYUYOR  · d2 devir işi 'done' · görülen "done"
+  [d2-devirli] Açık Faturalar [["30.12.2026","FIS2026000000002","Alacak (Satış)","EIV Carisi","30.12.2026","₺300,00","₺300,00","21 gün","1–30 Gün"],["25.01.2027","FIS2026000000001","Alacak (Satış)","EIV Carisi","15.12.2026","₺100,00","₺100,00","","Vadesi Gelmemiş"]] · alt [["TOPLAM","","","","","₺400,00","₺400,00","",""]]
+  [d2-devirli] cari listesi ["","NO","CARİ","BORÇ","ALACAK","BAKİYE","TAKSİT"] → ["","1","EIV Carisi Grupsuz","₺1.100,00","₺500,00","₺600,00 Borçlu Gecikmiş ₺500,00","—"] · kart API bakiye 600 gecikmiş 500 · kart satırları ["Borç Toplamı","Alacak Toplamı · Tahsil ₺0,00","Bakiye · Borçlu","Taksitten Kalan (bakiyeye dahil)","Gecikmiş Borç · 2 kalem","Devir — Borç Toplamı","Devir — Alacak Toplamı","Vade 30.12.2026 · Kalan ₺300,00","Vade 25.01.2027 · Kalan ₺100,00","Toplam\t₺1.100,00\t₺500,00"]
+  [d2-devirli] Mutabakat ekranı: Mutabakat: 86 denetim tamam — ana defter ile Kasa, Cari, Stok ve Taksit kuruşu kuruşuna tutarlı. (sınıf 'adm-muted') · API denetim kodları 86, sapma []
+UYMUYOR · d2 devirsiz: Açık Faturalar (Fatura No, Kalan) · görülen [["FIS2026000000002","₺300,00"],["FIS2026000000001","₺100,00"]] · BEKLENEN [["FIS2026000000002","300,00 TL"],["FIS2026000000001","100,00 TL"]]
+UYUYOR  · d2 devirsiz: cari kartı bakiye / gecikmiş (API) · görülen [600,500]
+UYUYOR  · d2 devirsiz: Mutabakat ekranı temiz · görülen true
+UYUYOR  · d2 devirsiz: Mutabakat API sapma · görülen []
+UYMUYOR · d2 devirli: Açık Faturalar (Fatura No, Kalan) · görülen [["FIS2026000000002","₺300,00"],["FIS2026000000001","₺100,00"]] · BEKLENEN [["FIS2026000000002","300,00 TL"],["FIS2026000000001","100,00 TL"]]
+UYUYOR  · d2 devirli: cari kartı bakiye / gecikmiş (API) · görülen [600,500]
+UYUYOR  · d2 devirli: Mutabakat ekranı temiz · görülen true
+UYUYOR  · d2 devirli: Mutabakat API sapma · görülen []
+UYMUYOR · d2 devirli = devirsiz (Açık Faturalar ekran satırları; Vade / Gecikme sütunları dahil) · görülen [["30.12.2026","FIS2026000000002","Alacak (Satış)","EIV Carisi","30.12.2026","₺300,00","₺300,00","21 gün","1–30 Gün"],["25.01.2027","FIS2026000000001","Alacak (Satış)","EIV Carisi","15.12.2026","₺100,00","₺100,00","","Vadesi Gelmemiş"]] · BEKLENEN [["30.12.2026","FIS2026000000002","Alacak (Satış)","EIV Carisi","30.12.2026","₺800,00","₺300,00","21 gün","1–30 Gün"],["25.01.2027","FIS2026000000001","Alacak (Satış)","EIV Carisi","15.12.2026","₺100,00","₺100,00","","Vadesi Gelmemiş"]]
+UYUYOR  · d2 devirli = devirsiz (cari listesi satırı) · görülen ["","1","EIV Carisi Grupsuz","₺1.100,00","₺500,00","₺600,00 Borçlu Gecikmiş ₺500,00","—"]
+UYUYOR  · K1 devirsiz eş kilit 31.12'den sonra: 'Kilit Günündeki Cari Bakiyeleri' denetimi YOK · görülen false
+   (d2 19 sn)
+── d3 KTA-IADE: K'de açık iade belgeleri — devirli = devirsiz Açık Faturalar
+  [d3-devirsiz] Açık Faturalar başlık ["Vade","Fatura No","Taraf","Cari","Fatura Tarihi","Fatura Tutarı","Kalan","Gecikme","Dilim"] · satırlar [["16.12.2026","FIS2026000000002","Alacak (Alıştan İade)","İade Tedarikçisi Bir","16.12.2026","₺120,00","₺120,00","","1–30 Gün"],["16.12.2026","FIS2026000000003","Alacak (Alıştan İade)","İade Tedarikçisi İki","16.12.2026","₺120,00","₺70,00","","1–30 Gün"],["16.12.2026","IAD2026000000001","Borç (Satıştan İade)","İade Müşterisi","16.12.2026","₺120,00","₺120,00","","1–30 Gün"]] · alt [["","","TOPLAM Alacak","","","₺240,00","₺190,00","",""],["","","TOPLAM Borç","","","₺120,00","₺120,00","",""],["","","Net (Alacak Fazlası)","","","","₺70,00","",""]]
+  [d3-devirsiz] rapor metni (özet kısmı): ["Açık Alacak","Açık Borç"]
+UYUYOR  · d3 devir işi 'done' · görülen "done"
+  [d3-devirli] Açık Faturalar başlık ["Vade","Fatura No","Taraf","Cari","Fatura Tarihi","Fatura Tutarı","Kalan","Gecikme","Dilim"] · satırlar [["16.12.2026","IAD2026000000001","Borç (Satıştan İade)","İade Müşterisi","16.12.2026","₺120,00","₺120,00","","1–30 Gün"],["16.12.2026","FIS2026000000003","Alacak (Alıştan İade)","İade Tedarikçisi İki","16.12.2026","₺120,00","₺70,00","","1–30 Gün"],["16.12.2026","FIS2026000000002","Alacak (Alıştan İade)","İade Tedarikçisi Bir","16.12.2026","₺120,00","₺120,00","","1–30 Gün"]] · alt [["","","TOPLAM Alacak","","","₺240,00","₺190,00","",""],["","","TOPLAM Borç","","","₺120,00","₺120,00","",""],["","","Net (Alacak Fazlası)","","","","₺70,00","",""]]
+  [d3-devirli] rapor metni (özet kısmı): ["Açık Alacak","Açık Borç"]
+UYMUYOR · d3 devirsiz: Açık Faturalar satırları (elle yazılmış) · görülen ["16.12.2026 | FIS2026000000002 | Alacak (Alıştan İade) | İade Tedarikçisi Bir | ₺120,00 | ₺120,00 | 1–30 Gün","16.12.2026 | FIS2026000000003 | Alacak (Alıştan İade) | İade Tedarikçisi İki | ₺120,00 | ₺70,00 | 1–30 Gün","16.12.2026 | IAD2026000000001 | Borç (Satıştan İade) | İade Müşterisi | ₺120,00 | ₺120,00 | 1–30 Gün"] · BEKLENEN ["16.12.2026 | FIS2026000000002 | Alacak (Alıştan İade) | İade Tedarikçisi Bir | 120,00 TL | 120,00 TL | 1–30 Gün","16.12.2026 | FIS2026000000003 | Alacak (Alıştan İade) | İade Tedarikçisi İki | 120,00 TL | 70,00 TL | 1–30 Gün","16.12.2026 | IAD2026000000001 | Borç (Satıştan İade) | İade Müşterisi | 120,00 TL | 120,00 TL | 1–30 Gün"]
+UYMUYOR · d3 devirli: Açık Faturalar satırları (elle yazılmış) · görülen ["16.12.2026 | FIS2026000000002 | Alacak (Alıştan İade) | İade Tedarikçisi Bir | ₺120,00 | ₺120,00 | 1–30 Gün","16.12.2026 | FIS2026000000003 | Alacak (Alıştan İade) | İade Tedarikçisi İki | ₺120,00 | ₺70,00 | 1–30 Gün","16.12.2026 | IAD2026000000001 | Borç (Satıştan İade) | İade Müşterisi | ₺120,00 | ₺120,00 | 1–30 Gün"] · BEKLENEN ["16.12.2026 | FIS2026000000002 | Alacak (Alıştan İade) | İade Tedarikçisi Bir | 120,00 TL | 120,00 TL | 1–30 Gün","16.12.2026 | FIS2026000000003 | Alacak (Alıştan İade) | İade Tedarikçisi İki | 120,00 TL | 70,00 TL | 1–30 Gün","16.12.2026 | IAD2026000000001 | Borç (Satıştan İade) | İade Müşterisi | 120,00 TL | 120,00 TL | 1–30 Gün"]
+UYUYOR  · d3 devirli = devirsiz: Açık Alacak / Açık Borç yazısı · görülen ["Açık Alacak","Açık Borç"]
+UYUYOR  · d3 Mutabakat ekranı temiz (devirsiz, devirli) · görülen [true,true]
+   (d3 13 sn)
+── d4 KTB: şüpheli alacak devir satırı asıl günüyle yaşlanır — Alacak Yaşlandırma devirli = devirsiz
+  [d4-devirsiz] Alacak Yaşlandırma başlık ["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"] · satırlar [["Şüpheli Faturalı","46","₺0,00","₺0,00","₺1.000,00","₺0,00","₺0,00","","₺600,00","₺1.000,00","₺1.000,00"],["Şüpheli Faturasız","77","₺0,00","₺0,00","₺0,00","₺1.000,00","₺0,00","₺1.000,00","₺600,00","₺1.000,00","₺1.000,00"]] · alt [["TOPLAM","","₺0,00","₺0,00","₺1.000,00","₺1.000,00","₺0,00","₺1.000,00","₺1.200,00","₺2.000,00","₺2.000,00"]]
+UYUYOR  · d4 devir işi 'done' · görülen "done"
+  [d4-devirli] Alacak Yaşlandırma başlık ["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"] · satırlar [["Şüpheli Faturalı","46","₺0,00","₺0,00","₺1.000,00","₺0,00","₺0,00","₺600,00","₺600,00","₺1.000,00","₺1.000,00"],["Şüpheli Faturasız","77","₺0,00","₺0,00","₺0,00","₺1.000,00","₺0,00","₺1.000,00","₺600,00","₺1.000,00","₺1.000,00"]] · alt [["TOPLAM","","₺0,00","₺0,00","₺1.000,00","₺1.000,00","₺0,00","₺1.600,00","₺1.200,00","₺2.000,00","₺2.000,00"]]
+UYMUYOR · d4 devirsiz: Şüpheli Faturasız 61–90 Gün / 1–30 Gün / Şüpheli · görülen ["₺1.000,00","₺0,00","₺600,00"] · BEKLENEN ["1.000,00 TL","0,00 TL","600,00 TL"]
+UYMUYOR · d4 devirsiz: Şüpheli Faturalı 31–60 Gün / 1–30 Gün / Şüpheli · görülen ["₺1.000,00","₺0,00","₺600,00"] · BEKLENEN ["1.000,00 TL","0,00 TL","600,00 TL"]
+UYMUYOR · d4 devirli: Şüpheli Faturasız 61–90 Gün / 1–30 Gün / Şüpheli · görülen ["₺1.000,00","₺0,00","₺600,00"] · BEKLENEN ["1.000,00 TL","0,00 TL","600,00 TL"]
+UYMUYOR · d4 devirli: Şüpheli Faturalı 31–60 Gün / 1–30 Gün / Şüpheli · görülen ["₺1.000,00","₺0,00","₺600,00"] · BEKLENEN ["1.000,00 TL","0,00 TL","600,00 TL"]
+UYUYOR  · d4 devirli = devirsiz (bütün satırlar; 'Faturasız Alacak' sütunu hariç — B5 / D5 bilinen sınırı) · görülen [["Şüpheli Faturalı","46","₺0,00","₺0,00","₺1.000,00","₺0,00","₺0,00","₺600,00","₺1.000,00","₺1.000,00"],["Şüpheli Faturasız","77","₺0,00","₺0,00","₺0,00","₺1.000,00","₺0,00","₺600,00","₺1.000,00","₺1.000,00"]]
+   (d4 10 sn)
+── k2 S7B1-B = C: Excel'den ters sıralı kart, kilit 31.12.2025 → Mutabakat
+UYUYOR  · k2 Excel yükleme 200 · görülen 200
+UYUYOR  · k2 Ters Kart Kayıt Tarihi → 15.01.2026 (200) · görülen 200
+  [k2] kilitten ÖNCE Mutabakat API sapma []
+  [k2] kilitten SONRA Mutabakat ekranı: Mutabakat: 64 denetim tamam — ana defter ile Kasa, Cari, Stok ve Taksit kuruşu kuruşuna tutarlı. (sınıf 'adm-muted') · API sapma []
+UYUYOR  · k2 kilitten sonra Mutabakat ekranı temiz ('Kilit Günündeki Cari Bakiyeleri' 2.5.3'e — S-BITIS-1 (5)) · görülen true
+UYUYOR  · k2 kilitten sonra API: 'party:accounts-at-lock' denetimi yok · görülen false
+   (k2 3 sn)
+── k34 S-KTA2-1 = B (2.5.1'in kilitliyken yazdığı iade) ve S-KLDK-2 = A (bu kodun kilitliyken yazdığı iade)
+  [k3] 2.5.1 kodu: 2525b2f988fd6ddb843091416a5be85736a15dd5
+  [k3-v251-verisi] cari listesi ["","NO","CARİ","BORÇ","ALACAK","BAKİYE","TAKSİT"] → ["","1","Sevgi Kilitsiz İade Grupsuz","₺1.200,00","₺600,00","₺600,00 Borçlu Gecikmiş ₺300,00","₺300,00 1 kart 01.03.2027 · sıradaki taksit"] · Açık Faturalar [["05.01.2027","FIS2027000000001","Alacak (Satış)","Sevgi Kilitsiz İade","05.01.2027","₺300,00","₺300,00","10 gün","1–30 Gün"]] · taksit ["NO","KART","TOPLAM","ÖDENEN","KALAN","SIRADAKİ VADE","DURUM"] → [["1","Sevgi Kilitsiz İade Grupsuz · kayıt 02.12.2026","₺600,00","₺300,00","₺300,00","01.03.2027 2. taksit · 45 gün kaldı","Devam Ediyor"]]
+UYMUYOR · k3-v251-verisi: Açık Faturalar SKF / SKF2 Kalan · görülen ["listede yok","₺300,00"] · BEKLENEN ["300,00 TL","300,00 TL"]
+UYUYOR  · k3-v251-verisi: cari kartı gecikmiş / bakiye (API) · görülen [300,600]
+UYUYOR  · k3-v251-verisi: taksit kartı Toplam / Kalan / Ödenen (API) · görülen [600,300,300]
+  [k4-yeni-kod] cari listesi ["","NO","CARİ","BORÇ","ALACAK","BAKİYE","TAKSİT"] → ["","1","Sevgi Kilitsiz İade Grupsuz","₺1.200,00","₺600,00","₺600,00 Borçlu","₺600,00 1 kart 01.02.2027 · sıradaki taksit"] · Açık Faturalar [] · taksit ["NO","KART","TOPLAM","ÖDENEN","KALAN","SIRADAKİ VADE","DURUM"] → [["1","Sevgi Kilitsiz İade Grupsuz · kayıt 02.12.2026","₺600,00","₺0,00","₺600,00","01.02.2027 1. taksit · 17 gün kaldı","Devam Ediyor"]]
+UYMUYOR · k4-yeni-kod: Açık Faturalar SKF / SKF2 Kalan · görülen ["listede yok","listede yok"] · BEKLENEN ["600,00 TL","listede yok"]
+UYUYOR  · k4-yeni-kod: cari kartı gecikmiş / bakiye (API) · görülen [0,600]
+UYUYOR  · k4-yeni-kod: taksit kartı Toplam / Kalan / Ödenen (API) · görülen [600,600,0]
+   (k34 19 sn)
+SONUÇ: 45 karşılaştırma, 11 uymayan/hata

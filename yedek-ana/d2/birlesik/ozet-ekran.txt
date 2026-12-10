@@ -1,0 +1,2 @@
+22:33:05 BAŞLA ekran 2233 kip hepsi · kod 7244baf60 · yük 2.66 3.16 3.28
+22:34:25 BİTTİ ekran 2233 çıkış 1 · 34 uyuyor, 11 uymuyor, 0 hata
