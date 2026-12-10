@@ -1,0 +1,68 @@
+TAP version 13
+# (node:20833) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.4.9 UI tur A: ortak yardımcılar
+    # Subtest: ORTA-1 methodLabel: cardRefund yalnız giriş + kart yolunda "Kredi Kartına İade"; öbür her durum eskisi gibi
+    ok 1 - ORTA-1 methodLabel: cardRefund yalnız giriş + kart yolunda "Kredi Kartına İade"; öbür her durum eskisi gibi
+      ---
+      duration_ms: 0.48077
+      type: 'test'
+      ...
+    # Subtest: D9 movementBlockText: tek tür, iki tür, üç tür, boş, pasif cari
+    ok 2 - D9 movementBlockText: tek tür, iki tür, üç tür, boş, pasif cari
+      ---
+      duration_ms: 0.265542
+      type: 'test'
+      ...
+    1..2
+ok 1 - 2.4.9 UI tur A: ortak yardımcılar
+  ---
+  duration_ms: 1.294223
+  type: 'suite'
+  ...
+# Subtest: 2.4.9 UI tur A: Kredi Kartına İade satırının yol adı (komşu yollar) ve silme engeli iletisi (API)
+    # Subtest: ön koşul: satırlar doğru hesaplarda (iade kartta, POS tahsilatı POS'ta); cari kartı işareti; bakiye −850
+    ok 1 - ön koşul: satırlar doğru hesaplarda (iade kartta, POS tahsilatı POS'ta); cari kartı işareti; bakiye −850
+      ---
+      duration_ms: 4.179654
+      type: 'test'
+      ...
+    # Subtest: ORTA-1 Ayrıntılı Cari Ekstre: Yol "Kredi Kartına İade" (iade), "POS" (POS tahsilatı), "Kredi Kartı" (ödeme); ekran = Excel = PDF; toplamlar düz ekstreyle aynı
+    ok 2 - ORTA-1 Ayrıntılı Cari Ekstre: Yol "Kredi Kartına İade" (iade), "POS" (POS tahsilatı), "Kredi Kartı" (ödeme); ekran = Excel = PDF; toplamlar düz ekstreyle aynı
+      ---
+      duration_ms: 33.234542
+      type: 'test'
+      ...
+    # Subtest: ORTA-1 yol yazmayan çıktılar değişmez: düz Cari Ekstre ve Tüm Cari Hareketleri İşlem "Tahsilat" (POS yok); cari ekstre PDF'inde "POS" yok
+    ok 3 - ORTA-1 yol yazmayan çıktılar değişmez: düz Cari Ekstre ve Tüm Cari Hareketleri İşlem "Tahsilat" (POS yok); cari ekstre PDF'inde "POS" yok
+      ---
+      duration_ms: 13.89667
+      type: 'test'
+      ...
+    # Subtest: ORTA-1 kayıt kartı İşlem Geçmişi: kayda bağlı carinin Kredi Kartına İade satırı cardRefund işaretli, POS tahsilatı ve ödeme işaretsiz; Toplam Tahsilat aynı
+    ok 4 - ORTA-1 kayıt kartı İşlem Geçmişi: kayda bağlı carinin Kredi Kartına İade satırı cardRefund işaretli, POS tahsilatı ve ödeme işaretsiz; Toplam Tahsilat aynı
+      ---
+      duration_ms: 2.352138
+      type: 'test'
+      ...
+    # Subtest: D9 silme engeli: "Bu carinin 2 cari hareketi var." / "Bu carinin 1 cari hareketi ve 1 taksit kartı var."
+    ok 5 - D9 silme engeli: "Bu carinin 2 cari hareketi var." / "Bu carinin 1 cari hareketi ve 1 taksit kartı var."
+      ---
+      duration_ms: 79.628438
+      type: 'test'
+      ...
+    1..5
+ok 2 - 2.4.9 UI tur A: Kredi Kartına İade satırının yol adı (komşu yollar) ve silme engeli iletisi (API)
+  ---
+  duration_ms: 547.096764
+  type: 'suite'
+  ...
+1..2
+# tests 7
+# suites 2
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 827.918684

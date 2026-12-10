@@ -1,0 +1,10 @@
+KTA-2 KOMŞU KOŞUSU (ders 10, 58, 60) — 10.12.2026
+Kod: /dev/shm/kta2-ben = git archive 79e266bd8 (kod ucu (g)); t3hiz testi f2d51fc7a'daki hâliyle kopyalandı.
+Liste: komsu-hepsi.txt (102 dosya) = borç sırası taraması (komsu-borc.txt, 24) + devir (komsu-devir.txt, 63) + BÜTÜN mutabakat ve güvenilirlik (komsu-mutabakat.txt, 10 — ders 60)
+       + KTA-2'nin yeni testleri (komsu-kta2.txt, 6) + beş kaynak tarayıcı (komsu-tarayici.txt — ders 58); dört parça komsu-parca-00..03.txt (her biri ≤ ~15 dk).
+       Ek tarama (grep-iade.txt: lockAwareReturn / coverCuts / editCuts / S-KLDK-2 / returnBond) ilk listede olmayan beş test buldu -> ek-UTC.
+UTC: son-UTC-00..03 — 102 dosya, 1.231 test, 1.229 geçti, 2 kaldı: t3hiz-esdegerlik-250 H1 + H3 (bu dalın (a) değişikliği: kuyruk girdisine eklenen lockMark sütunu
+     hakem ifadesinde yoktu -> f2d51fc7a BEKLENTİ BİLEREK DEĞİŞTİ, coverCuts / editCuts emsaliyle).
+     ek-UTC: t3hiz 4/4, iade-kesinti-tarama-249 4/4, izt2-izleyen-tur-250 17/17, kilit4b2-iade-mahsup-252 18/18, kilit4b4-iade-kart-252 8/8,
+     kilit4b3-iade-kart-252 SIGKILL (çekirdek belleği yetmedi — test hatası değil; /dev/shm'deki eski kopyalarım silindi) -> ek-UTC-2 9/9.
+İstanbul: son-IST (komsu-ist.txt, 43 dosya: borç + mutabakat / güvenilirlik + KTA-2 + ek beş + t3hiz) — sonuç son-IST/ozet.txt.

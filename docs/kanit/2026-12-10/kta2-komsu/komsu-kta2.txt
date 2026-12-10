@@ -1,0 +1,6 @@
+test/kta2-d81-iade-bag-252.test.mjs
+test/kta2-devir-denetimi-ileti-252.test.mjs
+test/kta2-devirli-cari-silme-252.test.mjs
+test/kta2-kc37-pos-iade-252.test.mjs
+test/kta2-kdv-mahsup-sonrasi-252.test.mjs
+test/kta2-yenile-denetim-252.test.mjs
