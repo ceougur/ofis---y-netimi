@@ -2943,7 +2943,16 @@ yazan kod Ocak mahsubunu değiştirir. İ18-5 — bir türde devri reddeden kod 
 | 300:390 | 304 sn · 0 · 90 / 90 öldü |
 | 390:453 | 433 sn · 0 · 63 / 63 öldü |
 
-  UTC toplam 453 / 453 öldü, yaşayan 0 (ilk dört parça ölçüm için 30'luk; süre görülünce 90'lık). İstanbul: KOŞUYOR (aşağıya eklenecek).
+  UTC toplam 453 / 453 öldü, yaşayan 0 (ilk dört parça ölçüm için 30'luk; süre görülünce 90'lık).
+
+| Parça | İstanbul (süre · çıkış · sonuç) |
+|---|---|
+| 0:120 | 518 sn · 0 · 120 / 120 öldü |
+| 120:240 | 819 sn · 0 · 120 / 120 öldü |
+| 240:360 | 445 sn · 0 · 120 / 120 öldü |
+| 360:453 | 606 sn · 0 · 93 / 93 öldü (ilk deneme arka plan işinin 2 saat sınırında — yük / kilit beklemesi yüzünden — kesildi, BELİRSİZ sayıldı, yalnız bu parça yeniden koşuldu) |
+
+  İstanbul toplam 453 / 453 öldü, yaşayan 0. Model ve testler iki TZ'nin bütün parçalarında aynı (2ceb099'dan sonra yalnız belge / kanıt commit'leri).
 - Eski kâhin kırmızısı (taban be4da99a3'ün modeli + yeni testler, UTC; `-k b18 -k B18 -k SSUR1_kilit -k s179`): çıkış 1, 19 testin 9'u kırmızı — nedenler: kaynaklı testler ve s187a / s187b
   `KeyError 'cari'` (dil eki yok), SSUR1 `TypeError None` (eski SUS), s190a `KeyError 'P1'` (eski çöküş — İ18-1 (b) keşfi), s190b `TypeError None` (SUS), B18 alış iadesi "AssertionError not raised"
   (eski RET), s179a af8 None (SUS). Yeşil kalanlar: s184a / b, s185a / b, s186a / b, s188, s189 (kural eski kâhinde zaten vardı — yorum tablosu "zaten var"), s179b (kilitsiz ikiz), s110_s179 (ilgisiz

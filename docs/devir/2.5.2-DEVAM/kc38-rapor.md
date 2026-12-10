@@ -2,12 +2,11 @@
 
 ## Sonuç (5–6 cümle)
 
-İki kâhin de kodu görmeden, yalnız `kc38-kararlar.md` ve önceki kendi kararlarıyla güncellendi. Değişen tek para kuralı S-KC37-1 = B: kilitli ya da devredilmiş dönemde faturaya bağlı POS tahsilatının kilitten sonraki iadesi faturayı açmaz; iade tutarında, vadesi iade günü olan ayrı borç kalemi doğar. Bu kural iki kâhinde de kodlandı ve SUS'tan çıktı (muhasebe İ18-1, cari Y38-1). Kayıt ve stok kaynaklı POS tahsilatı muhasebe diline eklendi (dil eki §4 (e)), böylece dört POS türünden üçünde devir sınanıyor (İ18-5). Mahsuptan sonra o aya yazılan alış iadesi (azaltan eş) SUS'a döndü (İ18-6). Öbür kararlar (1.2, 1.3, 1.4 / 2.2, 2.1'in kalanı) iki kâhinde de zaten vardı ve yeni elle senaryolarla tutuluyor. 1.5 ve devirli 1.6 kapsam dışı (DENENMEYEN). Öz testler iki TZ'de yeşil. Muhasebe tam mutasyonunda UTC'de 453 mutantın 453'ü öldü. İstanbul koşusu: [İST-SONUÇ]. Cari 250 mutant iki TZ'de yakalandı. G3'te BEKLENMEYEN 0. İki yeni soru var (KS38-1, KS38-2), ikisinde de öneri yazılı.
+İki kâhin de kodu görmeden, yalnız `kc38-kararlar.md` ve önceki kendi kararlarıyla güncellendi. Değişen tek para kuralı S-KC37-1 = B: kilitli ya da devredilmiş dönemde faturaya bağlı POS tahsilatının kilitten sonraki iadesi faturayı açmaz; iade tutarında, vadesi iade günü olan ayrı borç kalemi doğar. Bu kural iki kâhinde de kodlandı ve SUS'tan çıktı (muhasebe İ18-1, cari Y38-1). Kayıt ve stok kaynaklı POS tahsilatı muhasebe diline eklendi (dil eki §4 (e)), böylece dört POS türünden üçünde devir sınanıyor (İ18-5). Mahsuptan sonra o aya yazılan alış iadesi (azaltan eş) SUS'a döndü (İ18-6). Öbür kararlar (1.2, 1.3, 1.4 / 2.2, 2.1'in kalanı) iki kâhinde de zaten vardı ve yeni elle senaryolarla tutuluyor. 1.5 ve devirli 1.6 kapsam dışı (DENENMEYEN). Öz testler iki TZ'de yeşil. Muhasebe tam mutasyonunda UTC'de 453 mutantın 453'ü öldü. İstanbul'da da 453'ün 453'ü öldü. Son parça arka plan sınırında kesildi; yalnız o parça yeniden koşuldu. Cari 250 mutant iki TZ'de yakalandı. G3'te BEKLENMEYEN 0. İki yeni soru var (KS38-1, KS38-2), ikisinde de öneri yazılı.
 
 ## Durum (kesintiye karşı)
 - Taban: `t252-kc38-taban` (be4da99a3). Yedek dalı: `claude/ajan-252-kc38`.
-- SÜREN KOŞU: muhasebe TAM mutasyon İstanbul (/root/destek-ortam/kc38-a/arac/zincir3.sh Europe/Istanbul 0:120 120:240 240:360 360:453; günlük /root/destek-ortam/kc38-a/kanit/kc38-zincir3-ist.log;
-  her parça bitince 'Kanıt:' commit + yedek dalı; kopmada yalnız eksik parça — betik var olan kanıtı atlar). UTC 453 / 453 BİTTİ. Yer tutucular ([İST-…], [PARCA-TABLO], [COMMITLER], [DAL]) koşu bitince doldurulur.
+- SÜREN KOŞU: YOK. Bütün koşular bitti; arka plan işim yok.
 
 ## Kural başına yorum (madde madde; tam tablo muhasebe README "Kâhin bakımı 18 / K-D 6", cari KARARLAR §50)
 
@@ -100,13 +99,20 @@ Veri (d81):
 | `uret_beklenen.py` / `--denetle` | çıkış 0 / "güncel" çıkış 0 | — |
 | Muhasebe yeni mutantlar 441:453 (tam takım, failfast yok) | 12 / 12 öldü · çıkış 0 · 630 sn | 12 / 12 öldü · çıkış 0 · 445 sn |
 | Cari `oz-test.py` (250 mutant dahil) | 17868 / 17868 · çıkış 0 · 339 sn | 17868 / 17868 · çıkış 0 · 318 sn |
-| Muhasebe TAM mutasyon 453 | 453 / 453 öldü (parça tablosu aşağıda) | [İST-TAM] |
+| Muhasebe TAM mutasyon 453 | 453 / 453 öldü (parça tablosu aşağıda) | 453 / 453 öldü (parça tablosu aşağıda) |
 
 Tam mutasyon parçaları: `MUTASYON_HIZLI=1`, `MUTASYON_PARALEL=3`, her parça 1800 sn sınırla.
 
 | Parça | UTC | İstanbul |
 |---|---|---|
-[PARCA-TABLO]
+| UTC 0:30 / 30:60 / 60:90 / 90:120 | 192 / 147 / 155 / 174 sn · çıkış 0 · her biri 30 / 30 öldü | — |
+| UTC 120:210 / 210:300 / 300:390 / 390:453 | 306 / 314 / 304 / 433 sn · çıkış 0 · 90 / 90 / 90 / 63 öldü | — |
+| İst 0:120 | — | 518 sn · 0 · 120 / 120 öldü |
+| İst 120:240 | — | 819 sn · 0 · 120 / 120 öldü |
+| İst 240:360 | — | 445 sn · 0 · 120 / 120 öldü |
+| İst 360:453 | — | 606 sn · 0 · 93 / 93 öldü. İlk deneme arka plan işinin 2 saat sınırında kesildi (yük < 4 ve ölçüm kilidi beklendi); BELİRSİZ sayıldı, yalnız bu parça yeniden koşuldu |
+
+Model ve testler bütün parçalarda aynıydı; 2ceb099'dan sonra yalnız belge ve kanıt commit'leri var.
 
 Yeni mutantların kırmızı nedenleri (ders 38): her biri kendi kuralının testinde kırmızıya döndü.
 - **B158:** SSUR1.
@@ -124,7 +130,7 @@ Yeni mutantların kırmızı nedenleri (ders 38): her biri kendi kuralının tes
 
 Cari tarafında 452, 453 ve 454 DEĞERLE yakalandı (ilk yakalayan: d77 `k1:fatura:F4:acik`, d83 `k1:cari:K:gecikmis`, d85 `adim:i2:durum`). Eski 438, 447 ve 451 hâlâ yakalanıyor.
 
-**Yaşayan mutant:** UTC'de 0. İstanbul: [İST-YASAYAN]. Cari'de 0.
+**Yaşayan mutant:** UTC'de 0, İstanbul'da 0, cari'de 0 (iki TZ).
 
 ## Eski kâhin kırmızısı (taban be4da99a3 modeli + yeni test / senaryolar, UTC)
 - **Muhasebe** (`-k b18 -k B18 -k SSUR1_kilit -k s179`): çıkış 1; 19 testin 9'u kırmızı. Nedenler:
@@ -237,10 +243,27 @@ Yaygın programlarda nasıl: okunmadı.
 - `docs/devir/2.5.2-DEVAM/kc38-rapor.md`.
 
 ## Commit listesi (eskiden yeniye)
-[COMMITLER]
+- c65bcbf4a adım 0 (kural başına yorum, koddan önce)
+- 8ce96f354 adım 1–2 muhasebe model + senaryolar
+- 72dbcd37e adım 2–3 muhasebe BakimB18 + mutantlar
+- 6f9c6b6f0 adım 1–3 cari
+- 2243fcbbb netleşen / SÜRÜCÜ / SORULAR
+- c8707b068 taslak
+- 2ceb0994c uret_beklenen çıktıları
+- 8e75104bc, d1b02457b, 609c339f0 kanıt (öz test, eski kırmızı, G3)
+- 29f490f61 taslak
+- 5a203d7f8, 1e957ee99, 1c7283e7b, 828588655 kanıt (cari öz test, yeni mutantlar)
+- 4224108c3 taslak
+- caf9ebd83, 79499101d, a5bac44a3, 425a48199 kanıt (UTC tam mutasyon 0–120)
+- 456385df5, 979d98e67 cari KARARLAR kanıt bölümü
+- 69f94ad64, ca3b9ae6d, aac1687ca, bf0c05b44 kanıt (UTC 120–453)
+- d348d903d README kanıt bölümü
+- 9a9ec7db0 taslak
+- 5e52d5881, 15e869d96, f11a078b3, 8d844b3a9 kanıt (İstanbul tam mutasyon)
+- Son commit: README İstanbul tablosu + bu raporun son hâli (hash son iletide).
 
 ## Dal ucu / yedek dalı
-[DAL]
+Dal ucu ve `git ls-remote origin claude/ajan-252-kc38` çıktısı son iletide yazılıdır (rapor kendi commit hash'ini taşıyamaz). Çalışma dalına, master'a ve etiketlere gönderim yapılmadı.
 
 ## Ana oturumun yeniden koşacağı komutlar (tek satır, süre)
 - Muhasebe öz test (~2–3 dk): `TZ=UTC python3 -I -B test/bagimsiz/muhasebe/test_model.py` (Europe/Istanbul ile de).
