@@ -122,7 +122,35 @@ zararsız).
 | Yeni dosya: sürüm 67; sütunlar `TEXT NOT NULL DEFAULT ''` (stock_moves.devir_role, payments.devir_run / devir_role, pos_sales.devir_base); kısmi dizinler `WHERE … <> ''` | `test/devir-ktapos2-goc.test.mjs` iki TZ 4 / 4 |
 | v2.4.4 → v2.5.1 GERÇEK kod dosyası (54 → 67): satır sayıları, yeni sütunlar '', bekleyen POS, Mutabakat yeşil, Stok Listesi, Kayıt Tahsilatları (2 satır, 2.300 TL) | aynı test |
 | Tabanda kırmızı | user_version 63 ≠ 67, sütun yok (3 / 4 kırmızı; kanıt `ktapos2-goc-taban-UTC.*`) |
-| 100 bin devirsiz dosyada göç öncesi / sonrası BÜTÜN gözlenebilir sayılar bayt bayt; göç süresi | (aşağıda §DEVİRSİZ BAYT BAYT — ölçülüyor) |
+| 100 bin devirsiz dosyada göç öncesi / sonrası BÜTÜN gözlenebilir sayılar bayt bayt; göç süresi | §8a DEVİRSİZ BAYT BAYT: 17 okumanın 17'si içerikçe aynı; açılış (göç dahil) eski 20,8 sn (sürüm 63) / yeni 26,4 sn (sürüm 67) — yük 7–14 iken, GEÇERSİZ ölçüm |
+
+## 8a. DEVİRSİZ BAYT BAYT (100 bin temiz kopya, her koşu taze; eski = `t252-ktapos2-taban` kopyası, yeni = bu dal; TZ UTC; kanıt `docs/kanit/2026-12-10/ktapos2-hiz/hiz-devirsiz-*`, `durum-*`)
+
+Yanıt özeti = zaman alanları çıkarılmış yanıtın sha256'sı (ilk 16), her okuma 3 kez. Yük 6,8–14,4 (dört çekirdek; başka ajanların koşuları) → SÜRELER GEÇERSİZ, yalnız içerik eşitliği kanıt.
+
+| Okuma | Eski özet | Yeni özet | Aynı mı |
+| --- | --- | --- | --- |
+| Stok Listesi | 7d0b1279f651774c | 7d0b1279f651774c | EVET |
+| Stok kartı (en çok hareketli ürün) | 2b6e402aeeac7507 | 2b6e402aeeac7507 | EVET |
+| Stok Değerleme (31.12.2026) | a044e8c6dbd43090 | a044e8c6dbd43090 | EVET |
+| Stok Durumu | af3cd8dd52777e0b | af3cd8dd52777e0b | EVET |
+| Stok Hareketleri | 1ad6a05dabc3d5ac | 1ad6a05dabc3d5ac | EVET |
+| Stok Özeti | ad0bffdb1260c1aa | ad0bffdb1260c1aa | EVET |
+| Stok Kategori | 796cc9c842f86dcc | 796cc9c842f86dcc | EVET |
+| Kayıt Tahsilatları | 2e5c9d41afa5e2fb | 2e5c9d41afa5e2fb | EVET |
+| Kasa Hareketleri | 292395f2de9fa010 | 292395f2de9fa010 | EVET |
+| Kasa Kaynak | f0e284801859d2e8 | f0e284801859d2e8 | EVET |
+| Banka › POS | 6e6126b32a9fa2fa | 6e6126b32a9fa2fa | EVET |
+| Mutabakat (tam tarama) | 11743c492233e611 | 11743c492233e611 | EVET |
+| Ana Defter | da0f85b5b7b0e056 | da0f85b5b7b0e056 | EVET |
+| Alt Hesap Mizanı | 598195e6ed0087d8 | 598195e6ed0087d8 | EVET |
+| Kayıt etkinliği (en çok tahsilatlı kayıt) | c8e5e84e7642001a | c8e5e84e7642001a | EVET |
+| Kullanıcı Raporu | cc64d08338ec32be | cc64d08338ec32be | EVET |
+| Çalışma alanı (`/api/workspace/state`) | 34fb6d1d8c47e38d | 542d8d0be26d978b | İÇERİKÇE EVET — fark yalnız ölçümün KENDİ yazdığı denetim izi satırlarının rastgele kimliği |
+
+Çalışma alanı farkı ayrıştırıldı (ders 6; `durum-dok.mjs`): anahtar anahtar özetlerde 13 anahtarın 12'si aynı — kayıt tahsilatları (`payments`, 3.710 satır) 3b7a433536deba99 iki kodda aynı; ayrışan tek anahtar `events` (son 500 denetim izi). Taslak silmeden (`taslaksiz`) de ayrışıyor; 500 olayın türü / varlığı / kişisi / içeriği iki kodda BİREBİR aynı, en yenisi ölçümün kendi girişi (`auth.login`) — fark o satırın her açılışta yeni üretilen kimliği (iki eski koşusu da birbirinden böyle ayrışır). Program farkı DEĞİL.
+
+Göç süresi: açılış (göç dahil) eski 20.825 ms (sürüm 63, göç yok) / yeni 26.364 ms (63 → 67: üç sütun + iki kısmi dizin) — yük 7,1 / 14,4 iken ölçüldü, GEÇERSİZ. Ana oturum düşük yükte yeniden ölçer (§BİRLEŞİK SINAMADA KOŞULACAK).
 
 ## 9. DERS 59 — hangi yanlış kod bu testleri geçerdi?
 

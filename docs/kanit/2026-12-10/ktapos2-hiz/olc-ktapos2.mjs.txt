@@ -243,7 +243,19 @@ if (p2.state === "done" && !out.onIzleme2Durdurur.length) {
     {
       const s2 = performance.now();
       const rn = await start(process.env.OLC_YENILE_URL || "/api/admin/devir/yenile", { company: "sirket-001", uyari: true, gerekce: "Hız ölçümü için yenileme denemesi", ikinciOnay: true });
-      const rj = rn?.id ? await poll(`${process.env.OLC_YENILE_URL || "/api/admin/devir/yenile"}/${rn.id}`, 1_800_000) : { state: `başlamadı ${JSON.stringify(rn).slice(0, 300)}` };
+      let rj = rn?.id ? (rn.state === "oturum" ? rn : await poll(`${process.env.OLC_YENILE_URL || "/api/admin/devir/yenile"}/${rn.id}`, 1_800_000)) : { state: `başlamadı ${JSON.stringify(rn).slice(0, 300)}` };
+      // 001'de yenileme oturumludur: başlat → 'oturum' (düzeltme penceresi) → Bitir (düzeltmesiz) → 'done'. Süre ikisinin toplamı; ayrıca oturum açılışı.
+      out.yenileOturumMs = Math.round(performance.now() - s2);
+      if (rj.state === "oturum") {
+        const bt = await start(`/api/admin/devir/yenile/${rn.id}/bitir`, {});
+        rj = bt?.state && bt.state !== "running" && bt.state !== "oturum" ? bt : null;
+        for (const deadline = Date.now() + 1_800_000; !rj && Date.now() < deadline; ) {
+          const cur = body(await client.get(`/api/admin/devir/yenile/${rn.id}`));
+          if (cur?.state && cur.state !== "running" && cur.state !== "oturum") rj = cur;
+          else await new Promise(res => setTimeout(res, 300));
+        }
+        rj ||= { state: "zaman-asimi" };
+      }
       out.yenileMs = Math.round(performance.now() - s2);
       out.yenileState = rj.state;
       console.log(`Devri Yenile ${rj.state} ${out.yenileMs} ms · ${JSON.stringify(rj.nedenler || rj.error || "").slice(0, 600)}`);

@@ -1,0 +1,48 @@
+kilit alındı 12:49:43 · yük 6.84 6.22 6.39 · bellek kullanılabilir 13 GB · OLC_POS 0
+=== eski · 12:49:43 · yük 6.84 6.22 6.39 · GEÇERSİZ (yük > 2)
+çıkış 0
+kod /root/destek-ortam/ktapos2/eski · TZ UTC · yük 7.10 6.29 6.41
+açılış (göç dahil) 20825 ms · sürüm 63
+taslak silme: 954 taslak, 0 başarısız (hazırlık)
+devirsiz-stokListesi: 200 · ms 195 / 284 / 238 (medyan 238) · döngü en çok 282 · özet 7d0b1279f651774c · satır null
+devirsiz-stokKarti: 200 · ms 4 / 7 / 2 (medyan 4) · döngü en çok 0 · özet 2b6e402aeeac7507 · satır null
+devirsiz-stokDegerleme: 200 · ms 1042 / 9 / 13 (medyan 13) · döngü en çok 21 · özet a044e8c6dbd43090 · satır null
+devirsiz-stokDurumu: 200 · ms 219 / 243 / 229 (medyan 229) · döngü en çok 241 · özet af3cd8dd52777e0b · satır 200
+devirsiz-stokHareketleri: 200 · ms 142 / 143 / 165 (medyan 143) · döngü en çok 0 · özet 1ad6a05dabc3d5ac · satır 200
+devirsiz-stokOzet: 200 · ms 284 / 270 / 252 (medyan 270) · döngü en çok 0 · özet ad0bffdb1260c1aa · satır 200
+devirsiz-stokKategori: 200 · ms 162 / 180 / 167 (medyan 167) · döngü en çok 0 · özet 796cc9c842f86dcc · satır 1
+devirsiz-kayitTahsilatlari: 200 · ms 4 / 3 / 3 (medyan 3) · döngü en çok 0 · özet 2e5c9d41afa5e2fb · satır 200
+devirsiz-kasaHareketleri: 200 · ms 876 / 807 / 870 (medyan 870) · döngü en çok 0 · özet 292395f2de9fa010 · satır 200
+devirsiz-kasaKaynak: 200 · ms 749 / 752 / 1214 (medyan 752) · döngü en çok 0 · özet f0e284801859d2e8 · satır 7
+devirsiz-bankaPos: 200 · ms 2 / 1 / 1 (medyan 1) · döngü en çok 0 · özet 6e6126b32a9fa2fa · satır null
+devirsiz-mutabakat: 200 · ms 15890 / 8974 / 6772 (medyan 8974) · döngü en çok 8976 · özet 11743c492233e611 · satır null
+devirsiz-anaDefter: 200 · ms 3503 / 3596 / 3184 (medyan 3503) · döngü en çok 0 · özet da0f85b5b7b0e056 · satır 33
+devirsiz-altHesapMizani: 200 · ms 362 / 2 / 1 (medyan 2) · döngü en çok 0 · özet 598195e6ed0087d8 · satır 9
+devirsiz-calismaAlani: 200 · ms 19 / 13 / 18 (medyan 18) · döngü en çok 13 · özet 34fb6d1d8c47e38d · satır null
+devirsiz-kayitEtkinligi: 200 · ms 8 / 7 / 27 (medyan 8) · döngü en çok 6 · özet c8e5e84e7642001a · satır null
+devirsiz-kullaniciRaporu: 200 · ms 64 / 58 / 50 (medyan 58) · döngü en çok 0 · özet cc64d08338ec32be · satır null
+--- sonda yük 14.42 8.83 7.30
+=== yeni · 12:51:35 · yük 14.42 8.83 7.30 · GEÇERSİZ (yük > 2)
+çıkış 0
+kod /home/user/ofis---y-netimi/.claude/worktrees/agent-a0503a9749c6e7c2a · TZ UTC · yük 14.42 8.83 7.30
+açılış (göç dahil) 26364 ms · sürüm 67
+taslak silme: 954 taslak, 0 başarısız (hazırlık)
+devirsiz-stokListesi: 200 · ms 239 / 261 / 247 (medyan 247) · döngü en çok 236 · özet 7d0b1279f651774c · satır null
+devirsiz-stokKarti: 200 · ms 4 / 3 / 6 (medyan 4) · döngü en çok 0 · özet 2b6e402aeeac7507 · satır null
+devirsiz-stokDegerleme: 200 · ms 834 / 11 / 10 (medyan 11) · döngü en çok 12 · özet a044e8c6dbd43090 · satır null
+devirsiz-stokDurumu: 200 · ms 229 / 223 / 208 (medyan 223) · döngü en çok 228 · özet af3cd8dd52777e0b · satır 200
+devirsiz-stokHareketleri: 200 · ms 181 / 176 / 178 (medyan 178) · döngü en çok 177 · özet 1ad6a05dabc3d5ac · satır 200
+devirsiz-stokOzet: 200 · ms 375 / 358 / 313 (medyan 358) · döngü en çok 0 · özet ad0bffdb1260c1aa · satır 200
+devirsiz-stokKategori: 200 · ms 244 / 239 / 304 (medyan 244) · döngü en çok 243 · özet 796cc9c842f86dcc · satır 1
+devirsiz-kayitTahsilatlari: 200 · ms 24 / 11 / 4 (medyan 11) · döngü en çok 10 · özet 2e5c9d41afa5e2fb · satır 200
+devirsiz-kasaHareketleri: 200 · ms 1035 / 1366 / 2110 (medyan 1366) · döngü en çok 1365 · özet 292395f2de9fa010 · satır 200
+devirsiz-kasaKaynak: 200 · ms 1294 / 1121 / 1123 (medyan 1123) · döngü en çok 1293 · özet f0e284801859d2e8 · satır 7
+devirsiz-bankaPos: 200 · ms 3 / 2 / 1 (medyan 2) · döngü en çok 0 · özet 6e6126b32a9fa2fa · satır null
+devirsiz-mutabakat: 200 · ms 21280 / 10612 / 8922 (medyan 10612) · döngü en çok 10612 · özet 11743c492233e611 · satır null
+devirsiz-anaDefter: 200 · ms 4279 / 4201 / 4354 (medyan 4279) · döngü en çok 4354 · özet da0f85b5b7b0e056 · satır 33
+devirsiz-altHesapMizani: 200 · ms 552 / 2 / 2 (medyan 2) · döngü en çok 0 · özet 598195e6ed0087d8 · satır 9
+devirsiz-calismaAlani: 200 · ms 37 / 20 / 19 (medyan 20) · döngü en çok 28 · özet 542d8d0be26d978b · satır null
+devirsiz-kayitEtkinligi: 200 · ms 13 / 7 / 11 (medyan 11) · döngü en çok 12 · özet c8e5e84e7642001a · satır null
+devirsiz-kullaniciRaporu: 200 · ms 77 / 81 / 73 (medyan 77) · döngü en çok 0 · özet cc64d08338ec32be · satır null
+--- sonda yük 12.51 10.24 8.05
+=== bitti 12:53:48 · 12.51 10.24 8.05 10/308 10290
