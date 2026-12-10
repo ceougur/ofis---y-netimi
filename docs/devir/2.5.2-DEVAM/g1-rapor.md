@@ -149,6 +149,40 @@ G1 fikstürüyle (test/fixtures/… v2.4.9 → v2.5.1 G1) sunucuyu aç → Rapor
 Hesap Mizanı 30.06.2026 → 120 Bakiye 2.400 (aynı); Cari Ekstre 01.01–30.11 → 'Excel'de ödenmiş (açılış)' satırı 20.11.2026; 30.11 ve 31.12 Cari Mizanı 2.400 / 600 / 1.800 (değişmez).
 Devirli hâl: Devir sihirbazı ilk denemede tek neden 'Kural Farkı' ile durur (iletisi §8'de AYNEN) — taban ile aynı; fişten sonra devir tamam, devirli bakiye 1.800.
 
+## 19. CI LİSTESİ ('CI listesine eklenecek')
+- `test/kta2-g1-252.test.mjs` — ci.yml'de ek satır GEREKMEZ: `npm test` deseni `test/**/*.test.mjs` onu kendiliğinden alır (package.json). Yeni e2e YOK (ekran yürüyüşü betiği
+  kanıtta: ekran/ekran-g1.mjs — CI'ye girmez).
+
+## 20. KILAVUZ
+Kılavuza değişiklik ÖNERİLMEZ: davranış 2.5.1'deki hâline döndü (2.5.1 kılavuzu bu durumu ayrıca anlatmıyor); yeni düğme / ekran / ileti yok.
+
+## 21. KULLANICIYA SORULMALI
+YOK. (Para / kapama kuralı ayrışması görülmedi: değişiklik S-DKA611-1 = A'nın metnine göre yalnız 'ikisi de içeride' sınıfında cari tarafın yerini 2.5.1'e ve Ana Defter'e eşitliyor;
+öbür sınıflar ve defter bayt bayt aynı.)
+
+## 22. BAŞ MİMAR KARARI GEREKİYOR
+YOK (dosya sınırı dışına ihtiyaç doğmadı; routes/ledger.mjs, general-ledger.mjs, devir/**, accounts.mjs değişmedi).
+
+## 23. SONRAKİ SÜRÜME (2.5.1'E BIRAK kuralı — programı / kullanıcıyı etkilemeyen)
+1. M2 / M3 yaşayan mutantlarının gösterdiği eksik test: 'kilitli dönemde kayıtlı ama donmuş defterde maddesi olmayan kart' program yoluyla kurulamıyor (§10); yalnız
+   oldRulePinnedPlans'ı veritabanına doğrudan yazılmış veriyle sınayan birim düzeyinde test.
+2. `test/t3hiz-esdegerlik-250.test.mjs` H3 adım 5 ('store dışı yazım: düzeltmeden önceki kodun hakemiyle farklı' — fazladan 'party:accounts-at-lock' önbellek anahtarı): TABANDA DA AYNI
+   iletiyle kırmızı (t3hiz-taban-UTC.out ↔ t3hiz-sen-UTC-2.out, komsu/); bu turun değişikliği değil — ana oturum CI'deki durumunu okusun (bkz. §15).
+
+## 24. BİRLEŞİK DÜZELTME TURUNA
+YOK (bu tur kendi bulgusunu bırakmadı). Kuru birleşimde (§14) ktapos2 ile aynı dosyada (account-lines.mjs) ayrı satırlar — birleşik turda çakışma beklenmez.
+
+## 25. KÂHİN BAKIMINA GİRDİ
+Cümle (kâhin cari tarafı için; kodsuz): "2.5.0'dan önce (2.4.9 kuralıyla) kilitlenmiş dönemde hem Kayıt Tarihi hem yükleme günü kilit içinde olan Excel taksit kartında, Excel'de ödenmiş
+kısım cari tarafta (Cari Mizanı, Cari Ekstre, cari kartı) YÜKLEME gününde görünür — Ana Defter'in donmuş dönemde gösterdiği yer (2.5.1 ile aynı). Kayıt Tarihi içeride / yükleme dışarıda
+olan kart ve 2.5.0'dan sonra kilitlenmiş dönemdeki kart bu kuralın DIŞINDA (eski kararlarındaki gibi)." (S-DKA611-1 = A'nın alt sınıfı; G1 sayıları §5.)
+
+## 26. DENENMEYEN
+- Tam `npm test` (görev gereği koşulmadı); CI (ajan dalı CI'de koşmaz — ana oturum birleşimde).
+- Windows (yalnız Linux; dosya / yol değişikliği yok).
+- 2.4.9 kuralıyla kilitli ve İKİ şirketli dosya (G1 fikstürü tek şirket).
+- 100 bin veride G1 sınıfı kart: temiz-100k'da Excel'den yüklenmiş kart ve 2.4.9 kurallı bölge YOK — değişen dal bu veride hiç çalışmıyor (hız ölçümü yalnız 'erken çıkış' maliyetini ölçer).
+
 ## 16. YENİDEN ÜRETİM (görev (5))
 G1 ve kilitsiz fikstürleri v2.4.9 (ccf0b0cab) → v2.5.1 (2525b2f98) GERÇEK koduyla, uretim.json komutları AYNEN (TZ=UTC) bir kez yeniden üretildi; sen kodunda okuma (g1-oku) depodaki
 fikstürle 18 alanın 18'inde AYNI (Ana Defter özetleri dahil). Kanıt yeniden-uretim/ (uret.sh, uret.log, oku-*, sha256.txt, karsilastirma.txt).
