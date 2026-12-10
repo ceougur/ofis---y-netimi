@@ -1,0 +1,4 @@
+?? node_modules
+?? test/devir-kta-x-pos.test.mjs
+?? test/e2e/senaryo-kta-x-pos-devir-252.mjs
+?? test/fixtures/kta-x-v251/
