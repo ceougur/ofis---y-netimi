@@ -5,7 +5,7 @@
 D=/root/destek-ortam/ana-yedek/yedek-ana/d2/s7d/e-iv
 R=${1:-/root/destek-ortam/ana-yk/s7c-ci}
 OUT=$D/${2:-s7d}.jsonl
-T=/dev/shm/ana-eiv-tmp
+T=/root/destek-ortam/ana-eiv-tmp  # 10.12 BM-ORTAM-OOM: /dev/shm bellek grubuna sayılır, geçici klasör DİSKTE
 mkdir -p "$T" || exit 1
 : > "$OUT"
 cd "$R" || exit 1
@@ -20,5 +20,5 @@ for tz in UTC Europe/Istanbul; do
     echo "$(date -u +%H:%M:%S) $tz $spec rc $rc" | tee -a "$D/ozet.txt"
   done
 done
-rm -rf /dev/shm/ana-eiv-tmp
+rm -rf /root/destek-ortam/ana-eiv-tmp
 echo "$(date -u +%H:%M:%S) BİTTİ" | tee -a "$D/ozet.txt"
