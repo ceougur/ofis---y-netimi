@@ -1,0 +1,2 @@
+22:09:42 BAŞLADI komsu-1 birleşik 7244baf60; yük 2.93 3.80 3.86 2/175 8275; disk 21G; grup bellek 6082 / 13674 MB
+22:09:42 BAŞLA birlesik-komsu-IST-p00 (TZ=Europe/Istanbul) yük 2.93 3.80 3.86; grup bellek 6082 / 13674 MB
