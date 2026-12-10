@@ -1,0 +1,101 @@
+TAP version 13
+# (node:10796) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:10796) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:10796) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4c TUR 3 — 001 Devri Yenile kesme noktaları: YA önceki çift YA yenilenmiş çift (yeniden başlatmadan sonra)
+    # Subtest: hata @ kapat → onceki
+    ok 1 - hata @ kapat → onceki
+      ---
+      duration_ms: 3626.045507
+      type: 'test'
+      ...
+    # Subtest: hata @ hazirlik → onceki
+    ok 2 - hata @ hazirlik → onceki
+      ---
+      duration_ms: 3009.862107
+      type: 'test'
+      ...
+# (node:10796) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: hata @ eski-arsiv → onceki
+    ok 3 - hata @ eski-arsiv → onceki
+      ---
+      duration_ms: 3221.592899
+      type: 'test'
+      ...
+# (node:10796) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: hata @ arsiv → onceki
+    ok 4 - hata @ arsiv → onceki
+      ---
+      duration_ms: 3154.360854
+      type: 'test'
+      ...
+# (node:10796) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: hata @ kayit → yeni
+    ok 5 - hata @ kayit → yeni
+      ---
+      duration_ms: 3521.995554
+      type: 'test'
+      ...
+# (node:10796) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: ölüm @ kapat → onceki
+    ok 6 - ölüm @ kapat → onceki
+      ---
+      duration_ms: 3384.688464
+      type: 'test'
+      ...
+    # Subtest: ölüm @ hazirlik → onceki
+    ok 7 - ölüm @ hazirlik → onceki
+      ---
+      duration_ms: 3609.763328
+      type: 'test'
+      ...
+# (node:10796) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: ölüm @ eski-arsiv → onceki
+    ok 8 - ölüm @ eski-arsiv → onceki
+      ---
+      duration_ms: 3610.360592
+      type: 'test'
+      ...
+    # Subtest: ölüm @ arsiv → onceki
+    ok 9 - ölüm @ arsiv → onceki
+      ---
+      duration_ms: 3998.887741
+      type: 'test'
+      ...
+    # Subtest: ölüm @ kayit → yeni
+    ok 10 - ölüm @ kayit → yeni
+      ---
+      duration_ms: 4249.631368
+      type: 'test'
+      ...
+# (node:10796) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: UYGULAMA SIRASINDA kesinti (hazırlık dosyası okunamıyor) → önceki çift, dört alanlı cümle, devir.renew_failed izi; ikinci açılış değiştirmez
+    ok 11 - UYGULAMA SIRASINDA kesinti (hazırlık dosyası okunamıyor) → önceki çift, dört alanlı cümle, devir.renew_failed izi; ikinci açılış değiştirmez
+      ---
+      duration_ms: 3746.191361
+      type: 'test'
+      ...
+    1..11
+ok 1 - D4c TUR 3 — 001 Devri Yenile kesme noktaları: YA önceki çift YA yenilenmiş çift (yeniden başlatmadan sonra)
+  ---
+  duration_ms: 39134.799951
+  type: 'suite'
+  ...
+1..1
+# tests 11
+# suites 1
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 41085.893913

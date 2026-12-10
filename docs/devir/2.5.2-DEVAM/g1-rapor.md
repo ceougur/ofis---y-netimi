@@ -128,7 +128,9 @@ Eksik test sayılmaz; SONRAKİ SÜRÜME (2.5.1'E BIRAK kuralı — yaşayan muta
 | claude/epic-thompson-w0lc2l | 995ad0e3d | ÇAKIŞMASIZ (ağaç bde9f2acc) — taban sonrası server değişikliği yok |
 | origin/claude/ajan-252-ktapos2 | b039297c7 | ÇAKIŞMASIZ (ağaç 32d917c04) — routes/ledger.mjs (POS izi, payments / stock_moves), devir/plan-reader.mjs; oldRulePinnedPlans / ledgerPlans* dokunulmamış |
 | origin/claude/ajan-252-kc38 | 9a9ec7db0 | ÇAKIŞMASIZ (ağaç d264ec314) — yalnız test/bagimsiz/** (kâhin) |
-| dördü birlikte | 8789ca9dc (yerel, gönderilmedi) | ÇAKIŞMASIZ — birleşik ağaçta etkileşen testler: §15 |
+| dördü birlikte | 8789ca9dc (yerel, gönderilmedi) | ÇAKIŞMASIZ |
+BİRLEŞİK AĞAÇTA ETKİLEŞEN TESTLER (8789ca9dc; kta2-g1-252 + devir-d4a13-o1 + devir-ktapos2 + devir-ktapos2-goc; `kanit.mjs kos`, betik birlesik.sh): UTC GEÇTİ 56/56, Europe/Istanbul
+GEÇTİ 56/56 (g1-birlesik-{UTC,Europe-Istanbul}.{json,log}).
 
 ## 15. DOĞRULANMADI / SÜREN
 (doldurulacak)
