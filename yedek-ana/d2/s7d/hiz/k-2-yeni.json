@@ -1,0 +1,484 @@
+{
+ "kod": "/root/destek-ortam/ana-yk/s7c-ci",
+ "yukBasta": "0.93 1.42 2.01",
+ "tekrar": 5,
+ "buyukCari": "account-7377c48f-b750-41f3-a39e-61a732935357",
+ "genelBakis": {
+  "status": 200,
+  "ilkMs": 3197.4,
+  "ms": [
+   126.3,
+   135,
+   122.3,
+   120.4,
+   117
+  ],
+  "medyan": 122.3,
+  "olayDongusuEnCokMs": 0,
+  "bayt": 1541,
+  "sha": "cad97c4ecac5c2df"
+ },
+ "kasa": {
+  "status": 200,
+  "ilkMs": 1010.5,
+  "ms": [
+   1193.5,
+   975.1,
+   1078.6,
+   953.5,
+   909.3
+  ],
+  "medyan": 975.1,
+  "olayDongusuEnCokMs": 1087.4,
+  "bayt": 17625078,
+  "sha": "a2363bdb4ad32e95"
+ },
+ "bankaOzet": {
+  "status": 200,
+  "ilkMs": 66.7,
+  "ms": [
+   66.3,
+   66.3,
+   62.3,
+   70.8,
+   66.7
+  ],
+  "medyan": 66.3,
+  "olayDongusuEnCokMs": 0,
+  "bayt": 1056,
+  "sha": "a95b5dda7357e4f5"
+ },
+ "posListe": {
+  "status": 200,
+  "ilkMs": 2.6,
+  "ms": [
+   1.8,
+   1.5,
+   1.4,
+   1.4,
+   1.3
+  ],
+  "medyan": 1.4,
+  "olayDongusuEnCokMs": 0,
+  "bayt": 175,
+  "sha": "ac1507ef420bf93b"
+ },
+ "posSatislar": {
+  "status": 200,
+  "ilkMs": 1.9,
+  "ms": [
+   1.5,
+   1.3,
+   1.4,
+   1.4,
+   1.3
+  ],
+  "medyan": 1.4,
+  "olayDongusuEnCokMs": 0,
+  "bayt": 31,
+  "sha": "b4d0e90c8066418d"
+ },
+ "cariListe": {
+  "status": 200,
+  "ilkMs": 618,
+  "ms": [
+   555.8,
+   555.8,
+   495.1,
+   508.6,
+   552.2
+  ],
+  "medyan": 552.2,
+  "olayDongusuEnCokMs": 550,
+  "bayt": 1227780,
+  "sha": "39fab107fd2ad9c0"
+ },
+ "cariKart": {
+  "status": 200,
+  "ilkMs": 125,
+  "ms": [
+   114.5,
+   120.1,
+   137,
+   132.8,
+   127.9
+  ],
+  "medyan": 127.9,
+  "olayDongusuEnCokMs": 0,
+  "bayt": 133741,
+  "sha": "220548a65d97a279"
+ },
+ "cariEkstre": {
+  "status": 200,
+  "ilkMs": 113.1,
+  "ms": [
+   107.7,
+   114.2,
+   107.8,
+   109.9,
+   114.4
+  ],
+  "medyan": 109.9,
+  "olayDongusuEnCokMs": 106.8,
+  "bayt": 12718,
+  "sha": "feb630818fb0d949"
+ },
+ "cariMizan": {
+  "status": 200,
+  "ilkMs": 1257.7,
+  "ms": [
+   1493,
+   1329,
+   1343.4,
+   1286.3,
+   1342.1
+  ],
+  "medyan": 1342.1,
+  "olayDongusuEnCokMs": 1485.8,
+  "bayt": 386197,
+  "sha": "fc128edd0742c2bf"
+ },
+ "acikFaturalar": {
+  "status": 200,
+  "ilkMs": 600.1,
+  "ms": [
+   520.3,
+   472.8,
+   491.6,
+   600.9,
+   479.4
+  ],
+  "medyan": 491.6,
+  "olayDongusuEnCokMs": 595.6,
+  "bayt": 331494,
+  "sha": "4dca42e191bbf946"
+ },
+ "faturalar": {
+  "status": 200,
+  "ilkMs": 624.1,
+  "ms": [
+   612.4,
+   515.9,
+   498.5,
+   583.7,
+   600.9
+  ],
+  "medyan": 583.7,
+  "olayDongusuEnCokMs": 610.3,
+  "bayt": 281778,
+  "sha": "b449080c552095f1"
+ },
+ "alacakYaslandirma": {
+  "status": 200,
+  "ilkMs": 1552,
+  "ms": [
+   1517.2,
+   1738.5,
+   1492.6,
+   1735,
+   1756.8
+  ],
+  "medyan": 1735,
+  "olayDongusuEnCokMs": 1735.4,
+  "bayt": 29333,
+  "sha": "064a27b359434804"
+ },
+ "vadeTakip": {
+  "status": 200,
+  "ilkMs": 583.8,
+  "ms": [
+   560,
+   478.9,
+   479.6,
+   542,
+   648.2
+  ],
+  "medyan": 542,
+  "olayDongusuEnCokMs": 631.2,
+  "bayt": 2108900,
+  "sha": "d28047e07ce4a907"
+ },
+ "gecikenTaksitler": {
+  "status": 200,
+  "ilkMs": 459.3,
+  "ms": [
+   557.7,
+   394.1,
+   360.1,
+   340.5,
+   539.8
+  ],
+  "medyan": 394.1,
+  "olayDongusuEnCokMs": 556.8,
+  "bayt": 26608,
+  "sha": "036e62a9af18d68c"
+ },
+ "cariTahsilat": {
+  "status": 200,
+  "ilkMs": 1297.1,
+  "ms": [
+   1537.3,
+   1382.8,
+   1280.4,
+   1356.9,
+   1430.5
+  ],
+  "medyan": 1382.8,
+  "olayDongusuEnCokMs": 1279.3,
+  "bayt": 22371,
+  "sha": "521ab8db0aa02486"
+ },
+ "taksitTahsilatlari": {
+  "status": 200,
+  "ilkMs": 172,
+  "ms": [
+   164.8,
+   172.6,
+   166,
+   161.1,
+   153.5
+  ],
+  "medyan": 164.8,
+  "olayDongusuEnCokMs": 159.8,
+  "bayt": 26260,
+  "sha": "b0c36fa03e3dd52d"
+ },
+ "nakitAkisi": {
+  "status": 200,
+  "ilkMs": 3847.2,
+  "ms": [
+   3750.5,
+   3500,
+   3553.8,
+   3277.8,
+   3432.7
+  ],
+  "medyan": 3500,
+  "olayDongusuEnCokMs": 3632.3,
+  "bayt": 15022595,
+  "sha": "4b7d293172ce2196"
+ },
+ "anaDefter": {
+  "status": 200,
+  "ilkMs": 2528.7,
+  "ms": [
+   2690.1,
+   2963.9,
+   2613.8,
+   2478.9,
+   2582.1
+  ],
+  "medyan": 2613.8,
+  "olayDongusuEnCokMs": 0,
+  "bayt": 6500,
+  "sha": "f2e706cf954181db"
+ },
+ "kdvMahsup": {
+  "status": 200,
+  "ilkMs": 3434.2,
+  "ms": [
+   3666.6,
+   3620.8,
+   3545.2,
+   4079.7,
+   3639.9
+  ],
+  "medyan": 3639.9,
+  "olayDongusuEnCokMs": 3665.8,
+  "bayt": 870,
+  "sha": "15698e8f7c16c0a8"
+ },
+ "stok": {
+  "status": 200,
+  "ilkMs": 189.8,
+  "ms": [
+   178.7,
+   175.4,
+   207,
+   178.6,
+   189.1
+  ],
+  "medyan": 178.7,
+  "olayDongusuEnCokMs": 177.3,
+  "bayt": 98820,
+  "sha": "6e164c8b79964fc1"
+ },
+ "stokDegerleme": {
+  "status": 200,
+  "ilkMs": 626.7,
+  "ms": [
+   4.7,
+   10.8,
+   8.3,
+   5.5,
+   5.8
+  ],
+  "medyan": 5.8,
+  "olayDongusuEnCokMs": 5.9,
+  "bayt": 342348,
+  "sha": "f9616a0233b212a1"
+ },
+ "profil": {
+  "status": 200,
+  "ilkMs": 15.3,
+  "ms": [
+   2.8,
+   2.2,
+   2.1,
+   2.1,
+   2
+  ],
+  "medyan": 2.1,
+  "olayDongusuEnCokMs": 0,
+  "bayt": 1973,
+  "sha": "5ed3fdad2c825ff2"
+ },
+ "kdvOzeti": {
+  "status": 200,
+  "ilkMs": 1897.3,
+  "ms": [
+   1945.9,
+   1933.4,
+   1772.1
+  ],
+  "medyan": 1933.4,
+  "olayDongusuEnCokMs": 0,
+  "bayt": 12084,
+  "sha": "b1467c2623526f17"
+ },
+ "mutabakatKilitsiz": {
+  "status": 200,
+  "ilkMs": 6401.7,
+  "ms": [
+   6159.5,
+   7557.7,
+   6576.6
+  ],
+  "medyan": 6576.6,
+  "olayDongusuEnCokMs": 6576.7,
+  "bayt": 11550,
+  "sha": "c2fba7b8d5a33ba9"
+ },
+ "onIzlemeKilitsiz": {
+  "ms": [
+   16431.8,
+   16081.5
+  ],
+  "medyan": 16431.8,
+  "olayDongusuEnCokMs": 162.1,
+  "durum": "done",
+  "bayt": 28973257,
+  "sha": "24456d4f27323f52"
+ },
+ "kilitKoy": {
+  "status": 200,
+  "ms": 5014,
+  "olayDongusuEnCokMs": 18.1
+ },
+ "mutabakatKilitli": {
+  "status": 200,
+  "ilkMs": 19223,
+  "ms": [
+   10488.2,
+   10276.2,
+   10884.5
+  ],
+  "medyan": 10488.2,
+  "olayDongusuEnCokMs": 10880,
+  "bayt": 11475,
+  "sha": "17ed95b36aa8f36a"
+ },
+ "cariKartKilitli": {
+  "status": 200,
+  "ilkMs": 149.6,
+  "ms": [
+   158.1,
+   163.3,
+   154.1,
+   152.6,
+   149.9
+  ],
+  "medyan": 154.1,
+  "olayDongusuEnCokMs": 157.9,
+  "bayt": 133741,
+  "sha": "220548a65d97a279"
+ },
+ "cariEkstreKilitli": {
+  "status": 200,
+  "ilkMs": 139.1,
+  "ms": [
+   140.7,
+   139,
+   135.3,
+   136.7,
+   139.9
+  ],
+  "medyan": 139,
+  "olayDongusuEnCokMs": 136.2,
+  "bayt": 12718,
+  "sha": "feb630818fb0d949"
+ },
+ "acikFaturalarKilitli": {
+  "status": 200,
+  "ilkMs": 1293.8,
+  "ms": [
+   1269.3,
+   1335.8,
+   1155.8,
+   1204.3,
+   1235.7
+  ],
+  "medyan": 1235.7,
+  "olayDongusuEnCokMs": 1330.6,
+  "bayt": 331494,
+  "sha": "4dca42e191bbf946"
+ },
+ "alacakYaslandirmaKilitli": {
+  "status": 200,
+  "ilkMs": 2376.5,
+  "ms": [
+   2942.9,
+   2520.8,
+   2531.6,
+   2394.8,
+   2166.1
+  ],
+  "medyan": 2520.8,
+  "olayDongusuEnCokMs": 2938.1,
+  "bayt": 29333,
+  "sha": "064a27b359434804"
+ },
+ "anaDefterKilitli": {
+  "status": 200,
+  "ilkMs": 2737.2,
+  "ms": [
+   2625.5,
+   2687.1,
+   2637.9,
+   3309.4,
+   3540.5
+  ],
+  "medyan": 2687.1,
+  "olayDongusuEnCokMs": 3535.8,
+  "bayt": 6500,
+  "sha": "f2e706cf954181db"
+ },
+ "onIzlemeKilitli": {
+  "ms": [
+   17420.8,
+   20187.9
+  ],
+  "medyan": 20187.9,
+  "olayDongusuEnCokMs": 146.9,
+  "durum": "done",
+  "bayt": 28973884,
+  "sha": "87b81c6db9b8ffc2"
+ },
+ "kilitKaldir": {
+  "status": 200,
+  "ms": 1397.3,
+  "olayDongusuEnCokMs": 64.5
+ },
+ "yukSonda": "1.11 1.26 1.75",
+ "gecerli": "evet"
+}

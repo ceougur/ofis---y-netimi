@@ -1,0 +1,15 @@
+HIZ 7. adım · 1:taban 2:yeni 3:yeni 4:taban · 17:40:56 · bellek boş 14 GB
+özel kilit alındı 17:47:55 · bekleme 419 sn · yük 2.18 2.49 2.62
+=== 1 taban · 17:48:59 · başta yük 0.86 · GEÇERLİ (başta yük ≤ 2)
+çıkış 0 · bitti · geçerli evet · yük başta 0.79 2.03 2.45 · sonda 1.53 1.57 2.08 · sonda yük 1.53 1.57 2.08
+  dış süreçler (işlemci > %5, ölçüm dışı): 
+=== 2 yeni · 17:55:26 · başta yük 0.93 · GEÇERLİ (başta yük ≤ 2)
+çıkış 0 · bitti · geçerli evet · yük başta 0.93 1.42 2.01 · sonda 1.11 1.26 1.75 · sonda yük 1.11 1.26 1.75
+  dış süreçler (işlemci > %5, ölçüm dışı): 
+=== 3 yeni · 18:01:21 · başta yük 0.86 · GEÇERLİ (başta yük ≤ 2)
+çıkış 0 · bitti · geçerli evet · yük başta 0.86 1.19 1.72 · sonda 1.54 1.32 1.60 · sonda yük 1.54 1.32 1.60
+  dış süreçler (işlemci > %5, ölçüm dışı): 
+=== 4 taban · 18:07:43 · başta yük 0.93 · GEÇERLİ (başta yük ≤ 2)
+çıkış 0 · bitti · geçerli evet · yük başta 0.93 1.20 1.55 · sonda 1.22 1.35 1.52 · sonda yük 1.22 1.35 1.52
+  dış süreçler (işlemci > %5, ölçüm dışı): 
+bitti 18:13:57
