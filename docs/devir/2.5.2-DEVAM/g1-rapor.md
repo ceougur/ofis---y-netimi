@@ -1,7 +1,7 @@
 # 2.5.2 DEVİR TURU G1 — rapor (S-DKA611-1 = A'nın 'ikisi de içeride' alt sınıfı; BM-G1-0)
 
 Taban `t252-g1-taban` = a81f6f6e9. Yedek dalı `claude/ajan-252-g1`. Tasarım notu `docs/devir/2.5.2-DEVAM/g1-tasarim.md` (koddan önce). Kanıt `docs/kanit/2026-12-10/g1/`.
-SÜREN KOŞU: komşu UTC parça 01–03 (zincir-a, /root/destek-ortam/g1/out/komsu/utc-0{1,2,3}; başladı ~12:40 UTC); sonra 04–07 + İstanbul 00–02, kâhin, birleşik ağaç, hız
+SÜREN KOŞU: YOK (bütün koşular bitti; kopyalar ve geçici klasörler silindi — 14:35 UTC).
 
 ## 0. DEĞİŞEN GÖZLENEBİLİR DAVRANIŞLAR (yalnız bunlar)
 1. 2.5.0'dan ÖNCE (2.4.9 kuralıyla) kilitlenmiş dönemde Kayıt Tarihi VE yükleme günü kilidin İÇİNDE olan Excel taksit kartında ('ikisi de içeride' — G1 sınıfı) "Excel'de ödenmiş"
@@ -174,7 +174,12 @@ BİRLEŞİK AĞAÇTA ETKİLEŞEN TESTLER (8789ca9dc; kta2-g1-252 + devir-d4a13-o
 GEÇTİ 56/56 (g1-birlesik-{UTC,Europe-Istanbul}.{json,log}).
 
 ## 15. DOĞRULANMADI / SÜREN
-(doldurulacak)
+SÜREN koşu YOK. DOĞRULANMADI:
+1. t3hiz-esdegerlik-250 H3'ün CI'deki durumu (tabanda ve sende yerelde aynı iletiyle kırmızı, iki TZ — §13); CI okunmadı (ajan CI'ye erişmiyor / dalı CI'de koşmuyor).
+2. Windows ve tam `npm test` (görev gereği koşulmadı — §26).
+3. Hız ölçümünde 5 dk yük ortalaması 1,8–3,4 (başka ajanlar); 1 dk yük kuralıyla 6 koşu GEÇERLİ, 2 koşu GEÇERSİZ sayıldı. Değişen dal bu veride çalışmadığından (§9) hüküm 'kötüleşme
+   yok'; G1 sınıfı kart içeren büyük veride ölçüm YAPILMADI (böyle bir veri yok — 2.4.9 kurallı bölge ancak 2.4.9'dan güncellenen dosyada doğar).
+Kaynak tarayıcılar (ders 58) son kanıt commit'inden (0abc639d5) sonra yeniden koşuldu: 5/5 dosya, 73/73 test GEÇTİ (komsu/tarayici-son/).
 
 ## 17. EKRAN GÖRÜNTÜLERİ (G1 fikstürü; taban ↔ sen × UTC / İstanbul; betik ekran/ekran-g1.mjs + ekran.sh; ham ekran/<kod>-<TZ>/; 4 koşu çıkış 0, sayfa hatası 0)
 | ekran (dosya) | taban (iki TZ) | sen (iki TZ) |
@@ -229,3 +234,23 @@ olan kart ve 2.5.0'dan sonra kilitlenmiş dönemdeki kart bu kuralın DIŞINDA (
 ## 16. YENİDEN ÜRETİM (görev (5))
 G1 ve kilitsiz fikstürleri v2.4.9 (ccf0b0cab) → v2.5.1 (2525b2f98) GERÇEK koduyla, uretim.json komutları AYNEN (TZ=UTC) bir kez yeniden üretildi; sen kodunda okuma (g1-oku) depodaki
 fikstürle 18 alanın 18'inde AYNI (Ana Defter özetleri dahil). Kanıt yeniden-uretim/ (uret.sh, uret.log, oku-*, sha256.txt, karsilastirma.txt).
+
+## 27. COMMIT LİSTESİ (taban a81f6f6e9 → dal ucu; hepsi claude/ajan-252-g1'e gönderildi; zorla gönderme yok)
+KOD + TEST: 46aa96f4d (tasarım notu) · ffb8adb27 (ledger-opening.mjs) · ec1a64120 (account-lines.mjs) · 854c93ef1 (plans.mjs) · 258b37ed8 (kalıcı test) · 73ec3c564 (test güçlendirme — M1).
+KANIT / RAPOR: 65130f3d4 · b527d7dd2 · 1eb043bdd · db0f17305 · 49a13bd05 · 0c498b56c · fab941a1e · 6c40aa6a4 · 3657a038e · a84bbf7bd · f66ebb668 · 2f1501994 · 9f92ac40f · 0f2ed612c ·
+69d0bd88d · 0abc639d5 · (bu raporun son commit'i). Kod commit'leri dışında yalnız docs/devir/2.5.2-DEVAM/g1-*.md ve docs/kanit/2026-12-10/g1/** değişti.
+Birleşik ağaç commit'i 8789ca9dc YEREL sınama içindi, GÖNDERİLMEDİ (kopyası silindi).
+
+## 28. DAL UCU
+`git ls-remote origin claude/ajan-252-g1` → son iletideki değer (bu raporun son commit'i).
+
+## 29. ANA OTURUM İÇİN YENİDEN KOŞU KOMUTLARI (kendi benzersiz kopyasında; ders 23 / 25 / 30)
+- Yeni test, iki TZ: `TZ=UTC HUKUK_LICENSE_URL=http://127.0.0.1:9 node tools/kanit.mjs kos g1-test-UTC -- node --test test/kta2-g1-252.test.mjs` ve aynı `TZ=Europe/Istanbul` ile
+  (beklenen 9/9; taban a81f6f6e9 kopyasına YALNIZ bu test dosyası kopyalanınca (fikstürler tabanda zaten var) 8/9, yalnız "'ikisi de içeride' (G1)" testi, §3'teki nedenle).
+- Kâhin / sürücü: `npm run -s test:kahin-cari`, `test:kahin-defter`, `test:surucu-muhasebe` (beklenen: §12 sayıları; sürücüde taban 494 ↔ sen 490, fark yalnız s181a / s181b mz31 'cari C2').
+  Yalnız ayrışan senaryo: `node test/bagimsiz/muhasebe-surucu/kos.mjs --senaryo s181a-b17-excel-kartlari-tek-dosya-devirli,s181b-b17-excel-kartlari-tek-dosya-devirsiz --cikti <klasör>`.
+- Mutasyon: docs/kanit/2026-12-10/g1/g1-mutasyon.py (kopyada; M1, M4a–c, M5 ÖLDÜ; M2 / M3 ulaşılamaz — §10).
+- Ekran: docs/kanit/2026-12-10/g1/ekran/ekran.sh (taban ve sen kodu, iki TZ; beklenen §17).
+- Hız: docs/kanit/2026-12-10/g1/hiz/hiz.sh (`flock -x -w 3600 <ölçüm kilidi>`; iki sıra).
+- Komşu: docs/kanit/2026-12-10/g1/komsu/komsu.sh + komsu-parca-0*.txt / komsu-ist-0*.txt.
+
