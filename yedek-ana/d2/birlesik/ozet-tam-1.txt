@@ -6,3 +6,4 @@
 22:15:30 BAŞLA birlesik-tam-UTC-p01 (TZ=UTC) yük 2.26 2.86 3.41; grup bellek 6185 / 13674 MB
 22:31:07 BİTTİ birlesik-tam-UTC-p01 çıkış 0; # tests 1354 # pass 1354 # fail 0 # cancelled 0 # skipped 0 ; [kanit] birlesik-tam-UTC-p01: GEÇTİ · çıkış 0 · 1354/1354 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 7244baf +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5; grup bellek 8937 / 13674 MB
 22:31:09 BAŞLA birlesik-tam-UTC-p02 (TZ=UTC) yük 3.13 3.33 3.34; grup bellek 8716 / 13674 MB
+22:47:50 BİTTİ birlesik-tam-UTC-p02 çıkış 0; # tests 1586 # pass 1586 # fail 0 # cancelled 0 # skipped 0 ; [kanit] birlesik-tam-UTC-p02: GEÇTİ · çıkış 0 · 1586/1586 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 7244baf +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5; grup bellek 9450 / 13674 MB
