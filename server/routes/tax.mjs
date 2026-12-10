@@ -414,6 +414,8 @@ export function registerTaxRoutes(router, { store, auth, audit, events, bank, pe
     const user = requireTax(req);
     const body = await readJson(req);
     const { state } = sequenceGate(body?.year);
+    // Olay döngüsüne sıra (ders 47): kapının defter türetmesi ile ilk ayın yazımı aynı turda birikmesin (en uzun blok tek ay ucununki kadar).
+    await new Promise(resolve => setImmediate(resolve));
     const asked = Array.isArray(body?.months) ? new Set(body.months.map(text)) : null;
     const months = asked ? state.aylar.filter(month => asked.has(month)) : state.aylar;
     const yapilan = [];
