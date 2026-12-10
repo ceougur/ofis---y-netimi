@@ -1,0 +1,29 @@
+TAP version 13
+# (node:26425) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# YARIS {"tz":"UTC","tur":[[200,409],[200,409],[200,409],[200,409],[200,409],[200,409],[200,409],[200,409],[200,409],[200,409]]}
+# (node:26425) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# YARIS-TAKAS {"tz":"UTC","yanit":{"yenile001":[503,"maintenance","Şirket Bakımda"],"geriAl001":[503,"maintenance","Şirket Bakımda"],"ikinciBitir":[409,"yenile:oturum-durumu"]}}
+# Subtest: D4c TUR 3 — iki şirket aynı anda Devri Yenile / Bitir: tek devir kilidi
+    # Subtest: aynı anda iki Yenile (001 + 002, iki sıra × beş tur) → her turda tek oturum; takasın ortasında başka şirketin Yenile / Geri Al'ı reddedilir
+    ok 1 - aynı anda iki Yenile (001 + 002, iki sıra × beş tur) → her turda tek oturum; takasın ortasında başka şirketin Yenile / Geri Al'ı reddedilir
+      ---
+      duration_ms: 4231.598935
+      type: 'test'
+      ...
+    1..1
+ok 1 - D4c TUR 3 — iki şirket aynı anda Devri Yenile / Bitir: tek devir kilidi
+  ---
+  duration_ms: 4232.241947
+  type: 'suite'
+  ...
+1..1
+# tests 1
+# suites 1
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4813.373938

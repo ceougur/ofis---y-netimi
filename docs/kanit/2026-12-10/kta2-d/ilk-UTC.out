@@ -1,0 +1,84 @@
+TAP version 13
+# (node:20775) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-2 (d) — Devri Yenile'nin denetimi: yeni yılın devir satırları = devrin denetlenmiş yeni yılı (S-DKD2-1 = A, B1)
+    # Subtest: gerçek devrin yeni yılında fark yok; cari başına ±1,00 TL (toplam aynı), kasa +1,00 TL ve açılış fişinin bir hesap çifti → her fark adıyla; ileti dört alanlı ve temiz
+    not ok 1 - gerçek devrin yeni yılında fark yok; cari başına ±1,00 TL (toplam aynı), kasa +1,00 TL ve açılış fişinin bir hesap çifti → her fark adıyla; ileti dört alanlı ve temiz
+      ---
+      duration_ms: 1568.283108
+      type: 'test'
+      location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a4c1cd449130e90aa/test/kta2-yenile-denetim-252.test.mjs:57:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        The input did not match the regular expression /İlk 3 fark: .+ \(ve 2 fark daha\)$/. Input:
+        
+        "Devri Yenile'nin yeni yıla yazdığı devir açılışları, devrin denetlediği tutarlarla tutmadı. İlk 3 fark: “Düzeltilecek Cari” carisinin devir açılışı: beklenen 700,00 TL, bulunan 701,00 TL; “Faturalı Cari” carisinin devir açılışı: beklenen 1.200,00 TL, bulunan 1.199,00 TL; Kasanın devir açılışı: beklenen 50.975,00 TL, bulunan 50.976,00 TL (ve 2 fark daha)."
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: "Devri Yenile'nin yeni yıla yazdığı devir açılışları, devrin denetlediği tutarlarla tutmadı. İlk 3 fark: “Düzeltilecek Cari” carisinin devir açılışı: beklenen 700,00 TL, bulunan 701,00 TL; “Faturalı Cari” carisinin devir açılışı: beklenen 1.200,00 TL, bulunan 1.199,00 TL; Kasanın devir açılışı: beklenen 50.975,00 TL, bulunan 50.976,00 TL (ve 2 fark daha)."
+      operator: 'match'
+      stack: |-
+        TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a4c1cd449130e90aa/test/kta2-yenile-denetim-252.test.mjs:102:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..1
+not ok 1 - KTA-2 (d) — Devri Yenile'nin denetimi: yeni yılın devir satırları = devrin denetlenmiş yeni yılı (S-DKD2-1 = A, B1)
+  ---
+  duration_ms: 1569.293689
+  type: 'suite'
+  location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a4c1cd449130e90aa/test/kta2-yenile-denetim-252.test.mjs:56:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: KTA-2 (d) — X.4 \#6: Devri Yenile POS izli dosyada (K'de bankaya geçmemiş POS)
+    # Subtest: devir → Yenile (Aralık'ta yeni cari borcu 50,00) → yeniden başlatma: iz satırları 3 (iki kez taşınmaz), Ocak 108 aynı (brüt 1.502,50 / bakiye 1.375), POS carileri aynı, 519 yalnız düzeltme kadar, Mutabakat yeşil
+    not ok 1 - devir → Yenile (Aralık'ta yeni cari borcu 50,00) → yeniden başlatma: iz satırları 3 (iki kez taşınmaz), Ocak 108 aynı (brüt 1.502,50 / bakiye 1.375), POS carileri aynı, 519 yalnız düzeltme kadar, Mutabakat yeşil
+      ---
+      duration_ms: 1941.900865
+      type: 'test'
+      location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a4c1cd449130e90aa/test/kta2-yenile-denetim-252.test.mjs:147:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        [{"kod":"yenile-denetim","seviye":"durdurur","baslik":"Yenilenen Yeni Yıl Devirle Tutmadı","neOldu":"Devri Yenile'nin yeni yıla yazdığı devir açılışları, devrin denetlediği tutarlarla tutmadı. İlk 3 fark: “POS Müşterisi” carisinin devir açılışı: beklenen 1.200,00 TL, bulunan 0,00 TL; “POS Müşterisi” carisinin devir açılışı: beklenen 100,00 TL, bulunan 0,00 TL; “POS Müşterisi” carisinin banka / POS devir işlemi: beklenen 1.200,00 TL, bulunan 0,00 TL (ve 2 fark daha).","neden":"Denetlenen tutarlardan farklı yazılan açılış yeni yılın bakiyelerini bozardı; bu bir program hatasıdır (düzeltmenizden kaynaklanmaz), yenileme uygulanmadı.","neYapmali":["Devri Yenile'yi yeniden başlatın.","Fark yine çıkarsa bu iletiyi ve Devir Raporu'nu (PDF) destek ekibine iletin; verilerinizde düzeltilecek kayıt görünmüyor."],"nereye":{"ekran":"Yönetim › Yıl Sonu Devri","hedef":"devir:wizard"},"git":{"ekran":"Yön
+        
+        'stopped' !== 'done'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'done'
+      actual: 'stopped'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a4c1cd449130e90aa/test/kta2-yenile-denetim-252.test.mjs:178:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..1
+not ok 2 - KTA-2 (d) — X.4 \#6: Devri Yenile POS izli dosyada (K'de bankaya geçmemiş POS)
+  ---
+  duration_ms: 1942.194304
+  type: 'suite'
+  location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a4c1cd449130e90aa/test/kta2-yenile-denetim-252.test.mjs:146:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..2
+# tests 2
+# suites 2
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3864.054209
