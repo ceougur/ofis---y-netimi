@@ -3,7 +3,8 @@
 #   senaryo-d5-v251-devir-252 : D5_V251 = v2.5.1'in GERÇEK kodu (worktree /root/destek-ortam/ana-yk/v251-s7b1b = 2525b2f98 = v2.5.1).
 #   senaryo-d5t2-devirsiz     : ESKI = 7. adım ÖNCESİ çalışma dalı ucu (t252-s7-oncesi = 476cae1d2; worktree /root/destek-ortam/ana-yk/s7d-eski-oncesi). BAŞ MİMAR KARARI: senaryonun
 #                               özgün tabanı t252-d5t2-taban etiketi kayıtta yok; 7. adımın sorusu 'adımın parçaları devirsiz dosyada ekranı değiştirdi mi' → taban = adımdan önceki uç; her fark tek tek okunur (ders 6).
-#   İkisi de UTC; her biri ≤ 20 dk.
+#   senaryo-d5t3-v251         : D5_V251 = aynı v2.5.1 kopyası; EKRAN_DIR ağaç dışında (tmp-s7d); UTC + İstanbul (e2e işinin İST listesinde de vardı).
+#   d5-v251 ve d5t2 UTC; her biri ≤ 20 dk.
 ANA=/home/user/ofis---y-netimi
 Y=/root/destek-ortam/ana-yedek
 D=$Y/yedek-ana/d2/s7d
@@ -35,5 +36,11 @@ kos() {
 }
 kos s7d-e2e-senaryo-d5-v251-devir-252-UTC-ek D5_V251="$V251" node "$ANA/tools/kanit.mjs" kos s7d-e2e-senaryo-d5-v251-devir-252-UTC-ek -- node test/e2e/senaryo-d5-v251-devir-252.mjs
 kos s7d-e2e-senaryo-d5t2-devirsiz-UTC-ek ESKI="$ESKI" CIKTI="$D/d5t2-devirsiz-fark.json" node "$ANA/tools/kanit.mjs" kos s7d-e2e-senaryo-d5t2-devirsiz-UTC-ek -- node test/e2e/senaryo-d5t2-devirsiz.mjs
+for tz in UTC Europe/Istanbul; do t=${tz//\//_}; [ "$tz" = UTC ] || t=IST
+  kosz() { local ad=$1; shift; echo "$(date -u +%H:%M:%S) BAŞLA $ad yük $(cut -d' ' -f1-3 /proc/loadavg)" >> "$OZ"
+    ( cd "$W" && TZ=$tz KANIT_DIR="$KD" YUK_KILIT_BEKLE=5400 bash /root/destek-ortam/yuk-kilit.sh timeout -k 5 1200 env "$@" ) > "$D/$ad.out" 2>&1; local r=$?
+    echo "$(date -u +%H:%M:%S) BİTTİ $ad çıkış $r; $(grep -E '^\[kanit\]' "$D/$ad.out" | tail -1 | cut -c1-220)" >> "$OZ"; yedekle "$ad çıkış $r"; }
+  kosz s7d-e2e-senaryo-d5t3-v251-$t-ek D5_V251="$V251" EKRAN_DIR="$TMPDIR/ekran-d5t3-v251-$t" node "$ANA/tools/kanit.mjs" kos s7d-e2e-senaryo-d5t3-v251-$t-ek -- node test/e2e/senaryo-d5t3-v251.mjs
+done
 echo "$(date -u +%H:%M:%S) ek e2e BİTTİ; yük $(cat /proc/loadavg)" >> "$OZ"
 yedekle "ek e2e bitti"
