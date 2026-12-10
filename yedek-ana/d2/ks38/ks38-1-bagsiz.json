@@ -1,0 +1,56 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "ks38-1-bagsiz-pos-iade-kilitli",
+ "bugun": "2027-01-20",
+ "aciklama": "ANA OTURUM ÖLÇÜMÜ (10.12.2026; D BM-KC38-R (3), C KS38-1) — kâhin değil, programın bugünkü davranışını okumak için: F1 300 (01.12 = vade), F2 200 (10.12 = vade); 05.12 BAĞSIZ POS tahsilatı 500; kilit 31.12; 08.01.2027 iade 200; 20.01'de okuma. A: F1 0, F2 0, bakiye 200 (ayrı kalem vade 08.01); B: F2 200 açık (vade 10.12).",
+ "adimlar": [
+  {
+   "id": "c-c1",
+   "islem": "cari_ac",
+   "ad": "C1",
+   "isim": "Kaan Bağsız POS",
+   "tarih": "2026-11-01"
+  },
+  {
+   "id": "f1",
+   "islem": "fatura",
+   "ad": "F1",
+   "cari": "C1",
+   "tutar": "300",
+   "tarih": "2026-12-01"
+  },
+  {
+   "id": "f2",
+   "islem": "fatura",
+   "ad": "F2",
+   "cari": "C1",
+   "tutar": "200",
+   "tarih": "2026-12-10"
+  },
+  {
+   "id": "p1",
+   "islem": "tahsilat",
+   "cari": "C1",
+   "tutar": "500",
+   "tarih": "2026-12-05",
+   "yol": "pos"
+  },
+  {
+   "id": "kilit",
+   "islem": "donem_kilitle",
+   "tarih": "2026-12-31"
+  },
+  {
+   "id": "i1",
+   "islem": "tahsilat_iade",
+   "tahsilat": "p1",
+   "tutar": "200",
+   "tarih": "2027-01-08"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ]
+}
