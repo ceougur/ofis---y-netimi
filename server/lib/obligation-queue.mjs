@@ -1568,21 +1568,16 @@ function assemble(input, side, net) {
   // kapatır"): DEVİR KALEMLERİNİN (`devir-<yıl>-kalem-…`) FATURA DURUMU geçişindeki ('side' — devirsiz faturanın açığını veren geçiş, yukarıdaki `out` ile aynı) Kalan'ı. Devirli Açık
   // Faturalar kalemin Kalan'ını buradan okur (lib/devir/open-items.mjs); `entries` (NET geçiş — karar (5): alış faturası satış borcuna uygulanır) okuyucuları için AYNEN kalır.
   // Kalan = kalemin geçişteki açığı + kapsayan Mevcut Borç kartının ödenmeyen payı (faturanın `open`'ı gibi; covered ayrıca). Sayılmayan alan: kuyruğun üst düzey alan listesi DEĞİŞMEZ
-  // (supheli-kuyruk-defter-250 alan bekçisi); yalnız okunduğunda kurulur — devirsiz dosyada (devir kalemi yok) boş harita.
+  // (supheli-kuyruk-defter-250 alan bekçisi). YALNIZ devir kalemi olan caride kurulur (değer olarak; kapanış / tembel okuyucu YOK): ilk biçim (her carinin sonucuna 'side' geçişini tutan
+  // tembel okuyucu) devirsiz 100 bin veride Açık Faturalar'ı ~%15 yavaşlattı (hız ölçümü, kanıt ktaiade-hiz) — devirsiz dosyada alan hiç yok, okuyucu (routes/invoices.mjs) boş geçer.
   let devirSide = null;
-  Object.defineProperty(result, "devirSide", {
-    get: () => {
-      if (devirSide) return devirSide;
-      devirSide = new Map();
-      for (const item of side.items) {
-        if (!item.lineId || !DEVIR_ITEM_LINE.test(String(item.lineId))) continue;
-        const cov = sideCovered.get(item.key);
-        const left = Math.max(0, item.left - (item.refundExcess || 0));
-        devirSide.set(item.lineId, { side: item.sign > 0 ? "receivable" : "payable", remaining: tl(left + (cov?.left || 0)), covered: tl(cov?.left || 0) });
-      }
-      return devirSide;
-    },
-    enumerable: false,
-  });
+  for (const item of side.items) {
+    const lineId = item.lineId;
+    if (typeof lineId !== "string" || !lineId.startsWith("devir-") || !DEVIR_ITEM_LINE.test(lineId)) continue;
+    const cov = sideCovered.get(item.key);
+    const left = Math.max(0, item.left - (item.refundExcess || 0));
+    (devirSide ||= new Map()).set(lineId, { side: item.sign > 0 ? "receivable" : "payable", remaining: tl(left + (cov?.left || 0)), covered: tl(cov?.left || 0) });
+  }
+  if (devirSide) Object.defineProperty(result, "devirSide", { value: devirSide, enumerable: false });
   return result;
 }
