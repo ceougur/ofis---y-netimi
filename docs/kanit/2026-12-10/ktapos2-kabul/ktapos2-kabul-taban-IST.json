@@ -1,0 +1,158 @@
+{
+  "ad": "ktapos2-kabul-taban-IST",
+  "komut": "node --test test/devir-ktapos2.test.mjs",
+  "commit": "a2564b4772a9713ec422fd49ef75c1151fa2c2d5",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 3,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T11:50:59.302Z",
+  "sure_sn": 5.6,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 35,
+    "gecen": 0,
+    "basarisiz": 1,
+    "iptal": 34,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 34 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden › ön koşul (veri tabanı): K'de bekleyen kayıt tahsilatı (1.800 kısmi + 500) ve stok satışı (600 kısmi + 300 + 320); ön izleme durmadan biter",
+      "konum": "test/devir-ktapos2.test.mjs:194:3",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden › borc-alacak: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)",
+      "konum": "test/devir-ktapos2.test.mjs:203:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden › borc-alacak: iz satırları — kayıt tahsilatı (payments) ve stok satışı (stock_moves) devir_role 'pos', kısmilerde yalnız bekleyen tutar (DERS 59 b / c)",
+      "konum": "test/devir-ktapos2.test.mjs:210:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden › borc-alacak: kısmi kayıtların bekleyen taksit tablosu devirsizle AYNI (kayıt 6 taksitin son üçü; Toner 3 taksitin sonuncusu)",
+      "konum": "test/devir-ktapos2.test.mjs:221:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden › borc-alacak: Ocak 108 borcu bekleyen brüt (900 + 200 + 300 Ziraat, 500 + 320 Kuruluş); 102 / 108 / 336 / 519 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz (DERS 59 c / d)",
+      "konum": "test/devir-ktapos2.test.mjs:227:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden › borc-alacak: yeni yıl 653 hareketi = devirsizin Ocak 653 hareketi (ters komisyon satırı yalnız bekleyen taksitlerin: 45 + 7 + 7,50)",
+      "konum": "test/devir-ktapos2.test.mjs:240:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden › borc-alacak: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devirli = devirsiz (DERS 59 b)",
+      "konum": "test/devir-ktapos2.test.mjs:247:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden › borc-alacak: Kayıt Tahsilatları (2027) devirli = devirsiz; iz kayıt etkinliğinde ve Kayıt Tahsilatları'nda görünmez",
+      "konum": "test/devir-ktapos2.test.mjs:267:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden › sadece-bakiye: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)",
+      "konum": "test/devir-ktapos2.test.mjs:203:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden › sadece-bakiye: iz satırları — kayıt tahsilatı (payments) ve stok satışı (stock_moves) devir_role 'pos', kısmilerde yalnız bekleyen tutar (DERS 59 b / c)",
+      "konum": "test/devir-ktapos2.test.mjs:210:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden › sadece-bakiye: kısmi kayıtların bekleyen taksit tablosu devirsizle AYNI (kayıt 6 taksitin son üçü; Toner 3 taksitin sonuncusu)",
+      "konum": "test/devir-ktapos2.test.mjs:221:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden › sadece-bakiye: Ocak 108 borcu bekleyen brüt (900 + 200 + 300 Ziraat, 500 + 320 Kuruluş); 102 / 108 / 336 / 519 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz (DERS 59 c / d)",
+      "konum": "test/devir-ktapos2.test.mjs:227:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden › sadece-bakiye: yeni yıl 653 hareketi = devirsizin Ocak 653 hareketi (ters komisyon satırı yalnız bekleyen taksitlerin: 45 + 7 + 7,50)",
+      "konum": "test/devir-ktapos2.test.mjs:240:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden › sadece-bakiye: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devirli = devirsiz (DERS 59 b)",
+      "konum": "test/devir-ktapos2.test.mjs:247:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden › sadece-bakiye: Kayıt Tahsilatları (2027) devirli = devirsiz; iz kayıt etkinliğinde ve Kayıt Tahsilatları'nda görünmez",
+      "konum": "test/devir-ktapos2.test.mjs:267:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden",
+      "konum": "test/devir-ktapos2.test.mjs:159:60",
+      "hata": "kuru koşu: 409 {\"ok\":false,\"error\":\"Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı). Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı. Yapılacaklar: (1) Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın. (2) Ön İzleme'yi yeniden başlatın. (3) Durduran neden kalmayınca devri yeniden onaylayın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.\",\"code\":\"on-denetim\",\"ileti\":{\"kod\":\"on-denetim\",\"seviye\":\"durdurur\",\"baslik\":\"Ön Denetim Devri Durdurdu\",\"neOldu\":\"Ön denetimde devri durduran 1 neden v · 409 !== 200 (beklenen 200, gelen 409)"
+    },
+    {
+      "ad": "KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri v2.4.4 → v2.5.1'in GERÇEK kodundan › ön koşul (veri tabanı): K'de bekleyen kayıt tahsilatı (1.800 kısmi + 500) ve stok satışı (600 kısmi + 300 + 320); ön izleme durmadan biter",
+      "konum": "test/devir-ktapos2.test.mjs:194:3",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri v2.4.4 → v2.5.1'in GERÇEK kodundan › borc-alacak: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)",
+      "konum": "test/devir-ktapos2.test.mjs:203:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri v2.4.4 → v2.5.1'in GERÇEK kodundan › borc-alacak: iz satırları — kayıt tahsilatı (payments) ve stok satışı (stock_moves) devir_role 'pos', kısmilerde yalnız bekleyen tutar (DERS 59 b / c)",
+      "konum": "test/devir-ktapos2.test.mjs:210:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri v2.4.4 → v2.5.1'in GERÇEK kodundan › borc-alacak: kısmi kayıtların bekleyen taksit tablosu devirsizle AYNI (kayıt 6 taksitin son üçü; Toner 3 taksitin sonuncusu)",
+      "konum": "test/devir-ktapos2.test.mjs:221:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri v2.4.4 → v2.5.1'in GERÇEK kodundan › borc-alacak: Ocak 108 borcu bekleyen brüt (900 + 200 + 300 Ziraat, 500 + 320 Kuruluş); 102 / 108 / 336 / 519 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz (DERS 59 c / d)",
+      "konum": "test/devir-ktapos2.test.mjs:227:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri v2.4.4 → v2.5.1'in GERÇEK kodundan › borc-alacak: yeni yıl 653 hareketi = devirsizin Ocak 653 hareketi (ters komisyon satırı yalnız bekleyen taksitlerin: 45 + 7 + 7,50)",
+      "konum": "test/devir-ktapos2.test.mjs:240:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri v2.4.4 → v2.5.1'in GERÇEK kodundan › borc-alacak: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devirli = devirsiz (DERS 59 b)",
+      "konum": "test/devir-ktapos2.test.mjs:247:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri v2.4.4 → v2.5.1'in GERÇEK kodundan › borc-alacak: Kayıt Tahsilatları (2027) devirli = devirsiz; iz kayıt etkinliğinde ve Kayıt Tahsilatları'nda görünmez",
+      "konum": "test/devir-ktapos2.test.mjs:267:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri v2.4.4 → v2.5.1'in GERÇEK kodundan › sadece-bakiye: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)",
+      "konum": "test/devir-ktapos2.test.mjs:203:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-10/ktapos2-kabul-taban-IST.log",
+  "klasor": "/root/destek-ortam/ktapos2/eski",
+  "ham_cikti_sha256": "3a3801d477aee7cf5b0dd05e3d702d4f05d97df0cc6079284e0d5669db58b109",
+  "ham_cikti_bayt": 29891
+}
