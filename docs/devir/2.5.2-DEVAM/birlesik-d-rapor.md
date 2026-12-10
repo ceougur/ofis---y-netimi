@@ -13,7 +13,7 @@ Kanıt: `docs/kanit/2026-12-10/birlesik-d-0 … birlesik-d-10` (+ `birlesik-d-ei
 | 4 | Yıl Sonu Devri (plan) · cari kartı kalemleri · Açık Faturalar | K'de açık SATIŞTAN iade net satıra eriyordu (ayrı kalem yok) | Ayrı devir kalemi: alacak yönlü 120, ödeme rolünde, vade 16.12 (asıl gün); bakiye / defter değişmez (net satır 120 küçülür). İade K'de borç sırasında tükenmişse (aynı carinin açık satışı) kalem YAZILMAZ | BM-KTAIADE-R (c) |
 | 5 | Alacak Yaşlandırma (devirli dosya) | Şüpheli alacak devir satırı devir gününden yaşlanıyordu: Şüpheli Faturasız / Faturalı 600'leri '1–30 Gün'de; v2.5.1 fikstüründe Şüpheli Müşteri 1–30 1.300 + 90+ 500 (devirsiz 90+ 1.800) | Satır ASIL günüyle (faturasızda hareket günü, faturada vade) yaşlanır: devirli = devirsiz (61–90 1.000 / 31–60 1.000; v2.5.1'de 90+ 1.800) | BM-KTB-R (a), BAŞ MİMAR KARARI B |
 
-Devirsiz dosyada değişen sayı / ileti YOK (§8 bayt bayt ⏳; kâhin cari UTC taban = sen, §11).
+Devirsiz dosyada değişen sayı / ileti YOK (100 bin veride altı okuma eski = yeni bayt bayt, iki TZ — §14; kâhin cari taban = sen — §11).
 
 ## 2. DEĞİŞEN DOSYALAR (t252-s7-d..dal ucu)
 - `server/lib/devir/plan-reader.mjs` — `facts.kdvMahsupSonrasi` olgusu (KTA-2 öneri yaması uyarlandı: `kdvMahsupsuzAylar`'ın ay tablosu ikinci kez okunmadan `kdvMahsupSonrasiAylar`'a verilir).
@@ -114,10 +114,36 @@ Sonuç: devirli = devirsiz kilitli (ikisi de reddeder, durum aynı) → kod YOK,
 | m15 pos-iptal-devirli-kabul | bank-pos `voidable` denetimi kapalı | 2/5 | 2/5 | pos-iptal: devirli iptal 200 olur |
 Yaşayan mutant: YOK (m12 eksik testle kapandı; commit 953652139). Mutant kopyası her mutanttan sonra geri yazıldı (cmp ile denetlendi).
 
-## 13. HIZ (100 bin; ⏳)
-⏳
+## 13. HIZ (100 bin `/root/destek-ortam/temiz-100k`, her koşu taze kopya; `flock -x` ölçüm kilidi; iki sıra; `birlesik-d-8`)
+Ölçümler GEÇERLİ: 1 dk yük UTC eski 1,38 / yeni 1,50; İST yeni 1,48 / eski 1,20 (hepsi < 2). Okumalar 3 kez, medyan ms (ilk soğuk okuma listede); "döngü" = olay döngüsü en çok (ms).
+| Yol | UTC eski → yeni (eski önce) | İST yeni ← eski (yeni önce) | Hüküm |
+|---|---|---|---|
+| devirsiz Açık Faturalar (Rapor Merkezi) | 913 → 858 | 813 ← 838 | aynı |
+| devirsiz Alacak Yaşlandırma | 2.019 → 2.150 | 1.725 ← 1.987 | aynı (sıra gürültüsü) |
+| devirsiz Nakit Akışı (Genel Bakış) | 3.846 → 3.893 | 3.680 ← 3.358 | aynı |
+| devirsiz Genel Bakış | 117 → 115 | 153 ← 140 | aynı |
+| devirsiz Cari Listesi | 542 → 696 | 733 ← 604 | ±%20 iki yönde (gürültü; kod değişmedi) |
+| devirsiz Mutabakat | 6.199 → 7.000 | 6.500 ← 6.833 | aynı (yönü sıraya bağlı) |
+| devir ön izleme | 15.436 / 14.612 → 14.616 / 15.877 | 15.763 / 15.526 ← 18.220 / 17.725 | aynı |
+| kuru koşu | 49.052 → 54.143 | 51.466 ← 53.933 | aynı |
+| Devir Raporu PDF / Excel | 1.628 / 348 → 1.842 / 358 | 2.001 / 255 ← 1.745 / 243 | aynı |
+| devir (takas) | 50.863 → 53.554 | 53.161 ← 58.118 | aynı |
+| Devri Yenile | 88.733 → 82.749 | 84.716 ← 85.772 | aynı |
+| devirli Mutabakat | 2.173 → 2.837 | 2.313 ← 2.418 | ikinci sırada yeni daha hızlı → sıra etkisi, kötüleşme YOK |
+| devirli Alacak Yaşlandırma | 1.098 → 1.364 | 1.143 ← 1.177 | aynı |
+| devirli Açık Faturalar / Nakit / Genel / Cari / kalıcı Devir Raporu | 65→73 / 2.085→2.117 / 53→46 / 484→536 / 52→81 | 71←63 / 2.459←2.074 / 43←54 / 442←496 / 65←57 | aynı |
+Olay döngüsü en çok tabanla aynı düzeyde (devirsiz Mutabakat ~6,2–7,4 sn hem tabanda hem sende — önceden bilinen). BM-HIZ-D2: belirgin kötüleşme YOK. Bayt bayt devir ön izlemesi her iki kodda `DURDURUR []`, kuru koşu 'kırmızı değişmez YOK', yeni yıl Mutabakat 92 / 92, Devri Yenile sonrası Mutabakat [].
 
-## 14. DEVİRSİZ BAYT BAYT (100 bin; eski ↔ yeni, zaman alanları hariç sha) — ⏳
+## 14. DEVİRSİZ BAYT BAYT (100 bin; eski ↔ yeni, sha (zaman alanları hariç); iki TZ — dört koşuda AYNI)
+| Okuma | Taban | Sen |
+|---|---|---|
+| Rapor Merkezi Açık Faturalar | 5674d7eaa0681054 | 5674d7eaa0681054 |
+| Alacak Yaşlandırma | 224930ff15e334b7 | 224930ff15e334b7 |
+| Genel Bakış Nakit Akışı | a56e19d20cede2b5 | a56e19d20cede2b5 |
+| Genel Bakış | 5160af773a183888 | 5160af773a183888 |
+| Cari Listesi | 426c16298831b6e8 | 426c16298831b6e8 |
+| Mutabakat | 11743c492233e611 | 11743c492233e611 |
+DEVİRLİ dosyada tek değişen okuma: Alacak Yaşlandırma 7fe74e3deba48915 (taban) → 224930ff15e334b7 (sen) = DEVİRSİZ okumanın sha'sı — 100 bin veride devirli yaşlandırma artık devirsizle bayt bayt AYNI (KTB (a)). Öbür devirli okumalar (Açık Faturalar 879aee…, Nakit 2bb4d6…, Genel 0b4d3d…, Cari 8b9342…, Mutabakat 36b705…) taban = sen. Kalıcı Devir Raporu özeti her koşuda farklı (çalışma kimliği; taban ↔ taban da farklı — karşılaştırılamaz).
 
 ## 15. KOMŞU — ⏳
 
