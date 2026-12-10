@@ -1,6 +1,6 @@
 # KTA-2 raporu (taslak — iş sürerken bölüm bölüm yazılır)
 
-SÜREN KOŞU: d-UTC komşu koşusu (Yenile / ileti / devir 22 dosya, kendi ağacımda, başlangıç ~05:02 UTC; kanıt /root/destek-ortam/kta2/komsu/d-UTC/ → docs/kanit/2026-12-10/kta2-d/).
+SÜREN KOŞU: son komşu koşusu UTC (102 dosya, dört parça son-UTC-00..03, HEAD 79e266bd8 kopyası /dev/shm/kta2-ben; kanıt /root/destek-ortam/kta2/komsu/son-UTC-*/ → docs/kanit/2026-12-10/kta2-komsu/). Sonra: mutasyon (a)–(g), kâhin / sürücü, hız, kuru birleşim.
 
 ## Durum
 - İş 0 tasarım: YAPILDI (`docs/devir/2.5.2-DEVAM/kta2-tasarim.md`, 0514ace2e).
@@ -11,4 +11,8 @@ SÜREN KOŞU: d-UTC komşu koşusu (Yenile / ileti / devir 22 dosya, kendi ağac
 - (c) G1: BAŞ MİMAR KARARI GEREKİYOR (kanıt 36b736b2d `docs/kanit/2026-12-10/kta2-c/`): kök neden `server/lib/ledger-opening.mjs` oldRulePinnedPlans ('ikisi de bölgede' kartı bağlı saymaz — Ana Defter için doğru; cari tarafı aynı kümeyi kullanıyor). Öneri yaması `g1-oneri.diff` (frozenInside — yalnız cari tarafı); öneride kalıcı test 7/7 iki TZ, tabanda 6/7 (G1 satırı kırmızı); (a), (b), kilitsiz değişmedi. Fikstürler `test/fixtures/kta2-g1/`.
 - (d) Yenile denetimi (B1): YAPILDI (8646e9be1, e604e7c0f). `renew.mjs renewDevirDiff` (takastan önce yeni yılın devir satırları = devrin denetlenmiş yeni yılı; cari / kasa / stok / kart / şüpheli / evrak / banka-POS / KDV / ödeme / açılış fişi, hesap + alt hesap + cari başına) + ileti 'yenile-denetim' (iletiler.mjs DEVIR_UYGULAMA_NEDENLERI — routes değişmeden devirUygulamaIletisi yolundan). Kabul: dar kontrolün mutasyonu (DKD2_MUT=plan) kodumda DURDU (UTC: Faturalı Cari 1.800 / 1.801; İstanbul: Düzeltilecek Cari 900 / 901), tabanda 'done' (601); mutasyonsuz iki kodda 'done', açılışlar aynı (900 / 600 / 1.200).
   YENİ BULGU (X.4 #6, program hatası, tabanda da): POS izli dosyada Devri Yenile 'yenile:mutabakat' ile duruyordu — 4. adım K'de bekleyen POS'un iz satırlarını (keepPosTrace) devrin yazdığı sanıp siliyordu. Düzeltme renew.mjs 3b (izler devrin kendi kümesiyle yeni çalışmaya işaretlenir). Kalıcı test test/kta2-yenile-denetim-252.test.mjs 2 / 2 iki TZ (108 aynı, iz 3, 519 aynı, Mutabakat yeşil).
-- (e)–(g): bekliyor.
+- (d) kanıtı 03f4dcbeb (`docs/kanit/2026-12-10/kta2-d/`); komşu: UTC iki kırmızı bu dalın değişikliğinden (yeni KDV iletisi kaynak taramasında, Yenile iletisinin Ne Oldu'su ekran kaçışında) — ddaf2357b ile düzeltildi; İstanbul 23 / 23 yeşil.
+- (e) S-KC37-1 = B: ÖLÇÜLDÜ, hepsi B (a3af4c1a7; `docs/kanit/2026-12-10/kta2-e/`) — kod değişmedi, kalıcı test test/kta2-kc37-pos-iade-252.test.mjs 7 / 7 iki TZ (tabanda da 7 / 7); S-KD3-1 = a mutantı (i) ve (ii)'de kırmızı.
+  BAŞ MİMAR KARARI GEREKİYOR (KTA-POS alanı): F1'e BAĞLI ve K'de bekleyen POS tahsilatlı dosyada devir 'Devir Denetimi Tutmadı' ile duruyor (yeni yıl Mutabakat 'Fatura kapama bağı ve mahsup fişleri' 1) — tabanda da.
+- (f) 'Devir Denetimi Tutmadı' kullanıcı dilinde: YAPILDI (b4802475d; kanıt 96213ec91 `docs/kanit/2026-12-10/kta2-f/`) — yeni test 5 / 5 iki TZ, tabanda 0 / 5; dört eski test beklentisi yeni cümleye güncellendi.
+- (g) devirli cari silme: YAPILDI (79e266bd8) — yeni test 3 / 3 iki TZ, tabanda 2 / 3 (Sıfırlanan Cari 200).
