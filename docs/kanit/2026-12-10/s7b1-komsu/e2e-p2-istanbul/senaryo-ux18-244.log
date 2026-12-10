@@ -1,0 +1,43 @@
+
+■ S1 Fatura kartı → + Tahsilat Ekle → Çek / Senet: evrak bu faturayı kapatır (en eskiyi değil)
+  ✓ tahsilat yolları: Nakit, Havale / EFT, POS, Çek / Senet (portföye alınır)
+  ✓ açıklama yola göre: “Açık tutar ₺800,00. Cariden çek / senet alındı: evrak formu açılır; evrak portföye girer, carinin bakiyesinden düşer, Kasa değişmez. Bu faturaya bağlı kapatılır (fazlası carinin vadesi en önce gelen açık borcuna gider).”
+  ✓ evrak formu açıldı: Çek / Senet Al
+  ✓ Kapatılacak Fatura bu fatura: {"value":"invoice-4081b346-0a33-49f2-bdd0-ba58dac9613e","disabled":false,"options":["","invoice-4081b346-0a33-49f2-bdd0-ba58dac9613e","invoice-061bfebb-b761-4a31-9b79-2b3ba936e77a"]}
+  ✓ tutar 800, cari UX18 Ekran Müşteri
+  ✓ veri tabanı: {"id":"cheque-2ecc5cba-4ff5-4388-a5a8-36fd35a01882","own":"","status":"portfolio","deletedAt":null,"bond":"invoice-4081b346-0a33-49f2-bdd0-ba58dac9613e"}
+  ✓ bu fatura kapandı (800), eski fatura açık (1.000)
+  ✓ fatura kartı kendiliğinden yenilendi: kapatanlarda evrak
+
+■ S2 Cari → + Tahsilat → Kapatılacak Fatura (yeni) → Çek / Senet: seçim evrak formunda korunur
+  ✓ evrak formunda Kapatılacak Fatura korundu: {"value":"invoice-397f237e-0459-4cc5-b5b7-bb4277298b09","disabled":false,"options":["","invoice-397f237e-0459-4cc5-b5b7-bb4277298b09","invoice-3fd4efb5-724e-43eb-8512-63e4b110c590"]}
+  ✓ veri tabanı bağı: {"id":"cheque-5aa2575f-8b99-456f-80f7-06a911603728","own":"","status":"portfolio","deletedAt":null,"bond":"invoice-397f237e-0459-4cc5-b5b7-bb4277298b09"}
+  ✓ seçilen yeni fatura kapandı, en eski açık
+
+■ S3 + S4 Evrak kartı: Kapatılacak Fatura bağlantısı; Düzenle → Otomatik → bağ düşer
+  ✓ kartta:  Vade24.01.2027 45 gün kaldı Alış Tarihi10.12.2026 CariUX18 Ekran Cari Kapatılacak FaturaFIS2026000000004 
+  ✓ düzenle formunda bağ: {"value":"invoice-397f237e-0459-4cc5-b5b7-bb4277298b09","disabled":false,"options":["","invoice-397f237e-0459-4cc5-b5b7-bb4277298b09","invoice-3fd4efb5-724e-43eb-8512-63e4b110c590"]}
+  ✓ bağ kaldırıldı
+  ✓ Otomatik: 700 en eski faturayı (500) ve yeninin 200'ünü kapattı
+
+■ S5 Taksite Say ile Kapatılacak Fatura birlikte seçilmez (biri seçilince öbürü boşalır)
+  ✓ açılışta bağ: {"value":"invoice-397f237e-0459-4cc5-b5b7-bb4277298b09","disabled":false,"options":["","invoice-397f237e-0459-4cc5-b5b7-bb4277298b09"]}
+  ✓ Taksite Say seçilince Kapatılacak Fatura boşaldı (Otomatik): “”
+  ✓ Kapatılacak Fatura seçilince Taksite Say boşaldı: “”
+
+■ S6 Alış faturası → + Ödeme Yap → Çek / Senet (verilir): alış faturası kapanır
+  ✓ ödeme yolları: Nakit, Havale / EFT, Kredi Kartı, Çek / Senet (verilir)
+  ✓ Kapatılacak Fatura alış faturası: {"value":"invoice-3964763f-e99f-471c-b87e-2430da47072c","disabled":false,"options":["","invoice-3964763f-e99f-471c-b87e-2430da47072c"]}
+  ✓ verilen evrak alış faturasını kapattı
+
+■ S7 Çek / Senet İşlemleri yetkisi olmayan kullanıcı faturada Çek / Senet yolunu görmez
+  ✓ yollar: Nakit, Havale / EFT, POS
+
+■ S8 Fatura iptal: evrak portföyde kalır, kartında bağ yok; Mutabakat Testi temiz
+  ✓ evrak: {"id":"cheque-2ecc5cba-4ff5-4388-a5a8-36fd35a01882","own":"","status":"portfolio","deletedAt":null,"bond":""}
+  ✓ kartta Kapatılacak Fatura yok
+  ✓ evrak (800) artık en eski faturadan düştü: 1.000 − 800
+  ✓ Mutabakat Testi temiz
+  ✓ sayfa hatası yok
+
+27 geçti, 0 kaldı

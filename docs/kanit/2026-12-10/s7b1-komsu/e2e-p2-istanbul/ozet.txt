@@ -1,0 +1,23 @@
+senaryo-kta-x-pos-devir-252 çıkış 0 (15:32:22 → 15:32:38 UTC, TZ Europe/Istanbul)
+senaryo-ktaiade-iade-devir-252 çıkış 0 (15:32:38 → 15:32:55 UTC, TZ Europe/Istanbul)
+senaryo-ktapos-devir-252 çıkış 0 (15:32:55 → 15:33:05 UTC, TZ Europe/Istanbul)
+senaryo-mi2-251 çıkış 0 (15:33:05 → 15:34:28 UTC, TZ Europe/Istanbul)
+senaryo-pos-220 çıkış 0 (15:34:28 → 15:36:21 UTC, TZ Europe/Istanbul)
+senaryo-pos-kart-249 çıkış 0 (15:36:21 → 15:39:42 UTC, TZ Europe/Istanbul)
+senaryo-s223-250 çıkış 0 (15:39:42 → 15:40:40 UTC, TZ Europe/Istanbul)
+senaryo-s231-250 çıkış 0 (15:40:40 → 15:41:35 UTC, TZ Europe/Istanbul)
+senaryo-supheli-230 çıkış 0 (15:41:35 → 15:42:16 UTC, TZ Europe/Istanbul)
+senaryo-supheli-kuyruk-250 çıkış 0 (15:42:16 → 15:42:27 UTC, TZ Europe/Istanbul)
+senaryo-tahsile-ver-220 çıkış 0 (15:42:27 → 15:43:47 UTC, TZ Europe/Istanbul)
+senaryo-ux18-244 çıkış 0 (15:43:47 → 15:44:00 UTC, TZ Europe/Istanbul)
+yuruyus-s229-250 çıkış 1 (15:44:00 → 15:44:00 UTC, TZ Europe/Istanbul)
+        at file:///root/destek-ortam/s7b1/s7/test/e2e/yuruyus-s229-250.mjs:17:4
+        at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+        at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+        at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+      code: 'ERR_INVALID_ARG_TYPE'
+    }
+    
+    Node.js v22.23.5
+# S7-B1 ağaç /root/destek-ortam/s7b1/s7 commit a81f6f6e9
+yuruyus-s229-250 (ROOT / OUT verilerek yeniden) çıkış 0 (TZ Europe/Istanbul) — ilk koşu ROOT / OUT ortam değişkeni verilmediği için kullanım hatası
