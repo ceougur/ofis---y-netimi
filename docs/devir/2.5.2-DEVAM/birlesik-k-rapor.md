@@ -1,6 +1,6 @@
 # Birleşik düzeltme turu — K ajanı RAPORU (2.5.2)
 
-SÜREN KOŞU: hız (100 bin; UTC oncesi → eski → yeni, İstanbul yeni → eski → oncesi; özel ölçüm kilidi) — başlangıç ~20:2x UTC.
+SÜREN KOŞU: yok (bütün koşular bitti; arka plan işi yok).
 
 Taban `t252-s7-d` = c319431b4 · yedek dalı `claude/ajan-252-birlesik-k` · tasarım notu `docs/devir/2.5.2-DEVAM/birlesik-k-tasarim.md` · göç YOK · kılavuza dokunulmadı.
 
@@ -201,8 +201,15 @@ Kılavuzda "Kilit Günündeki Cari Bakiyeleri" geçmiyor (tarandı) — değişi
 - S-KTA2-1 = B: işaretsiz (2.5.1'in yazdığı) satış iadesi kural dışı; kâhin senaryoları API'den yazdığı için işaretsiz iade üretemiyor — kâhin tarafında yalnız karar cümlesi.
 - Mutabakat "Kilit Günündeki Cari Bakiyeleri" çıktı (S-BITIS-1 = A (5)); kâhin bu satırı okumuyor (tarandı).
 
-## Commit listesi
-(bitişte)
+## DENENEN / DENENMEYEN / DOĞRULANMADI
+DENENEN: yukarıdaki bütün tablolar — iki TZ; eski kod kırmızısı ayrı kopyada (t252-s7-d) nedeniyle okundu; v2.5.1'in gerçek koduyla üretilmiş veri (kalıcı test); devirli ↔ devirsiz araştırması; 100 bin veride hız (iki sıra, yük ≤ 2) ve işaretsiz kip; kâhin taban ↔ sen alan alan; 126 komşu dosyası + 5 kaynak tarayıcı + kısa duman; dört kuru birleşim.
+DENENMEYEN (görev metni gereği): tam `npm test`, ci.yml e2e yığını, uzun mutabakat / güvenilirlik koşuları, muhasebe sürücüsü, ekran yürüyüşü (ana oturumun — adımları yukarıda), Windows (CI).
+DOĞRULANMADI: (1) kilitli Mutabakat taramasında öncesi ↔ sen kalıntısı (+4 / +11 %) hangi birleşimden — bu turun kodundan değil, bölme yapılmadı; (2) kilitli Cari Listesi'nde sen +50–90 ms (üç koşu aynı yön; kod kaynağı görülmedi); (3) İstanbul cari kartı 289 ms (tek koşu). Üçü de ana oturumun birleşik ağaçtaki ölçümüne.
+
+## Commit listesi (taban t252-s7-d = c319431b4 → uç)
+Kod: f8739b40b (S-KTA2-1 = B — `obligation-queue.mjs` + test beklentisi), 3c03fec5b (denetimin çıkarılması — `integrity.mjs` + iki dosya silindi). Belge / kanıt: c4cf7cf9f, 5d4c9341d, 4d5d23ee3, 3338e9877, 9bf09c368, 845afa2a6, 1ed76ef6e, 78cebbae3, e1d8fc53d, 3122fc5b7, 4c5db34c3, 3b2d5ca49, 65f01542b, 23806694b, 994477d66, e245f50df, 096d3fc52 ve bu raporun son commit'i.
+Dal ucu: `git ls-remote origin claude/ajan-252-birlesik-k` → (raporun son commit'i; aşağıdaki son satırda). Zorla gönderme yok, ret yok.
+Temizlik: ayrı kopyalar (eski, v251, mut, oncesi) `git worktree remove --force` ile, node_modules bağlantıları önce tam yolla silindi; `/root/destek-ortam/birlesik-k/tmp` silindi. Ham çıktılar `/root/destek-ortam/birlesik-k/` altında kaldı (kâhin klasörleri 68 MB — ana oturum karşılaştırma için okuyabilir).
 
 ## Ana oturumun yeniden koşacağı komutlar
 Her biri `TMPDIR=… HUKUK_LICENSE_URL=http://127.0.0.1:9 bash /root/destek-ortam/yuk-kilit.sh node tools/kanit.mjs kos <ad> -- <komut>` ile, iki TZ (`TZ=UTC`, `TZ=Europe/Istanbul`), etiketli ağaçta (git worktree — v2.5.1 etiketi görünür olmalı; etiketsiz kopyada v2.5.1 bölümleri SESSİZ atlanır):
@@ -212,6 +219,6 @@ Her biri `TMPDIR=… HUKUK_LICENSE_URL=http://127.0.0.1:9 bash /root/destek-orta
 4. Ders 60 on dosyası + kısa duman: `node --test test/banka-210-mutabakat-araci.test.mjs test/guvenilirlik-221-*.test.mjs test/mutabakat-213.test.mjs test/mutabakat-araci-uyari-250.test.mjs test/mutabakat-cekirdek.test.mjs test/mutabakat-yil-donumu.test.mjs`; `node test/mutabakat/kos.mjs --islem 500 --tohumlar 2`; `node test/guvenilirlik/kos.mjs --islem 500 --tohumlar 2`.
 5. Kaynak tarayıcılar: `node --test test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/yazim-duzeni.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs` (73 / 73).
 6. Kâhin: `npm run test:kahin-cari`, `npm run test:kahin-defter` (cari 30.099 / 30.099, yapımda d82 3 + KALEM-KALAN 4; defter 187 / 187).
-7. Mutasyon: `bash docs/kanit/2026-12-10/birlesik-k-2/mutasyon/mut.sh <TZ> m1-… m7-…` (betik kopya yolunu `/root/destek-ortam/birlesik-k/mut` olarak bekler; `mutant.py` aynı klasörde).
+7. Mutasyon: `bash docs/kanit/2026-12-10/birlesik-k-2/mutasyon/mut.sh <TZ> m1-… m7-…` (betik kopya yolunu `/root/destek-ortam/birlesik-k/mut` olarak bekler — kopya silindi, yeniden: `git worktree add --detach /root/destek-ortam/birlesik-k/mut <uç>` + node_modules bağlantısı; `mutant.py` ve `kos.sh` `/root/destek-ortam/birlesik-k/` altında).
 8. Hız: `bash docs/kanit/2026-12-10/birlesik-k-2/hiz/hiz.sh <TZ> "<sıra>" <etiket>` (kopyalar `/root/destek-ortam/birlesik-k/{oncesi,eski}` — `git worktree add --detach … t252-s7-oncesi` / `t252-s7-d`).
 9. İz taraması: `git grep -n -I -e 'accounts-at-lock' -e 'ktb-kilit-cari' -e 'Kilit Günündeki Cari' -- server client test tools .github package.json` → boş.

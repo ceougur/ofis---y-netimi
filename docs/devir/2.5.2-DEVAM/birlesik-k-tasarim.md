@@ -3,7 +3,7 @@
 Taban: `t252-s7-d` = c319431b4 (doğrulandı: `git log --oneline -1` → "sınama (yerel): 7. adım s7-d — çalışma dalı (ZIP + O2 testleri, belgeler) birleşti").
 Yedek dalı: `claude/ajan-252-birlesik-k`. Ayrı taban kopyası (diskte): `/root/destek-ortam/birlesik-k/eski` (`git worktree add --detach … t252-s7-d`).
 
-SÜREN KOŞU: kâhin cari + defter, yeni ağaç (3c03fec5b), UTC — başlangıç 18:47 UTC; kanıt /root/destek-ortam/birlesik-k/kanit → docs/kanit/2026-12-10/birlesik-k-kahin/
+SÜREN KOŞU: yok (bütün koşular bitti — sonuçlar `birlesik-k-rapor.md`, kanıt `docs/kanit/2026-12-10/birlesik-k-0/`, `-1/`, `-2/`).
 
 ## 0. Tabanda yeniden üretim (iki TZ)
 
