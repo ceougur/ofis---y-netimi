@@ -830,7 +830,7 @@ class Gecis:
         elif yol == "pos":                           # T-03 brüt; komisyon ve valör §3-D (KG-6)
             p, kom = v["pos"], v.get("komisyon", 0)
             # S21 A (README Y20): nominal valör hafta sonu / tam gün resmî tatilse sonraki iş günü; donmuş 2.4.9 türetmesinde yalnız hafta sonu (Y22)
-            valor = pos_etkin_valor(v.get("valor") or k.tarih, tatil=self.kural != "2.4.9")
+            valor = self._pos_valor(k)
             self.pos[k.id] = {"pos": p, "brut": t, "kom": kom, "valor": valor, "iade": 0, "kom_iade": 0, "cari": c, "satis": k.tarih}
             oy = Bo("108." + p, t)
             self.m(k, k.tarih, ("pos", p), t)
@@ -868,6 +868,10 @@ class Gecis:
         if v.get("taksit_karti"):
             self.m(k, k.tarih, ("taksit_odenen", v["taksit_karti"]), t)
 
+    def _pos_valor(self, k):
+        """S21 A (README Y20) — POS valörü; bakım 18: tahsilat ve kaynaklı POS (İ18-5) AYNI işlevle (mutant B44 ikisini birlikte bozar)."""
+        return pos_etkin_valor(k.v.get("valor") or k.tarih, tatil=self.kural != "2.4.9")
+
     def _pos_kaynakli(self, k):
         """Bakım 18 (README İ18-5; dil eki §4 (e) — girdi 1.7 / 2.3 S-KTAX-1 = A): carisiz POS tahsilatı `tahsilat {yol: "pos", pos, tutar, komisyon?, valor?, kaynak}` —
         kaynak "kayit" (kayıt tahsilatı: alacak tarafı `_kayit_tahsilati` ile aynı hesap) ya da "stok" (stok satışı: belgesiz gelir + iç yüzde 391 + stok çıkışı, `urun` / `miktar`).
@@ -876,10 +880,10 @@ class Gecis:
         if v.get("yol") != "pos" or v.get("cari") or v["kaynak"] not in ("kayit", "stok"):
             raise AssertionError(f"senaryo hatası: İ18-5 — kaynaklı tahsilat ({k.id}) yalnız carisiz POS ('kayit' / 'stok')")
         p, t, kom = v["pos"], v["tutar"], v.get("komisyon", 0)
-        valor = pos_etkin_valor(v.get("valor") or k.tarih, tatil=self.kural != "2.4.9")
+        valor = self._pos_valor(k)
         self.pos[k.id] = {"pos": p, "brut": t, "kom": kom, "valor": valor, "iade": 0, "kom_iade": 0, "cari": None, "satis": k.tarih}
         if v["kaynak"] == "kayit":
-            al = [Al(ESKI_KAYIT_TAHSILATI if self._eski_yon(k.tarih) else self._carisiz_gelir_hesabi(True), t)]
+            al = [self._kayit_alacagi(k, t)]
         else:
             kdv = self._kdv_ic(k)
             al = [Al(BELGESIZ_GELIR, t - kdv), Al("391", kdv)]
@@ -952,9 +956,13 @@ class Gecis:
             return True
         return kdv_ayi is not None and kdv_ayi in d.eski_mahsup_aylari()
 
+    def _kayit_alacagi(self, k, t):
+        """T-14 (KG-3) alacak satırı; bakım 18: kayıt tahsilatı ve kaynaklı POS (İ18-5) AYNI işlevle (mutant B118b ikisini birlikte bozar)."""
+        return Al(ESKI_KAYIT_TAHSILATI if self._eski_yon(k.tarih) else self._carisiz_gelir_hesabi(True), t)
+
     def _kayit_tahsilati(self, k):                   # T-14 (KG-3)
         t = k.v["tutar"]
-        self.madde(k, k.tarih, 1, [Bo("100", t), Al(ESKI_KAYIT_TAHSILATI if self._eski_yon(k.tarih) else self._carisiz_gelir_hesabi(True), t)])
+        self.madde(k, k.tarih, 1, [Bo("100", t), self._kayit_alacagi(k, t)])
         self.m(k, k.tarih, ("kasa",), t)
 
     # ============================================================== 3-K kasa ve banka
