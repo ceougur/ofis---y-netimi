@@ -131,7 +131,10 @@ export function posCarryOf(store, K) {
     pos.komisyonMinor += sigma;
     pos.netMinor += signed - sigma;
     pos.adet += 1;
-    for (const neden of new Set(why)) out.desteklenmeyen.push({ posId: sale.posId, satis: sale.id, tarih: sale.date, tutarMinor: Number(sale.gross) || 0, neden });
+    // KTA-POS (5): dürüst ileti — kaydın taşınan taksitlerinin en geç valörü. Valörü K ve öncesindeyse bankaya geçişi işlenince geçiş günü valör olur (lib/bank/pos.mjs settleDateOf;
+    // dönem kilidi yoksa) ve kayıt bekleyen kümeden çıkar; valörü K'den sonraysa beklemek kümeyi DEĞİŞTİRMEZ (küme K gününün durumuna göre).
+    const valor = why.length ? String(store.get(`SELECT MAX(i.value_date) AS v FROM pos_items i WHERE i.sale_id = ? AND i.status <> 'void' AND ${POS_CARRY_PART}`, sale.id, K)?.v || "") : "";
+    for (const neden of new Set(why)) out.desteklenmeyen.push({ posId: sale.posId, satis: sale.id, tarih: sale.date, tutarMinor: Number(sale.gross) || 0, neden, valor });
   }
   return out;
 }

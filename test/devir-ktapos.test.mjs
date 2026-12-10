@@ -14,8 +14,9 @@
 import assert from "node:assert/strict";
 import { rmSync } from "node:fs";
 import { after, before, describe, it } from "node:test";
-import { boot, must } from "./banka-210-ortak.mjs";
+import { boot, must, rawRun } from "./banka-210-ortak.mjs";
 import { devirliKur } from "./fixtures/devir-d4a-yeni-yil.mjs";
+import { previewOf } from "./fixtures/devir-d4b1-ortak.mjs";
 
 const K = "2026-12-31";
 const NOW = { time: "2027-01-05T10:00:00+03:00", fixed: true };
@@ -206,4 +207,147 @@ describe("KTA-POS — fatura peşini ve kısmi aktarım: devir durmaz, yeni yıl
       assert.equal(a.kasaOcak, b.kasaOcak);
     });
   }
+});
+
+/** Tek banka POS'lu küçük dünya (durdurma vakaları): Ziraat POS, cari M (borç 9.000). */
+async function tekPos() {
+  const side = await boot({ now: NOW, env: ENV });
+  const { api } = side;
+  side.server.clock.set("2026-09-01T10:00:00+03:00");
+  await api.post(`${BANK}/setup/dismiss`, {});
+  const z = (await must("Ziraat", api.post(`${BANK}/accounts`, { bankName: "Ziraat Bankası", name: "Ziraat Vadesiz", kind: "demand", currency: "TRY", usePos: true, opening: { date: "2026-01-01", amount: "0", confirmed: true } }))).id;
+  await must("POS", api.post(`${BANK}/pos`, { name: "Ziraat POS", bankAccountId: z, kind: "physical", providerKind: "bank", tax: "bsmv_incl", valorRule: "business", valorDays: 2, installmentPayout: "monthly", provisionDays: 0, refundCommission: "proportional", validFrom: "2026-01-01", rates: [{ installments: 1, rate: "2,5" }, { installments: 3, rate: "3,5" }] }));
+  const pos = side.store.get("SELECT id FROM pos_terminals WHERE name = 'Ziraat POS'");
+  const m = (await must("cari", api.post("/api/workspace/accounts", { name: "POS Müşterisi", type: "customer" }))).id;
+  await must("borç", api.post(`/api/workspace/accounts/${m}/entries`, { kind: "debt", amount: "9000", date: "2026-09-01", note: "Hizmet", similarOk: true }));
+  const sell = async (amount, date, extra = {}) => {
+    side.server.clock.set(`${date}T10:00:00+03:00`);
+    await must(`POS ${amount}`, api.post(`/api/workspace/accounts/${m}/entries`, { kind: "in", amount, date, note: "POS", method: "card", posId: pos.id, posInstallments: 1, similarOk: true, ...extra }));
+    return side.store.get("SELECT id, event_id AS eventId FROM pos_sales WHERE kind = 'sale' AND date = ? ORDER BY rowid DESC LIMIT 1", date);
+  };
+  return { side, api, pos, m, sell };
+}
+const stopOf = async api => {
+  const preview = await previewOf(api, {});
+  assert.equal(preview.state, "done");
+  return preview.result.onDenetim.durdurur.find(row => row.kod === "pos-bekleyen-kismi") || null;
+};
+const honest = item => {
+  const text = JSON.stringify([item.neOldu, item.neden, item.neYapmali]);
+  assert.doesNotMatch(text, /bekletin/, "'devri bekletin' yazılmaz (beklemek bekleyen kümeyi değiştirmez)");
+  assert.doesNotMatch(text, /kismi-iade|kayit-tahsilati|stok-satisi|banka-fisi|kaynaksiz|onarim\b|pos-bekleyen|undefined|NaN/);
+  assert.equal(item.baslik, "Bankaya Geçmemiş POS Tahsilatı Yeni Yıla Taşınamıyor");
+  assert.equal(item.nereye.ekran, "Banka › POS");
+  assert.equal(item.neYapmali.at(-1), "Sonra Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın.");
+};
+
+describe("KTA-POS — durdurmaya devam eden uç durumlar: ileti DÜRÜST (ne oldu / neden / ne yapmalı / nereye; 'bekletin' yok)", () => {
+  const sides = [];
+  after(async () => {
+    for (const side of sides) await side.server.close().catch(() => {});
+  });
+
+  it("kısmi kayda ≤K iade (kismi-iade): durdurur; valör K'den sonra → 'beklemek gidermez' + destek cümlesi", async () => {
+    const w = await tekPos();
+    sides.push(w.side);
+    w.side.server.clock.set("2026-10-15T10:00:00+03:00");
+    await must("taksitli", w.api.post(`/api/workspace/accounts/${w.m}/entries`, { kind: "in", amount: "1200", date: "2026-10-15", note: "POS", method: "card", posId: w.pos.id, posInstallments: 3, similarOk: true }));
+    const sale = w.side.store.get("SELECT id FROM pos_sales WHERE kind = 'sale'");
+    for (const day of ["2026-11-20", "2026-12-20"]) {
+      w.side.server.clock.set(`${day}T23:00:00+03:00`);
+      await must(`aktarım ${day}`, w.api.post(`${BANK}/settle`, {}));
+    }
+    w.side.server.clock.set("2026-12-28T10:00:00+03:00");
+    await must("iade", w.api.post(`/api/workspace/accounts/${w.m}/entries`, { kind: "out", amount: "100", date: "2026-12-28", note: "POS İade", method: "card", posId: w.pos.id, posRefundOf: sale.id, similarOk: true }));
+    w.side.server.clock.set(NOW.time);
+    const item = await stopOf(w.api);
+    assert.ok(item, "durdurur");
+    honest(item);
+    assert.match(item.neOldu, /15\.10\.2026 tarihli 1\.200,00 TL tahsilat taksitli, taksitlerinin bir kısmı son işlem tarihinde ya da öncesinde bankaya geçmiş ve tahsilata POS iadesi yapılmış; bu tür yeni yıla bu sürümde taşınamıyor \(valör 15\.01\.2027\)/);
+    assert.ok(item.neYapmali.includes("Valörü son işlem tarihinden sonra olan tahsilat son işlem tarihinde bekleyen sayılır; bankaya geçmesini ya da devri beklemek bu nedeni gidermez."), JSON.stringify(item.neYapmali));
+    assert.ok(item.neYapmali.some(step => /^İadesi yapılmış taksitli tahsilattan alınmış POS tahsilatını program bu sürümde yeni yıla taşıyamıyor ve bunu ekrandan giderecek bir yol yok; destek ekibine başvurun\.$/.test(step)), JSON.stringify(item.neYapmali));
+  });
+
+  it("Onarım Bekliyor kaydı (onarim): durdurur; onarım adımı Banka › POS'ta", async () => {
+    const w = await tekPos();
+    sides.push(w.side);
+    const sale = await w.sell("200", "2026-12-30");
+    rawRun(w.side.server.app.db, "UPDATE pos_sales SET status = 'repair' WHERE id = ?", sale.id);
+    w.side.server.clock.set(NOW.time);
+    const item = await stopOf(w.api);
+    assert.ok(item, "durdurur");
+    honest(item);
+    assert.match(item.neOldu, /30\.12\.2026 tarihli 200,00 TL tahsilat Onarım Bekliyor durumunda \(valör 04\.01\.2027\)/);
+    assert.ok(item.neYapmali.some(step => step.startsWith("Onarım Bekliyor kaydı için: Banka › POS'ta kaydın onarımını tamamlayın")));
+  });
+
+  it("asıl işlemi bulunamayan kayıt (kaynaksiz): durdurur; destek cümlesi nedenini söyler", async () => {
+    const w = await tekPos();
+    sides.push(w.side);
+    const sale = await w.sell("300", "2026-12-30");
+    rawRun(w.side.server.app.db, "DELETE FROM account_entries WHERE event_id = ?", sale.eventId);
+    w.side.server.clock.set(NOW.time);
+    const item = await stopOf(w.api);
+    assert.ok(item, "durdurur");
+    honest(item);
+    assert.match(item.neOldu, /30\.12\.2026 tarihli 300,00 TL tahsilat asıl işlemi \(cari tahsilatı, fatura, taksit kartı tahsilatı ya da stok satışı\) bulunamıyor/);
+    assert.ok(item.neYapmali.some(step => /^Asıl işlemi bulunamayan kayıttan alınmış POS tahsilatını program bu sürümde yeni yıla taşıyamıyor ve bunu ekrandan giderecek bir yol yok; destek ekibine başvurun\.$/.test(step)), JSON.stringify(item.neYapmali));
+  });
+
+  it("Banka Fişi'nden POS satırı (banka-fisi): durdurur; ters kayıt + yeniden giriş adımı, 'beklemek gidermez'", async () => {
+    const w = await tekPos();
+    sides.push(w.side);
+    const sale = await w.sell("400", "2026-12-30");
+    // Banka Fişi satırı kaydın olayında (para dışı rol — bakiye değişmez). Veri tabanına doğrudan (eski veri durumu).
+    rawRun(w.side.server.app.db, "INSERT INTO bank_lines (id, event_id, seq, role, gl, sub, ref, side, try_minor, memo) VALUES ('ktapos-bl', ?, 99, 'memo', '770', '', '', 'D', 1, 'deneme')", sale.eventId);
+    w.side.server.clock.set(NOW.time);
+    const item = await stopOf(w.api);
+    assert.ok(item, "durdurur");
+    honest(item);
+    assert.match(item.neOldu, /30\.12\.2026 tarihli 400,00 TL tahsilat Banka Fişi'nden yazılmış; bu tür yeni yıla bu sürümde taşınamıyor \(valör 04\.01\.2027\)/);
+    assert.ok(item.neYapmali.some(step => step.startsWith("Banka Fişi'nden yazılmış POS tahsilatı için: fişi ters kaydedip")), JSON.stringify(item.neYapmali));
+    assert.ok(item.neYapmali.some(step => /beklemek bu nedeni gidermez/.test(step)));
+  });
+
+  it("iadesi olan kısmi kayıt, kalan taksitin valörü K'den ÖNCE: 'geçişini işleyin' — işlenince durdurma GERÇEKTEN kalkar (dürüstlük kanıtı)", async () => {
+    const w = await tekPos();
+    sides.push(w.side);
+    // 15.09 üç taksit (aylık): 15.10, 16.11, 15.12 — ilk ikisi bankaya geçer, Aralık taksiti (valör 15.12 ≤ K) işlenmeden bekler; 20.12 iade.
+    w.side.server.clock.set("2026-09-15T10:00:00+03:00");
+    await must("taksitli", w.api.post(`/api/workspace/accounts/${w.m}/entries`, { kind: "in", amount: "1200", date: "2026-09-15", note: "POS", method: "card", posId: w.pos.id, posInstallments: 3, similarOk: true }));
+    const sale = w.side.store.get("SELECT id FROM pos_sales WHERE kind = 'sale'");
+    w.side.server.clock.set("2026-11-20T23:00:00+03:00");
+    await must("aktarım", w.api.post(`${BANK}/settle`, {}));
+    w.side.server.clock.set("2026-12-10T10:00:00+03:00");
+    await must("iade", w.api.post(`/api/workspace/accounts/${w.m}/entries`, { kind: "out", amount: "100", date: "2026-12-10", note: "POS İade", method: "card", posId: w.pos.id, posRefundOf: sale.id, similarOk: true }));
+    w.side.server.clock.set(NOW.time);
+    const pending = w.side.store.all("SELECT value_date AS v FROM pos_items WHERE sale_id = ? AND status = 'pending'", sale.id).map(row => row.v);
+    assert.deepEqual(pending, ["2026-12-15"], "ön koşul: kalan taksit valörü K'den önce, işlenmemiş");
+    const item = await stopOf(w.api);
+    assert.ok(item, "durdurur");
+    honest(item);
+    assert.match(item.neOldu, /15\.09\.2026 tarihli 1\.200,00 TL tahsilat taksitli, taksitlerinin bir kısmı .* \(valör 15\.12\.2026\)/);
+    assert.ok(item.neYapmali[0].startsWith("Valörü son işlem tarihinde ya da öncesinde olan tahsilat için: Banka › POS'ta bankaya geçişini işleyin"), JSON.stringify(item.neYapmali));
+    assert.ok(!item.neYapmali.some(step => /beklemek bu nedeni gidermez|destek ekibine/.test(step)), JSON.stringify(item.neYapmali));
+    // Söylenen adım: bankaya geçişi işle → geçiş günü valör (15.12 ≤ K) → kayıt bekleyen kümeden çıkar, POS maddesi kalkar.
+    const settled = await must("geçişi işle", w.api.post(`${BANK}/settle`, {}));
+    assert.equal(settled.failed, 0, JSON.stringify(settled));
+    assert.equal(w.side.store.get("SELECT settled_on AS s FROM pos_items WHERE sale_id = ? AND value_date = '2026-12-15'", sale.id).s, "2026-12-15");
+    assert.equal(await stopOf(w.api), null, "geçiş işlenince durdurma kalkar");
+  });
+
+  it("POS bakiyesi bekleyen kayıtlarla tutmuyor (nedensiz fark): durdurur; Mutabakat adımı", async () => {
+    const w = await tekPos();
+    sides.push(w.side);
+    const sale = await w.sell("500", "2026-12-30");
+    // POS'a bağlı, kaydı olmayan para satırı (eski veri): K bakiyesi 487,50 + 50, bekleyen kayıtların neti 487,50.
+    rawRun(w.side.server.app.db, "INSERT INTO account_entries (id, account_id, kind, amount, date, note, source, source_id, method, invoice_id, fin_ref, event_id, created_by, created_at) SELECT 'ktapos-fark', account_id, 'in', 50, date, 'eski', '', '', 'card', '', fin_ref, '', created_by, created_at FROM account_entries WHERE event_id = ?", sale.eventId);
+    w.side.server.clock.set(NOW.time);
+    const item = await stopOf(w.api);
+    assert.ok(item, "durdurur");
+    honest(item);
+    assert.match(item.neOldu, /POS hesabının bakiyesi 537,50 TL, bekleyen tahsilatların neti ise 487,50 TL; aradaki fark bir POS tahsilatına bağlı değil/);
+    assert.match(item.neden, /POS hesabındaki bakiyesi bekleyen kayıtlarla tutmadığı/);
+    assert.ok(item.neYapmali.some(step => step.startsWith("Mutabakat Testi'ni çalıştırın")));
+  });
 });

@@ -30,7 +30,7 @@ const JAN = "from=2027-01-01&to=2027-01-31";
 const minor = value => Math.round(Number(value || 0) * 100);
 
 /** Dünya: banka POS'u (komisyon satışta, %2,5) + ödeme kuruluşu (KDV hariç, komisyon aktarımda) aynı dosyada; cari tahsilatı, taksit kartı tahsilatı, K günü iadesi.
- * (Fatura peşini POS'u bu sürümde taşınamaz — ikinci describe'da durdurma cümlesiyle.) */
+ * (Fatura peşini ve kısmi aktarım KTA-POS'tan beri taşınır — test/devir-ktapos.test.mjs.) */
 async function kur(side) {
   const { api } = side;
   const clock = side.server.clock;
@@ -221,7 +221,7 @@ for (const [kaynak, kurulum] of Object.entries(KAYNAKLAR)) describe(`KTA-X — K
   }
 });
 
-describe("KTA-X — bu sürümde yeni yıla taşınamayan alt durum devri durdurur (açık Türkçe cümle)", () => {
+describe("KTA-X — kısmi aktarım ve fatura peşini (KTA-X'te durduruyordu; KTA-POS'tan beri taşınır)", () => {
   let side;
   before(async () => {
     side = await boot({ now: NOW, env: ENV });
@@ -241,7 +241,7 @@ describe("KTA-X — bu sürümde yeni yıla taşınamayan alt durum devri durdur
       clock.set(`${day}T23:00:00+03:00`);
       await must(`aktarım ${day}`, api.post(`${BANK}/settle`, {}));
     }
-    // 30.12 fatura peşini POS'la (valör 04.01): ≤K fatura yeni yılda budanır — bu sürümde taşınamaz (para satırı okuyucusu satırı faturasıyla okur).
+    // 30.12 fatura peşini POS'la (valör 04.01): KTA-X'te durduruyordu; KTA-POS'tan beri iz cari tahsilatı izine çevrilerek taşınır.
     clock.set("2026-12-30T10:00:00+03:00");
     const f = (await must("cari F", api.post("/api/workspace/accounts", { name: "Fatura Müşterisi", type: "customer" }))).id;
     await must("fatura POS peşini", api.post("/api/workspace/invoices", { kind: "sale", accountId: f, issueDate: "2026-12-30", lines: [{ name: "Hizmet", qty: 1, unitPrice: 600, discountRate: 0, vatRate: 0 }], payment: { cash: [{ amount: 600, method: "card", posId: pos.id, lineKey: "p1", posInstallments: 1 }], cheques: [], endorse: [], rest: "open" }, force: true }));
@@ -255,20 +255,13 @@ describe("KTA-X — bu sürümde yeni yıla taşınamayan alt durum devri durdur
     assert.ok(items.some(item => item.status === "pending" && item.valor > K), JSON.stringify(items));
   });
 
-  it("ön izleme DURDURUR: 'pos-bekleyen-kismi' — ne oldu (POS, tarih, tutar, neden), neden, ne yapmalı, nereye; iç kod / İngilizce yok", async () => {
+  // KTA-POS (S-KTAX-1 = A — kullanıcı 10.12.2026 03:46 UTC): kısmi aktarım ve fatura peşini artık yeni yıla taşınır — bu veri devri DURDURMAZ. Kalan durdurmalar ve iletileri
+  // test/devir-ktapos.test.mjs'te (kısmi kayda iade, Onarım Bekliyor, asıl işlemi bulunamayan, Banka Fişi'nden POS satırı, bakiye tutmuyor).
+  it("KTA-POS'tan sonra: kısmi aktarım + fatura peşini ön izlemeyi DURDURMAZ ('pos-bekleyen-kismi' / 'pos-bekleyen' maddesi yok)", async () => {
     const preview = await previewOf(side.api, {});
     assert.equal(preview.state, "done");
     const stops = preview.result.onDenetim.durdurur;
-    const item = stops.find(row => row.kod === "pos-bekleyen-kismi");
-    assert.ok(item, JSON.stringify(stops.map(row => row.kod)));
-    assert.equal(item.baslik, "Bankaya Geçmemiş POS Tahsilatı Yeni Yıla Taşınamıyor");
-    assert.match(item.neOldu, /Ziraat POS: 15\.10\.2026 tarihli 1\.200,00 TL tahsilat taksitli ve taksitlerinin bir kısmı son işlem tarihinde ya da öncesinde bankaya geçmiş; 30\.12\.2026 tarihli 600,00 TL tahsilat bir faturanın peşin tahsilatı olarak alınmış; bu tür yeni yıla bu sürümde taşınamıyor/);
-    assert.match(item.neden, /bu yüzden devir duruyor/);
-    assert.ok(item.neYapmali.some(step => /kalan taksitler bankaya geçene kadar/.test(step)));
-    assert.ok(item.neYapmali.some(step => /Faturanın peşin tahsilatı olarak alınmış POS tahsilatı için/.test(step)));
-    assert.equal(item.nereye.ekran, "Banka › POS");
-    assert.doesNotMatch(JSON.stringify([item.neOldu, item.neden, item.neYapmali]), /kismi-aktarim|pos-bekleyen|undefined|NaN/);
-    assert.ok(!stops.some(row => row.kod === "pos-bekleyen"));
+    assert.ok(!stops.some(row => row.kod === "pos-bekleyen-kismi" || row.kod === "pos-bekleyen"), JSON.stringify(stops.map(row => row.kod)));
   });
 });
 

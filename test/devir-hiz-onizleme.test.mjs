@@ -3,14 +3,14 @@
 // zamanlama alanı — ölçülen milisaniyeler — hariç, iki koşuda doğal olarak farklı), rapor metni AYNI, özet = sonucun onDenetim.durdurur / plan.newYear.banka /
 // plan.meta.veriSurumu alanları (bayt bayt) ve aktarılan bayt dizisi kopyalanmadan geldi (ArrayBuffer boyu = bayt sayısı).
 // Veri programın KENDİ API'sinden (devir-d3-banka düzeni, küçültülmüş). K = 31.12.2026, bugün 10.02.2027 (sahte saat — ders 13).
-// DERS 59 — hangi yanlış kod bu testi geçerdi? (1) Özeti boş dizilerle kuran kod: veride DURDURUR (bu sürümde yeni yıla taşınamayan bankaya geçmemiş POS tahsilatı — fatura peşini) ve banka satırları VAR — özet
+// DERS 59 — hangi yanlış kod bu testi geçerdi? (1) Özeti boş dizilerle kuran kod: veride DURDURUR (bu sürümde yeni yıla taşınamayan bankaya geçmemiş POS tahsilatı — Onarım Bekliyor kaydı; KTA-POS'a kadar fatura peşiniydi) ve banka satırları VAR — özet
 // boş olsa eşitlik kırılır (test ayrıca ikisinin de BOŞ OLMADIĞINI doğrular). (2) Baytları farklı kodlayan (ör. latin1) kod: veride Türkçe harfli adlar var
 // (ş, ğ, ı, İ) — UTF-8 dışı kodlama metni değiştirir. (3) Yanlış veri sürümünü yazan kod: veriSurumu sonuçtakiyle karşılaştırılır. (4) Sonucu kesen / eksik
 // gönderen kod: tam metin karşılaştırılır. Ayırt edemediği: sonucun başlatma dışı bir alanını özete eklemeyen kod (özet bilerek alt kümedir).
 import assert from "node:assert/strict";
 import { Worker } from "node:worker_threads";
 import { after, before, describe, it } from "node:test";
-import { boot, must } from "./banka-210-ortak.mjs";
+import { boot, must, rawRun } from "./banka-210-ortak.mjs";
 
 const ozetModule = await import("../server/lib/devir/hiz-ozet.mjs").catch(() => null);
 const PREVIEW_ENTRY = new URL("../server/lib/devir/plan-worker.mjs", import.meta.url);
@@ -56,7 +56,10 @@ describe("A 20 (H1) — ön izleme iş parçacığının 'bayt' kipi eski düzen
     await must("POS K'den önce, valör K'den sonra", api.post(`/api/workspace/accounts/${m}/entries`, { kind: "in", amount: "800", date: "2026-12-30", note: "POS", method: "card", posId: p, posInstallments: 1 }));
     // 2.5.2 KTA-X — BİLEREK DEĞİŞTİ (S-D4A11-2 = A): cari POS tahsilatı artık devri DURDURMAZ (yeni yıla iziyle taşınır). Testin DURDURUR koşulu (DERS 59 (1)) için bu sürümde
     // taşınamayan alt durum eklendi: fatura peşini POS ('pos-bekleyen-kismi' — neden 'fatura-pesini').
+    // 2.5.2 KTA-POS — BİLEREK DEĞİŞTİ (S-KTAX-1 = A): fatura peşini de artık taşınır; DURDURUR koşulu için peşinin POS kaydı 'Onarım Bekliyor'a çekilir (veri tabanına doğrudan —
+    // eski veri durumu; 'pos-bekleyen-kismi' — neden 'onarim').
     await must("fatura POS peşini (K'den önce, valör K'den sonra)", api.post("/api/workspace/invoices", { kind: "sale", accountId: m, issueDate: "2026-12-30", lines: line(600), payment: { cash: [{ amount: 600, method: "card", posId: p, lineKey: "p1", posInstallments: 1 }], cheques: [], endorse: [], rest: "open" }, force: true }));
+    rawRun(ctx.server.app.db, "UPDATE pos_sales SET status = 'repair' WHERE kind = 'sale' AND date = '2026-12-30' AND gross_minor = 60000");
     const company = ctx.app.companies.list().find(item => item.code === "001");
     const job = { K, today: "2027-02-10", option: "borc-alacak", company: { id: company.id, code: company.code, name: company.name, label: `${company.code} · ${company.name}` }, isRoot: true, arsivler: [], hazirlayan: "Yönetici", hazirlanma: "2027-02-10T09:00:00.000Z" };
     const base = { dbPath: ctx.app.config.dbPath, time: "2027-02-10T09:00:00.000Z", job };
