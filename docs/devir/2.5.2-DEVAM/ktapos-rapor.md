@@ -178,7 +178,7 @@ Tarama: `git grep` değişen beş modülün (apply, plan-reader, plan, iletiler,
 | 04 — DERS 60 (banka-210-mutabakat-araci, mutabakat-213, mutabakat-araci-uyari-250, mutabakat-cekirdek, mutabakat-yil-donumu, guvenilirlik-221 ×5) + beş kaynak tarayıcı (lisans-servisi-izolasyonu, platform-tasinabilirlik, yazim-duzeni, ci-kapi-listesi, kanit-araci) + devir-ktapos | 16 | 172/172 | 172/172 |
 
 Parça 00'ın İLK koşusu (9a8864b) iki TZ 198/199 — `banka-210-post-statik` "gerçek kod: liste dışında ham yazım yeri yok": apply.mjs carryPartialPos'un dört ham yazımı (DELETE pos_items, UPDATE pos_sales, UPDATE $ (account_entries / plan_entries), UPDATE fin_events) izinli listede yoktu → 5ea6d43b4 (izinli girdi; ayri-baglanti) → yeniden koşu iki TZ 199/199.
-E2E komşuları (11): senaryo-d5-devir-252, d5-v251-devir-252, d5t2-devirsiz, d5t2-v251, d5t2-yenile, d5t3-001, d5t3-b5, d5t3-bekleme, d5t3-v251, kta-x-pos-devir-252, ktapos-devir-252 → §18.
+E2E komşuları (11), Europe/Istanbul (kendi senaryom ayrıca UTC), ders 37 gereği CI dışında elle: senaryo-ktapos-devir-252 18/18 (UTC; Istanbul 18/18 m6'da), kta-x-pos-devir-252 23/23, d5-devir-252 76/76, d5-v251-devir-252 17/17 (D5_V251 = v2.5.1 kodu), d5t2-devirsiz 23/23 (ESKI = taban kodu — devirsiz dosyada taban = KTA-POS), d5t2-v251 24/24, d5t2-yenile 73/73, d5t3-001 72/72, d5t3-b5 25/25, d5t3-bekleme 21/21, d5t3-v251 20/20 (`docs/kanit/2026-12-10/ktapos-e2e/`). İlk dalgada d5-v251 ve d5t2-devirsiz ortam değişkeni verilmediği için BAŞLAMADI (çıkış 2) — değişkenle yeniden koşuldu. Madde 5 kodunda (bölüm yok) kendi senaryom 11 geçti / 7 başarısız — nedenleri bölüm satırlarının ve ders 57 karşılaştırmasının bulunamaması (beklenen).
 Bekçi: bank/pos.mjs ve bank/repair.mjs DEĞİŞMEDİ. Göç yazılmadığı için şema kapısı / geri yükleme komşu sayılmadı.
 Yük: komşu koşuları sırasında yük çoğunlukla 4–8 / 4 çekirdek (başka ajanların kâhin / mutasyon koşuları); 05:29 UTC'de ortak bellek sınırı doldu (OOM) — benim o an koşum yoktu; sonraki koşuların hiçbiri sinyal 9 / beklenmedik çıkışla düşmedi.
 
@@ -281,8 +281,8 @@ Sürücünün 154 kırmızısı TABANDA da aynı (bu turla ilgisiz; kâhin bakı
 
 ## 25. DENENEN / DENENMEYEN / DOĞRULANMADI
 
-DENENEN: dört alt durumun tabanda yeniden üretimi (iki TZ, iki POS türü); iki veri kaynağı (bu sürüm API'si, v2.5.1 gerçek kodu); iki devir seçeneği; uç durumlar; Geri Al → yeniden devir; POS iadesi; ekran senaryosu (Europe/Istanbul); mutasyon (11); komşu 120 birim dosyası iki TZ; kuru birleşim + etkileşen 26 dosya iki TZ.
-DENENMEYEN: e2e senaryosu UTC'de ve madde 5 kodunda kırmızısı (→ §18 güncellenir); 10 e2e komşusu (→ §18 güncellenir); taksit kartı tahsilatının (posIzOfCard) kısmi aktarımı (KTA-X'te tek çekim var; kısmi kart verisi yok); kayıt / stok türlerinin kendi uç sınaması (iletiler yalnız mutant ve keşifle); onarım tamamlanınca durdurmanın kalktığı; Windows (CI).
+DENENEN: dört alt durumun tabanda yeniden üretimi (iki TZ, iki POS türü); iki veri kaynağı (bu sürüm API'si, v2.5.1 gerçek kodu); iki devir seçeneği; uç durumlar; Geri Al → yeniden devir; POS iadesi; ekran senaryosu (iki TZ) + madde 5 kodunda kırmızısı; 10 e2e devir komşusu; mutasyon (11); komşu 120 birim dosyası iki TZ (ders 60 dahil); kâhin cari / defter / sürücü taban = yeni; hız ABBA + POS türevi (100 bin); kuru birleşim iki kez (eski ve güncel uçlar) + etkileşen 26 dosya iki TZ.
+DENENMEYEN: taksit kartı tahsilatının (posIzOfCard) kısmi aktarımı (KTA-X'te tek çekim var; kısmi kart verisi yok); kayıt / stok türlerinin kendi uç sınaması (iletiler yalnız mutant ve taban keşfiyle); onarım tamamlanınca durdurmanın kalktığı; Windows (CI); e2e komşularının UTC koşusu (yalnız kendi senaryom iki TZ); birleşik ağaçta tam komşu taraması (yalnız etkileşen 26 dosya); tam `npm test` (görev metni gereği koşulmadı).
 DOĞRULANMADI: M1–M5 / M8'in sınamanın doğrudan iddialarınca (programın kuru koşu değişmezi olmadan) yakalanacağı; kalıcı raporda tutar hücrelerinin alt satıra kayması (genel düzen) bu bölüm için kabul edilebilir mi (ekran görüntüsü 04).
 
 ## 26. YENİDEN KOŞMA KOMUTLARI
@@ -292,6 +292,38 @@ DOĞRULANMADI: M1–M5 / M8'in sınamanın doğrudan iddialarınca (programın k
 - Komşu: `bash docs/kanit/2026-12-10/ktapos-komsu/komsu-kos.sh.txt <parça> "UTC Europe/Istanbul"` (parça listeleri aynı klasörde)
 - Mutasyon: `docs/kanit/2026-12-10/ktapos-mutasyon/mutasyon.py.txt`
 - Kuru birleşim: `docs/kanit/2026-12-10/ktapos-birlesik/OKU.txt`
+
+## 27. COMMIT LİSTESİ (t252-kta2-taban..dal ucu; bu rapor commit'i hariç)
+
+```
+1a8db6873 Kanıt: KTA-POS kuru birleşim 2 (güncel dal uçları, çakışmasız) etkileşen 26 dosya iki TZ 204/204
+b37be08dd KTA-POS rapor: hız ve kâhin tabloları
+f6a2fdc1b Kanıt: KTA-POS e2e — kendi senaryom UTC 18/18, madde 5 kodunda 7 kırmızı (bölüm yok), 10 devir komşusu Istanbul geçti
+03f06b6bd Kanıt: KTA-POS kâhin karşılaştırması — cari, defter, muhasebe sürücüsü taban = yeni (iki TZ; kâhin değişmedi)
+f167e6a33 Kanıt: KTA-POS hız POS türevi (OLC_POS=20: 65 bekleyen, 20 kısmi; UTC, yük ≤ 1,8) — yeni kodda devir durmaz, Bekleyen POS 6 satır
+d727fcefc Kanıt: KTA-POS hız ABBA (UTC, 100 bin, yük ≤ 1,5): devirsiz yanıt özetleri eski = yeni; devir yolları eşit
+676d3612a KTA-POS rapor: tam taslak (tablolar; kâhin yeni tarafı ve hız bekliyor)
+8acb0492d KTA-POS rapor taslağı: komşu 04, kuru birleşim; süren koşu kâhin
+0c8d8a9ec Kanıt: KTA-POS kuru birleşim (çalışma dalı + ktb + kta2 + ktaiade, çakışmasız) etkileşen 26 dosya iki TZ 202/202
+d9f9f5ea6 Kanıt: KTA-POS komşu parça 04 (ders 60: mutabakat + güvenilirlik + beş tarayıcı) iki TZ 172/172
+e74310c35 KTA-POS rapor taslağı: komşu 00–03, süren koşu parça 04
+a087e18d7 Kanıt: KTA-POS komşu parçaları 00–03 iki TZ (199+171+212+405, hepsi geçti; 5ea6d43)
+5ea6d43b4 KTA-POS: bank.post izinli listesine kısmi aktarım yazıcısı (carryPartialPos) eklendi
+24c840131 KTA-POS rapor taslağı: süren koşu satırı (komşu parça 00)
+9a8864b75 Kanıt: KTA-POS mutasyon — 11 mutant iki TZ'de öldü, mutantsız kopya 39/39
+549fb423f KTA-POS: v2.5.1'in gerçek koduyla üretilmiş veride aynı kabul + Geri Al → yeniden devir sınaması
+8049c0f8d Kanıt: KTA-POS madde 5–7 + devir komşuları iki TZ 151/151 (6c9a851)
+6c9a8514f Kanıt: KTA-POS madde 6 ekran senaryosu (18/18) + madde 5 kodunda kırmızı; rapor taslağı güncel
+a48c1e61e KTA-POS madde 7: yeni yılda POS İadesi ölçümü (devirli = devirsiz; kısmi kaydın iade tavanı ayrımı sabitlendi)
+32d566556 KTA-POS madde 6: Devir Raporu'nda 'Bekleyen POS' bölümü (yeni yıla taşınan bekleyen POS)
+678489785 Kanıt: KTA-POS madde 5 — iki TZ 54/54 (b3a7fbe) + tabanda beklenen nedenle kırmızı (5/6; Mutabakat adımı davranışı değişmediği için tabanda da yeşil)
+b3a7fbee8 KTA-POS madde 5: bekleyen POS durdurmasının iletisi dürüst ('devri bekletin' kalktı)
+46a92bdd5 KTA-POS madde 1 + 2: fatura peşini ve kısmi aktarım bekleyen POS'u yeni yıla taşınır (S-KTAX-1 = A)
+387be0e7b KTA-POS adım 0: tasarım notu (tabanda yeniden üretim, S1 okuyucu tablosu, nasıl bozulur, ders 59)
+b37552c90 Kanıt: KTA-POS taban yeniden üretimi — dört alt durum iki TZ iki POS türünde 'pos-bekleyen-kismi' (kuru koşu 409 on-denetim)
+```
+
+Dal: `claude/ajan-252-ktapos` (uç, rapor commit'inden sonra `git ls-remote origin claude/ajan-252-ktapos` ile okunur — son iletide yazılı). Temizlik: kendi /dev/shm ve disk kopyalarım (ktapos-eski, ktapos-m5, ktapos-mut, ktapos-v251, ktapos-birlesik, ktapos-tmp, ktapos-veri) silindi; not defteri /root/destek-ortam/ktapos (günlükler, betikler) duruyor.
 
 ## Durum (adım adım)
 - Adım 0 tasarım notu: 387be0e7b; taban yeniden üretimi: b37552c90.
