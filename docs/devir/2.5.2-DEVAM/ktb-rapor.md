@@ -2,7 +2,7 @@
 
 Taban: t252-ktb-taban = a95d08a5f (doğrulandı: `git log --oneline -1`). Yedek dalı: claude/ajan-252-ktb.
 
-SÜREN KOŞU: son kod kanıtı (kanit2.sh: yeni testler + e2e iki TZ), sonra komşu (komsu.sh), sonra kâhin (kahin.sh) — çıktılar /root/destek-ortam/ktb/.
+SÜREN KOŞU: kâhin karşılaştırması (kahin.sh; önce UTC, sonra İstanbul) — çıktılar /root/destek-ortam/ktb/kahin/.
 
 ## 0. TABAN YEŞİL Mİ (iki TZ)
 Değişecek alanın testleri (KDV mahsup / ön denetim / KDV Özeti zinciri / O1 / O2 / yaşlandırma / sıfırlama) — 11 dosya, 44 test:
@@ -134,6 +134,17 @@ Yazım yolları (her kayıtta çalışan dar Mutabakat) DEĞİŞMEDİ: yeni dene
 Neden (prof.jsonl): yeni denetimin süresinin ~%90'ı cari tarafındaki `allLedgers()` (bütün carilerin ekstre satırları, 100 bin veride ~1 sn); defter tarafı SQL ile ~0,1 sn (ilk kodda ~1 sn).
 Sırayla'nın ilk ölçümlerdeki en uzun bloğu (4,2–5,2 sn > eski 3,3–3,7) kapının defter türetmesi ile ilk ayın yazımının aynı turda birikmesindendi; 8b2b3cc87 araya bir sıra verdi → 2,95–3,04 sn.
 Kanıt: docs/kanit/2026-12-10/ktb-hiz/ (hiz-1/2/3 .jsonl, hiz.mjs, hiz.sh, prof.mjs, prof.jsonl).
+
+## KOMŞU (ders 10 / 58 / 60; KTB ağacı, son kod 8b2b3cc87 + belge commit'leri; iki TZ; kanıt docs/kanit/2026-12-10/ktb-komsu/, betik komsu.sh)
+| Parça | Kapsam | UTC | İstanbul | Süre (sn) |
+|---|---|---|---|---|
+| P1 (ders 60) | mutabakat-213, mutabakat-araci-uyari-250, mutabakat-cekirdek, mutabakat-yil-donumu, banka-210-mutabakat-araci, guvenilirlik-221-{ariza, bulgular, goc, rastgele, tatbikat} | 60/60 GEÇTİ | 60/60 GEÇTİ | 81 / 96 |
+| P2 (ders 58 kaynak tarayıcılar) | lisans-servisi-izolasyonu, platform-tasinabilirlik, yazim-duzeni, ci-kapi-listesi, kanit-araci | 73/73 | 73/73 | 2 / 2 |
+| P3 (Nakit Akış / raporlar — overview.mjs) | projeksiyon-vade-246, defter-243-raporlar, raporlar-210-banka, banka-210-nakit-akis-k10, nakit-akis-{ileri-tarihli-yol, kasa-mm6, sekme-30e}, tyk-* (7) | 197/197 | 197/197 | 23 / 22 |
+| P4 (KDV / mahsup — tax.mjs, preflight) | c7b-* (4), defter-243-vergi, devir-d4a9/d4a10/d4c4/d4a6/d4a12/d4a2/d4a3/d3 KDV ve ileti testleri, kdv-ozeti-zincir-251 | 80/80 | 80/80 | 24 / 25 |
+| P5 (sıfırlama / şirket / donmuş defter — O2, integrity) | devir-d4c4-sifirla-kilit, devir-d4a13-{sifirla-kapsam, o2, o1}, sirketler-217, sema-kapisi-bs7, donmus-defter-* (3), kilit-izi-alanlar-250, kural-farki-kapi-disi-250 | 124/124 | 124/124 | 60 / 60 |
+| P6 (yaşlandırma / devir raporları) | devir-d4a11-yaslandirma, devir-d4a14-iade-kart, yaslandirma-carisiz-evrak-250, raporlar-224, devir-d4c3-b5, devir-d4a1-uzman, devir-d4c3-g, devir-d2-yedek-250 | 86/86 | 86/86 | 28 / 28 |
+Kısa mutabakat / güvenilirlik koşuları (`test:mutabakat`, `test:guvenilirlik`) ve uzun koşular: DENENMEYEN (son aday, GitHub). P1'in güvenilirlik-221 testleri rastgele sıra + arıza + göç + tatbikatı kısa hacimde içerir.
 
 ## KURU BİRLEŞİM (`git merge-tree --write-tree --name-only HEAD <uç>`, HEAD 53d24293d)
 | Hedef | Uç | Sonuç |
