@@ -25,8 +25,7 @@ KARAR_251 = _eski[_a:_b].strip()
 KARAR_252 = '\n'.join(satir(k) for k in (
     '- S-SUR7-1 (', '- S-SUR7-2 (', '- KS36-1 (', '- KS36-2 (', '- S-DKD1-1 (', '- S-K4B3-2 (', '- S-D4A11-1 (', '- S-D4A11-2 (', '- S-D4A11-3 (',
     '- S-DKA611-1 (', '- S-DKD2-1 (', '- S-DKD2-2 (', '- S-DKD2-3 (', '- S-KTAH-1 (', '- S-KTAH-2 (', '- S-KTAX-1 (', '- S-KC37-1 (', '- S-KTB-1 (',
-    '- S-KTA2-1 (', '- S-KTAPOS-1 (', '- S-KTAPOS-2 (', '- KS38-1 (', '- KS38-2 (', '- KS38-3 (', '— BM-SORU-25 (kullanıcı AYNEN'))
-ACIK = '\n'.join(satir(k) for k in ('- S7B1-B (',))
+    '- S-KTA2-1 (', '- S-KTAPOS-1 (', '- S-KTAPOS-2 (', '- KS38-1 (', '- KS38-2 (', '- KS38-3 (', '— BM-SORU-25 (kullanıcı AYNEN', '- S7B1-B (', '— BM-SORU-26 (kullanıcı AYNEN'))
 # Sürücü bakımı 7'nin sonucu ve 8'in girdileri (D — AYNEN)
 BM_SUR7_2 = satir('— BM-SUR7-2 (')
 GIRDI = '\n'.join(satir(k) for k in (
@@ -52,7 +51,7 @@ Kâhin MODEL dosyaları OKUNMAZ; kâhin klasörü (`test/bagimsiz/muhasebe/**`) 
 ## Durum (bilmen gereken)
 - Sürücü bakımı 7 (03.12) devirli 69 senaryoda iki TZ SINIFLANMADI 0 ile bitti (karar satırı aşağıda). Sonra muhasebe kâhini dört bakım geçirdi (15 = KC-35, 16 = KC-36, 17 = KC-37, 18 = KC-38): yeni olaylar (örn. `kdv_sirayla_mahsup`, kayıt / stok kaynaklı POS tahsilatı, iade Düzenle, devir / POS / Kural Farkı adımları), yeni rapor alanları (red kayıtlarındaki aylar / çakışmalar, Devir Raporu bilgisi, `kural_farki_onerisi`, açık iade kalemi), yeni senaryolar (s141 … s181) ve değişen kurallar (S-KC37-1 = B: bağlı tahsilatın kilitten sonraki POS iadesi faturayı açmaz, ayrı kalem; S-DKD2-2 / -3, S-KTAH-1, S-KTAX-1 …). Sürücü bunlarla HİÇ eşlenmedi; aynı dönemde program da 7. adımın turlarıyla değişti.
 - ANA OTURUMUN KOŞUSU (10.12 15:22–15:45 UTC; ağaç t252-s7-c = senin tabanının programı ve kâhini AYNI — s7-c → s7-d farkı yalnız CI / yayın / paket listesi, cari kâhin koşucusu, yapım aşaması listesi ve belgeler; sürücüye ve muhasebe kâhinine dokunmaz): `npm run test:surucu-muhasebe` TZ=UTC — 24.546 test, 23.356 geçti, 696 başarısız, 494 atlanan; sınıf toplamları AYNI 22.334 · U 1.022 · P 18 · K 94 · R 2 · SINIFLANMADI 496 · ÖLÇÜLEMEDİ 472 · SUSMA 22 · red farkı 26 · uygulanamayan olay 16 · sınıfsız adım farkı 42 · koşu hatası 2 (her senaryo iki program saat diliminde). SINIFLANMADI satırları en çok s174a (32), s176a (26), s170a (14), s144 (8) ve tek tük s175, s169, s163, s149c, s138b, s130, s04'te (ilk 200 farkın dökümünden). Ham çıktı OKUNUR (kanıtın kendi koşundur): `{SURUCU_CIKTI}`.
-- Bilinen program hataları ve açık sorular (aşağıdaki D / C satırlarında): d82 (kilit yokken yazılan iadenin belgesi açık görünmüyor — birleşik düzeltme turunda), ayrı POS iadesi kaleminin Kalan'ı (görünüm), S7-B1 (yeni Mutabakat denetiminin üç sınıfı; Excel kartının 'ters sırası' açık soru S7B1-B), KS38-1 = A / KS38-2 = B / KS38-3 = A (YANITLANDI 10.12 16:03 UTC — program bugünkü gibi kalır, iki kâhin sonraki toplu bakımda öğrenir; muhasebe kâhininin KS38-2 sınıfındaki bugünkü 'kalem kalır' okuması B'ye dönecek: o sınıftaki fark 'R (KS38-2 = B; kâhin bakımı bekliyor)' diye yazılır, KODLANMAZ). Bunlarla örtüşen fark YENİ soru açmaz: P ise 'P (bilinen: BM-D82 …)', R ise 'R (açık soru …)' diye yazılır.
+- Bilinen program hataları ve açık sorular (aşağıdaki D / C satırlarında): d82 (kilit yokken yazılan iadenin belgesi açık görünmüyor — birleşik düzeltme turunda), ayrı POS iadesi kaleminin Kalan'ı (görünüm), S7-B1 (yeni Mutabakat denetiminin üç sınıfı; Excel kartının 'ters sırası' S7B1-B = C — YANITLANDI 10.12 16:23 UTC: BİLİNEN SINIR, program değişmez; sürücüde böyle fark 'R (S7B1-B = C — BİLİNEN SINIR)' diye yazılır, KODLANMAZ), KS38-1 = A / KS38-2 = B / KS38-3 = A (YANITLANDI 10.12 16:03 UTC — program bugünkü gibi kalır, iki kâhin sonraki toplu bakımda öğrenir; muhasebe kâhininin KS38-2 sınıfındaki bugünkü 'kalem kalır' okuması B'ye dönecek: o sınıftaki fark 'R (KS38-2 = B; kâhin bakımı bekliyor)' diye yazılır, KODLANMAZ). Bunlarla örtüşen fark YENİ soru açmaz: P ise 'P (bilinen: BM-D82 …)', R ise 'R (S7B1-B = C …)' ya da 'R (KS38-2 = B …)' diye yazılır.
 
 ## Kararlar (AYNEN)
 2.5.1 SÜRÜCÜ GÖREV METNİNİN KARARLAR BÖLÜMÜ (AYNEN):
@@ -61,8 +60,6 @@ SÜRÜCÜ BAKIMI 7'NİN SONUCU (AYNEN):
 {BM_SUR7_2}
 2.5.2 KULLANICI KARARLARI (AYNEN — kâhin bunları uyguluyor; programın uyması beklenir):
 {KARAR_252}
-AÇIK SORU (AYNEN — yanıtlanmadı; bununla örtüşen fark YENİ soru AÇMAZ, 'R (açık soru S7B1-B)' diye yazılır, KODLANMAZ):
-{ACIK}
 SÜRÜCÜ BAKIMI 8'İN GİRDİLERİ VE 7. ADIMIN SINAMASI (AYNEN, sırayla):
 {GIRDI}
 {KURALLAR_KULLANICI}
