@@ -2,3 +2,5 @@
 11:47:24 LİSTE: tüm birim 853 dosya (3 parça × ≤285), komşu 580 dosya (2 parça × ≤290)
 11:47:26 BAŞLA s7-tam-UTC-p00 (TZ=UTC) yük 2.49 3.33 4.10; grup bellek 12744 / 13674 MB, failcnt 3779669
 12:06:14 BİTTİ s7-tam-UTC-p00 çıkış 1; # tests 2423 # pass 2421 # fail 2 # cancelled 0 # skipped 0 ; grup bellek 12136 / 13674 MB, failcnt 3779669
+12:06:16 BAŞLA s7-tam-UTC-p01 (TZ=UTC) yük 3.46 4.44 4.34; grup bellek 12146 / 13674 MB, failcnt 3779669
+12:49:56 BİTTİ s7-tam-UTC-p01 çıkış 0; # tests 2780 # pass 2780 # fail 0 # cancelled 0 # skipped 0 ; grup bellek 13226 / 13674 MB, failcnt 4013596
