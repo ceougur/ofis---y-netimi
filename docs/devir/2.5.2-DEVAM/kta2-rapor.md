@@ -1,6 +1,6 @@
 # KTA-2 raporu — DEVİR KOD TURU A'nın kalanı (2.5.2, 10.12.2026)
 
-SÜREN KOŞU: kâhin cari / defter + muhasebe sürücüsü (taban ↔ ben, iki TZ; /root/destek-ortam/kta2/kahin/) ve HIZ (100 bin, UTC eski önce; /root/destek-ortam/kta2/hiz/) — sonuçlar gelince §15 / §16'ya yazılır.
+SÜREN KOŞU: kâhin cari (ben UTC, taban İst) + muhasebe sürücüsü (etiketli ağaçlarda, taban ↔ ben, iki TZ; /root/destek-ortam/kta2/kahin2/) — sonuç gelince §16'ya yazılır. HIZ BİTTİ (§15).
 
 Yedek dalı: `claude/ajan-252-kta2` · taban `t252-kta2-taban` (2b5262568) · kod ucu 79e266bd8 (sonrası yalnız test + kanıt + rapor; (a)'ya eksik test a3781b829, e2e acd214aaa).
 
@@ -143,8 +143,27 @@ Ekranda: Sil PASİF, neden kutusu devrin cümlesi (docs/kanit/2026-12-10/kta2-ek
 | g-arsiv-yok | devirli-cari-silme | 2/3 | 2/3 | ÖLDÜ |
 Yaşayan mutant: YOK. NOT: arşiv (git archive) kopyasında etiket yok → v2.5.1 describe'ı atlanır ('# skipped' sayısı describe atlamasını SAYMAZ) — (a) mutantları etiketli ağaçta yeniden koşuldu.
 
-## 15. HIZ TABLOSU
-(SÜRÜYOR — sonuç gelince yazılır.)
+## 15. HIZ TABLOSU (ders 53; temiz-100k kopyası, her koşu ayrı kopya; `flock -x` ölçüm kilidi; kanıt docs/kanit/2026-12-10/kta2-hiz/ — tablo.txt, *.json, *.log, betikler)
+Dört geçerli çift (başta 1 dk yükü ≤ 2: 1,02–1,44; sonda 1,10–1,31): **utc2** (UTC, eski önce, 3 tekrar), **ist** (İstanbul, yeni önce, 3 tekrar), **oku1** (UTC, eski önce, 9 tekrar, yalnız okuma), **oku2** (UTC, yeni önce, 9 tekrar, yalnız okuma). Yanıt özeti (zaman alanları hariç karma) her okumada eski = yeni (AYNI).
+| ölçüm (medyan ms, eski → yeni) | utc2 | ist | oku1 | oku2 | okuma |
+|---|---|---|---|---|---|
+| kilitsiz Cari Listesi | 467 → 511 | 554 → 686 | 585 → 506 | 561 → 598 | karışık (sıraya bağlı gürültü) |
+| kilitsiz cari kartı | 95 → 105 | 135 → 153 | 141 → 109 | 157 → 127 | karışık |
+| kilitsiz Açık Faturalar | 546 → 607 | 704 → 810 | 612 → 504 | 799 → 728 | karışık |
+| kilitsiz Alacak Yaşlandırma | 1.432 → 1.349 | 1.562 → 1.789 | 1.628 → 1.597 | 1.906 → 1.645 | karışık |
+| kilitli Cari Listesi | 1.314 → 1.175 | 1.334 → 1.412 | 1.439 → 1.320 | 1.323 → 1.464 | karışık |
+| kilitli Açık Faturalar | 1.251 → 1.271 | 1.300 → 1.382 | 1.360 → 1.365 | 1.383 → 1.458 | **+0 … +6 % (dördünde de ≥)** |
+| kilitli Alacak Yaşlandırma | 2.227 → 2.094 | 2.433 → 2.525 | 2.443 → 2.693 | 2.642 → 2.694 | +2 … +10 % (üçünde) |
+| kilitli Genel Bakış | 110 → 116 | 152 → 158 | 116 → 124 | 129 → 183 | **+4 … +42 % (dördünde de ≥; 54 ms en çok)** |
+| kilitli Genel Bakış ilk çağrı (kilit sonrası soğuk) | 2.706 → 2.412 | 2.862 → 3.051 | 2.564 → 3.929 | 2.832 → 3.741 | üçünde yeni yavaş (+0,2 … +1,4 sn) |
+| cari silme reddi (g) devirsiz / devirli | 22 → 29 / 6 → 8 | 31 → 31 / 6 → 8 | 26 → 30 | 30 → 31 | +0 … +7 ms (arşiv başvurusu sayımı) |
+| devir ön izleme 1 / 2 | 14.181 → 13.994 / 12.766 → 14.635 | 15.408 → 18.617 / 16.669 → 15.409 | — | — | karışık |
+| kuru koşu / takas | 43.215 → 43.552 / 45.397 → 45.423 | 52.339 → 52.110 / 51.875 → 48.920 | — | — | aynı |
+| Devri Yenile Bitir (d) | 61.252 → 66.805 | 73.261 → 71.593 | — | — | +9 % / −2 % (karışık) |
+| devirli okumalar | hepsi yeni ≤ eski ya da ±10 ms | aynı | — | — | aynı |
+Olay döngüsü en çok: yeni kod yeni bir uzun blok getirmiyor (kilitli ilk çağrılar iki kodda 9–11 sn — taban davranışı; Yenile Bitir 50 / 193 ms ve 241 / 196 ms).
+**OKUMA**: kilitsiz okumalarda tutarlı fark YOK (sıra değişince yön değişiyor). Kilitli borç sırası okumalarında (Açık Faturalar, Alacak Yaşlandırma, Genel Bakış) KÜÇÜK ama dört koşuda da aynı yönde yavaşlama: +2 … +10 % (Genel Bakış bir koşuda +42 % = +54 ms); kilit konduktan sonraki İLK Genel Bakış üç koşuda +0,2 … +1,4 sn. Muhtemel kaynak (a): kilitli dosyada her satış iadesi için yazım anı denetimi (returnWrittenLocked) — DOĞRULANMADI (profil alınmadı). BM-HIZ-D1 / D2 ölçeğinde 'bu civarda' sayılabilir; karar ana oturumun / kullanıcının (§24 #5).
+Ölçüm düzeni notları: ilk koşu (ilk/) KDV mahsubunu kilitli aylarda denediği için devir 'kdv-mahsup-yapilmamis' ile durdu (betik hatası — kilit kaldırılıp yeniden); ikinci koşuda Yenile yanıtı sarmallı okunmadı, eski kodun koşusu kesildi (yalnız kendi süreci), yeni kodunki Bitir'i ölçmedi — ikisi de ölçüme sayılmadı. Eski kodun etiketli ağacı (`git worktree add`, ~10 sn dosya yazımı) ikinci koşunun yeni kod kısmı sürerken açıldı — o koşu zaten sayılmadı.
 
 ## 16. KÂHİN / SÜRÜCÜ
 (SÜRÜYOR — sonuç gelince yazılır.)
@@ -194,12 +213,14 @@ Görünüm: neden kutusu mevcut Sil-neden kutusunun aynı bileşeni (yeni deneti
 2. **(c) G1**: kök neden `server/lib/ledger-opening.mjs` oldRulePinnedPlans. Öneri yaması `docs/kanit/2026-12-10/kta2-c/g1-oneri.diff` (frozenInside — yalnız cari tarafı çağrıları; Ana Defter değişmez); kalıcı test önerisi `kta2-g1-252.test.mjs.txt` (öneride 7/7 iki TZ, tabanda 6/7). ledger-opening.mjs bu turda yazılmaz dosya.
 3. **(e)-iv KTA-POS alanı**: F1'e BAĞLI ve K'de bekleyen POS tahsilatlı dosyada devir 'Devir Denetimi Tutmadı' ile duruyor — tabanda da. Muhtemel neden (DOĞRULANMADI): apply.mjs keepPosTrace'in yeni yılda tuttuğu POS izi arşive giden F1'e bağlı kalıyor. Yeniden üretim: docs/kanit/2026-12-10/kta2-e/ düzen iv.
 4. **(d) iletinin yeri**: 'yenile-denetim' iletisi DEVIR_UYGULAMA_NEDENLERI kataloğuna kondu (routes/devir.mjs yazılmaz).
+5. **Hız (§15)**: kilitli borç sırası okumalarında dört koşuda da aynı yönde +2 … +10 % (bir koşuda Genel Bakış +54 ms), kilit sonrası ilk Genel Bakış +0,2 … +1,4 sn; kilitsizde tutarlı fark yok. Kabul mü (BM-HIZ-D1 / D2 'bu civarda') yoksa hızlandırma mı — ana oturum / kullanıcı.
 
 ## 25. SONRAKİ SÜRÜME
 - (a) alış iadesine yazım anı işareti (invoices.mjs — KTA-IADE alanı); şimdilik kilit geçmişinden okunuyor.
 
 ## 26. DOĞRULANMADI
 - (e)-iv durmasının kök nedeni (§24 #3).
+- Kilitli okumalardaki küçük yavaşlamanın kaynağı (§15; profil alınmadı).
 
 ## 27. DENENMEYEN
 - Devirli caride YALNIZ taslak / iptal ≤K faturası olan cari (arşiv başvurusu yazılmaz → silinebilir; uç durum).
