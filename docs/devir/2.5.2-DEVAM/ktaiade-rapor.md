@@ -2,7 +2,7 @@
 
 Taban: t252-kta2-taban (2b5262568). Yedek dalı: claude/ajan-252-ktaiade.
 
-SÜREN KOŞU: (1) kâhin karşılaştırması (test:kahin-cari, test:kahin-defter, test:surucu-muhasebe; iki TZ; sen + taban) — başlangıç 10.12 05:18 UTC, kanıt /root/destek-ortam/ktaiade/kanit (ktaiade-kahin-*); sen UTC kahin-cari 05:29'da bellek sınırında öldürüldü (çıkış 137, BELİRSİZ — yeniden koşulacak). (2) mutasyon (9 mutant × iki TZ) — başlangıç 05:53 UTC, /root/destek-ortam/ktaiade/mutasyon.
+SÜREN KOŞU (10.12 09:25 UTC; f287cb4f8): (1) kâhin / sürücü sen (kahin-cari, kahin-defter iki TZ; surucu-muhasebe) + taban sürücü — son-kos.sh; (2) komşu beş parça UTC — komsu-kos.sh; (3) mutasyon M3 / M8 / M10 yeni kodda; (4) odaklı hız ölçümü af3. Kanıt /root/destek-ortam/ktaiade/. Önceki tur: sen UTC kahin-cari 05:29 bellek sınırında öldürüldü (137, BELİRSİZ); taban kâhin adımları kilit beklerken süre sınırına takıldı (124) — hepsi yeniden koşuluyor.
 
 ## 0 — Tasarım ve taban yeniden üretimi
 - docs/devir/2.5.2-DEVAM/ktaiade-tasarim.md (commit b3a566475); ham çıktı docs/kanit/2026-12-10/ktaiade-0/ (iki TZ sayıları aynı).
@@ -38,3 +38,9 @@ SÜREN KOŞU: (1) kâhin karşılaştırması (test:kahin-cari, test:kahin-defte
 | claude/ajan-252-ktb | 171c5ccf7 | ÇAKIŞMASIZ | yok (ortak atadan beri ortak görünen preflight.mjs / integrity.mjs tabanın geçmişinden; ben dokunmadım) |
 | claude/ajan-252-kta2 | c03daada6 | ÇAKIŞMASIZ | server/lib/obligation-queue.mjs (metin çakışması yok; birleşik sınamada koşulacak) |
 | claude/ajan-252-ktapos | 5ea6d43b4 | ÇAKIŞMASIZ | server/lib/devir/plan.mjs (metin çakışması yok; birleşik sınamada koşulacak) |
+
+## Hız ölçümü ve düzeltme (f287cb4f8)
+- 100 bin temiz veri, iki sıra (eski→yeni, yeni→eski) + odaklı 9'ar tekrar: devirsiz Açık Faturalar ve Alacak Yaşlandırma benim kodumda ~%10–15 yavaş
+  (Açık Faturalar medyan eski 568 / 487 / 681 / 636 / 810 / 740 ↔ yeni 711 / 560 / 735 / 779 / 875 / 913 ms). Tabanın obligation-queue.mjs'iyle kurulan varyant 729 / 806 = taban
+  → neden (a)'nın her carinin kuyruk sonucuna 'side' geçişini kapanışla tutan tembel okuyucusu. Düzeltme: alan yalnız devir kalemi olan caride, değer olarak. 28 test iki TZ yeşil.
+- Devirsiz yanıt özetleri (sha) eski = yeni (bayt eşitliği) bütün okumalarda.
