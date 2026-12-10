@@ -4,7 +4,7 @@ Yazan: KTA-POS2 kod ajanı (taban `t252-ktapos2-taban` a2564b477; yedek dalı `c
 tasarım notu `docs/devir/2.5.2-DEVAM/ktapos2-tasarim.md` (adım 0'da, koddan ÖNCE). Bu rapor adım adım yazılır ve her bölüm hemen commit edilir.
 Bu rapordaki sayılar AJANIN BİLDİRDİĞİDİR — ana oturum yeniden koşmadan kanıt değildir (ders 16).
 
-SÜREN KOŞU: komşu parça 3 UTC (/root/destek-ortam/ktapos2/komsu/ktapos2-komsu-UTC-p3.log; mutabakat + kaynak tarayıcılar); sıra 03, 02, 00, 01. Kesilirse yalnız yarım parça yeniden koşulur.
+SÜREN KOŞU: komşu parça 2 UTC (/root/destek-ortam/ktapos2/komsu/ktapos2-komsu-UTC-p2.log); sonra 00, 01. Kesilirse yalnız yarım parça yeniden koşulur.
 
 ## 1. DEĞİŞEN GÖZLENEBİLİR DAVRANIŞ (önce → sonra)
 
@@ -229,6 +229,19 @@ satırı yok). Kalıcı sınama iki ucu da tutar.
 | claude/epic-thompson-w0lc2l | 995ad0e3d; 12:20 UTC'de bf57634f6 | ÇAKIŞMASIZ (ağaç 007d2875c; yeni uçla 6b28bc5fd) | yok (yalnız belgeler; bf57634f6 yalnız KAYIT satırı ekledi) | gerek yok |
 | origin/claude/ajan-252-ktaiade | b3f69c1e5 | ÇAKIŞMASIZ (ağaç 2a42f9cfe) | yok (onlar: hof-invoices.js, hof-ui.css, archive-invoices, open-items, plan.mjs, obligation-queue, invoices.mjs) | 11 dosya (bu turun kabul + göç, KTA-POS, KTA-X, KTA-IS9 mahsup, KTA-IADE a / b-alış / b-iade / b-v251 / b-yenile / c) iki TZ: UTC 137 / 137, İstanbul 137 / 137, çıkış 0 (birleşik ağaç 4268970cb + bu dalın son test dosyası; kanıt `docs/kanit/2026-12-10/ktapos2-birlesik/`) |
 | origin/claude/ajan-252-kc38 | bf0c05b44; 12:20 UTC'de 5e52d5881 | ÇAKIŞMASIZ (ağaç dfc231f01; yeni uçla 567700651) | yok (yalnız test/bagimsiz; yeni uç yalnız kc38 raporu + kanıt + muhasebe README — kâhin modeli değişmedi) | §11 kâhin koşuları bu birleşik ağaçta |
+
+## 12a. KOMŞU KOŞUSU (ders 10 / 58 / 60; kanıt `docs/kanit/2026-12-10/ktapos2-komsu/`)
+
+Liste: değişen 18 kod dosyasını içe aktaran / adıyla geçen testler (test/ taraması) + beş kaynak tarayıcı (lisans-servisi-izolasyonu, platform-tasinabilirlik, yazim-duzeni,
+ci-kapi-listesi, kanit-araci) + bütün mutabakat ve güvenilirlik testleri (ders 60) + sema-kapisi-bs7 + geri yükleme testleri + göç zinciri + devir-ktapos* / kta-x = 368 dosya,
+dört parça (`parca-0N.txt`; 94 / 94 / 91 / 89), `--test-concurrency=2`, TZ UTC.
+
+| Parça | İçerik (öne çıkan) | Sonuç | Başarısızların nedeni / taban |
+| --- | --- | --- | --- |
+| 3 | mutabakat-213 / -cekirdek / -yil-donumu / -araci-uyari, sema-kapisi-bs7, lisans / platform / yazım / kanıt tarayıcıları | 1.184 sınama: 1.182 geçti, 2 başarısız, 0 iptal, 0 atlanan (5 dk 21 sn) | `test/s127-tek-kez-250.test.mjs` iki alt sınaması (vi ve v: kilitten sonra Mutabakat `party:accounts-at-lock` farkı, beklenen boş). TABANDA (`t252-ktapos2-taban`, ayrı kopya) AYNI iki başarısız, aynı ileti (`ktapos2-s127-taban-UTC`) → KTA-POS2'den ÖNCE VAR; test sabit sahte saatle (tarihe bağlı değil). Kök neden okunmadı — ana oturuma (çalışma dalında da kırmızı mı?) |
+| 2 | devir-ktapos2(-goc), devir-ktapos, devir-kta-x-pos, guvenilirlik-221 (beş dosya), geri-yukleme-uyari | (sürüyor) | |
+| 0 | banka-210 mutabakat aracı / geri yükleme, ci-kapi-listesi | (sırada) | |
+| 1 | — | (sırada) | |
 
 ## 13. CI LİSTESİ
 
