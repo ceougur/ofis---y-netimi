@@ -7,9 +7,12 @@ ANA=/home/user/ofis---y-netimi
 Y=/root/destek-ortam/ana-yedek
 D=$Y/yedek-ana/d2/yk-ktb
 KD=$D/kanit
-YENI=/dev/shm/ana-yk/ktb-yeni
-ESKI=/dev/shm/ana-yk/ktb-eski
-O2=/dev/shm/ana-yk/o2-calisma
+# 05:35 UTC: kopyalar DİSKTE — Bash grubunun bellek sınırı 13,7 GB ve /dev/shm ona sayılıyor; 05:29'da OOM ilk denemenin git'ini öldürdü.
+YENI=/root/destek-ortam/ana-yk/ktb-yeni
+ESKI=/root/destek-ortam/ana-yk/ktb-eski
+O2=/root/destek-ortam/ana-yk/o2-calisma
+CG=/sys/fs/cgroup/memory$(grep ':memory:' /proc/self/cgroup | cut -d: -f3)
+grup() { echo "grup bellek $(( $(cat $CG/memory.usage_in_bytes) / 1048576 )) / $(( $(cat $CG/memory.limit_in_bytes) / 1048576 )) MB, failcnt $(cat $CG/memory.failcnt)"; }
 UC=171c5ccf762a6228b09010c940837430f7d89f24
 TABAN=a95d08a5f
 CALISMA=$1
@@ -20,17 +23,17 @@ OZ=$D/ozet.txt
 TESTLER="test/devir-ktb-sirayla-mahsup.test.mjs test/devir-d4a8-kdv-mahsup.test.mjs test/devir-ktb-tur11-kabul.test.mjs test/devir-ktb-o2-iki-sirket.test.mjs test/devir-ktb-kilit-cari.test.mjs"
 YENI_DOSYALAR="$TESTLER test/e2e/senaryo-ktb-sirayla-mahsup-252.mjs test/fixtures/ktb-kilit-cari-olcum.mjs"
 [ -n "$CALISMA" ] || { echo "çalışma dalı ucu verilmedi"; exit 1; }
-mkdir -p "$KD" "$TMPDIR" || exit 1
+mkdir -p "$KD" "$TMPDIR" /root/destek-ortam/ana-yk || exit 1
 yedekle() {
   ( cd "$Y" && flock -w 300 /root/destek-ortam/yedek-git.lock bash -c 'git add "$1" && git commit -q -m "$2" -m "Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01EhegDvmPQ9hx2ibfitm6og" && for i in 1 2 3 4; do git push -q origin HEAD:refs/heads/claude/ajan-252-ana && break; sleep $((2**i)); done' _ yedek-ana/d2/yk-ktb "yedek-ana: KTB yeniden koşusu 10.12 — $1" ) >> "$D/yedek.log" 2>&1
 }
 kos() {
   local ad=$1 tz=$2 sn=$3 yer=$4; shift 4
-  echo "$(date -u +%H:%M:%S) BAŞLA $ad (TZ=$tz) yük $(cut -d' ' -f1-3 /proc/loadavg)" >> "$OZ"
+  echo "$(date -u +%H:%M:%S) BAŞLA $ad (TZ=$tz) yük $(cut -d' ' -f1-3 /proc/loadavg); $(grup)" >> "$OZ"
   ( cd "$yer" && TZ=$tz KANIT_DIR="$KD" timeout -k 5 "$sn" bash /root/destek-ortam/yuk-kilit.sh node "$ANA/tools/kanit.mjs" kos "$ad" -- "$@" ) > "$D/$ad.out" 2>&1
   local r=$?
-  echo "$(date -u +%H:%M:%S) BİTTİ $ad çıkış $r; $(grep -E '^# (tests|pass|fail|cancelled|skipped) ' "$D/$ad.out" | tr '\n' ' ')" >> "$OZ"
+  echo "$(date -u +%H:%M:%S) BİTTİ $ad çıkış $r; $(grep -E '^# (tests|pass|fail|cancelled|skipped) ' "$D/$ad.out" | tr '\n' ' '); $(grup)" >> "$OZ"
   yedekle "$ad çıkış $r"
 }
 kopya() {
@@ -39,7 +42,7 @@ kopya() {
   git -C "$ANA" worktree add -q --detach "$yer" "$rev" || return 1
   ln -s "$ANA/node_modules" "$yer/node_modules" || return 1
 }
-echo "$(date -u +%H:%M:%S) BAŞLADI; yük $(cat /proc/loadavg); bellek $(free -g | awk 'NR==2{print $7}') GB; disk $(df -h / | awk 'NR==2{print $4}'); /dev/shm boş $(df -h /dev/shm | awk 'NR==2{print $4}')" > "$OZ"
+echo "$(date -u +%H:%M:%S) BAŞLADI; yük $(cat /proc/loadavg); bellek $(free -g | awk 'NR==2{print $7}') GB; disk $(df -h / | awk 'NR==2{print $4}'); /dev/shm boş $(df -h /dev/shm | awk 'NR==2{print $4}'); $(grup)" > "$OZ"
 kopya "$YENI" "$UC" || { echo "YENİ kopya kurulamadı" >> "$OZ"; exit 1; }
 kopya "$ESKI" "$TABAN" || { echo "ESKİ kopya kurulamadı" >> "$OZ"; exit 1; }
 kopya "$O2" "$CALISMA" || { echo "O2 kopyası kurulamadı" >> "$OZ"; exit 1; }
