@@ -241,8 +241,8 @@ dört parça (`parca-0N.txt`; 94 / 94 / 91 / 89), `--test-concurrency=2`, TZ UTC
 | 3 | mutabakat-213 / -cekirdek / -yil-donumu / -araci-uyari, sema-kapisi-bs7, lisans / platform / yazım / kanıt tarayıcıları | 1.184 sınama: 1.182 geçti, 2 başarısız, 0 iptal, 0 atlanan (5 dk 21 sn) | `test/s127-tek-kez-250.test.mjs` iki alt sınaması (vi ve v: kilitten sonra Mutabakat `party:accounts-at-lock` farkı, beklenen boş). TABANDA (`t252-ktapos2-taban`, ayrı kopya) AYNI iki başarısız, aynı ileti (`ktapos2-s127-taban-UTC`) → KTA-POS2'den ÖNCE VAR; test sabit sahte saatle (tarihe bağlı değil). Kök neden okunmadı — ana oturuma (çalışma dalında da kırmızı mı?) |
 | 2 (ilk koşu) | 91 dosya tek parça | KESİLDİ (arka plan 30 dk sınırı; BELİRSİZ — ders 55), günlük `ktapos2-komsu-UTC-p2-KESILDI-30dk.log` | Kesilmeden önce bir kırmızı: `test/devir-d4c3-v251.test.mjs` "ön koşul … şema 63" — beklenen 63, gelen 67 = BU TURUN göçü. BEKLENTİ BİLEREK DEĞİŞTİ (67; 6af68ef), tek başına 4 / 4 geçti (`ktapos2-d4c3v251-UTC`). Kırmızı kanıtı: eski iğneyle yeni kodda kırmızı (kesilen günlük), tabanda 63 doğru. Parça dörde bölündü (`parca-02-0N.txt`, d4c3-v251 hariç 90 dosya) |
 | 2a | 23 dosya (`parca-02-00.txt`) | 161 / 161 geçti, 0 iptal, 0 atlanan (10 dk) | — |
-| 2b | 23 dosya (`parca-02-01.txt`) | (sürüyor) | |
-| 2c | 23 dosya (`parca-02-02.txt`) | (sırada) | |
+| 2b | 23 dosya (`parca-02-01.txt`) | 365 / 365 geçti, 0 iptal, 0 atlanan (1 dk 16 sn) | — |
+| 2c | 23 dosya (`parca-02-02.txt`) | 268 / 268 geçti, 0 iptal, 0 atlanan (2 dk 31 sn) | — |
 | 2d | 21 dosya (`parca-02-03.txt`) | (sırada) | |
 | 0 | banka-210 mutabakat aracı / geri yükleme, ci-kapi-listesi | (sırada) | |
 | 1 | — | (sırada) | |
