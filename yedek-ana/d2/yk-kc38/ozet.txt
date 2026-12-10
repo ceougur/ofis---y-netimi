@@ -1,0 +1,11 @@
+14:47:44 BAŞLADI yük 3.67 3.84 4.77
+14:49:15 muh-test-UTC çıkış 0; son: # tests 365 # pass 365 # fail 0 # skipped 0 
+14:50:41 muh-test-IST çıkış 0; son: # tests 365 # pass 365 # fail 0 # skipped 0 
+14:51:04 muh-denetle çıkış 0; son: güncel 
+14:56:09 cari-oz-UTC çıkış 0; son: # tests 17868 # pass 17868 # fail 0 17868/17868 denetim geçti 
+15:01:12 cari-oz-IST çıkış 0; son: # tests 17868 # pass 17868 # fail 0 17868/17868 denetim geçti 
+15:08:37 muh-mut-441-453-UTC çıkış 0; son: B172 İ18-1 (c): devirli dosyada arşivdeki tahsilat / iadeler POS iadesi aşımına sayılmaz ÖLDÜ       (1/359 test kırmızı: test_s190a_b18_pos_gecmis_iade_devirli) # tests 12 # pass 12 # fail 0 
+eski ağaç: model.py ESKİ (); değişen (yeni test / senaryo): 37 yol
+15:08:42 eski-muh-IST çıkış 1; son: # tests 19 # pass 10 # fail 9 # skipped 0 
+15:13:45 eski-cari-IST çıkış 1; son: # tests 17851 # pass 17834 # fail 17 17834/17851 denetim geçti 
+15:13:45 BİTTİ

@@ -1,0 +1,225 @@
+EEFE.F.......EE..EE
+======================================================================
+ERROR: test_B18_kaynakli_pos_defteri (__main__.BakimB18.test_B18_kaynakli_pos_defteri)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/test_model.py", line 2240, in test_B18_kaynakli_pos_defteri
+    sp = M.kos(senaryo(pos + [E.MZ("mz", "2026-05-01", "2026-05-31")]), kural)["raporlar"]["mz"]["satirlar"]
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 5088, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 3238, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 3256, in uygula
+    return self.rapor(o)
+           ~~~~~~~~~~^^^
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 3992, in rapor
+    self._rapor(o)
+    ~~~~~~~~~~~^^^
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 4005, in _rapor
+    x = d.mizan(o["bas"], o["son"])
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 2575, in mizan
+    for m in self.maddeler():
+             ~~~~~~~~~~~~~^^
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 2218, in maddeler
+    ms = list(self.gecis().maddeler)
+              ~~~~~~~~~~^^
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 2075, in gecis
+    self._g, self._m, self._kq = Gecis(self, s14=plan).kos(), None, {}
+                                 ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 578, in kos
+    getattr(self, "_" + k.tur)(k)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 824, in _tahsilat
+    c, yol, t = v["cari"], v["yol"], v["tutar"]
+                ~^^^^^^^^
+KeyError: 'cari'
+
+======================================================================
+ERROR: test_B18_kaynakli_pos_iadesi_ve_carili_kaynak_susar (__main__.BakimB18.test_B18_kaynakli_pos_iadesi_ve_carili_kaynak_susar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/test_model.py", line 2226, in test_B18_kaynakli_pos_iadesi_ve_carili_kaynak_susar
+    M.kos(senaryo([p, o("pos_iade", "2026-05-20", id="PI1", tahsilat="P2", cari="C1", tutar=1000)]))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 5088, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 3242, in kos
+    return self.sonuc()
+           ~~~~~~~~~~^^
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 4509, in sonuc
+    deg = {"canli": degismezler(self.canli, self.son_tarih(self.canli))}
+                                            ~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 4506, in son_tarih
+    return son_tarih(d)
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 4546, in son_tarih
+    ms = d.maddeler()
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 2218, in maddeler
+    ms = list(self.gecis().maddeler)
+              ~~~~~~~~~~^^
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 2075, in gecis
+    self._g, self._m, self._kq = Gecis(self, s14=plan).kos(), None, {}
+                                 ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 578, in kos
+    getattr(self, "_" + k.tur)(k)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 824, in _tahsilat
+    c, yol, t = v["cari"], v["yol"], v["tutar"]
+                ~^^^^^^^^
+KeyError: 'cari'
+
+======================================================================
+ERROR: test_SSUR1_kilit_ya_da_devir_capraz_iade_susar (__main__.BakimKD3.test_SSUR1_kilit_ya_da_devir_capraz_iade_susar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/test_model.py", line 1712, in test_SSUR1_kilit_ya_da_devir_capraz_iade_susar
+    self.assertEqual(r["raporlar"]["g"]["detay"], [{"kalem": "odeme:PI1", "vade": "2027-01-02", "kalan": 1000}])
+                     ~~~~~~~~~~~~~~~~~~^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+======================================================================
+ERROR: test_s187a_b18_pos_turleri_devirli (__main__.ElleSenaryolar.test_s187a_b18_pos_turleri_devirli)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/test_model.py", line 1861, in test
+    r = M.kos(x, M.Kurallar.etiketten(et))
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 5088, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 3238, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 3258, in uygula
+    return self.devir(o)
+           ~~~~~~~~~~^^^
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 4080, in devir
+    nedenler = self._devir_on_denetim(canli, K, o.get("bugun"))
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 4142, in _devir_on_denetim
+    bekleyen = sorted(i for i, a in canli.gecis().kg16.items() if a["onay"] is None)
+                                    ~~~~~~~~~~~^^
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 2075, in gecis
+    self._g, self._m, self._kq = Gecis(self, s14=plan).kos(), None, {}
+                                 ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 578, in kos
+    getattr(self, "_" + k.tur)(k)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 824, in _tahsilat
+    c, yol, t = v["cari"], v["yol"], v["tutar"]
+                ~^^^^^^^^
+KeyError: 'cari'
+
+======================================================================
+ERROR: test_s187b_b18_pos_turleri_devirsiz (__main__.ElleSenaryolar.test_s187b_b18_pos_turleri_devirsiz)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/test_model.py", line 1861, in test
+    r = M.kos(x, M.Kurallar.etiketten(et))
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 5088, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 3238, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 3256, in uygula
+    return self.rapor(o)
+           ~~~~~~~~~~^^^
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 3992, in rapor
+    self._rapor(o)
+    ~~~~~~~~~~~^^^
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 4005, in _rapor
+    x = d.mizan(o["bas"], o["son"])
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 2575, in mizan
+    for m in self.maddeler():
+             ~~~~~~~~~~~~~^^
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 2218, in maddeler
+    ms = list(self.gecis().maddeler)
+              ~~~~~~~~~~^^
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 2075, in gecis
+    self._g, self._m, self._kq = Gecis(self, s14=plan).kos(), None, {}
+                                 ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 578, in kos
+    getattr(self, "_" + k.tur)(k)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 824, in _tahsilat
+    c, yol, t = v["cari"], v["yol"], v["tutar"]
+                ~^^^^^^^^
+KeyError: 'cari'
+
+======================================================================
+ERROR: test_s190a_b18_pos_gecmis_iade_devirli (__main__.ElleSenaryolar.test_s190a_b18_pos_gecmis_iade_devirli)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/test_model.py", line 1861, in test
+    r = M.kos(x, M.Kurallar.etiketten(et))
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 5088, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 3238, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 3256, in uygula
+    return self.rapor(o)
+           ~~~~~~~~~~^^^
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 3992, in rapor
+    self._rapor(o)
+    ~~~~~~~~~~~^^^
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 4013, in _rapor
+    x = d.gecikmis(o["cari"], o["tarih"])
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 3005, in gecikmis
+    q = self.kuyruk(c, t)
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 2903, in kuyruk
+    olaylar, susulan = self._kuyruk_olaylari(c, t)
+                       ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 2623, in _kuyruk_olaylari
+    g = self.gecis()
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 2075, in gecis
+    self._g, self._m, self._kq = Gecis(self, s14=plan).kos(), None, {}
+                                 ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 578, in kos
+    getattr(self, "_" + k.tur)(k)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/model.py", line 1115, in _pos_iade
+    it = self.pos[v["tahsilat"]]
+         ~~~~~~~~^^^^^^^^^^^^^^^
+KeyError: 'P1'
+
+======================================================================
+ERROR: test_s190b_b18_pos_gecmis_iade_devirsiz (__main__.ElleSenaryolar.test_s190b_b18_pos_gecmis_iade_devirsiz)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/test_model.py", line 1863, in test
+    gercek = yol_al(r, yol, bek)
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/test_model.py", line 32, in yol_al
+    elif seg in x:
+         ^^^^^^^^
+TypeError: argument of type 'NoneType' is not iterable
+
+======================================================================
+FAIL: test_B18_mahsuptan_sonra_alis_iadesi_susar (__main__.BakimB18.test_B18_mahsuptan_sonra_alis_iadesi_susar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/test_model.py", line 2210, in test_B18_mahsuptan_sonra_alis_iadesi_susar
+    with self.assertRaises(AssertionError) as c:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: AssertionError not raised
+
+======================================================================
+FAIL: test_s179a_b17_pos_iade_devirli (__main__.ElleSenaryolar.test_s179a_b17_pos_iade_devirli)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/ana-yk/kc38yk-eski/test/bagimsiz/muhasebe/test_model.py", line 1864, in test
+    self.assertEqual(gercek, bek, f"{s['ad']} [{et}] {yol}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != [{'fatura': 'F0', 'kalan': 10000, 'vade': '2027-01-25', 'tarih': '2026-12-15'}] : s179a-b17-pos-iade-devirli [A] af8
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.051s
+
+FAILED (failures=2, errors=7)
+# tests 19
+# pass 10
+# fail 9
+# skipped 0
