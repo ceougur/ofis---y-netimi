@@ -1,1 +1,7 @@
 14:44:19 BAŞLADI s7b-d3-taban 7d8bf76d5 yük 2.35 3.86 5.02
+14:54:29 çıkış 1; # tests 1 # pass 0 # fail 1 # cancelled 0 # skipped 0 
+    # not ok 1 - 001 (çare öncesi): DURDURUR yalnız S-KD-1 "Kilidi Açıp Yeniden Kilitleyin" (kdv-mahsup-yapilmamis)
+    # not ok 2 - 001 (çare öncesi): alt defter farkının carileri = Kayıt Tarihi ≤K olan Excel kartlarının carileri (0 / 4)
+    # not ok 9 - 001: ön denetimde DURDURUR yok (kdv-mahsup-yapilmamis)
+    # not ok 19 - 002: ön denetimde DURDURUR yok (kdv-mahsup-yapilmamis)
+    not ok 1 - test/devir-d3-gercek-veri.mjs
