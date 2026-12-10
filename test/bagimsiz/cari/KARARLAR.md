@@ -7629,4 +7629,4 @@ ayıran yalnız kart toplamı / tahsil edilen (d81'de zaten var — mutant 451 v
 - Eski kâhin kırmızısı (taban be4da99a3'ün modeli + yeni senaryolar, d7* / d8*): çıkış 1, 4 / 8 — d77 / d83 / d84 / d85 kırmızı (neden: eski Y35-10 (c) SUS — yeni anahtarlar YOK; d85'te Y38-1 (b)
   belirsizi yok); d76 / d81 / d86 / d87 yeşil (d76 / d81 eski; d86 / d87 Y38-4 tek okumasının kapsam eki — model değişmedi).
 - G3 (tabana göre, 117 senaryo, rastgele dahil): DEĞİŞEN 1 (d77 — i4 anahtarları YOK → değer, projeksiyon / takvim / vade takibinde i4 kalemi, belirsizden Y35-10 i4 çıktı), YENİ d83–d87,
-  KALKAN 0, BEKLENMEYEN 0. SUS'tan ÇIKAN: d77 i4 (Y35-10 (c)); SUS'a GİREN: d85 C1 (bağsız — KS38-1) ve d85 C2 (Y38-1 (b) — KS38-2).
+  KALKAN 0, BEKLENMEYEN 0. SUS'tan ÇIKAN: d77 i4 (Y35-10 (c)); eski senaryolarda SUS'a GİREN yok; yeni d85'te bilerek SUS: C1 (bağsız — KS38-1) ve C2 (Y38-1 (b) — KS38-2).
