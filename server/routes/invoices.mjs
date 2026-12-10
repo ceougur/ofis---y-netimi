@@ -29,7 +29,7 @@ import { invoicePdf } from "../lib/invoice-pdf.mjs";
 import { jpegInfo } from "../lib/pdf-write.mjs";
 import { CURRENCIES, EXEMPTIONS, EXPENSES, INVOICE_KINDS, InvoiceInputError, SCENARIOS, STOPPAGE_DEFAULT, VAT_RATES, WITHHOLDING, amountInWords, cents, computeInvoice, exclusiveParts, lineAccount, priceForNetFee, toTry, typeCode } from "../lib/invoice-math.mjs";
 import { PAY_STATES, settleInvoices } from "../lib/invoice-settle.mjs";
-import { CLOSER_MODES, bondLockOf, buildObligations } from "../lib/obligation-queue.mjs";
+import { CLOSER_MODES, bondLockOf, buildObligations, devirSideOf } from "../lib/obligation-queue.mjs";
 import { planInLabel, planItemNumbers } from "../lib/plan-item-no.mjs";
 import { createObligationInput, lockPrintOf } from "../lib/obligation-input.mjs";
 import { editCutsOf } from "../lib/cover-scope.mjs";
@@ -51,6 +51,7 @@ import { createZip } from "../lib/zip.mjs";
 import { keptOf, mergeFloor } from "../lib/number-floor.mjs";
 import { systemClock } from "../lib/clock.mjs";
 import { RESTORE_NOTICE_KEY } from "../lib/company-backups.mjs";
+import { attachDevirSide } from "../lib/devir/open-items.mjs";
 import { archiveInvoiceToken, archiveReturnCandidates, archiveYearsOf, parseArchiveInvoiceId, parseKalemInvoiceId, readArchiveInvoice } from "../lib/devir/archive-invoices.mjs";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -761,26 +762,21 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // yol: test/kapama-tek-gecis-245.test.mjs). config.legacyClosing (yalnız testler) fatura durumlarını kendi kuralıyla ayrıca hesaplar.
   // ---------- 2.5.0 Ç5-B: Tek Yükümlülük Kuyruğu (lib/obligation-queue.mjs; docs/erp/C5B-TYK-TASARIM.md) ----------
   let settledCache = { key: "", pay: null, entries: null, tyk: null };
-  // 2.5.2 KTA-IADE (a) — S-KTAH-1 = A: devir kalemlerinin FATURA DURUMU geçişindeki Kalan'ı (lib/obligation-queue.mjs buildObligations `devirSide`) bütün carilerin haritasına sayılmayan
-  // `devirSide` alanı olarak bağlanır (yalnız okunduğunda, carilerin kuyruk sonuçlarından). `entries`'in kendisi (NET geçiş) ve öbür okuyucuları (`get` / yineleme) DEĞİŞMEZ; yalnız devir
-  // açık kalem okuyucusu (lib/devir/open-items.mjs) okur. only: tam yolda allEntryStates'in kendi süzgeci (defteri olan cariler).
+  // 2.5.2 KTA-IADE (a) — S-KTAH-1 = A: devir kalemlerinin FATURA DURUMU geçişindeki Kalan'ı (lib/obligation-queue.mjs devirSideOf) bütün carilerin haritasına, haritanın DIŞINDA
+  // (lib/devir/open-items.mjs attachDevirSide) yalnız okunduğunda kurulan işlev olarak bağlanır. `entries`'in kendisi (NET geçiş) ve öbür okuyucuları (`get` / yineleme) DEĞİŞMEZ —
+  // haritaya alan da eklenmez (gizli sınıf; hız ölçümü). only: tam yolda allEntryStates'in kendi süzgeci (defteri olan cariler).
   const withDevirSide = (entries, tyk, only = null) => {
     let map = null;
-    Object.defineProperty(entries, "devirSide", {
-      get: () => {
-        if (map) return map;
-        map = new Map();
-        for (const [accountId, result] of tyk) {
-          if (only && !only.has(accountId)) continue;
-          const part = result?.devirSide;
-          if (part) for (const [id, state] of part) map.set(id, state);
-        }
-        return map;
-      },
-      enumerable: false,
-      configurable: true,
+    return attachDevirSide(entries, () => {
+      if (map) return map;
+      map = new Map();
+      for (const [accountId, result] of tyk) {
+        if (only && !only.has(accountId)) continue;
+        const part = devirSideOf(result);
+        if (part) for (const [id, state] of part) map.set(id, state);
+      }
+      return map;
     });
-    return entries;
   };
   // Tek carinin bu veri durumunda (aynı anahtar) kurulmuş kuyruğu — obligationsOf (aşağıda); allSettled'in artımlı yolu da okur.
   let oneCache = { key: "", map: new Map() };

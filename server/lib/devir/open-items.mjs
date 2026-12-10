@@ -24,6 +24,13 @@ const RETURN_NOTE = /^Devir: (.+) (Alıştan İade|Satıştan İade) \((\d{2})\.
 const NOTE = /^Devir: (.+) \((\d{2})\.(\d{2})\.(\d{4})\)$/;
 const cents = value => Math.round((Number(value) || 0) * 100);
 const dayDiff = (date, day) => Math.round((Date.parse(`${date}T00:00:00Z`) - Date.parse(`${day}T00:00:00Z`)) / 86_400_000);
+// 2.5.2 KTA-IADE (a): tek borç sırasının satır durumu haritasına (allEntryStates) devir kalemlerinin FATURA DURUMU Kalan'ını okuyan işlev bağlanır — haritanın KENDİSİNE alan
+// eklenmez (Map'in gizli sınıfı değişince sıcak okuyucular yavaşlıyordu; hız ölçümü). Çağıran: routes/invoices.mjs.
+const DEVIR_SIDE = new WeakMap();
+export function attachDevirSide(entries, read) {
+  if (entries && typeof read === "function") DEVIR_SIDE.set(entries, read);
+  return entries;
+}
 
 function hasDevirColumn(store) {
   return store.all("PRAGMA table_info(account_entries)").some(row => row.name === "devir_run");
@@ -56,9 +63,9 @@ export function devirOpenInvoiceItems(store, day, { entryStates, returns = false
   if (!rows.length) return [];
   const states = typeof entryStates === "function" ? entryStates() : entryStates;
   // 2.5.2 KTA-IADE (a) — S-KTAH-1 = A (devirli = devirsiz; karşı yönlü iki belge birbirini yalnız Mahsup Et ile kapatır): Kalan tek borç sırasının FATURA DURUMU geçişinden (devirsiz faturanın
-  // açığını veren geçiş — routes/invoices.mjs allEntryStates().devirSide); önceden NET geçişten (entries) okunuyordu: aynı carinin yeni yıldaki açık alış faturası devir satış kaleminin
+  // açığını veren geçiş — routes/invoices.mjs attachDevirSide); önceden NET geçişten (entries) okunuyordu: aynı carinin yeni yıldaki açık alış faturası devir satış kaleminin
   // Kalan'ını düşürüyordu (devirsiz 1.200 / devirli 600). Harita yoksa (eski çağıran) NET geçiş — bugünkü davranış.
-  const sideStates = states?.devirSide || null;
+  const sideStates = (states && DEVIR_SIDE.get(states)?.()) || null;
   const out = [];
   for (const row of rows) {
     const state = sideStates?.get ? sideStates.get(row.id) || null : states?.get ? states.get(row.id) : null;

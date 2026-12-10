@@ -167,6 +167,10 @@ export function withPosRefunds(input) {
 // Devir izi olmayan girdi AYNEN (aynı nesne) döner — devirsiz dosyada kuyruk DEĞİŞMEZ. Saf; satırların kopyası (cari defteri / ekstre satırları değişmez).
 const DEVIR_BASE_LINE = /^devir-(\d{4})-cari-.+-(borc-toplami|alacak-toplami|devir-bakiyesi)$/;
 const DEVIR_ITEM_LINE = /^devir-\d{4}-kalem-/;
+// 2.5.2 KTA-IADE (a): devir kalemlerinin FATURA DURUMU geçişindeki Kalan'ı (assemble) kuyruk sonucunun DIŞINDA tutulur — sonuca alan eklemek sıcak okuyucuların gizli sınıfını
+// değiştirir (hız ölçümü: devirsiz Alacak Yaşlandırma / Açık Faturalar yavaşladı). Okuyucu: devirSideOf(sonuç) → Map(satır kimliği → { side, remaining, covered }) ya da null.
+const DEVIR_SIDE = new WeakMap();
+export const devirSideOf = result => (result && DEVIR_SIDE.get(result)) || null;
 const DEVIR_INVOICE_ITEM = /^devir-\d{4}-kalem-inv:/;
 // K'de "Borçta Kalsın" ile kapanmış kartın taksit kalanları devirde taksit başına açık kalemdir (plan sınıfı 'kart-kalani', kimlik `devir-<yıl>-kalem-plan:<kart>:<taksit | rest>`); devirsiz dosyada
 // bu kalanlar kartın taksitlerinde durur (kapalı kart kuyruktan açık gibi gösterilir — S205). Ön geçiş kalemi karta geri taşır: kalem tutarsız, kartın açılışı o kadar az.
@@ -1568,8 +1572,8 @@ function assemble(input, side, net) {
   // kapatır"): DEVİR KALEMLERİNİN (`devir-<yıl>-kalem-…`) FATURA DURUMU geçişindeki ('side' — devirsiz faturanın açığını veren geçiş, yukarıdaki `out` ile aynı) Kalan'ı. Devirli Açık
   // Faturalar kalemin Kalan'ını buradan okur (lib/devir/open-items.mjs); `entries` (NET geçiş — karar (5): alış faturası satış borcuna uygulanır) okuyucuları için AYNEN kalır.
   // Kalan = kalemin geçişteki açığı + kapsayan Mevcut Borç kartının ödenmeyen payı (faturanın `open`'ı gibi; covered ayrıca). Sayılmayan alan: kuyruğun üst düzey alan listesi DEĞİŞMEZ
-  // (supheli-kuyruk-defter-250 alan bekçisi). YALNIZ devir kalemi olan caride kurulur (değer olarak; kapanış / tembel okuyucu YOK): ilk biçim (her carinin sonucuna 'side' geçişini tutan
-  // tembel okuyucu) devirsiz 100 bin veride Açık Faturalar'ı ~%15 yavaşlattı (hız ölçümü, kanıt ktaiade-hiz) — devirsiz dosyada alan hiç yok, okuyucu (routes/invoices.mjs) boş geçer.
+  // (supheli-kuyruk-defter-250 alan bekçisi). YALNIZ devir kalemi olan caride, hazır harita olarak ve sonucun DIŞINDA (DEVIR_SIDE; devirSideOf) kurulur: ilk biçim (her carinin
+  // sonucuna 'side' geçişini kapanışla tutan tembel okuyucu) devirsiz 100 bin veride Açık Faturalar'ı ~%15 yavaşlattı (hız ölçümü, kanıt ktaiade-hiz).
   let devirSide = null;
   for (const item of side.items) {
     const lineId = item.lineId;
@@ -1578,6 +1582,6 @@ function assemble(input, side, net) {
     const left = Math.max(0, item.left - (item.refundExcess || 0));
     (devirSide ||= new Map()).set(lineId, { side: item.sign > 0 ? "receivable" : "payable", remaining: tl(left + (cov?.left || 0)), covered: tl(cov?.left || 0) });
   }
-  if (devirSide) Object.defineProperty(result, "devirSide", { value: devirSide, enumerable: false });
+  if (devirSide) DEVIR_SIDE.set(result, devirSide);
   return result;
 }
