@@ -60,3 +60,5 @@
 16:28:35 BİTTİ s7d-e2e-uiux-a-243-UTC çıkış 0; ; [kanit] s7d-e2e-uiux-a-243-UTC: GEÇTİ · çıkış 0 · 51/51 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit c319431 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5; grup bellek 9754 / 13674 MB
 16:28:37 BAŞLA s7d-e2e-uiux-b-243-UTC (TZ=UTC) yük 1.93 2.21 2.11; grup bellek 9752 / 13674 MB
 16:29:20 BİTTİ s7d-e2e-uiux-b-243-UTC çıkış 0; ; [kanit] s7d-e2e-uiux-b-243-UTC: GEÇTİ · çıkış 0 · 58/58 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit c319431 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5; grup bellek 9034 / 13674 MB
+16:29:22 BAŞLA s7d-e2e-senaryo-kta-x-pos-devir-252-IST (TZ=Europe/Istanbul) yük 1.65 2.08 2.07; grup bellek 8831 / 13674 MB
+16:29:37 BİTTİ s7d-e2e-senaryo-kta-x-pos-devir-252-IST çıkış 0; ; [kanit] s7d-e2e-senaryo-kta-x-pos-devir-252-IST: GEÇTİ · çıkış 0 · 23/23 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit c319431 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23; grup bellek 8836 / 13674 MB
