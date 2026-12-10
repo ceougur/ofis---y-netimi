@@ -1,0 +1,32 @@
+{
+  "ad": "yk-kc37-muh-eski-Europe_Istanbul",
+  "komut": "python3 -I -B test/bagimsiz/muhasebe/test_model.py -k b17 -k s172 -k s137d -k BakimB16",
+  "commit": "fdc1f9dd8a696fc68edf11d1f5c3d8cb768ba1d0",
+  "dal": "HEAD",
+  "kirli": 12,
+  "izlenmeyen": 41,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T03:26:59.281Z",
+  "sure_sn": 7.1,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 30,
+    "gecen": 23,
+    "basarisiz": 7,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 7 başarısız, 0 iptal",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../root/destek-ortam/ana-yedek/yedek-ana/d2/yk-kc37/kanit/2026-12-10/yk-kc37-muh-eski-Europe_Istanbul.log",
+  "klasor": "/dev/shm/ana-yk/kc37-eski",
+  "ham_cikti_sha256": "96a31feb52721f0a1564958ad1cc40debe50cdb87d9ca4e852ff7eb4b4b5fd77",
+  "ham_cikti_bayt": 6070
+}
