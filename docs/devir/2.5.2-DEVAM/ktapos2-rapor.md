@@ -296,3 +296,7 @@ YOK — bu turda yeni para / kapama kuralı çıkmadı (S-KTAPOS-1 = B, S-KTAPOS
 - Yeni yıl stok miktarı / değeri / maliyeti ve kayıt tahsilatı toplamları devirsizle aynıdır (eski yılın satışı yeni yılda ikinci kez görünmez).
 - Kendi ≤K iadesi olan kısmi POS kaydı devri durdurmaz; satış ve iadesi yalnız bekleyen taksitleriyle taşınır.
 - Yeni yılda kısmi taşınmış kayda iadenin üst sınırı kaydın bütünüdür; ret iletisi satışın bütününü ve bütün önceki iadeleri yazar (devirsizle aynı).
+
+SÜRÜCÜ BAKIMINA GİRDİ (kâhin değil, `test/bagimsiz/muhasebe-surucu` — bu turda YAZILMAZ): sürücünün tahsilat eşlemesi her POS tahsilatını cari tahsilatı sanıyor; kaynak `kayit` (dosya
+tahsilatı) ve `stok` (stok satışı) POS tahsilatlarını programa yazamıyor (kc38 s187a RED #5 / #6 "kâhin kabul · program 404"). Bu yüzden kayıt / stok POS'unun devri sürücüde
+ÖLÇÜLEMEDİ; kanıtı yalnız `test/devir-ktapos2.test.mjs` (kabul) ve mutasyon. Ayrıca s165-b16-kdv-sirayla-mahsup'ta kâhin modeli koşu hatası (iki tarafta aynı) — kâhin bakımında.
