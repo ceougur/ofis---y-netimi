@@ -56,6 +56,38 @@
     }
    ],
    "raporlar": {
+    "af20": [
+     {
+      "fatura": "F0",
+      "kalan": 10000,
+      "tarih": "2026-12-15",
+      "vade": "2027-01-25"
+     }
+    ],
+    "af8": [
+     {
+      "fatura": "F0",
+      "kalan": 10000,
+      "tarih": "2026-12-15",
+      "vade": "2027-01-25"
+     }
+    ],
+    "ak20": [
+     {
+      "k": "odeme:PI1",
+      "kalan": 20000,
+      "tarih": "2027-01-08",
+      "tur": "odeme",
+      "vade": "2027-01-08"
+     },
+     {
+      "k": "fatura:F0",
+      "kalan": 10000,
+      "tarih": "2026-12-15",
+      "tur": "fatura",
+      "vade": "2027-01-25"
+     }
+    ],
     "devir": {
      "K": "2026-12-31",
      "acilis": {
@@ -161,6 +193,44 @@
       "120|C1": 10000,
       "590": -88000
      }
+    },
+    "g20": {
+     "cari": "C1",
+     "detay": [
+      {
+       "kalan": 20000,
+       "kalem": "odeme:PI1",
+       "vade": "2027-01-08"
+      }
+     ],
+     "gecikmis": 20000,
+     "supheli": 0,
+     "tarih": "2027-01-20"
+    },
+    "g26": {
+     "cari": "C1",
+     "detay": [
+      {
+       "kalan": 20000,
+       "kalem": "odeme:PI1",
+       "vade": "2027-01-08"
+      },
+      {
+       "kalan": 10000,
+       "kalem": "fatura:F0",
+       "vade": "2027-01-25"
+      }
+     ],
+     "gecikmis": 30000,
+     "supheli": 0,
+     "tarih": "2027-01-26"
+    },
+    "g8": {
+     "cari": "C1",
+     "detay": [],
+     "gecikmis": 0,
+     "supheli": 0,
+     "tarih": "2027-01-08"
     },
     "mz": {
      "ana": {
@@ -430,6 +500,38 @@
     }
    ],
    "raporlar": {
+    "af20": [
+     {
+      "fatura": "F0",
+      "kalan": 10000,
+      "tarih": "2026-12-15",
+      "vade": "2027-01-25"
+     }
+    ],
+    "af8": [
+     {
+      "fatura": "F0",
+      "kalan": 10000,
+      "tarih": "2026-12-15",
+      "vade": "2027-01-25"
+     }
+    ],
+    "ak20": [
+     {
+      "k": "odeme:PI1",
+      "kalan": 20000,
+      "tarih": "2027-01-08",
+      "tur": "odeme",
+      "vade": "2027-01-08"
+     },
+     {
+      "k": "fatura:F0",
+      "kalan": 10000,
+      "tarih": "2026-12-15",
+      "tur": "fatura",
+      "vade": "2027-01-25"
+     }
+    ],
     "devir": {
      "K": "2026-12-31",
      "acilis": {
@@ -535,6 +637,44 @@
       "120|C1": 10000,
       "590": -90000
      }
+    },
+    "g20": {
+     "cari": "C1",
+     "detay": [
+      {
+       "kalan": 20000,
+       "kalem": "odeme:PI1",
+       "vade": "2027-01-08"
+      }
+     ],
+     "gecikmis": 20000,
+     "supheli": 0,
+     "tarih": "2027-01-20"
+    },
+    "g26": {
+     "cari": "C1",
+     "detay": [
+      {
+       "kalan": 20000,
+       "kalem": "odeme:PI1",
+       "vade": "2027-01-08"
+      },
+      {
+       "kalan": 10000,
+       "kalem": "fatura:F0",
+       "vade": "2027-01-25"
+      }
+     ],
+     "gecikmis": 30000,
+     "supheli": 0,
+     "tarih": "2027-01-26"
+    },
+    "g8": {
+     "cari": "C1",
+     "detay": [],
+     "gecikmis": 0,
+     "supheli": 0,
+     "tarih": "2027-01-08"
     },
     "mz": {
      "ana": {

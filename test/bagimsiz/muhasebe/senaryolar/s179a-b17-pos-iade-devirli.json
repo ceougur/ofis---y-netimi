@@ -1,5 +1,5 @@
 {
- "aciklama": "Bakım 17 İ17-13: devredilmiş dönemdeki POS tahsilatının yeni yılda iadesi — defter sayıları devirsizle aynı (cari kalemleri KD3-1 (a) ile SUS).",
+ "aciklama": "Bakım 17 İ17-13 + bakım 18 İ18-1: devredilmiş dönemdeki POS tahsilatının yeni yılda iadesi — defter sayıları devirsizle aynı; iade ayrı borç kalemi (S-KC37-1 = B).",
  "ad": "s179a-b17-pos-iade-devirli",
  "bankalar": {
   "B1": {
@@ -42,6 +42,48 @@
  "dil": "muhasebe-kahin/1",
  "elle": {
   "A": {
+   "af20": [
+    {
+     "fatura": "F0",
+     "kalan": 10000,
+     "tarih": "2026-12-15",
+     "vade": "2027-01-25"
+    }
+   ],
+   "af8": [
+    {
+     "fatura": "F0",
+     "kalan": 10000,
+     "tarih": "2026-12-15",
+     "vade": "2027-01-25"
+    }
+   ],
+   "ak20": [
+    {
+     "k": "odeme:PI1",
+     "kalan": 20000,
+     "tarih": "2027-01-08",
+     "tur": "odeme",
+     "vade": "2027-01-08"
+    },
+    {
+     "k": "fatura:F0",
+     "kalan": 10000,
+     "tarih": "2026-12-15",
+     "tur": "fatura",
+     "vade": "2027-01-25"
+    }
+   ],
+   "g20/detay": [
+    {
+     "kalan": 20000,
+     "kalem": "odeme:PI1",
+     "vade": "2027-01-08"
+    }
+   ],
+   "g20/gecikmis": 20000,
+   "g26/gecikmis": 30000,
+   "g8/gecikmis": 0,
    "mz/satirlar/102.B1/bakiye": 58000,
    "mz/satirlar/108.POS1/bakiye": 0,
    "mz/satirlar/120|C1/bakiye": 30000,
@@ -51,6 +93,48 @@
    "mz5/satirlar/108.POS1/bakiye": 0
   },
   "KG6=B": {
+   "af20": [
+    {
+     "fatura": "F0",
+     "kalan": 10000,
+     "tarih": "2026-12-15",
+     "vade": "2027-01-25"
+    }
+   ],
+   "af8": [
+    {
+     "fatura": "F0",
+     "kalan": 10000,
+     "tarih": "2026-12-15",
+     "vade": "2027-01-25"
+    }
+   ],
+   "ak20": [
+    {
+     "k": "odeme:PI1",
+     "kalan": 20000,
+     "tarih": "2027-01-08",
+     "tur": "odeme",
+     "vade": "2027-01-08"
+    },
+    {
+     "k": "fatura:F0",
+     "kalan": 10000,
+     "tarih": "2026-12-15",
+     "tur": "fatura",
+     "vade": "2027-01-25"
+    }
+   ],
+   "g20/detay": [
+    {
+     "kalan": 20000,
+     "kalem": "odeme:PI1",
+     "vade": "2027-01-08"
+    }
+   ],
+   "g20/gecikmis": 20000,
+   "g26/gecikmis": 30000,
+   "g8/gecikmis": 0,
    "mz/satirlar/102.B1/bakiye": 58000,
    "mz/satirlar/108.POS1/bakiye": 0,
    "mz/satirlar/120|C1/bakiye": 30000,
@@ -130,6 +214,7 @@
   },
   {
    "cari": "C1",
+   "id": "PI1",
    "tahsilat": "P1",
    "tarih": "2027-01-08",
    "tur": "pos_iade",
@@ -140,6 +225,48 @@
    "bas": "2027-01-01",
    "rapor": "mizan",
    "son": "2027-01-31",
+   "tur": "rapor"
+  },
+  {
+   "ad": "af8",
+   "cari": "C1",
+   "rapor": "acik_faturalar",
+   "tarih": "2027-01-08",
+   "tur": "rapor"
+  },
+  {
+   "ad": "g8",
+   "cari": "C1",
+   "rapor": "gecikmis",
+   "tarih": "2027-01-08",
+   "tur": "rapor"
+  },
+  {
+   "ad": "af20",
+   "cari": "C1",
+   "rapor": "acik_faturalar",
+   "tarih": "2027-01-20",
+   "tur": "rapor"
+  },
+  {
+   "ad": "ak20",
+   "cari": "C1",
+   "rapor": "acik_kalemler",
+   "tarih": "2027-01-20",
+   "tur": "rapor"
+  },
+  {
+   "ad": "g20",
+   "cari": "C1",
+   "rapor": "gecikmis",
+   "tarih": "2027-01-20",
+   "tur": "rapor"
+  },
+  {
+   "ad": "g26",
+   "cari": "C1",
+   "rapor": "gecikmis",
+   "tarih": "2027-01-26",
    "tur": "rapor"
   }
  ],
