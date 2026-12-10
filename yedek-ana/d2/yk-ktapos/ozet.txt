@@ -8,3 +8,5 @@
 11:10:13 BİTTİ yk-ktapos-e2e-UTC çıkış 0; ; grup bellek 9878 / 13674 MB, failcnt 3779669
 11:10:15 BAŞLA yk-ktapos-eski-UTC (TZ=UTC) yük 6.25 6.24 6.02; grup bellek 9875 / 13674 MB, failcnt 3779669
 11:10:23 BİTTİ yk-ktapos-eski-UTC çıkış 1; # tests 39 # pass 1 # fail 6 # cancelled 32 # skipped 0 ; grup bellek 9577 / 13674 MB, failcnt 3779669
+11:10:25 BAŞLA yk-ktapos-eski-degisen-UTC (TZ=UTC) yük 5.98 6.18 6.00; grup bellek 9205 / 13674 MB, failcnt 3779669
+11:10:43 BİTTİ yk-ktapos-eski-degisen-UTC çıkış 1; # tests 30 # pass 29 # fail 1 # cancelled 0 # skipped 0 ; grup bellek 9520 / 13674 MB, failcnt 3779669
