@@ -1,0 +1,1303 @@
+TAP version 13
+# (node:23017) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D3 tur 4 — her neden üretilir ve dört alanı temiz (iç kod / İngilizce / alan adı / tablo adı yok)
+    # Subtest: bütün ön denetim maddeleri + bütün plan sorunları + bütün değişmezler + redler: dört alan, yasak kalıp yok, tablo adı yok, adımlar var
+    ok 1 - bütün ön denetim maddeleri + bütün plan sorunları + bütün değişmezler + redler: dört alan, yasak kalıp yok, tablo adı yok, adımlar var
+      ---
+      duration_ms: 54.970656
+      type: 'test'
+      ...
+    # Subtest: kâhin ↔ plan karşılaştırması §9'un EKSİK maddeleri tamam: plan sorunlarında adım adım + Ön İzleme'yi yeniden başlat; tutar yönüyle; modülün adı; şüphelide Şüpheli Alacaklar
+    ok 2 - kâhin ↔ plan karşılaştırması §9'un EKSİK maddeleri tamam: plan sorunlarında adım adım + Ön İzleme'yi yeniden başlat; tutar yönüyle; modülün adı; şüphelide Şüpheli Alacaklar
+      ---
+      duration_ms: 8.086273
+      type: 'test'
+      ...
+    # Subtest: KAYNAK TARAMASI: kaynaktaki her neden kodu üretildi; planın / okuyucunun her sorun türünün kendi iletisi var (varsayılana düşmez)
+    ok 3 - KAYNAK TARAMASI: kaynaktaki her neden kodu üretildi; planın / okuyucunun her sorun türünün kendi iletisi var (varsayılana düşmez)
+      ---
+      duration_ms: 16.81984
+      type: 'test'
+      ...
+    1..3
+ok 1 - D3 tur 4 — her neden üretilir ve dört alanı temiz (iç kod / İngilizce / alan adı / tablo adı yok)
+  ---
+  duration_ms: 87.006247
+  type: 'suite'
+  ...
+# (node:23023) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D3 tur 3 — (a)(b)(e) API verisiyle bütün durdurma nedenleri birlikte: dört alan, veriyle aynı değerler, kararlı sıra, Devir Raporu'nda iki başlık
+    # Subtest: (a) her DURDURUR nedeni dört alanlı; sayı / belge no / tarih veri tabanıyla aynı
+    ok 1 - (a) her DURDURUR nedeni dört alanlı; sayı / belge no / tarih veri tabanıyla aynı
+      ---
+      duration_ms: 12.056052
+      type: 'test'
+      ...
+    # Subtest: (a) UYARIR maddeleri de dört alanlı; uyarılar durdururla karışmaz
+    ok 2 - (a) UYARIR maddeleri de dört alanlı; uyarılar durdururla karışmaz
+      ---
+      duration_ms: 8.581696
+      type: 'test'
+      ...
+    # Subtest: (b) iki ön izleme: nedenler ve sıraları bayt bayt aynı
+    ok 3 - (b) iki ön izleme: nedenler ve sıraları bayt bayt aynı
+      ---
+      duration_ms: 0.16164
+      type: 'test'
+      ...
+    # Subtest: (e) Devir Raporu: 'Devri Durduran Nedenler' ve 'Uyarılar' ayrı başlıklar; ekran = Excel = PDF aynı cümleler
+    ok 4 - (e) Devir Raporu: 'Devri Durduran Nedenler' ve 'Uyarılar' ayrı başlıklar; ekran = Excel = PDF aynı cümleler
+      ---
+      duration_ms: 192.140174
+      type: 'test'
+      ...
+    1..4
+ok 2 - D3 tur 3 — (a)(b)(e) API verisiyle bütün durdurma nedenleri birlikte: dört alan, veriyle aynı değerler, kararlı sıra, Devir Raporu'nda iki başlık
+  ---
+  duration_ms: 3112.633042
+  type: 'suite'
+  ...
+# Subtest: D3 tur 3 — (a) Defter Mutabakatı (kural kancası; ön izlemenin aynı işlevi, iş parçacığısız)
+    # Subtest: Defter Mutabakatı DURDURUR (120 farkı 500,00 TL; dört alan)
+    ok 1 - Defter Mutabakatı DURDURUR (120 farkı 500,00 TL; dört alan)
+      ---
+      duration_ms: 0.588428
+      type: 'test'
+      ...
+    1..1
+ok 3 - D3 tur 3 — (a) Defter Mutabakatı (kural kancası; ön izlemenin aynı işlevi, iş parçacığısız)
+  ---
+  duration_ms: 844.571983
+  type: 'suite'
+  ...
+# Subtest: D3 tur 3 — (a) planın kendi sorunları (program tutarlı veride üretmez — OLGU düzeyinde, her sorun türü): cari adı, hesap, iki tutar
+    # Subtest: her plan sorunu ve değişmez dört alanlı; tutarlar sorundaki sayılarla aynı
+    ok 1 - her plan sorunu ve değişmez dört alanlı; tutarlar sorundaki sayılarla aynı
+      ---
+      duration_ms: 6.650155
+      type: 'test'
+      ...
+    1..1
+ok 4 - D3 tur 3 — (a) planın kendi sorunları (program tutarlı veride üretmez — OLGU düzeyinde, her sorun türü): cari adı, hesap, iki tutar
+  ---
+  duration_ms: 6.835463
+  type: 'suite'
+  ...
+# Subtest: D3 tur 3 — (a)(c) ön izleme reddi ve beklenmeyen hata: Türkçe dört alan + 'Verileriniz değişmedi.'; yalnız uyarı varken geçilebilir
+    # Subtest: (c) temiz şirket: DURDURUR yok, yalnız uyarı (Aralık mahsubu, 001) → geçilebilir
+    ok 1 - (c) temiz şirket: DURDURUR yok, yalnız uyarı (Aralık mahsubu, 001) → geçilebilir
+      ---
+      duration_ms: 445.931718
+      type: 'test'
+      ...
+    # Subtest: ret: 31.12 olmayan tarih / bu yıl / geçersiz seçenek → 400, kod makine alanında, ileti dört alanlı
+    ok 2 - ret: 31.12 olmayan tarih / bu yıl / geçersiz seçenek → 400, kod makine alanında, ileti dört alanlı
+      ---
+      duration_ms: 16.276535
+      type: 'test'
+      ...
+    # Subtest: beklenmeyen hata (okuyucunun okuduğu sütun yok — ham veri): Türkçe cümle + 'Verileriniz değişmedi.'; ham ileti yanıta girmez; veri aynı
+    ok 3 - beklenmeyen hata (okuyucunun okuduğu sütun yok — ham veri): Türkçe cümle + 'Verileriniz değişmedi.'; ham ileti yanıta girmez; veri aynı
+      ---
+      duration_ms: 525.596201
+      type: 'test'
+      ...
+    1..3
+ok 5 - D3 tur 3 — (a)(c) ön izleme reddi ve beklenmeyen hata: Türkçe dört alan + 'Verileriniz değişmedi.'; yalnız uyarı varken geçilebilir
+  ---
+  duration_ms: 1862.165474
+  type: 'suite'
+  ...
+# Subtest: D3 tur 3 — (d) kaynak tarayan denetim: durdurma / uyarı / ret yolu ileti yardımcısını atlayamaz (satır bölme /\\r?\\n/ — ders 27)
+    # Subtest: preflight.mjs: stop / warn listesine yalnız devirIletisi ya da problemIletisi girer; ham 'metin:' yok
+    ok 1 - preflight.mjs: stop / warn listesine yalnız devirIletisi ya da problemIletisi girer; ham 'metin:' yok
+      ---
+      duration_ms: 2.296155
+      type: 'test'
+      ...
+    # Subtest: routes/devir.mjs ön izleme bölümü: HttpError yalnız refuse() ile; başarısız işin iletisi ham hata iletisi değil
+    ok 2 - routes/devir.mjs ön izleme bölümü: HttpError yalnız refuse() ile; başarısız işin iletisi ham hata iletisi değil
+      ---
+      duration_ms: 1.691622
+      type: 'test'
+      ...
+    # Subtest: devir modüllerinde iletiler.mjs dışında seviye / metin nesnesi kurulmaz
+    ok 3 - devir modüllerinde iletiler.mjs dışında seviye / metin nesnesi kurulmaz
+      ---
+      duration_ms: 22.41125
+      type: 'test'
+      ...
+    # Subtest: iletiDenetimi yasak kalıpları yakalar (dişi)
+    ok 4 - iletiDenetimi yasak kalıpları yakalar (dişi)
+      ---
+      duration_ms: 0.49957
+      type: 'test'
+      ...
+    1..4
+ok 6 - D3 tur 3 — (d) kaynak tarayan denetim: durdurma / uyarı / ret yolu ileti yardımcısını atlayamaz (satır bölme /\\r?\\n/ — ders 27)
+  ---
+  duration_ms: 27.129233
+  type: 'suite'
+  ...
+# (node:23031) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4a TUR 6 — İş 4 (a): 'Hesabı Atanmamış Banka Bakiyesi Var' yalnız tanımı bulunamayan alt hesabın gerçeğini söyler
+    # Subtest: NE OLDU: kesim günü, alt hesaplar, yönlü tutar; 'POS' / 'Eski Hareketler' yok
+    ok 1 - NE OLDU: kesim günü, alt hesaplar, yönlü tutar; 'POS' / 'Eski Hareketler' yok
+      ---
+      duration_ms: 4.902764
+      type: 'test'
+      ...
+    # Subtest: NEDEN ve NE YAPMALI: tanım bulunamıyor; yeniden tanımlayıp bakiyeyi aktarın ya da kapatın; gidilecek yer Banka › Hesaplar
+    ok 2 - NEDEN ve NE YAPMALI: tanım bulunamıyor; yeniden tanımlayıp bakiyeyi aktarın ya da kapatın; gidilecek yer Banka › Hesaplar
+      ---
+      duration_ms: 7.673108
+      type: 'test'
+      ...
+    # Subtest: tek alt hesapta tekil cümle
+    ok 3 - tek alt hesapta tekil cümle
+      ---
+      duration_ms: 0.259704
+      type: 'test'
+      ...
+    1..3
+ok 7 - D4a TUR 6 — İş 4 (a): 'Hesabı Atanmamış Banka Bakiyesi Var' yalnız tanımı bulunamayan alt hesabın gerçeğini söyler
+  ---
+  duration_ms: 13.669997
+  type: 'suite'
+  ...
+# Subtest: D4a TUR 6 — İş 4 (b): 'Devir Denetimi Tutmadı' — ilk 3 fark (hesap, beklenen, bulunan); Mutabakat adımı yalnız canlıda kırmızı varsa
+    # Subtest: fark listesi: tutmayan değişmezlerin farkları sırayla (tutanınki yok)
+    ok 1 - fark listesi: tutmayan değişmezlerin farkları sırayla (tutanınki yok)
+      ---
+      duration_ms: 0.341216
+      type: 'test'
+      ...
+    # Subtest: canlı YEŞİL: NE OLDU'da ilk 3 fark (+ 've 1 fark daha'); Mutabakat Testi adımı YOK; gidilecek yer Devir Raporu
+    not ok 2 - canlı YEŞİL: NE OLDU'da ilk 3 fark (+ 've 1 fark daha'); Mutabakat Testi adımı YOK; gidilecek yer Devir Raporu
+      ---
+      duration_ms: 0.885753
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/kta2-eski/test/devir-d4a6-iletiler.test.mjs:57:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        The input did not match the regular expression /İlk 3 fark: 100 Kasa: beklenen borç yönünde 50,00 TL, bulunan borç yönünde 51,00 TL; 102\.01 Bankalar: beklenen borç yönünde 1\.200,00 TL, bulunan 0,00 TL; 336\.90 Diğer Çeşitli Borçlar: beklenen alacak yönünde 38\.675\.590,36 TL, bulunan 0,00 TL \(ve 1 fark daha\)/. Input:
+        
+        'Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Tek Borç Sırasına Bağlı Olmayan Hesaplar) ve Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı). İlk 3 fark: 100 Kasa: beklenen borç yönünde 50,00 TL, bulunan borç yönünde 51,00 TL; 102.01 Bankalar: beklenen borç yönünde 1.200,00 TL, bulunan borç yönünde 0,00 TL; 336.90 Diğer Çeşitli Borçlar: beklenen alacak yönünde 38.675.590,36 TL, bulunan borç yönünde 0,00 TL (ve 1 fark daha).'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: 'Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Tek Borç Sırasına Bağlı Olmayan Hesaplar) ve Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı). İlk 3 fark: 100 Kasa: beklenen borç yönünde 50,00 TL, bulunan borç yönünde 51,00 TL; 102.01 Bankalar: beklenen borç yönünde 1.200,00 TL, bulunan borç yönünde 0,00 TL; 336.90 Diğer Çeşitli Borçlar: beklenen alacak yönünde 38.675.590,36 TL, bulunan borç yönünde 0,00 TL (ve 1 fark daha).'
+      operator: 'match'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/kta2-eski/test/devir-d4a6-iletiler.test.mjs:59:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: canlı KIRMIZI: Mutabakat Testi adımı canlının kırmızı maddeleriyle; gidilecek yer Mutabakat Testi
+    not ok 3 - canlı KIRMIZI: Mutabakat Testi adımı canlının kırmızı maddeleriyle; gidilecek yer Mutabakat Testi
+      ---
+      duration_ms: 0.29434
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/kta2-eski/test/devir-d4a6-iletiler.test.mjs:66:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        The input did not match the regular expression /Fark: 336\.90 Diğer Çeşitli Borçlar: beklenen alacak yönünde 38\.675\.590,36 TL, bulunan 0,00 TL\.$/. Input:
+        
+        'Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı). Fark: 336.90 Diğer Çeşitli Borçlar: beklenen alacak yönünde 38.675.590,36 TL, bulunan borç yönünde 0,00 TL.'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: 'Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı). Fark: 336.90 Diğer Çeşitli Borçlar: beklenen alacak yönünde 38.675.590,36 TL, bulunan borç yönünde 0,00 TL.'
+      operator: 'match'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/kta2-eski/test/devir-d4a6-iletiler.test.mjs:68:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: canlı ÖLÇÜLEMEDİ (null): adım eskisi gibi (ders 4 — okunamayan 'yeşil' sayılmaz)
+    not ok 4 - canlı ÖLÇÜLEMEDİ (null): adım eskisi gibi (ders 4 — okunamayan 'yeşil' sayılmaz)
+      ---
+      duration_ms: 0.521991
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/kta2-eski/test/devir-d4a6-iletiler.test.mjs:77:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + "Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın."
+        - "Mutabakat Testi'ni çalıştırın; kırmızı madde varsa gösterdiği kayıtları düzeltin."
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: "Mutabakat Testi'ni çalıştırın; kırmızı madde varsa gösterdiği kayıtları düzeltin."
+      actual: "Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın."
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/kta2-eski/test/devir-d4a6-iletiler.test.mjs:79:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..4
+not ok 8 - D4a TUR 6 — İş 4 (b): 'Devir Denetimi Tutmadı' — ilk 3 fark (hesap, beklenen, bulunan); Mutabakat adımı yalnız canlıda kırmızı varsa
+  ---
+  duration_ms: 2.425483
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/kta2-eski/test/devir-d4a6-iletiler.test.mjs:39:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:23031) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23031) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# İLETİ {"baslik":"Devir Denetimi Tutmadı","neOldu":"Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Tek Borç Sırasına Bağlı Olmayan Hesaplar), Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı) ve Mutabakat Testi (Yeni Yıl). İlk 2 fark: 100 Kasa (Nakit): beklenen borç yönünde 50,00 TL, bulunan borç yönünde 51,00 TL; 519 Eşleştirilecek Açılış Bakiyeleri: beklenen borç yönünde 0,00 TL, bulunan alacak yönünde 1,00 TL.","neden":"Denetimi tutmayan devir arşivin ve yeni yılın bakiyelerini bozar; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil; fark devrin hesabında.","neYapmali":["Ön İzleme'yi yeniden başlatıp Devir Raporu'nu inceleyin.","Devir Raporu'nu (PDF) destek ekibine iletin; verilerinizde düzeltilecek kayıt görünmüyor."],"nereye":"Devir Raporu"}
+# Subtest: D4a TUR 6 — İş 4 (b): programın KENDİ takası değişmez tutmayınca (kopyada kasa açılışı bozuk; canlı yeşil) ileti farkı ve canlının yeşilini söyler
+    # Subtest: NE OLDU: 100 Kasa beklenen 50,00 / bulunan 51,00; Mutabakat Testi adımı yok; canlının Mutabakat'ı ölçüldü (kırmızısız)
+    ok 1 - NE OLDU: 100 Kasa beklenen 50,00 / bulunan 51,00; Mutabakat Testi adımı yok; canlının Mutabakat'ı ölçüldü (kırmızısız)
+      ---
+      duration_ms: 2858.131858
+      type: 'test'
+      ...
+# (node:23031) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: KURU KOŞU da aynı nedenle durur ('stopped', 'degismez'; 'done' DEĞİL)
+    ok 2 - KURU KOŞU da aynı nedenle durur ('stopped', 'degismez'; 'done' DEĞİL)
+      ---
+      duration_ms: 2212.150362
+      type: 'test'
+      ...
+    1..2
+ok 9 - D4a TUR 6 — İş 4 (b): programın KENDİ takası değişmez tutmayınca (kopyada kasa açılışı bozuk; canlı yeşil) ileti farkı ve canlının yeşilini söyler
+  ---
+  duration_ms: 5214.087141
+  type: 'suite'
+  ...
+# (node:23079) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4b tur 1 — durma yolları: canlı dosya aynen, kopyalar silinir, kip kapanır, neden açık Türkçe
+    # Subtest: ön izlemesiz ya da başka seçeneğin ön izlemesiyle: 409 Önce Ön İzleme Gerekli — bakım kipi açılmaz, yedek alınmaz
+    ok 1 - ön izlemesiz ya da başka seçeneğin ön izlemesiyle: 409 Önce Ön İzleme Gerekli — bakım kipi açılmaz, yedek alınmaz
+      ---
+      duration_ms: 487.234297
+      type: 'test'
+      ...
+    # Subtest: ön izlemeden SONRA kayıt girildi: 409 Ön İzlemeden Sonra Kayıt Girildi — başlamaz (uzman görüşü (2))
+    ok 2 - ön izlemeden SONRA kayıt girildi: 409 Ön İzlemeden Sonra Kayıt Girildi — başlamaz (uzman görüşü (2))
+      ---
+      duration_ms: 411.497557
+      type: 'test'
+      ...
+# (node:23079) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: bakımdaki şirket: 409 Şirket Bakımda; ikinci devir isteği (biri sürerken): 409 Başka Bir Devir Sürüyor
+    ok 3 - bakımdaki şirket: 409 Şirket Bakımda; ikinci devir isteği (biri sürerken): 409 Başka Bir Devir Sürüyor
+      ---
+      duration_ms: 2293.40308
+      type: 'test'
+      ...
+    # Subtest: kesme noktası "kip": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+    ok 4 - kesme noktası "kip": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+      ---
+      duration_ms: 643.859031
+      type: 'test'
+      ...
+# (node:23079) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kesme noktası "yedek": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+    ok 5 - kesme noktası "yedek": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+      ---
+      duration_ms: 572.617823
+      type: 'test'
+      ...
+# (node:23079) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kesme noktası "alan": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+    ok 6 - kesme noktası "alan": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+      ---
+      duration_ms: 678.19079
+      type: 'test'
+      ...
+    # Subtest: kesme noktası "kopya": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+    ok 7 - kesme noktası "kopya": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+      ---
+      duration_ms: 1073.444479
+      type: 'test'
+      ...
+    # Subtest: kesme noktası "plan": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+    ok 8 - kesme noktası "plan": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+      ---
+      duration_ms: 1258.396887
+      type: 'test'
+      ...
+    # Subtest: kesme noktası "arsiv": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+    ok 9 - kesme noktası "arsiv": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+      ---
+      duration_ms: 1046.554312
+      type: 'test'
+      ...
+    # Subtest: kesme noktası "yeni-yil": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+    ok 10 - kesme noktası "yeni-yil": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+      ---
+      duration_ms: 1494.542122
+      type: 'test'
+      ...
+# (node:23079) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kesme noktası "degismez": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+    ok 11 - kesme noktası "degismez": iş durur (Devir Yarıda Kesildi), canlı aynen, çalışma klasörü silindi, kip kapalı
+      ---
+      duration_ms: 1605.719993
+      type: 'test'
+      ...
+    # Subtest: boş alan denetimi (0 bayt): iş durur (disk-dolu), kopyalar silindi, canlı aynen
+    ok 12 - boş alan denetimi (0 bayt): iş durur (disk-dolu), kopyalar silindi, canlı aynen
+      ---
+      duration_ms: 817.776935
+      type: 'test'
+      ...
+# (node:23079) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kopya sırasında disk doldu: iş durur (disk-dolu), kopyalar silindi, canlı aynen
+    ok 13 - kopya sırasında disk doldu: iş durur (disk-dolu), kopyalar silindi, canlı aynen
+      ---
+      duration_ms: 1244.396493
+      type: 'test'
+      ...
+# (node:23079) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: arşiv kopyasında disk doldu: iş durur (disk-dolu), kopyalar silindi, canlı aynen
+    ok 14 - arşiv kopyasında disk doldu: iş durur (disk-dolu), kopyalar silindi, canlı aynen
+      ---
+      duration_ms: 1399.291016
+      type: 'test'
+      ...
+# (node:23079) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: yeni yıl budamasında disk doldu: iş durur (disk-dolu), kopyalar silindi, canlı aynen
+    ok 15 - yeni yıl budamasında disk doldu: iş durur (disk-dolu), kopyalar silindi, canlı aynen
+      ---
+      duration_ms: 1683.506259
+      type: 'test'
+      ...
+# (node:23079) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: değişmez tutmadı (yeni yılın kasa açılışı kopyada bozuldu): iş durur (degismez), kopyalar silindi, canlı aynen
+    ok 16 - değişmez tutmadı (yeni yılın kasa açılışı kopyada bozuldu): iş durur (degismez), kopyalar silindi, canlı aynen
+      ---
+      duration_ms: 1525.899092
+      type: 'test'
+      ...
+# (node:23079) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23079) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: değişmez tutmadı (arşivin kasa satırı kopyada bozuldu): iş durur (degismez), kopyalar silindi, canlı aynen
+    ok 17 - değişmez tutmadı (arşivin kasa satırı kopyada bozuldu): iş durur (degismez), kopyalar silindi, canlı aynen
+      ---
+      duration_ms: 1397.916648
+      type: 'test'
+      ...
+    1..17
+ok 10 - D4b tur 1 — durma yolları: canlı dosya aynen, kopyalar silinir, kip kapanır, neden açık Türkçe
+  ---
+  duration_ms: 21564.708817
+  type: 'suite'
+  ...
+# Subtest: D4b tur 1 — ön denetim DURDURUR: uygulayıcı BAŞLAMAZ (yedek yok, kip yok); önceki kesintiden kalan çalışma klasörü açılışta silinir
+    # Subtest: Açılış Olabilir onay bekleyen kayıt (S-2 = A): 409 Ön Denetim Devri Durdurdu + ön denetimin kendi iletisi; yedek alınmadı; canlı aynen
+    ok 1 - Açılış Olabilir onay bekleyen kayıt (S-2 = A): 409 Ön Denetim Devri Durdurdu + ön denetimin kendi iletisi; yedek alınmadı; canlı aynen
+      ---
+      duration_ms: 1454.511332
+      type: 'test'
+      ...
+    # Subtest: açılışta: devir-calisma/ altındaki yarım klasör (önceki kesinti) silinir — yalnız devir çalışma kimliği biçimindeki klasör; başka klasöre dokunulmaz
+    ok 2 - açılışta: devir-calisma/ altındaki yarım klasör (önceki kesinti) silinir — yalnız devir çalışma kimliği biçimindeki klasör; başka klasöre dokunulmaz
+      ---
+      duration_ms: 981.112639
+      type: 'test'
+      ...
+    1..2
+ok 11 - D4b tur 1 — ön denetim DURDURUR: uygulayıcı BAŞLAMAZ (yedek yok, kip yok); önceki kesintiden kalan çalışma klasörü açılışta silinir
+  ---
+  duration_ms: 2435.93521
+  type: 'suite'
+  ...
+# (node:23086) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4b tur 1 — tablo sınıflaması (şemadaki her tablo)
+    # Subtest: göçlerden sonraki şemanın HER tablosu planın sınıf listesinde ve uygulayıcının kuralında; kural yalnız bilinen değerlerle
+    ok 1 - göçlerden sonraki şemanın HER tablosu planın sınıf listesinde ve uygulayıcının kuralında; kural yalnız bilinen değerlerle
+      ---
+      duration_ms: 223.994871
+      type: 'test'
+      ...
+    # Subtest: ZORLAMA: şemaya kuralsız yeni tablo eklenince kırmızı (neden: tablonun adı kuralsız ve sınıfsız listede)
+    ok 2 - ZORLAMA: şemaya kuralsız yeni tablo eklenince kırmızı (neden: tablonun adı kuralsız ve sınıfsız listede)
+      ---
+      duration_ms: 211.099922
+      type: 'test'
+      ...
+    1..2
+ok 12 - D4b tur 1 — tablo sınıflaması (şemadaki her tablo)
+  ---
+  duration_ms: 435.821822
+  type: 'suite'
+  ...
+# Subtest: D4b tur 1 — arşivin KVKK / ortak katman hazırlığı (B-1, G8)
+    # Subtest: scrubArchive: WhatsApp iş satırında telefon / içerik / PDF adı boşalır, PDF tablosu boşalır, gönderim kaydında telefon ve metin boşalır; oturum ve mobil tabloları boşalır; satır sayıları (iz) kalır
+    ok 1 - scrubArchive: WhatsApp iş satırında telefon / içerik / PDF adı boşalır, PDF tablosu boşalır, gönderim kaydında telefon ve metin boşalır; oturum ve mobil tabloları boşalır; satır sayıları (iz) kalır
+      ---
+      duration_ms: 283.685413
+      type: 'test'
+      ...
+    1..1
+ok 13 - D4b tur 1 — arşivin KVKK / ortak katman hazırlığı (B-1, G8)
+  ---
+  duration_ms: 283.819318
+  type: 'suite'
+  ...
+# Subtest: D4b tur 1 — arşivde K'deki hâlin geri kurulması (100 bin satırlık eğitim verisinde ölçülen üç açık — rapor §7)
+    # Subtest: pruneArchive: K'den sonra kapatılan kart açık (kapanış günü programın tanımıyla: closed_at, eski kartta son güncelleme), K'den sonra kapanan tahsile verme bekleyen, K'den sonra ters kaydedilen ≤K banka işlemi etkin; K ve öncesinde kapanmış olan AYNEN
+    ok 1 - pruneArchive: K'den sonra kapatılan kart açık (kapanış günü programın tanımıyla: closed_at, eski kartta son güncelleme), K'den sonra kapanan tahsile verme bekleyen, K'den sonra ters kaydedilen ≤K banka işlemi etkin; K ve öncesinde kapanmış olan AYNEN
+      ---
+      duration_ms: 241.840527
+      type: 'test'
+      ...
+    # Subtest: writeOpenings (stok): planın yuvarlanmış birim maliyeti miktarla çarpılınca planın değerini vermiyorsa birim fiyat değer ÷ miktar — Ana Defter'in açılış değeri (miktar × birim, kuruşa) = plan
+    ok 2 - writeOpenings (stok): planın yuvarlanmış birim maliyeti miktarla çarpılınca planın değerini vermiyorsa birim fiyat değer ÷ miktar — Ana Defter'in açılış değeri (miktar × birim, kuruşa) = plan
+      ---
+      duration_ms: 237.304314
+      type: 'test'
+      ...
+    1..2
+ok 14 - D4b tur 1 — arşivde K'deki hâlin geri kurulması (100 bin satırlık eğitim verisinde ölçülen üç açık — rapor §7)
+  ---
+  duration_ms: 479.445227
+  type: 'suite'
+  ...
+# Subtest: D4b tur 1 — DEVİR NEDEN DURDU: uygulayıcının her nedeni dört alanlı, temiz
+    # Subtest: tablodaki HER kod üretilir (kaynak taraması: kod listesi = sınanan liste); dört alan, yasak kalıp yok, tablo adı yok, en az iki adım, güvence
+    not ok 1 - tablodaki HER kod üretilir (kaynak taraması: kod listesi = sınanan liste); dört alan, yasak kalıp yok, tablo adı yok, en az iki adım, güvence
+      ---
+      duration_ms: 1.274686
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/kta2-eski/test/devir-d4b1-sinif.test.mjs:142:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        yeni neden eklendiyse bu testte de üretilmeli
+        + actual - expected
+        ... Skipped lines
+        
+          [
+            'bakimda',
+            'beklenmeyen',
+            'degismez',
+            'devir-suruyor',
+        ...
+            'yazim-reddedildi',
+        -   'yenile-denetim'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'bakimda'
+        1: 'beklenmeyen'
+        2: 'degismez'
+        3: 'devir-suruyor'
+        4: 'disk-dolu'
+        5: 'kesinti'
+        6: 'on-denetim'
+        7: 'on-izleme-gerekli'
+        8: 'yazim-reddedildi'
+        9: 'yenile-denetim'
+      actual:
+        0: 'bakimda'
+        1: 'beklenmeyen'
+        2: 'degismez'
+        3: 'devir-suruyor'
+        4: 'disk-dolu'
+        5: 'kesinti'
+        6: 'on-denetim'
+        7: 'on-izleme-gerekli'
+        8: 'yazim-reddedildi'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/kta2-eski/test/devir-d4b1-sinif.test.mjs:144:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    1..1
+not ok 15 - D4b tur 1 — DEVİR NEDEN DURDU: uygulayıcının her nedeni dört alanlı, temiz
+  ---
+  duration_ms: 1.513834
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/kta2-eski/test/devir-d4b1-sinif.test.mjs:133:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: D4b tur 1 — dar işlevler (fiş defteri ve donmuş defter budaması)
+    # Subtest: pruneVouchersThrough keep 'after': ≤K fişler ve satırları gider, K+1 fişleri yazım sırasıyla kalır, izler BUDANMAZ, tetikleyiciler geri gelir; işlem dışında çağrılamaz
+    ok 1 - pruneVouchersThrough keep 'after': ≤K fişler ve satırları gider, K+1 fişleri yazım sırasıyla kalır, izler BUDANMAZ, tetikleyiciler geri gelir; işlem dışında çağrılamaz
+      ---
+      duration_ms: 253.831695
+      type: 'test'
+      ...
+    # Subtest: pruneVouchersThrough keep 'through' (arşiv): yalnız K ve öncesi kalır (K günü iki fiş dahil)
+    ok 2 - pruneVouchersThrough keep 'through' (arşiv): yalnız K ve öncesi kalır (K günü iki fiş dahil)
+      ---
+      duration_ms: 189.549569
+      type: 'test'
+      ...
+# (node:23086) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: pruneThrough: kilitli (K) dosyada donmuş satırlar ve koşular gider, kapsamı K olan tek satırsız koşu kalır; kilit izi tutar; açılış onarımı dokunmaz; tetikleyiciler geri gelir
+    ok 3 - pruneThrough: kilitli (K) dosyada donmuş satırlar ve koşular gider, kapsamı K olan tek satırsız koşu kalır; kilit izi tutar; açılış onarımı dokunmaz; tetikleyiciler geri gelir
+      ---
+      duration_ms: 1614.909245
+      type: 'test'
+      ...
+    1..3
+ok 16 - D4b tur 1 — dar işlevler (fiş defteri ve donmuş defter budaması)
+  ---
+  duration_ms: 2058.770444
+  type: 'suite'
+  ...
+# (node:23114) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23114) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23114) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4b tur 2 — 002 canlı takas (yeniden başlatma yok), iki şirkette yalnız seçilen
+    # Subtest: 002 devredilir: arşiv yerinde ve kayıtlı, canlı = doğrulanan yeni yıl kopyası (bayt bayt), devir.years, Devir Raporu kalıcı (plan ↔ ölçüm), denetim izi; 001 aynen; Mutabakat iki dosyada yeşil
+    ok 1 - 002 devredilir: arşiv yerinde ve kayıtlı, canlı = doğrulanan yeni yıl kopyası (bayt bayt), devir.years, Devir Raporu kalıcı (plan ↔ ölçüm), denetim izi; 001 aynen; Mutabakat iki dosyada yeşil
+      ---
+      duration_ms: 3176.121664
+      type: 'test'
+      ...
+    1..1
+ok 17 - D4b tur 2 — 002 canlı takas (yeniden başlatma yok), iki şirkette yalnız seçilen
+  ---
+  duration_ms: 3176.758707
+  type: 'suite'
+  ...
+# Subtest: D4b tur 2 — 001: hazırlık + yeniden başlatma (ortak katman canlıdan; kip yeniden başlatmaya kadar açık)
+    # Subtest: 001 devri: hazırlık + arşiv + kayıt yeniden başlatmadan ÖNCE; bekleyişte yazma 503 (dört alan), ortak katman yazımı açık; açılışta yeni yıl, kayıt, Mutabakat, iz; geri yükleme bildirimi yok
+    ok 1 - 001 devri: hazırlık + arşiv + kayıt yeniden başlatmadan ÖNCE; bekleyişte yazma 503 (dört alan), ortak katman yazımı açık; açılışta yeni yıl, kayıt, Mutabakat, iz; geri yükleme bildirimi yok
+      ---
+      duration_ms: 3106.642787
+      type: 'test'
+      ...
+    1..1
+ok 18 - D4b tur 2 — 001: hazırlık + yeniden başlatma (ortak katman canlıdan; kip yeniden başlatmaya kadar açık)
+  ---
+  duration_ms: 3106.803361
+  type: 'suite'
+  ...
+# (node:23114) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4b tur 2 — takas şartı ve başlatma redleri (canlı aynen)
+    # Subtest: değişmez kırmızıyken (kopyada kasa açılışı bozuk; K'de bankada tahsilde evrak da var) takas YAPILMAZ: Devir Denetimi Tutmadı, kopyalar silindi, arşiv / kayıt / hazırlık yok
+    not ok 1 - değişmez kırmızıyken (kopyada kasa açılışı bozuk; K'de bankada tahsilde evrak da var) takas YAPILMAZ: Devir Denetimi Tutmadı, kopyalar silindi, arşiv / kayıt / hazırlık yok
+      ---
+      duration_ms: 2132.317768
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/kta2-eski/test/devir-d4b2-takas.test.mjs:181:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        The input did not match the regular expression /^Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: /. Input:
+        
+        'Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Tek Borç Sırasına Bağlı Olmayan Hesaplar), Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı) ve Mutabakat Testi (Yeni Yıl). İlk 2 fark: 100 Kasa (Nakit): beklenen borç yönünde 50,00 TL, bulunan borç yönünde 51,00 TL; 519 Eşleştirilecek Açılış Bakiyeleri: beklenen borç yönünde 0,00 TL, bulunan alacak yönünde 1,00 TL.'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: 'Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Tek Borç Sırasına Bağlı Olmayan Hesaplar), Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı) ve Mutabakat Testi (Yeni Yıl). İlk 2 fark: 100 Kasa (Nakit): beklenen borç yönünde 50,00 TL, bulunan borç yönünde 51,00 TL; 519 Eşleştirilecek Açılış Bakiyeleri: beklenen borç yönünde 0,00 TL, bulunan alacak yönünde 1,00 TL.'
+      operator: 'match'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/kta2-eski/test/devir-d4b2-takas.test.mjs:202:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: başlatma: hesabı atanmamış 102.00 bakiyesi takası DURDURMAZ (S-D4B2-1 = A); 001'de bekleyen geri yükleme — 409, dört alan, yedek alınmaz, bakım açılmaz
+    ok 2 - başlatma: hesabı atanmamış 102.00 bakiyesi takası DURDURMAZ (S-D4B2-1 = A); 001'de bekleyen geri yükleme — 409, dört alan, yedek alınmaz, bakım açılmaz
+      ---
+      duration_ms: 3452.853016
+      type: 'test'
+      ...
+    1..2
+not ok 19 - D4b tur 2 — takas şartı ve başlatma redleri (canlı aynen)
+  ---
+  duration_ms: 5585.651612
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/kta2-eski/test/devir-d4b2-takas.test.mjs:172:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: D4b tur 2 — BM-D4B1 (1): K'den sonra ters kaydedilmiş ≤K fiş (ölçüldü → ön denetimin yeni DURDURUR maddesi)
+    # Subtest: Aralık fişi Ocak'ta ters kaydedildiyse devir (kuru koşu da, takas da) BAŞLAMAZ — 409, dört alanlı neden; Aralık içinde ters kaydedilen fiş devri durdurmaz
+    ok 1 - Aralık fişi Ocak'ta ters kaydedildiyse devir (kuru koşu da, takas da) BAŞLAMAZ — 409, dört alanlı neden; Aralık içinde ters kaydedilen fiş devri durdurmaz
+      ---
+      duration_ms: 1953.180507
+      type: 'test'
+      ...
+    1..1
+ok 20 - D4b tur 2 — BM-D4B1 (1): K'den sonra ters kaydedilmiş ≤K fiş (ölçüldü → ön denetimin yeni DURDURUR maddesi)
+  ---
+  duration_ms: 1953.492599
+  type: 'suite'
+  ...
+# (node:23114) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D4b tur 2 — aynı anda ikinci devir, bakımdaki şirket (dört alanlı ileti)
+    # Subtest: 002'nin takası sürerken: 001'e devir isteği 503 (bakım — ortak katman), 002'ye yazma 503 dört alan; bitince ikisi de serbest
+    ok 1 - 002'nin takası sürerken: 001'e devir isteği 503 (bakım — ortak katman), 002'ye yazma 503 dört alan; bitince ikisi de serbest
+      ---
+      duration_ms: 3005.151919
+      type: 'test'
+      ...
+    1..1
+ok 21 - D4b tur 2 — aynı anda ikinci devir, bakımdaki şirket (dört alanlı ileti)
+  ---
+  duration_ms: 3005.329603
+  type: 'suite'
+  ...
+# (node:23391) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D5 saf — sunucunun ileti kataloğu ekranda dört alanla
+    # Subtest: katalog boş değil (gerçek kurucular)
+    ok 1 - katalog boş değil (gerçek kurucular)
+      ---
+      duration_ms: 0.719082
+      type: 'test'
+      ...
+    # Subtest: Hesabı Atanmamış Banka Bakiyesi Var: dört alan, iç kod yok, Nereye bağlantı
+    ok 2 - Hesabı Atanmamış Banka Bakiyesi Var: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.510416
+      type: 'test'
+      ...
+    # Subtest: Bankaya Geçmemiş POS Tahsilatı Yeni Yıla Taşınamıyor: dört alan, iç kod yok, Nereye bağlantı
+    ok 3 - Bankaya Geçmemiş POS Tahsilatı Yeni Yıla Taşınamıyor: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.116061
+      type: 'test'
+      ...
+    # Subtest: Bekleyen Geri Yükleme Var: dört alan, iç kod yok, Nereye bağlantı
+    ok 4 - Bekleyen Geri Yükleme Var: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.120237
+      type: 'test'
+      ...
+    # Subtest: Açılışı Henüz Yazılamayan Kalem Var: dört alan, iç kod yok, Nereye bağlantı
+    ok 5 - Açılışı Henüz Yazılamayan Kalem Var: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.101693
+      type: 'test'
+      ...
+    # Subtest: Devir Dosyası Kullanımda: dört alan, iç kod yok, Nereye bağlantı
+    ok 6 - Devir Dosyası Kullanımda: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.089457
+      type: 'test'
+      ...
+    # Subtest: Devir Yerine Konurken Kesildi: dört alan, iç kod yok, Nereye bağlantı
+    ok 7 - Devir Yerine Konurken Kesildi: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.132067
+      type: 'test'
+      ...
+    # Subtest: Program Yeniden Başlatılacak: dört alan, iç kod yok, Nereye bağlantı
+    ok 8 - Program Yeniden Başlatılacak: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.133428
+      type: 'test'
+      ...
+    # Subtest: Arşiv Kaydı Diskten Tanındı: dört alan, iç kod yok, Nereye bağlantı
+    ok 9 - Arşiv Kaydı Diskten Tanındı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.13396
+      type: 'test'
+      ...
+    # Subtest: Devir Raporu Kaydedilemedi: dört alan, iç kod yok, Nereye bağlantı
+    ok 10 - Devir Raporu Kaydedilemedi: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.275101
+      type: 'test'
+      ...
+    # Subtest: Devir Program Açılırken Uygulanamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 11 - Devir Program Açılırken Uygulanamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.09941
+      type: 'test'
+      ...
+    # Subtest: Geri Alınacak Devir Yok: dört alan, iç kod yok, Nereye bağlantı
+    ok 12 - Geri Alınacak Devir Yok: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.064569
+      type: 'test'
+      ...
+    # Subtest: Yalnız Son Devir Geri Alınır: dört alan, iç kod yok, Nereye bağlantı
+    ok 13 - Yalnız Son Devir Geri Alınır: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.05528
+      type: 'test'
+      ...
+    # Subtest: Devir Kaydı Tutarsız: dört alan, iç kod yok, Nereye bağlantı
+    ok 14 - Devir Kaydı Tutarsız: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.060113
+      type: 'test'
+      ...
+    # Subtest: Devir Öncesi Yedek Bulunamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 15 - Devir Öncesi Yedek Bulunamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.054295
+      type: 'test'
+      ...
+    # Subtest: Devir Öncesi Yedek Bozuk: dört alan, iç kod yok, Nereye bağlantı
+    ok 16 - Devir Öncesi Yedek Bozuk: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.0513
+      type: 'test'
+      ...
+    # Subtest: Yedek Bu Devrin Değil: dört alan, iç kod yok, Nereye bağlantı
+    ok 17 - Yedek Bu Devrin Değil: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.050201
+      type: 'test'
+      ...
+    # Subtest: Onay Eksik: dört alan, iç kod yok, Nereye bağlantı
+    ok 18 - Onay Eksik: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.048002
+      type: 'test'
+      ...
+    # Subtest: Gerekçe Yazılmadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 19 - Gerekçe Yazılmadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.045077
+      type: 'test'
+      ...
+    # Subtest: Parola Doğrulanamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 20 - Parola Doğrulanamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.043253
+      type: 'test'
+      ...
+    # Subtest: Devirden Sonra Kayıt Girilmiş: dört alan, iç kod yok, Nereye bağlantı
+    ok 21 - Devirden Sonra Kayıt Girilmiş: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.051488
+      type: 'test'
+      ...
+    # Subtest: Başka Bir Devir İşlemi Sürüyor: dört alan, iç kod yok, Nereye bağlantı
+    ok 22 - Başka Bir Devir İşlemi Sürüyor: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.100476
+      type: 'test'
+      ...
+    # Subtest: Bekleyen Geri Yükleme Var: dört alan, iç kod yok, Nereye bağlantı
+    ok 23 - Bekleyen Geri Yükleme Var: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.06715
+      type: 'test'
+      ...
+    # Subtest: Geri Al Öncesi Yedek Alınamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 24 - Geri Al Öncesi Yedek Alınamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.055691
+      type: 'test'
+      ...
+    # Subtest: Diskte Yer Yok: dört alan, iç kod yok, Nereye bağlantı
+    ok 25 - Diskte Yer Yok: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.050121
+      type: 'test'
+      ...
+    # Subtest: Onaydan Sonra Kayıt Girildi: dört alan, iç kod yok, Nereye bağlantı
+    ok 26 - Onaydan Sonra Kayıt Girildi: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.049167
+      type: 'test'
+      ...
+    # Subtest: Dosya Kullanımda: dört alan, iç kod yok, Nereye bağlantı
+    ok 27 - Dosya Kullanımda: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.056277
+      type: 'test'
+      ...
+    # Subtest: Devri Geri Alma Yarıda Kesildi: dört alan, iç kod yok, Nereye bağlantı
+    ok 28 - Devri Geri Alma Yarıda Kesildi: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.049171
+      type: 'test'
+      ...
+    # Subtest: Devri Geri Alma Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 29 - Devri Geri Alma Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.049009
+      type: 'test'
+      ...
+    # Subtest: Devri Geri Alma Program Açılırken Uygulanamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 30 - Devri Geri Alma Program Açılırken Uygulanamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.050291
+      type: 'test'
+      ...
+    # Subtest: Program Yeniden Başlatılacak: dört alan, iç kod yok, Nereye bağlantı
+    ok 31 - Program Yeniden Başlatılacak: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.053017
+      type: 'test'
+      ...
+    # Subtest: Arşiv Klasörü Taşınamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 32 - Arşiv Klasörü Taşınamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.05032
+      type: 'test'
+      ...
+    # Subtest: Bazı Belgeler Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 33 - Bazı Belgeler Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 2.015049
+      type: 'test'
+      ...
+    # Subtest: Geri Alma Program Açılırken Tamamlanacak: dört alan, iç kod yok, Nereye bağlantı
+    ok 34 - Geri Alma Program Açılırken Tamamlanacak: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.07431
+      type: 'test'
+      ...
+    # Subtest: Önce Ön İzleme Gerekli: dört alan, iç kod yok, Nereye bağlantı
+    ok 35 - Önce Ön İzleme Gerekli: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.115473
+      type: 'test'
+      ...
+    # Subtest: Ön Denetim Devri Durdurdu: dört alan, iç kod yok, Nereye bağlantı
+    ok 36 - Ön Denetim Devri Durdurdu: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.055688
+      type: 'test'
+      ...
+    # Subtest: Başka Bir Devir Sürüyor: dört alan, iç kod yok, Nereye bağlantı
+    ok 37 - Başka Bir Devir Sürüyor: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.094308
+      type: 'test'
+      ...
+    # Subtest: Şirket Bakımda: dört alan, iç kod yok, Nereye bağlantı
+    ok 38 - Şirket Bakımda: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.048808
+      type: 'test'
+      ...
+    # Subtest: Diskte Yer Yok: dört alan, iç kod yok, Nereye bağlantı
+    ok 39 - Diskte Yer Yok: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.044869
+      type: 'test'
+      ...
+    # Subtest: Devir Denetimi Tutmadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 40 - Devir Denetimi Tutmadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.048152
+      type: 'test'
+      ...
+    # Subtest: Devir Yarıda Kesildi: dört alan, iç kod yok, Nereye bağlantı
+    ok 41 - Devir Yarıda Kesildi: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.040891
+      type: 'test'
+      ...
+    # Subtest: Açılış Kayıtları Yazılamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 42 - Açılış Kayıtları Yazılamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.040863
+      type: 'test'
+      ...
+    # Subtest: Devir Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 43 - Devir Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.528556
+      type: 'test'
+      ...
+    # Subtest: Şirket Bakımda: dört alan, iç kod yok, Nereye bağlantı
+    ok 44 - Şirket Bakımda: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.07294
+      type: 'test'
+      ...
+    # Subtest: Program Yeniden Başlatılmayı Bekliyor: dört alan, iç kod yok, Nereye bağlantı
+    ok 45 - Program Yeniden Başlatılmayı Bekliyor: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.093405
+      type: 'test'
+      ...
+    # Subtest: Son İşlem Tarihi Yıl Sonu Değil: dört alan, iç kod yok, Nereye bağlantı
+    ok 46 - Son İşlem Tarihi Yıl Sonu Değil: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.051407
+      type: 'test'
+      ...
+    # Subtest: Yıl Henüz Bitmedi: dört alan, iç kod yok, Nereye bağlantı
+    ok 47 - Yıl Henüz Bitmedi: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.044165
+      type: 'test'
+      ...
+    # Subtest: Cari Bakiye Tipi Seçilmedi: dört alan, iç kod yok, Nereye bağlantı
+    ok 48 - Cari Bakiye Tipi Seçilmedi: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.04092
+      type: 'test'
+      ...
+    # Subtest: Hesap Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 49 - Hesap Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.039963
+      type: 'test'
+      ...
+    # Subtest: Hesap Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+    ok 50 - Hesap Tamamlanamadı: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.038512
+      type: 'test'
+      ...
+    # Subtest: Ön İzlemeden Sonra Kayıt Girildi: dört alan, iç kod yok, Nereye bağlantı
+    ok 51 - Ön İzlemeden Sonra Kayıt Girildi: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.045113
+      type: 'test'
+      ...
+    # Subtest: KDV Mahsubu Yapılmamış Ay Var: dört alan, iç kod yok, Nereye bağlantı
+    ok 52 - KDV Mahsubu Yapılmamış Ay Var: dört alan, iç kod yok, Nereye bağlantı
+      ---
+      duration_ms: 0.051938
+      type: 'test'
+      ...
+    # Subtest: DEVIR_TARGETS'in her hedefi istemcide eşlenmiş (bağlantısız Nereye kalmaz)
+    ok 53 - DEVIR_TARGETS'in her hedefi istemcide eşlenmiş (bağlantısız Nereye kalmaz)
+      ---
+      duration_ms: 0.480819
+      type: 'test'
+      ...
+    # Subtest: ana ekran hedefinin adresi /?devirGit, yönetim hedefi /admin.html\#sekme, sihirbaz adressiz
+    ok 54 - ana ekran hedefinin adresi /?devirGit, yönetim hedefi /admin.html\#sekme, sihirbaz adressiz
+      ---
+      duration_ms: 0.170782
+      type: 'test'
+      ...
+    # Subtest: bilinmeyen hedef bağlantısız ekran adı; dört alansız ileti sunucunun cümlesi; boşsa Türkçe genel cümle
+    ok 55 - bilinmeyen hedef bağlantısız ekran adı; dört alansız ileti sunucunun cümlesi; boşsa Türkçe genel cümle
+      ---
+      duration_ms: 0.119018
+      type: 'test'
+      ...
+    # Subtest: nedenler ve uyarılar iki ayrı başlık, sayılarıyla; hepsi birlikte
+    ok 56 - nedenler ve uyarılar iki ayrı başlık, sayılarıyla; hepsi birlikte
+      ---
+      duration_ms: 0.485844
+      type: 'test'
+      ...
+    # Subtest: hata yanıtından nedenler: ileti.nedenler > nedenler > tek ileti > ileti metni
+    ok 57 - hata yanıtından nedenler: ileti.nedenler > nedenler > tek ileti > ileti metni
+      ---
+      duration_ms: 0.211814
+      type: 'test'
+      ...
+    1..57
+ok 22 - D5 saf — sunucunun ileti kataloğu ekranda dört alanla
+  ---
+  duration_ms: 9.890431
+  type: 'suite'
+  ...
+# Subtest: D5 saf — adımlar ve İleri düğmesi
+    # Subtest: Başlangıç: yıl seçilmeden kapalı
+    ok 1 - Başlangıç: yıl seçilmeden kapalı
+      ---
+      duration_ms: 0.215979
+      type: 'test'
+      ...
+    # Subtest: Ön Denetim: sürerken / hatalıyken / 1 neden varken kapalı, nedeni ayrı cümle; neden yoksa açık
+    ok 2 - Ön Denetim: sürerken / hatalıyken / 1 neden varken kapalı, nedeni ayrı cümle; neden yoksa açık
+      ---
+      duration_ms: 0.152322
+      type: 'test'
+      ...
+    # Subtest: Seçenekler: Cari Bakiye Tipi seçilmeden kapalı; Ön İzleme: Denetle sürerken kapalı
+    ok 3 - Seçenekler: Cari Bakiye Tipi seçilmeden kapalı; Ön İzleme: Denetle sürerken kapalı
+      ---
+      duration_ms: 0.050501
+      type: 'test'
+      ...
+    # Subtest: Onay: kutudaki kod şirket koduyla aynı değilse kapalı; aynıysa ön denetim koşulu yine geçerli
+    ok 4 - Onay: kutudaki kod şirket koduyla aynı değilse kapalı; aynıysa ön denetim koşulu yine geçerli
+      ---
+      duration_ms: 0.093586
+      type: 'test'
+      ...
+    # Subtest: devredilecek yıllar: son arşivden sonraki geçmiş yıl sonları, en çok üç, en yenisi önce
+    ok 5 - devredilecek yıllar: son arşivden sonraki geçmiş yıl sonları, en çok üç, en yenisi önce
+      ---
+      duration_ms: 0.102453
+      type: 'test'
+      ...
+    # Subtest: adım adları yazım düzeninde ve beş adım
+    ok 6 - adım adları yazım düzeninde ve beş adım
+      ---
+      duration_ms: 0.040978
+      type: 'test'
+      ...
+    # Subtest: aşama adları: bilinen aşama Türkçe, bilinmeyen genel cümle (iç ad ekrana çıkmaz); oran artan
+    ok 7 - aşama adları: bilinen aşama Türkçe, bilinmeyen genel cümle (iç ad ekrana çıkmaz); oran artan
+      ---
+      duration_ms: 0.170375
+      type: 'test'
+      ...
+    # Subtest: yoklama: görünür sekmede 1 sn, gizli sekmede 5 sn
+    ok 8 - yoklama: görünür sekmede 1 sn, gizli sekmede 5 sn
+      ---
+      duration_ms: 0.084015
+      type: 'test'
+      ...
+    1..8
+ok 23 - D5 saf — adımlar ve İleri düğmesi
+  ---
+  duration_ms: 1.020035
+  type: 'suite'
+  ...
+# Subtest: D5 saf — 'bu dönem arşivde' notu (K = 31.12.2026)
+    # Subtest: devirsiz dosyada ve arşiv kipinde hiç not yok
+    ok 1 - devirsiz dosyada ve arşiv kipinde hiç not yok
+      ---
+      duration_ms: 0.13772
+      type: 'test'
+      ...
+    # Subtest: dönemin başı K'den sonra → not yok; K'nin kendisi → not var (K dahil)
+    ok 2 - dönemin başı K'den sonra → not yok; K'nin kendisi → not var (K dahil)
+      ---
+      duration_ms: 0.07248
+      type: 'test'
+      ...
+    # Subtest: dönemin tamamı K ve öncesi → 'hareketleri arşivde' cümlesi
+    ok 3 - dönemin tamamı K ve öncesi → 'hareketleri arşivde' cümlesi
+      ---
+      duration_ms: 0.064902
+      type: 'test'
+      ...
+    # Subtest: K'yi aşan dönem → kısmi cümle (yalnız devir açılışı görünür)
+    ok 4 - K'yi aşan dönem → kısmi cümle (yalnız devir açılışı görünür)
+      ---
+      duration_ms: 0.046489
+      type: 'test'
+      ...
+    # Subtest: iki arşiv varken dönemin yılının arşivi (2025 dönemi → 2025 arşivi), Tümü → son arşiv
+    ok 5 - iki arşiv varken dönemin yılının arşivi (2025 dönemi → 2025 arşivi), Tümü → son arşiv
+      ---
+      duration_ms: 0.080294
+      type: 'test'
+      ...
+    1..5
+ok 24 - D5 saf — 'bu dönem arşivde' notu (K = 31.12.2026)
+  ---
+  duration_ms: 0.461631
+  type: 'suite'
+  ...
+# Subtest: D5 saf — Devri Geri Al düğmesi
+    # Subtest: nedenler varken kapalı
+    ok 1 - nedenler varken kapalı
+      ---
+      duration_ms: 0.1296
+      type: 'test'
+      ...
+    # Subtest: kod, GERİ AL (Türkçe büyük harf), parola, gerekçe sırayla istenir
+    ok 2 - kod, GERİ AL (Türkçe büyük harf), parola, gerekçe sırayla istenir
+      ---
+      duration_ms: 0.087115
+      type: 'test'
+      ...
+    # Subtest: devirden sonra kayıt varsa ikinci onay (sayısıyla); yoksa istenmez
+    ok 3 - devirden sonra kayıt varsa ikinci onay (sayısıyla); yoksa istenmez
+      ---
+      duration_ms: 0.102262
+      type: 'test'
+      ...
+    1..3
+ok 25 - D5 saf — Devri Geri Al düğmesi
+  ---
+  duration_ms: 0.366789
+  type: 'suite'
+  ...
+# Subtest: D5 saf — Devir Raporu tablosu (ekran = PDF = Excel satırları)
+    # Subtest: her satır ve hücre ekranda, sıra aynı; uzun hücre kendi kaydırılabilir kutusunda; TOPLAM satırı işaretli
+    ok 1 - her satır ve hücre ekranda, sıra aynı; uzun hücre kendi kaydırılabilir kutusunda; TOPLAM satırı işaretli
+      ---
+      duration_ms: 1.992
+      type: 'test'
+      ...
+    # Subtest: rapor yoksa Türkçe cümle
+    ok 2 - rapor yoksa Türkçe cümle
+      ---
+      duration_ms: 0.103717
+      type: 'test'
+      ...
+    1..2
+ok 26 - D5 saf — Devir Raporu tablosu (ekran = PDF = Excel satırları)
+  ---
+  duration_ms: 2.154209
+  type: 'suite'
+  ...
+# Subtest: D5 — arşiv kipinin istek adresi (hof-core.js HOF.apiUrl)
+    # Subtest: arşivsiz pencerede adres eskisi gibi (şirket parametresi yoksa dokunulmaz)
+    ok 1 - arşivsiz pencerede adres eskisi gibi (şirket parametresi yoksa dokunulmaz)
+      ---
+      duration_ms: 1.260997
+      type: 'test'
+      ...
+    # Subtest: /?arsiv=2026 → her şirket isteğine hofArchive=2026; ortak yollara değil; yetki okuma listesine iner
+    ok 2 - /?arsiv=2026 → her şirket isteğine hofArchive=2026; ortak yollara değil; yetki okuma listesine iner
+      ---
+      duration_ms: 0.609093
+      type: 'test'
+      ...
+    # Subtest: geçersiz yıl ya da Yönetim sayfası → arşiv kipi yok
+    ok 3 - geçersiz yıl ya da Yönetim sayfası → arşiv kipi yok
+      ---
+      duration_ms: 1.047726
+      type: 'test'
+      ...
+    # Subtest: arşivde arşive giden yanıtların yazma bayrakları false (okuma bayrağı ve ortak yol yanıtı aynen); arşivsiz pencerede yanıt hiç değişmez
+    ok 4 - arşivde arşive giden yanıtların yazma bayrakları false (okuma bayrağı ve ortak yol yanıtı aynen); arşivsiz pencerede yanıt hiç değişmez
+      ---
+      duration_ms: 0.931459
+      type: 'test'
+      ...
+    # Subtest: arşivin okuma yetkileri sunucunun yetki listesinde var ve hiçbiri yazma yetkisi değil
+    ok 5 - arşivin okuma yetkileri sunucunun yetki listesinde var ve hiçbiri yazma yetkisi değil
+      ---
+      duration_ms: 0.560629
+      type: 'test'
+      ...
+    1..5
+ok 27 - D5 — arşiv kipinin istek adresi (hof-core.js HOF.apiUrl)
+  ---
+  duration_ms: 4.523578
+  type: 'suite'
+  ...
+# (node:23400) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.0 TEK ADAY HIZ (t3hiz): şüpheli ↔ kuyruk ayırıcısının ön denetimi, kuyruk girdisinin sorgu planları ve işlem dışı belleği — davranış AYNEN
+    # Subtest: H1 + H2: aday cari kümesi ve kuyruk girdisi (her cari) ESKİ sorgu / gövdeyle aynı — harita sırası dahil, iki şirkette
+    not ok 1 - H1 + H2: aday cari kümesi ve kuyruk girdisi (her cari) ESKİ sorgu / gövdeyle aynı — harita sırası dahil, iki şirkette
+      ---
+      duration_ms: 3515.910629
+      type: 'test'
+      location: '/root/destek-ortam/ana-yk/kta2-eski/test/t3hiz-esdegerlik-250.test.mjs:265:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        kuyruk girdisi eski gövdeyle aynı (sıra dahil): account-f1ca04f3-e1eb-4e9e-92f3-df8863eb1521
+        + actual - expected
+        
+        + '{"lines":[{"id":"aentry-2a906fca-8c21-4755-bb19-bdf763e6514b","origin":"invoice","kind":"debt","date":"2025-12-25","at":"2026-10-20T09:03:00.000Z","label":"Fatura","sourceId":"invoice-972a0ffe-3863-49d4-a173-216b1d1df1aa","invoiceId":"","doubtfulSkip":false,"doubtfulNormal":false,"method":"","note":"Satış Faturası FIS2025000000001","receiptNo":null,"debit":1000,"credit":0,"balance":1000},{"id":"aentry-26ecffbb-6bd4-45d2-9268-06f9e844b518","origin":"invoice","kind":"debt","date":"2025-12-27","at":"2026-10-20T09:05:00.000Z","label":"Fatura","sourceId":"invoice-39c034fc-c1dc-4bf3-a907-9222b0da3c91","invoiceId":"","doubtfulSkip":false,"doubtfulNormal":false,"method":"","note":"Satış Faturası FIS2025000000002","receiptNo":null,"debit":500,"credit":0,"balance":1500},{"id":"aentry-50473764-dd54-46a2-a3af-9412a873d7e2","origin":"account","kind":"in","date":"2025-12-28","at":"2026-10-20T09:06:00.000Z","label":"Tahsilat","sourceId":"","invoiceId":"","doubtfulSkip":false,"doubtfulNormal":false,"method":"cash","note":"","receiptNo":1,"debit":0,"credit":400,"balance":1100},{"id":"aentry-ff7e3b5d-bb41-4add-984f-c13e095bf0c2","origin":"account","kind":"in","date":"2025-12-29","at":"2026-10-20T09:07:00.000Z","label":"Tahsilat","sourceId":"","invoiceId":"invoice-39c034fc-c1dc-4bf3-a907-9222b0da3c91","doubtfulSkip":false,"doubtfulNormal":false,"method":"cash","note":"","receiptNo":2,"debit":0,"credit":300,"balance":800},{"id":"aentry-511b1f13-cc23-41ca-a639-41ebdf6c360f","origin":"cheque","kind":"credit","date":"2025-12-30","at":"2026-10-20T09:08:00.000Z","label":"Çek / Senet","sourceId":"cheque-ab44fbec-c558-4bca-b66f-b437593729ec","invoiceId":"","doubtfulSkip":false,"doubtfulNormal":false,"method":"","note":"Çek alındı · No T3H001-2 · Akbank · vade 19.12.2026","receiptNo":null,"debit":0,"credit":200,"balance":600},{"id":"aentry-78ec76be-f03d-4279-a019-42a883e56305","origin":"account","kind":"in","date":"2025-12-31","at":"2026-10-20T09:09:00.000Z","label":"Tahsilat","sourceId":"","invoiceId":"","doubtfulSkip":false,"doubtfulNormal":false,"method":"cash","note":"","receiptNo":3,"debit":0,"credit":100,"balance":500}],"invoices":[{"id":"invoice-972a0ffe-3863-49d4-a173-216b1d1df1aa","kind":"sale","status":"issued","payable":1000,"originalId":"","dueDate":"2025-12-25","planId":"","issuedAt":"2026-10-20T09:03:00.000Z","coverCuts":null,"editCuts":null},{"id":"invoice-39c034fc-c1dc-4bf3-a907-9222b0da3c91","kind":"sale","status":"issued","payable":500,"originalId":"","dueDate":"2025-12-27","planId":"","issuedAt":"2026-10-20T09:05:00.000Z","coverCuts":null,"editCuts":null}],"links":{"[Map]":[["aentry-ff7e3b5d-bb41-4add-984f-c13e095bf0c2","invoice-39c034fc-c1dc-4bf3-a907-9222b0da3c91"],["aentry-511b1f13-cc23-41ca-a639-41ebdf6c360f","invoice-972a0ffe-3863-49d4-a173-216b1d1df1aa"]]},"chequeEvents":{"[Map]":[["aentry-511b1f13-cc23-41ca-a639-41ebdf6c360f","receive"]]},"reversals":{"[Map]":[]},"offsets":[],"today":"2026-10-20"}'
+        - '{"lines":[{"id":"aentry-2a906fca-8c21-4755-bb19-bdf763e6514b","origin":"invoice","kind":"debt","date":"2025-12-25","at":"2026-10-20T09:03:00.000Z","label":"Fatura","sourceId":"invoice-972a0ffe-3863-49d4-a173-216b1d1df1aa","invoiceId":"","doubtfulSkip":false,"doubtfulNormal":false,"method":"","note":"Satış Faturası FIS2025000000001","receiptNo":null,"debit":1000,"credit":0,"balance":1000},{"id":"aentry-26ecffbb-6bd4-45d2-9268-06f9e844b518","origin":"invoice","kind":"debt","date":"2025-12-27","at":"2026-10-20T09:05:00.000Z","label":"Fatura","sourceId":"invoice-39c034fc-c1dc-4bf3-a907-9222b0da3c91","invoiceId":"","doubtfulSkip":false,"doubtfulNormal":false,"method":"","note":"Satış Faturası FIS2025000000002","receiptNo":null,"debit":500,"credit":0,"balance":1500},{"id":"aentry-50473764-dd54-46a2-a3af-9412a873d7e2","origin":"account","kind":"in","date":"2025-12-28","at":"2026-10-20T09:06:00.000Z","label":"Tahsilat","sourceId":"","invoiceId":"","doubtfulSkip":false,"doubtfulNormal":false,"method":"cash","note":"","receiptNo":1,"debit":0,"credit":400,"balance":1100},{"id":"aentry-ff7e3b5d-bb41-4add-984f-c13e095bf0c2","origin":"account","kind":"in","date":"2025-12-29","at":"2026-10-20T09:07:00.000Z","label":"Tahsilat","sourceId":"","invoiceId":"invoice-39c034fc-c1dc-4bf3-a907-9222b0da3c91","doubtfulSkip":false,"doubtfulNormal":false,"method":"cash","note":"","receiptNo":2,"debit":0,"credit":300,"balance":800},{"id":"aentry-511b1f13-cc23-41ca-a639-41ebdf6c360f","origin":"cheque","kind":"credit","date":"2025-12-30","at":"2026-10-20T09:08:00.000Z","label":"Çek / Senet","sourceId":"cheque-ab44fbec-c558-4bca-b66f-b437593729ec","invoiceId":"","doubtfulSkip":false,"doubtfulNormal":false,"method":"","note":"Çek alındı · No T3H001-2 · Akbank · vade 19.12.2026","receiptNo":null,"debit":0,"credit":200,"balance":600},{"id":"aentry-78ec76be-f03d-4279-a019-42a883e56305","origin":"account","kind":"in","date":"2025-12-31","at":"2026-10-20T09:09:00.000Z","label":"Tahsilat","sourceId":"","invoiceId":"","doubtfulSkip":false,"doubtfulNormal":false,"method":"cash","note":"","receiptNo":3,"debit":0,"credit":100,"balance":500}],"invoices":[{"id":"invoice-972a0ffe-3863-49d4-a173-216b1d1df1aa","kind":"sale","status":"issued","payable":1000,"originalId":"","dueDate":"2025-12-25","planId":"","issuedAt":"2026-10-20T09:03:00.000Z","coverCuts":null,"editCuts":null,"lockMark":null},{"id":"invoice-39c034fc-c1dc-4bf3-a907-9222b0da3c91","kind":"sale","status":"issued","payable":500,"originalId":"","dueDate":"2025-12-27","planId":"","issuedAt":"2026-10-20T09:05:00.000Z","coverCuts":null,"editCuts":null,"lockMark":null}],"links":{"[Map]":[["aentry-ff7e3b5d-bb41-4add-984f-c13e095bf0c2","invoice-39c034fc-c1dc-4bf3-a907-9222b0da3c91"],["aentry-511b1f13-cc23-41ca-a639-41ebdf6c360f","invoice-972a0ffe-3863-49d4-a173-216b1d1df1aa"]]},"chequeEvents":{"[Map]":[["aentry-511b1f13-cc23-41ca-a639-41ebdf6c360f","receive"]]},"reversals":{"[Map]":[]},"offsets":[],"today":"2026-10-20"}'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: '{"lines":[{"id":"aentry-2a906fca-8c21-4755-bb19-bdf763e6514b","origin":"invoice","kind":"debt","date":"2025-12-25","at":"2026-10-20T09:03:00.000Z","label":"Fatura","sourceId":"invoice-972a0ffe-3863-49d4-a173-216b1d1df1aa","invoiceId":"","doubtfulSkip":false,"doubtfulNormal":false,"method":"","note":"Satış Faturası FIS2025000000001","receiptNo":null,"debit":1000,"credit":0,"balance":1000},{"id":"aentry-26ecffbb-6bd4-45d2-9268-06f9e844b518","origin":"invoice","kind":"debt","date":"2025-12-27","at":"2026-10-20T09:05:00.000Z","label":"Fatura","sourceId":"invoice-39c034fc-c1dc-4bf3-a907-9222b0da3c91","invoiceId":"","doubtfulSkip":false,"doubtfulNormal":false,"method":"","note":"Satış Faturası FIS2025000000002","receiptNo":null,"debit":500,"credit":0,"balance":1500},{"id":"aentry-50473764-dd54-46a2-a3af-9412a873d7e2","origin":"account","kind":"in","date":"2025-12-28","at":"2026-10-20T09:06:00.000Z","label":"Tahsilat","sourceId":"","invoiceId":"","doubtfulSkip":false,"doubtfulNormal":false,"method":"cash","note":"","receiptNo":1,"debit":0,"credit":400,"balance":1100},{"id":"aentry-ff7e3b5d-bb41-4add-984f-c13e095bf0c2","origin":"account","kind":"in","date":"2025-12-29","at":"2026-10-20T09:07:00.000Z","label":"Tahsilat","sourceId":"","invoiceId":"invoice-39c034fc-c1dc-4bf3-a907-9222b0da3c91","doubtfulSkip":false,"doubtfulNormal":false,"method":"cash","note":"","receiptNo":2,"debit":0,"credit":300,"balance":800},{"id":"aentry-511b1f13-cc23-41ca-a639-41ebdf6c360f","origin":"cheque","kind":"credit","date":"2025-12-30","at":"2026-10-20T09:08:00.000Z","label":"Çek / Senet","sourceId":"cheque-ab44fbec-c558-4bca-b66f-b437593729ec","invoiceId":"","doubtfulSkip":false,"doubtfulNormal":false,"method":"","note":"Çek alındı · No T3H001-2 · Akbank · vade 19.12.2026","receiptNo":null,"debit":0,"credit":200,"balance":600},{"id":"aentry-78ec76be-f03d-4279-a019-42a883e56305","origin":"account","kind":"in","date":"2025-12-31","at":"2026-10-20T09:09:00.000Z","label":"Tahsilat","sourceId":"","invoiceId":"","doubtfulSkip":false,"doubtfulNormal":false,"method":"cash","note":"","receiptNo":3,"debit":0,"credit":100,"balance":500}],"invoices":[{"id":"invoice-972a0ffe-3863-49d4-a173-216b1d1df1aa","kind":"sale","status":"issued","payable":1000,"originalId":"","dueDate":"2025-12-25","planId":"","issuedAt":"2026-10-20T09:03:00.000Z","coverCuts":null,"editCuts":null,"lockMark":null},{"id":"invoice-39c034fc-c1dc-4bf3-a907-9222b0da3c91","kind":"sale","status":"issued","payable":500,"originalId":"","dueDate":"2025-12-27","planId":"","issuedAt":"2026-10-20T09:05:00.000Z","coverCuts":null,"editCuts":null,"lockMark":null}],"links":{"[Map]":[["aentry-ff7e3b5d-bb41-4add-984f-c13e095bf0c2","invoice-39c034fc-c1dc-4bf3-a907-9222b0da3c91"],["aentry-511b1f13-cc23-41ca-a639-41ebdf6c360f","invoice-972a0ffe-3863-49d4-a173-216b1d1df1aa"]]},"chequeEvents":{"[Map]":[["aentry-511b1f13-cc23-41ca-a639-41ebdf6c360f","receive"]]},"reversals":{"[Map]":[]},"offsets":[],"today":"2026-10-20"}'
+      actual: '{"lines":[{"id":"aentry-2a906fca-8c21-4755-bb19-bdf763e6514b","origin":"invoice","kind":"debt","date":"2025-12-25","at":"2026-10-20T09:03:00.000Z","label":"Fatura","sourceId":"invoice-972a0ffe-3863-49d4-a173-216b1d1df1aa","invoiceId":"","doubtfulSkip":false,"doubtfulNormal":false,"method":"","note":"Satış Faturası FIS2025000000001","receiptNo":null,"debit":1000,"credit":0,"balance":1000},{"id":"aentry-26ecffbb-6bd4-45d2-9268-06f9e844b518","origin":"invoice","kind":"debt","date":"2025-12-27","at":"2026-10-20T09:05:00.000Z","label":"Fatura","sourceId":"invoice-39c034fc-c1dc-4bf3-a907-9222b0da3c91","invoiceId":"","doubtfulSkip":false,"doubtfulNormal":false,"method":"","note":"Satış Faturası FIS2025000000002","receiptNo":null,"debit":500,"credit":0,"balance":1500},{"id":"aentry-50473764-dd54-46a2-a3af-9412a873d7e2","origin":"account","kind":"in","date":"2025-12-28","at":"2026-10-20T09:06:00.000Z","label":"Tahsilat","sourceId":"","invoiceId":"","doubtfulSkip":false,"doubtfulNormal":false,"method":"cash","note":"","receiptNo":1,"debit":0,"credit":400,"balance":1100},{"id":"aentry-ff7e3b5d-bb41-4add-984f-c13e095bf0c2","origin":"account","kind":"in","date":"2025-12-29","at":"2026-10-20T09:07:00.000Z","label":"Tahsilat","sourceId":"","invoiceId":"invoice-39c034fc-c1dc-4bf3-a907-9222b0da3c91","doubtfulSkip":false,"doubtfulNormal":false,"method":"cash","note":"","receiptNo":2,"debit":0,"credit":300,"balance":800},{"id":"aentry-511b1f13-cc23-41ca-a639-41ebdf6c360f","origin":"cheque","kind":"credit","date":"2025-12-30","at":"2026-10-20T09:08:00.000Z","label":"Çek / Senet","sourceId":"cheque-ab44fbec-c558-4bca-b66f-b437593729ec","invoiceId":"","doubtfulSkip":false,"doubtfulNormal":false,"method":"","note":"Çek alındı · No T3H001-2 · Akbank · vade 19.12.2026","receiptNo":null,"debit":0,"credit":200,"balance":600},{"id":"aentry-78ec76be-f03d-4279-a019-42a883e56305","origin":"account","kind":"in","date":"2025-12-31","at":"2026-10-20T09:09:00.000Z","label":"Tahsilat","sourceId":"","invoiceId":"","doubtfulSkip":false,"doubtfulNormal":false,"method":"cash","note":"","receiptNo":3,"debit":0,"credit":100,"balance":500}],"invoices":[{"id":"invoice-972a0ffe-3863-49d4-a173-216b1d1df1aa","kind":"sale","status":"issued","payable":1000,"originalId":"","dueDate":"2025-12-25","planId":"","issuedAt":"2026-10-20T09:03:00.000Z","coverCuts":null,"editCuts":null},{"id":"invoice-39c034fc-c1dc-4bf3-a907-9222b0da3c91","kind":"sale","status":"issued","payable":500,"originalId":"","dueDate":"2025-12-27","planId":"","issuedAt":"2026-10-20T09:05:00.000Z","coverCuts":null,"editCuts":null}],"links":{"[Map]":[["aentry-ff7e3b5d-bb41-4add-984f-c13e095bf0c2","invoice-39c034fc-c1dc-4bf3-a907-9222b0da3c91"],["aentry-511b1f13-cc23-41ca-a639-41ebdf6c360f","invoice-972a0ffe-3863-49d4-a173-216b1d1df1aa"]]},"chequeEvents":{"[Map]":[["aentry-511b1f13-cc23-41ca-a639-41ebdf6c360f","receive"]]},"reversals":{"[Map]":[]},"offsets":[],"today":"2026-10-20"}'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/kta2-eski/test/t3hiz-esdegerlik-250.test.mjs:289:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+# (node:23400) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23400) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: H3: bellekli ↔ belleksiz ↔ hakem — ilk durum, kilitli dönem, yazım, kapı reddi, store dışı yazım, başka bağlantı, kilit kalkınca; iki şirket
+    ok 2 - H3: bellekli ↔ belleksiz ↔ hakem — ilk durum, kilitli dönem, yazım, kapı reddi, store dışı yazım, başka bağlantı, kilit kalkınca; iki şirket
+      ---
+      duration_ms: 2138.585518
+      type: 'test'
+      ...
+    # Subtest: H3: kesit belleğinin anahtarı görünümü taşır — aynı satır, farklı açık kalan / aynı gün işlenen → belleksiz sonuçla aynı
+    ok 3 - H3: kesit belleğinin anahtarı görünümü taşır — aynı satır, farklı açık kalan / aynı gün işlenen → belleksiz sonuçla aynı
+      ---
+      duration_ms: 14.731022
+      type: 'test'
+      ...
+    # Subtest: H3: geri alınan işlemin İÇİNDE okunan durum bellekte kalmaz (geri alma total_changes'ı azaltmaz — aynı anahtar)
+    ok 4 - H3: geri alınan işlemin İÇİNDE okunan durum bellekte kalmaz (geri alma total_changes'ı azaltmaz — aynı anahtar)
+      ---
+      duration_ms: 4.033234
+      type: 'test'
+      ...
+    1..4
+not ok 28 - 2.5.0 TEK ADAY HIZ (t3hiz): şüpheli ↔ kuyruk ayırıcısının ön denetimi, kuyruk girdisinin sorgu planları ve işlem dışı belleği — davranış AYNEN
+  ---
+  duration_ms: 6561.685331
+  type: 'suite'
+  location: '/root/destek-ortam/ana-yk/kta2-eski/test/t3hiz-esdegerlik-250.test.mjs:119:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..28
+# tests 143
+# suites 28
+# pass 137
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 36836.447613
+
+[kanit] başarısız testler (6):
+  ✖ D4a TUR 6 — İş 4 (b): 'Devir Denetimi Tutmadı' — ilk 3 fark (hesap, beklenen, bulunan); Mutabakat adımı yalnız canlıda kırmızı varsa › canlı YEŞİL: NE OLDU'da ilk 3 fark (+ 've 1 fark daha'); Mutabakat Testi adımı YOK; gidilecek yer Devir Raporu [test/devir-d4a6-iletiler.test.mjs:57:3] — The input did not match the regular expression /İlk 3 fark: 100 Kasa: beklenen borç yönünde 50,00 TL, bulunan borç yönünde 51,00 TL; 102\.01 Bankalar: beklenen borç yönünde 1\.200,00 TL, bulunan 0,00 TL; 336\.90 Diğer Çeşitli Borçlar: beklenen alacak yönünde 38\.675\.590,36 TL, bulunan 0,00 TL \(ve 1 fark daha\)/. Input: · 'Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Tek Borç Sırasına Bağlı Olmayan Hesaplar) ve Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı). İlk 3 fark: 100 Kasa: beklenen borç yönünde 50,00 TL, bulunan borç yönünde 51,00 TL; 102.01 Bankalar: beklenen borç yönünde 1.200,00 TL, bulunan borç yönünde 0,00 TL; 336.90 Diğer Çeşitli Borçlar: beklenen alacak yönünde 38.675.590,36 TL, bulunan borç yönünde 0,00 TL (ve 1 fark daha).' (beklenen , gelen Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Tek Borç Sırasına Bağlı Olmayan Hesaplar) ve Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı). İlk 3 fark: 100 Kasa: beklenen borç yönünde 50,00 TL, bulunan borç yönünde 51,00 TL; 102.01 Bankalar: beklenen borç yönünde 1.200,00 TL, bulunan borç yönünde 0,00 TL; 336.90 Diğer Çeşitli Borçlar: beklenen alacak yönünde 38.675.590,36 TL, bulunan borç yönünde 0,00 TL (ve 1 fark daha).)
+  ✖ D4a TUR 6 — İş 4 (b): 'Devir Denetimi Tutmadı' — ilk 3 fark (hesap, beklenen, bulunan); Mutabakat adımı yalnız canlıda kırmızı varsa › canlı KIRMIZI: Mutabakat Testi adımı canlının kırmızı maddeleriyle; gidilecek yer Mutabakat Testi [test/devir-d4a6-iletiler.test.mjs:66:3] — The input did not match the regular expression /Fark: 336\.90 Diğer Çeşitli Borçlar: beklenen alacak yönünde 38\.675\.590,36 TL, bulunan 0,00 TL\.$/. Input: · 'Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı). Fark: 336.90 Diğer Çeşitli Borçlar: beklenen alacak yönünde 38.675.590,36 TL, bulunan borç yönünde 0,00 TL.' (beklenen , gelen Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı). Fark: 336.90 Diğer Çeşitli Borçlar: beklenen alacak yönünde 38.675.590,36 TL, bulunan borç yönünde 0,00 TL.)
+  ✖ D4a TUR 6 — İş 4 (b): 'Devir Denetimi Tutmadı' — ilk 3 fark (hesap, beklenen, bulunan); Mutabakat adımı yalnız canlıda kırmızı varsa › canlı ÖLÇÜLEMEDİ (null): adım eskisi gibi (ders 4 — okunamayan 'yeşil' sayılmaz) [test/devir-d4a6-iletiler.test.mjs:77:3] — Expected values to be strictly equal: · + actual - expected · + "Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın." (beklenen Mutabakat Testi'ni çalıştırın; kırmızı madde varsa gösterdiği kayıtları düzeltin., gelen Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın.)
+  ✖ D4b tur 1 — DEVİR NEDEN DURDU: uygulayıcının her nedeni dört alanlı, temiz › tablodaki HER kod üretilir (kaynak taraması: kod listesi = sınanan liste); dört alan, yasak kalıp yok, tablo adı yok, en az iki adım, güvence [test/devir-d4b1-sinif.test.mjs:142:3] — yeni neden eklendiyse bu testte de üretilmeli · + actual - expected · ... Skipped lines
+  ✖ D4b tur 2 — takas şartı ve başlatma redleri (canlı aynen) › değişmez kırmızıyken (kopyada kasa açılışı bozuk; K'de bankada tahsilde evrak da var) takas YAPILMAZ: Devir Denetimi Tutmadı, kopyalar silindi, arşiv / kayıt / hazırlık yok [test/devir-d4b2-takas.test.mjs:181:3] — The input did not match the regular expression /^Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: /. Input: · 'Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Tek Borç Sırasına Bağlı Olmayan Hesaplar), Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı) ve Mutabakat Testi (Yeni Yıl). İlk 2 fark: 100 Kasa (Nakit): beklenen borç yönünde 50,00 TL, bulunan borç yönünde 51,00 TL; 519 Eşleştirilecek Açılış Bakiyeleri: beklenen borç yönünde 0,00 TL, bulunan alacak yönünde 1,00 TL.' (beklenen , gelen Hazırlanan kopyalarda devrin denetimi tutmadı: Hesap Bazında Devirli = Devirsiz (Tek Borç Sırasına Bağlı Olmayan Hesaplar), Hesap Bazında Devirli = Devirsiz (Cari, 519, KDV, 6 / 7 Sınıfı) ve Mutabakat Testi (Yeni Yıl). İlk 2 fark: 100 Kasa (Nakit): beklenen borç yönünde 50,00 TL, bulunan borç yönünde 51,00 TL; 519 Eşleştirilecek Açılış Bakiyeleri: beklenen borç yönünde 0,00 TL, bulunan alacak yönünde 1,00 TL.)
+  ✖ 2.5.0 TEK ADAY HIZ (t3hiz): şüpheli ↔ kuyruk ayırıcısının ön denetimi, kuyruk girdisinin sorgu planları ve işlem dışı belleği — davranış AYNEN › H1 + H2: aday cari kümesi ve kuyruk girdisi (her cari) ESKİ sorgu / gövdeyle aynı — harita sırası dahil, iki şirkette [test/t3hiz-esdegerlik-250.test.mjs:265:3] — kuyruk girdisi eski gövdeyle aynı (sıra dahil): account-f1ca04f3-e1eb-4e9e-92f3-df8863eb1521 · + actual - expected · + '{"lines":[{"id":"aentry-2a906fca-8c21-4755-bb19-bdf763e6514b","origin":"invoice","kind":"debt","date":"2025-12-25","at":"2026-10-20T09:03:00.000Z","label":"Fatura","sourceId":"invoice-972a0ffe-3863-49d4-a173-216b1d1df1aa","invoiceId":"","doubtfulSkip":false,"doubtfulNormal":false,"method":"","note":"Satış Faturası FIS2025000000001","receiptNo":null,"debit":1000,"credit":0,"balance":1000},{"id":"aentry-26ecffbb-6bd4-45d2-9268-06f9e844b518","origin":"invoice","kind":"debt","date":"2025-12-27","at":"2026-10-20T09:05:00.000Z","label":"Fatura","sourceId":"invoice-39c034fc-c1dc-4bf3-a907-9222b0da3c91","invoiceId":"","doubtfulSkip":false,"doubtfulNormal":false,"method":"","note":"Satış Faturası FIS2025000000002","receiptNo":null,"debit":500,"credit":0,"balance":1500},{"id":"aentry-50473764-dd54-46a2-a3af-9412a873d7e2","origin":"account","kind":"in","date":"2025-12-28","at":"2026-10-20T09:06:00.000Z","label":"Tahsilat","sourceId":"","invoiceId":"","doubtfulSkip":false,"doubtfulNormal":false,"method":"cash","note":"","receiptNo":1,"debit":0,"credit":400,"balance":1100},{"id":"aentry-ff7e3b5d-bb41-4add-984f-c13e095bf0c2","origin":"account","kind":"in","date":"2025-12-29","at":"2026-10-20T09:07:00.000Z","label":"Tahsilat","sourceId":"","invoiceId":"invoice-39c034fc-c1dc-4bf3-a907-9222b0da3c91","doubtfulSkip":false,"doubtfulNormal":false,"method":"cash","note":"","receiptNo":2,"debit":0,"credit":300,"balance":800},{"id":"aentry-511b1f13-cc23-41ca-a639-41ebdf6c360f","origin":"cheque","kind":"credit","date":"2025-12-30","at":"2026-10-20T09:08:00.000Z","label":"Çek / Senet","sourceId":"cheque-ab44fbec-c558-4bca-b66f-b437593729ec","invoiceId":"","doubtfulSkip":false,"doubtfulNormal":false,"method":"","note":"Çek alındı · No T3H001-2 · Akbank · vade 19.12.2026","receiptNo":null,"debit":0,"credit":200,"balance":600},{"id":"aentry-78ec76be-f03d-4279-a019-42a883e56305","origin":"account","kind":"in","date":"2025-12-31","at":"2026-10-20T09:09:00.000Z","label":"Tahsilat","sourceId":"","invoiceId":"","doubtfulSkip":false,"doubtfulNormal":false,"method":"cash","note":"","receiptNo":3,"debit":0,"credit":100,"balance":500}],"invoices":[{"id":"invoice-972a0ffe-3863-49d4-a173-216b1d1df1aa","kind":"sale","status":"issued","payable":1000,"originalId":"","dueDate":"2025-12-25","planId":"","issuedAt":"2026-10-20T09:03:00.000Z","coverCuts":null,"editCuts":null},{"id":"invoice-39c034fc-c1dc-4bf3-a907-9222b0da3c91","kind":"sale","status":"issued","payable":500,"originalId":"","dueDate":"2025-12-27","planId":"","issuedAt":"2026-10-20T09:05:00.000Z","coverCuts":null,"editCuts":null}],"links":{"[Map]":[["aentry-ff7e3b5d-bb41-4add-984f-c13e095bf0c2","invoice-39c034fc-c1dc-4bf3-a907-9222b0da3c91"],["aentry-511b1f13-cc23-41ca-a639-41ebdf6c360f","invoice-972a0ffe-3863-49d4-a173-216b1d1df1aa"]]},"chequeEvents":{"[Map]":[["aentry-511b1f13-cc23-41ca-a639-41ebdf6c360f","receive"]]},"reversals":{"[Map]":[]},"offsets":[],"today":"2026-10-20"}' (beklenen {"lines":[{"id":"aentry-2a906fca-8c21-4755-bb19-bdf763e6514b","origin":"invoice","kind":"debt","date":"2025-12-25","at":"2026-10-20T09:03:00.000Z","label":"Fatura","sourceId":"invoice-972a0ffe-3863-49d4-a173-216b1d1df1aa","invoiceId":"","doubtfulSkip":false,"doubtfulNormal":false,"method":"","note":"Satış Faturası FIS2025000000001","receiptNo":null,"debit":1000,"credit":0,"balance":1000},{"id":"aentry-26ecffbb-6bd4-45d2-9268-06f9e844b518","origin":"invoice","kind":"debt","date":"2025-12-27","at":"2026-10-20T09:05:00.000Z","label":"Fatura","sourceId":"invoice-39c034fc-c1dc-4bf3-a907-9222b0da3c91","invoiceId":"","doubtfulSkip":false,"doubtfulNormal":false,"method":"","note":"Satış Faturası FIS2025000000002","receiptNo":null,"debit":500,"credit":0,"balance":1500},{"id":"aentry-50473764-dd54-46a2-a3af-9412a873d7e2","origin":"account","kind":"in","date":"2025-12-28","at":"2026-10-20T09:06:00.000Z","label":"Tahsilat","sourceId":"","invoiceId":"","doubtfulSkip":false,"doubtfulNormal":false,"method":"cash","note":"","receiptNo":1,"debit":0,"credit":400,"balance":1100},{"id":"aentry-ff7e3b5d-bb41-4add-984f-c13e095bf0c2","origin":"account","kind":"in","date":"2025-12-29","at":"2026-10-20T09:07:00.000Z","label":"Tahsilat","sourceId":"","invoiceId":"invoice-39c034fc-c1dc-4bf3-a907-9222b0da3c91","doubtfulSkip":false,"doubtfulNormal":false,"method":"cash","note":"","receiptNo":2,"debit":0,"credit":300,"balance":800},{"id":"aentry-511b1f13-cc23-41ca-a639-41ebdf6c360f","origin":"cheque","kind":"credit","date":"2025-12-30","at":"2026-10-20T09:08:00.000Z","label":"Çek / Senet","sourceId":"cheque-ab44fbec-c558-4bca-b66f-b437593729ec","invoiceId":"","doubtfulSkip":false,"doubtfulNormal":false,"method":"","note":"Çek alındı · No T3H001-2 · Akbank · vade 19.12.2026","receiptNo":null,"debit":0,"credit":200,"balance":600},{"id":"aentry-78ec76be-f03d-4279-a019-42a883e56305","origin":"account","kind":"in","date":"2025-12-31","at":"2026-10-20T09:09:00.000Z","label":"Tahsilat","sourceId":"","invoiceId":"","doubtfulSkip":false,"doubtfulNormal":false,"method":"cash","note":"","receiptNo":3,"debit":0,"credit":100,"balance":500}],"invoices":[{"id":"invoice-972a0ffe-3863-49d4-a173-216b1d1df1aa","kind":"sale","status":"issued","payable":1000,"originalId":"","dueDate":"2025-12-25","planId":"","issuedAt":"2026-10-20T09:03:00.000Z","coverCuts":null,"editCuts":null,"lockMark":null},{"id":"invoice-39c034fc-c1dc-4bf3-a907-9222b0da3c91","kind":"sale","status":"issued","payable":500,"originalId":"","dueDate":"2025-12-27","planId":"","issuedAt":"2026-10-20T09:05:00.000Z","coverCuts":null,"editCuts":null,"lockMark":null}],"links":{"[Map]":[["aentry-ff7e3b5d-bb41-4add-984f-c13e095bf0c2","invoice-39c034fc-c1dc-4bf3-a907-9222b0da3c91"],["aentry-511b1f13-cc23-41ca-a639-41ebdf6c360f","invoice-972a0ffe-3863-49d4-a173-216b1d1df1aa"]]},"chequeEvents":{"[Map]":[["aentry-511b1f13-cc23-41ca-a639-41ebdf6c360f","receive"]]},"reversals":{"[Map]":[]},"offsets":[],"today":"2026-10-20"}, gelen {"lines":[{"id":"aentry-2a906fca-8c21-4755-bb19-bdf763e6514b","origin":"invoice","kind":"debt","date":"2025-12-25","at":"2026-10-20T09:03:00.000Z","label":"Fatura","sourceId":"invoice-972a0ffe-3863-49d4-a173-216b1d1df1aa","invoiceId":"","doubtfulSkip":false,"doubtfulNormal":false,"method":"","note":"Satış Faturası FIS2025000000001","receiptNo":null,"debit":1000,"credit":0,"balance":1000},{"id":"aentry-26ecffbb-6bd4-45d2-9268-06f9e844b518","origin":"invoice","kind":"debt","date":"2025-12-27","at":"2026-10-20T09:05:00.000Z","label":"Fatura","sourceId":"invoice-39c034fc-c1dc-4bf3-a907-9222b0da3c91","invoiceId":"","doubtfulSkip":false,"doubtfulNormal":false,"method":"","note":"Satış Faturası FIS2025000000002","receiptNo":null,"debit":500,"credit":0,"balance":1500},{"id":"aentry-50473764-dd54-46a2-a3af-9412a873d7e2","origin":"account","kind":"in","date":"2025-12-28","at":"2026-10-20T09:06:00.000Z","label":"Tahsilat","sourceId":"","invoiceId":"","doubtfulSkip":false,"doubtfulNormal":false,"method":"cash","note":"","receiptNo":1,"debit":0,"credit":400,"balance":1100},{"id":"aentry-ff7e3b5d-bb41-4add-984f-c13e095bf0c2","origin":"account","kind":"in","date":"2025-12-29","at":"2026-10-20T09:07:00.000Z","label":"Tahsilat","sourceId":"","invoiceId":"invoice-39c034fc-c1dc-4bf3-a907-9222b0da3c91","doubtfulSkip":false,"doubtfulNormal":false,"method":"cash","note":"","receiptNo":2,"debit":0,"credit":300,"balance":800},{"id":"aentry-511b1f13-cc23-41ca-a639-41ebdf6c360f","origin":"cheque","kind":"credit","date":"2025-12-30","at":"2026-10-20T09:08:00.000Z","label":"Çek / Senet","sourceId":"cheque-ab44fbec-c558-4bca-b66f-b437593729ec","invoiceId":"","doubtfulSkip":false,"doubtfulNormal":false,"method":"","note":"Çek alındı · No T3H001-2 · Akbank · vade 19.12.2026","receiptNo":null,"debit":0,"credit":200,"balance":600},{"id":"aentry-78ec76be-f03d-4279-a019-42a883e56305","origin":"account","kind":"in","date":"2025-12-31","at":"2026-10-20T09:09:00.000Z","label":"Tahsilat","sourceId":"","invoiceId":"","doubtfulSkip":false,"doubtfulNormal":false,"method":"cash","note":"","receiptNo":3,"debit":0,"credit":100,"balance":500}],"invoices":[{"id":"invoice-972a0ffe-3863-49d4-a173-216b1d1df1aa","kind":"sale","status":"issued","payable":1000,"originalId":"","dueDate":"2025-12-25","planId":"","issuedAt":"2026-10-20T09:03:00.000Z","coverCuts":null,"editCuts":null},{"id":"invoice-39c034fc-c1dc-4bf3-a907-9222b0da3c91","kind":"sale","status":"issued","payable":500,"originalId":"","dueDate":"2025-12-27","planId":"","issuedAt":"2026-10-20T09:05:00.000Z","coverCuts":null,"editCuts":null}],"links":{"[Map]":[["aentry-ff7e3b5d-bb41-4add-984f-c13e095bf0c2","invoice-39c034fc-c1dc-4bf3-a907-9222b0da3c91"],["aentry-511b1f13-cc23-41ca-a639-41ebdf6c360f","invoice-972a0ffe-3863-49d4-a173-216b1d1df1aa"]]},"chequeEvents":{"[Map]":[["aentry-511b1f13-cc23-41ca-a639-41ebdf6c360f","receive"]]},"reversals":{"[Map]":[]},"offsets":[],"today":"2026-10-20"})
+
+[kanit] yk-kta2-eski-degisen-Europe_Istanbul: BAŞARISIZ (çıkış 1; 6 başarısız, 0 iptal) · çıkış 1 · 137/143 geçti, 6 başarısız, 0 iptal, 0 atlanan · commit 2b52625 +8 değişmiş dosya +8 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
