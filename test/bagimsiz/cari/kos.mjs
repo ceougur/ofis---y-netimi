@@ -494,6 +494,14 @@ async function kos(senaryo) {
           const r = await api("POST", `/api/workspace/bank/pos/sales/${sale.id}/refund`, { amount: tlMetin(kurusOf(a.tutar)), date: t, note: a.id });
           durum(a, r);
           nedenYaz(a, r);
+          // 2.5.2 7. adım (KC-38 birleşimi, ana oturum): iade carinin hareketlerine AYRI kalem yazdıysa (S-KC37-1 = B — kilitli dönem tahsilatının kilitten sonraki iadesi;
+          // notu adımın kimliği) kimliği kaydedilir → kâhinin `hareket:<iade>` / takvim / Vade Takip / projeksiyon okumaları bu kalemi bulur (önceden kaydedilmiyordu → "okunamadı").
+          // Ayrı kalem YOKSA (iade faturayı açtı) hata yazılmaz: kâhin o kalemi beklemiyorsa okuma yapılmaz, bekliyorsa fark "okunamadı" olarak kalır (ders 4).
+          if (r.status === 200 && h) {
+            const g = await api("GET", `/api/workspace/accounts/${ids.cari[h.cari]}`);
+            const e = (g.data?.entries || []).find(x => x.note === a.id);
+            if (e) ids.hareket[a.id] = { cari: h.cari, id: e.id };
+          }
           break;
         }
         case "borc":
