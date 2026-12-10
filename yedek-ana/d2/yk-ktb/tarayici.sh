@@ -15,8 +15,10 @@ cd "$O2" || exit 1
 [ "$(git status --porcelain | grep -v '^?? node_modules$' | tr '\n' ';')" = "?? test/devir-ktb-o2-iki-sirket.test.mjs;" ] || { echo "O2 ağacı beklenmedik: $(git status --porcelain | tr '\n' ';')" > "$OZ"; exit 1; }
 echo "$(date -u +%H:%M:%S) BAŞLA yük $(cut -d' ' -f1-3 /proc/loadavg)" >> "$OZ"
 # 06:40 UTC: ilk deneme ölçüm kilidini (ajanın hız ölçümü) beklerken dış 900 sn sınırına takıldı, test KOŞMADI (çıkış 124, çıktı boş) —
-#   sınır artık yalnız testte; kilit beklemesi yuk-kilit.sh'nin kendi sınırıyla (3600 sn).
-TZ=UTC KANIT_DIR="$KD" YUK_KILIT_BEKLE=3600 bash /root/destek-ortam/yuk-kilit.sh timeout -k 5 900 node "$ANA/tools/kanit.mjs" kos yk-ktb-o2-tarayicilar -- node --test test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/yazim-duzeni.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs > "$D/yk-ktb-o2-tarayicilar.out" 2>&1
+#   sınır artık yalnız testte; kilit beklemesi yuk-kilit.sh'nin kendi sınırıyla.
+# 07:40 UTC: ikinci deneme 3600 sn içinde paylaşılan kilidi alamadı (çıkış 75; iki ajanın hız ölçümleri arka arkaya kilidi tuttu) — test
+#   KOŞMADI; bekleme sınırı TARAYICI_BEKLE ile verilir (varsayılan 3600).
+TZ=UTC KANIT_DIR="$KD" YUK_KILIT_BEKLE=${TARAYICI_BEKLE:-3600} bash /root/destek-ortam/yuk-kilit.sh timeout -k 5 900 node "$ANA/tools/kanit.mjs" kos yk-ktb-o2-tarayicilar -- node --test test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/yazim-duzeni.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs > "$D/yk-ktb-o2-tarayicilar.out" 2>&1
 r=$?
 echo "$(date -u +%H:%M:%S) BİTTİ çıkış $r; $(grep -E '^# (tests|pass|fail|cancelled|skipped) ' "$D/yk-ktb-o2-tarayicilar.out" | tr '\n' ' ')" >> "$OZ"
 ( cd "$Y" && flock -w 300 /root/destek-ortam/yedek-git.lock bash -c 'git add yedek-ana/d2/yk-ktb && git commit -q -m "yedek-ana: O2 testi kaynak tarayıcıları (ders 58) 10.12" -m "Co-Authored-By: Claude <noreply@anthropic.com>
