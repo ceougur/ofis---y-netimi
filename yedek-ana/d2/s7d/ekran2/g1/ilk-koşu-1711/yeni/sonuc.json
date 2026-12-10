@@ -1,0 +1,27 @@
+{
+ "kod": "/root/destek-ortam/ana-yk/s7c-ci",
+ "tz": "Europe/Istanbul",
+ "ekran": {
+  "cariKarti": {
+   "satirlar": [
+    "+ Taksit Planı",
+    "15.06.2026",
+    "Ofis yöneticisi · 20.11.2026",
+    "Bakiye · Borçlu",
+    "Taksitten Kalan (bakiyeye dahil)",
+    "Taksit 2",
+    "15.06.2026",
+    "Taksit Planı",
+    "20.11.2026",
+    "Açılış (devir) · 1. taksit"
+   ],
+   "apiPlanIn": [
+    [
+     "2026-11-20",
+     null
+    ]
+   ],
+   "apiBakiye": 1800
+  }
+ }
+}

@@ -1,0 +1,18 @@
+(node:5009) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5009) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+dondurma: runPending çağrıldı
+veri v249-g1-251.sqlite.gz · kod /root/destek-ortam/ana-yk/s7c-ci · TZ Europe/Istanbul · cari account-40dd666a-7b32-4566-9fc4-aefc3f1af85e bakiye 1800
+CARİ KARTI · ekran satırları ["+ Taksit Planı","15.06.2026","Ofis yöneticisi · 20.11.2026","Bakiye · Borçlu","Taksitten Kalan (bakiyeye dahil)","Taksit 2","15.06.2026","Taksit Planı","20.11.2026","Açılış (devir) · 1. taksit"] · API plan-in [["2026-11-20",null]] · bakiye 1800
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.waitForFunction: Timeout 15000ms exceeded.
+    at range (/root/destek-ortam/ana-yedek/yedek-ana/d2/s7d/ekran2/g1/yuruyus-g1.mjs:126:16)
+    at async file:///root/destek-ortam/ana-yedek/yedek-ana/d2/s7d/ekran2/g1/yuruyus-g1.mjs:134:7 {
+  name: 'TimeoutError'
+}
+
+Node.js v22.23.5

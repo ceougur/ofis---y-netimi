@@ -1,0 +1,3 @@
+dondurma: runPending çağrıldı
+veri v249-g1-251.sqlite.gz · kod /root/destek-ortam/ana-yk/s7c-ci · TZ Europe/Istanbul · cari account-40dd666a-7b32-4566-9fc4-aefc3f1af85e bakiye 1800
+CARİ KARTI · ekran satırları ["+ Taksit Planı","15.06.2026","Ofis yöneticisi · 20.11.2026","Bakiye · Borçlu","Taksitten Kalan (bakiyeye dahil)","Taksit 2","15.06.2026","Taksit Planı","20.11.2026","Açılış (devir) · 1. taksit"] · API plan-in [["2026-11-20",null]] · bakiye 1800

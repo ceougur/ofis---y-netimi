@@ -118,12 +118,21 @@ try {
     await page.waitForFunction(([sel, rid]) => document.querySelector(`${sel} [data-report="${rid}"]`)?.classList.contains("is-on"), [RC, id]);
     await settle();
   };
+  // Tarih kutuları: Playwright fill (input + change olayları); klavyeyle insan hızında yazım BKT-2 senaryosunun konusu (orada sınanıyor) — burada amaç ekranı ve sayıları görmek.
+  // 17:11 ilk koşuda typeDate yolu kutuya yazmadı (15 sn zaman aşımı) — kök neden bu yürüyüşün konusu değil; kutuların değeri her adımda yazılır (ders 4).
   const range = async (from, to) => {
-    await typeDate(FROM, from);
-    await typeDate(TO, to);
-    await page.keyboard.press("Tab");
-    await settle();
-    await page.waitForFunction(([f, t, a, b]) => document.querySelector(f)?.value === a && document.querySelector(t)?.value === b, [FROM, TO, from, to], { timeout: 15000 });
+    for (const [sel, value] of [[FROM, from], [TO, to]]) {
+      const node = page.locator(sel).first();
+      await node.waitFor({ state: "visible" });
+      await node.fill(value);
+      await node.dispatchEvent("change");
+      await settle();
+    }
+    const b = await boxes();
+    if (b.from !== from || b.to !== to) {
+      await page.screenshot({ path: path.join(OUT, `HATA-kutular-${from}-${to}.png`) });
+      throw new Error(`tarih kutuları yazılamadı: ${JSON.stringify(b)} ↔ ${from} – ${to}`);
+    }
     await settle();
   };
   let no = 1;
