@@ -3037,3 +3037,25 @@ taşınan kısım" (B176) ilk iadeyi (300) RET eder. İ19-4 — "bankaya geçmi�
 - **S7B1-B = C** (KULLANICI 10.12.2026 16:23 UTC, AYNEN: "C şıkkı"): Excel / Sheets taksit kartının Kayıt Tarihi yüklemeden SONRA ileri alınmış (ters sıra) — 'Excel'de ödenmiş' kısım programda cari tarafta
   yükleme gününde kalır; kâhin S-SUR7-1 = A ile Kayıt Tarihi'nde yazar. Fark: o carinin [yükleme günü, Kayıt Tarihi) aralığındaki cari kalan / Cari Mizanı / ekstre / modül cari ↔ 120 ve kilitte Mutabakat'ın
   kilit günü cari bakiyeleri denetimi. Bugünkü bakiye (Kayıt Tarihi'nden sonra) iki tarafta aynı. Kâhinde ters sıra kurulamıyor (İ19-5) — sınıf yalnız ad olarak tutulur.
+
+### Kod sırasında netleşen (bakım 19; yorum tablosu DEĞİŞMEDİ — ders 40)
+- **İ19-1:** `_kuyruk_olaylari`'nın POS iadesi dalında kilitli / devredilmiş dönemdeki tahsilat faturasız (bağsız ya da `taksit_karti`) ise de `continue` — iade satırı kuyrukta AYRI borç kalemi
+  (`odeme:<iade>`), tahsilatın CH kalemi azalmaz. `PosIadeSus` yalnız (i) tahsilat ne dosyada ne arşivde (senaryo hatası düzeni) ve (ii) KS39-1 sınıfı için kaldı. BakimKD3 SSUR1 birim testinin
+  bağsız kolu SUS → değer (`odeme:PI0` 10, 03.01 gecikmiş 1000, susma yok).
+- **İ19-2:** `Dosya.kilit_izi` = [(kayıt sayacı, yeni kilit)] — `_o_donem_kilitle` ve `_o_donem_kilidi_ac` ekler (devirdeki kilit atamaları eklemez: devirli dosyada kilit tabanın altına inmez). POS
+  iadesi kilitli yolda iken, iade kaydının sırasından SONRA (sayaç ≥ iade `seq`) kilidin bir an kaldırılmış ya da tahsilat gününden önceye alınmış olduğu görülürse `PosIadeSus` (KS39-1). Bağlı ve
+  bağsız tahsilatta aynı. Kilit bugün kalkmış / tahsilattan önceyse `etkin_kilit` zaten `None` / küçük → kilitsiz yol (S-SUR-1 = B), SUS yok.
+- **İ19-6:** `Kuyruk.bagla` iade bağında "hedefin bağsız kapanmış kısmı" (`_ayir_iste`) kart küçültmesinden ÖNCE (`ayir_once`); başka bağ türlerinde sıra aynen. Var olan 226 senaryonun beklenen
+  dosyalarının HİÇBİRİ değişmedi (bu sıranın sonucunu değiştiren eski senaryo yokmuş — G3 boş; yeni s197 ayırıyor).
+- **İ19-3 / İ19-4 / İ19-7:** kod değişmedi (zaten var); yeni senaryolar s194, s195, s196 kapsam eki.
+
+### SÜRÜCÜ İÇİN (bakım 19)
+- Yeni senaryolar s191a/b … s197 (elle; `senaryolar/` ve `senaryolar/beklenen/`). Dil adımı ya da alanı EKLENMEDİ (girdi §4) — `tahsilat {taksit_karti, yol: "pos"}` (s192) ve
+  `donem_kilidi_ac` → `donem_kilitle` sırası (s193d) var olan dil.
+- s193d'de o carinin kalem raporları (`g`, `af`) `None` + `susmalar` KD3-1a kaydı: sürücü bu raporları KARŞILAŞTIRMAZ (KS39-1 yanıtına kadar); defter (mizan) karşılaştırılır.
+- s194: taksitli POS (taksit taksit valör) dilde yok — kararın 1.200 / 3 taksit verisi tek valörle (16.10.2026) kuruldu; programda "iki taksit bankaya geçmiş" verisi sürücünün işi değil (DENENMEYEN).
+- s195: kayıt POS'unun taksitli biçimi ve kayıt / stok POS iadesi dilde yok (yakınsama: iki ayrı kayıt tahsilatı) — DENENMEYEN.
+- S7B1-B = C BİLİNEN SINIF: sürücü ters sıralı Excel kartında o carinin [yükleme günü, Kayıt Tarihi) aralığındaki cari alanlarını ve kilitteki Mutabakat denetimini adıyla ayırır (kâhinde senaryo yok).
+
+### Kanıt (bakım 19; ham çıktılar `docs/kanit/2026-12-10/kc39-*`)
+- Rapor `docs/devir/2.5.2-DEVAM/kc39-rapor.md`'de (test_model iki saat diliminde, mutasyon parçaları, eski modelde kırmızılar, G3).

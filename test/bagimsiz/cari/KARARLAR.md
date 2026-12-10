@@ -7681,3 +7681,27 @@ Kaynaklar ve bağımsızlık" ile aynı (cari tarafında ek: bu dosyanın başl�
   açığını 100 yazar → kırmızı); kilit geri sonra ileri (SUS — SUS koymayan kod — mutant 458 — değer yazar → `elleYok` kırmızı).
 - Yeni mutantlar: 455 (KS38-1 B — bağsız / kartlı kilitli tahsilatın iadesi kilitsiz yoldan: tahsilat azalır), 456 (KS38-2 A — kilit geri alınınca kalem kalır), 457 (KS38-3 B — bakım 38'in Okuma 2'si),
   458 (Y39-2 (c) SUS yok — SUSMA). Bakım 38'in 452 / 453 / 454'ü: 452 ve 453 bağlı kolda aynen; 454 (Y38-1 (b) SUS yok) kural olduğu için KALKAR (SUS kalktı — mutantın kendisi artık kural).
+
+### Kod sırasında netleşen (bakım 39; yorum tablosu DEĞİŞMEDİ — ders 40)
+- **Y39-3 ölçüsünün alanı:** "bağlar önce" ölçüsü (iadenin bağı kuyruğa küçülmesiz konmuş hâlde kartın faturadan tüketebildiği) YALNIZ faturanın kart dışındaki kısmı (tutar − kartın payı) iadeden az
+  açıkken hesaplanır — kart faturanın tamamını içine almışsa (d56 N2: kart FN2A'nın 600'ünü almış, iade 600) ölçü değişmez, bakım 25'in yolu AYNEN (bu sınırlama olmadan d56 N2'de geçici bağ kartı
+  FN2B'ye kaydırıyor ve "başka kalem" SUS'u yanlışlıkla çıkıyordu — ilk koşuda görüldü, kural metni değişmedi). Ölçü bakım 25'in ölçüsünden BÜYÜK çıkınca dış kısım küçülme planının `dis`'i olur;
+  iadenin tamamı kart dışına gidiyorsa plan "küçülme 0, dış = iade" olarak yazılır (kuyrukta bağ, kart tüketiminden önce faturadan düşer). Kart bu ölçüde başka kalem de tüketiyorsa SUS (Y39-3 — kâhinin
+  sınırı; d81 / d86 / d87 / d95'te yok).
+- **Y39-2 (c) SUS'unun biçimi:** iki dünyalı SUS'ların "adım kabul / adım yok" dünyası bu sınıfın iki OKUMASINI temsil etmiyor (rastgele m28 tohum 2 ve 5'te "kilit yeniden konunca (k3) = k1"
+  değişmezi `projeksiyon:cari` / `takvim:cariKalemSayisi`de kırıldı — ilk tam öz testte görüldü). SUS, bakım 30'un SK-55 düzeniyle İKİ OKUMA dünyasına çevrildi: bu koşu "çevirme kalıcı", karşılaştırma
+  dünyası "kalem döner" (yeniden kilitlemede çevirme geri alınır — muhasebe kâhininin `min`'i); iki okumada farklı çıkan denetim yazılmaz. d94'te iki okumada AYNI çıkan bakiye (100) ve gecikmiş (100 —
+  F2 vadesi 20.09 ↔ kalem vadesi 05.11, ikisi de 02.12'den önce) yazılır, F2 açığı ve kalem (`hareket:i2:var`) yazılmaz.
+- **Taksit kartlı POS'ta hareket Kalan'ı:** kartlı ve faturalı caride elle hareket Kalan'ı bakım 4'ten beri yazılmıyor (sayım kesin değil) — d90 / d91'de ayrı kalemin `kalan` anahtarı yok, `var` var;
+  bakiye ve gecikmiş kalemi taşıyor.
+
+### SÜRÜCÜ İÇİN (bakım 39)
+- `kart_tahsilat {yol: "pos"}` (girdi §4 istisnası, 1.1 (iii)): kartın Taksit Tahsilatı POS'la alınır — programda kart seçilerek alınan POS tahsilatı (Banka → POS Tahsilatı, kayıt = kart). Kasa'ya
+  yazılmaz; tahsilat kimliği `tahsilat_iade`'nin `tahsilat` alanında kullanılır. Komisyon / valör cari kâhinin alanı değil (sürücü programın varsayılanını verir).
+- `tahsilat_iade` (POS iadesi) — kilitli dönemdeki bağsız / kartlı tahsilatta da adım KABUL, ayrı borç kalemi (Y39-1); şüpheliden düşmüş (S168) tahsilatta SUS aynen.
+- `donem_kilitle` sırası (KS38-2): kilit geri alma / kaldırma ve yeniden ileri alma adımları programda Dönem Kilidi ekranının "Kilidi Aç" / "Kilitle" işlemleri; Y39-2 (c) dünyasında (d94) beklenen
+  yalnız iki okumada aynı anahtarlar.
+- Yeni senaryolar d88–d95 (elle); d81 / d85 / d86 / d87'nin beklentileri değişti (G3).
+
+### Kanıt (bakım 39; ham çıktılar `docs/kanit/2026-12-10/kc39-*`)
+- Rapor `docs/devir/2.5.2-DEVAM/kc39-rapor.md`'de (öz test iki saat diliminde, mutantlar, eski modelde kırmızılar, G3).

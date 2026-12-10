@@ -564,7 +564,7 @@ C5C_DIS = ("WhatsApp Mesajı İstemiyor", "Numara", "Zaten Kuyrukta", "Sonucu Be
 # bakım 15 (§26 Y15-6) S145: denetlenmeyen adımlar (durumu kendi kuralıyla kuran / para satırı yazmayan) ve geri alma kopyasının dışında kalan alanlar (yedek_al ile aynı)
 S145_DISI = ("cari_ac", "kullanici_ac", "supheli_al", "yedek_al", "yedek_geri_yukle", "donem_kilitle", "sunucu_yeniden", "tablo_yukle")
 S145_SNAP_DISI = ("s", "out", "belirsiz", "yedekler", "mut", "kural", "k246", "v3", "anahtar", "seq", "kullanicilar", "_onbellek", "_artik", "_iz", "k249", "c1_izlenen",
-                  "fatura_sil_izlenen", "_ok_etiket", "k250", "sus_kart", "sus_s145", "_iz15", "sus_kapali", "sus_duz", "sus_m2", "_m2_okuma", "_m2_alt", "sus_dkm")
+                  "fatura_sil_izlenen", "_ok_etiket", "k250", "sus_kart", "sus_s145", "_iz15", "sus_kapali", "sus_duz", "sus_m2", "_m2_okuma", "_m2_alt", "sus_dkm", "sus_y39", "_y39_don")
 C1_YAZIM = ("tahsilat", "odeme", "borc", "alacak", "fatura", "evrak", "kart_ac", "stok_iade", "alis_iade", "stok_satis_hesap", "supheli_al", "ciro", "stok_satis_taksit")
 C1_GERI = ("hareket_geri_yukle", "evrak_geri_yukle", "fatura_geri_yukle")
 
@@ -4516,9 +4516,17 @@ class Model:
                 if not t0_["fatura"] and any(y is not t0_ and y["aktif"] and y["cari"] == c_ and not y["fatura"] and not y.get("kart") and t0_["tarih"] <= y["tarih"] <= ti_
                                              for y in self.tahsilatlar.values()):
                     self.sus_dkm.append((aid, c_, "Y35-10 (c)", "bağsız POS tahsilatından sonra iadeye kadar başka bağsız tahsilat — kilit kalkınca 'kapattığı kalem' iki okumalı (§47 Y35-10 (c); §51 Y39-2)"))
-            elif aid in cev_ and self.kilit and self.kilit >= tt and self.mut != 458 and not any(x[0] == aid and x[2] == "Y39-2 (c)" for x in self.sus_dkm):
-                self.sus_dkm.append((aid, c_, "Y39-2 (c)", "ayrı kaleme dönmüş POS iadesinin tahsilatı (%s) kilit geri alınınca kilit dışına çıktı (kalem kalktı), kilit SONRA yeniden tahsilatı kapsayan güne (%s) "
-                                     "getirildi — kalemin geri dönüp dönmeyeceği iki okumalı — KULLANICIYA SORULMALI KS39-1 (§51 Y39-2)" % (tt, self.kilit)))
+            elif aid in cev_ and self.kilit and self.kilit >= tt and getattr(self, "_y39_don", False):
+                # Y39-2 (c) karşılaştırma dünyası ('kalem döner' okuması — muhasebe kâhininin `min`'i): çevirme geri alınır
+                h_ = self.hareketler.get(aid)
+                if h_ is not None and not h_["aktif"]:
+                    h_["aktif"] = True
+                    self.borclar[c_] += h_["tutar"]
+                    self.tahsilatlar[tid]["tutar"] += h_["tutar"]
+                del cev_[aid]
+            elif aid in cev_ and self.kilit and self.kilit >= tt and self.mut != 458 and not any(x[0] == aid for x in getattr(self, "sus_y39", [])):
+                # iki OKUMA dünyası (SK-55 düzeni): 'çevirme kalıcı' (bu koşu) ↔ 'kalem döner' (_y39_don) — iki okumada farklı çıkan denetimler yazılmaz (kos)
+                self.sus_y39 = getattr(self, "sus_y39", []) + [(aid, c_, tt, self.kilit)]
         self._onbellek = {}  # bakım 32 (§44 Y32-4): kilit kuyruğu değiştirir — önbellek boşalır
         return "ok"
 
@@ -5331,7 +5339,7 @@ class Model:
     def yedek_al(self, a):
         """/3 K6.4: yerel yedek — o anki bütün durum."""
         import copy
-        self.yedekler[a["ad"]] = copy.deepcopy({k: v for k, v in self.__dict__.items() if k not in ("s", "out", "belirsiz", "yedekler", "mut", "kural", "k246", "v3", "anahtar", "seq", "kullanicilar", "_onbellek", "_artik", "_iz", "k249", "c1_izlenen", "fatura_sil_izlenen", "_ok_etiket", "k250", "sus_kart", "sus_s145", "_iz15", "sus_kapali", "sus_duz", "sus_m2", "_m2_okuma", "_m2_alt", "sus_dkm")})
+        self.yedekler[a["ad"]] = copy.deepcopy({k: v for k, v in self.__dict__.items() if k not in ("s", "out", "belirsiz", "yedekler", "mut", "kural", "k246", "v3", "anahtar", "seq", "kullanicilar", "_onbellek", "_artik", "_iz", "k249", "c1_izlenen", "fatura_sil_izlenen", "_ok_etiket", "k250", "sus_kart", "sus_s145", "_iz15", "sus_kapali", "sus_duz", "sus_m2", "_m2_okuma", "_m2_alt", "sus_dkm", "sus_y39", "_y39_don")})
         return "ok"
 
     def yedek_geri_yukle(self, a):
@@ -8075,6 +8083,18 @@ class Model:
             for aid, cari, ad, vi, vii in self.sus_m2:
                 self.belirsiz.append("adım %s: cari %s S-M2-1 — aynı gün, şüpheliye almadan önce yazılmış faturaya bağlı satır %s'in şüpheliden düşen payı iki okumada farklı ((i) şüpheliye alma"
                                      " anında %d · (ii) aynı günün sırasındaki yerinde %d) — iki okumada farklı çıkan denetimler yazılmadı: KULLANICIYA SORULMALI SK-55 (§42 Y30-1)" % (aid, cari, ad, vi, vii))
+        if getattr(self, "sus_y39", None) and not getattr(self, "_y39_don", False):
+            # bakım 39 (§51 Y39-2 (c)) KS39-1: 'çevirme kalıcı' (bu koşu) ve 'kalem döner' okuması dünyalarında farklı çıkan (ya da yalnız birinde olan) denetimler yazılmaz
+            alt_m = Model(self.s, self.mut, self.kural)
+            alt_m._y39_don = True
+            alt = alt_m.kos()["denetimler"]
+            for anahtar in list(out):
+                if anahtar not in alt or alt[anahtar]["b"] != out[anahtar]["b"]:
+                    del out[anahtar]
+            for aid, cari, tt, L in self.sus_y39:
+                self.belirsiz.append("adım %s: cari %s Y39-2 (c) — ayrı kaleme dönmüş POS iadesinin tahsilatı (%s) kilit geri alınınca kilit dışına çıktı (kalem kalktı), kilit SONRA yeniden tahsilatı "
+                                     "kapsayan güne (%s) getirildi — kalemin geri dönüp dönmeyeceği iki okumalı; iki okumada farklı çıkan denetimler yazılmadı: KULLANICIYA SORULMALI KS39-1 "
+                                     "(§51 Y39-2)" % (aid, cari, tt, L))
         return {"ad": self.s["ad"], "dil": DIL, "kural": self.kural, "denetimler": dict(sorted(out.items())), "belirsiz": self.belirsiz}
 
 
