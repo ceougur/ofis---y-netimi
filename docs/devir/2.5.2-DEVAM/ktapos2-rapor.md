@@ -243,7 +243,7 @@ dört parça (`parca-0N.txt`; 94 / 94 / 91 / 89), `--test-concurrency=2`, TZ UTC
 | 2a | 23 dosya (`parca-02-00.txt`) | 161 / 161 geçti, 0 iptal, 0 atlanan (10 dk) | — |
 | 2b | 23 dosya (`parca-02-01.txt`) | 365 / 365 geçti, 0 iptal, 0 atlanan (1 dk 16 sn) | — |
 | 2c | 23 dosya (`parca-02-02.txt`) | 268 / 268 geçti, 0 iptal, 0 atlanan (2 dk 31 sn) | — |
-| 2d | 21 dosya (`parca-02-03.txt`) | (sırada) | |
+| 2d | 21 dosya (`parca-02-03.txt`) | 87 / 87 geçti, 0 iptal, 0 atlanan (1 dk 9 sn) | — |
 | 0 | banka-210 mutabakat aracı / geri yükleme, ci-kapi-listesi | (sırada) | |
 | 1 | — | (sırada) | |
 
