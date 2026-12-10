@@ -1,0 +1,376 @@
+{
+ "kod": "/root/destek-ortam/ana-yk/s7c-ci",
+ "yukBasta": "6.10 3.94 2.51",
+ "tekrar": 1,
+ "buyukCari": "account-7377c48f-b750-41f3-a39e-61a732935357",
+ "genelBakis": {
+  "status": 200,
+  "ilkMs": 2331.8,
+  "ms": [
+   103.7
+  ],
+  "medyan": 103.7,
+  "olayDongusuEnCokMs": 102.5,
+  "bayt": 1541,
+  "sha": "cad97c4ecac5c2df"
+ },
+ "kasa": {
+  "status": 200,
+  "ilkMs": 768.1,
+  "ms": [
+   774
+  ],
+  "medyan": 774,
+  "olayDongusuEnCokMs": 689.4,
+  "bayt": 17625078,
+  "sha": "a2363bdb4ad32e95"
+ },
+ "bankaOzet": {
+  "status": 200,
+  "ilkMs": 43.5,
+  "ms": [
+   35.5
+  ],
+  "medyan": 35.5,
+  "olayDongusuEnCokMs": 0,
+  "bayt": 1056,
+  "sha": "a95b5dda7357e4f5"
+ },
+ "posListe": {
+  "status": 200,
+  "ilkMs": 1.6,
+  "ms": [
+   1.8
+  ],
+  "medyan": 1.8,
+  "olayDongusuEnCokMs": 0,
+  "bayt": 175,
+  "sha": "ac1507ef420bf93b"
+ },
+ "posSatislar": {
+  "status": 200,
+  "ilkMs": 1.7,
+  "ms": [
+   1.1
+  ],
+  "medyan": 1.1,
+  "olayDongusuEnCokMs": 0,
+  "bayt": 31,
+  "sha": "b4d0e90c8066418d"
+ },
+ "cariListe": {
+  "status": 200,
+  "ilkMs": 425.8,
+  "ms": [
+   414.3
+  ],
+  "medyan": 414.3,
+  "olayDongusuEnCokMs": 407.9,
+  "bayt": 1227780,
+  "sha": "39fab107fd2ad9c0"
+ },
+ "cariKart": {
+  "status": 200,
+  "ilkMs": 110.7,
+  "ms": [
+   88.3
+  ],
+  "medyan": 88.3,
+  "olayDongusuEnCokMs": 0,
+  "bayt": 133741,
+  "sha": "220548a65d97a279"
+ },
+ "cariEkstre": {
+  "status": 200,
+  "ilkMs": 87.2,
+  "ms": [
+   82.2
+  ],
+  "medyan": 82.2,
+  "olayDongusuEnCokMs": 81.5,
+  "bayt": 12718,
+  "sha": "feb630818fb0d949"
+ },
+ "cariMizan": {
+  "status": 200,
+  "ilkMs": 988,
+  "ms": [
+   1126
+  ],
+  "medyan": 1126,
+  "olayDongusuEnCokMs": 1124.1,
+  "bayt": 386197,
+  "sha": "fc128edd0742c2bf"
+ },
+ "acikFaturalar": {
+  "status": 200,
+  "ilkMs": 380.2,
+  "ms": [
+   312
+  ],
+  "medyan": 312,
+  "olayDongusuEnCokMs": 0,
+  "bayt": 331494,
+  "sha": "4dca42e191bbf946"
+ },
+ "faturalar": {
+  "status": 200,
+  "ilkMs": 365.3,
+  "ms": [
+   356.5
+  ],
+  "medyan": 356.5,
+  "olayDongusuEnCokMs": 0,
+  "bayt": 281778,
+  "sha": "b449080c552095f1"
+ },
+ "alacakYaslandirma": {
+  "status": 200,
+  "ilkMs": 1184.2,
+  "ms": [
+   1114.5
+  ],
+  "medyan": 1114.5,
+  "olayDongusuEnCokMs": 0,
+  "bayt": 29333,
+  "sha": "064a27b359434804"
+ },
+ "vadeTakip": {
+  "status": 200,
+  "ilkMs": 384.1,
+  "ms": [
+   382.6
+  ],
+  "medyan": 382.6,
+  "olayDongusuEnCokMs": 369.6,
+  "bayt": 2108900,
+  "sha": "d28047e07ce4a907"
+ },
+ "gecikenTaksitler": {
+  "status": 200,
+  "ilkMs": 266,
+  "ms": [
+   254.9
+  ],
+  "medyan": 254.9,
+  "olayDongusuEnCokMs": 0,
+  "bayt": 26608,
+  "sha": "036e62a9af18d68c"
+ },
+ "cariTahsilat": {
+  "status": 200,
+  "ilkMs": 872.4,
+  "ms": [
+   1067.9
+  ],
+  "medyan": 1067.9,
+  "olayDongusuEnCokMs": 0,
+  "bayt": 22371,
+  "sha": "521ab8db0aa02486"
+ },
+ "taksitTahsilatlari": {
+  "status": 200,
+  "ilkMs": 96.2,
+  "ms": [
+   92.4
+  ],
+  "medyan": 92.4,
+  "olayDongusuEnCokMs": 0,
+  "bayt": 26260,
+  "sha": "b0c36fa03e3dd52d"
+ },
+ "nakitAkisi": {
+  "status": 200,
+  "ilkMs": 2472.5,
+  "ms": [
+   2597.3
+  ],
+  "medyan": 2597.3,
+  "olayDongusuEnCokMs": 2483,
+  "bayt": 15022595,
+  "sha": "4b7d293172ce2196"
+ },
+ "anaDefter": {
+  "status": 200,
+  "ilkMs": 2519.3,
+  "ms": [
+   2257.7
+  ],
+  "medyan": 2257.7,
+  "olayDongusuEnCokMs": 0,
+  "bayt": 6500,
+  "sha": "f2e706cf954181db"
+ },
+ "kdvMahsup": {
+  "status": 200,
+  "ilkMs": 2979.6,
+  "ms": [
+   3214.2
+  ],
+  "medyan": 3214.2,
+  "olayDongusuEnCokMs": 3214.9,
+  "bayt": 870,
+  "sha": "15698e8f7c16c0a8"
+ },
+ "stok": {
+  "status": 200,
+  "ilkMs": 137.2,
+  "ms": [
+   133.9
+  ],
+  "medyan": 133.9,
+  "olayDongusuEnCokMs": 0,
+  "bayt": 98820,
+  "sha": "6e164c8b79964fc1"
+ },
+ "stokDegerleme": {
+  "status": 200,
+  "ilkMs": 467.7,
+  "ms": [
+   10.5
+  ],
+  "medyan": 10.5,
+  "olayDongusuEnCokMs": 5.2,
+  "bayt": 342348,
+  "sha": "f9616a0233b212a1"
+ },
+ "profil": {
+  "status": 200,
+  "ilkMs": 5.2,
+  "ms": [
+   2.5
+  ],
+  "medyan": 2.5,
+  "olayDongusuEnCokMs": 0,
+  "bayt": 1973,
+  "sha": "5ed3fdad2c825ff2"
+ },
+ "kdvOzeti": {
+  "status": 200,
+  "ilkMs": 1475.9,
+  "ms": [
+   1331,
+   1496.9,
+   1471
+  ],
+  "medyan": 1471,
+  "olayDongusuEnCokMs": 0,
+  "bayt": 12084,
+  "sha": "b1467c2623526f17"
+ },
+ "mutabakatKilitsiz": {
+  "status": 200,
+  "ilkMs": 4960.4,
+  "ms": [
+   5227,
+   5121.8,
+   4970.7
+  ],
+  "medyan": 5121.8,
+  "olayDongusuEnCokMs": 0,
+  "bayt": 11550,
+  "sha": "4d51b3147572a037"
+ },
+ "onIzlemeKilitsiz": {
+  "ms": [
+   13262.6,
+   14107.7
+  ],
+  "medyan": 14107.7,
+  "olayDongusuEnCokMs": 180.9,
+  "durum": "done",
+  "bayt": 28973252,
+  "sha": "1d20c922104e758d"
+ },
+ "kilitKoy": {
+  "status": 200,
+  "ms": 5012,
+  "olayDongusuEnCokMs": 19.5
+ },
+ "mutabakatKilitli": {
+  "status": 200,
+  "ilkMs": 16670.4,
+  "ms": [
+   9502.4,
+   6684.6,
+   9237.2
+  ],
+  "medyan": 9237.2,
+  "olayDongusuEnCokMs": 9504.3,
+  "bayt": 11475,
+  "sha": "3e025038ff3f7708"
+ },
+ "cariKartKilitli": {
+  "status": 200,
+  "ilkMs": 133.9,
+  "ms": [
+   127.2
+  ],
+  "medyan": 127.2,
+  "olayDongusuEnCokMs": 125.5,
+  "bayt": 133741,
+  "sha": "220548a65d97a279"
+ },
+ "cariEkstreKilitli": {
+  "status": 200,
+  "ilkMs": 132.3,
+  "ms": [
+   136.1
+  ],
+  "medyan": 136.1,
+  "olayDongusuEnCokMs": 0,
+  "bayt": 12718,
+  "sha": "feb630818fb0d949"
+ },
+ "acikFaturalarKilitli": {
+  "status": 200,
+  "ilkMs": 1045.9,
+  "ms": [
+   1052.1
+  ],
+  "medyan": 1052.1,
+  "olayDongusuEnCokMs": 1043.3,
+  "bayt": 331494,
+  "sha": "4dca42e191bbf946"
+ },
+ "alacakYaslandirmaKilitli": {
+  "status": 200,
+  "ilkMs": 1883.3,
+  "ms": [
+   1854.9
+  ],
+  "medyan": 1854.9,
+  "olayDongusuEnCokMs": 1851.8,
+  "bayt": 29333,
+  "sha": "064a27b359434804"
+ },
+ "anaDefterKilitli": {
+  "status": 200,
+  "ilkMs": 1968.8,
+  "ms": [
+   2480.2
+  ],
+  "medyan": 2480.2,
+  "olayDongusuEnCokMs": 0,
+  "bayt": 6500,
+  "sha": "f2e706cf954181db"
+ },
+ "onIzlemeKilitli": {
+  "ms": [
+   13453.1,
+   15491.4
+  ],
+  "medyan": 15491.4,
+  "olayDongusuEnCokMs": 127.2,
+  "durum": "done",
+  "bayt": 28973880,
+  "sha": "f4bec93e7b3328c5"
+ },
+ "kilitKaldir": {
+  "status": 200,
+  "ms": 934.8,
+  "olayDongusuEnCokMs": 48.3
+ },
+ "yukSonda": "2.56 3.41 2.58",
+ "gecerli": "HAYIR (1 dk yük > 2)"
+}

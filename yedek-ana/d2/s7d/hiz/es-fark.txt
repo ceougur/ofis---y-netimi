@@ -1,0 +1,84 @@
+acikFaturalar.json: AYNI (325690 bayt)
+acikFaturalarKilitli.json: AYNI (325690 bayt)
+alacakYaslandirma.json: AYNI (28792 bayt)
+alacakYaslandirmaKilitli.json: AYNI (28792 bayt)
+anaDefter.json: AYNI (6389 bayt)
+anaDefterKilitli.json: AYNI (6389 bayt)
+bankaOzet.json: AYNI (1052 bayt)
+cariEkstre.json: AYNI (12151 bayt)
+cariEkstreKilitli.json: AYNI (12151 bayt)
+cariKart.json: FARK (130324 | 132334 bayt)
+    $.data.entries[0].devirRole: YALNIZ YENİDE = ""
+    $.data.entries[1].devirRole: YALNIZ YENİDE = ""
+    $.data.entries[2].devirRole: YALNIZ YENİDE = ""
+    $.data.entries[3].devirRole: YALNIZ YENİDE = ""
+    $.data.entries[4].devirRole: YALNIZ YENİDE = ""
+    $.data.entries[5].devirRole: YALNIZ YENİDE = ""
+    $.data.entries[6].devirRole: YALNIZ YENİDE = ""
+    $.data.entries[7].devirRole: YALNIZ YENİDE = ""
+    $.data.entries[8].devirRole: YALNIZ YENİDE = ""
+    $.data.entries[9].devirRole: YALNIZ YENİDE = ""
+    $.data.entries[10].devirRole: YALNIZ YENİDE = ""
+    $.data.entries[11].devirRole: YALNIZ YENİDE = ""
+cariKartKilitli.json: FARK (130324 | 132334 bayt)
+    $.data.entries[0].devirRole: YALNIZ YENİDE = ""
+    $.data.entries[1].devirRole: YALNIZ YENİDE = ""
+    $.data.entries[2].devirRole: YALNIZ YENİDE = ""
+    $.data.entries[3].devirRole: YALNIZ YENİDE = ""
+    $.data.entries[4].devirRole: YALNIZ YENİDE = ""
+    $.data.entries[5].devirRole: YALNIZ YENİDE = ""
+    $.data.entries[6].devirRole: YALNIZ YENİDE = ""
+    $.data.entries[7].devirRole: YALNIZ YENİDE = ""
+    $.data.entries[8].devirRole: YALNIZ YENİDE = ""
+    $.data.entries[9].devirRole: YALNIZ YENİDE = ""
+    $.data.entries[10].devirRole: YALNIZ YENİDE = ""
+    $.data.entries[11].devirRole: YALNIZ YENİDE = ""
+cariListe.json: AYNI (1224706 bayt)
+cariMizan.json: AYNI (383123 bayt)
+cariTahsilat.json: AYNI (21876 bayt)
+faturalar.json: AYNI (277459 bayt)
+gecikenTaksitler.json: AYNI (25553 bayt)
+genelBakis.json: AYNI (1537 bayt)
+kasa.json: AYNI (17405233 bayt)
+kdvMahsup.json: FARK (695 | 861 bayt)
+    $.data.sirayla: YALNIZ YENİDE = {"gorunur": true, "yil": "2026", "aylar": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10"], "pasif
+kdvOzeti.json: AYNI (11704 bayt)
+mutabakatKilitli.json: FARK (11124 | 11124 bayt)
+    $.data.durationMs: 14538 | 14267
+mutabakatKilitsiz.json: FARK (11199 | 11199 bayt)
+    $.data.durationMs: 5623 | 4958
+nakitAkisi.json: AYNI (14787377 bayt)
+onIzlemeKilitli.json: FARK (28801485 | 28802193 bayt)
+    $.result.onDenetim.durdurur[1].metin: "Ocak 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 714.107,07 TL, İndirilecek KDV 729.322,92 TL); Şubat 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 282.562,29 TL | "Ocak 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 714.107,07 TL, İndirilecek KDV 729.322,92 TL); Şubat 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 282.562,29 TL
+    $.result.onDenetim.durdurur[1].neYapmali: dizi uzunluğu 2 | 3
+    $.result.plan.newYear.pos: YALNIZ YENİDE = {"posBazinda": {}, "desteklenmeyen": [], "satislar": []}
+    $.result.rapor.rows[20][2]: "Ne Yapmalı: (1) Ocak 2026 ile Haziran 2026 arasındaki 6 ay Dönem Kilidi içinde; önce Yönetim › Sistem › Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 31.12.2 | "Ne Yapmalı: (1) Ocak 2026 ile Haziran 2026 arasındaki 6 ay Dönem Kilidi içinde; önce Yönetim › Sistem › Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 31.12.2
+    $.result.zamanlama.degerleme: 359.3 | 406.3
+    $.result.zamanlama.okuma: 1054 | 887.4
+    $.result.zamanlama.onDenetim: 3026.6 | 3117.7
+    $.result.zamanlama.plan: 1079.4 | 884
+    $.result.zamanlama.rapor: 174.8 | 155.4
+    $.result.zamanlama.tekBorcSirasi: 8150.5 | 6636.7
+    $.result.zamanlama.toplam: 16869.7 | 14660.8
+    $.result.zamanlama.yevmiye: 3022.3 | 2568.9
+onIzlemeKilitsiz.json: FARK (28800901 | 28801616 bayt)
+    $.result.onDenetim.durdurur[1].metin: "Ocak 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 714.107,07 TL, İndirilecek KDV 729.322,92 TL); Şubat 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 282.562,29 TL | "Ocak 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 714.107,07 TL, İndirilecek KDV 729.322,92 TL); Şubat 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 282.562,29 TL
+    $.result.onDenetim.durdurur[1].neYapmali: dizi uzunluğu 1 | 2
+    $.result.plan.newYear.pos: YALNIZ YENİDE = {"posBazinda": {}, "desteklenmeyen": [], "satislar": []}
+    $.result.rapor.rows[20][2]: "Ne Yapmalı: (1) Devirden önce Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile mahsubu yapılmamış 10 ayı, ilki Ocak 2026 ve sonuncusu Ekim 2026 olmak üzere e | "Ne Yapmalı: (1) Devirden önce Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile mahsubu yapılmamış 10 ayı, ilki Ocak 2026 ve sonuncusu Ekim 2026 olmak üzere e
+    $.result.zamanlama.degerleme: 346.7 | 504.7
+    $.result.zamanlama.okuma: 892 | 990.8
+    $.result.zamanlama.onDenetim: 1142.2 | 1124.8
+    $.result.zamanlama.plan: 1134.7 | 1030.1
+    $.result.zamanlama.rapor: 168.6 | 155.5
+    $.result.zamanlama.tekBorcSirasi: 7620.8 | 7778
+    $.result.zamanlama.toplam: 12894.1 | 13091
+    $.result.zamanlama.yevmiye: 1586.3 | 1503.8
+posListe.json: AYNI (175 bayt)
+posSatislar.json: AYNI (31 bayt)
+profil.json: AYNI (1920 bayt)
+stok.json: AYNI (98220 bayt)
+stokDegerleme.json: AYNI (340228 bayt)
+taksitTahsilatlari.json: AYNI (25089 bayt)
+vadeTakip.json: AYNI (2086560 bayt)
+TOPLAM: 25 AYNI, 7 FARK (32 yol)
