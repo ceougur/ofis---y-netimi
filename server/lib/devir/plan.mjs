@@ -292,7 +292,10 @@ export function accountRows({ party, account, debit, credit, items, option, year
     const receivable = item.side === "receivable";
     // Alacak tarafındaki yükümlülük olmayan kalem (avans, fazla ödeme, açık iade belgesi) net satıra girer (EK-1 M2 A: "Net açılış satırı … K'de açık ALACAK"); alacak tarafındaki
     // yükümlülükler (alış faturası, Alacak Yaz) ve borç tarafındaki her kalem (gecikmişe girer — EK-1 §1 adım 5) ayrı açık kalem (türetildi: M2 A değişmezi).
-    if (!receivable && !item.due) continue;
+    // 2.5.2 birleşik tur D (3)(c) — BM-KTAIADE-R (c) / KTA-IADE §23 BAŞ MİMAR 3: K'de AÇIK SATIŞTAN İADE belgesi (müşterinin alacağı; belgesi ≤K defterinden tek anlamlı eşlenen — returnDocOf)
+    // net satıra değil AYRI kaleme gider (devirsiz Açık Faturalar'daki 'Borç (Satıştan İade)' satırı; açık alıştan iade kalemiyle aynı düzen). Bakiye / defter değişmez (net satır kalemi
+    // kadar küçülür); kalem ödeme rolünde, vadesi asıl gün (devirsiz borç sırasındaki yeri). Ayırt edilemeyen (aynı cari / gün / tutarda birden çok) iade eskisi gibi net satırda.
+    if (!receivable && !item.due && !returnDocOf(item, party, returns)) continue;
     open.push({ item, cls, amount, receivable });
   }
   // Aynı gün sırası: açık kalemler vade sırasıyla, eşitse belge tarihi, eşitse kuyruğun kendi sırası (EK-1 M12; ders 31).

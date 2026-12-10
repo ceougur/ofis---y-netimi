@@ -2638,7 +2638,9 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
         // v2.1.0 (K1): iade belgesinin açığı da (satıştan iade: müşterinin alacağı → Açık Borç; alıştan iade: tedarikçinin borcu → Açık Alacak).
         // 2.5.2 D4c TUR 3 (B5): devirli dosyada K'de açık kalan faturanın yeni yıldaki kalemi de (lib/devir/open-items.mjs) — devirsiz eşdeğeriyle aynı satır ve özet. Devirsizde AYNEN.
         const own = invoices()?.openItems ? invoices().openItems(day, { returns: true }) : [];
-        const devirItems = invoices()?.allEntryStates ? devirOpenInvoiceItems(store, day, { entryStates: () => invoices().allEntryStates() }) : [];
+        // 2.5.2 birleşik tur D (3)(a) — BM-KTAIADE-R (a) / KTA-IADE §23 BAŞ MİMAR 1: devirli dosyada K'de açık iade belgesinin kalemi de (returns: true — devirsiz openItems(…, { returns: true })
+        // ile aynı satır). Devirsiz dosyada devir kalemi yok → liste AYNEN.
+        const devirItems = invoices()?.allEntryStates ? devirOpenInvoiceItems(store, day, { entryStates: () => invoices().allEntryStates(), returns: true }) : [];
         const list = (devirItems.length ? [...own, ...devirItems] : own).filter(item => !query.account || item.accountId === query.account).sort((a, b) => a.days - b.days);
         const bucket = days => (days >= 0 ? "Vadesi Gelmemiş" : days >= -30 ? "1–30 Gün" : days >= -60 ? "31–60 Gün" : days >= -90 ? "61–90 Gün" : "90+ Gün");
         const sum = side => roundMoney(list.filter(item => item.side === side).reduce((total, item) => total + item.open, 0));

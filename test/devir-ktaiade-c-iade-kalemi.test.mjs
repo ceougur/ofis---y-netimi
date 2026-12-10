@@ -10,8 +10,8 @@
 //   · Kalanı kalemin tutarından (120) okuyan kod: S2'de Ocak geri ödemesi 50 → Kalan 70 beklenir (devirsiz 70) — kırmızı.
 //   · Kalemi her zaman (returns verilmeden de) veren kod: Genel Bakış'ta Açık Alacak 120 / 70 olur (devirsiz 0) ve dv0 boş değil — kırmızı.
 //   · Vadeyi devir gününden (01.01.2027) veren kod: vade 16.12.2026 / gün −20 beklenir — kırmızı.
-// BAŞ MİMAR KARARI GEREKİYOR (rapor): Açık Faturalar raporunun çağrısı (routes/report-center.mjs) `returns: true` vermeden devirli Açık Faturalar'da satır GÖRÜNMEZ — o dosya bu turun
-// sınırı dışında; öneri yaması ve onunla koşulmuş kanıt raporda. Satıştan iade (M) için devir planında ayrı kalem yok (net satıra girer) — ayrıca BAŞ MİMAR KARARI GEREKİYOR.
+// 2.5.2 birleşik tur D (3) — BEKLENTİ BİLEREK DEĞİŞTİ (BM-KTAIADE-R (a)(c)): Açık Faturalar raporu `returns: true` ile çağırır (test/birlesik-d-ktaiade-252.test.mjs); K'de açık SATIŞTAN
+// iade (M) de ayrı devir kalemi: "Devir: <no> Satıştan İade (<gün>)", 'credit', rol ödeme, vade asıl gün — devirli açık iade satırı devirsizle AYNI ('purchase' — Açık Borç 120).
 import assert from "node:assert/strict";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -78,13 +78,14 @@ describe("KTA-IADE (c) — D4a TUR 14 İş 3: devirli dosyada K'de açık iade b
     r.idsB = idsB;
   });
 
-  it("devir planı açık alıştan iade kalemini belge numarası + türüyle yazar (tutar 120, rol ödeme, vade asıl gün)", async () => {
+  it("devir planı açık alıştan ve satıştan iade kalemini belge numarası + türüyle yazar (tutar 120, rol ödeme, vade asıl gün)", async () => {
     const store = r.devirli.server.app.store;
     const kalem = store.all("SELECT account_id AS cari, kind, amount, note, due_date AS due, devir_role AS rol FROM account_entries WHERE id LIKE 'devir-____-kalem-line:%' ORDER BY note").map(row => ({ ...row }));
     console.log(`KTAIADE-C-KALEM ${JSON.stringify({ tz: process.env.TZ || "", kalem })}`);
     assert.deepEqual(kalem, [
       { cari: r.idsB.S1, kind: "debt", amount: 120, note: `Devir: ${r.idsB.r1No} Alıştan İade (16.12.2026)`, due: "2026-12-16", rol: "odeme" },
       { cari: r.idsB.S2, kind: "debt", amount: 120, note: `Devir: ${r.idsB.r2No} Alıştan İade (16.12.2026)`, due: "2026-12-16", rol: "odeme" },
+      { cari: r.idsB.M, kind: "credit", amount: 120, note: `Devir: ${r.idsB.rMNo} Satıştan İade (16.12.2026)`, due: "2026-12-16", rol: "odeme" },
     ].sort((x, y) => (x.note < y.note ? -1 : 1)));
   });
 
@@ -109,6 +110,7 @@ describe("KTA-IADE (c) — D4a TUR 14 İş 3: devirli dosyada K'de açık iade b
     assert.deepEqual(out.devirli.iade.filter(item => item.accountId !== "M"), [s("S1", r.idsB.r1No, 120), s("S2", r.idsB.r2No, 70)]);
     assert.deepEqual(out.devirsiz.iade.filter(item => item.accountId === "M").map(item => [item.side, item.open]), [["purchase", 120]], "devirsiz satıştan iade: Açık Borç 120");
     assert.equal(out.devirli.iade.filter(item => item.accountId === "M" && item.side === "sale").length, 0, "ters yönlü (satıştan) iade 'sale' satırı vermez");
+    assert.deepEqual(out.devirli.iade.filter(item => item.accountId === "M").map(item => ({ ...item, number: "" })), out.devirsiz.iade.filter(item => item.accountId === "M").map(item => ({ ...item, number: "" })), "satıştan iade (M) devirli = devirsiz: Açık Borç 120");
     assert.equal(out.devirli.varsayilan, 0, "returns verilmezse iade kalemi dönmez (Genel Bakış / Alacak Yaşlandırma AYNEN)");
   });
 
