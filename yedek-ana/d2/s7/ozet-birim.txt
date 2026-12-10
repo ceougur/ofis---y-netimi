@@ -7,3 +7,5 @@
 12:49:59 BAŞLA s7-tam-UTC-p02 (TZ=UTC) yük 7.94 6.52 6.49; grup bellek 13309 / 13674 MB, failcnt 4013596
 13:18:02 BİTTİ s7-tam-UTC-p02 çıkış 1; # tests 2485 # pass 2482 # fail 3 # cancelled 0 # skipped 0 ; grup bellek 10111 / 13674 MB, failcnt 4013596
 13:18:04 BAŞLA s7-komsu-IST-p00 (TZ=Europe/Istanbul) yük 2.29 4.92 7.31; grup bellek 10110 / 13674 MB, failcnt 4013596
+13:48:01 BAŞLA (yeniden, tek parça) s7-komsu-IST-p00 (TZ=Europe/Istanbul) yük 2.48 4.78 4.84; grup bellek 12858 / 13674 MB, failcnt 4013596
+14:42:57 BİTTİ s7-komsu-IST-p00 çıkış 1; # tests 2519 # pass 2515 # fail 4 # cancelled 0 # skipped 0 ; grup bellek 11613 / 13674 MB, failcnt 4170066
