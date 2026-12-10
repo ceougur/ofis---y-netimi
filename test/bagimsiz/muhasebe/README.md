@@ -2924,6 +2924,32 @@ yazan kod Ocak mahsubunu değiştirir. İ18-5 — bir türde devri reddeden kod 
 - **POS_IADE_ASIMI:** devirli dosyada arşivdeki tahsilat tutarı ve arşivdeki iadeler de sayılır.
 - **İ18-6:** Aralık (K yılı) mahsubundan SONRA o aya alış iadesi → kâhin susar (senaryo hatası); sürücü bu bileşimi üretmemeli ya da adım reddi beklemeden atlamalı.
 
+### Tam mutasyon ve kanıt (bakım 18; ham çıktılar `docs/kanit/2026-12-10/kc38-*`)
+
+- Öz test (`test_model.py`): UTC **365 / 365** çıkış 0 (117 sn), İstanbul **365 / 365** çıkış 0 (163 sn). `uret_beklenen.py` çıkış 0, `--denetle` "güncel" çıkış 0.
+- Yeni / değişen mutantların hedefli koşusu (441:453 = B158, B160, B163–B172; tam takım, failfast YOK): UTC 12 / 12 öldü (630 sn), İstanbul 12 / 12 öldü (445 sn), çıkış 0; nedenler okundu (ders 38) —
+  her biri kendi kuralının testinde kırmızı (B160 → s179a / s187a / s187b …; B163 → s184a / s185a; B164 → ST21 / KD3_AF / B16 rastgele; B165 → s174a / s186a / tohum 7; B166 → s186a / s34 / KD3 tohum;
+  B167 → s186b / KD5_KD6 / KD2 tohum; B168 → s187a; B169 → B18 alış iadesi / s188; B170 → ret kümesi / B16 önceki yıl / s164; B171 → B18 alış iadesi; B172 → s190a; B158 → SSUR1).
+- Tam mutasyon (453 mutant; `MUTASYON_HIZLI=1`, `MUTASYON_PARALEL=3`, her parça kendi 1800 s sınırıyla, bitince commit + yedek dalı; iki TZ ardışık, aynı anda değil):
+
+| Parça | UTC (süre · çıkış · sonuç) |
+|---|---|
+| 0:30 | 192 sn · 0 · 30 / 30 öldü |
+| 30:60 | 147 sn · 0 · 30 / 30 öldü |
+| 60:90 | 155 sn · 0 · 30 / 30 öldü |
+| 90:120 | 174 sn · 0 · 30 / 30 öldü |
+| 120:210 | 306 sn · 0 · 90 / 90 öldü |
+| 210:300 | 314 sn · 0 · 90 / 90 öldü |
+| 300:390 | 304 sn · 0 · 90 / 90 öldü |
+| 390:453 | 433 sn · 0 · 63 / 63 öldü |
+
+  UTC toplam 453 / 453 öldü, yaşayan 0 (ilk dört parça ölçüm için 30'luk; süre görülünce 90'lık). İstanbul: KOŞUYOR (aşağıya eklenecek).
+- Eski kâhin kırmızısı (taban be4da99a3'ün modeli + yeni testler, UTC; `-k b18 -k B18 -k SSUR1_kilit -k s179`): çıkış 1, 19 testin 9'u kırmızı — nedenler: kaynaklı testler ve s187a / s187b
+  `KeyError 'cari'` (dil eki yok), SSUR1 `TypeError None` (eski SUS), s190a `KeyError 'P1'` (eski çöküş — İ18-1 (b) keşfi), s190b `TypeError None` (SUS), B18 alış iadesi "AssertionError not raised"
+  (eski RET), s179a af8 None (SUS). Yeşil kalanlar: s184a / b, s185a / b, s186a / b, s188, s189 (kural eski kâhinde zaten vardı — yorum tablosu "zaten var"), s179b (kilitsiz ikiz), s110_s179 (ilgisiz
+  `-k` eşleşmesi).
+- G3 (tabana göre): DEĞİŞEN yalnız s179a / s179b (yeni rapor yaprakları 80 / 100; KALKAN 0, DEĞİŞEN değer 0) + 24 yeni dosya (s184–s190 senaryo ve beklenen); BEKLENMEYEN 0.
+
 ### KULLANICIYA SORULMALI (kc38 — iki kâhin ortak; TEK liste; önceki bakımlarda sorulanlar YİNELENMEDİ — KS35-1 yanıtsız, AYNEN SUS)
 
 **KS38-1 — kilitli / devredilmiş dönemde BAĞSIZ (ya da taksit kartına bağlı) POS tahsilatının kilitten sonraki iadesi.** S-KC37-1 = B'nin alanı "o tahsilatla kapanmış satış faturası"; bağsız tahsilat
