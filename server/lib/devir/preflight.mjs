@@ -90,7 +90,10 @@ const monthAccusative = ym => `${monthText(ym).replace(/ \d{4}$/, "")} ${yearAcc
 // (iletinin `tamListe` alanı → report.mjs "Ayrıntı" satırı); 'ne yapmalı' ilk ve son ayı söyler; kilit / sonraki mahsup adımlarındaki ay listeleri de aynı kısaltmayla (ilk – son ay + sayı).
 export const KDV_AY_KISA = 3;
 const monthSpan = months => (months.length > KDV_AY_KISA ? `${monthText(months[0])} ile ${monthText(months.at(-1))} arasındaki ${months.length} ay` : listText(months.map(monthText)));
-export function kdvMahsupsuzIletisi(rows = []) {
+// 2.5.2 KTB (a) (S-D4A8-2 = C, S-D4A11-1 = A; DEVİR NEDEN DURDU): eski 'ne yapmalı' cümlesi AYNEN kalır, ardına 'Sırayla Mahsup Et' düğmesi adıyla ve ekran yoluyla gelir — yalnız
+// düğmenin yılı (bugünün yılı − 1; routes/tax.mjs sequenceState) bu ayların yılıysa (düğme başka yılı mahsup ederdi). today verilmezse (eski çağıran) adım yazılmaz.
+export const SIRAYLA_DUGME = "Sırayla Mahsup Et";
+export function kdvMahsupsuzIletisi(rows = [], { today = "" } = {}) {
   const list = [...rows].sort((a, b) => (a.ay < b.ay ? -1 : a.ay > b.ay ? 1 : 0));
   const later = [...new Set(list.flatMap(row => row.sonrakiMahsuplar || []))].sort();
   const locked = list.filter(row => row.kilitli);
@@ -104,6 +107,10 @@ export function kdvMahsupsuzIletisi(rows = []) {
   steps.push(list.length > KDV_AY_KISA
     ? `Devirden önce ${where} ile mahsubu yapılmamış ${list.length} ayı, ilki ${monthText(list[0].ay)} ve sonuncusu ${monthText(list.at(-1).ay)} olmak üzere en eskiden başlayarak sırayla mahsup edin, sonra devri yeniden başlatın`
     : `Devirden önce ${where} ile ${listText(list.map(row => monthAccusative(row.ay)))} ${list.length > 1 ? "sırayla " : ""}mahsup edin, sonra devri yeniden başlatın`);
+  const buttonYear = /^\d{4}-/.test(today) ? String(Number(today.slice(0, 4)) - 1) : "";
+  if (list.length && buttonYear && list.every(row => String(row.ay).slice(0, 4) === buttonYear)) {
+    steps.push(`Ya da ${where} penceresindeki ${SIRAYLA_DUGME} düğmesiyle ${buttonYear} yılının mahsubu yapılmamış aylarını ilk aydan başlayarak tek seferde mahsup edin, sonra devri yeniden başlatın`);
+  }
   const line = row => `${monthText(row.ay)} KDV mahsubu yapılmamış (Hesaplanan KDV ${tlText(row.hesaplananMinor)}, İndirilecek KDV ${tlText(row.indirilecekMinor)})`;
   const long = list.length > KDV_AY_KISA;
   return devirIletisi({
@@ -432,7 +439,7 @@ export function devirPreflight(facts = {}, plan = null, { isRoot = false, today 
   const kdvYear = String(K || "").slice(0, 4);
   const unoffset = unoffsetAll.filter(row => String(row.ay).slice(0, 4) === kdvYear);
   const unoffsetOld = unoffsetAll.filter(row => String(row.ay).slice(0, 4) < kdvYear);
-  if (unoffset.length) stop.push(kdvMahsupsuzIletisi(unoffset));
+  if (unoffset.length) stop.push(kdvMahsupsuzIletisi(unoffset, { today }));
   if (unoffsetOld.length) warn.push(oncekiYilKdvIletisi(unoffsetOld));
   // Planın kendi sorunları (kapanış = açılış tutmuyor, sınıflandırılmamış tablo) ve değişmezleri.
   for (const problem of [...readProblems, ...(plan?.sorunlar || [])]) stop.push(problemIletisi(problem, { names, K }));

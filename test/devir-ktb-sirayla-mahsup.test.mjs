@@ -8,7 +8,7 @@
 // DERS 59 — hangi yanlış kod bu testi geçerdi?
 //  · Eşdeğerlik verisi (Mart devreden yönde, Nisan devredeni kullanır, Haziran iadeli ve ödenecek yönde): aylar arası devredeni taşımayan kod Nisan'da 'kullanılan devreden 0, ödenecek
 //    300,00' yazar (beklenen: kullanılan devreden 400,00, sonraki aya 100,00); sırayı karıştıran kod Haziran'ı devredensiz (ödenecek 500,00) yazar ya da sonraki ay engeline takılır;
-//    iadeyi görmeyen kod Haziran'da Hesaplanan 600,00 (beklenen 500,00) yazar. Hepsi tek tek mahsupla bayt bayt eşitliği de bozar.
+//    iadeyi görmeyen kod Haziran'da İndirilecek 0,00 / ödenecek 500,00 (beklenen 100,00 / 400,00) yazar. Hepsi tek tek mahsupla bayt bayt eşitliği de bozar.
 //  · Yıl seçimi verisi (bugün 2027; 2024, 2025, 2026'da mahsupsuz ay, devir yok): S-D4A11-1'in B seçeneği (son devirden sonraki ilk yıl) 2024'ü, C seçeneği (ekranda seçili ayın yılı;
 //    test 2025 ayını seçer) 2025'i verir — ikisi de 'yıl 2026, yalnız 2026-05 mahsup edildi' beklentisini geçemez.
 //  · Ortada engel: önceki ayları geri alan kod Mart'ı siler (beklenen: Mart KALIR); engeli yok sayan kod Nisan'ı yazar.
@@ -22,8 +22,9 @@ import assert from "node:assert/strict";
 import { after, describe, it } from "node:test";
 import { boot, must } from "./banka-210-ortak.mjs";
 import { trialBalances } from "./banka-210-hesap-ortak.mjs";
-import { NOW, previewOf } from "./fixtures/devir-d4b1-ortak.mjs";
-import { basicScenario, takas } from "./fixtures/devir-d4b2-ortak.mjs";
+import { K, NOW, previewOf } from "./fixtures/devir-d4b1-ortak.mjs";
+import { basicScenario } from "./fixtures/devir-d4b2-ortak.mjs";
+import { devirliKur } from "./fixtures/devir-d4a-yeni-yil.mjs";
 import { createUser } from "./helpers.mjs";
 import { iletiDenetimi } from "../server/lib/devir/iletiler.mjs";
 import * as taxRoutes from "../server/routes/tax.mjs";
@@ -60,15 +61,15 @@ async function world(api, { aralik = false } = {}) {
   const sale = await invoice(api, "sale", c, "S-06b", "2026-06-08", 500); // 391 100,00
   const detail = await must("S-06b", api.get(`${INV}/${sale.id}`));
   const line = (detail.invoice || detail).lines[0];
-  await must("S-06b iadesi", api.post(INV, { kind: "sale_return", accountId: c, originalId: sale.id, issueDate: "2026-06-20", lines: [{ originLineId: line.id, qty: 1 }], payment: { rest: "open" }, force: true })); // 391 −100,00
-  // Haziran: 391 600 − 100 = 500,00; devreden 100 kullanılır → ödenecek 400,00.
+  await must("S-06b iadesi", api.post(INV, { kind: "sale_return", accountId: c, originalId: sale.id, issueDate: "2026-06-20", lines: [{ originLineId: line.id, qty: 1 }], payment: { rest: "open" }, force: true })); // iade KDV'si 191 100,00 (indirilecek)
+  // Haziran: 391 600,00, 191 100,00 (satıştan iadenin KDV'si indirilecek KDV'dir); devreden 100 kullanılır → 600 − 100 − 100 = ödenecek 400,00.
   if (aralik) await invoice(api, "sale", c, "S-12", "2026-12-10", 250); // 391 50,00
   return { c, s };
 }
 const EXPECTED = [
   { month: "2026-03", o: 20000, i: 60000, ci: 0, co: 40000, p: 0 },
   { month: "2026-04", o: 40000, i: 10000, ci: 40000, co: 10000, p: 0 },
-  { month: "2026-06", o: 50000, i: 0, ci: 10000, co: 0, p: 40000 },
+  { month: "2026-06", o: 60000, i: 10000, ci: 10000, co: 0, p: 40000 },
 ];
 async function kdvOzeti(api) {
   const rep = await must("KDV Özeti", api.get("/api/workspace/report-center/kdv-ozeti?from=2026-01-01&to=2026-12-31"));
@@ -175,10 +176,9 @@ describe("KTB (a) — 'Sırayla Mahsup Et' (S-D4A8-2 = C, S-D4A11-1 = A)", () =>
   });
 
   it("geçen yıl devredilmişse düğme GÖRÜNMEZ, uç 409; yetkisiz kullanıcı (personel) uçtan 403", { timeout: 300_000 }, async () => {
-    const side = track(await boot({ now: NOW }));
-    await basicScenario(side.api);
-    const { job } = await takas(side.api);
-    assert.equal(job.state, "done", JSON.stringify(job.error || {}).slice(0, 300));
+    const source = track(await boot({ now: NOW }));
+    await basicScenario(source.api);
+    const side = track(await devirliKur(source, { K, now: NOW }));
     const view = await must("pencere", side.api.get(`${TAX}/vat-offset?month=2026-12`));
     assert.ok(view.sirayla, "yanıtta 'sirayla' yok (taban)");
     assert.equal(view.sirayla.gorunur, false);
