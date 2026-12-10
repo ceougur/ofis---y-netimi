@@ -2,3 +2,5 @@
 10:21:44 KOPYALAR: YENİ bfa7d0816 (v2.5.1 görünür), ESKİ 2b5262568 + 15 dosya; ürün kodu farkı taban↔uç:  8 files changed, 337 insertions(+), 30 deletions(-)
 10:21:46 BAŞLA yk-kta2-yeni-UTC (TZ=UTC) yük 2.96 5.36 6.69; grup bellek 6344 / 13674 MB, failcnt 3779669
 10:29:33 BİTTİ yk-kta2-yeni-UTC çıkış 0; # tests 37 # pass 37 # fail 0 # cancelled 0 # skipped 0 ; grup bellek 7038 / 13674 MB, failcnt 3779669
+10:29:36 BAŞLA yk-kta2-degisen-UTC (TZ=UTC) yük 7.97 3.99 5.15; grup bellek 6993 / 13674 MB, failcnt 3779669
+10:54:41 BİTTİ yk-kta2-degisen-UTC çıkış 0; # tests 146 # pass 146 # fail 0 # cancelled 0 # skipped 0 ; grup bellek 8955 / 13674 MB, failcnt 3779669
