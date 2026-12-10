@@ -1,0 +1,29 @@
+(node:8351) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ N0 ağ hatasız: para olayından sonra ön izleme yenilendi (istek 1)
+  ✓ N0 ağ hatasız: yazılan Başlangıç '2026-10-31' korunur (kutu '2026-10-31')
+  ✓ N0 ağ hatasız: ön izleme yeni tutarı gösterir (105,00)
+  ✓ T1: düşen ön izlemede 'Sunucuya ulaşılamadı' yazısı
+  ✓ (b) ön koşul: ölçüm başında düşen okuma işareti duruyor (işaretler ["/api/workspace/report-center/cari-tahsilat"]; düşüş → ölçüm 1762 ms, planlı yenileme ömrü 4000 ms)
+  ✓ T1 para olayı: Başlangıç kutusu '2026-10-31' kalır (kutu '2026-10-31')
+  ✓ T1 para olayı: odak Bitiş kutusunda kalır (odak to)
+  ✓ T1 para olayı: ana alan yeniden kurulmaz (kurulum 0)
+  ✓ T1 para olayı: ön izleme isteği atılmaz (istek 0)
+  ✓ T1 para olayı: 'Sunucuya ulaşılamadı' yazısı kalır
+  ✓ (b) bağlanışta eşitleme gerçekten oldu (eşitleme 1) — adım ayırt edici
+  ✓ (b)/(c) eşitleme ve planlı yenilemeden sonra kutu '2026-10-31', odak to, kurulum 0
+  ✓ (b)/(c) ön izleme isteği atılmaz (istek 0)
+  ✓ (b)/(c) yeni bildirim yok (0)
+  ✓ Ön İzle: istek yazılan dönemle (from 2026-10-31)
+  ✓ Ön İzle: ekran toplamı 116,00 = API toplamı (100 + 5 + 11)
+  ✓ T2 üç para olayı: cari araması 'Al' kalır (kutu 'Al')
+  ✓ T2: odak cari aramasında (odak cari arama)
+  ✓ T2: ana alan yeniden kurulmaz (kurulum 0)
+  ✓ T2: öneri listesi açık
+  ✓ R kalıcı 500: para olaylarında ön izleme isteği yok (istek 0)
+  ✓ R kalıcı 500: 'Sunucu işlemi tamamlayamadı.' bildirimi tekrarlanmaz (yeni bildirim 0 [])
+  ✓ sayfada JavaScript hatası yok
+
+Senaryo D4a TUR 11 İş R (Rapor Merkezi düşen ön izleme): 23 geçti, 0 kaldı. Ekranlar: test/e2e/artifacts/senaryo-d4a11-rapor-merkezi-252
+
+[kanit] s7d-e2e-senaryo-d4a11-rapor-merkezi-252-UTC: GEÇTİ · çıkış 0 · 23/23 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit c319431 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
