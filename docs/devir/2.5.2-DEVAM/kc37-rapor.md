@@ -11,7 +11,9 @@ carinin kalem raporlarına daraldı. Cari kâhininde kural değişmedi; iki yeni
 2 cari senaryo; öz testler iki TZ'de geçti (muhasebe 350 / 350, cari 17746 / 17746), eski kâhinde yeni testlerin 7'si beklenen nedenlerle kırmızı, hedefli 9
 mutantın hepsi öldü, G3'te BEKLENMEYEN 0. Tam mutasyon iki TZ parça tablosu §6'da. Bir para sorusu (K-D 3 KS 1, yanıtsız) yeniden soruluyor; üç baş mimar notu var.
 
-SÜREN KOŞU: muhasebe tam mutasyon (UTC p2 … p4, sonra İstanbul p1 … p4)
+Tam mutasyon (442 mutant) iki TZ'de 442 / 442 ÖLDÜ, yaşayan 0.
+
+SÜREN KOŞU: yok (bütün koşular bitti, kanıtlar commit edildi).
 
 ## 2. Madde yorumları (girdi §1.1–§1.7, §2.1–§2.4)
 
@@ -73,6 +75,32 @@ Tam tablolar: muhasebe `test/bagimsiz/muhasebe/README.md` "Kâhin bakımı 17 / 
 
 Senaryo düzeltmeleri (kural değişmedi; her biri senaryo yorumunda "ELLE HESAP / SENARYO DÜZELTMESİ" notuyla): s175 / s177 `kapali` (Y9: işaret Kartı Kapat / iptal, ödenmiş kart açık görünür);
 s182 2025 kârını sıfırlayan alış eklendi (iki yıllık arşiv değişmezi, §11); s179a / s179b F0 öne alındı (öz test SenaryoHijyeni — aynı seride geri tarih; sayılar değişmez).
+
+## 6. Öz test + mutasyon (iki TZ; kanıtlar `docs/kanit/2026-12-09/kc37-*`)
+
+| Koşu | UTC | İstanbul |
+|---|---|---|
+| Cari öz test (`oz-test.py`, elle senaryolar + 200+ mutantlar) | 17746 / 17746, çıkış 0 (15:16–15:46, 09.12) | 17746 / 17746, çıkış 0 (15:47–15:58) |
+| Muhasebe öz test ilk koşu (`test_model.py`) | 349 / 350, çıkış 1 — SenaryoHijyeni (s179 sıra-tarih) → senaryo düzeltmesi (`-ilk`) | 349 / 350, çıkış 1 (aynı) |
+| Muhasebe öz test (31d1198, 10.12) | **350 / 350, çıkış 0** (131 sn) | **350 / 350, çıkış 0** |
+| Hedefli mutasyon 433:442 (paralel 2) | temel 344 / 0 kırmızı; 9 / 9 ÖLDÜ, çıkış 0 | — (tam mutasyonda) |
+
+Tam mutasyon (442 mutant; `MUTASYON_HIZLI=1` — ilk kırmızıda duran kip, ölü mutantın kırmızı sayısı 1 görünür; her parça kendi 1800 sn sınırıyla, `yuk-kilit.sh` altında; her parçada
+temel 344 test 0 kırmızı; her parça biter bitmez 'Kanıt:' commit'i + yedek dalı). Öz testin 350'si ile mutasyonun 344'ü arasındaki fark: mutasyon koşucusu SenaryoHijyeni gibi
+modelden bağımsız sınıfları koşmaz.
+
+| Parça | UTC (süre, çıkış, sonuç) | İstanbul (süre, çıkış, sonuç) |
+|---|---|---|
+| p1 0:111 | 9 dk 0 sn (paralel 3) · 0 · 111 / 111 ÖLDÜ | 10 dk 15 sn (paralel 2) · 0 · 111 / 111 ÖLDÜ |
+| p2 111:194 | 5 dk 51 sn · 0 · 83 / 83 ÖLDÜ | 6 dk 26 sn · 0 · 83 / 83 ÖLDÜ |
+| p3 194:277 | 8 dk 45 sn · 0 · 83 / 83 ÖLDÜ | 7 dk 21 sn · 0 · 83 / 83 ÖLDÜ |
+| p4 277:360 | 5 dk 52 sn · 0 · 83 / 83 ÖLDÜ | 5 dk 21 sn · 0 · 83 / 83 ÖLDÜ |
+| p5 360:442 | 12 dk 7 sn · 0 · 82 / 82 ÖLDÜ | 11 dk 59 sn · 0 · 82 / 82 ÖLDÜ |
+| Toplam | **442 / 442 ÖLDÜ** | **442 / 442 ÖLDÜ** |
+
+UTC'nin ilk p2 denemesi (111:222, paralel 3) makine yükü 13'e çıkınca (ana oturumun 01:16 bildirimi) 01:15 UTC'de KENDİ sürecim durduruldu — BELİRSİZ, sonuç sayılmadı
+(`kc37-muh-mutasyon-UTC-p2-durdurulan-cikti.txt`); parça küçültülüp paralel 2 ile yeniden koşuldu. İki TZ AYRI ve ardışık koşuldu (aynı anda değil). Parçalar arasında kâhin kodu değişmedi
+(yalnız kanıt / rapor commit'leri).
 
 ## 7. Eski modelde kırmızı (ders 7, 38)
 
@@ -146,3 +174,47 @@ tahsil edilmiş bir satış faturası yeni yılda POS iadesiyle (kısmen) geri �
 - Cari tarafta iade Düzenle (1.2 (b), 1.7 Düzenle kolu), devir / POS / KF / KDV (dil yok).
 - KS 1'in kendisi (yanıtsız — §10).
 - Programın koşusu (kâhin ajanı; sürücü / program karşılaştırması ana oturumda).
+
+## 14. Okunan dosyalar (bağımsızlık denetimi için)
+
+Kaynak: kendi oturum kaydımdan çıkarılan okuma komutlarının AYNEN listesi `docs/kanit/2026-12-09/kc37-okunan-komutlar.txt` (252 satır; her komut ilk 260 karakteriyle; sıkıştırmadan önceki
+kısım da dahil). Özet:
+- Görev / karar: `docs/devir/2.5.2-DEVAM/kc37-istem.txt` (tamamı), `kc37-kararlar.md` (tamamı), `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md` (tamamı), CLAUDE.md (oturumla yüklenen), kendi `kc37-rapor.md`.
+- Muhasebe kâhini: `README.md` 1–250, 2258–2340, 2666–2830 ve kendi bakım 17 bölümü (2808–son); `model.py` parça parça (ör. 93–96, 350–354, 386–400, 436–480, 549–551, 1070–1128, 1294–1330,
+  1463–1506, 1536–1984, 2040–2256, 2568–3015, 3058–3500, 3640–4130, 4420–4446, 4510–4750, 4805–4845, 5640–5720, 5878–5905); `senaryolar_elle.py` 1–140 ve 4380–5790 arası bölümler;
+  `test_model.py` 1–30, 2060–2208; `mutasyon.py` 1–60, 826–960; `uret_beklenen.py` başı; `uretici.py` (B16 tohumları); `senaryolar/beklenen/s137d…`, `s141…` (G3 için).
+- Cari kâhini: `KARARLAR.md` 7218–7300, 7309–7337, 7405–7430, 7489–7560; `model.py` (cari) 7990–8030 ve `iade` / `__init__` satırları (grep); `oz-test.py` 1–60, 425–520 (bölüm başlıkları grep);
+  `senaryolar/d79…`, `d80…` (örnek), kendi d81 / d82.
+- Eski kâhin kopyası (`/root/destek-ortam/kc37-a/eski/`) yalnız koşuldu; `model.py` iki grep.
+- Kendi araç ve çıktı dosyalarım (`/root/destek-ortam/kc37-a/**`), `/root/destek-ortam/yuk-kilit.sh` (başı).
+- BEYAN (sınırda): 09.12'de bir `grep -rl 'kc36\|oz-test' docs/kanit/2026-12-0*/` komutu başka işlerin kanıt klasöründe DOSYA ADI aradı; çıktı yalnız üç dosya adıydı
+  (`docs/kanit/2026-12-02/ana-yk1/...` — `kos.sh`, `yk1-kc-oz-UTC.json`, `yk1-kc-oz-Istanbul.json`), içerikleri gösterilmedi / okunmadı. Amaç cari öz test komutunun adını bulmaktı.
+- Yasak listesindeki yollar (server/, client/, bulut/, packaging/, tools/ — `kanit.mjs` yalnız çalıştırıldı —, programın testleri, test/e2e, test/mutabakat, test/fixtures, muhasebe-surucu,
+  öbür kâhinler, cari YAPIM-ASAMASI / BILINEN, iş listeleri, docs/erp, kc37 dışı docs/devir) OKUNMADI — komut listesinde tarandı, eşleşme yok. Cari `kos.mjs` okunmadı / koşulmadı.
+
+## 15. Değişen yollar (taban fdc1f9dd8'den)
+
+- `test/bagimsiz/muhasebe/`: `model.py`, `mutasyon.py`, `test_model.py`, `senaryolar_elle.py`, `README.md`; `senaryolar/` 22 senaryo (20 yeni + s137d, s172), `senaryolar/beklenen/` 28 (20 yeni + s137d,
+  s139a, s139b, s141, s148a, s148b, s157, s172).
+- `test/bagimsiz/cari/`: `model.py` (mutant 451), `KARARLAR.md` (§49), `senaryolar/d81-…`, `senaryolar/d82-…`.
+- `docs/devir/2.5.2-DEVAM/kc37-rapor.md`; `docs/kanit/2026-12-09/kc37-*` (öz test, eski kırmızı, hedefli / tam mutasyon parçaları, G3 dökümleri, okunan komutlar).
+
+## 16. Commit listesi (eskiden yeniye)
+
+270c2a0fa yorum (koddan önce) · 8cae9994f taslak · 268bd787f model + dil eki + s174–s179 + B151–B159 · 3e77885f4 beklenenler + s175 / s177 düzeltmesi · 39580305b cari d81 / d82 + mutant 451 ·
+d9c641091 s180–s183 · 85be5e029 s182 düzeltmesi · 09a8076fa kod sırasında netleşen + SÜRÜCÜ İÇİN · 3fbf862aa taslak · 3ff8b1007 SSUR1 testi daraltılmış SUS'a göre · 31d1198c3 s179 sıra-tarih ·
+59b6a29b7 Kanıt (öz test, eski kırmızı, hedefli, G3) · d23661a57 / baf266c18 / 1dfc2a447 / 48f7326e3 / bf197fb98 Kanıt UTC p1–p5 · feca18e92 taslak · 7cd967c5e / 0754ced64 / aee140baa /
+9585cc492 / 3ee9f7c9c Kanıt İstanbul p1–p5 · (bu rapor commit'i — kimliği teslim iletisinde).
+
+## 17. Dal ucu
+
+Teslim iletisinde (`git log -1` + `git ls-remote origin claude/ajan-252-kc37`).
+
+## 18. Ana oturumun yeniden koşacağı komutlar (worktree kökünden; her biri `bash /root/destek-ortam/yuk-kilit.sh timeout -k 5 <sn>` altında, iki TZ için TZ değiştirilir)
+
+- Muhasebe öz test (~2,5 dk): `KANIT_DIR=<k> TZ=UTC node tools/kanit.mjs kos kc37-muh-oz-UTC -- python3 -I -B test/bagimsiz/muhasebe/test_model.py` → 350 / 350
+- Cari öz test (~11–30 dk, yüke bağlı): `KANIT_DIR=<k> TZ=UTC node tools/kanit.mjs kos kc37-cari-oz-UTC -- python3 -I -B test/bagimsiz/cari/oz-test.py` → 17746 / 17746
+- Yeni mutantlar (~10 dk): `cd test/bagimsiz/muhasebe && MUTASYON_ARALIK=433:442 MUTASYON_PARALEL=2 python3 -I -B mutasyon.py` → temel 344 / 0, 9 / 9 ÖLDÜ
+- Tam mutasyon parçası (her biri 5–12 dk): `cd test/bagimsiz/muhasebe && MUTASYON_ARALIK=<a:b> MUTASYON_HIZLI=1 MUTASYON_PARALEL=2 python3 -I -B mutasyon.py` (0:111, 111:194, 194:277, 277:360, 360:442)
+- Eski kırmızı (~1 dk): taban `t252-d2b`'nin `test/bagimsiz/muhasebe/` kopyasına bu commit'in `senaryolar_elle.py`, `senaryolar/`, `test_model.py` konur; `python3 -I -B <kopya>/test_model.py -k b17 -k s172 -k s137d -k BakimB16` → 30'un 7'si kırmızı (§7)
+- Beklenen dosyaları (~1 dk): `cd test/bagimsiz/muhasebe && python3 -I -B uret_beklenen.py` → "214 senaryo yazıldı", `git status` temiz
