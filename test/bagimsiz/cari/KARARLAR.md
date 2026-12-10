@@ -7621,3 +7621,12 @@ ayıran yalnız kart toplamı / tahsil edilen (d81'de zaten var — mutant 451 v
 
 - Kilitli dönemde faturaya bağlı POS tahsilatının kilitten sonraki iadesi: programda iade, faturayı AÇMAMALI; carinin açık kalemlerinde / gecikmişinde iade gününde (vadesi iade günü) ayrı borç kalemi
   ("POS İadesi <gün>") görünmeli; tahsilat kaydının tutarı değişmemeli. Kâhinin dil adımı aynı (`tahsilat_iade`); yeni alan yok.
+
+### Kanıt (bakım 38; ham çıktılar `docs/kanit/2026-12-10/kc38-*`)
+
+- Öz test (`oz-test.py`, bütün mutantlar dahil): UTC **17868 / 17868** çıkış 0 (339 sn, commit 29f490f), İstanbul **17868 / 17868** çıkış 0 (318 sn, commit 1e957ee). 250 mutant satırının
+  hepsi YAKALANDI; yeni 452 / 453 / 454 DEĞERLE (ilk yakalayan: 452 → d77 `k1:fatura:F4:acik`, 453 → d83 `k1:cari:K:gecikmis`, 454 → d85 `adim:i2:durum`), eski 438 / 447 / 451 hâlâ DEĞERLE.
+- Eski kâhin kırmızısı (taban be4da99a3'ün modeli + yeni senaryolar, d7* / d8*): çıkış 1, 4 / 8 — d77 / d83 / d84 / d85 kırmızı (neden: eski Y35-10 (c) SUS — yeni anahtarlar YOK; d85'te Y38-1 (b)
+  belirsizi yok); d76 / d81 / d86 / d87 yeşil (d76 / d81 eski; d86 / d87 Y38-4 tek okumasının kapsam eki — model değişmedi).
+- G3 (tabana göre, 117 senaryo, rastgele dahil): DEĞİŞEN 1 (d77 — i4 anahtarları YOK → değer, projeksiyon / takvim / vade takibinde i4 kalemi, belirsizden Y35-10 i4 çıktı), YENİ d83–d87,
+  KALKAN 0, BEKLENMEYEN 0. SUS'tan ÇIKAN: d77 i4 (Y35-10 (c)); SUS'a GİREN: d85 C1 (bağsız — KS38-1) ve d85 C2 (Y38-1 (b) — KS38-2).
