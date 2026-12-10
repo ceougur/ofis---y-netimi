@@ -1,0 +1,69 @@
+diff --git a/test/bagimsiz/cari/kos.mjs b/test/bagimsiz/cari/kos.mjs
+index 2aeb6f8dd..e76aaa266 100644
+--- a/test/bagimsiz/cari/kos.mjs
++++ b/test/bagimsiz/cari/kos.mjs
+@@ -153,7 +153,7 @@ async function kos(senaryo) {
+   const P = {};
+   const ham = {};
+   const hatalar = [];
+-  const ids = { cari: {}, fatura: {}, faturaTutar: {}, faturaAdet: {}, faturaCari: {}, faturaTur: {}, kart: {}, evrak: {}, seri: {}, aktar: {}, anahtar: {}, hareket: {}, kayitOdeme: {}, yedek: {}, giris: {}, mizan: {}, anahtarSimdi: senaryo.anahtar };
++  const ids = { cari: {}, fatura: {}, faturaTutar: {}, faturaAdet: {}, faturaCari: {}, faturaTur: {}, kart: {}, evrak: {}, seri: {}, aktar: {}, anahtar: {}, hareket: {}, kartHareket: {}, kayitOdeme: {}, yedek: {}, giris: {}, mizan: {}, anahtarSimdi: senaryo.anahtar };
+   let urun = null;
+   let seri = 0;
+   const durum = (adim, r) => {
+@@ -483,12 +483,15 @@ async function kos(senaryo) {
+           // 2.5.2 SE2 (§47 Y35-10): POS İşlemleri › İade — satış, tahsilat ADIMININ kendi hareket kimliğinden (`account_entries:<id>`; cari / tutarla değil — aynı caride iki POS
+           // tahsilatı karışmasın) → POST /bank/pos/sales/:id/refund {amount, date, note} (istemci hof-bank-pos.js İade penceresi). Ret nedeni yanıtın KODUNDAN (nedenYaz).
+           const h = ids.hareket[a.tahsilat];
+-          const satislar = h ? await api("GET", `/api/workspace/bank/pos/sales?row=${encodeURIComponent(`account_entries:${h.id}`)}`) : null;
++          // 2.5.2 KC-39 eşlemesi (ana oturum): kart_tahsilat {yol: "pos"} adımının satışı taksit hareketinin kimliğinden (`plan_entries:<id>`); cari tahsilatınınki eskisi gibi
++          const kh = h ? null : ids.kartHareket[a.tahsilat];
++          const satir = h ? `account_entries:${h.id}` : kh?.id ? `plan_entries:${kh.id}` : "";
++          const satislar = satir ? await api("GET", `/api/workspace/bank/pos/sales?row=${encodeURIComponent(satir)}`) : null;
+           const sale = (satislar?.data?.sales || []).find(x => x.kind === "sale");
+-          ham[`iade:${a.id}`] = { tahsilat: a.tahsilat, hareket: h?.id ?? null, satislar: satislar?.status ?? "yok", sale: sale?.id ?? null };
++          ham[`iade:${a.id}`] = { tahsilat: a.tahsilat, hareket: h?.id ?? kh?.id ?? null, satislar: satislar?.status ?? "yok", sale: sale?.id ?? null };
+           if (!sale) {
+             P[`adim:${a.id}:durum`] = "hata";
+-            hatalar.push(`${a.id}: POS satışı bulunamadı (tahsilat ${a.tahsilat}, hareket ${h?.id ?? "yok"})`);
++            hatalar.push(`${a.id}: POS satışı bulunamadı (tahsilat ${a.tahsilat}, hareket ${h?.id ?? kh?.id ?? "yok"})`);
+             break;
+           }
+           const r = await api("POST", `/api/workspace/bank/pos/sales/${sale.id}/refund`, { amount: tlMetin(kurusOf(a.tutar)), date: t, note: a.id });
+@@ -497,10 +500,11 @@ async function kos(senaryo) {
+           // 2.5.2 7. adım (KC-38 birleşimi, ana oturum): iade carinin hareketlerine AYRI kalem yazdıysa (S-KC37-1 = B — kilitli dönem tahsilatının kilitten sonraki iadesi;
+           // notu adımın kimliği) kimliği kaydedilir → kâhinin `hareket:<iade>` / takvim / Vade Takip / projeksiyon okumaları bu kalemi bulur (önceden kaydedilmiyordu → "okunamadı").
+           // Ayrı kalem YOKSA (iade faturayı açtı) hata yazılmaz: kâhin o kalemi beklemiyorsa okuma yapılmaz, bekliyorsa fark "okunamadı" olarak kalır (ders 4).
+-          if (r.status === 200 && h) {
+-            const g = await api("GET", `/api/workspace/accounts/${ids.cari[h.cari]}`);
++          const sahip = h || kh; // KC-39: kartlı POS iadesinin ayrı kalemi kartın carisinde aranır
++          if (r.status === 200 && sahip?.cari) {
++            const g = await api("GET", `/api/workspace/accounts/${ids.cari[sahip.cari]}`);
+             const e = (g.data?.entries || []).find(x => x.note === a.id);
+-            if (e) ids.hareket[a.id] = { cari: h.cari, id: e.id };
++            if (e) ids.hareket[a.id] = { cari: sahip.cari, id: e.id };
+           }
+           break;
+         }
+@@ -723,10 +727,20 @@ async function kos(senaryo) {
+         case "kart_tahsilat": {
+           // bakım 17 eşlemesi (yalnız eşleme): adımın fazlasiniAvansYaz alanı = 'Kalanı Aşan Tutar' sorusuna 'Fazlasını Avans Yaz' yanıtı → isteğin overpay alanı; alan yoksa istek eskisi gibi (program kalanı aşan tutarı reddeder).
+           // bakım 6 eşlemesi (yalnız eşleme): Taksitler'den açılan kartın (kart_ac) Taksit Tahsilatı — kart kimliği ids.kart'tan; Tablodan Aktar kartı kayıt anahtarıyla (eskisi gibi)
++          // 2.5.2 KC-39 eşlemesi (ana oturum, B2 birleşimi; yalnız eşleme — §51 Y39-1 (iii) dil eki): `yol: "pos"` → Taksit Tahsilatı formunun POS yolu (method "card" + posId,
++          // tek çekim; Kasa'ya yazılmaz — cari `tahsilat {yol: "pos"}` ile aynı istek alanları). Taksit hareketinin kimliği (yanıtın entryId'si) tahsilat_iade için saklanır
++          // (`plan_entries:<id>`); kart hareketi carinin hareketleri arasında olmadığı için ids.hareket'e YAZILMAZ (hareket okumaları değişmez). `yol` yoksa istek eskisi gibi.
++          let pos = null;
++          if (a.yol === "pos") {
++            pos = await posKur();
++            if (!pos) break;
++          }
+           const kartId = ids.kart[a.kayit]?.id;
+           const planlar = kartId ? [] : (await api("GET", "/api/workspace/plans")).data?.plans || [];
+           const pl = kartId ? { id: kartId } : planlar.find(x => x.caseKey === ids.anahtar[a.kayit]);
+-          durum(a, await api("POST", `/api/workspace/plans/${pl?.id}/entries`, { kind: "in", amount: tlMetin(kurusOf(a.tutar)), date: t, method: "cash", cashForce: true, similarOk: true, ...(a.fazlasiniAvansYaz ? { overpay: true } : {}) }));
++          const r = await api("POST", `/api/workspace/plans/${pl?.id}/entries`, { kind: "in", amount: tlMetin(kurusOf(a.tutar)), date: t, method: pos ? "card" : "cash", ...(pos ? { posId: pos, installments: 1 } : {}), cashForce: true, similarOk: true, ...(a.fazlasiniAvansYaz ? { overpay: true } : {}) });
++          durum(a, r);
++          if (pos && r.status === 200) ids.kartHareket[a.id] = { cari: ids.kart[a.kayit]?.cari, id: r.data?.entryId ?? null };
+           break;
+         }
+         case "geri_al": {
