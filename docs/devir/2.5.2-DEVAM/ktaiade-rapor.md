@@ -2,7 +2,7 @@
 
 Taban: t252-kta2-taban (2b5262568). Yedek dalı: claude/ajan-252-ktaiade.
 
-SÜREN KOŞU (10.12 09:25 UTC; f287cb4f8): (1) kâhin / sürücü sen (kahin-cari, kahin-defter iki TZ; surucu-muhasebe) + taban sürücü — son-kos.sh; (2) komşu beş parça UTC — komsu-kos.sh; (3) mutasyon M3 / M8 / M10 yeni kodda; (4) odaklı hız ölçümü af3. Kanıt /root/destek-ortam/ktaiade/. Önceki tur: sen UTC kahin-cari 05:29 bellek sınırında öldürüldü (137, BELİRSİZ); taban kâhin adımları kilit beklerken süre sınırına takıldı (124) — hepsi yeniden koşuluyor.
+SÜREN KOŞU (10.12 10:40 UTC; f7b719a70 — WeakMap düzeltmesi): (1) odaklı hız ölçümü af5 (eski/yeni dönüşümlü, flock -x); (2) mutasyon M3 / M8 / M10 son kodda; (3) kâhin / sürücü sen + taban sürücü — son-kos.sh (son-kos2.out); (4) komşu beş parça UTC (komsu-kos2-UTC.out). f287 üzerindeki ilk son-kos / komşu koşuları kod değiştiği için DURDURULDU (kahin-cari UTC 29806/29806 ve komşu p00 343/343 o kodda GEÇTİ; son kodda yeniden). Kanıt /root/destek-ortam/ktaiade/.
 
 ## 0 — Tasarım ve taban yeniden üretimi
 - docs/devir/2.5.2-DEVAM/ktaiade-tasarim.md (commit b3a566475); ham çıktı docs/kanit/2026-12-10/ktaiade-0/ (iki TZ sayıları aynı).
@@ -44,3 +44,6 @@ SÜREN KOŞU (10.12 09:25 UTC; f287cb4f8): (1) kâhin / sürücü sen (kahin-car
   (Açık Faturalar medyan eski 568 / 487 / 681 / 636 / 810 / 740 ↔ yeni 711 / 560 / 735 / 779 / 875 / 913 ms). Tabanın obligation-queue.mjs'iyle kurulan varyant 729 / 806 = taban
   → neden (a)'nın her carinin kuyruk sonucuna 'side' geçişini kapanışla tutan tembel okuyucusu. Düzeltme: alan yalnız devir kalemi olan caride, değer olarak. 28 test iki TZ yeşil.
 - Devirsiz yanıt özetleri (sha) eski = yeni (bayt eşitliği) bütün okumalarda.
+
+- f287cb4f8 sonrası odaklı ölçüm 4 (altı açılış, eski/yeni dönüşümlü, GEÇERLİ olan 5): Açık Faturalar ≈ eşit (yeni 626 / 646 ↔ eski 563 / 638 / 681), Alacak Yaşlandırma yeni 1580 / 1628 ↔ eski 1300 / 1440 / 1435 ms (~%10 yavaş).
+  Kuşku: satır durumu haritasına (entries) eklenen getter alanı. f7b719a70: devirSide sonucun ve haritanın DIŞINDA (modül düzeyi WeakMap); 28 test iki TZ yeşil (ktaiade-wm-*). Ölçüm 5 sürüyor.
