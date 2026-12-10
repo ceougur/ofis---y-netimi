@@ -1,6 +1,6 @@
 # Birleşik düzeltme turu — K ajanı RAPORU (2.5.2)
 
-SÜREN KOŞU: (taslak) kâhin cari yeni İstanbul + taban UTC / İstanbul; komşular İstanbul; kısa duman iki TZ; hız (100 bin) — sonuçlar geldikçe bu dosyaya.
+SÜREN KOŞU: hız (100 bin; UTC oncesi → eski → yeni, İstanbul yeni → eski → oncesi; özel ölçüm kilidi) — başlangıç ~20:2x UTC.
 
 Taban `t252-s7-d` = c319431b4 · yedek dalı `claude/ajan-252-birlesik-k` · tasarım notu `docs/devir/2.5.2-DEVAM/birlesik-k-tasarim.md` · göç YOK · kılavuza dokunulmadı.
 
@@ -109,18 +109,23 @@ Yaşayan mutant YOK (7 / 7 × iki TZ). "d82 düzeltmesi geri alınırsa" mutant�
 | koşu | taban UTC | taban İstanbul | sen UTC | sen İstanbul |
 |---|---|---|---|---|
 | defter (`test:kahin-defter`) | 187 / 187, fark 0, 0 yakalanmayan mutasyon | 187 / 187 | 187 / 187 | 187 / 187 |
-| cari (`test:kahin-cari`) | (SÜREN) | (SÜREN) | 30.099 / 30.099, fark 0 (BULGU 0), 7 bilinen sınır, 622 yapım, 0 yakalanmayan mutasyon, 136 senaryo | (SÜREN) |
+| cari (`test:kahin-cari`) | 30.099 / 30.099, fark 0, 7 bilinen sınır, 622 yapım, 0 yakalanmayan mutasyon, 136 senaryo | aynı | 30.099 / 30.099, fark 0 (BULGU 0), 7 bilinen sınır, 622 yapım, 0 yakalanmayan mutasyon, 136 senaryo | aynı |
+| cari — taban ↔ sen, senaryo başına bütün program değerleri ve fark listesi (`karsilastir.py`) | — | — | 136 / 136 senaryo, **değişen program değeri 0**, değişen fark listesi 0 | **0 / 0** |
+
+Başka değişen satır YOK. Beklenen: kâhin senaryoları API'den yazdığı için her satış iadesi işaretli (S-KTA2-1'in işaretsiz yolu kâhinde oluşmaz) ve kâhin Mutabakat satır listesini okumuyor. d82'nin 3 kaydı ve KALEM-KALAN'ın 4 kaydı iki TZ'de açık (yapım listesinde, paket adlarıyla). Kanıt `docs/kanit/2026-12-10/birlesik-k-2/kahin/`.
 
 ## KOMŞU TABLOSU (ders 10 / 58 / 60; liste `git grep` ile — `docs/kanit/2026-12-10/birlesik-k-2/komsu/komsu-liste.py` + `komsu-liste.txt`)
 126 dosya: borç sırası okuyan 26, kilit ailesi (kilit* / kta2-*) 17, DERS 60 on dosya, cari okuyan 28, Mutabakat okuyan 45; 10'arlı 13 parça.
 
 | parça | UTC | İstanbul |
 |---|---|---|
-| 1–13 (126 dosya) | 13 / 13 GEÇTİ — 1.397 / 1.397, 0 başarısız / iptal / atlanan | (SÜREN) |
-| — bunun içinde DERS 60 (parça 5: banka-210-mutabakat-araci, guvenilirlik-221-ariza / -bulgular / -goc / -rastgele / -tatbikat, mutabakat-213, mutabakat-araci-uyari-250, mutabakat-cekirdek, mutabakat-yil-donumu) | GEÇTİ 66 / 66 | (SÜREN) |
+| 1–13 (126 dosya) | 13 / 13 GEÇTİ — 1.397 / 1.397, 0 başarısız / iptal / atlanan | 13 / 13 GEÇTİ — 1.397 / 1.397, 0 başarısız / iptal / atlanan |
+| — bunun içinde DERS 60 on dosyası: parça 5 (kta2-g1, kta2-kdv-mahsup-sonrasi, kta2-yenile-denetim + banka-210-mutabakat-araci, guvenilirlik-221-ariza / -bulgular / -goc / -rastgele / -tatbikat, mutabakat-213) ve parça 6 (mutabakat-araci-uyari-250, mutabakat-cekirdek, mutabakat-yil-donumu + 7 cari okuyan) | parça 5 GEÇTİ 66 / 66 · parça 6 GEÇTİ 109 / 109 | parça 5 GEÇTİ 66 / 66 · parça 6 GEÇTİ 109 / 109 |
 | kaynak tarayıcılar (5 dosya; ders 58 — test dosyası sildiğim için) | GEÇTİ 73 / 73 | GEÇTİ 73 / 73 |
-| kısa duman mutabakat 500 × 2 | (SÜREN) | (SÜREN) |
-| kısa duman güvenilirlik 500 × 2 | (SÜREN) | (SÜREN) |
+| kısa duman `node test/mutabakat/kos.mjs --islem 500 --tohumlar 2` | GEÇTİ 2 / 2 (132 sn) | GEÇTİ 2 / 2 (98 sn) |
+| kısa duman `node test/guvenilirlik/kos.mjs --islem 500 --tohumlar 2` | GEÇTİ 4 / 4 (491 sn) | GEÇTİ 4 / 4 (454 sn) |
+
+Parça listeleri: `komsu-liste.txt` satır sırasıyla 10'arlı (`komsu.sh`); her parçanın ham çıktısı `komsu/utc-<n>.out`, `komsu/eur-<n>.out`. Testlerin v2.x bölümleri etiketli ağaçta koştu (0 atlanan). Şema kapısı / geri yükleme: ortak katmana, ayara, yedeğe yazmadım — gerekmedi.
 
 ## KURU BİRLEŞİM (`git merge-tree --write-tree`, HEAD = sen)
 
