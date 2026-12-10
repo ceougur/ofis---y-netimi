@@ -3,7 +3,7 @@
 Taban: t252-d2b = fdc1f9dd8 (doğrulandı: `git log --oneline -1` → fdc1f9dd8 "2.5.2: DALGA 2 birleşimi adayı …"). Yedek dalı: claude/ajan-252-kta-x.
 Ortam (başlangıç 09.12 ~14:40 UTC): Yük 2,01 / 4 çekirdek, bellek boş 15 GB, disk boş 53 GB.
 
-SÜREN KOŞU: (16:2x UTC) M14 mutantı (valör günü açılış) iki TZ — mut3-cikti; son yeşil + komşu yeniden koşuları iki TZ (kanıt docs/kanit/2026-12-09/kta-x-yesil, kta-x-komsu-yeniden). Sırada: komşu İstanbul (3 parça), devirsiz eşdeğerlik, kâhin cari / defter taban ↔ yeni iki TZ, HIZ ABBA.
+SÜREN KOŞU: (10.12 01:3x UTC) kâhin cari taban İstanbul (arka plan); sırada kâhin cari yeni İstanbul, komşu İstanbul 3 parça (--test-concurrency=1; 1 dk yük 6'nın altına inince — 01:16 ana oturum bildirimi). Kuru birleşim güncel uçlarla yapıldı (§ 18).
 
 ## 0. NASIL BOZULUR (testten ÖNCE yazıldı — görev metni listesi + TUR 9 X.4)
 | # | bozma | beklenen (karar S-D4A11-2 = A) | test |
@@ -72,9 +72,11 @@ test/devir-kta-x-pos.test.mjs — 25 sınama, 4 describe: (1) ana kabul × veri 
 |---|---|---|---|---|---|---|
 | TABAN t252-d2b, TZ=UTC | 13* | 1 | 1 | 11 | 1 | docs/kanit/2026-12-09/kta-x-kirmizi/taban-t252-d2b-UTC.txt |
 | TABAN t252-d2b, TZ=Europe/Istanbul | 13* | 1 | 1 | 11 | 1 | docs/kanit/2026-12-09/kta-x-kirmizi/taban-t252-d2b-Istanbul.txt |
-| SEN, TZ=UTC | (son koşu § 12) | | | | | |
-| SEN, TZ=Europe/Istanbul | (son koşu § 12) | | | | | |
-*Taban kırmızısı testin ilk sürümüyle (13 sınama; v2.5.1 ve Geri Al describe'ları sonra eklendi) — son hâliyle taban koşusu § 12'de.
+| TABAN fdc1f9dd8, SON test dosyası (25), TZ=UTC | 25 | 1 | 2 | 22 | 1 | docs/kanit/2026-12-09/kta-x-kirmizi-son/2026-12-09/kta-x-taban-pos-UTC.{json,log} |
+| TABAN fdc1f9dd8, SON test dosyası (25), TZ=Europe/Istanbul | 25 | 1 | 2 | 22 | 1 | …/kta-x-taban-pos-Istanbul.{json,log} |
+| SEN (ebe87d5d9; sonraki commit'ler yalnız kanıt / rapor), TZ=UTC | 25 | 25 | 0 | 0 | 0 | docs/kanit/2026-12-09/kta-x-yesil/2026-12-09/kta-x-pos-son-UTC.{json,log} |
+| SEN, TZ=Europe/Istanbul | 25 | 25 | 0 | 0 | 0 | …/kta-x-pos-son-Istanbul.{json,log} |
+*İlk iki satır testin ilk sürümüyle (13 sınama; v2.5.1 ve Geri Al describe'ları sonra eklendi); son hâliyle taban koşusu 3. ve 4. satır (2 başarısız = ana describe'ın before'u 409 + taşınamayan alt durum sınaması taban `["pos-bekleyen"]` döndürür; 22 iptal = before düştüğü için).
 TABANDAKİ NEDEN (okundu — ders 38): ana describe'ın before'u `devirliKur` kuru koşusunda 409 "Ön Denetim Devri Durdurdu" — ön izleme iletisi AYNEN (taban-on-izleme-pos-temel-UTC.txt): "Devir için son işlem tarihinde (31.12.2026) bankaya geçmemiş POS tahsilatı var: Ziraat POS 780,00 TL." + neden "Bekleyen POS tahsilatının yeni yıla açılışı programın bu sürümünde henüz yazılamıyor; devredilirse bankaya geçiş yeni yılda yanlış bakiye üretir, bu yüzden devir duruyor."; taşınamayan alt durum sınamasında taban `["pos-bekleyen"]` döndürür ('pos-bekleyen-kismi' yok).
 Güncellenen eski sınamalar: test/devir-d4a7-on-izleme-nedenleri (POS senaryosu: önce durdurur ['pos-bekleyen'] bekliyordu → şimdi durdurur [], newYear.pos.posBazinda {brüt 800, komisyon 20, net 780, adet 1}, devir 'done'); devir-d3-ileti-tum ve devir-d4b2-ileti (ileti örneği 'pos-bekleyen' → 'pos-bekleyen-kismi').
 
@@ -193,4 +195,132 @@ Komut: `MUT_TZ=<TZ> bash /root/destek-ortam/yuk-kilit.sh timeout -k 5 1500 pytho
 SONUÇ: 28 / 28 öldü (14 mutant × iki TZ; yaşayan yok). M14 sonradan eklendi (valör / vade günü yanlış yolu — DERS 59 g), ayrı koşu mut3-M14.log. 'İptal 22' olanlarda programın kendi devir denetimi kuru koşuyu durdurdu (before kancası) — öldüren neden AÇIK Türkçe 'Devir Denetimi Tutmadı' cümlesi, sözdizimi / çökme değil (ham çıktı okundu — ders 38).
 
 ## 12. YEŞİL — SON HÂLİYLE (iki TZ, temiz ağaç)
-(§ 3 tablosunun 'SEN' satırları — aşağıda doldurulur)
+`node --test test/devir-kta-x-pos.test.mjs` — UTC 25 / 25 (18,5 sn), İstanbul 25 / 25, çıkış 0, iptal / atlanan 0 (§ 3 tablosu). Test dosyasından sonra kod / test değişmedi (sonraki commit'ler kanıt ve rapor; e2e dosyası ayrı, § 13).
+E2E (§ 13) 23 / 23 iki TZ; komşu (§ 14) — UTC ve İstanbul.
+
+## 13. E2E — test/e2e/senaryo-kta-x-pos-devir-252.mjs (YENİ; ci.yml'de YOK)
+Akış (insan hızı, onay kodu klavyeyle): banka POS'u (Ziraat, %2,5 BSMV dahil, komisyon satışta) + ödeme kuruluşu (Kuruluş, KDV hariç, komisyon aktarımda) → 30.12 cariden POS 800 + 400 → saat 02.01.2027 → Yönetim › Yıl Sonu Devri → Başlat → Ön Denetim → Seçenekler → Ön İzleme → Onay → Devri Başlat → program bir kez yeniden başlar → Devir Tamamlandı → yeni yıl Banka › POS (POS İşlemleri, POS Ödeme Takvimi) → saat 04.01 → Şimdi Aktar.
+| koşu | sonuç | kanıt |
+|---|---|---|
+| YENİ, TZ=UTC | 23 / 23 GEÇTİ, çıkış 0 | docs/kanit/2026-12-09/kta-x-e2e/2026-12-09/kta-x-e2e-UTC.{json,log} |
+| YENİ, TZ=Europe/Istanbul | 23 / 23 GEÇTİ, çıkış 0 | …/kta-x-e2e-Istanbul.{json,log} |
+| TABAN fdc1f9dd8, TZ=UTC | 3 / 8 — 5 başarısız (Ön Denetim'de 1 durduran neden; 'Bankaya Geçmemiş POS Tahsilatı Var' cümlesi ekranda; İleri pasif; plan boş; Seçenekler'e geçilemedi) | docs/kanit/2026-12-09/kta-x-kirmizi-son/2026-12-09/kta-x-taban-e2e-UTC.{json,log} + ekran-taban-01-on-denetim-pos-bekleyen-durdurur.png |
+İlk UTC koşusunda iki beklenti YANLIŞTI (ben yazmıştım, program değil): (1) 'Ocak 108 bakiyesi = POS Bekleyen (Net) 1.168' — doğrusu devirsiz K'deki 108 bakiyesi 1.180 (ödeme kuruluşunun komisyonu + KDV'si 12 aktarımda düşülür; POS Bekleyen (Net) bunu önceden düşer); (2) '653 = 10' — KDV'li kuruluş komisyonu aktarımda sağlayıcı carisinden kesilir, gideri sağlayıcının faturasıyla yazılır → yeni yıl 653 = 0. Beklenti devirsiz sayıdan alınacak şekilde düzeltildi (devirli = devirsiz ilkesi; kabul testi 653'ü devirsizle zaten karşılaştırıyordu), ön koşul olarak 'devirsiz K'de 108 = 1.180' eklendi. Program DEĞİŞMEDİ.
+EKRAN GÖRÜNTÜLERİ (bakıldı): docs/kanit/2026-12-09/kta-x-e2e/ekran-{UTC,Istanbul}/01–07.
+- 01 Ön Denetim: 'Devri Durduran Nedenler 0 — Devri durduran neden yok.'; uyarılar (Aralık mahsubu, yeniden başlatma, Aralık belgeleri) — POS cümlesi yok. Taban görüntüsünde aynı yerde kırmızı 'Bankaya Geçmemiş POS Tahsilatı Var … Ziraat POS 780,00 TL ve Kuruluş POS 400,00 TL'.
+- 02 Ön İzleme: Devir Raporu, 'Devri Durduran Neden Yok', Uyarı 3.
+- 03 Onay: şirket kodu 001 yazılı, 'Devri Başlat'.
+- 04 Devir Tamamlandı: '2026 yılı 31.12.2026 tarihinde devredildi', yedek adı, durduran 0.
+- 05 yeni yıl POS İşlemleri: 30.12 Ziraat POS brüt ₺800,00 / komisyon ₺20,00 / net ₺780,00; Kuruluş POS ₺400,00 / ₺10,00 / ₺388,00 — devir öncesiyle AYNEN; 'POS Bekleyen (Net) ₺1.168,00'; 'Şimdi Aktar' pasif (valör 04.01).
+- 06 POS Ödeme Takvimi: valör 04.01.2027, net 780 + 388 'Bekliyor', toplam ₺1.168,00.
+- 07 aktarımdan sonra: '2 POS gün sonu fişi bankaya yazıldı.', POS Bekleyen ₺0,00.
+GÖRÜNÜM NOTU (yalnız gözlem, bu turun işi değil): 05'te 'Provizyon süresi geçti; POS İadesi yapın.' yanında 'İptal Et' bağlantısı da görünüyor (tabanda da aynı davranış); pencere arkasında bulanık kırmızı bir bildirim kartı var (okunamadı — sayfa hatası yok sınaması yeşil). Yeni düğme / kutu eklenmedi (ders 57 kapsamı yok).
+
+## 14. KOMŞU (ders 10 / 58 / 60) — test/ taramasıyla 439 dosya (`komsu.py`: devir · POS / alt hesap · cari okuyucuları · Mutabakat / güvenilirlik + 5 kaynak tarayıcı), üç parça (≤ 30 dk), kanıt docs/kanit/2026-12-09/kta-x-komsu/
+| parça | TZ | dosya | sonuç | not |
+|---|---|---|---|---|
+| 1 (accounts-stock … devir-d3-olgu) | UTC | 146 | 1312 / 1316 — 4 başarısız | accounts-stock ve banka-210-altin SIGKILL (~15:00 OOM); banka-210-post-statik (keepPosTrace izinli listede değildi → 88e8de992); defter-kaynak-iz-250 (devir_role kilit izinde / istisnada değildi → 5a607be48) |
+| 2 (devir-d3-plan … hakem-k5) | UTC | 146 | 1211 / 1213 — 2 başarısız | devir-hiz-onizleme (veride DURDURUR kalmadı → 4b9c7c2e2); goc-243-iade-ref ENOENT (paylaşılan sürüm kodu önbelleğinde v2.4.2 kopyası yarışta yarım — tek başına yeniden koşuldu) |
+| 3 (hesap-plani-sinif-250 … yazim-duzeni) | UTC | 147 | 1784 / 1784 GEÇTİ | |
+| YENİDEN (OOM — yeniden koşuldu) — accounts-stock, banka-210-altin, banka-210-post-statik, defter-kaynak-iz-250, devir-hiz-onizleme, goc-243-iade-ref + 5 kaynak tarayıcı (yeni e2e işlendikten sonra), --test-concurrency=1 | UTC | 11 | 127 / 127 GEÇTİ | docs/kanit/2026-12-09/kta-x-komsu-yeniden/ |
+| aynı | İstanbul | 11 | 127 / 127 GEÇTİ | aynı |
+| 1–3 | İstanbul | 439 | (§ 14b) | |
+DERS 60 satırları (ayrı): mutabakat-213, mutabakat-araci-uyari-250, mutabakat-cekirdek, mutabakat-yil-donumu, guvenilirlik-221-ariza, guvenilirlik-221-bulgular, guvenilirlik-221-goc, guvenilirlik-221-rastgele, guvenilirlik-221-tatbikat — hepsi parça 2–3'te, UTC GEÇTİ (İstanbul § 14b).
+DÜZELTİLEN KOMŞU KIRMIZILARI (bilerek; eski kodda kırmızı değildi — yeni kodun yan etkisi):
+- test/bank-post-izinli.json: keepPosTrace girdisi (devir KOPYASINDA iz işareti; account_entries / plan_entries / fin_events UPDATE; tutar değişmez; canlı dosyaya yazmaz). K6 statik 6 / 6.
+- test/defter-kaynak-iz-250.test.mjs EXCEPTIONS: account_entries.devir_role ('yalnız devir uygulayıcısı yazar'; kaynak taraması devir-d4a4-kilit-istisna) — BİLEREK DEĞİŞTİ yorumuyla. 'Dürüst' sınaması (istisnalar türetmede okunuyor) yeşil.
+- test/devir-hiz-onizleme.test.mjs: veriye fatura peşini POS'u (taşınamayan alt durum) eklendi — cari POS tahsilatı artık durdurmadığı için testin DURDURUR koşulu (DERS 59) korunur. 5 / 5.
+
+## 15. HIZ (ders 47 / 53) — temiz 100 bin (/root/destek-ortam/temiz-100k), her koşu TAZE kopya, `flock -x -w 3600 /root/destek-ortam/olcum.lock`, TZ=UTC; kanıt docs/kanit/2026-12-09/kta-x-hiz/
+ABBA sırası: eski 16:14 → yeni 16:25 → yeni 16:35 → eski 16:46 (bitti 16:56). /proc/loadavg her koşu başında ve sonunda yazıldı: 1,05 / 1,37 / 1,78 / 1,02 başta, 1,28 sonda — dördü de GEÇERLİ (yük ≤ 2 = çekirdek sayısının yarısı). Her okuma 3 kez; tabloda medyan (ms), A = eski iki koşunun, B = yeni iki koşunun ortalaması.
+NOT (30 dk bölme): ABBA dört koşu tek çağrıda ~42 dk sürdü (her koşu ~10,5 dk, her biri ayrı .json / .log); kopma olsaydı yalnız yarım koşu yinelenecekti — bir sonraki ölçümde her koşu ayrı çağrı olmalı.
+| okuma | eski 1 | yeni 2 | yeni 3 | eski 4 | A (eski) | B (yeni) | fark |
+|---|---|---|---|---|---|---|---|
+| devirsiz Cari Listesi | 730 | 673 | 896 | 856 | 793 | 785 | ≈ |
+| devirsiz cari kartı (en büyük cari) | 169 | 147 | 209 | 161 | 165 | 178 | ≈ (+13 ms) |
+| devirsiz Alacak Yaşlandırma | 2.293 | 2.125 | 2.160 | 2.330 | 2.312 | 2.143 | −7 % |
+| devirsiz Mutabakat Testi | 9.205 | 8.196 | 9.106 | 8.921 | 9.063 | 8.651 | −5 % |
+| devirsiz Ana Defter | 3.837 | 3.185 | 3.866 | 3.838 | 3.838 | 3.526 | −8 % |
+| devirsiz Alt Hesap Mizanı | 2 | 2 | 2 | 2 | 2 | 2 | = |
+| devir ön izleme (2.) | 21.403 | 18.875 | 21.143 | 20.440 | 20.922 | 20.009 | ≈ |
+| kuru koşu | 62.262 | 56.901 | 63.527 | 63.321 | 62.792 | 60.214 | ≈ |
+| ön izleme (3.) | 19.713 | 20.115 | 20.542 | 22.248 | 20.981 | 20.329 | ≈ |
+| takas | 65.929 | 68.747 | 61.619 | 62.499 | 64.214 | 65.183 | ≈ (+1,5 %) |
+| yeni yıl Mutabakat (takas sonrası) | 3.121 | 3.408 | 2.822 | 2.971 | 3.046 | 3.115 | ≈ |
+| devirli Cari Listesi | 816 | 748 | 569 | 627 | 722 | 659 | ≈ |
+| devirli cari kartı | 23 | 19 | 22 | 16 | 20 | 21 | = |
+| devirli Alacak Yaşlandırma | 1.614 | 1.370 | 1.594 | 1.293 | 1.454 | 1.482 | ≈ |
+| devirli Mutabakat Testi | 2.295 | 2.758 | 2.622 | 2.218 | 2.257 | 2.690 | **+19 % (+433 ms)**; döngü en çok 2.363 / 2.319 → 3.016 / 2.653 |
+| devirli Ana Defter | 1.430 | 1.490 | 1.443 | 1.281 | 1.356 | 1.467 | +8 % (+111 ms) |
+| devirli Alt Hesap Mizanı | 2 | 2 | 2 | 2 | 2 | 2 | = |
+Yanıt özetleri (sha, zaman alanları hariç): Cari Listesi, Yaşlandırma, Mutabakat, Ana Defter, Alt Hesap Mizanı eski = yeni (devirsiz ve devirli, dört koşu). Cari kartı özeti eski ≠ yeni (devirsiz ve devirli) — nedeni § 16'da (yalnız eklenen `devirRole` alanı).
+DEĞERLENDİRME: devirsiz yollarda kötüleşme yok. Devirli Mutabakat Testi +433 ms (100 bin satırda 2,3 → 2,7 sn) ve devirli Ana Defter +111 ms TUTARLI (iki yeni koşu da iki eski koşudan yavaş) — X'in eklediği devir POS izi okuması (integrity 519 beklenenine `devirPosTraceOf`, ledger rows()'ta devir POS bloğu); bu veride POS izi YOK, yani maliyet izin varlığını sorgulamaktan. Kullanıcının 09.12 14:49 'bu civarlardaysa düzeltme yapmayalım' kararının kapsamına girip girmediği BAŞ MİMAR'ın (§ BAŞ MİMAR KARARI GEREKİYOR).
+POS'LU 100 BİN (OLC_POS = 50; ayrı çağrı, 17:15–17:42, yük 1,11 → 1,16, GEÇERLİ): veriye 'Ölçüm POS Hesabı' + 'Ölçüm POS' ve 30.12 tarihli 50 POS tahsilatı (50 bekleyen). YENİ: ön izleme DURDURUR [] (19,4 sn), kuru koşu 'done' (57,5 sn, kırmızı değişmez yok), takas 'done' (56,6 sn), yeni yıl Mutabakat 99 / 99 yeşil (2,9 sn), devirli Ana Defter 1.357 ms, yeni yılda 50 POS izi satırı. TABAN: ön izleme DURDURUR ['pos-bekleyen'] (16,0 sn) — eski kod burada durur.
+
+## 16. DEVİRSİZ EŞDEĞERLİK (BM netleştirmesi (c)) — kanıt docs/kanit/2026-12-09/kta-x-esdeger/
+Devir YAPILMAMIŞ dosyada aynı dünya (banka POS'lu cari tahsilatı, ödeme kuruluşu, taksit kartı POS'u, fatura peşini POS'u, K günü iadesi, Ocak aktarımı) taban fdc1f9dd8 ve yeni kodda programın API'siyle kuruldu (betik esdeger.mjs.txt); 30 okuma (Cari Listesi, üç cari kartı, taksit kartı, Mutabakat Testi, Ana Defter tüm / Ocak, Alt Hesap Mizanı tüm / K yılı, POS listesi, Genel Bakış, Vade Takip, Rapor Merkezi'nin 16 raporu, iki cari ekstresi, Cari Mizanı) zaman alanı ve kimlik ayıklanarak karşılaştırıldı.
+| TZ | taban | yeni | fark |
+|---|---|---|---|
+| UTC | çıkış 0 | çıkış 0 | 8 — hepsi `/cari{M,F}/data/entries[i]/devirRole` ANAHTARI (tabanda yok, yenide ''); SAYI / METİN farkı 0 |
+| Europe/Istanbul | çıkış 0 | çıkış 0 | aynı 8 anahtar; sayı farkı 0 |
+Hüküm: devirsiz dosyada gözlenebilir SAYI değişmedi. Cari kartı yanıtına boş `devirRole` alanı eklendi (istemci okumuyor; § BAŞ MİMAR KARARI GEREKİYOR 3). HIZ § 15'te de cari kartı özetinin farkı yalnız bu alan.
+
+## 17. KÂHİN / SÜRÜCÜ (taban ↔ yeni, iki TZ) — kanıt docs/kanit/2026-12-09/kta-x-kahin/
+`npm run test:kahin-cari` ve `npm run test:kahin-defter` karşılığı (kahin1.sh: taban fdc1f9dd8 diskteki ayrı kopyada, yeni dal ucunda; TMPDIR diskte). Kâhin verisi POS bekleyen devir durumu içermiyor → beklenen: iki tarafta AYNI sayı, 0 fark.
+| kâhin | TZ | taban | yeni |
+|---|---|---|---|
+| defter | UTC | 187 / 187 GEÇTİ | 187 / 187 GEÇTİ |
+| defter | İstanbul | 187 / 187 GEÇTİ | 187 / 187 GEÇTİ |
+| cari | UTC | 29806 / 29806 GEÇTİ | 29806 / 29806 GEÇTİ |
+| cari | İstanbul | §KAHIN_CARI_TABAN_IST§ | §KAHIN_CARI_YENI_IST§ |
+Kâhin cari taban UTC ilk zincirde koşmamıştı (yük kilidi beklemesi — 75 çıkışı olası; günlük okunamadı); 10.12 00:43'te yeniden koşuldu, GEÇTİ. 10.12 00:22 kapsayıcı yeniden başlaması /dev/shm kopyasını sildi; taban kopyası diske yeniden kuruldu (koşular ondan sonra).
+
+## 18. KURU BİRLEŞİM (`git merge-tree --write-tree`)
+| karşı uç | sha | sonuç |
+|---|---|---|
+| claude/epic-thompson-w0lc2l (ilk deneme) | 44e12e0c1 | çakışmasız |
+| origin/claude/ajan-252-kta-hazir (ilk deneme) | 8f9543aad | çakışmasız |
+| claude/epic-thompson-w0lc2l (10.12 ~01:15, güncel uç) | 9bce54ce6 | çakışmasız (ağaç 95d7c1c6a), çıkış 0 |
+| origin/claude/ajan-252-kta-hazir (10.12 ~01:15, güncel uç) | 9660d1ee0 | çakışmasız (ağaç 45c1af3b7), çıkış 0 |
+Not: KTA-HAZIR da apply.mjs'e (tür işareti bloğu) ve routes/accounts.mjs'e (tür değişikliği reddi) dokunuyor; metin çakışması yok, ama birleşimden sonra iki işin testleri BİRLİKTE koşulmalı (devir-kta-x-pos + KTA-HAZIR'ın testleri; apply.mjs ortak).
+
+## 19. CI LİSTESİNE EKLENECEK (ana oturum; .github/** ve package.json bu turda YAZILMAZ)
+- package.json: `"test:senaryo-kta-x-pos-devir-252": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-kta-x-pos-devir-252.mjs",`
+- ci.yml e2e işi: `- run: node tools/kanit.mjs kos e2e-senaryo-kta-x-pos-devir-252 npm run test:senaryo-kta-x-pos-devir-252` (d4a11 satırının yanına) + Doğrulama Kapısı `--beklenen` listesine `e2e-senaryo-kta-x-pos-devir-252`.
+- release.yml: `- run: npm run test:senaryo-kta-x-pos-devir-252` (ci-kapi-listesi ci.yml ↔ release.yml aynılığını denetler — ikisi birlikte).
+- Birim test test/devir-kta-x-pos.test.mjs `npm test`'in test/ taramasıyla kendiliğinden girer (ek satır gerekmez).
+- Ekledikten sonra komşu: test/ci-kapi-listesi, test/kanit-araci, test/lisans-servisi-izolasyonu, test/platform-tasinabilirlik, test/yazim-duzeni (ders 58; bu turda beşi de yeni e2e ile yeşil — ci-kapi-listesi yalnız ci ↔ release aynılığını denetlediği için e2e'nin listede olmaması onu kırmadı).
+
+## 20. BAŞ MİMAR KARARI GEREKİYOR
+1. TAŞINAMAYAN POS ALT DURUMLARI hâlâ durdurur ('pos-bekleyen-kismi', kalem başına neden cümlesi): fatura peşini, kayıt (dosya) tahsilatı, stok satışı, taksitlerin bir kısmı ≤ K bankaya geçmiş, Banka Fişi'nden yazılmış, Onarım Bekliyor, asıl işlemi bulunamayan + POS bakiyesi ↔ bekleyen net tutmazlığı. Gerekçe: bunların ≤ K iz satırı cari hesap satırı değil (fatura / kayıt / stok / banka fişi tabloları), iz işareti (devir_role) ve okuyucu kuralı yalnız account_entries için yazıldı; kısmi aktarımda kartın yarısı eski yılda kapanmış. SEÇENEKLER: (A) bu sürümde böyle kalsın (en sık durum — cariden POS tahsilatı — çözüldü; kalanlar ileti + ne yapmalı ile durur) — ÖNERİ; (B) sonraki devir turunda fatura peşini ve kayıt tahsilatı için aynı iz düzeni (iz işareti invoices / payments tarafına; okuyucular: Açık Faturalar, kayıt tahsilatı raporu, case-collections) — dosya sınırı dışı (routes/invoices.mjs YAZILMAZ). Uç durum (banka fişi, onarım, kaynaksız) BİLİNEN SINIR olarak kalabilir.
+2. HIZ: devirli Mutabakat Testi +19 % (100 binde 2.257 → 2.690 ms) ve devirli Ana Defter +8 % (1.356 → 1.467 ms), iki yeni koşuda tutarlı; devirsiz yollarda kötüleşme yok (§ 15). Kullanıcının 09.12 14:49 'bu civarlardaysa düzeltme yapmayalım' kararının kapsamında mı? Önerim: kapsamında (mutlak artış < 0,5 sn, yalnız devirli dosyada); değilse sorgu iz varlığını önce tek COUNT ile denetleyip yoksa atlayacak şekilde daraltılabilir (integrity devirPosTraceOf, ledger rows()).
+3. Cari kartı yanıtına (`/api/workspace/accounts/:id` entries) eklenen `devirRole` alanı devirsiz dosyada '' — sayı değişmiyor, istemci okumuyor; JSON şekli değişti. Önerim: kalsın (iz satırını istemcinin ileride 'Devir İzi' diye gösterebilmesi için); istenirse yalnız devirli satırda gönderilir.
+
+## 21. KULLANICIYA SORULMALI
+YOK — para kuralı S-D4A11-2 = A ile verilmiş; devirli sayılar devirsiz sayılarla aynı (kabul testi ve e2e bunu karşılaştırıyor), kâhin farkı yok.
+
+## 22. SONRAKİ SÜRÜME
+- ≤ K'de bankaya geçmiş (kapanmış) satışların 'Asıl POS İşlemi' bağının devir kopyasında budanması — taban davranışı, X değiştirmedi.
+- HIZ betiğinin her koşusu ayrı çağrı (30 dk bölme; § 15 notu) — ölçüm aracı iç bakımı.
+- § 13 görünüm notu ('İptal Et' bağlantısı provizyon süresi geçmiş satırda; arkadaki bulanık bildirim kartı) — tabanda da aynı, X'in işi değil.
+
+## 23. SONRAKİ DEVİR TURUNA
+- X.4 #6 Devri Yenile (POS izli dosyada yenile → iz satırlarının yeniden işaretlenmesi) — D4c TUR 2'ye NOT (bu turda yalnız Geri Al → yeniden devir denendi: aynı sayılar).
+- § 20 (1) B seçilirse fatura peşini / kayıt tahsilatı izi.
+
+## 24. D5'E
+- Devir Raporu'nda yeni yıla taşınan bekleyen POS'lar ayrı bölüm olarak (POS başına brüt / komisyon / net, valör) — bugün ön izlemede newYear.pos.posBazinda var, raporun ekran düzeni D5'in işi.
+
+## 25. KÂHİN BAKIMINA GİRDİ (kâhin kodu görmez — yalnız kural cümleleri)
+- K'de bankaya geçmemiş POS tahsilatı devri durdurmaz. K+1 açılışında: POS alt hesabı (108.T) BORÇ = bekleyen satışların BRÜTÜ, karşı 519 ALACAK; ≤ K'de yazılmış komisyon için ters satır (108.T ALACAK / 519 BORÇ); ödeme kuruluşunda (KDV hariç, komisyon aktarımda) ters satır 0.
+- Yeni yıl 653 = devirsiz K'deki 653'ün yeni yıla düşen kısmı (banka POS'unda satış anındaki komisyon eski yılda kalır; kuruluşta gider sağlayıcının faturasıyla).
+- ≤ K'de kalan iz satırları (cari tahsilatının POS hareketi) yeni yıl okuyucularında 0 sayılır: cari bakiyesi, Cari Listesi, ekstre, taksit kartı ödenen, yaşlandırma, Cari Mizanı.
+- Ocak aktarımı devirli ve devirsiz dosyada aynı banka / POS / 653 sayılarını verir.
+
+## 26. KILAVUZ ÖNERİSİ (kılavuza dokunulmadı)
+Yıl Sonu Devri bölümüne kısa hap: "Bankaya henüz geçmemiş POS tahsilatları devri durdurmaz; yeni yılda Banka › POS'ta aynı tutar ve valörle görünür, valör günü 'Şimdi Aktar' ile bankaya geçer. Fatura peşini, kayıt tahsilatı, stok satışı ya da Banka Fişi'nden alınmış POS tahsilatı varsa program devri durdurur ve ne yapılacağını yazar."
+
+## 27. DOĞRULANMADI / DENENMEYEN
+- DOĞRULANMADI: case-collections (Kasa tahsilat raporunda POS izinin 0 sayılması) ve ledger devirDate yolu için ayrı kalıcı test YOK (kabul testi dolaylı okuyor; mutant tablosunda bu iki satır yok).
+- DENENMEYEN: taşınamayan alt durumların yalnız 'fatura-pesini' denendi (birim + devir-hiz-onizleme); kayit-tahsilati, stok-satisi, kismi-aktarim, onarim, banka-fisi, kaynaksiz ve 'bakiye tutmuyor' satırı test edilmedi (ileti kodu okundu). Devri Yenile POS izli dosyada (D4c TUR 2). Windows (CI'de görülecek). 1 milyon satır (S-HIZ20-1: son adayda UD). İki şirket. HIZ İstanbul'da koşulmadı (UTC ABBA + OLC_POS).
+- Ders listesinden uygulananlar: 2, 3, 5 (kâhin kodu görmeden; taban ↔ yeni), 6, 7 (taban kırmızısı + 28 mutant), 10 / 58 / 60 (komşu taraması, tarayıcılar, mutabakat / güvenilirlik ayrı satır), 12 (e2e insan hızı + klavye), 13 (sahte saat), 15 / 52 (ABBA, özel kilit, loadavg), 17 (v2.5.1 gerçek kodu verisi), 23 (eski kod ayrı worktree), 24 (disk), 36, 44, 47 / 53, 55 (parça ≤ 30 dk), 56, 59.
