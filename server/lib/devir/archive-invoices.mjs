@@ -112,3 +112,15 @@ export function archiveReturnCandidates(entry, { kind, accountId = "", invoiceSq
     }) || []
   );
 }
+
+// 2.5.2 KTA-IADE (b): kullanıcının iadesinin arşivdeki asıl faturaya başvurusu (archive_refs; lib/devir/apply.mjs 9b ile aynı sütunlar). Çağıran: routes/invoices.mjs (aynı işlemin
+// içinde, belge yazıldıktan sonra; tablo yoksa çağırmaz). Satır KULLANICININ iadesine aittir, devrin değil: devir_run = '' (kimlik `kullanici:invoices:<iade>:original_id`) — Devri
+// Yenile önceki devrin satırlarını (devir_run = önceki çalışma) siler; devrin biçimiyle yazılsaydı Yenile'den sonra asıl fatura künyesi kaybolurdu. Burada (lib/devir/) çünkü devir
+// sütunlarını yalnız lib/devir/ ve göç yazar (test/devir-d4a4-kilit-istisna).
+export function writeReturnArchiveRef(store, returnId, original, stamp) {
+  store.run("DELETE FROM archive_refs WHERE src_table = 'invoices' AND src_id = ? AND field = 'original_id'", returnId);
+  store.run(
+    "INSERT OR REPLACE INTO archive_refs (id, devir_run, src_table, src_id, field, year, doc_no, doc_date, archive_id, created_at) VALUES (?, '', 'invoices', ?, 'original_id', ?, ?, ?, ?, ?)",
+    `kullanici:invoices:${returnId}:original_id`, returnId, String(original.archived.year), String(original.number || ""), String(original.issueDate || ""), original.id, stamp,
+  );
+}

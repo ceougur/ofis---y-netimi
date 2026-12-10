@@ -52,7 +52,7 @@ import { keptOf, mergeFloor } from "../lib/number-floor.mjs";
 import { systemClock } from "../lib/clock.mjs";
 import { RESTORE_NOTICE_KEY } from "../lib/company-backups.mjs";
 import { attachDevirSide } from "../lib/devir/open-items.mjs";
-import { archiveInvoiceToken, archiveReturnCandidates, archiveYearsOf, parseArchiveInvoiceId, parseKalemInvoiceId, readArchiveInvoice } from "../lib/devir/archive-invoices.mjs";
+import { archiveInvoiceToken, archiveReturnCandidates, archiveYearsOf, parseArchiveInvoiceId, parseKalemInvoiceId, readArchiveInvoice, writeReturnArchiveRef } from "../lib/devir/archive-invoices.mjs";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
@@ -736,13 +736,10 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // Arşiv başvurusu (archive_refs; apply.mjs 9b ile aynı sütunlar). Aynı işlemin içinde, belge yazıldıktan sonra. Satır KULLANICININ iadesine aittir, devrin değil: devir_run = ''
   // (kimlik `kullanici:invoices:<iade>:original_id`). Devri Yenile önceki devrin satırlarını (devir_run = önceki çalışma) siler ve yeni planı yalnız ≤K veriden kurar; devrin biçimiyle
   // yazılsaydı Yenile'den sonra iadenin asıl fatura künyesi (kart, e-Belge BillingReference) kaybolurdu. Devri Geri Al dosyayı devir öncesine döndürür (iade de gider).
+  // Yazım lib/devir/archive-invoices.mjs writeReturnArchiveRef'te (devir sütunlarını yalnız lib/devir/ ve göç yazar — test/devir-d4a4-kilit-istisna).
   function writeArchiveRef(returnId, original, stamp) {
     if (!original?.archived || !archiveRefsReady()) return;
-    store.run("DELETE FROM archive_refs WHERE src_table = 'invoices' AND src_id = ? AND field = 'original_id'", returnId);
-    store.run(
-      "INSERT OR REPLACE INTO archive_refs (id, devir_run, src_table, src_id, field, year, doc_no, doc_date, archive_id, created_at) VALUES (?, '', 'invoices', ?, 'original_id', ?, ?, ?, ?, ?)",
-      `kullanici:invoices:${returnId}:original_id`, returnId, String(original.archived.year), String(original.number || ""), String(original.issueDate || ""), original.id, stamp,
-    );
+    writeReturnArchiveRef(store, returnId, original, stamp);
   }
 
   // Ödeme durumu (kapama): carinin defteri + faturaya bağlı ödemeler (lib/invoice-settle.mjs).
