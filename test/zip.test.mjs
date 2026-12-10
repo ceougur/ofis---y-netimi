@@ -20,12 +20,14 @@ describe("ZIP yazma/okuma", () => {
     assert.deepEqual(entries[2].data, binary);
   });
 
-  it("sistem unzip aracıyla uyumludur", { skip: !hasUnzip() }, () => {
+  const reader = systemZipReader();
+  it("sistem ZIP aracıyla (unzip ya da Windows tar) uyumludur", { skip: !reader }, t => {
+    t.diagnostic(`bağımsız okuyucu: ${reader.name}`);
     const dir = mkdtempSync(path.join(tmpdir(), "zip-"));
     try {
       const file = path.join(dir, "test.zip");
       writeFileSync(file, createZip([{ name: "x/y.txt", data: Buffer.from("tamam") }]));
-      const output = execFileSync("unzip", ["-p", file, "x/y.txt"], { encoding: "utf8" });
+      const output = reader.read(file, "x/y.txt");
       assert.equal(output, "tamam");
     } finally {
       rmSync(dir, { recursive: true, force: true });
@@ -50,11 +52,24 @@ describe("ZIP yazma/okuma", () => {
   });
 });
 
-function hasUnzip() {
+// Programın yazdığı ZIP'i programdan bağımsız bir araç okumalı: önce `unzip`; yoksa Windows'un yerleşik
+// tar.exe'si (bsdtar / libarchive, ZIP okur). GitHub'ın Windows görüntüsü 20261207'den beri `unzip`
+// taşımıyor — CI #1170'te bu test atlandı ve Doğrulama Kapısı kırmızı oldu. Git Bash'in GNU tar'ı ZIP
+// okumaz; bu yüzden System32'deki tar.exe tam yoluyla çağrılır. Hiçbiri yoksa test atlanır ve kapı
+// bunu "o platformda doğrulanmadı" diye kırmızı gösterir (sessizce geçmez).
+function systemZipReader() {
   try {
     execFileSync("unzip", ["-v"], { stdio: "ignore" });
-    return true;
-  } catch {
-    return false;
+    return { name: "unzip", read: (file, entry) => execFileSync("unzip", ["-p", file, entry], { encoding: "utf8" }) };
+  } catch {}
+  if (process.platform === "win32") {
+    const tar = path.join(process.env.SystemRoot || "C:\\Windows", "System32", "tar.exe");
+    try {
+      const version = execFileSync(tar, ["--version"], { encoding: "utf8" });
+      if (/bsdtar|libarchive/i.test(version)) {
+        return { name: `${tar} (${version.split(/\r?\n/)[0].trim()})`, read: (file, entry) => execFileSync(tar, ["-xOf", file, entry], { encoding: "utf8" }) };
+      }
+    } catch {}
   }
+  return null;
 }
