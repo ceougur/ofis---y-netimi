@@ -1,0 +1,32 @@
+{
+  "ad": "ktb-taban0-utc",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=3 test/devir-d4a8-kdv-mahsup.test.mjs test/devir-d4a9-kdv-ileti.test.mjs test/devir-d4a10-kdv-kapsam.test.mjs test/devir-d4c4-kdv.test.mjs test/devir-d4a13-o1.test.mjs test/devir-d4a13-o2.test.mjs test/devir-d4a11-yaslandirma.test.mjs test/devir-d4c4-sifirla-kilit.test.mjs test/devir-d4a13-sifirla-kapsam.test.mjs test/c7b-sifirla-kdv-mahsup-250.test.mjs test/kdv-ozeti-zincir-251.test.mjs",
+  "commit": "a95d08a5f2392cac6d344af534201ccfcbff0a5a",
+  "dal": "worktree-agent-a0d63a48de412f5ec",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T03:04:01.809Z",
+  "sure_sn": 35.4,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 44,
+    "gecen": 44,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/ktb/kanit/2026-12-10/ktb-taban0-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a0d63a48de412f5ec",
+  "ham_cikti_sha256": "51ae672cc2be35fcb7a637206dd0d75dba62f9ed87243d1fccfdcbe7167c1e60",
+  "ham_cikti_bayt": 21246
+}
