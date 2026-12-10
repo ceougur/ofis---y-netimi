@@ -1,0 +1,58 @@
+{
+  "ad": "yk-kta2-eski-e2e-Europe_Istanbul",
+  "komut": "node test/e2e/senaryo-kta2-ileti-252.mjs",
+  "commit": "2b5262568214189073485a7b895c000ed2a70b57",
+  "dal": "HEAD",
+  "kirli": 8,
+  "izlenmeyen": 8,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T11:00:02.779Z",
+  "sure_sn": 26.8,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 13,
+    "gecen": 8,
+    "basarisiz": 5,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 5 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "fark yeriyle ('Yeni yılda 100 Kasa')",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "kullanıcı cümlesi: canlı yeşil → program hatası, Devir Raporu'nu destek ekibine iletin",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "teknik ad / iç kod yok (Hesap Bazında Devirli)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "pencere devrin cümlesiyle: “”",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "veri tabanı: Sıfırlanan Cari silinmedi",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d2/yk-kta2/kanit/2026-12-10/yk-kta2-eski-e2e-Europe_Istanbul.log",
+  "klasor": "/root/destek-ortam/ana-yk/kta2-eski",
+  "ham_cikti_sha256": "b8beccfb3d37b7a857ec79158d776d5667fd56a55c5bd53dd561e894717ffd12",
+  "ham_cikti_bayt": 2191
+}
