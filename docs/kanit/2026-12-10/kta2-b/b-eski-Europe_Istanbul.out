@@ -1,0 +1,117 @@
+TAP version 13
+# (node:10959) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-2 (b) — mahsuptan sonra değişmiş KDV ayı (S-DKD2-2 = A)
+    # Subtest: ölçü KDV ekranınınkiyle aynı: Hesaplanan değişti / İ arttı → var; İ azaldı (S4 taşır) → yok; mahsupsuz ay ve K sonrası ay → yok
+    not ok 1 - ölçü KDV ekranınınkiyle aynı: Hesaplanan değişti / İ arttı → var; İ azaldı (S4 taşır) → yok; mahsupsuz ay ve K sonrası ay → yok
+      ---
+      duration_ms: 1.195792
+      type: 'test'
+      location: '/dev/shm/kta2-eski/test/kta2-kdv-mahsup-sonrasi-252.test.mjs:25:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        kdvMahsupSonrasiAylar yok (mahsuptan sonra değişmiş ay denetimi kodlanmamış)
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/kta2-eski/test/kta2-kdv-mahsup-sonrasi-252.test.mjs:17:10)
+        TestContext.<anonymous> (file:///dev/shm/kta2-eski/test/kta2-kdv-mahsup-sonrasi-252.test.mjs:26:19)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+      ...
+    # Subtest: devredilen yılın ayı DURDURUR, önceki yılınki UYARIR; dört alan temiz, sayılar ve adımlar
+    not ok 2 - devredilen yılın ayı DURDURUR, önceki yılınki UYARIR; dört alan temiz, sayılar ve adımlar
+      ---
+      duration_ms: 1.306143
+      type: 'test'
+      location: '/dev/shm/kta2-eski/test/kta2-kdv-mahsup-sonrasi-252.test.mjs:37:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        []
+        
+        0 !== 1
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 1
+      actual: 0
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/kta2-eski/test/kta2-kdv-mahsup-sonrasi-252.test.mjs:42:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: kilitli ay ve sonraki mahsup: önce kilit, sonra en yeniden geri alma
+    not ok 3 - kilitli ay ve sonraki mahsup: önce kilit, sonra en yeniden geri alma
+      ---
+      duration_ms: 0.213979
+      type: 'test'
+      location: '/dev/shm/kta2-eski/test/kta2-kdv-mahsup-sonrasi-252.test.mjs:60:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        kdvMahsupSonrasiIletisi yok (mahsuptan sonra değişmiş ay denetimi kodlanmamış)
+        + actual - expected
+        
+        + 'undefined'
+        - 'function'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'function'
+      actual: 'undefined'
+      operator: 'strictEqual'
+      stack: |-
+        fn (file:///dev/shm/kta2-eski/test/kta2-kdv-mahsup-sonrasi-252.test.mjs:17:10)
+        TestContext.<anonymous> (file:///dev/shm/kta2-eski/test/kta2-kdv-mahsup-sonrasi-252.test.mjs:61:19)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: olgu yoksa madde çıkmaz (eski okuyucu)
+    ok 4 - olgu yoksa madde çıkmaz (eski okuyucu)
+      ---
+      duration_ms: 0.234214
+      type: 'test'
+      ...
+    1..4
+not ok 1 - KTA-2 (b) — mahsuptan sonra değişmiş KDV ayı (S-DKD2-2 = A)
+  ---
+  duration_ms: 5.454031
+  type: 'suite'
+  location: '/dev/shm/kta2-eski/test/kta2-kdv-mahsup-sonrasi-252.test.mjs:24:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 4
+# suites 1
+# pass 1
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 169.600413

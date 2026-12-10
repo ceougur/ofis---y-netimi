@@ -1,0 +1,45 @@
+{
+ "ROOT": "/dev/shm/kta2-oneri",
+ "KIP": "alisiade",
+ "TZ": "UTC",
+ "kasimMahsup": 200,
+ "aralikMahsup": 200,
+ "iade": {
+  "status": 200,
+  "ileti": ""
+ },
+ "mahsuplar": [
+  "2026-11:active:Etkin:out 20000:in 0",
+  "2026-12:active:Mahsuptan Sonra Değişti:out 10000→16000:in 6000→6000"
+ ],
+ "onIzleme": {
+  "state": "done",
+  "durdurur": [
+   {
+    "kod": "kdv-mahsup-sonrasi-degisti",
+    "baslik": "Mahsuptan Sonra Değişen KDV Ayı Var",
+    "neOldu": "Aralık 2026 KDV mahsubundan sonra bu aya KDV'li kayıt girildi ya da değişti: Hesaplanan KDV 100,00 TL iken 160,00 TL oldu (60,00 TL arttı).",
+    "neden": "Devredilen yılın ayları yeni yıl dosyasında kapalıdır; mahsuptan sonraki fark yeni yıla geçerse hiçbir mahsupla kapanamaz, bu yüzden devir duruyor.",
+    "neYapmali": [
+     "Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresinin mahsup listesinde Aralık 2026 satırında Geri Al'ı seçin.",
+     "Aralık 2026'yı yeniden mahsup edin.",
+     "Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın."
+    ],
+    "nereye": "Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur"
+   }
+  ],
+  "uyarir": [
+   {
+    "kod": "yeniden-baslatma",
+    "baslik": "Program Yeniden Başlatılacak",
+    "neOldu": "İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir."
+   },
+   {
+    "kod": "erken-devir",
+    "baslik": "Aralık Belgeleri Tamamlandı mı?",
+    "neOldu": "Son işlem tarihinin üzerinden 5 gün geçti."
+   }
+  ]
+ },
+ "devir": "kuru koşu: 409 {\"ok\":false,\"error\":\"Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı). Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı. Yapılacaklar: (1) Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın. (2) Ön İzleme'yi yeniden başlatın. (3) Durduran neden kalmayınca devri yeniden onaylayın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.\",\"code\":\"on-denetim\",\"ileti\":{\"kod\":\"on-denetim\",\"seviye\":\"durdurur\",\"baslik\":\"Ön Denetim Devri Durdurdu\",\"neOldu\":\"Ön denetimde devri durduran 1 neden v\n\n409 !== 200\n"
+}
