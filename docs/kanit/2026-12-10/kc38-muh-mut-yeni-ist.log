@@ -1,0 +1,17 @@
+temel (bozulmamış model): 359 test, 0 kırmızı
+aralık 441:453: 12 / 453 mutant
+B158 İ17-13: kilitli dönemdeki POS iadesinin susması bütün senaryoyu susturur  ÖLDÜ       (1/359 test kırmızı: test_SSUR1_kilit_ya_da_devir_capraz_iade_susar)
+B160 İ18-1 (a) S-KC37-1 = A okuması: kilitli / devredilmiş dönemde faturaya bağlı POS tahsilatının iadesi kapanışı değiştirir (bugünkü SUS'a döner) ÖLDÜ       (6/359 test kırmızı: test_s179a_b17_pos_iade_devirli, test_s187a_b18_pos_turleri_devirli, test_s187b_b18_pos_turleri_devirsiz …)
+B163 İ18-2 S-KTAH-1 = B okuması: devirli dosyada Açık Faturalar karşı yönlü belgeleri net gösterir ÖLDÜ       (2/359 test kırmızı: test_s184a_b18_karsi_yonlu_mahsup_devirli, test_s185a_b18_kismi_buyuk_mahsup_devirli)
+B164 İ18-3 S-LIMIT-3: devirli dosyada Mahsup Et devir kalemiyle yeni yılın faturasını kapatmaz ÖLDÜ       (14/359 test kırmızı: test_ST21_devirsiz_es_mahsubu_K_kilidine_cekerse_m2_yakalar, test_KD3_AF_kismi_mahsup_acik_faturalar_susar, test_B16_rastgele_tohum_ekleri …)
+B165 İ18-4: devirli dosyada iade arşivdeki asıl faturaya bağlanmaz (bağsız S2 dağılır) ÖLDÜ       (3/359 test kırmızı: test_s174a_b17_kilitsiz_iade_devirli, test_s186a_b18_gecen_yil_faturasina_iade_devirli, test_tohum_7)
+B166 İ18-4 S-DKD2-3 = B okuması: devirden sonra geçen yılın faturasına iade REDDEDİLİR ÖLDÜ       (4/359 test kırmızı: test_KD3_rastgele_tohum_ekleri, test_s186a_b18_gecen_yil_faturasina_iade_devirli, test_s34_ocakta_aralik_iadesi …)
+B167 İ18-4: satış iadesinin KDV'si asıl faturanın ayına yazılır (iade ayı değil) ÖLDÜ       (9/359 test kırmızı: test_s186b_b18_gecen_yil_faturasina_iade_devirsiz, test_KD5_KD6_iki_secenek_ayni_sayilar, test_KD2_rastgele_tohum_ekleri …)
+B168 İ18-5 S-KTAX-1 = B okuması: kayıt / stok kaynaklı bekleyen POS tahsilatı devri durdurur ÖLDÜ       (1/359 test kırmızı: test_s187a_b18_pos_turleri_devirli)
+B169 İ18-6: mahsubu yapılmış ama mahsuptan sonra değişmiş K yılı ayı devri durdurmaz ÖLDÜ       (2/359 test kırmızı: test_B18_mahsuptan_sonra_alis_iadesi_susar, test_s188_b18_mahsuptan_sonra_degisen_ay)
+B170 İ18-6 / İ16-2: önceki yılların mahsuptan sonra değişmiş ayı da devri durdurur ÖLDÜ       (5/359 test kırmızı: test_ret_nedenleri_kumesi_durdurmayan_girmez, test_B16_onceki_yil_mahsupsuz_ay_yeni_yil_bilancosunda_kesin_degil, test_s164_b16_kdv_onceki_yil_bilgi …)
+B171 İ18-6: mahsuptan sonra alış iadesi (azaltan eş) SUS yok — RET verir       ÖLDÜ       (1/359 test kırmızı: test_B18_mahsuptan_sonra_alis_iadesi_susar)
+B172 İ18-1 (c): devirli dosyada arşivdeki tahsilat / iadeler POS iadesi aşımına sayılmaz ÖLDÜ       (1/359 test kırmızı: test_s190a_b18_pos_gecmis_iade_devirli)
+# tests 12
+# pass 12
+# fail 0

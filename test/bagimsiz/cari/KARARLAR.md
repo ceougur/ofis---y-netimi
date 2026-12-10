@@ -7554,3 +7554,79 @@ satırları; `model.py` `iade` / `_s234_plan` çevresi ve `MUTASYONLAR` sonu; `o
 ### SÜRÜCÜ İÇİN (bakım 37)
 
 - Yeni adım / alan YOK. İade Düzenle (Y37-3) cari dilinde yok — programda iade Düzenle'yi sürecek bir adım gerekirse dil eki ayrı bakımda (SONRAKİ SÜRÜME).
+
+
+## 50. 2.5.2 — Cari kâhini bakımı 38: S-KC37-1 = B (kilitli dönemdeki POS tahsilatının kilitten sonraki iadesi ayrı borç kalemi), d81'in dayanağı (S-K4B3-2 = B / S-KLDK-2 = A), S-KTAH-1 / S-KTAH-2 / S-DKD2-2 / S-DKD2-3 / S-KTAX-1 kapsam ekleri (10.12.2026; girdi `docs/devir/2.5.2-DEVAM/kc38-kararlar.md`; kodu görmeyen AYRI el; muhasebe kâhini bakımı 18 / K-D 6 ile aynı toplu bakım) — kural seti `2.5.0` = §13 + … + §49 + bu bölüm
+
+Okuma kuralı (girdi): "program / bugün / ölçüm / sınama / tabanda / 2.5.1'de" cümleleri ölçümdür; kural "= X" şıkkı, KÂHİNE DÜŞEN satırı ve BAŞ MİMAR satırıdır; "SENARYO VERİSİ" yalnız kurulumdur.
+İki okuma → kodlanmaz (SUS + KULLANICIYA SORULMALI). Konusu dilde HİÇ olmayan madde yalnız buraya yazılır (DENENMEYEN). Bu bölüm KODDAN ÖNCE yazıldı (ders 40); kod sırasında netleşen yer ayrı
+alt bölümde. Okunan / okunmayan dosyalar muhasebe README "Kâhin bakımı 18 / K-D 6 — Kaynaklar ve bağımsızlık" ile aynı (cari tarafında ek: bu dosyanın başlıkları, §37 S239 / Y25-3 satırları,
+§47 … §49 tamamı; `model.py` `tahsilat_iade`, `borc`, `cari_sil`, `donem_kilitle` / kilit zinciri, iade susmaları ve `MUTASYONLAR` sonu; `oz-test.py` başı; `senaryolar/` d76 / d77 / d81;
+`kos.mjs` KOŞULMADI, DEĞİŞMEDİ; YAPIM-ASAMASI.json / BILINEN.json OKUNMADI).
+
+### Kural başına yorum (Y38-1 … Y38-7)
+
+| No | Girdi | Kâhinin bugünkü okuması | Ne değişir | SUS'a dönen / çıkan | Eski → yeni beklenti | Dayanak |
+|---|---|---|---|---|---|---|
+| Y38-1 | 1.1 (i) S-KC37-1 = B | §47 Y35-10 (c): iade edilen POS tahsilatı güncel kilitte (tahsilat ≤ L < iade) → adım `sus_dkm` (iki dünyada farklı çıkan denetimler yazılmaz); kilitsiz iadede tahsilatın tutarı iade kadar azalır, kapattığı kalem KENDİ vadesiyle açılır | (a) FATURAYA BAĞLI tahsilatta (tahsilat ≤ L < iade, L iadenin YAZILDIĞI andaki kilit): tahsilatın tutarı AZALMAZ (fatura kapalı kalır), iade tutarında AYRI borç kalemi (elle borç gibi; tarih = vade = iade günü — 'POS İadesi <iade günü>'); bakiye iade kadar artar; Kasa değişmez; RET sınırı (S-SUR-1: iadeler toplamı tahsilatı aşamaz) aynen. (b) Kilit SONRADAN kaldırılır ya da tahsilatın gününden geriye alınırsa (tahsilat artık kilitte değil) ayrı kalemin akıbeti kararda yok → SUS (KS38-2; KS35-1 ile aynı aile). Kilitsiz ikiz (tahsilat > L) DEĞİŞMEZ | SUS'tan ÇIKAN: Y35-10 (c)'nin "kilitli dönemdeki tahsilat" kolu FATURAYA BAĞLI tahsilat için. SUS'ta KALAN: kilitli BAĞSIZ tahsilatın iadesi (KS38-1), "sonraki bağsız" ve S168 kolları (aynen). SUS'a DÖNEN: (b) | d77 i4: `elleYok` → değer: F4 açık 0, C4 bakiye 100, C4 gecikmiş 100 (02.12'de; iade vadesi 05.11). Yeni d83 / d84 (kararın örneği, bakış 08.01 ve 20.01), d85 (KS38-1 / KS38-2 SUS) | girdi 1.1 |
+| Y38-2 | 1.1 (ii) / (iii), 1.2, 1.3, 1.4, 1.7 | Cari dilinde DEVİR YOK (`destekofis-cari/3`) | — **kapsam dışı** (muhasebe İ18-1 … İ18-5) | — | — | DENENMEYEN |
+| Y38-3 | 1.5 S-KTAH-2 = A | `cari_sil` → §12 C1 (2.4.9): HAREKETLİ cari silinemez (bakiye 0 da olsa), hareketsiz silinir | Devirsiz kural **zaten var — §12 C1** (kararın "devirsizdeki kural" sözüyle aynı); devirli kısım **kapsam dışı** (devir yok) | — | — | girdi 1.5; DENENMEYEN (devirli) |
+| Y38-4 | 1.6 (S-K4B3-2 = B, S-KLDK-2 = A) | §49 Y37-2 / d81: kilitsiz yazılan iade (kilit sonra) S234 ile Mevcut Borç kartını küçültür — kart KS toplam 300 / kalan 300 / tahsil 0 | YOK — TEK OKUMA (aşağıda elle hesap): kart toplamı ve tahsil edileni **Y25-3**'ün ölçüsüne dayanır: "iadenin YAZILDIĞI anda … faturanın bir kısmı kuyrukta kartın DIŞINDA açık (D > 0)" — 10.01'de SKF'nin dış 300'ü 10.12 bağsız tahsilatla KAPALI (D = 0) → iadenin tamamı kartın payını düşer, kart karar (4) / S234 ile küçülür; kullanıcının seçtiği S-K4B3-2 B metni de aynı sonucu söylüyor ("kilitsizken yazılan iade eskisi gibi kartı küçültür"). "Bağlar önce" (C13.4 (3)) kuyruğun KURULUŞ sırasıdır (yazılmış bağlar bağsız paradan önce); iadenin yazıldığı anda henüz olmayan bağı geriye taşımaz. S-KLDK-2'nin B şıkkı seçilmedi (kural değil) ama parantezi de aynı | yok | yok (d81 AYNEN); yeni d86 / d87 (d81 kart vadelerinden sonraki iki bakış günü: 15.03.2027 gecikmiş 400, 15.04.2027 gecikmiş 600) | §37 Y25-3, girdi 1.6 |
+| Y38-5 | 2.1 S-DKD2-2 = A | KDV mahsubu dilde YOK | — **kapsam dışı** (muhasebe İ18-6); dil eki §4 (d) yalnız "modelde yoksa" muhasebe için — cari dilinde KDV yok | — | — | DENENMEYEN |
+| Y38-6 | 2.2 / 2.3 / 2.4 | devir / defter yok | — **kapsam dışı** (muhasebe İ18-4 / İ18-5 / İ18-1) | — | — | DENENMEYEN |
+| Y38-7 | §3 girmeyenler | — | S-DKD2-1 (Devri Yenile), 'Sırayla Mahsup Et', ileti cümleleri, Gider Ödemesi, Gelir Tablosu / Bilanço, Ödeme Hatırlatma, 102.00 kovası, yanıtsız sorular (KS35-1 AYNEN SUS) — cari dilinde ya yok ya da dokunulmadı | — | — | — |
+
+### Y38-4 — 1.6'nın elle hesabı (iki okuma; kâhin TEK okumayı seçti)
+
+Veri (d81 = S-KLDK-2'nin örneği, kilit sonra): SKF 01.12.2026 900 (3 adet); 02.12 Mevcut Borç kartı KS 600, 3 × 200, vadeler 01.02 / 01.03 / 01.04.2027 (SKF'nin 600'ünü içine alır; SKF'nin
+300'ü kartın dışında, kendi vadesi 01.12); 10.12 bağsız tahsilat 300; 05.01.2027 SKF2 300 (vadesiz → vade 05.01); 10.01 SKF'ye bağlı iade 300 (kilit YOK); sonra kilit 31.12.2026.
+
+| | Okuma 1 — "bağlar önce": dış kısım iade için AÇIK | Okuma 2 — iadenin yazıldığı an: dış kısım KAPALI (kâhin, Y25-3) |
+|---|---|---|
+| İade nereye | SKF'nin dış 300'ü (bağ); kart değişmez | Kartın payı: kart 300 küçülür (vadesi en önce gelen açık taksitten — S234 / S237) |
+| 10.12 bağsız 300 | sıradaki borca: kartın 01.02 taksiti 200 + 01.03 taksitinden 100 | SKF'nin dış 300'ü (zaman sırası; bağ yok) |
+| Kart toplamı | 600 | 300 |
+| Tahsil edilen | 300 | 0 |
+| Kalan | 300 | 300 |
+| Taksit taksit açık (vade) | 01.02: 0 · 01.03: 100 · 01.04: 200 | 01.02: 0 (küçüldü) · 01.03: 100 (100 küçüldü) · 01.04: 200 |
+| SKF2 açık | 300 (05.01) | 300 (05.01) |
+| Bakiye | 900 + 300 − 300 − 300 = 600 | 600 |
+| Gecikmiş 15.01.2027 | 300 (SKF2) | 300 |
+| Gecikmiş 15.03.2027 | 300 + 100 = 400 | 400 |
+| Gecikmiş 15.04.2027 | 300 + 100 + 200 = 600 | 600 |
+
+İki okuma yalnız **kart toplamı** (600 / 300) ve **tahsil edilen** (300 / 0) alanlarında ayrışır; açık tutarlar, vadeler, bakiye, gecikmiş aynı. Kâhin Okuma 2'de kalır (dayanak yukarıda: Y25-3'ün "YAZILDIĞI
+anda … kuyrukta" ölçüsü + kullanıcının seçtiği S-K4B3-2 B metni "kartı küçültür" — Okuma 1'de kart KÜÇÜLMEZ, seçilen metinle çelişir). Model DEĞİŞMEZ. Ana oturumun programla karşılaştırmasında
+bu iki alanda fark çıkarsa: fark yeniden üretilir (ders 6); kâhinin seçimi kullanıcıya teyit için iletilebilir (rapor "BAŞ MİMAR" bölümünde not).
+
+**Ders 59 (planlanan):** Y38-1 — "fatura yeniden açılır" okuması (A) d83'te (bakış 08.01) F1 açık 200 + gecikmiş 200 verir (B: F1 0, gecikmiş 0 — iade kaleminin vadesi 08.01, "vade < bugün" değil);
+"ayrı kalemin vadesi asıl tahsilat günü" kodu d83'te gecikmiş 200 verir; d84 (20.01) iki okumada gecikmiş 200 — yalnız F1 açık ayırır. Y38-4 — d86 / d87 bakış günleri iki okumayı ayırmaz (tablo);
+ayıran yalnız kart toplamı / tahsil edilen (d81'de zaten var — mutant 451 ve "küçültmeyi tahsilatlı taksitten yapan" kod d81'i kırmızıya çevirir).
+
+
+### Kod sırasında netleşen (bakım 38; yorum tablosu DEĞİŞMEDİ — ders 40)
+
+- **Y38-1 — tahsilat_iade:** kuralın alanı = faturaya BAĞLI (`fatura`), taksit kartına bağlı OLMAYAN, şüpheliden düşmemiş (S168) POS tahsilatı; güncel kilitte (tahsilat ≤ L < iade). Ayrı kalem elle Borç Yaz
+  yoluyla kurulur (`borc` — tarihi iade günü, vadesiz → vade = tarih, "vade < bugün" ertesi gün; C16.4 / S1); bu yüzden adımdan sonra `mizanBilinir` false (elle borcun karşı hesabı — banka — planda
+  yok; bakım 35'ten beri kilitsiz POS iadesinde mizan tahsilat tutarından türer). Aşım sayacı (S-SUR-1) ayrı kalemde de işler (iade toplamı ilk tutarla karşılaştırılır).
+- **Y38-1 (b) SUS dünyası:** iki dünyalı SUS (adım kabul / adım yok) ayrı kalem DURURKEN koşulsaydı F2 açığı iki dünyada aynı (0) çıkıp YAZILIRDI — oysa "fatura yeniden açılır" okumasında 100. Bu
+  yüzden kilit kalkınca (ya da tahsilattan önceye alınınca) kâhin o adımı ÖBÜR okumaya (tahsilat iade kadar azalır, kalem kalkar) çevirir; iki dünyada farklı çıkan fatura açığı / bakiye / gecikmiş
+  yazılmaz (d85 C2). Kilitli kalan cari (d85 C3) değerle.
+- **d77 C4:** elle tablo kâhin koşulmadan yazıldı (F4 0 / bakiye 100 / gecikmiş 100), ilk koşuda tuttu. d83 / d84: kararın F0'ı (vade 25.01) cari dilinde fatura vadesi olmadığından **vadeli elle
+  Borç Yaz** (B0) ile kuruldu — kararın bakiye 300 / 20.01 gecikmiş 200 sayıları aynen; "Açık Faturalar yalnız F0" cari dilinde ölçülmez (muhasebe s179 / s190 ölçer).
+- **Mutantlar:** 452 (A okuması — fatura yeniden açılır), 453 (ayrı kalem asıl tahsilat gününde), 454 (Y38-1 (b) SUS yok — `SUSMA_MUTANTLARI`'na eklendi). Hedefli ön bakış: 452 → d77 / d83 / d84 / d85,
+  453 → d83, 454 → d85 kırmızı; eski 438 (d76 / d77), 447 (d77 / d85), 451 (d81 / d86 / d87) hâlâ kırmızı. Kanıt koşusu aşağıda.
+
+### SÜRÜCÜ İÇİN (bakım 38)
+
+- Kilitli dönemde faturaya bağlı POS tahsilatının kilitten sonraki iadesi: programda iade, faturayı AÇMAMALI; carinin açık kalemlerinde / gecikmişinde iade gününde (vadesi iade günü) ayrı borç kalemi
+  ("POS İadesi <gün>") görünmeli; tahsilat kaydının tutarı değişmemeli. Kâhinin dil adımı aynı (`tahsilat_iade`); yeni alan yok.
+
+### Kanıt (bakım 38; ham çıktılar `docs/kanit/2026-12-10/kc38-*`)
+
+- Öz test (`oz-test.py`, bütün mutantlar dahil): UTC **17868 / 17868** çıkış 0 (339 sn, commit 29f490f), İstanbul **17868 / 17868** çıkış 0 (318 sn, commit 1e957ee). 250 mutant satırının
+  hepsi YAKALANDI; yeni 452 / 453 / 454 DEĞERLE (ilk yakalayan: 452 → d77 `k1:fatura:F4:acik`, 453 → d83 `k1:cari:K:gecikmis`, 454 → d85 `adim:i2:durum`), eski 438 / 447 / 451 hâlâ DEĞERLE.
+- Eski kâhin kırmızısı (taban be4da99a3'ün modeli + yeni senaryolar, d7* / d8*): çıkış 1, 4 / 8 — d77 / d83 / d84 / d85 kırmızı (neden: eski Y35-10 (c) SUS — yeni anahtarlar YOK; d85'te Y38-1 (b)
+  belirsizi yok); d76 / d81 / d86 / d87 yeşil (d76 / d81 eski; d86 / d87 Y38-4 tek okumasının kapsam eki — model değişmedi).
+- G3 (tabana göre, 117 senaryo, rastgele dahil): DEĞİŞEN 1 (d77 — i4 anahtarları YOK → değer, projeksiyon / takvim / vade takibinde i4 kalemi, belirsizden Y35-10 i4 çıktı), YENİ d83–d87,
+  KALKAN 0, BEKLENMEYEN 0. SUS'tan ÇIKAN: d77 i4 (Y35-10 (c)); eski senaryolarda SUS'a GİREN yok; yeni d85'te bilerek SUS: C1 (bağsız — KS38-1) ve C2 (Y38-1 (b) — KS38-2).

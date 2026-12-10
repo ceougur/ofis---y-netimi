@@ -1,0 +1,10 @@
+{"dil": "destekofis-cari/3", "ad": "d86-c5c-s-k4b3-2-kilitsiz-iade-15-03", "bugun": "2027-03-15", "aciklama": "2.5.2 bakım 38 (KARARLAR.md §50 Y38-4; girdi 1.6) [KULLANICI S-K4B3-2 = B, S-KLDK-2 = A]: d81'in verisi AYNEN, ileri bakış günü. Tek okuma (Okuma 2; Y25-3 + S-K4B3-2 B): kilitsiz yazılan iade kartı vadesi en önce gelen açık taksitten küçültür — KS 3 × 200 (01.02 / 01.03 / 01.04) → 01.02 0, 01.03 100, 01.04 200; kart toplam 300, kalan 300, tahsil 0; bakiye 600. 15.03'te gecikmiş 400 = SKF2 300 + 01.03 taksitinin kalanı 100 (01.02 taksiti küçülmeyle 0). Ders 59: küçültmeyi SON taksitten yapan kod (01.04 → 0, 01.03 → 100, 01.02 200 açık) gecikmiş 600 → kırmızı; kilitsiz iadeye kilit kuralını uygulayan kod (mutant 451) kart toplamı 600 / SKF2 açık 0 → kırmızı (gecikmiş yine 400 — bu bakışta AYIRMAZ).", "dayanak": "KARARLAR.md §50 Y38-4; §49 Y37-2", "adimlar": [
+{"id": "c-s", "islem": "cari_ac", "ad": "S", "isim": "Sevgi Kilitsiz İade", "tarih": "2026-09-01"},
+{"id": "skf", "islem": "fatura", "ad": "SKF", "cari": "S", "tutar": "900", "adet": 3, "tarih": "2026-12-01"},
+{"id": "ks", "islem": "kart_ac", "ad": "KS", "cari": "S", "tutar": "600", "taksit": 3, "ilkVade": "2027-02-01", "tarih": "2026-12-02", "mevcut": true},
+{"id": "st", "islem": "tahsilat", "cari": "S", "tutar": "300", "tarih": "2026-12-10"},
+{"id": "skf2", "islem": "fatura", "ad": "SKF2", "cari": "S", "tutar": "300", "tarih": "2027-01-05"},
+{"id": "si", "islem": "iade", "ad": "SI", "fatura": "SKF", "adet": 1, "tarih": "2027-01-10"},
+{"id": "kilit", "islem": "donem_kilitle", "tarih": "2026-12-31"},
+{"id": "k1", "islem": "kontrol", "gecikmis": true}],
+"elleBeklenen": {"adim:si:durum": "ok", "k1:fatura:SKF2:acik": 30000, "k1:cari:S:gecikmis": 40000, "k1:kart:KS:toplam": 30000, "k1:kart:KS:kalan": 30000, "k1:kart:KS:odenen": 0, "k1:cari:S:bakiye": 60000}}

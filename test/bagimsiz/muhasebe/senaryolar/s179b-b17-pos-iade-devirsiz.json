@@ -1,5 +1,5 @@
 {
- "aciklama": "Bakım 17 İ17-13: s179a'nın devirsiz eşi.",
+ "aciklama": "Bakım 17 İ17-13: s179a'nın kilitsiz (devirsiz) ikizi — defter aynı; bakım 18: kilitsiz ikizde KD3-1 aynen (F1 kendi vadesiyle açılır).",
  "ad": "s179b-b17-pos-iade-devirsiz",
  "bankalar": {
   "B1": {
@@ -42,6 +42,37 @@
  "dil": "muhasebe-kahin/1",
  "elle": {
   "A": {
+   "af20": [
+    {
+     "fatura": "F1",
+     "kalan": 20000,
+     "tarih": "2026-12-30",
+     "vade": "2026-12-30"
+    },
+    {
+     "fatura": "F0",
+     "kalan": 10000,
+     "tarih": "2026-12-15",
+     "vade": "2027-01-25"
+    }
+   ],
+   "af8": [
+    {
+     "fatura": "F1",
+     "kalan": 20000,
+     "tarih": "2026-12-30",
+     "vade": "2026-12-30"
+    },
+    {
+     "fatura": "F0",
+     "kalan": 10000,
+     "tarih": "2026-12-15",
+     "vade": "2027-01-25"
+    }
+   ],
+   "g20/gecikmis": 20000,
+   "g26/gecikmis": 30000,
+   "g8/gecikmis": 20000,
    "mz/satirlar/102.B1/bakiye": 58000,
    "mz/satirlar/108.POS1/bakiye": 0,
    "mz/satirlar/120|C1/bakiye": 30000,
@@ -51,6 +82,37 @@
    "mz5/satirlar/108.POS1/bakiye": 0
   },
   "KG6=B": {
+   "af20": [
+    {
+     "fatura": "F1",
+     "kalan": 20000,
+     "tarih": "2026-12-30",
+     "vade": "2026-12-30"
+    },
+    {
+     "fatura": "F0",
+     "kalan": 10000,
+     "tarih": "2026-12-15",
+     "vade": "2027-01-25"
+    }
+   ],
+   "af8": [
+    {
+     "fatura": "F1",
+     "kalan": 20000,
+     "tarih": "2026-12-30",
+     "vade": "2026-12-30"
+    },
+    {
+     "fatura": "F0",
+     "kalan": 10000,
+     "tarih": "2026-12-15",
+     "vade": "2027-01-25"
+    }
+   ],
+   "g20/gecikmis": 20000,
+   "g26/gecikmis": 30000,
+   "g8/gecikmis": 20000,
    "mz/satirlar/102.B1/bakiye": 58000,
    "mz/satirlar/108.POS1/bakiye": 0,
    "mz/satirlar/120|C1/bakiye": 30000,
@@ -121,6 +183,7 @@
   },
   {
    "cari": "C1",
+   "id": "PI1",
    "tahsilat": "P1",
    "tarih": "2027-01-08",
    "tur": "pos_iade",
@@ -131,6 +194,48 @@
    "bas": "2027-01-01",
    "rapor": "mizan",
    "son": "2027-01-31",
+   "tur": "rapor"
+  },
+  {
+   "ad": "af8",
+   "cari": "C1",
+   "rapor": "acik_faturalar",
+   "tarih": "2027-01-08",
+   "tur": "rapor"
+  },
+  {
+   "ad": "g8",
+   "cari": "C1",
+   "rapor": "gecikmis",
+   "tarih": "2027-01-08",
+   "tur": "rapor"
+  },
+  {
+   "ad": "af20",
+   "cari": "C1",
+   "rapor": "acik_faturalar",
+   "tarih": "2027-01-20",
+   "tur": "rapor"
+  },
+  {
+   "ad": "ak20",
+   "cari": "C1",
+   "rapor": "acik_kalemler",
+   "tarih": "2027-01-20",
+   "tur": "rapor"
+  },
+  {
+   "ad": "g20",
+   "cari": "C1",
+   "rapor": "gecikmis",
+   "tarih": "2027-01-20",
+   "tur": "rapor"
+  },
+  {
+   "ad": "g26",
+   "cari": "C1",
+   "rapor": "gecikmis",
+   "tarih": "2027-01-26",
    "tur": "rapor"
   }
  ],

@@ -878,6 +878,42 @@ MUTANTLAR = [
     ("B158 İ17-13: kilitli dönemdeki POS iadesinin susması bütün senaryoyu susturur",
      [('                raise PosIadeSus(f"senaryo hatası: S-SUR-1 — POS iadesi ({m.kaynak}', '                raise AssertionError(f"senaryo hatası: S-SUR-1 — POS iadesi ({m.kaynak}')]),
 
+    # ---------------------------------------------------------------------------------------------- kâhin bakımı 18 / K-D 6 (README İ18-1 … İ18-6; her yeni kuralın tersi)
+    ("B160 İ18-1 (a) S-KC37-1 = A okuması: kilitli / devredilmiş dönemde faturaya bağlı POS tahsilatının iadesi kapanışı değiştirir (bugünkü SUS'a döner)",
+     [('                if ta is not None and ta.v.get("fatura"):', '                if False:')]),
+    ("B163 İ18-2 S-KTAH-1 = B okuması: devirli dosyada Açık Faturalar karşı yönlü belgeleri net gösterir",
+     [("q = self.kuyruk(c, t, fg=True)", "q = self.kuyruk(c, t, fg=not self.st21)")]),
+    ("B164 İ18-3 S-LIMIT-3: devirli dosyada Mahsup Et devir kalemiyle yeni yılın faturasını kapatmaz",
+     [('            if tarih <= t:\n                olaylar.append(((tarih, 1, 3, 2, seq, "", -1), "mahsup"',
+       '            if tarih <= t and not self.st21:\n                olaylar.append(((tarih, 1, 3, 2, seq, "", -1), "mahsup"')]),
+    ("B165 İ18-4: devirli dosyada iade arşivdeki asıl faturaya bağlanmaz (bağsız S2 dağılır)",
+     [('        else:\n            link = "fatura:" + v["asil_fatura"] if v.get("asil_fatura") else None',
+       '        else:\n            link = "fatura:" + v["asil_fatura"] if v.get("asil_fatura") and v["asil_fatura"] in self.d.kaynaklar else None'),
+      ('        link = "fatura:" + v["asil_fatura"] if v.get("asil_fatura") else None\n        h = "153"',
+       '        link = "fatura:" + v["asil_fatura"] if v.get("asil_fatura") and v["asil_fatura"] in self.d.kaynaklar else None\n        h = "153"')]),
+    ("B166 İ18-4 S-DKD2-3 = B okuması: devirden sonra geçen yılın faturasına iade REDDEDİLİR",
+     [('        ia = v.get("indirim_ayi")\n        if ia and (ia <',
+       '        if tur in ("satis_iade_faturasi", "alis_iade_faturasi") and d.st21 and v.get("asil_fatura") not in d.kaynaklar:\n'
+       '            raise Red("IADE_ARSIV", "asıl fatura arşivde")\n'
+       '        ia = v.get("indirim_ayi")\n        if ia and (ia <')]),
+    ("B167 İ18-4: satış iadesinin KDV'si asıl faturanın ayına yazılır (iade ayı değil)",
+     [('Bo("391" if self._eski_yon(k.tarih, k.tarih[:7]) else "191", K)] + sup',
+       'Bo("391" if self._eski_yon(k.tarih, k.tarih[:7]) else "191", K, donem=(self.d.kaynaklar.get(v.get("asil_fatura") or "") or k).tarih[:7])] + sup')]),
+    ("B168 İ18-5 S-KTAX-1 = B okuması: kayıt / stok kaynaklı bekleyen POS tahsilatı devri durdurur",
+     [('            out["DEVIR_ACILIS_OLABILIR"] = "Açılış Olabilir Kayıtları Onaylayın: " + ",".join(bekleyen)\n',
+       '            out["DEVIR_ACILIS_OLABILIR"] = "Açılış Olabilir Kayıtları Onaylayın: " + ",".join(bekleyen)\n'
+       '        if any(x.tur == "tahsilat" and x.durum == "aktif" and x.v.get("kaynak") for x in canli.kaynaklar.values()):\n'
+       '            out["DEVIR_POS"] = "kaynaklı POS tahsilatı"\n')]),
+    ("B169 İ18-6: mahsubu yapılmış ama mahsuptan sonra değişmiş K yılı ayı devri durdurmaz",
+     [('        if aylar:\n            out["DEVIR_KDV_MAHSUBU"]',
+       '        aylar = [a for a in aylar if not any(f.tur == "kdv_mahsup" and f.ek.get("ay") == a and f.ters is None for f in canli.fisler)]\n'
+       '        if aylar:\n            out["DEVIR_KDV_MAHSUBU"]')]),
+    ("B170 İ18-6 / İ16-2: önceki yılların mahsuptan sonra değişmiş ayı da devri durdurur",
+     [("lambda dn: dn[:4] == K[:4] and dn <= K[:7]", "lambda dn: dn <= K[:7]")]),
+    ("B171 İ18-6: mahsuptan sonra alış iadesi (azaltan eş) SUS yok — RET verir",
+     [('        if fs and any(x.tur == "alis_iade_faturasi"', '        if False and any(x.tur == "alis_iade_faturasi"')]),
+    ("B172 İ18-1 (c): devirli dosyada arşivdeki tahsilat / iadeler POS iadesi aşımına sayılmaz",
+     [("            for x in [a for a, _ in d.st21.values()] + [d]:", "            for x in [d]:")]),
 ]
 
 
@@ -905,7 +941,7 @@ def kos(src):
     tm = yukle(src)
     yukleyici = unittest.defaultTestLoader
     suite = unittest.TestSuite()
-    for sinif in (tm.Yardimci, tm.OlayMaddeleri, tm.Bakim12, tm.Bakim13, tm.Bakim14, tm.BakimKD, tm.BakimKD2, tm.BakimKD3, tm.BakimB16, tm.ElleSenaryolar, tm.Rastgele, tm.DegismezDenetcileri):  # SenaryoHijyeni, Dosyalar hariç (Bakim12 / Bakim13 / Bakim14 / BakimKD / BakimKD2 / BakimKD3: bakım 12 / 13 / 14 / K-D / K-D 2 / K-D 3)
+    for sinif in (tm.Yardimci, tm.OlayMaddeleri, tm.Bakim12, tm.Bakim13, tm.Bakim14, tm.BakimKD, tm.BakimKD2, tm.BakimKD3, tm.BakimB16, tm.BakimB18, tm.ElleSenaryolar, tm.Rastgele, tm.DegismezDenetcileri):  # SenaryoHijyeni, Dosyalar hariç (Bakim12 / Bakim13 / Bakim14 / BakimKD / BakimKD2 / BakimKD3: bakım 12 / 13 / 14 / K-D / K-D 2 / K-D 3)
         suite.addTests(yukleyici.loadTestsFromTestCase(sinif))
     with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
         # K-D 2: MUTASYON_HIZLI=1 ilk kırmızıda durur (failfast; ölü mutantın kırmızı test sayısı 1 görünür, sağ kalan yine bütün testleri koşar) — yüklü makinede

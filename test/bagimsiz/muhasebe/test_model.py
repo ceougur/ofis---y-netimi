@@ -1699,10 +1699,18 @@ class BakimKD3(unittest.TestCase):
         # KD3-1 (a): tahsilat kilitli dönemde (≤ L), kısmi iadesi kilitten sonra — S11 / karar (3) ile kararın genel sözü iki okuma → kâhin SUSAR (KULLANICIYA SORULMALI 1);
         # devirde tahsilat arşivde, iade yeni yılda — aynı sınıf
         # bakım 17 (README İ17-13): SUS DARALDI — senaryo bütünüyle değil, o carinin kalem raporu susar (`susmalar` kural KD3-1a, rapor None); defter karşılaştırılır
+        # bakım 18 (README İ18-1; S-KC37-1 = B, KULLANICI 10.12): SUS yalnız BAĞSIZ (ve taksit kartlı) tahsilatta kalır (KULLANICIYA SORULMALI KS38-1); faturaya BAĞLI tahsilatın
+        # iadesi SUS'tan ÇIKTI — fatura kapalı kalır, iade tutarında AYRI borç kalemi (vadesi iade günü). Eski beklenti (bakım 17): bağlı POS'ta da `g` None + KD3-1a susması.
+        bagsiz = [self.POS[0], o("tahsilat", "2026-12-28", id="P1", cari="C1", yol="pos", pos="POS1", tutar=50000, valor="2027-01-04")]
         for ara in ([o("donem_kilitle", tarih="2026-12-31")], [o("devir", K="2026-12-31", bugun="2027-01-02")]):
-            _, r = self.model(self.POS + ara + [o("pos_iade", "2027-01-02", tahsilat="P1", cari="C1", tutar=1000), E.R("g", "gecikmis", cari="C1", tarih="2027-01-03")])
+            _, r = self.model(bagsiz + ara + [o("pos_iade", "2027-01-02", tahsilat="P1", cari="C1", tutar=1000), E.R("g", "gecikmis", cari="C1", tarih="2027-01-03")])
             self.assertIsNone(r["raporlar"]["g"])
             self.assertIn(("KD3-1a", "C1", "g"), [(x.get("kural"), x.get("cari"), x.get("rapor")) for x in r.get("susmalar", [])])
+            # BAĞLI (F1): ELLE — F1 POS'la 28.12'de kapandı (≤ L); 02.01 iade 10 → F1 kapalı, ayrı kalem odeme:PI1 10 (vade 02.01) → 03.01 gecikmiş 1000, susma yok
+            _, r = self.model(self.POS + ara + [o("pos_iade", "2027-01-02", id="PI1", tahsilat="P1", cari="C1", tutar=1000),
+                                                E.R("g", "gecikmis", cari="C1", tarih="2027-01-03")])
+            self.assertEqual(r["raporlar"]["g"]["detay"], [{"kalem": "odeme:PI1", "vade": "2027-01-02", "kalan": 1000}])
+            self.assertEqual(r.get("susmalar", []), [])
         # kilit tahsilattan ÖNCE (≤ L değil) → kural geçer: F1 10,00 açık, KENDİ vadesiyle (15.12) → 03.01'de gecikmiş 1000
         m, r = self.model(self.POS + [o("donem_kilitle", tarih="2026-12-20"), o("pos_iade", "2027-01-02", tahsilat="P1", cari="C1", tutar=1000),
                                       E.R("g", "gecikmis", cari="C1", tarih="2027-01-02")])
@@ -2189,6 +2197,53 @@ class BakimB16(unittest.TestCase):
                            o("cari_acilis", "2025-07-01", cari="C1", yon="borc", tutar=50000, aciklama="Devreden bakiye"),
                            o("donem_kilitle", tarih="2025-12-31", kural="2.4.9"), E.R("kfo", "kural_farki_onerisi")]))
         self.assertEqual(r["raporlar"]["kfo"]["oneri"], "fark_fisi")
+
+
+# ------------------------------------------------------------------------------------------------ kâhin bakımı 18 / K-D 6 (README İ18-1 … İ18-8; beklenenler ELLE, model koşulmadan yorumda)
+class BakimB18(unittest.TestCase):
+    MAH = [o("satis_faturasi", "2026-11-10", id="F1", cari="C1", M=100000, K=20000), o("kdv_mahsup", ay="2026-11"),
+           o("satis_faturasi", "2026-12-05", id="F2", cari="C1", M=50000, K=10000),
+           o("alis_faturasi", "2026-12-06", id="A1", cari="T1", fatura_turu="gider", gider_turu="genel", M=30000, K=6000), o("kdv_mahsup", ay="2026-12")]
+
+    def test_B18_mahsuptan_sonra_alis_iadesi_susar(self):
+        # İ18-6 YENİ SUS (girdi 2.1 "azaltan eş — SUS, DENENMEYEN"): Aralık mahsubundan SONRA Aralık tarihli alış iadesi (indirilecek KDV'yi azaltır) → devir ön denetiminde kâhin susar
+        with self.assertRaises(AssertionError) as c:
+            M.kos(senaryo(self.MAH + [o("alis_iade_faturasi", "2026-12-28", id="R1", cari="T1", fatura_turu="gider", M=5000, K=1000, asil_fatura="A1"),
+                                      o("devir", K="2026-12-31", ad="d")]))
+        self.assertIn("İ18-6", str(c.exception))
+        # ELLE: aynı iade mahsuptan ÖNCE (mahsup onu içerir: H 100, İ 60 − 10 = 50 → 360 +50) → 191 / 391 Aralık etiketleri 0 → devir geçer
+        r = M.kos(senaryo(self.MAH[:4] + [o("alis_iade_faturasi", "2026-12-28", id="R1", cari="T1", fatura_turu="gider", M=5000, K=1000, asil_fatura="A1"),
+                                          o("kdv_mahsup", ay="2026-12"), o("devir", K="2026-12-31", ad="d")]))
+        self.assertEqual([x["kod"] for x in r["redler"]], [])
+        # ELLE: mahsuptan sonra SATIŞ iadesi (hesaplananı azaltır — 191 Aralık +10) → SUS değil, İ16-1 aynen RET DEVIR_KDV_MAHSUBU [2026-12]
+        r = M.kos(senaryo(self.MAH + [o("satis_iade_faturasi", "2026-12-28", id="I1", cari="C1", M=5000, K=1000, asil_fatura="F2"), o("devir", K="2026-12-31", ad="d")]))
+        self.assertEqual([(x["kod"], x.get("aylar")) for x in r["redler"]], [("DEVIR_KDV_MAHSUBU", ["2026-12"])])
+
+    def test_B18_kaynakli_pos_iadesi_ve_carili_kaynak_susar(self):
+        # İ18-5: kayıt / stok kaynaklı POS tahsilatının iadesi dilde yok (girdi 1.7 yalnız devri sorar) → susar; kaynaklı tahsilatta cari ya da POS dışı yol → senaryo hatası
+        p = o("tahsilat", "2026-05-10", id="P2", kaynak="kayit", yol="pos", pos="POS1", tutar=80000, komisyon=2000, valor="2026-05-12")
+        with self.assertRaises(AssertionError) as c:
+            M.kos(senaryo([p, o("pos_iade", "2026-05-20", id="PI1", tahsilat="P2", cari="C1", tutar=1000)]))
+        self.assertIn("İ18-5", str(c.exception))
+        for yanlis in (dict(p, cari="C1"), dict(p, yol="nakit")):
+            with self.assertRaises(AssertionError):
+                M.kos(senaryo([yanlis]))
+
+    def test_B18_kaynakli_pos_defteri(self):
+        # İ18-5 (dil eki §4 (e)) ELLE — KG-6 A: kayıt POS'u 800 brüt / 20 komisyon, stok POS'u 1.200 / 30 komisyon, valör 12.05 → 102.B1 780 + 1.170 = 1.950, 653 50, 108 0,
+        # cari yok; alacak tarafı (gelir / 391 — KG-2 dalı dahil) aynı tutarlı NAKİT kayıt tahsilatı ve nakit stok satışıyla AYNI hesaplar (yalnız para tarafı 100 yerine 108 → 102)
+        pos = [o("tahsilat", "2026-05-10", id="P2", kaynak="kayit", yol="pos", pos="POS1", tutar=80000, komisyon=2000, valor="2026-05-12"),
+               o("tahsilat", "2026-05-10", id="P3", kaynak="stok", yol="pos", pos="POS1", tutar=120000, komisyon=3000, valor="2026-05-12", urun="U1", miktar=1)]
+        nakit = [o("kayit_tahsilati", "2026-05-10", tutar=80000), o("stok_cikis_satis", "2026-05-10", urun="U1", miktar=1, tutar=120000, karsi="nakit")]
+        for kg2 in ("A", "B"):
+            kural = M.Kurallar(KG2=kg2)
+            sp = M.kos(senaryo(pos + [E.MZ("mz", "2026-05-01", "2026-05-31")]), kural)["raporlar"]["mz"]["satirlar"]
+            sn = M.kos(senaryo(nakit + [E.MZ("mz", "2026-05-01", "2026-05-31")]), kural)["raporlar"]["mz"]["satirlar"]
+            self.assertEqual((sp["102.B1"]["bakiye"], sp["653"]["bakiye"], sp.get("108.POS1", {}).get("bakiye", 0)), (195000, 5000, 0))
+            self.assertFalse(any(k.startswith("120|") for k in sp))
+            self.assertEqual({k: v["bakiye"] for k, v in sp.items() if k not in ("102.B1", "108.POS1", "653")},
+                             {k: v["bakiye"] for k, v in sn.items() if k != "100"}, kg2)
+            self.assertEqual("391" in sp, kg2 == "B")          # KG-2 B: U1 %20 iç yüzde → 391 −200; A: KDV ayrılmaz
 
 
 # ------------------------------------------------------------------------------------------------ diskteki dosyalar (mutasyonda koşmaz)
