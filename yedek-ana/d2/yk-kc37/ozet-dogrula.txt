@@ -4,3 +4,5 @@
 04:45:55 BİTTİ yk-kc37-d2-tarayicilar çıkış 0
 04:45:57 BAŞLA yk-kc37-d2-kahin-cari-UTC (TZ=UTC) yük 1.73 2.66 2.35
 04:57:11 BİTTİ yk-kc37-d2-kahin-cari-UTC çıkış 0
+04:57:14 BAŞLA yk-kc37-d2-kahin-cari-Europe_Istanbul (TZ=Europe/Istanbul) yük 3.79 3.63 2.93
+05:09:00 BİTTİ yk-kc37-d2-kahin-cari-Europe_Istanbul çıkış 0
