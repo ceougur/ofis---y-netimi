@@ -208,7 +208,7 @@ DOĞRULANMADI: (1) kilitli Mutabakat taramasında öncesi ↔ sen kalıntısı (
 
 ## Commit listesi (taban t252-s7-d = c319431b4 → uç)
 Kod: f8739b40b (S-KTA2-1 = B — `obligation-queue.mjs` + test beklentisi), 3c03fec5b (denetimin çıkarılması — `integrity.mjs` + iki dosya silindi). Belge / kanıt: c4cf7cf9f, 5d4c9341d, 4d5d23ee3, 3338e9877, 9bf09c368, 845afa2a6, 1ed76ef6e, 78cebbae3, e1d8fc53d, 3122fc5b7, 4c5db34c3, 3b2d5ca49, 65f01542b, 23806694b, 994477d66, e245f50df, 096d3fc52 ve bu raporun son commit'i.
-Dal ucu: `git ls-remote origin claude/ajan-252-birlesik-k` → (raporun son commit'i; aşağıdaki son satırda). Zorla gönderme yok, ret yok.
+Dal ucu: bu satırı içeren commit (önceki uç c9e63ec33; son uç `git ls-remote origin claude/ajan-252-birlesik-k` ile okunur, teslim iletisinde yazılı). Zorla gönderme yok, ret yok. Çalışma ağacında izlenmeyen tek şey `node_modules` bağlantısı (commit'e girmedi).
 Temizlik: ayrı kopyalar (eski, v251, mut, oncesi) `git worktree remove --force` ile, node_modules bağlantıları önce tam yolla silindi; `/root/destek-ortam/birlesik-k/tmp` silindi. Ham çıktılar `/root/destek-ortam/birlesik-k/` altında kaldı (kâhin klasörleri 68 MB — ana oturum karşılaştırma için okuyabilir).
 
 ## Ana oturumun yeniden koşacağı komutlar
