@@ -4,3 +4,5 @@
 03:03:01 KOPYA cik-yeni = 4af093024
 03:03:05 KOPYA cik-eski = c5579a16e
 03:03:07 KOPYA mobil-eski = a3a5f814b
+03:03:09 BAŞLA yk-ktah-yeni-UTC (TZ=UTC) yük 3.42 3.25 3.09
+03:03:22 BİTTİ yk-ktah-yeni-UTC çıkış 0
