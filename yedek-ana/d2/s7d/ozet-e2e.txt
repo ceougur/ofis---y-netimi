@@ -2,3 +2,4 @@
 16:13:02 LİSTE: tüm birim 856 dosya (5 parça × ≤172), komşu 582 dosya (4 parça × ≤146)
 16:13:04 BAŞLA s7d-e2e-senaryo-kta-x-pos-devir-252-UTC (TZ=UTC) yük 1.33 1.65 2.03; grup bellek 8769 / 13674 MB
 16:13:19 BİTTİ s7d-e2e-senaryo-kta-x-pos-devir-252-UTC çıkış 0; ; [kanit] s7d-e2e-senaryo-kta-x-pos-devir-252-UTC: GEÇTİ · çıkış 0 · 23/23 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit c319431 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23; grup bellek 8778 / 13674 MB
+16:13:21 BAŞLA s7d-e2e-senaryo-kta2-ileti-252-UTC (TZ=UTC) yük 1.41 1.65 2.02; grup bellek 8776 / 13674 MB

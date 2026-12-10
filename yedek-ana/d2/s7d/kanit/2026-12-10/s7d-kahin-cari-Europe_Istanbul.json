@@ -1,0 +1,32 @@
+{
+  "ad": "s7d-kahin-cari-Europe_Istanbul",
+  "komut": "npm run test:kahin-cari",
+  "commit": "c319431b4adac9a19c5043c855c9ef322fa7a515",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T16:02:21.335Z",
+  "sure_sn": 667.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 30099,
+    "gecen": 30099,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d2/s7d/kanit/2026-12-10/s7d-kahin-cari-Europe_Istanbul.log",
+  "klasor": "/root/destek-ortam/ana-yk/s7c-ci",
+  "ham_cikti_sha256": "b371589fdd769c67a17250b75b32f9781caabd21190feddf815b2314d5b7027a",
+  "ham_cikti_bayt": 107873
+}

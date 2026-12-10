@@ -1,0 +1,12 @@
+(node:2170) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ Ön Denetim temiz (durduran: yok)
+(node:2170) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+CUMLE {"tz":"UTC","yer":"devir-denetimi-tutmadi","metin":"Devri Durduran Nedenler 1 Devir Denetimi Tutmadı Ne OlduDevrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın hesap bakiyeleri devir yapılmamış hâliyle tutmadı, yeni yılın cari, açılış, KDV ya da gelir / gider bakiyeleri devir yapılmamış hâliyle tutmadı ve yeni yılın Mutabakat Testi kırmızı çıktı. İlk 3 fark: Yeni yılda 100 Kasa (Nakit): beklenen borç yönünde 50.900,00 TL, bulunan borç yönünde 50.901,00 TL; Yeni yılda 519 Eşleştirilecek Açılış Bakiyeleri: beklenen alacak yönünde 50.000,00 TL, bulunan alacak yönünde 50.001,00 TL; Yeni yılda Mutabakat Testi'nin “İşlem Başlığı (kopya = satır)” maddesi 1 kayıtta tutmadı. Neden DuruyorDenetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır. Verileriniz değişmedi; hazırlanan kopyalar silindi. Ne YapmalıDevir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur.Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde. NereyeDevir Raporu Uyarılar 0Uyarı yok."}
+  ✓ başlık 'Devir Denetimi Tutmadı'
+  ✓ dört alanlı neden kartı
+  ✓ fark yeriyle ('Yeni yılda 100 Kasa')
+  ✓ kullanıcı cümlesi: canlı yeşil → program hatası, Devir Raporu'nu destek ekibine iletin
+  ✓ teknik ad / iç kod yok ()
+  ✓ canlı dosya değişmedi (devir satırı yok)
