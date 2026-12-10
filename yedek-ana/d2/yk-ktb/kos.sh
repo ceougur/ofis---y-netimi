@@ -38,9 +38,15 @@ kos() {
 }
 kopya() {
   local yer=$1 rev=$2
-  [ -e "$yer" ] && { echo "$yer zaten var" >> "$OZ"; return 1; }
-  git -C "$ANA" worktree add -q --detach "$yer" "$rev" || return 1
-  ln -s "$ANA/node_modules" "$yer/node_modules" || return 1
+  # 05:36 UTC: yük 4'ün üstündeyken başlatılan koşu durduruldu (ORTAM DENETİMİ); kopya aynı commit'teyse yeniden kullanılır.
+  if [ -e "$yer" ]; then
+    [ "$(git -C "$yer" rev-parse HEAD)" = "$(git -C "$ANA" rev-parse "$rev^{commit}")" ] || { echo "$yer başka commit'te" >> "$OZ"; return 1; }
+    git -C "$yer" checkout -q -- . && git -C "$yer" clean -qfd -e node_modules || return 1
+    echo "$(date -u +%H:%M:%S) $yer yeniden kullanıldı (izlenen dosyalar geri alındı, izlenmeyenler silindi)" >> "$OZ"
+  else
+    git -C "$ANA" worktree add -q --detach "$yer" "$rev" || return 1
+  fi
+  [ -L "$yer/node_modules" ] || ln -s "$ANA/node_modules" "$yer/node_modules" || return 1
 }
 echo "$(date -u +%H:%M:%S) BAŞLADI; yük $(cat /proc/loadavg); bellek $(free -g | awk 'NR==2{print $7}') GB; disk $(df -h / | awk 'NR==2{print $4}'); /dev/shm boş $(df -h /dev/shm | awk 'NR==2{print $4}'); $(grup)" > "$OZ"
 kopya "$YENI" "$UC" || { echo "YENİ kopya kurulamadı" >> "$OZ"; exit 1; }

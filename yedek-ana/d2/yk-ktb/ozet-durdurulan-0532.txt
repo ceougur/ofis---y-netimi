@@ -1,0 +1,4 @@
+05:31:59 BAŞLADI; yük 6.64 4.79 4.36 13/301 24569; bellek 11 GB; disk 44G; /dev/shm boş 15G; grup bellek 5463 / 13674 MB, failcnt 1634891
+05:32:18 KOPYALAR: YENİ 171c5ccf7, ESKİ a95d08a5f + 7 dosya, O2 dadb5f026 + 1 dosya; ürün kodu farkı O2↔taban: 
+05:32:22 BAŞLA yk-ktb-yeni-UTC (TZ=UTC) yük 7.75 5.16 4.49; grup bellek 9537 / 13674 MB, failcnt 1634891
+05:33:10 DURDURULDU (ana oturum): yük 4'ün üstünde başlatılmıştı (başlarken 6,64; durdururken 8,93) — ORTAM DENETİMİ kuralı; test sonucu üretmedi. Yük 4'ün altına inince yeniden.
