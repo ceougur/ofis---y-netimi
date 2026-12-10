@@ -1,0 +1,12 @@
+etiket k1:cari:S:gecikmis Ç5-B tur 2 → KTA-2 — S-K4B3-2 = B borç sırası (d81)
+etiket k1:fatura:SKF2:acik AYRIŞTIRILMADI → KTA-2 — S-K4B3-2 = B borç sırası (d81)
+etiket k1:fatura:SKF2:gosterilen AYRIŞTIRILMADI → KTA-2 — S-K4B3-2 = B borç sırası (d81)
+etiket k1:fatura:SKF2:liste:gosterilen AYRIŞTIRILMADI → KTA-2 — S-K4B3-2 = B borç sırası (d81)
+etiket k1:fatura:SKF:acik AYRIŞTIRILMADI → KTA-2 — S-K4B3-2 = B borç sırası (d81)
+etiket k1:fatura:SKF:kartta AYRIŞTIRILMADI → KTA-2 — S-K4B3-2 = B borç sırası (d81)
+etiket k1:kart:KS:kalan Ç7b → KTA-2 — S-K4B3-2 = B borç sırası (d81)
+etiket k1:kart:KS:toplam Ç7b → KC-38 — d81 kart gösterimi
+etiket k1:takvim:fatura:SKF2 AYRIŞTIRILMADI → KTA-2 — S-K4B3-2 = B borç sırası (d81)
+elle etiket geri d64-c5c-s260-yeni-kart-siniri k1:cari:SA:gecikmis Ç5-B tur 2 → Ç5-C
+elle etiket geri d64-c5c-s260-yeni-kart-siniri k1:cari:SD:gecikmis Ç5-B tur 2 → Ç5-C
+kayıt 620 {'Gider Ödemesi (GÖ)': 245, 'Ç5-C': 353, 'K1–K5 birleşik tur': 11, 'Cari kâhini 36': 2, 'KTA-2 — S-K4B3-2 = B borç sırası (d81)': 8, 'KC-38 — d81 kart gösterimi': 1}
