@@ -1,0 +1,32 @@
+{
+  "ad": "kta-hazir-komsu-p2b-UTC",
+  "komut": "node --test --test-reporter=tap --test-concurrency=1 test/devir-d4a7-kural-farki-etkin-fis.test.mjs test/devir-d4a7-odeme-sozu.test.mjs test/devir-d4a7-on-izleme-nedenleri.test.mjs test/devir-d4a7-yenile-okuyucu.test.mjs test/devir-d4a8-kdv-mahsup.test.mjs test/devir-d4a9-ileti.test.mjs test/devir-d4a9-kdv-devreden.test.mjs test/devir-d4a9-kdv-ileti.test.mjs test/devir-d4a9-kg17.test.mjs test/devir-d4a9-sur7.test.mjs test/devir-d4b1-durma.test.mjs test/devir-d4b1-sinif.test.mjs test/devir-d4b1-uygula.test.mjs test/devir-d4b2-dosya.test.mjs test/devir-d4b2-ileti.test.mjs test/devir-d4b2-kesinti.test.mjs test/devir-d4b2-takas.test.mjs test/devir-d4c1-geri-al-yollar.test.mjs test/devir-d4c1-geri-al.test.mjs test/devir-d4c1-ileti.test.mjs test/devir-d4c1-kesinti.test.mjs test/devir-d4c1-whatsapp.test.mjs test/devir-d4c2-b1-bag.test.mjs test/devir-d4c2-d5-girdileri.test.mjs test/devir-d4c2-geri-al-sayim.test.mjs test/devir-d4c2-yenile-kesinti.test.mjs test/devir-d4c2-yenile.test.mjs test/devir-d4c3-001-yenile-kesinti.test.mjs test/devir-d4c3-001-yenile.test.mjs test/devir-d4c3-b5.test.mjs test/devir-d4c3-g.test.mjs test/devir-d4c3-v251.test.mjs test/devir-d4c3-yaris.test.mjs test/devir-d4c4-b1.test.mjs test/devir-d4c4-cakisma.test.mjs test/devir-d4c4-k1-ozet.test.mjs test/devir-d4c4-kdv.test.mjs test/devir-d4c4-kilit-tek-yer.test.mjs test/devir-d4c4-neden.test.mjs test/devir-d4c4-sifirla-kilit.test.mjs test/devir-d4on-belge-temizligi-251.test.mjs test/devir-d4on-yedek-tasima-251.test.mjs test/devir-d4on-yol-251.test.mjs test/devir-d5-saf.test.mjs test/devir-d5t2-saf.test.mjs test/devir-d5t3-saf.test.mjs test/devir-hiz-onizleme.test.mjs test/devir-hiz-yedek.test.mjs",
+  "commit": "4dade5fad86abe96eec929798b961d3e0dbce7aa",
+  "dal": "worktree-agent-a01d1b56ed0b84622",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T01:52:32.359Z",
+  "sure_sn": 364.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 451,
+    "gecen": 451,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/s/464153500745/scratchpad/kta-hazir/kanit/2026-12-10/kta-hazir-komsu-p2b-UTC.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a01d1b56ed0b84622",
+  "ham_cikti_sha256": "f167077b1148864ef50549bd8462bd1b99ea2c03be4bf1cb9e74786a56b8dea6",
+  "ham_cikti_bayt": 181661
+}
