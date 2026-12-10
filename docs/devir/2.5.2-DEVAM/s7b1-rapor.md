@@ -118,3 +118,8 @@ KTB'NİN ÖLÇÜM AÇIĞI — NEDEN (KTB raporu docs/devir/2.5.2-DEVAM/ktb-rapor
 - Yama-b'nin devir etkisi: ters kartta devrin bölmesi (excelLateSql — "K'den sonra yüklenmiş, Kayıt Tarihi ≤K") ters sırayı (yükleme ≤K, Kayıt >K) kapsamıyor; yamayla cari defterde ödenmiş kısım K'den sonraya geçer, devrin arşiv / yeni yıl bölmesinde nasıl göründüğü DENENMEDİ (B verisinde devir ön izlemesi 'done', uygulama koşulmadı).
 - Yama-a (A1) ile alternatif A2 (yalnız test) karşılaştırmalı koşulmadı; A2'nin yaması yazılmadı.
 - G1 ucu (9f92ac40f) yalnız s127 iki TZ'de koşuldu (7 / 9; aynı iki kırmızı) — G1 yalnız pinnedOld kartları değiştiriyor, Ters Kart pinnedOld değil.
+
+## COMMIT LİSTESİ (t252-s7-a..; yalnız docs/kanit/2026-12-10/s7b1-* ve bu rapor; ürün / test kodu değişmedi)
+f96efa3f6 iskelet · 7d5d505b1 (A) yeniden üretim · facaeff96 (B) / (C) yeniden üretim + A / B etki + betikler · 61749b23f (B) etki v2.5.1 · f0758abd2 ters sıra sıfırdan + üç yama ·
+fdac7b262 rapor taslağı + yamalı koşular · d4bb589c3 yama-b etkisi (ters + ölçüm) · 6475a8e8d / 6e8bd789c / c42511bdf komşu İstanbul · dec9b91fd rapor komşu ·
+3c945a144 / 3e1fc8739 / b19c7a764 e2e İstanbul · 418b54847 rapor DOĞRULANMADI · 78b0a32ce / 81ae98a21 / d7f7a2c79 e2e UTC + rapor · (bu commit) rapor son hâli.
