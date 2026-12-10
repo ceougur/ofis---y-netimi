@@ -1,0 +1,321 @@
+TAP version 13
+# (node:12804) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:12804) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:12804) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:12804) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden
+    # Subtest: ön koşul (veri tabanı): K'de bekleyen kayıt tahsilatı (1.800 kısmi + 500) ve stok satışı (600 kısmi + 300 + 320); ön izleme durmadan biter
+    ok 1 - ön koşul (veri tabanı): K'de bekleyen kayıt tahsilatı (1.800 kısmi + 500) ve stok satışı (600 kısmi + 300 + 320); ön izleme durmadan biter
+      ---
+      duration_ms: 1.917184
+      type: 'test'
+      ...
+    # Subtest: Devir Raporu: 'Bekleyen POS' — Ziraat 1.400 (kayıt 900 + Toner 200 + 300; komisyon 45 + 7 + 7,50), Kuruluş 820 (kayıt 500 + Kağıt 320), alt TOPLAM
+    ok 2 - Devir Raporu: 'Bekleyen POS' — Ziraat 1.400 (kayıt 900 + Toner 200 + 300; komisyon 45 + 7 + 7,50), Kuruluş 820 (kayıt 500 + Kağıt 320), alt TOPLAM
+      ---
+      duration_ms: 0.15836
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)
+    ok 3 - borc-alacak: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)
+      ---
+      duration_ms: 17.223312
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: iz satırları — kayıt tahsilatı (payments) ve stok satışı (stock_moves) devir_role 'pos', kısmilerde yalnız bekleyen tutar (DERS 59 b / c)
+    ok 4 - borc-alacak: iz satırları — kayıt tahsilatı (payments) ve stok satışı (stock_moves) devir_role 'pos', kısmilerde yalnız bekleyen tutar (DERS 59 b / c)
+      ---
+      duration_ms: 0.418725
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: kısmi kayıtların bekleyen taksit tablosu devirsizle AYNI (kayıt 6 taksitin son üçü; Toner 3 taksitin sonuncusu)
+    ok 5 - borc-alacak: kısmi kayıtların bekleyen taksit tablosu devirsizle AYNI (kayıt 6 taksitin son üçü; Toner 3 taksitin sonuncusu)
+      ---
+      duration_ms: 0.116825
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: Ocak 108 borcu bekleyen brüt (900 + 200 + 300 Ziraat, 500 + 320 Kuruluş); 102 / 108 / 336 / 519 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz (DERS 59 c / d)
+    ok 6 - borc-alacak: Ocak 108 borcu bekleyen brüt (900 + 200 + 300 Ziraat, 500 + 320 Kuruluş); 102 / 108 / 336 / 519 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz (DERS 59 c / d)
+      ---
+      duration_ms: 0.146545
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: yeni yıl 653 hareketi = devirsizin Ocak 653 hareketi (ters komisyon satırı yalnız bekleyen taksitlerin: 45 + 7 + 7,50)
+    ok 7 - borc-alacak: yeni yıl 653 hareketi = devirsizin Ocak 653 hareketi (ters komisyon satırı yalnız bekleyen taksitlerin: 45 + 7 + 7,50)
+      ---
+      duration_ms: 4.063985
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devirli = devirsiz (DERS 59 b)
+    ok 8 - borc-alacak: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devirli = devirsiz (DERS 59 b)
+      ---
+      duration_ms: 0.379566
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: Kayıt Tahsilatları (2027) devirli = devirsiz; iz kayıt etkinliğinde ve Kayıt Tahsilatları'nda görünmez
+    ok 9 - borc-alacak: Kayıt Tahsilatları (2027) devirli = devirsiz; iz kayıt etkinliğinde ve Kayıt Tahsilatları'nda görünmez
+      ---
+      duration_ms: 10.971563
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)
+    ok 10 - sadece-bakiye: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)
+      ---
+      duration_ms: 14.659832
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: iz satırları — kayıt tahsilatı (payments) ve stok satışı (stock_moves) devir_role 'pos', kısmilerde yalnız bekleyen tutar (DERS 59 b / c)
+    ok 11 - sadece-bakiye: iz satırları — kayıt tahsilatı (payments) ve stok satışı (stock_moves) devir_role 'pos', kısmilerde yalnız bekleyen tutar (DERS 59 b / c)
+      ---
+      duration_ms: 0.299887
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: kısmi kayıtların bekleyen taksit tablosu devirsizle AYNI (kayıt 6 taksitin son üçü; Toner 3 taksitin sonuncusu)
+    ok 12 - sadece-bakiye: kısmi kayıtların bekleyen taksit tablosu devirsizle AYNI (kayıt 6 taksitin son üçü; Toner 3 taksitin sonuncusu)
+      ---
+      duration_ms: 0.056424
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: Ocak 108 borcu bekleyen brüt (900 + 200 + 300 Ziraat, 500 + 320 Kuruluş); 102 / 108 / 336 / 519 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz (DERS 59 c / d)
+    ok 13 - sadece-bakiye: Ocak 108 borcu bekleyen brüt (900 + 200 + 300 Ziraat, 500 + 320 Kuruluş); 102 / 108 / 336 / 519 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz (DERS 59 c / d)
+      ---
+      duration_ms: 0.034197
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: yeni yıl 653 hareketi = devirsizin Ocak 653 hareketi (ters komisyon satırı yalnız bekleyen taksitlerin: 45 + 7 + 7,50)
+    ok 14 - sadece-bakiye: yeni yıl 653 hareketi = devirsizin Ocak 653 hareketi (ters komisyon satırı yalnız bekleyen taksitlerin: 45 + 7 + 7,50)
+      ---
+      duration_ms: 4.405381
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devirli = devirsiz (DERS 59 b)
+    ok 15 - sadece-bakiye: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devirli = devirsiz (DERS 59 b)
+      ---
+      duration_ms: 0.158976
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: Kayıt Tahsilatları (2027) devirli = devirsiz; iz kayıt etkinliğinde ve Kayıt Tahsilatları'nda görünmez
+    ok 16 - sadece-bakiye: Kayıt Tahsilatları (2027) devirli = devirsiz; iz kayıt etkinliğinde ve Kayıt Tahsilatları'nda görünmez
+      ---
+      duration_ms: 10.904763
+      type: 'test'
+      ...
+    # Subtest: iz satırları yeni yılda düzenlenemez / silinemez (dönem kilidi): kayıt tahsilatı izi ve stok satışı izi reddedilir, satırlar yerinde
+    ok 17 - iz satırları yeni yılda düzenlenemez / silinemez (dönem kilidi): kayıt tahsilatı izi ve stok satışı izi reddedilir, satırlar yerinde
+      ---
+      duration_ms: 6.482655
+      type: 'test'
+      ...
+    1..17
+ok 1 - KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri bu sürümün API'sinden
+  ---
+  duration_ms: 5572.237742
+  type: 'suite'
+  ...
+# (node:12804) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:12804) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:12804) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:12804) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri v2.4.4 → v2.5.1'in GERÇEK kodundan
+    # Subtest: ön koşul (veri tabanı): K'de bekleyen kayıt tahsilatı (1.800 kısmi + 500) ve stok satışı (600 kısmi + 300 + 320); ön izleme durmadan biter
+    ok 1 - ön koşul (veri tabanı): K'de bekleyen kayıt tahsilatı (1.800 kısmi + 500) ve stok satışı (600 kısmi + 300 + 320); ön izleme durmadan biter
+      ---
+      duration_ms: 0.359701
+      type: 'test'
+      ...
+    # Subtest: Devir Raporu: 'Bekleyen POS' — Ziraat 1.400 (kayıt 900 + Toner 200 + 300; komisyon 45 + 7 + 7,50), Kuruluş 820 (kayıt 500 + Kağıt 320), alt TOPLAM
+    ok 2 - Devir Raporu: 'Bekleyen POS' — Ziraat 1.400 (kayıt 900 + Toner 200 + 300; komisyon 45 + 7 + 7,50), Kuruluş 820 (kayıt 500 + Kağıt 320), alt TOPLAM
+      ---
+      duration_ms: 0.063393
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)
+    ok 3 - borc-alacak: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)
+      ---
+      duration_ms: 15.819183
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: iz satırları — kayıt tahsilatı (payments) ve stok satışı (stock_moves) devir_role 'pos', kısmilerde yalnız bekleyen tutar (DERS 59 b / c)
+    ok 4 - borc-alacak: iz satırları — kayıt tahsilatı (payments) ve stok satışı (stock_moves) devir_role 'pos', kısmilerde yalnız bekleyen tutar (DERS 59 b / c)
+      ---
+      duration_ms: 0.340645
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: kısmi kayıtların bekleyen taksit tablosu devirsizle AYNI (kayıt 6 taksitin son üçü; Toner 3 taksitin sonuncusu)
+    ok 5 - borc-alacak: kısmi kayıtların bekleyen taksit tablosu devirsizle AYNI (kayıt 6 taksitin son üçü; Toner 3 taksitin sonuncusu)
+      ---
+      duration_ms: 0.060979
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: Ocak 108 borcu bekleyen brüt (900 + 200 + 300 Ziraat, 500 + 320 Kuruluş); 102 / 108 / 336 / 519 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz (DERS 59 c / d)
+    ok 6 - borc-alacak: Ocak 108 borcu bekleyen brüt (900 + 200 + 300 Ziraat, 500 + 320 Kuruluş); 102 / 108 / 336 / 519 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz (DERS 59 c / d)
+      ---
+      duration_ms: 0.036448
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: yeni yıl 653 hareketi = devirsizin Ocak 653 hareketi (ters komisyon satırı yalnız bekleyen taksitlerin: 45 + 7 + 7,50)
+    ok 7 - borc-alacak: yeni yıl 653 hareketi = devirsizin Ocak 653 hareketi (ters komisyon satırı yalnız bekleyen taksitlerin: 45 + 7 + 7,50)
+      ---
+      duration_ms: 3.890376
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devirli = devirsiz (DERS 59 b)
+    ok 8 - borc-alacak: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devirli = devirsiz (DERS 59 b)
+      ---
+      duration_ms: 0.117654
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: Kayıt Tahsilatları (2027) devirli = devirsiz; iz kayıt etkinliğinde ve Kayıt Tahsilatları'nda görünmez
+    ok 9 - borc-alacak: Kayıt Tahsilatları (2027) devirli = devirsiz; iz kayıt etkinliğinde ve Kayıt Tahsilatları'nda görünmez
+      ---
+      duration_ms: 9.630626
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)
+    ok 10 - sadece-bakiye: devir 'done', yeni yıl Mutabakat yeşil (Ocak aktarımından sonra)
+      ---
+      duration_ms: 11.984865
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: iz satırları — kayıt tahsilatı (payments) ve stok satışı (stock_moves) devir_role 'pos', kısmilerde yalnız bekleyen tutar (DERS 59 b / c)
+    ok 11 - sadece-bakiye: iz satırları — kayıt tahsilatı (payments) ve stok satışı (stock_moves) devir_role 'pos', kısmilerde yalnız bekleyen tutar (DERS 59 b / c)
+      ---
+      duration_ms: 0.244977
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: kısmi kayıtların bekleyen taksit tablosu devirsizle AYNI (kayıt 6 taksitin son üçü; Toner 3 taksitin sonuncusu)
+    ok 12 - sadece-bakiye: kısmi kayıtların bekleyen taksit tablosu devirsizle AYNI (kayıt 6 taksitin son üçü; Toner 3 taksitin sonuncusu)
+      ---
+      duration_ms: 0.051458
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: Ocak 108 borcu bekleyen brüt (900 + 200 + 300 Ziraat, 500 + 320 Kuruluş); 102 / 108 / 336 / 519 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz (DERS 59 c / d)
+    ok 13 - sadece-bakiye: Ocak 108 borcu bekleyen brüt (900 + 200 + 300 Ziraat, 500 + 320 Kuruluş); 102 / 108 / 336 / 519 / 653 / Alt Hesap / POS bekleyen / Banka POS Hareketleri devirli = devirsiz (DERS 59 c / d)
+      ---
+      duration_ms: 0.036648
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: yeni yıl 653 hareketi = devirsizin Ocak 653 hareketi (ters komisyon satırı yalnız bekleyen taksitlerin: 45 + 7 + 7,50)
+    ok 14 - sadece-bakiye: yeni yıl 653 hareketi = devirsizin Ocak 653 hareketi (ters komisyon satırı yalnız bekleyen taksitlerin: 45 + 7 + 7,50)
+      ---
+      duration_ms: 4.229347
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devirli = devirsiz (DERS 59 b)
+    ok 15 - sadece-bakiye: stok tarafı — Stok Listesi (miktar / değer), stok kartı Ocak hareketleri, Stok Durumu / Hareketleri / Özet / Kategori raporları devirli = devirsiz (DERS 59 b)
+      ---
+      duration_ms: 0.109611
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: Kayıt Tahsilatları (2027) devirli = devirsiz; iz kayıt etkinliğinde ve Kayıt Tahsilatları'nda görünmez
+    ok 16 - sadece-bakiye: Kayıt Tahsilatları (2027) devirli = devirsiz; iz kayıt etkinliğinde ve Kayıt Tahsilatları'nda görünmez
+      ---
+      duration_ms: 8.825383
+      type: 'test'
+      ...
+    # Subtest: iz satırları yeni yılda düzenlenemez / silinemez (dönem kilidi): kayıt tahsilatı izi ve stok satışı izi reddedilir, satırlar yerinde
+    ok 17 - iz satırları yeni yılda düzenlenemez / silinemez (dönem kilidi): kayıt tahsilatı izi ve stok satışı izi reddedilir, satırlar yerinde
+      ---
+      duration_ms: 8.709208
+      type: 'test'
+      ...
+    1..17
+ok 2 - KTA-POS2 — kayıt tahsilatı ve stok satışı POS'u: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek, banka POS'u + ödeme kuruluşu) · veri v2.4.4 → v2.5.1'in GERÇEK kodundan
+  ---
+  duration_ms: 4601.291009
+  type: 'suite'
+  ...
+# (node:12804) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:12804) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:12804) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:12804) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-POS2 — kendi ≤K iadesi olan kısmi kayıt taşınır ((2b)); yeni yıl iadesinin tavanı kaydın BÜTÜNÜ (S-KTAPOS-1 = B): devirli = devirsiz (iki seçenek)
+    # Subtest: ön koşul: K'de kısmi kayıt (iki taksit geçti) + kendi ≤K iadesi (500: son taksitten 400, ikinciden 100)
+    ok 1 - ön koşul: K'de kısmi kayıt (iki taksit geçti) + kendi ≤K iadesi (500: son taksitten 400, ikinciden 100)
+      ---
+      duration_ms: 1.687478
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: devir 'done'; satış ve iade yalnız bekleyen kısımla taşındı (400 / 400); satışın bütünü devir_base'te (1.200, ≤K'de kalan iade 100)
+    ok 2 - borc-alacak: devir 'done'; satış ve iade yalnız bekleyen kısımla taşındı (400 / 400); satışın bütünü devir_base'te (1.200, ≤K'de kalan iade 100)
+      ---
+      duration_ms: 0.218786
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: devir 'done'; satış ve iade yalnız bekleyen kısımla taşındı (400 / 400); satışın bütünü devir_base'te (1.200, ≤K'de kalan iade 100)
+    ok 3 - sadece-bakiye: devir 'done'; satış ve iade yalnız bekleyen kısımla taşındı (400 / 400); satışın bütünü devir_base'te (1.200, ≤K'de kalan iade 100)
+      ---
+      duration_ms: 0.077103
+      type: 'test'
+      ...
+    # Subtest: yeni yıl iadesi: 600 kabul, sonra 200 ret ('satış 1.200,00 TL, önceki iadeler 1.100,00 TL, bu iade 200,00 TL') — iki dosyada AYNI; iade taksiti, 108 / 102 / 653, POS bekleyen, Mutabakat aynı (DERS 59 e)
+    ok 4 - yeni yıl iadesi: 600 kabul, sonra 200 ret ('satış 1.200,00 TL, önceki iadeler 1.100,00 TL, bu iade 200,00 TL') — iki dosyada AYNI; iade taksiti, 108 / 102 / 653, POS bekleyen, Mutabakat aynı (DERS 59 e)
+      ---
+      duration_ms: 296.455978
+      type: 'test'
+      ...
+    1..4
+ok 3 - KTA-POS2 — kendi ≤K iadesi olan kısmi kayıt taşınır ((2b)); yeni yıl iadesinin tavanı kaydın BÜTÜNÜ (S-KTAPOS-1 = B): devirli = devirsiz (iki seçenek)
+  ---
+  duration_ms: 5066.731607
+  type: 'suite'
+  ...
+# (node:12804) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:12804) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:12804) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-POS2 — kayıt tahsilatı + stok satışı izli devir → Devri Geri Al → eski yıl AYNEN → yeniden devir aynı iz ve sayılar
+    # Subtest: takas 'done' → Geri Al → veri özeti devir öncesiyle aynı, iz yok, kayıtlar bütün tutarıyla → yeniden takas 'done': iz (2 kayıt + 3 stok satırı), Stok Listesi ve Ocak 108 aynı
+    ok 1 - takas 'done' → Geri Al → veri özeti devir öncesiyle aynı, iz yok, kayıtlar bütün tutarıyla → yeniden takas 'done': iz (2 kayıt + 3 stok satırı), Stok Listesi ve Ocak 108 aynı
+      ---
+      duration_ms: 3413.923787
+      type: 'test'
+      ...
+    1..1
+ok 4 - KTA-POS2 — kayıt tahsilatı + stok satışı izli devir → Devri Geri Al → eski yıl AYNEN → yeniden devir aynı iz ve sayılar
+  ---
+  duration_ms: 3417.009566
+  type: 'suite'
+  ...
+# Subtest: KTA-POS2 — kayıt tahsilatı + stok satışı izli devir → Devri Yenile (düzeltmesiz Bitir) → yeniden başlatma: iz bir kez, yeni çalışmada; sayılar aynı
+    # Subtest: iz 2 kayıt + 3 stok satırı (yeni çalışma kimliğiyle), Stok Listesi, Ocak 108, Kullanıcı Raporu, Mutabakat yenilemeden öncekiyle aynı
+    ok 1 - iz 2 kayıt + 3 stok satırı (yeni çalışma kimliğiyle), Stok Listesi, Ocak 108, Kullanıcı Raporu, Mutabakat yenilemeden öncekiyle aynı
+      ---
+      duration_ms: 2761.345616
+      type: 'test'
+      ...
+    # Subtest: oturumda bekleyen POS'lu DOSYA-K2 tahsilatı silinir → Bitir DURUR ('Düzeltme Yeni Yıla Dokunuyor', dört alan, Türkçe); yeni yıl aynen: iz, Stok Listesi, Ocak 108, Mutabakat
+    ok 2 - oturumda bekleyen POS'lu DOSYA-K2 tahsilatı silinir → Bitir DURUR ('Düzeltme Yeni Yıla Dokunuyor', dört alan, Türkçe); yeni yıl aynen: iz, Stok Listesi, Ocak 108, Mutabakat
+      ---
+      duration_ms: 2199.435918
+      type: 'test'
+      ...
+    1..2
+ok 5 - KTA-POS2 — kayıt tahsilatı + stok satışı izli devir → Devri Yenile (düzeltmesiz Bitir) → yeniden başlatma: iz bir kez, yeni çalışmada; sayılar aynı
+  ---
+  duration_ms: 4972.632219
+  type: 'suite'
+  ...
+1..5
+# tests 41
+# suites 5
+# pass 41
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 24033.825957

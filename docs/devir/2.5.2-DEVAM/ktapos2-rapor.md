@@ -4,7 +4,7 @@ Yazan: KTA-POS2 kod ajanı (taban `t252-ktapos2-taban` a2564b477; yedek dalı `c
 tasarım notu `docs/devir/2.5.2-DEVAM/ktapos2-tasarim.md` (adım 0'da, koddan ÖNCE). Bu rapor adım adım yazılır ve her bölüm hemen commit edilir.
 Bu rapordaki sayılar AJANIN BİLDİRDİĞİDİR — ana oturum yeniden koşmadan kanıt değildir (ders 16).
 
-SÜREN KOŞU: mutasyon A bölümü (M01–M09, UTC) — /root/destek-ortam/ktapos2/mut kopyasında, çıktı /root/destek-ortam/ktapos2/mutasyon/mut-a-UTC.*; kesilirse yalnız bu parça yeniden koşulur.
+SÜREN KOŞU: mutasyon IST (A bitti, B sürüyor) — /root/destek-ortam/ktapos2/mut, çıktı /root/destek-ortam/ktapos2/mutasyon/mut-b-IST.*; kâhin cari UTC — /root/destek-ortam/ktapos2/kahin/cari-UTC.out. Kesilirse yalnız yarım parça yeniden koşulur.
 
 ## 1. DEĞİŞEN GÖZLENEBİLİR DAVRANIŞ (önce → sonra)
 
@@ -62,7 +62,7 @@ ledger-rule-249/ledger-rows.mjs (YAZILMAZ; KTA-X'in cari izinde de süzülmüyor
 
 ## 4. ALT DURUM TABLOSU (KTA-POS §3 biçimi)
 
-Kabul testi `test/devir-ktapos2.test.mjs`; iki TZ (UTC, Europe/Istanbul) 39 / 39 (kanıt `docs/kanit/2026-12-10/ktapos2-kabul/ktapos2-kabul-{UTC,IST}.*`). Her satır iki devir
+Kabul testi `test/devir-ktapos2.test.mjs`; iki TZ (UTC, Europe/Istanbul) 41 / 41 (son koşu kabul4 — Devri Yenile düzeltmesiz Bitir + oturumda bekleyen POS'lu tahsilat silinince Bitir DURUR testleri dahil; kanıt `docs/kanit/2026-12-10/ktapos2-kabul/ktapos2-kabul4-{UTC,IST}.*`; önceki koşular kabul / kabul2 / kabul3 aynı klasörde). Her satır iki devir
 seçeneğinde (Borç ve Alacakları Aktar / Sadece Bakiye) ve iki veri kaynağında (bu sürümün API'si; v2.4.4 → v2.5.1 GERÇEK kodu) aynı.
 
 | Alt durum | POS türü | Devirsiz (Ocak 20 aktarımından sonra) | Devirli | Eşit mi |
