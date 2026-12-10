@@ -14,3 +14,5 @@
 10:56:54 BİTTİ yk-kta2-eski-e2e-UTC çıkış 1; ; grup bellek 9390 / 13674 MB, failcnt 3779669
 10:56:57 BAŞLA yk-kta2-yeni-Europe_Istanbul (TZ=Europe/Istanbul) yük 14.01 7.15 4.36; grup bellek 9284 / 13674 MB, failcnt 3779669
 10:57:35 BİTTİ yk-kta2-yeni-Europe_Istanbul çıkış 0; # tests 37 # pass 37 # fail 0 # cancelled 0 # skipped 0 ; grup bellek 9618 / 13674 MB, failcnt 3779669
+10:57:37 BAŞLA yk-kta2-degisen-Europe_Istanbul (TZ=Europe/Istanbul) yük 13.71 7.95 4.75; grup bellek 9642 / 13674 MB, failcnt 3779669
+10:58:22 BİTTİ yk-kta2-degisen-Europe_Istanbul çıkış 0; # tests 146 # pass 146 # fail 0 # cancelled 0 # skipped 0 ; grup bellek 10104 / 13674 MB, failcnt 3779669

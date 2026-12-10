@@ -1,0 +1,32 @@
+{
+  "ad": "yk-kta2-degisen-Europe_Istanbul",
+  "komut": "node --test --test-concurrency=2 test/devir-d3-ileti-tum.test.mjs test/devir-d3-ileti.test.mjs test/devir-d4a6-iletiler.test.mjs test/devir-d4b1-durma.test.mjs test/devir-d4b1-sinif.test.mjs test/devir-d4b2-takas.test.mjs test/devir-d5-saf.test.mjs test/t3hiz-esdegerlik-250.test.mjs",
+  "commit": "bfa7d08168b6adf74cd10cd3f4e35739af2e5503",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T10:57:37.992Z",
+  "sure_sn": 44.8,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 146,
+    "gecen": 146,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d2/yk-kta2/kanit/2026-12-10/yk-kta2-degisen-Europe_Istanbul.log",
+  "klasor": "/root/destek-ortam/ana-yk/kta2-yeni",
+  "ham_cikti_sha256": "42e6c7e39d9c278bc3c12b793e3abd5898c4eba7fb1ed87723e4cd8d3ec3ec97",
+  "ham_cikti_bayt": 56413
+}
