@@ -13,3 +13,5 @@
 04:24:42 BİTTİ yk-kc37-den-muh-model-UTC çıkış 0
 04:24:44 BAŞLA yk-kc37-den-yapim-yaz-UTC (TZ=UTC) yük 1.45 1.35 1.29
 04:44:07 BİTTİ yk-kc37-den-yapim-yaz-UTC çıkış 1
+04:44:09 YAPIM: önce 611 kayıt, sonra 620 kayıt; ağaç: 1 değişik satır
+04:44:09 HEPSİ BİTTİ; yük 2.54 3.11 2.44 2/176 11972
