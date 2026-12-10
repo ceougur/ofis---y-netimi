@@ -1,0 +1,38 @@
+{
+  "kod": "v2.5.1",
+  "surum": 54,
+  "kimlikler": {
+    "X": "account-c8fd1b6b-77f0-43fc-9508-a42b7b0e50f8",
+    "Z": "account-186ae120-d42b-4996-b01c-0cc745001283",
+    "S": "account-7771222b-ec7c-4a58-90e0-85b9cf8cd70c",
+    "U": "stock-4aa93483-7be1-4157-9035-128a98966cb3",
+    "V": "stock-805fdacd-3e81-4146-8eb3-673235d32c4b",
+    "inv2": "invoice-0b8e4c41-1dfc-43bf-a35e-5801e01da2ed",
+    "invZ": "invoice-e7ffbaf8-3dd2-4abd-b165-566a12833b6a",
+    "inv1": "invoice-657b8e61-3bbf-4353-8dc5-1637d8297af9",
+    "P1": "invoice-3f57ed43-79e2-4d5f-9897-33e5c5603513",
+    "inv1Line": "iline-cb745ecd-5a3a-4127-9d25-2753b09f599b",
+    "inv1No": "FIS2026000000003",
+    "invZLine": "iline-d83f6ac5-31fd-4f00-afb5-f474458a06c8",
+    "invZNo": "FIS2026000000002",
+    "P1Line": "iline-d79c7ff5-2cd2-4079-aef7-c4071a8abd4d",
+    "P1No": "AL-V251-1",
+    "ret1": "invoice-1fc0f8e4-e55e-4b65-a181-56246e0eddde",
+    "retP": "invoice-51df7659-25d0-4949-bcf6-271d32503e72"
+  },
+  "bakiye": {
+    "X": 1300,
+    "Z": 0,
+    "S": -480
+  },
+  "sayilar": {
+    "accounts": 3,
+    "account_entries": 8,
+    "invoices": 6,
+    "invoice_lines": 6,
+    "cash_entries": 1,
+    "stock_moves": 5
+  },
+  "mutabakat": true,
+  "kirmizi": []
+}
