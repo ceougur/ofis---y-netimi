@@ -1,0 +1,9 @@
+{"dil": "destekofis-cari/3", "ad": "d84-c5c-s-kc37-1-pos-iade-ayri-kalem-20-01", "bugun": "2027-01-20", "aciklama": "2.5.2 bakım 38 (KARARLAR.md §50 Y38-1) [KULLANICI S-KC37-1 = B]: kararın örneği AYNEN — 15.12.2026 100 (vade 25.01.2027; cari dilinde fatura vadesi yok → elle Borç Yaz B0 vadeli), 30.12 F1 800 aynı gün POS'la tahsil (bağlı), kilit 31.12, 08.01.2027 POS iadesi 200. Elle (kâhin koşulmadan): F1 KAPALI (açık 0), tahsilat 800 azalmaz, iade 200 AYRI borç kalemi (tarihi = vadesi 08.01) → bakiye 100 + 800 − 800 + 200 = 300. 20.01'de gecikmiş 200 (yalnız ayrı kalem; B0 vadesi 25.01 gelmedi) — kararın sayısı. Ders 59: iadeyi hiç borç yazmayan kod bakiye 100 → kırmızı; B0'ı vadesiz sayan kod gecikmiş 300 → kırmızı.", "dayanak": "KARARLAR.md §50 Y38-1; girdi 1.1 S-KC37-1 = B", "adimlar": [
+{"id": "c-k", "islem": "cari_ac", "ad": "K", "isim": "Kemal Kilitli İade", "tarih": "2026-09-01"},
+{"id": "b0", "islem": "borc", "cari": "K", "tutar": "100", "tarih": "2026-12-15", "vade": "2027-01-25"},
+{"id": "f1", "islem": "fatura", "ad": "F1", "cari": "K", "tutar": "800", "tarih": "2026-12-30"},
+{"id": "p1", "islem": "tahsilat", "cari": "K", "tutar": "800", "tarih": "2026-12-30", "yol": "pos", "fatura": "F1"},
+{"id": "kilit", "islem": "donem_kilitle", "tarih": "2026-12-31"},
+{"id": "i1", "islem": "tahsilat_iade", "tahsilat": "p1", "tutar": "200", "tarih": "2027-01-08"},
+{"id": "k1", "islem": "kontrol", "gecikmis": true}],
+"elleBeklenen": {"adim:i1:durum": "ok", "k1:fatura:F1:acik": 0, "k1:cari:K:bakiye": 30000, "k1:cari:K:gecikmis": 20000}}
