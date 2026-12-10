@@ -162,6 +162,14 @@ mutabakat-cekirdek, mutabakat-yil-donumu, banka-210-mutabakat-araci, sema-kapisi
 | p1 | UTC | **OOM — yeniden koşuldu** (10.12 01:11–01:20): 959 / 960, 0 iptal | banka-210-gg-kapi GEÇTİ. Düşen: banka-210-rapor-is-parcacigi-kapanis H2 ('sorgusu süren iş parçacığı yuvada: 0') — makine yükü 8 iken (dört ajan aynı anda; koordinatör 01:16 bildirimi). Aynı dosya tek başına taban ve bende ikişer kez 5 / 5 geçti (yük 6,3–6,5); p1 Europe/Istanbul'da da geçti. Değişen koda dokunmayan zamanlama testi (rapor iş parçacığı). |
 | p1a (49) | Europe/Istanbul | 622 / 622 | eşzamanlılık 1 |
 | p1b (48) | Europe/Istanbul | 338 / 338 | eşzamanlılık 1 |
+| p2a (49) | UTC | 315 / 316, 0 iptal | DÜŞEN: devir-d4a12-is5 (5a) 'arşiv başvurusu geri geldi' 3 !== 1 — BEKLENEN NEDEN: devir artık bu veride iki tür işareti yazıyor (KS36-2 = A). Test UYARLANDI (aşağıda) |
+| p2a — is5 uyarlanmış | UTC + Europe/Istanbul | 5 / 5 ve 5 / 5; taban kopyasında aynı test UTC 5 / 5 (işaret 0 → önce = sonra = 1) | kanıt kta-hazir-is5-uyum-*.{json,log} |
+| p2b (48) | UTC | 451 / 451 | archive_refs sayan diğer üç test (devir-d4a2-defter, devir-d4a7-yenile-okuyucu, devir-d4c3-g) p2'de GEÇTİ |
+| p2a (49) | Europe/Istanbul | 316 / 316 | uyarlanmış is5 dahil |
+| p2b (48) | Europe/Istanbul | 451 / 451 | |
+DEĞİŞEN ESKİ TEST: `test/devir-d4a12-is5.test.mjs` (5a) — önce: elle eklenen 1 satırdan sonra archive_refs = 1 beklenir, geri yüklemeden sonra 1. Sonra: önce / sonra sayısı
+`tür işareti + 1` olarak okunup EŞİTLİK denetlenir (sıfırlamadan sonra 0 denetimi AYNEN). Testin amacı (sıfırlama başvuruyu siler, geri yükleme geri getirir) değişmedi; ders 59: yalnız işaret
+yazmayan ya da geri yüklemede işareti kaybeden kod eşitliği bozar.
 
 ## 10. KÂHİN / SÜRÜCÜ (kâhin DEĞİŞMEDİ; `npm run test:kahin-cari`, `npm run test:kahin-defter`, taban ↔ ben, iki TZ)
 Taban kopyası /root/destek-ortam/kta-hazir-eski (git archive fdc1f9dd8; kapsayıcı yenilenince diske kuruldu). Betik docs/kanit/2026-12-09/kta-hazir-kahin/kahin.sh.txt (komut: `node test/bagimsiz/<cari|defter>/kos.mjs`
