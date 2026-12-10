@@ -1,0 +1,40 @@
+TAP version 13
+# (node:27792) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:27792) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-IADE (b) — alıştan iade: devirden sonra geçen yılın alış faturasına iade (devirli = devirsiz K kilitli eş)
+    # Subtest: ön koşul: devirli dosyada P1 ve P2'nin devir kalemi var (480 / 100); P1 sayfası 404 (arşivde)
+    ok 1 - ön koşul: devirli dosyada P1 ve P2'nin devir kalemi var (480 / 100); P1 sayfası 404 (arşivde)
+      ---
+      duration_ms: 43.60578
+      type: 'test'
+      ...
+    # Subtest: iade penceresi (Alıştan İade): P1 '<yıl> (Devredilmiş Yıl)' grubunda; iade edilebilir 3 − 1 = 2
+    ok 2 - iade penceresi (Alıştan İade): P1 '<yıl> (Devredilmiş Yıl)' grubunda; iade edilebilir 3 − 1 = 2
+      ---
+      duration_ms: 15.536991
+      type: 'test'
+      ...
+# KTAIADE-B-ALIS {"tz":"UTC","mizanOnce":{"devirsiz":{"100":0,"153":0,"191":0,"320":0,"391":0,"600":0,"610":0},"devirli":{"100":4800,"153":400,"191":0,"320":-580,"391":0,"600":0,"610":0}},"pencere":{"devirsiz":{"no":"AL-KTAIADE-1","kalan":[2],"grup":""},"devirli":{"no":"AL-KTAIADE-1","kalan":[2],"grup":"2026 (Devredilmiş Yıl)"}},"sonuc":{"devirsiz":{"kalanSonra":[1],"ikinci":[400,"return-exceeds"],"asil":["AL-KTAIADE-1","2026-12-10"],"tutar":240,"bakiye":-340,"acikOzet":[["Açık Alacak","0,00 TL"],["Açık Borç","340,00 TL"]],"acikSatir":[["AL-KTAIADE-1","240,00 TL"],["AL-KTAIADE-2","100,00 TL"]],"kdv":[["Hesaplanan KDV (391) (İadeler Düşülmüş)","0,00 TL"],["İndirilecek KDV (191) (İadeler Düşülmüş)","-40,00 TL"],["Alıcı Olarak Kesilen Tevkifat (2 No.lu)","0,00 TL"],["Önceki Dönemden Devreden KDV","130,00 TL"],["Ödenecek KDV","0,00 TL"],["Sonraki Döneme Devreden KDV","90,00 TL"]],"stok":1,"hmFark":{"100":0,"153":-200,"191":0,"320":240,"391":-40,"600":0,"610":0},"cm":-340,"mutabakat":true,"kirmizi":[]},"devirli":{"kalanSonra":[1],"ikinci":[400,"return-exceeds"],"asil":["AL-KTAIADE-1","2026-12-10"],"tutar":240,"bakiye":-340,"acikOzet":[["Açık Alacak","0,00 TL"],["Açık Borç","340,00 TL"]],"acikSatir":[["AL-KTAIADE-1","240,00 TL"],["AL-KTAIADE-2","100,00 TL"]],"kdv":[["Hesaplanan KDV (391) (İadeler Düşülmüş)","0,00 TL"],["İndirilecek KDV (191) (İadeler Düşülmüş)","-40,00 TL"],["Alıcı Olarak Kesilen Tevkifat (2 No.lu)","0,00 TL"],["Önceki Dönemden Devreden KDV","130,00 TL"],["Ödenecek KDV","0,00 TL"],["Sonraki Döneme Devreden KDV","90,00 TL"]],"stok":1,"hmFark":{"100":0,"153":-200,"191":0,"320":240,"391":-40,"600":0,"610":0},"cm":-340,"mutabakat":true,"kirmizi":[]}},"bag":{"bag":"devir-2026-kalem-inv:invoice-e5ea9cfc-b868-49fa-ad61-a0fa8af28a22","ref":{"year":"2026","no":"AL-KTAIADE-1","a":"invoice-e5ea9cfc-b868-49fa-ad61-a0fa8af28a22","run":""}}}
+    # Subtest: iade yazılır (04.01, 1 Adet = 240); ikinci 2 Adet reddedilir; sonuç devirli = devirsiz (bakiye, Açık Faturalar, Hesap Mizanı farkı, KDV Özeti, stok, Cari Mizanı, Mutabakat)
+    ok 3 - iade yazılır (04.01, 1 Adet = 240); ikinci 2 Adet reddedilir; sonuç devirli = devirsiz (bakiye, Açık Faturalar, Hesap Mizanı farkı, KDV Özeti, stok, Cari Mizanı, Mutabakat)
+      ---
+      duration_ms: 211.145498
+      type: 'test'
+      ...
+    1..3
+ok 1 - KTA-IADE (b) — alıştan iade: devirden sonra geçen yılın alış faturasına iade (devirli = devirsiz K kilitli eş)
+  ---
+  duration_ms: 3555.204317
+  type: 'suite'
+  ...
+1..1
+# tests 3
+# suites 1
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4149.873086

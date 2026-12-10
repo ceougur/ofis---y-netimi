@@ -10,7 +10,7 @@
 //   · Yanlış anahtarla ikinci arama (`line:` yeniden): 600 — kırmızı.
 //   · Kalemi iki kez düşen kod (kuyrukta mahsup hem 'inv:' hem 'line:' kalemi kapatır): devir kaleminin Mahsup penceresindeki kalanı ayrı yerden (invoices.mjs 'used') okunur, bakiye
 //     ve 120 ise defterden — kuyruk kalemi çift düşerse alış faturasının durumu / kapatanları, Alacak Yaşlandırma ve cari kartının gecikmişi devirsizden ayrışır (A–H) — kırmızı.
-//     (Açık Faturalar'ın Açık Alacak'ı devirli ↔ devirsiz eşitlikten ÇIKARILDI: tabanda da var olan, Mahsup'tan bağımsız bir fark — H adımındaki not ve rapor 'SONRAKİ DEVİR TURUNA'.)
+//     (Açık Faturalar'ın Açık Alacak'ı KTA-HAZIR'da eşitlikten çıkarılmıştı; 2.5.2 KTA-IADE (a) — S-KTAH-1 = A ile eşitliğe GERİ ALINDI: devirli = devirsiz, 1.180.)
 //   · Kısmi tutarlar (600 / 400 / 200 / 120 / 360) ve kalanlar (1.200 → 600 → 200 → 0; silmeden sonra 400; S2 300 → 180) birbirinden ayrık; aynı adlı ikinci carinin 600'ü değişmez.
 //   · AYIRT EDEMEDİĞİ: düzenli ifadenin gevşemesi ve iki aramanın sırasının ters çevrilmesi EŞDEĞER mutantlardır (olağan satır kimliği hiçbir faturanın kimliği olamaz; devir
 //     fatura kalemi yalnız 'inv:' anahtarıyla kuruludur) — rapordaki MUTANT TABLOSU'nda gerekçesiyle.
@@ -253,13 +253,13 @@ describe("KTA-HAZIR İş 9 — devirli dosyada Mahsup Et devir kalemiyle yeni y�
       assert.deepEqual(v.acikAlislar, [["A-PB", "760,00 TL"]], `${ad}: Açık Faturalar'da yalnız kısmi alış (PA ve PC kapalı)`);
       assert.equal(v.h120, 420, `${ad}: 120`);
     }
-    // BİLİNEN FARK (bu turdan ÖNCE de var — tabanda aynı veriyle ölçüldü, Mahsup'tan bağımsız; rapor 'SONRAKİ DEVİR TURUNA'): devirli Açık Faturalar'ın Açık Alacak'ı devir satış
-    // kaleminin Kalan'ını NET görünümden (karar (5): aynı carinin açık alış faturası satış borcuna uygulanır) okur; devirsiz fatura durumu görünümünde (karşı yönlü iki fatura
-    // birbirini yalnız Mahsup Et ile kapatır) okur. Burada devirsiz 1.180 (S1 400 + S2 180 + S3 600), devirli 600 (yalnız X2'nin S3'ü). Açık Borç ve geri kalan her şey eşit.
+    // 2.5.2 KTA-IADE (a) — S-KTAH-1 = A (KULLANICI 10.12.2026 03:46 UTC, AYNEN: "soruların için önerilerini uygula"): devirli Açık Faturalar'da devir satış kalemi, aynı carinin yeni
+    // yıldaki açık alış faturasıyla (Mahsup Et olmadan) DÜŞMEZ — devirsizdeki gibi belge bazında kapama. Devirsiz 1.180 (S1 400 + S2 180 + S3 600); taban devirlide 600 idi (kalem Kalan'ı
+    // NET görünümden). Eşitlik geri alındı: Açık Faturalar özeti de devirli = devirsiz.
     assert.deepEqual(r.devirsiz.acikOzet, [["Açık Alacak", "1.180,00 TL"], ["Açık Borç", "1.360,00 TL"]], "devirsiz Açık Faturalar özeti");
-    assert.deepEqual(r.devirli.acikOzet[1], r.devirsiz.acikOzet[1], "Açık Borç devirli = devirsiz");
-    const esit = v => ({ ...v, ad: "", acikOzet: null });
-    assert.deepEqual(esit(r.devirli), esit(r.devirsiz), "devirli = devirsiz (Açık Alacak dışında)");
+    assert.deepEqual(r.devirli.acikOzet, r.devirsiz.acikOzet, "Açık Faturalar özeti devirli = devirsiz (S-KTAH-1 = A)");
+    const esit = v => ({ ...v, ad: "" });
+    assert.deepEqual(esit(r.devirli), esit(r.devirsiz), "devirli = devirsiz");
     console.log(`KTA-IS9 ${JSON.stringify({ tz: process.env.TZ || "", ...out })}`);
   });
 });

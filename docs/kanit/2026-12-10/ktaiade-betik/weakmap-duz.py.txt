@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+# KTA-IADE (a) hız: devirSide alanını sonuç / harita nesnelerinden WeakMap kayıtlarına taşır.
+import os
+os.chdir("/home/user/ofis---y-netimi/.claude/worktrees/agent-aa1d805e344370971")
+
+p = 'server/lib/obligation-queue.mjs'
+s = open(p, encoding='utf-8').read()
+a = 'const DEVIR_ITEM_LINE = /^devir-\\d{4}-kalem-/;\n'
+assert s.count(a) == 1
+s = s.replace(a, a + '''// 2.5.2 KTA-IADE (a): devir kalemlerinin FATURA DURUMU geçişindeki Kalan'ı (assemble) kuyruk sonucunun DIŞINDA tutulur — sonuca alan eklemek sıcak okuyucuların gizli sınıfını
+// değiştirir (hız ölçümü: devirsiz Alacak Yaşlandırma / Açık Faturalar yavaşladı). Okuyucu: devirSideOf(sonuç) → Map(satır kimliği → { side, remaining, covered }) ya da null.
+const DEVIR_SIDE = new WeakMap();
+export const devirSideOf = result => (result && DEVIR_SIDE.get(result)) || null;
+''', 1)
+b = '  if (devirSide) Object.defineProperty(result, "devirSide", { value: devirSide, enumerable: false });\n'
+assert s.count(b) == 1
+s = s.replace(b, '  if (devirSide) DEVIR_SIDE.set(result, devirSide);\n')
+c = ("  // (supheli-kuyruk-defter-250 alan bekçisi). YALNIZ devir kalemi olan caride kurulur (değer olarak; kapanış / tembel okuyucu YOK): ilk biçim (her carinin sonucuna 'side' geçişini tutan\n"
+     "  // tembel okuyucu) devirsiz 100 bin veride Açık Faturalar'ı ~%15 yavaşlattı (hız ölçümü, kanıt ktaiade-hiz) — devirsiz dosyada alan hiç yok, okuyucu (routes/invoices.mjs) boş geçer.\n")
+assert s.count(c) == 1
+s = s.replace(c, ("  // (supheli-kuyruk-defter-250 alan bekçisi). YALNIZ devir kalemi olan caride, hazır harita olarak ve sonucun DIŞINDA (DEVIR_SIDE; devirSideOf) kurulur: ilk biçim (her carinin\n"
+                  "  // sonucuna 'side' geçişini kapanışla tutan tembel okuyucu) devirsiz 100 bin veride Açık Faturalar'ı ~%15 yavaşlattı (hız ölçümü, kanıt ktaiade-hiz).\n"))
+open(p, 'w', encoding='utf-8').write(s)
+
+p = 'server/lib/devir/open-items.mjs'
+s = open(p, encoding='utf-8').read()
+old = "  const sideStates = states?.devirSide || null;\n"
+assert s.count(old) == 1
+s = s.replace(old, "  const sideStates = (states && DEVIR_SIDE.get(states)?.()) || null;\n")
+s = s.replace("açığını veren geçiş — routes/invoices.mjs allEntryStates().devirSide); önceden", "açığını veren geçiş — routes/invoices.mjs attachDevirSide); önceden", 1)
+anchor = "const dayDiff = (date, day) =>"
+i = s.index(anchor); j = s.index("\n", i) + 1
+s = s[:j] + '''// 2.5.2 KTA-IADE (a): tek borç sırasının satır durumu haritasına (allEntryStates) devir kalemlerinin FATURA DURUMU Kalan'ını okuyan işlev bağlanır — haritanın KENDİSİNE alan
+// eklenmez (Map'in gizli sınıfı değişince sıcak okuyucular yavaşlıyordu; hız ölçümü). Çağıran: routes/invoices.mjs.
+const DEVIR_SIDE = new WeakMap();
+export function attachDevirSide(entries, read) {
+  if (entries && typeof read === "function") DEVIR_SIDE.set(entries, read);
+  return entries;
+}
+''' + s[j:]
+open(p, 'w', encoding='utf-8').write(s)
+
+p = 'server/routes/invoices.mjs'
+s = open(p, encoding='utf-8').read()
+i = s.index("  const withDevirSide = (entries, tyk, only = null) => {")
+j = s.index("  // Tek carinin bu veri durumunda (aynı anahtar) kurulmuş kuyruğu")
+s = s[:i] + '''  const withDevirSide = (entries, tyk, only = null) => {
+    let map = null;
+    return attachDevirSide(entries, () => {
+      if (map) return map;
+      map = new Map();
+      for (const [accountId, result] of tyk) {
+        if (only && !only.has(accountId)) continue;
+        const part = devirSideOf(result);
+        if (part) for (const [id, state] of part) map.set(id, state);
+      }
+      return map;
+    });
+  };
+''' + s[j:]
+old = '''  // 2.5.2 KTA-IADE (a) — S-KTAH-1 = A: devir kalemlerinin FATURA DURUMU geçişindeki Kalan'ı (lib/obligation-queue.mjs buildObligations `devirSide`) bütün carilerin haritasına sayılmayan
+  // `devirSide` alanı olarak bağlanır (yalnız okunduğunda, carilerin kuyruk sonuçlarından). `entries`'in kendisi (NET geçiş) ve öbür okuyucuları (`get` / yineleme) DEĞİŞMEZ; yalnız devir
+  // açık kalem okuyucusu (lib/devir/open-items.mjs) okur. only: tam yolda allEntryStates'in kendi süzgeci (defteri olan cariler).'''
+assert s.count(old) == 1
+s = s.replace(old, '''  // 2.5.2 KTA-IADE (a) — S-KTAH-1 = A: devir kalemlerinin FATURA DURUMU geçişindeki Kalan'ı (lib/obligation-queue.mjs devirSideOf) bütün carilerin haritasına, haritanın DIŞINDA
+  // (lib/devir/open-items.mjs attachDevirSide) yalnız okunduğunda kurulan işlev olarak bağlanır. `entries`'in kendisi (NET geçiş) ve öbür okuyucuları (`get` / yineleme) DEĞİŞMEZ —
+  // haritaya alan da eklenmez (gizli sınıf; hız ölçümü). only: tam yolda allEntryStates'in kendi süzgeci (defteri olan cariler).''')
+old = 'import { CLOSER_MODES, bondLockOf, buildObligations } from "../lib/obligation-queue.mjs";'
+assert s.count(old) == 1
+s = s.replace(old, 'import { CLOSER_MODES, bondLockOf, buildObligations, devirSideOf } from "../lib/obligation-queue.mjs";')
+old = 'import { archiveInvoiceToken, archiveReturnCandidates,'
+assert s.count(old) == 1
+s = s.replace(old, 'import { attachDevirSide } from "../lib/devir/open-items.mjs";\n' + old, 1)
+open(p, 'w', encoding='utf-8').write(s)
+print("tamam")

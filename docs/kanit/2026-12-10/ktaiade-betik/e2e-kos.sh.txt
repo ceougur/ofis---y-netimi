@@ -1,0 +1,12 @@
+#!/bin/bash
+# KTA-IADE komşu e2e (git grep isabetleri; kendi senaryom dahil): her biri 15 dk sınırlı, kilit beklemesi sınıra sayılmaz.
+export TMPDIR=/dev/shm/ktaiade-tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=/root/destek-ortam/ktaiade/kanit YUK_KILIT_BEKLE=14400 PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194
+mkdir -p /dev/shm/ktaiade-tmp || exit 1
+cd /home/user/ofis---y-netimi/.claude/worktrees/agent-aa1d805e344370971 || exit 1
+for f in ${E2E:-$(grep "^test/e2e" /root/destek-ortam/ktaiade/komsu-liste.txt)}; do
+  ad=$(basename $f .mjs)
+  echo "== $ad $(date -u +%H:%M:%S) yuk $(cut -d' ' -f1 /proc/loadavg)"
+  bash /root/destek-ortam/yuk-kilit.sh timeout -k 5 900 node tools/kanit.mjs kos ktaiade-e2e-$ad -- node $f 2>&1 | tail -1
+done
+python3 -I /root/destek-ortam/ktaiade/tmp-temizle.py
+echo "== e2e bitti $(date -u +%H:%M:%S)"

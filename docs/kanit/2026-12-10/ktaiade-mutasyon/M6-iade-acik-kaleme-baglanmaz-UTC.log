@@ -1,0 +1,752 @@
+TAP version 13
+# (node:23010) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23010) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23010) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23010) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23010) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-HAZIR İş 9 — devirli dosyada Mahsup Et devir kalemiyle yeni yılın faturasını kapatır (devirli = devirsiz)
+    # Subtest: ön koşul (ders 3): devirli dosyada ≤K faturalar arşivde (sayfa 404), yerlerinde fatura sınıfı devir kalemi (Borç Yaz / Alacak Yaz satırı)
+    ok 1 - ön koşul (ders 3): devirli dosyada ≤K faturalar arşivde (sayfa 404), yerlerinde fatura sınıfı devir kalemi (Borç Yaz / Alacak Yaz satırı)
+      ---
+      duration_ms: 58.431816
+      type: 'test'
+      ...
+    # Subtest: A — tam kapama: 05.01 alış 600, Mahsup 600 (kalem S1) → alış 0 / 600 / [Mahsup 600]; S1 kalanı 600; bakiye 900; 120 = 1.500
+    ok 2 - A — tam kapama: 05.01 alış 600, Mahsup 600 (kalem S1) → alış 0 / 600 / [Mahsup 600]; S1 kalanı 600; bakiye 900; 120 = 1.500
+      ---
+      duration_ms: 268.589996
+      type: 'test'
+      ...
+    # Subtest: B — kısmi + ikinci Mahsup: 06.01 alış 960; Mahsup 400 → 560 / 400 (S1 kalanı 200); Mahsup 200 → 360 / 600, S1 tükenir (aday kaybolur), fazlası 409
+    ok 3 - B — kısmi + ikinci Mahsup: 06.01 alış 960; Mahsup 400 → 560 / 400 (S1 kalanı 200); Mahsup 200 → 360 / 600, S1 tükenir (aday kaybolur), fazlası 409
+      ---
+      duration_ms: 316.338993
+      type: 'test'
+      ...
+    # Subtest: C — Mahsup satırı silinince alış faturası yeniden açılır: 400'lük satır silinir → 760 / 200; S1 kalanı 400 (aday geri gelir)
+    ok 4 - C — Mahsup satırı silinince alış faturası yeniden açılır: 400'lük satır silinir → 760 / 200; S1 kalanı 400 (aday geri gelir)
+      ---
+      duration_ms: 48.91695
+      type: 'test'
+      ...
+    # Subtest: D — ters yön: ≤K açık ALIŞ (Alacak Yaz kalemi 960) ↔ 07.01 satış 360, Mahsup satış sayfasından → satış 0 / 360; alış kalemi kalanı 600
+    ok 5 - D — ters yön: ≤K açık ALIŞ (Alacak Yaz kalemi 960) ↔ 07.01 satış 360, Mahsup satış sayfasından → satış 0 / 360; alış kalemi kalanı 600
+      ---
+      duration_ms: 192.088258
+      type: 'test'
+      ...
+    # Subtest: E — karşı belgenin sayfası: devirsizde Mahsup ≤K satışın (S2) sayfasından; devirlide S2 arşivde (404) → yeni alışın sayfasından; ikisinde alış 0 / 120, S2 kalanı 180
+    ok 6 - E — karşı belgenin sayfası: devirsizde Mahsup ≤K satışın (S2) sayfasından; devirlide S2 arşivde (404) → yeni alışın sayfasından; ikisinde alış 0 / 120, S2 kalanı 180
+      ---
+      duration_ms: 154.829544
+      type: 'test'
+      ...
+    # Subtest: F — aynı adlı ikinci cari değişmez: bakiye 600, kalemi / faturası 600 açık, mahsubu yok
+    ok 7 - F — aynı adlı ikinci cari değişmez: bakiye 600, kalemi / faturası 600 açık, mahsubu yok
+      ---
+      duration_ms: 7.922421
+      type: 'test'
+      ...
+# (node:23010) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23010) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23010) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: G — K+1'de kilit (10.01.2027; KİLİT 4b-3 devir dalı): faturaların durumu değişmez; kilitli Mahsup silinemez
+    ok 8 - G — K+1'de kilit (10.01.2027; KİLİT 4b-3 devir dalı): faturaların durumu değişmez; kilitli Mahsup silinemez
+      ---
+      duration_ms: 1370.090337
+      type: 'test'
+      ...
+# KTA-IS9 {"tz":"UTC","A":{"devirsiz":{"kayit":[200,""],"etiket":"fatura","alis":{"acik":0,"odenen":600,"durum":"paid","kapatan":[["offset",600]]},"s1":600,"bakiye":900,"h120":1500},"devirli":{"kayit":[200,""],"etiket":"Borç Yaz","alis":{"acik":0,"odenen":600,"durum":"paid","kapatan":[["offset",600]]},"s1":600,"bakiye":900,"h120":1500}},"B":{"devirsiz":{"m1":[200,"",true],"ara":{"alis":{"acik":560,"odenen":400,"durum":"overdue","kapatan":[["offset",400]]},"s1":200},"m2":[200,""],"son":{"alis":{"acik":360,"odenen":600,"durum":"overdue","kapatan":[["offset",400],["offset",200]]},"s1":null,"s2":300},"fazla":[409,"offset-counter-not-open"],"bakiye":-60},"devirli":{"m1":[200,"",true],"ara":{"alis":{"acik":560,"odenen":400,"durum":"overdue","kapatan":[["offset",400]]},"s1":200},"m2":[200,""],"son":{"alis":{"acik":360,"odenen":600,"durum":"overdue","kapatan":[["offset",400],["offset",200]]},"s1":null,"s2":300},"fazla":[409,"offset-counter-not-open"],"bakiye":-60}},"C":{"devirsiz":{"sil":200,"alis":{"acik":760,"odenen":200,"durum":"overdue","kapatan":[["offset",200]]},"s1":400,"bakiye":-60},"devirli":{"sil":200,"alis":{"acik":760,"odenen":200,"durum":"overdue","kapatan":[["offset",200]]},"s1":400,"bakiye":-60}},"D":{"devirsiz":{"kayit":[200,""],"etiket":"fatura","satis":{"acik":0,"odenen":360,"durum":"paid","kapatan":[["offset",360]]},"p0":600,"bakiye":-600},"devirli":{"kayit":[200,""],"etiket":"Alacak Yaz","satis":{"acik":0,"odenen":360,"durum":"paid","kapatan":[["offset",360]]},"p0":600,"bakiye":-600}},"E":{"devirsiz":{"kayit":[200,""],"alis":{"acik":0,"odenen":120,"durum":"paid","kapatan":[["offset",120]]},"s2":180},"devirli":{"kayit":[200,""],"alis":{"acik":0,"odenen":120,"durum":"paid","kapatan":[["offset",120]]},"s2":180}},"G":{"devirsiz":{"kilit":200,"sil":409,"pa":{"acik":0,"odenen":600,"durum":"paid","kapatan":[["offset",600]]},"pb":{"acik":760,"odenen":200,"durum":"overdue","kapatan":[["offset",200]]},"sy":{"acik":0,"odenen":360,"durum":"paid","kapatan":[["offset",360]]},"pc":{"acik":0,"odenen":120,"durum":"paid","kapatan":[["offset",120]]}},"devirli":{"kilit":200,"sil":409,"pa":{"acik":0,"odenen":600,"durum":"paid","kapatan":[["offset",600]]},"pb":{"acik":760,"odenen":200,"durum":"overdue","kapatan":[["offset",200]]},"sy":{"acik":0,"odenen":360,"durum":"paid","kapatan":[["offset",360]]},"pc":{"acik":0,"odenen":120,"durum":"paid","kapatan":[["offset",120]]}}},"H":{"devirsiz":{"offsetDenetimi":[true,0],"mutabakat":true,"acikOzet":[["Açık Alacak","1.180,00 TL"],["Açık Borç","1.360,00 TL"]],"acikAlislar":[["A-PB","760,00 TL"]],"yaslandirma":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","0,00 TL"],["31–60 gün","600,00 TL"],["61–90 gün","0,00 TL"],["90+ gün","0,00 TL"],["Toplam Gecikmiş","600,00 TL"],["Toplam","600,00 TL"],["Faturasız Alacak (dilimlere dahil)","0,00 TL"],["Şüpheli Alacak (dilimlere dahil)","0,00 TL"]],"kart":{"bakiye":-180,"gecikmis":0},"h120":420,"ad":"devirsiz"},"devirli":{"offsetDenetimi":[true,0],"mutabakat":true,"acikOzet":[["Açık Alacak","1.180,00 TL"],["Açık Borç","1.360,00 TL"]],"acikAlislar":[["A-PB","760,00 TL"]],"yaslandirma":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","0,00 TL"],["31–60 gün","600,00 TL"],["61–90 gün","0,00 TL"],["90+ gün","0,00 TL"],["Toplam Gecikmiş","600,00 TL"],["Toplam","600,00 TL"],["Faturasız Alacak (dilimlere dahil)","0,00 TL"],["Şüpheli Alacak (dilimlere dahil)","0,00 TL"]],"kart":{"bakiye":-180,"gecikmis":0},"h120":420,"ad":"devirli"}}}
+    # Subtest: H — bütünlük (invoice:offset) temiz; Açık Faturalar / Alacak Yaşlandırma özetleri, cari kartı ve 120 devirli = devirsiz (120 = 420)
+    ok 9 - H — bütünlük (invoice:offset) temiz; Açık Faturalar / Alacak Yaşlandırma özetleri, cari kartı ve 120 devirli = devirsiz (120 = 420)
+      ---
+      duration_ms: 188.77686
+      type: 'test'
+      ...
+    1..9
+ok 1 - KTA-HAZIR İş 9 — devirli dosyada Mahsup Et devir kalemiyle yeni yılın faturasını kapatır (devirli = devirsiz)
+  ---
+  duration_ms: 9393.965989
+  type: 'suite'
+  ...
+# (node:23012) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23012) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23012) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23012) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23012) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# KTAIADE-A {"tz":"UTC","r":{"devirsiz":{"ozet":[["Açık Alacak","1.700,00 TL"],["Açık Borç","600,00 TL"]],"kalan":[["10.12.2026","1.100,00 TL"],["12.12.2026","600,00 TL"]],"alis":["600,00 TL"],"yas":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","0,00 TL"],["31–60 gün","1.100,00 TL"],["61–90 gün","0,00 TL"],["90+ gün","0,00 TL"],["Toplam Gecikmiş","1.100,00 TL"],["Toplam","1.100,00 TL"],["Faturasız Alacak (dilimlere dahil)","0,00 TL"],["Şüpheli Alacak (dilimlere dahil)","0,00 TL"]],"bakiye":[500,600],"h120":1100,"mutabakat":true,"ad":"devirsiz"},"devirli":{"ozet":[["Açık Alacak","1.700,00 TL"],["Açık Borç","600,00 TL"]],"kalan":[["10.12.2026","1.100,00 TL"],["12.12.2026","600,00 TL"]],"alis":["600,00 TL"],"yas":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","0,00 TL"],["31–60 gün","1.100,00 TL"],["61–90 gün","0,00 TL"],["90+ gün","0,00 TL"],["Toplam Gecikmiş","1.100,00 TL"],["Toplam","1.100,00 TL"],["Faturasız Alacak (dilimlere dahil)","0,00 TL"],["Şüpheli Alacak (dilimlere dahil)","0,00 TL"]],"bakiye":[500,600],"h120":1100,"mutabakat":true,"ad":"devirli"}}}
+# Subtest: KTA-IADE (a) — S-KTAH-1 = A: devirli Açık Faturalar'da devir satış kalemi karşı yönlü açık alışla düşmez (devirli = devirsiz)
+    # Subtest: Açık Faturalar: Açık Alacak 1.100 / Açık Borç 600, satış Kalan 1.100, ikinci cari 600 — devirli = devirsiz; bakiye, Yaşlandırma özeti, 120, Mutabakat aynı
+    ok 1 - Açık Faturalar: Açık Alacak 1.100 / Açık Borç 600, satış Kalan 1.100, ikinci cari 600 — devirli = devirsiz; bakiye, Yaşlandırma özeti, 120, Mutabakat aynı
+      ---
+      duration_ms: 133.379577
+      type: 'test'
+      ...
+    1..1
+ok 2 - KTA-IADE (a) — S-KTAH-1 = A: devirli Açık Faturalar'da devir satış kalemi karşı yönlü açık alışla düşmez (devirli = devirsiz)
+  ---
+  duration_ms: 7877.435342
+  type: 'suite'
+  ...
+# (node:23104) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23104) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23104) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23104) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23104) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-IADE (b) — alıştan iade: devirden sonra geçen yılın alış faturasına iade (devirli = devirsiz K kilitli eş)
+    # Subtest: ön koşul: devirli dosyada P1 ve P2'nin devir kalemi var (480 / 100); P1 sayfası 404 (arşivde)
+    ok 1 - ön koşul: devirli dosyada P1 ve P2'nin devir kalemi var (480 / 100); P1 sayfası 404 (arşivde)
+      ---
+      duration_ms: 70.906992
+      type: 'test'
+      ...
+    # Subtest: iade penceresi (Alıştan İade): P1 '<yıl> (Devredilmiş Yıl)' grubunda; iade edilebilir 3 − 1 = 2
+    ok 2 - iade penceresi (Alıştan İade): P1 '<yıl> (Devredilmiş Yıl)' grubunda; iade edilebilir 3 − 1 = 2
+      ---
+      duration_ms: 63.010564
+      type: 'test'
+      ...
+# KTAIADE-B-ALIS {"tz":"UTC","mizanOnce":{"devirsiz":{"100":0,"153":0,"191":0,"320":0,"391":0,"600":0,"610":0},"devirli":{"100":4800,"153":400,"191":0,"320":-580,"391":0,"600":0,"610":0}},"pencere":{"devirsiz":{"no":"AL-KTAIADE-1","kalan":[2],"grup":""},"devirli":{"no":"AL-KTAIADE-1","kalan":[2],"grup":"2026 (Devredilmiş Yıl)"}},"sonuc":{"devirsiz":{"kalanSonra":[1],"ikinci":[400,"return-exceeds"],"asil":["AL-KTAIADE-1","2026-12-10"],"tutar":240,"bakiye":-340,"acikOzet":[["Açık Alacak","0,00 TL"],["Açık Borç","340,00 TL"]],"acikSatir":[["AL-KTAIADE-1","240,00 TL"],["AL-KTAIADE-2","100,00 TL"]],"kdv":[["Hesaplanan KDV (391) (İadeler Düşülmüş)","0,00 TL"],["İndirilecek KDV (191) (İadeler Düşülmüş)","-40,00 TL"],["Alıcı Olarak Kesilen Tevkifat (2 No.lu)","0,00 TL"],["Önceki Dönemden Devreden KDV","130,00 TL"],["Ödenecek KDV","0,00 TL"],["Sonraki Döneme Devreden KDV","90,00 TL"]],"stok":1,"hmFark":{"100":0,"153":-200,"191":0,"320":240,"391":-40,"600":0,"610":0},"cm":-340,"mutabakat":true,"kirmizi":[]},"devirli":{"kalanSonra":[1],"ikinci":[400,"return-exceeds"],"asil":["AL-KTAIADE-1","2026-12-10"],"tutar":240,"bakiye":-340,"acikOzet":[["Açık Alacak","0,00 TL"],["Açık Borç","340,00 TL"]],"acikSatir":[["AL-KTAIADE-1","340,00 TL"]],"kdv":[["Hesaplanan KDV (391) (İadeler Düşülmüş)","0,00 TL"],["İndirilecek KDV (191) (İadeler Düşülmüş)","-40,00 TL"],["Alıcı Olarak Kesilen Tevkifat (2 No.lu)","0,00 TL"],["Önceki Dönemden Devreden KDV","130,00 TL"],["Ödenecek KDV","0,00 TL"],["Sonraki Döneme Devreden KDV","90,00 TL"]],"stok":1,"hmFark":{"100":0,"153":-200,"191":0,"320":240,"391":-40,"600":0,"610":0},"cm":-340,"mutabakat":true,"kirmizi":[]}},"bag":{"bag":"","ref":{"year":"2026","no":"AL-KTAIADE-1","a":"invoice-faa0abf1-1a7f-4ef0-b6bf-57078fcff295","run":""}}}
+    # Subtest: iade yazılır (04.01, 1 Adet = 240); ikinci 2 Adet reddedilir; sonuç devirli = devirsiz (bakiye, Açık Faturalar, Hesap Mizanı farkı, KDV Özeti, stok, Cari Mizanı, Mutabakat)
+    not ok 3 - iade yazılır (04.01, 1 Adet = 240); ikinci 2 Adet reddedilir; sonuç devirli = devirsiz (bakiye, Açık Faturalar, Hesap Mizanı farkı, KDV Özeti, stok, Cari Mizanı, Mutabakat)
+      ---
+      duration_ms: 540.772818
+      type: 'test'
+      location: '/root/destek-ortam/ktaiade-mut/test/devir-ktaiade-b-alis.test.mjs:93:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        açık alış faturasında bağ devir kalemine
+        + actual - expected
+        
+        + ''
+        - 'devir-2026-kalem-inv:invoice-faa0abf1-1a7f-4ef0-b6bf-57078fcff295'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'devir-2026-kalem-inv:invoice-faa0abf1-1a7f-4ef0-b6bf-57078fcff295'
+      actual: ''
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ktaiade-mut/test/devir-ktaiade-b-alis.test.mjs:147:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 3 - KTA-IADE (b) — alıştan iade: devirden sonra geçen yılın alış faturasına iade (devirli = devirsiz K kilitli eş)
+  ---
+  duration_ms: 7225.411518
+  type: 'suite'
+  location: '/root/destek-ortam/ktaiade-mut/test/devir-ktaiade-b-alis.test.mjs:34:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:23117) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23117) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23117) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23117) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-IADE (b) — S-DKD2-3 = A: devirden sonra geçen yılın faturasına iade (devirli = devirsiz K kilitli eş)
+    # Subtest: ön koşul (ders 3): devirli dosyada ≤K faturalar arşivde (sayfa 404); X'in iki faturasının devir kalemi var (inv1 1.200, inv2 100), Y (taksitli — kartı taşır) ve Z (kapalı) kalemsiz
+    ok 1 - ön koşul (ders 3): devirli dosyada ≤K faturalar arşivde (sayfa 404); X'in iki faturasının devir kalemi var (inv1 1.200, inv2 100), Y (taksitli — kartı taşır) ve Z (kapalı) kalemsiz
+      ---
+      duration_ms: 32.497304
+      type: 'test'
+      ...
+    # Subtest: iade öncesi Hesap Planı Mizanı (fark için)
+    ok 2 - iade öncesi Hesap Planı Mizanı (fark için)
+      ---
+      duration_ms: 72.884165
+      type: 'test'
+      ...
+    # Subtest: iade penceresi: geçen yılın faturası '<yıl> (Devredilmiş Yıl)' grubunda, salt okunur; iade edilebilir = arşiv miktarı − arşivdeki iade (3 − 1 = 2)
+    ok 3 - iade penceresi: geçen yılın faturası '<yıl> (Devredilmiş Yıl)' grubunda, salt okunur; iade edilebilir = arşiv miktarı − arşivdeki iade (3 − 1 = 2)
+      ---
+      duration_ms: 79.354488
+      type: 'test'
+      ...
+# KTAIADE-B-RET {"tz":"UTC","ret":{"devirsiz":{"kilit":[409,"period-locked","Fatura 31.12.2026 tarihli; 31.12.2026 ve öncesi kapatılmış (kilitli) dönemdir. Değişiklik için yönetici dönem kilidini açmalı."],"fazla":[400,"return-exceeds","1. kalem (İade Ürünü): en çok 2 Adet iade edilebilir (faturada 3, önce iade edilen 1)."],"ad":"devirsiz"},"devirli":{"kilit":[409,"devir-closed","Fatura 31.12.2026 tarihli; bu şirketin 2026 yılı 31.12.2026 tarihinde yıl sonu devriyle arşive ayrıldı. 31.12.2026 ve öncesinin kayıtları arşivdedir ve değiştirilemez; yeni yılın açılış bakiyeleri bu kayıtlardan hesaplandı (dönem kilidi açılsa da bu kural sürer). Yapılacaklar: (1) Kaydı 01.01.2027 ya da sonraki bir tarihle girin. (2) 2026 yılında düzeltme gerekiyorsa yönetici Yıl Sonu Devri'nden Devri Yenile ile devri yeniden yapmalı. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi."],"fazla":[400,"return-exceeds","1. kalem (İade Ürünü): en çok 2 Adet iade edilebilir (faturada 3, önce iade edilen 1)."],"ad":"devirli"},"yok":[404,"return-original-missing","İade edilecek fatura bulunamadı (2026 arşivinde de yok): kimlik invoice-olmayan. Silinmiş ya da başka şirketin faturası olabilir. İade, asıl faturası seçilmeden kaydedilmez. Ne yapmalı: Fatura → Satıştan İade (ya da Alıştan İade) penceresinde üstteki arama kutusundan faturayı yeniden seçin; geçen yılın faturaları listede ayrı grupta ('<yıl> (Devredilmiş Yıl)') durur."],"yokHam":[404,"return-original-missing","İade edilecek fatura bulunamadı (bu yılda da, devredilmiş yılların arşivinde de yok): kimlik invoice-hic-olmayan. Silinmiş ya da başka şirketin faturası olabilir. İade, asıl faturası seçilmeden kaydedilmez. Ne yapmalı: Fatura → Satıştan İade (ya da Alıştan İade) penceresinde üstteki arama kutusundan faturayı yeniden seçin; geçen yılın faturaları listede ayrı grupta ('<yıl> (Devredilmiş Yıl)') durur."]}}
+    # Subtest: ret: K ve öncesi tarih (kilit), kalanı aşan miktar, arşivde olmayan fatura (dört alanlı ileti) — devirli = devirsiz
+    ok 4 - ret: K ve öncesi tarih (kilit), kalanı aşan miktar, arşivde olmayan fatura (dört alanlı ileti) — devirli = devirsiz
+      ---
+      duration_ms: 128.758931
+      type: 'test'
+      ...
+    # Subtest: iade yazılır: X 1 adet (600 — inv1 kapanır, inv2 100 kalır), Y 1 adet (300 — taksitli; kart küçülmez), Z 1 adet (480 — kapanmış fatura); arşiv dosyası DEĞİŞMEZ
+    not ok 5 - iade yazılır: X 1 adet (600 — inv1 kapanır, inv2 100 kalır), Y 1 adet (300 — taksitli; kart küçülmez), Z 1 adet (480 — kapanmış fatura); arşiv dosyası DEĞİŞMEZ
+      ---
+      duration_ms: 427.911602
+      type: 'test'
+      location: '/root/destek-ortam/ktaiade-mut/test/devir-ktaiade-b-iade.test.mjs:162:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        açık faturada bağ devir kalemine
+        + actual - expected
+        
+        + ''
+        - 'devir-2026-kalem-inv:invoice-4eeac631-5ce9-45ac-95b1-494423710f07'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'devir-2026-kalem-inv:invoice-4eeac631-5ce9-45ac-95b1-494423710f07'
+      actual: ''
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ktaiade-mut/test/devir-ktaiade-b-iade.test.mjs:191:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# KTAIADE-B {"tz":"UTC","arsivOnce":{"sha":"1f4f71883d4a7e00b7442e70ceab1fda901e1f9990ffc952a78c80008f315ad6","dir":[["arsiv-kaydi.json",422],["destekofis.sqlite",1593344],["devir-raporu.json",11901]]},"mizanOnce":{"devirsiz":{"100":5980,"120":1900,"153":0,"191":0,"391":0,"600":-3050,"610":500,"621":0},"devirli":{"100":5980,"120":1900,"153":800,"191":0,"391":0,"600":0,"610":0,"621":0}},"pencere":{"devirsiz":{"no":"FIS2026000000004","grup":"","yil":"","kalan":[2],"detay":{"no":"FIS2026000000004","kalan":[2],"canReturn":true,"salt":false,"duzenle":false}},"devirli":{"no":"FIS2026000000004","grup":"2026 (Devredilmiş Yıl)","yil":"2026","kalan":[2],"detay":{"no":"FIS2026000000004","kalan":[2],"canReturn":true,"salt":true,"duzenle":false}}},"ret":{"devirsiz":{"kilit":[409,"period-locked","Fatura 31.12.2026 tarihli; 31.12.2026 ve öncesi kapatılmış (kilitli) dönemdir. Değişiklik için yönetici dönem kilidini açmalı."],"fazla":[400,"return-exceeds","1. kalem (İade Ürünü): en çok 2 Adet iade edilebilir (faturada 3, önce iade edilen 1)."],"ad":"devirsiz"},"devirli":{"kilit":[409,"devir-closed","Fatura 31.12.2026 tarihli; bu şirketin 2026 yılı 31.12.2026 tarihinde yıl sonu devriyle arşive ayrıldı. 31.12.2026 ve öncesinin kayıtları arşivdedir ve değiştirilemez; yeni yılın açılış bakiyeleri bu kayıtlardan hesaplandı (dönem kilidi açılsa da bu kural sürer). Yapılacaklar: (1) Kaydı 01.01.2027 ya da sonraki bir tarihle girin. (2) 2026 yılında düzeltme gerekiyorsa yönetici Yıl Sonu Devri'nden Devri Yenile ile devri yeniden yapmalı. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi."],"fazla":[400,"return-exceeds","1. kalem (İade Ürünü): en çok 2 Adet iade edilebilir (faturada 3, önce iade edilen 1)."],"ad":"devirli"},"yok":[404,"return-original-missing","İade edilecek fatura bulunamadı (2026 arşivinde de yok): kimlik invoice-olmayan. Silinmiş ya da başka şirketin faturası olabilir. İade, asıl faturası seçilmeden kaydedilmez. Ne yapmalı: Fatura → Satıştan İade (ya da Alıştan İade) penceresinde üstteki arama kutusundan faturayı yeniden seçin; geçen yılın faturaları listede ayrı grupta ('<yıl> (Devredilmiş Yıl)') durur."],"yokHam":[404,"return-original-missing","İade edilecek fatura bulunamadı (bu yılda da, devredilmiş yılların arşivinde de yok): kimlik invoice-hic-olmayan. Silinmiş ya da başka şirketin faturası olabilir. İade, asıl faturası seçilmeden kaydedilmez. Ne yapmalı: Fatura → Satıştan İade (ya da Alıştan İade) penceresinde üstteki arama kutusundan faturayı yeniden seçin; geçen yılın faturaları listede ayrı grupta ('<yıl> (Devredilmiş Yıl)') durur."]},"yaz":{"devirsiz":{"kalanSonra":[1],"ikinci":[400,"return-exceeds"],"asil":["FIS2026000000004","2026-12-10",""],"tutar":600},"devirli":{"kalanSonra":[1],"ikinci":[400,"return-exceeds"],"asil":["FIS2026000000004","2026-12-10","2026"],"tutar":600}},"sonuc":{"devirsiz":{"bakiye":[700,300,-480],"acikOzet":[["Açık Alacak","700,00 TL"],["Açık Borç","480,00 TL"]],"acikSatir":[["FIS2026000000002","100,00 TL"],["FIS2026000000004","600,00 TL"],["IAD2027000000003","480,00 TL"]],"yas":[["Vadesi Gelmemiş","300,00 TL"],["1–30 gün","0,00 TL"],["31–60 gün","700,00 TL"],["61–90 gün","0,00 TL"],["90+ gün","0,00 TL"],["Toplam Gecikmiş","700,00 TL"],["Toplam","1.000,00 TL"],["Faturasız Alacak (dilimlere dahil)","0,00 TL"],["Şüpheli Alacak (dilimlere dahil)","0,00 TL"]],"kdv":[["Hesaplanan KDV (391) (İadeler Düşülmüş)","-180,00 TL"],["İndirilecek KDV (191) (İadeler Düşülmüş)","0,00 TL"],["Alıcı Olarak Kesilen Tevkifat (2 No.lu)","0,00 TL"],["Önceki Dönemden Devreden KDV","0,00 TL"],["Ödenecek KDV","0,00 TL"],["Sonraki Döneme Devreden KDV","180,00 TL"]],"kart":{"total":900,"left":null},"cari":{"account-fa6916d9-effe-4edb-9aba-7d590811b4b4":[700,700,0],"account-85a2b6c1-54d7-447a-b423-ef657358c73d":[300,0,300],"account-57f1ee9c-3a28-4f4c-ab5e-b3b969e275f1":[-480,0,0]},"stok":[9,900],"hmFark":{"100":0,"120":-1380,"153":0,"191":180,"391":0,"600":0,"610":1200,"621":0},"cm":{"İade Carisi Açık":700,"İade Carisi Taksitli":300,"İade Carisi Peşin":-480},"mutabakat":true,"kirmizi":[]},"devirli":{"bakiye":[700,300,-480],"acikOzet":[["Açık Alacak","700,00 TL"],["Açık Borç","480,00 TL"]],"acikSatir":[["FIS2026000000004","700,00 TL"],["IAD2027000000003","480,00 TL"]],"yas":[["Vadesi Gelmemiş","300,00 TL"],["1–30 gün","0,00 TL"],["31–60 gün","700,00 TL"],["61–90 gün","0,00 TL"],["90+ gün","0,00 TL"],["Toplam Gecikmiş","700,00 TL"],["Toplam","1.000,00 TL"],["Faturasız Alacak (dilimlere dahil)","0,00 TL"],["Şüpheli Alacak (dilimlere dahil)","0,00 TL"]],"kdv":[["Hesaplanan KDV (391) (İadeler Düşülmüş)","-180,00 TL"],["İndirilecek KDV (191) (İadeler Düşülmüş)","0,00 TL"],["Alıcı Olarak Kesilen Tevkifat (2 No.lu)","0,00 TL"],["Önceki Dönemden Devreden KDV","0,00 TL"],["Ödenecek KDV","0,00 TL"],["Sonraki Döneme Devreden KDV","180,00 TL"]],"kart":{"total":900,"left":null},"cari":{"account-fa6916d9-effe-4edb-9aba-7d590811b4b4":[700,700,0],"account-85a2b6c1-54d7-447a-b423-ef657358c73d":[300,0,300],"account-57f1ee9c-3a28-4f4c-ab5e-b3b969e275f1":[-480,0,0]},"stok":[9,900],"hmFark":{"100":0,"120":-1380,"153":0,"191":180,"391":0,"600":0,"610":1200,"621":0},"cm":{"İade Carisi Açık":700,"İade Carisi Taksitli":300,"İade Carisi Peşin":-480},"mutabakat":true,"kirmizi":[]}}}
+    # Subtest: sonuç devirli = devirsiz: bakiye, Açık Faturalar, gecikmiş, kart, Alacak Yaşlandırma, KDV Özeti (Ocak), stok, Hesap Mizanı 610/191/120, Cari Mizanı, Mutabakat
+    not ok 6 - sonuç devirli = devirsiz: bakiye, Açık Faturalar, gecikmiş, kart, Alacak Yaşlandırma, KDV Özeti (Ocak), stok, Hesap Mizanı 610/191/120, Cari Mizanı, Mutabakat
+      ---
+      duration_ms: 262.034138
+      type: 'test'
+      location: '/root/destek-ortam/ktaiade-mut/test/devir-ktaiade-b-iade.test.mjs:199:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli = devirsiz
+        + actual - expected
+        ... Skipped lines
+        
+          {
+            acikOzet: [
+              [
+                'Açık Alacak',
+                '700,00 TL'
+        ...
+              [
+        -       'FIS2026000000002',
+        -       '100,00 TL'
+        -     ],
+        -     [
+                'FIS2026000000004',
+        +       '700,00 TL'
+        -       '600,00 TL'
+              ],
+              [
+                'IAD2027000000003',
+                '480,00 TL'
+              ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        bakiye:
+          0: 700
+          1: 300
+          2: -480
+        acikOzet:
+          0:
+            0: 'Açık Alacak'
+            1: '700,00 TL'
+          1:
+            0: 'Açık Borç'
+            1: '480,00 TL'
+        acikSatir:
+          0:
+            0: 'FIS2026000000002'
+            1: '100,00 TL'
+          1:
+            0: 'FIS2026000000004'
+            1: '600,00 TL'
+          2:
+            0: 'IAD2027000000003'
+            1: '480,00 TL'
+        yas:
+          0:
+            0: 'Vadesi Gelmemiş'
+            1: '300,00 TL'
+          1:
+            0: '1–30 gün'
+            1: '0,00 TL'
+          2:
+            0: '31–60 gün'
+            1: '700,00 TL'
+          3:
+            0: '61–90 gün'
+            1: '0,00 TL'
+          4:
+            0: '90+ gün'
+            1: '0,00 TL'
+          5:
+            0: 'Toplam Gecikmiş'
+            1: '700,00 TL'
+          6:
+            0: 'Toplam'
+            1: '1.000,00 TL'
+          7:
+            0: 'Faturasız Alacak (dilimlere dahil)'
+            1: '0,00 TL'
+          8:
+            0: 'Şüpheli Alacak (dilimlere dahil)'
+            1: '0,00 TL'
+        kdv:
+          0:
+            0: 'Hesaplanan KDV (391) (İadeler Düşülmüş)'
+            1: '-180,00 TL'
+          1:
+            0: 'İndirilecek KDV (191) (İadeler Düşülmüş)'
+            1: '0,00 TL'
+          2:
+            0: 'Alıcı Olarak Kesilen Tevkifat (2 No.lu)'
+            1: '0,00 TL'
+          3:
+            0: 'Önceki Dönemden Devreden KDV'
+            1: '0,00 TL'
+          4:
+            0: 'Ödenecek KDV'
+            1: '0,00 TL'
+          5:
+            0: 'Sonraki Döneme Devreden KDV'
+            1: '180,00 TL'
+        kart:
+          total: 900
+          left: ~
+        cari:
+          account-fa6916d9-effe-4edb-9aba-7d590811b4b4:
+            0: 700
+            1: 700
+            2: 0
+          account-85a2b6c1-54d7-447a-b423-ef657358c73d:
+            0: 300
+            1: 0
+            2: 300
+          account-57f1ee9c-3a28-4f4c-ab5e-b3b969e275f1:
+            0: -480
+            1: 0
+            2: 0
+        stok:
+          0: 9
+          1: 900
+        hmFark:
+          100: 0
+          120: -1380
+          153: 0
+          191: 180
+          391: 0
+          600: 0
+          610: 1200
+          621: 0
+        cm:
+          İade Carisi Açık: 700
+          İade Carisi Taksitli: 300
+          İade Carisi Peşin: -480
+        mutabakat: true
+        kirmizi:
+      actual:
+        bakiye:
+          0: 700
+          1: 300
+          2: -480
+        acikOzet:
+          0:
+            0: 'Açık Alacak'
+            1: '700,00 TL'
+          1:
+            0: 'Açık Borç'
+            1: '480,00 TL'
+        acikSatir:
+          0:
+            0: 'FIS2026000000004'
+            1: '700,00 TL'
+          1:
+            0: 'IAD2027000000003'
+            1: '480,00 TL'
+        yas:
+          0:
+            0: 'Vadesi Gelmemiş'
+            1: '300,00 TL'
+          1:
+            0: '1–30 gün'
+            1: '0,00 TL'
+          2:
+            0: '31–60 gün'
+            1: '700,00 TL'
+          3:
+            0: '61–90 gün'
+            1: '0,00 TL'
+          4:
+            0: '90+ gün'
+            1: '0,00 TL'
+          5:
+            0: 'Toplam Gecikmiş'
+            1: '700,00 TL'
+          6:
+            0: 'Toplam'
+            1: '1.000,00 TL'
+          7:
+            0: 'Faturasız Alacak (dilimlere dahil)'
+            1: '0,00 TL'
+          8:
+            0: 'Şüpheli Alacak (dilimlere dahil)'
+            1: '0,00 TL'
+        kdv:
+          0:
+            0: 'Hesaplanan KDV (391) (İadeler Düşülmüş)'
+            1: '-180,00 TL'
+          1:
+            0: 'İndirilecek KDV (191) (İadeler Düşülmüş)'
+            1: '0,00 TL'
+          2:
+            0: 'Alıcı Olarak Kesilen Tevkifat (2 No.lu)'
+            1: '0,00 TL'
+          3:
+            0: 'Önceki Dönemden Devreden KDV'
+            1: '0,00 TL'
+          4:
+            0: 'Ödenecek KDV'
+            1: '0,00 TL'
+          5:
+            0: 'Sonraki Döneme Devreden KDV'
+            1: '180,00 TL'
+        kart:
+          total: 900
+          left: ~
+        cari:
+          account-fa6916d9-effe-4edb-9aba-7d590811b4b4:
+            0: 700
+            1: 700
+            2: 0
+          account-85a2b6c1-54d7-447a-b423-ef657358c73d:
+            0: 300
+            1: 0
+            2: 300
+          account-57f1ee9c-3a28-4f4c-ab5e-b3b969e275f1:
+            0: -480
+            1: 0
+            2: 0
+        stok:
+          0: 9
+          1: 900
+        hmFark:
+          100: 0
+          120: -1380
+          153: 0
+          191: 180
+          391: 0
+          600: 0
+          610: 1200
+          621: 0
+        cm:
+          İade Carisi Açık: 700
+          İade Carisi Taksitli: 300
+          İade Carisi Peşin: -480
+        mutabakat: true
+        kirmizi:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ktaiade-mut/test/devir-ktaiade-b-iade.test.mjs:249:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# KTAIADE-B-EBELGE {"tz":"UTC","r":{"devirsiz":{"status":200,"ref":"<cac:BillingReference><cac:InvoiceDocumentReference><cbc:ID>FIS2026000000004</cbc:ID><cbc:IssueDate>2026-12-10</cbc:IssueDate><cbc:DocumentTypeCode>IADE</cbc:DocumentTypeCode></cac:InvoiceDocumentReference></cac:BillingReference>","not":"<cbc:Note>İade edilen fatura: FIS2026000000004</cbc:Note>"},"devirli":{"status":200,"ref":"<cac:BillingReference><cac:InvoiceDocumentReference><cbc:ID>FIS2026000000004</cbc:ID><cbc:IssueDate>2026-12-10</cbc:IssueDate><cbc:DocumentTypeCode>IADE</cbc:DocumentTypeCode></cac:InvoiceDocumentReference></cac:BillingReference>","not":"<cbc:Note>İade edilen fatura: FIS2026000000004</cbc:Note>"}}}
+    # Subtest: e-Belge (yalnız XML üretimi — ağ yok): iade belgesinde asıl belgeye başvuru (BillingReference: belge no + tarih) devirli = devirsiz
+    ok 7 - e-Belge (yalnız XML üretimi — ağ yok): iade belgesinde asıl belgeye başvuru (BillingReference: belge no + tarih) devirli = devirsiz
+      ---
+      duration_ms: 15.909682
+      type: 'test'
+      ...
+    1..7
+not ok 4 - KTA-IADE (b) — S-DKD2-3 = A: devirden sonra geçen yılın faturasına iade (devirli = devirsiz K kilitli eş)
+  ---
+  duration_ms: 9542.403046
+  type: 'suite'
+  location: '/root/destek-ortam/ktaiade-mut/test/devir-ktaiade-b-iade.test.mjs:44:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:23163) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23163) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23163) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-IADE (b) — v2.5.1'in gerçek verisinde devirden sonra geçen yılın faturasına iade (satıştan + alıştan; devirli = devirsiz)
+    # Subtest: devirli dosyada kalemler (v2.5.1 verisinden): inv1 1.200, inv2 100, P1 480; peşin fatura kalemsiz
+    ok 1 - devirli dosyada kalemler (v2.5.1 verisinden): inv1 1.200, inv2 100, P1 480; peşin fatura kalemsiz
+      ---
+      duration_ms: 8.958572
+      type: 'test'
+      ...
+# KTAIADE-V251 {"tz":"UTC","r":{"devirsiz":{"pencere":{"inv1":[2],"z":[1],"p1":[2]},"kart":[["FIS2026000000003","2026-12-10",600],["FIS2026000000002","2026-12-05",480],["AL-V251-1","2026-12-10",240]],"bakiye":[700,-480,-240],"acikOzet":[["Açık Alacak","700,00 TL"],["Açık Borç","720,00 TL"]],"acikSatir":[["AL-V251-1","240,00 TL"],["FIS2026000000001","100,00 TL"],["FIS2026000000003","600,00 TL"],["IAD2027000000002","480,00 TL"]],"stok":[9,1],"mutabakat":true,"kirmizi":[]},"devirli":{"pencere":{"inv1":[2],"z":[1],"p1":[2]},"kart":[["FIS2026000000003","2026-12-10",600],["FIS2026000000002","2026-12-05",480],["AL-V251-1","2026-12-10",240]],"bakiye":[700,-480,-240],"acikOzet":[["Açık Alacak","700,00 TL"],["Açık Borç","720,00 TL"]],"acikSatir":[["AL-V251-1","240,00 TL"],["FIS2026000000003","700,00 TL"],["IAD2027000000002","480,00 TL"]],"stok":[9,1],"mutabakat":true,"kirmizi":[]},"grup":["2026 (Devredilmiş Yıl)","2026 (Devredilmiş Yıl)"]}}
+    # Subtest: iade penceresi + üç iade (04.01) + sonuç: bakiye, Açık Faturalar, kart künyesi, stok, Mutabakat — devirli = devirsiz
+    not ok 2 - iade penceresi + üç iade (04.01) + sonuç: bakiye, Açık Faturalar, kart künyesi, stok, Mutabakat — devirli = devirsiz
+      ---
+      duration_ms: 578.626895
+      type: 'test'
+      location: '/root/destek-ortam/ktaiade-mut/test/devir-ktaiade-b-v251.test.mjs:69:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli = devirsiz
+        + actual - expected
+        ... Skipped lines
+        
+          {
+            acikOzet: [
+              [
+                'Açık Alacak',
+                '700,00 TL'
+        ...
+              [
+        -       'FIS2026000000001',
+        -       '100,00 TL'
+        -     ],
+        -     [
+                'FIS2026000000003',
+        +       '700,00 TL'
+        -       '600,00 TL'
+              ],
+              [
+                'IAD2027000000002',
+                '480,00 TL'
+              ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        pencere:
+          inv1:
+            0: 2
+          z:
+            0: 1
+          p1:
+            0: 2
+        kart:
+          0:
+            0: 'FIS2026000000003'
+            1: '2026-12-10'
+            2: 600
+          1:
+            0: 'FIS2026000000002'
+            1: '2026-12-05'
+            2: 480
+          2:
+            0: 'AL-V251-1'
+            1: '2026-12-10'
+            2: 240
+        bakiye:
+          0: 700
+          1: -480
+          2: -240
+        acikOzet:
+          0:
+            0: 'Açık Alacak'
+            1: '700,00 TL'
+          1:
+            0: 'Açık Borç'
+            1: '720,00 TL'
+        acikSatir:
+          0:
+            0: 'AL-V251-1'
+            1: '240,00 TL'
+          1:
+            0: 'FIS2026000000001'
+            1: '100,00 TL'
+          2:
+            0: 'FIS2026000000003'
+            1: '600,00 TL'
+          3:
+            0: 'IAD2027000000002'
+            1: '480,00 TL'
+        stok:
+          0: 9
+          1: 1
+        mutabakat: true
+        kirmizi:
+      actual:
+        pencere:
+          inv1:
+            0: 2
+          z:
+            0: 1
+          p1:
+            0: 2
+        kart:
+          0:
+            0: 'FIS2026000000003'
+            1: '2026-12-10'
+            2: 600
+          1:
+            0: 'FIS2026000000002'
+            1: '2026-12-05'
+            2: 480
+          2:
+            0: 'AL-V251-1'
+            1: '2026-12-10'
+            2: 240
+        bakiye:
+          0: 700
+          1: -480
+          2: -240
+        acikOzet:
+          0:
+            0: 'Açık Alacak'
+            1: '700,00 TL'
+          1:
+            0: 'Açık Borç'
+            1: '720,00 TL'
+        acikSatir:
+          0:
+            0: 'AL-V251-1'
+            1: '240,00 TL'
+          1:
+            0: 'FIS2026000000003'
+            1: '700,00 TL'
+          2:
+            0: 'IAD2027000000002'
+            1: '480,00 TL'
+        stok:
+          0: 9
+          1: 1
+        mutabakat: true
+        kirmizi:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ktaiade-mut/test/devir-ktaiade-b-v251.test.mjs:118:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 5 - KTA-IADE (b) — v2.5.1'in gerçek verisinde devirden sonra geçen yılın faturasına iade (satıştan + alıştan; devirli = devirsiz)
+  ---
+  duration_ms: 6779.199423
+  type: 'suite'
+  location: '/root/destek-ortam/ktaiade-mut/test/devir-ktaiade-b-v251.test.mjs:46:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:23294) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-IADE (b) — geçen yılın faturasına iade × Devri Yenile (korunur) × Devri Geri Al (gider)
+    # Subtest: devirden sonra iade: X 1 Adet (600 — inv1'in devir kalemine), Z 1 Adet (480 — kapanmış; '' + arşiv başvurusu)
+    not ok 1 - devirden sonra iade: X 1 Adet (600 — inv1'in devir kalemine), Z 1 Adet (480 — kapanmış; '' + arşiv başvurusu)
+      ---
+      duration_ms: 224.499144
+      type: 'test'
+      location: '/root/destek-ortam/ktaiade-mut/test/devir-ktaiade-b-yenile.test.mjs:71:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        -   'devir-2026-kalem-inv:invoice-e7ea7599-1def-40fb-839f-0f3e209773c2',
+            '',
+        +   ''
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'devir-2026-kalem-inv:invoice-e7ea7599-1def-40fb-839f-0f3e209773c2'
+        1: ''
+      actual:
+        0: ''
+        1: ''
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ktaiade-mut/test/devir-ktaiade-b-yenile.test.mjs:83:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+# (node:23294) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# KTAIADE-YENILE {"tz":"UTC","once":{"bakiye":[700,-480],"acik":[["FIS2026000000003","700,00 TL"],["IAD2027000000002","480,00 TL"]],"mutabakat":true,"kirmizi":[],"bag":["",""],"ref":[{"year":"2026","no":"FIS2026000000003","a":"invoice-e7ea7599-1def-40fb-839f-0f3e209773c2"},{"year":"2026","no":"FIS2026000000002","a":"invoice-b0cd2e3d-9dcd-4ce7-bab1-d5184b557429"}],"kart":[["FIS2026000000003","2026"],["FIS2026000000002","2026"]]},"sonra":{"bakiye":[700,-480],"acik":[["FIS2026000000003","700,00 TL"],["IAD2027000000002","480,00 TL"]],"mutabakat":true,"kirmizi":[],"bag":["",""],"ref":[{"year":"2026","no":"FIS2026000000003","a":"invoice-e7ea7599-1def-40fb-839f-0f3e209773c2"},{"year":"2026","no":"FIS2026000000002","a":"invoice-b0cd2e3d-9dcd-4ce7-bab1-d5184b557429"}],"kart":[["FIS2026000000003","2026"],["FIS2026000000002","2026"]]},"runOnce":"devir-2026-57abc429","runSonra":"devir-2026-1fec561c"}
+    # Subtest: Devri Yenile: iade KORUNUR — bağ, arşiv başvurusu, iade kartı, bakiye, Açık Faturalar ve Mutabakat Yenile öncesiyle aynı
+    ok 2 - Devri Yenile: iade KORUNUR — bağ, arşiv başvurusu, iade kartı, bakiye, Açık Faturalar ve Mutabakat Yenile öncesiyle aynı
+      ---
+      duration_ms: 2157.495566
+      type: 'test'
+      ...
+# (node:23294) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: Devri Geri Al: devirden sonraki iade GİDER; asıl fatura yeniden canlı, iade edilebilir 2 (arşivdeki Aralık iadesinden sonraki hâl), X bakiyesi 1.300
+    ok 3 - Devri Geri Al: devirden sonraki iade GİDER; asıl fatura yeniden canlı, iade edilebilir 2 (arşivdeki Aralık iadesinden sonraki hâl), X bakiyesi 1.300
+      ---
+      duration_ms: 2779.08648
+      type: 'test'
+      ...
+    1..3
+not ok 6 - KTA-IADE (b) — geçen yılın faturasına iade × Devri Yenile (korunur) × Devri Geri Al (gider)
+  ---
+  duration_ms: 8617.776484
+  type: 'suite'
+  location: '/root/destek-ortam/ktaiade-mut/test/devir-ktaiade-b-yenile.test.mjs:24:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:23338) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23338) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:23338) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# KTAIADE-C-KALEM {"tz":"UTC","kalem":[{"cari":"account-b2de34b2-8cca-43d0-b404-a3da49dbe9e6","kind":"debt","amount":120,"note":"Devir: FIS2026000000002 Alıştan İade (16.12.2026)","due":"2026-12-16","rol":"odeme"},{"cari":"account-90a090bf-7127-4d56-a4d3-dd826688e3ab","kind":"debt","amount":120,"note":"Devir: FIS2026000000003 Alıştan İade (16.12.2026)","due":"2026-12-16","rol":"odeme"}]}
+# KTAIADE-C {"tz":"UTC","out":{"devirsiz":{"iade":[{"number":"IAD2026000000001","side":"purchase","isReturn":true,"accountId":"M","dueDate":"2026-12-16","issueDate":"2026-12-16","payable":120,"open":120,"days":-20},{"number":"FIS2026000000002","side":"sale","isReturn":true,"accountId":"S1","dueDate":"2026-12-16","issueDate":"2026-12-16","payable":120,"open":120,"days":-20},{"number":"FIS2026000000003","side":"sale","isReturn":true,"accountId":"S2","dueDate":"2026-12-16","issueDate":"2026-12-16","payable":120,"open":70,"days":-20}],"varsayilan":0},"devirli":{"iade":[{"number":"FIS2026000000002","side":"sale","isReturn":true,"accountId":"S1","dueDate":"2026-12-16","issueDate":"2026-12-16","payable":120,"open":120,"days":-20},{"number":"FIS2026000000003","side":"sale","isReturn":true,"accountId":"S2","dueDate":"2026-12-16","issueDate":"2026-12-16","payable":120,"open":70,"days":-20}],"varsayilan":0}}}
+# Subtest: KTA-IADE (c) — D4a TUR 14 İş 3: devirli dosyada K'de açık iade belgesi (devir kalemi açıklaması + açık iade satırı, devirli = devirsiz)
+    # Subtest: devir planı açık alıştan iade kalemini belge numarası + türüyle yazar (tutar 120, rol ödeme, vade asıl gün)
+    ok 1 - devir planı açık alıştan iade kalemini belge numarası + türüyle yazar (tutar 120, rol ödeme, vade asıl gün)
+      ---
+      duration_ms: 2.17143
+      type: 'test'
+      ...
+    # Subtest: açık iade satırı (returns: true) devirli = devirsiz: S1 Kalan 120, S2 Kalan 70 (Ocak geri ödemesi 50), 'sale' tarafı (Açık Alacak); M (satıştan iade) devirlide 'sale' satırı VERMEZ
+    ok 2 - açık iade satırı (returns: true) devirli = devirsiz: S1 Kalan 120, S2 Kalan 70 (Ocak geri ödemesi 50), 'sale' tarafı (Açık Alacak); M (satıştan iade) devirlide 'sale' satırı VERMEZ
+      ---
+      duration_ms: 7.948522
+      type: 'test'
+      ...
+# KTAIADE-C-GENEL {"tz":"UTC","out":{"devirsiz":{"ozet":[0,0,0,0],"bakiye":[120,70,-120],"mutabakat":true,"kirmizi":[]},"devirli":{"ozet":[0,0,0,0],"bakiye":[120,70,-120],"mutabakat":true,"kirmizi":[]}}}
+    # Subtest: Genel Bakış (açık fatura özeti) devirli = devirsiz (iade okunmaz); carilerin bakiyesi ve Mutabakat iki dosyada aynı
+    ok 3 - Genel Bakış (açık fatura özeti) devirli = devirsiz (iade okunmaz); carilerin bakiyesi ve Mutabakat iki dosyada aynı
+      ---
+      duration_ms: 67.767595
+      type: 'test'
+      ...
+    1..3
+ok 7 - KTA-IADE (c) — D4a TUR 14 İş 3: devirli dosyada K'de açık iade belgesi (devir kalemi açıklaması + açık iade satırı, devirli = devirsiz)
+  ---
+  duration_ms: 4372.322073
+  type: 'suite'
+  ...
+1..7
+# tests 28
+# suites 7
+# pass 23
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 30242.387796

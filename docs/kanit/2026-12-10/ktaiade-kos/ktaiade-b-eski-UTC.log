@@ -1,0 +1,149 @@
+TAP version 13
+# (node:18443) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18443) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18443) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KTA-IADE (b) — S-DKD2-3 = A: devirden sonra geçen yılın faturasına iade (devirli = devirsiz K kilitli eş)
+    # Subtest: ön koşul (ders 3): devirli dosyada ≤K faturalar arşivde (sayfa 404); X'in iki faturasının devir kalemi var (inv1 1.200, inv2 100), Y (taksitli — kartı taşır) ve Z (kapalı) kalemsiz
+    ok 1 - ön koşul (ders 3): devirli dosyada ≤K faturalar arşivde (sayfa 404); X'in iki faturasının devir kalemi var (inv1 1.200, inv2 100), Y (taksitli — kartı taşır) ve Z (kapalı) kalemsiz
+      ---
+      duration_ms: 9.685645
+      type: 'test'
+      ...
+    # Subtest: iade öncesi Hesap Planı Mizanı (fark için)
+    ok 2 - iade öncesi Hesap Planı Mizanı (fark için)
+      ---
+      duration_ms: 14.396746
+      type: 'test'
+      ...
+    # Subtest: iade penceresi: geçen yılın faturası '<yıl> (Devredilmiş Yıl)' grubunda, salt okunur; iade edilebilir = arşiv miktarı − arşivdeki iade (3 − 1 = 2)
+    not ok 3 - iade penceresi: geçen yılın faturası '<yıl> (Devredilmiş Yıl)' grubunda, salt okunur; iade edilebilir = arşiv miktarı − arşivdeki iade (3 − 1 = 2)
+      ---
+      duration_ms: 10.523312
+      type: 'test'
+      location: '/dev/shm/ktaiade-eski/test/devir-ktaiade-b-iade.test.mjs:112:3'
+      failureType: 'testCodeFailure'
+      error: 'devirli: arama listesinde inv1 yok'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        file:///dev/shm/ktaiade-eski/test/devir-ktaiade-b-iade.test.mjs:115:14
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async ikisi (file:///dev/shm/ktaiade-eski/test/devir-ktaiade-b-iade.test.mjs:85:89)
+        async TestContext.<anonymous> (file:///dev/shm/ktaiade-eski/test/devir-ktaiade-b-iade.test.mjs:113:15)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: ret: K ve öncesi tarih (kilit), kalanı aşan miktar, arşivde olmayan fatura (dört alanlı ileti) — devirli = devirsiz
+    not ok 4 - ret: K ve öncesi tarih (kilit), kalanı aşan miktar, arşivde olmayan fatura (dört alanlı ileti) — devirli = devirsiz
+      ---
+      duration_ms: 8.049936
+      type: 'test'
+      location: '/dev/shm/ktaiade-eski/test/devir-ktaiade-b-iade.test.mjs:129:3'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'id')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        body (file:///dev/shm/ktaiade-eski/test/devir-ktaiade-b-iade.test.mjs:132:75)
+        file:///dev/shm/ktaiade-eski/test/devir-ktaiade-b-iade.test.mjs:133:65
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async ikisi (file:///dev/shm/ktaiade-eski/test/devir-ktaiade-b-iade.test.mjs:85:89)
+        async TestContext.<anonymous> (file:///dev/shm/ktaiade-eski/test/devir-ktaiade-b-iade.test.mjs:130:15)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: iade yazılır: X 1 adet (600 — inv1 kapanır, inv2 100 kalır), Y 1 adet (300 — taksitli; kart küçülmez), Z 1 adet (480 — kapanmış fatura); arşiv dosyası DEĞİŞMEZ
+    not ok 5 - iade yazılır: X 1 adet (600 — inv1 kapanır, inv2 100 kalır), Y 1 adet (300 — taksitli; kart küçülmez), Z 1 adet (480 — kapanmış fatura); arşiv dosyası DEĞİŞMEZ
+      ---
+      duration_ms: 82.130361
+      type: 'test'
+      location: '/dev/shm/ktaiade-eski/test/devir-ktaiade-b-iade.test.mjs:162:3'
+      failureType: 'testCodeFailure'
+      error: 'devirli: X arama listesinde yok'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        yaz (file:///dev/shm/ktaiade-eski/test/devir-ktaiade-b-iade.test.mjs:166:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async file:///dev/shm/ktaiade-eski/test/devir-ktaiade-b-iade.test.mjs:171:25
+        async ikisi (file:///dev/shm/ktaiade-eski/test/devir-ktaiade-b-iade.test.mjs:85:89)
+        async TestContext.<anonymous> (file:///dev/shm/ktaiade-eski/test/devir-ktaiade-b-iade.test.mjs:163:15)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# KTAIADE-B {"tz":"UTC","arsivOnce":{"sha":"8cfe8835a05aceb3dd9736eaa4ad0eb9cad719e156e00e03da84e8ec46c19725","dir":[["arsiv-kaydi.json",422],["destekofis.sqlite",1593344],["devir-raporu.json",11901]]},"mizanOnce":{"devirsiz":{"100":5980,"120":1900,"153":0,"191":0,"391":0,"600":-3050,"610":500,"621":0},"devirli":{"100":5980,"120":1900,"153":800,"191":0,"391":0,"600":0,"610":0,"621":0}},"sonuc":{"devirsiz":{"bakiye":[700,300,-480],"acikOzet":[["Açık Alacak","700,00 TL"],["Açık Borç","480,00 TL"]],"acikSatir":[["FIS2026000000002","100,00 TL"],["FIS2026000000004","600,00 TL"],["IAD2027000000003","480,00 TL"]],"yas":[["Vadesi Gelmemiş","300,00 TL"],["1–30 gün","0,00 TL"],["31–60 gün","700,00 TL"],["61–90 gün","0,00 TL"],["90+ gün","0,00 TL"],["Toplam Gecikmiş","700,00 TL"],["Toplam","1.000,00 TL"],["Faturasız Alacak (dilimlere dahil)","0,00 TL"],["Şüpheli Alacak (dilimlere dahil)","0,00 TL"]],"kdv":[["Hesaplanan KDV (391) (İadeler Düşülmüş)","-180,00 TL"],["İndirilecek KDV (191) (İadeler Düşülmüş)","0,00 TL"],["Alıcı Olarak Kesilen Tevkifat (2 No.lu)","0,00 TL"],["Önceki Dönemden Devreden KDV","0,00 TL"],["Ödenecek KDV","0,00 TL"],["Sonraki Döneme Devreden KDV","180,00 TL"]],"kart":{"total":900,"left":null},"cari":{"account-fed3d489-5509-48a1-925c-f8710bada9f5":[700,700,0],"account-2120a2dd-1294-44c5-a090-7d9e28482c3f":[300,0,300],"account-9324296f-4100-4b3e-9265-ffc5aaeb2f6e":[-480,0,0]},"stok":[9,900],"hmFark":{"100":0,"120":-1380,"153":0,"191":180,"391":0,"600":0,"610":1200,"621":0},"cm":{"İade Carisi Açık":700,"İade Carisi Taksitli":300,"İade Carisi Peşin":-480},"mutabakat":true,"kirmizi":[]},"devirli":{"bakiye":[1300,600,0],"acikOzet":[["Açık Alacak","1.300,00 TL"],["Açık Borç","0,00 TL"]],"acikSatir":[["FIS2026000000002","100,00 TL"],["FIS2026000000004","1.200,00 TL"]],"yas":[["Vadesi Gelmemiş","600,00 TL"],["1–30 gün","0,00 TL"],["31–60 gün","1.300,00 TL"],["61–90 gün","0,00 TL"],["90+ gün","0,00 TL"],["Toplam Gecikmiş","1.300,00 TL"],["Toplam","1.900,00 TL"],["Faturasız Alacak (dilimlere dahil)","0,00 TL"],["Şüpheli Alacak (dilimlere dahil)","0,00 TL"]],"kdv":[["Hesaplanan KDV (391) (İadeler Düşülmüş)","0,00 TL"],["İndirilecek KDV (191) (İadeler Düşülmüş)","0,00 TL"],["Alıcı Olarak Kesilen Tevkifat (2 No.lu)","0,00 TL"],["Önceki Dönemden Devreden KDV","0,00 TL"],["Ödenecek KDV","0,00 TL"],["Sonraki Döneme Devreden KDV","0,00 TL"]],"kart":{"total":900,"left":null},"cari":{"account-fed3d489-5509-48a1-925c-f8710bada9f5":[1300,1300,0],"account-2120a2dd-1294-44c5-a090-7d9e28482c3f":[600,0,600],"account-9324296f-4100-4b3e-9265-ffc5aaeb2f6e":[0,0,0]},"stok":[8,800],"hmFark":{"100":0,"120":0,"153":0,"191":0,"391":0,"600":0,"610":0,"621":0},"cm":{"İade Carisi Açık":1300,"İade Carisi Taksitli":600,"İade Carisi Peşin":0},"mutabakat":true,"kirmizi":[]}}}
+    # Subtest: sonuç devirli = devirsiz: bakiye, Açık Faturalar, gecikmiş, kart, Alacak Yaşlandırma, KDV Özeti (Ocak), stok, Hesap Mizanı 610/191/120, Cari Mizanı, Mutabakat
+    not ok 6 - sonuç devirli = devirsiz: bakiye, Açık Faturalar, gecikmiş, kart, Alacak Yaşlandırma, KDV Özeti (Ocak), stok, Hesap Mizanı 610/191/120, Cari Mizanı, Mutabakat
+      ---
+      duration_ms: 96.054594
+      type: 'test'
+      location: '/dev/shm/ktaiade-eski/test/devir-ktaiade-b-iade.test.mjs:198:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        devirli: 120 farkı {"100":0,"120":0,"153":0,"191":0,"391":0,"600":0,"610":0,"621":0}
+        
+        0 !== -1380
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: -1380
+      actual: 0
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/ktaiade-eski/test/devir-ktaiade-b-iade.test.mjs:240:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: e-Belge (yalnız XML üretimi — ağ yok): iade belgesinde asıl belgeye başvuru (BillingReference: belge no + tarih) devirli = devirsiz
+    not ok 7 - e-Belge (yalnız XML üretimi — ağ yok): iade belgesinde asıl belgeye başvuru (BillingReference: belge no + tarih) devirli = devirsiz
+      ---
+      duration_ms: 5.612362
+      type: 'test'
+      location: '/dev/shm/ktaiade-eski/test/devir-ktaiade-b-iade.test.mjs:253:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        iade kartı: 404 {"ok":false,"error":"Fatura bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///dev/shm/ktaiade-eski/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async file:///dev/shm/ktaiade-eski/test/devir-ktaiade-b-iade.test.mjs:255:19
+        async ikisi (file:///dev/shm/ktaiade-eski/test/devir-ktaiade-b-iade.test.mjs:85:89)
+        async TestContext.<anonymous> (file:///dev/shm/ktaiade-eski/test/devir-ktaiade-b-iade.test.mjs:254:15)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..7
+not ok 1 - KTA-IADE (b) — S-DKD2-3 = A: devirden sonra geçen yılın faturasına iade (devirli = devirsiz K kilitli eş)
+  ---
+  duration_ms: 2686.952816
+  type: 'suite'
+  location: '/dev/shm/ktaiade-eski/test/devir-ktaiade-b-iade.test.mjs:44:1'
+  failureType: 'subtestsFailed'
+  error: '5 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 7
+# suites 1
+# pass 2
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2997.536202

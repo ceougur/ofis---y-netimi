@@ -1,0 +1,9 @@
+#!/bin/bash
+# KTA-IADE dar koşu: kendi yedi test dosyam, iki TZ (kanıt adı ön eki $1).
+export TMPDIR=/dev/shm/ktaiade-tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=/root/destek-ortam/ktaiade/kanit
+mkdir -p /dev/shm/ktaiade-tmp || exit 1
+cd /home/user/ofis---y-netimi/.claude/worktrees/agent-aa1d805e344370971 || exit 1
+T="test/devir-ktaiade-a-acik.test.mjs test/devir-kta-is9-mahsup.test.mjs test/devir-ktaiade-b-iade.test.mjs test/devir-ktaiade-b-yenile.test.mjs test/devir-ktaiade-b-alis.test.mjs test/devir-ktaiade-b-v251.test.mjs test/devir-ktaiade-c-iade-kalemi.test.mjs"
+for tz in UTC Europe/Istanbul; do
+  TZ=$tz YUK_KILIT_BEKLE=14400 bash /root/destek-ortam/yuk-kilit.sh timeout -k 5 900 node tools/kanit.mjs kos $1-${tz##*/} -- node --test --test-concurrency=2 $T 2>&1 | tail -2
+done

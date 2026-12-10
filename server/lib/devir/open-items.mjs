@@ -12,11 +12,25 @@
 // `devir-<yıl>-kalem-line:<iadenin cari satırı>` (ödeme rolü, "Devir: Cari Kalemi (<gün>)"; alıştan iade) olarak yazar ya da (satıştan iade) carinin net satırına katar; bu yardımcı
 // onu hiç vermez → devirli Açık Faturalar'da satır yok, Açık Alacak / Açık Borç 0 (devirsiz: 'Alacak (Alıştan İade)' / 'Borç (Satıştan İade)' Kalan 120). Cari bakiyesi iki dosyada
 // aynı. Düzeltme sonraki devir turunda (rapor d4a14 'SONRAKİ DEVİR TURUNA').
+// 2.5.2 KTA-IADE (c) — D4a TUR 14 İş 3 (BAŞ MİMAR NETLEŞTİRMESİ (2)): devir planı açık iade belgesinin cari satırı kalemini belge numarası + türüyle yazar ("Devir: <no> Alıştan İade (<gün>)" —
+// lib/devir/plan.mjs itemText). `returns: true` verilince bu kalem de döner: alıştan iade 'sale' tarafı (Açık Alacak — 'Alacak (Alıştan İade)'), satıştan iade 'purchase' tarafı (Açık Borç —
+// 'Borç (Satıştan İade)'), isReturn: true; Kalan tek borç sırasının fatura durumu geçişinden (kalem − bağlı geri ödemeler). Devirsiz invoices().openItems iade belgesini YALNIZ `returns: true`
+// ile verir (Açık Faturalar); Genel Bakış ve Alacak Yaşlandırma iadeyi okumaz — varsayılan (returns verilmezse) bu yüzden AYNEN (iade kalemi dönmez).
+// BİLİNEN SINIR (AYNEN): "Devirli dosyada iade belgesinin Fatura Tutarı devredilen (açık) tutardır; belgenin asıl toplamı arşiv yılındadır."
 
 const DEVIR_INVOICE_ITEM = "devir-____-kalem-inv:%";
+const DEVIR_LINE_ITEM = "devir-____-kalem-line:%";
+const RETURN_NOTE = /^Devir: (.+) (Alıştan İade|Satıştan İade) \((\d{2})\.(\d{2})\.(\d{4})\)$/;
 const NOTE = /^Devir: (.+) \((\d{2})\.(\d{2})\.(\d{4})\)$/;
 const cents = value => Math.round((Number(value) || 0) * 100);
 const dayDiff = (date, day) => Math.round((Date.parse(`${date}T00:00:00Z`) - Date.parse(`${day}T00:00:00Z`)) / 86_400_000);
+// 2.5.2 KTA-IADE (a): tek borç sırasının satır durumu haritasına (allEntryStates) devir kalemlerinin FATURA DURUMU Kalan'ını okuyan işlev bağlanır — haritanın KENDİSİNE alan
+// eklenmez (Map'in gizli sınıfı değişince sıcak okuyucular yavaşlıyordu; hız ölçümü). Çağıran: routes/invoices.mjs.
+const DEVIR_SIDE = new WeakMap();
+export function attachDevirSide(entries, read) {
+  if (entries && typeof read === "function") DEVIR_SIDE.set(entries, read);
+  return entries;
+}
 
 function hasDevirColumn(store) {
   return store.all("PRAGMA table_info(account_entries)").some(row => row.name === "devir_run");
@@ -28,27 +42,63 @@ export function hasDevirInvoiceItems(store) {
   return Boolean(store.get("SELECT 1 AS found FROM account_entries WHERE devir_run <> '' AND id LIKE ? LIMIT 1", DEVIR_INVOICE_ITEM));
 }
 
+/** Dosyada devrin yazdığı açık iade belgesi kalemi var mı (tek satır; devirsiz dosyada false). */
+function hasDevirReturnItems(store) {
+  if (!hasDevirColumn(store)) return false;
+  return Boolean(store.get("SELECT 1 AS found FROM account_entries WHERE devir_run <> '' AND id LIKE ? AND note LIKE 'Devir: % İade (%' LIMIT 1", DEVIR_LINE_ITEM));
+}
+
 /**
  * Devir fatura kalemleri, invoices().openItems satır biçiminde ({ id, number, kind, side, accountId, accountName, phone, dueDate, issueDate, payable, open, state, days, devirKalemi }).
  * entryStates: () => Map(satır kimliği → { side, remaining, covered }) — yalnız kalem varsa çağrılır (tek borç sırası bir kez kurulur).
  * Kalanı 0 olan kalem dönmez. Silinmiş carinin kalemi dönmez (fatura listesi gibi).
  */
-export function devirOpenInvoiceItems(store, day, { entryStates } = {}) {
-  if (!hasDevirInvoiceItems(store)) return [];
-  const rows = store.all(
-    `SELECT e.id, e.account_id AS accountId, e.kind, e.amount, e.note, e.due_date AS dueDate, e.date, a.name AS accountName, a.phone AS phone
-     FROM account_entries e JOIN accounts a ON a.id = e.account_id AND a.deleted_at IS NULL
-     WHERE e.devir_run <> '' AND e.id LIKE ? ORDER BY e.due_date, e.id`,
-    DEVIR_INVOICE_ITEM,
-  );
+export function devirOpenInvoiceItems(store, day, { entryStates, returns = false } = {}) {
+  const invoiceItems = hasDevirInvoiceItems(store);
+  const returnItems = returns === true && hasDevirReturnItems(store);
+  if (!invoiceItems && !returnItems) return [];
+  const pick = "SELECT e.id, e.account_id AS accountId, e.kind, e.amount, e.note, e.due_date AS dueDate, e.date, a.name AS accountName, a.phone AS phone FROM account_entries e JOIN accounts a ON a.id = e.account_id AND a.deleted_at IS NULL";
+  const rows = invoiceItems ? store.all(`${pick} WHERE e.devir_run <> '' AND e.id LIKE ? ORDER BY e.due_date, e.id`, DEVIR_INVOICE_ITEM) : [];
+  if (returnItems) rows.push(...store.all(`${pick} WHERE e.devir_run <> '' AND e.id LIKE ? AND e.note LIKE 'Devir: % İade (%' ORDER BY e.due_date, e.id`, DEVIR_LINE_ITEM).filter(row => RETURN_NOTE.test(String(row.note || ""))));
   if (!rows.length) return [];
   const states = typeof entryStates === "function" ? entryStates() : entryStates;
+  // 2.5.2 KTA-IADE (a) — S-KTAH-1 = A (devirli = devirsiz; karşı yönlü iki belge birbirini yalnız Mahsup Et ile kapatır): Kalan tek borç sırasının FATURA DURUMU geçişinden (devirsiz faturanın
+  // açığını veren geçiş — routes/invoices.mjs attachDevirSide); önceden NET geçişten (entries) okunuyordu: aynı carinin yeni yıldaki açık alış faturası devir satış kaleminin
+  // Kalan'ını düşürüyordu (devirsiz 1.200 / devirli 600). Harita yoksa (eski çağıran) NET geçiş — bugünkü davranış.
+  const sideStates = (states && DEVIR_SIDE.get(states)?.()) || null;
   const out = [];
   for (const row of rows) {
-    const state = states?.get ? states.get(row.id) : null;
+    const state = sideStates?.get ? sideStates.get(row.id) || null : states?.get ? states.get(row.id) : null;
     if (!state) continue;
     const openMinor = cents(state.remaining) - cents(state.covered);
     if (!(openMinor > 0)) continue;
+    const ret = RETURN_NOTE.exec(String(row.note || ""));
+    if (ret) {
+      // Açık iade belgesi: alıştan iade tedarikçinin borcu (Açık Alacak), satıştan iade müşterinin alacağı (Açık Borç) — devirsiz invoices().openItems RETURN_SIDE ile aynı yön.
+      const purchaseReturn = ret[2] === "Alıştan İade";
+      const issueDate = `${ret[5]}-${ret[4]}-${ret[3]}`;
+      const dueDate = row.dueDate || issueDate;
+      const days = dayDiff(dueDate, day);
+      const payableMinor = cents(Math.abs(Number(row.amount) || 0));
+      out.push({
+        id: row.id,
+        number: ret[1],
+        kind: purchaseReturn ? "purchase_return" : "sale_return",
+        side: purchaseReturn ? "sale" : "purchase",
+        isReturn: true,
+        accountId: row.accountId,
+        accountName: row.accountName,
+        phone: row.phone || "",
+        dueDate,
+        issueDate,
+        payable: payableMinor / 100,
+        open: openMinor / 100,
+        state: days < 0 ? "overdue" : openMinor < payableMinor ? "partial" : "open",
+        days,
+        devirKalemi: true,
+      });
+      continue;
+    }
     const note = NOTE.exec(String(row.note || ""));
     const sale = row.kind === "debt";
     const dueDate = row.dueDate || (note ? `${note[4]}-${note[3]}-${note[2]}` : row.date);

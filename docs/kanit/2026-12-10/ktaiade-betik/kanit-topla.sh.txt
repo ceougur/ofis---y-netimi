@@ -1,0 +1,32 @@
+#!/bin/bash
+# KTA-IADE kanıtını depoya toplar: docs/kanit/2026-12-10/ktaiade-<bölüm>/ (Windows'a uygun adlar; betikler .txt).
+AGAC=/home/user/ofis---y-netimi/.claude/worktrees/agent-aa1d805e344370971
+L=/root/destek-ortam/ktaiade
+H=$AGAC/docs/kanit/2026-12-10
+mkdir -p $H/ktaiade-kos $H/ktaiade-mutasyon $H/ktaiade-hiz $H/ktaiade-ekran $H/ktaiade-betik $H/ktaiade-oneri || exit 1
+# koşu kanıtı (kanit.mjs json + log)
+cp $L/kanit/2026-12-10/ktaiade-*.json $L/kanit/2026-12-10/ktaiade-*.log $H/ktaiade-kos/ 2>/dev/null
+cp $L/kanit/ktaiade-kahin-taban-*.log $H/ktaiade-kos/ 2>/dev/null
+cp $L/kahin-kos.out $H/ktaiade-kos/kahin-kos.out.txt
+cp $L/kuru-birlesim.out $H/ktaiade-kos/kuru-birlesim.out.txt
+[ -f $L/komsu-kos-UTC.out ] && cp $L/komsu-kos-UTC.out $H/ktaiade-kos/komsu-kos-UTC.out.txt
+for f in son-kos.out son-kos2.out komsu-kos2-UTC.out komsu-kos3-UTC.out e2e-kos.out e2e2-kos.out surucu-fark.out kahin-kos2.out; do [ -f $L/$f ] && cp $L/$f $H/ktaiade-kos/$f.txt; done
+[ -f $L/komsu-kos-Istanbul.out ] && cp $L/komsu-kos-Istanbul.out $H/ktaiade-kos/komsu-kos-Istanbul.out.txt
+cp $L/komsu-test.txt $H/ktaiade-kos/komsu-test.txt
+cp $L/komsu-liste.txt $H/ktaiade-kos/komsu-liste.txt
+# mutasyon
+cp $L/mutasyon/*.log $L/mutasyon/mutasyon-ozet.json $H/ktaiade-mutasyon/
+cp $L/mutasyon.out $H/ktaiade-mutasyon/mutasyon.out.txt
+for d in mutasyon2 mutasyon3 mutasyon4; do [ -d $L/$d ] && { mkdir -p $H/ktaiade-mutasyon/$d; cp $L/$d/*.log $L/$d/mutasyon-ozet.json $H/ktaiade-mutasyon/$d/ 2>/dev/null; [ -f $L/$d/kos.out ] && cp $L/$d/kos.out $H/ktaiade-mutasyon/$d/kos.out.txt; }; done
+# hız
+cp $L/hiz/hiz-*.json $L/hiz/hiz-*.log $H/ktaiade-hiz/ 2>/dev/null
+for f in $L/hiz/hiz-*.out; do [ -f $f ] && cp $f $H/ktaiade-hiz/$(basename $f).txt; done
+# ekran
+cp $L/ekran-b/*.png $H/ktaiade-ekran/
+# betikler (.txt)
+for f in kahin-kos.sh kahin-kos2.sh son-kos.sh dar-kos.sh e2e-kos.sh weakmap-duz.py arsivref-tasi.py dar2-kos.sh e2e2-kos.sh surucu-fark.py komsu-yap.sh komsu-kos.sh mutasyon.py kuru-birlesim.sh tarama.sh tmp-temizle.py c-dene.mjs kanit-topla.sh; do [ -f $L/$f ] && cp $L/$f $H/ktaiade-betik/$f.txt; done
+for f in $L/hiz/hiz*.sh $L/hiz/olc-af.mjs; do cp $f $H/ktaiade-betik/$(basename $f).txt; done; cp $L/hiz/hiz.sh $H/ktaiade-betik/hiz.sh.txt; cp $L/hiz/olc-ktaiade.mjs $H/ktaiade-betik/olc-ktaiade.mjs.txt
+# öneri yamaları + deney çıktıları
+cp $L/oneri-report-center.patch.txt $L/oneri-report-center-aging.patch.txt $H/ktaiade-oneri/
+for f in c-dene-out.json c-dene-out1.json c-oneri-out.json c-oneri-out1.json; do cp $L/$f $H/ktaiade-oneri/$f; done
+du -sh $H/ktaiade-*

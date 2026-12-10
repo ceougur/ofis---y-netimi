@@ -1,0 +1,62 @@
+// KTA-IADE (c) deneme: devirli dosyada açık iade kaleminin satırı ve tek borç sırasındaki durumu (ROOT=<kod>).
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+const ROOT = process.env.ROOT;
+const imp = p => import(pathToFileURL(path.join(ROOT, p)).href);
+process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+const { NOW, boot, must, takas, restart } = await imp("test/fixtures/devir-d4b2-ortak.mjs");
+const open = { cash: [], cheques: [], endorse: [], rest: "open" };
+const out = {};
+const servers = [];
+try {
+  for (const sen of (process.env.SEN || "c,cs").split(",")) {
+    const kind = sen === "c" ? "purchase" : "sale";
+    const r = {};
+    for (const devir of [false, true]) {
+      let b = await boot({ now: NOW });
+      servers.push(b.server);
+      const api = b.api;
+      await must("kasa", api.post("/api/workspace/cash/opening", { amount: "5000", date: "2026-01-01" }));
+      const C = (await must("cari", api.post("/api/workspace/accounts", { name: "Peşin İade Carisi", type: kind === "purchase" ? "supplier" : "customer" }))).id;
+      const f = await must("belge", api.post("/api/workspace/invoices", { kind, number: kind === "purchase" ? "ALS-C-1" : undefined, accountId: C, issueDate: "2026-12-06", lines: [{ name: "Parça", qty: 2, unitPrice: 100, discountRate: 0, vatRate: 20 }], payment: { cash: [{ amount: 240, method: "cash" }], cheques: [], endorse: [], rest: "none" }, force: true, cashForce: true }));
+      const det = await must("det", api.get(`/api/workspace/invoices/${f.id}`));
+      const ret = await must("iade", api.post("/api/workspace/invoices", { kind: kind === "purchase" ? "purchase_return" : "sale_return", originalId: f.id, issueDate: "2026-12-16", lines: [{ originLineId: det.lines[0].id, qty: 1 }], payment: open, force: true, cashForce: true }));
+      await must("mahsup", api.post("/api/workspace/tax/vat-offset", { month: "2026-12" }));
+      if (devir) {
+        const { job } = await takas(api);
+        r.devir = job.state;
+        b = await restart(b, { now: NOW });
+        servers.push(b.server);
+      } else {
+        await api.put("/api/admin/period-lock", { lockedUntil: "2026-12-31", force: true });
+      }
+      if (process.env.IADE_ODEME) await must("geri ödeme", b.api.post(`/api/workspace/accounts/${C}/entries`, { kind: kind === "purchase" ? "in" : "out", amount: "50", date: "2027-01-03", method: "cash", cashForce: true }));
+      const store = b.server.app.store;
+      const inv = b.server.app.context.invoices;
+      const rows = store.all("SELECT id, kind, amount, note, date, due_date AS due, source, devir_role AS role FROM account_entries WHERE account_id = ? ORDER BY date, id", C);
+      const states = inv.allEntryStates();
+      const side = states.devirSide;
+      const af = await must("Açık Faturalar", b.api.get("/api/workspace/report-center/acik-faturalar"));
+      const own = inv.openItems("2027-01-05", { returns: true });
+      const oi = await import(pathToFileURL(path.join(ROOT, "server/lib/devir/open-items.mjs")).href);
+      const dv = oi.devirOpenInvoiceItems(store, "2027-01-05", { entryStates: () => inv.allEntryStates(), returns: true });
+      const dv0 = oi.devirOpenInvoiceItems(store, "2027-01-05", { entryStates: () => inv.allEntryStates() });
+      const yas = await must("Yaş", b.api.get("/api/workspace/report-center/alacak-yaslandirma"));
+      const ov = await must("Genel", b.api.get("/api/workspace/overview"));
+      r[devir ? "devirli" : "devirsiz"] = {
+        retId: ret.id,
+        rows: rows.map(row => ({ ...row, state: states.get(row.id) || null, side: side?.get ? side.get(row.id) || null : null })),
+        af: (af.rows || []).map(row => row.join(" | ")),
+        ozet: af.summary,
+        own, dv, dv0, yas: (yas.rows || []).map(row => row.join(" | ")), ov: ov.invoices || ov.data?.invoices || null,
+      };
+    }
+    out[sen] = r;
+  }
+} catch (error) {
+  out.hata = String(error?.stack || error).slice(0, 2000);
+} finally {
+  for (const s of servers.reverse()) await s.app.close().catch(() => {});
+}
+console.log(JSON.stringify(out, null, 1));
+process.exit(0);

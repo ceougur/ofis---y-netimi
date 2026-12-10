@@ -1,0 +1,14 @@
+(node:13727) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ ön izleme bitti (done)
+  ✓ kuru koşu bitti (done)
+(node:13727) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ program bir kez yeniden başladı (1)
+  ✗ beklenmeyen: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:42367/
+Call log:
+[2m  - navigating to "http://127.0.0.1:42367/", waiting until "load"[22m
+
+    at /home/user/ofis---y-netimi/.claude/worktrees/agent-aa1d805e344370971/test/e2e/senaryo-ktaiade-iade-devir-252.mjs:150:14
+
+senaryo-ktaiade-iade-devir-252: 3 denetim geçti, 1 başarısız

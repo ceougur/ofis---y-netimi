@@ -1,0 +1,24 @@
+#!/usr/bin/env python3
+# KTA-IADE: sürücü muhasebe (sen ↔ taban) günlüklerini süre / yol satırlarından arındırıp karşılaştırır.
+import re, sys, difflib
+K = "/root/destek-ortam/ktaiade/kanit/"
+def norm(p):
+    out = []
+    for l in open(p, encoding="utf-8", errors="replace").read().splitlines():
+        if re.search(r"duration_ms|Çıktı:|^\[kanit\]|# duration", l):
+            continue
+        l = re.sub(r"\d+(\.\d+)?ms", "", l)
+        l = re.sub(r"olay döngüsü en çok \d+ ms", "olay döngüsü", l)
+        l = re.sub(r"\(\d+ sn \+ \d+ sn\)", "", l)
+        l = re.sub(r"/(dev/shm|home/user|root/destek-ortam)/\S*", "", l)
+        out.append(l)
+    return out
+a = norm(K + "2026-12-10/ktaiade-son-surucu-muhasebe-UTC.log")
+b = norm(K + "ktaiade-kahin-taban-surucu-muhasebe-3.log")
+a.sort(); b.sort()
+d = [l for l in difflib.unified_diff(b, a, "taban", "sen", lineterm="", n=0) if l[:1] in "+-" and not l.startswith(("+++", "---"))]
+print("satır sen", len(a), "taban", len(b), "fark", len(d))
+for l in d[:20]:
+    print(l[:220])
+sa = [l for l in a if "✖" in l]; sb = [l for l in b if "✖" in l]
+print("✖ sen", len(sa), "taban", len(sb), "küme eşit", sorted(sa) == sorted(sb))

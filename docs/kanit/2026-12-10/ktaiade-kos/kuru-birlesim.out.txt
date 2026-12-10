@@ -1,0 +1,13 @@
+HEAD 775370473
+== claude/epic-thompson-w0lc2l (6576db1ba; ortak ata c7c0927f9, hedefte 30 yeni commit): ÇAKIŞMASIZ
+   ortak dokunulan dosyalar:
+== claude/ajan-252-ktb (171c5ccf7; ortak ata a95d08a5f, hedefte 27 yeni commit): ÇAKIŞMASIZ
+   ortak dokunulan dosyalar:
+     server/lib/devir/preflight.mjs
+     server/lib/integrity.mjs
+== claude/ajan-252-kta2 (c03daada6; ortak ata 2b5262568, hedefte 18 yeni commit): ÇAKIŞMASIZ
+   ortak dokunulan dosyalar:
+     server/lib/obligation-queue.mjs
+== claude/ajan-252-ktapos (5ea6d43b4; ortak ata 2b5262568, hedefte 13 yeni commit): ÇAKIŞMASIZ
+   ortak dokunulan dosyalar:
+     server/lib/devir/plan.mjs

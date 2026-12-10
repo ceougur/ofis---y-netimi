@@ -1,0 +1,7 @@
+== p00 UTC 09:19:49 yuk 12.14 bellek 13 GB
+# todo 0
+# duration_ms 206066.658157
+
+[kanit] ktaiade-komsu-p00-UTC: GEÇTİ · çıkış 0 · 343/343 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit e3b850d +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5
+silinen 74 kalan 120
+== p01 UTC 09:39:49 yuk 11.79 bellek 13 GB

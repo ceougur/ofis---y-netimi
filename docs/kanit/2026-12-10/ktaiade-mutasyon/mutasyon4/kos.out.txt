@@ -1,0 +1,9 @@
+M4-arsiv-basvurusu-devir-calismasiyla UTC 1 {'tests': '28', 'pass': '25', 'fail': '3', 'cancelled': '0'}
+M4-arsiv-basvurusu-devir-calismasiyla Istanbul 1 {'tests': '28', 'pass': '25', 'fail': '3', 'cancelled': '0'}
+M5-arsivdeki-onceki-iade-sayilmaz UTC 1 {'tests': '28', 'pass': '23', 'fail': '5', 'cancelled': '0'}
+M5-arsivdeki-onceki-iade-sayilmaz Istanbul 1 {'tests': '28', 'pass': '23', 'fail': '5', 'cancelled': '0'}
+M6-iade-acik-kaleme-baglanmaz UTC 1 {'tests': '28', 'pass': '23', 'fail': '5', 'cancelled': '0'}
+M6-iade-acik-kaleme-baglanmaz Istanbul 1 {'tests': '28', 'pass': '23', 'fail': '5', 'cancelled': '0'}
+M4-arsiv-basvurusu-devir-calismasiyla YAKALANDI
+M5-arsivdeki-onceki-iade-sayilmaz YAKALANDI
+M6-iade-acik-kaleme-baglanmaz YAKALANDI

@@ -1,0 +1,9 @@
+kod /root/destek-ortam/ktaiade-eski · TZ UTC · yük 2.88 5.30 6.66
+taslak silme: 954 taslak, 0 başarısız (hazırlık)
+devirsiz-cariListesi: 200 · ms 7351 / 444 / 602 / 454 / 504 / 472 / 458 / 479 / 511 (medyan 479) · döngü en çok 7348 · özet 426c16298831b6e8 · satır null
+devirsiz-acikFaturalar: 200 · ms 507 / 502 / 457 / 735 / 552 / 529 / 553 / 529 / 475 (medyan 529) · döngü en çok 506 · özet 5674d7eaa0681054 · satır 200
+devirsiz-alacakYaslandirma: 200 · ms 1429 / 1322 / 1572 / 1347 / 1475 / 1455 / 1263 / 1395 / 1275 (medyan 1395) · döngü en çok 1572 · özet 224930ff15e334b7 · satır 200
+devirsiz-genelBakis: 200 · ms 1857 / 147 / 136 / 135 / 123 / 123 / 124 / 123 / 124 (medyan 124) · döngü en çok 0 · özet 5160af773a183888 · satır null
+devirsiz-iadeArama: 200 · ms 5 / 3 / 3 / 3 / 3 / 9 / 3 / 3 / 4 (medyan 3) · döngü en çok 8 · özet 897d15509a031717 · satır null
+devirsiz-iadeAramaTum: 200 · ms 105 / 101 / 110 / 109 / 107 / 104 / 104 / 104 / 104 (medyan 104) · döngü en çok 100 · özet 159d076764b1d5e6 · satır null
+yük (sonda) 1.59 4.36 6.22

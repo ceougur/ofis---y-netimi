@@ -1,0 +1,8 @@
+#!/bin/bash
+# KTA-IADE TARAMA: değişen işlev / alan adlarının ürün ve test isabetleri (git grep, sabit metin).
+cd /home/user/ofis---y-netimi/.claude/worktrees/agent-aa1d805e344370971 || exit 1
+for p in devirOpenInvoiceItems allEntryStates devirSide archive_refs "invoices/returnable" "Cari Kalemi" "returns: true" "original_id" "buildObligations" "archivedOriginal" "itemText("; do
+  urun=$(git grep -l -F "$p" -- server client | tr '\n' ' ')
+  nt=$(git grep -l -F "$p" -- test | wc -l)
+  echo "| \`$p\` | $(echo $urun | wc -w): $urun | $nt |"
+done

@@ -1,0 +1,17 @@
+#!/bin/bash
+# KTA-IADE kuru birleşim: HEAD ile dört hedefin git merge-tree --write-tree sonucu (yazma yok).
+AGAC=/home/user/ofis---y-netimi/.claude/worktrees/agent-aa1d805e344370971
+cd "$AGAC" || exit 1
+echo "HEAD $(git rev-parse --short HEAD)"
+for b in claude/epic-thompson-w0lc2l claude/ajan-252-ktb claude/ajan-252-kta2 claude/ajan-252-ktapos; do
+  r=origin/$b
+  if ! git rev-parse -q --verify "$r" >/dev/null; then echo "== $b: dal yok (gönderim yok)"; continue; fi
+  uc=$(git rev-parse --short "$r")
+  if git merge-base --is-ancestor "$r" HEAD; then echo "== $b ($uc): HEAD'in atası (gönderim yok / aynı)"; continue; fi
+  tab=$(git merge-base HEAD "$r")
+  n=$(git rev-list --count "$tab..$r")
+  out=$(git merge-tree --write-tree --name-only HEAD "$r" 2>&1); kod=$?
+  if [ $kod -eq 0 ]; then echo "== $b ($uc; ortak ata $(git rev-parse --short $tab), hedefte $n yeni commit): ÇAKIŞMASIZ"
+  else echo "== $b ($uc; ortak ata $(git rev-parse --short $tab), hedefte $n yeni commit): ÇAKIŞMA (çıkış $kod)"; echo "$out" | sed -n '2,40p'; fi
+  echo "   ortak dokunulan dosyalar:"; comm -12 <(git diff --name-only "$tab" HEAD | sort) <(git diff --name-only "$tab" "$r" | sort) | sed 's/^/     /'
+done

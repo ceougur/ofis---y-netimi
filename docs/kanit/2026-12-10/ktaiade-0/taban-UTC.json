@@ -1,0 +1,588 @@
+{
+ "ROOT": "<kod kökü gizli>",
+ "TZ": "UTC",
+ "a": {
+  "kilit": 200,
+  "devirsizSonra": {
+   "alis": 200,
+   "hata": ""
+  },
+  "devirsiz": {
+   "af": {
+    "satir": [
+     "10.12.2026 | FIS2026000000001 | Alacak (Satış) | Karşı Yönlü Cari | 10.12.2026 | 1.200,00 TL | 1.200,00 TL | 26 gün | 1–30 Gün",
+     "05.01.2027 | ALS2027000000001 | Borç (Alış) | Karşı Yönlü Cari | 05.01.2027 | 600,00 TL | 600,00 TL |  | Vadesi Gelmemiş"
+    ],
+    "ozet": [
+     [
+      "Açık Alacak",
+      "1.200,00 TL"
+     ],
+     [
+      "Açık Borç",
+      "600,00 TL"
+     ]
+    ]
+   },
+   "yas": {
+    "satir": [
+     "Karşı Yönlü Cari | 26 | 0,00 TL | 600,00 TL | 0,00 TL | 0,00 TL | 0,00 TL |  |  | 600,00 TL | 600,00 TL"
+    ],
+    "ozet": [
+     [
+      "Vadesi Gelmemiş",
+      "0,00 TL"
+     ],
+     [
+      "1–30 gün",
+      "600,00 TL"
+     ],
+     [
+      "31–60 gün",
+      "0,00 TL"
+     ],
+     [
+      "61–90 gün",
+      "0,00 TL"
+     ],
+     [
+      "90+ gün",
+      "0,00 TL"
+     ],
+     [
+      "Toplam Gecikmiş",
+      "600,00 TL"
+     ],
+     [
+      "Toplam",
+      "600,00 TL"
+     ],
+     [
+      "Faturasız Alacak (dilimlere dahil)",
+      "0,00 TL"
+     ],
+     [
+      "Şüpheli Alacak (dilimlere dahil)",
+      "0,00 TL"
+     ]
+    ]
+   },
+   "cari": {
+    "bakiye": 600,
+    "planRemaining": 0,
+    "overdue": 0,
+    "overdueDebt": 600
+   },
+   "mutabakatKirmizi": []
+  },
+  "devir": "done",
+  "devirNeden": [],
+  "devirliSonra": {
+   "alis": 200,
+   "hata": ""
+  },
+  "devirli": {
+   "af": {
+    "satir": [
+     "10.12.2026 | FIS2026000000001 | Alacak (Satış) | Karşı Yönlü Cari | 10.12.2026 | 1.200,00 TL | 600,00 TL | 26 gün | 1–30 Gün",
+     "05.01.2027 | ALS2027000000001 | Borç (Alış) | Karşı Yönlü Cari | 05.01.2027 | 600,00 TL | 600,00 TL |  | Vadesi Gelmemiş"
+    ],
+    "ozet": [
+     [
+      "Açık Alacak",
+      "600,00 TL"
+     ],
+     [
+      "Açık Borç",
+      "600,00 TL"
+     ]
+    ]
+   },
+   "yas": {
+    "satir": [
+     "Karşı Yönlü Cari | 26 | 0,00 TL | 600,00 TL | 0,00 TL | 0,00 TL | 0,00 TL |  |  | 600,00 TL | 600,00 TL"
+    ],
+    "ozet": [
+     [
+      "Vadesi Gelmemiş",
+      "0,00 TL"
+     ],
+     [
+      "1–30 gün",
+      "600,00 TL"
+     ],
+     [
+      "31–60 gün",
+      "0,00 TL"
+     ],
+     [
+      "61–90 gün",
+      "0,00 TL"
+     ],
+     [
+      "90+ gün",
+      "0,00 TL"
+     ],
+     [
+      "Toplam Gecikmiş",
+      "600,00 TL"
+     ],
+     [
+      "Toplam",
+      "600,00 TL"
+     ],
+     [
+      "Faturasız Alacak (dilimlere dahil)",
+      "0,00 TL"
+     ],
+     [
+      "Şüpheli Alacak (dilimlere dahil)",
+      "0,00 TL"
+     ]
+    ]
+   },
+   "cari": {
+    "bakiye": 600,
+    "planRemaining": 0,
+    "overdue": 0,
+    "overdueDebt": 600
+   },
+   "mutabakatKirmizi": []
+  }
+ },
+ "b": {
+  "kilit": 200,
+  "devirsizSonra": {
+   "aramaSayisi": 1,
+   "aramaIlk": {
+    "id": "invoice-a07eec9a-2257-43b5-b571-8b9f9144dabe",
+    "number": "FIS2026000000001",
+    "archiveYear": ""
+   },
+   "iade": 200,
+   "hata": "",
+   "id": "invoice-1c91de14-9df4-4752-b510-3cee37dc550e"
+  },
+  "devirsiz": {
+   "af": {
+    "satir": [],
+    "ozet": [
+     [
+      "Açık Alacak",
+      "0,00 TL"
+     ],
+     [
+      "Açık Borç",
+      "0,00 TL"
+     ]
+    ]
+   },
+   "yas": {
+    "satir": [
+     "İade Sonra Carisi |  | 300,00 TL | 0,00 TL | 0,00 TL | 0,00 TL | 0,00 TL |  |  | 0,00 TL | 300,00 TL"
+    ],
+    "ozet": [
+     [
+      "Vadesi Gelmemiş",
+      "300,00 TL"
+     ],
+     [
+      "1–30 gün",
+      "0,00 TL"
+     ],
+     [
+      "31–60 gün",
+      "0,00 TL"
+     ],
+     [
+      "61–90 gün",
+      "0,00 TL"
+     ],
+     [
+      "90+ gün",
+      "0,00 TL"
+     ],
+     [
+      "Toplam Gecikmiş",
+      "0,00 TL"
+     ],
+     [
+      "Toplam",
+      "300,00 TL"
+     ],
+     [
+      "Faturasız Alacak (dilimlere dahil)",
+      "0,00 TL"
+     ],
+     [
+      "Şüpheli Alacak (dilimlere dahil)",
+      "0,00 TL"
+     ]
+    ]
+   },
+   "cari": {
+    "bakiye": 300,
+    "planRemaining": 300,
+    "overdue": 0,
+    "overdueDebt": 0
+   },
+   "kart": {
+    "status": 200,
+    "total": 900
+   },
+   "mutabakatKirmizi": []
+  },
+  "devir": "done",
+  "devirNeden": [],
+  "devirliSonra": {
+   "aramaSayisi": 0,
+   "aramaIlk": null,
+   "iade": 404,
+   "hata": "Fatura bulunamadı.",
+   "id": ""
+  },
+  "devirli": {
+   "af": {
+    "satir": [],
+    "ozet": [
+     [
+      "Açık Alacak",
+      "0,00 TL"
+     ],
+     [
+      "Açık Borç",
+      "0,00 TL"
+     ]
+    ]
+   },
+   "yas": {
+    "satir": [
+     "İade Sonra Carisi |  | 600,00 TL | 0,00 TL | 0,00 TL | 0,00 TL | 0,00 TL |  |  | 0,00 TL | 600,00 TL"
+    ],
+    "ozet": [
+     [
+      "Vadesi Gelmemiş",
+      "600,00 TL"
+     ],
+     [
+      "1–30 gün",
+      "0,00 TL"
+     ],
+     [
+      "31–60 gün",
+      "0,00 TL"
+     ],
+     [
+      "61–90 gün",
+      "0,00 TL"
+     ],
+     [
+      "90+ gün",
+      "0,00 TL"
+     ],
+     [
+      "Toplam Gecikmiş",
+      "0,00 TL"
+     ],
+     [
+      "Toplam",
+      "600,00 TL"
+     ],
+     [
+      "Faturasız Alacak (dilimlere dahil)",
+      "0,00 TL"
+     ],
+     [
+      "Şüpheli Alacak (dilimlere dahil)",
+      "0,00 TL"
+     ]
+    ]
+   },
+   "cari": {
+    "bakiye": 600,
+    "planRemaining": 600,
+    "overdue": 0,
+    "overdueDebt": 0
+   },
+   "kart": {
+    "status": 200,
+    "total": 900
+   },
+   "mutabakatKirmizi": []
+  }
+ },
+ "c": {
+  "kilit": 200,
+  "devirsizSonra": {},
+  "devirsiz": {
+   "af": {
+    "satir": [
+     "16.12.2026 | FIS2026000000001 | Alacak (Alıştan İade) | Peşin İade Carisi | 16.12.2026 | 120,00 TL | 120,00 TL |  | 1–30 Gün"
+    ],
+    "ozet": [
+     [
+      "Açık Alacak",
+      "120,00 TL"
+     ],
+     [
+      "Açık Borç",
+      "0,00 TL"
+     ]
+    ]
+   },
+   "yas": {
+    "satir": [
+     "Peşin İade Carisi |  | 120,00 TL | 0,00 TL | 0,00 TL | 0,00 TL | 0,00 TL | 120,00 TL |  | 0,00 TL | 120,00 TL"
+    ],
+    "ozet": [
+     [
+      "Vadesi Gelmemiş",
+      "120,00 TL"
+     ],
+     [
+      "1–30 gün",
+      "0,00 TL"
+     ],
+     [
+      "31–60 gün",
+      "0,00 TL"
+     ],
+     [
+      "61–90 gün",
+      "0,00 TL"
+     ],
+     [
+      "90+ gün",
+      "0,00 TL"
+     ],
+     [
+      "Toplam Gecikmiş",
+      "0,00 TL"
+     ],
+     [
+      "Toplam",
+      "120,00 TL"
+     ],
+     [
+      "Faturasız Alacak (dilimlere dahil)",
+      "120,00 TL"
+     ],
+     [
+      "Şüpheli Alacak (dilimlere dahil)",
+      "0,00 TL"
+     ]
+    ]
+   },
+   "cari": {
+    "bakiye": 120,
+    "planRemaining": 0,
+    "overdue": 0,
+    "overdueDebt": 120
+   },
+   "mutabakatKirmizi": []
+  },
+  "devir": "done",
+  "devirNeden": [],
+  "devirliSonra": {},
+  "devirli": {
+   "af": {
+    "satir": [],
+    "ozet": [
+     [
+      "Açık Alacak",
+      "0,00 TL"
+     ],
+     [
+      "Açık Borç",
+      "0,00 TL"
+     ]
+    ]
+   },
+   "yas": {
+    "satir": [
+     "Peşin İade Carisi | 20 | 0,00 TL | 120,00 TL | 0,00 TL | 0,00 TL | 0,00 TL | 120,00 TL |  | 120,00 TL | 120,00 TL"
+    ],
+    "ozet": [
+     [
+      "Vadesi Gelmemiş",
+      "0,00 TL"
+     ],
+     [
+      "1–30 gün",
+      "120,00 TL"
+     ],
+     [
+      "31–60 gün",
+      "0,00 TL"
+     ],
+     [
+      "61–90 gün",
+      "0,00 TL"
+     ],
+     [
+      "90+ gün",
+      "0,00 TL"
+     ],
+     [
+      "Toplam Gecikmiş",
+      "120,00 TL"
+     ],
+     [
+      "Toplam",
+      "120,00 TL"
+     ],
+     [
+      "Faturasız Alacak (dilimlere dahil)",
+      "120,00 TL"
+     ],
+     [
+      "Şüpheli Alacak (dilimlere dahil)",
+      "0,00 TL"
+     ]
+    ]
+   },
+   "cari": {
+    "bakiye": 120,
+    "planRemaining": 0,
+    "overdue": 0,
+    "overdueDebt": 120
+   },
+   "mutabakatKirmizi": []
+  }
+ },
+ "cs": {
+  "kilit": 200,
+  "devirsizSonra": {},
+  "devirsiz": {
+   "af": {
+    "satir": [
+     "16.12.2026 | IAD2026000000001 | Borç (Satıştan İade) | Peşin İade Carisi | 16.12.2026 | 120,00 TL | 120,00 TL |  | 1–30 Gün"
+    ],
+    "ozet": [
+     [
+      "Açık Alacak",
+      "0,00 TL"
+     ],
+     [
+      "Açık Borç",
+      "120,00 TL"
+     ]
+    ]
+   },
+   "yas": {
+    "satir": [],
+    "ozet": [
+     [
+      "Vadesi Gelmemiş",
+      "0,00 TL"
+     ],
+     [
+      "1–30 gün",
+      "0,00 TL"
+     ],
+     [
+      "31–60 gün",
+      "0,00 TL"
+     ],
+     [
+      "61–90 gün",
+      "0,00 TL"
+     ],
+     [
+      "90+ gün",
+      "0,00 TL"
+     ],
+     [
+      "Toplam Gecikmiş",
+      "0,00 TL"
+     ],
+     [
+      "Toplam",
+      "0,00 TL"
+     ],
+     [
+      "Faturasız Alacak (dilimlere dahil)",
+      "0,00 TL"
+     ],
+     [
+      "Şüpheli Alacak (dilimlere dahil)",
+      "0,00 TL"
+     ]
+    ]
+   },
+   "cari": {
+    "bakiye": -120,
+    "planRemaining": 0,
+    "overdue": 0,
+    "overdueDebt": 0
+   },
+   "mutabakatKirmizi": []
+  },
+  "devir": "done",
+  "devirNeden": [],
+  "devirliSonra": {},
+  "devirli": {
+   "af": {
+    "satir": [],
+    "ozet": [
+     [
+      "Açık Alacak",
+      "0,00 TL"
+     ],
+     [
+      "Açık Borç",
+      "0,00 TL"
+     ]
+    ]
+   },
+   "yas": {
+    "satir": [],
+    "ozet": [
+     [
+      "Vadesi Gelmemiş",
+      "0,00 TL"
+     ],
+     [
+      "1–30 gün",
+      "0,00 TL"
+     ],
+     [
+      "31–60 gün",
+      "0,00 TL"
+     ],
+     [
+      "61–90 gün",
+      "0,00 TL"
+     ],
+     [
+      "90+ gün",
+      "0,00 TL"
+     ],
+     [
+      "Toplam Gecikmiş",
+      "0,00 TL"
+     ],
+     [
+      "Toplam",
+      "0,00 TL"
+     ],
+     [
+      "Faturasız Alacak (dilimlere dahil)",
+      "0,00 TL"
+     ],
+     [
+      "Şüpheli Alacak (dilimlere dahil)",
+      "0,00 TL"
+     ]
+    ]
+   },
+   "cari": {
+    "bakiye": -120,
+    "planRemaining": 0,
+    "overdue": 0,
+    "overdueDebt": 0
+   },
+   "mutabakatKirmizi": []
+  }
+ }
+}
