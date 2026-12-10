@@ -1,0 +1,47 @@
+▶ D1/D2: adres bekçisi (izin listesi)
+  ✔ gerçek kipte yalnız EDM test ortamının iki servisi (WSDL sorguları dahil) ve yerel adres; kuru kipte yalnız yerel (1.369128ms)
+  ✔ canlı EDM ve her varyantı reddedilir (büyük harf, port, yol, http, alt alan adı, kimlikli adres, portal, başka ana bilgisayar) (0.366646ms)
+  ✔ bekçi izinsiz isteği AĞA ÇIKARMADAN düşürür; program bunu 'EDM'ye ulaşılamadı' (kesin ulaşmadı) sayar — belirsiz gönderim değil (4.692595ms)
+  ✔ D2: oturum açıkken GÖNDERİM isteği (yan etkili, yinelenmeyen işlem) bekçiye takılınca da 'kesin ulaşmadı' — 'Sonucu Belirsiz' değil (44.884088ms)
+✔ D1/D2: adres bekçisi (izin listesi) (52.574991ms)
+▶ D4/D6: maskeleme ve üretim bayrakları
+  ✔ maskeci kullanıcı adını ve parolayı (uzunu önce) her yerde siler (0.344727ms)
+  ✔ düzenek bayrakları server/server.mjs'ten okur: e-Belge, canlı ve e-SMM açık (yorum satırlarındaki örnekler sayılmaz) (1.368391ms)
+✔ D4/D6: maskeleme ve üretim bayrakları (1.898212ms)
+▶ D8: resmî PDF'te düzenleyenin unvanı
+  ✔ e-SMM'de VKN'li düzenleyende BİLGİ (denetim değil); e-SMM'de TCKN'li düzenleyende ve e-Arşiv / e-Fatura'da denetim (0.271943ms)
+✔ D8: resmî PDF'te düzenleyenin unvanı (0.724866ms)
+▶ Kuru koşu (sahte EDM): betik uçtan uca
+  ✔ bütün adımlar geçer; 5 e-SMM + 2 e-Arşiv gönderilir, 1 iptal; OZET kullanıcıya numaraları ve test portalını verir; kimlik bilgisi hiçbir dosyada ve ekranda yok (1192.741554ms)
+  ✔ D3: parola yanlışsa betik giriş adımında HEMEN durur — tek Login, yeniden deneme yok, başka hiçbir EDM isteği yok; çıkış 2 (686.992894ms)
+  ✔ D5/D7: önceki özetin üzerine --uzerine-yaz olmadan yazılmaz; kimlik bilgisi yoksa hiçbir istek yapılmaz (çıkış 4) (794.794334ms)
+✔ Kuru koşu (sahte EDM): betik uçtan uca (2674.794194ms)
+▶ --eszamanli: yardımcılar
+  ✔ ardisikNumara boşluğu ve tekrarı bulur; soapIslemi işlem adını gövdeden okur (0.677007ms)
+  ✔ askı kapısı (CIK 2.5.2): k. SendSMM EDM'ye ulaşır, yanıtı öbür istekler bitene kadar tutulur; tutulanı BEKLEYEN istek de bırakılmadan yanıt alamaz (üst sınır) (51.101512ms)
+  ✔ izleyici en çok eşzamanlı isteği ve işlem sayısını yazar, hatayı aynen yükseltir (1.810347ms)
+  ✔ bağımsız okuyucu (programın EDM istemcisinden ayrı): kendi girişi, GetSMM YALNIZ ETTN ile, EDM'nin kaydındaki numarayı okur; olmayan ETTN 0 kayıt; yanlış parola giriş hatası (14.387146ms)
+✔ --eszamanli: yardımcılar (68.974104ms)
+▶ --eszamanli: kuru koşu (sahte EDM)
+  ✔ zorla araya girme: bütün adımlar geçer, ön koşul GERÇEKTEN oluştu (sahte EDM'de ≥ 10 SendSMM aynı anda, önbellek soğuk); giriş tek uçuş (Login 1, N4); 30 belge, TES ardışık; OZET tablosu; kimlik bilgisi yok (11138.608426ms)
+  ✔ N4 EDM davranışları (gerçek EDM'de görülen eşzamanlı giriş reddi; tek oturumlu EDM): tek uçuş girişle 20/20 iletilir, çakışan giriş yok, çıkış 0 (22489.144625ms)
+  ✔ testin dişi: sahte EDM'ye enjekte edilen her hata düzeneği KIRMIZI yapar, neden iletide (kayıp, çift kayıt, yanlış durum, askı) (12482.622383ms)
+  ✔ yavaş makine / yavaş EDM yolu: öbür gönderimler 3 sn'yi aşsa da askıda yalnız tutulan istek kalır (askı tutulan yanıtla ölçülür, mutlak süreyle değil) (6232.882216ms)
+  ✔ hata enjeksiyonu / zorla / kısa zaman aşımı gerçek kipte ya da --eszamanli'siz reddedilir; hiçbir istek yapılmaz, çıktı klasörü açılmaz (çıkış 4) (271.40226ms)
+✔ --eszamanli: kuru koşu (sahte EDM) (52615.075739ms)
+▶ mobil Kasa: hareket listesi telefona ve özete gitmez (M-H1)
+  ✔ masaüstü Kasa listesi aynen; mobil yanıt yalnız toplamları taşır, bakiye aynı (13.35037ms)
+  ✔ özetin Kasa bölümü hareket listesi taşımaz; bakiye masaüstüyle aynı (33.482795ms)
+✔ mobil Kasa: hareket listesi telefona ve özete gitmez (M-H1) (1411.562847ms)
+▶ mobil özet hazırlanırken olay döngüsüne sıra verilir (M-H2)
+  ✔ özet hazırlanırken olay döngüsünün tek turu yüklemenin sorgularının küçük bir parçasını taşır (iç istekler arasında masaüstüne sıra) (246.301486ms)
+  ℹ olay döngüsünün tek turunda en çok 38 / 5668 sorgu (oran 0.007; sınır 0,35) · tanı: en uzun kesintisiz 5 ms / yükleme 239 ms (oran 0.02)
+✔ mobil özet hazırlanırken olay döngüsüne sıra verilir (M-H2) (2256.325066ms)
+ℹ tests 22
+ℹ suites 8
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 59542.541243
