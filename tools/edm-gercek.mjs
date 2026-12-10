@@ -55,6 +55,7 @@ import { randomBytes, randomUUID } from "node:crypto";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { monitorEventLoopDelay } from "node:perf_hooks";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -175,17 +176,61 @@ export function izleyiciFetch(inner, kayit) {
     item.enCokEszamanli = Math.max(item.enCokEszamanli, item.anlik);
     const started = Date.now();
     item.baslangic.push(started);
+    // 2.5.2 (CIK, CI #1166): zaman çizelgesi (kayit.cizelge dizi ise) — her isteğin işlemi, e-SMM gönderiminde makbuz numarası, başlangıç / bitiş (mutlak ms).
+    const satir = Array.isArray(kayit.cizelge) ? { islem: key, no: key === "smm:SendSMM" ? smmNumarasi(init.body) : "", bas: started, bit: 0 } : null;
+    if (satir) kayit.cizelge.push(satir);
     try {
       return await inner(input, init);
     } catch (error) {
       item.hata += 1;
+      if (satir) satir.hata = true;
       throw error;
     } finally {
       item.anlik -= 1;
       item.sureMs.push(Date.now() - started);
+      if (satir) satir.bit = Date.now();
     }
   };
 }
+/**
+ * Eşzamanlı kayıt adımının zaman çizelgesi (tanı; CIK 2.5.2, CI #1166 — Windows'ta 1 yerine 19 askı). Bütün zamanlar adım başından (ms).
+ * Her istek: başlangıç, GERÇEK yanıt anı (askıdaki dahil), belgenin numarası, o numaranın SendSMM başlangıç / bitişi; türetilen "gönderim öncesi"
+ * (istek başı → SendSMM başı: giriş bekleme + kayıt + numara) ve "gönderim sonrası" (SendSMM bitişi → yanıt: durum yazımı + yanıt sırası).
+ * Giriş (Login) satırları, olay döngüsü gecikmesi (en çok / ortalama / %99) ve sahte EDM'nin tuttuğu gönderim (askı) ayrıca.
+ */
+export function cizelgeOf({ burstStart, answers, cizelge = [], numaraOf = () => "", dongu = null, hold = null }) {
+  const rel = at => (at ? at - burstStart : null);
+  const sends = new Map(cizelge.filter(item => item.islem === "smm:SendSMM" && item.no).map(item => [item.no, item]));
+  const istekler = [...answers]
+    .sort((x, y) => x.item.kod.localeCompare(y.item.kod))
+    .map(({ item, r }) => {
+      const no = r.data?.number || numaraOf(item.kod) || "";
+      const send = no ? sends.get(no) : null;
+      const bas = rel(r.iz?.t0);
+      const yanit = rel(r.iz?.bitis);
+      return {
+        kod: item.kod,
+        asama: item.asama,
+        askida: Boolean(r.askida),
+        bas,
+        yanit,
+        no,
+        gonderimBas: send ? rel(send.bas) : null,
+        gonderimBit: send ? rel(send.bit) : null,
+        gonderimOncesi: send && bas !== null ? rel(send.bas) - bas : null,
+        gonderimSonrasi: send && yanit !== null ? yanit - rel(send.bit) : null,
+      };
+    });
+  const ms = ns => (Number.isFinite(ns) ? Math.round(ns / 1e6) : null);
+  return {
+    giris: cizelge.filter(item => /:Login$/.test(item.islem)).map(item => ({ islem: item.islem, bas: rel(item.bas), bit: rel(item.bit), hata: Boolean(item.hata) })),
+    tutulan: hold ? { k: hold.k, no: hold.no || "", ms: hold.ms, gelis: rel(hold.at), birakma: hold.at ? rel(hold.at + hold.ms) : null } : null,
+    olayDongusu: dongu ? { enCokMs: ms(dongu.max), ortalamaMs: ms(dongu.mean), yuzde99Ms: ms(dongu.percentile(99)) } : null,
+    istekler,
+  };
+}
+/** SendSMM gövdesindeki makbuz numarası (SMM/ID); yoksa "". */
+export const smmNumarasi = body => (/<(?:\w+:)?SMM\b[^>]*>\s*<(?:\w+:)?ID>([^<]*)</.exec(String(body || "")) || [])[1] || "";
 
 /** Numara dizisi (seq) tekil ve ardışık mı? Boşluklar ve tekrarlar döner. */
 export function ardisikNumara(seqs) {
@@ -434,14 +479,16 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
     esz.marker = `ESZ-${randomBytes(4).toString("hex")}`;
     const underway = [];
     // Her istek düzenek zaman aşımıyla: yanıt gelmezse "askıda" (istek sürer; değişmezlerden önce bitmesi beklenir).
+    // iz (tanı, CIK 2.5.2): isteğin mutlak başlangıcı ve GERÇEK yanıt anı (askıdaki istek için de, yanıt sonradan gelince yazılır).
     const timed = promise => {
       const t0 = Date.now();
-      underway.push(promise.catch(() => null));
+      const iz = { t0, bitis: 0 };
+      underway.push(promise.finally(() => (iz.bitis = Date.now())).catch(() => null));
       let timer;
       return Promise.race([
-        promise.then(r => ({ ...r, sureMs: Date.now() - t0 }), error => ({ status: -1, hata: String(error?.message || error).slice(0, 300), sureMs: Date.now() - t0 })),
+        promise.then(r => ({ ...r, sureMs: Date.now() - t0, iz }), error => ({ status: -1, hata: String(error?.message || error).slice(0, 300), sureMs: Date.now() - t0, iz })),
         new Promise(resolve => {
-          timer = setTimeout(() => resolve({ status: 0, askida: true, sureMs: Date.now() - t0 }), timeoutMs);
+          timer = setTimeout(() => resolve({ status: 0, askida: true, sureMs: Date.now() - t0, iz }), timeoutMs);
         }),
       ]).finally(() => clearTimeout(timer));
     };
@@ -546,6 +593,10 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
     }
     const bodyNote = kod => `Eşzamanlı deneme ${esz.marker} ${kod}`;
     const bodyOf = item => ({ scenario: "smm", accountId: item.alici.id, lines: lineOf(item.amount, item.kod), payment: { rest: "open" }, eSend: item.eSend, note: bodyNote(item.kod), requestId: randomUUID() });
+    // Tanı (CIK 2.5.2, CI #1166): adımın zaman çizelgesi (programın EDM istekleri) + olay döngüsü gecikmesi; denetim DEĞİL, yalnız kayıt.
+    izleme.program.cizelge = [];
+    const dongu = monitorEventLoopDelay({ resolution: 10 });
+    dongu.enable();
     const burstStart = Date.now();
     const [answers, unauthorized] = await Promise.all([
       Promise.all(order.map(item => timed(sessions[item.oturum].post("/api/workspace/invoices", bodyOf(item))).then(r => ({ item, r })))),
@@ -553,6 +604,9 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
     ]);
     const burstMs = Date.now() - burstStart;
     await settle();
+    dongu.disable();
+    current.kayit.cizelge = cizelgeOf({ burstStart, answers, cizelge: izleme.program.cizelge, numaraOf: kod => store.get("SELECT number FROM invoices WHERE note = ?", bodyNote(kod))?.number || "", dongu, hold: mock?.state.smm.holdSend || null });
+    izleme.program.cizelge = null;
     const docs = [];
     for (const { item, r } of answers.sort((x, y) => x.item.kod.localeCompare(y.item.kod))) {
       // Yanıtı gelmeyen (askıda) ya da hata dönen istek belgeyi yine de açmış olabilir: işaretli notla veri tabanından bulunur (izlenir, özete girer;
