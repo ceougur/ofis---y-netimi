@@ -1,0 +1,11 @@
+#!/bin/bash
+# KTA-POS kuru birleşim sınaması: dört dalın (çalışma dalı b9e430aec, ktb 171c5ccf7, kta2 0e5606646, ktaiade a4a338931) ve KTA-POS'un birleşik ağacı f7ed8ac92
+# (yerel commit-tree zinciri, gönderilmez) /root/destek-ortam/ktapos-birlesik'te; etkileşen dar test listesi birlesik-liste.txt. Çağrı: bash birlesik-kos.sh "<TZ listesi>"
+D=/root/destek-ortam/ktapos-birlesik
+cd "$D" || exit 1
+for tz in $1; do
+  n=$(echo "$tz" | tr / -)
+  echo "birleşik $tz başladı $(date -u +%H:%M:%S) · yük $(cut -d' ' -f1-3 /proc/loadavg)"
+  TMPDIR=/root/destek-ortam/ktapos-tmp TZ=$tz HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=/root/destek-ortam/ktapos/kanit timeout -k 5 2400 bash /root/destek-ortam/yuk-kilit.sh node tools/kanit.mjs kos "ktapos-birlesik-$n" -- node --test $(cat /root/destek-ortam/ktapos/birlesik-liste.txt) > "/root/destek-ortam/ktapos/birlesik-$n.log" 2>&1
+  echo "birleşik $tz çıkış $? $(date -u +%H:%M:%S) · $(grep '^\[kanit\] ktapos-birlesik' /root/destek-ortam/ktapos/birlesik-$n.log | cut -c1-200)"
+done

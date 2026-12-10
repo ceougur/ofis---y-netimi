@@ -1,0 +1,11 @@
+#!/bin/bash
+# KTA-POS komşu koşusu: bir parça, bir ya da iki TZ. Çağrı: bash komsu-kos.sh <parça no> "<TZ listesi>"
+W=/home/user/ofis---y-netimi/.claude/worktrees/agent-a382ea635e0d78d34
+P=$1
+cd "$W" || exit 1
+for tz in $2; do
+  n=$(echo "$tz" | tr / -)
+  echo "parça $P $tz başladı $(date -u +%H:%M:%S) · yük $(cut -d' ' -f1-3 /proc/loadavg)"
+  TMPDIR=/root/destek-ortam/ktapos-tmp TZ=$tz HUKUK_LICENSE_URL=http://127.0.0.1:9 KANIT_DIR=/root/destek-ortam/ktapos/kanit timeout -k 5 2400 bash /root/destek-ortam/yuk-kilit.sh node tools/kanit.mjs kos "ktapos-komsu-p$P-$n" -- node --test $(cat /root/destek-ortam/ktapos/k-parca-$P) > "/root/destek-ortam/ktapos/komsu-p$P-$n.log" 2>&1
+  echo "parça $P $tz çıkış $? $(date -u +%H:%M:%S) · $(grep '^\[kanit\] ktapos-komsu' /root/destek-ortam/ktapos/komsu-p$P-$n.log | cut -c1-200)"
+done

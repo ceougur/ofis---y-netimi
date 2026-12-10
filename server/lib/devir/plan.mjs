@@ -392,7 +392,7 @@ export function buildDevirPlan(facts, { option = "borc-alacak" } = {}) {
   const posBySub = new Map((facts.posTerminals || []).map(item => [item.sub, item]));
   // KTA-X (S-D4A11-2 = A): K'de bankaya geçmemiş POS kayıtları — POS başına iz brütü / ≤K komisyonu / neti ve bu sürümde taşınamayan alt durumlar (plan-reader.mjs posCarryOf). Ön denetim
   // (preflight.mjs posKarsilanmayan), takas şartı (routes/devir.mjs) ve yazıcı (apply.mjs writeOpenings — 108.POS satırının karşılığı) buradan okur. Banka satırları (newYear.banka) AYNEN.
-  const posCarry = { posBazinda: facts.posDevir?.posBazinda || {}, desteklenmeyen: facts.posDevir?.desteklenmeyen || [], satislar: (facts.posDevir?.satislar || []).map(row => ({ satis: row.id, pos: row.posId, tur: row.kind, tarih: row.date, brutMinor: row.signedMinor, komisyonMinor: row.sigmaMinor })) };
+  const posCarry = { posBazinda: facts.posDevir?.posBazinda || {}, desteklenmeyen: facts.posDevir?.desteklenmeyen || [], satislar: (facts.posDevir?.satislar || []).map(row => ({ satis: row.id, pos: row.posId, tur: row.kind, tarih: row.date, brutMinor: row.signedMinor, komisyonMinor: row.sigmaMinor, valorIlk: row.valorIlk || "", valorSon: row.valorSon || "", ...(row.kismi ? { kismi: true } : {}) })) };
   const bank = [];
   for (const row of closingBalances) {
     if (!["102", "108", "300", "309"].includes(row.hesap)) continue;

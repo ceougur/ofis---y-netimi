@@ -362,14 +362,16 @@ const DEVIR_UYGULAMA_NEDENLERI = Object.freeze({
 // ---------- 2.5.2 D4b TUR 2 — TAKASIN iletileri (ayrı katalog: tur 1'in tablosu ve testi aynen; D3'ün ileti taraması iki kataloğu da okur — test/devir-d3-ileti-tum.test.mjs) ----------
 // Durdurur: başlatma redleri (devir başlamaz; yedek alınmaz) ve takas şartı / takas sırasındaki kesinti. Uyarır (seviye "uyarir"): devir UYGULANDI, kullanıcının bilmesi gereken durum.
 // KTA-X: 'pos-bekleyen-kismi' iletisinde kalemin nedeni (plan-reader.mjs posCarryOf desteklenmeyen.neden).
+// KTA-POS (S-KTAX-1 = A): fatura peşini ve kısmi aktarım artık taşınır (nedenleri kalktı); 'kismi-iade' eklendi. Eski adlar sözlükte durur (ileti yine okunur cümle verir).
 const POS_KISMI_NEDEN = Object.freeze({
   "kayit-tahsilati": "bir kayıt (dosya) tahsilatı olarak alınmış; bu tür yeni yıla bu sürümde taşınamıyor",
   "stok-satisi": "bir stok satışında alınmış; bu tür yeni yıla bu sürümde taşınamıyor",
-  "fatura-pesini": "bir faturanın peşin tahsilatı olarak alınmış; bu tür yeni yıla bu sürümde taşınamıyor",
-  "kismi-aktarim": "taksitli ve taksitlerinin bir kısmı son işlem tarihinde ya da öncesinde bankaya geçmiş",
+  "kismi-iade": "taksitli, taksitlerinin bir kısmı son işlem tarihinde ya da öncesinde bankaya geçmiş ve tahsilata POS iadesi yapılmış; bu tür yeni yıla bu sürümde taşınamıyor",
   "onarim": "Onarım Bekliyor durumunda",
   "banka-fisi": "Banka Fişi'nden yazılmış; bu tür yeni yıla bu sürümde taşınamıyor",
-  "kaynaksiz": "asıl işlemi (cari tahsilatı ya da fatura) bulunamıyor",
+  "kaynaksiz": "asıl işlemi (cari tahsilatı, fatura, taksit kartı tahsilatı ya da stok satışı) bulunamıyor",
+  "fatura-pesini": "bir faturanın peşin tahsilatı olarak alınmış",
+  "kismi-aktarim": "taksitli ve taksitlerinin bir kısmı son işlem tarihinde ya da öncesinde bankaya geçmiş",
 });
 const DEVIR_TAKAS_NEDENLERI = Object.freeze({
   // Başlatma redleri (devir başlamaz; yedek alınmaz, bakım açılmaz).
@@ -391,24 +393,37 @@ const DEVIR_TAKAS_NEDENLERI = Object.freeze({
   }),
   // KTA-X (S-D4A11-2 = A — kullanıcı 04.12.2026 17:14 UTC): bankaya geçmemiş POS tahsilatı devri artık DURDURMAZ — yeni yıla brüt + ≤K komisyonunun ters satırıyla açılır; eski
   // 'pos-bekleyen' iletisi KALKTI. Yalnız bu sürümde doğru açılamayan alt durum durdurur (preflight.mjs posKarsilanmayan): kalem başına neden cümlesi; ne yapmalı nedene göre.
+  // KTA-POS (5) — DÜRÜST İLETİ: bekleyen küme son işlem tarihindeki duruma göre seçilir. Valörü son işlem tarihinde ya da öncesinde olan taksitin bankaya geçişi işlenince geçiş günü
+  // valördür (lib/bank/pos.mjs settleDateOf) ve kayıt kümeden çıkar (o gün dönem kilidi altında değilse) — yalnız bu durumda "geçişini işleyin" denir. Valörü sonra olanda beklemek nedeni
+  // gidermez ("devri bekletin" YOK); ekrandan giderilemeyen türde tek çıkış destek ve cümle nedenini söyler.
   "pos-bekleyen-kismi": ({ kalemler = [], kesim = "", onIzleme = false } = {}) => {
-    const reasons = new Set(kalemler.flatMap(row => (row.nedenler || []).map(item => item.neden)));
+    const items = kalemler.flatMap(row => row.nedenler || []);
+    const reasons = new Set(items.map(item => item.neden));
     const mismatch = kalemler.some(row => !(row.nedenler || []).length);
+    const early = items.some(item => item.valor && kesim && item.valor <= kesim);
+    const late = items.some(item => !(item.valor && kesim && item.valor <= kesim));
     const itemText = row => {
       const name = row.ad || row.alt || "POS";
-      const parts = (row.nedenler || []).slice(0, 3).map(item => `${dayText(item.tarih)} tarihli ${tlText(item.tutarMinor)} tahsilat ${POS_KISMI_NEDEN[item.neden] || "bu sürümde yeni yıla taşınamıyor"}`);
+      const parts = (row.nedenler || []).slice(0, 3).map(item => `${dayText(item.tarih)} tarihli ${tlText(item.tutarMinor)} tahsilat ${POS_KISMI_NEDEN[item.neden] || "bu sürümde yeni yıla taşınamıyor"}${dayText(item.valor) ? ` (valör ${dayText(item.valor)})` : ""}`);
       if (!(row.nedenler || []).length) parts.push(`POS hesabının bakiyesi ${tlText(row.minor)}, bekleyen tahsilatların neti ise ${tlText(row.izMinor)}; aradaki fark bir POS tahsilatına bağlı değil`);
       return `${name}: ${parts.join("; ")}`;
     };
+    const stuck = [
+      reasons.has("kayit-tahsilati") ? "kayıt tahsilatından" : "",
+      reasons.has("stok-satisi") ? "stok satışından" : "",
+      reasons.has("kismi-iade") ? "iadesi yapılmış taksitli tahsilattan" : "",
+      reasons.has("kaynaksiz") ? "asıl işlemi bulunamayan kayıttan" : "",
+    ].filter(Boolean);
     return {
       baslik: "Bankaya Geçmemiş POS Tahsilatı Yeni Yıla Taşınamıyor",
       neOldu: `${dayText(kesim) ? `Devir için son işlem tarihinde (${dayText(kesim)}) ` : "Kesim gününde "}bankaya geçmemiş POS tahsilatlarından ${kalemler.length > 1 ? "bazıları" : "biri"} yeni yıla taşınamıyor — ${kalemler.slice(0, 4).map(itemText).join(" · ")}${kalemler.length > 4 ? ` ve ${countText(kalemler.length - 4)} POS daha` : ""}`,
       neden: `Bankaya geçmemiş POS tahsilatı yeni yıla POS kaydıyla birlikte açılır; bu tahsilatların ${mismatch && !reasons.size ? "POS hesabındaki bakiyesi bekleyen kayıtlarla tutmadığı" : "türü programın bu sürümünde yeni yıla taşınamadığı"} için devredilirse yeni yıldaki banka aktarımı yanlış bakiye üretir, bu yüzden devir ${onIzleme ? "duruyor" : "başlatılmadı"}`,
       neYapmali: [
-        ...(reasons.has("kismi-aktarim") ? ["Taksitlerinin bir kısmı bankaya geçmiş tahsilat için: kalan taksitler bankaya geçene kadar devri bekletin ya da destek ekibine başvurun"] : []),
-        ...(reasons.has("kayit-tahsilati") || reasons.has("stok-satisi") || reasons.has("banka-fisi") ? ["Kayıt tahsilatından, stok satışından ya da Banka Fişi'nden alınmış POS tahsilatı için: valörü son işlem tarihinde ya da öncesindeyse bankaya geçişini işleyin; değilse destek ekibine başvurun"] : []),
-        ...(reasons.has("fatura-pesini") ? ["Faturanın peşin tahsilatı olarak alınmış POS tahsilatı için: tahsilat bankaya geçene (valör gününe) kadar devri bekletin ya da destek ekibine başvurun"] : []),
-        ...(reasons.has("onarim") || reasons.has("kaynaksiz") ? ["Banka › POS'ta Onarım Bekliyor ya da asıl işlemi bulunamayan kaydı düzeltin (Mutabakat Testi'nin POS maddesi yol gösterir)"] : []),
+        ...(early ? ["Valörü son işlem tarihinde ya da öncesinde olan tahsilat için: Banka › POS'ta bankaya geçişini işleyin — geçiş valör gününe yazılır ve tahsilat artık bekleyen sayılmaz (o gün Dönem Kilidi altındaysa önce kilidi o günün öncesine çekin)"] : []),
+        ...(late && reasons.size ? ["Valörü son işlem tarihinden sonra olan tahsilat son işlem tarihinde bekleyen sayılır; bankaya geçmesini ya da devri beklemek bu nedeni gidermez"] : []),
+        ...(reasons.has("onarim") ? ["Onarım Bekliyor kaydı için: Banka › POS'ta kaydın onarımını tamamlayın (Mutabakat Testi'nin POS maddesi hangi kayıt olduğunu gösterir)"] : []),
+        ...(reasons.has("banka-fisi") ? ["Banka Fişi'nden yazılmış POS tahsilatı için: fişi ters kaydedip tahsilatı cari ekranından ya da faturadan POS ile yeniden girin (kayıt Dönem Kilidi altındaysa önce kilidi o günün öncesine çekin)"] : []),
+        ...(stuck.length && late ? [`${stuck.join(", ").replace(/^./, letter => letter.toLocaleUpperCase("tr-TR"))} alınmış POS tahsilatını program bu sürümde yeni yıla taşıyamıyor ve bunu ekrandan giderecek bir yol yok; destek ekibine başvurun`] : []),
         ...(mismatch ? ["Mutabakat Testi'ni çalıştırın; POS hesabına elle yazılmış Banka Fişi satırı varsa ters kaydedip POS ekranından yeniden girin"] : []),
         "Sonra Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın",
       ],
