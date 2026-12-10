@@ -1,0 +1,158 @@
+{
+  "ad": "yk-ktax-eski-UTC",
+  "komut": "node --test --test-reporter=tap test/devir-kta-x-pos.test.mjs",
+  "commit": "fdc1f9dd8a696fc68edf11d1f5c3d8cb768ba1d0",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 4,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T03:21:15.090Z",
+  "sure_sn": 3.2,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 25,
+    "gecen": 1,
+    "basarisiz": 2,
+    "iptal": 22,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 22 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek) · veri bu sürümün API'sinden › ön koşul (veri tabanı): K'de bankaya geçmemiş POS kayıtları — banka POS'u ve ödeme kuruluşu; K 108 bakiyeleri komisyon satışta / aktarımda",
+      "konum": "test/devir-kta-x-pos.test.mjs:155:3",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek) · veri bu sürümün API'sinden › borc-alacak: devir 'done' (durdurmaz), yeni yıl Mutabakat yeşil, 'pos-bekleyen' maddesi yok",
+      "konum": "test/devir-kta-x-pos.test.mjs:163:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek) · veri bu sürümün API'sinden › borc-alacak: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)",
+      "konum": "test/devir-kta-x-pos.test.mjs:171:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek) · veri bu sürümün API'sinden › borc-alacak: Ocak aktarımından sonra 102 / 108 / 653 / Alt Hesap / POS bekleyen devirli = devirsiz; komisyon iki kez yazılmaz (DERS 59 c)",
+      "konum": "test/devir-kta-x-pos.test.mjs:189:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek) · veri bu sürümün API'sinden › borc-alacak: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, taksit kartı, Alacak Yaşlandırma, Ocak tahsilatı devirli = devirsiz (DERS 59 e / f)",
+      "konum": "test/devir-kta-x-pos.test.mjs:201:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek) · veri bu sürümün API'sinden › borc-alacak: POS İadesinin 'Asıl POS İşlemi' önerisinde 30.12 satışı (kalan 700) yeni yılda da var",
+      "konum": "test/devir-kta-x-pos.test.mjs:212:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek) · veri bu sürümün API'sinden › sadece-bakiye: devir 'done' (durdurmaz), yeni yıl Mutabakat yeşil, 'pos-bekleyen' maddesi yok",
+      "konum": "test/devir-kta-x-pos.test.mjs:163:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek) · veri bu sürümün API'sinden › sadece-bakiye: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)",
+      "konum": "test/devir-kta-x-pos.test.mjs:171:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek) · veri bu sürümün API'sinden › sadece-bakiye: Ocak aktarımından sonra 102 / 108 / 653 / Alt Hesap / POS bekleyen devirli = devirsiz; komisyon iki kez yazılmaz (DERS 59 c)",
+      "konum": "test/devir-kta-x-pos.test.mjs:189:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek) · veri bu sürümün API'sinden › sadece-bakiye: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, taksit kartı, Alacak Yaşlandırma, Ocak tahsilatı devirli = devirsiz (DERS 59 e / f)",
+      "konum": "test/devir-kta-x-pos.test.mjs:201:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek) · veri bu sürümün API'sinden › sadece-bakiye: POS İadesinin 'Asıl POS İşlemi' önerisinde 30.12 satışı (kalan 700) yeni yılda da var",
+      "konum": "test/devir-kta-x-pos.test.mjs:212:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek) · veri bu sürümün API'sinden",
+      "konum": "test/devir-kta-x-pos.test.mjs:128:60",
+      "hata": "kuru koşu: 409 {\"ok\":false,\"error\":\"Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı). Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı. Yapılacaklar: (1) Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın. (2) Ön İzleme'yi yeniden başlatın. (3) Durduran neden kalmayınca devri yeniden onaylayın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.\",\"code\":\"on-denetim\",\"ileti\":{\"kod\":\"on-denetim\",\"seviye\":\"durdurur\",\"baslik\":\"Ön Denetim Devri Durdurdu\",\"neOldu\":\"Ön denetimde devri durduran 1 neden v · 409 !== 200 (beklenen 200, gelen 409)"
+    },
+    {
+      "ad": "KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek) · veri v2.5.1'in GERÇEK kodundan (X.4 \\#7) › ön koşul (veri tabanı): K'de bankaya geçmemiş POS kayıtları — banka POS'u ve ödeme kuruluşu; K 108 bakiyeleri komisyon satışta / aktarımda",
+      "konum": "test/devir-kta-x-pos.test.mjs:155:3",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek) · veri v2.5.1'in GERÇEK kodundan (X.4 \\#7) › borc-alacak: devir 'done' (durdurmaz), yeni yıl Mutabakat yeşil, 'pos-bekleyen' maddesi yok",
+      "konum": "test/devir-kta-x-pos.test.mjs:163:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek) · veri v2.5.1'in GERÇEK kodundan (X.4 \\#7) › borc-alacak: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)",
+      "konum": "test/devir-kta-x-pos.test.mjs:171:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek) · veri v2.5.1'in GERÇEK kodundan (X.4 \\#7) › borc-alacak: Ocak aktarımından sonra 102 / 108 / 653 / Alt Hesap / POS bekleyen devirli = devirsiz; komisyon iki kez yazılmaz (DERS 59 c)",
+      "konum": "test/devir-kta-x-pos.test.mjs:189:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek) · veri v2.5.1'in GERÇEK kodundan (X.4 \\#7) › borc-alacak: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, taksit kartı, Alacak Yaşlandırma, Ocak tahsilatı devirli = devirsiz (DERS 59 e / f)",
+      "konum": "test/devir-kta-x-pos.test.mjs:201:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek) · veri v2.5.1'in GERÇEK kodundan (X.4 \\#7) › borc-alacak: POS İadesinin 'Asıl POS İşlemi' önerisinde 30.12 satışı (kalan 700) yeni yılda da var",
+      "konum": "test/devir-kta-x-pos.test.mjs:212:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek) · veri v2.5.1'in GERÇEK kodundan (X.4 \\#7) › sadece-bakiye: devir 'done' (durdurmaz), yeni yıl Mutabakat yeşil, 'pos-bekleyen' maddesi yok",
+      "konum": "test/devir-kta-x-pos.test.mjs:163:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek) · veri v2.5.1'in GERÇEK kodundan (X.4 \\#7) › sadece-bakiye: iz satırları yeni yılda (devir_run, cari satırında devir_role 'pos'), K+1 açılışı brüt + ≤K komisyonunun ters satırı (DERS 59 b)",
+      "konum": "test/devir-kta-x-pos.test.mjs:171:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek) · veri v2.5.1'in GERÇEK kodundan (X.4 \\#7) › sadece-bakiye: Ocak aktarımından sonra 102 / 108 / 653 / Alt Hesap / POS bekleyen devirli = devirsiz; komisyon iki kez yazılmaz (DERS 59 c)",
+      "konum": "test/devir-kta-x-pos.test.mjs:189:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek) · veri v2.5.1'in GERÇEK kodundan (X.4 \\#7) › sadece-bakiye: cari okuyucuları izi 0 sayar — Cari Listesi, cari kartı, Cari Ekstre, taksit kartı, Alacak Yaşlandırma, Ocak tahsilatı devirli = devirsiz (DERS 59 e / f)",
+      "konum": "test/devir-kta-x-pos.test.mjs:201:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek) · veri v2.5.1'in GERÇEK kodundan (X.4 \\#7) › sadece-bakiye: POS İadesinin 'Asıl POS İşlemi' önerisinde 30.12 satışı (kalan 700) yeni yılda da var",
+      "konum": "test/devir-kta-x-pos.test.mjs:212:5",
+      "hata": "test did not finish before its parent and was cancelled"
+    },
+    {
+      "ad": "KTA-X — K'de bankaya geçmemiş POS tahsilatı: devir durmaz, yeni yıl devirli = devirsiz (iki seçenek) · veri v2.5.1'in GERÇEK kodundan (X.4 \\#7)",
+      "konum": "test/devir-kta-x-pos.test.mjs:128:60",
+      "hata": "kuru koşu: 409 {\"ok\":false,\"error\":\"Ön denetimde devri durduran 1 neden var (her biri aşağıda ayrıca yazılı). Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı. Yapılacaklar: (1) Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın. (2) Ön İzleme'yi yeniden başlatın. (3) Durduran neden kalmayınca devri yeniden onaylayın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.\",\"code\":\"on-denetim\",\"ileti\":{\"kod\":\"on-denetim\",\"seviye\":\"durdurur\",\"baslik\":\"Ön Denetim Devri Durdurdu\",\"neOldu\":\"Ön denetimde devri durduran 1 neden v · 409 !== 200 (beklenen 200, gelen 409)"
+    },
+    {
+      "ad": "KTA-X — bu sürümde yeni yıla taşınamayan alt durum devri durdurur (açık Türkçe cümle) › ön izleme DURDURUR: 'pos-bekleyen-kismi' — ne oldu (POS, tarih, tutar, neden), neden, ne yapmalı, nereye; iç kod / İngilizce yok",
+      "konum": "test/devir-kta-x-pos.test.mjs:258:3",
+      "hata": "[\"pos-bekleyen\"]"
+    }
+  ],
+  "ham_cikti": "../../../../root/destek-ortam/ana-yedek/yedek-ana/d2/yk-ktax/kanit/2026-12-10/yk-ktax-eski-UTC.log",
+  "klasor": "/dev/shm/ana-yk/ktax-eski",
+  "ham_cikti_sha256": "1ab7d1036dfb470ef71239123fb1699f135c93a0c21e862796f89fcee8241f25",
+  "ham_cikti_bayt": 21169
+}
