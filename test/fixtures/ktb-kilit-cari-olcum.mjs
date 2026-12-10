@@ -3,7 +3,7 @@
 // devir satırı Devir sütunundaki gibi) ↔ ANA DEFTER bakiyesi (karma yevmiye — kilitli dönem donmuş defterden: ledger.book({ to: kilit }), partyBalances). Fark = yanlış alarm adayı (kilitli
 // dönemde ikisi ayrışmamalı). Ölçüm satırı: veri · TZ · kilit günü · cari sayısı · farklı cari · süre (ms) + ilk 10 farkın ayrıntısı.
 // KULLANIM (ana oturum — 'BİRLEŞİK SINAMADA KOŞULACAK'):
-//   node test/fixtures/ktb-kilit-cari-olcum.mjs --veri <veri klasörü | .sqlite | .sqlite.gz> [--kilit-koy GGGG-AA-GG] [--gunler GGGG-AA-GG,...] [--devir] [--bugun ISO] [--ad <etiket>]
+//   node test/fixtures/ktb-kilit-cari-olcum.mjs --veri <veri klasörü | .sqlite | .sqlite.gz> [--kilit-koy GGGG-AA-GG] [--gunler GGGG-AA-GG,...] [--devir] [--bugun ISO] [--parola <yönetici parolası>] [--ad <etiket>]
 //   --veri: kopyası geçici klasörde açılır (kaynak dosyaya dokunulmaz; klasörse içindeki destekofis.sqlite + sirketler/ ve sirketler.json kopyalanır).
 //   --kilit-koy: ölçümden önce Dönem Kilidi o güne konur (programın kendi ucu; donma dahil). --gunler: kilitsiz dosyada 'kilit bu gün olsaydı' karşılaştırması (yalnız okur).
 //   --devir: önce programın KENDİ devri (kuru koşu + takas + yeniden açılış; K = 31.12.2026) — devirli dosyanın kilidi K. --pos-bekleyen: senaryo kurar (K'de bankaya geçmemiş POS
@@ -78,10 +78,17 @@ async function main() {
   const ad = opt("--ad") || path.basename(opt("--veri") || "senaryo");
   const { root, dataDir } = prepare(opt("--veri"));
   const tz = process.env.TZ || Intl.DateTimeFormat().resolvedOptions().timeZone;
-  let server = await helpers.startTestServer({ dataDir, backupDir: path.join(root, "backups"), now, env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9" } });
-  let api = apiOf(await helpers.loginAdmin(server));
+  // --parola: verinin yönetici parolası (tools/kapi-olcum.mjs'in ürettiği 100 bin veride o aracın sınama parolası); verilmezse sınama yardımcısının parolası.
+  const password = opt("--parola") || helpers.ADMIN_PASSWORD;
+  let server = null;
+  let api = null;
   const out = row => console.log(JSON.stringify({ veri: ad, tz, ...row }));
   try {
+    server = await helpers.startTestServer({ dataDir, backupDir: path.join(root, "backups"), now, adminPassword: password, env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9" } });
+    const client = server.client();
+    const login = await client.login("admin", password);
+    if (login.status !== 200) throw new Error(`yönetici girişi: ${login.status} ${JSON.stringify(login.data)}`);
+    api = apiOf(client);
     if (flag("--pos-bekleyen")) await posScenario(api, server);
     if (flag("--devir") || flag("--pos-bekleyen")) {
       const { applyDry } = await import(path.join(HERE, "devir-d4b1-ortak.mjs"));
@@ -124,7 +131,7 @@ async function main() {
     else out({ tur: "kilit", kilit: "", not: "kilit yok — denetim koşmaz" });
     for (const day of (opt("--gunler") || "").split(",").filter(Boolean)) out({ tur: "varsayım", ...(await kilitCariFarki(server.app, day)) });
   } finally {
-    await server.close().catch(() => {});
+    await server?.close().catch(() => {});
     rmSync(root, { recursive: true, force: true });
   }
 }
