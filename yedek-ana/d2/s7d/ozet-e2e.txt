@@ -1,0 +1,2 @@
+16:13:02 BAŞLADI e2e s7-d c319431b4; yük 1.35 1.66 2.04 2/273 1768; disk 19G; grup bellek 8769 / 13674 MB
+16:13:02 LİSTE: tüm birim 856 dosya (5 parça × ≤172), komşu 582 dosya (4 parça × ≤146)
