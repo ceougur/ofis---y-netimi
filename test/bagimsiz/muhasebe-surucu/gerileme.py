@@ -3,13 +3,20 @@ Karşılaştırılan: her olayın durumu / HTTP durumu / red kodu / olay başın
 program okumaları (Ana Defter mizanı, Alt Hesap Mizanı, Cari Mizanı satırları, cari kartı gecikmiş / bakiye, açık faturalar, taksit kartları, WhatsApp
 alıcıları, kaynak durumu); son durum (ufuk ve tümü); Mutabakat Testi sonucu. Dışarıda: süre (ms, olcum), rastgele kimlikler (UUID / kayıt kimliği
 desenleri <id> olur), yalnız yeni kodun yazdığı alanlar (kilit yanıtındaki frozenThrough / freeze, mutabakat_denetimleri, kilit_son) — bunlar ayrıca raporlanır.
-Kullanım: python3 -I gerileme.py <eski kök> <yeni kök> [<tz,...>]"""
+Kullanım: python3 -I gerileme.py <eski kök> <yeni kök> [<tz,...>] [--sirali]
+
+SÜRÜCÜ BAKIMI 8 (BM-KTB-R (6)): (1) dizi SIRASI: aynı öğeleri başka sırayla veren diziler (ör. ön denetim maddeleri, rapor satırları aynı gün içinde) artık
+FARK sayılmaz — öğeler aynı çoklu küme ise "yalnız sıra" diye ayrıca listelenir (BİREBİR sayılır; `--sirali` eski katı karşılaştırma). (2) Kimlik deseni banka
+olay kimliklerini de tanır: `ev-` / `chqcol-` + 13 haneli sıra + kısaltılmış UUID (server/lib/bank/event-no.mjs newEventId; collections.mjs chqcol-) — önceki desen
+yalnız tam UUID'yi tanıyordu, her koşuda değişen bu kimlikler gürültü fark veriyordu."""
 import gzip, json, os, re, sys, glob
 
 ESKI, YENI = sys.argv[1], sys.argv[2]
-TZ = (sys.argv[3] if len(sys.argv) > 3 else "UTC,Europe-Istanbul").split(",")
+SIRALI = "--sirali" in sys.argv
+_arg = [a for a in sys.argv[1:] if not a.startswith("--")]
+TZ = (_arg[2] if len(_arg) > 2 else "UTC,Europe-Istanbul").split(",")
 ATLA = {"ms", "olcum", "kilit", "mutabakat_denetimleri", "mutabakat_kodlari", "kilit_son", "program", "cari_kimlik", "saat_ms"}
-KIMLIK = re.compile(r"(?:[a-z]+[-_])?[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|\b[a-z]+_[A-Za-z0-9]{10,}\b")
+KIMLIK = re.compile(r"\b[a-z]+-[0-9a-z]{13}-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}\b|(?:[a-z]+[-_])?[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|\b[a-z]+_[A-Za-z0-9]{10,}\b")
 
 
 def yukle(yol):
@@ -40,6 +47,9 @@ def farklar(a, b, yol=""):
             else:
                 yield from farklar(a[k], b[k], f"{yol}/{k}")
     elif isinstance(a, list):
+        if not SIRALI and a != b and len(a) == len(b) and sorted(json.dumps(x, sort_keys=True, ensure_ascii=False) for x in a) == sorted(json.dumps(x, sort_keys=True, ensure_ascii=False) for x in b):
+            SIRA.append(yol or "/")
+            return
         if len(a) != len(b):
             yield (f"{yol}[len]", len(a), len(b))
         for i, (x, y) in enumerate(zip(a, b)):
@@ -50,6 +60,7 @@ def farklar(a, b, yol=""):
 
 toplam = ayni = 0
 ozet = []
+SIRA = []   # yalnız sırası değişen diziler (BİREBİR sayılır)
 kilitli = []
 for tz in TZ:
     for yol in sorted(glob.glob(os.path.join(YENI, tz, "*.program.json*"))):
@@ -60,7 +71,10 @@ for tz in TZ:
         if e is None:
             ozet.append(f"{ad} [{tz}] ESKİ ÇIKTI YOK")
             continue
+        SIRA.clear()
         fk = list(farklar(norm(e), norm(y)))
+        if SIRA:
+            ozet.append(f"{ad} [{tz}] yalnız sıra ({len(SIRA)} dizi; FARK sayılmadı): " + " · ".join(SIRA[:4]))
         if not fk:
             ayni += 1
         else:

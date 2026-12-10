@@ -161,15 +161,34 @@ def calistir(ctx):
     alt_model = {}
     ham = json.load(open(A.senaryo, encoding="utf-8"))
 
+    # SÜRÜCÜ BAKIMI 8 (s181a / s181b — İ17-8): programın ATLADIĞI Excel satırları (durum "atlandi"; ör. v2.4.9'un aynı adlı ikinci kişinin kartını atlaması — 2.5.0 Ç7b P7
+    # (S219 = A) düzeltti) karsilastir.py'nin adım koşusunda kâhine uygulanmaz; devir raporu ise beklenen dosyasının TAM koşusundan geliyordu → atlanan kartın carisi (C1)
+    # her devir satırında fark veriyordu. Atlanan olay varsa kâhinin devir raporu o olaylar çıkarılmış kopyada (ve programın bağladığı cariyle — esle_cari) yeniden koşulur
+    # (bellekte; kâhin klasörüne yazılmaz). Atlanan olayın kendisi uygulanamayan olay olarak ayrıca sınıflanır.
+    atla_no = {int(x["no"]) for x in P.get("olaylar") or [] if x.get("durum") == "atlandi" and str(x.get("no", "")).isdigit()}
+    esle = {int(x["no"]): x["esle_cari"] for x in P.get("olaylar") or [] if x.get("tur") == "taksit_excel" and x.get("esle_cari") and str(x.get("no", "")).isdigit()}
+
+    def senaryo_kopyasi(no, sec, cikar=()):
+        s2 = copy.deepcopy(ham)
+        if sec is not None:
+            s2["olaylar"][no - 1] = dict(s2["olaylar"][no - 1], secenek=sec)
+        if atla_no:
+            for i, c in esle.items():
+                if s2["olaylar"][i - 1].get("cari") != c:
+                    s2["olaylar"][i - 1] = dict(s2["olaylar"][i - 1], cari=c)
+        cikan = set(cikar) | atla_no
+        if cikan:
+            s2["olaylar"] = [o for i, o in enumerate(s2["olaylar"], start=1) if i not in cikan]
+        return s2
+
     def kahin_raporu(ad, sec, no):
         bek = (B["dallar"].get("A", {}).get("raporlar", {}) or {}).get(ad)
-        if bek is not None and bek.get("secenek") == sec:
+        if bek is not None and bek.get("secenek") == sec and not atla_no:
             return bek, "beklenen dosyası"
         if (no, sec) not in alt_model:
-            s2 = copy.deepcopy(ham)
-            s2["olaylar"][no - 1] = dict(s2["olaylar"][no - 1], secenek=sec)
-            alt_model[(no, sec)] = M.Model(s2, M.Kurallar()).kos()
-        return (alt_model[(no, sec)].get("raporlar") or {}).get(ad), "kâhin modeli (bellekte, seçenek değişik kopya)"
+            alt_model[(no, sec)] = M.Model(senaryo_kopyasi(no, sec), M.Kurallar()).kos()
+        not_ = "; programın atladığı olaylar çıkarıldı: " + ",".join(str(i) for i in sorted(atla_no)) if atla_no else ""
+        return (alt_model[(no, sec)].get("raporlar") or {}).get(ad), "kâhin modeli (bellekte, seçenek değişik kopya" + not_ + ")"
 
     # SÜRÜCÜ BAKIMI 8 (2.5.2 SE2): programın uygulamadığı GÖ olayları (program.mjs "uygulanmadi", iş "Gider Ödemesi (GÖ)") — numaraları
     go_no = {int(x["no"]) for x in P.get("olaylar") or [] if x.get("durum") == "uygulanmadi" and x.get("is") == GO_IS and str(x.get("no", "")).isdigit()}
@@ -180,10 +199,7 @@ def calistir(ctx):
         """GÖ olayları çıkarılmış senaryo kopyasında kâhin modelinin devir raporu (bellekte; kâhin klasörüne yazılmaz). Seçenek yalnız asıl rapor
         modelden geldiyse değişir (kahin_raporu ile aynı)."""
         if (no, sec) not in go_model:
-            s3 = copy.deepcopy(ham)
-            if kaynak != "beklenen dosyası":
-                s3["olaylar"][no - 1] = dict(s3["olaylar"][no - 1], secenek=sec)
-            s3["olaylar"] = [o for i, o in enumerate(s3["olaylar"], start=1) if i not in go_no]
+            s3 = senaryo_kopyasi(no, sec if kaynak != "beklenen dosyası" else None, go_no)
             go_model[(no, sec)] = M.Model(s3, M.Kurallar()).kos()
         return (go_model[(no, sec)].get("raporlar") or {}).get(ad)
 
@@ -351,6 +367,17 @@ def calistir(ctx):
                     return f"{belge}>{vade}:{kalan}"
                 prg_k = defaultdict(list)
                 prg_tur = defaultdict(Counter)
+                # SÜRÜCÜ BAKIMI 8 (kâhin bakımı 17 madde 2 — İ17-7): kâhinin açık İADE kalemi (`iade:<belge>`, tür "iade"). Programın planında açık iade belgesi carinin
+                # hareket satırından gelen kalemdir (rol "odeme", kalemSinifi "diger"; açıklama "Devir: <belge no> Alıştan / Satıştan İade (<gün>)") — belge numarası
+                # programın faturaNo eşlemesiyle kâhinin İADE faturası kimliğine çıkıyorsa tür "iade" sayılır (yalnız tür adı; tutar / vade ayrıca karşılaştırılır).
+                iade_idleri = {o.get("id") for o in S["olaylar"] if o.get("tur") in ("satis_iade_faturasi", "alis_iade_faturasi") and o.get("id")}
+
+                def iade_kalemi(s_):
+                    m = str(s_.get("aciklama") or "")
+                    if not (m.startswith("Devir: ") and " (" in m):
+                        return False
+                    belge = m[7:].split(" (", 1)[0].split(" ", 1)[0]
+                    return fno.get(belge) in iade_idleri
                 for c in ny.get("cariler") or []:
                     for s_ in c.get("satirlar") or []:
                         if s_.get("tur") != "acik-kalem":
@@ -358,7 +385,7 @@ def calistir(ctx):
                         kalan = (1 if s_.get("yon") == "debt" else -1) * int(s_.get("tutarMinor") or 0)
                         prg_k[ckey(c["cari"])].append(kalem_metin((s_.get("belge") or {}).get("tarih"), s_.get("vade"), kalan))
                         sinif = s_.get("kalemSinifi")
-                        prg_tur[ckey(c["cari"])][("odeme" if s_.get("rol") == "odeme" else sinif)] += 1
+                        prg_tur[ckey(c["cari"])][("iade" if iade_kalemi(s_) else "odeme" if s_.get("rol") == "odeme" else sinif)] += 1
                 kah_k = defaultdict(list)
                 kah_tur = defaultdict(Counter)
                 TUR = {"fatura": "fatura", "borc_yaz": "elle", "acilis": "elle", "kart_kalani": "kart-kalani", "odeme": "odeme", "karsiliksiz": "karsiliksiz"}
@@ -413,7 +440,8 @@ def calistir(ctx):
                         m = str(m or "")
                         if m.startswith("Devir: ") and m.endswith(")") and " (" in m:
                             belge, tarih = m[7:-1].rsplit(" (", 1)
-                            b_ = fno.get(belge) if program_tarafi else (belge if belge in faturalar else None)
+                            # SÜRÜCÜ BAKIMI 8: programın açıklaması belge numarasından sonra belge türünü de yazabilir ("FIS2026000000001 Alıştan İade") — ilk sözcük numaradır.
+                            b_ = (fno.get(belge) or fno.get(belge.split(" ", 1)[0])) if program_tarafi else (belge if belge in faturalar else None)
                             return f"Devir: {b_ or '<kayıt>'} ({gun_iso(tarih)})"
                         return m
                     ekle("ekstre_aciklama", c, [acik(s_.get("aciklama"), True) for s_ in satirlar], [acik(x.get("aciklama"), False) for x in kx.get("satirlar") or []])

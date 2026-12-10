@@ -67,6 +67,8 @@ def oz_denetim():
     return {"raporlar_ayni": esit, "redler_ayni": r["redler"] == bek["redler"], "kahin_redler": r["redler"]}
 
 OZ = oz_denetim()
+# SÜRÜCÜ BAKIMI 8: devir dışı kâhin redleri (tam koşu; olay no → red) — Izli'nin devirden sonrasını göremediği olay türleri için (yalnız kdv_sirayla_mahsup).
+TAM_KAHIN_RED = {int(r_["olay"]): {"kod": r_["kod"], "neden": r_.get("neden", "")} for r_ in OZ.get("kahin_redler") or [] if r_.get("tur") == "kdv_sirayla_mahsup" and r_.get("olay")}
 
 # ------------------------------------------------------------------------------------------------ 1. bugünkü kural değişimleri (DEĞİŞİM tablosu)
 # Her satır: etiket → (dayanak metni, iş). Dayanaklar AYNEN plan / kitap / iş listesinden; program kodundan değil.
@@ -156,6 +158,11 @@ class Izli(M.Model):
         if o["tur"] in ("devir", "devri_geri_al", "rapor"):
             return None
         self.no = no
+        # SÜRÜCÜ BAKIMI 8 (kâhin bakımı 16 İ16-3, s165): Izli devir olayını uygulamaz — devirden sonraki "Sırayla Mahsup Et" kâhinde "yıl devredildi" REDDİ alır (öz denetimin
+        # tam koşusu); Izli'de yıl devredilmemiş göründüğünden model senaryo hijyeni iddiasıyla düşüyordu (taban s165 KOŞU HATASI). Bu olayın kararı kâhinin TAM koşusundan alınır
+        # (uygulanmaz); kâhin o olayı reddetmediyse Izli eskisi gibi uygular.
+        if o["tur"] == "kdv_sirayla_mahsup" and no in TAM_KAHIN_RED:
+            return dict(TAM_KAHIN_RED[no])
         try:
             if o["tur"] == "devri_yenile":
                 for x in o.get("duzeltmeler", []):
@@ -607,13 +614,16 @@ for i, o in enumerate(olaylar, start=1):
 DEVIR_KOD = {"acilis-olabilir": ["DEVIR_ACILIS_OLABILIR"], "kural-farki": ["DEVIR_KURAL_FARKI"],
              "kural-farki-kilit": ["DEVIR_KURAL_FARKI", "DEVIR_KURAL_FARKI_YENI_YIL"], "kural-farki-fis-yeni-yilda": ["DEVIR_KURAL_FARKI_YENI_YIL"],
              "kural-farki-alt-defter": ["DEVIR_KURAL_FARKI_ALT_DEFTER"], "devir-yil-devredilmis": ["DEVIR_YIL_DEVREDILDI"],
-             "devir-sonraki-yil-devredilmis": ["DEVIR_SONRAKI_YIL_DEVREDILDI"]}
+             "devir-sonraki-yil-devredilmis": ["DEVIR_SONRAKI_YIL_DEVREDILDI"],
+             # SÜRÜCÜ BAKIMI 8 (eşleme §0.2; kâhin bakımı 16 İ16-1 + 18 İ18-6 / S-D4A8-2 = B, S-DKD2-2 = A): mahsupsuz ay ve mahsuptan sonra değişmiş ay → DEVIR_KDV_MAHSUBU (aylar ayrıca)
+             "kdv-mahsup-yapilmamis": ["DEVIR_KDV_MAHSUBU"], "kdv-mahsup-sonrasi-degisti": ["DEVIR_KDV_MAHSUBU"]}
 for r_ in OZ.get("kahin_redler") or []:
     if r_.get("tur") == "devir" and r_.get("olay"):
-        kred[int(r_["olay"])] = {"kod": r_["kod"], "neden": r_.get("neden", ""), "nedenler": sorted(set(r_.get("nedenler") or [r_["kod"]]))}
+        kred[int(r_["olay"])] = {"kod": r_["kod"], "neden": r_.get("neden", ""), "nedenler": sorted(set(r_.get("nedenler") or [r_["kod"]])), **({"aylar": sorted(r_["aylar"])} if r_.get("aylar") else {})}
 
 
-RED_KOD_ESLEME = {"POS_IADE_ASIMI": ["pos-refund-exceeds"]}   # SÜRÜCÜ BAKIMI 8: kâhin red kodu → programın 409 `code`'u (server/lib/bank/pos.mjs writeRefund)
+RED_KOD_ESLEME = {"POS_IADE_ASIMI": ["pos-refund-exceeds"],
+                  "KDV_SIRAYLA_YIL_DEVREDILDI": ["vat-sequence-closed"]}   # SÜRÜCÜ BAKIMI 8 (İ16-3): routes/tax.mjs sequenceGate'in 409'u   # SÜRÜCÜ BAKIMI 8: kâhin red kodu → programın 409 `code`'u (server/lib/bank/pos.mjs writeRefund)
 
 
 def devir_kodlari(x):
@@ -631,8 +641,10 @@ for i, o in enumerate(olaylar, start=1):
         if pr or kr:
             pk = devir_kodlari(x) if pr else []
             ayni = pr and kr and pk == kred[i].get("nedenler", [kred[i]["kod"]])
-            redler.append({"no": i, "tur": "devir", "id": o.get("ad", ""), "kahin": kred.get(i), "program": {"status": x.get("status"), "kod": ",".join(pk), "ileti": (x.get("ileti") or "")[:240]} if pr else None,
-                           "sonuc": "AYNI" if ayni else ("KOD_FARKLI" if pr and kr else "PROGRAM_REDDETTI" if pr else "KAHIN_REDDETTI")})
+            # SÜRÜCÜ BAKIMI 8: kâhinin redinde `aylar` varsa (DEVIR_KDV_MAHSUBU) programın KDV maddelerindeki aylar da aynı küme olmalı; değilse AYLAR_FARKLI.
+            aylar_farkli = ayni and "aylar" in kred[i] and sorted(x.get("aylar") or []) != kred[i]["aylar"]
+            redler.append({"no": i, "tur": "devir", "id": o.get("ad", ""), "kahin": kred.get(i), "program": {"status": x.get("status"), "kod": ",".join(pk), "ileti": (x.get("ileti") or "")[:240], **({"aylar": x["aylar"]} if x.get("aylar") else {})} if pr else None,
+                           "sonuc": "AYLAR_FARKLI" if aylar_farkli else "AYNI" if ayni else ("KOD_FARKLI" if pr and kr else "PROGRAM_REDDETTI" if pr else "KAHIN_REDDETTI")})
         continue
     if pr or kr:
         # SÜRÜCÜ BAKIMI 8 (2.5.2 SE2; kâhin bakımı 15 İ15-9): eşlenmiş red kodlarında (RED_KOD_ESLEME) ikisi de reddettiğinde programın KODU da kâhinin koduna eşlenmeli —
