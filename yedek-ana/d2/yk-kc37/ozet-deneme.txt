@@ -11,3 +11,5 @@
 04:11:00 BİTTİ yk-kc37-den-kahin-cari-Europe_Istanbul çıkış 1
 04:11:03 BAŞLA yk-kc37-den-muh-model-UTC (TZ=UTC) yük 1.00 1.08 1.26
 04:24:42 BİTTİ yk-kc37-den-muh-model-UTC çıkış 0
+04:24:44 BAŞLA yk-kc37-den-yapim-yaz-UTC (TZ=UTC) yük 1.45 1.35 1.29
+04:44:07 BİTTİ yk-kc37-den-yapim-yaz-UTC çıkış 1
