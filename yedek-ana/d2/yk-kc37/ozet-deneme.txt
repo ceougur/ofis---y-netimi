@@ -5,3 +5,5 @@
 03:35:33 BİTTİ yk-kc37-den-kahin-defter-UTC çıkış 0
 03:35:35 BAŞLA yk-kc37-den-kahin-cari-UTC (TZ=UTC) yük 1.10 2.06 1.99
 03:46:23 BİTTİ yk-kc37-den-kahin-cari-UTC çıkış 1
+03:46:25 BAŞLA yk-kc37-den-kahin-defter-Europe_Istanbul (TZ=Europe/Istanbul) yük 1.06 1.35 1.67
+03:58:36 BİTTİ yk-kc37-den-kahin-defter-Europe_Istanbul çıkış 0

@@ -1,0 +1,11 @@
+03:55:01 BAŞLADI; yük 1.19 1.27 1.49 8/175 26521
+03:55:04 v2.5.1 kopyası 2525b2f98
+03:55:04 BAŞLA A-bugun-d81 TZ=UTC yük 1.26 1.28 1.49
+03:58:31 BİTTİ A-bugun-d81 TZ=UTC çıkış 0
+03:58:31 BAŞLA B-bugun-d81-kilitsiz TZ=UTC yük 1.41 1.33 1.46
+03:58:32 BİTTİ B-bugun-d81-kilitsiz TZ=UTC çıkış 0
+03:58:32 BAŞLA C-bugun-d79 TZ=UTC yük 1.41 1.33 1.46
+03:58:33 BİTTİ C-bugun-d79 TZ=UTC çıkış 0
+03:58:33 BAŞLA D-v251-d81 TZ=UTC yük 1.86 1.43 1.49
+03:58:35 BİTTİ D-v251-d81 TZ=UTC çıkış 0
+03:58:35 BAŞLA D-v251-d81-kilitsiz TZ=UTC yük 1.86 1.43 1.49
