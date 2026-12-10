@@ -1,0 +1,436 @@
+TAP version 13
+# Subtest: K6 statik: para tablosuna yazan her yer bank.post içinde ya da izinli listede
+    # Subtest: tarayıcı kendini sınar
+    ok 1 - tarayıcı kendini sınar
+      ---
+      duration_ms: 2.938159
+      type: 'test'
+      ...
+    # Subtest: izinli liste geçerli: her girdinin dosyası, işlevi, türü ve gerekçesi var
+    ok 2 - izinli liste geçerli: her girdinin dosyası, işlevi, türü ve gerekçesi var
+      ---
+      duration_ms: 0.357104
+      type: 'test'
+      ...
+    # Subtest: gerçek kod: liste dışında ham yazım yeri yok; listede eskimiş girdi yok
+    ok 3 - gerçek kod: liste dışında ham yazım yeri yok; listede eskimiş girdi yok
+      ---
+      duration_ms: 688.831002
+      type: 'test'
+      ...
+    # Subtest: 'para-disi' yazıcılar yazdıkları satırı assertWrittenNonMoney ile denetletir, 'yardimci' yazıcılar olayı eventFor ile yazar; 'bag' yalnız para alanı olmayan kolona
+    ok 4 - 'para-disi' yazıcılar yazdıkları satırı assertWrittenNonMoney ile denetletir, 'yardimci' yazıcılar olayı eventFor ile yazar; 'bag' yalnız para alanı olmayan kolona
+      ---
+      duration_ms: 1090.002014
+      type: 'test'
+      ...
+    # Subtest: olay türleri sözlükte (CHECK yerine kod sözlüğü, §3.6)
+    ok 5 - olay türleri sözlükte (CHECK yerine kod sözlüğü, §3.6)
+      ---
+      duration_ms: 0.464409
+      type: 'test'
+      ...
+    # Subtest: cheque_events.kind'e yazılan her değer göçteki CHECK listesinde (plan Aşama 8)
+    ok 6 - cheque_events.kind'e yazılan her değer göçteki CHECK listesinde (plan Aşama 8)
+      ---
+      duration_ms: 42.195951
+      type: 'test'
+      ...
+    1..6
+ok 1 - K6 statik: para tablosuna yazan her yer bank.post içinde ya da izinli listede
+  ---
+  duration_ms: 1825.746925
+  type: 'suite'
+  ...
+# Subtest: (e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · banka POS'u · tam (800) · borc-alacak
+    # Subtest: devirsiz eş (Dönem Kilidi 31.12): elle yazılmış beklentiler (açık faturalar, borç sırası 08.01 / 20.01, bakiye, gecikmiş, Mutabakat yeşil)
+    ok 1 - devirsiz eş (Dönem Kilidi 31.12): elle yazılmış beklentiler (açık faturalar, borç sırası 08.01 / 20.01, bakiye, gecikmiş, Mutabakat yeşil)
+      ---
+      duration_ms: 802.445903
+      type: 'test'
+      ...
+# BIRLESIK-D-EIV {"tz":"Europe/Istanbul","duzen":"banka POS'u · tam (800) · borc-alacak","devir":"done","bag":{"iz":[{"id":"aentry-58240d83-0235-4c3b-ba71-820c9edf43b7","bag":"","run":"devir-2026-dc0959c9"}],"ref":[{"t":"account_entries","id":"aentry-58240d83-0235-4c3b-ba71-820c9edf43b7","field":"invoice_id","no":"FIS2026000000002","gun":"2026-12-30","hedef":"invoice-007b84bf-5ac3-4556-b3d9-06565ac48b6a","run":"devir-2026-dc0959c9"}]},"sonuc":{"acikFaturalar":[["FIS2026000000001","100,00 TL"]],"sira08":{"kalem":[["tahsilat","2027-01-08",20000],["belge","2027-01-25",10000]],"gecikmis":0},"sira20":{"kalem":[["tahsilat","2027-01-08",20000],["belge","2027-01-25",10000]],"gecikmis":20000},"bakiye":30000,"gecikmisKart":20000,"mutabakat":[]}}
+    # Subtest: devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle
+    ok 2 - devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle
+      ---
+      duration_ms: 1371.887239
+      type: 'test'
+      ...
+    # Subtest: yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil
+    ok 3 - yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil
+      ---
+      duration_ms: 0.448905
+      type: 'test'
+      ...
+    1..3
+ok 2 - (e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · banka POS'u · tam (800) · borc-alacak
+  ---
+  duration_ms: 2175.603243
+  type: 'suite'
+  ...
+# Subtest: (e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · banka POS'u · kısmi (500) · sadece-bakiye
+    # Subtest: devirsiz eş (Dönem Kilidi 31.12): elle yazılmış beklentiler (açık faturalar, borç sırası 08.01 / 20.01, bakiye, gecikmiş, Mutabakat yeşil)
+    ok 1 - devirsiz eş (Dönem Kilidi 31.12): elle yazılmış beklentiler (açık faturalar, borç sırası 08.01 / 20.01, bakiye, gecikmiş, Mutabakat yeşil)
+      ---
+      duration_ms: 550.038572
+      type: 'test'
+      ...
+# BIRLESIK-D-EIV {"tz":"Europe/Istanbul","duzen":"banka POS'u · kısmi (500) · sadece-bakiye","devir":"done","bag":{"iz":[{"id":"aentry-27f6e9da-eb86-4a95-8e10-fa0342d67634","bag":"","run":"devir-2026-f92f6df1"}],"ref":[{"t":"account_entries","id":"aentry-27f6e9da-eb86-4a95-8e10-fa0342d67634","field":"invoice_id","no":"FIS2026000000002","gun":"2026-12-30","hedef":"invoice-8d1792e4-4ca3-4cde-a94b-55ee2ce2fecb","run":"devir-2026-f92f6df1"}]},"sonuc":{"acikFaturalar":[["FIS2026000000002","300,00 TL"],["FIS2026000000001","100,00 TL"]],"sira08":{"kalem":[["belge","2026-12-30",30000],["tahsilat","2027-01-08",20000],["belge","2027-01-25",10000]],"gecikmis":30000},"sira20":{"kalem":[["belge","2026-12-30",30000],["tahsilat","2027-01-08",20000],["belge","2027-01-25",10000]],"gecikmis":50000},"bakiye":60000,"gecikmisKart":50000,"mutabakat":[]}}
+    # Subtest: devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle
+    ok 2 - devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle
+      ---
+      duration_ms: 1278.763042
+      type: 'test'
+      ...
+    # Subtest: yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil
+    ok 3 - yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil
+      ---
+      duration_ms: 0.346743
+      type: 'test'
+      ...
+    1..3
+ok 3 - (e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · banka POS'u · kısmi (500) · sadece-bakiye
+  ---
+  duration_ms: 1829.451349
+  type: 'suite'
+  ...
+# Subtest: (e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · ödeme kuruluşu · kısmi (500) · borc-alacak
+    # Subtest: devirsiz eş (Dönem Kilidi 31.12): elle yazılmış beklentiler (açık faturalar, borç sırası 08.01 / 20.01, bakiye, gecikmiş, Mutabakat yeşil)
+    ok 1 - devirsiz eş (Dönem Kilidi 31.12): elle yazılmış beklentiler (açık faturalar, borç sırası 08.01 / 20.01, bakiye, gecikmiş, Mutabakat yeşil)
+      ---
+      duration_ms: 631.91025
+      type: 'test'
+      ...
+# BIRLESIK-D-EIV {"tz":"Europe/Istanbul","duzen":"ödeme kuruluşu · kısmi (500) · borc-alacak","devir":"done","bag":{"iz":[{"id":"aentry-10bb47af-38cd-42a8-928a-35147dcb68f7","bag":"","run":"devir-2026-4341c24b"}],"ref":[{"t":"account_entries","id":"aentry-10bb47af-38cd-42a8-928a-35147dcb68f7","field":"invoice_id","no":"FIS2026000000002","gun":"2026-12-30","hedef":"invoice-fc787fc1-d0d2-4dad-b0d3-0d1c70c80bdd","run":"devir-2026-4341c24b"}]},"sonuc":{"acikFaturalar":[["FIS2026000000002","300,00 TL"],["FIS2026000000001","100,00 TL"]],"sira08":{"kalem":[["belge","2026-12-30",30000],["tahsilat","2027-01-08",20000],["belge","2027-01-25",10000]],"gecikmis":30000},"sira20":{"kalem":[["belge","2026-12-30",30000],["tahsilat","2027-01-08",20000],["belge","2027-01-25",10000]],"gecikmis":50000},"bakiye":60000,"gecikmisKart":50000,"mutabakat":[]}}
+    # Subtest: devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle
+    ok 2 - devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle
+      ---
+      duration_ms: 1298.092198
+      type: 'test'
+      ...
+    # Subtest: yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil
+    ok 3 - yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil
+      ---
+      duration_ms: 0.332232
+      type: 'test'
+      ...
+    1..3
+ok 4 - (e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · ödeme kuruluşu · kısmi (500) · borc-alacak
+  ---
+  duration_ms: 1930.71158
+  type: 'suite'
+  ...
+# Subtest: (e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · ödeme kuruluşu · tam (800) · sadece-bakiye
+    # Subtest: devirsiz eş (Dönem Kilidi 31.12): elle yazılmış beklentiler (açık faturalar, borç sırası 08.01 / 20.01, bakiye, gecikmiş, Mutabakat yeşil)
+    ok 1 - devirsiz eş (Dönem Kilidi 31.12): elle yazılmış beklentiler (açık faturalar, borç sırası 08.01 / 20.01, bakiye, gecikmiş, Mutabakat yeşil)
+      ---
+      duration_ms: 730.174273
+      type: 'test'
+      ...
+# BIRLESIK-D-EIV {"tz":"Europe/Istanbul","duzen":"ödeme kuruluşu · tam (800) · sadece-bakiye","devir":"done","bag":{"iz":[{"id":"aentry-fb1c5e7c-f187-4fdb-8bb2-0a1bbc4fe13a","bag":"","run":"devir-2026-14ed7bf9"}],"ref":[{"t":"account_entries","id":"aentry-fb1c5e7c-f187-4fdb-8bb2-0a1bbc4fe13a","field":"invoice_id","no":"FIS2026000000002","gun":"2026-12-30","hedef":"invoice-764d17a9-3060-4c62-8a0f-68ff9617b62f","run":"devir-2026-14ed7bf9"}]},"sonuc":{"acikFaturalar":[["FIS2026000000001","100,00 TL"]],"sira08":{"kalem":[["tahsilat","2027-01-08",20000],["belge","2027-01-25",10000]],"gecikmis":0},"sira20":{"kalem":[["tahsilat","2027-01-08",20000],["belge","2027-01-25",10000]],"gecikmis":20000},"bakiye":30000,"gecikmisKart":20000,"mutabakat":[]}}
+    # Subtest: devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle
+    ok 2 - devir 'done' (taban: 'Devir Denetimi Tutmadı' — invoice:offset); iz satırının bağı '' ve arşiv başvurusu F1'i (no + gün) gösterir, bu çalışmanın kimliğiyle
+      ---
+      duration_ms: 1282.52916
+      type: 'test'
+      ...
+    # Subtest: yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil
+    ok 3 - yeni yıl (iade + 20.01) devirli = devirsiz: açık faturalar, borç sırası, gecikmiş, bakiye, Mutabakat yeşil
+      ---
+      duration_ms: 0.289419
+      type: 'test'
+      ...
+    1..3
+ok 5 - (e)-iv — faturaya bağlı, K'de bekleyen POS tahsilatı: devir durmaz, devirli = devirsiz · ödeme kuruluşu · tam (800) · sadece-bakiye
+  ---
+  duration_ms: 2013.240879
+  type: 'suite'
+  ...
+# Subtest: (e)-iv — Devri Yenile (düzeltmesiz Bitir) → yeniden başlatma: iz bağının arşiv başvurusu yeni çalışmayla TEK; sayılar aynı → Devri Geri Al → eski yıl AYNEN
+    # Subtest: banka POS'u · kısmi (500) · borc-alacak
+    ok 1 - banka POS'u · kısmi (500) · borc-alacak
+      ---
+      duration_ms: 2878.779633
+      type: 'test'
+      ...
+    1..1
+ok 6 - (e)-iv — Devri Yenile (düzeltmesiz Bitir) → yeniden başlatma: iz bağının arşiv başvurusu yeni çalışmayla TEK; sayılar aynı → Devri Geri Al → eski yıl AYNEN
+  ---
+  duration_ms: 2879.049382
+  type: 'suite'
+  ...
+# Subtest: Birleşik D (1) — mahsuptan sonra değişmiş KDV ayı devri durdurur (S-DKD2-2 = A; olgu plan-reader'da)
+    # Subtest: bayat (Aralık mahsubundan sonra 28.12 satış 100 + 20): iki seçenekte DURDURUR, ileti dört alanlı; Geri Al + yeniden mahsup → durdurma kalkar, devir TAMAM
+    ok 1 - bayat (Aralık mahsubundan sonra 28.12 satış 100 + 20): iki seçenekte DURDURUR, ileti dört alanlı; Geri Al + yeniden mahsup → durdurma kalkar, devir TAMAM
+      ---
+      duration_ms: 3569.249819
+      type: 'test'
+      ...
+    # Subtest: alisiade (mahsuptan sonra Aralık alışının iadesi; KDV'si 391'e): DURDURUR — Hesaplanan 100 → 160
+    ok 2 - alisiade (mahsuptan sonra Aralık alışının iadesi; KDV'si 391'e): DURDURUR — Hesaplanan 100 → 160
+      ---
+      duration_ms: 637.407509
+      type: 'test'
+      ...
+    # Subtest: onceki (2025-12 mahsuptan sonra değişti): durdurmaz, UYARIR; devir TAMAM
+    ok 3 - onceki (2025-12 mahsuptan sonra değişti): durdurmaz, UYARIR; devir TAMAM
+      ---
+      duration_ms: 2322.594348
+      type: 'test'
+      ...
+    # Subtest: temiz (geç kayıt yok): ne durdurma ne uyarı; devir TAMAM
+    ok 4 - temiz (geç kayıt yok): ne durdurma ne uyarı; devir TAMAM
+      ---
+      duration_ms: 2689.322824
+      type: 'test'
+      ...
+    1..4
+ok 7 - Birleşik D (1) — mahsuptan sonra değişmiş KDV ayı devri durdurur (S-DKD2-2 = A; olgu plan-reader'da)
+  ---
+  duration_ms: 9219.933809
+  type: 'suite'
+  ...
+# BIRLESIK-D-KTAIADE devirsiz {"tz":"Europe/Istanbul","esi":{"satir":["16.12.2026 | FIS2026000000002 | Alacak (Alıştan İade) | İade Tedarikçisi Bir | 120,00 TL | 120,00 TL | 1–30 Gün","16.12.2026 | FIS2026000000003 | Alacak (Alıştan İade) | İade Tedarikçisi İki | 120,00 TL | 70,00 TL | 1–30 Gün","16.12.2026 | IAD2026000000001 | Borç (Satıştan İade) | İade Müşterisi | 120,00 TL | 120,00 TL | 1–30 Gün"],"ozet":[["Açık Alacak","190,00 TL"],["Açık Borç","120,00 TL"]],"kart":{"S1":[12000,12000],"S2":[7000,7000],"M":[-12000,0]},"genelBakis":[0,0,0,0],"yaslandirmaToplam":{"İade Tedarikçisi Bir":"120,00 TL","İade Tedarikçisi İki":"70,00 TL"},"yaslandirmaDilim":[["İade Tedarikçisi Bir","120,00 TL","0,00 TL"],["İade Tedarikçisi İki","70,00 TL","0,00 TL"]],"mutabakat":[]}}
+# Subtest: KTA-IADE (a)(c) — devirli Açık Faturalar'da K'de açık iade belgeleri (alıştan + satıştan), devirli = devirsiz
+    # Subtest: devirsiz eş: üç iade satırı, Açık Alacak 190 / Açık Borç 120; M bakiyesi −120, gecikmiş 0; Mutabakat yeşil
+    ok 1 - devirsiz eş: üç iade satırı, Açık Alacak 190 / Açık Borç 120; M bakiyesi −120, gecikmiş 0; Mutabakat yeşil
+      ---
+      duration_ms: 1097.862997
+      type: 'test'
+      ...
+# BIRLESIK-D-KTAIADE devirli {"tz":"Europe/Istanbul","option":"borc-alacak","kalem":[{"kind":"credit","amount":240,"note":"Devir — Alacak Toplamı","due":"","rol":""},{"kind":"debt","amount":240,"note":"Devir — Borç Toplamı","due":"","rol":""},{"kind":"credit","amount":120,"note":"Devir: IAD2026000000001 Satıştan İade (16.12.2026)","due":"2026-12-16","rol":"odeme"}],"yeni":{"satir":["16.12.2026 | FIS2026000000002 | Alacak (Alıştan İade) | İade Tedarikçisi Bir | 120,00 TL | 120,00 TL | 1–30 Gün","16.12.2026 | FIS2026000000003 | Alacak (Alıştan İade) | İade Tedarikçisi İki | 120,00 TL | 70,00 TL | 1–30 Gün","16.12.2026 | IAD2026000000001 | Borç (Satıştan İade) | İade Müşterisi | 120,00 TL | 120,00 TL | 1–30 Gün"],"ozet":[["Açık Alacak","190,00 TL"],["Açık Borç","120,00 TL"]],"kart":{"S1":[12000,12000],"S2":[7000,7000],"M":[-12000,0]},"genelBakis":[0,0,0,0],"yaslandirmaToplam":{"İade Tedarikçisi Bir":"120,00 TL","İade Tedarikçisi İki":"70,00 TL"},"yaslandirmaDilim":[["İade Tedarikçisi Bir","0,00 TL","120,00 TL"],["İade Tedarikçisi İki","0,00 TL","70,00 TL"]],"mutabakat":[]}}
+    # Subtest: borc-alacak: M'nin satıştan iadesi ayrı devir kalemi (alacak yönlü 120, ödeme rolü, vade 16.12); Açık Faturalar, kart, Genel Bakış, Mutabakat devirli = devirsiz
+    ok 2 - borc-alacak: M'nin satıştan iadesi ayrı devir kalemi (alacak yönlü 120, ödeme rolü, vade 16.12); Açık Faturalar, kart, Genel Bakış, Mutabakat devirli = devirsiz
+      ---
+      duration_ms: 1442.483953
+      type: 'test'
+      ...
+# BIRLESIK-D-KTAIADE devirli {"tz":"Europe/Istanbul","option":"sadece-bakiye","kalem":[{"kind":"credit","amount":120,"note":"Devir: IAD2026000000001 Satıştan İade (16.12.2026)","due":"2026-12-16","rol":"odeme"}],"yeni":{"satir":["16.12.2026 | FIS2026000000002 | Alacak (Alıştan İade) | İade Tedarikçisi Bir | 120,00 TL | 120,00 TL | 1–30 Gün","16.12.2026 | FIS2026000000003 | Alacak (Alıştan İade) | İade Tedarikçisi İki | 120,00 TL | 70,00 TL | 1–30 Gün","16.12.2026 | IAD2026000000001 | Borç (Satıştan İade) | İade Müşterisi | 120,00 TL | 120,00 TL | 1–30 Gün"],"ozet":[["Açık Alacak","190,00 TL"],["Açık Borç","120,00 TL"]],"kart":{"S1":[12000,12000],"S2":[7000,7000],"M":[-12000,0]},"genelBakis":[0,0,0,0],"yaslandirmaToplam":{"İade Tedarikçisi Bir":"120,00 TL","İade Tedarikçisi İki":"70,00 TL"},"yaslandirmaDilim":[["İade Tedarikçisi Bir","0,00 TL","120,00 TL"],["İade Tedarikçisi İki","0,00 TL","70,00 TL"]],"mutabakat":[]}}
+    # Subtest: sadece-bakiye: M'nin satıştan iadesi ayrı devir kalemi (alacak yönlü 120, ödeme rolü, vade 16.12); Açık Faturalar, kart, Genel Bakış, Mutabakat devirli = devirsiz
+    ok 3 - sadece-bakiye: M'nin satıştan iadesi ayrı devir kalemi (alacak yönlü 120, ödeme rolü, vade 16.12); Açık Faturalar, kart, Genel Bakış, Mutabakat devirli = devirsiz
+      ---
+      duration_ms: 1280.301949
+      type: 'test'
+      ...
+    1..3
+ok 8 - KTA-IADE (a)(c) — devirli Açık Faturalar'da K'de açık iade belgeleri (alıştan + satıştan), devirli = devirsiz
+  ---
+  duration_ms: 3821.852774
+  type: 'suite'
+  ...
+# Subtest: KTA-IADE (c) — iade K'de borç sırasında TÜKENMİŞSE (M'nin K'de açık 600'lük satışı) ayrı kalem YAZILMAZ: devirli = devirsiz (DERS 59 ikinci veri)
+    # Subtest: devirsiz eş: iade satırı yok; M satış Kalan 280 (600 − 120 − 200); Açık Alacak 470 / Açık Borç 0
+    ok 1 - devirsiz eş: iade satırı yok; M satış Kalan 280 (600 − 120 − 200); Açık Alacak 470 / Açık Borç 0
+      ---
+      duration_ms: 775.478149
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: M'de iade kalemi yok; özet, iade satırları, kart, Genel Bakış, Mutabakat devirli = devirsiz (satışın Fatura Tutarı devredilen tutar — önceden bilinen sınır, Kalan aynı)
+    ok 2 - borc-alacak: M'de iade kalemi yok; özet, iade satırları, kart, Genel Bakış, Mutabakat devirli = devirsiz (satışın Fatura Tutarı devredilen tutar — önceden bilinen sınır, Kalan aynı)
+      ---
+      duration_ms: 1349.229597
+      type: 'test'
+      ...
+    1..2
+ok 9 - KTA-IADE (c) — iade K'de borç sırasında TÜKENMİŞSE (M'nin K'de açık 600'lük satışı) ayrı kalem YAZILMAZ: devirli = devirsiz (DERS 59 ikinci veri)
+  ---
+  duration_ms: 2124.989076
+  type: 'suite'
+  ...
+# BIRLESIK-D-KTB devirsiz {"tz":"Europe/Istanbul","esi":{"basliklar":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"satir":{"Şüpheli Faturalı":["Şüpheli Faturalı","46","0,00 TL","0,00 TL","1.000,00 TL","0,00 TL","0,00 TL","","600,00 TL","1.000,00 TL","1.000,00 TL"],"Şüpheli Faturasız":["Şüpheli Faturasız","77","0,00 TL","0,00 TL","0,00 TL","1.000,00 TL","0,00 TL","1.000,00 TL","600,00 TL","1.000,00 TL","1.000,00 TL"]},"ozet":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","0,00 TL"],["31–60 gün","1.000,00 TL"],["61–90 gün","1.000,00 TL"],["90+ gün","0,00 TL"],["Toplam Gecikmiş","2.000,00 TL"],["Toplam","2.000,00 TL"],["Faturasız Alacak (dilimlere dahil)","1.000,00 TL"],["Şüpheli Alacak (dilimlere dahil)","1.200,00 TL"]],"kart":{"S1":[100000,40000],"S2":[100000,40000]}}}
+# Subtest: KTB (a) — şüpheli alacak devir satırı asıl günüyle yaşlanır: devirli Alacak Yaşlandırma = devirsiz (faturasız + faturalı şüpheli)
+    # Subtest: devirsiz eş: Şüpheli Faturasız 61–90 Gün 1.000 (hareket 20.10); Şüpheli Faturalı 31–60 Gün 1.000 (vade 20.11); şüpheli sütunu 600 / 600
+    ok 1 - devirsiz eş: Şüpheli Faturasız 61–90 Gün 1.000 (hareket 20.10); Şüpheli Faturalı 31–60 Gün 1.000 (vade 20.11); şüpheli sütunu 600 / 600
+      ---
+      duration_ms: 714.527066
+      type: 'test'
+      ...
+# BIRLESIK-D-KTB devirli {"tz":"Europe/Istanbul","option":"borc-alacak","got":{"basliklar":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"satir":{"Şüpheli Faturalı":["Şüpheli Faturalı","46","0,00 TL","0,00 TL","1.000,00 TL","0,00 TL","0,00 TL","600,00 TL","600,00 TL","1.000,00 TL","1.000,00 TL"],"Şüpheli Faturasız":["Şüpheli Faturasız","77","0,00 TL","0,00 TL","0,00 TL","1.000,00 TL","0,00 TL","1.000,00 TL","600,00 TL","1.000,00 TL","1.000,00 TL"]},"ozet":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","0,00 TL"],["31–60 gün","1.000,00 TL"],["61–90 gün","1.000,00 TL"],["90+ gün","0,00 TL"],["Toplam Gecikmiş","2.000,00 TL"],["Toplam","2.000,00 TL"],["Faturasız Alacak (dilimlere dahil)","1.600,00 TL"],["Şüpheli Alacak (dilimlere dahil)","1.200,00 TL"]],"kart":{"S1":[100000,40000],"S2":[100000,40000]},"supheli":[["S1","2027-01-01","2026-10-20",600],["S2","2027-01-01","2026-11-20",600]]}}
+    # Subtest: borc-alacak: şüpheli satırların vadesi borcun asıl günü (20.10 / 20.11 — kaydın ya da devrin günü değil); dilimler, özet ve kart devirli = devirsiz
+    ok 2 - borc-alacak: şüpheli satırların vadesi borcun asıl günü (20.10 / 20.11 — kaydın ya da devrin günü değil); dilimler, özet ve kart devirli = devirsiz
+      ---
+      duration_ms: 1116.944123
+      type: 'test'
+      ...
+# BIRLESIK-D-KTB devirli {"tz":"Europe/Istanbul","option":"sadece-bakiye","got":{"basliklar":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"satir":{"Şüpheli Faturalı":["Şüpheli Faturalı","46","0,00 TL","0,00 TL","1.000,00 TL","0,00 TL","0,00 TL","600,00 TL","600,00 TL","1.000,00 TL","1.000,00 TL"],"Şüpheli Faturasız":["Şüpheli Faturasız","77","0,00 TL","0,00 TL","0,00 TL","1.000,00 TL","0,00 TL","1.000,00 TL","600,00 TL","1.000,00 TL","1.000,00 TL"]},"ozet":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","0,00 TL"],["31–60 gün","1.000,00 TL"],["61–90 gün","1.000,00 TL"],["90+ gün","0,00 TL"],["Toplam Gecikmiş","2.000,00 TL"],["Toplam","2.000,00 TL"],["Faturasız Alacak (dilimlere dahil)","1.600,00 TL"],["Şüpheli Alacak (dilimlere dahil)","1.200,00 TL"]],"kart":{"S1":[100000,40000],"S2":[100000,40000]},"supheli":[["S1","2027-01-01","2026-10-20",600],["S2","2027-01-01","2026-11-20",600]]}}
+    # Subtest: sadece-bakiye: şüpheli satırların vadesi borcun asıl günü (20.10 / 20.11 — kaydın ya da devrin günü değil); dilimler, özet ve kart devirli = devirsiz
+    ok 3 - sadece-bakiye: şüpheli satırların vadesi borcun asıl günü (20.10 / 20.11 — kaydın ya da devrin günü değil); dilimler, özet ve kart devirli = devirsiz
+      ---
+      duration_ms: 1114.310937
+      type: 'test'
+      ...
+    1..3
+ok 10 - KTB (a) — şüpheli alacak devir satırı asıl günüyle yaşlanır: devirli Alacak Yaşlandırma = devirsiz (faturasız + faturalı şüpheli)
+  ---
+  duration_ms: 2947.032809
+  type: 'suite'
+  ...
+# BIRLESIK-D-KTB-IKI devirsiz {"tz":"Europe/Istanbul","esi":{"basliklar":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"satir":{"Şüpheli İki Kalem":["Şüpheli İki Kalem","138","0,00 TL","0,00 TL","1.000,00 TL","0,00 TL","1.000,00 TL","2.000,00 TL","1.500,00 TL","2.000,00 TL","2.000,00 TL"]},"ozet":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","0,00 TL"],["31–60 gün","1.000,00 TL"],["61–90 gün","0,00 TL"],["90+ gün","1.000,00 TL"],["Toplam Gecikmiş","2.000,00 TL"],["Toplam","2.000,00 TL"],["Faturasız Alacak (dilimlere dahil)","2.000,00 TL"],["Şüpheli Alacak (dilimlere dahil)","1.500,00 TL"]],"kart":{"S3":[200000,50000]}}}
+# Subtest: KTB (a) — şüpheli pay iki kalemde: şüpheli satırı en eski kalemin günüyle (BİLİNEN SINIR: dilimler arasında 500 kayar; toplamlar devirli = devirsiz)
+    # Subtest: devirsiz eş: Şüpheli İki Kalem 90+ 1.000, 31–60 1.000; şüpheli 1.500; kart 2.000 / gecikmiş 500
+    ok 1 - devirsiz eş: Şüpheli İki Kalem 90+ 1.000, 31–60 1.000; şüpheli 1.500; kart 2.000 / gecikmiş 500
+      ---
+      duration_ms: 493.675429
+      type: 'test'
+      ...
+# BIRLESIK-D-KTB-IKI devirli {"tz":"Europe/Istanbul","option":"borc-alacak","got":{"basliklar":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"satir":{"Şüpheli İki Kalem":["Şüpheli İki Kalem","138","0,00 TL","0,00 TL","500,00 TL","0,00 TL","1.500,00 TL","2.000,00 TL","1.500,00 TL","2.000,00 TL","2.000,00 TL"]},"ozet":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","0,00 TL"],["31–60 gün","500,00 TL"],["61–90 gün","0,00 TL"],["90+ gün","1.500,00 TL"],["Toplam Gecikmiş","2.000,00 TL"],["Toplam","2.000,00 TL"],["Faturasız Alacak (dilimlere dahil)","2.000,00 TL"],["Şüpheli Alacak (dilimlere dahil)","1.500,00 TL"]],"kart":{"S3":[200000,50000]},"supheli":[["S3","2027-01-01","2026-08-20",1500]]}}
+    # Subtest: borc-alacak: şüpheli satırının vadesi 20.08 (en eski kalem); 90+ 1.500, 31–60 500; Toplam / Toplam Gecikmiş / Şüpheli / kart devirli = devirsiz
+    ok 2 - borc-alacak: şüpheli satırının vadesi 20.08 (en eski kalem); 90+ 1.500, 31–60 500; Toplam / Toplam Gecikmiş / Şüpheli / kart devirli = devirsiz
+      ---
+      duration_ms: 1144.00369
+      type: 'test'
+      ...
+# BIRLESIK-D-KTB-IKI devirli {"tz":"Europe/Istanbul","option":"sadece-bakiye","got":{"basliklar":["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"],"satir":{"Şüpheli İki Kalem":["Şüpheli İki Kalem","138","0,00 TL","0,00 TL","500,00 TL","0,00 TL","1.500,00 TL","2.000,00 TL","1.500,00 TL","2.000,00 TL","2.000,00 TL"]},"ozet":[["Vadesi Gelmemiş","0,00 TL"],["1–30 gün","0,00 TL"],["31–60 gün","500,00 TL"],["61–90 gün","0,00 TL"],["90+ gün","1.500,00 TL"],["Toplam Gecikmiş","2.000,00 TL"],["Toplam","2.000,00 TL"],["Faturasız Alacak (dilimlere dahil)","2.000,00 TL"],["Şüpheli Alacak (dilimlere dahil)","1.500,00 TL"]],"kart":{"S3":[200000,50000]},"supheli":[["S3","2027-01-01","2026-08-20",1500]]}}
+    # Subtest: sadece-bakiye: şüpheli satırının vadesi 20.08 (en eski kalem); 90+ 1.500, 31–60 500; Toplam / Toplam Gecikmiş / Şüpheli / kart devirli = devirsiz
+    ok 3 - sadece-bakiye: şüpheli satırının vadesi 20.08 (en eski kalem); 90+ 1.500, 31–60 500; Toplam / Toplam Gecikmiş / Şüpheli / kart devirli = devirsiz
+      ---
+      duration_ms: 1169.099357
+      type: 'test'
+      ...
+    1..3
+ok 11 - KTB (a) — şüpheli pay iki kalemde: şüpheli satırı en eski kalemin günüyle (BİLİNEN SINIR: dilimler arasında 500 kayar; toplamlar devirli = devirsiz)
+  ---
+  duration_ms: 2807.100237
+  type: 'suite'
+  ...
+# Subtest: KTA-POS2 §19 (a) — devirli dosyada kısmen taşınmış POS satışının iptali reddedilir, sayılar değişmez (devirsiz eşle aynı; banka POS'u + ödeme kuruluşu)
+    # Subtest: ön koşul: K'de iki satış kısmi (ikişer taksit bankada, 400 / 500 bekliyor); devirli dosyaya yalnız bekleyen kısım taşındı
+    ok 1 - ön koşul: K'de iki satış kısmi (ikişer taksit bankada, 400 / 500 bekliyor); devirli dosyaya yalnız bekleyen kısım taşındı
+      ---
+      duration_ms: 92.428427
+      type: 'test'
+      ...
+# BIRLESIK-D-IPTAL devirsiz {"tz":"Europe/Istanbul","tries":{"Kuruluş POS":[409,"pos-settled",409,"period-locked"],"Ziraat POS":[409,"pos-settled",409,"period-locked"]}}
+    # Subtest: devirsiz eş (Dönem Kilidi 31.12): iki yol da 409 (bankaya geçti / kilitli dönem); sayılar değişmez
+    ok 2 - devirsiz eş (Dönem Kilidi 31.12): iki yol da 409 (bankaya geçti / kilitli dönem); sayılar değişmez
+      ---
+      duration_ms: 56.015716
+      type: 'test'
+      ...
+# BIRLESIK-D-IPTAL devirli {"tz":"Europe/Istanbul","option":"borc-alacak","tries":{"Kuruluş POS":[409,"pos-provision-expired",409,"devir-row"],"Ziraat POS":[409,"pos-provision-expired",409,"devir-row"]},"once":{"satis":[["Kuruluş POS","active",50000],["Ziraat POS","active",40000]],"hesap":{"102":173000,"108":88600},"bakiye":630000,"mutabakat":[]}}
+    # Subtest: borc-alacak: iki yol da 409 (provizyon süresi geçti / devir açılış satırı); bekleyen 400 / 500, cari bakiyesi, Ocak 102 / 108 / 653, Mutabakat değişmez
+    ok 3 - borc-alacak: iki yol da 409 (provizyon süresi geçti / devir açılış satırı); bekleyen 400 / 500, cari bakiyesi, Ocak 102 / 108 / 653, Mutabakat değişmez
+      ---
+      duration_ms: 66.896877
+      type: 'test'
+      ...
+# BIRLESIK-D-IPTAL devirli {"tz":"Europe/Istanbul","option":"sadece-bakiye","tries":{"Kuruluş POS":[409,"pos-provision-expired",409,"devir-row"],"Ziraat POS":[409,"pos-provision-expired",409,"devir-row"]},"once":{"satis":[["Kuruluş POS","active",50000],["Ziraat POS","active",40000]],"hesap":{"102":173000,"108":88600},"bakiye":630000,"mutabakat":[]}}
+    # Subtest: sadece-bakiye: iki yol da 409 (provizyon süresi geçti / devir açılış satırı); bekleyen 400 / 500, cari bakiyesi, Ocak 102 / 108 / 653, Mutabakat değişmez
+    ok 4 - sadece-bakiye: iki yol da 409 (provizyon süresi geçti / devir açılış satırı); bekleyen 400 / 500, cari bakiyesi, Ocak 102 / 108 / 653, Mutabakat değişmez
+      ---
+      duration_ms: 59.188677
+      type: 'test'
+      ...
+    # Subtest: karşı örnek (ret kilidin / devrin sonucudur): kilitsiz dosyada cari hareketini silmek Ziraat satışını iptal eder (yeniden planlama — 200)
+    ok 5 - karşı örnek (ret kilidin / devrin sonucudur): kilitsiz dosyada cari hareketini silmek Ziraat satışını iptal eder (yeniden planlama — 200)
+      ---
+      duration_ms: 42.975382
+      type: 'test'
+      ...
+    1..5
+ok 12 - KTA-POS2 §19 (a) — devirli dosyada kısmen taşınmış POS satışının iptali reddedilir, sayılar değişmez (devirsiz eşle aynı; banka POS'u + ödeme kuruluşu)
+  ---
+  duration_ms: 5688.774832
+  type: 'suite'
+  ...
+# KTAIADE-C-KALEM {"tz":"Europe/Istanbul","kalem":[{"cari":"account-3d497469-4a0c-4f0c-9e16-f10927cf3088","kind":"debt","amount":120,"note":"Devir: FIS2026000000002 Alıştan İade (16.12.2026)","due":"2026-12-16","rol":"odeme"},{"cari":"account-963d755d-f361-47e1-9356-013515de880a","kind":"debt","amount":120,"note":"Devir: FIS2026000000003 Alıştan İade (16.12.2026)","due":"2026-12-16","rol":"odeme"},{"cari":"account-a660a63c-dc58-475f-b3e2-0c2ceb1a82df","kind":"credit","amount":120,"note":"Devir: IAD2026000000001 Satıştan İade (16.12.2026)","due":"2026-12-16","rol":"odeme"}]}
+# KTAIADE-C {"tz":"Europe/Istanbul","out":{"devirsiz":{"iade":[{"number":"IAD2026000000001","side":"purchase","isReturn":true,"accountId":"M","dueDate":"2026-12-16","issueDate":"2026-12-16","payable":120,"open":120,"days":-20},{"number":"FIS2026000000002","side":"sale","isReturn":true,"accountId":"S1","dueDate":"2026-12-16","issueDate":"2026-12-16","payable":120,"open":120,"days":-20},{"number":"FIS2026000000003","side":"sale","isReturn":true,"accountId":"S2","dueDate":"2026-12-16","issueDate":"2026-12-16","payable":120,"open":70,"days":-20}],"varsayilan":0},"devirli":{"iade":[{"number":"IAD2026000000001","side":"purchase","isReturn":true,"accountId":"M","dueDate":"2026-12-16","issueDate":"2026-12-16","payable":120,"open":120,"days":-20},{"number":"FIS2026000000002","side":"sale","isReturn":true,"accountId":"S1","dueDate":"2026-12-16","issueDate":"2026-12-16","payable":120,"open":120,"days":-20},{"number":"FIS2026000000003","side":"sale","isReturn":true,"accountId":"S2","dueDate":"2026-12-16","issueDate":"2026-12-16","payable":120,"open":70,"days":-20}],"varsayilan":0}}}
+# Subtest: KTA-IADE (c) — D4a TUR 14 İş 3: devirli dosyada K'de açık iade belgesi (devir kalemi açıklaması + açık iade satırı, devirli = devirsiz)
+    # Subtest: devir planı açık alıştan ve satıştan iade kalemini belge numarası + türüyle yazar (tutar 120, rol ödeme, vade asıl gün)
+    ok 1 - devir planı açık alıştan ve satıştan iade kalemini belge numarası + türüyle yazar (tutar 120, rol ödeme, vade asıl gün)
+      ---
+      duration_ms: 1.506789
+      type: 'test'
+      ...
+    # Subtest: açık iade satırı (returns: true) devirli = devirsiz: S1 Kalan 120, S2 Kalan 70 (Ocak geri ödemesi 50), 'sale' tarafı (Açık Alacak); M (satıştan iade) devirlide 'sale' satırı VERMEZ
+    ok 2 - açık iade satırı (returns: true) devirli = devirsiz: S1 Kalan 120, S2 Kalan 70 (Ocak geri ödemesi 50), 'sale' tarafı (Açık Alacak); M (satıştan iade) devirlide 'sale' satırı VERMEZ
+      ---
+      duration_ms: 7.705756
+      type: 'test'
+      ...
+# KTAIADE-C-GENEL {"tz":"Europe/Istanbul","out":{"devirsiz":{"ozet":[0,0,0,0],"bakiye":[120,70,-120],"mutabakat":true,"kirmizi":[]},"devirli":{"ozet":[0,0,0,0],"bakiye":[120,70,-120],"mutabakat":true,"kirmizi":[]}}}
+    # Subtest: Genel Bakış (açık fatura özeti) devirli = devirsiz (iade okunmaz); carilerin bakiyesi ve Mutabakat iki dosyada aynı
+    ok 3 - Genel Bakış (açık fatura özeti) devirli = devirsiz (iade okunmaz); carilerin bakiyesi ve Mutabakat iki dosyada aynı
+      ---
+      duration_ms: 46.959029
+      type: 'test'
+      ...
+    1..3
+ok 13 - KTA-IADE (c) — D4a TUR 14 İş 3: devirli dosyada K'de açık iade belgesi (devir kalemi açıklaması + açık iade satırı, devirli = devirsiz)
+  ---
+  duration_ms: 2695.55999
+  type: 'suite'
+  ...
+# Subtest: KTB (d)(a) — v2.5.1'in GERÇEK verisinde devirli Alacak Yaşlandırma = devirsiz (iki seçenek)
+    # Subtest: ön koşul: devirsiz dosyada yaşlandırmada en az iki borçlu cari ve 90+ dışında dolu dilim var (veri boş değil)
+    ok 1 - ön koşul: devirsiz dosyada yaşlandırmada en az iki borçlu cari ve 90+ dışında dolu dilim var (veri boş değil)
+      ---
+      duration_ms: 18.826659
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: her carinin dilimleri ('Faturasız' dışında) ve özet devirli = devirsiz
+    ok 2 - borc-alacak: her carinin dilimleri ('Faturasız' dışında) ve özet devirli = devirsiz
+      ---
+      duration_ms: 14.032726
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: Nakit Akış Projeksiyonu — Cari görüntüleme yetkisi olmayan gözde cari satırları (kaynak dahil) devirli = devirsiz; yönetici gözünde gün / tutar / yön aynı
+    ok 3 - borc-alacak: Nakit Akış Projeksiyonu — Cari görüntüleme yetkisi olmayan gözde cari satırları (kaynak dahil) devirli = devirsiz; yönetici gözünde gün / tutar / yön aynı
+      ---
+      duration_ms: 196.545218
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: her carinin dilimleri ('Faturasız' dışında) ve özet devirli = devirsiz
+    ok 4 - sadece-bakiye: her carinin dilimleri ('Faturasız' dışında) ve özet devirli = devirsiz
+      ---
+      duration_ms: 10.762333
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: Nakit Akış Projeksiyonu — Cari görüntüleme yetkisi olmayan gözde cari satırları (kaynak dahil) devirli = devirsiz; yönetici gözünde gün / tutar / yön aynı
+    ok 5 - sadece-bakiye: Nakit Akış Projeksiyonu — Cari görüntüleme yetkisi olmayan gözde cari satırları (kaynak dahil) devirli = devirsiz; yönetici gözünde gün / tutar / yön aynı
+      ---
+      duration_ms: 184.494733
+      type: 'test'
+      ...
+    1..5
+ok 14 - KTB (d)(a) — v2.5.1'in GERÇEK verisinde devirli Alacak Yaşlandırma = devirsiz (iki seçenek)
+  ---
+  duration_ms: 4915.224607
+  type: 'suite'
+  ...
+# Subtest: KTB (d)(b) — Nakit Akış Projeksiyonu 'Faturasız Cari Alacağı' AYIRT EDİCİ veriyle devirli = devirsiz
+    # Subtest: devirsiz (kâhin: programın devirsiz sayısı + elle hesap): F1 satırları 28.12 / 700 ve 01.10 / 1.400 — satır ÇIKIYOR (ders 59 ön koşulu)
+    ok 1 - devirsiz (kâhin: programın devirsiz sayısı + elle hesap): F1 satırları 28.12 / 700 ve 01.10 / 1.400 — satır ÇIKIYOR (ders 59 ön koşulu)
+      ---
+      duration_ms: 113.5686
+      type: 'test'
+      ...
+    # Subtest: borc-alacak: 'Faturasız Cari Alacağı' satırları (cari, gün, tutar) devirli = devirsiz; yönetici gözüyle de satır kümesi aynı
+    ok 2 - borc-alacak: 'Faturasız Cari Alacağı' satırları (cari, gün, tutar) devirli = devirsiz; yönetici gözüyle de satır kümesi aynı
+      ---
+      duration_ms: 237.726863
+      type: 'test'
+      ...
+    # Subtest: sadece-bakiye: 'Faturasız Cari Alacağı' satırları (cari, gün, tutar) devirli = devirsiz; yönetici gözüyle de satır kümesi aynı
+    ok 3 - sadece-bakiye: 'Faturasız Cari Alacağı' satırları (cari, gün, tutar) devirli = devirsiz; yönetici gözüyle de satır kümesi aynı
+      ---
+      duration_ms: 203.235821
+      type: 'test'
+      ...
+    1..3
+ok 15 - KTB (d)(b) — Nakit Akış Projeksiyonu 'Faturasız Cari Alacağı' AYIRT EDİCİ veriyle devirli = devirsiz
+  ---
+  duration_ms: 5130.94739
+  type: 'suite'
+  ...
+1..15
+# tests 50
+# suites 15
+# pass 50
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 55023.074849
+
+[kanit] d-yeni-Europe_Istanbul: GEÇTİ · çıkış 0 · 50/50 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 8ac7a85 +1 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5

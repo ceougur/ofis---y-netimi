@@ -1,0 +1,32 @@
+{
+  "ad": "d-yeni-Europe_Istanbul",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/birlesik-d-eiv-pos-bag-252.test.mjs test/birlesik-d-kdv-olgu-252.test.mjs test/birlesik-d-ktaiade-252.test.mjs test/birlesik-d-ktb-supheli-252.test.mjs test/birlesik-d-pos-iptal-252.test.mjs test/devir-ktaiade-c-iade-kalemi.test.mjs test/devir-ktb-tur11-kabul.test.mjs test/banka-210-post-statik.test.mjs",
+  "commit": "8ac7a85e6532d6b3e267dd376f6b31b4d1c36629",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T21:53:06.999Z",
+  "sure_sn": 55.1,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 50,
+    "gecen": 50,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../ana-yedek/yedek-ana/d2/birlesik-d/kanit/2026-12-10/d-yeni-Europe_Istanbul.log",
+  "klasor": "/root/destek-ortam/ana-yk/d-uc",
+  "ham_cikti_sha256": "3eb682815ada5d29164595bb39a4a2107a80083cbc712994fc7726354eb2c215",
+  "ham_cikti_bayt": 38084
+}
