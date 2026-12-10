@@ -13,3 +13,5 @@
 03:33:16 BİTTİ yk-kc37-muh-mut-433-442-UTC çıkış 0
 03:33:18 BAŞLA yk-kc37-muh-uret-UTC (TZ=UTC) yük 2.60 2.55 2.11
 03:33:41 BİTTİ yk-kc37-muh-uret-UTC çıkış 1
+03:33:43 AĞAÇ: mutasyon sonrası 0 / üretim sonrası 0 değişik satır
+03:33:43 HEPSİ BİTTİ; yük 2.79 2.61 2.14 3/173 18452
