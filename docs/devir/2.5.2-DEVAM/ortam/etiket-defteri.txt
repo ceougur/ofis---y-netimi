@@ -37,3 +37,5 @@ t252-s7-c 3ce43bafa
 t252-s7-d c319431b4
 # t252-s7-oncesi = 7. adımın s7-d'ye giren çalışma dalı ucu (476cae1d2 = t252-s7-d'nin ikinci ebeveyni; yerel, 10.12 ~15:55; 7. adımın TEK dar kontrol farkının alt ucu — D BM-S7D; kopmada yoksa: git tag t252-s7-oncesi 476cae1d2)
 t252-s7-oncesi 476cae1d2
+# t252-b2 = 7244baf60 (birleşik ağaç) + merge --no-ff KC-39 a06d68e4d + cari koşucusu eşlemesi (ana yedek yedek-ana/d2/b2/kos-esleme.patch) + yapım listesi → BILINEN (yedek-ana/d2/b2/yapim-tasi.py <ağaç> yapim-sonra.json; yapim-sonra.json = ağaçta kos.mjs --yapim-asamasi-yaz çıktısı) — TEK commit (yerel, 10.12 ~22:58 UTC; D BM-B2); son aday tabanı
+t252-b2 04fa11d18
