@@ -1,0 +1,42 @@
+  ✓ ön koşul: devirsiz K'de 108 bakiyesi 1.180,00 — 1180
+  ✓ ön koşul: K'de bankaya geçmemiş 2 POS tahsilatı, POS Bekleyen (Net) 1.168,00
+  ✓ ön koşul: cari bakiyesi 3.800 (5.000 − 800 − 400) — 3800
+  ✓ Başlangıç: son işlem tarihi 31.12.2026
+  ✗ Ön Denetim: durduran neden yok (ekran 1 / API pos-bekleyen)
+  ✗ Ön Denetim'de 'Bankaya Geçmemiş POS Tahsilatı' cümlesi YOK
+  ✗ İleri açık
+  ✗ ön izleme planı: POS başına brüt / ≤K komisyonu ({})
+  [ekrandaki neden] Bankaya Geçmemiş POS Tahsilatı Var | Ne Oldu | Devir için son işlem tarihinde (31.12.2026) bankaya geçmemiş POS tahsilatı var: Ziraat POS 780,00 TL ve Kuruluş POS 400,00 TL. | Neden Duruyor | Bekleyen POS tahsilatının yeni yıla açılışı programın bu sürümünde henüz yazılamıyor; devredilirse bankaya geçiş yeni yılda yanlış bakiye üretir, bu yüzden devir duruyor. Verileriniz değişmedi. | Ne Yapmalı | Banka › POS'ta valörü 31.12.2026 ya da öncesi olan bütün POS tahsilatlarının bankaya geçişini işleyin. | Valörü 31.12.2026 tarihinden sonra olan (bankaya yeni yılda geçecek) tahsilat varsa bu sürümde devir yapılamaz; destek ekibine başvurun. | Bekleyen tahsilat kalmayınca Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın. | Nereye | Banka › POS
+  [ekrandaki neden] Önce Aralık Mahsubunu Yapın | Ne Oldu | Aralık 2026 KDV Mahsup Fişi yapılmamış. | Neden Önemli | Devirden sonra yalnız Devri Yenile ile yapılabilir; Aralık 2026 indirilecek ve hesaplanan KDV'si yeni yılın hiçbir mahsubuna girmez. | Ne Yapmalı | Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur ile Aralık mahsubunu yapın. | Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın. | Nereye | Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur
+  [ekrandaki neden] Program Yeniden Başlatılacak | Ne Oldu | İlk şirketin (001) devri programın yeniden başlatılmasını gerektirir. | Neden Önemli | Devir sırasında öbür kullanıcıların bağlantısı kesilir. | Ne Yapmalı | Devirden önce öbür kullanıcılara haber verin. | Nereye | Yönetim › Yıl Sonu Devri
+  [ekrandaki neden] Aralık Belgeleri Tamamlandı mı? | Ne Oldu | Son işlem tarihinin üzerinden 2 gün geçti. | Neden Önemli | Geç gelen Aralık belgesi devirden sonra yalnız Devri Yenile ile girilebilir. | Ne Yapmalı | Aralık faturalarının geldiğini ve Aralık beyannamesinin verildiğini denetleyin. | Nereye | Faturalar
+  ✗ beklenmeyen: page.click: Timeout 20000ms exceeded.
+Call log:
+[2m  - waiting for locator('#adm-devir [data-devir-ileri]')[22m
+[2m    - locator resolved to <button disabled type="submit" class="hof-button" data-devir-ileri="" aria-describedby="hof-devir-ileri-neden">İleri</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not enabled[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not enabled[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    39 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is not enabled[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+    at /dev/shm/ana-yk/ktax-eski/test/e2e/senaryo-kta-x-pos-devir-252.mjs:179:14
+
+senaryo-kta-x-pos-devir-252: 4 denetim geçti, 5 başarısız
+
+[kanit] başarısız testler (5):
+  ✖ Ön Denetim: durduran neden yok (ekran 1 / API pos-bekleyen)
+  ✖ Ön Denetim'de 'Bankaya Geçmemiş POS Tahsilatı' cümlesi YOK
+  ✖ İleri açık
+  ✖ ön izleme planı: POS başına brüt / ≤K komisyonu ({})
+  ✖ beklenmeyen: page.click: Timeout 20000ms exceeded.
+
+[kanit] yk-ktax-e2e-eski-UTC: BAŞARISIZ (çıkış 1; 5 başarısız, 0 iptal) · çıkış 1 · 4/9 geçti, 5 başarısız, 0 iptal, 0 atlanan · commit fdc1f9d +4 izlenmeyen · linux 6.18.44-fc-v1478 x64 · Node v22.23.5

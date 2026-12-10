@@ -19,3 +19,5 @@ Auto-merging server/routes/accounts.mjs
 03:21:52 BİTTİ yk-ktax-e2e-yeni-UTC çıkış 0
 03:21:54 BAŞLA yk-ktax-e2e-yeni-Europe_Istanbul (TZ=Europe/Istanbul) yük 0.56 0.54 1.55
 03:22:10 BİTTİ yk-ktax-e2e-yeni-Europe_Istanbul çıkış 0
+03:22:12 BAŞLA yk-ktax-e2e-eski-UTC (TZ=UTC) yük 1.07 0.67 1.57
+03:22:37 BİTTİ yk-ktax-e2e-eski-UTC çıkış 1
