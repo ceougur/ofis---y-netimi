@@ -21,9 +21,17 @@ after(async () => {
 });
 const open = { cash: [], cheques: [], endorse: [], rest: "open" };
 
-async function veri(api) {
+async function veri(api, { ikiKalem = false } = {}) {
   const ids = {};
   const cari = async name => (await must(name, api.post("/api/workspace/accounts", { name, type: "customer" }))).id;
+  if (ikiKalem) {
+    // Mutasyon m12'nin (en geç gün) gösterdiği EKSİK TEST: şüpheli pay iki kalemin üstüne düşüyor (1.000 20.08 + 1.000 20.11; şüpheli 1.500).
+    ids.S3 = await cari("Şüpheli İki Kalem");
+    await must("S3 Borç Yaz 1", api.post(`/api/workspace/accounts/${ids.S3}/entries`, { kind: "debt", amount: "1000", date: "2026-08-20", note: "Borç Dekontu", similarOk: true }));
+    await must("S3 Borç Yaz 2", api.post(`/api/workspace/accounts/${ids.S3}/entries`, { kind: "debt", amount: "1000", date: "2026-11-20", note: "Borç Dekontu 2", similarOk: true }));
+    await must("S3 şüpheli", api.post(`/api/workspace/accounts/${ids.S3}/doubtful`, { amount: "1500", date: "2026-12-10", reason: "lawsuit", note: "Dava" }));
+    return ids;
+  }
   ids.S1 = await cari("Şüpheli Faturasız");
   ids.S2 = await cari("Şüpheli Faturalı");
   await must("S1 Borç Yaz", api.post(`/api/workspace/accounts/${ids.S1}/entries`, { kind: "debt", amount: "1000", date: "2026-10-20", note: "Borç Dekontu", similarOk: true }));
@@ -32,33 +40,34 @@ async function veri(api) {
   await must("S2 şüpheli", api.post(`/api/workspace/accounts/${ids.S2}/doubtful`, { amount: "600", date: "2026-12-15", reason: "lawsuit", note: "Dava" }));
   return ids;
 }
+const ADLAR = { S1: "Şüpheli Faturasız", S2: "Şüpheli Faturalı", S3: "Şüpheli İki Kalem" };
 async function oku(side, ids) {
   const api = side.api;
   const ay = await must("Alacak Yaşlandırma", api.get("/api/workspace/report-center/alacak-yaslandirma"));
   const satir = Object.fromEntries(ay.rows.map(row => [row[0], row]));
   const kart = {};
-  for (const key of ["S1", "S2"]) {
+  for (const key of Object.keys(ids)) {
     const card = await must("kart", api.get(`/api/workspace/accounts/${ids[key]}`));
     kart[key] = [Math.round(Number(card.totals?.balance ?? card.balance) * 100), Math.round(Number(card.totals?.overdueDebt) * 100)];
   }
   return { basliklar: ay.headers, satir, ozet: ay.summary, kart };
 }
-async function devirsiz() {
+async function devirsiz(secim = {}) {
   const side = await boot({ now: NOW });
   tracked.push(side);
-  const ids = await veri(side.api);
+  const ids = await veri(side.api, secim);
   await must("Dönem Kilidi K", side.api.put("/api/admin/period-lock", { lockedUntil: "2026-12-31", force: true }));
   return oku(side, ids);
 }
-async function devirli(option) {
+async function devirli(option, secim = {}) {
   const first = await boot({ now: NOW });
   tracked.push(first);
-  const ids = await veri(first.api);
+  const ids = await veri(first.api, secim);
   const { job } = await takas(first.api, { option });
   assert.equal(job.state, "done", JSON.stringify(job.nedenler || job).slice(0, 800));
   const side = await restart(first, { now: NOW });
   tracked.push(side);
-  const supheli = side.server.app.store.all("SELECT account_id AS cari, date, due_date AS vade, amount FROM account_entries WHERE devir_run <> '' AND id LIKE 'devir-____-supheli-%' ORDER BY amount, due_date").map(row => [row.cari === ids.S1 ? "S1" : "S2", row.date, row.vade, row.amount]);
+  const supheli = side.server.app.store.all("SELECT account_id AS cari, date, due_date AS vade, amount FROM account_entries WHERE devir_run <> '' AND id LIKE 'devir-____-supheli-%' ORDER BY amount, due_date").map(row => [Object.keys(ids).find(key => ids[key] === row.cari), row.date, row.vade, row.amount]);
   return { ...(await oku(side, ids)), supheli };
 }
 // Dilim sütunları (başlık adıyla): elle yazılmış beklenti.
@@ -88,6 +97,34 @@ describe("KTB (a) — şüpheli alacak devir satırı asıl günüyle yaşlanır
       assert.deepEqual(cut(got)["Şüpheli Faturalı"], cut(esi)["Şüpheli Faturalı"]);
       const ozet = r => r.ozet.filter(([k]) => !k.startsWith("Faturasız Alacak"));
       assert.deepEqual(ozet(got), ozet(esi));
+      assert.deepEqual(got.kart, esi.kart);
+    });
+  }
+});
+
+// BİLİNEN SINIR (rapor: SONRAKİ SÜRÜME 2.5.3; mutasyon m12'nin gösterdiği eksik test): şüpheli pay İKİ kalemin üstüne düşüyorsa devir TEK şüpheli satırı (kayıt başına) EN ESKİ
+// kalemin günüyle yazar. Devirsiz: 90+ 1.000 (20.08) + 31–60 1.000 (20.11); devirli: 90+ 1.500 (şüpheli satırı 20.08) + 31–60 500 (kalan kalem 20.11) — Toplam, Toplam Gecikmiş,
+// Şüpheli sütunu, kart bakiyesi ve gecikmiş AYNI; dilimler arasında 500 kayar. Test bugünkü davranışı (en eski gün) ve aynı kalan sayıları tutar.
+// DERS 59: en geç günü (20.11) yazan kod → şüpheli satırının vadesi 2026-11-20 ve 90+ 0 — kırmızı; devir gününü yazan → 1–30 Gün — kırmızı; kayıt gününü (10.12) yazan → 1–30 — kırmızı.
+describe("KTB (a) — şüpheli pay iki kalemde: şüpheli satırı en eski kalemin günüyle (BİLİNEN SINIR: dilimler arasında 500 kayar; toplamlar devirli = devirsiz)", () => {
+  let esi;
+  it("devirsiz eş: Şüpheli İki Kalem 90+ 1.000, 31–60 1.000; şüpheli 1.500; kart 2.000 / gecikmiş 500", async () => {
+    esi = await devirsiz({ ikiKalem: true });
+    console.log(`BIRLESIK-D-KTB-IKI devirsiz ${JSON.stringify({ tz: process.env.TZ || "", esi })}`);
+    assert.equal(dilim(esi, ADLAR.S3, "90+ Gün"), "1.000,00 TL");
+    assert.equal(dilim(esi, ADLAR.S3, "31–60 Gün"), "1.000,00 TL");
+    assert.equal(dilim(esi, ADLAR.S3, "Şüpheli Alacak (dilimlere dahil)"), "1.500,00 TL");
+    assert.deepEqual(esi.kart.S3, [200000, 50000]);
+  });
+  for (const option of ["borc-alacak", "sadece-bakiye"]) {
+    it(`${option}: şüpheli satırının vadesi 20.08 (en eski kalem); 90+ 1.500, 31–60 500; Toplam / Toplam Gecikmiş / Şüpheli / kart devirli = devirsiz`, async () => {
+      assert.ok(esi, "devirsiz eş önce");
+      const got = await devirli(option, { ikiKalem: true });
+      console.log(`BIRLESIK-D-KTB-IKI devirli ${JSON.stringify({ tz: process.env.TZ || "", option, got })}`);
+      assert.deepEqual(got.supheli, [["S3", "2027-01-01", "2026-08-20", 1500]]);
+      assert.equal(dilim(got, ADLAR.S3, "90+ Gün"), "1.500,00 TL");
+      assert.equal(dilim(got, ADLAR.S3, "31–60 Gün"), "500,00 TL");
+      for (const col of ["Şüpheli Alacak (dilimlere dahil)", "Toplam Gecikmiş", "Toplam", "Vade Gecikme (Gün)"]) assert.equal(dilim(got, ADLAR.S3, col), dilim(esi, ADLAR.S3, col), col);
       assert.deepEqual(got.kart, esi.kart);
     });
   }
