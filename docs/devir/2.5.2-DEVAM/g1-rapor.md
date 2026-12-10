@@ -133,7 +133,20 @@ Eksik test sayılmaz; SONRAKİ SÜRÜME (2.5.1'E BIRAK kuralı — yaşayan muta
 Koşu koşu tablo hiz/hiz-tablo.txt (betik hiz-tablo.py). s1'de yeni koşular cari kartı / Cari Ekstre'de ~20 ms yavaş göründü; s2'de sıra ters çevrilince eski de aynı düzeye çıktı (118 / 117)
 — sıra / ısınma etkisi, kod etkisi değil. Değişen dal bu veride çalışmıyor (§9); yük 5 dk ortalaması 1,8–3,4 (başka ajanlar). Kötüleşme YOK.
 
-## 12. KÂHİN / SÜRÜCÜ — §15'e bakın
+## 12. KÂHİN / SÜRÜCÜ (taban kopyası ↔ sen; `kanit.mjs kos` ile; betik kahin.sh / kahin-hepsi.sh; kâhin dosyaları DEĞİŞMEDİ; ham kahin/)
+| komut | TZ | taban | sen | karşılaştırma |
+|---|---|---|---|---|
+| test:kahin-cari | UTC | 29.876 / 29.888 (12 başarısız) | 29.876 / 29.888 (12 başarısız) | başarısız liste AYNI, ham çıktı (süre / geçici yol hariç) 719 satır AYNI |
+| test:kahin-cari | İstanbul | aynı | aynı | AYNI |
+| test:kahin-defter | UTC | 187 / 187 GEÇTİ | 187 / 187 GEÇTİ | ham çıktı AYNI |
+| test:kahin-defter | İstanbul | 187 / 187 | 187 / 187 | AYNI |
+| test:surucu-muhasebe (iki TZ içinde) | UTC kabuk | 22.142 geçti, 494 başarısız, 432 atlanan | 22.146 geçti, **490** başarısız, 432 atlanan | yalnız s181a / s181b ayrışır (aşağıda) |
+| test:surucu-muhasebe | İstanbul kabuk | 22.142 / 494 | 22.146 / 490 | aynı ayrışma |
+Kâhin cari'nin 12 başarısızı (d81 kart gösterimi 9, d82 fazla ödeme taksitli fatura iadesi 3 — 'SINIF DIŞI' / 'YAPIM AŞAMASI KAPANDI') TABANDA da aynı: bu turun değil (KTA-2 / KC-38 ailesi).
+SÜRÜCÜ AYRIŞMASI — kodu görmeyen muhasebe kâhini sen'i DOĞRULUYOR: s181a (Excel kartları tek dosya, devirli) ve s181b (devirsiz), iki TZ, rapor mz31 (mizan, canlı dosya) satırı
+'cari C2': kâhin 2.400, taban 1.800 (SINIFLANMADI), sen 2.400 (AYNI) → 4 başarısız eksildi (2 senaryo × 2 TZ). Aynı raporun 519 (kâhin −2.400 / program 0) ve 602 (kâhin 0 / program
+−2.400) satırları taban = sen (SINIFLANMADI kalır — Ana Defter tarafı, bu turun kapsamı dışında; ayrıntı kahin/s181/fark-taban-sen.txt). Sürücünün öbür bütün satırları sırasız karşılaştırmada
+AYNI (surucu-fark-*.txt; s165-b16-kdv-sirayla-mahsup 'KOŞU HATASI' iki kodda da var — kâhin modelinin kendi hatası, bu turun değil).
 
 ## 13. KOMŞU (ders 10 / 58 / 60; sen kodu, dosya dosya `node --test`, yük kilidiyle; liste komsu-liste.py → komsu/komsu-*.txt; ham komsu/<parça>/)
 Liste (ders 10 taraması — değişen işlevleri ve okuyucularını kullanan / adı geçen testler): tarama 9, devir 136, kilit-dondurma 41, kural-farkı 17, hız eşdeğerlik 7, cari okuyucular 61,
