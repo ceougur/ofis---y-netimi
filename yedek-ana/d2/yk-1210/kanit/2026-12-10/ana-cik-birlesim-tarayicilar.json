@@ -1,0 +1,32 @@
+{
+  "ad": "ana-cik-birlesim-tarayicilar",
+  "komut": "node --test --test-reporter=tap test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/yazim-duzeni.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs test/edm-gercek-sozlesme.test.mjs",
+  "commit": "595a76c3d632e339dee9ef1aa01342934d21aff5",
+  "dal": "claude/epic-thompson-w0lc2l",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T03:09:12.153Z",
+  "sure_sn": 1.9,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 76,
+    "gecen": 76,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../root/destek-ortam/ana-yedek/yedek-ana/d2/yk-1210/kanit/2026-12-10/ana-cik-birlesim-tarayicilar.log",
+  "klasor": "/home/user/ofis---y-netimi",
+  "ham_cikti_sha256": "6587c2ba3b8eb448c0b9f5fcff227f616c44be461170c5cf64b8c8452d3a974f",
+  "ham_cikti_bayt": 22821
+}
