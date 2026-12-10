@@ -1,0 +1,40 @@
+From 83887143b60642cbfdac0b0780417a73f0b2cb9b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 10 Dec 2026 15:31:51 +0000
+Subject: [PATCH 2/3] =?UTF-8?q?s=C4=B1nama=20(yerel):=20cari=20k=C3=A2hin?=
+ =?UTF-8?q?=20ko=C5=9Fucusu=20=E2=80=94=20iade=20ad=C4=B1m=C4=B1n=C4=B1n?=
+ =?UTF-8?q?=20ayr=C4=B1=20kalemini=20kaydeder=20(S-KC37-1=20=3D=20B)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+İade carinin hareketlerine ayrı kalem yazdıysa (notu adımın kimliği) kimliği kaydedilir; kâhinin hareket / takvim / Vade Takip / projeksiyon okumaları bu kalemi bulur (önceden 'okunamadı'). Ayrı kalem yoksa hata yazılmaz.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01EhegDvmPQ9hx2ibfitm6og
+---
+ test/bagimsiz/cari/kos.mjs | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/test/bagimsiz/cari/kos.mjs b/test/bagimsiz/cari/kos.mjs
+index 8cd0cb48e..7cd712f0d 100644
+--- a/test/bagimsiz/cari/kos.mjs
++++ b/test/bagimsiz/cari/kos.mjs
+@@ -494,6 +494,14 @@ async function kos(senaryo) {
+           const r = await api("POST", `/api/workspace/bank/pos/sales/${sale.id}/refund`, { amount: tlMetin(kurusOf(a.tutar)), date: t, note: a.id });
+           durum(a, r);
+           nedenYaz(a, r);
++          // 2.5.2 7. adım (KC-38 birleşimi, ana oturum): iade carinin hareketlerine AYRI kalem yazdıysa (S-KC37-1 = B — kilitli dönem tahsilatının kilitten sonraki iadesi;
++          // notu adımın kimliği) kimliği kaydedilir → kâhinin `hareket:<iade>` / takvim / Vade Takip / projeksiyon okumaları bu kalemi bulur (önceden kaydedilmiyordu → "okunamadı").
++          // Ayrı kalem YOKSA (iade faturayı açtı) hata yazılmaz: kâhin o kalemi beklemiyorsa okuma yapılmaz, bekliyorsa fark "okunamadı" olarak kalır (ders 4).
++          if (r.status === 200 && h) {
++            const g = await api("GET", `/api/workspace/accounts/${ids.cari[h.cari]}`);
++            const e = (g.data?.entries || []).find(x => x.note === a.id);
++            if (e) ids.hareket[a.id] = { cari: h.cari, id: e.id };
++          }
+           break;
+         }
+         case "borc":
+-- 
+2.43.0
+

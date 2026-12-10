@@ -1,0 +1,251 @@
+From 2877b669a34f2f86d26573d0945bbf46e3a2ebba Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 10 Dec 2026 15:49:33 +0000
+Subject: [PATCH 3/3] =?UTF-8?q?s=C4=B1nama=20(yerel):=207.=20ad=C4=B1m=20y?=
+ =?UTF-8?q?ap=C4=B1m=20a=C5=9Famas=C4=B1=20listesi=20yeniden=20=C3=BCretil?=
+ =?UTF-8?q?di=20(620=20=E2=86=92=20622;=20BM-S7C-KAHIN)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+On kayıt kapandı (d77 Cari kâhini 36 ×2, d81 KTA-2 borç sırası ×8); on iki
+yeni kayıt üç pakette: ayrı POS iadesi kaleminin Kalan'ı (BM-KALEM-KALAN) ×4,
+d82 kilitsiz iade belgesi (KTA-2 gerilemesi, BM-D82) ×3, d81/d86/d87 kart
+gösterimi (KS38-3 yanıtına kadar) ×5. Elle etiketler korundu.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01EhegDvmPQ9hx2ibfitm6og
+---
+ test/bagimsiz/cari/YAPIM-ASAMASI.json | 151 +++++++++++++++-----------
+ test/bagimsiz/cari/kos.mjs            |   2 +-
+ 2 files changed, 86 insertions(+), 67 deletions(-)
+
+diff --git a/test/bagimsiz/cari/YAPIM-ASAMASI.json b/test/bagimsiz/cari/YAPIM-ASAMASI.json
+index 14cfcc7c3..88a3bc24d 100644
+--- a/test/bagimsiz/cari/YAPIM-ASAMASI.json
++++ b/test/bagimsiz/cari/YAPIM-ASAMASI.json
+@@ -21,6 +21,8 @@
+   "Cari kâhini 36",
+   "KTA-2 — S-K4B3-2 = B borç sırası (d81)",
+   "KC-38 — d81 kart gösterimi",
++  "Birleşik düzeltme turu — ayrı POS iadesi kaleminin Kalan'ı (BM-KALEM-KALAN)",
++  "Birleşik düzeltme turu — d82 kilitsiz iade belgesi (KTA-2 gerilemesi)",
+   "AYRIŞTIRILMADI"
+  ],
+  "kayitlar": [
+@@ -4372,116 +4374,133 @@
+   },
+   {
+    "senaryo": "d77-c5c-pos-iadesi-sus",
+-   "anahtar": "k1:projeksiyon:cari",
+-   "beklenen": 0,
+-   "program": 1,
++   "anahtar": "k1:hareket:i4:kalan",
++   "beklenen": 10000,
++   "program": "alan yok",
+    "sinif": "BULGU BAŞ MİMAR · SINIF DIŞI",
+-   "kural": "KS10 madde 11: Nakit Akış Projeksiyonu cari vadeli kalemleri KATAR (2.4.5 BİLİNEN SINIR kapandı) — kalem sayısı",
+-   "paket": "Cari kâhini 36",
+-   "not": "2.5.2 SE2 elle: KÂHİN SIZINTISI — §47 Y35-10 (c) kilitli tahsilatın kilitten sonraki POS iadesi kalemini (C4 'Cahit Kilitli POS', i4 100,00 TL) SUSTURUYOR ama genel sayaçları (takvim cari kalem sayısı, projeksiyon cari) 0 yazıyor; program S-KD3-1 = a ile AYRI kalem gösteriyor (1). Program kararla uyumlu — kâhin bakımına girdi (SUS'ta genel sayaç yazılmasın ya da S-KD3-1 = a kâhine yazılsın)"
++   "kural": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)",
++   "paket": "Birleşik düzeltme turu — ayrı POS iadesi kaleminin Kalan'ı (BM-KALEM-KALAN)",
++   "not": "BM-KALEM-KALAN (BAŞ MİMAR KARARI, görünüm): ayrı POS iadesi kaleminin cari hareketinde Kalan yok (program yalnız vadeli elle borç / alacakta veriyor); kalemin kalanı takvim / Vade Takip / projeksiyonda kâhinle aynı. Birleşik düzeltme turu. Otomatik etiket: AYRIŞTIRILMADI"
+   },
+   {
+-   "senaryo": "d77-c5c-pos-iadesi-sus",
+-   "anahtar": "k1:takvim:cariKalemSayisi",
++   "senaryo": "d81-c5c-s-k4b3-2-kilitsiz-iade-sonra-kilit",
++   "anahtar": "k1:kart:KS:odenen",
+    "beklenen": 0,
+-   "program": 1,
+-   "sinif": "BULGU BAŞ MİMAR · SINIF DIŞI",
+-   "kural": "K6.3 takvimdeki cari kalemlerinin sayısı",
+-   "paket": "Cari kâhini 36",
+-   "not": "2.5.2 SE2 elle: KÂHİN SIZINTISI — §47 Y35-10 (c) kilitli tahsilatın kilitten sonraki POS iadesi kalemini (C4 'Cahit Kilitli POS', i4 100,00 TL) SUSTURUYOR ama genel sayaçları (takvim cari kalem sayısı, projeksiyon cari) 0 yazıyor; program S-KD3-1 = a ile AYRI kalem gösteriyor (1). Program kararla uyumlu — kâhin bakımına girdi (SUS'ta genel sayaç yazılmasın ya da S-KD3-1 = a kâhine yazılsın)"
++   "program": 30000,
++   "sinif": "BULGU KULLANICI · SINIF DIŞI",
++   "kural": "C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50) · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c))",
++   "paket": "KC-38 — d81 kart gösterimi",
++   "not": "BM-S7C-KAHIN (3): kart Toplam / Ödenen gösterimi — program = 2.5.1 (600 / 300), kâhin Okuma 2 (300 / 0); kalan, gecikmiş, bakiye aynı; KS38-3 kullanıcıda (ders 43 / 40). Otomatik etiket: Ç7b"
+   },
+   {
+    "senaryo": "d81-c5c-s-k4b3-2-kilitsiz-iade-sonra-kilit",
+-   "anahtar": "k1:cari:S:gecikmis",
++   "anahtar": "k1:kart:KS:toplam",
+    "beklenen": 30000,
+-   "program": 0,
++   "program": 60000,
+    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
+-   "kural": "C16.4 B1 gecikmiş = Σ net kuyrukta vadesi < bugün olan açık borç yönlü kalemler — karşı yönlü kalemler kendi belge tarihinde netleşir (S92 A + (5) A), verilen avans ödeme gününün ertesinden (S93 A), Ödeme Sözü değiştirmez (S52 A), vadesiz kalem belge günü (S1 A)",
+-   "paket": "KTA-2 — S-K4B3-2 = B borç sırası (d81)",
+-   "not": "BM-KC37-D81 SONUÇ 1: program hatası — kilitsizken yazılmış iadeye borç sırasında S-KLDK-2 dalı; 2.5.1 = kâhin; KTA-2 (a) düzeltir. Otomatik etiket: Ç5-B tur 2"
++   "kural": "B1.3 kart tutarı = tablodaki kalan · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c))",
++   "paket": "KC-38 — d81 kart gösterimi",
++   "not": "BM-KC37-D81 SONUÇ 2: kâhin kalıntısı — 2.5.1 = bugün 600, kâhin 300 (kart toplamını küçültüyor); KC-38 iki önceden yazılmış metni okur (S-KLDK-2 BUGÜN cümlesi ↔ B seçeneği). Otomatik etiket: Ç7b"
+   },
+   {
+-   "senaryo": "d81-c5c-s-k4b3-2-kilitsiz-iade-sonra-kilit",
+-   "anahtar": "k1:fatura:SKF2:acik",
++   "senaryo": "d82-c5c-fazla-odeme-taksitli-fatura-iadesi",
++   "anahtar": "k1:fatura:SIP:acik",
+    "beklenen": 30000,
+    "program": 0,
+    "sinif": "İNCELE AJAN · SINIF DIŞI",
+    "kural": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) (ajan ayrıntısı: iade)",
+-   "paket": "KTA-2 — S-K4B3-2 = B borç sırası (d81)",
+-   "not": "BM-KC37-D81 SONUÇ 1: program hatası — kilitsizken yazılmış iadeye borç sırasında S-KLDK-2 dalı; 2.5.1 = kâhin; KTA-2 (a) düzeltir. Otomatik etiket: AYRIŞTIRILMADI"
++   "paket": "Birleşik düzeltme turu — d82 kilitsiz iade belgesi (KTA-2 gerilemesi)",
++   "not": "BM-D82: GERİLEME — KTA-2 birleşimi (5edca61e0) getirdi (ikiye bölme: taban / KTB 34 / 34, KTA-2 ve sonrası 31 / 34); kilitsiz yazılan iadenin belgesi açık görünmüyor. Birleşik düzeltme turu. Otomatik etiket: AYRIŞTIRILMADI"
+   },
+   {
+-   "senaryo": "d81-c5c-s-k4b3-2-kilitsiz-iade-sonra-kilit",
+-   "anahtar": "k1:fatura:SKF2:gosterilen",
++   "senaryo": "d82-c5c-fazla-odeme-taksitli-fatura-iadesi",
++   "anahtar": "k1:fatura:SIP:gosterilen",
+    "beklenen": 30000,
+    "program": 0,
+    "sinif": "İNCELE AJAN · 2.5.0 kararıyla değişen",
+    "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
+-   "paket": "KTA-2 — S-K4B3-2 = B borç sırası (d81)",
+-   "not": "BM-KC37-D81 SONUÇ 1: program hatası — kilitsizken yazılmış iadeye borç sırasında S-KLDK-2 dalı; 2.5.1 = kâhin; KTA-2 (a) düzeltir. Otomatik etiket: AYRIŞTIRILMADI"
++   "paket": "Birleşik düzeltme turu — d82 kilitsiz iade belgesi (KTA-2 gerilemesi)",
++   "not": "BM-D82: GERİLEME — KTA-2 birleşimi (5edca61e0) getirdi (ikiye bölme: taban / KTB 34 / 34, KTA-2 ve sonrası 31 / 34); kilitsiz yazılan iadenin belgesi açık görünmüyor. Birleşik düzeltme turu. Otomatik etiket: AYRIŞTIRILMADI"
+   },
+   {
+-   "senaryo": "d81-c5c-s-k4b3-2-kilitsiz-iade-sonra-kilit",
+-   "anahtar": "k1:fatura:SKF2:liste:gosterilen",
++   "senaryo": "d82-c5c-fazla-odeme-taksitli-fatura-iadesi",
++   "anahtar": "k1:fatura:SIP:liste:gosterilen",
+    "beklenen": 30000,
+    "program": 0,
+    "sinif": "İNCELE AJAN · 2.5.0 kararıyla değişen",
+    "kural": "§35 Y23-4: kartın almadığı faturanın gösterilen açığı = kendi açığı",
+-   "paket": "KTA-2 — S-K4B3-2 = B borç sırası (d81)",
+-   "not": "BM-KC37-D81 SONUÇ 1: program hatası — kilitsizken yazılmış iadeye borç sırasında S-KLDK-2 dalı; 2.5.1 = kâhin; KTA-2 (a) düzeltir. Otomatik etiket: AYRIŞTIRILMADI"
++   "paket": "Birleşik düzeltme turu — d82 kilitsiz iade belgesi (KTA-2 gerilemesi)",
++   "not": "BM-D82: GERİLEME — KTA-2 birleşimi (5edca61e0) getirdi (ikiye bölme: taban / KTB 34 / 34, KTA-2 ve sonrası 31 / 34); kilitsiz yazılan iadenin belgesi açık görünmüyor. Birleşik düzeltme turu. Otomatik etiket: AYRIŞTIRILMADI"
+   },
+   {
+-   "senaryo": "d81-c5c-s-k4b3-2-kilitsiz-iade-sonra-kilit",
+-   "anahtar": "k1:fatura:SKF:acik",
+-   "beklenen": 30000,
+-   "program": 60000,
+-   "sinif": "İNCELE AJAN · SINIF DIŞI",
+-   "kural": "C13.4 TYK açık = tutar − bağlı − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde, S50 taksitler aynı kuyrukta) (ajan ayrıntısı: iade)",
+-   "paket": "KTA-2 — S-K4B3-2 = B borç sırası (d81)",
+-   "not": "BM-KC37-D81 SONUÇ 1: program hatası — kilitsizken yazılmış iadeye borç sırasında S-KLDK-2 dalı; 2.5.1 = kâhin; KTA-2 (a) düzeltir. Otomatik etiket: AYRIŞTIRILMADI"
++   "senaryo": "d83-c5c-s-kc37-1-pos-iade-ayri-kalem-08-01",
++   "anahtar": "k1:hareket:i1:kalan",
++   "beklenen": 20000,
++   "program": "alan yok",
++   "sinif": "BULGU BAŞ MİMAR · SINIF DIŞI",
++   "kural": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)",
++   "paket": "Birleşik düzeltme turu — ayrı POS iadesi kaleminin Kalan'ı (BM-KALEM-KALAN)",
++   "not": "BM-KALEM-KALAN (BAŞ MİMAR KARARI, görünüm): ayrı POS iadesi kaleminin cari hareketinde Kalan yok (program yalnız vadeli elle borç / alacakta veriyor); kalemin kalanı takvim / Vade Takip / projeksiyonda kâhinle aynı. Birleşik düzeltme turu. Otomatik etiket: AYRIŞTIRILMADI"
+   },
+   {
+-   "senaryo": "d81-c5c-s-k4b3-2-kilitsiz-iade-sonra-kilit",
+-   "anahtar": "k1:fatura:SKF:kartta",
+-   "beklenen": 30000,
+-   "program": 60000,
+-   "sinif": "BULGU BAŞ MİMAR · 2.5.0 kararıyla değişen",
+-   "kural": "§35 Y23-2 KAPSAM (b): gösterilen + kartların aldığı = kendi açık",
+-   "paket": "KTA-2 — S-K4B3-2 = B borç sırası (d81)",
+-   "not": "BM-KC37-D81 SONUÇ 1: program hatası — kilitsizken yazılmış iadeye borç sırasında S-KLDK-2 dalı; 2.5.1 = kâhin; KTA-2 (a) düzeltir. Otomatik etiket: AYRIŞTIRILMADI"
++   "senaryo": "d84-c5c-s-kc37-1-pos-iade-ayri-kalem-20-01",
++   "anahtar": "k1:hareket:i1:kalan",
++   "beklenen": 20000,
++   "program": "alan yok",
++   "sinif": "BULGU BAŞ MİMAR · SINIF DIŞI",
++   "kural": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)",
++   "paket": "Birleşik düzeltme turu — ayrı POS iadesi kaleminin Kalan'ı (BM-KALEM-KALAN)",
++   "not": "BM-KALEM-KALAN (BAŞ MİMAR KARARI, görünüm): ayrı POS iadesi kaleminin cari hareketinde Kalan yok (program yalnız vadeli elle borç / alacakta veriyor); kalemin kalanı takvim / Vade Takip / projeksiyonda kâhinle aynı. Birleşik düzeltme turu. Otomatik etiket: AYRIŞTIRILMADI"
+   },
+   {
+-   "senaryo": "d81-c5c-s-k4b3-2-kilitsiz-iade-sonra-kilit",
+-   "anahtar": "k1:kart:KS:kalan",
++   "senaryo": "d85-c5c-s-kc37-1-sus-kalanlar",
++   "anahtar": "k1:hareket:i3:kalan",
++   "beklenen": 10000,
++   "program": "alan yok",
++   "sinif": "BULGU BAŞ MİMAR · SINIF DIŞI",
++   "kural": "C13.4 TYK: Kalan = tutar − kuyruk dağıtımı (S2 vade sırası, (1) ödeme gününde açık borca, S50 taksitler aynı kuyrukta)",
++   "paket": "Birleşik düzeltme turu — ayrı POS iadesi kaleminin Kalan'ı (BM-KALEM-KALAN)",
++   "not": "BM-KALEM-KALAN (BAŞ MİMAR KARARI, görünüm): ayrı POS iadesi kaleminin cari hareketinde Kalan yok (program yalnız vadeli elle borç / alacakta veriyor); kalemin kalanı takvim / Vade Takip / projeksiyonda kâhinle aynı. Birleşik düzeltme turu. Otomatik etiket: AYRIŞTIRILMADI"
++  },
++  {
++   "senaryo": "d86-c5c-s-k4b3-2-kilitsiz-iade-15-03",
++   "anahtar": "k1:kart:KS:odenen",
++   "beklenen": 0,
++   "program": 30000,
++   "sinif": "BULGU KULLANICI · SINIF DIŞI",
++   "kural": "C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50) · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c))",
++   "paket": "KC-38 — d81 kart gösterimi",
++   "not": "BM-S7C-KAHIN (3): kart Toplam / Ödenen gösterimi — program = 2.5.1 (600 / 300), kâhin Okuma 2 (300 / 0); kalan, gecikmiş, bakiye aynı; KS38-3 kullanıcıda (ders 43 / 40). Otomatik etiket: Ç7b"
++  },
++  {
++   "senaryo": "d86-c5c-s-k4b3-2-kilitsiz-iade-15-03",
++   "anahtar": "k1:kart:KS:toplam",
+    "beklenen": 30000,
+    "program": 60000,
+    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
+-   "kural": "C13.4 · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c))",
+-   "paket": "KTA-2 — S-K4B3-2 = B borç sırası (d81)",
+-   "not": "BM-KC37-D81 SONUÇ 1: program hatası — kilitsizken yazılmış iadeye borç sırasında S-KLDK-2 dalı; 2.5.1 = kâhin; KTA-2 (a) düzeltir. Otomatik etiket: Ç7b"
++   "kural": "B1.3 kart tutarı = tablodaki kalan · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c))",
++   "paket": "KC-38 — d81 kart gösterimi",
++   "not": "BM-S7C-KAHIN (3): kart Toplam / Ödenen gösterimi — program = 2.5.1 (600 / 300), kâhin Okuma 2 (300 / 0); kalan, gecikmiş, bakiye aynı; KS38-3 kullanıcıda (ders 43 / 40). Otomatik etiket: Ç7b"
+   },
+   {
+-   "senaryo": "d81-c5c-s-k4b3-2-kilitsiz-iade-sonra-kilit",
++   "senaryo": "d87-c5c-s-k4b3-2-kilitsiz-iade-15-04",
++   "anahtar": "k1:kart:KS:odenen",
++   "beklenen": 0,
++   "program": 30000,
++   "sinif": "BULGU KULLANICI · SINIF DIŞI",
++   "kural": "C13.4 TYK: kart tahsilatı + kart seçilmeden alınan tahsilatın kuyruk payı (S50) · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c))",
++   "paket": "KC-38 — d81 kart gösterimi",
++   "not": "BM-S7C-KAHIN (3): kart Toplam / Ödenen gösterimi — program = 2.5.1 (600 / 300), kâhin Okuma 2 (300 / 0); kalan, gecikmiş, bakiye aynı; KS38-3 kullanıcıda (ders 43 / 40). Otomatik etiket: Ç7b"
++  },
++  {
++   "senaryo": "d87-c5c-s-k4b3-2-kilitsiz-iade-15-04",
+    "anahtar": "k1:kart:KS:toplam",
+    "beklenen": 30000,
+    "program": 60000,
+    "sinif": "BULGU KULLANICI · 2.5.0 kararıyla değişen",
+    "kural": "B1.3 kart tutarı = tablodaki kalan · §36 Y24-3 … Y24-7: kart iade / Düzenle ile küçüldü ((4) 2B-S3 = A — vadesi en önce gelen açık taksitten; S234 / S237 = A; iade iptalinde aynı taksitlere geri — KAPSAM (c))",
+    "paket": "KC-38 — d81 kart gösterimi",
+-   "not": "BM-KC37-D81 SONUÇ 2: kâhin kalıntısı — 2.5.1 = bugün 600, kâhin 300 (kart toplamını küçültüyor); KC-38 iki önceden yazılmış metni okur (S-KLDK-2 BUGÜN cümlesi ↔ B seçeneği). Otomatik etiket: Ç7b"
+-  },
+-  {
+-   "senaryo": "d81-c5c-s-k4b3-2-kilitsiz-iade-sonra-kilit",
+-   "anahtar": "k1:takvim:fatura:SKF2",
+-   "beklenen": {
+-    "amount": 30000,
+-    "direction": "in"
+-   },
+-   "program": "yok",
+-   "sinif": "İNCELE YAYGIN · 2.5.0 kararıyla değişen",
+-   "kural": "madde 4 'fatura kalemleri aynen': açık > 0 fatura kalemi (tutar = açık)",
+-   "paket": "KTA-2 — S-K4B3-2 = B borç sırası (d81)",
+-   "not": "BM-KC37-D81 SONUÇ 1: program hatası — kilitsizken yazılmış iadeye borç sırasında S-KLDK-2 dalı; 2.5.1 = kâhin; KTA-2 (a) düzeltir. Otomatik etiket: AYRIŞTIRILMADI"
++   "not": "BM-S7C-KAHIN (3): kart Toplam / Ödenen gösterimi — program = 2.5.1 (600 / 300), kâhin Okuma 2 (300 / 0); kalan, gecikmiş, bakiye aynı; KS38-3 kullanıcıda (ders 43 / 40). Otomatik etiket: Ç7b"
+   },
+   {
+    "senaryo": "gp01-c5c-gider-odemesi-temel",
+diff --git a/test/bagimsiz/cari/kos.mjs b/test/bagimsiz/cari/kos.mjs
+index 7cd712f0d..2aeb6f8dd 100644
+--- a/test/bagimsiz/cari/kos.mjs
++++ b/test/bagimsiz/cari/kos.mjs
+@@ -1349,7 +1349,7 @@ const YAPIM_UYGULANIR = !LEGACY && KURAL === "2.5.0";
+ const YAPIM_YAZ = argv.includes("--yapim-asamasi-yaz");
+ if (YAPIM_YAZ && !(YAPIM_UYGULANIR && VARSAYILAN)) throw new Error("--yapim-asamasi-yaz yalnız varsayılan koşuda (senaryo / tohum / --kural / --legacy verilmeden) çalışır");
+ const YAPIM_YOLU = process.env.KAHIN_YAPIM_ASAMASI || path.join(HERE, "YAPIM-ASAMASI.json"); // KAHIN_YAPIM_ASAMASI: yalnız mekanizmanın kendi denemesi için başka liste
+-const YAPIM_PAKETLER = ["Ç5-A", "Ç5-B tur 2", "Ç5-C", "eşleme", "Ç7b", "S255 izleyen tur 4", "Değersiz sınırı tur 2", "Kilit paketi", "Cari kâhini 34", "Mahsup Et sınırı (soru)", "Cari kâhini 35", "K1–K5 birleşik tur", "Gider Ödemesi (GÖ)", "KİLİT TUR 4b-2: S-KLDK-2", "KİLİT TUR 4b-2: S-K3-1", "Cari kâhini 36", "KTA-2 — S-K4B3-2 = B borç sırası (d81)", "KC-38 — d81 kart gösterimi", "AYRIŞTIRILMADI"]; // 2.5.2 KC-37 birleşimi (BM-KC37-D81): d81'in iki paketi — program hatası KTA-2'ye, kart toplamı kâhin kalıntısı KC-38'e; 2.5.2 birleşimi (2.5.1 BM-KS-1; "Cari kâhini 35" — BM-252-YA-2: SK-63 = C susması bakım 35'te; "K1–K5 birleşik tur" — 2.5.1 BM-KS-2: d71 taksit kartı Toplam / Ödenen kilit tur 2 kodunda da sürüyor): "Değersiz sınırı tur 2", "Kilit paketi", "Cari kâhini 34", "Mahsup Et sınırı (soru)" — sürücü eşlemesinin ayrım etiketleri (docs/kanit/2026-11-28/kseml-arac/etiketle.py); bakım 24: "Ç7b" — S234 / S237 kart küçülmesinin programda henüz yapılmayan kısmı (girdi §1 (e) / (f)); bakım 28: "S255 izleyen tur 4" — S255 = A'nın kodu (ayrı kod turu; görev metni)
++const YAPIM_PAKETLER = ["Ç5-A", "Ç5-B tur 2", "Ç5-C", "eşleme", "Ç7b", "S255 izleyen tur 4", "Değersiz sınırı tur 2", "Kilit paketi", "Cari kâhini 34", "Mahsup Et sınırı (soru)", "Cari kâhini 35", "K1–K5 birleşik tur", "Gider Ödemesi (GÖ)", "KİLİT TUR 4b-2: S-KLDK-2", "KİLİT TUR 4b-2: S-K3-1", "Cari kâhini 36", "KTA-2 — S-K4B3-2 = B borç sırası (d81)", "KC-38 — d81 kart gösterimi", "Birleşik düzeltme turu — ayrı POS iadesi kaleminin Kalan'ı (BM-KALEM-KALAN)", "Birleşik düzeltme turu — d82 kilitsiz iade belgesi (KTA-2 gerilemesi)", "AYRIŞTIRILMADI"]; // 2.5.2 7. adım (BM-S7C-KAHIN): ayrı POS iadesi kaleminin Kalan'ı ve d82 gerilemesi birleşik düzeltme turuna; 2.5.2 KC-37 birleşimi (BM-KC37-D81): d81'in iki paketi — program hatası KTA-2'ye, kart toplamı kâhin kalıntısı KC-38'e; 2.5.2 birleşimi (2.5.1 BM-KS-1; "Cari kâhini 35" — BM-252-YA-2: SK-63 = C susması bakım 35'te; "K1–K5 birleşik tur" — 2.5.1 BM-KS-2: d71 taksit kartı Toplam / Ödenen kilit tur 2 kodunda da sürüyor): "Değersiz sınırı tur 2", "Kilit paketi", "Cari kâhini 34", "Mahsup Et sınırı (soru)" — sürücü eşlemesinin ayrım etiketleri (docs/kanit/2026-11-28/kseml-arac/etiketle.py); bakım 24: "Ç7b" — S234 / S237 kart küçülmesinin programda henüz yapılmayan kısmı (girdi §1 (e) / (f)); bakım 28: "S255 izleyen tur 4" — S255 = A'nın kodu (ayrı kod turu; görev metni)
+ const OKUMA_ONEKI = "OKUMA HATASI: ";
+ const YAPIM_ALANLAR = ["senaryo", "anahtar", "beklenen", "program", "sinif", "kural", "paket"];
+ function yapimYukle() {
+-- 
+2.43.0
+
