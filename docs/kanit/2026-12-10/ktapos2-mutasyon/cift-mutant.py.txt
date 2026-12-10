@@ -1,0 +1,36 @@
+import os, subprocess, sys
+# KTA-POS2 — YAZICI mutantların doğrudan sınaması: mutant + programın kendi değişmez denetimi (kuru koşu / takas şartı / ön izleme) KAPALI → kabul testi koşar →
+# testin DOĞRUDAN assert'leri (iz rolü, Stok Listesi, Mutabakat, Ocak 108 …) mutantı yakalamalı. Dosyalar koşudan sonra geri yazılır.
+# Kullanım: python3 -I cift-mutant.py <kopya kökü> <TZ> <ad> <test adı deseni>
+root, tz, name, pattern = sys.argv[1:5]
+OFF = [
+    ("server/lib/devir/devir-worker.mjs", 'if (bozuk.length) throw stop("degismez", { degismezler: bozuk, sonuc });', 'if (false) throw stop("degismez", { degismezler: bozuk, sonuc });'),
+    ("server/lib/devir/preflight.mjs", "for (const invariant of plan?.degismezler || []) if (!invariant.ok) stop.push(", "for (const invariant of plan?.degismezler || []) if (false) stop.push("),
+    ("server/routes/devir.mjs", 'if (bekleyen.length) throw Object.assign(new Error("takas şartı: değişmez")', 'if (false) throw Object.assign(new Error("takas şartı: değişmez")'),
+]
+MUT = {
+    "M18-stok-izi-rolsuz": ("server/lib/devir/apply.mjs", "      n += changes(store.run(`UPDATE ${table} SET devir_run = ?2, devir_role = 'pos' WHERE date <= ?1 AND eve", "      n += changes(store.run(`UPDATE ${table} SET devir_run = ?2, devir_role = '' WHERE date <= ?1 AND eve"),
+    "YOK": None,
+}
+edits = list(OFF) + ([MUT[name]] if MUT[name] else [])
+saved = {}
+try:
+    for rel, old, new in edits:
+        path = os.path.join(root, rel)
+        src = saved.get(path) or open(path, encoding="utf8").read()
+        saved.setdefault(path, src)
+        cur = open(path, encoding="utf8").read()
+        assert cur.count(old) == 1, (rel, cur.count(old))
+        open(path, "w", encoding="utf8").write(cur.replace(old, new))
+    env = dict(os.environ, TZ=tz, HUKUK_LICENSE_URL="http://127.0.0.1:9", TMPDIR="/root/destek-ortam/ktapos2/tmp")
+    r = subprocess.run(["timeout", "-k", "5", "900", "bash", "/root/destek-ortam/yuk-kilit.sh", "node", "--disable-warning=ExperimentalWarning", "--test", "--test-name-pattern", pattern, "test/devir-ktapos2.test.mjs"], cwd=root, env=env, capture_output=True, text=True)
+    txt = r.stdout + r.stderr
+    stats = {p[1]: int(p[2]) for p in (l.split() for l in txt.splitlines()) if len(p) == 3 and p[0] == "#" and p[1] in ("tests", "pass", "fail", "cancelled")}
+    fails = [l.strip()[:200] for l in txt.splitlines() if l.lstrip().startswith("not ok")]
+    print(name, "çıkış", r.returncode, stats)
+    for f in fails[:12]:
+        print("  ", f)
+    open(f"/root/destek-ortam/ktapos2/mutasyon/cift-{name}-{tz.replace('/', '-')}.log", "w", encoding="utf8").write(txt)
+finally:
+    for path, src in saved.items():
+        open(path, "w", encoding="utf8").write(src)

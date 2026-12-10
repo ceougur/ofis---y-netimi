@@ -1,0 +1,31 @@
+import json, os, subprocess, sys, time
+# KTA-POS2 — kuru koşu denetimince öldürülen mutantlar için DOĞRUDAN sınama: mutant uygulanır → kaydedilmiş (doğru kodla üretilmiş) devirli dosya mutant kodla açılır
+# → okumalar beklenenle karşılaştırılır (test/ktapos2-dogrudan.tmp.mjs sina). Mutant listesi mutasyon.py'den okunur (aynı eşleşme metni).
+# Kullanım: python3 -I mutasyon-dogrudan.py <kopya kökü> <TZ> <kayıt klasörü> <çıktı.json> <mutant adları…>
+root, tz, saved, out = sys.argv[1:5]
+only = set(sys.argv[5:])
+text = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "mutasyon.py"), encoding="utf8").read()
+ns = {"sys": sys}
+exec(text[text.index("T_KABUL ="):text.index("results = []")], ns)
+results = []
+env = dict(os.environ, TZ=tz, HUKUK_LICENSE_URL="http://127.0.0.1:9", TMPDIR="/root/destek-ortam/ktapos2/tmp")
+for name, rel, old, new, _tests in ns["M"]:
+    if name not in only:
+        continue
+    path = f"{root}/{rel}"
+    src = open(path, encoding="utf8").read()
+    n = src.count(old)
+    if n != 1:
+        results.append({"mutant": name, "durum": f"UYGULANAMADI (eşleşme {n})"})
+        continue
+    open(path, "w", encoding="utf8").write(src.replace(old, new))
+    try:
+        t0 = time.time()
+        r = subprocess.run(["timeout", "-k", "5", "600", "bash", "/root/destek-ortam/yuk-kilit.sh", "node", "--disable-warning=ExperimentalWarning", "test/ktapos2-dogrudan.tmp.mjs", "sina", saved], cwd=root, env=env, capture_output=True, text=True)
+        txt = (r.stdout + r.stderr).strip()
+        durum = "ÖLDÜ (doğrudan)" if r.returncode == 1 and txt.count("FARK ") else ("YAŞADI (doğrudan)" if r.returncode == 0 else f"BELİRSİZ (çıkış {r.returncode})")
+        results.append({"mutant": name, "dosya": rel, "cikis": r.returncode, "durum": durum, "cikti": txt[-1500:], "sn": round(time.time() - t0)})
+        print(name, durum, txt[-400:].replace("\n", " ⏎ "), flush=True)
+    finally:
+        open(path, "w", encoding="utf8").write(src)
+json.dump(results, open(out, "w"), ensure_ascii=False, indent=1)

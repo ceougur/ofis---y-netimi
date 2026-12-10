@@ -4,7 +4,7 @@ Yazan: KTA-POS2 kod ajanı (taban `t252-ktapos2-taban` a2564b477; yedek dalı `c
 tasarım notu `docs/devir/2.5.2-DEVAM/ktapos2-tasarim.md` (adım 0'da, koddan ÖNCE). Bu rapor adım adım yazılır ve her bölüm hemen commit edilir.
 Bu rapordaki sayılar AJANIN BİLDİRDİĞİDİR — ana oturum yeniden koşmadan kanıt değildir (ders 16).
 
-SÜREN KOŞU: mutasyon IST (A bitti, B sürüyor) — /root/destek-ortam/ktapos2/mut, çıktı /root/destek-ortam/ktapos2/mutasyon/mut-b-IST.*; kâhin cari UTC — /root/destek-ortam/ktapos2/kahin/cari-UTC.out. Kesilirse yalnız yarım parça yeniden koşulur.
+SÜREN KOŞU: kâhin cari UTC (taban + yeni yan yana) — /root/destek-ortam/ktapos2/kahin/cari-UTC.out. Kesilirse yalnız yarım parça yeniden koşulur.
 
 ## 1. DEĞİŞEN GÖZLENEBİLİR DAVRANIŞ (önce → sonra)
 
@@ -138,3 +138,121 @@ zararsız).
 | İzi Geri Al'da bırakan / yeniden devirde iki kez yazan | Geri Al sınaması | iz sayısı 0 / 2+3 ve Stok Listesi |
 | İzi düzenlenebilir bırakan | kilit sınaması | 409 yerine 200; satır tutarı 900 değişir |
 | Göçte NULL'a izin veren / varsayılanı farklı / tam dizin | göç sınaması | sütun tanımı ve dizin SQL'i |
+
+## 10. MUTANT TABLOSU (para çekirdeği; kanıt `docs/kanit/2026-12-10/ktapos2-mutasyon/`)
+
+Üç yol: (a) KABUL — mutant kopyada (`/root/destek-ortam/ktapos2/mut`) kabul testleri (`test/devir-ktapos2.test.mjs`, M11–M13 için `test/devir-ktapos.test.mjs` de);
+(b) DOĞRUDAN — kuru koşu / takas değişmezlerinin yakaladığı mutantlar (M01, M07–M09, M11, M18 kabulde `before` iptaliyle öldü) için, DOĞRU kodla devredilmiş dosya
+kaydedildi, mutant kodla AÇILIP okumalar karşılaştırıldı (`dogrudan.mjs` / `mutasyon-dogrudan.py`; mutantsız denetim iki TZ FARK YOK);
+(c) ÇİFT MUTANT — M18 için devrin kendi değişmez denetimleri (devir-worker / preflight / routes devir) KAPALIYKEN kabul (`cift-mutant.py`; mutantsız denetim 'YOK' 17 / 17 geçti).
+
+| Mutant | Dosya | Bozulan şey | Kabul UTC | Kabul IST | Doğrudan UTC / IST |
+| --- | --- | --- | --- | --- | --- |
+| M01 | routes/stock.mjs | Stok Listesi iz süzgeci yok | ÖLDÜ (ön izleme iptali 4/2/34) | ÖLDÜ | ÖLDÜ / ÖLDÜ (Stok Listesi Kağıt 12 / Toner 0, Stok Durumu, Kategori) |
+| M02 | stock-valuation.mjs | Stok Değerleme süzgeci yok | ÖLDÜ (4 başarısız) | ÖLDÜ | ÖLDÜ / ÖLDÜ (DSS 600 eksik) |
+| M03 | routes/report-center.mjs | Stok Özeti süzgeci yok | ÖLDÜ | ÖLDÜ | ÖLDÜ / ÖLDÜ |
+| M04 | routes/workspace.mjs | Kullanıcı Raporu tahsilatı izi sayar | ÖLDÜ | ÖLDÜ | ÖLDÜ / ÖLDÜ (1.400) |
+| M05 | routes/report-center.mjs | Kayıt Tahsilatları süzgeci yok | ÖLDÜ (2026 aralığı iddiası) | ÖLDÜ | YAŞADI / YAŞADI (doğrudan yalnız 2027 aralığını okur — kabul iddiası yakalıyor) |
+| M06 | routes/stock.mjs | stok kartı hareketleri izi gösterir | ÖLDÜ | ÖLDÜ | ÖLDÜ / ÖLDÜ (kart 0 / 12) |
+| M07 | integrity.mjs | Mutabakat stok miktarı izi sayar | ÖLDÜ (iptal) | ÖLDÜ | ÖLDÜ / ÖLDÜ (stock:qty kırmızı) |
+| M08 | bank/pos-commission.mjs | iz 519'a iki kez | ÖLDÜ (iptal) | ÖLDÜ | ÖLDÜ / ÖLDÜ (opening:519) |
+| M09 | routes/ledger.mjs | iz defterde iki kez | ÖLDÜ (iptal) | ÖLDÜ | ÖLDÜ / ÖLDÜ (gl:108, gl:336, ledger:rule-diff, bank:sub) |
+| M10 | devir/renew.mjs | Devri Yenile izi silmez | YAŞADI | YAŞADI (41/41 geçti) | — (EŞDEĞER, aşağıda) |
+| M11 | routes/ledger.mjs | ≤K komisyon ters satırı yok | ÖLDÜ (iptal) | ÖLDÜ | ÖLDÜ / ÖLDÜ (Ocak mizanı 108 alacağı, opening:519) |
+| M12 | bank/pos.mjs | iade tavanı taşınan kısım | ÖLDÜ (3) | ÖLDÜ | — |
+| M13 | bank/pos.mjs | ret iletisi taşınan kısmı yazar | ÖLDÜ (3) | ÖLDÜ | — |
+| M14 | bank/pos.mjs | (2b) yeni yıl iadesi yanlış taksite | ÖLDÜ (1) | ÖLDÜ | — |
+| M15 | devir/apply.mjs | (2b) eski iade payı yanlış | ÖLDÜ (3) | ÖLDÜ | — |
+| M16 | devir/plan-reader.mjs | Banka Fişi durdurmaz | ÖLDÜ (KTA-POS testi, 1) | ÖLDÜ | — |
+| M17 | routes/workspace.mjs | çalışma alanı kayıt tahsilatı izi gösterir | ÖLDÜ (4) | ÖLDÜ | ÖLDÜ / ÖLDÜ (kayıt durumu 2) |
+| M18 | devir/apply.mjs | stok izi rolsüz (iz miktar sayılır) | ÖLDÜ (devrin değişmezi "degismez": Toner açılışı 1.000 / 500) | ÖLDÜ | ÇİFT MUTANT (değişmezler kapalı) UTC / IST: 11 başarısız (Mutabakat, iz rolü, Ocak 108, stok tarafı, Kayıt Tahsilatları, kilit) |
+
+M10 EŞDEĞER (gerekçe, sınandı): Devri Yenile'nin düzeltmesiz Bitir'i bütün izleri yeni çalışmanın kimliğine taşır (`test/devir-ktapos2.test.mjs` "düzeltmesiz Bitir"); oturumda bekleyen
+POS'lu bir kayıt tahsilatı silinir / değiştirilirse Bitir `yenile:k-sonrasi` ile DURUR ("Düzeltme Yeni Yıla Dokunuyor", dört alan Türkçe; yeni yıl aynen — "oturumda bekleyen POS'lu
+DOSYA-K2 tahsilatı silinir" sınaması, kabul4 iki TZ). Bu yüzden silme satırının çalıştığı ve sonucu değiştirdiği bir yol yok; 'rolsüz silme' de eşdeğer (payments'ta 'pos' dışı devir
+satırı yok). Kalıcı sınama iki ucu da tutar.
+
+## 11. KÂHİN / SÜRÜCÜ (taban = `t252-ktapos2-taban` + kc38 kâhin bakımı; yeni = bu dal + kc38; kâhin DEĞİŞMEDİ; kanıt `docs/kanit/2026-12-10/ktapos2-kahin/`)
+
+| Koşu | TZ | Taban | Yeni | Fark |
+| --- | --- | --- | --- | --- |
+| test:kahin-defter | UTC | 187 denetim, 0 fark, 0 atlanan, 0 reddedilen, 0 yakalanmayan mutasyon, çıkış 0 | aynı | YOK |
+| test:kahin-defter | Europe/Istanbul | aynı | aynı | YOK |
+| test:kahin-cari | UTC | (sürüyor — KAHIN_CARI_UTC) | | |
+| test:kahin-cari | Europe/Istanbul | (sürüyor — KAHIN_CARI_IST) | | |
+| muhasebe sürücüsü | UTC + IST | (sürüyor — KAHIN_SURUCU) | | |
+
+## 12. KURU BİRLEŞİM (`git merge-tree --write-tree`, HEAD 0d447abd3 iken; sonraki commit'ler yalnız test + kanıt + rapor)
+
+| Hedef | Uç | Sonuç | Ortak dosya | Etkileşen testler (birleşik ağaç, iki TZ) |
+| --- | --- | --- | --- | --- |
+| claude/epic-thompson-w0lc2l | 995ad0e3d | ÇAKIŞMASIZ (ağaç 007d2875c) | yok (yalnız belgeler) | gerek yok |
+| origin/claude/ajan-252-ktaiade | b3f69c1e5 | ÇAKIŞMASIZ (ağaç 2a42f9cfe) | yok (onlar: hof-invoices.js, hof-ui.css, archive-invoices, open-items, plan.mjs, obligation-queue, invoices.mjs) | (sürüyor — KTAIADE_TEST) |
+| origin/claude/ajan-252-kc38 | bf0c05b44 | ÇAKIŞMASIZ (ağaç dfc231f01) | yok (yalnız test/bagimsiz) | §11 kâhin koşuları bu birleşik ağaçta |
+
+## 13. CI LİSTESİ
+
+- `test/devir-ktapos2.test.mjs`, `test/devir-ktapos2-goc.test.mjs` — `npm test` deseni (`test/**/*.test.mjs`) kendiliğinden alır; ci.yml'ye ek gerekmez.
+- Yeni uçtan uca senaryosu YOK (ekran değişmedi). KTA-POS'un `test/e2e/senaryo-ktapos-devir-252.mjs`'i (7. adımda ci.yml'ye girecek) bu turda §KOMŞU'da koşuldu.
+- Fikstür `test/fixtures/ktapos2-v251/` (sıkıştırılmış v2.5.1 dosyası + üretici `uret.mjs.txt`): platform taşınabilirlik taraması §KOMŞU'da.
+
+## 14. EKRAN GÖRÜNTÜLERİ
+
+Ekran DEĞİŞMEDİ: istemci dosyasına (hof-devir.js dahil) dokunulmadı; Devir Raporu'nun "Bekleyen POS" bölümü kaynak türüne bakmadan POS başına toplar (KTA-POS'un bölümü — yeni
+türler aynı satırlara girer). Bu yüzden yeni ekran görüntüsü / ders 57 stil denetimi yok; bölümün görünüşü KTA-POS e2e'sinde tutuluyor (§KOMŞU'da koşuldu).
+
+## 15. EKRAN YÜRÜYÜŞÜ İÇİN (ana oturum; kabul testinin dünyası, sahte saat 2027-01-05, K = 31.12.2026)
+
+1. Banka › POS Tanımları: Ziraat (banka POS'u; tek çekim %2,5, 3 taksit %3,5, 6 taksit %5) ve bir ödeme kuruluşu (komisyon 0) tanımlı.
+2. Kayıt (dosya) kartı › Tahsilat: 15.09.2026 1.800 TL, POS Ziraat, 6 taksit; 30.12.2026 500 TL ödeme kuruluşu. Stok › Satış: 15.10.2026 Toner 3 × 200 Ziraat 3 taksit;
+   30.12.2026 Toner 2 × 150 Ziraat tek çekim; 30.12.2026 Kağıt 4 × 80 ödeme kuruluşu.
+3. Banka › POS İşlemleri: ≤K valörlü taksitleri bankaya geçir (kayıt tahsilatının üç taksidi, Toner'in iki taksidi).
+4. Yönetim › Yıl Sonu Devri › Ön Denetim: POS için DURDURMA YOK (önce: "… bir kayıt (dosya) tahsilatı olarak alınmış; bu tür yeni yıla bu sürümde taşınamıyor …").
+5. Ön İzleme › Devir Raporu › Bekleyen POS: Ziraat brüt 1.400 / komisyon 59,50 / net 1.340,50, valör 04.01.2027–15.03.2027; Kuruluş 820 / 0 / 820; TOPLAM 2.220 / 59,50 / 2.160,50.
+6. Devri yap (iki seçenekten biri). Yeni yıl: Stok Listesi Toner 5 / 500 TL, Kağıt 16 / 800 TL (toplam 1.300); stok kartında Ocak'ta yalnız "Devir Açılışı"; Raporlar › Kayıt
+   Tahsilatları (2027) boş, (2026) boş — iz satırı görünmez; Kullanıcı Raporu Tahsilat 0; Ana Defter Ocak 108 borcu 2.220, 653 Ocak hareketi devirsizle aynı; Mutabakat yeşil.
+7. Banka › POS İşlemleri (yeni yıl): bekleyen taksitleri bankaya geçir → 108 sıfır, Mutabakat yeşil.
+8. (2b) / S-KTAPOS-1: 1.200 TL 3 taksitli cari POS tahsilatı, 05.12 iade 500 → devir DURMAZ; yeni yılda 600 iade kabul, ardından 200 iade → ileti AYNEN
+   "satış 1.200,00 TL, önceki iadeler 1.100,00 TL, bu iade 200,00 TL." (devirsiz dosyada aynı).
+9. Devri Yenile: oturumda bekleyen POS'lu 500 TL tahsilatı sil → Bitir DURUR, başlık "Düzeltme Yeni Yıla Dokunuyor", "31.12.2026 tarihinden sonra tarihli … kayıt eklendi,
+   değiştirildi ya da silindi" — dört alan (ne oldu / neden / ne yapmalı / nereye) Türkçe; yeni yıl değişmez. Düzeltmesiz Bitir → yeni yıl sayıları aynı.
+
+## 16. KILAVUZ ÖNERİSİ (KTA-POS §24'ün yeni hâli — kılavuza DOKUNULMADI)
+
+"Fatura peşini olarak, taksitli alınıp bir kısmı bankaya geçmiş, kayıt (dosya) tahsilatında ya da stok satışında alınmış POS tahsilatları da yeni yıla taşınır; bankaya
+geçmemiş kısım yeni yılın POS bakiyesinde görünür, bankaya geçince kapanır. Banka Fişi'nden yazılmış, Onarım Bekliyor durumundaki ya da asıl işlemi bulunamayan POS satırı varsa
+devir durur ve ekranda nedenini ve ne yapacağınızı yazar; valörü son işlem tarihinde ya da öncesindeyse Banka › POS'ta bankaya geçişini işlemek yeterlidir."
+
+## 17. KULLANICIYA SORULMALI
+
+YOK — bu turda yeni para / kapama kuralı çıkmadı (S-KTAPOS-1 = B, S-KTAPOS-2 = A, S-D4A11-2 = A yeterli).
+
+## 18. BAŞ MİMAR KARARI GEREKİYOR
+
+1. `server/lib/devir/devir-worker.mjs` görev metninin YAZAR listesinde adıyla yok: iki satır değişti — (a) kuru koşunun canlı K stok miktarı okuyucusuna rol süzgeci (OKUYUCU TABLOSU
+   satırı; yazılmasa önceki devrin stok izi miktar sayılır), (b) değişmez denetiminin 'yazılan satır' sayımına `payments` (kayıt tahsilatı izi artık devir_run taşır; yazılmasa
+   'tablo-sayilari' değişmezi devri durdurur). İkisi de devrin kendi değişmez düzeni; onay ya da geri alma kararı ana oturumda.
+2. `server/lib/profile.mjs` (kayıt tahsilatı sayımı, kayıt denetimi) — okuyucu tablosu satırı olarak süzüldü (OKUYUCU TABLOSU'nda).
+
+## 19. SONRAKİ DEVİR TURUNA
+
+- Stok Özeti ve Stok Değerleme'de devirli dosyada açılış "Giriş" / "Açılış" sütununda, devirsizde "Dönem Başı" / "DBS"de — devrin genel stok gösterimi (POS'tan bağımsız; toplam,
+  dönem sonu, maliyet aynı).
+- Devirli dosyada kısmen taşınmış satışın İPTALİ (void) devirsizden ayrışabilir — denenmedi.
+- `iletiler.mjs` POS_KISMI_NEDEN sözlüğünde kalkan üç nedenin (kayıt / stok / kısmi-iade) cümlesi kullanılmıyor — temizlik.
+- Kilit reddinde stok izi için "devir açılış satırıdır" cümlesi (iz açılış değil, bekleyen POS izi) — DÜŞÜK, ileti netleştirme.
+
+## 20. BİRLEŞİK SINAMADA KOŞULACAK (7. adım)
+
+- KTA-IADE ile: devirden sonra geçen yılın faturasına iade + bu turun POS izi aynı dosyada (birleşik ağaçta ayrı testleri yeşil — §12; birlikte senaryo yok).
+- KTA-2 / S-KC37-1 = B: yeni yılda POS iadesinde carinin açılan kalemi devirli = devirsiz — kayıt tahsilatı / stok satışı izli dosyada.
+- KTA-X / KTA-POS e2e'leri + bu turun kabulü birleşik dalda iki TZ.
+- kc38'in s187a/b (POS türleri devirli / devirsiz) ve s190 (POS geçmiş iade) senaryoları — §11'de birleşik ağaçta koşuldu.
+
+## 21. KÂHİN BAKIMINA GİRDİ (KTA-POS §23'ün uzantısı)
+
+- Kayıt (dosya) tahsilatından ve stok satışından alınmış, K'de bankaya geçmemiş POS tahsilatı yeni yıla cari tahsilatı gibi açılır: POS alt hesabı B brüt / A 519, ≤K komisyonun ters
+  satırı (ödeme kuruluşunda 0); kısmi kayıtta yalnız bekleyen taksitler.
+- Yeni yıl stok miktarı / değeri / maliyeti ve kayıt tahsilatı toplamları devirsizle aynıdır (eski yılın satışı yeni yılda ikinci kez görünmez).
+- Kendi ≤K iadesi olan kısmi POS kaydı devri durdurmaz; satış ve iadesi yalnız bekleyen taksitleriyle taşınır.
+- Yeni yılda kısmi taşınmış kayda iadenin üst sınırı kaydın bütünüdür; ret iletisi satışın bütününü ve bütün önceki iadeleri yazar (devirsizle aynı).

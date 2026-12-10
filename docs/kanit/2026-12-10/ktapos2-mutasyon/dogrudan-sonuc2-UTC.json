@@ -1,0 +1,10 @@
+[
+ {
+  "mutant": "M11-komisyon-ters-satiri-yok",
+  "dosya": "server/routes/ledger.mjs",
+  "cikis": 1,
+  "durum": "ÖLDÜ (doğrudan)",
+  "cikti": "FARK 2\nokuma.ocak: beklenen {\"102\":{\"borc\":280690,\"alacak\":0,\"bakiye\":280690},\"108\":{\"borc\":222000,\"alacak\":165000,\"bakiye\":57000},\"153\":{\"borc\":130000,\"alacak\":0,\"bakiye\":130000},\"320\":{\"borc\":2460,\"alacak\":0,\"bakiye\":2460},\"336\":{\"borc\":0,\"alacak\":230000,\"bakiye\":-230000},\"519\":{\"borc\":276100,\"alacak\":476100,\"bakiye\":-200000 · gelen {\"102\":{\"borc\":280690,\"alacak\":0,\"bakiye\":280690},\"108\":{\"borc\":222000,\"alacak\":159050,\"bakiye\":62950},\"153\":{\"borc\":130000,\"alacak\":0,\"bakiye\":130000},\"320\":{\"borc\":2460,\"alacak\":0,\"bakiye\":2460},\"336\":{\"borc\":0,\"alacak\":230000,\"bakiye\":-230000},\"519\":{\"borc\":270150,\"alacak\":476100,\"bakiye\":-205950\nmutabakatKirmizi: beklenen [] · gelen [\"ledger:rule-diff\",\"opening:519\"]",
+  "sn": 1
+ }
+]
