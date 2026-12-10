@@ -154,7 +154,9 @@ MUTANTLAR = [
      [('for y in (secim if secim is not None else self.acik("b")):\n                    if y["kart"] or kalan <= 0 or y.get("bekle"):',
        'for y in []:\n                    if y["kart"] or kalan <= 0 or y.get("bekle"):')]),
     ("N25 bağ, hedefin bağsız kapanmış kısmını geri almaz (karar (2))",
-     [('if x["tur"] != "kart_vazgec":                # 3. hedefin', 'if False:                # 3. hedefin')]),
+     # bakım 19 (İ19-6): iade bağında geri alma kart küçülmesinden önceye taşındı (ayir_once) — mutant iki yeri birlikte kapatır
+     [('if x["tur"] != "kart_vazgec" and not ayir_once:   # 3. hedefin', 'if False:   # 3. hedefin'),
+      ('if ayir_once:\n            self._ayir_iste(hed, x["kalan"], x["kaynak"], x)', 'if False:\n            self._ayir_iste(hed, x["kalan"], x["kaynak"], x)')]),
     # bakım 16: N27'nin eski hâli ("kısmi düşüşte de çakışma") S-YEN-1 = A ile KURAL oldu (İ16-11; tersi B148) — mutant yeni kuralın başka bir bozuluşuna yazıldı
     ("N27 M9 / İ16-11: çakışma yeni kalanla değil eski kalanla ölçülür",
      [("                if b and b > yk and (yk < ok or not yk):", "                if b and b > ok:")]),
@@ -631,8 +633,9 @@ MUTANTLAR = [
     ("B118f Ü6 güncelleme öncesi dönem yeni yönle (eski mahsubun tutarları yeni yönle)",
      [('        if d.guncelleme_bekliyor:\n            return True', '        if False:\n            return True')]),
     ("B118g Ü5 geçiş günü sonraki 2.5.0 kilidiyle ilerler",
-     [('        d.kilit = max(t, d.kilit) if d.kilit else t\n        d.degisti()',
-       '        d.kilit = max(t, d.kilit) if d.kilit else t\n        if d.gecis_gunu:\n            d.gecis_gunu = d.kilit\n        d.degisti()')]),
+     # bakım 19 (İ19-2): kilit_izi satırı araya girdi — parça ona göre (mutantın anlamı aynı)
+     [('        d.kilit = max(t, d.kilit) if d.kilit else t\n        d.kilit_izi',
+       '        d.kilit = max(t, d.kilit) if d.kilit else t\n        if d.gecis_gunu:\n            d.gecis_gunu = d.kilit\n        d.kilit_izi')]),
     ("B119 Ü8 KG-7 B: KDV İndirim Dönemi yok sayılır — hep belge ayı",
      [('ia = e.get("indirim_ayi") if (s["h"] == "191" and kg7 == "A") else None', 'ia = None')]),
     ("B119b Ü8 dönem belge ayından önce kabul",
@@ -876,7 +879,9 @@ MUTANTLAR = [
     ("B159 S-K4B4-1 = A: Düzenle iadenin kilit ölçüsünü düzenleme anına taşır (B okuması)",
      [("        self._s83_susma(d, k, dg)                    # S83 A dışı", "        k.kilit = d.kilit; self._s83_susma(d, k, dg)                    # S83 A dışı")]),
     ("B158 İ17-13: kilitli dönemdeki POS iadesinin susması bütün senaryoyu susturur",
-     [('                raise PosIadeSus(f"senaryo hatası: S-SUR-1 — POS iadesi ({m.kaynak}', '                raise AssertionError(f"senaryo hatası: S-SUR-1 — POS iadesi ({m.kaynak}')]),
+     # bakım 19 (İ19-1): bağsız / kartlı kol SUS'tan çıktı — eski parçanın raise'i yalnız "tahsilat hiçbir dosyada yok" (senaryo hatası) yoluna kaldı, mutant EŞDEĞER oldu
+     # (KC-39 tam mutasyonunda SAĞ KALDI). Parça, kalan canlı SUS'a (KS39-1 — İ19-2) taşındı: susma o carinin raporu yerine bütün senaryoyu düşürür → s193d kırmızı
+     [('                    raise PosIadeSus(f"senaryo hatası: KS39-1 — POS iadesi ({m.kaynak}', '                    raise AssertionError(f"senaryo hatası: KS39-1 — POS iadesi ({m.kaynak}')]),
 
     # ---------------------------------------------------------------------------------------------- kâhin bakımı 18 / K-D 6 (README İ18-1 … İ18-6; her yeni kuralın tersi)
     ("B160 İ18-1 (a) S-KC37-1 = A okuması: kilitli / devredilmiş dönemde faturaya bağlı POS tahsilatının iadesi kapanışı değiştirir (bugünkü SUS'a döner)",
@@ -914,6 +919,26 @@ MUTANTLAR = [
      [('        if fs and any(x.tur == "alis_iade_faturasi"', '        if False and any(x.tur == "alis_iade_faturasi"')]),
     ("B172 İ18-1 (c): devirli dosyada arşivdeki tahsilat / iadeler POS iadesi aşımına sayılmaz",
      [("            for x in [a for a, _ in d.st21.values()] + [d]:", "            for x in [d]:")]),
+    # ---------------------------------------------------------------------------------------------- kâhin bakımı 19 / K-D 7 (README İ19-1 … İ19-7; her yeni / değişen kuralın tersi)
+    ("B173 İ19-1 KS38-1 = B okuması: kilitli dönemdeki BAĞSIZ / kartlı POS tahsilatının iadesi kapanışı geri açar (tahsilat kalemi azalır)",
+     [("            if tk is None or (L is not None and tk.tarih <= L < m.tarih):\n                ta = tk",
+       '            if tk is None or (L is not None and tk.tarih <= L < m.tarih and tk.v.get("fatura")):\n                ta = tk')]),
+    ("B174 İ19-2 KS38-2 = A okuması: POS iadesinin kilit ölçüsü yalnız yazılış kilidi (kilit kalkınca / geri alınınca ayrı kalem KALIR)",
+     [("            L = self.etkin_kilit(m.kaynak)\n            tk = self.kaynaklar.get(pk)",
+       "            L = self.kaynaklar[m.kaynak].kilit if m.kaynak in self.kaynaklar else self.etkin_kilit(m.kaynak)\n            tk = self.kaynaklar.get(pk)")]),
+    ("B175 İ19-2 KS39-1 SUS yok: kilit geri alınıp yeniden tahsilatı kapsayınca ayrı kalem değerle döner (`min`)",
+     [("                if tk is not None and ik_ is not None and any(", "                if False and tk is not None and ik_ is not None and any(")]),
+    ("B176 İ19-3 S-KTAPOS-1 = A okuması: devirli dosyada POS iadesinin sınırı yalnız devirle taşınan (bankaya geçmemiş) kısım",
+     [('            if tk is not None and onceki + v["tutar"] > tk.v["tutar"]:',
+       '            if tk is not None and onceki + v["tutar"] > (tk.v["tutar"] if tk.id in d.kaynaklar or (tk.v.get("valor") or tk.tarih) > max(K_ for _, K_ in d.st21.values()) else 0):')]),
+    ("B177 İ19-4: bankaya geçmiş kayıt / stok kaynaklı POS tahsilatı da devirde bekleyen POS açılışına girer",
+     [('            if it.get("gecersiz") or it["valor"] <= K:\n                continue\n            tutar = it["brut"]',
+       '            if it.get("gecersiz") or (it["valor"] <= K and not (arsiv.kaynaklar.get(kid) and arsiv.kaynaklar[kid].v.get("kaynak"))):\n                continue\n'
+       '            tutar = it["brut"]')]),
+    ("B178 İ19-6 KS38-3 = B okuması (bakım 18 sırası): kilitsiz iade önce kartı küçültür, sonra hedefin bağsız kapanmış kısmını geri alır",
+     [('        ayir_once = x["tur"] == "iade"', "        ayir_once = False")]),
+    ("B179 İ19-7 / İ17-7: K'de açık satıştan iade belgesi devirde net satıra katılır (kendi kalemiyle geçmez)",
+     [('        elif o["taraf"] == "b" or o["tur"] in ("fatura", "iade"):', '        elif o["taraf"] == "b" or o["tur"] == "fatura":')]),
 ]
 
 

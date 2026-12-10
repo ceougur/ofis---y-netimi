@@ -1701,11 +1701,13 @@ class BakimKD3(unittest.TestCase):
         # bakım 17 (README İ17-13): SUS DARALDI — senaryo bütünüyle değil, o carinin kalem raporu susar (`susmalar` kural KD3-1a, rapor None); defter karşılaştırılır
         # bakım 18 (README İ18-1; S-KC37-1 = B, KULLANICI 10.12): SUS yalnız BAĞSIZ (ve taksit kartlı) tahsilatta kalır (KULLANICIYA SORULMALI KS38-1); faturaya BAĞLI tahsilatın
         # iadesi SUS'tan ÇIKTI — fatura kapalı kalır, iade tutarında AYRI borç kalemi (vadesi iade günü). Eski beklenti (bakım 17): bağlı POS'ta da `g` None + KD3-1a susması.
+        # bakım 19 (README İ19-1; KULLANICI KS38-1 = A): BAĞSIZ tahsilatta da SUS KALKTI — ELLE: F1 500 bağsız POS 500 ile 28.12'de kapandı (≤ L); 02.01 iade 10 → kapanış
+        # değişmez, ayrı kalem odeme:PI0 10 (vade 02.01) → 03.01 gecikmiş 1000, susma yok. Eski beklenti (bakım 17 / 18): `g` None + KD3-1a susması.
         bagsiz = [self.POS[0], o("tahsilat", "2026-12-28", id="P1", cari="C1", yol="pos", pos="POS1", tutar=50000, valor="2027-01-04")]
         for ara in ([o("donem_kilitle", tarih="2026-12-31")], [o("devir", K="2026-12-31", bugun="2027-01-02")]):
-            _, r = self.model(bagsiz + ara + [o("pos_iade", "2027-01-02", tahsilat="P1", cari="C1", tutar=1000), E.R("g", "gecikmis", cari="C1", tarih="2027-01-03")])
-            self.assertIsNone(r["raporlar"]["g"])
-            self.assertIn(("KD3-1a", "C1", "g"), [(x.get("kural"), x.get("cari"), x.get("rapor")) for x in r.get("susmalar", [])])
+            _, r = self.model(bagsiz + ara + [o("pos_iade", "2027-01-02", id="PI0", tahsilat="P1", cari="C1", tutar=1000), E.R("g", "gecikmis", cari="C1", tarih="2027-01-03")])
+            self.assertEqual(r["raporlar"]["g"]["detay"], [{"kalem": "odeme:PI0", "vade": "2027-01-02", "kalan": 1000}])
+            self.assertEqual(r.get("susmalar", []), [])
             # BAĞLI (F1): ELLE — F1 POS'la 28.12'de kapandı (≤ L); 02.01 iade 10 → F1 kapalı, ayrı kalem odeme:PI1 10 (vade 02.01) → 03.01 gecikmiş 1000, susma yok
             _, r = self.model(self.POS + ara + [o("pos_iade", "2027-01-02", id="PI1", tahsilat="P1", cari="C1", tutar=1000),
                                                 E.R("g", "gecikmis", cari="C1", tarih="2027-01-03")])

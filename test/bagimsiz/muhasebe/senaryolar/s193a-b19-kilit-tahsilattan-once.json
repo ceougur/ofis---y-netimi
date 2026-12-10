@@ -1,0 +1,156 @@
+{
+ "aciklama": "Bakım 19 İ19-2 (a): POS iadesinden sonra kilit tahsilattan önceye alınır — ayrı kalem kalkar, iade faturayı kendi vadesiyle açar.",
+ "ad": "s193a-b19-kilit-tahsilattan-once",
+ "bankalar": {
+  "B1": {
+   "ad": "Ziraat Vadesiz"
+  },
+  "B2": {
+   "ad": "İş Bankası Ticari"
+  }
+ },
+ "cariler": {
+  "C1": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C2": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C3": {
+   "ad": "Kaya Market",
+   "tur": "musteri"
+  },
+  "D1": {
+   "ad": "Ali Veli",
+   "tur": "diger"
+  },
+  "T1": {
+   "ad": "Demir Ltd",
+   "tur": "tedarikci"
+  },
+  "T2": {
+   "ad": "Ofis Kira",
+   "tur": "tedarikci"
+  }
+ },
+ "dallar": [],
+ "defter_turu": "bilanco",
+ "dil": "muhasebe-kahin/1",
+ "elle": {
+  "A": {
+   "af": [
+    {
+     "fatura": "F2",
+     "kalan": 10000,
+     "tarih": "2026-09-20",
+     "vade": "2026-09-20"
+    }
+   ],
+   "g/gecikmis": 10000,
+   "mz/satirlar/120|C1/bakiye": 10000,
+   "redler": []
+  }
+ },
+ "kapsam": [
+  "KS38-2",
+  "S-SUR-1",
+  "EK-2B 28"
+ ],
+ "kartlar": {
+  "KK1": {
+   "ad": "Şirket Kartı"
+  }
+ },
+ "krediler": {
+  "KR1": {
+   "ad": "Ticari Kredi",
+   "banka": "B1"
+  }
+ },
+ "olaylar": [
+  {
+   "K": 0,
+   "M": 50000,
+   "cari": "C1",
+   "id": "F2",
+   "tarih": "2026-09-20",
+   "tur": "satis_faturasi",
+   "vade": "2026-09-20"
+  },
+  {
+   "cari": "C1",
+   "fatura": "F2",
+   "id": "P2",
+   "komisyon": 0,
+   "pos": "POS1",
+   "tarih": "2026-10-05",
+   "tur": "tahsilat",
+   "tutar": 50000,
+   "valor": "2026-10-06",
+   "yol": "pos"
+  },
+  {
+   "tarih": "2026-10-31",
+   "tur": "donem_kilitle"
+  },
+  {
+   "cari": "C1",
+   "id": "PI2",
+   "tahsilat": "P2",
+   "tarih": "2026-11-05",
+   "tur": "pos_iade",
+   "tutar": 10000
+  },
+  {
+   "tarih": "2026-10-03",
+   "tur": "donem_kilidi_ac"
+  },
+  {
+   "ad": "g",
+   "cari": "C1",
+   "rapor": "gecikmis",
+   "tarih": "2026-12-02",
+   "tur": "rapor"
+  },
+  {
+   "ad": "af",
+   "cari": "C1",
+   "rapor": "acik_faturalar",
+   "tarih": "2026-12-02",
+   "tur": "rapor"
+  },
+  {
+   "ad": "mz",
+   "bas": "2026-01-01",
+   "rapor": "mizan",
+   "son": "2026-12-31",
+   "tur": "rapor"
+  }
+ ],
+ "poslar": {
+  "POS1": {
+   "ad": "Ziraat POS",
+   "banka": "B1"
+  }
+ },
+ "urunler": {
+  "U1": {
+   "ad": "Kalem",
+   "alis_fiyati": 1000,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U2": {
+   "ad": "Defter",
+   "alis_fiyati": 2500,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U3": {
+   "ad": "Silgi",
+   "birim": "Adet"
+  }
+ }
+}

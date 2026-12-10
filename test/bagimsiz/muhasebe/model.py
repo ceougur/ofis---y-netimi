@@ -1762,6 +1762,11 @@ class Kuyruk:
             if n > 0:
                 self._tahsis(x, y, n, False)
                 x["bagla"] += n
+        # bakım 19 (README İ19-6; KULLANICI KS38-3 = A — C13.4 (3) 'bağlar önce'): iadenin bağı hedefin bağsız kapanmış kısmını kart küçülmesinden ÖNCE geri alır (bağsız para
+        # sıradaki açık borca — kartın taksitlerine — kayar); kart yalnız artanla küçülür. Bakım 18'e kadar sıra tersti (önce küçülme)
+        ayir_once = x["tur"] == "iade"
+        if ayir_once:
+            self._ayir_iste(hed, x["kalan"], x["kaynak"], x)
         if x["tur"] == "iade":                       # karar (4) / EK-2B 32 (a): faturayı taksitlendiren kart küçülür
             # bakım 15 — S-KLDK-2 = A (README İ15-6): iadenin YAZILDIĞI andaki kilit L (S19 A) varsa, asıl fatura ≤ L ve iade > L → küçülme YOK (kilitten sonra bağlanan tahsilat gibi)
             # bakım 17 — S-K4B3-2 = B (README İ17-2): L iadenin ASIL yazılış kilidi (devrin K kilidine çekmesi değiştirmez) — kilitsiz yazılan iade devirli dosyada da küçültür
@@ -1785,7 +1790,7 @@ class Kuyruk:
                         break
                     n = self.kart_kucult(t_[0], min(x["kalan"], t_[1]), x)
                     t_[1] -= n
-        if x["tur"] != "kart_vazgec":                # 3. hedefin bağsız kapanmış kısmı (karar (2); kilitte karar (3))
+        if x["tur"] != "kart_vazgec" and not ayir_once:   # 3. hedefin bağsız kapanmış kısmı (karar (2); kilitte karar (3))
             self._ayir_iste(hed, x["kalan"], x["kaynak"], x)
         for y in hed:
             self._birak(y)
@@ -2703,12 +2708,21 @@ class Dosya:
             tk = self.kaynaklar.get(pk)
             if tk is None or (L is not None and tk.tarih <= L < m.tarih):
                 ta = tk if tk is not None else next((a.kaynaklar[pk] for a, _ in self.st21.values() if pk in a.kaynaklar), None)
+                ik_ = self.kaynaklar.get(m.kaynak)
+                if tk is not None and ik_ is not None and any(n >= ik_.seq and (L2 is None or L2 < tk.tarih) for n, L2 in getattr(self, "kilit_izi", [])):
+                    # bakım 19 (README İ19-2; KULLANICI KS38-2 = B): iade yazıldıktan SONRA kilit kaldırılmış / tahsilattan önceye alınmış (ayrı kalem o an kalktı), şimdi yeniden
+                    # tahsilatı kapsıyor — kalemin geri dönüp dönmediği kararda yok (iki okuma: kalkış kalıcı ↔ `min` kuralıyla geri döner) → KULLANICIYA SORULMALI KS39-1, kâhin SUSAR
+                    raise PosIadeSus(f"senaryo hatası: KS39-1 — POS iadesi ({m.kaynak}, {m.tarih}) yazıldıktan sonra kilit tahsilatın ({pk}, {tk.tarih}) dışına çıktı, sonra yeniden "
+                                     "kapsadı; ayrı kalemin geri dönmesi kararda yok — kâhin susar (README İ19-2)")
                 if ta is not None and ta.v.get("fatura"):
                     # bakım 18 — S-KC37-1 = B (KULLANICI 10.12; README İ18-1 (a)): faturaya bağlı tahsilatın kilitli / devredilmiş dönemdeki kapanışı DEĞİŞMEZ — tahsilatın CH
                     # kalemi azalmaz; iade satırı kuyruğa AYRI borç kalemi ('POS İadesi <iade günü>', `odeme:<iade>`) olarak girer, vadesi iade günü (satırın kendi günü)
                     continue
-                # bakım 17 (README İ17-13; dil eki §4 (d)): SUS daralır — yalnız bu carinin kalem raporları / TYK değişmezleri susar (PosIadeSus); defter karşılaştırılır.
-                # bakım 18 (README İ18-1): SUS'ta kalan alan — bağsız ya da taksit kartına bağlı tahsilat (kararın alanı "o tahsilatla kapanmış satış faturası"; KS38-1)
+                if ta is not None and not ta.v.get("fatura"):
+                    # bakım 19 (README İ19-1; KULLANICI KS38-1 = A): BAĞSIZ ya da taksit kartına bağlı POS tahsilatında da kapanış değişmez — iade AYRI borç kalemi, vadesi iade
+                    # günü (bakım 17 / 18'in PosIadeSus'u kalktı)
+                    continue
+                # tahsilat hiçbir dosyada yok (arşivde de) — kâhin susar
                 raise PosIadeSus(f"senaryo hatası: S-SUR-1 — POS iadesi ({m.kaynak}, {m.tarih}) kilitli / devredilmiş dönemdeki tahsilatın ({pk}); kapanışın değişip "
                                      "değişmeyeceği iki okumalı — kâhin susar (README KD3-1 (a), KULLANICIYA SORULMALI 1)")
             if not es:
@@ -3972,6 +3986,7 @@ class Model:
                 d.gecis_gunu = t
             d.guncelleme_bekliyor = False
         d.kilit = max(t, d.kilit) if d.kilit else t
+        d.kilit_izi = getattr(d, "kilit_izi", []) + [(d.sayac.n, d.kilit)]   # bakım 19 (README İ19-2): kilidin geçmişi — (o ana kadarki kayıt sayacı, kilit)
         d.degisti()
 
     def _o_donem_kilidi_ac(self, o, d):
@@ -4003,6 +4018,7 @@ class Model:
                 d.donmus = [m for m in d.donmus if m.tarih <= yeni]
                 d.donmus_sinir = yeni
         d.kilit = yeni
+        d.kilit_izi = getattr(d, "kilit_izi", []) + [(d.sayac.n, d.kilit)]   # bakım 19 (README İ19-2)
         d.degisti()
 
     def _o_kural_farki_duzelt(self, o, d):           # N-16 (KG-15 A: ilk açık güne düzeltme fişi; B: düzeltilmez)
