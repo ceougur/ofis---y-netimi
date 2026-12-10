@@ -103,9 +103,10 @@ def boz(P, ad):
                 for c in ny.get("cariler") or []:
                     for s_ in c.get("satirlar") or []:
                         m = str(s_.get("aciklama") or "")
-                        if s_.get("tur") == "acik-kalem" and s_.get("yon") == "credit" and m.startswith("Devir: "):
-                            s_["aciklama"] = "Devir: BILINMEYEN (1999-01-01)"
-                            return f"{dad}: {c['cari']} alacak yönlü açık kalemin açıklaması '{m}' → tanınmaz"
+                        # programın iade belgesi kalemi: açıklamada belge no + "İade" (ör. 'Devir: FIS2026000000001 Alıştan İade (05.12.2026)')
+                        if s_.get("tur") == "acik-kalem" and m.startswith("Devir: ") and "İade (" in m:
+                            s_["aciklama"] = "Devir: BILINMEYEN İade (" + m.rsplit(" (", 1)[-1]
+                            return f"{dad}: {c['cari']} iade kaleminin açıklamasındaki belge no '{m}' → tanınmaz"
         return None
     if ad == "altdefter":
         for dad, d in (P.get("devirler") or {}).items():

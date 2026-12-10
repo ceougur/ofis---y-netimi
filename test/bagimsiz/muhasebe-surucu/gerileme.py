@@ -1,7 +1,7 @@
 """G5 GERİLEME DENETİMİ: aynı sürücüyle eski ağaç (842e1d48) ve birleşik ağaç (2ba5ac0b) program çıktıları (program.json) birebir mi.
 Karşılaştırılan: her olayın durumu / HTTP durumu / red kodu / olay başına mizan (ana, alt hesap, cari) farkı / dengeli / mutabakat; bütün raporların
 program okumaları (Ana Defter mizanı, Alt Hesap Mizanı, Cari Mizanı satırları, cari kartı gecikmiş / bakiye, açık faturalar, taksit kartları, WhatsApp
-alıcıları, kaynak durumu); son durum (ufuk ve tümü); Mutabakat Testi sonucu. Dışarıda: süre (ms, olcum), rastgele kimlikler (UUID / kayıt kimliği
+alıcıları, kaynak durumu); son durum (ufuk ve tümü); Mutabakat Testi sonucu. Dışarıda: süre (ms, olcum, devir ön izlemesinin zamanlama alanı — sürücü bakımı 8), rastgele kimlikler (UUID / kayıt kimliği
 desenleri <id> olur), yalnız yeni kodun yazdığı alanlar (kilit yanıtındaki frozenThrough / freeze, mutabakat_denetimleri, kilit_son) — bunlar ayrıca raporlanır.
 Kullanım: python3 -I gerileme.py <eski kök> <yeni kök> [<tz,...>] [--sirali]
 
@@ -15,7 +15,7 @@ ESKI, YENI = sys.argv[1], sys.argv[2]
 SIRALI = "--sirali" in sys.argv
 _arg = [a for a in sys.argv[1:] if not a.startswith("--")]
 TZ = (_arg[2] if len(_arg) > 2 else "UTC,Europe-Istanbul").split(",")
-ATLA = {"ms", "olcum", "kilit", "mutabakat_denetimleri", "mutabakat_kodlari", "kilit_son", "program", "cari_kimlik", "saat_ms"}
+ATLA = {"ms", "olcum", "zamanlama", "kilit", "mutabakat_denetimleri", "mutabakat_kodlari", "kilit_son", "program", "cari_kimlik", "saat_ms"}
 KIMLIK = re.compile(r"\b[a-z]+-[0-9a-z]{13}-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}\b|(?:[a-z]+[-_])?[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|\b[a-z]+_[A-Za-z0-9]{10,}\b")
 
 
