@@ -1,0 +1,1271 @@
+{
+ "adim": "ya-eszamanli-kayit",
+ "baslik": "AYNI ANDA 31 istek, 3 oturumdan: 20 e-SMM Kaydet ve Gönder + 10 e-SMM Kes, Sonra Gönder + 1 yetkisiz (Personel)",
+ "durum": "kaldı",
+ "denetimler": [
+  {
+   "gecti": true,
+   "denetim": "A01 (yonetici, VKN) HTTP 200 119 ms: Kaydet ve Gönder → TES2026610620661, e-Belge durumu sent (beklenen: EDM'ye iletildi)"
+  },
+  {
+   "gecti": true,
+   "denetim": "A02 (fatura1, VKN) HTTP 200 132 ms: Kaydet ve Gönder → TES2026610620662, e-Belge durumu sent (beklenen: EDM'ye iletildi)"
+  },
+  {
+   "gecti": true,
+   "denetim": "A03 (fatura2, TCKN) HTTP 200 144 ms: Kaydet ve Gönder → TES2026610620663, e-Belge durumu sent (beklenen: EDM'ye iletildi)"
+  },
+  {
+   "gecti": true,
+   "denetim": "A04 (yonetici, VKN) HTTP 200 155 ms: Kaydet ve Gönder → TES2026610620664, e-Belge durumu sent (beklenen: EDM'ye iletildi)"
+  },
+  {
+   "gecti": true,
+   "denetim": "A05 (fatura1, VKN) HTTP 200 143 ms: Kaydet ve Gönder → TES2026610620665, e-Belge durumu sent (beklenen: EDM'ye iletildi)"
+  },
+  {
+   "gecti": false,
+   "denetim": "A06 (fatura2, TCKN) ASKIDA: 3 sn içinde yanıt yok 3001 ms: Kaydet ve Gönder → TES2026610620666, e-Belge durumu sent (beklenen: EDM'ye iletildi)",
+   "veri": {
+    "status": 0
+   }
+  },
+  {
+   "gecti": true,
+   "denetim": "A07 (yonetici, VKN) HTTP 200 174 ms: Kaydet ve Gönder → TES2026610620667, e-Belge durumu sent (beklenen: EDM'ye iletildi)"
+  },
+  {
+   "gecti": true,
+   "denetim": "A08 (fatura1, VKN) HTTP 200 187 ms: Kaydet ve Gönder → TES2026610620668, e-Belge durumu sent (beklenen: EDM'ye iletildi)"
+  },
+  {
+   "gecti": true,
+   "denetim": "A09 (fatura2, TCKN) HTTP 200 206 ms: Kaydet ve Gönder → TES2026610620669, e-Belge durumu sent (beklenen: EDM'ye iletildi)"
+  },
+  {
+   "gecti": true,
+   "denetim": "A10 (yonetici, VKN) HTTP 200 218 ms: Kaydet ve Gönder → TES2026610620670, e-Belge durumu sent (beklenen: EDM'ye iletildi)"
+  },
+  {
+   "gecti": true,
+   "denetim": "A11 (fatura1, VKN) HTTP 200 238 ms: Kaydet ve Gönder → TES2026610620671, e-Belge durumu sent (beklenen: EDM'ye iletildi)"
+  },
+  {
+   "gecti": true,
+   "denetim": "A12 (fatura2, TCKN) HTTP 200 250 ms: Kaydet ve Gönder → TES2026610620672, e-Belge durumu sent (beklenen: EDM'ye iletildi)"
+  },
+  {
+   "gecti": true,
+   "denetim": "A13 (yonetici, VKN) HTTP 200 270 ms: Kaydet ve Gönder → TES2026610620673, e-Belge durumu sent (beklenen: EDM'ye iletildi)"
+  },
+  {
+   "gecti": true,
+   "denetim": "A14 (fatura1, VKN) HTTP 200 282 ms: Kaydet ve Gönder → TES2026610620674, e-Belge durumu sent (beklenen: EDM'ye iletildi)"
+  },
+  {
+   "gecti": true,
+   "denetim": "A15 (fatura2, TCKN) HTTP 200 300 ms: Kaydet ve Gönder → TES2026610620675, e-Belge durumu sent (beklenen: EDM'ye iletildi)"
+  },
+  {
+   "gecti": true,
+   "denetim": "A16 (yonetici, VKN) HTTP 200 313 ms: Kaydet ve Gönder → TES2026610620676, e-Belge durumu sent (beklenen: EDM'ye iletildi)"
+  },
+  {
+   "gecti": true,
+   "denetim": "A17 (fatura1, VKN) HTTP 200 335 ms: Kaydet ve Gönder → TES2026610620677, e-Belge durumu sent (beklenen: EDM'ye iletildi)"
+  },
+  {
+   "gecti": true,
+   "denetim": "A18 (fatura2, TCKN) HTTP 200 350 ms: Kaydet ve Gönder → TES2026610620678, e-Belge durumu sent (beklenen: EDM'ye iletildi)"
+  },
+  {
+   "gecti": true,
+   "denetim": "A19 (yonetici, VKN) HTTP 200 373 ms: Kaydet ve Gönder → TES2026610620679, e-Belge durumu sent (beklenen: EDM'ye iletildi)"
+  },
+  {
+   "gecti": true,
+   "denetim": "A20 (fatura1, VKN) HTTP 200 376 ms: Kaydet ve Gönder → TES2026610620680, e-Belge durumu sent (beklenen: EDM'ye iletildi)"
+  },
+  {
+   "gecti": true,
+   "denetim": "B01 (fatura1, TCKN) HTTP 200 49 ms: Kes, Sonra Gönder → numara yok, waiting, ESMM (beklenen: numarasız Gönderilecekler'de)"
+  },
+  {
+   "gecti": true,
+   "denetim": "B02 (fatura2, VKN) HTTP 200 108 ms: Kes, Sonra Gönder → numara yok, waiting, ESMM (beklenen: numarasız Gönderilecekler'de)"
+  },
+  {
+   "gecti": true,
+   "denetim": "B03 (yonetici, VKN) HTTP 200 144 ms: Kes, Sonra Gönder → numara yok, waiting, ESMM (beklenen: numarasız Gönderilecekler'de)"
+  },
+  {
+   "gecti": true,
+   "denetim": "B04 (fatura1, TCKN) HTTP 200 177 ms: Kes, Sonra Gönder → numara yok, waiting, ESMM (beklenen: numarasız Gönderilecekler'de)"
+  },
+  {
+   "gecti": true,
+   "denetim": "B05 (fatura2, VKN) HTTP 200 209 ms: Kes, Sonra Gönder → numara yok, waiting, ESMM (beklenen: numarasız Gönderilecekler'de)"
+  },
+  {
+   "gecti": true,
+   "denetim": "B06 (yonetici, VKN) HTTP 200 241 ms: Kes, Sonra Gönder → numara yok, waiting, ESMM (beklenen: numarasız Gönderilecekler'de)"
+  },
+  {
+   "gecti": true,
+   "denetim": "B07 (fatura1, TCKN) HTTP 200 271 ms: Kes, Sonra Gönder → numara yok, waiting, ESMM (beklenen: numarasız Gönderilecekler'de)"
+  },
+  {
+   "gecti": true,
+   "denetim": "B08 (fatura2, VKN) HTTP 200 303 ms: Kes, Sonra Gönder → numara yok, waiting, ESMM (beklenen: numarasız Gönderilecekler'de)"
+  },
+  {
+   "gecti": true,
+   "denetim": "B09 (yonetici, VKN) HTTP 200 339 ms: Kes, Sonra Gönder → numara yok, waiting, ESMM (beklenen: numarasız Gönderilecekler'de)"
+  },
+  {
+   "gecti": true,
+   "denetim": "B10 (fatura1, TCKN) HTTP 200 375 ms: Kes, Sonra Gönder → numara yok, waiting, ESMM (beklenen: numarasız Gönderilecekler'de)"
+  },
+  {
+   "gecti": true,
+   "denetim": "yetkisiz kullanıcının (Personel) Kaydet ve Gönder'i 403 ile reddedildi, belge açılmadı, numara harcanmadı (0)"
+  },
+  {
+   "gecti": true,
+   "denetim": "e-SMM servisine giriş tek uçuş (N4): soğuk başta tam 1 Login — Login 1, en çok eşzamanlı 1"
+  }
+ ],
+ "kayit": {
+  "sahteEdm": {
+   "zorla": false,
+   "ariza": "aski",
+   "k": 5
+  },
+  "cizelge": {
+   "giris": [
+    {
+     "islem": "smm:Login",
+     "bas": 34,
+     "bit": 52,
+     "hata": false
+    }
+   ],
+   "tutulan": {
+    "k": 5,
+    "no": "TES2026610620666",
+    "ms": 6000,
+    "gelis": 137,
+    "birakma": 6137
+   },
+   "olayDongusu": {
+    "enCokMs": 47,
+    "ortalamaMs": 10,
+    "yuzde99Ms": 14
+   },
+   "istekler": [
+    {
+     "kod": "A01",
+     "asama": "A",
+     "askida": false,
+     "bas": 0,
+     "yanit": 119,
+     "no": "TES2026610620661",
+     "gonderimBas": 85,
+     "gonderimBit": 106,
+     "gonderimOncesi": 85,
+     "gonderimSonrasi": 13
+    },
+    {
+     "kod": "A02",
+     "asama": "A",
+     "askida": false,
+     "bas": 0,
+     "yanit": 132,
+     "no": "TES2026610620662",
+     "gonderimBas": 86,
+     "gonderimBit": 119,
+     "gonderimOncesi": 86,
+     "gonderimSonrasi": 13
+    },
+    {
+     "kod": "A03",
+     "asama": "A",
+     "askida": false,
+     "bas": 1,
+     "yanit": 145,
+     "no": "TES2026610620663",
+     "gonderimBas": 86,
+     "gonderimBit": 135,
+     "gonderimOncesi": 85,
+     "gonderimSonrasi": 10
+    },
+    {
+     "kod": "A04",
+     "asama": "A",
+     "askida": false,
+     "bas": 1,
+     "yanit": 156,
+     "no": "TES2026610620664",
+     "gonderimBas": 96,
+     "gonderimBit": 145,
+     "gonderimOncesi": 95,
+     "gonderimSonrasi": 11
+    },
+    {
+     "kod": "A05",
+     "asama": "A",
+     "askida": false,
+     "bas": 1,
+     "yanit": 144,
+     "no": "TES2026610620665",
+     "gonderimBas": 118,
+     "gonderimBit": 132,
+     "gonderimOncesi": 117,
+     "gonderimSonrasi": 12
+    },
+    {
+     "kod": "A06",
+     "asama": "A",
+     "askida": true,
+     "bas": 1,
+     "yanit": 6146,
+     "no": "TES2026610620666",
+     "gonderimBas": 131,
+     "gonderimBit": 6140,
+     "gonderimOncesi": 130,
+     "gonderimSonrasi": 6
+    },
+    {
+     "kod": "A07",
+     "asama": "A",
+     "askida": false,
+     "bas": 2,
+     "yanit": 176,
+     "no": "TES2026610620667",
+     "gonderimBas": 156,
+     "gonderimBit": 166,
+     "gonderimOncesi": 154,
+     "gonderimSonrasi": 10
+    },
+    {
+     "kod": "A08",
+     "asama": "A",
+     "askida": false,
+     "bas": 2,
+     "yanit": 189,
+     "no": "TES2026610620668",
+     "gonderimBas": 166,
+     "gonderimBit": 177,
+     "gonderimOncesi": 164,
+     "gonderimSonrasi": 12
+    },
+    {
+     "kod": "A09",
+     "asama": "A",
+     "askida": false,
+     "bas": 2,
+     "yanit": 208,
+     "no": "TES2026610620669",
+     "gonderimBas": 188,
+     "gonderimBit": 199,
+     "gonderimOncesi": 186,
+     "gonderimSonrasi": 9
+    },
+    {
+     "kod": "A10",
+     "asama": "A",
+     "askida": false,
+     "bas": 2,
+     "yanit": 220,
+     "no": "TES2026610620670",
+     "gonderimBas": 198,
+     "gonderimBit": 208,
+     "gonderimOncesi": 196,
+     "gonderimSonrasi": 12
+    },
+    {
+     "kod": "A11",
+     "asama": "A",
+     "askida": false,
+     "bas": 2,
+     "yanit": 240,
+     "no": "TES2026610620671",
+     "gonderimBas": 219,
+     "gonderimBit": 230,
+     "gonderimOncesi": 217,
+     "gonderimSonrasi": 10
+    },
+    {
+     "kod": "A12",
+     "asama": "A",
+     "askida": false,
+     "bas": 2,
+     "yanit": 252,
+     "no": "TES2026610620672",
+     "gonderimBas": 229,
+     "gonderimBit": 240,
+     "gonderimOncesi": 227,
+     "gonderimSonrasi": 12
+    },
+    {
+     "kod": "A13",
+     "asama": "A",
+     "askida": false,
+     "bas": 2,
+     "yanit": 272,
+     "no": "TES2026610620673",
+     "gonderimBas": 251,
+     "gonderimBit": 262,
+     "gonderimOncesi": 249,
+     "gonderimSonrasi": 10
+    },
+    {
+     "kod": "A14",
+     "asama": "A",
+     "askida": false,
+     "bas": 2,
+     "yanit": 284,
+     "no": "TES2026610620674",
+     "gonderimBas": 261,
+     "gonderimBit": 272,
+     "gonderimOncesi": 259,
+     "gonderimSonrasi": 12
+    },
+    {
+     "kod": "A15",
+     "asama": "A",
+     "askida": false,
+     "bas": 3,
+     "yanit": 303,
+     "no": "TES2026610620675",
+     "gonderimBas": 283,
+     "gonderimBit": 293,
+     "gonderimOncesi": 280,
+     "gonderimSonrasi": 10
+    },
+    {
+     "kod": "A16",
+     "asama": "A",
+     "askida": false,
+     "bas": 3,
+     "yanit": 316,
+     "no": "TES2026610620676",
+     "gonderimBas": 292,
+     "gonderimBit": 303,
+     "gonderimOncesi": 289,
+     "gonderimSonrasi": 13
+    },
+    {
+     "kod": "A17",
+     "asama": "A",
+     "askida": false,
+     "bas": 3,
+     "yanit": 338,
+     "no": "TES2026610620677",
+     "gonderimBas": 315,
+     "gonderimBit": 327,
+     "gonderimOncesi": 312,
+     "gonderimSonrasi": 11
+    },
+    {
+     "kod": "A18",
+     "asama": "A",
+     "askida": false,
+     "bas": 3,
+     "yanit": 353,
+     "no": "TES2026610620678",
+     "gonderimBas": 327,
+     "gonderimBit": 338,
+     "gonderimOncesi": 324,
+     "gonderimSonrasi": 15
+    },
+    {
+     "kod": "A19",
+     "asama": "A",
+     "askida": false,
+     "bas": 3,
+     "yanit": 376,
+     "no": "TES2026610620679",
+     "gonderimBas": 352,
+     "gonderimBit": 364,
+     "gonderimOncesi": 349,
+     "gonderimSonrasi": 12
+    },
+    {
+     "kod": "A20",
+     "asama": "A",
+     "askida": false,
+     "bas": 3,
+     "yanit": 379,
+     "no": "TES2026610620680",
+     "gonderimBas": 364,
+     "gonderimBit": 376,
+     "gonderimOncesi": 361,
+     "gonderimSonrasi": 3
+    },
+    {
+     "kod": "B01",
+     "asama": "B",
+     "askida": false,
+     "bas": 1,
+     "yanit": 50,
+     "no": "",
+     "gonderimBas": null,
+     "gonderimBit": null,
+     "gonderimOncesi": null,
+     "gonderimSonrasi": null
+    },
+    {
+     "kod": "B02",
+     "asama": "B",
+     "askida": false,
+     "bas": 1,
+     "yanit": 109,
+     "no": "",
+     "gonderimBas": null,
+     "gonderimBit": null,
+     "gonderimOncesi": null,
+     "gonderimSonrasi": null
+    },
+    {
+     "kod": "B03",
+     "asama": "B",
+     "askida": false,
+     "bas": 1,
+     "yanit": 145,
+     "no": "",
+     "gonderimBas": null,
+     "gonderimBit": null,
+     "gonderimOncesi": null,
+     "gonderimSonrasi": null
+    },
+    {
+     "kod": "B04",
+     "asama": "B",
+     "askida": false,
+     "bas": 2,
+     "yanit": 179,
+     "no": "",
+     "gonderimBas": null,
+     "gonderimBit": null,
+     "gonderimOncesi": null,
+     "gonderimSonrasi": null
+    },
+    {
+     "kod": "B05",
+     "asama": "B",
+     "askida": false,
+     "bas": 2,
+     "yanit": 211,
+     "no": "",
+     "gonderimBas": null,
+     "gonderimBit": null,
+     "gonderimOncesi": null,
+     "gonderimSonrasi": null
+    },
+    {
+     "kod": "B06",
+     "asama": "B",
+     "askida": false,
+     "bas": 2,
+     "yanit": 243,
+     "no": "",
+     "gonderimBas": null,
+     "gonderimBit": null,
+     "gonderimOncesi": null,
+     "gonderimSonrasi": null
+    },
+    {
+     "kod": "B07",
+     "asama": "B",
+     "askida": false,
+     "bas": 3,
+     "yanit": 274,
+     "no": "",
+     "gonderimBas": null,
+     "gonderimBit": null,
+     "gonderimOncesi": null,
+     "gonderimSonrasi": null
+    },
+    {
+     "kod": "B08",
+     "asama": "B",
+     "askida": false,
+     "bas": 3,
+     "yanit": 306,
+     "no": "",
+     "gonderimBas": null,
+     "gonderimBit": null,
+     "gonderimOncesi": null,
+     "gonderimSonrasi": null
+    },
+    {
+     "kod": "B09",
+     "asama": "B",
+     "askida": false,
+     "bas": 3,
+     "yanit": 342,
+     "no": "",
+     "gonderimBas": null,
+     "gonderimBit": null,
+     "gonderimOncesi": null,
+     "gonderimSonrasi": null
+    },
+    {
+     "kod": "B10",
+     "asama": "B",
+     "askida": false,
+     "bas": 3,
+     "yanit": 378,
+     "no": "",
+     "gonderimBas": null,
+     "gonderimBit": null,
+     "gonderimOncesi": null,
+     "gonderimSonrasi": null
+    }
+   ],
+   "baglantilar": {
+    "edmYeni": 3,
+    "edmKurulusEnCokMs": 19,
+    "edmKurulusMedyanMs": 19,
+    "programaYeni": 30,
+    "liste": [
+     {
+      "edm": false,
+      "bas": 4,
+      "sure": 20
+     },
+     {
+      "edm": false,
+      "bas": 4,
+      "sure": 20
+     },
+     {
+      "edm": false,
+      "bas": 4,
+      "sure": 20
+     },
+     {
+      "edm": false,
+      "bas": 4,
+      "sure": 20
+     },
+     {
+      "edm": false,
+      "bas": 4,
+      "sure": 20
+     },
+     {
+      "edm": false,
+      "bas": 4,
+      "sure": 21
+     },
+     {
+      "edm": false,
+      "bas": 4,
+      "sure": 21
+     },
+     {
+      "edm": false,
+      "bas": 4,
+      "sure": 21
+     },
+     {
+      "edm": false,
+      "bas": 4,
+      "sure": 21
+     },
+     {
+      "edm": false,
+      "bas": 4,
+      "sure": 21
+     },
+     {
+      "edm": false,
+      "bas": 4,
+      "sure": 21
+     },
+     {
+      "edm": false,
+      "bas": 4,
+      "sure": 21
+     },
+     {
+      "edm": false,
+      "bas": 4,
+      "sure": 22
+     },
+     {
+      "edm": false,
+      "bas": 4,
+      "sure": 22
+     },
+     {
+      "edm": false,
+      "bas": 4,
+      "sure": 22
+     },
+     {
+      "edm": false,
+      "bas": 4,
+      "sure": 22
+     },
+     {
+      "edm": false,
+      "bas": 4,
+      "sure": 22
+     },
+     {
+      "edm": false,
+      "bas": 4,
+      "sure": 22
+     },
+     {
+      "edm": false,
+      "bas": 4,
+      "sure": 22
+     },
+     {
+      "edm": false,
+      "bas": 4,
+      "sure": 22
+     },
+     {
+      "edm": false,
+      "bas": 4,
+      "sure": 22
+     },
+     {
+      "edm": false,
+      "bas": 4,
+      "sure": 22
+     },
+     {
+      "edm": false,
+      "bas": 4,
+      "sure": 22
+     },
+     {
+      "edm": false,
+      "bas": 4,
+      "sure": 23
+     },
+     {
+      "edm": false,
+      "bas": 5,
+      "sure": 22
+     },
+     {
+      "edm": false,
+      "bas": 5,
+      "sure": 22
+     },
+     {
+      "edm": false,
+      "bas": 5,
+      "sure": 22
+     },
+     {
+      "edm": false,
+      "bas": 5,
+      "sure": 22
+     },
+     {
+      "edm": false,
+      "bas": 5,
+      "sure": 22
+     },
+     {
+      "edm": false,
+      "bas": 5,
+      "sure": 22
+     },
+     {
+      "edm": true,
+      "bas": 86,
+      "sure": 19
+     },
+     {
+      "edm": true,
+      "bas": 86,
+      "sure": 19
+     },
+     {
+      "edm": true,
+      "bas": 96,
+      "sure": 9
+     }
+    ]
+   }
+  },
+  "yetkisiz": {
+   "status": 403,
+   "sureMs": 377,
+   "kod": "FORBIDDEN",
+   "belge": 0
+  },
+  "sureler": {
+   "toplamMs": 3002,
+   "kaydetVeGonder": {
+    "en": 119,
+    "medyan": 250,
+    "enCok": 3001
+   },
+   "kesSonraGonder": {
+    "en": 49,
+    "medyan": 241,
+    "enCok": 375
+   },
+   "otuzSnUstu": 0
+  },
+  "izleme": {
+   "smm:WSDL": {
+    "sayi": 1,
+    "hata": 0,
+    "enCokEszamanli": 1,
+    "sureMs": {
+     "en": 8,
+     "medyan": 8,
+     "enCok": 8
+    }
+   },
+   "smm:Login": {
+    "sayi": 1,
+    "hata": 0,
+    "enCokEszamanli": 1,
+    "sureMs": {
+     "en": 18,
+     "medyan": 18,
+     "enCok": 18
+    }
+   },
+   "smm:SendSMM": {
+    "sayi": 20,
+    "hata": 0,
+    "enCokEszamanli": 4,
+    "sureMs": {
+     "en": 10,
+     "medyan": 11,
+     "enCok": 6009
+    }
+   }
+  },
+  "istekler": [
+   {
+    "kod": "A01",
+    "asama": "A",
+    "oturum": "yonetici",
+    "aliciTuru": "VKN",
+    "alici": "Şirket 1 (İstanbul)",
+    "status": 200,
+    "askida": false,
+    "sureMs": 119,
+    "id": "invoice-786fb70e-fda6-4501-a77c-64220957225f",
+    "numaraYanit": "TES2026610620661",
+    "autoSend": {
+     "ok": true,
+     "code": "",
+     "message": "e-SMM EDM'ye iletildi; sonucu Durum Sorgula ile görün."
+    }
+   },
+   {
+    "kod": "A02",
+    "asama": "A",
+    "oturum": "fatura1",
+    "aliciTuru": "VKN",
+    "alici": "Şirket 2 (Ankara)",
+    "status": 200,
+    "askida": false,
+    "sureMs": 132,
+    "id": "invoice-3409058b-376c-47b0-a83d-b6a075f05425",
+    "numaraYanit": "TES2026610620662",
+    "autoSend": {
+     "ok": true,
+     "code": "",
+     "message": "e-SMM EDM'ye iletildi; sonucu Durum Sorgula ile görün."
+    }
+   },
+   {
+    "kod": "A03",
+    "asama": "A",
+    "oturum": "fatura2",
+    "aliciTuru": "TCKN",
+    "alici": "Kişi (İstanbul)",
+    "status": 200,
+    "askida": false,
+    "sureMs": 144,
+    "id": "invoice-bde330a5-92ce-4026-ae47-64185d818881",
+    "numaraYanit": "TES2026610620663",
+    "autoSend": {
+     "ok": true,
+     "code": "",
+     "message": "e-SMM EDM'ye iletildi; sonucu Durum Sorgula ile görün."
+    }
+   },
+   {
+    "kod": "A04",
+    "asama": "A",
+    "oturum": "yonetici",
+    "aliciTuru": "VKN",
+    "alici": "Şirket 1 (İstanbul)",
+    "status": 200,
+    "askida": false,
+    "sureMs": 155,
+    "id": "invoice-5cba4c63-311b-4393-b840-074e26698b0f",
+    "numaraYanit": "TES2026610620664",
+    "autoSend": {
+     "ok": true,
+     "code": "",
+     "message": "e-SMM EDM'ye iletildi; sonucu Durum Sorgula ile görün."
+    }
+   },
+   {
+    "kod": "A05",
+    "asama": "A",
+    "oturum": "fatura1",
+    "aliciTuru": "VKN",
+    "alici": "Şirket 2 (Ankara)",
+    "status": 200,
+    "askida": false,
+    "sureMs": 143,
+    "id": "invoice-53f34007-95bd-4fe2-bd2a-755901c90943",
+    "numaraYanit": "TES2026610620665",
+    "autoSend": {
+     "ok": true,
+     "code": "",
+     "message": "e-SMM EDM'ye iletildi; sonucu Durum Sorgula ile görün."
+    }
+   },
+   {
+    "kod": "A06",
+    "asama": "A",
+    "oturum": "fatura2",
+    "aliciTuru": "TCKN",
+    "alici": "Kişi (İstanbul)",
+    "status": 0,
+    "askida": true,
+    "sureMs": 3001,
+    "id": "invoice-2b78ad47-fbd6-4885-99ce-70b11320c245",
+    "idKaynagi": "veri tabanı (yanıt gelmedi ya da hata döndü)",
+    "numaraYanit": "",
+    "autoSend": null,
+    "hata": {
+     "status": 0
+    }
+   },
+   {
+    "kod": "A07",
+    "asama": "A",
+    "oturum": "yonetici",
+    "aliciTuru": "VKN",
+    "alici": "Şirket 1 (İstanbul)",
+    "status": 200,
+    "askida": false,
+    "sureMs": 174,
+    "id": "invoice-c5f07a84-b331-4bda-b1ad-757e708bcc32",
+    "numaraYanit": "TES2026610620667",
+    "autoSend": {
+     "ok": true,
+     "code": "",
+     "message": "e-SMM EDM'ye iletildi; sonucu Durum Sorgula ile görün."
+    }
+   },
+   {
+    "kod": "A08",
+    "asama": "A",
+    "oturum": "fatura1",
+    "aliciTuru": "VKN",
+    "alici": "Şirket 2 (Ankara)",
+    "status": 200,
+    "askida": false,
+    "sureMs": 187,
+    "id": "invoice-c4a20b35-78ce-409c-bd68-29f869b09dd1",
+    "numaraYanit": "TES2026610620668",
+    "autoSend": {
+     "ok": true,
+     "code": "",
+     "message": "e-SMM EDM'ye iletildi; sonucu Durum Sorgula ile görün."
+    }
+   },
+   {
+    "kod": "A09",
+    "asama": "A",
+    "oturum": "fatura2",
+    "aliciTuru": "TCKN",
+    "alici": "Kişi (İstanbul)",
+    "status": 200,
+    "askida": false,
+    "sureMs": 206,
+    "id": "invoice-8112ebf7-9c5a-4e57-88e0-c88d5e57711e",
+    "numaraYanit": "TES2026610620669",
+    "autoSend": {
+     "ok": true,
+     "code": "",
+     "message": "e-SMM EDM'ye iletildi; sonucu Durum Sorgula ile görün."
+    }
+   },
+   {
+    "kod": "A10",
+    "asama": "A",
+    "oturum": "yonetici",
+    "aliciTuru": "VKN",
+    "alici": "Şirket 1 (İstanbul)",
+    "status": 200,
+    "askida": false,
+    "sureMs": 218,
+    "id": "invoice-9bede64e-80eb-42f1-a233-eaf90ff86252",
+    "numaraYanit": "TES2026610620670",
+    "autoSend": {
+     "ok": true,
+     "code": "",
+     "message": "e-SMM EDM'ye iletildi; sonucu Durum Sorgula ile görün."
+    }
+   },
+   {
+    "kod": "A11",
+    "asama": "A",
+    "oturum": "fatura1",
+    "aliciTuru": "VKN",
+    "alici": "Şirket 2 (Ankara)",
+    "status": 200,
+    "askida": false,
+    "sureMs": 238,
+    "id": "invoice-7cefa816-2c63-4aa3-bc31-75d729f057ea",
+    "numaraYanit": "TES2026610620671",
+    "autoSend": {
+     "ok": true,
+     "code": "",
+     "message": "e-SMM EDM'ye iletildi; sonucu Durum Sorgula ile görün."
+    }
+   },
+   {
+    "kod": "A12",
+    "asama": "A",
+    "oturum": "fatura2",
+    "aliciTuru": "TCKN",
+    "alici": "Kişi (İstanbul)",
+    "status": 200,
+    "askida": false,
+    "sureMs": 250,
+    "id": "invoice-2466a1dd-136a-4306-8588-a1f60aa0a0e2",
+    "numaraYanit": "TES2026610620672",
+    "autoSend": {
+     "ok": true,
+     "code": "",
+     "message": "e-SMM EDM'ye iletildi; sonucu Durum Sorgula ile görün."
+    }
+   },
+   {
+    "kod": "A13",
+    "asama": "A",
+    "oturum": "yonetici",
+    "aliciTuru": "VKN",
+    "alici": "Şirket 1 (İstanbul)",
+    "status": 200,
+    "askida": false,
+    "sureMs": 270,
+    "id": "invoice-05468e3b-8850-4979-ba33-38a170114a11",
+    "numaraYanit": "TES2026610620673",
+    "autoSend": {
+     "ok": true,
+     "code": "",
+     "message": "e-SMM EDM'ye iletildi; sonucu Durum Sorgula ile görün."
+    }
+   },
+   {
+    "kod": "A14",
+    "asama": "A",
+    "oturum": "fatura1",
+    "aliciTuru": "VKN",
+    "alici": "Şirket 2 (Ankara)",
+    "status": 200,
+    "askida": false,
+    "sureMs": 282,
+    "id": "invoice-9653369d-84fe-472a-b0d7-65a56837d449",
+    "numaraYanit": "TES2026610620674",
+    "autoSend": {
+     "ok": true,
+     "code": "",
+     "message": "e-SMM EDM'ye iletildi; sonucu Durum Sorgula ile görün."
+    }
+   },
+   {
+    "kod": "A15",
+    "asama": "A",
+    "oturum": "fatura2",
+    "aliciTuru": "TCKN",
+    "alici": "Kişi (İstanbul)",
+    "status": 200,
+    "askida": false,
+    "sureMs": 300,
+    "id": "invoice-700c5148-4b66-4b04-99c7-649ad5a6d33b",
+    "numaraYanit": "TES2026610620675",
+    "autoSend": {
+     "ok": true,
+     "code": "",
+     "message": "e-SMM EDM'ye iletildi; sonucu Durum Sorgula ile görün."
+    }
+   },
+   {
+    "kod": "A16",
+    "asama": "A",
+    "oturum": "yonetici",
+    "aliciTuru": "VKN",
+    "alici": "Şirket 1 (İstanbul)",
+    "status": 200,
+    "askida": false,
+    "sureMs": 313,
+    "id": "invoice-de4def32-9937-4b27-b5b8-75db98c33ee8",
+    "numaraYanit": "TES2026610620676",
+    "autoSend": {
+     "ok": true,
+     "code": "",
+     "message": "e-SMM EDM'ye iletildi; sonucu Durum Sorgula ile görün."
+    }
+   },
+   {
+    "kod": "A17",
+    "asama": "A",
+    "oturum": "fatura1",
+    "aliciTuru": "VKN",
+    "alici": "Şirket 2 (Ankara)",
+    "status": 200,
+    "askida": false,
+    "sureMs": 335,
+    "id": "invoice-bb01373b-e43c-4d35-a049-f9bbbd4bc9ae",
+    "numaraYanit": "TES2026610620677",
+    "autoSend": {
+     "ok": true,
+     "code": "",
+     "message": "e-SMM EDM'ye iletildi; sonucu Durum Sorgula ile görün."
+    }
+   },
+   {
+    "kod": "A18",
+    "asama": "A",
+    "oturum": "fatura2",
+    "aliciTuru": "TCKN",
+    "alici": "Kişi (İstanbul)",
+    "status": 200,
+    "askida": false,
+    "sureMs": 350,
+    "id": "invoice-fd468c69-56a0-4877-9c1c-4f52cb6841ad",
+    "numaraYanit": "TES2026610620678",
+    "autoSend": {
+     "ok": true,
+     "code": "",
+     "message": "e-SMM EDM'ye iletildi; sonucu Durum Sorgula ile görün."
+    }
+   },
+   {
+    "kod": "A19",
+    "asama": "A",
+    "oturum": "yonetici",
+    "aliciTuru": "VKN",
+    "alici": "Şirket 1 (İstanbul)",
+    "status": 200,
+    "askida": false,
+    "sureMs": 373,
+    "id": "invoice-532c660d-cbea-4a0a-9cf7-45801004a35b",
+    "numaraYanit": "TES2026610620679",
+    "autoSend": {
+     "ok": true,
+     "code": "",
+     "message": "e-SMM EDM'ye iletildi; sonucu Durum Sorgula ile görün."
+    }
+   },
+   {
+    "kod": "A20",
+    "asama": "A",
+    "oturum": "fatura1",
+    "aliciTuru": "VKN",
+    "alici": "Şirket 2 (Ankara)",
+    "status": 200,
+    "askida": false,
+    "sureMs": 376,
+    "id": "invoice-0ffc2c0c-f26f-4378-b662-14fbf79ea8d3",
+    "numaraYanit": "TES2026610620680",
+    "autoSend": {
+     "ok": true,
+     "code": "",
+     "message": "e-SMM EDM'ye iletildi; sonucu Durum Sorgula ile görün."
+    }
+   },
+   {
+    "kod": "B01",
+    "asama": "B",
+    "oturum": "fatura1",
+    "aliciTuru": "TCKN",
+    "alici": "Kişi (İstanbul)",
+    "status": 200,
+    "askida": false,
+    "sureMs": 49,
+    "id": "invoice-ca255924-7e1e-401e-b6a0-529dc25d2a69",
+    "numaraYanit": "",
+    "autoSend": null
+   },
+   {
+    "kod": "B02",
+    "asama": "B",
+    "oturum": "fatura2",
+    "aliciTuru": "VKN",
+    "alici": "Şirket 1 (İstanbul)",
+    "status": 200,
+    "askida": false,
+    "sureMs": 108,
+    "id": "invoice-0006cb3d-312a-410c-8e20-ea8eb63bd07f",
+    "numaraYanit": "",
+    "autoSend": null
+   },
+   {
+    "kod": "B03",
+    "asama": "B",
+    "oturum": "yonetici",
+    "aliciTuru": "VKN",
+    "alici": "Şirket 2 (Ankara)",
+    "status": 200,
+    "askida": false,
+    "sureMs": 144,
+    "id": "invoice-a4498472-89a6-40ec-864c-f70471cf9719",
+    "numaraYanit": "",
+    "autoSend": null
+   },
+   {
+    "kod": "B04",
+    "asama": "B",
+    "oturum": "fatura1",
+    "aliciTuru": "TCKN",
+    "alici": "Kişi (İstanbul)",
+    "status": 200,
+    "askida": false,
+    "sureMs": 177,
+    "id": "invoice-94c9629b-5a2e-4b20-ba5e-20b921053286",
+    "numaraYanit": "",
+    "autoSend": null
+   },
+   {
+    "kod": "B05",
+    "asama": "B",
+    "oturum": "fatura2",
+    "aliciTuru": "VKN",
+    "alici": "Şirket 1 (İstanbul)",
+    "status": 200,
+    "askida": false,
+    "sureMs": 209,
+    "id": "invoice-e0c7d5db-6781-4c27-b8a2-f4a6f36ccb74",
+    "numaraYanit": "",
+    "autoSend": null
+   },
+   {
+    "kod": "B06",
+    "asama": "B",
+    "oturum": "yonetici",
+    "aliciTuru": "VKN",
+    "alici": "Şirket 2 (Ankara)",
+    "status": 200,
+    "askida": false,
+    "sureMs": 241,
+    "id": "invoice-74ce2b30-9f8f-4df6-8df8-b5f268ca2075",
+    "numaraYanit": "",
+    "autoSend": null
+   },
+   {
+    "kod": "B07",
+    "asama": "B",
+    "oturum": "fatura1",
+    "aliciTuru": "TCKN",
+    "alici": "Kişi (İstanbul)",
+    "status": 200,
+    "askida": false,
+    "sureMs": 271,
+    "id": "invoice-7e60ac21-c73e-467a-92be-1d8075312bd9",
+    "numaraYanit": "",
+    "autoSend": null
+   },
+   {
+    "kod": "B08",
+    "asama": "B",
+    "oturum": "fatura2",
+    "aliciTuru": "VKN",
+    "alici": "Şirket 1 (İstanbul)",
+    "status": 200,
+    "askida": false,
+    "sureMs": 303,
+    "id": "invoice-c971e111-6829-44b3-ae3c-96661d19afe0",
+    "numaraYanit": "",
+    "autoSend": null
+   },
+   {
+    "kod": "B09",
+    "asama": "B",
+    "oturum": "yonetici",
+    "aliciTuru": "VKN",
+    "alici": "Şirket 2 (Ankara)",
+    "status": 200,
+    "askida": false,
+    "sureMs": 339,
+    "id": "invoice-0eac3261-69f5-4ff3-bed7-799fe092f076",
+    "numaraYanit": "",
+    "autoSend": null
+   },
+   {
+    "kod": "B10",
+    "asama": "B",
+    "oturum": "fatura1",
+    "aliciTuru": "TCKN",
+    "alici": "Kişi (İstanbul)",
+    "status": 200,
+    "askida": false,
+    "sureMs": 375,
+    "id": "invoice-e07c2fce-b85f-4539-bfe2-a3cd6752e575",
+    "numaraYanit": "",
+    "autoSend": null
+   }
+  ]
+ },
+ "bilgiler": [
+  {
+   "bilgi": "soğuk başlangıç: programın EDM oturum ve sözleşme önbelleği boşaltıldı (sabah ilk gönderim / program yeniden açıldı); her istek kendi girişini dener"
+  },
+  {
+   "bilgi": "EDM e-SMM servisine Login: 1 (en çok eşzamanlı 1); SendSMM 20 (en çok eşzamanlı 4); sözleşme (WSDL) okuma 1",
+   "veri": {
+    "izleme": {
+     "smm:WSDL": {
+      "sayi": 1,
+      "hata": 0,
+      "enCokEszamanli": 1,
+      "sureMs": {
+       "en": 8,
+       "medyan": 8,
+       "enCok": 8
+      }
+     },
+     "smm:Login": {
+      "sayi": 1,
+      "hata": 0,
+      "enCokEszamanli": 1,
+      "sureMs": {
+       "en": 18,
+       "medyan": 18,
+       "enCok": 18
+      }
+     },
+     "smm:SendSMM": {
+      "sayi": 20,
+      "hata": 0,
+      "enCokEszamanli": 4,
+      "sureMs": {
+       "en": 10,
+       "medyan": 11,
+       "enCok": 6009
+      }
+     }
+    }
+   }
+  },
+  {
+   "bilgi": "süreler: Kaydet ve Gönder {\"en\":119,\"medyan\":250,\"enCok\":3001} ms, Kes, Sonra Gönder {\"en\":49,\"medyan\":241,\"enCok\":375} ms; 30 sn'yi aşan Kaydet ve Gönder 0 (arayüzün kayıt zaman aşımı 30 sn: aşanlarda ekran \"sunucuda sürüyor olabilir\" derdi)"
+  }
+ ]
+}

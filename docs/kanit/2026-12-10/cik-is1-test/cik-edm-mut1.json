@@ -1,0 +1,43 @@
+{
+  "ad": "cik-edm-mut1",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 --test-name-pattern=testin dişi|yavaş makine test/edm-gercek-duzenek.test.mjs",
+  "commit": "54ba1ff38f856453e7638896527156c91ca05fe3",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T01:59:18.016Z",
+  "sure_sn": 119.2,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 2,
+    "gecen": 0,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "--eszamanli: kuru koşu (sahte EDM) › testin dişi: sahte EDM'ye enjekte edilen her hata düzeneği KIRMIZI yapar, neden iletide (kayıp, çift kayıt, yanlış durum, askı)",
+      "konum": "test/edm-gercek-duzenek.test.mjs:379:3",
+      "hata": "aski: beklenen neden /ya-eszamanli-kayit: A\\d\\d \\(\\w+, (VKN|TCKN)\\) ASKIDA: EDM'nin tuttuğu yanıt bırakılana kadar yanıt yok/ iletide yok: · ya-eszamanli-kayit: A05 (fatura1, VKN) ASKIDA: 20 sn içinde yanıt yok 20001 ms: Kaydet ve Gönder → TES2026532267398, e-Belge durumu sent (beklenen: EDM'ye iletildi) · ya-eszamanli-kayit: A06 (fatura2, TCKN) ASKIDA: 20 sn içinde yanıt yok 20001 ms: Kaydet ve Gönder → TES2026532267399, e-Belge durumu sent (beklenen: EDM'ye iletildi) (beklenen true, gelen false)"
+    },
+    {
+      "ad": "--eszamanli: kuru koşu (sahte EDM) › yavaş makine / yavaş EDM yolu: öbür gönderimler 3 sn'yi aşsa da askıda yalnız tutulan istek kalır (askı tutulan yanıtla ölçülür, mutlak süreyle değil)",
+      "konum": "test/edm-gercek-duzenek.test.mjs:409:3",
+      "hata": "ön koşul: 3 sn'yi aşan (askıda olmayan) Kaydet ve Gönder 3 ≥ 10 — A01:259 A02:3437 A03:6638 A04:9838 A05:19999 A06:19999 A07:20001 A08:20001 A09:20001 A10:20001 A11:20000 A12:20000 A13:20001 A14:20001 A15:20001 A16:20001 A17:20000 A18:19999 A19:19999 A20:20000 B01:100 B02:235 B03:291 B04:321 B05:373 B06:417 B07:450 B08:496 B09:528 B10:569 (beklenen true, gelen false)"
+    }
+  ],
+  "ham_cikti": "../../../../tmp/claude-0/s/464153500745/scratchpad/kanit/2026-12-10/cik-edm-mut1.log",
+  "klasor": "/dev/shm/cik-olc/mut1",
+  "ham_cikti_sha256": "ce26f3a14f297f371f2b0de9e0d363833a2100cdbad46036cfcfff16c8394a18",
+  "ham_cikti_bayt": 6636
+}

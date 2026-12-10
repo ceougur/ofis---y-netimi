@@ -1,0 +1,32 @@
+{
+  "ad": "cik-mobil-ist",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/mobil-ozet-olcek-247.test.mjs",
+  "commit": "dea91c947a2e55a1cd32b8619166f75912690d2d",
+  "dal": "worktree-agent-a3244721946a282a7",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T02:35:23.540Z",
+  "sure_sn": 5.1,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 3,
+    "gecen": 3,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/s/464153500745/scratchpad/kanit/2026-12-10/cik-mobil-ist.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a3244721946a282a7",
+  "ham_cikti_sha256": "0e906ff7963a07a6374447008bf592e52b85a42c95687891b0cfad3cf7f55ce3",
+  "ham_cikti_bayt": 1615
+}

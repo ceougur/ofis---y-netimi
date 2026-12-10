@@ -1,0 +1,34 @@
+giris [{'islem': 'smm:Login', 'bas': 29, 'bit': 52, 'hata': False}] tutulan {'k': 5, 'no': 'TES2026273121873', 'ms': 6000, 'gelis': 3322, 'birakma': 9322} dongu {'enCokMs': 53, 'ortalamaMs': 10, 'yuzde99Ms': 15}
+kod  askı  bas  gonderimBas gonderimBit yanit  oncesi sonrasi no
+A01 -       1     87    108    122     86     14 TES2026273121869
+A02 ASKI    1     88   3290   3295     87      5 TES2026273121870
+A03 ASKI    1     88   3295   3298     87      3 TES2026273121871
+A04 ASKI    2     99   3300   3303     97      3 TES2026273121872
+A05 ASKI    2    122   9324   9329    120      5 TES2026273121873
+A06 ASKI    2    134   3335   3338    132      3 TES2026273121874
+A07 ASKI    2    151   3352   3355    149      3 TES2026273121875
+A08 ASKI    2    160   3361   3364    158      3 TES2026273121876
+A09 ASKI    3    176   3377   3380    173      3 TES2026273121877
+A10 ASKI    3    184   3385   3388    181      3 TES2026273121878
+A11 ASKI    3    201   3403   3405    198      2 TES2026273121879
+A12 ASKI    3    210   3411   3414    207      3 TES2026273121880
+A13 ASKI    3    225   3426   3429    222      3 TES2026273121881
+A14 ASKI    3    234   3435   3438    231      3 TES2026273121882
+A15 ASKI    3    253   3454   3457    250      3 TES2026273121883
+A16 ASKI    4    262   3464   3466    258      2 TES2026273121884
+A17 ASKI    4    281   3483   3486    277      3 TES2026273121885
+A18 ASKI    4    290   3491   3494    286      3 TES2026273121886
+A19 ASKI    4    307   3508   3511    303      3 TES2026273121887
+A20 ASKI    4    318   3519   3522    314      3 TES2026273121888
+B01 -       1   None   None     50   None   None 
+B02 -       2   None   None    111   None   None 
+B03 -       2   None   None    142   None   None 
+B04 -       3   None   None    167   None   None 
+B05 -       3   None   None    192   None   None 
+B06 -       3   None   None    217   None   None 
+B07 -       3   None   None    244   None   None 
+B08 -       4   None   None    270   None   None 
+B09 -       4   None   None    297   None   None 
+B10 -       4   None   None    325   None   None 
+baglanti {'edmYeni': 2, 'edmKurulusEnCokMs': 1, 'edmKurulusMedyanMs': 1, 'programaYeni': 30}
+[(3288, 1), (3289, 0)]

@@ -1,0 +1,32 @@
+{
+  "ad": "cik-edm-utc",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/edm-gercek-duzenek.test.mjs",
+  "commit": "f6768b57234e5c4147f5db33077a81c235c21e53",
+  "dal": "worktree-agent-a3244721946a282a7",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v1478 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-10T01:51:54.993Z",
+  "sure_sn": 58.4,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 19,
+    "gecen": 19,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../tmp/claude-0/s/464153500745/scratchpad/kanit/2026-12-10/cik-edm-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a3244721946a282a7",
+  "ham_cikti_sha256": "044076bcc294ace53a0f18b0af5b862c070598f4df97203a56c4b86632bb7a61",
+  "ham_cikti_bayt": 8219
+}

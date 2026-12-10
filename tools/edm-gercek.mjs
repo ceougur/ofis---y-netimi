@@ -52,9 +52,11 @@
 //     EDM_TEST_KULLANICI=… EDM_TEST_PAROLA=… node --disable-warning=ExperimentalWarning tools/edm-gercek.mjs --gercek --eszamanli [--sicak] [--cikti <klasör>]
 import { execFileSync } from "node:child_process";
 import { randomBytes, randomUUID } from "node:crypto";
+import diagnosticsChannel from "node:diagnostics_channel";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { monitorEventLoopDelay } from "node:perf_hooks";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -175,17 +177,150 @@ export function izleyiciFetch(inner, kayit) {
     item.enCokEszamanli = Math.max(item.enCokEszamanli, item.anlik);
     const started = Date.now();
     item.baslangic.push(started);
+    // 2.5.2 (CIK, CI #1166): zaman çizelgesi (kayit.cizelge dizi ise) — her isteğin işlemi, e-SMM gönderiminde makbuz numarası, başlangıç / bitiş (mutlak ms).
+    const satir = Array.isArray(kayit.cizelge) ? { islem: key, no: key === "smm:SendSMM" ? smmNumarasi(init.body) : "", bas: started, bit: 0 } : null;
+    if (satir) kayit.cizelge.push(satir);
     try {
       return await inner(input, init);
     } catch (error) {
       item.hata += 1;
+      if (satir) satir.hata = true;
       throw error;
     } finally {
       item.anlik -= 1;
       item.sureMs.push(Date.now() - started);
+      if (satir) satir.bit = Date.now();
     }
   };
 }
+/**
+ * Eşzamanlı kayıt adımının zaman çizelgesi (tanı; CIK 2.5.2, CI #1166 — Windows'ta 1 yerine 19 askı). Bütün zamanlar adım başından (ms).
+ * Her istek: başlangıç, GERÇEK yanıt anı (askıdaki dahil), belgenin numarası, o numaranın SendSMM başlangıç / bitişi; türetilen "gönderim öncesi"
+ * (istek başı → SendSMM başı: giriş bekleme + kayıt + numara) ve "gönderim sonrası" (SendSMM bitişi → yanıt: durum yazımı + yanıt sırası).
+ * Giriş (Login) satırları, olay döngüsü gecikmesi (en çok / ortalama / %99) ve sahte EDM'nin tuttuğu gönderim (askı) ayrıca.
+ */
+export function cizelgeOf({ burstStart, answers, cizelge = [], numaraOf = () => "", dongu = null, hold = null }) {
+  const rel = at => (at ? at - burstStart : null);
+  const sends = new Map(cizelge.filter(item => item.islem === "smm:SendSMM" && item.no).map(item => [item.no, item]));
+  const istekler = [...answers]
+    .sort((x, y) => x.item.kod.localeCompare(y.item.kod))
+    .map(({ item, r }) => {
+      const no = r.data?.number || numaraOf(item.kod) || "";
+      const send = no ? sends.get(no) : null;
+      const bas = rel(r.iz?.t0);
+      const yanit = rel(r.iz?.bitis);
+      return {
+        kod: item.kod,
+        asama: item.asama,
+        askida: Boolean(r.askida),
+        bas,
+        yanit,
+        no,
+        gonderimBas: send ? rel(send.bas) : null,
+        gonderimBit: send ? rel(send.bit) : null,
+        gonderimOncesi: send && bas !== null ? rel(send.bas) - bas : null,
+        gonderimSonrasi: send && yanit !== null ? yanit - rel(send.bit) : null,
+      };
+    });
+  const ms = ns => (Number.isFinite(ns) ? Math.round(ns / 1e6) : null);
+  return {
+    giris: cizelge.filter(item => /:Login$/.test(item.islem)).map(item => ({ islem: item.islem, bas: rel(item.bas), bit: rel(item.bit), hata: Boolean(item.hata) })),
+    tutulan: hold ? { k: hold.k, no: hold.no || "", gelis: rel(hold.gelis), birakma: rel(hold.birakma) } : null,
+    olayDongusu: dongu ? { enCokMs: ms(dongu.max), ortalamaMs: ms(dongu.mean), yuzde99Ms: ms(dongu.percentile(99)) } : null,
+    istekler,
+  };
+}
+/**
+ * Yeni TCP bağlantılarının izi (tanı; Node'un fetch'i undici'nin tanı kanallarını yayımlar): her bağlantının hedef portu, kuruluş başı / bitişi.
+ * bitir(t0, edmPort): adım başına göre ms; edm: sahte EDM'ye mi (program → EDM) yoksa programa mı (kullanıcı oturumu → program).
+ */
+export function baglantiIzi() {
+  const satirlar = [];
+  // Kanal iletileri aynı nesneyi taşımayabilir: bitiş, aynı porta açılmış en eski bitmemiş bağlantıya yazılır (sıra).
+  const acik = port => satirlar.find(item => !item.bit && item.port === port);
+  const portOf = connectParams => String(connectParams?.port || "");
+  const kanallar = {
+    "undici:client:beforeConnect": ({ connectParams }) => {
+      satirlar.push({ port: portOf(connectParams), bas: Date.now(), bit: 0, hata: "" });
+    },
+    "undici:client:connected": ({ connectParams }) => {
+      const satir = acik(portOf(connectParams));
+      if (satir) satir.bit = Date.now();
+    },
+    "undici:client:connectError": ({ connectParams, error }) => {
+      const satir = acik(portOf(connectParams));
+      if (satir) Object.assign(satir, { bit: Date.now(), hata: String(error?.code || error?.message || error).slice(0, 80) });
+    },
+  };
+  for (const [ad, dinle] of Object.entries(kanallar)) diagnosticsChannel.subscribe(ad, dinle);
+  return {
+    bitir(t0, edmPort = "") {
+      for (const [ad, dinle] of Object.entries(kanallar)) diagnosticsChannel.unsubscribe(ad, dinle);
+      const liste = satirlar.map(item => ({ edm: Boolean(edmPort) && item.port === edmPort, bas: item.bas - t0, sure: item.bit ? item.bit - item.bas : null, ...(item.hata ? { hata: item.hata } : {}) }));
+      const edm = liste.filter(item => item.edm);
+      const sureler = edm.map(item => item.sure).filter(Number.isFinite).sort((a, b) => a - b);
+      return { edmYeni: edm.length, edmKurulusEnCokMs: sureler.at(-1) ?? null, edmKurulusMedyanMs: sureler.length ? sureler[Math.floor(sureler.length / 2)] : null, programaYeni: liste.length - edm.length, liste };
+    },
+  };
+}
+/**
+ * Askı kapısı (YALNIZ kuru kip, --ariza aski; CIK 2.5.2 — CI #1166 Windows Node 22'de "1 yerine 19 askı"). Kapı açıkken k. SendSMM sahte EDM'ye
+ * ULAŞIR (makbuz EDM'de kaydedilir, yanıt yola çıkar) ama yanıt programa verilmez: program için "EDM yanıt vermiyor". Yanıt, adımın ÖBÜR bütün
+ * istekleri yanıt alınca (askıda yalnız o kaldığında) ya da üst sınırda bırakılır. "Askıda yalnız o istek kalır" böylece makine hızından bağımsız
+ * sınanır: öbür istekler tutulan yanıt bırakılmadan yanıt almalıdır (once); tutulan çağrıyı bekleyen (gönderimleri sıraya sokan) program onu
+ * bırakılana kadar bekler → o istekler de askıda sayılır, düzenek KIRMIZI. Önceki düzen (sahte EDM yanıtı mutlak süre tutuyor, askı = 3 sn içinde
+ * yanıt yok) yavaş makinede öbür istekleri de "askı" sayıyordu (zaman çizelgesi: tutulan yanıtı BEKLEMEDİLER, yalnız yavaştılar).
+ * @param {Function} inner programın dış istek yolu
+ * @param {{ k: number, ustSinirMs: number }} options k: kapı açıldıktan sonraki kaçıncı SendSMM; ustSinirMs: en çok tutma (kilitlenme koruması)
+ */
+export function askiKapisi(inner, { k, ustSinirMs }) {
+  let serbestBirak;
+  const serbest = new Promise(resolve => (serbestBirak = resolve));
+  let ustSinir = null;
+  const kapi = { k, aktif: false, sayac: 0, no: "", gelis: 0, birakma: 0, nedeni: "", bekleyen: 0, once: new Set() };
+  kapi.birak = neden => {
+    if (kapi.birakma) return;
+    kapi.birakma = Date.now();
+    kapi.nedeni = neden;
+    clearTimeout(ustSinir);
+    serbestBirak();
+  };
+  const dene = () => {
+    if (kapi.gelis && !kapi.birakma && kapi.bekleyen <= 1) kapi.birak("öbür istekler yanıt aldı");
+  };
+  // Adımın isteği: yanıtı (ya da hatası) tutulan yanıt bırakılmadan geldiyse "once"a yazılır.
+  kapi.izle = (kod, promise) => {
+    kapi.bekleyen += 1;
+    promise
+      .finally(() => {
+        kapi.bekleyen -= 1;
+        if (!kapi.birakma) kapi.once.add(kod);
+        dene();
+      })
+      .catch(() => {});
+    return promise;
+  };
+  kapi.ac = () => {
+    kapi.aktif = true;
+  };
+  kapi.kapat = () => {
+    kapi.aktif = false;
+    kapi.birak(kapi.nedeni || "adım bitti");
+  };
+  kapi.fetch = async (input, init = {}) => {
+    if (!kapi.aktif || kapi.gelis || soapIslemi(init?.method, init?.body) !== "SendSMM" || (kapi.sayac += 1) !== kapi.k) return inner(input, init);
+    kapi.no = smmNumarasi(init.body);
+    const response = await inner(input, init);
+    kapi.gelis = Date.now();
+    ustSinir = setTimeout(() => kapi.birak("üst sınır"), ustSinirMs);
+    dene();
+    await serbest;
+    return response;
+  };
+  return kapi;
+}
+/** SendSMM gövdesindeki makbuz numarası (SMM/ID); yoksa "". */
+export const smmNumarasi = body => (/<(?:\w+:)?SMM\b[^>]*>\s*<(?:\w+:)?ID>([^<]*)</.exec(String(body || "")) || [])[1] || "";
 
 /** Numara dizisi (seq) tekil ve ardışık mı? Boşluklar ve tekrarlar döner. */
 export function ardisikNumara(seqs) {
@@ -414,7 +549,10 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
   // Programın üretimdeki dış istek yolu (vekil sunucu ayarı + ortam değişkenleri) bekçinin arkasında.
   // İzleyici (--eszamanli BİLGİ: Login sayısı, en çok eşzamanlı istek, süreler) bekçinin önünde: reddedilen istek de sayılır.
   const izleme = { program: {}, okuyucu: {} };
-  const appFetch = izleyiciFetch(bekciFetch(createProxyFetch({ resolve: cachedResolver({ file: path.join(dataDir, "ag-ayari.json"), env: process.env }), baseFetch: (...a) => nativeFetch(...a) }), { mod: args.mod, kayit: bekci }), izleme.program);
+  const disFetch = bekciFetch(createProxyFetch({ resolve: cachedResolver({ file: path.join(dataDir, "ag-ayari.json"), env: process.env }), baseFetch: (...a) => nativeFetch(...a) }), { mod: args.mod, kayit: bekci });
+  // Askı (testin dişi; YALNIZ kuru kip — gerçek kipte --ariza reddedilir): EDM'nin yanıtı programa verilmez, adımın öbür istekleri yanıtlanınca bırakılır (askiKapisi).
+  const kapi = args.mod === "kuru" && args.ariza === "aski" ? askiKapisi(disFetch, { k: 5, ustSinirMs: args.zamanAsimi || 20_000 }) : null;
+  const appFetch = izleyiciFetch(kapi ? kapi.fetch : disFetch, izleme.program);
 
   let mock = null;
   let app = null;
@@ -434,14 +572,16 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
     esz.marker = `ESZ-${randomBytes(4).toString("hex")}`;
     const underway = [];
     // Her istek düzenek zaman aşımıyla: yanıt gelmezse "askıda" (istek sürer; değişmezlerden önce bitmesi beklenir).
+    // iz (tanı, CIK 2.5.2): isteğin mutlak başlangıcı ve GERÇEK yanıt anı (askıdaki istek için de, yanıt sonradan gelince yazılır).
     const timed = promise => {
       const t0 = Date.now();
-      underway.push(promise.catch(() => null));
+      const iz = { t0, bitis: 0 };
+      underway.push(promise.finally(() => (iz.bitis = Date.now())).catch(() => null));
       let timer;
       return Promise.race([
-        promise.then(r => ({ ...r, sureMs: Date.now() - t0 }), error => ({ status: -1, hata: String(error?.message || error).slice(0, 300), sureMs: Date.now() - t0 })),
+        promise.then(r => ({ ...r, sureMs: Date.now() - t0, iz }), error => ({ status: -1, hata: String(error?.message || error).slice(0, 300), sureMs: Date.now() - t0, iz })),
         new Promise(resolve => {
-          timer = setTimeout(() => resolve({ status: 0, askida: true, sureMs: Date.now() - t0 }), timeoutMs);
+          timer = setTimeout(() => resolve({ status: 0, askida: true, sureMs: Date.now() - t0, iz }), timeoutMs);
         }),
       ]).finally(() => clearTimeout(timer));
     };
@@ -518,7 +658,6 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
       if (args.ariza === "kayip") smm.dropSend = k;
       if (args.ariza === "cift") smm.misrecordSend = k;
       if (args.ariza === "durum") smm.statusAfterSend = { [k]: "PACKAGE - FAIL" };
-      if (args.ariza === "aski") smm.holdSend = { k, ms: timeoutMs + 3000 };
       if (args.ariza === "tek-oturum") smm.singleSession = true;
       // es-giris: gerçek EDM'de görülen davranış (başka giriş sürerken gelen giriş WCF reddi); girişler çakışsın diye Login yanıtı gecikir.
       if (args.ariza === "es-giris") {
@@ -546,13 +685,26 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
     }
     const bodyNote = kod => `Eşzamanlı deneme ${esz.marker} ${kod}`;
     const bodyOf = item => ({ scenario: "smm", accountId: item.alici.id, lines: lineOf(item.amount, item.kod), payment: { rest: "open" }, eSend: item.eSend, note: bodyNote(item.kod), requestId: randomUUID() });
+    // Tanı (CIK 2.5.2, CI #1166): adımın zaman çizelgesi (programın EDM istekleri) + olay döngüsü gecikmesi; denetim DEĞİL, yalnız kayıt.
+    izleme.program.cizelge = [];
+    const dongu = monitorEventLoopDelay({ resolution: 10 });
+    dongu.enable();
+    const baglantilar = baglantiIzi();
+    const izle = (kod, promise) => (kapi ? kapi.izle(kod, promise) : promise);
+    kapi?.ac();
     const burstStart = Date.now();
     const [answers, unauthorized] = await Promise.all([
-      Promise.all(order.map(item => timed(sessions[item.oturum].post("/api/workspace/invoices", bodyOf(item))).then(r => ({ item, r })))),
-      timed(sessions.personel1.post("/api/workspace/invoices", { ...bodyOf({ kod: "YETKISIZ", alici: alicilar[0], amount: 500, eSend: "now" }) })),
+      Promise.all(order.map(item => timed(izle(item.kod, sessions[item.oturum].post("/api/workspace/invoices", bodyOf(item)))).then(r => ({ item, r })))),
+      timed(izle("YETKISIZ", sessions.personel1.post("/api/workspace/invoices", { ...bodyOf({ kod: "YETKISIZ", alici: alicilar[0], amount: 500, eSend: "now" }) }))),
     ]);
     const burstMs = Date.now() - burstStart;
     await settle();
+    kapi?.kapat();
+    dongu.disable();
+    current.kayit.cizelge = cizelgeOf({ burstStart, answers, cizelge: izleme.program.cizelge, numaraOf: kod => store.get("SELECT number FROM invoices WHERE note = ?", bodyNote(kod))?.number || "", dongu, hold: kapi });
+    if (kapi) current.kayit.aski = { k: kapi.k, no: kapi.no, gelisMs: kapi.gelis ? kapi.gelis - burstStart : null, birakmaMs: kapi.birakma ? kapi.birakma - burstStart : null, birakmaNedeni: kapi.nedeni, birakmadanOnceYanit: [...kapi.once].sort() };
+    current.kayit.cizelge.baglantilar = baglantilar.bitir(burstStart, mock ? new URL(mock.url).port : "");
+    izleme.program.cizelge = null;
     const docs = [];
     for (const { item, r } of answers.sort((x, y) => x.item.kod.localeCompare(y.item.kod))) {
       // Yanıtı gelmeyen (askıda) ya da hata dönen istek belgeyi yine de açmış olabilir: işaretli notla veri tabanından bulunur (izlenir, özete girer;
@@ -569,9 +721,18 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
         docs.push({ ...item, id, doc });
         tracked.push({ key: item.kod, label: "e-SMM", id, type: "e-SMM", asama: item.asama, oturum: item.oturum, aliciTuru: item.alici.tur });
       }
-      const head = `${item.kod} (${item.oturum}, ${item.alici.tur}) ${r.askida ? `ASKIDA: ${timeoutMs / 1000} sn içinde yanıt yok` : `HTTP ${r.status}`} ${r.sureMs} ms`;
-      if (item.asama === "A") check(r.status === 200 && !r.askida && auto?.ok === true && doc && /^TES\d{13}$/.test(doc.number || "") && doc.number === rec.numaraYanit && SENT.includes(doc.eStatus), `${head}: Kaydet ve Gönder → ${doc?.number || "numara yok"}, e-Belge durumu ${doc?.eStatus || "—"} (beklenen: EDM'ye iletildi${auto && !auto.ok ? `; ${auto.code} ${String(auto.message || "").slice(0, 160)}` : ""})`, r.status === 200 ? undefined : rec.hata);
-      else check(r.status === 200 && !r.askida && doc && !doc.number && doc.eStatus === "waiting" && doc.profile === "ESMM", `${head}: Kes, Sonra Gönder → ${doc ? `numara ${doc.number || "yok"}, ${doc.eStatus}, ${doc.profile}` : "belge yok"} (beklenen: numarasız Gönderilecekler'de)`, r.status === 200 ? undefined : rec.hata);
+      // Askı kapısında (kuru, --ariza aski): EDM'nin tuttuğu yanıt bırakılmadan yanıt almayan istek de askıdadır (tutulan çağrıyı bekledi).
+      const kapida = Boolean(kapi?.birakma) && !kapi.once.has(item.kod);
+      rec.askida = rec.askida || kapida;
+      const head = `${item.kod} (${item.oturum}, ${item.alici.tur}) ${r.askida ? `ASKIDA: ${timeoutMs / 1000} sn içinde yanıt yok` : kapida ? "ASKIDA: EDM'nin tuttuğu yanıt bırakılana kadar yanıt yok" : `HTTP ${r.status}`} ${r.sureMs} ms`;
+      if (item.asama === "A") check(r.status === 200 && !rec.askida && auto?.ok === true && doc && /^TES\d{13}$/.test(doc.number || "") && doc.number === rec.numaraYanit && SENT.includes(doc.eStatus), `${head}: Kaydet ve Gönder → ${doc?.number || "numara yok"}, e-Belge durumu ${doc?.eStatus || "—"} (beklenen: EDM'ye iletildi${auto && !auto.ok ? `; ${auto.code} ${String(auto.message || "").slice(0, 160)}` : ""})`, r.status === 200 ? undefined : rec.hata);
+      else check(r.status === 200 && !rec.askida && doc && !doc.number && doc.eStatus === "waiting" && doc.profile === "ESMM", `${head}: Kes, Sonra Gönder → ${doc ? `numara ${doc.number || "yok"}, ${doc.eStatus}, ${doc.profile}` : "belge yok"} (beklenen: numarasız Gönderilecekler'de)`, r.status === 200 ? undefined : rec.hata);
+    }
+    if (kapi) {
+      // Ön koşul (ders 20) + kimlik: askı GERÇEKTEN kuruldu (k. SendSMM EDM'ye ulaştı, yanıtı tutuldu) ve öbür istekler tutulan yanıt bırakılmadan yanıt aldı.
+      const tutulanKod = docs.find(item => item.doc.number && item.doc.number === kapi.no)?.kod || "";
+      const bekleyenler = esz.istekler.filter(item => !kapi.once.has(item.kod)).map(item => item.kod);
+      check(Boolean(kapi.gelis) && Boolean(tutulanKod) && kapi.once.has("YETKISIZ") && bekleyenler.length === 1 && bekleyenler[0] === tutulanKod, `askı düzeneği: ${kapi.k}. SendSMM (${kapi.no || "ulaşmadı"}) EDM'ye ulaştı, yanıtı ${kapi.gelis ? `${kapi.gelis - burstStart}–${kapi.birakma - burstStart} ms tutuldu (bırakma: ${kapi.nedeni})` : "tutulamadı (ön koşul kurulmadı)"}; tutulan yanıt bırakılmadan yanıt ALMAYAN istekler: ${bekleyenler.join(", ") || "yok"} (beklenen yalnız tutulanın isteği ${tutulanKod || "?"})`);
     }
     const strangerRow = store.get("SELECT COUNT(*) AS n FROM invoices WHERE note = ?", bodyNote("YETKISIZ"))?.n;
     current.kayit.yetkisiz = { status: unauthorized.status, sureMs: unauthorized.sureMs, kod: unauthorized.data?.code || "", belge: strangerRow };

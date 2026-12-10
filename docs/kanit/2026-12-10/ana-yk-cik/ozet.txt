@@ -1,0 +1,23 @@
+03:02:49 BAŞLADI; yük 3.18 3.20 3.07 7/203 3227; bellek 14 GB; disk 50G
+03:02:53 KOPYA ktah-yeni = 53cbdc316
+03:02:57 KOPYA ktah-eski = fdc1f9dd8
+03:03:01 KOPYA cik-yeni = 4af093024
+03:03:05 KOPYA cik-eski = c5579a16e
+03:03:07 KOPYA mobil-eski = a3a5f814b
+03:03:09 BAŞLA yk-ktah-yeni-UTC (TZ=UTC) yük 3.42 3.25 3.09
+03:03:22 BİTTİ yk-ktah-yeni-UTC çıkış 0
+03:03:24 BAŞLA yk-ktah-eski-UTC (TZ=UTC) yük 4.53 3.50 3.18
+03:03:35 BİTTİ yk-ktah-eski-UTC çıkış 1
+03:03:37 BAŞLA yk-cik-yeni-UTC (TZ=UTC) yük 5.37 3.74 3.26
+03:04:41 BİTTİ yk-cik-yeni-UTC çıkış 0
+03:04:43 BAŞLA yk-ktah-yeni-Europe_Istanbul (TZ=Europe/Istanbul) yük 6.28 4.28 3.48
+03:04:59 BİTTİ yk-ktah-yeni-Europe_Istanbul çıkış 0
+03:05:02 BAŞLA yk-ktah-eski-Europe_Istanbul (TZ=Europe/Istanbul) yük 7.20 4.64 3.62
+03:05:16 BİTTİ yk-ktah-eski-Europe_Istanbul çıkış 1
+03:05:18 BAŞLA yk-cik-yeni-Europe_Istanbul (TZ=Europe/Istanbul) yük 7.68 4.88 3.71
+03:06:13 BİTTİ yk-cik-yeni-Europe_Istanbul çıkış 0
+03:06:16 BAŞLA yk-cik-eski-yavas-UTC (TZ=UTC) yük 4.82 4.59 3.69
+03:06:46 BİTTİ yk-cik-eski-yavas-UTC çıkış 1
+03:06:48 BAŞLA yk-mobil-eski-UTC (TZ=UTC) yük 4.03 4.41 3.66
+03:06:50 BİTTİ yk-mobil-eski-UTC çıkış 1
+03:06:52 HEPSİ BİTTİ; yük 3.79 4.35 3.64 2/182 7071

@@ -1,0 +1,28 @@
+diff --git a/server/lib/einvoice/edm.mjs b/server/lib/einvoice/edm.mjs
+index 874128392..195647beb 100644
+--- a/server/lib/einvoice/edm.mjs
++++ b/server/lib/einvoice/edm.mjs
+@@ -617,7 +617,12 @@ export function createEdmSmmClient(options) {
+     },
+     async send({ xml, number, uuid, issueDate = "", senderVkn = "", senderAlias = "", receiverVkn = "", receiverEmail = "" }) {
+       assertSmmDocument(xml, { number, uuid });
+-      return withSession(async session => {
++      const onceki = globalThis.__CIK_SMM_SIRA__ || Promise.resolve();
++      let bitti;
++      globalThis.__CIK_SMM_SIRA__ = new Promise(resolve => (bitti = resolve));
++      await onceki;
++      try {
++      return await withSession(async session => {
+         const head = E("HEADER", [E("SENDER", senderVkn), E("RECEIVER", receiverVkn), E("SMM_DATE", issueDate), E("FROM", senderAlias), E("TO", receiverEmail)]);
+         const smm = E("SMM", [E("ID", number), E("UUID", uuid), head, E("CONTENT", base64Text(xml))], { TRXID: "0" });
+         const request = E("SendSMMRequest", [header(session), E("SENDER", "", { vkn: senderVkn, alias: senderAlias }), E("RECEIVER", "", { vkn: receiverVkn }), smm, E("SMM_CONTENT_TYPE", "XML")]);
+@@ -633,6 +638,9 @@ export function createEdmSmmClient(options) {
+           edmStatus: textOf(find(sent, "HEADER/STATUS")),
+         };
+       });
++      } finally {
++        bitti();
++      }
+     },
+     async status({ uuid, number = "" }) {
+       return withSession(async session => {

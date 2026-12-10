@@ -1,0 +1,42 @@
+TAP version 13
+# Subtest: mobil özet hazırlanırken olay döngüsüne sıra verilir (M-H2)
+    # Subtest: özet hazırlanırken olay döngüsünün tek turu yüklemenin sorgularının küçük bir parçasını taşır (iç istekler arasında masaüstüne sıra)
+    not ok 1 - özet hazırlanırken olay döngüsünün tek turu yüklemenin sorgularının küçük bir parçasını taşır (iç istekler arasında masaüstüne sıra)
+      ---
+      duration_ms: 256.468132
+      type: 'test'
+      location: '/dev/shm/cik-olc/mob-mut/test/mobil-ozet-olcek-247.test.mjs:89:3'
+      failureType: 'testCodeFailure'
+      error: 'özet sırasında olay döngüsünün tek turunda 5663 / 5668 veri tabanı sorgusu çalıştı — iç istekler arasında sıra verilmiyor (masaüstü istekleri özet bitene dek bekler; en uzun kesintisiz 218 ms / yükleme 250 ms)'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///dev/shm/cik-olc/mob-mut/test/mobil-ozet-olcek-247.test.mjs:133:12)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # olay döngüsünün tek turunda en çok 5663 / 5668 sorgu (oran 0.999; sınır 0,35) · tanı: en uzun kesintisiz 218 ms / yükleme 250 ms (oran 0.87)
+    1..1
+not ok 1 - mobil özet hazırlanırken olay döngüsüne sıra verilir (M-H2)
+  ---
+  duration_ms: 2703.775336
+  type: 'suite'
+  location: '/dev/shm/cik-olc/mob-mut/test/mobil-ozet-olcek-247.test.mjs:61:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 1
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3111.845066
